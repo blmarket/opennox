@@ -35,3 +35,7 @@ src/includes
 # Omit other source analysis dirs
 gonox/
 gonoxh/
+
+# Nix build output
+result
+result-*
