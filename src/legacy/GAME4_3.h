@@ -3,6 +3,8 @@
 
 #include "defs.h"
 
+nox_object_t* sub_537700();
+
 int nox_xxx_onFrameLightning_52F8A0(float a1);
 void nox_xxx_lightningCanAttackCheck_52FF10(int a1, int a2);
 void nox_xxx_lightningSpellTrapEffect_530020(int a1, int a2);
