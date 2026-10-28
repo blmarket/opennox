@@ -696,7 +696,7 @@ int nox_xxx_clientQuestWinScreen_450770(int a1) {
 		v2 += 16;
 		v3 += 7;
 	} while ((int)v2 < (int)getMemAt(0x5D4594, 832464));
-	qsort(getMemAt(0x5D4594, 832364), v1, 0x10u, sub_450960);
+	qsort(getMemAt(0x5D4594, 832364), v1, 0x10u, (int (*)(const void*, const void*))sub_450960);
 	if (!dword_5d4594_832476) {
 		v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&nox_wnd_briefing_831232, 1010);
 		v5 = nox_strman_loadString_40F1D0("GUIBrief.c:GeneratorsDestroyed", 0,

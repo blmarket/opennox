@@ -42,7 +42,7 @@ void sub_450580();
 int sub_4505E0();
 unsigned char sub_450750();
 char sub_450760(char a1);
-int sub_450960(const void* a1, const void* a2);
+int sub_450960(void* a1, void* a2);
 char* sub_450AD0(char* a1);
 int sub_450AF0(int a1);
 void nox_gui_setQuestStage_450B00(int a1);

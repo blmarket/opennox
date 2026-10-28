@@ -410,9 +410,6 @@ int nox_client_wndQuestBriefProc_44E630(int a1, int a2, int a3, int a4) {
 	return 1;
 }
 
-//----- (0044E6E0) --------------------------------------------------------
-int nox_xxx_wndProc_44E6E0(int a1, int a2, int a3, int a4) { return a2 == 23; }
-
 int nox_client_getBriefDuration();
 //----- (0044E6F0) --------------------------------------------------------
 int sub_44E6F0(uint32_t* a1, int xLeft) {
@@ -470,9 +467,6 @@ double sub_44E8B0() {
 	}
 	return result;
 }
-
-//----- (0044E8D0) --------------------------------------------------------
-int sub_44E8D0() { return 1; }
 
 // called both for quest and solo games chapter intro/briefing
 //----- (00450160) --------------------------------------------------------
@@ -675,22 +669,6 @@ char sub_450760(char a1) {
 
 	result = a1;
 	*getMemU8Ptr(0x5D4594, 831252) = a1;
-	return result;
-}
-
-//----- (00450960) --------------------------------------------------------
-int sub_450960(const void* a1, const void* a2) {
-	unsigned int v2; // eax
-	unsigned int v3; // ecx
-	int result;      // eax
-
-	v2 = *((uint32_t*)a1 + 3);
-	v3 = *((uint32_t*)a2 + 3);
-	if (v2 == v3) {
-		result = 0;
-	} else {
-		result = v2 < v3 ? 1 : -1;
-	}
 	return result;
 }
 
@@ -1357,12 +1335,6 @@ long long sub_452690(int a3, long long a4, int a5) {
 	return result;
 }
 
-//----- (004526D0) --------------------------------------------------------
-int sub_4526D0(int a1) {
-	*(uint32_t*)(*(uint32_t*)(a1 + 152) + 28) = 4;
-	return 0;
-}
-
 //----- (004526F0) --------------------------------------------------------
 int sub_4526F0(int a1) {
 	uint32_t* v1; // esi
@@ -1786,32 +1758,6 @@ void sub_452E10(int a1, int a2, int a3) {
 	sub_452510((int)v4);
 }
 
-//----- (00452E90) --------------------------------------------------------
-int sub_452E90(uint32_t* a1, int a2) {
-	int result; // eax
-
-	result = a2;
-	*a1 = a2;
-	if (a2) {
-		a1[1] = *(uint32_t*)(a2 + 280);
-		result = *(uint32_t*)(a2 + 36);
-		a1[2] = result;
-	}
-	return result;
-}
-
-//----- (00452EB0) --------------------------------------------------------
-int sub_452EB0(int* a1) {
-	int result; // eax
-
-	result = *a1;
-	if (*a1 && (a1[2] != *(uint32_t*)(result + 36) || a1[1] != *(uint32_t*)(result + 280))) {
-		result = 0;
-		*a1 = 0;
-	}
-	return result;
-}
-
 //----- (00452EE0) --------------------------------------------------------
 int sub_452EE0(int a1, int a2) {
 	int v2; // eax
@@ -1819,21 +1765,6 @@ int sub_452EE0(int a1, int a2) {
 	v2 = sub_452F10(a1, a2);
 	sub_486320((uint32_t*)(a1 + 184), v2);
 	return sub_4863B0((unsigned int*)(a1 + 184));
-}
-
-//----- (00452F10) --------------------------------------------------------
-unsigned int sub_452F10(int a1, int a2) {
-	int v2; // ecx
-
-	v2 = a2;
-	if (a2 <= 100) {
-		if (a2 < 0) {
-			v2 = 0;
-		}
-	} else {
-		v2 = 100;
-	}
-	return (unsigned int)(163 * v2 * (*(uint32_t*)(*(uint32_t*)(a1 + 36) + 20) >> 16)) >> 14;
 }
 
 //----- (00452F50) --------------------------------------------------------
@@ -1850,21 +1781,6 @@ uint32_t* sub_452F80(int a1, int a2) {
 
 	v2 = sub_452FA0(a2);
 	return sub_486320((uint32_t*)(a1 + 248), v2);
-}
-
-//----- (00452FA0) --------------------------------------------------------
-int sub_452FA0(int a1) {
-	int v1; // eax
-
-	v1 = a1;
-	if (a1 <= 50) {
-		if (a1 < -50) {
-			v1 = -50;
-		}
-	} else {
-		v1 = 50;
-	}
-	return (v1 * 8192) / 50 + 8192;
 }
 
 //----- (00452FE0) --------------------------------------------------------
@@ -2067,32 +1983,6 @@ char* sub_453600() { return (char*)getMemAt(0x5D4594, 1045452); }
 //----- (00453610) --------------------------------------------------------
 int sub_453610() { return *getMemU32Ptr(0x5D4594, 1045456); }
 
-//----- (00453620) --------------------------------------------------------
-uint8_t* sub_453620(uint8_t* a1, char a2, int a3) {
-	uint8_t* result; // eax
-
-	result = a1;
-	if (a3) {
-		*a1 |= a2;
-	} else {
-		*a1 &= ~a2;
-	}
-	return result;
-}
-
-//----- (00453640) --------------------------------------------------------
-uint32_t* sub_453640(uint32_t* a1, int a2, int a3) {
-	uint32_t* result; // eax
-
-	result = a1;
-	if (a3) {
-		*a1 |= a2;
-	} else {
-		*a1 &= ~a2;
-	}
-	return result;
-}
-
 //----- (00453660) --------------------------------------------------------
 int sub_453660(int a1) {
 	int v1; // ecx
@@ -2247,32 +2137,6 @@ void sub_453F70(const void* a1) { memcpy(getMemAt(0x5D4594, 1045488), a1, 0x14u)
 
 //----- (00453F90) --------------------------------------------------------
 char* sub_453F90() { return (char*)getMemAt(0x5D4594, 1045488); }
-
-//----- (00453FA0) --------------------------------------------------------
-int sub_453FA0(int a1, int a2, int a3) {
-	bool v3;          // sf
-	char v4;          // cl
-	int result;       // eax
-	unsigned char v6; // [esp+8h] [ebp+8h]
-
-	v4 = a2 & 0x1F;
-	v3 = (a2 & 0x8000001F & 0x80000000) != 0;
-	v6 = a2 / 32;
-	if (v3) {
-		v4 = ((v4 - 1) | 0xE0) + 1;
-	}
-	result = 1 << v4;
-	if (a3) {
-		*(uint32_t*)(a1 + 4 * v6) |= result;
-	} else {
-		result = ~result;
-		*(uint32_t*)(a1 + 4 * v6) &= result;
-	}
-	return result;
-}
-
-//----- (00454000) --------------------------------------------------------
-int sub_454000(int a1, int a2) { return (*(uint32_t*)(a1 + 4 * ((a2 / 32) & 0xFF)) & (1 << (a2 % 32))) != 0; }
 
 //----- (00454040) --------------------------------------------------------
 int sub_454040(uint32_t* a1) {
@@ -4188,12 +4052,6 @@ int sub_459D80(int a1) {
 //----- (00459DA0) --------------------------------------------------------
 int sub_459DA0() { return dword_5d4594_1046492 != 0; }
 
-//----- (00459DB0) --------------------------------------------------------
-int sub_459DB0(nox_drawable* dr) {
-	int a1 = dr;
-	return *(uint32_t*)(a1 + 112) & 0x400000 && *(uint8_t*)(a1 + 116) & 8;
-}
-
 //----- (00459EC0) --------------------------------------------------------
 int nox_xxx_cliNextMinimapObj_459EC0(int a1) {
 	int next = *(uint32_t*)(a1 + 408);
@@ -4203,30 +4061,6 @@ int nox_xxx_cliNextMinimapObj_459EC0(int a1) {
 		return 0;
 	}
 	return next;
-}
-
-//----- (0045A010) --------------------------------------------------------
-nox_drawable* sub_45A010(nox_drawable* dr) { return dr->field_104; }
-
-//----- (0045A070) --------------------------------------------------------
-nox_drawable* nox_drawable_next_45A070(nox_drawable* a1) {
-	int result; // eax
-
-	if (a1) {
-		result = *(uint32_t*)((int)a1 + 368);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (0045A990) --------------------------------------------------------
-int nox_xxx_spriteSetActiveMB_45A990_drawable(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(a1 + 120) |= 4u;
-	return result;
 }
 
 //----- (0045A9B0) --------------------------------------------------------
@@ -4302,18 +4136,6 @@ void sub_45A9B0(nox_drawable* a1p, nox_drawable* a2p) {
 			result = (int*)sub_4523D0(result);
 		}
 	}
-}
-
-//----- (0045AB80) --------------------------------------------------------
-int nox_xxx_spriteSetFrameMB_45AB80(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	if (!(*(uint8_t*)(a1 + 112) & 2) || !(*(uint32_t*)(a1 + 116) & 0x40000) || *(uint32_t*)(a1 + 276) != 8) {
-		*(uint32_t*)(a1 + 312) = *(uint32_t*)(a1 + 308);
-		*(uint32_t*)(a1 + 308) = a2;
-	}
-	return result;
 }
 
 //----- (0045ABC0) --------------------------------------------------------
@@ -4823,8 +4645,6 @@ int nox_xxx_bookMoveToPage_45B930(int a1) {
 	nox_window_set_hidden(*(int*)&dword_5d4594_1046944, 0);
 	return nox_window_set_hidden(*(int*)&dword_5d4594_1046948, 0);
 }
-
-int nox_xxx_book_45BD30(int a1, int a2) { return 1; }
 
 //----- (0045B9D0) --------------------------------------------------------
 int nox_xxx_bookInit_45B9D0() {
@@ -5855,12 +5675,6 @@ int nox_xxx_buttonsGetSelectedRow_45E180() {
 	return *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200);
 }
 
-//----- (0045EF30) --------------------------------------------------------
-int nox_xxx_quickbarButtonBookDraw_45EF30() { return 1; }
-
-//----- (0045EF40) --------------------------------------------------------
-int sub_45EF40() { return 0; }
-
 //----- (0045EF50) --------------------------------------------------------
 int nox_xxx_quickBarWnd_45EF50(int a1, int a2, unsigned int a3) {
 	int* v3;           // esi
@@ -6071,9 +5885,6 @@ int nox_xxx_quickbarButtonBookWnd_45F450(int a1, unsigned int a2) {
 	return 0;
 }
 
-//----- (0045F500) --------------------------------------------------------
-int sub_45F500(int a1, int a2) { return (*(uint32_t*)(*(uint32_t*)(a2 + 4 * a1 + 232) + 36) >> 1) & 1; }
-
 //----- (0045F520) --------------------------------------------------------
 int sub_45F520(int a1, unsigned int a2) {
 	int v2; // ebx
@@ -6249,9 +6060,6 @@ int sub_45F890() {
 	}
 	return 1;
 }
-
-//----- (0045F8D0) --------------------------------------------------------
-int nox_xxx_quickbar_45F8D0(int a1, int a2, int a3, int a4) { return a2 != 8 && a2 != 12 && a2 != 16; }
 
 //----- (0045F8F0) --------------------------------------------------------
 int sub_45F8F0() {
