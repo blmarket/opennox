@@ -102,17 +102,6 @@ bool nox_parse_thing_pretty_image(nox_thing* obj, nox_memfile* f, char* attr_val
 //----- (00485CF0) --------------------------------------------------------
 extern uint32_t nox_tile_def_cnt;
 extern nox_tileDef_t nox_tile_defs_arr[176];
-int nox_free_tile_defs() {
-	for (int i = 0; i < nox_tile_def_cnt; i++) {
-		nox_tileDef_t* it = &nox_tile_defs_arr[i];
-		if (it->data_32) {
-			free(it->data_32);
-			it->data_32 = 0;
-		}
-	}
-	return 1;
-}
-
 //----- (004F0640) --------------------------------------------------------
 int sub_4F0640() {
 	char* v0;           // eax

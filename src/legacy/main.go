@@ -56,7 +56,7 @@ func Sub_431370() int {
 }
 
 func Nox_xxx_tileAlloc_410F60_init() int {
-	return int(C.nox_xxx_tileAlloc_410F60_init())
+	return int(nox_xxx_tileAlloc_410F60_init())
 }
 
 func Nox_xxx_initSinCosTables_414C90() {
@@ -84,7 +84,7 @@ func Sub_431380() {
 }
 
 func Nox_xxx_tileFree_410FC0_free() {
-	C.nox_xxx_tileFree_410FC0_free()
+	nox_xxx_tileFree_410FC0_free()
 }
 
 func Sub_42EDC0() {
@@ -100,7 +100,7 @@ func Sub_4D0DA0() {
 }
 
 func Nox_common_maplist_free_4D0970() {
-	C.nox_common_maplist_free_4D0970()
+	nox_common_maplist_free_4D0970()
 }
 
 func Sub_451970() {

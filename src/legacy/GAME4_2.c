@@ -2217,16 +2217,6 @@ int sub_520EA0(int a1) {
 	return 1;
 }
 
-//----- (00520F80) --------------------------------------------------------
-void sub_520F80() {
-	int i; // esi
-
-	for (i = 0; i < *(int*)&dword_5d4594_2487540; ++i) {
-		free((*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[i]);
-	}
-	free(*(void**)&dword_5d4594_2487532);
-}
-
 //----- (00521100) --------------------------------------------------------
 int sub_521100(nox_mapgen_room_t* a1) {
 	int result;                // eax
@@ -2419,15 +2409,6 @@ int sub_5212B0(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	}
 }
 
-//----- (005213E0) --------------------------------------------------------
-int nox_xxx_mapgenAllocBuffer_5213E0() {
-	dword_5d4594_2487556 = calloc(1, 0x2000u);
-	return dword_5d4594_2487556 != 0;
-}
-
-//----- (00521400) --------------------------------------------------------
-void nox_xxx_mapgenFreeBuffer_521400() { free(*(void**)&dword_5d4594_2487556); }
-
 //----- (00521730) --------------------------------------------------------
 int nox_xxx_mapGenAddNewRoom_521730(nox_mapgen_room_t* a1) {
 	a1->prev = 0;
@@ -2574,41 +2555,6 @@ nox_mapgen_room_t* nox_xxx_mapGenPrepareRoom_521990(int a1) {
 		nox_xxx_mapGenRandFunc_526AC0(0, 2);
 	}
 	return nox_xxx_mapGenMakeRoomStruct_521940(v4, v5);
-}
-
-//----- (00521A10) --------------------------------------------------------
-void sub_521A10(nox_mapgen_room_t* lpMem) {
-	nox_mapgen_roomObj_t* v1; // eax
-	nox_mapgen_roomObj_t* v2; // esi
-
-	v1 = lpMem->objs;
-	if (v1) {
-		do {
-			v2 = v1->next;
-			free(v1);
-			v1 = v2;
-		} while (v2);
-	}
-	free(lpMem);
-}
-
-//----- (00521A40) --------------------------------------------------------
-uint32_t* nox_xxx_mapGenFreeTopRoom_521A40() {
-	nox_mapgen_room_t* result; // eax
-	nox_mapgen_room_t* v1;     // esi
-
-	result = *(nox_mapgen_room_t**)&dword_5d4594_2487560;
-	if (dword_5d4594_2487560) {
-		do {
-			v1 = result->next;
-			sub_521A10(result);
-			result = v1;
-		} while (v1);
-		dword_5d4594_2487560 = 0;
-	} else {
-		dword_5d4594_2487560 = 0;
-	}
-	return (uint32_t*)result;
 }
 
 //----- (00521A70) --------------------------------------------------------

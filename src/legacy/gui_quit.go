@@ -39,7 +39,7 @@ func Sub_4D70B0() {
 }
 
 func Sub_509CB0() {
-	C.sub_509CB0()
+	sub_509CB0()
 }
 
 func Sub_41F4B0() {

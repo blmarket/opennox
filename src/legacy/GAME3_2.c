@@ -936,24 +936,6 @@ void nox_common_maplist_add_4D0760(nox_map_list_item* map) {
 	nox_common_list_append_4258E0(it, map);
 }
 
-//----- (004D0970) --------------------------------------------------------
-void nox_common_maplist_free_4D0970() {
-	int* result; // eax
-	int* v1;     // esi
-	int* v2;     // edi
-
-	result = nox_common_list_getFirstSafe_425890(&nox_common_maplist);
-	v1 = result;
-	if (result) {
-		do {
-			v2 = nox_common_list_getNextSafe_4258A0(v1);
-			nox_common_list_remove_425920((uint32_t**)v1);
-			free(v1);
-			v1 = v2;
-		} while (v2);
-	}
-}
-
 //----- (004D0A30) --------------------------------------------------------
 FILE* nox_xxx_loadMapCycle_4D0A30() {
 	int v0;        // ebp

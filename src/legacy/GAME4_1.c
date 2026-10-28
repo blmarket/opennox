@@ -237,28 +237,6 @@ void sub_509C30(nox_playerInfo* pl) {
 	sub_4257F0(getMemIntPtr(0x5D4594, 1599676), v1);
 }
 
-//----- (00509CB0) --------------------------------------------------------
-int* sub_509CB0() {
-	int* result; // eax
-	int* v1;     // esi
-	int* v2;     // edi
-
-	result = *(int**)&dword_5d4594_1599688;
-	if (dword_5d4594_1599688) {
-		result = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1599676));
-		v1 = result;
-		if (result) {
-			do {
-				v2 = nox_common_list_getNextSafe_4258A0(v1);
-				nox_common_list_remove_425920((uint32_t**)v1);
-				free(v1);
-				v1 = v2;
-			} while (v2);
-		}
-	}
-	return result;
-}
-
 //----- (00509CF0) --------------------------------------------------------
 int sub_509CF0(const char* a1, char a2, int a3) {
 	nox_playerName_list_item_t* v3; // edi
@@ -3577,23 +3555,6 @@ int nox_xxx_servParseMonsterDef_517170(FILE* a1, const char* a2) {
 		}
 	}
 	return result;
-}
-
-//----- (005174F0) --------------------------------------------------------
-uint32_t* nox_xxx_monsterListFree_5174F0() {
-	nox_monsterDef_t* result; // eax
-	nox_monsterDef_t* v1;     // esi
-
-	result = nox_monsterBin_head_2386924;
-	if (nox_monsterBin_head_2386924) {
-		do {
-			v1 = result->next;
-			free(result);
-			result = v1;
-		} while (v1);
-		nox_monsterBin_head_2386924 = 0;
-	}
-	return (uint32_t*)result;
 }
 
 //----- (00517520) --------------------------------------------------------

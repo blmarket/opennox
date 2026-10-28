@@ -11,7 +11,6 @@ package legacy
 #include "GAME4.h"
 extern uint32_t nox_tile_def_cnt;
 extern uint32_t dword_5d4594_251572;
-int nox_free_tile_defs();
 int sub_4F0640();
 */
 import "C"
@@ -55,7 +54,7 @@ func Sub_4F0640() {
 	C.sub_4F0640()
 }
 func Sub_485CF0() {
-	C.nox_free_tile_defs()
+	nox_free_tile_defs()
 }
 func Sub_485F30() {
 	sub_485F30()

@@ -607,32 +607,6 @@ uint32_t* sub_410390(int a1, int a2, int a3) {
 	return result;
 }
 
-//----- (00410F60) --------------------------------------------------------
-int nox_xxx_tileAlloc_410F60_init() {
-	ptr_5D4594_2650668 = calloc(ptr_5D4594_2650668_cap, sizeof(void*));
-	if (!ptr_5D4594_2650668) {
-		return 0;
-	}
-
-	for (int i = 0; i < ptr_5D4594_2650668_cap; i++) {
-		ptr_5D4594_2650668[i] = (obj_5D4594_2650668_t*)calloc(ptr_5D4594_2650668_cap, sizeof(obj_5D4594_2650668_t));
-		if (!ptr_5D4594_2650668[i]) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
-//----- (00410FC0) --------------------------------------------------------
-void nox_xxx_tileFree_410FC0_free() {
-	for (int i = 0; i < ptr_5D4594_2650668_cap; i++) {
-		obj_5D4594_2650668_t* ptr = ptr_5D4594_2650668[i];
-		if (ptr) {
-			free(ptr);
-		}
-	}
-}
-
 //----- (00411160) --------------------------------------------------------
 int nox_xxx_tileNFromPoint_411160(float2* a1) {
 	float v12 = (a1->field_0 + 11.5) * 0.021739131;
