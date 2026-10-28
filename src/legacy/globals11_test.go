@@ -101,7 +101,27 @@ func TestTileCheckRedraw(t *testing.T) {
 		vp.set32(20, uint32(r.IntN(3000)))
 		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570(vp.ptr(0)))
 	}
-	require.Equal(t, "8fbfc5281df66c52f7158e55aa34dc3b6926b381", hashResults(res...))
+	// One tile to redraw, around the bounds of the area checked.
+	set := func(x, y int, v uint8) {
+		c := cells[x][44*y:]
+		c.set8(0, v)
+		c.set32(4, 3)
+		c.set32(24, 3)
+	}
+	for seed := uint64(0); seed < 3000; seed++ {
+		r := newTestRand(seed)
+		x, y := r.IntN(128), r.IntN(128)
+		set(x, y, uint8(1+r.IntN(2)))
+		gx.set32(0, uint32(100+r.IntN(28)))
+		gy.set32(0, uint32(100+r.IntN(28)))
+		vp.set32(0, uint32(r.IntN(50)))
+		vp.set32(4, uint32(r.IntN(50)))
+		vp.set32(16, uint32(r.IntN(2000)))
+		vp.set32(20, uint32(r.IntN(2000)))
+		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570(vp.ptr(0)))
+		set(x, y, 0)
+	}
+	require.Equal(t, "4247c89a24e74bfe735b795ffca1675a06948a77", hashResults(res...))
 }
 
 // edgeSection is an EDGE section of thing.bin, after its name.
@@ -142,6 +162,7 @@ func TestThingReadEDGE411850(t *testing.T) {
 		data []byte
 	}{
 		{64, edgeSection("x", 1, 1, 1, 0, nil, 0x454E4420)},
+		{63, edgeSection("y", 1, 1, 1, 0, nil, 0x454E4420)},
 		{0, edgeSection("Edge", 1, 1, 1, 1, nil, 0x454E4420)},
 		{1, edgeSection("EdgeName", 2, 1, 2, 0, []string{"ref", "other"}, 0x454E4420)},
 		{2, edgeSection("e", 0, 3, 3, 0, nil, 0x454E4420)},
@@ -156,5 +177,5 @@ func TestThingReadEDGE411850(t *testing.T) {
 		r, off := memfileCall(t, c.data, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_EDGE_411850(f, a2.ptr(0)) })
 		res = append(res, r, off, cnt.u32(0), edges.clone(), a2.clone())
 	}
-	require.Equal(t, "292f1f99fdd903c6d146c9c6fdb76f2ee526c4fa", hashResults(res...))
+	require.Equal(t, "b92716dbd9a30d104eb047dd199e270b218c01de", hashResults(res...))
 }
