@@ -23,8 +23,8 @@ type testServer struct {
 
 func (s *testServer) S() *server.Server { return s.s }
 
-// newTestServer makes a server (with no strings) for GetServer, until the end of the test. Its
-// random numbers start the same in every test.
+// newTestServer makes a server (with no strings) for GetServer, until the end of the test. (The
+// servers are never freed, so a test makes one, and resets it with resetTestServer.)
 func newTestServer(t testing.TB) *server.Server {
 	initHandles()
 	s := server.New(nil, nil, strman.New())
@@ -32,6 +32,14 @@ func newTestServer(t testing.TB) *server.Server {
 	GetServer = func() Server { return &testServer{s: s} }
 	t.Cleanup(func() { GetServer = old })
 	return s
+}
+
+// resetTestServer resets the frame, the rate and the random numbers of the server, as new.
+func resetTestServer(s *server.Server) {
+	s.SetFrame(0)
+	s.SetTickRate(0)
+	s.Rand.Logic.Reset(0)
+	s.Rand.Other.Reset(0)
 }
 
 func TestProtectionsCreate(t *testing.T) {
@@ -42,9 +50,10 @@ func TestProtectionsCreate(t *testing.T) {
 	next := cvar(ctestvar_dword_5d4594_2516356()).restored(t)
 	cnt := cmemmap(0x587000, 311204, 2).restored(t)
 	var res []any
+	s := newTestServer(t)
 	for seed := uint64(0); seed < 60; seed++ {
 		r := newTestRand(seed)
-		newTestServer(t)
+		resetTestServer(s)
 		head.set32(0, 0)
 		tail.set32(0, 0)
 		cnt.set16(0, 0)
@@ -94,9 +103,10 @@ func TestImportantRates(t *testing.T) {
 	rate := cmemmap(0x587000, 4728, 4).restored(t)
 	flag := cvar(ctestvar_dword_5d4594_2650652()).restored(t)
 	var res []any
+	s := newTestServer(t)
 	for seed := uint64(0); seed < 40; seed++ {
 		r := newTestRand(seed)
-		s := newTestServer(t)
+		resetTestServer(s)
 		s.SetTickRate(uint32([]int{0, 1, 30, 31, 60}[r.IntN(5)]))
 		rate.set32(0, uint32(1+r.IntN(4)))
 		flag.set32(0, uint32(r.IntN(3)))
@@ -131,9 +141,10 @@ func TestImportantRates(t *testing.T) {
 func TestDecayTime(t *testing.T) {
 	list := cvar(ctestvar_dword_5d4594_2386576()).restored(t)
 	var res []any
+	s := newTestServer(t)
 	for seed := uint64(0); seed < 200; seed++ {
 		r := newTestRand(seed)
-		s := newTestServer(t)
+		resetTestServer(s)
 		s.SetFrame([]uint32{0, 10, 100, 0x7FFFFFF0, 0xFFFFFFF0}[r.IntN(5)])
 		n := r.IntN(5)
 		var objs testMems
