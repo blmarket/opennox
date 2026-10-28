@@ -1093,38 +1093,6 @@ FILE* sub_4E43F0(char* a1) {
 	return result;
 }
 
-//----- (004E44F0) --------------------------------------------------------
-void nox_xxx_unitNeedSync_4E44F0(nox_object_t* a1) {
-	*(uint32_t*)((int)a1 + 152) = -1;
-}
-
-//----- (004E4500) --------------------------------------------------------
-int* sub_4E4500(nox_object_t* a1p, int a2, int a3, int a4) {
-	int a1 = a1p;
-	int v4;      // ecx
-	int* result; // eax
-	int v6;      // edx
-
-	v4 = 0;
-	result = (int*)(a1 + 560);
-	do {
-		if (a4) {
-			*result |= a3;
-		} else {
-			*result &= ~a3;
-		}
-		v6 = *result;
-		if ((1 << v4) & *(uint32_t*)(a1 + 148)) {
-			*result = a2 | v6;
-		} else if (!(v6 & a3)) {
-			*result = v6 & ~a2;
-		}
-		++v4;
-		++result;
-	} while (v4 < 32);
-	return result;
-}
-
 //----- (004E4560) --------------------------------------------------------
 int nox_xxx_unitSetHP_4E4560(nox_object_t* obj, unsigned short amount) {
 	int unit = obj;
@@ -1390,55 +1358,6 @@ LABEL_9:
 		--v7;
 		*(result - 1) = v8 & 0xFFFFF000 | 0x4000000;
 	} while (v7);
-	return result;
-}
-
-//----- (004E4C00) --------------------------------------------------------
-int sub_4E4C00(nox_object_t* item) {
-	int result; // eax
-
-	if (item) {
-		result = item->net_code;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004E4C10) --------------------------------------------------------
-int sub_4E4C10(nox_object_t* item) {
-	int result; // eax
-
-	if (item) {
-		result = item->typ_ind;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004E4C30) --------------------------------------------------------
-int nox_object_getInitData_4E4C30(nox_object_t* item) {
-	int result; // eax
-
-	if (item) {
-		result = item->init_data;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004E4C80) --------------------------------------------------------
-int sub_4E4C80(nox_object_t* item) {
-	const int* a1 = (int*)item;
-	int result; // eax
-
-	if (item) {
-		result = *a1; // item->id?
-	} else {
-		result = 0;
-	}
 	return result;
 }
 
@@ -2653,41 +2572,6 @@ int nox_xxx_objectSetOff_4E7600(nox_object_t* obj) {
 	return result;
 }
 
-//----- (004E7700) --------------------------------------------------------
-int sub_4E7700(int a1) {
-	unsigned short* v1; // ecx
-	int result;         // eax
-
-	v1 = *(unsigned short**)(a1 + 556);
-	result = *(uint32_t*)(a1 + 340) ^ *(uint32_t*)(a1 + 248) ^ *(uint32_t*)(a1 + 120) ^ *(uint32_t*)(a1 + 128) ^
-			 *(uint32_t*)(a1 + 132) ^ *(uint32_t*)(a1 + 136) ^ *(uint32_t*)(a1 + 148) ^ *(uint32_t*)(a1 + 152) ^
-			 *(short*)(a1 + 124) ^ *(short*)(a1 + 126) ^ *(uint32_t*)(a1 + 108) ^ *(uint32_t*)(a1 + 104) ^
-			 *(uint32_t*)(a1 + 100) ^ *(uint32_t*)(a1 + 96) ^ *(uint32_t*)(a1 + 92) ^ *(uint32_t*)(a1 + 88) ^
-			 *(uint32_t*)(a1 + 84) ^ *(uint32_t*)(a1 + 80) ^ *(uint32_t*)(a1 + 76) ^ *(uint32_t*)(a1 + 72) ^
-			 *(uint32_t*)(a1 + 68) ^ *(uint32_t*)(a1 + 64) ^ *(uint32_t*)(a1 + 60) ^ *(uint32_t*)(a1 + 16) ^
-			 *(uint32_t*)(a1 + 20) ^ *(uint32_t*)(a1 + 36) ^ *(uint32_t*)(a1 + 40) ^ *(uint32_t*)(a1 + 44) ^
-			 *(uint32_t*)(a1 + 56) ^ *(unsigned short*)(a1 + 4) ^ *(unsigned char*)(a1 + 52);
-	if (v1) {
-		result ^= *v1 ^ v1[1] ^ v1[2];
-	}
-	return result;
-}
-
-//----- (004E7980) --------------------------------------------------------
-int nox_xxx_inventoryGetFirst_4E7980(int a1) { return *(uint32_t*)(a1 + 504); }
-
-//----- (004E7990) --------------------------------------------------------
-int nox_xxx_inventoryGetNext_4E7990(int a1) {
-	int result; // eax
-
-	if (a1) {
-		result = *(uint32_t*)(a1 + 496);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004E79B0) --------------------------------------------------------
 int sub_4E79B0(int a1) {
 	int result; // eax
@@ -2809,17 +2693,6 @@ void nox_xxx_monsterRemoveMonitors_4E7B60(nox_object_t* a1p, nox_object_t* a2p) 
 	}
 }
 
-//----- (004E7BC0) --------------------------------------------------------
-int sub_4E7BC0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = (*(uint32_t*)(a1 + 8) >> 2) & 1;
-	}
-	return result;
-}
-
 //----- (004E7BE0) --------------------------------------------------------
 int nox_xxx_unitIsCrown_4E7BE0(int a1) {
 	int v1; // eax
@@ -2862,89 +2735,6 @@ int nox_xxx_unitIsGameball_4E7C30(int a1) {
 		if (!v2) {
 			return 0;
 		}
-	}
-	return 1;
-}
-
-//----- (004E7CF0) --------------------------------------------------------
-int nox_xxx_unitCountSlaves_4E7CF0(int a1, int a2, int a3) {
-	int result;  // eax
-	uint32_t* i; // ecx
-
-	result = 0;
-	if (!a1 || !a2 || !a3) {
-		return 0;
-	}
-	for (i = *(uint32_t**)(a1 + 516); i; i = (uint32_t*)i[128]) {
-		if (a2 & i[2]) {
-			if (a3 & i[3]) {
-				++result;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (004E7D30) --------------------------------------------------------
-int nox_xxx_inventoryCountObjects_4E7D30(int a1, int a2) {
-	int result; // eax
-	int i;      // ecx
-
-	result = 0;
-	if (a1) {
-		for (i = *(uint32_t*)(a1 + 504); i; i = *(uint32_t*)(i + 496)) {
-			if (!a2 || *(unsigned short*)(i + 4) == a2 && !(*(uint8_t*)(i + 16) & 0x20)) {
-				++result;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (004E7DE0) --------------------------------------------------------
-int sub_4E7DE0(int a1, nox_object_t* item) {
-	int v2;       // ebx
-	uint32_t* v3; // eax
-	int v4;       // ecx
-	int v5;       // edx
-	int v6;       // eax
-	bool v7;      // zf
-
-	if (!a1 || !item || *(uint16_t*)(a1 + 4) != *(uint16_t*)&item->typ_ind) {
-		return 0;
-	}
-	v2 = *(uint32_t*)(a1 + 8);
-	if (v2 & 0x13001000) {
-		v3 = *(uint32_t**)(a1 + 692);
-		v4 = 0;
-		v5 = (int)item->init_data - (uint32_t)v3;
-		while (*v3 == *(uint32_t*)((char*)v3 + v5)) {
-			++v4;
-			++v3;
-			if (v4 >= 4) {
-				goto LABEL_8;
-			}
-		}
-		return 0;
-	}
-LABEL_8:
-	if (!(v2 & 0x100)) {
-		return 1;
-	}
-	v6 = *(uint32_t*)(a1 + 12);
-	if (v6 & 1) {
-		v7 = **(uint8_t**)(a1 + 736) == *(uint8_t*)item->use_data;
-	} else {
-		if (!(v6 & 2)) {
-			if (**(uint8_t**)(a1 + 736) != *(uint8_t*)item->use_data) {
-				return 0;
-			}
-			return 1;
-		}
-		v7 = strcmp(*(const char**)(a1 + 736), item->use_data) == 0;
-	}
-	if (!v7) {
-		return 0;
 	}
 	return 1;
 }
@@ -4803,25 +4593,6 @@ void sub_4EAAD0(int a1, int a2) {
 	}
 }
 
-//----- (004EAB20) --------------------------------------------------------
-int nox_xxx_collidePentagram_4EAB20(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(*(uint32_t*)(a1 + 748) + 4) = 1;
-	return result;
-}
-
-//----- (004EAB40) --------------------------------------------------------
-void nox_xxx_collideSign_4EAB40(int a1, int a2) {
-
-	if (a2) {
-		if (*(uint8_t*)(a2 + 8) & 4) {
-			(*(int (**)(int, int))(a1 + 732))(a2, a1);
-		}
-	}
-}
-
 //----- (004EAB60) --------------------------------------------------------
 void nox_xxx_collideTrapDoor_4EAB60(int a1, int a2) {
 	int v2;    // ebx
@@ -5759,68 +5530,6 @@ void nox_xxx_collideAnkhQuest_4EBF40(int a1, int a2) {
 	}
 }
 
-//----- (004EC3E0) --------------------------------------------------------
-int nox_xxx_playerObserverFindGoodSlave2_4EC3E0(int a1) {
-	int result; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	result = *(uint32_t*)(a1 + 516);
-	if (!result) {
-		return 0;
-	}
-	while (!(*(uint8_t*)(result + 8) & 2) || !(*(uint8_t*)(*(uint32_t*)(result + 748) + 1440) & 0x80)) {
-		result = *(uint32_t*)(result + 512);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
-//----- (004EC420) --------------------------------------------------------
-int nox_xxx_playerObserverFindGoodSlave_4EC420(int a1) {
-	int result; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	if (!*(uint32_t*)(a1 + 508)) {
-		return 0;
-	}
-	result = *(uint32_t*)(a1 + 512);
-	if (!result) {
-		return 0;
-	}
-	while (!(*(uint8_t*)(result + 8) & 2) || !(*(uint8_t*)(*(uint32_t*)(result + 748) + 1440) & 0x80)) {
-		result = *(uint32_t*)(result + 512);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
-//----- (004EC470) --------------------------------------------------------
-void nox_xxx_unitRemoveChild_4EC470(nox_object_t* a1) {
-	int v1; // eax
-	int v2; // ecx
-
-	if (a1) {
-		v1 = *(uint32_t*)((int)a1 + 516);
-		if (v1) {
-			do {
-				v2 = *(uint32_t*)(v1 + 512);
-				*(uint32_t*)(v1 + 508) = 0;
-				*(uint32_t*)(v1 + 512) = 0;
-				v1 = v2;
-			} while (v2);
-		}
-		*(uint32_t*)((int)a1 + 516) = 0;
-	}
-}
-
 //----- (004EC4B0) --------------------------------------------------------
 void nox_xxx_unitTransferSlaves_4EC4B0(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -6086,45 +5795,6 @@ int nox_server_netCodeCache_lookupObj_4ECD90(int a1) {
 	sub_4ECE10(&nox_server_netCodeCache.firstUsedObject, (int)v1);
 	sub_4ECDE0(&nox_server_netCodeCache.firstUsedObject, (int)v1);
 	return *v1;
-}
-
-//----- (004ECDE0) --------------------------------------------------------
-int sub_4ECDE0(uint32_t* a1, int a2) {
-	int result; // eax
-
-	result = a2;
-	*(uint32_t*)(a2 + 4) = 0;
-	*(uint32_t*)(a2 + 8) = *a1;
-	if (*a1) {
-		*(uint32_t*)(*a1 + 4) = a2;
-	} else {
-		a1[1] = a2;
-	}
-	*a1 = a2;
-	return result;
-}
-
-//----- (004ECE10) --------------------------------------------------------
-int sub_4ECE10(uint32_t* a1, int a2) {
-	int result; // eax
-	int v3;     // ecx
-	int v4;     // ecx
-
-	result = a2;
-	v3 = *(uint32_t*)(a2 + 8);
-	if (v3) {
-		*(uint32_t*)(v3 + 4) = *(uint32_t*)(a2 + 4);
-	} else {
-		a1[1] = *(uint32_t*)(a2 + 4);
-	}
-	v4 = *(uint32_t*)(a2 + 4);
-	if (v4) {
-		*(uint32_t*)(v4 + 8) = *(uint32_t*)(a2 + 8);
-	} else {
-		result = *(uint32_t*)(a2 + 8);
-		*a1 = result;
-	}
-	return result;
 }
 
 //----- (004ECE50) --------------------------------------------------------
@@ -6860,14 +6530,6 @@ uint32_t* nox_xxx_dropAllItems_4EDA40(uint32_t* a1) {
 	return result;
 }
 
-//----- (004EDCD0) --------------------------------------------------------
-int nox_xxx_unitDropCheckSome_4EDCD0(int a1, int a2) {
-	int v2; // eax
-
-	v2 = *(uint32_t*)(a2 + 16);
-	return v2 & 0x20 || !(*(uint8_t*)(a1 + 8) & 6) || !(v2 & 0x10000000);
-}
-
 //----- (004EDDE0) --------------------------------------------------------
 int sub_4EDDE0(int a1, uint32_t* a2, int* a3) {
 	if (!nox_xxx_dropDefault_4ED290(a1, (int)a2, (float2*)a3)) {
@@ -7203,69 +6865,6 @@ void nox_xxx_unitHPsetOnMax_4EE6F0(int unit) {
 	}
 }
 
-//----- (004EE730) --------------------------------------------------------
-void nox_xxx_playerHP_4EE730(int a1) {
-	int v1; // esi
-	int v2; // eax
-	int v3; // edx
-
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 4) {
-			v1 = *(uint32_t*)(a1 + 748);
-			if (*(uint32_t*)(a1 + 556)) {
-				v2 = v1 + 12;
-				v3 = 32;
-				do {
-					v2 += 2;
-					--v3;
-					*(uint16_t*)(v2 - 2) = **(uint16_t**)(a1 + 556);
-				} while (v3);
-				*(uint16_t*)(v1 + 76) = **(uint16_t**)(a1 + 556);
-			}
-		}
-	}
-}
-
-//----- (004EE780) --------------------------------------------------------
-short nox_xxx_unitGetHP_4EE780(nox_object_t* item) {
-	short* v1;    // eax
-	short result; // ax
-
-	if (item && (v1 = (short*)item->health_data) != 0) {
-		result = *v1;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004EE7A0) --------------------------------------------------------
-short nox_xxx_unitGetMaxHP_4EE7A0(int a1) {
-	int v1;       // eax
-	short result; // ax
-
-	if (a1 && (v1 = *(uint32_t*)(a1 + 556)) != 0) {
-		result = *(uint16_t*)(v1 + 4);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004EE7C0) --------------------------------------------------------
-int nox_xxx_unitSetMaxHP_4EE7C0(int a1, short a2) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint32_t*)(a1 + 556);
-		if (result) {
-			*(uint16_t*)(result + 4) = a2;
-		}
-	}
-	return result;
-}
-
 //----- (004EE7E0) --------------------------------------------------------
 int nox_xxx_activatePoison_4EE7E0(int a1, int a2, int a3) {
 	int v3;    // ebx
@@ -7523,47 +7122,6 @@ uint32_t* nox_xxx_playerManaSub_4EEBF0(int unit, int amount) {
 					result = nox_xxx_protectMana_56F9E0(*(uint32_t*)(result[69] + 4596), -*((uint16_t*)result + 2));
 				}
 			}
-		}
-	}
-	return result;
-}
-
-//----- (004EEC80) --------------------------------------------------------
-short nox_xxx_unitGetOldMana_4EEC80(int unit) {
-	int flags;    // eax
-
-	if (!unit) {
-		return 0;
-	}
-	flags = *(uint32_t*)(unit + 8);
-	if (flags & 4) { // is player
-		return *(uint16_t*)(*(uint32_t*)(unit + 748) + 4);
-	}
-	if (flags & 2) { // owned monster
-		return 1000;
-	} else {
-		return 0;
-	}
-}
-
-//----- (004EECB0) --------------------------------------------------------
-short nox_xxx_playerGetMaxMana_4EECB0(int unit) {
-	if (unit && *(uint8_t*)(unit + 8) & 4) { // is player
-		return *(uint16_t*)(*(uint32_t*)(unit + 748) + 8);
-	} else {
-		return 0;
-	}
-}
-
-//----- (004EECD0) --------------------------------------------------------
-int nox_xxx_playerSetMaxMana_4EECD0(int unit, short amount) {
-	int result; // eax
-
-	result = unit;
-	if (unit) {
-		if (*(uint8_t*)(unit + 8) & 4) { // is player
-			result = *(uint32_t*)(unit + 748);
-			*(uint16_t*)(result + 8) = amount;
 		}
 	}
 	return result;
@@ -8128,16 +7686,6 @@ int sub_4EFF10(int a1) {
 	return result;
 }
 
-//----- (004F0390) --------------------------------------------------------
-uint32_t* nox_xxx_unitSparkInit_4F0390(int a1) {
-	uint32_t* result; // eax
-
-	result = *(uint32_t**)(a1 + 748);
-	result[1] = 32;
-	*result = 32;
-	return result;
-}
-
 //----- (004F03B0) --------------------------------------------------------
 int nox_xxx_initFrog_4F03B0(int a1) {
 	uint8_t* v1; // esi
@@ -8160,18 +7708,6 @@ int* nox_xxx_initChest_4F0400(int a1) {
 	if (!(*(uint8_t*)(a1 + 20) & 0xE)) {
 		nox_xxx_unitSetXStatus_4E4800(a1, (int*)2);
 	}
-	return result;
-}
-
-//----- (004F0420) --------------------------------------------------------
-uint32_t* nox_xxx_unitBoulderInit_4F0420(uint32_t* a1) {
-	uint32_t* result; // eax
-	int v2;           // edx
-
-	result = a1;
-	v2 = a1[15];
-	a1[39] = a1[14];
-	a1[40] = v2;
 	return result;
 }
 
@@ -10031,9 +9567,6 @@ int sub_4F2530(int a1) {
 	}
 	return a1 != 0;
 }
-
-//----- (004F2570) --------------------------------------------------------
-int sub_4F2570(int a1) { return a1 > 0 && a1 < 6; }
 
 //----- (004F2590) --------------------------------------------------------
 int sub_4F2590(int a1) {
