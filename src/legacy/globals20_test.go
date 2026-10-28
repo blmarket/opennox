@@ -40,8 +40,6 @@ func TestDroppableItems(t *testing.T) {
 			table.set32(12*i+8, uint32(r.IntN(16)))
 		}
 		table.set32(12*n, 0)
-		// (Not read, but for an empty table.)
-		table.set32(12*n+4, uint32(r.IntN(6)))
 		loaded.set32(0, 0)
 		if r.IntN(3) == 0 {
 			res = append(res, uint32(uintptr(ctest_sub_53EC40())))
@@ -49,6 +47,10 @@ func TestDroppableItems(t *testing.T) {
 		obj := newObject(t)
 		obj.set16(4, uint16(r.IntN(6)))
 		obj.set16(6, uint16(r.IntN(2)))
+		if n == 0 {
+			// (Not read for an empty table.)
+			table.set32(4, obj.u32(4)&0xFFFF)
+		}
 		a1 := obj.addr(0)
 		if r.IntN(8) == 0 {
 			a1 = 0
@@ -63,7 +65,7 @@ func TestDroppableItems(t *testing.T) {
 			res = append(res, table.u32(12*i+4))
 		}
 	}
-	require.Equal(t, "3be3f8af5ea0659e5f72b1e74552813834719bb2", hashResults(res...))
+	require.Equal(t, "bf83a30ff74535a8ece70611c506d98e4f55a995", hashResults(res...))
 }
 
 func TestTypesByName(t *testing.T) {
