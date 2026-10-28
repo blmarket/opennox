@@ -3,6 +3,8 @@
 
 #include "defs.h"
 
+void sub_479680();
+
 void sub_478730(int* a1);
 void nox_client_tradeXxxBuyAccept_478880(int a1, short a2);
 void sub_4788F0(int a1, int a2);

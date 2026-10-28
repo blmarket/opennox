@@ -3,6 +3,8 @@
 
 #include "defs.h"
 
+int sub_512E80(wchar2_t* a1);
+
 bool nox_script_shouldReadMoreXxx(int fi);
 bool nox_script_shouldReadEvenMoreXxx(int fi);
 

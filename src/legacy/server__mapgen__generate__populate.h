@@ -3,6 +3,9 @@
 
 #include "defs.h"
 
+int sub_4D42C0();
+int sub_5259E0();
+
 void nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(int a1);
 
 #endif // NOX_PORT_SERVER_MAPGEN_GENERATE_POPULATE
