@@ -9,6 +9,7 @@
 #include "GAME4_3.h"
 #include "common__strman.h"
 #include "operators.h"
+#include "server__system__trade.h"
 
 extern uint32_t dword_5d4594_2386552;
 extern uint32_t dword_5d4594_2386548;
@@ -143,18 +144,6 @@ int nox_xxx_servSendShopItems_50F280(int a1, nox_trade_session_t* a2) {
 	result = (int)a2;
 	for (i = a2->shop_items; i; i = i->next) {
 		result = sub_50F2B0(a1, i);
-	}
-	return result;
-}
-
-//----- (0050F370) --------------------------------------------------------
-nox_trade_session_t* nox_xxx_tradeSetPlayer_50F370(nox_trade_session_t* a1, int a2) {
-	nox_trade_session_t* result; // eax
-
-	result = a1;
-	a1->field_0 = 1;
-	if (*(uint8_t*)(a2 + 8) & 4) {
-		*(nox_trade_session_t**)(*(uint32_t*)(a2 + 748) + 280) = a1;
 	}
 	return result;
 }

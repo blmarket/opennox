@@ -545,40 +545,6 @@ uint32_t* sub_4BD470(nox_audio_sample_cache_t* a1, int a2) {
 }
 // 487CF0: using guessed type void  nullsub_10(uint32_t);
 
-//----- (004BD600) --------------------------------------------------------
-int sub_4BD600(nox_audio_sample_cache_t* a1) {
-	int v1; // esi
-
-	v1 = sub_425960((int)a1->list);
-	if (!v1) {
-		return 0;
-	}
-	while (sub_4BD680(v1)) {
-		v1 = sub_425960(v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	sub_4BD690(v1);
-	return 1;
-}
-
-//----- (004BD690) --------------------------------------------------------
-int sub_4BD690(int a1) {
-	uint32_t** i; // esi
-
-	if (*(uint32_t*)(a1 + 4) != a1) {
-		nox_common_list_remove_425920((uint32_t**)a1);
-	}
-	for (i = (uint32_t**)nox_common_list_getNext_425940((int*)(a1 + 32)); i;
-		 i = (uint32_t**)nox_common_list_getNext_425940((int*)(a1 + 32))) {
-		nox_common_list_remove_425920(i);
-		sub_487D60((int)i);
-		sub_4BD300((uint32_t*)(*(nox_audio_sample_cache_t**)(a1 + 52))->field_4, (int)i);
-	}
-	nullsub_9(a1 + 24);
-	return sub_4BD300((uint32_t*)(*(nox_audio_sample_cache_t**)(a1 + 52))->field_8, a1);
-}
 // 487CA0: using guessed type void  nullsub_9(uint32_t);
 
 //----- (004BD720) --------------------------------------------------------
@@ -772,33 +738,6 @@ int sub_4BDB40(int a2) {
 		*(uint32_t*)(a2 + 124) |= 1u;
 	}
 	return result;
-}
-
-//----- (004BDB90) --------------------------------------------------------
-void sub_4BDB90(nox_audio_voice_t* a1, uint32_t* a2) {
-	int v2;       // eax
-	int v3;       // eax
-	uint32_t* v4; // eax
-	int v5;       // eax
-
-	a1->field_288 = a2;
-	if (a2) {
-		v2 = sub_487C80((int)a2);
-		a1->field_292 = v2;
-		if (v2) {
-			a1->field_296 = *(uint32_t*)(v2 + 12);
-			v3 = *(uint32_t*)(v2 + 16);
-			a1->field_300 = v3;
-			a1->field_304 = v3;
-			*a2 = 0;
-		} else {
-			v4 = a1->field_288;
-			a1->field_296 = *v4;
-			v5 = v4[1];
-			a1->field_300 = v5;
-			a1->field_304 = v5;
-		}
-	}
 }
 
 //----- (004BDC10) --------------------------------------------------------

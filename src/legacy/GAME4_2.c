@@ -2087,62 +2087,6 @@ int nox_xxx_genDecorReadDoubleDoor_520AB0(nox_mapgen_decor_t* a1, FILE* a2) {
 	return nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)a1->double_door) != 0;
 }
 
-//----- (00520AD0) --------------------------------------------------------
-int nox_xxx_mapgenCheckSettings_520AD0(int* a1) {
-	nox_mapgen_decor_t* v1; // ecx
-
-	v1 = (nox_mapgen_decor_t*)*a1;
-	a1[2] = 0;
-	a1[3] = 0;
-	a1[4] = 0;
-	a1[5] = 0;
-	a1[6] = 0;
-	for (a1[7] = 0; v1; v1 = v1->next) {
-		if (!v1->occur_constraint) {
-			a1[2] += v1->frequency;
-			a1[3] += v1->frequency;
-			a1[4] += v1->frequency;
-			a1[5] += v1->frequency;
-			a1[6] += v1->frequency;
-			a1[7] += v1->frequency;
-		}
-		if (v1->occur_constraint & 1) {
-			a1[2] += v1->frequency;
-		}
-		if (v1->occur_constraint & 2) {
-			a1[3] += v1->frequency;
-		}
-		if (v1->occur_constraint & 4) {
-			a1[4] += v1->frequency;
-		}
-		if (v1->occur_constraint & 8) {
-			a1[5] += v1->frequency;
-		}
-		if (v1->occur_constraint & 0x10) {
-			a1[6] += v1->frequency;
-		}
-		if (v1->occur_constraint & 0x20) {
-			a1[7] += v1->frequency;
-		}
-	}
-	if (!a1[2]) {
-		return 0;
-	}
-	if (!a1[3]) {
-		return 0;
-	}
-	if (!a1[4]) {
-		return 0;
-	}
-	if (!a1[5]) {
-		return 0;
-	}
-	if (a1[6]) {
-		return a1[7] != 0;
-	}
-	return 0;
-}
-
 //----- (00520BF0) --------------------------------------------------------
 int nox_xxx_genReadPrefab_520BF0(int a1, FILE* a2) {
 	nox_mapgen_prefab_t* v2;  // esi
@@ -2572,18 +2516,6 @@ void nox_xxx_mapgenFreeBuffer_521400() { free(*(void**)&dword_5d4594_2487556); }
 //----- (00521710) --------------------------------------------------------
 nox_mapgen_room_t* nox_xxx_mapGenGetTopRoom_521710() { return *(nox_mapgen_room_t**)&dword_5d4594_2487560; }
 
-//----- (00521720) --------------------------------------------------------
-nox_mapgen_room_t* sub_521720(nox_mapgen_room_t* a1) {
-	nox_mapgen_room_t* result; // eax
-
-	if (a1) {
-		result = a1->next;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (00521730) --------------------------------------------------------
 int nox_xxx_mapGenAddNewRoom_521730(nox_mapgen_room_t* a1) {
 	a1->prev = 0;
@@ -2682,25 +2614,6 @@ int nox_xxx_mapGenSetRoomPos_521880(nox_mapgen_room_t* a1, float2* a2) {
 	a1->pos = *a2;
 	nox_xxx_mapGenRoundFloatToPtr_520DF0(a2, (uint32_t*)&a1->grid_pos);
 	return nox_xxx_mapGenUpdateRoomRect_521850(a1);
-}
-
-//----- (005218B0) --------------------------------------------------------
-int sub_5218B0(nox_mapgen_room_t* a1, int a2) {
-	int v2;                 // edx
-	int v3;                 // esi
-	nox_mapgen_room_t** i; // ecx
-
-	v2 = 0;
-	v3 = a1->links_cnt[a2];
-	if (v3 <= 0) {
-		return 0;
-	}
-	for (i = &a1->links[a2][0]; !*i || (*i)->kind != 1; ++i) {
-		if (++v2 >= v3) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (00521940) --------------------------------------------------------
@@ -4259,64 +4172,6 @@ nox_mapgen_decor_t* sub_524090(nox_mapgen_room_t* a1, int* a2) {
 	return 0;
 }
 // 524300: using guessed type void  nullsub_28(uint32_t);
-
-//----- (00524220) --------------------------------------------------------
-char nox_xxx_mapGenDecorChkLimit_524220(int* a1, nox_mapgen_decor_t* a2) {
-	int i;                  // eax
-	nox_mapgen_decor_t* v3; // edx
-	nox_mapgen_decor_t* v4; // edx
-
-	LOBYTE(i) = a2->occur_limit;
-	if ((uint8_t)i) {
-		LOBYTE(i) = i - 1;
-		a2->occur_limit = i;
-		if (!(uint8_t)i) {
-			if (a2->occur_constraint & 2) {
-				a1[3] -= a2->frequency;
-			}
-			if (a2->occur_constraint & 4) {
-				a1[4] -= a2->frequency;
-			}
-			if (a2->occur_constraint & 8) {
-				a1[5] -= a2->frequency;
-			}
-			if (a2->occur_constraint & 0x10) {
-				a1[6] -= a2->frequency;
-			}
-			i = *a1;
-			v3 = 0;
-			if (*a1) {
-				do {
-					if (i == (int)a2) {
-						break;
-					}
-					v3 = (nox_mapgen_decor_t*)i;
-					i = (int)((nox_mapgen_decor_t*)i)->next;
-				} while (i);
-			}
-			if (v3) {
-				i = (int)a2->next;
-				v3->next = (nox_mapgen_decor_t*)i;
-			} else {
-				*a1 = (int)a2->next;
-			}
-			v4 = (nox_mapgen_decor_t*)*a1;
-			if (*a1) {
-				for (i = (int)v4->next; i; i = (int)((nox_mapgen_decor_t*)i)->next) {
-					v4 = (nox_mapgen_decor_t*)i;
-				}
-				v4->next = a2;
-				a2->next = 0;
-				a2->field_66 = 1;
-			} else {
-				*a1 = (int)a2;
-				a2->next = 0;
-				a2->field_66 = 1;
-			}
-		}
-	}
-	return i;
-}
 
 //----- (00524310) --------------------------------------------------------
 int nox_xxx_mapGenMakeRooms_524310(int a1) {

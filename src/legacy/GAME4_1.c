@@ -2055,21 +2055,6 @@ int sub_50F450(int a1) {
 	return nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v4, 2, 0, 1);
 }
 
-//----- (0050F490) --------------------------------------------------------
-int sub_50F490(nox_trade_session_t* a1, int a2) {
-	int result; // eax
-
-	result = a2;
-	a1->field_0 = 0;
-	if (*(uint8_t*)(a2 + 8) & 4) {
-		result = *(uint32_t*)(a2 + 748);
-		if (*(nox_trade_session_t**)(result + 280) == a1) {
-			*(uint32_t*)(result + 280) = 0;
-		}
-	}
-	return result;
-}
-
 //----- (0050F4C0) --------------------------------------------------------
 void nox_xxx_shopExit_50F4C0(nox_trade_session_t* a1) {
 	int v1; // eax
@@ -2367,27 +2352,6 @@ uint32_t* sub_50FB90(nox_trade_session_t* a1) {
 	return result;
 }
 
-//----- (0050FD20) --------------------------------------------------------
-int sub_50FD20(nox_trade_session_t* a1, int a2) {
-	int v2;               // edx
-	nox_trade_item_t* v3; // ecx
-	int result;           // eax
-	int v5;               // edx
-
-	if (a1->player1 == a2) {
-		v2 = a1->gold_obj1;
-		v3 = a1->offer1;
-	} else {
-		v2 = a1->gold_obj2;
-		v3 = a1->offer2;
-	}
-	for (result = **(uint32_t**)(v2 + 692); v3; result += v5) {
-		v5 = v3->cost;
-		v3 = v3->next;
-	}
-	return result;
-}
-
 //----- (0050FE20) --------------------------------------------------------
 int nox_xxx_tradeP2PAddOfferMB_50FE20(nox_trade_session_t* a1, int a2) {
 	nox_trade_item_t* v2; // edi
@@ -2473,23 +2437,6 @@ int sub_50FF90(int a1, int a2, int a3) {
 	v4 = *(uint32_t*)(a1 + 748);
 	LOWORD(v6) = 1481;
 	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064), (int)&v6, 4, 0, 1);
-}
-
-//----- (0050FFE0) --------------------------------------------------------
-nox_trade_item_t* sub_50FFE0(nox_trade_item_t* a1, int a2) {
-	nox_trade_item_t* result; // eax
-
-	result = a1;
-	if (!a1) {
-		return 0;
-	}
-	while (*(uint32_t*)((int)result->item + 36) != a2) {
-		result = result->next;
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
 }
 
 //----- (00510000) --------------------------------------------------------
@@ -2731,28 +2678,6 @@ void nox_xxx_shopCancelSession_510DC0(void* a1p) {
 	} else {
 		sub_50F3A0(a1);
 	}
-}
-
-//----- (00510DE0) --------------------------------------------------------
-int sub_510DE0(int a1, int a2) {
-	nox_trade_session_t* v2; // eax
-	nox_trade_item_t* v3;    // eax
-
-	v2 = *(nox_trade_session_t**)(*(uint32_t*)(a1 + 748) + 280);
-	if (!v2) {
-		return 0;
-	}
-	v3 = v2->shop_items;
-	if (!v3) {
-		return 0;
-	}
-	while (*(uint32_t*)((int)v3->item + 36) != a2) {
-		v3 = v3->next;
-		if (!v3) {
-			return 0;
-		}
-	}
-	return (int)v3->item;
 }
 
 //----- (00510E20) --------------------------------------------------------
