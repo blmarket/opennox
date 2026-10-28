@@ -132,11 +132,13 @@ func TestPolygonsReset(t *testing.T) {
 					if own {
 						v = uint32(newOwned(8).addr(0))
 					} else {
-						v = 0x12340000 + uint32(i)
+						v = 0x100 + uint32(i)
 					}
 				case 2:
+					// (The values of the first page cannot be Go pointers, which the Go code
+					// cannot return to C.)
 					if !own {
-						v = r.Uint32()
+						v = 1 + uint32(r.IntN(0xFFE))
 					}
 				}
 				polys.set32(140*i+off, v)
