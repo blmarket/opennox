@@ -3,6 +3,8 @@
 
 #include "defs.h"
 
+void nox_xxx_mapSwitchLevel_4D12E0_tileFree();
+
 int nox_xxx_updDrawDBall_4CDF80(int a1, int a2);
 int sub_4CE0A0(int a1, int a2);
 int nox_xxx_updDrawCloud_4CE1D0(int a1, int a2);
