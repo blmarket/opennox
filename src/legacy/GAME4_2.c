@@ -2703,15 +2703,6 @@ int sub_5218B0(nox_mapgen_room_t* a1, int a2) {
 	return 1;
 }
 
-//----- (00521900) --------------------------------------------------------
-int sub_521900(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, int a3) {
-	if (a1->links_cnt[a3] >= 8u) {
-		return 0;
-	}
-	a1->links[a3][a1->links_cnt[a3]++] = a2;
-	return 1;
-}
-
 //----- (00521940) --------------------------------------------------------
 nox_mapgen_room_t* nox_xxx_mapGenMakeRoomStruct_521940(int a1, int a2) {
 	nox_mapgen_room_t* result; // eax
@@ -2802,37 +2793,6 @@ int sub_521A70(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, int a3) {
 	sub_521900(a1, a2, a3);
 	v3 = sub_523960(a3);
 	return sub_521900(a2, a1, v3);
-}
-
-//----- (00521AA0) --------------------------------------------------------
-int sub_521AA0(nox_mapgen_room_t* a1, int a2) {
-	int v2; // eax
-
-	if (a1->kind == 1) {
-		return 0;
-	}
-	switch (a1->kind) {
-	case 2:
-		v2 = 1;
-		break;
-	case 3:
-		v2 = 0;
-		break;
-	case 4:
-		v2 = 3;
-		break;
-	case 5:
-		v2 = 2;
-		break;
-	default:
-		v2 = (int)a1;
-		break;
-	}
-	if (a2 != v2) {
-		return 0;
-	} else {
-		return 1;
-	}
 }
 
 //----- (00521B00) --------------------------------------------------------
@@ -3205,23 +3165,6 @@ uint32_t* nox_xxx_mapGenMakeEnchantedItem_5221A0(char* a1, nox_mapgen_itemSet_t*
 		nox_xxx_modifSetItemAttrs_4E4990((int)v7, (int*)v13);
 	}
 	return v7;
-}
-
-//----- (00522300) --------------------------------------------------------
-uint32_t* sub_522300(int a1, uint32_t* a2) {
-	uint32_t* result; // eax
-	int v3;           // edx
-
-	result = a2;
-	a2[125] = 0;
-	a2[124] = *(uint32_t*)(a1 + 504);
-	v3 = *(uint32_t*)(a1 + 504);
-	if (v3) {
-		*(uint32_t*)(v3 + 500) = a2;
-	}
-	*(uint32_t*)(a1 + 504) = a2;
-	a2[123] = a1;
-	return result;
 }
 
 //----- (00522340) --------------------------------------------------------
@@ -3948,50 +3891,8 @@ void nox_xxx_sendArrowTrapFX_5238A0(float* a1, char a2) {
 	nox_xxx_netSendFxAllCli_523030((float2*)a1, v5, 6);
 }
 
-//----- (005238F0) --------------------------------------------------------
-int nox_xxx_mapGenCheckRoomType_5238F0(nox_mapgen_room_t* a1) {
-	int v1; // eax
-
-	v1 = a1->kind;
-	return a1->kind == 2 || v1 == 3 || v1 == 4 || v1 == 5;
-}
-
-//----- (00523920) --------------------------------------------------------
-int sub_523920(int a1) {
-	switch (a1) {
-	case 2:
-		return 0;
-	case 3:
-		return 1;
-	case 4:
-		return 2;
-	}
-	return a1 != 5 ? 0 : 3;
-}
-
 //----- (00523960) --------------------------------------------------------
 int sub_523960(int a1) { return *getMemU32Ptr(0x587000, 254952 + 4 * a1); }
-
-//----- (00523970) --------------------------------------------------------
-int sub_523970(int a1) {
-	int result; // eax
-
-	switch (a1) {
-	case 2:
-		result = 3;
-		break;
-	case 3:
-		result = 2;
-		break;
-	case 5:
-		result = 1;
-		break;
-	default:
-		result = 0;
-		break;
-	}
-	return result;
-}
 
 //----- (005239B0) --------------------------------------------------------
 int sub_5239B0(int a1) {
@@ -4358,25 +4259,6 @@ nox_mapgen_decor_t* sub_524090(nox_mapgen_room_t* a1, int* a2) {
 	return 0;
 }
 // 524300: using guessed type void  nullsub_28(uint32_t);
-
-//----- (005241C0) --------------------------------------------------------
-int nox_xxx_mapGenDecorChkConstaint_5241C0(nox_mapgen_decor_t* a1, nox_mapgen_room_t* a2) {
-	unsigned char v2; // al
-
-	v2 = a1->occur_constraint;
-	return *(uint8_t*)&a2->field_364 & v2 || !v2;
-}
-
-//----- (005241F0) --------------------------------------------------------
-int nox_xxx_mapGenChkDecorFillsRoom_5241F0(nox_mapgen_decor_t* a1, nox_mapgen_room_t* a2) {
-	int v2; // eax
-
-	v2 = a2->width;
-	if (v2 <= a2->height) {
-		v2 = a2->height;
-	}
-	return v2 >= a1->room_size_min && v2 <= a1->room_size_max;
-}
 
 //----- (00524220) --------------------------------------------------------
 char nox_xxx_mapGenDecorChkLimit_524220(int* a1, nox_mapgen_decor_t* a2) {
@@ -7189,31 +7071,6 @@ short sub_528030(int a1) {
 	return result;
 }
 
-//----- (00528190) --------------------------------------------------------
-int nox_xxx_checkIsKillable_528190(nox_object_t* a1p) {
-	int a1 = a1p;
-	uint16_t* v1; // eax
-	bool v2;      // zf
-
-	v1 = *(uint16_t**)(a1 + 556);
-	if (!v1) {
-		return 0;
-	}
-	if (*v1) {
-		v2 = v1[2] == 0;
-		if (v1[2]) {
-			return 1;
-		}
-	} else {
-		v2 = v1[2] == 0;
-	}
-	if (v2) {
-		return 1;
-	} else {
-		return 0;
-	}
-}
-
 //----- (005281D0) --------------------------------------------------------
 int nox_xxx_frameCounterSetCopyToNextFrame_5281D0() {
 	int result; // eax
@@ -7542,27 +7399,6 @@ int sub_528910(int a1, int a2) {
 		result = nox_xxx_aiLostSight_528560(a1, result);
 	}
 	return result;
-}
-
-//----- (00528950) --------------------------------------------------------
-int sub_528950(int a1, int a2) {
-	int v2;      // ecx
-	int v3;      // eax
-	int v4;      // edx
-	uint32_t* i; // ecx
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v3 = 0;
-	v4 = *(unsigned char*)(v2 + 1129);
-	if (v4 <= 0) {
-		return 0;
-	}
-	for (i = (uint32_t*)(v2 + 1132); *i != a2; ++i) {
-		if (++v3 >= v4) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (00528990) --------------------------------------------------------
@@ -8476,19 +8312,6 @@ LABEL_67:
 }
 // 529CE0: using guessed type char var_100[256];
 
-//----- (0052A420) --------------------------------------------------------
-int nox_xxx_AssignIfGreater_52A420(int* a1, int a2) {
-	int result; // eax
-
-	result = a2 + *a1;
-	if (result >= 1) {
-		*a1 = result;
-	} else {
-		*a1 = 1;
-	}
-	return result;
-}
-
 //----- (0052A440) --------------------------------------------------------
 int sub_52A440(int a1, int a2, int a3) {
 	int v3;        // eax
@@ -9158,43 +8981,6 @@ LABEL_156:
 // 52B1CD: variable 'v21' is possibly undefined
 // 52ADE0: using guessed type char var_200[256];
 // 52ADE0: using guessed type char var_100[256];
-
-//----- (0052BA70) --------------------------------------------------------
-int sub_52BA70(int a1) {
-	int result; // eax
-	int v2;     // edi
-	int v3;     // esi
-	int v4;     // ecx
-	int v5;     // edx
-
-	result = a1;
-	v2 = 0;
-	v3 = 0;
-	if (a1) {
-		for (result = *(uint32_t*)(a1 + 504); result; result = *(uint32_t*)(result + 496)) {
-			v4 = *(uint32_t*)(result + 16);
-			if (v4 & 0x100) {
-				v5 = *(uint32_t*)(result + 8);
-				if (v5 & 0x1001000 && *(uint32_t*)(result + 12) & 0x7FFE40C) {
-					if (v3 == 1) {
-						BYTE1(v4) &= 0xFEu;
-						*(uint32_t*)(result + 16) = v4;
-					} else {
-						v2 = 1;
-					}
-				} else if (v5 & 0x2000000 && *(uint8_t*)(result + 12) & 2) {
-					if (v2 == 1) {
-						BYTE1(v4) &= 0xFEu;
-						*(uint32_t*)(result + 16) = v4;
-					} else {
-						v3 = 1;
-					}
-				}
-			}
-		}
-	}
-	return result;
-}
 
 //----- (0052BAF0) --------------------------------------------------------
 int sub_52BAF0(int a1) {
@@ -10420,18 +10206,6 @@ short nox_xxx_equakeDamage_52DEC0(int a1, int a2) {
 	return v3;
 }
 
-//----- (0052E020) --------------------------------------------------------
-unsigned int nox_xxx_isObjectMovable_52E020(int a1) {
-	unsigned int result; // eax
-
-	if (*(uint32_t*)(a1 + 16) & 0x8068) {
-		result = 0;
-	} else {
-		result = ((unsigned int)~*(uint32_t*)(a1 + 8) >> 22) & 1;
-	}
-	return result;
-}
-
 //----- (0052E040) --------------------------------------------------------
 void nox_xxx_mapPushUnitsAround_52E040(void* a1p, float a2, float a3p, float a4, nox_object_t* a5p, int a6, int a7) {
 	int a1 = a1p;
@@ -11485,20 +11259,6 @@ int nox_xxx_castShield1_52F5A0(uint32_t* a1) {
 	v6 = nox_xxx_gamedataGetFloatTable_419D70("ShieldHealth", v4);
 	a1[18] = nox_float2int(v6);
 	return 0;
-}
-
-//----- (0052F650) --------------------------------------------------------
-int sub_52F650(int a1) {
-	int v1;     // eax
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 48);
-	if (v1) {
-		result = (*(uint32_t*)(v1 + 16) & 0x8020) != 0;
-	} else {
-		result = 1;
-	}
-	return result;
 }
 
 //----- (0052F670) --------------------------------------------------------

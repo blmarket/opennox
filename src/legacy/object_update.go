@@ -196,7 +196,7 @@ func Sub_4F9E10(a1 *server.Object) int {
 	return int(C.sub_4F9E10(asObjectC(a1)))
 }
 func Sub_4F9A80(a1 *server.Object) int {
-	return int(C.sub_4F9A80(asObjectC(a1)))
+	return int(sub_4F9A80(asObjectC(a1)))
 }
 func Nox_xxx_monsterTestBlockShield_533E70(a1 *server.Object) int {
 	return int(C.nox_xxx_monsterTestBlockShield_533E70(asObjectC(a1)))

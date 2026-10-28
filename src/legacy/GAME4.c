@@ -1122,23 +1122,6 @@ int nox_xxx_XFerRewardMarker_4F74D0(int* a1) {
 }
 // 4F74D0: using guessed type char var_100[256];
 
-//----- (004F7920) --------------------------------------------------------
-int nox_xxx_equipedItemByCode_4F7920(int a1, int a2) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 504);
-	if (!result) {
-		return 0;
-	}
-	while (*(uint32_t*)(result + 36) != a2) {
-		result = *(uint32_t*)(result + 496);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (004F7950) --------------------------------------------------------
 void sub_4F7950(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -1390,32 +1373,6 @@ int nox_xxx_checkWinkFlags_4F7DF0(nox_object_t* a1p) {
 	return 1;
 }
 
-//----- (004F7E80) --------------------------------------------------------
-int nox_xxx_weaponGetStaminaByType_4F7E80(int a1) {
-	if (a1 & 0x200) {
-		return 70;
-	}
-	if (a1 & 0x4000) {
-		return 100;
-	}
-	if (a1 & 0x800) {
-		return 50;
-	}
-	if (a1 & 0x100) {
-		return 45;
-	}
-	if (a1 & 0x1000) {
-		return 75;
-	}
-	if (a1 & 0x2000) {
-		return 100;
-	}
-	if (a1 & 0x7FF8000) {
-		return 45;
-	}
-	return (a1 & 0x400) != 0 ? 75 : 10;
-}
-
 //----- (004F7EF0) --------------------------------------------------------
 short nox_xxx_playerRespawn_4F7EF0(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -1498,11 +1455,6 @@ int sub_4F80C0(int a1, float2* a3) {
 		--v2;
 	} while (v2);
 	return result;
-}
-
-//----- (004F9A80) --------------------------------------------------------
-int sub_4F9A80(nox_object_t* a1) {
-	return *(uint32_t*)(*(uint32_t*)((int)a1 + 748) + 4 * *(unsigned char*)(*(uint32_t*)((int)a1 + 748) + 181) + 168) != 0;
 }
 
 //----- (004F9AB0) --------------------------------------------------------
@@ -1670,26 +1622,6 @@ int sub_4F9E10(nox_object_t* a1p) {
 	}
 	nox_xxx_playerCameraFollow_4E6060(a1, v1);
 	return 1;
-}
-
-//----- (004F9FD0) --------------------------------------------------------
-int nox_xxx_unitGetStrength_4F9FD0(int a1) {
-	int v1; // ecx
-
-	if (!a1) {
-		return 0;
-	}
-	v1 = *(uint32_t*)(a1 + 8);
-	if (v1 & 4) {
-		return *(uint32_t*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2239);
-	}
-	if (!(v1 & 2)) {
-		return 0;
-	}
-	if (*(uint8_t*)(a1 + 12) & 0x10) {
-		return *(unsigned char*)(*(uint32_t*)(a1 + 748) + 1324);
-	}
-	return 30;
 }
 
 //----- (004FA280) --------------------------------------------------------
@@ -1901,22 +1833,6 @@ void nox_object_setGold_4FA620(nox_object_t* a1p, int a2) {
 	}
 }
 
-//----- (004FA6B0) --------------------------------------------------------
-int nox_xxx_playerGetGold_4FA6B0(int a1) { return *(uint32_t*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2164); }
-
-//----- (004FA6D0) --------------------------------------------------------
-int nox_object_getGold_4FA6D0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result; // eax
-
-	if (a1 && *(uint8_t*)(a1 + 8) & 4) {
-		result = *(uint32_t*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2164);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004FA700) --------------------------------------------------------
 int nox_xxx_playerBotCreate_4FA700(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -2058,38 +1974,6 @@ int nox_xxx_playerBotCreate_4FA700(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (004FAAC0) --------------------------------------------------------
-char nox_xxx_mobMorphFromPlayer_4FAAC0(uint32_t* a1) {
-	int v1; // eax
-	int v2; // edx
-
-	v1 = a1[2];
-	if (v1 & 4) {
-		LOBYTE(v1) = v1 & 0xFB | 2;
-		v2 = *(uint32_t*)(a1[187] + 292);
-		a1[2] = v1;
-		a1[187] = v2;
-		a1[3] = 16;
-	}
-	return v1;
-}
-
-//----- (004FAAF0) --------------------------------------------------------
-char nox_xxx_mobMorphToPlayer_4FAAF0(uint32_t* a1) {
-	int v1; // eax
-	int v2; // edx
-
-	v1 = a1[2];
-	if (v1 & 2) {
-		LOBYTE(v1) = v1 & 0xFD | 4;
-		v2 = *(uint32_t*)(a1[187] + 2180);
-		a1[2] = v1;
-		a1[187] = v2;
-		a1[3] = 0;
-	}
-	return v1;
-}
-
 //----- (004FAB20) --------------------------------------------------------
 int nox_xxx_updatePlayerMonsterBot_4FAB20(uint32_t* a1) {
 	int v1;     // edi
@@ -2120,59 +2004,6 @@ int nox_xxx_updatePlayerMonsterBot_4FAB20(uint32_t* a1) {
 		}
 	} else {
 		a1[186] = nox_xxx_updatePlayer_4F8100;
-	}
-	return result;
-}
-
-//----- (004FABC0) --------------------------------------------------------
-char nox_xxx_monsterActionToPlrState_4FABC0(int a1) {
-	int v1;      // ecx
-	char v2;     // al
-	char result; // al
-
-	v1 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 292);
-	v2 = *(uint8_t*)(v1 + 544);
-	if (v2 == -1) {
-		return 13;
-	}
-	switch (*(uint32_t*)(v1 + 24 * (v2 + 23))) {
-	case 7:
-	case 8:
-	case 0xA:
-	case 0xD:
-	case 0x1D:
-		result = (*(uint32_t*)(v1 + 1440) & 0x4000) != 0 ? 5 : 0;
-		break;
-	case 9:
-		result = 0;
-		break;
-	case 0x10:
-	case 0x11:
-		result = 1;
-		break;
-	case 0x12:
-	case 0x13:
-	case 0x14:
-		result = 2;
-		break;
-	case 0x15:
-	case 0x17:
-		result = 16;
-		break;
-	case 0x16:
-		result = 17;
-		break;
-	case 0x18:
-		result = 5;
-		break;
-	case 0x1E:
-		result = 3;
-		break;
-	case 0x1F:
-		result = 4;
-		break;
-	default:
-		return 13;
 	}
 	return result;
 }
@@ -3528,14 +3359,6 @@ int sub_4FF2D0(int a1, int a2) {
 	return result;
 }
 
-//----- (004FF350) --------------------------------------------------------
-int nox_xxx_testUnitBuffs_4FF350(nox_object_t* unit, char buff) {
-	if ((!unit) || (buff < 0) || (buff >= 32)) {
-		return 0;
-	}
-	return ((1 << buff) & unit->buffs) != 0;
-}
-
 //----- (004FF380) --------------------------------------------------------
 void nox_xxx_buffApplyTo_4FF380(nox_object_t* unit, int buff, short dur, char power) {
 	int a1 = unit;
@@ -3585,21 +3408,6 @@ void nox_xxx_buffApplyTo_4FF380(nox_object_t* unit, int buff, short dur, char po
 			nox_xxx_aud_501960(v6, unit, 0, 0);
 		}
 	}
-}
-
-//----- (004FF550) --------------------------------------------------------
-int nox_xxx_unitGetBuffTimer_4FF550(nox_object_t* unit, int buff) {
-	if ((!unit) || (buff < 0) || (buff >= 32)) {
-		return 0;
-	}
-	return unit->buffs_dur[buff]; }
-
-//----- (004FF570) --------------------------------------------------------
-char nox_xxx_buffGetPower_4FF570(nox_object_t* unit, int buff) {
-	if ((!unit) || (buff < 0) || (buff >= 32)) {
-		return 0;
-	}
-	return unit->buffs_power[buff];
 }
 
 //----- (004FF580) --------------------------------------------------------
@@ -5476,30 +5284,8 @@ int sub_504980() {
 	return result;
 }
 
-//----- (005049C0) --------------------------------------------------------
-int sub_5049C0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint32_t*)(a1 + 444);
-	}
-	return result;
-}
-
 //----- (005049D0) --------------------------------------------------------
 void* sub_5049D0() { return dword_5d4594_1599540; }
-
-//----- (005049E0) --------------------------------------------------------
-int sub_5049E0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint32_t*)(a1 + 4);
-	}
-	return result;
-}
 
 //----- (00504A10) --------------------------------------------------------
 int sub_504A10(int a1) {

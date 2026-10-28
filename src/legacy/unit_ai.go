@@ -189,7 +189,7 @@ func Nox_xxx_mobSearchEdible_544A00(a1 *server.Object, a2 float32) int {
 	return int(C.nox_xxx_mobSearchEdible_544A00(asObjectC(a1), C.float(a2)))
 }
 func Nox_xxx_weaponGetStaminaByType_4F7E80(a1 int) int {
-	return int(C.nox_xxx_weaponGetStaminaByType_4F7E80(C.int(a1)))
+	return int(nox_xxx_weaponGetStaminaByType_4F7E80(C.int(a1)))
 }
 func Nox_xxx_mobGetMoveAttemptTime_534810(a1 *server.Object) int {
 	return int(C.nox_xxx_mobGetMoveAttemptTime_534810(asObjectC(a1)))
@@ -198,7 +198,7 @@ func Nox_xxx_unitIsDangerous_547120(a1 *server.Object, a2 *server.Object) {
 	C.nox_xxx_unitIsDangerous_547120(asObjectC(a1), asObjectC(a2))
 }
 func Nox_xxx_checkIsKillable_528190(a1 *server.Object) int {
-	return int(C.nox_xxx_checkIsKillable_528190(asObjectC(a1)))
+	return int(nox_xxx_checkIsKillable_528190(asObjectC(a1)))
 }
 func Nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 unsafe.Pointer, a2 int) *Nox_player_polygon_check_data {
 	return (*Nox_player_polygon_check_data)(unsafe.Pointer(C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(a1), C.int(a2))))
