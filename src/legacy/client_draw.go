@@ -117,16 +117,16 @@ func Sub_49A6A0(vp *noxrender.Viewport, dr *client.Drawable) {
 	C.sub_49A6A0((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(dr.C()))
 }
 func Nox_xxx_sprite_4756E0_drawable(dr *client.Drawable) int {
-	return int(C.nox_xxx_sprite_4756E0_drawable((*nox_drawable)(dr.C())))
+	return int(nox_xxx_sprite_4756E0_drawable((*nox_drawable)(dr.C())))
 }
 func Nox_xxx_sprite_475740_drawable(dr *client.Drawable) int {
-	return int(C.nox_xxx_sprite_475740_drawable((*nox_drawable)(dr.C())))
+	return int(nox_xxx_sprite_475740_drawable((*nox_drawable)(dr.C())))
 }
 func Nox_xxx_sprite_4757A0_drawable(dr *client.Drawable) int {
-	return int(C.nox_xxx_sprite_4757A0_drawable((*nox_drawable)(dr.C())))
+	return int(nox_xxx_sprite_4757A0_drawable((*nox_drawable)(dr.C())))
 }
 func Sub_4757D0_drawable(dr *client.Drawable) int {
-	return int(C.sub_4757D0_drawable((*nox_drawable)(dr.C())))
+	return int(sub_4757D0_drawable((*nox_drawable)(dr.C())))
 }
 func Nox_xxx_tileDrawImpl_4826A0(vp *noxrender.Viewport) {
 	C.nox_xxx_tileDrawImpl_4826A0((*nox_draw_viewport_t)(vp.C()))

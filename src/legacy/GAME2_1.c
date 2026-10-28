@@ -960,47 +960,6 @@ int sub_461F90(int a1) {
 	}
 }
 
-//----- (004622E0) --------------------------------------------------------
-int sub_4622E0(int a1) {
-	int v1;     // edi
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 112);
-	if (*(uint32_t*)(a1 + 112) & 0x1000000 && *(uint8_t*)(a1 + 116) & 2) {
-		return 0;
-	}
-	if (!(v1 & 0x2000000) || (result = 1, !(*(uint8_t*)(a1 + 116) & 1))) {
-		if (v1 & 0x2000000) {
-			if (*(uint32_t*)(a1 + 116) & 0x144) {
-				return 2;
-			}
-			if (*(uint8_t*)(a1 + 116) & 0x90) {
-				return 3;
-			}
-			if (*(uint8_t*)(a1 + 116) & 0x20) {
-				return 4;
-			}
-			if (*(uint8_t*)(a1 + 116) & 2) {
-				return 8;
-			}
-			if (*(uint8_t*)(a1 + 116) & 8) {
-				return 5;
-			}
-		}
-		if (*(uint32_t*)(a1 + 112) & 0x1000000) {
-			if (*(uint8_t*)(a1 + 116) & 4) {
-				return 8;
-			}
-			return 7;
-		}
-		if (v1 & 0x1000) {
-			return 7;
-		}
-		result = 9;
-	}
-	return result;
-}
-
 //----- (004623B0) --------------------------------------------------------
 int nox_xxx_clientEquip_4623B0(int a1) {
 	char v3[3]; // [esp+0h] [ebp-4h]
@@ -1643,9 +1602,6 @@ int sub_464770(int a1, int a2, unsigned int a3) {
 	return result;
 }
 
-//----- (00464B40) --------------------------------------------------------
-int sub_464B40(int a1, int a2) { return a1 >= 0 && a1 < 4 && a2 >= 0 && a2 < 21; }
-
 //----- (00464B70) --------------------------------------------------------
 int nox_xxx_clientDequip_464B70(int a1) {
 	char v3[3]; // [esp+0h] [ebp-4h]
@@ -1653,12 +1609,6 @@ int nox_xxx_clientDequip_464B70(int a1) {
 	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeCli_578B00(a1);
 	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 3);
 }
-
-//----- (00464BA0) --------------------------------------------------------
-int nox_xxx_XorEaxEaxSub_464BA0() { return 0; }
-
-//----- (00464BB0) --------------------------------------------------------
-int nox_xxx_inventoryWndProc_464BB0(int a1, int a2) { return a2 != 8 && a2 != 12 && a2 != 16; }
 
 // 464C71: variable 'v4' is possibly undefined
 // 464C8B: variable 'v5' is possibly undefined
@@ -1990,9 +1940,6 @@ int nox_xxx_wndCreateInventoryMB_465E00() {
 
 	return dword_5d4594_1062456;
 }
-
-//----- (004661C0) --------------------------------------------------------
-int nox_xxx_movEax1Sub_4661C0() { return 1; }
 
 //----- (00466220) --------------------------------------------------------
 int sub_466220(int a1, int a2, int* a3, int a4) {
@@ -3223,68 +3170,6 @@ int sub_46A860() {
 	return result;
 }
 
-//----- (0046A8A0) --------------------------------------------------------
-int nox_xxx_wndRetNULL_46A8A0() { return 0; }
-
-//----- (0046A8B0) --------------------------------------------------------
-int nox_xxx_wndRetNULL_0_46A8B0() { return 0; }
-
-//----- (0046AE10) --------------------------------------------------------
-int sub_46AE10(int a1, int a2) {
-	int result; // eax
-	int v3;     // ecx
-
-	result = a1;
-	if (a1) {
-		v3 = *(uint32_t*)(a1 + 36);
-		if (a2) {
-			*(uint32_t*)(a1 + 36) = v3 | 2;
-		} else {
-			*(uint32_t*)(a1 + 36) = v3 & 0xFFFFFFFD;
-		}
-	}
-	return result;
-}
-
-//----- (0046AE40) --------------------------------------------------------
-int nox_xxx_wndSetOffsetMB_46AE40(int a1, int a2, int a3) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		*(uint32_t*)(a1 + 96) = a2;
-		*(uint32_t*)(a1 + 100) = a3;
-	}
-	return result;
-}
-
-//----- (0046AE60) --------------------------------------------------------
-int nox_xxx_wndSetIcon_46AE60(int a1, int a2) {
-	if (!a1) {
-		return -2;
-	}
-	*(uint32_t*)(a1 + 60) = a2;
-	return 0;
-}
-
-//----- (0046AEA0) --------------------------------------------------------
-int nox_xxx_wndSetIconLit_46AEA0(int a1, int a2) {
-	if (!a1) {
-		return -2;
-	}
-	*(uint32_t*)(a1 + 76) = a2;
-	return 0;
-}
-
-//----- (0046AEC0) --------------------------------------------------------
-int sub_46AEC0(int a1, int a2) {
-	if (!a1) {
-		return -2;
-	}
-	*(uint32_t*)(a1 + 92) = a2;
-	return 0;
-}
-
 //----- (0046AEE0) --------------------------------------------------------
 int sub_46AEE0(int a1, int a2) {
 	nox_window_call_field_94(a1, 16385, a2, 0);
@@ -3310,18 +3195,6 @@ wchar2_t* sub_46AF00(void* a1p) {
 	}
 }
 
-//----- (0046AF40) --------------------------------------------------------
-void* sub_46AF40(void* a1p) {
-	int a1 = a1p;
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint32_t*)(a1 + 236);
-	}
-	return result;
-}
-
 //----- (0046AF80) --------------------------------------------------------
 int nox_gui_windowCopyDrawData_46AF80(nox_window* win, const void* p) {
 	if (!win) {
@@ -3331,59 +3204,6 @@ int nox_gui_windowCopyDrawData_46AF80(nox_window* win, const void* p) {
 		return -3;
 	}
 	memcpy(&win->draw_data, p, sizeof(nox_window_data));
-	return 0;
-}
-
-//----- (0046B630) --------------------------------------------------------
-nox_window* sub_46B630(nox_window* a1p, int a2, int a3) {
-	int a1 = a1p;
-	int result;   // eax
-	int i;        // esi
-	uint32_t* v5; // ecx
-	int v6;       // edx
-	int j;        // edi
-
-	result = a1;
-	if (a1) {
-	LABEL_2:
-		for (i = *(uint32_t*)(result + 400); i; i = *(uint32_t*)(i + 388)) {
-			v5 = *(uint32_t**)(i + 396);
-			v6 = *(uint32_t*)(i + 16);
-			for (j = *(uint32_t*)(i + 20); v5; v5 = (uint32_t*)v5[99]) {
-				v6 += v5[4];
-				j += v5[5];
-			}
-			if (a2 >= v6 && a2 <= v6 + *(uint32_t*)(i + 8) && a3 >= j && a3 <= j + *(uint32_t*)(i + 12) &&
-				!(*(uint8_t*)(i + 4) & 0x10)) {
-				result = i;
-				goto LABEL_2;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (0046C2A0) --------------------------------------------------------
-int nox_xxx_wnd_46C2A0(nox_window* a1p) {
-	int a1 = a1p;
-	int v2; // eax
-
-	if (!a1) {
-		return 1;
-	}
-	if (*(uint8_t*)(a1 + 4) & 0x10) {
-		return 1;
-	}
-	v2 = *(uint32_t*)(a1 + 396);
-	if (v2) {
-		while (!(*(uint8_t*)(v2 + 4) & 0x10)) {
-			v2 = *(uint32_t*)(v2 + 396);
-			if (!v2) {
-				return 0;
-			}
-		}
-		return 1;
-	}
 	return 0;
 }
 
@@ -3862,12 +3682,6 @@ char* sub_46E4E0() {
 	}
 	return result;
 }
-
-//----- (0046F060) --------------------------------------------------------
-int sub_46F060() { return 0; }
-
-//----- (0046F070) --------------------------------------------------------
-int nox_xxx_Proc_46F070() { return 0; }
 
 //----- (0046FAE0) --------------------------------------------------------
 void sub_46FAE0() {
@@ -5608,26 +5422,6 @@ int sub_473960() {
 	return result;
 }
 
-//----- (004739E0) --------------------------------------------------------
-int sub_4739E0(uint32_t* a1, int2* a2, int2* a3) {
-	int result; // eax
-
-	a3->field_0 = a2->field_0 + *a1 - a1[4];
-	result = a2->field_4;
-	a3->field_4 = result + a1[1] - a1[5];
-	return result;
-}
-
-//----- (00473A10) --------------------------------------------------------
-int sub_473A10(uint32_t* a1, int2* a2, uint32_t* a3) {
-	int result; // eax
-
-	*a3 = a2->field_0 + a1[4] - *a1;
-	result = a2->field_4;
-	a3[1] = result + a1[5] - a1[1];
-	return result;
-}
-
 //----- (00473C10) --------------------------------------------------------
 uint32_t nox_xxx_wallFlags(int i);
 void nox_xxx_drawWalls_473C10(nox_draw_viewport_t* vp, void* data) {
@@ -6104,89 +5898,6 @@ LABEL_9:
 		}
 	}
 	return 0;
-}
-
-//----- (004756E0) --------------------------------------------------------
-int nox_xxx_sprite_4756E0_drawable(nox_drawable* dr) {
-	uint32_t* a1 = dr;
-	int result;           // eax
-	int (*v2)(int*, int); // esi
-	int v3;               // edx
-	int v4;               // ecx
-
-	result = 0;
-	v2 = (int (*)(int*, int))a1[75];
-	if (v2) {
-		v3 = a1[30];
-		v4 = a1[28];
-		if (!(v3 & 0x1000) && v3 & 1 && (v2 == nox_thing_static_draw || v2 == nox_thing_static_random_draw) &&
-			!(v4 & 0x80800000) && (v3 & 0x48 || v4 & 0x400000) && !(v3 & 0x800)) {
-			result = 1;
-		}
-	}
-	return result;
-}
-
-//----- (00475740) --------------------------------------------------------
-int nox_xxx_sprite_475740_drawable(nox_drawable* dr) {
-	uint32_t* a1 = dr;
-	int result;           // eax
-	int (*v2)(int*, int); // edx
-	int v3;               // ebx
-	int v4;               // ecx
-
-	result = 0;
-	v2 = (int (*)(int*, int))a1[75];
-	if (v2) {
-		v3 = a1[30];
-		v4 = a1[28];
-		if (!(v3 & 0x1000)) {
-			if (v3 & 1) {
-				result = 1;
-				if ((v2 == nox_thing_static_draw || v2 == nox_thing_static_random_draw) && !(v4 & 0x80800000) &&
-					!(v3 & 0x800) && (v3 & 0x48 || v4 & 0x400000)) {
-					result = 0;
-				}
-			}
-		}
-	}
-	return result;
-}
-
-//----- (004757A0) --------------------------------------------------------
-int nox_xxx_sprite_4757A0_drawable(nox_drawable* dr) {
-	int a1 = dr;
-	int result; // eax
-	int v2;     // ecx
-
-	result = 0;
-	if (*(uint32_t*)(a1 + 300)) {
-		v2 = *(uint32_t*)(a1 + 120);
-		if (!(v2 & 0x1000)) {
-			if (v2 & 0x4000) {
-				if (v2 & 0x40) {
-					result = 1;
-				}
-			}
-		}
-	}
-	return result;
-}
-
-//----- (004757D0) --------------------------------------------------------
-int sub_4757D0_drawable(nox_drawable* dr) {
-	uint32_t* a1 = dr;
-	int result; // eax
-	int v2;     // ecx
-
-	result = 0;
-	if (a1[75]) {
-		v2 = a1[30];
-		if (!(v2 & 1) && (!(a1[28] & 0x2000) || v2 & 0x1000000) && !(v2 & 0x1000)) {
-			result = 1;
-		}
-	}
-	return result;
 }
 
 int nox_xxx_drawAllMB_475810_draw_B(nox_draw_viewport_t* vp) {
