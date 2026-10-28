@@ -80,17 +80,6 @@ void sub_418800(wchar2_t* a1, wchar2_t* a2, int a3) {
 	}
 }
 
-//----- (00418830) --------------------------------------------------------
-int sub_418830(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		*(uint32_t*)(a1 + 60) = a2;
-	}
-	return result;
-}
-
 //----- (00418840) --------------------------------------------------------
 int nox_xxx_unused_418840() {
 	int v0;               // ebp
@@ -247,28 +236,6 @@ int sub_418BC0(int a1) {
 	return v1;
 }
 
-//----- (00418C60) --------------------------------------------------------
-int nox_xxx_teamCheckSmth_418C60(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint32_t*)(a1 + 44);
-	}
-	return result;
-}
-
-//----- (00418C70) --------------------------------------------------------
-uint32_t* sub_418C70(uint32_t* a1) {
-	uint32_t* result; // eax
-
-	result = a1;
-	if (a1) {
-		result = (uint32_t*)*a1;
-	}
-	return result;
-}
-
 //----- (00418C80) --------------------------------------------------------
 uint32_t* nox_xxx_objGetTeamByNetCode_418C80(int a1) {
 	int v1;       // eax
@@ -423,40 +390,6 @@ int sub_4190F0(wchar2_t* a1) {
 		}
 	}
 	return 1;
-}
-
-//----- (00419130) --------------------------------------------------------
-int nox_xxx_servObjectHasTeam_419130(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint8_t*)(a1 + 4) != 0;
-	}
-	return result;
-}
-
-//----- (00419150) --------------------------------------------------------
-int nox_xxx_servCompareTeams_419150(int a1, int a2) {
-	char v2;    // cl
-	char v3;    // al
-	int result; // eax
-
-	result = 0;
-	if (a1) {
-		if (a2) {
-			v2 = *(uint8_t*)(a1 + 4);
-			if (v2) {
-				v3 = *(uint8_t*)(a2 + 4);
-				if (v3) {
-					if (v2 == v3) {
-						result = 1;
-					}
-				}
-			}
-		}
-	}
-	return result;
 }
 
 //----- (00419180) --------------------------------------------------------
@@ -3731,18 +3664,6 @@ void nox_xxx_monsterPolygonEnter_421FF0(nox_object_t* a1p) {
 	}
 }
 
-//----- (00422140) --------------------------------------------------------
-int sub_422140(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		*(uint32_t*)(a1 + 3660) = -559023410;
-		*(uint32_t*)(a1 + 3664) = -559023410;
-	}
-	return result;
-}
-
 //----- (00422160) --------------------------------------------------------
 nox_tile_t* nox_xxx_tileListAddNewSubtile_422160(int a1, int a2, int a3, int a4) {
 	nox_tile_t* result; // eax
@@ -4776,38 +4697,6 @@ int nox_xxx_parseSoundSetBin_424170(char* a1) {
 	return 1;
 }
 
-//----- (00424300) --------------------------------------------------------
-void* nox_xxx_monsterGetSoundSet_424300(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			result = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 488);
-		} else {
-			result = 0;
-		}
-	}
-	return result;
-}
-
-//----- (00424320) --------------------------------------------------------
-int nox_xxx_setNPCVoiceSet_424320(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			*(uint32_t*)(*(uint32_t*)(a1 + 748) + 488) = a2;
-			result = 1;
-		} else {
-			result = 0;
-		}
-	}
-	return result;
-}
-
 //----- (00424350) --------------------------------------------------------
 const char** nox_xxx_getDefaultSoundSet_424350(const char* a1) {
 	nox_monster_soundset_t* v1; // edi
@@ -4905,58 +4794,6 @@ int nox_xxx_abilityNameToN_424D80(const char* a1) {
 // 424FE7: variable 'v34' is possibly undefined
 // 424F00: using guessed type char var_100[256];
 
-//----- (004254A0) --------------------------------------------------------
-int sub_4254A0(int a1, uint8_t* a2) {
-	*(uint32_t*)a1 = a2;
-	*(uint8_t*)(a1 + 4) = 0;
-	return *a2 & 1;
-}
-
-//----- (004254C0) --------------------------------------------------------
-bool sub_4254C0(unsigned char** a1) {
-	char v1;           // cl
-	unsigned char* v2; // ecx
-
-	v1 = *((uint8_t*)a1 + 4) + 1;
-	*((uint8_t*)a1 + 4) = v1;
-	if (v1 == 8) {
-		v2 = *a1;
-		*((uint8_t*)a1 + 4) = 0;
-		*a1 = v2 + 1;
-	}
-	return ((1 << *((uint8_t*)a1 + 4)) & **a1) > 0;
-}
-
-//----- (00425500) --------------------------------------------------------
-uint8_t* sub_425500(int a1, uint8_t* a2, char a3) {
-	uint8_t* result; // eax
-
-	result = a2;
-	*(uint32_t*)a1 = a2;
-	*(uint8_t*)(a1 + 4) = 0;
-	*a2 = a3;
-	return result;
-}
-
-//----- (00425520) --------------------------------------------------------
-char sub_425520(int a1, char a2) {
-	char v2;     // cl
-	uint8_t* v3; // ecx
-	char result; // al
-
-	v2 = *(uint8_t*)(a1 + 4) + 1;
-	*(uint8_t*)(a1 + 4) = v2;
-	if (v2 == 8) {
-		v3 = *(uint8_t**)a1;
-		*(uint8_t*)(a1 + 4) = 0;
-		*(uint32_t*)a1 = ++v3;
-		*v3 = 0;
-	}
-	result = a2 << *(uint8_t*)(a1 + 4);
-	**(uint8_t**)a1 |= result;
-	return result;
-}
-
 //----- (00425550) --------------------------------------------------------
 int sub_425550(uint8_t* a1, uint8_t* a2, int a3) {
 	int v3;     // edi
@@ -4985,25 +4822,6 @@ int sub_425550(uint8_t* a1, uint8_t* a2, int a3) {
 		--v6;
 	} while (v6);
 	return v3;
-}
-
-//----- (00425760) --------------------------------------------------------
-void nox_common_list_clear_425760(nox_list_item_t* list) {
-	list->field_0 = list;
-	list->field_1 = list;
-	list->field_2 = list;
-}
-
-//----- (00425770) --------------------------------------------------------
-void* sub_425770(void* a1p) {
-	uint32_t* a1 = a1p;
-	uint32_t* result; // eax
-
-	result = a1;
-	*a1 = a1;
-	a1[1] = a1;
-	a1[2] = 0;
-	return result;
 }
 
 //----- (00425790) --------------------------------------------------------
@@ -5065,30 +4883,6 @@ nox_list_item_t* nox_common_list_getNextSafe_4258A0(nox_list_item_t* list) {
 	return nox_common_list_getNext_425940(list);
 }
 
-//----- (004258C0) --------------------------------------------------------
-uint32_t* sub_4258C0(uint32_t** a1, int a2) {
-	uint32_t* result; // eax
-	int v3;           // edx
-	int v4;           // esi
-
-	result = *a1;
-	if (*a1 == a1) {
-		return 0;
-	}
-	v3 = a2;
-	while (1) {
-		v4 = v3--;
-		if (!v4) {
-			break;
-		}
-		result = (uint32_t*)*result;
-		if (result == a1) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (004258E0) --------------------------------------------------------
 void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) {
 	if (!list || !cur) {
@@ -5113,28 +4907,6 @@ void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) 
 	}
 }
 
-//----- (00425900) --------------------------------------------------------
-uint32_t* sub_425900(uint32_t* a1, uint32_t* a2) {
-	uint32_t* result; // eax
-
-	result = a2;
-	a2[1] = a1;
-	*a2 = *a1;
-	*a1 = a2;
-	*(uint32_t*)(*a2 + 4) = a2;
-	return result;
-}
-
-//----- (00425920) --------------------------------------------------------
-void nox_common_list_remove_425920(void* a1p) {
-	uint32_t** a1 = a1p;
-
-	*a1[1] = *a1;
-	(*a1)[1] = a1[1];
-	*a1 = a1;
-	a1[1] = a1;
-}
-
 //----- (00425940) --------------------------------------------------------
 nox_list_item_t* nox_common_list_getNext_425940(nox_list_item_t* list) {
 	nox_list_item_t* it = list->field_0;
@@ -5142,11 +4914,6 @@ nox_list_item_t* nox_common_list_getNext_425940(nox_list_item_t* list) {
 		return 0;
 	}
 	return it;
-}
-
-//----- (00425960) --------------------------------------------------------
-int sub_425960(int a1) {
-	return *(uint32_t*)(*(uint32_t*)(a1 + 4) + 8) != *(uint32_t*)(a1 + 4) ? *(uint32_t*)(a1 + 4) : 0;
 }
 
 //----- (004259C0) --------------------------------------------------------
@@ -5841,34 +5608,13 @@ int nox_xxx_comRemoveEntryAll_427680(const char* a1) {
 	return result;
 }
 
-//----- (004276B0) --------------------------------------------------------
-int nox_xxx_journalUpdateEntry_4276B0(nox_playerInfo* a1p, const char* a2, short a3) {
-	int a1 = a1p;
-	int v3;     // edi
-	int result; // eax
-
-	v3 = *(uint32_t*)(a1 + 3644);
-	if (!v3) {
-		return 0;
-	}
-	while (strcmp((const char*)v3, a2)) {
-		v3 = *(uint32_t*)(v3 + 64);
-		if (!v3) {
-			return 0;
-		}
-	}
-	result = v3;
-	*(uint16_t*)(v3 + 72) = a3;
-	return result;
-}
-
 //----- (00427720) --------------------------------------------------------
 int nox_xxx_comJournalEntryUpdate_427720(int a1, const char* a2, short a3) {
 	int v3;     // esi
 	int result; // eax
 
 	v3 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 276);
-	result = nox_xxx_journalUpdateEntry_4276B0(v3, a2, a3);
+	result = nox_xxx_journalUpdateEntry_4276B0(v3, (char*)a2, a3);
 	if (result) {
 		if (*(uint8_t*)(v3 + 2064) != 31) {
 			result = nox_xxx_netSendJournalUpdate_4D9500(*(unsigned char*)(v3 + 2064), result);

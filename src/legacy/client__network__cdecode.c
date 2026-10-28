@@ -2639,7 +2639,7 @@ int nox_xxx_netOnPacketRecvCli_48EA70_switch(int a1, int op, unsigned char* data
 			return 68;
 		case 3:
 			if (nox_client_isConnected_43C700() && v296) {
-				nox_xxx_journalUpdateEntry_4276B0(v296, (const char*)(data + 2), *(uint16_t*)(data + 66));
+				nox_xxx_journalUpdateEntry_4276B0(v296, (char*)(data + 2), *(uint16_t*)(data + 66));
 			}
 			return 68;
 		}
