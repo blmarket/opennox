@@ -49,23 +49,6 @@ void* nox_xxx_spriteLoadStaticRandomData_44C000(char* attr_value, nox_memfile* f
 	return result;
 }
 
-//----- (0044B8B0) --------------------------------------------------------
-int nox_xxx_loadVectorAnimated_44B8B0(int a1, nox_memfile* f) {
-	*(uint16_t*)(a1 + 40) = nox_memfile_read_u8(f);
-
-	*(uint16_t*)(a1 + 42) = nox_memfile_read_u8(f);
-
-	const uint8_t anim_kind_length = nox_memfile_read_u8(f);
-
-	char animation_kind[256];
-	nox_memfile_read(animation_kind, 1u, anim_kind_length, f);
-	animation_kind[anim_kind_length] = 0;
-
-	*(uint32_t*)(a1 + 44) = get_animation_kind_id_44B4C0(animation_kind);
-
-	return 1;
-}
-
 //----- (0044BC50) --------------------------------------------------------
 int nox_xxx_loadVectorAnimated_44BC50(int a1, nox_memfile* f) {
 	int v2;          // ebp

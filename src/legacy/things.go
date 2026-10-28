@@ -71,11 +71,11 @@ func Nox_thing_read_ability_415320(f *binfile.MemFile) {
 }
 
 func Nox_thing_skip_AUD_414D40(f *binfile.MemFile) {
-	C.nox_thing_skip_AUD_414D40((*nox_memfile)(f.C()))
+	nox_thing_skip_AUD_414D40((*nox_memfile)(f.C()))
 }
 
 func Nox_thing_skip_AVNT_452B00(f *binfile.MemFile) {
-	C.nox_thing_skip_AVNT_452B00((*nox_memfile)(f.C()))
+	nox_thing_skip_AVNT_452B00((*nox_memfile)(f.C()))
 }
 
 func Nox_thing_read_image_415240(f *binfile.MemFile) {
@@ -100,7 +100,7 @@ func Nox_thing_read_WALL_414F60(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(C.nox_thing_read_WALL_414F60((*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])))
+	return int(nox_thing_read_WALL_414F60((*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])))
 }
 
 func Nox_thing_read_FLOR_414DB0(f *binfile.MemFile) int {
@@ -111,7 +111,7 @@ func Nox_thing_read_EDGE_414E70(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(C.nox_thing_read_EDGE_414E70((*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])))
+	return int(nox_thing_read_EDGE_414E70((*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])))
 }
 
 func Nox_thing_read_audio_415660(f *binfile.MemFile, buf []byte) int {
