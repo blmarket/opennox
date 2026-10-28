@@ -193,9 +193,10 @@ func TestMapgenTilesSet(t *testing.T) {
 				row.set8(44*x, uint8(r.IntN(4)))
 			}
 		}
-		flag.set32(0, uint32(r.IntN(2)))
+		// (The flags are on only at 1.)
+		flag.set32(0, uint32(r.IntN(3)))
 		vari.set32(0, uint32(r.IntN(9)))
-		sub.set32(0, uint32(r.IntN(2)))
+		sub.set32(0, uint32(r.IntN(3)))
 		a3 := newCmem(t, 32)
 		// (Not 255: the C code reads its variations past the tiles.)
 		a3.set32(0, uint32(r.IntN(3)))
@@ -231,5 +232,5 @@ func TestMapgenTilesSet(t *testing.T) {
 		}
 		res = append(res, m.words(a3))
 	}
-	require.Equal(t, "85e4741990c8a158ee566f6b11abaf77274b9b24", hashResults(res...))
+	require.Equal(t, "9e1c87479a1fe87b0ed443ebcdbcde1a1e6f273b", hashResults(res...))
 }
