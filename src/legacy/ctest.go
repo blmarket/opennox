@@ -162,6 +162,8 @@ var (
 	ctestWindowSize   = int(unsafe.Sizeof(C.nox_window{}))
 	ctestDrawableSize = int(unsafe.Sizeof(C.nox_drawable{}))
 	ctestPlayerSize   = int(unsafe.Sizeof(C.nox_playerInfo{}))
+	ctestRoomSize     = int(unsafe.Sizeof(C.nox_mapgen_room_t{}))
+	ctestDecorSize    = int(unsafe.Sizeof(C.nox_mapgen_decor_t{}))
 )
 
 // ctestStaticDraws are the draw functions of static sprites.

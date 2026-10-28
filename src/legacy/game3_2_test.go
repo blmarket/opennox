@@ -73,7 +73,7 @@ func TestSub4D3FF0(t *testing.T) {
 // newTestPlayerUnit is a unit with its player info.
 func newTestPlayerUnit(t *testing.T) (obj, ud, pl cmem) {
 	require.GreaterOrEqual(t, ctestPlayerSize, 4796)
-	obj, ud, pl = newObject(t), newCmem(t, 280), newCmem(t, ctestPlayerSize)
+	obj, ud, pl = newObject(t), newCmem(t, 2200), newCmem(t, ctestPlayerSize)
 	obj.setPtr(748, ud)
 	ud.setPtr(276, pl)
 	return obj, ud, pl
