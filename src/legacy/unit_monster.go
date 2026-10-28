@@ -3,7 +3,6 @@ package legacy
 /*
 #include "defs.h"
 nox_monsterDef_t* nox_xxx_monsterDefByTT_517560(int a1);
-const char** nox_xxx_getDefaultSoundSet_424350(const char* a1);
 short nox_xxx_monsterAutoSpells_54C0C0(nox_object_t* a1p);
 */
 import "C"
@@ -38,5 +37,5 @@ func Nox_xxx_monsterAutoSpells_54C0C0(u *server.Object) {
 }
 
 func Nox_xxx_getDefaultSoundSet_424350(name string) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getDefaultSoundSet_424350(internCStr(name)))
+	return unsafe.Pointer(nox_xxx_getDefaultSoundSet_424350(internCStr(name)))
 }

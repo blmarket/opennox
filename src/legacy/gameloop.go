@@ -146,7 +146,7 @@ func Sub_43AA70() {
 	C.sub_43AA70()
 }
 func Nox_server_gameDoSwitchMap_40A680() int {
-	return int(C.nox_server_gameDoSwitchMap_40A680())
+	return int(nox_server_gameDoSwitchMap_40A680())
 }
 func Sub_459D60() int {
 	return int(C.sub_459D60())

@@ -2448,21 +2448,6 @@ int sub_41DA70(int a1, short a2) {
 	return result;
 }
 
-//----- (0041E2F0) --------------------------------------------------------
-int sub_41E2F0() { return dword_5d4594_527988; }
-
-//----- (0041E370) --------------------------------------------------------
-int sub_41E370() {
-	int result; // eax
-
-	result = 0;
-	dword_5d4594_528252 = 0;
-	dword_5d4594_528256 = 0;
-	dword_5d4594_528260 = 0;
-	dword_5d4594_528264 = 0;
-	return result;
-}
-
 //----- (0041E390) --------------------------------------------------------
 int nox_xxx_reconAttempt_41E390() {
 	int result; // eax
@@ -2593,29 +2578,12 @@ int sub_41F4B0() {
 	return result;
 }
 
-//----- (0041F790) --------------------------------------------------------
-uint32_t* sub_41F790(const char* a1) {
-	uint32_t* v1; // edi
-
-	v1 = *(uint32_t**)&dword_5d4594_531648;
-	if (!a1 || !dword_5d4594_531648) {
-		return 0;
-	}
-	while (strcmp((const char*)(*v1 + 36), a1)) {
-		v1 = (uint32_t*)v1[5];
-		if (!v1) {
-			return 0;
-		}
-	}
-	return v1;
-}
-
 //----- (0041F800) --------------------------------------------------------
 int sub_41F800(const char* a1) {
 	int* v1;    // eax
 	int result; // eax
 
-	v1 = sub_41F790(a1);
+	v1 = sub_41F790((char*)a1);
 	if (v1) {
 		result = *v1;
 	} else {
@@ -2632,19 +2600,6 @@ void sub_41FA50(const char* a1) {
 	if (a1) {
 		strcpy((char*)getMemAt(0x5D4594, 534756), a1);
 	}
-}
-
-//----- (0041FBE0) --------------------------------------------------------
-int sub_41FBE0(uint32_t* a1, uint32_t* a2) {
-	int result; // eax
-
-	if (*(int*)&dword_587000_60044 == -1) {
-		return 0;
-	}
-	*a1 = getMemAt(0x5D4594, 531660 + 24 * dword_587000_60044);
-	result = 1;
-	*a2 = getMemAt(0x5D4594, 531670 + 24 * dword_587000_60044);
-	return result;
 }
 
 //----- (0041FDE0) --------------------------------------------------------
@@ -2825,57 +2780,6 @@ nox_polygon_point_remap_t* sub_420C70() {
 	return result;
 }
 
-//----- (00420CA0) --------------------------------------------------------
-char* nox_xxx_polygon_420CA0() {
-	int v0;           // eax
-	unsigned char* i; // ecx
-
-	v0 = 1;
-	if (nox_xxx_polygonNextAngle_587000_60356 <= 1u) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 535872); !*(uint32_t*)i; i += 16) {
-		if ((unsigned int)++v0 >= *(int*)&nox_xxx_polygonNextAngle_587000_60356) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 535844 + 16 * v0);
-}
-
-//----- (00420CD0) --------------------------------------------------------
-char* nox_xxx_polygon_420CD0(uint32_t* a1) {
-	unsigned int v1;  // eax
-	unsigned char* i; // ecx
-
-	v1 = *a1 + 1;
-	if (v1 >= *(int*)&nox_xxx_polygonNextAngle_587000_60356) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 535856 + 16 * v1); !*(uint32_t*)i; i += 16) {
-		if (++v1 >= *(int*)&nox_xxx_polygonNextAngle_587000_60356) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 535844 + 16 * v1);
-}
-
-//----- (00420D10) --------------------------------------------------------
-int sub_420D10() {
-	int result;       // eax
-	unsigned char* i; // ecx
-
-	result = 1;
-	if (nox_xxx_polygonNextAngle_587000_60356 <= 1u) {
-		return (nox_xxx_polygonNextAngle_587000_60356)++;
-	}
-	for (i = getMemAt(0x5D4594, 535872); *(uint32_t*)i; i += 16) {
-		if ((unsigned int)++result >= *(int*)&nox_xxx_polygonNextAngle_587000_60356) {
-			return (nox_xxx_polygonNextAngle_587000_60356)++;
-		}
-	}
-	return result;
-}
-
 //----- (00420D40) --------------------------------------------------------
 unsigned int* nox_xxx_polygonSetAngle_420D40(int a1, int a2, unsigned int a3, int a4) {
 	bool v4;              // cf
@@ -2988,105 +2892,8 @@ void* sub_421430() {
 	return result;
 }
 
-//----- (00421010) --------------------------------------------------------
-char* sub_421010() {
-	char* result; // eax
-
-	result = (char*)getMemAt(0x5D4594, 535872);
-	do {
-		*(uint32_t*)result = 0;
-		result += 16;
-	} while ((int)result < (int)getMemAt(0x5D4594, 552240));
-	nox_xxx_polygonNextAngle_587000_60356 = 1;
-	return result;
-}
-
 //----- (00421030) --------------------------------------------------------
 char* nox_xxx_polygonGetAngle_421030(int a1) { return (char*)getMemAt(0x5D4594, 535844 + 16 * a1); }
-
-//----- (00421040) --------------------------------------------------------
-void sub_421040(int a1) {
-	int v1;                        // esi
-	nox_polygon_point_remap_t* v2; // ebx
-	nox_polygon_point_remap_t* v3; // eax
-	int v4;                        // ecx
-	int v5;                        // edx
-	uint32_t* v6;                  // ecx
-
-	v1 = 0;
-	if (*(uint16_t*)(a1 + 128)) {
-		v2 = *(nox_polygon_point_remap_t**)&dword_5d4594_588068;
-		do {
-			v3 = v2;
-			if (v2) {
-				v4 = *(uint32_t*)(a1 + 108);
-				v5 = *(uint32_t*)(v4 + 4 * v1);
-				v6 = (uint32_t*)(v4 + 4 * v1);
-				while (v5 != v3->file_ind) {
-					v3 = v3->next;
-					if (!v3) {
-						goto LABEL_9;
-					}
-				}
-				*v6 = v3->ind;
-				v2 = *(nox_polygon_point_remap_t**)&dword_5d4594_588068;
-			}
-		LABEL_9:
-			++v1;
-		} while (v1 < *(unsigned short*)(a1 + 128));
-	}
-}
-
-//----- (004210A0) --------------------------------------------------------
-char* nox_xxx_polygonGetNext_4210A0() {
-	int v0;           // eax
-	unsigned char* i; // ecx
-
-	v0 = 1;
-	if (nox_xxx_polygonNextIdx_587000_60352 <= 1u) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 552452); !*(uint32_t*)i; i += 140) {
-		if ((unsigned int)++v0 >= *(int*)&nox_xxx_polygonNextIdx_587000_60352) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 552228 + 140 * v0);
-}
-
-//----- (004210E0) --------------------------------------------------------
-char* sub_4210E0(int a1) {
-	unsigned int v1;  // eax
-	unsigned char* i; // ecx
-
-	v1 = *(uint32_t*)(a1 + 80) + 1;
-	if (v1 >= *(int*)&nox_xxx_polygonNextIdx_587000_60352) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 552312 + 140 * v1); !*(uint32_t*)i; i += 140) {
-		if (++v1 >= *(int*)&nox_xxx_polygonNextIdx_587000_60352) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 552228 + 140 * v1);
-}
-
-//----- (00421130) --------------------------------------------------------
-int sub_421130() {
-	int result;       // eax
-	unsigned char* i; // ecx
-
-	result = 1;
-	if (nox_xxx_polygonNextIdx_587000_60352 <= 1u) {
-		return (nox_xxx_polygonNextIdx_587000_60352)++;
-	}
-	for (i = getMemAt(0x5D4594, 552452); *(uint32_t*)i; i += 140) {
-		if ((unsigned int)++result >= *(int*)&nox_xxx_polygonNextIdx_587000_60352) {
-			return (nox_xxx_polygonNextIdx_587000_60352)++;
-		}
-	}
-	return result;
-}
 
 //----- (00421160) --------------------------------------------------------
 int sub_421160(int a1) {
@@ -3679,17 +3486,6 @@ nox_tile_t* nox_xxx_tileListAddNewSubtile_422160(int a1, int a2, int a3, int a4)
 	result->field_8 = a3;
 	result->field_12 = a4;
 	result->next = 0;
-	return result;
-}
-
-//----- (004221E0) --------------------------------------------------------
-int nox_xxx_tileFreeTileOne_4221E0(void* a1p) {
-	nox_tile_t* a1 = a1p;
-	int result; // eax
-
-	result = a1;
-	a1->next = (nox_tile_t*)dword_5d4594_588084;
-	dword_5d4594_588084 = a1;
 	return result;
 }
 
@@ -4674,77 +4470,6 @@ int nox_xxx_parseSoundSetBin_424170(char* a1) {
 	}
 	nox_binfile_close_408D90(v2);
 	return 1;
-}
-
-//----- (00424350) --------------------------------------------------------
-const char** nox_xxx_getDefaultSoundSet_424350(const char* a1) {
-	nox_monster_soundset_t* v1; // edi
-
-	if (!a1) {
-		return 0;
-	}
-	v1 = (nox_monster_soundset_t*)dword_5d4594_588120;
-	if (!dword_5d4594_588120) {
-		return 0;
-	}
-	while (strcmp(v1->name, a1)) {
-		v1 = v1->next;
-		if (!v1) {
-			return 0;
-		}
-	}
-	return (const char**)v1;
-}
-
-//----- (00424CB0) --------------------------------------------------------
-char sub_424CB0(int a1) {
-	char v1;           // bl
-	int v2;            // esi
-	unsigned char* v3; // edi
-
-	v1 = 0;
-	v2 = 0;
-	if (*(int*)&dword_587000_66116 <= 0) {
-		return 0;
-	}
-	v3 = getMemAt(0x587000, 66000);
-	do {
-		if (nox_xxx_testUnitBuffs_4FF350(a1, *(uint32_t*)v3)) {
-			++v1;
-		}
-		++v2;
-		v3 += 4;
-	} while (v2 < *(int*)&dword_587000_66116);
-	return v1;
-}
-
-//----- (00424D00) --------------------------------------------------------
-int sub_424D00() {
-	int result; // eax
-
-	if (*(int*)&dword_587000_66116 <= 0) {
-		result = -1;
-	} else {
-		result = *getMemU32Ptr(0x587000, 66000);
-	}
-	return result;
-}
-
-//----- (00424D20) --------------------------------------------------------
-int sub_424D20(int a1) {
-	int v1;           // eax
-	unsigned char* i; // edx
-
-	v1 = 0;
-	if (*(int*)&dword_587000_66116 <= 0) {
-		return -1;
-	}
-	for (i = getMemAt(0x587000, 66000); *(int*)i != a1 || v1 >= *(int*)&dword_587000_66116 - 1; i += 4) {
-		if (++v1 >= *(int*)&dword_587000_66116) {
-			return -1;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 66004 + 4 * v1);
 }
 
 //----- (00424D80) --------------------------------------------------------

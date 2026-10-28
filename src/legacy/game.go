@@ -430,7 +430,7 @@ func Nox_xxx_netGameSettings_4DEF00() {
 	C.nox_xxx_netGameSettings_4DEF00()
 }
 func Nox_server_gameUnsetMapLoad_40A690() {
-	C.nox_server_gameUnsetMapLoad_40A690()
+	nox_server_gameUnsetMapLoad_40A690()
 }
 func Sub_416650() int {
 	return int(C.sub_416650())

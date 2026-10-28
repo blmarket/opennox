@@ -29,7 +29,7 @@ func Sub_4D0D70() int {
 	return int(C.sub_4D0D70())
 }
 func Nox_xxx_getServerSubFlags_409E60() uint32 {
-	return uint32(C.nox_xxx_getServerSubFlags_409E60())
+	return uint32(nox_xxx_getServerSubFlags_409E60())
 }
 func Nox_xxx_gameSetServername_40A440(a1 string) {
 	C.nox_xxx_gameSetServername_40A440(internCStr(a1))
@@ -47,7 +47,7 @@ func Sub_409FB0_settings(a1 uint16, a2 uint16) {
 	C.sub_409FB0_settings(C.short(a1), C.ushort(a2))
 }
 func Sub_409EC0(a1 int) {
-	C.sub_409EC0(C.int(a1))
+	sub_409EC0(C.int(a1))
 }
 func Sub_4D0DC0(a1 uint32, a2 int) {
 	C.sub_4D0DC0(C.int(a1), C.int(a2))

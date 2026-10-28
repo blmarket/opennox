@@ -156,21 +156,6 @@ char* nox_xxx_gameSetMapPath_409D70(char* a1) {
 	return result;
 }
 
-//----- (00409E40) --------------------------------------------------------
-int sub_409E40(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (dword_5d4594_3484 != a1) {
-		dword_5d4594_3484 = a1;
-		nox_server_gameSettingsUpdated = 1;
-	}
-	return result;
-}
-
-//----- (00409E60) --------------------------------------------------------
-int nox_xxx_getServerSubFlags_409E60() { return dword_5d4594_3484; }
-
 //----- (00409E70) --------------------------------------------------------
 int sub_409E70(int a1) {
 	int result; // eax
@@ -185,19 +170,6 @@ int sub_409E70(int a1) {
 			}
 		}
 		nox_server_gameSettingsUpdated = 1;
-	}
-	return result;
-}
-
-//----- (00409EC0) --------------------------------------------------------
-int sub_409EC0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (dword_5d4594_3484 & a1) {
-		result = ~a1;
-		nox_server_gameSettingsUpdated = 1;
-		dword_5d4594_3484 &= ~a1;
 	}
 	return result;
 }
@@ -228,18 +200,6 @@ int sub_409F40(int a1) {
 		result = 1;
 	} else {
 		result = (a1 & dword_5d4594_3484) != 0;
-	}
-	return result;
-}
-
-//----- (00409F80) --------------------------------------------------------
-int nox_xxx_servSetPlrLimit_409F80(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (*getMemU32Ptr(0x5D4594, 3464) != a1) {
-		*getMemU32Ptr(0x5D4594, 3464) = a1;
-		nox_server_gameSettingsUpdated = 1;
 	}
 	return result;
 }
@@ -358,15 +318,6 @@ wchar2_t* nox_xxx_sysopSetPass_40A610(wchar2_t* a1) { return nox_wcscpy((wchar2_
 
 //----- (0040A630) --------------------------------------------------------
 wchar2_t* nox_xxx_sysopGetPass_40A630() { return (wchar2_t*)getMemAt(0x5D4594, 3540); }
-
-//----- (0040A670) --------------------------------------------------------
-void nox_server_gameSettingsUpdated_40A670() { nox_server_gameSettingsUpdated = 1; }
-
-//----- (0040A680) --------------------------------------------------------
-int nox_server_gameDoSwitchMap_40A680() { return nox_server_gameSettingsUpdated; }
-
-//----- (0040A690) --------------------------------------------------------
-void nox_server_gameUnsetMapLoad_40A690() { nox_server_gameSettingsUpdated = 0; }
 
 //----- (0040A6A0) --------------------------------------------------------
 int sub_40A6A0(int a1) {
@@ -665,9 +616,6 @@ LABEL_31:
 	return 0;
 }
 
-//----- (0040E090) --------------------------------------------------------
-void sub_40E090() { dword_5d4594_10984 = 0; }
-
 //----- (00410360) --------------------------------------------------------
 uint8_t* nox_xxx_doorAttachWall_410360(int a1, int a2, int a3) {
 	uint8_t* result; // eax
@@ -743,19 +691,6 @@ nox_wall_secret_t* sub_410730() {
 	}
 	return result;
 }
-
-//----- (00410760) --------------------------------------------------------
-nox_wall_secret_t* nox_xxx_wallSecretBlock_410760(nox_wall_secret_t* a1) {
-	nox_wall_secret_t* result; // eax
-
-	result = a1;
-	a1->next = dword_5d4594_251560;
-	dword_5d4594_251560 = a1;
-	return result;
-}
-
-//----- (00410780) --------------------------------------------------------
-void* nox_xxx_wallSecretGetFirstWall_410780() { return dword_5d4594_251560; }
 
 //----- (004107A0) --------------------------------------------------------
 int* sub_4107A0(void* lpMem) {
@@ -1157,15 +1092,6 @@ int sub_413420(char a1) {
 	return *getMemU32Ptr(0x587000, 27340 + 20 * v2);
 }
 
-//----- (004134D0) --------------------------------------------------------
-int sub_4134D0() {
-	dword_5d4594_251708 = 0;
-	dword_5d4594_251712 = 0;
-	dword_5d4594_251716 = 0;
-	dword_5d4594_251720 = 0;
-	return 0;
-}
-
 //----- (004137E0) --------------------------------------------------------
 void sub_4137E0() {
 	if (dword_5d4594_251720) {
@@ -1219,9 +1145,6 @@ int sub_413920() {
 	dword_5d4594_251744 = 0;
 	return 1;
 }
-
-//----- (004139B0) --------------------------------------------------------
-int sub_4139B0() { return dword_5d4594_251744 != 0; }
 
 //----- (00413A50) --------------------------------------------------------
 int nox_xxx_checkGameFlagPause_413A50() { return nox_common_gameFlags_check_40A5C0(0x40000); }
@@ -1575,9 +1498,6 @@ int sub_4161E0() {
 	return result;
 }
 // 4161E0: using guessed type int var_14[5];
-
-//----- (004164F0) --------------------------------------------------------
-void sub_4164F0() { dword_5d4594_371692 = 0; }
 
 //----- (00416580) --------------------------------------------------------
 int sub_416580() { return *getMemU32Ptr(0x5D4594, 371688); }
@@ -2251,9 +2171,6 @@ char* sub_417B80(char a1, int a2, int a3) {
 
 //----- (00417CF0) --------------------------------------------------------
 int sub_417CF0() { return nox_server_teamsZzz_419030(0); }
-
-//----- (00417DC0) --------------------------------------------------------
-int sub_417DC0() { return dword_5d4594_526276; }
 
 //----- (00417DE0) --------------------------------------------------------
 char sub_417DE0() {
