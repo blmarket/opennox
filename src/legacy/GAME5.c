@@ -1972,20 +1972,6 @@ void nox_xxx_collide_548740() {
 }
 // 5485F0: using guessed type void  nullsub_30(uint32_t);
 
-//----- (00548860) --------------------------------------------------------
-void sub_548860(int a1, short a2) {
-	int v2; // eax
-
-	v2 = *(uint32_t*)(a1 + 748);
-	for (*(uint16_t*)(v2 + 40) += a2; *(uint16_t*)(v2 + 40) < 0; *(uint16_t*)(v2 + 40) += 256) {
-		;
-	}
-	for (; *(uint16_t*)(v2 + 40) >= 256; *(uint16_t*)(v2 + 40) -= 256) {
-		;
-	}
-	sub_548830(v2);
-}
-
 //----- (005488B0) --------------------------------------------------------
 void sub_57C790(float4* a1, float2* a2, float2* a3, float a4);
 void sub_5488B0(int* a1, float* a2, int a3) {

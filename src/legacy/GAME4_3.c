@@ -3097,40 +3097,6 @@ int sub_536E80(char* a1, int* a2) {
 //----- (005374B0) --------------------------------------------------------
 int nox_xxx_traceRay_5374B0(float4* a1) { return nox_xxx_mapTraceRay_535250(a1, 0, 0, 9); }
 
-//----- (005375A0) --------------------------------------------------------
-void sub_5375A0(int a1) {
-	int v1;  // eax
-	int v2;  // ecx
-	char v3; // al
-
-	if (*(uint8_t*)(a1 + 464) & 1) {
-		v1 = dword_5d4594_2488604;
-		v2 = 0;
-		if (dword_5d4594_2488604) {
-			while (v1 != a1) {
-				v2 = v1;
-				v1 = *(uint32_t*)(v1 + 460);
-				if (!v1) {
-					return;
-				}
-			}
-			if (v1) {
-				if (v2) {
-					*(uint32_t*)(v2 + 460) = *(uint32_t*)(a1 + 460);
-				} else {
-					dword_5d4594_2488604 = *(uint32_t*)(a1 + 460);
-				}
-				if (a1 == dword_5d4594_2488608) {
-					dword_5d4594_2488608 = v2;
-				}
-				v3 = *(uint8_t*)(a1 + 464);
-				*(uint32_t*)(a1 + 460) = -1;
-				*(uint8_t*)(a1 + 464) = v3 & 0xFE;
-			}
-		}
-	}
-}
-
 //----- (00537610) --------------------------------------------------------
 void sub_50B500();
 char nox_xxx_unitHasCollideOrUpdateFn_537610(nox_object_t* a1p) {

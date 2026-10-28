@@ -298,33 +298,6 @@ int nox_xxx_xferDirectionToAngle_509E00(uint32_t* a1) {
 	return *getMemU32Ptr(0x587000, 230072 + 4 * (*a1 + 3 * a1[1]));
 }
 
-//----- (00509E20) --------------------------------------------------------
-int nox_xxx_xferIndexedDirection_509E20(int a1, int2* a2) {
-	int v2;     // ecx
-	int v3;     // ecx
-	int result; // eax
-
-	v2 = *getMemIntPtr(0x587000, 192088 + 8 * a1);
-	if (v2 <= *(int*)&dword_587000_230092) {
-		a2->field_0 = (v2 >= -*(int*)&dword_587000_230092) - 1;
-	} else {
-		a2->field_0 = 1;
-	}
-	v3 = *getMemIntPtr(0x587000, 192092 + 8 * a1);
-	result = dword_587000_230092;
-	if (v3 <= *(int*)&dword_587000_230092) {
-		result = -*(int*)&dword_587000_230092;
-		if (v3 >= -*(int*)&dword_587000_230092) {
-			a2->field_4 = 0;
-		} else {
-			a2->field_4 = -1;
-		}
-	} else {
-		a2->field_4 = 1;
-	}
-	return result;
-}
-
 //----- (00509E90) --------------------------------------------------------
 int nox_xxx_mathDirection4ToAngle_509E90(int a1) { return *getMemU32Ptr(0x587000, 230056 + 4 * (a1%9)); }
 
@@ -2845,37 +2818,6 @@ int nox_xxx_unitSetDecayTime_511660(nox_object_t* a1p, int a2) {
 	return result;
 }
 
-//----- (005116F0) --------------------------------------------------------
-int nox_xxx_decay_5116F0(nox_object_t* item) {
-	int result; // eax
-	int v2;     // ecx
-
-	result = item->obj_flags;
-	if (result & 0x400000) {
-		v2 = 0;
-		item->obj_flags = result & 0xFFBFFFFF;
-		result = dword_5d4594_2386576;
-		if (dword_5d4594_2386576) {
-			while (result != item) {
-				v2 = result;
-				result = *(uint32_t*)(result + 468);
-				if (!result) {
-					return result;
-				}
-			}
-			if (result) {
-				if (v2) {
-					result = *(uint32_t*)&item->field_117;
-					*(uint32_t*)(v2 + 468) = result;
-				} else {
-					dword_5d4594_2386576 = *(uint32_t*)&item->field_117;
-				}
-			}
-		}
-	}
-	return result;
-}
-
 //----- (00511750) --------------------------------------------------------
 void nox_xxx_decay_511750() {
 	uint32_t* v0; // esi
@@ -2901,25 +2843,6 @@ void nox_xxx_decay_511750() {
 			v0 = v1;
 		} while (v1);
 	}
-}
-
-//----- (005117B0) --------------------------------------------------------
-int nox_xxx_decayDestroy_5117B0() {
-	int result; // eax
-	int v1;     // esi
-
-	result = dword_5d4594_2386576;
-	if (dword_5d4594_2386576) {
-		do {
-			v1 = *(uint32_t*)(result + 468);
-			nox_xxx_decay_5116F0(result);
-			result = v1;
-		} while (v1);
-		dword_5d4594_2386576 = 0;
-	} else {
-		dword_5d4594_2386576 = 0;
-	}
-	return result;
 }
 
 //----- (005117F0) --------------------------------------------------------

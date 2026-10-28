@@ -1383,26 +1383,6 @@ int nox_xxx_guiDialog_479B00(int a1, int a2, int* a3, int a4) {
 }
 // 479B4D: variable 'v4' is possibly undefined
 
-//----- (00479BE0) --------------------------------------------------------
-int sub_479BE0(uint32_t* a1, int a2, unsigned int a3, int a4) {
-	switch (a2) {
-	case 5:
-	case 6:
-	case 7:
-	case 9:
-	case 10:
-	case 11:
-	case 13:
-	case 14:
-	case 15:
-		nox_xxx_wndPointInWnd_46AAB0(a1, (unsigned short)a3, a3 >> 16);
-		break;
-	default:
-		return 1;
-	}
-	return 1;
-}
-
 //----- (00479C40) --------------------------------------------------------
 int nox_xxx_wndButtonDrawNoImg_4A81D0(int a1, int a2);
 int sub_479C40(uint32_t* a1, int a2) {
@@ -4340,31 +4320,6 @@ int sub_487310(uint32_t* a1) {
 	*(uint32_t*)((uint32_t)dword_587000_155144 + 24) = result;
 	if (result < 0) {
 		*(uint32_t*)((uint32_t)dword_587000_155144 + 24) = 0;
-	}
-	return result;
-}
-
-//----- (00487360) --------------------------------------------------------
-int* sub_487360(int a1, int** a2, int* a3) {
-	int* result; // eax
-	int i;       // esi
-	int v5;      // ecx
-	int* v6;     // [esp+4h] [ebp-4h]
-
-	result = sub_4870E0((int*)&v6);
-	for (i = a1; result; result = sub_487100(&v6)) {
-		v5 = ((nox_audio_driver_t*)result)->field_20;
-		if (i < v5) {
-			break;
-		}
-		i -= v5;
-	}
-	*a2 = result;
-	if (result) {
-		result = a3;
-		*a3 = i;
-	} else {
-		*a3 = -1;
 	}
 	return result;
 }

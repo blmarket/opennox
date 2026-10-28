@@ -1388,21 +1388,6 @@ LABEL_115:
 }
 // 41AC30: using guessed type char var_100[256];
 
-//----- (0041B3B0) --------------------------------------------------------
-int sub_41B3B0() {
-	int v0; // ebx
-	int i;  // edi
-	int j;  // esi
-
-	v0 = 0;
-	for (i = 0; i < 20; ++i) {
-		for (j = 0; j < 4; ++j) {
-			v0 += sub_467810(j, i);
-		}
-	}
-	return v0;
-}
-
 //----- (0041B3E0) --------------------------------------------------------
 int sub_41B3E0(int a1) {
 	int v1;     // eax
@@ -2574,20 +2559,6 @@ int sub_41F4B0() {
 	if (result == 7) {
 		v3 = sub_41E2F0();
 		result = sub_41DA70(v3, 11);
-	}
-	return result;
-}
-
-//----- (0041F800) --------------------------------------------------------
-int sub_41F800(const char* a1) {
-	int* v1;    // eax
-	int result; // eax
-
-	v1 = sub_41F790((char*)a1);
-	if (v1) {
-		result = *v1;
-	} else {
-		result = 0;
 	}
 	return result;
 }

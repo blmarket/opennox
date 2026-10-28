@@ -2378,20 +2378,6 @@ nox_mapgen_room_t* sub_521200(nox_mapgen_room_t* a1) {
 	}
 }
 
-//----- (00521290) --------------------------------------------------------
-nox_mapgen_room_t* sub_521290(int2* a1) {
-	nox_mapgen_gridCell_t* v1; // eax
-	nox_mapgen_room_t* result; // eax
-
-	v1 = sub_520E60(a1);
-	if (v1) {
-		result = v1->room;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (005212B0) --------------------------------------------------------
 int sub_5212B0(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	nox_mapgen_room_t* v2; // eax

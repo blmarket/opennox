@@ -129,33 +129,6 @@ unsigned int sub_409B50(const char* a1) {
 //----- (00409B80) --------------------------------------------------------
 char* sub_409B80() { return (char*)getMemAt(0x5D4594, 3452); }
 
-//----- (00409D70) --------------------------------------------------------
-char* nox_xxx_gameSetMapPath_409D70(char* a1) {
-	char* result;  // eax
-	char* v2;      // eax
-	signed int v3; // esi
-
-	result = (char*)nox_strcmpi((const char*)getMemAt(0x5D4594, 2598188), a1);
-	if (result) {
-		strncpy((char*)getMemAt(0x5D4594, 2598188), a1, 0x50u);
-		*getMemU8Ptr(0x5D4594, 2598267) = 0;
-		v2 = strrchr(a1, 92);
-		if (v2) {
-			v3 = strlen(v2 + 1) - 4;
-			result = strncpy((char*)getMemAt(0x85B3FC, 36), v2 + 1, v3);
-		} else {
-			v3 = strlen((const char*)getMemAt(0x5D4594, 2598188)) - 4;
-			if (v3 < 0) {
-				v3 = 0;
-			}
-			result = strncpy((char*)getMemAt(0x85B3FC, 36), (const char*)getMemAt(0x5D4594, 2598188), v3);
-		}
-		*getMemU8Ptr(0x85B3FC, 36 + v3) = 0;
-		nox_server_gameSettingsUpdated = 1;
-	}
-	return result;
-}
-
 //----- (00409E70) --------------------------------------------------------
 int sub_409E70(int a1) {
 	int result; // eax
@@ -632,23 +605,6 @@ uint32_t* sub_410390(int a1, int a2, int a3) {
 		}
 	}
 	return result;
-}
-
-//----- (00410550) --------------------------------------------------------
-int sub_410550(short a1) {
-	nox_wall_secret_t* v1; // eax
-
-	v1 = (nox_wall_secret_t*)nox_xxx_wallSecretGetFirstWall_410780();
-	if (!v1) {
-		return 0;
-	}
-	while (*(uint16_t*)(v1->wall + 10) != a1) {
-		v1 = (nox_wall_secret_t*)nox_xxx_wallSecretNext_410790((int*)v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return v1->wall;
 }
 
 //----- (00410730) --------------------------------------------------------

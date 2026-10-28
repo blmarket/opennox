@@ -1075,20 +1075,6 @@ double sub_462700(int a1) {
 // 4628CE: variable 'v6' is possibly undefined
 // 4628E8: variable 'v7' is possibly undefined
 
-//----- (00463370) --------------------------------------------------------
-int sub_463370(uint32_t* a1, nox_point* pos, uint32_t* a3) {
-	uint32_t* v5; // ecx
-	int result;   // eax
-	int v7;       // [esp+0h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60(a1, &a1, &v7);
-	v5 = a3;
-	*a3 = pos->x - (uint32_t)a1;
-	result = pos->y - v7;
-	v5[1] = result;
-	return result;
-}
-
 //----- (004633B0) --------------------------------------------------------
 int sub_4633B0(int a1, float* a2, float* a3) {
 	int result; // eax

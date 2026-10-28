@@ -203,7 +203,7 @@ func Sub_459D50(a1 int) {
 	C.sub_459D50(C.int(a1))
 }
 func Nox_xxx_gameSetMapPath_409D70(a1 string) {
-	C.nox_xxx_gameSetMapPath_409D70(internCStr(a1))
+	nox_xxx_gameSetMapPath_409D70(internCStr(a1))
 }
 func Nox_xxx_gui_43E1A0(a1 int) {
 	C.nox_xxx_gui_43E1A0(C.int(a1))

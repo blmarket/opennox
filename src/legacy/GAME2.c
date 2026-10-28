@@ -5323,20 +5323,6 @@ int nox_xxx_bookSpellDrop_45DCA0(int a1, char a2, int a3, int a4, int* a5) {
 	return v5 | (v14 << 16);
 }
 
-//----- (0045DE60) --------------------------------------------------------
-int nox_xxx_spellBoxPointToWnd_45DE60(int a1, int a2, int a3) {
-	int v3;       // esi
-	uint32_t** i; // edi
-
-	v3 = 0;
-	for (i = (uint32_t**)(a1 + 212); !nox_xxx_wndPointInWnd_46AAB0(*i, a2, a3); ++i) {
-		if (++v3 >= 5) {
-			return -1;
-		}
-	}
-	return v3;
-}
-
 //----- (0045DF60) --------------------------------------------------------
 int nox_xxx_guiSpellSetCursor_45DF60(int a1, char a2) {
 	int result; // eax

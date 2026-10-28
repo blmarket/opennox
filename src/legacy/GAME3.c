@@ -4956,15 +4956,6 @@ int nox_xxx_wndScrollBoxDraw_4B5540(int a1, int a2) {
 	return 1;
 }
 
-//----- (004B5620) --------------------------------------------------------
-int nox_xxx_wndScrollBoxDraw_4B5620(uint32_t* a1, int a2) {
-	int v2; // [esp+0h] [ebp-8h]
-	int v3; // [esp+4h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60(a1, &v2, &v3);
-	return 1;
-}
-
 //----- (004B5640) --------------------------------------------------------
 int nox_xxx_wndScrollBoxButtonCreate_4B5640(int a1, int a2, int a3) {
 	int v3;       // esi

@@ -79,7 +79,7 @@ int sub_41E4B0(int a1);
 int sub_41EC30();
 int sub_41F4B0();
 uint32_t* sub_41F790(char* a1);
-int sub_41F800(const char* a1);
+int sub_41F800(char* a1);
 char* sub_41FA40();
 void sub_41FA50(const char* a1);
 int sub_41FBE0(uint32_t* a1, uint32_t* a2);

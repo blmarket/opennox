@@ -389,7 +389,7 @@ func Nox_xxx_unitTransferSlaves_4EC4B0(a1 *server.Object) {
 	C.nox_xxx_unitTransferSlaves_4EC4B0(asObjectC(a1))
 }
 func Nox_xxx_decay_5116F0(a1 *server.Object) {
-	C.nox_xxx_decay_5116F0(asObjectC(a1))
+	nox_xxx_decay_5116F0(asObjectC(a1))
 }
 func Nox_xxx_netReportDestroyObject_5289D0(a1 *server.Object) {
 	C.nox_xxx_netReportDestroyObject_5289D0(asObjectC(a1))
