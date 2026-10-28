@@ -86,6 +86,7 @@ void* nox_xxx_wallSecretGetFirstWall_410780();
 int nox_xxx_wallSecretNext_410790(int* a1);
 int* sub_4107A0(void* lpMem);
 int sub_485F30();
+int nox_free_tile_defs();
 void nox_xxx_wallBreackableListAdd_410840(void* a1);
 void* nox_xxx_wallGetFirstBreakableCli_410870();
 int nox_xxx_wallGetNextBreakableCli_410880(int* a1);
