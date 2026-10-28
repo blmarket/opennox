@@ -1,0 +1,287 @@
+package legacy
+
+/*
+#include "defs.h"
+extern uint32_t dword_5d4594_3835348;
+extern uint32_t dword_5d4594_3835352;
+extern nox_tileDef_t nox_tile_defs_arr[176];
+extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
+
+// Functions that set tiles and edges of the map (with variations at random) for the map
+// generator, ported to Go. They keep their C names and signatures, for the C code that calls them.
+
+// edgeSize is the size (in tiles, at 52 and 53) of the edge a1 (of 60 bytes, at 0x85B3FC+28644).
+func edgeSize(a1 C.int) (C.int, C.int) {
+	p := unsafe.Add(memmap.PtrOff(0x85B3FC, 28696), 60*int(a1))
+	return C.int(ldU8(p, 0)), C.int(ldU8(p, 1))
+}
+
+//export sub_411490
+func sub_411490(a1, a2 C.int) C.int {
+	// The kind of the variation a2 of the edge a1.
+	v2, v3 := edgeSize(a1)
+	if v2 == 3 && v3 == 3 {
+		return a2
+	}
+	if a2 == 0 {
+		return 0
+	}
+	if a2 <= v2-2 {
+		return 1
+	}
+	if a2 == v2-1 {
+		return 2
+	}
+	v5 := v2 + 2*v3 - 4
+	if a2 < v5 {
+		return C.int(bool2int((uint8(v2)^uint8(a2))&1 != 0)) + 3
+	}
+	if a2 == v5 {
+		return 5
+	}
+	if a2 > 2*(v3+v2)-6 {
+		if a2 == 2*(v3+v2)-5 {
+			return 7
+		}
+		return a2 + 2*(6-v3-v2)
+	}
+	return 6
+}
+
+//export nox_xxx_mapGenEdge_543EB0
+func nox_xxx_mapGenEdge_543EB0(a1, a2 C.int) C.int {
+	// A variation (at random) of the kind a2 of the edge a1.
+	v2, v3 := edgeSize(a1)
+	if v2 == 3 && v3 == v2 {
+		return a2
+	}
+	switch a2 {
+	case 0:
+		return 0
+	case 1:
+		return C.int(nox_common_randomInt_415FA0(1, int(v2-2)))
+	case 2:
+		return v2 - 1
+	case 3:
+		return v2 + 2*C.int(nox_common_randomInt_415FA0(0, int(v3-3)))
+	case 4:
+		return v2 + 2*C.int(nox_common_randomInt_415FA0(0, int(v3-3))) + 1
+	case 5:
+		return v2 + 2*v3 - 4
+	case 6:
+		return C.int(nox_common_randomInt_415FA0(1, int(v2-2))) + v2 + 2*v3 - 4
+	case 7:
+		return 2*(v2+v3) - 5
+	}
+	return a2 + 2*(v2+v3) - 12
+}
+
+//export sub_543E60
+func sub_543E60(a1, a2 C.int) C.int {
+	// Sets the variation of the subtile a1 to one of the edge in the direction a2 (of the table at
+	// 0x587000+282736), unless there is none.
+	p := intPtr(a1)
+	i := a2 + 12*sub_411490(C.int(ldU32(p, 8)), C.int(ldU32(p, 12)))
+	e := ldU32(unsafe.Add(memmap.PtrOff(0x587000, 282736), 4*int(i)), 0)
+	if e == 255 {
+		return 0
+	}
+	if v := nox_xxx_mapGenEdge_543EB0(C.int(ldU32(p, 8)), C.int(e)); uint32(v) != ldU32(p, 12) {
+		stU32(p, 12, uint32(v))
+	}
+	return 1
+}
+
+//export nox_xxx_tile_543C50
+func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
+	// Updates the subtiles (by 16) of the tile a1 with the subtile (a2, a3, a4, a5): removes the
+	// last one for none (255), else adds it, or with a6 sets the variations of the ones of the same
+	// edge and merges them.
+	a := unsafe.Pointer(a1)
+	newSubtile := func(v C.int) uint32 {
+		return uint32(uintptr(unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a2, a3, a4, v))))
+	}
+	if a2 == 255 || a4 == 255 {
+		prev, last := a, ldPtr(a, 16)
+		if last != nil {
+			for i := ldPtr(last, 16); i != nil; i = ldPtr(i, 16) {
+				prev, last = last, i
+			}
+			nox_xxx_tileFreeTileOne_4221E0(last)
+			stU32(prev, 16, 0)
+		}
+		return 1
+	}
+	if ldU32(a, 0) == 255 {
+		return 1
+	}
+	same := func(p unsafe.Pointer) bool {
+		return C.int(ldU32(p, 0)) == a2 && C.int(ldU32(p, 4)) == a3 && C.int(ldU32(p, 8)) == a4
+	}
+	if a6 == 0 {
+		p := a
+		for ldU32(p, 16) != 0 {
+			p = ldPtr(p, 16)
+			if same(p) && C.int(ldU32(p, 12)) == a5 {
+				return 0
+			}
+		}
+		stU32(p, 16, newSubtile(a5))
+		return 1
+	}
+	if ldU32(a, 16) == 0 {
+		stU32(a, 16, newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5)))
+		return 1
+	}
+	found := false
+	p := a
+	for {
+		p = ldPtr(p, 16)
+		if same(p) && sub_543E60(C.int(uintptr(p)), a5) != 0 {
+			found = true
+		}
+		if ldU32(p, 16) == 0 {
+			break
+		}
+	}
+	if !found {
+		stU32(p, 16, newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5)))
+		return 1
+	}
+	// Removes the subtiles after a matching one that take its variation, while there are some.
+	for ldU32(a, 16) != 0 {
+		removed := false
+		for t := a; ; {
+			t = ldPtr(t, 16)
+			if same(t) {
+				slot := unsafe.Add(t, 16)
+				for j := t; ldU32(j, 16) != 0; slot = unsafe.Add(j, 16) {
+					s := ldPtr(slot, 0)
+					if same(s) && sub_543E60(C.int(uintptr(t)), sub_411490(C.int(ldU32(s, 8)), C.int(ldU32(s, 12)))) != 0 {
+						removed = true
+						stU32(slot, 0, ldU32(s, 16))
+						nox_xxx_tileFreeTileOne_4221E0(s)
+					} else {
+						j = s
+					}
+				}
+			}
+			if ldU32(t, 16) == 0 {
+				break
+			}
+		}
+		if !removed {
+			return 1
+		}
+	}
+	return 1
+}
+
+//export sub_51DA70
+func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
+	// Sets the tile (a4 = 1) or the edge (a4 = 2) of the cell (a1, a2) of the grid to the one of a3
+	// (none for 0), with its variation by its place (from the one at 12 and 16 of a3).
+	t := intPtr(a3)
+	var img, vari C.int
+	switch {
+	case t == nil:
+		img, vari = 255, 0
+	case ldU32(t, 8) != 0 && ldU8(t, 20) == 0:
+		img, vari = C.int(ldU32(t, 0)), 0
+		stU32(t, 12, uint32(a1))
+		stU32(t, 16, uint32(a2))
+		stU8(t, 20, uint8(a4))
+	default:
+		dx, dy := a1, a2
+		var dir C.int
+		if ldU32(t, 8) == 0 {
+			dir = C.int(bool2int(a4 != 1))
+		} else {
+			dx -= C.int(ldU32(t, 12))
+			dy -= C.int(ldU32(t, 16))
+			if d := ldU8(t, 20); C.int(d) != a4 {
+				dir = -1
+				if d == 1 {
+					dir = 1
+				}
+			}
+		}
+		img = C.int(ldU32(t, 0))
+		w := C.int(C.nox_tile_defs_arr[img].field_52)
+		x := (dy + dx) % w
+		h := C.int(C.nox_tile_defs_arr[img].field_53)
+		y := (dir + dy - dx) % h
+		if x < 0 {
+			x += w
+		}
+		if y < 0 {
+			y += h
+		}
+		if memmap.Uint32(0x973F18, 35916) == 1 {
+			vari = C.int(C.dword_5d4594_3835348)
+		} else {
+			vari = x + y*w
+		}
+	}
+	var off int
+	var flag uint8
+	switch a4 {
+	case 2:
+		off, flag = 24, 2
+	case 1:
+		off, flag = 4, 1
+	default:
+		return 0
+	}
+	cell := unsafe.Add(ldPtr(unsafe.Pointer(C.ptr_5D4594_2650668), 4*int(a1)), 44*int(a2))
+	if C.dword_5d4594_3835352 == 1 {
+		v1, v2 := C.int(255), C.int(0)
+		if t != nil {
+			v1, v2 = C.int(ldU32(t, 24)), C.int(ldU32(t, 28))
+		}
+		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Add(cell, off)), img, vari, v1, v2, a5)
+	}
+	if C.int(ldU32(cell, off)) == img && C.int(ldU32(cell, off+4)) == vari {
+		return 0
+	}
+	stU32(cell, off, uint32(img))
+	stU32(cell, off+4, uint32(vari))
+	if img == 255 {
+		nox_xxx_tileFreeTile_422200(C.int(uintptr(cell)) + C.int(off))
+	}
+	if t != nil {
+		stU8(cell, 0, ldU8(cell, 0)|flag)
+	} else {
+		stU8(cell, 0, ldU8(cell, 0)&^flag)
+	}
+	return 1
+}
+
+//export sub_543BC0
+func sub_543BC0(a1, a2, a3, a4, a5, a6 C.int) {
+	// Sets the tile or the edge (by the flags a3) of the cell (a1, a2) to a5 (with a6 at 28), unless
+	// it is at the border, or it has the tile or the edge a4.
+	if a1 <= 0 || a1 >= 127 || a2 <= 0 || a2 >= 127 {
+		return
+	}
+	if a3&1 != 0 && a2 == 1 || a3&2 != 0 && a1 == 1 {
+		return
+	}
+	cell := unsafe.Add(ldPtr(unsafe.Pointer(C.ptr_5D4594_2650668), 4*int(a1)), 44*int(a2))
+	if a3&2 != 0 && a4 == C.int(ldU32(cell, 24)) {
+		return
+	}
+	if a3&1 == 0 || a4 != C.int(ldU32(cell, 4)) {
+		if a5 != 0 {
+			stU32(intPtr(a5), 28, uint32(a6))
+			sub_51DA70(a1, a2, a5, a3, 1)
+		}
+	}
+}
