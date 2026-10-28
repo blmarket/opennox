@@ -112,6 +112,9 @@ func nsGroupIsOwnedByAny(s VM) int {
 
 func nsGroupDelete(s VM) int {
 	g := s.PopObjGroupNS()
+	if g == nil {
+		return 0
+	}
 	g.EachObject(true, func(obj ns4.Obj) bool {
 		obj.Delete()
 		return true
