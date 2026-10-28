@@ -105,12 +105,6 @@ int nox_xxx_updDrawCloud_4CE1D0(int a1, int a2) {
 	return 1;
 }
 
-//----- (004CE340) --------------------------------------------------------
-int sub_4CE340(int a1, int a2) {
-	*(uint16_t*)(a2 + 104) += *(unsigned char*)(a2 + 432);
-	return 1;
-}
-
 //----- (004CE360) --------------------------------------------------------
 int sub_4CE360(int a1, int a2) {
 	if ((unsigned char)gameFrame() & 1) {
@@ -1058,23 +1052,6 @@ int sub_4D0C80(char* a1) {
 	return v1;
 }
 
-//----- (004D0CC0) --------------------------------------------------------
-void sub_4D0CC0(char* a1) {
-	char* v1; // eax
-	char* v2; // eax
-
-	if (a1) {
-		v1 = strchr(a1, 13);
-		if (v1) {
-			*v1 = 0;
-		}
-		v2 = strchr(a1, 10);
-		if (v2) {
-			*v2 = 0;
-		}
-	}
-}
-
 //----- (004D0D50) --------------------------------------------------------
 int sub_4D0D50(int a1) {
 	int result;        // eax
@@ -1581,94 +1558,6 @@ void nox_xxx_tileInitdataClear_4D3C50(const void* a1) { memcpy(getMemAt(0x973F18
 //----- (004D3C70) --------------------------------------------------------
 unsigned char* sub_4D3C70() { return getMemAt(0x973F18, 35912); }
 
-//----- (004D3C80) --------------------------------------------------------
-uint32_t* sub_4D3C80(uint32_t* a1) {
-	uint32_t* result; // eax
-	int v2;           // ebp
-	int v3;           // ecx
-	int v4;           // edi
-	int v5;           // esi
-	int v6;           // edx
-	int v7;           // ebx
-	int v8;           // ecx
-	int v9;           // esi
-	int v10;          // [esp+10h] [ebp-10h]
-	int v11;          // [esp+14h] [ebp-Ch]
-	int v12;          // [esp+1Ch] [ebp-4h]
-
-	result = a1;
-	v2 = a1[3];
-	v10 = *a1;
-	v3 = a1[1];
-	v11 = a1[1];
-	if (v2 < v3) {
-		v3 = a1[3];
-		v10 = a1[2];
-		v11 = a1[3];
-	}
-	if (a1[5] < v3) {
-		v10 = a1[4];
-		v3 = a1[5];
-		v11 = a1[5];
-	}
-	if (a1[7] < v3) {
-		v10 = a1[6];
-		v11 = a1[7];
-	}
-	v4 = a1[2];
-	v12 = a1[3];
-	if (*a1 < v4) {
-		v4 = *a1;
-		v12 = a1[1];
-	}
-	if (a1[4] < v4) {
-		v4 = a1[4];
-		v12 = a1[5];
-	}
-	v5 = a1[6];
-	if (v5 < v4) {
-		v4 = a1[6];
-		v12 = a1[7];
-	}
-	v6 = a1[4];
-	v7 = a1[5];
-	if (*a1 > v6) {
-		v6 = *a1;
-		v7 = a1[1];
-	}
-	if (a1[2] > v6) {
-		v7 = a1[3];
-		v6 = a1[2];
-	}
-	if (v5 > v6) {
-		v6 = a1[6];
-		v7 = a1[7];
-	}
-	v8 = a1[7];
-	v9 = a1[6];
-	if (a1[1] > v8) {
-		v9 = *a1;
-		v8 = a1[1];
-	}
-	if (v2 > v8) {
-		v9 = a1[2];
-		v8 = a1[3];
-	}
-	if (a1[5] > v8) {
-		v9 = a1[4];
-		v8 = a1[5];
-	}
-	a1[6] = v9;
-	*a1 = v10;
-	a1[2] = v4;
-	a1[7] = v8;
-	a1[1] = v11;
-	a1[4] = v6;
-	a1[5] = v7;
-	a1[3] = v12;
-	return result;
-}
-
 //----- (004D3D90) --------------------------------------------------------
 int nox_xxx_mapGenFixCoords_4D3D90(float2* a1, float2* a2) {
 	if (!a1 || !a2) {
@@ -1713,42 +1602,6 @@ int sub_4D3E30(float2* a1, float2* a2) {
 	result = 1;
 	a2->field_0 = (a1->field_0 - 1.0 - a1->field_4) * 0.70710677;
 	a2->field_4 = (a1->field_4 + a1->field_0 - 5912.0) * 0.70710677;
-	return result;
-}
-
-//----- (004D3FF0) --------------------------------------------------------
-int sub_4D3FF0(int a1) {
-	int result; // eax
-
-	switch (a1) {
-	case 0:
-		result = 3;
-		break;
-	case 1:
-		result = 0;
-		break;
-	case 2:
-		result = 1;
-		break;
-	case 3:
-		result = 6;
-		break;
-	case 5:
-		result = 2;
-		break;
-	case 6:
-		result = 7;
-		break;
-	case 7:
-		result = 8;
-		break;
-	case 8:
-		result = 5;
-		break;
-	default:
-		result = -1;
-		break;
-	}
 	return result;
 }
 
@@ -3078,89 +2931,6 @@ int sub_4D60B0() {
 	return result;
 }
 
-//----- (004D60E0) --------------------------------------------------------
-uint32_t* sub_4D60E0(int a1) {
-	uint32_t* result; // eax
-	int v2;           // ecx
-
-	result = (uint32_t*)a1;
-	if ((*(uint8_t*)(a1 + 16) & 0x20) != 32) {
-		v2 = *(uint32_t*)(a1 + 748);
-		result = *(uint32_t**)(v2 + 276);
-		if (result[1198] == 1) {
-			++result[1163];
-			result = *(uint32_t**)(v2 + 276);
-			result[1173] |= 1u;
-		}
-	}
-	return result;
-}
-
-//----- (004D6130) --------------------------------------------------------
-int sub_4D6130(int a1) {
-	int result; // eax
-	int v2;     // eax
-
-	result = a1;
-	if (a1) {
-		if ((*(uint8_t*)(a1 + 16) & 0x20) != 32) {
-			v2 = *(uint32_t*)(a1 + 748);
-			++*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4660);
-			result = *(uint32_t*)(v2 + 276);
-			*(uint32_t*)(result + 4692) |= 2u;
-		}
-	}
-	return result;
-}
-
-//----- (004D6170) --------------------------------------------------------
-int sub_4D6170(int a1) {
-	int result; // eax
-	int v2;     // eax
-
-	result = a1;
-	if (a1) {
-		if ((*(uint8_t*)(a1 + 16) & 0x20) != 32) {
-			v2 = *(uint32_t*)(a1 + 748);
-			++*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4664);
-			result = *(uint32_t*)(v2 + 276);
-			*(uint32_t*)(result + 4692) |= 4u;
-		}
-	}
-	return result;
-}
-
-//----- (004D61B0) --------------------------------------------------------
-void sub_4D61B0(int a1) {
-	int v2; // eax
-	if (a1) {
-		if ((*(uint8_t*)(a1 + 16) & 0x20) != 32) {
-			v2 = *(uint32_t*)(a1 + 748);
-			++*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4668);
-			int result = *(uint32_t*)(v2 + 276);
-			*(uint32_t*)(result + 4692) |= 8u;
-		}
-	}
-}
-
-//----- (004D61F0) --------------------------------------------------------
-int sub_4D61F0(int a1) {
-	int result; // eax
-	int v2;     // eax
-
-	result = a1;
-	if (a1) {
-		if ((*(uint8_t*)(a1 + 16) & 0x20) != 32) {
-			v2 = *(uint32_t*)(a1 + 748);
-			++*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4672);
-			++*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4676);
-			result = *(uint32_t*)(v2 + 276);
-			*(uint32_t*)(result + 4692) |= 0x10u;
-		}
-	}
-	return result;
-}
-
 //----- (004D6540) --------------------------------------------------------
 unsigned int sub_4D6540(int a1) {
 	int v1;              // edi
@@ -4442,30 +4212,6 @@ void nox_xxx_playerIncrementElimDeath_4D8D40(int a1) {
 	}
 }
 
-//----- (004D8E90) --------------------------------------------------------
-int nox_xxx_changeScore_4D8E90(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		result = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 276);
-		*(uint32_t*)(result + 2136) += a2;
-	}
-	return result;
-}
-
-//----- (004D8EC0) --------------------------------------------------------
-int nox_xxx_playerSubLessons_4D8EC0(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		result = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 276);
-		*(uint32_t*)(result + 2136) -= a2;
-	}
-	return result;
-}
-
 //----- (004D8EF0) --------------------------------------------------------
 int nox_xxx_netReportLesson_4D8EF0(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -5292,114 +5038,6 @@ LABEL_12:
 	return result;
 }
 
-//----- (004DA5C0) --------------------------------------------------------
-int sub_4DA5C0(int a1, const char* a2) {
-	int v2; // edi
-
-	v2 = a1;
-	if (*(uint32_t*)a1 && !strcmp(*(const char**)a1, a2)) {
-		return v2;
-	}
-	v2 = *(uint32_t*)(a1 + 504);
-	if (v2) {
-		while (!*(uint32_t*)v2 || strcmp(*(const char**)v2, a2)) {
-			v2 = *(uint32_t*)(v2 + 496);
-			if (!v2) {
-				return 0;
-			}
-		}
-		return v2;
-	}
-	return 0;
-}
-
-//----- (004DA660) --------------------------------------------------------
-int sub_4DA660(int a1, const char* a2) {
-	int i;             // edi
-	char* v3;          // eax
-	const char* v4;    // esi
-	const char* v5;    // eax
-	bool v6;           // cf
-	unsigned char v7;  // dl
-	unsigned char v8;  // bl
-	int v9;            // eax
-	const char* v10;   // eax
-	unsigned char v11; // dl
-	unsigned char v12; // bl
-	char* v14;         // eax
-
-	i = a1;
-	if (*(uint32_t*)a1) {
-		v3 = strchr(*(const char**)a1, 58);
-		v4 = a2;
-		if (v3) {
-			v5 = v3 + 1;
-			while (1) {
-				v6 = *v5 < (unsigned int)*v4;
-				if (*v5 != *v4) {
-					break;
-				}
-				if (*v5) {
-					v7 = v5[1];
-					v8 = v4[1];
-					v6 = v7 < v8;
-					if (v7 != v8) {
-						break;
-					}
-					v5 += 2;
-					v4 += 2;
-					if (v7) {
-						continue;
-					}
-				}
-				v9 = 0;
-				goto LABEL_16;
-			}
-		} else {
-			v10 = *(const char**)a1;
-			while (1) {
-				v6 = *v10 < (unsigned int)*v4;
-				if (*v10 != *v4) {
-					break;
-				}
-				if (*v10) {
-					v11 = v10[1];
-					v12 = v4[1];
-					v6 = v11 < v12;
-					if (v11 != v12) {
-						break;
-					}
-					v10 += 2;
-					v4 += 2;
-					if (v11) {
-						continue;
-					}
-				}
-				v9 = 0;
-				goto LABEL_16;
-			}
-		}
-		v9 = -(int)v6 - ((int)v6 - 1);
-	LABEL_16:
-		if (!v9) {
-			return i;
-		}
-	}
-	for (i = *(uint32_t*)(a1 + 504); i; i = *(uint32_t*)(i + 496)) {
-		if (*(uint32_t*)i) {
-			v14 = strchr(*(const char**)i, 58);
-			if (v14) {
-				if (!strcmp(v14 + 1, a2)) {
-					return i;
-				}
-			} else if (!strcmp(*(const char**)i, a2)) {
-				return i;
-			}
-		}
-	}
-	return 0;
-}
-
 //----- (004DA7C0) --------------------------------------------------------
 nox_object_t* nox_xxx_getFirstPlayerUnit_4DA7C0() {
 	for (nox_playerInfo* p = nox_common_playerInfoGetFirst_416EA0(); p; p = nox_common_playerInfoGetNext_416EE0(p)) {
@@ -5647,22 +5285,6 @@ int nox_xxx_netGuiGameSettings_4DD9B0(char a1, const void* a2, int a3) {
 	v4[1] = a1;
 	memcpy(&v4[2], a2, 0x3Au);
 	return nox_xxx_netSendPacket1_4E5390(a3, (int)v4, 60, 0, 0);
-}
-
-//----- (004DDA90) --------------------------------------------------------
-void nox_xxx_netNewPlayerMakePacket_4DDA90(unsigned char* buf, nox_playerInfo* pl) {
-	buf[0] = 45; // MSG_NEW_PLAYER
-	*(uint16_t*)(&buf[1]) = pl->netCode;
-	*(uint16_t*)(&buf[100]) = pl->lessons;
-	*(uint16_t*)(&buf[102]) = pl->field_2140;
-	*(uint32_t*)(&buf[104]) = pl->field_0;
-	*(uint32_t*)(&buf[108]) = pl->field_4;
-	buf[116] = pl->field_2152;
-	buf[117] = pl->field_2156;
-	buf[118] = pl->field_3676 == 3;
-	*(uint32_t*)(&buf[112]) = pl->field_3680 & 0x423;
-	memcpy(&buf[119], pl->field_2096, strlen(pl->field_2096) + 1);
-	memcpy(&buf[3], &pl->info, 97);
 }
 
 //----- (004DDE10) --------------------------------------------------------
@@ -6706,15 +6328,6 @@ float* sub_4E0380(int a1, int a2, int a3, int a4, int a5, float* a6) {
 	return result;
 }
 
-//----- (004E03D0) --------------------------------------------------------
-int nox_xxx_inversionEffect_4E03D0(int a1, int a2, int a3, int a4, int a5, int* a6) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 96) >= 1;
-	*a6 = result;
-	return result;
-}
-
 //----- (004E03F0) --------------------------------------------------------
 int nox_xxx_unusedCheckGripEffect_4E03F0(int a1, int a2, int a3, int a4) {
 	int v4;                                   // esi
@@ -6751,15 +6364,6 @@ int nox_xxx_unusedCheckGripEffect_4E03F0(int a1, int a2, int a3, int a4) {
 		}
 	}
 	return 1;
-}
-
-//----- (004E0480) --------------------------------------------------------
-int nox_xxx_gripEffect_4E0480(int a1, int a2, int a3, int a4, int a5, int* a6) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 96) < 1;
-	*a6 = result;
-	return result;
 }
 
 //----- (004E04C0) --------------------------------------------------------
@@ -7430,55 +7034,6 @@ int nox_xxx_itemApplyPreDamageEffect_4E13B0(int a1, int a2, int a3, int a4) {
 	} while (v9);
 	return result;
 }
-
-//----- (004E1400) --------------------------------------------------------
-int sub_4E1400(int a1, uint32_t* a2) {
-	int v2;     // eax
-	int result; // eax
-	int v4;     // eax
-
-	if (a2) {
-		v4 = a2[2];
-		if (v4 & 0x1000) {
-			if (!(a2[3] & 0x47F0000)) {
-				return 1;
-			}
-			if (*(uint8_t*)(a2[184] + 96) & 2) {
-				return 1;
-			}
-		} else if (v4 & 0x1000000 && !(a2[3] & 0x47F00FE)) {
-			return 1;
-		}
-		result = ((unsigned char)v4 >> 1) & 1;
-	} else {
-		v2 = *(uint32_t*)(a1 + 8);
-		if (v2 & 4) {
-			return 1;
-		}
-		result = v2 & 2 && *(uint8_t*)(a1 + 12) & 0x10;
-	}
-	return result;
-}
-
-//----- (004E1470) --------------------------------------------------------
-int sub_4E1470(int a1) {
-	int v1;     // ecx
-	int result; // eax
-
-	result = 0;
-	if (a1) {
-		if (*(uint32_t*)(a1 + 8) & 0x1000000) {
-			v1 = *(uint32_t*)(a1 + 12);
-			if (v1 & 0x4000) {
-				result = 1;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (004E14A0) --------------------------------------------------------
-int sub_4E14A0() { return 0; }
 
 //----- (004E14B0) --------------------------------------------------------
 int sub_4E14B0(int a1, int a2, int a3, int a4, int a5) {
