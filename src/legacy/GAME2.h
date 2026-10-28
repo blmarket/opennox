@@ -3,6 +3,8 @@
 
 #include "defs.h"
 
+extern nox_window* nox_win_unk1;
+
 char* nox_get_thing_name(int i);
 nox_thing* nox_get_thing(int i);
 wchar2_t* nox_get_thing_pretty_name(int i);
