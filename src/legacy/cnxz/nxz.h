@@ -3,6 +3,28 @@
 
 #include <stdint.h>
 
+typedef struct {
+	uint32_t v1;
+	uint32_t v2;
+} uint32_vec2;
+
+typedef struct {
+	uint32_t v1;
+	uint32_t v2;
+	uint32_t v3;
+} uint32_vec3;
+
+// Decoder tables (nxz_decomp.c).
+extern uint32_vec2 nxz_table_1[272]; // extra bits and base of the lengths of symbols 264..271
+extern uint32_vec2 nxz_table_2[9];   // bits and base of the distance ranges, from -1
+extern uint8_t nxz_table_3[548];     // initial symbols by code
+extern uint32_t nxz_table_4[32];     // initial bits and base of the symbol groups
+
+// Encoder tables (nxz_comp.c).
+extern uint32_vec2 nxz_table_5[128]; // bits and code of the distances, by 512
+extern uint32_t nxz_table_6[274];    // initial code (length, bits) of the symbols
+extern uint32_vec3 nxz_table_7[16];  // symbol, extra bits and their base of the lengths 8..517
+
 // Huffman encoder tables (sub_57DF00).
 typedef struct nxz_enc_table_t {
 	uint32_t counts;    // 0, 0; uint16_t[274] symbol counts (sub57DD90)
