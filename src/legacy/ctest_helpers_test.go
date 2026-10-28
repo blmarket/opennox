@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
@@ -103,4 +104,21 @@ func (s testMems) words() []uint32 {
 		}
 	}
 	return res
+}
+
+// cvar is the C global of a ctestvar_<name> (with its size) as C memory.
+func cvar(p unsafe.Pointer, n int) cmem {
+	return unsafe.Slice((*byte)(p), n)
+}
+
+// cmemmap is the n bytes at the offset off of the memory map blob, as C memory.
+func cmemmap(blob, off uintptr, n int) cmem {
+	return unsafe.Slice((*byte)(memmap.PtrOff(blob, off)), n)
+}
+
+// restored makes the bytes of m restored at the end of the test, for globals.
+func (m cmem) restored(t testing.TB) cmem {
+	old := m.clone()
+	t.Cleanup(func() { copy(m, old) })
+	return m
 }
