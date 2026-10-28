@@ -4819,19 +4819,6 @@ void sub_4257F0(int* a1, uint32_t* a2) {
 	nox_common_list_append_4258E0((int)v3, a2);
 }
 
-//----- (00425890) --------------------------------------------------------
-nox_list_item_t* nox_common_list_getFirstSafe_425890(nox_list_item_t* list) {
-	return nox_common_list_getNextSafe_4258A0(list);
-}
-
-//----- (004258A0) --------------------------------------------------------
-nox_list_item_t* nox_common_list_getNextSafe_4258A0(nox_list_item_t* list) {
-	if (!list) {
-		return 0;
-	}
-	return nox_common_list_getNext_425940(list);
-}
-
 //----- (004258E0) --------------------------------------------------------
 void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) {
 	if (!list || !cur) {
@@ -4854,15 +4841,6 @@ void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) 
 	if (it) { // see above note
 		it->field_0 = cur;
 	}
-}
-
-//----- (00425940) --------------------------------------------------------
-nox_list_item_t* nox_common_list_getNext_425940(nox_list_item_t* list) {
-	nox_list_item_t* it = list->field_0;
-	if (it && it == it->field_2) {
-		return 0;
-	}
-	return it;
 }
 
 //----- (004259C0) --------------------------------------------------------
@@ -4906,11 +4884,6 @@ int* sub_4259F0() {
 //----- (00425A50) --------------------------------------------------------
 nox_player_team_t* sub_425A50() {
 	return (nox_player_team_t*)nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 599460));
-}
-
-//----- (00425A60) --------------------------------------------------------
-nox_player_team_t* sub_425A60(nox_player_team_t* a1) {
-	return (nox_player_team_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
 }
 
 //----- (00425A70) --------------------------------------------------------
@@ -4999,16 +4972,6 @@ LABEL_6:
 		free(lpMem);
 	}
 	return result;
-}
-
-//----- (00425BC0) --------------------------------------------------------
-nox_player_team_member_t* sub_425BC0(nox_player_team_t* a1) {
-	return (nox_player_team_member_t*)nox_common_list_getFirstSafe_425890(&a1->members);
-}
-
-//----- (00425BE0) --------------------------------------------------------
-nox_player_team_member_t* sub_425BE0(nox_player_team_member_t* a1) {
-	return (nox_player_team_member_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
 }
 
 //----- (00425BF0) --------------------------------------------------------
@@ -5618,108 +5581,6 @@ int sub_4277B0(nox_object_t* a1p, unsigned short a2) {
 		} while (v4);
 	}
 	return result;
-}
-
-//----- (00427C80) --------------------------------------------------------
-int sub_427C80(int4* a1, int4* a2) {
-	int v2;    // eax
-	int v3;    // ecx
-	int v4;    // esi
-	int v5;    // ebp
-	int v6;    // edx
-	int v7;    // edi
-	int v8;    // ebx
-	int v10;   // ebp
-	int v11;   // edx
-	int v12;   // ebp
-	int v13;   // esi
-	int v14;   // ecx
-	int v15;   // eax
-	int v16;   // esi
-	int v17;   // [esp+10h] [ebp-10h]
-	int v18;   // [esp+14h] [ebp-Ch]
-	int v19;   // [esp+18h] [ebp-8h]
-	int v20;   // [esp+1Ch] [ebp-4h]
-	int v21;   // [esp+24h] [ebp+4h]
-	int4* v22; // [esp+28h] [ebp+8h]
-	int4* v23; // [esp+28h] [ebp+8h]
-
-	v2 = a1->field_0;
-	v3 = a1->field_4;
-	v4 = a1->field_8;
-	v19 = a1->field_C;
-	v5 = a2->field_0;
-	v21 = a2->field_4;
-	v17 = a2->field_C;
-	v6 = a2->field_8;
-	v7 = v4 - v2;
-	v8 = a2->field_0 - v6;
-	v20 = a2->field_0;
-	if (v4 - v2 >= 0) {
-		v6 = a2->field_8;
-		v22 = (int4*)v2;
-	} else {
-		v22 = (int4*)v4;
-		v4 = v2;
-	}
-	if (v8 <= 0) {
-		if (v4 < v5 || v6 < (int)v22) {
-			return 0;
-		}
-	} else if (v4 < v6 || v5 < (int)v22) {
-		return 0;
-	}
-	v10 = v19;
-	v11 = v21 - v17;
-	v18 = v19 - v3;
-	if (v19 - v3 >= 0) {
-		v23 = (int4*)v3;
-	} else {
-		v23 = (int4*)v19;
-		v10 = v3;
-	}
-	if (v11 <= 0) {
-		if (v10 < v21 || v17 < (int)v23) {
-			return 0;
-		}
-	} else {
-		if (v10 < v17) {
-			return 0;
-		}
-		if (v21 < (int)v23) {
-			return 0;
-		}
-	}
-	v12 = v2 - v20;
-	v13 = v3 - v21;
-	v14 = v11 * (v2 - v20) - v8 * (v3 - v21);
-	v15 = v8 * v18 - v7 * v11;
-	if (v15 <= 0) {
-		if (v14 > 0 || v14 < v15) {
-			return 0;
-		}
-	} else {
-		if (v14 < 0) {
-			return 0;
-		}
-		if (v14 > v15) {
-			return 0;
-		}
-	}
-	v16 = v7 * v13 - v18 * v12;
-	if (v15 <= 0) {
-		if (v16 <= 0 && v16 >= v15) {
-			return 1;
-		}
-		return 0;
-	}
-	if (v16 < 0) {
-		return 0;
-	}
-	if (v16 > v15) {
-		return 0;
-	}
-	return 1;
 }
 
 //----- (00427DF0) --------------------------------------------------------

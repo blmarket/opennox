@@ -1742,19 +1742,9 @@ nox_allowed_user_t* sub_4168E0() {
 	return (nox_allowed_user_t*)nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 371364));
 }
 
-//----- (004168F0) --------------------------------------------------------
-nox_allowed_user_t* sub_4168F0(nox_allowed_user_t* a1) {
-	return (nox_allowed_user_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
-}
-
 //----- (00416900) --------------------------------------------------------
 nox_banned_user_t* sub_416900() {
 	return (nox_banned_user_t*)nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 371500));
-}
-
-//----- (00416910) --------------------------------------------------------
-nox_banned_user_t* sub_416910(nox_banned_user_t* a1) {
-	return (nox_banned_user_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
 }
 
 //----- (00416920) --------------------------------------------------------

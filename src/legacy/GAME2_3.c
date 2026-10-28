@@ -3415,44 +3415,6 @@ int sub_49F860() {
 	return result;
 }
 
-//----- (0049F930) --------------------------------------------------------
-int4* nox_xxx_utilRect_49F930(int4* a1, int4* a2, int4* a3) {
-	int v3;       // ecx
-	int v4;       // edx
-	int v5;       // ebx
-	int v6;       // edi
-	int4* result; // eax
-
-	v3 = a3->field_0;
-	if (a2->field_0 >= a3->field_0) {
-		v3 = a2->field_0;
-	}
-	v4 = a3->field_8;
-	if (a2->field_8 <= v4) {
-		v4 = a2->field_8;
-	}
-	if (v3 >= v4) {
-		return 0;
-	}
-	v5 = a3->field_4;
-	if (a2->field_4 >= v5) {
-		v5 = a2->field_4;
-	}
-	v6 = a3->field_C;
-	if (a2->field_C <= v6) {
-		v6 = a2->field_C;
-	}
-	if (v5 >= v6) {
-		return 0;
-	}
-	result = a1;
-	a1->field_0 = v3;
-	a1->field_4 = v5;
-	a1->field_8 = v4;
-	a1->field_C = v6;
-	return result;
-}
-
 //----- (0049FDB0) --------------------------------------------------------
 void sub_49FDB0(int a1) {
 	unsigned char* v1; // ebx

@@ -142,7 +142,7 @@ int sub_46AEC0(int a1, int a2);
 int sub_46AEE0(int a1, int a2);
 wchar2_t* sub_46AF00(void* a1);
 void* sub_46AF40(void* a1);
-int nox_gui_windowCopyDrawData_46AF80(nox_window* win, const void* p);
+int nox_gui_windowCopyDrawData_46AF80(nox_window* win, void* p);
 nox_window* sub_46B630(nox_window* a1p, int a2, int a3);
 int nox_xxx_wnd_46C2A0(nox_window* a1p);
 nox_window* nox_client_getWin1064916_46C720();

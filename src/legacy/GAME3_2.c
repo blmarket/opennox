@@ -959,11 +959,6 @@ nox_map_list_item* nox_common_maplist_first_4D09B0() {
 	return nox_common_list_getFirstSafe_425890(&nox_common_maplist);
 }
 
-//----- (004D09C0) --------------------------------------------------------
-nox_map_list_item* nox_common_maplist_next_4D09C0(nox_map_list_item* list) {
-	return nox_common_list_getNextSafe_4258A0(list);
-}
-
 //----- (004D0A30) --------------------------------------------------------
 FILE* nox_xxx_loadMapCycle_4D0A30() {
 	int v0;        // ebp

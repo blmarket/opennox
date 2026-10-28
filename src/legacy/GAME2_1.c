@@ -3195,18 +3195,6 @@ wchar2_t* sub_46AF00(void* a1p) {
 	}
 }
 
-//----- (0046AF80) --------------------------------------------------------
-int nox_gui_windowCopyDrawData_46AF80(nox_window* win, const void* p) {
-	if (!win) {
-		return -2;
-	}
-	if (!p) {
-		return -3;
-	}
-	memcpy(&win->draw_data, p, sizeof(nox_window_data));
-	return 0;
-}
-
 //----- (0046DB80) --------------------------------------------------------
 int sub_46DB80() {
 	int i;      // esi

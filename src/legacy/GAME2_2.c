@@ -4275,24 +4275,6 @@ int sub_486E30(nox_audio_channel_t* a1, nox_audio_voice_t* a2) {
 	return result;
 }
 
-//----- (00486E90) --------------------------------------------------------
-int sub_486E90(nox_audio_voice_t* a1) {
-	nox_audio_channel_t* v1; // esi
-	int result;              // eax
-
-	v1 = a1->field_132;
-	nox_common_list_remove_425920((uint32_t**)a1);
-	--v1->field_192;
-	++v1->field_212;
-	nox_common_list_remove_425920((uint32_t**)a1);
-	result = v1->field_212 - 1;
-	v1->field_212 = result;
-	if (result < 0) {
-		v1->field_212 = 0;
-	}
-	return result;
-}
-
 //----- (00486FA0) --------------------------------------------------------
 nox_audio_driver_t* sub_486FA0(int a1) {
 	nox_audio_driver_t* result; // eax
@@ -4372,14 +4354,6 @@ int* sub_4870E0(int* a1) {
 	result = nox_common_list_getFirstSafe_425890(*(int**)&dword_587000_155144);
 	*a1 = (int)result;
 	return result;
-}
-
-//----- (00487100) --------------------------------------------------------
-int* sub_487100(int** a1) {
-	if (*a1) {
-		*a1 = nox_common_list_getNextSafe_4258A0(*a1);
-	}
-	return *a1;
 }
 
 //----- (00487150) --------------------------------------------------------
@@ -4597,14 +4571,6 @@ int* sub_4875B0(int* a1) {
 	return result;
 }
 
-//----- (004875D0) --------------------------------------------------------
-int* sub_4875D0(int** a1) {
-	if (*a1) {
-		*a1 = nox_common_list_getNextSafe_4258A0(*a1);
-	}
-	return *a1;
-}
-
 //----- (004875F0) --------------------------------------------------------
 int sub_4875F0() {
 	int* v0;    // edi
@@ -4683,76 +4649,6 @@ int sub_487790(int a1, int a2) {
 	return v2;
 }
 
-//----- (004877D0) --------------------------------------------------------
-int* sub_4877D0(int a1, int* a2) {
-	int* result; // eax
-
-	result = nox_common_list_getFirstSafe_425890((nox_list_item_t*)((nox_audio_channel_t*)a1)->field_200);
-	*a2 = (int)result;
-	return result;
-}
-
-//----- (004877F0) --------------------------------------------------------
-int* sub_4877F0(int** a1) {
-	if (*a1) {
-		*a1 = nox_common_list_getNextSafe_4258A0(*a1);
-	}
-	return *a1;
-}
-
-//----- (00487810) --------------------------------------------------------
-int* sub_487810(int a1, int a2) {
-	unsigned int v2; // esi
-	int v3;          // edi
-	int* v4;         // ebp
-	int* result;     // eax
-	int v6;          // ecx
-	unsigned int v7; // edx
-	int v8;          // [esp+10h] [ebp-8h]
-	int* v9;         // [esp+14h] [ebp-4h]
-
-	v2 = -1;
-	if (a2 == -1) {
-		a2 = 1;
-	}
-	v3 = 127;
-	v4 = 0;
-	v8 = 127;
-	v9 = 0;
-	for (result = sub_4877D0(a1, &a1); result; result = sub_4877F0((int**)&a1)) {
-		if (result[3] == a2) {
-			if (!(result[31] & 0x15)) {
-				return result;
-			}
-			v6 = result[30];
-			if (result[31] & 1) {
-				if (v6 >= v3) {
-					if (v6 == v3) {
-						v7 = result[45];
-						if (v7 < v2 && v2 - v7 >= 0x666) {
-							v3 = result[30];
-							v4 = result;
-							v2 = result[45];
-						}
-					}
-				} else {
-					v2 = result[45];
-					v3 = result[30];
-					v4 = result;
-				}
-			} else if (v6 < v8) {
-				v8 = result[30];
-				v9 = result;
-			}
-		}
-	}
-	result = v9;
-	if (!v9 || v8 > v3) {
-		result = v4;
-	}
-	return result;
-}
-
 //----- (00487910) --------------------------------------------------------
 int sub_487910(int a1, int a2) {
 	int* v2; // edi
@@ -4807,9 +4703,6 @@ int sub_487C50(int a1, uint32_t* a2) {
 	a2[5] = a1;
 	return result;
 }
-
-//----- (00487C80) --------------------------------------------------------
-int sub_487C80(int a1) { return nox_common_list_getNext_425940((int*)(a1 + 8)); }
 
 //----- (00487D70) --------------------------------------------------------
 int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, nox_entryField_data* v4, int a3, int a4) {
@@ -5124,7 +5017,7 @@ nox_window* nox_gui_newEntryField_488500(nox_window* a1p, int a2, int a3, int a4
 		if (!*(uint32_t*)(a7 + 16)) {
 			*(uint32_t*)(a7 + 16) = v8;
 		}
-		nox_gui_windowCopyDrawData_46AF80((int)v8, (const void*)a7);
+		nox_gui_windowCopyDrawData_46AF80((int)v8, (void*)a7);
 		memset(a8->text, 0, 0x100u);
 		memset(a8->ime_text, 0, 0x100u);
 		a8->text_len = nox_wcslen(a8->text);

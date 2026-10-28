@@ -89,25 +89,3 @@ int sub_46AB20(unsigned int* a1, int a2, int a3) {
 	return 0;
 }
 
-//----- (0046B250) --------------------------------------------------------
-int nox_window_is_child(nox_window* a1, nox_window* a2) {
-	if (!a1) {
-		return 0;
-	}
-	if (!a2) {
-		return 0;
-	}
-
-	nox_window* cur = a2;
-	while (1) {
-		cur = cur->parent;
-		if (a1 == cur) {
-			break;
-		}
-		if (!cur) {
-			return 0;
-		}
-	}
-	return 1;
-}
-

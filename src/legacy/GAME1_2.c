@@ -2721,16 +2721,6 @@ void sub_42C330(nox_packet_t* this) {
 	}
 }
 
-//----- (0042C360) --------------------------------------------------------
-nox_packet_field_t* sub_42C360(nox_packet_t* this, nox_packet_field_t* a2) {
-	nox_packet_field_t* result; // eax
-
-	result = a2;
-	a2->next = this->head;
-	this->head = a2;
-	return result;
-}
-
 //----- (0042C480) --------------------------------------------------------
 uint16_t* sub_42C480(nox_packet_t* this, unsigned int* a2) {
 	nox_packet_t* v2;       // ebx

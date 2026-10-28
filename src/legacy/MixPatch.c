@@ -16,14 +16,3 @@ void sub_980523(nox_object_t* unit) {
 	}
 }
 
-nox_object_t* sub_9805EB(nox_object_t* unit) {
-	if (!unit) {
-		return 0;
-	}
-	for (nox_object_t* it = unit->inv_first_item; it; it = it->inv_next_item) {
-		if ((it->obj_class & 0x2000000) && (it->obj_flags == 16)) {
-			return it;
-		}
-	}
-	return 0;
-}
