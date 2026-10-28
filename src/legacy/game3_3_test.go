@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"testing"
+	"unsafe"
 
 	"github.com/stretchr/testify/require"
 )
@@ -260,13 +261,17 @@ func TestUnitRemoveChild(t *testing.T) {
 }
 
 func TestSub4ECDE0(t *testing.T) {
-	// A list of nodes with the previous one at 4 and the next at 8; the list has the first and
-	// the last.
+	testNodeList(t, ctest_sub_4ECDE0, ctest_sub_4ECE10)
+}
+
+// testNodeList tests the functions that add a node first to a list and remove one. The nodes have
+// the previous one at 4 and the next at 8; the list has the first and the last.
+func testNodeList(t *testing.T, add, remove func(unsafe.Pointer, int32) int32) {
 	list := newCmem(t, 8)
 	nodes := []cmem{newCmem(t, 12), newCmem(t, 12), newCmem(t, 12)}
 	for _, n := range nodes {
 		n.set32(4, 0xdead)
-		require.Equal(t, n.addr(0), ctest_sub_4ECDE0(list.ptr(0), n.addr(0)))
+		require.Equal(t, n.addr(0), add(list.ptr(0), n.addr(0)))
 	}
 	state := func() []uint32 {
 		v := []uint32{list.u32(0), list.u32(4)}
@@ -278,13 +283,13 @@ func TestSub4ECDE0(t *testing.T) {
 	a := func(i int) uint32 { return uint32(nodes[i].addr(0)) }
 	require.Equal(t, []uint32{a(2), a(0), a(1), 0, a(2), a(0), 0, a(1)}, state())
 	// Remove the middle, the last, then the only one.
-	ctest_sub_4ECE10(list.ptr(0), nodes[1].addr(0))
+	remove(list.ptr(0), nodes[1].addr(0))
 	require.Equal(t, []uint32{a(2), a(0), a(2), 0, a(2), a(0), 0, a(0)}, state())
-	ctest_sub_4ECE10(list.ptr(0), nodes[0].addr(0))
+	remove(list.ptr(0), nodes[0].addr(0))
 	require.Equal(t, []uint32{a(2), a(2), a(2), 0, a(2), a(0), 0, 0}, state())
-	require.Equal(t, int32(0), ctest_sub_4ECE10(list.ptr(0), nodes[2].addr(0)))
+	require.Equal(t, int32(0), remove(list.ptr(0), nodes[2].addr(0)))
 	require.Equal(t, []uint32{0, 0, a(2), 0, a(2), a(0), 0, 0}, state())
-	require.Equal(t, nodes[1].addr(0), ctest_sub_4ECE10(list.ptr(0), nodes[1].addr(0)))
+	require.Equal(t, nodes[1].addr(0), remove(list.ptr(0), nodes[1].addr(0)))
 }
 
 func TestUnitDropCheckSome(t *testing.T) {
