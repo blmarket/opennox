@@ -3,6 +3,24 @@ package legacy
 /*
 #include <stdlib.h>
 #include "defs.h"
+
+// A callback for the tests: it records its arguments.
+static int ctest_cb_a, ctest_cb_b;
+static int ctest_cb(int a, int b) {
+	ctest_cb_a = a;
+	ctest_cb_b = b;
+	return 0;
+}
+static void* ctest_cb_ptr() { return ctest_cb; }
+static int ctest_cb_get(int i) {
+	int v = i ? ctest_cb_b : ctest_cb_a;
+	if (i) {
+		ctest_cb_b = 0;
+	} else {
+		ctest_cb_a = 0;
+	}
+	return v;
+}
 #include "memfile.h"
 #include "GAME1.h"
 */
@@ -117,3 +135,23 @@ func ctestMemfileRead64Align(dst []byte, sz, cnt int32, data []byte, off int) (i
 	r := int(C.nox_memfile_read64align_40AD60((*C.char)(unsafe.Pointer(&dst[0])), C.int(sz), C.int(cnt), f))
 	return r, ctestMemfileDone(f)
 }
+
+// ctestCallback is a C function that records its two int arguments, and ctestCallbackArgs returns
+// and resets them.
+func ctestCallback() unsafe.Pointer {
+	return C.ctest_cb_ptr()
+}
+
+func ctestCallbackArgs() (int32, int32) {
+	return int32(C.ctest_cb_get(0)), int32(C.ctest_cb_get(1))
+}
+
+// Offsets of fields of nox_object_t.
+var (
+	ctestObjectSize       = int(unsafe.Sizeof(C.nox_object_t{}))
+	ctestObjectNetCode    = int(unsafe.Offsetof(C.nox_object_t{}.net_code))
+	ctestObjectTypInd     = int(unsafe.Offsetof(C.nox_object_t{}.typ_ind))
+	ctestObjectInitData   = int(unsafe.Offsetof(C.nox_object_t{}.init_data))
+	ctestObjectHealthData = int(unsafe.Offsetof(C.nox_object_t{}.health_data))
+	ctestObjectUseData    = int(unsafe.Offsetof(C.nox_object_t{}.use_data))
+)

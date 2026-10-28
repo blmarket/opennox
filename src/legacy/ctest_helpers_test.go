@@ -1,0 +1,77 @@
+package legacy
+
+import (
+	"testing"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+// cmem is a block of C memory for the unit tests of C functions.
+type cmem []byte
+
+// newCmem allocates n zeroed bytes of C memory, freed at the end of the test.
+func newCmem(t testing.TB, n int) cmem {
+	b, free := alloc.Make([]byte{}, n)
+	t.Cleanup(free)
+	return b
+}
+
+// newObject allocates a zeroed nox_object_t, with room for fields past its end.
+func newObject(t testing.TB) cmem {
+	return newCmem(t, ctestObjectSize+64)
+}
+
+func (m cmem) ptr(off int) unsafe.Pointer {
+	return unsafe.Pointer(&m[off])
+}
+
+// addr is the address of m[off] as a C int, for the functions that take pointers as ints.
+func (m cmem) addr(off int) int32 {
+	return int32(uintptr(m.ptr(off)))
+}
+
+func (m cmem) set8(off int, v uint8) {
+	m[off] = v
+}
+
+func (m cmem) set16(off int, v uint16) {
+	*(*uint16)(m.ptr(off)) = v
+}
+
+func (m cmem) set32(off int, v uint32) {
+	*(*uint32)(m.ptr(off)) = v
+}
+
+// setPtr stores the address of p at off (nil for 0).
+func (m cmem) setPtr(off int, p cmem) {
+	if p == nil {
+		m.set32(off, 0)
+		return
+	}
+	m.set32(off, uint32(p.addr(0)))
+}
+
+func (m cmem) u16(off int) uint16 {
+	return *(*uint16)(m.ptr(off))
+}
+
+func (m cmem) u32(off int) uint32 {
+	return *(*uint32)(m.ptr(off))
+}
+
+// addrOf is the address of p as a C int, 0 for nil.
+func addrOf(p cmem) int32 {
+	if p == nil {
+		return 0
+	}
+	return p.addr(0)
+}
+
+// ptrOf is p as a pointer, nil for nil.
+func ptrOf(p cmem) unsafe.Pointer {
+	if p == nil {
+		return nil
+	}
+	return p.ptr(0)
+}
