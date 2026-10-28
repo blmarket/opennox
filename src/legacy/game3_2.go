@@ -2,6 +2,7 @@ package legacy
 
 /*
 #include "defs.h"
+static void nox_call_defendEffect_go(void (*fnc)(int, uint32_t*, int, int, int, int2*), int a1, uint32_t* a2, int a3, int a4, int a5, int2* a6) { fnc(a1, a2, a3, a4, a5, a6); }
 */
 import "C"
 import "unsafe"
@@ -334,3 +335,30 @@ func sub_4E1470(a1 C.int) C.int {
 
 //export sub_4E14A0
 func sub_4E14A0() C.int { return 0 }
+
+//export nox_xxx_itemApplyDefendEffect2_4E1320
+func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 C.int, a4 *C.int, a5 C.int) C.int {
+	// Calls the defend effects of the 2 modifiers (at 8 of the init data) of the items with the
+	// flag 0x100 of the unit a1, which change the damage at a4.
+	res := a1
+	for it := ldPtr(intPtr(a1), 504); it != nil; it = ldPtr(it, 496) {
+		res = C.int(ldU32(it, 16))
+		if res&0x100 == 0 {
+			continue
+		}
+		mods := ldPtr(it, 692)
+		for k := 0; k < 2; k++ {
+			m := ldPtr(mods, 8+4*k)
+			if m == nil {
+				continue
+			}
+			if fnc := ldPtr(m, 76); fnc != nil {
+				v := C.int2{field_0: *a4, field_4: a5}
+				C.nox_call_defendEffect_go((*[0]byte)(fnc), C.int(uintptr(m)), (*C.uint32_t)(it), a1, a3, a2, &v)
+				*a4 = v.field_0
+			}
+		}
+		res = 0
+	}
+	return res
+}

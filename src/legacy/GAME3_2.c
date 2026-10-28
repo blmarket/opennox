@@ -6965,45 +6965,6 @@ void nox_xxx_gameballOnPlayerDamage_4E1230(int a1, int a2, int a3) {
 	}
 }
 
-//----- (004E1320) --------------------------------------------------------
-int nox_xxx_itemApplyDefendEffect2_4E1320(int a1, int a2, int a3, int* a4, int a5) {
-	int result;   // eax
-	uint32_t* v6; // esi
-	int v7;       // ebp
-	int* v8;      // ebx
-	int v9;       // eax
-	int2 v10;     // [esp+4h] [ebp-8h]
-	int v11;      // [esp+20h] [ebp+14h]
-
-	result = a1;
-	v6 = *(uint32_t**)(a1 + 504);
-	if (v6) {
-		v7 = a5;
-		do {
-			result = v6[4];
-			if (result & 0x100) {
-				v11 = 2;
-				v8 = (int*)(v6[173] + 8);
-				do {
-					v9 = *v8;
-					if (*v8) {
-						if (*(uint32_t*)(v9 + 76)) {
-							v10.field_0 = *a4;
-							v10.field_4 = v7;
-							(*(void (**)(int, uint32_t*, int, int, int, int2*))(v9 + 76))(v9, v6, a1, a3, a2, &v10);
-							*a4 = v10.field_0;
-						}
-					}
-					++v8;
-					result = --v11;
-				} while (v11);
-			}
-			v6 = (uint32_t*)v6[124];
-		} while (v6);
-	}
-	return result;
-}
-
 //----- (004E13B0) --------------------------------------------------------
 int nox_xxx_itemApplyPreDamageEffect_4E13B0(int a1, int a2, int a3, int a4) {
 	int v4;                              // edi
