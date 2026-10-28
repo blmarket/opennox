@@ -122,3 +122,13 @@ func (m cmem) restored(t testing.TB) cmem {
 	t.Cleanup(func() { copy(m, old) })
 	return m
 }
+
+// newOwned allocates n zeroed bytes of C memory for the C code to free.
+func newOwned(n int) cmem {
+	return unsafe.Slice((*byte)(ctestCalloc(n)), n)
+}
+
+// cmemAt is the n bytes of C memory at p.
+func cmemAt(p unsafe.Pointer, n int) cmem {
+	return unsafe.Slice((*byte)(p), n)
+}

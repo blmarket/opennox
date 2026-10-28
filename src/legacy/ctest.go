@@ -197,7 +197,19 @@ var (
 	ctestObjectInitData   = int(unsafe.Offsetof(C.nox_object_t{}.init_data))
 	ctestObjectHealthData = int(unsafe.Offsetof(C.nox_object_t{}.health_data))
 	ctestObjectUseData    = int(unsafe.Offsetof(C.nox_object_t{}.use_data))
+	ctestObjectNext       = int(unsafe.Offsetof(C.nox_object_t{}.object_next))
+	ctestObjectPrev       = int(unsafe.Offsetof(C.nox_object_t{}.object_prev))
 )
+
+// ctestCalloc allocates n zeroed bytes of C memory, for the C code to free, and ctestFree frees C
+// memory that the C code allocated.
+func ctestCalloc(n int) unsafe.Pointer {
+	return C.calloc(1, C.size_t(n))
+}
+
+func ctestFree(p unsafe.Pointer) {
+	C.free(p)
+}
 
 // Sizes of C structs.
 var (
