@@ -24,6 +24,7 @@ static int ctest_cb_get(int i) {
 #include "memfile.h"
 #include "GAME1.h"
 #include "client__draw__staticdraw.h"
+#include "client__gui__window.h"
 */
 import "C"
 import "unsafe"
@@ -164,6 +165,8 @@ var (
 	ctestPlayerSize   = int(unsafe.Sizeof(C.nox_playerInfo{}))
 	ctestRoomSize     = int(unsafe.Sizeof(C.nox_mapgen_room_t{}))
 	ctestDecorSize    = int(unsafe.Sizeof(C.nox_mapgen_decor_t{}))
+	ctestWndDataSize  = int(unsafe.Sizeof(C.nox_window_data{}))
+	ctestTeamMembers  = int(unsafe.Offsetof(C.nox_player_team_t{}.members))
 )
 
 // ctestStaticDraws are the draw functions of static sprites.

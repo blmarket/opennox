@@ -169,6 +169,7 @@ void sub_4259C0();
 int* sub_4259F0();
 nox_player_team_t* sub_425A50();
 nox_player_team_t* sub_425A60(nox_player_team_t* a1);
+int sub_427C80(int4* a1, int4* a2);
 nox_player_team_t* sub_425A70(int a1);
 int sub_425AA0(int a1);
 nox_player_team_t* sub_425AD0(int a1, wchar2_t* a2);
