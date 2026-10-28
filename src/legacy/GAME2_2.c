@@ -1259,33 +1259,6 @@ char* sub_479480(int a1) {
 	return result;
 }
 
-//----- (004794D0) --------------------------------------------------------
-int sub_4794D0(int a1, int a2) {
-	int result;   // eax
-	uint32_t* i;  // ecx
-	uint32_t* v4; // ecx
-	int v5;       // edx
-
-	result = 0;
-	for (i = (uint32_t*)(a1 + 8); *i != a2; ++i) {
-		if (++result >= 32) {
-			return result;
-		}
-	}
-	if (result < 31) {
-		v4 = (uint32_t*)(a1 + 4 * result + 8);
-		v5 = 31 - result;
-		do {
-			result = v4[1];
-			*v4 = result;
-			++v4;
-			--v5;
-		} while (v5);
-	}
-	*(uint32_t*)(a1 + 132) = 0;
-	return result;
-}
-
 //----- (00479590) --------------------------------------------------------
 int sub_479590() { return dword_5d4594_1098628; }
 
@@ -1546,9 +1519,6 @@ int sub_479CB0(int a1, int a2) {
 	return 1;
 }
 
-//----- (00479D00) --------------------------------------------------------
-int sub_479D00() { return 1; }
-
 //----- (00479D10) --------------------------------------------------------
 int sub_479D10() {
 	int result; // eax
@@ -1639,28 +1609,7 @@ LABEL_8:
 
 // 4514E0: using guessed type void  nullsub_4(uint32_t, uint32_t, uint32_t, uint32_t);
 
-//----- (00480220) --------------------------------------------------------
-uint8_t* sub_480220(uint8_t* a1, uint8_t* a2) {
-	unsigned int v2; // edx
-	uint8_t* result; // eax
-
-	result = a2;
-	*a1 = 8 * *a2;
-	LOWORD(v2) = *(uint16_t*)a2;
-	a1[1] = (v2 >> 3) & 0xFC;
-	a1[2] = a2[1] & 0xF8;
-	return result;
-}
 // 480232: variable 'v2' is possibly undefined
-
-//----- (00480250) --------------------------------------------------------
-uint16_t* sub_480250(uint8_t* a1, uint16_t* a2) {
-	uint16_t* result; // eax
-
-	result = a2;
-	*a2 = (*a1 >> 3) | (8 * (a1[1] & 0xFC | (32 * (a1[2] & 0xF8))));
-	return result;
-}
 
 //----- (00480EF0) --------------------------------------------------------
 int nox_getBackbufferPitch();
@@ -3934,18 +3883,6 @@ int sub_484450(int a1, int a2) {
 	return result;
 }
 
-//----- (00484BE0) --------------------------------------------------------
-uint32_t* nox_xxx_spriteChangeLightColor_484BE0(uint32_t* a1, int a2, int a3, int a4) {
-	uint32_t* result; // eax
-
-	result = a1;
-	a1[4] = a2;
-	*a1 = 2;
-	a1[5] = a3;
-	a1[6] = a4;
-	return result;
-}
-
 //----- (00484C00) --------------------------------------------------------
 long long sub_484C00(int a1, int a2) {
 	long long result; // rax
@@ -4191,15 +4128,6 @@ int nox_xxx_tile_486060() {
 	*getMemU32Ptr(0x973CE0, 376) = 45 * dword_5d4594_3798804 + (46 << getMemByte(0x973F18, 7696));
 	return result;
 }
-
-//----- (00486640) --------------------------------------------------------
-int sub_486640(void* a1p, int a2) {
-	int a1 = a1p;
-	return a2 * (*(uint32_t*)(a1 + 36) >> 16) / 100;
-}
-
-//----- (004866D0) --------------------------------------------------------
-int sub_4866D0(uint32_t* a1, int a2) { return *a1 + 36 * a2; }
 
 //----- (00486A10) --------------------------------------------------------
 unsigned int sub_486A10(int a1, void* a2) {
@@ -4538,7 +4466,7 @@ nox_audio_channel_t* sub_4871C0(nox_audio_driver_t* a1, int a2, const void* a3) 
 	nullsub_10((uint32_t)v4->field_60);
 	nullsub_10((uint32_t)v4->field_32);
 	if (a3) {
-		sub_487590(v4, a3);
+		sub_487590(v4, (void*)a3);
 	}
 	if (!(*(int (**)(nox_audio_channel_t*))(v3 + 28))(v4)) {
 		return v4;
@@ -4683,15 +4611,6 @@ int sub_4873C0(int a3) {
 		sub_486620(v11);
 	}
 	return 0;
-}
-
-//----- (00487590) --------------------------------------------------------
-int sub_487590(nox_audio_channel_t* a1, const void* a2) {
-	int result; // eax
-
-	result = (int)a1;
-	memcpy(a1->field_60, a2, 0x1Cu);
-	return result;
 }
 
 //----- (004875B0) --------------------------------------------------------
@@ -4926,21 +4845,6 @@ int sub_487C50(int a1, uint32_t* a2) {
 //----- (00487C80) --------------------------------------------------------
 int sub_487C80(int a1) { return nox_common_list_getNext_425940((int*)(a1 + 8)); }
 
-//----- (00487D00) --------------------------------------------------------
-int sub_487D00(uint32_t* a1) {
-	int v1;     // edx
-	int result; // eax
-
-	v1 = a1[1];
-	result = a1[2] * a1[3] * a1[4];
-	a1[5] = result;
-	if (v1 == 1) {
-		result >>= 2;
-		a1[5] = result;
-	}
-	return result;
-}
-
 //----- (00487D30) --------------------------------------------------------
 uint32_t* sub_487D30(uint32_t* a1, int a2, int a3) {
 	uint32_t* result; // eax
@@ -4949,15 +4853,6 @@ uint32_t* sub_487D30(uint32_t* a1, int a2, int a3) {
 	a1[3] = a2;
 	result = sub_425770(a1);
 	a1[5] = 0;
-	return result;
-}
-
-//----- (00487D60) --------------------------------------------------------
-int sub_487D60(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(a1 + 20) = 0;
 	return result;
 }
 

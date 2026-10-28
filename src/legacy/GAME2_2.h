@@ -130,7 +130,7 @@ void sub_4872C0(nox_audio_channel_t* lpMem);
 int sub_487310(uint32_t* a1);
 int* sub_487360(int a1, int** a2, int* a3);
 int sub_4873C0(int a3);
-int sub_487590(nox_audio_channel_t* a1, const void* a2);
+int sub_487590(nox_audio_channel_t* a1, void* a2);
 int* sub_4875B0(int* a1);
 int* sub_4875D0(int** a1);
 int sub_4875F0();

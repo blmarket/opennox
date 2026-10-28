@@ -323,7 +323,7 @@ func sub_4863B0(p unsafe.Pointer) int {
 }
 
 func Sub_486640(a1 unsafe.Pointer, a2 int) int {
-	return int(C.sub_486640(a1, C.int(a2)))
+	return int(sub_486640(a1, C.int(a2)))
 }
 
 func Get_dword_5d4594_805984() unsafe.Pointer {
@@ -364,7 +364,7 @@ func Sub_486FA0(a1 int) {
 }
 
 func Sub_487D00(a1 unsafe.Pointer) {
-	C.sub_487D00((*C.uint)(a1))
+	sub_487D00((*C.uint32_t)(a1))
 }
 
 func Sub_487150(a1 int, a2 unsafe.Pointer) unsafe.Pointer {
