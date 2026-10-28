@@ -2372,45 +2372,6 @@ int sub_467980() {
 	return nox_window_set_hidden(*(int*)&dword_5d4594_1062468, 0);
 }
 
-//----- (00467B00) --------------------------------------------------------
-int sub_467B00(int a1, int a2) {
-	int v2;            // ebx
-	unsigned char* v3; // ebp
-	int i;             // esi
-	int v5;            // edi
-	int v6;            // eax
-	int v8;            // [esp+10h] [ebp-8h]
-	unsigned char* v9; // [esp+14h] [ebp-4h]
-
-	v2 = 0;
-	v8 = 0;
-	v9 = nox_client_inventory_grid_1050020;
-	do {
-		v3 = v9;
-		for (i = 0; i < 4; ++i) {
-			v5 = sub_467810(i, v2);
-			if (!v5) {
-				++v8;
-				v3 += NOX_INVENTORY_ROW_COUNT * sizeof(nox_inventory_cell_t);
-				continue;
-			}
-			if (*(uint32_t*)(*(uint32_t*)v3 + 108) == a1) {
-				v6 = 31;
-				if (*(uint8_t*)(*(uint32_t*)v3 + 112) & 0x10) {
-					v6 = nox_common_gameFlags_check_40A5C0(6144) ? 9 : 3;
-				}
-				if (!(*(uint32_t*)(*(uint32_t*)v3 + 112) & 0x4000000) && a2 + v5 <= v6) {
-					++v8;
-				}
-			}
-			v3 += NOX_INVENTORY_ROW_COUNT * sizeof(nox_inventory_cell_t);
-		}
-		++v2;
-		v9 += sizeof(nox_inventory_cell_t);
-	} while ((int)v9 < (int)&nox_client_inventory_grid_1050020[NOX_INVENTORY_ROW_COUNT - 1]);
-	return v8;
-}
-
 //----- (00467BB0) --------------------------------------------------------
 int sub_467BB0() {
 	int result; // eax
@@ -3266,57 +3227,6 @@ unsigned char sub_46FE60(int a1) {
 //----- (0046FEB0) --------------------------------------------------------
 unsigned char sub_46FEB0(unsigned char a1) {
 	return getMemByte(0x587000, 145584 + 8 * (getMemByte(0x5D4594, 1087256 + 56 * a1) % 10));
-}
-
-//----- (0046FEE0) --------------------------------------------------------
-char sub_46FEE0() {
-	int v0;            // eax
-	char v1;           // bl
-	unsigned char* i;  // edx
-	int v4;            // esi
-	int v5;            // ecx
-	unsigned char* v6; // eax
-	int v7;            // ecx
-	unsigned char* v8; // eax
-
-	v0 = 0;
-	v1 = 1;
-	if (!getMemByte(0x5D4594, 1090117)) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 1084192); *(uint32_t*)i != nox_player_netCode_85319C; i += 80) {
-		if (++v0 >= (unsigned int)getMemByte(0x5D4594, 1090117)) {
-			return 0;
-		}
-	}
-	v4 = *getMemU32Ptr(0x5D4594, 1084196 + 80 * v0);
-	if (!nox_common_gameFlags_check_40A5C0(1024)) {
-		v7 = getMemByte(0x5D4594, 1090117);
-		if (getMemByte(0x5D4594, 1090117)) {
-			v8 = getMemAt(0x5D4594, 1084196);
-			do {
-				if (*(uint32_t*)v8 > v4) {
-					++v1;
-				}
-				v8 += 80;
-				--v7;
-			} while (v7);
-		}
-		return v1;
-	}
-	v5 = getMemByte(0x5D4594, 1090117);
-	if (!getMemByte(0x5D4594, 1090117)) {
-		return v1;
-	}
-	v6 = getMemAt(0x5D4594, 1084196);
-	do {
-		if (*(uint32_t*)v6 < v4) {
-			++v1;
-		}
-		v6 += 80;
-		--v5;
-	} while (v5);
-	return v1;
 }
 
 //----- (0046FF70) --------------------------------------------------------

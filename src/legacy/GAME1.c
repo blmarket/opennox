@@ -165,18 +165,6 @@ int sub_409EF0(int a1) {
 	return result;
 }
 
-//----- (00409F40) --------------------------------------------------------
-int sub_409F40(int a1) {
-	int result; // eax
-
-	if (a1 == 0x2000 && nox_common_gameFlags_check_40A5C0(1056)) {
-		result = 1;
-	} else {
-		result = (a1 & dword_5d4594_3484) != 0;
-	}
-	return result;
-}
-
 //----- (00409FA0) --------------------------------------------------------
 int nox_xxx_servGetPlrLimit_409FA0() { return *getMemU32Ptr(0x5D4594, 3464); }
 

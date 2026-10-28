@@ -571,23 +571,6 @@ int* sub_48D7B0() {
 	return result;
 }
 
-//----- (0048D850) --------------------------------------------------------
-int nox_xxx_netCode2ChatBubble_48D850(int a1) {
-	int result; // eax
-
-	result = *getMemU32Ptr(0x5D4594, 1197368);
-	if (!*getMemU32Ptr(0x5D4594, 1197368)) {
-		return 0;
-	}
-	while (((nox_chat_bubble_t*)result)->net_code != a1) {
-		result = (int)((nox_chat_bubble_t*)result)->next;
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (0048D880) --------------------------------------------------------
 void nox_xxx_createTextBubble_48D880(void* a1p, wchar2_t* a2) {
 	int a1 = a1p;
@@ -1283,28 +1266,6 @@ int* sub_48E6A0(char a1, nox_chat_bubble_t* a2, nox_chat_bubble_t* a3, int* a4, 
 		return result;
 	}
 	return result;
-}
-
-//----- (0048E8E0) --------------------------------------------------------
-void sub_48E8E0(int a1) {
-	nox_chat_bubble_t* v1; // eax
-	nox_chat_bubble_t* v2; // ecx
-	nox_chat_bubble_t* v3; // ecx
-
-	v1 = (nox_chat_bubble_t*)nox_xxx_netCode2ChatBubble_48D850(a1);
-	if (v1) {
-		v2 = v1->prev;
-		if (v2) {
-			v2->next = v1->next;
-		} else {
-			*getMemU32Ptr(0x5D4594, 1197368) = (uint32_t)v1->next;
-		}
-		v3 = v1->next;
-		if (v3) {
-			v3->prev = v1->prev;
-		}
-		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_chat_1197364, (uint64_t*)v1);
-	}
 }
 
 //----- (004947E0) --------------------------------------------------------
@@ -2062,30 +2023,6 @@ int sub_4958F0() {
 	result = nox_xxx_spellIcon_424A90(15);
 	*getMemU32Ptr(0x5D4594, 1203828) = result;
 	return result;
-}
-
-//----- (00495A20) --------------------------------------------------------
-void sub_495A20(int a1) {
-	nox_friend_list_t* v1; // eax
-	nox_friend_list_t* v2; // ecx
-
-	v1 = (nox_friend_list_t*)dword_5d4594_1203864;
-	v2 = 0;
-	if (dword_5d4594_1203864) {
-		while (v1->net_code != a1) {
-			v2 = v1;
-			v1 = v1->next;
-			if (!v1) {
-				return;
-			}
-		}
-		if (v2) {
-			v2->next = v1->next;
-		} else {
-			dword_5d4594_1203864 = (uint32_t)v1->next;
-		}
-		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_friendList_1203860, (uint64_t*)v1);
-	}
 }
 
 //----- (00495B50) --------------------------------------------------------

@@ -5422,42 +5422,6 @@ uint32_t* nox_xxx_respawnAdd_4EC5E0(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (004EC6A0) --------------------------------------------------------
-void sub_4EC6A0(int a1) {
-	nox_respawn_t* v1; // eax
-	uint64_t* v2;      // ecx
-	nox_respawn_t* v3; // eax
-	nox_respawn_t* v4; // ecx
-	nox_respawn_t* v5; // ecx
-
-	v1 = (nox_respawn_t*)dword_5d4594_1568024;
-	if (((nox_respawn_t*)dword_5d4594_1568024)->obj == a1) {
-		v2 = *(uint64_t**)&dword_5d4594_1568024;
-		dword_5d4594_1568024 = (uint32_t)((nox_respawn_t*)dword_5d4594_1568024)->next;
-		v3 = v1->next;
-		if (v3) {
-			v3->prev = 0;
-		}
-		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_respawn_1568020, v2);
-	} else if (dword_5d4594_1568024) {
-		while (v1->obj != a1) {
-			v1 = v1->next;
-			if (!v1) {
-				return;
-			}
-		}
-		v4 = v1->prev;
-		if (v4) {
-			v4->next = v1->next;
-		}
-		v5 = v1->next;
-		if (v5) {
-			v5->prev = v1->prev;
-		}
-		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_respawn_1568020, (uint64_t*)v1);
-	}
-}
-
 //----- (004ECBD0) --------------------------------------------------------
 int sub_4ECBD0(int a1) {
 	int result; // eax
