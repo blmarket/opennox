@@ -1071,26 +1071,6 @@ int sub_50D960() {
 	return sub_50DE10();
 }
 
-//----- (0050DE10) --------------------------------------------------------
-int sub_50DE10() {
-	int result; // eax
-	int v1;     // esi
-
-	result = dword_5d4594_2386224;
-	if (dword_5d4594_2386224) {
-		do {
-			v1 = (int)((nox_monster_list_t*)result)->next;
-			nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_monsterList_2386220, (uint64_t*)result);
-			result = v1;
-			--dword_5d4594_2386228;
-		} while (v1);
-		dword_5d4594_2386224 = 0;
-	} else {
-		dword_5d4594_2386224 = 0;
-	}
-	return result;
-}
-
 //----- (0050DE80) --------------------------------------------------------
 int sub_50DE80(int a1, float* a2) {
 	int v2;     // edi
@@ -1216,26 +1196,6 @@ int sub_50E030(int a1, uint32_t* a2) {
 	return 1;
 }
 
-//----- (0050E140) --------------------------------------------------------
-void sub_50E140(int a1) {
-	int v1; // esi
-	int v2; // eax
-
-	if (a1) {
-		v1 = *(uint32_t*)(a1 + 748);
-		v2 = *(uint32_t*)(v1 + 2192);
-		if (v2) {
-			--*(uint8_t*)(*(uint32_t*)(v2 + 748) + 86);
-			*(uint32_t*)(v1 + 2192) = 0;
-		}
-		if (*(uint32_t*)(v1 + 2196)) {
-			sub_50E1B0(*(nox_spawn_t**)(v1 + 2196));
-			nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_spawn_2386216, *(uint64_t**)(v1 + 2196));
-			*(uint32_t*)(v1 + 2196) = 0;
-		}
-	}
-}
-
 //----- (0050E1E0) --------------------------------------------------------
 void sub_50E1E0(int object) {
 	if (object) {
@@ -1275,44 +1235,6 @@ void sub_50E210(nox_object_t* a1p) {
 		}
 	}
 	sub_50E140(a1);
-}
-
-//----- (0050E2A0) --------------------------------------------------------
-int nox_xxx_registerShopClasses_50E2A0() {
-	int result; // eax
-
-	result = nox_new_alloc_class("TradeSessions", sizeof(nox_trade_session_t), 64);
-	nox_alloc_tradeSession_2386492 = result;
-	if (result) {
-		nox_alloc_tradeItems_2386496 = nox_new_alloc_class("TradeItems", sizeof(nox_trade_item_t), 500);
-		if (nox_alloc_tradeItems_2386496) {
-			memset(getMemAt(0x5D4594, 2386364), 0, 0x80u);
-			dword_5d4594_2386500 = 0;
-			result = 1;
-		} else {
-			nox_xxx_deleteShopInventories_50E300();
-			result = 0;
-		}
-	}
-	return result;
-}
-
-//----- (0050E300) --------------------------------------------------------
-int nox_xxx_deleteShopInventories_50E300() {
-	int result; // eax
-
-	if (nox_alloc_tradeSession_2386492) {
-		nox_free_alloc_class(*(void**)&nox_alloc_tradeSession_2386492);
-	}
-	nox_alloc_tradeSession_2386492 = 0;
-	if (nox_alloc_tradeItems_2386496) {
-		nox_free_alloc_class(*(void**)&nox_alloc_tradeItems_2386496);
-	}
-	result = 0;
-	memset(getMemAt(0x5D4594, 2386364), 0, 0x80u);
-	nox_alloc_tradeItems_2386496 = 0;
-	dword_5d4594_2386500 = 0;
-	return result;
 }
 
 //----- (0050E360) --------------------------------------------------------
@@ -1996,22 +1918,6 @@ void nox_xxx_tradeAccept_50F5A0(nox_trade_session_t* a1, int a2) {
 			sub_50F3A0(a1);
 		}
 	}
-}
-
-//----- (0050F6B0) --------------------------------------------------------
-int sub_50F6B0(nox_trade_item_t* a1) {
-	int result; // eax
-	int v2;     // esi
-
-	result = (int)a1;
-	if (a1) {
-		do {
-			v2 = (int)((nox_trade_item_t*)result)->next;
-			nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_tradeItems_2386496, (uint64_t*)result);
-			result = v2;
-		} while (v2);
-	}
-	return result;
 }
 
 //----- (0050F6E0) --------------------------------------------------------

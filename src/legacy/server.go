@@ -219,7 +219,7 @@ func Nox_server_checkVictory_509A60() {
 	C.nox_server_checkVictory_509A60()
 }
 func Nox_xxx_allocHitArray_5486D0() {
-	C.nox_xxx_allocHitArray_5486D0()
+	nox_xxx_allocHitArray_5486D0()
 }
 func Nox_xxx_updateObjectsVelocity_5118A0(a1 float32) {
 	C.nox_xxx_updateObjectsVelocity_5118A0(C.float(a1))
@@ -348,7 +348,7 @@ func Nox_xxx_allocItemRespawnArray_4ECA60() int {
 	return int(nox_xxx_allocItemRespawnArray_4ECA60())
 }
 func Nox_xxx_registerShopClasses_50E2A0() int {
-	return int(C.nox_xxx_registerShopClasses_50E2A0())
+	return int(nox_xxx_registerShopClasses_50E2A0())
 }
 func Nox_xxx_allocMonsterRelatedArrays_50D780() int {
 	return int(nox_xxx_allocMonsterRelatedArrays_50D780())
@@ -384,7 +384,7 @@ func Sub_50D820() {
 	sub_50D820()
 }
 func Nox_xxx_deleteShopInventories_50E300() {
-	C.nox_xxx_deleteShopInventories_50E300()
+	nox_xxx_deleteShopInventories_50E300()
 }
 func Sub_416950() {
 	C.sub_416950()
@@ -468,7 +468,7 @@ func Sub_50D7E0() {
 	sub_50D7E0()
 }
 func Sub_4E4F80() {
-	C.sub_4E4F80()
+	sub_4E4F80()
 }
 func Sub_4ECFE0() {
 	sub_4ECFE0()

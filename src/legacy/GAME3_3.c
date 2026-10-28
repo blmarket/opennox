@@ -1460,46 +1460,6 @@ int nox_xxx_playerResetImportantCtr_4E4F40(int a1) {
 	return sub_4E4E50(a1);
 }
 
-//----- (004E4F80) --------------------------------------------------------
-int sub_4E4F80() {
-	int result;       // eax
-	unsigned char v1; // cl
-	int v2;           // esi
-
-	result = dword_5d4594_1565512;
-	if (dword_5d4594_1565512) {
-		do {
-			v1 = ((nox_important_msg_t*)result)->data[0];
-			v2 = (int)((nox_important_msg_t*)result)->next;
-			if (v1 >= 0x31u && v1 <= 0x33u) {
-				sub_4E4FC0((nox_important_msg_t*)result);
-			}
-			result = v2;
-		} while (v2);
-	}
-	return result;
-}
-
-//----- (004E4FC0) --------------------------------------------------------
-void sub_4E4FC0(nox_important_msg_t* a1) {
-	nox_important_msg_t* v1; // ecx
-	nox_important_msg_t* v2; // ecx
-
-	v1 = a1->prev;
-	if (v1) {
-		v1->next = a1->next;
-	} else {
-		dword_5d4594_1565512 = (uint32_t)a1->next;
-	}
-	v2 = a1->next;
-	if (v2) {
-		v2->prev = a1->prev;
-	} else {
-		dword_5d4594_1565516 = (uint32_t)a1->prev;
-	}
-	nox_alloc_class_free_obj_first(*(unsigned int**)getMemAt(0x5D4594, 1565508), (uint64_t*)a1);
-}
-
 //----- (004E5030) --------------------------------------------------------
 int nox_xxx_netSendPacket_4E5030(int a1, const void* a2, signed int a3, int a4, int a5, char a6) {
 	char* v7;           // eax
@@ -1706,79 +1666,6 @@ int sub_4E5450(int a1, char* a2, signed int a3, int a4, int a5) {
 		} while (v7);
 	}
 	return nox_xxx_netSendPacket0_4E5420(a1, v5, a3, a4, a5);
-}
-
-//----- (004E54D0) --------------------------------------------------------
-void sub_4E54D0(int a1, nox_important_msg_t* a2, int a3) {
-	int v3;  // ecx
-	char v4; // dl
-	int v5;  // esi
-	char v6; // cl
-	int v7;  // ecx
-	int v8;  // edx
-	int v9;  // ecx
-
-	v3 = a2->field_404;
-	if (v3) {
-		v4 = a2->data[0];
-		if (v4 == 49 || v4 == 50 || v4 == 51) {
-			*(uint32_t*)(v3 + 148) &= ~a1;
-		}
-	}
-	v5 = dword_5d4594_2649712 & a2->players;
-	v6 = a2->target;
-	if (v6 == -1) {
-		v7 = a1 | a2->acked;
-		a2->acked = v7;
-		if ((v5 & v7) == v5) {
-			sub_4E4FC0(a2);
-		}
-	} else if (v6 >= 0) {
-		if (a2->target == a3) {
-			sub_4E4FC0(a2);
-		}
-	} else {
-		v8 = 1 << (v6 & 0x7F);
-		v9 = a1 | a2->acked;
-		a2->acked = v9;
-		if ((v5 & ~v8 & v9) == (v5 & ~v8)) {
-			sub_4E4FC0(a2);
-		}
-	}
-}
-
-//----- (004E55A0) --------------------------------------------------------
-int nox_net_importantACK_4E55A0(int a1, int a2) {
-	int result; // eax
-	int v3;     // edi
-
-	result = dword_5d4594_1565512;
-	if (dword_5d4594_1565512) {
-		do {
-			v3 = (int)((nox_important_msg_t*)result)->next;
-			if (((uint32_t*)((nox_important_msg_t*)result)->sent_frame)[a1] == a2) {
-				sub_4E54D0(1 << a1, (nox_important_msg_t*)result, a1);
-			}
-			result = v3;
-		} while (v3);
-	}
-	return result;
-}
-
-//----- (004E55F0) --------------------------------------------------------
-int sub_4E55F0(unsigned char a1) {
-	int result; // eax
-	int v2;     // esi
-
-	result = dword_5d4594_1565512;
-	if (dword_5d4594_1565512) {
-		do {
-			v2 = (int)((nox_important_msg_t*)result)->next;
-			sub_4E54D0(1 << a1, (nox_important_msg_t*)result, a1);
-			result = v2;
-		} while (v2);
-	}
-	return result;
 }
 
 //----- (004E5670) --------------------------------------------------------

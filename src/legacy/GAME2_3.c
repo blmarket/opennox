@@ -2730,24 +2730,6 @@ void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	}
 }
 
-//----- (0049A880) --------------------------------------------------------
-void sub_49A880(nox_health_change_t* a1) {
-	nox_health_change_t* v1; // ecx
-	nox_health_change_t* v2; // ecx
-
-	v1 = a1->prev;
-	if (v1) {
-		v1->next = a1->next;
-	} else {
-		dword_5d4594_1301776 = (uint32_t)a1->next;
-	}
-	v2 = a1->next;
-	if (v2) {
-		v2->prev = a1->prev;
-	}
-	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_healthChange_1301772, (uint64_t*)a1);
-}
-
 //----- (0049B3E0) --------------------------------------------------------
 int sub_49B3E0() {
 	int result; // eax

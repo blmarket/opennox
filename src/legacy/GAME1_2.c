@@ -3053,12 +3053,6 @@ nox_screenParticle* nox_client_newScreenParticle_431540(int a1, int a2, int a3, 
 	return p;
 }
 
-//----- (00431700) --------------------------------------------------------
-void sub_431700(uint64_t* a1) {
-	sub_4316C0((int)a1);
-	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_screenParticles_806044, a1);
-}
-
 //----- (00431720) --------------------------------------------------------
 void nox_client_screenParticlesDraw_431720(nox_draw_viewport_t* rdr) {
 	if (!rdr) {

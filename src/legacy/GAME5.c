@@ -1917,24 +1917,6 @@ LABEL_9:
 	}
 }
 
-//----- (005486D0) --------------------------------------------------------
-void nox_xxx_allocHitArray_5486D0() {
-	char* v0;             // edx
-	nox_collide_hit_t* i; // eax
-
-	v0 = *(char**)&nox_alloc_hit_2491548;
-	if (!nox_alloc_hit_2491548) {
-		v0 = nox_new_alloc_class("Hit", sizeof(nox_collide_hit_t), 1024);
-		nox_alloc_hit_2491548 = v0;
-		memset(getMemAt(0x5D4594, 2490520), 0, 0x400u);
-	}
-	for (i = (nox_collide_hit_t*)dword_5d4594_2491544; i; i = i->next) {
-		*getMemU32Ptr(0x5D4594, 2490520 + 4 * i->bucket) = 0;
-	}
-	nox_alloc_class_free_all(v0);
-	dword_5d4594_2491544 = 0;
-}
-
 //----- (00548740) --------------------------------------------------------
 void nox_xxx_collide_548740() {
 	nox_collide_hit_t* i; // esi
