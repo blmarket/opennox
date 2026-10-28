@@ -270,9 +270,9 @@ func TestJournalQuestsDelete(t *testing.T) {
 	}
 	copy(mapName, "Estate")
 	names := []string{"Estate:Key", "estate:keyring", "Estate:Door", "Other:Key", "War:Key", "Estate:Ring", "estate:BigKey",
-		"Estate:Keys", "Estate:BigKeys"}
+		"Estate:Keys", "Estate:BigKeys", "Estate_:BigKey"}
 	patterns := []string{"*:*", "Estate:*", "estate:k*", "*Key", "*:Key", "Estate:*Key", "Other:*y", "Key", "Door",
-		"War:Key", "Nothing:*", "*ring", "Estate:K*y", "Estate:B*", "x*", "Nothing"}
+		"War:Key", "Nothing:*", "*ring", "Estate:K*y", "Estate:B*", "x*", "Nothing", "Estate:*y"}
 	var res []any
 	for k, pat := range append(patterns, patterns...) {
 		for i := range buf {
@@ -297,13 +297,15 @@ func TestJournalQuestsDelete(t *testing.T) {
 			ctest_sub_500790(unsafe.Pointer(uintptr(head.u32(0))))
 		}
 	}
+	// (The separator of sub_5009B0 is not the one of nox_xxx_scriptGetJournal_5005E0.)
+	sep2.set8(0, '#')
 	for _, a := range []string{"a:b", "ab", ""} {
 		for i := range buf {
 			buf[i] = 0xEE
 		}
 		res = append(res, ctest_sub_5009B0(newCstr(t, a).ptr(0)), buf.clone())
 	}
-	require.Equal(t, "1a7882a9f1d3aa6466a9840184f097cfb9f820a4", hashResults(res...))
+	require.Equal(t, "993721bbb1683730de47cd8015547ee6f43a2f4b", hashResults(res...))
 }
 
 func TestDialogListsFree(t *testing.T) {
