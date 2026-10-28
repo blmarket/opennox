@@ -322,8 +322,8 @@ func TestGame1To5Misc(t *testing.T) {
 	p.set32(0, 657757300^0x55)
 	p.set32(4, 0x1000)
 	sum.set32(0, 0x777)
-	for _, a := range [][3]int32{{1, 2, 3}, {657757279, 1, 1}, {657757300, 3, 1}, {657757300, 40, 1}, {657757300, 5, 0}, {657757300, -1, 1}} {
+	for _, a := range [][3]int32{{1, 2, 3}, {657757279, 1, 1}, {657757300, 3, 1}, {657757300, 40, 1}, {657757300, 5, 0}, {657757300, -1, 1}, {657757300, 2, 1}, {657757300, 4, 1}} {
 		res = append(res, ctest_nox_xxx_playerAwardSpellProtectionCRC_56FCE0(a[0], a[1], a[2]), p.u32(4), sum.u32(0))
 	}
-	require.Equal(t, "6453ae54612842fd852a3caa834d15768327abad", hashResults(res...))
+	require.Equal(t, "915067a302b77b5c84357b513109209aca305e34", hashResults(res...))
 }
