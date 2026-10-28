@@ -23,6 +23,7 @@ static int ctest_cb_get(int i) {
 }
 #include "memfile.h"
 #include "GAME1.h"
+#include "client__draw__staticdraw.h"
 */
 import "C"
 import "unsafe"
@@ -155,3 +156,14 @@ var (
 	ctestObjectHealthData = int(unsafe.Offsetof(C.nox_object_t{}.health_data))
 	ctestObjectUseData    = int(unsafe.Offsetof(C.nox_object_t{}.use_data))
 )
+
+// Sizes of C structs.
+var (
+	ctestWindowSize   = int(unsafe.Sizeof(C.nox_window{}))
+	ctestDrawableSize = int(unsafe.Sizeof(C.nox_drawable{}))
+)
+
+// ctestStaticDraws are the draw functions of static sprites.
+func ctestStaticDraws() (unsafe.Pointer, unsafe.Pointer) {
+	return C.nox_thing_static_draw, C.nox_thing_static_random_draw
+}
