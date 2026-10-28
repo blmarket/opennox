@@ -646,23 +646,6 @@ uint32_t* sub_56FA40(int a1, float a2) {
 	return result;
 }
 
-//----- (0056FAC0) --------------------------------------------------------
-int nox_xxx_protectionStringCRC_56FAC0(int* a1, unsigned int a2) {
-	int* v2;        // ecx
-	int result;     // eax
-	unsigned int i; // edx
-	int v5;         // esi
-
-	v2 = a1;
-	result = 0;
-	for (i = a2 >> 2; i; --i) {
-		v5 = *v2;
-		++v2;
-		result ^= v5;
-	}
-	return result;
-}
-
 //----- (0056FAE0) --------------------------------------------------------
 int nox_xxx_protectionStringCRCLen_56FAE0(int* a1, unsigned int a2) {
 	int result; // eax
@@ -770,17 +753,6 @@ int nox_xxx_protect_56FC50(int a1, const nox_object_t* object) {
 	return result;
 }
 // 560840: using guessed type void  nullsub_31(uint32_t);
-
-//----- (0056FCB0) --------------------------------------------------------
-int sub_56FCB0(int a1, int a2) {
-	int result; // eax
-
-	result = 0;
-	if (a2) {
-		result = 1 << (a1 % 32);
-	}
-	return result;
-}
 
 //----- (0056FCE0) --------------------------------------------------------
 int nox_xxx_playerAwardSpellProtectionCRC_56FCE0(int a1, int a2, int a3) {
@@ -901,26 +873,6 @@ int sub_56FF80(int a1, int a2) {
 	return result;
 }
 
-//----- (00578B00) --------------------------------------------------------
-unsigned int nox_xxx_netGetUnitCodeCli_578B00(int a1) {
-	unsigned int result; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	result = *(uint32_t*)(a1 + 128);
-	if (result >= 0x8000) {
-		return 0;
-	}
-	if (*(uint32_t*)(a1 + 112) & 0x20400000) {
-		BYTE1(result) |= 0x80u;
-	}
-	return result;
-}
-
-//----- (00578B30) --------------------------------------------------------
-int nox_xxx_netClearHighBit_578B30(short a1) { return a1 & 0x7FFF; }
-
 //----- (00578B40) --------------------------------------------------------
 int nox_xxx_packetDynamicUnitCode_578B40(int a1) {
 	int result; // eax
@@ -939,33 +891,6 @@ int nox_xxx_packetDynamicUnitCode_578B40(int a1) {
 	return result;
 }
 
-//----- (00578B70) --------------------------------------------------------
-unsigned int nox_xxx_netTestHighBit_578B70(unsigned int a1) { return (a1 >> 15) & 1; }
-
-//----- (00579870) --------------------------------------------------------
-int nox_xxx_waypointNext_579870(int a1) {
-	int result; // eax
-
-	if (a1) {
-		result = *(uint32_t*)(a1 + 484);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (005798A0) --------------------------------------------------------
-int sub_5798A0(int a1) {
-	int result; // eax
-
-	if (a1) {
-		result = *(uint32_t*)(a1 + 484);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (00579E70) --------------------------------------------------------
 nox_waypoint_t* sub_579E70() {
 	nox_waypoint_t* result; // eax
@@ -976,9 +901,6 @@ nox_waypoint_t* sub_579E70() {
 	}
 	return result;
 }
-
-//----- (00579EE0) --------------------------------------------------------
-int sub_579EE0(nox_waypoint_t* a1, unsigned char a2) { return (a2 & *(uint8_t*)((uint32_t)a1 + 477)) != 0; }
 
 //----- (0057A160) --------------------------------------------------------
 int nox_xxx_playerCanTalkMB_57A160(int a1) {
@@ -1609,62 +1531,6 @@ int nox_xxx_map_57B850(float2* a1, float* a2, float2* a3) {
 	return result;
 }
 
-//----- (0057B920) --------------------------------------------------------
-int sub_57B920(void* a1) {
-	int result; // eax
-
-	result = 0;
-	memset(a1, 0, 0x7F8u);
-	return result;
-}
-
-//----- (0057B9A0) --------------------------------------------------------
-char nox_xxx_cliGenerateAlias_57B9A0(int a1, int a2, int a3, unsigned int a4) {
-	int v4; // eax
-	int v5; // edx
-
-	v4 = (unsigned char)a2;
-	v5 = (unsigned char)a2;
-	if ((unsigned char)a2 == 255 || !(uint8_t)a2) {
-		v4 = 1;
-		v5 = 1;
-	}
-	while ((*(unsigned short*)(a1 + 8 * v4) != a2 || *(unsigned short*)(a1 + 8 * v4 + 2) != a3) &&
-		   *(uint32_t*)(a1 + 8 * v4 + 4) >= a4) {
-		if (++v4 == 255) {
-			v4 = 1;
-		}
-		if (v4 == v5) {
-			LOBYTE(v4) = -1;
-			return v4;
-		}
-	}
-	return v4;
-}
-
-//----- (0057BA10) --------------------------------------------------------
-int sub_57BA10(int a1, short a2, short a3, int a4) {
-	int result; // eax
-
-	result = a1;
-	*(uint16_t*)a1 = a2;
-	*(uint16_t*)(a1 + 2) = a3;
-	*(uint32_t*)(a1 + 4) = a4;
-	return result;
-}
-
-//----- (0057C090) --------------------------------------------------------
-int nox_server_getNextMapGroup_57C090(int a1) {
-	int result; // eax
-
-	if (a1) {
-		result = *(uint32_t*)(a1 + 88);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (0057C790) --------------------------------------------------------
 void sub_57C790(float4* a1, float2* a2, float2* a3, float a4) {
 	double v4; // st5
@@ -2093,18 +1959,8 @@ int sub_57F2A0(float2* a1, int a2, int a3) {
 	return result;
 }
 
-void nullsub_10(uint32_t a1) {}
-
 int sub_42CC50(nox_packet_field_t* this) { return sub_42C770(this); }
 
 int nox_xxx_j_inventoryNameSignInit_467460(void) { return nox_xxx_inventoryNameSignInit_4671E0(); }
 
-int nullsub_8(int a1, int a2) { return 0; }
-void nullsub_28(uint32_t a1) {}
-void nullsub_30(uint32_t a1) {}
-void nullsub_29(void) {}
-void nullsub_35(uint32_t a1, uint32_t a2) {}
-void nullsub_24(uint32_t a1) {}
-void nullsub_31(uint32_t a1) {}
-void nullsub_9(uint32_t a1) {}
 void nox_xxx_j_allocHitArray_511840(void) { nox_xxx_allocHitArray_5486D0(); }
