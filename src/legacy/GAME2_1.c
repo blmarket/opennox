@@ -758,69 +758,6 @@ int nox_xxx_clientEquip_4623B0(int a1) {
 	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 3);
 }
 
-//----- (004623E0) --------------------------------------------------------
-uint32_t* sub_4623E0(uint32_t* a1, int a2) {
-	int v2;           // ebx
-	uint32_t* result; // eax
-	int v4;           // ecx
-	int v5;           // ecx
-
-	if (!(a1[28] & 0x2000000)) {
-		goto LABEL_19;
-	}
-	v2 = a1[29];
-	if (v2 & 0x140) {
-		result = (uint32_t*)array_5D4594_1049872[a2];
-		if (!result) {
-			goto LABEL_19;
-		}
-		while (result[92]) {
-			result = (uint32_t*)result[92];
-		}
-		if (!result) {
-			goto LABEL_19;
-		}
-		if (v2 & 0x40) {
-			if (result[28] & 0x2000000) {
-				v4 = result[29];
-				if (v4 & 0x100) {
-					result = (uint32_t*)result[93];
-				}
-			}
-		}
-	} else {
-		if (!(v2 & 0x10)) {
-			goto LABEL_19;
-		}
-		result = (uint32_t*)array_5D4594_1049872[a2];
-		if (!result) {
-			goto LABEL_19;
-		}
-		while (result[92]) {
-			result = (uint32_t*)result[92];
-		}
-	}
-	if (result) {
-		v5 = result[92];
-		if (v5) {
-			*(uint32_t*)(v5 + 372) = a1;
-		}
-		a1[92] = result[92];
-		result[92] = a1;
-		a1[93] = result;
-		return result;
-	}
-LABEL_19:
-	a1[93] = 0;
-	a1[92] = array_5D4594_1049872[a2];
-	result = *(uint32_t**)&array_5D4594_1049872[a2];
-	if (result) {
-		result[93] = a1;
-	}
-	array_5D4594_1049872[a2] = a1;
-	return result;
-}
-
 //----- (004624D0) --------------------------------------------------------
 int sub_4624D0(int a1) {
 	int result; // eax
@@ -2320,16 +2257,6 @@ int sub_467700(int a1) {
 	}
 	if (*getMemU32Ptr(0x5D4594, 1049848) && *(uint32_t*)(*getMemU32Ptr(0x5D4594, 1049848) + 128) == a1) {
 		return 1;
-	}
-	return 0;
-}
-
-//----- (00467850) --------------------------------------------------------
-int sub_467850(int a1) {
-	char* v1; // eax
-	v1 = nox_xxx_cliInventoryFirstItemByTT_467520(a1);
-	if (v1) {
-		return (unsigned char)v1[140];
 	}
 	return 0;
 }

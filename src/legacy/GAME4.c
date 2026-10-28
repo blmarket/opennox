@@ -3529,20 +3529,6 @@ char* nox_xxx_journalQuestSetBool_5006B0(char* a1, int a2) {
 	return result;
 }
 
-//----- (00500750) --------------------------------------------------------
-int sub_500750(char* a1) {
-	char* v1;   // eax
-	int result; // eax
-
-	v1 = nox_xxx_scriptGetJournal_5005E0(a1);
-	if (v1) {
-		result = ((nox_journalQuest_t*)v1)->value;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (00500770) --------------------------------------------------------
 double sub_500770(char* a1) {
 	char* v1;      // eax

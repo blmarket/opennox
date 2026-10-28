@@ -1,0 +1,165 @@
+package legacy
+
+/*
+#include "defs.h"
+#include "memfile.h"
+#include <string.h>
+extern uint32_t array_5D4594_1049872[9];
+extern uint32_t dword_5d4594_3798812;
+extern uint32_t dword_5d4594_3798816;
+extern nox_tileDef_t nox_tile_defs_arr[176];
+extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
+extern uint32_t dword_5d4594_251572;
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
+
+// Functions with globals (inventory stacks, journal values, lists of drawables, redraws of tiles,
+// and the EDGE section of thing.bin), ported to Go. They keep their C names and signatures, for
+// the C code that calls them.
+
+//export nox_thing_read_EDGE_411850
+func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
+	// Reads an edge (of 60 bytes, at 0x85B3FC+28644) of the up to 64.
+	if C.dword_5d4594_251572 >= 64 {
+		return 0
+	}
+	nox_memfile_skip(f, 4)
+	n := nox_memfile_read_u8(f)
+	var name [256]C.char
+	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
+	name[n] = 0
+	e := memmap.PtrOff(0x85B3FC, uintptr(28644+60*C.dword_5d4594_251572))
+	C.strcpy((*C.char)(e), &name[0])
+	stU32(e, 36, uint32(nox_memfile_read_i32(f)))
+	stU32(e, 40, uint32(nox_memfile_read_i32(f)))
+	stU8(e, 57, uint8(nox_memfile_read_u8(f)))
+	v28 := uint8(nox_memfile_read_u8(f))
+	stU8(e, 54, v28)
+	stU16(e, 46, 0)
+	v := uint8(nox_memfile_read_u8(f))
+	stU8(e, 55, v)
+	stU8(e, 56, v)
+	if nox_memfile_read_u8(f) == 1 {
+		return 0
+	}
+	v17 := uint8(nox_memfile_read_u8(f))
+	stU8(e, 53, v17)
+	v19 := uint8(nox_memfile_read_u8(f))
+	stU8(e, 52, v19)
+	stU16(e, 44, 2*(uint16(v17)+uint16(v19)))
+	stU32(e, 32, 0)
+	for k := 2 * int32(v28) * (int32(v17) + int32(v19)); k > 0; k-- {
+		v23 := nox_memfile_read_i32(f)
+		*a2 = C.uint8_t(memmap.Uint8(0x5D4594, 251580))
+		if v23 == -1 {
+			nox_memfile_skip(f, 1)
+			m := nox_memfile_read_u8(f)
+			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(m), f)
+			*(*C.uint8_t)(unsafe.Add(unsafe.Pointer(a2), int(m))) = 0
+		}
+	}
+	if nox_memfile_read_i32(f) != 0x454E4420 { // END
+		return 0
+	}
+	C.dword_5d4594_251572++
+	return 1
+}
+
+//export sub_4623E0
+func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
+	// Adds the drawable a1 to the list a2 (by 368 and 372) of array_5D4594_1049872: after the
+	// last one of a stack (of the flags 0x2000000 at 112, and 0x10 or 0x140 at 116), else first.
+	p := unsafe.Pointer(a1)
+	var res unsafe.Pointer
+	if ldU32(p, 112)&0x2000000 != 0 {
+		v2 := ldU32(p, 116)
+		if v2&0x140 != 0 || v2&0x10 != 0 {
+			res = intPtr(C.int(C.array_5D4594_1049872[a2]))
+			if res != nil {
+				for ldPtr(res, 368) != nil {
+					res = ldPtr(res, 368)
+				}
+				if v2&0x140 != 0 && v2&0x40 != 0 && ldU32(res, 112)&0x2000000 != 0 && ldU32(res, 116)&0x100 != 0 {
+					res = ldPtr(res, 372)
+				}
+			}
+		}
+	}
+	if res != nil {
+		if v5 := ldPtr(res, 368); v5 != nil {
+			stU32(v5, 372, uint32(uintptr(p)))
+		}
+		stU32(p, 368, ldU32(res, 368))
+		stU32(res, 368, uint32(uintptr(p)))
+		stU32(p, 372, uint32(uintptr(res)))
+		return (*C.uint32_t)(res)
+	}
+	stU32(p, 372, 0)
+	stU32(p, 368, uint32(C.array_5D4594_1049872[a2]))
+	res = intPtr(C.int(C.array_5D4594_1049872[a2]))
+	if res != nil {
+		stU32(res, 372, uint32(uintptr(p)))
+	}
+	C.array_5D4594_1049872[a2] = C.uint32_t(uintptr(p))
+	return (*C.uint32_t)(res)
+}
+
+//export sub_467850
+func sub_467850(a1 C.int) C.int {
+	if v := nox_xxx_cliInventoryFirstItemByTT_467520(a1); v != nil {
+		return C.int(ldU8(unsafe.Pointer(v), 140))
+	}
+	return 0
+}
+
+//export nox_xxx_tileCheckRedrawMB_482570
+func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
+	// Whether a tile in the viewport (of the grid at dword_5d4594_3798812, 3798816) is to redraw.
+	a := unsafe.Pointer(vp)
+	gx, gy := int32(C.dword_5d4594_3798812), int32(C.dword_5d4594_3798816)
+	// (The C code divides the first one as unsigned, and the second one as signed.)
+	v2 := int32((ldU32(a, 16) - ldU32(a, 0) - 11) / 46)
+	if v2 < 0 {
+		v2 = 0
+	}
+	v12 := gx + v2 - 1
+	if v12 >= 128 {
+		v12 = 127
+		v2 = 127 - gx
+	}
+	v3 := (int32(ldU32(a, 20))-int32(ldU32(a, 4))-11)/46 - 1
+	if v3 < 0 {
+		v3 = 0
+	}
+	v4 := gy + v3
+	if gy+v3 >= 128 {
+		v3 = 127 - gy
+		v4 = 127
+	}
+	rows := unsafe.Pointer(C.ptr_5D4594_2650668)
+	for v11 := v3; v11 < v4; v11++ {
+		for v6 := v2; v6 < v12; v6++ {
+			c := unsafe.Add(ldPtr(rows, 4*int(v6)), 44*int(v11))
+			if ldU8(c, 0)&1 != 0 && C.nox_tile_defs_arr[ldU32(c, 4)].field_58&1 == 1 {
+				return 1
+			}
+			if ldU8(c, 0)&2 != 0 && C.nox_tile_defs_arr[ldU32(c, 24)].field_58&1 == 1 {
+				return 1
+			}
+		}
+	}
+	return 0
+}
+
+//export sub_500750
+func sub_500750(a1 *C.char) C.int {
+	if q := nox_xxx_scriptGetJournal_5005E0(a1); q != nil {
+		return C.int((*C.nox_journalQuest_t)(unsafe.Pointer(q)).value)
+	}
+	return 0
+}
