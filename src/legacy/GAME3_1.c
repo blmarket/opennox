@@ -396,17 +396,6 @@ int nox_xxx_prepareLightningEffects_4BAB30() {
 // 4BC002: variable 'v5' is possibly undefined
 // 4BC002: variable 'v3' is possibly undefined
 
-//----- (004BC720) --------------------------------------------------------
-int sub_4BC720(int a1) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 304);
-	*(uint32_t*)(a1 + 432) = *(unsigned char*)(result + 27) * (*(unsigned char*)(result + 32) + 1);
-	return result;
-}
-
-//----- (004BC920) --------------------------------------------------------
-int nox_xxx_updDrawMonsterGen_4BC920() { return 1; }
 // 4BCABD: variable 'v5' is possibly undefined
 // 4BCABD: variable 'v4' is possibly undefined
 
@@ -437,30 +426,6 @@ uint32_t* sub_4BD280(int a1, int a2) {
 
 //----- (004BD2D0) --------------------------------------------------------
 void sub_4BD2D0(void* lpMem) { free(lpMem); }
-
-//----- (004BD2E0) --------------------------------------------------------
-uint32_t* sub_4BD2E0(uint32_t** a1) {
-	uint32_t* result; // eax
-	uint32_t* v2;     // edx
-
-	result = *a1;
-	if (*a1) {
-		v2 = (uint32_t*)*result;
-		++result;
-		*a1 = v2;
-	}
-	return result;
-}
-
-//----- (004BD300) --------------------------------------------------------
-int sub_4BD300(uint32_t* a1, int a2) {
-	int result; // eax
-
-	result = a2 - 4;
-	*(uint32_t*)(a2 - 4) = *a1;
-	*a1 = a2 - 4;
-	return result;
-}
 
 //----- (004BD340) --------------------------------------------------------
 nox_audio_sample_cache_t* sub_4BD340(int a1, int a2, int a3, int a4) {
@@ -495,23 +460,6 @@ void sub_4BD3C0(nox_audio_sample_cache_t* lpMem) {
 		sub_4BD2D0(lpMem->field_8);
 	}
 	free(lpMem);
-}
-
-//----- (004BD420) --------------------------------------------------------
-uint32_t* sub_4BD420(nox_audio_sample_cache_t* a1, int a2) {
-	uint32_t* result; // eax
-
-	result = (uint32_t*)a1->list[0];
-	if (result == (uint32_t*)a1->list) {
-		return 0;
-	}
-	while (result[4] != a2 || !result[5]) {
-		result = (uint32_t*)*result;
-		if (result == (uint32_t*)a1->list) {
-			return 0;
-		}
-	}
-	return result;
 }
 
 //----- (004BD470) --------------------------------------------------------
@@ -615,30 +563,6 @@ int sub_4BD600(nox_audio_sample_cache_t* a1) {
 	return 1;
 }
 
-//----- (004BD650) --------------------------------------------------------
-int sub_4BD650(int a1) {
-	int result; // eax
-
-	result = a1;
-	++*(uint32_t*)(a1 + 12);
-	return result;
-}
-
-//----- (004BD660) --------------------------------------------------------
-int sub_4BD660(int a1) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 12) - 1;
-	*(uint32_t*)(a1 + 12) = result;
-	if (result < 0) {
-		*(uint32_t*)(a1 + 12) = 0;
-	}
-	return result;
-}
-
-//----- (004BD680) --------------------------------------------------------
-int sub_4BD680(int a1) { return *(uint32_t*)(a1 + 12); }
-
 //----- (004BD690) --------------------------------------------------------
 int sub_4BD690(int a1) {
 	uint32_t** i; // esi
@@ -656,9 +580,6 @@ int sub_4BD690(int a1) {
 	return sub_4BD300((uint32_t*)(*(nox_audio_sample_cache_t**)(a1 + 52))->field_8, a1);
 }
 // 487CA0: using guessed type void  nullsub_9(uint32_t);
-
-//----- (004BD710) --------------------------------------------------------
-int sub_4BD710(int a1) { return a1 + 24; }
 
 //----- (004BD720) --------------------------------------------------------
 nox_audio_voice_t* sub_4BD720(nox_audio_channel_t* a1) {
@@ -834,24 +755,6 @@ int sub_4BDA80(int a1) {
 	return result;
 }
 
-//----- (004BDB20) --------------------------------------------------------
-int sub_4BDB20(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(a1 + 124) |= 0x10u;
-	return result;
-}
-
-//----- (004BDB30) --------------------------------------------------------
-int sub_4BDB30(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(a1 + 124) &= 0xFFFFFFEF;
-	return result;
-}
-
 //----- (004BDB40) --------------------------------------------------------
 int sub_4BDB40(int a2) {
 	int result; // eax
@@ -896,16 +799,6 @@ void sub_4BDB90(nox_audio_voice_t* a1, uint32_t* a2) {
 			a1->field_304 = v5;
 		}
 	}
-}
-
-//----- (004BDC00) --------------------------------------------------------
-int sub_4BDC00(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(a1 + 8) = 0;
-	*(uint32_t*)(a1 + 4) = 0;
-	return result;
 }
 
 //----- (004BDC10) --------------------------------------------------------
@@ -969,9 +862,6 @@ int sub_4BDD10() {
 	}
 	return nox_xxx_windowFocus_46B500(*(int*)&dword_5d4594_1316712);
 }
-
-//----- (004BDDA0) --------------------------------------------------------
-int sub_4BDDA0() { return 1; }
 
 //----- (004BDDB0) --------------------------------------------------------
 int nox_xxx_windowAdvancedServProc_4BDDB0(int a1, int a2, int* a3, int a4) {
@@ -1201,9 +1091,6 @@ int sub_4BE120(int a1) {
 	}
 	return 0;
 }
-
-//----- (004BE320) --------------------------------------------------------
-int sub_4BE320() { return 1; }
 
 //----- (004BE330) --------------------------------------------------------
 int sub_4BE330(int a1, unsigned int a2, int* a3, int a4) {
@@ -2688,50 +2575,6 @@ int sub_4C1590() {
 	return result;
 }
 
-//----- (004C1710) --------------------------------------------------------
-int sub_4C1710(int a1, int a2) {
-	int result;   // eax
-	uint32_t* i;  // ecx
-	uint32_t* v4; // ecx
-	int v5;       // edx
-
-	result = 0;
-	for (i = (uint32_t*)(a1 + 8); *i != a2; ++i) {
-		if (++result >= 32) {
-			return result;
-		}
-	}
-	if (result < 31) {
-		v4 = (uint32_t*)(a1 + 4 * result + 8);
-		v5 = 31 - result;
-		do {
-			result = v4[1];
-			*v4 = result;
-			++v4;
-			--v5;
-		} while (v5);
-	}
-	*(uint32_t*)(a1 + 132) = 0;
-	return result;
-}
-
-//----- (004C1760) --------------------------------------------------------
-int sub_4C1760(int a1, int a2) {
-	int v2;      // eax
-	uint32_t* i; // ecx
-
-	if (!*(uint32_t*)(a1 + 4)) {
-		return 0;
-	}
-	v2 = 0;
-	for (i = (uint32_t*)(a1 + 8); *i != a2; ++i) {
-		if (++v2 >= 32) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (004C1790) --------------------------------------------------------
 char* nox_xxx_tradeClientAddItem_4C1790(int a1) {
 	char* result; // eax
@@ -2810,17 +2653,6 @@ LABEL_12:
 		dword_5d4594_1320936 = 0;
 	}
 	return result;
-}
-
-//----- (004C18E0) --------------------------------------------------------
-int sub_4C18E0(int a1, uint32_t* a2) {
-	if (!a2[1]) {
-		return 1;
-	}
-	if (*(uint32_t*)(*a2 + 108) != a1 || *(uint32_t*)(*a2 + 112) & 0x13001000) {
-		return 0;
-	}
-	return 1;
 }
 
 //----- (004C1910) --------------------------------------------------------
@@ -3204,9 +3036,6 @@ int nox_xxx_guiHideSummonWindow_4C2470() {
 	return result;
 }
 
-//----- (004C24A0) --------------------------------------------------------
-int sub_4C24A0() { return 1; }
-
 //----- (004C24B0) --------------------------------------------------------
 int nox_xxx_wndSummonBigButtonProc_4C24B0(int a1, int a2, unsigned int a3) {
 	int2 a1a; // [esp+0h] [ebp-8h]
@@ -3313,12 +3142,6 @@ int nox_xxx_wndSummonProc_4C2B10(uint32_t* a1, unsigned int a2, unsigned int a3)
 	}
 	return 0;
 }
-
-//----- (004C2BD0) --------------------------------------------------------
-int sub_4C2BD0() { return 0; }
-
-//----- (004C2BE0) --------------------------------------------------------
-int sub_4C2BE0() { return 1; }
 
 //----- (004C2BF0) --------------------------------------------------------
 int* sub_4C2BF0() {
@@ -3707,15 +3530,6 @@ char* sub_4C31D0(int a1) {
 		}
 	}
 	return (char*)getMemAt(0x5D4594, 1321052 + 32 * v1);
-}
-
-//----- (004C3210) --------------------------------------------------------
-int sub_4C3210(int a1) {
-	int result; // eax
-
-	result = a1;
-	*(uint32_t*)(a1 + 8) = 0;
-	return result;
 }
 
 //----- (004C3220) --------------------------------------------------------
@@ -4680,14 +4494,6 @@ nox_window* nox_gui_newProgressBar_4CAF10(int a1, int a2, int a3, int a4, int a5
 	return v8;
 }
 
-//----- (004CAF80) --------------------------------------------------------
-int sub_4CAF80(int a1, int a2, int a3, int a4) {
-	if (a2 == 16416 && a3 >= 0 && a3 <= 100) {
-		*(uint32_t*)(a1 + 32) = a3;
-	}
-	return 0;
-}
-
 //----- (004CAFB0) --------------------------------------------------------
 int sub_4CAFB0(int a1) {
 	int result; // eax
@@ -5022,9 +4828,6 @@ int sub_4CC3C0(unsigned int a1) {
 	dword_5d4594_1522632 = 0;
 	return 1;
 }
-
-//----- (004CCCF0) --------------------------------------------------------
-int nox_xxx_updDrawUndeadKiller_4CCCF0() { return 1; }
 
 //----- (004CCD00) --------------------------------------------------------
 int sub_4CCD00(int a1, int a2) {
