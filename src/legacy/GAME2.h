@@ -233,6 +233,7 @@ int nox_xxx_guiSpellSetCursor_45DF60(int a1, char a2);
 int sub_45DFC0(int a1);
 int nox_xxx_clientUpdateButtonRow_45E110(int a1);
 int nox_xxx_buttonsGetSelectedRow_45E180();
+int nox_xxx_book_45BD30(int a1, int a2);
 int nox_xxx_quickbarButtonBookDraw_45EF30();
 int sub_45EF40();
 int nox_xxx_quickBarWnd_45EF50(int a1, int a2, unsigned int a3);
