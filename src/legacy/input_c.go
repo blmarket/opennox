@@ -191,7 +191,7 @@ func Nox_xxx_cursor_430B00() int {
 	return int(nox_xxx_cursor_430B00())
 }
 func Sub_45D9B0() int {
-	return int(C.sub_45D9B0())
+	return int(sub_45D9B0())
 }
 func Sub_45D870() {
 	C.sub_45D870()

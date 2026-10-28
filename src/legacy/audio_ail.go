@@ -290,11 +290,11 @@ func Sub_43DC00() {
 }
 
 func Sub_44D960() {
-	C.sub_44D960()
+	sub_44D960()
 }
 
 func Sub_453050() {
-	C.sub_453050()
+	sub_453050()
 }
 
 func Get_dword_5d4594_816376() ail.Driver {
