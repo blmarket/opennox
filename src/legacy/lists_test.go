@@ -103,6 +103,32 @@ func TestChannelVoices(t *testing.T) {
 		res = append(res, idx)
 	}
 	require.Equal(t, "0d436a30db6fca1fff831605f12462b7ef1f330f", hashResults(res))
+
+	// No free voices, and voices of the same priorities.
+	res = nil
+	for seed := uint64(0); seed < 300; seed++ {
+		r := newTestRand(seed)
+		var voices []cmem
+		for i := 0; i < 1+r.IntN(5); i++ {
+			v := newCmem(t, 184)
+			v.set32(8, uint32(i+1))
+			v.set32(12, 1)
+			v.set32(120, uint32(r.IntN(2)+125))
+			v.set32(124, []uint32{1, 4, 0x11, 0x14}[r.IntN(4)])
+			v.set32(180, uint32(r.IntN(3))*0x1000)
+			voices = append(voices, v)
+		}
+		ch := newTestChannel(t, voices)
+		p := ctest_sub_487810(ch.addr(0), 1)
+		idx := -1
+		for i, v := range voices {
+			if v.ptr(0) == p {
+				idx = i
+			}
+		}
+		res = append(res, idx)
+	}
+	require.Equal(t, "8bd89e097ac4aa015552c3b6c582055d8b220947", hashResults(res))
 }
 
 func TestSub486E90(t *testing.T) {
