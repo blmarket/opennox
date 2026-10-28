@@ -357,7 +357,7 @@ func Nox_xxx_allocVoteArray_5066D0() int {
 	return int(nox_xxx_allocVoteArray_5066D0())
 }
 func Nox_xxx_monsterList_517520() int {
-	return int(C.nox_xxx_monsterList_517520())
+	return int(nox_xxx_monsterList_517520())
 }
 func Sub_416920() {
 	C.sub_416920()

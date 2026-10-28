@@ -3340,30 +3340,6 @@ int nox_xxx_servParseMonsterDef_517170(FILE* a1, const char* a2) {
 	return result;
 }
 
-//----- (00517520) --------------------------------------------------------
-int nox_xxx_monsterList_517520() {
-	nox_monsterDef_t* v0; // esi
-	int v1;               // eax
-
-	v0 = nox_monsterBin_head_2386924;
-	if (!nox_monsterBin_head_2386924) {
-		return 1;
-	}
-	while (1) {
-		v1 = nox_xxx_getNameId_4E3AA0(v0->name);
-		v0->typeInd = v1;
-		if (!v1) {
-			break;
-		}
-		v0 = v0->next;
-		if (!v0) {
-			return 1;
-		}
-	}
-	nox_xxx_monsterListFree_5174F0();
-	return 0;
-}
-
 //----- (00518040) --------------------------------------------------------
 int sub_518040(int arg0, float a2, int arg8, int a4) {
 	int result; // eax

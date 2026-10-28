@@ -6313,24 +6313,6 @@ int sub_527450(uint32_t* a1) {
 	return result;
 }
 
-//----- (00527940) --------------------------------------------------------
-int nox_xxx_mapGenGetObjID_527940(char* a1) {
-	int result; // eax
-
-	if (nox_strcmpi(a1, "NONE")) {
-		if (a1) {
-			dword_5d4594_3835388 = nox_xxx_getNameId_4E3AA0(a1);
-			result = 1;
-		} else {
-			result = 0;
-		}
-	} else {
-		dword_5d4594_3835388 = 0;
-		result = 1;
-	}
-	return result;
-}
-
 //----- (005279B0) --------------------------------------------------------
 float* nox_xxx_mapGenPlaceObj_5279B0(float2* a1) {
 	float* result; // eax

@@ -195,7 +195,7 @@ func Nox_xxx_mobGetMoveAttemptTime_534810(a1 *server.Object) int {
 	return int(C.nox_xxx_mobGetMoveAttemptTime_534810(asObjectC(a1)))
 }
 func Nox_xxx_unitIsDangerous_547120(a1 *server.Object, a2 *server.Object) {
-	C.nox_xxx_unitIsDangerous_547120(asObjectC(a1), asObjectC(a2))
+	nox_xxx_unitIsDangerous_547120(asObjectC(a1), asObjectC(a2))
 }
 func Nox_xxx_checkIsKillable_528190(a1 *server.Object) int {
 	return int(nox_xxx_checkIsKillable_528190(asObjectC(a1)))
