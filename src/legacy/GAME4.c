@@ -1521,21 +1521,6 @@ int nox_xxx_playerCanMove_4F9BC0(nox_object_t* a1p) {
 	return 1;
 }
 
-//----- (004F9C40) --------------------------------------------------------
-int nox_xxx_playerCanAttack_4F9C40(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;     // esi
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	if (nox_xxx_testUnitBuffs_4FF350(a1, 25)) {
-		result = 0;
-	} else {
-		result = *(uint8_t*)(v1 + 88) != 23;
-	}
-	return result;
-}
-
 //----- (004F9C70) --------------------------------------------------------
 void nox_xxx_playerInputAttack_4F9C70(nox_object_t* a1p) {
 	uint32_t* a1 = a1p;

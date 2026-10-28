@@ -71,15 +71,6 @@ extern uint32_t nox_player_netCode_85319C;
 extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
 extern int ptr_5D4594_2650668_cap;
 
-//----- (00418800) --------------------------------------------------------
-void sub_418800(wchar2_t* a1, wchar2_t* a2, int a3) {
-	if (a1) {
-		nox_wcsncpy(a1, a2, 20);
-		a1[20] = 0;
-		*((uint32_t*)a1 + 17) = a3;
-	}
-}
-
 //----- (00418840) --------------------------------------------------------
 int nox_xxx_unused_418840() {
 	int v0;               // ebp
@@ -4621,21 +4612,9 @@ void set_bitmask_flags_from_plus_separated_names_423930(const char* input, uint3
 
 	char* cur_value = strtok(input_copy, "+");
 	while (cur_value) {
-		set_one_bitmask_flag_by_name_4239C0(cur_value, bitmask, allowed_names);
+		set_one_bitmask_flag_by_name_4239C0(cur_value, bitmask, (char**)allowed_names);
 		cur_value = strtok(0, "+");
 	}
-}
-
-//----- (004239C0) --------------------------------------------------------
-int set_one_bitmask_flag_by_name_4239C0(char* name, uint32_t* bitmask, const char** allowed_names) {
-	for (char i = 0; allowed_names[i]; ++i) {
-		if (!nox_strcmpi(allowed_names[i], name)) {
-			*bitmask |= 1 << i;
-			return 1;
-		}
-	}
-
-	return 0;
 }
 
 //----- (004240F0) --------------------------------------------------------
@@ -4793,36 +4772,6 @@ int nox_xxx_abilityNameToN_424D80(const char* a1) {
 
 // 424FE7: variable 'v34' is possibly undefined
 // 424F00: using guessed type char var_100[256];
-
-//----- (00425550) --------------------------------------------------------
-int sub_425550(uint8_t* a1, uint8_t* a2, int a3) {
-	int v3;     // edi
-	int v4;     // esi
-	char v5;    // al
-	int v6;     // ebx
-	char v8[8]; // [esp+8h] [ebp-10h]
-	char v9[8]; // [esp+10h] [ebp-8h]
-	bool v10;   // [esp+1Ch] [ebp+4h]
-
-	v3 = 1;
-	v4 = 0;
-	v5 = sub_4254A0((int)v9, a1);
-	sub_425500((int)v8, a2, v5);
-	if (a3 == 1) {
-		return 1;
-	}
-	v6 = a3 - 1;
-	do {
-		if (!(++v4 % 7u)) {
-			sub_425520((int)v8, 1);
-			++v3;
-		}
-		v10 = sub_4254C0((unsigned char**)v9);
-		sub_425520((int)v8, v10);
-		--v6;
-	} while (v6);
-	return v3;
-}
 
 //----- (00425790) --------------------------------------------------------
 int sub_425790(int* a1, uint32_t* a2) {

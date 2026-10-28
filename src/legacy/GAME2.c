@@ -970,30 +970,6 @@ int sub_451F30(int a1, int a2) {
 	return result;
 }
 
-//----- (00451F90) --------------------------------------------------------
-int sub_451F90(int a1) {
-	int v1;     // edi
-	int result; // eax
-	int* v3;    // esi
-
-	v1 = 0;
-	result = *(uint32_t*)(a1 + 168);
-	if (result <= 0) {
-		*(uint32_t*)(a1 + 168) = 0;
-	} else {
-		v3 = (int*)(a1 + 40);
-		do {
-			sub_4BD660(*v3);
-			*v3 = 0;
-			result = *(uint32_t*)(a1 + 168);
-			++v1;
-			++v3;
-		} while (v1 < result);
-		*(uint32_t*)(a1 + 168) = 0;
-	}
-	return result;
-}
-
 //----- (00451FE0) --------------------------------------------------------
 int sub_451FE0(int a1) {
 	nox_common_list_remove_425920((uint32_t**)a1);
@@ -1091,9 +1067,6 @@ int* sub_452120(int a1) {
 	}
 	return result;
 }
-
-//----- (00452190) --------------------------------------------------------
-void sub_452190(int a1) { nox_common_list_remove_425920((uint32_t**)(a1 + 112)); }
 
 //----- (004521A0) --------------------------------------------------------
 int* sub_4521A0(int a1) {
@@ -5501,35 +5474,6 @@ int nox_xxx_bookSpellDrop_45DCA0(int a1, char a2, int a3, int a4, int* a5) {
 		v5 = v13;
 	}
 	return v5 | (v14 << 16);
-}
-
-//----- (0045DDF0) --------------------------------------------------------
-int nox_xxx_updateSpellIcons_45DDF0(int a1) {
-	int i;      // esi
-	int result; // eax
-
-	for (i = 0; i < 5; ++i) {
-		result = nox_xxx_updateSpellIconDir_45DE10(i, a1);
-	}
-	return result;
-}
-
-//----- (0045DE10) --------------------------------------------------------
-int nox_xxx_updateSpellIconDir_45DE10(int a1, int a2) {
-	int v2;       // eax
-	char v3;      // bl
-	uint32_t* v4; // eax
-	int result;   // eax
-
-	v2 = *(uint32_t*)(a2 + 204);
-	v3 = *(uint8_t*)(v2 + 8 * a1 + 4);
-	v4 = (uint32_t*)(v2 + 8 * a1);
-	if (v3 & 1 && *v4) {
-		result = sub_46AE10(*(uint32_t*)(a2 + 4 * a1 + 232), 1);
-	} else {
-		result = sub_46AE10(*(uint32_t*)(a2 + 4 * a1 + 232), 0);
-	}
-	return result;
 }
 
 //----- (0045DE60) --------------------------------------------------------

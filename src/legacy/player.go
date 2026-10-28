@@ -230,7 +230,7 @@ func Nox_xxx_playerRemoveSpawnedStuff_4E5AD0(u *server.Object) {
 }
 
 func Nox_xxx_playerObserverFindGoodSlave0_4E6280(p *server.Player) *server.Object {
-	return asObjectS(C.nox_xxx_playerObserverFindGoodSlave0_4E6280((*nox_playerInfo)(p.C())))
+	return asObjectS(nox_xxx_playerObserverFindGoodSlave0_4E6280((*nox_playerInfo)(p.C())))
 }
 
 func Sub_4E6150(p *server.Player) *server.Object {

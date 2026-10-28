@@ -10580,25 +10580,6 @@ LABEL_18:
 	}
 }
 
-//----- (0052E7C0) --------------------------------------------------------
-int sub_52E7C0(int a1) {
-	int v1; // eax
-
-	v1 = *(uint32_t*)(a1 + 8);
-	if (v1 & 0x400000 && *(uint8_t*)(a1 + 12) & 0x18) {
-		if (**(uint32_t**)(a1 + 748) > 0) {
-			return 1;
-		}
-	} else if (v1 & 2) {
-		if (*(uint8_t*)(*(uint32_t*)(a1 + 748) + 1440) & 0x20) {
-			return 1;
-		}
-	} else if (v1 & 4 && nox_xxx_unitGetOldMana_4EEC80(a1)) {
-		return 1;
-	}
-	return 0;
-}
-
 //----- (0052E820) --------------------------------------------------------
 int nox_xxx_spellEnergyBoltStop_52E820(int a1) {
 	if (*(uint32_t*)(a1 + 16)) {

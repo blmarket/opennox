@@ -2212,35 +2212,6 @@ int sub_4E6230() {
 	return result;
 }
 
-//----- (004E6280) --------------------------------------------------------
-nox_object_t* nox_xxx_playerObserverFindGoodSlave0_4E6280(nox_playerInfo* a1p) {
-	int a1 = a1p;
-	int result; // eax
-
-	if (*(uint32_t*)(a1 + 3628)) {
-		result = nox_xxx_playerObserverFindGoodSlave_4EC420(*(uint32_t*)(a1 + 3628));
-	} else {
-		result = nox_xxx_playerObserverFindGoodSlave2_4EC3E0(*(uint32_t*)(a1 + 2056));
-	}
-	if (result) {
-		while (*(uint32_t*)(result + 16) & 0x8020) {
-			result = nox_xxx_playerObserverFindGoodSlave_4EC420(result);
-			if (!result) {
-				goto LABEL_9;
-			}
-		}
-		return result;
-	}
-LABEL_9:
-	for (result = nox_xxx_playerObserverFindGoodSlave2_4EC3E0(*(uint32_t*)(a1 + 2056)); result;
-		 result = nox_xxx_playerObserverFindGoodSlave_4EC420(result)) {
-		if (!(*(uint32_t*)(result + 16) & 0x8020)) {
-			break;
-		}
-	}
-	return result;
-}
-
 //----- (004E6AA0) --------------------------------------------------------
 void nox_xxx_playerLeaveObserver_0_4E6AA0(nox_playerInfo* pl) {
 	int a1 = pl;
@@ -2732,29 +2703,6 @@ int nox_xxx_unitIsGameball_4E7C30(int a1) {
 	}
 	while (*(unsigned short*)(v2 + 4) != v1) {
 		v2 = *(uint32_t*)(v2 + 512);
-		if (!v2) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
-//----- (004E7EC0) --------------------------------------------------------
-int sub_4E7EC0(int a1, nox_object_t* item) {
-	int v2; // esi
-
-	if (!a1) {
-		return 0;
-	}
-	if (!item) {
-		return 0;
-	}
-	v2 = *(uint32_t*)(a1 + 504);
-	if (!v2) {
-		return 0;
-	}
-	while (!sub_4E7DE0(v2, item)) {
-		v2 = *(uint32_t*)(v2 + 496);
 		if (!v2) {
 			return 0;
 		}
@@ -5546,33 +5494,6 @@ void nox_xxx_unitTransferSlaves_4EC4B0(nox_object_t* a1p) {
 			} while (v2);
 		}
 	}
-}
-
-//----- (004EC520) --------------------------------------------------------
-int nox_xxx_unitsHaveSameTeam_4EC520(nox_object_t* a1p, nox_object_t* a2p) {
-	int a1 = a1p;
-	int a2 = a2p;
-	int v2; // edi
-	int v3; // esi
-
-	v2 = a1;
-	if (a1 && a2) {
-		while (2) {
-			v3 = a2;
-			do {
-				if (nox_xxx_servCompareTeams_419150(v2 + 48, v3 + 48) || v2 == v3) {
-					return 1;
-				}
-				v3 = *(uint32_t*)(v3 + 508);
-			} while (v3);
-			v2 = *(uint32_t*)(v2 + 508);
-			if (v2) {
-				continue;
-			}
-			break;
-		}
-	}
-	return 0;
 }
 
 //----- (004EC5B0) --------------------------------------------------------

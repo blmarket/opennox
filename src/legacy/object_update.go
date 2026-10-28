@@ -205,7 +205,7 @@ func Nox_common_mapPlrActionToStateId_4FA2B0(a1 *server.Object) int {
 	return int(C.nox_common_mapPlrActionToStateId_4FA2B0(asObjectC(a1)))
 }
 func Nox_xxx_playerCanAttack_4F9C40(a1 *server.Object) int {
-	return int(C.nox_xxx_playerCanAttack_4F9C40(asObjectC(a1)))
+	return int(nox_xxx_playerCanAttack_4F9C40(asObjectC(a1)))
 }
 func Nox_xxx_checkWinkFlags_4F7DF0(a1 *server.Object) int {
 	return int(C.nox_xxx_checkWinkFlags_4F7DF0(asObjectC(a1)))

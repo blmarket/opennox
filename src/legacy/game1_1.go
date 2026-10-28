@@ -87,12 +87,18 @@ func nox_xxx_setNPCVoiceSet_424320(a1, a2 C.int) C.int {
 
 // Bit streams: a pointer to the current byte, and the index of the current bit in it.
 
-//export sub_4254A0
-func sub_4254A0(a1 C.int, a2 *C.uint8_t) C.int {
-	p := intPtr(a1)
-	stU32(p, 0, uint32(uintptr(unsafe.Pointer(a2))))
-	stU8(p, 4, 0)
-	return C.int(*a2 & 1)
+// bitReaderInit starts the stream st to read buf, and returns its first bit.
+func bitReaderInit(st, buf unsafe.Pointer) uint8 {
+	stU32(st, 0, uint32(uintptr(buf)))
+	stU8(st, 4, 0)
+	return ldU8(buf, 0) & 1
+}
+
+// bitWriterInit starts the stream st to write buf, with v as its first byte.
+func bitWriterInit(st, buf unsafe.Pointer, v uint8) {
+	stU32(st, 0, uint32(uintptr(buf)))
+	stU8(st, 4, 0)
+	stU8(buf, 0, v)
 }
 
 // bitStreamNext moves the stream at p to its next bit, and returns the index of the bit.
@@ -111,30 +117,39 @@ func bitStreamNext(p unsafe.Pointer, clearByte bool) uint8 {
 	return ldU8(p, 4) & 31
 }
 
+// bitRead reads the next bit of the stream st.
+func bitRead(st unsafe.Pointer) bool {
+	k := bitStreamNext(st, false)
+	return (1<<k)&int32(ldU8(ldPtr(st, 0), 0)) > 0
+}
+
+// bitWrite writes v (shifted to the next bit, as a char) to the stream st.
+func bitWrite(st unsafe.Pointer, v int8) int8 {
+	k := bitStreamNext(st, true)
+	res := int8(int32(v) << k)
+	*(*int8)(ldPtr(st, 0)) |= res
+	return res
+}
+
+//export sub_4254A0
+func sub_4254A0(a1 C.int, a2 *C.uint8_t) C.int {
+	return C.int(bitReaderInit(intPtr(a1), unsafe.Pointer(a2)))
+}
+
 //export sub_4254C0
 func sub_4254C0(a1 **C.uchar) C.bool {
-	p := unsafe.Pointer(a1)
-	k := bitStreamNext(p, false)
-	return C.bool((1<<k)&int32(ldU8(ldPtr(p, 0), 0)) > 0)
+	return C.bool(bitRead(unsafe.Pointer(a1)))
 }
 
 //export sub_425500
 func sub_425500(a1 C.int, a2 *C.uint8_t, a3 C.char) *C.uint8_t {
-	p := intPtr(a1)
-	stU32(p, 0, uint32(uintptr(unsafe.Pointer(a2))))
-	stU8(p, 4, 0)
-	*a2 = C.uint8_t(a3)
+	bitWriterInit(intPtr(a1), unsafe.Pointer(a2), uint8(a3))
 	return a2
 }
 
 //export sub_425520
 func sub_425520(a1 C.int, a2 C.char) C.char {
-	p := intPtr(a1)
-	k := bitStreamNext(p, true)
-	res := int8(int32(a2) << k)
-	b := ldPtr(p, 0)
-	*(*int8)(b) |= res
-	return C.char(res)
+	return C.char(bitWrite(intPtr(a1), int8(a2)))
 }
 
 //export nox_common_list_clear_425760

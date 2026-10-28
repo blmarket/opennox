@@ -3333,12 +3333,6 @@ void sub_49CD30(int xLeft, int yTop, int a3, int a4, int a5, int a6) {
 	}
 }
 
-//----- (0049D1C0) --------------------------------------------------------
-int sub_49D1C0(void* a1, int a2, int a3) {
-	sub_49E3C0(a1, a2, a3);
-	return 0;
-}
-
 //----- (0049F6D0) --------------------------------------------------------
 int sub_49F6D0(int a1) {
 	int result; // eax
