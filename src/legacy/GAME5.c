@@ -400,30 +400,6 @@ void sub_5456D0(int a1) {
 	}
 }
 
-//----- (00545790) --------------------------------------------------------
-long long sub_545790(int a1) {
-	int v1;           // ecx
-	long long result; // rax
-
-	v1 = 16;
-	result = *(unsigned int*)(a1 + 748);
-	do {
-		--v1;
-	} while (v1);
-	*(uint32_t*)(result + 300) = 0;
-	*(uint32_t*)(result + 364) = 0;
-	return result;
-}
-
-//----- (005457C0) --------------------------------------------------------
-int sub_5457C0(int a1) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 748);
-	*(uint32_t*)(result + 24 * *(char*)(result + 544) + 556) = 0;
-	return result;
-}
-
 //----- (005457E0) --------------------------------------------------------
 char nox_xxx_mobActionRoam_5457E0(int* a1) {
 	int* v1;           // esi
@@ -553,27 +529,6 @@ char nox_xxx_mobActionRoam_5457E0(int* a1) {
 	}
 	LOBYTE(v3) = nox_xxx_monsterMoveAudio_534030((int)v1);
 	return (char)v3;
-}
-
-//----- (00545B00) --------------------------------------------------------
-void sub_545B00(int a1, int a2) {
-	int v3;       // ecx
-	uint32_t* v4; // edx
-	int i;        // ecx
-
-	v3 = *(uint32_t*)(a1 + 364) + 1;
-	*(uint32_t*)(a1 + 364) = v3;
-	if (v3 >= 16) {
-		*(uint32_t*)(a1 + 364) = 0;
-	}
-	v4 = (uint32_t*)(a1 + 300);
-	*(uint32_t*)(a1 + 4 * *(uint32_t*)(a1 + 364) + 300) = a2;
-	for (i = 0; i < 16; ++i) {
-		if (*v4 == a2 && i != *(uint32_t*)(a1 + 364)) {
-			*v4 = 0;
-		}
-		++v4;
-	}
 }
 
 //----- (00545B60) --------------------------------------------------------
@@ -1958,27 +1913,6 @@ int sub_548360(int a1, int a2) {
 	}
 }
 
-//----- (005485B0) --------------------------------------------------------
-int sub_5485B0(int a1, int a2) {
-	int v2;      // ecx
-	int v3;      // eax
-	int v4;      // edx
-	uint32_t* i; // ecx
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v3 = 0;
-	v4 = *(unsigned char*)(v2 + 2172);
-	if (v4 <= 0) {
-		return 0;
-	}
-	for (i = (uint32_t*)(v2 + 2140); *i != *(uint32_t*)(a2 + 36); ++i) {
-		if (++v3 >= v4) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (00548630) --------------------------------------------------------
 void nox_xxx_collSysAddCollision_548630(int a1, unsigned int a2, float2* a3) {
 	int v3;                // esi
@@ -2858,9 +2792,6 @@ int nox_xxx_strikeGhost_549A60(float a1) {
 	}
 	return 1;
 }
-
-//----- (00549BB0) --------------------------------------------------------
-int nox_xxx_strikeBomber_549BB0() { return 1; }
 
 //----- (00549BC0) --------------------------------------------------------
 int nox_xxx_strikeSpider_549BC0(float a1) {
@@ -4469,43 +4400,6 @@ int nox_xxx_createFnObelisk_54CA10(int a1) {
 
 //----- (0054CA50) --------------------------------------------------------
 void nox_xxx_createFnAnim_54CA50(int a1) { nox_xxx_unitSetXStatus_4E4800(a1, (int*)2); }
-
-//----- (0054CA60) --------------------------------------------------------
-uint8_t* nox_xxx_createTrigger_54CA60(int a1) {
-	uint8_t* result; // eax
-
-	result = *(uint8_t**)(a1 + 748);
-	result[54] = 90;
-	result[55] = 90;
-	result[56] = 90;
-	result[57] = 10;
-	result[58] = 10;
-	result[59] = 10;
-	return result;
-}
-
-//----- (0054CA90) --------------------------------------------------------
-uint32_t* nox_xxx_createMonsterGen_54CA90(int a1) {
-	uint32_t* result; // eax
-
-	result = *(uint32_t**)(a1 + 748);
-	result[23] = 2;
-	result[13] = -1;
-	result[15] = -1;
-	result[19] = -1;
-	result[17] = -1;
-	return result;
-}
-
-//----- (0054CAC0) --------------------------------------------------------
-uint32_t* nox_xxx_createRewardMarker_54CAC0(int a1) {
-	uint32_t* result; // eax
-
-	result = *(uint32_t**)(a1 + 692);
-	*result = 255;
-	result[53] = 0;
-	return result;
-}
 
 //----- (0054CAE0) --------------------------------------------------------
 int nox_xxx_dieImpEgg_54CAE0(int a1) {

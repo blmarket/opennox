@@ -361,31 +361,6 @@ void nox_xxx_utilNormalizeVector_509F20(float2* a1) {
 	a1->field_4 = a1->field_4 / v1;
 }
 
-//----- (00509FF0) --------------------------------------------------------
-int sub_509FF0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (*(uint8_t*)(*(uint32_t*)a1 + 16) & 0x20) {
-		*(uint32_t*)a1 = 0;
-	}
-	return result;
-}
-
-//----- (0050A010) --------------------------------------------------------
-int nox_xxx_monsterActionIsCondition_50A010(int a1) {
-	int result; // eax
-
-	result = a1 < 39;
-	LOBYTE(result) = a1 > 39;
-	return result;
-}
-
-//----- (0050A020) --------------------------------------------------------
-int nox_xxx_mobActionGet_50A020(int a1) {
-	return *(uint32_t*)(*(uint32_t*)(a1 + 748) + 24 * (*(char*)(*(uint32_t*)(a1 + 748) + 544) + 23));
-}
-
 //----- (0050A040) --------------------------------------------------------
 int sub_50A040(int a1) {
 	int v1; // ebx
@@ -410,25 +385,6 @@ int sub_50A040(int a1) {
 	return *(uint32_t*)(v1 + 8 * (3 * v2 + 69));
 }
 // 50A06B: variable 'v4' is possibly undefined
-
-//----- (0050A090) --------------------------------------------------------
-int nox_xxx_monsterIsActionScheduled_50A090(int a1, int a2) {
-	int v2;      // ecx
-	int v3;      // eax
-	uint32_t* i; // ecx
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v3 = *(char*)(v2 + 544) - 1;
-	if (v3 < 0) {
-		return 0;
-	}
-	for (i = (uint32_t*)(v2 + 8 * (3 * v3 + 69)); *i != a2; i -= 6) {
-		if (--v3 < 0) {
-			return 0;
-		}
-	}
-	return 1;
-}
 
 //----- (0050A360) --------------------------------------------------------
 int* nox_xxx_monsterAction_50A360(int a1, int a2) {
@@ -3284,45 +3240,6 @@ nox_object_t* nox_xxx_script_511C50(int a1) {
 	return *v1;
 }
 
-//----- (00511CB0) --------------------------------------------------------
-int sub_511CB0(uint32_t* a1, int a2) {
-	int result; // eax
-
-	result = a2;
-	*(uint32_t*)(a2 + 4) = 0;
-	*(uint32_t*)(a2 + 8) = *a1;
-	if (*a1) {
-		*(uint32_t*)(*a1 + 4) = a2;
-	} else {
-		a1[1] = a2;
-	}
-	*a1 = a2;
-	return result;
-}
-
-//----- (00511CE0) --------------------------------------------------------
-int sub_511CE0(uint32_t* a1, int a2) {
-	int result; // eax
-	int v3;     // ecx
-	int v4;     // ecx
-
-	result = a2;
-	v3 = *(uint32_t*)(a2 + 8);
-	if (v3) {
-		*(uint32_t*)(v3 + 4) = *(uint32_t*)(a2 + 4);
-	} else {
-		a1[1] = *(uint32_t*)(a2 + 4);
-	}
-	v4 = *(uint32_t*)(a2 + 4);
-	if (v4) {
-		*(uint32_t*)(v4 + 8) = *(uint32_t*)(a2 + 8);
-	} else {
-		result = *(uint32_t*)(a2 + 8);
-		*a1 = result;
-	}
-	return result;
-}
-
 //----- (00511D20) --------------------------------------------------------
 int sub_511D20() {
 	unsigned char* v0; // esi
@@ -3615,20 +3532,6 @@ void nox_xxx_monsterMissileAttack_515B80(nox_object_t* a1p, float2* a2) {
 			}
 		}
 	}
-}
-
-//----- (00515C80) --------------------------------------------------------
-int sub_515C80(int a1, uint8_t* a2) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			result = *(uint32_t*)(a1 + 748);
-			*(uint8_t*)(result + 1332) = *a2;
-		}
-	}
-	return result;
 }
 
 //----- (00515D30) --------------------------------------------------------
@@ -4968,37 +4871,6 @@ float* sub_51D1A0(float2* a1) {
 
 //----- (0051D2C0) --------------------------------------------------------
 int sub_51D2C0(int a1, int a2) { return sub_51D300(a1, a2, getMemByte(0x973F18, 35972)); }
-
-//----- (0051D300) --------------------------------------------------------
-int sub_51D300(int a1, int a2, char a3) {
-	unsigned char v3; // al
-	int v4;           // ecx
-	int v5;           // esi
-	uint8_t* v6;      // eax
-
-	v3 = *(uint8_t*)(a1 + 476);
-	if (v3 >= 0x1Fu || a1 == a2) {
-		return 0;
-	}
-	v4 = 0;
-	v5 = v3;
-	if ((int)v3 > 0) {
-		v6 = (uint8_t*)(a1 + 96);
-		do {
-			if (*((uint32_t*)v6 - 1) == a2 && *v6 == a3) {
-				break;
-			}
-			++v4;
-			v6 += 8;
-		} while (v4 < v5);
-	}
-	if (v4 != v5) {
-		return 0;
-	}
-	*(uint32_t*)(a1 + 8 * v5 + 92) = a2;
-	*(uint8_t*)(a1 + 8 * (unsigned char)(*(uint8_t*)(a1 + 476))++ + 96) = a3;
-	return 1;
-}
 
 //----- (0051D3F0) --------------------------------------------------------
 float2* sub_51D3F0(float2* a1, float2* a2) {
