@@ -1,0 +1,315 @@
+package legacy
+
+/*
+#include "defs.h"
+#include "noxstring.h"
+#include <stdlib.h>
+#include <string.h>
+extern uint32_t dword_5d4594_1305788;
+extern uint32_t dword_5d4594_2516328;
+extern uint32_t dword_5d4594_2516344;
+extern uint32_t dword_5d4594_2516348;
+extern uint32_t dword_5d4594_2516352;
+extern uint32_t dword_5d4594_588084;
+extern uint32_t dword_5d4594_2487532;
+extern uint32_t dword_5d4594_2487536;
+extern uint32_t dword_5d4594_2487540;
+extern uint32_t dword_5d4594_741332;
+extern uint32_t dword_5d4594_1570272;
+extern uint32_t dword_5d4594_531648;
+extern uint32_t dword_5d4594_531652;
+extern uint32_t dword_5d4594_531656;
+extern uint32_t dword_5d4594_529316;
+extern uint32_t dword_5d4594_529332;
+extern uint32_t dword_5d4594_529336;
+extern uint32_t dword_5d4594_529340;
+int sub_41DA70(int a1, short a2);
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
+
+// Functions that free polygons, protections, buffers of fonts and lists of dialogs, allocate
+// subtiles and the mapgen grid, and delete journal quests by patterns, ported to Go. They keep
+// their C names and signatures, for the C code that calls them.
+
+//export sub_421B10
+func sub_421B10() *C.uint32_t {
+	sub_421430()
+	sub_421010()
+	res := sub_420C70()
+	*memmap.PtrUint32(0x5D4594, 588076) = 1
+	*memmap.PtrUint16(0x5D4594, 588072) = 0
+	return (*C.uint32_t)(unsafe.Pointer(res))
+}
+
+//export sub_49FF20
+func sub_49FF20() *C.uint32_t {
+	if C.dword_5d4594_1305788 == 0 {
+		return nil
+	}
+	res := sub_421B10()
+	C.dword_5d4594_1305788 = 0
+	return res
+}
+
+//export sub_56F3B0
+func sub_56F3B0() *C.uint32_t {
+	p := (*C.nox_protection_t)(intPtr(C.int(C.dword_5d4594_2516344)))
+	for p != nil {
+		next := p.next
+		C.free(unsafe.Pointer(p))
+		p = next
+	}
+	C.dword_5d4594_2516328 = 0
+	*memmap.PtrUint16(0x587000, 311204) = 0
+	C.dword_5d4594_2516348 = 0
+	C.dword_5d4594_2516352 = 0
+	C.dword_5d4594_2516344 = 0
+	return (*C.uint32_t)(unsafe.Pointer(p))
+}
+
+//export sub_56F510
+func sub_56F510(a1 C.int) C.int {
+	// Removes the protection of the key a1 (and its key and value from the checksum).
+	p := sub_56F590(a1)
+	if p == nil {
+		return 0
+	}
+	if p.prev != nil {
+		p.prev.next = p.next
+	} else {
+		C.dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
+	}
+	if p.next != nil {
+		p.next.prev = p.prev
+	} else {
+		C.dword_5d4594_2516352 = C.uint32_t(uintptr(unsafe.Pointer(p.prev)))
+	}
+	C.dword_5d4594_2516328 ^= p.key
+	*memmap.PtrUint16(0x587000, 311204)--
+	C.dword_5d4594_2516328 ^= p.value
+	C.free(unsafe.Pointer(p))
+	return 1
+}
+
+//export nox_xxx_tileListAddNewSubtile_422160
+func nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4 C.int) *C.nox_tile_t {
+	// Takes a subtile of the free list, which gets a pool of 10 when it is empty.
+	res := (*C.nox_tile_t)(intPtr(C.int(C.dword_5d4594_588084)))
+	if res == nil {
+		pool := (*C.nox_tile_t)(C.calloc(10, C.sizeof_nox_tile_t))
+		C.dword_5d4594_588084 = C.uint32_t(uintptr(unsafe.Pointer(pool)))
+		tiles := unsafe.Slice(pool, 10)
+		for i := 0; i < 9; i++ {
+			tiles[i].next = &tiles[i+1]
+		}
+		tiles[9].next = nil
+		res = pool
+	}
+	C.dword_5d4594_588084 = C.uint32_t(uintptr(unsafe.Pointer(res.next)))
+	res.image = C.uint32_t(a1)
+	res.variation = C.uint32_t(a2)
+	res.field_8 = C.uint32_t(a3)
+	res.field_12 = C.uint32_t(a4)
+	res.next = nil
+	return res
+}
+
+//export sub_520EA0
+func sub_520EA0(a1 C.int) C.int {
+	// Allocates the mapgen grid of 2n+1 cells (n at a1+68) on a side, with their positions from
+	// the center.
+	n := ldU32(intPtr(a1), 68)
+	C.dword_5d4594_2487540 = C.uint32_t(2*n + 1)
+	C.dword_5d4594_2487536 = C.uint32_t(n)
+	C.dword_5d4594_2487532 = C.uint32_t(uintptr(C.calloc(C.size_t(C.dword_5d4594_2487540), 4)))
+	if C.dword_5d4594_2487532 == 0 {
+		return 0
+	}
+	grid := intPtr(C.int(C.dword_5d4594_2487532))
+	size := int32(C.dword_5d4594_2487540)
+	for i := int32(0); i < size; i++ {
+		row := C.calloc(C.size_t(uint32(size)), C.sizeof_nox_mapgen_gridCell_t)
+		stU32(grid, 4*int(i), uint32(uintptr(row)))
+		if row == nil {
+			return 0
+		}
+	}
+	for y := int32(0); y < size; y++ {
+		for x := int32(0); x < size; x++ {
+			c := (*C.nox_mapgen_gridCell_t)(unsafe.Add(ldPtr(grid, 4*int(x)), int(y)*C.sizeof_nox_mapgen_gridCell_t))
+			c.x = C.int(uint32(x) - uint32(C.dword_5d4594_2487536))
+			c.y = C.int(uint32(y) - uint32(C.dword_5d4594_2487536))
+			c.room = nil
+		}
+	}
+	return 1
+}
+
+//export sub_4289D0
+func sub_4289D0(a1 *unsafe.Pointer) unsafe.Pointer {
+	// Frees the buffers (at 134 to 144) of a font.
+	a := unsafe.Pointer(a1)
+	if arr := ldPtr(a, 4*134); arr != nil {
+		for i := uint32(0); i < uint32(C.dword_5d4594_741332); i++ {
+			C.free(ldPtr(arr, 4*int(i)))
+			stU32(arr, 4*int(i), 0)
+		}
+		C.free(arr)
+		stU32(a, 4*134, 0)
+	}
+	for _, i := range []int{135, 144, 136, 137, 138, 139, 140, 141, 142} {
+		if p := ldPtr(a, 4*i); p != nil {
+			C.free(p)
+			stU32(a, 4*i, 0)
+		}
+	}
+	res := ldPtr(a, 4*143)
+	if res != nil {
+		C.free(res)
+		stU32(a, 4*143, 0)
+	}
+	return res
+}
+
+//export sub_5009B0
+func sub_5009B0(a1 *C.char) C.uint {
+	// Copies the name of the quest a1 to the buffer at 1570140, with the name of the map (and
+	// ':') before it unless it has a ':'.
+	buf := memmap.PtrOff(0x5D4594, 1570140)
+	if C.strchr(a1, 58) != nil {
+		n := C.strlen(a1) + 1
+		C.memcpy(buf, unsafe.Pointer(a1), n)
+		return C.uint(n)
+	}
+	name := memmap.PtrOff(0x5D4594, 1570008)
+	C.memcpy(buf, name, C.strlen((*C.char)(name))+1)
+	stU16(buf, int(C.strlen((*C.char)(buf))), memmap.Uint16(0x587000, 217960))
+	C.strcat((*C.char)(buf), a1)
+	return 0
+}
+
+//export sub_5007E0
+func sub_5007E0(a1 *C.char) *C.char {
+	// Deletes the journal quests of the name a1, which may have a '*': "*:*" for all of them, and
+	// one at the end, at the start, or after the ':' to match the rest of the name.
+	sub_5009B0(a1)
+	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1570140))
+	star := C.strchr(buf, 42)
+	if star == nil {
+		res := nox_xxx_scriptGetJournal_5005E0(a1)
+		if res != nil {
+			sub_500790(unsafe.Pointer(res))
+		}
+		return res
+	}
+	head := func() *C.nox_journalQuest_t {
+		return (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
+	}
+	v3 := uint32(C.strlen(buf)) + 1
+	var res unsafe.Pointer
+	switch {
+	case C.GoString(buf) == "*:*":
+		for q := head(); q != nil; {
+			next := q.next
+			sub_500790(unsafe.Pointer(q))
+			q = next
+		}
+	case unsafe.Pointer(star) == unsafe.Add(unsafe.Pointer(buf), int(v3)-2):
+		for q := head(); q != nil; {
+			next := q.next
+			r := C.nox_strnicmp(&q.name[0], buf, C.int(v3-2))
+			res = intPtr(r)
+			if r == 0 {
+				sub_500790(unsafe.Pointer(q))
+			}
+			q = next
+		}
+	case star == buf:
+		for q := head(); q != nil; {
+			next := q.next
+			res = nil
+			if s := C.strstr(&q.name[0], (*C.char)(unsafe.Add(unsafe.Pointer(buf), 1))); s != nil {
+				if v3-2 == uint32(C.strlen(s)) {
+					sub_500790(unsafe.Pointer(q))
+				}
+			}
+			q = next
+		}
+	default:
+		colon := C.strchr(buf, 58)
+		rest := (*C.char)(unsafe.Add(unsafe.Pointer(colon), 2))
+		v13 := uint32(C.strlen(rest)) + 1
+		v14 := int(uintptr(unsafe.Pointer(colon)) - uintptr(unsafe.Pointer(buf)))
+		for q := head(); q != nil; {
+			next := q.next
+			r := C.nox_strnicmp(&q.name[0], buf, C.int(v14+1))
+			res = intPtr(r)
+			if r == 0 {
+				s := C.strstr((*C.char)(unsafe.Add(unsafe.Pointer(&q.name[0]), v14+2)), rest)
+				res = unsafe.Pointer(s)
+				if s != nil {
+					v16 := uint32(C.strlen(s)) + 1
+					res = intPtr(C.int(v13 - 1))
+					if v13-1 == v16-1 {
+						sub_500790(unsafe.Pointer(q))
+					}
+				}
+			}
+			q = next
+		}
+	}
+	return (*C.char)(res)
+}
+
+//export sub_41F4B0
+func sub_41F4B0() C.int {
+	// Frees the list (by 20) at dword_5d4594_531648, with their buffers.
+	for p := intPtr(C.int(C.dword_5d4594_531648)); p != nil; {
+		next := ldPtr(p, 20)
+		if b := ldPtr(p, 0); b != nil {
+			C.free(b)
+		}
+		C.free(p)
+		p = next
+	}
+	C.dword_5d4594_531648 = 0
+	C.dword_5d4594_531652 = 0
+	C.dword_5d4594_531656 = 0
+	res := sub_41E2F0()
+	if res == 7 {
+		res = C.sub_41DA70(sub_41E2F0(), 11)
+	}
+	return res
+}
+
+//export sub_41EC30
+func sub_41EC30() C.int {
+	// Frees the lists (at 28, by 40) of the list (by 36) at dword_5d4594_529316, with their
+	// buffers.
+	C.dword_5d4594_529332 = 0
+	C.dword_5d4594_529336 = 0
+	for p := intPtr(C.int(C.dword_5d4594_529316)); p != nil; p = ldPtr(p, 36) {
+		for it := ldPtr(p, 28); it != nil; {
+			next := ldPtr(it, 40)
+			if b := ldPtr(it, 0); b != nil {
+				C.free(b)
+			}
+			C.free(it)
+			it = next
+		}
+		stU32(p, 28, 0)
+		stU32(p, 32, 0)
+		stU32(p, 24, 0)
+	}
+	res := sub_41E2F0()
+	if res == 7 {
+		res = C.sub_41DA70(sub_41E2F0(), 10)
+	}
+	C.dword_5d4594_529340 = 0
+	return res
+}

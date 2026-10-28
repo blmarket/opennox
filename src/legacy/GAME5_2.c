@@ -250,27 +250,6 @@ int sub_56F2F0(nox_protection_t* a1) {
 }
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056F3B0) --------------------------------------------------------
-uint32_t* sub_56F3B0() {
-	nox_protection_t* result; // eax
-	nox_protection_t* v1;     // esi
-
-	result = *(nox_protection_t**)&dword_5d4594_2516344;
-	if (dword_5d4594_2516344) {
-		do {
-			v1 = result->next;
-			free(result);
-			result = v1;
-		} while (v1);
-	}
-	dword_5d4594_2516328 = 0;
-	*getMemU16Ptr(0x587000, 311204) = 0;
-	dword_5d4594_2516348 = 0;
-	dword_5d4594_2516352 = 0;
-	dword_5d4594_2516344 = 0;
-	return (uint32_t*)result;
-}
-
 //----- (0056F400) --------------------------------------------------------
 int nox_xxx_protectionCreateInt_56F400(int a1) {
 	if (nox_xxx_protectionCreateStructForInt_56F280(dword_5d4594_2516356, a1)) {
@@ -313,39 +292,6 @@ int sub_56F4F0(int* a1) {
 		*a1 = 0;
 	}
 	return result;
-}
-
-//----- (0056F510) --------------------------------------------------------
-int sub_56F510(int a1) {
-	nox_protection_t* v1; // eax
-	nox_protection_t* v2; // ecx
-	nox_protection_t* v3; // ecx
-	int v4;               // ecx
-	int v5;               // ecx
-
-	v1 = sub_56F590(a1);
-	if (!v1) {
-		return 0;
-	}
-	v2 = v1->prev;
-	if (v2) {
-		v2->next = v1->next;
-	} else {
-		dword_5d4594_2516344 = (uint32_t)v1->next;
-	}
-	v3 = v1->next;
-	if (v3) {
-		v3->prev = v1->prev;
-	} else {
-		dword_5d4594_2516352 = (uint32_t)v1->prev;
-	}
-	v4 = v1->key ^ dword_5d4594_2516328;
-	dword_5d4594_2516328 = v4;
-	v5 = v1->value ^ v4;
-	--*getMemU16Ptr(0x587000, 311204);
-	dword_5d4594_2516328 = v5;
-	free(v1);
-	return 1;
 }
 
 // 560840: using guessed type void  nullsub_31(uint32_t);

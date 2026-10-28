@@ -366,7 +366,7 @@ func Nox_xxx_allocPendingOwnsArray_516EE0() int {
 	return int(C.nox_xxx_allocPendingOwnsArray_516EE0())
 }
 func Sub_421B10() {
-	C.sub_421B10()
+	sub_421B10()
 }
 func Sub_516F10() {
 	C.sub_516F10()
@@ -390,7 +390,7 @@ func Sub_416950() {
 	C.sub_416950()
 }
 func Sub_56F3B0() {
-	C.sub_56F3B0()
+	sub_56F3B0()
 }
 func Sub_51D0E0() {
 	sub_51D0E0()

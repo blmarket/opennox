@@ -2174,49 +2174,6 @@ long long nox_xxx_mapGenRoundFloatToPtr_520DF0(float2* a1, uint32_t* a2) {
 	return result;
 }
 
-//----- (00520EA0) --------------------------------------------------------
-int sub_520EA0(int a1) {
-	int v2; // edx
-	int v3; // esi
-	int v4; // esi
-	int v6; // eax
-
-	dword_5d4594_2487540 = 2 * *(uint32_t*)(a1 + 68) + 1;
-	dword_5d4594_2487536 = *(uint32_t*)(a1 + 68);
-	dword_5d4594_2487532 = (uint32_t)calloc(dword_5d4594_2487540, sizeof(nox_mapgen_gridCell_t*));
-	if (!dword_5d4594_2487532) {
-		return 0;
-	}
-	v2 = dword_5d4594_2487540;
-	v3 = 0;
-	if (dword_5d4594_2487540 > 0) {
-		do {
-			(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v3] = calloc(v2, sizeof(nox_mapgen_gridCell_t));
-			if (!(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v3]) {
-				return 0;
-			}
-			v2 = dword_5d4594_2487540;
-		} while (++v3 < *(int*)&dword_5d4594_2487540);
-	}
-	v4 = 0;
-	if (v2 > 0) {
-		do {
-			v6 = 0;
-			if (v2 > 0) {
-				do {
-					(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v6][v4].x = v6 - dword_5d4594_2487536;
-					(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v6][v4].y = v4 - dword_5d4594_2487536;
-					(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v6][v4].room = 0;
-					++v6;
-					v2 = dword_5d4594_2487540;
-				} while (v6 < *(int*)&dword_5d4594_2487540);
-			}
-			++v4;
-		} while (v4 < v2);
-	}
-	return 1;
-}
-
 //----- (00521100) --------------------------------------------------------
 int sub_521100(nox_mapgen_room_t* a1) {
 	int result;                // eax

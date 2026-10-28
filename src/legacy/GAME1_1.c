@@ -2495,74 +2495,6 @@ int sub_41E4B0(int a1) {
 	return result;
 }
 
-//----- (0041EC30) --------------------------------------------------------
-int sub_41EC30() {
-	uint32_t* v0; // ebx
-	int v1;       // esi
-	int v2;       // edi
-	int result;   // eax
-	int v4;       // eax
-
-	v0 = *(uint32_t**)&dword_5d4594_529316;
-	dword_5d4594_529332 = 0;
-	dword_5d4594_529336 = 0;
-	if (dword_5d4594_529316) {
-		do {
-			v1 = v0[7];
-			if (v1) {
-				do {
-					v2 = *(uint32_t*)(v1 + 40);
-					if (*(uint32_t*)v1) {
-						free(*(void**)v1);
-					}
-					free((void*)v1);
-					v1 = v2;
-				} while (v2);
-			}
-			v0[7] = 0;
-			v0[8] = 0;
-			v0[6] = 0;
-			v0 = (uint32_t*)v0[9];
-		} while (v0);
-	}
-	result = sub_41E2F0();
-	if (result == 7) {
-		v4 = sub_41E2F0();
-		result = sub_41DA70(v4, 10);
-	}
-	dword_5d4594_529340 = 0;
-	return result;
-}
-
-//----- (0041F4B0) --------------------------------------------------------
-int sub_41F4B0() {
-	int v0;     // esi
-	int v1;     // edi
-	int result; // eax
-	int v3;     // eax
-
-	v0 = dword_5d4594_531648;
-	if (dword_5d4594_531648) {
-		do {
-			v1 = *(uint32_t*)(v0 + 20);
-			if (*(uint32_t*)v0) {
-				free(*(void**)v0);
-			}
-			free((void*)v0);
-			v0 = v1;
-		} while (v1);
-	}
-	dword_5d4594_531648 = 0;
-	dword_5d4594_531652 = 0;
-	dword_5d4594_531656 = 0;
-	result = sub_41E2F0();
-	if (result == 7) {
-		v3 = sub_41E2F0();
-		result = sub_41DA70(v3, 11);
-	}
-	return result;
-}
-
 //----- (0041FA40) --------------------------------------------------------
 char* sub_41FA40() { return (char*)getMemAt(0x5D4594, 534756); }
 
@@ -3077,18 +3009,6 @@ int* sub_421990(int2* a1, float a2, int a3) {
 	return 0;
 }
 
-//----- (00421B10) --------------------------------------------------------
-uint32_t* sub_421B10() {
-	uint32_t* result; // eax
-
-	sub_421430();
-	sub_421010();
-	result = (uint32_t*)sub_420C70();
-	*getMemU32Ptr(0x5D4594, 588076) = 1;
-	*getMemU16Ptr(0x5D4594, 588072) = 0;
-	return result;
-}
-
 //----- (00421B40) --------------------------------------------------------
 int sub_421B40(uint32_t* a1) {
 	int v1;           // eax
@@ -3347,33 +3267,6 @@ void nox_xxx_monsterPolygonEnter_421FF0(nox_object_t* a1p) {
 			*v1 = 0;
 		}
 	}
-}
-
-//----- (00422160) --------------------------------------------------------
-nox_tile_t* nox_xxx_tileListAddNewSubtile_422160(int a1, int a2, int a3, int a4) {
-	nox_tile_t* result; // eax
-	nox_tile_t* v5;     // eax
-	int i;              // ecx
-
-	result = *(nox_tile_t**)&dword_5d4594_588084;
-	if (!dword_5d4594_588084) {
-		// allocates a pool of 10 tiles and links them into the free list
-		v5 = (nox_tile_t*)calloc(10, sizeof(nox_tile_t));
-		dword_5d4594_588084 = v5;
-		for (i = 0; i < 9; i++) {
-			v5[i].next = &v5[i + 1];
-			v5 = *(nox_tile_t**)&dword_5d4594_588084;
-		}
-		(*(nox_tile_t**)&dword_5d4594_588084)[9].next = 0;
-		result = *(nox_tile_t**)&dword_5d4594_588084;
-	}
-	dword_5d4594_588084 = result->next;
-	result->image = a1;
-	result->variation = a2;
-	result->field_8 = a3;
-	result->field_12 = a4;
-	result->next = 0;
-	return result;
 }
 
 //----- (00422230) --------------------------------------------------------
