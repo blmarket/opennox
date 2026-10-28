@@ -551,20 +551,6 @@ int nox_xxx_spellTagCreature_530160(uint32_t* a1) {
 	return 0;
 }
 
-//----- (00530250) --------------------------------------------------------
-unsigned int sub_530250(int a1) {
-	int v1;              // eax
-	unsigned int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 48);
-	if (v1) {
-		result = ((*(uint32_t*)(v1 + 16) & 0xFFu) >> 5) & 1;
-	} else {
-		result = 1;
-	}
-	return result;
-}
-
 //----- (00530270) --------------------------------------------------------
 int sub_530270(int a1) {
 	int result;   // eax
@@ -1272,9 +1258,6 @@ int nox_xxx_spellTurnUndeadCreate_531310(uint32_t* a1) {
 	return 0;
 }
 
-//----- (00531410) --------------------------------------------------------
-int nox_xxx_spellTurnUndeadUpdate_531410() { return 0; }
-
 //----- (00531420) --------------------------------------------------------
 int nox_xxx_spellTurnUndeadDelete_531420(int a1) {
 	int result; // eax
@@ -1546,18 +1529,6 @@ void sub_531920(int a1, int a2) {
 			}
 		}
 	}
-}
-
-//----- (005319E0) --------------------------------------------------------
-int sub_5319E0(int a1) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 72);
-	if (result) {
-		result = *(uint32_t*)(result + 736);
-		*(uint32_t*)(result + 96) &= 0xFFFFFFFB;
-	}
-	return result;
 }
 
 //----- (00531A00) --------------------------------------------------------
@@ -2641,9 +2612,6 @@ void sub_533EB0(int a1, int a2) {
 	}
 }
 
-//----- (00534020) --------------------------------------------------------
-int sub_534020(int a1) { return (*(uint32_t*)(a1 + 12) >> 10) & 1; }
-
 //----- (00534030) --------------------------------------------------------
 char nox_xxx_monsterMoveAudio_534030(int a1) {
 	int v1;          // ebx
@@ -2733,47 +2701,8 @@ int nox_xxx_monsterCanMelee_534220(int a1) {
 	}
 }
 
-//----- (00534280) --------------------------------------------------------
-int nox_xxx_monsterCanShoot_534280(int a1) {
-	int v1;     // ecx
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	if (*(uint8_t*)(a1 + 12) & 0x10) {
-		result = (*(uint32_t*)(v1 + 2056) & 0x47F00FE) != 0;
-	} else {
-		result = *(uint8_t*)(*(uint32_t*)(v1 + 484) + 148) != 0;
-	}
-	return result;
-}
-
-//----- (005342C0) --------------------------------------------------------
-int nox_xxx_monsterHasShield_5342C0(int a1) {
-	int v1;     // ecx
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	if (*(uint8_t*)(a1 + 12) & 0x10) {
-		result = (*(uint32_t*)(v1 + 2060) & 0x3000000) != 0;
-	} else {
-		result = (*(uint32_t*)(v1 + 1440) >> 2) & 1;
-	}
-	return result;
-}
-
-//----- (00534300) --------------------------------------------------------
-int nox_xxx_monsterCanCast_534300(nox_object_t* a1) { return (*(uint32_t*)(*(uint32_t*)((int)a1 + 748) + 1440) >> 5) & 1; }
-
 //----- (00534320) --------------------------------------------------------
 int nox_xxx_monsterIsMoveing_534320(int a1) { return *(float*)(a1 + 548) >= 0.0099999998; }
-
-//----- (00534340) --------------------------------------------------------
-int sub_534340(int a1) {
-	int v1; // eax
-
-	v1 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 24 * (*(char*)(*(uint32_t*)(a1 + 748) + 544) + 23));
-	return !v1 || v1 == 1 || v1 == 4 || v1 == 25 || v1 == 26 || v1 == 27 || v1 == 23;
-}
 
 //----- (00534390) --------------------------------------------------------
 int nox_xxx_monsterCanAttackAtWill_534390(nox_object_t* a1) {
@@ -2874,73 +2803,6 @@ int nox_xxx_actionByName_534670(const char* a1) {
 	}
 	return v1;
 }
-
-//----- (00534710) --------------------------------------------------------
-int sub_534710(int a1) {
-	int v1;     // ecx
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	if (*(uint8_t*)(v1 + 1440) & 0x40) {
-		result = 1;
-	} else {
-		result = *(uint32_t*)(v1 + 24 * (*(char*)(v1 + 544) + 23)) == 4;
-	}
-	return result;
-}
-
-//----- (00534750) --------------------------------------------------------
-int sub_534750(int a1) {
-	int v1;     // ecx
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	result = *(uint32_t*)(v1 + 1440);
-	if (!(result & 0x10000)) {
-		BYTE1(result) |= 0x40u;
-		*(uint32_t*)(v1 + 1440) = result;
-	}
-	return result;
-}
-
-//----- (00534780) --------------------------------------------------------
-int sub_534780(int a1) {
-	int v1;     // ecx
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	result = *(uint32_t*)(v1 + 1440);
-	if ((result & 0x8000) == 0) {
-		BYTE1(result) &= 0xBFu;
-		*(uint32_t*)(v1 + 1440) = result;
-	}
-	return result;
-}
-
-//----- (005347A0) --------------------------------------------------------
-int sub_5347A0(nox_object_t* a1) { return (*(uint32_t*)(*(uint32_t*)((int)a1 + 748) + 1440) >> 9) & 1; }
-
-//----- (005347C0) --------------------------------------------------------
-int sub_5347C0(int a1) {
-	unsigned short* v1; // eax
-	unsigned short v2;  // cx
-	int result;         // eax
-
-	v1 = *(unsigned short**)(a1 + 556);
-	result = 0;
-	if (v1) {
-		v2 = v1[2];
-		if (*v1 < v2) {
-			if (v2) {
-				result = 1;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (005347F0) --------------------------------------------------------
-int nox_xxx_isNotPoisoned_5347F0(int a1) { return *(uint8_t*)(a1 + 540) != 0; }
 
 //----- (00534810) --------------------------------------------------------
 int nox_xxx_mobGetMoveAttemptTime_534810(nox_object_t* a1) {
@@ -3247,9 +3109,6 @@ int sub_536E80(char* a1, int* a2) {
 //----- (005374B0) --------------------------------------------------------
 int nox_xxx_traceRay_5374B0(float4* a1) { return nox_xxx_mapTraceRay_535250(a1, 0, 0, 9); }
 
-//----- (00537580) --------------------------------------------------------
-int sub_537580(int a1) { return *(uint8_t*)(a1 + 464) & 1; }
-
 //----- (005375A0) --------------------------------------------------------
 void sub_5375A0(int a1) {
 	int v1;  // eax
@@ -3344,17 +3203,6 @@ nox_object_t* sub_537700() {
 
 //----- (00537740) --------------------------------------------------------
 int sub_537740() { return dword_5d4594_2488604; }
-
-//----- (00537750) --------------------------------------------------------
-int sub_537750(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = *(uint32_t*)(a1 + 460);
-	}
-	return result;
-}
 
 //----- (00537760) --------------------------------------------------------
 unsigned int sub_537760() { return dword_5d4594_2488620 != 0 ? (unsigned int)getMemAt(0x5D4594, 2488612) : 0; }
@@ -5467,20 +5315,6 @@ char nox_xxx_updateTrigger_53B1B0(int a1) {
 	return v4;
 }
 
-//----- (0053B300) --------------------------------------------------------
-char sub_53B300(int a1) {
-	int v1; // eax
-
-	v1 = *(uint32_t*)(a1 + 16);
-	if (v1 & 0x1000000) {
-		LOBYTE(v1) = v1 & 0xBF;
-	} else {
-		LOBYTE(v1) = v1 | 0x40;
-	}
-	*(uint32_t*)(a1 + 16) = v1;
-	return v1;
-}
-
 //----- (0053B320) --------------------------------------------------------
 char nox_xxx_updateSwitch_53B320(uint32_t* a1) {
 	int v1; // eax
@@ -6287,31 +6121,6 @@ void sub_53C240(float* a1, int arg4) {
 			return;
 		}
 	}
-}
-
-//----- (0053C520) --------------------------------------------------------
-int nox_xxx_rechargeItem_53C520(int a1, int a2) {
-	int v2; // ecx
-	int v3; // eax
-	int v4; // eax
-	int v5; // edx
-
-	v2 = *(uint32_t*)(a1 + 736);
-	if (!v2) {
-		return 0;
-	}
-	v3 = *(uint32_t*)(v2 + 112);
-	if (v3 >= 100) {
-		return 0;
-	}
-	v4 = a2 + v3;
-	*(uint32_t*)(v2 + 112) = v4 < 100 ? v4 : 100;
-	v5 = *(uint32_t*)(v2 + 112) * *(unsigned char*)(v2 + 109) / 100;
-	if (v5 == *(unsigned char*)(v2 + 108)) {
-		return 0;
-	}
-	*(uint8_t*)(v2 + 108) = v5;
-	return 1;
 }
 
 //----- (0053C580) --------------------------------------------------------
@@ -7567,23 +7376,6 @@ int nox_xxx_playerEquipArmor_53E650(uint32_t* a1, nox_object_t* item, int a3, in
 }
 // 53E6E7: variable 'v9' is possibly undefined
 
-//----- (0053E7B0) --------------------------------------------------------
-uint32_t* nox_xxx_armorHaveSameSubclass_53E7B0(int a1, int a2) {
-	uint32_t* result; // eax
-
-	result = *(uint32_t**)(a1 + 504);
-	if (!result) {
-		return 0;
-	}
-	while (!(result[4] & 0x100) || !(result[2] & 0x2000000) || result[3] != *(uint32_t*)(a2 + 12)) {
-		result = (uint32_t*)result[124];
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (0053E7F0) --------------------------------------------------------
 int nox_xxx_pickupArmor_53E7F0(int a1, int a2, int a3, int a4) {
 	uint32_t* v5;  // eax
@@ -8358,14 +8150,6 @@ int nox_xxx_castPixies_540440(int a1, int a2, int a3, int a4, int a5, int a6) {
 	return 1;
 }
 
-//----- (005408A0) --------------------------------------------------------
-int sub_5408A0(int a1) {
-	int v1; // ecx
-
-	v1 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 24 * (*(char*)(*(uint32_t*)(a1 + 748) + 544) + 23));
-	return v1 >= 18 && v1 <= 20;
-}
-
 //----- (005408D0) --------------------------------------------------------
 int nox_xxx_mobCastInversion_5408D0(int a1) {
 	int v1;       // ebx
@@ -8516,9 +8300,6 @@ int sub_540CE0(int a1, int a2) {
 	}
 	return result;
 }
-
-//----- (00540D20) --------------------------------------------------------
-int sub_540D20(int a1) { return a1 >= 75 && a1 <= 114; }
 
 //----- (00540D40) --------------------------------------------------------
 int sub_540D40(int a1) {
@@ -9948,41 +9729,3 @@ void nox_xxx_mobActionDead2_544EC0(int a1) {
 	}
 }
 
-//----- (00544F70) --------------------------------------------------------
-int sub_544F70(int a1) {
-	int v1;           // ecx
-	int result;       // eax
-	int v3;           // edx
-	uint32_t* v4;     // edx
-	unsigned char v5; // dl
-	int v6;           // ecx
-	uint32_t* v7;     // esi
-
-	v1 = 0;
-	result = *(uint32_t*)(a1 + 748);
-	v3 = *(uint32_t*)(result + 296);
-	*(uint8_t*)(result + 2094) = 0;
-	if (v3 > 0) {
-		v4 = (uint32_t*)(result + 300);
-		do {
-			*v4 = 0;
-			++v1;
-			++v4;
-		} while (v1 < *(int*)(result + 296));
-	}
-	v5 = *(uint8_t*)(result + 1129);
-	v6 = 0;
-	*(uint32_t*)(result + 296) = 0;
-	*(uint32_t*)(result + 364) = 0;
-	if (v5 > 0u) {
-		v7 = (uint32_t*)(result + 1132);
-		do {
-			*v7 = 0;
-			++v6;
-			++v7;
-		} while (v6 < *(unsigned char*)(result + 1129));
-	}
-	*(uint8_t*)(result + 1129) = 0;
-	*(uint32_t*)(result + 1196) = 0;
-	return result;
-}
