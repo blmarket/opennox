@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <stdlib.h>
 #include "defs.h"
 #include "memfile.h"
 #include "GAME1.h"
@@ -56,3 +57,63 @@ func ctestThingReadAbility(data []byte) (int, int) {
 }
 
 type ctestObj412ae0 = C.obj_412ae0_t
+
+// ctestMemfileAt makes a memfile of data (in C memory, or nil) at the offset off.
+func ctestMemfileAt(data []byte, off int) *C.nox_memfile {
+	f := (*C.nox_memfile)(C.calloc(1, C.sizeof_nox_memfile))
+	if data != nil {
+		f.data = (*C.char)(unsafe.Pointer(&data[0]))
+		f.size = C.int(len(data))
+		f.cur = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), off))
+		f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data)))
+	}
+	return f
+}
+
+// ctestMemfileDone frees f and returns its offset.
+func ctestMemfileDone(f *C.nox_memfile) int {
+	off := int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	C.free(unsafe.Pointer(f))
+	return off
+}
+
+// ctestMemfileReadInts reads a value of each size and sign at off, and returns them and the
+// offsets after each.
+func ctestMemfileReadInts(data []byte, off int) ([6]int64, [6]int) {
+	var v [6]int64
+	var o [6]int
+	f := ctestMemfileAt(data, off)
+	v[0] = int64(C.nox_memfile_read_i8(f))
+	o[0] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	v[1] = int64(C.nox_memfile_read_u8(f))
+	o[1] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	v[2] = int64(C.nox_memfile_read_i16(f))
+	o[2] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	v[3] = int64(C.nox_memfile_read_u16(f))
+	o[3] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	v[4] = int64(C.nox_memfile_read_i32(f))
+	o[4] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	v[5] = int64(C.nox_memfile_read_u32(f))
+	o[5] = ctestMemfileDone(f)
+	return v, o
+}
+
+func ctestMemfileSkip(data []byte, off, n int) int {
+	f := ctestMemfileAt(data, off)
+	C.nox_memfile_skip(f, C.int(n))
+	return ctestMemfileDone(f)
+}
+
+// ctestMemfileRead reads cnt items of sz bytes at off into dst (in C memory), and returns the
+// result and the offset after.
+func ctestMemfileRead(dst []byte, sz uint32, cnt int32, data []byte, off int) (int, int) {
+	f := ctestMemfileAt(data, off)
+	r := int(C.nox_memfile_read(unsafe.Pointer(&dst[0]), C.uint(sz), C.int(cnt), f))
+	return r, ctestMemfileDone(f)
+}
+
+func ctestMemfileRead64Align(dst []byte, sz, cnt int32, data []byte, off int) (int, int) {
+	f := ctestMemfileAt(data, off)
+	r := int(C.nox_memfile_read64align_40AD60((*C.char)(unsafe.Pointer(&dst[0])), C.int(sz), C.int(cnt), f))
+	return r, ctestMemfileDone(f)
+}
