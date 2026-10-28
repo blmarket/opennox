@@ -451,29 +451,6 @@ int sub_43EE00(void* a1p) {
 // 5813C4: using guessed type int AIL_load_sample_buffer(uint32_t, uint32_t, uint32_t, uint32_t);
 // 5813C8: using guessed type int AIL_sample_buffer_ready(uint32_t);
 
-//----- (0043F0E0) --------------------------------------------------------
-int sub_43F0E0(uint32_t* a1) {
-	int v1;     // ecx
-	int result; // eax
-	int v3;     // eax
-
-	v1 = a1[1];
-	if (v1) {
-		if (v1 == 2) {
-			v3 = -(a1[3] != 2);
-			LOBYTE(v3) = v3 & 0xFE;
-			result = v3 + 7;
-		} else {
-			result = 0;
-		}
-	} else if (a1[3] == 2) {
-		result = (a1[4] == 2) + 2;
-	} else {
-		result = a1[4] == 2;
-	}
-	return result;
-}
-
 //----- (004417E0) --------------------------------------------------------
 void sub_4417E0(wchar2_t* a1, const char* a2) {
 	unsigned char v2; // dl
@@ -727,43 +704,6 @@ int sub_4466C0(int a1, int a2, int a3, int a4) {
 		sub_446780();
 	}
 	return 0;
-}
-
-//----- (004466F0) --------------------------------------------------------
-char* sub_4466F0(char* a1, uint8_t* a2) {
-	char* v2;     // edx
-	char* v3;     // eax
-	char v4;      // cl
-	char* result; // eax
-
-	v2 = a2;
-	v3 = a1;
-	*a2 = 0;
-	if (!*a1) {
-		return 0;
-	}
-	while (1) {
-		v4 = *v3;
-		if (!*v3) {
-			*v2 = 0;
-			return 0;
-		}
-		if (v4 == 10) {
-			*v2 = 0;
-			return v3 + 1;
-		}
-		if (v4 == 13) {
-			break;
-		}
-		*v2++ = v4;
-		++v3;
-	}
-	result = v3 + 1;
-	*v2 = 0;
-	if (*result == 10) {
-		++result;
-	}
-	return result;
 }
 
 //----- (00446730) --------------------------------------------------------

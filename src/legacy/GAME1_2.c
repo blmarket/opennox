@@ -191,58 +191,6 @@ int nox_xxx_wallMath_427F30(int2* a1, int* a2) {
 	return 1;
 }
 
-//----- (00428170) --------------------------------------------------------
-int sub_428170(void* a1p, int4* a2) {
-	uint32_t* a1 = a1p;
-	int v2; // edx
-	int v3; // edx
-
-	v2 = a1[1];
-	if (v2 >= a1[7]) {
-		a2->field_C = v2;
-		a2->field_4 = a1[7];
-	} else {
-		a2->field_4 = v2;
-		a2->field_C = a1[7];
-	}
-	v3 = a1[2];
-	if (v3 >= a1[4]) {
-		a2->field_8 = v3;
-		a2->field_0 = a1[4];
-	} else {
-		a2->field_0 = v3;
-		a2->field_8 = a1[4];
-	}
-	if (a2->field_0 < 0) {
-		a2->field_0 = 0;
-	}
-	if (a2->field_4 < 0) {
-		a2->field_4 = 0;
-	}
-	if (a2->field_8 >= 5888) {
-		a2->field_8 = 5887;
-	}
-	if (a2->field_C >= 5888) {
-		a2->field_C = 5887;
-	}
-	return 0;
-}
-
-//----- (004281F0) --------------------------------------------------------
-int nox_xxx_pointInRect_4281F0(int2* a1, int4* a2) {
-	int v2;      // ecx
-	bool result; // al
-
-	result = 0;
-	if (a1->field_0 >= a2->field_0 && a1->field_0 <= a2->field_8) {
-		v2 = a1->field_4;
-		if (v2 >= a2->field_4 && v2 <= a2->field_C) {
-			result = 1;
-		}
-	}
-	return result;
-}
-
 //----- (00428220) --------------------------------------------------------
 int sub_428220(float2* a1, float4* a2) {
 	return a1->field_0 >= (double)a2->field_0 && a1->field_0 <= (double)a2->field_8 &&
@@ -1742,97 +1690,6 @@ uint16_t* sub_42A8B0(uint8_t* a1, int* a2) {
 	return result;
 }
 
-//----- (0042A970) --------------------------------------------------------
-int sub_42A970(uint8_t* a1, uint8_t* a2, int* a3) {
-	int v3;            // eax
-	char v4;           // bl
-	int v5;            // edx
-	int v6;            // ecx
-	int v7;            // esi
-	int v8;            // eax
-	int* v9;           // edx
-	uint8_t* v10;      // ebp
-	int v11;           // edi
-	char v12;          // cl
-	int result;        // eax
-	int v14;           // edx
-	int v15;           // eax
-	int v16;           // ebp
-	char v17;          // [esp+13h] [ebp-405h]
-	unsigned char v18; // [esp+14h] [ebp-404h]
-	int v19[256];      // [esp+18h] [ebp-400h]
-
-	v3 = 0;
-	v4 = 1;
-	memset(v19, 0, sizeof(v19));
-	v18 = 1;
-	v5 = *a3;
-	if (*a3 > 0) {
-		do {
-			v6 = (unsigned char)a1[v3++];
-			++v19[v6];
-		} while (v3 < v5);
-	}
-	v7 = v19[0];
-	v17 = 0;
-	v8 = 0;
-	v9 = v19;
-	while (*v9) {
-		if (*v9 < v7) {
-			v7 = *v9;
-			v17 = v8;
-		}
-		++v8;
-		++v9;
-		if (v8 >= 256) {
-			goto LABEL_10;
-		}
-	}
-	v17 = v8;
-LABEL_10:
-	v10 = a1;
-	v11 = 1;
-	*a2 = v17;
-	v12 = *a1;
-	result = 1;
-	v14 = *a3;
-	if ((int)*a3 < 1) {
-		*a3 = 1;
-	} else {
-		do {
-			if (v10[v11] != v12 || v11 >= v14) {
-				if ((unsigned char)v4 <= 3u) {
-					if ((int)v18 > 0) {
-						v16 = v18;
-						do {
-							if (v12 == v17) {
-								a2[result++] = v12;
-							}
-							a2[result++] = v12;
-							--v16;
-						} while (v16);
-					}
-				} else {
-					a2[result] = v17;
-					v15 = result + 1;
-					a2[v15++] = v4;
-					a2[v15] = v12;
-					result = v15 + 1;
-				}
-				v10 = a1;
-				v4 = 1;
-				v12 = a1[v11];
-			} else {
-				++v4;
-			}
-			++v11;
-			v18 = v4;
-			v14 = *a3;
-		} while (v11 <= *a3);
-		*a3 = result;
-	}
-	return result;
-}
 // 42A970: using guessed type int var_400[256];
 
 //----- (0042AAA0) --------------------------------------------------------
@@ -3424,57 +3281,6 @@ void sub_435040() {
 	}
 }
 
-//----- (00435120) --------------------------------------------------------
-void sub_435120(void* a1, void* a2) {
-	char* result; // eax
-	uint8_t* v3;  // ecx
-	int v4;       // esi
-	char v5;      // bl
-	char* v6;     // eax
-	char v7;      // bl
-	char v8;      // bl
-
-	result = a2;
-	v3 = a1;
-	v4 = 256;
-	do {
-		v5 = *result;
-		v6 = result + 1;
-		*v3 = v5;
-		v7 = *v6++;
-		v3[1] = v7;
-		v8 = *v6;
-		v3[3] = 4;
-		v3[2] = v8;
-		result = v6 + 1;
-		v3 += 4;
-		--v4;
-	} while (v4);
-}
-
-//----- (00435150) --------------------------------------------------------
-void sub_435150(uint8_t* a1, char* a2) {
-	char* v2;        // ecx
-	uint8_t* result; // eax
-	int v4;          // esi
-	char v5;         // dl
-	uint8_t* v6;     // eax
-
-	v2 = a2;
-	result = a1;
-	v4 = 256;
-	do {
-		v5 = *v2;
-		v2 += 4;
-		*result = v5;
-		v6 = result + 1;
-		*v6++ = *(v2 - 3);
-		*v6 = *(v2 - 2);
-		result = v6 + 1;
-		--v4;
-	} while (v4);
-}
-
 //----- (00435570) --------------------------------------------------------
 long long nox_xxx_initTime_435570() {
 	long long result; // rax
@@ -3491,18 +3297,6 @@ uint32_t* sub_435690(uint32_t* a1) {
 	result = a1;
 	*a1 = *getMemU32Ptr(0x5D4594, 811364);
 	a1[1] = *getMemU32Ptr(0x5D4594, 811368);
-	return result;
-}
-
-//----- (004356C0) --------------------------------------------------------
-bool nox_client_drawable_testBuff_4356C0(nox_drawable* dr, char a2) {
-	int a1 = dr;
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = ((1 << a2) & *(uint32_t*)(a1 + 124)) != 0;
-	}
 	return result;
 }
 
@@ -3942,17 +3736,6 @@ LABEL_10:
 	if ((int)*a3 < 216) {
 		*a3 = 216;
 	}
-	return result;
-}
-
-//----- (00439CC0) --------------------------------------------------------
-char* sub_439CC0(int a1, char* a2) {
-	size_t v2;    // esi
-	char* result; // eax
-
-	v2 = (size_t)&strstr((const char*)(a1 + 52), "'s_game")[-52 - a1];
-	result = strncpy(a2, (const char*)(a1 + 52), v2);
-	a2[v2] = 0;
 	return result;
 }
 

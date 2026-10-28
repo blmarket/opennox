@@ -266,7 +266,7 @@ func Get_dword_587000_127004() unsafe.Pointer {
 }
 
 func Sub_43F0E0(v unsafe.Pointer) int {
-	return int(C.sub_43F0E0((*C.uint)(v)))
+	return int(sub_43F0E0((*C.uint32_t)(v)))
 }
 
 func Sub_43EE00(v *AudioSample) {
