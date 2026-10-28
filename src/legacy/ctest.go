@@ -21,6 +21,30 @@ static int ctest_cb_get(int i) {
 	}
 	return v;
 }
+// A callback of 6 arguments for the tests: it logs them (with the two ints at a6), and changes the
+// first int at a6.
+static int ctest_cb6_log[64 * 7], ctest_cb6_n;
+static void ctest_cb6(int a1, int a2, int a3, int a4, int a5, int* a6) {
+	if (ctest_cb6_n < 64) {
+		int* p = &ctest_cb6_log[7 * ctest_cb6_n];
+		p[0] = a1;
+		p[1] = a2;
+		p[2] = a3;
+		p[3] = a4;
+		p[4] = a5;
+		p[5] = a6[0];
+		p[6] = a6[1];
+	}
+	ctest_cb6_n++;
+	a6[0] = a6[0] * 3 + a6[1] + ctest_cb6_n;
+}
+static void* ctest_cb6_ptr() { return ctest_cb6; }
+static int ctest_cb6_get(int i) { return ctest_cb6_log[i]; }
+static int ctest_cb6_reset() {
+	int n = ctest_cb6_n;
+	ctest_cb6_n = 0;
+	return n;
+}
 #include "memfile.h"
 #include "GAME1.h"
 #include "client__draw__staticdraw.h"
@@ -146,6 +170,23 @@ func ctestCallback() unsafe.Pointer {
 
 func ctestCallbackArgs() (int32, int32) {
 	return int32(C.ctest_cb_get(0)), int32(C.ctest_cb_get(1))
+}
+
+// ctestCallback6 is a C function of 6 arguments that logs them (with the two ints at its last
+// one), and changes the first int at its last one. ctestCallback6Log returns and resets the log.
+func ctestCallback6() unsafe.Pointer {
+	return C.ctest_cb6_ptr()
+}
+
+func ctestCallback6Log() [][7]int32 {
+	n := int(C.ctest_cb6_reset())
+	res := make([][7]int32, min(n, 64))
+	for i := range res {
+		for j := range res[i] {
+			res[i][j] = int32(C.ctest_cb6_get(C.int(7*i + j)))
+		}
+	}
+	return res
 }
 
 // Offsets of fields of nox_object_t.

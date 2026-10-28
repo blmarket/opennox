@@ -275,3 +275,50 @@ func TestSub4E1400(t *testing.T) {
 	}
 	require.Equal(t, int32(0), ctest_sub_4E14A0())
 }
+
+func TestItemApplyDefendEffect2(t *testing.T) {
+	var res []any
+	ctestCallback6Log()
+	for seed := uint64(0); seed < 300; seed++ {
+		r := newTestRand(seed)
+		unit := newObject(t)
+		mems := testMems{unit}
+		var prev cmem
+		for i := 0; i < r.IntN(4); i++ {
+			it, mods := newObject(t), newCmem(t, 16)
+			it.set32(16, []uint32{0, 0x100, 0xFFFFFEFF, 0xFFFFFFFF}[r.IntN(4)])
+			it.setPtr(692, mods)
+			mems = append(mems, it, mods)
+			for k := 0; k < 2; k++ {
+				if r.IntN(3) == 0 {
+					continue
+				}
+				m := newCmem(t, 80)
+				if r.IntN(3) != 0 {
+					m.set32(76, uint32(uintptr(ctestCallback6())))
+				}
+				mods.setPtr(8+4*k, m)
+				mems = append(mems, m)
+			}
+			if prev == nil {
+				unit.setPtr(504, it)
+			} else {
+				prev.setPtr(496, it)
+			}
+			prev = it
+		}
+		a4 := newCmem(t, 4)
+		a4.set32(0, uint32(r.IntN(100)))
+		ret := ctest_nox_xxx_itemApplyDefendEffect2_4E1320(unit.addr(0), int32(r.IntN(10)), int32(r.IntN(10)), a4.ptr(0), int32(r.IntN(10)))
+		var log [][7]uint32
+		for _, c := range ctestCallback6Log() {
+			var e [7]uint32
+			for j, v := range c {
+				e[j] = mems.ref(uint32(v))
+			}
+			log = append(log, e)
+		}
+		res = append(res, mems.ref(uint32(ret)), a4.u32(0), log)
+	}
+	require.Equal(t, "71f3dc471b718bf515fa9a225619cb9d02c0bad4", hashResults(res...))
+}
