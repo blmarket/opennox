@@ -301,14 +301,6 @@ int nox_xxx_xferDirectionToAngle_509E00(uint32_t* a1) {
 //----- (00509E90) --------------------------------------------------------
 int nox_xxx_mathDirection4ToAngle_509E90(int a1) { return *getMemU32Ptr(0x587000, 230056 + 4 * (a1%9)); }
 
-//----- (00509EA0) --------------------------------------------------------
-int nox_xxx_math_509EA0(int a1) {
-	int2 a2; // [esp+0h] [ebp-8h]
-
-	nox_xxx_xferIndexedDirection_509E20(a1, &a2);
-	return a2.field_4 + a2.field_0 + 2 * a2.field_4 + 4;
-}
-
 //----- (00509ED0) --------------------------------------------------------
 int nox_xxx_math_509ED0(float2* a1) {
 	int result; // eax
@@ -2854,15 +2846,6 @@ char sub_5117F0(nox_object_t* a1) {
 		result = nox_xxx_unitHasCollideOrUpdateFn_537610(a1);
 	}
 	return result;
-}
-
-//----- (00511810) --------------------------------------------------------
-void nox_xxx_unit_511810(nox_object_t* a1) {
-	if (!(*(uint8_t*)((int)a1 + 8) & 1)) {
-		if (sub_537580(a1)) {
-			sub_5375A0(a1);
-		}
-	}
 }
 
 //----- (005118A0) --------------------------------------------------------

@@ -365,35 +365,6 @@ int nox_xxx_buttonFindFirstEmptySlot_461250() {
 	return -1;
 }
 
-//----- (00461360) --------------------------------------------------------
-int sub_461360(int a1) {
-	int v1;     // edx
-	int v2;     // ecx
-	int v3;     // ebx
-	int v4;     // esi
-	int result; // eax
-
-	v1 = nox_xxx_aClosewoodengat_587000_133480;
-	v2 = *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200);
-	v3 = *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200);
-	do {
-		v4 = 5;
-		result = 40 * v2;
-		do {
-			if (*(uint32_t*)(result + v1) == a1) {
-				*(uint32_t*)(result + v1) = 0;
-				v1 = nox_xxx_aClosewoodengat_587000_133480;
-			}
-			result += 8;
-			--v4;
-		} while (v4);
-		if (++v2 >= 5) {
-			v2 = 0;
-		}
-	} while (v2 != v3);
-	return result;
-}
-
 //----- (00461440) --------------------------------------------------------
 int sub_461440(int a1) {
 	int result; // eax
@@ -495,62 +466,12 @@ int sub_4615C0() {
 	return array_5D4594_1049872[8];
 }
 
-//----- (00461600) --------------------------------------------------------
-int sub_461600(int a1) {
-	int* v1;    // ecx
-	int result; // eax
-
-	v1 = &array_5D4594_1049872;
-	while (1) {
-		result = *v1;
-		if (*v1) {
-			while (*(uint32_t*)(result + 108) != a1) {
-				result = *(uint32_t*)(result + 368);
-				if (!result) {
-					goto LABEL_5;
-				}
-			}
-			return result;
-		}
-	LABEL_5:
-		++v1;
-		if ((int)v1 >= &array_5D4594_1049872[9]) {
-			return 0;
-		}
-	}
-}
-
 //----- (00461630) --------------------------------------------------------
 int nox_xxx_send2ServInvenFail_461630(short a1) {
 	char v3[3]; // [esp+0h] [ebp-4h]
 	v3[0] = -15;
 	*(uint16_t*)&v3[1] = a1;
 	return nox_xxx_netClientSend2_4E53C0(31, v3, 3, 0, 0);
-}
-
-//----- (00461930) --------------------------------------------------------
-int sub_461930() {
-	unsigned char* v0; // ecx
-	int v1;            // eax
-
-	v0 = &array_5D4594_1049872;
-	while (1) {
-		v1 = *(uint32_t*)v0;
-		if (*(uint32_t*)v0) {
-			while (!(*(uint32_t*)(v1 + 112) & 0x1001000)) {
-				v1 = *(uint32_t*)(v1 + 368);
-				if (!v1) {
-					goto LABEL_5;
-				}
-			}
-			return 1;
-		}
-	LABEL_5:
-		v0 += 4;
-		if ((int)v0 >= &array_5D4594_1049872[9]) {
-			return 0;
-		}
-	}
 }
 
 //----- (00461970) --------------------------------------------------------
@@ -575,33 +496,6 @@ int* sub_461970(int a1, int a2) {
 		} while ((int)v2 < (int)&nox_client_inventory_grid_1050020[NOX_INVENTORY_ROW_COUNT - 1]);
 	}
 	return 0;
-}
-
-//----- (004619F0) --------------------------------------------------------
-char* sub_4619F0() {
-	char* v0;     // edi
-	char* result; // eax
-	int v2;       // esi
-	int v3;       // ecx
-
-	v0 = (char*)&(nox_client_inventory_grid_1050020[0].field_140);
-	do {
-		result = v0;
-		v2 = 4;
-		do {
-			v3 = 0;
-			if ((unsigned char)*result > 0) {
-				do {
-					*((uint32_t*)result - 1) = 0;
-					++v3;
-				} while (v3 < (unsigned char)*result);
-			}
-			result += NOX_INVENTORY_ROW_COUNT * sizeof(nox_inventory_cell_t);
-			--v2;
-		} while (v2);
-		v0 += sizeof(nox_inventory_cell_t);
-	} while ((int)v0 <= (int)&(nox_client_inventory_grid_1050020[NOX_INVENTORY_ROW_COUNT - 1].field_140));
-	return result;
 }
 
 //----- (00461B50) --------------------------------------------------------
@@ -808,33 +702,6 @@ uint64_t** sub_461E60(uint64_t*** a1) {
 		(*a1)[34] = 0;
 	}
 	return result;
-}
-
-//----- (00461EF0) --------------------------------------------------------
-char* sub_461EF0(int a1) {
-	int row_idx = 0;
-	do {
-		int col_idx = 0;
-		do {
-			const nox_inventory_cell_t* p_item = &nox_client_inventory_grid_1050020[row_idx + NOX_INVENTORY_ROW_COUNT * col_idx];
-			const int field140_val = p_item->field_140;
-			if (field140_val > 0) {
-				const uint32_t* p_maybe_stack_items = &p_item->field_4;
-				for (int maybe_stack_idx = 0; maybe_stack_idx < field140_val; ++maybe_stack_idx) {
-					if (*(p_maybe_stack_items + maybe_stack_idx) == a1) {
-						*getMemU32Ptr(0x5D4594, 1049792) = maybe_stack_idx;
-						const char* result = (char*)getMemAt(0x5D4594, 1049788);
-						*getMemU32Ptr(0x5D4594, 1049788) = p_item;
-						return result;
-					}
-				}
-			}
-			++col_idx;
-		} while (col_idx < NOX_INVENTORY_COL_COUNT);
-		++row_idx;
-	} while (row_idx <= NOX_INVENTORY_ROW_COUNT);
-
-	return 0;
 }
 
 //----- (00461F90) --------------------------------------------------------
@@ -1602,49 +1469,6 @@ void sub_4658A0(int a1, int2* a2) {
 // 4658FF: variable 'v3' is possibly undefined
 // 465934: variable 'v5' is possibly undefined
 
-//----- (00465990) --------------------------------------------------------
-int sub_465990(uint32_t* a1) {
-	int v1;  // eax
-	int v2;  // esi
-	int v3;  // eax
-	int v5;  // eax
-	int2 v6; // [esp+4h] [ebp-8h]
-
-	v1 = a1[1] - 15;
-	v6.field_0 = *a1 - 11;
-	v6.field_4 = v1;
-	v2 = 0;
-	while (1) {
-		v3 = nox_xxx_pointInRect_4281F0(&v6, (int4*)getMemAt(0x587000, 136192 + 16 * v2));
-		if (!v3) {
-			goto LABEL_6;
-		}
-		if (v2 == 6) {
-			break;
-		}
-		if (v2) {
-			return v2;
-		}
-		if (array_5D4594_1049872[0]) {
-			return 0;
-		}
-	LABEL_6:
-		if (++v2 >= 9) {
-			return -1;
-		}
-	}
-	v5 = array_5D4594_1049872[8];
-	if (!array_5D4594_1049872[8]) {
-		return 5;
-	}
-	while (!(*(uint32_t*)(v5 + 112) & 0x2000000) || !(*(uint8_t*)(v5 + 116) & 2)) {
-		v5 = *(uint32_t*)(v5 + 368);
-		if (!v5) {
-			return 5;
-		}
-	}
-	return 8;
-}
 // 4659C7: variable 'v3' is possibly undefined
 
 //----- (00465BE0) --------------------------------------------------------
@@ -2433,35 +2257,6 @@ void nox_xxx_cliUseCurePoison_4674E0(int a1) {
 			}
 		}
 	}
-}
-
-//----- (00467520) --------------------------------------------------------
-char* nox_xxx_cliInventoryFirstItemByTT_467520(int a1) {
-	int v1;            // esi
-	unsigned char* v2; // edx
-	int v3;            // eax
-	unsigned char* v4; // ecx
-
-	v1 = 0;
-	v2 = nox_client_inventory_grid_1050020;
-	while (1) {
-		v3 = 0;
-		v4 = v2;
-		do {
-			if (v4[140] && *(uint32_t*)(*(uint32_t*)v4 + 108) == a1) {
-				return &nox_client_inventory_grid_1050020[v1 + NOX_INVENTORY_ROW_COUNT * v3];
-			}
-			++v3;
-			v4 += NOX_INVENTORY_ROW_COUNT * sizeof(nox_inventory_cell_t);
-		} while (v3 < 4);
-		v2 += sizeof(nox_inventory_cell_t);
-		++v1;
-		if ((int)v2 <= (int)&nox_client_inventory_grid_1050020[NOX_INVENTORY_ROW_COUNT - 1]) {
-			continue;
-		}
-		break;
-	}
-	return 0;
 }
 
 //----- (004675E0) --------------------------------------------------------

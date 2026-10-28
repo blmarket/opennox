@@ -3502,45 +3502,6 @@ char* nox_xxx_journalQuestSet_500540(char* a1, int a2) {
 	return result;
 }
 
-//----- (005005E0) --------------------------------------------------------
-char* nox_xxx_scriptGetJournal_5005E0(char* a1) {
-	unsigned int v1;   // edx
-	unsigned char* v2; // edi
-	unsigned char* v3; // edi
-	char* v4;          // esi
-	char v5;           // cl
-	unsigned int v6;   // ecx
-	char v7;           // al
-	nox_journalQuest_t* i; // esi
-
-	if (strchr(a1, 58)) {
-		v6 = strlen(a1) + 1;
-		v7 = v6;
-		v6 >>= 2;
-		memcpy(getMemAt(0x5D4594, 1570140), a1, 4 * v6);
-		v4 = &a1[4 * v6];
-		v3 = getMemAt(0x5D4594, 1570140 + 4 * v6);
-		v5 = v7;
-	} else {
-		strcpy((char*)getMemAt(0x5D4594, 1570140), (const char*)getMemAt(0x5D4594, 1570008));
-		*getMemU16Ptr(0x5D4594, 1570140 + strlen((const char*)getMemAt(0x5D4594, 1570140))) =
-			*getMemU16Ptr(0x587000, 217952);
-		v1 = strlen(a1) + 1;
-		v2 = getMemAt(0x5D4594, 1570140 + strlen((const char*)getMemAt(0x5D4594, 1570140)));
-		memcpy(v2, a1, 4 * (v1 >> 2));
-		v4 = &a1[4 * (v1 >> 2)];
-		v3 = &v2[4 * (v1 >> 2)];
-		v5 = v1;
-	}
-	memcpy(v3, v4, v5 & 3);
-	for (i = (nox_journalQuest_t*)dword_5d4594_1570272; i; i = i->next) {
-		if (!nox_strcmpi(i->name, (const char*)getMemAt(0x5D4594, 1570140))) {
-			break;
-		}
-	}
-	return (char*)i;
-}
-
 //----- (005006B0) --------------------------------------------------------
 char* nox_xxx_journalQuestSetBool_5006B0(char* a1, int a2) {
 	char* result;           // eax

@@ -186,5 +186,5 @@ func Nox_xxx_math_509ED0(pos types.Pointf) int {
 }
 
 func Nox_xxx_math_509EA0(a1 int) int {
-	return int(C.nox_xxx_math_509EA0(C.int(a1)))
+	return int(nox_xxx_math_509EA0(C.int(a1)))
 }
