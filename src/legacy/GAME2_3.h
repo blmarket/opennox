@@ -3,6 +3,8 @@
 
 #include "defs.h"
 
+extern nox_list_item_t nox_gui_wol_servers_list;
+
 void sub_48C580(pixel8888* a1, int num);
 unsigned int sub_48C690(int a1, int a2, int a3, int a4);
 unsigned int sub_48C6B0(int a1, int a2);
