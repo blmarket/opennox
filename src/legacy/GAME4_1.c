@@ -818,45 +818,6 @@ int nox_xxx_creatureSetMovePath_50D5A0(int a1) {
 	return 0;
 }
 
-//----- (0050D780) --------------------------------------------------------
-int nox_xxx_allocMonsterRelatedArrays_50D780() {
-	int result; // eax
-
-	result = nox_new_alloc_class("SpawnClass", sizeof(nox_spawn_t), 96);
-	nox_alloc_spawn_2386216 = result;
-	if (result) {
-		dword_5d4594_2386212 = 0;
-		result = nox_new_alloc_class("MonsterListClass", sizeof(nox_monster_list_t), 96);
-		nox_alloc_monsterList_2386220 = result;
-		if (result) {
-			dword_5d4594_2386224 = 0;
-			dword_5d4594_2386228 = 0;
-			result = 1;
-		}
-	}
-	return result;
-}
-
-//----- (0050D7E0) --------------------------------------------------------
-void sub_50D7E0() {
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_spawn_2386216);
-	dword_5d4594_2386212 = 0;
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_monsterList_2386220);
-	dword_5d4594_2386224 = 0;
-	dword_5d4594_2386228 = 0;
-}
-
-//----- (0050D820) --------------------------------------------------------
-void sub_50D820() {
-	nox_free_alloc_class(*(void**)&nox_alloc_spawn_2386216);
-	nox_alloc_spawn_2386216 = 0;
-	dword_5d4594_2386212 = 0;
-	nox_free_alloc_class(*(void**)&nox_alloc_monsterList_2386220);
-	nox_alloc_monsterList_2386220 = 0;
-	dword_5d4594_2386224 = 0;
-	dword_5d4594_2386228 = 0;
-}
-
 //----- (0050D8D0) --------------------------------------------------------
 void sub_50D8D0() {
 	nox_spawn_t* v0; // edi
@@ -3288,44 +3249,6 @@ unsigned int sub_516D00(nox_object_t* a1p) {
 			*(uint32_t*)(*(uint32_t*)(a1 + 748) + 1440) &= 0xFFEFFFFF;
 			result = nox_xxx_mobRaiseZombie_534AB0(a1);
 		}
-	}
-	return result;
-}
-
-//----- (00516EE0) --------------------------------------------------------
-int nox_xxx_allocPendingOwnsArray_516EE0() {
-	dword_5d4594_2386920 = 0;
-	nox_alloc_pendingOwn_2386916 = nox_new_alloc_class("PendingOwn", sizeof(nox_pending_own_t), 512);
-	return nox_alloc_pendingOwn_2386916 != 0;
-}
-
-//----- (00516F10) --------------------------------------------------------
-int sub_516F10() {
-	int result; // eax
-
-	nox_free_alloc_class(*(void**)&nox_alloc_pendingOwn_2386916);
-	result = 0;
-	nox_alloc_pendingOwn_2386916 = 0;
-	dword_5d4594_2386920 = 0;
-	return result;
-}
-
-//----- (00516F30) --------------------------------------------------------
-void sub_516F30() {
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_pendingOwn_2386916);
-	dword_5d4594_2386920 = 0;
-}
-
-//----- (00516F90) --------------------------------------------------------
-nox_pending_own_t* sub_516F90(int a1, int a2) {
-	nox_pending_own_t* result; // eax
-
-	result = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_pendingOwn_2386916);
-	if (result) {
-		result->obj_script_id = a1;
-		result->owner_script_id = a2;
-		result->next = (nox_pending_own_t*)dword_5d4594_2386920;
-		dword_5d4594_2386920 = (uint32_t)result;
 	}
 	return result;
 }

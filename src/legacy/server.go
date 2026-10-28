@@ -345,16 +345,16 @@ func Sub_518770() int {
 	return int(C.sub_518770())
 }
 func Nox_xxx_allocItemRespawnArray_4ECA60() int {
-	return int(C.nox_xxx_allocItemRespawnArray_4ECA60())
+	return int(nox_xxx_allocItemRespawnArray_4ECA60())
 }
 func Nox_xxx_registerShopClasses_50E2A0() int {
 	return int(C.nox_xxx_registerShopClasses_50E2A0())
 }
 func Nox_xxx_allocMonsterRelatedArrays_50D780() int {
-	return int(C.nox_xxx_allocMonsterRelatedArrays_50D780())
+	return int(nox_xxx_allocMonsterRelatedArrays_50D780())
 }
 func Nox_xxx_allocVoteArray_5066D0() int {
-	return int(C.nox_xxx_allocVoteArray_5066D0())
+	return int(nox_xxx_allocVoteArray_5066D0())
 }
 func Nox_xxx_monsterList_517520() int {
 	return int(C.nox_xxx_monsterList_517520())
@@ -363,25 +363,25 @@ func Sub_416920() {
 	C.sub_416920()
 }
 func Nox_xxx_allocPendingOwnsArray_516EE0() int {
-	return int(C.nox_xxx_allocPendingOwnsArray_516EE0())
+	return int(nox_xxx_allocPendingOwnsArray_516EE0())
 }
 func Sub_421B10() {
 	sub_421B10()
 }
 func Sub_516F10() {
-	C.sub_516F10()
+	sub_516F10()
 }
 func Sub_4259F0() {
 	C.sub_4259F0()
 }
 func Sub_4ECA90() {
-	C.sub_4ECA90()
+	sub_4ECA90()
 }
 func Sub_506720() {
-	C.sub_506720()
+	sub_506720()
 }
 func Sub_50D820() {
-	C.sub_50D820()
+	sub_50D820()
 }
 func Nox_xxx_deleteShopInventories_50E300() {
 	C.nox_xxx_deleteShopInventories_50E300()
@@ -459,13 +459,13 @@ func Sub_4D1610() {
 	C.sub_4D1610()
 }
 func Sub_4EC5B0() {
-	C.sub_4EC5B0()
+	sub_4EC5B0()
 }
 func Sub_50E360() {
 	C.sub_50E360()
 }
 func Sub_50D7E0() {
-	C.sub_50D7E0()
+	sub_50D7E0()
 }
 func Sub_4E4F80() {
 	C.sub_4E4F80()
@@ -477,7 +477,7 @@ func Sub_511E20() {
 	sub_511E20()
 }
 func Sub_516F30() {
-	C.sub_516F30()
+	sub_516F30()
 }
 func Nox_xxx_playerBotCreate_4FA700(u *server.Object) {
 	C.nox_xxx_playerBotCreate_4FA700(asObjectC(u))

@@ -5496,13 +5496,6 @@ void nox_xxx_unitTransferSlaves_4EC4B0(nox_object_t* a1p) {
 	}
 }
 
-//----- (004EC5B0) --------------------------------------------------------
-void sub_4EC5B0() {
-	dword_5d4594_1568024 = 0;
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_respawn_1568020);
-	nox_xxx_respawnAllow_587000_205200 = 1;
-}
-
 //----- (004EC5E0) --------------------------------------------------------
 uint32_t* nox_xxx_respawnAdd_4EC5E0(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -5577,15 +5570,6 @@ void sub_4EC6A0(int a1) {
 		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_respawn_1568020, (uint64_t*)v1);
 	}
 }
-
-//----- (004ECA60) --------------------------------------------------------
-int nox_xxx_allocItemRespawnArray_4ECA60() {
-	nox_alloc_respawn_1568020 = nox_new_alloc_class("Respawn", sizeof(nox_respawn_t), 384);
-	return nox_alloc_respawn_1568020 != 0;
-}
-
-//----- (004ECA90) --------------------------------------------------------
-void sub_4ECA90() { nox_free_alloc_class(*(void**)&nox_alloc_respawn_1568020); }
 
 //----- (004ECBD0) --------------------------------------------------------
 int sub_4ECBD0(int a1) {

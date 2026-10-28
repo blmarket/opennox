@@ -571,16 +571,6 @@ int* sub_48D7B0() {
 	return result;
 }
 
-//----- (0048D800) --------------------------------------------------------
-int sub_48D800() {
-	if (nox_alloc_chat_1197364) {
-		nox_free_alloc_class(*(void**)&nox_alloc_chat_1197364);
-	}
-	nox_alloc_chat_1197364 = 0;
-	*getMemU32Ptr(0x5D4594, 1197368) = 0;
-	return 1;
-}
-
 //----- (0048D850) --------------------------------------------------------
 int nox_xxx_netCode2ChatBubble_48D850(int a1) {
 	int result; // eax
@@ -1315,12 +1305,6 @@ void sub_48E8E0(int a1) {
 		}
 		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_chat_1197364, (uint64_t*)v1);
 	}
-}
-
-//----- (0048E940) --------------------------------------------------------
-void sub_48E940() {
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_chat_1197364);
-	*getMemU32Ptr(0x5D4594, 1197368) = 0;
 }
 
 //----- (004947E0) --------------------------------------------------------
@@ -2080,42 +2064,6 @@ int sub_4958F0() {
 	return result;
 }
 
-//----- (00495980) --------------------------------------------------------
-int nox_xxx_allocClassListFriends_495980() {
-	nox_alloc_friendList_1203860 = nox_new_alloc_class("FriendListClass", sizeof(nox_friend_list_t), 128);
-	return nox_alloc_friendList_1203860 != 0;
-}
-
-//----- (004959B0) --------------------------------------------------------
-void sub_4959B0() {
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_friendList_1203860);
-	dword_5d4594_1203864 = 0;
-}
-
-//----- (004959D0) --------------------------------------------------------
-int sub_4959D0() {
-	int result; // eax
-
-	nox_free_alloc_class(*(void**)&nox_alloc_friendList_1203860);
-	result = 0;
-	nox_alloc_friendList_1203860 = 0;
-	dword_5d4594_1203864 = 0;
-	return result;
-}
-
-//----- (004959F0) --------------------------------------------------------
-nox_friend_list_t* nox_xxx_cliAddObjFriend_4959F0(int a1) {
-	nox_friend_list_t* result; // eax
-
-	result = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_friendList_1203860);
-	if (result) {
-		result->net_code = a1;
-		result->next = (nox_friend_list_t*)dword_5d4594_1203864;
-		dword_5d4594_1203864 = (uint32_t)result;
-	}
-	return result;
-}
-
 //----- (00495A20) --------------------------------------------------------
 void sub_495A20(int a1) {
 	nox_friend_list_t* v1; // eax
@@ -2697,12 +2645,6 @@ int nox_xxx_allocArrayHealthChanges_49A5F0() {
 	return result;
 }
 
-//----- (0049A630) --------------------------------------------------------
-void sub_49A630() {
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_healthChange_1301772);
-	dword_5d4594_1301776 = 0;
-}
-
 //----- (0049A650) --------------------------------------------------------
 nox_health_change_t* nox_xxx_cliAddHealthChange_49A650(int a1, short a2) {
 	nox_health_change_t* result; // eax
@@ -2804,31 +2746,6 @@ void sub_49A880(nox_health_change_t* a1) {
 		v2->prev = a1->prev;
 	}
 	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_healthChange_1301772, (uint64_t*)a1);
-}
-
-//----- (0049A8C0) --------------------------------------------------------
-int sub_49A8C0() {
-	int result; // eax
-
-	nox_free_alloc_class(*(void**)&nox_alloc_healthChange_1301772);
-	result = 0;
-	nox_alloc_healthChange_1301772 = 0;
-	dword_5d4594_1301776 = 0;
-	dword_5d4594_1301780 = 0;
-	return result;
-}
-
-//----- (0049AEA0) --------------------------------------------------------
-int sub_49AEA0() {
-	if (nox_alloc_pixelSpan_1301844) {
-		nox_free_alloc_class(*(void**)&nox_alloc_pixelSpan_1301844);
-		nox_alloc_pixelSpan_1301844 = 0;
-	}
-	if (dword_5d4594_1301848) {
-		free(*(void**)&dword_5d4594_1301848);
-		dword_5d4594_1301848 = 0;
-	}
-	return 1;
 }
 
 //----- (0049B3E0) --------------------------------------------------------

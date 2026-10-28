@@ -5375,30 +5375,6 @@ int nox_server_mapRWWaypoints_506260(uint32_t* a1) {
 }
 // 506260: using guessed type char var_4C[76];
 
-//----- (005066D0) --------------------------------------------------------
-int nox_xxx_allocVoteArray_5066D0() {
-	int result; // eax
-
-	result = nox_new_alloc_class("VoteClass", sizeof(nox_vote_t), 64);
-	nox_alloc_vote_1599652 = result;
-	if (result) {
-		dword_5d4594_1599656 = 0;
-		result = 1;
-	}
-	return result;
-}
-
-//----- (00506720) --------------------------------------------------------
-int sub_506720() {
-	int result; // eax
-
-	nox_free_alloc_class(*(void**)&nox_alloc_vote_1599652);
-	result = 0;
-	nox_alloc_vote_1599652 = 0;
-	dword_5d4594_1599656 = 0;
-	return result;
-}
-
 //----- (00506740) --------------------------------------------------------
 int sub_506740(nox_object_t* a1p) {
 	int a1 = a1p;

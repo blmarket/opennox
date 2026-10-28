@@ -164,10 +164,10 @@ func Sub_473960() {
 	C.sub_473960()
 }
 func Sub_48D800() {
-	C.sub_48D800()
+	sub_48D800()
 }
 func Sub_49A8C0() {
-	C.sub_49A8C0()
+	sub_49A8C0()
 }
 func Sub_4E4DE0() {
 	C.sub_4E4DE0()
@@ -182,10 +182,10 @@ func Sub_499450() {
 	C.sub_499450()
 }
 func Sub_4959D0() {
-	C.sub_4959D0()
+	sub_4959D0()
 }
 func Sub_49AEA0() {
-	C.sub_49AEA0()
+	sub_49AEA0()
 }
 func Nox_xxx_netSavePlayer_41CE00() {
 	C.nox_xxx_netSavePlayer_41CE00()
