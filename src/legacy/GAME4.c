@@ -4514,21 +4514,6 @@ int sub_5029A0(char* a1) {
 	return v1;
 }
 
-//----- (005029F0) --------------------------------------------------------
-int sub_5029F0(int a1) {
-	int result; // eax
-
-	if (a1 < 0 || a1 > *(int*)&dword_5d4594_1599596) {
-		result = 0;
-	} else {
-		result = (int)&((nox_mapgen_prefabIndex_t*)dword_5d4594_1599576)[a1];
-	}
-	return result;
-}
-
-//----- (00502A20) --------------------------------------------------------
-int sub_502A20() { return dword_5d4594_1599596; }
-
 //----- (00502A50) --------------------------------------------------------
 int sub_502A50(char* a1) {
 	int result; // eax
@@ -4539,20 +4524,6 @@ int sub_502A50(char* a1) {
 		result = 1;
 	} else {
 		**(uint8_t**)&dword_5d4594_1599588 = getMemByte(0x5D4594, 1599608);
-		result = 0;
-	}
-	return result;
-}
-
-//----- (00502AB0) --------------------------------------------------------
-int sub_502AB0(char* a1) {
-	int result; // eax
-
-	if (a1) {
-		strncpy(dword_5d4594_1599592, a1, 0x7FFu);
-		result = 1;
-	} else {
-		**(uint8_t**)&dword_5d4594_1599592 = getMemByte(0x5D4594, 1599612);
 		result = 0;
 	}
 	return result;
@@ -5268,9 +5239,6 @@ int sub_504980() {
 	}
 	return result;
 }
-
-//----- (005049D0) --------------------------------------------------------
-void* sub_5049D0() { return dword_5d4594_1599540; }
 
 //----- (00504A10) --------------------------------------------------------
 int sub_504A10(int a1) {
@@ -6011,20 +5979,6 @@ nox_vote_t* sub_506A20(int a1, int a2) {
 	return v3;
 }
 
-//----- (00506AD0) --------------------------------------------------------
-int nox_xxx_voteAddMB_506AD0(nox_vote_t* a1) {
-	int result; // eax
-
-	result = (int)a1;
-	a1->prev = 0;
-	a1->next = (nox_vote_t*)dword_5d4594_1599656;
-	if (dword_5d4594_1599656) {
-		((nox_vote_t*)dword_5d4594_1599656)->prev = a1;
-	}
-	dword_5d4594_1599656 = (uint32_t)a1;
-	return result;
-}
-
 //----- (00506B00) --------------------------------------------------------
 uint32_t* sub_506B00(int a1, int a2) {
 	uint32_t* result; // eax
@@ -6401,9 +6355,6 @@ int sub_507190(int a1, char a2) {
 	v4[2] = a2;
 	return nox_xxx_netSendPacket1_4E5390(a1, (int)v4, 3, 0, 1);
 }
-
-//----- (005071C0) --------------------------------------------------------
-int sub_5071C0() { return dword_5d4594_1599656 != 0; }
 
 //----- (00509120) --------------------------------------------------------
 void sub_509120(uint32_t* a1, int a2, const char* a3) {

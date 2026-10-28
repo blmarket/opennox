@@ -394,7 +394,7 @@ func Sub_56F3B0() {
 	C.sub_56F3B0()
 }
 func Sub_51D0E0() {
-	C.sub_51D0E0()
+	sub_51D0E0()
 }
 func Sub_502DF0() {
 	C.sub_502DF0()
@@ -454,7 +454,7 @@ func Nox_xxx_decayDestroy_5117B0() {
 	C.nox_xxx_decayDestroy_5117B0()
 }
 func Sub_510E50() {
-	C.sub_510E50()
+	sub_510E50()
 }
 func Sub_4D1610() {
 	C.sub_4D1610()

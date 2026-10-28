@@ -211,8 +211,6 @@ void sub_479520(int a1) {
 	nox_xxx_clientPlaySoundSpecial_452D80(925, 100);
 }
 
-void sub_479680() { dword_5d4594_1098616 = 0; }
-
 //----- (004795E0) --------------------------------------------------------
 int sub_4795E0(int a1, int a2) {
 	const void* v2; // ebp

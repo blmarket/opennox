@@ -39,18 +39,6 @@ unsigned int dword_5d4594_1599628 = 0;
 int dword_5d4594_2386848 = 0;
 unsigned int dword_5d4594_2386852 = 0;
 
-//----- (00512E80) --------------------------------------------------------
-int sub_512E80(wchar2_t* a1) {
-	int v1; // eax
-
-	v1 = dword_5d4594_1599628;
-	if (*(int*)&dword_5d4594_1599628 < 1024) {
-		*getMemU32Ptr(0x973F18, 26664 + 4 * dword_5d4594_1599628) = a1;
-		dword_5d4594_1599628 = ++v1;
-	}
-	return v1 - 1;
-}
-
 //----- (00513B00) --------------------------------------------------------
 void nox_xxx_playerCanCarryItem_513B00(nox_object_t* a1p, nox_object_t* a2p) {
 	int a1 = a1p;

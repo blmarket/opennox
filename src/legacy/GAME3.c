@@ -217,21 +217,6 @@ int sub_4A2890() {
 	return result;
 }
 
-//----- (004A28B0) --------------------------------------------------------
-int sub_4A28B0() { return dword_5d4594_1307716 != 0; }
-
-//----- (004A28C0) --------------------------------------------------------
-int sub_4A28C0(int a1) {
-	int result; // eax
-
-	if (a1 < *(int*)&dword_5d4594_1307720) {
-		result = *getMemU32Ptr(0x5D4594, 1307316 + 4 * a1);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004A28E0) --------------------------------------------------------
 int nox_xxx_wndListboxProcWithoutData10_4A28E0(uint32_t* a1, int a2, unsigned int a3, int a4) {
 	uint32_t* v4;     // edi
@@ -2107,15 +2092,6 @@ int sub_4A7580(int a1, int a2) {
 	sub_46C690(*(int*)&dword_5d4594_1308088);
 	return nox_window_setPos_46A9B0(*(uint32_t**)&dword_5d4594_1308088, a1 - *(uint32_t*)(dword_5d4594_1308088 + 8),
 									a2 - *(uint32_t*)(dword_5d4594_1308088 + 12) / 2);
-}
-
-//----- (004A7A60) --------------------------------------------------------
-int sub_4A7A60(int a1) {
-	int result; // eax
-
-	result = a1;
-	dword_587000_171388 = a1;
-	return result;
 }
 
 //----- (004A7A70) --------------------------------------------------------
@@ -5522,19 +5498,6 @@ uint32_t* nox_xxx_fxShield_4B8090(unsigned int a1, int a2) {
 }
 // 4B810D: variable 'v3' is possibly undefined
 // 4B811F: variable 'v5' is possibly undefined
-
-//----- (004B81E0) --------------------------------------------------------
-void nox_xxx_spriteScanForShield_4B81E0(int a1, int a2) {
-	unsigned char* v2; // eax
-
-	v2 = getMemAt(0x5D4594, 1313748);
-	do {
-		if (*(uint32_t*)(a1 + 108) == *(uint32_t*)v2 && *(uint32_t*)(a1 + 432) == *(uint32_t*)a2) {
-			dword_5d4594_1313788 = 1;
-		}
-		v2 += 4;
-	} while ((int)v2 < (int)getMemAt(0x5D4594, 1313784));
-}
 
 //----- (004B8E10) --------------------------------------------------------
 uint32_t* sub_4B8E10(uint32_t* a1, char* a2) {

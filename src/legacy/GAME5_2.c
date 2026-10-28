@@ -1376,9 +1376,6 @@ int nox_xxx_playerCheckSpellClass_57AEA0(int a1, int a2) {
 	return result;
 }
 
-//----- (0057AF20) --------------------------------------------------------
-int nox_xxx_get_57AF20() { return dword_5d4594_2523804; }
-
 //----- (0057B0A0) --------------------------------------------------------
 void sub_57B0A0() {
 	int result;   // eax

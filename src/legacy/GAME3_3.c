@@ -5757,19 +5757,6 @@ int nox_server_netCodeCache_addObj_4ECEA0(int a1) {
 	return result;
 }
 
-//----- (004ECEF0) --------------------------------------------------------
-int nox_server_netCodeCache_nextUnused_4ECEF0() {
-	int result; // eax
-
-	result = nox_server_netCodeCache.firstFreeObject;
-	if (!nox_server_netCodeCache.firstFreeObject) {
-		return 0;
-	}
-	nox_server_netCodeCache.firstFreeObject =
-		nox_server_netCodeCache.firstFreeObject->prev; //*(uint32_t*)(*(uint32_t*)&netCodeCache.firstFreeObject + 8);
-	return result;
-}
-
 //----- (004ECF10) --------------------------------------------------------
 int sub_4ECF10(int a1) {
 	int result = nox_server_getFirstObject_4DA790();

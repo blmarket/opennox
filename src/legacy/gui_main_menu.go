@@ -97,7 +97,7 @@ func Nox_client_countSaveFiles_4DC550() int {
 	return int(C.nox_client_countSaveFiles_4DC550())
 }
 func Sub_4A7A60(a1 int) {
-	C.sub_4A7A60(C.int(a1))
+	sub_4A7A60(C.int(a1))
 }
 func Nox_client_lockScreenBriefing_450160(a1 int, a2 int, a3 int) {
 	C.nox_client_lockScreenBriefing_450160(C.int(a1), C.int(a2), C.char(a3))

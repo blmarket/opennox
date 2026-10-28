@@ -2513,9 +2513,6 @@ int nox_xxx_mapgenAllocBuffer_5213E0() {
 //----- (00521400) --------------------------------------------------------
 void nox_xxx_mapgenFreeBuffer_521400() { free(*(void**)&dword_5d4594_2487556); }
 
-//----- (00521710) --------------------------------------------------------
-nox_mapgen_room_t* nox_xxx_mapGenGetTopRoom_521710() { return *(nox_mapgen_room_t**)&dword_5d4594_2487560; }
-
 //----- (00521730) --------------------------------------------------------
 int nox_xxx_mapGenAddNewRoom_521730(nox_mapgen_room_t* a1) {
 	a1->prev = 0;
@@ -6186,9 +6183,6 @@ char* sub_526950() {
 	return result;
 }
 
-//----- (00526AA0) --------------------------------------------------------
-nox_mapgen_prefabName_t* sub_526AA0(int a1) { return &(*(nox_mapgen_prefabName_t**)&dword_5d4594_2487672)[a1]; }
-
 //----- (00526AB0) --------------------------------------------------------
 void nox_xxx_mapGenSetRngSeed_526AB0(unsigned int a1) { nox_platform_srand(a1); }
 
@@ -6225,24 +6219,6 @@ int nox_xxx_mapGenRandFunc2_526B00(int a1, signed int a2) {
 //----- (00526BC0) --------------------------------------------------------
 double sub_526BC0(float a1, float a2) {
 	return (double)(unsigned int)nox_platform_rand() * (a2 - a1) * 0.000030518509 + a1;
-}
-
-//----- (00526C40) --------------------------------------------------------
-int sub_526C40(int a1) {
-	if (a1 != 1 && a1) {
-		return 0;
-	}
-	dword_5d4594_3835364 = a1;
-	return 1;
-}
-
-//----- (00526C80) --------------------------------------------------------
-int sub_526C80(int a1) {
-	if (a1 != 1 && a1) {
-		return 0;
-	}
-	dword_5d4594_3835368 = a1;
-	return 1;
 }
 
 //----- (00526D50) --------------------------------------------------------

@@ -77,7 +77,7 @@ func Nox_script_StartupScreen_516600_A() {
 
 func Sub_512E80(str string) int {
 	cstr, _ := CWString(str)
-	return int(C.sub_512E80(cstr))
+	return int(sub_512E80(cstr))
 }
 
 var noxScriptBuiltins = [asm.BuiltinGetScore + 1]noxscript.Builtin{

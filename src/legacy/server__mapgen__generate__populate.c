@@ -5,13 +5,11 @@
 #include "GAME4_1.h"
 #include "GAME4_2.h"
 #include "common__strman.h"
+#include "server__mapgen__generate__populate.h"
 extern uint32_t dword_5d4594_2487580;
 extern uint32_t dword_5d4594_2487672;
 extern uint32_t dword_5d4594_2487576;
 extern uint32_t dword_5d4594_1550916;
-
-//----- (004D42C0) --------------------------------------------------------
-int sub_4D42C0() { return dword_5d4594_1550916; }
 
 //----- (00522AD0) --------------------------------------------------------
 float* nox_xxx_mapgen_522AD0(float* a1, int a2) {
@@ -97,9 +95,6 @@ float* nox_xxx_mapgen_522AD0(float* a1, int a2) {
 	}
 	return v6;
 }
-
-//----- (005259E0) --------------------------------------------------------
-int sub_5259E0() { return dword_5d4594_2487576; }
 
 //----- (00527D50) --------------------------------------------------------
 void* nox_objectTypeGetXfer(char* id);

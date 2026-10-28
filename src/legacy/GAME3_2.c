@@ -954,11 +954,6 @@ void nox_common_maplist_free_4D0970() {
 	}
 }
 
-//----- (004D09B0) --------------------------------------------------------
-nox_map_list_item* nox_common_maplist_first_4D09B0() {
-	return nox_common_list_getFirstSafe_425890(&nox_common_maplist);
-}
-
 //----- (004D0A30) --------------------------------------------------------
 FILE* nox_xxx_loadMapCycle_4D0A30() {
 	int v0;        // ebp
@@ -3160,15 +3155,6 @@ int sub_4D7150() {
 	return result;
 }
 
-//----- (004D71E0) --------------------------------------------------------
-int sub_4D71E0(int a1) {
-	int result; // eax
-
-	result = a1;
-	dword_5d4594_1556136 = a1;
-	return result;
-}
-
 //----- (004D71F0) --------------------------------------------------------
 void sub_4D72B0(int a1);
 unsigned int sub_4D71F0() {
@@ -3213,16 +3199,6 @@ int sub_4D7280(int a1, char a2) {
 	v4[1] = 24;
 	v4[2] = a2;
 	return nox_xxx_netSendPacket1_4E5390(a1, (int)v4, 3, 0, 1);
-}
-
-//----- (004D72D0) --------------------------------------------------------
-int sub_4D72D0(int a1) {
-	int result; // eax
-
-	result = dword_5d4594_1556128;
-	*getMemU32Ptr(0x5D4594, 1556132) = dword_5d4594_1556128;
-	dword_5d4594_1556128 = a1;
-	return result;
 }
 
 //----- (004D7300) --------------------------------------------------------
