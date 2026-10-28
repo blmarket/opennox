@@ -110,10 +110,12 @@ func TestTileCheckRedraw(t *testing.T) {
 	}
 	for seed := uint64(0); seed < 3000; seed++ {
 		r := newTestRand(seed)
-		x, y := r.IntN(128), r.IntN(128)
+		gxv, gyv := 100+r.IntN(28), 100+r.IntN(28)
+		x := []int{r.IntN(128), 127, 127 - gxv}[r.IntN(3)]
+		y := []int{r.IntN(128), 127, 127 - gyv}[r.IntN(3)]
 		set(x, y, uint8(1+r.IntN(2)))
-		gx.set32(0, uint32(100+r.IntN(28)))
-		gy.set32(0, uint32(100+r.IntN(28)))
+		gx.set32(0, uint32(gxv))
+		gy.set32(0, uint32(gyv))
 		vp.set32(0, uint32(r.IntN(50)))
 		vp.set32(4, uint32(r.IntN(50)))
 		vp.set32(16, uint32(r.IntN(2000)))
@@ -121,7 +123,7 @@ func TestTileCheckRedraw(t *testing.T) {
 		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570(vp.ptr(0)))
 		set(x, y, 0)
 	}
-	require.Equal(t, "4247c89a24e74bfe735b795ffca1675a06948a77", hashResults(res...))
+	require.Equal(t, "83247836a2adfc8059fa896dbe7efe53df5e72d1", hashResults(res...))
 }
 
 // edgeSection is an EDGE section of thing.bin, after its name.
