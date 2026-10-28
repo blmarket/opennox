@@ -89,29 +89,6 @@ int sub_46AB20(unsigned int* a1, int a2, int a3) {
 	return 0;
 }
 
-//----- (0046ABB0) --------------------------------------------------------
-int nox_xxx_wnd_46ABB0(nox_window* win, int a2) {
-	int a1 = win;
-	int v3;          // ecx
-	unsigned int v4; // ecx
-	int v5;          // esi
-
-	if (!a1) {
-		return -2;
-	}
-	v3 = *(unsigned int*)(a1 + 4);
-	if (a2) {
-		v4 = v3 | 8;
-	} else {
-		v4 = v3 & 0xFFFFFFF7;
-	}
-	v5 = *(unsigned int*)(a1 + 400);
-	for (*(unsigned int*)(a1 + 4) = v4; v5; v5 = *(unsigned int*)(v5 + 388)) {
-		nox_xxx_wnd_46ABB0(v5, a2);
-	}
-	return 0;
-}
-
 //----- (0046B250) --------------------------------------------------------
 int nox_window_is_child(nox_window* a1, nox_window* a2) {
 	if (!a1) {
