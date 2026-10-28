@@ -132,9 +132,6 @@ const int ptr_5D4594_2650668_cap = 128;
 
 nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX] = {0};
 
-//----- (00460D40) --------------------------------------------------------
-int sub_460D40() { return dword_5d4594_1049508 != 0; }
-
 //----- (00460D50) --------------------------------------------------------
 int sub_460D50() {
 	unsigned char* v0; // edi
@@ -308,9 +305,6 @@ int sub_461160(int a1) {
 	}
 	return ((1 << a1) & *getMemU32Ptr(0x5D4594, 1047764 + 24*v1 + 12)) != 0;
 }
-
-//----- (004611A0) --------------------------------------------------------
-int sub_4611A0() { return dword_5d4594_1047932; }
 
 //----- (004611B0) --------------------------------------------------------
 int sub_4611B0() {
@@ -2504,18 +2498,6 @@ int sub_467470(int a1, float a2) {
 	return result;
 }
 
-//----- (00467490) --------------------------------------------------------
-int sub_467490(int a1) {
-	int result; // eax
-
-	result = a1;
-	dword_5d4594_1062552 = a1;
-	return result;
-}
-
-//----- (004674A0) --------------------------------------------------------
-int sub_4674A0() { return dword_5d4594_1062552; }
-
 //----- (004674B0) --------------------------------------------------------
 void nox_window_set_visible_unk5(int visible) {
 	if (visible) {
@@ -2567,21 +2549,6 @@ char* nox_xxx_cliInventoryFirstItemByTT_467520(int a1) {
 	return 0;
 }
 
-//----- (00467590) --------------------------------------------------------
-int sub_467590() {
-	int result; // eax
-
-	if (dword_8531A0_2576) {
-		result = *(char*)(dword_8531A0_2576 + 3684);
-	} else {
-		result = 1;
-	}
-	return result;
-}
-
-//----- (004675B0) --------------------------------------------------------
-int sub_4675B0() { return dword_5d4594_1049864; }
-
 //----- (004675E0) --------------------------------------------------------
 short sub_4675E0(int a1, short a2, short a3) {
 	char* v3; // eax
@@ -2617,16 +2584,6 @@ int sub_467650() {
 	return result;
 }
 
-//----- (00467680) --------------------------------------------------------
-void sub_467680() {
-	if (dword_5d4594_1049864 == 6) {
-		dword_5d4594_1049864 = 0;
-	}
-}
-
-//----- (004676A0) --------------------------------------------------------
-nox_window* nox_xxx_wndGetHandle_4676A0() { return dword_5d4594_1062452; }
-
 //----- (004676D0) --------------------------------------------------------
 int sub_4676D0(int a1) {
 	char* v1;   // eax
@@ -2657,20 +2614,6 @@ int sub_467700(int a1) {
 	return 0;
 }
 
-//----- (00467740) --------------------------------------------------------
-int sub_467740(int a1) {
-	dword_5d4594_1062488 = a1;
-	return a1;
-}
-
-//----- (00467810) --------------------------------------------------------
-int sub_467810(int a1, int a2) {
-	if (a1 < 0 || a2 < 0 || a1 >= 4 || a2 >= 20) {
-		return 0;
-	}
-	return nox_client_inventory_grid_1050020[a2 + NOX_INVENTORY_ROW_COUNT * a1].field_140;
-}
-
 //----- (00467850) --------------------------------------------------------
 int sub_467850(int a1) {
 	char* v1; // eax
@@ -2680,25 +2623,6 @@ int sub_467850(int a1) {
 	}
 	return 0;
 }
-
-//----- (00467870) --------------------------------------------------------
-char* sub_467870(int a1, int a2) {
-	if (a1 < 0 || a2 < 0 || a1 >= 4 || a2 >= 20) {
-		return 0;
-	}
-	return &(nox_client_inventory_grid_1050020[a2 + NOX_INVENTORY_ROW_COUNT * a1].field_4);
-}
-
-//----- (004678B0) --------------------------------------------------------
-int sub_4678B0() {
-	if (dword_5d4594_1062480) {
-		return *(uint32_t*)(dword_5d4594_1062480 + 4);
-	}
-	return 0;
-}
-
-//----- (004678C0) --------------------------------------------------------
-int sub_4678C0() { return dword_5d4594_1062488; }
 
 //----- (004678D0) --------------------------------------------------------
 int sub_4678D0() {
@@ -3013,9 +2937,6 @@ void nox_client_chatStart_46A430(int a1) {
 		}
 	}
 }
-
-//----- (0046A4A0) --------------------------------------------------------
-int sub_46A4A0() { return dword_5d4594_1064868; }
 
 //----- (0046A4B0) --------------------------------------------------------
 size_t nox_xxx_cmdSayDo_46A4B0(wchar2_t* a1, int a2) {
@@ -4008,12 +3929,6 @@ int sub_470680() {
 	return result;
 }
 
-//----- (004706A0) --------------------------------------------------------
-int sub_4706A0() { return dword_5d4594_1090048 && dword_5d4594_1090120; }
-
-//----- (00470A90) --------------------------------------------------------
-int nox_xxx_playerGet_470A90() { return dword_5d4594_1096252; }
-
 //----- (00470AA0) --------------------------------------------------------
 void nox_xxx_cliShowHideTubes_470AA0(int a1) {
 	dword_5d4594_1096252 = a1;
@@ -4061,75 +3976,6 @@ unsigned char* nox_xxx_guiHealthManaColorInit_470B00() {
 	return result;
 }
 
-//----- (00470C40) --------------------------------------------------------
-int sub_470C40(int a1) {
-	int result; // eax
-
-	dword_5d4594_1096264 = a1;
-	if (a1) {
-		result = *getMemU32Ptr(0x5D4594, 1091964);
-		nox_windows_arr_1093036[0].color_1 = *getMemU32Ptr(0x5D4594, 1091964);
-		nox_windows_arr_1093036[0].color_2 = *getMemU32Ptr(0x5D4594, 1092992);
-	} else {
-		result = dword_5d4594_1090280;
-		nox_windows_arr_1093036[0].color_1 = dword_5d4594_1090284;
-		nox_windows_arr_1093036[0].color_2 = dword_5d4594_1090280;
-	}
-	return result;
-}
-
-//----- (00470C80) --------------------------------------------------------
-int nox_xxx_cliSetTotalHealth_470C80(int a1, int a2) {
-	int result; // eax
-
-	if (dword_8531A0_2576) {
-		*(uint32_t*)(dword_8531A0_2576 + 2247) = a2;
-	}
-	result = a1;
-	nox_windows_arr_1093036[0].field_2 = a2;
-	nox_windows_arr_1093036[0].field_1 = a1;
-	dword_5d4594_1096260 = 32;
-	return result;
-}
-
-//----- (00470CB0) --------------------------------------------------------
-int sub_470CB0(int a1) {
-	int result; // eax
-
-	result = a1;
-	nox_windows_arr_1093036[0].field_1 = a1;
-	return result;
-}
-
-//----- (00470CC0) --------------------------------------------------------
-int sub_470CC0() { return nox_windows_arr_1093036[0].field_1; }
-
-//----- (00470CD0) --------------------------------------------------------
-int sub_470CD0() { return nox_windows_arr_1093036[0].field_2; }
-
-//----- (00470CE0) --------------------------------------------------------
-int nox_xxx_cliSetManaAndMax_470CE0(int a1, int a2) {
-	int result; // eax
-
-	if (dword_8531A0_2576) {
-		*(uint32_t*)(dword_8531A0_2576 + 2243) = a2;
-	}
-	result = a1;
-	nox_windows_arr_1093036[1].field_2 = a2;
-	nox_windows_arr_1093036[1].field_1 = a1;
-	dword_5d4594_1096260 = 32;
-	return result;
-}
-
-//----- (00470D10) --------------------------------------------------------
-int nox_xxx_cliSetMana_470D10(int a1) {
-	int result; // eax
-
-	result = a1;
-	nox_windows_arr_1093036[1].field_1 = a1;
-	return result;
-}
-
 //----- (00470D20) --------------------------------------------------------
 int sub_470D20(int a1, int a2) {
 	int result; // eax
@@ -4162,9 +4008,6 @@ int sub_470D90(int a1, int a2) {
 	nox_windows_arr_1093036[6].field_2 = a2;
 	return result;
 }
-
-//----- (00470DD0) --------------------------------------------------------
-int nox_xxx_cliGetMana_470DD0() { return nox_windows_arr_1093036[1].field_1; }
 
 //----- (00470DE0) --------------------------------------------------------
 int sub_470DE0() {
@@ -4688,31 +4531,6 @@ unsigned char* sub_472310() {
 			}
 		}
 	}
-	return result;
-}
-
-//----- (004724E0) --------------------------------------------------------
-void nox_client_mapZoomIn_4724E0() {
-	nox_xxx_minimap_587000_149232 -= 10;
-	if (*(int*)&nox_xxx_minimap_587000_149232 < 500) {
-		nox_xxx_minimap_587000_149232 = 500;
-	}
-}
-
-//----- (00472500) --------------------------------------------------------
-void nox_client_mapZoomOut_472500() {
-	nox_xxx_minimap_587000_149232 += 10;
-	if (nox_xxx_minimap_587000_149232 > 4000) {
-		nox_xxx_minimap_587000_149232 = 4000;
-	}
-}
-
-//----- (00472520) --------------------------------------------------------
-int nox_xxx_cliSetMinimapZoom_472520(int a1) {
-	int result; // eax
-
-	result = a1;
-	nox_xxx_minimap_587000_149232 = a1;
 	return result;
 }
 
