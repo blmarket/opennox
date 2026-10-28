@@ -52,6 +52,11 @@ func (m cmem) setPtr(off int, p cmem) {
 	m.set32(off, uint32(p.addr(0)))
 }
 
+// clone is a copy of the bytes, for results that must not change with m.
+func (m cmem) clone() []byte {
+	return append([]byte(nil), m...)
+}
+
 func (m cmem) u16(off int) uint16 {
 	return *(*uint16)(m.ptr(off))
 }

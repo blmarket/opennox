@@ -57,9 +57,9 @@ func TestSub4D3C80(t *testing.T) {
 			}
 		}
 		require.Equal(t, m.ptr(0), ctest_sub_4D3C80(m.ptr(0)))
-		res = append(res, []byte(m))
+		res = append(res, m.clone())
 	}
-	require.Equal(t, "1bd222b2b983493b34bded30203243409bc9e083", hashResults(res...))
+	require.Equal(t, "213e81c1ffc10af5b824ef54db02b14c2940e46a", hashResults(res...))
 }
 
 func TestSub4D3FF0(t *testing.T) {
@@ -216,7 +216,7 @@ func TestNetNewPlayerMakePacket(t *testing.T) {
 			buf[i] = 0xEE
 		}
 		ctest_nox_xxx_netNewPlayerMakePacket_4DDA90(buf.ptr(0), pl.ptr(0))
-		res = append(res, []byte(buf))
+		res = append(res, buf.clone())
 	}
 	require.Equal(t, "142f69c6cf64d43acc027ab585a4a691c46b306b", hashResults(res...))
 }

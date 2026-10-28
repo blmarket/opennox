@@ -116,9 +116,9 @@ func TestBitArray(t *testing.T) {
 		res = append(res, ctest_sub_454000(m.addr(0), a2))
 		res = append(res, ctest_sub_453FA0(m.addr(0), a2, 1), ctest_sub_454000(m.addr(0), a2))
 		res = append(res, ctest_sub_453FA0(m.addr(0), a2, 0), ctest_sub_454000(m.addr(0), a2))
-		res = append(res, []byte(m))
+		res = append(res, m.clone())
 	}
-	require.Equal(t, "6bf2f13b0fe08ec5fea9b184f2293c09acc73347", hashResults(res...))
+	require.Equal(t, "e64eb4486b5b345419a92269fa8181a94698686e", hashResults(res...))
 }
 
 func TestGame2Drawables(t *testing.T) {

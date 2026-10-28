@@ -144,9 +144,9 @@ func TestTradeList(t *testing.T) {
 			a2 += 100
 		}
 		res = append(res, ctest_sub_4C1760(m.addr(0), a2))
-		res = append(res, ctest_sub_4C1710(m.addr(0), a2), []byte(m[4:140]))
+		res = append(res, ctest_sub_4C1710(m.addr(0), a2), m[4:140].clone())
 	}
-	require.Equal(t, "4b5bed98eafe2554a7122a0257a8146c633abe60", hashResults(res...))
+	require.Equal(t, "933b49cd38a3877806dbcfb297157c96747d0078", hashResults(res...))
 }
 
 func TestSub4C18E0(t *testing.T) {

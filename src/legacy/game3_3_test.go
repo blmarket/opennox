@@ -26,7 +26,7 @@ func TestSub4E4500(t *testing.T) {
 		a2, a3 := int32(r.Uint32()&r.Uint32()), int32(r.Uint32()&r.Uint32())
 		p := ctest_sub_4E4500(o.ptr(0), a2, a3, int32(seed%2))
 		require.Equal(t, o.ptr(560+4*32), p)
-		res = append(res, []byte(o[560:560+4*32]))
+		res = append(res, o[560:560+4*32].clone())
 	}
 	require.Equal(t, "8aab16add2682c62a7c4c75a6cb657f025e9d33e", hashResults(res...))
 }
