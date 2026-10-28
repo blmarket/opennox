@@ -1340,26 +1340,6 @@ int nox_server_mapRWWallMap_429B20(uint32_t* a1) {
 	return 1;
 }
 
-//----- (0042A0F0) --------------------------------------------------------
-int sub_42A0F0(int a1) {
-	int result; // eax
-
-	if ((int)*(unsigned char*)(a1 + 5) < *getMemIntPtr(0x5D4594, 741360)) {
-		*getMemU32Ptr(0x5D4594, 741360) = *(unsigned char*)(a1 + 5);
-	}
-	if ((int)*(unsigned char*)(a1 + 5) > *(int*)&dword_5d4594_741356) {
-		dword_5d4594_741356 = *(unsigned char*)(a1 + 5);
-	}
-	if ((int)*(unsigned char*)(a1 + 6) < *getMemIntPtr(0x5D4594, 741368)) {
-		*getMemU32Ptr(0x5D4594, 741368) = *(unsigned char*)(a1 + 6);
-	}
-	result = *(unsigned char*)(a1 + 6);
-	if (result > *(int*)&dword_5d4594_741364) {
-		dword_5d4594_741364 = *(unsigned char*)(a1 + 6);
-	}
-	return result;
-}
-
 //----- (0042A150) --------------------------------------------------------
 int sub_42A150(short a1, uint32_t* a2) {
 	int v2;                             // eax
@@ -3051,47 +3031,8 @@ void sub_42EDC0() {
 	}
 }
 
-//----- (00430AA0) --------------------------------------------------------
-int sub_430AA0(int a1) {
-	int result; // eax
-
-	result = a1 - 1;
-	if (a1 == 1) {
-		dword_5d4594_805820 = 1;
-		nox_xxx_useAudio_587000_80772 = 9;
-	} else {
-		result = a1 - 2;
-		if (a1 == 2) {
-			dword_5d4594_805820 = 2;
-			nox_xxx_useAudio_587000_80772 = 13;
-		} else {
-			dword_5d4594_805820 = 0;
-			nox_xxx_useAudio_587000_80772 = 5;
-		}
-	}
-	return result;
-}
-
-//----- (00430AF0) --------------------------------------------------------
-int nox_client_mousePriKey_430AF0() { return dword_5d4594_805820; }
-
-//----- (00430B00) --------------------------------------------------------
-int nox_xxx_cursor_430B00() { return nox_xxx_useAudio_587000_80772; }
-
 //----- (00430B10) --------------------------------------------------------
 void nox_client_setMousePos_430B10(int x, int y) { nox_client_changeMousePos_430A00(x, y, true); }
-
-//----- (00430B50) --------------------------------------------------------
-int sub_430B50(int a1, int a2, int a3, int a4) {
-	int result; // eax
-
-	dword_5d4594_3807140 = a1;
-	result = a4;
-	dword_5d4594_3807136 = a2;
-	dword_5d4594_3807116 = a3;
-	dword_5d4594_3807152 = a4;
-	return result;
-}
 
 //----- (00431270) --------------------------------------------------------
 void sub_431270() {
@@ -3179,37 +3120,6 @@ nox_screenParticle* nox_client_newScreenParticle_431540(int a1, int a2, int a3, 
 		p->field_40[3] = 3;
 	}
 	return p;
-}
-
-//----- (00431680) --------------------------------------------------------
-void nox_client_addScreenParticle_431680(nox_screenParticle* p) {
-	p->field_44 = nox_screenParticles_head;
-	p->field_48 = 0;
-	if (nox_screenParticles_head) {
-		nox_screenParticles_head->field_48 = p;
-	} else {
-		dword_5d4594_806052 = p;
-	}
-	nox_screenParticles_head = p;
-}
-
-//----- (004316C0) --------------------------------------------------------
-void sub_4316C0(nox_screenParticle* p) {
-	if (p == dword_5d4594_806052) {
-		dword_5d4594_806052 = p->field_48;
-	}
-
-	nox_screenParticle* v2 = p->field_44;
-	if (v2) {
-		v2->field_48 = p->field_48;
-	}
-
-	nox_screenParticle* v3 = p->field_48;
-	if (v3) {
-		v3->field_44 = p->field_44;
-	} else {
-		nox_screenParticles_head = p->field_44;
-	}
 }
 
 //----- (00431700) --------------------------------------------------------
@@ -3311,15 +3221,6 @@ int nox_xxx_cliToggleObsWindow_4357A0() {
 	return result;
 }
 
-//----- (00435F60) --------------------------------------------------------
-int sub_435F60() {
-	int result; // eax
-
-	result = 1 - dword_5d4594_811904;
-	dword_5d4594_811904 = 1 - dword_5d4594_811904;
-	return result;
-}
-
 //----- (00436550) --------------------------------------------------------
 int sub_436550() {
 	int v0; // eax
@@ -3371,53 +3272,6 @@ int nox_xxx_playerAnimCheck_4372B0() {
 			result = 0;
 		}
 	}
-	return result;
-}
-
-//----- (004372E0) --------------------------------------------------------
-int nox_xxx_clientIsObserver_4372E0() {
-	int result; // eax
-
-	if (dword_8531A0_2576 && *(uint32_t*)(dword_8531A0_2576 + 2092) == 1) {
-		result = (*(uint32_t*)(dword_8531A0_2576 + 3680) & 3) != 0;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (00437320) --------------------------------------------------------
-int sub_437320(int a1) {
-	int v1;            // eax
-	unsigned char* v2; // ecx
-	int v3;            // ecx
-	int v4;            // eax
-	int result;        // eax
-
-	v1 = 0;
-	v2 = getMemAt(0x587000, 87484);
-	do {
-		if (*(uint32_t*)(a1 + 96) <= *(int*)v2) {
-			break;
-		}
-		v2 += 4;
-		++v1;
-	} while ((int)v2 < (int)getMemAt(0x587000, 87496));
-	if (v1 > 2) {
-		v1 = 2;
-	}
-	v3 = *(uint32_t*)(a1 + 28) + 36;
-	v4 = 16 * v1;
-	if (*(int*)&dword_587000_87412 == -1) {
-		*(uint32_t*)(*(uint32_t*)(a1 + 28) + 76) = *getMemU32Ptr(0x5D4594, 814568 + v4);
-		*(uint32_t*)(v3 + 24) = *getMemU32Ptr(0x5D4594, 814564 + v4);
-		result = *getMemU32Ptr(0x5D4594, 814564 + v4);
-	} else {
-		*(uint32_t*)(*(uint32_t*)(a1 + 28) + 76) = *getMemU32Ptr(0x5D4594, 814560 + v4);
-		*(uint32_t*)(v3 + 24) = *getMemU32Ptr(0x5D4594, 814556 + v4);
-		result = *getMemU32Ptr(0x5D4594, 814556 + v4);
-	}
-	*(uint32_t*)(v3 + 48) = result;
 	return result;
 }
 
@@ -3558,18 +3412,6 @@ int sub_438C80(int a1, int a2) {
 	return 1;
 }
 
-//----- (00438DD0) --------------------------------------------------------
-int sub_438DD0(unsigned int a1, unsigned int a2) {
-	if (*(int*)&dword_587000_87412 == -1) {
-		if (a1 > 0xD8 && a1 < 0x258 && a2 > 0x1B && a2 < 0x1C3) {
-			return 1;
-		}
-	} else if (a1 > 0xE2 && a1 < 0x24E && a2 > 0x25 && a2 < 0x1B9) {
-		return 1;
-	}
-	return 0;
-}
-
 //----- (00438E30) --------------------------------------------------------
 int sub_438E30(uint32_t* a1, int a2) {
 	uint32_t* v1; // esi
@@ -3695,39 +3537,6 @@ int sub_439050(int a1, unsigned int a2, int* a3, unsigned int a4) {
 }
 
 // 439385: variable 'v2' is possibly undefined
-
-//----- (00439450) --------------------------------------------------------
-uint32_t* sub_439450(int a1, int a2, uint32_t* a3) {
-	uint32_t* result; // eax
-	int v4;           // ecx
-
-	result = a3;
-	*a3 = a1 - 65;
-	a3[1] = a2 - 20;
-	if (a1 - 65 + 130 > 600) {
-		*a3 = 470;
-	}
-	if (a2 - 20 + 120 > 451) {
-		a3[1] = 331;
-	}
-	if (dword_587000_87408 == 1) {
-		v4 = 55;
-		if (a3[1] >= 55) {
-			goto LABEL_10;
-		}
-	} else {
-		v4 = 27;
-		if (a3[1] >= 27) {
-			goto LABEL_10;
-		}
-	}
-	a3[1] = v4;
-LABEL_10:
-	if ((int)*a3 < 216) {
-		*a3 = 216;
-	}
-	return result;
-}
 
 //----- (00439D00) --------------------------------------------------------
 int sub_439D00(int* a1, int a2, unsigned int a3, int a4) {
@@ -3903,51 +3712,12 @@ char* sub_43AA70() {
 	return result;
 }
 
-//----- (0043AF30) --------------------------------------------------------
-int sub_43AF30() { return dword_5d4594_815052; }
-
-//----- (0043AF40) --------------------------------------------------------
-int sub_43AF40() { return nox_game_createOrJoin_815048; }
-
-//----- (0043AF80) --------------------------------------------------------
-int sub_43AF80() { return dword_5d4594_814548; }
-
-//----- (0043AF90) --------------------------------------------------------
-int sub_43AF90(int a1) {
-	int result; // eax
-
-	result = a1;
-	dword_5d4594_814548 = a1;
-	return result;
-}
-
-//----- (0043AFA0) --------------------------------------------------------
-void nox_client_setConnError_43AFA0(int a1) {
-	nox_client_connError_814552 = a1;
-	sub_43AF90(2);
-}
-
 //----- (0043B300) --------------------------------------------------------
 unsigned int nox_client_getServerAddr_43B300() {
 	unsigned int result; // eax
 
 	if (dword_5d4594_815056) {
 		result = inet_addr((const char*)((uint32_t)dword_5d4594_814624 + 12));
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (0043B320) --------------------------------------------------------
-int nox_client_getServerPort_43B320() { return dword_5d4594_815056 != 0 ? *getMemU32Ptr(0x5D4594, 814604) : 0; }
-
-//----- (0043B340) --------------------------------------------------------
-int sub_43B340() {
-	int result; // eax
-
-	if (dword_5d4594_815056) {
-		result = *(unsigned short*)((uint32_t)dword_5d4594_814624 + 163);
 	} else {
 		result = 0;
 	}

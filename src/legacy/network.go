@@ -153,7 +153,7 @@ func sub_43CF40() { Sub_43CF40() }
 func sub_43CF70() { Sub_43CF70() }
 
 func ClientGetServerPort() int {
-	return int(C.nox_client_getServerPort_43B320())
+	return int(nox_client_getServerPort_43B320())
 }
 
 func Sub_43AF90(v int) {

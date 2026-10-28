@@ -173,7 +173,7 @@ func NoxInputOnChar(c uint16) {
 	C.nox_xxx_onChar_488BD0(C.wchar2_t(c))
 }
 func Nox_xxx_clientIsObserver_4372E0() int {
-	return int(C.nox_xxx_clientIsObserver_4372E0())
+	return int(nox_xxx_clientIsObserver_4372E0())
 }
 func Sub_4675B0() int {
 	return int(C.sub_4675B0())
@@ -188,7 +188,7 @@ func Sub_47A260() int {
 	return int(C.sub_47A260())
 }
 func Nox_xxx_cursor_430B00() int {
-	return int(C.nox_xxx_cursor_430B00())
+	return int(nox_xxx_cursor_430B00())
 }
 func Sub_45D9B0() int {
 	return int(C.sub_45D9B0())

@@ -209,11 +209,11 @@ func Sub_4A0410(addr string, port int) bool {
 }
 
 func Sub_43B6D0() int {
-	return int(C.sub_43B6D0())
+	return int(sub_43B6D0())
 }
 
 func Sub_43AF80() int {
-	return int(C.sub_43AF80())
+	return int(sub_43AF80())
 }
 
 func Sub_4379C0() {

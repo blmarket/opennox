@@ -286,7 +286,7 @@ func Nox_xxx_parseSoundSetBin_424170(path string) int {
 }
 
 func Sub_43DC00() {
-	C.sub_43DC00()
+	sub_43DC00()
 }
 
 func Sub_44D960() {
