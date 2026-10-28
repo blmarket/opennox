@@ -196,7 +196,7 @@ func Nox_xxx_tile_486060() {
 }
 
 func Sub_461400() {
-	C.sub_461400()
+	sub_461400()
 }
 
 func Sub_461450() int {

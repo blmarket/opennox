@@ -274,28 +274,6 @@ unsigned int sub_40A3C0(unsigned int a1) {
 	return result;
 }
 
-//----- (0040A440) --------------------------------------------------------
-char* nox_xxx_gameSetServername_40A440(char* a1) {
-	char* result; // eax
-	char v2[16];  // [esp+0h] [ebp-10h]
-
-	result = a1;
-	if (a1) {
-		strncpy(v2, a1, 0xFu);
-		v2[15] = 0;
-		result = (char*)nox_strcmpi((const char*)getMemAt(0x5D4594, 1324), v2);
-		if (result) {
-			result = strncpy((char*)getMemAt(0x5D4594, 1324), v2, 0xFu);
-			*getMemU8Ptr(0x5D4594, 1339) = 0;
-			nox_server_gameSettingsUpdated = 1;
-		}
-	} else {
-		*getMemU8Ptr(0x5D4594, 1324) = 0;
-		nox_server_gameSettingsUpdated = 1;
-	}
-	return result;
-}
-
 //----- (0040A4C0) --------------------------------------------------------
 char* nox_xxx_serverOptionsGetServername_40A4C0() { return (char*)getMemAt(0x5D4594, 1324); }
 

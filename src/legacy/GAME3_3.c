@@ -5696,67 +5696,6 @@ LABEL_17:
 
 nox_server_netCodeCacheStruct nox_server_netCodeCache;
 
-//----- (004ECD90) --------------------------------------------------------
-int nox_server_netCodeCache_lookupObj_4ECD90(int a1) {
-	uint32_t* v1; // esi
-
-	if (nox_server_needInitNetCodeCache) {
-		nox_server_netCodeCache_initArray_4ECE50();
-	}
-	v1 = *(uint32_t**)&nox_server_netCodeCache.firstUsedObject;
-	if (!*(uint32_t*)&nox_server_netCodeCache.firstUsedObject) {
-		return 0;
-	}
-	while (*(uint32_t*)(*v1 + 36) != a1) { // Search for netCode/objectCode/extent in cache
-		v1 = (uint32_t*)v1[2];
-		if (!v1) {
-			return 0;
-		}
-	}
-	sub_4ECE10(&nox_server_netCodeCache.firstUsedObject, (int)v1);
-	sub_4ECDE0(&nox_server_netCodeCache.firstUsedObject, (int)v1);
-	return *v1;
-}
-
-//----- (004ECE50) --------------------------------------------------------
-int nox_server_netCodeCache_initArray_4ECE50() {
-	unsigned char* v0; // esi
-	int result;        // eax
-
-	v0 = &nox_server_netCodeCache.objArray[0]; // actually start of the array! size=234-44=(192/12)=16
-	nox_server_netCodeCache.firstUsedObject = 0;
-	nox_server_netCodeCache.lastUsedObject = 0;
-	nox_server_netCodeCache.firstFreeObject = 0;
-	nox_server_netCodeCache.lastFreeObject = 0;
-	do {
-		result = sub_4ECDE0(&nox_server_netCodeCache.firstFreeObject, (int)v0);
-		v0 += 12;
-	} while ((int)v0 < &nox_server_netCodeCache.firstUsedObject);
-	nox_server_needInitNetCodeCache = 0;
-	return result;
-}
-
-//----- (004ECEA0) --------------------------------------------------------
-int nox_server_netCodeCache_addObj_4ECEA0(int a1) {
-	int* v1;    // eax
-	int v2;     // esi
-	int result; // eax
-	int v4;     // [esp-8h] [ebp-8h]
-
-	v1 = (int*)nox_server_netCodeCache_nextUnused_4ECEF0();
-	if (v1) {
-		*v1 = a1;
-		result = sub_4ECDE0(&nox_server_netCodeCache.firstUsedObject, (int)v1);
-	} else {
-		v2 = nox_server_netCodeCache.lastUsedObject;
-		v4 = nox_server_netCodeCache.lastUsedObject;
-		nox_server_netCodeCache.lastUsedObject->value = a1;
-		sub_4ECE10(&nox_server_netCodeCache.firstUsedObject, v4);
-		result = sub_4ECDE0(&nox_server_netCodeCache.firstUsedObject, v2);
-	}
-	return result;
-}
-
 //----- (004ECF10) --------------------------------------------------------
 int sub_4ECF10(int a1) {
 	int result = nox_server_getFirstObject_4DA790();
@@ -5794,50 +5733,6 @@ int sub_4ECF10(int a1) {
 	}
 
 	return obj;
-}
-
-//----- (004ECFA0) --------------------------------------------------------
-int sub_4ECFA0(nox_object_t* a1) {
-	int result;   // eax
-	uint32_t* v2; // esi
-
-	result = nox_server_needInitNetCodeCache;
-	if (!nox_server_needInitNetCodeCache) {
-		v2 = *(uint32_t**)&nox_server_netCodeCache.firstUsedObject;
-		if (*(uint32_t*)&nox_server_netCodeCache.firstUsedObject) {
-			result = a1;
-			while (*v2 != a1) {
-				v2 = (uint32_t*)v2[2];
-				if (!v2) {
-					return result;
-				}
-			}
-			sub_4ECE10(&nox_server_netCodeCache.firstUsedObject, (int)v2);
-			result = sub_4ECDE0(&nox_server_netCodeCache.firstFreeObject, (int)v2);
-		}
-	}
-	return result;
-}
-
-//----- (004ECFE0) --------------------------------------------------------
-int sub_4ECFE0() {
-	int result; // eax
-	int v1;     // esi
-	int v2;     // edi
-
-	result = nox_server_needInitNetCodeCache;
-	if (!nox_server_needInitNetCodeCache) {
-		v1 = *(uint32_t*)&nox_server_netCodeCache.firstUsedObject;
-		if (*(uint32_t*)&nox_server_netCodeCache.firstUsedObject) {
-			do {
-				v2 = *(uint32_t*)(v1 + 8);
-				sub_4ECE10(&nox_server_netCodeCache.firstUsedObject, v1);
-				result = sub_4ECDE0(&nox_server_netCodeCache.firstFreeObject, v1);
-				v1 = v2;
-			} while (v2);
-		}
-	}
-	return result;
 }
 
 //----- (004ED020) --------------------------------------------------------

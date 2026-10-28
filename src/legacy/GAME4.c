@@ -4497,23 +4497,6 @@ int nox_xxx_mapgenMakeScript_502790(FILE* a1, char* a2) {
 	return result;
 }
 
-//----- (005029A0) --------------------------------------------------------
-int sub_5029A0(char* a1) {
-	int v1; // edi
-	int i;  // esi
-
-	v1 = 0;
-	if (*(int*)&dword_5d4594_1599596 <= 0) {
-		return -1;
-	}
-	for (i = 0; nox_strcmpi(a1, (const char*)(i + dword_5d4594_1599576)); i += sizeof(nox_mapgen_prefabIndex_t)) {
-		if (++v1 >= *(int*)&dword_5d4594_1599596) {
-			return -1;
-		}
-	}
-	return v1;
-}
-
 //----- (00502A50) --------------------------------------------------------
 int sub_502A50(char* a1) {
 	int result; // eax

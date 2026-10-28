@@ -1641,18 +1641,6 @@ int sub_452FE0(int a1, int a2) {
 	return sub_486350(a1 + 248, v2);
 }
 
-//----- (00453080) --------------------------------------------------------
-int sub_453080(char a1) {
-	int result; // eax
-
-	if (dword_5d4594_1045460) {
-		result = sub_453690(1 << a1);
-	} else {
-		result = sub_453660(1 << a1);
-	}
-	return result;
-}
-
 //----- (004532E0) --------------------------------------------------------
 uint32_t* sub_4532E0() {
 	int v0;           // esi
@@ -1823,29 +1811,6 @@ char* sub_453600() { return (char*)getMemAt(0x5D4594, 1045452); }
 
 //----- (00453610) --------------------------------------------------------
 int sub_453610() { return *getMemU32Ptr(0x5D4594, 1045456); }
-
-//----- (00453660) --------------------------------------------------------
-int sub_453660(int a1) {
-	int v1; // ecx
-	int v2; // edx
-	int v3; // eax
-
-	v1 = a1;
-	v2 = 0;
-	if (a1 > 0) {
-		do {
-			v3 = v1 >> 8;
-			if (v1 >> 8 > 0) {
-				v1 >>= 8;
-			}
-			++v2;
-		} while (v3 > 0);
-	}
-	return ((unsigned char)v1 & getMemByte(0x5D4594, 1045451 + v2)) != 0;
-}
-
-//----- (00453690) --------------------------------------------------------
-int sub_453690(int a1) { return (a1 & *getMemU32Ptr(0x5D4594, 1045456)) != 0; }
 
 //----- (004536B0) --------------------------------------------------------
 int sub_4536B0(uint32_t* a1) {
@@ -5044,17 +5009,6 @@ int sub_45D500(int a1) {
 		if (!result) {
 			result = nox_window_set_hidden(nox_win_unk1, 1);
 		}
-	}
-	return result;
-}
-
-//----- (0045D550) --------------------------------------------------------
-uint32_t* sub_45D550(uint32_t* a1) {
-	uint32_t* result; // eax
-
-	result = a1;
-	if (a1) {
-		result = (uint32_t*)nox_client_wndGetPosition_46AA60(*(uint32_t**)&dword_5d4594_1046952, a1, a1 + 1);
 	}
 	return result;
 }

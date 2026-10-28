@@ -54,7 +54,6 @@ int nox_xxx_loadGuides_427070();
 void sub_41CAC0(char* a1, void* a2);
 
 wchar2_t* nox_xxx_guiServerOptionsGetGametypeName_4573C0(short mode);
-void nox_xxx_mapSwitchLevel_4D12E0_tileFree();
 */
 import "C"
 import (
@@ -388,7 +387,7 @@ func Sub_49FF20() {
 	C.sub_49FF20()
 }
 func Sub_445450() {
-	C.sub_445450()
+	sub_445450()
 }
 func Sub_45DB90() {
 	C.sub_45DB90()
@@ -675,7 +674,7 @@ func Sub_500510(a1 string) {
 	C.sub_500510(internCStr(a1))
 }
 func Nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
-	C.nox_xxx_mapSwitchLevel_4D12E0_tileFree()
+	nox_xxx_mapSwitchLevel_4D12E0_tileFree()
 }
 func Sub_57A1E0(a1 *server.Settings2, a2 string, a3 unsafe.Pointer, a4 int, a5 noxflags.GameFlag) {
 	C.sub_57A1E0((*C.int)(unsafe.Pointer(a1)), internCStr(a2), (*C.int)(a3), C.char(a4), C.short(a5))

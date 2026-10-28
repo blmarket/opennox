@@ -1338,18 +1338,6 @@ int sub_4D12A0(int a1) {
 	return 1;
 }
 
-void nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
-	for (int j = 0; j < ptr_5D4594_2650668_cap * 44; j += 44) {
-		for (int k = 0; k < ptr_5D4594_2650668_cap; k++) {
-			*(uint8_t*)((uint32_t)(ptr_5D4594_2650668[k]) + j) = 0;
-			*(uint32_t*)((uint32_t)(ptr_5D4594_2650668[k]) + j + 4) = 255;
-			*(uint32_t*)((uint32_t)(ptr_5D4594_2650668[k]) + j + 24) = 255;
-			nox_xxx_tileFreeTile_422200((uint32_t)(ptr_5D4594_2650668[k]) + j + 4);
-			nox_xxx_tileFreeTile_422200((uint32_t)(ptr_5D4594_2650668[k]) + j + 24);
-		}
-	}
-}
-
 //----- (004D15C0) --------------------------------------------------------
 void sub_4D15C0() { *getMemU32Ptr(0x5D4594, 1548508) = 0; }
 

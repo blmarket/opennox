@@ -435,22 +435,6 @@ void sub_4417E0(wchar2_t* a1, const char* a2) {
 }
 // 4417E0: using guessed type char var_C0[64];
 
-//----- (00445450) --------------------------------------------------------
-wchar2_t* sub_445450() {
-	unsigned char* v0; // esi
-	wchar2_t* result;   // eax
-
-	v0 = getMemAt(0x5D4594, 824440);
-	do {
-		result = nox_wcscpy((wchar2_t*)v0 - 318, (const wchar2_t*)getMemAt(0x5D4594, 825740));
-		*(uint32_t*)v0 = 0;
-		v0[4] = 0;
-		v0 += 644;
-	} while ((int)v0 < (int)getMemAt(0x5D4594, 826372));
-	dword_5d4594_825736 = 0;
-	return result;
-}
-
 //----- (00445530) --------------------------------------------------------
 int nox_xxx_drawMessageLines_445530() {
 	int v1;             // ebp

@@ -1178,27 +1178,6 @@ int sub_48E480(nox_chat_bubble_t* a1, nox_chat_bubble_t* a2) {
 	return v3 - v2 < v2 + a2->x + a2->width && v4 > a2->x - v2 && v7 < v2 + v8 + a2->height && v5 > v8 - v2;
 }
 
-//----- (0048E530) --------------------------------------------------------
-int sub_48E530(int a1, int a2) {
-	int v2; // edi
-	int v3; // eax
-
-	if (a1 >= nox_win_width / 3) {
-		v3 = (a1 >= 2 * nox_win_width / 3) - 1;
-		LOBYTE(v3) = v3 & 0xE0;
-		v2 = v3 + 64;
-	} else {
-		v2 = 16;
-	}
-	if (a2 < nox_win_height / 3) {
-		return v2 | 1;
-	}
-	if (a2 >= 2 * nox_win_height / 3) {
-		return v2 | 4;
-	}
-	return v2 | 2;
-}
-
 //----- (0048E5C0) --------------------------------------------------------
 int sub_48E5C0(nox_chat_bubble_t* a1, int a2, int a3) {
 	int v3;       // edx
@@ -3322,29 +3301,6 @@ int4* sub_49F780(int xLeft, int a2) {
 									  nox_draw_curDrawData_3799572->clip.max_y - nox_draw_curDrawData_3799572->clip.min_y);
 }
 
-//----- (0049F860) --------------------------------------------------------
-int sub_49F860() {
-	int result; // eax
-
-	result = dword_5d4594_1305748;
-	if (dword_5d4594_1305748) {
-		nox_draw_curDrawData_3799572->flag_0 = *getMemU32Ptr(0x5D4594, 1305772);
-		nox_rect* v1 = &nox_draw_curDrawData_3799572->clip;
-		v1->min_x = *getMemU32Ptr(0x5D4594, 1305756);
-		v1->min_y = *getMemU32Ptr(0x5D4594, 1305760);
-		v1->max_x = *getMemU32Ptr(0x5D4594, 1305764);
-		v1->max_y = *getMemU32Ptr(0x5D4594, 1305768);
-		nox_rect* v2 = &nox_draw_curDrawData_3799572->rect2;
-		v2->min_x = *getMemU32Ptr(0x5D4594, 1305732);
-		v2->min_y = *getMemU32Ptr(0x5D4594, 1305736);
-		result = *getMemU32Ptr(0x5D4594, 1305740);
-		v2->max_x = *getMemU32Ptr(0x5D4594, 1305740);
-		v2->max_y = *getMemU32Ptr(0x5D4594, 1305744);
-		dword_5d4594_1305748 = 0;
-	}
-	return result;
-}
-
 //----- (0049FDB0) --------------------------------------------------------
 void sub_49FDB0(int a1) {
 	unsigned char* v1; // ebx
@@ -3548,27 +3504,6 @@ int nox_wol_servers_addResult_4A0030(nox_gui_server_ent_t* srv) {
 		return sub_425790(&nox_gui_wol_servers_list, rec);
 	default:
 		return 0;
-	}
-}
-
-//----- (004A0290) --------------------------------------------------------
-void nox_wol_servers_sortBtnHandler_4A0290(int id) {
-	switch (id - 10047) {
-	case 0:
-		nox_wol_servers_sorting_166704 = (nox_wol_servers_sorting_166704 == 0) + 0;
-		break;
-	case 1:
-		nox_wol_servers_sorting_166704 = (nox_wol_servers_sorting_166704 == 2) + 2;
-		break;
-	case 2:
-		nox_wol_servers_sorting_166704 = (nox_wol_servers_sorting_166704 == 4) + 4;
-		break;
-	case 3:
-		nox_wol_servers_sorting_166704 = (nox_wol_servers_sorting_166704 == 6) + 6;
-		break;
-	case 4:
-		nox_wol_servers_sorting_166704 = (nox_wol_servers_sorting_166704 == 8) + 8;
-		break;
 	}
 }
 

@@ -401,7 +401,7 @@ func Nox_xxx_unitRemoveChild_4EC470(a1 *server.Object) {
 	nox_xxx_unitRemoveChild_4EC470(asObjectC(a1))
 }
 func Sub_4ECFA0(a1 *server.Object) {
-	C.sub_4ECFA0(asObjectC(a1))
+	sub_4ECFA0(asObjectC(a1))
 }
 func Sub_511DE0(a1 *server.Object) {
 	sub_511DE0(asObjectC(a1))

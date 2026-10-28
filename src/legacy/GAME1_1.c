@@ -3489,26 +3489,6 @@ nox_tile_t* nox_xxx_tileListAddNewSubtile_422160(int a1, int a2, int a3, int a4)
 	return result;
 }
 
-//----- (00422200) --------------------------------------------------------
-int nox_xxx_tileFreeTile_422200(int a1p) {
-	nox_tile_t* a1 = (nox_tile_t*)a1p;
-	nox_tile_t* result; // eax
-	nox_tile_t* v2;     // esi
-
-	result = a1->next;
-	if (result) {
-		do {
-			v2 = result->next;
-			nox_xxx_tileFreeTileOne_4221E0(result);
-			result = v2;
-		} while (v2);
-		a1->next = 0;
-	} else {
-		a1->next = 0;
-	}
-	return (int)result;
-}
-
 //----- (00422230) --------------------------------------------------------
 int nox_server_mapRWFloorMap_422230(int a1) {
 	int v2;             // ecx

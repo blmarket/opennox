@@ -365,56 +365,6 @@ int nox_xxx_buttonFindFirstEmptySlot_461250() {
 	return -1;
 }
 
-//----- (004612A0) --------------------------------------------------------
-int sub_4612A0() {
-	int result;  // eax
-	uint32_t* i; // ecx
-
-	result = 0;
-	for (i = (uint32_t*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 +
-						 40 * *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200));
-		 *i; i += 2) {
-		if (++result >= 5) {
-			return -1;
-		}
-	}
-	return result;
-}
-
-//----- (004612D0) --------------------------------------------------------
-int nox_xxx_buttonHaveSpellInBarMB_4612D0(int a1) {
-	int v1;       // edx
-	int v2;       // eax
-	uint32_t* v3; // ecx
-
-	v1 = *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200);
-	do {
-		v2 = 0;
-		v3 = (uint32_t*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 40 * v1);
-		do {
-			if (*v3 == a1) {
-				return 1;
-			}
-			++v2;
-			v3 += 2;
-		} while (v2 < 5);
-		if (++v1 >= 5) {
-			v1 = 0;
-		}
-	} while (v1 != *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200));
-	return 0;
-}
-
-//----- (00461320) --------------------------------------------------------
-void nox_xxx_buttonSetImgMB_461320(int a1, uint32_t* a2) {
-	if (a2) {
-		if (a1 >= 0 && a1 < 5) {
-			nox_client_wndGetPosition_46AA60(
-				*(uint32_t**)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 4 * a1 + 212), a2, a2 + 1);
-		}
-	}
-}
-
 //----- (00461360) --------------------------------------------------------
 int sub_461360(int a1) {
 	int v1;     // edx
@@ -441,27 +391,6 @@ int sub_461360(int a1) {
 			v2 = 0;
 		}
 	} while (v2 != v3);
-	return result;
-}
-
-//----- (00461400) --------------------------------------------------------
-int sub_461400() {
-	int i;      // esi
-	int result; // eax
-	int v2;     // ecx
-
-	for (i = 0; i < 40; i += 8) {
-		result = i;
-		v2 = 5;
-		do {
-			*(uint32_t*)(result + (uint32_t)nox_xxx_aClosewoodengat_587000_133480) =
-				*getMemU32Ptr(0x5D4594, 1047564 + result);
-			*(uint8_t*)(result + (uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 4) =
-				getMemByte(0x5D4594, 1047568 + result);
-			result += 40;
-			--v2;
-		} while (v2);
-	}
 	return result;
 }
 

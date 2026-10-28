@@ -471,7 +471,7 @@ func Sub_4E4F80() {
 	C.sub_4E4F80()
 }
 func Sub_4ECFE0() {
-	C.sub_4ECFE0()
+	sub_4ECFE0()
 }
 func Sub_511E20() {
 	sub_511E20()

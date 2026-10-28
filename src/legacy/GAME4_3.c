@@ -9135,22 +9135,6 @@ int nox_xxx_mapGenEdge_543EB0(int a1, int a2) {
 	return result;
 }
 
-//----- (00544020) --------------------------------------------------------
-int sub_544020(char* a1) {
-	int v1;     // eax
-	int result; // eax
-
-	dword_5d4594_2489436 = 0;
-	if (nox_strcmpi("NONE", a1)) {
-		v1 = sub_543FB0(a1);
-		result = nox_xxx_tileCheckByte3_544070(v1);
-	} else {
-		dword_5d4594_3835356 = 255;
-		result = 1;
-	}
-	return result;
-}
-
 //----- (00544310) --------------------------------------------------------
 int nox_xxx_tileSubtile_544310(float2* a1) {
 	double v1;  // st7

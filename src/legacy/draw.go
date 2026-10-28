@@ -531,7 +531,7 @@ func Sub_49F780(a1 int, a2 int) {
 	C.sub_49F780(C.int(a1), C.int(a2))
 }
 func Sub_49F860() {
-	C.sub_49F860()
+	sub_49F860()
 }
 func Nox_xxx_drawEnergyBolt_499710(a1 int, a2 int, a3 int, a4 int) {
 	C.nox_xxx_drawEnergyBolt_499710(C.int(a1), C.int(a2), C.short(a3), C.int(a4))

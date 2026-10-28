@@ -32,7 +32,7 @@ func Nox_xxx_getServerSubFlags_409E60() uint32 {
 	return uint32(nox_xxx_getServerSubFlags_409E60())
 }
 func Nox_xxx_gameSetServername_40A440(a1 string) {
-	C.nox_xxx_gameSetServername_40A440(internCStr(a1))
+	nox_xxx_gameSetServername_40A440(internCStr(a1))
 }
 func Nox_xxx_sysopSetPass_40A610(a1 string) {
 	C.nox_xxx_sysopSetPass_40A610(internWStr(a1))

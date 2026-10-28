@@ -669,27 +669,6 @@ int nox_xxx_protect_56FC50(int a1, const nox_object_t* object) {
 }
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056FCE0) --------------------------------------------------------
-int nox_xxx_playerAwardSpellProtectionCRC_56FCE0(int a1, int a2, int a3) {
-	int result;   // eax
-	nox_protection_t* v4; // eax
-	nox_protection_t* v5; // esi
-
-	result = a1;
-	if (a1 >= 657757279) {
-		v4 = sub_56F590(a1);
-		v5 = v4;
-		if (v4) {
-			dword_5d4594_2516328 ^= v4->value;
-			result = dword_5d4594_2516348 ^ (dword_5d4594_2516348 ^ v4->value | sub_56FCB0(a2, a3));
-			v5->value = result;
-			dword_5d4594_2516328 ^= result;
-		} else {
-			nullsub_31(1);
-		}
-	}
-	return result;
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056FD50) --------------------------------------------------------

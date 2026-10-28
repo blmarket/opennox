@@ -4615,27 +4615,6 @@ float2* sub_51D3F0(float2* a1, float2* a2) {
 	return result;
 }
 
-//----- (0051D4D0) --------------------------------------------------------
-int nox_xxx_tileGetDefByName_51D4D0(char* a1) {
-	int v1 = 0;
-	for (int i = 0; i < 176; i++) {
-		nox_tileDef_t* p = &nox_tile_defs_arr[i];
-		if (!nox_strcmpi(&p->name[0], a1)) {
-			v1 = 1;
-			*getMemU32Ptr(0x973F18, 35912) = i;
-		}
-	}
-	if (!nox_strcmpi(a1, "NONE")) {
-		*getMemU32Ptr(0x973F18, 35912) = 255;
-		return 1;
-	}
-	if (v1) {
-		return 1;
-	}
-	*getMemU32Ptr(0x973F18, 35912) = 0;
-	return 0;
-}
-
 //----- (0051D540) --------------------------------------------------------
 int nox_xxx_tileCheckImage_51D540(int a1) {
 	int result; // eax
