@@ -86,8 +86,9 @@ func TestImportantMsgsAck(t *testing.T) {
 		var units testMems
 		for _, m := range msgs {
 			m.set8(251, uint8(0x30+r.IntN(5)))
-			m.set32(168, r.Uint32()&0xF)
-			m.set32(176, r.Uint32()&0xF)
+			// (With the bit 31 of the player excluded by a target of -1.)
+			m.set32(168, r.Uint32()&0x8000000F)
+			m.set32(176, r.Uint32()&0x8000000F)
 			m.set8(250, []uint8{0xFF, 0, 1, 2, 0x80, 0x81, 0x83}[r.IntN(7)])
 			for k := 0; k < 4; k++ {
 				m.set32(4+4*k, uint32(r.IntN(3)))
@@ -102,7 +103,7 @@ func TestImportantMsgsAck(t *testing.T) {
 		h1, t1 := linkList(msgs, 408, 412)
 		head.set32(0, h1)
 		tail.set32(0, t1)
-		mask.set32(0, r.Uint32()&0xF)
+		mask.set32(0, r.Uint32()&0x8000000F)
 		switch k := r.IntN(4); k {
 		case 0:
 			res = append(res, ctest_sub_4E55F0(uint8(r.IntN(4))))
@@ -124,7 +125,7 @@ func TestImportantMsgsAck(t *testing.T) {
 		}
 		res = append(res, units.words(), freeOrder(h, msgs))
 	}
-	require.Equal(t, "c8f011b8b45e04b8685f28619a24e7586042decc", hashResults(res...))
+	require.Equal(t, "3730f14315d223a573d48ea5b4dbbac99c88ad92", hashResults(res...))
 }
 
 func TestScreenParticleFree(t *testing.T) {
