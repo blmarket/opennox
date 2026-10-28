@@ -51,7 +51,7 @@ func Sub_41EC30() {
 }
 
 func Sub_446490(v int) {
-	C.sub_446490(C.int(v))
+	sub_446490(C.int(v))
 }
 
 func Nox_xxx_guiServerOptionsHide_4597E0(v int) {

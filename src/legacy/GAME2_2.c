@@ -4881,33 +4881,6 @@ int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2) {
 }
 // 488870: using guessed type wchar2_t var_200[256];
 
-//----- (00488B60) --------------------------------------------------------
-int sub_488B60() {
-	int** v0; // eax
-
-	v0 = (int**)calloc(1, sizeof(int*));
-	if (v0) {
-		dword_5d4594_1193348 = v0;
-		// sub_570142(*(uint32_t***)&dword_5d4594_1193348, 11);
-	} else {
-		dword_5d4594_1193348 = 0;
-		// sub_570142(0, 11);
-	}
-	return 1;
-}
-
-//----- (00488BA0) --------------------------------------------------------
-int sub_488BA0() {
-	void* v0; // esi
-
-	v0 = *(void**)&dword_5d4594_1193348;
-	if (dword_5d4594_1193348) {
-		free(v0);
-	}
-	dword_5d4594_1193348 = 0;
-	return 1;
-}
-
 //----- (00488BD0) --------------------------------------------------------
 void nox_xxx_onChar_488BD0(unsigned short a1) {
 	nox_entryField_data* v2; // esi

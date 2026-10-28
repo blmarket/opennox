@@ -2718,59 +2718,6 @@ int sub_420360(char* a1, uint16_t* a2) {
 //----- (004207E0) --------------------------------------------------------
 int sub_4207E0() { return *getMemU32Ptr(0x5D4594, 534812); }
 
-//----- (00420C40) --------------------------------------------------------
-nox_polygon_point_remap_t* sub_420C40(int a1, int a2) {
-	nox_polygon_point_remap_t* result; // eax
-
-	result = calloc(1, sizeof(nox_polygon_point_remap_t));
-	if (result) {
-		result->ind = a1;
-		result->file_ind = a2;
-		result->next = (nox_polygon_point_remap_t*)dword_5d4594_588068;
-		dword_5d4594_588068 = result;
-	}
-	return result;
-}
-
-//----- (00420C70) --------------------------------------------------------
-nox_polygon_point_remap_t* sub_420C70() {
-	nox_polygon_point_remap_t* result; // eax
-	nox_polygon_point_remap_t* v1;     // esi
-
-	result = *(nox_polygon_point_remap_t**)&dword_5d4594_588068;
-	if (dword_5d4594_588068) {
-		do {
-			v1 = result->next;
-			free(result);
-			result = v1;
-		} while (v1);
-		dword_5d4594_588068 = 0;
-	} else {
-		dword_5d4594_588068 = 0;
-	}
-	return result;
-}
-
-//----- (00420D40) --------------------------------------------------------
-unsigned int* nox_xxx_polygonSetAngle_420D40(int a1, int a2, unsigned int a3, int a4) {
-	bool v4;              // cf
-	unsigned int* result; // eax
-
-	if (a4) {
-		sub_420C40(a3, a4);
-	}
-	v4 = a3 < *(int*)&nox_xxx_polygonNextAngle_587000_60356;
-	result = getMemUintPtr(0x5D4594, 535844 + 16 * a3);
-	*result = a3;
-	if (!v4) {
-		nox_xxx_polygonNextAngle_587000_60356 = a3 + 1;
-	}
-	*getMemU32Ptr(0x5D4594, 535848 + 16 * a3) = a1;
-	*getMemU32Ptr(0x5D4594, 535852 + 16 * a3) = a2;
-	*getMemU32Ptr(0x5D4594, 535856 + 16 * a3) = 1;
-	return result;
-}
-
 //----- (00420DA0) --------------------------------------------------------
 unsigned int* sub_420DA0(float a1, float a2) {
 	int* v2;              // eax
@@ -2830,37 +2777,6 @@ int sub_420E80(float a1, float a2, float a3) {
 		} while (v5);
 	}
 	return v3;
-}
-
-//----- (00421430) --------------------------------------------------------
-void* sub_421430() {
-	unsigned char* v0; // esi
-	void* result;      // eax
-
-	v0 = getMemAt(0x5D4594, 552476);
-	for (int i = 0; i < 255; i++) {
-		if (*((uint32_t*)v0 - 27)) {
-			if (*getMemU32Ptr(0x5D4594, 588076)) {
-				free(*((void**)v0 - 27));
-			}
-			*((uint32_t*)v0 - 27) = 0;
-		}
-		result = *(void**)v0;
-		if (*(uint32_t*)v0) {
-			if (*getMemU32Ptr(0x5D4594, 588076)) {
-				free(*(void**)v0);
-			}
-			*(uint32_t*)v0 = 0;
-		}
-		*((uint16_t*)v0 + 10) = 0;
-		*((uint32_t*)v0 - 7) = 0;
-		*((uint32_t*)v0 + 2) = -1;
-		*((uint32_t*)v0 + 4) = -1;
-		*((uint32_t*)v0 - 6) = 0;
-		v0 += 140;
-	}
-	nox_xxx_polygonNextIdx_587000_60352 = 1;
-	return result;
 }
 
 //----- (00421030) --------------------------------------------------------

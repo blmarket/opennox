@@ -607,50 +607,6 @@ uint32_t* sub_410390(int a1, int a2, int a3) {
 	return result;
 }
 
-//----- (00410730) --------------------------------------------------------
-nox_wall_secret_t* sub_410730() {
-	nox_wall_secret_t* result; // eax
-	nox_wall_secret_t* v1;     // esi
-
-	result = dword_5d4594_251560;
-	if (dword_5d4594_251560) {
-		do {
-			v1 = result->next;
-			free(result);
-			result = v1;
-		} while (v1);
-		dword_5d4594_251560 = 0;
-	} else {
-		dword_5d4594_251560 = 0;
-	}
-	return result;
-}
-
-//----- (004107A0) --------------------------------------------------------
-int* sub_4107A0(void* lpMem) {
-	int* result; // eax
-	int* v2;     // esi
-
-	result = dword_5d4594_251560;
-	v2 = 0;
-	if (dword_5d4594_251560) {
-		while (result != lpMem) {
-			v2 = result;
-			result = (int*)nox_xxx_wallSecretNext_410790(result);
-			if (!result) {
-				return result;
-			}
-		}
-		if (result == dword_5d4594_251560) {
-			dword_5d4594_251560 = nox_xxx_wallSecretNext_410790(result);
-		} else {
-			*v2 = nox_xxx_wallSecretNext_410790(result);
-		}
-		free(lpMem);
-	}
-	return result;
-}
-
 //----- (00410F60) --------------------------------------------------------
 int nox_xxx_tileAlloc_410F60_init() {
 	ptr_5D4594_2650668 = calloc(ptr_5D4594_2650668_cap, sizeof(void*));

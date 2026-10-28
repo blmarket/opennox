@@ -3475,60 +3475,6 @@ void nox_xxx_updateUnitBuffs_4FF620(nox_object_t* a1p) {
 	}
 }
 
-//----- (00500540) --------------------------------------------------------
-char* nox_xxx_journalQuestSet_500540(char* a1, int a2) {
-	char* result;           // eax
-	nox_journalQuest_t* v3; // edx
-
-	result = nox_xxx_scriptGetJournal_5005E0(a1);
-	if (result) {
-		((nox_journalQuest_t*)result)->value = a2;
-	} else {
-		result = (char*)calloc(1, sizeof(nox_journalQuest_t));
-		v3 = (nox_journalQuest_t*)result;
-		if (result) {
-			strcpy(v3->name, (const char*)getMemAt(0x5D4594, 1570140));
-			v3->type = 0;
-			v3->value = a2;
-			v3->prev = 0;
-			v3->next = (nox_journalQuest_t*)dword_5d4594_1570272;
-			result = *(char**)&dword_5d4594_1570272;
-			if (dword_5d4594_1570272) {
-				((nox_journalQuest_t*)dword_5d4594_1570272)->prev = v3;
-			}
-			dword_5d4594_1570272 = (uint32_t)v3;
-		}
-	}
-	return result;
-}
-
-//----- (005006B0) --------------------------------------------------------
-char* nox_xxx_journalQuestSetBool_5006B0(char* a1, int a2) {
-	char* result;           // eax
-	nox_journalQuest_t* v3; // edx
-
-	result = nox_xxx_scriptGetJournal_5005E0(a1);
-	if (result) {
-		((nox_journalQuest_t*)result)->value = a2;
-	} else {
-		result = (char*)calloc(1, sizeof(nox_journalQuest_t));
-		v3 = (nox_journalQuest_t*)result;
-		if (result) {
-			strcpy(v3->name, (const char*)getMemAt(0x5D4594, 1570140));
-			v3->type = 1;
-			v3->value = a2;
-			v3->prev = 0;
-			v3->next = (nox_journalQuest_t*)dword_5d4594_1570272;
-			result = *(char**)&dword_5d4594_1570272;
-			if (dword_5d4594_1570272) {
-				((nox_journalQuest_t*)dword_5d4594_1570272)->prev = v3;
-			}
-			dword_5d4594_1570272 = (uint32_t)v3;
-		}
-	}
-	return result;
-}
-
 //----- (00500770) --------------------------------------------------------
 double sub_500770(char* a1) {
 	char* v1;      // eax
@@ -3541,26 +3487,6 @@ double sub_500770(char* a1) {
 		result = 0.0;
 	}
 	return result;
-}
-
-//----- (00500790) --------------------------------------------------------
-void sub_500790(void* lpMem) {
-	nox_journalQuest_t* q = lpMem;
-	nox_journalQuest_t* v1; // ecx
-	nox_journalQuest_t* v2; // ecx
-
-	v1 = q->prev;
-	if (v1) {
-		v1->next = q->next;
-	}
-	v2 = q->next;
-	if (v2) {
-		v2->prev = q->prev;
-	}
-	if (lpMem == *(void**)&dword_5d4594_1570272) {
-		dword_5d4594_1570272 = (uint32_t)q->next;
-	}
-	free(lpMem);
 }
 
 //----- (005007E0) --------------------------------------------------------
@@ -4933,30 +4859,6 @@ int nox_xxx_tileInit_504150(int a1, int a2) {
 	return 1;
 }
 
-//----- (00504290) --------------------------------------------------------
-uint32_t* sub_504290(char a1, char a2) {
-	nox_dblLinkedList* result; // eax
-	nox_dblLinkedList* v3;     // esi
-	nox_wall_t* v4;            // eax
-
-	result = calloc(1, sizeof(nox_dblLinkedList));
-	v3 = result;
-	if (result) {
-		result->prev = 0;
-		result->next = dword_5d4594_1599532;
-		if (dword_5d4594_1599532) {
-			((nox_dblLinkedList*)dword_5d4594_1599532)->prev = result;
-		}
-		dword_5d4594_1599532 = result;
-		v4 = calloc(1u, sizeof(nox_wall_t));
-		v3->value = v4;
-		v4->x = a1;
-		((nox_wall_t*)v3->value)->y = a2;
-		result = v3;
-	}
-	return (uint32_t*)result;
-}
-
 //----- (00504330) --------------------------------------------------------
 int sub_504330(int a1, int a2) {
 	nox_dblLinkedList* v2; // edi
@@ -5090,33 +4992,6 @@ int sub_504560(int a1, int a2) {
 	return 1;
 }
 
-//----- (005048A0) --------------------------------------------------------
-uint32_t* nox_xxx_unitAddToList_5048A0(int a1) {
-	nox_dblLinkedList* result; // eax
-	nox_dblLinkedList* v2;     // ecx
-
-	result = calloc(1, sizeof(nox_dblLinkedList));
-	if (!result) {
-		return 0;
-	}
-	result->prev = 0;
-	result->value = (void*)a1;
-	result->next = dword_5d4594_1599540;
-	if (dword_5d4594_1599540) {
-		((nox_dblLinkedList*)dword_5d4594_1599540)->prev = result;
-	}
-	dword_5d4594_1599540 = result;
-	((nox_object_t*)result->value)->object_prev = 0;
-	v2 = result->next;
-	if (v2) {
-		((nox_object_t*)result->value)->object_next = v2->value;
-		((nox_object_t*)((nox_dblLinkedList*)result->next)->value)->object_prev = result->value;
-	} else {
-		((nox_object_t*)result->value)->object_next = 0;
-	}
-	return (uint32_t*)result;
-}
-
 //----- (00504910) --------------------------------------------------------
 int sub_504910(int a1, int a2) {
 	int* v2;  // esi
@@ -5196,18 +5071,6 @@ int sub_504A10(int a1) {
 	nox_xxx_objectFreeMem_4E38A0(v1->value);
 	free(v1);
 	return 1;
-}
-
-//----- (00505060) --------------------------------------------------------
-void* sub_505060() {
-	void* result; // eax
-
-	result = *(void**)&dword_5d4594_1599616;
-	if (dword_5d4594_1599616) {
-		free(*(void**)&dword_5d4594_1599616);
-		dword_5d4594_1599616 = 0;
-	}
-	return result;
 }
 
 //----- (00505080) --------------------------------------------------------

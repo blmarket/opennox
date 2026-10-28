@@ -444,7 +444,7 @@ func Nox_xxx_toggleAllTeamFlags_418690(a1 int) {
 	C.nox_xxx_toggleAllTeamFlags_418690(C.int(a1))
 }
 func Sub_410730() {
-	C.sub_410730()
+	sub_410730()
 }
 func Nox_xxx_j_allocHitArray_511840() {
 	C.nox_xxx_j_allocHitArray_511840()

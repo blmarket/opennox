@@ -587,20 +587,6 @@ int nox_motd_4463E0(int a1) {
 	return 0;
 }
 
-//----- (00446490) --------------------------------------------------------
-void* sub_446490(int a1) {
-	void* result; // eax
-
-	result = *(void**)&dword_5d4594_826036;
-	if (dword_5d4594_826036) {
-		free(*(void**)&dword_5d4594_826036);
-		result = a1;
-	}
-	dword_5d4594_826036 = 0;
-	*getMemU32Ptr(0x5D4594, 826040 + 4 * (uint32_t)a1) = 0;
-	return result;
-}
-
 //----- (004465C0) --------------------------------------------------------
 int nox_xxx_guiMotdLoad_4465C0() {
 	uint32_t* v0; // eax
