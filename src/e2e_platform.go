@@ -19,10 +19,13 @@ type platformE2E struct {
 	rnd   glibcRand
 }
 
-func (p *platformE2E) ticks() time.Duration {
+// steps returns the clock of the E2E steps: the number of main loop iterations, as the original
+// E2E mode schedules its events (loop_ticks in the C platform code). Unlike the time, it does not
+// depend on how long the game sleeps, e.g. while connecting to a server.
+func (p *platformE2E) steps() time.Duration {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.t
+	return time.Duration(p.loops)
 }
 
 func (p *platformE2E) tick(dt time.Duration) {
@@ -38,10 +41,13 @@ func (p *platformE2E) Ticks() time.Duration {
 	return p.t
 }
 
+// Sleep advances the time, and also waits in real time: the game sleeps while it waits for
+// a server, which runs in real time.
 func (p *platformE2E) Sleep(dt time.Duration) {
 	p.mu.Lock()
-	defer p.mu.Unlock()
 	p.t += dt
+	p.mu.Unlock()
+	time.Sleep(dt)
 }
 
 // TimeSeed returns the number of main loop iterations, as the original E2E mode does

@@ -678,7 +678,7 @@ func testInit(fname string) {
 func e2eQueue(sc *e2eScenario) {
 	var last time.Duration
 	if n := len(e2e.steps); n == 0 {
-		last = e2e.p.ticks()
+		last = e2e.p.steps()
 	} else {
 		last = e2e.steps[n-1].time
 	}
@@ -719,7 +719,7 @@ func e2eRun() {
 		}
 		return
 	}
-	t := e2e.p.Ticks()
+	t := e2e.p.steps()
 	n := 0
 	for _, s := range e2e.steps {
 		if t < s.time {
