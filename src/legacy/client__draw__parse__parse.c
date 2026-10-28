@@ -116,22 +116,3 @@ int nox_xxx_loadVectorAnimated_44BC50(int a1, nox_memfile* f) {
 	return 0;
 }
 
-//----- (0044B4C0) --------------------------------------------------------
-int get_animation_kind_id_44B4C0(const char* a1) {
-	if (!strcmp(a1, "OneShot")) {
-		return 0;
-	}
-	if (!strcmp(a1, "OneShotRemove")) {
-		return 1;
-	}
-	if (!strcmp(a1, "Loop")) {
-		return 2;
-	}
-	if (!strcmp(a1, "LoopAndFade")) {
-		return 3;
-	}
-	if (!strcmp(a1, "Random")) {
-		return 4;
-	}
-	return strcmp(a1, "Slave") != 0 ? 0 : 5;
-}

@@ -179,5 +179,3 @@ int nox_thing_magic_tail_link_draw(uint32_t* a1, nox_drawable* dr) {
 	return 1;
 }
 
-//----- (004B9B40) --------------------------------------------------------
-int nox_thing_drain_mana_draw() { return 1; }

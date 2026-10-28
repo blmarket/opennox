@@ -1274,7 +1274,7 @@ void nox_xxx_gameLoopMemDump_413E30() {
 		} while (v3);
 		v1 = 0;
 	}
-	qsort(getMemAt(0x5D4594, 252284), v0, 0x54u, sub_413F60);
+	qsort(getMemAt(0x5D4594, 252284), v0, 0x54u, (int (*)(const void*, const void*))sub_413F60);
 	if (v0 > 0) {
 		v6 = getMemAt(0x5D4594, 252364);
 		v7 = v0;
@@ -1286,9 +1286,6 @@ void nox_xxx_gameLoopMemDump_413E30() {
 		} while (v7);
 	}
 }
-
-//----- (00413F60) --------------------------------------------------------
-int sub_413F60(const void* a1, const void* a2) { return *((uint32_t*)a1 + 20) - *((uint32_t*)a2 + 20); }
 
 //----- (00414C90) --------------------------------------------------------
 char nox_xxx_initSinCosTables_414C90() {

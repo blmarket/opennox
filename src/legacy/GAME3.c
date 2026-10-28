@@ -205,28 +205,6 @@ int sub_4A2610(int a1, uint32_t* a2, int* a3) {
 	return dword_5d4594_1307716;
 }
 
-//----- (004A2830) --------------------------------------------------------
-uint32_t* sub_4A2830(int a1, int a2, uint32_t* a3) {
-	uint32_t* result; // eax
-
-	result = a3;
-	*a3 = a1 - 100;
-	a3[1] = a2 - 20;
-	if (a1 - 100 + 200 > 600) {
-		*a3 = 400;
-	}
-	if (a2 - 20 + 200 > 451) {
-		a3[1] = 251;
-	}
-	if (a3[1] < 27) {
-		a3[1] = 27;
-	}
-	if ((int)*a3 < 216) {
-		*a3 = 216;
-	}
-	return result;
-}
-
 //----- (004A2890) --------------------------------------------------------
 int sub_4A2890() {
 	int result; // eax
@@ -1455,30 +1433,6 @@ int nox_xxx_wndListboxDrawWithImage_4A3FC0(uint32_t* a1, int a2) {
 	return 1;
 }
 // 4A3FC0: using guessed type wchar2_t var_200[256];
-
-//----- (004A4800) --------------------------------------------------------
-int sub_4A4800(int a1) {
-	int result;   // eax
-	uint32_t* v2; // ecx
-	int v3;       // esi
-	int v4;       // edi
-
-	result = 0;
-	v2 = *(uint32_t**)(a1 + 24);
-	v3 = *(short*)(a1 + 54);
-	if (*v2 <= v3) {
-		while (result < *(short*)(a1 + 44)) {
-			v4 = v2[131];
-			v2 += 131;
-			++result;
-			if (v4 > v3) {
-				return result;
-			}
-		}
-		result = 0;
-	}
-	return result;
-}
 
 //----- (004A4840) --------------------------------------------------------
 int nox_game_showSelClass_4A4840() {

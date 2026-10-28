@@ -464,20 +464,6 @@ int sub_48D4B0(int a1) {
 	return result;
 }
 
-//----- (0048D4F0) --------------------------------------------------------
-int sub_48D4F0(unsigned short a1, unsigned short a2) {
-	unsigned short v2; // cx
-
-	v2 = 10000;
-	if (a1 - 10000 < 0) {
-		if (a2 >= 0xFFFF - (unsigned short)(10000 - a1)) {
-			return 1;
-		}
-		v2 = a1;
-	}
-	return a2 < a1 && a2 >= a1 - v2;
-}
-
 //----- (0048D560) --------------------------------------------------------
 int sub_48D560(unsigned short a1) {
 	int* v1; // eax
@@ -3351,26 +3337,6 @@ void sub_49CD30(int xLeft, int yTop, int a3, int a4, int a5, int a6) {
 int sub_49D1C0(void* a1, int a2, int a3) {
 	sub_49E3C0(a1, a2, a3);
 	return 0;
-}
-
-//----- (0049E3C0) --------------------------------------------------------
-void sub_49E3C0(uint32_t* a1, int a2, unsigned int a3) {
-	uint32_t* v3;  // edi
-	signed int v4; // ecx
-
-	if ((int)a3 > 0) {
-		v3 = a1;
-		v4 = a3 >> 2;
-		if (a3 >> 2) {
-			do {
-				*v3 = a2;
-				++v3;
-			} while (v4-- > 1);
-		}
-		if ((int)(a3 & 3) >= 2) {
-			*(uint16_t*)v3 = a2;
-		}
-	}
 }
 
 //----- (0049F6D0) --------------------------------------------------------

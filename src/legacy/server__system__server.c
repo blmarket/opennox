@@ -46,8 +46,6 @@ extern uint32_t dword_5d4594_1568024;
 extern uint32_t dword_5d4594_1548476;
 extern uint32_t dword_5d4594_1599656;
 
-void nullsub_25(uint32_t a1) {}
-
 //----- (00426060) --------------------------------------------------------
 void sub_426060() {
 	char* v0;     // eax

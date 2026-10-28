@@ -37,5 +37,5 @@ func PlayerDropATrap(a1 *server.Object) {
 	C.playerDropATrap(C.int(uintptr(a1.CObj())))
 }
 func GetFlagValueFromFlagIndex(a1 int) uint32 {
-	return uint32(C.getFlagValueFromFlagIndex(C.int(a1)))
+	return uint32(getFlagValueFromFlagIndex(C.int(a1)))
 }

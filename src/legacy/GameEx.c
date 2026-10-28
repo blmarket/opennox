@@ -26,9 +26,6 @@ unsigned int gameex_flags = 0x1E;
 
 int nox_CharToOemW(const wchar2_t* pSrc, char* pDst) { return nox_sprintf(pDst, "%S", pSrc); }
 
-//----- (10001C20) --------------------------------------------------------
-char getPlayerClassFromObjPtr(int a1) { return *(uint8_t*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2251); }
-
 //----- (10001D40) --------------------------------------------------------
 char playerInfoStructParser_0(void* a1p) {
 	char* a1 = a1p;
@@ -204,29 +201,3 @@ ifIsWarrior:
 	nox_xxx_aud_501960(925, v23, 2, *(uint32_t*)(v23 + 36));
 }
 
-//----- (10004330) --------------------------------------------------------
-int getFlagValueFromFlagIndex(signed int a1) {
-	signed int v1;   // edx
-	unsigned int v2; // eax
-	signed int v3;   // ecx
-	int result;      // eax
-
-	v1 = 2;
-	v2 = a1;
-	if (a1 < 0)
-		v2 = -a1;
-	v3 = 1;
-	while (1) {
-		if (v2 & 1)
-			v3 *= v1;
-		v2 >>= 1;
-		if (!v2)
-			break;
-		v1 *= v1;
-	}
-	if (a1 >= 0)
-		result = v3;
-	else
-		result = 1 / v3;
-	return result;
-}
