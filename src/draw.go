@@ -215,10 +215,10 @@ func sub_4338D0() int {
 	d.Reset()
 	*memmap.PtrUint32(0x5D4594, 809596) = 0
 	if videoInitDone {
-		v2, freeV2 := alloc.Malloc(256 * 3)
-		defer freeV2()
-		legacy.Sub_435150(v2, memmap.PtrOff(0x973F18, 3880))
-		sub_4347F0(v2, 256)
+		pal, freePal := alloc.New([256][3]byte{}) // RGB
+		defer freePal()
+		legacy.Sub_435150(unsafe.Pointer(pal), memmap.PtrOff(0x973F18, 3880))
+		sub_4347F0(unsafe.Pointer(pal), 256)
 	} else {
 		sub_4347F0(memmap.PtrOff(0x581450, 8404), 256)
 	}

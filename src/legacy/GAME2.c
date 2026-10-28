@@ -739,7 +739,7 @@ int sub_451850(int a2, void* a3p) {
 	dword_5d4594_1045420 = a3;
 	dword_5d4594_1045428 = a2;
 	if (a3) {
-		dword_5d4594_1045424 = sub_4BD340(a3, 0x100000, 200, 0x2000);
+		dword_5d4594_1045424 = (uint32_t)sub_4BD340(a3, 0x100000, 200, 0x2000);
 		dword_5d4594_1045436 = sub_4BD280(200, 576);
 	}
 	if (!dword_5d4594_1045424 || !dword_5d4594_1045420 || !dword_5d4594_1045428 || !dword_5d4594_1045436) {
@@ -777,7 +777,7 @@ void sub_451970() {
 	sub_4521F0();
 	sub_452230();
 	if (dword_5d4594_1045424) {
-		sub_4BD3C0(*(void**)&dword_5d4594_1045424);
+		sub_4BD3C0(*(nox_audio_sample_cache_t**)&dword_5d4594_1045424);
 		dword_5d4594_1045424 = 0;
 	}
 	if (dword_5d4594_1045436) {
@@ -981,7 +981,7 @@ int sub_451F30(int a1, int a2) {
 	int result; // eax
 
 	*(uint32_t*)(a1 + 4 * *(uint32_t*)(a1 + 168) + 40) =
-		sub_4BD470(*(uint32_t***)&dword_5d4594_1045424, *(short*)(*(uint32_t*)(a1 + 36) + 2 * a2 + 128));
+		sub_4BD470(*(nox_audio_sample_cache_t**)&dword_5d4594_1045424, *(short*)(*(uint32_t*)(a1 + 36) + 2 * a2 + 128));
 	v2 = *(uint32_t*)(a1 + 168);
 	result = *(uint32_t*)(a1 + 4 * v2 + 40);
 	if (result) {
@@ -1300,7 +1300,7 @@ int sub_452490(uint32_t* a1) {
 		return 0;
 	}
 	v3 = a1[74];
-	sub_4BDB90((uint32_t*)v1, (uint32_t*)a1[74]);
+	sub_4BDB90((nox_audio_voice_t*)v1, (uint32_t*)a1[74]);
 	a1[7] = 3;
 	v4 = a1[6];
 	LOBYTE(v4) = v4 | 2;
@@ -2940,8 +2940,8 @@ int sub_4557D0(int a1) {
 int* sub_455800() {
 	int* result;             // eax
 	int v1;                  // eax
-	int* i;                  // esi
-	int* j;                  // esi
+	nox_allowed_user_t* i;   // esi
+	nox_banned_user_t* j;    // esi
 	wchar2_t WideCharStr[10]; // [esp+4h] [ebp-48h]
 	wchar2_t v5[26];          // [esp+18h] [ebp-34h]
 
@@ -2955,17 +2955,17 @@ int* sub_455800() {
 			nox_window_call_field_94(*(int*)&dword_5d4594_1045528, 16399, 0, 0);
 			nox_window_call_field_94(*(int*)&dword_5d4594_1045532, 16399, 0, 0);
 			for (i = sub_4168E0(); i; i = sub_4168F0(i)) {
-				nox_window_call_field_94(*(int*)&dword_5d4594_1045532, 16397, (int)(i + 3), -1);
+				nox_window_call_field_94(*(int*)&dword_5d4594_1045532, 16397, (int)i->name, -1);
 			}
-			result = sub_416900();
-			for (j = result; result; j = result) {
-				if (*((uint8_t*)j + 72)) {
-					nox_window_call_field_94(*(int*)&dword_5d4594_1045528, 16397, (int)(j + 3), -1);
+			result = (int*)sub_416900();
+			for (j = (nox_banned_user_t*)result; result; j = (nox_banned_user_t*)result) {
+				if (j->serial[0]) {
+					nox_window_call_field_94(*(int*)&dword_5d4594_1045528, 16397, (int)j->name, -1);
 				} else {
-					nox_swprintf(v5, L"*%s", j + 3);
+					nox_swprintf(v5, L"*%s", j->name);
 					nox_window_call_field_94(*(int*)&dword_5d4594_1045528, 16397, (int)v5, -1);
 				}
-				result = sub_416910(j);
+				result = (int*)sub_416910(j);
 			}
 		}
 	}
@@ -3461,15 +3461,15 @@ int sub_456DF0(int a1) {
 
 //----- (00456E40) --------------------------------------------------------
 int sub_456E40(int a1, int a2) {
-	int* v2; // esi
-	int v3;  // edi
+	nox_playrlst_item_t* v2; // esi
+	int v3;                  // edi
 
 	v2 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1045652));
 	v3 = 0;
 	if (!v2) {
 		return -1;
 	}
-	while (v2[15] != a1) {
+	while (v2->field_60 != a1) {
 		v2 = nox_common_list_getNextSafe_4258A0(v2);
 		++v3;
 		if (!v2) {
@@ -3507,7 +3507,7 @@ int sub_456EA0(wchar2_t* a1) {
 
 //----- (00456F10) --------------------------------------------------------
 int sub_456F10(wchar2_t* a1, int a2) {
-	int* v2;        // esi
+	nox_playrlst_item_t* v2; // esi
 	int v3;         // ebx
 	wchar2_t* v4;    // eax
 	wchar2_t v6[56]; // [esp+Ch] [ebp-70h]
@@ -3518,7 +3518,7 @@ int sub_456F10(wchar2_t* a1, int a2) {
 		return -1;
 	}
 	while (1) {
-		nox_wcscpy(v6, (const wchar2_t*)v2 + 6);
+		nox_wcscpy(v6, v2->name);
 		v4 = nox_wcstok(v6, L" \t\n\r");
 		if (!_nox_wcsicmp(v4, a1)) {
 			break;
@@ -3565,17 +3565,17 @@ unsigned char sub_457120(int a1) { return getMemByte(0x587000, 128968 + 8 * (*(u
 
 //----- (00457140) --------------------------------------------------------
 int sub_457140(int a1, wchar2_t* a2) {
-	int result;   // eax
-	wchar2_t* v3;  // esi
-	uint32_t* v4; // eax
+	int result;              // eax
+	nox_playrlst_item_t* v3; // esi
+	uint32_t* v4;            // eax
 
 	result = dword_5d4594_1045684;
 	if (dword_5d4594_1045684) {
-		v3 = (wchar2_t*)calloc(1, 0x48u);
+		v3 = (nox_playrlst_item_t*)calloc(1, sizeof(nox_playrlst_item_t));
 		sub_425770(v3);
 		nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 1045652), v3);
-		nox_wcscpy(v3 + 6, a2);
-		*((uint32_t*)v3 + 15) = a1;
+		nox_wcscpy(v3->name, a2);
+		v3->field_60 = a1;
 		v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10501);
 		result = nox_window_call_field_94((int)v4, 16397, (int)a2, 3);
 	}
@@ -3588,7 +3588,7 @@ int sub_4571A0(int a1, int a2) {
 	int v3;     // ebp
 	int v4;     // esi
 	int v5;     // edi
-	int* i;     // eax
+	nox_playrlst_item_t* i; // eax
 
 	result = dword_5d4594_1045684;
 	if (dword_5d4594_1045684) {
@@ -3600,8 +3600,8 @@ int sub_4571A0(int a1, int a2) {
 			if (a2) {
 				for (i = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1045668)); i;
 					 i = nox_common_list_getNextSafe_4258A0(i)) {
-					if (i[15] == a2) {
-						v5 = *((unsigned char*)i + 64);
+					if (i->field_60 == a2) {
+						v5 = i->field_64;
 					}
 				}
 			}

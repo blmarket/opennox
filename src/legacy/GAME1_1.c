@@ -93,18 +93,18 @@ int sub_418830(int a1, int a2) {
 
 //----- (00418840) --------------------------------------------------------
 int nox_xxx_unused_418840() {
-	int v0;       // ebp
-	char* v1;     // ebx
-	char* v2;     // esi
-	short v3;     // ax
-	int* i;       // edi
-	char* v5;     // eax
-	int j;        // esi
-	uint32_t* v7; // eax
-	int v8;       // ecx
-	int v9;       // eax
-	int k;        // esi
-	int v11;      // eax
+	int v0;               // ebp
+	char* v1;             // ebx
+	char* v2;             // esi
+	short v3;             // ax
+	nox_player_team_t* i; // edi
+	char* v5;             // eax
+	int j;                // esi
+	uint32_t* v7;         // eax
+	int v8;               // ecx
+	int v9;               // eax
+	int k;                // esi
+	int v11;              // eax
 
 	v0 = 0;
 	v1 = sub_416640();
@@ -118,11 +118,11 @@ int nox_xxx_unused_418840() {
 			break;
 		}
 		v5 = nox_xxx_teamCreate_4186D0(0);
-		i[9] = (int)v5;
+		i->team = (int)v5;
 		if (v5) {
-			sub_418800((wchar2_t*)v5, (wchar2_t*)i + 6, 0);
-			sub_418830(i[9], i[8]);
-			sub_4184D0((wchar2_t*)i[9]);
+			sub_418800((wchar2_t*)v5, i->name, 0);
+			sub_418830(i->team, i->id);
+			sub_4184D0((wchar2_t*)i->team);
 			++v0;
 			for (j = nox_xxx_getFirstPlayerUnit_4DA7C0(); j; j = nox_xxx_getNextPlayerUnit_4DA7F0(j)) {
 				v7 = *(uint32_t**)(*(uint32_t*)(j + 748) + 276);
@@ -132,8 +132,9 @@ int nox_xxx_unused_418840() {
 					if (!(v8 & 1) || v8 & 0x20) {
 						v9 = v7[517];
 						if (v9) {
-							if (v9 == i[8]) {
-								nox_xxx_createAtImpl_4191D0(*(uint8_t*)(i[9] + 57), j + 48, 1, *(uint32_t*)(j + 36), 0);
+							if (v9 == i->id) {
+								nox_xxx_createAtImpl_4191D0(*(uint8_t*)(i->team + 57), j + 48, 1, *(uint32_t*)(j + 36),
+															0);
 							}
 						}
 					}
@@ -2868,28 +2869,28 @@ int sub_420360(char* a1, uint16_t* a2) {
 int sub_4207E0() { return *getMemU32Ptr(0x5D4594, 534812); }
 
 //----- (00420C40) --------------------------------------------------------
-uint32_t* sub_420C40(int a1, int a2) {
-	uint32_t* result; // eax
+nox_polygon_point_remap_t* sub_420C40(int a1, int a2) {
+	nox_polygon_point_remap_t* result; // eax
 
-	result = calloc(1, 0xCu);
+	result = calloc(1, sizeof(nox_polygon_point_remap_t));
 	if (result) {
-		*result = a1;
-		result[1] = a2;
-		result[2] = dword_5d4594_588068;
+		result->ind = a1;
+		result->file_ind = a2;
+		result->next = (nox_polygon_point_remap_t*)dword_5d4594_588068;
 		dword_5d4594_588068 = result;
 	}
 	return result;
 }
 
 //----- (00420C70) --------------------------------------------------------
-uint32_t* sub_420C70() {
-	uint32_t* result; // eax
-	uint32_t* v1;     // esi
+nox_polygon_point_remap_t* sub_420C70() {
+	nox_polygon_point_remap_t* result; // eax
+	nox_polygon_point_remap_t* v1;     // esi
 
-	result = *(uint32_t**)&dword_5d4594_588068;
+	result = *(nox_polygon_point_remap_t**)&dword_5d4594_588068;
 	if (dword_5d4594_588068) {
 		do {
-			v1 = (uint32_t*)result[2];
+			v1 = result->next;
 			free(result);
 			result = v1;
 		} while (v1);
@@ -3081,30 +3082,30 @@ char* nox_xxx_polygonGetAngle_421030(int a1) { return (char*)getMemAt(0x5D4594, 
 
 //----- (00421040) --------------------------------------------------------
 void sub_421040(int a1) {
-	int v1;       // esi
-	uint32_t* v2; // ebx
-	uint32_t* v3; // eax
-	int v4;       // ecx
-	int v5;       // edx
-	uint32_t* v6; // ecx
+	int v1;                        // esi
+	nox_polygon_point_remap_t* v2; // ebx
+	nox_polygon_point_remap_t* v3; // eax
+	int v4;                        // ecx
+	int v5;                        // edx
+	uint32_t* v6;                  // ecx
 
 	v1 = 0;
 	if (*(uint16_t*)(a1 + 128)) {
-		v2 = *(uint32_t**)&dword_5d4594_588068;
+		v2 = *(nox_polygon_point_remap_t**)&dword_5d4594_588068;
 		do {
 			v3 = v2;
 			if (v2) {
 				v4 = *(uint32_t*)(a1 + 108);
 				v5 = *(uint32_t*)(v4 + 4 * v1);
 				v6 = (uint32_t*)(v4 + 4 * v1);
-				while (v5 != v3[1]) {
-					v3 = (uint32_t*)v3[2];
+				while (v5 != v3->file_ind) {
+					v3 = v3->next;
 					if (!v3) {
 						goto LABEL_9;
 					}
 				}
-				*v6 = *v3;
-				v2 = *(uint32_t**)&dword_5d4594_588068;
+				*v6 = v3->ind;
+				v2 = *(nox_polygon_point_remap_t**)&dword_5d4594_588068;
 			}
 		LABEL_9:
 			++v1;
@@ -3195,22 +3196,22 @@ int sub_4211D0(int a1) {
 
 //----- (00421230) --------------------------------------------------------
 unsigned char* sub_421230() {
-	int v0;            // edi
-	unsigned char* v1; // esi
-	uint8_t* v2;       // eax
+	int v0;                    // edi
+	unsigned char* v1;         // esi
+	nox_polygon_scripts_t* v2; // eax
 
 	v0 = sub_421130();
 	v1 = getMemAt(0x5D4594, 552228 + 140 * v0);
 	*(uint32_t*)v1 = 0;
 	if (nox_common_gameFlags_check_40A5C0(0x200000)) {
-		v2 = calloc(1u, 0x100u);
-		*(uint32_t*)v1 = v2;
+		v2 = calloc(1u, sizeof(nox_polygon_scripts_t));
+		*(nox_polygon_scripts_t**)v1 = v2;
 		if (!v2) {
 			free(v1);
 			return 0;
 		}
-		*v2 = 0;
-		*(uint8_t*)(*(uint32_t*)v1 + 128) = 0;
+		v2->field_0[0] = 0;
+		(*(nox_polygon_scripts_t**)v1)->field_128[0] = 0;
 	}
 	*((uint32_t*)v1 + 20) = v0;
 	nox_itoa(v0, (char*)v1 + 4, 10);
@@ -3464,7 +3465,7 @@ uint32_t* sub_421B10() {
 
 	sub_421430();
 	sub_421010();
-	result = sub_420C70();
+	result = (uint32_t*)sub_420C70();
 	*getMemU32Ptr(0x5D4594, 588076) = 1;
 	*getMemU16Ptr(0x5D4594, 588072) = 0;
 	return result;
@@ -3743,58 +3744,61 @@ int sub_422140(int a1) {
 }
 
 //----- (00422160) --------------------------------------------------------
-int* nox_xxx_tileListAddNewSubtile_422160(int a1, int a2, int a3, int a4) {
-	int* result; // eax
-	char* v5;    // eax
-	int i;       // ecx
+nox_tile_t* nox_xxx_tileListAddNewSubtile_422160(int a1, int a2, int a3, int a4) {
+	nox_tile_t* result; // eax
+	nox_tile_t* v5;     // eax
+	int i;              // ecx
 
-	result = *(int**)&dword_5d4594_588084;
+	result = *(nox_tile_t**)&dword_5d4594_588084;
 	if (!dword_5d4594_588084) {
-		v5 = (char*)calloc(1, 0xC8u);
+		// allocates a pool of 10 tiles and links them into the free list
+		v5 = (nox_tile_t*)calloc(10, sizeof(nox_tile_t));
 		dword_5d4594_588084 = v5;
-		for (i = 0; i < 180; i += 20) {
-			*(uint32_t*)&v5[i + 16] = &v5[i + 20];
-			v5 = *(char**)&dword_5d4594_588084;
+		for (i = 0; i < 9; i++) {
+			v5[i].next = &v5[i + 1];
+			v5 = *(nox_tile_t**)&dword_5d4594_588084;
 		}
-		*(uint32_t*)(dword_5d4594_588084 + 196) = 0;
-		result = *(int**)&dword_5d4594_588084;
+		(*(nox_tile_t**)&dword_5d4594_588084)[9].next = 0;
+		result = *(nox_tile_t**)&dword_5d4594_588084;
 	}
-	dword_5d4594_588084 = result[4];
-	*result = a1;
-	result[1] = a2;
-	result[2] = a3;
-	result[3] = a4;
-	result[4] = 0;
+	dword_5d4594_588084 = result->next;
+	result->image = a1;
+	result->variation = a2;
+	result->field_8 = a3;
+	result->field_12 = a4;
+	result->next = 0;
 	return result;
 }
 
 //----- (004221E0) --------------------------------------------------------
-int nox_xxx_tileFreeTileOne_4221E0(void* a1) {
+int nox_xxx_tileFreeTileOne_4221E0(void* a1p) {
+	nox_tile_t* a1 = a1p;
 	int result; // eax
 
 	result = a1;
-	*(uint32_t*)((uint32_t)a1 + 16) = dword_5d4594_588084;
+	a1->next = (nox_tile_t*)dword_5d4594_588084;
 	dword_5d4594_588084 = a1;
 	return result;
 }
 
 //----- (00422200) --------------------------------------------------------
-int nox_xxx_tileFreeTile_422200(int a1) {
-	int result; // eax
-	int v2;     // esi
+int nox_xxx_tileFreeTile_422200(int a1p) {
+	nox_tile_t* a1 = (nox_tile_t*)a1p;
+	nox_tile_t* result; // eax
+	nox_tile_t* v2;     // esi
 
-	result = *(uint32_t*)(a1 + 16);
+	result = a1->next;
 	if (result) {
 		do {
-			v2 = *(uint32_t*)(result + 16);
+			v2 = result->next;
 			nox_xxx_tileFreeTileOne_4221E0(result);
 			result = v2;
 		} while (v2);
-		*(uint32_t*)(a1 + 16) = 0;
+		a1->next = 0;
 	} else {
-		*(uint32_t*)(a1 + 16) = 0;
+		a1->next = 0;
 	}
-	return result;
+	return (int)result;
 }
 
 //----- (00422230) --------------------------------------------------------
@@ -4182,8 +4186,8 @@ unsigned char nox_xxx_tileReadOne_422A40(int a1, uint8_t* a2) {
 	size_t v9;            // eax
 	int v10;              // ebx
 	bool v11;             // zf
-	int* v12;             // edi
-	int* v13;             // esi
+	nox_tile_t* v12;      // edi
+	nox_tile_t* v13;      // esi
 	size_t v14;           // [esp+Ch] [ebp-8h]
 	int v15;              // [esp+10h] [ebp-4h]
 
@@ -4214,20 +4218,20 @@ unsigned char nox_xxx_tileReadOne_422A40(int a1, uint8_t* a2) {
 		v10 = 0;
 		v11 = (uint8_t)v15 == 0;
 		*((uint32_t*)v2 + 4) = 0;
-		v12 = (int*)v2;
+		v12 = (nox_tile_t*)v2;
 		if (!v11) {
 			do {
 				v13 = nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0);
 				nox_xxx_fileReadWrite_426AC0_file3_fread(&a2, 1u);
-				*v13 = (unsigned char)a2;
+				v13->image = (unsigned char)a2;
 				nox_xxx_fileReadWrite_426AC0_file3_fread(&v14, 2u);
-				v13[1] = (short)v14;
+				v13->variation = (short)v14;
 				nox_xxx_fileReadWrite_426AC0_file3_fread(&a2, 1u);
-				v13[2] = (unsigned char)a2;
+				v13->field_8 = (unsigned char)a2;
 				result = nox_xxx_fileReadWrite_426AC0_file3_fread(&a2, 1u);
 				++v10;
-				v13[3] = (unsigned char)a2;
-				v12[4] = (int)v13;
+				v13->field_12 = (unsigned char)a2;
+				v12->next = v13;
 				v12 = v13;
 			} while (v10 < (unsigned char)v15);
 		}
@@ -4249,79 +4253,79 @@ unsigned char nox_xxx_tileReadOne_422A40(int a1, uint8_t* a2) {
 
 //----- (00422C10) --------------------------------------------------------
 int nox_xxx_tile_422C10(int a1, int a2) {
-	int v3;        // ecx
-	char v4;       // bl
-	int v5;        // esi
-	int i;         // edx
-	uint32_t* v7;  // eax
-	char v8;       // bl
-	int v9;        // esi
-	int j;         // edx
-	int v11;       // ecx
-	uint32_t* v12; // eax
-	char v13;      // bl
-	int v14;       // edx
-	uint8_t** v15; // esi
-	uint8_t* v16;  // ecx
-	int v17;       // eax
-	uint8_t** v18; // esi
-	int v19;       // edi
-	char v20;      // bl
-	int k;         // edx
-	uint8_t* v22;  // ecx
-	int v23;       // eax
-	int v24;       // esi
-	int v26;       // edi
-	int v27;       // ebp
-	int l;         // eax
-	int m;         // esi
-	int n;         // eax
-	int ii;        // esi
-	int v35;       // ebx
-	int v36;       // eax
-	int v37;       // ebp
-	int v38;       // edi
-	uint8_t* v39;  // eax
-	int v40;       // esi
-	uint8_t* v41;  // eax
-	int jj;        // eax
-	int kk;        // esi
-	int v44;       // ecx
-	int v45;       // edx
-	int v46;       // ebx
-	int v47;       // edi
-	int v48;       // esi
-	int v49;       // edi
-	int v51;       // esi
-	int v52;       // esi
-	int v55;       // ecx
-	int v56;       // esi
-	int v57;       // eax
-	int v58;       // ebp
-	int v59;       // esi
-	uint8_t* v60;  // eax
-	int v61;       // ebx
-	int v62;       // edi
-	int* v63;      // esi
-	int v64;       // edi
-	int v66;       // esi
-	int v67;       // ebp
-	int* v68;      // edi
-	int* v69;      // esi
-	bool v70;      // cc
-	uint8_t* v71;  // eax
-	int v72;       // ebx
-	int v73;       // edi
-	int* v74;      // esi
-	int v75;       // [esp+10h] [ebp-34h]
-	int v76;       // [esp+14h] [ebp-30h]
-	int v77;       // [esp+18h] [ebp-2Ch]
-	int v78;       // [esp+1Ch] [ebp-28h]
-	int v79;       // [esp+20h] [ebp-24h]
-	int v80 = 0;   // [esp+24h] [ebp-20h]
-	int v81 = 0;   // [esp+28h] [ebp-1Ch]
-	int2 v82;      // [esp+2Ch] [ebp-18h]
-	int4 v83;      // [esp+34h] [ebp-10h]
+	int v3;          // ecx
+	char v4;         // bl
+	int v5;          // esi
+	int i;           // edx
+	uint32_t* v7;    // eax
+	char v8;         // bl
+	int v9;          // esi
+	int j;           // edx
+	int v11;         // ecx
+	uint32_t* v12;   // eax
+	char v13;        // bl
+	int v14;         // edx
+	uint8_t** v15;   // esi
+	uint8_t* v16;    // ecx
+	int v17;         // eax
+	uint8_t** v18;   // esi
+	int v19;         // edi
+	char v20;        // bl
+	int k;           // edx
+	uint8_t* v22;    // ecx
+	int v23;         // eax
+	int v24;         // esi
+	int v26;         // edi
+	int v27;         // ebp
+	int l;           // eax
+	int m;           // esi
+	int n;           // eax
+	int ii;          // esi
+	int v35;         // ebx
+	int v36;         // eax
+	int v37;         // ebp
+	int v38;         // edi
+	uint8_t* v39;    // eax
+	int v40;         // esi
+	uint8_t* v41;    // eax
+	int jj;          // eax
+	int kk;          // esi
+	int v44;         // ecx
+	int v45;         // edx
+	int v46;         // ebx
+	int v47;         // edi
+	int v48;         // esi
+	int v49;         // edi
+	int v51;         // esi
+	int v52;         // esi
+	int v55;         // ecx
+	int v56;         // esi
+	int v57;         // eax
+	int v58;         // ebp
+	int v59;         // esi
+	uint8_t* v60;    // eax
+	int v61;         // ebx
+	int v62;         // edi
+	nox_tile_t* v63; // esi
+	int v64;         // edi
+	int v66;         // esi
+	int v67;         // ebp
+	nox_tile_t* v68; // edi
+	nox_tile_t* v69; // esi
+	bool v70;        // cc
+	uint8_t* v71;    // eax
+	int v72;         // ebx
+	int v73;         // edi
+	nox_tile_t* v74; // esi
+	int v75;         // [esp+10h] [ebp-34h]
+	int v76;         // [esp+14h] [ebp-30h]
+	int v77;         // [esp+18h] [ebp-2Ch]
+	int v78;         // [esp+1Ch] [ebp-28h]
+	int v79;         // [esp+20h] [ebp-24h]
+	int v80 = 0;     // [esp+24h] [ebp-20h]
+	int v81 = 0;     // [esp+28h] [ebp-1Ch]
+	int2 v82;        // [esp+2Ch] [ebp-18h]
+	int4 v83;        // [esp+34h] [ebp-10h]
 
 	if ((short)a1 < 3) {
 		return 0;
@@ -4576,7 +4580,7 @@ int nox_xxx_tile_422C10(int a1, int a2) {
 									do {
 										v63 = nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0);
 										nox_xxx_fileReadWrite_426AC0_file3_fread(v63, 0x10u);
-										*(uint32_t*)(v62 + 16) = v63;
+										((nox_tile_t*)v62)->next = v63;
 										++v61;
 										v62 = (int)v63;
 									} while (v61 < (unsigned char)v75);
@@ -4596,7 +4600,7 @@ int nox_xxx_tile_422C10(int a1, int a2) {
 									do {
 										v74 = nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0);
 										nox_xxx_fileReadWrite_426AC0_file3_fread(v74, 0x10u);
-										*(uint32_t*)(v73 + 16) = v74;
+										((nox_tile_t*)v73)->next = v74;
 										++v72;
 										v73 = (int)v74;
 									} while (v72 < (unsigned char)v75);
@@ -4658,12 +4662,12 @@ int nox_xxx_tile_422C10(int a1, int a2) {
 					nox_xxx_fileReadWrite_426AC0_file3_fread(&v75, 1u);
 					if ((uint8_t)v75) {
 						v67 = 0;
-						v68 = (int*)v52;
+						v68 = (nox_tile_t*)v52;
 						if ((uint8_t)v75) {
 							do {
 								v69 = nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0);
 								nox_xxx_fileReadWrite_426AC0_file3_fread(v69, 0x10u);
-								v68[4] = (int)v69;
+								v68->next = v69;
 								++v67;
 								v68 = v69;
 							} while (v67 < (unsigned char)v75);
@@ -4739,12 +4743,12 @@ int sub_4240F0(int a1, const char* a2, int a3) {
 
 //----- (00424170) --------------------------------------------------------
 int nox_xxx_parseSoundSetBin_424170(char* a1) {
-	FILE* v2;     // ebp
-	uint32_t* v3; // ebx
-	char* v4;     // edx
-	int v5;       // eax
-	char v6[256]; // [esp+10h] [ebp-200h]
-	char v7[256]; // [esp+110h] [ebp-100h]
+	FILE* v2;                   // ebp
+	nox_monster_soundset_t* v3; // ebx
+	char* v4;                   // edx
+	int v5;                     // eax
+	char v6[256];               // [esp+10h] [ebp-200h]
+	char v7[256];               // [esp+110h] [ebp-100h]
 
 	v2 = nox_binfile_open_408CC0(a1, 0);
 	if (!v2) {
@@ -4754,12 +4758,12 @@ int nox_xxx_parseSoundSetBin_424170(char* a1) {
 		return 0;
 	}
 	while (nox_xxx_parseString_409470(v2, v6)) {
-		v3 = calloc(1u, 0x54u);
-		v3[19] = dword_5d4594_588120;
-		v3[20] = 0;
+		v3 = calloc(1u, sizeof(nox_monster_soundset_t));
+		v3->next = (nox_monster_soundset_t*)dword_5d4594_588120;
+		v3->field_80 = 0;
 		dword_5d4594_588120 = v3;
 		v4 = (char*)calloc(strlen(v6) + 1, 1);
-		*v3 = v4;
+		v3->name = v4;
 		strcpy(v4, v6);
 		while (nox_xxx_parseString_409470(v2, v6) && strcmp(v6, "END") && nox_xxx_parseString_409470(v2, v7)) {
 			v5 = nox_xxx_utilFindSound_40AF50(v7);
@@ -4806,17 +4810,17 @@ int nox_xxx_setNPCVoiceSet_424320(int a1, int a2) {
 
 //----- (00424350) --------------------------------------------------------
 const char** nox_xxx_getDefaultSoundSet_424350(const char* a1) {
-	int v1; // edi
+	nox_monster_soundset_t* v1; // edi
 
 	if (!a1) {
 		return 0;
 	}
-	v1 = dword_5d4594_588120;
+	v1 = (nox_monster_soundset_t*)dword_5d4594_588120;
 	if (!dword_5d4594_588120) {
 		return 0;
 	}
-	while (strcmp(*(const char**)v1, a1)) {
-		v1 = *(uint32_t*)(v1 + 76);
+	while (strcmp(v1->name, a1)) {
+		v1 = v1->next;
 		if (!v1) {
 			return 0;
 		}
@@ -5184,20 +5188,24 @@ int* sub_4259F0() {
 }
 
 //----- (00425A50) --------------------------------------------------------
-int* sub_425A50() { return nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 599460)); }
+nox_player_team_t* sub_425A50() {
+	return (nox_player_team_t*)nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 599460));
+}
 
 //----- (00425A60) --------------------------------------------------------
-int* sub_425A60(int* a1) { return nox_common_list_getNextSafe_4258A0(a1); }
+nox_player_team_t* sub_425A60(nox_player_team_t* a1) {
+	return (nox_player_team_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
+}
 
 //----- (00425A70) --------------------------------------------------------
-int* sub_425A70(int a1) {
-	int* result; // eax
+nox_player_team_t* sub_425A70(int a1) {
+	nox_player_team_t* result; // eax
 
 	result = sub_425A50();
 	if (!result) {
 		return 0;
 	}
-	while (result[8] != a1) {
+	while (result->id != a1) {
 		result = sub_425A60(result);
 		if (!result) {
 			return 0;
@@ -5208,13 +5216,13 @@ int* sub_425A70(int a1) {
 
 //----- (00425AA0) --------------------------------------------------------
 int sub_425AA0(int a1) {
-	int* v1; // eax
+	nox_player_team_t* v1; // eax
 
 	v1 = sub_425A50();
 	if (!v1) {
 		return 0;
 	}
-	while (v1[8] != a1) {
+	while (v1->id != a1) {
 		v1 = sub_425A60(v1);
 		if (!v1) {
 			return 0;
@@ -5224,42 +5232,42 @@ int sub_425AA0(int a1) {
 }
 
 //----- (00425AD0) --------------------------------------------------------
-wchar2_t* sub_425AD0(int a1, wchar2_t* a2) {
-	wchar2_t* v2; // esi
+nox_player_team_t* sub_425AD0(int a1, wchar2_t* a2) {
+	nox_player_team_t* v2; // esi
 
 	v2 = 0;
 	if (!sub_425AA0(a1)) {
-		v2 = (wchar2_t*)calloc(1, 0x34u);
-		*((uint32_t*)v2 + 8) = a1;
-		nox_wcscpy(v2 + 6, a2);
-		*((uint32_t*)v2 + 9) = 0;
+		v2 = calloc(1, sizeof(nox_player_team_t));
+		v2->id = a1;
+		nox_wcscpy(v2->name, a2);
+		v2->team = 0;
 		sub_425770(v2);
-		nox_common_list_clear_425760((uint32_t*)v2 + 10);
-		nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 599460), v2);
+		nox_common_list_clear_425760(&v2->members);
+		nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 599460), &v2->list);
 	}
 	return v2;
 }
 
 //----- (00425B30) --------------------------------------------------------
-void sub_425B30(void* a1, int a2) {
-	uint32_t* v2; // eax
-	uint32_t* v3; // esi
+void sub_425B30(nox_player_team_t* a1, int a2) {
+	nox_player_team_member_t* v2; // eax
+	nox_player_team_member_t* v3; // esi
 
-	v2 = calloc(1, 0x10u);
+	v2 = calloc(1, sizeof(nox_player_team_member_t));
 	v3 = v2;
-	v2[3] = a2;
+	v2->player_ind = a2;
 	sub_425770(v2);
-	nox_common_list_append_4258E0((int)a1 + 40, v3);
+	nox_common_list_append_4258E0(&a1->members, &v3->list);
 }
 
 //----- (00425B60) --------------------------------------------------------
-char* sub_425B60(void* lpMem, int a2) {
-	int* v2;      // esi
-	char* result; // eax
+char* sub_425B60(nox_player_team_t* lpMem, int a2) {
+	nox_player_team_member_t* v2; // esi
+	char* result;                 // eax
 
-	v2 = sub_425BC0((int)lpMem);
+	v2 = sub_425BC0(lpMem);
 	if (v2) {
-		while (v2[3] != a2) {
+		while (v2->player_ind != a2) {
 			v2 = sub_425BE0(v2);
 			if (!v2) {
 				goto LABEL_6;
@@ -5269,8 +5277,8 @@ char* sub_425B60(void* lpMem, int a2) {
 		free(v2);
 	}
 LABEL_6:
-	result = (char*)lpMem + 40;
-	if (*((void**)lpMem + 11) == (char*)lpMem + 40) {
+	result = (char*)&lpMem->members;
+	if ((void*)lpMem->members.field_1 == (char*)&lpMem->members) {
 		nox_common_list_remove_425920((uint32_t**)lpMem);
 		free(lpMem);
 	}
@@ -5278,10 +5286,14 @@ LABEL_6:
 }
 
 //----- (00425BC0) --------------------------------------------------------
-int* sub_425BC0(int a1) { return nox_common_list_getFirstSafe_425890((int*)(a1 + 40)); }
+nox_player_team_member_t* sub_425BC0(nox_player_team_t* a1) {
+	return (nox_player_team_member_t*)nox_common_list_getFirstSafe_425890(&a1->members);
+}
 
 //----- (00425BE0) --------------------------------------------------------
-int* sub_425BE0(int* a1) { return nox_common_list_getNextSafe_4258A0(a1); }
+nox_player_team_member_t* sub_425BE0(nox_player_team_member_t* a1) {
+	return (nox_player_team_member_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
+}
 
 //----- (00425BF0) --------------------------------------------------------
 int nox_xxx_countObserverPlayers_425BF0() {
@@ -5730,25 +5742,24 @@ unsigned char nox_xxx_guideGetUnitSize_427460(int a1) { return getMemByte(0x5D45
 
 //----- (00427490) --------------------------------------------------------
 nox_playerInfo_journal* nox_xxx_journalEntryAdd_427490(nox_playerInfo* a1p, char* a2, short a3) {
-	int a1 = a1p;
-	uint8_t* result; // eax
-	uint8_t* v4;     // esi
-	int v5;          // eax
+	nox_playerInfo_journal* result; // eax
+	nox_playerInfo_journal* v4;     // esi
+	nox_playerInfo_journal* v5;     // eax
 
-	result = calloc(1, 0x4Cu);
+	result = calloc(1, sizeof(nox_playerInfo_journal));
 	v4 = result;
 	if (result) {
-		memset(result, 0, 0x4Cu);
-		strncpy(result, a2, 0x3Fu);
-		v4[63] = 0;
-		*((uint16_t*)v4 + 36) = a3;
-		*((uint32_t*)v4 + 17) = 0;
-		*((uint32_t*)v4 + 16) = *(uint32_t*)(a1 + 3644);
-		v5 = *(uint32_t*)(a1 + 3644);
+		memset(result, 0, sizeof(nox_playerInfo_journal));
+		strncpy(result->entry, a2, 0x3Fu);
+		v4->entry[63] = 0;
+		v4->field_3 = a3;
+		v4->prev = 0;
+		v4->next = a1p->field_3644;
+		v5 = a1p->field_3644;
 		if (v5) {
-			*(uint32_t*)(v5 + 68) = v4;
+			v5->prev = v4;
 		}
-		*(uint32_t*)(a1 + 3644) = v4;
+		a1p->field_3644 = v4;
 		result = v4;
 	}
 	return result;

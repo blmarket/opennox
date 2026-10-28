@@ -237,20 +237,38 @@ func (s *Server) nox_xxx_netSendBySock_40EE10(conn *netstr.Conn, ind ntype.Playe
 	})
 }
 
-func sub_4168E0() unsafe.Pointer {
-	return nox_common_list_getFirstSafe_425890(memmap.PtrOff(0x5D4594, 371364))
+// allowedUser mirrors nox_allowed_user_t.
+type allowedUser struct {
+	List [3]uint32  // 0, 0
+	Name [26]uint16 // 3, 12
 }
 
-func sub_4168F0(a1 unsafe.Pointer) unsafe.Pointer {
-	return nox_common_list_getNextSafe_4258A0(a1)
+var _ = [1]struct{}{}[64-unsafe.Sizeof(allowedUser{})]
+
+// bannedUser mirrors nox_banned_user_t.
+type bannedUser struct {
+	List   [3]uint32  // 0, 0
+	Name   [26]uint16 // 3, 12
+	Until  uint64     // 16, 64
+	Serial [24]byte   // 18, 72
 }
 
-func sub_416900() unsafe.Pointer {
-	return nox_common_list_getFirstSafe_425890(memmap.PtrOff(0x5D4594, 371500))
+var _ = [1]struct{}{}[96-unsafe.Sizeof(bannedUser{})]
+
+func sub_4168E0() *allowedUser {
+	return (*allowedUser)(nox_common_list_getFirstSafe_425890(memmap.PtrOff(0x5D4594, 371364)))
 }
 
-func sub_416910(a1 unsafe.Pointer) unsafe.Pointer {
-	return nox_common_list_getNextSafe_4258A0(a1)
+func sub_4168F0(a1 *allowedUser) *allowedUser {
+	return (*allowedUser)(nox_common_list_getNextSafe_4258A0(unsafe.Pointer(a1)))
+}
+
+func sub_416900() *bannedUser {
+	return (*bannedUser)(nox_common_list_getFirstSafe_425890(memmap.PtrOff(0x5D4594, 371500)))
+}
+
+func sub_416910(a1 *bannedUser) *bannedUser {
+	return (*bannedUser)(nox_common_list_getNextSafe_4258A0(unsafe.Pointer(a1)))
 }
 
 func noxnetCheckPassword(p *noxnet.MsgServerPass) netmsg.Message {
@@ -329,7 +347,7 @@ func noxnetJoinCheck(p *noxnet.MsgServerTryJoin, a4a bool, add func(pid ntype.Pl
 	if sst.Flags100&0x10 != 0 {
 		var found bool
 		for it := sub_4168E0(); it != nil; it = sub_4168F0(it) {
-			if strings.ToLower(alloc.GoString16((*uint16)(unsafe.Add(it, 12)))) == strings.ToLower(p.PlayerName) {
+			if strings.ToLower(alloc.GoString16(&it.Name[0])) == strings.ToLower(p.PlayerName) {
 				found = true
 				break
 			}
@@ -339,12 +357,12 @@ func noxnetJoinCheck(p *noxnet.MsgServerTryJoin, a4a bool, add func(pid ntype.Pl
 		}
 	} else {
 		for it := sub_416900(); it != nil; it = sub_416910(it) {
-			if alloc.GoString((*byte)(unsafe.Add(it, 72))) == "0" {
-				if strings.ToLower(alloc.GoString16((*uint16)(unsafe.Add(it, 12)))) == strings.ToLower(p.PlayerName) {
+			if alloc.GoString(&it.Serial[0]) == "0" {
+				if strings.ToLower(alloc.GoString16(&it.Name[0])) == strings.ToLower(p.PlayerName) {
 					return &noxnet.MsgServerError{Err: noxnet.ErrBanned}
 				}
 			} else {
-				if strings.ToLower(alloc.GoString((*byte)(unsafe.Add(it, 72)))) == strings.ToLower(p.Serial) {
+				if strings.ToLower(alloc.GoString(&it.Serial[0])) == strings.ToLower(p.Serial) {
 					return &noxnet.MsgServerError{Err: noxnet.ErrBanned}
 				}
 			}

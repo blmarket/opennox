@@ -651,37 +651,37 @@ int nox_server_mapRWObjectTOC_428B30() {
 
 //----- (00428CD0) --------------------------------------------------------
 int nox_server_mapRWPolygons_428CD0(int a1) {
-	char* i;            // eax
-	char* v3;           // esi
-	unsigned int j;     // edi
-	char* k;            // eax
-	char* v6;           // esi
-	char* v7;           // ebp
-	char* v8;           // ebp
-	unsigned int v9;    // esi
-	unsigned char* v10; // esi
-	uint16_t* v11;      // ebx
-	uint8_t* v12;       // eax
-	char* v13;          // edi
-	int v14;            // eax
-	unsigned int v15;   // ebp
-	bool v16;           // cc
-	char* v17;          // edi
-	double v18;         // st7
-	double v19;         // st7
-	double v20;         // st7
-	double v21;         // st7
-	char* v22;          // edi
-	char* v23;          // eax
-	uint8_t* v24;       // esi
-	unsigned int v25;   // [esp+10h] [ebp-2Ch]
-	int v26;            // [esp+14h] [ebp-28h]
-	int v27;            // [esp+18h] [ebp-24h]
-	unsigned int v28;   // [esp+1Ch] [ebp-20h]
-	float v29[2];       // [esp+20h] [ebp-1Ch]
-	int v30;            // [esp+28h] [ebp-14h]
-	int v31;            // [esp+2Ch] [ebp-10h]
-	char v32[12];       // [esp+30h] [ebp-Ch]
+	char* i;                    // eax
+	char* v3;                   // esi
+	unsigned int j;             // edi
+	char* k;                    // eax
+	char* v6;                   // esi
+	nox_polygon_scripts_t* v7;  // ebp
+	char* v8;                   // ebp
+	unsigned int v9;            // esi
+	unsigned char* v10;         // esi
+	uint16_t* v11;              // ebx
+	uint8_t* v12;               // eax
+	char* v13;                  // edi
+	int v14;                    // eax
+	unsigned int v15;           // ebp
+	bool v16;                   // cc
+	char* v17;                  // edi
+	double v18;                 // st7
+	double v19;                 // st7
+	double v20;                 // st7
+	double v21;                 // st7
+	nox_polygon_scripts_t* v22; // edi
+	char* v23;                  // eax
+	uint8_t* v24;               // esi
+	unsigned int v25;           // [esp+10h] [ebp-2Ch]
+	int v26;                    // [esp+14h] [ebp-28h]
+	int v27;                    // [esp+18h] [ebp-24h]
+	unsigned int v28;           // [esp+1Ch] [ebp-20h]
+	float v29[2];               // [esp+20h] [ebp-1Ch]
+	int v30;                    // [esp+28h] [ebp-14h]
+	int v31;                    // [esp+2Ch] [ebp-10h]
+	char v32[12];               // [esp+30h] [ebp-Ch]
 
 	v30 = 0;
 	if (a1) {
@@ -775,10 +775,10 @@ int nox_server_mapRWPolygons_428CD0(int a1) {
 					} while (v15 < (unsigned short)*v11);
 				}
 				if ((short)v26 >= 2) {
-					v22 = *(char**)v10;
+					v22 = *(nox_polygon_scripts_t**)v10;
 					nox_xxx_xferReadScriptHandler_4F5580((int)(v10 + 112), *(char**)v10);
 					if (v22) {
-						v23 = v22 + 128;
+						v23 = v22->field_128;
 					} else {
 						v23 = 0;
 					}
@@ -818,7 +818,7 @@ int nox_server_mapRWPolygons_428CD0(int a1) {
 		return 1;
 	}
 	do {
-		v7 = *(char**)v6;
+		v7 = *(nox_polygon_scripts_t**)v6;
 		LOBYTE(v27) = strlen(v6 + 4);
 		nox_xxx_fileReadWrite_426AC0_file3_fread(&v27, 1u);
 		nox_xxx_fileReadWrite_426AC0_file3_fread(v6 + 4, (unsigned char)v27);
@@ -831,9 +831,9 @@ int nox_server_mapRWPolygons_428CD0(int a1) {
 		nox_xxx_fileReadWrite_426AC0_file3_fread(v6 + 130, 1u);
 		nox_xxx_fileReadWrite_426AC0_file3_fread(v6 + 128, 2u);
 		nox_xxx_fileReadWrite_426AC0_file3_fread(*((uint8_t**)v6 + 27), 4 * *((unsigned short*)v6 + 64));
-		nox_xxx_xferReadScriptHandler_4F5580((int)(v6 + 112), v7);
+		nox_xxx_xferReadScriptHandler_4F5580((int)(v6 + 112), (char*)v7);
 		if (v7) {
-			v8 = v7 + 128;
+			v8 = v7->field_128;
 		} else {
 			v8 = 0;
 		}
@@ -1062,17 +1062,15 @@ void nox_xxx_wallSecretCounterClear_4297B0() { *getMemU32Ptr(0x5D4594, 741352) =
 
 //----- (004297C0) --------------------------------------------------------
 int nox_server_mapRWSecretWalls_4297C0(uint32_t* a1) {
-	char* v2;    // esi
-	int* v3;     // edi
-	uint8_t* v4; // ebx
-	char* v5;    // ebp
-	int* v6;     // eax
-	int v7;      // eax
-	char v8;     // dl
-	int v9;      // [esp+4h] [ebp-1Ch]
-	int v10 = 0; // [esp+8h] [ebp-18h]
-	int v11;     // [esp+Ch] [ebp-14h]
-	int4 v12;    // [esp+10h] [ebp-10h]
+	nox_wall_secret_t* v2; // esi
+	char* v5;              // ebp
+	int* v6;               // eax
+	int v7;                // eax
+	char v8;               // dl
+	int v9;                // [esp+4h] [ebp-1Ch]
+	int v10 = 0;           // [esp+8h] [ebp-18h]
+	int v11;               // [esp+Ch] [ebp-14h]
+	int4 v12;              // [esp+10h] [ebp-10h]
 
 	v9 = 2;
 	nox_xxx_fileReadWrite_426AC0_file3_fread(&v9, 2u);
@@ -1092,30 +1090,28 @@ int nox_server_mapRWSecretWalls_4297C0(uint32_t* a1) {
 		return 1;
 	}
 	while (1) {
-		v2 = (char*)calloc(1u, 0x20u);
-		v3 = (int*)(v2 + 4);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 4, 8u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 16, 4u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 20, 1u);
-		v4 = v2 + 21;
-		v2[21] = 0;
+		v2 = calloc(1u, sizeof(nox_wall_secret_t));
+		nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->x, 8u); // x, y
+		nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->delay, 4u);
+		nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->flags, 1u);
+		v2->state = 0;
 		if ((short)v9 >= 2) {
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 21, 1u);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 22, 1u);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 24, 4u);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 28, 4u);
+			nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->state, 1u);
+			nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->open, 1u);
+			nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->timer, 4u);
+			nox_xxx_fileReadWrite_426AC0_file3_fread(&v2->field_28, 4u);
 		}
 		if (a1) {
 			v5 = nox_xxx_mapGetWallSize_426A70();
 			sub_428170(a1, &v12);
-			*v3 += v12.field_0 / 23 - *(uint32_t*)v5;
-			*((uint32_t*)v2 + 2) += v12.field_4 / 23 - *((uint32_t*)v5 + 1);
+			v2->x += v12.field_0 / 23 - *(uint32_t*)v5;
+			v2->y += v12.field_4 / 23 - *((uint32_t*)v5 + 1);
 		}
 		if (!nox_common_gameFlags_check_40A5C0(0x400000)) {
-			v10 = nox_server_getWallAtGrid_410580(*v3, *((uint32_t*)v2 + 2));
+			v10 = nox_server_getWallAtGrid_410580(v2->x, v2->y);
 			v7 = v10;
 		} else {
-			v6 = nox_xxx_cliWallGet_5042F0(*v3, *((uint32_t*)v2 + 2));
+			v6 = nox_xxx_cliWallGet_5042F0(v2->x, v2->y);
 			if (!v6) {
 				v7 = v10;
 			} else {
@@ -1129,16 +1125,16 @@ int nox_server_mapRWSecretWalls_4297C0(uint32_t* a1) {
 			*(uint8_t*)(v7 + 4) = v8 | 4;
 			*(uint16_t*)(v7 + 10) = *getMemU16Ptr(0x5D4594, 741352);
 			++*getMemU32Ptr(0x5D4594, 741352);
-			*((uint32_t*)v2 + 3) = v7;
-			if (!*v4) {
-				if (v2[20] & 8) {
-					*((uint32_t*)v2 + 7) = -1;
-					*v4 = 3;
-					v2[22] = 23;
+			v2->wall = v7;
+			if (!v2->state) {
+				if (v2->flags & 8) {
+					v2->field_28 = -1;
+					v2->state = 3;
+					v2->open = 23;
 				} else {
-					*((uint32_t*)v2 + 7) = 0;
-					*v4 = 1;
-					v2[22] = 0;
+					v2->field_28 = 0;
+					v2->state = 1;
+					v2->open = 0;
 				}
 			}
 			if (!nox_common_gameFlags_check_40A5C0(0x400000)) {
@@ -1706,20 +1702,20 @@ int nox_server_mapRWMapInfo_42A6E0() {
 
 //----- (0042A8B0) --------------------------------------------------------
 uint16_t* sub_42A8B0(uint8_t* a1, int* a2) {
-	int v2;                // eax
-	uint8_t* v3;           // esi
-	uint8_t* v4;           // ebx
-	uint16_t* result;      // eax
-	int v6;                // esi
-	void* v7;              // eax
-	int v8;                // eax
-	uint16_t* v9;          // esi
-	unsigned char v10[12]; // [esp+Ch] [ebp-Ch]
+	int v2;                 // eax
+	uint8_t* v3;            // esi
+	uint8_t* v4;            // ebx
+	uint16_t* result;       // eax
+	int v6;                 // esi
+	nox_packet_field_t* v7; // eax
+	nox_packet_field_t* v8; // eax
+	uint16_t* v9;           // esi
+	nox_packet_t v10;       // [esp+Ch] [ebp-Ch]
 
-	*(uint16_t*)v10 = 0;
-	*(uint16_t*)&v10[2] = 0;
+	v10.size = 0;
+	v10.id = 0;
 	v2 = *a2;
-	*(uint32_t*)&v10[4] = 0;
+	v10.head = 0;
 	v3 = calloc(v2, 2);
 	sub_42A970(a1, v3, a2);
 	v4 = sub_42AC50(v3, (size_t*)a2);
@@ -1728,19 +1724,19 @@ uint16_t* sub_42A8B0(uint8_t* a1, int* a2) {
 	}
 	if (v4) {
 		v6 = *a2;
-		v7 = calloc(1, 0x10u);
+		v7 = calloc(1, sizeof(nox_packet_field_t));
 		if (v7) {
-			v8 = sub_42C910((int)v7, (char*)getMemAt(0x587000, 71480), v4, v6);
+			v8 = sub_42C910(v7, (char*)getMemAt(0x587000, 71480), v4, v6);
 		} else {
 			v8 = 0;
 		}
-		sub_42C360(v10, v8);
+		sub_42C360(&v10, v8);
 		free(v4);
-		v9 = sub_42C480(v10, (unsigned int*)a2);
-		sub_42C330(v10);
+		v9 = sub_42C480(&v10, (unsigned int*)a2);
+		sub_42C330(&v10);
 		result = v9;
 	} else {
-		sub_42C330(v10);
+		sub_42C330(&v10);
 		result = 0;
 	}
 	return result;
@@ -2023,763 +2019,763 @@ uint8_t* sub_42AC50(uint8_t* a1, size_t* a2) {
 
 //----- (0042ADA0) --------------------------------------------------------
 uint16_t* sub_42ADA0(int a1, int a2, short a3, unsigned int* a4) {
-	int v4;           // esi
-	int v5;           // edi
-	void* v6;         // eax
-	int v7;           // eax
-	int v8;           // edi
-	void* v9;         // eax
-	int v10;          // eax
-	int v11;          // edi
-	void* v12;        // eax
-	int v13;          // eax
-	int v14;          // edi
-	void* v15;        // eax
-	int v16;          // eax
-	void* v17;        // eax
-	int v18;          // eax
-	int v19;          // edi
-	void* v20;        // eax
-	int v21;          // eax
-	int v22;          // edi
-	void* v23;        // eax
-	int v24;          // eax
-	void* v25;        // eax
-	int v26;          // eax
-	int v27;          // edi
-	void* v28;        // eax
-	int v29;          // eax
-	int v30;          // edi
-	void* v31;        // eax
-	int v32;          // eax
-	int v33;          // edi
-	void* v34;        // eax
-	int v35;          // eax
-	int v36;          // edi
-	void* v37;        // eax
-	int v38;          // eax
-	void* v39;        // eax
-	int v40;          // eax
-	void* v41;        // eax
-	int v42;          // eax
-	void* v43;        // eax
-	int v44;          // eax
-	void* v45;        // eax
-	int v46;          // eax
-	void* v47;        // eax
-	int v48;          // eax
-	int v49;          // edi
-	void* v50;        // eax
-	int v51;          // eax
-	int v52;          // edi
-	void* v53;        // eax
-	int v54;          // eax
-	int v55;          // edi
-	void* v56;        // eax
-	int v57;          // eax
-	int v58;          // edi
-	void* v59;        // eax
-	int v60;          // eax
-	void* v61;        // eax
-	int v62;          // eax
-	void* v63;        // eax
-	int v64;          // eax
-	void* v65;        // eax
-	int v66;          // eax
-	int v67;          // edi
-	void* v68;        // eax
-	int v69;          // eax
-	int v70;          // edi
-	void* v71;        // eax
-	int v72;          // eax
-	void* v73;        // eax
-	int v74;          // eax
-	void* v75;        // eax
-	int v76;          // eax
-	void* v77;        // eax
-	int v78;          // eax
-	void* v79;        // eax
-	int v80;          // eax
-	void* v81;        // eax
-	int v82;          // eax
-	int v83;          // eax
-	char v84;         // di
-	void* v85;        // eax
-	int v86;          // eax
-	void* v87;        // eax
-	int v88;          // eax
-	short v89;        // di
-	void* v90;        // eax
-	int v91;          // eax
-	int v92;          // eax
-	const char* v93;  // edi
-	void* v94;        // eax
-	int v95;          // eax
-	int v96;          // edi
-	void* v97;        // eax
-	int v98;          // eax
-	int v99;          // edi
-	void* v100;       // eax
-	int v101;         // eax
-	void* v102;       // eax
-	int v103;         // eax
-	void* v104;       // eax
-	int v105;         // eax
-	int v106;         // edi
-	void* v107;       // eax
-	int v108;         // eax
-	void* v109;       // eax
-	int v110;         // eax
-	const void* v111; // esi
-	void* v112;       // eax
-	int v113;         // eax
-	int v114;         // eax
-	uint16_t* v115;   // esi
-	char v117;        // [esp+Ch] [ebp-10h]
-	char v118[12];    // [esp+10h] [ebp-Ch]
-	char v119;        // [esp+20h] [ebp+4h]
-	char v120;        // [esp+20h] [ebp+4h]
-	char v121;        // [esp+20h] [ebp+4h]
-	char v122;        // [esp+20h] [ebp+4h]
-	char v123;        // [esp+20h] [ebp+4h]
-	char v124;        // [esp+20h] [ebp+4h]
-	char v125;        // [esp+20h] [ebp+4h]
-	char v126;        // [esp+20h] [ebp+4h]
-	char v127;        // [esp+20h] [ebp+4h]
-	char v128;        // [esp+20h] [ebp+4h]
-	char v129;        // [esp+24h] [ebp+8h]
+	int v4;                   // esi
+	int v5;                   // edi
+	nox_packet_field_t* v6;   // eax
+	nox_packet_field_t* v7;   // eax
+	int v8;                   // edi
+	nox_packet_field_t* v9;   // eax
+	nox_packet_field_t* v10;  // eax
+	int v11;                  // edi
+	nox_packet_field_t* v12;  // eax
+	nox_packet_field_t* v13;  // eax
+	int v14;                  // edi
+	nox_packet_field_t* v15;  // eax
+	nox_packet_field_t* v16;  // eax
+	nox_packet_field_t* v17;  // eax
+	nox_packet_field_t* v18;  // eax
+	int v19;                  // edi
+	nox_packet_field_t* v20;  // eax
+	nox_packet_field_t* v21;  // eax
+	int v22;                  // edi
+	nox_packet_field_t* v23;  // eax
+	nox_packet_field_t* v24;  // eax
+	nox_packet_field_t* v25;  // eax
+	nox_packet_field_t* v26;  // eax
+	int v27;                  // edi
+	nox_packet_field_t* v28;  // eax
+	nox_packet_field_t* v29;  // eax
+	int v30;                  // edi
+	nox_packet_field_t* v31;  // eax
+	nox_packet_field_t* v32;  // eax
+	int v33;                  // edi
+	nox_packet_field_t* v34;  // eax
+	nox_packet_field_t* v35;  // eax
+	int v36;                  // edi
+	nox_packet_field_t* v37;  // eax
+	nox_packet_field_t* v38;  // eax
+	nox_packet_field_t* v39;  // eax
+	nox_packet_field_t* v40;  // eax
+	nox_packet_field_t* v41;  // eax
+	nox_packet_field_t* v42;  // eax
+	nox_packet_field_t* v43;  // eax
+	nox_packet_field_t* v44;  // eax
+	nox_packet_field_t* v45;  // eax
+	nox_packet_field_t* v46;  // eax
+	nox_packet_field_t* v47;  // eax
+	nox_packet_field_t* v48;  // eax
+	int v49;                  // edi
+	nox_packet_field_t* v50;  // eax
+	nox_packet_field_t* v51;  // eax
+	int v52;                  // edi
+	nox_packet_field_t* v53;  // eax
+	nox_packet_field_t* v54;  // eax
+	int v55;                  // edi
+	nox_packet_field_t* v56;  // eax
+	nox_packet_field_t* v57;  // eax
+	int v58;                  // edi
+	nox_packet_field_t* v59;  // eax
+	nox_packet_field_t* v60;  // eax
+	nox_packet_field_t* v61;  // eax
+	nox_packet_field_t* v62;  // eax
+	nox_packet_field_t* v63;  // eax
+	nox_packet_field_t* v64;  // eax
+	nox_packet_field_t* v65;  // eax
+	nox_packet_field_t* v66;  // eax
+	int v67;                  // edi
+	nox_packet_field_t* v68;  // eax
+	nox_packet_field_t* v69;  // eax
+	int v70;                  // edi
+	nox_packet_field_t* v71;  // eax
+	nox_packet_field_t* v72;  // eax
+	nox_packet_field_t* v73;  // eax
+	nox_packet_field_t* v74;  // eax
+	nox_packet_field_t* v75;  // eax
+	nox_packet_field_t* v76;  // eax
+	nox_packet_field_t* v77;  // eax
+	nox_packet_field_t* v78;  // eax
+	nox_packet_field_t* v79;  // eax
+	nox_packet_field_t* v80;  // eax
+	nox_packet_field_t* v81;  // eax
+	nox_packet_field_t* v82;  // eax
+	int v83;                  // eax
+	char v84;                 // di
+	nox_packet_field_t* v85;  // eax
+	nox_packet_field_t* v86;  // eax
+	nox_packet_field_t* v87;  // eax
+	nox_packet_field_t* v88;  // eax
+	short v89;                // di
+	nox_packet_field_t* v90;  // eax
+	nox_packet_field_t* v91;  // eax
+	int v92;                  // eax
+	const char* v93;          // edi
+	nox_packet_field_t* v94;  // eax
+	nox_packet_field_t* v95;  // eax
+	int v96;                  // edi
+	nox_packet_field_t* v97;  // eax
+	nox_packet_field_t* v98;  // eax
+	int v99;                  // edi
+	nox_packet_field_t* v100; // eax
+	nox_packet_field_t* v101; // eax
+	nox_packet_field_t* v102; // eax
+	nox_packet_field_t* v103; // eax
+	nox_packet_field_t* v104; // eax
+	nox_packet_field_t* v105; // eax
+	int v106;                 // edi
+	nox_packet_field_t* v107; // eax
+	nox_packet_field_t* v108; // eax
+	nox_packet_field_t* v109; // eax
+	nox_packet_field_t* v110; // eax
+	const void* v111;         // esi
+	nox_packet_field_t* v112; // eax
+	nox_packet_field_t* v113; // eax
+	int v114;                 // eax
+	uint16_t* v115;           // esi
+	char v117;                // [esp+Ch] [ebp-10h]
+	nox_packet_t v118;        // [esp+10h] [ebp-Ch]
+	char v119;                // [esp+20h] [ebp+4h]
+	char v120;                // [esp+20h] [ebp+4h]
+	char v121;                // [esp+20h] [ebp+4h]
+	char v122;                // [esp+20h] [ebp+4h]
+	char v123;                // [esp+20h] [ebp+4h]
+	char v124;                // [esp+20h] [ebp+4h]
+	char v125;                // [esp+20h] [ebp+4h]
+	char v126;                // [esp+20h] [ebp+4h]
+	char v127;                // [esp+20h] [ebp+4h]
+	char v128;                // [esp+20h] [ebp+4h]
+	char v129;                // [esp+24h] [ebp+8h]
 
 	v4 = a1;
 	v5 = *(uint32_t*)(a1 + 8);
-	*(uint16_t*)v118 = 0;
-	*(uint16_t*)&v118[2] = 0;
-	*(uint32_t*)&v118[4] = 0;
-	v6 = calloc(1, 0x10u);
+	v118.size = 0;
+	v118.id = 0;
+	v118.head = 0;
+	v6 = calloc(1, sizeof(nox_packet_field_t));
 	if (v6) {
-		v7 = sub_42C8B0((int)v6, "MXPL", v5);
+		v7 = sub_42C8B0(v6, "MXPL", v5);
 	} else {
 		v7 = 0;
 	}
-	sub_42C360(v118, v7);
+	sub_42C360(&v118, v7);
 	v8 = *(uint32_t*)(a1 + 12);
-	v9 = calloc(1, 0x10u);
+	v9 = calloc(1, sizeof(nox_packet_field_t));
 	if (v9) {
-		v10 = sub_42C8B0((int)v9, "IDNO", v8);
+		v10 = sub_42C8B0(v9, "IDNO", v8);
 	} else {
 		v10 = 0;
 	}
-	sub_42C360(v118, v10);
+	sub_42C360(&v118, v10);
 	v11 = *(uint32_t*)(a1 + 16);
-	v12 = calloc(1, 0x10u);
+	v12 = calloc(1, sizeof(nox_packet_field_t));
 	if (v12) {
-		v13 = sub_42C8B0((int)v12, "GSKU", v11);
+		v13 = sub_42C8B0(v12, "GSKU", v11);
 	} else {
 		v13 = 0;
 	}
-	sub_42C360(v118, v13);
+	sub_42C360(&v118, v13);
 	v14 = *(uint32_t*)(a1 + 20);
-	v15 = calloc(1, 0x10u);
+	v15 = calloc(1, sizeof(nox_packet_field_t));
 	if (v15) {
-		v16 = sub_42C8B0((int)v15, "GSTY", v14);
+		v16 = sub_42C8B0(v15, "GSTY", v14);
 	} else {
 		v16 = 0;
 	}
-	sub_42C360(v118, v16);
+	sub_42C360(&v118, v16);
 	v119 = *(uint8_t*)(a1 + 24);
-	v17 = calloc(1, 0x10u);
+	v17 = calloc(1, sizeof(nox_packet_field_t));
 	if (v17) {
-		v18 = sub_42C7F0((int)v17, "CLGM", v119);
+		v18 = sub_42C7F0(v17, "CLGM", v119);
 	} else {
 		v18 = 0;
 	}
-	sub_42C360(v118, v18);
+	sub_42C360(&v118, v18);
 	v19 = *(uint32_t*)(v4 + 32);
-	v20 = calloc(1, 0x10u);
+	v20 = calloc(1, sizeof(nox_packet_field_t));
 	if (v20) {
-		v21 = sub_42C8B0((int)v20, "LIMT", v19);
+		v21 = sub_42C8B0(v20, "LIMT", v19);
 	} else {
 		v21 = 0;
 	}
-	sub_42C360(v118, v21);
+	sub_42C360(&v118, v21);
 	v22 = *(uint32_t*)(v4 + 36);
-	v23 = calloc(1, 0x10u);
+	v23 = calloc(1, sizeof(nox_packet_field_t));
 	if (v23) {
-		v24 = sub_42C8B0((int)v23, "TLMT", v22);
+		v24 = sub_42C8B0(v23, "TLMT", v22);
 	} else {
 		v24 = 0;
 	}
-	sub_42C360(v118, v24);
+	sub_42C360(&v118, v24);
 	v120 = *(uint8_t*)(v4 + 40);
-	v25 = calloc(1, 0x10u);
+	v25 = calloc(1, sizeof(nox_packet_field_t));
 	if (v25) {
-		v26 = sub_42C7F0((int)v25, "RSTC", v120);
+		v26 = sub_42C7F0(v25, "RSTC", v120);
 	} else {
 		v26 = 0;
 	}
-	sub_42C360(v118, v26);
+	sub_42C360(&v118, v26);
 	v27 = *(uint32_t*)(v4 + 44);
-	v28 = calloc(1, 0x10u);
+	v28 = calloc(1, sizeof(nox_packet_field_t));
 	if (v28) {
-		v29 = sub_42C8B0((int)v28, "MINE", v27);
+		v29 = sub_42C8B0(v28, "MINE", v27);
 	} else {
 		v29 = 0;
 	}
-	sub_42C360(v118, v29);
+	sub_42C360(&v118, v29);
 	v30 = *(uint32_t*)(v4 + 48);
-	v31 = calloc(1, 0x10u);
+	v31 = calloc(1, sizeof(nox_packet_field_t));
 	if (v31) {
-		v32 = sub_42C8B0((int)v31, "MAXE", v30);
+		v32 = sub_42C8B0(v31, "MAXE", v30);
 	} else {
 		v32 = 0;
 	}
-	sub_42C360(v118, v32);
+	sub_42C360(&v118, v32);
 	v33 = *(uint32_t*)(v4 + 52);
-	v34 = calloc(1, 0x10u);
+	v34 = calloc(1, sizeof(nox_packet_field_t));
 	if (v34) {
-		v35 = sub_42C8B0((int)v34, "MINP", v33);
+		v35 = sub_42C8B0(v34, "MINP", v33);
 	} else {
 		v35 = 0;
 	}
-	sub_42C360(v118, v35);
+	sub_42C360(&v118, v35);
 	v36 = *(uint32_t*)(v4 + 56);
-	v37 = calloc(1, 0x10u);
+	v37 = calloc(1, sizeof(nox_packet_field_t));
 	if (v37) {
-		v38 = sub_42C8B0((int)v37, "MAXP", v36);
+		v38 = sub_42C8B0(v37, "MAXP", v36);
 	} else {
 		v38 = 0;
 	}
-	sub_42C360(v118, v38);
+	sub_42C360(&v118, v38);
 	v121 = *(uint8_t*)(v4 + 60);
-	v39 = calloc(1, 0x10u);
+	v39 = calloc(1, sizeof(nox_packet_field_t));
 	if (v39) {
-		v40 = sub_42C7F0((int)v39, "VIDM", v121);
+		v40 = sub_42C7F0(v39, "VIDM", v121);
 	} else {
 		v40 = 0;
 	}
-	sub_42C360(v118, v40);
+	sub_42C360(&v118, v40);
 	v122 = *(uint8_t*)(v4 + 61);
-	v41 = calloc(1, 0x10u);
+	v41 = calloc(1, sizeof(nox_packet_field_t));
 	if (v41) {
-		v42 = sub_42C7F0((int)v41, "SVRS", v122);
+		v42 = sub_42C7F0(v41, "SVRS", v122);
 	} else {
 		v42 = 0;
 	}
-	sub_42C360(v118, v42);
+	sub_42C360(&v118, v42);
 	v123 = *(uint8_t*)(v4 + 25);
-	v43 = calloc(1, 0x10u);
+	v43 = calloc(1, sizeof(nox_packet_field_t));
 	if (v43) {
-		v44 = sub_42C7F0((int)v43, "NTMS", v123);
+		v44 = sub_42C7F0(v43, "NTMS", v123);
 	} else {
 		v44 = 0;
 	}
-	sub_42C360(v118, v44);
-	v45 = calloc(1, 0x10u);
+	sub_42C360(&v118, v44);
+	v45 = calloc(1, sizeof(nox_packet_field_t));
 	if (v45) {
-		v46 = sub_42C8E0((int)v45, "SCEN", (const char*)(v4 + 96));
+		v46 = sub_42C8E0(v45, "SCEN", (const char*)(v4 + 96));
 	} else {
 		v46 = 0;
 	}
-	sub_42C360(v118, v46);
-	v47 = calloc(1, 0x10u);
+	sub_42C360(&v118, v46);
+	v47 = calloc(1, sizeof(nox_packet_field_t));
 	if (v47) {
-		v48 = sub_42C8E0((int)v47, "GNAM", (const char*)(v4 + 352));
+		v48 = sub_42C8E0(v47, "GNAM", (const char*)(v4 + 352));
 	} else {
 		v48 = 0;
 	}
-	sub_42C360(v118, v48);
+	sub_42C360(&v118, v48);
 	v49 = *(uint32_t*)(v4 + 64);
-	v50 = calloc(1, 0x10u);
+	v50 = calloc(1, sizeof(nox_packet_field_t));
 	if (v50) {
-		v51 = sub_42C8B0((int)v50, "SPL1", v49);
+		v51 = sub_42C8B0(v50, "SPL1", v49);
 	} else {
 		v51 = 0;
 	}
-	sub_42C360(v118, v51);
+	sub_42C360(&v118, v51);
 	v52 = *(uint32_t*)(v4 + 68);
-	v53 = calloc(1, 0x10u);
+	v53 = calloc(1, sizeof(nox_packet_field_t));
 	if (v53) {
-		v54 = sub_42C8B0((int)v53, "SPL2", v52);
+		v54 = sub_42C8B0(v53, "SPL2", v52);
 	} else {
 		v54 = 0;
 	}
-	sub_42C360(v118, v54);
+	sub_42C360(&v118, v54);
 	v55 = *(uint32_t*)(v4 + 72);
-	v56 = calloc(1, 0x10u);
+	v56 = calloc(1, sizeof(nox_packet_field_t));
 	if (v56) {
-		v57 = sub_42C8B0((int)v56, "SPL3", v55);
+		v57 = sub_42C8B0(v56, "SPL3", v55);
 	} else {
 		v57 = 0;
 	}
-	sub_42C360(v118, v57);
+	sub_42C360(&v118, v57);
 	v58 = *(uint32_t*)(v4 + 88);
-	v59 = calloc(1, 0x10u);
+	v59 = calloc(1, sizeof(nox_packet_field_t));
 	if (v59) {
-		v60 = sub_42C8B0((int)v59, "ARMR", v58);
+		v60 = sub_42C8B0(v59, "ARMR", v58);
 	} else {
 		v60 = 0;
 	}
-	sub_42C360(v118, v60);
+	sub_42C360(&v118, v60);
 	v124 = *(uint8_t*)(v4 + 84);
-	v61 = calloc(1, 0x10u);
+	v61 = calloc(1, sizeof(nox_packet_field_t));
 	if (v61) {
-		v62 = sub_42C7F0((int)v61, "WPN1", v124);
+		v62 = sub_42C7F0(v61, "WPN1", v124);
 	} else {
 		v62 = 0;
 	}
-	sub_42C360(v118, v62);
+	sub_42C360(&v118, v62);
 	v125 = *(uint8_t*)(v4 + 85);
-	v63 = calloc(1, 0x10u);
+	v63 = calloc(1, sizeof(nox_packet_field_t));
 	if (v63) {
-		v64 = sub_42C7F0((int)v63, "WPN2", v125);
+		v64 = sub_42C7F0(v63, "WPN2", v125);
 	} else {
 		v64 = 0;
 	}
-	sub_42C360(v118, v64);
+	sub_42C360(&v118, v64);
 	v126 = *(uint8_t*)(v4 + 86);
-	v65 = calloc(1, 0x10u);
+	v65 = calloc(1, sizeof(nox_packet_field_t));
 	if (v65) {
-		v66 = sub_42C7F0((int)v65, "WPN3", v126);
+		v66 = sub_42C7F0(v65, "WPN3", v126);
 	} else {
 		v66 = 0;
 	}
-	sub_42C360(v118, v66);
+	sub_42C360(&v118, v66);
 	v67 = *(uint32_t*)(v4 + 92);
-	v68 = calloc(1, 0x10u);
+	v68 = calloc(1, sizeof(nox_packet_field_t));
 	if (v68) {
-		v69 = sub_42C8B0((int)v68, "STAF", v67);
+		v69 = sub_42C8B0(v68, "STAF", v67);
 	} else {
 		v69 = 0;
 	}
-	sub_42C360(v118, v69);
+	sub_42C360(&v118, v69);
 	v70 = *(uint32_t*)(v4 + 28);
-	v71 = calloc(1, 0x10u);
+	v71 = calloc(1, sizeof(nox_packet_field_t));
 	if (v71) {
-		v72 = sub_42C8B0((int)v71, "DURA", v70);
+		v72 = sub_42C8B0(v71, "DURA", v70);
 	} else {
 		v72 = 0;
 	}
-	sub_42C360(v118, v72);
-	v73 = calloc(1, 0x10u);
+	sub_42C360(&v118, v72);
+	v73 = calloc(1, sizeof(nox_packet_field_t));
 	if (v73) {
-		v74 = sub_42C7F0((int)v73, "FINI", 1);
+		v74 = sub_42C7F0(v73, "FINI", 1);
 	} else {
 		v74 = 0;
 	}
-	sub_42C360(v118, v74);
+	sub_42C360(&v118, v74);
 	v127 = *(uint8_t*)(v4 + 26);
-	v75 = calloc(1, 0x10u);
+	v75 = calloc(1, sizeof(nox_packet_field_t));
 	if (v75) {
-		v76 = sub_42C7F0((int)v75, "TRNY", v127);
+		v76 = sub_42C7F0(v75, "TRNY", v127);
 	} else {
 		v76 = 0;
 	}
-	sub_42C360(v118, v76);
+	sub_42C360(&v118, v76);
 	switch (a2) {
 	case 0:
 		*getMemU32Ptr(0x5D4594, 741668) = 0;
-		v77 = calloc(1, 0x10u);
+		v77 = calloc(1, sizeof(nox_packet_field_t));
 		if (v77) {
-			v78 = sub_42C8B0((int)v77, "SEQU", 0);
+			v78 = sub_42C8B0(v77, "SEQU", 0);
 		} else {
 			v78 = 0;
 		}
-		sub_42C360(v118, v78);
-		v79 = calloc(1, 0x10u);
+		sub_42C360(&v118, v78);
+		v79 = calloc(1, sizeof(nox_packet_field_t));
 		if (v79) {
-			v80 = sub_42C7F0((int)v79, "ENDF", 0);
+			v80 = sub_42C7F0(v79, "ENDF", 0);
 		} else {
 			v80 = 0;
 		}
-		sub_42C360(v118, v80);
-		v81 = calloc(1, 0x10u);
+		sub_42C360(&v118, v80);
+		v81 = calloc(1, sizeof(nox_packet_field_t));
 		if (v81) {
-			v82 = sub_42C820((int)v81, (char*)getMemAt(0x587000, 71872), -1);
-			sub_42C360(v118, v82);
+			v82 = sub_42C820(v81, (char*)getMemAt(0x587000, 71872), -1);
+			sub_42C360(&v118, v82);
 			break;
 		}
-		sub_42C360(v118, 0);
+		sub_42C360(&v118, 0);
 		break;
 	case 2:
 		v83 = *getMemU32Ptr(0x5D4594, 741668) + 1;
 		*getMemU32Ptr(0x5D4594, 741668) = v83;
 		v84 = v83;
-		v85 = calloc(1, 0x10u);
+		v85 = calloc(1, sizeof(nox_packet_field_t));
 		if (v85) {
-			v86 = sub_42C8B0((int)v85, "SEQU", v84);
+			v86 = sub_42C8B0(v85, "SEQU", v84);
 		} else {
 			v86 = 0;
 		}
-		sub_42C360(v118, v86);
-		v87 = calloc(1, 0x10u);
+		sub_42C360(&v118, v86);
+		v87 = calloc(1, sizeof(nox_packet_field_t));
 		if (v87) {
-			v88 = sub_42C7F0((int)v87, "ENDF", 1);
+			v88 = sub_42C7F0(v87, "ENDF", 1);
 		} else {
 			v88 = 0;
 		}
-		sub_42C360(v118, v88);
+		sub_42C360(&v118, v88);
 		v89 = *(uint16_t*)(v4 + 6);
-		v90 = calloc(1, 0x10u);
+		v90 = calloc(1, sizeof(nox_packet_field_t));
 		if (v90) {
-			v91 = sub_42C820((int)v90, (char*)getMemAt(0x587000, 71896), v89);
+			v91 = sub_42C820(v90, (char*)getMemAt(0x587000, 71896), v89);
 		} else {
 			v91 = 0;
 		}
-		sub_42C360(v118, v91);
+		sub_42C360(&v118, v91);
 		v92 = 0;
 		for (*getMemU32Ptr(0x5D4594, 741660) = 0; v92 < *(short*)(v4 + 6); *getMemU32Ptr(0x5D4594, 741660) = v92) {
 			*getMemU8Ptr(0x587000, 71491) = v92 + 48;
 			v93 = *(const char**)(*(uint32_t*)(v4 + 608) + 4 * v92);
-			v94 = calloc(1, 0x10u);
+			v94 = calloc(1, sizeof(nox_packet_field_t));
 			if (v94) {
-				v95 = sub_42C8E0((int)v94, "LGL?", v93);
+				v95 = sub_42C8E0(v94, "LGL?", v93);
 			} else {
 				v95 = 0;
 			}
-			sub_42C360(v118, v95);
+			sub_42C360(&v118, v95);
 			*getMemU8Ptr(0x587000, 71499) = getMemByte(0x5D4594, 741660) + 48;
 			v96 = *(uint32_t*)(*(uint32_t*)(v4 + 612) + 4 * *getMemU32Ptr(0x5D4594, 741660));
-			v97 = calloc(1, 0x10u);
+			v97 = calloc(1, sizeof(nox_packet_field_t));
 			if (v97) {
-				v98 = sub_42C8B0((int)v97, "IPL?", v96);
+				v98 = sub_42C8B0(v97, "IPL?", v96);
 			} else {
 				v98 = 0;
 			}
-			sub_42C360(v118, v98);
+			sub_42C360(&v118, v98);
 			*getMemU8Ptr(0x587000, 71515) = getMemByte(0x5D4594, 741660) + 48;
 			v99 = *(uint32_t*)(*(uint32_t*)(v4 + 616) + 4 * *getMemU32Ptr(0x5D4594, 741660));
-			v100 = calloc(1, 0x10u);
+			v100 = calloc(1, sizeof(nox_packet_field_t));
 			if (v100) {
-				v101 = sub_42C8B0((int)v100, "CNL?", v99);
+				v101 = sub_42C8B0(v100, "CNL?", v99);
 			} else {
 				v101 = 0;
 			}
-			sub_42C360(v118, v101);
+			sub_42C360(&v118, v101);
 			*getMemU8Ptr(0x587000, 71507) = getMemByte(0x5D4594, 741660) + 48;
 			v128 = *(uint8_t*)(*getMemU32Ptr(0x5D4594, 741660) + *(uint32_t*)(v4 + 620));
-			v102 = calloc(1, 0x10u);
+			v102 = calloc(1, sizeof(nox_packet_field_t));
 			if (v102) {
-				v103 = sub_42C7F0((int)v102, "CLL?", v128);
+				v103 = sub_42C7F0(v102, "CLL?", v128);
 			} else {
 				v103 = 0;
 			}
-			sub_42C360(v118, v103);
+			sub_42C360(&v118, v103);
 			*getMemU8Ptr(0x587000, 71523) = getMemByte(0x5D4594, 741660) + 48;
 			v129 = *(uint8_t*)(*(uint32_t*)(v4 + 624) + *getMemU32Ptr(0x5D4594, 741660));
-			v104 = calloc(1, 0x10u);
+			v104 = calloc(1, sizeof(nox_packet_field_t));
 			if (v104) {
-				v105 = sub_42C7F0((int)v104, "CMP?", v129);
+				v105 = sub_42C7F0(v104, "CMP?", v129);
 			} else {
 				v105 = 0;
 			}
-			sub_42C360(v118, v105);
+			sub_42C360(&v118, v105);
 			*getMemU8Ptr(0x587000, 71531) = getMemByte(0x5D4594, 741660) + 48;
 			v106 = *(uint32_t*)(*(uint32_t*)(v4 + 628) + 4 * *getMemU32Ptr(0x5D4594, 741660));
-			v107 = calloc(1, 0x10u);
+			v107 = calloc(1, sizeof(nox_packet_field_t));
 			if (v107) {
-				v108 = sub_42C8B0((int)v107, "DUR?", v106);
+				v108 = sub_42C8B0(v107, "DUR?", v106);
 			} else {
 				v108 = 0;
 			}
-			sub_42C360(v118, v108);
+			sub_42C360(&v118, v108);
 			*getMemU8Ptr(0x587000, 71539) = getMemByte(0x5D4594, 741660) + 48;
 			v117 = *(uint8_t*)(*(uint32_t*)(v4 + 632) + *getMemU32Ptr(0x5D4594, 741660));
-			v109 = calloc(1, 0x10u);
+			v109 = calloc(1, sizeof(nox_packet_field_t));
 			if (v109) {
-				v110 = sub_42C7F0((int)v109, "PAR?", v117);
+				v110 = sub_42C7F0(v109, "PAR?", v117);
 			} else {
 				v110 = 0;
 			}
-			sub_42C360(v118, v110);
+			sub_42C360(&v118, v110);
 			v92 = *getMemU32Ptr(0x5D4594, 741660) + 1;
 		}
 		v111 = *(const void**)(v4 + 636);
-		v112 = calloc(1, 0x10u);
+		v112 = calloc(1, sizeof(nox_packet_field_t));
 		if (v112) {
-			v113 = sub_42C910((int)v112, (char*)getMemAt(0x587000, 71904), v111, 2 * a3);
-			sub_42C360(v118, v113);
+			v113 = sub_42C910(v112, (char*)getMemAt(0x587000, 71904), v111, 2 * a3);
+			sub_42C360(&v118, v113);
 			break;
 		}
-		sub_42C360(v118, 0);
+		sub_42C360(&v118, 0);
 		break;
 	case 1:
 		++*getMemU32Ptr(0x5D4594, 741668);
-		sub_42BDC0(v118, "SEQU", getMemByte(0x5D4594, 741668));
-		sub_42BCE0(v118, "ENDF", 0);
-		sub_42BD50(v118, (char*)getMemAt(0x587000, 71928), *(uint16_t*)(v4 + 6));
+		sub_42BDC0(&v118, "SEQU", getMemByte(0x5D4594, 741668));
+		sub_42BCE0(&v118, "ENDF", 0);
+		sub_42BD50(&v118, (char*)getMemAt(0x587000, 71928), *(uint16_t*)(v4 + 6));
 		v114 = 0;
 		for (*getMemU32Ptr(0x5D4594, 741660) = 0; v114 < *(short*)(v4 + 6); *getMemU32Ptr(0x5D4594, 741660) = v114) {
 			*getMemU8Ptr(0x587000, 71491) = v114 + 48;
-			sub_42BE30(v118, (char*)getMemAt(0x587000, 71488), *(const char**)(*(uint32_t*)(v4 + 608) + 4 * v114));
+			sub_42BE30(&v118, (char*)getMemAt(0x587000, 71488), *(const char**)(*(uint32_t*)(v4 + 608) + 4 * v114));
 			*getMemU8Ptr(0x587000, 71499) = getMemByte(0x5D4594, 741660) + 48;
-			sub_42BDC0(v118, "IPL?", *(uint32_t*)(*(uint32_t*)(v4 + 612) + 4 * *getMemU32Ptr(0x5D4594, 741660)));
+			sub_42BDC0(&v118, "IPL?", *(uint32_t*)(*(uint32_t*)(v4 + 612) + 4 * *getMemU32Ptr(0x5D4594, 741660)));
 			*getMemU8Ptr(0x587000, 71515) = getMemByte(0x5D4594, 741660) + 48;
-			sub_42BDC0(v118, "CNL?", *(uint32_t*)(*(uint32_t*)(v4 + 616) + 4 * *getMemU32Ptr(0x5D4594, 741660)));
+			sub_42BDC0(&v118, "CNL?", *(uint32_t*)(*(uint32_t*)(v4 + 616) + 4 * *getMemU32Ptr(0x5D4594, 741660)));
 			*getMemU8Ptr(0x587000, 71507) = getMemByte(0x5D4594, 741660) + 48;
-			sub_42BCE0(v118, "CLL?", *(uint8_t*)(*getMemU32Ptr(0x5D4594, 741660) + *(uint32_t*)(v4 + 620)));
+			sub_42BCE0(&v118, "CLL?", *(uint8_t*)(*getMemU32Ptr(0x5D4594, 741660) + *(uint32_t*)(v4 + 620)));
 			*getMemU8Ptr(0x587000, 71523) = getMemByte(0x5D4594, 741660) + 48;
-			sub_42BCE0(v118, "CMP?", *(uint8_t*)(*(uint32_t*)(v4 + 624) + *getMemU32Ptr(0x5D4594, 741660)));
+			sub_42BCE0(&v118, "CMP?", *(uint8_t*)(*(uint32_t*)(v4 + 624) + *getMemU32Ptr(0x5D4594, 741660)));
 			*getMemU8Ptr(0x587000, 71531) = getMemByte(0x5D4594, 741660) + 48;
-			sub_42BDC0(v118, "DUR?", *(uint32_t*)(*(uint32_t*)(v4 + 628) + 4 * *getMemU32Ptr(0x5D4594, 741660)));
+			sub_42BDC0(&v118, "DUR?", *(uint32_t*)(*(uint32_t*)(v4 + 628) + 4 * *getMemU32Ptr(0x5D4594, 741660)));
 			*getMemU8Ptr(0x587000, 71539) = getMemByte(0x5D4594, 741660) + 48;
-			sub_42BCE0(v118, "PAR?", *(uint8_t*)(*(uint32_t*)(v4 + 632) + *getMemU32Ptr(0x5D4594, 741660)));
+			sub_42BCE0(&v118, "PAR?", *(uint8_t*)(*(uint32_t*)(v4 + 632) + *getMemU32Ptr(0x5D4594, 741660)));
 			v114 = *getMemU32Ptr(0x5D4594, 741660) + 1;
 		}
-		sub_42BEA0(v118, (char*)getMemAt(0x587000, 71936), *(const void**)(v4 + 636), 2 * a3);
+		sub_42BEA0(&v118, (char*)getMemAt(0x587000, 71936), *(const void**)(v4 + 636), 2 * a3);
 		break;
 	}
-	v115 = sub_42C480(v118, a4);
-	sub_42C330(v118);
+	v115 = sub_42C480(&v118, a4);
+	sub_42C330(&v118);
 	return v115;
 }
 
 //----- (0042B810) --------------------------------------------------------
 uint16_t* sub_42B810(short* a1, unsigned int* a2) {
-	short* v2;       // esi
-	int v3;          // edi
-	void* v4;        // eax
-	int v5;          // eax
-	int v6;          // edi
-	void* v7;        // eax
-	int v8;          // eax
-	int v9;          // edi
-	void* v10;       // eax
-	int v11;         // eax
-	void* v12;       // eax
-	int v13;         // eax
-	void* v14;       // eax
-	int v15;         // eax
-	int v16;         // edi
-	void* v17;       // eax
-	int v18;         // eax
-	void* v19;       // eax
-	int v20;         // eax
-	short v21;       // di
-	void* v22;       // eax
-	int v23;         // eax
-	char v24;        // di
-	void* v25;       // eax
-	int v26;         // eax
-	int v27;         // eax
-	const char* v28; // edi
-	void* v29;       // eax
-	int v30;         // eax
-	int v31;         // edi
-	void* v32;       // eax
-	int v33;         // eax
-	void* v34;       // eax
-	int v35;         // eax
-	int v36;         // edi
-	void* v37;       // eax
-	int v38;         // eax
-	int v39;         // edi
-	void* v40;       // eax
-	int v41;         // eax
-	int v42;         // edi
-	void* v43;       // eax
-	int v44;         // eax
-	int v45;         // edi
-	void* v46;       // eax
-	int v47;         // eax
-	int v48;         // edi
-	void* v49;       // eax
-	int v50;         // eax
-	int v51;         // edi
-	void* v52;       // eax
-	int v53;         // eax
-	int v54;         // edi
-	void* v55;       // eax
-	int v56;         // eax
-	uint16_t* v57;   // esi
-	char v59[12];    // [esp+8h] [ebp-Ch]
-	char v60;        // [esp+18h] [ebp+4h]
-	char v61;        // [esp+18h] [ebp+4h]
+	short* v2;               // esi
+	int v3;                  // edi
+	nox_packet_field_t* v4;  // eax
+	nox_packet_field_t* v5;  // eax
+	int v6;                  // edi
+	nox_packet_field_t* v7;  // eax
+	nox_packet_field_t* v8;  // eax
+	int v9;                  // edi
+	nox_packet_field_t* v10; // eax
+	nox_packet_field_t* v11; // eax
+	nox_packet_field_t* v12; // eax
+	nox_packet_field_t* v13; // eax
+	nox_packet_field_t* v14; // eax
+	nox_packet_field_t* v15; // eax
+	int v16;                 // edi
+	nox_packet_field_t* v17; // eax
+	nox_packet_field_t* v18; // eax
+	nox_packet_field_t* v19; // eax
+	nox_packet_field_t* v20; // eax
+	short v21;               // di
+	nox_packet_field_t* v22; // eax
+	nox_packet_field_t* v23; // eax
+	char v24;                // di
+	nox_packet_field_t* v25; // eax
+	nox_packet_field_t* v26; // eax
+	int v27;                 // eax
+	const char* v28;         // edi
+	nox_packet_field_t* v29; // eax
+	nox_packet_field_t* v30; // eax
+	int v31;                 // edi
+	nox_packet_field_t* v32; // eax
+	nox_packet_field_t* v33; // eax
+	nox_packet_field_t* v34; // eax
+	nox_packet_field_t* v35; // eax
+	int v36;                 // edi
+	nox_packet_field_t* v37; // eax
+	nox_packet_field_t* v38; // eax
+	int v39;                 // edi
+	nox_packet_field_t* v40; // eax
+	nox_packet_field_t* v41; // eax
+	int v42;                 // edi
+	nox_packet_field_t* v43; // eax
+	nox_packet_field_t* v44; // eax
+	int v45;                 // edi
+	nox_packet_field_t* v46; // eax
+	nox_packet_field_t* v47; // eax
+	int v48;                 // edi
+	nox_packet_field_t* v49; // eax
+	nox_packet_field_t* v50; // eax
+	int v51;                 // edi
+	nox_packet_field_t* v52; // eax
+	nox_packet_field_t* v53; // eax
+	int v54;                 // edi
+	nox_packet_field_t* v55; // eax
+	nox_packet_field_t* v56; // eax
+	uint16_t* v57;           // esi
+	nox_packet_t v59;        // [esp+8h] [ebp-Ch]
+	char v60;                // [esp+18h] [ebp+4h]
+	char v61;                // [esp+18h] [ebp+4h]
 
 	v2 = a1;
 	v3 = *((uint32_t*)a1 + 1);
-	*(uint16_t*)v59 = 0;
-	*(uint16_t*)&v59[2] = 0;
-	*(uint32_t*)&v59[4] = 0;
-	v4 = calloc(1, 0x10u);
+	v59.size = 0;
+	v59.id = 0;
+	v59.head = 0;
+	v4 = calloc(1, sizeof(nox_packet_field_t));
 	if (v4) {
-		v5 = sub_42C8B0((int)v4, "IDNO", v3);
+		v5 = sub_42C8B0(v4, "IDNO", v3);
 	} else {
 		v5 = 0;
 	}
-	sub_42C360(v59, v5);
+	sub_42C360(&v59, v5);
 	v6 = *((uint32_t*)a1 + 2);
-	v7 = calloc(1, 0x10u);
+	v7 = calloc(1, sizeof(nox_packet_field_t));
 	if (v7) {
-		v8 = sub_42C8B0((int)v7, "GSKU", v6);
+		v8 = sub_42C8B0(v7, "GSKU", v6);
 	} else {
 		v8 = 0;
 	}
-	sub_42C360(v59, v8);
+	sub_42C360(&v59, v8);
 	v9 = *((uint32_t*)a1 + 3);
-	v10 = calloc(1, 0x10u);
+	v10 = calloc(1, sizeof(nox_packet_field_t));
 	if (v10) {
-		v11 = sub_42C8B0((int)v10, "GSTY", v9);
+		v11 = sub_42C8B0(v10, "GSTY", v9);
 	} else {
 		v11 = 0;
 	}
-	sub_42C360(v59, v11);
-	v12 = calloc(1, 0x10u);
+	sub_42C360(&v59, v11);
+	v12 = calloc(1, sizeof(nox_packet_field_t));
 	if (v12) {
-		v13 = sub_42C8E0((int)v12, "SCEN", (const char*)a1 + 24);
+		v13 = sub_42C8E0(v12, "SCEN", (const char*)a1 + 24);
 	} else {
 		v13 = 0;
 	}
-	sub_42C360(v59, v13);
-	v14 = calloc(1, 0x10u);
+	sub_42C360(&v59, v13);
+	v14 = calloc(1, sizeof(nox_packet_field_t));
 	if (v14) {
-		v15 = sub_42C8E0((int)v14, "GNAM", (const char*)a1 + 280);
+		v15 = sub_42C8E0(v14, "GNAM", (const char*)a1 + 280);
 	} else {
 		v15 = 0;
 	}
-	sub_42C360(v59, v15);
+	sub_42C360(&v59, v15);
 	v16 = *((uint32_t*)a1 + 5);
-	v17 = calloc(1, 0x10u);
+	v17 = calloc(1, sizeof(nox_packet_field_t));
 	if (v17) {
-		v18 = sub_42C8B0((int)v17, "DURA", v16);
+		v18 = sub_42C8B0(v17, "DURA", v16);
 	} else {
 		v18 = 0;
 	}
-	sub_42C360(v59, v18);
+	sub_42C360(&v59, v18);
 	v60 = *((uint8_t*)a1 + 16);
-	v19 = calloc(1, 0x10u);
+	v19 = calloc(1, sizeof(nox_packet_field_t));
 	if (v19) {
-		v20 = sub_42C7F0((int)v19, "TRNY", v60);
+		v20 = sub_42C7F0(v19, "TRNY", v60);
 	} else {
 		v20 = 0;
 	}
-	sub_42C360(v59, v20);
+	sub_42C360(&v59, v20);
 	v21 = *v2;
-	v22 = calloc(1, 0x10u);
+	v22 = calloc(1, sizeof(nox_packet_field_t));
 	if (v22) {
-		v23 = sub_42C820((int)v22, (char*)getMemAt(0x587000, 72000), v21);
+		v23 = sub_42C820(v22, (char*)getMemAt(0x587000, 72000), v21);
 	} else {
 		v23 = 0;
 	}
-	sub_42C360(v59, v23);
+	sub_42C360(&v59, v23);
 	v24 = getMemByte(0x5D4594, 741672);
-	v25 = calloc(1, 0x10u);
+	v25 = calloc(1, sizeof(nox_packet_field_t));
 	if (v25) {
-		v26 = sub_42C8B0((int)v25, "SEQU", v24);
+		v26 = sub_42C8B0(v25, "SEQU", v24);
 	} else {
 		v26 = 0;
 	}
-	sub_42C360(v59, v26);
+	sub_42C360(&v59, v26);
 	v27 = 0;
 	for (*getMemU32Ptr(0x5D4594, 741664) = 0; v27 < *v2; *getMemU32Ptr(0x5D4594, 741664) = v27) {
 		*getMemU8Ptr(0x587000, 71547) = v27 + 48;
 		v28 = *(const char**)(*((uint32_t*)v2 + 134) + 4 * v27);
-		v29 = calloc(1, 0x10u);
+		v29 = calloc(1, sizeof(nox_packet_field_t));
 		if (v29) {
-			v30 = sub_42C8E0((int)v29, "LGLS", v28);
+			v30 = sub_42C8E0(v29, "LGLS", v28);
 		} else {
 			v30 = 0;
 		}
-		sub_42C360(v59, v30);
+		sub_42C360(&v59, v30);
 		*getMemU8Ptr(0x587000, 71555) = getMemByte(0x5D4594, 741664) + 48;
 		v31 = *(uint32_t*)(*((uint32_t*)v2 + 135) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v32 = calloc(1, 0x10u);
+		v32 = calloc(1, sizeof(nox_packet_field_t));
 		if (v32) {
-			v33 = sub_42C8B0((int)v32, "IPLS", v31);
+			v33 = sub_42C8B0(v32, "IPLS", v31);
 		} else {
 			v33 = 0;
 		}
-		sub_42C360(v59, v33);
+		sub_42C360(&v59, v33);
 		*getMemU8Ptr(0x587000, 71563) = getMemByte(0x5D4594, 741664) + 48;
 		v61 = *(uint8_t*)(*getMemU32Ptr(0x5D4594, 741664) + *((uint32_t*)v2 + 144));
-		v34 = calloc(1, 0x10u);
+		v34 = calloc(1, sizeof(nox_packet_field_t));
 		if (v34) {
-			v35 = sub_42C7F0((int)v34, "CLLS", v61);
+			v35 = sub_42C7F0(v34, "CLLS", v61);
 		} else {
 			v35 = 0;
 		}
-		sub_42C360(v59, v35);
+		sub_42C360(&v59, v35);
 		*getMemU8Ptr(0x587000, 71571) = getMemByte(0x5D4594, 741664) + 48;
 		v36 = *(uint32_t*)(*((uint32_t*)v2 + 136) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v37 = calloc(1, 0x10u);
+		v37 = calloc(1, sizeof(nox_packet_field_t));
 		if (v37) {
-			v38 = sub_42C8B0((int)v37, "CSTS", v36);
+			v38 = sub_42C8B0(v37, "CSTS", v36);
 		} else {
 			v38 = 0;
 		}
-		sub_42C360(v59, v38);
+		sub_42C360(&v59, v38);
 		*getMemU8Ptr(0x587000, 71579) = getMemByte(0x5D4594, 741664) + 48;
 		v39 = *(uint32_t*)(*((uint32_t*)v2 + 137) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v40 = calloc(1, 0x10u);
+		v40 = calloc(1, sizeof(nox_packet_field_t));
 		if (v40) {
-			v41 = sub_42C8B0((int)v40, "HSTS", v39);
+			v41 = sub_42C8B0(v40, "HSTS", v39);
 		} else {
 			v41 = 0;
 		}
-		sub_42C360(v59, v41);
+		sub_42C360(&v59, v41);
 		*getMemU8Ptr(0x587000, 71587) = getMemByte(0x5D4594, 741664) + 48;
 		v42 = *(uint32_t*)(*((uint32_t*)v2 + 138) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v43 = calloc(1, 0x10u);
+		v43 = calloc(1, sizeof(nox_packet_field_t));
 		if (v43) {
-			v44 = sub_42C8B0((int)v43, "MKLS", v42);
+			v44 = sub_42C8B0(v43, "MKLS", v42);
 		} else {
 			v44 = 0;
 		}
-		sub_42C360(v59, v44);
+		sub_42C360(&v59, v44);
 		*getMemU8Ptr(0x587000, 71595) = getMemByte(0x5D4594, 741664) + 48;
 		v45 = *(uint32_t*)(*((uint32_t*)v2 + 139) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v46 = calloc(1, 0x10u);
+		v46 = calloc(1, sizeof(nox_packet_field_t));
 		if (v46) {
-			v47 = sub_42C8B0((int)v46, "ANKS", v45);
+			v47 = sub_42C8B0(v46, "ANKS", v45);
 		} else {
 			v47 = 0;
 		}
-		sub_42C360(v59, v47);
+		sub_42C360(&v59, v47);
 		*getMemU8Ptr(0x587000, 71603) = getMemByte(0x5D4594, 741664) + 48;
 		v48 = *(uint32_t*)(*((uint32_t*)v2 + 140) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v49 = calloc(1, 0x10u);
+		v49 = calloc(1, sizeof(nox_packet_field_t));
 		if (v49) {
-			v50 = sub_42C8B0((int)v49, "GNDS", v48);
+			v50 = sub_42C8B0(v49, "GNDS", v48);
 		} else {
 			v50 = 0;
 		}
-		sub_42C360(v59, v50);
+		sub_42C360(&v59, v50);
 		*getMemU8Ptr(0x587000, 71611) = getMemByte(0x5D4594, 741664) + 48;
 		v51 = *(uint32_t*)(*((uint32_t*)v2 + 141) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v52 = calloc(1, 0x10u);
+		v52 = calloc(1, sizeof(nox_packet_field_t));
 		if (v52) {
-			v53 = sub_42C8B0((int)v52, "SECS", v51);
+			v53 = sub_42C8B0(v52, "SECS", v51);
 		} else {
 			v53 = 0;
 		}
-		sub_42C360(v59, v53);
+		sub_42C360(&v59, v53);
 		*getMemU8Ptr(0x587000, 71619) = getMemByte(0x5D4594, 741664) + 48;
 		v54 = *(uint32_t*)(*((uint32_t*)v2 + 142) + 4 * *getMemU32Ptr(0x5D4594, 741664));
-		v55 = calloc(1, 0x10u);
+		v55 = calloc(1, sizeof(nox_packet_field_t));
 		if (v55) {
-			v56 = sub_42C8B0((int)v55, "BPTS", v54);
+			v56 = sub_42C8B0(v55, "BPTS", v54);
 		} else {
 			v56 = 0;
 		}
-		sub_42C360(v59, v56);
+		sub_42C360(&v59, v56);
 		*getMemU8Ptr(0x587000, 71627) = getMemByte(0x5D4594, 741664) + 48;
-		sub_42BDC0(v59, "SCRS", *(uint32_t*)(*((uint32_t*)v2 + 143) + 4 * *getMemU32Ptr(0x5D4594, 741664)));
+		sub_42BDC0(&v59, "SCRS", *(uint32_t*)(*((uint32_t*)v2 + 143) + 4 * *getMemU32Ptr(0x5D4594, 741664)));
 		v27 = *getMemU32Ptr(0x5D4594, 741664) + 1;
 	}
-	v57 = sub_42C480(v59, a2);
+	v57 = sub_42C480(&v59, a2);
 	++*getMemU32Ptr(0x5D4594, 741672);
-	sub_42C330(v59);
+	sub_42C330(&v59);
 	return v57;
 }
 
 //----- (0042BCE0) --------------------------------------------------------
-int sub_42BCE0(uint32_t* this, char* a2, char a3) {
-	uint32_t* v3; // esi
-	void* v4;     // eax
-	int v5;       // eax
+nox_packet_field_t* sub_42BCE0(nox_packet_t* this, char* a2, char a3) {
+	nox_packet_t* v3;       // esi
+	nox_packet_field_t* v4; // eax
+	nox_packet_field_t* v5; // eax
 
 	v3 = this;
-	v4 = calloc(1, 0x10u);
+	v4 = calloc(1, sizeof(nox_packet_field_t));
 	if (v4) {
-		v5 = sub_42C7F0((int)v4, a2, a3);
+		v5 = sub_42C7F0(v4, a2, a3);
 	} else {
 		v5 = 0;
 	}
@@ -2787,15 +2783,15 @@ int sub_42BCE0(uint32_t* this, char* a2, char a3) {
 }
 
 //----- (0042BD50) --------------------------------------------------------
-int sub_42BD50(uint32_t* this, char* a2, char a3) {
-	uint32_t* v3; // esi
-	void* v4;     // eax
-	int v5;       // eax
+nox_packet_field_t* sub_42BD50(nox_packet_t* this, char* a2, char a3) {
+	nox_packet_t* v3;       // esi
+	nox_packet_field_t* v4; // eax
+	nox_packet_field_t* v5; // eax
 
 	v3 = this;
-	v4 = calloc(1, 0x10u);
+	v4 = calloc(1, sizeof(nox_packet_field_t));
 	if (v4) {
-		v5 = sub_42C820((int)v4, a2, a3);
+		v5 = sub_42C820(v4, a2, a3);
 	} else {
 		v5 = 0;
 	}
@@ -2803,15 +2799,15 @@ int sub_42BD50(uint32_t* this, char* a2, char a3) {
 }
 
 //----- (0042BDC0) --------------------------------------------------------
-int sub_42BDC0(uint32_t* this, char* a2, char a3) {
-	uint32_t* v3; // esi
-	void* v4;     // eax
-	int v5;       // eax
+nox_packet_field_t* sub_42BDC0(nox_packet_t* this, char* a2, char a3) {
+	nox_packet_t* v3;       // esi
+	nox_packet_field_t* v4; // eax
+	nox_packet_field_t* v5; // eax
 
 	v3 = this;
-	v4 = calloc(1, 0x10u);
+	v4 = calloc(1, sizeof(nox_packet_field_t));
 	if (v4) {
-		v5 = sub_42C8B0((int)v4, a2, a3);
+		v5 = sub_42C8B0(v4, a2, a3);
 	} else {
 		v5 = 0;
 	}
@@ -2819,15 +2815,15 @@ int sub_42BDC0(uint32_t* this, char* a2, char a3) {
 }
 
 //----- (0042BE30) --------------------------------------------------------
-int sub_42BE30(uint32_t* this, char* a2, const char* a3) {
-	uint32_t* v3; // esi
-	void* v4;     // eax
-	int v5;       // eax
+nox_packet_field_t* sub_42BE30(nox_packet_t* this, char* a2, const char* a3) {
+	nox_packet_t* v3;       // esi
+	nox_packet_field_t* v4; // eax
+	nox_packet_field_t* v5; // eax
 
 	v3 = this;
-	v4 = calloc(1, 0x10u);
+	v4 = calloc(1, sizeof(nox_packet_field_t));
 	if (v4) {
-		v5 = sub_42C8E0((int)v4, a2, a3);
+		v5 = sub_42C8E0(v4, a2, a3);
 	} else {
 		v5 = 0;
 	}
@@ -2835,15 +2831,15 @@ int sub_42BE30(uint32_t* this, char* a2, const char* a3) {
 }
 
 //----- (0042BEA0) --------------------------------------------------------
-int sub_42BEA0(uint32_t* this, char* a2, const void* a3, unsigned short a4) {
-	uint32_t* v4; // esi
-	void* v5;     // eax
-	int v6;       // eax
+nox_packet_field_t* sub_42BEA0(nox_packet_t* this, char* a2, const void* a3, unsigned short a4) {
+	nox_packet_t* v4;       // esi
+	nox_packet_field_t* v5; // eax
+	nox_packet_field_t* v6; // eax
 
 	v4 = this;
-	v5 = calloc(1, 0x10u);
+	v5 = calloc(1, sizeof(nox_packet_field_t));
 	if (v5) {
-		v6 = sub_42C910((int)v5, a2, a3, a4);
+		v6 = sub_42C910(v5, a2, a3, a4);
 	} else {
 		v6 = 0;
 	}
@@ -2851,14 +2847,14 @@ int sub_42BEA0(uint32_t* this, char* a2, const void* a3, unsigned short a4) {
 }
 
 //----- (0042C330) --------------------------------------------------------
-void sub_42C330(uint32_t* this) {
-	uint32_t* v1; // esi
-	uint32_t* v2; // edi
+void sub_42C330(nox_packet_t* this) {
+	nox_packet_field_t* v1; // esi
+	nox_packet_field_t* v2; // edi
 
-	v1 = (uint32_t*)this[1];
+	v1 = this->head;
 	if (v1) {
 		do {
-			v2 = (uint32_t*)v1[3];
+			v2 = v1->next;
 			if (v1) {
 				sub_42CC50(v1);
 				free(v1);
@@ -2867,274 +2863,273 @@ void sub_42C330(uint32_t* this) {
 		} while (v2);
 	}
 }
-// 42CC50: using guessed type int sub_42CC50(uint32_t);
 
 //----- (0042C360) --------------------------------------------------------
-int sub_42C360(uint32_t* this, int a2) {
-	int result; // eax
+nox_packet_field_t* sub_42C360(nox_packet_t* this, nox_packet_field_t* a2) {
+	nox_packet_field_t* result; // eax
 
 	result = a2;
-	*(uint32_t*)(a2 + 12) = this[1];
-	this[1] = a2;
+	a2->next = this->head;
+	this->head = a2;
 	return result;
 }
 
 //----- (0042C480) --------------------------------------------------------
-uint16_t* sub_42C480(uint32_t* this, unsigned int* a2) {
-	uint32_t* v2;    // ebx
-	int i;           // eax
-	unsigned int v4; // ecx
-	uint16_t* v5;    // edi
-	int v6;          // ebx
-	uint32_t* v7;    // ebp
-	char* v8;        // ebp
-	int v9;          // ebp
+uint16_t* sub_42C480(nox_packet_t* this, unsigned int* a2) {
+	nox_packet_t* v2;       // ebx
+	nox_packet_field_t* i;  // eax
+	unsigned int v4;        // ecx
+	uint16_t* v5;           // edi
+	nox_packet_field_t* v6; // ebx
+	uint32_t* v7;           // ebp
+	char* v8;               // ebp
+	int v9;                 // ebp
 
 	v2 = this;
 	*a2 = 4;
-	for (i = this[1]; i; i = *(uint32_t*)(i + 12)) {
+	for (i = this->head; i; i = i->next) {
 		v4 = *a2 + 8;
 		*a2 = v4;
-		*a2 = *(unsigned short*)(i + 6) + v4 + (-(((unsigned char)*(uint16_t*)(i + 6) + (uint8_t)v4) & 3) & 3);
+		*a2 = i->size + v4 + (-(((unsigned char)i->size + (uint8_t)v4) & 3) & 3);
 	}
 	v5 = (uint16_t*)calloc(1, *a2);
 	*v5 = htons(*(uint16_t*)a2);
-	v5[1] = htons(*((uint16_t*)v2 + 1));
-	v6 = v2[1];
-	v7 = v5 + 2;
+	v5[1] = htons(v2->id);
+	v6 = v2->head;
+	v7 = (uint32_t*)(v5 + 2);
 	if (!v6) {
 		return v5;
 	}
 	do {
 		sub_42CC70(v6);
-		*v7 = *(uint32_t*)v6;
-		v7[1] = *(uint32_t*)(v6 + 4);
+		*v7 = *(uint32_t*)v6->id;
+		v7[1] = *(uint32_t*)&v6->data_type;
 		v8 = (char*)(v7 + 2);
-		memcpy(v8, *(const void**)(v6 + 8), ntohs(*(uint16_t*)(v6 + 6)));
-		v9 = (int)&v8[ntohs(*(uint16_t*)(v6 + 6))];
-		v7 = (uint32_t*)((-(ntohs(*(uint16_t*)(v6 + 6)) & 3) & 3) + v9);
-		sub_42CCE0((uint16_t*)v6);
-		v6 = *(uint32_t*)(v6 + 12);
+		memcpy(v8, v6->data, ntohs(v6->size));
+		v9 = (int)&v8[ntohs(v6->size)];
+		v7 = (uint32_t*)((-(ntohs(v6->size) & 3) & 3) + v9);
+		sub_42CCE0(v6);
+		v6 = v6->next;
 	} while (v6);
 	return v5;
 }
 
 //----- (0042C770) --------------------------------------------------------
-int sub_42C770(void** this) {
-	void** v1;  // ebx
-	int result; // eax
+int sub_42C770(nox_packet_field_t* this) {
+	nox_packet_field_t* v1; // ebx
+	int result;             // eax
 
 	v1 = this;
-	free(this[2]);
+	free(this->data);
 	result = 0;
 	strcpy((char*)v1, (const char*)getMemAt(0x5D4594, 741688));
-	*((uint16_t*)v1 + 2) = 0;
-	*((uint16_t*)v1 + 3) = 0;
-	v1[2] = 0;
-	v1[3] = 0;
+	v1->data_type = 0;
+	v1->size = 0;
+	v1->data = 0;
+	v1->next = 0;
 	return result;
 }
 
 //----- (0042C7F0) --------------------------------------------------------
-int sub_42C7F0(int this, char* a2, char a3) {
-	int v3; // esi
+nox_packet_field_t* sub_42C7F0(nox_packet_field_t* this, char* a2, char a3) {
+	nox_packet_field_t* v3; // esi
 
 	v3 = this;
-	*(uint32_t*)(this + 8) = 0;
-	sub_42C9A0((void**)this, a2, a3);
+	this->data = 0;
+	sub_42C9A0(this, a2, a3);
 	return v3;
 }
 
 //----- (0042C820) --------------------------------------------------------
-int sub_42C820(int this, char* a2, char a3) {
-	int v3; // esi
+nox_packet_field_t* sub_42C820(nox_packet_field_t* this, char* a2, char a3) {
+	nox_packet_field_t* v3; // esi
 
 	v3 = this;
-	*(uint32_t*)(this + 8) = 0;
-	sub_42CA00((void**)this, a2, a3);
+	this->data = 0;
+	sub_42CA00(this, a2, a3);
 	return v3;
 }
 
 //----- (0042C8B0) --------------------------------------------------------
-int sub_42C8B0(int this, char* a2, char a3) {
-	int v3; // esi
+nox_packet_field_t* sub_42C8B0(nox_packet_field_t* this, char* a2, char a3) {
+	nox_packet_field_t* v3; // esi
 
 	v3 = this;
-	*(uint32_t*)(this + 8) = 0;
-	sub_42CB20((void**)this, a2, a3);
+	this->data = 0;
+	sub_42CB20(this, a2, a3);
 	return v3;
 }
 
 //----- (0042C8E0) --------------------------------------------------------
-int sub_42C8E0(int this, char* a2, const char* a3) {
-	int v3; // esi
+nox_packet_field_t* sub_42C8E0(nox_packet_field_t* this, char* a2, const char* a3) {
+	nox_packet_field_t* v3; // esi
 
 	v3 = this;
-	*(uint32_t*)(this + 8) = 0;
-	sub_42CB80((void**)this, a2, a3);
+	this->data = 0;
+	sub_42CB80(this, a2, a3);
 	return v3;
 }
 
 //----- (0042C910) --------------------------------------------------------
-int sub_42C910(int this, char* a2, const void* a3, unsigned short a4) {
-	int v4; // esi
+nox_packet_field_t* sub_42C910(nox_packet_field_t* this, char* a2, const void* a3, unsigned short a4) {
+	nox_packet_field_t* v4; // esi
 
 	v4 = this;
-	*(uint32_t*)(this + 8) = 0;
-	sub_42CBF0((void**)this, a2, a3, a4);
+	this->data = 0;
+	sub_42CBF0(this, a2, a3, a4);
 	return v4;
 }
 
 //----- (0042C9A0) --------------------------------------------------------
-char* sub_42C9A0(void** this, char* a2, char a3) {
-	void** v3;       // ebx
-	char* result;    // eax
-	unsigned int v5; // edx
+char* sub_42C9A0(nox_packet_field_t* this, char* a2, char a3) {
+	nox_packet_field_t* v3; // ebx
+	char* result;           // eax
+	unsigned int v5;        // edx
 
 	v3 = this;
 	sub_42C770(this);
-	strncpy((char*)v3, a2, 4u);
-	*((uint16_t*)v3 + 2) = 2;
-	*((uint16_t*)v3 + 3) = 1;
-	result = (char*)calloc(1, 1u);
-	v5 = *((unsigned short*)v3 + 3);
-	v3[2] = result;
+	strncpy(v3->id, a2, 4u);
+	v3->data_type = 2;
+	v3->size = 1;
+	result = (char*)calloc(1, sizeof(uint8_t));
+	v5 = v3->size;
+	v3->data = result;
 	memcpy(result, &a3, v5);
-	v3[3] = 0;
+	v3->next = 0;
 	return result;
 }
 
 //----- (0042CA00) --------------------------------------------------------
-char* sub_42CA00(void** this, char* a2, char a3) {
-	void** v3;       // ebx
-	char* result;    // eax
-	unsigned int v5; // edx
+char* sub_42CA00(nox_packet_field_t* this, char* a2, char a3) {
+	nox_packet_field_t* v3; // ebx
+	char* result;           // eax
+	unsigned int v5;        // edx
 
 	v3 = this;
 	sub_42C770(this);
-	strncpy((char*)v3, a2, 4u);
-	*((uint16_t*)v3 + 2) = 3;
-	*((uint16_t*)v3 + 3) = 2;
-	result = (char*)calloc(1, 2u);
-	v5 = *((unsigned short*)v3 + 3);
-	v3[2] = result;
+	strncpy(v3->id, a2, 4u);
+	v3->data_type = 3;
+	v3->size = 2;
+	result = (char*)calloc(1, sizeof(uint16_t));
+	v5 = v3->size;
+	v3->data = result;
 	int a3i = a3;
 	memcpy(result, &a3i, v5);
-	v3[3] = 0;
+	v3->next = 0;
 	return result;
 }
 
 //----- (0042CB20) --------------------------------------------------------
-char* sub_42CB20(void** this, char* a2, char a3) {
-	void** v3;       // ebx
-	char* result;    // eax
-	unsigned int v5; // edx
+char* sub_42CB20(nox_packet_field_t* this, char* a2, char a3) {
+	nox_packet_field_t* v3; // ebx
+	char* result;           // eax
+	unsigned int v5;        // edx
 
 	v3 = this;
 	sub_42C770(this);
-	strncpy((char*)v3, a2, 4u);
-	*((uint16_t*)v3 + 2) = 6;
-	*((uint16_t*)v3 + 3) = 4;
-	result = (char*)calloc(1, 4u);
-	v5 = *((unsigned short*)v3 + 3);
-	v3[2] = result;
+	strncpy(v3->id, a2, 4u);
+	v3->data_type = 6;
+	v3->size = 4;
+	result = (char*)calloc(1, sizeof(uint32_t));
+	v5 = v3->size;
+	v3->data = result;
 	int a3i = a3;
 	memcpy(result, &a3i, v5);
-	v3[3] = 0;
+	v3->next = 0;
 	return result;
 }
 
 //----- (0042CB80) --------------------------------------------------------
-char* sub_42CB80(void** this, char* a2, const char* a3) {
-	void** v3;         // ebx
-	unsigned int v4;   // kr08_4
-	char* result;      // eax
-	unsigned short v6; // cx
+char* sub_42CB80(nox_packet_field_t* this, char* a2, const char* a3) {
+	nox_packet_field_t* v3; // ebx
+	unsigned int v4;        // kr08_4
+	char* result;           // eax
+	unsigned short v6;      // cx
 
 	v3 = this;
 	sub_42C770(this);
-	strncpy((char*)v3, a2, 4u);
-	*((uint16_t*)v3 + 2) = 7;
+	strncpy(v3->id, a2, 4u);
+	v3->data_type = 7;
 	v4 = strlen(a3) + 1;
-	*((uint16_t*)v3 + 3) = v4;
+	v3->size = v4;
 	result = (char*)calloc(1, (unsigned short)v4);
-	v6 = *((uint16_t*)v3 + 3);
-	v3[2] = result;
+	v6 = v3->size;
+	v3->data = result;
 	memcpy(result, a3, v6);
-	v3[3] = 0;
+	v3->next = 0;
 	return result;
 }
 
 //----- (0042CBF0) --------------------------------------------------------
-void* sub_42CBF0(void** this, char* a2, const void* a3, unsigned short a4) {
-	void** v4;       // ebx
-	void* result;    // eax
-	unsigned int v6; // edx
+void* sub_42CBF0(nox_packet_field_t* this, char* a2, const void* a3, unsigned short a4) {
+	nox_packet_field_t* v4; // ebx
+	void* result;           // eax
+	unsigned int v6;        // edx
 
 	v4 = this;
 	sub_42C770(this);
-	strncpy((char*)v4, a2, 4u);
-	*((uint16_t*)v4 + 2) = 20;
-	*((uint16_t*)v4 + 3) = a4;
+	strncpy(v4->id, a2, 4u);
+	v4->data_type = 20;
+	v4->size = a4;
 	result = calloc(1, a4);
-	v6 = *((unsigned short*)v4 + 3);
-	v4[2] = result;
+	v6 = v4->size;
+	v4->data = result;
 	memcpy(result, a3, v6);
-	v4[3] = 0;
+	v4->next = 0;
 	return result;
 }
 
 //----- (0042CC70) --------------------------------------------------------
-uint16_t sub_42CC70(int this) {
-	int v1;          // esi
-	uint16_t v2;     // ax
-	uint16_t v3;     // cx
-	uint16_t result; // ax
+uint16_t sub_42CC70(nox_packet_field_t* this) {
+	nox_packet_field_t* v1; // esi
+	uint16_t v2;            // ax
+	uint16_t v3;            // cx
+	uint16_t result;        // ax
 
 	v1 = this;
-	switch (*(unsigned short*)(this + 4)) {
+	switch (this->data_type) {
 	case 3u:
 	case 4u:
-		**(uint16_t**)(this + 8) = htons(**(uint16_t**)(this + 8));
+		*(uint16_t*)this->data = htons(*(uint16_t*)this->data);
 		break;
 	case 5u:
 	case 6u:
-		**(uint32_t**)(this + 8) = htonl(**(uint32_t**)(this + 8));
+		*(uint32_t*)this->data = htonl(*(uint32_t*)this->data);
 		break;
 	default:
 		break;
 	}
-	v2 = htons(*(uint16_t*)(v1 + 4));
-	v3 = *(uint16_t*)(v1 + 6);
-	*(uint16_t*)(v1 + 4) = v2;
+	v2 = htons(v1->data_type);
+	v3 = v1->size;
+	v1->data_type = v2;
 	result = htons(v3);
-	*(uint16_t*)(v1 + 6) = result;
+	v1->size = result;
 	return result;
 }
 
 //----- (0042CCE0) --------------------------------------------------------
-short sub_42CCE0(uint16_t* this) {
-	uint16_t* v1; // esi
-	uint16_t v2;  // ax
-	uint16_t v3;  // cx
-	u_long v4;    // eax
+short sub_42CCE0(nox_packet_field_t* this) {
+	nox_packet_field_t* v1; // esi
+	uint16_t v2;            // ax
+	uint16_t v3;            // cx
+	u_long v4;              // eax
 
 	v1 = this;
-	v2 = ntohs(this[2]);
-	v3 = v1[3];
-	v1[2] = v2;
-	v1[3] = ntohs(v3);
-	LOWORD(v4) = v1[2] - 3;
-	switch (v1[2]) {
+	v2 = ntohs(this->data_type);
+	v3 = v1->size;
+	v1->data_type = v2;
+	v1->size = ntohs(v3);
+	LOWORD(v4) = v1->data_type - 3;
+	switch (v1->data_type) {
 	case 3u:
 	case 4u:
-		LOWORD(v4) = ntohs(**((uint16_t**)v1 + 2));
-		**((uint16_t**)v1 + 2) = v4;
+		LOWORD(v4) = ntohs(*(uint16_t*)v1->data);
+		*(uint16_t*)v1->data = v4;
 		break;
 	case 5u:
 	case 6u:
-		v4 = ntohl(**((uint32_t**)v1 + 2));
-		**((uint32_t**)v1 + 2) = v4;
+		v4 = ntohl(*(uint32_t*)v1->data);
+		*(uint32_t*)v1->data = v4;
 		break;
 	default:
 		return v4;

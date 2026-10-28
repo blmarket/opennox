@@ -48,3 +48,27 @@ type AnimationVector struct {
 func (a *AnimationVector) FramesSlice(i int) []noxrender.ImageHandle {
 	return unsafe.Slice(a.Frames[i], a.Cnt40)
 }
+
+var _ = [1]struct{}{}[12-unsafe.Sizeof(StaticRandomDrawData{})]
+
+// StaticRandomDrawData is a draw data of StaticRandomDraw (and SlaveDraw, DoorDraw, etc).
+// See nox_thing_static_random_draw_t.
+type StaticRandomDrawData struct {
+	Size   uint32                 // 0, 0
+	Images *noxrender.ImageHandle // 1, 4; [Count]noxrender.ImageHandle
+	Count  uint8                  // 2, 8
+	_      [3]byte                // 2, 9
+}
+
+var _ = [1]struct{}{}[16-unsafe.Sizeof(AnimateDrawData{})]
+
+// AnimateDrawData is a draw data of AnimateDraw (and GlyphDraw, FlagDraw, etc).
+// See nox_thing_animate_draw_t.
+type AnimateDrawData struct {
+	Size     uint32                 // 0, 0
+	Images   *noxrender.ImageHandle // 1, 4; [Count]noxrender.ImageHandle
+	Count    uint8                  // 2, 8
+	FrameDur uint8                  // 2, 9
+	_        [2]byte                // 2, 10
+	Kind     AnimKind               // 3, 12
+}

@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include "defs.h"
 #include "noxstring.h"
 void sub_4519C0();
 int sub_495430();
@@ -26,6 +27,11 @@ import (
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
+
+// Nox_chat_bubble is an element of the "Chat" alloc class (see nox_xxx_createTextBubble_48D880).
+type Nox_chat_bubble = C.nox_chat_bubble_t
+
+var _ = [1]struct{}{}[692-unsafe.Sizeof(Nox_chat_bubble{})]
 
 type Client interface {
 	Strings() *strman.StringManager

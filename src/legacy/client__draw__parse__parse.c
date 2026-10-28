@@ -4,8 +4,8 @@
 
 //----- (0044C000) --------------------------------------------------------
 void* nox_xxx_spriteLoadStaticRandomData_44C000(char* attr_value, nox_memfile* f) {
-	uint32_t* v2;      // eax
-	uint32_t* v4;      // ebp
+	nox_thing_static_random_draw_t* v2; // eax
+	nox_thing_static_random_draw_t* v4; // ebp
 	void* result;      // eax
 	int v7;            // edi
 	uint8_t* v8;       // ebx
@@ -16,17 +16,17 @@ void* nox_xxx_spriteLoadStaticRandomData_44C000(char* attr_value, nox_memfile* f
 	unsigned char v15; // [esp+18h] [ebp+8h]
 	int v16;           // [esp+18h] [ebp+8h]
 
-	v2 = calloc(1u, 0xCu);
+	v2 = calloc(1u, sizeof(nox_thing_static_random_draw_t));
 	v4 = v2;
-	*v2 = 12;
+	v2->size = 12;
 	v15 = nox_memfile_read_u8(f);
-	*((uint8_t*)v4 + 8) = v15;
-	result = calloc(v15, 4);
-	v4[1] = result;
+	v4->count = v15;
+	result = calloc(v15, sizeof(nox_video_bag_image_t*));
+	v4->images = result;
 	if (result) {
 		v7 = 0;
 		v16 = 0;
-		if (*((uint8_t*)v4 + 8)) {
+		if (v4->count) {
 			v8 = attr_value;
 			do {
 				v10 = nox_memfile_read_i32(f);
@@ -40,9 +40,9 @@ void* nox_xxx_spriteLoadStaticRandomData_44C000(char* attr_value, nox_memfile* f
 					v8[v14] = 0;
 					v7 = v16;
 				}
-				*(uint32_t*)(v4[1] + 4 * v7++) = nox_xxx_readImgMB_42FAA0(v10, v13, v8);
+				v4->images[v7++] = nox_xxx_readImgMB_42FAA0(v10, v13, v8);
 				v16 = v7;
-			} while (v7 < *((unsigned char*)v4 + 8));
+			} while (v7 < v4->count);
 		}
 		result = v4;
 	}

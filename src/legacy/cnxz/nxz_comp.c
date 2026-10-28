@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "nxz.h"
+
 uint32_t* sub57DD90(uint32_t* this);
 void sub57DDC0(void** this);
 
@@ -458,18 +460,18 @@ uint32_vec3 nxz_table_7[16] = {
 };
 
 //----- (0057DF00) --------------------------------------------------------
-uint32_t* sub_57DF00(uint32_t* this) {
-	uint32_t* v1;      // ebx
-	unsigned char* v2; // eax
-	unsigned char* v3; // edi
-	uint32_t* result;  // eax
+nxz_enc_table_t* sub_57DF00(nxz_enc_table_t* this) {
+	nxz_enc_table_t* v1;     // ebx
+	unsigned char* v2;       // eax
+	unsigned char* v3;       // edi
+	nxz_enc_table_t* result; // eax
 
 	v1 = this;
-	sub57DD90(this);
-	v1[1] = 4096;
+	sub57DD90((uint32_t*)this);
+	v1->countdown = 4096;
 	v2 = calloc(1, sizeof(nxz_table_6));
 	v3 = v2;
-	v1[2] = (uint32_t)v2;
+	v1->table = (uint32_t)v2;
 	result = v1;
 	memcpy(v3, nxz_table_6, sizeof(nxz_table_6));
 	return result;
@@ -477,51 +479,51 @@ uint32_t* sub_57DF00(uint32_t* this) {
 
 //----- (00578B80) --------------------------------------------------------
 void* nxz_compress_new() {
-	uint32_t* v0; // eax
-	uint32_t* v2; // esi
-	int v3;       // eax
+	nxz_compress_t* v0; // eax
+	nxz_compress_t* v2; // esi
+	int v3;             // eax
 
-	v0 = calloc(1, 0x18u);
+	v0 = calloc(1, sizeof(nxz_compress_t));
 	if (!v0) {
 		return 0;
 	}
 	v2 = v0;
-	*v0 = (uint32_t)calloc(1, 0x10000u);
-	v2[1] = 0;
-	sub_57DF00(v2 + 2);
-	v2[5] = (uint32_t)calloc(1, 0x10000u);
+	v0->window = calloc(1, 0x10000u);
+	v2->pos = 0;
+	sub_57DF00(&v2->enc);
+	v2->hash = calloc(1, 0x10000u);
 	v3 = 0;
 	do {
 		v3 += 2;
-		*(uint16_t*)(v3 + v2[5] - 2) = -1;
+		*(uint16_t*)((char*)v2->hash + v3 - 2) = -1;
 	} while (v3 < 0x10000);
 	return v2;
 }
 // 5667CB: using guessed type void * calloc(1, unsigned int);
 
 //----- (0057DF70) --------------------------------------------------------
-void sub57DF70(void** this) {
-	void** v1; // esi
+void sub57DF70(nxz_enc_table_t* this) {
+	nxz_enc_table_t* v1; // esi
 
 	v1 = this;
-	free(this[2]);
-	sub57DDC0(v1);
+	free((void*)this->table);
+	sub57DDC0((void**)v1);
 }
 
 //----- (0057D150) --------------------------------------------------------
-void sub57D150(void** this) {
-	void** v1; // esi
+void sub57D150(nxz_compress_t* this) {
+	nxz_compress_t* v1; // esi
 
 	v1 = this;
-	free(this[5]);
-	sub57DF70(v1 + 2);
-	free(*v1);
+	free(this->hash);
+	sub57DF70(&v1->enc);
+	free(v1->window);
 }
 
 //----- (00578BD0) --------------------------------------------------------
 void nxz_compress_free(void* lpMem) {
 	if (lpMem) {
-		sub57D150((void**)lpMem);
+		sub57D150((nxz_compress_t*)lpMem);
 		free(lpMem);
 	}
 }
@@ -578,7 +580,7 @@ unsigned int sub_57DDE0(int a1, int a2) {
 }
 
 //----- (0057DEA0) --------------------------------------------------------
-int sub_57DEA0(uint32_t* this, uint16_t* a2) {
+int sub_57DEA0(nxz_enc_table_t* this, uint16_t* a2) {
 	uint16_t* v2; // esi
 	int v3;       // ebx
 	int i;        // eax
@@ -590,8 +592,8 @@ int sub_57DEA0(uint32_t* this, uint16_t* a2) {
 	for (i = 0; i < 274; ++i) {
 		*v2 = i;
 		v2 += 2;
-		*(v2 - 1) = *(uint16_t*)(*this + 2 * i);
-		v5 = (short*)(*this + 2 * i);
+		*(v2 - 1) = *(uint16_t*)(this->counts + 2 * i);
+		v5 = (short*)(this->counts + 2 * i);
 		v6 = *v5;
 		v3 += v6;
 		*v5 = v6 >> 1;
@@ -601,8 +603,8 @@ int sub_57DEA0(uint32_t* this, uint16_t* a2) {
 }
 
 //----- (0057DFC0) --------------------------------------------------------
-int sub_57DFC0(uint32_t* this, int* a2) {
-	uint32_t* v2;   // esi
+int sub_57DFC0(nxz_enc_table_t* this, int* a2) {
+	nxz_enc_table_t* v2; // esi
 	int v3;         // eax
 	int v4;         // ecx
 	int v5;         // edi
@@ -669,7 +671,7 @@ int sub_57DFC0(uint32_t* this, int* a2) {
 	v5 = 0;
 	v6 = 16;
 	v56 = v3;
-	v2[1] = 4096;
+	v2->countdown = 4096;
 	v55 = 0;
 	v46 = 0;
 	v52 = 16;
@@ -827,9 +829,9 @@ int sub_57DFC0(uint32_t* this, int* a2) {
 			do {
 				v41 = *(short*)v40;
 				v40 += 4;
-				*(uint16_t*)(*(uint32_t*)(*(uint32_t*)v60 + 8) + 4 * v41) = v38;
+				*(uint16_t*)(((nxz_enc_table_t*)*(uint32_t*)v60)->table + 4 * v41) = v38;
 				v42 = v37++ | v39;
-				*(uint16_t*)(*(uint32_t*)(*(uint32_t*)v60 + 8) + 4 * v41 + 2) = v42;
+				*(uint16_t*)(((nxz_enc_table_t*)*(uint32_t*)v60)->table + 4 * v41 + 2) = v42;
 				result = v54;
 			} while (v37 < v54);
 			v35 = v57;
@@ -902,7 +904,7 @@ int sub_57E2C0(uint32_t** this) {
 		v1[6] = (uint32_t*)v10;
 		v1[5] = v11;
 	}
-	sub_57DFC0(*v1, (int*)v27);
+	sub_57DFC0((nxz_enc_table_t*)*v1, (int*)v27);
 	v12 = 0;
 	v13 = v27;
 	v26 = 16;
@@ -1247,11 +1249,11 @@ LABEL_15:
 
 //----- (0057D1C0) --------------------------------------------------------
 int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
-	void** this = a1p;
+	nxz_compress_t* this = a1p;
 	int a2 = (int)a2p;
 	unsigned char* a3 = a3p;
 	int a4 = a4p;
-	void** v4;           // ebx
+	nxz_compress_t* v4;  // ebx
 	void* v5;            // ecx
 	int v6;              // eax
 	unsigned char* v7;   // esi
@@ -1392,9 +1394,9 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 	unsigned char* v143; // [esp+78h] [ebp+Ch]
 
 	v4 = this;
-	v5 = this[2];
-	v135[0] = (int)(v4 + 2);
-	v135[2] = (int)(v4 + 3);
+	v5 = (void*)this->enc.counts;
+	v135[0] = (int)&v4->enc;
+	v135[2] = (int)&v4->enc.countdown;
 	v135[4] = a2;
 	v135[3] = a2;
 	v6 = 0;
@@ -1431,11 +1433,11 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 		while (1) {
 			HIWORD(v15) = 0;
 			v12 = 0;
-			v13 = v4[5];
+			v13 = v4->hash;
 			v14 = (unsigned int)(214013 * v10 + 2531011) >> 17;
 			LOWORD(v15) = v13[v14];
 			v16 = &v13[v14];
-			v17 = (unsigned int)v4[1] & 0xFFFF;
+			v17 = (unsigned int)v4->pos & 0xFFFF;
 			v117 = v17;
 			*v16 = v17;
 			if ((unsigned short)v15 == 0xFFFF || v15 == v17) {
@@ -1464,7 +1466,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 						v12 = v18;
 						goto LABEL_24;
 					}
-					while (*((uint8_t*)*v4 + v23) == v138[v119 + v23]) {
+					while (*((uint8_t*)v4->window + v23) == v138[v119 + v23]) {
 						v18 = v112;
 						if (++v23 >= v112 + v15 - 0x10000) {
 							goto LABEL_23;
@@ -1472,7 +1474,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 					}
 					v12 = v119 + v23;
 				} else {
-					while (*((uint8_t*)*v4 + v22) == v138[v22 - v15]) {
+					while (*((uint8_t*)v4->window + v22) == v138[v22 - v15]) {
 						if (++v22 >= 0x10000) {
 							v10 = v136;
 							goto LABEL_33;
@@ -1486,7 +1488,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 				if (v18 <= 0) {
 					goto LABEL_23;
 				}
-				while (*((uint8_t*)*v4 + v15 + v12) == a3[v11 + v12]) {
+				while (*((uint8_t*)v4->window + v15 + v12) == a3[v11 + v12]) {
 					v18 = v112;
 					if (++v12 >= v112) {
 						goto LABEL_23;
@@ -1515,9 +1517,9 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 				if (521 - v12 >= v11) {
 					v114 = v11;
 				}
-				v24 = (unsigned short)((char*)v4[1] - v15);
+				v24 = (unsigned short)((char*)v4->pos - v15);
 				if (v114 >= v24 - v12) {
-					v121 = (unsigned short)((char*)v4[1] - v15) - v12;
+					v121 = (unsigned short)((char*)v4->pos - v15) - v12;
 				} else {
 					v121 = v114;
 				}
@@ -1533,7 +1535,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 						v122 = v15 - 1;
 						v139 = v138 - 1;
 						do {
-							if (*((uint8_t*)*v4 + v122) != *v139) {
+							if (*((uint8_t*)v4->window + v122) != *v139) {
 								break;
 							}
 							++v26;
@@ -1545,10 +1547,10 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 							v10 = v136;
 						} else {
 							v11 -= v26;
-							v27 = (int)v4[1] - v26;
+							v27 = (int)v4->pos - v26;
 							LOWORD(v15) = v15 - v26;
 							v12 += v26;
-							v4[1] = (void*)v27;
+							v4->pos = (void*)v27;
 							v28 = &a3[v11];
 							LOWORD(v117) = v27;
 							v10 = 0;
@@ -1563,7 +1565,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 						}
 						goto LABEL_62;
 					}
-					v25 = (unsigned short)((char*)v4[1] - v15) - v12;
+					v25 = (unsigned short)((char*)v4->pos - v15) - v12;
 				}
 				v114 = v25;
 				goto LABEL_53;
@@ -1573,7 +1575,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 			if (v110 >= 4) {
 				v115 = v11;
 				if (v12 <= v110) {
-					v4[1] = v133;
+					v4->pos = v133;
 					v137 = &a3[v127];
 					v55 = __ROL4__(v134 ^ a3[v127 + 5] ^ __ROL4__(a3[v127], 25), 5);
 					sub_57E4C0((uint32_t**)v135, (unsigned int)a3, v127, v110 - 4,
@@ -1584,15 +1586,15 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 						v57 = v56 - 2;
 					}
 					v58 = &a3[v127];
-					v59 = (int)v4[1] + 2;
-					v141 = (int)v4[1] + 2;
+					v59 = (int)v4->pos + 2;
+					v141 = (int)v4->pos + 2;
 					if (v57 > 0) {
 						if (v57 <= 1024) {
 							v64 = __ROL4__(v55 ^ v137[6] ^ __ROL4__(v137[1], 25), 5);
 							v65 = 0;
 							v130 = (int)(v137 + 7);
 							while (1) {
-								*((uint16_t*)v4[5] + ((unsigned int)(214013 * v64 + 2531011) >> 17)) = v65 + v59;
+								*((uint16_t*)v4->hash + ((unsigned int)(214013 * v64 + 2531011) >> 17)) = v65 + v59;
 								v66 = *(unsigned char*)(v130 + v65);
 								v67 = __ROL4__(*(unsigned char*)(v130 + v65++ - 5), 25);
 								v64 = __ROL4__(v64 ^ v66 ^ v67, 5);
@@ -1618,16 +1620,16 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 					} else {
 						v136 = 0;
 					}
-					v68 = (unsigned int)v4[1] & 0xFFFF;
+					v68 = (unsigned int)v4->pos & 0xFFFF;
 					if (v68 + v110 <= 0x10000) {
 						v69 = v110;
-						memcpy((char*)*v4 + v68, v58, v110);
+						memcpy((char*)v4->window + v68, v58, v110);
 					} else {
-						memcpy((char*)*v4 + v68, v58, 0x10000 - v68);
+						memcpy((char*)v4->window + v68, v58, 0x10000 - v68);
 						v69 = v110;
-						memcpy(*v4, &v58[0x10000 - v68], v110 - (0x10000 - v68));
+						memcpy(v4->window, &v58[0x10000 - v68], v110 - (0x10000 - v68));
 					}
-					v4[1] = (char*)v4[1] + v69;
+					v4->pos = (char*)v4->pos + v69;
 					a3 += v69 + v127;
 					goto LABEL_143;
 				}
@@ -1637,10 +1639,10 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 					v36 = v12 - 1;
 				}
 				v37 = 0;
-				v38 = (int)v4[1] + 1;
+				v38 = (int)v4->pos + 1;
 				v39 = &a3[v11];
 				v123 = v36;
-				v129 = (int)v4[1] + 1;
+				v129 = (int)v4->pos + 1;
 				v140 = &a3[v11];
 				v40 = &a3[v11];
 				if (v36 > 0) {
@@ -1649,7 +1651,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 						v45 = (int)(v40 + 1);
 						if (v123 > 0) {
 							while (1) {
-								*((uint16_t*)v4[5] + ((unsigned int)(214013 * v44 + 2531011) >> 17)) = v37 + v38;
+								*((uint16_t*)v4->hash + ((unsigned int)(214013 * v44 + 2531011) >> 17)) = v37 + v38;
 								v46 =
 									v44 ^ *(unsigned char*)(v45 + 5 + v37) ^ __ROL4__(*(unsigned char*)(v45 + v37), 25);
 								++v37;
@@ -1676,25 +1678,25 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 				} else {
 					v136 = 0;
 				}
-				v47 = (unsigned int)v4[1] & 0xFFFF;
+				v47 = (unsigned int)v4->pos & 0xFFFF;
 				if (v47 + v12 > 0x10000) {
 					v48 = 0x10000 - v47;
-					memcpy((char*)*v4 + v47, v39, 0x10000 - v47);
-					v49 = (char*)*v4;
+					memcpy((char*)v4->window + v47, v39, 0x10000 - v47);
+					v49 = (char*)v4->window;
 					v50 = &v140[v48];
 					v51 = v12 - v48;
-					memcpy(*v4, v50, 4 * (v51 >> 2));
+					memcpy(v4->window, v50, 4 * (v51 >> 2));
 					v53 = &v50[4 * (v51 >> 2)];
 					v52 = &v49[4 * (v51 >> 2)];
 					v54 = v51;
 				LABEL_118:
 					memcpy(v52, v53, v54 & 3);
-					v4[1] = (char*)v4[1] + v12;
+					v4->pos = (char*)v4->pos + v12;
 					a3 += v115 + v12;
 					goto LABEL_143;
 				}
 			LABEL_117:
-				v84 = (char*)*v4 + v47;
+				v84 = (char*)v4->window + v47;
 				memcpy(v84, v39, 4 * ((unsigned int)v12 >> 2));
 				v53 = &v39[4 * ((unsigned int)v12 >> 2)];
 				v52 = &v84[4 * ((unsigned int)v12 >> 2)];
@@ -1712,10 +1714,10 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 					v70 = v12 - 1;
 				}
 				v71 = 0;
-				v72 = (int)v4[1] + 1;
+				v72 = (int)v4->pos + 1;
 				v39 = &a3[v11];
 				v124 = v70;
-				v131 = (int)v4[1] + 1;
+				v131 = (int)v4->pos + 1;
 				v142 = &a3[v11];
 				v73 = &a3[v11];
 				if (v70 > 0) {
@@ -1724,7 +1726,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 						v78 = (int)(v73 + 1);
 						if (v124 > 0) {
 							while (1) {
-								*((uint16_t*)v4[5] + ((unsigned int)(214013 * v77 + 2531011) >> 17)) = v71 + v72;
+								*((uint16_t*)v4->hash + ((unsigned int)(214013 * v77 + 2531011) >> 17)) = v71 + v72;
 								v79 =
 									v77 ^ *(unsigned char*)(v78 + 5 + v71) ^ __ROL4__(*(unsigned char*)(v78 + v71), 25);
 								++v71;
@@ -1751,14 +1753,14 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 				} else {
 					v136 = 0;
 				}
-				v47 = (unsigned int)v4[1] & 0xFFFF;
+				v47 = (unsigned int)v4->pos & 0xFFFF;
 				if (v47 + v12 > 0x10000) {
 					v80 = 0x10000 - v47;
-					memcpy((char*)*v4 + v47, v39, 0x10000 - v47);
-					v81 = (char*)*v4;
+					memcpy((char*)v4->window + v47, v39, 0x10000 - v47);
+					v81 = (char*)v4->window;
 					v82 = &v142[v80];
 					v83 = v12 - v80;
-					memcpy(*v4, v82, 4 * (v83 >> 2));
+					memcpy(v4->window, v82, 4 * (v83 >> 2));
 					v53 = &v82[4 * (v83 >> 2)];
 					v52 = &v81[4 * (v83 >> 2)];
 					v54 = v83;
@@ -1770,7 +1772,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 			v110 = v12;
 			v128 = v15;
 			v127 = v11;
-			v133 = v4[1];
+			v133 = v4->pos;
 			v134 = v10;
 		LABEL_66:
 			if (v11 + 1 > v126) {
@@ -1780,44 +1782,44 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 			v32 = a3[v11 + 5];
 			v33 = a3[v11++];
 			v34 = v32 ^ __ROL4__(v33, 25);
-			v35 = (char*)v4[1];
+			v35 = (char*)v4->pos;
 			v10 = __ROL4__(v10 ^ v34, 5);
-			v4[1] = v35 + 1;
+			v4->pos = v35 + 1;
 			v136 = v10;
-			*((uint8_t*)*v4 + (unsigned short)v35) = v31;
+			*((uint8_t*)v4->window + (unsigned short)v35) = v31;
 		}
 		v116 = v11;
 		if (v30 < 4) {
 			if (v11 + 5 >= v111 && v111 <= 64) {
 				v100 = v111 - v11;
 				v101 = &a3[v11];
-				v102 = (unsigned int)v4[1] & 0xFFFF;
+				v102 = (unsigned int)v4->pos & 0xFFFF;
 				if (v102 + v100 <= 0x10000) {
 					v105 = v100;
-					v104 = (unsigned char*)*v4 + v102;
+					v104 = (unsigned char*)v4->window + v102;
 				} else {
 					v103 = 0x10000 - v102;
-					memcpy((char*)*v4 + v102, v101, 0x10000 - v102);
-					v104 = (unsigned char*)*v4;
+					memcpy((char*)v4->window + v102, v101, 0x10000 - v102);
+					v104 = (unsigned char*)v4->window;
 					v105 = v100 - v103;
 					v101 += v103;
 				}
 				memcpy(v104, v101, v105);
-				v4[1] = (char*)v4[1] + v100;
+				v4->pos = (char*)v4->pos + v100;
 				v11 = v111;
 			}
 			sub_57E3F0((uint32_t**)v135, (unsigned int)a3, v11);
 			a3 += v11;
 		} else {
-			sub_57E4C0((uint32_t**)v135, (unsigned int)a3, v11, v110 - 4, (unsigned short)((char*)v4[1] - v128));
+			sub_57E4C0((uint32_t**)v135, (unsigned int)a3, v11, v110 - 4, (unsigned short)((char*)v4->pos - v128));
 			v85 = v110 - 1;
 			if (v110 - 1 >= &v118[-v11] - a3 - 1) {
 				v85 = &v118[-v11] - a3 - 1;
 			}
 			v86 = &a3[v11];
 			v87 = 0;
-			v88 = (int)v4[1] + 1;
-			v132 = (int)v4[1] + 1;
+			v88 = (int)v4->pos + 1;
+			v132 = (int)v4->pos + 1;
 			v143 = &a3[v11];
 			v89 = &a3[v11];
 			if (v85 > 0) {
@@ -1826,7 +1828,7 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 					v94 = (int)(v89 + 1);
 					v95 = __ROL4__(v93, 5);
 					while (1) {
-						*((uint16_t*)v4[5] + ((unsigned int)(214013 * v95 + 2531011) >> 17)) = v87 + v88;
+						*((uint16_t*)v4->hash + ((unsigned int)(214013 * v95 + 2531011) >> 17)) = v87 + v88;
 						v96 = *(unsigned char*)(v94 + 5 + v87);
 						v97 = __ROL4__(*(unsigned char*)(v94 + v87++), 25);
 						v95 = __ROL4__(v95 ^ v96 ^ v97, 5);
@@ -1851,16 +1853,16 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 			} else {
 				v136 = 0;
 			}
-			v98 = (unsigned int)v4[1] & 0xFFFF;
+			v98 = (unsigned int)v4->pos & 0xFFFF;
 			if (v98 + v110 <= 0x10000) {
 				v99 = v110;
-				memcpy((char*)*v4 + v98, v86, v110);
+				memcpy((char*)v4->window + v98, v86, v110);
 			} else {
-				memcpy((char*)*v4 + v98, v86, 0x10000 - v98);
+				memcpy((char*)v4->window + v98, v86, 0x10000 - v98);
 				v99 = v110;
-				memcpy(*v4, &v86[0x10000 - v98], v110 - (0x10000 - v98));
+				memcpy(v4->window, &v86[0x10000 - v98], v110 - (0x10000 - v98));
 			}
-			v4[1] = (char*)v4[1] + v99;
+			v4->pos = (char*)v4->pos + v99;
 			a3 += v116 + v99;
 		}
 	LABEL_143:
@@ -1874,18 +1876,18 @@ int nxz_compress(void* a1p, uint8_t* a2p, uint8_t* a3p, int a4p) {
 	}
 LABEL_144:
 	if (v111) {
-		v106 = (unsigned int)v4[1] & 0xFFFF;
+		v106 = (unsigned int)v4->pos & 0xFFFF;
 		if (v106 + v111 <= 0x10000) {
 			v108 = v111;
-			memcpy((char*)*v4 + v106, a3, v111);
+			memcpy((char*)v4->window + v106, a3, v111);
 			v107 = a3;
 		} else {
 			v107 = a3;
-			memcpy((char*)*v4 + v106, a3, 0x10000 - v106);
+			memcpy((char*)v4->window + v106, a3, 0x10000 - v106);
 			v108 = v111;
-			memcpy(*v4, &a3[0x10000 - v106], v111 - (0x10000 - v106));
+			memcpy(v4->window, &a3[0x10000 - v106], v111 - (0x10000 - v106));
 		}
-		v4[1] = (char*)v4[1] + v108;
+		v4->pos = (char*)v4->pos + v108;
 		sub_57E3F0((uint32_t**)v135, (unsigned int)v107, v108);
 	}
 	return sub_57E7D0((uint32_t**)v135);

@@ -476,8 +476,9 @@ func nox_server_mapRWObjectData_504CF0(cf *cryptfile.CryptFile, ptr unsafe.Point
 	if vers, _ := cf.ReadWriteU16(1); vers > 1 {
 		return fmt.Errorf("wrong section version: %d", int(vers))
 	}
-	v16p, free := alloc.Malloc(16)
+	v16, free := alloc.New([4]int32{}) // C int4, filled by sub_428170
 	defer free()
+	v16p := unsafe.Pointer(v16)
 	if ptr != nil {
 		legacy.Sub_428170(ptr, v16p)
 	}

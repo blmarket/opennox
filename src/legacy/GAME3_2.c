@@ -1335,17 +1335,17 @@ void sub_4D11D0() {
 
 //----- (004D1210) --------------------------------------------------------
 void sub_4D1210(int a1) {
-	void* result; // eax
-	void* v2;     // esi
-	uint32_t* v3; // eax
+	void* result;                  // eax
+	void* v2;                      // esi
+	nox_playerInfo_list_item_t* v3; // eax
 
 	result = (void*)sub_4D12A0(a1);
 	if (!result) {
 		result = nox_common_playerInfoFromNum_417090(a1);
 		v2 = result;
 		if (result) {
-			v3 = calloc(1, 0x10u);
-			v3[3] = v2;
+			v3 = calloc(1, sizeof(nox_playerInfo_list_item_t));
+			v3->player = v2;
 			nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 1548492), v3);
 		}
 	}
@@ -1353,13 +1353,13 @@ void sub_4D1210(int a1) {
 
 //----- (004D1250) --------------------------------------------------------
 int* sub_4D1250(int a1) {
-	int* result; // eax
-	int* v2;     // esi
+	int* result;                    // eax
+	nox_playerInfo_list_item_t* v2; // esi
 
 	result = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1548492));
 	v2 = result;
 	if (result) {
-		while (*(unsigned char*)(v2[3] + 2064) != a1) {
+		while (v2->player->playerInd != a1) {
 			result = nox_common_list_getNextSafe_4258A0(v2);
 			v2 = result;
 			if (!result) {
@@ -1374,13 +1374,13 @@ int* sub_4D1250(int a1) {
 
 //----- (004D12A0) --------------------------------------------------------
 int sub_4D12A0(int a1) {
-	int* v1; // eax
+	nox_playerInfo_list_item_t* v1; // eax
 
 	v1 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1548492));
 	if (!v1) {
 		return 0;
 	}
-	while (*(unsigned char*)(v1[3] + 2064) != a1) {
+	while (v1->player->playerInd != a1) {
 		v1 = nox_common_list_getNextSafe_4258A0(v1);
 		if (!v1) {
 			return 0;
@@ -1835,11 +1835,11 @@ int nox_xxx_mapGenStep_4D44E0() {
 	int result;     // eax
 	int v2;         // esi
 	int v3;         // esi
-	float* v4;      // edi
+	nox_mapgen_room_t* v4; // edi
 	double v5;      // st7
-	char* i;        // esi
-	int* j;         // esi
-	int* k;         // esi
+	nox_mapgen_room_t* i; // esi
+	nox_mapgen_room_t* j; // esi
+	nox_mapgen_room_t* k; // esi
 	float2 a2;      // [esp+4h] [ebp-8h]
 
 	dword_5d4594_1550916 = 0;
@@ -1869,8 +1869,8 @@ int nox_xxx_mapGenStep_4D44E0() {
 				v2 = 0;
 				goto LABEL_25;
 			}
-			sub_5259F0(*(int*)&dword_5d4594_1550916, 0, 0.0);
-			sub_525AF0(*(int*)&dword_5d4594_1550916);
+			sub_5259F0(*(nox_mapgen_room_t**)&dword_5d4594_1550916, 0, 0.0);
+			sub_525AF0(*(nox_mapgen_room_t**)&dword_5d4594_1550916);
 			if (*getMemU32Ptr(0x5D4594, 1549980)) {
 				v3 = (long long)(*getMemFloatPtr(0x5D4594, 1549860) * 0.030743772);
 				v4 = nox_xxx_mapGenMakeRoomStruct_521940(2 * v3 + 1, 2 * v3 + 1);
@@ -1878,25 +1878,25 @@ int nox_xxx_mapGenStep_4D44E0() {
 				a2.field_0 = v5;
 				a2.field_4 = v5;
 				nox_xxx_mapGenSetRoomPos_521880(v4, &a2);
-				for (i = (char*)nox_xxx_mapGenGetTopRoom_521710(); i; i = (char*)sub_521720((int)i)) {
-					sub_521BC0((int)v4, (float2*)(i + 20), *((float*)i + 7), *((float*)i + 8));
+				for (i = nox_xxx_mapGenGetTopRoom_521710(); i; i = sub_521720(i)) {
+					sub_521BC0(v4, &i->pos, i->size.field_0, i->size.field_4);
 				}
-				sub_524070((int)getMemAt(0x5D4594, 1549796), (int)v4);
-				nox_xxx_gen_524E00((int)getMemAt(0x5D4594, 1549796), (int)v4);
-				nox_xxx_mapgen_522340((int)getMemAt(0x5D4594, 1549796), (int)v4);
+				sub_524070((int)getMemAt(0x5D4594, 1549796), v4);
+				nox_xxx_gen_524E00((int)getMemAt(0x5D4594, 1549796), v4);
+				nox_xxx_mapgen_522340((int)getMemAt(0x5D4594, 1549796), v4);
 				sub_521A10(v4);
 			}
 			if (nox_xxx_mapGenMakeRooms_524310((int)getMemAt(0x5D4594, 1549796))) {
-				for (j = (int*)nox_xxx_mapGenGetTopRoom_521710(); j; j = (int*)sub_521720((int)j)) {
+				for (j = nox_xxx_mapGenGetTopRoom_521710(); j; j = sub_521720(j)) {
 					if (nox_xxx_mapGenCheckRoomType_5238F0(j)) {
 						nox_xxx_mapGenSetFlags_5235F0(156);
-						nox_xxx_gen_524E00((int)getMemAt(0x5D4594, 1549796), (int)j);
+						nox_xxx_gen_524E00((int)getMemAt(0x5D4594, 1549796), j);
 					}
 				}
-				for (k = (int*)nox_xxx_mapGenGetTopRoom_521710(); k; k = (int*)sub_521720((int)k)) {
+				for (k = nox_xxx_mapGenGetTopRoom_521710(); k; k = sub_521720(k)) {
 					if (!nox_xxx_mapGenCheckRoomType_5238F0(k)) {
 						nox_xxx_mapGenSetFlags_5235F0(156);
-						nox_xxx_gen_524E00((int)getMemAt(0x5D4594, 1549796), (int)k);
+						nox_xxx_gen_524E00((int)getMemAt(0x5D4594, 1549796), k);
 					}
 				}
 				sub_522D30((int)getMemAt(0x5D4594, 1549796));
@@ -1920,94 +1920,94 @@ LABEL_25:
 
 //----- (004D4790) --------------------------------------------------------
 float* nox_xxx_mapgen_Doors_4D4790() {
-	float* result; // eax
-	float* v1;     // edi
-	int* v2;       // esi
-	int v3;        // ebx
-	int v4;        // ebp
-	int v5;        // eax
-	int* v6;       // ebp
-	int v7;        // eax
-	float* v8;     // eax
-	double v9;     // st7
-	double v10;    // st7
-	float* v11;    // eax
-	double v12;    // st7
-	double v13;    // st7
-	double v14;    // st7
-	double v15;    // st7
-	int v16;       // eax
-	int v17;       // eax
-	int* v18;      // ebp
-	int v19;       // ecx
-	float* v20;    // eax
-	double v21;    // st7
-	double v22;    // st7
-	double v23;    // st7
-	float* v24;    // eax
-	double v25;    // st7
-	double v26;    // st7
-	double v27;    // st7
-	int v28;       // eax
-	int v29 = 0;   // [esp+8h] [ebp-40h]
-	int v30;       // [esp+Ch] [ebp-3Ch]
-	int v31;       // [esp+Ch] [ebp-3Ch]
-	int v32;       // [esp+10h] [ebp-38h]
-	int v33 = 0;   // [esp+14h] [ebp-34h]
-	float2 v34;    // [esp+18h] [ebp-30h]
-	float2 a2;     // [esp+20h] [ebp-28h]
-	float v36;     // [esp+28h] [ebp-20h]
-	float v37;     // [esp+2Ch] [ebp-1Ch]
-	float2 v38;    // [esp+30h] [ebp-18h]
-	float2 v39;    // [esp+38h] [ebp-10h]
-	int2 a1;       // [esp+40h] [ebp-8h]
+	float* result;          // eax
+	nox_mapgen_room_t* v1;  // edi
+	nox_mapgen_room_t* v2;  // esi
+	int v3;                 // ebx
+	int v4;                 // ebp
+	nox_mapgen_room_t* v5;  // eax
+	nox_mapgen_room_t* v6;  // ebp
+	int v7;                 // eax
+	float* v8;              // eax
+	double v9;              // st7
+	double v10;             // st7
+	float* v11;             // eax
+	double v12;             // st7
+	double v13;             // st7
+	double v14;             // st7
+	double v15;             // st7
+	int v16;                // eax
+	nox_mapgen_room_t* v17; // eax
+	nox_mapgen_room_t* v18; // ebp
+	int v19;                // ecx
+	float* v20;             // eax
+	double v21;             // st7
+	double v22;             // st7
+	double v23;             // st7
+	float* v24;             // eax
+	double v25;             // st7
+	double v26;             // st7
+	double v27;             // st7
+	int v28;                // eax
+	int v29 = 0;            // [esp+8h] [ebp-40h]
+	int v30;                // [esp+Ch] [ebp-3Ch]
+	int v31;                // [esp+Ch] [ebp-3Ch]
+	int v32;                // [esp+10h] [ebp-38h]
+	int v33 = 0;            // [esp+14h] [ebp-34h]
+	float2 v34;             // [esp+18h] [ebp-30h]
+	float2 a2;              // [esp+20h] [ebp-28h]
+	float v36;              // [esp+28h] [ebp-20h]
+	float v37;              // [esp+2Ch] [ebp-1Ch]
+	float2 v38;             // [esp+30h] [ebp-18h]
+	float2 v39;             // [esp+38h] [ebp-10h]
+	int2 a1;                // [esp+40h] [ebp-8h]
 
 	result = (float*)nox_xxx_mapGenGetTopRoom_521710();
-	v1 = result;
+	v1 = (nox_mapgen_room_t*)result;
 	v2 = 0;
 	if (!result) {
 		return result;
 	}
 	v3 = v33;
 	do {
-		if (*(uint32_t*)v1 != 1) {
+		if (v1->kind != 1) {
 			goto LABEL_117;
 		}
 		nox_xxx_mapGenSetFlags_5235F0(156);
 		v4 = 0;
 		v32 = 0;
 		while (1) {
-			if (!*((uint8_t*)v1 + v4 + 216) && nox_xxx_mapGenRandFunc_526AC0(1, 100) <= *getMemIntPtr(0x5D4594, 1549848)) {
+			if (!v1->links_cnt[v4] && nox_xxx_mapGenRandFunc_526AC0(1, 100) <= *getMemIntPtr(0x5D4594, 1549848)) {
 				switch (v4) {
 				case 0:
 				case 1:
-					a1.field_0 = (int)v1[1];
+					a1.field_0 = (int)*(float*)&v1->grid_pos.field_0;
 					if (v4 == 1) {
-						a1.field_4 = *((uint32_t*)v1 + 2) + *((uint32_t*)v1 + 4);
+						a1.field_4 = v1->grid_pos.field_4 + v1->height;
 					} else {
-						a1.field_4 = *((uint32_t*)v1 + 2) - 1;
+						a1.field_4 = v1->grid_pos.field_4 - 1;
 					}
 					v31 = 0;
-					if (*((int*)v1 + 3) <= 0) {
+					if (v1->width <= 0) {
 						goto LABEL_115;
 					}
 					while (1) {
 						v17 = sub_521290(&a1);
-						v18 = (int*)v17;
+						v18 = v17;
 						if (v17) {
-							if ((int*)v17 == v2) {
-								if (*(uint8_t*)(v17 + 52) & 2) {
+							if (v17 == v2) {
+								if (*(uint8_t*)&v17->flags & 2) {
 									++v29;
 								}
 							}
 						}
-						if ((int*)v17 != v2 || (v19 = v31, v31 == *((uint32_t*)v1 + 3) - 1)) {
+						if (v17 != v2 || (v19 = v31, v31 == v1->width - 1)) {
 							if (v2 && v29 >= 3) {
-								v34.field_0 = (double)((v3 + v31) / 2) * 32.526913 + v1[9];
+								v34.field_0 = (double)((v3 + v31) / 2) * 32.526913 + v1->rect.field_0;
 								if (v32 == 1) {
-									v34.field_4 = v1[12];
+									v34.field_4 = v1->rect.field_C;
 								} else {
-									v34.field_4 = v1[10];
+									v34.field_4 = v1->rect.field_4;
 								}
 								sub_527030(&v34);
 								v34.field_0 = v34.field_0 - 16.263456;
@@ -2026,7 +2026,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 								} else {
 									a2.field_4 = v34.field_4;
 								}
-								sub_521BC0((int)v1, &a2, 32.526913, 32.526913);
+								sub_521BC0(v1, &a2, 32.526913, 32.526913);
 								if (nox_xxx_mapGenCheckRoomType_5238F0(v2)) {
 									v21 = a2.field_4;
 									if (v32 == 1) {
@@ -2035,7 +2035,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 										v22 = v21 - 32.526913;
 									}
 									a2.field_4 = v22;
-									sub_521BC0((int)v2, &a2, 32.526913, 32.526913);
+									sub_521BC0(v2, &a2, 32.526913, 32.526913);
 								}
 								v23 = v34.field_0 + 16.263456;
 								if (v29 < 4) {
@@ -2058,7 +2058,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 									} else {
 										a2.field_4 = v34.field_4;
 									}
-									sub_521BC0((int)v1, &a2, 32.526913, 32.526913);
+									sub_521BC0(v1, &a2, 32.526913, 32.526913);
 									if (nox_xxx_mapGenCheckRoomType_5238F0(v2)) {
 										v26 = a2.field_4;
 										if (v32 == 1) {
@@ -2067,7 +2067,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 											v27 = v26 - 32.526913;
 										}
 										a2.field_4 = v27;
-										sub_521BC0((int)v2, &a2, 32.526913, 32.526913);
+										sub_521BC0(v2, &a2, 32.526913, 32.526913);
 									}
 									v23 = v36;
 								}
@@ -2080,31 +2080,31 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 								sub_51D3F0(&v39, &v38);
 								sub_51D3F0(&v38, &v39);
 								if (v32 == 1) {
-									sub_522CA0((int)v1, &v39.field_0);
-									if (*v2 == 1) {
-										sub_522CA0((int)v2, &v38.field_0);
+									sub_522CA0(v1, &v39.field_0);
+									if (v2->kind == 1) {
+										sub_522CA0(v2, &v38.field_0);
 									}
 								} else {
-									sub_522CA0((int)v1, &v38.field_0);
-									if (*v2 == 1) {
-										sub_522CA0((int)v2, &v39.field_0);
+									sub_522CA0(v1, &v38.field_0);
+									if (v2->kind == 1) {
+										sub_522CA0(v2, &v39.field_0);
 									}
 								}
-								sub_521900((int)v1, (int)v2, v32);
+								sub_521900(v1, v2, v32);
 								v28 = sub_523960(v32);
-								sub_521900((int)v2, (int)v1, v28);
+								sub_521900(v2, v1, v28);
 							}
 							v19 = v31;
 							v3 = v31;
 							v29 = 1;
 							v2 = v18;
-							if (v18 && *v18 == 1 && v32 == 1) {
+							if (v18 && v18->kind == 1 && v32 == 1) {
 								v2 = 0;
 							}
 						}
 						++a1.field_0;
 						v31 = v19 + 1;
-						if (v19 + 1 >= *((uint32_t*)v1 + 3)) {
+						if (v19 + 1 >= (uint32_t)v1->width) {
 							v4 = v32;
 							goto LABEL_115;
 						}
@@ -2112,33 +2112,33 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 				case 2:
 				case 3:
 					if (v4 == 2) {
-						a1.field_0 = *((uint32_t*)v1 + 1) + *((uint32_t*)v1 + 3);
+						a1.field_0 = v1->grid_pos.field_0 + v1->width;
 					} else {
-						a1.field_0 = *((uint32_t*)v1 + 1) - 1;
+						a1.field_0 = v1->grid_pos.field_0 - 1;
 					}
 					v30 = 0;
-					a1.field_4 = (int)v1[2];
-					if (*((int*)v1 + 4) <= 0) {
+					a1.field_4 = (int)*(float*)&v1->grid_pos.field_4;
+					if (v1->height <= 0) {
 						goto LABEL_115;
 					}
 					while (1) {
 						v5 = sub_521290(&a1);
-						v6 = (int*)v5;
+						v6 = v5;
 						if (v5) {
-							if ((int*)v5 == v2) {
-								if (*(uint8_t*)(v5 + 52) & 2) {
+							if (v5 == v2) {
+								if (*(uint8_t*)&v5->flags & 2) {
 									++v29;
 								}
 							}
 						}
-						if ((int*)v5 != v2 || (v7 = v30, v30 == *((uint32_t*)v1 + 4) - 1)) {
+						if (v5 != v2 || (v7 = v30, v30 == v1->height - 1)) {
 							if (v2 && v29 >= 3) {
 								if (v32 == 2) {
-									v34.field_0 = v1[11];
+									v34.field_0 = v1->rect.field_8;
 								} else {
-									v34.field_0 = v1[9];
+									v34.field_0 = v1->rect.field_0;
 								}
-								v34.field_4 = (double)((v3 + v30) / 2) * 32.526913 + v1[10];
+								v34.field_4 = (double)((v3 + v30) / 2) * 32.526913 + v1->rect.field_4;
 								sub_527030(&v34);
 								v34.field_4 = v34.field_4 - 16.263456;
 								if (v29 < 4) {
@@ -2156,7 +2156,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 									a2.field_0 = v34.field_0;
 								}
 								a2.field_4 = v34.field_4;
-								sub_521BC0((int)v1, &a2, 32.526913, 32.526913);
+								sub_521BC0(v1, &a2, 32.526913, 32.526913);
 								if (nox_xxx_mapGenCheckRoomType_5238F0(v2)) {
 									v9 = a2.field_0;
 									if (v32 == 2) {
@@ -2165,7 +2165,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 										v10 = v9 - 32.526913;
 									}
 									a2.field_0 = v10;
-									sub_521BC0((int)v2, &a2, 32.526913, 32.526913);
+									sub_521BC0(v2, &a2, 32.526913, 32.526913);
 								}
 								if (v29 < 4) {
 									v15 = v34.field_4 + 16.263456;
@@ -2188,7 +2188,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 										a2.field_0 = v34.field_0;
 									}
 									a2.field_4 = v12;
-									sub_521BC0((int)v1, &a2, 32.526913, 32.526913);
+									sub_521BC0(v1, &a2, 32.526913, 32.526913);
 									if (nox_xxx_mapGenCheckRoomType_5238F0(v2)) {
 										v13 = a2.field_0;
 										if (v32 == 2) {
@@ -2197,7 +2197,7 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 											v14 = v13 - 32.526913;
 										}
 										a2.field_0 = v14;
-										sub_521BC0((int)v2, &a2, 32.526913, 32.526913);
+										sub_521BC0(v2, &a2, 32.526913, 32.526913);
 									}
 									v15 = v37;
 								}
@@ -2210,31 +2210,31 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 								sub_51D3F0(&v39, &v38);
 								sub_51D3F0(&v38, &v39);
 								if (v32 == 2) {
-									sub_522CA0((int)v1, &v39.field_0);
-									if (*v2 == 1) {
-										sub_522CA0((int)v2, &v38.field_0);
+									sub_522CA0(v1, &v39.field_0);
+									if (v2->kind == 1) {
+										sub_522CA0(v2, &v38.field_0);
 									}
 								} else {
-									sub_522CA0((int)v1, &v38.field_0);
-									if (*v2 == 1) {
-										sub_522CA0((int)v2, &v39.field_0);
+									sub_522CA0(v1, &v38.field_0);
+									if (v2->kind == 1) {
+										sub_522CA0(v2, &v39.field_0);
 									}
 								}
-								sub_521900((int)v1, (int)v2, v32);
+								sub_521900(v1, v2, v32);
 								v16 = sub_523960(v32);
-								sub_521900((int)v2, (int)v1, v16);
+								sub_521900(v2, v1, v16);
 							}
 							v7 = v30;
 							v29 = 1;
 							v3 = v30;
 							v2 = v6;
-							if (v6 && *v6 == 1 && v32 == 3) {
+							if (v6 && v6->kind == 1 && v32 == 3) {
 								v2 = 0;
 							}
 						}
 						++a1.field_4;
 						v30 = v7 + 1;
-						if (v7 + 1 >= *((uint32_t*)v1 + 4)) {
+						if (v7 + 1 >= (uint32_t)v1->height) {
 							v4 = v32;
 							break;
 						}
@@ -2253,8 +2253,8 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 		}
 		v2 = 0;
 	LABEL_117:
-		result = (float*)sub_521720((int)v1);
-		v1 = result;
+		result = (float*)sub_521720(v1);
+		v1 = (nox_mapgen_room_t*)result;
 	} while (result);
 	return result;
 }
@@ -2262,35 +2262,35 @@ float* nox_xxx_mapgen_Doors_4D4790() {
 // 4D4853: variable 'v29' is possibly undefined
 
 //----- (004D4F40) --------------------------------------------------------
-float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
-	float* v1;      // edi
-	float* result;  // eax
-	double v3;      // st7
-	int v4;         // ebp
-	int* v5;        // ebx
-	float* v6;      // esi
-	int v7;         // eax
-	double v8;      // st7
-	int v9;         // esi
-	int v10;        // edi
-	int v11;        // ecx
-	int v12;        // esi
-	int* v13;       // ebp
-	int v14;        // edi
-	int v15;        // ebx
-	float* v16;     // esi
-	int v17;        // esi
-	int v18;        // ebx
-	int v19;        // edi
-	signed int v20; // esi
-	int v21;        // eax
-	float2 v22;     // [esp+10h] [ebp-220h]
-	int v24;        // [esp+18h] [ebp-218h]
-	int* v25;       // [esp+1Ch] [ebp-214h]
-	float* v26;     // [esp+20h] [ebp-210h]
-	int v27;        // [esp+24h] [ebp-20Ch]
-	float2 v28;     // [esp+28h] [ebp-208h]
-	int v30[128];   // [esp+30h] [ebp-200h]
+nox_mapgen_room_t* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
+	nox_mapgen_room_t* v1;     // edi
+	nox_mapgen_room_t* result; // eax
+	double v3;                 // st7
+	int v4;                    // ebp
+	int* v5;                   // ebx
+	nox_mapgen_room_t* v6;     // esi
+	int v7;                    // eax
+	double v8;                 // st7
+	int v9;                    // esi
+	nox_mapgen_room_t* v10;    // edi
+	int v11;                   // ecx
+	nox_mapgen_room_t* v12;    // esi
+	int* v13;                  // ebp
+	nox_mapgen_room_t* v14;    // edi
+	int v15;                   // ebx
+	nox_mapgen_room_t* v16;    // esi
+	int v17;                   // esi
+	int v18;                   // ebx
+	int v19;                   // edi
+	signed int v20;            // esi
+	nox_mapgen_room_t* v21;    // eax
+	float2 v22;                // [esp+10h] [ebp-220h]
+	int v24;                   // [esp+18h] [ebp-218h]
+	int* v25;                  // [esp+1Ch] [ebp-214h]
+	nox_mapgen_room_t* v26;    // [esp+20h] [ebp-210h]
+	int v27;                   // [esp+24h] [ebp-20Ch]
+	float2 v28;                // [esp+28h] [ebp-208h]
+	int v30[128];              // [esp+30h] [ebp-200h]
 
 	v1 = 0;
 	dword_5d4594_1550912 = 0;
@@ -2305,53 +2305,53 @@ float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
 		v5 = &v30[v24];
 		v27 = *v25;
 		while (1) {
-			result = (float*)calloc(1u, 0x178u);
+			result = (nox_mapgen_room_t*)calloc(1u, sizeof(nox_mapgen_room_t));
 			v6 = result;
 			*v5 = (int)result;
 			if (!result) {
 				break;
 			}
 			v7 = v27;
-			*(uint32_t*)v6 = v27;
+			v6->kind = v27;
 			switch (v7) {
 			case 2:
 				v22.field_4 = v22.field_4 - 162.63457;
-				*((uint32_t*)v6 + 3) = 4;
-				*((uint32_t*)v6 + 4) = 5;
-				sub_521900((int)v6, (int)v1, 1);
-				sub_521900((int)v1, (int)v6, 0);
+				v6->width = 4;
+				v6->height = 5;
+				sub_521900(v6, v1, 1);
+				sub_521900(v1, v6, 0);
 				break;
 			case 3:
-				if (*(uint32_t*)v1 == 4) {
+				if (v1->kind == 4) {
 					v22.field_0 = v22.field_0 + 32.526913;
 					v8 = v22.field_4 + 130.10765;
 				} else {
 					v8 = v22.field_4 + 162.63457;
 				}
 				v22.field_4 = v8;
-				*((uint32_t*)v6 + 3) = 4;
-				*((uint32_t*)v6 + 4) = 5;
-				sub_521900((int)v6, (int)v1, 0);
-				sub_521900((int)v1, (int)v6, 1);
+				v6->width = 4;
+				v6->height = 5;
+				sub_521900(v6, v1, 0);
+				sub_521900(v1, v6, 1);
 				break;
 			case 4:
 				if (v1) {
 					v22.field_0 = v22.field_0 + 162.63457;
-					sub_521900((int)v6, (int)v1, 3);
-					sub_521900((int)v1, (int)v6, 2);
+					sub_521900(v6, v1, 3);
+					sub_521900(v1, v6, 2);
 				}
-				*((uint32_t*)v6 + 3) = 5;
-				*((uint32_t*)v6 + 4) = 4;
+				v6->width = 5;
+				v6->height = 4;
 				break;
 			case 5:
-				if (*(uint32_t*)v1 == 3) {
+				if (v1->kind == 3) {
 					v22.field_4 = v22.field_4 + 32.526913;
 				}
 				v22.field_0 = v22.field_0 - 162.63457;
-				*((uint32_t*)v6 + 3) = 5;
-				*((uint32_t*)v6 + 4) = 4;
-				sub_521900((int)v6, (int)v1, 2);
-				sub_521900((int)v1, (int)v6, 3);
+				v6->width = 5;
+				v6->height = 4;
+				sub_521900(v6, v1, 2);
+				sub_521900(v1, v6, 3);
 				if (v4 == 5) {
 					v26 = v6;
 				}
@@ -2361,8 +2361,8 @@ float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
 			}
 			v28.field_0 = v22.field_0 - 878.22662;
 			v28.field_4 = v22.field_4 - 878.22662;
-			v6[7] = (double)*((int*)v6 + 3) * 32.526913;
-			v6[8] = (double)*((int*)v6 + 4) * 32.526913;
+			v6->size.field_0 = (double)v6->width * 32.526913;
+			v6->size.field_4 = (double)v6->height * 32.526913;
 			nox_xxx_mapGenSetRoomPos_521880(v6, &v28);
 			nox_xxx_mapGenAddNewRoom_521730(v6);
 			v1 = v6;
@@ -2375,33 +2375,33 @@ float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
 				if ((int)v25 < (int)getMemAt(0x587000, 197940)) {
 					goto LABEL_5;
 				}
-				v10 = v30[0];
+				v10 = (nox_mapgen_room_t*)v30[0];
 				v11 = v9;
-				v12 = v30[v9 - 1];
+				v12 = (nox_mapgen_room_t*)v30[v9 - 1];
 				v13 = &v30[v11];
-				sub_521900(v12, v30[0], 2);
+				sub_521900(v12, (nox_mapgen_room_t*)v30[0], 2);
 				sub_521900(v10, v12, 3);
-				v14 = (int)v26;
+				v14 = v26;
 				v15 = 0;
-				v22.field_0 = v26[5];
-				v22.field_4 = v26[8] + v26[6];
+				v22.field_0 = v26->pos.field_0;
+				v22.field_4 = v26->size.field_4 + v26->pos.field_4;
 				while (1) {
-					result = (float*)calloc(1u, 0x178u);
+					result = (nox_mapgen_room_t*)calloc(1u, sizeof(nox_mapgen_room_t));
 					v16 = result;
 					*v13 = (int)result;
 					if (!result) {
 						break;
 					}
-					*(uint32_t*)result = 3;
-					*((uint32_t*)result + 3) = 4;
-					*((uint32_t*)result + 4) = 5;
-					sub_521900((int)result, v14, 0);
-					sub_521900(v14, (int)v16, 1);
-					v16[7] = (double)*((int*)v16 + 3) * 32.526913;
-					v16[8] = (double)*((int*)v16 + 4) * 32.526913;
+					result->kind = 3;
+					result->width = 4;
+					result->height = 5;
+					sub_521900(result, v14, 0);
+					sub_521900(v14, v16, 1);
+					v16->size.field_0 = (double)v16->width * 32.526913;
+					v16->size.field_4 = (double)v16->height * 32.526913;
 					nox_xxx_mapGenSetRoomPos_521880(v16, &v22);
 					nox_xxx_mapGenAddNewRoom_521730(v16);
-					v14 = (int)v16;
+					v14 = v16;
 					v17 = v24 + 1;
 					++v13;
 					++v15;
@@ -2415,12 +2415,12 @@ float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
 						}
 						v20 = nox_xxx_mapGenRandFunc_526AC0(0, v19);
 						do {
-							v21 = v30[v20];
-							*(uint32_t*)(v21 + 84) = dword_5d4594_1550912;
-							dword_5d4594_1550912 = v21;
+							v21 = (nox_mapgen_room_t*)v30[v20];
+							v21->field_84 = *(nox_mapgen_room_t**)&dword_5d4594_1550912;
+							dword_5d4594_1550912 = (uint32_t)v21;
 							v20 += nox_xxx_mapGenRandFunc_526AC0(1, v19);
 						} while (v20 < v18);
-						result = (float*)v30[v18 - 1];
+						result = (nox_mapgen_room_t*)v30[v18 - 1];
 						dword_5d4594_1550916 = v30[v18 - 1];
 						return result;
 					}
@@ -2430,15 +2430,15 @@ float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
 		}
 	} else {
 		result = nox_xxx_mapGenPrepareRoom_521990((int)a1);
-		dword_5d4594_1550916 = result;
+		dword_5d4594_1550916 = (uint32_t)result;
 		if (result) {
 			v3 = (double)(int)a1[17];
 			v22.field_0 = 0.0;
-			v22.field_4 = v3 * 32.526913 - result[8] + 97.580734;
+			v22.field_4 = v3 * 32.526913 - result->size.field_4 + 97.580734;
 			nox_xxx_mapGenSetRoomPos_521880(result, &v22);
-			nox_xxx_mapGenAddNewRoom_521730(*(uint32_t**)&dword_5d4594_1550916);
-			result = *(float**)&dword_5d4594_1550916;
-			*(uint32_t*)(dword_5d4594_1550916 + 84) = dword_5d4594_1550912;
+			nox_xxx_mapGenAddNewRoom_521730(*(nox_mapgen_room_t**)&dword_5d4594_1550916);
+			result = *(nox_mapgen_room_t**)&dword_5d4594_1550916;
+			(*(nox_mapgen_room_t**)&dword_5d4594_1550916)->field_84 = *(nox_mapgen_room_t**)&dword_5d4594_1550912;
 			dword_5d4594_1550912 = dword_5d4594_1550916;
 		}
 	}
@@ -2448,33 +2448,33 @@ float* nox_xxx_mapGenMkSmallRoom_4D4F40(uint32_t* a1) {
 
 //----- (004D52F0) --------------------------------------------------------
 void sub_4D52F0() {
-	uint32_t* v0; // esi
+	nox_mapgen_room_t* v0; // esi
 
-	v0 = *(uint32_t**)&dword_5d4594_1550912;
+	v0 = *(nox_mapgen_room_t**)&dword_5d4594_1550912;
 	if (dword_5d4594_1550912) {
 		do {
-			switch (*v0) {
+			switch (v0->kind) {
 			case 1:
 				sub_4D5350(v0, 0, 0, 0, 0);
 				break;
 			case 2:
 			case 3:
-				sub_4D5350(v0, 0, 0, v0[3], 0);
+				sub_4D5350(v0, 0, 0, v0->width, 0);
 				break;
 			case 4:
 			case 5:
-				sub_4D5350(v0, 0, 0, v0[4], 0);
+				sub_4D5350(v0, 0, 0, v0->height, 0);
 				break;
 			default:
 				break;
 			}
-			v0 = (uint32_t*)v0[21];
+			v0 = v0->field_84;
 		} while (v0);
 	}
 }
 
 //----- (004D5350) --------------------------------------------------------
-int sub_4D5350(uint32_t* a1, int a2, int a3, int a4, int a5) {
+int sub_4D5350(nox_mapgen_room_t* a1, int a2, int a3, int a4, int a5) {
 	int v5;     // esi
 	int result; // eax
 
@@ -2483,47 +2483,47 @@ int sub_4D5350(uint32_t* a1, int a2, int a3, int a4, int a5) {
 		return 0;
 	}
 	nox_xxx_mapGenSetFlags_5235F0(155);
-	if (*a1 == 1) {
-		result = nox_xxx_mapGenFillRoom_4D53B0((int)a1, v5, a3, a4, a5);
+	if (a1->kind == 1) {
+		result = nox_xxx_mapGenFillRoom_4D53B0(a1, v5, a3, a4, a5);
 	} else {
-		result = sub_4D5630((int)a1, v5, a3, a4, a5);
+		result = sub_4D5630(a1, v5, a3, a4, a5);
 	}
 	return result;
 }
 
 //----- (004D53B0) --------------------------------------------------------
-int nox_xxx_mapGenFillRoom_4D53B0(int a1, int a2, int a3, int a4, int a5) {
-	float* v5;      // ebx
-	int v6;         // eax
-	int v7;         // esi
-	int v8;         // eax
-	int v9;         // edi
-	int v10;        // eax
-	int v11;        // ebp
-	int v12;        // eax
-	int v13;        // eax
-	signed int v14; // eax
-	int v15;        // eax
-	int v16;        // esi
-	int v17;        // ebp
-	float* v18;     // esi
-	double v19;     // st7
-	double v20;     // st7
-	int v21;        // eax
-	int v22;        // eax
-	int* v23;       // eax
-	int v24;        // edi
-	int v25;        // eax
-	int v26;        // eax
-	int v28;        // [esp+10h] [ebp-1Ch]
-	float2 a2a;     // [esp+14h] [ebp-18h]
-	int v30;        // [esp+1Ch] [ebp-10h]
-	int v31;        // [esp+20h] [ebp-Ch]
-	int v32;        // [esp+24h] [ebp-8h]
-	int v33;        // [esp+28h] [ebp-4h]
-	int v34;        // [esp+30h] [ebp+4h]
+int nox_xxx_mapGenFillRoom_4D53B0(nox_mapgen_room_t* a1, int a2, int a3, int a4, int a5) {
+	nox_mapgen_room_t* v5;  // ebx
+	int v6;                 // eax
+	int v7;                 // esi
+	int v8;                 // eax
+	int v9;                 // edi
+	int v10;                // eax
+	int v11;                // ebp
+	int v12;                // eax
+	int v13;                // eax
+	signed int v14;         // eax
+	int v15;                // eax
+	int v16;                // esi
+	int v17;                // ebp
+	nox_mapgen_room_t* v18; // esi
+	double v19;             // st7
+	double v20;             // st7
+	int v21;                // eax
+	int v22;                // eax
+	nox_mapgen_room_t* v23; // eax
+	nox_mapgen_room_t* v24; // edi
+	int v25;                // eax
+	int v26;                // eax
+	int v28;                // [esp+10h] [ebp-1Ch]
+	float2 a2a;             // [esp+14h] [ebp-18h]
+	int v30;                // [esp+1Ch] [ebp-10h]
+	int v31;                // [esp+20h] [ebp-Ch]
+	int v32;                // [esp+24h] [ebp-8h]
+	int v33;                // [esp+28h] [ebp-4h]
+	int v34;                // [esp+30h] [ebp+4h]
 
-	v5 = (float*)a1;
+	v5 = a1;
 	v6 = sub_5218B0(a1, 0);
 	v7 = v6 != 0 ? 0 : 2;
 	v30 = v6 != 0 ? 0 : 2;
@@ -2554,63 +2554,62 @@ int nox_xxx_mapGenFillRoom_4D53B0(int a1, int a2, int a3, int a4, int a5) {
 			if (!v18) {
 				return 0;
 			}
-			switch (*(uint32_t*)v18) {
+			switch (v18->kind) {
 			case 2:
-				a2a.field_0 = sub_521B00((int)v5, (int)v18);
-				v19 = v5[6] - v18[8];
+				a2a.field_0 = sub_521B00(v5, v18);
+				v19 = v5->pos.field_4 - v18->size.field_4;
 				a2a.field_4 = v19;
 				break;
 			case 3:
-				a2a.field_0 = sub_521B00((int)v5, (int)v18);
-				v19 = v5[8] + v5[6];
+				a2a.field_0 = sub_521B00(v5, v18);
+				v19 = v5->size.field_4 + v5->pos.field_4;
 				a2a.field_4 = v19;
 				break;
 			case 4:
-				v20 = v5[7] + v5[5];
+				v20 = v5->size.field_0 + v5->pos.field_0;
 				a2a.field_0 = v20;
-				v19 = sub_521B30((int)v5, (int)v18);
+				v19 = sub_521B30(v5, v18);
 				a2a.field_4 = v19;
 				break;
 			case 5:
-				v20 = v5[5] - v18[7];
+				v20 = v5->pos.field_0 - v18->size.field_0;
 				a2a.field_0 = v20;
-				v19 = sub_521B30((int)v5, (int)v18);
+				v19 = sub_521B30(v5, v18);
 				a2a.field_4 = v19;
 				break;
 			default:
 				break;
 			}
 			nox_xxx_mapGenSetRoomPos_521880(v18, &a2a);
-			if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), (int)v18)) {
+			if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), v18)) {
 				sub_521A10(v18);
 				goto LABEL_26;
 			}
-			v21 = sub_523920(*(uint32_t*)v18);
+			v21 = sub_523920(v18->kind);
 			v22 = sub_523960(v21);
-			sub_521900((int)v18, (int)v5, v22);
-			v23 = (int*)sub_521200((int)v18);
-			v24 = (int)v23;
+			sub_521900(v18, v5, v22);
+			v23 = sub_521200(v18);
+			v24 = v23;
 			if (v23) {
-				if (nox_xxx_mapGenCheckRoomType_5238F0(v23) || *(uint8_t*)(v24 + 52) & 2 || v24 == a5 ||
-					nox_xxx_mapGenRandFunc_526AC0(1, 100) > *(int*)&dword_5d4594_1549844 ||
-					!sub_523A10((int)v18, (float*)v24)) {
+				if (nox_xxx_mapGenCheckRoomType_5238F0(v23) || *(uint8_t*)&v24->flags & 2 || (int)v24 == a5 ||
+					nox_xxx_mapGenRandFunc_526AC0(1, 100) > *(int*)&dword_5d4594_1549844 || !sub_523A10(v18, v24)) {
 					sub_521A10(v18);
 				} else {
 					nox_xxx_mapGenAddNewRoom_521730(v18);
-					v25 = sub_523920(*(uint32_t*)v18);
-					sub_521A70((int)v18, v24, v25);
-					v26 = sub_523920(*(uint32_t*)v18);
-					sub_521900((int)v5, (int)v18, v26);
+					v25 = sub_523920(v18->kind);
+					sub_521A70(v18, v24, v25);
+					v26 = sub_523920(v18->kind);
+					sub_521900(v5, v18, v26);
 				}
 				goto LABEL_26;
 			}
 			nox_xxx_mapGenAddNewRoom_521730(v18);
 			if (sub_4D5350(v18, a2, 1, v17, (int)v5)) {
-				v26 = sub_523920(*(uint32_t*)v18);
-				sub_521900((int)v5, (int)v18, v26);
+				v26 = sub_523920(v18->kind);
+				sub_521900(v5, v18, v26);
 				goto LABEL_26;
 			}
-			sub_521760((int)v18);
+			sub_521760(v18);
 			sub_521A10(v18);
 		LABEL_26:
 			if (++v34 >= 8) {
@@ -2623,90 +2622,90 @@ int nox_xxx_mapGenFillRoom_4D53B0(int a1, int a2, int a3, int a4, int a5) {
 }
 
 //----- (004D5630) --------------------------------------------------------
-int sub_4D5630(int a1, int a2, int a3, int a4, int a5) {
-	int v5;     // esi
-	int v6;     // eax
-	int v7;     // ebp
-	float* v8;  // edi
-	double v9;  // st7
-	double v10; // st7
-	int v11;    // eax
-	float* v13; // eax
-	float* v14; // edi
-	double v15; // st7
-	double v16; // st7
-	int v17;    // eax
-	float* v18; // ebp
-	int v19;    // ebx
-	int v20;    // eax
-	int v21;    // eax
-	float* v22; // edi
-	double v23; // st7
-	double v24; // st7
-	double v25; // st7
-	int v26;    // eax
-	float* v27; // ebp
-	int v28;    // ebx
-	int v29;    // eax
-	int v30;    // eax
-	float* v31; // eax
-	int* v32;   // edi
-	double v33; // st7
-	double v34; // st7
-	double v35; // st7
-	double v36; // st7
-	int v37;    // eax
-	int v38;    // eax
-	float* v39; // ebp
-	int v40;    // ebx
-	int v41;    // eax
-	int v42;    // eax
-	int v43;    // [esp+10h] [ebp-14h]
-	int v44;    // [esp+14h] [ebp-10h]
-	int v45;    // [esp+18h] [ebp-Ch]
-	float2 a2a; // [esp+1Ch] [ebp-8h]
-	int v47;    // [esp+28h] [ebp+4h]
-	int v48;    // [esp+28h] [ebp+4h]
-	int v49;    // [esp+28h] [ebp+4h]
+int sub_4D5630(nox_mapgen_room_t* a1, int a2, int a3, int a4, int a5) {
+	nox_mapgen_room_t* v5;  // esi
+	int v6;                 // eax
+	int v7;                 // ebp
+	nox_mapgen_room_t* v8;  // edi
+	double v9;              // st7
+	double v10;             // st7
+	int v11;                // eax
+	nox_mapgen_room_t* v13; // eax
+	nox_mapgen_room_t* v14; // edi
+	double v15;             // st7
+	double v16;             // st7
+	nox_mapgen_room_t* v17; // eax
+	nox_mapgen_room_t* v18; // ebp
+	int v19;                // ebx
+	int v20;                // eax
+	int v21;                // eax
+	nox_mapgen_room_t* v22; // edi
+	double v23;             // st7
+	double v24;             // st7
+	double v25;             // st7
+	nox_mapgen_room_t* v26; // eax
+	nox_mapgen_room_t* v27; // ebp
+	int v28;                // ebx
+	int v29;                // eax
+	int v30;                // eax
+	nox_mapgen_room_t* v31; // eax
+	nox_mapgen_room_t* v32; // edi
+	double v33;             // st7
+	double v34;             // st7
+	double v35;             // st7
+	double v36;             // st7
+	int v37;                // eax
+	nox_mapgen_room_t* v38; // eax
+	nox_mapgen_room_t* v39; // ebp
+	int v40;                // ebx
+	int v41;                // eax
+	int v42;                // eax
+	int v43;                // [esp+10h] [ebp-14h]
+	int v44;                // [esp+14h] [ebp-10h]
+	int v45;                // [esp+18h] [ebp-Ch]
+	float2 a2a;             // [esp+1Ch] [ebp-8h]
+	int v47;                // [esp+28h] [ebp+4h]
+	int v48;                // [esp+28h] [ebp+4h]
+	int v49;                // [esp+28h] [ebp+4h]
 
 	v5 = a1;
 	v43 = 0;
 	v44 = 0;
-	if (a3 >= *getMemIntPtr(0x5D4594, 1549816) || (v6 = sub_4D5D20((uint32_t*)a1), v45 = v6, v6 == 1)) {
+	if (a3 >= *getMemIntPtr(0x5D4594, 1549816) || (v6 = sub_4D5D20(a1), v45 = v6, v6 == 1)) {
 		v7 = 0;
 		while (1) {
 			v8 = nox_xxx_mapGenPrepareRoom_521990((int)getMemAt(0x5D4594, 1549796));
 			if (!v8) {
 				return 0;
 			}
-			switch (*(uint32_t*)a1) {
+			switch (a1->kind) {
 			case 2:
-				a2a.field_0 = sub_521B60((int)v8, a1);
-				v9 = *(float*)(a1 + 24) - v8[8];
+				a2a.field_0 = sub_521B60(v8, a1);
+				v9 = a1->pos.field_4 - v8->size.field_4;
 				a2a.field_4 = v9;
 				break;
 			case 3:
-				a2a.field_0 = sub_521B60((int)v8, a1);
-				v9 = *(float*)(a1 + 32) + *(float*)(a1 + 24);
+				a2a.field_0 = sub_521B60(v8, a1);
+				v9 = a1->size.field_4 + a1->pos.field_4;
 				a2a.field_4 = v9;
 				break;
 			case 4:
-				v10 = *(float*)(a1 + 28) + *(float*)(a1 + 20);
+				v10 = a1->size.field_0 + a1->pos.field_0;
 				a2a.field_0 = v10;
-				v9 = sub_521B90((int)v8, a1);
+				v9 = sub_521B90(v8, a1);
 				a2a.field_4 = v9;
 				break;
 			case 5:
-				v10 = *(float*)(a1 + 20) - v8[7];
+				v10 = a1->pos.field_0 - v8->size.field_0;
 				a2a.field_0 = v10;
-				v9 = sub_521B90((int)v8, a1);
+				v9 = sub_521B90(v8, a1);
 				a2a.field_4 = v9;
 				break;
 			default:
 				break;
 			}
 			nox_xxx_mapGenSetRoomPos_521880(v8, &a2a);
-			if (!sub_521820((int)getMemAt(0x5D4594, 1549796), (int)v8)) {
+			if (!sub_521820((int)getMemAt(0x5D4594, 1549796), v8)) {
 				sub_521A10(v8);
 				if (++v7 < 10) {
 					continue;
@@ -2716,8 +2715,8 @@ int sub_4D5630(int a1, int a2, int a3, int a4, int a5) {
 				return 0;
 			}
 			nox_xxx_mapGenAddNewRoom_521730(v8);
-			v11 = sub_523920(*(uint32_t*)a1);
-			sub_521A70(a1, (int)v8, v11);
+			v11 = sub_523920(a1->kind);
+			sub_521A70(a1, v8, v11);
 			sub_4D5350(v8, a2, 0, 0, (int)v8);
 			return 1;
 		}
@@ -2725,40 +2724,40 @@ int sub_4D5630(int a1, int a2, int a3, int a4, int a5) {
 	if (v6 != 2 && v6 != 8 && v6 != 32 && v6 != 64) {
 		goto LABEL_43;
 	}
-	v13 = nox_xxx_mapGenMakeHall_523EC0((int)getMemAt(0x5D4594, 1549796),
-										*getMemU32Ptr(0x587000, 197812 + 4 * *(uint32_t*)a1), a4);
+	v13 = nox_xxx_mapGenMakeHall_523EC0((int)getMemAt(0x5D4594, 1549796), *getMemU32Ptr(0x587000, 197812 + 4 * a1->kind),
+										a4);
 	v14 = v13;
 	if (!v13) {
 		return 0;
 	}
-	switch (*(uint32_t*)a1) {
+	switch (a1->kind) {
 	case 2:
-		v15 = *(float*)(a1 + 20) - v13[7];
-		a2a.field_4 = *(float*)(a1 + 24);
+		v15 = a1->pos.field_0 - v13->size.field_0;
+		a2a.field_4 = a1->pos.field_4;
 		a2a.field_0 = v15;
 		break;
 	case 3:
-		a2a.field_0 = *(float*)(a1 + 28) + *(float*)(a1 + 20);
-		v16 = *(float*)(a1 + 32) + *(float*)(a1 + 24) - v13[8];
+		a2a.field_0 = a1->size.field_0 + a1->pos.field_0;
+		v16 = a1->size.field_4 + a1->pos.field_4 - v13->size.field_4;
 		a2a.field_4 = v16;
 		break;
 	case 4:
-		a2a.field_0 = *(float*)(a1 + 28) + *(float*)(a1 + 20) - v13[7];
-		v16 = *(float*)(a1 + 24) - v13[8];
+		a2a.field_0 = a1->size.field_0 + a1->pos.field_0 - v13->size.field_0;
+		v16 = a1->pos.field_4 - v13->size.field_4;
 		a2a.field_4 = v16;
 		break;
 	case 5:
-		v16 = *(float*)(a1 + 32) + *(float*)(a1 + 24);
-		a2a.field_0 = *(float*)(a1 + 20);
+		v16 = a1->size.field_4 + a1->pos.field_4;
+		a2a.field_0 = a1->pos.field_0;
 		a2a.field_4 = v16;
 		break;
 	default:
 		break;
 	}
 	nox_xxx_mapGenSetRoomPos_521880(v13, &a2a);
-	v47 = sub_5239B0(*(uint32_t*)a1);
-	sub_521900((int)v14, v5, v47);
-	if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), (int)v14)) {
+	v47 = sub_5239B0(a1->kind);
+	sub_521900(v14, v5, v47);
+	if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), v14)) {
 		v43 = 0;
 		sub_521A10(v14);
 		if (v45 == 2 || v45 == 8) {
@@ -2766,14 +2765,14 @@ int sub_4D5630(int a1, int a2, int a3, int a4, int a5) {
 		}
 		goto LABEL_43;
 	}
-	v17 = sub_521200((int)v14);
-	v18 = (float*)v17;
+	v17 = sub_521200(v14);
+	v18 = v17;
 	if (!v17) {
 		v43 = 1;
 		v19 = 0;
 		goto LABEL_34;
 	}
-	if (*(uint32_t*)v17 != 1 || *(uint8_t*)(v17 + 52) & 2 || v17 == a5 ||
+	if (v17->kind != 1 || *(uint8_t*)&v17->flags & 2 || (int)v17 == a5 ||
 		nox_xxx_mapGenRandFunc_526AC0(1, 100) > *(int*)&dword_5d4594_1549844) {
 		v43 = 0;
 		sub_521A10(v14);
@@ -2782,7 +2781,7 @@ int sub_4D5630(int a1, int a2, int a3, int a4, int a5) {
 		}
 		goto LABEL_43;
 	}
-	v43 = sub_523A10((int)v14, v18);
+	v43 = sub_523A10(v14, v18);
 	v19 = 1;
 	if (!v43) {
 		sub_521A10(v14);
@@ -2797,7 +2796,7 @@ LABEL_34:
 		if (sub_4D5350(v14, a2, a3 + 1, a4, a5)) {
 			goto LABEL_39;
 		}
-		sub_521760((int)v14);
+		sub_521760(v14);
 		v43 = 0;
 		sub_521A10(v14);
 		if (v45 == 2 || v45 == 8) {
@@ -2805,50 +2804,50 @@ LABEL_34:
 		}
 		goto LABEL_43;
 	}
-	v20 = sub_523920(*(uint32_t*)v14);
-	sub_521A70((int)v14, (int)v18, v20);
+	v20 = sub_523920(v14->kind);
+	sub_521A70(v14, v18, v20);
 LABEL_39:
 	v21 = sub_523960(v47);
-	sub_521900(v5, (int)v14, v21);
+	sub_521900(v5, v14, v21);
 LABEL_43:
 	if (v45 != 4 && v45 != 16 && v45 != 32 && v45 != 64) {
 		goto LABEL_71;
 	}
-	v22 = nox_xxx_mapGenMakeHall_523EC0((int)getMemAt(0x5D4594, 1549796),
-										*getMemU32Ptr(0x587000, 197836 + 4 * *(uint32_t*)v5), a4);
+	v22 = nox_xxx_mapGenMakeHall_523EC0((int)getMemAt(0x5D4594, 1549796), *getMemU32Ptr(0x587000, 197836 + 4 * v5->kind),
+										a4);
 	if (!v22) {
 		return 0;
 	}
-	switch (*(uint32_t*)v5) {
+	switch (v5->kind) {
 	case 2:
-		v23 = *(float*)(v5 + 28) + *(float*)(v5 + 20);
-		a2a.field_4 = *(float*)(v5 + 24);
+		v23 = v5->size.field_0 + v5->pos.field_0;
+		a2a.field_4 = v5->pos.field_4;
 		a2a.field_0 = v23;
 		break;
 	case 3:
-		a2a.field_0 = *(float*)(v5 + 20) - v22[7];
-		v24 = *(float*)(v5 + 32) + *(float*)(v5 + 24);
-		v25 = v24 - v22[8];
+		a2a.field_0 = v5->pos.field_0 - v22->size.field_0;
+		v24 = v5->size.field_4 + v5->pos.field_4;
+		v25 = v24 - v22->size.field_4;
 		a2a.field_4 = v25;
 		break;
 	case 4:
-		a2a.field_0 = *(float*)(v5 + 28) + *(float*)(v5 + 20) - v22[7];
-		v25 = *(float*)(v5 + 32) + *(float*)(v5 + 24);
+		a2a.field_0 = v5->size.field_0 + v5->pos.field_0 - v22->size.field_0;
+		v25 = v5->size.field_4 + v5->pos.field_4;
 		a2a.field_4 = v25;
 		break;
 	case 5:
-		v24 = *(float*)(v5 + 24);
-		a2a.field_0 = *(float*)(v5 + 20);
-		v25 = v24 - v22[8];
+		v24 = v5->pos.field_4;
+		a2a.field_0 = v5->pos.field_0;
+		v25 = v24 - v22->size.field_4;
 		a2a.field_4 = v25;
 		break;
 	default:
 		break;
 	}
 	nox_xxx_mapGenSetRoomPos_521880(v22, &a2a);
-	v48 = sub_523970(*(uint32_t*)v5);
-	sub_521900((int)v22, v5, v48);
-	if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), (int)v22)) {
+	v48 = sub_523970(v5->kind);
+	sub_521900(v22, v5, v48);
+	if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), v22)) {
 		v44 = 0;
 		sub_521A10(v22);
 		if (v45 == 4 || v45 == 16) {
@@ -2856,13 +2855,13 @@ LABEL_43:
 		}
 		goto LABEL_71;
 	}
-	v26 = sub_521200((int)v22);
-	v27 = (float*)v26;
+	v26 = sub_521200(v22);
+	v27 = v26;
 	if (!v26) {
 		v44 = 1;
 		v28 = 0;
 	} else {
-		if (*(uint32_t*)v26 != 1 || *(uint8_t*)(v26 + 52) & 2 || v26 == a5 ||
+		if (v26->kind != 1 || *(uint8_t*)&v26->flags & 2 || (int)v26 == a5 ||
 			nox_xxx_mapGenRandFunc_526AC0(1, 100) > *(int*)&dword_5d4594_1549844) {
 			v44 = 0;
 			sub_521A10(v22);
@@ -2871,7 +2870,7 @@ LABEL_43:
 			}
 			goto LABEL_71;
 		}
-		v44 = sub_523A10((int)v22, v27);
+		v44 = sub_523A10(v22, v27);
 		v28 = 1;
 		if (!v44) {
 			sub_521A10(v22);
@@ -2886,7 +2885,7 @@ LABEL_43:
 		if (sub_4D5350(v22, a2, a3 + 1, a4, a5)) {
 			goto LABEL_67;
 		}
-		sub_521760((int)v22);
+		sub_521760(v22);
 		v44 = 0;
 		sub_521A10(v22);
 		if (v45 == 4 || v45 == 16) {
@@ -2894,60 +2893,60 @@ LABEL_43:
 		}
 		goto LABEL_71;
 	}
-	v29 = sub_523920(*(uint32_t*)v22);
-	sub_521A70((int)v22, (int)v27, v29);
+	v29 = sub_523920(v22->kind);
+	sub_521A70(v22, v27, v29);
 LABEL_67:
 	v30 = sub_523960(v48);
-	sub_521900(v5, (int)v22, v30);
+	sub_521900(v5, v22, v30);
 LABEL_71:
 	if (v43 || v44) {
 		if (v45 != 32 && v45 != 8 && v45 != 16) {
 			return 1;
 		}
-		v31 = nox_xxx_mapGenMakeHall_523EC0((int)getMemAt(0x5D4594, 1549796), *(uint32_t*)v5, a4);
-		v32 = (int*)v31;
+		v31 = nox_xxx_mapGenMakeHall_523EC0((int)getMemAt(0x5D4594, 1549796), v5->kind, a4);
+		v32 = v31;
 		if (v31) {
-			switch (*(uint32_t*)v5) {
+			switch (v5->kind) {
 			case 2:
-				v33 = *(float*)(v5 + 24);
-				a2a.field_0 = *(float*)(v5 + 20);
-				a2a.field_4 = v33 - v31[8];
+				v33 = v5->pos.field_4;
+				a2a.field_0 = v5->pos.field_0;
+				a2a.field_4 = v33 - v31->size.field_4;
 				break;
 			case 3:
-				v34 = *(float*)(v5 + 32) + *(float*)(v5 + 24);
-				a2a.field_0 = *(float*)(v5 + 20);
+				v34 = v5->size.field_4 + v5->pos.field_4;
+				a2a.field_0 = v5->pos.field_0;
 				a2a.field_4 = v34;
 				break;
 			case 4:
-				v35 = *(float*)(v5 + 28) + *(float*)(v5 + 20);
-				a2a.field_4 = *(float*)(v5 + 24);
+				v35 = v5->size.field_0 + v5->pos.field_0;
+				a2a.field_4 = v5->pos.field_4;
 				a2a.field_0 = v35;
 				break;
 			case 5:
-				v36 = *(float*)(v5 + 20) - v31[7];
-				a2a.field_4 = *(float*)(v5 + 24);
+				v36 = v5->pos.field_0 - v31->size.field_0;
+				a2a.field_4 = v5->pos.field_4;
 				a2a.field_0 = v36;
 				break;
 			default:
 				break;
 			}
 			nox_xxx_mapGenSetRoomPos_521880(v31, &a2a);
-			v37 = sub_523920(*(uint32_t*)v5);
+			v37 = sub_523920(v5->kind);
 			v49 = sub_523960(v37);
-			sub_521900((int)v32, v5, v49);
-			if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), (int)v32)) {
+			sub_521900(v32, v5, v49);
+			if (!sub_5217A0((int)getMemAt(0x5D4594, 1549796), v32)) {
 				sub_521A10(v32);
 				return 1;
 			}
-			v38 = sub_521200((int)v32);
-			v39 = (float*)v38;
+			v38 = sub_521200(v32);
+			v39 = v38;
 			if (!v38) {
 				v40 = 0;
 			} else {
-				if (*(uint32_t*)v38 == 1 && !(*(uint8_t*)(v38 + 52) & 2) && v38 != a5 &&
+				if (v38->kind == 1 && !(*(uint8_t*)&v38->flags & 2) && (int)v38 != a5 &&
 					nox_xxx_mapGenRandFunc_526AC0(1, 100) <= *(int*)&dword_5d4594_1549844) {
 					v40 = 1;
-					if (sub_523A10((int)v32, v39)) {
+					if (sub_523A10(v32, v39)) {
 						goto LABEL_89;
 					}
 				}
@@ -2957,18 +2956,18 @@ LABEL_71:
 		LABEL_89:
 			nox_xxx_mapGenAddNewRoom_521730(v32);
 			if (v40) {
-				v41 = sub_523920(*v32);
-				sub_521A70((int)v32, (int)v39, v41);
+				v41 = sub_523920(v32->kind);
+				sub_521A70(v32, v39, v41);
 				v42 = sub_523960(v49);
-				sub_521900(v5, (int)v32, v42);
+				sub_521900(v5, v32, v42);
 				return 1;
 			}
 			if (sub_4D5350(v32, a2, a3 + 1, a4, a5)) {
 				v42 = sub_523960(v49);
-				sub_521900(v5, (int)v32, v42);
+				sub_521900(v5, v32, v42);
 				return 1;
 			}
-			sub_521760((int)v32);
+			sub_521760(v32);
 			sub_521A10(v32);
 			return 1;
 		}
@@ -2977,14 +2976,14 @@ LABEL_71:
 }
 
 //----- (004D5D20) --------------------------------------------------------
-int sub_4D5D20(uint32_t* a1) {
+int sub_4D5D20(nox_mapgen_room_t* a1) {
 	int result; // eax
 
-	if (*a1 == 2 || *a1 == 3) {
-		if (a1[3] >= a1[4]) {
+	if (a1->kind == 2 || a1->kind == 3) {
+		if ((uint32_t)a1->width >= (uint32_t)a1->height) {
 			return 1;
 		}
-	} else if (a1[4] >= a1[3]) {
+	} else if ((uint32_t)a1->height >= (uint32_t)a1->width) {
 		return 1;
 	}
 	if (nox_xxx_mapGenRandFunc_526AC0(1, 100) > *getMemIntPtr(0x5D4594, 1549820)) {
@@ -5928,7 +5927,7 @@ void nox_xxx_playerForceDisconnect_4DE7C0(int ind) {
 		sub_4D1250(ind);
 	}
 	if (plr->field_2068) {
-		int* v3 = sub_425A70(plr->field_2068);
+		nox_player_team_t* v3 = sub_425A70(plr->field_2068);
 		if (v3) {
 			sub_425B60(v3, ind);
 		}

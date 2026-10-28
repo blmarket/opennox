@@ -625,8 +625,8 @@ int nox_xxx_netCode2ChatBubble_48D850(int a1) {
 	if (!*getMemU32Ptr(0x5D4594, 1197368)) {
 		return 0;
 	}
-	while (*(uint32_t*)(result + 656) != a1) {
-		result = *(uint32_t*)(result + 684);
+	while (((nox_chat_bubble_t*)result)->net_code != a1) {
+		result = (int)((nox_chat_bubble_t*)result)->next;
 		if (!result) {
 			return 0;
 		}
@@ -637,51 +637,51 @@ int nox_xxx_netCode2ChatBubble_48D850(int a1) {
 //----- (0048D880) --------------------------------------------------------
 void nox_xxx_createTextBubble_48D880(void* a1p, wchar2_t* a2) {
 	int a1 = a1p;
-	wchar2_t* v2;     // esi
+	nox_chat_bubble_t* v2; // esi
 	int v3;          // ebx
 	wchar2_t* result; // eax
 	int v5;          // eax
 	int v6;          // eax
 
-	v2 = (wchar2_t*)nox_xxx_netCode2ChatBubble_48D850(*(unsigned short*)(a1 + 1));
+	v2 = (nox_chat_bubble_t*)nox_xxx_netCode2ChatBubble_48D850(*(unsigned short*)(a1 + 1));
 	if (v2) {
 		v3 = 0;
 	} else {
 		result = (wchar2_t*)nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_chat_1197364);
-		v2 = result;
+		v2 = (nox_chat_bubble_t*)result;
 		if (!result) {
 			return;
 		}
 		v3 = 1;
 	}
-	nox_wcscpy(v2, a2);
-	*((uint32_t*)v2 + 159) = *(unsigned char*)(a1 + 8);
-	*((uint32_t*)v2 + 161) = *(uint32_t*)(a1 + 4);
-	*((uint32_t*)v2 + 164) = *(unsigned short*)(a1 + 1);
+	nox_wcscpy(v2->text, a2);
+	v2->field_636 = *(unsigned char*)(a1 + 8);
+	*(uint32_t*)&v2->field_644 = *(uint32_t*)(a1 + 4);
+	v2->net_code = *(unsigned short*)(a1 + 1);
 	if (*(uint16_t*)(a1 + 9)) {
 		v6 = *(unsigned short*)(a1 + 9);
 	} else {
-		v5 = *((uint32_t*)v2 + 159) / 8;
+		v5 = v2->field_636 / 8;
 		if (v5 >= 8) {
 			v5 = 8;
 		}
 		v6 = gameFPS() * (v5 + 2);
 	}
 	result = (wchar2_t*)(gameFrame() + v6);
-	*((uint32_t*)v2 + 160) = result;
+	v2->frame = (uint32_t)result;
 	if (v3) {
 		result = *(wchar2_t**)getMemAt(0x5D4594, 1197368);
 		if (*getMemU32Ptr(0x5D4594, 1197368)) {
 			result = *(wchar2_t**)&dword_5d4594_1197372;
-			*(uint32_t*)(dword_5d4594_1197372 + 684) = v2;
-			*((uint32_t*)v2 + 172) = dword_5d4594_1197372;
-			*((uint32_t*)v2 + 171) = 0;
-			dword_5d4594_1197372 = v2;
+			((nox_chat_bubble_t*)dword_5d4594_1197372)->next = v2;
+			v2->prev = (nox_chat_bubble_t*)dword_5d4594_1197372;
+			v2->next = 0;
+			dword_5d4594_1197372 = (uint32_t)v2;
 		} else {
-			*getMemU32Ptr(0x5D4594, 1197368) = v2;
-			dword_5d4594_1197372 = v2;
-			*((uint32_t*)v2 + 172) = 0;
-			*((uint32_t*)v2 + 171) = 0;
+			*getMemU32Ptr(0x5D4594, 1197368) = (uint32_t)v2;
+			dword_5d4594_1197372 = (uint32_t)v2;
+			v2->prev = 0;
+			v2->next = 0;
 		}
 	}
 }
@@ -690,7 +690,7 @@ void nox_xxx_createTextBubble_48D880(void* a1p, wchar2_t* a2) {
 void sub_48D990(nox_draw_viewport_t* a1p) {
 	uint32_t* a1 = a1p;
 	int v1;        // ebx
-	uint32_t* v2;  // esi
+	nox_chat_bubble_t* v2; // esi
 	int v3;        // eax
 	uint32_t* v4;  // edi
 	char* v5;      // eax
@@ -717,26 +717,26 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 	int v27;       // [esp+28h] [ebp-Ch]
 	int v28;       // [esp+28h] [ebp-Ch]
 	int v29;       // [esp+2Ch] [ebp-8h]
-	int v30;       // [esp+38h] [ebp+4h]
+	nox_chat_bubble_t* v30; // [esp+38h] [ebp+4h]
 
 	v22 = nox_xxx_guiFontHeightMB_43F320(0);
 	v1 = v22 / 2;
 	sub_437260();
 	sub_48DCF0(a1);
-	v2 = *(uint32_t**)getMemAt(0x5D4594, 1197368);
-	v30 = *getMemU32Ptr(0x5D4594, 1197368);
+	v2 = *(nox_chat_bubble_t**)getMemAt(0x5D4594, 1197368);
+	v30 = (nox_chat_bubble_t*)*getMemU32Ptr(0x5D4594, 1197368);
 	if (!*getMemU32Ptr(0x5D4594, 1197368)) {
 		sub_437290();
 		return;
 	}
 	while (1) {
-		if (v2[165]) {
-			v3 = v2[167];
+		if (v2->visible) {
+			v3 = v2->drawable;
 			v21 = nox_color_white_2523948;
 			v20 = 0;
 			if (v3 && *(uint8_t*)(v3 + 112) & 4) {
 				v4 = nox_xxx_objGetTeamByNetCode_418C80(*(uint32_t*)(v3 + 128));
-				v5 = nox_common_playerInfoGetByID_417040(v2[164]);
+				v5 = nox_common_playerInfoGetByID_417040(v2->net_code);
 				if (v5) {
 					v20 = v5 + 4704;
 				}
@@ -748,8 +748,8 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 					}
 				}
 			}
-			v8 = v2[162];
-			v18 = v2[163];
+			v8 = v2->x;
+			v18 = v2->y;
 			for (i = 0; i < 2; ++i) {
 				if (i) {
 					v9 = *getMemU32Ptr(0x85B3FC, 956);
@@ -763,7 +763,7 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 				nox_client_drawAddPoint_49F500(v8, v18 - v1);
 				nox_client_drawAddPoint_49F500(v8 - v1, v18);
 				nox_client_drawLineFromPoints_49E4B0();
-				v10 = *(uint32_t*)(v30 + 672);
+				v10 = v30->width;
 				v11 = v10 + v8;
 				v24 = v10 + v8;
 				nox_client_drawAddPoint_49F500(v8, v18 - v1);
@@ -774,7 +774,7 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 				nox_client_drawAddPoint_49F500(v24, v18 - v1);
 				nox_client_drawLineFromPoints_49E4B0();
 				v25 = v12;
-				v27 = v18 + *(uint32_t*)(v30 + 676);
+				v27 = v18 + v30->height;
 				nox_client_drawAddPoint_49F500(v12, v18);
 				nox_client_drawAddPoint_49F500(v12, v27);
 				nox_client_drawLineFromPoints_49E4B0();
@@ -783,18 +783,18 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 				nox_client_drawAddPoint_49F500(v14, v1 + v27);
 				nox_client_drawAddPoint_49F500(v25, v27);
 				nox_client_drawLineFromPoints_49E4B0();
-				if (*(uint32_t*)(v30 + 664)) {
+				if (v30->field_664) {
 					v28 = v1 + v27;
-					v26 = v1 + v8 + *(int*)(v30 + 672) / 2;
+					v26 = v1 + v8 + (int)v30->width / 2;
 					nox_client_drawAddPoint_49F500(v14, v13);
 					nox_client_drawAddPoint_49F500(v26, v13);
 					nox_client_drawLineFromPoints_49E4B0();
 					v15 = v22 + v13;
-					v29 = v8 + *(int*)(v30 + 672) / 2;
+					v29 = v8 + (int)v30->width / 2;
 					nox_client_drawAddPoint_49F500(v29, v15);
 					nox_client_drawAddPoint_49F500(v26, v28);
 					nox_client_drawLineFromPoints_49E4B0();
-					v16 = v8 + *(int*)(v30 + 672) / 2 - v1;
+					v16 = v8 + (int)v30->width / 2 - v1;
 					nox_client_drawAddPoint_49F500(v29, v15);
 					v13 = v28;
 					nox_client_drawAddPoint_49F500(v16, v28);
@@ -809,24 +809,24 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 				nox_client_drawAddPoint_49F500(v8, v13);
 				nox_client_drawAddPoint_49F500(v23, v13 - v1);
 				nox_client_drawLineFromPoints_49E4B0();
-				nox_client_drawAddPoint_49F500(v23, v13 - v1 - *(uint32_t*)(v30 + 676));
+				nox_client_drawAddPoint_49F500(v23, v13 - v1 - v30->height);
 				nox_client_drawAddPoint_49F500(v23, v13 - v1);
 				nox_client_drawLineFromPoints_49E4B0();
 			}
 			nox_xxx_drawSetTextColor_434390(nox_color_white_2523948);
 			nox_xxx_drawSetColor_4343E0(*getMemIntPtr(0x852978, 4));
-			nox_xxx_drawStringWrapHL_43FD00(0, (uint16_t*)v30, v8, v18, 128, 0);
+			nox_xxx_drawStringWrapHL_43FD00(0, (uint16_t*)v30->text, v8, v18, 128, 0);
 			if (v20) {
 				nox_xxx_drawSetTextColor_434390(v21);
 				nox_xxx_drawStringWrapHL_43FD00(0, v20, v8, v18 - v22 - 1, 128, 0);
 			}
-			v2 = (uint32_t*)v30;
+			v2 = v30;
 		}
-		v30 = v2[171];
+		v30 = v2->next;
 		if (!v30) {
 			break;
 		}
-		v2 = (uint32_t*)v2[171];
+		v2 = v2->next;
 	}
 	sub_437290();
 }
@@ -834,11 +834,11 @@ void sub_48D990(nox_draw_viewport_t* a1p) {
 //----- (0048DCF0) --------------------------------------------------------
 void sub_48DCF0(uint32_t* a1) {
 	int v1;             // eax
-	int v2;             // esi
+	nox_chat_bubble_t* v2; // esi
 	uint32_t* v3;       // ebx
 	int v4;             // eax
 	unsigned int v5;    // edx
-	int v6;             // ecx
+	nox_chat_bubble_t* v6; // ecx
 	int v7;             // eax
 	uint32_t* v8;       // eax
 	int v9;             // eax
@@ -854,62 +854,62 @@ void sub_48DCF0(uint32_t* a1) {
 	int v19;            // eax
 	int v20;            // ecx
 	int v21;            // eax
-	int v22;            // eax
-	int v23;            // eax
+	nox_chat_bubble_t* v22; // eax
+	nox_chat_bubble_t* v23; // eax
 	int v24;            // [esp+8h] [ebp-18h]
-	int v25;            // [esp+Ch] [ebp-14h]
+	nox_chat_bubble_t* v25; // [esp+Ch] [ebp-14h]
 	int4 a1a;           // [esp+10h] [ebp-10h]
 	int v27;            // [esp+24h] [ebp+4h]
 
 	v1 = nox_xxx_guiFontHeightMB_43F320(0);
-	v2 = *getMemU32Ptr(0x5D4594, 1197368);
+	v2 = (nox_chat_bubble_t*)*getMemU32Ptr(0x5D4594, 1197368);
 	v3 = a1;
 	v24 = v1;
 	v4 = 0;
 	if (*getMemU32Ptr(0x5D4594, 1197368)) {
 		while (1) {
-			v5 = *(uint32_t*)(v2 + 656);
-			v6 = *(uint32_t*)(v2 + 684);
-			*(uint32_t*)(v2 + 680) = v4;
+			v5 = v2->net_code;
+			v6 = v2->next;
+			v2->index = v4;
 			v25 = v6;
 			v27 = v4 + 1;
-			*(uint32_t*)(v2 + 668) = 0;
+			v2->drawable = 0;
 			if (nox_xxx_netTestHighBit_578B70(v5)) {
-				v7 = nox_xxx_netClearHighBit_578B30(*(uint32_t*)(v2 + 656));
+				v7 = nox_xxx_netClearHighBit_578B30(v2->net_code);
 				v8 = nox_xxx_netSpriteByCodeStatic_45A720(v7);
 			} else {
-				v9 = nox_xxx_netClearHighBit_578B30(*(uint32_t*)(v2 + 656));
+				v9 = nox_xxx_netClearHighBit_578B30(v2->net_code);
 				v8 = nox_xxx_netSpriteByCodeDynamic_45A6F0(v9);
 			}
-			*(uint32_t*)(v2 + 668) = v8;
+			v2->drawable = (uint32_t)v8;
 			if (v8) {
-				*(uint16_t*)(v2 + 644) = *((uint16_t*)v8 + 6);
-				*(uint16_t*)(v2 + 646) = *((uint16_t*)v8 + 8);
+				v2->field_644 = *((uint16_t*)v8 + 6);
+				v2->field_646 = *((uint16_t*)v8 + 8);
 			}
-			v10 = *(uint16_t*)(v2 + 646);
-			v11 = (uint32_t*)(v2 + 672);
-			*(uint32_t*)(v2 + 648) = *v3 + *(unsigned short*)(v2 + 644) - v3[4];
-			*(uint32_t*)(v2 + 652) = v3[1] + v10 - v3[5];
-			nox_xxx_drawGetStringSize_43F840(0, (unsigned short*)v2, (int*)(v2 + 672), (uint32_t*)(v2 + 676), 128);
-			if (*(uint32_t*)(v2 + 672) > 128) {
+			v10 = v2->field_646;
+			v11 = (int*)&v2->width;
+			v2->x = *v3 + v2->field_644 - v3[4];
+			v2->y = v3[1] + v10 - v3[5];
+			nox_xxx_drawGetStringSize_43F840(0, (unsigned short*)v2->text, (int*)&v2->width, &v2->height, 128);
+			if (v2->width > 128) {
 				*v11 = 128;
 			}
-			v12 = *(uint32_t*)(v2 + 676);
-			*(uint32_t*)(v2 + 648) += *v11 / -2;
-			v13 = (uint32_t*)(v2 + 664);
-			*(uint32_t*)(v2 + 652) += -64 - v12;
-			*(uint32_t*)(v2 + 660) = 1;
-			*(uint32_t*)(v2 + 664) = 1;
+			v12 = v2->height;
+			v2->x += *v11 / -2;
+			v13 = &v2->field_664;
+			v2->y += -64 - v12;
+			v2->visible = 1;
+			v2->field_664 = 1;
 			if (nox_common_gameFlags_check_40A5C0(2048)) {
-				v14 = *(uint32_t*)(v2 + 648);
-				if (v14 < *v3 || v14 > v3[2] || (v15 = *(uint32_t*)(v2 + 652) - 64, v15 < v3[1]) || v15 > v3[3]) {
-					*(uint32_t*)(v2 + 660) = 0;
+				v14 = v2->x;
+				if (v14 < *v3 || v14 > v3[2] || (v15 = v2->y - 64, v15 < v3[1]) || v15 > v3[3]) {
+					v2->visible = 0;
 					*v13 = 0;
 				}
 			}
-			if (*(uint32_t*)(v2 + 660)) {
+			if (v2->visible) {
 				v16 = *v3 + v24;
-				v17 = *(uint32_t*)(v2 + 648);
+				v17 = v2->x;
 				if (v17 >= v16) {
 					v18 = v3[2];
 					if (v24 + v17 + *v11 <= v18) {
@@ -917,47 +917,47 @@ void sub_48DCF0(uint32_t* a1) {
 					}
 					v16 = v18 - *v11 - v24;
 				}
-				*(uint32_t*)(v2 + 648) = v16;
+				v2->x = v16;
 				*v13 = 0;
 			LABEL_22:
 				v19 = v3[1] + 2 * v24 + 2;
-				v20 = *(uint32_t*)(v2 + 652);
+				v20 = v2->y;
 				if (v20 >= v19) {
 					v21 = v3[3];
-					if (v24 + *(uint32_t*)(v2 + 676) + v20 <= v21) {
+					if (v24 + v2->height + v20 <= v21) {
 						goto LABEL_26;
 					}
-					v19 = v21 - *(uint32_t*)(v2 + 676) - v24;
+					v19 = v21 - v2->height - v24;
 				}
-				*(uint32_t*)(v2 + 652) = v19;
+				v2->y = v19;
 				*v13 = 0;
 			LABEL_26:
-				a1a.field_0 = *(uint32_t*)(v2 + 648);
-				a1a.field_4 = *(uint32_t*)(v2 + 652);
-				a1a.field_8 = *(uint32_t*)(v2 + 648) + *v11;
-				a1a.field_C = *(uint32_t*)(v2 + 676) + *(uint32_t*)(v2 + 652);
-				sub_48E000(&a1a, (uint32_t*)(v2 + 664));
-				*(uint32_t*)(v2 + 648) = a1a.field_0;
-				*(uint32_t*)(v2 + 652) = a1a.field_4;
+				a1a.field_0 = v2->x;
+				a1a.field_4 = v2->y;
+				a1a.field_8 = v2->x + *v11;
+				a1a.field_C = v2->height + v2->y;
+				sub_48E000(&a1a, &v2->field_664);
+				v2->x = a1a.field_0;
+				v2->y = a1a.field_4;
 			}
-			if (gameFrame() > *(int*)(v2 + 640)) {
-				v22 = *(uint32_t*)(v2 + 688);
+			if (gameFrame() > (int)v2->frame) {
+				v22 = v2->prev;
 				if (v22) {
-					*(uint32_t*)(v22 + 684) = *(uint32_t*)(v2 + 684);
+					v22->next = v2->next;
 				} else {
-					*getMemU32Ptr(0x5D4594, 1197368) = *(uint32_t*)(v2 + 684);
+					*getMemU32Ptr(0x5D4594, 1197368) = (uint32_t)v2->next;
 				}
-				v23 = *(uint32_t*)(v2 + 684);
+				v23 = v2->next;
 				if (v23) {
-					*(uint32_t*)(v23 + 688) = *(uint32_t*)(v2 + 688);
+					v23->prev = v2->prev;
 				} else {
-					dword_5d4594_1197372 = *(uint32_t*)(v2 + 688);
+					dword_5d4594_1197372 = (uint32_t)v2->prev;
 				}
 				nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_chat_1197364, (uint64_t*)v2);
 			}
 			v2 = v25;
 			if (!v25) {
-				v2 = *getMemU32Ptr(0x5D4594, 1197368);
+				v2 = (nox_chat_bubble_t*)*getMemU32Ptr(0x5D4594, 1197368);
 				goto LABEL_37;
 			}
 			v4 = v27;
@@ -965,8 +965,8 @@ void sub_48DCF0(uint32_t* a1) {
 	}
 LABEL_37:
 	while (v2) {
-		sub_48E240((int)v3, (uint32_t*)v2);
-		v2 = *(uint32_t*)(v2 + 684);
+		sub_48E240((int)v3, v2);
+		v2 = v2->next;
 	}
 }
 // 48DD5E: variable 'v7' is possibly undefined
@@ -1068,11 +1068,11 @@ LABEL_13:
 // 48E1C9: variable 'v9' is possibly undefined
 
 //----- (0048E240) --------------------------------------------------------
-char sub_48E240(int a1, uint32_t* a2) {
+char sub_48E240(int a1, nox_chat_bubble_t* a2) {
 	int v2;       // eax
-	uint32_t* v3; // esi
+	nox_chat_bubble_t* v3; // esi
 	int v4;       // edi
-	uint32_t* v5; // ebp
+	nox_chat_bubble_t* v5; // ebp
 	char v6;      // bl
 	int v7;       // edi
 	int v8;       // edx
@@ -1085,15 +1085,15 @@ char sub_48E240(int a1, uint32_t* a2) {
 
 	LOBYTE(v2) = getMemByte(0x5D4594, 1197368);
 	v3 = a2;
-	if (a2 != *(uint32_t**)getMemAt(0x5D4594, 1197368)) {
+	if (a2 != *(nox_chat_bubble_t**)getMemAt(0x5D4594, 1197368)) {
 		v4 = 0;
-		v5 = *(uint32_t**)getMemAt(0x5D4594, 1197368);
+		v5 = *(nox_chat_bubble_t**)getMemAt(0x5D4594, 1197368);
 		if (*getMemU32Ptr(0x5D4594, 1197368)) {
 			while (1) {
-				v2 = v5[165];
+				v2 = v5->visible;
 				if (v2) {
-					v2 = v5[170];
-					if (v2 >= a2[170]) {
+					v2 = v5->index;
+					if (v2 >= a2->index) {
 						goto LABEL_9;
 					}
 					v2 = sub_48E480(a2, v5);
@@ -1101,7 +1101,7 @@ char sub_48E240(int a1, uint32_t* a2) {
 						break;
 					}
 				}
-				v5 = (uint32_t*)v5[171];
+				v5 = v5->next;
 				if (!v5) {
 					return v2;
 				}
@@ -1111,7 +1111,7 @@ char sub_48E240(int a1, uint32_t* a2) {
 			if (v5 && v4) {
 				v6 = 0;
 				v15 = 0;
-				switch (sub_48E530(v3[162] + v3[168] / 2, v3[163] + v3[169] / 2)) {
+				switch (sub_48E530(v3->x + v3->width / 2, v3->y + v3->height / 2)) {
 				case 17:
 					v6 = -96;
 					v15 = 8;
@@ -1167,8 +1167,8 @@ char sub_48E240(int a1, uint32_t* a2) {
 					}
 				}
 				v8 = v13;
-				v3[162] = v12;
-				v3[163] = v8;
+				v3->x = v12;
+				v3->y = v8;
 			LABEL_27:
 				if (v7 == 8) {
 					v9 = 0;
@@ -1187,8 +1187,8 @@ char sub_48E240(int a1, uint32_t* a2) {
 						}
 					}
 					v10 = v13;
-					v3[162] = v12;
-					v3[163] = v10;
+					v3->x = v12;
+					v3->y = v10;
 				}
 			}
 		}
@@ -1197,7 +1197,7 @@ char sub_48E240(int a1, uint32_t* a2) {
 }
 
 //----- (0048E480) --------------------------------------------------------
-int sub_48E480(uint32_t* a1, uint32_t* a2) {
+int sub_48E480(nox_chat_bubble_t* a1, nox_chat_bubble_t* a2) {
 	int v2; // eax
 	int v3; // esi
 	int v4; // edx
@@ -1206,12 +1206,12 @@ int sub_48E480(uint32_t* a1, uint32_t* a2) {
 	int v8; // [esp+34h] [ebp+4h]
 
 	v2 = nox_xxx_guiFontHeightMB_43F320(0);
-	v3 = a1[162];
-	v7 = a1[163] - v2;
-	v4 = v2 + v3 + a1[168];
-	v5 = v2 + a1[163] + a1[169];
-	v8 = a2[163];
-	return v3 - v2 < v2 + a2[162] + a2[168] && v4 > a2[162] - v2 && v7 < v2 + v8 + a2[169] && v5 > v8 - v2;
+	v3 = a1->x;
+	v7 = a1->y - v2;
+	v4 = v2 + v3 + a1->width;
+	v5 = v2 + a1->y + a1->height;
+	v8 = a2->y;
+	return v3 - v2 < v2 + a2->x + a2->width && v4 > a2->x - v2 && v7 < v2 + v8 + a2->height && v5 > v8 - v2;
 }
 
 //----- (0048E530) --------------------------------------------------------
@@ -1236,10 +1236,10 @@ int sub_48E530(int a1, int a2) {
 }
 
 //----- (0048E5C0) --------------------------------------------------------
-int sub_48E5C0(uint32_t* a1, int a2, int a3) {
+int sub_48E5C0(nox_chat_bubble_t* a1, int a2, int a3) {
 	int v3;       // edx
 	int v4;       // eax
-	uint32_t* v6; // edi
+	nox_chat_bubble_t* v6; // edi
 	int v7;       // ebx
 	int v8;       // ebp
 	int v9;       // eax
@@ -1249,35 +1249,35 @@ int sub_48E5C0(uint32_t* a1, int a2, int a3) {
 	a2a = 1;
 	nox_xxx_guiFontHeightMB_43F320(0);
 	a1a.field_0 = a2;
-	v3 = a1[168];
+	v3 = a1->width;
 	a1a.field_4 = a3;
-	v4 = a3 + a1[169];
+	v4 = a3 + a1->height;
 	a1a.field_8 = a2 + v3;
 	a1a.field_C = v4;
 	sub_48E000(&a1a, &a2a);
 	if (!a2a) {
 		return 0;
 	}
-	v6 = *(uint32_t**)getMemAt(0x5D4594, 1197368);
+	v6 = *(nox_chat_bubble_t**)getMemAt(0x5D4594, 1197368);
 	if (*getMemU32Ptr(0x5D4594, 1197368)) {
 		while (1) {
-			if (a1[165]) {
-				if (v6[170] >= a1[170]) {
+			if (a1->visible) {
+				if (v6->index >= a1->index) {
 					return 1;
 				}
-				v7 = a1[162];
-				v8 = a1[163];
-				a1[162] = a2;
-				a1[163] = a3;
+				v7 = a1->x;
+				v8 = a1->y;
+				a1->x = a2;
+				a1->y = a3;
 				v9 = sub_48E480(a1, v6);
 				a2a = v9;
-				a1[162] = v7;
-				a1[163] = v8;
+				a1->x = v7;
+				a1->y = v8;
 				if (v9) {
 					break;
 				}
 			}
-			v6 = (uint32_t*)v6[171];
+			v6 = v6->next;
 			if (!v6) {
 				return 1;
 			}
@@ -1288,10 +1288,10 @@ int sub_48E5C0(uint32_t* a1, int a2, int a3) {
 }
 
 //----- (0048E6A0) --------------------------------------------------------
-int* sub_48E6A0(char a1, uint32_t* a2, uint32_t* a3, int* a4, int* a5) {
+int* sub_48E6A0(char a1, nox_chat_bubble_t* a2, nox_chat_bubble_t* a3, int* a4, int* a5) {
 	int* result;  // eax
 	int v6;       // ecx
-	uint32_t* v7; // ecx
+	nox_chat_bubble_t* v7; // ecx
 	int v8;       // edx
 	char* v9;     // edx
 	int v10;      // edx
@@ -1299,52 +1299,52 @@ int* sub_48E6A0(char a1, uint32_t* a2, uint32_t* a3, int* a4, int* a5) {
 	result = (int*)(2 * nox_xxx_guiFontHeightMB_43F320(0));
 	switch ((unsigned char)a1) {
 	case 1:
-		*a4 = a3[162] - a2[168] - (uint32_t)result;
-		*a5 = a3[163] - a2[169] - (uint32_t)result;
+		*a4 = a3->x - a2->width - (uint32_t)result;
+		*a5 = a3->y - a2->height - (uint32_t)result;
 		return result;
 	case 2:
-		*a4 = (int)result + a3[162] + a3[168];
-		v6 = a3[163] - a2[169] - (uint32_t)result;
+		*a4 = (int)result + a3->x + a3->width;
+		v6 = a3->y - a2->height - (uint32_t)result;
 		result = a5;
 		*a5 = v6;
 		return result;
 	case 4:
 		v7 = a3;
-		*a4 = a3[162] - a2[168] - (uint32_t)result;
-		v9 = (char*)result + v7[163] + v7[169];
+		*a4 = a3->x - a2->width - (uint32_t)result;
+		v9 = (char*)result + v7->y + v7->height;
 		result = a5;
 		*a5 = (int)v9;
 		break;
 	case 8:
 		v7 = a3;
-		*a4 = (int)result + a3[162] + a3[168];
-		v9 = (char*)result + v7[163] + v7[169];
+		*a4 = (int)result + a3->x + a3->width;
+		v9 = (char*)result + v7->y + v7->height;
 		result = a5;
 		*a5 = (int)v9;
 		break;
 	case 0x10:
-		*a4 = a2[162];
-		v8 = a3[163] - a2[169] - (uint32_t)result;
+		*a4 = a2->x;
+		v8 = a3->y - a2->height - (uint32_t)result;
 		result = a5;
 		*a5 = v8;
 		return result;
 	case 0x20:
-		*a4 = a2[162];
+		*a4 = a2->x;
 		v7 = a3;
-		v9 = (char*)result + v7[163] + v7[169];
+		v9 = (char*)result + v7->y + v7->height;
 		result = a5;
 		*a5 = (int)v9;
 		break;
 	case 0x40:
-		v10 = a3[162] - a2[168] - (uint32_t)result;
+		v10 = a3->x - a2->width - (uint32_t)result;
 		result = a4;
 		*a4 = v10;
-		*a5 = a2[163];
+		*a5 = a2->y;
 		break;
 	case 0x80:
-		*a4 = (int)result + a3[162] + a3[168];
+		*a4 = (int)result + a3->x + a3->width;
 		result = a5;
-		*a5 = a2[163];
+		*a5 = a2->y;
 		break;
 	default:
 		return result;
@@ -1354,21 +1354,21 @@ int* sub_48E6A0(char a1, uint32_t* a2, uint32_t* a3, int* a4, int* a5) {
 
 //----- (0048E8E0) --------------------------------------------------------
 void sub_48E8E0(int a1) {
-	int v1; // eax
-	int v2; // ecx
-	int v3; // ecx
+	nox_chat_bubble_t* v1; // eax
+	nox_chat_bubble_t* v2; // ecx
+	nox_chat_bubble_t* v3; // ecx
 
-	v1 = nox_xxx_netCode2ChatBubble_48D850(a1);
+	v1 = (nox_chat_bubble_t*)nox_xxx_netCode2ChatBubble_48D850(a1);
 	if (v1) {
-		v2 = *(uint32_t*)(v1 + 688);
+		v2 = v1->prev;
 		if (v2) {
-			*(uint32_t*)(v2 + 684) = *(uint32_t*)(v1 + 684);
+			v2->next = v1->next;
 		} else {
-			*getMemU32Ptr(0x5D4594, 1197368) = *(uint32_t*)(v1 + 684);
+			*getMemU32Ptr(0x5D4594, 1197368) = (uint32_t)v1->next;
 		}
-		v3 = *(uint32_t*)(v1 + 684);
+		v3 = v1->next;
 		if (v3) {
-			*(uint32_t*)(v3 + 688) = *(uint32_t*)(v1 + 688);
+			v3->prev = v1->prev;
 		}
 		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_chat_1197364, (uint64_t*)v1);
 	}
@@ -2139,7 +2139,7 @@ int sub_4958F0() {
 
 //----- (00495980) --------------------------------------------------------
 int nox_xxx_allocClassListFriends_495980() {
-	nox_alloc_friendList_1203860 = nox_new_alloc_class("FriendListClass", 8, 128);
+	nox_alloc_friendList_1203860 = nox_new_alloc_class("FriendListClass", sizeof(nox_friend_list_t), 128);
 	return nox_alloc_friendList_1203860 != 0;
 }
 
@@ -2161,37 +2161,37 @@ int sub_4959D0() {
 }
 
 //----- (004959F0) --------------------------------------------------------
-uint32_t* nox_xxx_cliAddObjFriend_4959F0(int a1) {
-	uint32_t* result; // eax
+nox_friend_list_t* nox_xxx_cliAddObjFriend_4959F0(int a1) {
+	nox_friend_list_t* result; // eax
 
 	result = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_friendList_1203860);
 	if (result) {
-		*result = a1;
-		result[1] = dword_5d4594_1203864;
-		dword_5d4594_1203864 = result;
+		result->net_code = a1;
+		result->next = (nox_friend_list_t*)dword_5d4594_1203864;
+		dword_5d4594_1203864 = (uint32_t)result;
 	}
 	return result;
 }
 
 //----- (00495A20) --------------------------------------------------------
 void sub_495A20(int a1) {
-	int v1; // eax
-	int v2; // ecx
+	nox_friend_list_t* v1; // eax
+	nox_friend_list_t* v2; // ecx
 
-	v1 = dword_5d4594_1203864;
+	v1 = (nox_friend_list_t*)dword_5d4594_1203864;
 	v2 = 0;
 	if (dword_5d4594_1203864) {
-		while (*(uint32_t*)v1 != a1) {
+		while (v1->net_code != a1) {
 			v2 = v1;
-			v1 = *(uint32_t*)(v1 + 4);
+			v1 = v1->next;
 			if (!v1) {
 				return;
 			}
 		}
 		if (v2) {
-			*(uint32_t*)(v2 + 4) = *(uint32_t*)(v1 + 4);
+			v2->next = v1->next;
 		} else {
-			dword_5d4594_1203864 = *(uint32_t*)(v1 + 4);
+			dword_5d4594_1203864 = (uint32_t)v1->next;
 		}
 		nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_friendList_1203860, (uint64_t*)v1);
 	}
@@ -2199,14 +2199,14 @@ void sub_495A20(int a1) {
 
 //----- (00495A80) --------------------------------------------------------
 int sub_495A80(int a1) {
-	uint32_t* v1; // eax
+	nox_friend_list_t* v1; // eax
 
-	v1 = *(uint32_t**)&dword_5d4594_1203864;
+	v1 = *(nox_friend_list_t**)&dword_5d4594_1203864;
 	if (!dword_5d4594_1203864) {
 		return 0;
 	}
-	while (*v1 != a1) {
-		v1 = (uint32_t*)v1[1];
+	while (v1->net_code != a1) {
+		v1 = v1->next;
 		if (!v1) {
 			return 0;
 		}
@@ -2762,7 +2762,7 @@ char* nox_xxx_clientEquip_49A3D0(char a1, int a2, int a3, int a4) {
 int nox_xxx_allocArrayHealthChanges_49A5F0() {
 	int result; // eax
 
-	result = nox_new_alloc_class("HealthChange", 20, 32);
+	result = nox_new_alloc_class("HealthChange", sizeof(nox_health_change_t), 32);
 	nox_alloc_healthChange_1301772 = result;
 	if (result) {
 		dword_5d4594_1301780 = nox_xxx_guiFontPtrByName_43F360("numbers");
@@ -2778,23 +2778,23 @@ void sub_49A630() {
 }
 
 //----- (0049A650) --------------------------------------------------------
-uint16_t* nox_xxx_cliAddHealthChange_49A650(int a1, short a2) {
-	uint16_t* result; // eax
-	uint16_t* v3;     // esi
+nox_health_change_t* nox_xxx_cliAddHealthChange_49A650(int a1, short a2) {
+	nox_health_change_t* result; // eax
+	nox_health_change_t* v3;     // esi
 
 	result = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_healthChange_1301772);
 	v3 = result;
 	if (result) {
-		*(uint32_t*)result = a1;
-		result[2] = a2;
-		*((uint32_t*)result + 2) = nox_xxx_bookGet_430B40_get_mouse_prev_seq();
-		*((uint32_t*)v3 + 3) = dword_5d4594_1301776;
-		*((uint32_t*)v3 + 4) = 0;
-		result = *(uint16_t**)&dword_5d4594_1301776;
+		result->net_code = a1;
+		result->delta = a2;
+		result->frame = nox_xxx_bookGet_430B40_get_mouse_prev_seq();
+		v3->next = (nox_health_change_t*)dword_5d4594_1301776;
+		v3->prev = 0;
+		result = *(nox_health_change_t**)&dword_5d4594_1301776;
 		if (dword_5d4594_1301776) {
-			*(uint32_t*)(dword_5d4594_1301776 + 16) = v3;
+			((nox_health_change_t*)dword_5d4594_1301776)->prev = v3;
 		}
-		dword_5d4594_1301776 = v3;
+		dword_5d4594_1301776 = (uint32_t)v3;
 	}
 	return result;
 }
@@ -2803,16 +2803,16 @@ uint16_t* nox_xxx_cliAddHealthChange_49A650(int a1, short a2) {
 void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	uint32_t* a1 = vp;
 	int a2 = dr;
-	uint32_t* v2;    // eax
+	nox_health_change_t* v2; // eax
 	int v3;          // esi
-	uint32_t* v4;    // edi
+	nox_health_change_t* v4; // edi
 	int v5;          // edi
 	int v6;          // esi
 	int v7;          // edi
-	uint32_t* v8;    // [esp+4h] [ebp-C0h]
+	nox_health_change_t* v8; // [esp+4h] [ebp-C0h]
 	int v9;          // [esp+Ch] [ebp-B8h]
 	int v10;         // [esp+10h] [ebp-B4h]
-	uint32_t* v11;   // [esp+1Ch] [ebp-A8h]
+	nox_health_change_t* v11; // [esp+1Ch] [ebp-A8h]
 	int v12;         // [esp+20h] [ebp-A4h]
 	wchar2_t v13[80]; // [esp+24h] [ebp-A0h]
 
@@ -2822,19 +2822,19 @@ void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	} else {
 		v9 = nox_color_yellow_2589772;
 	}
-	v2 = *(uint32_t**)&dword_5d4594_1301776;
-	v8 = *(uint32_t**)&dword_5d4594_1301776;
+	v2 = *(nox_health_change_t**)&dword_5d4594_1301776;
+	v8 = *(nox_health_change_t**)&dword_5d4594_1301776;
 	if (dword_5d4594_1301776) {
 		while (1) {
-			v3 = v2[2];
-			v4 = (uint32_t*)v2[3];
-			v11 = (uint32_t*)v2[3];
+			v3 = v2->frame;
+			v4 = v2->next;
+			v11 = v2->next;
 			if ((unsigned int)(v10 - v3) <= 0x1E) {
-				if (*v2 == *(uint32_t*)(a2 + 128)) {
+				if (v2->net_code == *(uint32_t*)(a2 + 128)) {
 					v5 = *a1 + *(uint32_t*)(a2 + 12) - a1[4];
 					v6 = *(uint32_t*)(a2 + 16) + a1[1] + 2 * (v3 - v10) - *(short*)(a2 + 104) -
 						 (unsigned long long)(long long)*(float*)(a2 + 100) - a1[5];
-					nox_swprintf(v13, L"%d", abs(*((short*)v8 + 2)));
+					nox_swprintf(v13, L"%d", abs(v8->delta));
 					nox_xxx_drawGetStringSize_43F840(*(int*)&dword_5d4594_1301780, v13, &v12, 0, 0);
 					v7 = v12 / -2 + v5;
 					nox_xxx_drawSetTextColor_434390(nox_color_black_2650656);
@@ -2842,7 +2842,7 @@ void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 					nox_xxx_drawString_43F6E0(*(int*)&dword_5d4594_1301780, (short*)v13, v7 - 1, v6 + 1);
 					nox_xxx_drawString_43F6E0(*(int*)&dword_5d4594_1301780, (short*)v13, v7 + 1, v6 - 1);
 					nox_xxx_drawString_43F6E0(*(int*)&dword_5d4594_1301780, (short*)v13, v7 + 1, v6 + 1);
-					if (*((short*)v8 + 2) <= 0) {
+					if (v8->delta <= 0) {
 						nox_xxx_drawSetTextColor_434390(v9);
 					} else {
 						nox_xxx_drawSetTextColor_434390(dword_8531A0_2572);
@@ -2851,7 +2851,7 @@ void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 					v4 = v11;
 				}
 			} else {
-				sub_49A880((int)v2);
+				sub_49A880(v2);
 			}
 			v8 = v4;
 			if (!v4) {
@@ -2863,19 +2863,19 @@ void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 }
 
 //----- (0049A880) --------------------------------------------------------
-void sub_49A880(int a1) {
-	int v1; // ecx
-	int v2; // ecx
+void sub_49A880(nox_health_change_t* a1) {
+	nox_health_change_t* v1; // ecx
+	nox_health_change_t* v2; // ecx
 
-	v1 = *(uint32_t*)(a1 + 16);
+	v1 = a1->prev;
 	if (v1) {
-		*(uint32_t*)(v1 + 12) = *(uint32_t*)(a1 + 12);
+		v1->next = a1->next;
 	} else {
-		dword_5d4594_1301776 = *(uint32_t*)(a1 + 12);
+		dword_5d4594_1301776 = (uint32_t)a1->next;
 	}
-	v2 = *(uint32_t*)(a1 + 12);
+	v2 = a1->next;
 	if (v2) {
-		*(uint32_t*)(v2 + 16) = *(uint32_t*)(a1 + 16);
+		v2->prev = a1->prev;
 	}
 	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_healthChange_1301772, (uint64_t*)a1);
 }

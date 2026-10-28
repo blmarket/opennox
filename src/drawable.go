@@ -53,7 +53,7 @@ func (c *Client) Nox_new_drawable_for_thing(typeID int) *client.Drawable {
 	}
 	draw := dr.DrawFuncPtr
 	if draw == legacy.Get_nox_thing_static_random_draw() {
-		v4 := c.srv.Rand.Other.Int(0, int(*(*uint8)(unsafe.Add(dr.DrawData, 8)))-1)
+		v4 := c.srv.Rand.Other.Int(0, int((*client.StaticRandomDrawData)(dr.DrawData).Count)-1)
 		dr.SetFrameMB(v4)
 	} else if draw == legacy.Get_nox_thing_red_spark_draw() || draw == legacy.Get_nox_thing_blue_spark_draw() ||
 		draw == legacy.Get_nox_thing_yellow_spark_draw() || draw == legacy.Get_nox_thing_green_spark_draw() ||
@@ -126,7 +126,7 @@ func (c *Client) DestroyDrawable(code uint16) {
 	}
 	if dr.DrawFuncPtr == legacy.Get_nox_thing_animate_draw() {
 		if dd := dr.DrawData; dd != nil {
-			if *(*uint32)(unsafe.Add(dd, 12)) == 1 {
+			if (*client.AnimateDrawData)(dd).Kind == client.AnimOneShotRemove {
 				return
 			}
 		}

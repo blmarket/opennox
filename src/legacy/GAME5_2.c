@@ -188,52 +188,52 @@ int sub_56F250() {
 
 //----- (0056F280) --------------------------------------------------------
 int nox_xxx_protectionCreateStructForInt_56F280(int a1, int a2) {
-	uint32_t* v2; // eax
-	int v3;       // ecx
-	int v4;       // ecx
+	nox_protection_t* v2; // eax
+	int v3;               // ecx
+	int v4;               // ecx
 
-	v2 = calloc(1u, 0x10u);
+	v2 = calloc(1u, sizeof(nox_protection_t));
 	if (!v2) {
 		return 0;
 	}
-	v2[3] = 0;
-	v2[2] = 0;
+	v2->prev = 0;
+	v2->next = 0;
 	v3 = a1 ^ dword_5d4594_2516348;
-	*v2 = a1 ^ dword_5d4594_2516348;
+	v2->key = a1 ^ dword_5d4594_2516348;
 	dword_5d4594_2516328 ^= v3;
-	v2[1] = a2;
+	v2->value = a2;
 	v4 = a2 ^ dword_5d4594_2516348;
-	v2[1] = a2 ^ dword_5d4594_2516348;
+	v2->value = a2 ^ dword_5d4594_2516348;
 	dword_5d4594_2516328 ^= v4;
 	return sub_56F2F0(v2);
 }
 
 //----- (0056F2F0) --------------------------------------------------------
-int sub_56F2F0(uint32_t* a1) {
-	int v1;     // esi
-	short v2;   // di
-	int result; // eax
-	short i;    // ax
-	int v5;     // eax
+int sub_56F2F0(nox_protection_t* a1) {
+	nox_protection_t* v1; // esi
+	short v2;             // di
+	int result;           // eax
+	short i;              // ax
+	nox_protection_t* v5; // eax
 
-	v1 = dword_5d4594_2516344;
+	v1 = (nox_protection_t*)dword_5d4594_2516344;
 	v2 = 0;
 	if (*getMemU16Ptr(0x587000, 311204)) {
 		for (i = nox_common_randomInt_415FA0(0, *getMemU16Ptr(0x587000, 311204) - 1); v1; ++v2) {
 			if (v2 == i) {
 				break;
 			}
-			v1 = *(uint32_t*)(v1 + 8);
+			v1 = v1->next;
 		}
-		a1[3] = *(uint32_t*)(v1 + 12);
+		a1->prev = v1->prev;
 		if (!dword_5d4594_2516348) {
 			nullsub_31(1);
 		}
-		a1[2] = v1;
-		*(uint32_t*)(v1 + 12) = a1;
-		v5 = a1[3];
+		a1->next = v1;
+		v1->prev = a1;
+		v5 = a1->prev;
 		if (v5) {
-			*(uint32_t*)(v5 + 8) = a1;
+			v5->next = a1;
 			++*getMemU16Ptr(0x587000, 311204);
 		} else {
 			++*getMemU16Ptr(0x587000, 311204);
@@ -252,13 +252,13 @@ int sub_56F2F0(uint32_t* a1) {
 
 //----- (0056F3B0) --------------------------------------------------------
 uint32_t* sub_56F3B0() {
-	uint32_t* result; // eax
-	uint32_t* v1;     // esi
+	nox_protection_t* result; // eax
+	nox_protection_t* v1;     // esi
 
-	result = *(uint32_t**)&dword_5d4594_2516344;
+	result = *(nox_protection_t**)&dword_5d4594_2516344;
 	if (dword_5d4594_2516344) {
 		do {
-			v1 = (uint32_t*)result[2];
+			v1 = result->next;
 			free(result);
 			result = v1;
 		} while (v1);
@@ -268,7 +268,7 @@ uint32_t* sub_56F3B0() {
 	dword_5d4594_2516348 = 0;
 	dword_5d4594_2516352 = 0;
 	dword_5d4594_2516344 = 0;
-	return result;
+	return (uint32_t*)result;
 }
 
 //----- (0056F400) --------------------------------------------------------
@@ -284,22 +284,22 @@ int nox_xxx_protectionCreateInt_56F400(int a1) {
 //----- (0056F480) --------------------------------------------------------
 int nox_xxx_protectionCreateStructForFloat_56F480(int a1, float val) {
 	int a2 = *(int*)&val;
-	uint32_t* v2; // eax
-	int v3;       // ecx
-	int v4;       // ecx
+	nox_protection_t* v2; // eax
+	int v3;               // ecx
+	int v4;               // ecx
 
-	v2 = calloc(1u, 0x10u);
+	v2 = calloc(1u, sizeof(nox_protection_t));
 	if (!v2) {
 		return 0;
 	}
-	v2[3] = 0;
-	v2[2] = 0;
+	v2->prev = 0;
+	v2->next = 0;
 	v3 = a1 ^ dword_5d4594_2516348;
-	*v2 = a1 ^ dword_5d4594_2516348;
+	v2->key = a1 ^ dword_5d4594_2516348;
 	dword_5d4594_2516328 ^= v3;
-	v2[1] = a2;
+	v2->value = a2;
 	v4 = a2 ^ dword_5d4594_2516348;
-	v2[1] = a2 ^ dword_5d4594_2516348;
+	v2->value = a2 ^ dword_5d4594_2516348;
 	dword_5d4594_2516328 ^= v4;
 	return sub_56F2F0(v2);
 }
@@ -317,31 +317,31 @@ int sub_56F4F0(int* a1) {
 
 //----- (0056F510) --------------------------------------------------------
 int sub_56F510(int a1) {
-	uint32_t* v1; // eax
-	int v2;       // ecx
-	int v3;       // ecx
-	int v4;       // ecx
-	int v5;       // ecx
+	nox_protection_t* v1; // eax
+	nox_protection_t* v2; // ecx
+	nox_protection_t* v3; // ecx
+	int v4;               // ecx
+	int v5;               // ecx
 
 	v1 = sub_56F590(a1);
 	if (!v1) {
 		return 0;
 	}
-	v2 = v1[3];
+	v2 = v1->prev;
 	if (v2) {
-		*(uint32_t*)(v2 + 8) = v1[2];
+		v2->next = v1->next;
 	} else {
-		dword_5d4594_2516344 = v1[2];
+		dword_5d4594_2516344 = (uint32_t)v1->next;
 	}
-	v3 = v1[2];
+	v3 = v1->next;
 	if (v3) {
-		*(uint32_t*)(v3 + 12) = v1[3];
+		v3->prev = v1->prev;
 	} else {
-		dword_5d4594_2516352 = v1[3];
+		dword_5d4594_2516352 = (uint32_t)v1->prev;
 	}
-	v4 = *v1 ^ dword_5d4594_2516328;
+	v4 = v1->key ^ dword_5d4594_2516328;
 	dword_5d4594_2516328 = v4;
-	v5 = v1[1] ^ v4;
+	v5 = v1->value ^ v4;
 	--*getMemU16Ptr(0x587000, 311204);
 	dword_5d4594_2516328 = v5;
 	free(v1);
@@ -349,13 +349,13 @@ int sub_56F510(int a1) {
 }
 
 //----- (0056F590) --------------------------------------------------------
-uint32_t* sub_56F590(int a1) {
-	uint32_t* result; // eax
+nox_protection_t* sub_56F590(int a1) {
+	nox_protection_t* result; // eax
 
-	result = *(uint32_t**)&dword_5d4594_2516344;
+	result = *(nox_protection_t**)&dword_5d4594_2516344;
 	if (dword_5d4594_2516344) {
-		while (*result != (a1 ^ dword_5d4594_2516348)) {
-			result = (uint32_t*)result[2];
+		while (result->key != (a1 ^ dword_5d4594_2516348)) {
+			result = result->next;
 			if (!result) {
 				nullsub_31(1);
 				return 0;
@@ -379,13 +379,13 @@ int nox_xxx_protectData_56F5C0() {
 	int i;           // ebp
 	int v6;          // esi
 	int v7;          // eax
-	int* v8;         // eax
-	int* v9;         // eax
+	nox_protection_t* v8; // eax
+	nox_protection_t* v9; // eax
 	int v10;         // ecx
 	int v11;         // ebp
 	bool v12;        // zf
 	int result;      // eax
-	int* v14;        // [esp-14h] [ebp-14h]
+	nox_protection_t* v14; // [esp-14h] [ebp-14h]
 
 	if (!dword_5d4594_2516348) {
 		nullsub_31(1);
@@ -407,17 +407,17 @@ int nox_xxx_protectData_56F5C0() {
 		}
 		++i;
 	}
-	v9 = *(int**)&dword_5d4594_2516344;
+	v9 = *(nox_protection_t**)&dword_5d4594_2516344;
 	dword_5d4594_2516348 = 0;
 	if (dword_5d4594_2516344) {
 		do {
-			v10 = v3 ^ *v9;
-			v11 = v3 ^ v9[1];
-			*v9 = v10;
-			v9[1] = v11;
+			v10 = v3 ^ v9->key;
+			v11 = v3 ^ v9->value;
+			v9->key = v10;
+			v9->value = v11;
 			dword_5d4594_2516328 ^= v10;
-			dword_5d4594_2516328 ^= v9[1];
-			v9 = (int*)v9[2];
+			dword_5d4594_2516328 ^= v9->value;
+			v9 = v9->next;
 		} while (v9);
 	}
 	result = v2 ^ dword_5d4594_2516348;
@@ -432,15 +432,15 @@ int nox_xxx_protectData_56F5C0() {
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056F6F0) --------------------------------------------------------
-uint32_t* sub_56F6F0(int a1) {
-	uint32_t* result; // eax
-	int v2;           // ecx
+nox_protection_t* sub_56F6F0(int a1) {
+	nox_protection_t* result; // eax
+	int v2;                   // ecx
 
-	result = *(uint32_t**)&dword_5d4594_2516344;
+	result = *(nox_protection_t**)&dword_5d4594_2516344;
 	v2 = 0;
 	if (dword_5d4594_2516344) {
 		while (v2 != a1) {
-			result = (uint32_t*)result[2];
+			result = result->next;
 			++v2;
 			if (!result) {
 				nullsub_31(1);
@@ -456,7 +456,7 @@ uint32_t* sub_56F6F0(int a1) {
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056F720) --------------------------------------------------------
-void sub_56F720(int* a1, int* a2) {
+void sub_56F720(nox_protection_t* a1, nox_protection_t* a2) {
 	int v2; // edx
 	int v3; // esi
 
@@ -464,12 +464,12 @@ void sub_56F720(int* a1, int* a2) {
 		nullsub_31(1);
 		return;
 	}
-	v2 = *a1;
-	v3 = a1[1];
-	*a1 = *a2;
-	a1[1] = a2[1];
-	*a2 = v2;
-	a2[1] = v3;
+	v2 = a1->key;
+	v3 = a1->value;
+	a1->key = a2->key;
+	a1->value = a2->value;
+	a2->key = v2;
+	a2->value = v3;
 	++*getMemU32Ptr(0x5D4594, 2516360);
 	if (!dword_5d4594_2516348) {
 		nullsub_31(1);
@@ -480,15 +480,17 @@ void sub_56F720(int* a1, int* a2) {
 //----- (0056F780) --------------------------------------------------------
 uint32_t* sub_56F780(int a1, int a2) {
 	uint32_t* result; // eax
+	nox_protection_t* p;
 	int v3;           // ecx
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
+		p = sub_56F590(a1);
+		result = (uint32_t*)p;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
+			dword_5d4594_2516328 ^= p->value;
 			v3 = a2 ^ dword_5d4594_2516348;
-			result[1] = a2 ^ dword_5d4594_2516348;
+			p->value = a2 ^ dword_5d4594_2516348;
 			dword_5d4594_2516328 ^= v3;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -499,15 +501,17 @@ uint32_t* sub_56F780(int a1, int a2) {
 //----- (0056F7D0) --------------------------------------------------------
 uint32_t* nox_xxx_playerResetProtectionCRC_56F7D0(int a1, int a2) {
 	uint32_t* result; // eax
+	nox_protection_t* p;
 	int v3;           // ecx
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
+		p = sub_56F590(a1);
+		result = (uint32_t*)p;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
+			dword_5d4594_2516328 ^= p->value;
 			v3 = a2 ^ dword_5d4594_2516348;
-			result[1] = a2 ^ dword_5d4594_2516348;
+			p->value = a2 ^ dword_5d4594_2516348;
 			dword_5d4594_2516328 ^= v3;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -518,15 +522,17 @@ uint32_t* nox_xxx_playerResetProtectionCRC_56F7D0(int a1, int a2) {
 //----- (0056F820) --------------------------------------------------------
 uint32_t* sub_56F820(int a1, unsigned char a2) {
 	uint32_t* result; // eax
+	nox_protection_t* p;
 	int v3;           // ecx
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
+		p = sub_56F590(a1);
+		result = (uint32_t*)p;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
+			dword_5d4594_2516328 ^= p->value;
 			v3 = dword_5d4594_2516348 ^ a2;
-			result[1] = v3;
+			p->value = v3;
 			dword_5d4594_2516328 ^= v3;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -537,15 +543,17 @@ uint32_t* sub_56F820(int a1, unsigned char a2) {
 //----- (0056F870) --------------------------------------------------------
 uint32_t* nox_xxx_protectPlayerHPMana_56F870(int a1, unsigned short a2) {
 	uint32_t* result; // eax
+	nox_protection_t* p;
 	int v3;           // ecx
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
+		p = sub_56F590(a1);
+		result = (uint32_t*)p;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
+			dword_5d4594_2516328 ^= p->value;
 			v3 = dword_5d4594_2516348 ^ a2;
-			result[1] = v3;
+			p->value = v3;
 			dword_5d4594_2516328 ^= v3;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -556,17 +564,17 @@ uint32_t* nox_xxx_protectPlayerHPMana_56F870(int a1, unsigned short a2) {
 //----- (0056F8C0) --------------------------------------------------------
 uint32_t* sub_56F8C0(int a1, float a2) {
 	uint32_t* result; // eax
-	uint32_t* v3;     // esi
+	nox_protection_t* v3; // esi
 	int v4;           // eax
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
-		v3 = result;
+		v3 = sub_56F590(a1);
+		result = (uint32_t*)v3;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
+			dword_5d4594_2516328 ^= v3->value;
 			v4 = dword_5d4594_2516348 ^ (unsigned long long)(long long)a2;
-			v3[1] = v4;
+			v3->value = v4;
 			dword_5d4594_2516328 ^= v4;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -577,15 +585,17 @@ uint32_t* sub_56F8C0(int a1, float a2) {
 //----- (0056F920) --------------------------------------------------------
 uint32_t* sub_56F920(int a1, int a2) {
 	uint32_t* result; // eax
+	nox_protection_t* p;
 	int v3;           // ecx
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
+		p = sub_56F590(a1);
+		result = (uint32_t*)p;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
-			v3 = dword_5d4594_2516348 ^ (a2 + (dword_5d4594_2516348 ^ result[1]));
-			result[1] = v3;
+			dword_5d4594_2516328 ^= p->value;
+			v3 = dword_5d4594_2516348 ^ (a2 + (dword_5d4594_2516348 ^ p->value));
+			p->value = v3;
 			dword_5d4594_2516328 ^= v3;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -596,15 +606,17 @@ uint32_t* sub_56F920(int a1, int a2) {
 //----- (0056F9E0) --------------------------------------------------------
 uint32_t* nox_xxx_protectMana_56F9E0(int a1, short a2) {
 	uint32_t* result; // eax
+	nox_protection_t* p;
 	int v3;           // ecx
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
+		p = sub_56F590(a1);
+		result = (uint32_t*)p;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
-			v3 = dword_5d4594_2516348 ^ (a2 + (dword_5d4594_2516348 ^ result[1]));
-			result[1] = v3;
+			dword_5d4594_2516328 ^= p->value;
+			v3 = dword_5d4594_2516348 ^ (a2 + (dword_5d4594_2516348 ^ p->value));
+			p->value = v3;
 			dword_5d4594_2516328 ^= v3;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -615,18 +627,18 @@ uint32_t* nox_xxx_protectMana_56F9E0(int a1, short a2) {
 //----- (0056FA40) --------------------------------------------------------
 uint32_t* sub_56FA40(int a1, float a2) {
 	uint32_t* result; // eax
-	uint32_t* v3;     // esi
+	nox_protection_t* v3; // esi
 	int v4;           // eax
 
 	result = (uint32_t*)a1;
 	if (a1 >= 657757279) {
-		result = sub_56F590(a1);
-		v3 = result;
+		v3 = sub_56F590(a1);
+		result = (uint32_t*)v3;
 		if (result) {
-			dword_5d4594_2516328 ^= result[1];
+			dword_5d4594_2516328 ^= v3->value;
 			v4 = dword_5d4594_2516348 ^
-				 (unsigned long long)(long long)((double)(unsigned int)(dword_5d4594_2516348 ^ result[1]) + a2);
-			v3[1] = v4;
+				 (unsigned long long)(long long)((double)(unsigned int)(dword_5d4594_2516348 ^ v3->value) + a2);
+			v3->value = v4;
 			dword_5d4594_2516328 ^= v4;
 			result = (uint32_t*)nox_xxx_protectData_56F5C0();
 		}
@@ -664,11 +676,11 @@ int nox_xxx_protectionStringCRCLen_56FAE0(int* a1, unsigned int a2) {
 
 //----- (0056FB00) --------------------------------------------------------
 int sub_56FB00(int* a1, unsigned int a2, int a3) {
-	uint32_t* v3; // esi
+	nox_protection_t* v3; // esi
 
 	if (a3 >= 657757279) {
 		v3 = sub_56F590(a3);
-		if (v3 && (dword_5d4594_2516348 ^ nox_xxx_protectionStringCRCLen_56FAE0(a1, a2)) == v3[1]) {
+		if (v3 && (dword_5d4594_2516348 ^ nox_xxx_protectionStringCRCLen_56FAE0(a1, a2)) == v3->value) {
 			return 1;
 		}
 		nullsub_31(1);
@@ -711,8 +723,8 @@ int sub_56FB60(nox_object_t* item) {
 //----- (0056FBF0) --------------------------------------------------------
 int nox_xxx_protect_56FBF0(int a1, nox_object_t* item) {
 	int result;   // eax
-	uint32_t* v3; // eax
-	uint32_t* v4; // esi
+	nox_protection_t* v3; // eax
+	nox_protection_t* v4; // esi
 	int v5;       // ecx
 
 	result = a1;
@@ -720,9 +732,9 @@ int nox_xxx_protect_56FBF0(int a1, nox_object_t* item) {
 		v3 = sub_56F590(a1);
 		v4 = v3;
 		if (v3) {
-			dword_5d4594_2516328 ^= v3[1];
-			v5 = sub_56FB60(item) ^ v3[1];
-			v4[1] = v5;
+			dword_5d4594_2516328 ^= v3->value;
+			v5 = sub_56FB60(item) ^ v3->value;
+			v4->value = v5;
 			result = v5 ^ dword_5d4594_2516328;
 			dword_5d4594_2516328 ^= v5;
 		} else {
@@ -737,8 +749,8 @@ int nox_xxx_protect_56FBF0(int a1, nox_object_t* item) {
 int nox_xxx_protect_56FC50(int a1, const nox_object_t* object) {
 	int* a2 = object;
 	int result;   // eax
-	uint32_t* v3; // eax
-	uint32_t* v4; // esi
+	nox_protection_t* v3; // eax
+	nox_protection_t* v4; // esi
 	int v5;       // ecx
 
 	result = a1;
@@ -746,9 +758,9 @@ int nox_xxx_protect_56FC50(int a1, const nox_object_t* object) {
 		v3 = sub_56F590(a1);
 		v4 = v3;
 		if (v3) {
-			dword_5d4594_2516328 ^= v3[1];
-			v5 = sub_56FB60(a2) ^ v3[1];
-			v4[1] = v5;
+			dword_5d4594_2516328 ^= v3->value;
+			v5 = sub_56FB60(a2) ^ v3->value;
+			v4->value = v5;
 			result = v5 ^ dword_5d4594_2516328;
 			dword_5d4594_2516328 ^= v5;
 		} else {
@@ -773,17 +785,17 @@ int sub_56FCB0(int a1, int a2) {
 //----- (0056FCE0) --------------------------------------------------------
 int nox_xxx_playerAwardSpellProtectionCRC_56FCE0(int a1, int a2, int a3) {
 	int result;   // eax
-	uint32_t* v4; // eax
-	uint32_t* v5; // esi
+	nox_protection_t* v4; // eax
+	nox_protection_t* v5; // esi
 
 	result = a1;
 	if (a1 >= 657757279) {
 		v4 = sub_56F590(a1);
 		v5 = v4;
 		if (v4) {
-			dword_5d4594_2516328 ^= v4[1];
-			result = dword_5d4594_2516348 ^ (dword_5d4594_2516348 ^ v4[1] | sub_56FCB0(a2, a3));
-			v5[1] = result;
+			dword_5d4594_2516328 ^= v4->value;
+			result = dword_5d4594_2516348 ^ (dword_5d4594_2516348 ^ v4->value | sub_56FCB0(a2, a3));
+			v5->value = result;
 			dword_5d4594_2516328 ^= result;
 		} else {
 			nullsub_31(1);
@@ -797,10 +809,10 @@ int nox_xxx_playerAwardSpellProtectionCRC_56FCE0(int a1, int a2, int a3) {
 int nox_xxx_playerApplyProtectionCRC_56FD50(int a1, void* a2p, int a3) {
 	int a2 = a2p;
 	int v3;       // ebp
-	uint32_t* v4; // eax
+	nox_protection_t* v4; // eax
 	int v5;       // esi
 	int* v6;      // edi
-	uint32_t* v8; // [esp+8h] [ebp+4h]
+	nox_protection_t* v8; // [esp+8h] [ebp+4h]
 
 	v3 = 0;
 	if (a1 >= 657757279) {
@@ -816,7 +828,7 @@ int nox_xxx_playerApplyProtectionCRC_56FD50(int a1, void* a2p, int a3) {
 				} while (v5 < a3);
 				v4 = v8;
 			}
-			if ((v3 ^ dword_5d4594_2516348) == v4[1]) {
+			if ((v3 ^ dword_5d4594_2516348) == v4->value) {
 				return 1;
 			}
 		}
@@ -955,12 +967,12 @@ int sub_5798A0(int a1) {
 }
 
 //----- (00579E70) --------------------------------------------------------
-uint32_t* sub_579E70() {
-	uint32_t* result; // eax
+nox_waypoint_t* sub_579E70() {
+	nox_waypoint_t* result; // eax
 
-	result = calloc(1u, 0x204u);
+	result = calloc(1u, sizeof(nox_waypoint_t));
 	if (result) {
-		result[120] |= 0x1000000u;
+		result->flags |= 0x1000000u;
 	}
 	return result;
 }
@@ -1096,7 +1108,7 @@ void sub_57A4D0(wchar2_t* a1, int a2, int a3, int a4) {
 	const wchar2_t* v7;     // esi
 	int v8;                // ecx
 	const wchar2_t* v9;     // eax
-	wchar2_t* v10;          // esi
+	nox_wstring_list_item_t* v10; // esi
 	unsigned char v11;     // [esp+10h] [ebp-284h]
 	int v12[32];           // [esp+14h] [ebp-280h]
 	wchar2_t v13[256];      // [esp+94h] [ebp-200h]
@@ -1138,8 +1150,8 @@ void sub_57A4D0(wchar2_t* a1, int a2, int a3, int a4) {
 				result = (const wchar2_t*)sub_57A620(v4, (const wchar2_t**)v12, a2, a4);
 				if (!result) {
 					if (a3) {
-						v10 = (wchar2_t*)calloc(1, 0x20Cu);
-						nox_wcscpy(v10 + 6, a1);
+						v10 = (nox_wstring_list_item_t*)calloc(1, sizeof(nox_wstring_list_item_t));
+						nox_wcscpy(v10->text, a1);
 						nox_common_list_append_4258E0(a3, v10);
 					}
 				}
@@ -2083,7 +2095,7 @@ int sub_57F2A0(float2* a1, int a2, int a3) {
 
 void nullsub_10(uint32_t a1) {}
 
-int sub_42CC50(void** this) { return sub_42C770(this); }
+int sub_42CC50(nox_packet_field_t* this) { return sub_42C770(this); }
 
 int nox_xxx_j_inventoryNameSignInit_467460(void) { return nox_xxx_inventoryNameSignInit_4671E0(); }
 

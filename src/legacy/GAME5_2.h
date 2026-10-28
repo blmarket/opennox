@@ -3,7 +3,7 @@
 
 #include "defs.h"
 
-int sub_42CC50(void** this);
+int sub_42CC50(nox_packet_field_t* this);
 int nox_xxx_j_inventoryNameSignInit_467460(void);
 int nullsub_8(int a1, int a2);
 void nullsub_9(uint32_t a1);
@@ -31,16 +31,16 @@ int sub_56F1C0();
 int nox_xxx_protect_56F240();
 int sub_56F250();
 int nox_xxx_protectionCreateStructForInt_56F280(int a1, int a2);
-int sub_56F2F0(uint32_t* a1);
+int sub_56F2F0(nox_protection_t* a1);
 uint32_t* sub_56F3B0();
 int nox_xxx_protectionCreateInt_56F400(int a1);
 int nox_xxx_protectionCreateStructForFloat_56F480(int a1, float a2);
 int sub_56F4F0(int* a1);
 int sub_56F510(int a1);
-uint32_t* sub_56F590(int a1);
+nox_protection_t* sub_56F590(int a1);
 int nox_xxx_protectData_56F5C0();
-uint32_t* sub_56F6F0(int a1);
-void sub_56F720(int* a1, int* a2);
+nox_protection_t* sub_56F6F0(int a1);
+void sub_56F720(nox_protection_t* a1, nox_protection_t* a2);
 uint32_t* sub_56F780(int a1, int a2);
 uint32_t* nox_xxx_playerResetProtectionCRC_56F7D0(int a1, int a2);
 uint32_t* sub_56F820(int a1, unsigned char a2);
@@ -75,7 +75,7 @@ char* sub_579A30();
 nox_waypoint_t* nox_server_getWaypointById_579C40(int a1);
 nox_waypoint_t* sub_579C60(unsigned int a1);
 int sub_579CA0();
-uint32_t* sub_579E70();
+nox_waypoint_t* sub_579E70();
 int sub_579EE0(nox_waypoint_t* a1, unsigned char a2);
 int nox_xxx_playerCanTalkMB_57A160(int a1);
 char* sub_57A1B0(short a1);

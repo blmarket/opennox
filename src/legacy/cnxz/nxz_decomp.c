@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "nxz.h"
+
 uint32_t* sub57DD90(uint32_t* this);
 void sub57DDC0(void** this);
 
@@ -459,38 +461,38 @@ uint32_t nxz_table_4[32] = {
 };
 
 //----- (0057E8A0) --------------------------------------------------------
-uint32_t* sub57E8A0(uint32_t* this) {
-	uint32_t* v1;      // ebx
-	unsigned char* v2; // eax
+nxz_dec_table_t* sub57E8A0(nxz_dec_table_t* this) {
+	nxz_dec_table_t* v1; // ebx
+	unsigned char* v2;   // eax
 
 	v1 = this;
-	sub57DD90(this);
+	sub57DD90((uint32_t*)this);
 	v2 = calloc(1, sizeof(nxz_table_3));
-	v1[33] = (uint32_t)v2;
+	v1->table = (uint32_t)v2;
 	memcpy(v2, nxz_table_3, sizeof(nxz_table_3));
-	memcpy(v1 + 1, nxz_table_4, sizeof(nxz_table_4));
+	memcpy(v1->lens, nxz_table_4, sizeof(nxz_table_4));
 	return v1;
 }
 
 //----- (0057E9A0) --------------------------------------------------------
-uint32_t* sub57E9A0(uint32_t* this) {
-	uint32_t* v1; // esi
+nxz_decompress_t* sub57E9A0(nxz_decompress_t* this) {
+	nxz_decompress_t* v1; // esi
 
 	v1 = this;
-	*this = (uint32_t)calloc(1, 0x10000u);
-	v1[1] = 0;
-	sub57E8A0(v1 + 2);
-	v1[37] = 0;
-	v1[36] = 0;
+	this->window = (uint32_t)calloc(1, 0x10000u);
+	v1->pos = 0;
+	sub57E8A0(&v1->dec);
+	v1->bit_cnt = 0;
+	v1->bit_buf = 0;
 	return v1;
 }
 
 //----- (00578BF0) --------------------------------------------------------
 void* nxz_decompress_new() {
-	uint32_t* v0;     // eax
-	uint32_t* result; // eax
+	nxz_decompress_t* v0;     // eax
+	nxz_decompress_t* result; // eax
 
-	v0 = calloc(1, 0x98u);
+	v0 = calloc(1, sizeof(nxz_decompress_t));
 	if (v0) {
 		result = sub57E9A0(v0);
 	} else {
@@ -500,34 +502,34 @@ void* nxz_decompress_new() {
 }
 
 //----- (0057E910) --------------------------------------------------------
-void sub57E910(void** this) {
-	void** v1; // esi
+void sub57E910(nxz_dec_table_t* this) {
+	nxz_dec_table_t* v1; // esi
 
 	v1 = this;
-	free(this[33]);
-	sub57DDC0(v1);
+	free((void*)this->table);
+	sub57DDC0((void**)v1);
 }
 
 //----- (0057EA00) --------------------------------------------------------
-void sub57EA00(void** this) {
-	void** v1; // esi
-	void** v2; // ecx
-	void** v4; // [esp+4h] [ebp-10h]
+void sub57EA00(nxz_decompress_t* this) {
+	nxz_decompress_t* v1; // esi
+	nxz_dec_table_t* v2;  // ecx
+	nxz_decompress_t* v4; // [esp+4h] [ebp-10h]
 
 	v1 = this;
 	v4 = this;
 	v2 = 0;
 	if (v4) {
-		v2 = v1 + 2;
+		v2 = &v1->dec;
 	}
 	sub57E910(v2);
-	free(*v1);
+	free((void*)v1->window);
 }
 
 //----- (00578C40) --------------------------------------------------------
 void nxz_decompress_free(void* lpMem) {
 	if (lpMem) {
-		sub57EA00((void**)lpMem);
+		sub57EA00((nxz_decompress_t*)lpMem);
 		free(lpMem);
 	}
 }
@@ -584,7 +586,7 @@ unsigned int sub57DDE0(int a1, int a2) {
 }
 
 //----- (0057DEA0) --------------------------------------------------------
-int sub57DEA0(uint32_t* this, uint16_t* a2) {
+int sub57DEA0(nxz_dec_table_t* this, uint16_t* a2) {
 	uint16_t* v2; // esi
 	int v3;       // ebx
 	int i;        // eax
@@ -596,8 +598,8 @@ int sub57DEA0(uint32_t* this, uint16_t* a2) {
 	for (i = 0; i < 274; ++i) {
 		*v2 = i;
 		v2 += 2;
-		*(v2 - 1) = *(uint16_t*)(*this + 2 * i);
-		v5 = (short*)(*this + 2 * i);
+		*(v2 - 1) = *(uint16_t*)(this->counts + 2 * i);
+		v5 = (short*)(this->counts + 2 * i);
 		v6 = *v5;
 		v3 += v6;
 		*v5 = v6 >> 1;
@@ -608,13 +610,13 @@ int sub57DEA0(uint32_t* this, uint16_t* a2) {
 
 //----- (0057EA80) --------------------------------------------------------
 int nxz_decompress(void* a1p, uint8_t* a2p, int* a3p, uint8_t* a4p, int* a5p) {
-	uint32_t* this = a1p;
+	nxz_decompress_t* this = a1p;
 	uint8_t* a2 = a2p;
 	uint32_t* a3 = a3p;
 	unsigned int a4 = (unsigned int)a4p;
 	uint32_t* a5 = a5p;
 	unsigned char* v5; // ebp
-	uint32_t* v6;      // ebx
+	nxz_decompress_t* v6; // ebx
 	unsigned int v7;   // edx
 	int v8;            // esi
 	int v9;            // eax
@@ -691,108 +693,108 @@ int nxz_decompress(void* a1p, uint8_t* a2p, int* a3p, uint8_t* a4p, int* a5p) {
 	v73 = a4;
 	v69 = a4 + *a5;
 	v72 = &a2[*a3];
-	this[37] = 0;
+	this->bit_cnt = 0;
 	if (a4 >= v7) {
 		return 0;
 	}
 	while (1) {
-		v8 = v6[37];
+		v8 = v6->bit_cnt;
 		if (v8 < 4) {
 			if ((unsigned int)v5 >= v7) {
 				v9 = -1;
-				v6[37] = 0;
+				v6->bit_cnt = 0;
 				v63 = -1;
 				goto LABEL_9;
 			}
-			v10 = (*v5++ << (24 - v8)) | v6[36];
-			v6[36] = v10;
+			v10 = (*v5++ << (24 - v8)) | v6->bit_buf;
+			v6->bit_buf = v10;
 			a4 = (unsigned int)v5;
-			v6[37] = v8 + 8;
+			v6->bit_cnt = v8 + 8;
 		}
-		v11 = v6[36];
-		v6[36] = 16 * v11;
+		v11 = v6->bit_buf;
+		v6->bit_buf = 16 * v11;
 		v63 = v11 >> 28;
-		v6[37] -= 4;
+		v6->bit_cnt -= 4;
 		v9 = v11 >> 28;
 	LABEL_9:
-		v12 = v6[2 * v9 + 3];
+		v12 = v6->dec.lens[v9].bits;
 		if (!v12) {
-			v13 = *(short*)(v6[35] + 2 * v6[2 * v9 + 4]);
+			v13 = *(short*)(v6->dec.table + 2 * v6->dec.lens[v9].base);
 			goto LABEL_18;
 		}
-		v14 = v6[37];
+		v14 = v6->bit_cnt;
 		if (v14 >= v12) {
 			goto LABEL_15;
 		}
 		if ((unsigned int)v5 < v7) {
-			v16 = (*v5++ << (24 - v14)) | v6[36];
-			v6[36] = v16;
+			v16 = (*v5++ << (24 - v14)) | v6->bit_buf;
+			v6->bit_buf = v16;
 			a4 = (unsigned int)v5;
-			v6[37] = v14 + 8;
+			v6->bit_cnt = v14 + 8;
 		LABEL_15:
-			v15 = v6[36] >> (32 - v12);
-			v6[36] <<= v12;
-			v6[37] -= v12;
+			v15 = v6->bit_buf >> (32 - v12);
+			v6->bit_buf <<= v12;
+			v6->bit_cnt -= v12;
 			v9 = v63;
 			goto LABEL_16;
 		}
-		v6[37] = 0;
+		v6->bit_cnt = 0;
 		v15 = -1;
 	LABEL_16:
-		v17 = v15 + v6[2 * v9 + 4];
+		v17 = v15 + v6->dec.lens[v9].base;
 		if (v17 >= 274) {
 			return 0;
 		}
-		v13 = *(short*)(v6[35] + 2 * v17);
+		v13 = *(short*)(v6->dec.table + 2 * v17);
 	LABEL_18:
-		++*(uint16_t*)(v6[2] + 2 * v13);
+		++*(uint16_t*)(v6->dec.counts + 2 * v13);
 		// _dprintf("decompress: %d", v13);
 		if (v13 < 256) {
 			if (a2 < v72) {
 				*a2++ = v13;
-				v18 = v6[1];
-				v6[1] = v18 + 1;
-				*(uint8_t*)((unsigned short)v18 + *v6) = v13;
+				v18 = v6->pos;
+				v6->pos = v18 + 1;
+				*(uint8_t*)((unsigned short)v18 + v6->window) = v13;
 				goto LABEL_73;
 			}
 			return 0;
 		}
 		if (v13 == 272) {
-			sub57DEA0(v6 + 2, (uint16_t*)v75);
+			sub57DEA0(&v6->dec, (uint16_t*)v75);
 			v19 = 0;
 			v20 = v75;
 			do {
 				v21 = *(uint16_t*)v20;
 				v20 += 4;
-				*(uint16_t*)(v19 + v6[35]) = v21;
+				*(uint16_t*)(v19 + v6->dec.table) = v21;
 				v19 += 2;
 			} while (v19 < 548);
 			v22 = 0;
-			v23 = v6 + 4;
+			v23 = &v6->dec.lens[0].base;
 			v70 = 0;
 			v66 = 16;
 			while (1) {
 				for (i = 0;; ++i) {
-					v24 = v6[37];
+					v24 = v6->bit_cnt;
 					if (v24 >= 1) {
 						goto LABEL_29;
 					}
 					if ((unsigned int)v5 >= v69) {
 						break;
 					}
-					v25 = (*v5++ << (24 - v24)) | v6[36];
-					v6[36] = v25;
-					v6[37] = v24 + 8;
+					v25 = (*v5++ << (24 - v24)) | v6->bit_buf;
+					v6->bit_buf = v25;
+					v6->bit_cnt = v24 + 8;
 				LABEL_29:
-					v26 = v6[36] >> 31;
-					v27 = v6[37] - 1;
-					v6[36] *= 2;
-					v6[37] = v27;
+					v26 = v6->bit_buf >> 31;
+					v27 = v6->bit_cnt - 1;
+					v6->bit_buf *= 2;
+					v6->bit_cnt = v27;
 					if (v26) {
 						goto LABEL_32;
 					}
 				}
-				v6[37] = 0;
+				v6->bit_cnt = 0;
 			LABEL_32:
 				v22 += i;
 				*(v23 - 1) = v22;
@@ -813,88 +815,88 @@ int nxz_decompress(void* a1p, uint8_t* a2p, int* a3p, uint8_t* a4p, int* a5p) {
 			goto LABEL_43;
 		}
 		v29 = nxz_table_1[v13].v1;
-		v30 = v6[37];
+		v30 = v6->bit_cnt;
 		if (v30 >= v29) {
 			goto LABEL_41;
 		}
 		if ((unsigned int)v5 < v69) {
-			v32 = (*v5++ << (24 - v30)) | v6[36];
-			v6[36] = v32;
+			v32 = (*v5++ << (24 - v30)) | v6->bit_buf;
+			v6->bit_buf = v32;
 			a4 = (unsigned int)v5;
-			v6[37] = v30 + 8;
+			v6->bit_cnt = v30 + 8;
 		LABEL_41:
-			v31 = v6[36] >> (32 - v29);
-			v33 = v6[36] << v29;
-			v6[37] -= v29;
-			v6[36] = v33;
+			v31 = v6->bit_buf >> (32 - v29);
+			v33 = v6->bit_buf << v29;
+			v6->bit_cnt -= v29;
+			v6->bit_buf = v33;
 			goto LABEL_42;
 		}
-		v6[37] = 0;
+		v6->bit_cnt = 0;
 		v31 = -1;
 	LABEL_42:
 		v28 = v31 + nxz_table_1[v13].v2;
 	LABEL_43:
-		v34 = v6[37];
+		v34 = v6->bit_cnt;
 		v67 = v28;
 		if (v34 < 3) {
 			if ((unsigned int)v5 >= v69) {
-				v6[37] = 0;
+				v6->bit_cnt = 0;
 				v71 = -1;
 				goto LABEL_48;
 			}
-			v35 = (*v5++ << (24 - v34)) | v6[36];
-			v6[36] = v35;
+			v35 = (*v5++ << (24 - v34)) | v6->bit_buf;
+			v6->bit_buf = v35;
 			a4 = (unsigned int)v5;
-			v6[37] = v34 + 8;
+			v6->bit_cnt = v34 + 8;
 		}
-		v36 = v6[36];
-		v6[36] = 8 * v36;
+		v36 = v6->bit_buf;
+		v6->bit_buf = 8 * v36;
 		v71 = v36 >> 29;
-		v6[37] -= 3;
+		v6->bit_cnt -= 3;
 	LABEL_48:
 		v65 = 0;
 		v37 = nxz_table_2[v71+1].v1 + 9;
 		if (v37 <= 8) {
 			goto LABEL_55;
 		}
-		v38 = v6[37];
+		v38 = v6->bit_cnt;
 		v37 = nxz_table_2[v71+1].v1 + 1;
 		if (v38 >= 8) {
 			goto LABEL_53;
 		}
 		if ((unsigned int)v5 < v69) {
-			v40 = (*v5++ << (24 - v38)) | v6[36];
-			v6[36] = v40;
+			v40 = (*v5++ << (24 - v38)) | v6->bit_buf;
+			v6->bit_buf = v40;
 			a4 = (unsigned int)v5;
-			v6[37] = v38 + 8;
+			v6->bit_cnt = v38 + 8;
 		LABEL_53:
-			v41 = v6[36];
-			v6[36] = v41 << 8;
-			v6[37] -= 8;
+			v41 = v6->bit_buf;
+			v6->bit_buf = v41 << 8;
+			v6->bit_cnt -= 8;
 			v39 = v41 >> 24;
 			goto LABEL_54;
 		}
-		v6[37] = 0;
+		v6->bit_cnt = 0;
 		v39 = -1;
 	LABEL_54:
 		v65 = v39 << v37;
 	LABEL_55:
-		v42 = v6[37];
+		v42 = v6->bit_cnt;
 		if (v42 >= v37) {
 			goto LABEL_59;
 		}
 		if ((unsigned int)v5 < v69) {
-			v6[36] |= *v5 << (24 - v42);
+			v6->bit_buf |= *v5 << (24 - v42);
 			a4 = (unsigned int)(v5 + 1);
-			v6[37] = v42 + 8;
+			v6->bit_cnt = v42 + 8;
 		LABEL_59:
-			v43 = v6[36] >> (32 - v37);
-			v44 = v6[36] << v37;
-			v6[37] -= v37;
-			v6[36] = v44;
+			v43 = v6->bit_buf >> (32 - v37);
+			v44 = v6->bit_buf << v37;
+			v6->bit_cnt -= v37;
+			v6->bit_buf = v44;
 			goto LABEL_60;
 		}
-		v6[37] = 0;
+		v6->bit_cnt = 0;
 		v43 = -1;
 	LABEL_60:
 		v45 = a2;
@@ -905,16 +907,16 @@ int nxz_decompress(void* a1p, uint8_t* a2p, int* a3p, uint8_t* a4p, int* a5p) {
 		if (v68 > v72) {
 			return 0;
 		}
-		v48 = v6[1] - v46;
+		v48 = v6->pos - v46;
 		if (v47 >= v46) {
 			v50 = (unsigned short)v48;
 			if ((unsigned short)v48 + v46 <= 0x10000) {
 				v53 = v46;
-				v52 = (const void*)(*v6 + v50);
+				v52 = (const void*)(v6->window + v50);
 			} else {
 				v51 = 0x10000 - (unsigned short)v48;
-				memcpy(a2, (const void*)(*v6 + (unsigned short)v48), 0x10000 - (unsigned short)v48);
-				v52 = (const void*)*v6;
+				memcpy(a2, (const void*)(v6->window + (unsigned short)v48), 0x10000 - (unsigned short)v48);
+				v52 = (const void*)v6->window;
 				v53 = v46 - v51;
 				v45 = &a2[v51];
 			}
@@ -931,27 +933,27 @@ int nxz_decompress(void* a1p, uint8_t* a2p, int* a3p, uint8_t* a4p, int* a5p) {
 		} else {
 			v49 = (unsigned short)v48;
 			if (v49 + v47 <= 0x10000) {
-				memcpy(a2, (const void*)(*v6 + v49), v47);
+				memcpy(a2, (const void*)(v6->window + v49), v47);
 			} else {
-				memcpy(a2, (const void*)(*v6 + v49), 0x10000 - v49);
-				memcpy(&a2[0x10000 - v49], (const void*)*v6, v47 - (0x10000 - v49));
+				memcpy(a2, (const void*)(v6->window + v49), 0x10000 - v49);
+				memcpy(&a2[0x10000 - v49], (const void*)v6->window, v47 - (0x10000 - v49));
 			}
 		}
-		v57 = v6[1] & 0xFFFF;
+		v57 = v6->pos & 0xFFFF;
 		if (v57 + v47 <= 0x10000) {
 			v61 = a2;
 			v60 = v47;
-			v59 = (void*)(*v6 + v57);
+			v59 = (void*)(v6->window + v57);
 		} else {
 			v58 = 0x10000 - v57;
-			memcpy((void*)(*v6 + v57), a2, 0x10000 - v57);
-			v59 = (void*)*v6;
+			memcpy((void*)(v6->window + v57), a2, 0x10000 - v57);
+			v59 = (void*)v6->window;
 			v60 = v47 - v58;
 			v61 = &a2[v58];
 		}
 		v5 = (unsigned char*)a4;
 		memcpy(v59, v61, v60);
-		v6[1] += v47;
+		v6->pos += v47;
 		a2 = v68;
 	LABEL_73:
 		if ((unsigned int)v5 >= v69) {

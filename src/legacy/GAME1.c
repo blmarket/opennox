@@ -730,30 +730,30 @@ uint32_t* sub_410390(int a1, int a2, int a3) {
 
 //----- (00410550) --------------------------------------------------------
 int sub_410550(short a1) {
-	int* v1; // eax
+	nox_wall_secret_t* v1; // eax
 
-	v1 = (int*)nox_xxx_wallSecretGetFirstWall_410780();
+	v1 = (nox_wall_secret_t*)nox_xxx_wallSecretGetFirstWall_410780();
 	if (!v1) {
 		return 0;
 	}
-	while (*(uint16_t*)(v1[3] + 10) != a1) {
-		v1 = (int*)nox_xxx_wallSecretNext_410790(v1);
+	while (*(uint16_t*)(v1->wall + 10) != a1) {
+		v1 = (nox_wall_secret_t*)nox_xxx_wallSecretNext_410790((int*)v1);
 		if (!v1) {
 			return 0;
 		}
 	}
-	return v1[3];
+	return v1->wall;
 }
 
 //----- (00410730) --------------------------------------------------------
-uint32_t* sub_410730() {
-	uint32_t* result; // eax
-	uint32_t* v1;     // esi
+nox_wall_secret_t* sub_410730() {
+	nox_wall_secret_t* result; // eax
+	nox_wall_secret_t* v1;     // esi
 
 	result = dword_5d4594_251560;
 	if (dword_5d4594_251560) {
 		do {
-			v1 = (uint32_t*)*result;
+			v1 = result->next;
 			free(result);
 			result = v1;
 		} while (v1);
@@ -765,11 +765,11 @@ uint32_t* sub_410730() {
 }
 
 //----- (00410760) --------------------------------------------------------
-uint32_t* nox_xxx_wallSecretBlock_410760(uint32_t* a1) {
-	uint32_t* result; // eax
+nox_wall_secret_t* nox_xxx_wallSecretBlock_410760(nox_wall_secret_t* a1) {
+	nox_wall_secret_t* result; // eax
 
 	result = a1;
-	*a1 = dword_5d4594_251560;
+	a1->next = dword_5d4594_251560;
 	dword_5d4594_251560 = a1;
 	return result;
 }
@@ -2222,44 +2222,43 @@ void sub_416690() {
 //----- (00416720) --------------------------------------------------------
 void sub_416720() {
 	int v0 = 0;
-	int v2 = sub_416900();
+	nox_banned_user_t* v2 = sub_416900();
 	while (v2) {
-		int* v3 = sub_416910((int*)v2);
-		if (*(uint32_t*)(v2 + 68) || (*(uint32_t*)(v2 + 64))) {
-			if (nox_platform_get_ticks() > *(uint64_t*)(v2 + 64)) {
+		nox_banned_user_t* v3 = sub_416910(v2);
+		if (v2->until) {
+			if (nox_platform_get_ticks() > v2->until) {
 				sub_416820(v0);
 			}
 		}
 		++v0;
-		v2 = (int)v3;
+		v2 = v3;
 	}
 }
 
 //----- (00416770) --------------------------------------------------------
 int* sub_416770(int a1, wchar2_t* a2, const char* a3) {
-	uint32_t* v3; // ebp
+	nox_banned_user_t* v3; // ebp
 
-	v3 = calloc(1, 0x60u);
+	v3 = calloc(1, sizeof(nox_banned_user_t));
 	sub_425770(v3);
-	nox_wcscpy((wchar2_t*)v3 + 6, a2);
+	nox_wcscpy(v3->name, a2);
 	if (a3) {
-		strcpy((char*)v3 + 72, a3);
+		strcpy(v3->serial, a3);
 	} else {
-		*((uint8_t*)v3 + 72) = 0;
+		v3->serial[0] = 0;
 	}
-	nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 371500), v3);
+	nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 371500), &v3->list);
 	if (a1) {
-		*((uint64_t*)v3 + 8) = 60000 * a1 + nox_platform_get_ticks();
+		v3->until = 60000 * a1 + nox_platform_get_ticks();
 	} else {
-		v3[16] = 0;
-		v3[17] = 0;
+		v3->until = 0;
 	}
 	return sub_455800();
 }
 
 //----- (00416820) --------------------------------------------------------
 void sub_416820(int a1) {
-	int* v2; // esi
+	nox_banned_user_t* v2; // esi
 	int v3;  // edi
 	int v4;  // eax
 
@@ -2283,11 +2282,11 @@ void sub_416820(int a1) {
 }
 
 //----- (00416860) --------------------------------------------------------
-int* sub_416860(int a1) {
-	int* result; // eax
-	int* v2;     // esi
-	int v3;      // edi
-	int v4;      // eax
+nox_allowed_user_t* sub_416860(int a1) {
+	nox_allowed_user_t* result; // eax
+	nox_allowed_user_t* v2;     // esi
+	int v3;                     // edi
+	int v4;                     // eax
 
 	result = sub_4168E0();
 	v2 = result;
@@ -2312,26 +2311,34 @@ int* sub_416860(int a1) {
 
 //----- (004168A0) --------------------------------------------------------
 int* sub_4168A0(wchar2_t* a1) {
-	wchar2_t* v1; // esi
+	nox_allowed_user_t* v1; // esi
 
-	v1 = (wchar2_t*)calloc(1, 0x40u);
+	v1 = calloc(1, sizeof(nox_allowed_user_t));
 	sub_425770(v1);
-	nox_wcscpy(v1 + 6, a1);
-	nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 371364), v1);
+	nox_wcscpy(v1->name, a1);
+	nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 371364), &v1->list);
 	return sub_455800();
 }
 
 //----- (004168E0) --------------------------------------------------------
-int* sub_4168E0() { return nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 371364)); }
+nox_allowed_user_t* sub_4168E0() {
+	return (nox_allowed_user_t*)nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 371364));
+}
 
 //----- (004168F0) --------------------------------------------------------
-int* sub_4168F0(int* a1) { return nox_common_list_getNextSafe_4258A0(a1); }
+nox_allowed_user_t* sub_4168F0(nox_allowed_user_t* a1) {
+	return (nox_allowed_user_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
+}
 
 //----- (00416900) --------------------------------------------------------
-int* sub_416900() { return nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 371500)); }
+nox_banned_user_t* sub_416900() {
+	return (nox_banned_user_t*)nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 371500));
+}
 
 //----- (00416910) --------------------------------------------------------
-int* sub_416910(int* a1) { return nox_common_list_getNextSafe_4258A0(a1); }
+nox_banned_user_t* sub_416910(nox_banned_user_t* a1) {
+	return (nox_banned_user_t*)nox_common_list_getNextSafe_4258A0((nox_list_item_t*)a1);
+}
 
 //----- (00416920) --------------------------------------------------------
 int sub_416920() {
@@ -2341,12 +2348,12 @@ int sub_416920() {
 }
 
 //----- (00416950) --------------------------------------------------------
-int* sub_416950() {
-	int* v0;     // esi
-	int* v1;     // edi
-	int* result; // eax
-	int* v3;     // esi
-	int* v4;     // edi
+nox_banned_user_t* sub_416950() {
+	nox_allowed_user_t* v0;    // esi
+	nox_allowed_user_t* v1;    // edi
+	nox_banned_user_t* result; // eax
+	nox_banned_user_t* v3;     // esi
+	nox_banned_user_t* v4;     // edi
 
 	sub_4E43F0("ban.txt");
 	v0 = sub_4168E0();

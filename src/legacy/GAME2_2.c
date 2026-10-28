@@ -4354,44 +4354,44 @@ FILE* sub_486E00(int a1) {
 }
 
 //----- (00486E30) --------------------------------------------------------
-int sub_486E30(int a1, uint32_t* a2) {
+int sub_486E30(nox_audio_channel_t* a1, nox_audio_voice_t* a2) {
 	int result; // eax
 
-	a2[33] = a1;
-	++*(uint32_t*)(a1 + 192);
-	++*(uint32_t*)(a1 + 212);
-	nox_common_list_append_4258E0(a1 + 200, a2);
-	result = *(uint32_t*)(a1 + 212) - 1;
-	*(uint32_t*)(a1 + 212) = result;
+	a2->field_132 = a1;
+	++a1->field_192;
+	++a1->field_212;
+	nox_common_list_append_4258E0((nox_list_item_t*)a1->field_200, (nox_list_item_t*)a2);
+	result = a1->field_212 - 1;
+	a1->field_212 = result;
 	if (result < 0) {
-		*(uint32_t*)(a1 + 212) = 0;
+		a1->field_212 = 0;
 	}
 	return result;
 }
 
 //----- (00486E90) --------------------------------------------------------
-int sub_486E90(int a1) {
-	int v1;     // esi
-	int result; // eax
+int sub_486E90(nox_audio_voice_t* a1) {
+	nox_audio_channel_t* v1; // esi
+	int result;              // eax
 
-	v1 = *(uint32_t*)(a1 + 132);
+	v1 = a1->field_132;
 	nox_common_list_remove_425920((uint32_t**)a1);
-	--*(uint32_t*)(v1 + 192);
-	++*(uint32_t*)(v1 + 212);
+	--v1->field_192;
+	++v1->field_212;
 	nox_common_list_remove_425920((uint32_t**)a1);
-	result = *(uint32_t*)(v1 + 212) - 1;
-	*(uint32_t*)(v1 + 212) = result;
+	result = v1->field_212 - 1;
+	v1->field_212 = result;
 	if (result < 0) {
-		*(uint32_t*)(v1 + 212) = 0;
+		v1->field_212 = 0;
 	}
 	return result;
 }
 
 //----- (00486FA0) --------------------------------------------------------
-uint32_t* sub_486FA0(int a1) {
-	uint32_t* result; // eax
-	uint32_t* v2;     // edi
-	int v3;           // eax
+nox_audio_driver_t* sub_486FA0(int a1) {
+	nox_audio_driver_t* result; // eax
+	nox_audio_driver_t* v2;     // edi
+	int v3;                     // eax
 
 	result = sub_486FE0(a1);
 	v2 = result;
@@ -4409,15 +4409,15 @@ uint32_t* sub_486FA0(int a1) {
 }
 
 //----- (00486FE0) --------------------------------------------------------
-uint32_t* sub_486FE0(int a1) {
-	uint32_t* v1; // esi
+nox_audio_driver_t* sub_486FE0(int a1) {
+	nox_audio_driver_t* v1; // esi
 
-	v1 = calloc(1, 0x58u);
-	memset(v1, 0, 0x58u);
+	v1 = calloc(1, sizeof(nox_audio_driver_t));
+	memset(v1, 0, sizeof(nox_audio_driver_t));
 	sub_425770(v1);
-	v1[4] = 0;
-	v1[3] = a1;
-	if (!(*(int (**)(uint32_t*))(a1 + 20))(v1)) {
+	v1->field_16 = 0;
+	v1->field_12 = (void*)a1;
+	if (!(*(int (**)(nox_audio_driver_t*))(a1 + 20))(v1)) {
 		return v1;
 	}
 	if (v1) {
@@ -4427,14 +4427,14 @@ uint32_t* sub_486FE0(int a1) {
 }
 
 //----- (00487030) --------------------------------------------------------
-void sub_487030(void* lpMem) {
-	(*(void (**)(void*))(*((uint32_t*)lpMem + 3) + 24))(lpMem);
-	*(uint32_t*)(*((uint32_t*)lpMem + 3) + 12) &= 0xFFFFFFFE;
+void sub_487030(nox_audio_driver_t* lpMem) {
+	(*(void (**)(void*))((uint32_t)lpMem->field_12 + 24))(lpMem);
+	*(uint32_t*)((uint32_t)lpMem->field_12 + 12) &= 0xFFFFFFFE;
 	free(lpMem);
 }
 
 //----- (00487050) --------------------------------------------------------
-void sub_487050(uint32_t* a1) { nox_common_list_append_4258E0(*(int*)&dword_587000_155144, a1); }
+void sub_487050(nox_audio_driver_t* a1) { nox_common_list_append_4258E0(*(int*)&dword_587000_155144, a1); }
 
 //----- (00487070) --------------------------------------------------------
 void sub_487070(void* lpMem) {
@@ -4480,11 +4480,11 @@ int* sub_487100(int** a1) {
 }
 
 //----- (00487150) --------------------------------------------------------
-uint32_t* sub_487150(int a1, const void* a2) {
-	int v2;       // edi
-	uint32_t* v3; // esi
-	uint32_t* v4; // eax
-	int v6;       // [esp+8h] [ebp-4h]
+nox_audio_channel_t* sub_487150(int a1, const void* a2) {
+	int v2;                  // edi
+	nox_audio_channel_t* v3; // esi
+	nox_audio_channel_t* v4; // eax
+	int v6;                  // [esp+8h] [ebp-4h]
 
 	v2 = a1;
 	if (a1 == -1) {
@@ -4494,53 +4494,53 @@ uint32_t* sub_487150(int a1, const void* a2) {
 	if (!a1) {
 		return 0;
 	}
-	v3 = *(uint32_t**)(a1 + 4 * v6 + 24);
+	v3 = ((nox_audio_driver_t*)a1)->channels[v6];
 	if (!v3) {
-		v4 = sub_4871C0(a1, v6, a2);
+		v4 = sub_4871C0((nox_audio_driver_t*)a1, v6, a2);
 		v3 = v4;
 		if (!v4) {
 			return 0;
 		}
-		v4[47] = v2;
+		v4->field_188 = v2;
 		sub_487310(v4);
 	}
-	++v3[4];
+	++v3->field_16;
 	return v3;
 }
 
 //----- (004871C0) --------------------------------------------------------
-uint32_t* sub_4871C0(int a1, int a2, const void* a3) {
-	int v3;       // ebp
-	uint32_t* v4; // esi
+nox_audio_channel_t* sub_4871C0(nox_audio_driver_t* a1, int a2, const void* a3) {
+	int v3;                  // ebp
+	nox_audio_channel_t* v4; // esi
 
-	v3 = *(uint32_t*)(a1 + 12);
-	v4 = calloc(1, 0x108u);
-	memset(v4, 0, 0x108u);
+	v3 = (int)a1->field_12;
+	v4 = calloc(1, sizeof(nox_audio_channel_t));
+	memset(v4, 0, sizeof(nox_audio_channel_t));
 	sub_425770(v4);
-	v4[6] = a2;
-	v4[5] = a1;
-	v4[4] = 0;
-	++*(uint32_t*)(a1 + 16);
-	*(uint32_t*)(a1 + 4 * a2 + 24) = v4;
-	v4[64] = *(uint32_t*)(v3 + 36);
-	nox_common_list_clear_425760(v4 + 50);
-	sub_4864A0(v4 + 22);
-	v4[53] = 0;
-	v4[56] = 33;
-	v4[60] = 0;
-	v4[58] = 0;
-	v4[62] = 0;
-	v4[54] = sub_4873C0;
-	v4[57] = 0;
-	v4[61] = 0;
-	v4[59] = 0;
-	v4[63] = 0;
-	nullsub_10(v4 + 15);
-	nullsub_10(v4 + 8);
+	v4->field_24 = a2;
+	v4->field_20 = a1;
+	v4->field_16 = 0;
+	++a1->field_16;
+	a1->channels[a2] = v4;
+	v4->field_256 = *(void**)(v3 + 36);
+	nox_common_list_clear_425760((nox_list_item_t*)v4->field_200);
+	sub_4864A0(v4->field_88);
+	v4->field_212 = 0;
+	*(uint32_t*)&v4->field_224 = 33;
+	*(uint32_t*)&v4->field_240 = 0;
+	*(uint32_t*)&v4->field_232 = 0;
+	*(uint32_t*)&v4->field_248 = 0;
+	v4->field_216 = sub_4873C0;
+	*((uint32_t*)&v4->field_224 + 1) = 0;
+	*((uint32_t*)&v4->field_240 + 1) = 0;
+	*((uint32_t*)&v4->field_232 + 1) = 0;
+	*((uint32_t*)&v4->field_248 + 1) = 0;
+	nullsub_10((uint32_t)v4->field_60);
+	nullsub_10((uint32_t)v4->field_32);
 	if (a3) {
-		sub_487590((int)v4, a3);
+		sub_487590(v4, a3);
 	}
-	if (!(*(int (**)(uint32_t*))(v3 + 28))(v4)) {
+	if (!(*(int (**)(nox_audio_channel_t*))(v3 + 28))(v4)) {
 		return v4;
 	}
 	if (v4) {
@@ -4551,18 +4551,18 @@ uint32_t* sub_4871C0(int a1, int a2, const void* a3) {
 // 487CF0: using guessed type void  nullsub_10(uint32_t);
 
 //----- (004872C0) --------------------------------------------------------
-void sub_4872C0(void* lpMem) {
-	int v1; // eax
-	int v2; // ecx
+void sub_4872C0(nox_audio_channel_t* lpMem) {
+	nox_audio_driver_t* v1; // eax
+	int v2;                 // ecx
 
 	sub_487910((int)lpMem, -1);
-	(*(void (**)(void*))(*(uint32_t*)(*((uint32_t*)lpMem + 5) + 12) + 32))(lpMem);
-	*(uint32_t*)(*((uint32_t*)lpMem + 5) + 4 * *((uint32_t*)lpMem + 6) + 24) = 0;
-	v1 = *((uint32_t*)lpMem + 5);
-	v2 = *(uint32_t*)(v1 + 16) - 1;
-	*(uint32_t*)(v1 + 16) = v2;
+	(*(void (**)(void*))((uint32_t)lpMem->field_20->field_12 + 32))(lpMem);
+	lpMem->field_20->channels[lpMem->field_24] = 0;
+	v1 = lpMem->field_20;
+	v2 = v1->field_16 - 1;
+	v1->field_16 = v2;
 	if (v2 < 0) {
-		*(uint32_t*)(*((uint32_t*)lpMem + 5) + 16) = 0;
+		lpMem->field_20->field_16 = 0;
 	}
 	free(lpMem);
 }
@@ -4590,7 +4590,7 @@ int* sub_487360(int a1, int** a2, int* a3) {
 
 	result = sub_4870E0((int*)&v6);
 	for (i = a1; result; result = sub_487100(&v6)) {
-		v5 = result[5];
+		v5 = ((nox_audio_driver_t*)result)->field_20;
 		if (i < v5) {
 			break;
 		}
@@ -4668,7 +4668,7 @@ int sub_4873C0(int a3) {
 					if ((sub_486520((unsigned int*)(v12 + 16)), v17) || sub_486550((uint8_t*)(v12 + 16)) ||
 						*(uint32_t*)(v12 + 116) && sub_486550(*(uint8_t**)(v12 + 116)) ||
 						*(uint32_t*)(v12 + 112) && sub_486550(*(uint8_t**)(v12 + 112))) {
-						sub_4BD840(v12);
+						sub_4BD840((nox_audio_voice_t*)v12);
 						(*(void (**)(int))(*(uint32_t*)(v12 + 172) + 32))(v12);
 					}
 				}
@@ -4686,11 +4686,11 @@ int sub_4873C0(int a3) {
 }
 
 //----- (00487590) --------------------------------------------------------
-int sub_487590(int a1, const void* a2) {
+int sub_487590(nox_audio_channel_t* a1, const void* a2) {
 	int result; // eax
 
-	result = a1;
-	memcpy((void*)(a1 + 60), a2, 0x1Cu);
+	result = (int)a1;
+	memcpy(a1->field_60, a2, 0x1Cu);
 	return result;
 }
 
@@ -4757,19 +4757,19 @@ void* sub_4876A0(uint32_t** a1) {
 }
 
 //----- (00487750) --------------------------------------------------------
-uint32_t* sub_487750(int a1) {
-	uint32_t* v1; // eax
-	uint32_t* v2; // esi
+nox_audio_voice_t* sub_487750(int a1) {
+	nox_audio_voice_t* v1; // eax
+	nox_audio_voice_t* v2; // esi
 
-	if (*(int*)(a1 + 192) >= *(int*)(a1 + 196)) {
+	if ((int)((nox_audio_channel_t*)a1)->field_192 >= (int)((nox_audio_channel_t*)a1)->field_196) {
 		return 0;
 	}
-	v1 = sub_4BD720(a1);
+	v1 = sub_4BD720((nox_audio_channel_t*)a1);
 	v2 = v1;
 	if (!v1) {
 		return 0;
 	}
-	sub_486E30(a1, v1);
+	sub_486E30((nox_audio_channel_t*)a1, v1);
 	return v2;
 }
 
@@ -4793,7 +4793,7 @@ int sub_487790(int a1, int a2) {
 int* sub_4877D0(int a1, int* a2) {
 	int* result; // eax
 
-	result = nox_common_list_getFirstSafe_425890((int*)(a1 + 200));
+	result = nox_common_list_getFirstSafe_425890((nox_list_item_t*)((nox_audio_channel_t*)a1)->field_200);
 	*a2 = (int)result;
 	return result;
 }
@@ -4962,7 +4962,7 @@ int sub_487D60(int a1) {
 }
 
 //----- (00487D70) --------------------------------------------------------
-int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, int v4, int a3, int a4) {
+int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, nox_entryField_data* v4, int a3, int a4) {
 	switch (a3) {
 	case 1:
 	case 58:
@@ -4991,14 +4991,14 @@ int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, int v4, int a3, int a4) {
 		if (a4 != 2) {
 			return 1;
 		}
-		if (!*(uint16_t*)(v4 + 1054)) {
-			short v6 = *(uint16_t*)(v4 + 1052);
+		if (!v4->ime_len) {
+			short v6 = v4->text_len;
 			if (!v6) {
 				return 1;
 			}
 			unsigned short v7 = v6 - 1;
-			*(uint16_t*)(v4 + 1052) = v7;
-			*(uint16_t*)(v4 + 2 * v7) = 0;
+			v4->text_len = v7;
+			v4->text[v7] = 0;
 			return 1;
 		}
 		break;
@@ -5012,7 +5012,7 @@ int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, int v4, int a3, int a4) {
 		return 1;
 	case 28:
 	case 156:
-		if (a4 != 2 || *(uint32_t*)(v4 + 1044)) {
+		if (a4 != 2 || v4->field_1044) {
 			return 1;
 		}
 		nox_window_call_field_94(a1[13], 16415, (int)a1, 0);
@@ -5028,16 +5028,16 @@ int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, int v4, int a3, int a4) {
 		break;
 	}
 	if (nox_strman_get_lang_code() == 6 || nox_strman_get_lang_code() == 8) {
-		if (!*(uint32_t*)(v4 + 1036) && !*(uint32_t*)(v4 + 1032) && !*(uint32_t*)(v4 + 1028)) {
+		if (!v4->field_1036 && !v4->field_1032 && !v4->field_1028) {
 			wchar2_t* v8 = nox_input_getStringBuffer_57011C();
-			nox_wcscpy((wchar2_t*)(v4 + 512), (const wchar2_t*)v8);
+			nox_wcscpy(v4->ime_text, (const wchar2_t*)v8);
 			nox_input_freeStringBuffer_57011C(v8);
-			*(uint16_t*)(v4 + 1054) = nox_wcslen((const wchar2_t*)(v4 + 512));
+			v4->ime_len = nox_wcslen(v4->ime_text);
 			if (0) { // if (!nox_xxx_string_5702B4(*(uint32_t***)&dword_5d4594_1193348))
 				return 1;
 			}
 			// nox_xxx_string_570392(*(uint32_t***)&dword_5d4594_1193348);
-			nox_window_set_hidden(*(uint32_t*)(v4 + 1048), 1);
+			nox_window_set_hidden(v4->field_1048, 1);
 			return 1;
 		}
 	}
@@ -5046,28 +5046,28 @@ int nox_xxx_wndEditProc_487D70_key(uint32_t* a1, int v4, int a3, int a4) {
 		return 1;
 	}
 	int v10 = 0;
-	if (*(uint32_t*)(v4 + 1028)) {
+	if (v4->field_1028) {
 		v10 = iswdigit(v9);
 		if (!v10) {
 			return 1;
 		}
-	} else if (*(uint32_t*)(v4 + 1032)) {
+	} else if (v4->field_1032) {
 		v10 = iswalnum(v9);
 		if (!v10) {
 			return 1;
 		}
 	}
-	int v11 = *(unsigned short*)(v4 + 1052);
-	if ((unsigned short)v11 >= *(short*)(v4 + 1040) - 1) {
+	int v11 = v4->text_len;
+	if ((unsigned short)v11 >= v4->max_len - 1) {
 		return 1;
 	}
-	*(uint16_t*)(v4 + 2 * v11) = v9;
-	*(uint16_t*)(v4 + 2 * (unsigned short)++*(uint16_t*)(v4 + 1052)) = 0;
+	v4->text[v11] = v9;
+	v4->text[(unsigned short)++v4->text_len] = 0;
 	return 1;
 }
 int nox_xxx_wndEditProc_487D70(nox_window* a1p, int a2, int a3, int a4) {
 	uint32_t* a1 = a1p;
-	int v4;  // esi
+	nox_entryField_data* v4; // esi
 			 //	int result;          // eax
 			 //	short v6;          // ax
 			 //	unsigned short v7; // ax
@@ -5128,7 +5128,7 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 	int v5;          // ecx
 	int v6;          // kr04_4
 	int v7;          // ebp
-	wchar2_t* v8;     // ecx
+	nox_entryField_data* v8; // ecx
 	signed short v9; // ax
 	size_t v10;      // edx
 	size_t v11;      // eax
@@ -5142,7 +5142,7 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 	int v20;         // [esp-14h] [ebp-24Ch]
 	int v21;         // [esp+10h] [ebp-228h]
 	int v22;         // [esp+14h] [ebp-224h]
-	wchar2_t* v23;    // [esp+18h] [ebp-220h]
+	nox_entryField_data* v23; // [esp+18h] [ebp-220h]
 	int v24;         // [esp+1Ch] [ebp-21Ch]
 	wchar2_t* v25;    // [esp+20h] [ebp-218h]
 	short* v26;      // [esp+24h] [ebp-214h]
@@ -5155,10 +5155,10 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 	v2 = a1;
 	v3 = *(uint32_t*)(a2 + 20);
 	v25 = *(wchar2_t**)(a2 + 28);
-	v23 = *(wchar2_t**)(a1 + 32);
+	v23 = *(nox_entryField_data**)(a1 + 32);
 	v22 = 0;
 	v24 = 0;
-	*((uint32_t*)v23 + 261) = 0;
+	v23->field_1044 = 0;
 	v30 = v3;
 	v26 = v31;
 	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
@@ -5186,7 +5186,7 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 		v21 += -6 - v22;
 	}
 	v8 = v23;
-	v9 = v23[521];
+	v9 = v23->field_1042;
 	if (v9 > 0 && v21 > v9) {
 		v21 = v9;
 		v4 = xLeft + *(uint32_t*)(a1 + 8) - v9;
@@ -5202,8 +5202,8 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 		v8 = v23;
 	}
 	if (*(uint32_t*)(a2 + 68) != 0x80000000) {
-		if (*((uint32_t*)v8 + 256)) {
-			v10 = nox_wcslen(v8);
+		if (v8->password) {
+			v10 = nox_wcslen(v8->text);
 			v11 = 0;
 			if ((int)v10 > 0) {
 				memset32(v31, 2752554, v10 >> 1);
@@ -5217,12 +5217,12 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 			}
 			v31[v11] = 0;
 		} else {
-			nox_wcscpy((wchar2_t*)v31, v8);
+			nox_wcscpy((wchar2_t*)v31, v8->text);
 		}
 		nox_xxx_drawGetStringSize_43F840(*(uint32_t*)(a2 + 200), (unsigned short*)v31, &v22, 0, 0);
 		v19 = *(uint32_t*)(a2 + 200);
-		v25 = v23 + 256;
-		nox_xxx_drawGetStringSize_43F840(v19, v23 + 256, &v24, 0, 0);
+		v25 = v23->ime_text;
+		nox_xxx_drawGetStringSize_43F840(v19, v23->ime_text, &v24, 0, 0);
 		if (((*(uint32_t*)(v2 + 4) >> 14) & 1) == 1 && v24 + v22 > 0 && v21 >= 10 && v24 + v22 + 10 > v21) {
 			do {
 				v20 = *(uint32_t*)(a2 + 200);
@@ -5230,7 +5230,7 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 				nox_xxx_drawGetStringSize_43F840(v20, (unsigned short*)v26, &v22, 0, 0);
 			} while (v24 + v22 + 10 > v21);
 		}
-		v14 = (uint32_t*)*((uint32_t*)v23 + 262);
+		v14 = (uint32_t*)v23->field_1048;
 		if (v14) {
 			nox_window_setPos_46A9B0(v14, v4 + v22, v29 + v7);
 		}
@@ -5254,11 +5254,11 @@ int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2) {
 // 488160: using guessed type wchar2_t var_200[256];
 
 //----- (00488500) --------------------------------------------------------
-nox_window* nox_gui_newEntryField_488500(nox_window* a1p, int a2, int a3, int a4, int a5, int a6, int a7, wchar2_t* a8) {
+nox_window* nox_gui_newEntryField_488500(nox_window* a1p, int a2, int a3, int a4, int a5, int a6, int a7, nox_entryField_data* a8) {
 	int a1 = a1p;
 	uint32_t* v8;     // esi
 	bool v9;          // cc
-	int* v10;         // ebx
+	nox_entryField_data* v10; // ebx
 	uint32_t* result; // eax
 	uint32_t* v12;    // eax
 	int v13;          // eax
@@ -5275,21 +5275,21 @@ nox_window* nox_gui_newEntryField_488500(nox_window* a1p, int a2, int a3, int a4
 			*(uint32_t*)(a7 + 16) = v8;
 		}
 		nox_gui_windowCopyDrawData_46AF80((int)v8, (const void*)a7);
-		memset(a8, 0, 0x100u);
-		memset(a8 + 256, 0, 0x100u);
-		a8[526] = nox_wcslen(a8);
-		v9 = (short)a8[520] < 256;
-		a8[527] = 0;
-		*((uint32_t*)a8 + 261) = 0;
+		memset(a8->text, 0, 0x100u);
+		memset(a8->ime_text, 0, 0x100u);
+		a8->text_len = nox_wcslen(a8->text);
+		v9 = a8->max_len < 256;
+		a8->ime_len = 0;
+		a8->field_1044 = 0;
 		if (!v9) {
-			a8[520] = 256;
+			a8->max_len = 256;
 		}
-		v10 = (int*)calloc(1, 0x420u);
-		memcpy(v10, a8, 0x420u);
+		v10 = (nox_entryField_data*)calloc(1, sizeof(nox_entryField_data));
+		memcpy(v10, a8, sizeof(nox_entryField_data));
 		v8[8] = v10;
 		if (nox_strman_get_lang_code() != 8 && nox_strman_get_lang_code() != 6) {
 			result = v8;
-			v10[262] = 0;
+			v10->field_1048 = 0;
 			return result;
 		}
 		memset(v15, 0, sizeof(v15));
@@ -5309,12 +5309,12 @@ nox_window* nox_gui_newEntryField_488500(nox_window* a1p, int a2, int a3, int a4
 		*(uint16_t*)&v15[72] = 0;
 		*(uint32_t*)&v15[8] = 288;
 		v12 = nox_gui_newScrollListBox_4A4310(0, 17584, 0, a6, 110, 119, (int)v15, (short*)v14);
-		v10[262] = (int)v12;
+		v10->field_1048 = (nox_window*)v12;
 		if (v12) {
 			nox_xxx_wndClearFlag_46AD80((int)v12, 128);
-			nox_xxx_wndListboxInit_4A3C00(v10[262], *(uint32_t*)(v10[262] + 32));
+			nox_xxx_wndListboxInit_4A3C00((int)v10->field_1048, (int)v10->field_1048->widget_data);
 			v13 = nox_color_rgb_4344A0(0, 0, 0);
-			nox_xxx_wndSetRectColor2MB_46AFE0(v10[262], v13);
+			nox_xxx_wndSetRectColor2MB_46AFE0(v10->field_1048, v13);
 			return v8;
 		}
 	}
@@ -5323,7 +5323,7 @@ nox_window* nox_gui_newEntryField_488500(nox_window* a1p, int a2, int a3, int a4
 
 //----- (00488710) --------------------------------------------------------
 int nox_xxx_wndEditProcPre_488710(int a1, unsigned int a2, wchar2_t* a3, int a4) {
-	int v3; // esi
+	nox_entryField_data* v3; // esi
 	int v4; // eax
 	int v6; // eax
 	int v7; // eax
@@ -5331,11 +5331,11 @@ int nox_xxx_wndEditProcPre_488710(int a1, unsigned int a2, wchar2_t* a3, int a4)
 	v3 = *(uint32_t*)(a1 + 32);
 	if (a2 > 0x401D) {
 		if (a2 == 16414) {
-			nox_wcsncpy((wchar2_t*)v3, a3, 0xFFu);
-			*(uint16_t*)(v3 + 510) = 0;
-			*(uint16_t*)(v3 + 1052) = nox_wcslen((const wchar2_t*)v3);
-			*(uint16_t*)(v3 + 512) = 0;
-			*(uint16_t*)(v3 + 1054) = 0;
+			nox_wcsncpy(v3->text, a3, 0xFFu);
+			v3->text[255] = 0;
+			v3->text_len = nox_wcslen(v3->text);
+			v3->ime_text[0] = 0;
+			v3->ime_len = 0;
 		}
 		return 0;
 	}
@@ -5343,7 +5343,7 @@ int nox_xxx_wndEditProcPre_488710(int a1, unsigned int a2, wchar2_t* a3, int a4)
 		return *(uint32_t*)(a1 + 32);
 	}
 	if (a2 == 2) {
-		nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)(v3 + 1048));
+		nox_xxx_windowDestroyMB_46C4E0(v3->field_1048);
 		free(*(void**)(a1 + 32));
 		return 0;
 	}
@@ -5362,9 +5362,9 @@ int nox_xxx_wndEditProcPre_488710(int a1, unsigned int a2, wchar2_t* a3, int a4)
 		v4 = *(uint32_t*)(a1 + 36);
 		LOBYTE(v4) = v4 & 0xF9;
 		*(uint32_t*)(a1 + 36) = v4;
-		nox_window_set_hidden(*(uint32_t*)(v3 + 1048), 1);
-		*(uint16_t*)(v3 + 512) = 0;
-		*(uint16_t*)(v3 + 1054) = 0;
+		nox_window_set_hidden(v3->field_1048, 1);
+		v3->ime_text[0] = 0;
+		v3->ime_len = 0;
 	}
 	v7 = nox_xxx_wndGetID_46B0A0((int*)a1);
 	nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16387, (int)a3, v7);
@@ -5409,14 +5409,14 @@ int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2) {
 	int v19;        // [esp+1Ch] [ebp-214h]
 	wchar2_t* v20;   // [esp+20h] [ebp-210h]
 	int v21;        // [esp+24h] [ebp-20Ch]
-	wchar2_t* v22;   // [esp+28h] [ebp-208h]
+	nox_entryField_data* v22; // [esp+28h] [ebp-208h]
 	int v23;        // [esp+2Ch] [ebp-204h]
 	short v24[256]; // [esp+30h] [ebp-200h]
 
 	v2 = a1;
 	v20 = *(wchar2_t**)(a2 + 24);
-	v22 = *(wchar2_t**)(a1 + 32);
-	*((uint32_t*)v22 + 261) = 0;
+	v22 = *(nox_entryField_data**)(a1 + 32);
+	v22->field_1044 = 0;
 	v18 = v24;
 	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &v21);
 	v3 = *(uint32_t*)(a1 + 8);
@@ -5443,8 +5443,8 @@ int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2) {
 		xLeft += v17 + 6;
 	}
 	if (*(uint32_t*)(a2 + 68) != 0x80000000) {
-		if (*((uint32_t*)v22 + 256)) {
-			v8 = nox_wcslen(v22);
+		if (v22->password) {
+			v8 = nox_wcslen(v22->text);
 			v9 = 0;
 			if ((int)v8 > 0) {
 				memset32(v24, 2752554, v8 >> 1);
@@ -5458,11 +5458,11 @@ int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2) {
 			}
 			v24[v9] = 0;
 		} else {
-			nox_wcscpy((wchar2_t*)v24, v22);
+			nox_wcscpy((wchar2_t*)v24, v22->text);
 		}
 		nox_xxx_drawGetStringSize_43F840(*(uint32_t*)(a2 + 200), (unsigned short*)v24, &v17, 0, 0);
-		v20 = v22 + 256;
-		nox_xxx_drawGetStringSize_43F840(*(uint32_t*)(a2 + 200), v22 + 256, &v19, 0, 0);
+		v20 = v22->ime_text;
+		nox_xxx_drawGetStringSize_43F840(*(uint32_t*)(a2 + 200), v22->ime_text, &v19, 0, 0);
 		if (((*(uint32_t*)(v2 + 4) >> 14) & 1) == 1 && v17 + v19 > 0 && v17 + v19 + 10 > v3) {
 			do {
 				v15 = *(uint32_t*)(a2 + 200);
@@ -5493,7 +5493,7 @@ int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2) {
 int sub_488B60() {
 	int** v0; // eax
 
-	v0 = (int**)calloc(1, 4u);
+	v0 = (int**)calloc(1, sizeof(int*));
 	if (v0) {
 		dword_5d4594_1193348 = v0;
 		// sub_570142(*(uint32_t***)&dword_5d4594_1193348, 11);
@@ -5518,17 +5518,17 @@ int sub_488BA0() {
 
 //----- (00488BD0) --------------------------------------------------------
 void nox_xxx_onChar_488BD0(unsigned short a1) {
-	int v2; // esi
+	nox_entryField_data* v2; // esi
 	int v3; // eax
 
 	if (dword_5d4594_1193348) {
 		if (dword_5d4594_1193352) {
 			v2 = *(uint32_t*)(dword_5d4594_1193352 + 32);
 			if (nox_strman_get_lang_code() == 6 || nox_strman_get_lang_code() == 8) {
-				if (!*(uint32_t*)(v2 + 1036)) {
-					if (!*(uint32_t*)(v2 + 1032)) {
-						if (!*(uint32_t*)(v2 + 1028)) {
-							*(uint32_t*)(v2 + 1044) = 1;
+				if (!v2->field_1036) {
+					if (!v2->field_1032) {
+						if (!v2->field_1028) {
+							v2->field_1044 = 1;
 							switch (a1) {
 							case 7u:
 							case 8u:
@@ -5538,20 +5538,20 @@ void nox_xxx_onChar_488BD0(unsigned short a1) {
 								break;
 							case 0xAu:
 							case 0xDu:
-								*(uint32_t*)(v2 + 1044) = 0;
+								v2->field_1044 = 0;
 								break;
 							default:
-								v3 = *(unsigned short*)(v2 + 1052);
-								if ((unsigned short)v3 < *(short*)(v2 + 1040) - 1) {
-									*(uint16_t*)(v2 + 2 * v3) = a1;
-									*(uint16_t*)(v2 + 2 * (unsigned short)++*(uint16_t*)(v2 + 1052)) = 0;
+								v3 = v2->text_len;
+								if ((unsigned short)v3 < v2->max_len - 1) {
+									v2->text[v3] = a1;
+									v2->text[(unsigned short)++v2->text_len] = 0;
 								}
 								wchar2_t* v4 = nox_input_getStringBuffer_57011C();
-								nox_wcscpy((wchar2_t*)(v2 + 512), (const wchar2_t*)v4);
+								nox_wcscpy(v2->ime_text, (const wchar2_t*)v4);
 								nox_input_freeStringBuffer_57011C(v4);
-								*(uint16_t*)(v2 + 1054) = nox_wcslen((const wchar2_t*)(v2 + 512));
+								v2->ime_len = nox_wcslen(v2->ime_text);
 								// nox_xxx_string_570392(*(uint32_t***)&dword_5d4594_1193348);
-								nox_window_set_hidden(*(uint32_t*)(v2 + 1048), 1);
+								nox_window_set_hidden(v2->field_1048, 1);
 								break;
 							}
 						}

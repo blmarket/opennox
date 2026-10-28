@@ -26,7 +26,7 @@ int nox_thing_door_draw(uint32_t* a1, nox_drawable* dr) {
 	int v15;     // [esp-4h] [ebp-18h]
 	int2 a3;     // [esp+Ch] [ebp-8h]
 
-	nox_xxx_drawObject_4C4770_draw(a1, dr, *(uint32_t*)(*(uint32_t*)((char*)dr->field_76 + 4) + 4 * dr->field_74_4));
+	nox_xxx_drawObject_4C4770_draw(a1, dr, ((nox_thing_static_random_draw_t*)dr->field_76)->images[dr->field_74_4]);
 	if (!nox_common_gameFlags_check_40A5C0(4096) || dr->field_108_1 != 1) {
 		return 1;
 	}

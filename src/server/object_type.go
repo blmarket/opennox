@@ -580,7 +580,7 @@ func (s *Server) Sub_4F40A0(obj *Object) int8 {
 		return -1
 	}
 	if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-		v3 := alloc.GoString((*byte)(obj.Field189))
+		v3 := alloc.GoString(&obj.Field189.Handlers[0][0])
 		if v3 != "" {
 			return -1
 		}

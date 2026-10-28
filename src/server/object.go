@@ -373,7 +373,7 @@ func (s *serverObjects) NewObject(t *ObjectType) *Object {
 	obj.DeathData = t.DeathData
 	obj.ScriptPickup.Func = -1
 	if noxflags.HasGame(noxflags.GameFlag22|noxflags.GameFlag23) && (obj.Class().HasAny(0x20A02) || obj.Xfer == s.XFerInvLight || obj.Weight != 0xff) {
-		obj.Field189, _ = alloc.Malloc(2572)
+		obj.Field189, _ = alloc.New(ObjectEditData{})
 	}
 	if t.Create != nil {
 		ccall.CallVoidPtr(t.Create, obj.CObj())
@@ -567,6 +567,14 @@ func (obj *ObjectExt) defaults() {
 	obj.HealthRegenPerFrame = -1 // disable
 }
 
+// ObjectEditData is Object.Field189, allocated with GameFlag22 or GameFlag23; mirrors nox_object_editData_t.
+type ObjectEditData struct {
+	Handlers [19][128]byte // 0, 0; script handler names, by event
+	Light    [140]byte     // 608, 2432; copy of the light data read with the object
+}
+
+var _ = [1]struct{}{}[2572-unsafe.Sizeof(ObjectEditData{})]
+
 type Object struct {
 	IDPtr         unsafe.Pointer             // 0, 0
 	TypeInd       uint16                     // 1, 4
@@ -669,7 +677,7 @@ type Object struct {
 	Update        unsafe.Pointer             // 186, 744; func(*Object)
 	UpdateData    unsafe.Pointer             // 187, 748
 	Field188      uint32                     // 188, 752
-	Field189      unsafe.Pointer             // 189, 756
+	Field189      *ObjectEditData            // 189, 756
 	ScriptVars    unsafe.Pointer             // 190, 760; []uint32
 	ScriptPickup  ScriptCallback             // 191, 764
 	serverHandle  uintptr                    // EXT

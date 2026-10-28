@@ -7,14 +7,14 @@
 //----- (004BCC20) --------------------------------------------------------
 int nox_thing_static_draw(uint32_t* a1, nox_drawable* dr) {
 	if (!(dr->flags28 & 0x40000) || dr->flags30 & 0x1000000) {
-		nox_xxx_drawObject_4C4770_draw(a1, dr, *(uint32_t*)((char*)dr->field_76 + 4));
+		nox_xxx_drawObject_4C4770_draw(a1, dr, ((nox_thing_static_draw_t*)dr->field_76)->img);
 	}
 	return 1;
 }
 
 //----- (004BCC60) --------------------------------------------------------
 int nox_thing_static_random_draw(uint32_t* a1, nox_drawable* dr) {
-	nox_xxx_drawObject_4C4770_draw(a1, dr, *(uint32_t*)(*(uint32_t*)((char*)dr->field_76 + 4) + 4 * dr->field_77));
+	nox_xxx_drawObject_4C4770_draw(a1, dr, ((nox_thing_static_random_draw_t*)dr->field_76)->images[dr->field_77]);
 	return 1;
 }
 
@@ -25,12 +25,12 @@ bool nox_things_static_draw_parse(nox_thing* obj, nox_memfile* f, char* attr_val
 	int v8;            // ebx
 	unsigned char v11; // [esp+Ch] [ebp+8h]
 
-	uint32_t* data = calloc(1u, 8u);
+	nox_thing_static_draw_t* data = calloc(1u, sizeof(nox_thing_static_draw_t));
 	if (!data) {
 		return 0;
 	}
 
-	data[0] = 8;
+	data->size = 8;
 	v6 = a3;
 	v8 = nox_memfile_read_u32(f);
 	*a3 = getMemByte(0x5D4594, 830856);
@@ -40,7 +40,7 @@ bool nox_things_static_draw_parse(nox_thing* obj, nox_memfile* f, char* attr_val
 		nox_memfile_read(v6, 1u, v11, f);
 		v6[v11] = 0;
 	}
-	data[1] = nox_xxx_readImgMB_42FAA0(v8, a3, v6);
+	data->img = nox_xxx_readImgMB_42FAA0(v8, a3, v6);
 	obj->draw_func = &nox_thing_static_draw;
 	obj->field_5c = data;
 	return 1;

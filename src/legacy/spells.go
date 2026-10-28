@@ -34,6 +34,11 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
+// Nox_magic_entity is an element of the "magicEntityClass" alloc class (see nox_xxx_spellByBookInsert_4FE340).
+type Nox_magic_entity = C.nox_magic_entity_t
+
+var _ = [1]struct{}{}[60-unsafe.Sizeof(Nox_magic_entity{})]
+
 var (
 	Nox_xxx_spellAwardAll1_4EFD80     func(p *server.Player)
 	Nox_xxx_spellAwardAll2_4EFC80     func(p *server.Player)

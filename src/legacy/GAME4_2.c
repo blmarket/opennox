@@ -946,10 +946,10 @@ int nox_xxx_genReadSpellSet_51EFB0(int a1, FILE* a2) {
 
 //----- (0051F030) --------------------------------------------------------
 int nox_xxx_genReadWeaponSet_51F030(int a1, FILE* a2) {
-	char* v2; // ebx
-	int v3;   // ecx
-	int v4;   // eax
-	int i;    // eax
+	nox_mapgen_itemSet_t* v2; // ebx
+	nox_mapgen_itemSet_t* v3; // ecx
+	int v4;                   // eax
+	nox_mapgen_itemSet_t* i;  // eax
 
 	dword_5d4594_2487524 = 0;
 	while (1) {
@@ -960,124 +960,111 @@ int nox_xxx_genReadWeaponSet_51F030(int a1, FILE* a2) {
 			break;
 		}
 		if (!nox_strcmpi("WEAPON", (const char*)getMemAt(0x5D4594, 2487264))) {
-			v2 = (char*)calloc(1u, 0x9Cu);
+			v2 = (nox_mapgen_itemSet_t*)calloc(1u, sizeof(nox_mapgen_itemSet_t));
 			if (!v2 || !nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 				return 0;
 			}
-			strcpy(v2 + 60, (const char*)getMemAt(0x5D4594, 2487264));
-			if (nox_strcmpi("TEMPLATE", v2 + 60)) {
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)v2 + offsetof(nox_mapgen_itemSet_t, obj_type), (const char*)getMemAt(0x5D4594, 2487264));
+			if (nox_strcmpi("TEMPLATE", v2->obj_type)) {
 				if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 					return 0;
 				}
-				strcpy(v2, (const char*)getMemAt(0x5D4594, 2487264));
+				// through the object base, so a long token keeps the original fortify bound
+				strcpy((char*)v2 + offsetof(nox_mapgen_itemSet_t, name), (const char*)getMemAt(0x5D4594, 2487264));
 			}
-			if (!sub_51F230((int)v2, a2)) {
+			if (!sub_51F230(v2, a2)) {
 				return 0;
 			}
-			if (nox_strcmpi("TEMPLATE", v2 + 60)) {
-				*((uint32_t*)v2 + 38) = 0;
-				v3 = *(uint32_t*)(a1 + 1100);
+			if (nox_strcmpi("TEMPLATE", v2->obj_type)) {
+				v2->next = 0;
+				v3 = *(nox_mapgen_itemSet_t**)(a1 + 1100);
 				if (v3) {
-					for (i = *(uint32_t*)(v3 + 152); i; i = *(uint32_t*)(i + 152)) {
+					for (i = v3->next; i; i = i->next) {
 						v3 = i;
 					}
-					*(uint32_t*)(v3 + 152) = v2;
+					v3->next = v2;
 					++*(uint32_t*)(a1 + 1104);
 				} else {
 					v4 = *(uint32_t*)(a1 + 1104);
-					*(uint32_t*)(a1 + 1100) = v2;
+					*(nox_mapgen_itemSet_t**)(a1 + 1100) = v2;
 					*(uint32_t*)(a1 + 1104) = v4 + 1;
 				}
 			} else {
-				dword_5d4594_2487524 = v2;
+				dword_5d4594_2487524 = (uint32_t)v2;
 			}
 		}
 	}
 	if (dword_5d4594_2487524) {
-		nox_xxx_mapGenFreeStr_51F1F0(*(void**)&dword_5d4594_2487524);
+		nox_xxx_mapGenFreeStr_51F1F0(*(nox_mapgen_itemSet_t**)&dword_5d4594_2487524);
 	}
 	dword_5d4594_2487524 = 0;
 	return 1;
 }
 
 //----- (0051F1F0) --------------------------------------------------------
-void nox_xxx_mapGenFreeStr_51F1F0(void* lpMem) {
-	char* v1; // esi
-	int v2;   // edi
+void nox_xxx_mapGenFreeStr_51F1F0(nox_mapgen_itemSet_t* lpMem) {
+	int i; // edi
 
-	v1 = (char*)lpMem + 120;
-	v2 = 4;
-	do {
-		if (*((uint32_t*)v1 + 4)) {
-			free(*(void**)v1);
+	for (i = 0; i < 4; i++) {
+		if (lpMem->list_cnt[i]) {
+			free(lpMem->lists[i]);
 		}
-		v1 += 4;
-		--v2;
-	} while (v2);
+	}
 	free(lpMem);
 }
 
 //----- (0051F230) --------------------------------------------------------
-int sub_51F230(int a1, FILE* a2) {
-	int v2;           // ebx
-	int v3;           // edx
-	uint32_t* v4;     // ecx
-	int v5;           // edi
-	signed int* v6;   // edx
-	int v7;           // esi
-	int v8;           // edi
-	signed int v9;    // ebx
-	int v10;          // ebp
-	uint32_t* v11;    // esi
-	int v12;          // edx
-	const char* v13;  // edi
-	uint32_t* v14;    // ecx
-	char* v15;        // ebp
-	signed int v16;   // esi
-	char* v17;        // edi
-	int v18;          // esi
-	int v19;          // ebp
-	const char* v20;  // edx
-	char* v21;        // eax
-	signed int v22;   // esi
-	char* v23;        // edi
-	bool v24;         // zf
-	char* v25;        // edx
-	char* v26;        // ebp
-	const char* v27;  // edi
-	unsigned int v28; // ecx
-	char v29;         // al
-	const char* v30;  // esi
-	char* v31;        // edi
-	char* v32;        // edi
-	const char* v33;  // esi
-	int v34;          // ecx
-	uint32_t* v35;    // eax
-	void* v36;        // eax
-	int v37;          // edx
-	signed int v38;   // ebp
-	const char* v39;  // edi
-	char* v40;        // esi
-	uint32_t* v41;    // ecx
-	char* v42;        // eax
-	int v43;          // edx
-	char* v44;        // edi
-	uint32_t* v46;    // [esp+10h] [ebp-12C38h]
-	char* v47;        // [esp+14h] [ebp-12C34h]
-	char* v48;        // [esp+18h] [ebp-12C30h]
-	uint32_t* v49;    // [esp+1Ch] [ebp-12C2Ch]
-	char* v50;        // [esp+20h] [ebp-12C28h]
-	char* v51;        // [esp+24h] [ebp-12C24h]
-	int* v52;         // [esp+28h] [ebp-12C20h]
-	char* v53;        // [esp+2Ch] [ebp-12C1Ch]
-	int v54;          // [esp+30h] [ebp-12C18h]
-	int v55;          // [esp+34h] [ebp-12C14h]
-	int v56;          // [esp+38h] [ebp-12C10h]
-	int v57;          // [esp+3Ch] [ebp-12C0Ch]
-	int v58;          // [esp+40h] [ebp-12C08h]
-	int i;            // [esp+44h] [ebp-12C04h]
-	char v60[15360];  // [esp+48h] [ebp-12C00h]
-	char v61[61440];  // [esp+3C48h] [ebp-F000h]
+int sub_51F230(nox_mapgen_itemSet_t* a1, FILE* a2) {
+	int v2;                     // ebx
+	int v3;                     // edx
+	signed int* v6;             // edx
+	signed int v9;              // ebx
+	int v10;                    // ebp
+	int v12;                    // edx
+	const char* v13;            // edi
+	uint32_t* v14;              // ecx
+	char* v15;                  // ebp
+	signed int v16;             // esi
+	char* v17;                  // edi
+	int v18;                    // esi
+	int v19;                    // ebp
+	const char* v20;            // edx
+	char* v21;                  // eax
+	signed int v22;             // esi
+	char* v23;                  // edi
+	bool v24;                   // zf
+	char* v25;                  // edx
+	char* v26;                  // ebp
+	const char* v27;            // edi
+	unsigned int v28;           // ecx
+	char v29;                   // al
+	const char* v30;            // esi
+	char* v31;                  // edi
+	char* v32;                  // edi
+	const char* v33;            // esi
+	int v34;                    // ecx
+	uint32_t* v35;              // eax
+	void* v36;                  // eax
+	int v37;                    // edx
+	signed int v38;             // ebp
+	const char* v39;            // edi
+	char* v40;                  // esi
+	nox_mapgen_itemSet_t* tmpl; // ecx
+	int k;                      // [esp+14h] [ebp-12C34h]
+	uint32_t* v46;              // [esp+10h] [ebp-12C38h]
+	char* v47;                  // [esp+14h] [ebp-12C34h]
+	char* v48;                  // [esp+18h] [ebp-12C30h]
+	char* v50;                  // [esp+20h] [ebp-12C28h]
+	char* v51;                  // [esp+24h] [ebp-12C24h]
+	int* v52;                   // [esp+28h] [ebp-12C20h]
+	char* v53;                  // [esp+2Ch] [ebp-12C1Ch]
+	int v55;                    // [esp+34h] [ebp-12C14h]
+	int v56;                    // [esp+38h] [ebp-12C10h]
+	int v57;                    // [esp+3Ch] [ebp-12C0Ch]
+	int v58;                    // [esp+40h] [ebp-12C08h]
+	char v60[15360];            // [esp+48h] [ebp-12C00h]
+	char v61[61440];            // [esp+3C48h] [ebp-F000h]
 
 	v55 = 0;
 	v56 = 0;
@@ -1089,25 +1076,18 @@ int sub_51F230(int a1, FILE* a2) {
 		}
 		if (!nox_strcmpi("END", (const char*)getMemAt(0x5D4594, 2487264))) {
 			v50 = v61;
-			v4 = (uint32_t*)(a1 + 120);
-			v5 = 16 - a1;
 			v6 = &v55;
-			v7 = 120 - (uint32_t)&v55;
-			v47 = 0;
+			k = 0;
 			v52 = &v55;
-			v49 = (uint32_t*)(a1 + 120);
-			v54 = 16 - a1;
-			for (i = 120 - (uint32_t)&v55;; v7 = i) {
+			for (;;) {
 				if (dword_5d4594_2487524) {
-					v8 = (int)v4 + v5;
-					v9 = *(uint32_t*)(v8 + dword_5d4594_2487524);
+					tmpl = *(nox_mapgen_itemSet_t**)&dword_5d4594_2487524;
+					v9 = tmpl->list_cnt[k];
 					if (v9 > 0) {
-						v10 = *(uint32_t*)(v8 + dword_5d4594_2487524);
-						v11 = (signed int*)((char*)v6 + v7 + dword_5d4594_2487524);
+						v10 = tmpl->list_cnt[k];
 						v12 = 0;
-						v46 = v11;
 						do {
-							v13 = (const char*)(v12 + *v46);
+							v13 = &tmpl->lists[k][v12];
 							v48 = &v60[v12];
 							v12 += 60;
 							strcpy(v48, v13);
@@ -1208,8 +1188,8 @@ int sub_51F230(int a1, FILE* a2) {
 				v24 = v9 == 0;
 			LABEL_49:
 				if (!v24) {
-					v36 = calloc(v9, 0x3Cu);
-					*v49 = v36;
+					v36 = calloc(v9, sizeof(char[60]));
+					a1->lists[k] = v36;
 					if (!v36) {
 						return 0;
 					}
@@ -1218,28 +1198,20 @@ int sub_51F230(int a1, FILE* a2) {
 						v38 = v9;
 						do {
 							v39 = &v60[v37];
-							v40 = (char*)(v37 + *v49);
+							v40 = &a1->lists[k][v37];
 							v37 += 60;
 							v53 = strcpy(v40, v39);
 							--v38;
 						} while (v38);
 					}
 				}
-				v41 = v49;
-				v42 = v47;
-				v43 = (int)v52;
-				v44 = v50;
-				v49[4] = v9;
-				v6 = (signed int*)(v43 + 4);
-				v4 = v41 + 1;
-				v47 = v42 + 1;
+				a1->list_cnt[k] = v9;
+				v6 = v52 + 1;
 				v52 = v6;
-				v49 = v4;
-				v50 = v44 + 15360;
-				if ((int)(v42 + 1) >= 4) {
+				v50 = v50 + 15360;
+				if (++k >= 4) {
 					return 1;
 				}
-				v5 = v54;
 			}
 		}
 		if (nox_strcmpi("EFFECTIVENESS", (const char*)getMemAt(0x5D4594, 2487264)) &&
@@ -1279,10 +1251,10 @@ int sub_51F230(int a1, FILE* a2) {
 
 //----- (0051F640) --------------------------------------------------------
 int nox_xxx_genReadArmorSet_51F640(int a1, FILE* a2) {
-	char* v2; // ebx
-	int v3;   // ecx
-	int v4;   // eax
-	int i;    // eax
+	nox_mapgen_itemSet_t* v2; // ebx
+	nox_mapgen_itemSet_t* v3; // ecx
+	int v4;                   // eax
+	nox_mapgen_itemSet_t* i;  // eax
 
 	dword_5d4594_2487524 = 0;
 	while (1) {
@@ -1293,41 +1265,43 @@ int nox_xxx_genReadArmorSet_51F640(int a1, FILE* a2) {
 			break;
 		}
 		if (!nox_strcmpi("ARMOR", (const char*)getMemAt(0x5D4594, 2487264))) {
-			v2 = (char*)calloc(1u, 0x9Cu);
+			v2 = (nox_mapgen_itemSet_t*)calloc(1u, sizeof(nox_mapgen_itemSet_t));
 			if (!v2 || !nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 				return 0;
 			}
-			strcpy(v2 + 60, (const char*)getMemAt(0x5D4594, 2487264));
-			if (nox_strcmpi("TEMPLATE", v2 + 60)) {
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)v2 + offsetof(nox_mapgen_itemSet_t, obj_type), (const char*)getMemAt(0x5D4594, 2487264));
+			if (nox_strcmpi("TEMPLATE", v2->obj_type)) {
 				if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 					return 0;
 				}
-				strcpy(v2, (const char*)getMemAt(0x5D4594, 2487264));
+				// through the object base, so a long token keeps the original fortify bound
+				strcpy((char*)v2 + offsetof(nox_mapgen_itemSet_t, name), (const char*)getMemAt(0x5D4594, 2487264));
 			}
-			if (!sub_51F230((int)v2, a2)) {
+			if (!sub_51F230(v2, a2)) {
 				return 0;
 			}
-			if (nox_strcmpi("TEMPLATE", v2 + 60)) {
-				*((uint32_t*)v2 + 38) = 0;
-				v3 = *(uint32_t*)(a1 + 1108);
+			if (nox_strcmpi("TEMPLATE", v2->obj_type)) {
+				v2->next = 0;
+				v3 = *(nox_mapgen_itemSet_t**)(a1 + 1108);
 				if (v3) {
-					for (i = *(uint32_t*)(v3 + 152); i; i = *(uint32_t*)(i + 152)) {
+					for (i = v3->next; i; i = i->next) {
 						v3 = i;
 					}
-					*(uint32_t*)(v3 + 152) = v2;
+					v3->next = v2;
 					++*(uint32_t*)(a1 + 1112);
 				} else {
 					v4 = *(uint32_t*)(a1 + 1112);
-					*(uint32_t*)(a1 + 1108) = v2;
+					*(nox_mapgen_itemSet_t**)(a1 + 1108) = v2;
 					*(uint32_t*)(a1 + 1112) = v4 + 1;
 				}
 			} else {
-				dword_5d4594_2487524 = v2;
+				dword_5d4594_2487524 = (uint32_t)v2;
 			}
 		}
 	}
 	if (dword_5d4594_2487524) {
-		nox_xxx_mapGenFreeStr_51F1F0(*(void**)&dword_5d4594_2487524);
+		nox_xxx_mapGenFreeStr_51F1F0(*(nox_mapgen_itemSet_t**)&dword_5d4594_2487524);
 	}
 	dword_5d4594_2487524 = 0;
 	return 1;
@@ -1379,46 +1353,44 @@ int nox_xxx_genReadExit_51F800(int a1, FILE* a2) {
 
 //----- (0051F9F0) --------------------------------------------------------
 int nox_xxx_genReadDecor_51F9F0(uint32_t* a1, FILE* a2) {
-	uint8_t* v2;       // eax
-	int v3;            // edi
-	FILE* v4;          // esi
-	int v5;            // ebx
-	int v6;            // ebp
-	const char** v7;   // eax
-	unsigned char* v8; // esi
-	int v9;            // ecx
-	int v10;           // ecx
-	int result;        // eax
-	int v12;           // ecx
-	int v13;           // ecx
-	int v14;           // ecx
-	char* v15;         // [esp+10h] [ebp-4h]
+	nox_mapgen_decor_t* v3;      // edi
+	FILE* v4;                    // esi
+	int v5;                      // ebx
+	int v6;                      // ebp
+	const char** v7;             // eax
+	unsigned char* v8;           // esi
+	int v9;                      // ecx
+	int v10;                     // ecx
+	int result;                  // eax
+	int v12;                     // ecx
+	int v13;                     // ecx
+	int v14;                     // ecx
+	nox_mapgen_wallFloor_t* v15; // [esp+10h] [ebp-4h]
 
 	v15 = 0;
-	v2 = calloc(1u, 0xE0u);
-	v3 = (int)v2;
-	if (!v2) {
+	v3 = (nox_mapgen_decor_t*)calloc(1u, sizeof(nox_mapgen_decor_t));
+	if (!v3) {
 		return 0;
 	}
 	v4 = a2;
-	v2[64] = 0;
-	*((uint32_t*)v2 + 18) = 1000;
-	*((uint32_t*)v2 + 19) = 0;
-	*((uint32_t*)v2 + 20) = 999999;
+	v3->occur_constraint = 0;
+	v3->frequency = 1000;
+	v3->room_size_min = 0;
+	v3->room_size_max = 999999;
 	if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 		return 0;
 	}
-	if (!nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)v3)) {
+	if (!nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)v3->name)) {
 		return 0;
 	}
 	if (!nox_strcmpi("ROOM", (const char*)getMemAt(0x5D4594, 2487264))) {
-		*(uint32_t*)(v3 + 60) = 0;
+		v3->kind = 0;
 	} else if (!nox_strcmpi("HALL", (const char*)getMemAt(0x5D4594, 2487264))) {
-		*(uint32_t*)(v3 + 60) = 1;
+		v3->kind = 1;
 	} else if (!nox_strcmpi("TEMPLATE", (const char*)getMemAt(0x5D4594, 2487264))) {
-		*(uint32_t*)(v3 + 60) = 2;
+		v3->kind = 2;
 	} else if (!nox_strcmpi("BACKDROP", (const char*)getMemAt(0x5D4594, 2487264))) {
-		*(uint32_t*)(v3 + 60) = 3;
+		v3->kind = 3;
 	} else {
 		return 0;
 	}
@@ -1427,32 +1399,32 @@ int nox_xxx_genReadDecor_51F9F0(uint32_t* a1, FILE* a2) {
 			return 0;
 		}
 		if (!nox_strcmpi("END", (const char*)getMemAt(0x5D4594, 2487264))) {
-			switch (*(uint32_t*)(v3 + 60)) {
+			switch (v3->kind) {
 			case 0:
-				*(uint32_t*)(v3 + 220) = a1[22];
+				v3->next = (nox_mapgen_decor_t*)a1[22];
 				v10 = a1[23];
-				a1[22] = v3;
+				a1[22] = (uint32_t)v3;
 				a1[23] = v10 + 1;
 				result = 1;
 				break;
 			case 1:
-				*(uint32_t*)(v3 + 220) = a1[30];
+				v3->next = (nox_mapgen_decor_t*)a1[30];
 				v12 = a1[31];
-				a1[30] = v3;
+				a1[30] = (uint32_t)v3;
 				a1[31] = v12 + 1;
 				result = 1;
 				break;
 			case 2:
-				*(uint32_t*)(v3 + 220) = a1[38];
+				v3->next = (nox_mapgen_decor_t*)a1[38];
 				v13 = a1[39];
-				a1[38] = v3;
+				a1[38] = (uint32_t)v3;
 				a1[39] = v13 + 1;
 				result = 1;
 				break;
 			case 3:
-				*(uint32_t*)(v3 + 220) = a1[46];
+				v3->next = (nox_mapgen_decor_t*)a1[46];
 				v14 = a1[47] + 1;
-				a1[46] = v3;
+				a1[46] = (uint32_t)v3;
 				a1[47] = v14;
 				result = 1;
 				break;
@@ -1482,7 +1454,7 @@ int nox_xxx_genReadDecor_51F9F0(uint32_t* a1, FILE* a2) {
 												do {
 													if (!nox_strcmpi(*v7, (const char*)getMemAt(
 																		   0x5D4594, 2487264))) {
-														if (!v15 || !sub_51FEC0((int)v15, v6, a2)) {
+														if (!v15 || !sub_51FEC0(v15, v6, a2)) {
 															return 0;
 														}
 														v5 = 1;
@@ -1499,7 +1471,7 @@ int nox_xxx_genReadDecor_51F9F0(uint32_t* a1, FILE* a2) {
 											} else if (!nox_xxx_genDecorReadDecorSet_51FFA0(v3, v4)) {
 												return 0;
 											}
-										} else if (!nox_xxx_genDecorReadCopy_520660(a1, (const char*)v3, v4)) {
+										} else if (!nox_xxx_genDecorReadCopy_520660(a1, v3, v4)) {
 											return 0;
 										}
 									} else if (!nox_xxx_genDecorReadRoomSizeCon_5209F0(v3, v4)) {
@@ -1515,7 +1487,7 @@ int nox_xxx_genReadDecor_51F9F0(uint32_t* a1, FILE* a2) {
 							return 0;
 						}
 					} else {
-						*(uint8_t*)(v3 + 67) = 1;
+						v3->must_occur = 1;
 					}
 				} else if (!nox_xxx_genDecorReadOccurLimit_5208D0(v3, v4)) {
 					return 0;
@@ -1534,24 +1506,26 @@ int nox_xxx_genReadDecor_51F9F0(uint32_t* a1, FILE* a2) {
 }
 
 //----- (0051FE00) --------------------------------------------------------
-char* nox_xxx_genDecorReadWallFloor_51FE00(int a1, FILE* a2) {
-	char* result; // eax
-	char* v3;     // ebx
-	int v4;       // ecx
+nox_mapgen_wallFloor_t* nox_xxx_genDecorReadWallFloor_51FE00(nox_mapgen_decor_t* a1, FILE* a2) {
+	nox_mapgen_wallFloor_t* result; // eax
+	nox_mapgen_wallFloor_t* v3;     // ebx
+	int v4;                         // ecx
 
-	result = (char*)calloc(1u, 0x80u);
+	result = (nox_mapgen_wallFloor_t*)calloc(1u, sizeof(nox_mapgen_wallFloor_t));
 	v3 = result;
 	if (result) {
-		result = (char*)nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
+		result = (nox_mapgen_wallFloor_t*)nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 		if (result) {
-			strcpy(v3, (const char*)getMemAt(0x5D4594, 2487264));
-			result = (char*)nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)v3 + offsetof(nox_mapgen_wallFloor_t, wall), (const char*)getMemAt(0x5D4594, 2487264));
+			result = (nox_mapgen_wallFloor_t*)nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 			if (result) {
-				strcpy(v3 + 60, (const char*)getMemAt(0x5D4594, 2487264));
-				*((uint32_t*)v3 + 31) = *(uint32_t*)(a1 + 84);
-				v4 = *(uint32_t*)(a1 + 88) + 1;
-				*(uint32_t*)(a1 + 84) = v3;
-				*(uint32_t*)(a1 + 88) = v4;
+				// through the object base, so a long token keeps the original fortify bound
+				strcpy((char*)v3 + offsetof(nox_mapgen_wallFloor_t, floor), (const char*)getMemAt(0x5D4594, 2487264));
+				v3->next = a1->wall_floor;
+				v4 = a1->wall_floor_cnt + 1;
+				a1->wall_floor = v3;
+				a1->wall_floor_cnt = v4;
 				result = v3;
 			}
 		}
@@ -1560,31 +1534,33 @@ char* nox_xxx_genDecorReadWallFloor_51FE00(int a1, FILE* a2) {
 }
 
 //----- (0051FEC0) --------------------------------------------------------
-int sub_51FEC0(int a1, int a2, FILE* a3) {
-	int result; // eax
-	int v4;     // ebx
-	int v5;     // ecx
-	int i;      // eax
+int sub_51FEC0(nox_mapgen_wallFloor_t* a1, int a2, FILE* a3) {
+	int result;                     // eax
+	nox_mapgen_wallFloorItem_t* v4; // ebx
+	nox_mapgen_wallFloorItem_t* v5; // ecx
+	nox_mapgen_wallFloorItem_t* i;  // eax
 
-	result = (int)calloc(1u, 0x80u);
-	v4 = result;
+	result = (int)calloc(1u, sizeof(nox_mapgen_wallFloorItem_t));
+	v4 = (nox_mapgen_wallFloorItem_t*)result;
 	if (result) {
-		*(uint32_t*)result = a2;
+		v4->kind = a2;
 		result = nox_xxx_mapGenReadLine_51E540(a3, getMemAt(0x5D4594, 2487264));
 		if (result) {
-			strcpy((char*)(v4 + 4), (const char*)getMemAt(0x5D4594, 2487264));
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)v4 + offsetof(nox_mapgen_wallFloorItem_t, wall), (const char*)getMemAt(0x5D4594, 2487264));
 			result = nox_xxx_mapGenReadLine_51E540(a3, getMemAt(0x5D4594, 2487264));
 			if (result) {
-				strcpy((char*)(v4 + 64), (const char*)getMemAt(0x5D4594, 2487264));
-				v5 = *(uint32_t*)(a1 + 120);
+				// through the object base, so a long token keeps the original fortify bound
+				strcpy((char*)v4 + offsetof(nox_mapgen_wallFloorItem_t, floor), (const char*)getMemAt(0x5D4594, 2487264));
+				v5 = a1->items;
 				if (v5) {
-					for (i = *(uint32_t*)(v5 + 124); i; i = *(uint32_t*)(i + 124)) {
+					for (i = v5->next; i; i = i->next) {
 						v5 = i;
 					}
-					*(uint32_t*)(v5 + 124) = v4;
+					v5->next = v4;
 					result = 1;
 				} else {
-					*(uint32_t*)(a1 + 120) = v4;
+					a1->items = v4;
 					result = 1;
 				}
 			}
@@ -1594,53 +1570,51 @@ int sub_51FEC0(int a1, int a2, FILE* a3) {
 }
 
 //----- (0051FFA0) --------------------------------------------------------
-int nox_xxx_genDecorReadDecorSet_51FFA0(int a1, FILE* a2) {
-	int v2;       // ebp
-	int result;   // eax
-	int* v4;      // esi
-	uint32_t* v5; // eax
-	uint32_t* v6; // eax
-	uint32_t* v7; // eax
-	int v8;       // eax
-	int v9;       // eax
-	int v10;      // ecx
-	int i;        // eax
-	int v12;      // [esp+10h] [ebp-4h]
+int nox_xxx_genDecorReadDecorSet_51FFA0(nox_mapgen_decor_t* a1, FILE* a2) {
+	nox_mapgen_decorItem_t* v2; // ebp
+	int result;                 // eax
+	nox_mapgen_decorSet_t* v4;  // esi
+	nox_mapgen_foreach_t* v5;   // eax
+	nox_mapgen_contains_t* v6;  // eax
+	int v8;                     // eax
+	int v9;                     // eax
+	nox_mapgen_decorSet_t* v10; // ecx
+	nox_mapgen_decorSet_t* i;   // eax
+	nox_mapgen_decorSet_t* v12; // [esp+10h] [ebp-4h]
 
 	v2 = 0;
-	result = (int)calloc(1u, 0x18u);
-	v4 = (int*)result;
-	v12 = result;
-	if (!result) {
+	v4 = (nox_mapgen_decorSet_t*)calloc(1u, sizeof(nox_mapgen_decorSet_t));
+	v12 = v4;
+	if (!v4) {
 		return 0;
 	}
 	result = nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 	if (!result) {
 		return 0;
 	}
-	*v4 = atoi((const char*)getMemAt(0x5D4594, 2487264));
+	v4->min = atoi((const char*)getMemAt(0x5D4594, 2487264));
 	result = nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 	if (!result) {
 		return 0;
 	}
-	v4[1] = atoi((const char*)getMemAt(0x5D4594, 2487264));
+	v4->max = atoi((const char*)getMemAt(0x5D4594, 2487264));
 	while (1) {
 		while (1) {
 			if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 				return 0;
 			}
 			if (!nox_strcmpi("END", (const char*)getMemAt(0x5D4594, 2487264))) {
-				v10 = *(uint32_t*)(a1 + 92);
+				v10 = a1->decor_sets;
 				if (v10) {
-					for (i = *(uint32_t*)(v10 + 20); i; i = *(uint32_t*)(i + 20)) {
+					for (i = v10->next; i; i = i->next) {
 						v10 = i;
 					}
-					*(uint32_t*)(v10 + 20) = v4;
+					v10->next = v4;
 				} else {
-					*(uint32_t*)(a1 + 92) = v4;
+					a1->decor_sets = v4;
 				}
-				v4[5] = 0;
-				++*(uint32_t*)(a1 + 96);
+				v4->next = 0;
+				++a1->decor_sets_cnt;
 				return 1;
 			}
 			if (nox_strcmpi("FOREACH", (const char*)getMemAt(0x5D4594, 2487264))) {
@@ -1649,21 +1623,21 @@ int nox_xxx_genDecorReadDecorSet_51FFA0(int a1, FILE* a2) {
 			if (!v2) {
 				return 0;
 			}
-			if (*(uint32_t*)v2 != 1) {
+			if (v2->kind != 1) {
 				return 0;
 			}
 			v5 = nox_xxx_gen_5205B0(a2);
 			if (!v5) {
 				return 0;
 			}
-			v5[2] = *(uint32_t*)(v2 + 84);
-			*(uint32_t*)(v2 + 84) = v5;
+			v5->next = v2->foreach;
+			v2->foreach = v5;
 		}
 		if (!nox_strcmpi("CONTAINS", (const char*)getMemAt(0x5D4594, 2487264))) {
 			if (v2) {
-				if (!*(uint32_t*)v2) {
+				if (!v2->kind) {
 					v6 = nox_xxx_gen_520380(a2);
-					*(uint32_t*)(v2 + 80) = v6;
+					v2->contains = v6;
 					if (v6) {
 						continue;
 					}
@@ -1671,122 +1645,123 @@ int nox_xxx_genDecorReadDecorSet_51FFA0(int a1, FILE* a2) {
 			}
 			return 0;
 		}
-		v7 = calloc(1u, 0x64u);
-		v2 = (int)v7;
-		if (!v7) {
+		v2 = (nox_mapgen_decorItem_t*)calloc(1u, sizeof(nox_mapgen_decorItem_t));
+		if (!v2) {
 			return 0;
 		}
-		*v7 = 0;
+		v2->kind = 0;
 		if (*getMemU32Ptr(0x587000, 253216)) {
 			do {
-				if (!nox_strcmpi(*(const char**)getMemAt(0x587000, 253216 + 4 * *(uint32_t*)v2),
-							  (const char*)getMemAt(0x5D4594, 2487264))) {
+				if (!nox_strcmpi(*(const char**)getMemAt(0x587000, 253216 + 4 * v2->kind),
+								 (const char*)getMemAt(0x5D4594, 2487264))) {
 					break;
 				}
-				v8 = *(uint32_t*)v2 + 1;
-				*(uint32_t*)v2 = v8;
+				v8 = v2->kind + 1;
+				v2->kind = v8;
 			} while (*getMemU32Ptr(0x587000, 253216 + 4 * v8));
 		}
-		if (!*getMemU32Ptr(0x587000, 253216 + 4 * *(uint32_t*)v2)) {
-			free((void*)v2);
+		if (!*getMemU32Ptr(0x587000, 253216 + 4 * v2->kind)) {
+			free(v2);
 			return 0;
 		}
-		switch (*(uint32_t*)v2) {
+		switch (v2->kind) {
 		case 0:
 		case 1:
 			if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
-				free((void*)v2);
+				free(v2);
 				return 0;
 			}
-			strcpy((char*)(v2 + 4), (const char*)getMemAt(0x5D4594, 2487264));
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)v2 + offsetof(nox_mapgen_decorItem_t, name), (const char*)getMemAt(0x5D4594, 2487264));
 			if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
-				free((void*)v2);
+				free(v2);
 				return 0;
 			}
 			if (nox_strcmpi("DENSITY", (const char*)getMemAt(0x5D4594, 2487264))) {
-				*(uint32_t*)(v2 + 64) = 0;
-				*(uint32_t*)(v2 + 68) = atoi((const char*)getMemAt(0x5D4594, 2487264));
+				v2->use_density = 0;
+				v2->min = atoi((const char*)getMemAt(0x5D4594, 2487264));
 				if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
-					free((void*)v2);
+					free(v2);
 					return 0;
 				}
-				*(uint32_t*)(v2 + 72) = atoi((const char*)getMemAt(0x5D4594, 2487264));
-				v4 = (int*)v12;
+				v2->max = atoi((const char*)getMemAt(0x5D4594, 2487264));
+				v4 = v12;
 				goto LABEL_39;
 			}
-			*(uint32_t*)(v2 + 64) = 1;
+			v2->use_density = 1;
 			if (nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
-				*(float*)(v2 + 76) = atof((const char*)getMemAt(0x5D4594, 2487264));
+				v2->density = atof((const char*)getMemAt(0x5D4594, 2487264));
 				if (nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
-					*(uint32_t*)(v2 + 68) = !strcmp("*", (const char*)getMemAt(0x5D4594, 2487264))
-												? 0
-												: atoi((const char*)getMemAt(0x5D4594, 2487264));
+					v2->min = !strcmp("*", (const char*)getMemAt(0x5D4594, 2487264))
+								  ? 0
+								  : atoi((const char*)getMemAt(0x5D4594, 2487264));
 					if (nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 						if (!strcmp("*", (const char*)getMemAt(0x5D4594, 2487264))) {
-							*(uint32_t*)(v2 + 72) = 999999;
+							v2->max = 999999;
 						} else {
-							*(uint32_t*)(v2 + 72) = atoi((const char*)getMemAt(0x5D4594, 2487264));
+							v2->max = atoi((const char*)getMemAt(0x5D4594, 2487264));
 						}
-						v4 = (int*)v12;
+						v4 = v12;
 						goto LABEL_39;
 					}
 				}
 			}
-			free((void*)v2);
+			free(v2);
 			return 0;
 		case 3:
 		case 4:
 		case 5:
 			if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
-				free((void*)v2);
+				free(v2);
 				return 0;
 			}
-			strcpy((char*)(v2 + 4), (const char*)getMemAt(0x5D4594, 2487264));
-			v4 = (int*)v12;
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)v2 + offsetof(nox_mapgen_decorItem_t, name), (const char*)getMemAt(0x5D4594, 2487264));
+			v4 = v12;
 			break;
 		default:
 			break;
 		}
 	LABEL_39:
-		*(uint32_t*)(v2 + 88) = v4[2];
-		v9 = v4[3] + 1;
-		v4[2] = v2;
-		v4[3] = v9;
+		v2->next = v4->items;
+		v9 = v4->items_cnt + 1;
+		v4->items = v2;
+		v4->items_cnt = v9;
 	}
 }
 
 //----- (00520380) --------------------------------------------------------
-uint32_t* nox_xxx_gen_520380(FILE* a1) {
-	uint32_t* v1;      // ebx
-	uint32_t* v2;      // ebp
-	int v3;            // eax
-	int v4;            // edi
-	const char** v5;   // eax
-	unsigned char* v6; // esi
-	int v7;            // ecx
-	int v8;            // eax
-	uint32_t* v9;      // eax
-	uint32_t* i;       // ecx
-	uint32_t* v11;     // ecx
-	uint32_t* v13;     // eax
-	uint32_t* v14;     // esi
-	int v15;           // [esp+10h] [ebp-Ch]
-	int v16;           // [esp+14h] [ebp-8h]
-	int v17;           // [esp+18h] [ebp-4h]
+nox_mapgen_contains_t* nox_xxx_gen_520380(FILE* a1) {
+	nox_mapgen_contains_t* v1;  // ebx
+	nox_mapgen_contains_t* v2;  // ebp
+	int v3;                     // eax
+	int v4;                     // edi
+	const char** v5;            // eax
+	unsigned char* v6;          // esi
+	int v7;                     // ecx
+	int v8;                     // eax
+	nox_mapgen_contains_t* v9;  // eax
+	nox_mapgen_contains_t* i;   // ecx
+	nox_mapgen_contains_t* v11; // ecx
+	nox_mapgen_contains_t* v13; // eax
+	nox_mapgen_contains_t* v14; // esi
+	int v15;                    // [esp+10h] [ebp-Ch]
+	int v16;                    // [esp+14h] [ebp-8h]
+	int v17;                    // [esp+18h] [ebp-4h]
 
 	v1 = 0;
 	v17 = 0;
 	v15 = 0;
 	v16 = 100;
 LABEL_2:
-	v2 = calloc(1u, 0x80Cu);
+	v2 = (nox_mapgen_contains_t*)calloc(1u, sizeof(nox_mapgen_contains_t));
 	if (v2 && nox_xxx_mapGenReadLine_51E540(a1, getMemAt(0x5D4594, 2487264))) {
 		if (!strcmp("*", (const char*)getMemAt(0x5D4594, 2487264))) {
-			*v2 = -1;
+			v2->chance = -1;
 			++v15;
 		} else {
 			v3 = atoi((const char*)getMemAt(0x5D4594, 2487264));
-			*v2 = v3;
+			v2->chance = v3;
 			v16 -= v3;
 		}
 		while (nox_xxx_mapGenReadLine_51E540(a1, getMemAt(0x5D4594, 2487264))) {
@@ -1798,11 +1773,11 @@ LABEL_2:
 				goto LABEL_A;
 			}
 			if (v1) {
-				v9 = (uint32_t*)v1[514];
-				for (i = v1; v9; v9 = (uint32_t*)v9[514]) {
+				v9 = v1->next;
+				for (i = v1; v9; v9 = v9->next) {
 					i = v9;
 				}
-				i[514] = v2;
+				i->next = v2;
 			} else {
 				v1 = v2;
 			}
@@ -1810,10 +1785,10 @@ LABEL_2:
 				if (v15) {
 					v11 = v1;
 					do {
-						if ((int)*v11 < 0) {
-							*v11 = v16 / v15 + 1;
+						if (v11->chance < 0) {
+							v11->chance = v16 / v15 + 1;
 						}
-						v11 = (uint32_t*)v11[514];
+						v11 = v11->next;
 					} while (v11);
 				}
 				return v1;
@@ -1838,21 +1813,21 @@ LABEL_2:
 				free(v2);
 				break;
 			}
-			v2[16 * v2[513] + 1] = v4;
-			if (!nox_xxx_mapGenReadLine_51E540(a1, &v2[16 * v2[513] + 2])) {
+			v2->entries[v2->cnt].kind = v4;
+			if (!nox_xxx_mapGenReadLine_51E540(a1, (uint8_t*)v2->entries[v2->cnt].name)) {
 				break;
 			}
-			v8 = v2[513] + 1;
-			v2[513] = v8;
+			v8 = v2->cnt + 1;
+			v2->cnt = v8;
 			if (v8 >= 32) {
-				v2[513] = 31;
+				v2->cnt = 31;
 			}
 		}
 	}
 	v13 = v1;
 	if (v1) {
 		do {
-			v14 = (uint32_t*)v13[514];
+			v14 = v13->next;
 			free(v13);
 			v13 = v14;
 		} while (v14);
@@ -1861,24 +1836,24 @@ LABEL_2:
 }
 
 //----- (005205B0) --------------------------------------------------------
-uint32_t* nox_xxx_gen_5205B0(FILE* a1) {
-	uint32_t* result; // eax
-	uint32_t* v2;     // esi
-	uint32_t* v3;     // eax
+nox_mapgen_foreach_t* nox_xxx_gen_5205B0(FILE* a1) {
+	nox_mapgen_foreach_t* result; // eax
+	nox_mapgen_foreach_t* v2;     // esi
+	nox_mapgen_contains_t* v3;    // eax
 
-	result = (uint32_t*)nox_xxx_mapGenReadLine_51E540(a1, getMemAt(0x5D4594, 2487264));
+	result = (nox_mapgen_foreach_t*)nox_xxx_mapGenReadLine_51E540(a1, getMemAt(0x5D4594, 2487264));
 	if (result) {
-		result = calloc(1u, 0xCu);
+		result = (nox_mapgen_foreach_t*)calloc(1u, sizeof(nox_mapgen_foreach_t));
 		v2 = result;
 		if (result) {
-			*result = nox_xxx_getNameId_4E3AA0((char*)getMemAt(0x5D4594, 2487264));
+			result->type_id = nox_xxx_getNameId_4E3AA0((char*)getMemAt(0x5D4594, 2487264));
 			if (nox_xxx_mapGenReadLine_51E540(a1, getMemAt(0x5D4594, 2487264))) {
 				if (nox_strcmpi("CONTAINS", (const char*)getMemAt(0x5D4594, 2487264))) {
 					free(v2);
 					result = 0;
 				} else {
 					v3 = nox_xxx_gen_520380(a1);
-					v2[1] = v3;
+					v2->contains = v3;
 					if (v3) {
 						result = v2;
 					} else {
@@ -1896,108 +1871,108 @@ uint32_t* nox_xxx_gen_5205B0(FILE* a1) {
 }
 
 //----- (00520660) --------------------------------------------------------
-int nox_xxx_genDecorReadCopy_520660(uint32_t* a1, const char* a2, FILE* a3) {
-	int result;     // eax
-	int v4;         // eax
-	int v5;         // eax
-	const char* v6; // eax
-	const char* v7; // ebx
-	uint32_t* i;    // ebp
-	uint32_t* v9;   // eax
-	int v10;        // edx
-	uint32_t* v11;  // ebp
-	uint32_t* j;    // eax
-	uint32_t* k;    // ebx
-	uint32_t* v14;  // eax
-	int v15;        // edx
+int nox_xxx_genDecorReadCopy_520660(uint32_t* a1, nox_mapgen_decor_t* a2, FILE* a3) {
+	int result;                 // eax
+	int v4;                     // eax
+	int v5;                     // eax
+	nox_mapgen_decor_t* v6;     // eax
+	nox_mapgen_decor_t* v7;     // ebx
+	nox_mapgen_wallFloor_t* i;  // ebp
+	nox_mapgen_wallFloor_t* v9; // eax
+	int v10;                    // edx
+	nox_mapgen_decorSet_t* v11; // ebp
+	nox_mapgen_decorSet_t* j;   // eax
+	nox_mapgen_decorSet_t* k;   // ebx
+	nox_mapgen_decorSet_t* v14; // eax
+	int v15;                    // edx
 
 	result = nox_xxx_mapGenReadLine_51E540(a3, getMemAt(0x5D4594, 2487264));
 	if (!result) {
 		return 0;
 	}
-	v4 = *((uint32_t*)a2 + 15);
+	v4 = a2->kind;
 	if (v4) {
 		v5 = v4 - 1;
 		if (v5) {
 			if (v5 == 1) {
-				v6 = (const char*)a1[38];
+				v6 = (nox_mapgen_decor_t*)a1[38];
 			} else {
 				v6 = a2;
 			}
 		} else {
-			v6 = (const char*)a1[30];
+			v6 = (nox_mapgen_decor_t*)a1[30];
 		}
 	} else {
-		v6 = (const char*)a1[22];
+		v6 = (nox_mapgen_decor_t*)a1[22];
 	}
 	v7 = v6;
 	if (v6) {
-		while (strcmp(v7, (const char*)getMemAt(0x5D4594, 2487264))) {
-			v7 = (const char*)*((uint32_t*)v7 + 55);
+		while (strcmp(v7->name, (const char*)getMemAt(0x5D4594, 2487264))) {
+			v7 = v7->next;
 			if (!v7) {
 				break;
 			}
 		}
 	}
 	if (!v7) {
-		v7 = (const char*)a1[38];
+		v7 = (nox_mapgen_decor_t*)a1[38];
 		if (!v7) {
 			return 0;
 		}
-		while (strcmp(v7, (const char*)getMemAt(0x5D4594, 2487264))) {
-			v7 = (const char*)*((uint32_t*)v7 + 55);
+		while (strcmp(v7->name, (const char*)getMemAt(0x5D4594, 2487264))) {
+			v7 = v7->next;
 			if (!v7) {
 				return 0;
 			}
 		}
 	}
-	for (i = (uint32_t*)*((uint32_t*)v7 + 21); i; i = (uint32_t*)i[31]) {
-		v9 = calloc(1u, 0x80u);
+	for (i = v7->wall_floor; i; i = i->next) {
+		v9 = (nox_mapgen_wallFloor_t*)calloc(1u, sizeof(nox_mapgen_wallFloor_t));
 		if (!v9) {
 			return 0;
 		}
-		memcpy(v9, i, 0x80u);
-		v9[31] = *((uint32_t*)a2 + 21);
-		v10 = *((uint32_t*)a2 + 22) + 1;
-		*((uint32_t*)a2 + 21) = v9;
-		*((uint32_t*)a2 + 22) = v10;
+		memcpy(v9, i, sizeof(nox_mapgen_wallFloor_t));
+		v9->next = a2->wall_floor;
+		v10 = a2->wall_floor_cnt + 1;
+		a2->wall_floor = v9;
+		a2->wall_floor_cnt = v10;
 	}
-	v11 = (uint32_t*)*((uint32_t*)a2 + 23);
+	v11 = a2->decor_sets;
 	if (v11) {
-		for (j = (uint32_t*)v11[5]; j; j = (uint32_t*)j[5]) {
+		for (j = v11->next; j; j = j->next) {
 			v11 = j;
 		}
 	}
-	for (k = (uint32_t*)*((uint32_t*)v7 + 23); k; v11 = v14) {
-		v14 = calloc(1u, 0x18u);
+	for (k = v7->decor_sets; k; v11 = v14) {
+		v14 = (nox_mapgen_decorSet_t*)calloc(1u, sizeof(nox_mapgen_decorSet_t));
 		if (!v14) {
 			return 0;
 		}
 		v15 = 1;
-		memcpy(v14, k, 0x18u);
-		v14[4] = 1;
-		v14[5] = 0;
+		memcpy(v14, k, sizeof(nox_mapgen_decorSet_t));
+		v14->field_16 = 1;
+		v14->next = 0;
 		if (v11) {
-			v11[5] = v14;
-			v15 = *((uint32_t*)a2 + 24) + 1;
+			v11->next = v14;
+			v15 = a2->decor_sets_cnt + 1;
 		} else {
-			*((uint32_t*)a2 + 23) = v14;
+			a2->decor_sets = v14;
 		}
-		*((uint32_t*)a2 + 24) = v15;
-		k = (uint32_t*)k[5];
+		a2->decor_sets_cnt = v15;
+		k = k->next;
 	}
 	return 1;
 }
 
 //----- (00520810) --------------------------------------------------------
-int nox_xxx_genDecorReadOccurConstraint_520810(int a1, FILE* a2) {
+int nox_xxx_genDecorReadOccurConstraint_520810(nox_mapgen_decor_t* a1, FILE* a2) {
 	char* v3;          // ebx
 	int v4;            // edi
 	const char** v5;   // eax
 	unsigned char* v6; // esi
 	int v7;            // ecx
 
-	*(uint8_t*)(a1 + 64) = 0;
+	a1->occur_constraint = 0;
 	if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 		return 0;
 	}
@@ -2022,7 +1997,7 @@ int nox_xxx_genDecorReadOccurConstraint_520810(int a1, FILE* a2) {
 				if (!*getMemU32Ptr(0x587000, 253144 + 4 * v4)) {
 					break;
 				}
-				*(uint8_t*)(a1 + 64) |= 1 << v4;
+				a1->occur_constraint |= 1 << v4;
 				v3 = strtok(0, "+");
 				if (!v3) {
 					return 1;
@@ -2035,19 +2010,19 @@ int nox_xxx_genDecorReadOccurConstraint_520810(int a1, FILE* a2) {
 }
 
 //----- (005208D0) --------------------------------------------------------
-int nox_xxx_genDecorReadOccurLimit_5208D0(int a1, FILE* a2) {
+int nox_xxx_genDecorReadOccurLimit_5208D0(nox_mapgen_decor_t* a1, FILE* a2) {
 	int result; // eax
 
 	result = nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 	if (result) {
-		*(uint8_t*)(a1 + 65) = atoi((const char*)getMemAt(0x5D4594, 2487264));
+		a1->occur_limit = atoi((const char*)getMemAt(0x5D4594, 2487264));
 		result = 1;
 	}
 	return result;
 }
 
 //----- (00520910) --------------------------------------------------------
-int nox_xxx_genDecorReadFrequency_520910(int a1, FILE* a2) {
+int nox_xxx_genDecorReadFrequency_520910(nox_mapgen_decor_t* a1, FILE* a2) {
 	int result; // eax
 
 	result = nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
@@ -2057,44 +2032,44 @@ int nox_xxx_genDecorReadFrequency_520910(int a1, FILE* a2) {
 				if (nox_strcmpi("RARE", (const char*)getMemAt(0x5D4594, 2487264))) {
 					if (nox_strcmpi("VERY_RARE", (const char*)getMemAt(0x5D4594, 2487264))) {
 						if (!nox_strcmpi("HARDLY_EVER", (const char*)getMemAt(0x5D4594, 2487264))) {
-							*(uint32_t*)(a1 + 72) = 1;
+							a1->frequency = 1;
 						}
 						result = 1;
 					} else {
 						result = 1;
-						*(uint32_t*)(a1 + 72) = 10;
+						a1->frequency = 10;
 					}
 				} else {
-					*(uint32_t*)(a1 + 72) = 100;
+					a1->frequency = 100;
 					result = 1;
 				}
 			} else {
 				result = 1;
-				*(uint32_t*)(a1 + 72) = 500;
+				a1->frequency = 500;
 			}
 		} else {
 			result = 1;
-			*(uint32_t*)(a1 + 72) = 1000;
+			a1->frequency = 1000;
 		}
 	}
 	return result;
 }
 
 //----- (005209F0) --------------------------------------------------------
-int nox_xxx_genDecorReadRoomSizeCon_5209F0(int a1, FILE* a2) {
+int nox_xxx_genDecorReadRoomSizeCon_5209F0(nox_mapgen_decor_t* a1, FILE* a2) {
 	int result; // eax
 
 	result = nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 	if (result) {
-		*(uint32_t*)(a1 + 76) = nox_strcmpi("*", (const char*)getMemAt(0x5D4594, 2487264))
-									? atoi((const char*)getMemAt(0x5D4594, 2487264))
-									: 0;
+		a1->room_size_min = nox_strcmpi("*", (const char*)getMemAt(0x5D4594, 2487264))
+								? atoi((const char*)getMemAt(0x5D4594, 2487264))
+								: 0;
 		result = nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 		if (result) {
 			if (nox_strcmpi("*", (const char*)getMemAt(0x5D4594, 2487264))) {
-				*(uint32_t*)(a1 + 80) = atoi((const char*)getMemAt(0x5D4594, 2487264));
+				a1->room_size_max = atoi((const char*)getMemAt(0x5D4594, 2487264));
 			} else {
-				*(uint32_t*)(a1 + 80) = 999999;
+				a1->room_size_max = 999999;
 			}
 			result = 1;
 		}
@@ -2103,51 +2078,51 @@ int nox_xxx_genDecorReadRoomSizeCon_5209F0(int a1, FILE* a2) {
 }
 
 //----- (00520A90) --------------------------------------------------------
-int nox_xxx_genDecorReadDoor_520A90(int a1, FILE* a2) {
-	return nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)(a1 + 100)) != 0;
+int nox_xxx_genDecorReadDoor_520A90(nox_mapgen_decor_t* a1, FILE* a2) {
+	return nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)a1->door) != 0;
 }
 
 //----- (00520AB0) --------------------------------------------------------
-int nox_xxx_genDecorReadDoubleDoor_520AB0(int a1, FILE* a2) {
-	return nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)(a1 + 160)) != 0;
+int nox_xxx_genDecorReadDoubleDoor_520AB0(nox_mapgen_decor_t* a1, FILE* a2) {
+	return nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)a1->double_door) != 0;
 }
 
 //----- (00520AD0) --------------------------------------------------------
 int nox_xxx_mapgenCheckSettings_520AD0(int* a1) {
-	int v1; // ecx
+	nox_mapgen_decor_t* v1; // ecx
 
-	v1 = *a1;
+	v1 = (nox_mapgen_decor_t*)*a1;
 	a1[2] = 0;
 	a1[3] = 0;
 	a1[4] = 0;
 	a1[5] = 0;
 	a1[6] = 0;
-	for (a1[7] = 0; v1; v1 = *(uint32_t*)(v1 + 220)) {
-		if (!*(uint8_t*)(v1 + 64)) {
-			a1[2] += *(uint32_t*)(v1 + 72);
-			a1[3] += *(uint32_t*)(v1 + 72);
-			a1[4] += *(uint32_t*)(v1 + 72);
-			a1[5] += *(uint32_t*)(v1 + 72);
-			a1[6] += *(uint32_t*)(v1 + 72);
-			a1[7] += *(uint32_t*)(v1 + 72);
+	for (a1[7] = 0; v1; v1 = v1->next) {
+		if (!v1->occur_constraint) {
+			a1[2] += v1->frequency;
+			a1[3] += v1->frequency;
+			a1[4] += v1->frequency;
+			a1[5] += v1->frequency;
+			a1[6] += v1->frequency;
+			a1[7] += v1->frequency;
 		}
-		if (*(uint8_t*)(v1 + 64) & 1) {
-			a1[2] += *(uint32_t*)(v1 + 72);
+		if (v1->occur_constraint & 1) {
+			a1[2] += v1->frequency;
 		}
-		if (*(uint8_t*)(v1 + 64) & 2) {
-			a1[3] += *(uint32_t*)(v1 + 72);
+		if (v1->occur_constraint & 2) {
+			a1[3] += v1->frequency;
 		}
-		if (*(uint8_t*)(v1 + 64) & 4) {
-			a1[4] += *(uint32_t*)(v1 + 72);
+		if (v1->occur_constraint & 4) {
+			a1[4] += v1->frequency;
 		}
-		if (*(uint8_t*)(v1 + 64) & 8) {
-			a1[5] += *(uint32_t*)(v1 + 72);
+		if (v1->occur_constraint & 8) {
+			a1[5] += v1->frequency;
 		}
-		if (*(uint8_t*)(v1 + 64) & 0x10) {
-			a1[6] += *(uint32_t*)(v1 + 72);
+		if (v1->occur_constraint & 0x10) {
+			a1[6] += v1->frequency;
 		}
-		if (*(uint8_t*)(v1 + 64) & 0x20) {
-			a1[7] += *(uint32_t*)(v1 + 72);
+		if (v1->occur_constraint & 0x20) {
+			a1[7] += v1->frequency;
 		}
 	}
 	if (!a1[2]) {
@@ -2170,10 +2145,10 @@ int nox_xxx_mapgenCheckSettings_520AD0(int* a1) {
 
 //----- (00520BF0) --------------------------------------------------------
 int nox_xxx_genReadPrefab_520BF0(int a1, FILE* a2) {
-	char* v2;     // esi
-	int v3;       // ebx
-	char* v4;     // eax
-	uint32_t* v5; // eax
+	nox_mapgen_prefab_t* v2;  // esi
+	int v3;                   // ebx
+	nox_mapgen_prefab_t* v4;  // eax
+	nox_mapgen_foreach_t* v5; // eax
 
 	v2 = 0;
 	v3 = 0;
@@ -2191,8 +2166,8 @@ int nox_xxx_genReadPrefab_520BF0(int a1, FILE* a2) {
 					if (!v5) {
 						return 0;
 					}
-					v5[2] = *((uint32_t*)v2 + 38);
-					*((uint32_t*)v2 + 38) = v5;
+					v5->next = v2->foreach;
+					v2->foreach = v5;
 				}
 			} else {
 				v3 = 1;
@@ -2204,7 +2179,7 @@ int nox_xxx_genReadPrefab_520BF0(int a1, FILE* a2) {
 				return 0;
 			}
 			if (v3) {
-				*((uint32_t*)v4 + 18) = 1;
+				v4->must_occur = 1;
 				v3 = 0;
 			}
 		}
@@ -2213,18 +2188,19 @@ int nox_xxx_genReadPrefab_520BF0(int a1, FILE* a2) {
 }
 
 //----- (00520CE0) --------------------------------------------------------
-char* sub_520CE0(int a1, FILE* a2) {
-	char* result; // eax
-	int v3;       // ecx
+nox_mapgen_prefab_t* sub_520CE0(int a1, FILE* a2) {
+	nox_mapgen_prefab_t* result; // eax
+	int v3;                      // ecx
 
-	result = (char*)nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
+	result = (nox_mapgen_prefab_t*)nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264));
 	if (result) {
-		result = (char*)calloc(1u, 0xA0u);
+		result = (nox_mapgen_prefab_t*)calloc(1u, sizeof(nox_mapgen_prefab_t));
 		if (result) {
-			strcpy(result, (const char*)getMemAt(0x5D4594, 2487264));
-			*((uint32_t*)result + 39) = *(uint32_t*)(a1 + 80);
+			// through the object base, so a long token keeps the original fortify bound
+			strcpy((char*)result + offsetof(nox_mapgen_prefab_t, name), (const char*)getMemAt(0x5D4594, 2487264));
+			result->next = *(nox_mapgen_prefab_t**)(a1 + 80);
 			v3 = *(uint32_t*)(a1 + 84) + 1;
-			*(uint32_t*)(a1 + 80) = result;
+			*(nox_mapgen_prefab_t**)(a1 + 80) = result;
 			*(uint32_t*)(a1 + 84) = v3;
 		}
 	}
@@ -2233,58 +2209,58 @@ char* sub_520CE0(int a1, FILE* a2) {
 
 //----- (00520D50) --------------------------------------------------------
 uint32_t* sub_520D50(uint32_t* a1) {
-	uint32_t* v1;     // eax
-	uint32_t* v2;     // esi
-	uint32_t* v3;     // eax
-	uint32_t* v4;     // esi
-	uint32_t* v5;     // eax
-	uint32_t* v6;     // esi
-	uint32_t* v7;     // eax
-	uint32_t* v8;     // esi
-	uint32_t* result; // eax
-	uint32_t* v10;    // esi
+	nox_mapgen_decor_t* v1;      // eax
+	nox_mapgen_decor_t* v2;      // esi
+	nox_mapgen_decor_t* v3;      // eax
+	nox_mapgen_decor_t* v4;      // esi
+	nox_mapgen_itemSet_t* v5;    // eax
+	nox_mapgen_itemSet_t* v6;    // esi
+	nox_mapgen_itemSet_t* v7;    // eax
+	nox_mapgen_itemSet_t* v8;    // esi
+	nox_mapgen_prefab_t* result; // eax
+	nox_mapgen_prefab_t* v10;    // esi
 
-	v1 = (uint32_t*)a1[22];
+	v1 = (nox_mapgen_decor_t*)a1[22];
 	if (v1) {
 		do {
-			v2 = (uint32_t*)v1[55];
+			v2 = v1->next;
 			free(v1);
 			v1 = v2;
 		} while (v2);
 	}
-	v3 = (uint32_t*)a1[30];
+	v3 = (nox_mapgen_decor_t*)a1[30];
 	if (v3) {
 		do {
-			v4 = (uint32_t*)v3[55];
+			v4 = v3->next;
 			free(v3);
 			v3 = v4;
 		} while (v4);
 	}
-	v5 = (uint32_t*)a1[275];
+	v5 = (nox_mapgen_itemSet_t*)a1[275];
 	if (v5) {
 		do {
-			v6 = (uint32_t*)v5[38];
+			v6 = v5->next;
 			nox_xxx_mapGenFreeStr_51F1F0(v5);
 			v5 = v6;
 		} while (v6);
 	}
-	v7 = (uint32_t*)a1[277];
+	v7 = (nox_mapgen_itemSet_t*)a1[277];
 	if (v7) {
 		do {
-			v8 = (uint32_t*)v7[38];
+			v8 = v7->next;
 			nox_xxx_mapGenFreeStr_51F1F0(v7);
 			v7 = v8;
 		} while (v8);
 	}
-	result = (uint32_t*)a1[20];
+	result = (nox_mapgen_prefab_t*)a1[20];
 	if (result) {
 		do {
-			v10 = (uint32_t*)result[39];
+			v10 = result->next;
 			free(result);
 			result = v10;
 		} while (v10);
 	}
-	return result;
+	return (uint32_t*)result;
 }
 
 //----- (00520DF0) --------------------------------------------------------
@@ -2310,17 +2286,17 @@ long long nox_xxx_mapGenRoundFloatToPtr_520DF0(float2* a1, uint32_t* a2) {
 }
 
 //----- (00520E60) --------------------------------------------------------
-int sub_520E60(int2* a1) {
-	int v1;     // eax
-	int v2;     // ecx
-	int result; // eax
+nox_mapgen_gridCell_t* sub_520E60(int2* a1) {
+	int v1;                        // eax
+	int v2;                        // ecx
+	nox_mapgen_gridCell_t* result; // eax
 
 	v1 = dword_5d4594_2487536 + a1->field_0;
 	v2 = dword_5d4594_2487536 + a1->field_4;
 	if (v1 < 0 || v1 >= *(int*)&dword_5d4594_2487540 || v2 < 0 || v2 >= *(int*)&dword_5d4594_2487540) {
 		result = 0;
 	} else {
-		result = *(uint32_t*)(dword_5d4594_2487532 + 4 * v1) + 20 * v2;
+		result = &(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v1][v2];
 	}
 	return result;
 }
@@ -2330,13 +2306,11 @@ int sub_520EA0(int a1) {
 	int v2; // edx
 	int v3; // esi
 	int v4; // esi
-	int v5; // ecx
 	int v6; // eax
-	int v7; // ebx
 
 	dword_5d4594_2487540 = 2 * *(uint32_t*)(a1 + 68) + 1;
 	dword_5d4594_2487536 = *(uint32_t*)(a1 + 68);
-	dword_5d4594_2487532 = calloc(dword_5d4594_2487540, 4);
+	dword_5d4594_2487532 = (uint32_t)calloc(dword_5d4594_2487540, sizeof(nox_mapgen_gridCell_t*));
 	if (!dword_5d4594_2487532) {
 		return 0;
 	}
@@ -2344,8 +2318,8 @@ int sub_520EA0(int a1) {
 	v3 = 0;
 	if (dword_5d4594_2487540 > 0) {
 		do {
-			*(uint32_t*)(dword_5d4594_2487532 + 4 * v3) = calloc(v2, 20);
-			if (!*(uint32_t*)(dword_5d4594_2487532 + 4 * v3)) {
+			(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v3] = calloc(v2, sizeof(nox_mapgen_gridCell_t));
+			if (!(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v3]) {
 				return 0;
 			}
 			v2 = dword_5d4594_2487540;
@@ -2353,20 +2327,18 @@ int sub_520EA0(int a1) {
 	}
 	v4 = 0;
 	if (v2 > 0) {
-		v5 = 0;
 		do {
 			v6 = 0;
 			if (v2 > 0) {
 				do {
-					*(uint32_t*)(*(uint32_t*)(dword_5d4594_2487532 + 4 * v6) + v5 + 4) = v6 - dword_5d4594_2487536;
-					v7 = *(uint32_t*)(dword_5d4594_2487532 + 4 * v6++);
-					*(uint32_t*)(v7 + v5 + 8) = v4 - dword_5d4594_2487536;
-					*(uint32_t*)(*(uint32_t*)(dword_5d4594_2487532 + 4 * v6 - 4) + v5 + 16) = 0;
+					(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v6][v4].x = v6 - dword_5d4594_2487536;
+					(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v6][v4].y = v4 - dword_5d4594_2487536;
+					(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v6][v4].room = 0;
+					++v6;
 					v2 = dword_5d4594_2487540;
 				} while (v6 < *(int*)&dword_5d4594_2487540);
 			}
 			++v4;
-			v5 += 20;
 		} while (v4 < v2);
 	}
 	return 1;
@@ -2377,90 +2349,90 @@ void sub_520F80() {
 	int i; // esi
 
 	for (i = 0; i < *(int*)&dword_5d4594_2487540; ++i) {
-		free(*(void**)(dword_5d4594_2487532 + 4 * i));
+		free((*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[i]);
 	}
 	free(*(void**)&dword_5d4594_2487532);
 }
 
 //----- (00521100) --------------------------------------------------------
-int sub_521100(int a1) {
-	int result; // eax
-	int v2;     // ebx
-	int v3;     // edi
-	int v4;     // eax
-	int v5;     // eax
-	int2 a1a;   // [esp+8h] [ebp-10h]
-	int2 a2;    // [esp+10h] [ebp-8h]
+int sub_521100(nox_mapgen_room_t* a1) {
+	int result;                // eax
+	int v2;                    // ebx
+	int v3;                    // edi
+	nox_mapgen_gridCell_t* v4; // eax
+	int v5;                    // eax
+	int2 a1a;                  // [esp+8h] [ebp-10h]
+	int2 a2;                   // [esp+10h] [ebp-8h]
 
-	nox_xxx_mapGenRoundFloatToPtr_520DF0((float2*)(a1 + 20), &a2);
-	result = *(uint32_t*)(a1 + 16);
+	nox_xxx_mapGenRoundFloatToPtr_520DF0(&a1->pos, &a2);
+	result = a1->height;
 	v2 = 0;
 	for (a1a.field_4 = a2.field_4; v2 < result; ++a1a.field_4) {
 		v3 = 0;
 		a1a.field_0 = a2.field_0;
-		if (*(uint32_t*)(a1 + 12) > 0) {
+		if ((uint32_t)a1->width > 0) {
 			do {
 				v4 = sub_520E60(&a1a);
 				if (v4) {
-					*(uint32_t*)(v4 + 16) = a1;
+					v4->room = a1;
 				}
-				v5 = *(uint32_t*)(a1 + 12);
+				v5 = a1->width;
 				++v3;
 				++a1a.field_0;
 			} while (v3 < v5);
 		}
-		result = *(uint32_t*)(a1 + 16);
+		result = a1->height;
 		++v2;
 	}
 	return result;
 }
 
 //----- (00521180) --------------------------------------------------------
-int sub_521180(int a1) {
-	int result; // eax
-	int v2;     // ebx
-	int v3;     // esi
-	int v4;     // eax
-	int v5;     // eax
-	int2 a1a;   // [esp+Ch] [ebp-10h]
-	int2 a2;    // [esp+14h] [ebp-8h]
+int sub_521180(nox_mapgen_room_t* a1) {
+	int result;                // eax
+	int v2;                    // ebx
+	int v3;                    // esi
+	nox_mapgen_gridCell_t* v4; // eax
+	int v5;                    // eax
+	int2 a1a;                  // [esp+Ch] [ebp-10h]
+	int2 a2;                   // [esp+14h] [ebp-8h]
 
-	nox_xxx_mapGenRoundFloatToPtr_520DF0((float2*)(a1 + 20), &a2);
-	result = *(uint32_t*)(a1 + 16);
+	nox_xxx_mapGenRoundFloatToPtr_520DF0(&a1->pos, &a2);
+	result = a1->height;
 	v2 = 0;
 	for (a1a.field_4 = a2.field_4; v2 < result; ++a1a.field_4) {
 		v3 = 0;
 		a1a.field_0 = a2.field_0;
-		if (*(uint32_t*)(a1 + 12) > 0) {
+		if ((uint32_t)a1->width > 0) {
 			do {
 				v4 = sub_520E60(&a1a);
 				if (v4) {
-					*(uint32_t*)(v4 + 16) = 0;
+					v4->room = 0;
 				}
-				v5 = *(uint32_t*)(a1 + 12);
+				v5 = a1->width;
 				++v3;
 				++a1a.field_0;
 			} while (v3 < v5);
 		}
-		result = *(uint32_t*)(a1 + 16);
+		result = a1->height;
 		++v2;
 	}
 	return result;
 }
 
 //----- (00521200) --------------------------------------------------------
-int sub_521200(int a1) {
-	int v1;   // eax
-	int v2;   // ebx
-	int v3;   // esi
-	int v4;   // eax
-	int v5;   // eax
-	int v6;   // eax
-	int2 a1a; // [esp+Ch] [ebp-10h]
-	int2 a2;  // [esp+14h] [ebp-8h]
+nox_mapgen_room_t* sub_521200(nox_mapgen_room_t* a1) {
+	int v1;                    // eax
+	int v2;                    // ebx
+	int v3;                    // esi
+	nox_mapgen_gridCell_t* v4; // eax
+	int v5;                    // eax
+	int v6;                    // eax
+	int2 a1a;                  // [esp+Ch] [ebp-10h]
+	int2 a2;                   // [esp+14h] [ebp-8h]
 
-	nox_xxx_mapGenRoundFloatToPtr_520DF0((float2*)(a1 + 20), &a2);
-	v1 = *(uint32_t*)(a1 + 16);
+	nox_xxx_mapGenRoundFloatToPtr_520DF0(&a1->pos, &a2);
+	v1 = a1->height;
 	v2 = 0;
 	a1a.field_4 = a2.field_4;
 	if (v1 <= 0) {
@@ -2469,15 +2441,15 @@ int sub_521200(int a1) {
 	while (1) {
 		v3 = 0;
 		a1a.field_0 = a2.field_0;
-		if (*(uint32_t*)(a1 + 12) > 0) {
+		if ((uint32_t)a1->width > 0) {
 			while (1) {
 				v4 = sub_520E60(&a1a);
 				if (v4) {
-					if (*(uint32_t*)(v4 + 16)) {
-						return *(uint32_t*)(v4 + 16);
+					if (v4->room) {
+						return v4->room;
 					}
 				}
-				v5 = *(uint32_t*)(a1 + 12);
+				v5 = a1->width;
 				++v3;
 				++a1a.field_0;
 				if (v3 >= v5) {
@@ -2486,7 +2458,7 @@ int sub_521200(int a1) {
 			}
 		}
 	LABEL_6:
-		v6 = *(uint32_t*)(a1 + 16);
+		v6 = a1->height;
 		++v2;
 		++a1a.field_4;
 		if (v2 >= v6) {
@@ -2496,13 +2468,13 @@ int sub_521200(int a1) {
 }
 
 //----- (00521290) --------------------------------------------------------
-int sub_521290(int2* a1) {
-	int v1;     // eax
-	int result; // eax
+nox_mapgen_room_t* sub_521290(int2* a1) {
+	nox_mapgen_gridCell_t* v1; // eax
+	nox_mapgen_room_t* result; // eax
 
 	v1 = sub_520E60(a1);
 	if (v1) {
-		result = *(uint32_t*)(v1 + 16);
+		result = v1->room;
 	} else {
 		result = 0;
 	}
@@ -2510,40 +2482,40 @@ int sub_521290(int2* a1) {
 }
 
 //----- (005212B0) --------------------------------------------------------
-int sub_5212B0(int a1, uint32_t* a2) {
-	uint32_t* v2; // eax
-	int v3;       // ebp
-	int v4;       // ecx
-	int v5;       // edx
-	int v6;       // edi
-	int v7;       // ecx
-	int v8;       // edi
-	int v9;       // edx
-	int v10;      // eax
-	int v11;      // ecx
-	int v12;      // ebx
-	int v13;      // ecx
-	int v14;      // ecx
-	int v15;      // eax
-	int* v16;     // edx
-	float2 a2a;   // [esp+10h] [ebp-18h]
-	int v19[4];   // [esp+18h] [ebp-10h]
+int sub_5212B0(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
+	nox_mapgen_room_t* v2; // eax
+	int v3;                // ebp
+	int v4;                // ecx
+	int v5;                // edx
+	int v6;                // edi
+	int v7;                // ecx
+	int v8;                // edi
+	int v9;                // edx
+	int v10;               // eax
+	int v11;               // ecx
+	int v12;               // ebx
+	int v13;               // ecx
+	int v14;               // ecx
+	int v15;               // eax
+	int* v16;              // edx
+	float2 a2a;            // [esp+10h] [ebp-18h]
+	int v19[4];            // [esp+18h] [ebp-10h]
 
 	v2 = a2;
 	v3 = 0;
 	while (1) {
-		v4 = *(uint32_t*)(a1 + 4);
-		v5 = v2[1];
-		v6 = v2[3] - v4;
-		v7 = *(uint32_t*)(a1 + 12) + v4 - v5;
+		v4 = a1->grid_pos.field_0;
+		v5 = v2->grid_pos.field_0;
+		v6 = v2->width - v4;
+		v7 = a1->width + v4 - v5;
 		v8 = v5 + v6;
-		v9 = v2[2];
-		v10 = v2[4];
+		v9 = v2->grid_pos.field_4;
+		v10 = v2->height;
 		v19[3] = v7;
-		v11 = *(uint32_t*)(a1 + 8);
+		v11 = a1->grid_pos.field_4;
 		v12 = -1;
 		v19[0] = v9 + v10 - v11;
-		v13 = *(uint32_t*)(a1 + 16) + v11 - v9;
+		v13 = a1->height + v11 - v9;
 		v19[2] = v8;
 		v19[1] = v13;
 		v14 = 99999;
@@ -2559,26 +2531,26 @@ int sub_5212B0(int a1, uint32_t* a2) {
 		} while (v15 < 4);
 		switch (v12) {
 		case 0:
-			a2a.field_0 = *(float*)(a1 + 20);
-			a2a.field_4 = (double)v19[0] * 32.526913 + *(float*)(a1 + 24);
+			a2a.field_0 = a1->pos.field_0;
+			a2a.field_4 = (double)v19[0] * 32.526913 + a1->pos.field_4;
 			break;
 		case 1:
-			a2a.field_0 = *(float*)(a1 + 20);
-			a2a.field_4 = *(float*)(a1 + 24) - (double)v19[1] * 32.526913;
+			a2a.field_0 = a1->pos.field_0;
+			a2a.field_4 = a1->pos.field_4 - (double)v19[1] * 32.526913;
 			break;
 		case 2:
-			a2a.field_4 = *(float*)(a1 + 24);
-			a2a.field_0 = (double)v19[2] * 32.526913 + *(float*)(a1 + 20);
+			a2a.field_4 = a1->pos.field_4;
+			a2a.field_0 = (double)v19[2] * 32.526913 + a1->pos.field_0;
 			break;
 		case 3:
-			a2a.field_4 = *(float*)(a1 + 24);
-			a2a.field_0 = *(float*)(a1 + 20) - (double)v19[3] * 32.526913;
+			a2a.field_4 = a1->pos.field_4;
+			a2a.field_0 = a1->pos.field_0 - (double)v19[3] * 32.526913;
 			break;
 		default:
 			break;
 		}
-		nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &a2a);
-		v2 = (uint32_t*)sub_521200(a1);
+		nox_xxx_mapGenSetRoomPos_521880(a1, &a2a);
+		v2 = sub_521200(a1);
 		if (!v2) {
 			return 1;
 		}
@@ -2598,14 +2570,14 @@ int nox_xxx_mapgenAllocBuffer_5213E0() {
 void nox_xxx_mapgenFreeBuffer_521400() { free(*(void**)&dword_5d4594_2487556); }
 
 //----- (00521710) --------------------------------------------------------
-void* nox_xxx_mapGenGetTopRoom_521710() { return *(void**)&dword_5d4594_2487560; }
+nox_mapgen_room_t* nox_xxx_mapGenGetTopRoom_521710() { return *(nox_mapgen_room_t**)&dword_5d4594_2487560; }
 
 //----- (00521720) --------------------------------------------------------
-int sub_521720(int a1) {
-	int result; // eax
+nox_mapgen_room_t* sub_521720(nox_mapgen_room_t* a1) {
+	nox_mapgen_room_t* result; // eax
 
 	if (a1) {
-		result = *(uint32_t*)(a1 + 56);
+		result = a1->next;
 	} else {
 		result = 0;
 	}
@@ -2613,36 +2585,36 @@ int sub_521720(int a1) {
 }
 
 //----- (00521730) --------------------------------------------------------
-int nox_xxx_mapGenAddNewRoom_521730(uint32_t* a1) {
-	a1[15] = 0;
-	a1[14] = dword_5d4594_2487560;
+int nox_xxx_mapGenAddNewRoom_521730(nox_mapgen_room_t* a1) {
+	a1->prev = 0;
+	a1->next = *(nox_mapgen_room_t**)&dword_5d4594_2487560;
 	if (dword_5d4594_2487560) {
-		*(uint32_t*)(dword_5d4594_2487560 + 60) = a1;
+		(*(nox_mapgen_room_t**)&dword_5d4594_2487560)->prev = a1;
 	}
-	dword_5d4594_2487560 = a1;
-	return sub_521100((int)a1);
+	dword_5d4594_2487560 = (uint32_t)a1;
+	return sub_521100(a1);
 }
 
 //----- (00521760) --------------------------------------------------------
-int sub_521760(int a1) {
-	int v1; // ecx
-	int v2; // ecx
+int sub_521760(nox_mapgen_room_t* a1) {
+	nox_mapgen_room_t* v1; // ecx
+	nox_mapgen_room_t* v2; // ecx
 
-	v1 = *(uint32_t*)(a1 + 60);
+	v1 = a1->prev;
 	if (v1) {
-		*(uint32_t*)(v1 + 56) = *(uint32_t*)(a1 + 56);
+		v1->next = a1->next;
 	} else {
-		dword_5d4594_2487560 = *(uint32_t*)(a1 + 56);
+		dword_5d4594_2487560 = (uint32_t)a1->next;
 	}
-	v2 = *(uint32_t*)(a1 + 56);
+	v2 = a1->next;
 	if (v2) {
-		*(uint32_t*)(v2 + 60) = *(uint32_t*)(a1 + 60);
+		v2->prev = a1->prev;
 	}
 	return sub_521180(a1);
 }
 
 //----- (005217A0) --------------------------------------------------------
-int sub_5217A0(int a1, int a2) {
+int sub_5217A0(int a1, nox_mapgen_room_t* a2) {
 	int v2;         // edi
 	int v3;         // ebx
 	long double v4; // st7
@@ -2651,14 +2623,14 @@ int sub_5217A0(int a1, int a2) {
 	int v7;         // ecx
 
 	v2 = 0;
-	v3 = *(uint32_t*)(a2 + 16);
-	v4 = *(float*)(a2 + 24);
+	v3 = a2->height;
+	v4 = a2->pos.field_4;
 	if (v3 <= 0) {
 		return 1;
 	}
-	v5 = *(uint32_t*)(a2 + 12);
+	v5 = a2->width;
 	while (1) {
-		v6 = *(float*)(a2 + 20);
+		v6 = a2->pos.field_0;
 		v7 = 0;
 		if (v5 > 0) {
 			while (*(float*)(a1 + 64) >= fabs(v6) && *(float*)(a1 + 64) >= fabs(v4)) {
@@ -2679,7 +2651,7 @@ int sub_5217A0(int a1, int a2) {
 }
 
 //----- (00521820) --------------------------------------------------------
-int sub_521820(int a1, int a2) {
+int sub_521820(int a1, nox_mapgen_room_t* a2) {
 	int result; // eax
 
 	result = sub_5217A0(a1, a2);
@@ -2690,40 +2662,40 @@ int sub_521820(int a1, int a2) {
 }
 
 //----- (00521850) --------------------------------------------------------
-int nox_xxx_mapGenUpdateRoomRect_521850(int a1) {
+int nox_xxx_mapGenUpdateRoomRect_521850(nox_mapgen_room_t* a1) {
 	int result; // eax
 	double v2;  // st7
 	int v3;     // edx
 
-	result = a1;
-	v2 = *(float*)(a1 + 28) + *(float*)(a1 + 20);
-	v3 = *(uint32_t*)(a1 + 24);
-	*(uint32_t*)(a1 + 36) = *(uint32_t*)(a1 + 20);
-	*(uint32_t*)(a1 + 40) = v3;
-	*(float*)(a1 + 44) = v2;
-	*(float*)(a1 + 48) = *(float*)(a1 + 32) + *(float*)(a1 + 24);
+	result = (int)a1;
+	v2 = a1->size.field_0 + a1->pos.field_0;
+	v3 = *(uint32_t*)&a1->pos.field_4;
+	*(uint32_t*)&a1->rect.field_0 = *(uint32_t*)&a1->pos.field_0;
+	*(uint32_t*)&a1->rect.field_4 = v3;
+	a1->rect.field_8 = v2;
+	a1->rect.field_C = a1->size.field_4 + a1->pos.field_4;
 	return result;
 }
 
 //----- (00521880) --------------------------------------------------------
-int nox_xxx_mapGenSetRoomPos_521880(uint32_t* a1, float2* a2) {
-	*(float2*)(a1 + 5) = *a2;
-	nox_xxx_mapGenRoundFloatToPtr_520DF0(a2, a1 + 1);
-	return nox_xxx_mapGenUpdateRoomRect_521850((int)a1);
+int nox_xxx_mapGenSetRoomPos_521880(nox_mapgen_room_t* a1, float2* a2) {
+	a1->pos = *a2;
+	nox_xxx_mapGenRoundFloatToPtr_520DF0(a2, (uint32_t*)&a1->grid_pos);
+	return nox_xxx_mapGenUpdateRoomRect_521850(a1);
 }
 
 //----- (005218B0) --------------------------------------------------------
-int sub_5218B0(int a1, int a2) {
-	int v2;      // edx
-	int v3;      // esi
-	uint32_t* i; // ecx
+int sub_5218B0(nox_mapgen_room_t* a1, int a2) {
+	int v2;                 // edx
+	int v3;                 // esi
+	nox_mapgen_room_t** i; // ecx
 
 	v2 = 0;
-	v3 = *(unsigned char*)(a1 + a2 + 216);
+	v3 = a1->links_cnt[a2];
 	if (v3 <= 0) {
 		return 0;
 	}
-	for (i = (uint32_t*)(32 * a2 + a1 + 88); !*i || *(uint32_t*)*i != 1; ++i) {
+	for (i = &a1->links[a2][0]; !*i || (*i)->kind != 1; ++i) {
 		if (++v2 >= v3) {
 			return 0;
 		}
@@ -2732,31 +2704,31 @@ int sub_5218B0(int a1, int a2) {
 }
 
 //----- (00521900) --------------------------------------------------------
-int sub_521900(int a1, int a2, int a3) {
-	if (*(uint8_t*)(a1 + a3 + 216) >= 8u) {
+int sub_521900(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, int a3) {
+	if (a1->links_cnt[a3] >= 8u) {
 		return 0;
 	}
-	*(uint32_t*)(a1 + 4 * ((unsigned char)(*(uint8_t*)(a1 + a3 + 216))++ + 8 * a3) + 88) = a2;
+	a1->links[a3][a1->links_cnt[a3]++] = a2;
 	return 1;
 }
 
 //----- (00521940) --------------------------------------------------------
-float* nox_xxx_mapGenMakeRoomStruct_521940(int a1, int a2) {
-	float* result; // eax
+nox_mapgen_room_t* nox_xxx_mapGenMakeRoomStruct_521940(int a1, int a2) {
+	nox_mapgen_room_t* result; // eax
 
-	result = (float*)calloc(1u, 0x178u);
+	result = (nox_mapgen_room_t*)calloc(1u, sizeof(nox_mapgen_room_t));
 	if (result) {
-		*(uint32_t*)result = 1;
-		*((uint32_t*)result + 3) = a1;
-		*((uint32_t*)result + 4) = a2;
-		result[7] = (double)a1 * 32.526913;
-		result[8] = (double)a2 * 32.526913;
+		result->kind = 1;
+		result->width = a1;
+		result->height = a2;
+		result->size.field_0 = (double)a1 * 32.526913;
+		result->size.field_4 = (double)a2 * 32.526913;
 	}
 	return result;
 }
 
 //----- (00521990) --------------------------------------------------------
-float* nox_xxx_mapGenPrepareRoom_521990(int a1) {
+nox_mapgen_room_t* nox_xxx_mapGenPrepareRoom_521990(int a1) {
 	int v1;        // ebp
 	int v2;        // eax
 	int v3;        // esi
@@ -2789,14 +2761,14 @@ float* nox_xxx_mapGenPrepareRoom_521990(int a1) {
 }
 
 //----- (00521A10) --------------------------------------------------------
-void sub_521A10(void* lpMem) {
-	uint32_t* v1; // eax
-	uint32_t* v2; // esi
+void sub_521A10(nox_mapgen_room_t* lpMem) {
+	nox_mapgen_roomObj_t* v1; // eax
+	nox_mapgen_roomObj_t* v2; // esi
 
-	v1 = (uint32_t*)*((uint32_t*)lpMem + 92);
+	v1 = lpMem->objs;
 	if (v1) {
 		do {
-			v2 = (uint32_t*)v1[6];
+			v2 = v1->next;
 			free(v1);
 			v1 = v2;
 		} while (v2);
@@ -2806,13 +2778,13 @@ void sub_521A10(void* lpMem) {
 
 //----- (00521A40) --------------------------------------------------------
 uint32_t* nox_xxx_mapGenFreeTopRoom_521A40() {
-	uint32_t* result; // eax
-	uint32_t* v1;     // esi
+	nox_mapgen_room_t* result; // eax
+	nox_mapgen_room_t* v1;     // esi
 
-	result = *(uint32_t**)&dword_5d4594_2487560;
+	result = *(nox_mapgen_room_t**)&dword_5d4594_2487560;
 	if (dword_5d4594_2487560) {
 		do {
-			v1 = (uint32_t*)result[14];
+			v1 = result->next;
 			sub_521A10(result);
 			result = v1;
 		} while (v1);
@@ -2820,11 +2792,11 @@ uint32_t* nox_xxx_mapGenFreeTopRoom_521A40() {
 	} else {
 		dword_5d4594_2487560 = 0;
 	}
-	return result;
+	return (uint32_t*)result;
 }
 
 //----- (00521A70) --------------------------------------------------------
-int sub_521A70(int a1, int a2, int a3) {
+int sub_521A70(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, int a3) {
 	int v3; // eax
 
 	sub_521900(a1, a2, a3);
@@ -2833,13 +2805,13 @@ int sub_521A70(int a1, int a2, int a3) {
 }
 
 //----- (00521AA0) --------------------------------------------------------
-int sub_521AA0(uint32_t* a1, int a2) {
-	int v2;     // eax
+int sub_521AA0(nox_mapgen_room_t* a1, int a2) {
+	int v2; // eax
 
-	if (*a1 == 1) {
+	if (a1->kind == 1) {
 		return 0;
 	}
-	switch (*a1) {
+	switch (a1->kind) {
 	case 2:
 		v2 = 1;
 		break;
@@ -2864,61 +2836,57 @@ int sub_521AA0(uint32_t* a1, int a2) {
 }
 
 //----- (00521B00) --------------------------------------------------------
-double sub_521B00(int a1, int a2) {
-	return (double)nox_xxx_mapGenRandFunc_526AC0(0, *(uint32_t*)(a1 + 12) - *(uint32_t*)(a2 + 12)) * 32.526913 +
-		   *(float*)(a1 + 20);
+double sub_521B00(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
+	return (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->width - a2->width) * 32.526913 + a1->pos.field_0;
 }
 
 //----- (00521B30) --------------------------------------------------------
-double sub_521B30(int a1, int a2) {
-	return (double)nox_xxx_mapGenRandFunc_526AC0(0, *(uint32_t*)(a1 + 16) - *(uint32_t*)(a2 + 16)) * 32.526913 +
-		   *(float*)(a1 + 24);
+double sub_521B30(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
+	return (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->height - a2->height) * 32.526913 + a1->pos.field_4;
 }
 
 //----- (00521B60) --------------------------------------------------------
-double sub_521B60(int a1, int a2) {
-	return *(float*)(a2 + 20) -
-		   (double)nox_xxx_mapGenRandFunc_526AC0(0, *(uint32_t*)(a1 + 12) - *(uint32_t*)(a2 + 12)) * 32.526913;
+double sub_521B60(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
+	return a2->pos.field_0 - (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->width - a2->width) * 32.526913;
 }
 
 //----- (00521B90) --------------------------------------------------------
-double sub_521B90(int a1, int a2) {
-	return *(float*)(a2 + 24) -
-		   (double)nox_xxx_mapGenRandFunc_526AC0(0, *(uint32_t*)(a1 + 16) - *(uint32_t*)(a2 + 16)) * 32.526913;
+double sub_521B90(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
+	return a2->pos.field_4 - (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->height - a2->height) * 32.526913;
 }
 
 //----- (00521BC0) --------------------------------------------------------
-float* sub_521BC0(int a1, float2* a2, float a3, float a4) {
-	float* result; // eax
+nox_mapgen_roomObj_t* sub_521BC0(nox_mapgen_room_t* a1, float2* a2, float a3, float a4) {
+	nox_mapgen_roomObj_t* result; // eax
 
-	result = (float*)calloc(1u, 0x1Cu);
+	result = (nox_mapgen_roomObj_t*)calloc(1u, sizeof(nox_mapgen_roomObj_t));
 	if (result) {
-		*result = 0.0;
-		*(float2*)(result + 1) = *a2;
-		result[3] = a3 + a2->field_0;
-		result[4] = a4 + a2->field_4;
-		result[6] = *(float*)(a1 + 368);
-		*(uint32_t*)(a1 + 368) = result;
+		*(float*)&result->kind = 0.0;
+		result->min = *a2;
+		result->max.field_0 = a3 + a2->field_0;
+		result->max.field_4 = a4 + a2->field_4;
+		result->next = a1->objs;
+		a1->objs = result;
 	}
 	return result;
 }
 
 //----- (00521C10) --------------------------------------------------------
-uint32_t* sub_521C10(int a1) {
-	uint32_t* v1;     // edi
-	uint32_t* result; // eax
-	uint32_t* v3;     // esi
+uint32_t* sub_521C10(nox_mapgen_room_t* a1) {
+	nox_mapgen_roomObj_t* v1;     // edi
+	nox_mapgen_roomObj_t* result; // eax
+	nox_mapgen_roomObj_t* v3;     // esi
 
 	v1 = 0;
-	result = *(uint32_t**)(a1 + 368);
+	result = a1->objs;
 	if (result) {
 		do {
-			v3 = (uint32_t*)result[6];
-			if (*result == 1) {
+			v3 = result->next;
+			if (result->kind == 1) {
 				if (v1) {
-					v1[6] = v3;
+					v1->next = v3;
 				} else {
-					*(uint32_t*)(a1 + 368) = v3;
+					a1->objs = v3;
 				}
 				free(result);
 			} else {
@@ -2927,25 +2895,25 @@ uint32_t* sub_521C10(int a1) {
 			result = v3;
 		} while (v3);
 	}
-	return result;
+	return (uint32_t*)result;
 }
 
 //----- (00521C60) --------------------------------------------------------
-int nox_xxx_mapgen_521C60(int a1, int a2) {
-	int result; // eax
-	int i;      // esi
-	int v4;     // eax
+int nox_xxx_mapgen_521C60(int a1, nox_mapgen_foreach_t* a2) {
+	int result;               // eax
+	int i;                    // esi
+	nox_mapgen_foreach_t* v4; // eax
 
 	result = sub_504980();
 	for (i = result; result; i = result) {
 		v4 = a2;
 		if (a2) {
 			while (1) {
-				if (*(unsigned short*)(i + 4) == *(uint32_t*)v4) {
-					nox_xxx_mapgen_521FE0(a1, i, *(uint32_t**)(v4 + 4));
+				if (*(unsigned short*)(i + 4) == v4->type_id) {
+					nox_xxx_mapgen_521FE0(a1, i, v4->contains);
 					break;
 				}
-				v4 = *(uint32_t*)(v4 + 8);
+				v4 = v4->next;
 				if (!v4) {
 					break;
 				}
@@ -2957,26 +2925,26 @@ int nox_xxx_mapgen_521C60(int a1, int a2) {
 }
 
 //----- (00521CB0) --------------------------------------------------------
-int sub_521CB0(int a1, int a2, int a3, int a4) {
-	float* v4;     // ebx
-	int v5;        // ebp
-	int v6;        // esi
-	signed int v7; // edi
-	signed int v8; // ebp
-	int v9;        // eax
-	int v10;       // eax
-	double v11;    // st7
-	int v12;       // eax
-	float* v14;    // [esp-4h] [ebp-30h]
-	float v15;     // [esp+10h] [ebp-1Ch]
-	float v16;     // [esp+14h] [ebp-18h]
-	char* v17;     // [esp+18h] [ebp-14h]
-	int v18;       // [esp+1Ch] [ebp-10h]
-	int v19;       // [esp+20h] [ebp-Ch]
-	float2 v20;    // [esp+24h] [ebp-8h]
-	int v22;       // [esp+34h] [ebp+8h]
+int sub_521CB0(int a1, nox_mapgen_room_t* a2, nox_mapgen_decorItem_t* a3, int a4) {
+	nox_mapgen_roomObj_t* v4;     // ebx
+	int v5;                       // ebp
+	nox_mapgen_room_t* v6;        // esi
+	signed int v7;                // edi
+	signed int v8;                // ebp
+	int v9;                       // eax
+	int v10;                      // eax
+	double v11;                   // st7
+	int v12;                      // eax
+	nox_mapgen_roomObj_t* v14;    // [esp-4h] [ebp-30h]
+	float v15;                    // [esp+10h] [ebp-1Ch]
+	float v16;                    // [esp+14h] [ebp-18h]
+	nox_mapgen_prefabName_t* v17; // [esp+18h] [ebp-14h]
+	int v18;                      // [esp+1Ch] [ebp-10h]
+	int v19;                      // [esp+20h] [ebp-Ch]
+	float2 v20;                   // [esp+24h] [ebp-8h]
+	int v22;                      // [esp+34h] [ebp+8h]
 
-	v4 = (float*)calloc(1u, 0x1Cu);
+	v4 = (nox_mapgen_roomObj_t*)calloc(1u, sizeof(nox_mapgen_roomObj_t));
 	if (!v4) {
 		return 0;
 	}
@@ -2986,47 +2954,47 @@ int sub_521CB0(int a1, int a2, int a3, int a4) {
 	v18 = v5;
 	v6 = a2;
 	v19 = (long long)(v16 * 0.030743772);
-	v7 = *(uint32_t*)(a2 + 12) - v5;
-	v8 = *(uint32_t*)(a2 + 16) - v19;
+	v7 = a2->width - v5;
+	v8 = a2->height - v19;
 	if (v7 >= 0 && v8 >= 0) {
 		v17 = sub_526AA0(a4);
-		v20.field_0 = (double)nox_xxx_mapGenRandFunc_526AC0(0, v7) * 32.526913 + *(float*)(a2 + 36);
-		v20.field_4 = (double)nox_xxx_mapGenRandFunc_526AC0(0, v8) * 32.526913 + *(float*)(a2 + 40);
-		v9 = *((uint32_t*)v17 + 15);
+		v20.field_0 = (double)nox_xxx_mapGenRandFunc_526AC0(0, v7) * 32.526913 + a2->rect.field_0;
+		v20.field_4 = (double)nox_xxx_mapGenRandFunc_526AC0(0, v8) * 32.526913 + a2->rect.field_4;
+		v9 = v17->flags;
 		if (v9 & 1) {
-			v20.field_4 = *(float*)(a2 + 40);
+			v20.field_4 = a2->rect.field_4;
 		} else if (v9 & 2) {
-			v20.field_4 = *(float*)(a2 + 48) - v16;
+			v20.field_4 = a2->rect.field_C - v16;
 		}
-		v10 = *((uint32_t*)v17 + 15);
+		v10 = v17->flags;
 		if (v10 & 4) {
-			v20.field_0 = *(float*)(a2 + 44) - v15;
+			v20.field_0 = a2->rect.field_8 - v15;
 		} else if (v10 & 8) {
-			v20.field_0 = *(float*)(a2 + 36);
+			v20.field_0 = a2->rect.field_0;
 		}
-		if (v17[60] & 0x10) {
-			v22 = (*(uint32_t*)(a2 + 16) - v19) / 2;
-			v20.field_0 = (double)(int)((*(uint32_t*)(v6 + 12) - v18) / 2) * 32.526913 + *(float*)(v6 + 36);
-			v20.field_4 = (double)v22 * 32.526913 + *(float*)(v6 + 40);
+		if (*(char*)&v17->flags & 0x10) {
+			v22 = ((uint32_t)a2->height - v19) / 2;
+			v20.field_0 = (double)(int)(((uint32_t)v6->width - v18) / 2) * 32.526913 + v6->rect.field_0;
+			v20.field_4 = (double)v22 * 32.526913 + v6->rect.field_4;
 		}
-		*(uint32_t*)v4 = 1;
-		v4[1] = v20.field_0;
-		v4[2] = v20.field_4;
-		v4[3] = v20.field_0 + v15;
+		v4->kind = 1;
+		v4->min.field_0 = v20.field_0;
+		v4->min.field_4 = v20.field_4;
+		v4->max.field_0 = v20.field_0 + v15;
 		v11 = v20.field_4 + v16;
-		*((uint32_t*)v4 + 5) = a4;
-		v4[4] = v11;
-		v12 = sub_521EB0((float*)v6, v4);
+		v4->prefab_ind = a4;
+		v4->max.field_4 = v11;
+		v12 = sub_521EB0(v6, v4);
 		v14 = v4;
 		if (!v12) {
 			goto LABEL_18;
 		}
 		if (!sub_521F10(v6, v4)) {
 			sub_502D70(a4);
-			nox_xxx_mapgen_521C60(a1, *(uint32_t*)(a3 + 84));
+			nox_xxx_mapgen_521C60(a1, a3->foreach);
 			sub_503B30(&v20);
-			v4[6] = *(float*)(v6 + 368);
-			*(uint32_t*)(v6 + 368) = v4;
+			v4->next = v6->objs;
+			v6->objs = v4;
 			return 1;
 		}
 	}
@@ -3037,35 +3005,36 @@ LABEL_18:
 }
 
 //----- (00521EB0) --------------------------------------------------------
-int sub_521EB0(float* a1, float* a2) {
-	return a2[1] + 0.5 >= a1[9] && a2[3] - 0.5 <= a1[11] && a2[2] + 0.5 >= a1[10] && a2[4] - 0.5 <= a1[12];
+int sub_521EB0(nox_mapgen_room_t* a1, nox_mapgen_roomObj_t* a2) {
+	return a2->min.field_0 + 0.5 >= a1->rect.field_0 && a2->max.field_0 - 0.5 <= a1->rect.field_8 &&
+		   a2->min.field_4 + 0.5 >= a1->rect.field_4 && a2->max.field_4 - 0.5 <= a1->rect.field_C;
 }
 
 //----- (00521F10) --------------------------------------------------------
-int sub_521F10(int a1, float* a2) {
-	int v2;   // ecx
-	float v4; // [esp+0h] [ebp-20h]
-	float v5; // [esp+4h] [ebp-1Ch]
-	float v6; // [esp+8h] [ebp-18h]
-	float v7; // [esp+Ch] [ebp-14h]
-	float v8; // [esp+14h] [ebp-Ch]
-	float v9; // [esp+1Ch] [ebp-4h]
+int sub_521F10(nox_mapgen_room_t* a1, nox_mapgen_roomObj_t* a2) {
+	nox_mapgen_roomObj_t* v2; // ecx
+	float v4;                 // [esp+0h] [ebp-20h]
+	float v5;                 // [esp+4h] [ebp-1Ch]
+	float v6;                 // [esp+8h] [ebp-18h]
+	float v7;                 // [esp+Ch] [ebp-14h]
+	float v8;                 // [esp+14h] [ebp-Ch]
+	float v9;                 // [esp+1Ch] [ebp-4h]
 
-	v2 = *(uint32_t*)(a1 + 368);
+	v2 = a1->objs;
 	if (!v2) {
 		return 0;
 	}
 	while (1) {
-		if ((float*)v2 != a2) {
-			v4 = a2[1] + 0.5;
-			if (v4 < *(float*)(v2 + 12) - 0.5) {
-				v6 = a2[3] - 0.5;
-				if (v6 > *(float*)(v2 + 4) + 0.5) {
-					v9 = *(float*)(v2 + 16) - 0.5;
-					v5 = a2[2] + 0.5;
+		if (v2 != a2) {
+			v4 = a2->min.field_0 + 0.5;
+			if (v4 < v2->max.field_0 - 0.5) {
+				v6 = a2->max.field_0 - 0.5;
+				if (v6 > v2->min.field_0 + 0.5) {
+					v9 = v2->max.field_4 - 0.5;
+					v5 = a2->min.field_4 + 0.5;
 					if (v5 < (double)v9) {
-						v8 = *(float*)(v2 + 8) + 0.5;
-						v7 = a2[4] - 0.5;
+						v8 = v2->min.field_4 + 0.5;
+						v7 = a2->max.field_4 - 0.5;
 						if (v7 > (double)v8) {
 							break;
 						}
@@ -3073,57 +3042,59 @@ int sub_521F10(int a1, float* a2) {
 				}
 			}
 		}
-		v2 = *(uint32_t*)(v2 + 24);
+		v2 = v2->next;
 		if (!v2) {
 			return 0;
 		}
 	}
-	return v2;
+	return (int)v2;
 }
 
 //----- (00521FE0) --------------------------------------------------------
-void nox_xxx_mapgen_521FE0(int a1, int a2, uint32_t* a3) {
-	uint32_t* v3;  // ebp
-	signed int v4; // eax
-	uint32_t* v5;  // edi
-	char* v6;      // esi
-	uint32_t* v7;  // eax
-	int v8;        // [esp+10h] [ebp+Ch]
+void nox_xxx_mapgen_521FE0(int a1, int a2, nox_mapgen_contains_t* a3) {
+	nox_mapgen_contains_t* v3;      // ebp
+	signed int v4;                  // eax
+	uint32_t* v5;                   // edi
+	nox_mapgen_containsEntry_t* v6; // esi
+	uint32_t* v7;                   // eax
+	int v8;                         // [esp+10h] [ebp+Ch]
 
 	v3 = a3;
 	if (a3) {
 		v4 = nox_xxx_mapGenRandFunc_526AC0(1, 100);
 		while (1) {
-			v4 -= *v3;
+			v4 -= v3->chance;
 			if (v4 <= 0) {
 				break;
 			}
-			v3 = (uint32_t*)v3[514];
+			v3 = v3->next;
 			if (!v3) {
 				return;
 			}
 		}
 		if (v3) {
 			v8 = 0;
-			if (v3[513] > 0) {
+			if ((uint32_t)v3->cnt > 0) {
 				v5 = 0;
-				v6 = (char*)(v3 + 2);
+				v6 = &v3->entries[0];
 				do {
-					switch (*((uint32_t*)v6 - 1)) {
+					switch (v6->kind) {
 					case 0:
-						v7 = nox_xxx_newObjectByTypeID_4E3810(v6);
+						v7 = nox_xxx_newObjectByTypeID_4E3810(v6->name);
 						v5 = v7;
 						break;
 					case 3:
-						v7 = nox_xxx_mapGenMakeEnchantedItem_5221A0(v6, *(char**)(a1 + 1100), *(uint32_t*)(a1 + 1104));
+						v7 = nox_xxx_mapGenMakeEnchantedItem_5221A0(v6->name, *(nox_mapgen_itemSet_t**)(a1 + 1100),
+																	*(uint32_t*)(a1 + 1104));
 						v5 = v7;
 						break;
 					case 4:
-						v7 = nox_xxx_mapGenMakeEnchantedItem_5221A0(v6, *(char**)(a1 + 1108), *(uint32_t*)(a1 + 1112));
+						v7 = nox_xxx_mapGenMakeEnchantedItem_5221A0(v6->name, *(nox_mapgen_itemSet_t**)(a1 + 1108),
+																	*(uint32_t*)(a1 + 1112));
 						v5 = v7;
 						break;
 					case 5:
-						v7 = nox_xxx_mapGenMakeSpellbook_5220E0(a1, v6);
+						v7 = nox_xxx_mapGenMakeSpellbook_5220E0(a1, v6->name);
 						v5 = v7;
 						break;
 					default:
@@ -3132,9 +3103,9 @@ void nox_xxx_mapgen_521FE0(int a1, int a2, uint32_t* a3) {
 					if (v5) {
 						sub_522300(a2, v5);
 					}
-					v6 += 64;
+					++v6;
 					++v8;
-				} while (v8 < v3[513]);
+				} while (v8 < (uint32_t)v3->cnt);
 			}
 		}
 	}
@@ -3167,17 +3138,17 @@ uint32_t* nox_xxx_mapGenMakeSpellbook_5220E0(int a1, const char* a2) {
 }
 
 //----- (005221A0) --------------------------------------------------------
-uint32_t* nox_xxx_mapGenMakeEnchantedItem_5221A0(char* a1, char* a2, int a3) {
-	signed int v3;   // eax
-	char* v4;        // esi
-	int i;           // ecx
-	char* v6;        // eax
-	uint32_t* v7;    // ebp
-	uint32_t* v8;    // esi
-	int v9;          // ebx
-	const char* v10; // edi
-	int v11;         // eax
-	char v13[20];    // [esp+10h] [ebp-14h]
+uint32_t* nox_xxx_mapGenMakeEnchantedItem_5221A0(char* a1, nox_mapgen_itemSet_t* a2, int a3) {
+	signed int v3;            // eax
+	nox_mapgen_itemSet_t* v4; // esi
+	int i;                    // ecx
+	char* v6;                 // eax
+	uint32_t* v7;             // ebp
+	int v8;                   // esi
+	int v9;                   // ebx
+	const char* v10;          // edi
+	int v11;                  // eax
+	char v13[20];             // [esp+10h] [ebp-14h]
 
 	if (!strcmp("*", a1)) {
 		v3 = nox_xxx_mapGenRandFunc_526AC0(0, a3 - 1);
@@ -3186,18 +3157,18 @@ uint32_t* nox_xxx_mapGenMakeEnchantedItem_5221A0(char* a1, char* a2, int a3) {
 			if (i == v3) {
 				break;
 			}
-			v4 = (char*)*((uint32_t*)v4 + 38);
+			v4 = v4->next;
 		}
-		v6 = v4 + 60;
+		v6 = v4->obj_type;
 	} else {
 		v4 = a2;
 		if (a2) {
 			while (1) {
-				if (!nox_strcmpi(v4, a1)) {
-					v6 = v4 + 60;
+				if (!nox_strcmpi(v4->name, a1)) {
+					v6 = v4->obj_type;
 					break;
 				}
-				v4 = (char*)*((uint32_t*)v4 + 38);
+				v4 = v4->next;
 				if (!v4) {
 					break;
 				}
@@ -3209,16 +3180,16 @@ uint32_t* nox_xxx_mapGenMakeEnchantedItem_5221A0(char* a1, char* a2, int a3) {
 	}
 	v7 = nox_xxx_newObjectByTypeID_4E3810(v6);
 	if (v7 && v4) {
-		v8 = v4 + 136;
+		v8 = 0;
 		*(uint32_t*)v13 = 0;
 		v9 = 0;
 		*(uint32_t*)&v13[4] = 0;
 		*(uint32_t*)&v13[8] = 0;
 		*(uint32_t*)&v13[12] = 0;
 		do {
-			if (*v8) {
+			if (v4->list_cnt[v8]) {
 				if (nox_xxx_mapGenRandFunc_526AC0(1, 100) <= *getMemU32Ptr(0x587000, 254688 + v9)) {
-					v10 = (const char*)(*(v8 - 4) + 60 * nox_xxx_mapGenRandFunc_526AC0(0, *v8 - 1));
+					v10 = &v4->lists[v8][60 * nox_xxx_mapGenRandFunc_526AC0(0, v4->list_cnt[v8] - 1)];
 					if (nox_strcmpi("none", v10)) {
 						v11 = nox_xxx_modifGetIdByName_413290(v10);
 						*(uint32_t*)&v13[v9] = nox_xxx_modifGetDescById_413330(v11);
@@ -3254,90 +3225,90 @@ uint32_t* sub_522300(int a1, uint32_t* a2) {
 }
 
 //----- (00522340) --------------------------------------------------------
-void nox_xxx_mapgen_522340(int a1, int a2) {
-	int* i; // esi
+void nox_xxx_mapgen_522340(int a1, nox_mapgen_room_t* a2) {
+	nox_mapgen_decorSet_t* i; // esi
 
-	for (i = *(int**)(*(uint32_t*)(a2 + 372) + 92); i; i = (int*)i[5]) {
+	for (i = a2->decor->decor_sets; i; i = i->next) {
 		nox_xxx_mapgen_522370(a1, a2, i);
 	}
 }
 
 //----- (00522370) --------------------------------------------------------
-void nox_xxx_mapgen_522370(int a1, int a2, int* a3) {
-	int* v3;        // ebp
-	signed int v4;  // ecx
-	int v5;         // eax
-	int v6;         // edi
-	uint32_t* v7;   // ebx
-	uint32_t* v8;   // esi
-	int v9;         // eax
-	int v10;        // eax
-	signed int v11; // esi
-	int v12;        // [esp+10h] [ebp-4h]
-	signed int v13; // [esp+20h] [ebp+Ch]
+void nox_xxx_mapgen_522370(int a1, nox_mapgen_room_t* a2, nox_mapgen_decorSet_t* a3) {
+	nox_mapgen_decorSet_t* v3;   // ebp
+	signed int v4;               // ecx
+	int v5;                      // eax
+	nox_mapgen_decorItem_t* v6;  // edi
+	nox_mapgen_decorItem_t* v7;  // ebx
+	nox_mapgen_decorItem_t* v8;  // esi
+	nox_mapgen_decorItem_t* v9;  // eax
+	nox_mapgen_decorItem_t* v10; // eax
+	signed int v11;              // esi
+	int v12;                     // [esp+10h] [ebp-4h]
+	signed int v13;              // [esp+20h] [ebp+Ch]
 
 	v3 = a3;
-	if (a3[2]) {
-		v4 = nox_xxx_mapGenRandFunc_526AC0(*a3, a3[1]);
-		v5 = a3[3];
+	if (a3->items) {
+		v4 = nox_xxx_mapGenRandFunc_526AC0(a3->min, a3->max);
+		v5 = a3->items_cnt;
 		v13 = v4;
 		if (v4 > v5) {
 			v13 = v5;
 			v4 = v5;
 		}
-		v6 = v3[2];
-		v7 = (uint32_t*)v6;
+		v6 = v3->items;
+		v7 = v6;
 		v12 = 1;
-		*(uint32_t*)(v6 + 92) = 0;
-		*(uint32_t*)(v6 + 96) = 0;
-		v8 = *(uint32_t**)(v3[2] + 88);
-		if (v3[3] > 1) {
+		v6->link_a = 0;
+		v6->link_b = 0;
+		v8 = v3->items->next;
+		if (v3->items_cnt > 1) {
 			do {
 				if (nox_xxx_mapGenRandFunc_526AC0(1, 100) >= 50) {
 					if (nox_xxx_mapGenRandFunc_526AC0(1, 100) >= 50) {
-						v7[23] = v8;
-						v8[24] = v7;
-						v8[23] = 0;
+						v7->link_a = v8;
+						v8->link_b = v7;
+						v8->link_a = 0;
 						v7 = v8;
 					} else {
-						v8[23] = v7;
-						v8[24] = v7[24];
-						v10 = v7[24];
+						v8->link_a = v7;
+						v8->link_b = v7->link_b;
+						v10 = v7->link_b;
 						if (v10) {
-							*(uint32_t*)(v10 + 92) = v8;
+							v10->link_a = v8;
 						} else {
-							v6 = (int)v8;
+							v6 = v8;
 						}
-						v7[24] = v8;
+						v7->link_b = v8;
 					}
 				} else if (nox_xxx_mapGenRandFunc_526AC0(1, 100) >= 50) {
-					v9 = *(uint32_t*)(v6 + 92);
+					v9 = v6->link_a;
 					if (v9) {
-						*(uint32_t*)(v9 + 96) = v8;
-						v8[24] = v6;
-						v8[23] = *(uint32_t*)(v6 + 92);
+						v9->link_b = v8;
+						v8->link_b = v6;
+						v8->link_a = v6->link_a;
 					} else {
-						v8[24] = v6;
-						v8[23] = *(uint32_t*)(v6 + 92);
+						v8->link_b = v6;
+						v8->link_a = v6->link_a;
 						v7 = v8;
 					}
-					*(uint32_t*)(v6 + 92) = v8;
+					v6->link_a = v8;
 				} else {
-					v8[23] = v6;
-					v8[24] = 0;
-					*(uint32_t*)(v6 + 96) = v8;
-					v6 = (int)v8;
+					v8->link_a = v6;
+					v8->link_b = 0;
+					v6->link_b = v8;
+					v6 = v8;
 				}
-				v8 = (uint32_t*)v8[22];
+				v8 = v8->next;
 				++v12;
-			} while (v12 < v3[3]);
+			} while (v12 < v3->items_cnt);
 			v4 = v13;
 		}
 		if (v4) {
 			v11 = v4;
 			do {
 				nox_xxx_mapgen_5224B0(a1, a2, v6);
-				v6 = *(uint32_t*)(v6 + 92);
+				v6 = v6->link_a;
 				--v11;
 			} while (v11);
 		}
@@ -3345,47 +3316,47 @@ void nox_xxx_mapgen_522370(int a1, int a2, int* a3) {
 }
 
 //----- (005224B0) --------------------------------------------------------
-float* nox_xxx_mapgen_5224B0(int a1, int a2, int a3) {
-	int v3;         // esi
-	float* v4;      // ebp
-	signed int v5;  // edi
-	signed int v6;  // eax
-	float* result;  // eax
-	int v8;         // eax
-	float* v9;      // ebp
-	int v10;        // ebx
-	int v11;        // [esp+10h] [ebp-8h]
-	int v12;        // [esp+20h] [ebp+8h]
-	signed int v13; // [esp+24h] [ebp+Ch]
+float* nox_xxx_mapgen_5224B0(int a1, nox_mapgen_room_t* a2, nox_mapgen_decorItem_t* a3) {
+	nox_mapgen_decorItem_t* v3; // esi
+	nox_mapgen_room_t* v4;      // ebp
+	signed int v5;              // edi
+	signed int v6;              // eax
+	float* result;              // eax
+	int v8;                     // eax
+	float* v9;                  // ebp
+	int v10;                    // ebx
+	int v11;                    // [esp+10h] [ebp-8h]
+	int v12;                    // [esp+20h] [ebp+8h]
+	signed int v13;             // [esp+24h] [ebp+Ch]
 
 	v3 = a3;
-	if (*(uint32_t*)(a3 + 64)) {
-		v4 = (float*)a2;
-		v5 = (long long)((double)(int)(*(uint32_t*)(a2 + 12) * *(uint32_t*)(a2 + 16)) * *(float*)(a3 + 76));
-		v6 = *(uint32_t*)(a3 + 68);
-		if (v5 < v6 || (v6 = *(uint32_t*)(a3 + 72), v5 > v6)) {
+	if (a3->use_density) {
+		v4 = a2;
+		v5 = (long long)((double)(int)((uint32_t)a2->width * (uint32_t)a2->height) * a3->density);
+		v6 = a3->min;
+		if (v5 < v6 || (v6 = a3->max, v5 > v6)) {
 			v5 = v6;
 		}
 	} else {
-		v4 = (float*)a2;
-		v5 = nox_xxx_mapGenRandFunc_526AC0(*(uint32_t*)(a3 + 68), *(uint32_t*)(a3 + 72));
+		v4 = a2;
+		v5 = nox_xxx_mapGenRandFunc_526AC0(a3->min, a3->max);
 	}
-	result = *(float**)a3;
-	switch (*(uint32_t*)a3) {
+	result = *(float**)&a3->kind;
+	switch (a3->kind) {
 	case 0:
 		if (v5 > 0) {
 			v12 = v5;
 			do {
-				v8 = nox_xxx_mapGenMakeMonsterInRoom_522810(v4, (char*)(a3 + 4));
+				v8 = nox_xxx_mapGenMakeMonsterInRoom_522810(v4, a3->name);
 				if (v8) {
-					nox_xxx_mapgen_521FE0(a1, v8, *(uint32_t**)(a3 + 80));
+					nox_xxx_mapgen_521FE0(a1, v8, a3->contains);
 				}
 				result = (float*)--v12;
 			} while (v12);
 		}
 		break;
 	case 1:
-		result = (float*)sub_5268F0((const char*)(a3 + 4));
+		result = (float*)sub_5268F0(a3->name);
 		v9 = result;
 		if ((int)result >= 0 && v5 > 0) {
 			v13 = v5;
@@ -3402,12 +3373,12 @@ float* nox_xxx_mapgen_5224B0(int a1, int a2, int a3) {
 		}
 		break;
 	case 2:
-		result = (float*)sub_521C10((int)v4);
+		result = (float*)sub_521C10(v4);
 		break;
 	case 3:
-		result = (float*)sub_5226D0((int)v4, 0.89999998, (int)&v11);
+		result = (float*)sub_5226D0(v4, 0.89999998, (int)&v11);
 		if (result) {
-			result = (float*)nox_xxx_mapGenMakeEnchantedItem_5221A0((char*)(a3 + 4), *(char**)(a1 + 1100),
+			result = (float*)nox_xxx_mapGenMakeEnchantedItem_5221A0(a3->name, *(nox_mapgen_itemSet_t**)(a1 + 1100),
 																	*(uint32_t*)(a1 + 1104));
 			if (result) {
 				result = nox_xxx_mapGenMoveObject_527A10(result, (float*)&v11);
@@ -3415,9 +3386,9 @@ float* nox_xxx_mapgen_5224B0(int a1, int a2, int a3) {
 		}
 		break;
 	case 4:
-		result = (float*)sub_5226D0((int)v4, 0.89999998, (int)&v11);
+		result = (float*)sub_5226D0(v4, 0.89999998, (int)&v11);
 		if (result) {
-			result = (float*)nox_xxx_mapGenMakeEnchantedItem_5221A0((char*)(a3 + 4), *(char**)(a1 + 1108),
+			result = (float*)nox_xxx_mapGenMakeEnchantedItem_5221A0(a3->name, *(nox_mapgen_itemSet_t**)(a1 + 1108),
 																	*(uint32_t*)(a1 + 1112));
 			if (result) {
 				result = nox_xxx_mapGenMoveObject_527A10(result, (float*)&v11);
@@ -3425,9 +3396,9 @@ float* nox_xxx_mapgen_5224B0(int a1, int a2, int a3) {
 		}
 		break;
 	case 5:
-		result = (float*)sub_5226D0((int)v4, 0.89999998, (int)&v11);
+		result = (float*)sub_5226D0(v4, 0.89999998, (int)&v11);
 		if (result) {
-			result = (float*)nox_xxx_mapGenMakeSpellbook_5220E0(a1, (const char*)(a3 + 4));
+			result = (float*)nox_xxx_mapGenMakeSpellbook_5220E0(a1, a3->name);
 			if (result) {
 				result = nox_xxx_mapGenMoveObject_527A10(result, (float*)&v11);
 			}
@@ -3440,30 +3411,30 @@ float* nox_xxx_mapgen_5224B0(int a1, int a2, int a3) {
 }
 
 //----- (005226D0) --------------------------------------------------------
-int sub_5226D0(int a1, float a2, int a3) {
-	float* v3; // esi
-	double v4; // st7
-	float v6;  // [esp+10h] [ebp-18h]
-	float v7;  // [esp+14h] [ebp-14h]
-	float v8;  // [esp+18h] [ebp-10h]
-	float v9;  // [esp+1Ch] [ebp-Ch]
-	float v10; // [esp+20h] [ebp-8h]
-	float v11; // [esp+24h] [ebp-4h]
-	int v12;   // [esp+2Ch] [ebp+4h]
+int sub_5226D0(nox_mapgen_room_t* a1, float a2, int a3) {
+	nox_mapgen_room_t* v3; // esi
+	double v4;             // st7
+	float v6;              // [esp+10h] [ebp-18h]
+	float v7;              // [esp+14h] [ebp-14h]
+	float v8;              // [esp+18h] [ebp-10h]
+	float v9;              // [esp+1Ch] [ebp-Ch]
+	float v10;             // [esp+20h] [ebp-8h]
+	float v11;             // [esp+24h] [ebp-4h]
+	int v12;               // [esp+2Ch] [ebp+4h]
 
-	v3 = (float*)a1;
-	v4 = *(float*)(a1 + 36) + *(float*)(a1 + 44);
+	v3 = a1;
+	v4 = a1->rect.field_0 + a1->rect.field_8;
 	v12 = 0;
 	v10 = v4 * 0.5;
-	v11 = (v3[10] + v3[12]) * 0.5;
-	v8 = (v3[11] - v3[9]) * 0.5;
-	v9 = (v3[12] - v3[10]) * 0.5;
+	v11 = (v3->rect.field_4 + v3->rect.field_C) * 0.5;
+	v8 = (v3->rect.field_8 - v3->rect.field_0) * 0.5;
+	v9 = (v3->rect.field_C - v3->rect.field_4) * 0.5;
 	while (1) {
 		v6 = -v8;
 		*(float*)a3 = sub_526BC0(v6, v8) * a2 + v10;
 		v7 = -v9;
 		*(float*)(a3 + 4) = sub_526BC0(v7, v9) * a2 + v11;
-		if (!sub_5227B0((int)v3, (float*)a3)) {
+		if (!sub_5227B0(v3, (float*)a3)) {
 			break;
 		}
 		if (++v12 >= 10) {
@@ -3474,16 +3445,16 @@ int sub_5226D0(int a1, float a2, int a3) {
 }
 
 //----- (005227B0) --------------------------------------------------------
-int sub_5227B0(int a1, float* a2) {
-	int v2; // ecx
+int sub_5227B0(nox_mapgen_room_t* a1, float* a2) {
+	nox_mapgen_roomObj_t* v2; // ecx
 
-	v2 = *(uint32_t*)(a1 + 368);
+	v2 = a1->objs;
 	if (!v2) {
 		return 0;
 	}
-	while (*a2 < (double)*(float*)(v2 + 4) || *a2 > (double)*(float*)(v2 + 12) || a2[1] < (double)*(float*)(v2 + 8) ||
-		   a2[1] > (double)*(float*)(v2 + 16)) {
-		v2 = *(uint32_t*)(v2 + 24);
+	while (*a2 < (double)v2->min.field_0 || *a2 > (double)v2->max.field_0 || a2[1] < (double)v2->min.field_4 ||
+		   a2[1] > (double)v2->max.field_4) {
+		v2 = v2->next;
 		if (!v2) {
 			return 0;
 		}
@@ -3492,7 +3463,7 @@ int sub_5227B0(int a1, float* a2) {
 }
 
 //----- (00522810) --------------------------------------------------------
-int nox_xxx_mapGenMakeMonsterInRoom_522810(float* a1, char* a2) {
+int nox_xxx_mapGenMakeMonsterInRoom_522810(nox_mapgen_room_t* a1, char* a2) {
 	int result; // eax
 	float* v3;  // eax
 	int v4;     // esi
@@ -3503,9 +3474,9 @@ int nox_xxx_mapGenMakeMonsterInRoom_522810(float* a1, char* a2) {
 	float2 v9;  // [esp+8h] [ebp-10h]
 	float2 v11; // [esp+10h] [ebp-8h]
 
-	v7 = (a1[11] + a1[9]) * 0.5;
-	v8 = (a1[12] + a1[10]) * 0.5;
-	result = sub_5226D0((int)a1, 0.94999999, &v9);
+	v7 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+	v8 = (a1->rect.field_C + a1->rect.field_4) * 0.5;
+	result = sub_5226D0(a1, 0.94999999, (int)&v9);
 	if (result) {
 		nox_xxx_mapGenGetObjID_527940(a2);
 		v3 = nox_xxx_mapGenPlaceObj_5279B0(&v9);
@@ -3536,17 +3507,17 @@ float* sub_522C80(float* a1) {
 }
 
 //----- (00522CA0) --------------------------------------------------------
-char sub_522CA0(int a1, float* a2) {
+char sub_522CA0(nox_mapgen_room_t* a1, float* a2) {
 	int v2;    // eax
 	int v3;    // ebx
 	float* v4; // esi
 	int v5;    // edx
 
-	LOBYTE(v2) = *(uint8_t*)(a1 + 352);
+	LOBYTE(v2) = a1->points_cnt;
 	if ((unsigned char)v2 < 0x10u) {
 		v3 = 0;
 		if ((uint8_t)v2) {
-			v4 = (float*)(a1 + 228);
+			v4 = &a1->points[0].field_4;
 			while (1) {
 				if (sub_524660(*(v4 - 1), *a2)) {
 					v2 = sub_524660(*v4, a2[1]);
@@ -3556,51 +3527,51 @@ char sub_522CA0(int a1, float* a2) {
 				}
 				++v3;
 				v4 += 2;
-				if (v3 >= *(unsigned char*)(a1 + 352)) {
+				if (v3 >= a1->points_cnt) {
 					break;
 				}
 			}
 		}
-		v5 = *(unsigned char*)(a1 + 352);
-		*(float*)(a1 + 8 * v5 + 224) = *a2;
-		*(float*)(a1 + 8 * v5 + 228) = a2[1];
-		LOBYTE(v2) = *(uint8_t*)(a1 + 352) + 1;
-		*(uint8_t*)(a1 + 352) = v2;
+		v5 = a1->points_cnt;
+		a1->points[v5].field_0 = *a2;
+		a1->points[v5].field_4 = a2[1];
+		LOBYTE(v2) = a1->points_cnt + 1;
+		a1->points_cnt = v2;
 	}
 	return v2;
 }
 
 //----- (00522D30) --------------------------------------------------------
 float* sub_522D30(int a1) {
-	float* result; // eax
-	float* i;      // esi
-	int* v3;       // edi
-	int v4;        // ebx
-	int v5;        // ebp
-	float** v6;    // ebx
-	int v7;        // edi
-	int v8;        // ebp
-	int v9;        // [esp+4h] [ebp-14h]
-	int v10;       // [esp+4h] [ebp-14h]
-	float2 v11;    // [esp+8h] [ebp-10h]
-	float2 v12;    // [esp+10h] [ebp-8h]
+	nox_mapgen_room_t* result; // eax
+	nox_mapgen_room_t* i;      // esi
+	nox_mapgen_room_t** v3;    // edi
+	int v4;                    // ebx
+	int v5;                    // ebp
+	nox_mapgen_room_t** v6;    // ebx
+	int v7;                    // edi
+	int v8;                    // ebp
+	int v9;                    // [esp+4h] [ebp-14h]
+	int v10;                   // [esp+4h] [ebp-14h]
+	float2 v11;                // [esp+8h] [ebp-10h]
+	float2 v12;                // [esp+10h] [ebp-8h]
 
 	sub_51D0F0(128);
-	result = (float*)nox_xxx_mapGenGetTopRoom_521710();
+	result = nox_xxx_mapGenGetTopRoom_521710();
 	for (i = result; result; i = result) {
 		nox_xxx_mapGenSetFlags_5235F0(156);
-		if (*(uint32_t*)i == 1) {
-			v3 = (int*)(i + 22);
+		if (i->kind == 1) {
+			v3 = &i->links[0][0];
 			v4 = 0;
-			v9 = (int)(i + 22);
+			v9 = (int)&i->links[0][0];
 			do {
 				v5 = 0;
-				if (*((uint8_t*)i + v4 + 216)) {
+				if (i->links_cnt[v4]) {
 					do {
-						if (nox_xxx_mapGenCheckRoomType_5238F0((int*)*v3) && sub_523920(*(uint32_t*)*v3) == v4) {
+						if (nox_xxx_mapGenCheckRoomType_5238F0(*v3) && sub_523920((*v3)->kind) == v4) {
 							sub_523CB0(*v3, (int)&v12);
-							sub_522CA0((int)i, &v12.field_0);
-							sub_523D30((float*)*v3, &v11.field_0);
+							sub_522CA0(i, &v12.field_0);
+							sub_523D30(*v3, &v11.field_0);
 							sub_522C80(&v12.field_0);
 							sub_522C80(&v11.field_0);
 							sub_51D3F0(&v12, &v11);
@@ -3610,27 +3581,27 @@ float* sub_522D30(int a1) {
 						}
 						++v5;
 						++v3;
-					} while (v5 < *((unsigned char*)i + v4 + 216));
+					} while (v5 < i->links_cnt[v4]);
 				}
 				++v4;
-				v3 = (int*)(v9 + 32);
+				v3 = (nox_mapgen_room_t**)(v9 + 32);
 				v9 += 32;
 			} while (v4 < 4);
 		} else {
 			sub_523D30(i, &v12.field_0);
-			v6 = (float**)(i + 22);
+			v6 = &i->links[0][0];
 			v7 = 0;
-			v10 = (int)(i + 22);
+			v10 = (int)&i->links[0][0];
 			do {
 				if (!sub_521AA0(i, v7)) {
 					v8 = 0;
-					if (*((uint8_t*)i + v7 + 216)) {
+					if (i->links_cnt[v7]) {
 						do {
-							if (nox_xxx_mapGenCheckRoomType_5238F0((int*)*v6)) {
+							if (nox_xxx_mapGenCheckRoomType_5238F0(*v6)) {
 								sub_523D30(*v6, &v11.field_0);
 							} else {
-								sub_523C30((int)i, (int)&v11);
-								sub_522CA0((int)*v6, &v11.field_0);
+								sub_523C30(i, (int)&v11);
+								sub_522CA0(*v6, &v11.field_0);
 							}
 							sub_522C80(&v12.field_0);
 							sub_522C80(&v11.field_0);
@@ -3640,23 +3611,23 @@ float* sub_522D30(int a1) {
 							}
 							++v8;
 							++v6;
-						} while (v8 < *((unsigned char*)i + v7 + 216));
+						} while (v8 < i->links_cnt[v7]);
 					}
 				}
 				++v7;
-				v6 = (float**)(v10 + 32);
+				v6 = (nox_mapgen_room_t**)(v10 + 32);
 				v10 += 32;
 			} while (v7 < 4);
 		}
-		result = (float*)sub_521720((int)i);
+		result = sub_521720(i);
 	}
-	return result;
+	return (float*)result;
 }
 
 //----- (00522F40) --------------------------------------------------------
 unsigned char* nox_xxx_mapGenTryNextRoom_522F40(uint32_t* a1) {
 	unsigned char* result; // eax
-	unsigned char* i;      // edi
+	nox_mapgen_room_t* i;  // edi
 	int v3;                // eax
 	int v4;                // ebp
 	int v5;                // esi
@@ -3666,32 +3637,32 @@ unsigned char* nox_xxx_mapGenTryNextRoom_522F40(uint32_t* a1) {
 	result = (unsigned char*)a1;
 	if (!a1[15]) {
 		result = (unsigned char*)nox_xxx_mapGenGetTopRoom_521710();
-		for (i = result; result; i = result) {
-			if (*(uint32_t*)i == 1) {
+		for (i = (nox_mapgen_room_t*)result; result; i = (nox_mapgen_room_t*)result) {
+			if (i->kind == 1) {
 				nox_xxx_mapGenSetFlags_5235F0(156);
-				v3 = i[352];
+				v3 = i->points_cnt;
 				v4 = 0;
 				if (v3 > 0) {
-					v7 = (float2*)(i + 224);
+					v7 = &i->points[0];
 					do {
 						v5 = 0;
 						if (v3 > 0) {
-							v6 = (float2*)(i + 224);
+							v6 = &i->points[0];
 							do {
 								if (v4 != v5) {
 									sub_51D3F0(v7, v6);
 								}
 								++v5;
 								++v6;
-							} while (v5 < i[352]);
+							} while (v5 < i->points_cnt);
 						}
-						v3 = i[352];
+						v3 = i->points_cnt;
 						++v4;
 						++v7;
 					} while (v4 < v3);
 				}
 			}
-			result = (unsigned char*)sub_521720((int)i);
+			result = (unsigned char*)sub_521720(i);
 		}
 	}
 	return result;
@@ -3978,11 +3949,11 @@ void nox_xxx_sendArrowTrapFX_5238A0(float* a1, char a2) {
 }
 
 //----- (005238F0) --------------------------------------------------------
-int nox_xxx_mapGenCheckRoomType_5238F0(int* a1) {
+int nox_xxx_mapGenCheckRoomType_5238F0(nox_mapgen_room_t* a1) {
 	int v1; // eax
 
-	v1 = *a1;
-	return *a1 == 2 || v1 == 3 || v1 == 4 || v1 == 5;
+	v1 = a1->kind;
+	return a1->kind == 2 || v1 == 3 || v1 == 4 || v1 == 5;
 }
 
 //----- (00523920) --------------------------------------------------------
@@ -4031,7 +4002,7 @@ int sub_5239B0(int a1) {
 }
 
 //----- (00523A10) --------------------------------------------------------
-int sub_523A10(int a1, float* a2) {
+int sub_523A10(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	double v2;  // st7
 	int v3;     // eax
 	double v4;  // st6
@@ -4050,123 +4021,123 @@ int sub_523A10(int a1, float* a2) {
 	int v18;    // eax
 	float2 v19;
 
-	switch (*(uint32_t*)a1) {
+	switch (a1->kind) {
 	case 2:
-		if (*(float*)(a1 + 36) < (double)a2[9] || *(float*)(a1 + 44) > (double)a2[11]) {
+		if (a1->rect.field_0 < (double)a2->rect.field_0 || a1->rect.field_8 > (double)a2->rect.field_8) {
 			return 0;
 		}
-		v2 = *(float*)(a1 + 24);
-		v19.field_0 = *(float*)(a1 + 20);
-		v3 = *(uint32_t*)(a1 + 16);
+		v2 = a1->pos.field_4;
+		v19.field_0 = a1->pos.field_0;
+		v3 = a1->height;
 		v19.field_4 = v2;
 		if (v3 > 1) {
 			do {
 				v2 = v2 + 32.526913;
-				v4 = *(float*)(a1 + 32) - 32.526913;
-				v5 = *(uint32_t*)(a1 + 16) - 1;
-				*(uint32_t*)(a1 + 16) = v5;
-				*(float*)(a1 + 32) = v4;
-			} while (v2 + 0.1 <= a2[12] && v5 > 1);
+				v4 = a1->size.field_4 - 32.526913;
+				v5 = a1->height - 1;
+				a1->height = v5;
+				a1->size.field_4 = v4;
+			} while (v2 + 0.1 <= a2->rect.field_C && v5 > 1);
 			v19.field_4 = v2;
 		}
-		nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &v19);
+		nox_xxx_mapGenSetRoomPos_521880(a1, &v19);
 		return sub_521200(a1) == 0;
 	case 3:
-		if (*(float*)(a1 + 36) < (double)a2[9] || *(float*)(a1 + 44) > (double)a2[11]) {
+		if (a1->rect.field_0 < (double)a2->rect.field_0 || a1->rect.field_8 > (double)a2->rect.field_8) {
 			return 0;
 		}
-		v7 = *(float*)(a1 + 24);
-		v19.field_0 = *(float*)(a1 + 20);
-		v8 = *(uint32_t*)(a1 + 16);
+		v7 = a1->pos.field_4;
+		v19.field_0 = a1->pos.field_0;
+		v8 = a1->height;
 		v19.field_4 = v7;
 		if (v8 <= 1) {
-			nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &v19);
+			nox_xxx_mapGenSetRoomPos_521880(a1, &v19);
 			return sub_521200(a1) == 0;
 		}
 		break;
 	case 4:
-		if (*(float*)(a1 + 40) < (double)a2[10] || *(float*)(a1 + 48) > (double)a2[12]) {
+		if (a1->rect.field_4 < (double)a2->rect.field_4 || a1->rect.field_C > (double)a2->rect.field_C) {
 			return 0;
 		}
-		v11 = *(float*)(a1 + 24);
-		v19.field_0 = *(float*)(a1 + 20);
-		v12 = *(uint32_t*)(a1 + 12);
+		v11 = a1->pos.field_4;
+		v19.field_0 = a1->pos.field_0;
+		v12 = a1->width;
 		v19.field_4 = v11;
 		if (v12 > 1) {
 			do {
-				v13 = *(float*)(a1 + 28) - 32.526913;
-				v14 = *(uint32_t*)(a1 + 12) - 1;
-				*(uint32_t*)(a1 + 12) = v14;
-				*(float*)(a1 + 28) = v13;
-			} while (v13 + v19.field_0 - 0.1 >= a2[9] && v14 > 1);
+				v13 = a1->size.field_0 - 32.526913;
+				v14 = a1->width - 1;
+				a1->width = v14;
+				a1->size.field_0 = v13;
+			} while (v13 + v19.field_0 - 0.1 >= a2->rect.field_0 && v14 > 1);
 		}
-		nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &v19);
+		nox_xxx_mapGenSetRoomPos_521880(a1, &v19);
 		return sub_521200(a1) == 0;
 	case 5:
-		if (*(float*)(a1 + 40) < (double)a2[10] || *(float*)(a1 + 48) > (double)a2[12]) {
+		if (a1->rect.field_4 < (double)a2->rect.field_4 || a1->rect.field_C > (double)a2->rect.field_C) {
 			return 0;
 		}
-		v15 = *(float*)(a1 + 20);
-		v19.field_4 = *(float*)(a1 + 24);
-		v16 = *(uint32_t*)(a1 + 12);
+		v15 = a1->pos.field_0;
+		v19.field_4 = a1->pos.field_4;
+		v16 = a1->width;
 		v19.field_0 = v15;
 		if (v16 > 1) {
 			do {
 				v15 = v15 + 32.526913;
-				v17 = *(float*)(a1 + 28) - 32.526913;
-				v18 = *(uint32_t*)(a1 + 12) - 1;
-				*(uint32_t*)(a1 + 12) = v18;
-				*(float*)(a1 + 28) = v17;
-			} while (v15 + 0.1 <= a2[11] && v18 > 1);
+				v17 = a1->size.field_0 - 32.526913;
+				v18 = a1->width - 1;
+				a1->width = v18;
+				a1->size.field_0 = v17;
+			} while (v15 + 0.1 <= a2->rect.field_8 && v18 > 1);
 			v19.field_0 = v15;
 		}
-		nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &v19);
+		nox_xxx_mapGenSetRoomPos_521880(a1, &v19);
 		return sub_521200(a1) == 0;
 	default:
 		return sub_521200(a1) == 0;
 	}
 	while (1) {
-		v9 = *(float*)(a1 + 32) - 32.526913;
-		v10 = *(uint32_t*)(a1 + 16) - 1;
-		*(uint32_t*)(a1 + 16) = v10;
-		*(float*)(a1 + 32) = v9;
-		if (v9 + v19.field_4 - 0.1 < a2[10]) {
+		v9 = a1->size.field_4 - 32.526913;
+		v10 = a1->height - 1;
+		a1->height = v10;
+		a1->size.field_4 = v9;
+		if (v9 + v19.field_4 - 0.1 < a2->rect.field_4) {
 			break;
 		}
 		if (v10 <= 1) {
-			nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &v19);
+			nox_xxx_mapGenSetRoomPos_521880(a1, &v19);
 			return sub_521200(a1) == 0;
 		}
 	}
-	nox_xxx_mapGenSetRoomPos_521880((uint32_t*)a1, &v19);
+	nox_xxx_mapGenSetRoomPos_521880(a1, &v19);
 	return sub_521200(a1) == 0;
 }
 
 //----- (00523C30) --------------------------------------------------------
-int sub_523C30(int a1, int a2) {
+int sub_523C30(nox_mapgen_room_t* a1, int a2) {
 	int result; // eax
 	int v3;     // edx
 
-	result = a1;
-	switch (*(uint32_t*)a1) {
+	result = (int)a1;
+	switch (a1->kind) {
 	case 2:
-		*(float*)a2 = (*(float*)(a1 + 44) + *(float*)(a1 + 36)) * 0.5;
-		result = *(uint32_t*)(a1 + 40);
+		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+		result = *(uint32_t*)&a1->rect.field_4;
 		*(uint32_t*)(a2 + 4) = result;
 		break;
 	case 3:
-		*(float*)a2 = (*(float*)(a1 + 44) + *(float*)(a1 + 36)) * 0.5;
-		*(uint32_t*)(a2 + 4) = *(uint32_t*)(a1 + 48);
+		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+		*(uint32_t*)(a2 + 4) = *(uint32_t*)&a1->rect.field_C;
 		break;
 	case 4:
-		v3 = *(uint32_t*)(a1 + 44);
+		v3 = *(uint32_t*)&a1->rect.field_8;
 		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (*(float*)(a1 + 48) + *(float*)(a1 + 40)) * 0.5;
+		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 		break;
 	case 5:
-		v3 = *(uint32_t*)(a1 + 36);
+		v3 = *(uint32_t*)&a1->rect.field_0;
 		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (*(float*)(a1 + 48) + *(float*)(a1 + 40)) * 0.5;
+		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 		break;
 	default:
 		return result;
@@ -4175,30 +4146,30 @@ int sub_523C30(int a1, int a2) {
 }
 
 //----- (00523CB0) --------------------------------------------------------
-int sub_523CB0(int a1, int a2) {
+int sub_523CB0(nox_mapgen_room_t* a1, int a2) {
 	int result; // eax
 	int v3;     // edx
 
-	result = a1;
-	switch (*(uint32_t*)a1) {
+	result = (int)a1;
+	switch (a1->kind) {
 	case 2:
-		*(float*)a2 = (*(float*)(a1 + 44) + *(float*)(a1 + 36)) * 0.5;
-		result = *(uint32_t*)(a1 + 48);
+		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+		result = *(uint32_t*)&a1->rect.field_C;
 		*(uint32_t*)(a2 + 4) = result;
 		break;
 	case 3:
-		*(float*)a2 = (*(float*)(a1 + 44) + *(float*)(a1 + 36)) * 0.5;
-		*(uint32_t*)(a2 + 4) = *(uint32_t*)(a1 + 40);
+		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+		*(uint32_t*)(a2 + 4) = *(uint32_t*)&a1->rect.field_4;
 		break;
 	case 4:
-		v3 = *(uint32_t*)(a1 + 36);
+		v3 = *(uint32_t*)&a1->rect.field_0;
 		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (*(float*)(a1 + 48) + *(float*)(a1 + 40)) * 0.5;
+		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 		break;
 	case 5:
-		v3 = *(uint32_t*)(a1 + 44);
+		v3 = *(uint32_t*)&a1->rect.field_8;
 		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (*(float*)(a1 + 48) + *(float*)(a1 + 40)) * 0.5;
+		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 		break;
 	default:
 		return result;
@@ -4207,39 +4178,39 @@ int sub_523CB0(int a1, int a2) {
 }
 
 //----- (00523D30) --------------------------------------------------------
-float* sub_523D30(float* a1, float* a2) {
-	float* result; // eax
-	int v3;        // esi
-	uint32_t* v4;  // edx
-	uint32_t* v5;  // ecx
-	double v6;     // st7
-	uint32_t* v7;  // edx
-	uint32_t* v8;  // ecx
+float* sub_523D30(nox_mapgen_room_t* a1, float* a2) {
+	float* result;         // eax
+	int v3;                // esi
+	nox_mapgen_room_t* v4; // edx
+	nox_mapgen_room_t* v5; // ecx
+	double v6;             // st7
+	nox_mapgen_room_t* v7; // edx
+	nox_mapgen_room_t* v8; // ecx
 
-	result = a1;
-	v3 = *(uint32_t*)a1;
-	if (*(uint32_t*)a1 == 2 || v3 == 3) {
-		v7 = (uint32_t*)*((uint32_t*)a1 + 22);
+	result = (float*)a1;
+	v3 = a1->kind;
+	if (a1->kind == 2 || v3 == 3) {
+		v7 = a1->links[0][0];
 		if (v7) {
-			v8 = (uint32_t*)*((uint32_t*)a1 + 30);
+			v8 = a1->links[1][0];
 			if (v8) {
-				if (*v7 == 1 && *v8 == 1) {
-					v6 = (a1[11] + a1[9]) * 0.5;
+				if (v7->kind == 1 && v8->kind == 1) {
+					v6 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
 					*a2 = v6;
-					a2[1] = (a1[12] + a1[10]) * 0.5;
+					a2[1] = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 					return result;
 				}
 			}
 		}
 	} else {
-		v4 = (uint32_t*)*((uint32_t*)a1 + 38);
+		v4 = a1->links[2][0];
 		if (v4) {
-			v5 = (uint32_t*)*((uint32_t*)a1 + 46);
+			v5 = a1->links[3][0];
 			if (v5) {
-				if (*v4 == 1 && *v5 == 1) {
-					v6 = (a1[11] + a1[9]) * 0.5;
+				if (v4->kind == 1 && v5->kind == 1) {
+					v6 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
 					*a2 = v6;
-					a2[1] = (a1[12] + a1[10]) * 0.5;
+					a2[1] = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 					return result;
 				}
 			}
@@ -4247,22 +4218,22 @@ float* sub_523D30(float* a1, float* a2) {
 	}
 	switch (v3) {
 	case 2:
-		*a2 = (a1[11] + a1[9]) * 0.5;
-		a2[1] = a1[7] * 0.5 + a1[10];
+		*a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+		a2[1] = a1->size.field_0 * 0.5 + a1->rect.field_4;
 		break;
 	case 3:
-		*a2 = (a1[11] + a1[9]) * 0.5;
-		a2[1] = a1[12] - a1[7] * 0.5;
+		*a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
+		a2[1] = a1->rect.field_C - a1->size.field_0 * 0.5;
 		break;
 	case 4:
-		v6 = a1[11] - a1[8] * 0.5;
+		v6 = a1->rect.field_8 - a1->size.field_4 * 0.5;
 		*a2 = v6;
-		a2[1] = (a1[12] + a1[10]) * 0.5;
+		a2[1] = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 		return result;
 	case 5:
-		v6 = a1[8] * 0.5 + a1[9];
+		v6 = a1->size.field_4 * 0.5 + a1->rect.field_0;
 		*a2 = v6;
-		a2[1] = (a1[12] + a1[10]) * 0.5;
+		a2[1] = (a1->rect.field_C + a1->rect.field_4) * 0.5;
 		return result;
 	default:
 		return result;
@@ -4271,40 +4242,40 @@ float* sub_523D30(float* a1, float* a2) {
 }
 
 //----- (00523E30) --------------------------------------------------------
-float* sub_523E30(int a1, int a2, int a3) {
-	float* result; // eax
+nox_mapgen_room_t* sub_523E30(int a1, int a2, int a3) {
+	nox_mapgen_room_t* result; // eax
 
-	result = (float*)calloc(1u, 0x178u);
+	result = (nox_mapgen_room_t*)calloc(1u, sizeof(nox_mapgen_room_t));
 	if (result) {
-		*(uint32_t*)result = a1;
+		result->kind = a1;
 		switch (a1) {
 		case 2:
 		case 3:
-			*((uint32_t*)result + 3) = a2;
+			result->width = a2;
 			if (a2 < 1) {
-				*((uint32_t*)result + 3) = 1;
+				result->width = 1;
 			}
-			*((uint32_t*)result + 4) = a3;
+			result->height = a3;
 			break;
 		case 4:
 		case 5:
-			*((uint32_t*)result + 3) = a3;
-			*((uint32_t*)result + 4) = a2;
+			result->width = a3;
+			result->height = a2;
 			if (a2 < 1) {
-				*((uint32_t*)result + 4) = 1;
+				result->height = 1;
 			}
 			break;
 		default:
 			break;
 		}
-		result[7] = (double)*((int*)result + 3) * 32.526913;
-		result[8] = (double)*((int*)result + 4) * 32.526913;
+		result->size.field_0 = (double)result->width * 32.526913;
+		result->size.field_4 = (double)result->height * 32.526913;
 	}
 	return result;
 }
 
 //----- (00523EC0) --------------------------------------------------------
-float* nox_xxx_mapGenMakeHall_523EC0(int a1, int a2, int a3) {
+nox_mapgen_room_t* nox_xxx_mapGenMakeHall_523EC0(int a1, int a2, int a3) {
 	int v3; // eax
 
 	v3 = nox_xxx_mapGenRandFunc2_526B00(*(uint32_t*)(a1 + 4), *(uint32_t*)(a1 + 8));
@@ -4312,26 +4283,26 @@ float* nox_xxx_mapGenMakeHall_523EC0(int a1, int a2, int a3) {
 }
 
 //----- (00524070) --------------------------------------------------------
-int sub_524070(int a1, int a2) {
-	int result; // eax
+int sub_524070(int a1, nox_mapgen_room_t* a2) {
+	nox_mapgen_decor_t* result; // eax
 
 	result = sub_524090(a2, (int*)(a1 + 184));
-	*(uint32_t*)(a2 + 372) = result;
-	return result;
+	a2->decor = result;
+	return (int)result;
 }
 
 //----- (00524090) --------------------------------------------------------
-int sub_524090(int a1, int* a2) {
-	int v2;        // ebx
-	signed int v3; // eax
-	int v4;        // esi
-	signed int v5; // edi
-	int i;         // [esp+10h] [ebp-4h]
+nox_mapgen_decor_t* sub_524090(nox_mapgen_room_t* a1, int* a2) {
+	int v2;                 // ebx
+	signed int v3;          // eax
+	nox_mapgen_decor_t* v4; // esi
+	signed int v5;          // edi
+	int i;                  // [esp+10h] [ebp-4h]
 
-	v2 = a1;
+	v2 = (int)a1;
 	for (i = 0;; ++i) {
 	LABEL_2:
-		switch (*(uint32_t*)(a1 + 364)) {
+		switch (a1->field_364) {
 		case 1:
 			v2 = a2[2];
 			break;
@@ -4354,27 +4325,27 @@ int sub_524090(int a1, int* a2) {
 			break;
 		}
 		if (v2 <= 0) {
-			nullsub_28(a1);
+			nullsub_28((uint32_t)a1);
 			return 0;
 		}
 		v3 = nox_xxx_mapGenRandFunc_526AC0(0, v2);
-		v4 = *a2;
+		v4 = (nox_mapgen_decor_t*)*a2;
 		v5 = v3;
 		if (*a2) {
 			while (1) {
 				if (nox_xxx_mapGenDecorChkConstaint_5241C0(v4, a1)) {
-					v5 -= *(uint32_t*)(v4 + 72);
+					v5 -= v4->frequency;
 					if (v5 <= 0) {
 						break;
 					}
 				}
-				v4 = *(uint32_t*)(v4 + 220);
+				v4 = v4->next;
 				if (!v4) {
 					++i;
 					goto LABEL_2;
 				}
 			}
-			if (nox_xxx_mapGenChkDecorFillsRoom_5241F0(v4, a1) && !*(uint8_t*)(v4 + 66)) {
+			if (nox_xxx_mapGenChkDecorFillsRoom_5241F0(v4, a1) && !v4->field_66) {
 				nox_xxx_mapGenDecorChkLimit_524220(a2, v4);
 				return v4;
 			}
@@ -4383,82 +4354,82 @@ int sub_524090(int a1, int* a2) {
 			}
 		}
 	}
-	nullsub_28(a1);
+	nullsub_28((uint32_t)a1);
 	return 0;
 }
 // 524300: using guessed type void  nullsub_28(uint32_t);
 
 //----- (005241C0) --------------------------------------------------------
-int nox_xxx_mapGenDecorChkConstaint_5241C0(int a1, int a2) {
+int nox_xxx_mapGenDecorChkConstaint_5241C0(nox_mapgen_decor_t* a1, nox_mapgen_room_t* a2) {
 	unsigned char v2; // al
 
-	v2 = *(uint8_t*)(a1 + 64);
-	return *(uint8_t*)(a2 + 364) & v2 || !v2;
+	v2 = a1->occur_constraint;
+	return *(uint8_t*)&a2->field_364 & v2 || !v2;
 }
 
 //----- (005241F0) --------------------------------------------------------
-int nox_xxx_mapGenChkDecorFillsRoom_5241F0(int a1, int a2) {
+int nox_xxx_mapGenChkDecorFillsRoom_5241F0(nox_mapgen_decor_t* a1, nox_mapgen_room_t* a2) {
 	int v2; // eax
 
-	v2 = *(uint32_t*)(a2 + 12);
-	if (v2 <= *(int*)(a2 + 16)) {
-		v2 = *(uint32_t*)(a2 + 16);
+	v2 = a2->width;
+	if (v2 <= a2->height) {
+		v2 = a2->height;
 	}
-	return v2 >= *(int*)(a1 + 76) && v2 <= *(int*)(a1 + 80);
+	return v2 >= a1->room_size_min && v2 <= a1->room_size_max;
 }
 
 //----- (00524220) --------------------------------------------------------
-char nox_xxx_mapGenDecorChkLimit_524220(int* a1, int a2) {
-	int i;  // eax
-	int v3; // edx
-	int v4; // edx
+char nox_xxx_mapGenDecorChkLimit_524220(int* a1, nox_mapgen_decor_t* a2) {
+	int i;                  // eax
+	nox_mapgen_decor_t* v3; // edx
+	nox_mapgen_decor_t* v4; // edx
 
-	LOBYTE(i) = *(uint8_t*)(a2 + 65);
+	LOBYTE(i) = a2->occur_limit;
 	if ((uint8_t)i) {
 		LOBYTE(i) = i - 1;
-		*(uint8_t*)(a2 + 65) = i;
+		a2->occur_limit = i;
 		if (!(uint8_t)i) {
-			if (*(uint8_t*)(a2 + 64) & 2) {
-				a1[3] -= *(uint32_t*)(a2 + 72);
+			if (a2->occur_constraint & 2) {
+				a1[3] -= a2->frequency;
 			}
-			if (*(uint8_t*)(a2 + 64) & 4) {
-				a1[4] -= *(uint32_t*)(a2 + 72);
+			if (a2->occur_constraint & 4) {
+				a1[4] -= a2->frequency;
 			}
-			if (*(uint8_t*)(a2 + 64) & 8) {
-				a1[5] -= *(uint32_t*)(a2 + 72);
+			if (a2->occur_constraint & 8) {
+				a1[5] -= a2->frequency;
 			}
-			if (*(uint8_t*)(a2 + 64) & 0x10) {
-				a1[6] -= *(uint32_t*)(a2 + 72);
+			if (a2->occur_constraint & 0x10) {
+				a1[6] -= a2->frequency;
 			}
 			i = *a1;
 			v3 = 0;
 			if (*a1) {
 				do {
-					if (i == a2) {
+					if (i == (int)a2) {
 						break;
 					}
-					v3 = i;
-					i = *(uint32_t*)(i + 220);
+					v3 = (nox_mapgen_decor_t*)i;
+					i = (int)((nox_mapgen_decor_t*)i)->next;
 				} while (i);
 			}
 			if (v3) {
-				i = *(uint32_t*)(a2 + 220);
-				*(uint32_t*)(v3 + 220) = i;
+				i = (int)a2->next;
+				v3->next = (nox_mapgen_decor_t*)i;
 			} else {
-				*a1 = *(uint32_t*)(a2 + 220);
+				*a1 = (int)a2->next;
 			}
-			v4 = *a1;
+			v4 = (nox_mapgen_decor_t*)*a1;
 			if (*a1) {
-				for (i = *(uint32_t*)(v4 + 220); i; i = *(uint32_t*)(i + 220)) {
-					v4 = i;
+				for (i = (int)v4->next; i; i = (int)((nox_mapgen_decor_t*)i)->next) {
+					v4 = (nox_mapgen_decor_t*)i;
 				}
-				*(uint32_t*)(v4 + 220) = a2;
-				*(uint32_t*)(a2 + 220) = 0;
-				*(uint8_t*)(a2 + 66) = 1;
+				v4->next = a2;
+				a2->next = 0;
+				a2->field_66 = 1;
 			} else {
-				*a1 = a2;
-				*(uint32_t*)(a2 + 220) = 0;
-				*(uint8_t*)(a2 + 66) = 1;
+				*a1 = (int)a2;
+				a2->next = 0;
+				a2->field_66 = 1;
 			}
 		}
 	}
@@ -4467,40 +4438,40 @@ char nox_xxx_mapGenDecorChkLimit_524220(int* a1, int a2) {
 
 //----- (00524310) --------------------------------------------------------
 int nox_xxx_mapGenMakeRooms_524310(int a1) {
-	int v1;   // ebx
-	int v2;   // edi
-	int v3;   // ebp
-	int* v4;  // esi
-	int v5;   // edi
-	int* v6;  // ebx
-	int v7;   // ebp
-	int* v8;  // esi
-	int* v9;  // esi
-	int v10;  // eax
-	int* v12; // [esp+14h] [ebp+4h]
+	int v1;                  // ebx
+	nox_mapgen_decor_t* v2;  // edi
+	nox_mapgen_decor_t* v3;  // ebp
+	nox_mapgen_room_t* v4;   // esi
+	nox_mapgen_decor_t* v5;  // edi
+	int* v6;                 // ebx
+	nox_mapgen_decor_t* v7;  // ebp
+	nox_mapgen_room_t* v8;   // esi
+	nox_mapgen_room_t* v9;   // esi
+	nox_mapgen_decor_t* v10; // eax
+	int* v12;                // [esp+14h] [ebp+4h]
 
 	v1 = a1;
 	v12 = (int*)(a1 + 88);
-	v2 = *v12;
+	v2 = (nox_mapgen_decor_t*)*v12;
 	if (*v12) {
 		while (1) {
-			v3 = *(uint32_t*)(v2 + 220);
-			if (*(uint8_t*)(v2 + 67) && !*(uint8_t*)(v2 + 68)) {
-				v4 = (int*)nox_xxx_mapGenGetTopRoom_521710();
+			v3 = v2->next;
+			if (v2->must_occur && !v2->field_68) {
+				v4 = nox_xxx_mapGenGetTopRoom_521710();
 				if (!v4) {
 					break;
 				}
-				while (v4[93] || nox_xxx_mapGenCheckRoomType_5238F0(v4) ||
-					   !nox_xxx_mapGenDecorChkConstaint_5241C0(v2, (int)v4) ||
-					   !nox_xxx_mapGenChkDecorFillsRoom_5241F0(v2, (int)v4) || *(uint8_t*)(v2 + 66)) {
-					v4 = (int*)sub_521720((int)v4);
+				while (v4->decor || nox_xxx_mapGenCheckRoomType_5238F0(v4) ||
+					   !nox_xxx_mapGenDecorChkConstaint_5241C0(v2, v4) ||
+					   !nox_xxx_mapGenChkDecorFillsRoom_5241F0(v2, v4) || v2->field_66) {
+					v4 = sub_521720(v4);
 					if (!v4) {
 						return 0;
 					}
 				}
 				nox_xxx_mapGenDecorChkLimit_524220(v12, v2);
-				v4[93] = v2;
-				*(uint8_t*)(v2 + 68) = 1;
+				v4->decor = v2;
+				v2->field_68 = 1;
 				if (!v4) {
 					break;
 				}
@@ -4513,27 +4484,27 @@ int nox_xxx_mapGenMakeRooms_524310(int a1) {
 		return 0;
 	}
 LABEL_14:
-	v5 = *(uint32_t*)(v1 + 120);
+	v5 = *(nox_mapgen_decor_t**)(v1 + 120);
 	v6 = (int*)(v1 + 120);
 	if (v5) {
 		while (1) {
-			v7 = *(uint32_t*)(v5 + 220);
-			if (*(uint8_t*)(v5 + 67) && !*(uint8_t*)(v5 + 68)) {
-				v8 = (int*)nox_xxx_mapGenGetTopRoom_521710();
+			v7 = v5->next;
+			if (v5->must_occur && !v5->field_68) {
+				v8 = nox_xxx_mapGenGetTopRoom_521710();
 				if (!v8) {
 					break;
 				}
-				while (v8[93] || !nox_xxx_mapGenCheckRoomType_5238F0(v8) ||
-					   !nox_xxx_mapGenDecorChkConstaint_5241C0(v5, (int)v8) ||
-					   !nox_xxx_mapGenChkDecorFillsRoom_5241F0(v5, (int)v8) || *(uint8_t*)(v5 + 66)) {
-					v8 = (int*)sub_521720((int)v8);
+				while (v8->decor || !nox_xxx_mapGenCheckRoomType_5238F0(v8) ||
+					   !nox_xxx_mapGenDecorChkConstaint_5241C0(v5, v8) ||
+					   !nox_xxx_mapGenChkDecorFillsRoom_5241F0(v5, v8) || v5->field_66) {
+					v8 = sub_521720(v8);
 					if (!v8) {
 						return 0;
 					}
 				}
 				nox_xxx_mapGenDecorChkLimit_524220(v6, v5);
-				v8[93] = v5;
-				*(uint8_t*)(v5 + 68) = 1;
+				v8->decor = v5;
+				v5->field_68 = 1;
 				if (!v8) {
 					break;
 				}
@@ -4546,19 +4517,19 @@ LABEL_14:
 		return 0;
 	}
 LABEL_27:
-	v9 = (int*)nox_xxx_mapGenGetTopRoom_521710();
+	v9 = nox_xxx_mapGenGetTopRoom_521710();
 	if (!v9) {
 		return 1;
 	}
 	while (1) {
-		if (!v9[93]) {
-			v10 = nox_xxx_mapGenCheckRoomType_5238F0(v9) ? sub_524090((int)v9, v6) : sub_524090((int)v9, v12);
-			v9[93] = v10;
+		if (!v9->decor) {
+			v10 = nox_xxx_mapGenCheckRoomType_5238F0(v9) ? sub_524090(v9, v6) : sub_524090(v9, v12);
+			v9->decor = v10;
 			if (!v10) {
 				break;
 			}
 		}
-		v9 = (int*)sub_521720((int)v9);
+		v9 = sub_521720(v9);
 		if (!v9) {
 			return 1;
 		}
@@ -4567,13 +4538,13 @@ LABEL_27:
 }
 
 //----- (005244D0) --------------------------------------------------------
-int sub_5244D0(int a1) {
-	signed int v1; // ecx
-	int result;    // eax
+nox_mapgen_wallFloor_t* sub_5244D0(nox_mapgen_decor_t* a1) {
+	signed int v1;                  // ecx
+	nox_mapgen_wallFloor_t* result; // eax
 
-	v1 = nox_xxx_mapGenRandFunc_526AC0(0, *(uint32_t*)(a1 + 88) - 1);
-	for (result = *(uint32_t*)(a1 + 84); v1; --v1) {
-		result = *(uint32_t*)(result + 124);
+	v1 = nox_xxx_mapGenRandFunc_526AC0(0, a1->wall_floor_cnt - 1);
+	for (result = a1->wall_floor; v1; --v1) {
+		result = result->next;
 	}
 	return result;
 }
@@ -4678,59 +4649,59 @@ float* sub_524610(int a1, float* a2, int a3) {
 int sub_524660(float a1, float a2) { return fabs(a1 - a2) < *getMemDoublePtr(0x581450, 10432); }
 
 //----- (00524680) --------------------------------------------------------
-int nox_xxx_gen_524680(int a1, int a2, int a3) {
-	float* v3;     // edi
-	double v4;     // st7
-	int result;    // eax
-	int v6;        // ecx
-	uint32_t* v7;  // ecx
-	uint32_t* v8;  // esi
-	uint32_t* v9;  // ecx
-	float v10;     // edx
-	uint32_t* v11; // esi
-	double v12;    // st7
-	int v13;       // ecx
-	double v14;    // st7
-	uint32_t* v15; // eax
-	uint32_t* v16; // esi
-	double v17;    // st7
-	uint32_t* v18; // eax
-	uint32_t* v19; // esi
-	uint32_t* i;   // esi
-	int v21 = 0;   // [esp+10h] [ebp-10h]
-	int v22 = 0;   // [esp+14h] [ebp-Ch]
-	float v23;     // [esp+18h] [ebp-8h]
-	float v24;     // [esp+1Ch] [ebp-4h]
+int nox_xxx_gen_524680(int a1, nox_mapgen_room_t* a2, nox_mapgen_wallFloor_t* a3) {
+	float* v3;                     // edi
+	double v4;                     // st7
+	int result;                    // eax
+	int v6;                        // ecx
+	nox_mapgen_room_t* v7;         // ecx
+	nox_mapgen_room_t* v8;         // esi
+	nox_mapgen_room_t* v9;         // ecx
+	float v10;                     // edx
+	nox_mapgen_room_t* v11;        // esi
+	double v12;                    // st7
+	int v13;                       // ecx
+	double v14;                    // st7
+	nox_mapgen_room_t* v15;        // eax
+	nox_mapgen_room_t* v16;        // esi
+	double v17;                    // st7
+	nox_mapgen_room_t* v18;        // eax
+	nox_mapgen_room_t* v19;        // esi
+	nox_mapgen_wallFloorItem_t* i; // esi
+	int v21 = 0;                   // [esp+10h] [ebp-10h]
+	int v22 = 0;                   // [esp+14h] [ebp-Ch]
+	float v23;                     // [esp+18h] [ebp-8h]
+	float v24;                     // [esp+1Ch] [ebp-4h]
 
-	nox_xxx_tileGetDefByName_51D4D0((char*)(a3 + 60));
-	v3 = (float*)(a2 + 20);
-	sub_5245A0(a1, (float*)(a2 + 20), *(uint32_t*)(a2 + 12), *(uint32_t*)(a2 + 16));
-	switch (*(uint32_t*)a2) {
+	nox_xxx_tileGetDefByName_51D4D0(a3->floor);
+	v3 = &a2->pos.field_0;
+	sub_5245A0(a1, &a2->pos.field_0, a2->width, a2->height);
+	switch (a2->kind) {
 	case 1:
 		v4 = *v3 + 32.526913;
-		result = *(uint32_t*)(a2 + 12) - 2;
-		v6 = *(uint32_t*)(a2 + 16) - 2;
-		v21 = *(uint32_t*)(a2 + 12) - 2;
+		result = a2->width - 2;
+		v6 = a2->height - 2;
+		v21 = a2->width - 2;
 		v22 = v6;
 		v23 = v4;
-		v24 = *(float*)(a2 + 24) + 32.526913;
+		v24 = a2->pos.field_4 + 32.526913;
 		break;
 	case 2:
-		v7 = *(uint32_t**)(a2 + 88);
-		result = *(uint32_t*)(a2 + 12) - 2;
+		v7 = a2->links[0][0];
+		result = a2->width - 2;
 		v23 = *v3 + 32.526913;
 		v21 = result;
-		if (v7 && *v7 != 1) {
-			v24 = *(float*)(a2 + 24);
-			v6 = *(uint32_t*)(a2 + 16);
+		if (v7 && v7->kind != 1) {
+			v24 = a2->pos.field_4;
+			v6 = a2->height;
 		} else {
-			v6 = *(uint32_t*)(a2 + 16) - 1;
-			v24 = *(float*)(a2 + 24) + 32.526913;
+			v6 = a2->height - 1;
+			v24 = a2->pos.field_4 + 32.526913;
 		}
-		v8 = *(uint32_t**)(a2 + 120);
+		v8 = a2->links[1][0];
 		v22 = v6;
 		if (v8) {
-			if (*v8 != 1) {
+			if (v8->kind != 1) {
 				v22 = ++v6;
 				break;
 			}
@@ -4738,22 +4709,22 @@ int nox_xxx_gen_524680(int a1, int a2, int a3) {
 		}
 		break;
 	case 3:
-		v9 = *(uint32_t**)(a2 + 120);
-		v10 = *(float*)(a2 + 24);
-		result = *(uint32_t*)(a2 + 12) - 2;
+		v9 = a2->links[1][0];
+		v10 = a2->pos.field_4;
+		result = a2->width - 2;
 		v23 = *v3 + 32.526913;
 		v24 = v10;
 		v21 = result;
-		if (v9 && *v9 != 1) {
-			v6 = *(uint32_t*)(a2 + 16);
+		if (v9 && v9->kind != 1) {
+			v6 = a2->height;
 		} else {
-			v6 = *(uint32_t*)(a2 + 16) - 1;
+			v6 = a2->height - 1;
 		}
-		v11 = *(uint32_t**)(a2 + 88);
+		v11 = a2->links[0][0];
 		v22 = v6;
 		if (v11) {
 			v12 = v24;
-			if (*v11 == 1) {
+			if (v11->kind == 1) {
 				v22 = --v6;
 				v24 = v12 + 32.526913;
 			} else {
@@ -4763,23 +4734,23 @@ int nox_xxx_gen_524680(int a1, int a2, int a3) {
 		}
 		break;
 	case 4:
-		v13 = *(uint32_t*)(a2 + 16);
-		v14 = *(float*)(a2 + 24) + 32.526913;
+		v13 = a2->height;
+		v14 = a2->pos.field_4 + 32.526913;
 		v23 = *v3;
-		v15 = *(uint32_t**)(a2 + 152);
+		v15 = a2->links[2][0];
 		v6 = v13 - 2;
 		v24 = v14;
 		v22 = v6;
-		if (v15 && *v15 != 1) {
-			result = *(uint32_t*)(a2 + 12);
+		if (v15 && v15->kind != 1) {
+			result = a2->width;
 		} else {
-			result = *(uint32_t*)(a2 + 12) - 1;
+			result = a2->width - 1;
 		}
-		v16 = *(uint32_t**)(a2 + 184);
+		v16 = a2->links[3][0];
 		v21 = result;
 		if (v16) {
 			v17 = v23;
-			if (*v16 != 1) {
+			if (v16->kind != 1) {
 				v23 = v17 - 32.526913;
 				v21 = ++result;
 				break;
@@ -4789,21 +4760,21 @@ int nox_xxx_gen_524680(int a1, int a2, int a3) {
 		}
 		break;
 	case 5:
-		v18 = *(uint32_t**)(a2 + 184);
-		v6 = *(uint32_t*)(a2 + 16) - 2;
-		v24 = *(float*)(a2 + 24) + 32.526913;
+		v18 = a2->links[3][0];
+		v6 = a2->height - 2;
+		v24 = a2->pos.field_4 + 32.526913;
 		v22 = v6;
-		if (v18 && *v18 != 1) {
-			result = *(uint32_t*)(a2 + 12);
+		if (v18 && v18->kind != 1) {
+			result = a2->width;
 			v23 = *v3;
 		} else {
-			result = *(uint32_t*)(a2 + 12) - 1;
+			result = a2->width - 1;
 			v23 = *v3 + 32.526913;
 		}
-		v19 = *(uint32_t**)(a2 + 152);
+		v19 = a2->links[2][0];
 		v21 = result;
 		if (v19) {
-			if (*v19 == 1) {
+			if (v19->kind == 1) {
 				v21 = --result;
 			} else {
 				v21 = ++result;
@@ -4815,16 +4786,16 @@ int nox_xxx_gen_524680(int a1, int a2, int a3) {
 		result = v21;
 		break;
 	}
-	for (i = *(uint32_t**)(a3 + 120); i; i = (uint32_t*)i[31]) {
+	for (i = a3->items; i; i = i->next) {
 		if (result <= 0 || v6 <= 0) {
 			break;
 		}
-		if (*i == 1) {
-			sub_5249C0(a1, (int)i, &v23, &v21);
-		} else if (*i == 2) {
-			sub_524B50(a1, (int)i, &v23, &v21);
+		if (i->kind == 1) {
+			sub_5249C0(a1, i, &v23, &v21);
+		} else if (i->kind == 2) {
+			sub_524B50(a1, i, &v23, &v21);
 		} else {
-			sub_524950(a1, (int)i, &v23, &v21);
+			sub_524950(a1, i, &v23, &v21);
 		}
 		result = v21 - 2;
 		v6 = v22 - 2;
@@ -4837,20 +4808,20 @@ int nox_xxx_gen_524680(int a1, int a2, int a3) {
 }
 
 //----- (00524950) --------------------------------------------------------
-int sub_524950(int a1, int a2, float* a3, int* a4) {
+int sub_524950(int a1, nox_mapgen_wallFloorItem_t* a2, float* a3, int* a4) {
 	float v5; // [esp+Ch] [ebp-8h]
 	float v6; // [esp+10h] [ebp-4h]
 
-	nox_xxx_tileGetDefByName_51D4D0((char*)(a2 + 64));
+	nox_xxx_tileGetDefByName_51D4D0(a2->floor);
 	sub_5245A0(a1, a3, *a4, a4[1]);
-	sub_544020((char*)(a2 + 4));
+	sub_544020(a2->wall);
 	v5 = (double)*a4 * 16.263456 + *a3;
 	v6 = (double)a4[1] * 16.263456 + a3[1];
 	return sub_543680(&v5);
 }
 
 //----- (005249C0) --------------------------------------------------------
-int sub_5249C0(int a1, int a2, float* a3, int* a4) {
+int sub_5249C0(int a1, nox_mapgen_wallFloorItem_t* a2, float* a3, int* a4) {
 	int* v4;    // esi
 	int v5;     // ecx
 	int v6;     // edx
@@ -4872,7 +4843,7 @@ int sub_5249C0(int a1, int a2, float* a3, int* a4) {
 	float v23;  // [esp+20h] [ebp-4h]
 	int v24;    // [esp+34h] [ebp+10h]
 
-	nox_xxx_tileGetDefByName_51D4D0((char*)(a2 + 64));
+	nox_xxx_tileGetDefByName_51D4D0(a2->floor);
 	v4 = a4;
 	v5 = *a4;
 	v6 = *a4 / 3;
@@ -4920,14 +4891,14 @@ int sub_5249C0(int a1, int a2, float* a3, int* a4) {
 			++v16;
 		} while (v16 < v4[1] / 2);
 	}
-	sub_544020((char*)(a2 + 4));
+	sub_544020(a2->wall);
 	v22 = (double)*v4 * 16.263456 + *a3;
 	v23 = (double)v4[1] * 16.263456 + a3[1];
 	return sub_543680(&v22);
 }
 
 //----- (00524B50) --------------------------------------------------------
-void sub_524B50(int a1, int a2, float* a3, int* a4) {
+void sub_524B50(int a1, nox_mapgen_wallFloorItem_t* a2, float* a3, int* a4) {
 	int* v4;        // esi
 	int v5;         // eax
 	int v7;         // ecx
@@ -4954,7 +4925,7 @@ void sub_524B50(int a1, int a2, float* a3, int* a4) {
 
 	v4 = a4;
 	if (*a4 >= 3 && a4[1] >= 3) {
-		nox_xxx_tileGetDefByName_51D4D0((char*)(a2 + 64));
+		nox_xxx_tileGetDefByName_51D4D0(a2->floor);
 		v5 = *a4 - 2;
 		v22 = *a3 + 32.526913;
 		v23 = a3[1] + 32.526913;
@@ -5014,7 +4985,7 @@ void sub_524B50(int a1, int a2, float* a3, int* a4) {
 			v23 = (double)v27 * 32.526913 + a3[1];
 			sub_524610(a1, &v22, v20);
 		}
-		sub_544020((char*)(a2 + 4));
+		sub_544020(a2->wall);
 		v24 = (double)*v4 * 16.263456 + *a3;
 		v25 = (double)v4[1] * 16.263456 + a3[1];
 		sub_543680(&v24);
@@ -5023,81 +4994,81 @@ void sub_524B50(int a1, int a2, float* a3, int* a4) {
 
 //----- (00524E00) --------------------------------------------------------
 int sub_526CA0(char* a1);
-void nox_xxx_gen_524E00(int a1, int a2) {
-	int v2;     // esi
-	char* v3;   // edi
-	float v4;   // eax
-	float v5;   // edx
-	float v6;   // edx
-	float v7;   // ecx
-	double v8;  // st7
-	double v9;  // st7
-	int v10;    // ecx
-	int* v11;   // ebp
-	int v12;    // edi
-	int v13;    // ebx
-	int v14;    // [esp-44h] [ebp-50h]
-	int v15;    // [esp-2Ch] [ebp-38h]
-	int v16;    // [esp-14h] [ebp-20h]
-	float2 v17; // [esp+4h] [ebp-8h]
-	int v18;    // [esp+14h] [ebp+8h]
+void nox_xxx_gen_524E00(int a1, nox_mapgen_room_t* a2) {
+	nox_mapgen_room_t* v2;      // esi
+	nox_mapgen_wallFloor_t* v3; // edi
+	float v4;                   // eax
+	float v5;                   // edx
+	float v6;                   // edx
+	float v7;                   // ecx
+	double v8;                  // st7
+	double v9;                  // st7
+	int v10;                    // ecx
+	nox_mapgen_room_t** v11;    // ebp
+	int v12;                    // edi
+	int v13;                    // ebx
+	int v14;                    // [esp-44h] [ebp-50h]
+	int v15;                    // [esp-2Ch] [ebp-38h]
+	int v16;                    // [esp-14h] [ebp-20h]
+	float2 v17;                 // [esp+4h] [ebp-8h]
+	int v18;                    // [esp+14h] [ebp+8h]
 
 	v2 = a2;
-	if (!(*(uint8_t*)(a2 + 52) & 2)) {
-		v3 = (char*)sub_5244D0(*(uint32_t*)(a2 + 372));
-		nox_xxx_gen_524680(a1, a2, (int)v3);
-		sub_526CA0(v3);
-		v4 = *(float*)(a2 + 40);
-		v17.field_0 = *(float*)(a2 + 36);
+	if (!(*(uint8_t*)&a2->flags & 2)) {
+		v3 = sub_5244D0(a2->decor);
+		nox_xxx_gen_524680(a1, a2, v3);
+		sub_526CA0(v3->wall);
+		v4 = a2->rect.field_4;
+		v17.field_0 = a2->rect.field_0;
 		v17.field_4 = v4;
 		sub_526D50(8);
 		sub_526E60(&v17);
-		v15 = *(uint32_t*)(a2 + 12) - 1;
+		v15 = a2->width - 1;
 		v17.field_0 = v17.field_0 + 32.526913;
 		sub_524500(&v17, v15);
-		v5 = *(float*)(a2 + 40);
-		v17.field_0 = *(float*)(a2 + 44);
+		v5 = a2->rect.field_4;
+		v17.field_0 = a2->rect.field_8;
 		v17.field_4 = v5;
 		sub_526D50(9);
 		sub_526E60(&v17);
-		v6 = *(float*)(a2 + 48);
-		v17.field_0 = *(float*)(a2 + 36);
+		v6 = a2->rect.field_C;
+		v17.field_0 = a2->rect.field_0;
 		v17.field_4 = v6;
 		sub_526D50(7);
 		sub_526E60(&v17);
-		v14 = *(uint32_t*)(a2 + 12) - 1;
+		v14 = a2->width - 1;
 		v17.field_0 = v17.field_0 + 32.526913;
 		sub_524500(&v17, v14);
-		v7 = *(float*)(a2 + 48);
-		v17.field_0 = *(float*)(a2 + 44);
+		v7 = a2->rect.field_C;
+		v17.field_0 = a2->rect.field_8;
 		v17.field_4 = v7;
 		sub_526D50(10);
 		sub_526E60(&v17);
-		v8 = *(float*)(a2 + 40) + 32.526913;
-		v16 = *(uint32_t*)(a2 + 16) - 1;
-		v17.field_0 = *(float*)(a2 + 36);
+		v8 = a2->rect.field_4 + 32.526913;
+		v16 = a2->height - 1;
+		v17.field_0 = a2->rect.field_0;
 		v17.field_4 = v8;
 		sub_524550(&v17, v16);
-		v9 = *(float*)(a2 + 40) + 32.526913;
-		v10 = *(uint32_t*)(a2 + 16) - 1;
-		v17.field_0 = *(float*)(a2 + 44);
+		v9 = a2->rect.field_4 + 32.526913;
+		v10 = a2->height - 1;
+		v17.field_0 = a2->rect.field_8;
 		v17.field_4 = v9;
 		sub_524550(&v17, v10);
 		sub_526C80(0);
-		v11 = (int*)(a2 + 88);
+		v11 = &a2->links[0][0];
 		v12 = 0;
-		v18 = a2 + 88;
+		v18 = (int)&a2->links[0][0];
 		do {
 			v13 = 0;
-			if (*(uint8_t*)(v2 + v12 + 216)) {
+			if (v2->links_cnt[v12]) {
 				do {
 					sub_524FB0(v2, *v11, v12);
 					++v13;
 					++v11;
-				} while (v13 < *(unsigned char*)(v2 + v12 + 216));
+				} while (v13 < v2->links_cnt[v12]);
 			}
 			++v12;
-			v11 = (int*)(v18 + 32);
+			v11 = (nox_mapgen_room_t**)(v18 + 32);
 			v18 += 32;
 		} while (v12 < 4);
 		sub_526C80(1);
@@ -5106,7 +5077,7 @@ void nox_xxx_gen_524E00(int a1, int a2) {
 }
 
 //----- (00524FB0) --------------------------------------------------------
-int sub_524FB0(int a1, int a2, int a3) {
+int sub_524FB0(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, int a3) {
 	int result; // eax
 	double v4;  // st7
 	int v5;     // ecx
@@ -5143,134 +5114,134 @@ int sub_524FB0(int a1, int a2, int a3) {
 	result = a3;
 	switch (a3) {
 	case 0:
-		if (*(float*)(a2 + 36) >= (double)*(float*)(a1 + 36)) {
-			v4 = *(float*)(a2 + 36);
+		if (a2->rect.field_0 >= (double)a1->rect.field_0) {
+			v4 = a2->rect.field_0;
 		} else {
-			v4 = *(float*)(a1 + 36);
+			v4 = a1->rect.field_0;
 		}
-		v5 = *(uint32_t*)(a1 + 12);
-		a2a.field_4 = *(float*)(a1 + 40);
-		v6 = *(uint32_t*)(a2 + 12);
+		v5 = a1->width;
+		a2a.field_4 = a1->rect.field_4;
+		v6 = a2->width;
 		a2a.field_0 = v4;
 		if (v5 >= v6) {
 			v7 = v6;
-			sub_521BC0(a1, &a2a, *(float*)(a2 + 28), 32.526913);
+			sub_521BC0(a1, &a2a, a2->size.field_0, 32.526913);
 		} else {
 			v7 = v5;
-			sub_521BC0(a1, &a2a, *(float*)(a1 + 28), 32.526913);
+			sub_521BC0(a1, &a2a, a1->size.field_0, 32.526913);
 		}
 		v34.field_0 = a2a.field_0 + 32.526913;
 		v34.field_4 = a2a.field_4;
 		sub_525330((int*)&v34, v7 - 1);
 		sub_5253B0(&a2a.field_0);
-		v8 = *(float*)(a1 + 40);
-		if (*(float*)(a2 + 44) <= (double)*(float*)(a1 + 44)) {
-			a2a.field_0 = *(float*)(a2 + 44);
+		v8 = a1->rect.field_4;
+		if (a2->rect.field_8 <= (double)a1->rect.field_8) {
+			a2a.field_0 = a2->rect.field_8;
 		} else {
-			a2a.field_0 = *(float*)(a1 + 44);
+			a2a.field_0 = a1->rect.field_8;
 		}
 		a2a.field_4 = v8;
 		result = sub_5253B0(&a2a.field_0);
 		break;
 	case 1:
-		if (*(float*)(a2 + 36) >= (double)*(float*)(a1 + 36)) {
-			v9 = *(float*)(a2 + 36);
+		if (a2->rect.field_0 >= (double)a1->rect.field_0) {
+			v9 = a2->rect.field_0;
 		} else {
-			v9 = *(float*)(a1 + 36);
+			v9 = a1->rect.field_0;
 		}
 		a2a.field_0 = v9;
-		v10 = *(float*)(a1 + 48);
-		v11 = *(uint32_t*)(a2 + 12);
+		v10 = a1->rect.field_C;
+		v11 = a2->width;
 		v34.field_0 = v9;
 		a2a.field_4 = v10;
-		v12 = *(uint32_t*)(a1 + 12);
+		v12 = a1->width;
 		v34.field_4 = a2a.field_4 - 32.526913;
 		if (v12 >= v11) {
 			v13 = v11;
-			sub_521BC0(a1, &v34, *(float*)(a2 + 28), 32.526913);
+			sub_521BC0(a1, &v34, a2->size.field_0, 32.526913);
 		} else {
 			v13 = v12;
-			sub_521BC0(a1, &v34, *(float*)(a1 + 28), 32.526913);
+			sub_521BC0(a1, &v34, a1->size.field_0, 32.526913);
 		}
 		v34.field_0 = a2a.field_0 + 32.526913;
 		v34.field_4 = a2a.field_4;
 		sub_525330((int*)&v34, v13 - 1);
 		sub_5253B0(&a2a.field_0);
-		if (*(float*)(a2 + 44) <= (double)*(float*)(a1 + 44)) {
-			v14 = *(float*)(a2 + 44);
+		if (a2->rect.field_8 <= (double)a1->rect.field_8) {
+			v14 = a2->rect.field_8;
 		} else {
-			v14 = *(float*)(a1 + 44);
+			v14 = a1->rect.field_8;
 		}
-		v15 = *(float*)(a1 + 48);
+		v15 = a1->rect.field_C;
 		a2a.field_0 = v14;
 		a2a.field_4 = v15;
 		result = sub_5253B0(&a2a.field_0);
 		break;
 	case 2:
-		v16 = *(float*)(a1 + 40);
-		v17 = *(float*)(a2 + 40);
-		a2a.field_0 = *(float*)(a1 + 44);
+		v16 = a1->rect.field_4;
+		v17 = a2->rect.field_4;
+		a2a.field_0 = a1->rect.field_8;
 		if (v17 >= v16) {
-			v18 = *(float*)(a2 + 40);
+			v18 = a2->rect.field_4;
 		} else {
-			v18 = *(float*)(a1 + 40);
+			v18 = a1->rect.field_4;
 		}
 		a2a.field_4 = v18;
-		v19 = *(uint32_t*)(a1 + 16);
-		v20 = *(uint32_t*)(a2 + 16);
+		v19 = a1->height;
+		v20 = a2->height;
 		v34.field_0 = a2a.field_0 - 32.526913;
 		v34.field_4 = v18;
 		if (v19 >= v20) {
 			v21 = v20;
-			sub_521BC0(a1, &v34, 32.526913, *(float*)(a2 + 32));
+			sub_521BC0(a1, &v34, 32.526913, a2->size.field_4);
 		} else {
 			v21 = v19;
-			sub_521BC0(a1, &v34, 32.526913, *(float*)(a1 + 32));
+			sub_521BC0(a1, &v34, 32.526913, a1->size.field_4);
 		}
 		v34.field_4 = a2a.field_4 + 32.526913;
 		v34.field_0 = a2a.field_0;
 		sub_525370((int*)&v34, v21 - 1);
 		sub_5253B0(&a2a.field_0);
-		v22 = *(float*)(a1 + 48);
-		v23 = *(float*)(a2 + 48);
-		a2a.field_0 = *(float*)(a1 + 44);
+		v22 = a1->rect.field_C;
+		v23 = a2->rect.field_C;
+		a2a.field_0 = a1->rect.field_8;
 		if (v23 <= v22) {
-			a2a.field_4 = *(float*)(a2 + 48);
+			a2a.field_4 = a2->rect.field_C;
 		} else {
-			a2a.field_4 = *(float*)(a1 + 48);
+			a2a.field_4 = a1->rect.field_C;
 		}
 		result = sub_5253B0(&a2a.field_0);
 		break;
 	case 3:
-		v24 = *(float*)(a1 + 40);
-		v25 = *(float*)(a2 + 40);
-		a2a.field_0 = *(float*)(a1 + 36);
+		v24 = a1->rect.field_4;
+		v25 = a2->rect.field_4;
+		a2a.field_0 = a1->rect.field_0;
 		if (v25 >= v24) {
-			v26 = *(float*)(a2 + 40);
+			v26 = a2->rect.field_4;
 		} else {
-			v26 = *(float*)(a1 + 40);
+			v26 = a1->rect.field_4;
 		}
-		v27 = *(uint32_t*)(a1 + 16);
-		v28 = *(uint32_t*)(a2 + 16);
+		v27 = a1->height;
+		v28 = a2->height;
 		a2a.field_4 = v26;
 		if (v27 >= v28) {
 			v29 = v28;
-			sub_521BC0(a1, &a2a, 32.526913, *(float*)(a2 + 32));
+			sub_521BC0(a1, &a2a, 32.526913, a2->size.field_4);
 		} else {
 			v29 = v27;
-			sub_521BC0(a1, &a2a, 32.526913, *(float*)(a1 + 32));
+			sub_521BC0(a1, &a2a, 32.526913, a1->size.field_4);
 		}
 		v34.field_4 = a2a.field_4 + 32.526913;
 		v34.field_0 = a2a.field_0;
 		sub_525370((int*)&v34, v29 - 1);
 		sub_5253B0(&a2a.field_0);
-		v30 = *(float*)(a1 + 48);
-		v31 = *(float*)(a2 + 48);
-		a2a.field_0 = *(float*)(a1 + 36);
+		v30 = a1->rect.field_C;
+		v31 = a2->rect.field_C;
+		a2a.field_0 = a1->rect.field_0;
 		if (v31 <= v30) {
-			v32 = *(float*)(a2 + 48);
+			v32 = a2->rect.field_C;
 		} else {
-			v32 = *(float*)(a1 + 48);
+			v32 = a1->rect.field_C;
 		}
 		a2a.field_4 = v32;
 		result = sub_5253B0(&a2a.field_0);
@@ -5403,34 +5374,34 @@ int sub_5253B0(float* a1) {
 }
 
 //----- (00525510) --------------------------------------------------------
-void nox_xxx_mapgen_525510(int a1, int a2) {
-	int v2;  // ebx
-	int* v3; // ebp
-	int v4;  // esi
-	int v5;  // edi
-	int v6;  // [esp+18h] [ebp+8h]
+void nox_xxx_mapgen_525510(int a1, nox_mapgen_room_t* a2) {
+	nox_mapgen_room_t* v2;  // ebx
+	nox_mapgen_room_t** v3; // ebp
+	int v4;                 // esi
+	int v5;                 // edi
+	int v6;                 // [esp+18h] [ebp+8h]
 
 	v2 = a2;
-	v3 = (int*)(a2 + 88);
+	v3 = &a2->links[0][0];
 	v4 = 0;
-	v6 = a2 + 88;
+	v6 = (int)&a2->links[0][0];
 	do {
 		v5 = 0;
-		if (*(uint8_t*)(v2 + v4 + 216)) {
+		if (v2->links_cnt[v4]) {
 			do {
 				nox_xxx_mapgen_525570(a1, v2, *v3, v4);
 				++v5;
 				++v3;
-			} while (v5 < *(unsigned char*)(v2 + v4 + 216));
+			} while (v5 < v2->links_cnt[v4]);
 		}
 		++v4;
-		v3 = (int*)(v6 + 32);
+		v3 = (nox_mapgen_room_t**)(v6 + 32);
 		v6 += 32;
 	} while (v4 < 4);
 }
 
 //----- (00525570) --------------------------------------------------------
-void nox_xxx_mapgen_525570(int a1, int a2, int a3, int a4) {
+void nox_xxx_mapgen_525570(int a1, nox_mapgen_room_t* a2, nox_mapgen_room_t* a3, int a4) {
 	double v4; // st7
 	int v5;    // esi
 	double v6; // st7
@@ -5441,45 +5412,45 @@ void nox_xxx_mapgen_525570(int a1, int a2, int a3, int a4) {
 	switch (a4) {
 	case 0:
 	case 1:
-		if (*(float*)(a3 + 36) >= (double)*(float*)(a2 + 36)) {
-			v4 = *(float*)(a3 + 36);
+		if (a3->rect.field_0 >= (double)a2->rect.field_0) {
+			v4 = a3->rect.field_0;
 		} else {
-			v4 = *(float*)(a2 + 36);
+			v4 = a2->rect.field_0;
 		}
 		v9.field_0 = v4;
 		if (a4) {
-			v9.field_4 = *(float*)(a2 + 48);
+			v9.field_4 = a2->rect.field_C;
 		} else {
-			v9.field_4 = *(float*)(a2 + 40);
+			v9.field_4 = a2->rect.field_4;
 		}
-		v5 = *(uint32_t*)(a3 + 12);
-		if (*(uint32_t*)(a2 + 12) < v5) {
-			v5 = *(uint32_t*)(a2 + 12);
+		v5 = a3->width;
+		if ((uint32_t)a2->width < v5) {
+			v5 = a2->width;
 		}
-		if (v5 >= 2 && (v5 == 2 || !nox_xxx_mapgen_525740(a2, (int*)&v9, v5))) {
+		if (v5 >= 2 && (v5 == 2 || !nox_xxx_mapgen_525740(a2, &v9, v5))) {
 			nox_xxx_mapgen_525690(a2, &v9, v5);
 		}
 		break;
 	case 2:
 	case 3:
 		if (a4 == 3) {
-			v9.field_0 = *(float*)(a2 + 36);
+			v9.field_0 = a2->rect.field_0;
 		} else {
-			v9.field_0 = *(float*)(a2 + 44);
+			v9.field_0 = a2->rect.field_8;
 		}
-		if (*(float*)(a3 + 40) >= (double)*(float*)(a2 + 40)) {
-			v6 = *(float*)(a3 + 40);
+		if (a3->rect.field_4 >= (double)a2->rect.field_4) {
+			v6 = a3->rect.field_4;
 		} else {
-			v6 = *(float*)(a2 + 40);
+			v6 = a2->rect.field_4;
 		}
-		v7 = *(uint32_t*)(a2 + 16);
-		v8 = *(uint32_t*)(a3 + 16);
+		v7 = a2->height;
+		v8 = a3->height;
 		v9.field_4 = v6;
 		if (v7 < v8) {
 			v8 = v7;
 		}
-		if (v8 >= 2 && (v8 == 2 || !nox_xxx_mapgen_5258E0(a2, (int)&v9, v8))) {
-			nox_xxx_mapgen_525830(a2, (int)&v9, v8);
+		if (v8 >= 2 && (v8 == 2 || !nox_xxx_mapgen_5258E0(a2, &v9, v8))) {
+			nox_xxx_mapgen_525830(a2, &v9, v8);
 		}
 		break;
 	default:
@@ -5488,19 +5459,19 @@ void nox_xxx_mapgen_525570(int a1, int a2, int a3, int a4) {
 }
 
 //----- (00525690) --------------------------------------------------------
-int nox_xxx_mapgen_525690(int a1, float2* a2, int a3) {
+int nox_xxx_mapgen_525690(nox_mapgen_room_t* a1, float2* a2, int a3) {
 	float* v4;  // eax
 	char* v5;   // [esp-18h] [ebp-24h]
 	float2 a1a; // [esp+4h] [ebp-8h]
 
-	if (!*(uint8_t*)(*(uint32_t*)(a1 + 372) + 100)) {
+	if (!*(uint8_t*)a1->decor->door) {
 		return 0;
 	}
 	sub_524500(a2, a3 + 1);
 	a1a.field_4 = a2->field_4;
 	a1a.field_0 = (double)(a3 / 2) * 32.526913 + a2->field_0;
 	sub_527030(&a1a);
-	v5 = (char*)(*(uint32_t*)(a1 + 372) + 100);
+	v5 = a1->decor->door;
 	a1a.field_0 = a1a.field_0 - 16.263456;
 	nox_xxx_mapGenGetObjID_527940(v5);
 	v4 = nox_xxx_mapGenPlaceObj_5279B0(&a1a);
@@ -5511,13 +5482,13 @@ int nox_xxx_mapgen_525690(int a1, float2* a2, int a3) {
 }
 
 //----- (00525740) --------------------------------------------------------
-int nox_xxx_mapgen_525740(int a1, float2* a2, int a3) {
+int nox_xxx_mapgen_525740(nox_mapgen_room_t* a1, float2* a2, int a3) {
 	float* v4; // eax
 	float* v5; // eax
 	char* v6;  // [esp-1Ch] [ebp-28h]
 	float2 v7; // [esp+4h] [ebp-8h]
 
-	if (!*(uint8_t*)(*(uint32_t*)(a1 + 372) + 160)) {
+	if (!*(uint8_t*)a1->decor->double_door) {
 		return 0;
 	}
 	sub_524500(a2, a3 + 1);
@@ -5526,7 +5497,7 @@ int nox_xxx_mapgen_525740(int a1, float2* a2, int a3) {
 	sub_527030(&v7);
 	v7.field_0 = v7.field_0 + 32.526913;
 	sub_527030(&v7);
-	v6 = (char*)(*(uint32_t*)(a1 + 372) + 160);
+	v6 = a1->decor->double_door;
 	v7.field_0 = v7.field_0 - 48.790367;
 	nox_xxx_mapGenGetObjID_527940(v6);
 	v4 = nox_xxx_mapGenPlaceObj_5279B0(&v7);
@@ -5542,19 +5513,19 @@ int nox_xxx_mapgen_525740(int a1, float2* a2, int a3) {
 }
 
 //----- (00525830) --------------------------------------------------------
-int nox_xxx_mapgen_525830(int a1, float2* a2, int a3) {
+int nox_xxx_mapgen_525830(nox_mapgen_room_t* a1, float2* a2, int a3) {
 	float* v4;  // eax
 	char* v5;   // [esp-18h] [ebp-24h]
 	float2 a1a; // [esp+4h] [ebp-8h]
 
-	if (!*(uint8_t*)(*(uint32_t*)(a1 + 372) + 100)) {
+	if (!*(uint8_t*)a1->decor->door) {
 		return 0;
 	}
 	sub_524550((int*)a2, a3 + 1);
 	a1a.field_0 = a2->field_0;
 	a1a.field_4 = (double)(a3 / 2) * 32.526913 + a2->field_4;
 	sub_527030(&a1a);
-	v5 = (char*)(*(uint32_t*)(a1 + 372) + 100);
+	v5 = a1->decor->door;
 	a1a.field_4 = a1a.field_4 - 16.263456;
 	nox_xxx_mapGenGetObjID_527940(v5);
 	v4 = nox_xxx_mapGenPlaceObj_5279B0(&a1a);
@@ -5565,13 +5536,13 @@ int nox_xxx_mapgen_525830(int a1, float2* a2, int a3) {
 }
 
 //----- (005258E0) --------------------------------------------------------
-int nox_xxx_mapgen_5258E0(int a1, float2* a2, int a3) {
+int nox_xxx_mapgen_5258E0(nox_mapgen_room_t* a1, float2* a2, int a3) {
 	float* v4;  // eax
 	float* v5;  // eax
 	char* v6;   // [esp-1Ch] [ebp-28h]
 	float2 a1a; // [esp+4h] [ebp-8h]
 
-	if (!*(uint8_t*)(*(uint32_t*)(a1 + 372) + 160)) {
+	if (!*(uint8_t*)a1->decor->double_door) {
 		return 0;
 	}
 	sub_524550((int*)a2, a3 + 1);
@@ -5580,7 +5551,7 @@ int nox_xxx_mapgen_5258E0(int a1, float2* a2, int a3) {
 	sub_527030(&a1a);
 	a1a.field_4 = a1a.field_4 + 32.526913;
 	sub_527030(&a1a);
-	v6 = (char*)(*(uint32_t*)(a1 + 372) + 160);
+	v6 = a1->decor->double_door;
 	a1a.field_4 = a1a.field_4 - 48.790367;
 	nox_xxx_mapGenGetObjID_527940(v6);
 	v4 = nox_xxx_mapGenPlaceObj_5279B0(&a1a);
@@ -5596,30 +5567,28 @@ int nox_xxx_mapgen_5258E0(int a1, float2* a2, int a3) {
 }
 
 //----- (005259F0) --------------------------------------------------------
-void sub_5259F0(int a1, int a2, float a3) {
-	long double v3; // st7
-	int v4;         // ebp
-	int* v5;        // edi
-	int v6;         // eax
-	uint8_t* v7;    // esi
-	int v8;         // ebx
-	int v9;         // [esp+4h] [ebp+4h]
-	int v10;        // [esp+8h] [ebp+8h]
-	float v11;      // [esp+Ch] [ebp+Ch]
+void sub_5259F0(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, float a3) {
+	long double v3;         // st7
+	nox_mapgen_room_t* v4;  // ebp
+	nox_mapgen_room_t** v5; // edi
+	uint8_t* v7;            // esi
+	int v8;                 // ebx
+	int v10;                // [esp+8h] [ebp+8h]
+	float v11;              // [esp+Ch] [ebp+Ch]
 
 	nox_xxx_mapGenSetFlags_5235F0(156);
 	if (a2) {
-		switch (*(uint32_t*)a2) {
+		switch (a2->kind) {
 		case 1:
-			v3 = sqrt(*(float*)(a2 + 28) * *(float*)(a2 + 28) + *(float*)(a2 + 32) * *(float*)(a2 + 32));
+			v3 = sqrt(a2->size.field_0 * a2->size.field_0 + a2->size.field_4 * a2->size.field_4);
 			break;
 		case 2:
 		case 3:
-			v3 = *(float*)(a2 + 32);
+			v3 = a2->size.field_4;
 			break;
 		case 4:
 		case 5:
-			v3 = *(float*)(a2 + 28);
+			v3 = a2->size.field_0;
 			break;
 		default:
 			v3 = a3;
@@ -5630,14 +5599,12 @@ void sub_5259F0(int a1, int a2, float a3) {
 	}
 	v4 = a1;
 	v11 = v3 + a3;
-	if (*(uint8_t*)(a1 + 220) != 1 || v11 < (double)*(float*)(a1 + 356)) {
-		*(float*)(a1 + 356) = v11;
-		v5 = (int*)(a1 + 88);
-		v6 = -216 - a1;
-		*(uint8_t*)(a1 + 220) = 1;
-		v7 = (uint8_t*)(a1 + 216);
-		v10 = a1 + 88;
-		v9 = -216 - a1;
+	if (a1->field_220 != 1 || v11 < (double)a1->dist) {
+		a1->dist = v11;
+		v5 = &a1->links[0][0];
+		a1->field_220 = 1;
+		v7 = &a1->links_cnt[0];
+		v10 = (int)&a1->links[0][0];
 		do {
 			v8 = 0;
 			if (*v7) {
@@ -5648,33 +5615,32 @@ void sub_5259F0(int a1, int a2, float a3) {
 					++v8;
 					++v5;
 				} while (v8 < (unsigned char)*v7);
-				v6 = v9;
 			}
 			++v7;
-			v5 = (int*)(v10 + 32);
+			v5 = (nox_mapgen_room_t**)(v10 + 32);
 			v10 += 32;
-		} while ((int)&v7[v6] < 4);
+		} while ((int)(v7 - &a1->links_cnt[0]) < 4);
 	}
 }
 
 //----- (00525AF0) --------------------------------------------------------
-float* sub_525AF0(int a1) {
-	int v1;        // esi
-	int v2;        // edi
-	float* i;      // eax
-	float* result; // eax
-	int v5;        // ecx
-	int v6;        // eax
+float* sub_525AF0(nox_mapgen_room_t* a1) {
+	int v1;                // esi
+	int v2;                // edi
+	nox_mapgen_room_t* i;  // eax
+	float* result;         // eax
+	nox_mapgen_room_t* v5; // ecx
+	int v6;                // eax
 
 	v1 = 0;
 	v2 = 0;
 	dword_5d4594_2487580 = 0;
-	dword_5d4594_2487576 = a1;
+	dword_5d4594_2487576 = (uint32_t)a1;
 	sub_525BF0(a1);
-	*(uint32_t*)(dword_5d4594_2487576 + 52) |= 1u;
-	for (i = (float*)nox_xxx_mapGenGetTopRoom_521710(); i; i = (float*)sub_521720((int)i)) {
+	(*(nox_mapgen_room_t**)&dword_5d4594_2487576)->flags |= 1u;
+	for (i = nox_xxx_mapGenGetTopRoom_521710(); i; i = sub_521720(i)) {
 		++v1;
-		i[90] = i[89] / *(float*)&dword_5d4594_2487580;
+		i->field_360 = i->dist / *(float*)&dword_5d4594_2487580;
 	}
 	dword_5d4594_2487584 = 0;
 	result = sub_525C90();
@@ -5687,56 +5653,52 @@ float* sub_525AF0(int a1) {
 				v6 = 100;
 			}
 			if (v5 == a1) {
-				*(uint32_t*)(v5 + 364) = 1;
+				v5->field_364 = 1;
 			} else if (v6 >= 30) {
 				if (v6 >= 60) {
 					if (v6 >= 90) {
-						*(uint32_t*)(v5 + 364) = 16;
+						v5->field_364 = 16;
 					} else {
-						*(uint32_t*)(v5 + 364) = 8;
+						v5->field_364 = 8;
 					}
 				} else {
-					*(uint32_t*)(v5 + 364) = 4;
+					v5->field_364 = 4;
 				}
 			} else {
-				*(uint32_t*)(v5 + 364) = 2;
+				v5->field_364 = 2;
 			}
-			v5 = *(uint32_t*)(v5 + 64);
+			v5 = v5->dist_next;
 			v2 += 100;
 		} while (v5);
 		result = *(float**)&dword_5d4594_2487576;
-		*(uint32_t*)(dword_5d4594_2487576 + 364) = 32;
+		(*(nox_mapgen_room_t**)&dword_5d4594_2487576)->field_364 = 32;
 	} else {
-		*(uint32_t*)(dword_5d4594_2487576 + 364) = 32;
+		(*(nox_mapgen_room_t**)&dword_5d4594_2487576)->field_364 = 32;
 	}
 	return result;
 }
 
 //----- (00525BF0) --------------------------------------------------------
-void sub_525BF0(int a1) {
-	int v1;      // eax
-	int v2;      // eax
-	uint8_t* v3; // esi
-	int v4;      // ebp
-	int v5;      // ebx
-	int* v6;     // edi
-	int v7;      // [esp+4h] [ebp+4h]
+void sub_525BF0(nox_mapgen_room_t* a1) {
+	int v1;                 // eax
+	uint8_t* v3;            // esi
+	int v4;                 // ebp
+	int v5;                 // ebx
+	nox_mapgen_room_t** v6; // edi
 
-	if (*(uint8_t*)(a1 + 220) != 2) {
-		if (*(float*)&dword_5d4594_2487580 < (double)*(float*)(a1 + 356) && *(uint32_t*)a1 == 1) {
-			v1 = *(uint32_t*)(a1 + 356);
-			dword_5d4594_2487576 = a1;
+	if (a1->field_220 != 2) {
+		if (*(float*)&dword_5d4594_2487580 < (double)a1->dist && a1->kind == 1) {
+			v1 = *(uint32_t*)&a1->dist;
+			dword_5d4594_2487576 = (uint32_t)a1;
 			dword_5d4594_2487580 = v1;
 		}
-		v2 = -216 - a1;
-		*(uint8_t*)(a1 + 220) = 2;
-		v3 = (uint8_t*)(a1 + 216);
-		v4 = a1 + 88;
-		v7 = -216 - a1;
+		a1->field_220 = 2;
+		v3 = &a1->links_cnt[0];
+		v4 = (int)&a1->links[0][0];
 		do {
 			v5 = 0;
 			if (*v3) {
-				v6 = (int*)v4;
+				v6 = (nox_mapgen_room_t**)v4;
 				do {
 					if (*v6) {
 						sub_525BF0(*v6);
@@ -5744,71 +5706,70 @@ void sub_525BF0(int a1) {
 					++v5;
 					++v6;
 				} while (v5 < (unsigned char)*v3);
-				v2 = v7;
 			}
 			++v3;
 			v4 += 32;
-		} while ((int)&v3[v2] < 4);
+		} while ((int)(v3 - &a1->links_cnt[0]) < 4);
 	}
 }
 
 //----- (00525C90) --------------------------------------------------------
 float* sub_525C90() {
-	float* result; // eax
-	float* i;      // edx
-	int v2;        // ecx
-	int v3;        // esi
-	int v4;        // eax
-	int v5;        // eax
+	nox_mapgen_room_t* result; // eax
+	nox_mapgen_room_t* i;      // edx
+	nox_mapgen_room_t* v2;     // ecx
+	nox_mapgen_room_t* v3;     // esi
+	nox_mapgen_room_t* v4;     // eax
+	nox_mapgen_room_t* v5;     // eax
 
 	dword_5d4594_2487584 = 0;
-	result = (float*)nox_xxx_mapGenGetTopRoom_521710();
+	result = nox_xxx_mapGenGetTopRoom_521710();
 	for (i = result; result; i = result) {
-		v2 = dword_5d4594_2487584;
+		v2 = *(nox_mapgen_room_t**)&dword_5d4594_2487584;
 		if (dword_5d4594_2487584) {
 			v3 = 0;
 			while (1) {
-				if (i[89] < (double)*(float*)(v2 + 356)) {
-					v4 = *(uint32_t*)(v2 + 68);
+				if (i->dist < (double)v2->dist) {
+					v4 = v2->dist_prev;
 					if (v4) {
-						*(uint32_t*)(v4 + 64) = i;
+						v4->dist_next = i;
 					} else {
-						dword_5d4594_2487584 = i;
+						dword_5d4594_2487584 = (uint32_t)i;
 					}
-					v5 = *(uint32_t*)(v2 + 68);
-					*((uint32_t*)i + 16) = v2;
-					*((uint32_t*)i + 17) = v5;
-					*(uint32_t*)(v2 + 68) = i;
+					v5 = v2->dist_prev;
+					i->dist_next = v2;
+					i->dist_prev = v5;
+					v2->dist_prev = i;
 					break;
 				}
 				v3 = v2;
-				v2 = *(uint32_t*)(v2 + 64);
+				v2 = v2->dist_next;
 				if (!v2) {
 					break;
 				}
 			}
 			if (!v2) {
-				*((uint32_t*)i + 17) = v3;
-				i[16] = 0.0;
-				*(uint32_t*)(v3 + 64) = i;
+				i->dist_prev = v3;
+				i->dist_next = 0;
+				v3->dist_next = i;
 				goto LABEL_13;
 			}
 		} else {
-			dword_5d4594_2487584 = i;
-			i[16] = 0.0;
-			i[17] = 0.0;
+			dword_5d4594_2487584 = (uint32_t)i;
+			i->dist_next = 0;
+			i->dist_prev = 0;
 		}
 	LABEL_13:
-		result = (float*)sub_521720((int)i);
+		result = sub_521720(i);
 	}
-	return result;
+	return (float*)result;
 }
 
 //----- (00525D20) --------------------------------------------------------
 int nox_xxx_mapGen_InPrefab1_525D20(int a1) {
-	int v1;      // edi
-	uint32_t* i; // esi
-	uint32_t* j; // esi
+	int v1;                 // edi
+	nox_mapgen_prefab_t* i; // esi
+	nox_mapgen_prefab_t* j; // esi
 
 	v1 = 0;
 	if (!dword_5d4594_2487656) {
@@ -5818,24 +5779,24 @@ int nox_xxx_mapGen_InPrefab1_525D20(int a1) {
 		*getMemU32Ptr(0x5D4594, 2487668) = nox_xxx_getNameId_4E3AA0("ExitWestMarker");
 	}
 	sub_525DF0(*(float*)&a1);
-	for (i = *(uint32_t**)(a1 + 80); i; i = (uint32_t*)i[39]) {
-		if (i[18]) {
-			if (v1 == 5 || !nox_xxx_mapGenPrefabMkRoom_526100(a1, (int)i)) {
+	for (i = *(nox_mapgen_prefab_t**)(a1 + 80); i; i = i->next) {
+		if (i->must_occur) {
+			if (v1 == 5 || !nox_xxx_mapGenPrefabMkRoom_526100(a1, i)) {
 				return 0;
 			}
-			i[19] = 1;
+			i->placed = 1;
 			++v1;
 		}
 	}
-	for (j = *(uint32_t**)(a1 + 80); j; j = (uint32_t*)j[39]) {
-		if (!j[18]) {
+	for (j = *(nox_mapgen_prefab_t**)(a1 + 80); j; j = j->next) {
+		if (!j->must_occur) {
 			if (v1 == 5) {
 				return 1;
 			}
-			if (!nox_xxx_mapGenPrefabMkRoom_526100(a1, (int)j)) {
+			if (!nox_xxx_mapGenPrefabMkRoom_526100(a1, j)) {
 				return 0;
 			}
-			j[19] = 1;
+			j->placed = 1;
 			++v1;
 		}
 	}
@@ -5986,47 +5947,47 @@ LABEL_10:
 }
 
 //----- (00526100) --------------------------------------------------------
-int nox_xxx_mapGenPrefabMkRoom_526100(int a1, int a2) {
-	int result;   // eax
-	float* v3;    // eax
-	int v4;       // edi
-	uint32_t* v5; // eax
-	int v6;       // edx
-	int v7;       // ecx
-	uint32_t* v8; // eax
-	float2 v9;    // [esp+Ch] [ebp-8h]
+int nox_xxx_mapGenPrefabMkRoom_526100(int a1, nox_mapgen_prefab_t* a2) {
+	int result;                  // eax
+	nox_mapgen_room_t* v3;       // eax
+	int v4;                      // edi
+	nox_mapgen_room_t* v5;       // eax
+	int v6;                      // edx
+	int v7;                      // ecx
+	nox_mapgen_prefabExit_t* v8; // eax
+	float2 v9;                   // [esp+Ch] [ebp-8h]
 
 	result = sub_5262F0(a1, a2);
 	if (result) {
 		v3 = nox_xxx_mapGenMakeRoomStruct_521940(
-			4 * *(uint32_t*)(a2 + 144) + (unsigned long long)(long long)(*(float*)(a2 + 60) * 0.030743772 + 0.5),
-			4 * *(uint32_t*)(a2 + 144) + (unsigned long long)(long long)(*(float*)(a2 + 64) * 0.030743772 + 0.5));
-		*(uint32_t*)(a2 + 148) = v3;
-		sub_526260((int)v3, &v9.field_0);
-		nox_xxx_mapGenSetRoomPos_521880(*(uint32_t**)(a2 + 148), &v9);
+			4 * (uint32_t)a2->margin + (unsigned long long)(long long)(a2->width * 0.030743772 + 0.5),
+			4 * (uint32_t)a2->margin + (unsigned long long)(long long)(a2->height * 0.030743772 + 0.5));
+		a2->room = v3;
+		sub_526260(v3, &v9.field_0);
+		nox_xxx_mapGenSetRoomPos_521880(a2->room, &v9);
 		v4 = 1;
-		v5 = (uint32_t*)sub_521200(*(uint32_t*)(a2 + 148));
-		if (v5 && !sub_5212B0(*(uint32_t*)(a2 + 148), v5)) {
+		v5 = sub_521200(a2->room);
+		if (v5 && !sub_5212B0(a2->room, v5)) {
 			v4 = 0;
 		}
-		if (sub_5217A0(a1, *(uint32_t*)(a2 + 148)) && v4) {
-			nox_xxx_mapGenAddNewRoom_521730(*(uint32_t**)(a2 + 148));
+		if (sub_5217A0(a1, a2->room) && v4) {
+			nox_xxx_mapGenAddNewRoom_521730(a2->room);
 			v6 = 4;
-			*(uint32_t*)(*(uint32_t*)(a2 + 148) + 52) |= 2u;
-			v7 = 2 * *(uint32_t*)(a2 + 144);
-			v8 = (uint32_t*)(a2 + 80);
+			a2->room->flags |= 2u;
+			v7 = 2 * a2->margin;
+			v8 = &a2->exits[0];
 			do {
-				if (v8[3]) {
-					*v8 += v7 + *(uint32_t*)(*(uint32_t*)(a2 + 148) + 4);
-					v8[1] += v7 + *(uint32_t*)(*(uint32_t*)(a2 + 148) + 8);
+				if (v8->present) {
+					v8->x += v7 + a2->room->grid_pos.field_0;
+					v8->y += v7 + a2->room->grid_pos.field_4;
 				}
-				v8 += 4;
+				++v8;
 				--v6;
 			} while (v6);
 			result = 1;
 		} else {
-			sub_521A10(*(void**)(a2 + 148));
-			*(uint32_t*)(a2 + 148) = 0;
+			sub_521A10(a2->room);
+			a2->room = 0;
 			result = 0;
 		}
 	}
@@ -6034,7 +5995,7 @@ int nox_xxx_mapGenPrefabMkRoom_526100(int a1, int a2) {
 }
 
 //----- (00526260) --------------------------------------------------------
-long long sub_526260(int a1, float* a2) {
+long long sub_526260(nox_mapgen_room_t* a1, float* a2) {
 	int v2;           // ecx
 	long long result; // rax
 
@@ -6042,8 +6003,8 @@ long long sub_526260(int a1, float* a2) {
 	*a2 = *getMemFloatPtr(0x5D4594, 2487612 + 8 * v2);
 	a2[1] = *getMemFloatPtr(0x5D4594, 2487616 + 8 * v2);
 	++*getMemU32Ptr(0x5D4594, 2487608);
-	*a2 = *a2 - *(float*)(a1 + 28) * 0.5;
-	a2[1] = a2[1] - *(float*)(a1 + 32) * 0.5;
+	*a2 = *a2 - a1->size.field_0 * 0.5;
+	a2[1] = a2[1] - a1->size.field_4 * 0.5;
 	*a2 = (double)(int)(long long)(*a2 * 0.030743772) * 32.526913;
 	result = (long long)(a2[1] * 0.030743772);
 	a2[1] = (double)(int)result * 32.526913;
@@ -6051,7 +6012,7 @@ long long sub_526260(int a1, float* a2) {
 }
 
 //----- (005262F0) --------------------------------------------------------
-int sub_5262F0(int a1, int a2) {
+int sub_5262F0(int a1, nox_mapgen_prefab_t* a2) {
 	int v2;        // eax
 	double v3;     // st7
 	int v4;        // ecx
@@ -6078,16 +6039,16 @@ int sub_5262F0(int a1, int a2) {
 	float2 v26;    // [esp+14h] [ebp-10h]
 	float2 v28;    // [esp+1Ch] [ebp-8h]
 
-	v2 = sub_5029A0((char*)a2);
-	*(uint32_t*)(a2 + 68) = v2;
+	v2 = sub_5029A0(a2->name);
+	a2->id = v2;
 	if (v2 == -1) {
 		return 0;
 	}
 	sub_502D70(v2);
-	v3 = sub_502E70(*(uint32_t*)(a2 + 68));
-	v4 = *(uint32_t*)(a2 + 68);
-	*(float*)(a2 + 60) = v3;
-	*(float*)(a2 + 64) = sub_502EA0(v4);
+	v3 = sub_502E70(a2->id);
+	v4 = a2->id;
+	a2->width = v3;
+	a2->height = sub_502EA0(v4);
 	for (i = sub_504980(); i; i = sub_5049C0(i)) {
 		sub_503EC0(i, &v26);
 		v28.field_0 = v26.field_0 - 1.0;
@@ -6095,87 +6056,87 @@ int sub_5262F0(int a1, int a2) {
 		nox_xxx_mapGenRoundFloatToPtr_520DF0(&v28, &v24);
 		v6 = *(unsigned short*)(i + 4);
 		if ((unsigned short)v6 == dword_5d4594_2487656) {
-			if (*(uint32_t*)(a2 + 92)) {
-				if (v24.field_0 < *(int*)(a2 + 80)) {
-					*(uint32_t*)(a2 + 80) = v24.field_0;
+			if (a2->exits[0].present) {
+				if (v24.field_0 < a2->exits[0].x) {
+					a2->exits[0].x = v24.field_0;
 				}
-				v7 = *(uint32_t*)(a2 + 88) + 1;
-				*(uint32_t*)(a2 + 84) = v24.field_4;
-				*(uint32_t*)(a2 + 88) = v7;
+				v7 = a2->exits[0].cnt + 1;
+				a2->exits[0].y = v24.field_4;
+				a2->exits[0].cnt = v7;
 			} else {
 				v8 = v24.field_0;
 				v9 = v24.field_4;
-				*(uint32_t*)(a2 + 92) = 1;
-				*(uint32_t*)(a2 + 80) = v8;
-				*(uint32_t*)(a2 + 84) = v9;
-				*(uint32_t*)(a2 + 88) = 1;
+				a2->exits[0].present = 1;
+				a2->exits[0].x = v8;
+				a2->exits[0].y = v9;
+				a2->exits[0].cnt = 1;
 			}
 		} else if (v6 == *getMemU32Ptr(0x5D4594, 2487660)) {
-			if (*(uint32_t*)(a2 + 108)) {
-				if (v24.field_0 < *(int*)(a2 + 96)) {
-					*(uint32_t*)(a2 + 96) = v24.field_0;
+			if (a2->exits[1].present) {
+				if (v24.field_0 < a2->exits[1].x) {
+					a2->exits[1].x = v24.field_0;
 				}
-				v10 = *(uint32_t*)(a2 + 104) + 1;
-				*(uint32_t*)(a2 + 100) = v24.field_4;
-				*(uint32_t*)(a2 + 104) = v10;
+				v10 = a2->exits[1].cnt + 1;
+				a2->exits[1].y = v24.field_4;
+				a2->exits[1].cnt = v10;
 			} else {
 				v11 = v24.field_0;
 				v12 = v24.field_4;
-				*(uint32_t*)(a2 + 108) = 1;
-				*(uint32_t*)(a2 + 96) = v11;
-				*(uint32_t*)(a2 + 100) = v12;
-				*(uint32_t*)(a2 + 104) = 1;
+				a2->exits[1].present = 1;
+				a2->exits[1].x = v11;
+				a2->exits[1].y = v12;
+				a2->exits[1].cnt = 1;
 			}
 		} else if (v6 == *getMemU32Ptr(0x5D4594, 2487668)) {
-			if (*(uint32_t*)(a2 + 140)) {
-				if (v24.field_4 < *(int*)(a2 + 132)) {
-					*(uint32_t*)(a2 + 132) = v24.field_4;
+			if (a2->exits[3].present) {
+				if (v24.field_4 < a2->exits[3].y) {
+					a2->exits[3].y = v24.field_4;
 				}
-				v13 = *(uint32_t*)(a2 + 136) + 1;
-				*(uint32_t*)(a2 + 128) = v24.field_0;
-				*(uint32_t*)(a2 + 136) = v13;
+				v13 = a2->exits[3].cnt + 1;
+				a2->exits[3].x = v24.field_0;
+				a2->exits[3].cnt = v13;
 			} else {
 				v14 = v24.field_0;
 				v15 = v24.field_4;
-				*(uint32_t*)(a2 + 140) = 1;
-				*(uint32_t*)(a2 + 128) = v14;
-				*(uint32_t*)(a2 + 132) = v15;
-				*(uint32_t*)(a2 + 136) = 1;
+				a2->exits[3].present = 1;
+				a2->exits[3].x = v14;
+				a2->exits[3].y = v15;
+				a2->exits[3].cnt = 1;
 			}
 		} else if (v6 == *getMemU32Ptr(0x5D4594, 2487664)) {
-			if (*(uint32_t*)(a2 + 124)) {
-				if (v24.field_4 < *(int*)(a2 + 116)) {
-					*(uint32_t*)(a2 + 116) = v24.field_4;
+			if (a2->exits[2].present) {
+				if (v24.field_4 < a2->exits[2].y) {
+					a2->exits[2].y = v24.field_4;
 				}
-				v16 = *(uint32_t*)(a2 + 120) + 1;
-				*(uint32_t*)(a2 + 112) = v24.field_0;
-				*(uint32_t*)(a2 + 120) = v16;
+				v16 = a2->exits[2].cnt + 1;
+				a2->exits[2].x = v24.field_0;
+				a2->exits[2].cnt = v16;
 			} else {
 				v17 = v24.field_0;
 				v18 = v24.field_4;
-				*(uint32_t*)(a2 + 124) = 1;
-				*(uint32_t*)(a2 + 112) = v17;
-				*(uint32_t*)(a2 + 116) = v18;
-				*(uint32_t*)(a2 + 120) = 1;
+				a2->exits[2].present = 1;
+				a2->exits[2].x = v17;
+				a2->exits[2].y = v18;
+				a2->exits[2].cnt = 1;
 			}
 		}
 	}
 	v19 = 4;
 	v20 = *(uint32_t*)(a1 + 12) + *(uint32_t*)(a1 + 16);
 	v21 = 0;
-	v22 = (uint32_t*)(a2 + 88);
+	v22 = (uint32_t*)&a2->exits[0].cnt;
 	do {
 		if (v22[1]) {
-			if (*v22 > *(int*)(a2 + 144)) {
-				*(uint32_t*)(a2 + 144) = *v22;
+			if (*v22 > a2->margin) {
+				a2->margin = *v22;
 			}
 			++v21;
 		}
 		v22 += 4;
 		--v19;
 	} while (v19);
-	if (*(uint32_t*)(a2 + 144) > v20 || v21 > 2 ||
-		(*(uint32_t*)(a2 + 92) || *(uint32_t*)(a2 + 108)) && (*(uint32_t*)(a2 + 124) || *(uint32_t*)(a2 + 140))) {
+	if ((uint32_t)a2->margin > v20 || v21 > 2 ||
+		(a2->exits[0].present || a2->exits[1].present) && (a2->exits[2].present || a2->exits[3].present)) {
 		return 0;
 	} else {
 		return 1;
@@ -6183,13 +6144,12 @@ int sub_5262F0(int a1, int a2) {
 }
 
 //----- (00526550) --------------------------------------------------------
-int sub_526550(int a1, int a2) {
-	int v2;           // ecx
+int sub_526550(nox_mapgen_prefab_t* a1, int a2) {
 	int v3;           // ebp
 	int v4;           // edi
 	int v5;           // ebx
 	int v6;           // eax
-	int* v7;          // esi
+	nox_mapgen_room_t* v7; // esi
 	int v8;           // ecx
 	int v9;           // eax
 	int v10;          // eax
@@ -6212,21 +6172,20 @@ int sub_526550(int a1, int a2) {
 	int v28[5];       // [esp+34h] [ebp-14h]
 	int v29;          // [esp+4Ch] [ebp+4h]
 
-	v2 = 16 * (a2 + 5);
 	v3 = 0;
 	v4 = 0;
 	v5 = 0;
-	v23 = *(uint32_t*)(v2 + a1);
-	v6 = *(uint32_t*)(v2 + a1 + 4);
+	v23 = a1->exits[a2].x;
+	v6 = a1->exits[a2].y;
 	v27 = 0;
 	v24 = v6;
 	v29 = 0;
-	v7 = (int*)nox_xxx_mapGenGetTopRoom_521710();
+	v7 = nox_xxx_mapGenGetTopRoom_521710();
 	if (v7) {
 		do {
 			if (!nox_xxx_mapGenCheckRoomType_5238F0(v7)) {
-				v8 = v7[1] + v7[3] / 2 - v23;
-				v9 = v7[2] + v7[4] / 2 - v24;
+				v8 = v7->grid_pos.field_0 + v7->width / 2 - v23;
+				v9 = v7->grid_pos.field_4 + v7->height / 2 - v24;
 				switch (a2) {
 				case 0:
 					if (v9 < 0) {
@@ -6281,8 +6240,8 @@ int sub_526550(int a1, int a2) {
 				}
 			}
 		LABEL_A:
-			v14 = sub_521720((int)v7);
-			v7 = (int*)v14;
+			v14 = (int)sub_521720(v7);
+			v7 = (nox_mapgen_room_t*)v14;
 		} while (v14);
 		if (v4 > 1) {
 			v15 = v4 - 1;
@@ -6309,9 +6268,9 @@ int sub_526550(int a1, int a2) {
 		v20 = &v27;
 		do {
 			v21 = *v20;
-			*(uint32_t*)(*v20 + 72) = 0;
+			((nox_mapgen_room_t*)*v20)->field_72 = 0;
 			if (HIDWORD(v19)) {
-				*(uint32_t*)(HIDWORD(v19) + 72) = v21;
+				((nox_mapgen_room_t*)HIDWORD(v19))->field_72 = (nox_mapgen_room_t*)v21;
 			} else {
 				LODWORD(v19) = v21;
 			}
@@ -6327,43 +6286,43 @@ int sub_526550(int a1, int a2) {
 
 //----- (005266F0) --------------------------------------------------------
 int nox_xxx_mapGen_InPrefab2_5266F0(int a1) {
-	int v1;       // esi
-	int v2;       // ecx
-	float* v3;    // eax
-	uint32_t* v4; // ebp
-	int v5;       // ebx
-	uint32_t* v6; // edi
-	float2 v8;    // [esp+10h] [ebp-8h]
+	nox_mapgen_prefab_t* v1;     // esi
+	nox_mapgen_room_t* v2;       // ecx
+	nox_mapgen_room_t* v3;       // eax
+	nox_mapgen_prefabExit_t* v4; // ebp
+	int v5;                      // ebx
+	nox_mapgen_room_t* v6;       // edi
+	float2 v8;                   // [esp+10h] [ebp-8h]
 
-	v1 = *(uint32_t*)(a1 + 80);
+	v1 = *(nox_mapgen_prefab_t**)(a1 + 80);
 	if (!v1) {
 		return 1;
 	}
 	while (1) {
-		if (*(uint32_t*)(v1 + 76)) {
-			v2 = *(uint32_t*)(v1 + 148);
-			v8.field_0 = *(float*)(v2 + 20);
-			v8.field_4 = *(float*)(v2 + 24);
-			v8.field_0 = (double)*(int*)(v1 + 144) * 65.053825 + v8.field_0;
-			v8.field_4 = (double)*(int*)(v1 + 144) * 65.053825 + v8.field_4;
-			sub_521760(*(uint32_t*)(v1 + 148));
-			sub_521A10(*(void**)(v1 + 148));
-			v3 = nox_xxx_mapGenMakeRoomStruct_521940((long long)(*(float*)(v1 + 60) * 0.030743772 + 0.5),
-													 (long long)(*(float*)(v1 + 64) * 0.030743772 + 0.5));
-			*(uint32_t*)(v1 + 148) = v3;
+		if (v1->placed) {
+			v2 = v1->room;
+			v8.field_0 = v2->pos.field_0;
+			v8.field_4 = v2->pos.field_4;
+			v8.field_0 = (double)v1->margin * 65.053825 + v8.field_0;
+			v8.field_4 = (double)v1->margin * 65.053825 + v8.field_4;
+			sub_521760(v1->room);
+			sub_521A10(v1->room);
+			v3 = nox_xxx_mapGenMakeRoomStruct_521940((long long)(v1->width * 0.030743772 + 0.5),
+													 (long long)(v1->height * 0.030743772 + 0.5));
+			v1->room = v3;
 			nox_xxx_mapGenSetRoomPos_521880(v3, &v8);
-			nox_xxx_mapGenAddNewRoom_521730(*(uint32_t**)(v1 + 148));
-			v4 = (uint32_t*)(v1 + 92);
+			nox_xxx_mapGenAddNewRoom_521730(v1->room);
+			v4 = &v1->exits[0];
 			v5 = 0;
-			*(uint32_t*)(*(uint32_t*)(v1 + 148) + 52) |= 2u;
+			v1->room->flags |= 2u;
 			while (1) {
-				if (*v4) {
-					v6 = (uint32_t*)sub_526550(v1, v5);
+				if (v4->present) {
+					v6 = (nox_mapgen_room_t*)sub_526550(v1, v5);
 					if (!v6) {
 						return 0;
 					}
-					while (!sub_54B2D0((int*)v1, v5, v6)) {
-						v6 = (uint32_t*)v6[18];
+					while (!sub_54B2D0((int*)v1, v5, (uint32_t*)v6)) {
+						v6 = v6->field_72;
 						if (!v6) {
 							return 0;
 						}
@@ -6373,14 +6332,14 @@ int nox_xxx_mapGen_InPrefab2_5266F0(int a1) {
 					}
 				}
 				++v5;
-				v4 += 4;
+				++v4;
 				if (v5 >= 4) {
 					goto LABEL_11;
 				}
 			}
 		}
 	LABEL_11:
-		v1 = *(uint32_t*)(v1 + 156);
+		v1 = v1->next;
 		if (!v1) {
 			return 1;
 		}
@@ -6389,18 +6348,18 @@ int nox_xxx_mapGen_InPrefab2_5266F0(int a1) {
 
 //----- (00526830) --------------------------------------------------------
 int nox_xxx_mapGenPlacePrefabs_526830(int a1) {
-	int* v1; // ebx
-	int v2;  // esi
-	int v3;  // edi
-	int v4;  // eax
+	nox_mapgen_prefab_t* v1; // ebx
+	int v2;                  // esi
+	int v3;                  // edi
+	int v4;                  // eax
 
-	v1 = *(int**)(a1 + 80);
+	v1 = *(nox_mapgen_prefab_t**)(a1 + 80);
 	if (!v1) {
 		return 1;
 	}
 	do {
-		if (v1[19]) {
-			sub_502D70(v1[17]);
+		if (v1->placed) {
+			sub_502D70(v1->id);
 			v2 = sub_504980();
 			if (v2) {
 				do {
@@ -6413,24 +6372,24 @@ int nox_xxx_mapGenPlacePrefabs_526830(int a1) {
 					v2 = v3;
 				} while (v3);
 			}
-			nox_xxx_mapgen_521C60(a1, v1[38]);
-			sub_503B30((float2*)(v1[37] + 20));
+			nox_xxx_mapgen_521C60(a1, v1->foreach);
+			sub_503B30(&v1->room->pos);
 		}
-		v1 = (int*)v1[39];
+		v1 = v1->next;
 	} while (v1);
 	return 1;
 }
 
 //----- (005268F0) --------------------------------------------------------
 int sub_5268F0(const char* a1) {
-	int v1;        // ebp
-	const char* i; // edi
+	int v1;                     // ebp
+	nox_mapgen_prefabName_t* i; // edi
 
 	v1 = 0;
 	if (*(int*)&dword_5d4594_2487676 <= 0) {
 		return -1;
 	}
-	for (i = *(const char**)&dword_5d4594_2487672; strcmp(i, a1); i += 64) {
+	for (i = *(nox_mapgen_prefabName_t**)&dword_5d4594_2487672; strcmp(i->name, a1); ++i) {
 		if (++v1 >= *(int*)&dword_5d4594_2487676) {
 			return -1;
 		}
@@ -6440,26 +6399,26 @@ int sub_5268F0(const char* a1) {
 
 //----- (00526950) --------------------------------------------------------
 char* sub_526950() {
-	int v0;           // eax
-	char* result;     // eax
-	int v2;           // ebp
-	char* v3;         // ebx
-	char* v4;         // esi
-	int v5;           // edi
-	unsigned char v6; // al
-	int v7;           // [esp+4h] [ebp-104h]
-	char v8[256];     // [esp+8h] [ebp-100h]
+	int v0;                      // eax
+	char* result;                // eax
+	int v2;                      // ebp
+	nox_mapgen_prefabName_t* v3; // ebx
+	char* v4;                    // esi
+	int v5;                      // edi
+	unsigned char v6;            // al
+	int v7;                      // [esp+4h] [ebp-104h]
+	char v8[256];                // [esp+8h] [ebp-100h]
 
 	v0 = sub_502A20();
 	dword_5d4594_2487676 = v0;
-	result = (char*)calloc(v0, 0x40u);
+	result = (char*)calloc(v0, sizeof(nox_mapgen_prefabName_t));
 	v2 = 0;
 	dword_5d4594_2487672 = result;
 	if (result) {
 		v7 = 0;
 		if (dword_5d4594_2487676 > 0) {
 			while (1) {
-				v3 = &result[v2];
+				v3 = (nox_mapgen_prefabName_t*)&result[v2];
 				strcpy(v8, (const char*)sub_5029F0(v7));
 				strcpy((char*)(dword_5d4594_2487672 + v2), v8);
 				strtok(v8, "-");
@@ -6470,14 +6429,14 @@ char* sub_526950() {
 					if (getMemByte(0x587000, 255032)) {
 						do {
 							if (strchr(v4, (char)getMemByte(0x587000, 255032 + v5))) {
-								*((uint32_t*)v3 + 15) |= 1 << v5;
+								v3->flags |= 1 << v5;
 							}
 							v6 = getMemByte(0x587000, 255033 + v5++);
 						} while (v6);
 					}
 				}
 				result = (char*)(v7 + 1);
-				v2 += 64;
+				v2 += sizeof(nox_mapgen_prefabName_t);
 				if (++v7 >= *(int*)&dword_5d4594_2487676) {
 					break;
 				}
@@ -6491,7 +6450,7 @@ char* sub_526950() {
 }
 
 //----- (00526AA0) --------------------------------------------------------
-char* sub_526AA0(int a1) { return (char*)(dword_5d4594_2487672 + (a1 << 6)); }
+nox_mapgen_prefabName_t* sub_526AA0(int a1) { return &(*(nox_mapgen_prefabName_t**)&dword_5d4594_2487672)[a1]; }
 
 //----- (00526AB0) --------------------------------------------------------
 void nox_xxx_mapGenSetRngSeed_526AB0(unsigned int a1) { nox_platform_srand(a1); }

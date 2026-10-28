@@ -16,53 +16,54 @@ extern uint32_t dword_5d4594_2386560;
 extern void* nox_alloc_tradeItems_2386496;
 
 //----- (0050E7A0) --------------------------------------------------------
-int sub_50E7A0(uint32_t* a1, int a2) {
-	int* v2; // esi
-	int v4;  // eax
-	int v5;  // eax
-	int v6;  // eax
+int sub_50E7A0(nox_trade_session_t* a1, int a2) {
+	nox_trade_item_t* v2; // esi
+	nox_trade_item_t* v4; // eax
+	nox_trade_item_t* v5; // eax
+	int v6;               // eax
 
-	v2 = (int*)a1[5];
+	v2 = a1->shop_items;
 	if (!v2) {
 		return 0;
 	}
-	while (*v2 != a2) {
-		v2 = (int*)v2[2];
+	while ((int)v2->item != a2) {
+		v2 = v2->next;
 		if (!v2) {
 			return 0;
 		}
 	}
-	v4 = v2[2];
+	v4 = v2->next;
 	if (v4) {
-		*(uint32_t*)(v4 + 12) = v2[3];
+		v4->prev = v2->prev;
 	}
-	v5 = v2[3];
+	v5 = v2->prev;
 	if (v5) {
-		*(uint32_t*)(v5 + 8) = v2[2];
+		v5->next = v2->next;
 	}
-	if (v2 == (int*)a1[5]) {
-		a1[5] = v2[2];
+	if (v2 == a1->shop_items) {
+		a1->shop_items = v2->next;
 	}
-	v6 = a1[2];
+	v6 = a1->player1;
 	if (!(*(uint8_t*)(v6 + 8) & 4)) {
-		v6 = a1[3];
+		v6 = a1->player2;
 	}
-	sub_50E820(v6, *v2);
+	sub_50E820(v6, (int)v2->item);
 	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_tradeItems_2386496, v2);
 	return 1;
 }
 
 //----- (0050E8F0) --------------------------------------------------------
-uint32_t* nox_xxx_createPlayerShopSession_50E8F0(int a1, int a2) {
-	int v2;           // ebx
-	int v3;           // eax
-	uint32_t* v4;     // esi
-	uint32_t* result; // eax
+nox_trade_session_t* nox_xxx_createPlayerShopSession_50E8F0(int a1, int a2) {
+	int v2;                      // ebx
+	int v3;                      // eax
+	nox_trade_session_t* v4;     // esi
+	nox_trade_session_t* result; // eax
 
 	v2 = 0;
 	if (nox_common_gameFlags_check_40A5C0(4096) &&
 		(v3 = *(unsigned char*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2064),
-		 v4 = *(uint32_t**)getMemAt(0x5D4594, 2386364 + 4 * v3), *getMemU32Ptr(0x5D4594, 2386364 + 4 * v3) = 0, v4)) {
+		 v4 = *(nox_trade_session_t**)getMemAt(0x5D4594, 2386364 + 4 * v3),
+		 *getMemU32Ptr(0x5D4594, 2386364 + 4 * v3) = 0, v4)) {
 		v2 = 1;
 	} else {
 		result = nox_xxx_createShopStruct_50E870();
@@ -71,29 +72,29 @@ uint32_t* nox_xxx_createPlayerShopSession_50E8F0(int a1, int a2) {
 			return result;
 		}
 	}
-	v4[2] = a1;
-	v4[3] = a2;
-	v4[4] = 1;
+	v4->player1 = a1;
+	v4->player2 = a2;
+	v4->is_shop = 1;
 	if (!v2) {
-		nox_xxx_loadShopItems_50E970((int)v4);
+		nox_xxx_loadShopItems_50E970(v4);
 	}
 	return v4;
 }
 
 //----- (0050F0F0) --------------------------------------------------------
-int sub_50F0F0(int a1, int a2) {
+int sub_50F0F0(int a1, nox_trade_session_t* a2) {
 	int v2;      // ebx
 	int v3;      // ebp
 	wchar2_t* v4; // eax
 	char v6[86]; // [esp+10h] [ebp-58h]
 
 	*(uint16_t*)v6 = 3529;
-	v2 = *(uint32_t*)(a2 + 8);
+	v2 = a2->player1;
 	if (*(uint8_t*)(v2 + 8) & 4) {
-		v3 = *(uint32_t*)(a2 + 8);
-		v2 = *(uint32_t*)(a2 + 12);
+		v3 = a2->player1;
+		v2 = a2->player2;
 	} else {
-		v3 = *(uint32_t*)(a2 + 12);
+		v3 = a2->player2;
 	}
 	v4 = sub_4E39F0_obj_db((const char**)v2);
 	nox_wcsncpy((wchar2_t*)&v6[4], v4, 0x18u);
@@ -105,7 +106,7 @@ int sub_50F0F0(int a1, int a2) {
 }
 
 //----- (0050F1A0) --------------------------------------------------------
-int sub_50F1A0(int a1, int a2) {
+int sub_50F1A0(int a1, nox_trade_session_t* a2) {
 	int v2;      // eax
 	int v3;      // esi
 	int v4;      // edx
@@ -113,16 +114,16 @@ int sub_50F1A0(int a1, int a2) {
 	char v8[52]; // [esp+4h] [ebp-34h]
 
 	*(uint16_t*)v8 = 3273;
-	v2 = *(uint32_t*)(a2 + 8);
+	v2 = a2->player1;
 	v3 = *(uint32_t*)(a1 + 748);
 	if (a1 != v2) {
 		if (*(uint8_t*)(v2 + 8) & 4) {
 			nox_wcscpy((wchar2_t*)&v8[2], (const wchar2_t*)(*(uint32_t*)(*(uint32_t*)(v2 + 748) + 276) + 4704));
 			return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (int)v8, 52, 0, 1);
 		}
-		v6 = sub_4E39F0_obj_db(*(const char***)(a2 + 12));
+		v6 = sub_4E39F0_obj_db((const char**)a2->player2);
 	} else {
-		v4 = *(uint32_t*)(a2 + 12);
+		v4 = a2->player2;
 		if (*(uint8_t*)(v4 + 8) & 4) {
 			nox_wcscpy((wchar2_t*)&v8[2], (const wchar2_t*)(*(uint32_t*)(*(uint32_t*)(v4 + 748) + 276) + 4704));
 			return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (int)v8, 52, 0, 1);
@@ -135,25 +136,25 @@ int sub_50F1A0(int a1, int a2) {
 }
 
 //----- (0050F280) --------------------------------------------------------
-int nox_xxx_servSendShopItems_50F280(int a1, int a2) {
-	int result;  // eax
-	uint32_t* i; // esi
+int nox_xxx_servSendShopItems_50F280(int a1, nox_trade_session_t* a2) {
+	int result;          // eax
+	nox_trade_item_t* i; // esi
 
-	result = a2;
-	for (i = *(uint32_t**)(a2 + 20); i; i = (uint32_t*)i[2]) {
+	result = (int)a2;
+	for (i = a2->shop_items; i; i = i->next) {
 		result = sub_50F2B0(a1, i);
 	}
 	return result;
 }
 
 //----- (0050F370) --------------------------------------------------------
-uint32_t* nox_xxx_tradeSetPlayer_50F370(uint32_t* a1, int a2) {
-	uint32_t* result; // eax
+nox_trade_session_t* nox_xxx_tradeSetPlayer_50F370(nox_trade_session_t* a1, int a2) {
+	nox_trade_session_t* result; // eax
 
 	result = a1;
-	*a1 = 1;
+	a1->field_0 = 1;
 	if (*(uint8_t*)(a2 + 8) & 4) {
-		*(uint32_t*)(*(uint32_t*)(a2 + 748) + 280) = a1;
+		*(nox_trade_session_t**)(*(uint32_t*)(a2 + 748) + 280) = a1;
 	}
 	return result;
 }
@@ -193,18 +194,18 @@ int sub_50FAE0(int a1, int a2, int a3, int a4, int a5) {
 }
 
 //----- (0050FD60) --------------------------------------------------------
-int sub_50FD60(uint32_t* a1, int a2) {
-	uint32_t* v2;    // esi
-	unsigned int v3; // edi
-	unsigned int v4; // ecx
-	int v5;          // eax
-	int* v6;         // edx
-	int v7;          // ecx
-	int v8;          // eax
-	int v9;          // edx
-	int* i;          // ecx
-	int v12[4];      // [esp+8h] [ebp-20h]
-	int v13[4];      // [esp+18h] [ebp-10h]
+int sub_50FD60(nox_trade_item_t* a1, int a2) {
+	nox_trade_item_t* v2; // esi
+	unsigned int v3;      // edi
+	unsigned int v4;      // ecx
+	int v5;               // eax
+	int* v6;              // edx
+	int v7;               // ecx
+	int v8;               // eax
+	int v9;               // edx
+	int* i;               // ecx
+	int v12[4];           // [esp+8h] [ebp-20h]
+	int v13[4];           // [esp+18h] [ebp-10h]
 
 	v13[0] = 0;
 	v12[0] = 0;
@@ -215,9 +216,9 @@ int sub_50FD60(uint32_t* a1, int a2) {
 	v13[2] = 0;
 	v12[2] = 0;
 	v13[3] = 0;
-	for (v12[3] = 0; v2; v2 = (uint32_t*)v2[2]) {
+	for (v12[3] = 0; v2; v2 = v2->next) {
 		v4 = 0;
-		v5 = *(unsigned short*)(*v2 + 4);
+		v5 = *(unsigned short*)((int)v2->item + 4);
 		v6 = v13;
 		while (*v6 != v5) {
 			++v4;
@@ -250,7 +251,7 @@ int sub_50FD60(uint32_t* a1, int a2) {
 }
 
 //----- (00510320) --------------------------------------------------------
-void sub_510320(int a1, int a2) {
+void sub_510320(int a1, nox_trade_session_t* a2) {
 	int v2;      // ecx
 	uint8_t* v3; // ebp
 	int v4;      // eax
@@ -260,9 +261,9 @@ void sub_510320(int a1, int a2) {
 	int v8;      // eax
 
 	if (a1 && a2) {
-		v2 = *(uint32_t*)(a2 + 8);
+		v2 = a2->player1;
 		if (*(uint8_t*)(v2 + 8) & 4) {
-			v2 = *(uint32_t*)(a2 + 12);
+			v2 = a2->player2;
 		}
 		v3 = *(uint8_t**)(v2 + 692);
 		v4 = nox_xxx_getSomeShopData_5103A0(a2, a1);
@@ -332,14 +333,14 @@ int sub_5105D0(int a1) {
 }
 
 //----- (0050EF10) --------------------------------------------------------
-uint32_t* nox_xxx_servShopStart_50EF10_trade(int a1, int a2) {
+nox_trade_session_t* nox_xxx_servShopStart_50EF10_trade(int a1, int a2) {
 	int v2;           // edx
-	int v3;           // eax
+	nox_trade_session_t* v3; // eax
 	wchar2_t* v4;      // eax
 	int v6;           // ecx
 	int v7;           // eax
 	wchar2_t* v8;      // eax
-	uint32_t* v9;     // esi
+	nox_trade_session_t* v9; // esi
 	char v10;         // al
 	int v11;          // eax
 	int v12;          // eax
@@ -348,9 +349,9 @@ uint32_t* nox_xxx_servShopStart_50EF10_trade(int a1, int a2) {
 
 	v2 = *(uint32_t*)(a1 + 8) & 4;
 	if (v2) {
-		v3 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 280);
+		v3 = *(nox_trade_session_t**)(*(uint32_t*)(a1 + 748) + 280);
 		if (v3) {
-			if (*(uint32_t*)(v3 + 12) != a2) {
+			if (v3->player2 != a2) {
 				v4 = nox_strman_loadString_40F1D0("StarterAlreadyTrading", 0,
 												  "C:\\NoxPost\\src\\Server\\System\\Trade.c", 1836);
 				nox_xxx_netSendLineMessage_4D9EB0(a1, v4);
@@ -386,42 +387,42 @@ uint32_t* nox_xxx_servShopStart_50EF10_trade(int a1, int a2) {
 	}
 LABEL_17:
 	v9 = nox_xxx_createShopStruct_50E870();
-	v9[2] = a1;
-	v9[3] = a2;
+	v9->player1 = a1;
+	v9->player2 = a2;
 LABEL_18:
 	if (!v9) {
 		return 0;
 	}
-	v9[1] = gameFrame();
+	v9->start_frame = gameFrame();
 	nox_xxx_tradeSetPlayer_50F370(v9, a1);
 	nox_xxx_tradeSetPlayer_50F370(v9, a2);
 	v10 = *(uint8_t*)(a1 + 8);
-	if (v9[4]) {
+	if (v9->is_shop) {
 		if (v10 & 4) {
-			sub_50F0F0(a1, (int)v9);
+			sub_50F0F0(a1, v9);
 		}
 		if (*(uint8_t*)(a2 + 8) & 4) {
-			sub_50F0F0(a2, (int)v9);
+			sub_50F0F0(a2, v9);
 		}
 	} else {
 		if (v10 & 4) {
-			sub_50F1A0(a1, (int)v9);
+			sub_50F1A0(a1, v9);
 		}
 		if (*(uint8_t*)(a2 + 8) & 4) {
-			sub_50F1A0(a2, (int)v9);
+			sub_50F1A0(a2, v9);
 		}
 	}
-	if (v9[4]) {
-		v11 = v9[2];
+	if (v9->is_shop) {
+		v11 = v9->player1;
 		if (*(uint8_t*)(v11 + 8) & 4) {
-			nox_xxx_servSendShopItems_50F280(v11, (int)v9);
+			nox_xxx_servSendShopItems_50F280(v11, v9);
 		} else {
-			nox_xxx_servSendShopItems_50F280(v9[3], (int)v9);
+			nox_xxx_servSendShopItems_50F280(v9->player2, v9);
 		}
-		if (v9[4] && nox_common_gameFlags_check_40A5C0(2048)) {
-			v12 = v9[2];
+		if (v9->is_shop && nox_common_gameFlags_check_40A5C0(2048)) {
+			v12 = v9->player1;
 			if (!(*(uint8_t*)(v12 + 8) & 4)) {
-				v12 = v9[3];
+				v12 = v9->player2;
 			}
 			nox_xxx_unitFreeze_4E79C0(v12, 0);
 		}
@@ -430,102 +431,102 @@ LABEL_18:
 }
 
 //----- (0050F820) --------------------------------------------------------
-int nox_xxx_tradeP2PAddOffer2_50F820_trade(int a1, int a2, float a3) {
+int nox_xxx_tradeP2PAddOffer2_50F820_trade(nox_trade_session_t* a1, int a2, float a3) {
 	float v3;    // ebx
 	int result;  // eax
-	int* v5;     // eax
-	int* v6;     // edi
+	nox_trade_item_t* v5; // eax
+	nox_trade_item_t* v6; // edi
 	wchar2_t* v7; // eax
 	wchar2_t* v8; // eax
-	int v9;      // eax
-	int v10;     // eax
+	nox_trade_item_t* v9;  // eax
+	nox_trade_item_t* v10; // eax
 	int v11;     // eax
 	int v12;     // eax
 
 	if (!*getMemU32Ptr(0x5D4594, 2386516)) {
 		*getMemU32Ptr(0x5D4594, 2386516) = nox_xxx_getNameId_4E3AA0("Gold");
 	}
-	if (*(uint32_t*)(a1 + 8) == a2) {
+	if (a1->player1 == a2) {
 		v3 = a3;
-		if (!sub_50FD60(*(uint32_t**)(a1 + 32), SLODWORD(a3))) {
+		if (!sub_50FD60(a1->offer1, SLODWORD(a3))) {
 			return 0;
 		}
 	} else {
-		if (*(uint32_t*)(a1 + 12) != a2) {
+		if (a1->player2 != a2) {
 			return 0;
 		}
 		v3 = a3;
-		if (!sub_50FD60(*(uint32_t**)(a1 + 36), SLODWORD(a3))) {
+		if (!sub_50FD60(a1->offer2, SLODWORD(a3))) {
 			return 0;
 		}
 	}
-	v5 = (int*)nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_tradeItems_2386496);
+	v5 = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_tradeItems_2386496);
 	v6 = v5;
 	if (v5) {
-		*(float*)v5 = v3;
-		v5[2] = 0;
-		v5[3] = 0;
-		v5[1] = nox_xxx_shopGetItemCost_50E3D0(1, a1, v3);
-		if (*(uint32_t*)(a1 + 8) == a2) {
-			v6[2] = *(uint32_t*)(a1 + 32);
-			v9 = *(uint32_t*)(a1 + 32);
+		*(float*)&v5->item = v3;
+		v5->next = 0;
+		v5->prev = 0;
+		v5->cost = nox_xxx_shopGetItemCost_50E3D0(1, a1, v3);
+		if (a1->player1 == a2) {
+			v6->next = a1->offer1;
+			v9 = a1->offer1;
 			if (v9) {
-				*(uint32_t*)(v9 + 12) = v6;
+				v9->prev = v6;
 			}
-			*(uint32_t*)(a1 + 32) = v6;
+			a1->offer1 = v6;
 		} else {
-			v6[2] = *(uint32_t*)(a1 + 36);
-			v10 = *(uint32_t*)(a1 + 36);
+			v6->next = a1->offer2;
+			v10 = a1->offer2;
 			if (v10) {
-				*(uint32_t*)(v10 + 12) = v6;
+				v10->prev = v6;
 			}
-			*(uint32_t*)(a1 + 36) = v6;
+			a1->offer2 = v6;
 		}
-		sub_50FB90((uint32_t*)a1);
-		v11 = *(uint32_t*)(a1 + 8);
-		*(uint32_t*)(a1 + 24) = 0;
-		*(uint32_t*)(a1 + 28) = 0;
+		sub_50FB90(a1);
+		v11 = a1->player1;
+		a1->accept1 = 0;
+		a1->accept2 = 0;
 		if (*(uint8_t*)(v11 + 8) & 4) {
-			if (!(*(uint8_t*)(*(uint32_t*)(a1 + 12) + 8) & 4) && *(uint32_t*)(a1 + 44) <= *(int*)(a1 + 40)) {
-				*(uint32_t*)(a1 + 28) = 1;
+			if (!(*(uint8_t*)(a1->player2 + 8) & 4) && a1->gold2 <= (int)a1->gold1) {
+				a1->accept2 = 1;
 			}
-		} else if (*(uint32_t*)(a1 + 40) <= *(int*)(a1 + 44)) {
-			*(uint32_t*)(a1 + 24) = 1;
+		} else if (a1->gold1 <= (int)a1->gold2) {
+			a1->accept1 = 1;
 		}
 		if (*(uint8_t*)(v11 + 8) & 4) {
-			nox_xxx_tradeP2PUpdStuff_50FA00(v11, (uint32_t*)a1);
-			sub_50FAE0(*(uint32_t*)(a1 + 8), a2, a1, *v6, v6[1]);
-			sub_50F720(*(uint32_t*)(a1 + 8), (uint32_t*)a1);
+			nox_xxx_tradeP2PUpdStuff_50FA00(v11, a1);
+			sub_50FAE0(a1->player1, a2, (int)a1, (int)v6->item, v6->cost);
+			sub_50F720(a1->player1, a1);
 		}
-		v12 = *(uint32_t*)(a1 + 12);
+		v12 = a1->player2;
 		if (*(uint8_t*)(v12 + 8) & 4) {
-			nox_xxx_tradeP2PUpdStuff_50FA00(v12, (uint32_t*)a1);
-			sub_50FAE0(*(uint32_t*)(a1 + 12), a2, a1, *v6, v6[1]);
-			sub_50F720(*(uint32_t*)(a1 + 12), (uint32_t*)a1);
+			nox_xxx_tradeP2PUpdStuff_50FA00(v12, a1);
+			sub_50FAE0(a1->player2, a2, (int)a1, (int)v6->item, v6->cost);
+			sub_50F720(a1->player2, a1);
 		}
 		result = 1;
 	} else {
-		if (*(uint8_t*)(*(uint32_t*)(a1 + 8) + 8) & 4) {
+		if (*(uint8_t*)(a1->player1 + 8) & 4) {
 			v7 = nox_strman_loadString_40F1D0("TradeMaxObjectsReached", 0, "C:\\NoxPost\\src\\Server\\System\\Trade.c",
 											  2487);
-			nox_xxx_netSendLineMessage_4D9EB0(*(uint32_t*)(a1 + 8), v7);
+			nox_xxx_netSendLineMessage_4D9EB0(a1->player1, v7);
 		}
-		if (!(*(uint8_t*)(*(uint32_t*)(a1 + 12) + 8) & 4)) {
+		if (!(*(uint8_t*)(a1->player2 + 8) & 4)) {
 			return 0;
 		}
 		v8 = nox_strman_loadString_40F1D0("TradeMaxObjectsReached", 0, "C:\\NoxPost\\src\\Server\\System\\Trade.c",
 										  2490);
-		nox_xxx_netSendLineMessage_4D9EB0(*(uint32_t*)(a1 + 12), v8);
+		nox_xxx_netSendLineMessage_4D9EB0(a1->player2, v8);
 		result = 0;
 	}
 	return result;
 }
 
 //----- (005100C0) --------------------------------------------------------
-void sub_5100C0_trade(int a1, uint32_t* a2, int a3) {
+void sub_5100C0_trade(int a1, nox_trade_session_t* a2, int a3) {
 	int v3;                                // edi
 	unsigned int v4;                       // ebx
-	float* result;                         // eax
+	nox_trade_item_t* result;              // eax
 	int v6;                                // esi
 	unsigned int v7;                       // eax
 	unsigned int v8;                       // ebp
@@ -547,17 +548,17 @@ void sub_5100C0_trade(int a1, uint32_t* a2, int a3) {
 	if (!dword_5d4594_2386548) {
 		dword_5d4594_2386548 = nox_xxx_getNameId_4E3AA0("AnkhTradable");
 	}
-	result = (float*)a2[5];
+	result = a2->shop_items;
 	if (result) {
-		while (!*(uint32_t*)result || *(uint32_t*)(*(uint32_t*)result + 36) != a3) {
-			result = (float*)*((uint32_t*)result + 2);
+		while (!result->item || *(uint32_t*)((int)result->item + 36) != a3) {
+			result = result->next;
 			if (!result) {
 				return;
 			}
 		}
-		v6 = *(uint32_t*)result;
-		if (*(uint32_t*)result) {
-			v7 = nox_xxx_shopGetItemCost_50E3D0(1, (int)a2, *result);
+		v6 = (int)result->item;
+		if (result->item) {
+			v7 = nox_xxx_shopGetItemCost_50E3D0(1, a2, *(float*)&result->item);
 			v8 = v7;
 			if (v7 > v4) {
 				sub_5104F0(v3, v7 - v4);
@@ -606,7 +607,7 @@ void sub_5100C0_trade(int a1, uint32_t* a2, int a3) {
 			} else {
 				v14(v3, v13, 1, 1);
 			}
-			sub_510320(v6, (int)a2);
+			sub_510320(v6, a2);
 			if (sub_510540(v6)) {
 				sub_50E7A0(a2, v6);
 			}
@@ -617,10 +618,10 @@ void sub_5100C0_trade(int a1, uint32_t* a2, int a3) {
 }
 
 //----- (00510640) --------------------------------------------------------
-float* sub_510640_trade(int a1, int a2, int a3, float* a4) {
+float* sub_510640_trade(int a1, nox_trade_session_t* a2, int a3, float* a4) {
 	int v4;                                // ebp
-	float* result;                         // eax
-	uint32_t* v6;                          // edi
+	nox_trade_item_t* result;              // eax
+	nox_trade_session_t* v6;               // edi
 	int v7;                                // esi
 	unsigned int v8;                       // ebx
 	int v9;                                // edi
@@ -643,26 +644,26 @@ float* sub_510640_trade(int a1, int a2, int a3, float* a4) {
 	if (!dword_5d4594_2386552) {
 		dword_5d4594_2386552 = nox_xxx_getNameId_4E3AA0("AnkhTradable");
 	}
-	result = a4;
+	result = (nox_trade_item_t*)a4;
 	v18 = 0;
 	if (a4) {
 		while (1) {
-			v6 = (uint32_t*)a2;
-			result = *(float**)(a2 + 20);
+			v6 = a2;
+			result = a2->shop_items;
 			if (!result) {
-				return result;
+				return (float*)result;
 			}
-			while (*(unsigned short*)(*(uint32_t*)result + 4) != a3) {
-				result = (float*)*((uint32_t*)result + 2);
+			while (*(unsigned short*)((int)result->item + 4) != a3) {
+				result = result->next;
 				if (!result) {
-					return result;
+					return (float*)result;
 				}
 			}
-			v7 = *(uint32_t*)result;
-			if (!*(uint32_t*)result) {
-				return result;
+			v7 = (int)result->item;
+			if (!result->item) {
+				return (float*)result;
 			}
-			v8 = nox_xxx_shopGetItemCost_50E3D0(1, a2, *result);
+			v8 = nox_xxx_shopGetItemCost_50E3D0(1, a2, *(float*)&result->item);
 			if (v8 > v19) {
 				return (float*)sub_5104F0(v4, v8 - v19);
 			}
@@ -673,7 +674,7 @@ float* sub_510640_trade(int a1, int a2, int a3, float* a4) {
 													   "C:\\NoxPost\\src\\Server\\System\\Trade.c", 3108);
 					return (float*)nox_xxx_netSendLineMessage_4D9EB0(v4, v14);
 				}
-				v6 = (uint32_t*)a2;
+				v6 = a2;
 			}
 			if (*(unsigned short*)(v7 + 4) == dword_5d4594_2386552) {
 				v16 = nox_xxx_gamedataGetFloat_419D40("MaxExtraLives");
@@ -691,7 +692,7 @@ float* sub_510640_trade(int a1, int a2, int a3, float* a4) {
 							nox_xxx_netPriMsgToPlayer_4DA2C0(v4, "pickup.c:MaxSameItem", 0);
 							goto LABEL_36;
 						}
-						v6 = (uint32_t*)a2;
+						v6 = a2;
 					}
 				}
 			}
@@ -707,22 +708,22 @@ float* sub_510640_trade(int a1, int a2, int a3, float* a4) {
 			} else {
 				nox_xxx_inventoryPutImpl_4F3070(v4, (int)v12, 1);
 			}
-			sub_510320(v7, (int)v6);
+			sub_510320(v7, v6);
 			if (sub_510540(v7)) {
 				sub_50E7A0(v6, v7);
 			}
 			nox_xxx_playerSubGold_4FA5D0(v4, v8);
 			sub_4D8870(*(unsigned char*)(*(uint32_t*)(v20 + 276) + 2064), v4);
-			result = (float*)++v18;
+			result = (nox_trade_item_t*)++v18;
 			if (v18 >= (unsigned int)a4) {
-				return result;
+				return (float*)result;
 			}
 		}
 		nox_xxx_netPriMsgToPlayer_4DA2C0(v4, "pickup.c:MaxTradableAnkhsReached", 0);
 	LABEL_36:
 		nox_xxx_aud_501960(925, v4, 0, 0);
 	}
-	return result;
+	return (float*)result;
 }
 
 //----- (005109C0) --------------------------------------------------------

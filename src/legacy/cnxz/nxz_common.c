@@ -8,9 +8,9 @@ uint32_t* sub57DD90(uint32_t* this) {
 	void* v2;     // eax
 
 	v1 = this;
-	v2 = calloc(1, 0x224u);
+	v2 = calloc(274, sizeof(uint16_t));
 	*v1 = (uint32_t)v2;
-	memset(v2, 0, 0x224u);
+	memset(v2, 0, 274 * sizeof(uint16_t));
 	return v1;
 }
 

@@ -480,109 +480,109 @@ void sub_4EC720() {
 		return;
 	}
 	nox_xxx_respawnAllow_587000_205200 = 0;
-	for (int v0 = dword_5d4594_1568024; v0; v0 = *(uint32_t*)(v0 + 52)) {
-		if (!*(uint32_t*)(v0 + 24)) {
-			v1 = *(uint32_t*)(v0 + 4);
+	for (nox_respawn_t* v0 = (nox_respawn_t*)dword_5d4594_1568024; v0; v0 = v0->next) {
+		if (!v0->pending) {
+			v1 = v0->obj;
 			v2 = 0;
 			if (!v1) {
-				*(uint32_t*)(v0 + 24) = 1;
-				*(uint32_t*)(v0 + 20) = gameFrame() + 30 * gameFPS();
+				v0->pending = 1;
+				v0->frame = gameFrame() + 30 * gameFPS();
 			} else {
 				v3 = *(uint32_t*)(v1 + 8);
 				if (v3 & 2) {
 					v4 = *(uint32_t*)(v1 + 16);
 					if (v4 & 0x20) {
-						*(uint32_t*)(v0 + 4) = 0;
-						*(uint32_t*)(v0 + 24) = 1;
-						*(uint32_t*)(v0 + 20) = gameFrame() + 30 * gameFPS();
+						v0->obj = 0;
+						v0->pending = 1;
+						v0->frame = gameFrame() + 30 * gameFPS();
 					} else if ((v4 & 0x8000) != 0) {
-						*(uint32_t*)(v0 + 24) = 1;
-						*(uint32_t*)(v0 + 20) = gameFrame() + 30 * gameFPS();
+						v0->pending = 1;
+						v0->frame = gameFrame() + 30 * gameFPS();
 					}
 				} else if (*(uint8_t*)(v1 + 16) & 0x20) {
 					if (nox_xxx_getUnitDefDd10_4E3BA0(*(unsigned short*)(v1 + 4))) {
 						v2 = 1;
 					}
-					*(uint32_t*)(v0 + 4) = 0;
+					v0->obj = 0;
 					if (v2) {
-						*(uint32_t*)(v0 + 24) = 1;
-						*(uint32_t*)(v0 + 20) = gameFrame() + 30 * gameFPS();
+						v0->pending = 1;
+						v0->frame = gameFrame() + 30 * gameFPS();
 					}
 				} else if (v3 & 0x3001000 || *(unsigned short*)(v1 + 4) == dword_5d4594_1568028) {
 					if (*(uint32_t*)(v1 + 492) || !nox_xxx_getUnitDefDd10_4E3BA0(*(unsigned short*)(v1 + 4))) {
-						v18 = *(uint32_t*)(v0 + 4);
+						v18 = v0->obj;
 						if (*(uint32_t*)(v18 + 492) && nox_xxx_getUnitDefDd10_4E3BA0(*(unsigned short*)(v18 + 4)) &&
-							*(unsigned short*)(*(uint32_t*)(v0 + 4) + 4) != dword_5d4594_1568028 && sub_409F40(2)) {
-							*(uint32_t*)(v0 + 24) = 1;
-							*(uint32_t*)(v0 + 20) = gameFrame() + 30 * gameFPS();
+							*(unsigned short*)(v0->obj + 4) != dword_5d4594_1568028 && sub_409F40(2)) {
+							v0->pending = 1;
+							v0->frame = gameFrame() + 30 * gameFPS();
 						}
 					} else {
-						v10 = *(uint32_t*)(v0 + 4);
+						v10 = v0->obj;
 						if (gameFrame() > (unsigned int)(5 * gameFPS() + *(uint32_t*)(v10 + 128))) {
-							v11 = *(float*)(v0 + 8) - *(float*)(v10 + 56);
-							v12 = *(float*)(v0 + 12) - *(float*)(v10 + 60);
+							v11 = v0->pos.field_0 - *(float*)(v10 + 56);
+							v12 = v0->pos.field_4 - *(float*)(v10 + 60);
 							if (v12 * v12 + v11 * v11 > 2500.0) {
 								nox_xxx_netSendPointFx_522FF0(129, (float2*)(v10 + 56));
-								nox_xxx_audCreate_501A30(283, (float2*)(*(uint32_t*)(v0 + 4) + 56), 0, 0);
-								nox_xxx_unitMove_4E7010(*(uint32_t*)(v0 + 4), (float2*)(v0 + 8));
-								v13 = *(uint32_t*)(v0 + 4);
+								nox_xxx_audCreate_501A30(283, (float2*)(v0->obj + 56), 0, 0);
+								nox_xxx_unitMove_4E7010(v0->obj, &v0->pos);
+								v13 = v0->obj;
 								v14 = *(uint32_t*)(v13 + 8);
 								if (v14 & 0x1000) {
 									nox_xxx_rechargeItem_53C520(v13, 100);
 								} else if (v14 & 0x1000000 &&
-										   nox_xxx_weaponInventoryEquipFlags_415820(*(uint32_t*)(v0 + 4)) & 0x82) {
-									v15 = *(uint8_t**)(*(uint32_t*)(v0 + 4) + 736);
-									v15[1] = *(uint8_t*)(v0 + 48);
-									*v15 = *(uint8_t*)(v0 + 49);
+										   nox_xxx_weaponInventoryEquipFlags_415820(v0->obj) & 0x82) {
+									v15 = *(uint8_t**)(v0->obj + 736);
+									v15[1] = v0->field_48;
+									*v15 = v0->field_49;
 								}
-								v16 = *(uint32_t*)(v0 + 4);
+								v16 = v0->obj;
 								v17 = *(uint32_t*)(v16 + 556);
 								if (v17) {
 									nox_xxx_unitSetHP_4E4560(v16, *(uint16_t*)(v17 + 4));
 								}
-								nox_xxx_netSendPointFx_522FF0(129, (float2*)(v0 + 8));
-								nox_xxx_audCreate_501A30(283, (float2*)(v0 + 8), 0, 0);
+								nox_xxx_netSendPointFx_522FF0(129, &v0->pos);
+								nox_xxx_audCreate_501A30(283, &v0->pos, 0, 0);
 							}
 						}
 					}
 				} else if (*(uint32_t*)(v1 + 492)) {
-					*(uint32_t*)(v0 + 24) = 1;
-					*(uint32_t*)(v0 + 20) = gameFrame() + 30 * gameFPS();
+					v0->pending = 1;
+					v0->frame = gameFrame() + 30 * gameFPS();
 				}
 			}
-			if (!*(uint32_t*)(v0 + 24)) {
+			if (!v0->pending) {
 				continue;
 			}
 		}
-		if (!(gameFrame() >= *(int*)(v0 + 20) && nox_xxx_getUnitDefDd10_4E3BA0(*(uint32_t*)v0))) {
+		if (!(gameFrame() >= (int)v0->frame && nox_xxx_getUnitDefDd10_4E3BA0(v0->type_id))) {
 			continue;
 		}
-		v5 = nox_xxx_newObjectWithTypeInd_4E3450(*(uint32_t*)v0);
+		v5 = nox_xxx_newObjectWithTypeInd_4E3450(v0->type_id);
 		v6 = (int)v5;
 		if (v5) {
-			nox_xxx_createAt_4DAA50((int)v5, 0, *(float*)(v0 + 8), *(float*)(v0 + 12));
-			nox_xxx_netSendPointFx_522FF0(129, (float2*)(v0 + 8));
-			v7 = *(uint16_t*)(v0 + 16);
+			nox_xxx_createAt_4DAA50((int)v5, 0, v0->pos.field_0, v0->pos.field_4);
+			nox_xxx_netSendPointFx_522FF0(129, &v0->pos);
+			v7 = v0->dir;
 			*(uint16_t*)(v6 + 124) = v7;
 			*(uint16_t*)(v6 + 126) = v7;
 			if (*(uint32_t*)(v6 + 8) & 0x13001000) {
-				nox_xxx_modifSetItemAttrs_4E4990(v6, (int*)(v0 + 28));
+				nox_xxx_modifSetItemAttrs_4E4990(v6, (int*)v0->modifiers);
 			}
 			if (*(uint32_t*)(v6 + 8) & 0x1000000 && nox_xxx_weaponInventoryEquipFlags_415820(v6) & 0x82) {
 				v8 = *(uint8_t**)(v6 + 736);
-				v8[1] = *(uint8_t*)(v0 + 48);
-				*v8 = *(uint8_t*)(v0 + 49);
+				v8[1] = v0->field_48;
+				*v8 = v0->field_49;
 			}
 			nox_xxx_aud_501960(283, v6, 0, 0);
 		}
-		v9 = *(uint32_t*)(v0 + 4);
+		v9 = v0->obj;
 		if (v9) {
 			if (*(uint8_t*)(v9 + 8) & 2) {
-				nox_xxx_delayedDeleteObject_4E5CC0(*(uint32_t*)(v0 + 4));
+				nox_xxx_delayedDeleteObject_4E5CC0(v0->obj);
 			}
 		}
-		*(uint32_t*)(v0 + 24) = 0;
-		*(uint32_t*)(v0 + 4) = v6;
+		v0->pending = 0;
+		v0->obj = v6;
 	}
 }
 
@@ -720,23 +720,23 @@ void sub_500510(const char* a1) {
 
 //----- (00506F30) --------------------------------------------------------
 void nox_xxx_voteUptate_506F30() {
-	uint32_t* result; // eax
-	uint32_t* v1;     // esi
+	nox_vote_t* result; // eax
+	nox_vote_t* v1;     // esi
 
-	result = *(uint32_t**)&dword_5d4594_1599656;
+	result = *(nox_vote_t**)&dword_5d4594_1599656;
 	if (dword_5d4594_1599656) {
 		do {
-			v1 = (uint32_t*)result[11];
-			switch (*result) {
+			v1 = result->next;
+			switch (result->kind) {
 			case 0:
 			case 1:
-				sub_506F80((int)result);
+				sub_506F80(result);
 				break;
 			case 2:
-				sub_507090((int)result);
+				sub_507090(result);
 				break;
 			case 3:
-				sub_507100((int)result);
+				sub_507100(result);
 				break;
 			default:
 				break;

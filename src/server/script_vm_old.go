@@ -1143,7 +1143,7 @@ func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) 
 	switch event {
 	case 14:
 		if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-			return alloc.GoString((*byte)(sd)), true
+			return alloc.GoString(&sd.Handlers[0][0]), true
 		}
 		return funcs[obj.ScriptPickup.Func].Name(), true
 	}
@@ -1156,17 +1156,17 @@ func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) 
 		switch event {
 		case 0:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 512))), true
+				return alloc.GoString(&sd.Handlers[4][0]), true
 			}
 			return funcs[ud[4]].Name(), true
 		case 1:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 256))), true
+				return alloc.GoString(&sd.Handlers[2][0]), true
 			}
 			return funcs[ud[6]].Name(), true
 		case 2:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 384))), true
+				return alloc.GoString(&sd.Handlers[3][0]), true
 			}
 			return funcs[ud[8]].Name(), true
 		}
@@ -1176,52 +1176,52 @@ func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) 
 		switch ns4.ObjectEvent(event) {
 		case ns4.EventEnemySighted:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 640))), true
+				return alloc.GoString(&sd.Handlers[5][0]), true
 			}
 			return funcs[ud.ScriptEnemySighted.Func].Name(), true
 		case ns4.EventLookingForEnemy:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 768))), true
+				return alloc.GoString(&sd.Handlers[6][0]), true
 			}
 			return funcs[ud.ScriptLookingForEnemy.Func].Name(), true
 		case ns4.EventDeath:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 896))), true
+				return alloc.GoString(&sd.Handlers[7][0]), true
 			}
 			return funcs[ud.ScriptDeath.Func].Name(), true
 		case ns4.EventChangeFocus:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1024))), true
+				return alloc.GoString(&sd.Handlers[8][0]), true
 			}
 			return funcs[ud.ScriptChangeFocus.Func].Name(), true
 		case ns4.EventIsHit:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1152))), true
+				return alloc.GoString(&sd.Handlers[9][0]), true
 			}
 			return funcs[ud.ScriptIsHit.Func].Name(), true
 		case ns4.EventRetreat:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1280))), true
+				return alloc.GoString(&sd.Handlers[10][0]), true
 			}
 			return funcs[ud.ScriptRetreat.Func].Name(), true
 		case ns4.EventCollision:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1408))), true
+				return alloc.GoString(&sd.Handlers[11][0]), true
 			}
 			return funcs[ud.ScriptCollision.Func].Name(), true
 		case ns4.EventEnemyHeard:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1536))), true
+				return alloc.GoString(&sd.Handlers[12][0]), true
 			}
 			return funcs[ud.ScriptHearEnemy.Func].Name(), true
 		case ns4.EventEndOfWaypoint:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1664))), true
+				return alloc.GoString(&sd.Handlers[13][0]), true
 			}
 			return funcs[ud.ScriptEndOfWaypoint.Func].Name(), true
 		case ns4.EventLostEnemy:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1792))), true
+				return alloc.GoString(&sd.Handlers[14][0]), true
 			}
 			return funcs[ud.ScriptLostEnemy.Func].Name(), true
 		}
@@ -1230,7 +1230,7 @@ func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) 
 		switch event {
 		case 12:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 128))), true
+				return alloc.GoString(&sd.Handlers[1][0]), true
 			}
 			cd := obj.CollideData
 			ind := *(*uint32)(unsafe.Add(cd, 4))
@@ -1242,22 +1242,22 @@ func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) 
 		switch event {
 		case 15:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 1920))), true
+				return alloc.GoString(&sd.Handlers[15][0]), true
 			}
 			return funcs[ud.FuncInd52].Name(), true
 		case 16:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 2048))), true
+				return alloc.GoString(&sd.Handlers[16][0]), true
 			}
 			return funcs[ud.FuncInd60].Name(), true
 		case 17:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 2304))), true
+				return alloc.GoString(&sd.Handlers[18][0]), true
 			}
 			return funcs[ud.FuncInd68].Name(), true
 		case 18:
 			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString((*byte)(unsafe.Add(sd, 2176))), true
+				return alloc.GoString(&sd.Handlers[17][0]), true
 			}
 			return funcs[ud.FuncInd76].Name(), true
 		}

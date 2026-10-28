@@ -1981,29 +1981,29 @@ int sub_5485B0(int a1, int a2) {
 
 //----- (00548630) --------------------------------------------------------
 void nox_xxx_collSysAddCollision_548630(int a1, unsigned int a2, float2* a3) {
-	int v3;       // esi
-	int v4;       // esi
-	uint32_t* v5; // eax
-	int v6;       // ecx
-	int* v7;      // eax
-	int v8;       // ecx
+	int v3;                // esi
+	int v4;                // esi
+	nox_collide_hit_t* v5; // eax
+	int v6;                // ecx
+	nox_collide_hit_t* v7; // eax
+	int v8;                // ecx
 
 	v3 = *(uint32_t*)(a1 + 36);
 	if (a2 > 6) {
 		v3 += *(uint32_t*)(a2 + 36);
 	}
 	v4 = v3 % 256;
-	v5 = *(uint32_t**)getMemAt(0x5D4594, 2490520 + 4 * v4);
+	v5 = *(nox_collide_hit_t**)getMemAt(0x5D4594, 2490520 + 4 * v4);
 	if (v5) {
 		while (1) {
-			v6 = v5[2];
-			if (v6 == a1 && v5[3] == a2) {
+			v6 = v5->obj1;
+			if (v6 == a1 && v5->obj2 == a2) {
 				break;
 			}
-			if (v6 == a2 && v5[3] == a1) {
+			if (v6 == a2 && v5->obj2 == a1) {
 				break;
 			}
-			v5 = (uint32_t*)*v5;
+			v5 = v5->next_bucket;
 			if (!v5) {
 				goto LABEL_9;
 			}
@@ -2011,33 +2011,33 @@ void nox_xxx_collSysAddCollision_548630(int a1, unsigned int a2, float2* a3) {
 		return;
 	}
 LABEL_9:
-	v7 = (int*)nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_hit_2491548);
+	v7 = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_hit_2491548);
 	if (v7) {
-		v7[2] = a1;
-		v7[3] = a2;
-		*((float2*)v7 + 2) = *a3;
-		v7[6] = v4;
-		*v7 = *getMemU32Ptr(0x5D4594, 2490520 + 4 * v4);
+		v7->obj1 = a1;
+		v7->obj2 = a2;
+		v7->normal = *a3;
+		v7->bucket = v4;
+		v7->next_bucket = *(nox_collide_hit_t**)getMemU32Ptr(0x5D4594, 2490520 + 4 * v4);
 		v8 = dword_5d4594_2491544;
-		*getMemU32Ptr(0x5D4594, 2490520 + 4 * v4) = v7;
-		v7[1] = v8;
-		dword_5d4594_2491544 = v7;
+		*getMemU32Ptr(0x5D4594, 2490520 + 4 * v4) = (uint32_t)v7;
+		v7->next = (nox_collide_hit_t*)v8;
+		dword_5d4594_2491544 = (uint32_t)v7;
 	}
 }
 
 //----- (005486D0) --------------------------------------------------------
 void nox_xxx_allocHitArray_5486D0() {
-	char* v0; // edx
-	int i;    // eax
+	char* v0;             // edx
+	nox_collide_hit_t* i; // eax
 
 	v0 = *(char**)&nox_alloc_hit_2491548;
 	if (!nox_alloc_hit_2491548) {
-		v0 = nox_new_alloc_class("Hit", 28, 1024);
+		v0 = nox_new_alloc_class("Hit", sizeof(nox_collide_hit_t), 1024);
 		nox_alloc_hit_2491548 = v0;
 		memset(getMemAt(0x5D4594, 2490520), 0, 0x400u);
 	}
-	for (i = dword_5d4594_2491544; i; i = *(uint32_t*)(i + 4)) {
-		*getMemU32Ptr(0x5D4594, 2490520 + 4 * *(uint32_t*)(i + 24)) = 0;
+	for (i = (nox_collide_hit_t*)dword_5d4594_2491544; i; i = i->next) {
+		*getMemU32Ptr(0x5D4594, 2490520 + 4 * i->bucket) = 0;
 	}
 	nox_alloc_class_free_all(v0);
 	dword_5d4594_2491544 = 0;
@@ -2045,37 +2045,37 @@ void nox_xxx_allocHitArray_5486D0() {
 
 //----- (00548740) --------------------------------------------------------
 void nox_xxx_collide_548740() {
-	int i;           // esi
-	unsigned int v1; // ecx
-	int v2;          // eax
-	float2 v3;       // [esp+4h] [ebp-8h]
+	nox_collide_hit_t* i; // esi
+	unsigned int v1;      // ecx
+	int v2;               // eax
+	float2 v3;            // [esp+4h] [ebp-8h]
 
-	for (i = dword_5d4594_2491544; i; i = *(uint32_t*)(i + 4)) {
-		v1 = *(uint32_t*)(i + 12);
+	for (i = (nox_collide_hit_t*)dword_5d4594_2491544; i; i = i->next) {
+		v1 = i->obj2;
 		if (v1 > 6 || !v1) {
-			(*(void (**)(uint32_t, unsigned int, int))(*(uint32_t*)(i + 8) + 696))(*(uint32_t*)(i + 8), v1, i + 16);
-			if (*(uint32_t*)(i + 12)) {
-				nox_xxx_collide_4FDF90(*(uint32_t*)(i + 8), *(uint32_t*)(i + 12));
+			(*(void (**)(uint32_t, unsigned int, int))(i->obj1 + 696))(i->obj1, v1, (int)&i->normal);
+			if (i->obj2) {
+				nox_xxx_collide_4FDF90(i->obj1, i->obj2);
 			}
 		}
-		v2 = *(uint32_t*)(i + 12);
+		v2 = i->obj2;
 		if (v2 == 6) {
-			(*(void (**)(uint32_t, uint32_t, uint32_t, int, int))(*(uint32_t*)(i + 8) + 716))(*(uint32_t*)(i + 8), 0, 0,
-																							  2, 12);
-			nox_xxx_unitHasCollideOrUpdateFn_537610(*(uint32_t*)(i + 8));
+			(*(void (**)(uint32_t, uint32_t, uint32_t, int, int))(i->obj1 + 716))(i->obj1, 0, 0,
+																				  2, 12);
+			nox_xxx_unitHasCollideOrUpdateFn_537610(i->obj1);
 		} else if (v2) {
-			v3.field_0 = -*(float*)(i + 16);
-			v3.field_4 = -*(float*)(i + 20);
-			(*(void (**)(uint32_t, uint32_t, float2*))(*(uint32_t*)(i + 12) + 696))(*(uint32_t*)(i + 12),
-																					*(uint32_t*)(i + 8), &v3);
-			nox_xxx_collide_4FDF90(*(uint32_t*)(i + 12), *(uint32_t*)(i + 8));
-			if (*(uint8_t*)(*(uint32_t*)(i + 8) + 16) & 8) {
-				nox_xxx_unitHasCollideOrUpdateFn_537610(*(uint32_t*)(i + 12));
-			} else if (*(uint8_t*)(*(uint32_t*)(i + 12) + 16) & 8) {
-				nox_xxx_unitHasCollideOrUpdateFn_537610(*(uint32_t*)(i + 8));
+			v3.field_0 = -i->normal.field_0;
+			v3.field_4 = -i->normal.field_4;
+			(*(void (**)(uint32_t, uint32_t, float2*))(i->obj2 + 696))(i->obj2,
+																	   i->obj1, &v3);
+			nox_xxx_collide_4FDF90(i->obj2, i->obj1);
+			if (*(uint8_t*)(i->obj1 + 16) & 8) {
+				nox_xxx_unitHasCollideOrUpdateFn_537610(i->obj2);
+			} else if (*(uint8_t*)(i->obj2 + 16) & 8) {
+				nox_xxx_unitHasCollideOrUpdateFn_537610(i->obj1);
 			}
 		}
-		nullsub_30(*(uint32_t*)(i + 8));
+		nullsub_30(i->obj1);
 	}
 }
 // 5485F0: using guessed type void  nullsub_30(uint32_t);
@@ -2348,7 +2348,7 @@ void nox_xxx_scriptDialog_548D30(nox_object_t* a1p, char a2) {
 }
 
 //----- (00549040) --------------------------------------------------------
-int nox_xxx_monsterLoadStrikeFn_549040(int a1, char* a2) {
+int nox_xxx_monsterLoadStrikeFn_549040(nox_monsterDef_t* a1, char* a2) {
 	const char* v3;    // esi
 	int v4;            // ebp
 	unsigned char* v5; // edi
@@ -2366,19 +2366,19 @@ int nox_xxx_monsterLoadStrikeFn_549040(int a1, char* a2) {
 					return 0;
 				}
 			}
-			*(uint32_t*)(a1 + 236) = *getMemU32Ptr(0x587000, 287100 + 8 * v4);
+			a1->meleeStrikeFunc = *(void**)getMemAt(0x587000, 287100 + 8 * v4);
 			return 1;
 		} else {
 			return 0;
 		}
 	} else {
-		*(uint32_t*)(a1 + 236) = 0;
+		a1->meleeStrikeFunc = 0;
 		return 1;
 	}
 }
 
 //----- (005490E0) --------------------------------------------------------
-int nox_xxx_monsterLoadDieFn_5490E0(int a1, char* a2) {
+int nox_xxx_monsterLoadDieFn_5490E0(nox_monsterDef_t* a1, char* a2) {
 	const char* v3;    // esi
 	int v4;            // ebp
 	unsigned char* v5; // edi
@@ -2396,19 +2396,19 @@ int nox_xxx_monsterLoadDieFn_5490E0(int a1, char* a2) {
 					return 0;
 				}
 			}
-			*(uint32_t*)(a1 + 228) = *getMemU32Ptr(0x587000, 287284 + 8 * v4);
+			a1->dieFunc = *(void**)getMemAt(0x587000, 287284 + 8 * v4);
 			return 1;
 		} else {
 			return 0;
 		}
 	} else {
-		*(uint32_t*)(a1 + 228) = 0;
+		a1->dieFunc = 0;
 		return 1;
 	}
 }
 
 //----- (00549180) --------------------------------------------------------
-int nox_xxx_monsterLoadDeadFn_549180(int a1, char* a2) {
+int nox_xxx_monsterLoadDeadFn_549180(nox_monsterDef_t* a1, char* a2) {
 	const char* v3;    // esi
 	int v4;            // ebp
 	unsigned char* v5; // edi
@@ -2426,13 +2426,13 @@ int nox_xxx_monsterLoadDeadFn_549180(int a1, char* a2) {
 					return 0;
 				}
 			}
-			*(uint32_t*)(a1 + 232) = *getMemU32Ptr(0x587000, 287196 + 8 * v4);
+			a1->deadFunc = *(void**)getMemAt(0x587000, 287196 + 8 * v4);
 			return 1;
 		} else {
 			return 0;
 		}
 	} else {
-		*(uint32_t*)(a1 + 232) = 0;
+		a1->deadFunc = 0;
 		return 1;
 	}
 }

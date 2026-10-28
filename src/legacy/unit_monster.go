@@ -2,7 +2,7 @@ package legacy
 
 /*
 #include "defs.h"
-void* nox_xxx_monsterDefByTT_517560(int a1);
+nox_monsterDef_t* nox_xxx_monsterDefByTT_517560(int a1);
 const char** nox_xxx_getDefaultSoundSet_424350(const char* a1);
 short nox_xxx_monsterAutoSpells_54C0C0(nox_object_t* a1p);
 */
@@ -30,7 +30,7 @@ func nox_xxx_monsterCreateFn_54C480(u *nox_object_t) {
 }
 
 func Nox_xxx_monsterDefByTT_517560(typ int) *server.MonsterDef {
-	return (*server.MonsterDef)(C.nox_xxx_monsterDefByTT_517560(C.int(typ)))
+	return (*server.MonsterDef)(unsafe.Pointer(C.nox_xxx_monsterDefByTT_517560(C.int(typ))))
 }
 
 func Nox_xxx_monsterAutoSpells_54C0C0(u *server.Object) {

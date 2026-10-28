@@ -258,7 +258,7 @@ func Nox_xxx_playerInitColors_461460(pl *server.Player) {
 }
 
 func Sub_425B30(a1 unsafe.Pointer, a2 ntype.PlayerInd) {
-	C.sub_425B30(a1, C.int(a2))
+	C.sub_425B30((*C.nox_player_team_t)(a1), C.int(a2))
 }
 
 func Sub_425A70(a1 int) unsafe.Pointer {

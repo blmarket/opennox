@@ -265,7 +265,7 @@ int sub_457010(int a1, wchar2_t* a2) {
 char* sub_457230(wchar2_t* a1) {
 	char* v1;       // ebp
 	char* result;   // eax
-	uint32_t* v3;   // esi
+	nox_playrlst_item_t* v3; // esi
 	char* v4;       // edi
 	char v5;        // al
 	uint32_t* v6;   // eax
@@ -275,16 +275,16 @@ char* sub_457230(wchar2_t* a1) {
 	v1 = sub_4165B0();
 	result = *(char**)&dword_5d4594_1045684;
 	if (dword_5d4594_1045684) {
-		v3 = calloc(1, 0x48u);
+		v3 = calloc(1, sizeof(nox_playrlst_item_t));
 		result = sub_418A40(a1);
 		v4 = result;
 		if (result) {
-			v3[15] = (unsigned char)result[57];
-			v3[17] = (unsigned char)result[56];
-			*((uint8_t*)v3 + 64) = sub_457120((int)result);
+			v3->field_60 = (unsigned char)result[57];
+			v3->field_68 = (unsigned char)result[56];
+			v3->field_64 = sub_457120((int)result);
 			sub_425770(v3);
 			nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 1045668), v3);
-			nox_wcscpy((wchar2_t*)v3 + 6, a1);
+			nox_wcscpy(v3->name, a1);
 			nox_wcscpy(v8, a1);
 			if (nox_common_gameFlags_check_40A5C0(96) || v1[52] & 0x60) {
 				v5 = v4[57];
@@ -300,7 +300,7 @@ char* sub_457230(wchar2_t* a1) {
 				}
 			}
 			v6 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10502);
-			result = (char*)nox_window_call_field_94((int)v6, 16397, (int)v8, *((unsigned char*)v3 + 64));
+			result = (char*)nox_window_call_field_94((int)v6, 16397, (int)v8, v3->field_64);
 		}
 	}
 	return result;

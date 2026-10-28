@@ -4471,7 +4471,7 @@ long long sub_4AEE30() {
 
 //----- (004B4860) --------------------------------------------------------
 int sub_4B4860(int a1, int a2, int a3, int a4) {
-	int v4;     // edi
+	nox_slider_data* v4; // edi
 	int v5;     // eax
 	int v7;     // eax
 	int v8;     // eax
@@ -4538,31 +4538,31 @@ int sub_4B4860(int a1, int a2, int a3, int a4) {
 			if (a4 != 2) {
 				return 1;
 			}
-			v13 = *(uint32_t*)(v4 + 12);
-			if (v13 >= *(int*)(v4 + 4) - 1) {
+			v13 = v4->value;
+			if (v13 >= (int)v4->max - 1) {
 				return 1;
 			}
 			v14 = v13 + 2;
-			*(uint32_t*)(v4 + 12) = v14;
+			v4->value = v14;
 			nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16393, a1, v14);
 			nox_window_setPos_46A9B0(
 				*(uint32_t**)(a1 + 400),
-				(long long)((double)(int)(*(uint32_t*)(v4 + 12) - *(uint32_t*)v4) * *(float*)(v4 + 8)), 0);
+				(long long)((double)(int)(v4->value - v4->min) * v4->scale), 0);
 			return 1;
 		case 205:
 			if (a4 != 2) {
 				return 1;
 			}
-			v11 = *(uint32_t*)(v4 + 12);
-			if (v11 <= *(int*)v4 + 1) {
+			v11 = v4->value;
+			if (v11 <= (int)v4->min + 1) {
 				return 1;
 			}
 			v12 = v11 - 2;
-			*(uint32_t*)(v4 + 12) = v12;
+			v4->value = v12;
 			nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16393, a1, v12);
 			nox_window_setPos_46A9B0(
 				*(uint32_t**)(a1 + 400),
-				(long long)((double)(int)(*(uint32_t*)(v4 + 12) - *(uint32_t*)v4) * *(float*)(v4 + 8)), 0);
+				(long long)((double)(int)(v4->value - v4->min) * v4->scale), 0);
 			return 1;
 		default:
 			return 0;
@@ -4574,7 +4574,7 @@ int sub_4B4860(int a1, int a2, int a3, int a4) {
 
 //----- (004B4BA0) --------------------------------------------------------
 int nox_xxx_wndScrollBoxDraw_4B4BA0(int a1, int a2, unsigned int a3, int a4) {
-	int v4;         // edi
+	nox_slider_data* v4; // edi
 	int v5;         // eax
 	int v7;         // eax
 	int v8;         // eax
@@ -4636,16 +4636,16 @@ int nox_xxx_wndScrollBoxDraw_4B4BA0(int a1, int a2, unsigned int a3, int a4) {
 			if (a4 != 2) {
 				return 1;
 			}
-			v11 = *(uint32_t*)(v4 + 12);
-			if (v11 >= *(int*)(v4 + 4) - 1) {
+			v11 = v4->value;
+			if (v11 >= (int)v4->max - 1) {
 				return 1;
 			}
 			v12 = v11 + 2;
-			*(uint32_t*)(v4 + 12) = v12;
+			v4->value = v12;
 			nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16393, a1, v12);
 			nox_window_setPos_46A9B0(
 				*(uint32_t**)(a1 + 400), 0,
-				(long long)((double)(int)(*(uint32_t*)(v4 + 4) - *(uint32_t*)(v4 + 12)) * *(float*)(v4 + 8)));
+				(long long)((double)(int)(v4->max - v4->value) * v4->scale));
 			return 1;
 		case 0xCBu:
 			if (a4 == 2) {
@@ -4656,16 +4656,16 @@ int nox_xxx_wndScrollBoxDraw_4B4BA0(int a1, int a2, unsigned int a3, int a4) {
 			if (a4 != 2) {
 				return 1;
 			}
-			v13 = *(uint32_t*)(v4 + 12);
-			if (v13 <= *(int*)v4 + 1) {
+			v13 = v4->value;
+			if (v13 <= (int)v4->min + 1) {
 				return 1;
 			}
 			v14 = v13 - 2;
-			*(uint32_t*)(v4 + 12) = v14;
+			v4->value = v14;
 			nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16393, a1, v14);
 			nox_window_setPos_46A9B0(
 				*(uint32_t**)(a1 + 400), 0,
-				(long long)((double)(int)(*(uint32_t*)(v4 + 4) - *(uint32_t*)(v4 + 12)) * *(float*)(v4 + 8)));
+				(long long)((double)(int)(v4->max - v4->value) * v4->scale));
 			return 1;
 		default:
 			return 0;
@@ -4681,8 +4681,9 @@ nox_window* nox_gui_newSlider_4B4EE0(int a1, int a2, int a3, int a4, int a5, int
 	int v9;        // ebp
 	uint32_t* v10; // edi
 	int v11;       // eax
-	double v12;    // st7
-	float* v13;    // edx
+	double v12;           // st7
+	nox_slider_data* v13; // edx
+	nox_slider_data* a8d = (nox_slider_data*)a8;
 
 	v8 = a7[2];
 	if (v8 & 0x10) {
@@ -4703,21 +4704,21 @@ nox_window* nox_gui_newSlider_4B4EE0(int a1, int a2, int a3, int a4, int a5, int
 		}
 		nox_gui_windowCopyDrawData_46AF80((int)v10, a7);
 		nox_xxx_wndScrollBoxButtonCreate_4B5640((int)v10, a2 | 0x100, (int)a7);
-		v11 = *(uint32_t*)a8;
-		if (*((uint32_t*)a8 + 1) == *(uint32_t*)a8) {
-			*((uint32_t*)a8 + 1) = v11 + 1;
+		v11 = a8d->min;
+		if (a8d->max == a8d->min) {
+			a8d->max = v11 + 1;
 		}
 		if (a7[2] & 0x10) {
-			v12 = (double)(a5 - 10) / (double)(int)(*((uint32_t*)a8 + 1) - v11);
+			v12 = (double)(a5 - 10) / (double)(int)(a8d->max - v11);
 		} else {
-			v12 = (double)(v9 - 10) / (double)(int)(*((uint32_t*)a8 + 1) - v11);
+			v12 = (double)(v9 - 10) / (double)(int)(a8d->max - v11);
 		}
-		a8[2] = v12;
-		v13 = (float*)calloc(1, 0x10u);
-		*v13 = *a8;
-		v13[1] = a8[1];
-		v13[2] = a8[2];
-		v13[3] = a8[3];
+		a8d->scale = v12;
+		v13 = (nox_slider_data*)calloc(1, sizeof(nox_slider_data));
+		v13->min = a8d->min;
+		v13->max = a8d->max;
+		v13->scale = a8d->scale;
+		v13->value = a8d->value;
 		v10[8] = v13;
 	}
 	return v10;
@@ -4726,7 +4727,7 @@ nox_window* nox_gui_newSlider_4B4EE0(int a1, int a2, int a3, int a4, int a5, int
 //----- (004B5010) --------------------------------------------------------
 int sub_4B5010(int a1, unsigned int a2, int a3, int a4) {
 	int v4;        // edi
-	int v5;        // esi
+	nox_slider_data* v5; // esi
 	int v6;        // esi
 	int v7;        // eax
 	int v8;        // eax
@@ -4744,20 +4745,20 @@ int sub_4B5010(int a1, unsigned int a2, int a3, int a4) {
 	v5 = *(uint32_t*)(a1 + 32);
 	if (a2 > 0x4000) {
 		if (a2 == 16394) {
-			if (a3 >= *(int*)v5 && a3 <= *(int*)(v5 + 4)) {
+			if (a3 >= (int)v5->min && a3 <= (int)v5->max) {
 				v17 = (double)a3;
-				*(uint32_t*)(v5 + 12) = a3;
-				nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), (long long)(v17 * *(float*)(v5 + 8)), 0);
+				v5->value = a3;
+				nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), (long long)(v17 * v5->scale), 0);
 			}
 		} else if (a2 == 16395) {
 			v14 = a3;
 			v15 = a4;
-			*(uint32_t*)v5 = a3;
-			*(uint32_t*)(v5 + 4) = v15;
+			v5->min = a3;
+			v5->max = v15;
 			v16 = *(uint32_t*)(v4 + 8) - 10;
-			*(uint32_t*)(v5 + 12) = v14;
+			v5->value = v14;
 			a3 = v15 - v14;
-			*(float*)(v5 + 8) = (double)v16 / (double)(v15 - v14);
+			v5->scale = (double)v16 / (double)(v15 - v14);
 			nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, 0);
 			return 0;
 		}
@@ -4768,27 +4769,27 @@ int sub_4B5010(int a1, unsigned int a2, int a3, int a4) {
 		nox_client_wndGetPosition_46AA60((uint32_t*)a1, &a3, &a1);
 		if (v10 < a3) {
 			nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, 0);
-			v11 = *(uint32_t*)v5;
-			*(uint32_t*)(v5 + 12) = v11;
-			nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, *(uint32_t*)(v5 + 12));
+			v11 = v5->min;
+			v5->value = v11;
+			nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, v5->value);
 			return 0;
 		}
 		v12 = *(uint32_t*)(v4 + 8);
 		if (v10 < v12 + a3) {
 			a4 = v10 - a3;
-			v13 = (long long)((double)(v10 - a3) / *(float*)(v5 + 8));
-			v11 = *(uint32_t*)(v5 + 4);
-			*(uint32_t*)(v5 + 12) = v13;
+			v13 = (long long)((double)(v10 - a3) / v5->scale);
+			v11 = v5->max;
+			v5->value = v13;
 			if ((int)v13 > v11) {
-				*(uint32_t*)(v5 + 12) = v11;
-				nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, *(uint32_t*)(v5 + 12));
+				v5->value = v11;
+				nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, v5->value);
 				return 0;
 			}
 		} else {
 			nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), v12 - *(uint32_t*)(*(uint32_t*)(v4 + 400) + 8), 0);
-			*(uint32_t*)(v5 + 12) = *(uint32_t*)(v5 + 4);
+			v5->value = v5->max;
 		}
-		nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, *(uint32_t*)(v5 + 12));
+		nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, v5->value);
 		return 0;
 	}
 	if (a2 == 2) {
@@ -4879,7 +4880,7 @@ int sub_4B52C0(int a1, int a2) {
 //----- (004B5320) --------------------------------------------------------
 int nox_xxx_wndScrollBoxProc_4B5320(int a1, unsigned int a2, int a3, unsigned int a4) {
 	int v4;           // edi
-	int v5;           // esi
+	nox_slider_data* v5; // esi
 	signed int v6;    // ebx
 	int v7;           // eax
 	long long v8;     // rax
@@ -4899,34 +4900,34 @@ int nox_xxx_wndScrollBoxProc_4B5320(int a1, unsigned int a2, int a3, unsigned in
 	v5 = *(uint32_t*)(a1 + 32);
 	if (a2 > 0x4007) {
 		if (a2 == 16394) {
-			if (a3 >= *(int*)v5) {
-				v18 = *(uint32_t*)(v5 + 4);
+			if (a3 >= (int)v5->min) {
+				v18 = v5->max;
 				if (a3 <= v18) {
 					v19 = v18 - a3;
-					*(uint32_t*)(v5 + 12) = a3;
+					v5->value = a3;
 					a3 = v19;
-					nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, (long long)((double)v19 * *(float*)(v5 + 8)));
+					nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, (long long)((double)v19 * v5->scale));
 				}
 			}
 		} else if (a2 == 16395) {
 			v14 = a4;
 			v15 = a3;
-			*(uint32_t*)(v5 + 4) = a4;
-			*(uint32_t*)v5 = v15;
+			v5->max = a4;
+			v5->min = v15;
 			a3 = v14 - v15;
 			v16 = *(uint32_t*)(v4 + 12);
-			*(uint32_t*)(v5 + 12) = v15;
+			v5->value = v15;
 			v17 = (double)a3;
 			a3 = v16 - 10;
-			*(float*)(v5 + 8) = (double)(v16 - 10) / v17;
-			nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, (long long)(v17 * *(float*)(v5 + 8)));
+			v5->scale = (double)(v16 - 10) / v17;
+			nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, (long long)(v17 * v5->scale));
 			return 0;
 		}
 		return 0;
 	}
 	switch (a2) {
 	case 0x4007u:
-		nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16396, a1, *(uint32_t*)(v5 + 12));
+		nox_window_call_field_94(*(uint32_t*)(a1 + 52), 16396, a1, v5->value);
 		return 0;
 	case 2u:
 		free(*(void**)(a1 + 32));
@@ -4954,22 +4955,22 @@ int nox_xxx_wndScrollBoxProc_4B5320(int a1, unsigned int a2, int a3, unsigned in
 		v7 = *(uint32_t*)(v4 + 12);
 		if (v6 < v7 + a3) {
 			a4 = v6 - a3;
-			v8 = (long long)((double)(v6 - a3) / *(float*)(v5 + 8));
-			v9 = *(uint32_t*)(v5 + 4);
-			*(uint32_t*)(v5 + 12) = v8;
+			v8 = (long long)((double)(v6 - a3) / v5->scale);
+			v9 = v5->max;
+			v5->value = v8;
 			if ((int)v8 > v9) {
-				*(uint32_t*)(v5 + 12) = v9;
+				v5->value = v9;
 			}
-			*(uint32_t*)(v5 + 12) = v9 - *(uint32_t*)(v5 + 12);
+			v5->value = v9 - v5->value;
 		} else {
 			nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, v7 - *(uint32_t*)(*(uint32_t*)(v4 + 400) + 12));
-			*(uint32_t*)(v5 + 12) = *(uint32_t*)v5;
+			v5->value = v5->min;
 		}
 	} else {
 		nox_window_setPos_46A9B0(*(uint32_t**)(v4 + 400), 0, 0);
-		*(uint32_t*)(v5 + 12) = *(uint32_t*)(v5 + 4);
+		v5->value = v5->max;
 	}
-	nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, *(uint32_t*)(v5 + 12));
+	nox_window_call_field_94(*(uint32_t*)(v4 + 52), 16393, v4, v5->value);
 	return 0;
 }
 
