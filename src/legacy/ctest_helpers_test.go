@@ -80,3 +80,27 @@ func ptrOf(p cmem) unsafe.Pointer {
 	}
 	return p.ptr(0)
 }
+
+// testMems are blocks of C memory, for results of their contents with the pointers into them as
+// (block, offset) values, which do not change with the addresses.
+type testMems []cmem
+
+func (s testMems) ref(v uint32) uint32 {
+	for i, m := range s {
+		if base := uint32(m.addr(0)); v >= base && v < base+uint32(len(m)) {
+			return 0xA0000000 | uint32(i)<<16 | (v - base)
+		}
+	}
+	return v
+}
+
+// words are the 32-bit words of the blocks, with the pointers into them as refs.
+func (s testMems) words() []uint32 {
+	var res []uint32
+	for _, m := range s {
+		for off := 0; off+4 <= len(m); off += 4 {
+			res = append(res, s.ref(m.u32(off)))
+		}
+	}
+	return res
+}
