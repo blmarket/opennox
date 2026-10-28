@@ -441,16 +441,6 @@ int sub_48D450() {
 	return result;
 }
 
-//----- (0048D4A0) --------------------------------------------------------
-int sub_48D4A0() {
-	int result; // eax
-
-	result = 0;
-	dword_5d4594_1197332 = 0;
-	dword_5d4594_1197336 = 0;
-	return result;
-}
-
 //----- (0048D4B0) --------------------------------------------------------
 int sub_48D4B0(int a1) {
 	int result; // eax
@@ -550,18 +540,6 @@ int sub_48D660() {
 	dword_5d4594_1197356 = v1;
 	dword_5d4594_1197352 = 0;
 	return v0;
-}
-
-//----- (0048D740) --------------------------------------------------------
-int sub_48D740() {
-	int result; // eax
-
-	nox_common_list_clear_425760(getMemAt(0x5D4594, 1197340));
-	result = 0;
-	dword_5d4594_1197352 = 0;
-	dword_5d4594_1197356 = 0;
-	*getMemU16Ptr(0x5D4594, 1197360) = 0;
-	return result;
 }
 
 //----- (0048D760) --------------------------------------------------------
@@ -2183,23 +2161,6 @@ void sub_495A20(int a1) {
 	}
 }
 
-//----- (00495A80) --------------------------------------------------------
-int sub_495A80(int a1) {
-	nox_friend_list_t* v1; // eax
-
-	v1 = *(nox_friend_list_t**)&dword_5d4594_1203864;
-	if (!dword_5d4594_1203864) {
-		return 0;
-	}
-	while (v1->net_code != a1) {
-		v1 = v1->next;
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (00495B50) --------------------------------------------------------
 void sub_495B50(void* a1p) {
 	uint32_t* a1 = a1p;
@@ -3267,9 +3228,6 @@ int sub_49C7A0() {
 	return result;
 }
 
-//----- (0049C810) --------------------------------------------------------
-int sub_49C810() { return dword_5d4594_1305680 != 0; }
-
 //----- (0049CA60) --------------------------------------------------------
 int sub_49CA60(int a1, int a2, int* a3, int a4) {
 	int v3;       // esi
@@ -3301,9 +3259,6 @@ int sub_49CA60(int a1, int a2, int* a3, int a4) {
 	return 1;
 }
 
-//----- (0049CB40) --------------------------------------------------------
-int sub_49CB40() { return dword_5d4594_1305684 != 0; }
-
 // Most probably borders with alpha
 //----- (0049CD30) --------------------------------------------------------
 void sub_49CD30(int xLeft, int yTop, int a3, int a4, int a5, int a6) {
@@ -3331,15 +3286,6 @@ void sub_49CD30(int xLeft, int yTop, int a3, int a4, int a5, int a6) {
 			}
 		}
 	}
-}
-
-//----- (0049F6D0) --------------------------------------------------------
-int sub_49F6D0(int a1) {
-	int result; // eax
-
-	result = nox_draw_curDrawData_3799572->flag_0;
-	nox_draw_curDrawData_3799572->flag_0 = a1;
-	return result;
 }
 
 //----- (0049F6F0) --------------------------------------------------------
@@ -3374,22 +3320,6 @@ int4* sub_49F780(int xLeft, int a2) {
 	}
 	return nox_client_copyRect_49F6F0(v2, nox_draw_curDrawData_3799572->clip.min_y, v3 - v2,
 									  nox_draw_curDrawData_3799572->clip.max_y - nox_draw_curDrawData_3799572->clip.min_y);
-}
-
-//----- (0049F7F0) --------------------------------------------------------
-void nox_xxx_wndDraw_49F7F0() {
-	if (!dword_5d4594_1305748) {
-		*getMemU32Ptr(0x5D4594, 1305772) = nox_draw_curDrawData_3799572->flag_0;
-		*getMemU32Ptr(0x5D4594, 1305756) = nox_draw_curDrawData_3799572->clip.min_x;
-		*getMemU32Ptr(0x5D4594, 1305760) = nox_draw_curDrawData_3799572->clip.min_y;
-		*getMemU32Ptr(0x5D4594, 1305764) = nox_draw_curDrawData_3799572->clip.max_x;
-		*getMemU32Ptr(0x5D4594, 1305768) = nox_draw_curDrawData_3799572->clip.max_y;
-		*getMemU32Ptr(0x5D4594, 1305732) = nox_draw_curDrawData_3799572->rect2.min_x;
-		*getMemU32Ptr(0x5D4594, 1305736) = nox_draw_curDrawData_3799572->rect2.min_y;
-		*getMemU32Ptr(0x5D4594, 1305740) = nox_draw_curDrawData_3799572->rect2.max_x;
-		*getMemU32Ptr(0x5D4594, 1305744) = nox_draw_curDrawData_3799572->rect2.max_y;
-		dword_5d4594_1305748 = 1;
-	}
 }
 
 //----- (0049F860) --------------------------------------------------------
@@ -3499,9 +3429,6 @@ int* sub_49FFA0(int a1) {
 	}
 	return result;
 }
-
-//----- (004A0020) --------------------------------------------------------
-char* sub_4A0020() { return &nox_gui_wol_servers_list; }
 
 //----- (004A0030) --------------------------------------------------------
 int nox_wol_servers_addResult_4A0030(nox_gui_server_ent_t* srv) {
@@ -3689,56 +3616,3 @@ int* sub_4A0390() {
 	return sub_4A0360();
 }
 
-//----- (004A0410) --------------------------------------------------------
-int sub_4A0410(const char* a1, short a2) {
-	int* v2; // edi
-
-	v2 = nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list);
-	if (!v2) {
-		return 1;
-	}
-	while (strcmp(a1, (const char*)v2 + 12) || a2 != *(uint16_t*)((char*)v2 + 109)) {
-		v2 = nox_common_list_getNextSafe_4258A0(v2);
-		if (!v2) {
-			return 1;
-		}
-	}
-	return 0;
-}
-
-//----- (004A0490) --------------------------------------------------------
-int* sub_4A0490(int a1) {
-	int* result; // eax
-
-	result = nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list);
-	if (!result) {
-		return 0;
-	}
-	while (result[9] != a1) {
-		result = nox_common_list_getNextSafe_4258A0(result);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
-//----- (004A04C0) --------------------------------------------------------
-int* sub_4A04C0(int a1) {
-	int v1;      // esi
-	int* result; // eax
-
-	v1 = 0;
-	result = nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list);
-	if (!result) {
-		return 0;
-	}
-	while (a1 != v1) {
-		++v1;
-		result = nox_common_list_getNextSafe_4258A0(result);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}

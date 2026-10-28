@@ -400,18 +400,6 @@ int sub_476E90() {
 	return 1;
 }
 
-//----- (00476F40) --------------------------------------------------------
-unsigned int nox_xxx_packetGetMarshall_476F40() {
-	unsigned int result; // eax
-
-	if (dword_5d4594_1096640) {
-		result = nox_xxx_netGetUnitCodeCli_578B00(*(int*)&dword_5d4594_1096640);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (00476FA0) --------------------------------------------------------
 void nox_xxx_clientEnumHover_476FA0() {
 	int4 v2; // [esp+10h] [ebp-10h]
@@ -589,9 +577,6 @@ void nox_xxx_cursorSetTooltip_4776B0(wchar2_t* a1) {
 	}
 }
 
-//----- (00478030) --------------------------------------------------------
-int sub_478030() { return dword_5d4594_1098624; }
-
 //----- (00478040) --------------------------------------------------------
 int sub_478040() {
 	short v2; // [esp+0h] [ebp-2h]
@@ -603,59 +588,6 @@ int sub_478040() {
 	nox_netlist_addToMsgListCli_40EBC0(31, 0, &v2, 2);
 	sub_467680();
 	return 1;
-}
-
-//----- (00478080) --------------------------------------------------------
-int sub_478080(int a1) {
-	char* v1;   // eax
-	int result; // eax
-
-	if (dword_5d4594_1098624 && (v1 = sub_4780A0(a1)) != 0) {
-		result = *(uint32_t*)v1;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004780A0) --------------------------------------------------------
-char* sub_4780A0(int a1) {
-	int v1;            // ebp
-	unsigned char* v2; // edi
-	int v3;            // esi
-	unsigned char* v4; // edx
-	int v5;            // eax
-	unsigned char* v6; // ecx
-
-	v1 = 0;
-	v2 = getMemAt(0x5D4594, 1098644);
-	while (1) {
-		v3 = 0;
-		v4 = v2;
-		do {
-			if (*((uint32_t*)v4 - 1)) {
-				v5 = 0;
-				v6 = v4;
-				while (*(uint32_t*)v6 != a1) {
-					++v5;
-					v6 += 4;
-					if (v5 >= 32) {
-						goto LABEL_7;
-					}
-				}
-				return (char*)getMemAt(0x5D4594, 1098636 + 140 * (v1 + 10 * v3));
-			}
-		LABEL_7:
-			++v3;
-			v4 += 1400;
-		} while (v3 < 6);
-		v2 += 140;
-		++v1;
-		if ((int)v2 < (int)getMemAt(0x5D4594, 1100044)) {
-			continue;
-		}
-		return 0;
-	}
 }
 
 //----- (00478110) --------------------------------------------------------
@@ -1259,21 +1191,6 @@ char* sub_479480(int a1) {
 	return result;
 }
 
-//----- (00479590) --------------------------------------------------------
-int sub_479590() { return dword_5d4594_1098628; }
-
-//----- (004795A0) --------------------------------------------------------
-void sub_4795A0(int a1) {
-	if (dword_5d4594_1098628 == 4) {
-		if (a1 != 4) {
-			sub_467680();
-		}
-		dword_5d4594_1098628 = a1;
-	} else {
-		dword_5d4594_1098628 = a1;
-	}
-}
-
 //----- (00479690) --------------------------------------------------------
 int sub_479690(int a1, short a2, short a3, int a4) {
 	int result; // eax
@@ -1311,9 +1228,6 @@ int sub_479700(short a1, char a2) {
 	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 5);
 }
 
-//----- (00479810) --------------------------------------------------------
-void sub_479810() { dword_5d4594_1098620 = 0; }
-
 //----- (00479820) --------------------------------------------------------
 int sub_479820(int a1, short a2) {
 	int result; // eax
@@ -1332,9 +1246,6 @@ int sub_479840(short a1) {
 	*(uint16_t*)&v2[2] = a1;
 	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
 }
-
-//----- (00479870) --------------------------------------------------------
-int sub_479870() { return dword_5d4594_1098628 == 2; }
 
 //----- (00479880) --------------------------------------------------------
 bool sub_479880(uint32_t* a1) { return nox_xxx_pointInRect_4281F0((int2*)a1, (int4*)getMemAt(0x5D4594, 1098380)); }
@@ -1529,9 +1440,6 @@ int sub_479D10() {
 	dword_5d4594_1123520 = 0;
 	return result;
 }
-
-//----- (0047A260) --------------------------------------------------------
-int sub_47A260() { return dword_5d4594_1123520; }
 
 //----- (0047D380) --------------------------------------------------------
 int sub_47D380(int a1, int a2) {
@@ -1889,9 +1797,6 @@ int* nox_xxx_edgeDraw_480EF0(int a1, int a2, int a3, int* a4, int* a5, int a6, i
 	}
 	return result;
 }
-
-//----- (00481410) --------------------------------------------------------
-void sub_481410() { nox_xxx_waypointCounterMB_587000_154948 = -1; }
 
 //----- (004815E0) --------------------------------------------------------
 char nox_xxx_tileDraw_4815E0(uint32_t* a1, int a2) {
@@ -4119,16 +4024,6 @@ int nox_thing_read_edge_485D40(nox_memfile* f, char* a2) {
 // 485EEB: variable 'v25' is possibly undefined
 // 485D40: using guessed type char var_20[32];
 
-//----- (00486060) --------------------------------------------------------
-int nox_xxx_tile_486060() {
-	int result; // eax
-
-	dword_5d4594_1193188 = 1;
-	result = 45 * dword_5d4594_3798804;
-	*getMemU32Ptr(0x973CE0, 376) = 45 * dword_5d4594_3798804 + (46 << getMemByte(0x973F18, 7696));
-	return result;
-}
-
 //----- (00486A10) --------------------------------------------------------
 unsigned int sub_486A10(int a1, void* a2) {
 	void* v2;            // eax
@@ -4347,15 +4242,6 @@ void sub_4870A0() {
 	}
 }
 
-//----- (004870E0) --------------------------------------------------------
-int* sub_4870E0(int* a1) {
-	int* result; // eax
-
-	result = nox_common_list_getFirstSafe_425890(*(int**)&dword_587000_155144);
-	*a1 = (int)result;
-	return result;
-}
-
 //----- (00487150) --------------------------------------------------------
 nox_audio_channel_t* sub_487150(int a1, const void* a2) {
 	int v2;                  // edi
@@ -4562,15 +4448,6 @@ int sub_4873C0(int a3) {
 	return 0;
 }
 
-//----- (004875B0) --------------------------------------------------------
-int* sub_4875B0(int* a1) {
-	int* result; // eax
-
-	result = nox_common_list_getFirstSafe_425890((int*)((uint32_t)dword_587000_155144 + 12));
-	*a1 = (int)result;
-	return result;
-}
-
 //----- (004875F0) --------------------------------------------------------
 int sub_4875F0() {
 	int* v0;    // edi
@@ -4599,21 +4476,6 @@ int sub_4875F0() {
 void sub_487680(void* lpMem) {
 	sub_4876A0((uint32_t**)lpMem);
 	sub_4872C0(lpMem);
-}
-
-//----- (004876A0) --------------------------------------------------------
-void* sub_4876A0(uint32_t** a1) {
-	void* result; // eax
-
-	++*(uint32_t*)((uint32_t)dword_587000_155144 + 24);
-	nox_common_list_remove_425920(a1);
-	result = (void*)(*(uint32_t*)((uint32_t)dword_587000_155144 + 24) - 1);
-	*(uint32_t*)((uint32_t)dword_587000_155144 + 24) = result;
-	if ((int)result < 0) {
-		result = *(void**)&dword_587000_155144;
-		*(uint32_t*)((uint32_t)dword_587000_155144 + 24) = 0;
-	}
-	return result;
 }
 
 //----- (00487750) --------------------------------------------------------

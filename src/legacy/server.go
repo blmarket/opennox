@@ -400,7 +400,7 @@ func Sub_502DF0() {
 	C.sub_502DF0()
 }
 func Sub_481410() {
-	C.sub_481410()
+	sub_481410()
 }
 func Sub_4D0550(a1 string) {
 	C.sub_4D0550(internCStr(a1))

@@ -137,7 +137,7 @@ int nox_wol_servers_addResult_4A0030(nox_gui_server_ent_t* srv);
 void nox_wol_servers_sortBtnHandler_4A0290(int id);
 int* sub_4A0360();
 int* sub_4A0390();
-int sub_4A0410(const char* a1, short a2);
+int sub_4A0410(char* a1, short a2);
 int* sub_4A0490(int a1);
 int* sub_4A04C0(int a1);
 nox_window* nox_new_window_from_file(char* cname, void* fnc);
