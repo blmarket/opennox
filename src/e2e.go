@@ -23,6 +23,7 @@ import (
 
 	"github.com/opennox/libs/client/keybind"
 	"github.com/opennox/libs/client/seat"
+	"github.com/opennox/libs/env"
 	"github.com/opennox/libs/log"
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/libs/types"
@@ -36,7 +37,14 @@ var (
 	e2eSlow     = os.Getenv("NOX_E2E_SLOW")
 	e2eOverride = os.Getenv("NOX_E2E_OVERRIDE") == "true"
 	e2eFailFast = os.Getenv("NOX_E2E_FAILFAST") != "false"
+	e2eFast     = os.Getenv("NOX_E2E_FAST") != "false"
 )
+
+// isE2EFast reports whether the E2E mode shortens fades, intros and GUI animations.
+// Setting NOX_E2E_FAST=false keeps the original timing, to compare runs with the original game.
+func isE2EFast() bool {
+	return env.IsE2E() && e2eFast
+}
 
 const e2eDefaultDelay = 15 * time.Millisecond
 

@@ -10,7 +10,7 @@ import (
 )
 
 func init() {
-	if env.IsDevMode() || env.IsE2E() {
+	if env.IsDevMode() || isE2EFast() {
 		gui.AnimSpeed = 5
 	}
 }
