@@ -254,23 +254,6 @@ void sub_51DD50(int a1, int a2, int a3, int a4) {
 	}
 }
 
-//----- (0051DE30) --------------------------------------------------------
-int sub_51DE30(uint32_t* a1, uint32_t* a2, uint32_t* a3) {
-	int v3;     // eax
-	int result; // eax
-
-	if (*(int*)&dword_5d4594_2487248 <= 0) {
-		return 0;
-	}
-	v3 = dword_5d4594_2487248 - 1;
-	dword_5d4594_2487248 = v3;
-	*a1 = *getMemU32Ptr(0x973F18, 16200 + 12 * v3);
-	*a2 = *getMemU32Ptr(0x973F18, 16204 + 12 * dword_5d4594_2487248);
-	result = 1;
-	*a3 = *getMemU32Ptr(0x973F18, 16208 + 12 * dword_5d4594_2487248);
-	return result;
-}
-
 //----- (0051DEA0) --------------------------------------------------------
 int nox_xxx_mapCountWallsMB_51DEA0(int a1) {
 	int result; // eax
@@ -2226,22 +2209,6 @@ long long nox_xxx_mapGenRoundFloatToPtr_520DF0(float2* a1, uint32_t* a2) {
 	}
 	result = (long long)(a1->field_4 * 0.030743772 + v3);
 	a2[1] = result;
-	return result;
-}
-
-//----- (00520E60) --------------------------------------------------------
-nox_mapgen_gridCell_t* sub_520E60(int2* a1) {
-	int v1;                        // eax
-	int v2;                        // ecx
-	nox_mapgen_gridCell_t* result; // eax
-
-	v1 = dword_5d4594_2487536 + a1->field_0;
-	v2 = dword_5d4594_2487536 + a1->field_4;
-	if (v1 < 0 || v1 >= *(int*)&dword_5d4594_2487540 || v2 < 0 || v2 >= *(int*)&dword_5d4594_2487540) {
-		result = 0;
-	} else {
-		result = &(*(nox_mapgen_gridCell_t***)&dword_5d4594_2487532)[v1][v2];
-	}
 	return result;
 }
 
@@ -6112,23 +6079,6 @@ int nox_xxx_mapGenPlacePrefabs_526830(int a1) {
 		v1 = v1->next;
 	} while (v1);
 	return 1;
-}
-
-//----- (005268F0) --------------------------------------------------------
-int sub_5268F0(const char* a1) {
-	int v1;                     // ebp
-	nox_mapgen_prefabName_t* i; // edi
-
-	v1 = 0;
-	if (*(int*)&dword_5d4594_2487676 <= 0) {
-		return -1;
-	}
-	for (i = *(nox_mapgen_prefabName_t**)&dword_5d4594_2487672; strcmp(i->name, a1); ++i) {
-		if (++v1 >= *(int*)&dword_5d4594_2487676) {
-			return -1;
-		}
-	}
-	return v1;
 }
 
 //----- (00526950) --------------------------------------------------------

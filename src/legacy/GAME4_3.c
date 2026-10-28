@@ -3173,22 +3173,6 @@ char nox_xxx_unitHasCollideOrUpdateFn_537610(nox_object_t* a1p) {
 }
 // 5485F0: using guessed type void  nullsub_30(uint32_t);
 
-//----- (00537700) --------------------------------------------------------
-nox_object_t* sub_537700() {
-	int result;   // eax
-	uint32_t* v1; // ecx
-
-	result = dword_5d4594_2488604;
-	v1 = (uint32_t*)(dword_5d4594_2488604 + 460);
-	dword_5d4594_2488604 = *(uint32_t*)(dword_5d4594_2488604 + 460);
-	if (!dword_5d4594_2488604) {
-		dword_5d4594_2488608 = 0;
-	}
-	*v1 = -1;
-	*(uint8_t*)(result + 464) &= 0xFEu;
-	return result;
-}
-
 //----- (00537770) --------------------------------------------------------
 void sub_537770(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -9149,26 +9133,6 @@ int nox_xxx_mapGenEdge_543EB0(int a1, int a2) {
 		}
 	}
 	return result;
-}
-
-//----- (00543FB0) --------------------------------------------------------
-int sub_543FB0(const char* a1) {
-	int v1;        // ebp
-	const char* i; // edi
-
-	if (!a1) {
-		return -1;
-	}
-	v1 = 0;
-	if (*(int*)&dword_5d4594_251572 <= 0) {
-		return -1;
-	}
-	for (i = (const char*)getMemAt(0x85B3FC, 28644); strcmp(i, a1); i += 60) {
-		if (++v1 >= *(int*)&dword_5d4594_251572) {
-			return -1;
-		}
-	}
-	return v1;
 }
 
 //----- (00544020) --------------------------------------------------------

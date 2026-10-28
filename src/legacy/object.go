@@ -404,13 +404,13 @@ func Sub_4ECFA0(a1 *server.Object) {
 	C.sub_4ECFA0(asObjectC(a1))
 }
 func Sub_511DE0(a1 *server.Object) {
-	C.sub_511DE0(asObjectC(a1))
+	sub_511DE0(asObjectC(a1))
 }
 func Sub_528990(a1 *server.Object) {
 	C.sub_528990(asObjectC(a1))
 }
 func Nox_xxx_unitNewAddShadow_4DA9A0(a1 *server.Object) {
-	C.nox_xxx_unitNewAddShadow_4DA9A0(asObjectC(a1))
+	nox_xxx_unitNewAddShadow_4DA9A0(asObjectC(a1))
 }
 func Nox_xxx_respawnAdd_4EC5E0(a1 *server.Object) {
 	C.nox_xxx_respawnAdd_4EC5E0(asObjectC(a1))
@@ -419,7 +419,7 @@ func Sub_5117F0(a1 *server.Object) {
 	C.sub_5117F0(asObjectC(a1))
 }
 func Nox_xxx_action_4DA9F0(a1 *server.Object) {
-	C.nox_xxx_action_4DA9F0(asObjectC(a1))
+	nox_xxx_action_4DA9F0(asObjectC(a1))
 }
 func Nox_xxx_unitPostCreateNotify_4E7F10(a1 *server.Object) {
 	C.nox_xxx_unitPostCreateNotify_4E7F10(asObjectC(a1))

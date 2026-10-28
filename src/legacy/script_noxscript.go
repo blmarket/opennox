@@ -117,7 +117,7 @@ func Sub_516570() {
 	C.sub_516570()
 }
 func Nox_xxx_script_511C50(a1 int) *server.Object {
-	return asObjectS(C.nox_xxx_script_511C50(C.int(a1)))
+	return asObjectS(nox_xxx_script_511C50(C.int(a1)))
 }
 func Nox_xxx_scriptPrepareFoundUnit_511D70(a1 *server.Object) {
 	C.nox_xxx_scriptPrepareFoundUnit_511D70(asObjectC(a1))

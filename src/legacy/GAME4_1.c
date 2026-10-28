@@ -1187,23 +1187,6 @@ int sub_50DE10() {
 	return result;
 }
 
-//----- (0050DE60) --------------------------------------------------------
-nox_monster_list_t* sub_50DE60(nox_object_t* a1) {
-	nox_monster_list_t* result; // eax
-
-	result = *(nox_monster_list_t**)&dword_5d4594_2386224;
-	if (!dword_5d4594_2386224) {
-		return 0;
-	}
-	while (result->obj != a1) {
-		result = result->next;
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (0050DE80) --------------------------------------------------------
 int sub_50DE80(int a1, float* a2) {
 	int v2;     // edi
@@ -1347,27 +1330,6 @@ void sub_50E140(int a1) {
 			*(uint32_t*)(v1 + 2196) = 0;
 		}
 	}
-}
-
-//----- (0050E1B0) --------------------------------------------------------
-int sub_50E1B0(nox_spawn_t* a1) {
-	int result; // eax
-	nox_spawn_t* v2; // ecx
-	nox_spawn_t* v3; // ecx
-
-	result = (int)a1;
-	v2 = a1->next;
-	if (v2) {
-		v2->prev = a1->prev;
-	}
-	v3 = a1->prev;
-	if (v3) {
-		result = (int)a1->next;
-		v3->next = (nox_spawn_t*)result;
-	} else {
-		dword_5d4594_2386212 = (uint32_t)a1->next;
-	}
-	return result;
 }
 
 //----- (0050E1E0) --------------------------------------------------------
@@ -2744,29 +2706,6 @@ signed int nox_xxx_updateSentryGlobe_510E60(int a1) {
 	return result;
 }
 
-//----- (00510FD0) --------------------------------------------------------
-uint32_t* nox_xxx_sentryUpdateList_510FD0(uint32_t* a1) {
-	uint32_t* result; // eax
-	int v2;           // ecx
-	int v3;           // ecx
-
-	result = a1;
-	if (a1[4] < 0) {
-		v2 = a1[125];
-		if (v2) {
-			*(uint32_t*)(v2 + 496) = a1[124];
-		} else {
-			dword_5d4594_2386564 = a1[124];
-		}
-		v3 = a1[124];
-		if (v3) {
-			*(uint32_t*)(v3 + 500) = a1[125];
-		}
-	}
-	a1[4] &= 0x7FFFFFFFu;
-	return result;
-}
-
 //----- (00511020) --------------------------------------------------------
 void nox_xxx_sentry_511020(int a1, int a2) {
 	int v2; // eax
@@ -3103,46 +3042,6 @@ int nox_xxx_updateObjectsVelocity_5118A0(float step) {
 	return result;
 }
 
-//----- (00511C50) --------------------------------------------------------
-nox_object_t* nox_xxx_script_511C50(int a1) {
-	uint32_t* v1; // esi
-
-	if (dword_587000_237036) {
-		sub_511D20();
-	}
-	v1 = *(uint32_t**)getMemAt(0x5D4594, 2386820);
-	if (!*getMemU32Ptr(0x5D4594, 2386820)) {
-		return 0;
-	}
-	while (*(uint8_t*)(*v1 + 16) & 0x20 || *(uint32_t*)(*v1 + 44) != a1) {
-		v1 = (uint32_t*)v1[2];
-		if (!v1) {
-			return 0;
-		}
-	}
-	sub_511CE0(getMemAt(0x5D4594, 2386820), (int)v1);
-	sub_511CB0(getMemAt(0x5D4594, 2386820), (int)v1);
-	return *v1;
-}
-
-//----- (00511D20) --------------------------------------------------------
-int sub_511D20() {
-	unsigned char* v0; // esi
-	int result;        // eax
-
-	v0 = getMemAt(0x5D4594, 2386628);
-	*getMemU32Ptr(0x5D4594, 2386820) = 0;
-	*getMemU32Ptr(0x5D4594, 2386824) = 0;
-	*getMemU32Ptr(0x5D4594, 2386620) = 0;
-	*getMemU32Ptr(0x5D4594, 2386624) = 0;
-	do {
-		result = sub_511CB0(getMemAt(0x5D4594, 2386620), (int)v0);
-		v0 += 12;
-	} while ((int)v0 < (int)getMemAt(0x5D4594, 2386820));
-	dword_587000_237036 = 0;
-	return result;
-}
-
 //----- (00511D70) --------------------------------------------------------
 int nox_xxx_scriptPrepareFoundUnit_511D70(nox_object_t* obj) {
 	int a1 = obj;
@@ -3174,50 +3073,6 @@ int sub_511DC0() {
 		return 0;
 	}
 	*getMemU32Ptr(0x5D4594, 2386620) = *(uint32_t*)(*getMemU32Ptr(0x5D4594, 2386620) + 8);
-	return result;
-}
-
-//----- (00511DE0) --------------------------------------------------------
-int sub_511DE0(nox_object_t* a1) {
-	int result;   // eax
-	uint32_t* v2; // esi
-
-	result = dword_587000_237036;
-	if (!dword_587000_237036) {
-		v2 = *(uint32_t**)getMemAt(0x5D4594, 2386820);
-		if (*getMemU32Ptr(0x5D4594, 2386820)) {
-			result = a1;
-			while (*v2 != a1) {
-				v2 = (uint32_t*)v2[2];
-				if (!v2) {
-					return result;
-				}
-			}
-			sub_511CE0(getMemAt(0x5D4594, 2386820), (int)v2);
-			result = sub_511CB0(getMemAt(0x5D4594, 2386620), (int)v2);
-		}
-	}
-	return result;
-}
-
-//----- (00511E20) --------------------------------------------------------
-int sub_511E20() {
-	int result; // eax
-	int v1;     // esi
-	int v2;     // edi
-
-	result = dword_587000_237036;
-	if (!dword_587000_237036) {
-		v1 = *getMemU32Ptr(0x5D4594, 2386820);
-		if (*getMemU32Ptr(0x5D4594, 2386820)) {
-			do {
-				v2 = *(uint32_t*)(v1 + 8);
-				sub_511CE0(getMemAt(0x5D4594, 2386820), v1);
-				result = sub_511CB0(getMemAt(0x5D4594, 2386620), v1);
-				v1 = v2;
-			} while (v2);
-		}
-	}
 	return result;
 }
 
@@ -3857,23 +3712,6 @@ int nox_xxx_monsterList_517520() {
 	}
 	nox_xxx_monsterListFree_5174F0();
 	return 0;
-}
-
-//----- (00517560) --------------------------------------------------------
-nox_monsterDef_t* nox_xxx_monsterDefByTT_517560(int a1) {
-	nox_monsterDef_t* result; // eax
-
-	result = nox_monsterBin_head_2386924;
-	if (!nox_monsterBin_head_2386924) {
-		return 0;
-	}
-	while (result->typeInd != a1) {
-		result = result->next;
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
 }
 
 //----- (00518040) --------------------------------------------------------
@@ -4808,22 +4646,6 @@ int nox_xxx_tileCheckImage_51D540(int a1) {
 	} else {
 		*getMemU32Ptr(0x973F18, 35912) = a1;
 		result = 1;
-	}
-	return result;
-}
-
-//----- (0051D570) --------------------------------------------------------
-int nox_xxx_tileCheckImageVari_51D570(int a1) {
-	int result; // eax
-
-	int ind = *getMemU32Ptr(0x973F18, 35912);
-	nox_tileDef_t* p = &nox_tile_defs_arr[ind];
-	if (a1 <= p->field_52 * p->field_53 - 1) {
-		dword_5d4594_3835348 = a1;
-		result = 1;
-	} else {
-		dword_5d4594_3835348 = 0;
-		result = 0;
 	}
 	return result;
 }

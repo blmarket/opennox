@@ -5027,23 +5027,6 @@ uint32_t* sub_504290(char a1, char a2) {
 	return (uint32_t*)result;
 }
 
-//----- (005042F0) --------------------------------------------------------
-uint32_t* nox_xxx_cliWallGet_5042F0(int a1, int a2) {
-	nox_dblLinkedList* result; // eax
-
-	result = dword_5d4594_1599532;
-	if (!dword_5d4594_1599532) {
-		return 0;
-	}
-	while (((nox_wall_t*)result->value)->x != a1 || ((nox_wall_t*)result->value)->y != a2) {
-		result = result->next;
-		if (!result) {
-			return 0;
-		}
-	}
-	return (uint32_t*)result;
-}
-
 //----- (00504330) --------------------------------------------------------
 int sub_504330(int a1, int a2) {
 	nox_dblLinkedList* v2; // edi
@@ -5801,27 +5784,6 @@ void sub_5067B0(nox_vote_t* a1) {
 			sub_507190(255, 0);
 		}
 	}
-}
-
-//----- (00506810) --------------------------------------------------------
-int sub_506810(nox_vote_t* a1) {
-	int result;     // eax
-	nox_vote_t* v2; // ecx
-	nox_vote_t* v3; // ecx
-
-	result = (int)a1;
-	v2 = a1->next;
-	if (v2) {
-		v2->prev = a1->prev;
-	}
-	v3 = a1->prev;
-	if (v3) {
-		result = (int)a1->next;
-		v3->next = (nox_vote_t*)result;
-	} else {
-		dword_5d4594_1599656 = (uint32_t)a1->next;
-	}
-	return result;
 }
 
 //----- (00506840) --------------------------------------------------------

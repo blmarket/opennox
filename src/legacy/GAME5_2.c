@@ -348,25 +348,6 @@ int sub_56F510(int a1) {
 	return 1;
 }
 
-//----- (0056F590) --------------------------------------------------------
-nox_protection_t* sub_56F590(int a1) {
-	nox_protection_t* result; // eax
-
-	result = *(nox_protection_t**)&dword_5d4594_2516344;
-	if (dword_5d4594_2516344) {
-		while (result->key != (a1 ^ dword_5d4594_2516348)) {
-			result = result->next;
-			if (!result) {
-				nullsub_31(1);
-				return 0;
-			}
-		}
-	} else {
-		nullsub_31(1);
-		return 0;
-	}
-	return result;
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056F5C0) --------------------------------------------------------
@@ -431,50 +412,8 @@ int nox_xxx_protectData_56F5C0() {
 }
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056F6F0) --------------------------------------------------------
-nox_protection_t* sub_56F6F0(int a1) {
-	nox_protection_t* result; // eax
-	int v2;                   // ecx
-
-	result = *(nox_protection_t**)&dword_5d4594_2516344;
-	v2 = 0;
-	if (dword_5d4594_2516344) {
-		while (v2 != a1) {
-			result = result->next;
-			++v2;
-			if (!result) {
-				nullsub_31(1);
-				return 0;
-			}
-		}
-	} else {
-		nullsub_31(1);
-		return 0;
-	}
-	return result;
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056F720) --------------------------------------------------------
-void sub_56F720(nox_protection_t* a1, nox_protection_t* a2) {
-	int v2; // edx
-	int v3; // esi
-
-	if (!a1 || !a2) {
-		nullsub_31(1);
-		return;
-	}
-	v2 = a1->key;
-	v3 = a1->value;
-	a1->key = a2->key;
-	a1->value = a2->value;
-	a2->key = v2;
-	a2->value = v3;
-	++*getMemU32Ptr(0x5D4594, 2516360);
-	if (!dword_5d4594_2516348) {
-		nullsub_31(1);
-	}
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056F780) --------------------------------------------------------
@@ -646,19 +585,6 @@ uint32_t* sub_56FA40(int a1, float a2) {
 	return result;
 }
 
-//----- (0056FB00) --------------------------------------------------------
-int sub_56FB00(int* a1, unsigned int a2, int a3) {
-	nox_protection_t* v3; // esi
-
-	if (a3 >= 657757279) {
-		v3 = sub_56F590(a3);
-		if (v3 && (dword_5d4594_2516348 ^ nox_xxx_protectionStringCRCLen_56FAE0(a1, a2)) == v3->value) {
-			return 1;
-		}
-		nullsub_31(1);
-	}
-	return 0;
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056FB60) --------------------------------------------------------

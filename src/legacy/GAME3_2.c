@@ -1155,24 +1155,6 @@ int nox_xxx_mapSelectFirst_4D0E00() {
 }
 // 4D0E3E: variable 'v2' is possibly undefined
 
-//----- (004D0F30) --------------------------------------------------------
-void sub_4D0F30() {
-	int v0;            // ecx
-	unsigned char* v1; // eax
-
-	v0 = dword_5d4594_1548476;
-	dword_5d4594_1548480 = 1000;
-	if (dword_5d4594_1548476 > 0) {
-		v1 = getMemAt(0x5D4594, 1525160);
-		do {
-			*((uint32_t*)v1 - 1) = 0;
-			*(uint32_t*)v1 = 0;
-			v1 += 32;
-			--v0;
-		} while (v0);
-	}
-}
-
 //----- (004D0F60) --------------------------------------------------------
 char* nox_xxx_getQuestMapFile_4D0F60() // quest setup 2
 {
@@ -5041,52 +5023,6 @@ nox_object_t* nox_xxx_getNextPlayerUnit_4DA7F0(const nox_object_t* obj) {
 		}
 	}
 	return *((uint32_t*)v1 + 514);
-}
-
-//----- (004DA9A0) --------------------------------------------------------
-uint32_t* nox_xxx_unitNewAddShadow_4DA9A0(nox_object_t* a1p) {
-	uint32_t* a1 = a1p;
-	uint32_t* result; // eax
-	int v2;           // ecx
-
-	result = a1;
-	v2 = a1[4];
-	if (!(v2 & 0x410000)) {
-		a1[118] = 0;
-		a1[4] = v2 | 0x10000;
-		a1[117] = dword_5d4594_1556856;
-		if (dword_5d4594_1556856) {
-			*(uint32_t*)(dword_5d4594_1556856 + 472) = a1;
-		}
-		dword_5d4594_1556856 = a1;
-	}
-	return result;
-}
-
-//----- (004DA9F0) --------------------------------------------------------
-uint32_t* nox_xxx_action_4DA9F0(nox_object_t* a1p) {
-	uint32_t* a1 = a1p;
-	uint32_t* result; // eax
-	int v2;           // ecx
-	int v3;           // ecx
-	int v4;           // ecx
-
-	result = a1;
-	v2 = a1[4];
-	if (v2 & 0x10000) {
-		a1[4] = v2 & 0xFFFEFFFF;
-		v3 = a1[118];
-		if (v3) {
-			*(uint32_t*)(v3 + 468) = a1[117];
-		} else {
-			dword_5d4594_1556856 = a1[117];
-		}
-		v4 = a1[117];
-		if (v4) {
-			*(uint32_t*)(v4 + 472) = a1[118];
-		}
-	}
-	return result;
 }
 
 //----- (004DC550) --------------------------------------------------------

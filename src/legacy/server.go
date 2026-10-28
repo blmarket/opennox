@@ -47,7 +47,6 @@ void sub_4139C0();
 int sub_4DCF20();
 int sub_4E76C0();
 bool sub_57B140();
-nox_object_t* sub_537700();
 
 void nox_xxx_updateUnits_51B100_D();
 */
@@ -229,7 +228,7 @@ func Sub_548B60() {
 	C.sub_548B60()
 }
 func Sub_537700() *server.Object {
-	return asObjectS(C.sub_537700())
+	return asObjectS(sub_537700())
 }
 func Nox_xxx_collide_548740() {
 	C.nox_xxx_collide_548740()
@@ -475,7 +474,7 @@ func Sub_4ECFE0() {
 	C.sub_4ECFE0()
 }
 func Sub_511E20() {
-	C.sub_511E20()
+	sub_511E20()
 }
 func Sub_516F30() {
 	C.sub_516F30()

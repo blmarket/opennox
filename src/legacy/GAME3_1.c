@@ -2703,20 +2703,6 @@ int sub_4C1B50(int a1) {
 	return result;
 }
 
-//----- (004C1BC0) --------------------------------------------------------
-int sub_4C1BC0(int a1) {
-	unsigned int v1; // edx
-	int result;      // eax
-
-	result = dword_5d4594_1320964;
-	if (dword_5d4594_1320964) {
-		result = a1;
-		dword_5d4594_1320944 = *(uint8_t*)(a1 + 2) & 1;
-		LOBYTE(v1) = *(uint8_t*)(a1 + 2);
-		dword_5d4594_1320948 = (v1 >> 1) & 1;
-	}
-	return result;
-}
 // 4C1BDC: variable 'v1' is possibly undefined
 
 //----- (004C1BF0) --------------------------------------------------------
@@ -2735,30 +2721,6 @@ int nox_xxx_prepareP2PTrade_4C1BF0() {
 			nox_window_call_field_94((int)v2, 16385, v1 + 4704, 0);
 			v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1320940, 3703);
 			result = nox_window_call_field_94((int)v3, 16385, (int)getMemAt(0x5D4594, 1319844), 0);
-		}
-	}
-	return result;
-}
-
-//----- (004C1CA0) --------------------------------------------------------
-int sub_4C1CA0(int a1) {
-	int result; // eax
-
-	*getMemU32Ptr(0x587000, 184448) = a1;
-	if (a1 == 3) {
-		nox_xxx_wndSetIcon_46AE60(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321020));
-		sub_46AEC0(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321016));
-		result = nox_xxx_wndSetIconLit_46AEA0(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321016));
-	} else if (a1 == 4) {
-		nox_xxx_wndSetIcon_46AE60(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321028));
-		sub_46AEC0(*(int*)&dword_5d4594_1321040, *(int*)&dword_5d4594_1321024);
-		result = nox_xxx_wndSetIconLit_46AEA0(*(int*)&dword_5d4594_1321040, *(int*)&dword_5d4594_1321024);
-	} else {
-		result = a1 - 5;
-		if (a1 == 5) {
-			nox_xxx_wndSetIcon_46AE60(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321012));
-			sub_46AEC0(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321008));
-			result = nox_xxx_wndSetIconLit_46AEA0(*(int*)&dword_5d4594_1321040, *getMemIntPtr(0x5D4594, 1321008));
 		}
 	}
 	return result;
