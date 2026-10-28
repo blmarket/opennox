@@ -335,11 +335,12 @@ func TestProtections(t *testing.T) {
 	for i, p := range ps {
 		p.set32(0, uint32(657757279+i)^0x1234)
 	}
+	ps[0].set32(4, 0x1234^uint32(ctest_nox_xxx_protectionStringCRCLen_56FAE0(data.ptr(0), 7)))
 	ps[1].set32(4, 0x1234^uint32(ctest_nox_xxx_protectionStringCRCLen_56FAE0(data.ptr(0), 7)))
 	for _, a3 := range []int32{657757278, 657757279, 657757280, 657757281, 657757282} {
 		res = append(res, ctest_sub_56FB00(data.ptr(0), 7, a3), ctest_sub_56FB00(data.ptr(0), 6, a3))
 	}
-	require.Equal(t, "8f24e357e6bbe7969beb410dee9436fe653580b9", hashResults(res...))
+	require.Equal(t, "1f592b959c5a420ff9df369bef2041fa49182f43", hashResults(res...))
 }
 
 func TestPlayerIcons(t *testing.T) {
