@@ -2609,52 +2609,6 @@ int sub_511250(int a1, float* a2) {
 	return nox_netlist_addToMsgListCli_40EBC0(a1, 1, v7, 9);
 }
 
-//----- (00511660) --------------------------------------------------------
-int nox_xxx_unitSetDecayTime_511660(nox_object_t* a1p, int a2) {
-	uint32_t* a1 = a1p;
-	int result;      // eax
-	unsigned int v3; // edx
-	int v4;          // ecx
-	int v5;          // eax
-	int v6;          // eax
-
-	result = a1[4];
-	if (!(result & 0x10000)) {
-		if (result & 0x400000) {
-			nox_xxx_decay_5116F0((int)a1);
-		}
-		v3 = gameFrame() + a2;
-		v4 = 0;
-		a1[34] = gameFrame() + a2;
-		v5 = dword_5d4594_2386576;
-		if (dword_5d4594_2386576) {
-			do {
-				if (v3 < *(int*)(v5 + 136)) {
-					break;
-				}
-				v4 = v5;
-				v5 = *(uint32_t*)(v5 + 468);
-			} while (v5);
-		}
-		if (v4) {
-			*(uint32_t*)(v4 + 468) = a1;
-			if (!v5) {
-				v6 = a1[4];
-				a1[117] = 0;
-				result = v6 | 0x400000;
-				a1[4] = result;
-				return result;
-			}
-		} else {
-			dword_5d4594_2386576 = a1;
-		}
-		a1[117] = v5;
-		result = a1[4] | 0x400000;
-		a1[4] = result;
-	}
-	return result;
-}
-
 //----- (00511750) --------------------------------------------------------
 void nox_xxx_decay_511750() {
 	uint32_t* v0; // esi

@@ -1361,56 +1361,6 @@ LABEL_9:
 	return result;
 }
 
-//----- (004E4DE0) --------------------------------------------------------
-int sub_4E4DE0() {
-	int v0;            // edi
-	unsigned char* v1; // esi
-	int result;        // eax
-
-	if (*getMemU32Ptr(0x5D4594, 1565508)) {
-		nox_free_alloc_class(*(void**)getMemAt(0x5D4594, 1565508));
-	}
-	*getMemU32Ptr(0x5D4594, 1565508) = 0;
-	memset(getMemAt(0x5D4594, 1565524), 0, 0x40u);
-	memset(getMemAt(0x5D4594, 1565124), 0, 384);
-	dword_5d4594_1565512 = 0;
-	dword_5d4594_1565516 = 0;
-	v0 = 0;
-	v1 = getMemAt(0x5D4594, 1565124);
-	do {
-		v1[1] = 2;
-		*v1 = 1;
-		v1[2] = nox_xxx_rateGet_40A6C0();
-		result = sub_4E4E50(v0);
-		v1 += 12;
-		++v0;
-	} while ((int)v1 < (int)getMemAt(0x5D4594, 1565508));
-	return result;
-}
-
-//----- (004E4E50) --------------------------------------------------------
-int sub_4E4E50(int a1) {
-	unsigned int v1;   // esi
-	unsigned char v2;  // bl
-	unsigned char* v3; // ecx
-	int result;        // eax
-
-	v1 = 1;
-	if (dword_5d4594_2650652 == 1) {
-		v1 = nox_xxx_rateGet_40A6C0();
-	}
-	v2 = getMemByte(0x5D4594, 1565125 + 12 * a1);
-	v3 = getMemAt(0x5D4594, 1565124 + 12 * a1);
-	if (v2 > 2u) {
-		*((uint32_t*)v3 + 2) = *v3 * (v2 - 1) * (gameFPS() / v1);
-	} else {
-		*((uint32_t*)v3 + 2) = 0;
-	}
-	result = v2 * *v3 * (gameFPS() / v1);
-	*((uint32_t*)v3 + 1) = result;
-	return result;
-}
-
 //----- (004E4ED0) --------------------------------------------------------
 int sub_4E4ED0() {
 	int result; // eax
