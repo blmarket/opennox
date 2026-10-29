@@ -1574,29 +1574,6 @@ int* nox_xxx_TODOsomeCallingMeleeAttack_531B40(int a1, int a2) {
 	return result;
 }
 
-//----- (00531C10) --------------------------------------------------------
-int* sub_531C10(int a1, int a2) {
-	int* v2;     // eax
-	int* v3;     // eax
-	int* result; // eax
-
-	v2 = nox_xxx_monsterPushAction_50A260(a1, 60);
-	if (v2) {
-		v2[1] = a2;
-	}
-	v3 = nox_xxx_monsterPushAction_50A260(a1, 42);
-	if (v3) {
-		v3[1] = a2;
-	}
-	result = nox_xxx_monsterPushAction_50A260(a1, 7);
-	if (result) {
-		result[1] = *(uint32_t*)(a2 + 56);
-		result[2] = *(uint32_t*)(a2 + 60);
-		result[3] = a2;
-	}
-	return result;
-}
-
 //----- (00531C60) --------------------------------------------------------
 int* nox_xxx_monsterAction_531C60(int a1, int a2) {
 	int v2;      // ebx

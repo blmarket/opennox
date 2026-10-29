@@ -616,31 +616,6 @@ LABEL_27:
 }
 // 545C60: using guessed type int var_80[32];
 
-//----- (00545DA0) --------------------------------------------------------
-int sub_545DA0(int a1) {
-	uint32_t* v1; // edi
-	int* v2;      // ebx
-	int* v3;      // eax
-
-	v1 = *(uint32_t**)(a1 + 748);
-	if (!v1[97] || gameFrame() - v1[101] >= (unsigned int)(3 * gameFPS())) {
-		return 0;
-	}
-	nox_xxx_monsterPushAction_50A260(a1, 59);
-	nox_xxx_monsterPushAction_50A260(a1, 56);
-	v2 = nox_xxx_monsterPushAction_50A260(a1, 1);
-	if (v2) {
-		v2[1] = gameFrame() + nox_common_randomInt_415FA0((int)gameFPS(), 2 * gameFPS());
-	}
-	v3 = nox_xxx_monsterPushAction_50A260(a1, 25);
-	if (v3) {
-		v3[1] = v1[99];
-		v3[2] = v1[100];
-	}
-	v1[97] = 0;
-	return 1;
-}
-
 //----- (00546010) --------------------------------------------------------
 int* nox_xxx_mobActionGuard_546010(int a1) {
 	int v1;          // ebp
@@ -1016,29 +991,6 @@ void nox_xxx_mobAction_5469B0(nox_object_t* a1p) {
 					nox_xxx_aud_501960(*(uint32_t*)(v3 + 16), a1, 0, 0);
 				}
 			}
-		}
-	}
-}
-
-//----- (005471B0) --------------------------------------------------------
-void nox_xxx_monsterPopAttackActions_5471B0(int a1) {
-	int v1; // esi
-	v1 = *(uint32_t*)(a1 + 748);
-	while (1) {
-		switch (*(uint32_t*)(v1 + 24 * (*(char*)(v1 + 544) + 23))) {
-		case 0x10:
-		case 0x11:
-		case 0x12:
-		case 0x13:
-		case 0x14:
-		case 0x19:
-		case 0x1A:
-		case 0x1B:
-		case 0x1C:
-			nox_xxx_monsterPopAction_50A160(a1);
-			break;
-		default:
-			return;
 		}
 	}
 }
