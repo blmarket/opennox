@@ -41,7 +41,9 @@ func TestGameGetters(t *testing.T) {
 				tables.set32(i, []uint32{0, 0x10, 0x17F0, 0x400}[r.IntN(4)])
 			}
 		}
-		vals.set32(3520-3452, s.Frame()-uint32(r.IntN(3000)))
+		// (A frame of 20 seconds ago, or about.)
+		fps := s.TickRate()
+		vals.set32(3520-3452, s.Frame()-[]uint32{0, 19 * fps, 20*fps - 1, 20 * fps, 20*fps + 1, uint32(r.IntN(3000))}[r.IntN(6)])
 		// Lists (of allowed and banned users) at 371364 and 371500: empty (of the head), or of
 		// an item.
 		var items testMems
@@ -127,5 +129,5 @@ func TestGameGetters(t *testing.T) {
 		}
 		res = append(res, ret, vals.clone(), []byte(sl), tables.clone())
 	}
-	require.Equal(t, "3b7f7fdc16aa6959bfc3ace990698407fbc16df5", hashResults(res...))
+	require.Equal(t, "96a30a7866dcf3932dfd8e4bcf265b9055339a64", hashResults(res...))
 }
