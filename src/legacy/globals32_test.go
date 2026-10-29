@@ -90,7 +90,7 @@ func TestNetReplace(t *testing.T) {
 			for i := range data {
 				data[i] = uint8(r.Uint32())
 			}
-			data[0] = []uint8{7, 8, 49, 50, 51}[r.IntN(5)]
+			data[0] = []uint8{7, 8, 49, 50, 51, 0x87, 0xD2}[r.IntN(7)]
 			var a4 int32
 			if r.IntN(2) == 0 {
 				a4 = obj.addr(0)
@@ -112,5 +112,5 @@ func TestNetReplace(t *testing.T) {
 		}
 		res = append(res, ret, sent, net.seqs.clone(), obj.u32(148))
 	}
-	require.Equal(t, "3df1a45c474cba3e3877a0f58fd03668a54430d7", hashResults(res...))
+	require.Equal(t, "9190ffa63f726e858e82409404f6557fa65ece7d", hashResults(res...))
 }
