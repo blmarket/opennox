@@ -19,6 +19,8 @@ func TestNetRatesFlags(t *testing.T) {
 	flags := cmemmap(0x5D4594, 1567740, 6*256).restored(t)
 	rate := cmemmap(0x587000, 4728, 4).restored(t)
 	flag := cvar(ctestvar_dword_5d4594_2650652()).restored(t)
+	// (Of the values next to the rates and sequences.)
+	guards := []cmem{cmemmap(0x5D4594, 1565120, 4).restored(t), cmemmap(0x5D4594, 1565588, 4).restored(t)}
 	var res []any
 	for seed := uint64(0); seed < 1500; seed++ {
 		r := newTestRand(seed)
@@ -36,6 +38,10 @@ func TestNetRatesFlags(t *testing.T) {
 		for i := range flags {
 			flags[i] = uint8(r.Uint32())
 		}
+		for _, g := range guards {
+			g.set32(0, r.Uint32())
+		}
+		cls := net.cls.u32(0)
 		u := testUnit(t, r)
 		ud := cmemAt(unsafe.Pointer(uintptr(u.u32(748))), 400)
 		a1 := int32(r.IntN(32))
@@ -48,6 +54,9 @@ func TestNetRatesFlags(t *testing.T) {
 		case 2:
 			// (Of an owner, at 508, of a player or not.)
 			owner := testUnit(t, r)
+			if r.IntN(4) == 0 {
+				owner.set32(8, []uint32{1, r.Uint32()}[r.IntN(2)])
+			}
 			obj := u
 			obj.set32(508, []uint32{0, uint32(owner.addr(0))}[r.IntN(2)])
 			p := obj.ptr(0)
@@ -64,7 +73,10 @@ func TestNetRatesFlags(t *testing.T) {
 		default:
 			ret = ctest_sub_4E4EF0()
 		}
-		res = append(res, ret, ud[48], rates.clone(), flags.clone(), net.sent(), net.seqs.clone())
+		res = append(res, ret, ud[48], rates.clone(), flags.clone(), net.sent(), net.seqs.clone(), net.cls.u32(0) == cls)
+		for _, g := range guards {
+			res = append(res, g.u32(0))
+		}
 	}
-	require.Equal(t, "058aef224d0b8335ccfaedb13fc427a87cfa30f6", hashResults(res...))
+	require.Equal(t, "eaabb36c3c1d3051b984134968dd7dde7afdbf92", hashResults(res...))
 }
