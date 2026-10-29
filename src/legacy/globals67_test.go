@@ -48,6 +48,8 @@ func TestTeamsPlayersFlags(t *testing.T) {
 		}
 	})
 	spell := cmemmap(0x5D4594, 1047916, 16).restored(t)
+	// (And the byte before it.)
+	before := cmemmap(0x5D4594, 1047915, 1).restored(t)
 	// Tables (of names of flags and values, and of angles of directions, of -1 to 1 around 230072):
 	// not loaded for the tests.
 	flagNames := []string{"Alpha", "Beta", "Gamma"}
@@ -68,12 +70,13 @@ func TestTeamsPlayersFlags(t *testing.T) {
 			noxflags.UnsetEngine(noxflags.EngineNoRendering)
 		}
 		noxflags.UnsetGamePlay(noxflags.GetGamePlay())
-		noxflags.SetGamePlay(noxflags.GameplayFlag([]uint32{0, 4, 5, 2}[r.IntN(4)]))
+		noxflags.SetGamePlay(noxflags.GameplayFlag([]uint32{0, 1, 4, 5, 2}[r.IntN(5)]))
 		keys = keys[:0]
 		for i := range spell {
 			spell[i] = uint8(r.Uint32())
 		}
-		spell.set32(0, []uint32{0, 0, 1, r.Uint32()}[r.IntN(4)])
+		spell.set32(0, []uint32{0, 0, 1, 0x1000000, r.Uint32()}[r.IntN(5)])
+		before[0] = uint8(r.Uint32())
 		for i := 0; i < len(flagNames); i++ {
 			table.set32(8*i+4, r.Uint32())
 		}
@@ -89,6 +92,8 @@ func TestTeamsPlayersFlags(t *testing.T) {
 			pi.set8(2064, []uint8{uint8(i), uint8(i), 31}[r.IntN(3)])
 			pi.set32(3680, []uint32{0, 1, 0x20, 0x21, r.Uint32()}[r.IntN(5)])
 			pi.set32(2056, 0)
+			// (And the byte before the unit.)
+			pi.set8(2055, uint8(r.Uint32()))
 			if r.IntN(4) != 0 {
 				unit := newObject(t)
 				unit.set32(8, 4)
@@ -206,5 +211,5 @@ func TestTeamsPlayersFlags(t *testing.T) {
 			res = append(res, m[56], exactRef(objs, m.u32(72)))
 		}
 	}
-	require.Equal(t, "28f863d1a80ebf5a2728fd16180b9192888c52dd", hashResults(res...))
+	require.Equal(t, "b8ccc8672c6625404482ac1da49ac16c385ec732", hashResults(res...))
 }
