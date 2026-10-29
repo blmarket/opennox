@@ -24,7 +24,7 @@ func Nox_xxx_sysopGetPass_40A630() string {
 	return GoWString(nox_xxx_sysopGetPass_40A630())
 }
 func Sub_4D0D70() int {
-	return int(C.sub_4D0D70())
+	return int(sub_4D0D70())
 }
 func Nox_xxx_getServerSubFlags_409E60() uint32 {
 	return uint32(nox_xxx_getServerSubFlags_409E60())
@@ -54,5 +54,5 @@ func Sub_489FF0(a1 int, a2 int, a3 unsafe.Pointer) {
 	sub_489FF0(C.int(a1), C.int(a2), a3)
 }
 func Sub_4D0DE0(a1 uint32) int {
-	return int(C.sub_4D0DE0(C.int(a1)))
+	return int(sub_4D0DE0(C.int(a1)))
 }

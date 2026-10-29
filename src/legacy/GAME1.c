@@ -684,12 +684,6 @@ char* sub_413890() {
 	return (char*)getMemAt(0x5D4594, 251636);
 }
 
-//----- (004138E0) --------------------------------------------------------
-void sub_4138E0(int a1) {
-	*getMemU32Ptr(0x5D4594, 251740) = nox_xxx_checkGameFlagPause_413A50();
-	sub_413A00(1);
-}
-
 //----- (00413900) --------------------------------------------------------
 void sub_413900(int a1) {
 	if (!nox_video_inFadeTransition_44E0D0()) {

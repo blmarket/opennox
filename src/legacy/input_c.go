@@ -197,7 +197,7 @@ func Sub_45D870() {
 	C.sub_45D870()
 }
 func Nox_xxx_sprite_4C3220(a1 *client.Drawable) int {
-	return int(C.nox_xxx_sprite_4C3220((*nox_drawable)(a1.C())))
+	return int(nox_xxx_sprite_4C3220((*nox_drawable)(a1.C())))
 }
 func Nox_xxx_wnd_46C2A0(a1 *gui.Window) int {
 	return int(nox_xxx_wnd_46C2A0((*nox_window)(a1.C())))

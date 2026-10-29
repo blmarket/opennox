@@ -4968,12 +4968,6 @@ void nox_client_invokeSpellSlot_45DA50(int a1) {
 	}
 }
 
-//----- (0045DAD0) --------------------------------------------------------
-void nox_xxx_clientStoreLastButton_45DAD0(int a1) {
-	*getMemU32Ptr(0x587000, 133484) = a1;
-	*getMemU32Ptr(0x5D4594, 1049540) = gameFrame();
-}
-
 //----- (0045DAF0) --------------------------------------------------------
 int nox_xxx_clientSendAbil_45DAF0(int a1) {
 	int result; // eax

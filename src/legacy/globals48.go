@@ -59,5 +59,5 @@ func sub_526D50(a1 C.int) C.int {
 
 //export sub_5239B0
 func sub_5239B0(a1 C.int) C.int {
-	return C.sub_523960(sub_523970(a1))
+	return sub_523960(sub_523970(a1))
 }

@@ -3204,29 +3204,6 @@ void nox_xxx_cliSummonOnDieOrBanish_4C3140(int a1, void* a2) {
 	}
 }
 
-//----- (004C31D0) --------------------------------------------------------
-char* sub_4C31D0(int a1) {
-	int v1;            // eax
-	unsigned char* v2; // ecx
-
-	v1 = 0;
-	v2 = getMemAt(0x5D4594, 1321052);
-	while (!*((uint32_t*)v2 + 2) || *(uint32_t*)v2 != a1) {
-		v2 += 32;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x5D4594, 1321180)) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 1321052 + 32 * v1);
-}
-
-//----- (004C3220) --------------------------------------------------------
-int nox_xxx_sprite_4C3220(nox_drawable* a1) { return sub_4C31D0(*(uint32_t*)((uint32_t)a1 + 128)) != 0; }
-
-//----- (004C3260) --------------------------------------------------------
-int sub_4C3260() { return sub_4C2D60() != 0; }
-
 //----- (004C32A0) --------------------------------------------------------
 int nox_xxx_spriteDrawCircleMB_4C32A0(int a1, int a2, int a3, int a4) {
 	unsigned char* v4; // ebx

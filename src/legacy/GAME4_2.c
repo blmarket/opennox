@@ -3452,9 +3452,6 @@ void nox_xxx_sendArrowTrapFX_5238A0(float* a1, char a2) {
 	nox_xxx_netSendFxAllCli_523030((float2*)a1, v5, 6);
 }
 
-//----- (00523960) --------------------------------------------------------
-int sub_523960(int a1) { return *getMemU32Ptr(0x587000, 254952 + 4 * a1); }
-
 //----- (00523A10) --------------------------------------------------------
 int sub_523A10(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	double v2;  // st7

@@ -122,9 +122,6 @@ int nox_sprintAddrPort_43BC80(const char* addr, unsigned short port, char* dst) 
 	return nox_sprintf(dst, "%s:%d", addr, port);
 }
 
-//----- (0043BDB0) --------------------------------------------------------
-int sub_43BDB0() { return *getMemU32Ptr(0x5D4594, 815092); }
-
 //----- (0043C650) --------------------------------------------------------
 int sub_43C650() {
 	long long v0;    // kr00_8
@@ -510,9 +507,6 @@ void nox_xxx_quitDialogYes_445B20() {
 	sub_445C40();
 }
 // 445B20: using guessed type int nox_xxx_quitDialogYes_445B20();
-
-//----- (00445BA0) --------------------------------------------------------
-void sub_445BA0() { sub_413A00(0); }
 
 //----- (00445C20) --------------------------------------------------------
 void sub_445C20() {

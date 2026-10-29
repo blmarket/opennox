@@ -965,14 +965,6 @@ FILE* nox_xxx_loadMapCycle_4D0A30() {
 }
 // 4D0BF1: variable 'v13' is possibly undefined
 
-//----- (004D0D70) --------------------------------------------------------
-int sub_4D0D70() {
-	return *getMemU32Ptr(0x5D4594, 1548484) || nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING);
-}
-
-//----- (004D0DE0) --------------------------------------------------------
-int sub_4D0DE0(int a1) { return *getMemU32Ptr(0x5D4594, 1548452 + 4 * sub_4D0D50(a1)); }
-
 //----- (004D0E00) --------------------------------------------------------
 int nox_xxx_mapSelectFirst_4D0E00() {
 	int* i;             // ebp

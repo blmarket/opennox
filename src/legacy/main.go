@@ -52,7 +52,7 @@ func Sub_4D11A0() {
 }
 
 func Sub_431370() int {
-	return int(C.sub_431370())
+	return int(sub_431370())
 }
 
 func Nox_xxx_tileAlloc_410F60_init() int {
