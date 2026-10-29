@@ -432,26 +432,6 @@ int nox_thing_read_FLOR_411540(nox_memfile* f, uint8_t* a2) {
 // 411618: variable 'v29' is possibly undefined
 // 411540: using guessed type char var_20[32];
 
-//----- (004117E0) --------------------------------------------------------
-int nox_xxx_checkFacade_4117E0(nox_tileDef_t* tile) {
-	const char* v1;    // eax
-	unsigned char* v2; // edi
-
-	v1 = *(const char**)getMemAt(0x587000, 26488);
-	if (!*getMemU32Ptr(0x587000, 26488)) {
-		return 0;
-	}
-	v2 = getMemAt(0x587000, 26488);
-	while (strcmp(v1, &tile->name[0])) {
-		v1 = (const char*)*((uint32_t*)v2 + 1);
-		v2 += 4;
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 // 411850: using guessed type char var_20[32];
 
 //----- (00411A90) --------------------------------------------------------

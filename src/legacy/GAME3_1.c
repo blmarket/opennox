@@ -3717,27 +3717,6 @@ LABEL_A:
 // 4C4AD0: variable 'v35' is possibly undefined
 // 4C4AD0: variable 'v34' is possibly undefined
 
-//----- (004C4EC0) --------------------------------------------------------
-char sub_4C4EC0(uint32_t* a1, int a2) {
-	int v3; // ecx
-	int v4; // eax
-	int v5; // ecx
-
-	if (*getMemU32Ptr(0x852978, 8) && nox_client_drawable_testBuff_4356C0(*getMemIntPtr(0x852978, 8), 21)) {
-		return -1;
-	}
-	v3 = *(uint32_t*)(a2 + 12) - a1[8] / 2 - a1[4];
-	v4 = *(uint32_t*)(a2 + 16) - a1[9] / 2 - a1[5];
-	v5 = 128 - ((v3 * v3 + v4 * v4) << 7) / *getMemU32Ptr(0x587000, 185464);
-	if (v5 < 0) {
-		return 0;
-	}
-	if (v5 > 128) {
-		LOBYTE(v5) = -128;
-	}
-	return v5;
-}
-
 //----- (004C4F40) --------------------------------------------------------
 short nox_xxx_drawShinySpot_4C4F40(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	uint32_t* a1 = vp;

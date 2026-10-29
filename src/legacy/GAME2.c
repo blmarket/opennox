@@ -926,26 +926,6 @@ int sub_451F30(int a1, int a2) {
 	return result;
 }
 
-//----- (00452010) --------------------------------------------------------
-int sub_452010() {
-	unsigned char* v0; // esi
-	int v1;            // ebx
-	int v2;            // edi
-
-	v0 = getMemAt(0x5D4594, 839892);
-	v1 = 6;
-	do {
-		v2 = 10;
-		do {
-			nox_common_list_clear_425760(v0);
-			v0 += 12;
-			--v2;
-		} while (v2);
-		--v1;
-	} while (v1);
-	return ++*getMemU32Ptr(0x5D4594, 1045444);
-}
-
 //----- (00452050) --------------------------------------------------------
 void sub_452050(uint32_t* a1) {
 	uint32_t* v1;      // esi
