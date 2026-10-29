@@ -483,7 +483,7 @@ func Nox_xxx_playerBotCreate_4FA700(u *server.Object) {
 	C.nox_xxx_playerBotCreate_4FA700(asObjectC(u))
 }
 func Sub_4F7950(u *server.Object) {
-	C.sub_4F7950(asObjectC(u))
+	sub_4F7950(asObjectC(u))
 }
 func Sub_4E5BF0(a1 bool) {
 	C.sub_4E5BF0(C.int(bool2int(a1)))

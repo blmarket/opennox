@@ -1122,28 +1122,6 @@ int nox_xxx_XFerRewardMarker_4F74D0(int* a1) {
 }
 // 4F74D0: using guessed type char var_100[256];
 
-//----- (004F7950) --------------------------------------------------------
-void sub_4F7950(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;  // ebp
-	int v2;  // edi
-	int* v3; // esi
-
-	v1 = *(uint32_t*)(a1 + 748);
-	v2 = 3;
-	v3 = (int*)(v1 + 168);
-	do {
-		if (*v3) {
-			nox_xxx_delayedDeleteObject_4E5CC0(*v3);
-		}
-		*v3 = 0;
-		++v3;
-		--v2;
-	} while (v2);
-	*(uint8_t*)(v1 + 181) = 0;
-	*(uint8_t*)(v1 + 180) = 0;
-}
-
 //----- (004F79A0) --------------------------------------------------------
 void nox_xxx_playerSetCustomWP_4F79A0(int a1, int a2, int a3) {
 	int v3;    // esi

@@ -4105,30 +4105,6 @@ void set_bitmask_flags_from_plus_separated_names_423930(const char* input, uint3
 	}
 }
 
-//----- (004240F0) --------------------------------------------------------
-int sub_4240F0(int a1, const char* a2, int a3) {
-	const char* v3;    // esi
-	int v4;            // ebp
-	unsigned char* v5; // edi
-
-	v3 = *(const char**)getMemAt(0x587000, 64704);
-	v4 = 0;
-	if (!*getMemU32Ptr(0x587000, 64704)) {
-		return 0;
-	}
-	v5 = getMemAt(0x587000, 64704);
-	while (strcmp(a2, v3)) {
-		v3 = (const char*)*((uint32_t*)v5 + 2);
-		v5 += 8;
-		++v4;
-		if (!v3) {
-			return 0;
-		}
-	}
-	*(uint32_t*)(*getMemU32Ptr(0x587000, 64708 + 8 * v4) + a1) = a3;
-	return 1;
-}
-
 //----- (00424170) --------------------------------------------------------
 int nox_xxx_parseSoundSetBin_424170(char* a1) {
 	FILE* v2;                   // ebp
@@ -4162,29 +4138,6 @@ int nox_xxx_parseSoundSetBin_424170(char* a1) {
 	}
 	nox_binfile_close_408D90(v2);
 	return 1;
-}
-
-//----- (00424D80) --------------------------------------------------------
-int nox_xxx_abilityNameToN_424D80(const char* a1) {
-	const char* v1;    // ecx
-	int v2;            // ebp
-	unsigned char* v3; // edi
-
-	v1 = *(const char**)getMemAt(0x587000, 69736);
-	v2 = 0;
-	if (!*getMemU32Ptr(0x587000, 69736)) {
-		return 0;
-	}
-	v3 = getMemAt(0x587000, 69736);
-	while (strcmp(v1, a1)) {
-		v1 = (const char*)*((uint32_t*)v3 + 1);
-		v3 += 4;
-		++v2;
-		if (!v1) {
-			return 0;
-		}
-	}
-	return v2;
 }
 
 // 424FE7: variable 'v34' is possibly undefined
