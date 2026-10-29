@@ -39,7 +39,7 @@ func TestInterestingIds(t *testing.T) {
 			}
 			unit := newObject(t)
 			unit.set32(4, r.Uint32())
-			unit.set32(8, []uint32{4, 4, 4, 0}[r.IntN(4)])
+			unit.set32(8, []uint32{4, 4, 4, 0, 1}[r.IntN(5)])
 			unit.set32(36, r.Uint32())
 			ud := newCmem(t, 280)
 			for off := 248; off < 264; off += 4 {
@@ -79,5 +79,5 @@ func TestInterestingIds(t *testing.T) {
 		}
 		res = append(res, ret, settings.u32(0), updated.u32(0), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "1c6554f1c4f02b0a66d00a6d909f7e2ea9816c6e", hashResults(res...))
+	require.Equal(t, "b455b4dd7f5c0d86076c1389b166a4e59792da4e", hashResults(res...))
 }
