@@ -7254,23 +7254,6 @@ int sub_53F830(int a1, int a2) {
 	return 1;
 }
 
-//----- (0053F8E0) --------------------------------------------------------
-int nox_xxx_useByNetCode_53F8E0(int a1, int a2) {
-	int result; // eax
-
-	if (!a2) {
-		return 1;
-	}
-	if (!*(uint32_t*)(a2 + 732)) {
-		return 1;
-	}
-	result = sub_419E60(a1);
-	if (result != 1) {
-		result = (*(int (**)(int, int))(a2 + 732))(a1, a2);
-	}
-	return result;
-}
-
 //----- (0053F930) --------------------------------------------------------
 int sub_53F930(int a1, int a2) {
 	int v2;     // ebx

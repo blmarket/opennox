@@ -3594,23 +3594,3 @@ int sub_51D8F0(float2* a1) {
 	return result;
 }
 
-//----- (0051D9C0) --------------------------------------------------------
-int sub_51D9C0(int a1, int a2, int a3, int a4, int a5) {
-	int result; // eax
-
-	if (a1 - 1 <= 0 || a1 >= 127 || a2 - 1 <= 0 || a2 >= 127) {
-		return 0;
-	}
-	if (a3 <= a4) {
-		if (46 - a3 <= a4) {
-			result = sub_51DA70(a1, a2, a5, 2, 0);
-		} else {
-			result = sub_51DA70(a1 - 1, a2, a5, 1, 0);
-		}
-	} else if (46 - a3 <= a4) {
-		result = sub_51DA70(a1, a2, a5, 1, 0);
-	} else {
-		result = sub_51DA70(a1, a2 - 1, a5, 2, 0);
-	}
-	return result;
-}
