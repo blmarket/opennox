@@ -115,32 +115,6 @@ nox_gui_animation* nox_wnd_xxx_1522608 = 0;
 void* nox_gui_itemAmount_item_1319256 = 0;
 void* nox_gui_itemAmount_dialog_1319228 = 0;
 
-//----- (004B9470) --------------------------------------------------------
-int sub_4B9470(const char** a1) {
-	const char* v1;    // esi
-	int v2;            // edx
-	unsigned char* v3; // edi
-
-	if (!a1) {
-		return 0;
-	}
-	v1 = *(const char**)getMemAt(0x587000, 177488);
-	v2 = 0;
-	if (!*getMemU32Ptr(0x587000, 177488)) {
-		return 0;
-	}
-	v3 = getMemAt(0x587000, 177488);
-	while (strcmp(*a1, v1)) {
-		v1 = (const char*)*((uint32_t*)v3 + 2);
-		v3 += 8;
-		++v2;
-		if (!v1) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 177492 + 8 * v2);
-}
-
 //----- (004B94E0) --------------------------------------------------------
 int sub_4B94E0(nox_drawable* dr) {
 	int a1 = dr;
@@ -2901,26 +2875,6 @@ int nox_xxx_wndSummonProc_4C2B10(uint32_t* a1, unsigned int a2, unsigned int a3)
 	return 0;
 }
 
-//----- (004C2BF0) --------------------------------------------------------
-int* sub_4C2BF0() {
-	int* v0;     // edx
-	int* result; // eax
-	int v2;      // ecx
-
-	v0 = getMemIntPtr(0x5D4594, 1321180);
-	do {
-		result = v0;
-		v2 = 2;
-		do {
-			*result = 0;
-			result += 2;
-			--v2;
-		} while (v2);
-		++v0;
-	} while ((int)v0 < (int)getMemAt(0x5D4594, 1321188));
-	return result;
-}
-
 //----- (004C2C20) --------------------------------------------------------
 int sub_4C2C20(uint32_t* a1, int a2, unsigned int a3) {
 	wchar2_t* v3; // eax
@@ -2999,28 +2953,6 @@ int sub_4C2EF0(int a1) {
 	v3 = -((v1 & 2) != 0);
 	LOBYTE(v3) = v3 & 0xFE;
 	return v3 + 4;
-}
-
-//----- (004C2F20) --------------------------------------------------------
-char* sub_4C2F20() {
-	int v0;            // esi
-	unsigned char* v1; // eax
-	char* result;      // eax
-
-	v0 = 0;
-	v1 = getMemAt(0x5D4594, 1321060);
-	while (*(uint32_t*)v1) {
-		v1 += 32;
-		++v0;
-		if ((int)v1 >= (int)getMemAt(0x5D4594, 1321188)) {
-			return 0;
-		}
-	}
-	memset(getMemAt(0x5D4594, 1321052 + 32 * v0), 0, 0x20u);
-	*getMemU32Ptr(0x5D4594, 1321060 + 32 * v0) = 1;
-	result = (char*)getMemAt(0x5D4594, 1321052 + 32 * v0);
-	*getMemU32Ptr(0x5D4594, 1321076 + 32 * v0) = v0;
-	return result;
 }
 
 //----- (004C2F70) --------------------------------------------------------

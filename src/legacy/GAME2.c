@@ -2994,30 +2994,6 @@ int sub_456DF0(int a1) {
 	return result;
 }
 
-//----- (00456E40) --------------------------------------------------------
-int sub_456E40(int a1, int a2) {
-	nox_playrlst_item_t* v2; // esi
-	int v3;                  // edi
-
-	v2 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1045652));
-	v3 = 0;
-	if (!v2) {
-		return -1;
-	}
-	while (v2->field_60 != a1) {
-		v2 = nox_common_list_getNextSafe_4258A0(v2);
-		++v3;
-		if (!v2) {
-			return -1;
-		}
-	}
-	if (a2) {
-		nox_common_list_remove_425920((uint32_t**)v2);
-		free(v2);
-	}
-	return v3;
-}
-
 //----- (00456EA0) --------------------------------------------------------
 int sub_456EA0(wchar2_t* a1) {
 	int result;   // eax

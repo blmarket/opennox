@@ -178,26 +178,6 @@ void sub_461060() {
 	dword_5d4594_1049484 = 1;
 }
 
-//----- (00461120) --------------------------------------------------------
-char* sub_461120(int a1, int a2) {
-	int v2;       // edx
-	char* result; // eax
-
-	v2 = 1 << a1;
-	result = (char*)getMemAt(0x5D4594, 1047764 + 24*1 + 12);
-	do {
-		if (*((uint32_t*)result - 3) == a1) {
-			if (a2) {
-				*(uint32_t*)result |= v2;
-			} else {
-				*(uint32_t*)result &= ~v2;
-			}
-		}
-		result += 24;
-	} while ((int)result < (int)getMemAt(0x5D4594, 1047920));
-	return result;
-}
-
 //----- (004611B0) --------------------------------------------------------
 int sub_4611B0() {
 	int result; // eax
@@ -2931,25 +2911,6 @@ void sub_46FAE0() {
 		*(short*)(*(uint32_t*)(*getMemU32Ptr(0x5D4594, 1090060 + 4 * *getMemU32Ptr(0x5D4594, 1088996)) + 32) + 2) / 2;
 	nox_client_drawSetColor_434460(nox_color_yellow_2589772);
 	nox_xxx_drawPointMB_499B70(v1 + 1, yTop, 3);
-}
-
-//----- (0046FE60) --------------------------------------------------------
-unsigned char sub_46FE60(int a1) {
-	unsigned char result; // al
-	unsigned char v2;     // [esp+8h] [ebp-4h]
-
-	result = 0;
-	v2 = 0;
-	if (!getMemByte(0x5D4594, 1090116)) {
-		return 0;
-	}
-	while (*getMemU32Ptr(0x5D4594, 1087248 + 56 * v2) != a1) {
-		v2 = ++result;
-		if (result >= getMemByte(0x5D4594, 1090116)) {
-			return 0;
-		}
-	}
-	return result;
 }
 
 //----- (0046FF70) --------------------------------------------------------

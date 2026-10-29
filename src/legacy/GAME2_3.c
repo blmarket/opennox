@@ -1499,30 +1499,6 @@ int sub_494F00() {
 	return result;
 }
 
-//----- (00495060) --------------------------------------------------------
-int sub_495060(int a1, short a2, short a3) {
-	unsigned char* v3; // eax
-	char* v4;          // eax
-
-	v3 = getMemAt(0x5D4594, 1200916);
-	do {
-		if (*((uint32_t*)v3 + 3) == 1 && *(uint32_t*)v3 == a1) {
-			return 1;
-		}
-		v3 += 16;
-	} while ((int)v3 < (int)getMemAt(0x5D4594, 1201428));
-	v4 = sub_494FF0();
-	if (v4) {
-		*((uint16_t*)v4 + 3) = a2;
-		*((uint16_t*)v4 + 4) = a3;
-		*((uint32_t*)v4 + 3) = 1;
-		v4[4] = 0;
-		*(uint32_t*)v4 = a1;
-		return 1;
-	}
-	return 0;
-}
-
 //----- (00495210) --------------------------------------------------------
 int sub_495210(int a1) {
 	int v1; // esi
