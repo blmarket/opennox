@@ -127,7 +127,7 @@ func TestQuestStagesCrowns(t *testing.T) {
 			res = append(res, deleted, listOrder(respawnList.u32(0), rs, 52), freeOrder(hc, rs), crown.u32(0))
 		default:
 			o := newObject(t)
-			o.set32(8, []uint32{0, 2, 4, 6, 0x400}[r.IntN(5)])
+			o.set32(8, []uint32{0, 1, 2, 4, 6, 0x400}[r.IntN(6)])
 			o.set32(20, r.Uint32())
 			o.set32(36, r.Uint32())
 			o.set32(148, []uint32{0, 1, 3, r.Uint32()}[r.IntN(4)])
@@ -135,5 +135,5 @@ func TestQuestStagesCrowns(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "4b5c58c325aa6fb8dc078ab425f870ec625b6422", hashResults(res...))
+	require.Equal(t, "a0cf29a83ea055847ab10658474b88e27a4f5a98", hashResults(res...))
 }
