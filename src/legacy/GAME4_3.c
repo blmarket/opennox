@@ -6434,41 +6434,6 @@ int nox_xxx_updateFlag_53DDF0(int a1) {
 	return result;
 }
 
-//----- (0053DE80) --------------------------------------------------------
-int* nox_xxx_updateTrapDoor_53DE80(uint32_t* a1) {
-	int v1;      // edi
-	int* result; // eax
-
-	v1 = a1[175];
-	if (a1[4] & 0x1000000) {
-		result = (int*)a1[5];
-		if ((unsigned char)result & 2) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 2);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)8);
-		} else if ((unsigned char)result & 4) {
-			result = *(int**)(v1 + 16);
-			if (gameFrame() >= (unsigned int)result) {
-				nox_xxx_unitUnsetXStatus_4E4780((int)a1, 4);
-				nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)8);
-			}
-		} else {
-			*(uint32_t*)(v1 + 24) = 0;
-		}
-	} else {
-		result = *(int**)(v1 + 16);
-		if (result) {
-			if (gameFrame() >= (unsigned int)result) {
-				nox_xxx_unitSetOnOff_4E4670((int)a1, 1);
-				nox_xxx_unitUnsetXStatus_4E4780((int)a1, 2);
-				nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)4);
-				*(uint32_t*)(v1 + 16) += 5 * gameFPS();
-				nox_xxx_aud_501960(874, (int)a1, 0, 0);
-			}
-		}
-	}
-	return result;
-}
-
 //----- (0053DF40) --------------------------------------------------------
 void nox_xxx_updateGameBall_53DF40(int a3) {
 	int v1;                // edi
