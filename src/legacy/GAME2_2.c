@@ -560,9 +560,6 @@ LABEL_38:
 	}
 }
 
-//----- (00477600) --------------------------------------------------------
-int nox_xxx_guiCursor_477600() { return *getMemU32Ptr(0x5D4594, 1096672); }
-
 //----- (004776B0) --------------------------------------------------------
 void nox_xxx_cursorSetTooltip_4776B0(wchar2_t* a1) {
 	if (a1) {
@@ -1247,9 +1244,6 @@ int sub_479840(short a1) {
 	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
 }
 
-//----- (00479880) --------------------------------------------------------
-bool sub_479880(uint32_t* a1) { return nox_xxx_pointInRect_4281F0((int2*)a1, (int4*)getMemAt(0x5D4594, 1098380)); }
-
 // 4798B5: variable 'v1' is possibly undefined
 
 //----- (00479950) --------------------------------------------------------
@@ -1381,9 +1375,6 @@ int sub_479CB0(int a1, int a2) {
 	nox_client_drawImageAt_47D2C0(v2, nox_win_width - NOX_DEFAULT_WIDTH, nox_win_height - NOX_DEFAULT_HEIGHT);
 	return 1;
 }
-
-//----- (0047DBC0) --------------------------------------------------------
-unsigned char sub_47DBC0() { return getMemByte(0x5D4594, 1193128); }
 
 // 4514E0: using guessed type void  nullsub_4(uint32_t, uint32_t, uint32_t, uint32_t);
 

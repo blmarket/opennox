@@ -109,7 +109,7 @@ int sub_453710();
 char sub_453750();
 uint32_t* sub_453B00();
 int sub_453B80(int a1, int a2);
-void sub_453F70(const void* a1);
+void sub_453F70(void* a1);
 char* sub_453F90();
 int sub_453FA0(int a1, int a2, int a3);
 int sub_454000(int a1, int a2);

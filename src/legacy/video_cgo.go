@@ -119,7 +119,7 @@ func Sub_4AEE30() {
 	C.sub_4AEE30()
 }
 func Nox_xxx_guiSpell_460650() int {
-	return int(C.nox_xxx_guiSpell_460650())
+	return int(nox_xxx_guiSpell_460650())
 }
 func Sub_4611A0() int {
 	return int(sub_4611A0())
