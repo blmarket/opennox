@@ -7,6 +7,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Unit tests of C functions that remove the entries of journals (by names, or flags), free the
@@ -53,6 +55,8 @@ func TestJournalsTeamsCounts(t *testing.T) {
 			pi.set32(2092, 1)
 			pi.set8(2064, []uint8{uint8(i), uint8(i), 31}[r.IntN(3)])
 			pi.set32(4792, []uint32{0, 1, 1, 1}[r.IntN(4)])
+			// (And the byte before it.)
+			pi.set8(4791, uint8(r.Uint32()))
 			pi.set32(2056, 0)
 			if r.IntN(4) != 0 {
 				unit := newObject(t)
@@ -60,6 +64,8 @@ func TestJournalsTeamsCounts(t *testing.T) {
 				ud := newCmem(t, 600)
 				ud.setPtr(276, pi)
 				ud.set32(312, []uint32{0, 1}[r.IntN(2)])
+				// (And the byte before it.)
+				ud.set8(311, uint8(r.Uint32()))
 				unit.setPtr(748, ud)
 				pi.setPtr(2056, unit)
 			}
@@ -165,7 +171,7 @@ func TestJournalsTeamsCounts(t *testing.T) {
 			if r.IntN(2) == 0 {
 				for i, pi := range pis {
 					pi.set32(2092, 1)
-					pi.set32(4792, 1)
+					pi.set32(4792, []uint32{1, 1, 1, 0}[r.IntN(4)])
 					pi.set8(2064, uint8(i))
 				}
 			}
@@ -186,15 +192,22 @@ func TestJournalsTeamsCounts(t *testing.T) {
 				if r.IntN(2) == 0 {
 					vs = []uint32{a3 + 1, a3 + 2}
 				}
-				for k := 0; k < 27+26; k++ {
+				for k := 0; k < 27+26+1; k++ {
 					pi.set32(2324+24*k, vs[r.IntN(len(vs))])
+				}
+				// (Or of a3 only at the last weapon or armor, or the ones past them.)
+				if r.IntN(2) == 0 {
+					for k := 0; k < 27+26+1; k++ {
+						pi.set32(2324+24*k, a3+1)
+					}
+					pi.set32(2324+24*[]int{25, 26, 27, 51, 52, 53}[r.IntN(6)], a3)
 				}
 			}
 			p := ctest_sub_417B80(int8([]int{84, 85, 0}[r.IntN(3)]), int32(id), int32(a3))
 			var vals []any
 			for _, pi := range pis {
 				vals = append(vals, pi.u32(0), pi.u32(4))
-				for k := 0; k < 27+26; k++ {
+				for k := 0; k < 27+26+1; k++ {
 					vals = append(vals, pi.u32(2324+24*k))
 				}
 				if p == pi.ptr(0) {
@@ -203,27 +216,61 @@ func TestJournalsTeamsCounts(t *testing.T) {
 			}
 			ret = []any{p == nil, vals}
 		default:
-			// A trap (of an owner at 16, of a player or not, and a target at 48, a unit or not).
+			// A trap (of an owner at 16, of a player or not, and a target at 48, a unit or not, of a
+			// net code and extent, and random bytes around its class and type).
 			tr := newCmem(t, 64)
+			ind := -1
 			if len(pis) > 0 && r.IntN(4) != 0 {
 				o := newObject(t)
-				o.set32(8, []uint32{0, 4}[r.IntN(2)])
+				o.set32(8, []uint32{0, 1, 4, 5}[r.IntN(4)])
 				ud := newCmem(t, 300)
-				ud.setPtr(276, pis[r.IntN(len(pis))])
+				pi := pis[r.IntN(len(pis))]
+				ud.setPtr(276, pi)
 				o.setPtr(748, ud)
 				tr.setPtr(16, o)
+				ind = int(pi[2064])
 			}
+			var tg cmem
 			if r.IntN(4) != 0 {
-				tg := newObject(t)
-				tg.set32(8, []uint32{0, 2, 4}[r.IntN(3)])
-				tg.set16(4, uint16(r.Uint32()))
-				tg.set32(36, r.Uint32())
+				tg = newObject(t)
+				tg.set32(4, r.Uint32())
+				tg.set32(8, []uint32{0, 1, 2, 3, 4, 5, 0x400}[r.IntN(7)])
+				tg.set32(20, r.Uint32())
+				tg.set32(36, uint32(r.IntN(0x8000)))
+				tg.set32(40, uint32(r.IntN(0x100)))
 				tr.setPtr(48, tg)
 			}
+			// (A mark of the minimap of the player of the owner, of the target, of flags.)
+			var mark cmem
+			var markFree func()
+			var pl cmem
+			if ind >= 0 && tg != nil && r.IntN(2) == 0 {
+				pl = cmemAt(s.Players.ByIndRaw(ntype.PlayerInd(ind)).C(), 4800)
+				b, free := alloc.Make([]byte{}, 16)
+				mark, markFree = cmem(b), free
+				mark.set32(0, []uint32{1, 2, 3}[r.IntN(3)])
+				mark.setPtr(4, tg)
+				mark.setPtr(8, mark)
+				mark.setPtr(12, mark)
+				pl.setPtr(4580, mark)
+			}
 			v := ctest_sub_530270(tr.addr(0))
-			ret = v == 0
+			ret = []any{v == 0}
+			if tg != nil {
+				ret = append(ret.([]any), tg.u32(20))
+			}
+			// (The mark, freed by the Go code, or its flags.)
+			if mark != nil {
+				if pl.u32(4580) == 0 {
+					ret = append(ret.([]any), "freed")
+				} else {
+					ret = append(ret.([]any), mark.u32(0))
+					pl.set32(4580, 0)
+					markFree()
+				}
+			}
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "c9e7d6ff9dcae6a18e3f84580268b9d9da02d4fe", hashResults(res...))
+	require.Equal(t, "9f751d0f9ced3e70adb65bfc93ec0e8c05d703c6", hashResults(res...))
 }
