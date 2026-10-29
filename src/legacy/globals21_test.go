@@ -14,11 +14,12 @@ import (
 // list of units, decay objects, and find monsters and game balls of the objects of the server.
 // The expected values are those of the original C code.
 
-// testDeleted are the objects of DelayedDelete of the test servers, in their order.
-var testDeleted []unsafe.Pointer
+// testDeleted are the objects of DelayedDelete of the test servers, in their order: as addresses,
+// as the memory of the objects is freed after the tests (and the Go heap can take it).
+var testDeleted []uintptr
 
 func (s *testServer) DelayedDelete(obj *server.Object) {
-	testDeleted = append(testDeleted, unsafe.Pointer(obj))
+	testDeleted = append(testDeleted, uintptr(unsafe.Pointer(obj)))
 }
 
 // serverObjs are objects of the class of objects of a test server.

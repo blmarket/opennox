@@ -152,7 +152,7 @@ func TestTeamsExpiresActions(t *testing.T) {
 		}
 		var deleted []any
 		for _, p := range testDeleted {
-			deleted = append(deleted, p == o.ptr(0))
+			deleted = append(deleted, p == uintptr(o.ptr(0)))
 		}
 		// (The object, its data and the members, and the lists, by their references.)
 		all := append(testMems{o, ud}, members...)
