@@ -4,6 +4,8 @@
 #include "common__savegame.h"
 #include "defs.h"
 
+extern nox_window* nox_win_unk5;
+
 int sub_460D40();
 int sub_460D50();
 int nox_xxx_cliPrepareGameplay1_460E60();
