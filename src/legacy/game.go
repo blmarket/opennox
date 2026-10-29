@@ -419,7 +419,7 @@ func Nox_xxx_cliPrepareGameplay2_4721D0() {
 	C.nox_xxx_cliPrepareGameplay2_4721D0()
 }
 func Sub_4951C0() {
-	C.sub_4951C0()
+	sub_4951C0()
 }
 func Nox_xxx_netGameSettings_4DEF00() {
 	C.nox_xxx_netGameSettings_4DEF00()

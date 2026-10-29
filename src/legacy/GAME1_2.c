@@ -3118,38 +3118,6 @@ void sub_437100() {
 	}
 }
 
-//----- (004372B0) --------------------------------------------------------
-int nox_xxx_playerAnimCheck_4372B0() {
-	int v0;     // eax
-	int result; // eax
-
-	result = 1;
-	if (*getMemU32Ptr(0x852978, 8)) {
-		v0 = *(uint32_t*)(*getMemU32Ptr(0x852978, 8) + 276);
-		if (v0 != 1 && v0 != 2 && v0 != 51) {
-			result = 0;
-		}
-	}
-	return result;
-}
-
-//----- (00437860) --------------------------------------------------------
-int sub_437860(int a1, int a2) {
-	int result;        // eax
-	unsigned char* v3; // ecx
-
-	result = 0;
-	v3 = getMemAt(0x587000, 87532);
-	while (a1 <= *((short*)v3 - 2) || a1 >= *(short*)v3 || a2 <= *((short*)v3 - 1) || a2 >= *((short*)v3 + 1)) {
-		v3 += 8;
-		++result;
-		if ((int)v3 >= (int)getMemAt(0x587000, 87564)) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (004379C0) --------------------------------------------------------
 void sub_4379C0() {
 	if (dword_587000_87408 == 1) {

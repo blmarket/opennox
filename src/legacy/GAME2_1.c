@@ -178,39 +178,6 @@ void sub_461060() {
 	dword_5d4594_1049484 = 1;
 }
 
-//----- (00461090) --------------------------------------------------------
-char* sub_461090(int a1, int a2) {
-	int v2;       // edx
-	char* result; // eax
-
-	v2 = gameFrame();
-	result = (char*)getMemAt(0x5D4594, 1047764 + 24*1 + 20);
-	do {
-		if (*((uint32_t*)result - 5) == a1) {
-			*(uint32_t*)result = a2 == 0 ? v2 : 0;
-			*((uint32_t*)result - 3) = a2;
-		}
-		result += 24;
-	} while ((int)result < (int)getMemAt(0x5D4594, 1047928));
-	return result;
-}
-
-//----- (004610D0) --------------------------------------------------------
-char* sub_4610D0(unsigned char a1) {
-	int* v1;      // esi
-	char* result; // eax
-
-	if (a1 != 6) {
-		return sub_461090(*getMemU32Ptr(0x5D4594, 1047764 + 24*a1), 1);
-	}
-	v1 = getMemIntPtr(0x5D4594, 1047764 + 24*1);
-	do {
-		result = sub_461090(*v1, 1);
-		v1 += 6;
-	} while ((int)v1 < (int)getMemAt(0x5D4594, 1047908));
-	return result;
-}
-
 //----- (00461120) --------------------------------------------------------
 char* sub_461120(int a1, int a2) {
 	int v2;       // edx
@@ -229,23 +196,6 @@ char* sub_461120(int a1, int a2) {
 		result += 24;
 	} while ((int)result < (int)getMemAt(0x5D4594, 1047920));
 	return result;
-}
-
-//----- (00461160) --------------------------------------------------------
-int sub_461160(int a1) {
-	int v1;            // edx
-	unsigned char* v2; // eax
-
-	v1 = 1;
-	v2 = getMemAt(0x5D4594, 1047764 + 24*1);
-	while (*(uint32_t*)v2 != a1) {
-		v2 += 24;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x5D4594, 1047908)) {
-			return 0;
-		}
-	}
-	return ((1 << a1) & *getMemU32Ptr(0x5D4594, 1047764 + 24*v1 + 12)) != 0;
 }
 
 //----- (004611B0) --------------------------------------------------------
@@ -2817,23 +2767,6 @@ int sub_46E080(int a1) {
 	return 0;
 }
 
-//----- (0046E130) --------------------------------------------------------
-int sub_46E130(int a1) {
-	int v1;           // eax
-	unsigned char* i; // ecx
-
-	v1 = 0;
-	if (!getMemByte(0x5D4594, 1090116)) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 1087248); *(uint32_t*)i != a1; i += 56) {
-		if (++v1 >= (unsigned int)getMemByte(0x5D4594, 1090116)) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (0046E170) --------------------------------------------------------
 unsigned short* sub_46E170(wchar2_t* a1) {
 	if (!a1 || !*getMemIntPtr(0x5D4594, 1084036)) {
@@ -2858,23 +2791,6 @@ unsigned short* sub_46E170(wchar2_t* a1) {
 		} while ((a1a + 5) > *getMemIntPtr(0x5D4594, 1084036));
 	}
 	return v1;
-}
-
-//----- (0046E1E0) --------------------------------------------------------
-int sub_46E1E0(int a1) {
-	int v1;           // eax
-	unsigned char* i; // ecx
-
-	v1 = 0;
-	if (!getMemByte(0x5D4594, 1090117)) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 1084192); *(uint32_t*)i != a1; i += 80) {
-		if (++v1 >= (unsigned int)getMemByte(0x5D4594, 1090117)) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (0046E4E0) --------------------------------------------------------

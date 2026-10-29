@@ -361,23 +361,6 @@ int sub_48D4B0(int a1) {
 	return result;
 }
 
-//----- (0048D560) --------------------------------------------------------
-int sub_48D560(unsigned short a1) {
-	int* v1; // eax
-
-	v1 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1197340));
-	if (!v1) {
-		return 0;
-	}
-	while (v1[2] != a1) {
-		v1 = nox_common_list_getNextSafe_4258A0(v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (0048D5A0) --------------------------------------------------------
 uint32_t* sub_48D5A0(int a1) {
 	uint32_t* result; // eax
@@ -447,24 +430,6 @@ int sub_48D660() {
 	dword_5d4594_1197356 = v1;
 	dword_5d4594_1197352 = 0;
 	return v0;
-}
-
-//----- (0048D760) --------------------------------------------------------
-void sub_48D760() {
-	int* v0; // esi
-	int* v1; // edi
-
-	v0 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1197340));
-	if (v0) {
-		do {
-			v1 = nox_common_list_getNextSafe_4258A0(v0);
-			nox_common_list_remove_425920((uint32_t**)v0);
-			free(v0);
-			v0 = v1;
-		} while (v1);
-	}
-	nox_common_list_clear_425760(getMemAt(0x5D4594, 1197340));
-	*getMemU16Ptr(0x5D4594, 1197360) = 0;
 }
 
 //----- (0048D880) --------------------------------------------------------
@@ -1534,23 +1499,6 @@ int sub_494F00() {
 	return result;
 }
 
-//----- (00494FF0) --------------------------------------------------------
-char* sub_494FF0() {
-	int v0;            // eax
-	unsigned char* v1; // ecx
-
-	v0 = 0;
-	v1 = getMemAt(0x5D4594, 1200928);
-	while (*(uint32_t*)v1) {
-		v1 += 16;
-		++v0;
-		if ((int)v1 >= (int)getMemAt(0x5D4594, 1201440)) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 1200916 + 16 * v0);
-}
-
 //----- (00495060) --------------------------------------------------------
 int sub_495060(int a1, short a2, short a3) {
 	unsigned char* v3; // eax
@@ -1573,22 +1521,6 @@ int sub_495060(int a1, short a2, short a3) {
 		return 1;
 	}
 	return 0;
-}
-
-//----- (004951C0) --------------------------------------------------------
-char* sub_4951C0() {
-	char* result; // eax
-
-	result = (char*)getMemAt(0x5D4594, 1200922);
-	do {
-		*(uint32_t*)(result + 6) = 0;
-		*(uint16_t*)result = 0;
-		*((uint16_t*)result + 1) = 0;
-		*(result - 2) = 0;
-		*(uint32_t*)(result - 6) = 0;
-		result += 16;
-	} while ((int)result < (int)getMemAt(0x5D4594, 1201434));
-	return result;
 }
 
 //----- (00495210) --------------------------------------------------------
