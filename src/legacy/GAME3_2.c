@@ -3408,39 +3408,6 @@ int nox_xxx_earthquakeSend_4D9110(float* a1, int a2) {
 	return result;
 }
 
-//----- (004D92D0) --------------------------------------------------------
-int nox_xxx_netReportTeamBase_4D92D0(int a1, int a2) {
-	int result; // eax
-	int v3;     // edi
-	int v4;     // eax
-	int v5;     // edx
-	char v6[7]; // [esp+8h] [ebp-8h]
-
-	result = *getMemU32Ptr(0x5D4594, 1556320);
-	v3 = *(uint32_t*)(a2 + 692);
-	if (!*getMemU32Ptr(0x5D4594, 1556320)) {
-		result = nox_xxx_getNameId_4E3AA0("TeamBase");
-		*getMemU32Ptr(0x5D4594, 1556320) = result;
-	}
-	if (*(uint32_t*)(a2 + 8) & 0x13001000 || *(unsigned short*)(a2 + 4) == result) {
-		v6[0] = 103;
-		*(uint16_t*)&v6[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a2);
-		v4 = 0;
-		v5 = v3;
-		do {
-			if (*(uint32_t*)v5) {
-				v6[v4 + 3] = *(uint8_t*)(*(uint32_t*)v5 + 4);
-			} else {
-				v6[v4 + 3] = -1;
-			}
-			++v4;
-			v5 += 4;
-		} while (v4 < 4);
-		result = nox_xxx_netSendPacket0_4E5420(a1, v6, 7, 0, 1);
-	}
-	return result;
-}
-
 //----- (004D93A0) --------------------------------------------------------
 uint32_t* nox_xxx_netSendReportNPC_4D93A0(int a1, int a2) {
 	int v2;           // eax
@@ -4118,31 +4085,6 @@ int nox_xxx_netPlayerIncomingServ_4DDF60(int a1) {
 	return *(uint32_t*)(v13 + 36);
 }
 
-//----- (004DE270) --------------------------------------------------------
-int nox_xxx_sendAllPlayerIDs_4DE270(int a1) {
-	int result; // eax
-	int i;      // esi
-	int v3;     // [esp-1Ch] [ebp-28h]
-	char v4[7]; // [esp+4h] [ebp-8h]
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		if (*(uint32_t*)(i + 36) != *(uint32_t*)(a1 + 2060)) {
-			if (*(uint32_t*)(*(uint32_t*)(i + 748) + 260)) {
-				v4[0] = -46;
-				*(uint16_t*)&v4[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)i);
-				v3 = *(unsigned char*)(a1 + 2064);
-				*(uint16_t*)&v4[3] = *(uint16_t*)(i + 4);
-				v4[5] = 1;
-				v4[6] = 2;
-				nox_xxx_netSendPacket0_4E5420(v3, v4, 7, 0, 1);
-			}
-		}
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
 //----- (004DE300) --------------------------------------------------------
 char* nox_xxx_newPlayerSendAllPlayers_4DE300(int a1) {
 	char* result; // eax
@@ -4407,57 +4349,6 @@ char* sub_4DF020() {
 		}
 		memcpy(getMemAt(0x5D4594, 1563214), v6, 0x38u);
 		*getMemU16Ptr(0x5D4594, 1563270) = *(uint16_t*)&v6[56];
-	}
-	return result;
-}
-
-//----- (004DF0A0) --------------------------------------------------------
-int nox_xxx_wallSendDestroyed_4DF0A0(int a1, int a2) {
-	int result; // eax
-	int i;      // esi
-	char v4[3]; // [esp+4h] [ebp-4h]
-
-	v4[0] = 58;
-	*(uint16_t*)&v4[1] = *(uint16_t*)(a1 + 10);
-	if (a2 != 32) {
-		return nox_xxx_netSendPacket0_4E5420(a2, v4, 3, 0, 1);
-	}
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), v4, 3, 0, 1);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
-//----- (004DF120) --------------------------------------------------------
-int sub_4DF120(void* a1) {
-	int result; // eax
-	int i;      // esi
-	char v3[3]; // [esp+4h] [ebp-4h]
-
-	v3[0] = 59;
-	*(uint16_t*)&v3[1] = *(uint16_t*)((uint32_t)a1 + 10);
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), v3, 3, 0, 1);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
-//----- (004DF180) --------------------------------------------------------
-int sub_4DF180(void* a1) {
-	int result; // eax
-	int i;      // esi
-	char v3[3]; // [esp+4h] [ebp-4h]
-
-	v3[0] = 60;
-	*(uint16_t*)&v3[1] = *(uint16_t*)((uint32_t)a1 + 10);
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), v3, 3, 0, 1);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
 	}
 	return result;
 }
