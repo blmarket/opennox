@@ -2259,9 +2259,6 @@ int sub_4A7D50(char* a1) {
 	return result;
 }
 
-//----- (004A7EF0) --------------------------------------------------------
-char* sub_4A7EF0() { return (char*)getMemAt(0x5D4594, 1308732); }
-
 //----- (004A84E0) --------------------------------------------------------
 int nox_xxx_wndRadioButtonProc_4A84E0(uint32_t* a1, int a2, int a3, int a4) {
 	int v4;      // eax

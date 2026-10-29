@@ -200,7 +200,7 @@ func Sub_461400() {
 }
 
 func Sub_461450() int {
-	return int(C.sub_461450())
+	return int(sub_461450())
 }
 
 func Nox_xxx_cliShowHideTubes_470AA0(v int) {

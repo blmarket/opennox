@@ -444,7 +444,7 @@ func Sub_4EDD70() {
 	C.sub_4EDD70()
 }
 func Sub_4573B0() {
-	C.sub_4573B0()
+	sub_4573B0()
 }
 func Sub_4264D0() {
 	C.sub_4264D0()
@@ -534,7 +534,7 @@ func Sub_4D22B0() {
 	C.sub_4D22B0()
 }
 func Sub_459870() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_459870())
+	return unsafe.Pointer(sub_459870())
 }
 func Nox_xxx_gamePlayIsAnyPlayers_40A8A0() int {
 	return int(C.nox_xxx_gamePlayIsAnyPlayers_40A8A0())
