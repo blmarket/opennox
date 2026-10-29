@@ -3067,15 +3067,6 @@ long long nox_xxx_initTime_435570() {
 	return result;
 }
 
-//----- (00435700) --------------------------------------------------------
-wchar2_t* sub_435700(wchar2_t* a1, int a2) {
-	wchar2_t* result; // eax
-
-	result = nox_wcscpy((wchar2_t*)getMemAt(0x5D4594, 811376), a1);
-	*getMemU32Ptr(0x5D4594, 811060) = a2;
-	return result;
-}
-
 //----- (004357A0) --------------------------------------------------------
 int nox_xxx_cliToggleObsWindow_4357A0() {
 	int result; // eax

@@ -1532,15 +1532,6 @@ int sub_547DB0(int a1, float2* a2) {
 	return 1;
 }
 
-//----- (00547F10) --------------------------------------------------------
-int sub_547F10() {
-	int result; // eax
-
-	result = *getMemU32Ptr(0x5D4594, 2490500);
-	*getMemU32Ptr(0x5D4594, 2490500) = 0;
-	return result;
-}
-
 //----- (00547F20) --------------------------------------------------------
 int sub_547F20(int a1, float* a2) {
 	int v2;       // ebx
@@ -7441,15 +7432,6 @@ void sub_551AE0(int a1, int a2, int a3) {
 			}
 		}
 	}
-}
-
-//----- (00551BF0) --------------------------------------------------------
-void sub_551BF0() {
-	*getMemU32Ptr(0x5D4594, 2491792) = nox_xxx_getNameId_4E3AA0("SmallFist");
-	*getMemU32Ptr(0x5D4594, 2491796) = nox_xxx_getNameId_4E3AA0("MediumFist");
-	*getMemU32Ptr(0x5D4594, 2491800) = nox_xxx_getNameId_4E3AA0("LargeFist");
-	*getMemU32Ptr(0x5D4594, 2491804) = nox_xxx_getNameId_4E3AA0("Meteor");
-	*getMemU32Ptr(0x5D4594, 2491808) = 1;
 }
 
 //----- (00551C40) --------------------------------------------------------

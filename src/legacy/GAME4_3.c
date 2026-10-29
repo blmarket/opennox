@@ -6794,18 +6794,6 @@ void nox_xxx_updateGameBall_53DF40(int a3) {
 	}
 }
 
-//----- (0053E190) --------------------------------------------------------
-void nox_xxx_updateUndeadKiller_53E190(int a1) {
-	int v1; // eax
-
-	v1 = **(uint32_t**)(a1 + 700);
-	if (v1 && *(uint8_t*)(v1 + 88) & 1) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	} else if ((unsigned int)(gameFrame() - *(uint32_t*)(a1 + 136)) > 0x46) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
-}
-
 //----- (0053E1D0) --------------------------------------------------------
 void nox_xxx_updateCrown_53E1D0(int a1) {
 	uint32_t* v1; // ecx
