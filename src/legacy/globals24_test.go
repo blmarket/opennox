@@ -126,11 +126,11 @@ func TestWindowsFocusChildren(t *testing.T) {
 			ret = ctest_sub_4BFC70()
 		case 2:
 			w1316972.set32(0, tg.addTree(r)*uint32(r.IntN(2)))
-			ret = tg.ref(uint32(ctest_sub_4BE610()))
+			ret = []any{tg.ref(uint32(ctest_sub_4BE610())), tg.ref(w1316972.u32(0))}
 		case 3:
 			w1316708.set32(0, tg.addTree(r)*uint32(r.IntN(2)))
 			v1316712.set32(0, 0xEE)
-			ret = tg.ref(uint32(ctest_sub_4BDF30()))
+			ret = []any{tg.ref(uint32(ctest_sub_4BDF30())), tg.ref(w1316708.u32(0))}
 			res = append(res, v1316712.u32(0))
 		case 4:
 			w1046504.set32(0, tg.addTree(r, 10152, 10141))
@@ -141,6 +141,9 @@ func TestWindowsFocusChildren(t *testing.T) {
 		case 5:
 			w1308088.set32(0, tg.addTree(r, 761, 762, 790, 792))
 			id1307792.set32(0, []uint32{761, 762, 790, 792, 5}[r.IntN(5)])
+			if r.IntN(2) == 0 {
+				tg.win(w1308088.u32(0)).StackPush()
+			}
 			m1307788.set32(0, 0xEEEE0000|uint32(r.IntN(100)))
 			ret = tg.ref(uint32(uintptr(ctest_sub_4A72D0(uint16([]int{0, 5, 31, 32, 0x1234}[r.IntN(5)])))))
 		case 6:
@@ -173,8 +176,8 @@ func TestWindowsFocusChildren(t *testing.T) {
 			id := []uint32{60, 61}[r.IntN(2)]
 			if a2 == 1 {
 				// (Its child of the id + 10 is there, for when it finds the color.)
-				id = 60
-				tg.add(tg.win(root), 70, 0)
+				id = []uint32{60, 40}[r.IntN(2)]
+				tg.add(tg.win(root), uint(id+10), 0)
 			}
 			cmemAt(unsafe.Pointer(uintptr(a1)), 4).set32(0, id)
 			for i := range colors {
@@ -221,5 +224,5 @@ func TestWindowsFocusChildren(t *testing.T) {
 		}
 		res = append(res, ret, tg.state(), tg.words())
 	}
-	require.Equal(t, "ad46f6000ef5caedfa1798b52c927ec333a989e8", hashResults(res...))
+	require.Equal(t, "83d72073f722e496941615c4ba0770222fd65b78", hashResults(res...))
 }
