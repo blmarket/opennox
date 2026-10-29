@@ -596,7 +596,8 @@ short* sub_4A3090(short* a1, int a2) {
 	short* result; // eax
 
 	result = a1;
-	memcpy((void*)(*((uint32_t*)a1 + 12) + 4 * a2), (const void*)(*((uint32_t*)a1 + 12) + 4 * a2 + 4), 4 * (*a1 - a2));
+	// The entries overlap: the original (of the memcpy of MSVC) moves them, like memmove.
+	memmove((void*)(*((uint32_t*)a1 + 12) + 4 * a2), (const void*)(*((uint32_t*)a1 + 12) + 4 * a2 + 4), 4 * (*a1 - a2));
 	*(uint32_t*)(*((uint32_t*)a1 + 12) + 4 * *a1 - 4) = -1;
 	return result;
 }
