@@ -29,14 +29,15 @@ func TestNamesTeamsGuidesBooks(t *testing.T) {
 			copy(m, saved[i])
 		}
 	})
-	// Tables (of the name at 60364, of the 41 guides at 70500): not loaded for the tests.
+	// Tables (of the name at 60364, of the 41 guides at 70500, and the one past them): not loaded
+	// for the tests.
 	name := cmemmap(0x587000, 60364, 128).restored(t)
-	guides := cmemmap(0x587000, 70500, 4*41).restored(t)
+	guides := cmemmap(0x587000, 70500, 4*42).restored(t)
 	vals := []cmem{
 		// (Of the count at 588072, and 16 values and the one past them.)
 		cmemmap(0x5D4594, 588072, 2).restored(t), cmemmap(0x5D4594, 534820, 4*17).restored(t),
-		// (Of the creatures, of 40 of 28 bytes, and the entry before.)
-		cmemmap(0x5D4594, 740080, 28*41).restored(t),
+		// (Of the creatures, of 40 of 28 bytes, and the entries before and past them.)
+		cmemmap(0x5D4594, 740080, 28*42).restored(t),
 		// (Of the players, of 32 bytes.)
 		cmemmap(0x5D4594, 600128, 32*33).restored(t),
 	}
@@ -59,14 +60,14 @@ func TestNamesTeamsGuidesBooks(t *testing.T) {
 		w := words[r.IntN(len(words))]
 		copy(name, w)
 		name[len(w)] = 0
-		for i := 0; i < 41; i++ {
+		for i := 0; i < 42; i++ {
 			guides.setPtr(4*i, strs[r.IntN(len(strs))])
 		}
 		vals[0].set16(0, uint16([]int{0, 1, 5, 16}[r.IntN(4)]))
 		for i := 0; i < 17; i++ {
 			vals[1].set32(4*i, uint32(r.IntN(8)))
 		}
-		for i := 0; i < 41; i++ {
+		for i := 0; i < 42; i++ {
 			vals[2].set32(28*i, []uint32{0, 0, 0, 1, 2, 3}[r.IntN(6)])
 		}
 		// Teams (of colors at 56, ids at 57), active or not.
@@ -129,19 +130,31 @@ func TestNamesTeamsGuidesBooks(t *testing.T) {
 			copy(pteams, make([]byte, 12))
 		case 6:
 			p := strs[r.IntN(len(strs))].ptr(0)
-			// (Or of a name of none of the guides.)
+			// (Or of a name of none of the guides, or of only the last ones, or the one past them.)
 			if r.IntN(3) == 0 {
-				p = newCstr(t, "Unknown").ptr(0)
+				u := newCstr(t, "Unknown")
+				p = u.ptr(0)
+				if r.IntN(2) == 0 {
+					for i := 0; i < 42; i++ {
+						guides.setPtr(4*i, strs[1])
+					}
+					guides.setPtr(4*(39+r.IntN(3)), u)
+				}
 			}
 			ret = ctest_nox_xxx_guide_427010(p)
 		case 7:
-			// (Of no creatures, or not.)
+			// (Of no creatures, or only the last ones, or the one past them, or not.)
+			a1 := int32(r.IntN(4))
 			if r.IntN(3) == 0 {
 				for i := 0; i < 41; i++ {
 					vals[2].set32(28*i, 0)
 				}
+				if r.IntN(2) == 0 {
+					a1 = 7
+					vals[2].set32(28*(39+r.IntN(3)), 7)
+				}
 			}
-			ret = []any{ctest_nox_xxx_creatureIsCharmableByTT_4272B0(int32(r.IntN(4))), ctest_nox_xxx_bookGetFirstCreMB_427300()}
+			ret = []any{ctest_nox_xxx_creatureIsCharmableByTT_4272B0(a1), ctest_nox_xxx_bookGetFirstCreMB_427300()}
 		case 8:
 			ret = ctest_nox_xxx_bookGetNextCre_427320(int32([]int{-1, 0, 1, 20, 38, 39, 40, 41, r.IntN(41)}[r.IntN(9)]))
 		default:
@@ -162,7 +175,7 @@ func TestNamesTeamsGuidesBooks(t *testing.T) {
 			res = append(res, append([]byte(nil), m[56:68]...))
 		}
 	}
-	require.Equal(t, "33c2f3593165b38938dba8542793613f8c734c22", hashResults(res...))
+	require.Equal(t, "c9de2056c1f001d93dbb6e35447c19bc77445d3d", hashResults(res...))
 }
 
 // memOffOrNil is the index of the team of the pointer p, or nil.
