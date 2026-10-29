@@ -129,42 +129,6 @@ unsigned int sub_409B50(const char* a1) {
 //----- (00409B80) --------------------------------------------------------
 char* sub_409B80() { return (char*)getMemAt(0x5D4594, 3452); }
 
-//----- (00409E70) --------------------------------------------------------
-int sub_409E70(int a1) {
-	int result; // eax
-
-	result = a1 & dword_5d4594_3484;
-	if ((a1 & dword_5d4594_3484) != a1) {
-		dword_5d4594_3484 |= a1;
-		result = nox_common_gameFlags_check_40A5C0(1);
-		if (result) {
-			if (a1 & 0x2000) {
-				result = sub_4D7EA0();
-			}
-		}
-		nox_server_gameSettingsUpdated = 1;
-	}
-	return result;
-}
-
-//----- (00409EF0) --------------------------------------------------------
-int sub_409EF0(int a1) {
-	int result; // eax
-
-	dword_5d4594_3484 ^= a1;
-	result = nox_common_gameFlags_check_40A5C0(1);
-	if (result) {
-		if (a1 & 0x2000) {
-			result = dword_5d4594_3484;
-			if (result & 0x2000) {
-				result = sub_4D7EA0();
-			}
-		}
-	}
-	nox_server_gameSettingsUpdated = 1;
-	return result;
-}
-
 //----- (00409FA0) --------------------------------------------------------
 int nox_xxx_servGetPlrLimit_409FA0() { return *getMemU32Ptr(0x5D4594, 3464); }
 

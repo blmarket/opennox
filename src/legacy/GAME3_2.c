@@ -3224,58 +3224,6 @@ int sub_4D7B40() {
 	return result;
 }
 
-//----- (004D7BE0) --------------------------------------------------------
-int nox_xxx_netSendInterestingId_4D7BE0(int a1) {
-	int result; // eax
-	int i;      // esi
-	char v3[7]; // [esp+4h] [ebp-8h]
-
-	v3[0] = -46;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a1);
-	*(uint16_t*)&v3[3] = *(uint16_t*)(a1 + 4);
-	v3[5] = 2;
-	v3[6] = 2;
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), v3, 7, 0, 1);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
-//----- (004D7E50) --------------------------------------------------------
-int sub_4D7E50(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result;   // eax
-	uint32_t* v2; // esi
-
-	result = a1;
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v2 = *(uint32_t**)(a1 + 748);
-		v2[62] = 0;
-		v2[63] = 0;
-		v2[64] = gameFrame();
-		if (v2[65]) {
-			result = nox_xxx_netSendInterestingId_4D7BE0(a1);
-		}
-		v2[65] = 0;
-	}
-	return result;
-}
-
-//----- (004D7EA0) --------------------------------------------------------
-int sub_4D7EA0() {
-	int result; // eax
-	int i;      // esi
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		sub_4D7E50(i);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
 //----- (004D81A0) --------------------------------------------------------
 void sub_4D81A0(int a1) {
 	double v1;  // st7
