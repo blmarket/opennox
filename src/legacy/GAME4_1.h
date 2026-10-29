@@ -123,6 +123,7 @@ void nox_xxx_unitSetFollow_5158C0(nox_object_t* obj1, nox_object_t* obj2);
 int sub_515C80(int a1, uint8_t* a2);
 void nox_xxx_mobSetFightTarg_515D30(nox_object_t* a1, nox_object_t* a2);
 void sub_516090(nox_object_t* a1, uint32_t a2);
+void nox_server_scriptFleeFrom_515F70(nox_object_t* a1, void* a2);
 int sub_516570();
 unsigned int sub_516D00(nox_object_t* a1);
 int nox_xxx_allocPendingOwnsArray_516EE0();
