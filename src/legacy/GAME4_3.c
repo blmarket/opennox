@@ -1838,21 +1838,6 @@ char nox_xxx_mobActionFight_531EC0(int a1) {
 	return (char)v3;
 }
 
-//----- (00532040) --------------------------------------------------------
-int sub_532040(int a1, int a2) {
-	int result; // eax
-	int v3;     // ecx
-
-	result = a1;
-	if (*(uint32_t*)(a1 + 36) == *(uint32_t*)(a2 + 1200)) {
-		v3 = *(uint32_t*)(a1 + 16);
-		if ((v3 & 0x8000) != 0) {
-			*getMemU32Ptr(0x5D4594, 2487944) = 1;
-		}
-	}
-	return result;
-}
-
 //----- (00532070) --------------------------------------------------------
 char nox_xxx_monsterShieldBlockStart_532070(int a1) {
 	int v1;          // edi
@@ -2732,40 +2717,6 @@ char* sub_5345B0(int a1) {
 			return *(char**)getMemAt(0x587000, 261920);
 		}
 	}
-}
-
-//----- (005345F0) --------------------------------------------------------
-int nox_xxx_actionNByNameMB_5345F0(const char* a1) {
-	int v1;          // ebp
-	const char** v2; // edi
-
-	v1 = 0;
-	v2 = (const char**)getMemAt(0x587000, 261768);
-	while (strcmp(*v2, a1)) {
-		++v2;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 261924)) {
-			return 38;
-		}
-	}
-	return v1;
-}
-
-//----- (00534670) --------------------------------------------------------
-int nox_xxx_actionByName_534670(const char* a1) {
-	int v1;          // ebp
-	const char** v2; // edi
-
-	v1 = 0;
-	v2 = (const char**)getMemAt(0x587000, 261768);
-	while (strcmp(*v2, a1)) {
-		++v2;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 262056)) {
-			return 0;
-		}
-	}
-	return v1;
 }
 
 //----- (00534950) --------------------------------------------------------

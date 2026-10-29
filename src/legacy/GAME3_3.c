@@ -3393,21 +3393,6 @@ void nox_xxx_collideWallReflectSpark_4EA200(int a1, int a2, float2* a3) {
 	}
 }
 
-//----- (004EA2C0) --------------------------------------------------------
-void sub_4EA2C0(int a1, int a2) {
-	int v2; // eax
-
-	if (a2) {
-		if (*(uint8_t*)(a2 + 8) & 4) {
-			v2 = *(uint32_t*)(a1 + 508);
-			if (v2 != a2 && !v2) {
-				*(uint32_t*)(a1 + 136) = gameFrame();
-				nox_xxx_unitSetOwner_4EC290(a2, a1);
-			}
-		}
-	}
-}
-
 //----- (004EA300) --------------------------------------------------------
 void nox_xxx_collideSpark_4EA300(int a1, int a2, float* a3) {
 	char v3; // al
@@ -4686,24 +4671,6 @@ void nox_xxx_collideAnkhQuest_4EBF40(int a1, int a2) {
 	}
 }
 
-//----- (004EC4B0) --------------------------------------------------------
-void nox_xxx_unitTransferSlaves_4EC4B0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // eax
-	int v2; // esi
-
-	if (a1) {
-		v1 = *(uint32_t*)(a1 + 516);
-		if (v1) {
-			do {
-				v2 = *(uint32_t*)(v1 + 512);
-				nox_xxx_unitSetOwner_4EC290(*(uint32_t*)(a1 + 508), v1);
-				v1 = v2;
-			} while (v2);
-		}
-	}
-}
-
 //----- (004EC5E0) --------------------------------------------------------
 uint32_t* nox_xxx_respawnAdd_4EC5E0(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -4851,23 +4818,6 @@ int sub_4ECF10(int a1) {
 	}
 
 	return obj;
-}
-
-//----- (004ED020) --------------------------------------------------------
-int nox_xxx_netGetUnitByExtent_4ED020(int a1) {
-	int result; // eax
-
-	result = nox_server_getFirstObject_4DA790();
-	if (!result) {
-		return 0;
-	}
-	while (*(uint8_t*)(result + 16) & 0x20 || *(uint32_t*)(result + 40) != a1) {
-		result = nox_server_getNextObject_4DA7A0(result);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
 }
 
 //----- (004ED050) --------------------------------------------------------

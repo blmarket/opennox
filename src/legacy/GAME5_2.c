@@ -627,23 +627,6 @@ nox_waypoint_t* sub_579E70() {
 	return result;
 }
 
-//----- (0057A1B0) --------------------------------------------------------
-char* sub_57A1B0(short a1) {
-	int v1;            // ecx
-	unsigned char* v2; // eax
-
-	v1 = 0;
-	v2 = getMemAt(0x587000, 312212);
-	while ((a1 & 0x17F0) != *(uint32_t*)v2) {
-		v2 += 8;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 312268)) {
-			return 0;
-		}
-	}
-	return *(char**)getMemAt(0x587000, 312208 + 8 * v1);
-}
-
 //----- (0057A1E0) --------------------------------------------------------
 char sub_57A1E0(int* a1, const char* a2, int* a3, char a4, short a5) {
 	int* v5;           // esi
@@ -1058,23 +1041,6 @@ int* sub_57ADF0(int* a1) {
 		} while (v3);
 	}
 	return result;
-}
-
-//----- (0057AE30) --------------------------------------------------------
-int sub_57AE30(const char* a1) {
-	int v1;          // ebp
-	const char** v2; // edi
-
-	v1 = 0;
-	v2 = (const char**)getMemAt(0x587000, 312208);
-	while (strcmp(*v2, a1)) {
-		v2 += 2;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 312264)) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 312212 + 8 * v1);
 }
 
 //----- (0057AEA0) --------------------------------------------------------

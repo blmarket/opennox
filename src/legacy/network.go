@@ -269,7 +269,7 @@ func Nox_xxx_teamCompare2_419180(t *server.ObjectTeam, id server.TeamID) int {
 	return int(C.nox_xxx_teamCompare2_419180(unsafe.Pointer(t), C.uchar(id)))
 }
 func Sub_4D12A0(a1 int) int {
-	return int(C.sub_4D12A0(C.int(a1)))
+	return int(sub_4D12A0(C.int(a1)))
 }
 func Sub_4D1210(a1 int) {
 	C.sub_4D1210(C.int(a1))

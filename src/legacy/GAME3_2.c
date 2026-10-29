@@ -986,23 +986,6 @@ FILE* nox_xxx_loadMapCycle_4D0A30() {
 }
 // 4D0BF1: variable 'v13' is possibly undefined
 
-//----- (004D0C80) --------------------------------------------------------
-int sub_4D0C80(char* a1) {
-	int v1;          // edi
-	const char** v2; // esi
-
-	v1 = 0;
-	v2 = (const char**)getMemAt(0x587000, 191832);
-	while (nox_strcmpi(*v2, a1)) {
-		v2 += 2;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 191880)) {
-			return -1;
-		}
-	}
-	return v1;
-}
-
 //----- (004D0D70) --------------------------------------------------------
 int sub_4D0D70() {
 	return *getMemU32Ptr(0x5D4594, 1548484) || nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING);
@@ -1139,23 +1122,6 @@ int* sub_4D1250(int a1) {
 		free(v2);
 	}
 	return result;
-}
-
-//----- (004D12A0) --------------------------------------------------------
-int sub_4D12A0(int a1) {
-	nox_playerInfo_list_item_t* v1; // eax
-
-	v1 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1548492));
-	if (!v1) {
-		return 0;
-	}
-	while (v1->player->playerInd != a1) {
-		v1 = nox_common_list_getNextSafe_4258A0(v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (004D23C0) --------------------------------------------------------
@@ -3911,23 +3877,6 @@ void sub_4DE410(int a1) {
 	}
 }
 
-//----- (004DE4D0) --------------------------------------------------------
-int sub_4DE4D0(char a1) {
-	int v1;     // esi
-	int result; // eax
-	char v3;    // cl
-
-	v1 = 1 << a1;
-	for (result = nox_server_getFirstObject_4DA790(); result; result = nox_server_getNextObject_4DA7A0(result)) {
-		v3 = *(uint8_t*)(result + 16);
-		*(uint32_t*)(result + 152) |= v1;
-		if (!(v3 & 0x20) && !(*(uint32_t*)(result + 8) & 0x20400006)) {
-			*(uint32_t*)(result + 148) &= ~v1;
-		}
-	}
-	return result;
-}
-
 //----- (004DE7C0) --------------------------------------------------------
 void nox_script_event_playerLeave(nox_playerInfo* pl);
 int sub_4FF990(unsigned int a1);
@@ -4897,23 +4846,6 @@ int nox_xxx_effectProjectileSpeed_4E09B0(int a1, int a2, int a3, int a4, int a5)
 	result = a5;
 	*(float*)(a5 + 544) = *(float*)(a1 + 44) * *(float*)(a5 + 544);
 	return result;
-}
-
-//----- (004E0A00) --------------------------------------------------------
-int nox_xxx_parseDamageTypeByName_4E0A00(const char* a1) {
-	int v1;          // ebp
-	const char** v2; // edi
-
-	v1 = 0;
-	v2 = (const char**)getMemAt(0x587000, 200728);
-	do {
-		if (!strcmp(a1, *v2)) {
-			break;
-		}
-		++v2;
-		++v1;
-	} while ((int)v2 < (int)getMemAt(0x587000, 200800));
-	return v1;
 }
 
 //----- (004E0A70) --------------------------------------------------------

@@ -1559,21 +1559,6 @@ void nox_xxx_playerInputAttack_4F9C70(nox_object_t* a1p) {
 	}
 }
 
-//----- (004F9DC0) --------------------------------------------------------
-int nox_xxx_playerAimsAtEnemy_4F9DC0(int a1) {
-	int result; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	if (!*(uint32_t*)(*(uint32_t*)(a1 + 748) + 288) ||
-		nox_xxx_unitIsEnemyTo_5330C0(a1, *(uint32_t*)(*(uint32_t*)(a1 + 748) + 288)) ||
-		(result = nox_common_gameFlags_check_40A5C0(4096))) {
-		result = 1;
-	}
-	return result;
-}
-
 //----- (004F9E10) --------------------------------------------------------
 int sub_4F9E10(nox_object_t* a1p) {
 	int a1 = a1p;
