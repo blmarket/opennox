@@ -18,18 +18,20 @@ func TestShopsOrders(t *testing.T) {
 	net := newTestNet(t)
 	setTestTypes(t, s, "Wolf", "Diamond", "Emerald", "Ruby", "AnkhTradable")
 	t.Cleanup(s.Players.ResetAll)
-	gems := cmemmap(0x5D4594, 2386520, 28).restored(t)
+	gems := cmemmap(0x5D4594, 2386516, 32).restored(t)
 	vals := []cmem{cmemmap(0x5D4594, 2388656, 4).restored(t), cmemmap(0x973F18, 35972, 8).restored(t)}
 	// Tables at 215824 and 217668: not loaded for the tests.
-	tables := []cmem{cmemmap(0x587000, 215824, 4*27).restored(t), cmemmap(0x587000, 217668, 4*10).restored(t)}
+	tables := []cmem{cmemmap(0x587000, 215824, 4*28).restored(t), cmemmap(0x587000, 217668, 4*10).restored(t)}
 	var res []any
 	for seed := uint64(0); seed < 1500; seed++ {
 		r := newTestRand(seed)
 		resetTestServer(s)
 		setGameFlags(t, noxflags.GameFlag([]uint32{0, 4096, r.Uint32()}[r.IntN(3)]))
 		net.reset(t, r)
-		for i := 0; i < len(gems); i += 4 {
-			gems.set32(i, []uint32{0, 0, 1, 2, 3, 4, 5}[r.IntN(7)])
+		// (Ids of types, or of other bytes, from 2386520.)
+		gems.set32(0, r.Uint32())
+		for i := 4; i < len(gems); i += 4 {
+			gems.set32(i, []uint32{0, 0, 1, 2, 3, 4, 5, 0x1000000}[r.IntN(8)])
 		}
 		for _, m := range append(append([]cmem{}, vals...), tables...) {
 			for i := range m {
@@ -42,6 +44,10 @@ func TestShopsOrders(t *testing.T) {
 			s.Players.NewRaw(100 + i)
 		}
 		u := testUnit(t, r)
+		if r.IntN(4) == 0 {
+			// (Not a unit, of other flags.)
+			u.set32(8, 1)
+		}
 		item := testTradeItem(t, r)
 		item.set32(4, uint32(r.IntN(6)))
 		var ret any
@@ -98,5 +104,5 @@ func TestShopsOrders(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "5883b517b14f6de06a9424d8d776e3c91e91b751", hashResults(res...))
+	require.Equal(t, "2d4f17a94405d0f67a2b8d68b224d1762a929115", hashResults(res...))
 }
