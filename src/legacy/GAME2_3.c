@@ -2657,32 +2657,6 @@ void nox_xxx_sprite_49C4F0() {
 	} while ((int)v0 < (int)getMemAt(0x5D4594, 1304308));
 }
 
-//----- (0049C520) --------------------------------------------------------
-int sub_49C520(nox_drawable* a1p) {
-	int a1 = a1p;
-	unsigned char* v1; // eax
-	int v2;            // eax
-	unsigned char* i;  // ecx
-
-	v1 = getMemAt(0x5D4594, 1303924);
-	while (a1 != *(uint32_t*)v1) {
-		v1 += 4;
-		if ((int)v1 >= (int)getMemAt(0x5D4594, 1304308)) {
-			v2 = 0;
-			if (*getMemIntPtr(0x5D4594, 1304308) <= 0) {
-				return 0;
-			}
-			for (i = getMemAt(0x5D4594, 1303540); a1 != *(uint32_t*)i; i += 4) {
-				if (++v2 >= *getMemIntPtr(0x5D4594, 1304308)) {
-					return 0;
-				}
-			}
-			return 1;
-		}
-	}
-	return 1;
-}
-
 //----- (0049C760) --------------------------------------------------------
 int nox_xxx_wnd_49C760(int a1, int a2, int* a3, int a4) {
 	int v3; // esi

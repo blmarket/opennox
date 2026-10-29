@@ -7,7 +7,6 @@ extern void* dword_5d4594_1096640;
 extern void* nox_client_spriteUnderCursorXxx_1096644;
 void sub_495B50(void* a1);
 int sub_4523D0(void* a1);
-int sub_49C520(nox_drawable* a1);
 void sub_45A9B0(nox_drawable* a1, nox_drawable* a2);
 void nox_xxx_draw_44C650_free_kind(void* lpMem, int kind);
 static int go_nox_drawable_call_draw_func(nox_draw_viewport_t* vp, nox_drawable* dr) {
@@ -227,7 +226,7 @@ func Sub_495FC0(p *client.DrawableFX, dr *client.Drawable) {
 	sub_495FC0(p.C(), (*nox_drawable)(dr.C()))
 }
 func Sub_49C520(dr *client.Drawable) int {
-	return int(C.sub_49C520((*nox_drawable)(dr.C())))
+	return int(sub_49C520((*nox_drawable)(dr.C())))
 }
 func Sub_45A9B0(a1, a2 *client.Drawable) {
 	C.sub_45A9B0((*nox_drawable)(a1.C()), (*nox_drawable)(a2.C()))

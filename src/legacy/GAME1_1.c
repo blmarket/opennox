@@ -415,36 +415,6 @@ int sub_4196D0(void* a1p, void* a2p, int a3, int a4) {
 	return 1;
 }
 
-//----- (004197C0) --------------------------------------------------------
-void sub_4197C0(wchar2_t* a1, int a2) {
-	int v2;       // edi
-	uint32_t* v3; // ebp
-	char v4[18];  // [esp+4h] [ebp-14h]
-
-	if (a1) {
-		*(uint32_t*)&v4[6] = *((uint32_t*)a1 + 15);
-		*(uint32_t*)&v4[2] = *((unsigned char*)a1 + 57);
-		*(uint16_t*)v4 = 196;
-		*(uint32_t*)&v4[10] = *((uint32_t*)a1 + 13);
-		v4[14] = 0;
-		v4[16] = *((uint8_t*)a1 + 56);
-		v4[17] = *((uint8_t*)a1 + 68);
-		if (nox_common_gameFlags_check_40A5C0(512)) {
-			v4[14] = 1;
-		}
-		v4[15] = nox_wcslen(a1);
-		v2 = 2 * (unsigned char)v4[15];
-		v3 = calloc(1, v2 + 18);
-		*(uint64_t*)v3 = *(uint64_t*)v4;
-		v3[2] = *(uint32_t*)&v4[8];
-		v3[3] = *(uint32_t*)&v4[12];
-		*((uint16_t*)v3 + 8) = *(uint16_t*)&v4[16];
-		memcpy((char*)v3 + 18, a1, 2 * (unsigned char)v4[15]);
-		nox_xxx_netSendPacket1_4E5390(a2, (int)v3, v2 + 18, 0, 1);
-		free(v3);
-	}
-}
-
 //----- (004198A0) --------------------------------------------------------
 void sub_4198A0(int a1, int a2, int a3) {
 	int v3;      // eax

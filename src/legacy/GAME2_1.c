@@ -2979,34 +2979,6 @@ void sub_4705B0() {
 	}
 }
 
-//----- (004705F0) --------------------------------------------------------
-char sub_4705F0(char a1, char a2, short a3) {
-	char result; // al
-
-	result = a2;
-	if (a2 == 1) {
-		result = a1;
-		if (a1 != 2 && a1) {
-			if (a1 == 1) {
-				result = a3;
-				*getMemU16Ptr(0x5D4594, 1090128) = a3;
-			}
-		} else {
-			*getMemU16Ptr(0x5D4594, 1090128) = 0;
-		}
-	} else if (a2 == 2) {
-		result = a1;
-		if (a1 != 2 && a1) {
-			if (a1 == 1) {
-				*getMemU16Ptr(0x5D4594, 1090130) = a3;
-			}
-		} else {
-			*getMemU16Ptr(0x5D4594, 1090130) = 0;
-		}
-	}
-	return result;
-}
-
 //----- (00470B00) --------------------------------------------------------
 unsigned char* nox_xxx_guiHealthManaColorInit_470B00() {
 	unsigned char* result; // eax
