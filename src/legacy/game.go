@@ -638,28 +638,28 @@ func Sub_4181F0(a1 int) {
 	C.sub_4181F0(C.int(a1))
 }
 func Sub_4AB4A0(a1 int) {
-	C.sub_4AB4A0(C.int(a1))
+	sub_4AB4A0(C.int(a1))
 }
 func Sub_4AB4D0(a1 int) {
 	C.sub_4AB4D0(C.int(a1))
 }
 func Sub_4721A0(a1 int) {
-	C.sub_4721A0(C.int(a1))
+	sub_4721A0(C.int(a1))
 }
 func Sub_460EA0(a1 int) {
 	C.sub_460EA0(C.int(a1))
 }
 func Nox_window_set_visible_unk5(a1 int) {
-	C.nox_window_set_visible_unk5(C.int(a1))
+	nox_window_set_visible_unk5(C.int(a1))
 }
 func Sub_45D500(a1 int) {
 	C.sub_45D500(C.int(a1))
 }
 func Sub_455A00(a1 int) {
-	C.sub_455A00(C.int(a1))
+	sub_455A00(C.int(a1))
 }
 func Sub_455F10(a1 int) {
-	C.sub_455F10(C.int(a1))
+	sub_455F10(C.int(a1))
 }
 func Nox_xxx_mapFindPlayerStart_4F7AB0(a2 *server.Object) types.Pointf {
 	cp, freeCp := alloc.New(C.float2{})

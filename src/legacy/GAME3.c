@@ -3195,18 +3195,6 @@ int sub_4AB470() {
 	return result;
 }
 
-//----- (004AB4A0) --------------------------------------------------------
-int sub_4AB4A0(int a1) {
-	int result; // eax
-
-	if (a1) {
-		result = nox_window_set_hidden(*(int*)&dword_5d4594_1309756, 0);
-	} else {
-		result = nox_window_set_hidden(*(int*)&dword_5d4594_1309756, 1);
-	}
-	return result;
-}
-
 //----- (004AB4D0) --------------------------------------------------------
 int sub_4AB4D0(int a1) {
 	int result; // eax
@@ -4365,18 +4353,6 @@ int sub_4AE3B0() {
 
 	result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1309820);
 	dword_5d4594_1309820 = 0;
-	return result;
-}
-
-//----- (004AE3D0) --------------------------------------------------------
-int sub_4AE3D0() {
-	int result; // eax
-
-	if (wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_1309820)) {
-		result = sub_4C4280();
-	} else {
-		result = 1;
-	}
 	return result;
 }
 

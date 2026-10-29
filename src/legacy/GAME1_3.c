@@ -510,9 +510,6 @@ int nox_xxx_guiChatMode_4456E0(int* a1) {
 	return 1;
 }
 
-//----- (00445730) --------------------------------------------------------
-int nox_xxx_guiChatShowHide_445730(int a1) { return nox_window_set_hidden(*(int*)&dword_5d4594_825744, a1); }
-
 //----- (00445770) --------------------------------------------------------
 int sub_445770() {
 	int result; // eax

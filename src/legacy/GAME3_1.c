@@ -2373,17 +2373,6 @@ int nox_xxx_closeP2PTradeWnd_4C12A0() {
 	return result;
 }
 
-//----- (004C12D0) --------------------------------------------------------
-int nox_xxx_showP2PTradeWnd_4C12D0() {
-	int result; // eax
-
-	result = dword_5d4594_1320964;
-	if (dword_5d4594_1320964) {
-		result = nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1320940);
-	}
-	return result;
-}
-
 //----- (004C1320) --------------------------------------------------------
 int nox_xxx_netP2PStartTrade_4C1320(int a1) {
 	int v1;       // esi
@@ -3409,9 +3398,6 @@ int sub_4C3410(int* a1) {
 	return 1;
 }
 
-//----- (004C3460) --------------------------------------------------------
-int sub_4C3460(int a1) { return nox_window_set_hidden(*(int*)&dword_5d4594_1321216, a1); }
-
 //----- (004C34A0) --------------------------------------------------------
 int sub_4C34A0() {
 	int result; // eax
@@ -3627,9 +3613,6 @@ void sub_4C4260() {
 	nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1321228);
 	sub_413A00(1);
 }
-
-//----- (004C4280) --------------------------------------------------------
-int sub_4C4280() { return wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_1321228) == 0; }
 
 //----- (004C4770) --------------------------------------------------------
 void nox_xxx_drawObject_4C4770_draw(nox_draw_viewport_t* vp, nox_drawable* dr, void* img) {

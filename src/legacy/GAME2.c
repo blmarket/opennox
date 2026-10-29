@@ -2693,18 +2693,6 @@ int sub_4559B0(wchar2_t* a1) {
 	return v1;
 }
 
-//----- (00455A00) --------------------------------------------------------
-int sub_455A00(int a1) {
-	int result; // eax
-
-	if (a1 && *getMemU32Ptr(0x5D4594, 1045608) && nox_xxx_wndGetFlags_46ADA0(*(int*)&dword_5d4594_1045604) & 0x10) {
-		result = nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1045604);
-	} else {
-		result = nox_window_set_hidden(*(int*)&dword_5d4594_1045604, 1);
-	}
-	return result;
-}
-
 //----- (00455A50) --------------------------------------------------------
 char sub_455A50(char a1) {
 	uint32_t* v1; // edi
@@ -2818,19 +2806,6 @@ LABEL_9:
 	return 1;
 }
 
-//----- (00455E70) --------------------------------------------------------
-int sub_455E70(unsigned char a1) {
-	uint32_t* v2; // eax
-	uint32_t* v3; // eax
-
-	for (int i = 0; i < getMemByte(0x5D4594, 1045628); i++) {
-		v2 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045604, i + 8811);
-		nox_xxx_wndClearFlag_46AD80((int)v2, 32);
-	}
-	v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045604, a1 + 8810);
-	return nox_xxx_wnd_46AD60((int)v3, 32);
-}
-
 //----- (00455EE0) --------------------------------------------------------
 int sub_455EE0() {
 	int result; // eax
@@ -2841,18 +2816,6 @@ int sub_455EE0() {
 	}
 	dword_5d4594_1045604 = 0;
 	*getMemU32Ptr(0x5D4594, 1045608) = 0;
-	return result;
-}
-
-//----- (00455F10) --------------------------------------------------------
-int sub_455F10(int a1) {
-	int result; // eax
-
-	if (a1 && dword_5d4594_1045640 && nox_xxx_wndGetFlags_46ADA0(*(int*)&dword_5d4594_1045636) & 0x10) {
-		result = nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1045636);
-	} else {
-		result = nox_window_set_hidden(*(int*)&dword_5d4594_1045636, 1);
-	}
 	return result;
 }
 
@@ -3843,17 +3806,6 @@ int sub_459D50(int a1) {
 
 //----- (00459D60) --------------------------------------------------------
 int sub_459D60() { return *getMemU32Ptr(0x5D4594, 1046544); }
-
-//----- (00459D80) --------------------------------------------------------
-int sub_459D80(int a1) {
-	int result; // eax
-
-	result = dword_5d4594_1046492;
-	if (dword_5d4594_1046492) {
-		result = nox_window_set_hidden(*(int*)&dword_5d4594_1046492, a1);
-	}
-	return result;
-}
 
 //----- (00459EC0) --------------------------------------------------------
 int nox_xxx_cliNextMinimapObj_459EC0(int a1) {

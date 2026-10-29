@@ -2174,15 +2174,6 @@ int sub_467470(int a1, float a2) {
 	return result;
 }
 
-//----- (004674B0) --------------------------------------------------------
-void nox_window_set_visible_unk5(int visible) {
-	if (visible) {
-		nox_window_set_hidden(nox_win_unk5, 0);
-	} else {
-		nox_window_set_hidden(nox_win_unk5, 1);
-	}
-}
-
 //----- (004674E0) --------------------------------------------------------
 void nox_xxx_cliUseCurePoison_4674E0(int a1) {
 	if (nox_xxx_guiCursor_477600() != 1) {
@@ -3405,11 +3396,6 @@ unsigned char sub_46FFD0() {
 	return result;
 }
 
-//----- (00470580) --------------------------------------------------------
-int sub_470580() {
-	return dword_5d4594_1090120 && wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_1090048) != 1;
-}
-
 //----- (004705B0) --------------------------------------------------------
 void sub_4705B0() {
 	if (dword_5d4594_1090048) {
@@ -3476,20 +3462,6 @@ int sub_470680() {
 	return result;
 }
 
-//----- (00470AA0) --------------------------------------------------------
-void nox_xxx_cliShowHideTubes_470AA0(int a1) {
-	dword_5d4594_1096252 = a1;
-	if (*getMemU32Ptr(0x5D4594, 1093176)) {
-		if (a1) {
-			nox_window_set_hidden(nox_windows_arr_1093036[2].win, 0);
-			nox_window_set_hidden(nox_windows_arr_1093036[3].win, 0);
-		} else {
-			nox_window_set_hidden(nox_windows_arr_1093036[2].win, 1);
-			nox_window_set_hidden(nox_windows_arr_1093036[3].win, 1);
-		}
-	}
-}
-
 //----- (00470B00) --------------------------------------------------------
 unsigned char* nox_xxx_guiHealthManaColorInit_470B00() {
 	unsigned char* result; // eax
@@ -3533,26 +3505,6 @@ int sub_470D20(int a1, int a2) {
 	if (a1 != a2) {
 		result = nox_xxx_setKeybTimeout_4160D0(17);
 	}
-	return result;
-}
-
-//----- (00470D70) --------------------------------------------------------
-void sub_470D70() {
-	nox_window_set_hidden(nox_windows_arr_1093036[5].win, 1);
-	nox_window_set_hidden(nox_windows_arr_1093036[6].win, 1);
-}
-
-//----- (00470D90) --------------------------------------------------------
-int sub_470D90(int a1, int a2) {
-	int result; // eax
-
-	nox_window_set_hidden(nox_windows_arr_1093036[5].win, 0);
-	nox_window_set_hidden(nox_windows_arr_1093036[6].win, 0);
-	result = a1;
-	nox_windows_arr_1093036[5].field_1 = a1;
-	nox_windows_arr_1093036[5].field_2 = a2;
-	nox_windows_arr_1093036[6].field_1 = a1;
-	nox_windows_arr_1093036[6].field_2 = a2;
 	return result;
 }
 
@@ -3932,15 +3884,6 @@ int nox_xxx_guiHealthManaTubeProc_472100(int a1, int a2) {
 		return 0;
 	default:
 		return 1;
-	}
-}
-
-//----- (004721A0) --------------------------------------------------------
-int sub_4721A0(int a1) {
-	if (a1) {
-		return nox_window_set_hidden(*(int*)&dword_5d4594_1090276, 0);
-	} else {
-		return nox_window_set_hidden(*(int*)&dword_5d4594_1090276, 1);
 	}
 }
 

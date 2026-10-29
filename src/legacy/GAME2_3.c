@@ -168,19 +168,6 @@ unsigned sub_48C730(unsigned int a1) {
 	return result;
 }
 
-//----- (0048CA70) --------------------------------------------------------
-int nox_xxx_showObserverWindow_48CA70(int a1) { return nox_window_set_hidden(*(int*)&dword_5d4594_1193712, a1); }
-
-//----- (0048CAD0) --------------------------------------------------------
-int sub_48CAD0() {
-	if (wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_1197312)) {
-		return 0;
-	}
-	nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_1197312);
-	nox_window_set_hidden(*(int*)&dword_5d4594_1197312, 1);
-	return 1;
-}
-
 //----- (0048D000) --------------------------------------------------------
 int sub_48D000_initGuiKick() {
 	uint32_t* v0; // eax
