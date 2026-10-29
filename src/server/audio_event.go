@@ -41,6 +41,10 @@ type serverAudio struct {
 	// If this flag is set, all audio events will be added directly to the list.
 	// And if not, we will queue them for the next frame.
 	inAudio bool
+
+	// Trace, if set, sees every audio event (of an object, or a position) as it is made, before it
+	// is queued or played; the tests use it to check the sounds.
+	Trace func(id sound.ID, obj *Object, pos *types.Pointf, kind int, code uint32)
 }
 
 type AudioEvent struct {
@@ -100,11 +104,11 @@ func (s *serverAudio) Reset() {
 	s.inAudio = true
 	// Replay events queued outside the audio loop.
 	for _, a := range s.delayedObj {
-		s.EventObj(a.ID, a.Obj, a.Kind, a.Code)
+		s.eventObj(a.ID, a.Obj, a.Kind, a.Code)
 	}
 	s.delayedObj = s.delayedObj[:0]
 	for _, a := range s.delayedPos {
-		s.EventPos(a.ID, a.Pos, a.Kind, a.Code)
+		s.eventPos(a.ID, a.Pos, a.Kind, a.Code)
 	}
 	s.delayedPos = s.delayedPos[:0]
 }
@@ -389,6 +393,13 @@ func (s *serverAudio) ReadAVNT(f File) bool {
 
 func (s *serverAudio) EventObj(id sound.ID, iobj Obj, kind int, code uint32) {
 	obj := ToObject(iobj)
+	if s.Trace != nil {
+		s.Trace(id, obj, nil, kind, code)
+	}
+	s.eventObj(id, obj, kind, code)
+}
+
+func (s *serverAudio) eventObj(id sound.ID, obj *Object, kind int, code uint32) {
 	if !s.inAudio {
 		s.delayedObj = append(s.delayedObj, audioEventObj{
 			ID: id, Obj: obj, Kind: kind, Code: code,
@@ -411,6 +422,13 @@ func (s *serverAudio) EventObj(id sound.ID, iobj Obj, kind int, code uint32) {
 }
 
 func (s *serverAudio) EventPos(id sound.ID, pos types.Pointf, kind int, code uint32) {
+	if s.Trace != nil {
+		s.Trace(id, nil, &pos, kind, code)
+	}
+	s.eventPos(id, pos, kind, code)
+}
+
+func (s *serverAudio) eventPos(id sound.ID, pos types.Pointf, kind int, code uint32) {
 	if !s.inAudio {
 		s.delayedPos = append(s.delayedPos, audioEventPos{
 			ID: id, Pos: pos, Kind: kind, Code: code,
