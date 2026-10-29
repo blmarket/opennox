@@ -2105,18 +2105,6 @@ int sub_4A7B40(char* a1) {
 	return 1;
 }
 
-//----- (004A7BA0) --------------------------------------------------------
-int sub_4A7BA0(char* a1) {
-	int result; // eax
-
-	result = (int)a1;
-	if (a1) {
-		*getMemU32Ptr(0x5D4594, 1308740) = atoi(a1);
-		result = 1;
-	}
-	return result;
-}
-
 //----- (004A7BC0) --------------------------------------------------------
 int sub_4A7BC0(const char* a1) {
 	int result;        // eax
@@ -2163,18 +2151,6 @@ int sub_4A7C00(const char* a1) {
 	return result;
 }
 
-//----- (004A7C40) --------------------------------------------------------
-int sub_4A7C40(char* a1) {
-	int result; // eax
-
-	result = (int)a1;
-	if (a1) {
-		*getMemU32Ptr(0x5D4594, 1308188) = atoi(a1);
-		result = 1;
-	}
-	return result;
-}
-
 //----- (004A7C60) --------------------------------------------------------
 int sub_4A7C60(char* a1) {
 	char* v1;   // eax
@@ -2200,18 +2176,6 @@ int sub_4A7C60(char* a1) {
 	}
 }
 
-//----- (004A7CE0) --------------------------------------------------------
-int sub_4A7CE0(char* a1) {
-	int result; // eax
-
-	result = (int)a1;
-	if (a1) {
-		*getMemU32Ptr(0x5D4594, 1308728) = atoi(a1);
-		result = 1;
-	}
-	return result;
-}
-
 //----- (004A7D00) --------------------------------------------------------
 int sub_4A7D00(const char* a1) {
 	int result;        // eax
@@ -2234,18 +2198,6 @@ int sub_4A7D00(const char* a1) {
 		LOBYTE(v2) = v3;
 		result = 1;
 		memcpy(v4, v5, v2 & 3);
-	}
-	return result;
-}
-
-//----- (004A7D50) --------------------------------------------------------
-int sub_4A7D50(char* a1) {
-	int result; // eax
-
-	result = (int)a1;
-	if (a1) {
-		*getMemU32Ptr(0x5D4594, 1308348) = atoi(a1);
-		result = 1;
 	}
 	return result;
 }

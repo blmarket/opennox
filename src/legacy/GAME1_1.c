@@ -2714,18 +2714,6 @@ unsigned char* sub_421230() {
 	return getMemAt(0x5D4594, 552228 + 140 * v0);
 }
 
-//----- (004214A0) --------------------------------------------------------
-char* nox_xxx_polygonGetByIdx_4214A0(int a1) {
-	char* result; // eax
-
-	if (a1 == -559023410) {
-		result = 0;
-	} else {
-		result = (char*)getMemAt(0x5D4594, 552228 + 140 * a1);
-	}
-	return result;
-}
-
 //----- (004214D0) --------------------------------------------------------
 void sub_4214D0() {
 	unsigned char* v0; // esi
@@ -4738,18 +4726,6 @@ int nox_xxx_guide_427010(const char* a1) {
 	return v1;
 }
 
-//----- (00427240) --------------------------------------------------------
-int nox_xxx_guiCreatureGetName_427240(int a1) {
-	int result; // eax
-
-	if (a1 > 0 && a1 < 41 && *getMemU32Ptr(0x5D4594, 740080 + 28 * a1)) {
-		result = *getMemU32Ptr(0x5D4594, 740076 + 28 * a1);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004272B0) --------------------------------------------------------
 int nox_xxx_creatureIsCharmableByTT_4272B0(int a1) {
 	int result;        // eax
@@ -4800,30 +4776,6 @@ int nox_xxx_bookGetNextCre_427320(int a1) {
 		if ((int)v2 >= (int)getMemAt(0x5D4594, 741228)) {
 			return 0;
 		}
-	}
-	return result;
-}
-
-//----- (00427400) --------------------------------------------------------
-int nox_xxx_bookGetCreatureImg_427400(int a1) {
-	int result; // eax
-
-	if (a1 <= 0 || a1 >= 41) {
-		result = 0;
-	} else {
-		result = *getMemU32Ptr(0x5D4594, 740092 + 28 * a1);
-	}
-	return result;
-}
-
-//----- (00427430) --------------------------------------------------------
-int sub_427430(int a1) {
-	int result; // eax
-
-	if (a1 <= 0 || a1 >= 41) {
-		result = 0;
-	} else {
-		result = *getMemU32Ptr(0x5D4594, 740088 + 28 * a1);
 	}
 	return result;
 }

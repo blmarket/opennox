@@ -3080,16 +3080,6 @@ long long nox_xxx_initTime_435570() {
 	return result;
 }
 
-//----- (00435690) --------------------------------------------------------
-uint32_t* sub_435690(uint32_t* a1) {
-	uint32_t* result; // eax
-
-	result = a1;
-	*a1 = *getMemU32Ptr(0x5D4594, 811364);
-	a1[1] = *getMemU32Ptr(0x5D4594, 811368);
-	return result;
-}
-
 //----- (00435700) --------------------------------------------------------
 wchar2_t* sub_435700(wchar2_t* a1, int a2) {
 	wchar2_t* result; // eax

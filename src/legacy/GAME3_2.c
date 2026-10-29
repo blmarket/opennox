@@ -2826,17 +2826,6 @@ int nox_game_sendQuestStage_4D6960(int a1) {
 	return nox_xxx_netSendPacket1_4E5390(a1, (int)v2, 69, 0, 1);
 }
 
-//----- (004D70B0) --------------------------------------------------------
-char* sub_4D70B0() {
-	char* result; // eax
-
-	result = *(char**)getMemAt(0x5D4594, 1556152);
-	if (!*getMemU32Ptr(0x5D4594, 1556152)) {
-		result = sub_4169F0();
-	}
-	return result;
-}
-
 //----- (004D7150) --------------------------------------------------------
 int sub_4D7150() {
 	int result; // eax
