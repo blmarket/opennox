@@ -42,7 +42,7 @@ func TestTeamsExpiresActions(t *testing.T) {
 		resetTestServer(s)
 		s.SetFrame(r.Uint32())
 		s.SetTickRate(uint32([]int{1, 30, 60}[r.IntN(3)]))
-		setGameFlags(t, noxflags.GameFlag([]uint32{0, 128, 129, r.Uint32()}[r.IntN(4)]))
+		setGameFlags(t, noxflags.GameFlag([]uint32{0, 1, 128, 129, r.Uint32()}[r.IntN(5)]))
 		testDeleted = testDeleted[:0]
 		for _, m := range vals {
 			for i := range m {
@@ -161,5 +161,5 @@ func TestTeamsExpiresActions(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "685dd9427e3ad7dc88c2fa6f6bb92bdca1fcb9ee", hashResults(res...))
+	require.Equal(t, "8b175aee4bc6dff1a5d48e07f1876e743116b04c", hashResults(res...))
 }
