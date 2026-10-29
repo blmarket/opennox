@@ -104,7 +104,9 @@ func TestMapQuestGetters(t *testing.T) {
 			ret = memOff(0x5D4594, unsafe.Pointer(ctest_sub_4E8E50()))
 		default:
 			o := newObject(t)
-			o.set32(556, []uint32{0, r.Uint32()}[r.IntN(2)])
+			o.set32(552, r.Uint32())
+			o.set32(556, []uint32{0, 1, 0x1000000, r.Uint32()}[r.IntN(4)])
+			o.set32(560, r.Uint32())
 			o.set32(536, s.Frame()-uint32([]int{0, 1, 2, 3, int(r.Uint32())}[r.IntN(5)]))
 			ret = ctest_sub_4E6BD0(o.addr(0))
 		}
@@ -113,5 +115,5 @@ func TestMapQuestGetters(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "18b2cb27c53f0d99c6d3d9a94eddaa4e017d250b", hashResults(res...))
+	require.Equal(t, "414dc52bada6c98f309e6a58b07a9e5de6ca72c6", hashResults(res...))
 }
