@@ -15,7 +15,10 @@ import (
 
 func TestPlayersQuestsKinds(t *testing.T) {
 	s := newTestServer(t)
-	setTestTypes(t, s, "Wolf", "GameBall")
+	setTestTypes(t, s, "Wolf", "GameBall", "StreetSneakers", "StreetPants", "StreetShirt", "LeatherBoots")
+	// (The armors of the types, of the server.)
+	setGameFlags(t, noxflags.GameHost)
+	s.Nox_xxx_equipArmor_415AB0()
 	t.Cleanup(s.Players.ResetAll)
 	table := cmemmap(0x5D4594, 1200916, 16*32).restored(t)
 	ball := cmemmap(0x5D4594, 2491788, 4).restored(t)
@@ -43,7 +46,9 @@ func TestPlayersQuestsKinds(t *testing.T) {
 			out := newCmem(t, 8)
 			ret = []any{ctest_sub_495180(id, out.ptr(0), out.ptr(2), out.ptr(4)), out.clone()}
 		case 2:
-			ret = ctest_sub_53E2D0(testTradeItem(t, r).addr(0))
+			it := testTradeItem(t, r)
+			it.set32(4, uint32(r.IntN(8)))
+			ret = ctest_sub_53E2D0(it.addr(0))
 		case 3:
 			o := newObject(t)
 			o.set16(4, uint16(r.IntN(3)))
@@ -92,5 +97,5 @@ func TestPlayersQuestsKinds(t *testing.T) {
 		}
 		res = append(res, ret, table.clone(), ball.clone())
 	}
-	require.Equal(t, "79d021b3239e3e17de70f5e116d36d5c70f5f140", hashResults(res...))
+	require.Equal(t, "ae67b9ade209912ec5960b32c9a9b634931d948d", hashResults(res...))
 }
