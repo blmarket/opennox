@@ -197,7 +197,7 @@ func Sub_48D4B0(a1 int) {
 	C.sub_48D4B0(C.int(a1))
 }
 func Nox_xxx_set3512_40A340(a1 int) {
-	C.nox_xxx_set3512_40A340(C.int(a1))
+	nox_xxx_set3512_40A340(C.int(a1))
 }
 func Sub_459D50(a1 int) {
 	C.sub_459D50(C.int(a1))

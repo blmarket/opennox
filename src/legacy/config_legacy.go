@@ -23,7 +23,7 @@ func Sub_43DC30() int {
 	return int(sub_43DC30())
 }
 func Nox_xxx_sysopGetPass_40A630() string {
-	return GoWString(C.nox_xxx_sysopGetPass_40A630())
+	return GoWString(nox_xxx_sysopGetPass_40A630())
 }
 func Sub_4D0D70() int {
 	return int(C.sub_4D0D70())
@@ -35,7 +35,7 @@ func Nox_xxx_gameSetServername_40A440(a1 string) {
 	nox_xxx_gameSetServername_40A440(internCStr(a1))
 }
 func Nox_xxx_sysopSetPass_40A610(a1 string) {
-	C.nox_xxx_sysopSetPass_40A610(internWStr(a1))
+	nox_xxx_sysopSetPass_40A610(internWStr(a1))
 }
 func Nox_xxx_rateUpdate_40A6D0(a1 int) {
 	C.nox_xxx_rateUpdate_40A6D0(C.int(a1))

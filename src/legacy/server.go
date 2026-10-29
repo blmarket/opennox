@@ -249,10 +249,10 @@ func Sub_416720() {
 	C.sub_416720()
 }
 func Sub_40AA00() int {
-	return int(C.sub_40AA00())
+	return int(sub_40AA00())
 }
 func Sub_40AA40() int {
-	return int(C.sub_40AA40())
+	return int(sub_40AA40())
 }
 func Nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1 *server.Team) int {
 	return int(C.nox_xxx_countNonEliminatedPlayersInTeam_40A830((*nox_team_t)(a1.C())))
@@ -261,7 +261,7 @@ func Sub_40A770() int {
 	return int(C.sub_40A770())
 }
 func Sub_40A6B0() int {
-	return int(C.sub_40A6B0())
+	return int(sub_40A6B0())
 }
 func Sub_40A6A0(a1 int) {
 	sub_40A6A0(C.int(a1))

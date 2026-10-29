@@ -212,7 +212,7 @@ func Sub_48D660() {
 	C.sub_48D660()
 }
 func Sub_40A220() int {
-	return int(C.sub_40A220())
+	return int(sub_40A220())
 }
 func Sub_40A230() uint32 {
 	return uint32(C.sub_40A230())
