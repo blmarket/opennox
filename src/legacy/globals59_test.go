@@ -127,9 +127,10 @@ func TestNamesObjects(t *testing.T) {
 			}
 			// (An owner of a player, or not: the owners are not marked.)
 			b.set32(8, []uint32{0, 1, 4, 0x404}[r.IntN(4)])
-			// (Of other words around the owner.)
-			a.set32(504, r.Uint32())
-			a.set32(512, r.Uint32())
+			// (Of other words around the owner: of the fillers, of no Go memory, as the Go code
+			// stores over them, of write barriers that see their old values.)
+			a.set32(504, uint32(ctestFillers[r.IntN(2)]))
+			a.set32(512, uint32(ctestFillers[r.IntN(2)]))
 			// (An owner of a, or not.)
 			if r.IntN(3) == 0 {
 				s.ObjSetOwner((*server.Object)(b.ptr(0)), (*server.Object)(a.ptr(0)))
@@ -208,5 +209,5 @@ func TestNamesObjects(t *testing.T) {
 			}
 		}
 	}
-	require.Equal(t, "dd5eee175c58c9341750af0b42bb666ce2e99ef2", hashResults(res...))
+	require.Equal(t, "d602d9c766d456f07eb607af76a12bfe10d72bf7", hashResults(res...))
 }
