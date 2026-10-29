@@ -1356,17 +1356,6 @@ LABEL_64:
 	return nox_float2int(v31);
 }
 
-//----- (0050E820) --------------------------------------------------------
-int sub_50E820(int a1, int a2) {
-	int v3; // ecx
-	int v5; // [esp+0h] [ebp-4h]
-
-	HIWORD(v5) = *(uint16_t*)(a2 + 36);
-	v3 = *(uint32_t*)(a1 + 748);
-	LOWORD(v5) = 2505;
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (int)&v5, 4, 0, 1);
-}
-
 //----- (0050E970) --------------------------------------------------------
 void nox_xxx_loadShopItems_50E970(nox_trade_session_t* a1) {
 	nox_trade_session_t* v1; // edi
@@ -1665,46 +1654,6 @@ int sub_50EEC0(nox_trade_item_t* a1) {
 	return a1->cost | (v2 << 24);
 }
 
-//----- (0050F2B0) --------------------------------------------------------
-int sub_50F2B0(int a1, nox_trade_item_t* a2) {
-	int v2;             // eax
-	int v3;             // ecx
-	int v4;             // esi
-	int v5;             // edx
-	unsigned short* v6; // ecx
-	int i;              // eax
-	char v9[18];        // [esp+8h] [ebp-14h]
-
-	v2 = (int)a2->item;
-	v3 = a2->cost;
-	v4 = *(uint32_t*)(a1 + 748);
-	v5 = *(uint32_t*)((int)a2->item + 692);
-	v9[0] = -55;
-	v9[1] = 8;
-	*(uint16_t*)&v9[4] = *(uint16_t*)(v2 + 36);
-	*(uint16_t*)&v9[2] = *(uint16_t*)(v2 + 4);
-	*(uint32_t*)&v9[6] = v3;
-	v6 = *(unsigned short**)(v2 + 556);
-	if (v6) {
-		*(uint32_t*)&v9[10] = *v6;
-	} else {
-		*(uint32_t*)&v9[10] = 0;
-	}
-	if (*(uint32_t*)(v2 + 8) & 0x13001000) {
-		for (i = 0; i < 4; ++i) {
-			if (*(uint32_t*)v5) {
-				v9[i + 14] = *(uint8_t*)(*(uint32_t*)v5 + 4);
-			} else {
-				v9[i + 14] = -1;
-			}
-			v5 += 4;
-		}
-	} else {
-		*(uint32_t*)&v9[14] = -1;
-	}
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064), (int)v9, 18, 0, 1);
-}
-
 //----- (0050F3A0) --------------------------------------------------------
 void sub_50F3A0(nox_trade_session_t* a1) {
 	nox_trade_item_t* i; // edi
@@ -1723,16 +1672,6 @@ void sub_50F3A0(nox_trade_session_t* a1) {
 	sub_50F490(a1, a1->player1);
 	sub_50F490(a1, a1->player2);
 	sub_510000(a1);
-}
-
-//----- (0050F450) --------------------------------------------------------
-int sub_50F450(int a1) {
-	int v2;     // edx
-	char v4[2]; // [esp+0h] [ebp-2h]
-
-	v2 = *(uint32_t*)(a1 + 748);
-	*(uint16_t*)v4 = 457;
-	return nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v4, 2, 0, 1);
 }
 
 //----- (0050F4C0) --------------------------------------------------------
@@ -1763,16 +1702,6 @@ void nox_xxx_shopExit_50F4C0(nox_trade_session_t* a1) {
 	} else {
 		sub_510000(a1);
 	}
-}
-
-//----- (0050F560) --------------------------------------------------------
-int nox_xxx_sendEndTradeMsg_50F560(int a1) {
-	int v2;   // edx
-	short v4; // [esp+0h] [ebp-2h]
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v4 = 713;
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), (int)&v4, 2, 0, 1);
 }
 
 //----- (0050F5A0) --------------------------------------------------------
@@ -1826,45 +1755,6 @@ void nox_xxx_tradeAccept_50F5A0(nox_trade_session_t* a1, int a2) {
 	}
 }
 
-//----- (0050F6E0) --------------------------------------------------------
-int sub_50F6E0(int a1) {
-	int v2;   // edx
-	short v4; // [esp+0h] [ebp-2h]
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v4 = 1993;
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), (int)&v4, 2, 0, 1);
-}
-
-//----- (0050F720) --------------------------------------------------------
-int sub_50F720(int a1, nox_trade_session_t* a2) {
-	int v2;  // edx
-	int v3;  // edi
-	int v4;  // esi
-	char v5; // al
-	char v6; // al
-
-	v2 = a1;
-	v3 = a2->accept1;
-	v4 = *(uint32_t*)(a1 + 748);
-	v5 = 0;
-	LOWORD(a1) = 969;
-	BYTE2(a1) = 0;
-	if (v3) {
-		v5 = (a2->player1 != v2) + 1;
-		BYTE2(a1) = (a2->player1 != v2) + 1;
-	}
-	if (a2->accept2) {
-		if (a2->player2 == v2) {
-			v6 = v5 | 1;
-		} else {
-			v6 = v5 | 2;
-		}
-		BYTE2(a1) = v6;
-	}
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064), (int)&a1, 3, 0, 1);
-}
-
 //----- (0050F790) --------------------------------------------------------
 void sub_50F790(nox_trade_session_t* a1, int a2, nox_trade_item_t* a3) {
 	nox_trade_item_t* i;  // esi
@@ -1897,41 +1787,6 @@ uint32_t* sub_50F7F0(int a1, int a2) {
 		result = nox_xxx_playerAddGold_4FA590(a1, **(uint32_t**)(a2 + 692));
 	}
 	return result;
-}
-
-//----- (0050FA00) --------------------------------------------------------
-int nox_xxx_tradeP2PUpdStuff_50FA00(int a1, nox_trade_session_t* a2) {
-	int v2;      // edx
-	int v3;      // esi
-	int v4;      // edx
-	int v5;      // edx
-	char v7[14]; // [esp+4h] [ebp-10h]
-
-	v7[0] = -55;
-	v2 = a2->player1;
-	v3 = *(uint32_t*)(a1 + 748);
-	v7[1] = 6;
-	if (v2 == a1) {
-		v4 = a2->player2;
-		*(uint32_t*)&v7[2] = **(uint32_t**)(a2->gold_obj1 + 692);
-		if (*(uint8_t*)(v4 + 8) & 4) {
-			v5 = a2->gold_obj2;
-			*(uint32_t*)&v7[6] = 0;
-		} else {
-			v5 = a2->gold_obj2;
-			*(uint32_t*)&v7[6] = a2->gold2 - a2->gold1;
-		}
-		*(uint32_t*)&v7[10] = **(uint32_t**)(v5 + 692);
-	} else if (a2->player2 == a1) {
-		*(uint32_t*)&v7[2] = **(uint32_t**)(a2->gold_obj2 + 692);
-		if (*(uint8_t*)(v2 + 8) & 4) {
-			*(uint32_t*)&v7[6] = 0;
-		} else {
-			*(uint32_t*)&v7[6] = a2->gold1 - a2->gold2;
-		}
-		*(uint32_t*)&v7[10] = **(uint32_t**)(a2->gold_obj1 + 692);
-	}
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (int)v7, 14, 0, 1);
 }
 
 //----- (0050FB90) --------------------------------------------------------
@@ -2090,17 +1945,6 @@ int nox_xxx_tradeP2PAddOfferMB_50FE20(nox_trade_session_t* a1, int a2) {
 	}
 	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_tradeItems_2386496, v2);
 	return 1;
-}
-
-//----- (0050FF90) --------------------------------------------------------
-int sub_50FF90(int a1, int a2, int a3) {
-	int v4; // ecx
-	int v6; // [esp+0h] [ebp-4h]
-
-	HIWORD(v6) = *(uint16_t*)(a3 + 36);
-	v4 = *(uint32_t*)(a1 + 748);
-	LOWORD(v6) = 1481;
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064), (int)&v6, 4, 0, 1);
 }
 
 //----- (005103A0) --------------------------------------------------------

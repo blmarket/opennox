@@ -148,40 +148,6 @@ int nox_xxx_servSendShopItems_50F280(int a1, nox_trade_session_t* a2) {
 	return result;
 }
 
-//----- (0050FAE0) --------------------------------------------------------
-int sub_50FAE0(int a1, int a2, int a3, int a4, int a5) {
-	int v5;       // esi
-	short v6;     // dx
-	int v7;       // ecx
-	int v8;       // edx
-	int i;        // eax
-	char v11[15]; // [esp+4h] [ebp-10h]
-
-	v5 = *(uint32_t*)(a1 + 748);
-	v11[0] = -55;
-	v11[2] = a1 == a2;
-	v11[1] = 4;
-	v6 = *(uint16_t*)(a4 + 36);
-	*(uint16_t*)&v11[3] = *(uint16_t*)(a4 + 4);
-	*(uint32_t*)&v11[7] = a5;
-	v7 = *(uint32_t*)(a4 + 8);
-	*(uint16_t*)&v11[5] = v6;
-	if (v7 & 0x13001000) {
-		v8 = *(uint32_t*)(a4 + 692);
-		for (i = 0; i < 4; ++i) {
-			if (*(uint32_t*)v8) {
-				v11[i + 11] = *(uint8_t*)(*(uint32_t*)v8 + 4);
-			} else {
-				v11[i + 11] = -1;
-			}
-			v8 += 4;
-		}
-	} else {
-		*(uint32_t*)&v11[11] = -1;
-	}
-	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v5 + 276) + 2064), (int)v11, 15, 0, 1);
-}
-
 //----- (0050FD60) --------------------------------------------------------
 int sub_50FD60(nox_trade_item_t* a1, int a2) {
 	nox_trade_item_t* v2; // esi
@@ -274,18 +240,6 @@ void sub_510320(int a1, nox_trade_session_t* a2) {
 			}
 		}
 	}
-}
-
-//----- (005104F0) --------------------------------------------------------
-int sub_5104F0(int a1, short a2) {
-	int v2;     // eax
-	char v4[4]; // [esp+0h] [ebp-4h]
-
-	*(uint16_t*)&v4[2] = a2;
-	v2 = *(uint32_t*)(a1 + 748);
-	v4[0] = -55;
-	v4[1] = 27;
-	return nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v4, 4, 0, 1);
 }
 
 //----- (00510540) --------------------------------------------------------
