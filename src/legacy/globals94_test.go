@@ -38,7 +38,8 @@ func TestMarkFramesOnOff(t *testing.T) {
 		} else {
 			ret = uint32(uintptr(ctest_nox_xxx_unitSetOnOff_4E4670(o.addr(0), int32([]int{0, 1, 2, -1}[r.IntN(4)]))))
 		}
-		res = append(res, testMems{o}.ref(ret), o.u32(16), o.u32(132), o.u32(152), o[560:688].clone())
+		// (Of the updates, and the word past them.)
+		res = append(res, testMems{o}.ref(ret), o.u32(16), o.u32(132), o.u32(152), o[560:692].clone())
 	}
-	require.Equal(t, "25bb0339d0414d8fc4b81a69ebee209ab7eda39f", hashResults(res...))
+	require.Equal(t, "6eeae2bd58fbef09869509a2e5c45334120ff799", hashResults(res...))
 }
