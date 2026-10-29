@@ -116,10 +116,11 @@ func TestScriptBuiltinsOwners(t *testing.T) {
 		if unit != nil {
 			all = append(testMems{unit}, objs...)
 		}
-		res = append(res, ret, vm.stack)
+		// (A copy of the stack: it is reused.)
+		res = append(res, ret, append([]int32(nil), vm.stack...))
 		for _, o := range objs {
 			res = append(res, o.u32(12), all.ref(o.u32(508)), all.ref(o.u32(512)), all.ref(o.u32(516)))
 		}
 	}
-	require.Equal(t, "563768456a971be93b9ba38eb66bdee8116edf13", hashResults(res...))
+	require.Equal(t, "717b2ef5146e6dbec9fe144b0e6e3883b506a2e2", hashResults(res...))
 }
