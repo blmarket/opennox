@@ -43,11 +43,18 @@ func TestWindowsPlaceChat(t *testing.T) {
 			if r.IntN(2) == 0 {
 				fnc = focusable
 			}
-			w := tg.g.NewWindowRaw(nil, gui.StatusFlags([]uint32{0, 0x10, 0x8}[r.IntN(3)]), r.IntN(100), r.IntN(100), 1+r.IntN(300), 1+r.IntN(300), fnc)
+			h := 1 + r.IntN(300)
+			if r.IntN(4) == 0 {
+				h = -h
+			}
+			w := tg.g.NewWindowRaw(nil, gui.StatusFlags([]uint32{0, 0x10, 0x8}[r.IntN(3)]), r.IntN(100), r.IntN(100), 1+r.IntN(300), h, fnc)
 			tg.wins = append(tg.wins, w)
 		}
 		if r.IntN(2) == 0 {
 			tg.wins[r.IntN(len(tg.wins))].StackPush()
+		}
+		if r.IntN(2) == 0 {
+			tg.g.Focus(tg.wins[r.IntN(len(tg.wins))])
 		}
 		win := func() uint32 {
 			if k := r.IntN(len(tg.wins) + 1); k < len(tg.wins) {
@@ -78,7 +85,14 @@ func TestWindowsPlaceChat(t *testing.T) {
 			dialog.set32(0, win())
 			offX.set32(0, uint32(r.IntN(50)))
 			offY.set32(0, uint32(r.IntN(50)))
-			ret = ctest_sub_4C0560(int32(r.IntN(900)-50), int32(r.IntN(700)-50))
+			// (At the edges of the screen, for some.)
+			var w, h int32
+			if d := tg.win(dialog.u32(0)); d != nil {
+				w, h = int32(d.SizeVal.X), int32(d.SizeVal.Y)
+			}
+			x := int32(offX.u32(0)) + []int32{0, -1, int32(width.u32(0)) - w, int32(width.u32(0)) - w - 1, int32(r.IntN(900) - 50)}[r.IntN(5)]
+			y := int32(offY.u32(0)) + []int32{0, -1, int32(height.u32(0)) - h, int32(height.u32(0)) - h - 1, int32(r.IntN(700) - 50)}[r.IntN(5)]
+			ret = ctest_sub_4C0560(x, y)
 		default:
 			noxflags.UnsetGame(noxflags.GetGame())
 			noxflags.SetGame([]noxflags.GameFlag{0, 2048, 4096}[r.IntN(3)])
@@ -96,5 +110,5 @@ func TestWindowsPlaceChat(t *testing.T) {
 		}
 		res = append(res, ret, tg.state(), tg.words())
 	}
-	require.Equal(t, "b7171df35c746cf604a99839d88af7a361554eb2", hashResults(res...))
+	require.Equal(t, "590c20eaf064bc8a515348c91083ca4163431b10", hashResults(res...))
 }
