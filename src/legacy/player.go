@@ -338,7 +338,7 @@ func Sub_4D79A0(pli ntype.PlayerInd) {
 }
 
 func Sub_4E80C0(pli ntype.PlayerInd) {
-	C.sub_4E80C0(C.char(pli))
+	sub_4E80C0(C.char(pli))
 }
 
 func Nox_xxx_player_4E3CE0() int {

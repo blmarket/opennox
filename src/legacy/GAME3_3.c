@@ -1855,25 +1855,6 @@ void nox_xxx_spawnSomeBarrel_4E7470(int a1, int a2) {
 	}
 }
 
-//----- (004E7540) --------------------------------------------------------
-void sub_4E7540(nox_object_t* a1p, nox_object_t* a2p) {
-	int a1 = a1p;
-	int a2 = a2p;
-	int v3; // eax
-
-	if (a1) {
-		if (a2) {
-			if (*(uint8_t*)(a1 + 8) & 4 && *(uint8_t*)(a2 + 8) & 4 && a1 != a2) {
-				v3 = *(uint32_t*)(a2 + 748);
-				*(uint32_t*)(*(uint32_t*)(v3 + 276) + 3604) =
-					*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2064);
-				*(uint32_t*)(*(uint32_t*)(v3 + 276) + 3608) = gameFrame();
-				*(uint32_t*)(*(uint32_t*)(v3 + 276) + 3600) = 1;
-			}
-		}
-	}
-}
-
 //----- (004E75B0) --------------------------------------------------------
 char nox_xxx_objectSetOn_4E75B0(nox_object_t* obj) {
 	int a1 = obj;
@@ -2058,25 +2039,6 @@ char* nox_xxx_unitPostCreateNotify_4E7F10(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (004E80C0) --------------------------------------------------------
-int sub_4E80C0(char a1) {
-	int result; // eax
-	int v2;     // esi
-	int v3;     // edx
-
-	result = nox_server_getFirstObject_4DA790();
-	if (result) {
-		v2 = ~(1 << a1);
-		do {
-			v3 = v2 & *(uint32_t*)(result + 140);
-			*(uint32_t*)(result + 144) &= v2;
-			*(uint32_t*)(result + 140) = v3;
-			result = nox_server_getNextObject_4DA7A0(result);
-		} while (result);
-	}
-	return result;
-}
-
 //----- (004E8110) --------------------------------------------------------
 char* sub_4E8110(int a1) {
 	int v1;       // edi
@@ -2125,25 +2087,6 @@ char* sub_4E8110(int a1) {
 				result = (char*)nox_server_getNextObject_4DA7A0((int)v4);
 				v4 = result;
 			} while (result);
-		}
-	}
-	return result;
-}
-
-//----- (004E81D0) --------------------------------------------------------
-int sub_4E81D0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result; // eax
-
-	result = *getMemU32Ptr(0x5D4594, 1567728);
-	if (!*getMemU32Ptr(0x5D4594, 1567728)) {
-		result = nox_xxx_getNameId_4E3AA0("Pixie");
-		*getMemU32Ptr(0x5D4594, 1567728) = result;
-	}
-	if (a1) {
-		if (*(unsigned short*)(a1 + 4) == result) {
-			result = *(uint32_t*)(a1 + 748);
-			*(uint32_t*)(result + 4) = 0;
 		}
 	}
 	return result;
@@ -4395,24 +4338,6 @@ void nox_xxx_collidePoisonGasTrap_4EB910(int* a1, int a2) {
 	}
 }
 
-//----- (004EB9B0) --------------------------------------------------------
-int sub_4EB9B0(int a1, int a2) {
-	uint32_t* v2; // esi
-	int result;   // eax
-
-	v2 = *(uint32_t**)(a1 + 748);
-	result = a2;
-	if (a2 && (result = nox_xxx_findParentChainPlayer_4EC580(a2)) != 0 && *(uint8_t*)(result + 8) & 4) {
-		*v2 = result;
-		v2[1] = *(unsigned char*)(result + 52);
-		v2[4] = gameFrame();
-	} else {
-		*v2 = 0;
-		v2[1] = 0;
-	}
-	return result;
-}
-
 //----- (004EBA00) --------------------------------------------------------
 void nox_xxx_collideBall_4EBA00(int a1, int a2) {
 	char* v2;         // ebp
@@ -4836,44 +4761,6 @@ uint32_t* nox_xxx_respawnAdd_4EC5E0(nox_object_t* a1p) {
 		}
 	}
 	return result;
-}
-
-//----- (004ECBD0) --------------------------------------------------------
-int sub_4ECBD0(int a1) {
-	int result; // eax
-
-	if (*(uint32_t*)(a1 + 8) & 0x10000000) {
-		result = sub_4ECC00(*(const char***)(*(uint32_t*)(a1 + 692) + 4));
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (004ECC00) --------------------------------------------------------
-int sub_4ECC00(const char** a1) {
-	const char* v1;    // esi
-	int v2;            // edx
-	unsigned char* v3; // edi
-
-	if (!a1) {
-		return 0;
-	}
-	v1 = *(const char**)getMemAt(0x587000, 205224);
-	v2 = 0;
-	if (!*getMemU32Ptr(0x587000, 205224)) {
-		return 0;
-	}
-	v3 = getMemAt(0x587000, 205224);
-	while (strcmp(*a1, v1)) {
-		v1 = (const char*)*((uint32_t*)v3 + 2);
-		v3 += 8;
-		++v2;
-		if (!v1) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 205228 + 8 * v2);
 }
 
 //----- (004ECCB0) --------------------------------------------------------
@@ -8546,48 +8433,6 @@ int sub_4F2210() {
 	return result;
 }
 // 4F23B8: variable 'v28' is possibly undefined
-
-//----- (004F24E0) --------------------------------------------------------
-int sub_4F24E0(int a1) {
-	int v1;            // eax
-	unsigned char* v2; // ecx
-
-	v1 = *getMemU32Ptr(0x587000, 207108);
-	if (!*getMemU32Ptr(0x587000, 207108)) {
-		return 0;
-	}
-	v2 = getMemAt(0x587000, 207108);
-	while (v1 != a1 || !*((uint32_t*)v2 + 1)) {
-		v1 = *((uint32_t*)v2 + 3);
-		v2 += 12;
-		if (!v1) {
-			return 0;
-		}
-	}
-	if (a1 && a1 != 34 && a1 != 27 && a1 != 9 && a1 != 41) {
-		return 1;
-	} else {
-		return 0;
-	}
-}
-
-//----- (004F2530) --------------------------------------------------------
-int sub_4F2530(int a1) {
-	int v1;           // eax
-	unsigned char* i; // ecx
-
-	v1 = *getMemU32Ptr(0x587000, 207796);
-	if (!*getMemU32Ptr(0x587000, 207796)) {
-		return 0;
-	}
-	for (i = getMemAt(0x587000, 207796); v1 != a1 || !*((uint32_t*)i + 1); i += 12) {
-		v1 = *((uint32_t*)i + 3);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return a1 != 0;
-}
 
 //----- (004F2590) --------------------------------------------------------
 int sub_4F2590(int a1) {

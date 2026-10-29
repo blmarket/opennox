@@ -695,7 +695,7 @@ func Sub_4E5B80(a1 *server.Object) int {
 	return int(sub_4E5B80(asObjectC(a1)))
 }
 func Sub_4E81D0(a1 *server.Object) {
-	C.sub_4E81D0(asObjectC(a1))
+	sub_4E81D0(asObjectC(a1))
 }
 func Sub_4D71E0(a1 int) {
 	sub_4D71E0(C.int(a1))
