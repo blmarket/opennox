@@ -4177,36 +4177,6 @@ void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) 
 	}
 }
 
-//----- (004259F0) --------------------------------------------------------
-int* sub_4259F0() {
-	int* result; // eax
-	int* v1;     // ebx
-	int* v2;     // ebp
-	int* v3;     // esi
-	int* v4;     // edi
-
-	result = sub_425A50();
-	v1 = result;
-	if (result) {
-		do {
-			v2 = sub_425A60(v1);
-			v3 = sub_425BC0((int)v1);
-			if (v3) {
-				do {
-					v4 = sub_425BE0(v3);
-					nox_common_list_remove_425920((uint32_t**)v3);
-					free(v3);
-					v3 = v4;
-				} while (v4);
-			}
-			nox_common_list_remove_425920((uint32_t**)v1);
-			free(v1);
-			v1 = v2;
-		} while (v2);
-	}
-	return result;
-}
-
 //----- (00425A70) --------------------------------------------------------
 nox_player_team_t* sub_425A70(int a1) {
 	nox_player_team_t* result; // eax
@@ -4700,38 +4670,6 @@ void nox_xxx_comJournalEntryAdd_427500(nox_object_t* a1p, char* a2, short a3) {
 	}
 }
 
-//----- (00427590) --------------------------------------------------------
-int nox_xxx_journalEntryRemove_427590(nox_playerInfo* a1p, const char* a2) {
-	int a1 = a1p;
-	int v2; // edi
-	int v4; // eax
-	int v5; // eax
-
-	v2 = *(uint32_t*)(a1 + 3644);
-	if (!v2) {
-		return 0;
-	}
-	while (strcmp((const char*)v2, a2)) {
-		v2 = *(uint32_t*)(v2 + 64);
-		if (!v2) {
-			return 0;
-		}
-	}
-	v4 = *(uint32_t*)(v2 + 68);
-	if (v4) {
-		*(uint32_t*)(v4 + 64) = *(uint32_t*)(v2 + 64);
-	}
-	v5 = *(uint32_t*)(v2 + 64);
-	if (v5) {
-		*(uint32_t*)(v5 + 68) = *(uint32_t*)(v2 + 68);
-	}
-	if (v2 == *(uint32_t*)(a1 + 3644)) {
-		*(uint32_t*)(a1 + 3644) = *(uint32_t*)(v2 + 64);
-	}
-	free((void*)v2);
-	return 1;
-}
-
 //----- (00427630) --------------------------------------------------------
 void nox_xxx_comJournalEntryRemove_427630(int a1, const char* a2) {
 	int v2; // esi
@@ -4789,39 +4727,6 @@ int nox_xxx_comUpdateEntryAll_427770(const char* a1, short a2) {
 
 //----- (004277B0) --------------------------------------------------------
 // This removes player's journal with matching bitmask
-int sub_4277B0(nox_object_t* a1p, unsigned short a2) {
-	int a1 = a1p;
-	int v2;     // edi
-	int result; // eax
-	int v4;     // esi
-	int v5;     // edx
-	int v6;     // ecx
-
-	v2 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 276);
-	result = *(uint32_t*)(v2 + 3644);
-	if (result) {
-		do {
-			v4 = *(uint32_t*)(result + 64);
-			if (a2 & *(uint16_t*)(result + 72)) {
-				v5 = *(uint32_t*)(result + 68);
-				if (v5) {
-					*(uint32_t*)(v5 + 64) = *(uint32_t*)(result + 64);
-				}
-				v6 = *(uint32_t*)(result + 64);
-				if (v6) {
-					*(uint32_t*)(v6 + 68) = *(uint32_t*)(result + 68);
-				}
-				if (result == *(uint32_t*)(v2 + 3644)) {
-					*(uint32_t*)(v2 + 3644) = *(uint32_t*)(result + 64);
-				}
-				free((void*)result);
-			}
-			result = v4;
-		} while (v4);
-	}
-	return result;
-}
-
 //----- (00427DF0) --------------------------------------------------------
 int sub_427DF0(int a1, int* a2, float a3) {
 	double v3; // st7

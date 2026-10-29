@@ -167,7 +167,7 @@ func Nox_server_doPlayersAutoRespawn_40A5F0() int {
 	return int(nox_server_doPlayersAutoRespawn_40A5F0())
 }
 func Sub_4E4100() uint32 {
-	return uint32(C.sub_4E4100())
+	return uint32(sub_4E4100())
 }
 func Nox_call_objectType_parseUpdate_go(a1 unsafe.Pointer, a2 string, a3 unsafe.Pointer) int {
 	cstr := CString(a2)

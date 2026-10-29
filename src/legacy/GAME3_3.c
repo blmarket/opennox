@@ -927,36 +927,6 @@ void sub_4E40C0(float a1) {
 //----- (004E40F0) --------------------------------------------------------
 double sub_4E40F0() { return *getMemFloatPtr(0x587000, 202036); }
 
-//----- (004E4100) --------------------------------------------------------
-int sub_4E4100() {
-	unsigned int v0; // ebp
-	int v1;          // esi
-	int v2;          // edi
-	int result;      // eax
-
-	v0 = 0;
-	v1 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	if (!v1) {
-		return 1;
-	}
-	do {
-		v2 = *(uint32_t*)(v1 + 748);
-		if (!nox_common_gameFlags_check_40A5C0(1) ||
-			!nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) ||
-			*(uint8_t*)(*(uint32_t*)(v2 + 276) + 2064) != 31) {
-			if (*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4792)) {
-				++v0;
-			}
-		}
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(v1);
-		v1 = result;
-	} while (result);
-	if (v0 < 6) {
-		return 1;
-	}
-	return result;
-}
-
 //----- (004E41B0) --------------------------------------------------------
 int sub_4E41B0(char* a1) {
 	FILE* v1; // edi
@@ -2585,39 +2555,6 @@ bool nox_server_questMaybeWarp_4E8F60() {
 		return 0;
 	}
 	return allow;
-}
-
-//----- (004E9010) --------------------------------------------------------
-int sub_4E9010() {
-	int v0; // ebp
-	int v1; // edi
-	int v2; // esi
-
-	v0 = 0;
-	v1 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	if (v1) {
-		while (1) {
-			v2 = *(uint32_t*)(v1 + 748);
-			if (!nox_common_gameFlags_check_40A5C0(1) ||
-				!nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) ||
-				*(uint8_t*)(*(uint32_t*)(v2 + 276) + 2064) != 31) {
-				if (*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4792)) {
-					++v0;
-					if (!*(uint32_t*)(v2 + 312)) {
-						break;
-					}
-				}
-			}
-			v1 = nox_xxx_getNextPlayerUnit_4DA7F0(v1);
-			if (!v1) {
-				if (!v0) {
-					return 0;
-				}
-				return 1;
-			}
-		}
-	}
-	return 0;
 }
 
 //----- (004E9090) --------------------------------------------------------

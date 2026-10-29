@@ -551,37 +551,6 @@ int nox_xxx_spellTagCreature_530160(uint32_t* a1) {
 	return 0;
 }
 
-//----- (00530270) --------------------------------------------------------
-int sub_530270(int a1) {
-	int result;   // eax
-	int v2;       // edi
-	uint32_t* v3; // edx
-	short v4;     // cx
-	char v5[7];   // [esp+8h] [ebp-8h]
-
-	result = *(uint32_t*)(a1 + 16);
-	if (result) {
-		if (*(uint8_t*)(result + 8) & 4) {
-			v2 = *(uint32_t*)(result + 748);
-			result = *(uint32_t*)(a1 + 48);
-			if (result) {
-				if (!(*(uint8_t*)(result + 8) & 4)) {
-					nox_xxx_netUnmarkMinimapObj_417300(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), result, 1);
-				}
-				v3 = *(uint32_t**)(a1 + 48);
-				v5[0] = -46;
-				*(uint16_t*)&v5[1] = nox_xxx_netGetUnitCodeServ_578AC0(v3);
-				v4 = *(uint16_t*)(*(uint32_t*)(a1 + 48) + 4);
-				v5[5] = 2;
-				*(uint16_t*)&v5[3] = v4;
-				v5[6] = 1;
-				result = nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v5, 7, 0, 1);
-			}
-		}
-	}
-	return result;
-}
-
 //----- (00530310) --------------------------------------------------------
 int nox_xxx_spellBlink2_530310(uint32_t* a1) {
 	int result; // eax

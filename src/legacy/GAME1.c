@@ -1418,45 +1418,6 @@ char* nox_xxx_clientEquipWeaponArmor_417AA0(char a1, int a2, int a3, int a4) {
 	return result;
 }
 
-//----- (00417B80) --------------------------------------------------------
-char* sub_417B80(char a1, int a2, int a3) {
-	char* result; // eax
-	int v4;       // ecx
-	int v5;       // edx
-	int v6;       // ecx
-	char* i;      // edx
-	int v8;       // edx
-	int v9;       // ecx
-	char* j;      // edx
-
-	result = nox_common_playerInfoGetByID_417040(a2);
-	if (result) {
-		v4 = ~a3;
-		if (a1 == 84) {
-			v5 = v4 & *((uint32_t*)result + 1);
-			v6 = 0;
-			*((uint32_t*)result + 1) = v5;
-			for (i = result + 2324; *(uint32_t*)i != a3; i += 24) {
-				if (++v6 >= 27) {
-					return result;
-				}
-			}
-			*(uint32_t*)&result[24 * v6 + 2324] = 0;
-		} else {
-			v8 = v4 & *(uint32_t*)result;
-			v9 = 0;
-			*(uint32_t*)result = v8;
-			for (j = result + 2972; *(uint32_t*)j != a3; j += 24) {
-				if (++v9 >= 26) {
-					return result;
-				}
-			}
-			*(uint32_t*)&result[24 * v9 + 2972] = 0;
-		}
-	}
-	return result;
-}
-
 //----- (00417CF0) --------------------------------------------------------
 int sub_417CF0() { return nox_server_teamsZzz_419030(0); }
 
