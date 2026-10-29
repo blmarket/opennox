@@ -1,0 +1,112 @@
+package legacy
+
+/*
+#include "defs.h"
+#include "GAME1_1.h"
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
+
+// Functions that check the teams of objects, delete the expired objects, clear lists, copy names
+// (of the server), and set the statuses of chests, ported to Go. They keep their C names and
+// signatures, for the C code that calls them.
+
+//export sub_4F7CE0
+func sub_4F7CE0(a1, a2 C.int) C.int {
+	// Whether the object a1 is of the flag 0x1000000, and of the team a2 (of none, or of a1 of no
+	// team).
+	if ldU32(intPtr(a1), 16)&0x1000000 == 0 {
+		return 0
+	}
+	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(a1+48) == 0 ||
+		C.nox_xxx_teamCompare2_419180(intPtr(a1+48), C.uchar(a2)) != 0))
+}
+
+//export sub_41FA50
+func sub_41FA50(a1 *C.char) {
+	if a1 != nil {
+		C.strcpy((*C.char)(memmap.PtrOff(0x5D4594, 534756)), a1)
+	}
+}
+
+//export nox_xxx_updateOneSecondDie_53CB60
+func nox_xxx_updateOneSecondDie_53CB60(a1 C.int) {
+	if gameFrame()-ldU32(intPtr(a1), 128) >= gameFPS() {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
+	}
+}
+
+//export nox_xxx_updateSelfDestruct_53CC90
+func nox_xxx_updateSelfDestruct_53CC90(a1 C.int) {
+	if gameFrame()-ldU32(intPtr(a1), 128) > 2 {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
+	}
+}
+
+//export nox_xxx_updateExpire_53DB00
+func nox_xxx_updateExpire_53DB00(a1 C.int) {
+	if ldU32(intPtr(a1), 128) > gameFrame() || ldU32(intPtr(a1), 136) < gameFrame() {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
+	}
+}
+
+//export sub_40A740
+func sub_40A740() C.int {
+	// Whether the game is of the flag 128, and its settings of the flag 0x80 at 53.
+	v0 := unsafe.Pointer(sub_4165B0())
+	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(128)) && int8(ldU8(v0, 53)) < 0))
+}
+
+//export sub_4259C0
+func sub_4259C0() {
+	if memmap.Uint32(0x5D4594, 599472) == 0 {
+		nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 599460)))
+		*memmap.PtrUint32(0x5D4594, 599472) = 1
+	}
+}
+
+//export sub_4D11A0
+func sub_4D11A0() {
+	if memmap.Uint32(0x5D4594, 1548504) == 0 {
+		nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1548492)))
+		*memmap.PtrUint32(0x5D4594, 1548504) = 1
+	}
+}
+
+//export nox_xxx_copyServerIPAndPort_431790
+func nox_xxx_copyServerIPAndPort_431790(a1 *C.char) *C.char {
+	if a1 == nil {
+		return nil
+	}
+	return C.strncpy((*C.char)(memmap.PtrOff(0x5D4594, 806060)), a1, 23)
+}
+
+//export nox_xxx_initChest_4F0400
+func nox_xxx_initChest_4F0400(a1 C.int) *C.int {
+	if ldU8(intPtr(a1), 20)&0xE == 0 {
+		nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(intPtr(a1)), 2)
+	}
+	return (*C.int)(intPtr(a1))
+}
+
+//export nox_xxx_breakInit_4F0570
+func nox_xxx_breakInit_4F0570(a1 C.int) *C.int {
+	if ldU8(intPtr(a1), 20)&0xE == 0 {
+		nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(intPtr(a1)), 2)
+	}
+	return (*C.int)(intPtr(a1))
+}
+
+//export sub_48D7B0
+func sub_48D7B0() *C.int {
+	// Walks the list at 1197340, to its end.
+	p := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)))
+	for p != nil {
+		p = nox_common_list_getNextSafe_4258A0(p)
+	}
+	return nil
+}

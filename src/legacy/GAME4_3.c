@@ -6190,13 +6190,6 @@ void nox_xxx_updateBlackPowderBarrel_53C9A0(float* a1) {
 	}
 }
 
-//----- (0053CB60) --------------------------------------------------------
-void nox_xxx_updateOneSecondDie_53CB60(int a1) {
-	if ((unsigned int)(gameFrame() - *(uint32_t*)(a1 + 128)) >= (int)gameFPS()) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
-}
-
 //----- (0053CB90) --------------------------------------------------------
 void nox_xxx_updateWaterBarrel_53CB90(int a1) {
 	unsigned int v1; // eax
@@ -6232,13 +6225,6 @@ void nox_xxx_waterBarrel_53CC30(float* a1, int a2) {
 			nox_xxx_delayedDeleteObject_4E5CC0((int)a1);
 			*getMemU32Ptr(0x5D4594, 2488664) = 1;
 		}
-	}
-}
-
-//----- (0053CC90) --------------------------------------------------------
-void nox_xxx_updateSelfDestruct_53CC90(int a1) {
-	if ((unsigned int)(gameFrame() - *(uint32_t*)(a1 + 128)) > 2) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
 	}
 }
 
@@ -6574,13 +6560,6 @@ void nox_xxx_updateArachnaphobia_53DA60(int* a1) {
 	}
 	if (v1 - a1[32] > (unsigned int)(3 * gameFPS())) {
 		nox_xxx_delayedDeleteObject_4E5CC0((int)a1);
-	}
-}
-
-//----- (0053DB00) --------------------------------------------------------
-void nox_xxx_updateExpire_53DB00(int a1) {
-	if (*(uint32_t*)(a1 + 128) > gameFrame() || *(uint32_t*)(a1 + 136) < gameFrame()) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
 	}
 }
 

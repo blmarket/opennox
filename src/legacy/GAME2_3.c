@@ -467,17 +467,6 @@ void sub_48D760() {
 	*getMemU16Ptr(0x5D4594, 1197360) = 0;
 }
 
-//----- (0048D7B0) --------------------------------------------------------
-int* sub_48D7B0() {
-	int* result; // eax
-
-	for (result = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1197340)); result;
-		 result = nox_common_list_getNextSafe_4258A0(result)) {
-		;
-	}
-	return result;
-}
-
 //----- (0048D880) --------------------------------------------------------
 void nox_xxx_createTextBubble_48D880(void* a1p, wchar2_t* a2) {
 	int a1 = a1p;

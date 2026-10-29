@@ -2454,13 +2454,6 @@ int sub_41E470() {
 	return result;
 }
 
-//----- (0041FA50) --------------------------------------------------------
-void sub_41FA50(const char* a1) {
-	if (a1) {
-		strcpy((char*)getMemAt(0x5D4594, 534756), a1);
-	}
-}
-
 //----- (0041FDE0) --------------------------------------------------------
 int nox_xxx_officialStringCmp_41FDE0() {
 	int v0;         // ebx
@@ -4210,14 +4203,6 @@ void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) 
 	list->field_1 = cur;
 	if (it) { // see above note
 		it->field_0 = cur;
-	}
-}
-
-//----- (004259C0) --------------------------------------------------------
-void sub_4259C0() {
-	if (!*getMemU32Ptr(0x5D4594, 599472)) {
-		nox_common_list_clear_425760(getMemAt(0x5D4594, 599460));
-		*getMemU32Ptr(0x5D4594, 599472) = 1;
 	}
 }
 

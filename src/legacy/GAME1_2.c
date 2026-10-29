@@ -3032,16 +3032,6 @@ void nox_client_screenParticlesDraw_431720(nox_draw_viewport_t* rdr) {
 	}
 }
 
-//----- (00431790) --------------------------------------------------------
-char* nox_xxx_copyServerIPAndPort_431790(char* a1) {
-	char* result; // eax
-
-	result = a1;
-	if (a1) {
-		result = strncpy((char*)getMemAt(0x5D4594, 806060), a1, 0x17u);
-	}
-	return result;
-}
 // 4335F8: variable 'v12' is possibly undefined
 
 //----- (00435040) --------------------------------------------------------

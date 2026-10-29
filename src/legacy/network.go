@@ -183,7 +183,7 @@ func Nox_server_makeServerInfoPacket_554040(src, dst []byte) int {
 }
 
 func Sub_40A740() int {
-	return int(C.sub_40A740())
+	return int(sub_40A740())
 }
 
 func Sub_417DE0() int {

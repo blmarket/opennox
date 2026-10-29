@@ -339,7 +339,7 @@ func Nox_motd_4463E0(a1 int) {
 	C.nox_motd_4463E0(C.int(a1))
 }
 func Sub_4259C0() {
-	C.sub_4259C0()
+	sub_4259C0()
 }
 func Sub_518770() int {
 	return int(C.sub_518770())

@@ -1273,12 +1273,6 @@ void nox_xxx_mapFindPlayerStart_4F7AB0(float2* a1, nox_object_t* a2p) {
 	}
 }
 
-//----- (004F7CE0) --------------------------------------------------------
-int sub_4F7CE0(int a1, int a2) {
-	return *(uint32_t*)(a1 + 16) & 0x1000000 &&
-		   (!a2 || !nox_xxx_servObjectHasTeam_419130(a1 + 48) || nox_xxx_teamCompare2_419180(a1 + 48, a2));
-}
-
 //----- (004F7D30) --------------------------------------------------------
 int nox_xxx_playerSubStamina_4F7D30(nox_object_t* a1p, int a2) {
 	int a1 = a1p;

@@ -81,7 +81,7 @@ int sub_41F4B0();
 uint32_t* sub_41F790(char* a1);
 int sub_41F800(char* a1);
 char* sub_41FA40();
-void sub_41FA50(const char* a1);
+void sub_41FA50(char* a1);
 int sub_41FBE0(uint32_t* a1, uint32_t* a2);
 int nox_xxx_officialStringCmp_41FDE0();
 int sub_4200E0();

@@ -48,7 +48,7 @@ func Nox_xxx_loadModifyers_4158C0() {
 }
 
 func Sub_4D11A0() {
-	C.sub_4D11A0()
+	sub_4D11A0()
 }
 
 func Sub_431370() int {

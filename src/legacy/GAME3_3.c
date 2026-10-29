@@ -6538,17 +6538,6 @@ int nox_xxx_initFrog_4F03B0(int a1) {
 	return result;
 }
 
-//----- (004F0400) --------------------------------------------------------
-int* nox_xxx_initChest_4F0400(int a1) {
-	int* result; // eax
-
-	result = (int*)a1;
-	if (!(*(uint8_t*)(a1 + 20) & 0xE)) {
-		nox_xxx_unitSetXStatus_4E4800(a1, (int*)2);
-	}
-	return result;
-}
-
 //----- (004F0450) --------------------------------------------------------
 int sub_4F0450(int a1) {
 	int v1;     // edi
@@ -6600,17 +6589,6 @@ int nox_xxx_unitInitGold_4F04B0(int a1) {
 			 (unsigned long long)(long long)(v9 * *getMemDoublePtr(0x581450, 10248));
 		result = nox_common_randomInt_415FA0(15, 30);
 		*v2 = result + v6;
-	}
-	return result;
-}
-
-//----- (004F0570) --------------------------------------------------------
-int* nox_xxx_breakInit_4F0570(int a1) {
-	int* result; // eax
-
-	result = (int*)a1;
-	if (!(*(uint8_t*)(a1 + 20) & 0xE)) {
-		nox_xxx_unitSetXStatus_4E4800(a1, (int*)2);
 	}
 	return result;
 }
