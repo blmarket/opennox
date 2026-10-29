@@ -3399,17 +3399,6 @@ char nox_xxx_netSendObjects2Plr_519410(nox_object_t* a1p, nox_object_t* a2p) {
 	return v4;
 }
 
-//----- (00519710) --------------------------------------------------------
-int sub_519710(void* a1) {
-	int result; // eax
-
-	result = sub_417270(*(unsigned char*)(*(uint32_t*)((uint32_t)a1 + 276) + 2064));
-	if (result) {
-		result = result > 60 || gameFrame() - *(uint32_t*)((uint32_t)a1 + 268) > (unsigned int)(60 / result);
-	}
-	return result;
-}
-
 //----- (0051A500) --------------------------------------------------------
 int sub_51A500(int a1) {
 	int v1;           // ecx

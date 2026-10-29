@@ -207,7 +207,7 @@ func Nox_xxx_playerMapTracksObj_4173D0(a1 int, a2 *server.Object) int {
 	return int(C.nox_xxx_playerMapTracksObj_4173D0(C.int(a1), asObjectC(a2)))
 }
 func Sub_519710(a1 unsafe.Pointer) int {
-	return int(C.sub_519710(a1))
+	return int(sub_519710(a1))
 }
 func Nox_xxx_updateUnits_51B100_D() {
 	C.nox_xxx_updateUnits_51B100_D()

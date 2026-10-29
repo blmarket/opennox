@@ -5446,49 +5446,6 @@ void nox_xxx_dieMonsterGen_54E630(int a1) {
 	nox_xxx_delayedDeleteObject_4E5CC0(a1);
 }
 
-//----- (0054E6F0) --------------------------------------------------------
-int sub_54E6F0(int a1, int a2) {
-	int result; // eax
-
-	result = sub_54E730(a2, a1);
-	if (result) {
-		result = !nox_xxx_unitsHaveSameTeam_4EC520(a1, a2) || nox_xxx_GetGameplayFlags_417D90() & 1;
-	}
-	return result;
-}
-
-//----- (0054E730) --------------------------------------------------------
-int sub_54E730(int a1, int a2) {
-	int v2;     // ecx
-	int v3;     // eax
-	int result; // eax
-	int v5;     // eax
-
-	if (*(uint8_t*)(a2 + 8) & 1) {
-		return 0;
-	}
-	v2 = *(uint32_t*)(a1 + 16);
-	if (v2 & 0x20) {
-		return 0;
-	}
-	v3 = *(uint32_t*)(a2 + 16);
-	if (v3 & 0x20 || !*(uint32_t*)(a1 + 696) || !*(uint32_t*)(a2 + 696) || v3 & 0x40) {
-		return 0;
-	}
-	if ((v3 & 0x80u) != 0) {
-		return 1;
-	}
-	if (v2 & 0x11 && v3 & 0x4000 || v3 & 0x11 && v2 & 0x4000 ||
-		(v2 & 0x400 || v3 & 0x400) && nox_xxx_unitsHaveSameTeam_4EC520(a2, a1) ||
-		(v5 = *(uint32_t*)(a1 + 508)) != 0 && *(uint8_t*)(a1 + 8) & 1 && !(*(uint8_t*)(a1 + 12) & 2) &&
-			*(uint8_t*)(v5 + 8) & 2 && *(uint8_t*)(a2 + 8) & 2 &&
-			(!nox_xxx_unitIsEnemyTo_5330C0(v5, a2) || nox_xxx_unitsHaveSameTeam_4EC520(a2, *(uint32_t*)(a1 + 508)))) {
-		return 0;
-	} else {
-		return 1;
-	}
-}
-
 //----- (0054E810) --------------------------------------------------------
 int sub_54E810(int a1, float2* a2, int a3) {
 	int a3a[4]; // [esp+0h] [ebp-10h]
