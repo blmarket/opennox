@@ -127,10 +127,20 @@ func TestObjectOwners(t *testing.T) {
 			ret = ctest_sub_4ECBD0(o.addr(0))
 		}
 		res = append(res, ret, pixie.u32(0))
+		// (A pointer to one of the blocks, or the value: random values can be in the blocks.)
+		exact := func(v uint32) any {
+			for i, m := range refs {
+				if v == uint32(m.addr(0)) {
+					return []int{i}
+				}
+			}
+			return v
+		}
 		for _, m := range refs {
 			// (Of the values of the objects and data, but pointers.)
-			for _, off := range []int{0, 4, 16, 52, 140, 144} {
-				res = append(res, refs.ref(m.u32(off)))
+			res = append(res, exact(m.u32(0)))
+			for _, off := range []int{4, 16, 52, 140, 144} {
+				res = append(res, m.u32(off))
 			}
 		}
 		for _, m := range []cmem{o, o2} {
@@ -138,5 +148,5 @@ func TestObjectOwners(t *testing.T) {
 			res = append(res, pi.u32(3600), pi.u32(3604), pi.u32(3608))
 		}
 	}
-	require.Equal(t, "bbb20cdc5c3a4be1da8d03095548192218f12e16", hashResults(res...))
+	require.Equal(t, "d2899eea6f9f88a78070df46306f8b1a1529a9ef", hashResults(res...))
 }
