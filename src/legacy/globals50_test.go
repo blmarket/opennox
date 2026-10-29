@@ -17,10 +17,16 @@ func TestClientGetters(t *testing.T) {
 	}
 	// Tables (of names of guides, and of walls) at 70500 and 71276, and a value at 60072: not
 	// loaded for the tests.
-	for _, m := range [][2]int{{60072, 4}, {70500, 4 * 8}, {71276, 13 * 10}} {
+	for _, m := range [][2]int{{60072, 4}, {71276, 13 * 10}} {
 		vals = append(vals, cmemmap(0x587000, uintptr(m[0]), m[1]).restored(t))
 	}
 	head := cmemmap(0x5D4594, 599460, 12).restored(t)
+	// (Names of guides: pointers of C, not random values, for the checks of cgo of the pointers.)
+	guides := cmemmap(0x587000, 70500, 4*8).restored(t)
+	var strs testMems
+	for i := 0; i < 8; i++ {
+		strs = append(strs, newCstr(t, "guide"))
+	}
 	var res []any
 	for seed := uint64(0); seed < 1500; seed++ {
 		r := newTestRand(seed)
@@ -28,6 +34,9 @@ func TestClientGetters(t *testing.T) {
 			for i := range m {
 				m[i] = uint8(r.Uint32())
 			}
+		}
+		for i := 0; i < 8; i++ {
+			guides.setPtr(4*i, []cmem{nil, strs[i]}[r.IntN(2)])
 		}
 		// The list (of teams) at 599460: empty (of the head), or of an item.
 		var items testMems
@@ -60,7 +69,7 @@ func TestClientGetters(t *testing.T) {
 		case 7:
 			ret = memOff(0x5D4594, unsafe.Pointer(ctest_nox_xxx_mapGetWallSize_426A70()))
 		case 8:
-			ret = uint32(uintptr(unsafe.Pointer(ctest_nox_xxx_guideNameByN_427230(i))))
+			ret = strs.ref(uint32(uintptr(ctest_nox_xxx_guideNameByN_427230(i))))
 		case 9:
 			ret = ctest_nox_xxx_guideGetDescById_4272E0(i)
 		case 10:
@@ -83,5 +92,5 @@ func TestClientGetters(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "76450e15a5f82a807b98e073d5bca02d9579fe08", hashResults(res...))
+	require.Equal(t, "df2654d778354a21ae19d7cda1b137820ca6bdf2", hashResults(res...))
 }
