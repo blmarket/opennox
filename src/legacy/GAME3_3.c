@@ -1468,42 +1468,6 @@ void nox_xxx_playerRemoveSpawnedStuff_4E5AD0(nox_object_t* a1p) {
 	}
 }
 
-//----- (004E5BF0) --------------------------------------------------------
-void sub_4E5BF0(int a1) {
-	int v1; // esi
-	int v2; // edi
-	int v3; // eax
-	int v4; // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 1565596)) {
-		*getMemU32Ptr(0x5D4594, 1565596) = nox_xxx_getNameId_4E3AA0("Moonglow");
-	}
-	v1 = nox_server_getFirstObject_4DA790();
-	if (v1) {
-		do {
-			v2 = nox_server_getNextObject_4DA7A0(v1);
-			if (!a1 || !(*(uint8_t*)(v1 + 8) & 4) &&
-						   ((v3 = *(uint32_t*)(v1 + 492)) == 0 || !(*(uint8_t*)(v3 + 8) & 4)) &&
-						   (*(unsigned short*)(v1 + 4) != *getMemU32Ptr(0x5D4594, 1565596) ||
-							(v4 = *(uint32_t*)(v1 + 508)) == 0 || !(*(uint8_t*)(v4 + 8) & 4)) &&
-						   !nox_xxx_isUnit_4E5B50(v1)) {
-				nox_xxx_delayedDeleteObject_4E5CC0(v1);
-			}
-			v1 = v2;
-		} while (v2);
-	}
-	nox_object_t* obj = nox_xxx_getFirstUpdatable2Object_4DA840();
-	if (obj) {
-		do {
-			nox_object_t* v6 = nox_xxx_getNextUpdatable2Object_4DA850(obj);
-			if (a1 != 1 || !sub_4E5B80(obj)) {
-				nox_xxx_delayedDeleteObject_4E5CC0(obj);
-			}
-			obj = v6;
-		} while (obj);
-	}
-}
-
 //----- (004E5F40) --------------------------------------------------------
 int sub_4E5F40(int a1) {
 	int result; // eax
@@ -4717,45 +4681,6 @@ LABEL_17:
 }
 
 nox_server_netCodeCacheStruct nox_server_netCodeCache;
-
-//----- (004ECF10) --------------------------------------------------------
-int sub_4ECF10(int a1) {
-	int result = nox_server_getFirstObject_4DA790();
-	while (result) {
-		if (!(*(uint8_t*)(result + 16) & 0x20 || *(uint32_t*)(result + 44) != a1)) {
-			return result;
-		}
-
-		int v2 = *(uint32_t*)(result + 504);
-
-		while (v2) {
-			if (!(*(uint8_t*)(v2 + 16) & 0x20 || *(uint32_t*)(v2 + 44) != a1)) {
-				return v2;
-			}
-			v2 = *(uint32_t*)(v2 + 496);
-		}
-		result = nox_server_getNextObject_4DA7A0(result);
-	}
-
-	result = nox_server_getFirstObjectUninited_4DA870();
-	while (result != 0) {
-		if (!(*(uint8_t*)(result + 16) & 0x20) && *(uint32_t*)(result + 44) == a1) {
-			return result;
-		}
-		result = nox_server_getNextObjectUninited_4DA880(result);
-	}
-
-	nox_object_t* obj = nox_xxx_getFirstUpdatable2Object_4DA840();
-	while (obj) {
-		if (!(obj->obj_flags & 0x20) && obj->script_id == a1) {
-			return obj;
-		}
-
-		obj = nox_xxx_getNextUpdatable2Object_4DA850(obj);
-	}
-
-	return obj;
-}
 
 //----- (004ED050) --------------------------------------------------------
 void sub_4ED050(int a1, int a2) {

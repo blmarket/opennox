@@ -1884,74 +1884,6 @@ int nox_xxx_tradeP2PAddOfferMB_50FE20(nox_trade_session_t* a1, int a2) {
 	return 1;
 }
 
-//----- (005103A0) --------------------------------------------------------
-int nox_xxx_getSomeShopData_5103A0(nox_trade_session_t* a1, int a2) {
-	int v2;      // eax
-	uint8_t* v3; // edi
-	int v4;      // esi
-	int i;       // ebx
-
-	v2 = a1->player1;
-	if (*(uint8_t*)(v2 + 8) & 4) {
-		v2 = a1->player2;
-	}
-	v3 = *(uint8_t**)(v2 + 692);
-	v4 = 0;
-	if (!*v3) {
-		return -1;
-	}
-	for (i = (int)(v3 + 4); !sub_5103F0(a2, i); i += 28) {
-		if (++v4 >= (unsigned char)*v3) {
-			return -1;
-		}
-	}
-	return v4;
-}
-
-//----- (005103F0) --------------------------------------------------------
-int sub_5103F0(int a1, int a2) {
-	int v2;       // ebp
-	int v3;       // esi
-	uint32_t* v4; // edx
-	int v5;       // edx
-
-	v2 = 0;
-	if (!a1 || !a2) {
-		return 0;
-	}
-	if (*(uint16_t*)(a1 + 4) == *(uint32_t*)a2) {
-		v3 = *(uint32_t*)(a1 + 8);
-		v2 = 1;
-		if (v3 & 0x13001000) {
-			v4 = *(uint32_t**)(a1 + 692);
-			if (*(uint32_t*)(a2 + 12) != *v4) {
-				v2 = 0;
-			}
-			if (*(uint32_t*)(a2 + 16) != v4[1]) {
-				v2 = 0;
-			}
-			if (*(uint32_t*)(a2 + 20) != v4[2]) {
-				v2 = 0;
-			}
-			if (*(uint32_t*)(a2 + 24) != v4[3]) {
-				v2 = 0;
-			}
-		}
-		if (v3 & 0x100) {
-			v5 = *(uint32_t*)(a1 + 12);
-			if (v5 & 1 || v5 & 4) {
-				if (**(unsigned char**)(a1 + 736) != *(uint32_t*)(a2 + 8)) {
-					return 0;
-				}
-			} else if (strcmp(*(const char**)(a1 + 736),
-							  (const char*)nox_xxx_getUnitNameByThingType_4E3A80(*(uint32_t*)(a2 + 8)))) {
-				v2 = 0;
-			}
-		}
-	}
-	return v2;
-}
-
 //----- (005108D0) --------------------------------------------------------
 uint32_t* sub_5108D0(int a1, int a2, int a3) {
 	int v3;           // edi
@@ -2684,26 +2616,6 @@ unsigned int sub_516D00(nox_object_t* a1p) {
 		}
 	}
 	return result;
-}
-
-//----- (00516FC0) --------------------------------------------------------
-void sub_516FC0() {
-	nox_pending_own_t* v0; // esi
-	int v1;  // edi
-	int v2;  // eax
-
-	v0 = *(nox_pending_own_t**)&dword_5d4594_2386920;
-	if (dword_5d4594_2386920) {
-		do {
-			v1 = sub_4ECF10(v0->obj_script_id);
-			v2 = sub_4ECF10(v0->owner_script_id);
-			if (v1 && v2) {
-				nox_xxx_unitSetOwner_4EC290(v1, v2);
-			}
-			v0 = v0->next;
-		} while (v0);
-	}
-	sub_516F30();
 }
 
 //----- (00517010) --------------------------------------------------------
