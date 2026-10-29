@@ -24,10 +24,14 @@ func newTestGUI(t testing.TB) *testGUI {
 	return tg
 }
 
-// reset destroys and frees all the windows, out of the stack.
+// reset destroys and frees all the windows, out of the stack (even the destroyed ones, which
+// stay in it but at its head).
 func (tg *testGUI) reset() {
 	for w := tg.g.StackHead(); w != nil; w = tg.g.StackHead() {
+		f := w.Flags
+		w.Flags &^= gui.StatusDestroyed
 		w.StackPop()
+		w.Flags = f
 	}
 	tg.g.DestroyAll()
 	tg.wins = nil
