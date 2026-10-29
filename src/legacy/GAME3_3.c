@@ -1202,47 +1202,6 @@ LABEL_19:
 //----- (004E4A70) --------------------------------------------------------
 double nox_xxx_objectGetMass_4E4A70(int a1) { return *(float*)(a1 + 120); }
 
-//----- (004E4B20) --------------------------------------------------------
-int* nox_xxx_npcSetItemEquipFlags_4E4B20(int a1, nox_object_t* item, int a3) {
-	int v3;      // esi
-	int v4;      // ecx
-	int v5;      // ecx
-	int* result; // eax
-	int v7;      // ecx
-	int v8;      // edx
-
-	v3 = *(uint32_t*)(a1 + 748);
-	nox_xxx_unitNeedSync_4E44F0(a1);
-	v4 = *(uint32_t*)&item->obj_class;
-	if (a3 == 1) {
-		if (v4 & 0x1001000) {
-			*(uint32_t*)(v3 + 2056) |= nox_xxx_weaponInventoryEquipFlags_415820(item);
-			goto LABEL_9;
-		}
-		v5 = nox_xxx_unitArmorInventoryEquipFlags_415C70(item) | *(uint32_t*)(v3 + 2060);
-	} else {
-		if (v4 & 0x1001000) {
-			*(uint32_t*)(v3 + 2056) &= ~nox_xxx_weaponInventoryEquipFlags_415820(item);
-			goto LABEL_9;
-		}
-		v5 = ~nox_xxx_unitArmorInventoryEquipFlags_415C70(item) & *(uint32_t*)(v3 + 2060);
-	}
-	*(uint32_t*)(v3 + 2060) = v5;
-LABEL_9:
-	if (!(*(uint32_t*)(a1 + 8) & 0x20400004)) {
-		return sub_4E4500(a1, 0x4000000, 1024, 1);
-	}
-	result = (int*)(a1 + 560);
-	v7 = 32;
-	do {
-		v8 = *result;
-		++result;
-		--v7;
-		*(result - 1) = v8 & 0xFFFFF000 | 0x4000000;
-	} while (v7);
-	return result;
-}
-
 // 4E5AB0: using guessed type void  nullsub_24(uint32_t);
 
 //----- (004E53C0) --------------------------------------------------------
