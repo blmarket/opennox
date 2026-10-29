@@ -19,7 +19,8 @@ func testJournal(t testing.TB, r *rand.Rand) cmem {
 	for i := range 64 {
 		j[i] = uint8(1 + r.IntN(255))
 	}
-	j[[]int{0, 1, 30, 62, 63}[r.IntN(5)]] = 0
+	// (Or of 64 bytes, of the end in the next field, at 64: the C code copies it too.)
+	j[[]int{0, 1, 30, 62, 63, 64}[r.IntN(6)]] = 0
 	j.set16(72, uint16(r.IntN(0x10000)))
 	return j
 }
@@ -61,6 +62,9 @@ func TestNetReports2(t *testing.T) {
 		case 0:
 			ret = ctest_nox_xxx_netReportEnchant_4D8F90(a1, u.ptr(0))
 		case 1:
+			if r.IntN(2) == 0 {
+				u.set32(8, r.Uint32())
+			}
 			ctest_nox_xxx_netReportObjHidden_4D8FD0(a1, u.ptr(0))
 		case 2:
 			ret = ctest_nox_xxx_netFxShield_0_4D9200(a1, u.addr(0))
@@ -117,5 +121,5 @@ func TestNetReports2(t *testing.T) {
 		maskStrings(sent)
 		res = append(res, ret, sent, net.seqs.clone())
 	}
-	require.Equal(t, "a4df3ee3783cc604c4c880c4355365695add3bef", hashResults(res...))
+	require.Equal(t, "8491fa52e7befc9475a860307ae3389933b93112", hashResults(res...))
 }
