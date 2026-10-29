@@ -1850,23 +1850,6 @@ int nox_xxx_respawnPlayerBot_4FAC70(int a1) {
 	return 0;
 }
 
-//----- (004FB000) --------------------------------------------------------
-int sub_4FB000(int a1, int a2) {
-	int v2;         // esi
-	const char* v3; // eax
-	int v4;         // eax
-	int result;     // eax
-
-	if (a1 && a2 && *(uint8_t*)(a1 + 8) & 4 && *(uint8_t*)(a2 + 8) & 2 &&
-		(v2 = *(uint32_t*)(a1 + 748), v3 = (const char*)nox_xxx_getUnitName_4E39D0(a2),
-		 (v4 = nox_xxx_guide_427010(v3)) != 0)) {
-		result = *(uint32_t*)(*(uint32_t*)(v2 + 276) + 4 * v4 + 4244);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004FB050) --------------------------------------------------------
 int sub_4FB050(int a1, int a2, int* a3) {
 	int result; // eax

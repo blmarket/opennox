@@ -6358,20 +6358,6 @@ int sub_4EFF10(int a1) {
 	return result;
 }
 
-//----- (004F03B0) --------------------------------------------------------
-int nox_xxx_initFrog_4F03B0(int a1) {
-	uint8_t* v1; // esi
-	int result;  // eax
-
-	v1 = *(uint8_t**)(a1 + 748);
-	*v1 = nox_common_randomInt_415FA0(55, 60);
-	v1[1] = 1;
-	v1[2] = 0;
-	result = nox_common_randomInt_415FA0(0, 255);
-	*(uint16_t*)(a1 + 126) = result;
-	return result;
-}
-
 //----- (004F04B0) --------------------------------------------------------
 int nox_xxx_unitInitGold_4F04B0(int a1) {
 	int result;   // eax

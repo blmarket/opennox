@@ -1030,24 +1030,6 @@ int nox_xxx_mapSelectFirst_4D0E00() {
 // 4D0E3E: variable 'v2' is possibly undefined
 
 //----- (004D0F60) --------------------------------------------------------
-//----- (004D11D0) --------------------------------------------------------
-void sub_4D11D0() {
-	int* result; // eax
-	int* v1;     // esi
-	int* v2;     // edi
-
-	result = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1548492));
-	v1 = result;
-	if (result) {
-		do {
-			v2 = nox_common_list_getNextSafe_4258A0(v1);
-			nox_common_list_remove_425920((uint32_t**)v1);
-			free(v1);
-			v1 = v2;
-		} while (v2);
-	}
-}
-
 //----- (004D1210) --------------------------------------------------------
 void sub_4D1210(int a1) {
 	void* result;                  // eax

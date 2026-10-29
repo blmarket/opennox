@@ -970,25 +970,6 @@ char sub_57AAA0(const char* a1, char* a2, int* a3) {
 	return (char)v3;
 }
 
-//----- (0057ADF0) --------------------------------------------------------
-int* sub_57ADF0(int* a1) {
-	int* result; // eax
-	int* v2;     // esi
-	int* v3;     // edi
-
-	result = nox_common_list_getFirstSafe_425890(a1);
-	v2 = result;
-	if (result) {
-		do {
-			v3 = nox_common_list_getNextSafe_4258A0(v2);
-			nox_common_list_remove_425920((uint32_t**)v2);
-			free(v2);
-			v2 = v3;
-		} while (v3);
-	}
-	return result;
-}
-
 //----- (0057AEA0) --------------------------------------------------------
 int nox_xxx_playerCheckSpellClass_57AEA0(int a1, int a2) {
 	int v2;     // eax

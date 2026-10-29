@@ -698,26 +698,6 @@ int sub_415960(wchar2_t* a1) {
 	return *getMemU32Ptr(0x587000, 33400 + 12 * v1);
 }
 
-//----- (004159F0) --------------------------------------------------------
-int sub_4159F0(int a1) {
-	int v1;           // ecx
-	unsigned char* i; // eax
-	int v3;           // esi
-
-	v1 = 0;
-	if (!*getMemU32Ptr(0x587000, 33392)) {
-		return 0;
-	}
-	for (i = getMemAt(0x587000, 33392); *((uint32_t*)i + 2) != a1; i += 12) {
-		v3 = *((uint32_t*)i + 3);
-		++v1;
-		if (!v3) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 33392 + 12 * v1);
-}
-
 //----- (00415BD0) --------------------------------------------------------
 double sub_415BD0(int a1) {
 	float* v1;     // eax
@@ -783,26 +763,6 @@ int sub_415DA0(wchar2_t* a1) {
 		}
 	}
 	return *getMemU32Ptr(0x587000, 35504 + 12 * v1);
-}
-
-//----- (00415E80) --------------------------------------------------------
-int sub_415E80(int a1) {
-	int v1;           // ecx
-	unsigned char* i; // eax
-	int v3;           // esi
-
-	v1 = 0;
-	if (!*getMemU32Ptr(0x587000, 35496)) {
-		return 0;
-	}
-	for (i = getMemAt(0x587000, 35496); *((uint32_t*)i + 2) != a1; i += 12) {
-		v3 = *((uint32_t*)i + 3);
-		++v1;
-		if (!v3) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 35496 + 12 * v1);
 }
 
 //----- (004161E0) --------------------------------------------------------

@@ -1322,24 +1322,6 @@ LABEL_115:
 }
 // 41AC30: using guessed type char var_100[256];
 
-//----- (0041B3E0) --------------------------------------------------------
-int sub_41B3E0(int a1) {
-	int v1;     // eax
-	int result; // eax
-
-	v1 = *getMemU32Ptr(0x5D4594, 527724);
-	if (!*getMemU32Ptr(0x5D4594, 527724)) {
-		v1 = nox_xxx_getNameId_4E3AA0("Glyph");
-		*getMemU32Ptr(0x5D4594, 527724) = v1;
-	}
-	if ((*(uint8_t*)(a1 + 8) & 0x40) == 64) {
-		result = 0;
-	} else {
-		result = *(unsigned short*)(a1 + 4) != v1;
-	}
-	return result;
-}
-
 //----- (0041B420) --------------------------------------------------------
 int nox_xxx_guiFieldbook_41B420(void* a1p, void* a2p) {
 	int a1 = a1p;
