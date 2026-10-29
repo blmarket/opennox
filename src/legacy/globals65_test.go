@@ -33,7 +33,8 @@ func TestTablesRootsPauses(t *testing.T) {
 		cmemmap(0x5D4594, 739980, 8).restored(t), cmemmap(0x5D4594, 1049540, 4).restored(t),
 		cmemmap(0x5D4594, 251740, 4).restored(t),
 		// (Of the allies, of 32 of 16 bytes, and of the summons, of 4 of 32 bytes.)
-		cmemmap(0x5D4594, 1200916, 32*16).restored(t), cmemmap(0x5D4594, 1321052, 4*32+8).restored(t),
+		// (And the entry past the summons.)
+		cmemmap(0x5D4594, 1200916, 32*16).restored(t), cmemmap(0x5D4594, 1321052, 5*32).restored(t),
 	}
 	// Tables (of kinds of maps, of values, of square roots) at 191836, 254952 and 155956, and the
 	// button at 133484: not loaded for the tests.
@@ -69,19 +70,9 @@ func TestTablesRootsPauses(t *testing.T) {
 			allies.set32(16*i, uint32(r.IntN(8)))
 			allies.set32(16*i+12, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
 		}
-		for i := 0; i < 4; i++ {
+		for i := 0; i < 5; i++ {
 			summons.set32(32*i, uint32(r.IntN(8)))
 			summons.set32(32*i+8, []uint32{0, 0, 1, r.Uint32()}[r.IntN(4)])
-		}
-		summons.set32(4*32, 0)
-		summons.set32(4*32+4, []uint32{0, 1}[r.IntN(2)])
-		// (Square roots of the bounds, of their neighbors, and random.)
-		root := func() uint32 {
-			if r.IntN(3) == 0 {
-				return r.Uint32()
-			}
-			b := uint32(1) << (2 * r.IntN(16))
-			return b + uint32(r.IntN(3)) - 1
 		}
 		var ret any
 		switch r.IntN(16) {
@@ -102,7 +93,13 @@ func TestTablesRootsPauses(t *testing.T) {
 		case 5:
 			ctest_nox_xxx_clientStoreLastButton_45DAD0(int32(r.Uint32()))
 		case 6:
-			ret = ctest_sub_48C730(root())
+			// (Square roots of the bounds, of their neighbors, and random.)
+			var roots []uint32
+			for k := 0; k < 16; k++ {
+				b := uint32(1) << (2 * k)
+				roots = append(roots, ctest_sub_48C730(b-1), ctest_sub_48C730(b), ctest_sub_48C730(b+1))
+			}
+			ret = append(roots, ctest_sub_48C730(r.Uint32()))
 		case 7:
 			ret = ctest_sub_48C6B0(int32(r.IntN(0x20000))-0x10000, int32(r.IntN(0x20000))-0x10000)
 		case 8:
@@ -143,5 +140,5 @@ func TestTablesRootsPauses(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "c3167771c88d6e10f2d22aef57458197dee7647c", hashResults(res...))
+	require.Equal(t, "3e3bc78640d7f533ebccb314953764149f6fa0da", hashResults(res...))
 }
