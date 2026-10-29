@@ -180,7 +180,7 @@ func Nox_xxx_scavengerTreasureMax_4D1600() uint32 {
 }
 
 func Nox_xxx_netMsgFadeBeginPlayer(ind int, dir int, a3 int) {
-	C.nox_xxx_netMsgFadeBeginPlayer(C.int(ind), C.int(dir), C.int(a3))
+	nox_xxx_netMsgFadeBeginPlayer(C.int(ind), C.int(dir), C.int(a3))
 }
 
 func PrintToPlayers(text string) {
@@ -298,7 +298,7 @@ func Nox_xxx_playerLeaveObserver_0_4E6AA0(p *server.Player) {
 }
 
 func Nox_xxx_netGuiGameSettings_4DD9B0(a1 int, a2 *server.Settings2, a3 int) {
-	C.nox_xxx_netGuiGameSettings_4DD9B0(C.char(a1), unsafe.Pointer(a2), C.int(a3))
+	nox_xxx_netGuiGameSettings_4DD9B0(C.char(a1), unsafe.Pointer(a2), C.int(a3))
 }
 
 func Sub_459AA0(a1 *server.Settings2) {
