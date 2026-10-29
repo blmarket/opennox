@@ -44,8 +44,10 @@ func TestMonsterActionsAttacksWaits(t *testing.T) {
 		}
 		ud[544] = uint8(int8([]int{-1, 0, 0, 1, 2, 5, 21, 22, 23}[r.IntN(9)]))
 		ud.set32(528, acts[r.IntN(len(acts))])
-		// (Of the retreats: their flag at 388, frame at 404, and the position at 396.)
-		ud.set32(388, []uint32{0, 1, low()}[r.IntN(3)])
+		// (Of the retreats: their flag at 388 (of the bytes around it), frame at 404, and the
+		// position at 396.)
+		ud.set32(384, low())
+		ud.set32(388, []uint32{0, 1, 0x01000000, 0x80000000, low()}[r.IntN(5)])
 		ud.set32(404, s.Frame()-uint32([]int{0, 1, 29, 30, 89, 90, 180, 1000}[r.IntN(8)]))
 		ud.set32(396, low())
 		ud.set32(400, low())
@@ -79,5 +81,5 @@ func TestMonsterActionsAttacksWaits(t *testing.T) {
 		}
 		res = append(res, ret, words, obj[8:20].clone())
 	}
-	require.Equal(t, "aaa8fc4f28b31979439ec683ee5732bfed2a3680", hashResults(res...))
+	require.Equal(t, "6e60f4ce58f168fcb9a6aa3609d1f606d4bf06c7", hashResults(res...))
 }
