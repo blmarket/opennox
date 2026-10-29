@@ -8556,52 +8556,6 @@ int nox_xxx_playerTryDequip_4F2FB0(nox_object_t* a1, const nox_object_t* object)
 	return result;
 }
 
-//----- (004F2FF0) --------------------------------------------------------
-int nox_xxx_itemApplyEngageEffect_4F2FF0(nox_object_t* item, int a2) {
-	int v2;                   // ebp
-	int* v3;                  // esi
-	int result;               // eax
-	int (*v5)(int, int, int); // ecx
-
-	v2 = 2;
-	v3 = (int*)((int)item->init_data + 8);
-	do {
-		result = *v3;
-		if (*v3) {
-			v5 = *(int (**)(int, int, int))(result + 112);
-			if (v5) {
-				result = v5(result, a2, item);
-			}
-		}
-		++v3;
-		--v2;
-	} while (v2);
-	return result;
-}
-
-//----- (004F3030) --------------------------------------------------------
-int nox_xxx_itemApplyDisengageEffect_4F3030(const nox_object_t* object, int a2) {
-	int v2;                   // ebp
-	int* v3;                  // esi
-	int result;               // eax
-	int (*v5)(int, int, int); // ecx
-
-	v2 = 2;
-	v3 = (int*)((int)object->init_data + 8);
-	do {
-		result = *v3;
-		if (*v3) {
-			v5 = *(int (**)(int, int, int))(result + 116);
-			if (v5) {
-				result = v5(result, a2, object);
-			}
-		}
-		++v3;
-		--v2;
-	} while (v2);
-	return result;
-}
-
 //----- (004F3070) --------------------------------------------------------
 void nox_xxx_inventoryPutImpl_4F3070(nox_object_t* a1p, nox_object_t* item, int a3) {
 	int a1 = a1p;
