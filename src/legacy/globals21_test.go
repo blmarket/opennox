@@ -144,7 +144,12 @@ func TestTradeSessionsFree(t *testing.T) {
 				objs.addAt(se.u32(52))
 			}
 		case op == 0 || len(sessions) == 0:
+			if r.IntN(4) == 0 {
+				// (No class of sessions, so they stay.)
+				sessionsCls.set32(0, 0)
+			}
 			res = append(res, ctest_sub_50E360(), shops.clone())
+			sessionsCls.set32(0, uint32(uintptr(sh)))
 		default:
 			ctest_sub_510000(sessions[r.IntN(len(sessions))].ptr(0))
 		}
@@ -152,7 +157,7 @@ func TestTradeSessionsFree(t *testing.T) {
 		res = append(res, refs.ref(head.u32(0)), s.Objs.Alive-alive, wordsRefs(mems, refs))
 		res = append(res, freeOrder(sh, sessions), freeOrder(ih, items), objs.dead())
 	}
-	require.Equal(t, "b542b3368284149cbf16a4aa7e889880b88b0cb9", hashResults(res...))
+	require.Equal(t, "c60cc2d0caf21996878f737324dc746016a248b0", hashResults(res...))
 }
 
 func TestUnitsListRemove(t *testing.T) {
@@ -167,7 +172,9 @@ func TestUnitsListRemove(t *testing.T) {
 		var nodes testMems
 		for i := 0; i < r.IntN(5); i++ {
 			n := newOwned(12)
-			n.set32(0, objs.add("Wolf"))
+			if r.IntN(6) != 0 {
+				n.set32(0, objs.add("Wolf"))
+			}
 			nodes = append(nodes, n)
 		}
 		h, _ := linkList(nodes, 4, 8)
@@ -207,7 +214,7 @@ func TestUnitsListRemove(t *testing.T) {
 			ctestFree(n.ptr(0))
 		}
 	}
-	require.Equal(t, "5983860970c4e075e614b3fd1da6775a87ce2e3b", hashResults(res...))
+	require.Equal(t, "32bf0bfa0f5d59c0fa6f45e1dadaa97383c2535b", hashResults(res...))
 }
 
 func TestDecaysUpdate(t *testing.T) {
