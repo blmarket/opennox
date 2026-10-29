@@ -30,7 +30,7 @@ func TestTakeSpellsGuides(t *testing.T) {
 				tb[i] = 0
 			}
 			for i, n := 0, r.IntN(15); i < n; i++ {
-				tb.set32(12*i, uint32([]int{1, 9, 27, 34, 41, r.IntN(45), r.IntN(140)}[r.IntN(7)]))
+				tb.set32(12*i, uint32([]int{1, 9, 27, 34, 40, 41, 137, r.IntN(45), r.IntN(140)}[r.IntN(9)]))
 				tb.set32(12*i+4, []uint32{0, 1, 1, 0x1000000, r.Uint32()}[r.IntN(5)])
 				tb.set32(12*i+8, r.Uint32())
 			}
@@ -39,11 +39,24 @@ func TestTakeSpellsGuides(t *testing.T) {
 		s.Players.ResetAll()
 		pi := cmemAt(s.Players.NewRaw(100+r.IntN(4)).C(), 4800)
 		pi.set8(2251, uint8([]int{0, 1, 2, 3}[r.IntN(4)]))
+		// (Of the bytes around the index of the player at 2064.)
+		pi.set8(2063, uint8(r.Uint32()))
+		pi.set8(2065, uint8(r.Uint32()))
 		for i := 0; i < 137; i++ {
 			pi.set32(3696+4*i, []uint32{0, 0, 1, 2, r.Uint32()}[r.IntN(5)])
 		}
-		for i := 0; i < 41; i++ {
-			pi.set32(4244+4*i, []uint32{0, 1, 1, 2}[r.IntN(4)])
+		// (And the one past the guides; of values of high bytes, or not.)
+		for i := 0; i < 42; i++ {
+			pi.set32(4244+4*i, []uint32{0, 1, 1, 2, r.Uint32()}[r.IntN(5)])
+		}
+		if r.IntN(4) == 0 {
+			// (Of none of them, but the ones past them, or not.)
+			for i := 0; i < 137; i++ {
+				pi.set32(3696+4*i, 0)
+			}
+			for i := 1; i < 41; i++ {
+				pi.set32(4244+4*i, 0)
+			}
 		}
 		unit, ud := newObject(t), newCmem(t, 300)
 		ud.setPtr(276, pi)
@@ -53,7 +66,7 @@ func TestTakeSpellsGuides(t *testing.T) {
 		} else {
 			ctest_sub_54CEE0(unit.addr(0))
 		}
-		res = append(res, pi[3696:3696+4*137].clone(), pi[4244:4244+4*41].clone(), net.sent(), net.seqs.clone())
+		res = append(res, pi[3696:3696+4*137].clone(), pi[4244:4244+4*42].clone(), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "95c6c76f84f927ea4bfd4fbdae619a2fc6cd1e89", hashResults(res...))
+	require.Equal(t, "f5ea06914196201ab479a4c4565196c4032de292", hashResults(res...))
 }
