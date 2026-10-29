@@ -2921,17 +2921,6 @@ int nox_game_sendQuestStage_4D6960(int a1) {
 	return nox_xxx_netSendPacket1_4E5390(a1, (int)v2, 69, 0, 1);
 }
 
-//----- (004D6A20) --------------------------------------------------------
-int sub_4D6A20(int a1, int a2) {
-	short v3; // cx
-	int v5;   // [esp+0h] [ebp-4h]
-
-	v3 = *(uint16_t*)(a2 + 40);
-	LOWORD(v5) = 4080;
-	HIWORD(v5) = v3;
-	return nox_xxx_netSendPacket0_4E5420(a1, &v5, 4, 0, 1);
-}
-
 //----- (004D6F50) --------------------------------------------------------
 int nox_xxx_isQuest_4D6F50() { return *getMemU32Ptr(0x5D4594, 1556160); }
 
@@ -3044,15 +3033,6 @@ unsigned int sub_4D71F0() {
 	return result;
 }
 
-//----- (004D7280) --------------------------------------------------------
-int sub_4D7280(int a1, char a2) {
-	char v4[3]; // [esp+0h] [ebp-4h]
-	v4[0] = -16;
-	v4[1] = 24;
-	v4[2] = a2;
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v4, 3, 0, 1);
-}
-
 //----- (004D7300) --------------------------------------------------------
 int sub_4D7300() { return *getMemU32Ptr(0x5D4594, 1556132); }
 
@@ -3066,16 +3046,6 @@ int sub_4D7440(int a1) {
 	result = a1;
 	*getMemU32Ptr(0x5D4594, 1556116) = a1;
 	return result;
-}
-
-//----- (004D7450) --------------------------------------------------------
-int sub_4D7450(int a1, short a2) {
-	char v3[4]; // [esp+0h] [ebp-4h]
-
-	v3[0] = -16;
-	v3[1] = 29;
-	*(uint16_t*)&v3[2] = a2;
-	return nox_xxx_netSendPacket0_4E5420(a1, v3, 4, 0, 1);
 }
 
 //----- (004D7480) --------------------------------------------------------
@@ -3341,35 +3311,6 @@ int sub_4D7EA0() {
 	return result;
 }
 
-//----- (004D7EE0) --------------------------------------------------------
-int nox_xxx_netCreatureCmd_4D7EE0(int player, char orderType) {
-	char buf[2]; // [esp+0h] [ebp-2h]
-
-	buf[0] = -19;
-	buf[1] = orderType;
-	return nox_xxx_netSendPacket1_4E5390(player, (int)buf, 2, 0, 1);
-}
-
-//----- (004D7F10) --------------------------------------------------------
-int nox_xxx_netNotifyRate_4D7F10(int a1) {
-	char v2[2]; // [esp+0h] [ebp-2h]
-
-	v2[0] = -20;
-	v2[1] = nox_xxx_rateGet_40A6C0();
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v2, 2, 0, 1);
-}
-
-//----- (004D7F40) --------------------------------------------------------
-int nox_xxx_netReportObjectPoison_4D7F40(int a1, uint32_t* a2, char a3) {
-	int v3; // esi
-
-	v3 = *(uint32_t*)(a1 + 748);
-	LOBYTE(a1) = -38;
-	*(uint16_t*)((char*)&a1 + 1) = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-	HIBYTE(a1) = a3;
-	return nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), &a1, 4, 0, 1);
-}
-
 //----- (004D81A0) --------------------------------------------------------
 void sub_4D81A0(int a1) {
 	double v1;  // st7
@@ -3383,50 +3324,6 @@ void sub_4D81A0(int a1) {
 		*(uint32_t*)&v3[1] = (long long)v1;
 		nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v3, 5, 0, 1);
 	}
-}
-
-//----- (004D81F0) --------------------------------------------------------
-int nox_xxx_netReportAnimFrame_4D81F0(int a1, uint32_t* a2) {
-	char v3[7]; // [esp+4h] [ebp-8h]
-
-	v3[0] = 107;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-	*(uint32_t*)&v3[3] = a2[33];
-	return nox_xxx_netSendPacket0_4E5420(a1, v3, 7, 0, 1);
-}
-
-//----- (004D8230) --------------------------------------------------------
-int nox_xxx_netReportXStatus_4D8230(int a1, uint32_t* a2) {
-	char v3[7]; // [esp+4h] [ebp-8h]
-
-	v3[0] = 101;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-	*(uint32_t*)&v3[3] = a2[5];
-	return nox_xxx_netSendPacket0_4E5420(a1, v3, 7, 0, 1);
-}
-
-//----- (004D8270) --------------------------------------------------------
-int nox_xxx_netReportPlrStatus_4D8270(int a1) {
-	int v1;     // ecx
-	int v2;     // eax
-	char v4[5]; // [esp+0h] [ebp-8h]
-
-	v1 = *(uint32_t*)(a1 + 16);
-	v2 = *(uint32_t*)(a1 + 748);
-	v4[0] = 102;
-	*(uint32_t*)&v4[1] = v1;
-	return nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v4, 5, 0, 1);
-}
-
-//----- (004D82B0) --------------------------------------------------------
-int nox_xxx_netReportCharges_4D82B0(int a1, nox_object_t* item, char a3, char a4) {
-	char v5[5]; // [esp+0h] [ebp-8h]
-
-	v5[0] = 100;
-	*(uint16_t*)&v5[1] = nox_xxx_netGetUnitCodeServ_578AC0(item);
-	v5[3] = a3;
-	v5[4] = a4;
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v5, 5, 0, 0);
 }
 
 //----- (004D82F0) --------------------------------------------------------
@@ -3583,73 +3480,7 @@ uint32_t* nox_xxx_netReportEquip_4D8540(int a1, uint32_t* a2, int a3) {
 	return result;
 }
 
-//----- (004D8590) --------------------------------------------------------
-int nox_xxx_netReportDequip_4D8590(int a1, const nox_object_t* object) {
-	uint32_t* a2 = object;
-	char v4[3]; // [esp+0h] [ebp-4h]
-	v4[0] = 97;
-	*(uint16_t*)&v4[1] = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v4, 3, 0, 0);
-}
-
-//----- (004D85C0) --------------------------------------------------------
-int nox_xxx_netReportTotalHealth_4D85C0(int a1, uint32_t* a2) {
-	int result;   // eax
-	uint16_t* v3; // eax
-	char v4[7];   // [esp+4h] [ebp-8h]
-
-	result = a2[139];
-	if (result) {
-		v4[0] = -35;
-		*(uint16_t*)&v4[1] = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-		v3 = (uint16_t*)a2[139];
-		*(uint16_t*)&v4[3] = *v3;
-		*(uint16_t*)&v4[5] = v3[2];
-		result = nox_xxx_netSendPacket1_4E5390(a1, (int)v4, 7, 0, 1);
-	}
-	return result;
-}
-
-//----- (004D8620) --------------------------------------------------------
-int nox_xxx_netReportUnitCurrentHP_4D8620(int a1, uint32_t* a2) {
-	uint32_t* v2;    // esi
-	int result;      // eax
-	unsigned int v4; // ecx
-	uint32_t* v5;    // [esp-4h] [ebp-8h]
-
-	v2 = a2;
-	result = a2[139];
-	if (result) {
-		v5 = a2;
-		LOBYTE(a2) = 65;
-		*(uint16_t*)((char*)&a2 + 1) = nox_xxx_netGetUnitCodeServ_578AC0(v5);
-		LOWORD(v4) = *(uint16_t*)v2[139];
-		HIBYTE(a2) = v4 >> 1;
-		result = nox_xxx_netSendPacket1_4E5390(a1, (int)&a2, 4, 0, 1);
-	}
-	return result;
-}
 // 4D8656: variable 'v4' is possibly undefined
-
-//----- (004D8670) --------------------------------------------------------
-int nox_xxx_netSendTeam_4D8670(int a1, uint32_t* a2) {
-	int result;         // eax
-	short v3;           // ax
-	unsigned short* v4; // ecx
-	char v5[5];         // [esp+4h] [ebp-8h]
-
-	result = a2[139];
-	if (result) {
-		v5[0] = -60;
-		v5[1] = 12;
-		v3 = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-		v4 = (unsigned short*)a2[139];
-		*(uint16_t*)&v5[2] = v3;
-		v5[4] = 100 * *v4 / v4[2];
-		result = nox_xxx_netSendPacket1_4E5390(a1, (int)v5, 5, 0, 1);
-	}
-	return result;
-}
 
 //----- (004D86E0) --------------------------------------------------------
 char* nox_xxx_netSendPlrHealthToTeam_4D86E0(int a1) {
@@ -3673,83 +3504,6 @@ char* nox_xxx_netSendPlrHealthToTeam_4D86E0(int a1) {
 				}
 			}
 		}
-	}
-	return result;
-}
-
-//----- (004D8760) --------------------------------------------------------
-short nox_xxx_netReportHealthDelta_4D8760(int a1, short a2, short a3) {
-	short result; // ax
-	char v4[5];   // [esp+0h] [ebp-8h]
-
-	result = a3;
-	if (a3 < 0) {
-		*(uint16_t*)&v4[3] = a3;
-		v4[0] = 66;
-		*(uint16_t*)&v4[1] = a2;
-		result = nox_xxx_netSendPacket0_4E5420(a1, v4, 5, 0, 1);
-	}
-	return result;
-}
-
-//----- (004D87A0) --------------------------------------------------------
-int nox_xxx_itemReportHealth_4D87A0(int a1, nox_object_t* item) {
-	int result;   // eax
-	uint16_t* v3; // eax
-	char v4[7];   // [esp+4h] [ebp-8h]
-
-	result = item->health_data;
-	if (result) {
-		if (*(uint16_t*)(result + 4)) {
-			v4[0] = 68;
-			*(uint16_t*)&v4[1] = nox_xxx_netGetUnitCodeServ_578AC0(item);
-			v3 = item->health_data;
-			*(uint16_t*)&v4[3] = v3[0];
-			*(uint16_t*)&v4[5] = v3[2];
-			result = nox_xxx_netSendPacket1_4E5390(a1, (int)v4, 7, 0, 0);
-		}
-	}
-	return result;
-}
-
-//----- (004D8800) --------------------------------------------------------
-int nox_xxx_netReportStamina_4D8800(int a1, int a2) {
-	int result; // eax
-	int v3;     // eax
-
-	result = a2;
-	if (*(uint8_t*)(a2 + 8) & 4) {
-		v3 = *(uint32_t*)(a2 + 748);
-		LOBYTE(a2) = 71;
-		BYTE1(a2) = *(uint8_t*)(v3 + 91);
-		result = nox_xxx_netSendPacket1_4E5390(a1, (int)&a2, 2, 0, 1);
-	}
-	return result;
-}
-
-//----- (004D8840) --------------------------------------------------------
-int sub_4D8840(int a1, int a2) {
-	char v3;  // cl
-	short v5; // [esp+0h] [ebp-2h]
-
-	v3 = *(uint8_t*)(a2 + 440);
-	LOBYTE(v5) = 91;
-	HIBYTE(v5) = v3;
-	return nox_xxx_netSendPacket0_4E5420(a1, &v5, 2, 0, 1);
-}
-
-//----- (004D8870) --------------------------------------------------------
-int sub_4D8870(int a1, int a2) {
-	int result; // eax
-	int v3;     // eax
-	char v4[5]; // [esp+0h] [ebp-8h]
-
-	result = a2;
-	if (*(uint8_t*)(a2 + 8) & 4) {
-		v3 = *(uint32_t*)(a2 + 748);
-		v4[0] = 74;
-		*(uint32_t*)&v4[1] = *(uint32_t*)(*(uint32_t*)(v3 + 276) + 2164);
-		result = nox_xxx_netSendPacket0_4E5420(a1, v4, 5, 0, 1);
 	}
 	return result;
 }
@@ -3787,43 +3541,6 @@ int nox_xxx_netReportMana_4D8930(int a1, int a2) {
 		result = sub_4E5450(a1, v4, 5, 0, 1);
 	}
 	return result;
-}
-
-//----- (004D8990) --------------------------------------------------------
-char nox_xxx_servSendStats_4D8990(int a1, int a2, char a3) {
-	char result; // al
-	int v4;      // edi
-	short v5;    // ax
-	int v6;      // ecx
-	short v7;    // ax
-	char v8[14]; // [esp+8h] [ebp-10h]
-
-	result = *(uint8_t*)(a2 + 8);
-	v4 = *(uint32_t*)(a2 + 748);
-	if (result & 4) {
-		v8[0] = 72;
-		v5 = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a2);
-		v6 = *(uint32_t*)(a2 + 556);
-		*(uint16_t*)&v8[1] = v5;
-		*(uint16_t*)&v8[5] = *(uint16_t*)(v4 + 8);
-		v7 = *(uint16_t*)(a2 + 490);
-		*(uint16_t*)&v8[3] = *(uint16_t*)(v6 + 4);
-		*(uint16_t*)&v8[7] = v7;
-		*(uint16_t*)&v8[9] = *(uint16_t*)(*(uint32_t*)(v4 + 276) + 2235);
-		*(uint16_t*)&v8[11] = *(uint16_t*)(*(uint32_t*)(v4 + 276) + 2239);
-		v8[13] = a3;
-		result = nox_xxx_netSendPacket0_4E5420(a1, v8, 14, 0, 1);
-	}
-	return result;
-}
-
-//----- (004D8A30) --------------------------------------------------------
-int nox_xxx_netReportArmorVal_4D8A30(int a1, int a2) {
-	char v3[5]; // [esp+0h] [ebp-8h]
-
-	v3[0] = 73;
-	*(uint32_t*)&v3[1] = a2;
-	return nox_xxx_netSendPacket0_4E5420(a1, v3, 5, 0, 1);
 }
 
 //----- (004D8A60) --------------------------------------------------------
@@ -3868,99 +3585,6 @@ int nox_xxx_netReportModifiablePickup_4D8AD0(int a1, nox_object_t* item) {
 	} while (v3 < 4);
 	nox_xxx_netSendPacket1_4E5390(a1, (int)v6, 9, 0, 0);
 	return nox_xxx_itemReportHealth_4D87A0(a1, item);
-}
-
-//----- (004D8B50) --------------------------------------------------------
-int nox_xxx_netReportDrop_4D8B50(int a1, const nox_object_t* object) {
-	int a2 = object;
-	char v3[5]; // [esp+4h] [ebp-8h]
-
-	v3[0] = 77;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a2);
-	*(uint16_t*)&v3[3] = *(uint16_t*)(a2 + 4);
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v3, 5, 0, 0);
-}
-
-//----- (004D8B90) --------------------------------------------------------
-int nox_xxx_netSendDMWinner_4D8B90(int a1, char a2) {
-	int result; // eax
-	char v3[8]; // [esp+0h] [ebp-8h]
-
-	result = a1;
-	if (a1) {
-		if (!(*(uint8_t*)(a1 + 8) & 4)) {
-			return result;
-		}
-		v3[0] = 88;
-		*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a1);
-	} else {
-		v3[0] = 88;
-		*(uint16_t*)&v3[1] = 0;
-	}
-	v3[3] = a2;
-	*(uint32_t*)&v3[4] = gameFrame();
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v3, 8, 0, 1);
-}
-
-//----- (004D8BF0) --------------------------------------------------------
-int nox_xxx_netSendDMTeamWinner_4D8BF0(int a1, char a2) {
-	char v3[8]; // [esp+0h] [ebp-8h]
-
-	v3[0] = 89;
-	if (a1) {
-		*(uint16_t*)&v3[1] = *(unsigned char*)(a1 + 57);
-	} else {
-		*(uint16_t*)&v3[1] = 0;
-	}
-	v3[3] = a2;
-	*(uint32_t*)&v3[4] = gameFrame();
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v3, 8, 0, 1);
-}
-
-//----- (004D8C40) --------------------------------------------------------
-int nox_xxx_netFlagballWinner_4D8C40(int a1) {
-	short v1;   // cx
-	char v3[8]; // [esp+0h] [ebp-8h]
-
-	v1 = *(unsigned char*)(a1 + 57);
-	v3[0] = 86;
-	*(uint16_t*)&v3[1] = v1;
-	v3[3] = 0;
-	*(uint32_t*)&v3[4] = gameFrame();
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v3, 8, 0, 1);
-}
-
-//----- (004D8C80) --------------------------------------------------------
-int nox_xxx_netFlagWinner_4D8C40_4D8C80(int a1, char a2) {
-	char v3[8]; // [esp+0h] [ebp-8h]
-
-	v3[0] = 87;
-	if (a1) {
-		*(uint16_t*)&v3[1] = *(unsigned char*)(a1 + 57);
-	} else {
-		*(uint16_t*)&v3[1] = -1;
-	}
-	v3[3] = a2;
-	*(uint32_t*)&v3[4] = gameFrame();
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v3, 8, 0, 1);
-}
-
-//----- (004D8CD0) --------------------------------------------------------
-int nox_xxx_scavengerHuntReport_4D8CD0(int a1) {
-	int result; // eax
-	int v2;     // esi
-	char v3[7]; // [esp+4h] [ebp-8h]
-
-	result = a1;
-	v2 = *(uint32_t*)(a1 + 748);
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v3[0] = 85;
-		*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a1);
-		*(uint16_t*)&v3[3] = *(uint16_t*)(*(uint32_t*)(v2 + 276) + 2152);
-		*(uint16_t*)&v3[5] = *(uint16_t*)(*(uint32_t*)(v2 + 276) + 2156);
-		result = nox_xxx_netSendPacket0_4E5420(255, v3, 7, 0, 1);
-	}
-	return result;
 }
 
 //----- (004D8D40) --------------------------------------------------------
@@ -4033,20 +3657,6 @@ void nox_xxx_playerIncrementElimDeath_4D8D40(int a1) {
 			}
 		}
 	}
-}
-
-//----- (004D8EF0) --------------------------------------------------------
-int nox_xxx_netReportLesson_4D8EF0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;      // eax
-	char v3[11]; // [esp+0h] [ebp-Ch]
-
-	v3[0] = 78;
-	v1 = *(uint32_t*)(a1 + 748);
-	*(uint16_t*)&v3[1] = *(uint16_t*)(a1 + 36);
-	*(uint32_t*)&v3[3] = *(uint32_t*)(*(uint32_t*)(v1 + 276) + 2136);
-	*(uint32_t*)&v3[7] = *(uint32_t*)(*(uint32_t*)(v1 + 276) + 2140);
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v3, 11, 0, 1);
 }
 
 //----- (004D8F50) --------------------------------------------------------
