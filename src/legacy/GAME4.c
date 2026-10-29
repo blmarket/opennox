@@ -1144,30 +1144,6 @@ void nox_xxx_playerSetCustomWP_4F79A0(int a1, int a2, int a3) {
 	}
 }
 
-//----- (004F7A40) --------------------------------------------------------
-int nox_xxx_playerConfusedGetDirection_4F7A40(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;        // edi
-	int v2;        // ecx
-	signed int v3; // edx
-	int v4;        // edi
-
-	v1 = *(short*)(a1 + 126);
-	v2 = (unsigned char)nox_xxx_buffGetPower_4FF570(a1, 3);
-	v3 = (gameFrame() + *(uint32_t*)(a1 + 36)) % 0x28u;
-	if (v3 > 20) {
-		v3 = 40 - v3;
-	}
-	v4 = (v2 + 3) * (v3 - 10) + v1;
-	if (v4 < 0) {
-		v4 += (unsigned int)(255 - v4) >> 8 << 8;
-	}
-	if (v4 >= 256) {
-		v4 += -256 * ((unsigned int)v4 >> 8);
-	}
-	return v4;
-}
-
 //----- (004F7AB0) --------------------------------------------------------
 void nox_xxx_mapFindPlayerStart_4F7AB0(float2* a1, nox_object_t* a2p) {
 	int a2 = a2p;
@@ -1271,34 +1247,6 @@ void nox_xxx_mapFindPlayerStart_4F7AB0(float2* a1, nox_object_t* a2p) {
 			*a1 = v5[7];
 		}
 	}
-}
-
-//----- (004F7D30) --------------------------------------------------------
-int nox_xxx_playerSubStamina_4F7D30(nox_object_t* a1p, int a2) {
-	int a1 = a1p;
-	int v2; // eax
-	int v3; // ecx
-	int v5; // esi
-
-	v2 = *(uint32_t*)(a1 + 8);
-	if (v2 & 4) {
-		v3 = *(uint32_t*)(a1 + 748);
-		if (*(unsigned char*)(v3 + 91) >= a2) {
-			*(uint8_t*)(v3 + 91) -= a2;
-			nox_xxx_netReportStamina_4D8800(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), a1);
-			return 1;
-		}
-	} else {
-		if (!(v2 & 2)) {
-			return 1;
-		}
-		v5 = *(uint32_t*)(a1 + 748);
-		if (*(unsigned char*)(v5 + 1128) >= a2) {
-			*(uint8_t*)(v5 + 1128) -= a2;
-			return 1;
-		}
-	}
-	return 0;
 }
 
 //----- (004F7DF0) --------------------------------------------------------
@@ -1455,33 +1403,6 @@ int sub_4F9AB0(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (004F9BC0) --------------------------------------------------------
-int nox_xxx_playerCanMove_4F9BC0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // esi
-	int v3; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	if (nox_xxx_testUnitBuffs_4FF350(a1, 25)) {
-		return 0;
-	}
-	if (nox_xxx_testUnitBuffs_4FF350(a1, 5)) {
-		return 0;
-	}
-	if (nox_common_gameFlags_check_40A5C0(4096) && *(uint32_t*)(v1 + 280)) {
-		return 0;
-	}
-	if (*(uint8_t*)(v1 + 88) == 1) {
-		v3 = *(uint32_t*)(v1 + 104);
-		if (v3) {
-			if (*(uint32_t*)(v3 + 8) & 0x1000000 && *(uint8_t*)(v3 + 12) & 8) {
-				return 0;
-			}
-		}
-	}
-	return 1;
-}
-
 //----- (004F9C70) --------------------------------------------------------
 void nox_xxx_playerInputAttack_4F9C70(nox_object_t* a1p) {
 	uint32_t* a1 = a1p;
@@ -1529,30 +1450,6 @@ void nox_xxx_playerInputAttack_4F9C70(nox_object_t* a1p) {
 			nox_xxx_playerSetState_4FA020(a1, 1);
 		}
 	}
-}
-
-//----- (004F9E10) --------------------------------------------------------
-int sub_4F9E10(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // eax
-	int v2; // ecx
-
-	if (!a1) {
-		return 0;
-	}
-	if (!*(uint32_t*)(a1 + 520)) {
-		return 0;
-	}
-	v1 = nox_xxx_findParentChainPlayer_4EC580(*(uint32_t*)(a1 + 520));
-	if (*(uint8_t*)(v1 + 16) & 0x20) {
-		return 0;
-	}
-	v2 = *(uint32_t*)(v1 + 8);
-	if (v2 & 2 || v2 & 4 && *(uint8_t*)(*(uint32_t*)(*(uint32_t*)(v1 + 748) + 276) + 3680) & 1) {
-		return 0;
-	}
-	nox_xxx_playerCameraFollow_4E6060(a1, v1);
-	return 1;
 }
 
 //----- (004FA2B0) --------------------------------------------------------

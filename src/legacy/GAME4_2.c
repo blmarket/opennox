@@ -10376,28 +10376,6 @@ int sub_52EFD0(int a1) {
 	return result;
 }
 
-//----- (0052F1D0) --------------------------------------------------------
-int sub_52F1D0(int a1) {
-	int result; // eax
-
-	if (*(uint32_t*)(a1 + 76)) {
-		nox_xxx_delayedDeleteObject_4E5CC0(*(uint32_t*)(a1 + 76));
-	}
-	result = *(uint32_t*)(a1 + 16);
-	if (result) {
-		if (*(uint8_t*)(result + 8) & 4) {
-			result = *(uint32_t*)(*(uint32_t*)(result + 748) + 104);
-			if (result) {
-				if (*(uint32_t*)(result + 12) & 0x200000) {
-					result = *(uint32_t*)(result + 736);
-					*(uint32_t*)(result + 96) &= 0xFFFFFFFB;
-				}
-			}
-		}
-	}
-	return result;
-}
-
 //----- (0052F220) --------------------------------------------------------
 int sub_52F220(int* a1) {
 	int v1;     // ecx

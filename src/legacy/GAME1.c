@@ -1025,59 +1025,6 @@ int* sub_416770(int a1, wchar2_t* a2, const char* a3) {
 	return sub_455800();
 }
 
-//----- (00416820) --------------------------------------------------------
-void sub_416820(int a1) {
-	nox_banned_user_t* v2; // esi
-	int v3;  // edi
-	int v4;  // eax
-
-	v2 = sub_416900();
-	if (!v2) {
-		return;
-	}
-	v3 = a1;
-	while (1) {
-		v4 = v3--;
-		if (!v4) {
-			break;
-		}
-		v2 = sub_416910(v2);
-		if (!v2) {
-			return;
-		}
-	}
-	nox_common_list_remove_425920((uint32_t**)v2);
-	free(v2);
-}
-
-//----- (00416860) --------------------------------------------------------
-nox_allowed_user_t* sub_416860(int a1) {
-	nox_allowed_user_t* result; // eax
-	nox_allowed_user_t* v2;     // esi
-	int v3;                     // edi
-	int v4;                     // eax
-
-	result = sub_4168E0();
-	v2 = result;
-	if (result) {
-		v3 = a1;
-		while (1) {
-			v4 = v3--;
-			if (!v4) {
-				break;
-			}
-			result = sub_4168F0(v2);
-			v2 = result;
-			if (!result) {
-				return result;
-			}
-		}
-		nox_common_list_remove_425920((uint32_t**)v2);
-		free(v2);
-	}
-	return result;
-}
-
 //----- (004168A0) --------------------------------------------------------
 int* sub_4168A0(wchar2_t* a1) {
 	nox_allowed_user_t* v1; // esi
@@ -1167,31 +1114,6 @@ char* nox_xxx_playerByName_4170D0(wchar2_t* a1) {
 }
 
 // mark spell -- is tracked
-//----- (004173D0) --------------------------------------------------------
-int nox_xxx_playerMapTracksObj_4173D0(int a1, nox_object_t* a2p) {
-	int a2 = a2p;
-	int result; // eax
-	int v3;     // ecx
-
-	result = 0;
-	if (a1 >= 0 && a1 < NOX_PLAYERINFO_MAX) {
-		if (a2) {
-			nox_playerInfo* pl = nox_common_playerInfoFromNumRaw(a1);
-			v3 = pl->field_4580;
-			if (v3) {
-				while (*(uint32_t*)(v3 + 4) != a2) {
-					v3 = *(uint32_t*)(v3 + 8);
-					if (v3 == pl->field_4580 || !v3) {
-						return result;
-					}
-				}
-				result = 1;
-			}
-		}
-	}
-	return result;
-}
-
 //----- (00417470) --------------------------------------------------------
 char* nox_xxx_netUnmarkMinimapSpec_417470(int a1, int a2) {
 	char* result; // eax
