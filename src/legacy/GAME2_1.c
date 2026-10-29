@@ -2462,21 +2462,6 @@ char* nox_xxx_getAmbientColor_469BB0() { return (char*)getMemAt(0x587000, 142296
 //----- (00469FA0) --------------------------------------------------------
 int sub_469FA0() { return *getMemU32Ptr(0x5D4594, 1064848); }
 
-//----- (0046A430) --------------------------------------------------------
-void nox_client_chatStart_46A430(int a1) {
-	if (!nox_common_gameFlags_check_40A5C0(2048)) {
-		if (!dword_5d4594_1064868) {
-			**(uint16_t**)&dword_5d4594_1064864 = 0;
-			*(uint16_t*)(dword_5d4594_1064864 + 1052) = 0;
-			nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1064856);
-			sub_46C690(*(int*)&dword_5d4594_1064856);
-			nox_xxx_windowFocus_46B500(*(int*)&dword_5d4594_1064860);
-			dword_5d4594_1064868 = 1;
-			*getMemU32Ptr(0x5D4594, 1064872) = a1;
-		}
-	}
-}
-
 //----- (0046A4B0) --------------------------------------------------------
 size_t nox_xxx_cmdSayDo_46A4B0(wchar2_t* a1, int a2) {
 	uint32_t* v2;      // ebp

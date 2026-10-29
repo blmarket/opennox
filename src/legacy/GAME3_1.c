@@ -1621,24 +1621,6 @@ void sub_4BFBB0(uint32_t* a1) {
 	}
 }
 
-//----- (004BFBF0) --------------------------------------------------------
-int sub_4BFBF0() {
-	int result; // eax
-	int v1;     // [esp+0h] [ebp-8h]
-	int v2;     // [esp+4h] [ebp-4h]
-
-	result = dword_5d4594_1319060;
-	if (dword_5d4594_1319060) {
-		nox_window_set_hidden(*(int*)&dword_5d4594_1319060, 0);
-		nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1319060, 1);
-		nox_window_get_size(*(int*)&dword_5d4594_1319060, &v2, &v1);
-		nox_window_setPos_46A9B0(*(uint32_t**)&dword_5d4594_1319060, nox_win_width / 2 - v2 / 2,
-								 nox_win_height / 2 - v1 / 2);
-		result = nox_xxx_windowFocus_46B500(0);
-	}
-	return result;
-}
-
 //----- (004BFC90) --------------------------------------------------------
 int sub_4BFC90() {
 	int result; // eax
@@ -1937,31 +1919,6 @@ int nox_gui_itemAmountDialog_4C0430(wchar2_t* title, int x, int y, int a4, int a
 		result = sub_46AEE0(*(int*)&dword_5d4594_1319236, (int)getMemAt(0x5D4594, 1319068));
 	}
 	return result;
-}
-
-//----- (004C0560) --------------------------------------------------------
-int sub_4C0560(int a1, int a2) {
-	int v2; // ecx
-	int v3; // eax
-	int v5; // [esp+8h] [ebp-8h]
-	int v6; // [esp+Ch] [ebp-4h]
-
-	nox_window_get_size(nox_gui_itemAmount_dialog_1319228, &v5, &v6);
-	v2 = a1 - dword_587000_183456;
-	v3 = a2 - dword_587000_183460;
-	if (a1 - *(int*)&dword_587000_183456 < 0) {
-		v2 = 0;
-	}
-	if (v3 < 0) {
-		v3 = 0;
-	}
-	if (v2 + v5 >= nox_win_width) {
-		v2 = nox_win_width - v5;
-	}
-	if (v3 + v6 >= nox_win_height) {
-		v3 = nox_win_height - v6;
-	}
-	return nox_window_setPos_46A9B0(nox_gui_itemAmount_dialog_1319228, v2, v3);
 }
 
 //----- (004C0610) --------------------------------------------------------

@@ -3200,13 +3200,6 @@ int nox_xxx_playerAnimCheck_4372B0() {
 	return result;
 }
 
-//----- (004375C0) --------------------------------------------------------
-void sub_4375C0(int a1) {
-	if (nox_wol_server_result_cnt_815088) {
-		sub_46AD20(*(uint32_t**)&nox_wol_wnd_world_814980, 10070, nox_wol_server_result_cnt_815088 + 10069, a1);
-	}
-}
-
 //----- (00437860) --------------------------------------------------------
 int sub_437860(int a1, int a2) {
 	int result;        // eax

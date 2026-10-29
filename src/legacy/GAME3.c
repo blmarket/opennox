@@ -2010,14 +2010,6 @@ int sub_4A7330(int a1, int a2, int* a3, unsigned int a4) {
 	return result;
 }
 
-//----- (004A7580) --------------------------------------------------------
-int sub_4A7580(int a1, int a2) {
-	nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1308088);
-	sub_46C690(*(int*)&dword_5d4594_1308088);
-	return nox_window_setPos_46A9B0(*(uint32_t**)&dword_5d4594_1308088, a1 - *(uint32_t*)(dword_5d4594_1308088 + 8),
-									a2 - *(uint32_t*)(dword_5d4594_1308088 + 12) / 2);
-}
-
 //----- (004A7A70) --------------------------------------------------------
 int sub_4A7A70(int a1) {
 	int result; // eax
@@ -3835,13 +3827,6 @@ int nox_xxx_windowServerOptionsGeneralProc_4AD5D0(int a1, int a2, int* a3, int a
 		nox_xxx_wndClearCaptureMain_46ADE0((int)a3);
 		return 0;
 	}
-}
-
-//----- (004AD820) --------------------------------------------------------
-int sub_4AD820() {
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1309812);
-	dword_5d4594_1309812 = 0;
-	return sub_4BE610();
 }
 
 //----- (004AD9B0) --------------------------------------------------------

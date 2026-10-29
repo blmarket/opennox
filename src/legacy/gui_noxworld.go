@@ -236,5 +236,5 @@ func Nox_wol_servers_addResult_4A0030(a1 *Nox_gui_server_ent_t) {
 	C.nox_wol_servers_addResult_4A0030(a1.C())
 }
 func Sub_4375C0(a1 int) {
-	C.sub_4375C0(C.int(a1))
+	sub_4375C0(C.int(a1))
 }
