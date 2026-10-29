@@ -13,12 +13,12 @@ import (
 func TestMapQuestSetters(t *testing.T) {
 	s := newTestServer(t)
 	var vals []cmem
-	for _, m := range [][2]int{{1523072, 4}, {1548428, 48}, {1548484, 4}, {1556104, 200}, {1563072, 4}, {2388656, 8}} {
+	for _, m := range [][2]int{{1523072, 4}, {1548428, 52}, {1548484, 4}, {1556104, 200}, {1563072, 4}, {2388656, 8}} {
 		vals = append(vals, cmemmap(0x5D4594, uintptr(m[0]), m[1]).restored(t))
 	}
 	// Tables (of kinds of maps, and of angles of directions) at 191836 and 230056, and the name
 	// at 197860: not loaded for the tests.
-	kinds := cmemmap(0x587000, 191836, 48).restored(t)
+	kinds := cmemmap(0x587000, 191836, 56).restored(t)
 	vals = append(vals, kinds, cmemmap(0x587000, 230056-36, 72).restored(t))
 	name := cmemmap(0x587000, 197860, 64).restored(t)
 	vals = append(vals, name, cmemmap(0x973F18, 35972, 4).restored(t))
@@ -115,5 +115,5 @@ func TestMapQuestSetters(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "92216cd2006c18c92f8751a926bd3539f1407085", hashResults(res...))
+	require.Equal(t, "1b6faedd00139c1c972f71256398d66b9ff60e23", hashResults(res...))
 }
