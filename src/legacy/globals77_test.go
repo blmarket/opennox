@@ -84,7 +84,14 @@ func TestClientAbilsAlliesRects(t *testing.T) {
 				ret = memOff(0x5D4594, p)
 			}
 		case 6:
-			ret = ctest_sub_437860(int32(r.IntN(22))-1, int32(r.IntN(22))-1)
+			x, y := int32(r.IntN(22))-1, int32(r.IntN(22))-1
+			if r.IntN(2) == 0 {
+				// (Of a point at the edges of a rectangle.)
+				k := 8 * r.IntN(4)
+				x = int32(int16(rects.u16(k + []int{0, 4}[r.IntN(2)])))
+				y = int32(int16(rects.u16(k+2))+int16(rects.u16(k+6))) / 2
+			}
+			ret = ctest_sub_437860(x, y)
 		case 7:
 			ret = []any{ctest_sub_46E130(int32(r.IntN(8))), ctest_sub_46E1E0(int32(r.IntN(8)))}
 		default:
@@ -127,5 +134,5 @@ func TestClientAbilsAlliesRects(t *testing.T) {
 		}
 		res = append(res, ret, abils.clone(), allies.clone(), votes.clone()[12:])
 	}
-	require.Equal(t, "0d65185a4c8a4e17444ee3452f182702605dcc7c", hashResults(res...))
+	require.Equal(t, "d90f7fd6c274acd0946cb55454e739fa7b162466", hashResults(res...))
 }
