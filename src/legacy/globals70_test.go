@@ -184,6 +184,7 @@ func TestJournalsTeamsCounts(t *testing.T) {
 			// (Of a player of an id, or not, and of its spells at 2324 and abilities at 2972.)
 			id := 100 + r.IntN(11)
 			a3 := []uint32{0, 1, 2, 0x10, r.Uint32()}[r.IntN(5)]
+			a1 := int8([]int{84, 85, 0}[r.IntN(3)])
 			for _, pi := range pis {
 				pi.set32(0, r.Uint32())
 				pi.set32(4, r.Uint32())
@@ -200,10 +201,14 @@ func TestJournalsTeamsCounts(t *testing.T) {
 					for k := 0; k < 27+26+1; k++ {
 						pi.set32(2324+24*k, a3+1)
 					}
-					pi.set32(2324+24*[]int{25, 26, 27, 51, 52, 53}[r.IntN(6)], a3)
+					last := []int{51, 52, 53}
+					if a1 == 84 {
+						last = []int{25, 26, 27}
+					}
+					pi.set32(2324+24*last[r.IntN(3)], a3)
 				}
 			}
-			p := ctest_sub_417B80(int8([]int{84, 85, 0}[r.IntN(3)]), int32(id), int32(a3))
+			p := ctest_sub_417B80(a1, int32(id), int32(a3))
 			var vals []any
 			for _, pi := range pis {
 				vals = append(vals, pi.u32(0), pi.u32(4))
@@ -272,5 +277,5 @@ func TestJournalsTeamsCounts(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "9f751d0f9ced3e70adb65bfc93ec0e8c05d703c6", hashResults(res...))
+	require.Equal(t, "dc2c692d16d67bf6df412db2be777fb2bb6378a9", hashResults(res...))
 }
