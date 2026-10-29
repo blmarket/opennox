@@ -80,7 +80,7 @@ func Get_nox_game_showGameSel_4379F0() unsafe.Pointer {
 }
 
 func Sub_461440(v int) {
-	C.sub_461440(C.int(v))
+	sub_461440(C.int(v))
 }
 
 func Sub_4D7440(v int) {
@@ -103,13 +103,13 @@ func Nox_client_lockScreenBriefing_450160(a1 int, a2 int, a3 int) {
 	C.nox_client_lockScreenBriefing_450160(C.int(a1), C.int(a2), C.char(a3))
 }
 func Sub_43E8C0(a1 int) {
-	C.sub_43E8C0(C.int(a1))
+	sub_43E8C0(C.int(a1))
 }
 func Sub_4D6F80(a1 int) {
 	sub_4D6F80(C.int(a1))
 }
 func Sub_4A7A70(a1 int) {
-	C.sub_4A7A70(C.int(a1))
+	sub_4A7A70(C.int(a1))
 }
 
 func Get_nox_game_showSelChar_4A4DB0() unsafe.Pointer {

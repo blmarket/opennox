@@ -643,15 +643,6 @@ int sub_4505E0() {
 	return result;
 }
 
-//----- (00450760) --------------------------------------------------------
-char sub_450760(char a1) {
-	char result; // al
-
-	result = a1;
-	*getMemU8Ptr(0x5D4594, 831252) = a1;
-	return result;
-}
-
 //----- (00450AD0) --------------------------------------------------------
 char* sub_450AD0(char* a1) {
 	char* result; // eax
@@ -661,15 +652,6 @@ char* sub_450AD0(char* a1) {
 		result = nox_xxx_gLoadImg_42F970("WarriorChapterBegin8");
 	}
 	*getMemU32Ptr(0x5D4594, 832460) = result;
-	return result;
-}
-
-//----- (00450AF0) --------------------------------------------------------
-int sub_450AF0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 832464) = a1;
 	return result;
 }
 
@@ -1777,24 +1759,6 @@ int sub_4533D0(int a1, int a2, int a3, int a4) {
 	}
 	nox_xxx_clientPlaySoundSpecial_452D80(766, 100);
 	return 0;
-}
-
-//----- (004535E0) --------------------------------------------------------
-int* sub_4535E0(int* a1) {
-	int* result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1045452) = *a1;
-	return result;
-}
-
-//----- (004535F0) --------------------------------------------------------
-int sub_4535F0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1045456) = a1;
-	return result;
 }
 
 //----- (004536B0) --------------------------------------------------------
@@ -3696,15 +3660,6 @@ int sub_459C30() {
 		v3 = nox_xxx_guiServerOptionsGetGametypeName_4573C0(*((uint16_t*)v0 + 26));
 		result = nox_window_call_field_94((int)v2, 16385, v3, 0);
 	}
-	return result;
-}
-
-//----- (00459D50) --------------------------------------------------------
-int sub_459D50(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1046544) = a1;
 	return result;
 }
 

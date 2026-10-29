@@ -222,15 +222,6 @@ void nox_shape_box_calc(nox_shape* s) {
 	s->box_right_bottom_2 = v;
 }
 
-//----- (004282D0) --------------------------------------------------------
-char* sub_4282D0(char* a1, int a2) {
-	char* result; // eax
-
-	result = strncpy((char*)getMemAt(0x5D4594, 741316), a1, 0x10u);
-	*getMemU32Ptr(0x5D4594, 741304) = a2;
-	return result;
-}
-
 //----- (004282F0) --------------------------------------------------------
 void* sub_4282F0(int a1, int a2, size_t a3) {
 	int v3;         // ebx
@@ -2937,15 +2928,6 @@ void nox_xxx_clientTrade_42E850(nox_drawable* a1p) {
 		HIWORD(a1) = nox_xxx_netGetUnitCodeCli_578B00(v1);
 		nox_netlist_addToMsgListCli_40EBC0(31, 0, &a1, 4);
 	}
-}
-
-//----- (0042EB90) --------------------------------------------------------
-int sub_42EB90(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 754052) = a1;
-	return result;
 }
 
 //----- (00430B10) --------------------------------------------------------

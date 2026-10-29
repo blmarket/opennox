@@ -150,14 +150,6 @@ int nox_xxx_cliPrepareGameplay1_460E60() {
 //----- (00460EA0) --------------------------------------------------------
 int sub_460EA0(int a1) { return sub_460B90(a1); }
 
-//----- (00460EB0) --------------------------------------------------------
-void sub_460EB0(int a1, char a2) {
-	if (a1 < 0 || a1 >= 140) {
-		return;
-	}
-	*getMemU8Ptr(0x5D4594, 1049544 + a1) = a2;
-}
-
 //----- (00461010) --------------------------------------------------------
 void sub_461010() {
 	if (!dword_5d4594_1049484) {
@@ -313,15 +305,6 @@ int nox_xxx_buttonFindFirstEmptySlot_461250() {
 		}
 	} while (v0 != *(unsigned char*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 200));
 	return -1;
-}
-
-//----- (00461440) --------------------------------------------------------
-int sub_461440(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1049688) = a1;
-	return result;
 }
 
 //----- (00461460) --------------------------------------------------------
@@ -848,15 +831,6 @@ int sub_4633B0(int a1, float* a2, float* a3) {
 			}
 		}
 	}
-	return result;
-}
-
-//----- (00463420) --------------------------------------------------------
-int sub_463420(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1050012) = a1;
 	return result;
 }
 
@@ -2070,42 +2044,6 @@ int sub_4673F0(int a1, int a2) {
 	result = a1;
 	*getMemU32Ptr(0x5D4594, 1062580) = a1;
 	*getMemU32Ptr(0x5D4594, 1062584) = a2;
-	return result;
-}
-
-//----- (00467410) --------------------------------------------------------
-int sub_467410(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1062540) = a1;
-	return result;
-}
-
-//----- (00467420) --------------------------------------------------------
-char sub_467420(char a1) {
-	char result; // al
-
-	result = a1;
-	*getMemU8Ptr(0x5D4594, 1062536) = a1;
-	return result;
-}
-
-//----- (00467440) --------------------------------------------------------
-int sub_467440(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1062544) = a1;
-	return result;
-}
-
-//----- (00467450) --------------------------------------------------------
-int sub_467450(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1062548) = a1;
 	return result;
 }
 

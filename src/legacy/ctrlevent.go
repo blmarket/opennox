@@ -173,7 +173,7 @@ func Nox_client_mousePriKey_430AF0() int {
 	return int(nox_client_mousePriKey_430AF0())
 }
 func Sub_42EB90(a1 int) {
-	C.sub_42EB90(C.int(a1))
+	sub_42EB90(C.int(a1))
 }
 func Nox_client_invokeSpellSlot_45DA50(a1 int) {
 	C.nox_client_invokeSpellSlot_45DA50(C.int(a1))

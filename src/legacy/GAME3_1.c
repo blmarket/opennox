@@ -1139,15 +1139,6 @@ int sub_4BE330(int a1, unsigned int a2, int* a3, int a4) {
 	return result;
 }
 
-//----- (004BE800) --------------------------------------------------------
-int sub_4BE800(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1316980) = a1;
-	return result;
-}
-
 //----- (004BE810) --------------------------------------------------------
 char sub_4BE810(int a1, int a2, int a3, char a4) {
 	char result; // al

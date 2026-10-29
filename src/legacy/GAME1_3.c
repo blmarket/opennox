@@ -266,15 +266,6 @@ uint32_t* nox_xxx_gui_43E1A0(int a1) {
 	return result;
 }
 
-//----- (0043E8C0) --------------------------------------------------------
-int sub_43E8C0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 816408) = a1;
-	return result;
-}
-
 //----- (0043EDB0) --------------------------------------------------------
 void sub_43EDB0(HSAMPLE a1) {
 	int v1;     // eax

@@ -2010,15 +2010,6 @@ int sub_4A7330(int a1, int a2, int* a3, unsigned int a4) {
 	return result;
 }
 
-//----- (004A7A70) --------------------------------------------------------
-int sub_4A7A70(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1308168) = a1;
-	return result;
-}
-
 //----- (004A7A80) --------------------------------------------------------
 int sub_4A7A80(const char* a1) {
 	int result;        // eax

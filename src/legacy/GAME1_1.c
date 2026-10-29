@@ -2237,15 +2237,6 @@ int sub_41CEE0(void* a1p, int a2) {
 // 41CF42: variable 'v5' is possibly undefined
 // 41CF51: variable 'v7' is possibly undefined
 
-//----- (0041D1A0) --------------------------------------------------------
-int sub_41D1A0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 527720) = a1;
-	return result;
-}
-
 //----- (0041D650) --------------------------------------------------------
 int sub_41D650() {
 	char* v0;   // eax
@@ -2460,15 +2451,6 @@ int sub_41E470() {
 	dword_5d4594_528256 = 0;
 	result = gameFrame() + 120 * gameFPS();
 	dword_5d4594_528260 = gameFrame() + 120 * gameFPS();
-	return result;
-}
-
-//----- (0041E4B0) --------------------------------------------------------
-int sub_41E4B0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 528268) = a1;
 	return result;
 }
 
