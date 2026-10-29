@@ -13,8 +13,8 @@ func TestClientSetters(t *testing.T) {
 	s := newTestServer(t)
 	var vals []cmem
 	for _, m := range [][2]int{
-		{527720, 4}, {528268, 4}, {741304, 28}, {754052, 4}, {816408, 4}, {831252, 1}, {832464, 4},
-		{1045452, 8}, {1046544, 4}, {1049544, 140}, {1049688, 4}, {1050012, 4}, {1062536, 16},
+		{527720, 4}, {528268, 4}, {741304, 32}, {754052, 4}, {816408, 4}, {831252, 1}, {832464, 4},
+		{1045452, 8}, {1046544, 4}, {1049544, 141}, {1049688, 4}, {1050012, 4}, {1062536, 16},
 		{1096596, 4 * 10}, {1193504, 4}, {1308168, 4}, {1316980, 4},
 	} {
 		vals = append(vals, cmemmap(0x5D4594, uintptr(m[0]), m[1]).restored(t))
@@ -83,5 +83,5 @@ func TestClientSetters(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "6b2ef1a844cb1bc09fc3b6bace3a219c58351b45", hashResults(res...))
+	require.Equal(t, "19aff090573af76447415cfb3d719c6b95416f70", hashResults(res...))
 }
