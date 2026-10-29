@@ -16,9 +16,10 @@ func TestMonsterKinds(t *testing.T) {
 	ids := cmemmap(0x5D4594, 2488524, 16).restored(t)
 	missile := cmemmap(0x5D4594, 2489156, 4).restored(t)
 	// The table (of names) at 261768: not loaded for the tests.
-	names := cmemmap(0x587000, 261768, 4*72).restored(t)
+	// (With the words before and after it, of names too.)
+	names := cmemmap(0x587000, 261768-4, 4*74).restored(t)
 	var strs testMems
-	for i := 0; i < 72; i++ {
+	for i := 0; i < 74; i++ {
 		strs = append(strs, newCstr(t, "action"))
 		names.setPtr(4*i, strs[i])
 	}
@@ -28,7 +29,7 @@ func TestMonsterKinds(t *testing.T) {
 		resetTestServer(s)
 		s.SetFrame(r.Uint32())
 		for i := 0; i < len(ids); i += 4 {
-			ids.set32(i, []uint32{0, 0, 1, 2, 3, 4, 5}[r.IntN(7)])
+			ids.set32(i, []uint32{0, 0, 1, 2, 3, 4, 5, 0x1000000}[r.IntN(8)])
 		}
 		missile.set32(0, r.Uint32())
 		o := newObject(t)
@@ -37,7 +38,8 @@ func TestMonsterKinds(t *testing.T) {
 		o.set32(12, []uint32{0, 2, r.Uint32()}[r.IntN(3)])
 		ud := newCmem(t, 600)
 		ud.set32(4, uint32(r.IntN(3)))
-		ud.set32(520, []uint32{0, r.Uint32()}[r.IntN(2)])
+		ud.set32(516, r.Uint32())
+		ud.set32(520, []uint32{0, 1, 0x1000000, r.Uint32()}[r.IntN(4)])
 		o.setPtr(748, ud)
 		var ret any
 		switch r.IntN(6) {
@@ -57,7 +59,7 @@ func TestMonsterKinds(t *testing.T) {
 		}
 		res = append(res, ret, ids.clone(), missile.u32(0), ud.u32(520))
 	}
-	require.Equal(t, "8bfd4ec0dd0ed92a34438e3ac3850436b415ea44", hashResults(res...))
+	require.Equal(t, "b954c010fe9003147fe9dae9dd4cd71171bd2337", hashResults(res...))
 }
 
 // refsOf are the blocks, as testMems.
