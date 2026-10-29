@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"testing"
+	"unsafe"
 
 	"github.com/stretchr/testify/require"
 
@@ -59,6 +60,17 @@ func TestCollideFilters(t *testing.T) {
 				a2.setPtr(508, owner)
 			}
 		}
+		if owner := a1.u32(508); owner != 0 && r.IntN(4) == 0 {
+			// (Of the path of the enemies of the owner: of its classes, subclasses and flags.)
+			a1.set32(8, 1)
+			a1.set32(12, []uint32{0, 1, 2}[r.IntN(3)])
+			cmemAt(unsafe.Pointer(uintptr(owner)), 12).set32(8, 2)
+			a2.set32(8, 2)
+			for _, o := range []cmem{a1, a2} {
+				o.set32(16, 0)
+				o.set32(696, 1)
+			}
+		}
 		var ret any
 		switch r.IntN(3) {
 		case 0:
@@ -92,5 +104,5 @@ func TestCollideFilters(t *testing.T) {
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "75fb66e67e27a0ec0f825e32db7a92bb6696dab2", hashResults(res...))
+	require.Equal(t, "bdf4fa38fd8d14e12e84fd18ef2496407b087031", hashResults(res...))
 }
