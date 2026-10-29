@@ -629,7 +629,7 @@ func Sub_465DE0(a1 int) {
 	C.sub_465DE0(C.int(a1))
 }
 func Sub_4E79B0(a1 int) {
-	C.sub_4E79B0(C.int(a1))
+	sub_4E79B0(C.int(a1))
 }
 func Nox_xxx_playerMakeDefItems_4EF7D0(a1 *server.Object, a2 int, a3 int) {
 	C.nox_xxx_playerMakeDefItems_4EF7D0(C.int(uintptr(a1.CObj())), C.int(a2), C.int(a3))
@@ -689,10 +689,10 @@ func Sub_4DBA30(a1 bool) {
 	C.sub_4DBA30(C.int(bool2int(a1)))
 }
 func Nox_xxx_isUnit_4E5B50(a1 *server.Object) int {
-	return int(C.nox_xxx_isUnit_4E5B50(asObjectC(a1)))
+	return int(nox_xxx_isUnit_4E5B50(asObjectC(a1)))
 }
 func Sub_4E5B80(a1 *server.Object) int {
-	return int(C.sub_4E5B80(asObjectC(a1)))
+	return int(sub_4E5B80(asObjectC(a1)))
 }
 func Sub_4E81D0(a1 *server.Object) {
 	C.sub_4E81D0(asObjectC(a1))

@@ -1504,51 +1504,6 @@ void nox_xxx_playerRemoveSpawnedStuff_4E5AD0(nox_object_t* a1p) {
 	}
 }
 
-//----- (004E5B50) --------------------------------------------------------
-int nox_xxx_isUnit_4E5B50(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;     // ecx
-	int result; // eax
-
-	result = 0;
-	if (!nox_common_gameFlags_check_40A5C0(0x2000)) {
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			v1 = *(uint32_t*)(a1 + 12);
-			if (v1 & 0x100) {
-				result = 1;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (004E5B80) --------------------------------------------------------
-int sub_4E5B80(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;     // eax
-	int result; // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 1565592)) {
-		*getMemU32Ptr(0x5D4594, 1565592) = nox_xxx_getNameId_4E3AA0("Pixie");
-	}
-	result = 0;
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 1) {
-			if (nox_common_gameFlags_check_40A5C0(2048)) {
-				if (*(unsigned short*)(a1 + 4) == *getMemU32Ptr(0x5D4594, 1565592)) {
-					v1 = nox_xxx_findParentChainPlayer_4EC580(a1);
-					if (v1) {
-						if (*(uint8_t*)(v1 + 8) & 4) {
-							result = 1;
-						}
-					}
-				}
-			}
-		}
-	}
-	return result;
-}
-
 //----- (004E5BF0) --------------------------------------------------------
 void sub_4E5BF0(int a1) {
 	int v1; // esi
@@ -1964,15 +1919,6 @@ int nox_xxx_objectSetOff_4E7600(nox_object_t* obj) {
 	return result;
 }
 
-//----- (004E79B0) --------------------------------------------------------
-int sub_4E79B0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1567712) = a1;
-	return result;
-}
-
 //----- (004E79C0) --------------------------------------------------------
 int sub_50B510();
 char nox_xxx_unitFreeze_4E79C0(nox_object_t* obj, int a2) {
@@ -2083,52 +2029,6 @@ void nox_xxx_monsterRemoveMonitors_4E7B60(nox_object_t* a1p, nox_object_t* a2p) 
 			nox_xxx_unitClearOwner_4EC300((int)a2);
 		}
 	}
-}
-
-//----- (004E7BE0) --------------------------------------------------------
-int nox_xxx_unitIsCrown_4E7BE0(int a1) {
-	int v1; // eax
-	int v2; // ecx
-
-	v1 = *getMemU32Ptr(0x5D4594, 1567716);
-	if (!*getMemU32Ptr(0x5D4594, 1567716)) {
-		v1 = nox_xxx_getNameId_4E3AA0("Crown");
-		*getMemU32Ptr(0x5D4594, 1567716) = v1;
-	}
-	v2 = *(uint32_t*)(a1 + 516);
-	if (!v2) {
-		return 0;
-	}
-	while (*(unsigned short*)(v2 + 4) != v1) {
-		v2 = *(uint32_t*)(v2 + 512);
-		if (!v2) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
-//----- (004E7C30) --------------------------------------------------------
-int nox_xxx_unitIsGameball_4E7C30(int a1) {
-	int v1; // eax
-	int v2; // ecx
-
-	v1 = *getMemU32Ptr(0x5D4594, 1567720);
-	if (!*getMemU32Ptr(0x5D4594, 1567720)) {
-		v1 = nox_xxx_getNameId_4E3AA0("GameBall");
-		*getMemU32Ptr(0x5D4594, 1567720) = v1;
-	}
-	v2 = *(uint32_t*)(a1 + 516);
-	if (!v2) {
-		return 0;
-	}
-	while (*(unsigned short*)(v2 + 4) != v1) {
-		v2 = *(uint32_t*)(v2 + 512);
-		if (!v2) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (004E7F10) --------------------------------------------------------
@@ -6545,23 +6445,6 @@ char nox_xxx_getRespawnWeaponFlags_4EF580() {
 		v0 |= 0x80u;
 	}
 	return v0;
-}
-
-//----- (004EF6F0) --------------------------------------------------------
-int sub_4EF6F0(int a1) {
-	int v1; // esi
-	int i;  // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 1568268)) {
-		*getMemU32Ptr(0x5D4594, 1568268) = nox_xxx_getNameId_4E3AA0("Glyph");
-	}
-	v1 = 0;
-	for (i = nox_xxx_inventoryGetFirst_4E7980(a1); i; i = nox_xxx_inventoryGetNext_4E7990(i)) {
-		if (*(unsigned short*)(i + 4) == *getMemU32Ptr(0x5D4594, 1568268)) {
-			++v1;
-		}
-	}
-	return v1;
 }
 
 //----- (004EF750) --------------------------------------------------------
