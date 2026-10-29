@@ -591,17 +591,6 @@ int nox_xxx_wndListboxProcWithData10_4A2DE0(int a1, int a2, unsigned int a3, int
 	}
 }
 
-//----- (004A3090) --------------------------------------------------------
-short* sub_4A3090(short* a1, int a2) {
-	short* result; // eax
-
-	result = a1;
-	// The entries overlap: the original (of the memcpy of MSVC) moves them, like memmove.
-	memmove((void*)(*((uint32_t*)a1 + 12) + 4 * a2), (const void*)(*((uint32_t*)a1 + 12) + 4 * a2 + 4), 4 * (*a1 - a2));
-	*(uint32_t*)(*((uint32_t*)a1 + 12) + 4 * *a1 - 4) = -1;
-	return result;
-}
-
 //----- (004A30D0) --------------------------------------------------------
 int nox_xxx_wndListboxProcPre_4A30D0(nox_window* win, unsigned int ev, uint32_t a3, int a4) {
 	uint32_t* v9;  // eax
