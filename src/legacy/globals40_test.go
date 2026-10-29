@@ -31,22 +31,29 @@ func TestObjectOwners(t *testing.T) {
 		for i := range table {
 			table[i] = 0
 		}
-		for i, n := 0, r.IntN(len(names)+1); i < n; i++ {
+		n := r.IntN(len(names) + 1)
+		for i := 0; i < n; i++ {
 			table.setPtr(8*i, newCstr(t, names[i]))
-			table.set32(8*i+4, r.Uint32())
+			table.set32(8*i+4, []uint32{0, r.Uint32()}[r.IntN(2)])
 		}
+		// (The end, of no name, of a value or not.)
+		table.set32(8*n+4, []uint32{0, r.Uint32()}[r.IntN(2)])
 		for _, tb := range tables {
 			for i := range tb {
 				tb[i] = 0
 			}
 			for i, n := 0, r.IntN(6); i < n; i++ {
 				tb.set32(12*i, uint32([]int{0, 1, 9, 27, 34, 41, r.IntN(80)}[r.IntN(7)]))
-				tb.set32(12*i+4, uint32(r.IntN(2)))
+				tb.set32(12*i+4, []uint32{0, 1, 0x1000000, r.Uint32()}[r.IntN(4)])
 				tb.set32(12*i+8, r.Uint32())
 			}
 		}
 		obj := func() cmem {
 			o := testUnit(t, r)
+			if r.IntN(4) == 0 {
+				// (Not a unit, of other flags.)
+				o.set32(8, []uint32{1, r.Uint32() &^ 4}[r.IntN(2)])
+			}
 			o.set32(4, uint32(r.IntN(3)))
 			o.set32(52, r.Uint32())
 			o.set32(140, r.Uint32())
@@ -131,5 +138,5 @@ func TestObjectOwners(t *testing.T) {
 			res = append(res, pi.u32(3600), pi.u32(3604), pi.u32(3608))
 		}
 	}
-	require.Equal(t, "d690de05fb8a738dadd7f80bc82238abb397505c", hashResults(res...))
+	require.Equal(t, "bbb20cdc5c3a4be1da8d03095548192218f12e16", hashResults(res...))
 }
