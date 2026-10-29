@@ -121,7 +121,8 @@ func sub_42C770(this *C.nox_packet_field_t) C.int {
 	C.strcpy((*C.char)(unsafe.Pointer(this)), (*C.char)(memmap.PtrOff(0x5D4594, 741688)))
 	this.data_type = 0
 	this.size = 0
-	this.data = nil
-	this.next = nil
+	// (As words: the stores of Go pointers see the old values, of the string over them.)
+	stU32(unsafe.Pointer(this), 8, 0)
+	stU32(unsafe.Pointer(this), 12, 0)
 	return 0
 }
