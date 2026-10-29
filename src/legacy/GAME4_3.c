@@ -2206,17 +2206,6 @@ char nox_xxx_monsterPlayHurtSound_532800(nox_object_t* a1p) {
 	return v1;
 }
 
-//----- (00532880) --------------------------------------------------------
-int sub_532880(int a1) {
-	int result; // eax
-
-	result = *(uint32_t*)(a1 + 748);
-	if (!*(uint32_t*)(result + 520)) {
-		*(uint32_t*)(result + 520) = gameFrame();
-	}
-	return result;
-}
-
 //----- (00533080) --------------------------------------------------------
 int nox_xxx_projAddVelocitySmth_533080(int a1, int a2, float a3, int a4) {
 	int result;     // eax
@@ -2762,19 +2751,6 @@ int nox_xxx_actionNByNameMB_5345F0(const char* a1) {
 	return v1;
 }
 
-//----- (00534650) --------------------------------------------------------
-char* sub_534650(int a1) {
-	int v1; // eax
-
-	v1 = 0;
-	while (v1 != a1) {
-		if (++v1 >= 72) {
-			return 0;
-		}
-	}
-	return *(char**)getMemAt(0x587000, 261768 + 4 * v1);
-}
-
 //----- (00534670) --------------------------------------------------------
 int nox_xxx_actionByName_534670(const char* a1) {
 	int v1;          // ebp
@@ -2795,18 +2771,6 @@ int nox_xxx_actionByName_534670(const char* a1) {
 //----- (00534810) --------------------------------------------------------
 int nox_xxx_mobGetMoveAttemptTime_534810(nox_object_t* a1) {
 	return gameFrame() - *(uint32_t*)(*(uint32_t*)((int)a1 + 748) + 508) < (unsigned int)(3 * gameFPS());
-}
-
-//----- (00534840) --------------------------------------------------------
-int nox_xxx_unitIsMimic_534840(int a1) {
-	int v1; // eax
-
-	v1 = *getMemU32Ptr(0x5D4594, 2488524);
-	if (!*getMemU32Ptr(0x5D4594, 2488524)) {
-		v1 = nox_xxx_getNameId_4E3AA0("Mimic");
-		*getMemU32Ptr(0x5D4594, 2488524) = v1;
-	}
-	return *(unsigned short*)(a1 + 4) == v1;
 }
 
 //----- (00534950) --------------------------------------------------------
@@ -2836,30 +2800,6 @@ void nox_xxx_monsterMimicCheckMorph_534950(nox_object_t* a1p) {
 		nox_xxx_aud_501960(460, a1, 0, 0);
 		return;
 	}
-}
-
-//----- (00534A10) --------------------------------------------------------
-int nox_xxx_unitIsPlant_534A10(int a1) {
-	int v1; // eax
-
-	v1 = *getMemU32Ptr(0x5D4594, 2488528);
-	if (!*getMemU32Ptr(0x5D4594, 2488528)) {
-		v1 = nox_xxx_getNameId_4E3AA0("CarnivorousPlant");
-		*getMemU32Ptr(0x5D4594, 2488528) = v1;
-	}
-	return *(unsigned short*)(a1 + 4) == v1;
-}
-
-//----- (00534A40) --------------------------------------------------------
-int nox_xxx_unitIsZombie_534A40(int a1) {
-	int v1; // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 2488532)) {
-		*getMemU32Ptr(0x5D4594, 2488532) = nox_xxx_getNameId_4E3AA0("Zombie");
-		*getMemU32Ptr(0x5D4594, 2488536) = nox_xxx_getNameId_4E3AA0("VileZombie");
-	}
-	v1 = *(unsigned short*)(a1 + 4);
-	return (unsigned short)v1 == *getMemU32Ptr(0x5D4594, 2488532) || v1 == *getMemU32Ptr(0x5D4594, 2488536);
 }
 
 //----- (00534A90) --------------------------------------------------------
@@ -8068,20 +8008,6 @@ int nox_xxx_mobCastInversion_5408D0(int a1) {
 	return 1;
 }
 // 5408D0: using guessed type int var_224[137];
-
-//----- (00540B60) --------------------------------------------------------
-int nox_xxx_unitIsMagicMissile_540B60(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	if (*(uint8_t*)(a1 + 8) & 1 && *(uint8_t*)(a1 + 12) & 2) {
-		result = a2;
-		if (*(uint32_t*)(*(uint32_t*)(a1 + 748) + 4) == a2) {
-			*getMemU32Ptr(0x5D4594, 2489156) = 1;
-		}
-	}
-	return result;
-}
 
 //----- (00540B90) --------------------------------------------------------
 int nox_xxx_monsterBuffSelf_540B90(int a1) {
