@@ -184,7 +184,13 @@ func TestWindowsFocusChildren(t *testing.T) {
 			for i := range a3 {
 				a3[i] = uint8(r.IntN(4))
 			}
-			ret = tg.ref(uint32(uintptr(ctest_sub_4A61E0(unsafe.Pointer(uintptr(a1)), a2, a3.ptr(0)))))
+			// (Past the colors, a ref to them: the address of the memory map is the one of the build.)
+			p := uint32(uintptr(ctest_sub_4A61E0(unsafe.Pointer(uintptr(a1)), a2, a3.ptr(0))))
+			if v := (testMems{cmemmap(0x5D4594, 1307796, 96*2+4)}).ref(p); v != p {
+				ret = v
+			} else {
+				ret = tg.ref(p)
+			}
 		}
 		if r.IntN(5) == 0 {
 			// The windows of sub_460D50, at random.
@@ -215,5 +221,5 @@ func TestWindowsFocusChildren(t *testing.T) {
 		}
 		res = append(res, ret, tg.state(), tg.words())
 	}
-	require.Equal(t, "5bb1c81be7eda2d4f9aa076399dfb3ea5eb9c9d1", hashResults(res...))
+	require.Equal(t, "ad46f6000ef5caedfa1798b52c927ec333a989e8", hashResults(res...))
 }
