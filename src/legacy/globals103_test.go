@@ -30,9 +30,15 @@ func TestUpdateTrigger(t *testing.T) {
 		s.SetFrame(r.Uint32() & 0xFFFFFF)
 		s.SetTickRate(uint32([]int{1, 30, 60}[r.IntN(3)]))
 		snd.evs = snd.evs[:0]
-		if r.IntN(3) == 0 {
+		switch r.IntN(4) {
+		case 0:
 			ids.set32(0, 0)
 			ids.set32(4, 0)
+		case 1:
+			// (Of other types found: of the plates (at 2488676), and the triggers (at 2488680), or
+			// none of them.)
+			ids.set32(0, []uint32{0, 0x01000000, r.Uint32()}[r.IntN(3)])
+			ids.set32(4, []uint32{0, 0, uint32(inds[0]), r.Uint32()}[r.IntN(4)])
 		}
 		// A trigger (of a type and server, of the classes of the marks), of its flags at 16 (on, of
 		// 0x1000000), its frame at 136, and its data at 748: of flags at 0, a value at 4, its state
@@ -60,7 +66,7 @@ func TestUpdateTrigger(t *testing.T) {
 		ret := ctest_nox_xxx_updateTrigger_53B1B0(o.addr(0))
 		res = append(res, ret, o.u32(132), o.u32(136), o.u32(152), o[560:692].clone(), data.clone(), ids.clone(), snd.take(mems), vm.refs(mems))
 	}
-	require.Equal(t, "a286617d25f8db89868fbe224a9df778f09a408e", hashResults(res...))
+	require.Equal(t, "c5a0f36e720f104db1b94883b9ecf9c93a128b4f", hashResults(res...))
 }
 
 func TestMonsterPushAttacks(t *testing.T) {
