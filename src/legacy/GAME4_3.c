@@ -6365,58 +6365,6 @@ void nox_xxx_updateArachnaphobia_53DA60(int* a1) {
 	}
 }
 
-//----- (0053DB30) --------------------------------------------------------
-int* nox_xxx_updateBreak_53DB30(uint32_t* a1) {
-	int* result; // eax
-
-	result = (int*)a1[5];
-	if ((unsigned char)result & 2) {
-		result = (int*)a1[4];
-		if (SBYTE1(result) < 0) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 2);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)4);
-			result = (int*)a1[4];
-			LOBYTE(result) = (unsigned char)result | 0x40;
-			a1[34] = gameFrame() + 2 * gameFPS();
-			a1[4] = result;
-		}
-	} else if ((unsigned char)result & 4) {
-		result = gameFrame();
-		if (gameFrame() > a1[34]) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 4);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)8);
-		}
-	} else if ((unsigned char)result & 8) {
-		nox_xxx_unitRemoveFromUpdatable_4DA920(a1);
-	}
-	return result;
-}
-
-//----- (0053DBB0) --------------------------------------------------------
-int* nox_xxx_updateOpen_53DBB0(uint32_t* a1) {
-	int* result; // eax
-
-	result = (int*)a1[5];
-	if ((unsigned char)result & 2) {
-		result = (int*)a1[4];
-		if (SBYTE1(result) < 0) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 2);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)4);
-			result = gameFrame();
-			a1[34] = gameFrame() + 2 * gameFPS();
-		}
-	} else if ((unsigned char)result & 4) {
-		result = gameFrame();
-		if (gameFrame() > a1[34]) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 4);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)8);
-		}
-	} else if ((unsigned char)result & 8) {
-		nox_xxx_unitRemoveFromUpdatable_4DA920(a1);
-	}
-	return result;
-}
-
 //----- (0053DCC0) --------------------------------------------------------
 void nox_xxx_updateChakramInMotion_53DCC0(int a1) {
 	int v1;    // edi
@@ -7704,24 +7652,6 @@ LABEL_17:
 	return 1;
 }
 // 540B90: using guessed type int var_224[137];
-
-//----- (00540CE0) --------------------------------------------------------
-int sub_540CE0(int a1, int a2) {
-	int i;      // esi
-	int result; // eax
-
-	for (i = 0; i < 32; ++i) {
-		if (nox_xxx_getEnchantSpell_424920(i) == a2) {
-			break;
-		}
-	}
-	if (i == 32) {
-		result = 0;
-	} else {
-		result = nox_xxx_testUnitBuffs_4FF350(a1, i);
-	}
-	return result;
-}
 
 //----- (00540D40) --------------------------------------------------------
 int sub_540D40(int a1) {
