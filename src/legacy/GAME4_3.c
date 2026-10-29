@@ -3159,18 +3159,6 @@ void nox_xxx_sMakeScorch_537AF0(float* a1, int a2) {
 	}
 }
 
-//----- (00537BD0) --------------------------------------------------------
-int nox_xxx_scorchInit_537BD0() {
-	int result; // eax
-
-	*getMemU32Ptr(0x587000, 276828) = nox_xxx_getNameId_4E3AA0(*(char**)getMemAt(0x587000, 276824));
-	*getMemU32Ptr(0x587000, 276836) = nox_xxx_getNameId_4E3AA0(*(char**)getMemAt(0x587000, 276832));
-	result = nox_xxx_getNameId_4E3AA0(*(char**)getMemAt(0x587000, 276840));
-	*getMemU32Ptr(0x587000, 276844) = result;
-	*getMemU32Ptr(0x5D4594, 2488636) = 1;
-	return result;
-}
-
 //----- (00538290) --------------------------------------------------------
 int nox_xxx_playerPreAttackEffects_538290(int a1, int a2, int a3, int a4) {
 	int result;                          // eax

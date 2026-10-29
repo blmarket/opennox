@@ -4268,9 +4268,6 @@ uint32_t* sub_54C950(int a1) {
 
 // 4E4770: using guessed type void  nullsub_35(uint32_t, uint32_t);
 
-//----- (0054CA50) --------------------------------------------------------
-void nox_xxx_createFnAnim_54CA50(int a1) { nox_xxx_unitSetXStatus_4E4800(a1, (int*)2); }
-
 //----- (0054CAE0) --------------------------------------------------------
 int nox_xxx_dieImpEgg_54CAE0(int a1) {
 	int result; // eax

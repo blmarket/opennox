@@ -145,17 +145,6 @@ int nox_xxx_protectionCreateStructForFloat_56F480(int a1, float val) {
 	return sub_56F2F0(v2);
 }
 
-//----- (0056F4F0) --------------------------------------------------------
-int sub_56F4F0(int* a1) {
-	int result; // eax
-
-	result = sub_56F510(*a1);
-	if (result) {
-		*a1 = 0;
-	}
-	return result;
-}
-
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 //----- (0056F5C0) --------------------------------------------------------
