@@ -8,5 +8,6 @@ unsigned int nox_server_LastObjectScriptID();
 void nox_server_SetLastObjectScriptID(unsigned int val);
 void nullsub_25(uint32_t a1);
 void sub_4D10F0(char* a1);
+int nox_xxx_mapLoadRequired_4DCC80();
 
 #endif // NOX_PORT_SERVER_SYSTEM_SERVER

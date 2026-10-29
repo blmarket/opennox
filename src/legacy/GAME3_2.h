@@ -43,6 +43,7 @@ int sub_4D0D50(int a1);
 int sub_4D0D70();
 int sub_4D0D90(int a1);
 void sub_4D0DA0();
+int sub_4D0DC0(int a1, int a2);
 int sub_4D0DE0(int a1);
 int nox_xxx_mapSelectFirst_4D0E00();
 void sub_4D0F30();
