@@ -22,7 +22,7 @@ func TestGameSettings(t *testing.T) {
 				m[i] = uint8(r.Uint32())
 			}
 		}
-		for i := 4664 - 4652; i < 4728-4652; i += 4 {
+		for i := 4664 - 4652; i < len(tables); i += 4 {
 			if r.IntN(3) == 0 {
 				tables.set32(i, []uint32{0, 1, 0x10, 0x17F0, 0x400}[r.IntN(5)])
 			}
@@ -61,5 +61,5 @@ func TestGameSettings(t *testing.T) {
 		}
 		res = append(res, ret, vals.clone(), slots.clone(), tables.clone())
 	}
-	require.Equal(t, "7bd19a32378cffca9abb16e18f9f8b153c5f3c7e", hashResults(res...))
+	require.Equal(t, "b30066e97facdc8ecd1d6d1421f2219062ed81c2", hashResults(res...))
 }
