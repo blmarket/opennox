@@ -46,6 +46,11 @@ func TestNetReports3(t *testing.T) {
 		setGameFlags(t, noxflags.GameFlag([]uint32{0, 1, r.Uint32()}[r.IntN(3)]))
 		net.reset(t, r)
 		u := testUnit(t, r)
+		// (Of the team, at 57, and its neighbors, and of random flags for some.)
+		u.set32(56, r.Uint32())
+		if r.IntN(4) == 0 {
+			u.set32(8, r.Uint32())
+		}
 		ua := u.addr(0)
 		if r.IntN(8) == 0 {
 			ua = 0
@@ -98,5 +103,5 @@ func TestNetReports3(t *testing.T) {
 		maskNames(sent)
 		res = append(res, ret, sent, net.seqs.clone())
 	}
-	require.Equal(t, "3253e748c757f37efae982a1847fb461863c6060", hashResults(res...))
+	require.Equal(t, "434583eb9c78bf9bbf3da12e98deab1f8cc44145", hashResults(res...))
 }
