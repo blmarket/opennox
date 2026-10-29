@@ -49,7 +49,14 @@ func TestTradeReports(t *testing.T) {
 		u, other := testUnit(t, r), testUnit(t, r)
 		item := testTradeItem(t, r)
 		ts := newCmem(t, 64)
-		players := []int32{u.addr(0), other.addr(0), testUnit(t, r).addr(0)}
+		third := testUnit(t, r)
+		for _, p := range []cmem{other, third} {
+			if r.IntN(4) == 0 {
+				// (Of random flags, of players or not.)
+				p.set32(8, r.Uint32())
+			}
+		}
+		players := []int32{u.addr(0), other.addr(0), third.addr(0)}
 		ts.set32(8, uint32(players[r.IntN(3)]))
 		ts.set32(12, uint32(players[r.IntN(3)]))
 		for _, off := range []int{24, 28} {
@@ -99,5 +106,5 @@ func TestTradeReports(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "a161bc3d7477d629d5648c7c47bdc81ac8ab7095", hashResults(res...))
+	require.Equal(t, "861cd53372017f3c8a9ae0f948fbf4ce85b7da6f", hashResults(res...))
 }
