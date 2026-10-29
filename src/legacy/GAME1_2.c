@@ -856,9 +856,6 @@ void sub_4294B0(uint8_t* a1, uint32_t* a2) {
 	}
 }
 
-//----- (00429520) --------------------------------------------------------
-void nox_xxx_wallBreakableCounterClear_429520() { *getMemU32Ptr(0x5D4594, 741344) = 0; }
-
 //----- (00429530) --------------------------------------------------------
 int nox_server_mapRWDestructableWalls_429530(uint32_t* a1) {
 	int result;   // eax
@@ -947,9 +944,6 @@ void sub_429740(uint8_t* a1, uint32_t* a2) {
 		}
 	}
 }
-
-//----- (004297B0) --------------------------------------------------------
-void nox_xxx_wallSecretCounterClear_4297B0() { *getMemU32Ptr(0x5D4594, 741352) = 0; }
 
 //----- (004297C0) --------------------------------------------------------
 int nox_server_mapRWSecretWalls_4297C0(uint32_t* a1) {
@@ -1520,11 +1514,6 @@ int sub_42A650(unsigned char* a1) {
 		a1[2] = 0;
 	}
 	return result;
-}
-
-//----- (0042A6C0) --------------------------------------------------------
-unsigned char nox_xxx_wall_42A6C0(unsigned char a1, unsigned char a2) {
-	return getMemByte(0x587000, 71276 + 13 * a1 + a2);
 }
 
 //----- (0042A6E0) --------------------------------------------------------
@@ -2959,9 +2948,6 @@ int sub_42EB90(int a1) {
 	return result;
 }
 
-//----- (0042EBA0) --------------------------------------------------------
-int sub_42EBA0() { return *getMemU32Ptr(0x5D4594, 754052); }
-
 //----- (00430B10) --------------------------------------------------------
 void nox_client_setMousePos_430B10(int x, int y) { nox_client_changeMousePos_430A00(x, y, true); }
 
@@ -3066,9 +3052,6 @@ void nox_client_screenParticlesDraw_431720(nox_draw_viewport_t* rdr) {
 		p->draw_fnc(rdr, p);
 	}
 }
-
-//----- (00431770) --------------------------------------------------------
-char* nox_xxx_getHostInfoPtr_431770() { return (char*)getMemAt(0x5D4594, 807172); }
 
 //----- (00431790) --------------------------------------------------------
 char* nox_xxx_copyServerIPAndPort_431790(char* a1) {

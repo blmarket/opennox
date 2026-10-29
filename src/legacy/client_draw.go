@@ -84,7 +84,7 @@ func Nox_xxx_motd_4467F0() {
 }
 
 func Sub_42EBA0() int {
-	return int(C.sub_42EBA0())
+	return int(sub_42EBA0())
 }
 
 func Sub_49B6E0() {
