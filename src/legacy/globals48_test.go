@@ -14,13 +14,15 @@ func TestFramesWalls(t *testing.T) {
 	vals := cmemmap(0x5D4594, 2487252, 8).restored(t)
 	frame := cmemmap(0x5D4594, 2487684, 36).restored(t)
 	gen := cmemmap(0x973F18, 35952, 4).restored(t)
+	// A table (of 4) at 254952: not loaded for the tests.
+	table := cmemmap(0x587000, 254952, 16).restored(t)
 	var res []any
 	for seed := uint64(0); seed < 1500; seed++ {
 		r := newTestRand(seed)
 		resetTestServer(s)
 		s.SetFrame(r.Uint32())
 		s.SetTickRate(uint32([]int{0, 1, 30, 60}[r.IntN(4)]))
-		for _, m := range []cmem{vals, frame, gen} {
+		for _, m := range []cmem{vals, frame, gen, table} {
 			for i := range m {
 				m[i] = uint8(r.Uint32())
 			}
@@ -53,5 +55,5 @@ func TestFramesWalls(t *testing.T) {
 		}
 		res = append(res, ret, vals.clone(), frame.clone(), gen.clone())
 	}
-	require.Equal(t, "2b5f3bf52330a17cf21a29b296b63317fbb599fa", hashResults(res...))
+	require.Equal(t, "36fe91c799185cb6cdb4ecf1f96773059c41e705", hashResults(res...))
 }
