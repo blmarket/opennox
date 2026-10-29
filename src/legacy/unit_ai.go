@@ -192,7 +192,7 @@ func Nox_xxx_weaponGetStaminaByType_4F7E80(a1 int) int {
 	return int(nox_xxx_weaponGetStaminaByType_4F7E80(C.int(a1)))
 }
 func Nox_xxx_mobGetMoveAttemptTime_534810(a1 *server.Object) int {
-	return int(C.nox_xxx_mobGetMoveAttemptTime_534810(asObjectC(a1)))
+	return int(nox_xxx_mobGetMoveAttemptTime_534810(asObjectC(a1)))
 }
 func Nox_xxx_unitIsDangerous_547120(a1 *server.Object, a2 *server.Object) {
 	nox_xxx_unitIsDangerous_547120(asObjectC(a1), asObjectC(a2))

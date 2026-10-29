@@ -96,7 +96,7 @@ func Sub_4D11D0() {
 }
 
 func Sub_4D0DA0() {
-	C.sub_4D0DA0()
+	sub_4D0DA0()
 }
 
 func Nox_common_maplist_free_4D0970() {

@@ -334,7 +334,7 @@ func Sub_4FCF90(obj *server.Object, sp spell.ID, a3 int) int {
 }
 
 func Sub_4D79A0(pli ntype.PlayerInd) {
-	C.sub_4D79A0(C.char(pli))
+	sub_4D79A0(C.char(pli))
 }
 
 func Sub_4E80C0(pli ntype.PlayerInd) {

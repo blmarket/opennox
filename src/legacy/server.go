@@ -201,7 +201,7 @@ func Sub_4D60B0() {
 	C.sub_4D60B0()
 }
 func Sub_4CFDF0(a1 int) {
-	C.sub_4CFDF0(C.int(a1))
+	sub_4CFDF0(C.int(a1))
 }
 func Nox_xxx_playerMapTracksObj_4173D0(a1 int, a2 *server.Object) int {
 	return int(C.nox_xxx_playerMapTracksObj_4173D0(C.int(a1), asObjectC(a2)))
@@ -324,7 +324,7 @@ func Sub_4D15C0() {
 	sub_4D15C0()
 }
 func Sub_4D7B40() {
-	C.sub_4D7B40()
+	sub_4D7B40()
 }
 func Sub_41E4B0(a1 int) {
 	C.sub_41E4B0(C.int(a1))
@@ -414,7 +414,7 @@ func Sub_4D76F0() int {
 	return int(sub_4D76F0())
 }
 func Sub_4D76E0(a1 int) {
-	C.sub_4D76E0(C.int(a1))
+	sub_4D76E0(C.int(a1))
 }
 func Nox_xxx_ruleSetNoRespawn_40A5E0(a1 int) {
 	nox_xxx_ruleSetNoRespawn_40A5E0(C.int(a1))

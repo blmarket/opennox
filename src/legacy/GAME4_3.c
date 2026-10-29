@@ -2768,11 +2768,6 @@ int nox_xxx_actionByName_534670(const char* a1) {
 	return v1;
 }
 
-//----- (00534810) --------------------------------------------------------
-int nox_xxx_mobGetMoveAttemptTime_534810(nox_object_t* a1) {
-	return gameFrame() - *(uint32_t*)(*(uint32_t*)((int)a1 + 748) + 508) < (unsigned int)(3 * gameFPS());
-}
-
 //----- (00534950) --------------------------------------------------------
 void nox_xxx_monsterMimicCheckMorph_534950(nox_object_t* a1p) {
 	int a1 = a1p;
