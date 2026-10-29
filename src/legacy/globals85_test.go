@@ -27,9 +27,9 @@ func TestSettingsOfServerOptions(t *testing.T) {
 			copy(m, saved[i])
 		}
 	})
-	// (Of the settings of games at 371380, and the ones at 371516.)
+	// (Of the settings of games at 371380, and the ones at 371516: the C code copies past the first.)
 	ins := []cmem{
-		cmemmap(0x5D4594, 371380, 58).restored(t), cmemmap(0x5D4594, 371516, 112).restored(t),
+		cmemmap(0x5D4594, 371380, 136).restored(t), cmemmap(0x5D4594, 371516, 112).restored(t),
 		cmemmap(0x587000, 60072, 4).restored(t),
 	}
 	outs := []cmem{
@@ -59,5 +59,5 @@ func TestSettingsOfServerOptions(t *testing.T) {
 		ctest_sub_426150()
 		res = append(res, outs[0].clone(), mode.clone())
 	}
-	require.Equal(t, "f20dd08c67ba7f1735e75778d1791bc0af031e63", hashResults(res...))
+	require.Equal(t, "3d9f528553405f41846602fb4dcddab9c2112894", hashResults(res...))
 }
