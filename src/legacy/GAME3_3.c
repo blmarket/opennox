@@ -6614,16 +6614,6 @@ int sub_4F0450(int a1) {
 	return result;
 }
 
-//----- (004F0490) --------------------------------------------------------
-int sub_4F0490(int a1) {
-	int result; // eax
-
-	result = nox_xxx_xferDirectionToAngle_509E00(*(uint32_t**)(a1 + 692));
-	*(uint16_t*)(a1 + 126) = result;
-	*(uint16_t*)(a1 + 124) = result;
-	return result;
-}
-
 //----- (004F04B0) --------------------------------------------------------
 int nox_xxx_unitInitGold_4F04B0(int a1) {
 	int result;   // eax

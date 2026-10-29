@@ -1139,18 +1139,6 @@ int sub_4BE330(int a1, unsigned int a2, int* a3, int a4) {
 	return result;
 }
 
-//----- (004BE810) --------------------------------------------------------
-char sub_4BE810(int a1, int a2, int a3, char a4) {
-	char result; // al
-
-	*getMemU32Ptr(0x5D4594, 1316988) = a1;
-	result = a4;
-	*getMemU32Ptr(0x5D4594, 1316984) = a2;
-	*getMemU32Ptr(0x5D4594, 1316992) = a3;
-	*getMemU8Ptr(0x5D4594, 1316996) = a4;
-	return result;
-}
-
 //----- (004BEAD0) --------------------------------------------------------
 void sub_4BEAD0(int2* a1, int2* a2, int2* a3, int2* a4, int a5, int a6) {
 	int v6;             // eax
