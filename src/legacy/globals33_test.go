@@ -73,6 +73,25 @@ func TestPlayerUnitsCount(t *testing.T) {
 	require.Equal(t, "021b12e2736a981f218aee4b3346da342ae5ef5f", hashResults(res...))
 }
 
+// startWords are the 32-bit words of the blocks, with the pointers to their starts as refs: random
+// words can be in the blocks.
+func startWords(s testMems) []uint32 {
+	var res []uint32
+	for _, m := range s {
+		for off := 0; off+4 <= len(m); off += 4 {
+			v := m.u32(off)
+			for i, b := range s {
+				if v == uint32(b.addr(0)) {
+					v = 0xA0000000 | uint32(i)<<16
+					break
+				}
+			}
+			res = append(res, v)
+		}
+	}
+	return res
+}
+
 func TestShopItemRemove(t *testing.T) {
 	s := newTestServer(t)
 	setGameFlags(t, 0)
@@ -110,9 +129,10 @@ func TestShopItemRemove(t *testing.T) {
 			item = objs[r.IntN(len(objs))].addr(0)
 		}
 		ret := ctest_sub_50E7A0(ts.ptr(0), item)
-		// (The items, and their objects, by their references.)
+		// (The items, and their objects, by their references: of their starts only, for the random
+		// words.)
 		all := append(append(testMems{}, items...), objs...)
-		res = append(res, ret, items.ref(ts.u32(20)), listOrder(ts.u32(20), items, 8), all.words(), freeOrder(h, items), net.sent(), net.seqs.clone())
+		res = append(res, ret, items.ref(ts.u32(20)), listOrder(ts.u32(20), items, 8), startWords(all), freeOrder(h, items), net.sent(), net.seqs.clone())
 	}
 	require.Equal(t, "4808fd9b741dd70aded9c50c1c839ea7ff6fb300", hashResults(res...))
 }
