@@ -36,7 +36,7 @@ func TestGridsModesTablesTeams(t *testing.T) {
 			}
 		}
 		for i := 0; i < 12; i++ {
-			grid.set32(4*i, []uint32{0, 0, 0, 1, r.Uint32()}[r.IntN(5)])
+			grid.set32(4*i, []uint32{0, 0, 0, 1, 0x1000000, r.Uint32()}[r.IntN(6)])
 		}
 		for i := 0; i < 8; i++ {
 			cells.set32(4*i, uint32(r.IntN(2)))
@@ -77,7 +77,20 @@ func TestGridsModesTablesTeams(t *testing.T) {
 		case 3:
 			ret = ctest_sub_4705F0(int8(r.IntN(4)), int8(r.IntN(4)), int16(r.Uint32()))
 		case 4:
-			ret = ctest_sub_49C520(unsafe.Pointer(uintptr(r.IntN(400))))
+			// (Of a drawable of the tables, or the first of the counted ones, or the one past them, or
+			// of the count.)
+			a1 := uint32(r.IntN(400))
+			switch cnt := draws.u32(4 * 192); r.IntN(5) {
+			case 0:
+				a1 = draws.u32(0)
+			case 1:
+				if cnt < 96 {
+					a1 = draws.u32(4 * int(cnt))
+				}
+			case 2:
+				a1 = cnt
+			}
+			ret = ctest_sub_49C520(unsafe.Pointer(uintptr(a1)))
 		default:
 			// A team (of a name, and fields at 52), or none, sent to a player.
 			team := newCmem(t, 72)
@@ -100,5 +113,5 @@ func TestGridsModesTablesTeams(t *testing.T) {
 		}
 		res = append(res, ret, grid.clone(), modes.clone(), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "6d4895f641839cfdde5af4bbae76ca8ea1d3871c", hashResults(res...))
+	require.Equal(t, "2f6616876901ee481a4cbdaa2f8687ed681609cd", hashResults(res...))
 }
