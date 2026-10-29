@@ -198,7 +198,7 @@ func Sub_4D6880(a1 int, a2 int) {
 	C.sub_4D6880(C.int(a1), C.int(a2))
 }
 func Sub_4D60B0() {
-	C.sub_4D60B0()
+	sub_4D60B0()
 }
 func Sub_4CFDF0(a1 int) {
 	sub_4CFDF0(C.int(a1))

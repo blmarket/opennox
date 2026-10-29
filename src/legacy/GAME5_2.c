@@ -627,18 +627,6 @@ nox_waypoint_t* sub_579E70() {
 	return result;
 }
 
-//----- (0057A160) --------------------------------------------------------
-int nox_xxx_playerCanTalkMB_57A160(int a1) {
-	int result; // eax
-
-	if (a1 && nox_common_gameFlags_check_40A5C0(2)) {
-		result = (*(uint32_t*)(a1 + 3680) >> 3) & 1;
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (0057A1B0) --------------------------------------------------------
 char* sub_57A1B0(short a1) {
 	int v1;            // ecx

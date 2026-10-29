@@ -2646,44 +2646,6 @@ int nox_xxx_mapGenStartAlt_4D5F30() {
 	return 1;
 }
 
-//----- (004D6000) --------------------------------------------------------
-int sub_4D6000(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result; // eax
-	int v2;     // esi
-
-	result = 0;
-	if (a1) {
-		v2 = *(uint32_t*)(a1 + 748);
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4652) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4656) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4660) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4664) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4668) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4672) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4676) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4680) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4684) = 0;
-		*(uint32_t*)(*(uint32_t*)(v2 + 276) + 4688) = nox_game_getQuestStage_4E3CC0();
-		result = *(uint32_t*)(v2 + 276);
-		*(uint32_t*)(result + 4692) = 63;
-	}
-	return result;
-}
-
-//----- (004D60B0) --------------------------------------------------------
-int sub_4D60B0() {
-	int result; // eax
-	int i;      // esi
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		sub_4D6000(i);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
 //----- (004D6540) --------------------------------------------------------
 unsigned int sub_4D6540(int a1) {
 	int v1;              // edi

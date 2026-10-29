@@ -6535,18 +6535,6 @@ int sub_550380(int a1, int a2, float2* a3) {
 	return 1;
 }
 
-//----- (00550480) --------------------------------------------------------
-int sub_550480(int a1) {
-	int v1; // eax
-
-	v1 = *getMemU32Ptr(0x5D4594, 2491788);
-	if (!*getMemU32Ptr(0x5D4594, 2491788)) {
-		v1 = nox_xxx_getNameId_4E3AA0("GameBall");
-		*getMemU32Ptr(0x5D4594, 2491788) = v1;
-	}
-	return *(unsigned short*)(a1 + 4) == v1;
-}
-
 //----- (005504B0) --------------------------------------------------------
 void sub_5504B0(int a2) {
 	float* v1; // edi

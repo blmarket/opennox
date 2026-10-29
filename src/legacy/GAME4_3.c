@@ -6987,18 +6987,6 @@ void nox_xxx_updateCrown_53E1D0(int a1) {
 	}
 }
 
-//----- (0053E2D0) --------------------------------------------------------
-int sub_53E2D0(int a1) {
-	int result; // eax
-
-	if (*(uint32_t*)(a1 + 8) & 0x2000000) {
-		result = (nox_xxx_unitArmorInventoryEquipFlags_415C70(a1) & 0xC0D) == 0;
-	} else {
-		result = 1;
-	}
-	return result;
-}
-
 //----- (0053E300) --------------------------------------------------------
 int nox_xxx_recalculateArmorVal_53E300(uint32_t* a1) {
 	uint32_t* i; // esi

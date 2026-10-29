@@ -75,7 +75,7 @@ func Sub_4D9CF0(a1 int) {
 	sub_4D9CF0(C.int(a1))
 }
 func Sub_4D6000(a1 *server.Object) {
-	C.sub_4D6000(asObjectC(a1))
+	sub_4D6000(asObjectC(a1))
 }
 func Sub_4D9D20(a1 int, a2 *server.Object) {
 	sub_4D9D20(C.int(a1), asObjectC(a2))
