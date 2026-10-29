@@ -1088,39 +1088,6 @@ int nox_xxx_unitSetHP_4E4560(nox_object_t* obj, unsigned short amount) {
 	return healthData;
 }
 
-//----- (004E4670) --------------------------------------------------------
-int* nox_xxx_unitSetOnOff_4E4670(int a1, int a2) {
-	int v2;          // eax
-	unsigned int v3; // eax
-	int* result;     // eax
-	int v5;          // ecx
-	int v6;          // edx
-	int v7;          // eax
-
-	nox_xxx_unitNeedSync_4E44F0(a1);
-	v2 = *(uint32_t*)(a1 + 16);
-	if (a2) {
-		v3 = v2 | 0x1000000;
-	} else {
-		v3 = v2 & 0xFEFFFFFF;
-	}
-	*(uint32_t*)(a1 + 16) = v3;
-	if (*(uint32_t*)(a1 + 8) & 0x20400004) {
-		result = (int*)(a1 + 560);
-		v5 = 32;
-		do {
-			v6 = *result;
-			++result;
-			--v5;
-			*(result - 1) = v6 & 0xFFFFF000 | 0x40000;
-		} while (v5);
-	} else {
-		v7 = sub_4E4C90(a1, 4u);
-		result = sub_4E4500(a1, 0x40000, 4, v7);
-	}
-	return result;
-}
-
 //----- (004E46F0) --------------------------------------------------------
 void nox_xxx_unitRaise_4E46F0(nox_object_t* obj, float a2) {
 	int a1 = obj;
@@ -1146,31 +1113,6 @@ void nox_xxx_unitRaise_4E46F0(nox_object_t* obj, float a2) {
 			sub_4E4500(a1, 0x400000, 64, v5);
 		}
 	}
-}
-
-//----- (004E4880) --------------------------------------------------------
-int* nox_xxx_servMarkObjAnimFrame_4E4880(int a1, int a2) {
-	int* result; // eax
-	int v3;      // ecx
-	int v4;      // edx
-	int v5;      // eax
-
-	nox_xxx_unitNeedSync_4E44F0(a1);
-	*(uint32_t*)(a1 + 132) = a2;
-	if (*(uint32_t*)(a1 + 8) & 0x20400004) {
-		result = (int*)(a1 + 560);
-		v3 = 32;
-		do {
-			v4 = *result;
-			++result;
-			--v3;
-			*(result - 1) = v4 & 0xFFFFF000 | 0x10000;
-		} while (v3);
-	} else {
-		v5 = sub_4E4C90(a1, 1u);
-		result = sub_4E4500(a1, 0x10000, 1, v5);
-	}
-	return result;
 }
 
 //----- (004E48F0) --------------------------------------------------------
