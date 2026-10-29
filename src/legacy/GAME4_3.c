@@ -4802,58 +4802,6 @@ void nox_xxx_updatePush_53B030(int a1) {
 									  0);
 }
 
-//----- (0053B060) --------------------------------------------------------
-char nox_xxx_updateToggle_53B060(uint32_t* a1) {
-	unsigned int* v1; // esi
-	unsigned int v2;  // eax
-
-	v1 = (unsigned int*)a1[187];
-	if (!(a1[4] & 0x1000000)) {
-		v2 = *v1;
-		LOBYTE(v2) = *v1 & 0xF6;
-		*v1 = v2;
-		return v2;
-	}
-	if (!(*(uint8_t*)v1 & 8)) {
-		*((uint8_t*)v1 + 8) = 0;
-		a1[34] = gameFrame();
-		nox_xxx_servMarkObjAnimFrame_4E4880((int)a1, 0);
-	}
-	if (*((uint8_t*)v1 + 8)) {
-		if (*((uint8_t*)v1 + 8) != 1) {
-			if (*((uint8_t*)v1 + 8) == 3 && gameFrame() > a1[34] && !(*(uint8_t*)v1 & 1)) {
-				*((uint8_t*)v1 + 8) = 1;
-			}
-			goto LABEL_18;
-		}
-		if (gameFrame() > a1[34] && *(uint8_t*)v1 & 1) {
-			nox_xxx_aud_501960(v1[10], (int)a1, 0, 0);
-			nox_xxx_servMarkObjAnimFrame_4E4880((int)a1, 0);
-			nox_xxx_scriptCallByEventBlock_502490((int*)v1 + 7, 0, (int)a1, 11);
-			*((uint8_t*)v1 + 8) = (*v1 & 2) != 0 ? 5 : 0;
-			a1[34] = gameFrame() + gameFPS();
-			goto LABEL_18;
-		}
-	} else if (gameFrame() > a1[34] && *(uint8_t*)v1 & 1) {
-		nox_xxx_aud_501960(v1[9], (int)a1, 0, 0);
-		nox_xxx_servMarkObjAnimFrame_4E4880((int)a1, 1);
-		nox_xxx_scriptCallByEventBlock_502490((int*)v1 + 5, v1[1], (int)a1, 10);
-		*((uint8_t*)v1 + 8) = 3;
-		a1[34] = gameFrame() + gameFPS();
-		goto LABEL_18;
-	}
-LABEL_18:
-	v2 = *v1;
-	if (*v1 & 1) {
-		LOBYTE(v2) = v2 | 4;
-	} else {
-		LOBYTE(v2) = v2 & 0xFB;
-	}
-	*v1 = v2;
-	*v1 = v2 & 0xFFFFFFFE | 8;
-	return v2;
-}
-
 //----- (0053B1B0) --------------------------------------------------------
 char nox_xxx_updateTrigger_53B1B0(int a1) {
 	int* v1; // esi
@@ -4980,59 +4928,6 @@ void nox_xxx_fnElevatorShaft_53B410(int a1, int a2) {
 			nox_xxx_unitMove_4E7010(a1, (float2*)(*(uint32_t*)(v2 + 4) + 56));
 			v5 = (double)*(int*)(v3 + 16);
 			nox_xxx_unitRaise_4E46F0(a1, v5);
-		}
-	}
-}
-
-//----- (0053B490) --------------------------------------------------------
-void nox_xxx_elevatorAud_53B490(int a1, int a2) {
-	uint32_t* result; // eax
-	int v3;           // ecx
-	int v4;           // ecx
-	int v5;           // ecx
-	int v6;           // ecx
-
-	if (a2) {
-		result = (uint32_t*)a1;
-		v3 = *(unsigned short*)(a1 + 24);
-		if ((unsigned short)v3 == 8) {
-			nox_xxx_aud_501960(257, a1, 0, 0);
-		} else if (v3 == 16) {
-			v4 = *(uint32_t*)(a1 + 12);
-			if (v4 & 0x20) {
-				nox_xxx_aud_501960(253, a1, 0, 0);
-			} else if (v4 & 0x40) {
-				nox_xxx_aud_501960(259, a1, 0, 0);
-			} else {
-				nox_xxx_aud_501960(251, a1, 0, 0);
-			}
-		} else if (v3 == 32) {
-			if (*(uint8_t*)(a1 + 12) & 2) {
-				nox_xxx_aud_501960(255, a1, 0, 0);
-			} else {
-				nox_xxx_aud_501960(249, a1, 0, 0);
-			}
-		}
-	} else {
-		result = (uint32_t*)a1;
-		v5 = *(unsigned short*)(a1 + 24);
-		if ((unsigned short)v5 == 8) {
-			nox_xxx_aud_501960(258, a1, 0, 0);
-		} else if (v5 == 16) {
-			v6 = *(uint32_t*)(a1 + 12);
-			if (v6 & 0x20) {
-				nox_xxx_aud_501960(254, a1, 0, 0);
-			} else if (v6 & 0x40) {
-				nox_xxx_aud_501960(260, a1, 0, 0);
-			} else {
-				nox_xxx_aud_501960(252, a1, 0, 0);
-			}
-		} else if (v5 == 32) {
-			if (*(uint8_t*)(a1 + 12) & 2) {
-				nox_xxx_aud_501960(256, a1, 0, 0);
-			} else {
-				nox_xxx_aud_501960(250, a1, 0, 0);
-			}
 		}
 	}
 }
