@@ -4268,17 +4268,6 @@ uint32_t* sub_54C950(int a1) {
 
 // 4E4770: using guessed type void  nullsub_35(uint32_t, uint32_t);
 
-//----- (0054CAE0) --------------------------------------------------------
-int nox_xxx_dieImpEgg_54CAE0(int a1) {
-	int result; // eax
-
-	nox_xxx_aud_501960(764, a1, 0, 0);
-	result = *(uint32_t*)(a1 + 16);
-	LOBYTE(result) = result | 0x40;
-	*(uint32_t*)(a1 + 16) = result;
-	return result;
-}
-
 //----- (0054CB10) --------------------------------------------------------
 void nox_xxx_diePolyp_54CB10(int a1) {
 	int v1;       // eax
@@ -4299,12 +4288,6 @@ void nox_xxx_diePolyp_54CB10(int a1) {
 		*v3 = nox_float2int(v4);
 	}
 	nox_xxx_aud_501960(284, a1, 0, 0);
-	nox_xxx_delayedDeleteObject_4E5CC0(a1);
-}
-
-//----- (0054CBB0) --------------------------------------------------------
-void nox_xxx_diePotion_54CBB0(int a1) {
-	nox_xxx_aud_501960(753, a1, 0, 0);
 	nox_xxx_delayedDeleteObject_4E5CC0(a1);
 }
 

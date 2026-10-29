@@ -3607,24 +3607,6 @@ short sub_4EA800(int a1, int a2) {
 	return (short)v2;
 }
 
-//----- (004EAAA0) --------------------------------------------------------
-void sub_4EAAA0(int a1) {
-	if (gameFrame() > (unsigned int)(*(uint32_t*)(a1 + 136) + 3)) {
-		*(uint32_t*)(a1 + 136) = gameFrame();
-		nox_xxx_aud_501960(281, a1, 0, 0);
-	}
-}
-
-//----- (004EAAD0) --------------------------------------------------------
-void sub_4EAAD0(int a1, int a2) {
-	if (a2 && *(uint8_t*)(a2 + 8) & 4) {
-		if (gameFrame() > (unsigned int)(*(uint32_t*)(a1 + 136) + 30)) {
-			*(uint32_t*)(a1 + 136) = gameFrame();
-			nox_xxx_aud_501960(**(uint32_t**)(a1 + 700), a1, 0, 0);
-		}
-	}
-}
-
 //----- (004EAB60) --------------------------------------------------------
 void nox_xxx_collideTrapDoor_4EAB60(int a1, int a2) {
 	int v2;    // ebx
@@ -9014,17 +8996,6 @@ int nox_xxx_pickupAbilitybook_4F3CE0(int a1, int a2, int a3) {
 		nox_xxx_aud_501960(826, a1, 0, 0);
 	}
 	return v4;
-}
-
-//----- (004F3DD0) --------------------------------------------------------
-int sub_4F3DD0(int a1, int a2) {
-	if (!(*(uint8_t*)(a1 + 8) & 4)) {
-		return 0;
-	}
-	++*(uint32_t*)(*(uint32_t*)(a1 + 748) + 320);
-	nox_xxx_delayedDeleteObject_4E5CC0(a2);
-	nox_xxx_aud_501960(1004, a1, 0, 0);
-	return 1;
 }
 
 //----- (004F3E30) --------------------------------------------------------

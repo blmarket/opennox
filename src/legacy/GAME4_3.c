@@ -4589,26 +4589,6 @@ int sub_53A680(int a1) {
 	return nox_xxx_playerEquipWeapon_53A420((uint32_t*)a1, item, 1, 1);
 }
 
-//----- (0053A6C0) --------------------------------------------------------
-void sub_53A6C0(int a1, nox_object_t* item) {
-	int v2;   // edx
-	short v3; // ax
-
-	if (a1 && item) {
-		v2 = item->obj_class;
-		if (v2 & 0x1000) {
-			nox_xxx_aud_501960(830, a1, 0, 0);
-		} else {
-			v3 = item->material;
-			if (v3 & 0x10) {
-				nox_xxx_aud_501960(842, a1, 0, 0);
-			} else if (v3 & 8) {
-				nox_xxx_aud_501960(844, a1, 0, 0);
-			}
-		}
-	}
-}
-
 //----- (0053A720) --------------------------------------------------------
 int sub_53A720(int a1, nox_object_t* item, int a3, int a4) {
 	uint32_t* v4; // esi
@@ -4731,26 +4711,6 @@ int nox_xxx_sendMsgOblivionPickup_53A9C0(int a1, nox_object_t* item, int a3, int
 		nox_xxx_playerTryEquip_4F2F70((uint32_t*)a1, item);
 	}
 	return v4;
-}
-
-//----- (0053AAB0) --------------------------------------------------------
-void sub_53AAB0(int a1) {
-	int v2;   // ecx
-	short v3; // cx
-
-	if (a1) {
-		v2 = *(uint32_t*)(a1 + 8);
-		if (v2 & 0x1000) {
-			nox_xxx_aud_501960(831, a1, 0, 0);
-		} else {
-			v3 = *(uint16_t*)(a1 + 24);
-			if (v3 & 0x10) {
-				nox_xxx_aud_501960(843, a1, 0, 0);
-			} else if (v3 & 8) {
-				nox_xxx_aud_501960(845, a1, 0, 0);
-			}
-		}
-	}
 }
 
 //----- (0053AB10) --------------------------------------------------------
@@ -7206,28 +7166,6 @@ LABEL_40:
 	}
 	nox_xxx_decay_5116F0(a2);
 	return 1;
-}
-
-//----- (0053EAE0) --------------------------------------------------------
-void sub_53EAE0(int a1) {
-	short v2; // cx
-
-	if (a1) {
-		v2 = *(uint16_t*)(a1 + 24);
-		if (v2 & 0x10) {
-			nox_xxx_aud_501960(805, a1, 0, 0);
-		} else if (v2 & 8) {
-			nox_xxx_aud_501960(811, a1, 0, 0);
-		} else if (v2 & 4) {
-			nox_xxx_aud_501960(808, a1, 0, 0);
-		} else if (v2 & 2) {
-			if (*(uint8_t*)(a1 + 12) & 0x20) {
-				nox_xxx_aud_501960(817, a1, 0, 0);
-			} else {
-				nox_xxx_aud_501960(814, a1, 0, 0);
-			}
-		}
-	}
 }
 
 //----- (0053EB70) --------------------------------------------------------

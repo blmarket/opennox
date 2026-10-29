@@ -4025,72 +4025,6 @@ void sub_4DF3C0(nox_playerInfo* pl) {
 	return;
 }
 
-//----- (004DFB50) --------------------------------------------------------
-void sub_4DFB50(int a1, int a2) {
-	*(uint8_t*)(a2 + 440) |= 8u;
-	nox_xxx_aud_501960(75, a2, 0, 0);
-}
-
-//----- (004DFB80) --------------------------------------------------------
-void sub_4DFB80(int a1, int a2) {
-	if (!nox_xxx_enchantItemTestInventory_4DFBB0(a2, 8)) {
-		*(uint8_t*)(a2 + 440) &= 0xF7u;
-	}
-	nox_xxx_aud_501960(76, a2, 0, 0);
-}
-
-//----- (004DFBB0) --------------------------------------------------------
-int nox_xxx_enchantItemTestInventory_4DFBB0(int a1, char a2) {
-	uint32_t* v2;      // ebp
-	int v3;            // eax
-	int v4;            // edi
-	int v5;            // esi
-	unsigned char* v6; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	if (!a2) {
-		return 0;
-	}
-	v2 = *(uint32_t**)(a1 + 504);
-	if (!v2) {
-		return 0;
-	}
-	while (1) {
-		v3 = v2[4];
-		if (v3 & 0x100) {
-			if (v2[2] & 0x13001000) {
-				v4 = 0;
-				v5 = v2[173];
-				while (1) {
-					if (*(uint32_t*)v5) {
-						v6 = getMemAt(0x587000, 200164);
-						while (*(uint32_t*)(*(uint32_t*)v5 + 112) != *((uint32_t*)v6 - 1) || a2 != *v6) {
-							v6 += 20;
-							if ((int)v6 >= (int)getMemAt(0x587000, 200284)) {
-								goto LABEL_12;
-							}
-						}
-						return 1;
-					}
-				LABEL_12:
-					++v4;
-					v5 += 4;
-					if (v4 >= 4) {
-						goto LABEL_13;
-					}
-				}
-			}
-		}
-	LABEL_13:
-		v2 = (uint32_t*)v2[124];
-		if (!v2) {
-			return 0;
-		}
-	}
-}
-
 //----- (004DFC30) --------------------------------------------------------
 void nox_xxx_effectSpeedEngage_4DFC30(int a1, int a2) {
 	int v2; // esi
@@ -4127,50 +4061,6 @@ void nox_xxx_effectSpeedDisengage_4DFCA0(int a1, int a2) {
 		nox_xxx_netReportStatsSpeed_4D9360(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (uint32_t*)v2, 0, v4);
 		nox_xxx_aud_501960(60, v2, 0, 0);
 	}
-}
-
-//----- (004DFD10) --------------------------------------------------------
-void sub_4DFD10(int a1, int a2) {
-	*(uint8_t*)(a2 + 440) |= 1u;
-	nox_xxx_aud_501960(102, a2, 0, 0);
-}
-
-//----- (004DFD40) --------------------------------------------------------
-void nox_xxx_modifFireProtection_4DFD40(int a1, int a2, int a3) {
-	if (a2 && a3) {
-		if (!nox_xxx_enchantItemTestInventory_4DFBB0(a2, 1)) {
-			*(uint8_t*)(a2 + 440) &= 0xFEu;
-		}
-		nox_xxx_aud_501960(103, a2, 0, 0);
-	}
-}
-
-//----- (004DFD80) --------------------------------------------------------
-void nox_xxx_buff_4DFD80(int a1, int a2) {
-	*(uint8_t*)(a2 + 440) |= 4u;
-	nox_xxx_aud_501960(106, a2, 0, 0);
-}
-
-//----- (004DFDB0) --------------------------------------------------------
-void sub_4DFDB0(int a1, int a2) {
-	if (!nox_xxx_enchantItemTestInventory_4DFBB0(a2, 4)) {
-		*(uint8_t*)(a2 + 440) &= 0xFBu;
-	}
-	nox_xxx_aud_501960(107, a2, 0, 0);
-}
-
-//----- (004DFDE0) --------------------------------------------------------
-void nox_xxx_checkPoisonProtectEnch_4DFDE0(int a1, int a2) {
-	*(uint8_t*)(a2 + 440) |= 2u;
-	nox_xxx_aud_501960(110, a2, 0, 0);
-}
-
-//----- (004DFE10) --------------------------------------------------------
-void sub_4DFE10(int a1, int a2) {
-	if (!nox_xxx_enchantItemTestInventory_4DFBB0(a2, 2)) {
-		*(uint8_t*)(a2 + 440) &= 0xFDu;
-	}
-	nox_xxx_aud_501960(111, a2, 0, 0);
 }
 
 //----- (004DFE40) --------------------------------------------------------
@@ -4375,22 +4265,6 @@ double nox_xxx_getPoisonDmg_4E0040(uint32_t* a1) {
 		result = 0.89999998;
 	}
 	return result;
-}
-
-//----- (004E0140) --------------------------------------------------------
-void sub_4E0140(int a1, int a2) {
-	*(uint8_t*)(a2 + 440) |= 0x20u;
-	nox_xxx_aud_501960(123, a2, 0, 0);
-}
-
-//----- (004E0170) --------------------------------------------------------
-void sub_4E0170(int a1, int a2) {
-	if (a2 && *(uint8_t*)(a2 + 8) & 4) {
-		if (!nox_xxx_enchantItemTestInventory_4DFBB0(a2, 32)) {
-			*(uint8_t*)(a2 + 440) &= 0xDFu;
-		}
-		nox_xxx_aud_501960(124, a2, 0, 0);
-	}
 }
 
 //----- (004E01D0) --------------------------------------------------------
