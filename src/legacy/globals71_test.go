@@ -83,13 +83,13 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 		for _, o := range all {
 			if r.IntN(3) == 0 {
 				h := obj()
-				h.set32(8, []uint32{0, 4}[r.IntN(2)])
+				h.set32(8, []uint32{0, 1, 4}[r.IntN(3)])
 				o.setPtr(492, h)
 				others = append(others, h)
 			}
 			if r.IntN(3) == 0 {
 				w := obj()
-				w.set32(8, []uint32{0, 4}[r.IntN(2)])
+				w.set32(8, []uint32{0, 1, 4}[r.IntN(3)])
 				o.setPtr(508, w)
 				others = append(others, w)
 			}
@@ -107,7 +107,8 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 			// A shop (of a player, at 8 or 12, and of items of 28 bytes, at 692), and an item.
 			ts := newCmem(t, 64)
 			p1, p2 := newObject(t), newObject(t)
-			p1.set32(8, []uint32{0, 4}[r.IntN(2)])
+			p1.set32(8, []uint32{0, 1, 4, 0x400}[r.IntN(4)])
+			p1.set32(4, r.Uint32())
 			ts.setPtr(8, p1)
 			ts.setPtr(12, p2)
 			shop := newCmem(t, 4+28*4)
@@ -137,8 +138,13 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 					cmem(e).set32(12+4*k, uint32(r.IntN(2)))
 				}
 			}
-			for _, p := range []cmem{p1, p2} {
-				p.setPtr(692, shop)
+			// (The second player of another shop, of none.)
+			other := newCmem(t, 4)
+			p1.setPtr(692, shop)
+			p2.setPtr(692, other)
+			if r.IntN(2) == 0 {
+				p1.setPtr(692, other)
+				p2.setPtr(692, shop)
 			}
 			if r.IntN(2) == 0 {
 				var a1 int32
@@ -177,6 +183,12 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 			ctest_sub_516FC0()
 			ret = []any{pendingList.u32(0), freeOrder(h, items)}
 		default:
+			// (Of random words around the holders and owners of the objects of the server.)
+			for _, o := range lists[0] {
+				o.set32(488, r.Uint32())
+				o.set32(496, r.Uint32())
+				o.set32(512, r.Uint32())
+			}
 			// (Of missiles of pixies of players, more often.)
 			for _, o := range lists[2] {
 				if r.IntN(2) == 0 {
@@ -199,5 +211,5 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 			res = append(res, exactRef(everything, o.u32(508)), exactRef(everything, o.u32(512)), exactRef(everything, o.u32(516)))
 		}
 	}
-	require.Equal(t, "f9cbf3de4bb45df496e38f19627e55c37b5e6400", hashResults(res...))
+	require.Equal(t, "53359dd215a2c2f704753bb5d605aeb83583ef88", hashResults(res...))
 }
