@@ -13,7 +13,7 @@ import (
 func TestClientTables(t *testing.T) {
 	var vals []cmem
 	for _, m := range [][2]int{
-		{1200916, 16 * 32}, {1049544, 140}, {1090128, 6}, {1062580, 8}, {1096456, 8},
+		{1200916, 16 * 33}, {1049544, 140}, {1090128, 7}, {1062580, 8}, {1096456, 8},
 		{1193372, 4 * 4}, {1193388, 44 * 4},
 	} {
 		vals = append(vals, cmemmap(0x5D4594, uintptr(m[0]), m[1]).restored(t))
@@ -29,8 +29,8 @@ func TestClientTables(t *testing.T) {
 				m[i] = uint8(r.Uint32())
 			}
 		}
-		// (Ids of 0 to 3, of entries in use, at 12, or not.)
-		for i := 0; i < 32; i++ {
+		// (Ids of 0 to 3, of entries in use, at 12, or not; and of the word past the table.)
+		for i := 0; i < 33; i++ {
 			table.set32(16*i, uint32(r.IntN(4)))
 			table.set32(16*i+12, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
 		}
@@ -76,5 +76,5 @@ func TestClientTables(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "cd9c2b5dcc43e18a6055acbcb8707a66b0efb299", hashResults(res...))
+	require.Equal(t, "9aefb0347f4a5920f17f539237eace77d6f47169", hashResults(res...))
 }
