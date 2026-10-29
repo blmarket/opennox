@@ -2766,25 +2766,6 @@ void sub_516090(nox_object_t* a1p, uint32_t a2) {
 
 //----- (00516570) --------------------------------------------------------
 extern uint32_t nox_gameDisableMapDraw_5d4594_2650672;
-int sub_516570() {
-	uint8_t* v2 = 0;
-	int v1 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	if (v1) {
-		do {
-			v2 = *(uint8_t**)(*(uint32_t*)(v1 + 748) + 276);
-			if (v2[2064] == 31) {
-				break;
-			}
-			v1 = nox_xxx_getNextPlayerUnit_4DA7F0(v1);
-		} while (v1);
-	}
-	nox_gameDisableMapDraw_5d4594_2650672 = 1;
-	if (!v2) {
-		return 0;
-	}
-	return nox_xxx_netSendChapterEnd_4D9560((unsigned char)v2[2064], getMemByte(0x5D4594, 2386828), *getMemIntPtr(0x5D4594, 2386832));
-}
-
 //----- (00516D00) --------------------------------------------------------
 unsigned int sub_516D00(nox_object_t* a1p) {
 	int a1 = a1p;

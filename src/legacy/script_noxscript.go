@@ -4,7 +4,6 @@ package legacy
 #include "server__script__script.h"
 #include "server__script__internal.h"
 #include "GAME4_1.h" // for nox_xxx_scriptPrepareFoundUnit_511D70 and nox_xxx_script_511C50
-int sub_516570();
 int nox_xxx_gameIsSwitchToSolo_4DB240();
 size_t nox_script_readWriteWww_5417C0(FILE* a1, FILE* a2, FILE* a3);
 */
@@ -114,7 +113,7 @@ func nox_script_objCallbackName_508CB0(obj *nox_object_t, event int) *C.char {
 }
 
 func Sub_516570() {
-	C.sub_516570()
+	sub_516570()
 }
 func Nox_xxx_script_511C50(a1 int) *server.Object {
 	return asObjectS(nox_xxx_script_511C50(C.int(a1)))

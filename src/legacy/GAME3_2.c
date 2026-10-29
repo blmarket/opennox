@@ -4229,40 +4229,6 @@ LABEL_12:
 	return result;
 }
 
-//----- (004DA7C0) --------------------------------------------------------
-nox_object_t* nox_xxx_getFirstPlayerUnit_4DA7C0() {
-	for (nox_playerInfo* p = nox_common_playerInfoGetFirst_416EA0(); p; p = nox_common_playerInfoGetNext_416EE0(p)) {
-		if (p->playerUnit) {
-			return p->playerUnit;
-		}
-	}
-	return 0;
-}
-
-//----- (004DA7F0) --------------------------------------------------------
-nox_object_t* nox_xxx_getNextPlayerUnit_4DA7F0(const nox_object_t* obj) {
-	const int a1 = obj;
-	char* v1; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	if (!(*(uint8_t*)(a1 + 8) & 4)) {
-		return 0;
-	}
-	v1 = nox_common_playerInfoGetNext_416EE0(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276));
-	if (!v1) {
-		return 0;
-	}
-	while (!*((uint32_t*)v1 + 514)) {
-		v1 = nox_common_playerInfoGetNext_416EE0((int)v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return *((uint32_t*)v1 + 514);
-}
-
 //----- (004DC550) --------------------------------------------------------
 int nox_client_countSaveFiles_4DC550() {
 	int v0;              // ebx

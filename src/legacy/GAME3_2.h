@@ -215,7 +215,7 @@ int sub_4DA660(int a1, char* a2);
 nox_object_t* nox_server_getFirstObject_4DA790();
 nox_object_t* nox_server_getNextObject_4DA7A0(nox_object_t* obj);
 nox_object_t* nox_xxx_getFirstPlayerUnit_4DA7C0();
-nox_object_t* nox_xxx_getNextPlayerUnit_4DA7F0(const nox_object_t* obj);
+nox_object_t* nox_xxx_getNextPlayerUnit_4DA7F0(nox_object_t* obj);
 nox_object_t* nox_xxx_getFirstUpdatable2Object_4DA840();
 nox_object_t* nox_xxx_getNextUpdatable2Object_4DA850(nox_object_t* obj);
 nox_object_t* nox_server_getFirstObjectUninited_4DA870();

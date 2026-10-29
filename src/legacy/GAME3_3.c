@@ -1427,32 +1427,6 @@ int nox_xxx_netClientSend2_4E53C0(int a1, const void* a2, int a3, int a4, int a5
 	return result;
 }
 
-//----- (004E5450) --------------------------------------------------------
-int sub_4E5450(int a1, char* a2, signed int a3, int a4, int a5) {
-	char* v5; // edi
-	nox_important_msg_t* v6; // eax
-	nox_important_msg_t* v7; // esi
-	char v9;  // [esp+10h] [ebp+8h]
-
-	v5 = a2;
-	v9 = *a2;
-	v6 = (nox_important_msg_t*)dword_5d4594_1565512;
-	if (dword_5d4594_1565512) {
-		do {
-			v7 = v6->next;
-			if (v9 == v6->data[0]) {
-				if (a1 == 255 || (a1 & 0x80u) != 0) {
-					sub_4E4FC0(v6);
-				} else {
-					sub_4E54D0(1 << a1, v6, a1);
-				}
-			}
-			v6 = v7;
-		} while (v7);
-	}
-	return nox_xxx_netSendPacket0_4E5420(a1, v5, a3, a4, a5);
-}
-
 //----- (004E5770) --------------------------------------------------------
 void nox_xxx_netImportant_4E5770(unsigned char a1, int a2) {
 	int v2;                                    // edi
