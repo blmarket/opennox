@@ -233,6 +233,14 @@ func TestActionsLinksPingsNames(t *testing.T) {
 				if r.IntN(3) == 0 {
 					o.set16(4, uint16(pairs.u32(4)))
 				}
+				// (Or of no pairs, of a first type of a high byte, and of the type of the second.)
+				if r.IntN(3) == 0 {
+					pairs.set32(8, 0)
+					pairs.set32(4, pairs.u32(4)|0x1000000)
+					pairs.setPtr(24, strs[1])
+					pairs.set32(28, uint32(1+r.IntN(3)))
+					o.set16(4, uint16(pairs.u32(20)))
+				}
 				var p int32
 				if r.IntN(8) != 0 {
 					p = o.addr(0)
@@ -245,5 +253,5 @@ func TestActionsLinksPingsNames(t *testing.T) {
 			res = append(res, pairs.u32(16*i+4), pairs.u32(16*i+12))
 		}
 	}
-	require.Equal(t, "cea77e5873a6427cac80645a460327984a6ecf6b", hashResults(res...))
+	require.Equal(t, "21519a1e2e646d0a4851168573d82414e799572a", hashResults(res...))
 }
