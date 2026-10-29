@@ -238,7 +238,7 @@ func Sub_509CF0(a1 *byte, a2 player.Class, a3 uint32) int {
 	return int(sub_509CF0((*C.char)(unsafe.Pointer(a1)), C.char(a2), C.int(a3)))
 }
 func Sub_4D79C0(a1 *server.Object) {
-	C.sub_4D79C0(asObjectC(a1))
+	sub_4D79C0(asObjectC(a1))
 }
 func Sub_4D7480(a1 *server.Object) {
 	C.sub_4D7480(asObjectC(a1))

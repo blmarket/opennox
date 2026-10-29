@@ -1258,24 +1258,6 @@ int nox_xxx_spellTurnUndeadCreate_531310(uint32_t* a1) {
 	return 0;
 }
 
-//----- (00531420) --------------------------------------------------------
-int nox_xxx_spellTurnUndeadDelete_531420(int a1) {
-	int result; // eax
-	int i;      // esi
-
-	if (!*getMemU32Ptr(0x5D4594, 2487928)) {
-		*getMemU32Ptr(0x5D4594, 2487928) = nox_xxx_getNameId_4E3AA0("UndeadKiller");
-	}
-	result = nox_server_getFirstObject_4DA790();
-	for (i = result; result; i = result) {
-		if (*(unsigned short*)(i + 4) == *getMemU32Ptr(0x5D4594, 2487928) && **(uint32_t**)(i + 700) == a1) {
-			nox_xxx_delayedDeleteObject_4E5CC0(i);
-		}
-		result = nox_server_getNextObject_4DA7A0(i);
-	}
-	return result;
-}
-
 //----- (00531490) --------------------------------------------------------
 void sub_4FF310(nox_object_t* a1);
 int sub_531490(uint32_t* a1) {

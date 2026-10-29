@@ -2882,26 +2882,6 @@ void nox_server_checkWarpGate_4D7600() {
 	}
 }
 
-//----- (004D79C0) --------------------------------------------------------
-int sub_4D79C0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;     // esi
-	int result; // eax
-	int v3;     // ecx
-
-	v1 = *(uint32_t*)(a1 + 748);
-	sub_4D9D20(255, a1);
-	sub_4D6000(a1);
-	for (result = nox_xxx_getFirstPlayerUnit_4DA7C0(); result; result = nox_xxx_getNextPlayerUnit_4DA7F0(result)) {
-		v3 = *(uint32_t*)(result + 748);
-		*(uint8_t*)(*(unsigned char*)(*(uint32_t*)(v1 + 276) + 2064) + v3 + 452) = 0;
-		*(uint32_t*)(v3 + 4 * *(unsigned char*)(*(uint32_t*)(v1 + 276) + 2064) + 324) = 0;
-		*(uint8_t*)(*(unsigned char*)(*(uint32_t*)(v1 + 276) + 2064) + v3 + 484) = 0;
-		*(uint8_t*)(*(unsigned char*)(*(uint32_t*)(v1 + 276) + 2064) + v3 + 516) = 0;
-	}
-	return result;
-}
-
 //----- (004D7A80) --------------------------------------------------------
 int sub_4D7A80() {
 	unsigned char* v0; // ebp
