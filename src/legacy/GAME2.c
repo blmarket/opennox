@@ -3343,31 +3343,6 @@ int sub_457B60(int a1) {
 }
 // 457F15: variable 'v17' is possibly undefined
 
-//----- (00457F30) --------------------------------------------------------
-int sub_457F30(int a1) {
-	int v1;       // esi
-	uint32_t* v2; // eax
-	uint32_t* v3; // eax
-	uint32_t* v4; // esi
-	uint32_t* v5; // eax
-
-	v1 = a1 != 1;
-	v2 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046504, 10152);
-	nox_xxx_wnd_46ABB0((int)v2, v1);
-	v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046504, 10141);
-	nox_xxx_wnd_46ABB0((int)v3, v1);
-	nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1046516, v1);
-	nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1046520, v1);
-	if (a1 == 1) {
-		v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10122);
-		if (!wndIsShown_nox_xxx_wndIsShown_46ACC0((int)v4)) {
-			nox_window_set_hidden((int)v4, 1);
-		}
-	}
-	v5 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10183);
-	return nox_window_set_hidden((int)v5, a1);
-}
-
 // 458291: variable 'v5' is possibly undefined
 
 //----- (00458500) --------------------------------------------------------

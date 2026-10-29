@@ -180,7 +180,7 @@ func Nox_xxx_colorInit_4C4FD0() {
 }
 
 func Sub_445FF0() {
-	C.sub_445FF0()
+	sub_445FF0()
 }
 
 func Sub_470680() {

@@ -1548,38 +1548,6 @@ int sub_4A5E90() {
 	return result;
 }
 
-//----- (004A61E0) --------------------------------------------------------
-unsigned char* sub_4A61E0(uint32_t* a1, int a2, unsigned char* a3) {
-	unsigned int v3;       // esi
-	unsigned char* result; // eax
-	uint32_t* v5;          // eax
-	uint32_t* v6;          // eax
-
-	v3 = 0;
-	result = getMemAt(0x5D4594, 1307797 + 96 * a2);
-	while (*(result - 1) != *a3 || *result != a3[1] || result[1] != a3[2]) {
-		++v3;
-		result += 3;
-		if (v3 >= 0x20) {
-			goto LABEL_9;
-		}
-	}
-	if (a2 == 1) {
-		v5 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1308084, *a1 - 10);
-		nox_xxx_wnd_46ABB0((int)v5, 1);
-		result = (unsigned char*)nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1308084, *a1 + 10);
-		*((uint32_t*)result + 9) |= 6u;
-	}
-LABEL_9:
-	if (v3 == 32 && a2 == 1) {
-		v6 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1308084, *a1 - 10);
-		result = (unsigned char*)nox_xxx_wnd_46ABB0((int)v6, 0);
-		LOWORD(v3) = 9;
-	}
-	a1[8] = (unsigned short)a2 | ((unsigned short)v3 << 16);
-	return result;
-}
-
 //----- (004A6890) --------------------------------------------------------
 int sub_4A6890() {
 	nox_wnd_xxx_1308092->state = NOX_GUI_ANIM_OUT;
@@ -1932,21 +1900,6 @@ int sub_4A7270(int a1, int a2, unsigned int a3, int a4) {
 }
 // 4A72AA: variable 'v3' is possibly undefined
 
-//----- (004A72D0) --------------------------------------------------------
-uint32_t* sub_4A72D0(unsigned short a1) {
-	uint32_t* result; // eax
-
-	nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_1308088);
-	result = (uint32_t*)nox_window_set_hidden(*(int*)&dword_5d4594_1308088, 1);
-	if (a1 < 0x20u) {
-		result = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1308088, *(int*)&dword_5d4594_1307792);
-		if (result) {
-			result[8] = *getMemU16Ptr(0x5D4594, 1307788) | (a1 << 16);
-		}
-	}
-	return result;
-}
-
 //----- (004A7330) --------------------------------------------------------
 int sub_4A7330(int a1, int a2, int* a3, unsigned int a4) {
 	int result;   // eax
@@ -2054,23 +2007,6 @@ int sub_4A7330(int a1, int a2, int* a3, unsigned int a4) {
 	} else {
 		result = 0;
 	}
-	return result;
-}
-
-//----- (004A7530) --------------------------------------------------------
-uint32_t* sub_4A7530(unsigned short a1) {
-	int v1;           // esi
-	uint32_t* result; // eax
-
-	v1 = 761;
-	*getMemU32Ptr(0x5D4594, 1307788) = a1;
-	do {
-		result = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1308088, v1);
-		if (result) {
-			result[8] = a1 | ((unsigned short)(v1 - 761) << 16);
-		}
-		++v1;
-	} while (v1 <= 792);
 	return result;
 }
 

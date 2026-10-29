@@ -5129,26 +5129,6 @@ uint32_t* sub_489B80(int a1) {
 	return result;
 }
 
-//----- (00489DC0) --------------------------------------------------------
-void sub_489DC0() {
-	uint32_t* v0; // eax
-	uint32_t* v1; // eax
-
-	nox_window_set_hidden(*(int*)&dword_5d4594_1193384, 0);
-	if (nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1193384, 10028)->draw_data.field_0 & 4) {
-		v0 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1193384, 10031);
-		nox_xxx_wnd_46ABB0((int)v0, 1);
-	} else {
-		v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1193384, 10031);
-		nox_xxx_wnd_46ABB0((int)v1, 0);
-	}
-	if (nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1193384, 10015)->draw_data.field_0 & 4) {
-		sub_46AD20(*(uint32_t**)&dword_5d4594_1193384, 10016, 10017, 1);
-	} else {
-		sub_46AD20(*(uint32_t**)&dword_5d4594_1193384, 10016, 10017, 0);
-	}
-}
-
 //----- (00489E70) --------------------------------------------------------
 int nox_xxx_windowMplayFilterProc_489E70(int a1, int a2, int* a3, int a4) {
 	int v3;       // ebx

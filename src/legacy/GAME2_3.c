@@ -2670,13 +2670,6 @@ int sub_49B420(int a1, int a2, int* a3, int a4) {
 	return 0;
 }
 
-//----- (0049B6B0) --------------------------------------------------------
-int sub_49B6B0() {
-	nox_window_set_hidden(*(int*)&dword_5d4594_1303452, 1);
-	nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1303452, 0);
-	return nox_xxx_windowFocus_46B500(0);
-}
-
 //----- (0049B7A0) --------------------------------------------------------
 void nox_xxx_consoleEsc_49B7A0() {
 	int v0; // esi

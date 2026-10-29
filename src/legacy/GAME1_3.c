@@ -531,23 +531,6 @@ void sub_445C20() {
 	}
 }
 
-//----- (00445FF0) --------------------------------------------------------
-uint32_t* sub_445FF0() {
-	int i;            // esi
-	uint32_t* result; // eax
-
-	if (nox_wnd_quitMenu_825760) {
-		nox_wnd_quitMenu_825760->draw_data.bg_color = nox_color_black_2650656;
-	}
-	for (i = 9001; i <= 9006; ++i) {
-		result = nox_xxx_wndGetChildByID_46B0C0(nox_wnd_quitMenu_825760, i);
-		if (result) {
-			result[26] = nox_color_orange_2614256;
-		}
-	}
-	return result;
-}
-
 //----- (004463E0) --------------------------------------------------------
 int nox_motd_4463E0(int a1) {
 	FILE* result; // eax

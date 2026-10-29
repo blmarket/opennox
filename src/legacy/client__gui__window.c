@@ -22,17 +22,6 @@ void sub_46ACE0(unsigned int* a1, int a2, int a3, int a4) {
 	}
 }
 
-//----- (0046AD20) --------------------------------------------------------
-void sub_46AD20(unsigned int* a1, int a2, int a3, int a4) {
-	int i;            // esi
-	unsigned int* v5; // eax
-
-	for (i = a2; i <= a3; ++i) {
-		v5 = nox_xxx_wndGetChildByID_46B0C0(a1, i);
-		nox_xxx_wnd_46ABB0((int)v5, a4);
-	}
-}
-
 //----- (0046AB20) --------------------------------------------------------
 int sub_46AB20(unsigned int* a1, int a2, int a3) {
 	int v4; // esi
