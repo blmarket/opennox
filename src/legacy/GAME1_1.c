@@ -2302,21 +2302,6 @@ int sub_41D6C0() {
 	return v11;
 }
 
-//----- (0041DA10) --------------------------------------------------------
-int sub_41DA10(int a1) {
-	uint16_t* v1;   // edi
-	int result = 0; // eax
-
-	v1 = *(uint16_t**)getMemAt(0x587000, 58132 + 16 * a1);
-	if (v1) {
-		result = 0;
-		memset(v1, 0, 0x2Cu);
-		v1[22] = 0;
-		*getMemU32Ptr(0x587000, 58136 + 16 * a1) = 0;
-	}
-	return result;
-}
-
 //----- (0041DA70) --------------------------------------------------------
 int sub_41DA70(int a1, short a2) {
 	int result; // eax

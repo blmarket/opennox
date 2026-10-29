@@ -2664,22 +2664,6 @@ uint16_t* sub_42C480(nox_packet_t* this, unsigned int* a2) {
 	return v5;
 }
 
-//----- (0042C770) --------------------------------------------------------
-int sub_42C770(nox_packet_field_t* this) {
-	nox_packet_field_t* v1; // ebx
-	int result;             // eax
-
-	v1 = this;
-	free(this->data);
-	result = 0;
-	strcpy((char*)v1, (const char*)getMemAt(0x5D4594, 741688));
-	v1->data_type = 0;
-	v1->size = 0;
-	v1->data = 0;
-	v1->next = 0;
-	return result;
-}
-
 //----- (0042C7F0) --------------------------------------------------------
 nox_packet_field_t* sub_42C7F0(nox_packet_field_t* this, char* a2, char a3) {
 	nox_packet_field_t* v3; // esi

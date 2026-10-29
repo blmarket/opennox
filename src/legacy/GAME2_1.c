@@ -1940,27 +1940,6 @@ void nox_xxx_cliUseCurePoison_4674E0(int a1) {
 	}
 }
 
-//----- (004675E0) --------------------------------------------------------
-short sub_4675E0(int a1, short a2, short a3) {
-	char* v3; // eax
-	int v4;   // eax
-
-	v3 = sub_461EF0(a1);
-	if (v3) {
-		*(uint16_t*)(**(uint32_t**)v3 + 292) = a2;
-		v4 = **(uint32_t**)v3;
-		*(uint16_t*)(v4 + 294) = a3;
-	} else {
-		LOWORD(v4) = *getMemU16Ptr(0x5D4594, 1049848);
-		if (*getMemU32Ptr(0x5D4594, 1049848) && *(uint32_t*)(*getMemU32Ptr(0x5D4594, 1049848) + 128) == a1) {
-			*(uint16_t*)(*getMemU32Ptr(0x5D4594, 1049848) + 292) = a2;
-			LOWORD(v4) = a3;
-			*(uint16_t*)(*getMemU32Ptr(0x5D4594, 1049848) + 294) = a3;
-		}
-	}
-	return v4;
-}
-
 //----- (00467650) --------------------------------------------------------
 int sub_467650() {
 	int result; // eax
@@ -1973,36 +1952,6 @@ int sub_467650() {
 		result = sub_467BB0();
 	}
 	return result;
-}
-
-//----- (004676D0) --------------------------------------------------------
-int sub_4676D0(int a1) {
-	char* v1;   // eax
-	int result; // eax
-
-	v1 = sub_461EF0(a1);
-	if (v1) {
-		return **(uint32_t**)v1;
-	}
-	result = *getMemU32Ptr(0x5D4594, 1049848);
-	if (!*getMemU32Ptr(0x5D4594, 1049848) || *(uint32_t*)(*getMemU32Ptr(0x5D4594, 1049848) + 128) != a1) {
-		result = 0;
-	}
-	return result;
-}
-
-//----- (00467700) --------------------------------------------------------
-int sub_467700(int a1) {
-	char* v1; // eax
-
-	v1 = sub_461EF0(a1);
-	if (v1) {
-		return *(unsigned char*)(*(uint32_t*)v1 + 140);
-	}
-	if (*getMemU32Ptr(0x5D4594, 1049848) && *(uint32_t*)(*getMemU32Ptr(0x5D4594, 1049848) + 128) == a1) {
-		return 1;
-	}
-	return 0;
 }
 
 //----- (004678D0) --------------------------------------------------------
@@ -2038,27 +1987,6 @@ int sub_4678D0() {
 	} else {
 		return 0;
 	}
-}
-
-//----- (00467930) --------------------------------------------------------
-char* sub_467930(int a1, int a2, int a3) {
-	char* result; // eax
-	int v4;       // ecx
-
-	result = (char*)a1;
-	if (a1) {
-		result = sub_461EF0(a1);
-		if (result) {
-			v4 = **(uint32_t**)result;
-			*(uint16_t*)(v4 + 448) = a2;
-			*(uint16_t*)(v4 + 450) = a3;
-			result = *(char**)result;
-			if (*((uint32_t*)result + 33) == 1) {
-				result = (char*)sub_470D90(a2, a3);
-			}
-		}
-	}
-	return result;
 }
 
 //----- (00467980) --------------------------------------------------------
@@ -3075,22 +3003,6 @@ char sub_4705F0(char a1, char a2, short a3) {
 		} else {
 			*getMemU16Ptr(0x5D4594, 1090130) = 0;
 		}
-	}
-	return result;
-}
-
-//----- (00470650) --------------------------------------------------------
-char sub_470650(char a1, short a2) {
-	char result; // al
-
-	result = a1;
-	if (a1 && a1 != 1) {
-		if (a1 == 4 || a1 == 2) {
-			result = a2;
-			*getMemU16Ptr(0x5D4594, 1090132) = a2;
-		}
-	} else {
-		*getMemU16Ptr(0x5D4594, 1090132) = 0;
 	}
 	return result;
 }
