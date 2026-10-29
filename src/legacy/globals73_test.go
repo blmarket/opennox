@@ -26,6 +26,8 @@ func TestFadesNamesFistsKillers(t *testing.T) {
 		cmemmap(0x5D4594, 811060, 4).restored(t), cmemmap(0x5D4594, 2490500, 4).restored(t),
 		cmemmap(0x5D4594, 2491792, 20).restored(t),
 	}
+	// (And the byte before the value at 251740.)
+	before := cmemmap(0x5D4594, 251739, 1).restored(t)
 	names := []string{"Wolf", "SmallFist", "MediumFist", "LargeFist", "Meteor"}
 	var words testMems
 	for _, w := range []string{"", "a", "name", "a name of 31 characters, ......"} {
@@ -56,7 +58,8 @@ func TestFadesNamesFistsKillers(t *testing.T) {
 				m[i] = uint8(r.Uint32())
 			}
 		}
-		vals[0].set32(0, []uint32{0, 0, 1, r.Uint32()}[r.IntN(4)])
+		vals[0].set32(0, []uint32{0, 0, 1, 0x1000000, r.Uint32()}[r.IntN(5)])
+		before[0] = uint8(r.Uint32())
 		var ret any
 		switch r.IntN(5) {
 		case 0:
@@ -88,5 +91,5 @@ func TestFadesNamesFistsKillers(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "5d72b6b6dd2cfa914a9fd73e6cf2b20bf28d8f0a", hashResults(res...))
+	require.Equal(t, "9b03fd7d7ffc59c6d0774ec77e23f994ef55307e", hashResults(res...))
 }
