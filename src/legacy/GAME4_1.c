@@ -547,44 +547,6 @@ int nox_xxx_mobAction_50A910(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (0050AAE0) --------------------------------------------------------
-int nox_xxx_minimapFirstMonster_50AAE0() {
-	int v0; // eax
-
-	v0 = nox_server_getFirstObject_4DA790();
-	dword_5d4594_1599696 = v0;
-	if (!v0) {
-		return 0;
-	}
-	while (!(*(uint8_t*)(v0 + 8) & 2)) {
-		v0 = nox_server_getNextObject_4DA7A0(v0);
-		dword_5d4594_1599696 = v0;
-		if (!v0) {
-			return 0;
-		}
-	}
-	return v0 + 56;
-}
-
-//----- (0050AB10) --------------------------------------------------------
-int nox_xxx_minimapNextMonster_50AB10() {
-	int v0; // eax
-
-	v0 = nox_server_getNextObject_4DA7A0(*(int*)&dword_5d4594_1599696);
-	dword_5d4594_1599696 = v0;
-	if (!v0) {
-		return 0;
-	}
-	while (!(*(uint8_t*)(v0 + 8) & 2)) {
-		v0 = nox_server_getNextObject_4DA7A0(v0);
-		dword_5d4594_1599696 = v0;
-		if (!v0) {
-			return 0;
-		}
-	}
-	return v0 + 56;
-}
-
 //----- (0050CAC0) --------------------------------------------------------
 void sub_50CAC0(int a1, int a2) {
 	if (dword_5d4594_1599708 != 1) {
@@ -1237,32 +1199,6 @@ void sub_50E210(nox_object_t* a1p) {
 	sub_50E140(a1);
 }
 
-//----- (0050E360) --------------------------------------------------------
-int sub_50E360() {
-	nox_trade_session_t* v0; // edi
-	nox_trade_item_t* i;     // esi
-	int result;              // eax
-
-	v0 = *(nox_trade_session_t**)&dword_5d4594_2386500;
-	if (dword_5d4594_2386500) {
-		do {
-			if (v0->is_shop) {
-				for (i = v0->shop_items; i; i = i->next) {
-					nox_xxx_objectFreeMem_4E38A0(i->item);
-				}
-				v0->shop_items = 0;
-			}
-			v0 = v0->next;
-		} while (v0);
-	}
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_tradeSession_2386492);
-	nox_alloc_class_free_all(*(uint32_t**)&nox_alloc_tradeItems_2386496);
-	result = 0;
-	memset(getMemAt(0x5D4594, 2386364), 0, 0x80u);
-	dword_5d4594_2386500 = 0;
-	return result;
-}
-
 //----- (0050E3D0) --------------------------------------------------------
 int nox_objectTypeGetWorth(char* a1);
 int nox_xxx_shopGetItemCost_50E3D0(int a1, nox_trade_session_t* a2, float a3) {
@@ -1429,36 +1365,6 @@ int sub_50E820(int a1, int a2) {
 	v3 = *(uint32_t*)(a1 + 748);
 	LOWORD(v5) = 2505;
 	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (int)&v5, 4, 0, 1);
-}
-
-//----- (0050E870) --------------------------------------------------------
-nox_trade_session_t* nox_xxx_createShopStruct_50E870() {
-	nox_trade_session_t* v0; // eax
-	nox_trade_session_t* v1; // esi
-
-	v0 = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_tradeSession_2386492);
-	v1 = v0;
-	if (!v0) {
-		return 0;
-	}
-	v0->player1 = 0;
-	v0->player2 = 0;
-	v0->accept1 = 0;
-	v0->accept2 = 0;
-	v0->offer1 = 0;
-	v0->offer2 = 0;
-	v0->gold1 = 0;
-	v0->gold2 = 0;
-	v0->shop_items = 0;
-	v0->gold_obj1 = (uint32_t)nox_xxx_newObjectByTypeID_4E3810("Gold");
-	v1->gold_obj2 = (uint32_t)nox_xxx_newObjectByTypeID_4E3810("Gold");
-	v1->prev = 0;
-	v1->next = (nox_trade_session_t*)dword_5d4594_2386500;
-	if (dword_5d4594_2386500) {
-		((nox_trade_session_t*)dword_5d4594_2386500)->prev = v1;
-	}
-	dword_5d4594_2386500 = (uint32_t)v1;
-	return v1;
 }
 
 //----- (0050E970) --------------------------------------------------------
@@ -2197,40 +2103,6 @@ int sub_50FF90(int a1, int a2, int a3) {
 	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064), (int)&v6, 4, 0, 1);
 }
 
-//----- (00510000) --------------------------------------------------------
-void sub_510000(nox_trade_session_t* a1) {
-	nox_trade_item_t* v1;    // esi
-	nox_trade_item_t* v2;    // ebx
-	nox_trade_session_t* v3; // eax
-	nox_trade_session_t* v4; // eax
-
-	v1 = a1->shop_items;
-	if (v1) {
-		do {
-			v2 = v1->next;
-			nox_xxx_objectFreeMem_4E38A0(v1->item);
-			nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_tradeItems_2386496, v1);
-			v1 = v2;
-		} while (v2);
-	}
-	nox_xxx_objectFreeMem_4E38A0(a1->gold_obj1);
-	nox_xxx_objectFreeMem_4E38A0(a1->gold_obj2);
-	sub_50F6B0(a1->offer1);
-	sub_50F6B0(a1->offer2);
-	v3 = a1->next;
-	if (v3) {
-		v3->prev = a1->prev;
-	}
-	v4 = a1->prev;
-	if (v4) {
-		v4->next = a1->next;
-	}
-	if ((uint32_t)a1 == dword_5d4594_2386500) {
-		dword_5d4594_2386500 = (uint32_t)a1->next;
-	}
-	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_tradeSession_2386492, (uint64_t*)a1);
-}
-
 //----- (005103A0) --------------------------------------------------------
 int nox_xxx_getSomeShopData_5103A0(nox_trade_session_t* a1, int a2) {
 	int v2;      // eax
@@ -2607,33 +2479,6 @@ int sub_511250(int a1, float* a2) {
 	*(uint16_t*)&v7[5] = sub_419A30(v5);
 	*(uint16_t*)&v7[7] = sub_419A30(a2[40]);
 	return nox_netlist_addToMsgListCli_40EBC0(a1, 1, v7, 9);
-}
-
-//----- (00511750) --------------------------------------------------------
-void nox_xxx_decay_511750() {
-	uint32_t* v0; // esi
-	uint32_t* v1; // edi
-	int v2;       // edx
-
-	v0 = *(uint32_t**)&dword_5d4594_2386576;
-	if (dword_5d4594_2386576) {
-		do {
-			v1 = (uint32_t*)v0[117];
-			if (v0[123]) {
-				nox_xxx_decay_5116F0((int)v0);
-			} else {
-				if (v0[34] > gameFrame()) {
-					return;
-				}
-				nox_xxx_decay_5116F0((int)v0);
-				v2 = v0[5];
-				LOBYTE(v2) = v2 | 0x80;
-				v0[5] = v2;
-				nox_xxx_delayedDeleteObject_4E5CC0((int)v0);
-			}
-			v0 = v1;
-		} while (v1);
-	}
 }
 
 //----- (005117F0) --------------------------------------------------------

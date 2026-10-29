@@ -2029,26 +2029,6 @@ LABEL_16:
 	return i;
 }
 
-//----- (004E6230) --------------------------------------------------------
-int sub_4E6230() {
-	int result; // eax
-
-	if (!dword_5d4594_1565616) {
-		dword_5d4594_1565616 = nox_xxx_getNameId_4E3AA0("GameBall");
-	}
-	result = nox_server_getFirstObject_4DA790();
-	if (!result) {
-		return 0;
-	}
-	while (*(unsigned short*)(result + 4) != dword_5d4594_1565616) {
-		result = nox_server_getNextObject_4DA7A0(result);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (004E6AA0) --------------------------------------------------------
 void nox_xxx_playerLeaveObserver_0_4E6AA0(nox_playerInfo* pl) {
 	int a1 = pl;

@@ -4902,51 +4902,6 @@ int sub_504980() {
 	return result;
 }
 
-//----- (00504A10) --------------------------------------------------------
-int sub_504A10(int a1) {
-	nox_dblLinkedList* v1; // esi
-	nox_dblLinkedList* v3; // eax
-	nox_dblLinkedList* v4; // eax
-	int v5;  // ecx
-	int v6;  // ecx
-
-	if (!a1) {
-		return 0;
-	}
-	v1 = dword_5d4594_1599540;
-	if (!dword_5d4594_1599540) {
-		return 0;
-	}
-	while ((int)v1->value != a1) {
-		v1 = v1->next;
-		if (!v1) {
-			return 0;
-		}
-	}
-	v3 = v1->next;
-	if (v3) {
-		v3->prev = v1->prev;
-	}
-	v4 = v1->prev;
-	if (v4) {
-		v4->next = v1->next;
-	}
-	if (v1 == dword_5d4594_1599540) {
-		dword_5d4594_1599540 = v1->next;
-	}
-	v5 = *(uint32_t*)((int)v1->value + 444);
-	if (v5) {
-		*(uint32_t*)(v5 + 448) = *(uint32_t*)((int)v1->value + 448);
-	}
-	v6 = *(uint32_t*)((int)v1->value + 448);
-	if (v6) {
-		*(uint32_t*)(v6 + 444) = *(uint32_t*)((int)v1->value + 444);
-	}
-	nox_xxx_objectFreeMem_4E38A0(v1->value);
-	free(v1);
-	return 1;
-}
-
 //----- (00505080) --------------------------------------------------------
 int nox_server_mapRWMapIntro_505080() {
 	FILE* v0;         // ebx

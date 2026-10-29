@@ -213,7 +213,7 @@ func Nox_xxx_updateUnits_51B100_D() {
 	C.nox_xxx_updateUnits_51B100_D()
 }
 func Nox_xxx_decay_511750() {
-	C.nox_xxx_decay_511750()
+	nox_xxx_decay_511750()
 }
 func Nox_server_checkVictory_509A60() {
 	C.nox_server_checkVictory_509A60()
@@ -462,7 +462,7 @@ func Sub_4EC5B0() {
 	sub_4EC5B0()
 }
 func Sub_50E360() {
-	C.sub_50E360()
+	sub_50E360()
 }
 func Sub_50D7E0() {
 	sub_50D7E0()
