@@ -13,7 +13,6 @@ extern uint32_t dword_5d4594_2516348;
 extern uint32_t dword_5d4594_2516352;
 extern uint32_t dword_5d4594_2516356;
 extern unsigned int dword_5d4594_2650652;
-int nox_xxx_rateGet_40A6C0();
 */
 import "C"
 import (
@@ -104,7 +103,7 @@ func sub_4E4E50(a1 C.int) C.int {
 	// Sets the times (at 4 and 8) of the rate a1 (of 12 bytes, at 1565124) of important messages.
 	rate := uint32(1)
 	if C.dword_5d4594_2650652 == 1 {
-		rate = uint32(C.nox_xxx_rateGet_40A6C0())
+		rate = uint32(nox_xxx_rateGet_40A6C0())
 	}
 	p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*a1))
 	n := uint32(ldU8(p, 1))
@@ -134,7 +133,7 @@ func sub_4E4DE0() C.int {
 		p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*i))
 		stU8(p, 1, 2)
 		stU8(p, 0, 1)
-		stU8(p, 2, uint8(C.nox_xxx_rateGet_40A6C0()))
+		stU8(p, 2, uint8(nox_xxx_rateGet_40A6C0()))
 		res = sub_4E4E50(C.int(i))
 	}
 	return res
