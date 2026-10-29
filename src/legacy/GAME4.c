@@ -2020,58 +2020,6 @@ int nox_xxx_respawnPlayerBot_4FAC70(int a1) {
 	return 0;
 }
 
-//----- (004FAD50) --------------------------------------------------------
-int nox_xxx_netSendRewardNotify_4FAD50(int a1, int a2, int a3, char a4) {
-	int result; // eax
-	int v5;     // ecx
-	char v6[5]; // [esp+0h] [ebp-8h]
-
-	result = a1;
-	if (a1 && *(uint8_t*)(a1 + 8) & 4) {
-		v5 = *(uint32_t*)(a1 + 748);
-		v6[0] = -16;
-		if (a2) {
-			if (a2 == 1) {
-				v6[1] = 31;
-			} else {
-				result = a2 - 2;
-				if (a2 != 2) {
-					return result;
-				}
-				v6[1] = 32;
-			}
-		} else {
-			v6[1] = 30;
-		}
-		*(uint16_t*)&v6[3] = *(uint16_t*)(a3 + 36);
-		v6[2] = a4;
-		result = nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v5 + 276) + 2064), v6, 5, 0, 1);
-	}
-	return result;
-}
-
-//----- (004FADD0) --------------------------------------------------------
-void sub_4FADD0(int a1, const char* a2, char a3) {
-	unsigned int v4; // kr04_4
-	char v5[52];     // [esp+8h] [ebp-34h]
-
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 4) {
-			if (a2) {
-				v4 = strlen(a2) + 1;
-				if ((uint8_t)v4 != 1 && (unsigned char)(v4 - 1) <= 0x30u) {
-					v5[51] = a3;
-					v5[0] = -16;
-					v5[1] = 33;
-					strcpy(&v5[2], a2);
-					nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2064),
-												  v5, 52, 0, 1);
-				}
-			}
-		}
-	}
-}
-
 //----- (004FB000) --------------------------------------------------------
 int sub_4FB000(int a1, int a2) {
 	int v2;         // esi

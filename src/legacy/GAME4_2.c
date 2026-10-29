@@ -3424,14 +3424,6 @@ int nox_xxx_sendSummonStartFX_5236F0(short a1, float* a2, char a3, short a4, sho
 	return nox_xxx_netSendPacket0_4E5420(255, v9, 12, 0, 1);
 }
 
-//----- (00523760) --------------------------------------------------------
-int nox_xxx_sendSummonCancelFX_523760(short a1) {
-	char v3[3]; // [esp+0h] [ebp-4h]
-	v3[0] = 127;
-	*(uint16_t*)&v3[1] = a1;
-	return nox_xxx_netSendPacket0_4E5420(255, v3, 3, 0, 1);
-}
-
 //----- (00523830) --------------------------------------------------------
 void nox_xxx_sendGeneratorSpawnFX_523830(int4* a1, short a2) {
 	double v2;    // st7
@@ -6909,22 +6901,6 @@ void nox_xxx_netReportDestroyObject_5289D0(nox_object_t* a1p) {
 		}
 		result = nox_common_playerInfoGetNext_416EE0(i);
 	}
-}
-
-//----- (00528A60) --------------------------------------------------------
-int nox_xxx_netObjectOutOfSight_528A60(int a1, uint32_t* a2) {
-	char v4[3]; // [esp+0h] [ebp-4h]
-	v4[0] = 50;
-	*(uint16_t*)&v4[1] = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-	return nox_xxx_netSendPacket0_4E5420(a1, v4, 3, 0, 1);
-}
-
-//----- (00528A90) --------------------------------------------------------
-int nox_xxx_netObjectInShadows_528A90(int a1, uint32_t* a2) {
-	char v4[3]; // [esp+0h] [ebp-4h]
-	v4[0] = 51;
-	*(uint16_t*)&v4[1] = nox_xxx_netGetUnitCodeServ_578AC0(a2);
-	return nox_xxx_netSendPacket0_4E5420(a1, v4, 3, 0, 1);
 }
 
 //----- (00528BD0) --------------------------------------------------------

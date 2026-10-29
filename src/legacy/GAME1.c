@@ -1645,21 +1645,6 @@ char* nox_xxx_sendAllClientStatus_4175C0(int a1) {
 	return result;
 }
 
-//----- (00417630) --------------------------------------------------------
-int nox_xxx_netReportPlayerStatus_417630(nox_playerInfo* pl) {
-	int a1 = pl;
-	short v1;   // cx
-	int v2;     // edx
-	char v4[7]; // [esp+0h] [ebp-8h]
-
-	v1 = *(uint16_t*)(a1 + 2060);
-	v2 = *(uint32_t*)(a1 + 3680) & 0x423;
-	v4[0] = 106;
-	*(uint16_t*)&v4[1] = v1;
-	*(uint32_t*)&v4[3] = v2;
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v4, 7, 0, 0);
-}
-
 //----- (00417680) --------------------------------------------------------
 void nox_xxx_cliPlayerRespawn_417680(int a1, char a2) {
 	int v2;       // esi

@@ -346,26 +346,6 @@ uint32_t* sub_418E40(void* a1p, void* a2p) {
 	return result;
 }
 
-//----- (00419090) --------------------------------------------------------
-void nox_xxx_netChangeTeamID_419090(int a1, int a2) {
-	int v2;      // edx
-	int v3;      // ecx
-	char v4[10]; // [esp+4h] [ebp-Ch]
-
-	if (a1) {
-		*(uint32_t*)(a1 + 52) = a2;
-		if (nox_common_gameFlags_check_40A5C0(1)) {
-			v2 = *(uint32_t*)(a1 + 52);
-			v3 = *(unsigned char*)(a1 + 57);
-			v4[0] = -60;
-			v4[1] = 8;
-			*(uint32_t*)&v4[2] = v3;
-			*(uint32_t*)&v4[6] = v2;
-			nox_xxx_netSendPacket1_4E5390(159, (int)v4, 10, 0, 1);
-		}
-	}
-}
-
 //----- (004190F0) --------------------------------------------------------
 int sub_4190F0(wchar2_t* a1) {
 	char* v1; // esi

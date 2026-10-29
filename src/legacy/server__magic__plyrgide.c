@@ -1,29 +1,11 @@
 #include "GAME1.h"
+#include "server__magic__plyrgide.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME5_2.h"
 #include "common__strman.h"
 #include "operators.h"
-
-//----- (004D8000) --------------------------------------------------------
-int nox_xxx_netReportGuideAward_4D8000(int a1, char a2, char a3, int a4) {
-	int result; // eax
-	int v5;     // ecx
-
-	result = a1;
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v5 = *(uint32_t*)(a1 + 748);
-		BYTE1(a1) = a2;
-		LOBYTE(a1) = -47;
-		BYTE2(a1) = a3;
-		if (a4) {
-			BYTE2(a1) = a3 | 0x80;
-		}
-		result = nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v5 + 276) + 2064), (int)&a1, 3, 0, 1);
-	}
-	return result;
-}
 
 //----- (004FAE80) --------------------------------------------------------
 int nox_xxx_awardBeastGuide_4FAE80_magic_plyrgide(int a1, int a2, int a3) {

@@ -5278,19 +5278,6 @@ void nox_xxx_playerHandleKotrDeath_54DC40(int a1, int a2) {
 	}
 }
 
-//----- (0054DF00) --------------------------------------------------------
-void nox_xxx_netNotifyPlayerDied_54DF00(int a1) {
-	int v1 = 0; // ecx
-	short v2;   // cx
-	int v4;     // [esp+0h] [ebp-4h]
-
-	v4 = v1;
-	v2 = *(uint16_t*)(a1 + 36);
-	LOBYTE(v4) = -24;
-	*(uint16_t*)((char*)&v4 + 1) = v2;
-	nox_xxx_netSendPacket1_4E5390(255, (int)&v4, 3, 0, 0);
-}
-
 //----- (0054DFA0) --------------------------------------------------------
 void nox_xxx_dieBarrel_54DFA0(int a1) {
 	int v1;       // eax

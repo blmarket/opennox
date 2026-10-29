@@ -1,6 +1,7 @@
 #include "client__gui__guimsg.h"
 
 #include "GAME1.h"
+#include "server__ability__ability.h"
 #include "GAME1_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
@@ -8,25 +9,6 @@
 #include "GAME5_2.h"
 #include "common__strman.h"
 #include "operators.h"
-
-//----- (004D8060) --------------------------------------------------------
-int nox_xxx_netAbilityReport_4D8060(int a1, int a2, int a3) {
-	int result; // eax
-	int v4;     // eax
-
-	result = a1;
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v4 = *(uint32_t*)(a1 + 748);
-		LOBYTE(a1) = -51;
-		BYTE1(a1) = a2;
-		BYTE2(a1) = *(uint8_t*)(*(uint32_t*)(v4 + 276) + 4 * a2 + 3696);
-		if (a3) {
-			BYTE2(a1) |= 0x80u;
-		}
-		result = nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064), (int)&a1, 3, 0, 1);
-	}
-	return result;
-}
 
 //----- (004FB960) --------------------------------------------------------
 void nox_xxx_abilGetSuccess_4FB960_ability(int a1) {
