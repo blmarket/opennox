@@ -257,7 +257,7 @@ func Nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 ntype.PlayerInd, a2 netmsg.Op, 
 	return int(C.nox_xxx_netOnPacketRecvCli_48EA70_switch(C.int(a1), C.int(a2), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data))))
 }
 func Sub_4DDE10(a1 int, a2 *server.Player) {
-	C.sub_4DDE10(C.int(a1), (*nox_playerInfo)(a2.C()))
+	sub_4DDE10(C.int(a1), (*nox_playerInfo)(a2.C()))
 }
 func Nox_xxx_netPlayerObjSend_518C30(a1 *server.Object, a2 *server.Object, a3 int, a4 int) int {
 	return int(C.nox_xxx_netPlayerObjSend_518C30(asObjectC(a1), asObjectC(a2), C.int(a3), C.int(a4)))
@@ -284,7 +284,7 @@ func Nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 ntype.PlayerInd, d
 	return int(C.nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(C.int(a1), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data)), (*nox_playerInfo)(a4.C()), asObjectC(a5), a6))
 }
 func Nox_xxx_netReportAcquireCreature_4D91A0(pli int, obj *server.Object) {
-	C.nox_xxx_netReportAcquireCreature_4D91A0(C.int(pli), asObjectC(obj))
+	nox_xxx_netReportAcquireCreature_4D91A0(C.int(pli), asObjectC(obj))
 }
 func Nox_xxx_netSendSimpleObject2_4DF360(pli int, obj *server.Object) {
 	C.nox_xxx_netSendSimpleObject2_4DF360(C.int(pli), asObjectC(obj))

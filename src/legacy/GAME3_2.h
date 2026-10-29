@@ -139,7 +139,7 @@ int nox_xxx_netReportXStatus_4D8230(int a1, uint32_t* a2);
 int nox_xxx_netReportPlrStatus_4D8270(int a1);
 int nox_xxx_netReportCharges_4D82B0(int a1, nox_object_t* item, char a3, char a4);
 uint32_t* sub_4D82F0(int a1, uint32_t* a2);
-int nox_xxx_netReportDequip_4D84C0(int a1, const nox_object_t* object);
+int nox_xxx_netReportDequip_4D84C0(int a1, nox_object_t* object);
 uint32_t* nox_xxx_netReportEquip_4D8540(int a1, uint32_t* a2, int a3);
 int nox_xxx_netReportDequip_4D8590(int a1, nox_object_t* object);
 int nox_xxx_netReportTotalHealth_4D85C0(int a1, uint32_t* a2);
