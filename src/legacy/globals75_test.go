@@ -37,8 +37,9 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 			}
 			n := r.IntN(5)
 			for i := 0; i < n; i++ {
-				m.set32(12*i, uint32(1+r.IntN(8)))
-				m.set32(12*i+8, uint32(r.IntN(6)))
+				// (Of values of their low bytes, or not, and keys of their high bytes, or not.)
+				m.set32(12*i, []uint32{uint32(1 + r.IntN(8)), uint32(1 + r.IntN(8)), 0x1000000}[r.IntN(3)])
+				m.set32(12*i+8, []uint32{uint32(r.IntN(6)), uint32(r.IntN(6)), r.Uint32()}[r.IntN(3)])
 			}
 			m.set32(12*n, 0)
 		}
@@ -48,8 +49,8 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 		case 0:
 			// A player (of the values of the guides at 4248), and a creature (of a type).
 			a1, a2 := newObject(t), newObject(t)
-			a1.set32(8, []uint32{0, 4, 4}[r.IntN(3)])
-			a2.set32(8, []uint32{0, 2, 2}[r.IntN(3)])
+			a1.set32(8, []uint32{0, 1, 4, 4}[r.IntN(4)])
+			a2.set32(8, []uint32{0, 1, 2, 2}[r.IntN(4)])
 			a2.set16(4, uint16(1+r.IntN(len(names))))
 			ud := newCmem(t, 300)
 			pi := newCmem(t, 4500)
@@ -116,9 +117,13 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 			ud := newCmem(t, 4)
 			ud.set32(0, r.Uint32())
 			o.setPtr(748, ud)
+			// (Of a state of the random values, of the draws before.)
+			for i, n := 0, r.IntN(64); i < n; i++ {
+				s.Rand.Logic.IntClamp(0, 1)
+			}
 			ret = []any{ctest_nox_xxx_initFrog_4F03B0(o.addr(0)), ud.clone(), o.u16(126)}
 		}
 		res = append(res, ret, glyph.clone())
 	}
-	require.Equal(t, "259d59d78651ba31a103195d4285403a4bef277e", hashResults(res...))
+	require.Equal(t, "4ff38e840febaac539d8f6c5fe41c7b5ef5d3121", hashResults(res...))
 }
