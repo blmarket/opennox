@@ -31,6 +31,10 @@ func TestUpdatesCollidesDeletes(t *testing.T) {
 		for i := 0; i < 3; i++ {
 			o := newObject(t)
 			o.set32(8, []uint32{4, 0x400000, 0x20000000, 0x20000002, 0x400004}[r.IntN(5)])
+			if i > 0 && r.IntN(4) == 0 {
+				// (Of the class 1 of the collides: the others, not of the statuses.)
+				o.set32(8, []uint32{1, 0x401}[r.IntN(2)])
+			}
 			o.set32(16, []uint32{0, 0x8000, 0x40, r.Uint32()}[r.IntN(4)])
 			o.set32(20, []uint32{0, 1, 2, 2, 4, 4, 8, 8, 6, r.Uint32()}[r.IntN(10)])
 			o.set32(112, r.Uint32())
@@ -110,5 +114,5 @@ func TestUpdatesCollidesDeletes(t *testing.T) {
 			res = append(res, cmemAt(unsafe.Pointer(uintptr(o.u32(748))), 16).clone())
 		}
 	}
-	require.Equal(t, "2289deda4ffc79c976d3558d0e9073e7ee03673b", hashResults(res...))
+	require.Equal(t, "8eafaab05526b92788e3e4684b90180c5808c706", hashResults(res...))
 }
