@@ -35,9 +35,9 @@ func TestCollideFilters(t *testing.T) {
 			o := newObject(t)
 			o.set16(4, uint16(r.IntN(7)))
 			o.set32(8, classes[r.IntN(len(classes))])
-			o.set32(12, []uint32{0, 0, 0, 2, 8, 0x20, r.Uint32()}[r.IntN(7)])
+			o.set32(12, []uint32{0, 0, 0, 1, 2, 8, 0x20, r.Uint32()}[r.IntN(8)])
 			fl := uint32(0)
-			for _, b := range []uint32{0x11, 0x20, 0x40, 0x80, 0x400, 0x4000} {
+			for _, b := range []uint32{0x11, 1, 2, 0x10, 0x20, 0x40, 0x80, 0x400, 0x4000} {
 				if r.IntN(6) == 0 {
 					fl |= b
 				}
@@ -45,7 +45,8 @@ func TestCollideFilters(t *testing.T) {
 			o.set32(16, fl)
 			o.set8(52, uint8(r.IntN(3)))
 			o.set32(340, []uint32{0, r.Uint32()}[r.IntN(2)])
-			o.set32(696, []uint32{0, 1, 1, 1}[r.IntN(4)])
+			o.set32(692, []uint32{0, r.Uint32()}[r.IntN(2)])
+			o.set32(696, []uint32{0, 1, 1, 0x1000000}[r.IntN(4)])
 			o.setPtr(748, newCmem(t, 2200))
 			return o
 		}
@@ -67,7 +68,12 @@ func TestCollideFilters(t *testing.T) {
 		default:
 			// A player (of a list of items at 4580, of a ring by their nexts at 8), and its data.
 			s.Players.ResetAll()
-			pi := cmemAt(s.Players.NewRaw(100).C(), 4800)
+			var pi cmem
+			for i, n := 0, 1+r.IntN(3); i < n; i++ {
+				pi = cmemAt(s.Players.NewRaw(100+i).C(), 4800)
+			}
+			// (Of other bytes around its index.)
+			pi[2063], pi[2065] = uint8(r.Uint32()), uint8(r.Uint32())
 			pi.set32(4580, 0)
 			if n := []int{0, 1, 2, 3, 60, 61}[r.IntN(6)]; n > 0 {
 				items := make(testMems, n)
@@ -86,5 +92,5 @@ func TestCollideFilters(t *testing.T) {
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "4e7f0f69ba88f6e5ec760d1ddfa3be4f6a9e753f", hashResults(res...))
+	require.Equal(t, "75fb66e67e27a0ec0f825e32db7a92bb6696dab2", hashResults(res...))
 }
