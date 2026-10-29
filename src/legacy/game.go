@@ -555,49 +555,49 @@ func Nox_gui_itemAmount_free_4C03E0() {
 	C.nox_gui_itemAmount_free_4C03E0()
 }
 func Sub_4AE3B0() {
-	C.sub_4AE3B0()
+	sub_4AE3B0()
 }
 func Sub_48D450() {
-	C.sub_48D450()
+	sub_48D450()
 }
 func Sub_4C4220() {
-	C.sub_4C4220()
+	sub_4C4220()
 }
 func Nox_xxx_closeP2PTradeWnd_4C12A0() {
-	C.nox_xxx_closeP2PTradeWnd_4C12A0()
+	nox_xxx_closeP2PTradeWnd_4C12A0()
 }
 func Sub_4BFD10() {
 	C.sub_4BFD10()
 }
 func Sub_49B490() {
-	C.sub_49B490()
+	sub_49B490()
 }
 func Sub_478F80() {
 	C.sub_478F80()
 }
 func Sub_479D10() {
-	C.sub_479D10()
+	sub_479D10()
 }
 func Sub_4AB470() {
-	C.sub_4AB470()
+	sub_4AB470()
 }
 func Sub_4C34A0() {
-	C.sub_4C34A0()
+	sub_4C34A0()
 }
 func Sub_445770() {
-	C.sub_445770()
+	sub_445770()
 }
 func Sub_456240() {
-	C.sub_456240()
+	sub_456240()
 }
 func Sub_455EE0() {
-	C.sub_455EE0()
+	sub_455EE0()
 }
 func Sub_4505E0() {
 	C.sub_4505E0()
 }
 func Sub_46A860() {
-	C.sub_46A860()
+	sub_46A860()
 }
 func Sub_467980() {
 	C.sub_467980()

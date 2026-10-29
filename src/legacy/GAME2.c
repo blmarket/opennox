@@ -2591,21 +2591,6 @@ int sub_455770() {
 	return 1;
 }
 
-//----- (004557D0) --------------------------------------------------------
-int sub_4557D0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		result = dword_5d4594_1045516;
-		if (dword_5d4594_1045516) {
-			result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1045516);
-		}
-	}
-	dword_5d4594_1045516 = 0;
-	return result;
-}
-
 //----- (00455800) --------------------------------------------------------
 int* sub_455800() {
 	int* result;             // eax
@@ -2806,19 +2791,6 @@ LABEL_9:
 	return 1;
 }
 
-//----- (00455EE0) --------------------------------------------------------
-int sub_455EE0() {
-	int result; // eax
-
-	result = dword_5d4594_1045604;
-	if (dword_5d4594_1045604) {
-		result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1045604);
-	}
-	dword_5d4594_1045604 = 0;
-	*getMemU32Ptr(0x5D4594, 1045608) = 0;
-	return result;
-}
-
 //----- (00455F60) --------------------------------------------------------
 int sub_455F60() {
 	int result; // eax
@@ -2889,19 +2861,6 @@ int sub_4560D0(int a1, int a2) {
 		nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1045648), v4 - 4, v5 - 4);
 	}
 	return 1;
-}
-
-//----- (00456240) --------------------------------------------------------
-int sub_456240() {
-	int result; // eax
-
-	result = dword_5d4594_1045636;
-	if (dword_5d4594_1045636) {
-		result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1045636);
-	}
-	dword_5d4594_1045636 = 0;
-	dword_5d4594_1045640 = 0;
-	return result;
 }
 
 //----- (00456500) --------------------------------------------------------
@@ -6046,21 +6005,6 @@ void sub_460630() {
 
 //----- (00460650) --------------------------------------------------------
 int nox_xxx_guiSpell_460650() { return *getMemU32Ptr(0x5D4594, 1047928); }
-
-//----- (00460660) --------------------------------------------------------
-int sub_460660() {
-	int result; // eax
-
-	result = dword_5d4594_1049532;
-	if (dword_5d4594_1049532 || *getMemU32Ptr(0x5D4594, 1047928) || dword_5d4594_1047932) {
-		nox_xxx_wndClearCaptureMain_46ADE0(*(int*)&dword_5d4594_1049532);
-		dword_5d4594_1049532 = 0;
-		*getMemU32Ptr(0x5D4594, 1047928) = 0;
-		dword_5d4594_1047932 = 0;
-		result = 1;
-	}
-	return result;
-}
 
 //----- (004606B0) --------------------------------------------------------
 int nox_xxx_quickBarClose_4606B0() {

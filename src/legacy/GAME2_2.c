@@ -1382,17 +1382,6 @@ int sub_479CB0(int a1, int a2) {
 	return 1;
 }
 
-//----- (00479D10) --------------------------------------------------------
-int sub_479D10() {
-	int result; // eax
-
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1123524);
-	result = 0;
-	dword_5d4594_1123524 = 0;
-	dword_5d4594_1123520 = 0;
-	return result;
-}
-
 //----- (0047DBC0) --------------------------------------------------------
 unsigned char sub_47DBC0() { return getMemByte(0x5D4594, 1193128); }
 

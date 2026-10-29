@@ -2664,22 +2664,6 @@ int sub_46A820(int a1, int a2, int a3, int a4) {
 	return 0;
 }
 
-//----- (0046A860) --------------------------------------------------------
-int sub_46A860() {
-	int result; // eax
-
-	result = dword_5d4594_1064856;
-	if (dword_5d4594_1064856) {
-		result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1064856);
-		dword_5d4594_1064856 = 0;
-	}
-	dword_5d4594_1064860 = 0;
-	dword_5d4594_1064864 = 0;
-	dword_5d4594_1064868 = 0;
-	*getMemU32Ptr(0x5D4594, 1064872) = 0;
-	return result;
-}
-
 //----- (0046AEE0) --------------------------------------------------------
 int sub_46AEE0(int a1, int a2) {
 	nox_window_call_field_94(a1, 16385, a2, 0);

@@ -2362,17 +2362,6 @@ char sub_4C11E0(uint32_t* a1) {
 }
 // 4C124E: variable 'v5' is possibly undefined
 
-//----- (004C12A0) --------------------------------------------------------
-int nox_xxx_closeP2PTradeWnd_4C12A0() {
-	int result; // eax
-
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1320940);
-	result = 0;
-	dword_5d4594_1320940 = 0;
-	dword_5d4594_1320964 = 0;
-	return result;
-}
-
 //----- (004C1320) --------------------------------------------------------
 int nox_xxx_netP2PStartTrade_4C1320(int a1) {
 	int v1;       // esi
@@ -3398,15 +3387,6 @@ int sub_4C3410(int* a1) {
 	return 1;
 }
 
-//----- (004C34A0) --------------------------------------------------------
-int sub_4C34A0() {
-	int result; // eax
-
-	result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1321216);
-	dword_5d4594_1321216 = 0;
-	return result;
-}
-
 //----- (004C3500) --------------------------------------------------------
 int sub_4C3500() {
 	uint32_t* v0; // ecx
@@ -3589,22 +3569,6 @@ int sub_4C4100(unsigned int a1) {
 	nox_window_call_field_94(*(int*)&dword_5d4594_1321252, 16403, -1, 0);
 	dword_5d4594_1321252 = 0;
 	return 1;
-}
-
-//----- (004C4220) --------------------------------------------------------
-int sub_4C4220() {
-	int result; // eax
-
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1321228);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1321232);
-	result = 0;
-	dword_5d4594_1321228 = 0;
-	dword_5d4594_1321232 = 0;
-	dword_5d4594_1321236 = 0;
-	dword_5d4594_1321240 = 0;
-	dword_5d4594_1321244 = 0;
-	dword_5d4594_1321248 = 0;
-	return result;
 }
 
 //----- (004C4260) --------------------------------------------------------

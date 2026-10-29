@@ -115,7 +115,7 @@ func Sub_446780() {
 	C.sub_446780()
 }
 func Sub_460660() {
-	C.sub_460660()
+	sub_460660()
 }
 func Sub_467BB0() {
 	C.sub_467BB0()

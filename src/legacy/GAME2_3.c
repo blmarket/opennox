@@ -410,24 +410,6 @@ uint32_t* sub_48D410() {
 	return result;
 }
 
-//----- (0048D450) --------------------------------------------------------
-int sub_48D450() {
-	int result; // eax
-
-	nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_1197312);
-	nox_xxx_wndClearCaptureMain_46ADE0(*(int*)&dword_5d4594_1197312);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1197312);
-	result = 0;
-	dword_5d4594_1197312 = 0;
-	dword_5d4594_1197316 = 0;
-	dword_5d4594_1197320 = 0;
-	dword_5d4594_1197324 = 0;
-	dword_5d4594_1197328 = 0;
-	dword_5d4594_1197332 = 0;
-	dword_5d4594_1197336 = 0;
-	return result;
-}
-
 //----- (0048D4B0) --------------------------------------------------------
 int sub_48D4B0(int a1) {
 	int result; // eax
@@ -2686,15 +2668,6 @@ int sub_49B420(int a1, int a2, int* a3, int a4) {
 		}
 	}
 	return 0;
-}
-
-//----- (0049B490) --------------------------------------------------------
-int sub_49B490() {
-	int result; // eax
-
-	result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1303452);
-	dword_5d4594_1303452 = 0;
-	return result;
 }
 
 //----- (0049B6B0) --------------------------------------------------------

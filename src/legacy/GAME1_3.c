@@ -510,15 +510,6 @@ int nox_xxx_guiChatMode_4456E0(int* a1) {
 	return 1;
 }
 
-//----- (00445770) --------------------------------------------------------
-int sub_445770() {
-	int result; // eax
-
-	result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_825744);
-	dword_5d4594_825744 = 0;
-	return result;
-}
-
 // 445B20: using guessed type int nox_xxx_quitDialogYes_445B20();
 
 //----- (00445B20) --------------------------------------------------------
@@ -528,9 +519,6 @@ void nox_xxx_quitDialogYes_445B20() {
 	sub_445C40();
 }
 // 445B20: using guessed type int nox_xxx_quitDialogYes_445B20();
-
-//----- (00445B30) --------------------------------------------------------
-int nox_xxx_quitDialogNo_445B30() { return nox_xxx_wndSetCaptureMain_46ADC0(nox_wnd_quitMenu_825760); }
 
 //----- (00445BA0) --------------------------------------------------------
 void sub_445BA0() { sub_413A00(0); }

@@ -205,18 +205,6 @@ int sub_4A2610(int a1, uint32_t* a2, int* a3) {
 	return dword_5d4594_1307716;
 }
 
-//----- (004A2890) --------------------------------------------------------
-int sub_4A2890() {
-	int result; // eax
-
-	result = dword_5d4594_1307716;
-	if (dword_5d4594_1307716) {
-		result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1307716);
-		dword_5d4594_1307716 = 0;
-	}
-	return result;
-}
-
 //----- (004A28E0) --------------------------------------------------------
 int nox_xxx_wndListboxProcWithoutData10_4A28E0(uint32_t* a1, int a2, unsigned int a3, int a4) {
 	uint32_t* v4;     // edi
@@ -3183,18 +3171,6 @@ int sub_4AB420(int* a1) {
 	return 1;
 }
 
-//----- (004AB470) --------------------------------------------------------
-int sub_4AB470() {
-	int result; // eax
-
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1309748);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1309756);
-	result = 0;
-	dword_5d4594_1309756 = 0;
-	dword_5d4594_1309748 = 0;
-	return result;
-}
-
 //----- (004AB4D0) --------------------------------------------------------
 int sub_4AB4D0(int a1) {
 	int result; // eax
@@ -4346,15 +4322,6 @@ int nox_xxx_windowOptionsProc_4ADF30(int a1, int a2, int* a3, int a4) {
 	return result;
 }
 // 4AE184: variable 'v10' is possibly undefined
-
-//----- (004AE3B0) --------------------------------------------------------
-int sub_4AE3B0() {
-	int result; // eax
-
-	result = nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1309820);
-	dword_5d4594_1309820 = 0;
-	return result;
-}
 
 //----- (004AEE30) --------------------------------------------------------
 long long sub_4AEE30() {
