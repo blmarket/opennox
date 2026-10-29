@@ -150,51 +150,6 @@ int nox_xxx_rateUpdate_40A6D0(int a1) {
 	return result;
 }
 
-//----- (0040A770) --------------------------------------------------------
-int sub_40A770() {
-	int v0;   // edi
-	char* v1; // esi
-	int v2;   // eax
-	int v3;   // ecx
-	char* i;  // eax
-
-	v0 = 0;
-	if (!nox_xxx_CheckGameplayFlags_417DA0(4)) {
-		for (i = nox_common_playerInfoGetFirst_416EA0(); i; i = nox_common_playerInfoGetNext_416EE0((int)i)) {
-			if (!(i[3680] & 1) &&
-				(i[2064] != 31 || !nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) {
-				++v0;
-			}
-		}
-		return v0;
-	}
-	v1 = nox_server_teamFirst_418B10();
-	if (!v1) {
-		return v0;
-	}
-	do {
-		v2 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-		if (v2) {
-			while (1) {
-				v3 = *(uint32_t*)(*(uint32_t*)(v2 + 748) + 276);
-				if (!(*(uint8_t*)(v3 + 3680) & 1) &&
-					(*(uint8_t*)(v3 + 2064) != 31 ||
-					 !nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) {
-					break;
-				}
-				v2 = nox_xxx_getNextPlayerUnit_4DA7F0(v2);
-				if (!v2) {
-					goto LABEL_10;
-				}
-			}
-			++v0;
-		}
-	LABEL_10:
-		v1 = nox_server_teamNext_418B60((int)v1);
-	} while (v1);
-	return v0;
-}
-
 //----- (0040A970) --------------------------------------------------------
 void sub_40A970() {
 	char* i;  // esi
