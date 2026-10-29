@@ -14,6 +14,8 @@ func TestUnitUnFreeze(t *testing.T) {
 	net := newTestNet(t)
 	// (The freeze of the players, of the spells of the server.)
 	frozen := cmemmap(0x5D4594, 1567712, 4).restored(t)
+	// (And the bytes around it.)
+	around := cmemmap(0x5D4594, 1567708, 12).restored(t)
 	acts := []uint32{0, 1, 7, 24, 25, 31, 40}
 	var res []any
 	for seed := uint64(0); seed < 3000; seed++ {
@@ -21,7 +23,10 @@ func TestUnitUnFreeze(t *testing.T) {
 		low := func() uint32 { return r.Uint32() & 0xFFFFFF }
 		resetTestServer(s)
 		net.reset(t, r)
-		frozen.set32(0, []uint32{0, 1, low()}[r.IntN(3)])
+		for i := range around {
+			around[i] = uint8(r.Uint32())
+		}
+		frozen.set32(0, []uint32{0, 1, 0x01000000, low()}[r.IntN(4)])
 		// A monster (of its stack of actions, not started), or other unit.
 		newUnit := func(class uint32) (cmem, cmem) {
 			o, ud := newTestMonster(t)
@@ -38,7 +43,7 @@ func TestUnitUnFreeze(t *testing.T) {
 			return o, ud
 		}
 		// The unit: a player (of its player at 276 of its data, of its index at 2064), or else.
-		obj, ud := newUnit([]uint32{4, 4, 4, 2, 2, 0, 0x400}[r.IntN(7)])
+		obj, ud := newUnit([]uint32{4, 4, 4, 2, 2, 0, 1, 0x400}[r.IntN(8)])
 		if obj.u32(8) == 4 {
 			pi := newCmem(t, 2068)
 			pi[2064] = uint8(r.IntN(4))
@@ -50,7 +55,7 @@ func TestUnitUnFreeze(t *testing.T) {
 		// (The last slave of the class 2, of its data.)
 		var last, lastUD cmem
 		for i, n := 0, r.IntN(4); i < n; i++ {
-			sl, sud := newUnit([]uint32{2, 2, 0, 4}[r.IntN(4)])
+			sl, sud := newUnit([]uint32{2, 2, 0, 1, 4}[r.IntN(5)])
 			if prev == nil {
 				obj.setPtr(516, sl)
 			} else {
@@ -76,7 +81,7 @@ func TestUnitUnFreeze(t *testing.T) {
 		for _, m := range all {
 			res = append(res, m.u32(16), m[544])
 		}
-		res = append(res, frozen.u32(0), net.sent())
+		res = append(res, around.clone(), net.sent())
 	}
-	require.Equal(t, "9f3e13b36ce9d296ced252bfb8df50a597ebf531", hashResults(res...))
+	require.Equal(t, "7c6cb16f144c86c8ad8f9bc8d5268106b49084b0", hashResults(res...))
 }
