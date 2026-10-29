@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "GAME1_1.h"
 */
 import "C"
 import (
@@ -23,7 +22,7 @@ func sub_4F7CE0(a1, a2 C.int) C.int {
 		return 0
 	}
 	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(a1+48) == 0 ||
-		C.nox_xxx_teamCompare2_419180(intPtr(a1+48), C.uchar(a2)) != 0))
+		nox_xxx_teamCompare2_419180(intPtr(a1+48), C.uchar(a2)) != 0))
 }
 
 //export sub_41FA50

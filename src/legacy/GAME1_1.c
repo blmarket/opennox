@@ -363,35 +363,6 @@ int sub_4190F0(wchar2_t* a1) {
 	return 1;
 }
 
-//----- (00419180) --------------------------------------------------------
-int nox_xxx_teamCompare2_419180(void* a1p, unsigned char a2) {
-	int a1 = a1p;
-	char* v2;     // eax
-	uint32_t* v3; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	if (*(uint8_t*)(a1 + 4) != a2) {
-		return 0;
-	}
-	v2 = nox_xxx_getTeamByID_418AB0(a2);
-	if (!v2) {
-		return 0;
-	}
-	v3 = (uint32_t*)nox_xxx_teamCheckSmth_418C60((int)v2);
-	if (!v3) {
-		return 0;
-	}
-	while (v3 != (uint32_t*)a1) {
-		v3 = sub_418C70(v3);
-		if (!v3) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (00419570) --------------------------------------------------------
 void nox_xxx_netChangeTeamMb_419570(void* a1p, int a2) {
 	int a1 = a1p;

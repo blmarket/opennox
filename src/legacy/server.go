@@ -45,7 +45,6 @@ void nox_xxx_gameTick_4D2580_server_D();
 int nox_xxx_netUpdateObjectSpecial_527E50(nox_object_t* a1p, nox_object_t* a2p);
 void sub_4139C0();
 int sub_4DCF20();
-int sub_4E76C0();
 bool sub_57B140();
 
 void nox_xxx_updateUnits_51B100_D();
@@ -255,7 +254,7 @@ func Sub_40AA40() int {
 	return int(sub_40AA40())
 }
 func Nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1 *server.Team) int {
-	return int(C.nox_xxx_countNonEliminatedPlayersInTeam_40A830((*nox_team_t)(a1.C())))
+	return int(nox_xxx_countNonEliminatedPlayersInTeam_40A830((*nox_team_t)(a1.C())))
 }
 func Sub_40A770() int {
 	return int(C.sub_40A770())
@@ -300,7 +299,7 @@ func Nox_xxx_net_4263C0() {
 	C.nox_xxx_net_4263C0()
 }
 func Sub_4E76C0() {
-	C.sub_4E76C0()
+	sub_4E76C0()
 }
 func Nox_xxx_protectData_56F5C0() {
 	C.nox_xxx_protectData_56F5C0()
@@ -438,7 +437,7 @@ func Nox_xxx_mapInfoSetKotr_4180D0() int {
 	return int(C.nox_xxx_mapInfoSetKotr_4180D0())
 }
 func Nox_xxx_teamAssignFlags_418640() {
-	C.nox_xxx_teamAssignFlags_418640()
+	nox_xxx_teamAssignFlags_418640()
 }
 func Nox_xxx_toggleAllTeamFlags_418690(a1 int) {
 	C.nox_xxx_toggleAllTeamFlags_418690(C.int(a1))

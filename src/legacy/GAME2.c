@@ -4935,21 +4935,6 @@ void sub_45D810() {
 	}
 }
 
-//----- (0045DA10) --------------------------------------------------------
-int nox_xxx_guiSpell_45DA10(int a1) {
-	int result; // eax
-
-	if (*getMemU32Ptr(0x5D4594, 1047916)) {
-		return 0;
-	}
-	*getMemU32Ptr(0x5D4594, 1047916) = a1;
-	*getMemU8Ptr(0x5D4594, 1047920) = 0;
-	nox_xxx_setKeybTimeout_4160D0(5);
-	result = 1;
-	*getMemU32Ptr(0x5D4594, 1047924) = 1;
-	return result;
-}
-
 //----- (0045DA50) --------------------------------------------------------
 void nox_client_invokeSpellSlot_45DA50(int a1) {
 	if (dword_8531A0_2576) {

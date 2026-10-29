@@ -195,85 +195,6 @@ int sub_40A770() {
 	return v0;
 }
 
-//----- (0040A830) --------------------------------------------------------
-int nox_xxx_countNonEliminatedPlayersInTeam_40A830(nox_team_t* a1p) {
-	int a1 = a1p;
-	int v1; // edi
-	int v2; // esi
-	int v3; // eax
-
-	v1 = 0;
-	v2 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	if (!v2) {
-		return 0;
-	}
-	do {
-		if (nox_xxx_teamCompare2_419180(v2 + 48, *(uint8_t*)(a1 + 57))) {
-			v3 = *(uint32_t*)(*(uint32_t*)(v2 + 748) + 276);
-			if (!(*(uint8_t*)(v3 + 3680) & 1) &&
-				(*(uint8_t*)(v3 + 2064) != 31 ||
-				 !nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) {
-				++v1;
-			}
-		}
-		v2 = nox_xxx_getNextPlayerUnit_4DA7F0(v2);
-	} while (v2);
-	return v1;
-}
-
-//----- (0040A8A0) --------------------------------------------------------
-int nox_xxx_gamePlayIsAnyPlayers_40A8A0() {
-	int v0;     // ebx
-	char* v1;   // edi
-	int v2;     // esi
-	int v3;     // eax
-	int result; // eax
-	char* i;    // eax
-	int v6;     // ecx
-
-	v0 = 0;
-	if (!nox_xxx_CheckGameplayFlags_417DA0(4)) {
-		for (i = nox_common_playerInfoGetFirst_416EA0(); i; i = nox_common_playerInfoGetNext_416EE0((int)i)) {
-			if (*((uint32_t*)i + 514)) {
-				v6 = *((uint32_t*)i + 920);
-				if (!(v6 & 1) || v6 & 0x20) {
-					++v0;
-				}
-			}
-		}
-		result = v0 < 1;
-		LOBYTE(result) = v0 > 1;
-		return result;
-	}
-	v1 = nox_server_teamFirst_418B10();
-	if (!v1) {
-		result = v0 < 1;
-		LOBYTE(result) = v0 > 1;
-		return result;
-	}
-	do {
-		v2 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-		if (v2) {
-			while (1) {
-				if (nox_xxx_teamCompare2_419180(v2 + 48, v1[57])) {
-					v3 = *(uint32_t*)(*(uint32_t*)(*(uint32_t*)(v2 + 748) + 276) + 3680);
-					if (!(v3 & 1) || v3 & 0x20) {
-						break;
-					}
-				}
-				v2 = nox_xxx_getNextPlayerUnit_4DA7F0(v2);
-				if (!v2) {
-					goto LABEL_10;
-				}
-			}
-			++v0;
-		}
-	LABEL_10:
-		v1 = nox_server_teamNext_418B60((int)v1);
-	} while (v1);
-	return v0 > 1;
-}
-
 //----- (0040A970) --------------------------------------------------------
 void sub_40A970() {
 	char* i;  // esi
@@ -2031,28 +1952,6 @@ int nox_xxx_wndGuiTeamCreate_4185B0() {
 				v2[56] = v4;
 				sub_4184D0((wchar2_t*)v2);
 				*((uint32_t*)v2 + 18) = i;
-			}
-		}
-		result = nox_server_getNextObject_4DA7A0(i);
-	}
-	return result;
-}
-
-//----- (00418640) --------------------------------------------------------
-int nox_xxx_teamAssignFlags_418640() {
-	int result; // eax
-	int i;      // esi
-	char v2;    // bl
-	char* v3;   // eax
-
-	result = nox_server_getFirstObject_4DA790();
-	for (i = result; result; i = result) {
-		if (*(uint32_t*)(i + 8) & 0x10000000) {
-			v2 = sub_4ECBD0(i);
-			v3 = nox_xxx_getTeamByID_418AB0(*(unsigned char*)(i + 52));
-			if (v3) {
-				v3[56] = v2;
-				*((uint32_t*)v3 + 18) = i;
 			}
 		}
 		result = nox_server_getNextObject_4DA7A0(i);

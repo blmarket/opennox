@@ -6538,21 +6538,6 @@ int nox_xxx_initFrog_4F03B0(int a1) {
 	return result;
 }
 
-//----- (004F0450) --------------------------------------------------------
-int sub_4F0450(int a1) {
-	int v1;     // edi
-	short v2;   // ax
-	int result; // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	v2 = nox_xxx_xferDirectionToAngle_509E00(*(uint32_t**)(a1 + 692));
-	*(uint16_t*)(a1 + 126) = v2;
-	*(uint16_t*)(a1 + 124) = v2;
-	result = nox_xxx_getNameId_4E3AA0((char*)(v1 + 16));
-	*(uint32_t*)(v1 + 12) = result;
-	return result;
-}
-
 //----- (004F04B0) --------------------------------------------------------
 int nox_xxx_unitInitGold_4F04B0(int a1) {
 	int result;   // eax

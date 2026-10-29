@@ -533,7 +533,7 @@ func Sub_459870() unsafe.Pointer {
 	return unsafe.Pointer(sub_459870())
 }
 func Nox_xxx_gamePlayIsAnyPlayers_40A8A0() int {
-	return int(C.nox_xxx_gamePlayIsAnyPlayers_40A8A0())
+	return int(nox_xxx_gamePlayIsAnyPlayers_40A8A0())
 }
 func Sub_40A250() {
 	C.sub_40A250()

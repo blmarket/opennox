@@ -266,7 +266,7 @@ func Nox_xxx_gameServerReadyMB_4DD180(a1 int) {
 	C.nox_xxx_gameServerReadyMB_4DD180(C.int(a1))
 }
 func Nox_xxx_teamCompare2_419180(t *server.ObjectTeam, id server.TeamID) int {
-	return int(C.nox_xxx_teamCompare2_419180(unsafe.Pointer(t), C.uchar(id)))
+	return int(nox_xxx_teamCompare2_419180(unsafe.Pointer(t), C.uchar(id)))
 }
 func Sub_4D12A0(a1 int) int {
 	return int(sub_4D12A0(C.int(a1)))
