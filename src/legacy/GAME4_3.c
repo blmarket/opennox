@@ -4765,25 +4765,6 @@ LABEL_24:
 	return v6;
 }
 
-//----- (0053ADC0) --------------------------------------------------------
-void nox_xxx_updateSpark_53ADC0(int a1) {
-	int v1; // eax
-	int v2; // ecx
-
-	v1 = *(uint32_t*)(a1 + 748);
-	v2 = *(uint32_t*)(v1 + 4);
-	if (v2 <= 0) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	} else {
-		*(uint32_t*)(v1 + 4) = v2 - 1;
-		if (*(uint32_t*)(v1 + 12) == 4) {
-			*(uint32_t*)(a1 + 112) = 1065353216;
-		} else {
-			*(uint32_t*)(a1 + 112) = 1064514355;
-		}
-	}
-}
-
 //----- (0053AEC0) --------------------------------------------------------
 float* nox_xxx_updateProjTrail_53AEC0(int a1) {
 	float* v1;     // esi
@@ -5211,21 +5192,6 @@ void nox_xxx_updatePhantomPlayer_53B860(int a1) {
 		}
 	} else {
 		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
-}
-
-//----- (0053B8F0) --------------------------------------------------------
-void nox_xxx_updateLifetime_53B8F0(int unit) {
-	void (*deleteOverride)(int); // ecx
-
-	if ((unsigned int)(gameFrame() - *(uint32_t*)(unit + 128)) > **(uint32_t**)(unit + 748)) {
-		deleteOverride = *(void (**)(int))(unit + 724);
-		*(uint32_t*)(unit + 16) |= 0x8000u;
-		if (deleteOverride) {
-			deleteOverride(unit);
-		} else {
-			nox_xxx_delayedDeleteObject_4E5CC0(unit);
-		}
 	}
 }
 
@@ -6449,36 +6415,6 @@ int* nox_xxx_updateOpen_53DBB0(uint32_t* a1) {
 		nox_xxx_unitRemoveFromUpdatable_4DA920(a1);
 	}
 	return result;
-}
-
-//----- (0053DC30) --------------------------------------------------------
-void nox_xxx_updateBreakAndRemove_53DC30(uint32_t* a1) {
-	int v1; // eax
-	int v2; // eax
-
-	switch (a1[5]) {
-	case 2:
-		v1 = a1[4];
-		if ((v1 & 0x8000) != 0) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 2);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)4);
-			a1[34] = gameFrame() + 2 * gameFPS();
-			v2 = a1[4];
-			LOBYTE(v2) = v2 | 0x40;
-			a1[4] = v2;
-		}
-		break;
-	case 4:
-		if (gameFrame() > a1[34]) {
-			nox_xxx_unitUnsetXStatus_4E4780((int)a1, 4);
-			nox_xxx_unitSetXStatus_4E4800((int)a1, (int*)8);
-		}
-		break;
-	case 8:
-		nox_xxx_unitRemoveFromUpdatable_4DA920(a1);
-		nox_xxx_delayedDeleteObject_4E5CC0((int)a1);
-		break;
-	}
 }
 
 //----- (0053DCC0) --------------------------------------------------------
