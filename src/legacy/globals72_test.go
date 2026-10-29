@@ -76,6 +76,8 @@ func TestQuestWarpsPlayers(t *testing.T) {
 			pi.set32(2092, 1)
 			pi.set8(2064, []uint8{uint8(i), uint8(i), uint8(i), 31}[r.IntN(4)])
 			pi.set32(4792, []uint32{0, 1, 1}[r.IntN(3)])
+			// (And the byte before it.)
+			pi.set8(4791, uint8(r.Uint32()))
 			pi.set32(3680, []uint32{0, 1, 0x20, r.Uint32()}[r.IntN(4)])
 			pi.set32(4696, uint32(r.IntN(12)))
 			pi.set32(2056, 0)
@@ -85,6 +87,8 @@ func TestQuestWarpsPlayers(t *testing.T) {
 				ud := newCmem(t, 600)
 				ud.setPtr(276, pi)
 				ud.set32(316, []uint32{0, 1, 1}[r.IntN(3)])
+				// (And the byte before it.)
+				ud.set8(315, uint8(r.Uint32()))
 				unit.setPtr(748, ud)
 				pi.setPtr(2056, unit)
 			}
@@ -112,5 +116,5 @@ func TestQuestWarpsPlayers(t *testing.T) {
 		}
 		res = append(res, ret, append([]int(nil), lvls...))
 	}
-	require.Equal(t, "bf3ba93a304e743d8bf4f20a44389697906b8f14", hashResults(res...))
+	require.Equal(t, "19ad42d53d1aabdc1648bf7419d006f198f06ff4", hashResults(res...))
 }
