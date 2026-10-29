@@ -13,6 +13,8 @@ import (
 func TestTargetsTrapsTeams(t *testing.T) {
 	s := newTestServer(t)
 	spell := cmemmap(0x5D4594, 1047916, 16).restored(t)
+	// (And the byte before it.)
+	before := cmemmap(0x5D4594, 1047915, 1).restored(t)
 	traps := cmemmap(0x5D4594, 1048140, 8).restored(t)
 	// (The timeouts of keys: of the input of the main package, not set for the tests.)
 	var keys []byte
@@ -41,7 +43,8 @@ func TestTargetsTrapsTeams(t *testing.T) {
 				m[i] = uint8(r.Uint32())
 			}
 		}
-		spell.set32(0, []uint32{0, 0, 1, r.Uint32()}[r.IntN(4)])
+		spell.set32(0, []uint32{0, 0, 1, 0x1000000, r.Uint32()}[r.IntN(5)])
+		before[0] = uint8(r.Uint32())
 		trap := traps.u32(4)
 		var ret any
 		switch r.IntN(3) {
@@ -54,7 +57,8 @@ func TestTargetsTrapsTeams(t *testing.T) {
 			for i, m := range teams {
 				// (Of their indices at 58, of the nexts of the teams.)
 				m[58] = uint8(i)
-				m.set32(60, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
+				m[59] = uint8(r.Uint32())
+				m.set32(60, []uint32{0, 1, 0x1000000, r.Uint32()}[r.IntN(4)])
 				m.set32(64, []uint32{0, 1}[r.IntN(2)])
 			}
 			ret = ctest_sub_417DE0()
@@ -66,5 +70,5 @@ func TestTargetsTrapsTeams(t *testing.T) {
 		}
 		res = append(res, ret, spell.clone(), []byte(tr), append([]byte(nil), keys...))
 	}
-	require.Equal(t, "08cf983b904fb8bd3aa97f3b06c42db3759083df", hashResults(res...))
+	require.Equal(t, "5d761ef3481903583d72188809bcc174b5368b7b", hashResults(res...))
 }
