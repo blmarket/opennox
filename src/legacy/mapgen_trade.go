@@ -46,7 +46,8 @@ func sub_4BD690(a1 C.int) C.int {
 
 //export sub_4BDB90
 func sub_4BDB90(a1 *C.nox_audio_voice_t, a2 *C.uint32_t) {
-	a1.field_288 = a2
+	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
+	stU32(unsafe.Pointer(a1), 288, uint32(uintptr(unsafe.Pointer(a2))))
 	if a2 == nil {
 		return
 	}

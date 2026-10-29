@@ -154,9 +154,12 @@ func sub_425520(a1 C.int, a2 C.char) C.char {
 
 //export nox_common_list_clear_425760
 func nox_common_list_clear_425760(list *C.nox_list_item_t) {
-	list.field_0 = list
-	list.field_1 = list
-	list.field_2 = list
+	// (As words: the stores of Go pointers see the old values, which can be of no pointers, as of
+	// new memory.)
+	p := unsafe.Pointer(list)
+	stU32(p, 0, uint32(uintptr(p)))
+	stU32(p, 4, uint32(uintptr(p)))
+	stU32(p, 8, uint32(uintptr(p)))
 }
 
 //export sub_425770
