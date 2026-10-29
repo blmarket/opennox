@@ -106,6 +106,7 @@ void sub_49BCD0(nox_drawable* dr);
 uint32_t* nox_xxx_clientAddRayEffect_49C160(int a1);
 void nox_xxx_clientRemoveRayEffect_49C450(int a1);
 void nox_xxx_spriteDeleteSomeList_49C4B0();
+int sub_49C520(nox_drawable* a1p);
 void nox_xxx_sprite_49C4F0();
 int nox_xxx_wnd_49C760(int a1, int a2, int* a3, int a4);
 int sub_49C7A0();
