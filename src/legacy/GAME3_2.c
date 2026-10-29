@@ -2998,41 +2998,6 @@ int sub_4D7150() {
 
 //----- (004D71F0) --------------------------------------------------------
 void sub_4D72B0(int a1);
-unsigned int sub_4D71F0() {
-	unsigned int result; // eax
-	int v1;              // esi
-	char v2;             // al
-
-	result = dword_5d4594_1556136;
-	if (dword_5d4594_1556136) {
-		if ((unsigned int)(gameFrame() - dword_5d4594_1556136) >= 0x2328) {
-			v1 = 0;
-			result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-			if (result) {
-				do {
-					if (*(uint32_t*)(*(uint32_t*)(result + 748) + 308)) {
-						v1 = 1;
-					}
-					result = nox_xxx_getNextPlayerUnit_4DA7F0(result);
-				} while (result);
-				if (v1) {
-					result = nox_xxx_player_4E3CE0();
-					if (result > 1) {
-						sub_4D71E0(0);
-						result = sub_4D72C0();
-						if (!result) {
-							sub_4D72B0(1);
-							v2 = sub_4D72C0();
-							result = sub_4D7280(255, v2);
-						}
-					}
-				}
-			}
-		}
-	}
-	return result;
-}
-
 //----- (004D7300) --------------------------------------------------------
 int sub_4D7300() { return *getMemU32Ptr(0x5D4594, 1556132); }
 

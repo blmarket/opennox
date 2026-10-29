@@ -16,43 +16,6 @@ extern uint32_t dword_5d4594_2386548;
 extern uint32_t dword_5d4594_2386560;
 extern void* nox_alloc_tradeItems_2386496;
 
-//----- (0050E7A0) --------------------------------------------------------
-int sub_50E7A0(nox_trade_session_t* a1, int a2) {
-	nox_trade_item_t* v2; // esi
-	nox_trade_item_t* v4; // eax
-	nox_trade_item_t* v5; // eax
-	int v6;               // eax
-
-	v2 = a1->shop_items;
-	if (!v2) {
-		return 0;
-	}
-	while ((int)v2->item != a2) {
-		v2 = v2->next;
-		if (!v2) {
-			return 0;
-		}
-	}
-	v4 = v2->next;
-	if (v4) {
-		v4->prev = v2->prev;
-	}
-	v5 = v2->prev;
-	if (v5) {
-		v5->next = v2->next;
-	}
-	if (v2 == a1->shop_items) {
-		a1->shop_items = v2->next;
-	}
-	v6 = a1->player1;
-	if (!(*(uint8_t*)(v6 + 8) & 4)) {
-		v6 = a1->player2;
-	}
-	sub_50E820(v6, (int)v2->item);
-	nox_alloc_class_free_obj_first(*(unsigned int**)&nox_alloc_tradeItems_2386496, v2);
-	return 1;
-}
-
 //----- (0050E8F0) --------------------------------------------------------
 nox_trade_session_t* nox_xxx_createPlayerShopSession_50E8F0(int a1, int a2) {
 	int v2;                      // ebx

@@ -276,7 +276,7 @@ func Sub_4D7150() {
 	C.sub_4D7150()
 }
 func Sub_4D71F0() {
-	C.sub_4D71F0()
+	sub_4D71F0()
 }
 func Nox_server_checkWarpGate_4D7600() {
 	C.nox_server_checkWarpGate_4D7600()

@@ -342,7 +342,7 @@ func Sub_4E80C0(pli ntype.PlayerInd) {
 }
 
 func Nox_xxx_player_4E3CE0() int {
-	return int(C.nox_xxx_player_4E3CE0())
+	return int(nox_xxx_player_4E3CE0())
 }
 
 func Sub_425E90(pl *server.Player, a2 int8) {
