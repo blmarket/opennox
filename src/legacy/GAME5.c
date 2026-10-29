@@ -231,21 +231,6 @@ char sub_545340(int a1) {
 	return v4;
 }
 
-//----- (005453E0) --------------------------------------------------------
-char sub_5453E0(int a1) {
-	short v1; // cx
-
-	v1 = *(uint16_t*)(*(uint32_t*)(a1 + 748) + 24 * *(char*)(*(uint32_t*)(a1 + 748) + 544) + 556);
-	for (*(uint16_t*)(a1 + 126) = v1; *(uint16_t*)(a1 + 126) < 0; *(uint16_t*)(a1 + 126) += 256) {
-		;
-	}
-	for (; *(uint16_t*)(a1 + 126) >= 256; *(uint16_t*)(a1 + 126) -= 256) {
-		;
-	}
-	*(uint16_t*)(a1 + 124) = *(uint16_t*)(a1 + 126);
-	return nox_xxx_monsterPopAction_50A160(a1);
-}
-
 //----- (00545440) --------------------------------------------------------
 char nox_xxx_mobActionRetreat_545440(int a1) {
 	int v1;  // ebx
@@ -959,21 +944,6 @@ int nox_xxx_monsterGetObjEscortName_546600(int a1) {
 	}
 	*v1 = 0;
 	return result;
-}
-
-//----- (005466B0) --------------------------------------------------------
-int nox_xxx_monsterLookAtDamager_5466B0(int a1) {
-	int* v1; // eax
-
-	if (!sub_5347A0(a1)) {
-		return 0;
-	}
-	v1 = nox_xxx_monsterPushAction_50A260(a1, 25);
-	if (v1) {
-		v1[1] = *(uint32_t*)(a1 + 528);
-		v1[2] = *(uint32_t*)(a1 + 532);
-	}
-	return 1;
 }
 
 //----- (005466F0) --------------------------------------------------------

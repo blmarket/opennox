@@ -1809,30 +1809,8 @@ char nox_xxx_monsterShieldBlockStart_532070(int a1) {
 	return v2;
 }
 
-//----- (005320E0) --------------------------------------------------------
-char nox_xxx_monsterShieldBlockStop_5320E0(int a1) {
-	char result; // al
-
-	result = a1;
-	if (*(uint8_t*)(*(uint32_t*)(a1 + 748) + 483)) {
-		result = nox_xxx_monsterPopAction_50A160(a1);
-	}
-	return result;
-}
-
 //----- (00532100) --------------------------------------------------------
 char nox_ai_action_pop_532100(int a1) { return nox_xxx_monsterPopAction_50A160(a1); }
-
-//----- (00532110) --------------------------------------------------------
-char sub_532110(int a1) {
-	char result; // al
-
-	result = a1;
-	if (*(uint8_t*)(*(uint32_t*)(a1 + 748) + 483)) {
-		result = nox_xxx_monsterPopAction_50A160(a1);
-	}
-	return result;
-}
 
 //----- (00532130) --------------------------------------------------------
 int* nox_xxx_mobActionMelee1_532130(int a1) {
@@ -2649,17 +2627,6 @@ void nox_xxx_monsterMimicCheckMorph_534950(nox_object_t* a1p) {
 		nox_xxx_aud_501960(460, a1, 0, 0);
 		return;
 	}
-}
-
-//----- (00534A90) --------------------------------------------------------
-char nox_xxx_mobActionGetUp_534A90(int a1) {
-	char result; // al
-
-	result = a1;
-	if (*(uint8_t*)(*(uint32_t*)(a1 + 748) + 483)) {
-		result = nox_xxx_monsterPopAction_50A160(a1);
-	}
-	return result;
 }
 
 //----- (00534AB0) --------------------------------------------------------
@@ -8723,19 +8690,6 @@ char nox_xxx_mobActionFlee_544760(int a1) {
 //----- (00544950) --------------------------------------------------------
 char sub_544950(int a1) { return nox_xxx_mobActionMoveTo_5443F0(a1); }
 
-//----- (005449D0) --------------------------------------------------------
-int* nox_xxx_mobActionHunt_5449D0(int a1) {
-	int* result; // eax
-
-	*(uint32_t*)(*(uint32_t*)(a1 + 748) + 1304) = 1062501089;
-	result = nox_xxx_monsterPushAction_50A260(a1, 10);
-	if (result) {
-		result[1] = 0;
-		*((uint8_t*)result + 12) = -128;
-	}
-	return result;
-}
-
 //----- (00544A00) --------------------------------------------------------
 int nox_xxx_mobSearchEdible_544A00(nox_object_t* a1, float a2) {
 	*getMemU32Ptr(0x5D4594, 2489452) = 0;
@@ -8875,17 +8829,6 @@ void nox_xxx_zombieBurnDelete_544CE0(uint32_t* a1) {
 	nox_xxx_soloMonsterKillReward_4EE500_obj_health((int)a1);
 	nox_xxx_sMakeScorch_537AF0(a1 + 14, 1);
 	nox_xxx_delayedDeleteObject_4E5CC0((int)a1);
-}
-
-//----- (00544D60) --------------------------------------------------------
-char sub_544D60(int a1) {
-	char result; // al
-
-	result = a1;
-	if (*(uint8_t*)(*(uint32_t*)(a1 + 748) + 483)) {
-		result = nox_xxx_monsterPopAction_50A160(a1);
-	}
-	return result;
 }
 
 //----- (00544D80) --------------------------------------------------------

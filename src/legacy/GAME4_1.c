@@ -264,19 +264,6 @@ void nox_xxx_utilNormalizeVector_509F20(float2* a1) {
 
 // 50A06B: variable 'v4' is possibly undefined
 
-//----- (0050A360) --------------------------------------------------------
-int* nox_xxx_monsterAction_50A360(int a1, int a2) {
-	int* result; // eax
-
-	if (*(uint8_t*)(a1 + 8) & 2 &&
-		*(uint32_t*)(*(uint32_t*)(a1 + 748) + 24 * (*(char*)(*(uint32_t*)(a1 + 748) + 544) + 23)) != a2) {
-		result = nox_xxx_monsterPushAction_50A260(a1, a2);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (0050A3D0) --------------------------------------------------------
 int nox_xxx_monsterCallDieFn_50A3D0(uint32_t* a1) {
 	int v1;     // ebx
@@ -2350,34 +2337,6 @@ void nox_xxx_monsterGoPatrol_515680(nox_object_t* a1p, void* a2p) {
 				}
 				*(uint32_t*)(v2 + 1312) = *(uint32_t*)(a2 + 16);
 			}
-		}
-	}
-}
-
-//----- (005157A0) --------------------------------------------------------
-void nox_xxx_unitHunt_5157A0(nox_object_t* obj) {
-	int a1 = obj;
-	int result; // eax
-
-	if (a1 && *(uint8_t*)(a1 + 8) & 2) {
-		result = *(int*)(a1 + 16);
-		if (SBYTE1(result) >= 0) {
-			nox_xxx_monsterClearActionStack_50A3A0(a1);
-			nox_xxx_monsterPushAction_50A260(a1, 5);
-		}
-	}
-}
-
-//----- (00515820) --------------------------------------------------------
-void nox_xxx_unitIdle_515820(nox_object_t* obj) {
-	int a1 = obj;
-	int result; // eax
-
-	if (a1 && *(uint8_t*)(a1 + 8) & 2) {
-		result = *(int*)(a1 + 16);
-		if (SBYTE1(result) >= 0) {
-			nox_xxx_monsterClearActionStack_50A3A0(a1);
-			nox_xxx_monsterPushAction_50A260(a1, 0);
 		}
 	}
 }

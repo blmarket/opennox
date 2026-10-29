@@ -60,13 +60,13 @@ func Nox_server_gotoHome(a1 *server.Object) {
 	C.nox_server_gotoHome(asObjectC(a1))
 }
 func Nox_xxx_unitIdle_515820(a1 *server.Object) {
-	C.nox_xxx_unitIdle_515820(asObjectC(a1))
+	nox_xxx_unitIdle_515820(asObjectC(a1))
 }
 func Nox_xxx_unitSetFollow_5158C0(a1 *server.Object, a2 *server.Object) {
 	C.nox_xxx_unitSetFollow_5158C0(asObjectC(a1), asObjectC(a2))
 }
 func Nox_xxx_unitHunt_5157A0(a1 *server.Object) {
-	C.nox_xxx_unitHunt_5157A0(asObjectC(a1))
+	nox_xxx_unitHunt_5157A0(asObjectC(a1))
 }
 func Nox_xxx_playerSubGold_4FA5D0(a1 *server.Object, a2 int) {
 	C.nox_xxx_playerSubGold_4FA5D0(C.int(uintptr(a1.CObj())), C.uint(a2))
