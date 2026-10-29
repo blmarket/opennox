@@ -34,7 +34,8 @@ func TestNamesObjects(t *testing.T) {
 	actions := cmemmap(0x587000, 261768, 4*72).restored(t)
 	kinds := cmemmap(0x587000, 191832, 8*6).restored(t)
 	damages := cmemmap(0x587000, 200728, 4*18).restored(t)
-	modes := cmemmap(0x587000, 312208, 8*7).restored(t)
+	// (And the entry past the modes.)
+	modes := cmemmap(0x587000, 312208, 8*8).restored(t)
 	extent := cmemmap(0x5D4594, 2487944, 4).restored(t)
 	words := []string{"Idle", "Wait", "MOVE", "move", "Attack", "Fire", "x"}
 	var strs testMems
@@ -44,9 +45,13 @@ func TestNamesObjects(t *testing.T) {
 	name := func(r interface{ IntN(int) int }) cmem { return strs[r.IntN(len(strs))] }
 	// (A name of none of the tables.)
 	unknown := newCstr(t, "Unknown")
+	special := newCstr(t, "Special")
 	lookup := func(r interface{ IntN(int) int }) cmem {
-		if r.IntN(4) == 0 {
+		switch r.IntN(4) {
+		case 0:
 			return unknown
+		case 1:
+			return special
 		}
 		return name(r)
 	}
@@ -55,10 +60,12 @@ func TestNamesObjects(t *testing.T) {
 		r := newTestRand(seed)
 		resetTestServer(s)
 		s.SetFrame(r.Uint32())
-		setGameFlags(t, []noxflags.GameFlag{0, 4096}[r.IntN(2)])
+		setGameFlags(t, []noxflags.GameFlag{0, 1, 4096}[r.IntN(3)])
 		for i := 0; i < 72; i++ {
 			actions.setPtr(4*i, name(r))
 		}
+		// (A name of one of the actions only, of an index of the ends of the tables.)
+		actions.setPtr(4*[]int{0, 37, 38, 39, 70, 71, r.IntN(72)}[r.IntN(7)], special)
 		for i := 0; i < 6; i++ {
 			kinds.setPtr(8*i, name(r))
 			kinds.set32(8*i+4, r.Uint32())
@@ -66,9 +73,9 @@ func TestNamesObjects(t *testing.T) {
 		for i := 0; i < 18; i++ {
 			damages.setPtr(4*i, name(r))
 		}
-		for i := 0; i < 7; i++ {
+		for i := 0; i < 8; i++ {
 			modes.setPtr(8*i, name(r))
-			modes.set32(8*i+4, []uint32{0x10, 0x20, 0x400, 0x1000, r.Uint32()}[r.IntN(5)])
+			modes.set32(8*i+4, []uint32{0x10, 0x11, 0x20, 0x400, 0x1000, r.Uint32()}[r.IntN(6)])
 		}
 		extent.set32(0, r.Uint32())
 		// Objects of the server, of extents and flags.
@@ -105,7 +112,7 @@ func TestNamesObjects(t *testing.T) {
 		case 3:
 			ret = ctest_nox_xxx_parseDamageTypeByName_4E0A00(lookup(r).ptr(0))
 		case 4:
-			ret = strs.ref(uint32(uintptr(ctest_sub_57A1B0(int16([]uint32{0x10, 0x20, 0x400, 0x1000, 0x17F0, r.Uint32()}[r.IntN(6)])))))
+			ret = strs.ref(uint32(uintptr(ctest_sub_57A1B0(int16([]uint32{0x10, 0x11, 0x20, 0x400, 0x1000, 0x17F0, r.Uint32()}[r.IntN(7)])))))
 		case 5:
 			ret = ctest_sub_57AE30(lookup(r).ptr(0))
 		case 6:
@@ -119,7 +126,10 @@ func TestNamesObjects(t *testing.T) {
 				o.set32(8, o.u32(8)&^6)
 			}
 			// (An owner of a player, or not: the owners are not marked.)
-			b.set32(8, []uint32{0, 4, 0x404}[r.IntN(3)])
+			b.set32(8, []uint32{0, 1, 4, 0x404}[r.IntN(4)])
+			// (Of other words around the owner.)
+			a.set32(504, r.Uint32())
+			a.set32(512, r.Uint32())
 			// (An owner of a, or not.)
 			if r.IntN(3) == 0 {
 				s.ObjSetOwner((*server.Object)(b.ptr(0)), (*server.Object)(a.ptr(0)))
@@ -198,5 +208,5 @@ func TestNamesObjects(t *testing.T) {
 			}
 		}
 	}
-	require.Equal(t, "36500bab7aafaa5707056a8e4e8049285379295f", hashResults(res...))
+	require.Equal(t, "dd5eee175c58c9341750af0b42bb666ce2e99ef2", hashResults(res...))
 }
