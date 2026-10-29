@@ -4,6 +4,9 @@
 #include "defs.h"
 
 int sub_50E7A0(nox_trade_session_t* a1, int a2);
+int nox_xxx_servSendShopItems_50F280(int a1, nox_trade_session_t* a2);
+int sub_510540(int a1);
+int sub_5105D0(int a1);
 int sub_50FAE0(int a1, int a2, int a3, int a4, int a5);
 int sub_5104F0(int a1, short a2);
 nox_trade_session_t* nox_xxx_servShopStart_50EF10_trade(int a1, int a2);
