@@ -32,6 +32,8 @@ func TestActionsLinksPingsNames(t *testing.T) {
 	vals := []cmem{
 		cmemmap(0x5D4594, 1203872, 4).restored(t), cmemmap(0x5D4594, 2386972, 16).restored(t),
 		cmemmap(0x5D4594, 2388664, 4).restored(t), cmemmap(0x5D4594, 1308184, 220).restored(t),
+		// (And the byte before the flag at 2388664.)
+		cmemmap(0x5D4594, 2388663, 1).restored(t),
 	}
 	head := vals[0]
 	// (Of names of 35 characters at most, for the names of 40 bytes, and of 128 and 129.)
@@ -68,7 +70,8 @@ func TestActionsLinksPingsNames(t *testing.T) {
 		n := r.IntN(8)
 		for i := 0; i < n; i++ {
 			spells.set32(12*i, uint32(1+r.IntN(130)))
-			spells.set32(12*i+4, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
+			spells.set32(12*i+4, []uint32{0, 1, 0x1000000, r.Uint32()}[r.IntN(4)])
+			spells.set32(12*i+8, []uint32{0, r.Uint32()}[r.IntN(2)])
 		}
 		spells.set32(12*n, 0)
 		// (Pairs of names of types, ending in none at 8.)
@@ -78,6 +81,11 @@ func TestActionsLinksPingsNames(t *testing.T) {
 			pairs.setPtr(16*i+8, strs[r.IntN(len(strs))])
 		}
 		pairs.set32(16*n+8, 0)
+		// (Of small types of the pairs, of all the entries.)
+		for i := 0; i < 6; i++ {
+			pairs.set32(16*i+4, uint32(r.IntN(4)))
+			pairs.set32(16*i+12, uint32(r.IntN(4)))
+		}
 		// (Names and values, ending in none.)
 		n = r.IntN(5)
 		for i := 0; i < n; i++ {
@@ -232,5 +240,5 @@ func TestActionsLinksPingsNames(t *testing.T) {
 			res = append(res, pairs.u32(16*i+4), pairs.u32(16*i+12))
 		}
 	}
-	require.Equal(t, "8e144198f0716355fb72f3db7c6003c4057e2342", hashResults(res...))
+	require.Equal(t, "8fac07f13009059a99bcbd3c374655faf81e3f4f", hashResults(res...))
 }
