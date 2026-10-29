@@ -5344,28 +5344,6 @@ char sub_5068E0(int a1, int a2, wchar2_t* a3) {
 	return v3;
 }
 
-//----- (00506C90) --------------------------------------------------------
-void sub_506C90(int a1, int a2, wchar2_t* a3) {
-	if (a2 && *(uint8_t*)(a2 + 8) & 4) {
-		switch (a1) {
-		case 0:
-			sub_506D00(a2, a3);
-			break;
-		case 1:
-			sub_506D00(a2, a3);
-			break;
-		case 2:
-			sub_506DE0(a2);
-			break;
-		case 3:
-			sub_506E50(a2, a3);
-			break;
-		default:
-			return;
-		}
-	}
-}
-
 //----- (00506F80) --------------------------------------------------------
 void sub_506F80(nox_vote_t* a1) {
 	int v1; // esi
@@ -5383,30 +5361,6 @@ void sub_506F80(nox_vote_t* a1) {
 		sub_416770(15, (wchar2_t*)(*(uint32_t*)(v3 + 276) + 4704), (const char*)(*(uint32_t*)(v3 + 276) + 2112));
 		sub_5067B0(a1);
 	}
-}
-
-//----- (00507000) --------------------------------------------------------
-int sub_507000(nox_vote_t* a1) {
-	int v1; // edi
-	int i;  // esi
-	int j;  // eax
-
-	v1 = 0;
-	if (a1->count >= a1->needed) {
-		return 1;
-	}
-	if (a1->field_20 == 1) {
-		for (i = nox_xxx_getFirstPlayerUnit_4DA7C0(); i; i = nox_xxx_getNextPlayerUnit_4DA7F0(i)) {
-			if (nox_xxx_servCompareTeams_419150(a1->team, i + 48)) {
-				++v1;
-			}
-		}
-	} else {
-		for (j = nox_xxx_getFirstPlayerUnit_4DA7C0(); j; j = nox_xxx_getNextPlayerUnit_4DA7F0(j)) {
-			++v1;
-		}
-	}
-	return a1->count >= (unsigned int)(v1 - 1) && a1->count >= 2u;
 }
 
 //----- (00507090) --------------------------------------------------------
