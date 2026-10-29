@@ -210,7 +210,7 @@ func Nox_xxx_monsterGetSoundSet_424300(a1 *server.Object) unsafe.Pointer {
 	return nox_xxx_monsterGetSoundSet_424300(asObjectC(a1))
 }
 func Nox_xxx_monsterPlayHurtSound_532800(a1 *server.Object) {
-	C.nox_xxx_monsterPlayHurtSound_532800(asObjectC(a1))
+	nox_xxx_monsterPlayHurtSound_532800(asObjectC(a1))
 }
 func Nox_xxx_mobAction_5469B0(a1 *server.Object) {
 	C.nox_xxx_mobAction_5469B0(asObjectC(a1))

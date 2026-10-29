@@ -3539,14 +3539,6 @@ LABEL_17:
 }
 // 50115B: variable 'v5' is possibly undefined
 
-//----- (005011C0) --------------------------------------------------------
-void nox_xxx_summonCancel_5011C0(int a1) {
-	if (!*(uint8_t*)(a1 + 85)) {
-		nox_xxx_sendSummonCancelFX_523760(*(uint16_t*)(a1 + 83));
-		nox_xxx_audCreate_501A30(900, (float2*)(a1 + 74), 0, 0);
-	}
-}
-
 //----- (005011F0) --------------------------------------------------------
 int nox_xxx_charmCreature1_5011F0(int* a1) {
 	short v1;  // ax
