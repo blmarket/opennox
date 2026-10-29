@@ -36,7 +36,7 @@ func nox_server_questNextStageThreshold_4D74F0(lvl int) int {
 //export sub_4D6F30
 func sub_4D6F30() int { return Sub_4D6F30() }
 func Nox_game_getQuestStage_4E3CC0() int {
-	return int(C.nox_game_getQuestStage_4E3CC0())
+	return int(nox_game_getQuestStage_4E3CC0())
 }
 func Nox_xxx_getQuestStage_51A930() int {
 	return int(C.nox_xxx_getQuestStage_51A930())
@@ -57,7 +57,7 @@ func Sub_4D0F30() {
 	sub_4D0F30()
 }
 func Nox_game_setQuestStage_4E3CD0(a1 int) {
-	C.nox_game_setQuestStage_4E3CD0(C.int(a1))
+	nox_game_setQuestStage_4E3CD0(C.int(a1))
 }
 func Sub_51A920(a1 int) {
 	C.sub_51A920(C.int(a1))

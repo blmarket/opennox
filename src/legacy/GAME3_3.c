@@ -761,12 +761,6 @@ int sub_4E3CB0(float a1) {
 	return result;
 }
 
-//----- (004E3CC0) --------------------------------------------------------
-int nox_game_getQuestStage_4E3CC0() { return *getMemU32Ptr(0x587000, 202028); }
-
-//----- (004E3CD0) --------------------------------------------------------
-void nox_game_setQuestStage_4E3CD0(int a1) { *getMemU32Ptr(0x587000, 202028) = a1; }
-
 //----- (004E3D50) --------------------------------------------------------
 int sub_4E3D50() {
 	int v0;   // esi
@@ -1634,11 +1628,6 @@ void nox_xxx_playerLeaveObserver_0_4E6AA0(nox_playerInfo* pl) {
 	}
 }
 
-//----- (004E6BD0) --------------------------------------------------------
-int sub_4E6BD0(int a1) {
-	return *(uint32_t*)(a1 + 556) && (unsigned int)(gameFrame() - *(uint32_t*)(a1 + 536)) <= 1;
-}
-
 //----- (004E6C00) --------------------------------------------------------
 double nox_xxx_calcDistance_4E6C00(nox_object_t* a1p, nox_object_t* a2p) {
 	int a1 = a1p;
@@ -2092,12 +2081,6 @@ char* sub_4E8110(int a1) {
 	return result;
 }
 
-//----- (004E8310) --------------------------------------------------------
-char* sub_4E8310() { return (char*)getMemAt(0x5D4594, 1567736); }
-
-//----- (004E8320) --------------------------------------------------------
-unsigned char* sub_4E8320(unsigned char a1) { return getMemAt(0x5D4594, 1567740 + 6 * a1); }
-
 //----- (004E8340) --------------------------------------------------------
 void nox_xxx_fnFindCloseDoors_4E8340(float* a1, int a2) {
 	int v2; // eax
@@ -2514,9 +2497,6 @@ int nox_xxx_collidePickup_4E8DF0(int a1, int a2) {
 	}
 	return result;
 }
-
-//----- (004E8E50) --------------------------------------------------------
-unsigned char* sub_4E8E50() { return getMemAt(0x5D4594, 1567844); }
 
 //----- (004E8E60) --------------------------------------------------------
 int sub_4E8E60() {

@@ -61,7 +61,7 @@ int nox_xxx_servResetPlayers_4D23C0();
 void nox_xxx_mapLoad_4D2450(char* a1);
 char* nox_xxx_netReportAllLatency_4D3050();
 int sub_4D39F0(const char* a3);
-void nox_xxx_tileInitdataClear_4D3C50(const void* a1);
+void nox_xxx_tileInitdataClear_4D3C50(void* a1);
 unsigned char* sub_4D3C70();
 uint32_t* sub_4D3C80(uint32_t* a1);
 int nox_xxx_mapGenFixCoords_4D3D90(float2* a1, float2* a2);

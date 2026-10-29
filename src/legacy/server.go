@@ -321,7 +321,7 @@ func Nox_xxx_netUpdateObjectSpecial_527E50(a1 *server.Object, a2 *server.Object)
 	C.nox_xxx_netUpdateObjectSpecial_527E50(asObjectC(a1), asObjectC(a2))
 }
 func Sub_4D15C0() {
-	C.sub_4D15C0()
+	sub_4D15C0()
 }
 func Sub_4D7B40() {
 	C.sub_4D7B40()
@@ -408,10 +408,10 @@ func Sub_4165F0(a1 int, a2 int) {
 	sub_4165F0(C.int(a1), C.int(a2))
 }
 func Sub_4D7430() int {
-	return int(C.sub_4D7430())
+	return int(sub_4D7430())
 }
 func Sub_4D76F0() int {
-	return int(C.sub_4D76F0())
+	return int(sub_4D76F0())
 }
 func Sub_4D76E0(a1 int) {
 	C.sub_4D76E0(C.int(a1))
@@ -456,7 +456,7 @@ func Sub_510E50() {
 	sub_510E50()
 }
 func Sub_4D1610() {
-	C.sub_4D1610()
+	sub_4D1610()
 }
 func Sub_4EC5B0() {
 	sub_4EC5B0()
