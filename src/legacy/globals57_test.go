@@ -1,0 +1,90 @@
+package legacy
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+)
+
+// Unit tests of C functions that filter the collisions of objects (by their flags, owners, teams
+// and enemies), and count the items of lists of players. The expected values are those of the
+// original C code.
+
+func TestCollideFilters(t *testing.T) {
+	s := newTestServer(t)
+	setTestTypes(t, s, "Wolf", "FishSmall", "FishBig", "Rat", "GreenFrog", "WillOWisp")
+	t.Cleanup(s.Players.ResetAll)
+	old := noxflags.GetGamePlay()
+	t.Cleanup(func() {
+		noxflags.UnsetGamePlay(noxflags.GetGamePlay())
+		noxflags.SetGamePlay(old)
+	})
+	var res []any
+	for seed := uint64(0); seed < 1500; seed++ {
+		r := newTestRand(seed)
+		resetTestServer(s)
+		s.SetFrame(r.Uint32())
+		s.SetTickRate(uint32([]int{1, 30, 60}[r.IntN(3)]))
+		setGameFlags(t, []noxflags.GameFlag{0, noxflags.GameModeQuest}[r.IntN(2)])
+		noxflags.UnsetGamePlay(noxflags.GetGamePlay())
+		noxflags.SetGamePlay(noxflags.GameplayFlag([]uint32{0, 1, 2}[r.IntN(3)]))
+		// Objects (of no players), of kinds, flags, teams, and owners.
+		obj := func(classes []uint32) cmem {
+			o := newObject(t)
+			o.set16(4, uint16(r.IntN(7)))
+			o.set32(8, classes[r.IntN(len(classes))])
+			o.set32(12, []uint32{0, 0, 0, 2, 8, 0x20, r.Uint32()}[r.IntN(7)])
+			fl := uint32(0)
+			for _, b := range []uint32{0x11, 0x20, 0x40, 0x80, 0x400, 0x4000} {
+				if r.IntN(6) == 0 {
+					fl |= b
+				}
+			}
+			o.set32(16, fl)
+			o.set8(52, uint8(r.IntN(3)))
+			o.set32(340, []uint32{0, r.Uint32()}[r.IntN(2)])
+			o.set32(696, []uint32{0, 1, 1, 1}[r.IntN(4)])
+			o.setPtr(748, newCmem(t, 2200))
+			return o
+		}
+		a1 := obj([]uint32{0, 1, 1, 2, 3, 0x400})
+		a2 := obj([]uint32{0, 1, 2, 2, 3})
+		if r.IntN(4) != 0 {
+			owner := obj([]uint32{0, 2, 2, 1})
+			a1.setPtr(508, owner)
+			if r.IntN(3) == 0 {
+				a2.setPtr(508, owner)
+			}
+		}
+		var ret any
+		switch r.IntN(3) {
+		case 0:
+			ret = ctest_sub_54E730(a1.addr(0), a2.addr(0))
+		case 1:
+			ret = ctest_sub_54E6F0(a2.addr(0), a1.addr(0))
+		default:
+			// A player (of a list of items at 4580, of a ring by their nexts at 8), and its data.
+			s.Players.ResetAll()
+			pi := cmemAt(s.Players.NewRaw(100).C(), 4800)
+			pi.set32(4580, 0)
+			if n := []int{0, 1, 2, 3, 60, 61}[r.IntN(6)]; n > 0 {
+				items := make(testMems, n)
+				for i := range items {
+					items[i] = newCmem(t, 12)
+				}
+				for i := range items {
+					items[i].setPtr(8, items[(i+1)%n])
+				}
+				pi.setPtr(4580, items[0])
+			}
+			ud := newCmem(t, 280)
+			ud.setPtr(276, pi)
+			ud.set32(268, s.Frame()-uint32([]int{0, 1, 19, 20, 21, 30, 31, 60, 61, int(r.Uint32())}[r.IntN(10)]))
+			ret = []any{ctest_sub_519710(ud.ptr(0)), ctest_sub_417270(int32([]int{-1, 0, 32, 1}[r.IntN(4)]))}
+		}
+		res = append(res, ret)
+	}
+	require.Equal(t, "4e7f0f69ba88f6e5ec760d1ddfa3be4f6a9e753f", hashResults(res...))
+}
