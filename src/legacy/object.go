@@ -383,7 +383,7 @@ func Sub_50E210(a1 *server.Object) {
 	C.sub_50E210(asObjectC(a1))
 }
 func Sub_506740(a1 *server.Object) {
-	C.sub_506740(asObjectC(a1))
+	sub_506740(asObjectC(a1))
 }
 func Nox_xxx_unitTransferSlaves_4EC4B0(a1 *server.Object) {
 	C.nox_xxx_unitTransferSlaves_4EC4B0(asObjectC(a1))
