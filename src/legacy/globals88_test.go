@@ -69,7 +69,7 @@ func TestSoundsOfEffectsDeaths(t *testing.T) {
 			for i := 0; i < 8; i++ {
 				o[16+i] = uint8(r.Uint32())
 			}
-			o.set32(8, []uint32{0, 4, 0x1000, 5, 0x1004, r.Uint32()}[r.IntN(6)])
+			o.set32(8, []uint32{0, 1, 4, 0x1000, 5, 0x1004, r.Uint32()}[r.IntN(7)])
 			o.set16(24, []uint16{0, 8, 0x10, 0x18, 0x4, uint16(r.Uint32())}[r.IntN(6)])
 			o[440] = uint8(r.Uint32())
 		}
@@ -127,5 +127,5 @@ func TestSoundsOfEffectsDeaths(t *testing.T) {
 		}
 		res = append(res, ret, snd.take(refs), dels, a1[:24].clone(), a2[:24].clone(), a1[440], a2[440], a1.u32(136), ud.u32(320))
 	}
-	require.Equal(t, "99895d7e1408404e4abe3c3410db411f7ea49a8f", hashResults(res...))
+	require.Equal(t, "e4249711868f44e7fceb690608e309649383d604", hashResults(res...))
 }
