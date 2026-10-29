@@ -17,7 +17,7 @@ func TestFlagsSummonsAlliesNames(t *testing.T) {
 	cnt := cmemmap(0x5D4594, 1090116, 1).restored(t)
 	found := cmemmap(0x5D4594, 1087248, 56*8).restored(t)
 	// (Of the 4 summons, of 32 bytes, and the ones past them.)
-	summons := cmemmap(0x5D4594, 1321052, 32*4+16).restored(t)
+	summons := cmemmap(0x5D4594, 1321052, 32*4+24).restored(t)
 	allies := cmemmap(0x5D4594, 1200916, 16*32+16).restored(t)
 	head := cmemmap(0x5D4594, 1045652, 12).restored(t)
 	// A table (of names and values, of 8 bytes) at 177488: not loaded for the tests.
@@ -50,6 +50,8 @@ func TestFlagsSummonsAlliesNames(t *testing.T) {
 			allies.set32(16*i+12, []uint32{0, 1, 1, r.Uint32()}[r.IntN(4)])
 			allies.set32(16*i, uint32(r.IntN(4)))
 		}
+		// (The one past them of an ally of none of them, or not.)
+		allies.set32(16*32, uint32(r.IntN(6)))
 		n := r.IntN(6)
 		for i := 0; i < 6; i++ {
 			if i < n {
@@ -72,6 +74,8 @@ func TestFlagsSummonsAlliesNames(t *testing.T) {
 				for i := 0; i < 4; i++ {
 					summons.set32(32*i+8, 1)
 				}
+				// (And of the one past them not in use, or not.)
+				summons.set32(32*4+8, uint32(r.IntN(2)))
 			}
 			if p := ctest_sub_4C2F20(); p == nil {
 				ret = "nil"
@@ -139,5 +143,5 @@ func TestFlagsSummonsAlliesNames(t *testing.T) {
 		}
 		res = append(res, ret, abils.clone(), summons.clone(), allies.clone())
 	}
-	require.Equal(t, "e58ad54c62a1bc4b2cbfbc79379125313b1a08bf", hashResults(res...))
+	require.Equal(t, "b9023d5a4f0d9c703e1b7f45c298913d860c4f65", hashResults(res...))
 }
