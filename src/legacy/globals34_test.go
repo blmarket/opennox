@@ -31,7 +31,7 @@ func TestGameBallUnit(t *testing.T) {
 			pi := cmemAt(s.Players.NewRaw(100+i).C(), 4800)
 			pi.set8(3680, uint8(r.IntN(4)))
 			unit := newObject(t)
-			unit.set32(8, []uint32{4, 4, 4, 0}[r.IntN(4)])
+			unit.set32(8, []uint32{4, 4, 4, 0, 1}[r.IntN(5)])
 			unit.set32(16, []uint32{0, 0, 0x20, r.Uint32()}[r.IntN(4)])
 			unit.set32(36, uint32(100+i))
 			ud := newCmem(t, 280)
@@ -48,6 +48,7 @@ func TestGameBallUnit(t *testing.T) {
 		for i, n := 0, r.IntN(3); i < n; i++ {
 			obj := newObject(t)
 			obj.set32(4, uint32(r.IntN(3)))
+			obj.set32(8, uint32(r.IntN(2)))
 			objs = append(objs, obj)
 		}
 		h, _ := linkList(objs, ctestObjectNext, -1)
@@ -64,5 +65,5 @@ func TestGameBallUnit(t *testing.T) {
 		all := append(append(testMems{}, units...), objs...)
 		res = append(res, all.ref(uint32(uintptr(ret))), ball.u32(0))
 	}
-	require.Equal(t, "d1b33ea15fb71ddcfeaf44debfae742d98349237", hashResults(res...))
+	require.Equal(t, "e65b27f76ec6624e21f36b0435fd128db8b147fb", hashResults(res...))
 }
