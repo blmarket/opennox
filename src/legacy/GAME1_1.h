@@ -190,7 +190,7 @@ char* nox_xxx_mapGetWallSize_426A70();
 void nox_xxx_mapWall_426A80(int* a1);
 int nox_xxx_mapWriteSectionsMB_426E20(void* a1);
 int nox_xxx_mapReadSection_426EA0(void* a1, char* name, uint32_t* a3);
-int nox_xxx_guide_427010(const char* a1);
+int nox_xxx_guide_427010(char* a1);
 char* nox_xxx_guideNameByN_427230(int a1);
 int nox_xxx_guiCreatureGetName_427240(int a1);
 int nox_xxx_creatureIsCharmableByTT_4272B0(int a1);

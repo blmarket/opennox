@@ -189,23 +189,6 @@ char* sub_418A40(wchar2_t* a1) {
 	return v1;
 }
 
-//----- (00418A80) --------------------------------------------------------
-char* sub_418A80(int a1) {
-	char* result; // eax
-
-	result = nox_server_teamFirst_418B10();
-	if (!result) {
-		return 0;
-	}
-	while ((unsigned char)result[56] != a1) {
-		result = nox_server_teamNext_418B60((int)result);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (00418BC0) --------------------------------------------------------
 int sub_418BC0(int a1) {
 	int v1;       // ebx
@@ -2622,36 +2605,6 @@ int sub_420E80(float a1, float a2, float a3) {
 	return v3;
 }
 
-//----- (00421160) --------------------------------------------------------
-int sub_421160(int a1) {
-	int result; // eax
-
-	strcpy((char*)(a1 + 4), (const char*)getMemAt(0x587000, 60364));
-	*(uint8_t*)(a1 + 104) = getMemByte(0x587000, 60464);
-	*(uint8_t*)(a1 + 105) = getMemByte(0x587000, 60465);
-	*(uint8_t*)(a1 + 106) = getMemByte(0x587000, 60466);
-	*(uint8_t*)(a1 + 130) = getMemByte(0x587000, 60490);
-	result = 0;
-	*(uint32_t*)(a1 + 132) = 0;
-	*(uint32_t*)(a1 + 136) = 0;
-	return result;
-}
-
-//----- (004211D0) --------------------------------------------------------
-int sub_4211D0(int a1) {
-	int result; // eax
-
-	strcpy((char*)getMemAt(0x587000, 60364), (const char*)(a1 + 4));
-	*getMemU8Ptr(0x587000, 60464) = *(uint8_t*)(a1 + 104);
-	*getMemU8Ptr(0x587000, 60465) = *(uint8_t*)(a1 + 105);
-	*getMemU8Ptr(0x587000, 60466) = *(uint8_t*)(a1 + 106);
-	*getMemU8Ptr(0x587000, 60490) = *(uint8_t*)(a1 + 130);
-	result = 0;
-	*(uint32_t*)(a1 + 132) = 0;
-	*(uint32_t*)(a1 + 136) = 0;
-	return result;
-}
-
 //----- (00421230) --------------------------------------------------------
 unsigned char* sub_421230() {
 	int v0;                    // edi
@@ -2903,23 +2856,6 @@ int* sub_421990(int2* a1, float a2, int a3) {
 		return i;
 	}
 	return 0;
-}
-
-//----- (00421B40) --------------------------------------------------------
-int sub_421B40(uint32_t* a1) {
-	int v1;           // eax
-	unsigned char* i; // ecx
-
-	v1 = 0;
-	if ((int)*getMemU16Ptr(0x5D4594, 588072) <= 0) {
-		return 0;
-	}
-	for (i = getMemAt(0x5D4594, 534820); *(uint32_t*)i != *a1; i += 4) {
-		if (++v1 >= *getMemU16Ptr(0x5D4594, 588072)) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (00421B80) --------------------------------------------------------
@@ -4177,40 +4113,6 @@ void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur) 
 	}
 }
 
-//----- (00425A70) --------------------------------------------------------
-nox_player_team_t* sub_425A70(int a1) {
-	nox_player_team_t* result; // eax
-
-	result = sub_425A50();
-	if (!result) {
-		return 0;
-	}
-	while (result->id != a1) {
-		result = sub_425A60(result);
-		if (!result) {
-			return 0;
-		}
-	}
-	return result;
-}
-
-//----- (00425AA0) --------------------------------------------------------
-int sub_425AA0(int a1) {
-	nox_player_team_t* v1; // eax
-
-	v1 = sub_425A50();
-	if (!v1) {
-		return 0;
-	}
-	while (v1->id != a1) {
-		v1 = sub_425A60(v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (00425AD0) --------------------------------------------------------
 nox_player_team_t* sub_425AD0(int a1, wchar2_t* a2) {
 	nox_player_team_t* v2; // esi
@@ -4327,42 +4229,6 @@ char* sub_425CA0(int a1, int a2) {
 				if (dword_5d4594_608316 >= 0xFFu) {
 					result = nox_xxx_net_4263C0();
 				}
-			}
-		}
-	}
-	return result;
-}
-
-//----- (00425E90) --------------------------------------------------------
-int sub_425E90(void* a1, char a2) {
-	int result; // eax
-
-	result = nox_common_gameFlags_check_40A5C0(0x2000);
-	if (result) {
-		result = nox_common_gameFlags_check_40A5C0(4096);
-		if (!result) {
-			result = *(uint32_t*)((uint32_t)a1 + 4648);
-			if (result != -1) {
-				result *= 32;
-				*getMemU8Ptr(0x5D4594, 600145 + result) = a2;
-			}
-		}
-	}
-	return result;
-}
-
-//----- (00425ED0) --------------------------------------------------------
-int sub_425ED0(int a1, char a2) {
-	int result; // eax
-
-	result = nox_common_gameFlags_check_40A5C0(0x2000);
-	if (result) {
-		result = nox_common_gameFlags_check_40A5C0(4096);
-		if (!result) {
-			result = *(uint32_t*)(a1 + 4648);
-			if (result != -1) {
-				result *= 32;
-				*getMemU8Ptr(0x5D4594, 600152 + result) = a2;
 			}
 		}
 	}
@@ -4555,77 +4421,6 @@ int sub_4264D0() {
 	}
 	sub_4285C0(getMemI16Ptr(0x5D4594, 739396));
 	return sub_428890(getMemI16Ptr(0x5D4594, 739396));
-}
-
-//----- (00427010) --------------------------------------------------------
-int nox_xxx_guide_427010(const char* a1) {
-	int v1;          // ebp
-	const char** v2; // edi
-
-	v1 = 0;
-	v2 = (const char**)getMemAt(0x587000, 70500);
-	while (strcmp(*v2, a1)) {
-		++v2;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 70664)) {
-			return 0;
-		}
-	}
-	return v1;
-}
-
-//----- (004272B0) --------------------------------------------------------
-int nox_xxx_creatureIsCharmableByTT_4272B0(int a1) {
-	int result;        // eax
-	unsigned char* v2; // ecx
-
-	result = 1;
-	v2 = getMemAt(0x5D4594, 740108);
-	while (!*(uint32_t*)v2 || *(uint32_t*)v2 != a1) {
-		v2 += 28;
-		++result;
-		if ((int)v2 >= (int)getMemAt(0x5D4594, 741228)) {
-			return 0;
-		}
-	}
-	return result;
-}
-
-//----- (00427300) --------------------------------------------------------
-int nox_xxx_bookGetFirstCreMB_427300() {
-	int result;        // eax
-	unsigned char* v1; // ecx
-
-	result = 1;
-	v1 = getMemAt(0x5D4594, 740108);
-	while (!*(uint32_t*)v1) {
-		v1 += 28;
-		++result;
-		if ((int)v1 >= (int)getMemAt(0x5D4594, 741228)) {
-			return 0;
-		}
-	}
-	return result;
-}
-
-//----- (00427320) --------------------------------------------------------
-int nox_xxx_bookGetNextCre_427320(int a1) {
-	int result;        // eax
-	unsigned char* v2; // ecx
-
-	result = a1 + 1;
-	if (a1 + 1 >= 41) {
-		return 0;
-	}
-	v2 = getMemAt(0x5D4594, 740080 + 28 * result);
-	while (!*(uint32_t*)v2) {
-		v2 += 28;
-		++result;
-		if ((int)v2 >= (int)getMemAt(0x5D4594, 741228)) {
-			return 0;
-		}
-	}
-	return result;
 }
 
 //----- (00427490) --------------------------------------------------------

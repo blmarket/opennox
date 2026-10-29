@@ -262,7 +262,7 @@ func Sub_425B30(a1 unsafe.Pointer, a2 ntype.PlayerInd) {
 }
 
 func Sub_425A70(a1 int) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_425A70(C.int(a1)))
+	return unsafe.Pointer(sub_425A70(C.int(a1)))
 }
 
 func Sub_425AD0(a1 int, a2 *uint16) unsafe.Pointer {
@@ -346,7 +346,7 @@ func Nox_xxx_player_4E3CE0() int {
 }
 
 func Sub_425E90(pl *server.Player, a2 int8) {
-	C.sub_425E90(pl.C(), C.char(a2))
+	sub_425E90(pl.C(), C.char(a2))
 }
 
 func Sub_4E55F0(pli ntype.PlayerInd) {
