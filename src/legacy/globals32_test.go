@@ -38,7 +38,7 @@ func TestPlayerUnitsChapterEnd(t *testing.T) {
 				pi.set8(2064, 31)
 			}
 			unit := newObject(t)
-			unit.set32(8, []uint32{4, 4, 4, 0}[r.IntN(4)])
+			unit.set32(8, []uint32{4, 4, 4, 0, 1, 5}[r.IntN(6)])
 			ud := newCmem(t, 280)
 			ud.setPtr(276, pi)
 			unit.setPtr(748, ud)
@@ -69,7 +69,7 @@ func TestPlayerUnitsChapterEnd(t *testing.T) {
 		}
 		res = append(res, ret, Get_nox_gameDisableMapDraw_5d4594_2650672(), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "1597abbce4ff276b4a05c49063b38e5eaf445512", hashResults(res...))
+	require.Equal(t, "6b075db27fa06bbf2d4faf421a51cce31c809461", hashResults(res...))
 }
 
 func TestNetReplace(t *testing.T) {
