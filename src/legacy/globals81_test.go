@@ -14,6 +14,9 @@ import (
 
 func TestInventoryItemsFieldsModes(t *testing.T) {
 	grid := cvar(ctestvar_nox_client_inventory_grid_1050020()).restored(t)
+	// (The words past the grid, of other globals: the search of the items reads a cell past it, of
+	// a count at 140 and up to 255 net codes.)
+	past := cmemAt(unsafe.Add(grid.ptr(0), len(grid)), 1024).restored(t)
 	cur := cmemmap(0x5D4594, 1049788, 8).restored(t)
 	dragged := cmemmap(0x5D4594, 1049848, 4).restored(t)
 	arr := cvar(ctestvar_nox_windows_arr_1093036()).restored(t)
@@ -64,6 +67,9 @@ func TestInventoryItemsFieldsModes(t *testing.T) {
 			dragged.setPtr(0, drag)
 		}
 		ds = append(ds, drag)
+		for i := range past {
+			past[i] = 0xEE
+		}
 		for i := 0; i < 7; i++ {
 			arr.set32(20*i, 0)
 			arr.set32(20*i+4, 0xEE)
