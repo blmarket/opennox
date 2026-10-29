@@ -43,8 +43,9 @@ func TestSetOffFlees(t *testing.T) {
 		ud[544] = uint8(int8([]int{-1, 0, 0, 1, 2, 5, 21, 22, 23}[r.IntN(9)]))
 		// An object to flee from (of its position at 56), and the time.
 		from := newObject(t)
-		from.set32(56, low())
-		from.set32(60, low())
+		// (Of high bytes below the binary, of no addresses of blocks.)
+		from.set32(56, low()|uint32(1+r.IntN(7))<<24)
+		from.set32(60, low()|uint32(1+r.IntN(7))<<24)
 		a2 := newCmem(t, 8)
 		a2.setPtr(0, from)
 		a2.set32(4, []uint32{0, 1, 30, low()}[r.IntN(4)])
@@ -56,7 +57,7 @@ func TestSetOffFlees(t *testing.T) {
 			obj.set32(8, []uint32{0, 2, 0x4000, 0x4002, 0x2000, 0x40000, 0x10000000, 0x400004, r.Uint32()}[r.IntN(9)])
 			ret = ctest_nox_xxx_objectSetOff_4E7600(obj.ptr(0))
 		} else {
-			obj.set32(8, []uint32{2, 2, 2, 0, 4, 2 | 0x400}[r.IntN(6)])
+			obj.set32(8, []uint32{2, 2, 2, 0, 1, 4, 2 | 0x400}[r.IntN(7)])
 			p := obj.ptr(0)
 			if r.IntN(8) == 0 {
 				p = nil
@@ -69,5 +70,5 @@ func TestSetOffFlees(t *testing.T) {
 		}
 		res = append(res, ret, words, obj.u32(16), obj.u32(152), obj[560:692].clone(), snd.take(mems))
 	}
-	require.Equal(t, "57f5577580027575884f81ab520a25a987b90758", hashResults(res...))
+	require.Equal(t, "c61ec7df40462c6805e510d6898ef7e00c1ad0fa", hashResults(res...))
 }
