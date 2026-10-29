@@ -94,37 +94,11 @@ int nox_xxx_parseString_409470(FILE* a1, uint8_t* a2) {
 	return 1;
 }
 
-//----- (00409A70) --------------------------------------------------------
-int sub_409A70(short a1) {
-	int result;        // eax
-	unsigned char* v2; // ecx
-
-	result = 0;
-	v2 = getMemAt(0x587000, 4704);
-	while (*(uint32_t*)v2 != (a1 & 0x17F0)) {
-		v2 += 4;
-		++result;
-		if ((int)v2 >= (int)getMemAt(0x587000, 4728)) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (00409B30) --------------------------------------------------------
 char* nox_server_currentMapGetFilename_409B30() { return (char*)getMemAt(0x5D4594, 2598188); }
 
 //----- (00409B40) --------------------------------------------------------
 char* nox_xxx_mapGetMapName_409B40() { return (char*)getMemAt(0x85B3FC, 36); }
-
-//----- (00409B50) --------------------------------------------------------
-unsigned int sub_409B50(const char* a1) {
-	unsigned int result; // eax
-
-	result = strlen(a1) + 1;
-	memcpy(getMemAt(0x5D4594, 3452), a1, result);
-	return result;
-}
 
 //----- (00409B80) --------------------------------------------------------
 char* sub_409B80() { return (char*)getMemAt(0x5D4594, 3452); }
@@ -188,28 +162,8 @@ void nox_xxx_set3512_40A340(int a1) { *getMemU32Ptr(0x5D4594, 3512) = a1; }
 //----- (0040A350) --------------------------------------------------------
 int nox_xxx_get3512_40A350() { return *getMemU32Ptr(0x5D4594, 3512); }
 
-//----- (0040A3C0) --------------------------------------------------------
-unsigned int sub_40A3C0(unsigned int a1) {
-	unsigned int result; // eax
-
-	result = a1;
-	if (a1 > 0x800 && a1 < 0x8000) {
-		*getMemU32Ptr(0x587000, 4652) = a1;
-	}
-	return result;
-}
-
 //----- (0040A4C0) --------------------------------------------------------
 char* nox_xxx_serverOptionsGetServername_40A4C0() { return (char*)getMemAt(0x5D4594, 1324); }
-
-//----- (0040A5E0) --------------------------------------------------------
-int nox_xxx_ruleSetNoRespawn_40A5E0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 3584) = a1;
-	return result;
-}
 
 //----- (0040A5F0) --------------------------------------------------------
 int nox_server_doPlayersAutoRespawn_40A5F0() {
@@ -221,15 +175,6 @@ wchar2_t* nox_xxx_sysopSetPass_40A610(wchar2_t* a1) { return nox_wcscpy((wchar2_
 
 //----- (0040A630) --------------------------------------------------------
 wchar2_t* nox_xxx_sysopGetPass_40A630() { return (wchar2_t*)getMemAt(0x5D4594, 3540); }
-
-//----- (0040A6A0) --------------------------------------------------------
-int sub_40A6A0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 3588) = a1;
-	return result;
-}
 
 //----- (0040A6B0) --------------------------------------------------------
 int sub_40A6B0() { return *getMemU32Ptr(0x5D4594, 3588); }
@@ -247,23 +192,6 @@ int nox_xxx_rateUpdate_40A6D0(int a1) {
 	}
 	*getMemU32Ptr(0x587000, 4728) = a1;
 	return result;
-}
-
-//----- (0040A710) --------------------------------------------------------
-int sub_40A710(int a1) {
-	int v1;            // ecx
-	unsigned char* v2; // eax
-
-	v1 = 0;
-	v2 = getMemAt(0x587000, 4664);
-	while (*(uint32_t*)v2 != a1) {
-		v2 += 8;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x587000, 4704)) {
-			return 1;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 4668 + 8 * v1);
 }
 
 //----- (0040A740) --------------------------------------------------------
@@ -426,26 +354,8 @@ int sub_40AA00() { return 20 * gameFPS() < (unsigned int)(gameFrame() - *getMemU
 //----- (0040AA20) --------------------------------------------------------
 int sub_40AA20() { return *getMemU32Ptr(0x5D4594, 3536); }
 
-//----- (0040AA30) --------------------------------------------------------
-int sub_40AA30(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 3536) = a1;
-	return result;
-}
-
 //----- (0040AA40) --------------------------------------------------------
 int sub_40AA40() { return *getMemU32Ptr(0x5D4594, 3476); }
-
-//----- (0040AA60) --------------------------------------------------------
-int sub_40AA60(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 3508) = a1;
-	return result;
-}
 
 //----- (0040AA70) --------------------------------------------------------
 int sub_40AA70(nox_playerInfo* pl) {
@@ -1218,20 +1128,8 @@ char* sub_4165D0(int a1) {
 	return (char*)getMemAt(0x5D4594, 371380 + 58*a1);
 }
 
-//----- (004165F0) --------------------------------------------------------
-int sub_4165F0(int a1, int a2) {
-	int result; // eax
-
-	result = a2;
-	memcpy(getMemAt(0x5D4594, 371380 + 58*a2), getMemAt(0x5D4594, 371380 + 58*a1), 0x3Au);
-	return result;
-}
-
 //----- (00416630) --------------------------------------------------------
 char* sub_416630() { return (char*)getMemAt(0x5D4594, 371516 + 100); }
-
-//----- (00416640) --------------------------------------------------------
-void* sub_416640() { return getMemAt(0x5D4594, 371516); }
 
 //----- (00416650) --------------------------------------------------------
 int sub_416650() { return *getMemU32Ptr(0x5D4594, 371700); }
@@ -1411,24 +1309,6 @@ nox_banned_user_t* sub_416950() {
 
 //----- (004169C0) --------------------------------------------------------
 int sub_4169C0() { return *getMemU32Ptr(0x5D4594, 371704); }
-
-//----- (004169D0) --------------------------------------------------------
-int nox_xxx_cliSetSettingsAcquired_4169D0(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 371704) = a1;
-	return result;
-}
-
-//----- (004169F0) --------------------------------------------------------
-char* sub_4169F0() {
-	char* result; // eax
-
-	result = sub_416640();
-	result[100] &= 0xEFu;
-	return result;
-}
 
 //----- (00416E50) --------------------------------------------------------
 char* nox_xxx_playerForceSendLessons_416E50(int a1) {

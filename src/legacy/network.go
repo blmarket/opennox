@@ -233,7 +233,7 @@ func Sub_57B920(a1 unsafe.Pointer) {
 	sub_57B920(a1)
 }
 func Nox_xxx_cliSetSettingsAcquired_4169D0(a1 int) {
-	C.nox_xxx_cliSetSettingsAcquired_4169D0(C.int(a1))
+	nox_xxx_cliSetSettingsAcquired_4169D0(C.int(a1))
 }
 func Sub_457140(a1 int, a2 *uint16) {
 	C.sub_457140(C.int(a1), (*C.ushort)(unsafe.Pointer(a2)))

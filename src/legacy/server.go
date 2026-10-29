@@ -174,7 +174,7 @@ func gameFrame() uint32 {
 	return GetServer().S().Frame()
 }
 func Sub_409A70(a1 int) int {
-	return int(C.sub_409A70(C.short(a1)))
+	return int(sub_409A70(C.short(a1)))
 }
 func Nox_xxx_netInformTextMsg2_4DA180(a1 int, a2 unsafe.Pointer) {
 	C.nox_xxx_netInformTextMsg2_4DA180(C.int(a1), (*C.uchar)(a2))
@@ -264,7 +264,7 @@ func Sub_40A6B0() int {
 	return int(C.sub_40A6B0())
 }
 func Sub_40A6A0(a1 int) {
-	C.sub_40A6A0(C.int(a1))
+	sub_40A6A0(C.int(a1))
 }
 func Nox_xxx_netReportAllLatency_4D3050() {
 	C.nox_xxx_netReportAllLatency_4D3050()
@@ -405,7 +405,7 @@ func Sub_4D0550(a1 string) {
 	C.sub_4D0550(internCStr(a1))
 }
 func Sub_4165F0(a1 int, a2 int) {
-	C.sub_4165F0(C.int(a1), C.int(a2))
+	sub_4165F0(C.int(a1), C.int(a2))
 }
 func Sub_4D7430() int {
 	return int(C.sub_4D7430())
@@ -417,7 +417,7 @@ func Sub_4D76E0(a1 int) {
 	C.sub_4D76E0(C.int(a1))
 }
 func Nox_xxx_ruleSetNoRespawn_40A5E0(a1 int) {
-	C.nox_xxx_ruleSetNoRespawn_40A5E0(C.int(a1))
+	nox_xxx_ruleSetNoRespawn_40A5E0(C.int(a1))
 }
 func Sub_455C10() {
 	C.sub_455C10()
