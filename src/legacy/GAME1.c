@@ -1631,20 +1631,6 @@ char* sub_417B80(char a1, int a2, int a3) {
 //----- (00417CF0) --------------------------------------------------------
 int sub_417CF0() { return nox_server_teamsZzz_419030(0); }
 
-//----- (00417DE0) --------------------------------------------------------
-char sub_417DE0() {
-	char v0; // bl
-	char* i; // eax
-
-	v0 = 0;
-	for (i = nox_server_teamFirst_418B10(); i; i = nox_server_teamNext_418B60((int)i)) {
-		if (*((uint32_t*)i + 15)) {
-			++v0;
-		}
-	}
-	return v0;
-}
-
 //----- (00417EA0) --------------------------------------------------------
 int nox_xxx_mapInfoSetCapflag_417EA0() {
 	int v0; // eax

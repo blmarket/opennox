@@ -4935,19 +4935,6 @@ void sub_45D810() {
 	}
 }
 
-//----- (0045D9D0) --------------------------------------------------------
-int nox_xxx_guiSpellTargetClickSet_45D9D0(int a1) {
-	if (*getMemU32Ptr(0x5D4594, 1047916)) {
-		return 0;
-	}
-	*getMemU32Ptr(0x5D4594, 1047916) = a1;
-	*getMemU8Ptr(0x5D4594, 1047920) = 0;
-	nox_xxx_setKeybTimeout_4160D0(5);
-	*getMemU32Ptr(0x5D4594, 1047928) = 0;
-	*getMemU32Ptr(0x5D4594, 1047924) = 0;
-	return 1;
-}
-
 //----- (0045DA10) --------------------------------------------------------
 int nox_xxx_guiSpell_45DA10(int a1) {
 	int result; // eax
@@ -5789,19 +5776,6 @@ void nox_client_trapSetPrev_4603F0() {
 	}
 	*getMemU32Ptr(0x5D4594, 1048144) = getMemAt(0x5D4594, 1047940 + 40 * getMemByte(0x5D4594, 1048140));
 	nox_xxx_clientPlaySoundSpecial_452D80(798, 100);
-}
-
-//----- (004604B0) --------------------------------------------------------
-int nox_client_trapSetSelect_4604B0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1 >= 0 && a1 < 3) {
-		*getMemU8Ptr(0x5D4594, 1048140) = a1;
-		result = 5 * (unsigned char)a1;
-		*getMemU32Ptr(0x5D4594, 1048144) = getMemAt(0x5D4594, 1047940 + 40 * (unsigned char)a1);
-	}
-	return result;
 }
 
 //----- (004604F0) --------------------------------------------------------

@@ -187,7 +187,7 @@ func Sub_40A740() int {
 }
 
 func Sub_417DE0() int {
-	return int(C.sub_417DE0())
+	return int(sub_417DE0())
 }
 
 func Nox_xxx_countObserverPlayers_425BF0() int {

@@ -86,7 +86,7 @@ func Nox_xxx_clientUpdateButtonRow_45E110(ind int) {
 }
 
 func Nox_client_trapSetSelect_4604B0(ind int) {
-	C.nox_client_trapSetSelect_4604B0(C.int(ind))
+	nox_client_trapSetSelect_4604B0(C.int(ind))
 }
 
 func Nox_client_orderCreature(a1, a2 int) {
