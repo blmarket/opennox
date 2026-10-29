@@ -23,13 +23,20 @@ func TestNetReportItems(t *testing.T) {
 	for seed := uint64(0); seed < 2000; seed++ {
 		r := newTestRand(seed)
 		resetTestServer(s)
-		setGameFlags(t, noxflags.GameFlag([]uint32{0, 0x1000, 0x8000000, r.Uint32()}[r.IntN(4)]))
+		setGameFlags(t, noxflags.GameFlag([]uint32{0, 1, 0x1000, 0x8000000, r.Uint32()}[r.IntN(5)]))
 		net.reset(t, r)
 		flag.set32(0, []uint32{0, 0, 1, 2}[r.IntN(4)])
 		// An item of a holder (at 492), of random flags and modifiers.
 		item := testTradeItem(t, r)
 		item.set32(4, uint32(r.IntN(3)))
-		item.setPtr(492, testUnit(t, r))
+		holder := testUnit(t, r)
+		item.setPtr(492, holder)
+		// (Of random flags, of items and units, of players or not.)
+		for _, m := range []cmem{item, holder} {
+			if r.IntN(4) == 0 {
+				m.set32(8, []uint32{1, r.Uint32()}[r.IntN(2)])
+			}
+		}
 		if r.IntN(3) == 0 {
 			// (Of no modifiers.)
 			item.setPtr(692, newCmem(t, 16))
@@ -40,6 +47,9 @@ func TestNetReportItems(t *testing.T) {
 		for i, n := 0, r.IntN(4); i < n; i++ {
 			pi := cmemAt(s.Players.NewRaw(100+i).C(), 4800)
 			unit := testUnit(t, r)
+			// (Of the values next to the health, at 556.)
+			unit.set32(552, r.Uint32())
+			unit.set32(560, r.Uint32())
 			if r.IntN(5) == 0 {
 				unit.set32(556, 0)
 			}
@@ -63,6 +73,9 @@ func TestNetReportItems(t *testing.T) {
 		}
 		a1 := int32([]uint32{255, 0, 1, 3, 0x81}[r.IntN(5)])
 		u := testUnit(t, r)
+		if r.IntN(4) == 0 {
+			u.set32(8, []uint32{1, r.Uint32()}[r.IntN(2)])
+		}
 		if r.IntN(3) == 0 {
 			// (Of the mana not to report, at 2251 of the player.)
 			ud := cmemAt(unsafe.Pointer(uintptr(u.u32(748))), 280)
@@ -104,5 +117,5 @@ func TestNetReportItems(t *testing.T) {
 		}
 		res = append(res, ret, flag.u32(0), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "ac6db9ee28ab95f44e4d7fcad6307aef95999321", hashResults(res...))
+	require.Equal(t, "c0c04fc8de2b67fd50b70abcc0f9692169e5bde7", hashResults(res...))
 }
