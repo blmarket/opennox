@@ -101,7 +101,13 @@ func TestStaminaMovesUsers(t *testing.T) {
 				res = append(res, wd.u32(96))
 			}
 		case 1:
-			ret = ctest_nox_xxx_playerConfusedGetDirection_4F7A40(o.ptr(0))
+			// (Of the directions of all the sums, of -60 to 60 of sways.)
+			var dirs []int32
+			for v := -64; v < 320; v++ {
+				o.set16(126, uint16(v))
+				dirs = append(dirs, ctest_nox_xxx_playerConfusedGetDirection_4F7A40(o.ptr(0)))
+			}
+			ret = dirs
 		case 2:
 			// The tracked objects (of a list of items, of objects at 4 and nexts at 8, ending in
 			// the first or none) of a player.
@@ -234,5 +240,5 @@ func TestStaminaMovesUsers(t *testing.T) {
 		// (The data, but its pointers at 104 and 276.)
 		res = append(res, ret, ud.clone()[:104], ud.clone()[108:276], ud.clone()[280:], net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "48596d72846005cddc4b0aba49c946c7352e8a83", hashResults(res...))
+	require.Equal(t, "48584463cd4859acaf2f65bf35183d18c020ecb7", hashResults(res...))
 }
