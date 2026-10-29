@@ -8,7 +8,7 @@ int sub_5099B0();
 void nox_server_checkVictory_509A60();
 void sub_509C30(nox_playerInfo* pl);
 int* sub_509CB0();
-int sub_509CF0(const char* a1, char a2, int a3);
+int sub_509CF0(char* a1, char a2, int a3);
 int sub_509D80(int a1);
 int nox_xxx_xferDirectionToAngle_509E00(uint32_t* a1);
 int nox_xxx_xferIndexedDirection_509E20(int a1, int2* a2);

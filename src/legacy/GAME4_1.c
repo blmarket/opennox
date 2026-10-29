@@ -237,40 +237,6 @@ void sub_509C30(nox_playerInfo* pl) {
 	sub_4257F0(getMemIntPtr(0x5D4594, 1599676), v1);
 }
 
-//----- (00509CF0) --------------------------------------------------------
-int sub_509CF0(const char* a1, char a2, int a3) {
-	nox_playerName_list_item_t* v3; // edi
-
-	v3 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1599676));
-	if (!v3) {
-		return 1;
-	}
-	while (strcmp(v3->name, a1) || a2 == v3->playerClass && a3 == v3->field_24) {
-		v3 = nox_common_list_getNextSafe_4258A0(v3);
-		if (!v3) {
-			return 1;
-		}
-	}
-	return 0;
-}
-
-//----- (00509D80) --------------------------------------------------------
-int sub_509D80(int a1) {
-	nox_playerName_list_item_t* v1; // edi
-
-	v1 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1599676));
-	if (!v1) {
-		return 0;
-	}
-	while (strcmp(v1->name, (const char*)(a1 + 2096))) {
-		v1 = nox_common_list_getNextSafe_4258A0(v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (00509E00) --------------------------------------------------------
 int nox_xxx_xferDirectionToAngle_509E00(uint32_t* a1) {
 	return *getMemU32Ptr(0x587000, 230072 + 4 * (*a1 + 3 * a1[1]));
@@ -1633,27 +1599,6 @@ nox_trade_item_t* nox_xxx_addItemToShopSession_50EE00(nox_trade_session_t* a1, f
 	return result;
 }
 
-//----- (0050EEC0) --------------------------------------------------------
-int sub_50EEC0(nox_trade_item_t* a1) {
-	int v1;            // ecx
-	int v2;            // eax
-	unsigned char* v3; // edx
-
-	v1 = 16781312;
-	v2 = 255;
-	v3 = getMemAt(0x581450, 10308);
-	do {
-		if (*(uint32_t*)((int)a1->item + 8) & v1 &&
-			(!*(uint32_t*)v3 || *(uint32_t*)v3 & *(uint32_t*)((int)a1->item + 12))) {
-			break;
-		}
-		v1 = *((uint32_t*)v3 + 1);
-		v3 += 8;
-		--v2;
-	} while (v1);
-	return a1->cost | (v2 << 24);
-}
-
 //----- (0050F3A0) --------------------------------------------------------
 void sub_50F3A0(nox_trade_session_t* a1) {
 	nox_trade_item_t* i; // edi
@@ -2433,40 +2378,6 @@ int nox_xxx_updateObjectsVelocity_5118A0(float step) {
 		}
 		result = sub_537750(j);
 	}
-	return result;
-}
-
-//----- (00511D70) --------------------------------------------------------
-int nox_xxx_scriptPrepareFoundUnit_511D70(nox_object_t* obj) {
-	int a1 = obj;
-	int* v1;    // eax
-	int v2;     // esi
-	int result; // eax
-	int v4;     // [esp-8h] [ebp-8h]
-
-	v1 = (int*)sub_511DC0();
-	if (v1) {
-		*v1 = a1;
-		result = sub_511CB0(getMemAt(0x5D4594, 2386820), (int)v1);
-	} else {
-		v2 = *getMemU32Ptr(0x5D4594, 2386824);
-		v4 = *getMemU32Ptr(0x5D4594, 2386824);
-		**(uint32_t**)getMemAt(0x5D4594, 2386824) = a1;
-		sub_511CE0(getMemAt(0x5D4594, 2386820), v4);
-		result = sub_511CB0(getMemAt(0x5D4594, 2386820), v2);
-	}
-	return result;
-}
-
-//----- (00511DC0) --------------------------------------------------------
-int sub_511DC0() {
-	int result; // eax
-
-	result = *getMemU32Ptr(0x5D4594, 2386620);
-	if (!*getMemU32Ptr(0x5D4594, 2386620)) {
-		return 0;
-	}
-	*getMemU32Ptr(0x5D4594, 2386620) = *(uint32_t*)(*getMemU32Ptr(0x5D4594, 2386620) + 8);
 	return result;
 }
 
@@ -3885,29 +3796,6 @@ float2* sub_51D3F0(float2* a1, float2* a2) {
 		}
 	}
 	return result;
-}
-
-//----- (0051D540) --------------------------------------------------------
-int nox_xxx_tileCheckImage_51D540(int a1) {
-	int result; // eax
-
-	if (a1 < 0 || a1 >= 176) {
-		*getMemU32Ptr(0x973F18, 35912) = 0;
-		result = 0;
-	} else {
-		*getMemU32Ptr(0x973F18, 35912) = a1;
-		result = 1;
-	}
-	return result;
-}
-
-//----- (0051D5C0) --------------------------------------------------------
-int nox_xxx_tile_51D5C0(int a1) {
-	if (a1 != 1 && a1) {
-		return 0;
-	}
-	*getMemU32Ptr(0x973F18, 35916) = a1;
-	return 1;
 }
 
 //----- (0051D5E0) --------------------------------------------------------

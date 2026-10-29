@@ -235,7 +235,7 @@ func Nox_xxx_unitAdjustHP_4EE460(a1 *server.Object, a2 int) {
 	C.nox_xxx_unitAdjustHP_4EE460(asObjectC(a1), C.int(a2))
 }
 func Sub_509CF0(a1 *byte, a2 player.Class, a3 uint32) int {
-	return int(C.sub_509CF0((*C.char)(unsafe.Pointer(a1)), C.char(a2), C.int(a3)))
+	return int(sub_509CF0((*C.char)(unsafe.Pointer(a1)), C.char(a2), C.int(a3)))
 }
 func Sub_4D79C0(a1 *server.Object) {
 	C.sub_4D79C0(asObjectC(a1))
