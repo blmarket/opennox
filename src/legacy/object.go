@@ -14,7 +14,6 @@ int nox_objectDropAudEvent_4EE2F0(nox_object_t* a1, nox_object_t* a2, float2* a3
 void nox_xxx_script_forcedialog_548CD0(nox_object_t* a1, nox_object_t* a2);
 wchar2_t* sub_4E39F0_obj_db(nox_object_t* a1);
 void nox_xxx_scriptDialog_548D30(nox_object_t* a1, char a2);
-void nox_server_scriptFleeFrom_515F70(nox_object_t* a1, void* a2);
 void nox_xxx_monsterActionMelee_515A30(nox_object_t* a1, float2* a2);
 void nox_xxx_monsterMissileAttack_515B80(nox_object_t* a1p, float2* a2);
 */
@@ -434,7 +433,7 @@ func Nox_xxx_unitRaise_4E46F0(a1 *server.Object, a2 float32) {
 	C.nox_xxx_unitRaise_4E46F0(asObjectC(a1), C.float(a2))
 }
 func Nox_xxx_objectSetOff_4E7600(a1 *server.Object) {
-	C.nox_xxx_objectSetOff_4E7600(asObjectC(a1))
+	nox_xxx_objectSetOff_4E7600(asObjectC(a1))
 }
 func Nox_xxx_objectSetOn_4E75B0(a1 *server.Object) {
 	C.nox_xxx_objectSetOn_4E75B0(asObjectC(a1))
@@ -487,7 +486,7 @@ func Nox_server_scriptFleeFrom_515F70(obj, targ *server.Object, df int) {
 	defer free()
 	p.Targ = asObjectC(targ)
 	p.Dt = int32(df)
-	C.nox_server_scriptFleeFrom_515F70(asObjectC(obj), unsafe.Pointer(p))
+	nox_server_scriptFleeFrom_515F70(asObjectC(obj), unsafe.Pointer(p))
 }
 func Nox_xxx_monsterGoPatrol_515680(obj *server.Object, p1, p2 types.Pointf, dist float32) {
 	p, free := alloc.New(struct {

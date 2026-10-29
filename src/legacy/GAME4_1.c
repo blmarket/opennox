@@ -2472,42 +2472,6 @@ void nox_xxx_mobSetFightTarg_515D30(nox_object_t* a1p, nox_object_t* a2p) {
 	}
 }
 
-//----- (00515F70) --------------------------------------------------------
-void nox_server_scriptFleeFrom_515F70(nox_object_t* a1p, void* a2p) {
-	int a1 = a1p;
-	uint32_t* a2 = a2p;
-	int v2;  // eax
-	int* v3; // eax
-	int* v4; // eax
-	int* v5; // eax
-	int v6;  // edx
-	int v7;  // edx
-
-	if (a1) {
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			v2 = *(uint32_t*)(a1 + 16);
-			if ((v2 & 0x8000) == 0 && !nox_xxx_checkMobAction_50A0D0(a1, 24)) {
-				v3 = nox_xxx_monsterPushAction_50A260(a1, 32);
-				if (v3) {
-					v3[1] = 24;
-				}
-				v4 = nox_xxx_monsterPushAction_50A260(a1, 41);
-				if (v4) {
-					v4[1] = gameFrame() + a2[1];
-				}
-				v5 = nox_xxx_monsterPushAction_50A260(a1, 24);
-				if (v5) {
-					v6 = *a2;
-					v5[1] = *(uint32_t*)(*a2 + 56);
-					v7 = *(uint32_t*)(v6 + 60);
-					v5[3] = 0;
-					v5[2] = v7;
-				}
-			}
-		}
-	}
-}
-
 //----- (00516570) --------------------------------------------------------
 extern uint32_t nox_gameDisableMapDraw_5d4594_2650672;
 //----- (00516D00) --------------------------------------------------------

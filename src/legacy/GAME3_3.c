@@ -1743,28 +1743,6 @@ char nox_xxx_objectSetOn_4E75B0(nox_object_t* obj) {
 	return v2;
 }
 
-//----- (004E7600) --------------------------------------------------------
-int nox_xxx_objectSetOff_4E7600(nox_object_t* obj) {
-	int a1 = obj;
-	int v1;     // eax
-	int result; // eax
-
-	if (*(uint32_t*)(a1 + 16) & 0x1000000) {
-		v1 = *(uint32_t*)(a1 + 8);
-		if (v1 & 0x4000) {
-			nox_xxx_aud_501960(236, a1, 0, 0);
-		}
-	}
-	nox_xxx_unitSetOnOff_4E4670(a1, 0);
-	result = *(uint32_t*)(a1 + 8);
-	if (result & 0x10042000) {
-		result = *(uint32_t*)(a1 + 16);
-		LOBYTE(result) = result | 0x40;
-		*(uint32_t*)(a1 + 16) = result;
-	}
-	return result;
-}
-
 //----- (004E79C0) --------------------------------------------------------
 int sub_50B510();
 char nox_xxx_unitFreeze_4E79C0(nox_object_t* obj, int a2) {
