@@ -18,6 +18,13 @@ func TestMapgenTilesCorners(t *testing.T) {
 	vari := cvar(ctestvar_dword_5d4594_3835348()).restored(t)
 	sub := cvar(ctestvar_dword_5d4594_3835352()).restored(t)
 	s := newTestServer(t)
+	// (And the rows 125 and 126 of the grid, of the corners of its end.)
+	rows := append(testMems{}, m.cells...)
+	for _, x := range []int{125, 126} {
+		row := newCmem(t, 44*128)
+		m.rows.setPtr(4*x, row)
+		rows = append(rows, row)
+	}
 	var res []any
 	for seed := uint64(0); seed < 1500; seed++ {
 		r := newTestRand(seed)
@@ -49,10 +56,10 @@ func TestMapgenTilesCorners(t *testing.T) {
 		// A cell (of the rows 1 to 4 of the grid of the tests, and its neighbors), or of the ends.
 		x, y := int32(2+r.IntN(3)), int32(2+r.IntN(4))
 		if r.IntN(6) == 0 {
-			x = []int32{-1, 0, 1, 127, 128}[r.IntN(5)]
+			x = []int32{-1, 0, 1, 126, 127, 128}[r.IntN(6)]
 		}
 		if r.IntN(6) == 0 {
-			y = []int32{-1, 0, 1, 127, 128}[r.IntN(5)]
+			y = []int32{-1, 0, 1, 125, 126, 127, 128}[r.IntN(7)]
 		}
 		// (Of the sides of the corner, by 46.)
 		a3, a4 := int32(r.IntN(48)), int32(r.IntN(48))
@@ -60,8 +67,20 @@ func TestMapgenTilesCorners(t *testing.T) {
 			a4 = 46 - a3 + int32(r.IntN(3)) - 1
 		}
 		res = append(res, ctest_sub_51D9C0(x, y, a3, a4, a5p), m.words(a5))
+		// (Of the cells of the ends of the rows, of their pointers to the tiles as refs.)
+		refs := testMems{m.pool, a5}
+		for _, row := range rows {
+			for off := 44 * 120; off < len(row); off += 4 {
+				res = append(res, refs.ref(row.u32(off)))
+			}
+		}
+		for _, row := range rows[5:] {
+			for i := range row {
+				row[i] = 0
+			}
+		}
 	}
-	require.Equal(t, "2a8d66dfc2325a3f52bc0513080aa8b8db95352b", hashResults(res...))
+	require.Equal(t, "44799af6991912d180aafb9405d8ae81ee50fae9", hashResults(res...))
 }
 
 func TestUseByNetCode(t *testing.T) {
