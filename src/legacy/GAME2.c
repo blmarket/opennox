@@ -5031,16 +5031,6 @@ int nox_xxx_clientSendSpell_45DB20(char* a1, int a2, char a3) {
 	return result;
 }
 
-//----- (0045DB90) --------------------------------------------------------
-int sub_45DB90() {
-	int result; // eax
-
-	result = 0;
-	memset(getMemAt(0x5D4594, 1049544), 0, 0x88u);
-	*getMemU8Ptr(0x5D4594, 1049680) = 0;
-	return result;
-}
-
 //----- (0045DBB0) --------------------------------------------------------
 void nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
 	if (*getMemU32Ptr(0x5D4594, 1047916)) {

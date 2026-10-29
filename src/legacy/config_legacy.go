@@ -7,7 +7,6 @@ package legacy
 #include "GAME3_2.h"
 
 void sub_409FB0_settings(short a1, unsigned short a2);
-int sub_489FF0(int a1, int a2, const void* a3);
 */
 import "C"
 import "unsafe"
@@ -52,7 +51,7 @@ func Sub_4D0DC0(a1 uint32, a2 int) {
 	sub_4D0DC0(C.int(a1), C.int(a2))
 }
 func Sub_489FF0(a1 int, a2 int, a3 unsafe.Pointer) {
-	C.sub_489FF0(C.int(a1), C.int(a2), a3)
+	sub_489FF0(C.int(a1), C.int(a2), a3)
 }
 func Sub_4D0DE0(a1 uint32) int {
 	return int(C.sub_4D0DE0(C.int(a1)))

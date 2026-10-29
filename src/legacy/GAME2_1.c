@@ -2037,16 +2037,6 @@ void nox_client_invAlterWeapon_4672C0() { // Switch onto secondary weapon
 }
 // 467323: variable 'v2' is possibly undefined
 
-//----- (004673F0) --------------------------------------------------------
-int sub_4673F0(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 1062580) = a1;
-	*getMemU32Ptr(0x5D4594, 1062584) = a2;
-	return result;
-}
-
 //----- (00467470) --------------------------------------------------------
 int sub_467470(int a1, float a2) {
 	int result; // eax
@@ -2372,17 +2362,6 @@ int sub_467CD0() {
 		nox_xxx_wndClearCaptureMain_46ADE0(v6);
 	}
 	return v0;
-}
-
-//----- (00469B90) --------------------------------------------------------
-int sub_469B90(int* a1) {
-	int result; // eax
-
-	*getMemU32Ptr(0x587000, 142296) = *a1;
-	*getMemU32Ptr(0x587000, 142300) = a1[1];
-	result = a1[2];
-	*getMemU32Ptr(0x587000, 142304) = a1[2];
-	return result;
 }
 
 //----- (0046A4B0) --------------------------------------------------------
@@ -3285,17 +3264,6 @@ char sub_470650(char a1, short a2) {
 	} else {
 		*getMemU16Ptr(0x5D4594, 1090132) = 0;
 	}
-	return result;
-}
-
-//----- (00470680) --------------------------------------------------------
-int sub_470680() {
-	int result; // eax
-
-	result = 0;
-	*getMemU16Ptr(0x5D4594, 1090128) = 0;
-	*getMemU16Ptr(0x5D4594, 1090130) = 0;
-	*getMemU16Ptr(0x5D4594, 1090132) = 0;
 	return result;
 }
 
@@ -4539,16 +4507,6 @@ char* sub_473930() {
 	*getMemU32Ptr(0x5D4594, 1096456) = nox_xxx_gLoadAnim_42FA20("ConfusedBirdies");
 	result = nox_xxx_gLoadAnim_42FA20("SphericalShieldAnim");
 	*getMemU32Ptr(0x5D4594, 1096460) = result;
-	return result;
-}
-
-//----- (00473960) --------------------------------------------------------
-int sub_473960() {
-	int result; // eax
-
-	result = 0;
-	*getMemU32Ptr(0x5D4594, 1096456) = 0;
-	*getMemU32Ptr(0x5D4594, 1096460) = 0;
 	return result;
 }
 

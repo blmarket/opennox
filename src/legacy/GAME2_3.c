@@ -1624,23 +1624,6 @@ char* sub_494FF0() {
 	return (char*)getMemAt(0x5D4594, 1200916 + 16 * v0);
 }
 
-//----- (00495020) --------------------------------------------------------
-char* sub_495020(int a1) {
-	int v1;            // eax
-	unsigned char* v2; // ecx
-
-	v1 = 0;
-	v2 = getMemAt(0x5D4594, 1200916);
-	while (!*((uint32_t*)v2 + 3) || *(uint32_t*)v2 != a1) {
-		v2 += 16;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x5D4594, 1201428)) {
-			return 0;
-		}
-	}
-	return (char*)getMemAt(0x5D4594, 1200916 + 16 * v1);
-}
-
 //----- (00495060) --------------------------------------------------------
 int sub_495060(int a1, short a2, short a3) {
 	unsigned char* v3; // eax
@@ -1665,30 +1648,6 @@ int sub_495060(int a1, short a2, short a3) {
 	return 0;
 }
 
-//----- (004950C0) --------------------------------------------------------
-int sub_4950C0(int a1) {
-	char* v1; // eax
-
-	v1 = sub_495020(a1);
-	if (!v1) {
-		return 0;
-	}
-	*((uint32_t*)v1 + 3) = 0;
-	return 1;
-}
-
-//----- (004950F0) --------------------------------------------------------
-int sub_4950F0(int a1, char a2) {
-	char* v2; // eax
-
-	v2 = sub_495020(a1);
-	if (!v2) {
-		return 0;
-	}
-	v2[4] = a2;
-	return 1;
-}
-
 //----- (00495120) --------------------------------------------------------
 int sub_495120(int a1, short a2, short a3) {
 	char* v3; // eax
@@ -1699,18 +1658,6 @@ int sub_495120(int a1, short a2, short a3) {
 	}
 	*((uint16_t*)v3 + 3) = a2;
 	*((uint16_t*)v3 + 4) = a3;
-	return 1;
-}
-
-//----- (00495150) --------------------------------------------------------
-int sub_495150(int a1, short a2) {
-	char* v2; // eax
-
-	v2 = sub_495020(a1);
-	if (!v2) {
-		return 0;
-	}
-	*((uint16_t*)v2 + 3) = a2;
 	return 1;
 }
 

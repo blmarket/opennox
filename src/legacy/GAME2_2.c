@@ -5175,13 +5175,3 @@ int sub_489FB0() {
 	return result;
 }
 
-//----- (00489FF0) --------------------------------------------------------
-int sub_489FF0(int a1, int a2, const void* a3) {
-	int result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1193372 + 4 * a1) = a2;
-	result = 11 * a1;
-	memcpy(getMemAt(0x5D4594, 1193388 + 44 * a1), a3, 0x2Cu);
-	return result;
-}
-

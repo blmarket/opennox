@@ -389,7 +389,7 @@ func Sub_445450() {
 	sub_445450()
 }
 func Sub_45DB90() {
-	C.sub_45DB90()
+	sub_45DB90()
 }
 func Nox_xxx_initTime_435570() {
 	C.nox_xxx_initTime_435570()
