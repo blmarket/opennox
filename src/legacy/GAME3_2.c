@@ -676,27 +676,6 @@ int nox_xxx_mapValidateMB_4CF470(char* a1, int a2) {
 	return v2;
 }
 
-//----- (004CFC30) --------------------------------------------------------
-void nox_xxx_mapFindCrown_4CFC30() {
-	int v0; // esi
-	int v1; // edi
-
-	if (!*getMemU32Ptr(0x5D4594, 1523076)) {
-		*getMemU32Ptr(0x5D4594, 1523076) = nox_xxx_getNameId_4E3AA0("Crown");
-	}
-	v0 = nox_server_getFirstObject_4DA790();
-	if (v0) {
-		do {
-			v1 = nox_server_getNextObject_4DA7A0(v0);
-			if (*(unsigned short*)(v0 + 4) == *getMemU32Ptr(0x5D4594, 1523076)) {
-				nox_xxx_delayedDeleteObject_4E5CC0(v0);
-				sub_4EC6A0(v0);
-			}
-			v0 = v1;
-		} while (v1);
-	}
-}
-
 //----- (004D0010) --------------------------------------------------------
 void* nox_objectTypeGetXfer(char* id);
 int nox_xxx_interesting_xfer_4D0010(uint32_t* a1, int a2) {
@@ -1101,27 +1080,6 @@ void sub_4D1210(int a1) {
 			nox_common_list_append_4258E0((int)getMemAt(0x5D4594, 1548492), v3);
 		}
 	}
-}
-
-//----- (004D1250) --------------------------------------------------------
-int* sub_4D1250(int a1) {
-	int* result;                    // eax
-	nox_playerInfo_list_item_t* v2; // esi
-
-	result = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1548492));
-	v2 = result;
-	if (result) {
-		while (v2->player->playerInd != a1) {
-			result = nox_common_list_getNextSafe_4258A0(v2);
-			v2 = result;
-			if (!result) {
-				return result;
-			}
-		}
-		nox_common_list_remove_425920((uint32_t**)v2);
-		free(v2);
-	}
-	return result;
 }
 
 //----- (004D23C0) --------------------------------------------------------
@@ -2713,45 +2671,6 @@ int sub_4D6770(int a1) {
 		} while (v3);
 	}
 	return nox_xxx_netSendPacket1_4E5390(a1, (int)v7, 90, 0, 1);
-}
-
-//----- (004D6880) --------------------------------------------------------
-int sub_4D6880(int a1, int a2) {
-	char v3[69]; // [esp+8h] [ebp-48h]
-
-	memset(v3, 0, 0x44u);
-	v3[68] = 0;
-	v3[0] = -16;
-	v3[1] = 13;
-	if (a2) {
-		v3[4] |= 1u;
-	}
-	if (sub_51A950()) {
-		v3[4] |= 2u;
-	}
-	*(uint16_t*)&v3[2] = nox_game_getQuestStage_4E3CC0();
-	nox_server_currentMapGetFilename_409B30();
-	strcpy(&v3[5], sub_4D6940());
-	nox_server_currentMapGetFilename_409B30();
-	strcpy(&v3[37], sub_4D6950());
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v3, 69, 0, 1);
-}
-
-//----- (004D6960) --------------------------------------------------------
-int nox_game_sendQuestStage_4D6960(int a1) {
-	char v2[69] = {0};
-	v2[0] = -16;
-	v2[1] = 14;
-	v2[4] = 0;
-	if (sub_51A950()) {
-		v2[4] |= 2u;
-	}
-	*(uint16_t*)&v2[2] = nox_game_getQuestStage_4E3CC0();
-	nox_server_currentMapGetFilename_409B30();
-	strcpy(&v2[5], sub_4D6940());
-	nox_server_currentMapGetFilename_409B30();
-	strcpy(&v2[37], sub_4D6950());
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v2, 69, 0, 1);
 }
 
 //----- (004D7150) --------------------------------------------------------

@@ -195,7 +195,7 @@ func Sub_4D6770(a1 ntype.PlayerInd) {
 	C.sub_4D6770(C.int(a1))
 }
 func Sub_4D6880(a1 int, a2 int) {
-	C.sub_4D6880(C.int(a1), C.int(a2))
+	sub_4D6880(C.int(a1), C.int(a2))
 }
 func Sub_4D60B0() {
 	sub_4D60B0()
@@ -426,7 +426,7 @@ func Sub_456050() {
 	C.sub_456050()
 }
 func Nox_xxx_mapFindCrown_4CFC30() {
-	C.nox_xxx_mapFindCrown_4CFC30()
+	nox_xxx_mapFindCrown_4CFC30()
 }
 func Nox_xxx_mapInfoSetCapflag_417EA0() int {
 	return int(C.nox_xxx_mapInfoSetCapflag_417EA0())
