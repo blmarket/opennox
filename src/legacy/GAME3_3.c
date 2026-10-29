@@ -1337,55 +1337,6 @@ LABEL_9:
 	return result;
 }
 
-//----- (004E4ED0) --------------------------------------------------------
-int sub_4E4ED0() {
-	int result; // eax
-
-	result = 0;
-	memset(getMemAt(0x5D4594, 1565524), 0, 0x40u);
-	return result;
-}
-
-//----- (004E4EF0) --------------------------------------------------------
-int sub_4E4EF0() {
-	unsigned char* v0; // esi
-	int v1;            // edi
-	int result;        // eax
-
-	v0 = getMemAt(0x5D4594, 1565124);
-	memset(getMemAt(0x5D4594, 1565124), 0, 384);
-	v1 = 0;
-	do {
-		v0[1] = 2;
-		*v0 = 1;
-		v0[2] = nox_xxx_rateGet_40A6C0();
-		result = sub_4E4E50(v1);
-		v0 += 12;
-		++v1;
-	} while ((int)v0 < (int)getMemAt(0x5D4594, 1565508));
-	return result;
-}
-
-//----- (004E4F30) --------------------------------------------------------
-int sub_4E4F30(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU16Ptr(0x5D4594, 1565524 + 2 * a1) = 0;
-	return result;
-}
-
-//----- (004E4F40) --------------------------------------------------------
-int nox_xxx_playerResetImportantCtr_4E4F40(int a1) {
-	int v1; // esi
-
-	v1 = 12 * a1;
-	*getMemU8Ptr(0x5D4594, 1565125 + v1) = 2;
-	*getMemU8Ptr(0x5D4594, 1565124 + v1) = 1;
-	*getMemU8Ptr(0x5D4594, 1565126 + v1) = nox_xxx_rateGet_40A6C0();
-	return sub_4E4E50(a1);
-}
-
 // 4E5AB0: using guessed type void  nullsub_24(uint32_t);
 
 //----- (004E53C0) --------------------------------------------------------
@@ -2298,18 +2249,6 @@ int sub_4E81D0(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (004E82C0) --------------------------------------------------------
-int sub_4E82C0(unsigned char a1, char a2, char a3, short a4) {
-	int v4; // eax
-
-	v4 = 6 * a1;
-	*getMemU8Ptr(0x5D4594, 1567740 + v4) = a1;
-	*getMemU8Ptr(0x5D4594, 1567741 + v4) = a3;
-	*getMemU8Ptr(0x5D4594, 1567742 + v4) = a2;
-	*getMemU16Ptr(0x5D4594, 1567744 + v4) = a4;
-	return nox_xxx_netSendFlagStatus_4D95A0(255, a1, a2, a3, a4);
-}
-
 //----- (004E8310) --------------------------------------------------------
 char* sub_4E8310() { return (char*)getMemAt(0x5D4594, 1567736); }
 
@@ -2329,12 +2268,6 @@ void nox_xxx_fnFindCloseDoors_4E8340(float* a1, int a2) {
 			}
 		}
 	}
-}
-
-//----- (004E8390) --------------------------------------------------------
-int sub_4E8390(int a1) {
-	*(uint8_t*)(*(uint32_t*)(a1 + 748) + 48) = 1;
-	return sub_4D6A20(255, a1);
 }
 
 int nox_objectCollideDefault(int a1, int a2, float* a3) {
@@ -5996,22 +5929,6 @@ void nox_xxx_unitAdjustHP_4EE460(nox_object_t* unitp, int dv) {
 		nox_xxx_unitSetHP_4E4560(unit, val);
 		if (*(uint8_t*)(unit + 8) & 2) {
 			nox_xxx_mobInformOwnerHP_4EE4C0(unit);
-		}
-	}
-}
-
-//----- (004EE4C0) --------------------------------------------------------
-void nox_xxx_mobInformOwnerHP_4EE4C0(nox_object_t* obj) {
-	uint32_t* a1 = obj;
-	int v1; // eax
-
-	if (a1) {
-		v1 = a1[127];
-		if (v1) {
-			if (*(uint8_t*)(v1 + 8) & 4) {
-				nox_xxx_netReportUnitCurrentHP_4D8620(
-					*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(v1 + 748) + 276) + 2064), a1);
-			}
 		}
 	}
 }

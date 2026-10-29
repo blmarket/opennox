@@ -122,7 +122,7 @@ func Nox_xxx_getRandomName_4358A0() string {
 	return GoString(C.nox_xxx_getRandomName_4358A0())
 }
 func Sub_4E4EF0() {
-	C.sub_4E4EF0()
+	sub_4E4EF0()
 }
 func Sub_48D740() {
 	sub_48D740()

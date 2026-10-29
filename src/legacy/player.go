@@ -246,7 +246,7 @@ func Nox_xxx_playerUnsetStatus_417530(p *server.Player, a2 int) {
 }
 
 func Nox_xxx_playerResetImportantCtr_4E4F40(v ntype.PlayerInd) {
-	C.nox_xxx_playerResetImportantCtr_4E4F40(C.int(v))
+	nox_xxx_playerResetImportantCtr_4E4F40(C.int(v))
 }
 
 func Get_dword_5d4594_1046492() int {

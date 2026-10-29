@@ -333,7 +333,7 @@ func Sub_56F1C0() {
 	C.sub_56F1C0()
 }
 func Sub_4E4ED0() {
-	C.sub_4E4ED0()
+	sub_4E4ED0()
 }
 func Nox_motd_4463E0(a1 int) {
 	C.nox_motd_4463E0(C.int(a1))
