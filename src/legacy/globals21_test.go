@@ -133,7 +133,17 @@ func TestTradeSessionsFree(t *testing.T) {
 		}
 		alive := s.Objs.Alive
 		mems := append(append(testMems{}, sessions...), items...)
-		switch op := r.IntN(3); {
+		switch op := r.IntN(4); {
+		case op == 3:
+			// The session (or none) of a player, freed.
+			a1 := r.IntN(32)
+			if len(sessions) > 0 && r.IntN(4) != 0 {
+				shops.setPtr(4*a1, sessions[r.IntN(len(sessions))])
+			} else {
+				shops.set32(4*a1, 0)
+			}
+			ctest_sub_510E20(int32(a1))
+			res = append(res, shops.clone())
 		case op == 2:
 			p := ctest_nox_xxx_createShopStruct_50E870()
 			res = append(res, p == nil)
@@ -157,7 +167,7 @@ func TestTradeSessionsFree(t *testing.T) {
 		res = append(res, refs.ref(head.u32(0)), s.Objs.Alive-alive, wordsRefs(mems, refs))
 		res = append(res, freeOrder(sh, sessions), freeOrder(ih, items), objs.dead())
 	}
-	require.Equal(t, "c60cc2d0caf21996878f737324dc746016a248b0", hashResults(res...))
+	require.Equal(t, "359c9ab286fc05f7bd64b371eb4b9de5ee578cb7", hashResults(res...))
 }
 
 func TestUnitsListRemove(t *testing.T) {
