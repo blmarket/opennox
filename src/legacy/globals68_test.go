@@ -43,7 +43,8 @@ func TestStaminaMovesUsers(t *testing.T) {
 		o.set32(8, []uint32{0, 2, 4, 6, r.Uint32()}[r.IntN(5)])
 		o.set32(16, []uint32{0, 0x20, r.Uint32()}[r.IntN(3)])
 		o.set32(36, r.Uint32())
-		o.set16(126, uint16(r.IntN(256)))
+		// (Of directions of 0 to 255, and others: of all the sums, of -1 and 256.)
+		o.set16(126, []uint16{uint16(r.IntN(256)), uint16(r.IntN(80)), uint16(r.Uint32())}[r.IntN(3)])
 		o.set32(340, []uint32{0, 1 << 3, 1 << 5, 1 << 25, r.Uint32()}[r.IntN(5)])
 		for i := 408; i < 440; i++ {
 			o[i] = uint8(r.IntN(4))
@@ -57,11 +58,11 @@ func TestStaminaMovesUsers(t *testing.T) {
 		ud.setPtr(276, pi)
 		ud.set8(88, uint8([]int{0, 1, 2}[r.IntN(3)]))
 		ud.set32(104, 0)
-		var wd cmem
+		var w, wd cmem
 		if r.IntN(2) == 0 {
-			w := newObject(t)
+			w = newObject(t)
 			w.set32(8, []uint32{0, 0x1000000, r.Uint32()}[r.IntN(3)])
-			w.set32(12, []uint32{0, 8, 0x200000, 0x200008, r.Uint32()}[r.IntN(5)])
+			w.set32(12, []uint32{0, 1, 8, 0x200000, 0x200008, r.Uint32()}[r.IntN(6)])
 			wd = newCmem(t, 100)
 			wd.set32(96, r.Uint32())
 			w.setPtr(736, wd)
@@ -72,16 +73,30 @@ func TestStaminaMovesUsers(t *testing.T) {
 		var ret any
 		switch r.IntN(8) {
 		case 0:
-			// (A trap of a glyph at 76, or not, and of an owner at 16.)
-			tr := newCmem(t, 80)
+			// (A trap of a glyph at 76, or not, and of an owner at 16, of random words around.)
+			tr := newCmem(t, 84)
+			for i := range tr {
+				tr[i] = uint8(r.Uint32())
+			}
+			tr.set32(16, 0)
+			tr.set32(76, 0)
+			g := newObject(t)
 			if r.IntN(2) == 0 {
-				tr.setPtr(76, newObject(t))
+				tr.setPtr(76, g)
 			}
 			if r.IntN(4) != 0 {
 				tr.setPtr(16, o)
 			}
-			ctest_sub_52F1D0(tr.addr(0))
-			ret = len(testDeleted)
+			all := testMems{o, g, ud}
+			if w != nil {
+				all = append(all, w, wd)
+			}
+			v := ctest_sub_52F1D0(tr.addr(0))
+			var deleted []any
+			for _, p := range testDeleted {
+				deleted = append(deleted, exactRef(all, uint32(uintptr(p))))
+			}
+			ret = []any{exactRef(all, uint32(v)), deleted}
 			if wd != nil {
 				res = append(res, wd.u32(96))
 			}
@@ -184,12 +199,15 @@ func TestStaminaMovesUsers(t *testing.T) {
 			copy(head, make([]byte, 12))
 		default:
 			// An object, of an owner at 520 (of a chain of owners at 508, to a player or not).
+			// (Of random words around the owner.)
 			a := newObject(t)
+			a.set32(516, r.Uint32())
+			a.set32(524, r.Uint32())
 			var chain testMems
 			for i, n := 0, r.IntN(3); i < n; i++ {
 				c := newObject(t)
-				c.set32(8, []uint32{0, 2, 4}[r.IntN(3)])
-				c.set32(16, []uint32{0, 0x20}[r.IntN(2)])
+				c.set32(8, []uint32{0, 1, 2, 4}[r.IntN(4)])
+				c.set32(16, []uint32{0, 1, 0x20}[r.IntN(3)])
 				cd := newCmem(t, 300)
 				cpi := newCmem(t, 3700)
 				cpi.set32(3680, []uint32{0, 1}[r.IntN(2)])
@@ -216,5 +234,5 @@ func TestStaminaMovesUsers(t *testing.T) {
 		// (The data, but its pointers at 104 and 276.)
 		res = append(res, ret, ud.clone()[:104], ud.clone()[108:276], ud.clone()[280:], net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "94a88d51a0ffaa808cc4904cd6d094850d990b60", hashResults(res...))
+	require.Equal(t, "48596d72846005cddc4b0aba49c946c7352e8a83", hashResults(res...))
 }
