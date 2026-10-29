@@ -22,6 +22,7 @@ func TestHurtSoundsSummonCancel(t *testing.T) {
 		net.cls.set32(0, uint32(uintptr(newTestClass(t, 416, 64))))
 		snd.evs = snd.evs[:0]
 		s.SetFrame([]uint32{0, 1, 100, 1000, r.Uint32()}[r.IntN(5)])
+		s.SetTickRate(uint32([]int{0, 1, 30, 60}[r.IntN(4)]))
 		// (Of a state of the random values, of the draws before.)
 		for i, n := 0, r.IntN(64); i < n; i++ {
 			s.Rand.Logic.IntClamp(0, 1)
@@ -59,5 +60,5 @@ func TestHurtSoundsSummonCancel(t *testing.T) {
 		}
 		res = append(res, ret, snd.take(testMems{a1}), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "1a99c8a8ac5034ef1b736871858d8fa093d361ba", hashResults(res...))
+	require.Equal(t, "645dc8087b2bbe9867f16c557c44846e83cf3f00", hashResults(res...))
 }
