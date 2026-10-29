@@ -1779,44 +1779,6 @@ char nox_xxx_unitFreeze_4E79C0(nox_object_t* obj, int a2) {
 	return v2;
 }
 
-//----- (004E7A60) --------------------------------------------------------
-char nox_xxx_unitUnFreeze_4E7A60(nox_object_t* obj, int a2) {
-	int a1 = obj;
-	int v2; // eax
-	int i;  // esi
-
-	v2 = *(uint32_t*)(a1 + 16);
-	if (v2 & 2) {
-		if (*(uint8_t*)(a1 + 8) & 4) {
-			LOBYTE(v2) = getMemByte(0x5D4594, 1567712);
-			if (*getMemU32Ptr(0x5D4594, 1567712) && !a2) {
-				return v2;
-			}
-			*getMemU32Ptr(0x5D4594, 1567712) = 0;
-			*(uint32_t*)(a1 + 16) &= 0xFFFFFFFD;
-			LOBYTE(v2) = nox_xxx_netReportPlrStatus_4D8270(a1);
-			for (i = *(uint32_t*)(a1 + 516); i; i = *(uint32_t*)(i + 512)) {
-				if (*(uint8_t*)(i + 8) & 2) {
-					v2 = *(uint32_t*)(i + 748);
-					if (*(uint8_t*)(v2 + 1440) & 0x80) {
-						LOBYTE(v2) = nox_xxx_unitUnFreeze_4E7A60(i, a2);
-					}
-				}
-			}
-		} else {
-			LOBYTE(v2) = v2 & 0xFD;
-			*(uint32_t*)(a1 + 16) = v2;
-		}
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			v2 = *(uint32_t*)(a1 + 16);
-			if ((v2 & 0x8000) == 0) {
-				LOBYTE(v2) = nox_xxx_monsterPopAction_50A160(a1);
-			}
-		}
-	}
-	return v2;
-}
-
 //----- (004E7B00) --------------------------------------------------------
 void nox_xxx_unitBecomePet_4E7B00(int a1, int a2) {
 	int v2; // ecx
