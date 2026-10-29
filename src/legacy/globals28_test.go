@@ -92,6 +92,8 @@ func TestNetReports(t *testing.T) {
 		net.reset(t, r)
 		rate.set32(0, uint32(1+r.IntN(3)))
 		u := testUnit(t, r)
+		// (Of the team, at 57, and its neighbors.)
+		u.set32(56, r.Uint32())
 		ua := u.addr(0)
 		if r.IntN(8) == 0 {
 			ua = 0
@@ -167,5 +169,5 @@ func TestNetReports(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "b6dbc5061c97ce6993d3210f7c00ae2de2c93929", hashResults(res...))
+	require.Equal(t, "fe7f51f823467946f74e5de1981ba7c8d90b5976", hashResults(res...))
 }
