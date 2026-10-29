@@ -20,6 +20,7 @@ type testScript struct {
 	noxScriptBase
 	stack []int32
 	objs  map[int]*server.Object
+	calls []testScriptCall
 }
 
 func (s *testScript) PushI32(v int32) { s.stack = append(s.stack, v) }
