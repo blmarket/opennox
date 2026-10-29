@@ -100,28 +100,6 @@ void sub_426060() {
 	}
 }
 
-//----- (004D0CF0) --------------------------------------------------------
-char* nox_xxx_getSomeMapName_4D0CF0() {
-	int v0; // eax
-	int v1; // eax
-	int v2; // edi
-	int v4; // esi
-
-	v0 = nox_common_gameFlags_getVal_40A5B0();
-	v1 = sub_4D0D50(v0);
-	v2 = *getMemU32Ptr(0x5D4594, 1548428 + 4 * v1);
-	if (!v2) {
-		return 0;
-	}
-	v4 = *getMemU32Ptr(0x5D4594, 1548452 + 4 * v1);
-	if (v4 > v2) {
-		*getMemU32Ptr(0x5D4594, 1548452 + 4 * v1) = 0;
-		v4 = 0;
-	}
-	*getMemU32Ptr(0x5D4594, 1548452 + 4 * v1) = (*getMemU32Ptr(0x5D4594, 1548452 + 4 * v1) + 1) % v2;
-	return (char*)getMemAt(0x5D4594, 1529228 + 128 * (v4 + 20 * v1 + 5 * v1));
-}
-
 //----- (004D2160) --------------------------------------------------------
 void sub_4D2160() {
 	char* result; // eax
@@ -566,29 +544,6 @@ int sub_4EDD70() {
 	return result;
 }
 
-//----- (004EF660) --------------------------------------------------------
-int sub_4EF660(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // esi
-	int i;  // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	*(uint32_t*)(v1 + 116) = 0;
-	*(uint32_t*)(v1 + 120) = 0;
-	*(uint32_t*)(v1 + 124) = 0;
-	*(uint32_t*)(v1 + 128) = 0;
-	*(uint32_t*)(v1 + 308) = 0;
-	for (i = 4796; i < 4816; *(uint32_t*)(*(uint32_t*)(v1 + 276) + i - 4) = 0) {
-		i += 4;
-	}
-	if (!nox_common_gameFlags_check_40A5C0(2048)) {
-		*(uint8_t*)(v1 + 244) = sub_4EF6F0(a1);
-	}
-	*(uint32_t*)(v1 + 264) = 0;
-	*(uint32_t*)(a1 + 520) = 0;
-	return sub_422140(*(uint32_t*)(v1 + 276));
-}
-
 //----- (004F1F20) --------------------------------------------------------
 void sub_4F1F20() {
 	int v0;       // ebp
@@ -662,13 +617,6 @@ void sub_4F1F20() {
 			}
 			v0 = v10;
 		} while (v10);
-	}
-}
-
-//----- (00500510) --------------------------------------------------------
-void sub_500510(const char* a1) {
-	if (a1) {
-		strcpy((char*)getMemAt(0x5D4594, 1570008), a1);
 	}
 }
 
@@ -853,15 +801,6 @@ void sub_51A1F0(int a1) {
 			v17 = v18;
 		} while (v18);
 	}
-}
-
-//----- (0051A920) --------------------------------------------------------
-int sub_51A920(int a1) {
-	int result; // eax
-
-	result = a1;
-	*getMemU32Ptr(0x5D4594, 2388660) = a1;
-	return result;
 }
 
 void nox_xxx_updateUnits_51B100_D() {

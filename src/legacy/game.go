@@ -44,10 +44,7 @@ void sub_4D22B0();
 void sub_4DBA30(int a1);
 int sub_48C980();
 void nox_console_sendSysOpPass_4409D0(wchar2_t* a1);
-char* nox_xxx_getSomeMapName_4D0CF0();
 int  nox_server_loadMapFile_4CF5F0(char* a1, int a2);
-int  sub_4EF660(nox_object_t* a1p);
-void  sub_500510(const char* a1);
 int nox_xxx_guiChatIconLoad_445650();
 int nox_xxx_loadGuides_427070();
 void sub_41CAC0(char* a1, void* a2);
@@ -338,7 +335,7 @@ func Nox_xxx_sMakeScorch_537AF0(pos types.Pointf, a2 int) {
 }
 
 func Nox_xxx_getSomeMapName_4D0CF0() string {
-	return GoString(C.nox_xxx_getSomeMapName_4D0CF0())
+	return GoString(nox_xxx_getSomeMapName_4D0CF0())
 }
 
 func Nox_server_gameSettingsUpdated_40A670() {
@@ -670,7 +667,7 @@ func Nox_xxx_mapFindPlayerStart_4F7AB0(a2 *server.Object) types.Pointf {
 	}
 }
 func Sub_500510(a1 string) {
-	C.sub_500510(internCStr(a1))
+	sub_500510(internCStr(a1))
 }
 func Nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 	nox_xxx_mapSwitchLevel_4D12E0_tileFree()
@@ -682,7 +679,7 @@ func Sub_57AAA0(a1 string, a2 *server.Settings2, a3 unsafe.Pointer) {
 	C.sub_57AAA0(internCStr(a1), (*C.char)(unsafe.Pointer(a2)), (*C.int)(a3))
 }
 func Sub_4EF660(a1 *server.Object) {
-	C.sub_4EF660(asObjectC(a1))
+	sub_4EF660(asObjectC(a1))
 }
 func Sub_4DBA30(a1 bool) {
 	C.sub_4DBA30(C.int(bool2int(a1)))

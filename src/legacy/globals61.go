@@ -1,0 +1,67 @@
+package legacy
+
+/*
+#include "defs.h"
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
+
+// Functions that copy names of the server, set the stage of quests, rotate the names of maps (of
+// the kinds of maps), and reset the units of players, ported to Go. They keep their C names and
+// signatures, for the C code that calls them.
+
+//export sub_500510
+func sub_500510(a1 *C.char) {
+	if a1 != nil {
+		C.strcpy((*C.char)(memmap.PtrOff(0x5D4594, 1570008)), a1)
+	}
+}
+
+//export sub_51A920
+func sub_51A920(a1 C.int) C.int {
+	*memmap.PtrUint32(0x5D4594, 2388660) = uint32(a1)
+	return a1
+}
+
+//export nox_xxx_getSomeMapName_4D0CF0
+func nox_xxx_getSomeMapName_4D0CF0() *C.char {
+	// The next of the names of maps (of 128 bytes, of 25 of each kind, at 1529228) of the kind of
+	// the game, of their count (at 1548428) and index (at 1548452), or nil.
+	kind := sub_4D0D50(C.int(nox_common_gameFlags_getVal_40A5B0()))
+	n := int32(memmap.Uint32(0x5D4594, uintptr(1548428+4*kind)))
+	if n == 0 {
+		return nil
+	}
+	ind := memmap.PtrUint32(0x5D4594, uintptr(1548452+4*kind))
+	cur := int32(*ind)
+	if cur > n {
+		*ind = 0
+		cur = 0
+	}
+	*ind = (*ind + 1) % uint32(n)
+	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(1529228+128*(cur+25*int32(kind)))))
+}
+
+//export sub_4EF660
+func sub_4EF660(a1p *nox_object_t) C.int {
+	// Resets the unit of the player (of its data and info), and counts its glyphs (of no 2048).
+	p := unsafe.Pointer(a1p)
+	ud := ldPtr(p, 748)
+	for _, off := range []int{116, 120, 124, 128, 308} {
+		stU32(ud, off, 0)
+	}
+	pi := ldPtr(ud, 276)
+	for off := 4796; off < 4816; off += 4 {
+		stU32(pi, off, 0)
+	}
+	if !nox_common_gameFlags_check_40A5C0(2048) {
+		stU8(ud, 244, uint8(sub_4EF6F0(C.int(uintptr(p)))))
+	}
+	stU32(ud, 264, 0)
+	stU32(p, 520, 0)
+	return sub_422140(C.int(uintptr(pi)))
+}

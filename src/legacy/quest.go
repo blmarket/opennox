@@ -6,7 +6,6 @@ package legacy
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4_1.h"
-int  sub_51A920(int a1);
 void sub_4F1F20();
 void sub_51A1F0(int a1);
 extern unsigned int nox_client_gui_flag_1556112;
@@ -60,7 +59,7 @@ func Nox_game_setQuestStage_4E3CD0(a1 int) {
 	nox_game_setQuestStage_4E3CD0(C.int(a1))
 }
 func Sub_51A920(a1 int) {
-	C.sub_51A920(C.int(a1))
+	sub_51A920(C.int(a1))
 }
 func Sub_51A1F0(a1 int) {
 	C.sub_51A1F0(C.int(a1))
