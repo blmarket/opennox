@@ -8,6 +8,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that queue important messages to players, and check the rates of
@@ -32,9 +33,16 @@ func TestImportantMsgsSend(t *testing.T) {
 		s.SetFrame(uint32(r.IntN(20)))
 		noxflags.UnsetGame(noxflags.GetGame())
 		noxflags.SetGame([]noxflags.GameFlag{0, 1, 2048, 2049}[r.IntN(4)])
+		// Players of some of the 32 indexes.
 		s.Players.ResetAll()
-		for i := 0; i < r.IntN(5); i++ {
-			s.Players.NewRaw(100 + i)
+		var players []*server.Player
+		for i := 0; i < 32; i++ {
+			players = append(players, s.Players.NewRaw(100+i))
+		}
+		for i, p := range players {
+			if i >= 4 && i != 31 || r.IntN(3) == 0 {
+				p.Active = 0
+			}
 		}
 		n := r.IntN(5)
 		var h unsafe.Pointer
@@ -67,13 +75,17 @@ func TestImportantMsgsSend(t *testing.T) {
 		}
 		for i := 0; i < 32; i++ {
 			e := rates[12*i:]
-			e.set32(0, uint32(r.IntN(3))|uint32(r.IntN(7))<<8|uint32(r.IntN(4))<<16)
+			e.set32(0, []uint32{0, 1, 2, 2}[r.IntN(4)]|[]uint32{0, 1, 2, 4, 5, 5, 6}[r.IntN(7)]<<8|uint32(r.IntN(4))<<16)
 			e.set32(4, uint32(r.IntN(4)))
 			e.set32(8, []uint32{0xFFFFFFFF, 0, 1, 2, 3}[r.IntN(5)])
 		}
 		rate.set32(0, uint32(1+r.IntN(3)))
 		op := r.IntN(7)
-		if op <= 3 {
+		oldest := false
+		for p := head.u32(0); p != 0; p = cmemAt(unsafe.Pointer(uintptr(p)), 416).u32(408) {
+			oldest = oldest || cmemAt(unsafe.Pointer(uintptr(p)), 4).u32(0) < 999999999
+		}
+		if op <= 3 && oldest {
 			// (No players to kick: the C code removes its oldest message after the kick, which can
 			// remove it first.)
 			s.Players.ResetAll()
@@ -120,16 +132,21 @@ func TestImportantMsgsSend(t *testing.T) {
 			}
 		}
 		for p := s.Players.First(); p != nil; p = s.Players.Next(p) {
-			res = append(res, cmemAt(p.C(), 3684).u32(3680))
+			res = append(res, p.Index(), cmemAt(p.C(), 3684).u32(3680))
 		}
 		if h == nil {
 			if c := alloc.AsClass(unsafe.Pointer(uintptr(cls.u32(0)))); c != nil {
-				res = append(res, c.String())
+				// (A dynamic class has more objects than its count.)
+				k := 0
+				for k <= int(cnt.u32(0)) && c.NewObject() != nil {
+					k++
+				}
+				res = append(res, c.String(), k)
 				c.Free()
 			}
 		} else {
 			res = append(res, freeOrder(h, msgs))
 		}
 	}
-	require.Equal(t, "6003c84b127ad46192ef0e22995363886ad8a512", hashResults(res...))
+	require.Equal(t, "eb72e1c63db1ce2e7d97e2a11fd36b61475b07f2", hashResults(res...))
 }
