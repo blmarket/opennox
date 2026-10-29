@@ -99,18 +99,6 @@ int sub_50F1A0(int a1, nox_trade_session_t* a2) {
 	return nox_xxx_netSendPacket1_4E5390(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (int)v8, 52, 0, 1);
 }
 
-//----- (0050F280) --------------------------------------------------------
-int nox_xxx_servSendShopItems_50F280(int a1, nox_trade_session_t* a2) {
-	int result;          // eax
-	nox_trade_item_t* i; // esi
-
-	result = (int)a2;
-	for (i = a2->shop_items; i; i = i->next) {
-		result = sub_50F2B0(a1, i);
-	}
-	return result;
-}
-
 //----- (0050FD60) --------------------------------------------------------
 int sub_50FD60(nox_trade_item_t* a1, int a2) {
 	nox_trade_item_t* v2; // esi
@@ -203,39 +191,6 @@ void sub_510320(int a1, nox_trade_session_t* a2) {
 			}
 		}
 	}
-}
-
-//----- (00510540) --------------------------------------------------------
-int sub_510540(int a1) {
-	if (!nox_common_gameFlags_check_40A5C0(4096)) {
-		return 1;
-	}
-	if (!*getMemU32Ptr(0x5D4594, 2386520)) {
-		*getMemU32Ptr(0x5D4594, 2386520) = nox_xxx_getNameId_4E3AA0("Diamond");
-		*getMemU32Ptr(0x5D4594, 2386528) = nox_xxx_getNameId_4E3AA0("Emerald");
-		*getMemU32Ptr(0x5D4594, 2386524) = nox_xxx_getNameId_4E3AA0("Ruby");
-		*getMemU32Ptr(0x5D4594, 2386532) = nox_xxx_getNameId_4E3AA0("AnkhTradable");
-	}
-	int v1 = *(unsigned short*)(a1 + 4);
-	if ((unsigned short)v1 == *getMemU32Ptr(0x5D4594, 2386520) || v1 == *getMemU32Ptr(0x5D4594, 2386524) ||
-		v1 == *getMemU32Ptr(0x5D4594, 2386528) || v1 == *getMemU32Ptr(0x5D4594, 2386532)) {
-		return 0;
-	}
-	return 1;
-}
-
-//----- (005105D0) --------------------------------------------------------
-int sub_5105D0(int a1) {
-	int v1; // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 2386536)) {
-		*getMemU32Ptr(0x5D4594, 2386536) = nox_xxx_getNameId_4E3AA0("Diamond");
-		*getMemU32Ptr(0x5D4594, 2386544) = nox_xxx_getNameId_4E3AA0("Emerald");
-		*getMemU32Ptr(0x5D4594, 2386540) = nox_xxx_getNameId_4E3AA0("Ruby");
-	}
-	v1 = *(unsigned short*)(a1 + 4);
-	return (unsigned short)v1 == *getMemU32Ptr(0x5D4594, 2386536) || v1 == *getMemU32Ptr(0x5D4594, 2386540) ||
-		   v1 == *getMemU32Ptr(0x5D4594, 2386544);
 }
 
 //----- (0050EF10) --------------------------------------------------------

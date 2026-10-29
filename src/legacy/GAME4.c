@@ -1329,17 +1329,6 @@ int nox_xxx_playerSubStamina_4F7D30(nox_object_t* a1p, int a2) {
 	return 0;
 }
 
-//----- (004F7DB0) --------------------------------------------------------
-void sub_4F7DB0(int a1, char a2) {
-	int v2; // eax
-
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v2 = *(uint32_t*)(a1 + 748);
-		*(uint8_t*)(v2 + 91) -= a2;
-		nox_xxx_netReportStamina_4D8800(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), a1);
-	}
-}
-
 //----- (004F7DF0) --------------------------------------------------------
 int nox_xxx_checkWinkFlags_4F7DF0(nox_object_t* a1p) {
 	int a1 = a1p;
@@ -1607,19 +1596,6 @@ int sub_4F9E10(nox_object_t* a1p) {
 	}
 	nox_xxx_playerCameraFollow_4E6060(a1, v1);
 	return 1;
-}
-
-//----- (004FA280) --------------------------------------------------------
-int sub_4FA280(int a1) {
-	int v1; // ecx
-
-	v1 = 2;
-	while (!((1 << v1) & a1)) {
-		if (++v1 >= 27) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 215824 + 4 * v1);
 }
 
 //----- (004FA2B0) --------------------------------------------------------
@@ -3520,23 +3496,6 @@ int sub_500B70() {
 
 //----- (00500C70) --------------------------------------------------------
 // Sends information to the player that an unit order happened
-int nox_xxx_orderUnitLocal_500C70(int owner, int orderType) {
-	*((uint32_t*)nox_common_playerInfoFromNum_417090(owner) + 912) = orderType;
-	return nox_xxx_netCreatureCmd_4D7EE0(owner, orderType);
-}
-
-//----- (00500CA0) --------------------------------------------------------
-int sub_500CA0(int a1, int a2) {
-	int result; // eax
-
-	if (a2 && *(uint8_t*)(a2 + 8) & 4) {
-		result = *getMemU32Ptr(0x587000, 217668 + 4 * a1);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (00500DA0) --------------------------------------------------------
 int nox_xxx_summonStart_500DA0(int a1) {
 	int v1;                // eax
