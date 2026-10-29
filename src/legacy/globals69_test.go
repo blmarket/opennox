@@ -81,9 +81,9 @@ func TestActionsLinksPingsNames(t *testing.T) {
 			pairs.setPtr(16*i+8, strs[r.IntN(len(strs))])
 		}
 		pairs.set32(16*n+8, 0)
-		// (Of small types of the pairs, of all the entries.)
+		// (Of small types of the pairs, of all the entries, of high bytes or not.)
 		for i := 0; i < 6; i++ {
-			pairs.set32(16*i+4, uint32(r.IntN(4)))
+			pairs.set32(16*i+4, uint32(r.IntN(4))|[]uint32{0, 0, 0x1000000}[r.IntN(3)])
 			pairs.set32(16*i+12, uint32(r.IntN(4)))
 		}
 		// (Names and values, ending in none.)
@@ -98,7 +98,12 @@ func TestActionsLinksPingsNames(t *testing.T) {
 		case 0:
 			ret = strs.ref(uint32(uintptr(ctest_sub_5345B0(int32([]int{0, 1, 37, 38, 39, 40, r.IntN(45), int(r.Uint32())}[r.IntN(8)])))))
 		case 1:
-			ret = ctest_nox_xxx_spell_4F2E70(int32([]int{45, 46, 47, 48, 49, 50, 74, 75, 114, 115, 121, 122, 123, 124, 125, 126, 1 + r.IntN(130)}[r.IntN(17)]))
+			a1 := int32([]int{45, 46, 47, 48, 49, 50, 74, 75, 114, 115, 121, 122, 123, 124, 125, 126, 1 + r.IntN(130)}[r.IntN(17)])
+			// (Or of the spells of the table.)
+			if r.IntN(2) == 0 {
+				a1 = int32(spells.u32(12 * r.IntN(8)))
+			}
+			ret = ctest_nox_xxx_spell_4F2E70(a1)
 		case 2:
 			// Effects (of 80 bytes) linked to drawables (at 456), and to the list at 1203872.
 			var effs, drs testMems
@@ -240,5 +245,5 @@ func TestActionsLinksPingsNames(t *testing.T) {
 			res = append(res, pairs.u32(16*i+4), pairs.u32(16*i+12))
 		}
 	}
-	require.Equal(t, "8fac07f13009059a99bcbd3c374655faf81e3f4f", hashResults(res...))
+	require.Equal(t, "cea77e5873a6427cac80645a460327984a6ecf6b", hashResults(res...))
 }
