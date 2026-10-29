@@ -237,55 +237,6 @@ int nox_xxx_buttonFindFirstEmptySlot_461250() {
 	return -1;
 }
 
-//----- (00461460) --------------------------------------------------------
-void nox_xxx_playerInitColors_461460(nox_playerInfo* pl) {
-	int a1 = pl;
-	int v1;     // eax
-	char v2;    // cl
-	char v3;    // dl
-	int v4;     // eax
-	char v5;    // cl
-	char v6;    // dl
-	int v7;     // eax
-	char v8;    // cl
-	char v9;    // dl
-	int v10;    // eax
-	char v11;   // cl
-	char v12;   // dl
-
-	v1 = nox_color_rgb_4344A0(*(uint8_t*)(a1 + 2253), *(uint8_t*)(a1 + 2254), *(uint8_t*)(a1 + 2255));
-	v2 = *(uint8_t*)(a1 + 2257);
-	v3 = *(uint8_t*)(a1 + 2256);
-	*(uint32_t*)(a1 + 2296) = v1;
-	v4 = nox_color_rgb_4344A0(v3, v2, *(uint8_t*)(a1 + 2258));
-	v5 = *(uint8_t*)(a1 + 2260);
-	v6 = *(uint8_t*)(a1 + 2259);
-	*(uint32_t*)(a1 + 2292) = v4;
-	v7 = nox_color_rgb_4344A0(v6, v5, *(uint8_t*)(a1 + 2261));
-	v8 = *(uint8_t*)(a1 + 2263);
-	v9 = *(uint8_t*)(a1 + 2262);
-	*(uint32_t*)(a1 + 2300) = v7;
-	v10 = nox_color_rgb_4344A0(v9, v8, *(uint8_t*)(a1 + 2264));
-	v11 = *(uint8_t*)(a1 + 2266);
-	v12 = *(uint8_t*)(a1 + 2265);
-	*(uint32_t*)(a1 + 2304) = v10;
-	*(uint32_t*)(a1 + 2308) = nox_color_rgb_4344A0(v12, v11, *(uint8_t*)(a1 + 2267));
-	*(uint32_t*)(a1 + 2312) = nox_color_white_2523948;
-}
-
-//----- (00461520) --------------------------------------------------------
-char* sub_461520() {
-	char* result; // eax
-	int i;        // esi
-
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int)result; result; i = (int)result) {
-		nox_xxx_playerInitColors_461460(i);
-		result = nox_common_playerInfoGetNext_416EE0(i);
-	}
-	return result;
-}
-
 //----- (00461550) --------------------------------------------------------
 int nox_xxx_clientSetAltWeapon_461550(int a1) {
 	if (dword_5d4594_1062480) {

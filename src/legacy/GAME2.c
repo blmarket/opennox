@@ -3755,16 +3755,6 @@ int nox_xxx_guiSpellSortFn_45ABC0(const void* a1, const void* a2) {
 	return result;
 }
 
-//----- (0045AC40) --------------------------------------------------------
-int nox_xxx_bookSetColor_45AC40() {
-	int result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1046880) = nox_color_rgb_4344A0(15, 15, 15);
-	result = nox_color_rgb_4344A0(115, 100, 100);
-	*getMemU32Ptr(0x5D4594, 1046884) = result;
-	return result;
-}
-
 //----- (0045AC70) --------------------------------------------------------
 void nox_client_toggleSpellbook_45AC70() {
 	if (wndIsShown_nox_xxx_wndIsShown_46ACC0(nox_win_unk1)) {

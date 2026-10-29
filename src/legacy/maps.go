@@ -172,11 +172,11 @@ func Sub_4B64C0() {
 }
 
 func Nox_xxx_bookSetColor_45AC40() {
-	C.nox_xxx_bookSetColor_45AC40()
+	nox_xxx_bookSetColor_45AC40()
 }
 
 func Nox_xxx_colorInit_4C4FD0() {
-	C.nox_xxx_colorInit_4C4FD0()
+	nox_xxx_colorInit_4C4FD0()
 }
 
 func Sub_445FF0() {
@@ -188,7 +188,7 @@ func Sub_470680() {
 }
 
 func Sub_461520() {
-	C.sub_461520()
+	sub_461520()
 }
 
 func Nox_xxx_tile_486060() {

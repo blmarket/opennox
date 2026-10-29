@@ -3765,17 +3765,6 @@ short nox_xxx_drawShinySpot_4C4F40(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	return v5;
 }
 
-//----- (004C4FD0) --------------------------------------------------------
-int nox_xxx_colorInit_4C4FD0() {
-	int result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1321536) = nox_color_rgb_4344A0(255, 200, 255);
-	*getMemU32Ptr(0x5D4594, 1321796) = nox_color_rgb_4344A0(255, 0, 255);
-	result = nox_color_rgb_4344A0(100, 40, 100);
-	*getMemU32Ptr(0x5D4594, 1321532) = result;
-	return result;
-}
-
 //----- (004C5060) --------------------------------------------------------
 int sub_498C20(int2* a1, int2* a2, int a3);
 int sub_4C5060(nox_draw_viewport_t* a1p) {
