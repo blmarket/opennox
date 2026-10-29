@@ -52,6 +52,9 @@ func TestPlayerUnitsCount(t *testing.T) {
 			unit := newObject(t)
 			unit.set32(8, []uint32{4, 4, 4, 0}[r.IntN(4)])
 			ud := newCmem(t, 320)
+			for i := range ud {
+				ud[i] = uint8(r.Uint32())
+			}
 			ud.setPtr(276, pi)
 			ud.set32(308, []uint32{0, 0, 1, r.Uint32()}[r.IntN(4)])
 			unit.setPtr(748, ud)
@@ -67,7 +70,7 @@ func TestPlayerUnitsCount(t *testing.T) {
 		}
 		res = append(res, ret, since.u32(0), s.Doors.Sub_4D72C0(), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "844cfcdec833984d9c2b25f929f1c033c68c4eed", hashResults(res...))
+	require.Equal(t, "021b12e2736a981f218aee4b3346da342ae5ef5f", hashResults(res...))
 }
 
 func TestShopItemRemove(t *testing.T) {
@@ -96,6 +99,10 @@ func TestShopItemRemove(t *testing.T) {
 		ts := newCmem(t, 64)
 		ts.set32(20, h1)
 		p1, p2 := testUnit(t, r), testUnit(t, r)
+		if r.IntN(4) == 0 {
+			// (Of random flags, of a player or not.)
+			p1.set32(8, r.Uint32())
+		}
 		ts.setPtr(8, p1)
 		ts.setPtr(12, p2)
 		item := newObject(t).addr(0)
@@ -107,5 +114,5 @@ func TestShopItemRemove(t *testing.T) {
 		all := append(append(testMems{}, items...), objs...)
 		res = append(res, ret, items.ref(ts.u32(20)), listOrder(ts.u32(20), items, 8), all.words(), freeOrder(h, items), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "367c9147896a2157c8cbd8a13c7fcc7f1df21db9", hashResults(res...))
+	require.Equal(t, "4808fd9b741dd70aded9c50c1c839ea7ff6fb300", hashResults(res...))
 }
