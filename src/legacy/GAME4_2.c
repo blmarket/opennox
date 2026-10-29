@@ -71,20 +71,6 @@ float get_nox_xxx_conjurerMaxMana_587000_312804();
 
 //----- (0051DA70) --------------------------------------------------------
 extern nox_tileDef_t nox_tile_defs_arr[176];
-//----- (0051DEA0) --------------------------------------------------------
-int nox_xxx_mapCountWallsMB_51DEA0(int a1) {
-	int result; // eax
-
-	if ((int)*(unsigned char*)(a1 + 5) < *getMemIntPtr(0x5D4594, 2487252)) {
-		*getMemU32Ptr(0x5D4594, 2487252) = *(unsigned char*)(a1 + 5);
-	}
-	result = *(unsigned char*)(a1 + 6);
-	if (result < *getMemIntPtr(0x5D4594, 2487256)) {
-		*getMemU32Ptr(0x5D4594, 2487256) = *(unsigned char*)(a1 + 6);
-	}
-	return result;
-}
-
 //----- (0051DED0) --------------------------------------------------------
 int sub_51DED0() {
 	int* v0;            // edi
@@ -3469,14 +3455,6 @@ void nox_xxx_sendArrowTrapFX_5238A0(float* a1, char a2) {
 //----- (00523960) --------------------------------------------------------
 int sub_523960(int a1) { return *getMemU32Ptr(0x587000, 254952 + 4 * a1); }
 
-//----- (005239B0) --------------------------------------------------------
-int sub_5239B0(int a1) {
-	int v1; // eax
-
-	v1 = sub_523970(a1);
-	return sub_523960(v1);
-}
-
 //----- (00523A10) --------------------------------------------------------
 int sub_523A10(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	double v2;  // st7
@@ -5869,20 +5847,6 @@ double sub_526BC0(float a1, float a2) {
 	return (double)(unsigned int)nox_platform_rand() * (a2 - a1) * 0.000030518509 + a1;
 }
 
-//----- (00526D50) --------------------------------------------------------
-int sub_526D50(int a1) {
-	int result; // eax
-
-	if (a1 < 0 || a1 >= 15) {
-		*getMemU32Ptr(0x973F18, 35952) = 0;
-		result = 0;
-	} else {
-		*getMemU32Ptr(0x973F18, 35952) = a1;
-		result = 1;
-	}
-	return result;
-}
-
 //----- (00526DD0) --------------------------------------------------------
 int sub_526DD0(float2* a1, int* a2) {
 	int v2;       // esi
@@ -6529,24 +6493,6 @@ short sub_528030(int a1) {
 			*(uint32_t*)(v10 + 2180) = gameFrame();
 		}
 	}
-	return result;
-}
-
-//----- (005281D0) --------------------------------------------------------
-int nox_xxx_frameCounterSetCopyToNextFrame_5281D0() {
-	int result; // eax
-
-	result = gameFrame() + 1;
-	*getMemU32Ptr(0x5D4594, 2487684) = gameFrame() + 1;
-	return result;
-}
-
-//----- (005281E0) --------------------------------------------------------
-int nox_xxx_frameCounterSetCopy_5281E0() {
-	int result; // eax
-
-	result = gameFrame();
-	*getMemU32Ptr(0x5D4594, 2487684) = gameFrame();
 	return result;
 }
 
@@ -9032,14 +8978,6 @@ int nox_xxx_castCurePoison_52CDB0(int a1, int a2, int a3, int a4, int* a5, int a
 		result = 1;
 	}
 	return result;
-}
-
-//----- (0052CE60) --------------------------------------------------------
-void sub_52CE60(int a1) {
-	if (*(uint8_t*)(a1 + 8) & 0x80) {
-		*(uint32_t*)(a1 + 508) = *getMemU32Ptr(0x5D4594, 2487716);
-		*(uint32_t*)(a1 + 136) = gameFrame() + 60 * gameFPS();
-	}
 }
 
 //----- (0052CE90) --------------------------------------------------------
