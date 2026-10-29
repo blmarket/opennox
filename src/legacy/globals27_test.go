@@ -176,10 +176,15 @@ func TestVotes(t *testing.T) {
 			msgs = append(msgs, cmemAt(unsafe.Pointer(uintptr(p)), 416))
 		}
 		all := append(append(append(testMems{}, list...), units...), refs...)
-		res = append(res, all.ref(ret), wordsRefs(list, all), freeOrder(h, votes), msgs.words(), seqs.clone())
+		res = append(res, all.ref(ret), wordsRefs(list, all), freeOrder(h, votes), seqs.clone())
+		// (The messages, of their data as bytes, and of their pointers at 404 as refs: words of
+		// their data can be in the addresses of their blocks.)
+		for _, m := range msgs {
+			res = append(res, m[:404].clone(), msgs.ref(m.u32(404)), msgs.ref(m.u32(408)), msgs.ref(m.u32(412)))
+		}
 		for _, u := range units {
 			res = append(res, u.u32(8))
 		}
 	}
-	require.Equal(t, "054622d07f4618c90501256b736b5192bbed4cda", hashResults(res...))
+	require.Equal(t, "43f1e9e7dfad21f80568884f1dbb330b7ac89901", hashResults(res...))
 }
