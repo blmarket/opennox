@@ -366,13 +366,13 @@ func Sub_44E560() unsafe.Pointer {
 	return unsafe.Pointer(C.sub_44E560())
 }
 func Nox_xxx_serverOptionsGetServername_40A4C0() string {
-	return GoString(C.nox_xxx_serverOptionsGetServername_40A4C0())
+	return GoString(nox_xxx_serverOptionsGetServername_40A4C0())
 }
 func Nox_xxx_mapGetMapName_409B40() string {
-	return GoString(C.nox_xxx_mapGetMapName_409B40())
+	return GoString(nox_xxx_mapGetMapName_409B40())
 }
 func Nox_xxx_servGetPlrLimit_409FA0() int {
-	return int(C.nox_xxx_servGetPlrLimit_409FA0())
+	return int(nox_xxx_servGetPlrLimit_409FA0())
 }
 func Nox_client_xxx_switchChatMap_43B510() {
 	C.nox_client_xxx_switchChatMap_43B510()
@@ -432,13 +432,13 @@ func Nox_server_gameUnsetMapLoad_40A690() {
 	nox_server_gameUnsetMapLoad_40A690()
 }
 func Sub_416650() int {
-	return int(C.sub_416650())
+	return int(sub_416650())
 }
 func Sub_46DCC0() {
 	C.sub_46DCC0()
 }
 func Sub_409B80() string {
-	return GoString(C.sub_409B80())
+	return GoString(sub_409B80())
 }
 func Sub_4EDD70() {
 	C.sub_4EDD70()
@@ -609,10 +609,10 @@ func Nox_xxx_guiServerOptionsGetGametypeName_4573C0(a1 noxflags.GameFlag) string
 	return GoWString(C.nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short(a1)))
 }
 func Sub_40A180(a1 noxflags.GameFlag) int {
-	return int(C.sub_40A180(C.short(a1)))
+	return int(sub_40A180(C.short(a1)))
 }
 func Nox_xxx_servGamedataGet_40A020(a1 uint16) int {
-	return int(C.nox_xxx_servGamedataGet_40A020(C.short(a1)))
+	return int(nox_xxx_servGamedataGet_40A020(C.short(a1)))
 }
 func Sub_41D1A0(a1 int) {
 	C.sub_41D1A0(C.int(a1))
