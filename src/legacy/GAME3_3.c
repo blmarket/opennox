@@ -8757,32 +8757,6 @@ int sub_4F2C30(int a1) {
 	return nox_xxx_inventoryCountObjects_4E7D30(a1, *getMemIntPtr(0x5D4594, 1568404)) <= v1;
 }
 
-//----- (004F2E70) --------------------------------------------------------
-int nox_xxx_spell_4F2E70(int a1) {
-	int v1;            // eax
-	int v2;            // esi
-	unsigned char* v3; // ecx
-
-	v1 = *getMemU32Ptr(0x587000, 207108);
-	v2 = 0;
-	if (*getMemU32Ptr(0x587000, 207108)) {
-		v3 = getMemAt(0x587000, 207108);
-		while (v1 != a1 || !*((uint32_t*)v3 + 1)) {
-			v1 = *((uint32_t*)v3 + 3);
-			v3 += 12;
-			if (!v1) {
-				goto LABEL_8;
-			}
-		}
-		v2 = 1;
-	}
-LABEL_8:
-	if (a1 == 46 || a1 == 47 || a1 == 48 || a1 == 49 || a1 == 122 || a1 == 123 || a1 == 124 || a1 == 125) {
-		v2 = 1;
-	}
-	return a1 >= 75 && a1 <= 114 || v2;
-}
-
 //----- (004F2EF0) --------------------------------------------------------
 int sub_4F2EF0(int a1) {
 	int v1;            // eax

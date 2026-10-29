@@ -4270,31 +4270,6 @@ void sub_425B30(nox_player_team_t* a1, int a2) {
 	nox_common_list_append_4258E0(&a1->members, &v3->list);
 }
 
-//----- (00425B60) --------------------------------------------------------
-char* sub_425B60(nox_player_team_t* lpMem, int a2) {
-	nox_player_team_member_t* v2; // esi
-	char* result;                 // eax
-
-	v2 = sub_425BC0(lpMem);
-	if (v2) {
-		while (v2->player_ind != a2) {
-			v2 = sub_425BE0(v2);
-			if (!v2) {
-				goto LABEL_6;
-			}
-		}
-		nox_common_list_remove_425920((uint32_t**)v2);
-		free(v2);
-	}
-LABEL_6:
-	result = (char*)&lpMem->members;
-	if ((void*)lpMem->members.field_1 == (char*)&lpMem->members) {
-		nox_common_list_remove_425920((uint32_t**)lpMem);
-		free(lpMem);
-	}
-	return result;
-}
-
 //----- (00425BF0) --------------------------------------------------------
 int nox_xxx_countObserverPlayers_425BF0() {
 	int v0;  // esi

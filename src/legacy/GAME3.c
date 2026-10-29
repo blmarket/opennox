@@ -2010,78 +2010,6 @@ int sub_4A7330(int a1, int a2, int* a3, unsigned int a4) {
 	return result;
 }
 
-//----- (004A7B40) --------------------------------------------------------
-int sub_4A7B40(char* a1) {
-	const char* v2;    // eax
-	int v3;            // edi
-	unsigned char* v4; // esi
-
-	if (!a1) {
-		return 0;
-	}
-	v2 = *(const char**)getMemAt(0x587000, 171856);
-	v3 = 0;
-	if (*getMemU32Ptr(0x587000, 171856)) {
-		v4 = getMemAt(0x587000, 171856);
-		while (nox_strcmpi(v2, a1)) {
-			v2 = (const char*)*((uint32_t*)v4 + 2);
-			v4 += 8;
-			++v3;
-			if (!v2) {
-				return 1;
-			}
-		}
-		*getMemU32Ptr(0x5D4594, 1308184) = *getMemU32Ptr(0x587000, 171860 + 8 * v3);
-	}
-	return 1;
-}
-
-//----- (004A7BC0) --------------------------------------------------------
-int sub_4A7BC0(const char* a1) {
-	int result;        // eax
-	unsigned int v2;   // ecx
-	char v3;           // al
-	unsigned char* v4; // edi
-	const char* v5;    // esi
-
-	if (!a1) {
-		return 0;
-	}
-	v2 = strlen(a1) + 1;
-	v3 = v2;
-	v2 >>= 2;
-	memcpy(getMemAt(0x5D4594, 1308324), a1, 4 * v2);
-	v5 = &a1[4 * v2];
-	v4 = getMemAt(0x5D4594, 1308324 + 4 * v2);
-	LOBYTE(v2) = v3;
-	result = 1;
-	memcpy(v4, v5, v2 & 3);
-	return result;
-}
-
-//----- (004A7C00) --------------------------------------------------------
-int sub_4A7C00(const char* a1) {
-	int result;        // eax
-	unsigned int v2;   // ecx
-	char v3;           // al
-	unsigned char* v4; // edi
-	const char* v5;    // esi
-
-	if (!a1) {
-		return 0;
-	}
-	v2 = strlen(a1) + 1;
-	v3 = v2;
-	v2 >>= 2;
-	memcpy(getMemAt(0x5D4594, 1308364), a1, 4 * v2);
-	v5 = &a1[4 * v2];
-	v4 = getMemAt(0x5D4594, 1308364 + 4 * v2);
-	LOBYTE(v2) = v3;
-	result = 1;
-	memcpy(v4, v5, v2 & 3);
-	return result;
-}
-
 //----- (004A7C60) --------------------------------------------------------
 int sub_4A7C60(char* a1) {
 	char* v1;   // eax
@@ -2105,32 +2033,6 @@ int sub_4A7C60(char* a1) {
 	} else {
 		return 0;
 	}
-}
-
-//----- (004A7D00) --------------------------------------------------------
-int sub_4A7D00(const char* a1) {
-	int result;        // eax
-	unsigned int v2;   // ecx
-	char v3;           // al
-	unsigned char* v4; // edi
-	const char* v5;    // esi
-
-	if (!a1) {
-		return 0;
-	}
-	result = 0;
-	if (strlen(a1) <= 0x80) {
-		v2 = strlen(a1) + 1;
-		v3 = v2;
-		v2 >>= 2;
-		memcpy(getMemAt(0x5D4594, 1308192), a1, 4 * v2);
-		v5 = &a1[4 * v2];
-		v4 = getMemAt(0x5D4594, 1308192 + 4 * v2);
-		LOBYTE(v2) = v3;
-		result = 1;
-		memcpy(v4, v5, v2 & 3);
-	}
-	return result;
 }
 
 //----- (004A84E0) --------------------------------------------------------

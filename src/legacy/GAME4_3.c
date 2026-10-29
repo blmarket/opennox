@@ -2675,32 +2675,6 @@ int sub_534440(int a1) { return *(float*)(*(uint32_t*)(a1 + 748) + 1304) < 0.079
 //----- (00534470) --------------------------------------------------------
 double sub_534470(int a1) { return *(float*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 484) + 112); }
 
-//----- (005345B0) --------------------------------------------------------
-char* sub_5345B0(int a1) {
-	unsigned char* v1; // ecx
-	int v2;            // eax
-
-	v1 = getMemAt(0x587000, 262056);
-	while (1) {
-		if (*(uint32_t*)v1 == a1) {
-			v2 = 0;
-			while (1) {
-				if (v2 == a1) {
-					return *(char**)getMemAt(0x587000, 261768 + 4 * v2);
-				}
-				if (++v2 >= 39) {
-					goto LABEL_6;
-				}
-			}
-		}
-	LABEL_6:
-		v1 += 4;
-		if ((int)v1 >= (int)getMemAt(0x587000, 262072)) {
-			return *(char**)getMemAt(0x587000, 261920);
-		}
-	}
-}
-
 //----- (00534950) --------------------------------------------------------
 void nox_xxx_monsterMimicCheckMorph_534950(nox_object_t* a1p) {
 	int a1 = a1p;

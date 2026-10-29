@@ -2105,30 +2105,6 @@ int sub_495D00(uint32_t* a1, int a2, uint32_t* a3) {
 	return 1;
 }
 
-//----- (00495FC0) --------------------------------------------------------
-void sub_495FC0(void* a1p, nox_drawable* a2p) {
-	uint32_t* a1 = a1p;
-	int a2 = a2p;
-	int v3;           // edx
-
-	if (a1 && a2) {
-		a1[15] = a2;
-		a1[18] = *getMemU32Ptr(0x5D4594, 1203872);
-		a1[19] = 0;
-		if (*getMemU32Ptr(0x5D4594, 1203872)) {
-			*(uint32_t*)(*getMemU32Ptr(0x5D4594, 1203872) + 76) = a1;
-		}
-		*getMemU32Ptr(0x5D4594, 1203872) = a1;
-		a1[16] = *(uint32_t*)(a2 + 456);
-		a1[17] = 0;
-		v3 = *(uint32_t*)(a2 + 456);
-		if (v3) {
-			*(uint32_t*)(v3 + 68) = a1;
-		}
-		*(uint32_t*)(a2 + 456) = a1;
-	}
-}
-
 //----- (00499360) --------------------------------------------------------
 int nox_xxx_loadReflSheild_499360() {
 	int v0;            // eax

@@ -2974,32 +2974,6 @@ void sub_5180B0(int a1, int a2) {
 	}
 }
 
-//----- (00518770) --------------------------------------------------------
-int sub_518770() {
-	int result; // eax
-	result = nox_xxx_getNameId_4E3AA0("TeleportPentagram");
-	*getMemU32Ptr(0x5D4594, 2386972) = result;
-	if (!result) {
-		return 0;
-	}
-	result = nox_xxx_getNameId_4E3AA0("PressurePlate");
-	*getMemU32Ptr(0x5D4594, 2386976) = result;
-	if (!result) {
-		return 0;
-	}
-	result = nox_xxx_getNameId_4E3AA0("Spike");
-	*getMemU32Ptr(0x5D4594, 2386980) = result;
-	if (!result) {
-		return 0;
-	}
-	result = nox_xxx_getNameId_4E3AA0("PeriodicSpike");
-	*getMemU32Ptr(0x5D4594, 2386984) = result;
-	if (!result) {
-		return 0;
-	}
-	return 1;
-}
-
 //----- (005187E0) --------------------------------------------------------
 int nox_xxx_netSendPhantomPlrMb_5187E0(int a1, int a2) {
 	short v2;     // ax
@@ -3397,59 +3371,6 @@ char nox_xxx_netSendObjects2Plr_519410(nox_object_t* a1p, nox_object_t* a2p) {
 		}
 	}
 	return v4;
-}
-
-//----- (0051A500) --------------------------------------------------------
-int sub_51A500(int a1) {
-	int v1;           // ecx
-	int v2;           // edx
-	unsigned char* i; // eax
-	int v4;           // esi
-
-	if (!*getMemU32Ptr(0x5D4594, 2388664)) {
-		sub_51A550();
-	}
-	if (!a1) {
-		return 0;
-	}
-	v1 = 0;
-	if (!*getMemU32Ptr(0x587000, 249904)) {
-		return 0;
-	}
-	HIWORD(v2) = 0;
-	for (i = getMemAt(0x587000, 249904);; i += 16) {
-		LOWORD(v2) = *(uint16_t*)(a1 + 4);
-		if (*((uint32_t*)i - 1) == v2) {
-			break;
-		}
-		v4 = *((uint32_t*)i + 4);
-		++v1;
-		if (!v4) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 249908 + 16 * v1);
-}
-
-//----- (0051A550) --------------------------------------------------------
-char* sub_51A550() {
-	char* result;      // eax
-	unsigned char* v1; // esi
-
-	result = *(char**)getMemAt(0x587000, 249904);
-	if (*getMemU32Ptr(0x587000, 249904)) {
-		v1 = getMemAt(0x587000, 249896);
-		do {
-			*((uint32_t*)v1 + 3) = nox_xxx_getNameId_4E3AA0(result);
-			*((uint32_t*)v1 + 1) = nox_xxx_getNameId_4E3AA0(*(char**)v1);
-			result = (char*)*((uint32_t*)v1 + 6);
-			v1 += 16;
-		} while (result);
-		*getMemU32Ptr(0x5D4594, 2388664) = 1;
-	} else {
-		*getMemU32Ptr(0x5D4594, 2388664) = 1;
-	}
-	return result;
 }
 
 //----- (0051A5A0) --------------------------------------------------------

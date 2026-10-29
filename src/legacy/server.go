@@ -341,7 +341,7 @@ func Sub_4259C0() {
 	sub_4259C0()
 }
 func Sub_518770() int {
-	return int(C.sub_518770())
+	return int(sub_518770())
 }
 func Nox_xxx_allocItemRespawnArray_4ECA60() int {
 	return int(nox_xxx_allocItemRespawnArray_4ECA60())
