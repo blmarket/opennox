@@ -7,7 +7,6 @@ extern uint32_t dword_5d4594_1565512;
 extern uint32_t dword_5d4594_1565516;
 extern uint32_t dword_5d4594_1565520;
 extern uint32_t dword_5d4594_2649712;
-int nox_xxx_netNeedTimestampStatus_4174F0(nox_playerInfo* a1, int a2);
 static char* nox_go_str_important_4E5030() { return "importantClass"; }
 */
 import "C"
@@ -221,5 +220,5 @@ func nox_xxx_playerKickDueToRate_4E5360(a1 C.int) *C.char {
 		return nil
 	}
 	sub_4E55F0(C.uchar(a1))
-	return (*C.char)(intPtr(C.nox_xxx_netNeedTimestampStatus_4174F0(p, 128)))
+	return (*C.char)(intPtr(nox_xxx_netNeedTimestampStatus_4174F0(p, 128)))
 }

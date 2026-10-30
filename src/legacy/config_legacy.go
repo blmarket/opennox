@@ -36,7 +36,7 @@ func Nox_xxx_sysopSetPass_40A610(a1 string) {
 	nox_xxx_sysopSetPass_40A610(internWStr(a1))
 }
 func Nox_xxx_rateUpdate_40A6D0(a1 int) {
-	C.nox_xxx_rateUpdate_40A6D0(C.int(a1))
+	nox_xxx_rateUpdate_40A6D0(C.int(a1))
 }
 func Sub_4D0D90(a1 int) {
 	sub_4D0D90(C.int(a1))

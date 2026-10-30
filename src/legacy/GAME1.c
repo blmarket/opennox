@@ -135,21 +135,6 @@ long long sub_40A310(int a1) {
 	return result;
 }
 
-//----- (0040A6D0) --------------------------------------------------------
-int nox_xxx_rateUpdate_40A6D0(int a1) {
-	int result; // eax
-
-	result = *getMemU32Ptr(0x587000, 4728);
-	if (a1 != *getMemU32Ptr(0x587000, 4728)) {
-		result = nox_common_gameFlags_check_40A5C0(0x20000);
-		if (result == 1) {
-			result = nox_xxx_netNotifyRate_4D7F10(159);
-		}
-	}
-	*getMemU32Ptr(0x587000, 4728) = a1;
-	return result;
-}
-
 //----- (0040A970) --------------------------------------------------------
 void sub_40A970() {
 	char* i;  // esi
@@ -960,25 +945,6 @@ nox_banned_user_t* sub_416950() {
 	return result;
 }
 
-//----- (00416E50) --------------------------------------------------------
-char* nox_xxx_playerForceSendLessons_416E50(int a1) {
-	char* result; // eax
-	int* i;       // esi
-
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int*)result; result; i = (int*)result) {
-		i[534] = 0;
-		i[535] = 0;
-		if (a1) {
-			if (i[514]) {
-				nox_xxx_netReportLesson_4D8EF0(i[514]);
-			}
-		}
-		result = nox_common_playerInfoGetNext_416EE0((int)i);
-	}
-	return result;
-}
-
 //----- (004170D0) --------------------------------------------------------
 char* nox_xxx_playerByName_4170D0(wchar2_t* a1) {
 	char* v1; // esi
@@ -1000,21 +966,6 @@ char* nox_xxx_playerByName_4170D0(wchar2_t* a1) {
 }
 
 // mark spell -- is tracked
-//----- (004174F0) --------------------------------------------------------
-int nox_xxx_netNeedTimestampStatus_4174F0(nox_playerInfo* a1p, int a2) {
-	int a1 = a1p;
-	int result; // eax
-
-	*(uint32_t*)(a1 + 3680) |= a2;
-	result = nox_common_gameFlags_check_40A5C0(1);
-	if (result) {
-		if (a2 & 0x423) {
-			result = nox_xxx_netReportPlayerStatus_417630(a1);
-		}
-	}
-	return result;
-}
-
 //----- (00417530) --------------------------------------------------------
 char nox_xxx_playerUnsetStatus_417530(nox_playerInfo* a1p, int a2) {
 	int a1 = a1p;
@@ -1048,25 +999,6 @@ char nox_xxx_playerUnsetStatus_417530(nox_playerInfo* a1p, int a2) {
 	return v2;
 }
 // 417577: variable 'v2' is possibly undefined
-
-//----- (004175C0) --------------------------------------------------------
-char* nox_xxx_sendAllClientStatus_4175C0(int a1) {
-	char* result; // eax
-	int i;        // esi
-	int v3;       // [esp-18h] [ebp-24h]
-	char v4[7];   // [esp+4h] [ebp-8h]
-
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int)result; result; i = (int)result) {
-		v4[0] = 106;
-		*(uint16_t*)&v4[1] = *(uint16_t*)(i + 2060);
-		v3 = *(unsigned char*)(a1 + 2064);
-		*(uint32_t*)&v4[3] = *(uint32_t*)(i + 3680) & 0x423;
-		nox_xxx_netSendPacket1_4E5390(v3, (int)v4, 7, 0, 0);
-		result = nox_common_playerInfoGetNext_416EE0(i);
-	}
-	return result;
-}
 
 //----- (00417680) --------------------------------------------------------
 void nox_xxx_cliPlayerRespawn_417680(int a1, char a2) {

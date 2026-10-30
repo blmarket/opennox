@@ -206,7 +206,7 @@ func Get_nox_xxx_updatePlayerMonsterBot_4FAB20() unsafe.Pointer {
 }
 
 func Nox_xxx_netNeedTimestampStatus_4174F0(pl *server.Player, v int) {
-	C.nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(pl.C()), C.int(v))
+	nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(pl.C()), C.int(v))
 }
 
 func Sub_40A1F0(v int) {
@@ -218,7 +218,7 @@ func Nox_game_sendQuestStage_4D6960(v ntype.PlayerInd) {
 }
 
 func Nox_xxx_playerForceSendLessons_416E50(v int) {
-	C.nox_xxx_playerForceSendLessons_416E50(C.int(v))
+	nox_xxx_playerForceSendLessons_416E50(C.int(v))
 }
 
 func Get_nox_xxx_updatePlayerObserver_4E62F0() unsafe.Pointer {

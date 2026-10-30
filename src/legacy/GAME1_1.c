@@ -4079,24 +4079,6 @@ void sub_425B30(nox_player_team_t* a1, int a2) {
 	nox_common_list_append_4258E0(&a1->members, &v3->list);
 }
 
-//----- (00425BF0) --------------------------------------------------------
-int nox_xxx_countObserverPlayers_425BF0() {
-	int v0;  // esi
-	char* i; // eax
-	int v2;  // ecx
-
-	v0 = 0;
-	if (nox_common_gameFlags_check_40A5C0(0x8000)) {
-		for (i = nox_common_playerInfoGetFirst_416EA0(); i; i = nox_common_playerInfoGetNext_416EE0((int)i)) {
-			v2 = *((uint32_t*)i + 920);
-			if (v2 & 1 && !(v2 & 0x20) && i[2064] != 31) {
-				++v0;
-			}
-		}
-	}
-	return v0;
-}
-
 //----- (00425CA0) --------------------------------------------------------
 char* sub_425CA0(int a1, int a2) {
 	char* result; // eax
@@ -4368,34 +4350,6 @@ int nox_xxx_comRemoveEntryAll_427680(const char* a1) {
 	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
 	for (i = result; result; i = result) {
 		nox_xxx_comJournalEntryRemove_427630(i, a1);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
-//----- (00427720) --------------------------------------------------------
-int nox_xxx_comJournalEntryUpdate_427720(int a1, const char* a2, short a3) {
-	int v3;     // esi
-	int result; // eax
-
-	v3 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 276);
-	result = nox_xxx_journalUpdateEntry_4276B0(v3, (char*)a2, a3);
-	if (result) {
-		if (*(uint8_t*)(v3 + 2064) != 31) {
-			result = nox_xxx_netSendJournalUpdate_4D9500(*(unsigned char*)(v3 + 2064), result);
-		}
-	}
-	return result;
-}
-
-//----- (00427770) --------------------------------------------------------
-int nox_xxx_comUpdateEntryAll_427770(const char* a1, short a2) {
-	int result; // eax
-	int i;      // esi
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_xxx_comJournalEntryUpdate_427720(i, a1, a2);
 		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
 	}
 	return result;
