@@ -494,7 +494,7 @@ func Nox_xxx_shopCancelSession_510DC0(a1 *server.TradeSession) {
 	C.nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(a1))
 }
 func Sub_4FCEB0(a1 bool) {
-	C.sub_4FCEB0(C.int(bool2int(a1)))
+	sub_4FCEB0(C.int(bool2int(a1)))
 }
 
 var _ = [1]struct{}{}[60-unsafe.Sizeof(server.TileDef{})]

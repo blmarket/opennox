@@ -2148,25 +2148,6 @@ void nox_xxx_spellCastByBook_4FCB80() {
 	}
 }
 
-//----- (004FCEB0) --------------------------------------------------------
-int sub_4FCEB0(int a1) {
-	int result; // eax
-	int v2;     // esi
-	int v3;     // ecx
-
-	result = nox_xxx_spellCastedFirst_4FE930();
-	if (result) {
-		do {
-			v2 = *(uint32_t*)(result + 116);
-			if (a1 != 1 || (v3 = *(uint32_t*)(result + 48)) == 0 || (*(uint8_t*)(v3 + 8) & 4) != 4) {
-				nox_xxx_spellCancelSpellDo_4FE9D0(result);
-			}
-			result = v2;
-		} while (v2);
-	}
-	return result;
-}
-
 //----- (004FCF90) --------------------------------------------------------
 int sub_4FCF90(nox_object_t* a1p, int a2, int a3) {
 	int a1 = a1p;
@@ -2829,41 +2810,6 @@ int sub_4FEA70(int a1, float2* a2) {
 		v3 = -v3;
 	}
 	return v5 >= 5.0 || v3 >= 5.0;
-}
-
-//----- (004FEAE0) --------------------------------------------------------
-int nox_xxx_playerCancelSpells_4FEAE0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result; // eax
-	int v2;     // esi
-
-	result = nox_xxx_spellCastedFirst_4FE930();
-	if (result) {
-		do {
-			v2 = *(uint32_t*)(result + 116);
-			if (*(uint32_t*)(result + 16) == a1) {
-				nox_xxx_spellCancelSpellDo_4FE9D0(result);
-			}
-			result = v2;
-		} while (v2);
-	}
-	return result;
-}
-
-//----- (004FEB60) --------------------------------------------------------
-void sub_4FEB60(int a1, int a2) {
-	unsigned int result; // eax
-
-	result = *(uint32_t*)(a2 + 8);
-	if (result & 0x1000) {
-		result = *(uint32_t*)(a2 + 12);
-		if (result & 0x40000) {
-			nox_xxx_spellCancelDurSpell_4FEB10(43, a1);
-		}
-		if (*(uint32_t*)(a2 + 12) & 0x4000000) {
-			nox_xxx_spellCancelDurSpell_4FEB10(59, a1);
-		}
-	}
 }
 
 //----- (004FEE90) --------------------------------------------------------
