@@ -3631,31 +3631,6 @@ char* nox_xxx_newPlayerSendAllPlayers_4DE300(int a1) {
 	return result;
 }
 
-//----- (004DE380) --------------------------------------------------------
-int nox_xxx_servMinimapRevealFlag_4DE380(int a1) {
-	int result; // eax
-	int i;      // esi
-	int v3;     // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 1563284)) {
-		*getMemU32Ptr(0x5D4594, 1563284) = nox_xxx_getNameId_4E3AA0("GameBall");
-	}
-	if (!*getMemU32Ptr(0x5D4594, 1563272)) {
-		*getMemU32Ptr(0x5D4594, 1563272) = nox_xxx_getNameId_4E3AA0("Crown");
-	}
-	result = nox_server_getFirstObject_4DA790();
-	for (i = result; result; i = result) {
-		if (*(uint8_t*)(i + 16) & 4) {
-			v3 = *(unsigned short*)(i + 4);
-			if ((unsigned short)v3 == *getMemU32Ptr(0x5D4594, 1563284) || v3 == *getMemU32Ptr(0x5D4594, 1563272)) {
-				nox_xxx_netMarkMinimapObject_417190(a1, i, 1);
-			}
-		}
-		result = nox_server_getNextObject_4DA7A0(i);
-	}
-	return result;
-}
-
 //----- (004DE410) --------------------------------------------------------
 void sub_4DE410(int a1) {
 	int v1;           // ebp
