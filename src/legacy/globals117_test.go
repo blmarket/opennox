@@ -20,19 +20,27 @@ func TestMinimapRevealFlag(t *testing.T) {
 	setTestTypes(t, s, "Wolf", "GameBall", "Crown")
 	inds := []uint16{uint16(s.Types.ByID("Wolf").Ind2()), uint16(s.Types.ByID("GameBall").Ind2()), uint16(s.Types.ByID("Crown").Ind2())}
 	// (The types of the balls and crowns, found once.)
-	ball := cmemmap(0x5D4594, 1563284, 4).restored(t)
-	crown := cmemmap(0x5D4594, 1563272, 4).restored(t)
+	// (Of the bytes around them, of 0: of the checks of their words.)
+	around := cmemmap(0x5D4594, 1563268, 24).restored(t)
+	for i := range around {
+		around[i] = 0
+	}
+	ball := cmemmap(0x5D4594, 1563284, 4)
+	crown := cmemmap(0x5D4594, 1563272, 4)
 	t.Cleanup(func() { s.Objs.List = nil })
 	t.Cleanup(s.Players.ResetAll)
 	var res []any
 	for seed := uint64(0); seed < 1000; seed++ {
 		r := newTestRand(seed)
 		s.Players.ResetAll()
-		if r.IntN(3) == 0 {
-			ball.set32(0, 0)
-		}
-		if r.IntN(3) == 0 {
-			crown.set32(0, 0)
+		// (Of none, or stale ones of their low or high bytes, found once.)
+		for _, c := range []cmem{ball, crown} {
+			switch r.IntN(4) {
+			case 0:
+				c.set32(0, 0)
+			case 1:
+				c.set32(0, []uint32{uint32(inds[0]), 0x01000000}[r.IntN(2)])
+			}
 		}
 		// Objects of the server, of types, and of the flag 4 at 16 or not.
 		var objs testMems
@@ -55,13 +63,13 @@ func TestMinimapRevealFlag(t *testing.T) {
 				break
 			}
 		}
-		res = append(res, objs.ref(uint32(ret)), marks, ball.u32(0) == uint32(inds[1]), crown.u32(0) == uint32(inds[2]))
+		res = append(res, objs.ref(uint32(ret)), marks, ball.u32(0), crown.u32(0))
 		for _, o := range objs {
 			res = append(res, o.u32(20))
 			s.Players.Nox_xxx_netUnmarkMinimapObj_417300(ntype.PlayerInd(a1), (*server.Object)(o.ptr(0)), 0xFFFFFFFF)
 		}
 	}
-	require.Equal(t, "b16c1ee8a99c9b6d5b65179ffa60b7f8df352fc4", hashResults(res...))
+	require.Equal(t, "f08909a48e002513a3feb7a80fd69aa9ee2471b3", hashResults(res...))
 }
 
 func TestUnitsCanHarm(t *testing.T) {
@@ -71,7 +79,7 @@ func TestUnitsCanHarm(t *testing.T) {
 	var res []any
 	for seed := uint64(0); seed < 3000; seed++ {
 		r := newTestRand(seed)
-		setGameFlags(t, noxflags.GameFlag([]uint32{0, 2048, 512, 2560, r.Uint32() & 0xA00}[r.IntN(5)]))
+		setGameFlags(t, noxflags.GameFlag([]uint32{0, 2048, 512, 2560, r.Uint32() & 0xA01, 1, 0x201, 0x801}[r.IntN(8)]))
 		s.Players.ResetAll()
 		s.Abils.Reset()
 		// The players (of their units, of the flag 2 at 16 or not; of one for the flag 2048).
@@ -89,7 +97,7 @@ func TestUnitsCanHarm(t *testing.T) {
 		// ability 4 of the second, or not.
 		obj := func() cmem {
 			o := newObject(t)
-			o.set32(8, []uint32{0, 2, 4, 6}[r.IntN(4)])
+			o.set32(8, []uint32{0, 2, 4, 6, 1, 3}[r.IntN(6)])
 			o[52] = uint8(r.IntN(3))
 			return o
 		}
@@ -113,5 +121,5 @@ func TestUnitsCanHarm(t *testing.T) {
 		}
 		res = append(res, ctest_sub_4E9A30(a1.ptr(0), p2))
 	}
-	require.Equal(t, "661452e8071a62672c0545a6dea411f94675b680", hashResults(res...))
+	require.Equal(t, "ed5b6c5c9472dd0c126f802e0e24c1a98a5790bb", hashResults(res...))
 }
