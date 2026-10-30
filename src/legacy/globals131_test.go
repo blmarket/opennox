@@ -16,17 +16,28 @@ import (
 // functions of windows, and the shows and hides of windows (of the observers, the flags and the
 // selections of characters). The expected values are those of the original C code.
 
-// testThingTypes makes the n types of things of the client of tc (of the indexes 1 to n), as their
-// memory, freed at the end of the test.
+// testThingTypes makes the n types of things of the client of tc (of the indexes 1 to n, of the
+// names a, b, ...), as their memory, freed at the end of the test.
 func testThingTypes(t testing.TB, tc *client.Client, n int) []cmem {
+	var names []string
+	for i := 0; i < n; i++ {
+		names = append(names, string(rune('a'+i)))
+	}
+	return testThingTypesNamed(t, tc, names...)
+}
+
+// testThingTypesNamed makes the types of things of the names of the client of tc (of the indexes
+// from 1), as their memory, freed at the end of the test.
+func testThingTypesNamed(t testing.TB, tc *client.Client, names ...string) []cmem {
 	tc.Things.Nox_things_free_44C580_B()
 	t.Cleanup(tc.Things.Nox_things_free_44C580_B)
 	var res []cmem
-	for i := 0; i < n; i++ {
+	for i, name := range names {
 		// The name (of a string of 8 bits), and no fields, freed with the file.
-		p, _ := alloc.Malloc(2)
-		data := cmemAt(p, 2)
-		data[0], data[1] = 1, 'a'+uint8(i)
+		p, _ := alloc.Malloc(uintptr(1 + len(name)))
+		data := cmemAt(p, 1+len(name))
+		data[0] = uint8(len(name))
+		copy(data[1:], name)
 		f := binfile.NewMemFile(data.ptr(0), len(data))
 		require.NoError(t, tc.Things.ReadType(f, nil))
 		f.Free()
