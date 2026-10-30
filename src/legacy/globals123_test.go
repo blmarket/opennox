@@ -70,7 +70,7 @@ func TestReplenShopsJournals(t *testing.T) {
 			it.set32(8, []uint32{0, 0x1000, r.Uint32() &^ 0x100}[r.IntN(3)])
 			mods := newCmem(t, 16)
 			for i := 0; i < 4; i++ {
-				mods.set32(4*i, uint32(r.IntN(2)))
+				mods.set32(4*i, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
 			}
 			it.setPtr(692, mods)
 			for i := 0; i < 6; i++ {
@@ -132,5 +132,5 @@ func TestReplenShopsJournals(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "bd4f37161383d9d31c38a886968a1cfee6811a4a", hashResults(res...))
+	require.Equal(t, "7755db9883840c4e4079abc805d2e3b665d363eb", hashResults(res...))
 }
