@@ -91,6 +91,8 @@ func TestTeamsExpiresActions(t *testing.T) {
 				m.setPtr(0, members[i+1])
 			}
 		}
+		// (Of no random words of the addresses of the blocks, by chance: of their refs.)
+		nonAddr(append(testMems{o, ud}, members...), o, 20, 128, 136)
 		var ret any
 		switch r.IntN(12) {
 		case 0:

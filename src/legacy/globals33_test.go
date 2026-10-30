@@ -92,6 +92,18 @@ func startWords(s testMems) []uint32 {
 	return res
 }
 
+// nonAddr flips the low bits of the words of m at the offs that are of the starts of the blocks of
+// s, by chance: of no refs of them in startWords, for random words.
+func nonAddr(s testMems, m cmem, offs ...int) {
+	for _, off := range offs {
+		for _, b := range s {
+			if m.u32(off) == uint32(b.addr(0)) {
+				m.set32(off, m.u32(off)^1)
+			}
+		}
+	}
+}
+
 func TestShopItemRemove(t *testing.T) {
 	s := newTestServer(t)
 	setGameFlags(t, 0)
@@ -127,6 +139,11 @@ func TestShopItemRemove(t *testing.T) {
 		item := newObject(t).addr(0)
 		if len(objs) > 0 && r.IntN(4) != 0 {
 			item = objs[r.IntN(len(objs))].addr(0)
+		}
+		for i := range items {
+			all := append(append(testMems{}, items...), objs...)
+			nonAddr(all, objs[i], 36)
+			nonAddr(all, items[i], 4)
 		}
 		ret := ctest_sub_50E7A0(ts.ptr(0), item)
 		// (The items, and their objects, by their references: of their starts only, for the random

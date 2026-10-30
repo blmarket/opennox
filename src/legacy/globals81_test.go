@@ -103,6 +103,11 @@ func TestInventoryItemsFieldsModes(t *testing.T) {
 			drag.set32(128, uint32(a1))
 		}
 		all := append(testMems{grid}, ds...)
+		// (Of no random words of the addresses of the blocks, by chance: of their refs in the
+		// words of the blocks.)
+		for _, d := range ds {
+			nonAddr(all, d, 128, 140, 292, 296, 448, 452)
+		}
 		var ret any
 		switch r.IntN(7) {
 		case 0:
