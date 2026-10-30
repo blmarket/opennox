@@ -2263,32 +2263,6 @@ int sub_41E470() {
 	return result;
 }
 
-//----- (0041FDE0) --------------------------------------------------------
-int nox_xxx_officialStringCmp_41FDE0() {
-	int v0;         // ebx
-	size_t v1;      // eax
-	const char* v3; // [esp+8h] [ebp-8h]
-	const char* v4; // [esp+Ch] [ebp-4h]
-
-	memset(getMemAt(0x85B3FC, 10308), 0, 0x6Cu);
-	if (sub_41FBE0(&v3, &v4) != 1) {
-		return 0;
-	}
-	v0 = sub_4207E0();
-	if (v0) {
-		strcpy((char*)(v0 + 228), v3);
-		strcpy((char*)(v0 + 238), v4);
-		sub_41FA50(v3);
-		v1 = strcspn((const char*)(v0 + 24), ":");
-		if (!strncmp("Official", (const char*)(v1 + v0 + 25), 8u)) {
-			nox_xxx_setGameFlags_40A4D0(0x1000000);
-		} else {
-			nox_common_gameFlags_unset_40A540(0x1000000);
-		}
-	}
-	return 1;
-}
-
 //----- (00420230) --------------------------------------------------------
 int sub_420230(char* a1, uint16_t* a2) {
 	int v2;       // ebx

@@ -4983,46 +4983,6 @@ int nox_xxx_quickBarWnd_45EF50(int a1, int a2, unsigned int a3) {
 }
 // 45F261: variable 'v13' is possibly undefined
 
-//----- (0045F300) --------------------------------------------------------
-void nox_xxx_clientSwapQuickbarKeys_45F300(int a1, int a2, int a3) {
-	int v3;       // eax
-	int v4;       // ecx
-	int v5;       // edx
-	uint32_t* v6; // eax
-	wchar2_t* v7;  // eax
-	wchar2_t* v8;  // eax
-
-	v3 = *(uint32_t*)(a1 + 204);
-	v4 = *(uint32_t*)(v3 + 8 * a2);
-	v5 = *(uint32_t*)(v3 + 8 * a2 + 4);
-	*(uint32_t*)(v3 + 8 * a2) = *(uint32_t*)(8 * a3 + v3);
-	*(uint32_t*)(v3 + 8 * a2 + 4) = *(uint32_t*)(8 * a3 + v3 + 4);
-	v6 = (uint32_t*)(*(uint32_t*)(a1 + 204) + 8 * a3);
-	*v6 = v4;
-	v6[1] = v5;
-	v7 = (wchar2_t*)nox_xxx_spellTitle_424930(*(uint32_t*)(*(uint32_t*)(a1 + 204) + 8 * a2));
-	nox_xxx_wndWddSetTooltip_46B000((wchar2_t*)(*(uint32_t*)(a1 + 4 * a2 + 212) + 36), v7);
-	v8 = (wchar2_t*)nox_xxx_spellTitle_424930(*(uint32_t*)(8 * a3 + *(uint32_t*)(a1 + 204)));
-	nox_xxx_wndWddSetTooltip_46B000((wchar2_t*)(*(uint32_t*)(a1 + 4 * a3 + 212) + 36), v8);
-}
-
-//----- (0045F390) --------------------------------------------------------
-void sub_45F390(int a1, int a2, int a3, int a4) {
-	int v4;      // edi
-	int v5;      // ebx
-	wchar2_t* v6; // eax
-
-	v4 = *(uint32_t*)(a2 + 8 * a4);
-	v5 = *(uint32_t*)(a2 + 8 * a4 + 4);
-	*(uint32_t*)(a2 + 8 * a4) = *(uint32_t*)(a1 + 8 * a3);
-	*(uint32_t*)(a2 + 8 * a4 + 4) = *(uint32_t*)(a1 + 8 * a3 + 4);
-	*(uint32_t*)(a1 + 8 * a3) = v4;
-	*(uint32_t*)(a1 + 8 * a3 + 4) = v5;
-	v6 = (wchar2_t*)nox_xxx_spellTitle_424930(*(uint32_t*)(a2 + 8 * a4));
-	nox_xxx_wndWddSetTooltip_46B000(
-		(wchar2_t*)(*(uint32_t*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 4 * a4 + 212) + 36), v6);
-}
-
 //----- (0045F450) --------------------------------------------------------
 int nox_xxx_quickbarButtonBookWnd_45F450(int a1, unsigned int a2) {
 	if (a2 >= 5) {
