@@ -7364,23 +7364,6 @@ LABEL_17:
 }
 // 540B90: using guessed type int var_224[137];
 
-//----- (00540D40) --------------------------------------------------------
-int sub_540D40(int a1) {
-	int v1; // esi
-
-	v1 = nox_xxx_spellCastedFirst_4FE930();
-	if (!v1) {
-		return 0;
-	}
-	while (!sub_540D20(*(uint32_t*)(v1 + 4)) || *(uint32_t*)(v1 + 16) != a1) {
-		v1 = nox_xxx_spellCastedNext_4FE940(v1);
-		if (!v1) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (00540D90) --------------------------------------------------------
 int nox_xxx_mobCastRelated2_540D90(int a1, int a2) {
 	int v2;       // ebp
@@ -8354,26 +8337,6 @@ char nox_xxx_mobActionPickupObject_544B90(int a1) {
 		}
 	}
 	return nox_xxx_monsterPopAction_50A160(a1);
-}
-
-//----- (00544C40) --------------------------------------------------------
-int nox_xxx_mobGenericDeath_544C40(int a1) {
-	int v1;              // edi
-	int v2;              // eax
-	int result = 0;      // eax
-	int (*result2)(int); // eax
-
-	v1 = *(uint32_t*)(a1 + 748);
-	v2 = nox_xxx_monsterGetSoundSet_424300(a1);
-	if (v2) {
-		nox_xxx_aud_501960(*(uint32_t*)(v2 + 60), a1, 0, 0);
-	}
-	nox_xxx_scriptCallByEventBlock_502490((int*)(v1 + 1264), 0, a1, 7);
-	result2 = *(int (**)(int))(*(uint32_t*)(v1 + 484) + 228);
-	if (result2) {
-		result = result2(a1);
-	}
-	return result;
 }
 
 //----- (00544CA0) --------------------------------------------------------
