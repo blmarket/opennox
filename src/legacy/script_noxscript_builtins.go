@@ -68,7 +68,7 @@ func CallScriptBuiltin(fi asm.Builtin) (int, bool) {
 }
 
 func Nox_script_StartupScreen_516600_A() {
-	C.nox_script_StartupScreen_516600_A()
+	nox_script_StartupScreen_516600_A()
 }
 
 func Sub_512E80(str string) int {
