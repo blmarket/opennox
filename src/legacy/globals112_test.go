@@ -39,7 +39,7 @@ func TestDurSpellsCancel(t *testing.T) {
 		for i := 0; i < 2; i++ {
 			o := newObject(t)
 			setObjServer(t, o, s)
-			o.set32(8, []uint32{0, 4, 2, 0xFFFFFFFB, 6}[r.IntN(5)])
+			o.set32(8, []uint32{0, 4, 2, 0xFFFFFFFB, 6, 5, r.Uint32()}[r.IntN(7)])
 			o.set32(36, uint32(r.IntN(0x10000)))
 			targets = append(targets, o)
 		}
@@ -86,5 +86,5 @@ func TestDurSpellsCancel(t *testing.T) {
 		}
 		res = append(res, ret, flags, net.sent())
 	}
-	require.Equal(t, "277886225d99c5dbfde006e34a6c7eef7b837516", hashResults(res...))
+	require.Equal(t, "887c01d4ba5c6762a3c25017df346efb16d57f51", hashResults(res...))
 }
