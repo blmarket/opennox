@@ -2498,46 +2498,6 @@ uint16_t* sub_42B810(short* a1, unsigned int* a2) {
 	return v57;
 }
 
-//----- (0042C480) --------------------------------------------------------
-uint16_t* sub_42C480(nox_packet_t* this, unsigned int* a2) {
-	nox_packet_t* v2;       // ebx
-	nox_packet_field_t* i;  // eax
-	unsigned int v4;        // ecx
-	uint16_t* v5;           // edi
-	nox_packet_field_t* v6; // ebx
-	uint32_t* v7;           // ebp
-	char* v8;               // ebp
-	int v9;                 // ebp
-
-	v2 = this;
-	*a2 = 4;
-	for (i = this->head; i; i = i->next) {
-		v4 = *a2 + 8;
-		*a2 = v4;
-		*a2 = i->size + v4 + (-(((unsigned char)i->size + (uint8_t)v4) & 3) & 3);
-	}
-	v5 = (uint16_t*)calloc(1, *a2);
-	*v5 = htons(*(uint16_t*)a2);
-	v5[1] = htons(v2->id);
-	v6 = v2->head;
-	v7 = (uint32_t*)(v5 + 2);
-	if (!v6) {
-		return v5;
-	}
-	do {
-		sub_42CC70(v6);
-		*v7 = *(uint32_t*)v6->id;
-		v7[1] = *(uint32_t*)&v6->data_type;
-		v8 = (char*)(v7 + 2);
-		memcpy(v8, v6->data, ntohs(v6->size));
-		v9 = (int)&v8[ntohs(v6->size)];
-		v7 = (uint32_t*)((-(ntohs(v6->size) & 3) & 3) + v9);
-		sub_42CCE0(v6);
-		v6 = v6->next;
-	} while (v6);
-	return v5;
-}
-
 //----- (00431270) --------------------------------------------------------
 void sub_431270() {
 	if (dword_5d4594_805984) {
