@@ -535,27 +535,6 @@ void sub_4BD7A0(nox_audio_voice_t* lpMem) {
 	free(lpMem);
 }
 
-//----- (004BD7C0) --------------------------------------------------------
-uint32_t* sub_4BD7C0(nox_audio_voice_t* a1) {
-	uint32_t* result; // eax
-
-	a1->field_276 = sub_4BD8C0;
-	a1->field_280 = sub_4BD940;
-	a1->field_284 = sub_4BD9B0;
-	a1->field_136 = 0;
-	a1->field_140 = 0;
-	a1->field_144 = 0;
-	a1->field_152 = 0;
-	a1->field_12 = 1;
-	sub_4BDC00((int)&a1->field_120);
-	a1->field_120 = 0;
-	a1->field_116 = (void*)*getMemU32Ptr(0x5D4594, 1193340);
-	a1->field_112 = 0;
-	result = sub_4864A0(a1->field_16);
-	a1->field_288 = 0;
-	return result;
-}
-
 //----- (004BD840) --------------------------------------------------------
 void sub_4BD840(nox_audio_voice_t* a3) {
 	nox_audio_channel_t* v1; // ebp
@@ -583,103 +562,11 @@ void sub_4BD840(nox_audio_voice_t* a3) {
 	}
 }
 
-//----- (004BD8C0) --------------------------------------------------------
-int sub_4BD8C0(int a1) {
-	int (*v1)(int); // eax
-	int result;     // eax
-	int v3;         // eax
-	int v4;         // eax
-
-	v1 = *(int (**)(int))(a1 + 136);
-	if (v1) {
-		result = v1(a1);
-		if (result) {
-			*(uint32_t*)(a1 + 300) = 0;
-			*(uint32_t*)(a1 + 304) = 0;
-			*(uint32_t*)(a1 + 296) = 0;
-			return result;
-		}
-	} else {
-		if (*(uint32_t*)(a1 + 292)) {
-			v3 = nox_common_list_getNext_425940(*(int**)(a1 + 292));
-			*(uint32_t*)(a1 + 292) = v3;
-			if (v3) {
-				*(uint32_t*)(a1 + 296) = *(uint32_t*)(v3 + 12);
-				v4 = *(uint32_t*)(v3 + 16);
-				*(uint32_t*)(a1 + 300) = v4;
-				*(uint32_t*)(a1 + 304) = v4;
-				return 0;
-			}
-		}
-		*(uint32_t*)(a1 + 300) = 0;
-	}
-	return 0;
-}
-
-//----- (004BD940) --------------------------------------------------------
-int sub_4BD940(int a1) {
-	void (*v1)(int); // eax
-
-	if (*(uint32_t*)(a1 + 128)) {
-		if (*(int*)(a1 + 128) != -1) {
-			--*(uint32_t*)(a1 + 128);
-		}
-		sub_4BDB90((nox_audio_voice_t*)a1, *(uint32_t**)(a1 + 288));
-	} else {
-		sub_4BDB90((nox_audio_voice_t*)a1, 0);
-	}
-	v1 = *(void (**)(int))(a1 + 140);
-	if (v1) {
-		v1(a1);
-	}
-	if (*(uint32_t*)(a1 + 288)) {
-		(*(void (**)(int))(*(uint32_t*)(a1 + 172) + 36))(a1);
-	}
-	return 0;
-}
-
-//----- (004BD9B0) --------------------------------------------------------
-int sub_4BD9B0(nox_audio_voice_t* a2) {
-	int v1;                        // eax
-	int (*v2)(nox_audio_voice_t*); // eax
-	int result;                    // eax
-
-	a2->field_288 = 0;
-	v1 = a2->field_124;
-	LOBYTE(v1) = v1 & 0xFA;
-	a2->field_124 = v1;
-	a2->field_128 = 0;
-	sub_4864A0(a2->field_16);
-	v2 = (int (*)(nox_audio_voice_t*))a2->field_144;
-	if (v2) {
-		result = v2(a2);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004BDA60) --------------------------------------------------------
 void sub_4BDA60(void* lpMem) {
 	sub_4BDA80((int)lpMem);
 	sub_486E90(lpMem);
 	sub_4BD7A0(lpMem);
-}
-
-//----- (004BDA80) --------------------------------------------------------
-int sub_4BDA80(int a1) {
-	int result = 0;      // eax
-	int (*result2)(int); // eax
-
-	if (*(uint8_t*)(a1 + 124) & 5) {
-		(*(void (**)(int))(*(uint32_t*)(a1 + 172) + 16))(a1);
-	}
-	result2 = *(int (**)(int))(a1 + 148);
-	if (result2) {
-		result = (int)result2(a1);
-	}
-	*(uint32_t*)(a1 + 288) = 0;
-	return result;
 }
 
 //----- (004BDB40) --------------------------------------------------------
