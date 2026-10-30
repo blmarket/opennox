@@ -1504,5 +1504,3 @@ int sub_57F2A0(float2* a1, int a2, int a3) {
 }
 
 int nox_xxx_j_inventoryNameSignInit_467460(void) { return nox_xxx_inventoryNameSignInit_4671E0(); }
-
-void nox_xxx_j_allocHitArray_511840(void) { nox_xxx_allocHitArray_5486D0(); }

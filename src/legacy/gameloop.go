@@ -176,7 +176,7 @@ func Sub_48D760() {
 	sub_48D760()
 }
 func Sub_417CF0() {
-	C.sub_417CF0()
+	sub_417CF0()
 }
 func Sub_499450() {
 	sub_499450()

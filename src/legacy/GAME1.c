@@ -1104,9 +1104,6 @@ char* nox_xxx_clientEquipWeaponArmor_417AA0(char a1, int a2, int a3, int a4) {
 	return result;
 }
 
-//----- (00417CF0) --------------------------------------------------------
-int sub_417CF0() { return nox_server_teamsZzz_419030(0); }
-
 //----- (00417EA0) --------------------------------------------------------
 int nox_xxx_mapInfoSetCapflag_417EA0() {
 	int v0; // eax
