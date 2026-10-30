@@ -8049,27 +8049,6 @@ void nox_xxx_inventoryPutImpl_4F3070(nox_object_t* a1p, nox_object_t* item, int 
 //----- (004F3180) --------------------------------------------------------
 extern int nox_cheat_allowall;
 
-bool nox_xxx_playerCheckStrength_4F3180(nox_object_t* a1p, nox_object_t* item) {
-	int a1 = a1p;
-	if (nox_cheat_allowall) {
-		return 1;
-	}
-	int v2;       // esi
-	uint32_t* v3; // eax
-	bool result;  // al
-
-	if (*(uint8_t*)(a1 + 8) & 4 &&
-		((v2 = nox_xxx_unitGetStrength_4F9FD0(a1), !(*(uint32_t*)&item->obj_class & 0x2000000))
-			 ? (v3 = nox_xxx_getProjectileClassById_413250(*(unsigned short*)&item->typ_ind))
-			 : (v3 = nox_xxx_equipClothFindDefByTT_413270(*(unsigned short*)&item->typ_ind)),
-		 v3)) {
-		result = v2 >= *((unsigned short*)v3 + 30);
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004F3350) --------------------------------------------------------
 int nox_xxx_pickupFood_4F3350(int a1, int a2, int a3) {
 	int v4;            // ebx

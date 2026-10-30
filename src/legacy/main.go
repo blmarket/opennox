@@ -40,11 +40,11 @@ func nox_xxx_gameGetScreenBoundaries_43BEB0_get_video_mode(w, h, d *int) {
 func sub_4AA9C0() int { return Sub_4AA9C0() }
 
 func Nox_xxx_loadLook_415D50() {
-	C.nox_xxx_loadLook_415D50()
+	nox_xxx_loadLook_415D50()
 }
 
 func Nox_xxx_loadModifyers_4158C0() {
-	C.nox_xxx_loadModifyers_4158C0()
+	nox_xxx_loadModifyers_4158C0()
 }
 
 func Sub_4D11A0() {

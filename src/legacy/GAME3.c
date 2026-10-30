@@ -2000,31 +2000,6 @@ int sub_4A7330(int a1, int a2, int* a3, unsigned int a4) {
 	return result;
 }
 
-//----- (004A7C60) --------------------------------------------------------
-int sub_4A7C60(char* a1) {
-	char* v1;   // eax
-	char* v2;   // eax
-
-	if (!a1) {
-		return 0;
-	}
-	*getMemU32Ptr(0x5D4594, 1308736) = 0;
-	*getMemU32Ptr(0x5D4594, 1308732) = 0;
-	v1 = strtok(a1, ",\t\r\n");
-	if (v1) {
-		*getMemU32Ptr(0x5D4594, 1308732) = atoi(v1);
-	}
-	v2 = strtok(0, " \t\r\n");
-	if (v2) {
-		*getMemU32Ptr(0x5D4594, 1308736) = atoi(v2);
-	}
-	if (*getMemU32Ptr(0x5D4594, 1308732) && *getMemU32Ptr(0x5D4594, 1308736)) {
-		return 1;
-	} else {
-		return 0;
-	}
-}
-
 //----- (004A84E0) --------------------------------------------------------
 int nox_xxx_wndRadioButtonProc_4A84E0(uint32_t* a1, int a2, int a3, int a4) {
 	int v4;      // eax
