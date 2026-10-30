@@ -79,7 +79,8 @@ func TestPairsLooksStrengths(t *testing.T) {
 			ret = []any{ctest_sub_4A7C60(p), pair.u32(0), pair.u32(4), buf.clone()}
 		case 1:
 			lk := tables[r.IntN(len(tables))]
-			lk.flag.set32(0, []uint32{0, 0, 0, 1, r.Uint32()}[r.IntN(5)])
+			// (Of small words: of no addresses of Go for the results.)
+			lk.flag.set32(0, []uint32{0, 0, 0, 1, r.Uint32() & 0xFFFF}[r.IntN(5)])
 			for i := range lk.tbl {
 				lk.tbl[i] = 0
 			}
@@ -139,5 +140,5 @@ func TestPairsLooksStrengths(t *testing.T) {
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "ec199a9e1a43ea83a15048a91367066a2a6e32ee", hashResults(res...))
+	require.Equal(t, "d0feb05aac3536d060f413e9e8d5295703eceddf", hashResults(res...))
 }
