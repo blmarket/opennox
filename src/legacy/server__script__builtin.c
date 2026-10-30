@@ -233,28 +233,6 @@ int nox_script_JournalDelete_515550() {
 	return 0;
 }
 
-//----- (005155A0) --------------------------------------------------------
-int nox_script_JournalEdit_5155A0() {
-	short v0; // si
-	int v1;   // edi
-	int v2;   // eax
-	int v3;   // eax
-
-	v0 = nox_script_pop();
-	v1 = nox_script_pop();
-	v2 = nox_script_pop();
-	if (v2) {
-		v3 = nox_server_scriptValToObjectPtr_511B60(v2);
-		if (v3) {
-			nox_xxx_comJournalEntryUpdate_427720(v3, nox_script_getString_512E40(v1), v0);
-			return 0;
-		}
-	} else {
-		nox_xxx_comUpdateEntryAll_427770(nox_script_getString_512E40(v1), v0);
-	}
-	return 0;
-}
-
 //----- (00515C40) --------------------------------------------------------
 int nox_script_SetRoamFlag_515C40(int a1) {
 	char v1; // bl
@@ -340,25 +318,6 @@ int nox_script_builtin_516790(void* this) {
 		nox_script_push((*(uint32_t*)(v2 + 12) >> 8) & 1);
 	} else {
 		nox_script_push((int)v4);
-	}
-	return 0;
-}
-
-//----- (005167D0) --------------------------------------------------------
-int nox_script_BecomePet_5167D0() {
-	char* v0; // esi
-	int v1;   // eax
-	int v2;   // eax
-	int v3;   // ecx
-
-	v0 = nox_common_playerInfoFromNum_417090(31);
-	v1 = nox_script_pop();
-	v2 = nox_server_scriptValToObjectPtr_511B60(v1);
-	if (v2) {
-		v3 = *((uint32_t*)v0 + 514);
-		if (v3) {
-			nox_xxx_unitBecomePet_4E7B00(v3, v2);
-		}
 	}
 	return 0;
 }

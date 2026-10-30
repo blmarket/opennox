@@ -2812,30 +2812,6 @@ int sub_4FEA70(int a1, float2* a2) {
 	return v5 >= 5.0 || v3 >= 5.0;
 }
 
-//----- (004FEE90) --------------------------------------------------------
-void nox_xxx_cancelAllSpells_4FEE90(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // eax
-	int v2; // esi
-	int v3; // edi
-
-	v1 = nox_xxx_spellCastedFirst_4FE930();
-	v2 = v1;
-	if (v1) {
-		do {
-			v3 = nox_xxx_spellCastedNext_4FE940(v2);
-			v1 = *(uint32_t*)(v2 + 16);
-			if (v1 == a1) {
-				v1 = *(uint32_t*)(v2 + 4);
-				if (v1 == 24 || v1 == 43 || v1 == 35 || v1 == 8 || v1 == 22 || v1 == 59 || v1 == 67) {
-					nox_xxx_spellCancelSpellDo_4FE9D0(v2);
-				}
-			}
-			v2 = v3;
-		} while (v3);
-	}
-}
-
 //----- (004FF130) --------------------------------------------------------
 char* nox_xxx_netStartDurationRaySpell_4FF130(int a1) {
 	char* result;  // eax
@@ -2908,32 +2884,6 @@ char* nox_xxx_netStartDurationRaySpell_4FF130(int a1) {
 		nox_xxx_netSendPacket1_4E5390(255, (int)v11, 7, 0, 1);
 		nox_xxx_netMarkMinimapForAll_4174B0(*(uint32_t*)(a1 + 16), 2);
 		result = nox_xxx_netMarkMinimapForAll_4174B0(*(uint32_t*)(a1 + 48), 2);
-	}
-	return result;
-}
-
-//----- (004FF2D0) --------------------------------------------------------
-int sub_4FF2D0(int a1, int a2) {
-	int result; // eax
-	int v3;     // ecx
-
-	result = nox_xxx_spellCastedFirst_4FE930();
-	if (!result) {
-		return 0;
-	}
-	while (1) {
-		if (!(*(uint8_t*)(result + 88) & 1) && *(uint32_t*)(result + 4) == a1) {
-			v3 = *(uint32_t*)(result + 48);
-			if (v3) {
-				if (v3 == a2) {
-					break;
-				}
-			}
-		}
-		result = nox_xxx_spellCastedNext_4FE940(result);
-		if (!result) {
-			return 0;
-		}
 	}
 	return result;
 }
