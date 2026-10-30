@@ -2040,22 +2040,6 @@ void nox_xxx_collideDoor_4E8AC0(int a2, int a3) {
 	}
 }
 
-//----- (004E8DF0) --------------------------------------------------------
-int nox_xxx_collidePickup_4E8DF0(int a1, int a2) {
-	int result; // eax
-	int v3;     // ecx
-
-	result = a2;
-	if (a2) {
-		v3 = *(uint32_t*)(a2 + 8);
-		if (!(v3 & 2) && (unsigned int)(gameFrame() - *(uint32_t*)(a1 + 128)) >= (int)gameFPS() >> 1 &&
-			(!(v3 & 4) || *(uint8_t*)(*(uint32_t*)(a2 + 748) + 240) & 1)) {
-			result = nox_xxx_inventoryServPlace_4F36F0(a2, a1, 1, 1);
-		}
-	}
-	return result;
-}
-
 //----- (004E8E60) --------------------------------------------------------
 int sub_4E8E60() {
 	int v0;          // esi
@@ -5129,85 +5113,6 @@ LABEL_21:
 	return 1;
 }
 
-//----- (004EE8F0) --------------------------------------------------------
-void nox_xxx_updatePoison_4EE8F0(nox_object_t* a1p, int a2) {
-	int a1 = a1p;
-	int v2;   // eax
-	int v3;   // eax
-	char* v4; // eax
-	int v5;   // eax
-	int v6;   // eax
-
-	if (a1) {
-		if (*(unsigned char*)(a1 + 540) > a2) {
-			*(uint8_t*)(a1 + 540) -= a2;
-		} else {
-			v2 = *(uint32_t*)(a1 + 556);
-			*(uint8_t*)(a1 + 540) = 0;
-			if (v2) {
-				*(uint32_t*)(v2 + 16) = 0;
-			}
-			v3 = *(uint32_t*)(a1 + 8);
-			if (v3 & 4) {
-				nox_xxx_playerUnsetStatus_417530(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276), 1024);
-				nox_xxx_netPriMsgToPlayer_4DA2C0(a1, "Health.c:PoisonFade", 0);
-			} else if (v3 & 2) {
-				if (nox_common_gameFlags_check_40A5C0(2048) && *(uint8_t*)(a1 + 12) & 0x10) {
-					v4 = nox_common_playerInfoFromNum_417090(31);
-					if (v4) {
-						v5 = *((uint32_t*)v4 + 514);
-						if (v5) {
-							nox_xxx_netReportObjectPoison_4D7F40(v5, (uint32_t*)a1, 0);
-						}
-					}
-				} else if (*(uint8_t*)(a1 + 12) & 0x80) {
-					v6 = *(uint32_t*)(a1 + 508);
-					if (v6) {
-						nox_xxx_netReportObjectPoison_4D7F40(v6, (uint32_t*)a1, 0);
-					}
-				}
-			}
-		}
-	}
-}
-
-//----- (004EE9D0) --------------------------------------------------------
-void nox_xxx_removePoison_4EE9D0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;   // eax
-	int v2;   // eax
-	char* v3; // eax
-	int v4;   // eax
-	int v5;   // eax
-
-	if (a1 && *(uint8_t*)(a1 + 540)) {
-		v1 = *(uint32_t*)(a1 + 556);
-		*(uint8_t*)(a1 + 540) = 0;
-		if (v1) {
-			*(uint32_t*)(v1 + 16) = 0;
-		}
-		v2 = *(uint32_t*)(a1 + 8);
-		if (v2 & 4) {
-			nox_xxx_playerUnsetStatus_417530(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276), 1024);
-		} else if (v2 & 2) {
-			if (nox_common_gameFlags_check_40A5C0(2048) && *(uint8_t*)(a1 + 12) & 0x10) {
-				v3 = nox_common_playerInfoFromNum_417090(31);
-				if (v3) {
-					v4 = *((uint32_t*)v3 + 514);
-					if (v4) {
-						nox_xxx_netReportObjectPoison_4D7F40(v4, (uint32_t*)a1, 0);
-					}
-				}
-			} else if (*(uint8_t*)(a1 + 12) & 0x80) {
-				v5 = *(uint32_t*)(a1 + 508);
-				if (v5) {
-					nox_xxx_netReportObjectPoison_4D7F40(v5, (uint32_t*)a1, 0);
-				}
-			}
-		}
-	}
-}
-
 //----- (004EEA90) --------------------------------------------------------
 void nox_xxx_setSomePoisonData_4EEA90(int a1, int a2) {
 	int v2;   // eax
@@ -8048,36 +7953,6 @@ void nox_xxx_inventoryPutImpl_4F3070(nox_object_t* a1p, nox_object_t* item, int 
 
 //----- (004F3180) --------------------------------------------------------
 extern int nox_cheat_allowall;
-
-//----- (004F3350) --------------------------------------------------------
-int nox_xxx_pickupFood_4F3350(int a1, int a2, int a3) {
-	int v4;            // ebx
-	unsigned char* v5; // eax
-
-	if (!a1 || !a2) {
-		return 0;
-	}
-	if (!sub_419E60(a1) && !(*(uint8_t*)(a2 + 12) & 0x84)) {
-		(*(void (**)(int, int))(a2 + 732))(a1, a2);
-	}
-	if (*(uint8_t*)(a2 + 16) & 0x20) {
-		return 1;
-	}
-	v4 = nox_xxx_pickupDefault_4F31E0(a1, a2, a3);
-	if (v4) {
-		v5 = getMemAt(0x587000, 215640);
-		if (*getMemU16Ptr(0x587000, 215646)) {
-			while (!(*(uint32_t*)(a2 + 12) & *(uint32_t*)v5) && !(*((uint16_t*)v5 + 2) & *(uint16_t*)(a2 + 24))) {
-				v5 += 8;
-				if (!*((uint16_t*)v5 + 3)) {
-					return v4;
-				}
-			}
-			nox_xxx_aud_501960(*((unsigned short*)v5 + 3), a1, 0, 0);
-		}
-	}
-	return v4;
-}
 
 //----- (004F3400) --------------------------------------------------------
 int sub_4F3400(int a1, int a2, int a3) {
