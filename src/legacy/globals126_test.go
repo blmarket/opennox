@@ -21,6 +21,8 @@ func TestShopExit(t *testing.T) {
 	itemsCls := cvar(ctestvar_nox_alloc_tradeItems_2386496()).restored(t)
 	head := cvar(ctestvar_dword_5d4594_2386500()).restored(t)
 	shops := cmemmap(0x5D4594, 2386364, 0x80+8).restored(t)
+	// (The freeze of the players, of the unfreezes of the C code of no flag.)
+	frozen := cmemmap(0x5D4594, 1567712, 4).restored(t)
 	var res []any
 	for seed := uint64(0); seed < 500; seed++ {
 		r := newTestRand(seed)
@@ -61,13 +63,19 @@ func TestShopExit(t *testing.T) {
 			shops[i] = 0xEE
 		}
 		a1 := sessions[r.IntN(len(sessions))]
+		frozen.set32(0, uint32(r.IntN(2)))
 		// The players (of units, of the players of their infos at 276, of their sessions at 280,
-		// unfrozen), or not.
+		// frozen or not: of the flag 2 at 16, of the monsters dead, of no pops of their actions), or
+		// not.
 		var units testMems
 		for _, off := range []int{8, 12} {
 			u := newObject(t)
 			u.set32(8, []uint32{4, 4, 0, 2}[r.IntN(4)])
 			u.set32(36, uint32(r.IntN(0x8000)))
+			u.set32(16, []uint32{0, 2, 2}[r.IntN(3)])
+			if u.u32(8)&2 != 0 {
+				u.set32(16, u.u32(16)|0x8000)
+			}
 			ud := newCmem(t, 284)
 			pi := newCmem(t, 2068)
 			pi[2064] = uint8(r.IntN(32))
@@ -87,8 +95,8 @@ func TestShopExit(t *testing.T) {
 		for i := 0; i < 34; i++ {
 			sh2 = append(sh2, refs.ref(shops.u32(4*i)))
 		}
-		res = append(res, sh2, refs.ref(head.u32(0)), s.Objs.Alive-alive, units[1].u32(280) != 0, units[3].u32(280) != 0)
+		res = append(res, sh2, refs.ref(head.u32(0)), s.Objs.Alive-alive, units[1].u32(280) != 0, units[3].u32(280) != 0, units[0].u32(16), units[2].u32(16), frozen.u32(0))
 		res = append(res, freeOrder(sh, sessions), freeOrder(ih, items), objs.dead(), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "5a83fbbdea9b85247203f17a42e906e2ad7b4e0c", hashResults(res...))
+	require.Equal(t, "9ab9f3f59f5f50bbbe6969b5afaea8f73cc2d9f4", hashResults(res...))
 }
