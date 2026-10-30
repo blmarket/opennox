@@ -126,15 +126,15 @@ func Nox_client_invAlterWeapon_4672C0() {
 }
 
 func Nox_client_quickHealthPotion_472220() {
-	C.nox_client_quickHealthPotion_472220()
+	nox_client_quickHealthPotion_472220()
 }
 
 func Nox_client_quickManaPotion_472240() {
-	C.nox_client_quickManaPotion_472240()
+	nox_client_quickManaPotion_472240()
 }
 
 func Nox_client_quickCurePoisonPotion_472260() {
-	C.nox_client_quickCurePoisonPotion_472260()
+	nox_client_quickCurePoisonPotion_472260()
 }
 
 func Nox_client_spellSetNext_4604F0() {

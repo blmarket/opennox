@@ -224,53 +224,6 @@ int nox_xxx_buttonFindFirstEmptySlot_461250() {
 	return -1;
 }
 
-//----- (004615C0) --------------------------------------------------------
-int sub_4615C0() {
-	int v0; // eax
-	int v1; // ecx
-
-	v0 = *getMemU32Ptr(0x5D4594, 1063640);
-	if (!*getMemU32Ptr(0x5D4594, 1063640)) {
-		v0 = nox_xxx_getTTByNameSpriteMB_44CFC0("Bow");
-		*getMemU32Ptr(0x5D4594, 1063640) = v0;
-	}
-	if (!array_5D4594_1049872[8]) {
-		return array_5D4594_1049872[7];
-	}
-	v1 = array_5D4594_1049872[8];
-	while (*(uint32_t*)(v1 + 108) != v0) {
-		v1 = *(uint32_t*)(v1 + 368);
-		if (!v1) {
-			return array_5D4594_1049872[7];
-		}
-	}
-	return array_5D4594_1049872[8];
-}
-
-//----- (00461970) --------------------------------------------------------
-int* sub_461970(int a1, int a2) {
-	int* v2; // edx
-	int v3;  // ecx
-
-	if (!(nox_get_thing(a2)->pri_class & 0x4000000)) {
-		v2 = nox_client_inventory_grid_1050020;
-		do {
-			v3 = 0;
-			int* ptr = v2;
-			do {
-				if (*((uint8_t*)ptr + 140) && *(uint32_t*)(*ptr + 108) == a2 && *((uint8_t*)ptr + 140) < 0x20u) {
-					ptr[(unsigned char)(*((uint8_t*)ptr + 140))++ + 1] = a1;
-					return ptr;
-				}
-				++v3;
-				ptr += NOX_INVENTORY_ROW_COUNT * (sizeof(nox_inventory_cell_t) / 4);
-			} while (v3 < 4);
-			v2 += sizeof(nox_inventory_cell_t) / 4;
-		} while ((int)v2 < (int)&nox_client_inventory_grid_1050020[NOX_INVENTORY_ROW_COUNT - 1]);
-	}
-	return 0;
-}
-
 //----- (00461B50) --------------------------------------------------------
 unsigned char* sub_461B50() {
 	int v0;                // ebx
@@ -444,37 +397,6 @@ LABEL_2:
 			goto LABEL_2;
 		}
 	}
-}
-
-//----- (00461E60) --------------------------------------------------------
-uint64_t** sub_461E60(uint64_t*** a1) {
-	uint64_t** v1;     // eax
-	int v2;            // edi
-	int v3;            // ecx
-	uint64_t** result; // eax
-
-	v1 = *a1;
-	v2 = (int)a1[1];
-	if (v2 < *((unsigned char*)*a1 + 140) - 1) {
-		v3 = 4 * v2 + 4;
-		do {
-			++v2;
-			*(uint64_t**)((char*)v1 + v3) = *(uint64_t**)((char*)v1 + v3 + 4);
-			v1 = *a1;
-			v3 += 4;
-		} while (v2 < *((unsigned char*)*a1 + 140) - 1);
-	}
-	if (!--*((uint8_t*)*a1 + 140)) {
-		nox_xxx_spriteDelete_45A4B0(**a1);
-		**a1 = 0;
-	}
-	result = (uint64_t**)(*a1)[34];
-	if (result) {
-		nox_xxx_clientSetAltWeapon_461550(0);
-		result = *a1;
-		(*a1)[34] = 0;
-	}
-	return result;
 }
 
 //----- (00461F90) --------------------------------------------------------
@@ -3171,33 +3093,6 @@ int nox_xxx_cliPrepareGameplay2_4721D0() {
 	nox_xxx_guiHealthManaInit_4714E0();
 	sub_472310();
 	return sub_4721A0(nox_client_getRenderGUI());
-}
-
-//----- (00472220) --------------------------------------------------------
-void nox_client_quickHealthPotion_472220() {
-	if (!nox_xxx_guiCursor_477600()) {
-		if (*getMemU32Ptr(0x5D4594, 1090308)) {
-			nox_xxx_cliUseCurePoison_4674E0(*getMemIntPtr(0x5D4594, 1090308));
-		}
-	}
-}
-
-//----- (00472240) --------------------------------------------------------
-void nox_client_quickManaPotion_472240() {
-	if (!nox_xxx_guiCursor_477600()) {
-		if (*getMemU32Ptr(0x5D4594, 1090844)) {
-			nox_xxx_cliUseCurePoison_4674E0(*getMemIntPtr(0x5D4594, 1090844));
-		}
-	}
-}
-
-//----- (00472260) --------------------------------------------------------
-void nox_client_quickCurePoisonPotion_472260() {
-	if (!nox_xxx_guiCursor_477600()) {
-		if (*getMemU32Ptr(0x5D4594, 1091380)) {
-			nox_xxx_cliUseCurePoison_4674E0(*getMemIntPtr(0x5D4594, 1091380));
-		}
-	}
 }
 
 //----- (00472280) --------------------------------------------------------

@@ -875,18 +875,3 @@ void nox_xxx_updateUnits_51B100_D() {
 		}
 	}
 }
-
-//----- (0057B140) --------------------------------------------------------
-bool sub_57B140() {
-	unsigned long long v0; // rdi
-	int result;            // eax
-
-	result = 0;
-	if (*getMemU64Ptr(0x5D4594, 2523796)) {
-		v0 = nox_xxx___Getcvt_57B180() + 5000;
-		if (v0 < nox_platform_get_ticks()) {
-			result = 1;
-		}
-	}
-	return result;
-}
