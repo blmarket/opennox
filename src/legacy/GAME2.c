@@ -1134,17 +1134,6 @@ void sub_452510(int a3) {
 	}
 }
 
-//----- (00452690) --------------------------------------------------------
-long long sub_452690(int a3, long long a4, int a5) {
-	long long result; // rax
-
-	*(uint32_t*)(a3 + 32) = a5;
-	result = a4 + nox_platform_get_ticks();
-	*(uint64_t*)(a3 + 288) = result;
-	*(uint32_t*)(a3 + 28) = 2;
-	return result;
-}
-
 //----- (004526F0) --------------------------------------------------------
 int sub_4526F0(int a1) {
 	uint32_t* v1; // esi

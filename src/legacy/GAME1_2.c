@@ -2704,9 +2704,6 @@ short sub_42CCE0(nox_packet_field_t* this) {
 	return v4;
 }
 
-//----- (00430B10) --------------------------------------------------------
-void nox_client_setMousePos_430B10(int x, int y) { nox_client_changeMousePos_430A00(x, y, true); }
-
 //----- (00431270) --------------------------------------------------------
 void sub_431270() {
 	if (dword_5d4594_805984) {
@@ -2824,15 +2821,6 @@ void sub_435040() {
 		data[4 * i + 3] = 0;
 		*getMemU8Ptr(0x5D4594, 808304 + i) = buf[i].field_0;
 	}
-}
-
-//----- (00435570) --------------------------------------------------------
-long long nox_xxx_initTime_435570() {
-	long long result; // rax
-
-	result = nox_platform_get_ticks();
-	*getMemU64Ptr(0x5D4594, 811908) = result;
-	return result;
 }
 
 //----- (00436550) --------------------------------------------------------

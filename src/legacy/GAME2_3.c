@@ -2437,18 +2437,6 @@ void nox_xxx_consoleEsc_49B7A0() {
 // 49B874: variable 'v1' is possibly undefined
 // 49B881: variable 'v2' is possibly undefined
 
-//----- (0049BB80) --------------------------------------------------------
-void* sub_49BB80(char a1) {
-	void* result; // eax
-
-	*getMemU8Ptr(0x5D4594, 1303504) = a1;
-	*getMemU8Ptr(0x5D4594, 1303512) = 0;
-	*getMemU32Ptr(0x5D4594, 1303516) = gameFrame();
-	result = nox_xxx_spellGetDefArrayPtr_424820();
-	dword_5d4594_1303508 = result;
-	return result;
-}
-
 //----- (0049BBC0) --------------------------------------------------------
 void sub_49BBC0() {
 	int v0;           // eax

@@ -106,9 +106,6 @@ int sub_40A1F0(int a1) {
 	return result;
 }
 
-//----- (0040A230) --------------------------------------------------------
-int sub_40A230() { return *getMemU32Ptr(0x5D4594, 3468) - (unsigned long long)nox_platform_get_ticks(); }
-
 //----- (0040A250) --------------------------------------------------------
 long long sub_40A250() {
 	short v0;         // ax
@@ -121,17 +118,6 @@ long long sub_40A250() {
 	v2 = nox_platform_get_ticks();
 	result = 60000 * getMemByte(0x5D4594, 3500 + v1);
 	*getMemU64Ptr(0x5D4594, 3468) = result + v2;
-	return result;
-}
-
-//----- (0040A310) --------------------------------------------------------
-long long sub_40A310(int a1) {
-	long long v1;     // kr00_8
-	long long result; // rax
-
-	v1 = nox_platform_get_ticks();
-	result = a1;
-	*getMemU64Ptr(0x5D4594, 3468) = a1 + v1;
 	return result;
 }
 

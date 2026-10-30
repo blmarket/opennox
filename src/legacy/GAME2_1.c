@@ -3130,21 +3130,6 @@ int nox_xxx_drawHealthManaBar_471C00(int a1) {
 	return 1;
 }
 
-//----- (00472080) --------------------------------------------------------
-int sub_472080() {
-	int result; // eax
-
-	result = nox_windows_arr_1093036[4].field_1;
-	if (nox_windows_arr_1093036[4].field_1 != nox_windows_arr_1093036[4].field_2) {
-		result = sub_416120(0x11u);
-		if (result) {
-			result = 0x64u / (int)gameFPS();
-			nox_windows_arr_1093036[4].field_1 += 0x64u / (int)gameFPS();
-		}
-	}
-	return result;
-}
-
 //----- (004720C0) --------------------------------------------------------
 int sub_4720C0(int xLeft, int a2) {
 	nox_client_drawPixel_49EFA0(xLeft + 1, a2);

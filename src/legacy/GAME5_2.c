@@ -988,9 +988,6 @@ void sub_57B0A0() {
 	dword_5d4594_2523804 = 0;
 }
 
-//----- (0057B180) --------------------------------------------------------
-long long nox_xxx___Getcvt_57B180() { return *getMemU64Ptr(0x5D4594, 2523788); }
-
 //----- (0057B190) --------------------------------------------------------
 int sub_57B190(unsigned short a1, unsigned short a2) {
 	int result; // eax

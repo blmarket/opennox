@@ -213,7 +213,7 @@ func Sub_40A220() int {
 	return int(sub_40A220())
 }
 func Sub_40A230() uint32 {
-	return uint32(C.sub_40A230())
+	return uint32(sub_40A230())
 }
 
 func convSendToServerErr(n int, err error) int {
@@ -249,7 +249,7 @@ func Nox_xxx_netChangeTeamMb_419570(a1 *server.ObjectTeam, a2 uint32) {
 	C.nox_xxx_netChangeTeamMb_419570(a1.C(), C.int(a2))
 }
 func Sub_49BB80(a1 byte) {
-	C.sub_49BB80(C.char(a1))
+	sub_49BB80(C.char(a1))
 }
 func Nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 ntype.PlayerInd, a2 netmsg.Op, data []byte) int {
 	return int(C.nox_xxx_netOnPacketRecvCli_48EA70_switch(C.int(a1), C.int(a2), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data))))
