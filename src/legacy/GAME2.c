@@ -1593,37 +1593,6 @@ int sub_4533D0(int a1, int a2, int a3, int a4) {
 	return 0;
 }
 
-//----- (00453750) --------------------------------------------------------
-char sub_453750() {
-	int v0;      // esi
-	int i;       // ebx
-	uint32_t* j; // edi
-	bool v3;     // zf
-	int v4;      // eax
-
-	v0 = sub_4A4800(*(uint32_t*)(dword_5d4594_1045464 + 32));
-	for (i = 1520; i <= 1533; ++i) {
-		for (j = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045468, i); (1 << v0) & 0x33; ++v0) {
-			;
-		}
-		if (v0 >= *getMemIntPtr(0x5D4594, 1045472 + 4 * dword_5d4594_1045460)) {
-			LOBYTE(v4) = nox_window_set_hidden((int)j, 1);
-		} else {
-			nox_window_set_hidden((int)j, 0);
-			v3 = !sub_453080(v0);
-			v4 = j[9];
-			if (v3) {
-				LOBYTE(v4) = v4 & 0xFB;
-			} else {
-				LOBYTE(v4) = v4 | 4;
-			}
-			j[9] = v4;
-		}
-		++v0;
-	}
-	return v4;
-}
-
 //----- (00453B00) --------------------------------------------------------
 uint32_t* sub_453B00() {
 	int v0;           // esi
@@ -1662,49 +1631,6 @@ int sub_453B80(int a1, int a2) {
 		result = 1;
 	}
 	return result;
-}
-
-//----- (00454120) --------------------------------------------------------
-char sub_454120() {
-	int v0;       // ebp
-	int v1;       // ebx
-	uint32_t* v2; // esi
-	int v3;       // edi
-	int v4;       // ecx
-	bool v5;      // zf
-	int v6;       // eax
-	int v8;       // [esp+10h] [ebp-4h]
-
-	v8 = *(uint32_t*)(dword_5d4594_1045480 + 32);
-	v0 = 1120;
-	v1 = 524 * sub_4A4800(v8);
-	do {
-		v2 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045484, v0);
-		v3 = 0;
-		v4 = *(uint32_t*)(v8 + 24);
-		if (v4 + v1 != -4 && *(uint16_t*)(v4 + v1 + 4)) {
-			v3 = nox_xxx_spellByTitle_424960((wchar2_t*)(v4 + v1 + 4));
-			nox_window_set_hidden((int)v2, 0);
-		} else {
-			nox_window_set_hidden((int)v2, 1);
-		}
-		v1 += 524;
-		if (v3) {
-			v5 = !sub_454000((int)getMemAt(0x5D4594, 1045488), v3);
-			v6 = v2[9];
-			if (!v5) {
-				LOBYTE(v6) = v6 | 4;
-				goto LABEL_11;
-			}
-		} else {
-			v6 = v2[9];
-		}
-		LOBYTE(v6) = v6 & 0xFB;
-	LABEL_11:
-		++v0;
-		v2[9] = v6;
-	} while (v0 <= 1133);
-	return v6;
 }
 
 //----- (004541D0) --------------------------------------------------------
@@ -3106,51 +3032,6 @@ int sub_4593B0(int a1) {
 		result = sub_459560(10163);
 	}
 	return result;
-}
-
-//----- (00459560) --------------------------------------------------------
-int sub_459560(int a1) {
-	uint32_t* v1; // ebx
-	int v2;       // esi
-	uint32_t* v3; // edi
-	uint32_t* v4; // eax
-	uint32_t* v5; // edi
-	uint32_t* v6; // edi
-	uint32_t* v7; // edi
-
-	v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, a1);
-	v2 = v1[99];
-	switch (a1) {
-	case 10161:
-		v6 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10163);
-		sub_46B120(v6, 0);
-		sub_46B120(v6, v2);
-		v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10162);
-		v7 = v4;
-		sub_46B120(v4, 0);
-		sub_46B120(v7, v2);
-		break;
-	case 10162:
-		v5 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10163);
-		sub_46B120(v5, 0);
-		sub_46B120(v5, v2);
-		v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10161);
-		v7 = v4;
-		sub_46B120(v4, 0);
-		sub_46B120(v7, v2);
-		break;
-	case 10163:
-		v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10162);
-		sub_46B120(v3, 0);
-		sub_46B120(v3, v2);
-		v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1046492, 10161);
-		v7 = v4;
-		sub_46B120(v4, 0);
-		sub_46B120(v7, v2);
-		break;
-	}
-	sub_46B120(v1, 0);
-	return sub_46B120(v1, v2);
 }
 
 //----- (00459700) --------------------------------------------------------

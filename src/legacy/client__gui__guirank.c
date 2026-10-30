@@ -534,54 +534,6 @@ int sub_46F080(int a1, int a2) {
 	return 1;
 }
 
-//----- (0046F8F0) --------------------------------------------------------
-wchar2_t* sub_46F8F0(int a1, int a2) {
-	int v2;      // edi
-	wchar2_t* v3; // eax
-	wchar2_t* v4; // eax
-	wchar2_t* v6; // [esp-14h] [ebp-1Ch]
-	wchar2_t* v7; // [esp-14h] [ebp-1Ch]
-	wchar2_t* v8; // [esp-14h] [ebp-1Ch]
-
-	v2 = a2;
-	if (a2 > 0) {
-		do {
-			sub_46DC60(*getMemU32Ptr(0x5D4594, 1090060 + 4 * a1), 9u, (int)getMemAt(0x587000, 147124));
-			sub_46DC60(*getMemU32Ptr(0x5D4594, 1090068 + 4 * a1), 9u, (int)getMemAt(0x587000, 147128));
-			sub_46DC60(*getMemU32Ptr(0x5D4594, 1090076 + 4 * a1), 9u, (int)getMemAt(0x587000, 147132));
-			sub_46DC60(*getMemU32Ptr(0x5D4594, 1090084 + 4 * a1), 9u, (int)getMemAt(0x587000, 147136));
-			sub_46DC60(*getMemU32Ptr(0x5D4594, 1090092 + 4 * a1), 9u, (int)getMemAt(0x587000, 147140));
-			--v2;
-		} while (v2);
-	}
-	v3 = nox_strman_loadString_40F1D0("player", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 189);
-	sub_46DC60(*getMemU32Ptr(0x5D4594, 1090060 + 4 * a1), 9u, (int)v3);
-	sub_46DC60(*getMemU32Ptr(0x5D4594, 1090068 + 4 * a1), 9u, (int)getMemAt(0x587000, 147188));
-	if (dword_5d4594_1090120 == 1) {
-		v6 = nox_strman_loadString_40F1D0("LivesHeading", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 193);
-	} else {
-		v6 = nox_strman_loadString_40F1D0("class", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 195);
-	}
-	sub_46DC60(*getMemU32Ptr(0x5D4594, 1090076 + 4 * a1), 9u, (int)v6);
-	if (dword_5d4594_1090120 == 5) {
-		v7 = nox_strman_loadString_40F1D0("rank", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 199);
-		sub_46DC60(*getMemU32Ptr(0x5D4594, 1090084 + 4 * a1), 9u, (int)v7);
-	} else {
-		if (dword_5d4594_1090120 == 1) {
-			v8 = nox_strman_loadString_40F1D0("HealthHeading", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 201);
-		} else {
-			v8 = nox_strman_loadString_40F1D0("score", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 203);
-		}
-		sub_46DC60(*getMemU32Ptr(0x5D4594, 1090084 + 4 * a1), 9u, (int)v8);
-	}
-	if (dword_5d4594_1090120 == 1) {
-		v4 = nox_strman_loadString_40F1D0("class", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 207);
-	} else {
-		v4 = nox_strman_loadString_40F1D0("ping", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 209);
-	}
-	return sub_46DC60(*getMemU32Ptr(0x5D4594, 1090092 + 4 * a1), 9u, (int)v4);
-}
-
 //----- (0046FB50) --------------------------------------------------------
 wchar2_t* sub_46FB50(int a1, uint8_t* a2) {
 	wchar2_t* v2;     // eax

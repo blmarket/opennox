@@ -725,21 +725,6 @@ int sub_4BDF70(int* a1) {
 	return result;
 }
 
-//----- (004BDF90) --------------------------------------------------------
-int sub_4BDF90(int* a1) {
-	int result = 0;       // eax
-	int (*result2)(void); // eax
-
-	sub_453F70(a1 + 6);
-	sub_4535E0(a1 + 11);
-	sub_4535F0(a1[12]);
-	result2 = *(int (**)(void))getMemAt(0x587000, 180016 + 4 * dword_5d4594_1316704);
-	if (result2) {
-		result = result2();
-	}
-	return result;
-}
-
 //----- (004BDFD0) --------------------------------------------------------
 int sub_4BDFD0() {
 	char* v0;     // eax

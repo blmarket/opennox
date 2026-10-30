@@ -1,0 +1,181 @@
+package legacy
+
+/*
+#include "defs.h"
+extern uint32_t dword_5d4594_1045460;
+extern uint32_t dword_5d4594_1045464;
+extern uint32_t dword_5d4594_1045468;
+extern uint32_t dword_5d4594_1045480;
+extern uint32_t dword_5d4594_1045484;
+extern unsigned int dword_5d4594_1046492;
+extern uint32_t dword_5d4594_1090120;
+extern uint32_t dword_5d4594_1316704;
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
+
+// Functions of the lists of the spells and the objects of the options of the servers, the moves of
+// the buttons of the modes of their window, the headings of the ranks, and the sets of the
+// settings of the servers, ported to Go. They keep their C names and signatures, for the C code
+// that calls them.
+
+//export sub_454120
+func sub_454120() C.char {
+	// Shows the buttons (of the ids 1120 to 1133, of the window at 1045484) of the items (of 524
+	// bytes, of their titles at 4) of the list box of the spells (of its data at 32 of the window
+	// at 1045480) from its first one shown, and hides the ones of no titles. Sets their flag 4 (of
+	// their draw data, at 36) for the spells of the titles set in the flags of the spells (at
+	// 1045488), and clears it of the others. The low byte of the flags of the last one.
+	lst := intPtr(C.int(ldU32(intPtr(C.int(C.dword_5d4594_1045480)), 32)))
+	v1 := 524 * uint32(sub_4A4800(C.int(uintptr(lst))))
+	var v6 uint32
+	for v0 := 1120; v0 <= 1133; v0++ {
+		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045484), v0)
+		v3 := 0
+		// (The title of none only at the end of the memory, as in C.)
+		if it := ldU32(lst, 24) + v1; it != 0xFFFFFFFC && ldU16(intPtr(C.int(it)), 4) != 0 {
+			v3 = nox_xxx_spellByTitle_424960((*wchar2_t)(intPtr(C.int(it + 4))))
+			nox_window_set_hidden(v2, 0)
+		} else {
+			nox_window_set_hidden(v2, 1)
+		}
+		v1 += 524
+		set := v3 != 0 && sub_454000(C.int(uintptr(memmap.PtrOff(0x5D4594, 1045488))), C.int(v3)) != 0
+		w := unsafe.Pointer(v2)
+		v6 = ldU32(w, 36)
+		if set {
+			v6 |= 4
+		} else {
+			v6 &^= 4
+		}
+		stU32(w, 36, v6)
+	}
+	return C.char(v6)
+}
+
+//export sub_453750
+func sub_453750() C.char {
+	// Shows the buttons (of the ids 1520 to 1533, of the window at 1045468) of the objects of the
+	// indexes (skipping the bits of 0x33) from the first one shown of the list box of the objects
+	// (of its data at 32 of the window at 1045464), below the limit (at 1045472 + 4 of the index
+	// at 1045460, as a signed int), and hides the others. Sets the flag 4 (of their draw data, at
+	// 36) of the shown ones for the objects set (sub_453080), and clears it of the others. The low
+	// byte of the flags of the last one, or of the result of its hide.
+	v0 := int32(sub_4A4800(C.int(ldU32(intPtr(C.int(C.dword_5d4594_1045464)), 32))))
+	var v4 uint32
+	for i := 1520; i <= 1533; i++ {
+		j := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045468), i)
+		// (Of the indexes below 32: the C code shifts by them.)
+		for (1<<uint32(v0))&0x33 != 0 {
+			v0++
+		}
+		if v0 >= int32(memmap.Uint32(0x5D4594, uintptr(1045472+4*uint32(C.dword_5d4594_1045460)))) {
+			v4 = uint32(nox_window_set_hidden(j, 1))
+		} else {
+			nox_window_set_hidden(j, 0)
+			set := sub_453080(C.char(v0)) != 0
+			w := unsafe.Pointer(j)
+			v4 = ldU32(w, 36)
+			if set {
+				v4 |= 4
+			} else {
+				v4 &^= 4
+			}
+			stU32(w, 36, v4)
+		}
+		v0++
+	}
+	return C.char(v4)
+}
+
+//export sub_459560
+func sub_459560(a1 C.int) C.int {
+	// Moves the buttons of the modes (of the ids 10161 to 10163, of the window at 1046492) other
+	// than a1, then the one of a1, to the end of the children of the parent of the one of a1 (at
+	// 396), or of the windows of the top of none.
+	v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1046492), int(a1))
+	v2 := (*nox_window)(ldPtr(unsafe.Pointer(v1), 396))
+	move := func(id int) {
+		w := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1046492), id)
+		sub_46B120(w, nil)
+		sub_46B120(w, v2)
+	}
+	switch a1 {
+	case 10161:
+		move(10163)
+		move(10162)
+	case 10162:
+		move(10163)
+		move(10161)
+	case 10163:
+		move(10162)
+		move(10161)
+	}
+	sub_46B120(v1, nil)
+	return C.int(sub_46B120(v1, v2))
+}
+
+//export sub_46F8F0
+func sub_46F8F0(a1, a2 C.int) *wchar2_t {
+	// Sets the headings of the ranks of the column a1 (of the windows at 1090060 + 4*a1, of 5 rows
+	// of 8 bytes): a2 lines of the empty texts (at 147124 to 147140), then the player, an empty
+	// text (at 147188), the class or the lives, the rank or the health or the score, and the ping
+	// or the class, of the mode of the ranks (at 1090120: 1 of the lives, 5 of the ranks). The
+	// result of the last set.
+	win := func(off uint32) C.int {
+		return C.int(memmap.Uint32(0x5D4594, uintptr(off+4*uint32(a1))))
+	}
+	text := func(off uintptr) C.int {
+		return C.int(uintptr(memmap.PtrOff(0x587000, off)))
+	}
+	load := func(name string, line int) C.int {
+		return C.int(uintptr(unsafe.Pointer(nox_strman_loadString_40F1D0(internCStr(name), nil, internCStr(guirankFile), line))))
+	}
+	for v2 := a2; v2 > 0; v2-- {
+		sub_46DC60(win(1090060), 9, text(147124))
+		sub_46DC60(win(1090068), 9, text(147128))
+		sub_46DC60(win(1090076), 9, text(147132))
+		sub_46DC60(win(1090084), 9, text(147136))
+		sub_46DC60(win(1090092), 9, text(147140))
+	}
+	sub_46DC60(win(1090060), 9, load("player", 189))
+	sub_46DC60(win(1090068), 9, text(147188))
+	if C.dword_5d4594_1090120 == 1 {
+		sub_46DC60(win(1090076), 9, load("LivesHeading", 193))
+	} else {
+		sub_46DC60(win(1090076), 9, load("class", 195))
+	}
+	switch {
+	case C.dword_5d4594_1090120 == 5:
+		sub_46DC60(win(1090084), 9, load("rank", 199))
+	case C.dword_5d4594_1090120 == 1:
+		sub_46DC60(win(1090084), 9, load("HealthHeading", 201))
+	default:
+		sub_46DC60(win(1090084), 9, load("score", 203))
+	}
+	if C.dword_5d4594_1090120 == 1 {
+		return sub_46DC60(win(1090092), 9, load("class", 207))
+	}
+	return sub_46DC60(win(1090092), 9, load("ping", 209))
+}
+
+//export sub_4BDF90
+func sub_4BDF90(a1 *C.int) C.int {
+	// Sets the settings of the servers of a1: the flags of the spells (of 20 bytes, at 24), and
+	// the bytes (at 44) and the word (at 48) of the flags of the objects; then calls the function
+	// (of the table at 180016) of the current list (at 1316704), if any. Its result, or 0.
+	p := unsafe.Pointer(a1)
+	sub_453F70(unsafe.Add(p, 24))
+	sub_4535E0((*C.int)(unsafe.Add(p, 44)))
+	sub_4535F0(C.int(ldU32(p, 48)))
+	var result C.int
+	if fnc := *memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(C.dword_5d4594_1316704))); fnc != nil {
+		result = C.int(ccall.CallIntVoid(fnc))
+	}
+	return result
+}
