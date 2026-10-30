@@ -106,21 +106,6 @@ int sub_40A1F0(int a1) {
 	return result;
 }
 
-//----- (0040A250) --------------------------------------------------------
-long long sub_40A250() {
-	short v0;         // ax
-	int v1;           // esi
-	long long v2;     // kr00_8
-	long long result; // rax
-
-	v0 = nox_common_gameFlags_getVal_40A5B0();
-	v1 = sub_409A70(v0);
-	v2 = nox_platform_get_ticks();
-	result = 60000 * getMemByte(0x5D4594, 3500 + v1);
-	*getMemU64Ptr(0x5D4594, 3468) = result + v2;
-	return result;
-}
-
 //----- (0040A970) --------------------------------------------------------
 void sub_40A970() {
 	char* i;  // esi
@@ -827,22 +812,6 @@ void sub_416690() {
 	}
 }
 // 416690: using guessed type char var_54[84];
-
-//----- (00416720) --------------------------------------------------------
-void sub_416720() {
-	int v0 = 0;
-	nox_banned_user_t* v2 = sub_416900();
-	while (v2) {
-		nox_banned_user_t* v3 = sub_416910(v2);
-		if (v2->until) {
-			if (nox_platform_get_ticks() > v2->until) {
-				sub_416820(v0);
-			}
-		}
-		++v0;
-		v2 = v3;
-	}
-}
 
 //----- (00416770) --------------------------------------------------------
 int* sub_416770(int a1, wchar2_t* a2, const char* a3) {

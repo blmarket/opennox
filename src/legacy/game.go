@@ -536,7 +536,7 @@ func Nox_xxx_gamePlayIsAnyPlayers_40A8A0() int {
 	return int(nox_xxx_gamePlayIsAnyPlayers_40A8A0())
 }
 func Sub_40A250() {
-	C.sub_40A250()
+	sub_40A250()
 }
 func Sub_4D2160() {
 	C.sub_4D2160()

@@ -30,7 +30,6 @@ int nox_cmd_show_info(int, int, wchar2_t**);
 int nox_cmd_show_mem(int, int, wchar2_t**);
 int nox_cmd_show_motd(int, int, wchar2_t**);
 int nox_cmd_list_maps(int, int, wchar2_t**);
-int nox_cmd_cheat_ability(int, int, wchar2_t**);
 int nox_cmd_cheat_level(int, int, wchar2_t**);
 int nox_cmd_cheat_gold(int, int, wchar2_t**);
 int nox_cmd_window(int, int, wchar2_t**);
@@ -151,7 +150,7 @@ func Nox_cmd_list_maps(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_list_maps(i, n, arr)
 }
 func Nox_cmd_cheat_ability(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_cheat_ability(i, n, arr)
+	return nox_cmd_cheat_ability(i, n, arr)
 }
 func Nox_cmd_cheat_level(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_cheat_level(i, n, arr)

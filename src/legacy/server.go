@@ -245,7 +245,7 @@ func Sub_5096F0() {
 	C.sub_5096F0()
 }
 func Sub_416720() {
-	C.sub_416720()
+	sub_416720()
 }
 func Sub_40AA00() int {
 	return int(sub_40AA00())

@@ -115,19 +115,6 @@ nox_gui_animation* nox_wnd_xxx_1522608 = 0;
 void* nox_gui_itemAmount_item_1319256 = 0;
 void* nox_gui_itemAmount_dialog_1319228 = 0;
 
-//----- (004B94E0) --------------------------------------------------------
-int sub_4B94E0(nox_drawable* dr) {
-	int a1 = dr;
-	int result; // eax
-
-	if (*(uint32_t*)(a1 + 112) & 0x10000000) {
-		result = sub_4B9470(*(const char***)(a1 + 436));
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004B95D0) --------------------------------------------------------
 uint32_t* sub_4B95D0(nox_drawable* dr) {
 	uint32_t* result; // eax

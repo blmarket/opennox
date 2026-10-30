@@ -3153,19 +3153,6 @@ int sub_439D90(unsigned int a1, unsigned int a2) {
 
 // 43A3CE: variable 'v22' is possibly undefined
 
-//----- (0043A920) --------------------------------------------------------
-int sub_43A920() {
-	int result; // eax
-
-	nox_xxx_windowFocus_46B500(*(int*)&nox_wol_wnd_world_814980);
-	if (!sub_43BE30() || !*getMemU32Ptr(0x5D4594, 815084)) {
-		sub_44A400();
-	}
-	result = sub_43AF90(0);
-	dword_5d4594_815044 = 0;
-	return result;
-}
-
 //----- (0043A9D0) --------------------------------------------------------
 int nox_client_guiXxx_43A9D0() {
 	nox_xxx_wndClearCaptureMain_46ADE0(*(int*)&dword_5d4594_814984);
