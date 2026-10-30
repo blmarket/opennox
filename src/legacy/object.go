@@ -474,7 +474,7 @@ func Nox_xxx_scriptDialog_548D30(obj *server.Object, a2 byte) {
 	nox_xxx_scriptDialog_548D30(asObjectC(obj), C.char(a2))
 }
 func Nox_xxx_mobSetFightTarg_515D30(obj, targ *server.Object) {
-	C.nox_xxx_mobSetFightTarg_515D30(asObjectC(obj), asObjectC(targ))
+	nox_xxx_mobSetFightTarg_515D30(asObjectC(obj), asObjectC(targ))
 }
 func Nox_server_scriptFleeFrom_515F70(obj, targ *server.Object, df int) {
 	p, free := alloc.New(struct {

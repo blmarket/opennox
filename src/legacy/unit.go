@@ -54,7 +54,7 @@ func Nox_xxx_unitUnFreeze_4E7A60(a1 *server.Object, a2 int) {
 	nox_xxx_unitUnFreeze_4E7A60(asObjectC(a1), C.int(a2))
 }
 func Nox_xxx_scriptMonsterRoam_512930(a1 *server.Object) {
-	C.nox_xxx_scriptMonsterRoam_512930(asObjectC(a1))
+	nox_xxx_scriptMonsterRoam_512930(asObjectC(a1))
 }
 func Nox_server_gotoHome(a1 *server.Object) {
 	C.nox_server_gotoHome(asObjectC(a1))
@@ -63,7 +63,7 @@ func Nox_xxx_unitIdle_515820(a1 *server.Object) {
 	nox_xxx_unitIdle_515820(asObjectC(a1))
 }
 func Nox_xxx_unitSetFollow_5158C0(a1 *server.Object, a2 *server.Object) {
-	C.nox_xxx_unitSetFollow_5158C0(asObjectC(a1), asObjectC(a2))
+	nox_xxx_unitSetFollow_5158C0(asObjectC(a1), asObjectC(a2))
 }
 func Nox_xxx_unitHunt_5157A0(a1 *server.Object) {
 	nox_xxx_unitHunt_5157A0(asObjectC(a1))

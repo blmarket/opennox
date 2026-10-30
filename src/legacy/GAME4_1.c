@@ -2279,33 +2279,6 @@ void nox_xxx_monsterGoPatrol_515680(nox_object_t* a1p, void* a2p) {
 	}
 }
 
-//----- (005158C0) --------------------------------------------------------
-void nox_xxx_unitSetFollow_5158C0(nox_object_t* obj1, nox_object_t* obj2) {
-	int a1 = obj1;
-	int a2 = obj2;
-	int v2;  // eax
-	int* v3; // eax
-
-	if (a1) {
-		if (a2) {
-			if (*(uint8_t*)(a1 + 8) & 2) {
-				if (a1 != a2) {
-					v2 = *(uint32_t*)(a1 + 16);
-					if ((v2 & 0x8000) == 0) {
-						nox_xxx_monsterClearActionStack_50A3A0(a1);
-						v3 = nox_xxx_monsterPushAction_50A260(a1, 3);
-						if (v3) {
-							v3[1] = *(uint32_t*)(a2 + 56);
-							v3[2] = *(uint32_t*)(a2 + 60);
-							v3[3] = a2;
-						}
-					}
-				}
-			}
-		}
-	}
-}
-
 //----- (00515A30) --------------------------------------------------------
 void nox_xxx_monsterActionMelee_515A30(nox_object_t* a1p, float2* a2) {
 	int a1 = a1p;
@@ -2366,42 +2339,6 @@ void nox_xxx_monsterMissileAttack_515B80(nox_object_t* a1p, float2* a2) {
 							v4[1] = *(uint32_t*)(&a2->field_0);
 							v4[2] = *(uint32_t*)(&a2->field_4);
 							v4[3] = 0;
-						}
-					}
-				}
-			}
-		}
-	}
-}
-
-//----- (00515D30) --------------------------------------------------------
-void nox_xxx_mobSetFightTarg_515D30(nox_object_t* a1p, nox_object_t* a2p) {
-	int a1 = a1p;
-	int a2 = a2p;
-	int v2;  // ebx
-	int v3;  // eax
-	int* v4; // eax
-	int* v5; // eax
-
-	v2 = *(uint32_t*)(a1 + 748);
-	if (a1) {
-		if (a2) {
-			if (*(uint8_t*)(a1 + 8) & 2) {
-				if (a1 != a2) {
-					v3 = *(uint32_t*)(a1 + 16);
-					if ((v3 & 0x8000) == 0) {
-						nox_xxx_monsterClearActionStack_50A3A0(a1);
-						*(uint32_t*)(v2 + 1216) = a2;
-						nox_xxx_frameCounterSetCopyToNextFrame_5281D0();
-						v4 = nox_xxx_monsterPushAction_50A260(a1, 32);
-						if (v4) {
-							v4[1] = 15;
-						}
-						v5 = nox_xxx_monsterPushAction_50A260(a1, 15);
-						if (v5) {
-							v5[1] = *(uint32_t*)(a2 + 56);
-							v5[2] = *(uint32_t*)(a2 + 60);
-							v5[3] = gameFrame();
 						}
 					}
 				}

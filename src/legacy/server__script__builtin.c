@@ -144,32 +144,6 @@ int nox_xxx_moverGoTo_5124C0(uint32_t* a1, uint32_t* a2) {
 	return a1;
 }
 
-//----- (00512930) --------------------------------------------------------
-void nox_xxx_scriptMonsterRoam_512930(nox_object_t* obj) {
-	int a1 = obj;
-	int v1;  // eax
-	int v2;  // edi
-	int* v3; // eax
-	int* v4; // eax
-
-	if (*(uint8_t*)(a1 + 8) & 2) {
-		v1 = *(uint32_t*)(a1 + 16);
-		if ((v1 & 0x8000) == 0) {
-			v2 = *(uint32_t*)(a1 + 748);
-			nox_xxx_monsterClearActionStack_50A3A0(a1);
-			v3 = nox_xxx_monsterPushAction_50A260(a1, 32);
-			if (v3) {
-				v3[1] = 10;
-			}
-			v4 = nox_xxx_monsterPushAction_50A260(a1, 10);
-			if (v4) {
-				v4[1] = 0;
-				*((uint8_t*)v4 + 12) = *(uint8_t*)(v2 + 1332);
-			}
-		}
-	}
-}
-
 //----- (00512A00) --------------------------------------------------------
 void nox_server_gotoHome(nox_object_t* obj) {
 	int v2 = obj;
