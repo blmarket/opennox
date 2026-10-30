@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // testFlag3592 is the flag 3592 of the test servers.
@@ -86,6 +87,11 @@ func TestSettingsWinners(t *testing.T) {
 			for i, n := 0, []int{0, 1, 5, 15, 16, 17, 20}[r.IntN(7)]; i < n; i++ {
 				name[i] = uint8('a' + r.IntN(26))
 			}
+			// (Of the class of the messages full, or not: of the sends failed.)
+			if r.IntN(5) == 0 {
+				for c := alloc.AsClass(unsafe.Pointer(uintptr(net.cls.u32(0)))); c.NewObject() != nil; {
+				}
+			}
 			ret = ctest_nox_xxx_netGameSettings_4DEF00()
 		default:
 			// The teams (of their scores at 52 (of the signed compares), their ids at 57), active or
@@ -132,5 +138,5 @@ func TestSettingsWinners(t *testing.T) {
 		}
 		res = append(res, ret, sent)
 	}
-	require.Equal(t, "d63ec46b89d3db92efe84cbe0c5ba1b7fc7f501e", hashResults(res...))
+	require.Equal(t, "edf4ae0c5dec9861f9d2d2856029f0dd206d5c14", hashResults(res...))
 }
