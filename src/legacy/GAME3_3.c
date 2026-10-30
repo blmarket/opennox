@@ -8110,39 +8110,6 @@ int sub_4F3400(int a1, int a2, int a3) {
 	return result;
 }
 
-//----- (004F34D0) --------------------------------------------------------
-int nox_xxx_pickupUse_4F34D0(int a1, int a2, int a3) {
-	int result; // eax
-
-	nox_xxx_useByNetCode_53F8E0(a1, a2);
-	if (*(uint8_t*)(a2 + 16) & 0x20) {
-		result = 1;
-	} else {
-		result = nox_xxx_pickupDefault_4F31E0(a1, a2, a3);
-	}
-	return result;
-}
-
-//----- (004F3510) --------------------------------------------------------
-int nox_xxx_pickupTrap_4F3510(int a1, int a2, int a3) {
-	int v3;     // edi
-	int result; // eax
-
-	if (nox_xxx_unitHasThatParent_4EC4F0(a2, a1)) {
-		v3 = nox_xxx_pickupDefault_4F31E0(a1, a2, a3);
-		if (v3) {
-			nox_xxx_aud_501960(824, a1, 0, 0);
-		}
-		result = v3;
-	} else {
-		if (*(uint8_t*)(a1 + 8) & 4) {
-			nox_xxx_aud_501960(925, a1, 2, *(uint32_t*)(a1 + 36));
-		}
-		result = 0;
-	}
-	return result;
-}
-
 //----- (004F3580) --------------------------------------------------------
 int nox_xxx_pickupTreasure_4F3580(int a1, int a2, int a3) {
 	int v3;   // edi
@@ -8267,44 +8234,6 @@ int nox_xxx_pickupAmmo_4F3B00(int a1, nox_object_t* item, int a3, int a4) {
 	nox_xxx_delayedDeleteObject_4E5CC0(item);
 	sub_53A6C0(a1, item);
 	return 1;
-}
-
-//----- (004F3C60) --------------------------------------------------------
-int nox_xxx_pickupSpellbook_4F3C60(int a1, int a2, int a3) {
-	int v4; // ebx
-
-	if (nox_common_gameFlags_check_40A5C0(6144)) {
-		nox_xxx_useByNetCode_53F8E0(a1, a2);
-	}
-	if (*(uint8_t*)(a2 + 16) & 0x20) {
-		return 1;
-	}
-	v4 = nox_xxx_pickupDefault_4F31E0(a1, a2, a3);
-	if (v4) {
-		if (*(uint8_t*)(a2 + 12) & 1) {
-			nox_xxx_aud_501960(826, a1, 0, 0);
-			return v4;
-		}
-		nox_xxx_aud_501960(828, a1, 0, 0);
-	}
-	return v4;
-}
-
-//----- (004F3CE0) --------------------------------------------------------
-int nox_xxx_pickupAbilitybook_4F3CE0(int a1, int a2, int a3) {
-	int v4; // esi
-
-	if (nox_common_gameFlags_check_40A5C0(6144)) {
-		nox_xxx_useByNetCode_53F8E0(a1, a2);
-	}
-	if (*(uint8_t*)(a2 + 16) & 0x20) {
-		return 1;
-	}
-	v4 = nox_xxx_pickupDefault_4F31E0(a1, a2, a3);
-	if (v4) {
-		nox_xxx_aud_501960(826, a1, 0, 0);
-	}
-	return v4;
 }
 
 //----- (004F3E30) --------------------------------------------------------
