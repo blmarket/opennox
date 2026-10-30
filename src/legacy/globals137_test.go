@@ -83,8 +83,8 @@ func TestMenusKeysTradesSprites(t *testing.T) {
 			for i := 0; i < 4; i++ {
 				keys.set32(16*i, 0)
 				keys.set32(16*i+4, []uint32{0, 1, 22, 23, 30, 0x7FFFFFFF}[r.IntN(6)])
-				keys.set32(16*i+8, r.Uint32())
-				keys.set32(16*i+12, r.Uint32())
+				keys.set32(16*i+8, r.Uint32()&0xFFFF)
+				keys.set32(16*i+12, r.Uint32()&0xFFFF)
 				if r.IntN(4) != 0 {
 					l := newCmem(t, 2*23)
 					keys.setPtr(16*i, l)
@@ -109,8 +109,9 @@ func TestMenusKeysTradesSprites(t *testing.T) {
 				for j := 0; j < 32; j++ {
 					grid.set32(140*k+8+4*j, uint32(r.IntN(50)))
 				}
-				grid.set32(140*k+132, r.Uint32())
-				grid.set32(140*k+136, r.Uint32())
+				// (Of words below the addresses of memory, not as refs of it by chance.)
+				grid.set32(140*k+132, r.Uint32()&0xFFFF)
+				grid.set32(140*k+136, r.Uint32()&0xFFFF)
 			}
 			// (Its result is of the count of the entry, the delete, or none.)
 			p := ctest_sub_479480(int32(r.IntN(60)))
@@ -145,5 +146,5 @@ func TestMenusKeysTradesSprites(t *testing.T) {
 		}
 		res = append(res, ret, calls, testSprites, tg.state())
 	}
-	require.Equal(t, "354c5ee6a1fa94423af4cfab36382aea91ad51d7", hashResults(res...))
+	require.Equal(t, "2b544b225940eecefba31e7f679b6a988bd8cb68", hashResults(res...))
 }

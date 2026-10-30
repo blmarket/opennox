@@ -28,8 +28,9 @@ func TestScriptFlagsEdgesSounds(t *testing.T) {
 		var objs testMems
 		for i := 0; i < 3; i++ {
 			o := newObject(t)
-			o.set32(8, []uint32{0, 2, 0x400, r.Uint32()}[r.IntN(4)])
-			o.set32(12, []uint32{0, 0x80, 0x100, 0x180, r.Uint32()}[r.IntN(5)])
+			// (Of words below the addresses of memory, not as refs of it by chance.)
+			o.set32(8, []uint32{0, 2, 0x400, r.Uint32() & 0xFFFF}[r.IntN(4)])
+			o.set32(12, []uint32{0, 0x80, 0x100, 0x180, r.Uint32() & 0xFFFF}[r.IntN(5)])
 			ud := newCmem(t, 1336)
 			o.setPtr(748, ud)
 			vm.objs[10+i] = (*server.Object)(o.ptr(0))
@@ -39,15 +40,23 @@ func TestScriptFlagsEdgesSounds(t *testing.T) {
 		var ret any
 		switch r.IntN(5) {
 		case 0, 1:
-			// (Its result for no object is of its argument, of no pointer of Go.)
-			this := unsafe.Pointer(uintptr(r.IntN(0x1000)))
+			// (Its result for no object is of its argument: of memory, of its address as this.)
+			this := newCmem(t, 4)
 			vm.stack = append(vm.stack[:0], int32(r.Uint32()), obj)
 			if r.IntN(2) == 0 {
-				ret = ctest_nox_script_builtin_516790(this)
+				ret = ctest_nox_script_builtin_516790(this.ptr(0))
 			} else {
-				ret = ctest_nox_script_builtin_516850(this)
+				ret = ctest_nox_script_builtin_516850(this.ptr(0))
 			}
-			ret = []any{ret, append([]int32(nil), vm.stack...), uint32(uintptr(this))}
+			var stack []any
+			for _, v := range vm.stack {
+				if v == this.addr(0) {
+					stack = append(stack, "this")
+				} else {
+					stack = append(stack, v)
+				}
+			}
+			ret = []any{ret, stack}
 		case 2:
 			vm.stack = append(vm.stack[:0], int32(r.Uint32()), obj, int32(r.Uint32()))
 			ret = []any{ctest_nox_script_SetRoamFlag_515C40(int32(r.Uint32())), append([]int32(nil), vm.stack...)}
@@ -91,5 +100,5 @@ func TestScriptFlagsEdgesSounds(t *testing.T) {
 		}
 		res = append(res, ret, objs.words())
 	}
-	require.Equal(t, "6c494d210fd31aff32473ce3da5a67e29db8e0e0", hashResults(res...))
+	require.Equal(t, "1cecfa847c663792fdf90fa898c6d7153690b469", hashResults(res...))
 }
