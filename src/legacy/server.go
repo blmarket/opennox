@@ -419,7 +419,7 @@ func Nox_xxx_ruleSetNoRespawn_40A5E0(a1 int) {
 	nox_xxx_ruleSetNoRespawn_40A5E0(C.int(a1))
 }
 func Sub_455C10() {
-	C.sub_455C10()
+	sub_455C10()
 }
 func Sub_456050() {
 	sub_456050()

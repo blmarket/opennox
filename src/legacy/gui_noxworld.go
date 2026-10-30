@@ -217,7 +217,7 @@ func Sub_43AF80() int {
 }
 
 func Sub_4379C0() {
-	C.sub_4379C0()
+	sub_4379C0()
 }
 
 func Sub_4A0360() {

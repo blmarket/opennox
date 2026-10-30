@@ -3216,13 +3216,6 @@ int sub_4C4100(unsigned int a1) {
 	return 1;
 }
 
-//----- (004C4260) --------------------------------------------------------
-void sub_4C4260() {
-	sub_4C3B70();
-	nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1321228);
-	sub_413A00(1);
-}
-
 //----- (004C4770) --------------------------------------------------------
 void nox_xxx_drawObject_4C4770_draw(nox_draw_viewport_t* vp, nox_drawable* dr, void* img) {
 	int* a1 = vp;

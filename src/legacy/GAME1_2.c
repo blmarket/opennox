@@ -2841,18 +2841,6 @@ long long nox_xxx_initTime_435570() {
 	return result;
 }
 
-//----- (004357A0) --------------------------------------------------------
-int nox_xxx_cliToggleObsWindow_4357A0() {
-	int result; // eax
-
-	if (dword_8531A0_2576 && *(uint8_t*)(dword_8531A0_2576 + 3680) & 1) {
-		result = nox_xxx_showObserverWindow_48CA70(0);
-	} else {
-		result = nox_xxx_showObserverWindow_48CA70(1);
-	}
-	return result;
-}
-
 //----- (00436550) --------------------------------------------------------
 int sub_436550() {
 	int v0; // eax
@@ -2889,13 +2877,6 @@ void sub_437100() {
 		if (!flag) {
 			sub_478000();
 		}
-	}
-}
-
-//----- (004379C0) --------------------------------------------------------
-void sub_4379C0() {
-	if (dword_587000_87408 == 1) {
-		nox_window_call_field_94(*(int*)&nox_wol_wnd_gameList_815012, 16399, 0, 0);
 	}
 }
 
