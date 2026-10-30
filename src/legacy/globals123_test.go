@@ -33,12 +33,12 @@ func TestReplenShopsJournals(t *testing.T) {
 			a2.set32(8, []uint32{0x1000, 0x1000, 0, r.Uint32()}[r.IntN(4)])
 			a2.set32(36, uint32(r.IntN(0x8000)))
 			data := newCmem(t, 112)
-			data[108] = uint8([]int{0, 1, 5, 9, 10, 255, r.IntN(256)}[r.IntN(7)])
+			data[108] = uint8([]int{0, 1, 5, 9, 10, 254, 255, r.IntN(256)}[r.IntN(8)])
 			data[109] = uint8([]int{0, 1, 5, 10, 255, r.IntN(256)}[r.IntN(6)])
 			a2.setPtr(736, data)
 			if r.IntN(4) != 0 {
 				h := newObject(t)
-				h.set32(8, []uint32{4, 4, 0, 2}[r.IntN(4)])
+				h.set32(8, []uint32{4, 4, 0, 2, 1}[r.IntN(5)])
 				pi := newCmem(t, 2068)
 				pi[2064] = uint8(r.IntN(32))
 				ud := newCmem(t, 280)
@@ -61,7 +61,9 @@ func TestReplenShopsJournals(t *testing.T) {
 			p1.set32(8, []uint32{0, 4, 4, 1}[r.IntN(4)])
 			ts.setPtr(8, p1)
 			ts.setPtr(12, p2)
-			shop := newCmem(t, 4+28*6)
+			// (Of bytes before it, of the writes of no entries found.)
+			buf := newCmem(t, 32+4+28*6)
+			shop := buf[32:]
 			shop[0] = uint8(r.IntN(6))
 			it := newObject(t)
 			it.set16(4, uint16(r.IntN(3)))
@@ -81,6 +83,10 @@ func TestReplenShopsJournals(t *testing.T) {
 				for k := 0; k < 4; k++ {
 					e.set32(12+4*k, uint32(r.IntN(2)))
 				}
+				// (Of the modifiers of the item, mostly.)
+				if r.IntN(4) != 0 {
+					copy(e[12:28], mods)
+				}
 			}
 			if p1.u32(8)&4 != 0 {
 				p2.setPtr(692, shop)
@@ -96,7 +102,7 @@ func TestReplenShopsJournals(t *testing.T) {
 				pts = nil
 			}
 			ctest_sub_510320(a1, pts)
-			ret = shop.clone()
+			ret = buf.clone()
 		default:
 			// The journal (of entries of 76 bytes at 3644) of a player, and an entry (of up to 63
 			// bytes, or more).
@@ -126,5 +132,5 @@ func TestReplenShopsJournals(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "e065493dbd24a0b98d92294573a754a7ea81f958", hashResults(res...))
+	require.Equal(t, "bd4f37161383d9d31c38a886968a1cfee6811a4a", hashResults(res...))
 }
