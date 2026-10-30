@@ -6365,53 +6365,6 @@ int nox_xxx_netUpdateObjectSpecial_527E50(nox_object_t* a1p, nox_object_t* a2p) 
 	return 1;
 }
 
-//----- (00528030) --------------------------------------------------------
-short sub_528030(int a1) {
-	int v1;             // ebp
-	int v2;             // esi
-	unsigned short* v3; // edi
-	int v4;             // ebx
-	int v5;             // edi
-	int v6;             // edx
-	unsigned int v7;    // ebx
-	int v8;             // eax
-	short result;       // ax
-	int v10;            // edx
-	int v11;            // [esp+18h] [ebp+4h]
-
-	v1 = a1;
-	v2 = *(uint32_t*)(a1 + 748);
-	v3 = *(unsigned short**)(a1 + 556);
-	v4 = *(uint32_t*)(v2 + 276);
-	v11 = *(unsigned char*)(v4 + 2064);
-	if (*(uint16_t*)(v2 + 10) == *v3) {
-		v5 = gameFrame();
-		v7 = gameFPS();
-	} else if (abs(*v3 - *(unsigned short*)(v2 + 10)) >= v3[2] / 10 ||
-		(v5 = gameFrame(), v6 = *(uint32_t*)(v4 + 2176), v7 = gameFPS(),
-		 (unsigned int)(gameFrame() - v6) > (int)gameFPS() >> 2)) {
-		nox_xxx_netSendPlrHealthToTeam_4D86E0(v11);
-		v8 = *(uint32_t*)(v2 + 276);
-		*(uint16_t*)(v2 + 10) = **(uint16_t**)(v1 + 556);
-		*(uint32_t*)(v8 + 2176) = gameFrame();
-		v5 = gameFrame();
-		v7 = gameFPS();
-	}
-	result = *(uint16_t*)(v2 + 4);
-	if (*(uint16_t*)(v2 + 6) != result) {
-		result = 0;
-		if (abs(*(unsigned short*)(v2 + 4) - *(unsigned short*)(v2 + 6)) >= *(unsigned short*)(v2 + 8) / 10 ||
-			v5 - *(uint32_t*)(*(uint32_t*)(v2 + 276) + 2180) > v7 >> 2) {
-			nox_xxx_netReportMana_4D8930(v11, v1);
-			v10 = *(uint32_t*)(v2 + 276);
-			*(uint16_t*)(v2 + 6) = *(uint16_t*)(v2 + 4);
-			result = (unsigned short)gameFrame();
-			*(uint32_t*)(v10 + 2180) = gameFrame();
-		}
-	}
-	return result;
-}
-
 //----- (005281F0) --------------------------------------------------------
 int nox_xxx_unitCanSee_536FB0(nox_object_t* a1, nox_object_t* a2, int a3);
 void nox_xxx_unitUpdateSightMB_5281F0(nox_object_t* a1p) {
