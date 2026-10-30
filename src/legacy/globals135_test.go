@@ -45,7 +45,7 @@ func TestTimesKeysMouse(t *testing.T) {
 		r := newTestRand(seed)
 		resetTestServer(s)
 		s.SetFrame(r.Uint32())
-		s.SetTickRate([]uint32{1, 30, 60, 101, r.Uint32()|1}[r.IntN(5)])
+		s.SetTickRate([]uint32{1, 30, 60, 101, r.Uint32() | 1}[r.IntN(5)])
 		ticks = []uint64{0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF, 0x100000005, r.Uint64()}[r.IntN(7)]
 		keys, keyDown, testMousePos = nil, r.IntN(2) == 0, nil
 		for i := range timeout {
