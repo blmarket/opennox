@@ -1117,35 +1117,6 @@ char* sub_4793C0(int a1) {
 	return sub_479430();
 }
 
-//----- (00479430) --------------------------------------------------------
-char* sub_479430() {
-	int v0;            // esi
-	unsigned char* v1; // edx
-	int v2;            // eax
-	unsigned char* v3; // ecx
-
-	v0 = 0;
-	v1 = getMemAt(0x5D4594, 1098640);
-	while (1) {
-		v2 = 0;
-		v3 = v1;
-		do {
-			if (!*(uint32_t*)v3) {
-				return (char*)getMemAt(0x5D4594, 1098636 + 140 * (v0 + 10 * v2));
-			}
-			++v2;
-			v3 += 1400;
-		} while (v2 < 6);
-		v1 += 140;
-		++v0;
-		if ((int)v1 < (int)getMemAt(0x5D4594, 1100040)) {
-			continue;
-		}
-		break;
-	}
-	return 0;
-}
-
 // 4798B5: variable 'v1' is possibly undefined
 
 //----- (004799A0) --------------------------------------------------------

@@ -2912,36 +2912,6 @@ int sub_457140(int a1, wchar2_t* a2) {
 	return result;
 }
 
-//----- (004571A0) --------------------------------------------------------
-int sub_4571A0(int a1, int a2) {
-	int result; // eax
-	int v3;     // ebp
-	int v4;     // esi
-	int v5;     // edi
-	nox_playrlst_item_t* i; // eax
-
-	result = dword_5d4594_1045684;
-	if (dword_5d4594_1045684) {
-		v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10501)->widget_data;
-		result = sub_456E40(a1, 0);
-		v4 = result;
-		if (result != -1) {
-			v5 = 3;
-			if (a2) {
-				for (i = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1045668)); i;
-					 i = nox_common_list_getNextSafe_4258A0(i)) {
-					if (i->field_60 == a2) {
-						v5 = i->field_64;
-					}
-				}
-			}
-			result = *(uint32_t*)(v3 + 24);
-			*(uint32_t*)(result + 524 * v4 + 516) = **(uint32_t**)getMemAt(0x85B3FC, 132 + 4 * v5);
-		}
-	}
-	return result;
-}
-
 //----- (004573A0) --------------------------------------------------------
 int sub_4573A0() {
 	int result; // eax

@@ -2646,64 +2646,6 @@ uint16_t* sub_42C480(nox_packet_t* this, unsigned int* a2) {
 	return v5;
 }
 
-//----- (0042CC70) --------------------------------------------------------
-uint16_t sub_42CC70(nox_packet_field_t* this) {
-	nox_packet_field_t* v1; // esi
-	uint16_t v2;            // ax
-	uint16_t v3;            // cx
-	uint16_t result;        // ax
-
-	v1 = this;
-	switch (this->data_type) {
-	case 3u:
-	case 4u:
-		*(uint16_t*)this->data = htons(*(uint16_t*)this->data);
-		break;
-	case 5u:
-	case 6u:
-		*(uint32_t*)this->data = htonl(*(uint32_t*)this->data);
-		break;
-	default:
-		break;
-	}
-	v2 = htons(v1->data_type);
-	v3 = v1->size;
-	v1->data_type = v2;
-	result = htons(v3);
-	v1->size = result;
-	return result;
-}
-
-//----- (0042CCE0) --------------------------------------------------------
-short sub_42CCE0(nox_packet_field_t* this) {
-	nox_packet_field_t* v1; // esi
-	uint16_t v2;            // ax
-	uint16_t v3;            // cx
-	u_long v4;              // eax
-
-	v1 = this;
-	v2 = ntohs(this->data_type);
-	v3 = v1->size;
-	v1->data_type = v2;
-	v1->size = ntohs(v3);
-	LOWORD(v4) = v1->data_type - 3;
-	switch (v1->data_type) {
-	case 3u:
-	case 4u:
-		LOWORD(v4) = ntohs(*(uint16_t*)v1->data);
-		*(uint16_t*)v1->data = v4;
-		break;
-	case 5u:
-	case 6u:
-		v4 = ntohl(*(uint32_t*)v1->data);
-		*(uint32_t*)v1->data = v4;
-		break;
-	default:
-		return v4;
-	}
-	return v4;
-}
-
 //----- (00431270) --------------------------------------------------------
 void sub_431270() {
 	if (dword_5d4594_805984) {
