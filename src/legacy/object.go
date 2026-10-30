@@ -413,7 +413,7 @@ func Nox_xxx_respawnAdd_4EC5E0(a1 *server.Object) {
 	C.nox_xxx_respawnAdd_4EC5E0(asObjectC(a1))
 }
 func Sub_5117F0(a1 *server.Object) {
-	C.sub_5117F0(asObjectC(a1))
+	sub_5117F0(asObjectC(a1))
 }
 func Nox_xxx_action_4DA9F0(a1 *server.Object) {
 	nox_xxx_action_4DA9F0(asObjectC(a1))
@@ -434,7 +434,7 @@ func Nox_xxx_objectSetOff_4E7600(a1 *server.Object) {
 	nox_xxx_objectSetOff_4E7600(asObjectC(a1))
 }
 func Nox_xxx_objectSetOn_4E75B0(a1 *server.Object) {
-	C.nox_xxx_objectSetOn_4E75B0(asObjectC(a1))
+	nox_xxx_objectSetOn_4E75B0(asObjectC(a1))
 }
 func Nox_xxx_drop_4ED790(a1 *server.Object, a2 *server.Object, pos types.Pointf) int {
 	cpos, free := alloc.New(types.Pointf{})

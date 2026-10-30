@@ -1927,17 +1927,6 @@ int sub_511250(int a1, float* a2) {
 	return nox_netlist_addToMsgListCli_40EBC0(a1, 1, v7, 9);
 }
 
-//----- (005117F0) --------------------------------------------------------
-char sub_5117F0(nox_object_t* a1) {
-	char result; // al
-
-	result = a1;
-	if (!(*(uint8_t*)((int)a1 + 8) & 1)) {
-		result = nox_xxx_unitHasCollideOrUpdateFn_537610(a1);
-	}
-	return result;
-}
-
 //----- (005118A0) --------------------------------------------------------
 int nox_xxx_updateObjectsVelocity_5118A0(float step) {
 	int i;             // esi

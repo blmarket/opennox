@@ -1610,29 +1610,6 @@ void nox_xxx_spawnSomeBarrel_4E7470(int a1, int a2) {
 	}
 }
 
-//----- (004E75B0) --------------------------------------------------------
-char nox_xxx_objectSetOn_4E75B0(nox_object_t* obj) {
-	int a1 = obj;
-	int v1; // eax
-	int v2; // eax
-
-	if (!(*(uint32_t*)(a1 + 16) & 0x1000000)) {
-		v1 = *(uint32_t*)(a1 + 8);
-		if (v1 & 0x4000) {
-			nox_xxx_aud_501960(235, a1, 0, 0);
-		}
-	}
-	nox_xxx_unitSetOnOff_4E4670(a1, 1);
-	v2 = *(uint32_t*)(a1 + 8);
-	if (v2 & 0x10042000) {
-		*(uint32_t*)(a1 + 16) &= 0xFFFFFFBF;
-	}
-	if (!(v2 & 1)) {
-		LOBYTE(v2) = nox_xxx_unitHasCollideOrUpdateFn_537610(a1);
-	}
-	return v2;
-}
-
 //----- (004E79C0) --------------------------------------------------------
 int sub_50B510();
 char nox_xxx_unitFreeze_4E79C0(nox_object_t* obj, int a2) {
@@ -2241,28 +2218,6 @@ LABEL_47:
 			sub_4D60B0();
 		}
 		nox_xxx_mapLoad_4D2450(v10);
-	}
-}
-
-//----- (004E9430) --------------------------------------------------------
-void nox_xxx_collideDamage_4E9430(int a1, int a2) {
-	unsigned char* v2; // ecx
-	int v3;            // eax
-	int v4;            // eax
-	int v5;            // [esp-8h] [ebp-Ch]
-	int v6;            // [esp-4h] [ebp-8h]
-
-	v2 = *(unsigned char**)(a1 + 700);
-	if (a2 && *(uint32_t*)(a2 + 556)) {
-		if (*v2 == 1 && (unsigned char)gameFrame() & 1) {
-			v3 = 1;
-		} else {
-			v3 = *v2 >> 1;
-		}
-		v6 = *((uint32_t*)v2 + 1);
-		v5 = v3;
-		v4 = nox_xxx_findParentChainPlayer_4EC580(a1);
-		(*(void (**)(int, int, int, int, int))(a2 + 716))(a2, v4, a1, v5, v6);
 	}
 }
 
@@ -3655,36 +3610,6 @@ void nox_xxx_collideArrow_4EB490(int a1, int a2) {
 	nox_xxx_delayedDeleteObject_4E5CC0(v2);
 }
 
-//----- (004EB800) --------------------------------------------------------
-void nox_xxx_collideMonsterArrow_4EB800(int a1, int a2) {
-	int* v2; // esi
-	int v3;  // edi
-	int v4;  // eax
-	int v5;  // eax
-	int* v6; // eax
-
-	v2 = *(int**)(a1 + 700);
-	if (nox_common_gameFlags_check_40A5C0(2048)) {
-		v3 = *v2;
-	} else {
-		v3 = v2[1];
-	}
-	if (a2) {
-		v4 = *(uint32_t*)(a2 + 16);
-		if ((v4 & 0x8000) == 0) {
-			v5 = nox_xxx_findParentChainPlayer_4EC580(a1);
-			(*(void (**)(int, int, int, int, int))(a2 + 716))(a2, v5, a1, v3, 3);
-			nox_xxx_delayedDeleteObject_4E5CC0(a1);
-		}
-	} else {
-		v6 = (int*)sub_537760();
-		if (v6) {
-			nox_xxx_damageToMap_534BC0(*v6, v6[1], v3, 11, a1);
-		}
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
-}
-
 //----- (004EB890) --------------------------------------------------------
 void nox_xxx_collideBearTrap_4EB890(int* a1, int a2) {
 	uint32_t* v2; // eax
@@ -3869,47 +3794,6 @@ short nox_xxx_collideHomeBase_4EBB80(int a1, int a2) {
 		}
 	}
 	return v3;
-}
-
-//----- (004EBD40) --------------------------------------------------------
-void nox_xxx_collideUndeadKiller_4EBD40(int a1, int a2, int a3) {
-	int v3;            // ebx
-	int* v4;           // esi
-	unsigned short v5; // ax
-	int v6;            // esi
-	int v7;            // edi
-	int v8;            // esi
-	int v9;            // eax
-	int v10;           // eax
-	int v11;           // [esp+14h] [ebp+4h]
-
-	if (a2) {
-		if (*(uint8_t*)(a2 + 8) & 2 && *(uint8_t*)(a2 + 12) & 0x40) {
-			v3 = a1;
-			v4 = *(int**)(a1 + 700);
-			v5 = nox_xxx_unitGetHP_4EE780(a2);
-			v6 = *v4;
-			v11 = v6;
-			v7 = v5;
-			v8 = *(uint32_t*)(v6 + 72);
-			if (v8 <= v5) {
-				if (v8) {
-					v10 = nox_xxx_findParentChainPlayer_4EC580(v3);
-					(*(void (**)(int, int, int, int, int))(a2 + 716))(a2, v10, v3, v8, 6);
-					nox_xxx_delayedDeleteObject_4E5CC0(v3);
-					*(uint32_t*)(v11 + 72) -= v8;
-				} else {
-					nox_xxx_delayedDeleteObject_4E5CC0(v3);
-				}
-			} else {
-				v9 = nox_xxx_findParentChainPlayer_4EC580(v3);
-				(*(void (**)(int, int, int, int, int))(a2 + 716))(a2, v9, v3, v7, 6);
-				*(uint32_t*)(v11 + 72) = v8 - v7;
-			}
-		}
-	} else if (!a3) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
 }
 
 //----- (004EBE40) --------------------------------------------------------
