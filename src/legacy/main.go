@@ -80,7 +80,7 @@ func Sub_413920() {
 }
 
 func Sub_431380() {
-	C.sub_431380()
+	sub_431380()
 }
 
 func Nox_xxx_tileFree_410FC0_free() {

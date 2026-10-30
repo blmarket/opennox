@@ -1166,31 +1166,6 @@ char* sub_479480(int a1) {
 	return result;
 }
 
-//----- (00479690) --------------------------------------------------------
-int sub_479690(int a1, short a2, short a3, int a4) {
-	int result; // eax
-
-	result = a4;
-	dword_5d4594_1098616 = 0;
-	if (a4) {
-		if (a4 == 1) {
-			result = nox_client_tradeXxxSellAccept_4796D0(a2);
-		} else {
-			result = sub_479700(a3, a4);
-		}
-	}
-	return result;
-}
-
-//----- (00479820) --------------------------------------------------------
-int sub_479820(int a1, short a2) {
-	int result; // eax
-
-	result = sub_479840(a2);
-	dword_5d4594_1098620 = 0;
-	return result;
-}
-
 // 4798B5: variable 'v1' is possibly undefined
 
 //----- (004799A0) --------------------------------------------------------

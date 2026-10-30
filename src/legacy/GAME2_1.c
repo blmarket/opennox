@@ -178,19 +178,6 @@ void sub_461060() {
 	dword_5d4594_1049484 = 1;
 }
 
-//----- (004611B0) --------------------------------------------------------
-int sub_4611B0() {
-	int result; // eax
-
-	result = dword_5d4594_1047936;
-	if (dword_5d4594_1047936) {
-		result = nox_xxx_clientSendAbil_45DAF0(*(int*)&dword_5d4594_1047936);
-		dword_5d4594_1047936 = 0;
-		dword_5d4594_1047932 = 0;
-	}
-	return result;
-}
-
 //----- (004611E0) --------------------------------------------------------
 void nox_xxx_netAbilityRewardCli_4611E0(int a1, int a2, char* a3) {
 	unsigned char* v3; // esi
@@ -2904,19 +2891,6 @@ unsigned char* nox_xxx_guiHealthManaColorInit_470B00() {
 		*(uint32_t*)result = 0;
 		result += 24;
 	} while ((int)result < (int)getMemAt(0x5D4594, 1096268));
-	return result;
-}
-
-//----- (00470D20) --------------------------------------------------------
-int sub_470D20(int a1, int a2) {
-	int result; // eax
-
-	result = a1;
-	nox_windows_arr_1093036[4].field_1 = a1;
-	nox_windows_arr_1093036[4].field_2 = a2;
-	if (a1 != a2) {
-		result = nox_xxx_setKeybTimeout_4160D0(17);
-	}
 	return result;
 }
 

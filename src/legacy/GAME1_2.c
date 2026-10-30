@@ -2722,12 +2722,6 @@ void sub_431290() {
 	}
 }
 
-//----- (00431380) --------------------------------------------------------
-void sub_431380() {
-	sub_488BA0();
-	sub_4896E0();
-}
-
 //----- (00431540) --------------------------------------------------------
 nox_screenParticle* nox_client_newScreenParticle_431540(int a1, int a2, int a3, int a4, int a5, int a6, char a7,
 														char a8, char a9, char a10) {

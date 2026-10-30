@@ -4826,14 +4826,6 @@ void nox_client_invokeSpellSlot_45DA50(int a1) {
 	}
 }
 
-//----- (0045DBB0) --------------------------------------------------------
-void nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
-	if (*getMemU32Ptr(0x5D4594, 1047916)) {
-		nox_xxx_clientSendSpell_45DB20((char*)getMemAt(0x5D4594, 1047916), 1, getMemByte(0x5D4594, 1047924));
-		*getMemU32Ptr(0x5D4594, 1047916) = 0;
-	}
-}
-
 //----- (0045DBE0) --------------------------------------------------------
 void* nox_xxx_book_45DBE0(void* a1, int a2, int a3) {
 	void* result; // eax
@@ -5658,14 +5650,6 @@ void nox_client_spellSetSelect_460590() {
 			nox_xxx_clientPlaySoundSpecial_452D80(798, 100);
 			nox_xxx_updateSpellIcons_45DDF0(*(int*)&nox_xxx_aClosewoodengat_587000_133480);
 		}
-	}
-}
-
-//----- (00460630) --------------------------------------------------------
-void sub_460630() {
-	if (!*getMemU32Ptr(0x5D4594, 1049476)) {
-		int result = nox_xxx_bookGet_430B40_get_mouse_prev_seq();
-		*getMemU32Ptr(0x5D4594, 1049492) = result;
 	}
 }
 

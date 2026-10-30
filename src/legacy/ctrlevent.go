@@ -62,7 +62,7 @@ func nox_client_parseConfigHotkeysLine_42CF50(a1 *C.char) int {
 }
 
 func Nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
-	C.nox_xxx_guiSpellTargetClickCheckSend_45DBB0()
+	nox_xxx_guiSpellTargetClickCheckSend_45DBB0()
 }
 
 func Nox_xxx_clientTrade_42E850(dr *client.Drawable) {
@@ -158,7 +158,7 @@ func Nox_xxx_guiServerOptsLoad_457500() {
 }
 
 func Sub_460630() {
-	C.sub_460630()
+	sub_460630()
 }
 func Nox_xxx_game_4DCCB0() int {
 	return int(C.nox_xxx_game_4DCCB0())

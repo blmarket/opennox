@@ -330,19 +330,6 @@ uint32_t* sub_48D410() {
 	return result;
 }
 
-//----- (0048D4B0) --------------------------------------------------------
-int sub_48D4B0(int a1) {
-	int result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1197304) = a1;
-	if (a1 == 1) {
-		result = sub_4C3460(0);
-	} else {
-		result = sub_4C3460(1);
-	}
-	return result;
-}
-
 //----- (0048D5A0) --------------------------------------------------------
 uint32_t* sub_48D5A0(int a1) {
 	uint32_t* result; // eax
