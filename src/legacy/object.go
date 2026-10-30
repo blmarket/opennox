@@ -365,7 +365,7 @@ func sub_415B60(obj *nox_object_t) *wchar2_t {
 }
 
 func Nox_server_getObjectFromNetCode_4ECCB0(a1 int) *server.Object {
-	return asObjectS(C.nox_server_getObjectFromNetCode_4ECCB0(C.int(a1)))
+	return asObjectS(nox_server_getObjectFromNetCode_4ECCB0(C.int(a1)))
 }
 func Nox_xxx_monsterRemoveMonitors_4E7B60(a1 *server.Object, a2 *server.Object) {
 	nox_xxx_monsterRemoveMonitors_4E7B60(asObjectC(a1), asObjectC(a2))
