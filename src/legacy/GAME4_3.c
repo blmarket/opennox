@@ -2609,79 +2609,12 @@ char* sub_536260(char* a1, int a2) {
 	return result;
 }
 
-//----- (005364E0) --------------------------------------------------------
-int sub_5364E0(char* a1, int a2) {
-	unsigned int v2; // ecx
-	char v3;         // al
-	char* v4;        // edi
-	char* v5;        // esi
-	int result;      // eax
-	char v7[256];    // [esp+Ch] [ebp-100h]
-
-	sscanf(a1, "%s", v7);
-	v2 = strlen(v7) + 1;
-	v3 = v2;
-	v2 >>= 2;
-	memcpy((void*)(a2 + 16), v7, 4 * v2);
-	v5 = &v7[4 * v2];
-	v4 = (char*)(a2 + 16 + 4 * v2);
-	LOBYTE(v2) = v3;
-	result = 1;
-	memcpy(v4, v5, v2 & 3);
-	*(uint32_t*)(a2 + 12) = 0;
-	return result;
-}
 // 5364E0: using guessed type char var_100[256];
 
 //----- (00536550) --------------------------------------------------------
 int sub_536550(char* a1, uint32_t* a2) {
 	sscanf(a1, "%f %f", a2, a2 + 2);
 	a2[1] = *a2;
-	return 1;
-}
-
-//----- (00536580) --------------------------------------------------------
-int sub_536580(char* a1, int a2) {
-	sscanf(a1, "%d %d %d", a2, a2 + 4, a2 + 8);
-	return 1;
-}
-
-//----- (00536600) --------------------------------------------------------
-int sub_536600(char* a1, int a2) {
-	sscanf(a1, "%d", a2);
-	return 1;
-}
-
-//----- (00536B40) --------------------------------------------------------
-int sub_536B40(char* a1, int a2) {
-	char v3[64]; // [esp+4h] [ebp-40h]
-
-	sscanf(a1, "%s %s", a2, v3);
-	*(uint32_t*)(a2 + 128) = nox_xxx_utilFindSound_40AF50(v3);
-	return 1;
-}
-
-//----- (00536D80) --------------------------------------------------------
-int sub_536D80(char* a1, int a2) {
-	sscanf(a1, "%d", a2);
-	return 1;
-}
-
-//----- (00536DA0) --------------------------------------------------------
-int sub_536DA0(char* a1, int* a2) {
-	int v2;       // eax
-	char v4[256]; // [esp+0h] [ebp-100h]
-
-	sscanf(a1, "%s", v4);
-	v2 = nox_xxx_utilFindSound_40AF50(v4);
-	*a2 = v2;
-	return v2 != 0;
-}
-
-//----- (00536DE0) --------------------------------------------------------
-int sub_536DE0(char* a1, uint8_t* a2) {
-	sscanf(a1, "%d", &a1);
-	*a2 = (uint8_t)a1;
 	return 1;
 }
 
