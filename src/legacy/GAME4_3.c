@@ -1632,60 +1632,6 @@ int* nox_xxx_monsterAction_531C60(int a1, int a2) {
 	return result;
 }
 
-//----- (00531D50) --------------------------------------------------------
-int* sub_531D50(int a1, int a2) {
-	int v2;      // ebx
-	int* v3;     // eax
-	int* v4;     // eax
-	int* v5;     // eax
-	int* v6;     // eax
-	int* result; // eax
-	int* v8;     // eax
-	int* v9;     // eax
-	int v10;     // edx
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v3 = nox_xxx_monsterPushAction_50A260(a1, 60);
-	if (v3) {
-		v3[1] = a2;
-	}
-	v4 = nox_xxx_monsterPushAction_50A260(a1, 45);
-	if (v4) {
-		v4[1] = a2;
-	}
-	v5 = nox_xxx_monsterPushAction_50A260(a1, 17);
-	if (v5) {
-		v5[1] = *(uint32_t*)(a2 + 56);
-		v5[2] = *(uint32_t*)(a2 + 60);
-		v5[3] = a2;
-	}
-	v6 = nox_xxx_monsterPushAction_50A260(a1, 26);
-	if (v6) {
-		v6[1] = a2;
-	}
-	result = (int*)sub_534710(a1);
-	if (!result) {
-		v8 = nox_xxx_monsterPushAction_50A260(a1, 47);
-		if (v8) {
-			v8[1] = a2;
-		}
-		v9 = nox_xxx_monsterPushAction_50A260(a1, 49);
-		if (v9) {
-			v10 = *(uint32_t*)(*(uint32_t*)(v2 + 484) + 212);
-			v9[3] = a2;
-			v9[1] = v10;
-		}
-		nox_xxx_monsterPushAction_50A260(a1, 40);
-		result = nox_xxx_monsterPushAction_50A260(a1, 7);
-		if (result) {
-			result[1] = *(uint32_t*)(a2 + 56);
-			result[2] = *(uint32_t*)(a2 + 60);
-			result[3] = a2;
-		}
-	}
-	return result;
-}
-
 //----- (00531E20) --------------------------------------------------------
 int nox_xxx_mobActionFightStart_531E20(uint32_t a1) {
 	int* v1; // edi
@@ -4800,61 +4746,6 @@ float* nox_xxx_updateProjTrail_53AEC0(int a1) {
 void nox_xxx_updatePush_53B030(int a1) {
 	nox_xxx_mapPushUnitsAround_52E040(a1 + 56, **(float**)(a1 + 748), 0, *(float*)(*(uint32_t*)(a1 + 748) + 8), 0, 0,
 									  0);
-}
-
-//----- (0053B1B0) --------------------------------------------------------
-char nox_xxx_updateTrigger_53B1B0(int a1) {
-	int* v1; // esi
-	int v2;  // eax
-	int v3;  // ebx
-	int v4;  // eax
-
-	v1 = *(int**)(a1 + 748);
-	if (!*getMemU32Ptr(0x5D4594, 2488680)) {
-		*getMemU32Ptr(0x5D4594, 2488680) = nox_xxx_getNameId_4E3AA0("Trigger");
-		*getMemU32Ptr(0x5D4594, 2488676) = nox_xxx_getNameId_4E3AA0("PressurePlate");
-	}
-	v2 = *(unsigned short*)(a1 + 4);
-	if ((unsigned short)v2 == *getMemU32Ptr(0x5D4594, 2488680) || v2 == *getMemU32Ptr(0x5D4594, 2488676)) {
-		v3 = 0;
-	} else {
-		v3 = gameFPS();
-	}
-	if (*(uint32_t*)(a1 + 16) & 0x1000000) {
-		if (!(*(uint8_t*)v1 & 8)) {
-			*((uint8_t*)v1 + 8) = 0;
-			*(uint32_t*)(a1 + 136) = gameFrame();
-			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 0);
-		}
-		if (*((uint8_t*)v1 + 8)) {
-			if (*((uint8_t*)v1 + 8) == 1 && gameFrame() > *(int*)(a1 + 136) && !(*(uint8_t*)v1 & 1)) {
-				nox_xxx_aud_501960(v1[10], a1, 0, 0);
-				nox_xxx_servMarkObjAnimFrame_4E4880(a1, 0);
-				nox_xxx_scriptCallByEventBlock_502490(v1 + 7, 0, a1, 9);
-				*((uint8_t*)v1 + 8) = (*v1 & 2) != 0 ? 5 : 0;
-			}
-		} else if (*(uint8_t*)v1 & 1) {
-			nox_xxx_aud_501960(v1[9], a1, 0, 0);
-			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 1);
-			nox_xxx_scriptCallByEventBlock_502490(v1 + 5, v1[1], a1, 8);
-			*((uint8_t*)v1 + 8) = 1;
-			*(uint32_t*)(a1 + 136) = v3 + gameFrame();
-		}
-		v4 = *v1;
-		if (*v1 & 1) {
-			LOBYTE(v4) = v4 | 4;
-		} else {
-			LOBYTE(v4) = v4 & 0xFB;
-		}
-		*v1 = v4;
-		LOBYTE(v4) = v4 & 0xFE | 8;
-		*v1 = v4;
-	} else {
-		v4 = *v1;
-		LOBYTE(v4) = *v1 & 0xF6;
-		*v1 = v4;
-	}
-	return v4;
 }
 
 //----- (0053B320) --------------------------------------------------------
