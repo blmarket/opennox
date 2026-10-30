@@ -3075,32 +3075,6 @@ void sub_5386A0(int a3, int a2) {
 	}
 }
 
-//----- (00538840) --------------------------------------------------------
-int nox_xxx_itemApplyAttackEffect_538840(int a1, int a2, int a3) {
-	int v3;                                   // edi
-	int* v4;                                  // esi
-	int v5;                                   // eax
-	void (*v6)(int, int, int, uint32_t, int); // ecx
-	int result;                               // eax
-	int v8;                                   // [esp+14h] [ebp+4h]
-
-	v3 = a1;
-	v8 = 4;
-	v4 = *(int**)(v3 + 692);
-	do {
-		v5 = *v4;
-		if (*v4) {
-			v6 = *(void (**)(int, int, int, uint32_t, int))(v5 + 40);
-			if (v6) {
-				v6(v5, v3, a2, 0, a3);
-			}
-		}
-		++v4;
-		result = --v8;
-	} while (v8);
-	return result;
-}
-
 //----- (00538960) --------------------------------------------------------
 void nox_xxx_castCounterSpell_52BBB0(int a1, int a2, int a3, int a4);
 int nox_xxx_playerAttack_538960(nox_object_t* a1p) {
@@ -3865,40 +3839,6 @@ uint32_t* nox_xxx_shootBowCrossbow2_539D80(int a1, int a2, int a3, char* a4) {
 			nox_xxx_aud_501960(886, a1, 0, 0);
 		}
 	}
-	return result;
-}
-
-//----- (00539F40) --------------------------------------------------------
-int nox_xxx_shootApplyEffects_539F40(int a1, int a2, int a3) {
-	int v3;                             // ebx
-	int v4;                             // edi
-	int* v5;                            // esi
-	int v6;                             // eax
-	int (*v7)(int, int, int, int, int); // ecx
-	int result;                         // eax
-	int v9;                             // [esp+18h] [ebp+8h]
-	int v10;                            // [esp+1Ch] [ebp+Ch]
-
-	v3 = a3;
-	v4 = a2;
-	v10 = *(uint32_t*)(a3 + 692);
-	v9 = 2;
-	v5 = (int*)(*(uint32_t*)(v4 + 692) + 8);
-	do {
-		v6 = *v5;
-		if (*v5) {
-			if (*(char (**)(int, int, int, int))(v6 + 52) == nox_xxx_recoilEffect_4E0640) {
-				*(uint32_t*)(v10 + 12) = v6;
-			} else {
-				v7 = *(int (**)(int, int, int, int, int))(v6 + 40);
-				if (v7 == nox_xxx_effectProjectileSpeed_4E09B0) {
-					v7(v6, v4, a1, 0, v3);
-				}
-			}
-		}
-		++v5;
-		result = --v9;
-	} while (v9);
 	return result;
 }
 
@@ -6690,23 +6630,6 @@ int nox_xxx_useFireWand_53F670(int a1, int a2) {
 		*(uint32_t*)(a2 + 136) = gameFrame();
 	}
 	return 0;
-}
-
-//----- (0053F7C0) --------------------------------------------------------
-int nox_xxx_useRead_53F7C0(int a1, int a2) {
-	int v2; // esi
-	int v3; // ecx
-
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v2 = *(uint32_t*)(a2 + 736);
-		v3 = *(uint32_t*)(v2 + 256);
-		if ((gameFrame() - v3 > (unsigned int)(3 * gameFPS()) || !v3) &&
-			nox_xxx_mapCheck_537110(a1, a2) == 1) {
-			nox_xxx_netPriMsgToPlayer_4DA2C0(a1, (const char*)v2, 1);
-			*(uint32_t*)(v2 + 256) = gameFrame();
-		}
-	}
-	return 1;
 }
 
 //----- (0053F830) --------------------------------------------------------

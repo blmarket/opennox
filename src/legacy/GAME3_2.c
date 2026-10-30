@@ -4512,32 +4512,6 @@ void nox_xxx_gameballOnPlayerDamage_4E1230(int a1, int a2, int a3) {
 	}
 }
 
-//----- (004E13B0) --------------------------------------------------------
-int nox_xxx_itemApplyPreDamageEffect_4E13B0(int a1, int a2, int a3, int a4) {
-	int v4;                              // edi
-	int* v5;                             // esi
-	int v6;                              // eax
-	void (*v7)(int, int, int, int, int); // ecx
-	int result;                          // eax
-	int v9;                              // [esp+1Ch] [ebp+Ch]
-
-	v4 = a3;
-	v9 = 4;
-	v5 = *(int**)(v4 + 692);
-	do {
-		v6 = *v5;
-		if (*v5) {
-			v7 = *(void (**)(int, int, int, int, int))(v6 + 64);
-			if (v7) {
-				v7(v6, v4, a2, a1, a4);
-			}
-		}
-		++v5;
-		result = --v9;
-	} while (v9);
-	return result;
-}
-
 //----- (004E14B0) --------------------------------------------------------
 int sub_4E14B0(int a1, int a2, int a3, int a4, int a5) {
 	int result; // eax
