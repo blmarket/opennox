@@ -2763,37 +2763,6 @@ void nox_xxx_spell_4FE680(nox_object_t* a1p, float a2) {
 	}
 }
 
-//----- (004FE7B0) --------------------------------------------------------
-int nox_xxx_spellGetPower_4FE7B0(int a1, nox_object_t* a2p) {
-	int a2 = a2p;
-	int v2;     // eax
-	int v4;     // eax
-
-	v2 = *getMemU32Ptr(0x5D4594, 1569720);
-	if (!*getMemU32Ptr(0x5D4594, 1569720)) {
-		v2 = nox_xxx_getNameId_4E3AA0("ImaginaryCaster");
-		*getMemU32Ptr(0x5D4594, 1569720) = v2;
-	}
-	if (*(unsigned short*)(a2 + 4) == v2) {
-		return 1;
-	}
-	if (nox_common_gameFlags_check_40A5C0(1392)) {
-		return 3;
-	}
-	if (!a2) {
-		return 2;
-	}
-	v4 = *(uint32_t*)(a2 + 8);
-	if (v4 & 4) {
-		return *(uint32_t*)(*(uint32_t*)(*(uint32_t*)(a2 + 748) + 276) + 4 * a1 + 3696);
-	}
-	if (!(v4 & 2)) {
-		return 3;
-	} else {
-		return *(uint32_t*)(*(uint32_t*)(a2 + 748) + 2040);
-	}
-}
-
 //----- (004FEA70) --------------------------------------------------------
 int sub_4FEA70(int a1, float2* a2) {
 	double v2; // st7

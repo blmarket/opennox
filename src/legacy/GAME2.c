@@ -1626,40 +1626,6 @@ int sub_4533D0(int a1, int a2, int a3, int a4) {
 	return 0;
 }
 
-//----- (004536B0) --------------------------------------------------------
-int sub_4536B0(uint32_t* a1) {
-	int v1;       // ebx
-	int v2;       // edi
-	uint32_t* v3; // esi
-	int v4;       // ebp
-	int result;   // eax
-
-	v1 = 1;
-	*a1 = -1;
-	v2 = 1;
-	v3 = a1;
-	v4 = 27;
-	do {
-		result = sub_415840((char*)v2);
-		if (result) {
-			result = nox_xxx_getUnitDefDd10_4E3BA0(result);
-			if (!result) {
-				result = (unsigned char)~(uint8_t)v1;
-				*(uint8_t*)v3 &= ~(uint8_t)v1;
-			}
-		}
-		if (v1 == 128) {
-			v1 = 1;
-			v3 = (uint32_t*)((char*)v3 + 1);
-		} else {
-			v1 *= 2;
-		}
-		v2 *= 2;
-		--v4;
-	} while (v4);
-	return result;
-}
-
 //----- (00453750) --------------------------------------------------------
 char sub_453750() {
 	int v0;      // esi
