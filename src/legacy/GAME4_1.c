@@ -1548,36 +1548,6 @@ void sub_50F3A0(nox_trade_session_t* a1) {
 	sub_510000(a1);
 }
 
-//----- (0050F4C0) --------------------------------------------------------
-void nox_xxx_shopExit_50F4C0(nox_trade_session_t* a1) {
-	int v1; // eax
-	int v2; // eax
-	int v3; // edi
-
-	sub_50F490(a1, a1->player1);
-	sub_50F490(a1, a1->player2);
-	v1 = a1->player1;
-	if (*(uint8_t*)(v1 + 8) & 4) {
-		nox_xxx_unitUnFreeze_4E7A60(v1, 0);
-	} else {
-		nox_xxx_unitUnFreeze_4E7A60(a1->player2, 0);
-	}
-	v2 = a1->player1;
-	if (*(uint8_t*)(v2 + 8) & 4) {
-		nox_xxx_sendEndTradeMsg_50F560(v2);
-		v3 = a1->player1;
-	} else {
-		nox_xxx_sendEndTradeMsg_50F560(a1->player2);
-		v3 = a1->player2;
-	}
-	if (nox_common_gameFlags_check_40A5C0(4096)) {
-		*getMemU32Ptr(0x5D4594, 2386364 + 4 * *(unsigned char*)(*(uint32_t*)(*(uint32_t*)(v3 + 748) + 276) + 2064)) =
-			(uint32_t)a1;
-	} else {
-		sub_510000(a1);
-	}
-}
-
 //----- (0050F5A0) --------------------------------------------------------
 void nox_xxx_tradeAccept_50F5A0(nox_trade_session_t* a1, int a2) {
 	int v2;               // eax
