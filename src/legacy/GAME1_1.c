@@ -2089,16 +2089,6 @@ void sub_41CAC0(char* a1, void* a2) {
 	}
 }
 
-//----- (0041CE00) --------------------------------------------------------
-int nox_xxx_netSavePlayer_41CE00() {
-	char v2[3]; // [esp+0h] [ebp-4h]
-
-	v2[0] = -63;
-	*(uint16_t*)&v2[1] = nox_player_netCode_85319C; // playerNetCode; my player Id (client)
-	nox_xxx_netClientSend2_4E53C0(31, v2, 3, 0, 1);
-	return 1;
-}
-
 //----- (0041CEE0) --------------------------------------------------------
 int sub_41CEE0(void* a1p, int a2) {
 	int a1 = a1p;

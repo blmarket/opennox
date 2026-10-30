@@ -3286,19 +3286,6 @@ int nox_xxx_netInformTextMsg2_4DA180(int a1, uint8_t* a2) {
 	return result;
 }
 
-//----- (004DA390) --------------------------------------------------------
-int nox_xxx_netPrintLineToAll_4DA390(const char* a1) {
-	int result; // eax
-	int i;      // esi
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_xxx_netPriMsgToPlayer_4DA2C0(i, a1, 0);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
 //----- (004DA4F0) --------------------------------------------------------
 nox_object_t* nox_xxx_getObjectByScrName_4DA4F0(char* a1) {
 	int i;      // esi
