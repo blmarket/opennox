@@ -2215,25 +2215,6 @@ unsigned short sub_4FD030(int a1, short a2) {
 
 //----- (004FD0E0) --------------------------------------------------------
 int sub_57AEE0(int a1, nox_object_t* a2);
-int sub_4FD0E0(nox_object_t* a1p, int a2) {
-	int a1 = a1p;
-	int v2; // ebx
-	int v4; // eax
-
-	nox_xxx_spellFlags_424A70(a2);
-	v2 = nox_xxx_findParentChainPlayer_4EC580(a1);
-	if (!nox_xxx_spellIsEnabled_424B70(a2)) {
-		return 10;
-	}
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		return nox_xxx_playerCheckSpellClass_57AEA0(
-			*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(a1 + 748) + 276) + 2251), a2);
-	}
-	v4 = -sub_57AEE0(a2, v2);
-	LOBYTE(v4) = v4 & 0xF6;
-	return v4 + 10;
-}
-
 //----- (004FD150) --------------------------------------------------------
 int nox_xxx_checkPlrCantCastSpell_4FD150(nox_object_t* a1p, int a2, int a3) {
 	int a1 = a1p;
