@@ -433,13 +433,13 @@ func Nox_xxx_mapInfoSetFlagball_417F30() int {
 	return int(C.nox_xxx_mapInfoSetFlagball_417F30())
 }
 func Nox_xxx_mapInfoSetKotr_4180D0() int {
-	return int(C.nox_xxx_mapInfoSetKotr_4180D0())
+	return int(nox_xxx_mapInfoSetKotr_4180D0())
 }
 func Nox_xxx_teamAssignFlags_418640() {
 	nox_xxx_teamAssignFlags_418640()
 }
 func Nox_xxx_toggleAllTeamFlags_418690(a1 int) {
-	C.nox_xxx_toggleAllTeamFlags_418690(C.int(a1))
+	nox_xxx_toggleAllTeamFlags_418690(C.int(a1))
 }
 func Sub_410730() {
 	sub_410730()

@@ -1159,79 +1159,6 @@ int sub_417F50(int a1) {
 	return 1;
 }
 
-//----- (004180D0) --------------------------------------------------------
-int nox_xxx_mapInfoSetKotr_4180D0() {
-	int v0;   // esi
-	int v1;   // edi
-	char* i;  // eax
-	int v3;   // ebp
-	int v4;   // esi
-	int v5;   // edi
-	bool v6;  // zf
-	char v7;  // al
-	char* v8; // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 527652)) {
-		*getMemU32Ptr(0x5D4594, 527652) = nox_xxx_getNameId_4E3AA0("Crown");
-	}
-	v0 = nox_server_getFirstObject_4DA790();
-	if (v0) {
-		do {
-			v1 = nox_server_getNextObject_4DA7A0(v0);
-			if (*(uint32_t*)(v0 + 8) & 0x10000000) {
-				nox_xxx_delayedDeleteObject_4E5CC0(v0);
-			}
-			v0 = v1;
-		} while (v1);
-	}
-	for (i = nox_server_teamFirst_418B10(); i; i = nox_server_teamNext_418B60((int)i)) {
-		*((uint32_t*)i + 19) = 0;
-	}
-	v3 = 0;
-	v4 = nox_server_getFirstObject_4DA790();
-	if (!v4) {
-		return 0;
-	}
-	do {
-		v5 = nox_server_getNextObject_4DA7A0(v4);
-		if (*(unsigned short*)(v4 + 4) != *getMemU32Ptr(0x5D4594, 527652)) {
-			v4 = v5;
-			continue;
-		}
-		++v3;
-		*(uint32_t*)(*(uint32_t*)(v4 + 748) + 4) = 0;
-		v6 = !nox_xxx_CheckGameplayFlags_417DA0(4);
-		v7 = *(uint8_t*)(v4 + 52);
-		if (v6) {
-			if (v7) {
-				nox_xxx_delayedDeleteObject_4E5CC0(v4);
-				sub_4EC6A0(v4);
-				v4 = v5;
-				continue;
-			}
-			nox_xxx_netMarkMinimapForAll_4174B0(v4, 1);
-			v4 = v5;
-			continue;
-		}
-		if (!v7) {
-			nox_xxx_delayedDeleteObject_4E5CC0(v4);
-			sub_4EC6A0(v4);
-			v4 = v5;
-			continue;
-		}
-		v8 = nox_xxx_getTeamByID_418AB0(*(unsigned char*)(v4 + 52));
-		if (v8) {
-			*((uint32_t*)v8 + 19) = v4;
-			nox_xxx_netMarkMinimapForAll_4174B0(v4, 1);
-		}
-		v4 = v5;
-	} while (v5);
-	if (!v3) {
-		return 0;
-	}
-	return 1;
-}
-
 //----- (004181F0) --------------------------------------------------------
 void sub_4181F0(int a1) {
 	unsigned char v1;  // bl
@@ -1455,27 +1382,6 @@ int nox_xxx_wndGuiTeamCreate_4185B0() {
 			}
 		}
 		result = nox_server_getNextObject_4DA7A0(i);
-	}
-	return result;
-}
-
-//----- (00418690) --------------------------------------------------------
-char* nox_xxx_toggleAllTeamFlags_418690(int a1) {
-	char* result; // eax
-	char* i;      // esi
-	int v3;       // [esp-8h] [ebp-Ch]
-
-	result = nox_server_teamFirst_418B10();
-	for (i = result; result; i = result) {
-		if (*((uint32_t*)i + 18)) {
-			v3 = *((uint32_t*)i + 18);
-			if (a1) {
-				nox_xxx_objectSetOn_4E75B0(v3);
-			} else {
-				nox_xxx_objectSetOff_4E7600(v3);
-			}
-		}
-		result = nox_server_teamNext_418B60((int)i);
 	}
 	return result;
 }
