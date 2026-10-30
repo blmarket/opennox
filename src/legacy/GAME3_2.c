@@ -3419,44 +3419,6 @@ int nox_xxx_netPlayerIncomingServ_4DDF60(int a1) {
 	return *(uint32_t*)(v13 + 36);
 }
 
-//----- (004DE410) --------------------------------------------------------
-void sub_4DE410(int a1) {
-	int v1;           // ebp
-	int v2;           // edi
-	uint32_t* result; // eax
-	uint32_t* i;      // esi
-	int v5;           // ecx
-	int v6;           // ebx
-	unsigned int v7;  // edi
-	int v8;           // [esp+10h] [ebp+4h]
-
-	v1 = a1;
-	v2 = 1 << a1;
-	v8 = 1 << a1;
-	result = (uint32_t*)nox_server_getFirstObject_4DA790();
-	for (i = result; result; i = result) {
-		v5 = i[2];
-		i[38] |= v2;
-		if (!(v5 & 0x20400000)) {
-			i[37] &= ~v2;
-		}
-		i[v1 + 140] &= 0xFFFu;
-		if (i[2] & 0x20400000) {
-			v6 = 0x10000;
-			v7 = 1;
-			do {
-				if (sub_4E4C90((int)i, v7)) {
-					i[v1 + 140] |= v6;
-				}
-				v7 *= 2;
-				v6 *= 2;
-			} while (v7 < 0x10000);
-			v2 = v8;
-		}
-		result = (uint32_t*)nox_server_getNextObject_4DA7A0((int)i);
-	}
-}
-
 //----- (004DE7C0) --------------------------------------------------------
 void nox_script_event_playerLeave(nox_playerInfo* pl);
 int sub_4FF990(unsigned int a1);
