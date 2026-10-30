@@ -280,7 +280,7 @@ func Nox_server_checkWarpGate_4D7600() {
 	C.nox_server_checkWarpGate_4D7600()
 }
 func Sub_4D7A80() {
-	C.sub_4D7A80()
+	sub_4D7A80()
 }
 func Sub_4EC720() {
 	C.sub_4EC720()

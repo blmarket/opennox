@@ -2703,47 +2703,6 @@ void nox_server_checkWarpGate_4D7600() {
 	}
 }
 
-//----- (004D7A80) --------------------------------------------------------
-int sub_4D7A80() {
-	unsigned char* v0; // ebp
-	int v1;            // edi
-	int v2;            // esi
-	char* v3;          // eax
-	int v4;            // eax
-	int v5;            // edi
-	int v6;            // ecx
-	int result;        // eax
-
-	v0 = getMemAt(0x5D4594, 1556172);
-	v1 = 324 - (uint32_t)getMemAt(0x5D4594, 1556172);
-	v2 = 484;
-	do {
-		v3 = nox_common_playerInfoFromNum_417090(v2 - 484);
-		if (v3 && *((uint32_t*)v3 + 523) && *((uint32_t*)v3 + 514) && *((uint32_t*)v3 + 1198) == 1) {
-			*(uint32_t*)v0 = 0;
-		} else if (*(uint32_t*)v0 && gameFrame() - *(uint32_t*)v0 > (unsigned int)(30 * gameFPS())) {
-			v4 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-			if (v4) {
-				v5 = (int)&v0[v1];
-				do {
-					v6 = *(uint32_t*)(v4 + 748);
-					*(uint8_t*)(v2 + v6 - 32) = 0;
-					*(uint32_t*)(v5 + v6) = 0;
-					*(uint8_t*)(v2 + v6) = 0;
-					*(uint8_t*)(v2 + v6 + 32) = 0;
-					v4 = nox_xxx_getNextPlayerUnit_4DA7F0(v4);
-				} while (v4);
-				v1 = 324 - (uint32_t)getMemAt(0x5D4594, 1556172);
-			}
-			*(uint32_t*)v0 = 0;
-		}
-		++v2;
-		v0 += 4;
-		result = v2 - 484;
-	} while (v2 - 484 < 32);
-	return result;
-}
-
 //----- (004D81A0) --------------------------------------------------------
 void sub_4D81A0(int a1) {
 	double v1;  // st7
