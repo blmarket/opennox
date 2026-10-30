@@ -1062,36 +1062,6 @@ uint32_t* sub_479300(int a1, int a2, int a3, short a4, int a5) {
 	return result;
 }
 
-//----- (004793C0) --------------------------------------------------------
-char* sub_4793C0(int a1) {
-	int v1;            // ebx
-	unsigned char* v2; // esi
-	int v3;            // ecx
-	unsigned char* v4; // eax
-
-	v1 = 0;
-	v2 = getMemAt(0x5D4594, 1098636);
-	while (1) {
-		v3 = 0;
-		v4 = v2;
-		do {
-			if (*((uint32_t*)v4 + 1) && *(uint32_t*)(*(uint32_t*)v4 + 108) == a1 &&
-				!(*(uint32_t*)(*(uint32_t*)v4 + 112) & 0x4000000)) {
-				return (char*)getMemAt(0x5D4594, 1098636 + 140 * (v1 + 10 * v3));
-			}
-			++v3;
-			v4 += 1400;
-		} while (v3 < 6);
-		v2 += 140;
-		++v1;
-		if ((int)v2 < (int)getMemAt(0x5D4594, 1100036)) {
-			continue;
-		}
-		break;
-	}
-	return sub_479430();
-}
-
 // 4798B5: variable 'v1' is possibly undefined
 
 //----- (004799A0) --------------------------------------------------------

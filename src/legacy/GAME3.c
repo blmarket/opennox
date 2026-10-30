@@ -3464,21 +3464,6 @@ int sub_4AD040(int a1) {
 	return result;
 }
 
-//----- (004AD570) --------------------------------------------------------
-int sub_4AD570() {
-	uint32_t* v1; // esi
-
-	nox_point mpos = nox_client_getMousePos_4309F0();
-	if (0) {
-		v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1309812, 10317);
-		if (!wndIsShown_nox_xxx_wndIsShown_46ACC0((int)v1) && !nox_xxx_wndPointInWnd_46AAB0(v1, mpos.x, mpos.y)) {
-			nox_xxx_wndClearCaptureMain_46ADE0((int)v1);
-			nox_window_set_hidden((int)v1, 1);
-		}
-	}
-	return 1;
-}
-
 //----- (004AD5D0) --------------------------------------------------------
 int nox_xxx_windowServerOptionsGeneralProc_4AD5D0(int a1, int a2, int* a3, int a4) {
 	uint32_t* v4;  // ebx
@@ -4789,32 +4774,6 @@ int sub_4B6970(uint32_t* a1, nox_drawable* dr, int a3, int a4) {
 	nox_xxx_updateSpritePosition_49AA90((uint32_t*)a2, *(uint32_t*)(a2 + 432) >> 12, v5 >> 12);
 	sub_4B69F0(a2);
 	return sub_4B6880(a1, a2, a3, a4);
-}
-
-//----- (004B69F0) --------------------------------------------------------
-short sub_4B69F0(int a1) {
-	char v1;      // cl
-	short result; // ax
-	int v3;       // edx
-
-	v1 = *(uint8_t*)(a1 + 296);
-	*(uint16_t*)(a1 + 104) += v1;
-	result = *(uint16_t*)(a1 + 104);
-	if (result >= 0) {
-		if ((unsigned char)gameFrame() & 1) {
-			*(uint8_t*)(a1 + 296) = v1 - 1;
-		}
-	} else {
-		*(uint16_t*)(a1 + 104) = -result;
-		result = 26209 * v1;
-		v3 = -9 * v1 / 10;
-		*(uint8_t*)(a1 + 296) = v3;
-		if ((char)v3 < 2) {
-			*(uint16_t*)(a1 + 104) = 0;
-			*(uint8_t*)(a1 + 296) = 0;
-		}
-	}
-	return result;
 }
 
 //----- (004B6B80) --------------------------------------------------------
