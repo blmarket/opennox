@@ -435,44 +435,6 @@ void sub_4198A0(int a1, int a2, int a3) {
 	}
 }
 
-//----- (00419900) --------------------------------------------------------
-char sub_419900(int a1, int a2, short a3) {
-	char result; // al
-	char v4[10]; // [esp+0h] [ebp-Ch]
-
-	result = a1;
-	if (a1 && a2) {
-		result = *(uint8_t*)(a1 + 57);
-		if (*(uint8_t*)(a2 + 4) != result) {
-			*(uint32_t*)&v4[2] = *(unsigned char*)(a1 + 57);
-			v4[0] = -60;
-			v4[1] = 10;
-			*(uint16_t*)&v4[6] = a3;
-			result = nox_xxx_netClientSend2_4E53C0(31, v4, 10, 0, 1);
-		}
-	}
-	return result;
-}
-
-//----- (00419960) --------------------------------------------------------
-char sub_419960(int a1, int a2, short a3) {
-	char result; // al
-	char v4[10]; // [esp+0h] [ebp-Ch]
-
-	result = a1;
-	if (a1 && a2) {
-		result = *(uint8_t*)(a1 + 57);
-		if (*(uint8_t*)(a2 + 4) != result) {
-			*(uint32_t*)&v4[2] = *(unsigned char*)(a1 + 57);
-			v4[0] = -60;
-			v4[1] = 11;
-			*(uint16_t*)&v4[6] = a3;
-			result = nox_xxx_netClientSend2_4E53C0(31, v4, 10, 0, 1);
-		}
-	}
-	return result;
-}
-
 //----- (00419A10) --------------------------------------------------------
 double sub_419A10(float a1) {
 	*getMemFloatPtr(0x5D4594, 527672) = a1;

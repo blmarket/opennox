@@ -2905,20 +2905,6 @@ LABEL_5:
 	return (char)v3;
 }
 
-//----- (004C2EF0) --------------------------------------------------------
-int sub_4C2EF0(int a1) {
-	int v1; // eax
-	int v3; // eax
-
-	v1 = nox_get_thing(a1)->sub_class;
-	if (v1 & 1) {
-		return 1;
-	}
-	v3 = -((v1 & 2) != 0);
-	LOBYTE(v3) = v3 & 0xFE;
-	return v3 + 4;
-}
-
 //----- (004C2F70) --------------------------------------------------------
 char* sub_4C2F70() {
 	int i;        // edi

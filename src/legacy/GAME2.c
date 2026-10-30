@@ -659,25 +659,6 @@ int sub_451850(int a2, void* a3p) {
 	return result;
 }
 
-//----- (00451920) --------------------------------------------------------
-int sub_451920(uint32_t* a2) {
-	*a2 = 0;
-	a2[1] = 0;
-	a2[2] = 0;
-	a2[14] = 0;
-	a2[15] = 0;
-	a2[19] = 0;
-	a2[20] = 0;
-	a2[12] = 1;
-	a2[48] = 0;
-	a2[18] = 0;
-	a2[17] = 0;
-	a2[25] = 0;
-	a2[26] = 0;
-	a2[16] = 600;
-	return sub_4862E0((int)(a2 + 4), 0x4000);
-}
-
 //----- (00451970) --------------------------------------------------------
 void sub_451970() {
 	sub_4521F0();
@@ -4645,24 +4626,6 @@ char* nox_xxx_clientQuestDisableAbility_45D4A0(int a1) {
 	return result;
 }
 
-//----- (0045D500) --------------------------------------------------------
-int sub_45D500(int a1) {
-	int result; // eax
-
-	result = dword_5d4594_1046864;
-	if (a1) {
-		if (dword_5d4594_1046864) {
-			result = nox_window_set_hidden(nox_win_unk1, 0);
-		}
-	} else if (dword_5d4594_1046864) {
-		result = sub_47A260();
-		if (!result) {
-			result = nox_window_set_hidden(nox_win_unk1, 1);
-		}
-	}
-	return result;
-}
-
 //----- (0045D570) --------------------------------------------------------
 void nox_xxx_bookFillAll_45D570(int a1, int a2) {
 	int result; // eax
@@ -4773,24 +4736,6 @@ void sub_45D810() {
 		if (nox_common_gameFlags_check_40A5C0(2048)) {
 			sub_57B0A0();
 			sub_413A00(0);
-		}
-	}
-}
-
-//----- (0045DA50) --------------------------------------------------------
-void nox_client_invokeSpellSlot_45DA50(int a1) {
-	if (dword_8531A0_2576) {
-		if (!nox_xxx_playerAnimCheck_4372B0()) {
-			if (*(uint8_t*)(dword_8531A0_2576 + 2251)) {
-				nox_xxx_clientSendSpell_45DB20(
-					(char*)(*(uint32_t*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 204) + 8 * a1), 1,
-					*(uint8_t*)(*(uint32_t*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 204) + 8 * a1 + 4) & 1);
-				nox_xxx_clientStoreLastButton_45DAD0(a1);
-			} else {
-				nox_xxx_clientSendAbil_45DAF0(
-					*(uint32_t*)(*(uint32_t*)((uint32_t)nox_xxx_aClosewoodengat_587000_133480 + 204) + 8 * a1));
-				nox_xxx_clientStoreLastButton_45DAD0(a1);
-			}
 		}
 	}
 }

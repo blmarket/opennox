@@ -649,7 +649,7 @@ func Nox_window_set_visible_unk5(a1 int) {
 	nox_window_set_visible_unk5(C.int(a1))
 }
 func Sub_45D500(a1 int) {
-	C.sub_45D500(C.int(a1))
+	sub_45D500(C.int(a1))
 }
 func Sub_455A00(a1 int) {
 	sub_455A00(C.int(a1))

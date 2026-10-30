@@ -224,23 +224,6 @@ int nox_xxx_buttonFindFirstEmptySlot_461250() {
 	return -1;
 }
 
-//----- (00461550) --------------------------------------------------------
-int nox_xxx_clientSetAltWeapon_461550(int a1) {
-	if (dword_5d4594_1062480) {
-		dword_5d4594_1062484 = *(uint32_t*)(dword_5d4594_1062480 + 4);
-	} else {
-		dword_5d4594_1062484 = 0;
-	}
-	dword_5d4594_1062480 = a1;
-	sub_4619F0();
-	if (!dword_5d4594_1062480) {
-		return nox_xxx_clientReportSecondaryWeapon_4BF010(0);
-	}
-	*(uint32_t*)(**(uint32_t**)&dword_5d4594_1062480 + 128) = *(uint32_t*)(a1 + 4);
-	*(uint32_t*)(dword_5d4594_1062480 + 136) = 1;
-	return nox_xxx_clientReportSecondaryWeapon_4BF010(**(uint32_t**)&dword_5d4594_1062480);
-}
-
 //----- (004615C0) --------------------------------------------------------
 int sub_4615C0() {
 	int v0; // eax
@@ -1832,19 +1815,6 @@ int sub_467470(int a1, float a2) {
 	return result;
 }
 
-//----- (004674E0) --------------------------------------------------------
-void nox_xxx_cliUseCurePoison_4674E0(int a1) {
-	if (nox_xxx_guiCursor_477600() != 1) {
-		if (!nox_xxx_checkGameFlagPause_413A50()) {
-			int result = nox_xxx_cliInventoryFirstItemByTT_467520(a1);
-			if (result) {
-				*(uint32_t*)(*(uint32_t*)result + 128) = *((uint32_t*)result + 1);
-				nox_xxx_clientUse_465C70(*(uint32_t*)result);
-			}
-		}
-	}
-}
-
 //----- (00467650) --------------------------------------------------------
 int sub_467650() {
 	int result; // eax
@@ -2180,25 +2150,6 @@ int sub_46A820(int a1, int a2, int a3, int a4) {
 		sub_46A6A0();
 	}
 	return 0;
-}
-
-//----- (0046AF00) --------------------------------------------------------
-wchar2_t* sub_46AF00(void* a1p) {
-	int a1 = a1p;
-	int v1;     // ecx
-
-	if (!a1) {
-		return 0;
-	}
-	v1 = *(uint32_t*)(a1 + 44);
-	if (v1 & 0x800) {
-		return nox_window_call_field_94(a1, 16386, 0, 0);
-	}
-	if ((v1 & 0x80u) != 0) {
-		return nox_window_call_field_94(a1, 16413, 0, 0);
-	} else {
-		return 0;
-	}
 }
 
 //----- (0046DC30) --------------------------------------------------------
