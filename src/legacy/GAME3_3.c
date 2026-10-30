@@ -7438,54 +7438,6 @@ int sub_4F2590(int a1) {
 	return 1;
 }
 
-//----- (004F2700) --------------------------------------------------------
-int sub_4F2700(int a1) {
-	int v1;           // ecx
-	int v2;           // eax
-	unsigned char* i; // ecx
-	int v5;           // eax
-	int v6;           // ecx
-	unsigned char* j; // edx
-	unsigned char v8; // al
-
-	v1 = *(uint32_t*)(a1 + 12);
-	if (v1 & 1) {
-		if (*getMemU32Ptr(0x587000, 207108)) {
-			v2 = *getMemU32Ptr(0x587000, 207108);
-			for (i = getMemAt(0x587000, 207108); v2 != **(unsigned char**)(a1 + 736) || !*((uint32_t*)i + 1); i += 12) {
-				v2 = *((uint32_t*)i + 3);
-				if (!v2) {
-					return 0;
-				}
-			}
-			return 1;
-		}
-		return 0;
-	}
-	if (v1 & 2) {
-		v5 = nox_xxx_guide_427010(*(const char**)(a1 + 736));
-		v6 = *getMemU32Ptr(0x587000, 207796);
-		if (*getMemU32Ptr(0x587000, 207796)) {
-			for (j = getMemAt(0x587000, 207796); v6 != v5 || !*((uint32_t*)j + 1); j += 12) {
-				v6 = *((uint32_t*)j + 3);
-				if (!v6) {
-					return 0;
-				}
-			}
-			return 1;
-		}
-		return 0;
-	}
-	if (!(v1 & 4)) {
-		return 0;
-	}
-	v8 = **(uint8_t**)(a1 + 736);
-	if (!v8 || v8 >= 6u) {
-		return 0;
-	}
-	return 1;
-}
-
 //----- (004F27A0) --------------------------------------------------------
 int sub_4F27A0(int a1) {
 	int result; // eax

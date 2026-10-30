@@ -2434,32 +2434,6 @@ int sub_420E80(float a1, float a2, float a3) {
 	return v3;
 }
 
-//----- (00421230) --------------------------------------------------------
-unsigned char* sub_421230() {
-	int v0;                    // edi
-	unsigned char* v1;         // esi
-	nox_polygon_scripts_t* v2; // eax
-
-	v0 = sub_421130();
-	v1 = getMemAt(0x5D4594, 552228 + 140 * v0);
-	*(uint32_t*)v1 = 0;
-	if (nox_common_gameFlags_check_40A5C0(0x200000)) {
-		v2 = calloc(1u, sizeof(nox_polygon_scripts_t));
-		*(nox_polygon_scripts_t**)v1 = v2;
-		if (!v2) {
-			free(v1);
-			return 0;
-		}
-		v2->field_0[0] = 0;
-		(*(nox_polygon_scripts_t**)v1)->field_128[0] = 0;
-	}
-	*((uint32_t*)v1 + 20) = v0;
-	nox_itoa(v0, (char*)v1 + 4, 10);
-	sub_421160((int)v1);
-	*((uint32_t*)v1 + 21) = 1;
-	return getMemAt(0x5D4594, 552228 + 140 * v0);
-}
-
 //----- (004214D0) --------------------------------------------------------
 void sub_4214D0() {
 	unsigned char* v0; // esi

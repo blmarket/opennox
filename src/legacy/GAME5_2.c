@@ -384,55 +384,8 @@ uint32_t* sub_56FA40(int a1, float a2) {
 
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056FBF0) --------------------------------------------------------
-int nox_xxx_protect_56FBF0(int a1, nox_object_t* item) {
-	int result;   // eax
-	nox_protection_t* v3; // eax
-	nox_protection_t* v4; // esi
-	int v5;       // ecx
-
-	result = a1;
-	if (a1 >= 657757279) {
-		v3 = sub_56F590(a1);
-		v4 = v3;
-		if (v3) {
-			dword_5d4594_2516328 ^= v3->value;
-			v5 = sub_56FB60(item) ^ v3->value;
-			v4->value = v5;
-			result = v5 ^ dword_5d4594_2516328;
-			dword_5d4594_2516328 ^= v5;
-		} else {
-			nullsub_31(1);
-		}
-	}
-	return result;
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056FC50) --------------------------------------------------------
-int nox_xxx_protect_56FC50(int a1, const nox_object_t* object) {
-	int* a2 = object;
-	int result;   // eax
-	nox_protection_t* v3; // eax
-	nox_protection_t* v4; // esi
-	int v5;       // ecx
-
-	result = a1;
-	if (a1 >= 657757279) {
-		v3 = sub_56F590(a1);
-		v4 = v3;
-		if (v3) {
-			dword_5d4594_2516328 ^= v3->value;
-			v5 = sub_56FB60(a2) ^ v3->value;
-			v4->value = v5;
-			result = v5 ^ dword_5d4594_2516328;
-			dword_5d4594_2516328 ^= v5;
-		} else {
-			nullsub_31(1);
-		}
-	}
-	return result;
-}
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 // 560840: using guessed type void  nullsub_31(uint32_t);
@@ -498,17 +451,6 @@ int sub_56FF80(int a1, int a2) {
 		result = dword_5d4594_2516380 + v2;
 	} else {
 		result = dword_5d4594_2516372 + dword_5d4594_2516380;
-	}
-	return result;
-}
-
-//----- (00579E70) --------------------------------------------------------
-nox_waypoint_t* sub_579E70() {
-	nox_waypoint_t* result; // eax
-
-	result = calloc(1u, sizeof(nox_waypoint_t));
-	if (result) {
-		result->flags |= 0x1000000u;
 	}
 	return result;
 }
