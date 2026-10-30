@@ -70,7 +70,7 @@ func TestShopExit(t *testing.T) {
 		var units testMems
 		for _, off := range []int{8, 12} {
 			u := newObject(t)
-			u.set32(8, []uint32{4, 4, 0, 2}[r.IntN(4)])
+			u.set32(8, []uint32{4, 4, 0, 2, 1}[r.IntN(5)])
 			u.set32(36, uint32(r.IntN(0x8000)))
 			u.set32(16, []uint32{0, 2, 2}[r.IntN(3)])
 			if u.u32(8)&2 != 0 {
@@ -98,5 +98,5 @@ func TestShopExit(t *testing.T) {
 		res = append(res, sh2, refs.ref(head.u32(0)), s.Objs.Alive-alive, units[1].u32(280) != 0, units[3].u32(280) != 0, units[0].u32(16), units[2].u32(16), frozen.u32(0))
 		res = append(res, freeOrder(sh, sessions), freeOrder(ih, items), objs.dead(), net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "9ab9f3f59f5f50bbbe6969b5afaea8f73cc2d9f4", hashResults(res...))
+	require.Equal(t, "d2302f75f961d936b580feebd3aed1fc50483896", hashResults(res...))
 }
