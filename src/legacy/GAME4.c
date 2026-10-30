@@ -2167,52 +2167,6 @@ int sub_4FCEB0(int a1) {
 	return result;
 }
 
-//----- (004FCEF0) --------------------------------------------------------
-int nox_xxx_spellCheckSmth_4FCEF0(int a1, int* a2, int a3) {
-	int* v3; // ebx
-	int v5;  // esi
-	int v6;  // edi
-	int v7;  // eax
-	int v8;  // eax
-
-	if (a1) {
-		v3 = a2;
-		if (a2) {
-			if (a3) {
-				if (nox_common_getEngineFlag(NOX_ENGINE_FLAG_GODMODE)) {
-					return 1;
-				}
-				if (*(uint8_t*)(a1 + 8) & 2) {
-					return 1;
-				}
-				v5 = (unsigned short)nox_xxx_unitGetOldMana_4EEC80(a1);
-				v6 = 0;
-				if (a3 <= 0) {
-					return 1;
-				}
-				while (1) {
-					v7 = *v3;
-					if ((int)*v3 < 75 || v7 > 114) {
-						v8 = nox_xxx_spellManaCost_4249A0(v7, 2);
-					} else {
-						v8 = sub_500CA0(v7, a1);
-					}
-					if (v8 > v5) {
-						break;
-					}
-					v5 -= v8;
-					++v6;
-					++v3;
-					if (v6 >= a3) {
-						return 1;
-					}
-				}
-			}
-		}
-	}
-	return 0;
-}
-
 //----- (004FCF90) --------------------------------------------------------
 int sub_4FCF90(nox_object_t* a1p, int a2, int a3) {
 	int a1 = a1p;
