@@ -1249,39 +1249,6 @@ void nox_xxx_mapFindPlayerStart_4F7AB0(float2* a1, nox_object_t* a2p) {
 	}
 }
 
-//----- (004F7DF0) --------------------------------------------------------
-int nox_xxx_checkWinkFlags_4F7DF0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // eax
-	int v2; // esi
-	int v4; // eax
-
-	v1 = *getMemU32Ptr(0x5D4594, 1568872);
-	if (!*getMemU32Ptr(0x5D4594, 1568872)) {
-		v1 = nox_xxx_getNameId_4E3AA0("GameBall");
-		*getMemU32Ptr(0x5D4594, 1568872) = v1;
-	}
-	v2 = *(uint32_t*)(a1 + 516);
-	if (!v2) {
-		return 0;
-	}
-	while (*(unsigned short*)(v2 + 4) != v1) {
-		v2 = *(uint32_t*)(v2 + 512);
-		if (!v2) {
-			return 0;
-		}
-	}
-	v4 = *(uint32_t*)(v2 + 16);
-	LOBYTE(v4) = v4 & 0xBF;
-	*(uint32_t*)(v2 + 16) = v4;
-	nox_xxx_objectApplyForce_52DF80(a1 + 56, v2, 100.0);
-	*(uint32_t*)(v2 + 520) = 0;
-	nox_xxx_unitClearOwner_4EC300(v2);
-	nox_xxx_aud_501960(926, a1, 0, 0);
-	sub_4E8290(1, 0);
-	return 1;
-}
-
 //----- (004F7EF0) --------------------------------------------------------
 short nox_xxx_playerRespawn_4F7EF0(nox_object_t* a1p) {
 	int a1 = a1p;

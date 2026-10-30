@@ -950,39 +950,6 @@ int* sub_452120(int a1) {
 	return result;
 }
 
-//----- (004521A0) --------------------------------------------------------
-int* sub_4521A0(int a1) {
-	int v1;            // ebp
-	unsigned char* v2; // ebx
-	int v3;            // edi
-	int* v4;           // esi
-	int* v5;           // eax
-
-	v1 = 0;
-	v2 = getMemAt(0x5D4594, 839892);
-	if (a1 > 0) {
-		while (1) {
-			v3 = 0;
-			v4 = (int*)v2;
-			do {
-				v5 = nox_common_list_getFirstSafe_425890(v4);
-				if (v5) {
-					return v5 - 28;
-				}
-				++v3;
-				v4 += 3;
-			} while (v3 < 10);
-			++v1;
-			v2 += 120;
-			if (v1 < a1) {
-				continue;
-			}
-			break;
-		}
-	}
-	return 0;
-}
-
 //----- (004521F0) --------------------------------------------------------
 int sub_4521F0() {
 	int result;        // eax

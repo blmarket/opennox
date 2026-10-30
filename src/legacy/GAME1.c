@@ -834,38 +834,6 @@ char* nox_xxx_playerByName_4170D0(wchar2_t* a1) {
 }
 
 // mark spell -- is tracked
-//----- (00417530) --------------------------------------------------------
-char nox_xxx_playerUnsetStatus_417530(nox_playerInfo* a1p, int a2) {
-	int a1 = a1p;
-	int v2;   // eax
-	short v3; // ax
-
-	*(uint32_t*)(a1 + 3680) &= ~a2;
-	v2 = nox_common_gameFlags_check_40A5C0(1);
-	if (v2) {
-		if (a2 & 1) {
-			v2 = nox_common_gameFlags_check_40A5C0(128);
-			if (!v2) {
-				v2 = nox_xxx_gamePlayIsAnyPlayers_40A8A0();
-				if (v2) {
-					v2 = sub_40A220();
-					if (!v2) {
-						v3 = nox_common_gameFlags_getVal_40A5B0();
-						LOBYTE(v2) = sub_40A180(v3);
-						if ((uint8_t)v2) {
-							sub_40A250();
-							LOBYTE(v2) = sub_40A1F0(1);
-						}
-					}
-				}
-			}
-		}
-		if (a2 & 0x423) {
-			LOBYTE(v2) = nox_xxx_netReportPlayerStatus_417630(a1);
-		}
-	}
-	return v2;
-}
 // 417577: variable 'v2' is possibly undefined
 
 //----- (00417680) --------------------------------------------------------

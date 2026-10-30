@@ -242,7 +242,7 @@ func Get_nox_xxx_updatePlayer_4F8100() unsafe.Pointer {
 }
 
 func Nox_xxx_playerUnsetStatus_417530(p *server.Player, a2 int) {
-	C.nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(p.C()), C.int(a2))
+	nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(p.C()), C.int(a2))
 }
 
 func Nox_xxx_playerResetImportantCtr_4E4F40(v ntype.PlayerInd) {
