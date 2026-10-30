@@ -1821,11 +1821,6 @@ int nox_objectCollideDefault(int a1, int a2, float* a3) {
 	return 0;
 }
 
-//----- (004E83B0) --------------------------------------------------------
-unsigned char* nox_xxx_collideMonsterEventProc_4E83B0(int a1, int a2) {
-	return nox_xxx_scriptCallByEventBlock_502490((int*)(*(uint32_t*)(a1 + 748) + 1272), a2, a1, 22);
-}
-
 //----- (004E83D0) --------------------------------------------------------
 unsigned char* nox_xxx_collideMimic_4E83D0(int a1, int a2) {
 	int v2;  // eax
@@ -4119,15 +4114,6 @@ void nox_xxx_collideUndeadKiller_4EBD40(int a1, int a2, int a3) {
 	}
 }
 
-//----- (004EBE10) --------------------------------------------------------
-void nox_xxx_collideMonsterGen_4EBE10(int a1, int a2) {
-	if (a2) {
-		if (*(uint8_t*)(a2 + 8) & 4) {
-			nox_xxx_scriptCallByEventBlock_502490((int*)(*(uint32_t*)(a1 + 748) + 72), a2, a1, 19);
-		}
-	}
-}
-
 //----- (004EBE40) --------------------------------------------------------
 void sub_4EBE40(int a1, int a2) {
 	float2* v2;   // edi
@@ -5981,18 +5967,6 @@ char nox_xxx_playerMakeDefItems_4EF7D0(int a1, int a2, int a3) {
 		}
 	}
 	return v7;
-}
-
-//----- (004EFC30) --------------------------------------------------------
-int nox_xxx_netSendPlayerRespawn_4EFC30(int a1, char a2) {
-	char v3[9]; // [esp+0h] [ebp-Ch]
-
-	v3[0] = -23;
-	*(uint32_t*)&v3[3] = gameFrame();
-	*(uint16_t*)&v3[1] = *(uint16_t*)(a1 + 36);
-	v3[7] = nox_xxx_getRespawnWeaponFlags_4EF580();
-	v3[8] = a2;
-	return nox_xxx_netSendPacket1_4E5390(255, (int)v3, 9, 0, 0);
 }
 
 //----- (004EFE80) --------------------------------------------------------
