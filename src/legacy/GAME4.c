@@ -5048,68 +5048,6 @@ void sub_509120(uint32_t* a1, int a2, const char* a3) {
 	}
 }
 
-//----- (005095E0) --------------------------------------------------------
-int sub_5095E0() {
-	int v0;     // ebp
-	int v1;     // ebx
-	int v2;     // esi
-	char* i;    // eax
-	int v4;     // ecx
-	int v5;     // edi
-	int v6;     // ebp
-	int v7;     // eax
-	int v8;     // eax
-	int result; // eax
-	char* v10;  // [esp+10h] [ebp-8h]
-	int v11;    // [esp+14h] [ebp-4h]
-
-	v0 = 0;
-	v11 = 0;
-	v10 = 0;
-	v1 = 0;
-	v2 = 0x7FFFFFFF;
-	for (i = nox_server_teamFirst_418B10(); i; i = nox_server_teamNext_418B60((int)i)) {
-		v4 = *((uint32_t*)i + 13);
-		if (v4 <= v2) {
-			v1 = v4 == v2 && v0;
-			v2 = *((uint32_t*)i + 13);
-			v10 = i;
-			v0 = (int)i;
-		}
-	}
-	v5 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	if (v5) {
-		do {
-			v6 = *(uint32_t*)(v5 + 748);
-			if (!nox_xxx_servObjectHasTeam_419130(v5 + 48)) {
-				v7 = *(uint32_t*)(v6 + 276);
-				if (!(*(uint8_t*)(v7 + 3680) & 1)) {
-					v8 = *(uint32_t*)(v7 + 2140);
-					if (v8 <= v2) {
-						v1 = v8 == v2 && v11;
-						v2 = v8;
-						v11 = v5;
-					}
-				}
-			}
-			v5 = nox_xxx_getNextPlayerUnit_4DA7F0(v5);
-		} while (v5);
-		v0 = (int)v10;
-	}
-	nox_xxx_setGameFlags_40A4D0(8);
-	if (v1) {
-		return nox_xxx_netSendDMTeamWinner_4D8BF0(0, 1);
-	}
-	result = v11;
-	if (v11) {
-		return nox_xxx_netSendDMWinner_4D8B90(v11, 1);
-	}
-	if (v0) {
-		result = nox_xxx_netSendDMTeamWinner_4D8BF0(v0, 1);
-	}
-	return result;
-}
-
 //----- (005096F0) --------------------------------------------------------
 int sub_5096F0() {
 	int result;        // eax

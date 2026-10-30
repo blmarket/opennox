@@ -214,7 +214,7 @@ func Nox_xxx_decay_511750() {
 	nox_xxx_decay_511750()
 }
 func Nox_server_checkVictory_509A60() {
-	C.nox_server_checkVictory_509A60()
+	nox_server_checkVictory_509A60()
 }
 func Nox_xxx_allocHitArray_5486D0() {
 	nox_xxx_allocHitArray_5486D0()
