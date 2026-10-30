@@ -1667,29 +1667,6 @@ LABEL_28:
 	return result;
 }
 
-//----- (004958F0) --------------------------------------------------------
-int sub_4958F0() {
-	int result; // eax
-
-	dword_5d4594_1203840 = 0;
-	dword_5d4594_1203836 = 0;
-	if (!*getMemU32Ptr(0x5D4594, 1203844)) {
-		*getMemU32Ptr(0x5D4594, 1203844) = nox_xxx_getTTByNameSpriteMB_44CFC0("ArcherBolt");
-	}
-	if (!*getMemU32Ptr(0x5D4594, 1203848)) {
-		*getMemU32Ptr(0x5D4594, 1203848) = nox_xxx_getTTByNameSpriteMB_44CFC0("ArcherArrow");
-	}
-	if (!*getMemU32Ptr(0x5D4594, 1203852)) {
-		*getMemU32Ptr(0x5D4594, 1203852) = nox_xxx_getTTByNameSpriteMB_44CFC0("Bow");
-	}
-	if (!*getMemU32Ptr(0x5D4594, 1203856)) {
-		*getMemU32Ptr(0x5D4594, 1203856) = nox_xxx_getTTByNameSpriteMB_44CFC0("CrossBow");
-	}
-	result = nox_xxx_spellIcon_424A90(15);
-	*getMemU32Ptr(0x5D4594, 1203828) = result;
-	return result;
-}
-
 //----- (00495B50) --------------------------------------------------------
 void sub_495B50(void* a1p) {
 	uint32_t* a1 = a1p;
@@ -2583,30 +2560,6 @@ int nox_xxx_wnd_49C760(int a1, int a2, int* a3, int a4) {
 		}
 	}
 	return 1;
-}
-
-//----- (0049C7A0) --------------------------------------------------------
-int sub_49C7A0() {
-	int result; // eax
-
-	result = dword_5d4594_1305680;
-	if (dword_5d4594_1305680) {
-		nox_server_sanctuaryHelp_54276 =
-			((unsigned int)~(
-				 nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1305680, 4104)->draw_data.field_0) >>
-			 2) &
-			1;
-		nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_1305680);
-		nox_xxx_wndClearCaptureMain_46ADE0(*(int*)&dword_5d4594_1305680);
-		nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1305680);
-		dword_5d4594_1305680 = 0;
-		nox_xxx_windowFocus_46B500(0);
-		result = nox_common_gameFlags_check_40A5C0(1);
-		if (result) {
-			result = sub_459D80(0);
-		}
-	}
-	return result;
 }
 
 //----- (0049CA60) --------------------------------------------------------

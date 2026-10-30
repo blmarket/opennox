@@ -321,31 +321,6 @@ void* sub_476AE0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	return result;
 }
 
-//----- (00476D70) --------------------------------------------------------
-short sub_476D70(uint32_t* a1, int* a2, unsigned int a3) {
-	uint32_t* v3;  // edi
-	signed int v4; // ecx
-	int* v5;       // esi
-	int v6;        // eax
-
-	v3 = a1;
-	v4 = a3 >> 2;
-	v5 = a2;
-	if (a3 >> 2) {
-		do {
-			v6 = *v5;
-			++v5;
-			*v3 = v6;
-			++v3;
-		} while (v4-- > 1);
-	}
-	if (a3 & 3) {
-		LOWORD(v6) = *(uint16_t*)v5;
-		*(uint16_t*)v3 = *(uint16_t*)v5;
-	}
-	return v6;
-}
-
 //----- (00476E20) --------------------------------------------------------
 uint32_t* sub_476E20() {
 	int v0;       // esi

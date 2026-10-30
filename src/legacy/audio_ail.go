@@ -278,7 +278,7 @@ func Sub_43EDB0(v ail.Sample) {
 }
 
 func Sub_413890() string {
-	return GoString(C.sub_413890())
+	return GoString(sub_413890())
 }
 
 func Nox_xxx_parseSoundSetBin_424170(path string) int {

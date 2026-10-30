@@ -427,29 +427,6 @@ void sub_4137E0() {
 	}
 }
 
-//----- (00413890) --------------------------------------------------------
-char* sub_413890() {
-	unsigned char* v0; // edi
-	int v1;            // ecx
-	short v2;          // dx
-	unsigned char v3;  // al
-
-	*getMemU8Ptr(0x5D4594, 251636) = 0;
-	*getMemU8Ptr(0x5D4594, 251637) = 0;
-	if (!getMemByte(0x5D4594, 251636)) {
-		return 0;
-	}
-	v0 = getMemAt(0x5D4594, 251637 + strlen((const char*)getMemAt(0x5D4594, 251636)));
-	v1 = *getMemU32Ptr(0x587000, 32316);
-	v2 = *getMemU16Ptr(0x587000, 32320);
-	*(uint32_t*)--v0 = *getMemU32Ptr(0x587000, 32312);
-	v3 = getMemByte(0x587000, 32322);
-	*((uint32_t*)v0 + 1) = v1;
-	*((uint16_t*)v0 + 4) = v2;
-	v0[10] = v3;
-	return (char*)getMemAt(0x5D4594, 251636);
-}
-
 //----- (00413920) --------------------------------------------------------
 int sub_413920() {
 	sub_42EBB0(1u, sub_413900, 0, "Pause");
