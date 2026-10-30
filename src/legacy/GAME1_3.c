@@ -122,46 +122,6 @@ int nox_sprintAddrPort_43BC80(const char* addr, unsigned short port, char* dst) 
 	return nox_sprintf(dst, "%s:%d", addr, port);
 }
 
-//----- (0043CEB0) --------------------------------------------------------
-void sub_43CEB0() {
-	unsigned int v1;           // esi
-	unsigned int v2;           // edi
-	unsigned int v3;           // ebx
-	unsigned long long v4 = 0; // rax
-	unsigned int v5;           // ecx
-	int v6;                    // kr00_4
-	unsigned int v7;           // kr08_4
-	unsigned int v9;           // [esp+0h] [ebp-8h]
-
-	int v0 = dword_5d4594_815748;
-	if (*(int*)&dword_5d4594_815748 >= 60) {
-		v0 = 60;
-	}
-	v1 = 0;
-	v2 = 0;
-	v3 = 0;
-	if (!(v0 && v0 > 10)) {
-		*getMemU32Ptr(0x587000, 91884) = 0;
-		*getMemU32Ptr(0x587000, 91880) = 33;
-		return;
-	}
-	v5 = 0;
-	v9 = v0;
-	do {
-		do {
-			v6 = *getMemU32Ptr(0x5D4594, 815220 + 8 * v5) + v2;
-			v3 = (__PAIR64__(*getMemU32Ptr(0x5D4594, 815224 + 8 * v5), *getMemU32Ptr(0x5D4594, 815220 + 8 * v5)) +
-				  __PAIR64__(v3, v2)) >>
-				 32;
-			v2 += *getMemU32Ptr(0x5D4594, 815220 + 8 * v5);
-			v7 = v5 + 1;
-			v1 = (__PAIR64__(v1, v5++) + 1) >> 32;
-		} while (v1 < HIDWORD(v4));
-		LODWORD(v4) = v9;
-	} while (v1 <= HIDWORD(v4) && v7 < v9);
-	long long v0a = __PAIR64__(v3, v6) / v4;
-	*getMemU64Ptr(0x587000, 91880) = v0a;
-}
 // 43CFA0: variable 'v1' is possibly undefined
 
 //----- (0043DAD0) --------------------------------------------------------

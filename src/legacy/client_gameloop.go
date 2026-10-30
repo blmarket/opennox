@@ -22,7 +22,7 @@ import "C"
 import "github.com/opennox/opennox/v1/client/noxrender"
 
 func Sub_43CEB0() {
-	C.sub_43CEB0()
+	sub_43CEB0()
 }
 func Sub_40A710(a1 int) uint32 {
 	return uint32(sub_40A710(C.int(a1)))
