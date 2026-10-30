@@ -2489,19 +2489,6 @@ int* sub_455800() {
 	return result;
 }
 
-//----- (00455920) --------------------------------------------------------
-int sub_455920(wchar2_t* a1) {
-	int result;   // eax
-	uint32_t* v2; // eax
-
-	result = dword_5d4594_1045516;
-	if (dword_5d4594_1045516) {
-		v2 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045516, 10200);
-		result = nox_window_call_field_94((int)v2, 16397, a1, 3);
-	}
-	return result;
-}
-
 //----- (00455950) --------------------------------------------------------
 void sub_455950(wchar2_t* a1) {
 	int v1; // eax
@@ -2880,24 +2867,6 @@ int* sub_456D60(int a1) {
 		} while (v5);
 	}
 	dword_5d4594_1045684 = 0;
-	return result;
-}
-
-//----- (00456DF0) --------------------------------------------------------
-int sub_456DF0(int a1) {
-	int result;   // eax
-	int v2;       // esi
-	uint32_t* v3; // eax
-
-	result = dword_5d4594_1045684;
-	if (dword_5d4594_1045684) {
-		result = sub_456E40(a1, 1);
-		v2 = result;
-		if (result != -1) {
-			v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10501);
-			result = nox_window_call_field_94((int)v3, 16398, v2, 0);
-		}
-	}
 	return result;
 }
 

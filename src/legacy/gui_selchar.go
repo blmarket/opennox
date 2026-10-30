@@ -112,7 +112,7 @@ func Nox_xxx_guiServerOptionsTryHide_4574D0() int {
 	return int(C.nox_xxx_guiServerOptionsTryHide_4574D0())
 }
 func Sub_446780() {
-	C.sub_446780()
+	sub_446780()
 }
 func Sub_460660() {
 	sub_460660()

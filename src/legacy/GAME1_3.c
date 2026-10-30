@@ -595,19 +595,6 @@ uint8_t* nox_xxx_motdAddSomeTextMB_446730(uint8_t* a1) {
 	return result;
 }
 
-//----- (00446780) --------------------------------------------------------
-int sub_446780() {
-	if (wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_826028)) {
-		return 0;
-	}
-	nox_xxx_windowFocus_46B500(0);
-	nox_window_set_hidden(*(int*)&dword_5d4594_826028, 1);
-	*(uint32_t*)(dword_5d4594_826028 + 4) &= 0xFFFFFFF7;
-	*(uint32_t*)(dword_5d4594_826032 + 4) &= 0xFFFFFFF7;
-	nox_window_call_field_94(*(int*)&dword_5d4594_826032, 16399, 0, 0);
-	return 1;
-}
-
 //----- (004467F0) --------------------------------------------------------
 void nox_xxx_motd_4467F0() {
 	unsigned int result; // eax

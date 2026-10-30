@@ -778,24 +778,6 @@ int nox_cmd_offonly2(int tokInd, int tokCnt, wchar2_t** tokens) {
 	return result;
 }
 
-//----- (00441010) --------------------------------------------------------
-int nox_cmd_set_net_debug(int tokInd, int tokCnt, wchar2_t** tokens) {
-	if (tokCnt != 2) {
-		return 0;
-	}
-	nox_common_setEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG);
-	return 1;
-}
-
-//----- (00441030) --------------------------------------------------------
-int nox_cmd_unset_net_debug(int tokInd, int tokCnt, wchar2_t** tokens) {
-	if (tokCnt != 2) {
-		return 0;
-	}
-	nox_common_resetEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG);
-	return 1;
-}
-
 //----- (004414E0) --------------------------------------------------------
 int nox_cmd_show_info(int tokInd, int tokCnt, wchar2_t** tokens) {
 	nox_xxx_clientPlaySoundSpecial_452D80(921, 100);
@@ -810,29 +792,12 @@ int nox_cmd_show_mem(int tokInd, int tokCnt, wchar2_t** tokens) {
 	return 1;
 }
 
-//----- (00441530) --------------------------------------------------------
-int nox_cmd_show_rank(int tokInd, int tokCnt, wchar2_t** tokens) {
-	if (nox_common_gameFlags_check_40A5C0(0x2000)) {
-		sub_4703F0();
-	}
-	return 1;
-}
-
 //----- (004416B0) --------------------------------------------------------
 int nox_cmd_show_motd(int tokInd, int tokCnt, wchar2_t** tokens) {
 	if (tokCnt != 2) {
 		return 0;
 	}
 	nox_xxx_motd_4467F0();
-	return 1;
-}
-
-//----- (004416D0) --------------------------------------------------------
-int nox_cmd_show_seq(int tokInd, int tokCnt, wchar2_t** tokens) {
-	if (tokCnt != 2) {
-		return 0;
-	}
-	sub_48D7B0();
 	return 1;
 }
 
@@ -1015,13 +980,5 @@ int nox_cmd_menu_options(int tokInd, int tokCnt, wchar2_t** tokens) {
 //----- (00443600) --------------------------------------------------------
 int nox_cmd_menu_vidopt(int tokInd, int tokCnt, wchar2_t** tokens) {
 	sub_4ADA40();
-	return 1;
-}
-
-//----- (004420F0) --------------------------------------------------------
-int nox_cmd_reenter(int tokInd, int tokCnt, wchar2_t** tokens) {
-	if (!nox_common_gameFlags_check_40A5C0(0x2000)) {
-		sub_40AA60(1);
-	}
 	return 1;
 }

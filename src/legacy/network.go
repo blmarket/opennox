@@ -204,7 +204,7 @@ func Sub_49C7A0() {
 	C.sub_49C7A0()
 }
 func Sub_467CA0() {
-	C.sub_467CA0()
+	sub_467CA0()
 }
 func Sub_48D660() {
 	C.sub_48D660()
@@ -237,10 +237,10 @@ func Sub_457140(a1 int, a2 *uint16) {
 	C.sub_457140(C.int(a1), (*C.ushort)(unsafe.Pointer(a2)))
 }
 func Sub_455920(a1 *uint16) {
-	C.sub_455920((*C.ushort)(unsafe.Pointer(a1)))
+	sub_455920((*wchar2_t)(unsafe.Pointer(a1)))
 }
 func Sub_456DF0(a1 int) {
-	C.sub_456DF0(C.int(a1))
+	sub_456DF0(C.int(a1))
 }
 func Sub_455950(a1 *uint16) {
 	C.sub_455950((*C.ushort)(unsafe.Pointer(a1)))

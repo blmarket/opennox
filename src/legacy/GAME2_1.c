@@ -2006,22 +2006,6 @@ int nox_client_toggleInventory_467C60() {
 	return result;
 }
 
-//----- (00467CA0) --------------------------------------------------------
-int sub_467CA0() {
-	int result; // eax
-
-	result = sub_467C80();
-	if (!result) {
-		dword_5d4594_1062516 = 0;
-		result = dword_5d4594_1062508;
-		if (dword_5d4594_1062508) {
-			result = nox_window_call_field_94(*(int*)&dword_5d4594_1062508, 16394,
-											  *(uint32_t*)(*(uint32_t*)(dword_5d4594_1062508 + 32) + 4), 0);
-		}
-	}
-	return result;
-}
-
 //----- (00467CD0) --------------------------------------------------------
 int sub_467CD0() {
 	int v0;            // esi
@@ -2154,23 +2138,6 @@ int sub_46A5D0(uint32_t* a1, int a2) {
 	return nox_xxx_wndEditDrawNoImage_488160((int)a1, a2);
 }
 
-//----- (0046A6A0) --------------------------------------------------------
-int sub_46A6A0() {
-	if (wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_1064856)) {
-		return 0;
-	}
-	if (nox_xxx_wndGetFocus_46B4F0() == dword_5d4594_1064860) {
-		nox_xxx_windowFocus_46B500(0);
-	}
-	nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_1064856);
-	nox_window_set_hidden(*(int*)&dword_5d4594_1064856, 1);
-	*(uint32_t*)(dword_5d4594_1064856 + 4) &= 0xFFFFFFF7;
-	*(uint32_t*)(dword_5d4594_1064860 + 4) &= 0xFFFFFFF7;
-	set_dword_5d4594_3799468(1);
-	dword_5d4594_1064868 = 0;
-	return 1;
-}
-
 //----- (0046A730) --------------------------------------------------------
 uint32_t* sub_46A730() {
 	uint32_t* result; // eax
@@ -2232,21 +2199,6 @@ wchar2_t* sub_46AF00(void* a1p) {
 	} else {
 		return 0;
 	}
-}
-
-//----- (0046DB80) --------------------------------------------------------
-int sub_46DB80() {
-	int i;      // esi
-	int result; // eax
-
-	for (i = 0; i < 8; i += 4) {
-		nox_window_call_field_94(*getMemU32Ptr(0x5D4594, 1090060 + i), 16399, 1, 0);
-		nox_window_call_field_94(*getMemU32Ptr(0x5D4594, 1090068 + i), 16399, 1, 0);
-		nox_window_call_field_94(*getMemU32Ptr(0x5D4594, 1090076 + i), 16399, 1, 0);
-		nox_window_call_field_94(*getMemU32Ptr(0x5D4594, 1090084 + i), 16399, 1, 0);
-		result = nox_window_call_field_94(*getMemU32Ptr(0x5D4594, 1090092 + i), 16399, 1, 0);
-	}
-	return result;
 }
 
 //----- (0046DC30) --------------------------------------------------------

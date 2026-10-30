@@ -26,13 +26,9 @@ int nox_cmd_unmute(int, int, wchar2_t**);
 int nox_cmd_mute(int, int, wchar2_t**);
 int nox_cmd_offonly1(int, int, wchar2_t**);
 int nox_cmd_offonly2(int, int, wchar2_t**);
-int nox_cmd_set_net_debug(int, int, wchar2_t**);
-int nox_cmd_unset_net_debug(int, int, wchar2_t**);
 int nox_cmd_show_info(int, int, wchar2_t**);
 int nox_cmd_show_mem(int, int, wchar2_t**);
-int nox_cmd_show_rank(int, int, wchar2_t**);
 int nox_cmd_show_motd(int, int, wchar2_t**);
-int nox_cmd_show_seq(int, int, wchar2_t**);
 int nox_cmd_list_maps(int, int, wchar2_t**);
 int nox_cmd_cheat_ability(int, int, wchar2_t**);
 int nox_cmd_cheat_level(int, int, wchar2_t**);
@@ -47,7 +43,6 @@ int nox_cmd_set_time(int, int, wchar2_t**);
 int nox_cmd_set_lessons(int, int, wchar2_t**);
 int nox_cmd_menu_options(int, int, wchar2_t**);
 int nox_cmd_menu_vidopt(int, int, wchar2_t**);
-int nox_cmd_reenter(int, int, wchar2_t**);
 */
 import "C"
 import (
@@ -132,10 +127,10 @@ func Nox_cmd_offonly2(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_offonly2(i, n, arr)
 }
 func Nox_cmd_set_net_debug(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_set_net_debug(i, n, arr)
+	return nox_cmd_set_net_debug(i, n, arr)
 }
 func Nox_cmd_unset_net_debug(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_unset_net_debug(i, n, arr)
+	return nox_cmd_unset_net_debug(i, n, arr)
 }
 func Nox_cmd_show_info(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_show_info(i, n, arr)
@@ -144,13 +139,13 @@ func Nox_cmd_show_mem(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_show_mem(i, n, arr)
 }
 func Nox_cmd_show_rank(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_show_rank(i, n, arr)
+	return nox_cmd_show_rank(i, n, arr)
 }
 func Nox_cmd_show_motd(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_show_motd(i, n, arr)
 }
 func Nox_cmd_show_seq(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_show_seq(i, n, arr)
+	return nox_cmd_show_seq(i, n, arr)
 }
 func Nox_cmd_list_maps(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_list_maps(i, n, arr)
@@ -192,5 +187,5 @@ func Nox_cmd_menu_vidopt(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_menu_vidopt(i, n, arr)
 }
 func Nox_cmd_reenter(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_reenter(i, n, arr)
+	return nox_cmd_reenter(i, n, arr)
 }
