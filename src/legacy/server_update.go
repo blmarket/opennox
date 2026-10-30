@@ -3,7 +3,6 @@ package legacy
 /*
 #include "defs.h"
 void nox_xxx_updateFallLogic_51B870(nox_object_t* a1);
-char nox_xxx_unitHasCollideOrUpdateFn_537610(nox_object_t* a1p);
 void nox_xxx_unitNeedSync_4E44F0(nox_object_t* a1);
 void sub_51B810(nox_object_t* a1);
 void sub_537770(nox_object_t* a1);

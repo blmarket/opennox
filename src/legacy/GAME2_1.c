@@ -2510,44 +2510,6 @@ void sub_46FAE0() {
 	nox_xxx_drawPointMB_499B70(v1 + 1, yTop, 3);
 }
 
-//----- (0046FF70) --------------------------------------------------------
-char sub_46FF70(int a1) {
-	char v1;           // bl
-	int v2;            // ecx
-	unsigned char* v3; // eax
-	int v5;            // ecx
-	unsigned char* v6; // eax
-
-	v1 = 1;
-	if (!nox_common_gameFlags_check_40A5C0(1024)) {
-		v5 = getMemByte(0x5D4594, 1090116);
-		if (getMemByte(0x5D4594, 1090116)) {
-			v6 = getMemAt(0x5D4594, 1087252);
-			do {
-				if (*(uint32_t*)v6 > a1) {
-					++v1;
-				}
-				v6 += 56;
-				--v5;
-			} while (v5);
-		}
-		return v1;
-	}
-	v2 = getMemByte(0x5D4594, 1090116);
-	if (!getMemByte(0x5D4594, 1090116)) {
-		return v1;
-	}
-	v3 = getMemAt(0x5D4594, 1087252);
-	do {
-		if (*(uint32_t*)v3 < a1) {
-			++v1;
-		}
-		v3 += 56;
-		--v2;
-	} while (v2);
-	return v1;
-}
-
 //----- (0046FFD0) --------------------------------------------------------
 unsigned char sub_46FFD0() {
 	unsigned char result; // al

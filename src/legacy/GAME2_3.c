@@ -1615,43 +1615,6 @@ LABEL_28:
 	return result;
 }
 
-//----- (00495B50) --------------------------------------------------------
-void sub_495B50(void* a1p) {
-	uint32_t* a1 = a1p;
-	uint32_t* result; // eax
-	int v2;           // ecx
-	int v3;           // ecx
-	int v4;           // ecx
-	int v5;           // edx
-	int v6;           // ecx
-
-	result = a1;
-	if (a1) {
-		v2 = a1[18];
-		if (v2) {
-			*(uint32_t*)(v2 + 76) = a1[19];
-		}
-		v3 = a1[19];
-		if (v3) {
-			*(uint32_t*)(v3 + 72) = a1[18];
-		} else {
-			*getMemU32Ptr(0x5D4594, 1203872) = a1[18];
-		}
-		v4 = a1[16];
-		v5 = a1[15];
-		if (v4) {
-			*(uint32_t*)(v4 + 68) = a1[17];
-		}
-		v6 = a1[17];
-		if (v6) {
-			*(uint32_t*)(v6 + 64) = a1[16];
-		} else {
-			result = (uint32_t*)a1[16];
-			*(uint32_t*)(v5 + 456) = result;
-		}
-	}
-}
-
 //----- (00495BB0) --------------------------------------------------------
 uint32_t* sub_495BB0(nox_drawable* dr, nox_draw_viewport_t* vp) {
 	uint32_t* a1 = dr;

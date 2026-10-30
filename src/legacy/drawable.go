@@ -5,7 +5,6 @@ package legacy
 extern int nox_drawable_count;
 extern void* dword_5d4594_1096640;
 extern void* nox_client_spriteUnderCursorXxx_1096644;
-void sub_495B50(void* a1);
 int sub_4523D0(void* a1);
 void sub_45A9B0(nox_drawable* a1, nox_drawable* a2);
 void nox_xxx_draw_44C650_free_kind(void* lpMem, int kind);
@@ -217,7 +216,7 @@ func Set_nox_client_spriteUnderCursorXxx_1096644(dr *client.Drawable) {
 	C.nox_client_spriteUnderCursorXxx_1096644 = dr.C()
 }
 func Sub_495B50(fx *client.DrawableFX) {
-	C.sub_495B50(fx.C())
+	sub_495B50(fx.C())
 }
 func Sub_4523D0(p unsafe.Pointer) {
 	C.sub_4523D0(p)

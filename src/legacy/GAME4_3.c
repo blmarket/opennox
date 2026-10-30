@@ -2620,44 +2620,6 @@ int nox_xxx_traceRay_5374B0(float4* a1) { return nox_xxx_mapTraceRay_535250(a1, 
 
 //----- (00537610) --------------------------------------------------------
 void sub_50B500();
-char nox_xxx_unitHasCollideOrUpdateFn_537610(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1;               // eax
-	int v2;               // edx
-	int v3;               // edi
-	void (*v4)(int, int); // ecx
-	int v5;               // ecx
-
-	v1 = *(uint32_t*)(a1 + 744);
-	if (v1 || (v1 = *(uint32_t*)(a1 + 696)) != 0 && !(*(uint8_t*)(a1 + 16) & 0x40)) {
-		if ((v2 = *(uint32_t*)(a1 + 8), !(v2 & 0x400000)) && !(*(uint8_t*)(a1 + 16) & 8) ||
-			(v3 = nox_xxx_getNameId_4E3AA0("Spike"), v1 = nox_xxx_getNameId_4E3AA0("PeriodicSpike"),
-			 v2 = *(uint32_t*)(a1 + 8), v2 & 0xE080) ||
-			(v4 = *(void (**)(int, int))(a1 + 696), v4 == nox_xxx_collideFist_4EADF0) ||
-			v4 == nox_xxx_collideUndeadKiller_4EBD40 || (v5 = *(unsigned short*)(a1 + 4), (unsigned short)v5 == v3) ||
-			v5 == v1) {
-			if (*(uint8_t*)(a1 + 16) & 4) {
-				if (v2 & 0x2008) {
-					sub_50B500();
-				}
-				nullsub_30(a1);
-				LOBYTE(v1) = *(uint8_t*)(a1 + 464);
-				if (!(v1 & 1)) {
-					if (dword_5d4594_2488608) {
-						*(uint32_t*)(dword_5d4594_2488608 + 460) = a1;
-					} else {
-						dword_5d4594_2488604 = a1;
-					}
-					dword_5d4594_2488608 = a1;
-					LOBYTE(v1) = *(uint8_t*)(a1 + 464) | 1;
-					*(uint32_t*)(a1 + 460) = 0;
-					*(uint8_t*)(a1 + 464) = v1;
-				}
-			}
-		}
-	}
-	return v1;
-}
 // 5485F0: using guessed type void  nullsub_30(uint32_t);
 
 //----- (00537770) --------------------------------------------------------
