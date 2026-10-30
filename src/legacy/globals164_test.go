@@ -56,7 +56,7 @@ func TestRoomsRanksNames(t *testing.T) {
 			// The room (of its rect at 36), and the object (of its min at 4 and max at 12).
 			room, obj := newCmem(t, 200), newCmem(t, 24)
 			for i := 0; i < 4; i++ {
-				v := []float32{0, 1, 23.5, -7, 1e8, 16777216, float32(math.NaN())}[r.IntN(7)]
+				v := []float32{0, 1, 23.5, -7, 1e8, 8388608, 16777216, float32(math.NaN())}[r.IntN(8)]
 				room.set32(36+4*i, math.Float32bits(v))
 			}
 			for i, k := range []int{0, 1, 2, 3} {
@@ -105,5 +105,5 @@ func TestRoomsRanksNames(t *testing.T) {
 		}
 		res = append(res, ret, calls)
 	}
-	require.Equal(t, "dbd1d3a02cd1a2a36d176f30e02c1d826a2be22b", hashResults(res...))
+	require.Equal(t, "840bfb18b641531c8bd571a19886673a34623603", hashResults(res...))
 }
