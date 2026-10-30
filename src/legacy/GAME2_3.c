@@ -2029,24 +2029,6 @@ int nox_xxx_loadReflSheild_499360() {
 	}
 }
 
-//----- (00499450) --------------------------------------------------------
-int sub_499450() {
-	unsigned char* v0; // esi
-	int result;        // eax
-
-	v0 = getMemAt(0x5D4594, 1217468);
-	do {
-		result = *(uint32_t*)v0;
-		if (*(uint32_t*)v0) {
-			result = nox_xxx_spriteDelete_45A4B0(*(uint64_t**)v0);
-		}
-		*(uint32_t*)v0 = 0;
-		v0 += 4;
-	} while ((int)v0 < (int)getMemAt(0x5D4594, 1217504));
-	*getMemU32Ptr(0x5D4594, 1217504) = 0;
-	return result;
-}
-
 //----- (00499810) --------------------------------------------------------
 int nox_xxx_drawShield_499810(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	int a1 = vp;

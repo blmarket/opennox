@@ -2862,26 +2862,6 @@ int sub_4AB420(int* a1) {
 	return 1;
 }
 
-//----- (004AB4D0) --------------------------------------------------------
-int sub_4AB4D0(int a1) {
-	int result; // eax
-
-	if (a1) {
-		nox_video_stopAllFades_44E040();
-		nox_window_set_hidden(*(int*)&dword_5d4594_1309748, 0);
-		nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1309748);
-		sub_46C690(*(int*)&dword_5d4594_1309748);
-		nox_xxx_windowFocus_46B500(*(int*)&dword_5d4594_1309748);
-		result = nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1309748, 1);
-	} else {
-		nox_window_set_hidden(*(int*)&dword_5d4594_1309748, 1);
-		nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_1309748);
-		nox_xxx_windowFocus_46B500(0);
-		result = nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1309748, 0);
-	}
-	return result;
-}
-
 //----- (004ABDA0) --------------------------------------------------------
 int sub_4ABDA0(int a1, short a2, short a3, uint32_t* a4) {
 	int v4;          // edi

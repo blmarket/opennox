@@ -1146,26 +1146,6 @@ char* sub_479430() {
 	return 0;
 }
 
-//----- (00479480) --------------------------------------------------------
-char* sub_479480(int a1) {
-	char* result; // eax
-	char* v2;     // esi
-
-	result = sub_4780A0(a1);
-	v2 = result;
-	if (result) {
-		sub_4794D0((int)result, a1);
-		result = (char*)(*((uint32_t*)v2 + 1) - 1);
-		*((uint32_t*)v2 + 1) = result;
-		if (!result) {
-			result = (char*)nox_xxx_spriteDelete_45A4B0(*(uint64_t**)v2);
-			*(uint32_t*)v2 = 0;
-			*((uint32_t*)v2 + 34) = 0;
-		}
-	}
-	return result;
-}
-
 // 4798B5: variable 'v1' is possibly undefined
 
 //----- (004799A0) --------------------------------------------------------

@@ -637,7 +637,7 @@ func Sub_4AB4A0(a1 int) {
 	sub_4AB4A0(C.int(a1))
 }
 func Sub_4AB4D0(a1 int) {
-	C.sub_4AB4D0(C.int(a1))
+	sub_4AB4D0(C.int(a1))
 }
 func Sub_4721A0(a1 int) {
 	sub_4721A0(C.int(a1))

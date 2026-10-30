@@ -2224,26 +2224,6 @@ int sub_41D6C0() {
 	return v11;
 }
 
-//----- (0041DA70) --------------------------------------------------------
-int sub_41DA70(int a1, short a2) {
-	int result; // eax
-	int v3;     // ecx
-	int v4;     // edx
-
-	result = 16 * a1;
-	v3 = *getMemU32Ptr(0x587000, 58132 + 16 * a1);
-	if (v3 && (v4 = *getMemU32Ptr(0x587000, 58136 + 16 * a1), v4 < 23)) {
-		*(uint16_t*)(v3 + 2 * v4) = a2;
-		++*getMemU32Ptr(0x587000, 58136 + 16 * a1);
-	} else {
-		result = sub_41E300(11);
-		if (result) {
-			dword_5d4594_2660652 = 0;
-		}
-	}
-	return result;
-}
-
 //----- (0041E390) --------------------------------------------------------
 int nox_xxx_reconAttempt_41E390() {
 	int result; // eax

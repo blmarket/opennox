@@ -1588,25 +1588,6 @@ void sub_4BFD10() {
 	sub_4BFB70(0);
 }
 
-//----- (004BFD40) --------------------------------------------------------
-void sub_4BFD40() {
-	if (dword_5d4594_1319268 == 1) {
-		nox_window_set_hidden(nox_gui_itemAmount_dialog_1319228, 1);
-		nox_xxx_wnd_46ABB0(nox_gui_itemAmount_dialog_1319228, 0);
-		nox_xxx_wnd_46C6E0(nox_gui_itemAmount_dialog_1319228);
-		if (nox_gui_itemAmount_item_1319256) {
-			nox_xxx_spriteDelete_45A4B0(nox_gui_itemAmount_item_1319256);
-		}
-		nox_gui_itemAmount_item_1319256 = 0;
-		dword_5d4594_1319268 = 0;
-	} else {
-		nox_xxx_wnd_46ABB0(nox_gui_itemAmount_dialog_1319228, 1);
-		sub_46C690(nox_gui_itemAmount_dialog_1319228);
-		nox_xxx_wndShowModalMB_46A8C0(nox_gui_itemAmount_dialog_1319228);
-		dword_5d4594_1319268 = 1;
-	}
-}
-
 //----- (004BFDD0) --------------------------------------------------------
 int sub_4BFDD0(uint32_t* a1, int a2, unsigned int a3) {
 	switch (a2) {

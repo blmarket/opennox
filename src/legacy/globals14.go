@@ -282,7 +282,7 @@ func sub_41F4B0() C.int {
 	C.dword_5d4594_531656 = 0
 	res := sub_41E2F0()
 	if res == 7 {
-		res = C.sub_41DA70(sub_41E2F0(), 11)
+		res = sub_41DA70(sub_41E2F0(), 11)
 	}
 	return res
 }
@@ -308,7 +308,7 @@ func sub_41EC30() C.int {
 	}
 	res := sub_41E2F0()
 	if res == 7 {
-		res = C.sub_41DA70(sub_41E2F0(), 10)
+		res = sub_41DA70(sub_41E2F0(), 10)
 	}
 	C.dword_5d4594_529340 = 0
 	return res
