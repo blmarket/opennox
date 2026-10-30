@@ -28,7 +28,8 @@ func TestPacketBuffers(t *testing.T) {
 			}
 			typ := []uint16{2, 3, 4, 5, 6, 7, 20, 0, uint16(r.Uint32())}[r.IntN(9)]
 			f.set16(4, typ)
-			size := []int{0, 1, 2, 3, 4, 5, 7, 8, 13, 16, r.IntN(40)}[r.IntN(11)]
+			// (Of sizes of 16 bits too: past 255.)
+			size := []int{0, 1, 2, 3, 4, 5, 7, 8, 13, 16, r.IntN(40), 256, 301, 255 + r.IntN(300)}[r.IntN(14)]
 			if typ >= 3 && typ <= 6 && size < 4 {
 				size = 4
 			}
@@ -58,5 +59,5 @@ func TestPacketBuffers(t *testing.T) {
 			res = append(res, d.clone())
 		}
 	}
-	require.Equal(t, "055218e90240747fa9087d5e30950366fab826ff", hashResults(res...))
+	require.Equal(t, "6f8e16cac8fb74e2a7b0c55fca147aba66a5985e", hashResults(res...))
 }
