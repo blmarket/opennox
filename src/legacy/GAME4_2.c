@@ -2497,12 +2497,6 @@ LABEL_18:
 	return 0;
 }
 
-//----- (00521EB0) --------------------------------------------------------
-int sub_521EB0(nox_mapgen_room_t* a1, nox_mapgen_roomObj_t* a2) {
-	return a2->min.field_0 + 0.5 >= a1->rect.field_0 && a2->max.field_0 - 0.5 <= a1->rect.field_8 &&
-		   a2->min.field_4 + 0.5 >= a1->rect.field_4 && a2->max.field_4 - 0.5 <= a1->rect.field_C;
-}
-
 //----- (00521F10) --------------------------------------------------------
 int sub_521F10(nox_mapgen_room_t* a1, nox_mapgen_roomObj_t* a2) {
 	nox_mapgen_roomObj_t* v2; // ecx

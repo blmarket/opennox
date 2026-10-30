@@ -32,20 +32,6 @@ extern uint32_t nox_color_yellow_2589772;
 
 nox_window* dword_5d4594_1090048 = 0;
 
-//----- (0046DC60) --------------------------------------------------------
-wchar2_t* sub_46DC60(int a1, unsigned char a2, int a3) {
-	wchar2_t* result; // eax
-
-	if (a3) {
-		return (wchar2_t*)sub_46DC00(a1, a2, a3);
-	}
-	result = nox_strman_loadString_40F1D0("InternalError", 0, "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 1050);
-	if (result) {
-		result = (wchar2_t*)sub_46DC00(a1, a2, (int)result);
-	}
-	return result;
-}
-
 //----- (0046E870) --------------------------------------------------------
 int nox_xxx_guiDrawRank_46E870() {
 	int v0;              // ebx
@@ -265,19 +251,6 @@ int nox_xxx_guiDrawRank_46E870() {
 																	*(int*)&dword_5d4594_1090040, v30, v49, v45);
 	result = dword_5d4594_1090048;
 	dword_587000_145664 = 1;
-	return result;
-}
-
-//----- (0046F030) --------------------------------------------------------
-wchar2_t* sub_46F030() {
-	int i;           // esi
-	wchar2_t* result; // eax
-
-	for (i = 0; i < 12; i += 4) {
-		result = nox_strman_loadString_40F1D0(*(char**)getMemAt(0x587000, 145676 + i), 0,
-											  "C:\\NoxPost\\src\\client\\Gui\\guirank.c", 167);
-		*getMemU32Ptr(0x5D4594, 1084056 + i) = result;
-	}
 	return result;
 }
 

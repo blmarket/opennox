@@ -1102,26 +1102,3 @@ void nox_gui_wol_newServerLine_43B7C0(nox_gui_server_ent_t* srv) {
 		*result = *(uint32_t*)(a1 + 36) + 10070;
 	}
 }
-
-//----- (0043BCB0) --------------------------------------------------------
-wchar2_t* nox_gui_wol_gameModeString_43BCB0(short a1) {
-	if (a1 & 0x1000) {
-		return nox_strman_loadString_40F1D0("Quest", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3534);
-	}
-	if (a1 & 0x20) {
-		return nox_strman_loadString_40F1D0("CTF", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3541);
-	}
-	if (a1 & 0x400) {
-		return nox_strman_loadString_40F1D0("Highlander", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3545);
-	}
-	if (a1 & 0x10) {
-		return nox_strman_loadString_40F1D0("KotR", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3550);
-	}
-	if (a1 & 0x40) {
-		return nox_strman_loadString_40F1D0("Flagball", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3555);
-	}
-	if ((a1 & 0x80u) == 0) {
-		return nox_strman_loadString_40F1D0("Arena", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3563);
-	}
-	return nox_strman_loadString_40F1D0("Chat", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3559);
-}
