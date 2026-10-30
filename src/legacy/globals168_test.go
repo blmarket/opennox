@@ -10,6 +10,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -91,6 +92,11 @@ func TestStatusesListsWinks(t *testing.T) {
 			}
 			pl := pls[r.IntN(len(pls))]
 			a2 := int32([]uint32{1, 1, 0x423, 0x400, 0x20, 0x2, 0x100, 8, 4, 1059, r.Uint32()}[r.IntN(11)])
+			// (Of the class of the messages full, or not: of the reports failed.)
+			if r.IntN(5) == 0 {
+				for c := alloc.AsClass(unsafe.Pointer(uintptr(net.cls.u32(0)))); c.NewObject() != nil; {
+				}
+			}
 			v := ctest_nox_xxx_playerUnsetStatus_417530(pl.ptr(0), a2)
 			ret = []any{v, pl.u32(3680), timeout.u32(0), timeout.u32(4), limit.u32(0)}
 		case 1:
@@ -154,5 +160,5 @@ func TestStatusesListsWinks(t *testing.T) {
 		}
 		res = append(res, ret, calls, testForces, net.sent())
 	}
-	require.Equal(t, "1868c24cd53e07e3f0178e9d65c9c6a3b858288f", hashResults(res...))
+	require.Equal(t, "59469a94076cffa9b98a9ee4b27da139187026ef", hashResults(res...))
 }
