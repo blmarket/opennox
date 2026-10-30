@@ -1058,43 +1058,6 @@ int* sub_48E6A0(char a1, nox_chat_bubble_t* a2, nox_chat_bubble_t* a3, int* a4, 
 	return result;
 }
 
-//----- (004947E0) --------------------------------------------------------
-char* sub_4947E0(int a1) {
-	short v1;     // ax
-	int v2;       // edi
-	char* result; // eax
-	int i;        // esi
-
-	if (nox_common_gameFlags_check_40A5C0(1)) {
-		v1 = nox_common_gameFlags_getVal_40A5B0();
-		v2 = (unsigned short)nox_xxx_servGamedataGet_40A020(v1);
-	} else {
-		v2 = *((unsigned short*)nox_xxx_cliGamedataGet_416590(0) + 27);
-	}
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int)result; result; i = (int)result) {
-		if (!(*(uint8_t*)(i + 3680) & 1)) {
-			if (i == a1) {
-				if (nox_common_gameFlags_check_40A5C0(1024)) {
-					if (*(uint32_t*)(i + 2140) >= v2) {
-						*(uint32_t*)(i + 2140) = v2 - 1;
-					}
-				} else {
-					*(uint32_t*)(i + 2136) = v2;
-				}
-			} else if (nox_common_gameFlags_check_40A5C0(1024)) {
-				if (*(uint32_t*)(i + 2140) < v2) {
-					*(uint32_t*)(i + 2140) = v2;
-				}
-			} else if (*(uint32_t*)(i + 2136) >= v2) {
-				*(uint32_t*)(i + 2136) = v2 - 1;
-			}
-		}
-		result = nox_common_playerInfoGetNext_416EE0(i);
-	}
-	return result;
-}
-
 //----- (004948B0) --------------------------------------------------------
 int sub_4948B0(int a1) {
 	short v1;   // ax
@@ -2163,28 +2126,6 @@ int nox_xxx_allocArrayHealthChanges_49A5F0() {
 	if (result) {
 		dword_5d4594_1301780 = nox_xxx_guiFontPtrByName_43F360("numbers");
 		result = 1;
-	}
-	return result;
-}
-
-//----- (0049A650) --------------------------------------------------------
-nox_health_change_t* nox_xxx_cliAddHealthChange_49A650(int a1, short a2) {
-	nox_health_change_t* result; // eax
-	nox_health_change_t* v3;     // esi
-
-	result = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_healthChange_1301772);
-	v3 = result;
-	if (result) {
-		result->net_code = a1;
-		result->delta = a2;
-		result->frame = nox_xxx_bookGet_430B40_get_mouse_prev_seq();
-		v3->next = (nox_health_change_t*)dword_5d4594_1301776;
-		v3->prev = 0;
-		result = *(nox_health_change_t**)&dword_5d4594_1301776;
-		if (dword_5d4594_1301776) {
-			((nox_health_change_t*)dword_5d4594_1301776)->prev = v3;
-		}
-		dword_5d4594_1301776 = (uint32_t)v3;
 	}
 	return result;
 }

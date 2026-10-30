@@ -161,7 +161,7 @@ func Sub_460630() {
 	sub_460630()
 }
 func Nox_xxx_game_4DCCB0() int {
-	return int(C.nox_xxx_game_4DCCB0())
+	return int(nox_xxx_game_4DCCB0())
 }
 func Sub_554290() uint32 {
 	return uint32(sub_554290())
