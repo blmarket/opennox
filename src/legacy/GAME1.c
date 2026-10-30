@@ -910,65 +910,6 @@ void nox_xxx_cliPlayerRespawn_417680(int a1, char a2) {
 	}
 }
 
-//----- (00417AA0) --------------------------------------------------------
-char* nox_xxx_clientEquipWeaponArmor_417AA0(char a1, int a2, int a3, int a4) {
-	char* result; // eax
-	char* v5;     // edx
-	int v6;       // ecx
-	int v7;       // esi
-	char* v8;     // edi
-	char* v9;     // edx
-	int v10;      // ecx
-	int v11;      // esi
-	char* v12;    // edi
-
-	result = nox_common_playerInfoGetByID_417040(a2);
-	if (result) {
-		if (a1 == 81 || a1 == 80) {
-			v9 = result + 2324;
-			*((uint32_t*)result + 1) |= a3;
-			v10 = 0;
-			while (*(uint32_t*)v9) {
-				++v10;
-				v9 += 24;
-				if (v10 >= 27) {
-					return result;
-				}
-			}
-			*(uint32_t*)&result[24 * v10 + 2324] = a3;
-			v11 = 0;
-			v12 = &result[24 * v10 + 2328];
-			do {
-				result = (char*)nox_xxx_modifGetDescById_413330(*(unsigned char*)(v11 + a4));
-				*(uint32_t*)v12 = result;
-				++v11;
-				v12 += 4;
-			} while (v11 < 4);
-		} else {
-			v5 = result + 2972;
-			*(uint32_t*)result |= a3;
-			v6 = 0;
-			while (*(uint32_t*)v5) {
-				++v6;
-				v5 += 24;
-				if (v6 >= 26) {
-					return result;
-				}
-			}
-			*(uint32_t*)&result[24 * v6 + 2972] = a3;
-			v7 = 0;
-			v8 = &result[24 * v6 + 2976];
-			do {
-				result = (char*)nox_xxx_modifGetDescById_413330(*(unsigned char*)(v7 + a4));
-				*(uint32_t*)v8 = result;
-				++v7;
-				v8 += 4;
-			} while (v7 < 4);
-		}
-	}
-	return result;
-}
-
 //----- (00417EA0) --------------------------------------------------------
 int nox_xxx_mapInfoSetCapflag_417EA0() {
 	int v0; // eax
