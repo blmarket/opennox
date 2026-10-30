@@ -1517,60 +1517,6 @@ int nox_common_mapPlrActionToStateId_4FA2B0(nox_object_t* a1p) {
 	return result;
 }
 
-//----- (004FA4F0) --------------------------------------------------------
-int nox_xxx_checkInversionEffect_4FA4F0(int a1, int a2) {
-	uint32_t* v2;                             // edi
-	int v3;                                   // eax
-	int v4;                                   // ebp
-	int* v5;                                  // ebx
-	int v6;                                   // esi
-	int (*v7)(int, int, int, int, int, int*); // eax
-	int v8;                                   // eax
-	int result;                               // eax
-	int v10;                                  // [esp+10h] [ebp-4h]
-
-	v2 = *(uint32_t**)(a1 + 504);
-	if (!v2) {
-		return 0;
-	}
-	while (1) {
-		v3 = v2[4];
-		if (v3 & 0x100) {
-			if (v2[2] & 0x13001000) {
-				v4 = 2;
-				v5 = (int*)(v2[173] + 8);
-				while (1) {
-					v6 = *v5;
-					v10 = 0;
-					if (v6) {
-						v7 = *(int (**)(int, int, int, int, int, int*))(v6 + 88);
-						if (v7) {
-							if (v7 == nox_xxx_inversionEffect_4E03D0) {
-								v8 = nox_xxx_findParentChainPlayer_4EC580(a2);
-								(*(void (**)(int, uint32_t*, int, int, int, int*))(v6 + 88))(v6, v2, a1, a2, v8, &v10);
-								result = 1;
-								if (v10 == 1) {
-									return result;
-								}
-							}
-						}
-					}
-					++v4;
-					++v5;
-					if (v4 >= 4) {
-						goto LABEL_10;
-					}
-				}
-			}
-		}
-	LABEL_10:
-		v2 = (uint32_t*)v2[124];
-		if (!v2) {
-			return 0;
-		}
-	}
-}
-
 //----- (004FA590) --------------------------------------------------------
 uint32_t* nox_xxx_playerAddGold_4FA590(int a1, int a2) {
 	int v2; // eax

@@ -3024,9 +3024,6 @@ void sub_51B810(nox_object_t* a1p) {
 	nox_xxx_objectUnkUpdateCoords_4E7290(v6);
 }
 
-//----- (0051B860) --------------------------------------------------------
-char sub_51B860(int a1) { return nox_xxx_unitHasCollideOrUpdateFn_537610(a1); }
-
 //----- (0051B870) --------------------------------------------------------
 void nox_xxx_updateFallLogic_51B870(nox_object_t* a1p) {
 	int a1 = a1p;

@@ -3844,44 +3844,6 @@ float* sub_4E0380(int a1, int a2, int a3, int a4, int a5, float* a6) {
 	return result;
 }
 
-//----- (004E03F0) --------------------------------------------------------
-int nox_xxx_unusedCheckGripEffect_4E03F0(int a1, int a2, int a3, int a4) {
-	int v4;                                   // esi
-	int v5;                                   // edi
-	uint32_t* v6;                             // eax
-	int v7;                                   // eax
-	int (*v8)(int, int, int, int, int, int*); // ecx
-	bool v9;                                  // cc
-	uint32_t* i;                              // [esp+10h] [ebp-4h]
-	int v12;                                  // [esp+20h] [ebp+Ch]
-
-	v4 = a3;
-	if (!a3 || !(*(uint32_t*)(a3 + 8) & 0x3001000)) {
-		return 0;
-	}
-	v5 = a4;
-	v6 = (uint32_t*)(*(uint32_t*)(a3 + 692) + 8);
-	v12 = 2;
-	for (i = v6;; ++i) {
-		v7 = *v6;
-		if (v7) {
-			v8 = *(int (**)(int, int, int, int, int, int*))(v7 + 88);
-			if (v8 == nox_xxx_gripEffect_4E0480) {
-				v8(v7, v4, a2, v5, a1, &a4);
-				if (!a4) {
-					break;
-				}
-			}
-		}
-		v6 = i + 1;
-		v9 = ++v12 < 4;
-		if (!v9) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (004E04C0) --------------------------------------------------------
 float* nox_xxx_effectDamageMultiplier_4E04C0(int a1, int a2, int a3, int a4, float* a5) {
 	float* result; // eax
