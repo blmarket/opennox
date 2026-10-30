@@ -2406,54 +2406,6 @@ LABEL_9:
 	}
 }
 
-//----- (004FDC10) --------------------------------------------------------
-int nox_xxx_gameCaptureMagic_4FDC10(int a1, nox_object_t* a2p) {
-	int a2 = a2p;
-	int v3; // esi
-	int v4; // eax
-	int v5; // esi
-
-	if (!*getMemU32Ptr(0x5D4594, 1569712)) {
-		*getMemU32Ptr(0x5D4594, 1569712) = nox_xxx_getNameId_4E3AA0("GameBall");
-		*getMemU32Ptr(0x5D4594, 1569716) = nox_xxx_getNameId_4E3AA0("Crown");
-	}
-	if (!a2) {
-		return 0;
-	}
-	if (nox_xxx_spellHasFlags_424A50(a1, 0x80000) && *(uint8_t*)(a2 + 8) & 4) {
-		v3 = *(uint32_t*)(a2 + 748);
-		if (nox_common_gameFlags_check_40A5C0(32)) {
-			if (*(uint8_t*)(*(uint32_t*)(v3 + 276) + 4) & 1) {
-				return 0;
-			}
-		} else if (nox_common_gameFlags_check_40A5C0(64)) {
-			v4 = *(uint32_t*)(a2 + 516);
-			if (v4) {
-				while (*(unsigned short*)(v4 + 4) != *getMemU32Ptr(0x5D4594, 1569712)) {
-					v4 = *(uint32_t*)(v4 + 512);
-					if (!v4) {
-						return 1;
-					}
-				}
-				return 0;
-			}
-		} else if (nox_common_gameFlags_check_40A5C0(16)) {
-			v5 = *(uint32_t*)(a2 + 516);
-			if (v5) {
-				while (*(unsigned short*)(v5 + 4) != *getMemU32Ptr(0x5D4594, 1569716) ||
-					   !nox_xxx_servObjectHasTeam_419130(a2 + 48)) {
-					v5 = *(uint32_t*)(v5 + 512);
-					if (!v5) {
-						return 1;
-					}
-				}
-				return 0;
-			}
-		}
-	}
-	return 1;
-}
-
 //----- (004FDDA0) --------------------------------------------------------
 uint32_t* nox_xxx_createSpellFly_4FDDA0(nox_object_t* a1p, nox_object_t* a2p, int a3) {
 	int a1 = a1p;
