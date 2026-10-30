@@ -548,7 +548,7 @@ func Sub_40A970() {
 	C.sub_40A970()
 }
 func Nox_gui_itemAmount_free_4C03E0() {
-	C.nox_gui_itemAmount_free_4C03E0()
+	nox_gui_itemAmount_free_4C03E0()
 }
 func Sub_4AE3B0() {
 	sub_4AE3B0()

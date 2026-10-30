@@ -1788,19 +1788,6 @@ int sub_4C01C0(int a1, int a2, int* a3, int a4) {
 	return result;
 }
 
-//----- (004C03E0) --------------------------------------------------------
-void nox_gui_itemAmount_free_4C03E0() {
-	if (nox_gui_itemAmount_item_1319256) {
-		nox_xxx_spriteDelete_45A4B0(nox_gui_itemAmount_item_1319256);
-	}
-	nox_gui_itemAmount_item_1319256 = 0;
-	nox_xxx_windowDestroyMB_46C4E0(nox_gui_itemAmount_dialog_1319228);
-	nox_gui_itemAmount_dialog_1319228 = 0;
-	dword_5d4594_1319232 = 0;
-	dword_5d4594_1319236 = 0;
-	dword_5d4594_1319264 = 0;
-}
-
 //----- (004C0430) --------------------------------------------------------
 int nox_gui_itemAmountDialog_4C0430(wchar2_t* title, int x, int y, int a4, int a5, const void* a6, int a7, int a8,
 									void* accept, void* cancel) {
@@ -3833,18 +3820,6 @@ int sub_4CBB70() {
 	nox_wnd_xxx_1522608->state = NOX_GUI_ANIM_OUT;
 	sub_43BE40(2);
 	nox_xxx_clientPlaySoundSpecial_452D80(923, 100);
-	return 1;
-}
-
-//----- (004CBBB0) --------------------------------------------------------
-int sub_4CBBB0() {
-	int (*v0)(void); // esi
-
-	v0 = nox_wnd_xxx_1522608->field_13;
-	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1522608);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1522604);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1522612);
-	v0();
 	return 1;
 }
 

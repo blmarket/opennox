@@ -1444,17 +1444,6 @@ int sub_4A4970() {
 	return 1;
 }
 
-//----- (004A49A0) --------------------------------------------------------
-int sub_4A49A0() {
-	int (*v0)(void); // esi
-
-	v0 = nox_wnd_xxx_1307732->field_13;
-	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1307732);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1307736);
-	v0();
-	return 1;
-}
-
 //----- (004A49D0) --------------------------------------------------------
 int sub_4A49D0(int yTop, int a2) {
 	uint32_t* v1; // esi
@@ -1610,29 +1599,6 @@ int sub_4A6B50(wchar2_t* a1) {
 	return v2;
 }
 // 4A6B50: using guessed type wchar2_t var_34[26];
-
-//----- (004A6C90) --------------------------------------------------------
-int sub_4A6C90() {
-	int (*v0)(void); // esi
-
-	v0 = nox_wnd_xxx_1308092->field_13;
-	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1308092);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1308084);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1308088);
-	if (v0) {
-		v0();
-	} else {
-		nox_client_resetScreenParticles_431510();
-		nox_gui_draw();
-		if (!nox_common_gameFlags_check_40A5C0(0x2000)) {
-			nox_client_guiXxxDestroy_4A24A0();
-			return 1;
-		}
-		nox_xxx_serverHost_43B4D0();
-		return 1;
-	}
-	return 1;
-}
 
 //----- (004A6D20) --------------------------------------------------------
 int sub_4A6D20(int a1, int a2) {
@@ -2746,17 +2712,6 @@ int sub_4AABE0(int a1, int a2, int* a3, int a4) {
 	return result;
 }
 // 4AAEC8: variable 'v12' is possibly undefined
-
-//----- (004AB0C0) --------------------------------------------------------
-int sub_4AB0C0() {
-	int (*v0)(void); // esi
-
-	v0 = nox_wnd_xxx_1309740->field_13;
-	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1309740);
-	nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1309720);
-	v0();
-	return 1;
-}
 
 //----- (004AB260) --------------------------------------------------------
 int sub_4AB260() {
