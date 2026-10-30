@@ -14,19 +14,3 @@ void nox_client_drawSetColor_434460(int a1);
 void nox_client_drawRectFilledOpaque_49CE30(int xLeft, int yTop, int a3, int a4);
 nox_video_bag_image_t* nox_xxx_gLoadImg_42F970(const char* a1);
 
-//----- (0046AB20) --------------------------------------------------------
-int sub_46AB20(unsigned int* a1, int a2, int a3) {
-	int v4; // esi
-
-	if (!a1) {
-		return -2;
-	}
-	a1[6] = a2 + a1[4];
-	v4 = a3 + a1[5];
-	a1[2] = a2;
-	a1[3] = a3;
-	a1[7] = v4;
-	nox_window_call_field_94((int)a1, 16388, a2, a3);
-	return 0;
-}
-

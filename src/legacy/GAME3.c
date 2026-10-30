@@ -2798,21 +2798,6 @@ int sub_4AB260() {
 	return 1;
 }
 
-//----- (004AB340) --------------------------------------------------------
-int sub_4AB340(int a1, int a2, int a3, int a4) {
-	if (a2 != 21) {
-		return 0;
-	}
-	if (a3 == 1) {
-		return 1;
-	}
-	if (a3 == 57) {
-		nox_point mpos = nox_client_getMousePos_4309F0();
-		nox_window_call_field_93(a1, 5, mpos.x | (mpos.y << 16), 0);
-	}
-	return 0;
-}
-
 //----- (004AB390) --------------------------------------------------------
 int sub_4AB390(int a1, int a2, int* a3, int a4) {
 	int v3;     // eax

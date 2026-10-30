@@ -2996,23 +2996,6 @@ int nox_xxx_guiBottleSlotDrawFn_471A80(uint32_t* a1) {
 	return 1;
 }
 
-//----- (00471B90) --------------------------------------------------------
-int nox_xxx_guiBottleSlotProc_471B90(int a1, int a2) {
-	switch (a2) {
-	case 5:
-		if (*getMemU32Ptr(0x5D4594, 1090308 + 536 * *(uint32_t*)(a1 + 32))) {
-			nox_xxx_cliUseCurePoison_4674E0(*getMemU32Ptr(0x5D4594, 1090308 + 536 * *(uint32_t*)(a1 + 32)));
-		}
-		return 1;
-	case 8:
-	case 12:
-	case 16:
-		return 0;
-	default:
-		return 1;
-	}
-}
-
 //----- (00471C00) --------------------------------------------------------
 extern uint32_t nox_gameDisableMapDraw_5d4594_2650672;
 int nox_xxx_drawHealthManaBar_471C00(int a1) {
