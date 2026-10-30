@@ -19,8 +19,6 @@ package legacy
 #include "common__net_list.h"
 #include "client__gui__guimsg.h"
 #include "client__drawable__drawable.h"
-
-char* nox_xxx_getRandomName_4358A0();
 */
 import "C"
 import (
@@ -119,7 +117,7 @@ func Sub_4137E0() {
 	sub_4137E0()
 }
 func Nox_xxx_getRandomName_4358A0() string {
-	return GoString(C.nox_xxx_getRandomName_4358A0())
+	return GoString(nox_xxx_getRandomName_4358A0())
 }
 func Sub_4E4EF0() {
 	sub_4E4EF0()
