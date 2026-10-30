@@ -3612,25 +3612,6 @@ int nox_xxx_netPlayerIncomingServ_4DDF60(int a1) {
 	return *(uint32_t*)(v13 + 36);
 }
 
-//----- (004DE300) --------------------------------------------------------
-char* nox_xxx_newPlayerSendAllPlayers_4DE300(int a1) {
-	char* result; // eax
-	int i;        // esi
-	char v3[132]; // [esp+4h] [ebp-84h]
-
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int)result; result; i = (int)result) {
-		if (*(unsigned char*)(i + 2064) != a1 &&
-			(*(uint8_t*)(i + 2064) != 31 || !nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) {
-			nox_xxx_netNewPlayerMakePacket_4DDA90((int)v3, i);
-			nox_xxx_netSendPacket1_4E5390(a1, (int)v3, 129, 0, 0);
-			sub_4DDE10(a1, i);
-		}
-		result = nox_common_playerInfoGetNext_416EE0(i);
-	}
-	return result;
-}
-
 //----- (004DE410) --------------------------------------------------------
 void sub_4DE410(int a1) {
 	int v1;           // ebp
