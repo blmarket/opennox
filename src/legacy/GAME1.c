@@ -443,23 +443,6 @@ int nox_xxx_mapTileAllowTeleport_411A90(float2* a1) {
 		   v3 == *getMemU32Ptr(0x587000, 26532);
 }
 
-//----- (004133D0) --------------------------------------------------------
-int sub_4133D0(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // eax
-	int v2; // esi
-	int v3; // eax
-
-	v1 = *getMemU32Ptr(0x5D4594, 251620);
-	v2 = *(uint32_t*)(a1 + 692);
-	if (!*getMemU32Ptr(0x5D4594, 251620)) {
-		v3 = nox_xxx_modifGetIdByName_413290("Material7");
-		v1 = nox_xxx_modifGetDescById_413330(v3);
-		*getMemU32Ptr(0x5D4594, 251620) = v1;
-	}
-	return *(uint32_t*)(a1 + 8) & 0x13001000 && *(uint32_t*)(v2 + 4) == v1;
-}
-
 //----- (00413420) --------------------------------------------------------
 int sub_413420(char a1) {
 	unsigned char* v1; // esi
