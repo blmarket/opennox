@@ -14,5 +14,9 @@ int nox_script_PlayerIsTrading_5166E0();
 int nox_script_MakeFriendly_516720();
 int nox_script_MakeEnemy_516760();
 void nox_xxx_scriptMonsterRoam_512930(nox_object_t* obj);
+int nox_script_SetQuestInt_514BE0();
+int nox_script_SetQuestFloat_514C10();
+int nox_script_GetQuestInt_514C40();
+int nox_script_ResetQuestStatus_514C90();
 
 #endif // NOX_SERVER_SCRIPT_BUILTIN_H
