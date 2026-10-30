@@ -24,7 +24,7 @@ func TestKindTables(t *testing.T) {
 		n := r.IntN(9)
 		for i := 0; i < n; i++ {
 			kinds.set32(12*i, ids())
-			kinds.set32(12*i+4, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
+			kinds.set32(12*i+4, []uint32{0, 1, 0x01000000, r.Uint32()}[r.IntN(4)])
 		}
 		kinds.set32(12*n, 0)
 		var mems testMems
@@ -43,5 +43,5 @@ func TestKindTables(t *testing.T) {
 		lists.set32(4*m, 0)
 		res = append(res, ctest_sub_4F2EF0(int32(ids())))
 	}
-	require.Equal(t, "8405d2a5f5e884064d020e4b1f543e716c8b10e0", hashResults(res...))
+	require.Equal(t, "b2596d72ee7587814267be287fb0b0f7f729ddfd", hashResults(res...))
 }
