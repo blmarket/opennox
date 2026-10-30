@@ -4095,45 +4095,6 @@ void nox_xxx_collideAnkhQuest_4EBF40(int a1, int a2) {
 	}
 }
 
-//----- (004EC5E0) --------------------------------------------------------
-uint32_t* nox_xxx_respawnAdd_4EC5E0(nox_object_t* a1p) {
-	int a1 = a1p;
-	uint32_t* result;  // eax
-	nox_respawn_t* v2; // ebx
-	unsigned short v3; // cx
-	uint8_t* v4;       // ebp
-
-	result = *(uint32_t**)&nox_xxx_respawnAllow_587000_205200;
-	if (nox_xxx_respawnAllow_587000_205200) {
-		result = nox_alloc_class_new_obj_zero(*(uint32_t**)&nox_alloc_respawn_1568020);
-		v2 = (nox_respawn_t*)result;
-		if (result) {
-			v3 = *(uint16_t*)(a1 + 4);
-			v2->obj = a1;
-			v2->type_id = v3;
-			*(uint32_t*)&v2->pos.field_0 = *(uint32_t*)(a1 + 56);
-			*(uint32_t*)&v2->pos.field_4 = *(uint32_t*)(a1 + 60);
-			v2->dir = *(uint16_t*)(a1 + 124);
-			if (*(uint32_t*)(a1 + 8) & 0x13001000) {
-				memcpy(v2->modifiers, *(const void**)(a1 + 692), 0x14u);
-			}
-			if (*(uint32_t*)(a1 + 8) & 0x1000000 && nox_xxx_weaponInventoryEquipFlags_415820(a1) & 0x82) {
-				v4 = *(uint8_t**)(a1 + 736);
-				v2->field_48 = v4[1];
-				v2->field_49 = *v4;
-			}
-			v2->prev = 0;
-			v2->next = (nox_respawn_t*)dword_5d4594_1568024;
-			result = *(uint32_t**)&dword_5d4594_1568024;
-			if (dword_5d4594_1568024) {
-				((nox_respawn_t*)dword_5d4594_1568024)->prev = v2;
-			}
-			dword_5d4594_1568024 = (uint32_t)v2;
-		}
-	}
-	return result;
-}
-
 //----- (004ECCB0) --------------------------------------------------------
 nox_object_t* nox_server_getObjectFromNetCode_4ECCB0(int a1) {
 	int result; // eax
