@@ -104,7 +104,7 @@ func nox_client_quit_4460C0() {
 	Nox_client_quit_4460C0()
 }
 func Sub_43DB60() {
-	C.sub_43DB60()
+	sub_43DB60()
 }
 func Nox_xxx_mapGenStart_4D4320() int {
 	return int(C.nox_xxx_mapGenStart_4D4320())
@@ -116,7 +116,7 @@ func Nox_xxx_gameLoopMemDump_413E30() {
 	C.nox_xxx_gameLoopMemDump_413E30()
 }
 func Sub_4137E0() {
-	C.sub_4137E0()
+	sub_4137E0()
 }
 func Nox_xxx_getRandomName_4358A0() string {
 	return GoString(C.nox_xxx_getRandomName_4358A0())

@@ -1664,23 +1664,6 @@ int sub_453B80(int a1, int a2) {
 	return result;
 }
 
-//----- (004540E0) --------------------------------------------------------
-int sub_4540E0(int a1) {
-	int v1;     // esi
-	int result; // eax
-
-	v1 = 1;
-	do {
-		if (sub_454000(a1, v1)) {
-			result = nox_xxx_spellEnable_424B90(v1);
-		} else {
-			result = nox_xxx_spellDisable_424BB0(v1);
-		}
-		++v1;
-	} while (v1 < 137);
-	return result;
-}
-
 //----- (00454120) --------------------------------------------------------
 char sub_454120() {
 	int v0;       // ebp
@@ -5028,23 +5011,6 @@ int nox_xxx_quickbarTrapButtonProc_45F7A0(uint32_t* a1, unsigned int a2, unsigne
 		result = 1;
 	}
 	return result;
-}
-
-//----- (0045F890) --------------------------------------------------------
-int sub_45F890() {
-	int* v0; // esi
-	int v1;  // edi
-
-	v0 = *(int**)getMemAt(0x5D4594, 1048144);
-	v1 = 0;
-	while (!*v0 || (nox_xxx_spellFlags_424A70(*v0) & 8) != 8) {
-		++v1;
-		v0 += 2;
-		if (v1 >= 3) {
-			return 0;
-		}
-	}
-	return 1;
 }
 
 //----- (0045F8F0) --------------------------------------------------------

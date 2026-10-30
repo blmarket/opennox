@@ -124,35 +124,6 @@ int nox_sprintAddrPort_43BC80(const char* addr, unsigned short port, char* dst) 
 
 // 43CFA0: variable 'v1' is possibly undefined
 
-//----- (0043DAD0) --------------------------------------------------------
-void sub_43DAD0() {
-	if (dword_5d4594_816368 > 0) {
-		sub_43D9E0((int4*)getMemAt(0x5D4594, 815772 + 16 * (--dword_5d4594_816368 + 6 * dword_5d4594_816372)));
-	}
-	dword_5d4594_816368 = 0;
-}
-
-//----- (0043DB60) --------------------------------------------------------
-int sub_43DB60() {
-	int result; // eax
-	int v1;     // eax
-	int v2;     // ecx
-
-	result = 3;
-	if (*(int*)&dword_5d4594_816372 < 3) {
-		sub_43DA80();
-		v1 = dword_5d4594_816372;
-		v2 = dword_5d4594_816368;
-		dword_5d4594_816368 = 0;
-		*getMemU32Ptr(0x5D4594, 816076 + 4 * dword_5d4594_816372) = v2;
-		result = v1 + 1;
-		dword_5d4594_816372 = result;
-	} else {
-		dword_5d4594_816372 = 3;
-	}
-	return result;
-}
-
 //----- (0043DBA0) --------------------------------------------------------
 void sub_43DBA0() {
 	int v1; // eax
