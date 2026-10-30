@@ -1145,60 +1145,6 @@ int* nox_xxx_setUnitBuffFlags_4E48F0(int a1, int a2) {
 	return result;
 }
 
-//----- (004E4990) --------------------------------------------------------
-int* nox_xxx_modifSetItemAttrs_4E4990(nox_object_t* a1p, int* a2) {
-	int a1 = a1p;
-	int v2;      // eax
-	int v3;      // edx
-	int* result; // eax
-	int v5;      // ecx
-	int v6;      // ecx
-	int v7;      // edx
-	int v8;      // eax
-
-	v2 = *(uint32_t*)(a1 + 8);
-	if (v2 & 0x1000 && *(uint32_t*)(a1 + 12) & 0x47F0000) {
-		goto LABEL_19;
-	}
-	v3 = 0;
-	result = a2;
-	v5 = 4;
-	do {
-		if (*result) {
-			v3 = 1;
-		}
-		++result;
-		--v5;
-	} while (v5);
-	if (!v3) {
-		return result;
-	}
-LABEL_19:
-	result = *(int**)getMemAt(0x5D4594, 1564960);
-	if (!*getMemU32Ptr(0x5D4594, 1564960)) {
-		result = (int*)nox_xxx_getNameId_4E3AA0("TeamBase");
-		*getMemU32Ptr(0x5D4594, 1564960) = result;
-	}
-	if (*(uint32_t*)(a1 + 8) & 0x13001000 || (int*)*(unsigned short*)(a1 + 4) == result) {
-		nox_xxx_unitNeedSync_4E44F0(a1);
-		memcpy(*(void**)(a1 + 692), a2, 0x14u);
-		if (*(uint32_t*)(a1 + 8) & 0x20400004) {
-			result = (int*)(a1 + 560);
-			v6 = 32;
-			do {
-				v7 = *result;
-				++result;
-				--v6;
-				*(result - 1) = v7 & 0xFFFFF000 | 0x2000000;
-			} while (v6);
-		} else {
-			v8 = sub_4E4C90(a1, 0x200u);
-			result = sub_4E4500(a1, 0x2000000, 512, v8);
-		}
-	}
-	return result;
-}
-
 //----- (004E4A70) --------------------------------------------------------
 double nox_xxx_objectGetMass_4E4A70(int a1) { return *(float*)(a1 + 120); }
 
