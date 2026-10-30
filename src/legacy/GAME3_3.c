@@ -5801,54 +5801,6 @@ void sub_4EF410(int a1, unsigned char a2) {
 	}
 }
 
-//----- (004EF580) --------------------------------------------------------
-char nox_xxx_getRespawnWeaponFlags_4EF580() {
-	char v0; // bl
-	int v1;  // eax
-	int v2;  // eax
-	int v3;  // eax
-	int v4;  // eax
-	int v5;  // eax
-	int v6;  // eax
-	int v7;  // eax
-	int v8;  // eax
-
-	v0 = 0;
-	v1 = sub_415CD0((char*)0x400);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v1)) {
-		v0 = 1;
-	}
-	v2 = sub_415CD0((char*)4);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v2)) {
-		v0 |= 2u;
-	}
-	v3 = sub_415CD0((char*)1);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v3)) {
-		v0 |= 4u;
-	}
-	v4 = sub_415840((char*)0x8000);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v4)) {
-		v0 |= 8u;
-	}
-	v5 = sub_415CD0((char*)0x4000);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v5)) {
-		v0 |= 0x10u;
-	}
-	v6 = sub_415840((char*)0x100);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v6)) {
-		v0 |= 0x20u;
-	}
-	v7 = sub_415840((char*)0x200);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v7)) {
-		v0 |= 0x40u;
-	}
-	v8 = sub_415CD0((char*)0x1000000);
-	if (nox_xxx_getUnitDefDd10_4E3BA0(v8)) {
-		v0 |= 0x80u;
-	}
-	return v0;
-}
-
 //----- (004EF750) --------------------------------------------------------
 nox_object_t* nox_xxx_playerRespawnItem_4EF750(nox_object_t* a1p, char* a2, int* a3, int a4, int a5) {
 	int a1 = a1p;
