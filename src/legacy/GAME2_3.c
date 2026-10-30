@@ -91,21 +91,6 @@ nox_window* nox_gui_winParentsTop_4A14F0();
 nox_window* nox_gui_winParentsPop_4A18A0();
 void nox_gui_winParentsPush_4A18C0(nox_window* win);
 
-//----- (0048C580) --------------------------------------------------------
-void sub_48C580(pixel8888* a1, int num) {
-	unsigned int* pix = (unsigned int*)a1;
-	for (int i = num - 1; i >= 0; i--) {
-		unsigned int result = *pix;
-		for (unsigned int* it = &pix[i]; it > pix; --it) {
-			if (result > *it) {
-				result = __sync_lock_test_and_set((volatile signed int*)it, result);
-			}
-		}
-		*pix = result;
-		++pix;
-	}
-}
-
 //----- (0048D000) --------------------------------------------------------
 int sub_48D000_initGuiKick() {
 	uint32_t* v0; // eax

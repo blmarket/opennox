@@ -2873,34 +2873,6 @@ LABEL_5:
 	return (char)v3;
 }
 
-//----- (004C2F70) --------------------------------------------------------
-char* sub_4C2F70() {
-	int i;        // edi
-	char* result; // eax
-	char* j;      // esi
-
-	sub_4C2BF0();
-	for (i = 1;; i = 4) {
-		while (1) {
-			result = sub_4C2D60();
-			for (j = result; result; j = result) {
-				if ((unsigned char)j[20] == i) {
-					sub_4C2FD0((int)j);
-				}
-				result = sub_4C2D90((int)j);
-			}
-			if (i != 1) {
-				break;
-			}
-			i = 2;
-		}
-		if (i != 2) {
-			break;
-		}
-	}
-	return result;
-}
-
 //----- (004C3140) --------------------------------------------------------
 void nox_xxx_cliSummonOnDieOrBanish_4C3140(int a1, void* a2) {
 	int* result;  // eax
