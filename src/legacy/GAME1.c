@@ -1000,32 +1000,6 @@ char* nox_xxx_playerByName_4170D0(wchar2_t* a1) {
 }
 
 // mark spell -- is tracked
-//----- (00417470) --------------------------------------------------------
-char* nox_xxx_netUnmarkMinimapSpec_417470(int a1, int a2) {
-	char* result; // eax
-	int i;        // esi
-
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int)result; result; i = (int)result) {
-		nox_xxx_netUnmarkMinimapObj_417300(*(unsigned char*)(i + 2064), a1, a2);
-		result = nox_common_playerInfoGetNext_416EE0(i);
-	}
-	return result;
-}
-
-//----- (004174B0) --------------------------------------------------------
-char* nox_xxx_netMarkMinimapForAll_4174B0(int a1, int a2) {
-	char* result; // eax
-	int i;        // esi
-
-	result = nox_common_playerInfoGetFirst_416EA0();
-	for (i = (int)result; result; i = (int)result) {
-		nox_xxx_netMarkMinimapObject_417190(*(unsigned char*)(i + 2064), a1, a2);
-		result = nox_common_playerInfoGetNext_416EE0(i);
-	}
-	return result;
-}
-
 //----- (004174F0) --------------------------------------------------------
 int nox_xxx_netNeedTimestampStatus_4174F0(nox_playerInfo* a1p, int a2) {
 	int a1 = a1p;
