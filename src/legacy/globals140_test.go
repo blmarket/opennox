@@ -78,7 +78,11 @@ func TestPacketFieldsTradesColors(t *testing.T) {
 					grid.set32(140*k+4, uint32(1+r.IntN(3)))
 				}
 			}
-			ret = uint32(uintptr(ctest_sub_479430())) - uint32(grid.addr(0))
+			// (Of the entry as its offset, or none.)
+			ret = "none"
+			if p := ctest_sub_479430(); p != nil {
+				ret = uint32(uintptr(p)) - uint32(grid.addr(0))
+			}
 		default:
 			// The window of the options of the players (of its child 10501, of its widget at 32, of
 			// the entries of 524 bytes at 24), or none, the options (of their values at 60), and
@@ -115,5 +119,5 @@ func TestPacketFieldsTradesColors(t *testing.T) {
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "94490370def48c6cdf38c2d0ee92682bab7fa558", hashResults(res...))
+	require.Equal(t, "31cfbae3af68c7436194dcf492de3de0434f88ab", hashResults(res...))
 }
