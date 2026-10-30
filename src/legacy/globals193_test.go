@@ -35,7 +35,8 @@ func TestObjectsOfNetCodes(t *testing.T) {
 		obj := func() cmem {
 			o := newObject(t)
 			o.set32(16, []uint32{0, 0, 0x20, 0x1000000, r.Uint32()}[r.IntN(5)])
-			o.set32(36, uint32(r.IntN(8)))
+			// (Of the codes of the high words too: of the compares of 32 bits.)
+			o.set32(36, uint32(r.IntN(8))|[]uint32{0, 0, 0, 0x10000, 0x80000000}[r.IntN(5)])
 			return o
 		}
 		lists := make([]testMems, 2)
@@ -85,7 +86,7 @@ func TestObjectsOfNetCodes(t *testing.T) {
 		// Lookups (of the cache of the previous ones), of the net codes of the objects or not.
 		mems := append(testMems{cache}, all...)
 		for k, n := 0, 1+r.IntN(4); k < n; k++ {
-			code := int32([]int{0, 1, 2, 3, 5, 7, 8, r.IntN(8)}[r.IntN(8)])
+			code := int32([]int{0, 1, 2, 3, 5, 7, 8, r.IntN(8)}[r.IntN(8)]) | []int32{0, 0, 0, 0x10000, -0x80000000}[r.IntN(5)]
 			if k > 0 && r.IntN(4) == 0 {
 				// (Of the objects destroyed since: of the cache, of no check of them.)
 				for _, o := range all {
@@ -98,5 +99,5 @@ func TestObjectsOfNetCodes(t *testing.T) {
 		}
 		res = append(res, mems.words(), need.u32(0))
 	}
-	require.Equal(t, "c992deb872a2782d8aef34b1b818368cb5dbf6c7", hashResults(res...))
+	require.Equal(t, "8f8ad28e1c4568b6c4b785a1cf9e73fbb412d207", hashResults(res...))
 }
