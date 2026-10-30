@@ -2960,15 +2960,6 @@ int nox_xxx_netReportUnitHeight_4D9020(int a1, nox_object_t* a2p) {
 	return result;
 }
 
-//----- (004D90E0) --------------------------------------------------------
-int sub_4D90E0(int a1, char a2) {
-	char v3[2]; // [esp+0h] [ebp-2h]
-
-	v3[0] = -105;
-	v3[1] = a2;
-	return nox_netlist_addToMsgListCli_40EBC0(a1, 1, v3, 2);
-}
-
 //----- (004D9110) --------------------------------------------------------
 int nox_xxx_earthquakeSend_4D9110(float* a1, int a2) {
 	int result; // eax
@@ -2988,45 +2979,6 @@ int nox_xxx_earthquakeSend_4D9110(float* a1, int a2) {
 			sub_4D90E0(*(unsigned char*)(v4 + 2064), (long long)((1.0 - v7 * 0.000011111111) * (double)a2));
 		}
 		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
-//----- (004D93A0) --------------------------------------------------------
-uint32_t* nox_xxx_netSendReportNPC_4D93A0(int a1, int a2) {
-	int v2;           // eax
-	char* v3;         // ecx
-	int v4;           // eax
-	int v5;           // esi
-	int v6;           // edx
-	char* v7;         // ebx
-	uint32_t* result; // eax
-	uint32_t* i;      // esi
-	char v10[21];     // [esp+10h] [ebp-18h]
-
-	v10[0] = 105;
-	v2 = *(uint32_t*)(a2 + 748);
-	*(uint16_t*)&v10[1] = *(uint16_t*)(a2 + 36);
-	if (*(uint8_t*)(a2 + 540)) {
-		v10[2] |= 0x80u;
-	}
-	v3 = &v10[3];
-	v4 = v2 + 2076;
-	v5 = 6;
-	do {
-		v6 = v4;
-		v7 = v3;
-		v4 += 3;
-		v3 += 3;
-		--v5;
-		*(uint16_t*)v7 = *(uint16_t*)v6;
-		v7[2] = *(uint8_t*)(v6 + 2);
-	} while (v5);
-	result = (uint32_t*)nox_xxx_netSendPacket1_4E5390(a1, (int)v10, 21, 0, 1);
-	for (i = *(uint32_t**)(a2 + 504); i; i = (uint32_t*)i[124]) {
-		if (i[4] & 0x100) {
-			result = sub_4D82F0(a1, i);
-		}
 	}
 	return result;
 }
@@ -3225,63 +3177,6 @@ int nox_xxx_printToAll_4D9FD0(char a1, wchar2_t* a2, ...) {
 		nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), 1, v6,
 										   v3 * LOBYTE(v6[4]) + 11);
 		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
-//----- (004DA180) --------------------------------------------------------
-int nox_xxx_netInformTextMsg2_4DA180(int a1, uint8_t* a2) {
-	int result; // eax
-	int i;      // esi
-	int j;      // esi
-	int k;      // esi
-	char v6[6]; // [esp+8h] [ebp-8h]
-
-	result = a1;
-	switch (a1) {
-	case 3:
-	case 4:
-	case 8:
-	case 18:
-	case 19:
-	case 21:
-		v6[1] = a1;
-		v6[0] = -87;
-		*(uint32_t*)&v6[2] = *(uint32_t*)a2;
-		result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-		for (i = result; result; i = result) {
-			nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), 1,
-											   v6, 6);
-			result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-		}
-		break;
-	case 5:
-	case 6:
-	case 7:
-	case 9:
-	case 10:
-	case 11:
-		*a2 = -87;
-		a2[1] = a1;
-		result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-		for (j = result; result; j = result) {
-			nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(j + 748) + 276) + 2064), 1,
-											   a2, 10);
-			result = nox_xxx_getNextPlayerUnit_4DA7F0(j);
-		}
-		break;
-	case 14:
-		*a2 = -87;
-		a2[1] = a1;
-		result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-		for (k = result; result; k = result) {
-			nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(k + 748) + 276) + 2064), 1,
-											   a2, 11);
-			result = nox_xxx_getNextPlayerUnit_4DA7F0(k);
-		}
-		break;
-	default:
-		return result;
 	}
 	return result;
 }

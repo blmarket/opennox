@@ -1166,24 +1166,6 @@ void sub_4658A0(int a1, int2* a2) {
 
 // 4659C7: variable 'v3' is possibly undefined
 
-//----- (00465BE0) --------------------------------------------------------
-int nox_xxx_clientDrop_465BE0(int2* a1) {
-	int result; // eax
-	short v2;   // dx
-	char v3[7]; // [esp+0h] [ebp-8h]
-
-	result = *getMemU32Ptr(0x5D4594, 1049848);
-	if (*getMemU32Ptr(0x5D4594, 1049848)) {
-		v3[0] = 114;
-		*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeCli_578B00(*getMemIntPtr(0x5D4594, 1049848));
-		v2 = a1->field_4;
-		*(uint16_t*)&v3[3] = a1->field_0;
-		*(uint16_t*)&v3[5] = v2;
-		result = nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 7);
-	}
-	return result;
-}
-
 //----- (00465C30) --------------------------------------------------------
 int nox_xxx_clientKeyEquip_465C30(int a1, int a2) {
 	dword_5d4594_1049796_inventory_click_column_index = a1;
@@ -1191,18 +1173,6 @@ int nox_xxx_clientKeyEquip_465C30(int a1, int a2) {
 	nox_xxx_cliInventorySpriteUpd_465A30();
 	nox_xxx_clientEquip_4623B0(*getMemIntPtr(0x5D4594, 1049848));
 	return sub_4649B0(*getMemIntPtr(0x5D4594, 1049848), a1, a2);
-}
-
-//----- (00465C70) --------------------------------------------------------
-void nox_xxx_clientUse_465C70(int a1) {
-	int v2; // [esp-4h] [ebp-4h]
-
-	if (a1) {
-		v2 = a1;
-		LOBYTE(a1) = 116;
-		*(uint16_t*)((char*)&a1 + 1) = nox_xxx_netGetUnitCodeCli_578B00(v2);
-		nox_netlist_addToMsgListCli_40EBC0(31, 0, &a1, 3);
-	}
 }
 
 //----- (00465CA0) --------------------------------------------------------
