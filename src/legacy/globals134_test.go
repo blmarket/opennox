@@ -206,7 +206,20 @@ func TestTeamsSpellSlotsInventory(t *testing.T) {
 			altPrev.set32(0, 0xEE)
 			ret = []any{ctest_nox_xxx_clientSetAltWeapon_461550(cellAddr()), ds.ref(alt.u32(0)), altPrev.u32(0)}
 		}
-		res = append(res, ret, calls, unsetC4(nl.take()), unsetC4(net.sent()), ds.words(), tg.state())
+		// The grid (of small values, and the pointers to the drawables), and the fields of the
+		// drawables (of random words, not as refs, which they could be by chance).
+		var drs []any
+		for c := 0; c < 84; c++ {
+			cell := grid[148*c : 148*(c+1)]
+			drs = append(drs, ds.ref(cell.u32(0)))
+			for off := 4; off < 148; off += 4 {
+				drs = append(drs, cell.u32(off))
+			}
+		}
+		for _, d := range ds[1:] {
+			drs = append(drs, d.u32(108), d.u32(112), d.u32(128))
+		}
+		res = append(res, ret, calls, unsetC4(nl.take()), unsetC4(net.sent()), drs, tg.state())
 	}
-	require.Equal(t, "c828e50688347a0d7c7cda7fc5a6fd43d5114b7b", hashResults(res...))
+	require.Equal(t, "24ef139dcb71006d8b57cd2af53fec84313af300", hashResults(res...))
 }
