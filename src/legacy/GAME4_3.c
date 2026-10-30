@@ -2646,22 +2646,6 @@ int sub_536580(char* a1, int a2) {
 	return 1;
 }
 
-//----- (005365B0) --------------------------------------------------------
-int sub_5365B0(char* a1, int a2) {
-	char* v2; // eax
-	char* v3; // eax
-
-	v2 = strtok(a1, " ");
-	if (v2) {
-		*(uint32_t*)(a2 + 36) = nox_xxx_utilFindSound_40AF50(v2);
-	}
-	v3 = strtok(0, " ");
-	if (v3) {
-		*(uint32_t*)(a2 + 40) = nox_xxx_utilFindSound_40AF50(v3);
-	}
-	return 1;
-}
-
 //----- (00536600) --------------------------------------------------------
 int sub_536600(char* a1, int a2) {
 	sscanf(a1, "%d", a2);
@@ -2698,41 +2682,6 @@ int sub_536DA0(char* a1, int* a2) {
 int sub_536DE0(char* a1, uint8_t* a2) {
 	sscanf(a1, "%d", &a1);
 	*a2 = (uint8_t)a1;
-	return 1;
-}
-
-//----- (00536E10) --------------------------------------------------------
-int nox_xxx_collideDamageLoad_536E10(char* a1, int a2) {
-	char* v2; // eax
-	char* v3; // eax
-	int v4;   // eax
-
-	v2 = strtok(a1, " ");
-	*(uint8_t*)a2 = atoi(v2);
-	v3 = strtok(0, " ");
-	v4 = nox_xxx_parseDamageTypeByName_4E0A00(v3);
-	*(uint32_t*)(a2 + 4) = v4;
-	return v4 != 18;
-}
-
-//----- (00536E50) --------------------------------------------------------
-int sub_536E50(char* a1, uint8_t* a2) {
-	char* v2; // eax
-
-	v2 = strtok(a1, " ");
-	*a2 = atoi(v2);
-	return 1;
-}
-
-//----- (00536E80) --------------------------------------------------------
-int sub_536E80(char* a1, int* a2) {
-	char* v2; // eax
-	char* v3; // eax
-
-	v2 = strtok(a1, " ");
-	*a2 = atoi(v2);
-	v3 = strtok(a1, " ");
-	a2[1] = atoi(v3);
 	return 1;
 }
 
