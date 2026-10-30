@@ -3197,18 +3197,6 @@ char* sub_43AA70() {
 	return result;
 }
 
-//----- (0043B300) --------------------------------------------------------
-unsigned int nox_client_getServerAddr_43B300() {
-	unsigned int result; // eax
-
-	if (dword_5d4594_815056) {
-		result = inet_addr((const char*)((uint32_t)dword_5d4594_814624 + 12));
-	} else {
-		result = 0;
-	}
-	return result;
-}
-
 //----- (0043B460) --------------------------------------------------------
 int sub_43B460() {
 	sub_438370();

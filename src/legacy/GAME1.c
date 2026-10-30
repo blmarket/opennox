@@ -185,20 +185,6 @@ LABEL_31:
 	return 0;
 }
 
-//----- (00410360) --------------------------------------------------------
-uint8_t* nox_xxx_doorAttachWall_410360(int a1, int a2, int a3) {
-	uint8_t* result; // eax
-	char v4;         // cl
-
-	result = nox_xxx_wallCreateAt_410250(a2, a3);
-	if (result) {
-		v4 = result[4] | 0x10;
-		*((uint32_t*)result + 7) = a1;
-		result[4] = v4;
-	}
-	return result;
-}
-
 //----- (00410390) --------------------------------------------------------
 uint32_t* sub_410390(int a1, int a2, int a3) {
 	uint32_t* v3;     // esi
