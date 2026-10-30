@@ -1094,38 +1094,6 @@ int sub_50E030(int a1, uint32_t* a2) {
 	return 1;
 }
 
-//----- (0050E210) --------------------------------------------------------
-void sub_50E210(nox_object_t* a1p) {
-	int a1 = a1p;
-	int v1; // esi
-	int v2; // eax
-	int v3; // esi
-	int v4; // edi
-
-	v1 = *(uint32_t*)(a1 + 748);
-	if (!*getMemU32Ptr(0x5D4594, 2386360)) {
-		*getMemU32Ptr(0x5D4594, 2386360) = nox_xxx_getNameId_4E3AA0("Glyph");
-	}
-	if (*(uint8_t*)(a1 + 8) & 2) {
-		v2 = *(uint32_t*)(a1 + 12);
-		if (v2 & 0x2000) {
-			if (*(uint32_t*)(v1 + 2196)) {
-				v3 = nox_xxx_inventoryGetFirst_4E7980(a1);
-				if (v3) {
-					do {
-						v4 = nox_xxx_inventoryGetNext_4E7990(v3);
-						if (*(unsigned short*)(v3 + 4) == *getMemU32Ptr(0x5D4594, 2386360)) {
-							nox_xxx_delayedDeleteObject_4E5CC0(v3);
-						}
-						v3 = v4;
-					} while (v4);
-				}
-			}
-		}
-	}
-	sub_50E140(a1);
-}
-
 //----- (0050E3D0) --------------------------------------------------------
 int nox_objectTypeGetWorth(char* a1);
 int nox_xxx_shopGetItemCost_50E3D0(int a1, nox_trade_session_t* a2, float a3) {
