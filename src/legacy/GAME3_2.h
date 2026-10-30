@@ -309,5 +309,6 @@ int nox_xxx_damageArmor_4E1500(int a1, int a2, int a3, int a4, int a5);
 void nox_xxx_playerDamageWeapon_4E1560(int a1, int a2, int a3, int a4, float a5, int a6);
 int nox_xxx_itemDestroyed_4E1650(int a1, uint32_t* a2, unsigned short a3, unsigned short a4);
 void nox_xxx_equipDamage_4E16D0(int a1, int a2, int a3, int a4, float a5, int a6);
+void nox_xxx_attribContinualReplen_4E02C0(int a1, uint32_t* a2);
 
 #endif // NOX_PORT_GAME3_2

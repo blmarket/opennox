@@ -16,5 +16,6 @@ void sub_5100C0_trade(int a1, nox_trade_session_t* a2, int a3);
 float* sub_510640_trade(int a1, nox_trade_session_t* a2, int a3, float* a4);
 uint32_t* sub_5109C0_trade(int* a1, int a2, uint32_t* a3);
 uint32_t* sub_510BE0_trade(int* a1, int a2, uint32_t* a3);
+void sub_510320(int a1, nox_trade_session_t* a2);
 
 #endif // NOX_PORT_SERVER_SYSTEM_TRADE
