@@ -519,7 +519,7 @@ func Sub_435120(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	sub_435120(a1, a2)
 }
 func Sub_435040() {
-	C.sub_435040()
+	sub_435040()
 }
 func Sub_435150(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	sub_435150((*C.uint8_t)(a1), (*C.char)(a2))

@@ -25,7 +25,6 @@ int sub_43AF90(int a1);
 int sub_456DF0(int a1);
 void sub_455950(wchar2_t* a1);
 int sub_455920(wchar2_t* a1);
-int sub_43C650();
 int sub_467CA0();
 void* sub_49BB80(char a1);
 int* nox_xxx_guiServerOptionsHide_4597E0(int a1);
@@ -192,7 +191,7 @@ func Nox_xxx_countObserverPlayers_425BF0() int {
 }
 
 func Sub_43C650() {
-	C.sub_43C650()
+	sub_43C650()
 }
 
 func Sub_41D6C0() {

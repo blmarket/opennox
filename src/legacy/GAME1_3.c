@@ -122,30 +122,6 @@ int nox_sprintAddrPort_43BC80(const char* addr, unsigned short port, char* dst) 
 	return nox_sprintf(dst, "%s:%d", addr, port);
 }
 
-//----- (0043C650) --------------------------------------------------------
-int sub_43C650() {
-	long long v0;    // kr00_8
-	unsigned int v1; // eax
-	int v2;          // ett
-	int result;      // eax
-
-	v0 = nox_platform_get_ticks();
-	v1 = *getMemU32Ptr(0x5D4594, 815756);
-	if (*getMemU64Ptr(0x5D4594, 815740)) {
-		v2 = ((unsigned int)v0 < *getMemIntPtr(0x5D4594, 815740)) + *getMemU32Ptr(0x5D4594, 815744);
-		*getMemU32Ptr(0x5D4594, 815220 + 8 * *getMemU32Ptr(0x5D4594, 815756)) = v0 - *getMemU32Ptr(0x5D4594, 815740);
-		*getMemU32Ptr(0x5D4594, 815224 + 8 * v1) = HIDWORD(v0) - v2;
-	} else {
-		*getMemU32Ptr(0x5D4594, 815220 + 8 * *getMemU32Ptr(0x5D4594, 815756)) = v0;
-		*getMemU32Ptr(0x5D4594, 815224 + 8 * v1) = HIDWORD(v0);
-	}
-	*getMemU64Ptr(0x5D4594, 815756) = (__PAIR64__(*getMemUintPtr(0x5D4594, 815760), v1) + 1) % 0x3C;
-	result = dword_5d4594_815748 + 1;
-	*getMemU64Ptr(0x5D4594, 815740) = v0;
-	++dword_5d4594_815748;
-	return result;
-}
-
 //----- (0043CEB0) --------------------------------------------------------
 void sub_43CEB0() {
 	unsigned int v1;           // esi
@@ -187,21 +163,6 @@ void sub_43CEB0() {
 	*getMemU64Ptr(0x587000, 91880) = v0a;
 }
 // 43CFA0: variable 'v1' is possibly undefined
-
-//----- (0043DA80) --------------------------------------------------------
-int sub_43DA80() {
-	int result; // eax
-
-	if (*(int*)&dword_5d4594_816368 < 6) {
-		sub_43DD10(getMemIntPtr(0x5D4594, 815772 + 16 * (dword_5d4594_816368 + 6 * dword_5d4594_816372)));
-		++dword_5d4594_816368;
-		result = 1;
-	} else {
-		dword_5d4594_816368 = 6;
-		result = 0;
-	}
-	return result;
-}
 
 //----- (0043DAD0) --------------------------------------------------------
 void sub_43DAD0() {

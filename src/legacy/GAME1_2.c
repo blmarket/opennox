@@ -2741,30 +2741,6 @@ void nox_client_screenParticlesDraw_431720(nox_draw_viewport_t* rdr) {
 
 // 4335F8: variable 'v12' is possibly undefined
 
-//----- (00435040) --------------------------------------------------------
-void sub_435040() {
-	pixel8888 buf[256]; // [esp+4h] [ebp-400h]
-	unsigned char* data;
-
-	data = getMemAt(0x973F18, 3880);
-	for (int i = 0; i < 256; ++i) {
-		buf[i].field_0 = i;
-		buf[i].field_1 = data[4 * i + 0];
-		buf[i].field_2 = data[4 * i + 1];
-		buf[i].field_3 = data[4 * i + 2];
-	}
-	sub_48C580(buf, 256);
-
-	data = getMemAt(0x5D4594, 809604);
-	for (int i = 0; i < 256; ++i) {
-		data[4 * i + 0] = buf[i].field_1;
-		data[4 * i + 1] = buf[i].field_2;
-		data[4 * i + 2] = buf[i].field_3;
-		data[4 * i + 3] = 0;
-		*getMemU8Ptr(0x5D4594, 808304 + i) = buf[i].field_0;
-	}
-}
-
 //----- (00436550) --------------------------------------------------------
 int sub_436550() {
 	int v0; // eax
