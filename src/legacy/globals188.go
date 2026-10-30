@@ -1,0 +1,79 @@
+package legacy
+
+/*
+#include "defs.h"
+*/
+import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
+
+// Functions of the free lists of the audio (their allocations and frees), the frees of the voices,
+// and the mixes of the timers of the voices, ported to Go. They keep their C names and signatures,
+// for the C code that calls them.
+
+//export sub_4BD280
+func sub_4BD280(a1, a2 C.int) *C.uint32_t {
+	// Allocates (zeroed) a free list of a1 entries of a2+4 bytes after its head (of 4 bytes): the
+	// head and each entry point to the next entry (at their first 4 bytes), the last to none. Of
+	// none if the allocation fails (of the size of 32 bits).
+	v2 := a2 + 4
+	result := C.calloc(1, C.size_t(uint32(a1*(a2+4)+4)))
+	if result != nil {
+		v4 := unsafe.Add(result, 4)
+		stU32(result, 0, uint32(uintptr(v4)))
+		if a1 != 1 {
+			v5 := a1 - 1
+			for {
+				v5--
+				stU32(v4, 0, uint32(uintptr(unsafe.Add(v4, v2))))
+				v4 = unsafe.Add(v4, v2)
+				if v5 == 0 {
+					break
+				}
+			}
+		}
+		stU32(v4, 0, 0)
+	}
+	return (*C.uint32_t)(result)
+}
+
+//export sub_4BD2D0
+func sub_4BD2D0(lpMem unsafe.Pointer) {
+	// Frees the free list.
+	C.free(lpMem)
+}
+
+//export sub_4BD7A0
+func sub_4BD7A0(lpMem *C.nox_audio_voice_t) {
+	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
+	p := unsafe.Pointer(lpMem)
+	ccall.CallVoidPtr(ldPtr(ldPtr(p, 172), 8), p)
+	C.free(p)
+}
+
+//export sub_4BD840
+func sub_4BD840(a3 *C.nox_audio_voice_t) {
+	// Mixes the timers of the voice (at 176, reset): of its timers at 16 (their flags of the
+	// updates cleared), at 112 (of none, cleared too) and at 116 (of none), and of the timers of
+	// its channel (at 132): at 88, and at 184 (of none).
+	p := unsafe.Pointer(a3)
+	v1 := ldPtr(p, 132)
+	v2 := unsafe.Add(p, 176)
+	sub_4864A0(v2)
+	sub_486570(v2, unsafe.Add(p, 16))
+	sub_486620(unsafe.Add(p, 16))
+	if ldU32(p, 112) != 0 {
+		sub_486570(v2, ldPtr(p, 112))
+		sub_486620(ldPtr(p, 112))
+	}
+	if v3 := ldPtr(p, 116); v3 != nil {
+		sub_486570(v2, v3)
+	}
+	sub_486570(v2, unsafe.Add(v1, 88))
+	if ldU32(v1, 184) != 0 {
+		sub_486570(v2, ldPtr(v1, 184))
+	}
+}

@@ -360,34 +360,6 @@ int nox_xxx_prepareLightningEffects_4BAB30() {
 // 4BCABD: variable 'v5' is possibly undefined
 // 4BCABD: variable 'v4' is possibly undefined
 
-//----- (004BD280) --------------------------------------------------------
-uint32_t* sub_4BD280(int a1, int a2) {
-	int v2;           // esi
-	uint32_t* result; // eax
-	uint32_t* v4;     // ecx
-	int v5;           // edi
-
-	v2 = a2 + 4;
-	result = calloc(1, a1 * (a2 + 4) + 4);
-	if (result) {
-		v4 = result + 1;
-		*result = result + 1;
-		if (a1 != 1) {
-			v5 = a1 - 1;
-			do {
-				--v5;
-				*v4 = (char*)v4 + v2;
-				v4 = (uint32_t*)((char*)v4 + v2);
-			} while (v5);
-		}
-		*v4 = 0;
-	}
-	return result;
-}
-
-//----- (004BD2D0) --------------------------------------------------------
-void sub_4BD2D0(void* lpMem) { free(lpMem); }
-
 //----- (004BD340) --------------------------------------------------------
 nox_audio_sample_cache_t* sub_4BD340(int a1, int a2, int a3, int a4) {
 	nox_audio_sample_cache_t* v4; // esi
@@ -527,39 +499,6 @@ nox_audio_voice_t* sub_4BD720(nox_audio_channel_t* a1) {
 		sub_4BD7A0(v1);
 	}
 	return 0;
-}
-
-//----- (004BD7A0) --------------------------------------------------------
-void sub_4BD7A0(nox_audio_voice_t* lpMem) {
-	(*(void (**)(void*))((uint32_t)lpMem->field_172 + 8))(lpMem);
-	free(lpMem);
-}
-
-//----- (004BD840) --------------------------------------------------------
-void sub_4BD840(nox_audio_voice_t* a3) {
-	nox_audio_channel_t* v1; // ebp
-	unsigned int* v2;        // edi
-	uint32_t* v3;            // esi
-	int result;              // eax
-
-	v1 = a3->field_132;
-	v2 = a3->field_176;
-	sub_4864A0(a3->field_176);
-	sub_486570(a3->field_176, a3->field_16);
-	sub_486620(a3->field_16);
-	if (a3->field_112) {
-		sub_486570(v2, a3->field_112);
-		sub_486620(a3->field_112);
-	}
-	v3 = a3->field_116;
-	if (v3) {
-		sub_486570(v2, v3);
-	}
-	sub_486570(v2, v1->field_88);
-	result = (int)v1->field_184;
-	if (result) {
-		 sub_486570(v2, v1->field_184);
-	}
 }
 
 //----- (004BDA60) --------------------------------------------------------
