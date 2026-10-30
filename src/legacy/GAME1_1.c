@@ -4276,31 +4276,6 @@ int sub_4264D0() {
 	return sub_428890(getMemI16Ptr(0x5D4594, 739396));
 }
 
-//----- (00427490) --------------------------------------------------------
-nox_playerInfo_journal* nox_xxx_journalEntryAdd_427490(nox_playerInfo* a1p, char* a2, short a3) {
-	nox_playerInfo_journal* result; // eax
-	nox_playerInfo_journal* v4;     // esi
-	nox_playerInfo_journal* v5;     // eax
-
-	result = calloc(1, sizeof(nox_playerInfo_journal));
-	v4 = result;
-	if (result) {
-		memset(result, 0, sizeof(nox_playerInfo_journal));
-		strncpy(result->entry, a2, 0x3Fu);
-		v4->entry[63] = 0;
-		v4->field_3 = a3;
-		v4->prev = 0;
-		v4->next = a1p->field_3644;
-		v5 = a1p->field_3644;
-		if (v5) {
-			v5->prev = v4;
-		}
-		a1p->field_3644 = v4;
-		result = v4;
-	}
-	return result;
-}
-
 //----- (00427500) --------------------------------------------------------
 void nox_xxx_comJournalEntryAdd_427500(nox_object_t* a1p, char* a2, short a3) {
 	int a1 = a1p;

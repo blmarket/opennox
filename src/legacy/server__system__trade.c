@@ -156,43 +156,6 @@ int sub_50FD60(nox_trade_item_t* a1, int a2) {
 	return 1;
 }
 
-//----- (00510320) --------------------------------------------------------
-void sub_510320(int a1, nox_trade_session_t* a2) {
-	int v2;      // ecx
-	uint8_t* v3; // ebp
-	int v4;      // eax
-	int v5;      // esi
-	char v6;     // cl
-	int v7;      // edx
-	int v8;      // eax
-
-	if (a1 && a2) {
-		v2 = a2->player1;
-		if (*(uint8_t*)(v2 + 8) & 4) {
-			v2 = a2->player2;
-		}
-		v3 = *(uint8_t**)(v2 + 692);
-		v4 = nox_xxx_getSomeShopData_5103A0(a2, a1);
-		if (v4 != -1) {
-			v5 = (int)&v3[28 * v4];
-			v6 = v3[28 * v4 + 8] - 1;
-			*(uint8_t*)(v5 + 8) = v6;
-			if (!v6) {
-				v7 = v4;
-				if (v4 < (unsigned char)*v3 - 1) {
-					v8 = v5 + 4;
-					do {
-						++v7;
-						memcpy((void*)v8, (const void*)(v8 + 28), 0x1Cu);
-						v8 += 28;
-					} while (v7 < (unsigned char)*v3 - 1);
-				}
-				--*v3;
-			}
-		}
-	}
-}
-
 //----- (0050EF10) --------------------------------------------------------
 nox_trade_session_t* nox_xxx_servShopStart_50EF10_trade(int a1, int a2) {
 	int v2;           // edx

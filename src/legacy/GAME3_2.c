@@ -4194,43 +4194,6 @@ void nox_xxx_effectRegeneration_4E01D0(int a1, int a2) {
 	}
 }
 
-//----- (004E02C0) --------------------------------------------------------
-void nox_xxx_attribContinualReplen_4E02C0(int a1, uint32_t* a2) {
-	int v2;           // eax
-	int v3;           // ecx
-	unsigned char v4; // dl
-	unsigned char v5; // al
-	int v6;           // esi
-	int v7;           // edx
-	int v8;           // ecx
-
-	if (a2) {
-		if (!(gameFrame() % *(uint32_t*)(a1 + 108))) {
-			v2 = a2[2];
-			v3 = a2[184];
-			if (v2 & 0x1000) {
-				v4 = *(uint8_t*)(v3 + 108);
-				v5 = *(uint8_t*)(v3 + 109);
-				v6 = v4++;
-				*(uint8_t*)(v3 + 108) = v4;
-				if (v4 > v5) {
-					*(uint8_t*)(v3 + 108) = v5;
-				}
-				v7 = *(unsigned char*)(v3 + 108);
-				if (v6 != v7) {
-					v8 = a2[123];
-					if (v8) {
-						if (*(uint8_t*)(v8 + 8) & 4) {
-							nox_xxx_netReportCharges_4D82B0(
-								*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(v8 + 748) + 276) + 2064), a2, v7, v5);
-						}
-					}
-				}
-			}
-		}
-	}
-}
-
 //----- (004E0370) --------------------------------------------------------
 float* sub_4E0370(int a1, int a2, int a3, int a4, int a5, float* a6) {
 	float* result; // eax
