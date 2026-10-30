@@ -471,43 +471,6 @@ void nox_xxx_lightningSpellTrapEffect_530020(int a1, int a2) {
 	}
 }
 
-//----- (00530100) --------------------------------------------------------
-char sub_530100(uint32_t* a1) {
-	int v1; // eax
-	int v2; // esi
-	int v3; // eax
-	int v4; // esi
-	int v5; // edi
-	int v6; // edi
-
-	v1 = a1[27];
-	if (v1) {
-		do {
-			v2 = *(uint32_t*)(v1 + 116);
-			sub_4FE980(v1);
-			v1 = v2;
-		} while (v2);
-	}
-	v3 = a1[26];
-	a1[27] = 0;
-	if (v3) {
-		do {
-			v4 = *(uint32_t*)(v3 + 116);
-			sub_4FE980(v3);
-			v3 = v4;
-		} while (v4);
-	}
-	a1[26] = 0;
-	v5 = a1[18];
-	if (v5) {
-		v6 = *(uint32_t*)(v5 + 736);
-		v3 = *(uint32_t*)(v6 + 96);
-		LOBYTE(v3) = v3 & 0xFB;
-		*(uint32_t*)(v6 + 96) = v3;
-	}
-	return v3;
-}
-
 //----- (00530160) --------------------------------------------------------
 int nox_xxx_spellTagCreature_530160(uint32_t* a1) {
 	int v1;       // eax
