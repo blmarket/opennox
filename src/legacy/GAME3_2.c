@@ -1071,46 +1071,6 @@ int nox_xxx_servResetPlayers_4D23C0() {
 	return 1;
 }
 
-//----- (004D3050) --------------------------------------------------------
-char* nox_xxx_netReportAllLatency_4D3050() {
-	char* result; // eax
-	bool v1;      // zf
-	int i;        // esi
-	char v3[5];   // [esp+0h] [ebp-8h]
-
-	v3[0] = -41;
-	if (!dword_5d4594_1548700 || (result = nox_common_playerInfoGetNext_416EE0(*(int*)&dword_5d4594_1548700),
-								  (dword_5d4594_1548700 = result) == 0)) {
-		result = nox_common_playerInfoGetFirst_416EA0();
-		dword_5d4594_1548700 = result;
-	}
-	if (result) {
-		for (int k = 0; result[2064] != 31 && k < 32; k++) {
-			v1 = sub_554240((unsigned char)result[2064]) == 0;
-			result = *(char**)&dword_5d4594_1548700;
-			if (!v1) {
-				break;
-			}
-			result = nox_common_playerInfoGetNext_416EE0(*(int*)&dword_5d4594_1548700);
-			dword_5d4594_1548700 = result;
-			if (!result) {
-				result = nox_common_playerInfoGetFirst_416EA0();
-				dword_5d4594_1548700 = result;
-			}
-		}
-		if (result) {
-			*(uint16_t*)&v3[1] = *((uint16_t*)result + 1030);
-			*(uint16_t*)&v3[3] = sub_554240((unsigned char)result[2064]);
-			result = nox_common_playerInfoGetFirst_416EA0();
-			for (i = (int)result; result; i = (int)result) {
-				nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(i + 2064), 1, v3, 5);
-				result = nox_common_playerInfoGetNext_416EE0(i);
-			}
-		}
-	}
-	return result;
-}
-
 //----- (004D39F0) --------------------------------------------------------
 int sub_4D39F0(const char* a3) {
 	unsigned int v1;    // ecx
