@@ -282,7 +282,7 @@ func Sub_4DF3C0(p *server.Player) {
 }
 
 func Sub_40AA70(p *server.Player) int {
-	return int(C.sub_40AA70((*nox_playerInfo)(p.C())))
+	return int(sub_40AA70((*nox_playerInfo)(p.C())))
 }
 
 func Nox_xxx_netReportPlayerStatus_417630(p *server.Player) {
