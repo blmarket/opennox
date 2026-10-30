@@ -6294,20 +6294,6 @@ int nox_xxx_mapGenOrientObj_527C60(int a1, int a2) {
 
 //----- (00527DB0) --------------------------------------------------------
 void* nox_objectTypeGetXfer(char* id);
-int nox_xxx_mapGenFinishSpellbook_527DB0(int a1, char a2) {
-	char* v3; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	v3 = (char*)nox_xxx_getUnitName_4E39D0(a1);
-	if (nox_objectTypeGetXfer(v3) != nox_xxx_XFerSpellReward_4F5F30) {
-		return 0;
-	}
-	**(uint8_t**)(a1 + 736) = a2;
-	return 1;
-}
-
 //----- (00527E50) --------------------------------------------------------
 int nox_xxx_netUpdateObjectSpecial_527E50(nox_object_t* a1p, nox_object_t* a2p) {
 	int a1 = a1p;

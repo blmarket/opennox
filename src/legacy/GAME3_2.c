@@ -4136,24 +4136,6 @@ void nox_xxx_sympathyEffect_4E08E0(int a1, int a2, int a3, int a4, int* a5) {
 	}
 }
 
-//----- (004E0960) --------------------------------------------------------
-int nox_xxx_itemCheckReadinessEffect_4E0960(int a1) {
-	int v1; // esi
-	int v2; // edx
-	int i;  // ecx
-
-	v1 = *(uint32_t*)(a1 + 692);
-	if (!a1 || !(*(uint32_t*)(a1 + 8) & 0x13001000)) {
-		return 0;
-	}
-	v2 = 2;
-	for (i = v1 + 8; !*(uint32_t*)i || *(int (**)())(*(uint32_t*)i + 40) != nullsub_22; i += 4) {
-		if (++v2 >= 4) {
-			return 0;
-		}
-	}
-	return *(uint32_t*)(*(uint32_t*)(v1 + 4 * v2) + 48);
-}
 // 4E0950: using guessed type void nullsub_22();
 
 //----- (004E09B0) --------------------------------------------------------

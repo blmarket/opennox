@@ -98,23 +98,6 @@ float* nox_xxx_mapgen_522AD0(float* a1, int a2) {
 
 //----- (00527D50) --------------------------------------------------------
 void* nox_objectTypeGetXfer(char* id);
-int sub_527D50(int a1, char* a2) {
-	char* v3; // eax
-
-	if (!a1) {
-		return 0;
-	}
-	if (!a2) {
-		return 0;
-	}
-	v3 = (char*)nox_xxx_getUnitName_4E39D0(a1);
-	if (nox_objectTypeGetXfer(v3) != nox_xxx_XFerExit_4F4B90) {
-		return 0;
-	}
-	strncpy(*(char**)(a1 + 700), a2, 0x50u);
-	return 1;
-}
-
 //----- (00522A40) --------------------------------------------------------
 int nox_xxx_mapGenMakeExit_522A40(int a1) {
 	if (!*(uint32_t*)(a1 + 472)) {

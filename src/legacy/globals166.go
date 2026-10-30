@@ -1,0 +1,63 @@
+package legacy
+
+/*
+#include "defs.h"
+int nox_xxx_XFerExit_4F4B90(int a1);
+int nox_xxx_XFerSpellReward_4F5F30(int* a1);
+void nullsub_22();
+*/
+import "C"
+import (
+	"unsafe"
+)
+
+// Functions of the readinesses of the items, and the spellbooks and the exits of the maps
+// generated, ported to Go. They keep their C names and signatures, for the C code that calls them.
+
+//export nox_xxx_itemCheckReadinessEffect_4E0960
+func nox_xxx_itemCheckReadinessEffect_4E0960(a1 C.int) C.int {
+	// The value (at 48) of the first modifier of the readiness (of its function at 40) of the
+	// third and fourth ones of the data (at 692) of the item a1 (of the class 0x13001000), or 0.
+	p := intPtr(a1)
+	// (The C code reads the data before the check of the item.)
+	v1 := ldPtr(p, 692)
+	if p == nil || ldU32(p, 8)&0x13001000 == 0 {
+		return 0
+	}
+	for v2 := 2; v2 < 4; v2++ {
+		if m := ldPtr(v1, 4*v2); m != nil && ldPtr(m, 40) == unsafe.Pointer(C.nullsub_22) {
+			return C.int(ldU32(m, 48))
+		}
+	}
+	return 0
+}
+
+//export nox_xxx_mapGenFinishSpellbook_527DB0
+func nox_xxx_mapGenFinishSpellbook_527DB0(a1 C.int, a2 C.char) C.int {
+	// Sets the spell a2 (at 0 of the data at 736) of the spellbook a1 (of the xfer of the rewards
+	// of the spells). Whether set.
+	p := intPtr(a1)
+	if p == nil {
+		return 0
+	}
+	if nox_objectTypeGetXfer(nox_xxx_getUnitName_4E39D0((*nox_object_t)(p))) != unsafe.Pointer(C.nox_xxx_XFerSpellReward_4F5F30) {
+		return 0
+	}
+	*(*C.char)(ldPtr(p, 736)) = a2
+	return 1
+}
+
+//export sub_527D50
+func sub_527D50(a1 C.int, a2 *C.char) C.int {
+	// Sets the name a2 (of 0x50 bytes at most, at 700) of the exit a1 (of the xfer of the exits).
+	// Whether set.
+	p := intPtr(a1)
+	if p == nil || a2 == nil {
+		return 0
+	}
+	if nox_objectTypeGetXfer(nox_xxx_getUnitName_4E39D0((*nox_object_t)(p))) != unsafe.Pointer(C.nox_xxx_XFerExit_4F4B90) {
+		return 0
+	}
+	C.strncpy((*C.char)(ldPtr(p, 700)), a2, 0x50)
+	return 1
+}
