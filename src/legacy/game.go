@@ -452,7 +452,7 @@ func Sub_426060() {
 	C.sub_426060()
 }
 func Sub_455C30() int {
-	return int(C.sub_455C30())
+	return int(sub_455C30())
 }
 func Sub_456070() int {
 	return int(C.sub_456070())
@@ -494,7 +494,7 @@ func Sub_4BFC90() int {
 	return int(C.sub_4BFC90())
 }
 func Nox_gui_itemAmount_init_4BFEF0() int {
-	return int(C.nox_gui_itemAmount_init_4BFEF0())
+	return int(nox_gui_itemAmount_init_4BFEF0())
 }
 func Sub_4799A0() int {
 	return int(C.sub_4799A0())

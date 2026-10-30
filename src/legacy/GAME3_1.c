@@ -1638,37 +1638,6 @@ int sub_4BFE40() {
 	return 1;
 }
 
-//----- (004BFEF0) --------------------------------------------------------
-int nox_gui_itemAmount_init_4BFEF0() {
-	dword_5d4594_1319264 = 0;
-	nox_gui_itemAmount_dialog_1319228 = nox_new_window_from_file("MultMove.wnd", sub_4C01C0);
-	if (!nox_gui_itemAmount_dialog_1319228) {
-		return 0;
-	}
-	nox_window_set_all_funcs(nox_gui_itemAmount_dialog_1319228, sub_4BFDD0, sub_4C0030, 0);
-	dword_5d4594_1319232 = nox_xxx_wndGetChildByID_46B0C0(nox_gui_itemAmount_dialog_1319228, 3601);
-	dword_5d4594_1319236 = nox_xxx_wndGetChildByID_46B0C0(nox_gui_itemAmount_dialog_1319228, 3607);
-	nox_window_set_hidden(nox_gui_itemAmount_dialog_1319228, 1);
-	nox_xxx_wnd_46ABB0(nox_gui_itemAmount_dialog_1319228, 0);
-	*getMemU32Ptr(0x5D4594, 1319108) = 0;
-	*getMemU32Ptr(0x5D4594, 1319112) = 0;
-	*getMemU32Ptr(0x5D4594, 1319116) = nox_win_width;
-	*getMemU32Ptr(0x5D4594, 1319120) = nox_win_height;
-	*getMemU32Ptr(0x5D4594, 1319140) = nox_win_width;
-	*getMemU32Ptr(0x5D4594, 1319144) = nox_win_height;
-	*getMemU32Ptr(0x5D4594, 1319124) = 0;
-	*getMemU32Ptr(0x5D4594, 1319128) = 0;
-	*getMemU32Ptr(0x5D4594, 1319196) = nox_xxx_gLoadImg_42F970("MultiMoveBase");
-	*getMemU32Ptr(0x5D4594, 1319200) = nox_xxx_gLoadImg_42F970("MultiMoveUpLit");
-	*getMemU32Ptr(0x5D4594, 1319204) = nox_xxx_gLoadImg_42F970("MultiMoveDownLit");
-	*getMemU32Ptr(0x5D4594, 1319208) = nox_xxx_gLoadImg_42F970("MultiMoveYesPressed");
-	*getMemU32Ptr(0x5D4594, 1319212) = nox_xxx_gLoadImg_42F970("MultiMoveNoPressed");
-	*getMemU32Ptr(0x5D4594, 1319216) = nox_xxx_gLoadImg_42F970("MultiMoveBaseNoTag");
-	*getMemU32Ptr(0x5D4594, 1319220) = nox_xxx_gLoadImg_42F970("MultiMoveYesPressedNoTag");
-	*getMemU32Ptr(0x5D4594, 1319224) = nox_xxx_gLoadImg_42F970("MultiMoveNoPressedNoTag");
-	return 1;
-}
-
 //----- (004C0030) --------------------------------------------------------
 int sub_4C0030(int a1) {
 	int v1; // ecx
