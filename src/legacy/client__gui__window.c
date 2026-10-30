@@ -14,14 +14,6 @@ void nox_client_drawSetColor_434460(int a1);
 void nox_client_drawRectFilledOpaque_49CE30(int xLeft, int yTop, int a3, int a4);
 nox_video_bag_image_t* nox_xxx_gLoadImg_42F970(const char* a1);
 
-//----- (0046ACE0) --------------------------------------------------------
-void sub_46ACE0(unsigned int* a1, int a2, int a3, int a4) {
-	for (int i = a2; i <= a3; i++) {
-		unsigned int* v5 = nox_xxx_wndGetChildByID_46B0C0(a1, i);
-		nox_window_set_hidden((int)v5, a4);
-	}
-}
-
 //----- (0046AB20) --------------------------------------------------------
 int sub_46AB20(unsigned int* a1, int a2, int a3) {
 	int v4; // esi

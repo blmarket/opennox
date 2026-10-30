@@ -1175,14 +1175,6 @@ int nox_xxx_clientKeyEquip_465C30(int a1, int a2) {
 	return sub_4649B0(*getMemIntPtr(0x5D4594, 1049848), a1, a2);
 }
 
-//----- (00465CA0) --------------------------------------------------------
-int sub_465CA0() {
-	nox_window_set_hidden(*(int*)&dword_5d4594_1062476, 0);
-	dword_5d4594_1049864 = 5;
-	nox_client_setCursorType_477610(6);
-	return nox_xxx_wndSetCaptureMain_46ADC0(*(int*)&dword_5d4594_1062456);
-}
-
 //----- (00465CD0) --------------------------------------------------------
 void sub_465CD0(uint32_t* a1, int a2, int a3, int a4) {
 	int v4;   // edi

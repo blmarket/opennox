@@ -422,7 +422,7 @@ func Sub_455C10() {
 	C.sub_455C10()
 }
 func Sub_456050() {
-	C.sub_456050()
+	sub_456050()
 }
 func Nox_xxx_mapFindCrown_4CFC30() {
 	nox_xxx_mapFindCrown_4CFC30()
