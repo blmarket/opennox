@@ -116,41 +116,6 @@ int sub_5098A0() {
 	return result;
 }
 
-//----- (005099B0) --------------------------------------------------------
-int sub_5099B0() {
-	int v0;     // edi
-	int v1;     // ebx
-	int v2;     // esi
-	char* i;    // eax
-	int v4;     // ecx
-	int result; // eax
-
-	v0 = 0;
-	v1 = 0;
-	v2 = -1;
-	for (i = nox_server_teamFirst_418B10(); i; i = nox_server_teamNext_418B60((int)i)) {
-		v4 = *((uint32_t*)i + 13);
-		if (v4 >= v2) {
-			v1 = v4 == v2 && v0;
-			v2 = *((uint32_t*)i + 13);
-			v0 = (int)i;
-		}
-	}
-	nox_xxx_setGameFlags_40A4D0(8);
-	if (!v0 || v1) {
-		if (nox_common_gameFlags_check_40A5C0(64)) {
-			result = nox_xxx_netFlagballWinner_4D8C40(0);
-		} else {
-			result = nox_xxx_netFlagWinner_4D8C40_4D8C80(0, 1);
-		}
-	} else if (nox_common_gameFlags_check_40A5C0(64)) {
-		result = nox_xxx_netFlagballWinner_4D8C40(v0);
-	} else {
-		result = nox_xxx_netFlagWinner_4D8C40_4D8C80(v0, 1);
-	}
-	return result;
-}
-
 //----- (00509A60) --------------------------------------------------------
 void nox_server_checkVictory_509A60() {
 	if (nox_common_gameFlags_check_40A5C0(1024)) {

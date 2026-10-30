@@ -422,7 +422,7 @@ func Sub_4951C0() {
 	sub_4951C0()
 }
 func Nox_xxx_netGameSettings_4DEF00() {
-	C.nox_xxx_netGameSettings_4DEF00()
+	nox_xxx_netGameSettings_4DEF00()
 }
 func Nox_server_gameUnsetMapLoad_40A690() {
 	nox_server_gameUnsetMapLoad_40A690()

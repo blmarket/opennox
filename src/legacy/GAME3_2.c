@@ -3461,33 +3461,6 @@ void nox_xxx_playerForceDisconnect_4DE7C0(int ind) {
 	}
 }
 
-//----- (004DEF00) --------------------------------------------------------
-int nox_xxx_netGameSettings_4DEF00() {
-	char* v0;    // ebx
-	char v2[20]; // [esp+Ch] [ebp-48h]
-	char v3[49]; // [esp+20h] [ebp-34h]
-
-	v0 = nox_xxx_cliGamedataGet_416590(0);
-	v2[0] = -81;
-	*(uint32_t*)&v2[1] = gameFrame();
-	*(uint32_t*)&v2[9] = nox_common_gameFlags_getVal_40A5B0() & 0x7FFF0;
-	*(uint32_t*)&v2[13] = nox_xxx_getServerSubFlags_409E60();
-	*(uint32_t*)&v2[5] = NOX_CLIENT_VERS_CODE;
-	v2[17] = nox_xxx_servGetPlrLimit_409FA0();
-	v2[18] = nox_xxx_servGamedataGet_40A020(*((uint16_t*)v0 + 26));
-	v2[19] = sub_40A180(*((uint16_t*)v0 + 26));
-	v3[0] = -80;
-	strcpy(&v3[1], nox_xxx_serverOptionsGetServername_40A4C0());
-	memcpy(&v3[17], v0 + 24, 0x1Cu);
-	if (sub_40A220() && (sub_40A300() || sub_40A180(*((uint16_t*)v0 + 26)))) {
-		*(uint32_t*)&v3[45] = sub_40A230();
-	} else {
-		*(uint32_t*)&v3[45] = 0;
-	}
-	nox_xxx_netSendPacket1_4E5390(159, (int)v2, 20, 0, 0);
-	return nox_xxx_netSendPacket1_4E5390(159, (int)v3, 49, 0, 0);
-}
-
 //----- (004DF020) --------------------------------------------------------
 char* sub_4DF020() {
 	char* result;      // eax
