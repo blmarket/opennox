@@ -8280,58 +8280,6 @@ int sub_4F2C30(int a1) {
 	return nox_xxx_inventoryCountObjects_4E7D30(a1, *getMemIntPtr(0x5D4594, 1568404)) <= v1;
 }
 
-//----- (004F2EF0) --------------------------------------------------------
-int sub_4F2EF0(int a1) {
-	int v1;            // eax
-	int v2;            // edi
-	unsigned char* v3; // ecx
-	int* v4;           // eax
-	unsigned char* v5; // edx
-	int v6;            // ecx
-	int* v7;           // eax
-	int v8;            // ecx
-
-	v1 = *getMemU32Ptr(0x587000, 207796);
-	v2 = 0;
-	if (*getMemU32Ptr(0x587000, 207796)) {
-		v3 = getMemAt(0x587000, 207796);
-		while (v1 != a1 || !*((uint32_t*)v3 + 1)) {
-			v1 = *((uint32_t*)v3 + 3);
-			v3 += 12;
-			if (!v1) {
-				goto LABEL_8;
-			}
-		}
-		v2 = 1;
-	}
-LABEL_8:
-	v4 = *(int**)getMemAt(0x587000, 207032);
-	v5 = getMemAt(0x587000, 207032);
-	if (*getMemU32Ptr(0x587000, 207032)) {
-		do {
-			v6 = *v4;
-			v7 = v4 + 1;
-			if (v6) {
-				while (1) {
-					v8 = *v7;
-					if (*v7 == a1) {
-						break;
-					}
-					++v7;
-					if (!v8) {
-						goto LABEL_14;
-					}
-				}
-				v2 = 1;
-			}
-		LABEL_14:
-			v4 = (int*)*((uint32_t*)v5 + 1);
-			v5 += 4;
-		} while (v4);
-	}
-	return v2 != 0;
-}
-
 //----- (004F2F70) --------------------------------------------------------
 int nox_xxx_playerTryEquip_4F2F70(nox_object_t* a1, nox_object_t* item) {
 	int result; // eax
