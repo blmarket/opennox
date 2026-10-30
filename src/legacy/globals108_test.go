@@ -22,11 +22,11 @@ func TestSpellCheckMana(t *testing.T) {
 			noxflags.UnsetEngine(noxflags.EngineGodMode)
 		}
 	})
-	// (Of the spells of costs of their defs, but of the traps: below 75 and past 114, and of the
-	// invalid ids, of none.)
-	defIDs := []spell.ID{1, 2, 74, 115, 136}
+	// (Of the spells of costs of their defs, below 75 and past 114, but of the traps (of the
+	// balance, of none in the tests), and of the invalid ids, of none.)
+	defIDs := []spell.ID{1, 2, 74, 115, 136, spell.SPELL_LIGHTNING, spell.SPELL_CHAIN_LIGHTNING, spell.SPELL_MANA_BOMB}
 	defs := setTestSpells(t, s, defIDs...)
-	ids := []uint32{1, 2, 74, 115, 136, 75, 76, 90, 114, 0, 0xFFFFFFFF, 137, 0x80000000}
+	ids := []uint32{1, 2, 74, 115, 136, 24, 43, 56, 75, 76, 90, 114, 0, 0xFFFFFFFF, 137, 0x80000000}
 	var res []any
 	for seed := uint64(0); seed < 3000; seed++ {
 		r := newTestRand(seed)
@@ -59,5 +59,5 @@ func TestSpellCheckMana(t *testing.T) {
 		n := int32([]int{-1, 0, 1, 2, 3, 5, 8}[r.IntN(7)])
 		res = append(res, ctest_nox_xxx_spellCheckSmth_4FCEF0(int32(uintptr(p1)), p2, n))
 	}
-	require.Equal(t, "ff22470d3959707b1edaa974ec48cca895e99ac4", hashResults(res...))
+	require.Equal(t, "bd5d88dfca836587d6f54b47f5d669a6c9a72ebb", hashResults(res...))
 }
