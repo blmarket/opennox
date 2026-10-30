@@ -73,7 +73,7 @@ func TestNetListMessages(t *testing.T) {
 			ret = ctest_nox_xxx_destroyEveryChatMB_528D60()
 		case 1:
 			// (Of the kind 0 of the host only, for the flag 1: of no lists of the others.)
-			a1 := int32([]uint32{0, 1, 3, 31, 255, 0x80, 0x81}[r.IntN(7)])
+			a1 := int32([]uint32{0, 1, 3, 31, 255, 0x80, 0x81, 256}[r.IntN(8)])
 			if noxflags.HasGame(1) {
 				a1 = 31
 			}
@@ -89,7 +89,7 @@ func TestNetListMessages(t *testing.T) {
 				a1 = units[r.IntN(len(units))]
 			} else {
 				a1 = newObject(t)
-				a1.set32(8, []uint32{0, 2}[r.IntN(2)])
+				a1.set32(8, []uint32{0, 2, 1}[r.IntN(3)])
 			}
 			msg := newCmem(t, 64)
 			for i := range msg {
@@ -110,5 +110,5 @@ func TestNetListMessages(t *testing.T) {
 			s.Players.SetXxx((*server.Object)(u.ptr(0)), 0)
 		}
 	}
-	require.Equal(t, "c273f5bdff18977f6ae2cb0656590843dc93e642", hashResults(res...))
+	require.Equal(t, "1b115e2bef455b20cee65d73e1610c87fdef1544", hashResults(res...))
 }
