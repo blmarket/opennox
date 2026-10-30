@@ -52,7 +52,7 @@ func TestSpellClassCaptureMagic(t *testing.T) {
 			res = append(res, ctest_nox_xxx_playerCheckSpellClass_57AEA0(int32([]int{0, 1, 2, 3}[r.IntN(4)]), id))
 			continue
 		}
-		setGameFlags(t, noxflags.GameFlag([]uint32{0, 16, 32, 64, 48, r.Uint32() & 0x70}[r.IntN(6)]))
+		setGameFlags(t, noxflags.GameFlag([]uint32{0, 16, 32, 64, 48, 1, 17, 65, r.Uint32() & 0x71}[r.IntN(9)]))
 		if r.IntN(3) == 0 {
 			names.set32(0, 0)
 			names.set32(4, 0)
@@ -86,5 +86,5 @@ func TestSpellClassCaptureMagic(t *testing.T) {
 		}
 		res = append(res, ctest_nox_xxx_gameCaptureMagic_4FDC10(id, p), names.u32(0) == uint32(inds[1]), names.u32(4) == uint32(inds[2]))
 	}
-	require.Equal(t, "f81736c1449971034ba6cb9d8f156f7b221e4a4b", hashResults(res...))
+	require.Equal(t, "2dc82da7b847d4d23996072ebecaa322f0063d57", hashResults(res...))
 }
