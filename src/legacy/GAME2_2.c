@@ -1193,20 +1193,6 @@ int sub_479820(int a1, short a2) {
 
 // 4798B5: variable 'v1' is possibly undefined
 
-//----- (00479950) --------------------------------------------------------
-int sub_479950() {
-	void* v2; // [esp+0h] [ebp-4h]
-
-	if (wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_1123524) == 1) {
-		return 0;
-	}
-	*getMemU8Ptr(0x5D4594, 1123516) = 0;
-	LOWORD(v2) = 720;
-	BYTE2(v2) = 0;
-	nox_netlist_addToMsgListCli_40EBC0(31, 0, &v2, 3);
-	return 1;
-}
-
 //----- (004799A0) --------------------------------------------------------
 int sub_4799A0() {
 	int result;    // eax

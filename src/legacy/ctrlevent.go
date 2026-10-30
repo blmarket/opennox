@@ -66,11 +66,11 @@ func Nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
 }
 
 func Nox_xxx_clientTrade_42E850(dr *client.Drawable) {
-	C.nox_xxx_clientTrade_42E850((*nox_drawable)(dr.C()))
+	nox_xxx_clientTrade_42E850((*nox_drawable)(dr.C()))
 }
 
 func Nox_xxx_clientTalk_42E7B0(dr *client.Drawable) {
-	C.nox_xxx_clientTalk_42E7B0((*nox_drawable)(dr.C()))
+	nox_xxx_clientTalk_42E7B0((*nox_drawable)(dr.C()))
 }
 
 func Nox_xxx_clientCollideOrUse_42E810(dr *client.Drawable) {

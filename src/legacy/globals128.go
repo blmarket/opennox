@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-extern uint32_t dword_8531A0_2576;
 extern uint32_t dword_5d4594_1098624;
 */
 import "C"
@@ -37,7 +36,7 @@ func nox_xxx_clientCollideOrUse_42E810(a1p *nox_drawable) {
 	if a1p == nil {
 		return
 	}
-	if pi := C.dword_8531A0_2576; pi == 0 || ldU8(intPtr(C.int(pi)), 3680)&3 == 0 {
+	if clientFree() {
 		clientList(withCode([]byte{123}, uint16(nox_xxx_netGetUnitCodeCli_578B00(C.int(uintptr(unsafe.Pointer(a1p)))))))
 	}
 }

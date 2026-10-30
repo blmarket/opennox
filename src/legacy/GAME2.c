@@ -4899,50 +4899,6 @@ void nox_client_invokeSpellSlot_45DA50(int a1) {
 	}
 }
 
-//----- (0045DAF0) --------------------------------------------------------
-int nox_xxx_clientSendAbil_45DAF0(int a1) {
-	int result; // eax
-	short v3;   // [esp+0h] [ebp-2h]
-
-	result = nox_xxx_guiCursor_477600();
-	if (!result) {
-		result = a1;
-		if (a1) {
-			HIBYTE(v3) = a1;
-			LOBYTE(v3) = 122;
-			result = nox_netlist_addToMsgListCli_40EBC0(31, 0, &v3, 2);
-		}
-	}
-	return result;
-}
-
-//----- (0045DB20) --------------------------------------------------------
-int nox_xxx_clientSendSpell_45DB20(char* a1, int a2, char a3) {
-	int result;  // eax
-	int v4;      // ecx
-	char* v5;    // eax
-	char v6[22]; // [esp+0h] [ebp-18h]
-
-	result = nox_xxx_guiCursor_477600();
-	if (!result && *(uint32_t*)a1) {
-		v4 = 0;
-		v6[0] = 121;
-		v5 = &v6[1];
-		do {
-			if (v4 >= a2) {
-				*(uint32_t*)v5 = 0;
-			} else {
-				*(uint32_t*)v5 = *(uint32_t*)&v5[a1 - &v6[1]];
-			}
-			++v4;
-			v5 += 4;
-		} while (v4 < 5);
-		v6[21] = a3;
-		result = nox_netlist_addToMsgListCli_40EBC0(31, 0, v6, 22);
-	}
-	return result;
-}
-
 //----- (0045DBB0) --------------------------------------------------------
 void nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
 	if (*getMemU32Ptr(0x5D4594, 1047916)) {
