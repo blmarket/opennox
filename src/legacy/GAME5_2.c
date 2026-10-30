@@ -384,37 +384,6 @@ uint32_t* sub_56FA40(int a1, float a2) {
 
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
-//----- (0056FB60) --------------------------------------------------------
-int sub_56FB60(nox_object_t* item) {
-	int result; // eax
-	int v2;     // ebx
-	int v3;     // ebx
-	int v4;     // ebx
-	int* v5;    // edi
-	int v6;     // eax
-	int* v7;    // eax
-
-	result = 0;
-	if (item) {
-		v2 = sub_4E4C00(item);
-		v3 = (unsigned short)nox_xxx_unitGetHP_4EE780(item) ^ v2;
-		v4 = sub_4E4C10(item) ^ v3;
-		v5 = (int*)nox_object_getInitData_4E4C30(item);
-		v6 = sub_4E4C50(item);
-		if (v5 && v6 > 0) {
-			v4 ^= nox_xxx_protectionStringCRC_56FAC0(v5, v6);
-		}
-		v7 = (int*)sub_4E4C80(item);
-		if (v7) {
-			if (strlen((const char*)v7)) {
-				v4 ^= nox_xxx_protectionStringCRC_56FAC0(v7, strlen((const char*)v7));
-			}
-		}
-		result = v4;
-	}
-	return result;
-}
-
 //----- (0056FBF0) --------------------------------------------------------
 int nox_xxx_protect_56FBF0(int a1, nox_object_t* item) {
 	int result;   // eax

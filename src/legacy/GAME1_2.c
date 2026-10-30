@@ -313,34 +313,6 @@ void* sub_4282F0(int a1, int a2, size_t a3) {
 	return result;
 }
 
-//----- (00428540) --------------------------------------------------------
-unsigned int sub_428540(int a1, char* a2, int a3) {
-	unsigned int result; // eax
-	char* v4;            // ecx
-	char v5;             // bl
-
-	if (*(uint32_t*)(a1 + 636)) {
-		free(*(void**)(a1 + 636));
-		*(uint32_t*)(a1 + 636) = 0;
-	}
-	*(uint32_t*)(a1 + 636) = calloc(a3, 2);
-	result = 0;
-	if (2 * a3) {
-		v4 = a2;
-		do {
-			v5 = *v4;
-			v4 += 2;
-			*(uint8_t*)(result + *(uint32_t*)(a1 + 636)) = v5;
-			*(uint8_t*)(result + *(uint32_t*)(a1 + 636) + 1) = *(v4 - 1);
-			result += 2;
-		} while (result < 2 * a3);
-		*getMemU32Ptr(0x5D4594, 741308) = a3;
-	} else {
-		*getMemU32Ptr(0x5D4594, 741308) = a3;
-	}
-	return result;
-}
-
 //----- (004285C0) --------------------------------------------------------
 char* sub_4285C0(short* a1) {
 	char* result;    // eax
