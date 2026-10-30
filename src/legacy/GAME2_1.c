@@ -277,14 +277,6 @@ int sub_4615C0() {
 	return array_5D4594_1049872[8];
 }
 
-//----- (00461630) --------------------------------------------------------
-int nox_xxx_send2ServInvenFail_461630(short a1) {
-	char v3[3]; // [esp+0h] [ebp-4h]
-	v3[0] = -15;
-	*(uint16_t*)&v3[1] = a1;
-	return nox_xxx_netClientSend2_4E53C0(31, v3, 3, 0, 0);
-}
-
 //----- (00461970) --------------------------------------------------------
 int* sub_461970(int a1, int a2) {
 	int* v2; // edx
@@ -559,14 +551,6 @@ int sub_461F90(int a1) {
 			return 0;
 		}
 	}
-}
-
-//----- (004623B0) --------------------------------------------------------
-int nox_xxx_clientEquip_4623B0(int a1) {
-	char v3[3]; // [esp+0h] [ebp-4h]
-	v3[0] = 117;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeCli_578B00(a1);
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 3);
 }
 
 //----- (004624D0) --------------------------------------------------------
@@ -1117,14 +1101,6 @@ int sub_464770(int a1, int a2, unsigned int a3) {
 	return result;
 }
 
-//----- (00464B70) --------------------------------------------------------
-int nox_xxx_clientDequip_464B70(int a1) {
-	char v3[3]; // [esp+0h] [ebp-4h]
-	v3[0] = 118;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeCli_578B00(a1);
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 3);
-}
-
 // 464C71: variable 'v4' is possibly undefined
 // 464C8B: variable 'v5' is possibly undefined
 // 464CD6: variable 'v6' is possibly undefined
@@ -1144,16 +1120,6 @@ int nox_xxx_clientDequip_464B70(int a1) {
 // 46535F: variable 'v36' is possibly undefined
 // 4653B8: variable 'v37' is possibly undefined
 
-//----- (004657B0) --------------------------------------------------------
-int nox_xxx_trade_4657B0(short a1) {
-	char v2[4]; // [esp+0h] [ebp-4h]
-
-	v2[0] = -55;
-	v2[1] = 30;
-	*(uint16_t*)&v2[2] = a1;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
-}
-
 //----- (004657E0) --------------------------------------------------------
 char nox_xxx_clientTradeMB_4657E0(uint32_t* a1) {
 	int v1; // eax
@@ -1170,16 +1136,6 @@ char nox_xxx_clientTradeMB_4657E0(uint32_t* a1) {
 	return v1;
 }
 // 4657F5: variable 'v1' is possibly undefined
-
-//----- (00465870) --------------------------------------------------------
-int nox_xxx_clientTrade_465870(short a1) {
-	char v2[4]; // [esp+0h] [ebp-4h]
-
-	v2[0] = -55;
-	v2[1] = 28;
-	*(uint16_t*)&v2[2] = a1;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
-}
 
 //----- (004658A0) --------------------------------------------------------
 void sub_4658A0(int a1, int2* a2) {

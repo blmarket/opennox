@@ -1195,27 +1195,6 @@ int sub_479690(int a1, short a2, short a3, int a4) {
 	return result;
 }
 
-//----- (004796D0) --------------------------------------------------------
-int nox_client_tradeXxxSellAccept_4796D0(short a1) {
-	char v2[4]; // [esp+0h] [ebp-4h]
-
-	v2[0] = -55;
-	v2[1] = 24;
-	*(uint16_t*)&v2[2] = a1;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
-}
-
-//----- (00479700) --------------------------------------------------------
-int sub_479700(short a1, char a2) {
-	char v3[5]; // [esp+0h] [ebp-8h]
-
-	v3[0] = -55;
-	v3[1] = 25;
-	*(uint16_t*)&v3[2] = a1;
-	v3[4] = a2;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v3, 5);
-}
-
 //----- (00479820) --------------------------------------------------------
 int sub_479820(int a1, short a2) {
 	int result; // eax
@@ -1223,16 +1202,6 @@ int sub_479820(int a1, short a2) {
 	result = sub_479840(a2);
 	dword_5d4594_1098620 = 0;
 	return result;
-}
-
-//----- (00479840) --------------------------------------------------------
-int sub_479840(short a1) {
-	char v2[4]; // [esp+0h] [ebp-4h]
-
-	v2[0] = -55;
-	v2[1] = 26;
-	*(uint16_t*)&v2[2] = a1;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
 }
 
 // 4798B5: variable 'v1' is possibly undefined

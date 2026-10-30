@@ -1369,14 +1369,6 @@ void sub_4BEDE0(int2* a1, int2* a2, int2* a3, int2* a4, int a5, float a6, int a7
 	}
 }
 
-//----- (004BF010) --------------------------------------------------------
-int nox_xxx_clientReportSecondaryWeapon_4BF010(int a1) {
-	char v3[3]; // [esp+0h] [ebp-4h]
-	v3[0] = -32;
-	*(uint16_t*)&v3[1] = nox_xxx_netGetUnitCodeCli_578B00(a1);
-	return nox_xxx_netClientSend2_4E53C0(31, v3, 3, 0, 1);
-}
-
 //----- (004BF7E0) --------------------------------------------------------
 short sub_4BF7E0(uint32_t* a1) {
 	int v1;             // esi
@@ -1874,15 +1866,6 @@ int nox_gui_itemAmountDialog_4C0430(wchar2_t* title, int x, int y, int a4, int a
 	return result;
 }
 
-//----- (004C0610) --------------------------------------------------------
-int nox_xxx_func_4C0610() {
-	char v1[2]; // [esp+0h] [ebp-2h]
-
-	v1[0] = -55;
-	v1[1] = 14;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v1, 2);
-}
-
 //----- (004C0630) --------------------------------------------------------
 int sub_4C0630(int a1, unsigned int a2, unsigned int a3) {
 	int v3;        // eax
@@ -1973,16 +1956,6 @@ int sub_4C0630(int a1, unsigned int a2, unsigned int a3) {
 }
 // 4C0836: variable 'v13' is possibly undefined
 
-//----- (004C08E0) --------------------------------------------------------
-int nox_xxx_clientTrade_0_4C08E0(int a1) {
-	char v2[4]; // [esp+0h] [ebp-4h]
-
-	v2[0] = -55;
-	v2[1] = 16;
-	*(uint16_t*)&v2[2] = nox_xxx_netGetUnitCodeCli_578B00(a1);
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v2, 4);
-}
-
 //----- (004C0910) --------------------------------------------------------
 char sub_4C0910(int2* a1) {
 	uint32_t* v1; // eax
@@ -2038,15 +2011,6 @@ int sub_4C0C90(int a1, int a2, int* a3, int a4) {
 		}
 	}
 	return 0;
-}
-
-//----- (004C0CE0) --------------------------------------------------------
-int nox_xxx_clientTrade_4C0CE0() {
-	char v1[2]; // [esp+0h] [ebp-2h]
-
-	v1[0] = -55;
-	v1[1] = 17;
-	return nox_netlist_addToMsgListCli_40EBC0(31, 0, v1, 2);
 }
 
 //----- (004C0D00) --------------------------------------------------------
