@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"math"
+	"reflect"
 	"testing"
 	"unsafe"
 
@@ -30,6 +31,9 @@ func TestStatusesListsWinks(t *testing.T) {
 	net := newTestNet(t)
 	t.Cleanup(s.Players.ResetAll)
 	setTestTypes(t, s, "GameBall", "Rock")
+	f, ok := reflect.TypeOf(server.Object{}).FieldByName("serverHandle")
+	require.True(t, ok)
+	handle := int(f.Offset)
 	typs := []uint16{uint16(s.Types.IndByID("GameBall")), uint16(s.Types.IndByID("Rock"))}
 	oldPlay := noxflags.GetGamePlay()
 	noxflags.UnsetGamePlay(oldPlay)
@@ -151,7 +155,12 @@ func TestStatusesListsWinks(t *testing.T) {
 				s.ObjSetOwner((*server.Object)(owner.ptr(0)), (*server.Object)(o.ptr(0)))
 				objs = append(objs, o)
 			}
-			ret = []any{ctest_nox_xxx_checkWinkFlags_4F7DF0(owner.ptr(0)), ball.u32(0), objs.words()}
+			v := ctest_nox_xxx_checkWinkFlags_4F7DF0(owner.ptr(0))
+			// (Of no handles of the servers: of the order of the tests.)
+			for _, o := range objs {
+				o.set32(handle, 0)
+			}
+			ret = []any{v, ball.u32(0), objs.words()}
 			for i, v := range testForces {
 				if p, ok := v.(uintptr); ok {
 					testForces[i] = objs.ref(uint32(p))
@@ -160,5 +169,5 @@ func TestStatusesListsWinks(t *testing.T) {
 		}
 		res = append(res, ret, calls, testForces, net.sent())
 	}
-	require.Equal(t, "59469a94076cffa9b98a9ee4b27da139187026ef", hashResults(res...))
+	require.Equal(t, "713d494a0fb7c0a90a795aa25ad92f97cd30734d", hashResults(res...))
 }
