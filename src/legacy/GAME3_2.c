@@ -2897,17 +2897,6 @@ void nox_xxx_playerIncrementElimDeath_4D8D40(int a1) {
 	}
 }
 
-//----- (004D8F50) --------------------------------------------------------
-int nox_xxx_netTimerStatus_4D8F50(int a1, int a2) {
-	char v3[13]; // [esp+0h] [ebp-10h]
-
-	v3[0] = -45;
-	*(uint32_t*)&v3[1] = a2;
-	*(uint32_t*)&v3[5] = sub_40A230();
-	*(uint32_t*)&v3[9] = gameFrame();
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v3, 13, 0, 1);
-}
-
 //----- (004D9020) --------------------------------------------------------
 int nox_xxx_netReportUnitHeight_4D9020(int a1, nox_object_t* a2p) {
 	int a2 = a2p;

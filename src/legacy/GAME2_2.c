@@ -3675,20 +3675,6 @@ int nox_thing_read_edge_485D40(nox_memfile* f, char* a2) {
 // 485EEB: variable 'v25' is possibly undefined
 // 485D40: using guessed type char var_20[32];
 
-//----- (00486A10) --------------------------------------------------------
-unsigned int sub_486A10(int a1, void* a2) {
-	void* v2;            // eax
-	unsigned int result; // eax
-
-	v2 = bsearch(a2, *(const void**)a1, *(uint32_t*)(a1 + 4), 0x24u, (int (*)(const void*, const void*))nox_strcmpi);
-	if (v2) {
-		result = ((unsigned int)v2 - *(uint32_t*)a1) / 0x24;
-	} else {
-		result = -1;
-	}
-	return result;
-}
-
 //----- (00486B60) --------------------------------------------------------
 int sub_486B60(int a1, int a2) {
 	int v2;       // ebp

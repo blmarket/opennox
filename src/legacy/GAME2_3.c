@@ -291,31 +291,6 @@ char* nox_xxx_netSendRenameMb_48D2D0(wchar2_t* a1) {
 	return result;
 }
 
-//----- (0048D340) --------------------------------------------------------
-int sub_48D340() {
-	int result; // eax
-
-	if (nox_window_call_field_94(*(int*)&dword_5d4594_1197320, 16404, 0, 0)) {
-		result = 0;
-		dword_5d4594_1197332 = 0;
-		if (dword_5d4594_1197336 == 1) {
-			result = nox_xxx_clientVote_48D3E0();
-			dword_5d4594_1197336 = dword_5d4594_1197332;
-			return result;
-		}
-	} else {
-		result = 1;
-		dword_5d4594_1197332 = 1;
-		if (!dword_5d4594_1197336) {
-			result = sub_48D3B0();
-			dword_5d4594_1197336 = dword_5d4594_1197332;
-			return result;
-		}
-	}
-	dword_5d4594_1197336 = result;
-	return result;
-}
-
 //----- (0048D410) --------------------------------------------------------
 uint32_t* sub_48D410() {
 	uint32_t* result; // eax
