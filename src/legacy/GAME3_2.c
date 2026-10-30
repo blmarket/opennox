@@ -3065,67 +3065,6 @@ int nox_xxx_printToAll_4D9FD0(char a1, wchar2_t* a2, ...) {
 	return result;
 }
 
-//----- (004DA4F0) --------------------------------------------------------
-nox_object_t* nox_xxx_getObjectByScrName_4DA4F0(char* a1) {
-	int i;      // esi
-	int result; // eax
-	int v3;     // esi
-	int v4;     // esi
-	int v5;     // esi
-
-	if (strchr(a1, ':')) {
-		for (i = nox_server_getFirstObject_4DA790(); i; i = nox_server_getNextObject_4DA7A0(i)) {
-			result = sub_4DA5C0(i, a1);
-			if (result) {
-				return result;
-			}
-		}
-		v3 = nox_server_getFirstObjectUninited_4DA870();
-		if (v3) {
-			do {
-				result = sub_4DA5C0(v3, a1);
-				if (result) {
-					break;
-				}
-				result = nox_server_getNextObjectUninited_4DA880(v3);
-				v3 = result;
-			} while (result);
-			return result;
-		}
-		return 0;
-	}
-	v4 = nox_server_getFirstObject_4DA790();
-	if (v4) {
-		while (1) {
-			result = sub_4DA660(v4, a1);
-			if (result) {
-				break;
-			}
-			v4 = nox_server_getNextObject_4DA7A0(v4);
-			if (!v4) {
-				goto LABEL_12;
-			}
-		}
-		return result;
-	}
-LABEL_12:
-	v5 = nox_server_getFirstObjectUninited_4DA870();
-	if (!v5) {
-		return 0;
-	}
-	while (1) {
-		result = sub_4DA660(v5, a1);
-		if (result) {
-			break;
-		}
-		v5 = nox_server_getNextObjectUninited_4DA880(v5);
-		if (!v5) {
-			return 0;
-		}
-	}
-	return result;
-}
-
 //----- (004DC550) --------------------------------------------------------
 int nox_client_countSaveFiles_4DC550() {
 	int v0;              // ebx

@@ -24,7 +24,7 @@ var (
 func Nox_xxx_getObjectByScrName_4DA4F0(name string) *server.Object {
 	cstr := CString(name)
 	defer StrFree(cstr)
-	return asObjectS(C.nox_xxx_getObjectByScrName_4DA4F0(cstr))
+	return asObjectS(nox_xxx_getObjectByScrName_4DA4F0(cstr))
 }
 func Nox_server_scriptMoveTo_5123C0(a1 *server.Object, a2 *server.Waypoint) {
 	C.nox_server_scriptMoveTo_5123C0(C.int(uintptr(a1.CObj())), C.int(uintptr(a2.C())))
