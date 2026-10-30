@@ -2364,52 +2364,6 @@ void sub_533EB0(int a1, int a2) {
 	}
 }
 
-//----- (00534030) --------------------------------------------------------
-char nox_xxx_monsterMoveAudio_534030(int a1) {
-	int v1;          // ebx
-	char v2;         // al
-	int v3;          // esi
-	unsigned int v4; // ecx
-	unsigned int v5; // edi
-	unsigned int v6; // eax
-	int v7;          // ecx
-	unsigned int v9; // [esp+Ch] [ebp-8h]
-	int v10;         // [esp+10h] [ebp-4h]
-
-	v1 = a1;
-	v2 = *(uint8_t*)(a1 + 12);
-	v3 = *(uint32_t*)(a1 + 748);
-	v10 = *(uint32_t*)(a1 + 748);
-	if (v2 & 0x30) {
-		nox_xxx_animPlayerGetFrameRange_4F9F90(4, &v9, &a1);
-		v4 = *(uint32_t*)(v1 + 36) + gameFrame();
-		v5 = v4 / (a1 + 1) % v9;
-		v6 = (v4 - 1) / (a1 + 1) / v9;
-		if (v5 != (v4 - 1) / (a1 + 1) % v9) {
-			v6 = *(uint32_t*)(v10 + 484);
-			if (v5 == *(uint32_t*)(v6 + 100) || v5 == *(uint32_t*)(v6 + 104)) {
-				v6 = nox_xxx_monsterGetSoundSet_424300(v1);
-				if (v6) {
-					nox_xxx_aud_501960(*(uint32_t*)(v6 + 72), v1, 0, 0);
-				}
-			}
-		}
-	} else {
-		v6 = *(uint32_t*)(v3 + 484);
-		v7 = *(unsigned char*)(v3 + 481);
-		if (v7 == *(uint32_t*)(v6 + 100) || v7 == *(uint32_t*)(v6 + 104)) {
-			LOBYTE(v6) = *(uint8_t*)(v3 + 482);
-			if (!(uint8_t)v6) {
-				v6 = nox_xxx_monsterGetSoundSet_424300(a1);
-				if (v6) {
-					nox_xxx_aud_501960(*(uint32_t*)(v6 + 72), v1, 0, 0);
-				}
-			}
-		}
-	}
-	return v6;
-}
-
 //----- (00534120) --------------------------------------------------------
 int sub_534120(int a1, float2* a2) {
 	return *getMemFloatPtr(0x587000, 194140 + 8 * *(short*)(a1 + 124)) * a2->field_4 +
@@ -2829,46 +2783,6 @@ void nox_xxx_sMakeScorch_537AF0(float* a1, int a2) {
 		}
 		nox_xxx_unitSetDecayTime_511660(v3, gameFPS() * v4);
 	}
-}
-
-//----- (00538290) --------------------------------------------------------
-int nox_xxx_playerPreAttackEffects_538290(int a1, int a2, int a3, int a4) {
-	int result;                          // eax
-	int v5;                              // esi
-	int v6;                              // ebp
-	int* v7;                             // esi
-	int v8;                              // eax
-	void (*v9)(int, int, int, int, int); // ecx
-	int v10;                             // [esp+10h] [ebp+4h]
-
-	result = a3;
-	if (a3) {
-		v5 = *(uint32_t*)(a3 + 692);
-		v6 = a1;
-		if (nox_xxx_CheckGameplayFlags_417DA0(1) || !a2 || !(*(uint8_t*)(a2 + 8) & 6) ||
-			(result = nox_xxx_unitIsEnemyTo_5330C0(a2, a1)) != 0) {
-			result = nox_xxx_testUnitBuffs_4FF350(a1, 23);
-			if (!result) {
-				result = nox_xxx_testUnitBuffs_4FF350(a1, 27);
-				if (!result) {
-					v7 = (int*)(v5 + 8);
-					v10 = 2;
-					do {
-						v8 = *v7;
-						if (*v7) {
-							v9 = *(void (**)(int, int, int, int, int))(v8 + 52);
-							if (v9) {
-								v9(v8, a3, a2, v6, a4);
-							}
-						}
-						++v7;
-						result = --v10;
-					} while (v10);
-				}
-			}
-		}
-	}
-	return result;
 }
 
 //----- (00538330) --------------------------------------------------------
@@ -4474,32 +4388,6 @@ float* nox_xxx_updateProjTrail_53AEC0(int a1) {
 void nox_xxx_updatePush_53B030(int a1) {
 	nox_xxx_mapPushUnitsAround_52E040(a1 + 56, **(float**)(a1 + 748), 0, *(float*)(*(uint32_t*)(a1 + 748) + 8), 0, 0,
 									  0);
-}
-
-//----- (0053B320) --------------------------------------------------------
-char nox_xxx_updateSwitch_53B320(uint32_t* a1) {
-	int v1; // eax
-
-	v1 = a1[4];
-	if (v1 & 0x1000000) {
-		if (a1[174] && v1 & 0x40) {
-			LOBYTE(v1) = v1 & 0xBF;
-			a1[4] = v1;
-			LOBYTE(v1) = nox_xxx_unitHasCollideOrUpdateFn_537610((int)a1);
-		} else {
-			LOBYTE(v1) = v1 & 0xBF;
-			a1[4] = v1;
-		}
-	} else {
-		if (!a1[33]) {
-			nox_xxx_unitNeedSync_4E44F0((int)a1);
-			a1[33] = 1;
-		}
-		v1 = a1[4];
-		LOBYTE(v1) = v1 | 0x40;
-		a1[4] = v1;
-	}
-	return v1;
 }
 
 //----- (0053B380) --------------------------------------------------------
@@ -6630,38 +6518,6 @@ int nox_xxx_useFireWand_53F670(int a1, int a2) {
 		*(uint32_t*)(a2 + 136) = gameFrame();
 	}
 	return 0;
-}
-
-//----- (0053F830) --------------------------------------------------------
-int sub_53F830(int a1, int a2) {
-	int v2; // esi
-	int v3; // ebx
-	int v4; // edi
-	int v5; // ecx
-	int v6; // eax
-	int v7; // eax
-	int v8; // edx
-
-	v2 = a1;
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v3 = *(uint32_t*)(a1 + 748);
-		v4 = *(uint32_t*)(a2 + 736);
-		v5 = *(uint32_t*)(v4 + 256);
-		if ((gameFrame() - v5 > (unsigned int)(3 * gameFPS()) || !v5) &&
-			nox_xxx_mapCheck_537110(a1, a2) == 1) {
-			if (sub_4D75E0()) {
-				v6 = nox_game_getQuestStage_4E3CC0();
-				v7 = nox_server_questNextStageThreshold_4D74F0(v6);
-				v8 = *(uint32_t*)(v3 + 276);
-				a1 = v7;
-				nox_xxx_netInformTextMsg_4DA0F0(*(unsigned char*)(v8 + 2064), 21, &a1);
-			} else {
-				nox_xxx_netPriMsgToPlayer_4DA2C0(v2, "GeneralPrint:WarpClosed", 1);
-			}
-			*(uint32_t*)(v4 + 256) = gameFrame();
-		}
-	}
-	return 1;
 }
 
 //----- (0053F930) --------------------------------------------------------

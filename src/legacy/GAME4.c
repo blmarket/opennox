@@ -3141,47 +3141,6 @@ int sub_500F40(int a1, float a2) {
 	return result;
 }
 
-//----- (005010D0) --------------------------------------------------------
-nox_object_t* nox_xxx_unitDoSummonAt_5016C0(int a1, float* a2, nox_object_t* a3, unsigned char a4);
-int nox_xxx_summonFinish_5010D0(int a1) {
-	int v1;       // eax
-	int v2;       // edi
-	int v3;       // ebx
-	uint8_t v5;   // eax
-	uint32_t* v6; // eax
-
-	v1 = *(uint32_t*)(a1 + 16);
-	if (!v1 || *(uint32_t*)(v1 + 16) & 0x8020) {
-		return 1;
-	}
-	if (*(uint32_t*)(a1 + 68) - 1 != gameFrame()) {
-		return 0;
-	}
-	v2 = *(uint32_t*)(a1 + 4) - 74;
-	if (!(*(uint8_t*)(v1 + 8) & 4)) {
-		goto LABEL_17;
-	}
-	v3 = *(uint32_t*)(v1 + 748);
-	if (nox_common_gameFlags_check_40A5C0(512) && !*(uint32_t*)(*(uint32_t*)(v3 + 276) + 4 * v2 + 4244)) {
-		nox_xxx_netPriMsgToPlayer_4DA2C0(*(uint32_t*)(a1 + 16), "Summon.c:NeedGuideToSummon", 0);
-		return 1;
-	}
-	v5 = nox_xxx_checkSummonedCreaturesLimit_500D70(*(uint32_t*)(a1 + 16), v2);
-	if (!v5) {
-		nox_xxx_netPriMsgToPlayer_4DA2C0(*(uint32_t*)(a1 + 16), "Summon.c:CreatureControlFailed", 0);
-		return 1;
-	}
-LABEL_17:
-	v6 = nox_xxx_unitDoSummonAt_5016C0(*(unsigned short*)(a1 + 72), (int*)(a1 + 74), *(uint32_t*)(a1 + 16),
-									   *(uint8_t*)(a1 + 82));
-	if (v6) {
-		nox_xxx_aud_501960(899, (int)v6, 0, 0);
-	}
-	*(uint8_t*)(a1 + 85) = 1;
-	return 1;
-}
-// 50115B: variable 'v5' is possibly undefined
-
 //----- (005011F0) --------------------------------------------------------
 int nox_xxx_charmCreature1_5011F0(int* a1) {
 	short v1;  // ax
