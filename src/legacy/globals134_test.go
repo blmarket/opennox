@@ -122,10 +122,14 @@ func TestTeamsSpellSlotsInventory(t *testing.T) {
 		var ret any
 		switch r.IntN(9) {
 		case 0, 1:
-			// The team (of the byte at 57) of a1, of the one (at 4) of a2.
+			// The team (of the byte at 57) of a1, of the one (at 4) of a2 (of the same, or not, and
+			// of the bytes of 0x80 and more, which the C code compares as signed to unsigned).
 			a1, a2 := newCmem(t, 60), newCmem(t, 8)
-			a1[57] = uint8(r.IntN(3))
-			a2[4] = uint8(r.IntN(3))
+			a1[57] = []uint8{0, 1, 2, 0x80, 0xFF, uint8(r.Uint32())}[r.IntN(6)]
+			a2[4] = a1[57]
+			if r.IntN(2) == 0 {
+				a2[4] = []uint8{0, 1, 2, 0x80, 0xFF, uint8(r.Uint32())}[r.IntN(6)]
+			}
 			p1, p2 := a1.addr(0), a2.addr(0)
 			if r.IntN(6) == 0 {
 				p1 = 0
@@ -204,5 +208,5 @@ func TestTeamsSpellSlotsInventory(t *testing.T) {
 		}
 		res = append(res, ret, calls, unsetC4(nl.take()), unsetC4(net.sent()), ds.words(), tg.state())
 	}
-	require.Equal(t, "eeb972d62240368839a055c8d1e767143385572f", hashResults(res...))
+	require.Equal(t, "c828e50688347a0d7c7cda7fc5a6fd43d5114b7b", hashResults(res...))
 }
