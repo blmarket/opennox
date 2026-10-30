@@ -295,27 +295,6 @@ int nox_xxx_tileNFromPoint_411160(float2* a1) {
 	return result;
 }
 
-//----- (00411350) --------------------------------------------------------
-int sub_411350(int* a1, int* a2, int a3) {
-	int* v3; // esi
-	int v4;  // ebx
-	int v5;  // eax
-
-	v3 = a1;
-	if (!a1) {
-		return a3;
-	}
-	v4 = a3;
-	do {
-		v5 = sub_411490(v3[2], v3[3]);
-		if (sub_4113A0(a2, v5)) {
-			v4 = *v3;
-		}
-		v3 = (int*)v3[4];
-	} while (v3);
-	return v4;
-}
-
 //----- (00411540) --------------------------------------------------------
 int nox_thing_read_FLOR_411540(nox_memfile* f, uint8_t* a2) {
 	if (nox_tile_def_cnt >= 176) {

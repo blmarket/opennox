@@ -233,24 +233,6 @@ int nox_script_JournalDelete_515550() {
 	return 0;
 }
 
-//----- (00515C40) --------------------------------------------------------
-int nox_script_SetRoamFlag_515C40(int a1) {
-	char v1; // bl
-	int v2;  // eax
-	int v3;  // eax
-	char v5; // [esp+1h] [ebp-1h]
-
-	v5 = HIBYTE(a1);
-	v1 = nox_script_pop();
-	v2 = nox_script_pop();
-	v3 = nox_server_scriptValToObjectPtr_511B60(v2);
-	if (v3) {
-		v5 = v1;
-		sub_515C80(v3, &v5);
-	}
-	return 0;
-}
-
 //----- (00515CB0) --------------------------------------------------------
 int nox_script_SetRoamFlagGroup_515CB0() {
 	char v0;           // bl
@@ -305,23 +287,6 @@ void nox_script_StartupScreen_516600_A() {
 	*getMemU32Ptr(0x5D4594, 2386832) = 1;
 }
 
-//----- (00516790) --------------------------------------------------------
-int nox_script_builtin_516790(void* this) {
-	int v1;   // eax
-	int v2;   // eax
-	void* v4; // [esp+0h] [ebp-4h]
-
-	v4 = this;
-	v1 = nox_script_pop();
-	v2 = nox_server_scriptValToObjectPtr_511B60(v1);
-	if (v2) {
-		nox_script_push((*(uint32_t*)(v2 + 12) >> 8) & 1);
-	} else {
-		nox_script_push((int)v4);
-	}
-	return 0;
-}
-
 //----- (00516810) --------------------------------------------------------
 int nox_script_BecomeEnemy_516810() {
 	char* v0;     // esi
@@ -337,23 +302,6 @@ int nox_script_BecomeEnemy_516810() {
 		if (v3) {
 			nox_xxx_monsterRemoveMonitors_4E7B60(v3, v2);
 		}
-	}
-	return 0;
-}
-
-//----- (00516850) --------------------------------------------------------
-int nox_script_builtin_516850(void* this) {
-	int v1;   // eax
-	int v2;   // eax
-	void* v4; // [esp+0h] [ebp-4h]
-
-	v4 = this;
-	v1 = nox_script_pop();
-	v2 = nox_server_scriptValToObjectPtr_511B60(v1);
-	if (v2) {
-		nox_script_push((*(uint32_t*)(v2 + 12) & 0xFFu) >> 7);
-	} else {
-		nox_script_push((int)v4);
 	}
 	return 0;
 }

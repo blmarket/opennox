@@ -2095,20 +2095,6 @@ int sub_41CEE0(void* a1p, int a2) {
 // 41CF42: variable 'v5' is possibly undefined
 // 41CF51: variable 'v7' is possibly undefined
 
-//----- (0041D650) --------------------------------------------------------
-int sub_41D650() {
-	char* v0;   // eax
-	int result; // eax
-
-	v0 = sub_41FA40();
-	result = sub_41F800(v0);
-	if (result) {
-		result = 0;
-	}
-	*getMemU32Ptr(0x5D4594, 371700) = 1;
-	return result;
-}
-
 //----- (0041D670) --------------------------------------------------------
 int sub_41D670(char* a1) {
 	int v1;      // eax
