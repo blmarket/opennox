@@ -5638,35 +5638,6 @@ void nox_xxx_waterBarrel_53CC30(float* a1, int a2) {
 	}
 }
 
-//----- (0053CCB0) --------------------------------------------------------
-void nox_xxx_updateBlackPowderBurn_53CCB0(int a1) {
-	int v1; // edx
-	int v2; // esi
-
-	v1 = *(uint32_t*)(a1 + 136);
-	v2 = *(uint32_t*)(a1 + 128);
-	if (v1 == v2) {
-		*(uint32_t*)(a1 + 136) = gameFrame() + 3;
-	} else if (v1 == gameFrame()) {
-		nox_xxx_mapDamageUnitsAround_4E25B0(a1 + 56, 15.0, 15.0, 1, 1, a1, 0);
-	} else if (gameFrame() - v2 >= (unsigned int)(2 * gameFPS())) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
-}
-
-//----- (0053D220) --------------------------------------------------------
-void nox_xxx_updateDeathBallFragment_53D220(int a1) {
-	int v1; // esi
-
-	v1 = gameFrame() - *(uint32_t*)(a1 + 128);
-	if (v1 > 10) {
-		nox_xxx_mapDamageUnitsAround_4E25B0(a1 + 56, 25.0, 0.0, 20, 2, a1, 0);
-	}
-	if (v1 > 2 * gameFPS()) {
-		nox_xxx_delayedDeleteObject_4E5CC0(a1);
-	}
-}
-
 //----- (0053D270) --------------------------------------------------------
 void nox_xxx_updateMoonglow_53D270(int a1) {
 	int v1;    // eax

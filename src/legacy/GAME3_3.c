@@ -1669,26 +1669,6 @@ char nox_xxx_unitFreeze_4E79C0(nox_object_t* obj, int a2) {
 	return v2;
 }
 
-//----- (004E7B60) --------------------------------------------------------
-void nox_xxx_monsterRemoveMonitors_4E7B60(nox_object_t* a1p, nox_object_t* a2p) {
-	int a1 = a1p;
-	uint32_t* a2 = a2p;
-	int v2; // edi
-	int v3; // edx
-
-	v2 = *(uint32_t*)(a1 + 748);
-	if (a1) {
-		if (a2) {
-			v3 = a2[3];
-			LOBYTE(v3) = v3 & 0x7F;
-			a2[3] = v3;
-			nox_xxx_netSendUnMonitorCrea_4D92A0(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), a2);
-			nox_xxx_netUnmarkMinimapObj_417300(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), (int)a2, 1);
-			nox_xxx_unitClearOwner_4EC300((int)a2);
-		}
-	}
-}
-
 //----- (004E8110) --------------------------------------------------------
 char* sub_4E8110(int a1) {
 	int v1;       // edi
