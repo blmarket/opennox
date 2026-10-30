@@ -94,18 +94,6 @@ int nox_xxx_parseString_409470(FILE* a1, uint8_t* a2) {
 	return 1;
 }
 
-//----- (0040A1F0) --------------------------------------------------------
-int sub_40A1F0(int a1) {
-	int result; // eax
-
-	*getMemU32Ptr(0x587000, 4660) = a1;
-	result = nox_common_gameFlags_check_40A5C0(1);
-	if (result) {
-		result = nox_xxx_netTimerStatus_4D8F50(159, a1);
-	}
-	return result;
-}
-
 //----- (0040A970) --------------------------------------------------------
 void sub_40A970() {
 	char* i;  // esi

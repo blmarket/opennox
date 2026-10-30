@@ -2355,15 +2355,6 @@ nox_mapgen_room_t* nox_xxx_mapGenPrepareRoom_521990(int a1) {
 	return nox_xxx_mapGenMakeRoomStruct_521940(v4, v5);
 }
 
-//----- (00521A70) --------------------------------------------------------
-int sub_521A70(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2, int a3) {
-	int v3; // eax
-
-	sub_521900(a1, a2, a3);
-	v3 = sub_523960(a3);
-	return sub_521900(a2, a1, v3);
-}
-
 //----- (00521B00) --------------------------------------------------------
 double sub_521B00(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	return (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->width - a2->width) * 32.526913 + a1->pos.field_0;
@@ -2398,33 +2389,6 @@ nox_mapgen_roomObj_t* sub_521BC0(nox_mapgen_room_t* a1, float2* a2, float a3, fl
 		a1->objs = result;
 	}
 	return result;
-}
-
-//----- (00521C10) --------------------------------------------------------
-uint32_t* sub_521C10(nox_mapgen_room_t* a1) {
-	nox_mapgen_roomObj_t* v1;     // edi
-	nox_mapgen_roomObj_t* result; // eax
-	nox_mapgen_roomObj_t* v3;     // esi
-
-	v1 = 0;
-	result = a1->objs;
-	if (result) {
-		do {
-			v3 = result->next;
-			if (result->kind == 1) {
-				if (v1) {
-					v1->next = v3;
-				} else {
-					a1->objs = v3;
-				}
-				free(result);
-			} else {
-				v1 = result;
-			}
-			result = v3;
-		} while (v3);
-	}
-	return (uint32_t*)result;
 }
 
 //----- (00521C60) --------------------------------------------------------
@@ -3909,18 +3873,6 @@ LABEL_27:
 		}
 	}
 	return 0;
-}
-
-//----- (005244D0) --------------------------------------------------------
-nox_mapgen_wallFloor_t* sub_5244D0(nox_mapgen_decor_t* a1) {
-	signed int v1;                  // ecx
-	nox_mapgen_wallFloor_t* result; // eax
-
-	v1 = nox_xxx_mapGenRandFunc_526AC0(0, a1->wall_floor_cnt - 1);
-	for (result = a1->wall_floor; v1; --v1) {
-		result = result->next;
-	}
-	return result;
 }
 
 //----- (00524500) --------------------------------------------------------

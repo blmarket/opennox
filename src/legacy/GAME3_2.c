@@ -2431,30 +2431,6 @@ LABEL_71:
 	return 0;
 }
 
-//----- (004D5D20) --------------------------------------------------------
-int sub_4D5D20(nox_mapgen_room_t* a1) {
-	int result; // eax
-
-	if (a1->kind == 2 || a1->kind == 3) {
-		if ((uint32_t)a1->width >= (uint32_t)a1->height) {
-			return 1;
-		}
-	} else if ((uint32_t)a1->height >= (uint32_t)a1->width) {
-		return 1;
-	}
-	if (nox_xxx_mapGenRandFunc_526AC0(1, 100) > *getMemIntPtr(0x5D4594, 1549820)) {
-		if (nox_xxx_mapGenRandFunc_526AC0(1, 100) > *getMemIntPtr(0x5D4594, 1549824)) {
-			result = nox_xxx_mapGenRandFunc_526AC0(1, 100) >= 50 ? 4 : 2;
-		} else {
-			result = 1;
-		}
-	} else {
-		nox_xxx_mapGenRandFunc_526AC0(1, 100);
-		result = 32;
-	}
-	return result;
-}
-
 //----- (004D5F30) --------------------------------------------------------
 int nox_xxx_mapGenStartAlt_4D5F30() {
 	int v0;                      // esi
