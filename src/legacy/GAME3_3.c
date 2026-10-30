@@ -1150,21 +1150,6 @@ double nox_xxx_objectGetMass_4E4A70(int a1) { return *(float*)(a1 + 120); }
 
 // 4E5AB0: using guessed type void  nullsub_24(uint32_t);
 
-//----- (004E53C0) --------------------------------------------------------
-int nox_xxx_netClientSend2_4E53C0(int a1, const void* a2, int a3, int a4, int a5) {
-	int result; // eax
-
-	if (nox_common_gameFlags_check_40A5C0(1)) {
-		nox_netlist_addToMsgListCli_40EBC0(a1, 0, a2, a3);
-		result = 1;
-	} else if (a1 == 255 || (a1 & 0x80u) != 0) {
-		result = 0;
-	} else {
-		result = nox_xxx_netSendPacket0_4E5420(a1, a2, a3, a4, a5);
-	}
-	return result;
-}
-
 //----- (004E5770) --------------------------------------------------------
 void nox_xxx_netImportant_4E5770(unsigned char a1, int a2) {
 	int v2;                                    // edi

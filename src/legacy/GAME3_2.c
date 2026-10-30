@@ -3318,22 +3318,6 @@ int nox_xxx_netInformTextMsg2_4DA180(int a1, uint8_t* a2) {
 	return result;
 }
 
-//----- (004DA2C0) --------------------------------------------------------
-void nox_xxx_netPriMsgToPlayer_4DA2C0(nox_object_t* a1p, const char* a2, char a3) {
-	int a1 = a1p;
-	int v3;      // edx
-	char v4[52]; // [esp+Ch] [ebp-34h]
-
-	if (a1 && *(uint8_t*)(a1 + 8) & 4 && a2 && !sub_419E60(a1) && strlen(a2) && strlen(a2) <= 0x30) {
-		v4[2] = a3;
-		v4[0] = -87;
-		v4[1] = 15;
-		v3 = *(uint32_t*)(a1 + 748);
-		strcpy(&v4[3], a2);
-		nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), 1, v4, strlen(a2) + 4);
-	}
-}
-
 //----- (004DA390) --------------------------------------------------------
 int nox_xxx_netPrintLineToAll_4DA390(const char* a1) {
 	int result; // eax

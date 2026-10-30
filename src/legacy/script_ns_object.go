@@ -5,7 +5,6 @@ package legacy
 
 unsigned int sub_516D00(nox_object_t* a1);
 int* nox_server_scriptMoveTo_5123C0(int a1, int a2);
-int nox_xxx_destroyEveryChatMB_528D60();
 nox_object_t* nox_xxx_getObjectByScrName_4DA4F0(char* a1);
 int nox_xxx_playDialogFile_44D900(unsigned char* a1, int a2);
 int nox_xxx_netSendChat_528AC0(nox_object_t* a1, wchar2_t* a2, wchar2_t a3);
