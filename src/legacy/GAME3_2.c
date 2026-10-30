@@ -3229,38 +3229,6 @@ int nox_xxx_printToAll_4D9FD0(char a1, wchar2_t* a2, ...) {
 	return result;
 }
 
-//----- (004DA0F0) --------------------------------------------------------
-int nox_xxx_netInformTextMsg_4DA0F0(int a1, int a2, int* a3) {
-	int result; // eax
-	int v4;     // edx
-	char v5[6]; // [esp+0h] [ebp-8h]
-
-	result = a2;
-	switch (a2) {
-	case 0:
-	case 1:
-	case 2:
-	case 12:
-	case 13:
-	case 16:
-	case 20:
-	case 21:
-		v5[1] = a2;
-		v4 = *a3;
-		v5[0] = -87;
-		*(uint32_t*)&v5[2] = v4;
-		result = nox_netlist_addToMsgListCli_40EBC0(a1, 1, v5, 6);
-		break;
-	case 17:
-		LOWORD(a2) = 4521;
-		result = nox_netlist_addToMsgListCli_40EBC0(a1, 1, &a2, 2);
-		break;
-	default:
-		return result;
-	}
-	return result;
-}
-
 //----- (004DA180) --------------------------------------------------------
 int nox_xxx_netInformTextMsg2_4DA180(int a1, uint8_t* a2) {
 	int result; // eax
