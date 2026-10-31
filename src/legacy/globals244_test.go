@@ -336,7 +336,7 @@ func TestHoverTradeSellDialogs(t *testing.T) {
 			// (Its result is of the count of the entry, or none: of no pointer kept in the
 			// frame, which the stacks of Go reject of small values.)
 			v := uint32(uintptr(ctest_sub_479300(a1, a2, a3, a4, things.addr(0))))
-			ret = []any{v, refWords244(mems, grid), refNews244(mems, news)}
+			ret = []any{v, refWords244(mems, grid), refNews244(mems, news, true)}
 		default:
 			// The items of the inventory (in its cells, of up to 32 net codes), and the dragged
 			// item (of its net code at 128), or none.
@@ -425,27 +425,51 @@ func TestHoverTradeSellDialogs(t *testing.T) {
 				amountVal.u32(0), amountCount.u32(0), accept.u32(0) == fnAccept, accept.u32(0)&0xFFFF0000 == 0,
 				cancel.u32(0) == fnCancel, cancel.u32(0)&0xFFFF0000 == 0, amountVals.u32(0), amountVals.u32(4),
 				amountLast.u32(0), text1.clone(), text2.clone(), pos, mems.ref(cur.u32(0)), cur.u32(4),
-				refNews244(mems, news)}
+				refNews244(mems, news, false)}
 		}
 		res = append(res, ret, calls, tg.state())
 	}
 	require.Equal(t, "aab2c2892c13248bcc1ad6b24efca9784584507d", hashResults(res...))
 }
 
-// refWords244 are the words of m, of the pointers into the mems as refs.
+// refStart244 is v as a ref if it is the start of a block of the mems (as the pointers that the
+// functions store are), or else v: unlike mems.ref, of no ref of a word that is in a block by
+// chance (of the fill 0xEEEEEEEE, or a random word), as the blocks are at addresses that vary by
+// run.
+func refStart244(mems testMems, v uint32) uint32 {
+	for i, m := range mems {
+		if v == uint32(m.addr(0)) {
+			return 0xA0000000 | uint32(i)<<16
+		}
+	}
+	return v
+}
+
+// refWords244 are the words of m, of the pointers to the mems as refs.
 func refWords244(mems testMems, m cmem) []uint32 {
 	var res []uint32
 	for off := 0; off+4 <= len(m); off += 4 {
-		res = append(res, mems.ref(m.u32(off)))
+		res = append(res, refStart244(mems, m.u32(off)))
 	}
 	return res
 }
 
-// refNews244 are the words of the new drawables, of the pointers into the mems as refs.
-func refNews244(mems testMems, news []cmem) [][]uint32 {
+// refNews244 are the words of the new drawables, of the pointers to the descs of the modifiers
+// that the adds of the trades store at 432 to 444 (for descs) as refs. Their other words are of
+// the fill, or random (their classes at 112 and flags at 120, and the things of the items that
+// the dialogs of the sells copy at 432): as words, as they may be in the blocks by chance.
+func refNews244(mems testMems, news []cmem, descs bool) [][]uint32 {
 	var res [][]uint32
 	for _, d := range news {
-		res = append(res, refWords244(mems, d))
+		var ws []uint32
+		for off := 0; off+4 <= len(d); off += 4 {
+			v := d.u32(off)
+			if descs && off >= 432 && off < 448 {
+				v = refStart244(mems, v)
+			}
+			ws = append(ws, v)
+		}
+		res = append(res, ws)
 	}
 	return res
 }
