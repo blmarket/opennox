@@ -1459,26 +1459,6 @@ int sub_42A150(short a1, uint32_t* a2) {
 	return 1;
 }
 
-//----- (0042A650) --------------------------------------------------------
-int sub_42A650(unsigned char* a1) {
-	unsigned char v1; // cl
-	int result;       // eax
-
-	v1 = *a1;
-	a1[2] = 0;
-	if (!v1) {
-		a1[2] = a1[5] % 3;
-	}
-	if (v1 == 1) {
-		a1[2] = a1[5] % 3;
-	}
-	result = nox_xxx_getWallSprite_46A3B0(a1[1], v1, a1[2], (a1[4] >> 2) & 2);
-	if (!result) {
-		a1[2] = 0;
-	}
-	return result;
-}
-
 //----- (0042A6E0) --------------------------------------------------------
 int nox_server_mapRWMapInfo_42A6E0() {
 	int vers = 3;

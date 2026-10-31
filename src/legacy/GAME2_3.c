@@ -923,24 +923,6 @@ char sub_48E240(int a1, nox_chat_bubble_t* a2) {
 	return v2;
 }
 
-//----- (0048E480) --------------------------------------------------------
-int sub_48E480(nox_chat_bubble_t* a1, nox_chat_bubble_t* a2) {
-	int v2; // eax
-	int v3; // esi
-	int v4; // edx
-	int v5; // ebx
-	int v7; // [esp+24h] [ebp-Ch]
-	int v8; // [esp+34h] [ebp+4h]
-
-	v2 = nox_xxx_guiFontHeightMB_43F320(0);
-	v3 = a1->x;
-	v7 = a1->y - v2;
-	v4 = v2 + v3 + a1->width;
-	v5 = v2 + a1->y + a1->height;
-	v8 = a2->y;
-	return v3 - v2 < v2 + a2->x + a2->width && v4 > a2->x - v2 && v7 < v2 + v8 + a2->height && v5 > v8 - v2;
-}
-
 //----- (0048E5C0) --------------------------------------------------------
 int sub_48E5C0(nox_chat_bubble_t* a1, int a2, int a3) {
 	int v3;       // edx

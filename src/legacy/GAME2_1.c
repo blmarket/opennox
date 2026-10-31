@@ -1695,41 +1695,6 @@ int sub_467650() {
 	return result;
 }
 
-//----- (004678D0) --------------------------------------------------------
-int sub_4678D0() {
-	int v0;     // edi
-	int v1;     // esi
-	int v2;     // eax
-	int v3;     // eax
-	char* v5;   // eax
-
-	v0 = dword_8531A0_2576;
-	if (!dword_8531A0_2576) {
-		return 0;
-	}
-	v1 = 1;
-	while (1) {
-		if (1 << v1 != 2) {
-			if ((1 << v1) & *(uint32_t*)(v0 + 4)) {
-				v2 = sub_415840((char*)(1 << v1));
-				v3 = sub_461600(v2);
-				if (v3) {
-					break;
-				}
-			}
-		}
-		if (++v1 >= 27) {
-			return 0;
-		}
-	}
-	v5 = sub_461EF0(*(uint32_t*)(v3 + 128));
-	if (v5) {
-		return **(uint32_t**)v5;
-	} else {
-		return 0;
-	}
-}
-
 //----- (00467980) --------------------------------------------------------
 int sub_467980() {
 	unsigned char* v0; // ebp
@@ -2258,34 +2223,6 @@ char* sub_46DCC0() {
 		result = sub_46E4E0();
 	}
 	return result;
-}
-
-//----- (0046E080) --------------------------------------------------------
-int sub_46E080(int a1) {
-	int v1;       // eax
-	uint32_t* v3; // eax
-
-	if (nox_common_gameFlags_check_40A5C0(32)) {
-		v1 = *(uint32_t*)(a1 + 2060);
-		if (v1 == *getMemU16Ptr(0x5D4594, 1090128)) {
-			return 2;
-		}
-		if (v1 == *getMemU16Ptr(0x5D4594, 1090130)) {
-			return 3;
-		}
-	} else if (nox_common_gameFlags_check_40A5C0(64)) {
-		if (*(uint32_t*)(a1 + 2060) == *getMemU16Ptr(0x5D4594, 1090132)) {
-			return 4;
-		}
-	} else if (nox_common_gameFlags_check_40A5C0(16)) {
-		v3 = nox_xxx_netSpriteByCodeDynamic_45A6F0(*(uint32_t*)(a1 + 2060));
-		if (v3) {
-			if (nox_client_drawable_testBuff_4356C0((int)v3, 30)) {
-				return 1;
-			}
-		}
-	}
-	return 0;
 }
 
 //----- (0046E170) --------------------------------------------------------
