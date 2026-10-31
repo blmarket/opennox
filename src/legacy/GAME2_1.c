@@ -1601,40 +1601,6 @@ int sub_466F50(uint32_t* a1, int* a2) {
 // 466FBD: variable 'v7' is possibly undefined
 // 466FBD: variable 'v5' is possibly undefined
 
-//----- (00467050) --------------------------------------------------------
-char* nox_xxx_inventoryLoadImages_467050() {
-	char* result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1049908) = nox_xxx_gLoadImg_42F970("InventoryBase");
-	*getMemU32Ptr(0x5D4594, 1049912) = nox_xxx_gLoadImg_42F970("InventoryIdentifyBase");
-	*getMemU32Ptr(0x5D4594, 1049916) = nox_xxx_gLoadImg_42F970("InventoryTray1");
-	*getMemU32Ptr(0x5D4594, 1049920) = nox_xxx_gLoadImg_42F970("InventoryTray2");
-	*getMemU32Ptr(0x5D4594, 1049924) = nox_xxx_gLoadImg_42F970("InventoryTray3");
-	*getMemU32Ptr(0x5D4594, 1049928) = nox_xxx_gLoadImg_42F970("InventoryTraySpecial");
-	*getMemU32Ptr(0x5D4594, 1049932) = nox_xxx_gLoadImg_42F970("InventoryTrayIdentifyLit");
-	*getMemU32Ptr(0x5D4594, 1049936) = nox_xxx_gLoadImg_42F970("InventoryTrayMapLit");
-	*getMemU32Ptr(0x5D4594, 1049940) = nox_xxx_gLoadImg_42F970("InventoryUpButton");
-	*getMemU32Ptr(0x5D4594, 1049944) = nox_xxx_gLoadImg_42F970("InventoryUpButtonLit");
-	*getMemU32Ptr(0x5D4594, 1049948) = nox_xxx_gLoadImg_42F970("InventoryDownButton");
-	*getMemU32Ptr(0x5D4594, 1049952) = nox_xxx_gLoadImg_42F970("InventoryDownButtonLit");
-	*getMemU32Ptr(0x5D4594, 1049956) = nox_xxx_gLoadImg_42F970("InventorySliderButton");
-	*getMemU32Ptr(0x5D4594, 1049960) = nox_xxx_gLoadImg_42F970("InventorySliderButtonLit");
-	*getMemU32Ptr(0x5D4594, 1049964) = nox_xxx_gLoadImg_42F970("InventoryEquipRing");
-	*getMemU32Ptr(0x5D4594, 1049968) = nox_xxx_gLoadImg_42F970("InventoryQuickItemRing");
-	*getMemU32Ptr(0x5D4594, 1049972) = nox_xxx_gLoadImg_42F970("InventoryCloseButtonLit");
-	dword_5d4594_1049976 = nox_xxx_gLoadImg_42F970("InventoryJournalButtonLit");
-	*getMemU32Ptr(0x5D4594, 1049980) = nox_xxx_gLoadImg_42F970("InventoryInventoryButton");
-	*getMemU32Ptr(0x5D4594, 1049984) = nox_xxx_gLoadImg_42F970("InventoryInventoryButtonLit");
-	*getMemU32Ptr(0x5D4594, 1049988) = nox_xxx_gLoadImg_42F970("InventoryDollButtonLit");
-	dword_5d4594_1049992 = nox_xxx_gLoadImg_42F970("InventoryStatsButton");
-	dword_5d4594_1049996 = nox_xxx_gLoadImg_42F970("InventoryStatsButtonLit");
-	*getMemU32Ptr(0x5D4594, 1050000) = nox_xxx_gLoadImg_42F970("GUIFist");
-	*getMemU32Ptr(0x5D4594, 1050004) = nox_xxx_gLoadImg_42F970("SharedKeyMode");
-	result = nox_xxx_gLoadAnim_42FA20("ExtraLives");
-	dword_5d4594_1050008 = result;
-	return result;
-}
-
 //----- (004672C0) --------------------------------------------------------
 void nox_client_invAlterWeapon_4672C0() { // Switch onto secondary weapon
 	int result;                           // eax

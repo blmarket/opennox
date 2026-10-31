@@ -301,19 +301,6 @@ uint32_t* sub_44E110() {
 	return result;
 }
 
-//----- (0044E3E0) --------------------------------------------------------
-int nox_xxx_playGMCAPsmth_44E3E0() {
-	int result; // eax
-
-	result = dword_5d4594_831224;
-	*getMemU32Ptr(0x5D4594, 831248) = 1;
-	if (dword_5d4594_831224) {
-		result = nox_xxx_playDialogFile_44D900(*(int*)&dword_5d4594_831240, 100);
-		dword_5d4594_831244 = 1;
-	}
-	return result;
-}
-
 //----- (0044E560) --------------------------------------------------------
 uint32_t* sub_44E560() {
 	uint32_t* result; // eax

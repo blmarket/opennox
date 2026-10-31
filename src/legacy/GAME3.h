@@ -65,6 +65,7 @@ int nox_xxx_wndRadioButtonDraw_4A8A20(int a1, int a2);
 nox_window* nox_gui_newButtonOrCheckbox_4A91A0(nox_window* parent, int a2, int a3, int a4, int a5, int a6, nox_window_data* draw);
 int nox_xxx_wndRadioButtonProcPre_4A93C0(int a1, int a2, wchar2_t* a3, int a4);
 int nox_xxx_compassGenStrings_4A9C80();
+void sub_4AA650();
 int nox_game_showOptions_4AA6B0();
 int sub_4AA9C0();
 int sub_4AAA10();
