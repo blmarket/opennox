@@ -1225,48 +1225,6 @@ int sub_4BFE40() {
 	return 1;
 }
 
-//----- (004C0030) --------------------------------------------------------
-int sub_4C0030(int a1) {
-	int v1; // ecx
-	int v2; // ecx
-	int v3; // edx
-	int v5; // [esp+0h] [ebp-8h]
-	int v6; // [esp+4h] [ebp-4h]
-
-	nox_client_drawRectFilledAlpha_49CF10(0, 0, nox_win_width, nox_win_height);
-	nox_gui_getWindowOffs_46AA20(a1, &v5, &v6);
-	v1 = *getMemU32Ptr(0x5D4594, 1319196);
-	if (!dword_5d4594_1319264) {
-		v1 = *getMemU32Ptr(0x5D4594, 1319216);
-	}
-	nox_client_drawImageAt_47D2C0(v1, v5, v6);
-	*(uint32_t*)((uint32_t)nox_gui_itemAmount_item_1319256 + 12) = v5 + dword_587000_183456;
-	*(uint32_t*)((uint32_t)nox_gui_itemAmount_item_1319256 + 16) = v6 + dword_587000_183460;
-	(*(void (**)(unsigned char*, uint32_t))((uint32_t)nox_gui_itemAmount_item_1319256 + 300))(
-		getMemAt(0x5D4594, 1319108), nox_gui_itemAmount_item_1319256);
-	if (nox_xxx_wndGetChildByID_46B0C0(nox_gui_itemAmount_dialog_1319228, 3603)->draw_data.field_0 & 4) {
-		nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1319204), v5, v6);
-	}
-	if (nox_xxx_wndGetChildByID_46B0C0(nox_gui_itemAmount_dialog_1319228, 3602)->draw_data.field_0 & 4) {
-		nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1319200), v5, v6);
-	}
-	if (nox_xxx_wndGetChildByID_46B0C0(nox_gui_itemAmount_dialog_1319228, 3604)->draw_data.field_0 & 4) {
-		v2 = *getMemU32Ptr(0x5D4594, 1319208);
-		if (!dword_5d4594_1319264) {
-			v2 = *getMemU32Ptr(0x5D4594, 1319220);
-		}
-		nox_client_drawImageAt_47D2C0(v2, v5, v6);
-	}
-	if (nox_xxx_wndGetChildByID_46B0C0(nox_gui_itemAmount_dialog_1319228, 3605)->draw_data.field_0 & 4) {
-		v3 = *getMemU32Ptr(0x5D4594, 1319212);
-		if (!dword_5d4594_1319264) {
-			v3 = *getMemU32Ptr(0x5D4594, 1319224);
-		}
-		nox_client_drawImageAt_47D2C0(v3, v5, v6);
-	}
-	return 1;
-}
-
 //----- (004C01C0) --------------------------------------------------------
 int sub_4C01C0(int a1, int a2, int* a3, int a4) {
 	int v3;            // esi
