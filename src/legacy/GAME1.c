@@ -298,32 +298,6 @@ int nox_xxx_mapTileAllowTeleport_411A90(float2* a1) {
 		   v3 == *getMemU32Ptr(0x587000, 26532);
 }
 
-//----- (00413420) --------------------------------------------------------
-int sub_413420(char a1) {
-	unsigned char* v1; // esi
-	int v2;            // ecx
-	unsigned char* v3; // eax
-
-	if (!*getMemU32Ptr(0x5D4594, 251624)) {
-		v1 = getMemAt(0x587000, 27340);
-		do {
-			*(uint32_t*)v1 = nox_xxx_gLoadImg_42F970(*((const char**)v1 - 1));
-			v1 += 20;
-		} while ((int)v1 < (int)getMemAt(0x587000, 27460));
-		*getMemU32Ptr(0x5D4594, 251624) = 1;
-	}
-	v2 = 0;
-	v3 = getMemAt(0x587000, 27332);
-	while (*v3 != a1) {
-		v3 += 20;
-		++v2;
-		if ((int)v3 >= (int)getMemAt(0x587000, 27452)) {
-			return 0;
-		}
-	}
-	return *getMemU32Ptr(0x587000, 27340 + 20 * v2);
-}
-
 //----- (00413920) --------------------------------------------------------
 int sub_413920() {
 	sub_42EBB0(1u, sub_413900, 0, "Pause");

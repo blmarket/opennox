@@ -4610,23 +4610,6 @@ void sub_4B7EE0(short a1) {
 	nox_xxx_spriteDeleteStatic_45A4E0_drawable(v2);
 }
 
-//----- (004B7F90) --------------------------------------------------------
-int nox_xxx_spriteShieldLoad_4B7F90() {
-	int result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1313748) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldNW");
-	*getMemU32Ptr(0x5D4594, 1313752) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldN");
-	*getMemU32Ptr(0x5D4594, 1313756) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldNE");
-	*getMemU32Ptr(0x5D4594, 1313760) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldW");
-	*getMemU32Ptr(0x5D4594, 1313768) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldE");
-	*getMemU32Ptr(0x5D4594, 1313772) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldSW");
-	*getMemU32Ptr(0x5D4594, 1313776) = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldS");
-	result = nox_xxx_getTTByNameSpriteMB_44CFC0("SphericalShieldSE");
-	*getMemU32Ptr(0x5D4594, 1313780) = result;
-	*getMemU32Ptr(0x5D4594, 1313764) = 0;
-	*getMemU32Ptr(0x5D4594, 1313784) = 1;
-	return result;
-}
 // 4B8040: variable 'v3' is possibly undefined
 // 4B804D: variable 'v5' is possibly undefined
 

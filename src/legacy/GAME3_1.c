@@ -220,28 +220,6 @@ void sub_4BA670(int a1, int a2, int a3, int a4, int a5) {
 // 4BAA70: variable 'v16' is possibly undefined
 // 4BAA84: variable 'v18' is possibly undefined
 
-//----- (004BAB30) --------------------------------------------------------
-int nox_xxx_prepareLightningEffects_4BAB30() {
-	int result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1316464) = nox_color_rgb_4344A0(255, 255, 255);
-	*getMemU32Ptr(0x5D4594, 1316488) = nox_color_rgb_4344A0(128, 128, 255);
-	*getMemU32Ptr(0x5D4594, 1316424) = nox_color_rgb_4344A0(128, 128, 255);
-	*getMemU32Ptr(0x5D4594, 1316428) = nox_color_rgb_4344A0(64, 64, 255);
-	*getMemU32Ptr(0x5D4594, 1316516) = nox_color_rgb_4344A0(200, 200, 255);
-	*getMemU32Ptr(0x5D4594, 1316512) = nox_color_rgb_4344A0(128, 128, 255);
-	*getMemU32Ptr(0x5D4594, 1316496) = nox_color_rgb_4344A0(255, 255, 255);
-	*getMemU32Ptr(0x5D4594, 1316468) = nox_color_rgb_4344A0(255, 255, 0);
-	*getMemU32Ptr(0x5D4594, 1316460) = nox_color_rgb_4344A0(30, 160, 30);
-	*getMemU32Ptr(0x5D4594, 1316444) = nox_color_rgb_4344A0(60, 140, 60);
-	*getMemU32Ptr(0x5D4594, 1316504) = nox_color_rgb_4344A0(40, 225, 40);
-	*getMemU32Ptr(0x5D4594, 1316480) = nox_color_rgb_4344A0(150, 220, 150);
-	*getMemU32Ptr(0x5D4594, 1316520) = nox_xxx_getTTByNameSpriteMB_44CFC0("BlueSpark");
-	*getMemU32Ptr(0x5D4594, 1316524) = nox_xxx_getTTByNameSpriteMB_44CFC0("YellowSpark");
-	result = nox_xxx_getTTByNameSpriteMB_44CFC0("GreenSpark");
-	*getMemU32Ptr(0x5D4594, 1316528) = result;
-	return result;
-}
 // 4BBC74: variable 'v10' is possibly undefined
 // 4BBC74: variable 'v9' is possibly undefined
 // 4BC002: variable 'v5' is possibly undefined
@@ -1134,40 +1112,6 @@ short sub_4BF9F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
 }
 // 4BFA4C: variable 'v10' is possibly undefined
 // 4BFA4C: variable 'v11' is possibly undefined
-
-//----- (004BFAD0) --------------------------------------------------------
-int sub_4BFAD0() {
-	int v0;         // esi
-	int v1;         // ebx
-	int i;          // edi
-	char* v3;       // eax
-	const char* v4; // ecx
-	int v5;         // ebp
-	int v6;         // ebp
-
-	v0 = 0;
-	v1 = 0;
-	for (i = 0; i < 8; i += 4) {
-		v3 = nox_xxx_gLoadImg_42F970(*(const char**)getMemAt(0x587000, 180960 + i));
-		v4 = *(const char**)getMemAt(0x587000, 180968 + i);
-		*getMemU32Ptr(0x973A20, 16 + i) = v3;
-		*getMemU32Ptr(0x973A20, 24 + i) = nox_xxx_gLoadImg_42F970(v4);
-		v5 = 26;
-		do {
-			*getMemU32Ptr(0x973A20, 32 + v1) = nox_xxx_gLoadImg_42F970(*(const char**)getMemAt(0x587000, 180976 + v1));
-			v1 += 4;
-			--v5;
-		} while (v5);
-		v6 = 27;
-		do {
-			*getMemU32Ptr(0x973A20, 256 + v0) = nox_xxx_gLoadImg_42F970(*(const char**)getMemAt(0x587000, 181184 + v0));
-			v0 += 4;
-			--v6;
-		} while (v6);
-	}
-	*getMemU32Ptr(0x5D4594, 1319052) = nox_xxx_gLoadImg_42F970("MaleMedievalCloakTop");
-	return 1;
-}
 
 //----- (004BFB70) --------------------------------------------------------
 void sub_4BFB70(int a1) {
