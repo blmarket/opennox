@@ -7618,35 +7618,6 @@ int nox_xxx_XFer_ReadMonsterBuffs_52AAB0(uint32_t* a1) {
 }
 // 52AAB0: using guessed type char var_100[256];
 
-//----- (0052AD10) --------------------------------------------------------
-size_t nox_xxx_readNPCVoiceSet_52AD10(int a1) {
-	const char** v1; // eax
-	const char** v2; // esi
-	size_t result;   // eax
-	const char** v4; // eax
-	int v5;          // [esp+4h] [ebp-104h]
-	char v6[256];    // [esp+8h] [ebp-100h]
-
-	if (nox_crypt_IsReadOnly()) {
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v5, 1u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(v6, (unsigned char)v5);
-		v6[(unsigned char)v5] = 0;
-		v4 = (const char**)nox_xxx_getDefaultSoundSet_424350(v6);
-		result = nox_xxx_setNPCVoiceSet_424320(a1, (int)v4);
-	} else {
-		v1 = (const char**)nox_xxx_monsterGetSoundSet_424300(a1);
-		v2 = v1;
-		if (v1) {
-			LOBYTE(v5) = strlen(*v1);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(&v5, 1u);
-			result = nox_xxx_fileReadWrite_426AC0_file3_fread(*v2, (unsigned char)v5);
-		} else {
-			LOBYTE(v5) = 0;
-			result = nox_xxx_fileReadWrite_426AC0_file3_fread(&v5, 1u);
-		}
-	}
-	return result;
-}
 // 52AD10: using guessed type char var_100[256];
 
 //----- (0052ADE0) --------------------------------------------------------

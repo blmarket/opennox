@@ -15,7 +15,6 @@ int sub_43F060(uint32_t* a1);
 int sub_43F0E0(uint32_t* a1);
 char* sub_413890();
 int sub_486640(void* a1, int a2);
-int nox_xxx_parseSoundSetBin_424170(char* a1);
 
 extern void* dword_587000_127004;
 extern uint32_t dword_5d4594_816376;
@@ -282,7 +281,7 @@ func Sub_413890() string {
 }
 
 func Nox_xxx_parseSoundSetBin_424170(path string) int {
-	return int(C.nox_xxx_parseSoundSetBin_424170(internCStr(path)))
+	return int(nox_xxx_parseSoundSetBin_424170(internCStr(path)))
 }
 
 func Sub_43DC00() {

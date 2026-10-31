@@ -3752,41 +3752,6 @@ void set_bitmask_flags_from_plus_separated_names_423930(const char* input, uint3
 	}
 }
 
-//----- (00424170) --------------------------------------------------------
-int nox_xxx_parseSoundSetBin_424170(char* a1) {
-	FILE* v2;                   // ebp
-	nox_monster_soundset_t* v3; // ebx
-	char* v4;                   // edx
-	int v5;                     // eax
-	char v6[256];               // [esp+10h] [ebp-200h]
-	char v7[256];               // [esp+110h] [ebp-100h]
-
-	v2 = nox_binfile_open_408CC0(a1, 0);
-	if (!v2) {
-		return 0;
-	}
-	if (!nox_binfile_cryptSet_408D40(v2, 5)) {
-		return 0;
-	}
-	while (nox_xxx_parseString_409470(v2, v6)) {
-		v3 = calloc(1u, sizeof(nox_monster_soundset_t));
-		v3->next = (nox_monster_soundset_t*)dword_5d4594_588120;
-		v3->field_80 = 0;
-		dword_5d4594_588120 = v3;
-		v4 = (char*)calloc(strlen(v6) + 1, 1);
-		v3->name = v4;
-		strcpy(v4, v6);
-		while (nox_xxx_parseString_409470(v2, v6) && strcmp(v6, "END") && nox_xxx_parseString_409470(v2, v7)) {
-			v5 = nox_xxx_utilFindSound_40AF50(v7);
-			if (!sub_4240F0((int)v3, v6, v5)) {
-				return 0;
-			}
-		}
-	}
-	nox_binfile_close_408D90(v2);
-	return 1;
-}
-
 // 424FE7: variable 'v34' is possibly undefined
 // 424F00: using guessed type char var_100[256];
 

@@ -381,30 +381,6 @@ void sub_445C20() {
 	}
 }
 
-//----- (004463E0) --------------------------------------------------------
-int nox_motd_4463E0(int a1) {
-	FILE* result; // eax
-	FILE* v2;     // edi
-	char* v3;     // eax
-
-	dword_5d4594_826036 = 0;
-	*getMemU32Ptr(0x5D4594, 826040 + 4 * a1) = 0;
-	result = nox_fs_open("motd.txt");
-	v2 = result;
-	if (result) {
-		*getMemU32Ptr(0x5D4594, 826040 + 4 * a1) = nox_fs_fsize(v2);
-		v3 = (char*)calloc(*getMemU32Ptr(0x5D4594, 826040 + 4 * a1) + 1, 1u);
-		dword_5d4594_826036 = v3;
-		if (v3) {
-			nox_binfile_fread_raw_40ADD0(v3, *getMemU32Ptr(0x5D4594, 826040 + 4 * a1), 1u, v2);
-			v3 = *(char**)&dword_5d4594_826036;
-		}
-		v3[(*getMemU32Ptr(0x5D4594, 826040 + 4 * a1))++] = 0;
-		nox_fs_close(v2);
-	}
-	return 0;
-}
-
 //----- (004465C0) --------------------------------------------------------
 int nox_xxx_guiMotdLoad_4465C0() {
 	uint32_t* v0; // eax
