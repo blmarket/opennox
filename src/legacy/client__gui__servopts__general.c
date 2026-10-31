@@ -67,45 +67,6 @@ int nox_xxx_gui_4AD320(int a1) {
 	return dword_5d4594_1309812;
 }
 
-//----- (004AD4B0) --------------------------------------------------------
-int sub_4AD4B0() {
-	uint32_t* v0;       // eax
-	uint32_t* v1;       // esi
-	int v2;             // eax
-	int v3;             // edi
-	char** v4;          // ebx
-	unsigned short* v5; // eax
-	int result;         // eax
-	int v7;             // edi
-	int v8;             // ecx
-	int v9;             // [esp+Ch] [ebp-4h]
-
-	v0 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1309812, 10317);
-	v1 = v0;
-	v2 = nox_xxx_guiFontHeightMB_43F320(v0[59]) + 1;
-	v3 = 0;
-	v4 = (char**)getMemAt(0x587000, 173540);
-	v1[7] = v1[5] + 4 * v2 + 2;
-	v1[3] = 4 * v2 + 2;
-	do {
-		v5 = nox_strman_loadString_40F1D0(*v4, 0, "C:\\NoxPost\\src\\client\\Gui\\ServOpts\\general.c", 92);
-		nox_xxx_drawGetStringSize_43F840(v1[59], v5, &v9, 0, 0);
-		if (v9 > v3) {
-			v3 = v9;
-		}
-		++v4;
-	} while ((int)v4 < (int)getMemAt(0x587000, 173556));
-	result = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1309812, 10316)->width;
-	v7 = v3 + 7;
-	if (v7 <= result) {
-		v7 = result;
-	}
-	v8 = v1[6];
-	v1[2] = v7;
-	v1[4] = v8 - v7;
-	return result;
-}
-
 //----- (004AD840) --------------------------------------------------------
 int sub_4AD840() {
 	int result;   // eax

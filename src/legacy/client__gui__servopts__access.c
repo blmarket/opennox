@@ -16,46 +16,6 @@ extern uint32_t dword_5d4594_1045532;
 extern uint32_t dword_5d4594_1045528;
 extern uint32_t dword_5d4594_1045516;
 
-//----- (00454640) --------------------------------------------------------
-int sub_454640() {
-	uint32_t* v0;       // eax
-	uint32_t* v1;       // esi
-	int v2;             // eax
-	unsigned short* v3; // eax
-	unsigned short* v4; // eax
-	unsigned short* v5; // eax
-	int v6;             // eax
-	int v7;             // eax
-	int result;         // eax
-	int v9;             // [esp+4h] [ebp-8h]
-	int v10;            // [esp+8h] [ebp-4h]
-
-	v0 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045516, 10123);
-	v1 = v0;
-	v2 = nox_xxx_guiFontHeightMB_43F320(v0[59]) + 1;
-	v1[7] = v1[5] + 4 * v2 + 2;
-	v1[3] = 4 * v2 + 2;
-	v3 = nox_strman_loadString_40F1D0("WARRIOR", 0, "C:\\NoxPost\\src\\client\\Gui\\ServOpts\\access.c", 88);
-	nox_xxx_drawGetStringSize_43F840(v1[59], v3, &v9, 0, 0);
-	v4 = nox_strman_loadString_40F1D0("WIZARD", 0, "C:\\NoxPost\\src\\client\\Gui\\ServOpts\\access.c", 89);
-	nox_xxx_drawGetStringSize_43F840(v1[59], v4, &v10, 0, 0);
-	if (v10 > v9) {
-		v9 = v10;
-	}
-	v5 = nox_strman_loadString_40F1D0("CONJURER", 0, "C:\\NoxPost\\src\\client\\Gui\\ServOpts\\access.c", 94);
-	nox_xxx_drawGetStringSize_43F840(v1[59], v5, &v10, 0, 0);
-	v6 = v9;
-	if (v10 > v9) {
-		v6 = v10;
-	}
-	v7 = v6 + 7;
-	v9 = v7;
-	v1[2] = v7;
-	result = v9 + v1[4];
-	v1[6] = result;
-	return result;
-}
-
 //----- (00454740) --------------------------------------------------------
 int* sub_454740() {
 	char* v0;                // esi
