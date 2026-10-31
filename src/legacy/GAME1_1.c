@@ -193,25 +193,6 @@ int sub_418BC0(int a1) {
 	return v1;
 }
 
-//----- (00418C80) --------------------------------------------------------
-uint32_t* nox_xxx_objGetTeamByNetCode_418C80(int a1) {
-	int v1;       // eax
-	uint32_t* v3; // eax
-
-	if (nox_common_gameFlags_check_40A5C0(1)) {
-		v1 = nox_server_getObjectFromNetCode_4ECCB0(a1);
-		if (v1) {
-			return (uint32_t*)(v1 + 48);
-		}
-	} else {
-		v3 = nox_xxx_netSpriteByCodeDynamic_45A6F0(a1);
-		if (v3) {
-			return v3 + 6;
-		}
-	}
-	return 0;
-}
-
 //----- (00418CD0) --------------------------------------------------------
 void nox_xxx_teamRenameMB_418CD0(wchar2_t* a1, wchar2_t* a2) {
 	int v2;      // eax
