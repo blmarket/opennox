@@ -2603,20 +2603,6 @@ int sub_4C3390() {
 	return 1;
 }
 
-//----- (004C3410) --------------------------------------------------------
-int sub_4C3410(int* a1) {
-	int* v1; // esi
-	int v2;  // edx
-	int v4;  // [esp+4h] [ebp-4h]
-
-	v1 = a1;
-	nox_client_wndGetPosition_46AA60(a1, &a1, &v4);
-	v2 = v1[25];
-	a1 = (int*)((char*)a1 + v1[24]);
-	nox_client_drawImageAt_47D2C0(v1[15], (int)a1, v2 + v4);
-	return 1;
-}
-
 //----- (004C3500) --------------------------------------------------------
 int sub_4C3500() {
 	uint32_t* v0; // ecx

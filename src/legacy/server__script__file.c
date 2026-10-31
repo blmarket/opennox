@@ -5,32 +5,13 @@
 #include "GAME4_3.h"
 #include "common/fs/nox_fs.h"
 #include "server__script__builtin.h"
+#include "server__script__file.h"
 
 extern unsigned int dword_5d4594_3835312;
 
 unsigned int dword_5d4594_2489420 = 0;
 unsigned int dword_5d4594_2489424 = 0;
 unsigned int dword_5d4594_2489428 = 0;
-
-//----- (00542B70) --------------------------------------------------------
-int nox_script_readInt_542B70(FILE* f) {
-	int v = 0;
-	nox_fs_fread(f, &v, 4);
-	return v;
-}
-
-//----- (00542B90) --------------------------------------------------------
-double nox_script_readFloat_542B90(FILE* f) {
-	float v = 0;
-	nox_fs_fread(f, &v, 4);
-	return v;
-}
-
-//----- (00542BD0) --------------------------------------------------------
-int nox_script_writeFloat_542BD0(float v, FILE* f) { return nox_fs_fwrite(f, &v, 4) / 4; }
-
-//----- (00542BB0) --------------------------------------------------------
-int nox_script_writeInt_542BB0(int v, FILE* f) { return nox_fs_fwrite(f, &v, 4) / 4; }
 
 //----- (00542380) --------------------------------------------------------
 int nox_script_readWriteYyy_542380(FILE* f1, FILE* f2, int a3) {
@@ -342,46 +323,6 @@ int nox_script_readWriteYyy_542380(FILE* f1, FILE* f2, int a3) {
 	}
 }
 
-//----- (005418C0) --------------------------------------------------------
-int nox_script_readWriteJjj_5418C0(FILE* a1, FILE* a2, FILE* a3) {
-	int i;          // ebx
-	int result;     // eax
-	int j;          // edi
-	size_t v6;      // [esp+10h] [ebp-1010h]
-	int v7;         // [esp+14h] [ebp-100Ch]
-	int v8;         // [esp+18h] [ebp-1008h]
-	int v9;         // [esp+1Ch] [ebp-1004h]
-	char v10[4096]; // [esp+20h] [ebp-1000h]
-
-	strcpy((char*)v10, "STRG");
-	v6 = strlen((const char*)v10);
-	nox_fs_fread(a1, v10, v6);
-	nox_fs_fread(a2, v10, v6);
-	nox_fs_fwrite(a3, v10, v6);
-	nox_fs_fread(a1, &v8, 4);
-	nox_fs_fread(a2, &v7, 4);
-	dword_5d4594_2489424 = v8;
-	v9 = v8 + v7;
-	nox_fs_fwrite(a3, &v9, 4);
-	for (i = 0; i < v8; ++i) {
-		nox_fs_fread(a1, &v6, 4);
-		nox_fs_fread(a1, v10, v6);
-		v10[v6] = 0;
-		nox_fs_fwrite(a3, &v6, 4);
-		nox_fs_fwrite(a3, v10, v6);
-	}
-	result = v7;
-	for (j = 0; j < v7; ++j) {
-		nox_fs_fread(a2, &v6, 4);
-		nox_fs_fread(a2, v10, v6);
-		v10[v6] = 0;
-		nox_fs_fwrite(a3, &v6, 4);
-		nox_fs_fwrite(a3, v10, v6);
-		result = v7;
-	}
-	return result;
-}
-
 //----- (00541E40) --------------------------------------------------------
 int nox_script_readWriteVvv_541E40(FILE* a1, FILE* a2, FILE* a3) {
 	size_t v4; // [esp+10h] [ebp-1034h]
@@ -487,34 +428,6 @@ int nox_script_readWriteVvv_541E40(FILE* a1, FILE* a2, FILE* a3) {
 	nox_script_readWriteYyy_542380(a1, a3, 0);
 	nox_fs_fseek_cur(a3, -4);
 	return nox_script_readWriteYyy_542380(a2, a3, 1);
-}
-
-//----- (00541D80) --------------------------------------------------------
-int nox_script_readWriteIii_541D80(FILE* a1, FILE* a2) {
-	int v2;     // ebx
-	int result; // eax
-	int v4;     // [esp+Ch] [ebp-100Ch]
-	int v5;     // [esp+10h] [ebp-1008h]
-	int v6;     // [esp+14h] [ebp-1004h]
-	int v7;     // [esp+18h] [ebp-1000h]
-
-	nox_fs_fread(a1, &v7, 4u);
-	v2 = 0;
-	nox_fs_fwrite(a2, &v7, 4);
-	nox_fs_fread(a1, &v4, 4u);
-	nox_fs_fwrite(a2, &v4, 4);
-	nox_fs_fread(a1, &v5, 4u);
-	nox_fs_fwrite(a2, &v5, 4);
-	result = v4;
-	if (v4 && v4 > 0) {
-		do {
-			nox_fs_fread(a1, &v6, 4u);
-			nox_fs_fwrite(a2, &v6, 4);
-			result = v4;
-			++v2;
-		} while (v2 < v4);
-	}
-	return result;
 }
 
 //----- (00541A50) --------------------------------------------------------

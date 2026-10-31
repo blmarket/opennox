@@ -2593,23 +2593,6 @@ void nox_client_screenParticlesDraw_431720(nox_draw_viewport_t* rdr) {
 
 // 4335F8: variable 'v12' is possibly undefined
 
-//----- (00436550) --------------------------------------------------------
-int sub_436550() {
-	int v0; // eax
-
-	if (sub_459DA0() || nox_gui_xxx_check_446360() || sub_49CB40() || sub_49C810() || sub_446950() || sub_4706A0() ||
-		nox_gui_console_flagXxx_451410()) {
-		v0 = gameFrame();
-	} else {
-		v0 = gameFrame();
-		if (gameFrame() != 2) {
-			return gameFrame() - *getMemU32Ptr(0x5D4594, 811920) == 1;
-		}
-	}
-	*getMemU32Ptr(0x5D4594, 811920) = v0;
-	return 1;
-}
-
 //----- (00437100) --------------------------------------------------------
 void sub_4706C0(int a1);
 void sub_437100() {

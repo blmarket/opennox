@@ -2412,23 +2412,6 @@ int sub_456070() {
 	return 1;
 }
 
-//----- (004560D0) --------------------------------------------------------
-int sub_4560D0(int a1, int a2) {
-	int v2; // eax
-	int v4; // [esp+4h] [ebp-8h]
-	int v5; // [esp+8h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &v4, &v5);
-	v2 = *(uint32_t*)(a2 + 24);
-	if (v2) {
-		nox_client_drawImageAt_47D2C0(v2, v4, v5);
-	}
-	if (*(uint8_t*)(a1 + 4) & 0x20 && *getMemU32Ptr(0x5D4594, 1045648)) {
-		nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1045648), v4 - 4, v5 - 4);
-	}
-	return 1;
-}
-
 //----- (00456500) --------------------------------------------------------
 int sub_456500() {
 	uint32_t* v0; // ebp

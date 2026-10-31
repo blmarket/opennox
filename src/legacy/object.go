@@ -528,7 +528,7 @@ func Nox_xxx_playerTryDequip_4F2FB0(obj, item *server.Object) bool {
 }
 
 func Nox_xxx_inventoryPutImpl_4F3070(obj, item *server.Object, a3 int) {
-	C.nox_xxx_inventoryPutImpl_4F3070(asObjectC(obj), asObjectC(item), C.int(a3))
+	nox_xxx_inventoryPutImpl_4F3070(asObjectC(obj), asObjectC(item), C.int(a3))
 }
 
 func Nox_xxx_orderUnit_533900(owner, obj *server.Object, order uint32) {

@@ -42,7 +42,6 @@ extern uint32_t dword_5d4594_1567960;
 extern uint32_t dword_5d4594_1568280;
 extern uint32_t dword_5d4594_1568288;
 extern uint32_t dword_5d4594_1563320;
-extern uint32_t dword_5d4594_1568308;
 extern uint32_t dword_5d4594_1567988;
 extern uint32_t dword_5d4594_1565628;
 extern uint32_t dword_5d4594_1565632;
@@ -4928,60 +4927,6 @@ LABEL_21:
 	return 1;
 }
 
-//----- (004EEA90) --------------------------------------------------------
-void nox_xxx_setSomePoisonData_4EEA90(int a1, int a2) {
-	int v2;   // eax
-	int v3;   // eax
-	int v4;   // eax
-	char* v5; // eax
-	int v6;   // eax
-
-	if (a1) {
-		if (!*(uint8_t*)(a1 + 540) && a2 > 0) {
-			v2 = *(uint32_t*)(a1 + 556);
-			if (v2) {
-				*(uint32_t*)(v2 + 16) = gameFrame();
-			}
-		}
-		v3 = *(uint32_t*)(a1 + 8);
-		*(uint8_t*)(a1 + 540) = a2;
-		if (v3 & 4) {
-			v4 = *(uint32_t*)(a1 + 748);
-			if (a2 != 0) {
-				nox_xxx_netNeedTimestampStatus_4174F0(*(uint32_t*)(v4 + 276), 1024);
-			} else {
-				nox_xxx_playerUnsetStatus_417530(*(uint32_t*)(v4 + 276), 1024);
-			}
-		} else if (v3 & 2) {
-			if (nox_common_gameFlags_check_40A5C0(2048) && *(uint8_t*)(a1 + 12) & 0x10) {
-				v5 = nox_common_playerInfoFromNum_417090(31);
-				if (!v5) {
-					goto LABEL_19;
-				}
-				v6 = *((uint32_t*)v5 + 514);
-				if (!v6) {
-					goto LABEL_19;
-				}
-			} else {
-				if ((signed char)*(uint8_t*)(a1 + 12) >= 0) {
-					goto LABEL_19;
-				}
-				v6 = *(uint32_t*)(a1 + 508);
-				if (!v6) {
-					goto LABEL_19;
-				}
-			}
-			nox_xxx_netReportObjectPoison_4D7F40(v6, (uint32_t*)a1, a2 != 0);
-		}
-	LABEL_19:
-		if (a2) {
-			*(uint16_t*)(a1 + 542) = 1000;
-		} else {
-			*(uint16_t*)(a1 + 542) = 0;
-		}
-	}
-}
-
 //----- (004EEB80) --------------------------------------------------------
 unsigned short nox_xxx_playerManaAdd_4EEB80(nox_object_t* unitp, short amount) {
 	int unit = unitp;
@@ -5280,34 +5225,6 @@ void sub_4EF410(int a1, unsigned char a2) {
 	if (nox_common_gameFlags_check_40A5C0(2048)) {
 		sub_57AF30(a1, 0);
 	}
-}
-
-//----- (004EF750) --------------------------------------------------------
-nox_object_t* nox_xxx_playerRespawnItem_4EF750(nox_object_t* a1p, char* a2, int* a3, int a4, int a5) {
-	int a1 = a1p;
-	uint32_t* v5;                    // eax
-	uint32_t* v6;                    // esi
-	void (*v7)(uint32_t*, uint32_t); // eax
-	int v8;                          // eax
-
-	v5 = nox_xxx_newObjectByTypeID_4E3810(a2);
-	v6 = v5;
-	if (v5) {
-		v7 = (void (*)(uint32_t*, uint32_t))v5[172];
-		if (v7) {
-			v7(v6, 0);
-		}
-		if (a3) {
-			nox_xxx_modifSetItemAttrs_4E4990((int)v6, a3);
-		}
-		nox_xxx_inventoryServPlace_4F36F0(a1, (int)v6, a4, a5);
-		v8 = v6[2];
-		v6[4] &= 0xFFF7FFFF;
-		if (v8 & 0x3001000) {
-			*(uint32_t*)(v6[187] + 4) |= 1u;
-		}
-	}
-	return v6;
 }
 
 //----- (004EF7D0) --------------------------------------------------------
@@ -5911,59 +5828,6 @@ LABEL_12:
 		}
 	}
 	return 1 << v5;
-}
-
-//----- (004F0C70) --------------------------------------------------------
-uint32_t* nox_xxx_rewardAbilityBook_4F0C70(int a1) {
-	int v1;           // esi
-	int v2;           // ecx
-	int i;            // eax
-	uint32_t* result; // eax
-	int v5;           // eax
-	int v6;           // edx
-	int v7;           // ecx
-	int v8;           // ebx
-
-	v1 = *(uint32_t*)(a1 + 692);
-	if (!(*(uint8_t*)(v1 + 4) & 2)) {
-		v8 = nox_common_randomInt_415FA0(1, 5);
-		goto LABEL_16;
-	}
-	v2 = 0;
-	for (i = 0; i < 6; ++i) {
-		if (*(uint8_t*)(v1 + i + 145) == 1) {
-			++v2;
-		}
-	}
-	if (!v2) {
-		return 0;
-	}
-	v5 = nox_common_randomInt_415FA0(0, v2 - 1);
-	v6 = 0;
-	v7 = 0;
-	while (1) {
-		if (*(uint8_t*)(v1 + v7 + 145) == 1) {
-			if (v6 != v5) {
-				++v6;
-				goto LABEL_12;
-			}
-			v8 = v7;
-			break;
-		}
-	LABEL_12:
-		if (++v7 >= 6) {
-			return 0;
-		}
-	}
-LABEL_16:
-	if (!v8) {
-		return 0;
-	}
-	result = nox_xxx_newObjectByTypeID_4E3810("AbilityBook");
-	if (result) {
-		*(uint8_t*)result[184] = v8;
-	}
-	return result;
 }
 
 //----- (004F0D20) --------------------------------------------------------
@@ -7383,117 +7247,6 @@ int sub_4F27A0(int a1) {
 	return result;
 }
 
-//----- (004F2960) --------------------------------------------------------
-int sub_4F2960(int a1) {
-	int v1;             // eax
-	int v2;             // eax
-	int v3;             // eax
-	int v4;             // eax
-	int v5;             // eax
-	int v6;             // ebx
-	int v7;             // ecx
-	char v8;            // dl
-	unsigned char* v9;  // edi
-	int v10;            // esi
-	unsigned char* v11; // edx
-	int v12;            // esi
-	uint8_t* v13;       // ecx
-	unsigned char* v14; // edx
-	int v16;            // [esp+10h] [ebp-4h]
-
-	v16 = *(uint32_t*)(a1 + 692);
-	if (!dword_5d4594_1568308) {
-		v1 = nox_xxx_modifGetIdByName_413290("Replenishment1");
-		dword_5d4594_1568308 = nox_xxx_modifGetDescById_413330(v1);
-		v2 = nox_xxx_modifGetIdByName_413290("Replenishment2");
-		*getMemU32Ptr(0x5D4594, 1568312) = nox_xxx_modifGetDescById_413330(v2);
-		v3 = nox_xxx_modifGetIdByName_413290("Replenishment3");
-		*getMemU32Ptr(0x5D4594, 1568316) = nox_xxx_modifGetDescById_413330(v3);
-		v4 = nox_xxx_modifGetIdByName_413290("Replenishment4");
-		*getMemU32Ptr(0x5D4594, 1568320) = nox_xxx_modifGetDescById_413330(v4);
-	}
-	if (*(uint32_t*)(a1 + 8) & 0x1000000) {
-		v5 = nox_xxx_weaponInventoryEquipFlags_415820(a1);
-	} else {
-		v5 = nox_xxx_unitArmorInventoryEquipFlags_415C70(a1);
-	}
-	v6 = 2;
-	while (1) {
-		v7 = *(uint32_t*)(v16 + 4 * v6);
-		if (!v7) {
-			goto LABEL_40;
-		}
-		v8 = *(uint8_t*)(v7 + 36);
-		v9 = 0;
-		if (v6 == 2) {
-			if (!(v8 & 1)) {
-				return 0;
-			}
-		} else if (!(v8 & 2)) {
-			return 0;
-		}
-		v10 = 0;
-		if (!*getMemU32Ptr(0x587000, 209344)) {
-			// nop
-		} else {
-			v11 = getMemAt(0x587000, 209344);
-			while (1) {
-				if (*((uint32_t*)v11 - 1) == v7) {
-					v9 = getMemAt(0x587000, 209336 + 24 * v10);
-					break;
-				}
-				v11 += 24;
-				++v10;
-				if (!*(uint32_t*)v11) {
-					break;
-				}
-			}
-		}
-		if (!v9) {
-			if (v7 == dword_5d4594_1568308) {
-				goto LABEL_A;
-			}
-			if (v7 != *getMemU32Ptr(0x5D4594, 1568312) && v7 != *getMemU32Ptr(0x5D4594, 1568316) &&
-				v7 != *getMemU32Ptr(0x5D4594, 1568320)) {
-				return 0;
-			}
-		}
-		if (v7 == dword_5d4594_1568308 || v7 == *getMemU32Ptr(0x5D4594, 1568312) ||
-			v7 == *getMemU32Ptr(0x5D4594, 1568316) || v7 == *getMemU32Ptr(0x5D4594, 1568320)) {
-			goto LABEL_A;
-		}
-		if (*(uint32_t*)(a1 + 8) & 0x1000000) {
-			if (!(v5 & *(uint32_t*)(v7 + 28)) || v5 & *((uint32_t*)v9 + 5)) {
-				return 0;
-			}
-		} else if (!(v5 & *(uint32_t*)(v7 + 32)) || v5 & *((uint32_t*)v9 + 4)) {
-			return 0;
-		}
-		goto LABEL_40;
-	LABEL_A:
-		v12 = 0;
-		if (!*getMemU32Ptr(0x587000, 208180)) {
-			return 0;
-		}
-		v13 = *(uint8_t**)getMemAt(0x587000, 208180);
-		v14 = getMemAt(0x587000, 208180);
-		do {
-			if (*v13 == 35 && *((uint32_t*)v14 + 1) == *(unsigned short*)(a1 + 4)) {
-				v12 = 1;
-			}
-			v13 = (uint8_t*)*((uint32_t*)v14 + 5);
-			v14 += 20;
-		} while (v13);
-		if (!v12) {
-			return 0;
-		}
-	LABEL_40:
-		if (++v6 >= 4) {
-			return 1;
-		}
-	}
-}
-
 //----- (004F2B20) --------------------------------------------------------
 int sub_4F2B20(int a1) {
 	int result; // eax
@@ -7614,44 +7367,6 @@ int nox_xxx_playerTryDequip_4F2FB0(nox_object_t* a1, const nox_object_t* object)
 		result = 1;
 	}
 	return result;
-}
-
-//----- (004F3070) --------------------------------------------------------
-void nox_xxx_inventoryPutImpl_4F3070(nox_object_t* a1p, nox_object_t* item, int a3) {
-	int a1 = a1p;
-	int v3; // ebp
-	int v4; // eax
-	int v5; // ebx
-	int i;  // eax
-	int v7; // ecx
-
-	v3 = 0;
-	if (a1 && item && !(*(uint8_t*)(a1 + 16) & 0x20) && !(item->obj_flags & 0x20)) {
-		*(uint32_t*)&item->field_125 = 0;
-		*(uint32_t*)&item->inv_next_item = *(uint32_t*)(a1 + 504);
-		v4 = *(uint32_t*)(a1 + 504);
-		if (v4) {
-			*(uint32_t*)(v4 + 500) = item;
-		}
-		*(uint32_t*)(a1 + 504) = item;
-		*(uint32_t*)&item->inv_holder = a1;
-		nox_xxx_unitSetOwner_4EC290(a1, item);
-		if (*(uint8_t*)(a1 + 8) & 4) {
-			v5 = *(uint32_t*)(*(uint32_t*)(a1 + 748) + 276);
-			if (a3) {
-				nox_xxx_netReportPickup_4D8A60(*(unsigned char*)(v5 + 2064), item);
-			}
-			nox_xxx_protect_56FBF0(*(uint32_t*)(v5 + 4632), item);
-			for (i = *(uint32_t*)(a1 + 504); i; v3 += v7) {
-				v7 = *(unsigned char*)(i + 488);
-				i = *(uint32_t*)(i + 496);
-			}
-			*(uint32_t*)(v5 + 3656) = v3 > *(unsigned short*)(a1 + 490);
-		}
-		if (*(uint8_t*)&item->obj_class & 0x40) {
-			nox_xxx_aud_501960(820, a1, 0, 0);
-		}
-	}
 }
 
 //----- (004F3180) --------------------------------------------------------

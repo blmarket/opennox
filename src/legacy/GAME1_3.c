@@ -376,20 +376,6 @@ int nox_xxx_drawMessageLines_445530() {
 	return result;
 }
 
-//----- (004456E0) --------------------------------------------------------
-int nox_xxx_guiChatMode_4456E0(int* a1) {
-	int* v1; // esi
-	int v2;  // edx
-	int v4;  // [esp+4h] [ebp-4h]
-
-	v1 = a1;
-	nox_client_wndGetPosition_46AA60(a1, &a1, &v4);
-	v2 = v1[25];
-	a1 = (int*)((char*)a1 + v1[24]);
-	nox_client_drawImageAt_47D2C0(v1[15], (int)a1, v2 + v4);
-	return 1;
-}
-
 // 445B20: using guessed type int nox_xxx_quitDialogYes_445B20();
 
 //----- (00445B20) --------------------------------------------------------
