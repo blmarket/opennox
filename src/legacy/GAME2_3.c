@@ -1892,21 +1892,6 @@ int nox_xxx_loadReflSheild_499360() {
 	}
 }
 
-//----- (00499810) --------------------------------------------------------
-int nox_xxx_drawShield_499810(nox_draw_viewport_t* vp, nox_drawable* dr) {
-	int a1 = vp;
-	int a2 = dr;
-	int v3; // [esp-4h] [ebp-8h]
-
-	*(uint32_t*)(*getMemU32Ptr(0x5D4594, 1217468 + 4 * *(unsigned char*)(a2 + 297)) + 12) =
-		*(uint32_t*)(a2 + 12) + *getMemU32Ptr(0x587000, 161776 + 8 * *(unsigned char*)(a2 + 297));
-	*(uint32_t*)(*getMemU32Ptr(0x5D4594, 1217468 + 4 * *(unsigned char*)(a2 + 297)) + 16) =
-		*(uint32_t*)(a2 + 16) + *(short*)(a2 + 104) + *getMemU32Ptr(0x587000, 161780 + 8 * *(unsigned char*)(a2 + 297));
-	v3 = *getMemU32Ptr(0x5D4594, 1217468 + 4 * *(unsigned char*)(a2 + 297));
-	(*(void (**)(int, int))(v3 + 300))(a1, v3);
-	return 0;
-}
-
 //----- (00499880) --------------------------------------------------------
 uint32_t* nox_xxx_fxDrawTurnUndead_499880(short* a1) {
 	int i;            // ebx

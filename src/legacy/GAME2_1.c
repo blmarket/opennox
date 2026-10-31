@@ -1094,28 +1094,6 @@ void sub_465CD0(uint32_t* a1, int a2, int a3, int a4) {
 	}
 }
 
-//----- (00465D50) --------------------------------------------------------
-int sub_465D50_draw(int a1) {
-	int v2;     // eax
-	int result; // eax
-	int v4;     // [esp+0h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60(*(uint32_t**)(a1 + 396), &v4, &a1);
-	v2 = sub_4615C0();
-	if (v2) {
-		*(uint32_t*)(v2 + 12) = v4 + 51;
-		*(uint32_t*)(v2 + 16) = a1 + 81;
-		(*(void (**)(unsigned char*, int))(v2 + 300))(getMemAt(0x5D4594, 1049732), v2);
-		result = 1;
-	} else {
-		if (!dword_5d4594_1062496 && !dword_5d4594_1062492) {
-			nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1050000), v4 + 21, a1 + 50);
-		}
-		result = 1;
-	}
-	return result;
-}
-
 //----- (00465DE0) --------------------------------------------------------
 int sub_465DE0(int a1) {
 	dword_5d4594_1049844 = a1;
