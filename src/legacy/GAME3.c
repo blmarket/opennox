@@ -1444,19 +1444,6 @@ int sub_4A4970() {
 	return 1;
 }
 
-//----- (004A49D0) --------------------------------------------------------
-int sub_4A49D0(int yTop, int a2) {
-	uint32_t* v1; // esi
-	int xLeft;    // [esp+4h] [ebp-4h]
-
-	v1 = (uint32_t*)yTop;
-	if (*getMemU32Ptr(0x5D4594, 1307740) != *(uint32_t*)yTop) {
-		nox_client_wndGetPosition_46AA60((uint32_t*)yTop, &xLeft, &yTop);
-		nox_client_drawRectFilledAlpha_49CF10(xLeft, yTop, v1[6] - v1[4], v1[7] - v1[5]);
-	}
-	return 1;
-}
-
 //----- (004A5E90) --------------------------------------------------------
 void sub_4A5E90_A();
 int sub_4A5E90() {
@@ -2763,20 +2750,6 @@ int sub_4AB390(int a1, int a2, int* a3, int a4) {
 	return result;
 }
 
-//----- (004AB420) --------------------------------------------------------
-int sub_4AB420(int* a1) {
-	int* v1; // esi
-	int v2;  // edx
-	int v4;  // [esp+4h] [ebp-4h]
-
-	v1 = a1;
-	nox_client_wndGetPosition_46AA60(a1, &a1, &v4);
-	v2 = v1[25];
-	a1 = (int*)((char*)a1 + v1[24]);
-	nox_client_drawImageAt_47D2C0(v1[15], (int)a1, v2 + v4);
-	return 1;
-}
-
 //----- (004ABDA0) --------------------------------------------------------
 int sub_4ABDA0(int a1, short a2, short a3, uint32_t* a4) {
 	int v4;          // edi
@@ -3651,16 +3624,6 @@ int nox_game_initOptionsInGame_4ADAD0() {
 	nox_window_set_hidden((int)v24, 0);
 	nox_window_set_hidden(*(int*)&dword_5d4594_1309820, 1);
 	nox_window_set_hidden(*(int*)&dword_5d4594_1309824, 1);
-	return 1;
-}
-
-//----- (004ADEF0) --------------------------------------------------------
-int sub_4ADEF0(uint32_t* a1, int a2) {
-	int xLeft; // [esp+4h] [ebp-8h]
-	int yTop;  // [esp+8h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60(a1, &xLeft, &yTop);
-	nox_client_drawRectFilledAlpha_49CF10(xLeft, yTop, a1[2], a1[3]);
 	return 1;
 }
 

@@ -1096,18 +1096,6 @@ int sub_479C40(uint32_t* a1, int a2) {
 	return nox_xxx_wndButtonDrawNoImg_4A81D0((int)a1, a2);
 }
 
-//----- (00479CB0) --------------------------------------------------------
-int sub_479CB0(int a1, int a2) {
-	int v2; // esi
-	int v4; // [esp+4h] [ebp-8h]
-	int v5; // [esp+8h] [ebp-4h]
-
-	v2 = *(uint32_t*)(a2 + 24);
-	nox_client_wndGetPosition_46AA60(*(uint32_t**)&dword_5d4594_1123524, &v4, &v5);
-	nox_client_drawImageAt_47D2C0(v2, nox_win_width - NOX_DEFAULT_WIDTH, nox_win_height - NOX_DEFAULT_HEIGHT);
-	return 1;
-}
-
 // 4514E0: using guessed type void  nullsub_4(uint32_t, uint32_t, uint32_t, uint32_t);
 
 // 480232: variable 'v2' is possibly undefined
