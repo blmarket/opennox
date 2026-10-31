@@ -1397,45 +1397,6 @@ int nox_xxx_guiServerAccessLoad_4541D0(int a1) {
 	return dword_5d4594_1045516;
 }
 
-//----- (00454A90) --------------------------------------------------------
-int sub_454A90(int a1, int a2) {
-	uint16_t* v2; // eax
-	int v3;       // eax
-	char v4;      // cl
-	int xLeft;    // [esp+8h] [ebp-8h]
-	int yTop;     // [esp+Ch] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
-	if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-		if (*(uint32_t*)(a2 + 20) != 0x80000000) {
-			nox_client_drawRectFilledAlpha_49CF10(xLeft, yTop, *(uint32_t*)(a1 + 8), *(uint32_t*)(a1 + 12));
-		}
-	} else {
-		nox_client_drawImageAt_47D2C0(*(uint32_t*)(a2 + 24), xLeft, yTop);
-	}
-	if (*(uint8_t*)(dword_5d4594_1045540 + 4) & 8) {
-		v2 = (uint16_t*)nox_window_call_field_94(*(int*)&dword_5d4594_1045540, 16413, 0, 0);
-		if (v2 && *v2) {
-			if (!(*(uint8_t*)(dword_5d4594_1045544 + 4) & 8)) {
-				nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1045544, 1);
-			}
-		} else if (*(uint8_t*)(dword_5d4594_1045544 + 4) & 8) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1045544, 0);
-		}
-	}
-	v3 = nox_window_call_field_94(*(int*)&dword_5d4594_1045596, 16404, 0, 0);
-	v4 = *(uint8_t*)(dword_5d4594_1045548 + 4);
-	if (v3 < 0) {
-		if (v4 & 8) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1045548, 0);
-		}
-	} else if (!(v4 & 8)) {
-		nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1045548, 1);
-		return 1;
-	}
-	return 1;
-}
-
 //----- (00454BA0) --------------------------------------------------------
 int nox_xxx_windowAccessProc_454BA0(int a1, int a2, int* a3, int a4) {
 	int v4;                 // eax
@@ -2058,46 +2019,6 @@ int sub_456500() {
 		result = nox_xxx_wnd_46ABB0((int)v1, 1);
 	}
 	return result;
-}
-
-//----- (00456640) --------------------------------------------------------
-int sub_456640(int a1, int a2) {
-	uint32_t* v2; // eax
-	uint32_t* v3; // eax
-	uint32_t* v4; // esi
-	uint32_t* v5; // eax
-	uint32_t* v6; // eax
-	uint32_t* v7; // eax
-	int xLeft;    // [esp+4h] [ebp-8h]
-	int yTop;     // [esp+8h] [ebp-4h]
-
-	nox_xxx_objGetTeamByNetCode_418C80(nox_player_netCode_85319C);
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
-	if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-		if (*(uint32_t*)(a2 + 20) != 0x80000000) {
-			nox_client_drawRectFilledAlpha_49CF10(xLeft, yTop, *(uint32_t*)(a1 + 8), *(uint32_t*)(a1 + 12));
-		}
-	} else {
-		nox_client_drawImageAt_47D2C0(*(uint32_t*)(a2 + 24), xLeft, yTop);
-	}
-	if (nox_common_gameFlags_check_40A5C0(1) && !nox_common_gameFlags_check_40A5C0(0x8000) && !sub_40A740()) {
-		v2 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10502);
-		if (nox_window_call_field_94((int)v2, 16404, 0, 0) < 0) {
-			v6 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10503);
-			nox_xxx_wnd_46ABB0((int)v6, 0);
-		} else {
-			v3 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10501);
-			v4 = (uint32_t*)nox_window_call_field_94((int)v3, 16404, 0, 0);
-			v5 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10503);
-			nox_xxx_wnd_46ABB0((int)v5, *v4 >= 0);
-		}
-	}
-	v7 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045684, 10502);
-	if (nox_window_call_field_94((int)v7, 16404, 0, 0) < 0) {
-		nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1045688, 0);
-		nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1045692, 0);
-	}
-	return 1;
 }
 
 //----- (00456BB0) --------------------------------------------------------

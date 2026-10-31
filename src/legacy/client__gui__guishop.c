@@ -139,30 +139,6 @@ wchar2_t* sub_478B10(int2* a1) {
 	return result;
 }
 
-//----- (00478BC0) --------------------------------------------------------
-wchar2_t* sub_478BC0(int* a1) {
-	uint32_t* v1;    // esi
-	wchar2_t* result; // eax
-	int v3;          // [esp+4h] [ebp-10h]
-	int v4;          // [esp+8h] [ebp-Ch]
-	int v5;          // [esp+Ch] [ebp-8h]
-	int v6;          // [esp+10h] [ebp-4h]
-
-	v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1098576, 3806);
-	nox_client_wndGetPosition_46AA60(v1, &v5, &v6);
-	nox_window_get_size((int)v1, &v4, &v3);
-	nox_xxx_drawSetTextColor_434390(nox_color_white_2523948);
-	nox_client_drawImageAt_47D2C0(dword_5d4594_1098456, *a1, a1[1]);
-	result = *(wchar2_t**)&dword_5d4594_1098600;
-	if (dword_5d4594_1098600 ||
-		(result = nox_strman_loadString_40F1D0("RepairInstructions", *(uint32_t**)&dword_5d4594_1098600,
-											   "C:\\NoxPost\\src\\client\\Gui\\GUIShop.c", 628),
-		 (dword_5d4594_1098600 = result) != 0)) {
-		result = (wchar2_t*)nox_xxx_drawStringWrap_43FAF0(0, result, v5 + 8, v6 + 8, v4 - 16, v3 - 16);
-	}
-	return result;
-}
-
 //----- (00478FD0) --------------------------------------------------------
 int nox_xxx_cliStartShopDlg_478FD0(const wchar2_t* a1, char* a2, int a3) {
 	uint32_t* v3; // esi

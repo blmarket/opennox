@@ -1291,32 +1291,6 @@ int sub_466550(int a1, unsigned int a2) {
 	return 0;
 }
 
-//----- (00466580) --------------------------------------------------------
-int nox_xxx_inventoryDrawProc_466580(uint32_t* a1) {
-	uint32_t* v1; // esi
-	int v2;       // eax
-	short* v3;    // eax
-	int v5;       // [esp+4h] [ebp-Ch]
-	int v6;       // [esp+8h] [ebp-8h]
-	int v7;       // [esp+Ch] [ebp-4h]
-
-	v1 = a1;
-	nox_client_wndGetPosition_46AA60(a1, &v5, &a1);
-	nox_window_get_size((int)v1, &v7, &v6);
-	if (getMemByte(0x5D4594, 1049868)) {
-		v2 = v1[19];
-	} else {
-		v2 = v1[15];
-	}
-	nox_client_drawImageAt_47D2C0(v2, v5, (int)a1);
-	nox_xxx_drawSetTextColor_434390(nox_color_white_2523948);
-	v3 = (short*)sub_42E8E0(35, 1);
-	if (v3) {
-		nox_xxx_drawString_43F6E0(*(int*)&dword_5d4594_1063636, v3, v5 + 19, (int)a1 + 102);
-	}
-	return 1;
-}
-
 //----- (00466620) --------------------------------------------------------
 int sub_466620(int a1, int a2, unsigned int a3) {
 	wchar2_t* v3; // eax
