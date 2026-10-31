@@ -2067,19 +2067,6 @@ int nox_xxx_wndSummonGet_4C2410(int2* a1) {
 	return result;
 }
 
-//----- (004C2440) --------------------------------------------------------
-int nox_xxx_guiDrawSummon_4C2440(int a1) {
-	const char* v1; // eax
-	int v2;         // eax
-
-	v1 = (const char*)nox_get_thing_name(a1);
-	if (!v1) {
-		return 0;
-	}
-	v2 = nox_xxx_guide_427010(v1);
-	return sub_427430(v2);
-}
-
 //----- (004C2470) --------------------------------------------------------
 int nox_xxx_guiHideSummonWindow_4C2470() {
 	int result; // eax

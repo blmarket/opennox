@@ -392,7 +392,7 @@ func Nox_xxx_initTime_435570() {
 	nox_xxx_initTime_435570()
 }
 func Nox_xxx_allocArrayHealthChanges_49A5F0() int {
-	return int(C.nox_xxx_allocArrayHealthChanges_49A5F0())
+	return int(nox_xxx_allocArrayHealthChanges_49A5F0())
 }
 func Nox_xxx_loadGuides_427070() int {
 	return int(C.nox_xxx_loadGuides_427070())

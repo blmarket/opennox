@@ -1973,19 +1973,6 @@ void sub_499F60(int a1, int a2, int a3, short a4, char a5, char a6, char a7, cha
 // 49A025: variable 'v11' is possibly undefined
 // 49A025: variable 'v12' is possibly undefined
 
-//----- (0049A5F0) --------------------------------------------------------
-int nox_xxx_allocArrayHealthChanges_49A5F0() {
-	int result; // eax
-
-	result = nox_new_alloc_class("HealthChange", sizeof(nox_health_change_t), 32);
-	nox_alloc_healthChange_1301772 = result;
-	if (result) {
-		dword_5d4594_1301780 = nox_xxx_guiFontPtrByName_43F360("numbers");
-		result = 1;
-	}
-	return result;
-}
-
 //----- (0049A6A0) --------------------------------------------------------
 void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 	uint32_t* a1 = vp;

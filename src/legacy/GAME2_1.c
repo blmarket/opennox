@@ -2762,45 +2762,6 @@ int nox_xxx_guiBottleSlotDrawFn_471A80(uint32_t* a1) {
 	return 1;
 }
 
-//----- (00471C00) --------------------------------------------------------
-extern uint32_t nox_gameDisableMapDraw_5d4594_2650672;
-int nox_xxx_drawHealthManaBar_471C00(int a1) {
-	int v1;            // esi
-	unsigned char* v2; // ebp
-	int v3;            // edi
-	int v4;            // esi
-	int v5;            // ebx
-	int v7;            // [esp+Ch] [ebp+4h]
-
-	v1 = *(uint32_t*)(a1 + 32);
-	v7 = v1;
-	v2 = &nox_windows_arr_1093036[v1];
-	if (nox_xxx_clientIsObserver_4372E0() || nox_gameDisableMapDraw_5d4594_2650672 ||
-		nox_common_gameFlags_check_40A5C0(9437184)) {
-		return 1;
-	}
-	if (v1) {
-		v3 = nox_win_width / 2 + 21;
-	} else {
-		v3 = nox_win_width / 2 + 15;
-	}
-	v4 = nox_win_height / 2 - 48;
-	v5 = 48 * *((int*)v2 + 1) / *((int*)v2 + 2);
-	nox_client_drawSetColor_434460(nox_color_black_2650656);
-	nox_client_drawRectFilledOpaque_49CE30(v3, v4, 2, 48);
-	nox_client_drawSetColor_434460(*((uint32_t*)v2 + 3));
-	nox_client_drawRectFilledOpaque_49CE30(v3, v4 - v5 + 48, 2, v5);
-	if (v7) {
-		nox_client_drawSetColor_434460(*getMemIntPtr(0x85B3FC, 944));
-	} else if (dword_5d4594_1096264) {
-		nox_client_drawSetColor_434460(*getMemIntPtr(0x85B3FC, 984));
-	} else {
-		nox_client_drawSetColor_434460(nox_color_violet_2598268);
-	}
-	nox_client_drawBorderLines_49CC70(v3 - 1, v4 - 1, 4, 50);
-	return 1;
-}
-
 //----- (00472100) --------------------------------------------------------
 int nox_xxx_guiHealthManaTubeProc_472100(int a1, int a2) {
 	int v3;     // [esp-4h] [ebp-4h]
