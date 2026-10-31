@@ -496,17 +496,6 @@ int nox_xxx_windowAdvancedServProc_4BDDB0(int a1, int a2, int* a3, int a4) {
 	return result;
 }
 
-//----- (004BDF70) --------------------------------------------------------
-int sub_4BDF70(int* a1) {
-	int result; // eax
-
-	result = *(int*)&dword_5d4594_1316708;
-	if (dword_5d4594_1316708) {
-		result = sub_4BDF90(a1);
-	}
-	return result;
-}
-
 //----- (004BDFD0) --------------------------------------------------------
 int sub_4BDFD0() {
 	char* v0;     // eax

@@ -155,23 +155,6 @@ char* sub_4189D0() {
 	return v0;
 }
 
-//----- (00418A10) --------------------------------------------------------
-char* sub_418A10() {
-	char* result; // eax
-
-	result = nox_server_teamFirst_418B10();
-	if (!result) {
-		return nox_xxx_teamCreate_4186D0(0);
-	}
-	while (*((uint32_t*)result + 15)) {
-		result = nox_server_teamNext_418B60((int)result);
-		if (!result) {
-			return nox_xxx_teamCreate_4186D0(0);
-		}
-	}
-	return result;
-}
-
 //----- (00418A40) --------------------------------------------------------
 char* sub_418A40(wchar2_t* a1) {
 	char* v1; // esi

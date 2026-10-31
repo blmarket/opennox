@@ -1631,14 +1631,6 @@ char nox_xxx_drawTexEdgesProbably_481900(uint32_t* a1, uint32_t* a2) {
 	return v9;
 }
 
-//----- (00481BF0) --------------------------------------------------------
-void nox_xxx_tileCallDrawEdges_481BF0(int a1, int a2) {
-	int i; // esi
-
-	for (i = a2; i; i = *(uint32_t*)(i + 16)) {
-		func_587000_154944(a1, i);
-	}
-}
 // 5ACD40: invalid function type has been ignored
 
 //----- (00481C20) --------------------------------------------------------
