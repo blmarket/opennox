@@ -2216,14 +2216,6 @@ unsigned char* nox_xxx_unitNPCActionToAnim_533D00(int a1) {
 	return result;
 }
 
-//----- (00533E70) --------------------------------------------------------
-int nox_xxx_monsterTestBlockShield_533E70(nox_object_t* a1) {
-	*getMemU32Ptr(0x5D4594, 2487956) = 0;
-	*getMemU32Ptr(0x5D4594, 2487988) = 1315859240; // fp32 100
-	nox_xxx_getMissilesInCircle_518170((int)a1 + 56, 100.0, sub_533EB0, a1);
-	return *getMemU32Ptr(0x5D4594, 2487956);
-}
-
 //----- (00533EB0) --------------------------------------------------------
 void sub_533EB0(int a1, int a2) {
 	int v2;         // esi
@@ -2472,13 +2464,6 @@ char* sub_536260(char* a1, int a2) {
 }
 
 // 5364E0: using guessed type char var_100[256];
-
-//----- (00536550) --------------------------------------------------------
-int sub_536550(char* a1, uint32_t* a2) {
-	sscanf(a1, "%f %f", a2, a2 + 2);
-	a2[1] = *a2;
-	return 1;
-}
 
 //----- (005374B0) --------------------------------------------------------
 int nox_xxx_traceRay_5374B0(float4* a1) { return nox_xxx_mapTraceRay_535250(a1, 0, 0, 9); }

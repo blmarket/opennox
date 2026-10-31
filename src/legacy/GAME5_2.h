@@ -84,7 +84,7 @@ int sub_57A3F0(char* a1, int a2, int a3, int a4);
 void sub_57A4D0(wchar2_t* a1, int a2, int a3, int a4);
 int sub_57A620(unsigned char a1, const wchar2_t** a2, int a3, int a4);
 int sub_57A950(char* a1);
-int sub_57A9F0(const char* a1, const char* a2);
+int sub_57A9F0(char* a1, char* a2);
 char sub_57AAA0(const char* a1, char* a2, int* a3);
 int* sub_57ADF0(int* a1);
 int sub_57AE30(char* a1);
