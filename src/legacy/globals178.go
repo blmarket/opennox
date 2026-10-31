@@ -167,7 +167,8 @@ func nox_gui_itemAmount_init_4BFEF0() C.int {
 	// draw), finds its fields (3601 and 3607), hides it (and clears the flag 8 of its windows),
 	// and sets its rectangles (of the size of the screen) and loads its images.
 	C.dword_5d4594_1319264 = 0
-	C.nox_gui_itemAmount_dialog_1319228 = unsafe.Pointer(nox_new_window_from_file(internCStr("MultMove.wnd"), unsafe.Pointer(C.sub_4C01C0)))
+	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
+	*(*uintptr)(unsafe.Pointer(&C.nox_gui_itemAmount_dialog_1319228)) = uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("MultMove.wnd"), unsafe.Pointer(C.sub_4C01C0))))
 	if C.nox_gui_itemAmount_dialog_1319228 == nil {
 		return 0
 	}

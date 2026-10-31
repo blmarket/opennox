@@ -35,7 +35,8 @@ func sub_450AD0(a1 *C.char) *C.char {
 	if res == nil {
 		res = unsafe.Pointer(Nox_xxx_gLoadImg("WarriorChapterBegin8").C())
 	}
-	*memmap.PtrPtr(0x5D4594, 832460) = res
+	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
+	*memmap.PtrUint32(0x5D4594, 832460) = uint32(uintptr(res))
 	return (*C.char)(res)
 }
 
@@ -43,9 +44,10 @@ func sub_450AD0(a1 *C.char) *C.char {
 func sub_473930() *C.char {
 	// The animations of the confused birdies (at 1096456) and of the spherical shields (at
 	// 1096460).
-	*memmap.PtrPtr(0x5D4594, 1096456) = Nox_xxx_gLoadAnim("ConfusedBirdies").C()
+	// (As words: the stores of Go pointers see the old values, which can be of no pointers.)
+	*memmap.PtrUint32(0x5D4594, 1096456) = uint32(uintptr(Nox_xxx_gLoadAnim("ConfusedBirdies").C()))
 	res := Nox_xxx_gLoadAnim("SphericalShieldAnim").C()
-	*memmap.PtrPtr(0x5D4594, 1096460) = res
+	*memmap.PtrUint32(0x5D4594, 1096460) = uint32(uintptr(res))
 	return (*C.char)(res)
 }
 
