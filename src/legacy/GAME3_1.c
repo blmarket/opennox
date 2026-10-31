@@ -2572,20 +2572,6 @@ int sub_4C3390() {
 	return 1;
 }
 
-//----- (004C3500) --------------------------------------------------------
-int sub_4C3500() {
-	uint32_t* v0; // ecx
-
-	v0 = nox_new_window_from_file("yesno.wnd", 0);
-	dword_5d4594_1321224 = v0;
-	if (v0) {
-		nox_window_setPos_46A9B0(v0, (nox_win_width - 320) / 2, (nox_win_height - 240) / 2);
-		v0 = *(uint32_t**)&dword_5d4594_1321224;
-	}
-	nox_window_set_hidden((int)v0, 1);
-	return dword_5d4594_1321224;
-}
-
 //----- (004C35B0) --------------------------------------------------------
 void nox_common_writecfgfile(char* a1);
 int sub_4C35B0(int a1) {

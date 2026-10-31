@@ -1434,45 +1434,6 @@ void sub_452E10(int a1, int a2, int a3) {
 	sub_452510((int)v4);
 }
 
-//----- (004532E0) --------------------------------------------------------
-uint32_t* sub_4532E0() {
-	int v0;           // esi
-	int v1;           // edi
-	int v2;           // ebx
-	uint32_t* result; // eax
-
-	v0 = nox_xxx_guiFontHeightMB_43F320(*(uint32_t*)(dword_5d4594_1045464 + 236)) + 1;
-	sub_46AB20(*(uint32_t**)&dword_5d4594_1045464, *(uint32_t*)(dword_5d4594_1045464 + 8), 15 * v0 + 2);
-	v1 = 1520;
-	v2 = *(uint32_t*)(dword_5d4594_1045464 + 20) + v0 + 2;
-	do {
-		result = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045468, v1);
-		result[5] = v2;
-		v2 += v0;
-		++v1;
-	} while (v1 < 1534);
-	return result;
-}
-
-//----- (00453350) --------------------------------------------------------
-int sub_453350(int a1, int a2) {
-	int result; // eax
-	int xLeft;  // [esp+4h] [ebp-8h]
-	int yTop;   // [esp+8h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
-	if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-		if (*(uint32_t*)(a2 + 20) != 0x80000000) {
-			nox_client_drawRectFilledAlpha_49CF10(xLeft, yTop, *(uint32_t*)(a1 + 8), *(uint32_t*)(a1 + 12));
-		}
-		result = 1;
-	} else {
-		nox_client_drawImageAt_47D2C0(*(uint32_t*)(a2 + 24), xLeft, yTop);
-		result = 1;
-	}
-	return result;
-}
-
 //----- (004533D0) --------------------------------------------------------
 int sub_4533D0(int a1, int a2, int a3, int a4) {
 	int v3;       // esi
@@ -1579,46 +1540,6 @@ int sub_4533D0(int a1, int a2, int a3, int a4) {
 	}
 	nox_xxx_clientPlaySoundSpecial_452D80(766, 100);
 	return 0;
-}
-
-//----- (00453B00) --------------------------------------------------------
-uint32_t* sub_453B00() {
-	int v0;           // esi
-	int v1;           // edi
-	int v2;           // ebx
-	uint32_t* result; // eax
-
-	v0 = nox_xxx_guiFontHeightMB_43F320(*(uint32_t*)(dword_5d4594_1045480 + 236)) + 1;
-	sub_46AB20(*(uint32_t**)&dword_5d4594_1045480, *(uint32_t*)(dword_5d4594_1045480 + 8), 15 * v0 + 2);
-	sub_46AB20(*(uint32_t**)&dword_5d4594_1045508, *(uint32_t*)(dword_5d4594_1045508 + 8), 15 * v0 + 2);
-	v1 = 1120;
-	v2 = *(uint32_t*)(dword_5d4594_1045480 + 20) + v0 + 2;
-	do {
-		result = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1045484, v1);
-		result[5] = v2;
-		v2 += v0;
-		++v1;
-	} while (v1 < 1134);
-	return result;
-}
-
-//----- (00453B80) --------------------------------------------------------
-int sub_453B80(int a1, int a2) {
-	int result; // eax
-	int xLeft;  // [esp+4h] [ebp-8h]
-	int yTop;   // [esp+8h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
-	if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-		if (*(uint32_t*)(a2 + 20) != 0x80000000) {
-			nox_client_drawRectFilledAlpha_49CF10(xLeft, yTop, *(uint32_t*)(a1 + 8), *(uint32_t*)(a1 + 12));
-		}
-		result = 1;
-	} else {
-		nox_client_drawImageAt_47D2C0(*(uint32_t*)(a2 + 24), xLeft, yTop);
-		result = 1;
-	}
-	return result;
 }
 
 //----- (004541D0) --------------------------------------------------------
