@@ -871,32 +871,6 @@ uint32_t* nox_xxx_draw_452300(uint32_t* a1) {
 	return v1;
 }
 
-//----- (00452490) --------------------------------------------------------
-int sub_452490(uint32_t* a1) {
-	int v1; // eax
-	int v3; // edi
-	int v4; // eax
-
-	v1 = a1[44];
-	if (a1 != *(uint32_t**)(v1 + 152)) {
-		return 0;
-	}
-	v3 = a1[74];
-	sub_4BDB90((nox_audio_voice_t*)v1, (uint32_t*)a1[74]);
-	a1[7] = 3;
-	v4 = a1[6];
-	LOBYTE(v4) = v4 | 2;
-	a1[6] = v4;
-	a1[74] = 0;
-	if (!sub_4BDB40(a1[44])) {
-		return 1;
-	}
-	a1[7] = 1;
-	a1[74] = v3;
-	a1[6] &= 0xFFFFFFFD;
-	return 0;
-}
-
 //----- (00452890) --------------------------------------------------------
 int nox_thing_read_AVNT_452890(nox_memfile* a1p, void* a2) {
 	int a1 = a1p;

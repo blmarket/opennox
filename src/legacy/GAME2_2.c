@@ -3626,33 +3626,8 @@ nox_audio_driver_t* sub_486FA0(int a1) {
 	return result;
 }
 
-//----- (00486FE0) --------------------------------------------------------
-nox_audio_driver_t* sub_486FE0(int a1) {
-	nox_audio_driver_t* v1; // esi
-
-	v1 = calloc(1, sizeof(nox_audio_driver_t));
-	memset(v1, 0, sizeof(nox_audio_driver_t));
-	sub_425770(v1);
-	v1->field_16 = 0;
-	v1->field_12 = (void*)a1;
-	if (!(*(int (**)(nox_audio_driver_t*))(a1 + 20))(v1)) {
-		return v1;
-	}
-	if (v1) {
-		sub_487030(v1);
-	}
-	return 0;
-}
-
 //----- (00487050) --------------------------------------------------------
 void sub_487050(nox_audio_driver_t* a1) { nox_common_list_append_4258E0(*(int*)&dword_587000_155144, a1); }
-
-//----- (00487070) --------------------------------------------------------
-void sub_487070(void* lpMem) {
-	sub_487090((uint32_t**)lpMem);
-	sub_487030(lpMem);
-	*getMemU32Ptr(0x5D4594, 1193332) = 0;
-}
 
 //----- (004870A0) --------------------------------------------------------
 void sub_4870A0() {
@@ -3740,23 +3715,6 @@ nox_audio_channel_t* sub_4871C0(nox_audio_driver_t* a1, int a2, const void* a3) 
 	return 0;
 }
 // 487CF0: using guessed type void  nullsub_10(uint32_t);
-
-//----- (004872C0) --------------------------------------------------------
-void sub_4872C0(nox_audio_channel_t* lpMem) {
-	nox_audio_driver_t* v1; // eax
-	int v2;                 // ecx
-
-	sub_487910((int)lpMem, -1);
-	(*(void (**)(void*))((uint32_t)lpMem->field_20->field_12 + 32))(lpMem);
-	lpMem->field_20->channels[lpMem->field_24] = 0;
-	v1 = lpMem->field_20;
-	v2 = v1->field_16 - 1;
-	v1->field_16 = v2;
-	if (v2 < 0) {
-		lpMem->field_20->field_16 = 0;
-	}
-	free(lpMem);
-}
 
 //----- (00487310) --------------------------------------------------------
 int sub_487310(uint32_t* a1) {

@@ -120,7 +120,7 @@ func Sub_4870A0() {
 }
 
 func Sub_431290() {
-	C.sub_431290()
+	sub_431290()
 }
 
 func Nox_xxx_servSetPlrLimit_409F80(v int) {
