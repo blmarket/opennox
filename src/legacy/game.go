@@ -455,7 +455,7 @@ func Sub_455C30() int {
 	return int(sub_455C30())
 }
 func Sub_456070() int {
-	return int(C.sub_456070())
+	return int(sub_456070())
 }
 func Nox_xxx_guiHealthManaInit_4714E0() int {
 	return int(C.nox_xxx_guiHealthManaInit_4714E0())
@@ -476,7 +476,7 @@ func Nox_game_initOptionsInGame_4ADAD0() int {
 	return int(C.nox_game_initOptionsInGame_4ADAD0())
 }
 func Sub_48D000_initGuiKick() int {
-	return int(C.sub_48D000_initGuiKick())
+	return int(sub_48D000_initGuiKick())
 }
 func Sub_4C3760() int {
 	return int(C.sub_4C3760())
@@ -488,7 +488,7 @@ func Sub_478110() int {
 	return int(C.sub_478110())
 }
 func Sub_49B3E0() int {
-	return int(C.sub_49B3E0())
+	return int(sub_49B3E0())
 }
 func Sub_4BFC90() int {
 	return int(C.sub_4BFC90())

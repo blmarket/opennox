@@ -91,28 +91,6 @@ nox_window* nox_gui_winParentsTop_4A14F0();
 nox_window* nox_gui_winParentsPop_4A18A0();
 void nox_gui_winParentsPush_4A18C0(nox_window* win);
 
-//----- (0048D000) --------------------------------------------------------
-int sub_48D000_initGuiKick() {
-	uint32_t* v0; // eax
-
-	v0 = nox_new_window_from_file("GuiKick.wnd", nox_xxx_guiKick_48D0A0);
-	dword_5d4594_1197312 = v0;
-	if (!v0) {
-		return 0;
-	}
-	dword_5d4594_1197316 = nox_xxx_wndGetChildByID_46B0C0(v0, 4320);
-	dword_5d4594_1197320 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1197312, 4321);
-	nox_window_setPos_46A9B0(*(uint32_t**)&dword_5d4594_1197312,
-							 (nox_win_width - *(int*)(dword_5d4594_1197312 + 8)) / 2,
-							 *(uint32_t*)(dword_5d4594_1197312 + 20));
-	nox_window_set_hidden(*(int*)&dword_5d4594_1197312, 1);
-	dword_5d4594_1197324 = 0;
-	dword_5d4594_1197328 = 0;
-	dword_5d4594_1197332 = 0;
-	dword_5d4594_1197336 = 0;
-	return 1;
-}
-
 //----- (0048D0A0) --------------------------------------------------------
 int nox_xxx_guiKick_48D0A0(int a1, int a2, int* a3, int a4) {
 	int v4; // eax
@@ -2069,20 +2047,6 @@ void sub_49A6A0(nox_draw_viewport_t* vp, nox_drawable* dr) {
 			v2 = v4;
 		}
 	}
-}
-
-//----- (0049B3E0) --------------------------------------------------------
-int sub_49B3E0() {
-	int result; // eax
-
-	result = nox_new_window_from_file("GGOver.wnd", sub_49B420);
-	dword_5d4594_1303452 = result;
-	if (result) {
-		nox_window_set_hidden(result, 1);
-		nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1303452, 0);
-		result = 1;
-	}
-	return result;
 }
 
 //----- (0049B420) --------------------------------------------------------
