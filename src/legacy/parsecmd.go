@@ -8,7 +8,6 @@ extern unsigned int nox_client_consoleIsServer_823684;
 extern int nox_cheat_allowall;
 extern int nox_cheat_charmall;
 
-int nox_cmd_set_sysop(int, int, wchar2_t**);
 int nox_cmd_set_cycle(int, int, wchar2_t**);
 int nox_cmd_set_weapons(int, int, wchar2_t**);
 int nox_cmd_set_staffs(int, int, wchar2_t**);
@@ -16,11 +15,8 @@ int nox_cmd_set_name(int, int, wchar2_t**);
 int nox_cmd_set_mnstrs(int, int, wchar2_t**);
 int nox_cmd_set_spell(int, int, wchar2_t**);
 int nox_cmd_ban(int, int, wchar2_t**);
-int nox_cmd_allow_user(int, int, wchar2_t**);
-int nox_cmd_allow_ip(int, int, wchar2_t**);
 int nox_cmd_kick(int, int, wchar2_t**);
 int nox_cmd_set_players(int, int, wchar2_t**);
-int nox_cmd_set_spellpts(int, int, wchar2_t**);
 int nox_cmd_list_users(int, int, wchar2_t**);
 int nox_cmd_unmute(int, int, wchar2_t**);
 int nox_cmd_mute(int, int, wchar2_t**);
@@ -72,7 +68,7 @@ func WrapCommandC(cfnc func(C.int, C.int, **wchar2_t) C.int) console.CommandLega
 }
 
 func Nox_cmd_set_sysop(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_set_sysop(i, n, arr)
+	return nox_cmd_set_sysop(i, n, arr)
 }
 func Nox_cmd_set_cycle(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_set_cycle(i, n, arr)
@@ -96,10 +92,10 @@ func Nox_cmd_ban(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_ban(i, n, arr)
 }
 func Nox_cmd_allow_user(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_allow_user(i, n, arr)
+	return nox_cmd_allow_user(i, n, arr)
 }
 func Nox_cmd_allow_ip(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_allow_ip(i, n, arr)
+	return nox_cmd_allow_ip(i, n, arr)
 }
 func Nox_cmd_kick(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_kick(i, n, arr)
@@ -108,7 +104,7 @@ func Nox_cmd_set_players(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_set_players(i, n, arr)
 }
 func Nox_cmd_set_spellpts(i C.int, n C.int, arr **wchar2_t) C.int {
-	return C.nox_cmd_set_spellpts(i, n, arr)
+	return nox_cmd_set_spellpts(i, n, arr)
 }
 func Nox_cmd_list_users(i C.int, n C.int, arr **wchar2_t) C.int {
 	return C.nox_cmd_list_users(i, n, arr)

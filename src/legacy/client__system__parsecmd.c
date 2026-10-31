@@ -34,18 +34,6 @@ nox_playerInfo* nox_console_playerWhoSent_823692 = 0;
 
 unsigned int nox_client_consoleIsServer_823684 = 0;
 
-//----- (00440E10) --------------------------------------------------------
-int nox_cmd_set_sysop(int tokInd, int tokCnt, wchar2_t** tokens) {
-	if (tokCnt != 3) {
-		return 0;
-	}
-	nox_xxx_sysopSetPass_40A610(tokens[tokInd]);
-	wchar2_t* s =
-		nox_strman_loadString_40F1D0("sysoppasswordset", 0, "C:\\NoxPost\\src\\Client\\System\\parsecmd.c", 1352);
-	nox_gui_console_Printf_450C00(NOX_CONSOLE_RED, s);
-	return 1;
-}
-
 //----- (00440A20) --------------------------------------------------------
 void sub_440A20(wchar2_t* a1, ...) {
 	va_list va; // [esp+8h] [ebp+8h]
@@ -320,22 +308,6 @@ int nox_cmd_ban(int tokInd, int tokCnt, wchar2_t** tokens) {
 	return 1;
 }
 
-//----- (00443250) --------------------------------------------------------
-int nox_cmd_allow_user(int tokInd, int tokCnt, wchar2_t** tokens) {
-	wchar2_t* s =
-		nox_strman_loadString_40F1D0("notyetimplemented", 0, "C:\\NoxPost\\src\\Client\\System\\parsecmd.c", 3698);
-	nox_gui_console_Printf_450C00(NOX_CONSOLE_RED, s);
-	return 1;
-}
-
-//----- (00443280) --------------------------------------------------------
-int nox_cmd_allow_ip(int tokInd, int tokCnt, wchar2_t** tokens) {
-	wchar2_t* s =
-		nox_strman_loadString_40F1D0("notyetimplemented", 0, "C:\\NoxPost\\src\\Client\\System\\parsecmd.c", 3704);
-	nox_gui_console_Printf_450C00(NOX_CONSOLE_RED, s);
-	return 1;
-}
-
 //----- (004432B0) --------------------------------------------------------
 int nox_cmd_kick(int tokInd, int tokCnt, wchar2_t** tokens) {
 	char* v4;    // eax
@@ -396,14 +368,6 @@ int nox_cmd_set_players(int tokInd, int tokCnt, wchar2_t** tokens) {
 	}
 	v7 = nox_strman_loadString_40F1D0("playersset", 0, "C:\\NoxPost\\src\\Client\\System\\parsecmd.c", 3779);
 	sub_440A20(v7, v3);
-	return 1;
-}
-
-//----- (00443480) --------------------------------------------------------
-int nox_cmd_set_spellpts(int tokInd, int tokCnt, wchar2_t** tokens) {
-	wchar2_t* s =
-		nox_strman_loadString_40F1D0("notyetimplemented", 0, "C:\\NoxPost\\src\\Client\\System\\parsecmd.c", 3830);
-	nox_gui_console_Printf_450C00(NOX_CONSOLE_RED, s);
 	return 1;
 }
 
