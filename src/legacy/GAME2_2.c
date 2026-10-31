@@ -3619,39 +3619,6 @@ LABEL_18:
 	return 1;
 }
 
-//----- (00486DB0) --------------------------------------------------------
-signed int sub_486DB0(int a1, char* a2, signed int a3) {
-	signed int result; // eax
-	signed int v4;     // eax
-
-	if (!*(uint32_t*)(a1 + 280)) {
-		return 0;
-	}
-	v4 = a3;
-	if (a3 > *(int*)(a1 + 284)) {
-		v4 = *(uint32_t*)(a1 + 284);
-	}
-	if (v4 <= 0 || (result = nox_binfile_fread_raw_40ADD0(a2, 1u, v4, *(FILE**)(a1 + 280)), result < 0)) {
-		result = 0;
-	}
-	*(uint32_t*)(a1 + 284) -= result;
-	return result;
-}
-
-//----- (00486E00) --------------------------------------------------------
-FILE* sub_486E00(int a1) {
-	FILE* result; // eax
-
-	result = *(FILE**)(a1 + 272);
-	*(uint32_t*)(a1 + 280) = 0;
-	if (result) {
-		nox_fs_close(result);
-		result = 0;
-		*(uint32_t*)(a1 + 272) = 0;
-	}
-	return result;
-}
-
 //----- (00486E30) --------------------------------------------------------
 int sub_486E30(nox_audio_channel_t* a1, nox_audio_voice_t* a2) {
 	int result; // eax
@@ -3705,13 +3672,6 @@ nox_audio_driver_t* sub_486FE0(int a1) {
 		sub_487030(v1);
 	}
 	return 0;
-}
-
-//----- (00487030) --------------------------------------------------------
-void sub_487030(nox_audio_driver_t* lpMem) {
-	(*(void (**)(void*))((uint32_t)lpMem->field_12 + 24))(lpMem);
-	*(uint32_t*)((uint32_t)lpMem->field_12 + 12) &= 0xFFFFFFFE;
-	free(lpMem);
 }
 
 //----- (00487050) --------------------------------------------------------
@@ -3982,50 +3942,6 @@ int sub_487790(int a1, int a2) {
 		} while (v3 && sub_487750(a1));
 	}
 	return v2;
-}
-
-//----- (00487910) --------------------------------------------------------
-int sub_487910(int a1, int a2) {
-	int* v2; // edi
-	int v3;  // ebx
-	int* v4; // esi
-
-	v2 = sub_4877D0(a1, &a1);
-	if (!v2) {
-		return 0;
-	}
-	v3 = a2;
-	do {
-		v4 = sub_4877F0((int**)&a1);
-		if (v3 == -1 || v2[3] == v3) {
-			sub_4BDA60(v2);
-		}
-		v2 = v4;
-	} while (v4);
-	return 0;
-}
-
-//----- (00487970) --------------------------------------------------------
-int* sub_487970(int a1, int a2) {
-	int* result; // eax
-	int* v3;     // edi
-	int v4;      // ebx
-	int* v5;     // esi
-
-	result = sub_4877D0(a1, &a1);
-	v3 = result;
-	if (result) {
-		v4 = a2;
-		do {
-			result = sub_4877F0((int**)&a1);
-			v5 = result;
-			if (v4 == -1 || v3[3] == v4) {
-				result = (int*)sub_4BDA80((int)v3);
-			}
-			v3 = v5;
-		} while (v5);
-	}
-	return result;
 }
 
 //----- (00487C50) --------------------------------------------------------
