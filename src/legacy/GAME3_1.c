@@ -2338,20 +2338,6 @@ int nox_xxx_wndSummonBigButtonProc_4C24B0(int a1, int a2, unsigned int a3) {
 	}
 }
 
-//----- (004C2A00) --------------------------------------------------------
-int sub_4C2A00(int a1, int a2, int a3, int a4, short* a5) {
-	unsigned char* v5; // esi
-
-	nox_xxx_drawSetTextColor_434390(a4);
-	v5 = getMemAt(0x587000, 184520);
-	do {
-		nox_xxx_drawString_43F6E0(0, a5, a1 + *(uint32_t*)v5, a2 + *((uint32_t*)v5 + 1));
-		v5 += 8;
-	} while ((int)v5 < (int)getMemAt(0x587000, 184552));
-	nox_xxx_drawSetTextColor_434390(a3);
-	return nox_xxx_drawString_43F6E0(0, a5, a1, a2);
-}
-
 void nox_client_orderCreature(int creature, int command) {
 	unsigned char buf[4] = {0};
 	buf[0] = 0x78;

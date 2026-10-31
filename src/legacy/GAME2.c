@@ -4665,39 +4665,6 @@ int nox_xxx_quickbarTrapUpDownProc_45F630(int a1, unsigned int a2) {
 	return 1;
 }
 
-//----- (0045F6F0) --------------------------------------------------------
-int nox_xxx_quickbarTrapUpDownDraw_45F6F0(uint32_t* a1) {
-	uint32_t* v1; // esi
-	int v2;       // edi
-	char* v3;     // eax
-	int v4;       // ecx
-	int v5;       // esi
-	int v6;       // eax
-	int v8;       // [esp+8h] [ebp-4h]
-
-	v1 = a1;
-	v2 = a1[92];
-	nox_client_wndGetPosition_46AA60(a1, &a1, &v8);
-	v3 = (char*)a1 + v1[24];
-	v4 = v1[25] + v8;
-	a1 = (uint32_t*)((char*)a1 + v1[24]);
-	v8 = v4;
-	if (*getMemIntPtr(0x5D4594, 1049700) <= 0 || *getMemIntPtr(0x5D4594, 1049704) != v2) {
-		v5 = v1[15];
-		if (v5) {
-			nox_client_drawImageAt_47D2C0(v5, (int)v3, v4);
-		}
-	} else {
-		nox_client_drawImageAt_47D2C0(v1[19], (int)v3, v4);
-		if (!--*getMemU32Ptr(0x5D4594, 1049700) && *getMemU32Ptr(0x5D4594, 1049704) <= 2) {
-			*(uint32_t*)(dword_5d4594_1049508 + 60) = *(uint32_t*)(dword_5d4594_1049508 + 76);
-		}
-	}
-	v6 = sub_45CFC0();
-	sub_46AE10(*(int*)&dword_5d4594_1049524, v6);
-	return 1;
-}
-
 //----- (0045F7A0) --------------------------------------------------------
 int nox_xxx_quickbarTrapButtonProc_45F7A0(uint32_t* a1, unsigned int a2, unsigned int a3) {
 	int result; // eax
