@@ -2185,45 +2185,6 @@ char sub_455A50(char a1) {
 	return v2;
 }
 
-//----- (00455CD0) --------------------------------------------------------
-int sub_455CD0(uint8_t* a1, uint32_t* a2) {
-	uint8_t* v2;      // esi
-	int v3;           // eax
-	uint8_t* v5;      // [esp-Ch] [ebp-18h]
-	int v6;           // [esp+4h] [ebp-8h]
-	int v7;           // [esp+8h] [ebp-4h]
-	unsigned char v8; // [esp+10h] [ebp+4h]
-
-	v2 = a1;
-	v5 = a1;
-	v8 = *a1 - 107;
-	nox_client_wndGetPosition_46AA60(v5, &v6, &v7);
-	if (getMemByte(0x5D4594, 1045612 + v8) == 1) {
-		v3 = a2[8];
-		if (v3) {
-			nox_client_drawImageAt_47D2C0(v3, v6, v7);
-			goto LABEL_9;
-		}
-	} else if (getMemByte(0x5D4594, 1045612 + v8) == 2) {
-		v3 = a2[12];
-		if (v3) {
-			nox_client_drawImageAt_47D2C0(v3, v6, v7);
-			goto LABEL_9;
-		}
-	} else {
-		v3 = a2[6];
-		if (v3) {
-			nox_client_drawImageAt_47D2C0(v3, v6, v7);
-			goto LABEL_9;
-		}
-	}
-LABEL_9:
-	if (v2[4] & 0x20 && *getMemU32Ptr(0x5D4594, 1045632)) {
-		nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1045632), v6 - 4, v7 - 4);
-	}
-	return 1;
-}
-
 //----- (00455F60) --------------------------------------------------------
 int sub_455F60() {
 	int result; // eax

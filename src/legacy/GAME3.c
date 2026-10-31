@@ -1587,40 +1587,6 @@ int sub_4A6B50(wchar2_t* a1) {
 }
 // 4A6B50: using guessed type wchar2_t var_34[26];
 
-//----- (004A6D20) --------------------------------------------------------
-int sub_4A6D20(int a1, int a2) {
-	int v1;            // esi
-	unsigned short v2; // di
-	int v3;            // ebx
-	int v4;            // ecx
-	int v5;            // edx
-	int v6;            // edi
-	int v7;            // ebp
-	int v8;            // eax
-	int v10;           // [esp-10h] [ebp-28h]
-	int yTop;          // [esp+10h] [ebp-8h]
-	int xLeft;         // [esp+14h] [ebp-4h]
-	int v13;           // [esp+1Ch] [ebp+4h]
-
-	v1 = a1;
-	v2 = *(uint16_t*)(a1 + 32);
-	v3 = *(uint32_t*)(a1 + 32) >> 16;
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
-	v4 = *(uint32_t*)(a1 + 20);
-	v5 = *(uint32_t*)(a1 + 16);
-	v6 = (unsigned short)v3 + 32 * v2;
-	v13 = *(uint32_t*)(a1 + 28) - v4;
-	v7 = *(uint32_t*)(v1 + 24) - v5;
-	LOBYTE(v5) = getMemByte(0x5D4594, 1307798 + 3 * v6);
-	LOBYTE(v4) = getMemByte(0x5D4594, 1307797 + 3 * v6);
-	v10 = v5;
-	LOBYTE(v5) = getMemByte(0x5D4594, 1307796 + 3 * v6);
-	v8 = nox_color_rgb_4344A0(v5, v4, v10);
-	nox_client_drawSetColor_434460(v8);
-	nox_client_drawRectFilledOpaque_49CE30(xLeft, yTop, v7, v13);
-	return 1;
-}
-
 //----- (004A6DC0) --------------------------------------------------------
 int sub_4A6DC0(uint32_t* a1, int a2) {
 	int v1;   // eax
