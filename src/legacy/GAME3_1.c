@@ -3016,33 +3016,6 @@ LABEL_A:
 // 4C4AD0: variable 'v35' is possibly undefined
 // 4C4AD0: variable 'v34' is possibly undefined
 
-//----- (004C4F40) --------------------------------------------------------
-short nox_xxx_drawShinySpot_4C4F40(nox_draw_viewport_t* vp, nox_drawable* dr) {
-	uint32_t* a1 = vp;
-	int a2 = dr;
-	char* v2;        // eax
-	int v3;          // edi
-	signed int v4;   // esi
-	unsigned int v5; // eax
-	signed int v6;   // edx
-
-	v2 = *(char**)getMemAt(0x5D4594, 1321524);
-	if (!*getMemU32Ptr(0x5D4594, 1321524)) {
-		v2 = nox_xxx_gLoadAnim_42FA20("ShinySpot");
-		*getMemU32Ptr(0x5D4594, 1321524) = v2;
-	}
-	v3 = *((uint32_t*)v2 + 24);
-	v4 = *(unsigned char*)(v3 + 8);
-	v5 = (gameFrame() + *(uint32_t*)(a2 + 128)) / (unsigned int)(8 * v4);
-	v6 = ((gameFrame() + *(uint32_t*)(a2 + 128)) % (unsigned int)(8 * v4)) >> 1;
-	if (v6 < v4) {
-		nox_client_drawImageAt_47D2C0(
-			*(uint32_t*)(*(uint32_t*)(v3 + 4) + 4 * v6), *(uint32_t*)(a2 + 12) - a1[4] + *a1 - 64,
-			a1[1] - *(short*)(a2 + 106) - *(short*)(a2 + 104) - a1[5] + *(uint32_t*)(a2 + 16) - 64);
-	}
-	return v5;
-}
-
 //----- (004C5060) --------------------------------------------------------
 int sub_498C20(int2* a1, int2* a2, int a3);
 int sub_4C5060(nox_draw_viewport_t* a1p) {
