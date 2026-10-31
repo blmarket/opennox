@@ -2997,14 +2997,6 @@ int nox_xxx_drawHealthManaBar_471C00(int a1) {
 	return 1;
 }
 
-//----- (004720C0) --------------------------------------------------------
-int sub_4720C0(int xLeft, int a2) {
-	nox_client_drawPixel_49EFA0(xLeft + 1, a2);
-	nox_client_drawRectFilledOpaque_49CE30(xLeft, a2 + 1, 3, 1);
-	nox_client_drawPixel_49EFA0(xLeft + 1, a2 + 2);
-	return 0;
-}
-
 //----- (00472100) --------------------------------------------------------
 int nox_xxx_guiHealthManaTubeProc_472100(int a1, int a2) {
 	int v3;     // [esp-4h] [ebp-4h]
@@ -3679,14 +3671,6 @@ int sub_4730D0(int2* a1, unsigned char a2, int a3) {
 	return result;
 }
 
-//----- (00473380) --------------------------------------------------------
-int sub_473380(int a1, int a2, int a3, int a4, int a5) {
-	nox_client_drawSetColor_434460(a5);
-	nox_client_drawAddPoint_49F500(a1, a2);
-	nox_client_drawAddPoint_49F500(a3, a4);
-	return nox_client_drawLineFromPoints_49E4B0();
-}
-
 //----- (004733B0) --------------------------------------------------------
 int sub_4733B0(uint32_t* a1) {
 	int v1; // esi
@@ -3751,46 +3735,6 @@ int sub_473420(uint32_t* a1) {
 	nox_client_drawAddPoint_49F500(v2, v1);
 	nox_client_drawAddPoint_49F500(v2 - 8, v1);
 	return nox_client_drawLineFromPoints_49E4B0();
-}
-
-//----- (004734F0) --------------------------------------------------------
-void nox_video_drawCircle_4B0B90(int a1, int a2, int a3);
-void nox_video_drawCircleRad3_4734F0(int* a1) { nox_video_drawCircle_4B0B90(a1[0], a1[1], 3); }
-
-//----- (00473510) --------------------------------------------------------
-int nox_client_drawRectLines_473510(int a1, int a2, int a3, int a4) {
-	int v4; // esi
-	int v5; // edi
-
-	nox_client_drawAddPoint_49F500(a1, a2);
-	v4 = a1 + a3 - 1;
-	nox_client_drawAddPoint_49F500(v4, a2);
-	nox_client_drawLineFromPoints_49E4B0();
-	nox_client_drawAddPoint_49F500(v4, a2);
-	v5 = a4 - 1 + a2;
-	nox_client_drawAddPoint_49F500(v4, v5);
-	nox_client_drawLineFromPoints_49E4B0();
-	nox_client_drawAddPoint_49F500(v4, v5);
-	nox_client_drawAddPoint_49F500(a1, v5);
-	return nox_client_drawLineFromPoints_49E4B0();
-}
-
-//----- (00473570) --------------------------------------------------------
-void nox_xxx_minimapDrawPoint_473570(int xLeft, int yTop) {
-	if (nox_xxx_minimap_587000_149232 > 1200) {
-		nox_xxx_drawPointMB_499B70(xLeft, yTop, (nox_xxx_minimap_587000_149232 < 1750) + 2);
-	} else {
-		nox_xxx_drawPointMB_499B70(xLeft, yTop, 4);
-	}
-}
-
-//----- (004735C0) --------------------------------------------------------
-void sub_4735C0(int xLeft, int yTop) {
-	if (nox_xxx_minimap_587000_149232 > 1200) {
-		nox_xxx_drawPointMB_499B70(xLeft, yTop, (nox_xxx_minimap_587000_149232 < 1750) + 4);
-	} else {
-		nox_xxx_drawPointMB_499B70(xLeft, yTop, 6);
-	}
 }
 
 //----- (004738E0) --------------------------------------------------------
