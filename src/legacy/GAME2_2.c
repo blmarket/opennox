@@ -791,37 +791,6 @@ int sub_478E50(int a1, int a2, unsigned int a3) {
 	return 1;
 }
 
-//----- (00478F10) --------------------------------------------------------
-uint32_t* sub_478F10() {
-	unsigned char* v0; // esi
-	int v1;            // ebx
-	void* v2;          // edi
-	uint32_t* result;  // eax
-	unsigned char* v4; // [esp+10h] [ebp-4h]
-
-	v4 = getMemAt(0x5D4594, 1098636);
-	do {
-		v0 = v4;
-		v1 = 6;
-		do {
-			if (*(uint32_t*)v0) {
-				nox_xxx_spriteDelete_45A4B0(*(uint64_t**)v0);
-			}
-			*(uint32_t*)v0 = 0;
-			v2 = v0 + 8;
-			*((uint32_t*)v0 + 1) = 0;
-			v0 += 1400;
-			memset(v2, 0, 0x80u);
-			*((uint32_t*)v0 - 316) = 0;
-			--v1;
-		} while (v1);
-		result = v4 + 140;
-		v4 += 140;
-	} while ((int)v4 < (int)getMemAt(0x5D4594, 1100036));
-	dword_5d4594_1107036 = 0;
-	return result;
-}
-
 //----- (00478F80) --------------------------------------------------------
 int sub_478F80() {
 	int result; // eax

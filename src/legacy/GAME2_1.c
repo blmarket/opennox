@@ -399,52 +399,6 @@ LABEL_2:
 	}
 }
 
-//----- (00461F90) --------------------------------------------------------
-int sub_461F90(int a1) {
-	int v1;            // ecx
-	unsigned char* v2; // eax
-	int v3;            // esi
-	int v5;            // eax
-	int v6;            // eax
-	int v7;            // eax
-
-	v1 = 0;
-	v2 = &array_5D4594_1049872;
-	while (1) {
-		v3 = *(uint32_t*)v2;
-		if (*(uint32_t*)v2) {
-			while (*(uint32_t*)(v3 + 128) != a1) {
-				v3 = *(uint32_t*)(v3 + 368);
-				if (!v3) {
-					goto LABEL_5;
-				}
-			}
-			v5 = *(uint32_t*)(v3 + 372);
-			if (v5) {
-				*(uint32_t*)(v5 + 368) = *(uint32_t*)(v3 + 368);
-			} else {
-				array_5D4594_1049872[v1] = *(uint32_t*)(v3 + 368);
-			}
-			v6 = *(uint32_t*)(v3 + 368);
-			if (v6) {
-				*(uint32_t*)(v6 + 372) = *(uint32_t*)(v3 + 372);
-			}
-			v7 = *(uint32_t*)(v3 + 112);
-			if (v7 & 0x1000 || nox_xxx_ammoCheck_415880(*(char**)(v3 + 108)) == 2 ||
-				nox_xxx_ammoCheck_415880(*(char**)(v3 + 108)) == 128) {
-				sub_470D70();
-			}
-			return v3;
-		}
-	LABEL_5:
-		v2 += 4;
-		++v1;
-		if ((int)v2 >= &array_5D4594_1049872[9]) {
-			return 0;
-		}
-	}
-}
-
 //----- (004624D0) --------------------------------------------------------
 int sub_4624D0(int a1) {
 	int result; // eax
