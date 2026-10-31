@@ -768,65 +768,6 @@ void sub_4519C0() {
 	*getMemU32Ptr(0x5D4594, 1045448) = 0;
 }
 
-//----- (00451BE0) --------------------------------------------------------
-int sub_451BE0(int a1) {
-	int v1;          // eax
-	int v2;          // edi
-	unsigned int v3; // ebx
-	uint32_t* v4;    // esi
-	int v5;          // eax
-	int v6;          // eax
-	uint32_t* v7;    // ebx
-	int result;      // eax
-	int v9;          // esi
-	uint32_t* v10;   // esi
-
-	v1 = a1;
-	v2 = *(uint32_t*)(a1 + 36);
-	v3 = *(uint32_t*)(a1 + 188) >> 16;
-	v4 = *(uint32_t**)(v2 + 88);
-	if (v4 != (uint32_t*)(v2 + 88)) {
-		do {
-			v5 = (v4[44] >> 16) - v3;
-			if (v5 < 0) {
-				v5 = v3 - (v4[44] >> 16);
-			}
-			if (v5 >= (*(uint32_t*)(v2 + 20) >> 16) / 10) {
-				if (v4[44] >> 16 < v3) {
-					break;
-				}
-			} else {
-				v6 = v4[4];
-				if (*(uint8_t*)(v2 + 4) & 0x10) {
-					if (v6) {
-						break;
-					}
-				} else if (!v6) {
-					break;
-				}
-			}
-			v4 = (uint32_t*)*v4;
-		} while (v4 != (uint32_t*)(v2 + 88));
-		v1 = a1;
-	}
-	v7 = (uint32_t*)(v1 + 12);
-	sub_425770((uint32_t*)(v1 + 12));
-	nox_common_list_append_4258E0((int)v4, v7);
-	result = *(uint32_t*)(v2 + 56);
-	v9 = *(uint32_t*)(v2 + 52) + 1;
-	*(uint32_t*)(v2 + 52) = v9;
-	if (result) {
-		if (v9 > result) {
-			v10 = (uint32_t*)(*(uint32_t*)(v2 + 92) - 12);
-			nox_common_list_remove_425920(*(uint32_t***)(v2 + 92));
-			sub_4523D0(v10);
-			result = *(uint32_t*)(v2 + 52) - 1;
-			*(uint32_t*)(v2 + 52) = result;
-		}
-	}
-	return result;
-}
-
 //----- (00451CA0) --------------------------------------------------------
 int sub_451CA0(uint32_t* a1) {
 	int v1;       // ecx
@@ -908,57 +849,6 @@ void sub_452050(uint32_t* a1) {
 	}
 }
 
-//----- (00452120) --------------------------------------------------------
-int* sub_452120(int a1) {
-	int v1;            // ebp
-	int* result;       // eax
-	int* v3;           // ebx
-	unsigned char* v4; // esi
-	unsigned char* v5; // edi
-
-	v1 = 0;
-	result = sub_4521A0(*(uint32_t*)(a1 + 300) + *(uint32_t*)(*(uint32_t*)(a1 + 36) + 48));
-	v3 = result;
-	if (result) {
-		sub_452190((int)result);
-		v4 = *(unsigned char**)getMemAt(0x5D4594, 840612);
-		if (*(unsigned char**)getMemAt(0x5D4594, 840612) != getMemAt(0x5D4594, 840612)) {
-			do {
-				v5 = *(unsigned char**)v4;
-				if (*((int**)v4 + 9) == v3) {
-					sub_4523D0(v4);
-					sub_451FE0((int)v4);
-					v1 = 1;
-				}
-				v4 = v5;
-			} while (v5 != getMemAt(0x5D4594, 840612));
-		}
-		result = (int*)v1;
-	}
-	return result;
-}
-
-//----- (004521F0) --------------------------------------------------------
-int sub_4521F0() {
-	int result;        // eax
-	unsigned char* v1; // esi
-	unsigned char* v2; // edi
-
-	result = dword_5d4594_1045432;
-	if (dword_5d4594_1045432) {
-		v1 = *(unsigned char**)getMemAt(0x5D4594, 840612);
-		if (*(unsigned char**)getMemAt(0x5D4594, 840612) != getMemAt(0x5D4594, 840612)) {
-			do {
-				v2 = *(unsigned char**)v1;
-				sub_4523D0(v1);
-				result = sub_451FE0((int)v1);
-				v1 = v2;
-			} while (v2 != getMemAt(0x5D4594, 840612));
-		}
-	}
-	return result;
-}
-
 //----- (00452300) --------------------------------------------------------
 uint32_t* nox_xxx_draw_452300(uint32_t* a1) {
 	uint32_t* v1; // esi
@@ -994,23 +884,6 @@ uint32_t* nox_xxx_draw_452300(uint32_t* a1) {
 	return v1;
 }
 
-//----- (004523D0) --------------------------------------------------------
-int sub_4523D0(void* a1p) {
-	uint32_t* a1 = a1p;
-	int result = 0; // eax
-
-	if (!(a1[6] & 1)) {
-		sub_452410((int)a1);
-		sub_451F90((int)a1);
-		a1[7] = 4;
-		a1[70] = 0;
-		result = a1[6];
-		LOBYTE(result) = result | 1;
-		a1[6] = result;
-	}
-	return result;
-}
-
 //----- (00452490) --------------------------------------------------------
 int sub_452490(uint32_t* a1) {
 	int v1; // eax
@@ -1035,37 +908,6 @@ int sub_452490(uint32_t* a1) {
 	a1[74] = v3;
 	a1[6] &= 0xFFFFFFFD;
 	return 0;
-}
-
-//----- (00452510) --------------------------------------------------------
-void sub_452510(int a3) {
-	int v1; // eax
-	int v2; // eax
-
-	if (!dword_587000_126996) {
-		*(uint32_t*)(a3 + 28) = 4;
-	}
-	while (1) {
-		v1 = *(uint32_t*)(a3 + 28);
-		if (!v1) {
-			break;
-		}
-		v2 = v1 - 2;
-		if (v2) {
-			uint32_t v3 = v2 - 2;
-			if (!v3) {
-				sub_4523D0((uint32_t*)a3);
-			}
-			return;
-		}
-		if (nox_platform_get_ticks() <= *(uint64_t*)(a3 + 288)) {
-			return;
-		}
-		*(uint32_t*)(a3 + 28) = *(uint32_t*)(a3 + 32);
-	}
-	if (!sub_452580((uint32_t*)a3)) {
-		sub_4523D0((uint32_t*)a3);
-	}
 }
 
 //----- (00452890) --------------------------------------------------------
