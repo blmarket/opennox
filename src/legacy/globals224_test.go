@@ -189,7 +189,7 @@ func TestInventoryImagesBriefingOptionsDialogs(t *testing.T) {
 			ctest_sub_4AA650()
 			ret = []any{before, sample.u32(0)}
 		}
-		res = append(res, ret, calls, d.GoString())
+		res = append(res, ret, append([]any(nil), calls...), d.GoString())
 	}
 	require.Equal(t, "55ce69fde8db9190cf94708622e0aa70a65de1a1", hashResults(res...))
 }
