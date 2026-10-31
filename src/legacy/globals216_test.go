@@ -27,13 +27,13 @@ func TestHealthManaColorsMaterials(t *testing.T) {
 	t.Cleanup(func() { GetClient = oldClient })
 	// The colors of the bars (at 1090284 and 1090280, and at 1091964 and 1092992), the colors of
 	// the windows of the bars (nox_windows_arr_1093036, of 7), and the values of the bars (of 64,
-	// of 24 bytes, at 1093196 and 1094732).
+	// of 24 bytes, at 1093196 and 1094732, and the word after them, at 1096268, kept).
 	red := cvar(ctestvar_dword_5d4594_1090284()).restored(t)
 	darkRed := cvar(ctestvar_dword_5d4594_1090280()).restored(t)
 	green := cmemmap(0x5D4594, 1091964, 4).restored(t)
 	darkGreen := cmemmap(0x5D4594, 1092992, 4).restored(t)
 	arr := cvar(ctestvar_nox_windows_arr_1093036()).restored(t)
-	vals := cmemmap(0x5D4594, 1093196, 1096268-1093196).restored(t)
+	vals := cmemmap(0x5D4594, 1093196, 1096272-1093196).restored(t)
 	// The classes of the projectiles and of the clothes (of 3, of the types 1 to 3, in lists of the
 	// server), of their colors at 15 and their materials at 36, and the drawable (of its type at
 	// 108 and its 4 things at 432, of their colors at 24, or none).
@@ -121,5 +121,5 @@ func TestHealthManaColorsMaterials(t *testing.T) {
 		}
 		res = append(res, ret, *r.data)
 	}
-	require.Equal(t, "967fb941dfe42d20fbed81ec276a2eda8025baec", hashResults(res...))
+	require.Equal(t, "1598abc3afc4fb1c558c42ff58e8600e9497a7d3", hashResults(res...))
 }
