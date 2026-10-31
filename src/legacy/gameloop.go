@@ -126,10 +126,10 @@ func Sub_48D740() {
 	sub_48D740()
 }
 func Sub_473930() {
-	C.sub_473930()
+	sub_473930()
 }
 func Sub_43DBA0() {
-	C.sub_43DBA0()
+	sub_43DBA0()
 }
 func Nox_xxx_getHostInfoPtr_431770() *server.PlayerInfo {
 	return (*server.PlayerInfo)(unsafe.Pointer(nox_xxx_getHostInfoPtr_431770()))

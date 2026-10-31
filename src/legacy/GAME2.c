@@ -615,18 +615,6 @@ int sub_4505E0() {
 	return result;
 }
 
-//----- (00450AD0) --------------------------------------------------------
-char* sub_450AD0(char* a1) {
-	char* result; // eax
-
-	result = a1;
-	if (!a1) {
-		result = nox_xxx_gLoadImg_42F970("WarriorChapterBegin8");
-	}
-	*getMemU32Ptr(0x5D4594, 832460) = result;
-	return result;
-}
-
 //----- (00451850) --------------------------------------------------------
 int sub_451850(int a2, void* a3p) {
 	int a3 = a3p;
