@@ -4128,40 +4128,6 @@ int nox_xxx_wndScrollBoxProc_4B5320(int a1, unsigned int a2, int a3, unsigned in
 	return 0;
 }
 
-//----- (004B5640) --------------------------------------------------------
-int nox_xxx_wndScrollBoxButtonCreate_4B5640(int a1, int a2, int a3) {
-	int v3;       // esi
-	int v4;       // eax
-	int result;   // eax
-	char v6[332]; // [esp+Ch] [ebp-14Ch]
-
-	v3 = *(uint32_t*)(a3 + 68);
-	*(uint32_t*)v6 = 0;
-	memset(&v6[4], 0, 0x148u);
-	v4 = a2;
-	*(uint32_t*)&v6[16] = a1;
-	LOBYTE(v4) = a2 & 0xEF | 0xC;
-	*(uint32_t*)&v6[8] = 1;
-	*(uint32_t*)&v6[68] = v3;
-	if ((v4 & 0x80u) == 0) {
-		*(uint32_t*)&v6[52] = *(uint32_t*)(a3 + 52);
-		*(uint32_t*)&v6[28] = *(uint32_t*)(a3 + 20);
-		*(uint32_t*)&v6[20] = *(uint32_t*)(a3 + 28);
-	} else {
-		*(uint32_t*)&v6[32] = *(uint32_t*)(a3 + 32);
-		*(uint32_t*)&v6[48] = *(uint32_t*)(a3 + 48);
-		*(uint32_t*)&v6[56] = *(uint32_t*)(a3 + 56);
-		*(uint32_t*)&v6[24] = *(uint32_t*)(a3 + 24);
-		*(uint32_t*)&v6[40] = *(uint32_t*)(a3 + 40);
-	}
-	if (*(uint8_t*)(a3 + 8) & 0x10) {
-		result = nox_gui_newButtonOrCheckbox_4A91A0(a1, v4, 0, 0, 10, *(uint32_t*)(a1 + 12), v6);
-	} else {
-		result = nox_gui_newButtonOrCheckbox_4A91A0(a1, v4, 0, 0, *(uint32_t*)(a1 + 8), 10, v6);
-	}
-	return result;
-}
-
 //----- (004B5CD0) --------------------------------------------------------
 int sub_4B5CD0() {
 	char v0;           // si

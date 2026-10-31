@@ -3052,21 +3052,6 @@ nox_window* nox_gui_newProgressBar_4CAF10(int a1, int a2, int a3, int a4, int a5
 	return v8;
 }
 
-//----- (004CAFB0) --------------------------------------------------------
-int sub_4CAFB0(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-			result = nox_window_set_all_funcs((uint32_t*)a1, 0, sub_4CAFF0, 0);
-		} else {
-			result = nox_window_set_all_funcs((uint32_t*)a1, 0, sub_4CB1A0, 0);
-		}
-	}
-	return result;
-}
-
 //----- (004CAFF0) --------------------------------------------------------
 int sub_4CAFF0(uint32_t* a1, uint32_t* a2) {
 	int v2;          // ecx

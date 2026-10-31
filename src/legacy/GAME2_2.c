@@ -4293,23 +4293,6 @@ int nox_xxx_wndEditProcPre_488710(int a1, unsigned int a2, wchar2_t* a3, int a4)
 	return 1;
 }
 
-//----- (00488830) --------------------------------------------------------
-int nox_xxx_wndEdit_488830(int a1) {
-	int result; // eax
-
-	result = a1;
-	if (a1) {
-		if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-			result = nox_window_set_all_funcs((uint32_t*)a1, nox_xxx_wndEditProc_487D70,
-											  nox_xxx_wndEditDrawNoImage_488160, 0);
-		} else {
-			result = nox_window_set_all_funcs((uint32_t*)a1, nox_xxx_wndEditProc_487D70,
-											  nox_xxx_wndEditDrawWithImage_488870, 0);
-		}
-	}
-	return result;
-}
-
 //----- (00488870) --------------------------------------------------------
 int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2) {
 	int v2;         // edi
