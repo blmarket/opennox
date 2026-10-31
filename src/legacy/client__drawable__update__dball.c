@@ -4,44 +4,6 @@
 #include "GAME2.h"
 #include "client__draw__fx.h"
 
-//----- (004CDFA0) --------------------------------------------------------
-uint32_t* nox_xxx_updDrawAddRndSpark_4CDFA0(int a1, uint32_t* a2) {
-	uint32_t* result; // eax
-	uint32_t* v3;     // ebp
-	uint32_t* v4;     // esi
-
-	if (!*getMemU32Ptr(0x5D4594, 1523008)) {
-		*getMemU32Ptr(0x5D4594, 1523008) = nox_xxx_getTTByNameSpriteMB_44CFC0("DeathBallSpark");
-	}
-	result = a2;
-	if ((int)a2 > 0) {
-		v3 = a2;
-		do {
-			result = (uint32_t*)nox_xxx_spriteLoadAdd_45A360_drawable(*getMemIntPtr(0x5D4594, 1523008),
-																	  *(uint32_t*)(a1 + 12), *(uint32_t*)(a1 + 16));
-			v4 = result;
-			if (result) {
-				result[108] = *(uint32_t*)(a1 + 12) << 12;
-				result[109] = *(uint32_t*)(a1 + 16) << 12;
-				*((uint8_t*)result + 299) = nox_common_randomIntMinMax_415FF0(
-					0, 255, "C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c", 37);
-				v4[110] = nox_common_randomIntMinMax_415FF0(1000, 3000,
-															"C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c", 40);
-				v4[112] = gameFrame() +
-						  nox_common_randomIntMinMax_415FF0(10, 40,
-															"C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c", 43);
-				v4[111] = gameFrame();
-				*((uint16_t*)v4 + 52) = 22;
-				*((uint8_t*)v4 + 296) =
-					nox_common_randomIntMinMax_415FF0(0, 4, "C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c", 49);
-				nox_xxx_sprite_45A110_drawable(v4);
-			}
-			v3 = (uint32_t*)((char*)v3 - 1);
-		} while (v3);
-	}
-	return result;
-}
-
 //----- (004CE0C0) --------------------------------------------------------
 int nox_xxx_updDrawDBallCharge_4CE0C0(int a1, int a2) {
 	int v2;       // ebx
