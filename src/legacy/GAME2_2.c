@@ -272,28 +272,6 @@ uint32_t* sub_476E20() {
 	return 0;
 }
 
-//----- (00476E90) --------------------------------------------------------
-int sub_476E90() {
-	unsigned char* v0; // edi
-	int v1;            // esi
-
-	v0 = getMemAt(0x587000, 151208);
-	v1 = 0;
-	do {
-		if (*getMemU32Ptr(0x5D4594, 1096596 + v1)) {
-			nox_client_drawImageAt_47D2C0(*getMemU32Ptr(0x5D4594, 1096564 + v1),
-										  nox_win_width / 2 + *(uint32_t*)v0 - 16,
-										  *((uint32_t*)v0 + 1) + nox_win_height / 2 - 41);
-			if ((unsigned int)(gameFrame() - *getMemU32Ptr(0x5D4594, 1096596 + v1)) > 3) {
-				*getMemU32Ptr(0x5D4594, 1096596 + v1) = 0;
-			}
-		}
-		v0 += 8;
-		v1 += 4;
-	} while ((int)v0 < (int)getMemAt(0x587000, 151272));
-	return 1;
-}
-
 //----- (00476FA0) --------------------------------------------------------
 void nox_xxx_clientEnumHover_476FA0() {
 	int4 v2; // [esp+10h] [ebp-10h]
@@ -1653,14 +1631,6 @@ char nox_xxx_drawTexEdgesProbably_481900(uint32_t* a1, uint32_t* a2) {
 	return v9;
 }
 
-//----- (00481BF0) --------------------------------------------------------
-void nox_xxx_tileCallDrawEdges_481BF0(int a1, int a2) {
-	int i; // esi
-
-	for (i = a2; i; i = *(uint32_t*)(i + 16)) {
-		func_587000_154944(a1, i);
-	}
-}
 // 5ACD40: invalid function type has been ignored
 
 //----- (00481C20) --------------------------------------------------------

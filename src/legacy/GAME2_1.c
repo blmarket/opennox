@@ -2473,21 +2473,6 @@ char* sub_46E4E0() {
 	return result;
 }
 
-//----- (0046FAE0) --------------------------------------------------------
-void sub_46FAE0() {
-	int yTop; // [esp+0h] [ebp-8h]
-	int v1;   // [esp+4h] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60(*(uint32_t**)getMemAt(0x5D4594, 1090060 + 4 * *getMemU32Ptr(0x5D4594, 1088996)),
-									 &v1, &yTop);
-	yTop +=
-		dword_587000_145672 *
-			*(short*)(*(uint32_t*)(*getMemU32Ptr(0x5D4594, 1090060 + 4 * *getMemU32Ptr(0x5D4594, 1088996)) + 32) + 2) +
-		*(short*)(*(uint32_t*)(*getMemU32Ptr(0x5D4594, 1090060 + 4 * *getMemU32Ptr(0x5D4594, 1088996)) + 32) + 2) / 2;
-	nox_client_drawSetColor_434460(nox_color_yellow_2589772);
-	nox_xxx_drawPointMB_499B70(v1 + 1, yTop, 3);
-}
-
 //----- (0046FFD0) --------------------------------------------------------
 unsigned char sub_46FFD0() {
 	unsigned char result; // al
