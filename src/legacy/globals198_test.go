@@ -54,10 +54,16 @@ func TestPacketBuffers(t *testing.T) {
 		// (The buffer, of its size, which the test frees.)
 		buf := cmemAt(p, int(size.u32(0))).clone()
 		ctestFree(p)
-		res = append(res, size.u32(0), buf, mems.words())
+		// (The pointers of the packet and the fields as refs, and their other words as they are:
+		// random words could be in the blocks.)
+		words := []any{pkt.u32(0), mems.ref(pkt.u32(4)), pkt.u32(8)}
+		for _, f := range fields {
+			words = append(words, f[:8].clone(), mems.ref(f.u32(8)), mems.ref(f.u32(12)))
+		}
+		res = append(res, size.u32(0), buf, words)
 		for _, d := range datas {
 			res = append(res, d.clone())
 		}
 	}
-	require.Equal(t, "6f8e16cac8fb74e2a7b0c55fca147aba66a5985e", hashResults(res...))
+	require.Equal(t, "912ce21e0204db6c56c087dae11635e95d305595", hashResults(res...))
 }
