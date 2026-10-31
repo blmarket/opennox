@@ -3524,40 +3524,6 @@ int sub_502D70(int a1) {
 	return nox_xxx_mapgenSaveMap_503830(a1) == 0;
 }
 
-//----- (00502DA0) --------------------------------------------------------
-FILE* sub_502DA0(char* a1) {
-	FILE* result; // eax
-
-	result = nox_file_8;
-	if (nox_file_8 || (result = (FILE*)nox_xxx_cryptOpen_426910(a1, 1, -1)) != 0 &&
-						  (result = nox_xxx_mapgenGetSomeFile_426A60(), (nox_file_8 = result) != 0)) {
-		nox_fs_fseek_start(result, 0);
-		result = (FILE*)1;
-	}
-	return result;
-}
-
-//----- (00502DF0) --------------------------------------------------------
-FILE* sub_502DF0() {
-	FILE* result; // eax
-
-	result = nox_file_8;
-	if (nox_file_8) {
-		nox_xxx_cryptClose_4269F0();
-		nox_file_8 = 0;
-	}
-	return result;
-}
-
-//----- (00502E10) --------------------------------------------------------
-FILE* sub_502E10(int a1) {
-	if (!nox_file_8 || a1 < 0 || a1 >= *(int*)&dword_5d4594_1599596) {
-		return 0;
-	}
-	nox_fs_fseek_start(nox_file_8, ((nox_mapgen_prefabIndex_t*)dword_5d4594_1599576)[a1].fileOffset);
-	return nox_file_8;
-}
-
 //----- (00502E70) --------------------------------------------------------
 double sub_502E70(int a1) {
 	double result; // st7

@@ -2251,20 +2251,6 @@ int nox_xxx_readStr_517090(FILE* a1, uint8_t* a2) {
 	return 1;
 }
 
-//----- (00517140) --------------------------------------------------------
-int sub_517140(FILE* a1) {
-	FILE* v1;   // esi
-	int result; // eax
-
-	v1 = a1;
-	do {
-		LOBYTE(a1) = 0;
-		nox_binfile_fread_408E40((char*)&a1, 1, 1, v1);
-		result = nox_binfile_lastErr_409370(v1);
-	} while (result != -1 && (uint8_t)a1 != 10);
-	return result;
-}
-
 //----- (00517170) --------------------------------------------------------
 int nox_xxx_servParseMonsterDef_517170(FILE* a1, const char* a2) {
 	int result;            // eax

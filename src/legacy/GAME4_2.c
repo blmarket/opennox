@@ -334,27 +334,6 @@ int sub_51E570(FILE* a1, uint8_t* a2) {
 	return 1;
 }
 
-//----- (0051E630) --------------------------------------------------------
-int sub_51E630(FILE* a1) {
-	FILE* v1;   // esi
-	int result; // eax
-
-	v1 = a1;
-	while (1) {
-		LOBYTE(a1) = 0;
-		nox_binfile_fread_408E40((char*)&a1, 1, 1, v1);
-		result = nox_binfile_lastErr_409370(v1);
-		if (result == -1) {
-			break;
-		}
-		if ((uint8_t)a1 == 10) {
-			++*getMemU32Ptr(0x5D4594, 2487520);
-			return result;
-		}
-	}
-	return result;
-}
-
 //----- (0051E670) --------------------------------------------------------
 int sub_51E670(FILE* a1) {
 	int result; // eax
