@@ -2373,18 +2373,6 @@ void nox_xxx_spriteDeleteSomeList_49C4B0() {
 	sub_4C5050();
 }
 
-//----- (0049C4F0) --------------------------------------------------------
-void nox_xxx_sprite_49C4F0() {
-	int* v0 = getMemIntPtr(0x5D4594, 1303924);
-	do {
-		if (*v0) {
-			nox_xxx_spriteDeleteStatic_45A4E0_drawable(*v0);
-			*v0 = 0;
-		}
-		++v0;
-	} while ((int)v0 < (int)getMemAt(0x5D4594, 1304308));
-}
-
 //----- (0049C760) --------------------------------------------------------
 int nox_xxx_wnd_49C760(int a1, int a2, int* a3, int a4) {
 	int v3; // esi

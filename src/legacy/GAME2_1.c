@@ -3753,16 +3753,6 @@ int nox_xxx_drawMinimapAndLines_4738E0() {
 	return result;
 }
 
-//----- (00473930) --------------------------------------------------------
-char* sub_473930() {
-	char* result; // eax
-
-	*getMemU32Ptr(0x5D4594, 1096456) = nox_xxx_gLoadAnim_42FA20("ConfusedBirdies");
-	result = nox_xxx_gLoadAnim_42FA20("SphericalShieldAnim");
-	*getMemU32Ptr(0x5D4594, 1096460) = result;
-	return result;
-}
-
 //----- (00473C10) --------------------------------------------------------
 uint32_t nox_xxx_wallFlags(int i);
 void nox_xxx_drawWalls_473C10(nox_draw_viewport_t* vp, void* data) {

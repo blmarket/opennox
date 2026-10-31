@@ -6,7 +6,6 @@ package legacy
 void sub_4519C0();
 int sub_495430();
 void sub_44D3A0();
-void nox_xxx_sprite_49C4F0();
 void sub_45D810();
 void sub_479280();
 void nox_xxx_createTextBubble_48D880(void* a1, wchar2_t* a2);
@@ -130,7 +129,7 @@ func Sub_45D810() {
 }
 
 func Nox_xxx_sprite_49C4F0() {
-	C.nox_xxx_sprite_49C4F0()
+	nox_xxx_sprite_49C4F0()
 }
 
 func Sub_49A630() {
