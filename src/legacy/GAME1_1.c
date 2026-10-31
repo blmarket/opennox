@@ -172,27 +172,6 @@ char* sub_418A40(wchar2_t* a1) {
 	return v1;
 }
 
-//----- (00418BC0) --------------------------------------------------------
-int sub_418BC0(int a1) {
-	int v1;       // ebx
-	char* i;      // esi
-	uint32_t* v4; // eax
-
-	v1 = 0;
-	if (!a1) {
-		return 0;
-	}
-	for (i = nox_common_playerInfoGetFirst_416EA0(); i; i = nox_common_playerInfoGetNext_416EE0((int)i)) {
-		v4 = nox_xxx_objGetTeamByNetCode_418C80(*((uint32_t*)i + 515));
-		if (v4) {
-			if (nox_xxx_teamCompare2_419180((int)v4, *(uint8_t*)(a1 + 57))) {
-				++v1;
-			}
-		}
-	}
-	return v1;
-}
-
 //----- (00418CD0) --------------------------------------------------------
 void nox_xxx_teamRenameMB_418CD0(wchar2_t* a1, wchar2_t* a2) {
 	int v2;      // eax

@@ -1949,41 +1949,6 @@ char sub_455A50(char a1) {
 	return v2;
 }
 
-//----- (00455F60) --------------------------------------------------------
-int sub_455F60() {
-	int result; // eax
-	int v1;     // ecx
-	int v2;     // [esp+0h] [ebp-14h]
-	int v3;     // [esp+4h] [ebp-10h]
-	int v4;     // [esp+8h] [ebp-Ch]
-	int v5;     // [esp+Ch] [ebp-8h]
-	int v6;     // [esp+10h] [ebp-4h]
-
-	nox_xxx_objGetTeamByNetCode_418C80(nox_player_netCode_85319C);
-	if (dword_5d4594_1045636 || (result = sub_456070()) != 0) {
-		nox_xxx_gameGetScreenBoundaries_43BEB0_get_video_mode(&v3, &v2, &v6);
-		nox_xxx_screenGetSize_430C50_get_video_max(&v4, &v5);
-		v1 = v3;
-		if (v3 > v4) {
-			v1 = v4;
-			v3 = v4;
-		}
-		if (v2 > v5) {
-			v2 = v5;
-		}
-		dword_5d4594_1045640 = 1;
-		*(uint32_t*)(dword_5d4594_1045636 + 16) = v1 - *(uint32_t*)(dword_5d4594_1045636 + 8) / 3 - 91;
-		*(uint32_t*)(dword_5d4594_1045636 + 24) =
-			*(uint32_t*)(dword_5d4594_1045636 + 8) + *(uint32_t*)(dword_5d4594_1045636 + 16);
-		*(uint32_t*)(dword_5d4594_1045636 + 20) = v2 - 120;
-		*(uint32_t*)(dword_5d4594_1045636 + 28) =
-			*(uint32_t*)(dword_5d4594_1045636 + 12) + *(uint32_t*)(dword_5d4594_1045636 + 20);
-		*getMemU8Ptr(0x5D4594, 1045644) = 0;
-		result = nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1045636);
-	}
-	return result;
-}
-
 //----- (00456500) --------------------------------------------------------
 int sub_456500() {
 	uint32_t* v0; // ebp
