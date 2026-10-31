@@ -115,122 +115,12 @@ nox_gui_animation* nox_wnd_xxx_1522608 = 0;
 void* nox_gui_itemAmount_item_1319256 = 0;
 void* nox_gui_itemAmount_dialog_1319228 = 0;
 
-//----- (004B95D0) --------------------------------------------------------
-uint32_t* sub_4B95D0(nox_drawable* dr) {
-	uint32_t* result; // eax
-	int v2;           // edx
-	int v3;           // ecx
-	uint32_t* v4;     // ebx
-	int v5;           // edi
-	uint8_t* v6;      // esi
-	int* v7;          // edi
-	uint32_t** v8;    // esi
-	int v9;           // ebx
-
-	int a1 = dr;
-
-	result = nox_xxx_getProjectileClassById_413250(*(uint32_t*)(a1 + 108));
-	v4 = result;
-	if (result) {
-		v5 = 1;
-		v6 = result + 4;
-		do {
-			LOBYTE(v3) = v6[1];
-			LOBYTE(v2) = *v6;
-			LOBYTE(result) = *(v6 - 1);
-			nox_draw_setMaterial_4340A0(v5++, (int)result, v2, v3);
-			v6 += 3;
-		} while (v5 < 7);
-		v7 = v4 + 9;
-		v8 = (uint32_t**)(a1 + 432);
-		v9 = 4;
-		do {
-			result = *v8;
-			if (*v8) {
-				LOBYTE(v3) = *((uint8_t*)result + 26);
-				LOBYTE(v2) = *((uint8_t*)result + 25);
-				LOBYTE(result) = *((uint8_t*)result + 24);
-				nox_draw_setMaterial_4340A0(*v7, (int)result, v2, v3);
-			}
-			++v8;
-			++v7;
-			--v9;
-		} while (v9);
-	}
-	return result;
-}
 // 4B9604: variable 'v2' is possibly undefined
 // 4B9604: variable 'v3' is possibly undefined
 
-//----- (004B9650) --------------------------------------------------------
-uint32_t* sub_4B9650(int a1) {
-	uint32_t* result; // eax
-	int v2;           // edx
-	int v3;           // ecx
-	int v4;           // edi
-	uint8_t* v5;      // esi
-
-	result = nox_xxx_getProjectileClassById_413250(a1);
-	if (result) {
-		v4 = 1;
-		v5 = result + 4;
-		do {
-			LOBYTE(v3) = v5[1];
-			LOBYTE(v2) = *v5;
-			LOBYTE(result) = *(v5 - 1);
-			nox_draw_setMaterial_4340A0(v4++, (int)result, v2, v3);
-			v5 += 3;
-		} while (v4 < 7);
-	}
-	return result;
-}
 // 4B9677: variable 'v2' is possibly undefined
 // 4B9677: variable 'v3' is possibly undefined
 
-//----- (004B96F0) --------------------------------------------------------
-uint32_t* sub_4B96F0(nox_drawable* dr) {
-	uint32_t* result; // eax
-	int v2;           // edx
-	int v3;           // ecx
-	uint32_t* v4;     // ebx
-	int v5;           // edi
-	uint8_t* v6;      // esi
-	int* v7;          // edi
-	uint32_t** v8;    // esi
-	int v9;           // ebx
-
-	int a1 = dr;
-
-	result = nox_xxx_equipClothFindDefByTT_413270(*(uint32_t*)(a1 + 108));
-	v4 = result;
-	if (result) {
-		v5 = 1;
-		v6 = result + 4;
-		do {
-			LOBYTE(v3) = v6[1];
-			LOBYTE(v2) = *v6;
-			LOBYTE(result) = *(v6 - 1);
-			nox_draw_setMaterial_4340A0(v5++, (int)result, v2, v3);
-			v6 += 3;
-		} while (v5 < 7);
-		v7 = v4 + 9;
-		v8 = (uint32_t**)(a1 + 432);
-		v9 = 4;
-		do {
-			result = *v8;
-			if (*v8) {
-				LOBYTE(v3) = *((uint8_t*)result + 26);
-				LOBYTE(v2) = *((uint8_t*)result + 25);
-				LOBYTE(result) = *((uint8_t*)result + 24);
-				nox_draw_setMaterial_4340A0(*v7, (int)result, v2, v3);
-			}
-			++v8;
-			++v7;
-			--v9;
-		} while (v9);
-	}
-	return result;
-}
 // 4B9724: variable 'v2' is possibly undefined
 // 4B9724: variable 'v3' is possibly undefined
 
