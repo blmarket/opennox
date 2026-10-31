@@ -2694,37 +2694,6 @@ int sub_438C80(int a1, int a2) {
 	return 1;
 }
 
-//----- (00438E30) --------------------------------------------------------
-int sub_438E30(uint32_t* a1, int a2) {
-	uint32_t* v1; // esi
-	int v2;       // edx
-	int v3;       // esi
-	short** v4;   // edi
-	int v6;       // [esp+4h] [ebp-4h]
-
-	v1 = a1;
-	nox_client_wndGetPosition_46AA60(a1, &v6, &a1);
-	v2 = v1[25];
-	if (v1[9] & 6) {
-		nox_client_drawImageAt_47D2C0(v1[19], v6 + v1[24], (int)a1 + v2);
-	} else {
-		nox_client_drawImageAt_47D2C0(v1[15], v6 + v1[24], (int)a1 + v2);
-	}
-	v3 = v1[100];
-	if (!v3) {
-		return 1;
-	}
-	do {
-		if (!(*(uint8_t*)(v3 + 4) & 0x10) && *(uint32_t*)(v3 + 44) == 2048) {
-			v4 = *(short***)(v3 + 32);
-			nox_xxx_drawSetTextColor_434390(nox_color_white_2523948);
-			nox_xxx_drawStringStyle_43F7B0(*(uint32_t*)(v3 + 236), *v4, v6 + *(uint32_t*)(v3 + 16), (int)a1 + *(uint32_t*)(v3 + 20));
-		}
-		v3 = *(uint32_t*)(v3 + 388);
-	} while (v3);
-	return 1;
-}
-
 //----- (00438EF0) --------------------------------------------------------
 int sub_438EF0(uint32_t* a1, int a2, unsigned int a3, int a4) {
 	int result; // eax

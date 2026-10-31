@@ -3460,33 +3460,6 @@ int nox_xxx_bookInit_45B9D0() {
 	return 1;
 }
 
-//----- (0045CB30) --------------------------------------------------------
-int nox_xxx_bookDrawIconFn_45CB30(uint32_t* a1) {
-	int v1; // eax
-	int v2; // esi
-	int v4; // [esp+4h] [ebp-8h]
-	int v5; // [esp+8h] [ebp-4h]
-
-	if (dword_5d4594_1046868) {
-		if (dword_5d4594_1046868 != 1 || *(uint8_t*)(dword_5d4594_1047516 + 2251) != 2 ||
-			!*(uint32_t*)(dword_5d4594_1047516 + 4232) &&
-				(!nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096))) {
-			return 1;
-		}
-		v1 = nox_xxx_spellIcon_424A90(*getMemU32Ptr(0x5D4594, 1046960 + 4 * dword_5d4594_1046932) + 74);
-	} else if (*(uint8_t*)(dword_5d4594_1047516 + 2251)) {
-		v1 = nox_xxx_spellIcon_424A90(*getMemU32Ptr(0x5D4594, 1046960 + 4 * dword_5d4594_1046932));
-	} else {
-		v1 = nox_xxx_spellGetAbilityIcon_425310(*getMemU32Ptr(0x5D4594, 1046960 + 4 * dword_5d4594_1046932), 0);
-	}
-	v2 = v1;
-	if (v1) {
-		nox_client_wndGetPosition_46AA60(a1, &v5, &v4);
-		nox_client_drawImageAt_47D2C0(v2, v5, v4);
-	}
-	return 1;
-}
-
 //----- (0045CC10) --------------------------------------------------------
 int nox_xxx_bookWndFn_45CC10(uint32_t* a1, int a2, unsigned int a3) {
 	int result; // eax

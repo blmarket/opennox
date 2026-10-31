@@ -9,6 +9,7 @@ void sub_48C580(pixel8888* a1, int num);
 unsigned int sub_48C690(int a1, int a2, int a3, int a4);
 void sub_495FC0(void* a1p, nox_drawable* a2p);
 unsigned int sub_48C6B0(int a1, int a2);
+int sub_48C9F0(int* a1);
 int nox_xxx_showObserverWindow_48CA70(int a1);
 int sub_48CAD0();
 int sub_48D000_initGuiKick();

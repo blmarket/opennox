@@ -483,35 +483,6 @@ int sub_4624D0(int a1) {
 	return nox_xxx_spriteDelete_45A4B0((uint64_t*)v2);
 }
 
-//----- (004625D0) --------------------------------------------------------
-int sub_4625D0(uint32_t* a1) {
-	short* v2; // eax
-	int v3;    // [esp+0h] [ebp-10h]
-	int v4;    // [esp+4h] [ebp-Ch]
-	int v5;    // [esp+8h] [ebp-8h]
-	int v6;    // [esp+Ch] [ebp-4h]
-
-	if (dword_5d4594_1049864 == 5) {
-		return 1;
-	}
-	nox_client_wndGetPosition_46AA60(a1, &v3, &v4);
-	nox_window_get_size((int)a1, &v5, &v6);
-	if (v4 + v6 > 0) {
-		nox_xxx_drawSetTextColor_434390(nox_color_white_2523948);
-		if (dword_5d4594_1062480 && **(uint32_t**)&dword_5d4594_1062480) {
-			*(uint32_t*)(**(uint32_t**)&dword_5d4594_1062480 + 12) = v3 + v5 / 2;
-			*(uint32_t*)(**(uint32_t**)&dword_5d4594_1062480 + 16) = v4 + v6 / 2;
-			(*(void (**)(unsigned char*, uint32_t))(**(uint32_t**)&dword_5d4594_1062480 + 300))(
-				getMemAt(0x5D4594, 1049732), **(uint32_t**)&dword_5d4594_1062480);
-		}
-		v2 = (short*)sub_42E8E0(35, 1);
-		if (v2) {
-			nox_xxx_drawString_43F6E0(*(int*)&dword_5d4594_1063636, v2, v3 + 22, v4 + 41);
-		}
-	}
-	return 1;
-}
-
 //----- (004626C0) --------------------------------------------------------
 double sub_4626C0(int a1) {
 	int v1; // edx
