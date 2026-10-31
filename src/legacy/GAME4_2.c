@@ -5624,58 +5624,6 @@ int nox_xxx_mapGenPlacePrefabs_526830(int a1) {
 	return 1;
 }
 
-//----- (00526950) --------------------------------------------------------
-char* sub_526950() {
-	int v0;                      // eax
-	char* result;                // eax
-	int v2;                      // ebp
-	nox_mapgen_prefabName_t* v3; // ebx
-	char* v4;                    // esi
-	int v5;                      // edi
-	unsigned char v6;            // al
-	int v7;                      // [esp+4h] [ebp-104h]
-	char v8[256];                // [esp+8h] [ebp-100h]
-
-	v0 = sub_502A20();
-	dword_5d4594_2487676 = v0;
-	result = (char*)calloc(v0, sizeof(nox_mapgen_prefabName_t));
-	v2 = 0;
-	dword_5d4594_2487672 = result;
-	if (result) {
-		v7 = 0;
-		if (dword_5d4594_2487676 > 0) {
-			while (1) {
-				v3 = (nox_mapgen_prefabName_t*)&result[v2];
-				strcpy(v8, (const char*)sub_5029F0(v7));
-				strcpy((char*)(dword_5d4594_2487672 + v2), v8);
-				strtok(v8, "-");
-				strtok(0, "-");
-				v4 = strtok(0, "-");
-				if (v4) {
-					v5 = 0;
-					if (getMemByte(0x587000, 255032)) {
-						do {
-							if (strchr(v4, (char)getMemByte(0x587000, 255032 + v5))) {
-								v3->flags |= 1 << v5;
-							}
-							v6 = getMemByte(0x587000, 255033 + v5++);
-						} while (v6);
-					}
-				}
-				result = (char*)(v7 + 1);
-				v2 += sizeof(nox_mapgen_prefabName_t);
-				if (++v7 >= *(int*)&dword_5d4594_2487676) {
-					break;
-				}
-				result = *(char**)&dword_5d4594_2487672;
-			}
-		}
-	} else {
-		dword_5d4594_2487676 = 0;
-	}
-	return result;
-}
-
 //----- (00526BC0) --------------------------------------------------------
 double sub_526BC0(float a1, float a2) {
 	return (double)(unsigned int)nox_platform_rand() * (a2 - a1) * 0.000030518509 + a1;
