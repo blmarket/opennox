@@ -272,26 +272,6 @@ uint32_t* sub_476E20() {
 	return 0;
 }
 
-//----- (00476FA0) --------------------------------------------------------
-void nox_xxx_clientEnumHover_476FA0() {
-	int4 v2; // [esp+10h] [ebp-10h]
-
-	if (!*getMemU32Ptr(0x5D4594, 1096632)) {
-		*getMemU32Ptr(0x5D4594, 1096632) = nox_xxx_getNameId_4E3AA0("Glyph");
-	}
-	nox_point mpos = nox_client_getMousePos_4309F0();
-	sub_473970(&mpos, &mpos);
-	dword_5d4594_1096640 = 0;
-	nox_client_spriteUnderCursorXxx_1096644 = 0;
-	*getMemU32Ptr(0x5D4594, 1096628) = 0;
-	v2.field_0 = mpos.x - 96;
-	v2.field_8 = mpos.x + 96;
-	v2.field_C = mpos.y + 96;
-	v2.field_4 = mpos.y - 96;
-	dword_5d4594_1096636 = 0;
-	nox_xxx_forEachSprite_49AB00(&v2, nox_xxx_clientOnCursorHover_477050, &mpos);
-}
-
 //----- (00477050) --------------------------------------------------------
 int nox_xxx_client_4984B0_drawable(nox_drawable* dr);
 void nox_xxx_clientOnCursorHover_477050(int arg0, int a2) {
@@ -926,46 +906,6 @@ void sub_479280() {
 			nox_client_setRenderGUI(1);
 		}
 	}
-}
-
-//----- (00479300) --------------------------------------------------------
-uint32_t* sub_479300(int a1, int a2, int a3, short a4, int a5) {
-	uint32_t* result; // eax
-	uint32_t* v6;     // ebx
-	int* v7;          // edi
-	int i;            // esi
-
-	result = sub_4793C0(a1);
-	v6 = result;
-	if (result) {
-		if (!*result) {
-			result = nox_new_drawable_for_thing(a1);
-			*v6 = result;
-			if (!result) {
-				return result;
-			}
-			result[30] |= 0x40000000u;
-			*(uint16_t*)(*v6 + 294) = a4;
-			*(uint16_t*)(*v6 + 292) = a4;
-			if (*(uint32_t*)(*v6 + 112) & 0x13001000) {
-				v7 = (int*)(*v6 + 432);
-				for (i = 0; i < 4; ++i) {
-					if (*(char*)(i + a5) == -1) {
-						*v7 = 0;
-					} else {
-						*v7 = nox_xxx_modifGetDescById_413330(*(unsigned char*)(i + a5));
-					}
-					++v7;
-				}
-			}
-			v6[1] = 0;
-		}
-		v6[v6[1] + 2] = a2;
-		result = (uint32_t*)(v6[1] + 1);
-		v6[34] = a3;
-		v6[1] = result;
-	}
-	return result;
 }
 
 // 4798B5: variable 'v1' is possibly undefined

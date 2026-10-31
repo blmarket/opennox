@@ -187,36 +187,6 @@ void sub_479520(int a1) {
 	nox_xxx_clientPlaySoundSpecial_452D80(925, 100);
 }
 
-//----- (004795E0) --------------------------------------------------------
-int sub_4795E0(int a1, int a2) {
-	const void* v2; // ebp
-	int result;     // eax
-	int v5;         // esi
-	int v9;         // [esp-18h] [ebp-28h]
-	int v10;        // [esp-10h] [ebp-20h]
-
-	v2 = 0;
-	nox_point mpos = nox_client_getMousePos_4309F0();
-	result = dword_5d4594_1098616;
-	if (dword_5d4594_1098616 != 1) {
-		result = sub_4676D0(a1);
-		v5 = result;
-		if (result) {
-			if (*(uint32_t*)(result + 112) & 0x13001000) {
-				v2 = (const void*)(result + 432);
-			}
-			sub_4C05F0(1, a2);
-			v10 = sub_467700(a1);
-			v9 = *(uint32_t*)(v5 + 108);
-			wchar2_t* str =
-				nox_strman_loadString_40F1D0("SellLabel", 0, "C:\\NoxPost\\src\\client\\Gui\\GUIShop.c", 1504);
-			result = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, sub_479690, sub_479680);
-			dword_5d4594_1098616 = 1;
-		}
-	}
-	return result;
-}
-
 //----- (00479740) --------------------------------------------------------
 void sub_479740(int a1, unsigned int a2) {
 	const void* v2;   // ebp
