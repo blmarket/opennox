@@ -377,30 +377,6 @@ int sub_438770() {
 	}
 }
 
-//----- (00438BD0) --------------------------------------------------------
-int sub_438BD0() {
-	int v0;      // eax
-	wchar2_t* v1; // eax
-	wchar2_t* v2; // eax
-
-	if (!sub_44A4A0()) {
-		nox_xxx_dialogMsgBoxCreate_449A10(*(int*)&nox_wol_wnd_world_814980, 0, 0, 0, 0, 0);
-	}
-	v0 = nox_client_connError_814552;
-	if (nox_client_connError_814552 != 8 && nox_client_connError_814552 != 9 && nox_client_connError_814552 != 10) {
-		v1 = nox_strman_loadString_40F1D0("ConnError", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 1262);
-		sub_449E00((int)v1);
-		v0 = nox_client_connError_814552;
-	}
-	v2 = nox_strman_loadString_40F1D0(*(char**)getMemAt(0x587000, 87416 + 4 * v0), 0,
-									  "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 1265);
-	sub_449E30((int)v2);
-	dword_5d4594_815044 = 0;
-	sub_449EA0(1);
-	sub_44A360(1);
-	return sub_4A24C0(1);
-}
-
 //----- (00439370) --------------------------------------------------------
 void nox_client_gui_serverInfoBlock_4394D0(int a1);
 void nox_client_gui_serverInfoBlockCheckExp_439370(int2* a1, int a2) {
@@ -958,46 +934,6 @@ void sub_43A810() {
 		} while ((int)v1 < (int)getMemAt(0x587000, 87592));
 	}
 	sub_49FDB0(*(int*)&dword_587000_87412);
-}
-
-//----- (0043B630) --------------------------------------------------------
-uint32_t* sub_43B630() {
-	wchar2_t* v0; // eax
-
-	nox_xxx_wnd_46C6E0(dword_5d4594_815000);
-	v0 = nox_strman_loadString_40F1D0("AttemptingConn", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 1284);
-	return nox_xxx_dialogMsgBoxCreate_449A10(*(int*)&nox_wol_wnd_world_814980, 0, (int)v0, 34, 0, 0);
-}
-
-//----- (0043B6E0) --------------------------------------------------------
-void sub_43B6E0() {
-	wchar2_t* v1; // eax
-	wchar2_t* v2; // [esp-10h] [ebp-10h]
-	if (nox_wol_wnd_world_814980) {
-		v2 = nox_strman_loadString_40F1D0("Kicked", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3331);
-		v1 = nox_strman_loadString_40F1D0("Notification", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3331);
-		nox_xxx_dialogMsgBoxCreate_449A10(0, (int)v1, (int)v2, 33, 0, 0);
-		sub_44A360(1);
-		dword_5d4594_815096 = 0;
-	} else {
-		dword_5d4594_815096 = 1;
-	}
-}
-
-//----- (0043B750) --------------------------------------------------------
-void sub_43B750() {
-	wchar2_t* v1; // eax
-	wchar2_t* v2; // [esp-10h] [ebp-10h]
-
-	if (nox_wol_wnd_world_814980) {
-		v2 = nox_strman_loadString_40F1D0("Timeout", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3351);
-		v1 = nox_strman_loadString_40F1D0("Notification", 0, "C:\\NoxPost\\src\\client\\shell\\noxworld.c", 3351);
-		nox_xxx_dialogMsgBoxCreate_449A10(0, (int)v1, (int)v2, 33, 0, 0);
-		sub_44A360(1);
-		dword_5d4594_815100 = 0;
-	} else {
-		dword_5d4594_815100 = 1;
-	}
 }
 
 //----- (0043B7C0) --------------------------------------------------------
