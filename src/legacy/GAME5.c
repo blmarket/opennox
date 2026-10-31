@@ -879,48 +879,6 @@ char nox_xxx_mobActionEscort_546430(int* a1) {
 	return (char)v4;
 }
 
-//----- (00546600) --------------------------------------------------------
-int nox_xxx_monsterGetObjEscortName_546600(int a1) {
-	char* v1;   // ebx
-	int v2;     // esi
-	int i;      // eax
-	int v4;     // esi
-	int result; // eax
-	int v6;     // ecx
-
-	v1 = (char*)(*(uint32_t*)(a1 + 748) + 1364);
-	if (!strcmp(v1, "**PLAYER**")) {
-		v2 = 0;
-		for (i = nox_xxx_getFirstPlayerUnit_4DA7C0(); i; i = nox_xxx_getNextPlayerUnit_4DA7F0(i)) {
-			++v2;
-		}
-		v4 = nox_common_randomInt_415FA0(0, v2 - 1);
-		result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-		if (result) {
-			while (1) {
-				v6 = v4--;
-				if (!v6) {
-					break;
-				}
-				result = nox_xxx_getNextPlayerUnit_4DA7F0(result);
-				if (!result) {
-					*v1 = 0;
-					return result;
-				}
-			}
-		}
-	} else {
-		if (!strcmp((const char*)(*(uint32_t*)(a1 + 748) + 1364), "**OWNER**")) {
-			result = *(uint32_t*)(a1 + 508);
-			*v1 = 0;
-			return result;
-		}
-		result = nox_xxx_getObjectByScrName_4DA4F0((char*)(*(uint32_t*)(a1 + 748) + 1364));
-	}
-	*v1 = 0;
-	return result;
-}
-
 //----- (005466F0) --------------------------------------------------------
 int sub_50B810(nox_object_t* a1, float2* a2);
 int sub_5466F0(nox_object_t* a1p) {

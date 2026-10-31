@@ -415,26 +415,6 @@ int sub_4196D0(void* a1p, void* a2p, int a3, int a4) {
 	return 1;
 }
 
-//----- (004198A0) --------------------------------------------------------
-void sub_4198A0(int a1, int a2, int a3) {
-	int v3;      // eax
-	int v4;      // ecx
-	char v5[10]; // [esp+8h] [ebp-Ch]
-
-	if (a1) {
-		v3 = nox_server_getObjectFromNetCode_4ECCB0(a3);
-		if (v3) {
-			v5[0] = -60;
-			v4 = *(unsigned char*)(a1 + 4);
-			v5[1] = 1;
-			*(uint16_t*)&v5[6] = a3;
-			*(uint32_t*)&v5[2] = v4;
-			*(uint16_t*)&v5[8] = *(uint16_t*)(v3 + 4);
-			nox_xxx_netSendPacket1_4E5390(a2, (int)v5, 10, 0, 1);
-		}
-	}
-}
-
 //----- (00419A10) --------------------------------------------------------
 double sub_419A10(float a1) {
 	*getMemFloatPtr(0x5D4594, 527672) = a1;

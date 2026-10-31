@@ -130,20 +130,6 @@ int* nox_server_scriptMoveTo_5123C0(int a1, int a2) {
 	return result;
 }
 
-//----- (005124C0) --------------------------------------------------------
-int nox_xxx_moverGoTo_5124C0(uint32_t* a1, uint32_t* a2) {
-	int v2; // edi
-
-	v2 = a1[187];
-	nox_xxx_objectSetOn_4E75B0((int)a1);
-	a1[20] = 0;
-	a1[21] = 0;
-	*(uint8_t*)v2 = 0;
-	*(uint32_t*)(v2 + 8) = *a2;
-	nox_xxx_unitAddToUpdatable_4DA8D0(a1);
-	return a1;
-}
-
 //----- (00512A00) --------------------------------------------------------
 void nox_server_gotoHome(nox_object_t* obj) {
 	int v2 = obj;
@@ -204,21 +190,6 @@ int nox_script_JournalDelete_515550() {
 	} else {
 		nox_xxx_comRemoveEntryAll_427680(nox_script_getString_512E40(v0));
 	}
-	return 0;
-}
-
-//----- (00515CB0) --------------------------------------------------------
-int nox_script_SetRoamFlagGroup_515CB0() {
-	char v0;           // bl
-	int v1;            // eax
-	unsigned char* v2; // eax
-	char v4;           // [esp+1h] [ebp-1h]
-
-	v0 = nox_script_pop();
-	v1 = nox_script_pop();
-	v4 = v0;
-	v2 = (unsigned char*)nox_server_scriptGetGroup_57C0A0(v1);
-	nox_server_scriptExecuteFnForEachGroupObj_502670(v2, 0, sub_515C80, (int)&v4);
 	return 0;
 }
 
