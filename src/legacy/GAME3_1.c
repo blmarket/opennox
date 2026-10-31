@@ -480,53 +480,6 @@ uint32_t* sub_4BD470(nox_audio_sample_cache_t* a1, int a2) {
 
 // 487CA0: using guessed type void  nullsub_9(uint32_t);
 
-//----- (004BD720) --------------------------------------------------------
-nox_audio_voice_t* sub_4BD720(nox_audio_channel_t* a1) {
-	nox_audio_voice_t* v1; // esi
-
-	v1 = calloc(1, sizeof(nox_audio_voice_t));
-	memset(v1, 0, sizeof(nox_audio_voice_t));
-	sub_425770(v1);
-	sub_4BDC00((int)&v1->field_120);
-	sub_4864A0(v1->field_176);
-	sub_4BD7C0(v1);
-	v1->field_132 = a1;
-	v1->field_172 = a1->field_256;
-	if (!(*(int (**)(nox_audio_voice_t*))((uint32_t)a1->field_256 + 4))(v1)) {
-		return v1;
-	}
-	if (v1) {
-		sub_4BD7A0(v1);
-	}
-	return 0;
-}
-
-//----- (004BDA60) --------------------------------------------------------
-void sub_4BDA60(void* lpMem) {
-	sub_4BDA80((int)lpMem);
-	sub_486E90(lpMem);
-	sub_4BD7A0(lpMem);
-}
-
-//----- (004BDB40) --------------------------------------------------------
-int sub_4BDB40(int a2) {
-	int result; // eax
-
-	if (*(uint8_t*)(a2 + 124) & 5) {
-		return -2146500608;
-	}
-	if (!*(uint32_t*)(a2 + 288)) {
-		return -2147024896;
-	}
-	sub_486520((unsigned int*)(a2 + 16));
-	sub_4BD840((nox_audio_voice_t*)a2);
-	result = (*(int (**)(int))(*(uint32_t*)(a2 + 172) + 12))(a2);
-	if (!result) {
-		*(uint32_t*)(a2 + 124) |= 1u;
-	}
-	return result;
-}
-
 //----- (004BDC10) --------------------------------------------------------
 int nox_xxx_loadAdvancedWnd_4BDC10(int* a1) {
 	dword_5d4594_1316708 = nox_new_window_from_file("advanced.wnd", nox_xxx_windowAdvancedServProc_4BDDB0);
