@@ -56,14 +56,16 @@ func TestFxSpriteSpawns(t *testing.T) {
 	// update of the arcs (of sub_4CA720, at 464).
 	links := []int{388, 392}
 	arc := uint32(uintptr(ctestfn_sub_4CA720()))
-	// words are the words of the block, of the links as refs, and of the update as a mark.
+	// words are the words of the block, of the links as refs, and of the update as a mark. (The
+	// links of the drawable of the updates are random words, which no update sets: as values, for
+	// they can be in the blocks by chance.)
 	words := func(b cmem) []uint32 {
 		var res []uint32
 		for off := 0; off+4 <= len(b); off += 4 {
 			v := b.u32(off)
 			if off == 464 && v == arc {
 				v = 0xF0000001
-			} else {
+			} else if &b[0] != &dr[0] {
 				for _, l := range links {
 					if l == off {
 						v = mems.ref(v)
