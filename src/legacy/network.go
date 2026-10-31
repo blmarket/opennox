@@ -27,7 +27,6 @@ void sub_455950(wchar2_t* a1);
 int sub_455920(wchar2_t* a1);
 int sub_467CA0();
 void* sub_49BB80(char a1);
-int* nox_xxx_guiServerOptionsHide_4597E0(int a1);
 void* nox_xxx_spriteGetMB_476F80();
 int nox_xxx_netOnPacketRecvCli_48EA70(int a1, unsigned char* data, int sz);
 static int nox_xxx_netSendLineMessage_go(nox_object_t* a1, wchar2_t* str) {

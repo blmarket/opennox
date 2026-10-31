@@ -2980,27 +2980,6 @@ int sub_4CAFF0(uint32_t* a1, uint32_t* a2) {
 	return 1;
 }
 
-//----- (004CB1A0) --------------------------------------------------------
-int sub_4CB1A0(uint32_t* a1, int a2) {
-	int v2;       // ebx
-	uint32_t* v3; // esi
-	int v4;       // edi
-	int xLeft;    // [esp+Ch] [ebp-8h]
-	int yTop;     // [esp+10h] [ebp-4h]
-
-	v2 = *(uint32_t*)(a2 + 24);
-	v3 = a1;
-	nox_client_wndGetPosition_46AA60(a1, &xLeft, &yTop);
-	nox_xxx_wndDraw_49F7F0();
-	v4 = v3[2] * v3[8] / 100;
-	nox_client_copyRect_49F6F0(xLeft, yTop, v4, v3[3]);
-	if (v2 && v4 > 0) {
-		nox_client_drawImageAt_47D2C0(v2, xLeft, yTop);
-	}
-	sub_49F860();
-	return 1;
-}
-
 //----- (004CB880) --------------------------------------------------------
 int sub_4CB880() {
 	int result;    // eax

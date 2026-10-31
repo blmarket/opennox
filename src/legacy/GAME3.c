@@ -4128,61 +4128,6 @@ int nox_xxx_wndScrollBoxProc_4B5320(int a1, unsigned int a2, int a3, unsigned in
 	return 0;
 }
 
-//----- (004B5CD0) --------------------------------------------------------
-int sub_4B5CD0() {
-	char v0;           // si
-	unsigned char* v1; // edi
-	int v2;            // edi
-	unsigned char* v3; // esi
-	int v4;            // eax
-	int v5;            // edx
-	int v6;            // esi
-	unsigned char* v7; // edi
-	int v8;            // esi
-	unsigned char* v9; // edi
-	int result;        // eax
-	int v12;           // [esp+8h] [ebp-4h]
-
-	v0 = 0;
-	v1 = getMemAt(0x5D4594, 1312500);
-	do {
-		LOBYTE(v12) = v0 / 63;
-		*(uint32_t*)v1 = nox_color_rgb_4344A0((unsigned char)(v0 / 63) / 3, 3 * (unsigned char)(v0 / 63) / 5, v12);
-		v1 += 4;
-		--v0;
-	} while ((int)v1 < (int)getMemAt(0x5D4594, 1312756));
-	v2 = 0;
-	v3 = getMemAt(0x5D4594, 1312756);
-	do {
-		LOBYTE(v12) = v2 / 32;
-		v4 = nox_color_rgb_4344A0(v12, v12, 0);
-		LOBYTE(v5) = -1 - v12;
-		*(uint32_t*)v3 = v4;
-		*((uint32_t*)v3 + 32) = nox_color_rgb_4344A0(255, v5, 0);
-		v3 += 4;
-		v2 += 255;
-	} while ((int)v3 < (int)getMemAt(0x5D4594, 1312884));
-	v6 = 0;
-	v7 = getMemAt(0x5D4594, 1313012);
-	do {
-		LOBYTE(v12) = v6 / 63;
-		*(uint32_t*)v7 = nox_color_rgb_4344A0(v12, v12, v12);
-		v7 += 4;
-		v6 += 255;
-	} while ((int)v7 < (int)getMemAt(0x5D4594, 1313268));
-	v8 = 0;
-	v9 = getMemAt(0x5D4594, 1313268);
-	do {
-		result = nox_color_rgb_4344A0(v8 / 63, 50, 50);
-		*(uint32_t*)v9 = result;
-		v9 += 4;
-		v8 += 255;
-	} while ((int)v9 < (int)getMemAt(0x5D4594, 1313524));
-	return result;
-}
-// 4B5D21: variable 'v12' is possibly undefined
-// 4B5D71: variable 'v5' is possibly undefined
-
 //----- (004B63B0) --------------------------------------------------------
 int sub_4B63B0(int2* a1, int2* a2) {
 	int v2; // ebx

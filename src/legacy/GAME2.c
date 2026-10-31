@@ -2494,34 +2494,6 @@ int sub_459700() {
 	return sub_459D50(1);
 }
 
-//----- (004597E0) --------------------------------------------------------
-int* nox_xxx_guiServerOptionsHide_4597E0(int a1) {
-	int v1;      // eax
-	int* result; // eax
-
-	if (dword_5d4594_1046492) {
-		v1 = nox_xxx_wndGetFocus_46B4F0();
-		if (nox_window_is_child(*(int*)&dword_5d4594_1046492, v1)) {
-			nox_xxx_windowFocus_46B500(0);
-		}
-		nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1046492);
-		dword_5d4594_1046492 = 0;
-		sub_456D60(0);
-		sub_4BE610();
-		dword_5d4594_1046532 = 0;
-		sub_4557D0(0);
-		dword_5d4594_1046528 = 0;
-		sub_4AD820();
-		dword_5d4594_1046536 = 0;
-	}
-	result = (int*)a1;
-	if (a1) {
-		result = sub_57ADF0(getMemIntPtr(0x5D4594, 1045956));
-		dword_587000_129656 = 1;
-	}
-	return result;
-}
-
 //----- (00459A40) --------------------------------------------------------
 int sub_459A40(char* a1) {
 	char v2[100];    // [esp+0h] [ebp-12Ch]

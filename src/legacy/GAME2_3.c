@@ -2322,23 +2322,6 @@ void sub_49CD30(int xLeft, int yTop, int a3, int a4, int a5, int a6) {
 	}
 }
 
-//----- (0049F780) --------------------------------------------------------
-int4* sub_49F780(int xLeft, int a2) {
-	int v2; // esi
-	int v3; // eax
-
-	v2 = xLeft;
-	if (xLeft < (int)nox_draw_curDrawData_3799572->clip.min_x) {
-		v2 = nox_draw_curDrawData_3799572->clip.min_x;
-	}
-	v3 = a2;
-	if (a2 > (int)nox_draw_curDrawData_3799572->clip.max_x) {
-		v3 = nox_draw_curDrawData_3799572->clip.max_x;
-	}
-	return nox_client_copyRect_49F6F0(v2, nox_draw_curDrawData_3799572->clip.min_y, v3 - v2,
-									  nox_draw_curDrawData_3799572->clip.max_y - nox_draw_curDrawData_3799572->clip.min_y);
-}
-
 //----- (0049FDB0) --------------------------------------------------------
 void sub_49FDB0(int a1) {
 	unsigned char* v1; // ebx

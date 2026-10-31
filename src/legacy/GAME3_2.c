@@ -418,61 +418,6 @@ void* sub_4CED40(char* a1) {
 	return result;
 }
 
-//----- (004CEED0) --------------------------------------------------------
-int sub_4CEED0(int a1, int a2) {
-	int v2;       // eax
-	char v3;      // cl
-	uint16_t* v4; // esi
-	uint32_t* v5; // eax
-	int xLeft;    // [esp+8h] [ebp-8h]
-	int yTop;     // [esp+Ch] [ebp-4h]
-
-	nox_client_wndGetPosition_46AA60((uint32_t*)a1, &xLeft, &yTop);
-	if ((signed char)*(uint8_t*)(a1 + 4) >= 0) {
-		if (*(uint32_t*)(a2 + 20) != 0x80000000) {
-			nox_client_drawRectFilledOpaque_49CE30(xLeft, yTop, *(uint32_t*)(a1 + 8), *(uint32_t*)(a1 + 12));
-		}
-	} else {
-		nox_client_drawImageAt_47D2C0(*(uint32_t*)(a2 + 24), xLeft, yTop);
-	}
-	v2 = nox_window_call_field_94(*(int*)&dword_5d4594_1523028, 16404, 0, 0);
-	v3 = *(uint8_t*)(dword_5d4594_1523040 + 4);
-	if (v2 < 0) {
-		if (v3 & 8) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523040, 0);
-		}
-		if (*(uint8_t*)(dword_5d4594_1523044 + 4) & 8) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523044, 0);
-		}
-		if (*(uint8_t*)(dword_5d4594_1523048 + 4) & 8) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523048, 0);
-		}
-	} else {
-		if (!(v3 & 8)) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523040, 1);
-		}
-		if (!(*(uint8_t*)(dword_5d4594_1523044 + 4) & 8) && !nox_common_gameFlags_check_40A5C0(49152)) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523044, 1);
-		}
-		if (!(*(uint8_t*)(dword_5d4594_1523048 + 4) & 8)) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523048, 1);
-		}
-	}
-	v4 = (uint16_t*)nox_window_call_field_94(*(int*)&dword_5d4594_1523032, 16413, 0, 0);
-	v5 = (uint32_t*)nox_xxx_wndGetFocus_46B4F0();
-	if (v5 && *v5 == 10171) {
-		if (v4 && *v4) {
-			if (!(*(uint8_t*)(dword_5d4594_1523036 + 4) & 8)) {
-				nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523036, 1);
-				return 1;
-			}
-		} else if (*(uint8_t*)(dword_5d4594_1523036 + 4) & 8) {
-			nox_xxx_wnd_46ABB0(*(int*)&dword_5d4594_1523036, 0);
-		}
-	}
-	return 1;
-}
-
 //----- (004CF060) --------------------------------------------------------
 int sub_4CF060(int a1, unsigned int a2, int* a3, int a4) {
 	uint32_t* v4;       // esi
