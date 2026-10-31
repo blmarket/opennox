@@ -2049,20 +2049,6 @@ int sub_455F60() {
 	return result;
 }
 
-//----- (00456070) --------------------------------------------------------
-int sub_456070() {
-	if (!dword_5d4594_1045636) {
-		dword_5d4594_1045636 = nox_new_window_from_file("gui_fb.wnd", 0);
-		nox_window_set_all_funcs(*(uint32_t**)&dword_5d4594_1045636, 0, sub_4560D0, 0);
-		if (!dword_5d4594_1045636) {
-			return 0;
-		}
-		sub_455F10(0);
-		*getMemU32Ptr(0x5D4594, 1045648) = nox_xxx_gLoadImg_42F970("FlagTeamBorder");
-	}
-	return 1;
-}
-
 //----- (00456500) --------------------------------------------------------
 int sub_456500() {
 	uint32_t* v0; // ebp

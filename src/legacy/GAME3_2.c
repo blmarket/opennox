@@ -3438,23 +3438,6 @@ char* sub_4DF020() {
 	return result;
 }
 
-//----- (004DF2E0) --------------------------------------------------------
-void sub_4DF2E0(int a1) {
-	char* i; // ebx
-	int j;   // esi
-
-	if (a1 != 31) {
-		for (i = nox_server_teamFirst_418B10(); i; i = nox_server_teamNext_418B60((int)i)) {
-			sub_4197C0((wchar2_t*)i, a1);
-			for (j = nox_xxx_getFirstPlayerUnit_4DA7C0(); j; j = nox_xxx_getNextPlayerUnit_4DA7F0(j)) {
-				if (nox_xxx_teamCompare2_419180(j + 48, i[57])) {
-					sub_4198A0(j + 48, a1, *(uint32_t*)(j + 36));
-				}
-			}
-		}
-	}
-}
-
 //----- (004DF360) --------------------------------------------------------
 int nox_xxx_netSendSimpleObject2_4DF360(int a1, nox_object_t* a2p) {
 	int a2 = a2p;

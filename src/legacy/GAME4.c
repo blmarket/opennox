@@ -3430,21 +3430,6 @@ int nox_xxx_mapgenMakeScript_502790(FILE* a1, char* a2) {
 	return result;
 }
 
-//----- (00502A50) --------------------------------------------------------
-int sub_502A50(char* a1) {
-	int result; // eax
-
-	sub_502DF0();
-	if (a1) {
-		strncpy(dword_5d4594_1599588, a1, 0x7FFu);
-		result = 1;
-	} else {
-		**(uint8_t**)&dword_5d4594_1599588 = getMemByte(0x5D4594, 1599608);
-		result = 0;
-	}
-	return result;
-}
-
 //----- (00502B10) --------------------------------------------------------
 int sub_502B10() {
 	int result;   // eax
