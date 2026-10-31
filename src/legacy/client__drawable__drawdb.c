@@ -178,25 +178,6 @@ int sub_4F0640() {
 	return result;
 }
 
-//----- (0044C780) --------------------------------------------------------
-void* nox_xxx_draw_44C780(int a1) {
-	int i;        // esi
-	int v2;       // eax
-	void* result; // eax
-
-	for (i = 0; i < 32; i += 4) {
-		v2 = i;
-		if (i >= 16) {
-			v2 = i + 4;
-		}
-		result = *(void**)(v2 + a1);
-		if (result) {
-			free(result);
-		}
-	}
-	return result;
-}
-
 //----- (0044C7B0) --------------------------------------------------------
 void* sub_44C7B0(int a1) {
 	void** v1;    // ebx

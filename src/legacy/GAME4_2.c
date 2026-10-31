@@ -724,18 +724,6 @@ int nox_xxx_genReadWeaponSet_51F030(int a1, FILE* a2) {
 	return 1;
 }
 
-//----- (0051F1F0) --------------------------------------------------------
-void nox_xxx_mapGenFreeStr_51F1F0(nox_mapgen_itemSet_t* lpMem) {
-	int i; // edi
-
-	for (i = 0; i < 4; i++) {
-		if (lpMem->list_cnt[i]) {
-			free(lpMem->lists[i]);
-		}
-	}
-	free(lpMem);
-}
-
 //----- (0051F230) --------------------------------------------------------
 int sub_51F230(nox_mapgen_itemSet_t* a1, FILE* a2) {
 	int v2;                     // ebx

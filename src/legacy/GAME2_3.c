@@ -2401,34 +2401,6 @@ void sub_49FDB0(int a1) {
 	}
 }
 
-//----- (0049FFA0) --------------------------------------------------------
-int* sub_49FFA0(int a1) {
-	int* result; // eax
-	int* v2;     // esi
-	int* v3;     // edi
-
-	if (!*getMemU32Ptr(0x5D4594, 1305808)) {
-		nox_common_list_clear_425760(&nox_gui_wol_servers_list);
-	}
-	result = nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list);
-	v2 = result;
-	if (result) {
-		do {
-			v3 = nox_common_list_getNextSafe_4258A0(v2);
-			nox_common_list_remove_425920((uint32_t**)v2);
-			if (a1) {
-				nox_xxx_windowDestroyMB_46C4E0((uint32_t*)v2[7]);
-			}
-			free(v2);
-			v2 = v3;
-		} while (v3);
-		*getMemU32Ptr(0x5D4594, 1305808) = 1;
-	} else {
-		*getMemU32Ptr(0x5D4594, 1305808) = 1;
-	}
-	return result;
-}
-
 //----- (004A0030) --------------------------------------------------------
 int nox_wol_servers_addResult_4A0030(nox_gui_server_ent_t* srv) {
 	int* v3;     // edi

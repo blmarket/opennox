@@ -2159,40 +2159,6 @@ wchar2_t* sub_456D00(int a1, wchar2_t* a2) {
 	return nox_wcscpy(a2, v4);
 }
 
-//----- (00456D60) --------------------------------------------------------
-int* sub_456D60(int a1) {
-	int* v1;     // esi
-	int* v2;     // edi
-	int* result; // eax
-	int* v4;     // esi
-	int* v5;     // edi
-
-	if (a1 && dword_5d4594_1045684) {
-		nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_1045684);
-	}
-	v1 = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1045652));
-	if (v1) {
-		do {
-			v2 = nox_common_list_getNextSafe_4258A0(v1);
-			nox_common_list_remove_425920((uint32_t**)v1);
-			free(v1);
-			v1 = v2;
-		} while (v2);
-	}
-	result = nox_common_list_getFirstSafe_425890(getMemIntPtr(0x5D4594, 1045668));
-	v4 = result;
-	if (result) {
-		do {
-			v5 = nox_common_list_getNextSafe_4258A0(v4);
-			nox_common_list_remove_425920((uint32_t**)v4);
-			free(v4);
-			v4 = v5;
-		} while (v5);
-	}
-	dword_5d4594_1045684 = 0;
-	return result;
-}
-
 //----- (00456EA0) --------------------------------------------------------
 int sub_456EA0(wchar2_t* a1) {
 	int result;   // eax

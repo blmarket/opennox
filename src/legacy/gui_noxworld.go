@@ -224,7 +224,7 @@ func Sub_4A0360() {
 	C.sub_4A0360()
 }
 func Sub_49FFA0(a1 int) {
-	C.sub_49FFA0(C.int(a1))
+	sub_49FFA0(C.int(a1))
 }
 func Sub_437860(a1 int, a2 int) int {
 	return int(sub_437860(C.int(a1), C.int(a2)))

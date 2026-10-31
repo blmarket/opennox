@@ -246,23 +246,6 @@ nox_audio_sample_cache_t* sub_4BD340(int a1, int a2, int a3, int a4) {
 	return 0;
 }
 
-//----- (004BD3C0) --------------------------------------------------------
-void sub_4BD3C0(nox_audio_sample_cache_t* lpMem) {
-	int i; // eax
-
-	for (i = nox_common_list_getNext_425940((nox_list_item_t*)lpMem->list); i;
-		 i = nox_common_list_getNext_425940((nox_list_item_t*)lpMem->list)) {
-		sub_4BD690(i);
-	}
-	if (lpMem->field_4) {
-		sub_4BD2D0(lpMem->field_4);
-	}
-	if (lpMem->field_8) {
-		sub_4BD2D0(lpMem->field_8);
-	}
-	free(lpMem);
-}
-
 //----- (004BD470) --------------------------------------------------------
 uint32_t* sub_4BD470(nox_audio_sample_cache_t* a1, int a2) {
 	uint32_t* v2;  // eax
