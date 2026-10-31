@@ -101,14 +101,16 @@ func TestWindowDraws(t *testing.T) {
 		w := cmemAt(win.C(), 404)
 		// (Of its flags restored after the call, for its destruction.)
 		flags := w.u32(4)
-		w.set32(0, uint32(r.IntN(4)))
+		// (Of ids of the same low bits too.)
+		ids := []uint32{0, 1, 2, 0x100, 0x10001, 0x1000002, 0x80000000}
+		w.set32(0, ids[r.IntN(len(ids))])
 		w.set32(4, []uint32{0, 0x20, 0x10, 0x30, r.Uint32()}[r.IntN(5)])
 		for _, off := range []int{8, 12, 16, 20, 24, 28, 96, 100} {
 			w.set32(off, coord())
 		}
 		w.set32(60, handles[r.IntN(len(handles))])
 		sel.set32(0, handles[r.IntN(len(handles))])
-		id.set32(0, uint32(r.IntN(4)))
+		id.set32(0, ids[r.IntN(len(ids))])
 		posWin.set32(0, 0)
 		if r.IntN(2) == 0 {
 			posWin.setPtr(0, w)
@@ -133,5 +135,5 @@ func TestWindowDraws(t *testing.T) {
 		w.set32(4, flags)
 		res = append(res, ret, append([]any(nil), calls...))
 	}
-	require.Equal(t, "dba0cfe3bf2bdd9f95f1697367a58f8eff9d87e3", hashResults(res...))
+	require.Equal(t, "a830c9c95396138e8044a48e21a0896bc9858dcf", hashResults(res...))
 }
