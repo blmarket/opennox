@@ -125,7 +125,7 @@ void sub_4870A0();
 int* sub_4870E0(int* a1);
 int* sub_487100(int** a1);
 nox_audio_channel_t* sub_487150(int a1, const void* a2);
-nox_audio_channel_t* sub_4871C0(nox_audio_driver_t* a1, int a2, const void* a3);
+nox_audio_channel_t* sub_4871C0(nox_audio_driver_t* a1, int a2, void* a3);
 void sub_4872C0(nox_audio_channel_t* lpMem);
 int sub_487310(uint32_t* a1);
 int* sub_487360(int a1, int** a2, int* a3);

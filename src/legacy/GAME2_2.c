@@ -3538,22 +3538,6 @@ nox_audio_driver_t* sub_486FA0(int a1) {
 //----- (00487050) --------------------------------------------------------
 void sub_487050(nox_audio_driver_t* a1) { nox_common_list_append_4258E0(*(int*)&dword_587000_155144, a1); }
 
-//----- (004870A0) --------------------------------------------------------
-void sub_4870A0() {
-	int* v1; // edi
-	int* v2; // esi
-	int* v3; // [esp+4h] [ebp-4h]
-
-	v1 = sub_4870E0((int*)&v3);
-	if (v1) {
-		do {
-			v2 = sub_487100(&v3);
-			sub_487070(v1);
-			v1 = v2;
-		} while (v2);
-	}
-}
-
 //----- (00487150) --------------------------------------------------------
 nox_audio_channel_t* sub_487150(int a1, const void* a2) {
 	int v2;                  // edi
@@ -3582,48 +3566,6 @@ nox_audio_channel_t* sub_487150(int a1, const void* a2) {
 	++v3->field_16;
 	return v3;
 }
-
-//----- (004871C0) --------------------------------------------------------
-nox_audio_channel_t* sub_4871C0(nox_audio_driver_t* a1, int a2, const void* a3) {
-	int v3;                  // ebp
-	nox_audio_channel_t* v4; // esi
-
-	v3 = (int)a1->field_12;
-	v4 = calloc(1, sizeof(nox_audio_channel_t));
-	memset(v4, 0, sizeof(nox_audio_channel_t));
-	sub_425770(v4);
-	v4->field_24 = a2;
-	v4->field_20 = a1;
-	v4->field_16 = 0;
-	++a1->field_16;
-	a1->channels[a2] = v4;
-	v4->field_256 = *(void**)(v3 + 36);
-	nox_common_list_clear_425760((nox_list_item_t*)v4->field_200);
-	sub_4864A0(v4->field_88);
-	v4->field_212 = 0;
-	*(uint32_t*)&v4->field_224 = 33;
-	*(uint32_t*)&v4->field_240 = 0;
-	*(uint32_t*)&v4->field_232 = 0;
-	*(uint32_t*)&v4->field_248 = 0;
-	v4->field_216 = sub_4873C0;
-	*((uint32_t*)&v4->field_224 + 1) = 0;
-	*((uint32_t*)&v4->field_240 + 1) = 0;
-	*((uint32_t*)&v4->field_232 + 1) = 0;
-	*((uint32_t*)&v4->field_248 + 1) = 0;
-	nullsub_10((uint32_t)v4->field_60);
-	nullsub_10((uint32_t)v4->field_32);
-	if (a3) {
-		sub_487590(v4, (void*)a3);
-	}
-	if (!(*(int (**)(nox_audio_channel_t*))(v3 + 28))(v4)) {
-		return v4;
-	}
-	if (v4) {
-		sub_4872C0(v4);
-	}
-	return 0;
-}
-// 487CF0: using guessed type void  nullsub_10(uint32_t);
 
 //----- (00487310) --------------------------------------------------------
 int sub_487310(uint32_t* a1) {
@@ -3740,12 +3682,6 @@ int sub_4875F0() {
 		*(uint32_t*)((uint32_t)dword_587000_155144 + 24) = 0;
 	}
 	return result;
-}
-
-//----- (00487680) --------------------------------------------------------
-void sub_487680(void* lpMem) {
-	sub_4876A0((uint32_t**)lpMem);
-	sub_4872C0(lpMem);
 }
 
 //----- (00487750) --------------------------------------------------------
