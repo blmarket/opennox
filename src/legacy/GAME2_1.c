@@ -2626,39 +2626,6 @@ unsigned char sub_46FFD0() {
 	return result;
 }
 
-//----- (00470B00) --------------------------------------------------------
-unsigned char* nox_xxx_guiHealthManaColorInit_470B00() {
-	unsigned char* result; // eax
-
-	dword_5d4594_1090284 = nox_color_rgb_4344A0(255, 0, 0);
-	dword_5d4594_1090280 = nox_color_rgb_4344A0(100, 0, 0);
-	*getMemU32Ptr(0x5D4594, 1091964) = nox_color_rgb_4344A0(0, 255, 0);
-	*getMemU32Ptr(0x5D4594, 1092992) = nox_color_rgb_4344A0(0, 100, 0);
-
-	nox_windows_arr_1093036[0].color_1 = dword_5d4594_1090284;
-	nox_windows_arr_1093036[0].color_2 = dword_5d4594_1090280;
-
-	nox_windows_arr_1093036[1].color_1 = nox_color_rgb_4344A0(0, 0, 255);
-	nox_windows_arr_1093036[1].color_2 = nox_color_rgb_4344A0(0, 0, 100);
-
-	nox_windows_arr_1093036[4].color_1 = nox_color_rgb_4344A0(240, 0, 240);
-	nox_windows_arr_1093036[4].color_2 = nox_color_rgb_4344A0(50, 0, 50);
-
-	nox_windows_arr_1093036[5].color_1 = nox_color_rgb_4344A0(255, 0, 255);
-	nox_windows_arr_1093036[5].color_2 = nox_color_rgb_4344A0(50, 0, 50);
-
-	nox_windows_arr_1093036[6].color_1 = nox_color_rgb_4344A0(255, 0, 255);
-	nox_windows_arr_1093036[6].color_2 = nox_color_rgb_4344A0(50, 0, 50);
-
-	result = getMemAt(0x5D4594, 1094732);
-	do {
-		*((uint32_t*)result - 384) = 0;
-		*(uint32_t*)result = 0;
-		result += 24;
-	} while ((int)result < (int)getMemAt(0x5D4594, 1096268));
-	return result;
-}
-
 //----- (00470DE0) --------------------------------------------------------
 int sub_470DE0() {
 	int result; // eax
