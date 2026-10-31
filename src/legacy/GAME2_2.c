@@ -810,55 +810,6 @@ int sub_478F80() {
 	return result;
 }
 
-//----- (004790F0) --------------------------------------------------------
-char* nox_xxx_getShopPic_4790F0(int a1) {
-	uint32_t* v1; // esi
-	char* result; // eax
-
-	v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1098576, 3805);
-	if (!*getMemU32Ptr(0x5D4594, 1107040)) {
-		*getMemU32Ptr(0x5D4594, 1098396) = nox_xxx_getTTByNameSpriteMB_44CFC0("Shopkeeper");
-		*getMemU32Ptr(0x5D4594, 1098560) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperWarriorsRealm");
-		*getMemU32Ptr(0x5D4594, 1098556) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperConjurerRealm");
-		*getMemU32Ptr(0x5D4594, 1098564) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperWizardRealm");
-		*getMemU32Ptr(0x5D4594, 1098572) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperLandOfTheDead");
-		*getMemU32Ptr(0x5D4594, 1098568) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperMagicShop");
-		*getMemU32Ptr(0x5D4594, 1098484) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperPurple");
-		*getMemU32Ptr(0x5D4594, 1097292) = nox_xxx_getTTByNameSpriteMB_44CFC0("ShopkeeperYellow");
-		*getMemU32Ptr(0x5D4594, 1107040) = 1;
-	}
-	if (a1 == *getMemU32Ptr(0x5D4594, 1098396)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperPic");
-		v1[15] = result;
-	} else if (a1 == *getMemU32Ptr(0x5D4594, 1098560)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperWarriorPic");
-		v1[15] = result;
-	} else if (a1 == *getMemU32Ptr(0x5D4594, 1098556)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperConjurerPic");
-		v1[15] = result;
-	} else if (a1 == *getMemU32Ptr(0x5D4594, 1098564)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperWizardPic");
-		v1[15] = result;
-	} else if (a1 == *getMemU32Ptr(0x5D4594, 1098572)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperLandOfTheDeadPic");
-		v1[15] = result;
-	} else if (a1 == *getMemU32Ptr(0x5D4594, 1098568)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperMagicShopPic");
-		v1[15] = result;
-	} else if (a1 == *getMemU32Ptr(0x5D4594, 1098484)) {
-		result = nox_xxx_gLoadImg_42F970("ShopKeeperPurplePic");
-		v1[15] = result;
-	} else {
-		if (a1 == *getMemU32Ptr(0x5D4594, 1097292)) {
-			result = nox_xxx_gLoadImg_42F970("ShopKeeperBrownPic");
-		} else {
-			result = nox_xxx_gLoadImg_42F970("ShopKeeperPic");
-		}
-		v1[15] = result;
-	}
-	return result;
-}
-
 //----- (00479280) --------------------------------------------------------
 void sub_479280() {
 	if (dword_5d4594_1098624) {

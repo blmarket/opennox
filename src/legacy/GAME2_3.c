@@ -1304,53 +1304,6 @@ unsigned char* nox_xxx_netCliUpdateStream2_494C30(unsigned char* a1, int a2, int
 	return (unsigned char*)(v14 - (uint32_t)a1);
 }
 
-//----- (00494F00) --------------------------------------------------------
-int sub_494F00() {
-	int result; // eax
-	int v1;     // esi
-	int v2;     // eax
-
-	*getMemU32Ptr(0x5D4594, 1200772) = nox_xxx_getTTByNameSpriteMB_44CFC0("Spark");
-	if (!*getMemU32Ptr(0x5D4594, 1200772)) {
-		return 0;
-	}
-	result = nox_xxx_getTTByNameSpriteMB_44CFC0("BlueSpark");
-	dword_5d4594_1200776 = result;
-	if (result) {
-		result = nox_xxx_getTTByNameSpriteMB_44CFC0("YellowSpark");
-		*getMemU32Ptr(0x5D4594, 1200780) = result;
-		if (result) {
-			result = nox_xxx_getTTByNameSpriteMB_44CFC0("CyanSpark");
-			*getMemU32Ptr(0x5D4594, 1200784) = result;
-			if (result) {
-				result = nox_xxx_getTTByNameSpriteMB_44CFC0("GreenSpark");
-				*getMemU32Ptr(0x5D4594, 1200788) = result;
-				if (result) {
-					result = nox_xxx_getTTByNameSpriteMB_44CFC0("Puff");
-					*getMemU32Ptr(0x5D4594, 1200792) = result;
-					if (result) {
-						v1 = 0;
-						while (1) {
-							v2 = nox_xxx_getTTByNameSpriteMB_44CFC0(*(char**)getMemAt(0x587000, 161216 + v1));
-							*getMemU32Ptr(0x5D4594, 1200812 + v1) = v2;
-							if (!v2) {
-								break;
-							}
-							v1 += 4;
-							if (v1 >= 20) {
-								dword_5d4594_1200796 = nox_xxx_getTTByNameSpriteMB_44CFC0("VioletSpark");
-								return dword_5d4594_1200796 != 0;
-							}
-						}
-						return 0;
-					}
-				}
-			}
-		}
-	}
-	return result;
-}
-
 //----- (00495210) --------------------------------------------------------
 int sub_495210(int a1) {
 	int v1; // esi
@@ -1803,53 +1756,6 @@ int sub_495D00(uint32_t* a1, int a2, uint32_t* a3) {
 	}
 	nox_client_drawEnableAlpha_434560(0);
 	return 1;
-}
-
-//----- (00499360) --------------------------------------------------------
-int nox_xxx_loadReflSheild_499360() {
-	int v0;            // eax
-	int v1;            // eax
-	int v2;            // eax
-	int v3;            // eax
-	int v4;            // eax
-	int v5;            // eax
-	int v6;            // eax
-	int v7;            // eax
-	unsigned char* v8; // eax
-
-	v0 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldNW");
-	*getMemU32Ptr(0x5D4594, 1217468) = nox_new_drawable_for_thing(v0);
-	v1 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldN");
-	*getMemU32Ptr(0x5D4594, 1217472) = nox_new_drawable_for_thing(v1);
-	v2 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldNE");
-	*getMemU32Ptr(0x5D4594, 1217476) = nox_new_drawable_for_thing(v2);
-	v3 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldW");
-	*getMemU32Ptr(0x5D4594, 1217480) = nox_new_drawable_for_thing(v3);
-	*getMemU32Ptr(0x5D4594, 1217484) = 0;
-	v4 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldE");
-	*getMemU32Ptr(0x5D4594, 1217488) = nox_new_drawable_for_thing(v4);
-	v5 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldSW");
-	*getMemU32Ptr(0x5D4594, 1217492) = nox_new_drawable_for_thing(v5);
-	v6 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldS");
-	*getMemU32Ptr(0x5D4594, 1217496) = nox_new_drawable_for_thing(v6);
-	v7 = nox_xxx_getTTByNameSpriteMB_44CFC0("ReflectiveShieldSE");
-	*getMemU32Ptr(0x5D4594, 1217500) = nox_new_drawable_for_thing(v7);
-	v8 = getMemAt(0x5D4594, 1217468);
-	while (1) {
-		if (v8 != getMemAt(0x5D4594, 1217484)) {
-			if (*(uint32_t*)v8) {
-				*(uint32_t*)(*(uint32_t*)v8 + 120) |= 0x1000000u;
-				goto LABEL_5;
-			}
-			return 0;
-		}
-	LABEL_5:
-		v8 += 4;
-		if ((int)v8 >= (int)getMemAt(0x5D4594, 1217504)) {
-			*getMemU32Ptr(0x5D4594, 1217504) = 0;
-			return 1;
-		}
-	}
 }
 
 //----- (00499880) --------------------------------------------------------
