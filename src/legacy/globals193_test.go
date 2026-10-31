@@ -97,7 +97,24 @@ func TestObjectsOfNetCodes(t *testing.T) {
 			}
 			res = append(res, exactRef(all, uint32(uintptr(ctest_nox_server_getObjectFromNetCode_4ECCB0(code)))))
 		}
-		res = append(res, mems.words(), need.u32(0))
+		res = append(res, netCodeWords(mems), need.u32(0))
 	}
 	require.Equal(t, "8f8ad28e1c4568b6c4b785a1cf9e73fbb412d207", hashResults(res...))
+}
+
+// netCodeWords are the words of the cache and the objects (the mems), with the pointers into them
+// as refs, but for the flags (at 16) and the net codes (at 36) of the objects as values: of random
+// words, which can be in the blocks by chance.
+func netCodeWords(mems testMems) []uint32 {
+	var res []uint32
+	for i, m := range mems {
+		for off := 0; off+4 <= len(m); off += 4 {
+			v := m.u32(off)
+			if i == 0 || off != 16 && off != 36 {
+				v = mems.ref(v)
+			}
+			res = append(res, v)
+		}
+	}
+	return res
 }
