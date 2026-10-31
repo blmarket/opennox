@@ -22,11 +22,20 @@ func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
 	// their positions (at 432, of 12 bits of fraction), random directions (at 299), speeds (at
 	// 440), times of the end (at 448, from the frame at 444), a z of 22 (at 104) and random
 	// heights (at 296). It returns the last sprite loaded (or none).
+	if dr, ok := updDrawAddRndSparks(a1, int32(uintptr(unsafe.Pointer(a2)))); ok {
+		return (*C.uint32_t)(unsafe.Pointer(dr))
+	}
+	return a2
+}
+
+// updDrawAddRndSparks is nox_xxx_updDrawAddRndSpark_4CDFA0 of the count n of an int (for the Go
+// callers of small counts: the Go runtime rejects pointers of small ints in the frames of its
+// stacks), of the last sprite loaded, or false for no sparks (of 0 or below).
+func updDrawAddRndSparks(a1 C.int, n int32) (*nox_drawable, bool) {
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c"
 	cachedSpriteType(1523008, "DeathBallSpark")
-	n := int32(uintptr(unsafe.Pointer(a2)))
 	if n <= 0 {
-		return a2
+		return nil, false
 	}
 	p := intPtr(a1)
 	var dr *nox_drawable
@@ -48,7 +57,7 @@ func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
 			break
 		}
 	}
-	return (*C.uint32_t)(unsafe.Pointer(dr))
+	return dr, true
 }
 
 //export sub_4CE200

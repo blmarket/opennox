@@ -3437,20 +3437,6 @@ int sub_4CD120(int a1, uint32_t* a2) {
 // 4CD27E: variable 'v15' is possibly undefined
 // 4CD28F: variable 'v16' is possibly undefined
 
-//----- (004CD400) --------------------------------------------------------
-int sub_4CD400(uint32_t* a1, int a2) {
-	int v2; // eax
-
-	v2 = dword_5d4594_1522968;
-	if (!dword_5d4594_1522968) {
-		v2 = nox_xxx_getTTByNameSpriteMB_44CFC0("CharmOrb");
-		dword_5d4594_1522968 = v2;
-	}
-	sub_4CD150(v2, a1, a2, 1);
-	sub_4CD150(*(int*)&dword_5d4594_1522968, a1, a2, 0);
-	return 1;
-}
-
 // 4CD516: variable 'v5' is possibly undefined
 // 4CD527: variable 'v7' is possibly undefined
 // 4CD54B: variable 'v9' is possibly undefined
