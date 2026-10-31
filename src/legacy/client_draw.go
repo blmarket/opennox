@@ -64,7 +64,7 @@ func Nox_xxx_clientEnumHover_476FA0() {
 }
 
 func Nox_xxx_spriteDeleteSomeList_49C4B0() {
-	C.nox_xxx_spriteDeleteSomeList_49C4B0()
+	nox_xxx_spriteDeleteSomeList_49C4B0()
 }
 
 func Sub_49BBC0() {

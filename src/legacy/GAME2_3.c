@@ -2315,49 +2315,6 @@ uint32_t* nox_xxx_clientAddRayEffect_49C160(int a1) {
 // 49C248: variable 'v2' is possibly undefined
 // 49C256: variable 'v4' is possibly undefined
 
-//----- (0049C450) --------------------------------------------------------
-void nox_xxx_clientRemoveRayEffect_49C450(int a1) {
-	int v1;  // esi
-	int* v2; // ecx
-
-	v1 = 0;
-	v2 = getMemIntPtr(0x5D4594, 1303924);
-	while (1) {
-		int result = *v2;
-		if (*v2) {
-			if (*(unsigned short*)(a1 + 3) == *(uint32_t*)(result + 437) &&
-				*(unsigned short*)(a1 + 5) == *(uint32_t*)(result + 441)) {
-				break;
-			}
-		}
-		++v2;
-		++v1;
-		if ((int)v2 >= (int)getMemAt(0x5D4594, 1304308)) {
-			return;
-		}
-	}
-	nox_xxx_spriteDeleteStatic_45A4E0_drawable(*v2);
-	*getMemU32Ptr(0x5D4594, 1303924 + 4 * v1) = 0;
-}
-
-//----- (0049C4B0) --------------------------------------------------------
-void nox_xxx_spriteDeleteSomeList_49C4B0() {
-	int v0;  // esi
-	int* v1; // edi
-
-	v0 = 0;
-	if (*getMemU32Ptr(0x5D4594, 1304308) > 0) {
-		v1 = getMemIntPtr(0x5D4594, 1303540);
-		do {
-			nox_xxx_spriteDeleteStatic_45A4E0_drawable(*v1);
-			++v0;
-			++v1;
-		} while (v0 < *getMemIntPtr(0x5D4594, 1304308));
-	}
-	*getMemU32Ptr(0x5D4594, 1304308) = 0;
-	sub_4C5050();
-}
-
 //----- (0049C760) --------------------------------------------------------
 int nox_xxx_wnd_49C760(int a1, int a2, int* a3, int a4) {
 	int v3; // esi
