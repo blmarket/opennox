@@ -178,50 +178,6 @@ int sub_4F0640() {
 	return result;
 }
 
-//----- (0044C7B0) --------------------------------------------------------
-void* sub_44C7B0(int a1) {
-	void** v1;    // ebx
-	int v2;       // ebp
-	void** v3;    // esi
-	int v4;       // edi
-	void** v5;    // esi
-	int v6;       // edi
-	void* result; // eax
-
-	v1 = (void**)(a1 + 52);
-	v2 = 55;
-	do {
-		if (*v1) {
-			nox_xxx_draw_44C780((int)*v1 + 4);
-			free(*v1);
-		}
-		v3 = v1 + 1;
-		v4 = 26;
-		do {
-			if (*v3) {
-				nox_xxx_draw_44C780((int)*v3 + 4);
-				free(*v3);
-			}
-			++v3;
-			--v4;
-		} while (v4);
-		v5 = v1 + 27;
-		v6 = 27;
-		do {
-			result = *v5;
-			if (*v5) {
-				nox_xxx_draw_44C780((int)result + 4);
-				free(*v5);
-			}
-			++v5;
-			--v6;
-		} while (v6);
-		v1 += 66;
-		--v2;
-	} while (v2);
-	return result;
-}
-
 //----- (0044C650) --------------------------------------------------------
 void nox_xxx_draw_44C650_free_kind(void* lpMem, int kind) {
 	void** v7 = 0;

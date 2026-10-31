@@ -228,24 +228,6 @@ void sub_4BA670(int a1, int a2, int a3, int a4, int a5) {
 // 4BCABD: variable 'v5' is possibly undefined
 // 4BCABD: variable 'v4' is possibly undefined
 
-//----- (004BD340) --------------------------------------------------------
-nox_audio_sample_cache_t* sub_4BD340(int a1, int a2, int a3, int a4) {
-	nox_audio_sample_cache_t* v4; // esi
-
-	v4 = calloc(1, sizeof(nox_audio_sample_cache_t));
-	memset(v4, 0, sizeof(nox_audio_sample_cache_t));
-	v4->field_0 = (void*)a1;
-	v4->field_24 = a4;
-	v4->field_4 = sub_4BD280(a2 / (a4 + 24), a4 + 24);
-	v4->field_8 = sub_4BD280(a3, 84);
-	nox_common_list_clear_425760((nox_list_item_t*)v4->list);
-	if (v4->field_4 && v4->field_8) {
-		return v4;
-	}
-	sub_4BD3C0(v4);
-	return 0;
-}
-
 //----- (004BD470) --------------------------------------------------------
 uint32_t* sub_4BD470(nox_audio_sample_cache_t* a1, int a2) {
 	uint32_t* v2;  // eax
