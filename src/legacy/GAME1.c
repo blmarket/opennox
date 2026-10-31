@@ -54,46 +54,6 @@ extern int ptr_5D4594_2650668_cap;
 uint32_t nox_tile_def_cnt = 0;
 nox_tileDef_t nox_tile_defs_arr[176] = {0};
 
-//----- (00409470) --------------------------------------------------------
-int nox_xxx_parseString_409470(FILE* a1, uint8_t* a2) {
-	uint8_t* v2;          // ebx
-	int v3;               // ecx
-	int v4;               // edi
-	int v5;               // ebp
-	int v6;               // eax
-	uint16_t CharType[2]; // [esp+10h] [ebp-4h]
-
-	v2 = a2;
-	v3 = 0;
-	*(uint32_t*)CharType = 0;
-	v4 = 1;
-	do {
-		while (1) {
-			v5 = v3;
-			nox_binfile_fread_408E40((char*)CharType, 1, 1, a1);
-			if (nox_binfile_lastErr_409370(a1) == -1) {
-				return 0;
-			}
-			v3 = *(uint32_t*)CharType;
-			v6 = isspace(CharType[0]);
-			if (v6) {
-				break;
-			}
-			v4 = 0;
-			if (v3 != '/' || v5 != '/') {
-				*v2++ = v3;
-			} else {
-				nox_binfile_skipLine_409520(a1);
-				v2 = a2;
-				v3 = *(uint32_t*)CharType;
-				v4 = 1;
-			}
-		}
-	} while (v4);
-	*v2 = 0;
-	return 1;
-}
-
 //----- (0040A970) --------------------------------------------------------
 void sub_40A970() {
 	char* i;  // esi
