@@ -4678,63 +4678,6 @@ int sub_460940(void* this) {
 	return result;
 }
 
-//----- (00460A10) --------------------------------------------------------
-int sub_460A10(int a1, int a2, int a3, char a4) {
-	int v4;        // esi
-	int v5;        // ebp
-	char* v6;      // eax
-	bool v7;       // zf
-	size_t v9;     // [esp-14h] [ebp-120h]
-	int v10;       // [esp+0h] [ebp-10Ch]
-	int v11;       // [esp+4h] [ebp-108h]
-	int v12;       // [esp+8h] [ebp-104h]
-	char v13[256]; // [esp+Ch] [ebp-100h]
-
-	if (a2 <= 0) {
-		return 1;
-	}
-	v4 = a1;
-	v11 = a1;
-	v12 = a2;
-	do {
-		v5 = a3;
-		if (a3 > 0) {
-			do {
-				if (nox_crypt_IsReadOnly() == 1) {
-					nox_xxx_fileReadWrite_426AC0_file3_fread(&v10, 1u);
-					nox_xxx_fileReadWrite_426AC0_file3_fread(v13, (unsigned char)v10);
-					v13[(unsigned char)v10] = 0;
-					if (a4) {
-						*(uint32_t*)v4 = nox_xxx_spellNameToN_4243F0(v13);
-					} else {
-						*(uint32_t*)v4 = nox_xxx_abilityNameToN_424D80(v13);
-					}
-				} else {
-					if (a4) {
-						LOBYTE(v10) = strlen(nox_xxx_spellNameByN_424870(*(uint32_t*)v4));
-						nox_xxx_fileReadWrite_426AC0_file3_fread(&v10, 1u);
-						v9 = (unsigned char)v10;
-						v6 = nox_xxx_spellNameByN_424870(*(uint32_t*)v4);
-					} else {
-						LOBYTE(v10) = strlen(nox_xxx_abilityGetName_425250(*(uint32_t*)v4));
-						nox_xxx_fileReadWrite_426AC0_file3_fread(&v10, 1u);
-						v9 = (unsigned char)v10;
-						v6 = nox_xxx_abilityGetName_425250(*(uint32_t*)v4);
-					}
-					nox_xxx_fileReadWrite_426AC0_file3_fread(v6, v9);
-				}
-				nox_xxx_fileReadWrite_426AC0_file3_fread((uint8_t*)(v4 + 4), 1u);
-				v4 += 8;
-				--v5;
-			} while (v5);
-		}
-		v4 = v11 + 40;
-		v7 = v12 == 1;
-		v11 += 40;
-		--v12;
-	} while (!v7);
-	return 1;
-}
 // 460A10: using guessed type char var_100[256];
 
 //----- (00460B90) --------------------------------------------------------
