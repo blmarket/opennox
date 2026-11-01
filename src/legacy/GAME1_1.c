@@ -136,25 +136,6 @@ int nox_xxx_unused_418840() {
 	return 1;
 }
 
-//----- (004189D0) --------------------------------------------------------
-char* sub_4189D0() {
-	char* v0;         // edi
-	unsigned char v1; // bl
-	char* i;          // esi
-	unsigned char v3; // al
-
-	v0 = 0;
-	v1 = 32;
-	for (i = nox_server_teamFirst_418B10(); i; i = nox_server_teamNext_418B60((int)i)) {
-		v3 = sub_418BC0((int)i);
-		if (v3 < v1) {
-			v1 = v3;
-			v0 = i;
-		}
-	}
-	return v0;
-}
-
 //----- (00418A40) --------------------------------------------------------
 char* sub_418A40(wchar2_t* a1) {
 	char* v1; // esi
@@ -218,58 +199,6 @@ void sub_418D80(int a1) {
 			}
 		}
 	}
-}
-
-//----- (00418E40) --------------------------------------------------------
-uint32_t* sub_418E40(void* a1p, void* a2p) {
-	int a1 = a1p;
-	int a2 = a2p;
-	uint32_t* result; // eax
-	uint32_t* v3;     // esi
-	int v4;           // edi
-	int i;            // esi
-
-	result = (uint32_t*)a1;
-	if (a1 && a2) {
-		if (*(uint32_t*)(a1 + 44) == a2) {
-			*(uint32_t*)(a1 + 44) = *(uint32_t*)a2;
-		} else {
-			result = (uint32_t*)nox_xxx_teamCheckSmth_418C60(a1);
-			if (!result) {
-				return result;
-			}
-			while (*result != a2) {
-				result = sub_418C70(result);
-				if (!result) {
-					return result;
-				}
-			}
-			*result = *(uint32_t*)a2;
-		}
-		*(uint32_t*)a2 = 0;
-		*(uint8_t*)(a2 + 4) = 0;
-		result = (uint32_t*)nox_xxx_getFirstPlayerUnit_4DA7C0();
-		v3 = result;
-		if (result) {
-			while (v3 + 12 != (uint32_t*)a2) {
-				result = (uint32_t*)nox_xxx_getNextPlayerUnit_4DA7F0((int)v3);
-				v3 = result;
-				if (!result) {
-					return result;
-				}
-			}
-			v4 = v3[187];
-			sub_4D97E0(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064));
-			sub_4E8110(*(unsigned char*)(*(uint32_t*)(v4 + 276) + 2064));
-			nox_xxx_monsterMarkUpdate_4E8020((int)v3);
-			for (i = v3[129]; i; i = *(uint32_t*)(i + 512)) {
-				if (*(uint8_t*)(i + 8) & 6) {
-					nox_xxx_monsterMarkUpdate_4E8020(i);
-				}
-			}
-		}
-	}
-	return result;
 }
 
 //----- (004190F0) --------------------------------------------------------

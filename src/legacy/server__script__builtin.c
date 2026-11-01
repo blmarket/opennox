@@ -84,52 +84,6 @@ void nox_xxx_playerCanCarryItem_513B00(nox_object_t* a1p, nox_object_t* a2p) {
 	}
 }
 
-//----- (005123C0) --------------------------------------------------------
-int* nox_server_scriptMoveTo_5123C0(int a1, int a2) {
-	int* result; // eax
-	int v3;      // ebx
-	int* v4;     // eax
-	int* v5;     // eax
-	int* i;      // esi
-
-	result = *(int**)(a1 + 16);
-	if (SBYTE1(result) >= 0) {
-		if (*(uint8_t*)(a1 + 8) & 2) {
-			v3 = *(uint32_t*)(a1 + 748);
-			nox_xxx_monsterClearActionStack_50A3A0(a1);
-			v4 = nox_xxx_monsterPushAction_50A260(a1, 32);
-			if (v4) {
-				v4[1] = 8;
-			}
-			if (*(uint8_t*)(a2 + 476)) {
-				v5 = nox_xxx_monsterPushAction_50A260(a1, 10);
-				if (v5) {
-					v5[1] = a2;
-					*((uint8_t*)v5 + 12) = *(uint8_t*)(v3 + 1332);
-				}
-			}
-			result = nox_xxx_monsterPushAction_50A260(a1, 8);
-			if (result) {
-				result[1] = *(uint32_t*)(a2 + 8);
-				result[2] = *(uint32_t*)(a2 + 12);
-				result[3] = 0;
-			}
-		} else if (*(unsigned short*)(a1 + 4) == dword_5d4594_2386836) {
-			result = (int*)nox_xxx_moverGoTo_5124C0((uint32_t*)a1, (uint32_t*)a2);
-		} else {
-			result = (int*)nox_server_getFirstObject_4DA790();
-			for (i = result; result; i = result) {
-				if (*((unsigned short*)i + 2) == dword_5d4594_2386836 &&
-					*(uint32_t*)(i[187] + 32) == *(uint32_t*)(a1 + 40)) {
-					nox_xxx_moverGoTo_5124C0(i, (uint32_t*)a2);
-				}
-				result = (int*)nox_server_getNextObject_4DA7A0((int)i);
-			}
-		}
-	}
-	return result;
-}
-
 //----- (00512A00) --------------------------------------------------------
 void nox_server_gotoHome(nox_object_t* obj) {
 	int v2 = obj;

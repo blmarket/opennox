@@ -1764,31 +1764,6 @@ int sub_4FC960(int a1, char a2) {
 	return result;
 }
 
-int nox_setImaginaryCaster();
-//----- (004FCAC0) --------------------------------------------------------
-int nox_xxx_Fn_4FCAC0(int a1, int a2) {
-	sub_4FE8A0(a1);
-	nox_alloc_class_free_all(nox_alloc_magicEnt_1569668);
-	dword_5d4594_1569672 = 0;
-	for (nox_object_t* u = nox_xxx_getFirstPlayerUnit_4DA7C0(); u; u = nox_xxx_getNextPlayerUnit_4DA7F0(u)) {
-		int v3 = u->data_update;
-		*(uint8_t*)(v3 + 188) = 0;
-		*(uint32_t*)(v3 + 216) = 0;
-		*(uint32_t*)(v3 + 192) = 0;
-		*(uint32_t*)(v3 + 196) = 0;
-		*(uint32_t*)(v3 + 200) = 0;
-		*(uint32_t*)(v3 + 204) = 0;
-		*(uint32_t*)(v3 + 208) = 0;
-		*(uint8_t*)(v3 + 212) = 0;
-	}
-	if (a2) {
-		if (!nox_setImaginaryCaster()) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
 //----- (004FCB80) --------------------------------------------------------
 void nox_xxx_spellCastByBook_4FCB80() {
 	nox_magic_entity_t* v0; // esi
