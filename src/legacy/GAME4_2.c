@@ -1861,62 +1861,6 @@ nox_mapgen_prefab_t* sub_520CE0(int a1, FILE* a2) {
 	return result;
 }
 
-//----- (00520D50) --------------------------------------------------------
-uint32_t* sub_520D50(uint32_t* a1) {
-	nox_mapgen_decor_t* v1;      // eax
-	nox_mapgen_decor_t* v2;      // esi
-	nox_mapgen_decor_t* v3;      // eax
-	nox_mapgen_decor_t* v4;      // esi
-	nox_mapgen_itemSet_t* v5;    // eax
-	nox_mapgen_itemSet_t* v6;    // esi
-	nox_mapgen_itemSet_t* v7;    // eax
-	nox_mapgen_itemSet_t* v8;    // esi
-	nox_mapgen_prefab_t* result; // eax
-	nox_mapgen_prefab_t* v10;    // esi
-
-	v1 = (nox_mapgen_decor_t*)a1[22];
-	if (v1) {
-		do {
-			v2 = v1->next;
-			free(v1);
-			v1 = v2;
-		} while (v2);
-	}
-	v3 = (nox_mapgen_decor_t*)a1[30];
-	if (v3) {
-		do {
-			v4 = v3->next;
-			free(v3);
-			v3 = v4;
-		} while (v4);
-	}
-	v5 = (nox_mapgen_itemSet_t*)a1[275];
-	if (v5) {
-		do {
-			v6 = v5->next;
-			nox_xxx_mapGenFreeStr_51F1F0(v5);
-			v5 = v6;
-		} while (v6);
-	}
-	v7 = (nox_mapgen_itemSet_t*)a1[277];
-	if (v7) {
-		do {
-			v8 = v7->next;
-			nox_xxx_mapGenFreeStr_51F1F0(v7);
-			v7 = v8;
-		} while (v8);
-	}
-	result = (nox_mapgen_prefab_t*)a1[20];
-	if (result) {
-		do {
-			v10 = result->next;
-			free(result);
-			result = v10;
-		} while (v10);
-	}
-	return (uint32_t*)result;
-}
-
 //----- (00520DF0) --------------------------------------------------------
 long long nox_xxx_mapGenRoundFloatToPtr_520DF0(float2* a1, uint32_t* a2) {
 	double v2;        // st7
@@ -3624,72 +3568,6 @@ int sub_524070(int a1, nox_mapgen_room_t* a2) {
 	return (int)result;
 }
 
-//----- (00524090) --------------------------------------------------------
-nox_mapgen_decor_t* sub_524090(nox_mapgen_room_t* a1, int* a2) {
-	int v2;                 // ebx
-	signed int v3;          // eax
-	nox_mapgen_decor_t* v4; // esi
-	signed int v5;          // edi
-	int i;                  // [esp+10h] [ebp-4h]
-
-	v2 = (int)a1;
-	for (i = 0;; ++i) {
-	LABEL_2:
-		switch (a1->field_364) {
-		case 1:
-			v2 = a2[2];
-			break;
-		case 2:
-			v2 = a2[3];
-			break;
-		case 4:
-			v2 = a2[4];
-			break;
-		case 8:
-			v2 = a2[5];
-			break;
-		case 0x10:
-			v2 = a2[6];
-			break;
-		case 0x20:
-			v2 = a2[7];
-			break;
-		default:
-			break;
-		}
-		if (v2 <= 0) {
-			nullsub_28((uint32_t)a1);
-			return 0;
-		}
-		v3 = nox_xxx_mapGenRandFunc_526AC0(0, v2);
-		v4 = (nox_mapgen_decor_t*)*a2;
-		v5 = v3;
-		if (*a2) {
-			while (1) {
-				if (nox_xxx_mapGenDecorChkConstaint_5241C0(v4, a1)) {
-					v5 -= v4->frequency;
-					if (v5 <= 0) {
-						break;
-					}
-				}
-				v4 = v4->next;
-				if (!v4) {
-					++i;
-					goto LABEL_2;
-				}
-			}
-			if (nox_xxx_mapGenChkDecorFillsRoom_5241F0(v4, a1) && !v4->field_66) {
-				nox_xxx_mapGenDecorChkLimit_524220(a2, v4);
-				return v4;
-			}
-			if (i >= 100) {
-				break;
-			}
-		}
-	}
-	nullsub_28((uint32_t)a1);
-	return 0;
-}
 // 524300: using guessed type void  nullsub_28(uint32_t);
 
 //----- (00524310) --------------------------------------------------------
@@ -6100,68 +5978,6 @@ float* nox_xxx_mapGenMoveObject_527A10(float* a1, float2* a2) {
 	nox_xxx_createAt_4DAA50((int)a1, 0, a1[14], a1[15]);
 	nox_xxx_unitClearPendingMB_4DB030();
 	return a1;
-}
-
-//----- (00527C60) --------------------------------------------------------
-int nox_xxx_mapGenOrientObj_527C60(int a1, int a2) {
-	int v2;       // edi
-	int v3;       // eax
-	int v4;       // eax
-	int result;   // eax
-	uint32_t* v6; // eax
-	int v7;       // ecx
-	int v8;       // ecx
-	int v9;       // ecx
-	int v10;      // ecx
-
-	if (!a1) {
-		return 0;
-	}
-	if ((*(uint8_t*)(a1 + 8) & 2) == 2) {
-		v2 = *(uint32_t*)(a1 + 748);
-		v3 = sub_4D3FF0(a2);
-		v4 = nox_xxx_mathDirection4ToAngle_509E90(v3);
-		*(uint32_t*)(v2 + 376) = v4;
-		*(uint16_t*)(a1 + 124) = v4;
-		return 1;
-	}
-	if (!(*(uint32_t*)(a1 + 8) & 0x80)) {
-		return 0;
-	}
-	v6 = *(uint32_t**)(a1 + 748);
-	switch (a2) {
-	case 1:
-		v6[3] = 0;
-		v7 = v6[3];
-		v6[1] = v7;
-		v6[2] = v7;
-		result = 1;
-		break;
-	case 3:
-		v6[3] = 24;
-		v10 = v6[3];
-		v6[1] = v10;
-		v6[2] = v10;
-		result = 1;
-		break;
-	case 5:
-		v6[3] = 8;
-		v8 = v6[3];
-		v6[1] = v8;
-		v6[2] = v8;
-		result = 1;
-		break;
-	case 7:
-		v6[3] = 16;
-		v9 = v6[3];
-		v6[1] = v9;
-		v6[2] = v9;
-		result = 1;
-		break;
-	default:
-		return 0;
-	}
-	return result;
 }
 
 //----- (00527DB0) --------------------------------------------------------
