@@ -81,24 +81,6 @@ bool nox_parse_thing_client_update(nox_thing* obj, nox_memfile* f, char* attr_va
 	return 1;
 }
 
-//----- (0044C500) --------------------------------------------------------
-bool nox_parse_thing_pretty_image(nox_thing* obj, nox_memfile* f, char* attr_value) {
-	char v10[128];
-
-	const uint32_t known_idx = nox_memfile_read_u32(f);
-	if (known_idx != -1) {
-		obj->pretty_image = nox_xxx_readImgMB_42FAA0(known_idx, 0, v10);
-		return 1;
-	}
-
-	// TODO: After cleanup: This branch appears to never be taken. Figure out what these values are.
-	const int v8 = nox_memfile_read_u8(f);
-	const int n = nox_memfile_read_u8(f);
-	nox_memfile_read(v10, 1u, n, f);
-	obj->pretty_image = nox_xxx_readImgMB_42FAA0(known_idx, v8, v10);
-	return 1;
-}
-
 //----- (00485CF0) --------------------------------------------------------
 extern uint32_t nox_tile_def_cnt;
 extern nox_tileDef_t nox_tile_defs_arr[176];
