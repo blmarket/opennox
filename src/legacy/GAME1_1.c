@@ -394,71 +394,6 @@ float nox_double2float(double a1) { return (float)a1; }
 //----- (00419B10) --------------------------------------------------------
 int nox_double2int(double a1) { return (int)a1; }
 
-//----- (0041A000) --------------------------------------------------------
-int sub_41A000(char* a1, nox_savegame_xxx* sv) {
-	int result;        // eax
-	int v3;            // ecx
-	unsigned char* v4; // eax
-	int v5;            // edx
-	unsigned int v6;   // ecx
-	char v7;           // al
-	uint8_t* v8;       // edi
-	char* v9;          // esi
-	int v11;           // [esp+14h] [ebp-504h]
-	char v12[1276];    // [esp+18h] [ebp-500h]
-	short v13;         // [esp+514h] [ebp-4h]
-
-	sv->field_1028[0] = getMemByte(0x5D4594, 527728);
-	result = nox_xxx_cryptOpen_426910(a1, 1, 27);
-	if (!result) {
-		return 0;
-	}
-	while (1) {
-		int v10 = 0;
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v10, 4u);
-		if (!v10) {
-			break;
-		}
-		nox_xxx_fileCryptReadCrcMB_426C20(&v11, 4u);
-		if (v10 == 1) {
-			memcpy(v12, getMemAt(0x85B3FC, 10980), sizeof(v12));
-			v3 = 0;
-			v13 = *getMemU16Ptr(0x85B3FC, 12256);
-			if (*getMemU32Ptr(0x587000, 55936)) {
-				v4 = getMemAt(0x587000, 55936);
-				while (v4 != getMemAt(0x587000, 55948)) {
-					v5 = *((uint32_t*)v4 + 3);
-					v4 += 12;
-					++v3;
-					if (!v5) {
-						goto LABEL_10;
-					}
-				}
-				if (!(*(int (**)(uint32_t))getMemAt(0x587000, 55956))(0)) {
-					nox_xxx_cryptClose_4269F0();
-					return 0;
-				}
-			}
-		LABEL_10:
-			memcpy(sv, getMemAt(0x85B3FC, 10980), sizeof(nox_savegame_xxx));
-			memcpy(getMemAt(0x85B3FC, 10980), v12, 1276);
-			*getMemU16Ptr(0x85B3FC, 12256) = v13;
-		} else {
-			nox_xxx_cryptSeekCur_40E0A0(v11);
-		}
-	}
-	nox_xxx_cryptClose_4269F0();
-	v6 = strlen(a1) + 1;
-	v7 = v6;
-	v6 >>= 2;
-	memcpy(&sv->path, a1, 4 * v6);
-	v9 = &a1[4 * v6];
-	v8 = &sv->path[4 * v6];
-	LOBYTE(v6) = v7;
-	memcpy(v8, v9, v6 & 3);
-	return 1;
-}
-
 typedef struct table_55816_t {
 	const char* name;
 	unsigned int ind;
@@ -1867,57 +1802,6 @@ int nox_xxx_parseFileInfoData_41C3B0(int a1) {
 	return 1;
 }
 
-//----- (0041C780) --------------------------------------------------------
-int sub_41C780(int a1) {
-	int i;    // edi
-	char* v2; // esi
-	bool v3;  // [esp+3h] [ebp-19h]
-	int v4;   // [esp+4h] [ebp-18h]
-	int v5;   // [esp+8h] [ebp-14h]
-	int4 v6;  // [esp+Ch] [ebp-10h]
-
-	v5 = 11;
-	nox_xxx_fileReadWrite_426AC0_file3_fread(&v5, 2u);
-	if ((short)v5 > 11) {
-		return 0;
-	}
-	if ((short)v5 < 11 ||
-		(v3 = !nox_common_gameFlags_check_40A5C0(0x2000), nox_xxx_fileReadWrite_426AC0_file3_fread(&v3, 1u), v3)) {
-		if (nox_crypt_IsReadOnly()) {
-			v6.field_0 = 0;
-			v6.field_4 = 0;
-			v6.field_8 = 0;
-			v6.field_C = 0;
-		} else {
-			sub_43DD10(&v6.field_0);
-			v4 = sub_43DB20();
-		}
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v6.field_C, 4u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v6.field_8, 4u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v6, 4u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v6.field_4, 4u);
-		nox_xxx_fileReadWrite_426AC0_file3_fread(&v4, 4u);
-		for (i = 0; i < v4; ++i) {
-			v2 = sub_43DB40(i);
-			if (nox_crypt_IsReadOnly() == 1) {
-				*(uint32_t*)v2 = 0;
-				*((uint32_t*)v2 + 1) = 0;
-				*((uint32_t*)v2 + 2) = 0;
-				*((uint32_t*)v2 + 3) = 0;
-			}
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 12, 4u);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 8, 4u);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2, 4u);
-			nox_xxx_fileReadWrite_426AC0_file3_fread(v2 + 4, 4u);
-		}
-		if (nox_crypt_IsReadOnly() == 1 && !nox_common_gameFlags_check_40A5C0(0x2000)) {
-			sub_43D9E0(&v6);
-			sub_43DB30(v4);
-		}
-	}
-	return 1;
-}
-
 //----- (0041CAC0) --------------------------------------------------------
 void sub_41CAC0(char* a1, void* a2) {
 	FILE* f = nox_binfile_open_408CC0(a1, 0);
@@ -1973,50 +1857,6 @@ void sub_41CAC0(char* a1, void* a2) {
 		}
 	}
 }
-
-//----- (0041CEE0) --------------------------------------------------------
-int sub_41CEE0(void* a1p, int a2) {
-	int a1 = a1p;
-	int v3;            // ebx
-	unsigned char* v4; // esi
-	int v6;            // edi
-	int v8;            // eax
-
-	memcpy(getMemAt(0x85B3FC, 10980), a1p, sizeof(nox_savegame_xxx));
-	if (!nox_xxx_cryptOpen_426910((char*)getMemAt(0x85B3FC, 10984), 0, 27)) {
-		return 0;
-	}
-	v3 = a2;
-	if (!a2) {
-		a1 = 1;
-	}
-	if (*getMemU32Ptr(0x587000, 55936)) {
-		v4 = getMemAt(0x587000, 55940);
-		while (1) {
-			if (v3 || *(uint32_t*)v4 == a1) {
-				nox_xxx_fileReadWrite_426AC0_file3_fread(v4, 4u);
-				nox_xxx_crypt_426C90();
-				v6 = (*((int (**)(uint32_t))v4 + 1))(0);
-				nox_xxx_crypt_426D40();
-				if (!v6) {
-					nox_xxx_cryptClose_4269F0();
-					return 0;
-				}
-			}
-			v8 = *((uint32_t*)v4 + 2);
-			v4 += 12;
-			if (!v8) {
-				break;
-			}
-		}
-	}
-	a1 = 0;
-	nox_xxx_fileReadWrite_426AC0_file3_fread(&a1, 4u);
-	nox_xxx_cryptClose_4269F0();
-	return 1;
-}
-// 41CF42: variable 'v5' is possibly undefined
-// 41CF51: variable 'v7' is possibly undefined
 
 //----- (0041D670) --------------------------------------------------------
 int sub_41D670(char* a1) {

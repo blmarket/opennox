@@ -551,48 +551,6 @@ int sub_4CF060(int a1, unsigned int a2, int* a3, int a4) {
 	return 1;
 }
 
-//----- (004CF470) --------------------------------------------------------
-int nox_xxx_mapValidateMB_4CF470(char* a1, int a2) {
-	int v2;              // ebx
-	int v4;              // [esp+8h] [ebp-408h]
-	int v5;              // [esp+Ch] [ebp-404h]
-	char FileName[1024]; // [esp+10h] [ebp-400h]
-
-	v2 = 0;
-	if (!a2) {
-		return 6;
-	}
-	if (a1) {
-		if (strchr(a1, '\\')) {
-			strcpy(FileName, a1);
-		} else {
-			strcpy(FileName, "maps\\");
-			strncat(FileName, a1, 1024-6);
-			FileName[strlen(FileName)-4] = 0;
-			*(uint16_t*)&FileName[strlen(FileName)] = *getMemU16Ptr(0x587000, 191672);
-			strcat(FileName, a1);
-		}
-		if (nox_fs_access(FileName, 0) != -1) {
-			v4 = 0;
-			if (nox_fs_access(FileName, 2) == -1) {
-				v2 = 1;
-			}
-			if (nox_xxx_cryptOpen_426910(FileName, 1, 19)) {
-				v2 |= 2u;
-				nox_xxx_fileReadWrite_426AC0_file3_fread(&v5, 4u);
-				if (v5 != -86065425 && v5 == -86050098) {
-					nox_xxx_fileCryptReadCrcMB_426C20(&v4, 4u);
-					if (v4 == a2) {
-						v2 |= 4u;
-					}
-				}
-				nox_xxx_cryptClose_4269F0();
-			}
-		}
-	}
-	return v2;
-}
-
 //----- (004D0010) --------------------------------------------------------
 void* nox_objectTypeGetXfer(char* id);
 int nox_xxx_interesting_xfer_4D0010(uint32_t* a1, int a2) {

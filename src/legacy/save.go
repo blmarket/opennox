@@ -14,7 +14,6 @@ void nox_xxx_monstersAllBelongToHost_4DB6A0();
 void nox_xxx_unitsNewAddToList_4DAC00();
 int sub_41C280(void* a1);
 int nox_xxx_parseFileInfoData_41C3B0(int a1);
-int sub_41C780(int a1);
 */
 import "C"
 import (
@@ -196,7 +195,7 @@ func Sub_41C780(cf *cryptfile.CryptFile) error {
 	old := cryptfile.Global()
 	cryptfile.SetGlobal(cf)
 	defer cryptfile.SetGlobal(old)
-	if C.sub_41C780(0) == 0 {
+	if sub_41C780(0) == 0 {
 		return errors.New("failed")
 	}
 	return nil
