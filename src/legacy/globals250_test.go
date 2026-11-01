@@ -94,6 +94,10 @@ func mapPath250(a1 string, sep [2]byte) string {
 }
 
 func TestPlayerFileSectionsMusicMapChecks(t *testing.T) {
+	// (Of the permissions of the files: root ignores them, which changes the results.)
+	if os.Geteuid() == 0 {
+		t.Skip("needs a non-root user: the test relies on a unreadable (mode 0) file")
+	}
 	dir := t.TempDir()
 	// The files of the tests are of the current directory: of the one of the tests.
 	t.Chdir(dir)

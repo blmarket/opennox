@@ -73,6 +73,10 @@ func testDropHandles243(before map[unsafe.Pointer]bool) (n, open int) {
 }
 
 func TestMotdSoundSetsVoicesNames(t *testing.T) {
+	// (Of the permissions of the files: root ignores them, which changes the results.)
+	if os.Geteuid() == 0 {
+		t.Skip("needs a non-root user: the test relies on a read-only file")
+	}
 	s := newTestServer(t)
 	dir := t.TempDir()
 	// The message of the day is of the current directory: of the one of the tests.
