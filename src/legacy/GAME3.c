@@ -3283,38 +3283,6 @@ int sub_4AD9B0(int a1) {
 	return 1;
 }
 
-//----- (004ADA40) --------------------------------------------------------
-int sub_4ADA40() {
-	int v0;       // eax
-	uint32_t* v1; // eax
-	int v3;       // [esp-4h] [ebp-4h]
-
-	sub_413A00(1);
-	nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1309820);
-	nox_xxx_wndShowModalMB_46A8C0(*(int*)&dword_5d4594_1309824);
-	nox_client_advVideoOptsLoad_4CB330();
-	v0 = nox_video_getCutSize_4766D0();
-	if (v0 > 69) {
-		if (v0 <= 79) {
-			v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1309820, 312);
-			goto LABEL_9;
-		}
-		if (v0 <= 89) {
-			v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1309820, 313);
-			goto LABEL_9;
-		}
-		v3 = 314;
-	} else {
-		v3 = 311;
-	}
-	v1 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_1309820, v3);
-LABEL_9:
-	if (v1) {
-		nox_window_call_field_94((int)v1, 16392, 0, 0);
-	}
-	return nox_draw_setTabWidth_43FE20(15);
-}
-
 //----- (004ADAD0) --------------------------------------------------------
 int nox_game_initOptionsInGame_4ADAD0() {
 	uint32_t* v1;     // esi

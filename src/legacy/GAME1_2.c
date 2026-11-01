@@ -2586,37 +2586,6 @@ int sub_438480() {
 									*(uint32_t*)(*(uint32_t*)(nox_wol_wnd_gameList_815012 + 32) + 36), 0);
 }
 
-//----- (00438C80) --------------------------------------------------------
-int sub_438C80(int a1, int a2) {
-	char v2[404]; // [esp+4h] [ebp-194h]
-
-	nox_point mpos = nox_client_getMousePos_4309F0();
-	if (!wndIsShown_nox_xxx_wndIsShown_46ACC0(*(int*)&dword_5d4594_815000)) {
-		memcpy(v2, *(const void**)&dword_5d4594_815000, sizeof(v2));
-		*(uint32_t*)&v2[16] -= 32;
-		*(uint32_t*)&v2[20] -= 32;
-		*(uint32_t*)&v2[8] += 64;
-		*(uint32_t*)&v2[12] += 64;
-		if (!dword_5d4594_815044 && !nox_xxx_wndPointInWnd_46AAB0(v2, mpos.x, mpos.y)) {
-			nox_window_set_hidden(*(int*)&dword_5d4594_815000, 1);
-			nox_window_call_field_94(*(int*)&nox_wol_wnd_gameList_815012, 16403, -1, 0);
-			dword_5d4594_815056 = 0;
-			nox_xxx_wnd_46C6E0(*(int*)&dword_5d4594_815000);
-			nox_xxx_windowFocus_46B500(*(int*)&nox_wol_wnd_world_814980);
-		}
-	}
-	if (sub_4A28B0() && !nox_xxx_wndPointInWnd_46AAB0(*(uint32_t**)getMemAt(0x5D4594, 815036), mpos.x, mpos.y)) {
-		sub_4A2890();
-		nox_xxx_windowFocus_46B500(*(int*)&nox_wol_wnd_world_814980);
-	}
-	if (nox_game_createOrJoin_815048 && sub_438DD0(mpos.x, mpos.y)) {
-		nox_client_setCursorType_477610(9);
-	} else if (!sub_44A4A0()) {
-		nox_client_setCursorType_477610(0);
-	}
-	return 1;
-}
-
 //----- (00438EF0) --------------------------------------------------------
 int sub_438EF0(uint32_t* a1, int a2, unsigned int a3, int a4) {
 	int result; // eax

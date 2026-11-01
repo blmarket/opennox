@@ -509,7 +509,7 @@ func Nox_xxx_guiDrawRank_46E870() uint32 {
 	return uint32(C.nox_xxx_guiDrawRank_46E870())
 }
 func Nox_xxx_guiMotdLoad_4465C0() uint32 {
-	return uint32(C.nox_xxx_guiMotdLoad_4465C0())
+	return uint32(nox_xxx_guiMotdLoad_4465C0())
 }
 func Nox_xxx_guiSummonCreatureLoad_4C1D80() int {
 	return int(C.nox_xxx_guiSummonCreatureLoad_4C1D80())

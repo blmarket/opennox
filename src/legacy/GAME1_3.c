@@ -381,39 +381,6 @@ void sub_445C20() {
 	}
 }
 
-//----- (004465C0) --------------------------------------------------------
-int nox_xxx_guiMotdLoad_4465C0() {
-	uint32_t* v0; // eax
-	uint32_t* v1; // eax
-	uint32_t* v2; // edi
-	char* v3;     // ebx
-	uint32_t* v4; // esi
-	uint32_t* v5; // ebp
-	char* v7;     // [esp+10h] [ebp-8h]
-	uint32_t* v8; // [esp+14h] [ebp-4h]
-
-	v0 = nox_new_window_from_file("motd.wnd", sub_4466C0);
-	dword_5d4594_826028 = v0;
-	v1 = nox_xxx_wndGetChildByID_46B0C0(v0, 4203);
-	dword_5d4594_826032 = v1;
-	v2 = (uint32_t*)v1[8];
-	v7 = nox_xxx_gLoadImg_42F970("UISlider");
-	v3 = nox_xxx_gLoadImg_42F970("UISliderLit");
-	v4 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_826028, 4204);
-	v5 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_826028, 4205);
-	v8 = nox_xxx_wndGetChildByID_46B0C0(*(uint32_t**)&dword_5d4594_826028, 4206);
-	*(uint32_t*)(v4[100] + 8) = 16;
-	*(uint32_t*)(v4[100] + 12) = 10;
-	sub_4B5700((int)v4, 0, 0, (int)v7, (int)v3, (int)v3);
-	nox_xxx_wnd_46B280((int)v4, *(int*)&dword_5d4594_826032);
-	nox_xxx_wnd_46B280((int)v5, *(int*)&dword_5d4594_826032);
-	nox_xxx_wnd_46B280((int)v8, *(int*)&dword_5d4594_826032);
-	v2[9] = v4;
-	v2[7] = v5;
-	v2[8] = v8;
-	return dword_5d4594_826028;
-}
-
 //----- (004466C0) --------------------------------------------------------
 int sub_4466C0(int a1, int a2, int a3, int a4) {
 	if (a2 == 16391) {
