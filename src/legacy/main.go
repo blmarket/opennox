@@ -112,7 +112,7 @@ func Sub_431270() {
 }
 
 func Sub_4875F0() {
-	C.sub_4875F0()
+	sub_4875F0()
 }
 
 func Sub_4870A0() {

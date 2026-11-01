@@ -97,38 +97,6 @@ int nox_xxx_makeLightningParticles_4999D0(int a1, int2* a2, int2* a3) {
 	return v6;
 }
 
-//----- (00499E70) --------------------------------------------------------
-int nox_xxx_draw_499E70(int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
-	int v7;     // edi
-	int v8;     // esi
-	char v9;    // bl
-	int v10;    // ebp
-	int v11;    // eax
-	int result; // eax
-	int v13;    // [esp+10h] [ebp-4h]
-
-	v13 = 100;
-	do {
-		if (a6 == 2) {
-			v7 = a3;
-			v8 = a2 + nox_common_randomIntMinMax_415FF0(0, a4, "C:\\NoxPost\\src\\client\\Draw\\Fx.c", 555);
-		} else {
-			v8 = a2;
-			v7 = a3 + nox_common_randomIntMinMax_415FF0(0, a5, "C:\\NoxPost\\src\\client\\Draw\\Fx.c", 563);
-		}
-		v9 = nox_common_randomIntMinMax_415FF0(2, 5, "C:\\NoxPost\\src\\client\\Draw\\Fx.c", 568);
-		v10 = nox_common_randomIntMinMax_415FF0(-40, -20, "C:\\NoxPost\\src\\client\\Draw\\Fx.c", 571);
-		if (a7 == 1) {
-			v11 = nox_common_randomIntMinMax_415FF0(-20, 0, "C:\\NoxPost\\src\\client\\Draw\\Fx.c", 573);
-		} else {
-			v11 = nox_common_randomIntMinMax_415FF0(0, 20, "C:\\NoxPost\\src\\client\\Draw\\Fx.c", 575);
-		}
-		nox_client_newScreenParticle_431540(a1, v8, v7, v11, v10, 1, v9, 0, 0, 1);
-		result = --v13;
-	} while (v13);
-	return result;
-}
-
 //----- (0049A150) --------------------------------------------------------
 int sub_49A150(int2* a1, int a2, unsigned char a3) {
 	int v3;     // ebx

@@ -4399,32 +4399,6 @@ uint32_t* nox_xxx_netHandleSummonPacket_4B7C40(short a1, unsigned short* a2, uns
 	return result;
 }
 
-//----- (004B7EE0) --------------------------------------------------------
-void sub_4B7EE0(short a1) {
-	if (!*getMemU32Ptr(0x5D4594, 1313744)) {
-		*getMemU32Ptr(0x5D4594, 1313744) = nox_xxx_getTTByNameSpriteMB_44CFC0("SummonEffect");
-	}
-	if (!dword_5d4594_1313740) {
-		dword_5d4594_1313740 = nox_xxx_getTTByNameSpriteMB_44CFC0("BlueSpark");
-	}
-
-	int v2 = sub_45A060();
-	if (!v2) {
-		return;
-	}
-
-	while (*(uint32_t*)(v2 + 108) != *getMemU32Ptr(0x5D4594, 1313744) || *(uint16_t*)(v2 + 438) != a1) {
-		v2 = nox_drawable_next_45A070(v2);
-		if (!v2) {
-			return;
-		}
-	}
-	nox_xxx_makePointFxCli_499610(*(int*)&dword_5d4594_1313740, 50, 1000, 30, *(uint32_t*)(v2 + 12),
-								  *(uint32_t*)(v2 + 16));
-	nox_xxx_spriteDelete_45A4B0(*(uint64_t**)(v2 + 432));
-	nox_xxx_spriteDeleteStatic_45A4E0_drawable(v2);
-}
-
 // 4B8040: variable 'v3' is possibly undefined
 // 4B804D: variable 'v5' is possibly undefined
 

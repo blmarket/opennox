@@ -196,37 +196,6 @@ int sub_4BA230(int a1, int a2, int a3, int a4, int a5) {
 	return result;
 }
 
-//----- (004BA8B0) --------------------------------------------------------
-char sub_4BA8B0(int* a1, int* a2, int* a3) {
-	int v3;   // esi
-	char* v4; // edi
-	int v5;   // edx
-	int v6;   // eax
-
-	v3 = *a3;
-	v4 = nox_draw_getViewport_437250();
-	if (!*getMemU32Ptr(0x5D4594, 1316416)) {
-		*getMemU32Ptr(0x5D4594, 1316416) = nox_xxx_getTTByNameSpriteMB_44CFC0("CyanSpark");
-	}
-	v6 = 28 * (dword_5d4594_1316412 + 30 * v3);
-	v5 = dword_5d4594_1316412 + 1;
-	*getMemU32Ptr(0x5D4594, 1313884 + v6) = *a1;
-	*getMemU32Ptr(0x5D4594, 1313888 + v6) = a1[1];
-	*getMemU32Ptr(0x5D4594, 1313912 + v6) = *a2;
-	*getMemU32Ptr(0x5D4594, 1313916 + v6) = a2[1];
-	LOBYTE(v6) = (unsigned char)gameFrame();
-	dword_5d4594_1316412 = v5;
-	if ((unsigned char)gameFrame() & 4) {
-		v6 = nox_common_randomIntMinMax_415FF0(0, 10, "C:\\NoxPost\\src\\client\\Draw\\Plasma.c", 135);
-		if (v6 > 5) {
-			LOBYTE(v6) = nox_xxx_drawEnergyBolt_499710(*a2 + *((uint32_t*)v4 + 4) - *(uint32_t*)v4,
-													   a2[1] + *((uint32_t*)v4 + 5) - *((uint32_t*)v4 + 1), 8,
-													   *getMemIntPtr(0x5D4594, 1316416));
-		}
-	}
-	return v6;
-}
-
 //----- (004BA980) --------------------------------------------------------
 int nox_thing_plasma_draw(int* a1, nox_drawable* dr) {
 	int v3;            // ebx
