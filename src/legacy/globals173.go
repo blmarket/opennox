@@ -64,7 +64,7 @@ func nox_xxx_shootApplyEffects_539F40(a1, a2, a3 C.int) C.int {
 		if ldPtr(m, 52) == unsafe.Pointer(C.nox_xxx_recoilEffect_4E0640) {
 			stU32(pdata, 12, uint32(uintptr(m)))
 		} else if ldPtr(m, 40) == unsafe.Pointer(C.nox_xxx_effectProjectileSpeed_4E09B0) {
-			C.nox_xxx_effectProjectileSpeed_4E09B0(C.int(uintptr(m)), a2, a1, 0, a3)
+			nox_xxx_effectProjectileSpeed_4E09B0(C.int(uintptr(m)), a2, a1, 0, a3)
 		}
 	}
 	return 0

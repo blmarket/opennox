@@ -463,40 +463,6 @@ LABEL_120:
 	return nox_xxx_damageDefaultProc_4E0B30(v5, a2, a3, v45, SLODWORD(a5));
 }
 
-//----- (004E20F0) --------------------------------------------------------
-void nox_xxx_playerDecrementHPMana_4E20F0(int a1, int a2, float a3) {
-	int v3;    // esi
-	int v4;    // eax
-	double v5; // st7
-	int v6;    // eax
-	int v7;    // eax
-	int v8;    // [esp+Ch] [ebp+4h]
-
-	v3 = a1;
-	if (a1 && a2) {
-		v4 = *(uint32_t*)(a1 + 8);
-		if (v4 & 4) {
-			v5 = a3 + *(float*)(*(uint32_t*)(a1 + 748) + 84);
-		} else {
-			if (!(v4 & 2)) {
-				goto LABEL_8;
-			}
-			v5 = a3 + *(float*)(*(uint32_t*)(a1 + 748) + 4);
-		}
-		a3 = v5;
-	LABEL_8:
-		v6 = nox_float2int(a3);
-		v8 = v6;
-		*(uint32_t*)a2 = v6;
-		v7 = *(uint32_t*)(v3 + 8);
-		if (v7 & 4) {
-			*(float*)(*(uint32_t*)(v3 + 748) + 84) = a3 - (double)v8;
-		} else if (v7 & 2) {
-			*(float*)(*(uint32_t*)(v3 + 748) + 4) = a3 - (double)v8;
-		}
-	}
-}
-
 //----- (004E2180) --------------------------------------------------------
 void nox_xxx_playerDamageItems_4E2180(int a1, int a2, int a3, int a4, float a5) {
 	int v5;       // edi
@@ -1306,53 +1272,6 @@ void nox_xxx_playerLeaveObserver_0_4E6AA0(nox_playerInfo* pl) {
 	}
 }
 
-//----- (004E6C00) --------------------------------------------------------
-double nox_xxx_calcDistance_4E6C00(nox_object_t* a1p, nox_object_t* a2p) {
-	int a1 = a1p;
-	int a2 = a2p;
-	double v2;          // st7
-	double v3;          // st6
-	int v4;             // edx
-	double v5;     // st5
-	double result; // st7
-	double v7;          // st6
-	int v8;             // eax
-	double v9;          // st6
-	float v10;          // [esp+4h] [ebp+4h]
-	float v11;          // [esp+4h] [ebp+4h]
-
-	v2 = *(float*)(a1 + 56) - *(float*)(a2 + 56);
-	v3 = *(float*)(a1 + 60) - *(float*)(a2 + 60);
-	v4 = *(uint32_t*)(a1 + 172);
-	v5 = sqrt(v3 * v3 + v2 * v2);
-	result = v5;
-	if (v4 == 2) {
-		result = v5 - *(float*)(a1 + 176);
-	} else if (v4 == 3) {
-		v7 = *(float*)(a1 + 184) * 0.5;
-		v10 = *(float*)(a1 + 188) * 0.5;
-		if (v7 <= v10) {
-			v7 = v10;
-		}
-		result = v5 - v7;
-	}
-	v8 = *(uint32_t*)(a2 + 172);
-	if (v8 == 2) {
-		result = result - *(float*)(a2 + 176);
-	} else if (v8 == 3) {
-		v9 = *(float*)(a2 + 184) * 0.5;
-		v11 = *(float*)(a2 + 188) * 0.5;
-		if (v9 <= v11) {
-			v9 = v11;
-		}
-		result = result - v9;
-	}
-	if (result < 0.0099999998) {
-		result = 0.0099999998;
-	}
-	return result;
-}
-
 //----- (004E6CE0) --------------------------------------------------------
 int sub_4E6CE0(float2* a1, float2* a2) {
 	double v2;  // st7
@@ -1435,41 +1354,6 @@ void nox_xxx_teleportToMB_4E7190(uint8_t* a1, float* a2) {
 		(nox_common_gameFlags_check_40A5C0(2048) || a1[8] & 6)) {
 		nox_xxx_unitMove_4E7010((int)a1, (float2*)a2);
 	}
-}
-
-//----- (004E7290) --------------------------------------------------------
-int nox_xxx_objectUnkUpdateCoords_4E7290(nox_object_t* a1p) {
-	int a1 = a1p;
-	int result; // eax
-	int v2;     // ecx
-	int v3;     // edx
-	int v4;     // ecx
-
-	result = a1;
-	switch (*(uint32_t*)(a1 + 172)) {
-	case 1:
-		v2 = *(uint32_t*)(a1 + 56);
-		*(uint32_t*)(a1 + 232) = v2;
-		v3 = v2;
-		v4 = *(uint32_t*)(a1 + 60);
-		*(uint32_t*)(a1 + 240) = v3;
-		*(uint32_t*)(a1 + 236) = v4;
-		*(uint32_t*)(a1 + 244) = v4;
-		break;
-	case 2:
-		*(float*)(a1 + 232) = *(float*)(a1 + 56) - *(float*)(a1 + 176);
-		*(float*)(a1 + 236) = *(float*)(a1 + 60) - *(float*)(a1 + 176);
-		*(float*)(a1 + 240) = *(float*)(a1 + 176) + *(float*)(a1 + 56);
-		*(float*)(a1 + 244) = *(float*)(a1 + 176) + *(float*)(a1 + 60);
-		break;
-	case 3:
-		*(float*)(a1 + 232) = *(float*)(a1 + 200) + *(float*)(a1 + 56);
-		*(float*)(a1 + 236) = *(float*)(a1 + 196) + *(float*)(a1 + 60);
-		*(float*)(a1 + 240) = *(float*)(a1 + 208) + *(float*)(a1 + 56);
-		*(float*)(a1 + 244) = *(float*)(a1 + 220) + *(float*)(a1 + 60);
-		break;
-	}
-	return result;
 }
 
 //----- (004E7470) --------------------------------------------------------
@@ -4663,23 +4547,6 @@ void nox_xxx_chest_4EDF00(int a1, int a2) {
 	}
 }
 
-//----- (004EE2A0) --------------------------------------------------------
-double sub_4EE2A0(int a1) {
-	int v1; // eax
-
-	v1 = *(uint32_t*)(a1 + 172);
-	if (v1 == 2) {
-		return *(float*)(a1 + 176);
-	}
-	if (v1 != 3) {
-		return 0.0;
-	}
-	if (*(float*)(a1 + 184) <= (double)*(float*)(a1 + 188)) {
-		return *(float*)(a1 + 188) * 0.5;
-	}
-	return *(float*)(a1 + 184) * 0.5;
-}
-
 //----- (004EE370) --------------------------------------------------------
 int nox_xxx_dropAnkhTradable_4EE370(int a1, int a2, int* a3) { return nox_xxx_dropDefault_4ED290(a1, a2, (float2*)a3); }
 
@@ -5081,22 +4948,6 @@ int sub_4EF140(int a1) {
 		*(uint8_t*)(v1 + 3684) = i - 1;
 		sub_56F820(v5, i - 1);
 		result = nox_xxx_plrReadVals_4EEDC0(a1, 0);
-	}
-	return result;
-}
-
-//----- (004EF1E0) --------------------------------------------------------
-double nox_xxx_calcBoltDamage_4EF1E0(int a1, int a2) {
-	double result; // st7
-
-	if (!*getMemU32Ptr(0x5D4594, 1568264)) {
-		*getMemU32Ptr(0x5D4594, 1568264) = nox_xxx_getNameId_4E3AA0("ArcherBolt");
-	}
-	if (!nox_common_gameFlags_check_40A5C0(2048) || *(uint32_t*)(a2 + 4) != *getMemU32Ptr(0x5D4594, 1568264)) {
-		result = (double)(a1 - *(unsigned short*)(a2 + 60)) * *(float*)(a2 + 64) + (double)*(unsigned short*)(a2 + 72);
-	} else {
-		result = nox_xxx_gamedataGetFloat_419D40("BoltSoloDamageMin") +
-				 (double)(a1 - *(unsigned short*)(a2 + 60)) * *(float*)(a2 + 64);
 	}
 	return result;
 }

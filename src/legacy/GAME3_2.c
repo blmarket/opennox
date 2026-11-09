@@ -1048,53 +1048,6 @@ int sub_4D39F0(const char* a3) {
 }
 // 4D39F0: using guessed type char var_800[2048];
 
-//----- (004D3D90) --------------------------------------------------------
-int nox_xxx_mapGenFixCoords_4D3D90(float2* a1, float2* a2) {
-	if (!a1 || !a2) {
-		return 0;
-	}
-	a2->field_0 = (a1->field_4 + a1->field_0) * 0.70710677 + 2957.0;
-	a2->field_4 = (a1->field_4 - a1->field_0) * 0.70710677 + 2956.0;
-	if (a2->field_0 <= 80.5) {
-		a2->field_0 = 82.5;
-	}
-	if (a2->field_4 <= 80.5) {
-		a2->field_4 = 81.5;
-	}
-	if (a2->field_0 >= 5853.5) {
-		a2->field_0 = 5851.5;
-	}
-	if (a2->field_4 >= 5853.5) {
-		a2->field_4 = 5852.5;
-	}
-	return 1;
-}
-
-//----- (004D3E30) --------------------------------------------------------
-int sub_4D3E30(float2* a1, float2* a2) {
-	int result; // eax
-
-	if (!a1 || !a2) {
-		return 0;
-	}
-	if (a1->field_0 <= 80.5) {
-		a1->field_0 = 82.5;
-	}
-	if (a1->field_4 <= 80.5) {
-		a1->field_4 = 81.5;
-	}
-	if (a1->field_0 >= 5853.5) {
-		a1->field_0 = 5851.5;
-	}
-	if (a1->field_4 >= 5853.5) {
-		a1->field_4 = 5852.5;
-	}
-	result = 1;
-	a2->field_0 = (a1->field_0 - 1.0 - a1->field_4) * 0.70710677;
-	a2->field_4 = (a1->field_4 + a1->field_0 - 5912.0) * 0.70710677;
-	return result;
-}
-
 //----- (004D4320) --------------------------------------------------------
 int nox_xxx_mapGenStart_4D4320() {
 	int v0;                      // esi
@@ -2578,23 +2531,6 @@ void nox_server_checkWarpGate_4D7600() {
 	}
 }
 
-//----- (004D81A0) --------------------------------------------------------
-void sub_4D81A0(int a1) {
-	double v1;  // st7
-	int v2;     // ecx
-	char v3[5]; // [esp+4h] [ebp-8h]
-
-	if (*(uint8_t*)(a1 + 8) & 4) {
-		v1 = *(float*)(a1 + 28);
-		v3[0] = 110;
-		v2 = *(uint32_t*)(a1 + 748);
-		*(uint32_t*)&v3[1] = (long long)v1;
-		nox_xxx_netSendPacket0_4E5420(*(unsigned char*)(*(uint32_t*)(v2 + 276) + 2064), v3, 5, 0, 1);
-	}
-}
-
-// 4D8656: variable 'v4' is possibly undefined
-
 //----- (004D8D40) --------------------------------------------------------
 void nox_xxx_playerIncrementElimDeath_4D8D40(int a1) {
 	char* result;      // eax
@@ -2715,29 +2651,6 @@ int nox_xxx_netReportUnitHeight_4D9020(int a1, nox_object_t* a2p) {
 		}
 		HIBYTE(a2) = (long long)v11;
 		result = nox_netlist_addToMsgListCli_40EBC0(a1, 1, &a2, 4);
-	}
-	return result;
-}
-
-//----- (004D9110) --------------------------------------------------------
-int nox_xxx_earthquakeSend_4D9110(float* a1, int a2) {
-	int result; // eax
-	int i;      // edi
-	int v4;     // esi
-	double v5;  // st7
-	double v6;  // st6
-	double v7;  // st5
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		v4 = *(uint32_t*)(*(uint32_t*)(i + 748) + 276);
-		v5 = *a1 - *(float*)(v4 + 3632);
-		v6 = a1[1] - *(float*)(v4 + 3636);
-		v7 = v6 * v6 + v5 * v5;
-		if (v7 < 90000.0) {
-			sub_4D90E0(*(unsigned char*)(v4 + 2064), (long long)((1.0 - v7 * 0.000011111111) * (double)a2));
-		}
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
 	}
 	return result;
 }
@@ -3313,27 +3226,6 @@ char* sub_4DF020() {
 	return result;
 }
 
-//----- (004DF360) --------------------------------------------------------
-int nox_xxx_netSendSimpleObject2_4DF360(int a1, nox_object_t* a2p) {
-	int a2 = a2p;
-	short v2;   // ax
-	float v3;   // ecx
-	short v4;   // ax
-	float v5;   // edx
-	char v7[9]; // [esp+4h] [ebp-Ch]
-
-	v7[0] = 47;
-	*(uint16_t*)&v7[3] = *(uint16_t*)(a2 + 4);
-	v2 = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a2);
-	v3 = *(float*)(a2 + 56);
-	*(uint16_t*)&v7[1] = v2;
-	v4 = nox_float2int(v3);
-	v5 = *(float*)(a2 + 60);
-	*(uint16_t*)&v7[5] = v4;
-	*(uint16_t*)&v7[7] = nox_float2int(v5);
-	return nox_xxx_netSendPacket1_4E5390(a1, (int)v7, 9, 0, 1);
-}
-
 //----- (004DF3C0) --------------------------------------------------------
 void sub_4DF3C0(nox_playerInfo* pl) {
 	int a1 = pl;
@@ -3408,44 +3300,6 @@ void sub_4DF3C0(nox_playerInfo* pl) {
 		nox_xxx_createAtImpl_4191D0(v5[57], v6, 1, *(uint32_t*)(v1 + 36), 0);
 	}
 	return;
-}
-
-//----- (004DFC30) --------------------------------------------------------
-void nox_xxx_effectSpeedEngage_4DFC30(int a1, int a2) {
-	int v2; // esi
-	int v3; // edx
-	int v5; // [esp+Ch] [ebp+8h]
-
-	v2 = a2;
-	if (a2) {
-		if (*(uint8_t*)(a2 + 8) & 4) {
-			v3 = *(uint32_t*)(a2 + 748);
-			*(uint8_t*)(a2 + 440) |= 0x10u;
-			*(float*)&v5 = *(float*)(a1 + 120) + *(float*)(a2 + 552);
-			*(float*)(v2 + 552) = *(float*)&v5;
-			nox_xxx_netReportStatsSpeed_4D9360(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (uint32_t*)v2, 0, v5);
-			nox_xxx_aud_501960(59, v2, 0, 0);
-		}
-	}
-}
-
-//----- (004DFCA0) --------------------------------------------------------
-void nox_xxx_effectSpeedDisengage_4DFCA0(int a1, int a2) {
-	int v2; // esi
-	int v3; // edx
-	int v4; // [esp+Ch] [ebp+8h]
-
-	v2 = a2;
-	if (a2 && *(uint8_t*)(a2 + 8) & 4) {
-		if (!nox_xxx_enchantItemTestInventory_4DFBB0(a2, 16)) {
-			*(uint8_t*)(a2 + 440) &= 0xEFu;
-		}
-		v3 = *(uint32_t*)(a2 + 748);
-		*(float*)&v4 = *(float*)(a2 + 552) - *(float*)(a1 + 120);
-		*(float*)(v2 + 552) = *(float*)&v4;
-		nox_xxx_netReportStatsSpeed_4D9360(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), (uint32_t*)v2, 0, v4);
-		nox_xxx_aud_501960(60, v2, 0, 0);
-	}
 }
 
 //----- (004DFE40) --------------------------------------------------------
@@ -3684,33 +3538,6 @@ void nox_xxx_effectRegeneration_4E01D0(int a1, int a2) {
 	}
 }
 
-//----- (004E0370) --------------------------------------------------------
-float* sub_4E0370(int a1, int a2, int a3, int a4, int a5, float* a6) {
-	float* result; // eax
-
-	result = a6;
-	*a6 = *(float*)(a1 + 80) * *a6;
-	return result;
-}
-
-//----- (004E0380) --------------------------------------------------------
-float* sub_4E0380(int a1, int a2, int a3, int a4, int a5, float* a6) {
-	float* result; // eax
-
-	result = a6;
-	*a6 = (1.0 - *(float*)(a1 + 80) + 1.0) * *a6;
-	return result;
-}
-
-//----- (004E04C0) --------------------------------------------------------
-float* nox_xxx_effectDamageMultiplier_4E04C0(int a1, int a2, int a3, int a4, float* a5) {
-	float* result; // eax
-
-	result = a5;
-	*a5 = *(float*)(a1 + 44) * *a5;
-	return result;
-}
-
 //----- (004E04D0) --------------------------------------------------------
 void nox_xxx_stunEffect_4E04D0(int a1, int a2, int a3, int a4) {
 	int v4;    // esi
@@ -3731,15 +3558,6 @@ void nox_xxx_stunEffect_4E04D0(int a1, int a2, int a3, int a4) {
 			v8 = *(uint32_t*)(v4 + 748);
 			a4 = 0;
 			nox_xxx_netInformTextMsg_4DA0F0(*(unsigned char*)(*(uint32_t*)(v8 + 276) + 2064), 13, &a4);
-		}
-	}
-}
-
-//----- (004E0640) --------------------------------------------------------
-void nox_xxx_recoilEffect_4E0640(int a1, int a2, int a3, int a4) {
-	if (a2) {
-		if (a4) {
-			nox_xxx_objectApplyForce_52DF80(a2 + 56, a4, *(float*)(a1 + 56));
 		}
 	}
 }
@@ -3869,53 +3687,6 @@ void nox_xxx_sympathyEffect_4E08E0(int a1, int a2, int a3, int a4, int* a5) {
 }
 
 // 4E0950: using guessed type void nullsub_22();
-
-//----- (004E09B0) --------------------------------------------------------
-int nox_xxx_effectProjectileSpeed_4E09B0(int a1, int a2, int a3, int a4, int a5) {
-	int result; // eax
-
-	result = a5;
-	*(float*)(a5 + 544) = *(float*)(a1 + 44) * *(float*)(a5 + 544);
-	return result;
-}
-
-//----- (004E0A70) --------------------------------------------------------
-int nox_xxx_projectileReflect_4E0A70(int a1, int a2) {
-	int result; // eax
-	double v3;  // st7
-	double v4;  // st6
-	short v5;   // cx
-	double v6;  // st5
-	double v7;  // st6
-	int v8;     // edx
-	float v9;   // [esp+0h] [ebp-10h]
-	float v10;  // [esp+4h] [ebp-Ch]
-	float v11;  // [esp+8h] [ebp-8h]
-	float v12;  // [esp+8h] [ebp-8h]
-	float v13;  // [esp+14h] [ebp+4h]
-
-	result = a1;
-	v3 = *(float*)(a1 + 56) - *(float*)(a2 + 56);
-	v4 = *(float*)(a1 + 60) - *(float*)(a2 + 60);
-	*(uint16_t*)(a1 + 124) += 128;
-	v5 = *(uint16_t*)(a1 + 124);
-	v11 = -v4;
-	v13 = sqrt(v4 * v4 + v3 * v3) + 0.1;
-	v6 = (v4 * *(float*)(result + 84) + v3 * *(float*)(result + 80)) / v13;
-	v9 = v6 * v3 / v13;
-	v10 = v6 * v4 / v13;
-	v7 = (v11 * *(float*)(result + 80) + v3 * *(float*)(result + 84)) / v13;
-	v12 = v7 * v11 / v13;
-	*(float*)(result + 80) = v12 - v9;
-	*(float*)(result + 84) = v3 * v7 / v13 - v10;
-	if (v5 >= 256) {
-		*(uint16_t*)(result + 124) = v5 - 256;
-	}
-	v8 = *(uint32_t*)(result + 76);
-	*(uint32_t*)(result + 64) = *(uint32_t*)(result + 72);
-	*(uint32_t*)(result + 68) = v8;
-	return result;
-}
 
 //----- (004E0B30) --------------------------------------------------------
 int nox_xxx_damageDefaultProc_4E0B30(int a1, int a2, int a3, int a4, int a5) {
@@ -4295,81 +4066,4 @@ int nox_xxx_damageArmor_4E1500(int a1, int a2, int a3, int a4, int a5) {
 		result = 0;
 	}
 	return result;
-}
-
-//----- (004E1560) --------------------------------------------------------
-void nox_xxx_playerDamageWeapon_4E1560(int a1, int a2, int a3, int a4, float a5, int a6) {
-	float* v6;                                   // edi
-	int v7;                                      // eax
-	void (*v8)(int, int, int, int, int, float*); // ecx
-	int v9;                                      // eax
-	unsigned short v10;                          // di
-	unsigned short v11;                          // ax
-
-	if (a1) {
-		if (*(uint32_t*)(a1 + 556)) {
-			v6 = *(float**)(a1 + 748);
-			if (!(*(uint32_t*)(a1 + 8) & 0x1000000) || !(*(uint32_t*)(a1 + 12) & 0x7800000)) {
-				v7 = *(uint32_t*)(*(uint32_t*)(a1 + 692) + 4);
-				if (v7) {
-					v8 = *(void (**)(int, int, int, int, int, float*))(v7 + 76);
-					if (v8) {
-						v8(v7, a1, a2, a4, a3, &a5);
-					}
-				}
-				a5 = a5 + *v6;
-				v9 = nox_float2int(a5);
-				*v6 = a5 - (double)v9;
-				if (v9 > 0) {
-					v10 = **(uint16_t**)(a1 + 556);
-					(*(void (**)(int, int, int, int, int))(a1 + 716))(a1, a3, a4, v9, a6);
-					if (a2) {
-						if (*(uint8_t*)(a2 + 8) & 4) {
-							v11 = **(uint16_t**)(a1 + 556);
-							if (v10 != v11) {
-								nox_xxx_itemDestroyed_4E1650(
-									*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(a2 + 748) + 276) + 2064), (uint32_t*)a1,
-									v10, v11);
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-}
-
-//----- (004E16D0) --------------------------------------------------------
-void nox_xxx_equipDamage_4E16D0(int a1, int a2, int a3, int a4, float a5, int a6) {
-	float* v6;                                   // edi
-	int v7;                                      // eax
-	void (*v8)(int, int, int, int, int, float*); // ecx
-	int v9;                                      // eax
-	unsigned short v10;                          // di
-	unsigned short v11;                          // ax
-
-	if (a1 && *(uint32_t*)(a1 + 556)) {
-		v6 = *(float**)(a1 + 748);
-		v7 = *(uint32_t*)(*(uint32_t*)(a1 + 692) + 4);
-		if (v7) {
-			v8 = *(void (**)(int, int, int, int, int, float*))(v7 + 76);
-			if (v8) {
-				v8(v7, a1, a2, a4, a3, &a5);
-			}
-		}
-		a5 = a5 + *v6;
-		v9 = nox_float2int(a5);
-		*v6 = a5 - (double)v9;
-		if (v9 > 0) {
-			v10 = **(uint16_t**)(a1 + 556);
-			(*(void (**)(int, int, int, int, int))(a1 + 716))(a1, a3, a4, v9, a6);
-			if (*(uint8_t*)(a2 + 8) & 4) {
-				v11 = **(uint16_t**)(a1 + 556);
-				if (v10 != v11) {
-					nox_xxx_itemDestroyed_4E1650(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(a2 + 748) + 276) + 2064),
-												 (uint32_t*)a1, v10, v11);
-				}
-			}
-		}
-	}
 }
