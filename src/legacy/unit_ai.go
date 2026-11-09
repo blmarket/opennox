@@ -204,7 +204,7 @@ func Nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 unsafe.Pointer, a2 int) *Nox_pla
 	return (*Nox_player_polygon_check_data)(unsafe.Pointer(C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(a1), C.int(a2))))
 }
 func Nox_xxx_mobAction_50A910(a1 *server.Object) {
-	C.nox_xxx_mobAction_50A910(asObjectC(a1))
+	nox_xxx_mobAction_50A910(asObjectC(a1))
 }
 func Nox_xxx_monsterGetSoundSet_424300(a1 *server.Object) unsafe.Pointer {
 	return nox_xxx_monsterGetSoundSet_424300(asObjectC(a1))
