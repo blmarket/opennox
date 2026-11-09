@@ -1015,69 +1015,6 @@ short sub_4BF7E0(uint32_t* a1) {
 	return v3;
 }
 
-//----- (004BF9F0) --------------------------------------------------------
-short sub_4BF9F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
-	int v7;        // eax
-	int v8;        // esi
-	uint32_t* v9;  // eax
-	int v10;       // edx
-	int v11;       // ecx
-	uint32_t* v12; // ebx
-	int v13;       // ebp
-	int v14;       // edi
-	uint8_t* v15;  // esi
-	int* v16;      // edi
-	uint8_t** v17; // esi
-	int v18;       // ebx
-	uint8_t* v19;  // eax
-
-	v7 = sub_461600(a2);
-	v8 = v7;
-	if (v7) {
-		if (*(uint32_t*)(v7 + 112) & 0x2000000) {
-			v9 = nox_xxx_equipClothFindDefByTT_413270(*(uint32_t*)(v7 + 108));
-		} else {
-			v9 = nox_xxx_getProjectileClassById_413250(*(uint32_t*)(v7 + 108));
-		}
-		v12 = v9;
-		if (v9) {
-			v13 = v8 + 432;
-			v14 = 1;
-			v15 = v9 + 4;
-			do {
-				LOBYTE(v9) = v15[1];
-				LOBYTE(v11) = *v15;
-				LOBYTE(v10) = *(v15 - 1);
-				nox_draw_setMaterial_4340A0(v14++, v10, v11, (int)v9);
-				v15 += 3;
-			} while (v14 < 7);
-			v16 = v12 + 9;
-			v17 = (uint8_t**)v13;
-			v18 = 4;
-			do {
-				v19 = *v17;
-				if (*v17) {
-					LOBYTE(v11) = v19[26];
-					LOBYTE(v10) = v19[25];
-					LOBYTE(v19) = v19[24];
-					nox_draw_setMaterial_4340A0(*v16, (int)v19, v10, v11);
-				}
-				++v17;
-				++v16;
-				--v18;
-			} while (v18);
-		}
-		if (a7) {
-			nox_client_drawImageAt_47D2C0(*getMemIntPtr(0x5D4594, 1319052), a3, a4);
-		} else {
-			nox_client_drawImageAt_47D2C0(*(uint32_t*)(a5 + 4 * a6), a3, a4);
-		}
-	}
-	return v7;
-}
-// 4BFA4C: variable 'v10' is possibly undefined
-// 4BFA4C: variable 'v11' is possibly undefined
-
 //----- (004BFB70) --------------------------------------------------------
 void sub_4BFB70(int a1) {
 	if (dword_5d4594_1319056) {

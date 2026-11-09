@@ -1340,67 +1340,6 @@ int sub_466ED0(int a1) {
 	return result;
 }
 
-//----- (00466F50) --------------------------------------------------------
-int sub_466F50(uint32_t* a1, int* a2) {
-	int v3;        // ecx
-	uint32_t* v4;  // eax
-	int v5;        // ecx
-	uint32_t* v6;  // ebx
-	int v7;        // edx
-	int v8;        // edi
-	int v9;        // ebp
-	uint8_t* v10;  // esi
-	int* v11;      // edi
-	uint8_t** v12; // esi
-	int v13;       // ebx
-	uint8_t* v14;  // eax
-	int v15;       // [esp+0h] [ebp-8h]
-	int v16;       // [esp+4h] [ebp-4h]
-
-	if (!dword_5d4594_1063116) {
-		return 1;
-	}
-	v3 = *(uint32_t*)(dword_5d4594_1063116 + 112);
-	if (v3 & 0x13001000) {
-		v4 = v3 & 0x11001000 ? nox_xxx_getProjectileClassById_413250(*(uint32_t*)(dword_5d4594_1063116 + 108))
-							 : nox_xxx_equipClothFindDefByTT_413270(*(uint32_t*)(dword_5d4594_1063116 + 108));
-		v6 = v4;
-		if (v4) {
-			v7 = dword_5d4594_1063116;
-			v8 = 1;
-			v9 = dword_5d4594_1063116 + 432;
-			v10 = v4 + 4;
-			do {
-				LOBYTE(v4) = v10[1];
-				LOBYTE(v5) = *v10;
-				LOBYTE(v7) = *(v10 - 1);
-				nox_draw_setMaterial_4340A0(v8++, v7, v5, (int)v4);
-				v10 += 3;
-			} while (v8 < 7);
-			v11 = v6 + 9;
-			v12 = (uint8_t**)v9;
-			v13 = 4;
-			do {
-				v14 = *v12;
-				if (*v12) {
-					LOBYTE(v5) = v14[26];
-					LOBYTE(v7) = v14[25];
-					LOBYTE(v14) = v14[24];
-					nox_draw_setMaterial_4340A0(*v11, (int)v14, v7, v5);
-				}
-				++v12;
-				++v11;
-				--v13;
-			} while (v13);
-		}
-	}
-	nox_client_wndGetPosition_46AA60(a1, &v15, &v16);
-	nox_client_drawImageAt_47D2C0(a2[6], a2[15] + v15, a2[16] + v16);
-	return 1;
-}
-// 466FBD: variable 'v7' is possibly undefined
-// 466FBD: variable 'v5' is possibly undefined
-
 //----- (004672C0) --------------------------------------------------------
 void nox_client_invAlterWeapon_4672C0() { // Switch onto secondary weapon
 	int result;                           // eax
