@@ -352,7 +352,7 @@ func Nox_server_testTwoPointsAndDirection_4E6E50(p1 types.Pointf, dir int16, p2 
 	cp2, free2 := alloc.New(types.Pointf{})
 	defer free2()
 	*cp1, *cp2 = p1, p2
-	return int(C.nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(cp1)), C.int(dir), (*C.float2)(unsafe.Pointer(cp2))))
+	return int(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(cp1)), C.int(dir), (*C.float2)(unsafe.Pointer(cp2))))
 }
 
 func Nox_xxx_mapLoadOrSaveMB_4DCC70(v int) {
@@ -545,7 +545,7 @@ func Nox_xxx_mapLoadRequired_4DCC80() int {
 	return int(nox_xxx_mapLoadRequired_4DCC80())
 }
 func Sub_40A970() {
-	C.sub_40A970()
+	sub_40A970()
 }
 func Nox_gui_itemAmount_free_4C03E0() {
 	nox_gui_itemAmount_free_4C03E0()

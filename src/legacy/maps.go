@@ -219,7 +219,7 @@ func Nox_xxx_tileNFromPoint_411160(p types.Pointf) int {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = p
-	return int(C.nox_xxx_tileNFromPoint_411160((*C.float2)(unsafe.Pointer(cp))))
+	return int(nox_xxx_tileNFromPoint_411160((*C.float2)(unsafe.Pointer(cp))))
 }
 
 func Nox_xxx_unitSetDecayTime_511660(obj *server.Object, a2 int) {
