@@ -590,7 +590,7 @@ func Sub_455EE0() {
 	sub_455EE0()
 }
 func Sub_4505E0() {
-	C.sub_4505E0()
+	sub_4505E0()
 }
 func Sub_46A860() {
 	sub_46A860()

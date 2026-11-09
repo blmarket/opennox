@@ -539,69 +539,6 @@ int nox_client_lockScreenBriefing_450160(int a1, int a2, char a3) {
 	return result;
 }
 
-//----- (004505E0) --------------------------------------------------------
-int sub_4505E0() {
-	int result; // eax
-
-	if (dword_5d4594_831236) {
-		nox_xxx_windowDestroyMB_46C4E0(*(uint32_t**)&dword_5d4594_831236);
-		dword_5d4594_831236 = 0;
-		nox_wnd_briefing_831232 = 0;
-	}
-	dword_5d4594_831260 = 0;
-	dword_5d4594_832484 = 0;
-	if (dword_5d4594_832504) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832504);
-	}
-	dword_5d4594_832504 = 0;
-	if (dword_5d4594_832492) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832492);
-	}
-	dword_5d4594_832492 = 0;
-	if (dword_5d4594_832500) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832500);
-	}
-	dword_5d4594_832500 = 0;
-	if (dword_5d4594_832496) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832496);
-	}
-	dword_5d4594_832496 = 0;
-	if (dword_5d4594_832508) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832508);
-	}
-	dword_5d4594_832508 = 0;
-	if (dword_5d4594_832512) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832512);
-	}
-	dword_5d4594_832512 = 0;
-	if (dword_5d4594_832516) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832516);
-	}
-	dword_5d4594_832516 = 0;
-	if (dword_5d4594_832520) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832520);
-	}
-	dword_5d4594_832520 = 0;
-	if (dword_5d4594_832524) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832524);
-	}
-	dword_5d4594_832524 = 0;
-	if (dword_5d4594_832528) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832528);
-	}
-	dword_5d4594_832528 = 0;
-	if (dword_5d4594_832532) {
-		nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832532);
-	}
-	result = dword_5d4594_832536;
-	dword_5d4594_832532 = 0;
-	if (dword_5d4594_832536) {
-		result = nox_xxx_spriteDelete_45A4B0(*(uint64_t**)&dword_5d4594_832536);
-	}
-	dword_5d4594_832536 = 0;
-	return result;
-}
-
 //----- (00451850) --------------------------------------------------------
 int sub_451850(int a2, void* a3p) {
 	int a3 = a3p;

@@ -399,44 +399,6 @@ LABEL_2:
 	}
 }
 
-//----- (004624D0) --------------------------------------------------------
-int sub_4624D0(int a1) {
-	int result; // eax
-	int v2;     // edi
-	int* v3;    // eax
-	int* v4;    // esi
-
-	result = sub_461F90(a1);
-	v2 = result;
-	if (!result) {
-		return result;
-	}
-	v3 = (int*)sub_461EF0(a1);
-	v4 = v3;
-	if (!v3) {
-		return nox_xxx_spriteDelete_45A4B0((uint64_t*)v2);
-	}
-	*(uint32_t*)(*v3 + 132) = 0;
-	if (dword_5d4594_1062492 != v2) {
-		if (nox_xxx_ammoCheck_415880(*(char**)(v2 + 108)) & 0xC && dword_5d4594_1062480 &&
-			nox_xxx_ammoCheck_415880(*(char**)(**(uint32_t**)&dword_5d4594_1062480 + 108)) == 2) {
-			*(uint32_t*)(dword_5d4594_1062480 + 136) = 0;
-			nox_xxx_clientSetAltWeapon_461550(0);
-		}
-		return nox_xxx_spriteDelete_45A4B0((uint64_t*)v2);
-	}
-	dword_5d4594_1062492 = 0;
-	if (dword_5d4594_1062480) {
-		dword_5d4594_1062496 = *(uint32_t*)(v2 + 128);
-		*(uint32_t*)(**(uint32_t**)&dword_5d4594_1062480 + 128) = *(uint32_t*)(dword_5d4594_1062480 + 4);
-		nox_xxx_clientEquip_4623B0(**(uint32_t**)&dword_5d4594_1062480);
-	} else {
-		nox_xxx_clientSetAltWeapon_461550(*v3);
-		*(uint32_t*)(*v4 + 136) = 1;
-	}
-	return nox_xxx_spriteDelete_45A4B0((uint64_t*)v2);
-}
-
 //----- (004626C0) --------------------------------------------------------
 double sub_4626C0(int a1) {
 	int v1; // edx
@@ -1358,67 +1320,6 @@ int sub_466BF0(int a1, int a2, unsigned int a3, int a4) {
 		result = nox_xxx_wndScrollBoxDraw_4B4BA0(a1, a2, a3, a4);
 	}
 	return result;
-}
-
-//----- (00466C40) --------------------------------------------------------
-int sub_466C40(int a1) {
-	uint32_t* v1; // eax
-	uint32_t* v3; // eax
-	uint32_t* v4; // eax
-	char v5[332]; // [esp+Ch] [ebp-14Ch]
-
-	memset(v5, 0, sizeof(v5));
-	*(uint32_t*)&v5[24] = 0;
-	*(uint32_t*)&v5[48] = 0;
-	*(uint32_t*)&v5[32] = 0;
-	*(uint32_t*)&v5[40] = 0;
-	*(uint32_t*)&v5[56] = dword_5d4594_1049976;
-	*(uint32_t*)&v5[60] = -243;
-	*(uint32_t*)&v5[64] = -170;
-	*(uint32_t*)&v5[16] = a1;
-	*(uint32_t*)&v5[8] = 1;
-	v1 = (uint32_t*)nox_gui_newButtonOrCheckbox_4A91A0(a1, 1161, 243, 170, 34, 34, v5);
-	dword_5d4594_1062528 = v1;
-	if (!v1) {
-		return 0;
-	}
-	nox_xxx_wndSetID_46B080(v1, 9105);
-	nox_gui_winSetFunc96_46B070(*(int*)&dword_5d4594_1062528, sub_466E20);
-	memset(v5, 0, sizeof(v5));
-	*(uint32_t*)&v5[24] = dword_5d4594_1049992;
-	*(uint32_t*)&v5[48] = 0;
-	*(uint32_t*)&v5[32] = 0;
-	*(uint32_t*)&v5[40] = 0;
-	*(uint32_t*)&v5[56] = dword_5d4594_1049996;
-	*(uint32_t*)&v5[60] = -5;
-	*(uint32_t*)&v5[64] = -186;
-	*(uint32_t*)&v5[16] = a1;
-	*(uint32_t*)&v5[8] = 1;
-	v3 = (uint32_t*)nox_gui_newButtonOrCheckbox_4A91A0(a1, 1161, 5, 186, 34, 34, v5);
-	dword_5d4594_1062524 = v3;
-	if (!v3) {
-		return 0;
-	}
-	nox_xxx_wndSetID_46B080(v3, 9107);
-	nox_gui_winSetFunc96_46B070(*(int*)&dword_5d4594_1062524, sub_466E20);
-	memset(v5, 0, sizeof(v5));
-	*(uint32_t*)&v5[24] = 0;
-	*(uint32_t*)&v5[48] = 0;
-	*(uint32_t*)&v5[32] = 0;
-	*(uint32_t*)&v5[40] = 0;
-	*(uint32_t*)&v5[56] = *getMemU32Ptr(0x5D4594, 1049972);
-	*(uint32_t*)&v5[60] = -547;
-	*(uint32_t*)&v5[64] = -2;
-	*(uint32_t*)&v5[16] = a1;
-	*(uint32_t*)&v5[8] = 1;
-	v4 = (uint32_t*)nox_gui_newButtonOrCheckbox_4A91A0(a1, 1161, 547, 2, 16, 16, v5);
-	*getMemU32Ptr(0x5D4594, 1062532) = v4;
-	if (!v4) {
-		return 0;
-	}
-	nox_xxx_wndSetID_46B080(v4, 9111);
-	nox_gui_winSetFunc96_46B070(*getMemIntPtr(0x5D4594, 1062532), sub_466E20);
-	return 1;
 }
 
 //----- (00466ED0) --------------------------------------------------------
@@ -2745,79 +2646,6 @@ wchar2_t* sub_472280() {
 			v3 = sub_42E8E0(37, 1);
 			result = nox_wcsncpy((wchar2_t*)getMemAt(0x5D4594, 1090836), (const wchar2_t*)v3, 3u);
 			*getMemU16Ptr(0x5D4594, 1090842) = 0;
-		}
-	}
-	return result;
-}
-
-//----- (00472310) --------------------------------------------------------
-unsigned char* sub_472310() {
-	unsigned char* result; // eax
-
-	*getMemU16Ptr(0x5D4594, 1091384) = sub_467850(*(int*)&dword_5d4594_1096276);
-	*getMemU16Ptr(0x5D4594, 1090848) = sub_467850(*(int*)&dword_5d4594_1096272);
-	*getMemU16Ptr(0x5D4594, 1091384) = sub_467850(*(int*)&dword_5d4594_1096276);
-	*getMemU16Ptr(0x5D4594, 1090312) = sub_467850(*getMemIntPtr(0x5D4594, 1096268));
-	if (*getMemU16Ptr(0x5D4594, 1090312)) {
-		result = (unsigned char*)nox_get_thing(*getMemIntPtr(0x5D4594, 1096268));
-		if (result) {
-			nox_drawable_link_thing(getMemAt(0x5D4594, 1090316), *((uint32_t*)result + 7));
-			result = getMemAt(0x5D4594, 1090316);
-			*getMemU32Ptr(0x5D4594, 1090296) = getMemAt(0x5D4594, 1090316);
-			if (true) // TODO: byte_5D4594 != (unsigned char*)-1090316
-			{
-				result = (unsigned char*)(*getMemU32Ptr(0x5D4594, 1090436) | 0x40000000);
-				*getMemU32Ptr(0x5D4594, 1090308) = *getMemU32Ptr(0x5D4594, 1096268);
-				*getMemU32Ptr(0x5D4594, 1090436) |= 0x40000000u;
-				return result;
-			}
-		} else {
-			*getMemU32Ptr(0x5D4594, 1090296) = 0;
-		}
-		*getMemU32Ptr(0x5D4594, 1090308) = *getMemU32Ptr(0x5D4594, 1096268);
-	} else {
-		*getMemU16Ptr(0x5D4594, 1090312) = sub_467850(*(int*)&dword_5d4594_1096284);
-		if (*getMemU16Ptr(0x5D4594, 1090312)) {
-			nox_thing* t1 = nox_get_thing(*(int*)&dword_5d4594_1096284);
-			if (t1) {
-				nox_drawable_link_thing(getMemAt(0x5D4594, 1090316), t1->field_1c);
-				*getMemU32Ptr(0x5D4594, 1090296) = getMemAt(0x5D4594, 1090316);
-				if (true) // TODO: byte_5D4594 != (unsigned char*)-1090316
-				{
-					*getMemU32Ptr(0x5D4594, 1090436) |= 0x40000000u;
-					result = *(unsigned char**)&dword_5d4594_1096284;
-					*getMemU32Ptr(0x5D4594, 1090308) = dword_5d4594_1096284;
-					return result;
-				}
-			} else {
-				*getMemU32Ptr(0x5D4594, 1090296) = 0;
-			}
-			result = *(unsigned char**)&dword_5d4594_1096284;
-			*getMemU32Ptr(0x5D4594, 1090308) = dword_5d4594_1096284;
-		} else {
-			result = (unsigned char*)sub_467850(*(int*)&dword_5d4594_1096280);
-			*getMemU16Ptr(0x5D4594, 1090312) = (uint16_t)result;
-			if ((uint16_t)result) {
-				result = (unsigned char*)nox_get_thing(*(int*)&dword_5d4594_1096280);
-				if (result) {
-					result =
-						(unsigned char*)nox_drawable_link_thing(getMemAt(0x5D4594, 1090316), *((uint32_t*)result + 7));
-					*getMemU32Ptr(0x5D4594, 1090296) = getMemAt(0x5D4594, 1090316);
-					if (true) // TODO: byte_5D4594 != (unsigned char*)-1090316
-					{
-						result = (unsigned char*)(*getMemU32Ptr(0x5D4594, 1090436) | 0x40000000);
-						*getMemU32Ptr(0x5D4594, 1090308) = dword_5d4594_1096280;
-						*getMemU32Ptr(0x5D4594, 1090436) |= 0x40000000u;
-						return result;
-					}
-				} else {
-					*getMemU32Ptr(0x5D4594, 1090296) = 0;
-				}
-				*getMemU32Ptr(0x5D4594, 1090308) = dword_5d4594_1096280;
-			} else {
-				*getMemU32Ptr(0x5D4594, 1090296) = 0;
-				*getMemU32Ptr(0x5D4594, 1090308) = 0;
-			}
 		}
 	}
 	return result;
