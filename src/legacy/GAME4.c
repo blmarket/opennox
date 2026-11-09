@@ -1665,20 +1665,6 @@ int nox_xxx_respawnPlayerBot_4FAC70(int a1) {
 	return 0;
 }
 
-//----- (004FB050) --------------------------------------------------------
-int sub_4FB050(int a1, int a2, int* a3) {
-	int result; // eax
-	float v4;   // [esp+0h] [ebp-8h]
-
-	result = sub_4FB000(a1, a2);
-	if (result) {
-		v4 = nox_xxx_gamedataGetFloat_419D40("FieldGuideDamageBonus") * (double)*a3 + 0.5;
-		result = nox_float2int(v4);
-		*a3 = result;
-	}
-	return result;
-}
-
 //----- (004FB0E0) --------------------------------------------------------
 int nox_xxx_playerDoSchedSpell_4FB0E0(nox_object_t* a1p, nox_object_t* a2p) {
 	int a1 = a1p;
@@ -1743,25 +1729,6 @@ int nox_xxx_playerDoSchedSpellQueue_4FB1D0(nox_object_t* a1p, nox_object_t* a2p)
 	}
 	--*(uint8_t*)(v3 + 212);
 	return 1;
-}
-
-//----- (004FC960) --------------------------------------------------------
-int sub_4FC960(int a1, char a2) {
-	int result; // eax
-	int i;      // esi
-	int v4;     // eax
-	int v5;     // [esp-Ch] [ebp-10h]
-
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		if (i != a1) {
-			v5 = *(uint32_t*)(i + 36);
-			v4 = nox_xxx_spellGetPhoneme_4FE1C0(*(uint32_t*)(a1 + 36), a2);
-			nox_xxx_aud_501960(v4, a1, 2, v5);
-		}
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
 }
 
 //----- (004FCB80) --------------------------------------------------------
@@ -2454,24 +2421,6 @@ void nox_xxx_spell_4FE680(nox_object_t* a1p, float a2) {
 			}
 		} while (v2);
 	}
-}
-
-//----- (004FEA70) --------------------------------------------------------
-int sub_4FEA70(int a1, float2* a2) {
-	double v2; // st7
-	double v3; // st7
-	float v5;  // [esp+0h] [ebp-8h]
-
-	v2 = a2->field_0 - *(float*)(a1 + 56);
-	if (v2 < 0.0) {
-		v2 = -v2;
-	}
-	v5 = v2;
-	v3 = a2->field_4 - *(float*)(a1 + 60);
-	if (v3 < 0.0) {
-		v3 = -v3;
-	}
-	return v5 >= 5.0 || v3 >= 5.0;
 }
 
 //----- (004FF380) --------------------------------------------------------
