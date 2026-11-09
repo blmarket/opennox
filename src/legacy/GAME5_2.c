@@ -870,74 +870,8 @@ void sub_57B0A0() {
 	dword_5d4594_2523804 = 0;
 }
 
-//----- (0057B190) --------------------------------------------------------
-int sub_57B190(unsigned short a1, unsigned short a2) {
-	int result; // eax
-	double v3;  // st7
-	double v4;  // st6
-
-	if (!a2) {
-		return 4;
-	}
-	if (a1 == a2) {
-		return 0;
-	}
-	v3 = (double)a1;
-	v4 = (double)a2;
-	if (v3 >= v4 * *(double*)&qword_581450_9544) {
-		return 1;
-	}
-	result = 2;
-	if (v3 < v4 * *getMemDoublePtr(0x581450, 9608)) {
-		result = 3;
-	}
-	return result;
-}
-
 //----- (0057B3D0) --------------------------------------------------------
 int nox_cheat_allowall = 0;
-
-//----- (0057B810) --------------------------------------------------------
-int nox_xxx_collideReflect_57B810(float* a1, int a2) {
-	int result; // eax
-	double v3;  // st7
-	int v4;     // ecx
-
-	result = a2;
-	v3 = *(float*)a2;
-	if (a1[1] * *a1 <= 0.0) {
-		v4 = *(uint32_t*)(a2 + 4);
-		*(float*)(a2 + 4) = *(float*)a2;
-		*(uint32_t*)a2 = v4;
-	} else {
-		*(float*)a2 = -*(float*)(a2 + 4);
-		*(float*)(a2 + 4) = -v3;
-	}
-	return result;
-}
-
-//----- (0057B850) --------------------------------------------------------
-int nox_xxx_map_57B850(float2* a1, float* a2, float2* a3) {
-	int result; // eax
-	float v4;   // [esp+0h] [ebp-10h]
-	float v5;   // [esp+4h] [ebp-Ch]
-	float v6;   // [esp+8h] [ebp-8h]
-	float v7;   // [esp+Ch] [ebp-4h]
-
-	v4 = a2[5] + a1->field_0;
-	v5 = a2[6] + a1->field_4;
-	result = 0;
-	if ((v5 - v4 + a3->field_0 - a3->field_4) * 0.70709997 < 0.0 &&
-		(a2[8] + a1->field_4 - (a2[7] + a1->field_0) + a3->field_0 - a3->field_4) * 0.70709997 > 0.0) {
-		v6 = a2[9] + a1->field_0;
-		v7 = a2[10] + a1->field_4;
-		if ((v7 + v6 - a3->field_0 - a3->field_4) * 0.70709997 > 0.0 &&
-			(v5 + v4 - a3->field_0 - a3->field_4) * 0.70709997 < 0.0) {
-			result = 1;
-		}
-	}
-	return result;
-}
 
 //----- (0057C790) --------------------------------------------------------
 void sub_57C790(float4* a1, float2* a2, float2* a3, float a4) {

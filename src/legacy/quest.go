@@ -41,7 +41,7 @@ func Nox_xxx_getQuestStage_51A930() int {
 	return int(nox_xxx_getQuestStage_51A930())
 }
 func Sub_4E3D50() {
-	C.sub_4E3D50()
+	sub_4E3D50()
 }
 func Sub_4E3DD0() {
 	C.sub_4E3DD0()

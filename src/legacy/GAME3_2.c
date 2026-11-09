@@ -4339,26 +4339,6 @@ void nox_xxx_playerDamageWeapon_4E1560(int a1, int a2, int a3, int a4, float a5,
 	}
 }
 
-//----- (004E1650) --------------------------------------------------------
-int nox_xxx_itemDestroyed_4E1650(int a1, uint32_t* a2, unsigned short a3, unsigned short a4) {
-	int result; // eax
-	int v5;     // edi
-
-	result = a2[139];
-	if (result) {
-		if (nox_common_gameFlags_check_40A5C0(2048)) {
-			result = nox_xxx_itemReportHealth_4D87A0(a1, a2);
-		} else {
-			v5 = sub_57B190(a3, *(uint16_t*)(a2[139] + 4));
-			result = sub_57B190(a4, *(uint16_t*)(a2[139] + 4));
-			if (v5 != result) {
-				result = nox_xxx_itemReportHealth_4D87A0(a1, a2);
-			}
-		}
-	}
-	return result;
-}
-
 //----- (004E16D0) --------------------------------------------------------
 void nox_xxx_equipDamage_4E16D0(int a1, int a2, int a3, int a4, float a5, int a6) {
 	float* v6;                                   // edi

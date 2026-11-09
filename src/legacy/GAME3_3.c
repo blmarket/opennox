@@ -748,33 +748,6 @@ int nox_xxx_damageMonsterGen_4E27D0(int a1, int a2, int a3, int a4, int a5) {
 	return v17;
 }
 
-//----- (004E3CA0) --------------------------------------------------------
-double sub_4E3CA0() { return *getMemFloatPtr(0x587000, 202024); }
-
-//----- (004E3CB0) --------------------------------------------------------
-int sub_4E3CB0(float a1) {
-	int result; // eax
-
-	result = LODWORD(a1);
-	*getMemFloatPtr(0x587000, 202024) = a1;
-	return result;
-}
-
-//----- (004E3D50) --------------------------------------------------------
-int sub_4E3D50() {
-	int v0;   // esi
-	float v2; // [esp+0h] [ebp-8h]
-
-	if (!*getMemU32Ptr(0x5D4594, 1563928)) {
-		*getMemFloatPtr(0x5D4594, 1563912) = nox_xxx_gamedataGetFloat_419D40("PlayerDifficultyDelta");
-		*getMemU32Ptr(0x5D4594, 1563928) = 1;
-	}
-	v0 = nox_xxx_player_4E3CE0();
-	v2 = (double)(unsigned int)nox_game_getQuestStage_4E3CC0() *
-		 ((double)(v0 - 1) * *getMemFloatPtr(0x5D4594, 1563912) + 1.0);
-	return sub_4E3CB0(v2);
-}
-
 //----- (004E3DD0) --------------------------------------------------------
 void* nox_xxx_objectTypeByIndHealthData(int a1);
 short sub_4E3DD0() {
@@ -895,36 +868,6 @@ short sub_4E3DD0() {
 	}
 	return v0;
 }
-
-//----- (004E4080) --------------------------------------------------------
-void sub_4E4080(float a1) {
-	double v1; // st7
-
-	v1 = nox_xxx_gamedataGetFloat_419D40("PlayerDamageCap");
-	if (a1 <= v1) {
-		*getMemFloatPtr(0x587000, 202032) = a1;
-	} else {
-		*getMemFloatPtr(0x587000, 202032) = v1;
-	}
-}
-
-//----- (004E40B0) --------------------------------------------------------
-double sub_4E40B0() { return *getMemFloatPtr(0x587000, 202032); }
-
-//----- (004E40C0) --------------------------------------------------------
-void sub_4E40C0(float a1) {
-	double v1; // st7
-
-	v1 = nox_xxx_gamedataGetFloat_419D40("SystemHealthCap");
-	if (a1 <= v1) {
-		*getMemFloatPtr(0x587000, 202036) = a1;
-	} else {
-		*getMemFloatPtr(0x587000, 202036) = v1;
-	}
-}
-
-//----- (004E40F0) --------------------------------------------------------
-double sub_4E40F0() { return *getMemFloatPtr(0x587000, 202036); }
 
 //----- (004E41B0) --------------------------------------------------------
 int sub_4E41B0(char* a1) {
@@ -1087,33 +1030,6 @@ int nox_xxx_unitSetHP_4E4560(nox_object_t* obj, unsigned short amount) {
 	return healthData;
 }
 
-//----- (004E46F0) --------------------------------------------------------
-void nox_xxx_unitRaise_4E46F0(nox_object_t* obj, float a2) {
-	int a1 = obj;
-	int* v2; // eax
-	int v3;  // ecx
-	int v4;  // edx
-	int v5;  // eax
-
-	if (*(float*)(a1 + 104) != a2) {
-		nox_xxx_unitNeedSync_4E44F0(a1);
-		*(float*)(a1 + 104) = a2;
-		if (*(uint32_t*)(a1 + 8) & 0x20400004) {
-			v2 = (int*)(a1 + 560);
-			v3 = 32;
-			do {
-				v4 = *v2;
-				++v2;
-				--v3;
-				*(v2 - 1) = v4 & 0xFFFFF000 | 0x400000;
-			} while (v3);
-		} else {
-			v5 = sub_4E4C90(a1, 0x40u);
-			sub_4E4500(a1, 0x400000, 64, v5);
-		}
-	}
-}
-
 //----- (004E48F0) --------------------------------------------------------
 int* nox_xxx_setUnitBuffFlags_4E48F0(int a1, int a2) {
 	char v2;     // cl
@@ -1143,9 +1059,6 @@ int* nox_xxx_setUnitBuffFlags_4E48F0(int a1, int a2) {
 	}
 	return result;
 }
-
-//----- (004E4A70) --------------------------------------------------------
-double nox_xxx_objectGetMass_4E4A70(int a1) { return *(float*)(a1 + 120); }
 
 // 4E5AB0: using guessed type void  nullsub_24(uint32_t);
 

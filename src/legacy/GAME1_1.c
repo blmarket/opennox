@@ -287,42 +287,6 @@ int sub_4196D0(void* a1p, void* a2p, int a3, int a4) {
 	return 1;
 }
 
-//----- (00419A10) --------------------------------------------------------
-double sub_419A10(float a1) {
-	*getMemFloatPtr(0x5D4594, 527672) = a1;
-	**(uint32_t**)getMemAt(0x587000, 55744) &= 0x7FFFFFFFu;
-	return *getMemFloatPtr(0x5D4594, 527672);
-}
-
-//----- (00419A30) --------------------------------------------------------
-unsigned int sub_419A30(float a1) {
-	unsigned int result; // eax
-
-	if (a1 < 0.0) {
-		return 0;
-	}
-	*getMemU32Ptr(0x5D4594, 527668) = getMemAt(0x5D4594, 527676);
-	*getMemFloatPtr(0x5D4594, 527676) = a1 + 8388608.0;
-	result = 0x7fffff & *getMemU32Ptr(0x5D4594, 527676);
-	*getMemU32Ptr(0x5D4594, 527680) = 0x7fffff & *getMemU32Ptr(0x5D4594, 527676);
-	return result;
-}
-
-//----- (00419A70) --------------------------------------------------------
-int nox_float2int(float a1) { return (int)a1; }
-
-//----- (00419A90) --------------------------------------------------------
-short nox_float2int16(float a1) { return (int)a1; }
-
-//----- (00419AB0) --------------------------------------------------------
-short nox_float2int16_abs(float a1) { return (int)fabs(a1); }
-
-//----- (00419AF0) --------------------------------------------------------
-float nox_double2float(double a1) { return (float)a1; }
-
-//----- (00419B10) --------------------------------------------------------
-int nox_double2int(double a1) { return (int)a1; }
-
 typedef struct table_55816_t {
 	const char* name;
 	unsigned int ind;
