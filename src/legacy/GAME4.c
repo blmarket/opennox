@@ -1122,28 +1122,6 @@ int nox_xxx_XFerRewardMarker_4F74D0(int* a1) {
 }
 // 4F74D0: using guessed type char var_100[256];
 
-//----- (004F79A0) --------------------------------------------------------
-void nox_xxx_playerSetCustomWP_4F79A0(int a1, int a2, int a3) {
-	int v3;    // esi
-	int v4;    // eax
-	float2 v5; // [esp+8h] [ebp-8h]
-
-	v3 = *(uint32_t*)(a1 + 748);
-	if (!(*(uint8_t*)(*(uint32_t*)(v3 + 276) + 3680) & 3)) {
-		v4 = *(uint32_t*)(v3 + 4 * *(unsigned char*)(v3 + 180) + 168);
-		if (v4) {
-			LODWORD(v5.field_0) = a2;
-			LODWORD(v5.field_4) = a3;
-			nox_xxx_unitMove_4E7010(v4, &v5);
-		} else {
-			*(uint32_t*)(v3 + 4 * *(unsigned char*)(v3 + 180) + 168) =
-				nox_xxx_newObjectByTypeID_4E3810("PlayerWaypoint");
-			nox_xxx_createAt_4DAA50(*(uint32_t*)(v3 + 4 * *(unsigned char*)(v3 + 180) + 168), a1, *(float*)&a2,
-									*(float*)&a3);
-		}
-	}
-}
-
 //----- (004F7AB0) --------------------------------------------------------
 void nox_xxx_mapFindPlayerStart_4F7AB0(float2* a1, nox_object_t* a2p) {
 	int a2 = a2p;
@@ -2369,60 +2347,6 @@ LABEL_36:
 }
 // 4FE46E: variable 'v15' is possibly undefined
 
-//----- (004FE680) --------------------------------------------------------
-void nox_xxx_spell_4FE680(nox_object_t* a1p, float a2) {
-	int a1 = a1p;
-	nox_magic_entity_t* v2; // esi
-	int v3;    // ebp
-	int v4;    // eax
-	int v5;    // ecx
-	double v6; // st7
-	double v7; // st6
-	int v8;    // eax
-	int v9;    // eax
-	nox_magic_entity_t* v10; // eax
-	nox_magic_entity_t* v11; // eax
-	nox_magic_entity_t* v12; // edi
-
-	v2 = (nox_magic_entity_t*)dword_5d4594_1569672;
-	if (dword_5d4594_1569672) {
-		v3 = a1;
-		do {
-			v4 = v2->caster;
-			if (((*(uint8_t*)(v4 + 8) & 4) != 4 || !nox_xxx_servCompareTeams_419150(v3 + 48, v4 + 48)) &&
-				(v5 = v2->caster, v6 = *(float*)(v5 + 56) - *(float*)(v3 + 56),
-				 v7 = *(float*)(v5 + 60) - *(float*)(v3 + 60), sqrt(v7 * v7 + v6 * v6) + 0.1 < a2) &&
-				nox_xxx_mapCheck_537110(v3, v2->caster)) {
-				v8 = v2->caster;
-				if ((*(uint8_t*)(v8 + 8) & 4) == 4) {
-					v9 = *(uint32_t*)(v8 + 748);
-					*(uint32_t*)(v9 + 216) = 0;
-					*(uint8_t*)(v9 + 188) = 0;
-					a1 = 15;
-					nox_xxx_netInformTextMsg_4DA0F0(*(unsigned char*)(*(uint32_t*)(v9 + 276) + 2064), 0, &a1);
-					nox_xxx_aud_501960(231, v2->caster, 0, 0);
-					nox_xxx_playerSetState_4FA020((uint32_t*)v2->caster, 13);
-				}
-				v10 = v2->next;
-				if (v10) {
-					v10->prev = v2->prev;
-				}
-				v11 = v2->prev;
-				if (v11) {
-					v11->next = v2->next;
-				} else {
-					dword_5d4594_1569672 = (uint32_t)v2->next;
-				}
-				v12 = v2->next;
-				nox_alloc_class_free_obj_first(nox_alloc_magicEnt_1569668, (uint64_t*)v2);
-				v2 = v12;
-			} else {
-				v2 = v2->next;
-			}
-		} while (v2);
-	}
-}
-
 //----- (004FF380) --------------------------------------------------------
 void nox_xxx_buffApplyTo_4FF380(nox_object_t* unit, int buff, short dur, char power) {
 	int a1 = unit;
@@ -2552,20 +2476,6 @@ void nox_xxx_updateUnitBuffs_4FF620(nox_object_t* a1p) {
 			*(float*)(a1 + 544) = *(float*)(a1 + 544) * 1.25;
 		}
 	}
-}
-
-//----- (00500770) --------------------------------------------------------
-double sub_500770(char* a1) {
-	char* v1;      // eax
-	double result; // st7
-
-	v1 = nox_xxx_scriptGetJournal_5005E0(a1);
-	if (v1) {
-		result = *(float*)&((nox_journalQuest_t*)v1)->value;
-	} else {
-		result = 0.0;
-	}
-	return result;
 }
 
 //----- (00500C70) --------------------------------------------------------
@@ -3062,68 +2972,6 @@ void nox_xxx_netUpdateRemotePlr_501CA0(nox_object_t* a1p) {
 	nox_xxx_netUpdateRemotePlr_501CA0_B(a1, v2, v18);
 }
 
-//----- (00502670) --------------------------------------------------------
-void nox_server_scriptExecuteFnForEachGroupObj_502670(unsigned char* groupPtr, int expectedType, void (*a3)(int, int),
-													  int a4) {
-	int* i;             // esi
-	int v5;             // eax
-	int* j;             // esi
-	uint32_t* v7;       // eax
-	int* k;             // esi
-	int v9;             // eax
-	int* l;             // esi
-	unsigned char* v11; // eax
-
-	if (!groupPtr) {
-		return;
-	}
-	switch (*groupPtr) {
-	case 0u:
-		if (expectedType != 0) {
-			break;
-		}
-		for (i = (int*)*((uint32_t*)groupPtr + 21); i; i = (int*)i[2]) {
-			v5 = nox_xxx_netGetUnitByExtent_4ED020(*i);
-			if (v5) {
-				a3(v5, a4);
-			}
-		}
-		break;
-	case 1u:
-		if (expectedType != 1) {
-			break;
-		}
-		for (j = (int*)*((uint32_t*)groupPtr + 21); j; j = (int*)j[2]) {
-			v7 = nox_server_getWaypointById_579C40(*j);
-			if (v7) {
-				a3((int)v7, a4);
-			}
-		}
-		break;
-	case 2u:
-		if (expectedType != 2) {
-			break;
-		}
-		for (k = (int*)*((uint32_t*)groupPtr + 21); k; k = (int*)k[2]) {
-			v9 = nox_server_getWallAtGrid_410580(*k, k[1]);
-			if (v9) {
-				a3(v9, a4);
-			}
-		}
-		// fallthrough
-	case 3u:
-		for (l = (int*)*((uint32_t*)groupPtr + 21); l; l = (int*)l[2]) {
-			v11 = (unsigned char*)nox_server_scriptGetGroup_57C0A0(*l);
-			if (v11) {
-				nox_server_scriptExecuteFnForEachGroupObj_502670(v11, expectedType, a3, a4);
-			}
-		}
-		break;
-	default:
-		break;
-	}
-}
-
 //----- (00502B10) --------------------------------------------------------
 int sub_502B10() {
 	int result;   // eax
@@ -3201,30 +3049,6 @@ int sub_502D70(int a1) {
 	}
 	dword_5d4594_3835396 = a1;
 	return nox_xxx_mapgenSaveMap_503830(a1) == 0;
-}
-
-//----- (00502E70) --------------------------------------------------------
-double sub_502E70(int a1) {
-	double result; // st7
-
-	if (a1 < 0 || a1 >= *(int*)&dword_5d4594_1599596) {
-		result = -1.0;
-	} else {
-		result = ((nox_mapgen_prefabIndex_t*)dword_5d4594_1599576)[a1].field_64;
-	}
-	return result;
-}
-
-//----- (00502EA0) --------------------------------------------------------
-double sub_502EA0(int a1) {
-	double result; // st7
-
-	if (a1 < 0 || a1 >= *(int*)&dword_5d4594_1599596) {
-		result = -1.0;
-	} else {
-		result = ((nox_mapgen_prefabIndex_t*)dword_5d4594_1599576)[a1].field_68;
-	}
-	return result;
 }
 
 //----- (00503830) --------------------------------------------------------
@@ -3446,25 +3270,6 @@ int sub_503B30(float2* a1) {
 		}
 	}
 	return result;
-}
-
-//----- (00503EC0) --------------------------------------------------------
-int sub_503EC0(int a1, float* a2) {
-	float2 a1a; // [esp+0h] [ebp-18h]
-	float2 v4;  // [esp+8h] [ebp-10h]
-	float2 a2a; // [esp+10h] [ebp-8h]
-
-	if (dword_5d4594_1599480 != dword_5d4594_3835396 || *(int*)&dword_5d4594_1599480 == -1 ||
-		dword_5d4594_1599476 == 1) {
-		return 0;
-	}
-	a1a.field_0 = (double)*getMemIntPtr(0x5D4594, 1599508);
-	a1a.field_4 = (double)*getMemIntPtr(0x5D4594, 1599512);
-	sub_4D3E30(&a1a, &a2a);
-	sub_4D3E30((float2*)(a1 + 56), &v4);
-	*a2 = v4.field_0 - a2a.field_0;
-	a2[1] = v4.field_4 - a2a.field_4;
-	return 1;
 }
 
 //----- (005040A0) --------------------------------------------------------
@@ -3692,27 +3497,6 @@ int sub_504560(int a1, int a2) {
 			((nox_waypoint_t*)v2->value)->pos.field_4 = v5 + ((nox_waypoint_t*)v2->value)->pos.field_4;
 			sub_579E90(v2->value);
 			v2 = v2->next;
-		} while (v2);
-	}
-	return 1;
-}
-
-//----- (00504910) --------------------------------------------------------
-int sub_504910(int a1, int a2) {
-	int* v2;  // esi
-	float v4; // [esp+8h] [ebp+4h]
-	float v5; // [esp+Ch] [ebp+8h]
-
-	v2 = dword_5d4594_1599540;
-	if (dword_5d4594_1599540) {
-		v4 = (double)a1;
-		v5 = (double)a2;
-		do {
-			*(float*)(*v2 + 56) = v4 + *(float*)(*v2 + 56);
-			*(float*)(*v2 + 60) = v5 + *(float*)(*v2 + 60);
-			nox_xxx_createAt_4DAA50(*v2, 0, *(float*)(*v2 + 56), *(float*)(*v2 + 60));
-			*(uint32_t*)(*v2 + 16) |= 0x80000000;
-			v2 = (int*)v2[1];
 		} while (v2);
 	}
 	return 1;

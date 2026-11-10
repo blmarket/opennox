@@ -87,15 +87,6 @@ int nox_xxx_math_509ED0(float2* a1) {
 	return result;
 }
 
-//----- (00509F20) --------------------------------------------------------
-void nox_xxx_utilNormalizeVector_509F20(float2* a1) {
-	double v1; // st7
-
-	v1 = nox_double2float(sqrt(a1->field_0 * a1->field_0 + a1->field_4 * a1->field_4));
-	a1->field_0 = a1->field_0 / v1;
-	a1->field_4 = a1->field_4 / v1;
-}
-
 // 50A06B: variable 'v4' is possibly undefined
 
 //----- (0050A3D0) --------------------------------------------------------
@@ -180,56 +171,6 @@ int nox_xxx_monsterCallDieFn_50A3D0(uint32_t* a1) {
 		}
 	}
 	return result;
-}
-
-//----- (0050A850) --------------------------------------------------------
-char nox_xxx_updateNPCAnimData_50A850(nox_object_t* a1p) {
-	int a1 = a1p;
-	uint8_t* v1;       // esi
-	unsigned char* v2; // eax
-	unsigned char v3;  // cl
-	unsigned char v4;  // cl
-	unsigned char v5;  // dl
-	unsigned char v6;  // cl
-
-	v1 = *(uint8_t**)(a1 + 748);
-	if (*(uint8_t*)(a1 + 12) & 0x10) {
-		v2 = *(unsigned char**)&v1[24 * (char)v1[544] + 552];
-		if (v2 == (unsigned char*)16 || v2 == (unsigned char*)17) {
-			v1[483] = 0;
-			return (char)v2;
-		}
-	}
-	LOBYTE(v2) = v1[483];
-	if (!(uint8_t)v2) {
-		v2 = nox_xxx_unitNPCActionToAnim_533D00(a1);
-		if (v2) {
-			v1[480] = v2[9];
-			if (!v2[9]) {
-				v1[483] = 1;
-				return (char)v2;
-			}
-			v3 = v1[482] + 1;
-			v1[482] = v3;
-			if (v3 >= v2[10] + 1) {
-				v4 = v1[481];
-				v1[482] = 0;
-				v1[481] = ++v4;
-				v5 = v4;
-				v6 = v2[9];
-				if (v5 >= v6) {
-					if (*((uint32_t*)v2 + 3)) {
-						v1[481] = 0;
-						return (char)v2;
-					}
-					v1[481] = v6 - 1;
-					v1[483] = 1;
-					return (char)v2;
-				}
-			}
-		}
-	}
-	return (char)v2;
 }
 
 //----- (0050D2A0) --------------------------------------------------------
@@ -454,36 +395,6 @@ int nox_xxx_creatureSetMovePath_50D5A0(int a1) {
 		return 1;
 	}
 	return 0;
-}
-
-//----- (0050D8D0) --------------------------------------------------------
-void sub_50D8D0() {
-	nox_spawn_t* v0; // edi
-	nox_spawn_t* v1; // ebp
-	int v2;  // ebx
-	int v3;  // esi
-	int v4;  // eax
-
-	v0 = *(nox_spawn_t**)&dword_5d4594_2386212;
-	if (dword_5d4594_2386212) {
-		do {
-			v1 = v0->next;
-			v2 = 1;
-			v3 = nox_xxx_getFirstPlayerUnit_4DA7C0();
-			while (v3) {
-				v4 = *(uint32_t*)(v3 + 748);
-				if (*(uint32_t*)(*(uint32_t*)(v4 + 276) + 4792) == 1 && !*(uint32_t*)(v4 + 312) &&
-					nox_xxx_calcDistance_4E6C00(v3, v0->obj) < 700.0) {
-					v2 = 0;
-				}
-				v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3);
-			}
-			if (v2 == 1) {
-				nox_xxx_delayedDeleteObject_4E5CC0(v0->obj);
-			}
-			v0 = v1;
-		} while (v1);
-	}
 }
 
 //----- (0050D960) --------------------------------------------------------
@@ -746,28 +657,6 @@ int sub_50DE80(int a1, float* a2) {
 		}
 	}
 	return 0;
-}
-
-//----- (0050DFB0) --------------------------------------------------------
-void sub_50DFB0(float* a1, int a2) {
-	float v2;  // ecx
-	float v3;  // eax
-	float v4;  // ecx
-	float4 v5; // [esp+4h] [ebp-10h]
-
-	if ((uint8_t)a1[2] & 2 && !((uint32_t)a1[4] & 0x20) &&
-		(((uint32_t)a1[4] & 0x8000) != 0x8000 || nox_xxx_unitIsZombie_534A40((int)a1))) {
-		v2 = *(float*)(a2 + 56);
-		v3 = a1[14];
-		v5.field_4 = *(float*)(a2 + 60);
-		v5.field_0 = v2;
-		v4 = a1[15];
-		v5.field_8 = v3;
-		v5.field_C = v4;
-		if (nox_xxx_mapTraceRay_535250(&v5, 0, 0, 69) == 1) {
-			++*getMemU32Ptr(0x5D4594, 2386208);
-		}
-	}
 }
 
 //----- (0050E3D0) --------------------------------------------------------
@@ -1676,30 +1565,6 @@ signed int nox_xxx_updateSentryGlobe_510E60(int a1) {
 	return result;
 }
 
-//----- (00511020) --------------------------------------------------------
-void nox_xxx_sentry_511020(int a1, int a2) {
-	int v2; // eax
-	double v3;
-	int v6;    // eax
-	int v7;    // [esp-Ch] [ebp-20h]
-	float2 a3; // [esp+Ch] [ebp-8h]
-
-	v2 = *(uint32_t*)(a1 + 16);
-	if (!(v2 & 0x41) &&
-		(!(v2 & 0x10) || nox_common_gameFlags_check_40A5C0(4096) && *(uint8_t*)(a1 + 8) & 2 &&
-							 (*(uint32_t*)(a1 + 16) & 0x8000) != 0x8000) &&
-		*(uint32_t*)(a1 + 556) && nox_xxx_mathPointOnTheLine_57C8A0(*(float4**)(a2 + 4), (float2*)(a1 + 56), &a3)) {
-		v3 = *(float*)(a1 + 60) - a3.field_4;
-		if (*(float*)(a1 + 176) * *(float*)(a1 + 176) >
-			v3 * v3 + (*(float*)(a1 + 56) - a3.field_0) * (*(float*)(a1 + 56) - a3.field_0)) {
-			v7 = *(uint32_t*)a2;
-			v6 = nox_xxx_findParentChainPlayer_4EC580(*(uint32_t*)a2);
-			(*(void (**)(int, int, int, int, int))(a1 + 716))(a1, v6, v7, 500, 16);
-			nox_xxx_aud_501960(298, a1, 0, 0);
-		}
-	}
-}
-
 //----- (00511100) --------------------------------------------------------
 void sub_511100(int a1) {
 	int v1;    // edi
@@ -1747,26 +1612,6 @@ void sub_511100(int a1) {
 			**(uint32_t**)(v3 + 748) = *(uint32_t*)(*(uint32_t*)(v3 + 748) + 4);
 		}
 	}
-}
-
-//----- (00511250) --------------------------------------------------------
-int sub_511250(int a1, float* a2) {
-	short v2;   // ax
-	float v3;   // ecx
-	short v4;   // ax
-	float v5;   // edx
-	char v7[9]; // [esp+4h] [ebp-Ch]
-
-	v7[0] = -107;
-	v2 = sub_419A30(a2[14]);
-	v3 = a2[15];
-	*(uint16_t*)&v7[1] = v2;
-	v4 = sub_419A30(v3);
-	v5 = a2[39];
-	*(uint16_t*)&v7[3] = v4;
-	*(uint16_t*)&v7[5] = sub_419A30(v5);
-	*(uint16_t*)&v7[7] = sub_419A30(a2[40]);
-	return nox_netlist_addToMsgListCli_40EBC0(a1, 1, v7, 9);
 }
 
 //----- (005118A0) --------------------------------------------------------
@@ -1865,30 +1710,6 @@ int nox_xxx_updateObjectsVelocity_5118A0(float step) {
 			}
 		}
 		result = sub_537750(j);
-	}
-	return result;
-}
-
-//----- (005125A0) --------------------------------------------------------
-float* nox_xxx_monsterLookAt_5125A0(nox_object_t* obj, int a2) {
-	int a1 = obj;
-	float* result; // eax
-	int v3;        // edx
-	float v4;      // [esp+0h] [ebp-8h]
-	float v5;      // [esp+4h] [ebp-4h]
-
-	result = (float*)nox_xxx_mathDirection4ToAngle_509E90(a2);
-	if (*(uint8_t*)(a1 + 8) & 2) {
-		v3 = *(uint32_t*)(a1 + 16);
-		if ((v3 & 0x8000) == 0) {
-			v4 = *getMemFloatPtr(0x587000, 194136 + 8 * (uint32_t)result) * 10.0 + *(float*)(a1 + 56);
-			v5 = *getMemFloatPtr(0x587000, 194140 + 8 * (uint32_t)result) * 10.0 + *(float*)(a1 + 60);
-			result = (float*)nox_xxx_monsterPushAction_50A260(a1, 25);
-			if (result) {
-				result[1] = v4;
-				result[2] = v5;
-			}
-		}
 	}
 	return result;
 }
@@ -2243,79 +2064,6 @@ void sub_5180B0(int a1, int a2) {
 			(*(void (**)(int, uint32_t))(a2 + 8))(a1, *(uint32_t*)(a2 + 12));
 		}
 	}
-}
-
-//----- (005187E0) --------------------------------------------------------
-int nox_xxx_netSendPhantomPlrMb_5187E0(int a1, int a2) {
-	short v2;     // ax
-	float v3;     // ecx
-	short v4;     // ax
-	float v5;     // edx
-	int v6;       // eax
-	char v7;      // al
-	int2 a2a;     // [esp+4h] [ebp-14h]
-	char v10[11]; // [esp+Ch] [ebp-Ch]
-
-	v10[0] = 48;
-	*(uint16_t*)&v10[3] = *(uint16_t*)(a2 + 4);
-	v2 = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a2);
-	v3 = *(float*)(a2 + 56);
-	*(uint16_t*)&v10[1] = v2;
-	v4 = nox_float2int(v3);
-	v5 = *(float*)(a2 + 60);
-	*(uint16_t*)&v10[5] = v4;
-	v6 = nox_float2int(v5);
-	*(uint16_t*)&v10[7] = v6;
-	if (*(uint8_t*)(a2 + 8) & 1 && *(uint8_t*)(a2 + 12) & 0x30) {
-		LOWORD(v6) = *(uint16_t*)(a2 + 124);
-		v10[10] = v6 >> 3;
-	} else {
-		v10[10] = -1;
-	}
-	nox_xxx_xferIndexedDirection_509E20(*(short*)(a2 + 124), &a2a);
-	if ((unsigned char)(LOBYTE(a2a.field_0) + 3 * LOBYTE(a2a.field_4) + 4) <= 3u) {
-		v7 = LOBYTE(a2a.field_0) + 3 * LOBYTE(a2a.field_4) + 4;
-	} else {
-		v7 = LOBYTE(a2a.field_0) + 3 * LOBYTE(a2a.field_4) + 3;
-	}
-	v10[9] = 16 * v7;
-	return nox_netlist_addToMsgListSrv_40EF40(a1, v10, 11);
-}
-
-//----- (005188A0) --------------------------------------------------------
-int nox_xxx_netSendSimpleObj_5188A0(int a1, int a2) {
-	short* v2; // eax
-	int v3;    // ebx
-	short v4;  // ax
-	short v5;  // cx
-	short v6;  // dx
-	short v7;  // ax
-	float v8;  // ecx
-	char v10[9];
-
-	if (*(uint32_t*)(a2 + 8) & 0x20000) {
-		v2 = *(short**)(a2 + 556);
-		if (v2) {
-			v3 = *(uint32_t*)(a2 + 748);
-			if ((unsigned int)(gameFrame() - *(uint32_t*)(a2 + 536)) > 2) {
-				v4 = *v2;
-				v5 = *(uint16_t*)(v3 + 2 * a1 + 96);
-				if (v4 != v5) {
-					nox_xxx_netReportHealthDelta_4D8760(a1, *(uint32_t*)(a2 + 36), v4 - v5);
-					*(uint16_t*)(v3 + 2 * a1 + 96) = **(uint16_t**)(a2 + 556);
-				}
-			}
-		}
-	}
-	v6 = *(uint16_t*)(a2 + 4);
-	v10[0] = 47;
-	*(uint16_t*)&v10[3] = v6;
-	*(uint16_t*)&v10[1] = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a2);
-	v7 = nox_float2int(*(float*)(a2 + 56));
-	v8 = *(float*)(a2 + 60);
-	*(uint16_t*)&v10[5] = v7;
-	*(uint16_t*)&v10[7] = nox_float2int(v8);
-	return nox_netlist_addToMsgListSrv_40EF40(a1, v10, 9);
 }
 
 //----- (00518960) --------------------------------------------------------
@@ -2785,31 +2533,6 @@ void nox_xxx_spawnNecroQuest_51A7A0(int* a1) {
 			nox_xxx_objectFreeMem_4E38A0((int)v7);
 		}
 	}
-}
-
-//----- (0051B810) --------------------------------------------------------
-void sub_51B810(nox_object_t* a1p) {
-	int a1 = a1p;
-	float* v1; // eax
-	double v2; // st7
-	int v3;    // edx
-	double v4; // st7
-	int v6;    // [esp-4h] [ebp-4h]
-	float v7;  // [esp+4h] [ebp+4h]
-
-	v1 = (float*)a1;
-	v6 = a1;
-	v2 = *(float*)(a1 + 88) + *(float*)(a1 + 80);
-	v3 = *(uint32_t*)(a1 + 68);
-	*(uint32_t*)(a1 + 56) = *(uint32_t*)(a1 + 64);
-	*(uint32_t*)(a1 + 60) = v3;
-	v4 = v2 * *(float*)(a1 + 112);
-	*(float*)(a1 + 80) = v4;
-	v7 = (v1[23] + v1[21]) * v1[28];
-	v1[21] = v7;
-	v1[16] = v4 + v1[16];
-	v1[17] = v7 + v1[17];
-	nox_xxx_objectUnkUpdateCoords_4E7290(v6);
 }
 
 //----- (0051B870) --------------------------------------------------------

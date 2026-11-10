@@ -222,7 +222,7 @@ func Nox_xxx_monsterMainAIFn_547210(a1 *server.Object) {
 	C.nox_xxx_monsterMainAIFn_547210(asObjectC(a1))
 }
 func Nox_xxx_updateNPCAnimData_50A850(a1 *server.Object) {
-	C.nox_xxx_updateNPCAnimData_50A850(asObjectC(a1))
+	nox_xxx_updateNPCAnimData_50A850(asObjectC(a1))
 }
 func Nox_xxx_monsterPolygonEnter_421FF0(a1 *server.Object) {
 	C.nox_xxx_monsterPolygonEnter_421FF0(asObjectC(a1))

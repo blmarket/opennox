@@ -18,7 +18,7 @@ func Nox_xxx_updateFallLogic_51B870(a1 *server.Object) {
 	C.nox_xxx_updateFallLogic_51B870(asObjectC(a1))
 }
 func Sub_51B810(a1 *server.Object) {
-	C.sub_51B810(asObjectC(a1))
+	sub_51B810(asObjectC(a1))
 }
 func Sub_537770(a1 *server.Object) {
 	C.sub_537770(asObjectC(a1))

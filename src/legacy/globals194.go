@@ -3,8 +3,6 @@ package legacy
 /*
 #include "defs.h"
 int sub_515C80(int a1, uint8_t* a2);
-void nox_server_scriptExecuteFnForEachGroupObj_502670(unsigned char* groupPtr, int expectedType, void (*a3)(int, int),
-													  int a4);
 */
 import "C"
 import (
@@ -46,7 +44,7 @@ func nox_script_SetRoamFlagGroup_515CB0() C.int {
 	defer free()
 	*v4 = v0
 	g := nox_server_scriptGetGroup_57C0A0(v1)
-	C.nox_server_scriptExecuteFnForEachGroupObj_502670((*C.uchar)(g), 0, (*[0]byte)(unsafe.Pointer(C.sub_515C80)),
+	nox_server_scriptExecuteFnForEachGroupObj_502670((*C.uchar)(g), 0, nox_group_fn_t(unsafe.Pointer(C.sub_515C80)),
 		C.int(uintptr(unsafe.Pointer(v4))))
 	return 0
 }

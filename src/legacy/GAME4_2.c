@@ -1861,28 +1861,6 @@ nox_mapgen_prefab_t* sub_520CE0(int a1, FILE* a2) {
 	return result;
 }
 
-//----- (00520DF0) --------------------------------------------------------
-long long nox_xxx_mapGenRoundFloatToPtr_520DF0(float2* a1, uint32_t* a2) {
-	double v2;        // st7
-	double v3;        // st7
-	long long result; // rax
-
-	if (a1->field_0 >= 0.0) {
-		v2 = 0.5;
-	} else {
-		v2 = -0.5;
-	}
-	*a2 = (long long)(a1->field_0 * 0.030743772 + v2);
-	if (a1->field_4 >= 0.0) {
-		v3 = 0.5;
-	} else {
-		v3 = -0.5;
-	}
-	result = (long long)(a1->field_4 * 0.030743772 + v3);
-	a2[1] = result;
-	return result;
-}
-
 //----- (00521100) --------------------------------------------------------
 int sub_521100(nox_mapgen_room_t* a1) {
 	int result;                // eax
@@ -2149,22 +2127,6 @@ int sub_521820(int a1, nox_mapgen_room_t* a2) {
 	if (result) {
 		result = sub_521200(a2) == 0;
 	}
-	return result;
-}
-
-//----- (00521850) --------------------------------------------------------
-int nox_xxx_mapGenUpdateRoomRect_521850(nox_mapgen_room_t* a1) {
-	int result; // eax
-	double v2;  // st7
-	int v3;     // edx
-
-	result = (int)a1;
-	v2 = a1->size.field_0 + a1->pos.field_0;
-	v3 = *(uint32_t*)&a1->pos.field_4;
-	*(uint32_t*)&a1->rect.field_0 = *(uint32_t*)&a1->pos.field_0;
-	*(uint32_t*)&a1->rect.field_4 = v3;
-	a1->rect.field_8 = v2;
-	a1->rect.field_C = a1->size.field_4 + a1->pos.field_4;
 	return result;
 }
 

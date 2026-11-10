@@ -1,0 +1,445 @@
+package legacy
+
+/*
+#include "defs.h"
+#include "GAME3_2.h"
+#include "GAME3_3.h"
+#include "GAME4.h"
+#include "GAME4_1.h"
+#include "GAME4_2.h"
+extern void* nox_alloc_magicEnt_1569668;
+extern uint32_t dword_5d4594_1569672;
+extern uint32_t dword_5d4594_1599476;
+extern uint32_t dword_5d4594_1599480;
+extern void* dword_5d4594_1599540;
+extern uint32_t dword_5d4594_1599576;
+extern uint32_t dword_5d4594_1599596;
+extern uint32_t dword_5d4594_2386212;
+extern uint32_t dword_5d4594_3835396;
+*/
+import "C"
+import (
+	"math"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
+
+// Functions of player custom waypoints, magic entity spells, journal quest values, script group
+// callbacks, mapgen prefabs and objects, vector normalization, NPC animations, monster spawns and
+// onscreen counts, sentries, monster look-at, phantom player and simple object net sends, object
+// velocities, and room coordinate rounding and rects, ported to Go.
+
+//export nox_xxx_playerSetCustomWP_4F79A0
+func nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3 C.int) {
+	p1 := intPtr(a1)
+	v3 := ldPtr(p1, 748)
+	if ldU8(ldPtr(v3, 276), 3680)&3 == 0 {
+		off := 168 + 4*int(ldU8(v3, 180))
+		v4 := ldPtr(v3, off)
+		if v4 != nil {
+			v5 := C.float2{
+				field_0: C.float(math.Float32frombits(uint32(a2))),
+				field_4: C.float(math.Float32frombits(uint32(a3))),
+			}
+			nox_xxx_unitMove_4E7010((*nox_object_t)(v4), &v5)
+		} else {
+			nw := nox_xxx_newObjectByTypeID_4E3810(internCStr("PlayerWaypoint"))
+			stU32(v3, off, uint32(uintptr(unsafe.Pointer(nw))))
+			nox_xxx_createAt_4DAA50((*nox_object_t)(ldPtr(v3, off)), (*nox_object_t)(p1),
+				C.float(math.Float32frombits(uint32(a2))), C.float(math.Float32frombits(uint32(a3))))
+		}
+	}
+}
+
+//export nox_xxx_spell_4FE680
+func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
+	v3 := unsafe.Pointer(a1p)
+	for v2 := (*C.nox_magic_entity_t)(intPtr(C.int(C.dword_5d4594_1569672))); v2 != nil; {
+		v4 := intPtr(C.int(v2.caster))
+		v6 := float64(*(*float32)(unsafe.Add(v4, 56))) - float64(*(*float32)(unsafe.Add(v3, 56)))
+		v7 := float64(*(*float32)(unsafe.Add(v4, 60))) - float64(*(*float32)(unsafe.Add(v3, 60)))
+		if (ldU8(v4, 8)&4 != 4 || nox_xxx_servCompareTeams_419150(C.int(uintptr(v3)+48), C.int(v2.caster)+48) == 0) &&
+			math.Sqrt(v7*v7+v6*v6)+0.1 < float64(a2) &&
+			nox_xxx_mapCheck_537110((*nox_object_t)(v3), (*nox_object_t)(intPtr(C.int(v2.caster)))) != 0 {
+			v8 := intPtr(C.int(v2.caster))
+			if ldU8(v8, 8)&4 == 4 {
+				v9 := ldPtr(v8, 748)
+				stU32(v9, 216, 0)
+				stU8(v9, 188, 0)
+				msg := C.int(15)
+				nox_xxx_netInformTextMsg_4DA0F0(C.int(ldU8(ldPtr(v9, 276), 2064)), 0, &msg)
+				nox_xxx_aud_501960(231, (*nox_object_t)(intPtr(C.int(v2.caster))), 0, 0)
+				nox_xxx_playerSetState_4FA020((*nox_object_t)(intPtr(C.int(v2.caster))), 13)
+			}
+			v10 := v2.next
+			if v10 != nil {
+				v10.prev = v2.prev
+			}
+			v11 := v2.prev
+			if v11 != nil {
+				v11.next = v2.next
+			} else {
+				C.dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(v2.next)))
+			}
+			v12 := v2.next
+			nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668), unsafe.Pointer(v2))
+			v2 = v12
+		} else {
+			v2 = v2.next
+		}
+	}
+}
+
+//export sub_500770
+func sub_500770(a1 *C.char) C.double {
+	v1 := unsafe.Pointer(nox_xxx_scriptGetJournal_5005E0(a1))
+	if v1 != nil {
+		return C.double(*(*float32)(unsafe.Add(v1, 136)))
+	}
+	return 0.0
+}
+
+type nox_group_fn_t = C.nox_group_fn_t
+
+//export nox_server_scriptExecuteFnForEachGroupObj_502670
+func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *C.uchar, expectedType C.int, a3 C.nox_group_fn_t, a4 C.int) {
+	if groupPtr == nil {
+		return
+	}
+	gp := unsafe.Pointer(groupPtr)
+	switch ldU8(gp, 0) {
+	case 0:
+		if expectedType != 0 {
+			break
+		}
+		for i := ldPtr(gp, 84); i != nil; i = ldPtr(i, 8) {
+			if v5 := nox_xxx_netGetUnitByExtent_4ED020(C.int(ldU32(i, 0))); v5 != 0 {
+				ccall.CallVoidInt2(unsafe.Pointer(a3), int(v5), int(a4))
+			}
+		}
+	case 1:
+		if expectedType != 1 {
+			break
+		}
+		for j := ldPtr(gp, 84); j != nil; j = ldPtr(j, 8) {
+			if v7 := nox_server_getWaypointById_579C40(int(ldU32(j, 0))); v7 != nil {
+				ccall.CallVoidInt2(unsafe.Pointer(a3), int(uintptr(unsafe.Pointer(v7))), int(a4))
+			}
+		}
+	case 2:
+		if expectedType != 2 {
+			break
+		}
+		for k := ldPtr(gp, 84); k != nil; k = ldPtr(k, 8) {
+			if v9 := nox_server_getWallAtGrid_410580(int(ldU32(k, 0)), int(ldU32(k, 4))); v9 != nil {
+				ccall.CallVoidInt2(unsafe.Pointer(a3), int(uintptr(v9)), int(a4))
+			}
+		}
+		fallthrough
+	case 3:
+		for l := ldPtr(gp, 84); l != nil; l = ldPtr(l, 8) {
+			if v11 := nox_server_scriptGetGroup_57C0A0(int(ldU32(l, 0))); v11 != nil {
+				nox_server_scriptExecuteFnForEachGroupObj_502670((*C.uchar)(v11), expectedType, a3, a4)
+			}
+		}
+	}
+}
+
+//export sub_502E70
+func sub_502E70(a1 C.int) C.double {
+	if int32(a1) < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
+		return -1.0
+	}
+	base := intPtr(C.int(C.dword_5d4594_1599576))
+	return C.double(*(*float32)(unsafe.Add(base, 76*int(a1)+64)))
+}
+
+//export sub_502EA0
+func sub_502EA0(a1 C.int) C.double {
+	if int32(a1) < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
+		return -1.0
+	}
+	base := intPtr(C.int(C.dword_5d4594_1599576))
+	return C.double(*(*float32)(unsafe.Add(base, 76*int(a1)+68)))
+}
+
+//export sub_503EC0
+func sub_503EC0(a1 C.int, a2 *C.float) C.int {
+	if C.dword_5d4594_1599480 != C.dword_5d4594_3835396 || int32(C.dword_5d4594_1599480) == -1 ||
+		C.dword_5d4594_1599476 == 1 {
+		return 0
+	}
+	a1a := C.float2{
+		field_0: C.float(float64(memmap.Int32(0x5D4594, 1599508))),
+		field_4: C.float(float64(memmap.Int32(0x5D4594, 1599512))),
+	}
+	var a2a, v4 C.float2
+	sub_4D3E30(&a1a, &a2a)
+	sub_4D3E30((*C.float2)(unsafe.Add(intPtr(a1), 56)), &v4)
+	out := unsafe.Slice((*float32)(unsafe.Pointer(a2)), 2)
+	out[0] = float32(float64(v4.field_0) - float64(a2a.field_0))
+	out[1] = float32(float64(v4.field_4) - float64(a2a.field_4))
+	return 1
+}
+
+//export sub_504910
+func sub_504910(a1, a2 C.int) C.int {
+	v2 := unsafe.Pointer(C.dword_5d4594_1599540)
+	if v2 != nil {
+		v4 := float32(float64(int32(a1)))
+		v5 := float32(float64(int32(a2)))
+		for v2 != nil {
+			obj := ldPtr(v2, 0)
+			nx := float32(float64(v4) + float64(*(*float32)(unsafe.Add(obj, 56))))
+			ny := float32(float64(v5) + float64(*(*float32)(unsafe.Add(obj, 60))))
+			*(*float32)(unsafe.Add(obj, 56)) = nx
+			*(*float32)(unsafe.Add(obj, 60)) = ny
+			nox_xxx_createAt_4DAA50((*nox_object_t)(obj), nil, C.float(nx), C.float(ny))
+			stU32(obj, 16, ldU32(obj, 16)|0x80000000)
+			v2 = ldPtr(v2, 4)
+		}
+	}
+	return 1
+}
+
+//export nox_xxx_utilNormalizeVector_509F20
+func nox_xxx_utilNormalizeVector_509F20(a1 *C.float2) {
+	x := float64(a1.field_0)
+	y := float64(a1.field_4)
+	v1 := float64(float32(math.Sqrt(x*x + y*y)))
+	a1.field_0 = C.float(float32(x / v1))
+	a1.field_4 = C.float(float32(y / v1))
+}
+
+//export nox_xxx_updateNPCAnimData_50A850
+func nox_xxx_updateNPCAnimData_50A850(a1p *nox_object_t) C.char {
+	p1 := unsafe.Pointer(a1p)
+	v1 := ldPtr(p1, 748)
+	if ldU8(p1, 12)&0x10 != 0 {
+		act := ldU32(v1, 552+24*int(int8(ldU8(v1, 544))))
+		if act == 16 || act == 17 {
+			stU8(v1, 483, 0)
+			return C.char(int8(act))
+		}
+	}
+	v2b := ldU8(v1, 483)
+	if v2b == 0 {
+		v2 := unsafe.Pointer(nox_xxx_unitNPCActionToAnim_533D00(C.int(uintptr(p1))))
+		v2b = uint8(uintptr(v2))
+		if v2 != nil {
+			n := ldU8(v2, 9)
+			stU8(v1, 480, n)
+			if n == 0 {
+				stU8(v1, 483, 1)
+				return C.char(int8(v2b))
+			}
+			v3 := ldU8(v1, 482) + 1
+			stU8(v1, 482, v3)
+			if int(v3) >= int(ldU8(v2, 10))+1 {
+				v4 := ldU8(v1, 481) + 1
+				stU8(v1, 482, 0)
+				stU8(v1, 481, v4)
+				v6 := ldU8(v2, 9)
+				if v4 >= v6 {
+					if ldU32(v2, 12) != 0 {
+						stU8(v1, 481, 0)
+						return C.char(int8(v2b))
+					}
+					stU8(v1, 481, v6-1)
+					stU8(v1, 483, 1)
+					return C.char(int8(v2b))
+				}
+			}
+		}
+	}
+	return C.char(int8(v2b))
+}
+
+//export sub_50D8D0
+func sub_50D8D0() {
+	for v0 := (*C.nox_spawn_t)(intPtr(C.int(C.dword_5d4594_2386212))); v0 != nil; {
+		v1 := v0.next
+		v2 := 1
+		for v3 := nox_xxx_getFirstPlayerUnit_4DA7C0(); v3 != nil; v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3) {
+			p3 := unsafe.Pointer(v3)
+			v4 := ldPtr(p3, 748)
+			if ldU32(ldPtr(v4, 276), 4792) == 1 && ldU32(v4, 312) == 0 &&
+				float64(nox_xxx_calcDistance_4E6C00(v3, v0.obj)) < 700.0 {
+				v2 = 0
+			}
+		}
+		if v2 == 1 {
+			nox_xxx_delayedDeleteObject_4E5CC0(v0.obj)
+		}
+		v0 = v1
+	}
+}
+
+//export sub_50DFB0
+func sub_50DFB0(a1 *C.float, a2 C.int) {
+	p1 := unsafe.Pointer(a1)
+	f2 := *(*float32)(unsafe.Add(p1, 8))
+	f4 := *(*float32)(unsafe.Add(p1, 16))
+	if uint8(int32(f2))&2 != 0 && uint32(f4)&0x20 == 0 &&
+		(uint32(f4)&0x8000 != 0x8000 || nox_xxx_unitIsZombie_534A40(C.int(uintptr(p1))) != 0) {
+		p2 := intPtr(a2)
+		v5 := C.float4{
+			field_0: *(*C.float)(unsafe.Add(p2, 56)),
+			field_4: *(*C.float)(unsafe.Add(p2, 60)),
+			field_8: *(*C.float)(unsafe.Add(p1, 56)),
+			field_C: *(*C.float)(unsafe.Add(p1, 60)),
+		}
+		if nox_xxx_mapTraceRay_535250(&v5, nil, nil, 69) == 1 {
+			*memmap.PtrUint32(0x5D4594, 2386208)++
+		}
+	}
+}
+
+//export nox_xxx_sentry_511020
+func nox_xxx_sentry_511020(a1, a2 C.int) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	v2 := ldU32(p1, 16)
+	if v2&0x41 == 0 &&
+		(v2&0x10 == 0 || (nox_common_gameFlags_check_40A5C0(4096) && ldU8(p1, 8)&2 != 0 && ldU32(p1, 16)&0x8000 != 0x8000)) &&
+		ldU32(p1, 556) != 0 {
+		var a3 C.float2
+		if nox_xxx_mathPointOnTheLine_57C8A0((*C.float4)(ldPtr(p2, 4)), (*C.float2)(unsafe.Add(p1, 56)), &a3) != 0 {
+			dx := float64(*(*float32)(unsafe.Add(p1, 56))) - float64(a3.field_0)
+			dy := float64(*(*float32)(unsafe.Add(p1, 60))) - float64(a3.field_4)
+			r := float64(*(*float32)(unsafe.Add(p1, 176)))
+			if r*r > dy*dy+dx*dx {
+				v7 := ldU32(p2, 0)
+				v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(C.int(v7))))
+				ccall.CallVoidInt5(ldPtr(p1, 716), int(a1), int(uintptr(unsafe.Pointer(v6))), int(v7), 500, 16)
+				nox_xxx_aud_501960(298, (*nox_object_t)(p1), 0, 0)
+			}
+		}
+	}
+}
+
+//export sub_511250
+func sub_511250(a1 C.int, a2 *C.float) C.int {
+	p2 := unsafe.Pointer(a2)
+	var v7 [9]byte
+	v7[0] = 0x95 // -107
+	*(*uint16)(unsafe.Pointer(&v7[1])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 56))))
+	*(*uint16)(unsafe.Pointer(&v7[3])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 60))))
+	*(*uint16)(unsafe.Pointer(&v7[5])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 156))))
+	*(*uint16)(unsafe.Pointer(&v7[7])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 160))))
+	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*C.uchar)(unsafe.Pointer(&v7[0])), 9))
+}
+
+//export nox_xxx_monsterLookAt_5125A0
+func nox_xxx_monsterLookAt_5125A0(obj *nox_object_t, a2 C.int) *C.float {
+	p1 := unsafe.Pointer(obj)
+	ang := uint32(nox_xxx_mathDirection4ToAngle_509E90(a2))
+	res := unsafe.Pointer(uintptr(ang))
+	if ldU8(p1, 8)&2 != 0 && ldU32(p1, 16)&0x8000 == 0 {
+		v4 := float32(float64(memmap.Float32(0x587000, uintptr(194136+8*ang)))*10.0 + float64(*(*float32)(unsafe.Add(p1, 56))))
+		v5 := float32(float64(memmap.Float32(0x587000, uintptr(194140+8*ang)))*10.0 + float64(*(*float32)(unsafe.Add(p1, 60))))
+		res = pushAction(p1, 25, "nox_xxx_monsterLookAt_5125A0")
+		if res != nil {
+			*(*float32)(unsafe.Add(res, 4)) = v4
+			*(*float32)(unsafe.Add(res, 8)) = v5
+		}
+	}
+	return (*C.float)(res)
+}
+
+//export nox_xxx_netSendPhantomPlrMb_5187E0
+func nox_xxx_netSendPhantomPlrMb_5187E0(a1, a2 C.int) C.int {
+	p2 := intPtr(a2)
+	var v10 [11]byte
+	v10[0] = 48
+	*(*uint16)(unsafe.Pointer(&v10[3])) = ldU16(p2, 4)
+	*(*uint16)(unsafe.Pointer(&v10[1])) = uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(p2)))
+	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 56)))))
+	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 60)))))
+	if ldU8(p2, 8)&1 != 0 && ldU8(p2, 12)&0x30 != 0 {
+		v10[10] = uint8(ldU16(p2, 124) >> 3)
+	} else {
+		v10[10] = 0xFF
+	}
+	var a2a C.int2
+	nox_xxx_xferIndexedDirection_509E20(C.int(int16(ldU16(p2, 124))), &a2a)
+	d := uint8(a2a.field_0) + 3*uint8(a2a.field_4) + 4
+	var v7 uint8
+	if d <= 3 {
+		v7 = d
+	} else {
+		v7 = d - 1
+	}
+	v10[9] = 16 * v7
+	return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 11))))
+}
+
+//export nox_xxx_netSendSimpleObj_5188A0
+func nox_xxx_netSendSimpleObj_5188A0(a1, a2 C.int) C.int {
+	p2 := intPtr(a2)
+	if ldU32(p2, 8)&0x20000 != 0 {
+		if v2 := ldPtr(p2, 556); v2 != nil {
+			v3 := ldPtr(p2, 748)
+			if gameFrame()-ldU32(p2, 536) > 2 {
+				v4 := int16(ldU16(v2, 0))
+				v5 := int16(ldU16(v3, 96+2*int(a1)))
+				if v4 != v5 {
+					nox_xxx_netReportHealthDelta_4D8760(a1, C.short(ldU32(p2, 36)), C.short(v4-v5))
+					stU16(v3, 96+2*int(a1), ldU16(ldPtr(p2, 556), 0))
+				}
+			}
+		}
+	}
+	var v10 [9]byte
+	v10[0] = 47
+	*(*uint16)(unsafe.Pointer(&v10[3])) = ldU16(p2, 4)
+	*(*uint16)(unsafe.Pointer(&v10[1])) = uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(p2)))
+	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 56)))))
+	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 60)))))
+	return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 9))))
+}
+
+//export sub_51B810
+func sub_51B810(a1p *nox_object_t) {
+	p1 := unsafe.Pointer(a1p)
+	v2 := float64(*(*float32)(unsafe.Add(p1, 88))) + float64(*(*float32)(unsafe.Add(p1, 80)))
+	v3 := ldU32(p1, 68)
+	stU32(p1, 56, ldU32(p1, 64))
+	stU32(p1, 60, v3)
+	v4 := v2 * float64(*(*float32)(unsafe.Add(p1, 112)))
+	*(*float32)(unsafe.Add(p1, 80)) = float32(v4)
+	v7 := float32((float64(*(*float32)(unsafe.Add(p1, 92))) + float64(*(*float32)(unsafe.Add(p1, 84)))) * float64(*(*float32)(unsafe.Add(p1, 112))))
+	*(*float32)(unsafe.Add(p1, 84)) = v7
+	*(*float32)(unsafe.Add(p1, 64)) = float32(v4 + float64(*(*float32)(unsafe.Add(p1, 64))))
+	*(*float32)(unsafe.Add(p1, 68)) = float32(float64(v7) + float64(*(*float32)(unsafe.Add(p1, 68))))
+	nox_xxx_objectUnkUpdateCoords_4E7290((*nox_object_t)(p1))
+}
+
+//export nox_xxx_mapGenRoundFloatToPtr_520DF0
+func nox_xxx_mapGenRoundFloatToPtr_520DF0(a1 *C.float2, a2 *C.uint32_t) C.longlong {
+	v2 := 0.5
+	if float64(a1.field_0) < 0.0 {
+		v2 = -0.5
+	}
+	out := unsafe.Slice((*uint32)(unsafe.Pointer(a2)), 2)
+	out[0] = uint32(int64(float64(a1.field_0)*0.030743772 + v2))
+	v3 := 0.5
+	if float64(a1.field_4) < 0.0 {
+		v3 = -0.5
+	}
+	res := int64(float64(a1.field_4)*0.030743772 + v3)
+	out[1] = uint32(res)
+	return C.longlong(res)
+}
+
+//export nox_xxx_mapGenUpdateRoomRect_521850
+func nox_xxx_mapGenUpdateRoomRect_521850(a1 *C.nox_mapgen_room_t) C.int {
+	v2 := float32(float64(a1.size.field_0) + float64(a1.pos.field_0))
+	a1.rect.field_0 = a1.pos.field_0
+	a1.rect.field_4 = a1.pos.field_4
+	a1.rect.field_8 = C.float(v2)
+	a1.rect.field_C = C.float(float32(float64(a1.size.field_4) + float64(a1.pos.field_4)))
+	return C.int(uintptr(unsafe.Pointer(a1)))
+}
