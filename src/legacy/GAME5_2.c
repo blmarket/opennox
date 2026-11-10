@@ -115,9 +115,6 @@ int sub_56F1C0() {
 	return result;
 }
 
-//----- (0056F240) --------------------------------------------------------
-int nox_xxx_protect_56F240() { return sub_56FF80(1, -1); }
-
 // 560840: using guessed type void  nullsub_31(uint32_t);
 
 // 560840: using guessed type void  nullsub_31(uint32_t);
@@ -1157,5 +1154,3 @@ int sub_57F2A0(float2* a1, int a2, int a3) {
 	}
 	return result;
 }
-
-int nox_xxx_j_inventoryNameSignInit_467460(void) { return nox_xxx_inventoryNameSignInit_4671E0(); }
