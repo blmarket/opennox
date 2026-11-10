@@ -424,7 +424,7 @@ func Nox_xxx_buffApplyTo_4FF380(a1 *server.Object, a2 server.EnchantID, dur int,
 	C.nox_xxx_buffApplyTo_4FF380(asObjectC(a1), C.int(a2), C.short(dur), C.char(power))
 }
 func Nox_xxx_spellBuffOff_4FF5B0(a1 *server.Object, a2 server.EnchantID) {
-	C.nox_xxx_spellBuffOff_4FF5B0(asObjectC(a1), C.int(a2))
+	nox_xxx_spellBuffOff_4FF5B0(asObjectC(a1), C.int(a2))
 }
 func Nox_xxx_unitRaise_4E46F0(a1 *server.Object, a2 float32) {
 	nox_xxx_unitRaise_4E46F0(asObjectC(a1), C.float(a2))

@@ -3903,33 +3903,6 @@ void nox_xxx_chest_4EDF00(int a1, int a2) {
 	}
 }
 
-//----- (004EE370) --------------------------------------------------------
-int nox_xxx_dropAnkhTradable_4EE370(int a1, int a2, int* a3) { return nox_xxx_dropDefault_4ED290(a1, a2, (float2*)a3); }
-
-//----- (004EE460) --------------------------------------------------------
-void nox_xxx_unitAdjustHP_4EE460(nox_object_t* unitp, int dv) {
-	int unit = unitp;
-	if (nox_common_gameFlags_check_40A5C0(0x4000000)) {
-		return;
-	}
-	unsigned short* v2 = *(unsigned short**)(unit + 556);
-	if (!v2) {
-		return;
-	}
-	unsigned short max = v2[2];
-	if (*v2 < max) {
-		int set = *v2 + dv;
-		unsigned short val = set;
-		if (set > max) {
-			val = max;
-		}
-		nox_xxx_unitSetHP_4E4560(unit, val);
-		if (*(uint8_t*)(unit + 8) & 2) {
-			nox_xxx_mobInformOwnerHP_4EE4C0(unit);
-		}
-	}
-}
-
 //----- (004EE5E0) --------------------------------------------------------
 void nox_xxx_unitDamageClear_4EE5E0(nox_object_t* unitp, int damageAmount) {
 	int unit = unitp;
@@ -3979,22 +3952,6 @@ void nox_xxx_unitDamageClear_4EE5E0(nox_object_t* unitp, int damageAmount) {
 				if (*(uint8_t*)(unit + 8) & 2) {
 					nox_xxx_mobInformOwnerHP_4EE4C0((uint32_t*)unit);
 				}
-			}
-		}
-	}
-}
-
-//----- (004EE6F0) --------------------------------------------------------
-void nox_xxx_unitHPsetOnMax_4EE6F0(int unit) {
-	int v1; // eax
-
-	if (unit) {
-		v1 = *(uint32_t*)(unit + 556);
-		if (v1) {
-			nox_xxx_unitSetHP_4E4560(unit, *(uint16_t*)(v1 + 4));
-			*(uint16_t*)(*(uint32_t*)(unit + 556) + 2) = **(uint16_t**)(unit + 556);
-			if (*(uint8_t*)(unit + 8) & 2) {
-				nox_xxx_mobInformOwnerHP_4EE4C0((uint32_t*)unit);
 			}
 		}
 	}

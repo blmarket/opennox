@@ -228,7 +228,7 @@ func Nox_xxx_monsterPolygonEnter_421FF0(a1 *server.Object) {
 	C.nox_xxx_monsterPolygonEnter_421FF0(asObjectC(a1))
 }
 func Nox_xxx_monsterMimicCheckMorph_534950(a1 *server.Object) {
-	C.nox_xxx_monsterMimicCheckMorph_534950(asObjectC(a1))
+	nox_xxx_monsterMimicCheckMorph_534950(asObjectC(a1))
 }
 func Sub_5466F0(a1 *server.Object) int {
 	return int(C.sub_5466F0(asObjectC(a1)))

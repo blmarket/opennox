@@ -235,7 +235,7 @@ func Nox_xxx_updatePoison_4EE8F0(a1 *server.Object, a2 int) {
 	nox_xxx_updatePoison_4EE8F0(asObjectC(a1), C.int(a2))
 }
 func Nox_xxx_updateUnitBuffs_4FF620(a1 *server.Object) {
-	C.nox_xxx_updateUnitBuffs_4FF620(asObjectC(a1))
+	nox_xxx_updateUnitBuffs_4FF620(asObjectC(a1))
 }
 func Nox_xxx_reconAttempt_41E390() {
 	C.nox_xxx_reconAttempt_41E390()
