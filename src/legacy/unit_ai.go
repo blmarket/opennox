@@ -186,7 +186,7 @@ func sub_50CB10() unsafe.Pointer {
 }
 
 func Nox_xxx_mobSearchEdible_544A00(a1 *server.Object, a2 float32) int {
-	return int(C.nox_xxx_mobSearchEdible_544A00(asObjectC(a1), C.float(a2)))
+	return int(nox_xxx_mobSearchEdible_544A00(asObjectC(a1), C.float(a2)))
 }
 func Nox_xxx_weaponGetStaminaByType_4F7E80(a1 int) int {
 	return int(nox_xxx_weaponGetStaminaByType_4F7E80(C.int(a1)))
@@ -234,7 +234,7 @@ func Sub_5466F0(a1 *server.Object) int {
 	return int(C.sub_5466F0(asObjectC(a1)))
 }
 func Nox_xxx_mobHealSomeone_5411A0(a1 *server.Object) {
-	C.nox_xxx_mobHealSomeone_5411A0(asObjectC(a1))
+	nox_xxx_mobHealSomeone_5411A0(asObjectC(a1))
 }
 func Nox_xxx_mobActionCast_5413B0(a1 *server.Object, a2 int) {
 	C.nox_xxx_mobActionCast_5413B0(asObjectC(a1), C.int(a2))
