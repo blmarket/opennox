@@ -213,7 +213,7 @@ func Nox_xxx_monsterPlayHurtSound_532800(a1 *server.Object) {
 	nox_xxx_monsterPlayHurtSound_532800(asObjectC(a1))
 }
 func Nox_xxx_mobAction_5469B0(a1 *server.Object) {
-	C.nox_xxx_mobAction_5469B0(asObjectC(a1))
+	nox_xxx_mobAction_5469B0(asObjectC(a1))
 }
 func Nox_xxx_unitUpdateSightMB_5281F0(a1 *server.Object) {
 	C.nox_xxx_unitUpdateSightMB_5281F0(asObjectC(a1))
@@ -231,7 +231,7 @@ func Nox_xxx_monsterMimicCheckMorph_534950(a1 *server.Object) {
 	nox_xxx_monsterMimicCheckMorph_534950(asObjectC(a1))
 }
 func Sub_5466F0(a1 *server.Object) int {
-	return int(C.sub_5466F0(asObjectC(a1)))
+	return int(sub_5466F0(asObjectC(a1)))
 }
 func Nox_xxx_mobHealSomeone_5411A0(a1 *server.Object) {
 	nox_xxx_mobHealSomeone_5411A0(asObjectC(a1))

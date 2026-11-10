@@ -223,13 +223,13 @@ func Nox_xxx_updateObjectsVelocity_5118A0(a1 float32) {
 	C.nox_xxx_updateObjectsVelocity_5118A0(C.float(a1))
 }
 func Sub_548B60() {
-	C.sub_548B60()
+	sub_548B60()
 }
 func Sub_537700() *server.Object {
 	return asObjectS(sub_537700())
 }
 func Nox_xxx_collide_548740() {
-	C.nox_xxx_collide_548740()
+	nox_xxx_collide_548740()
 }
 func Nox_xxx_updatePoison_4EE8F0(a1 *server.Object, a2 int) {
 	nox_xxx_updatePoison_4EE8F0(asObjectC(a1), C.int(a2))
