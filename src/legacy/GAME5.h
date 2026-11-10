@@ -88,7 +88,7 @@ int nox_bomberDead_54A150(nox_object_t* a1);
 int sub_54A250(int a1);
 int nox_xxx_monsterDeadTroll_54A270(int a1);
 int sub_54A310(int a1);
-void sub_54A390(int a1, char* a2, const char* a3, const char* a4, const char* a5, const char* a6, int a7);
+void sub_54A390(int a1, char* a2, char* a3, char* a4, char* a5, char* a6, int a7);
 void sub_54A4C0(int a1);
 int sub_54A750(int a1);
 int sub_54A7D0(int a1);

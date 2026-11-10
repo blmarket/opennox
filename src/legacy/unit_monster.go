@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-short nox_xxx_monsterAutoSpells_54C0C0(nox_object_t* a1p);
 */
 import "C"
 import (
@@ -32,7 +31,7 @@ func Nox_xxx_monsterDefByTT_517560(typ int) *server.MonsterDef {
 }
 
 func Nox_xxx_monsterAutoSpells_54C0C0(u *server.Object) {
-	C.nox_xxx_monsterAutoSpells_54C0C0(asObjectC(u))
+	nox_xxx_monsterAutoSpells_54C0C0(asObjectC(u))
 }
 
 func Nox_xxx_getDefaultSoundSet_424350(name string) unsafe.Pointer {

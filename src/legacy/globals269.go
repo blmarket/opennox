@@ -846,7 +846,7 @@ func sub_549D80(a1 C.int) C.int {
 //export sub_54A850
 func sub_54A850(a1 C.int) C.int {
 	if nox_common_randomInt_415FA0(0, 100) > 25 {
-		C.sub_54A390(a1, internCStr("StaffWooden"), internCStr("WeaponPower1"), nil, nil, nil, 0)
+		sub_54A390(a1, internCStr("StaffWooden"), internCStr("WeaponPower1"), nil, nil, nil, 0)
 	}
 	return 1
 }
@@ -854,7 +854,7 @@ func sub_54A850(a1 C.int) C.int {
 //export sub_54A900
 func sub_54A900(a1 C.int) C.int {
 	if nox_common_randomInt_415FA0(0, 100) > 25 {
-		C.sub_54A390(a1, internCStr("OgreAxe"), internCStr("WeaponPower1"), internCStr("Material2"), nil, nil, 0)
+		sub_54A390(a1, internCStr("OgreAxe"), internCStr("WeaponPower1"), internCStr("Material2"), nil, nil, 0)
 	}
 	return 1
 }
@@ -862,7 +862,7 @@ func sub_54A900(a1 C.int) C.int {
 //export sub_54A950
 func sub_54A950(a1 C.int) C.int {
 	if nox_common_randomInt_415FA0(0, 100) > 25 {
-		C.sub_54A390(a1, internCStr("FanChakram"), nil, nil, nil, nil, 5)
+		sub_54A390(a1, internCStr("FanChakram"), nil, nil, nil, nil, 5)
 	}
 	return 1
 }

@@ -1,0 +1,988 @@
+package legacy
+
+/*
+#include <stdint.h>
+#include "defs.h"
+#include "GAME3_2.h"
+#include "GAME3_3.h"
+#include "GAME4.h"
+#include "GAME4_1.h"
+#include "GAME4_2.h"
+#include "GAME5.h"
+
+extern uint32_t dword_587000_292488;
+extern uint32_t dword_587000_292492;
+extern uint32_t dword_5d4594_2491676;
+*/
+import "C"
+import (
+	"math"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
+
+//export sub_545210
+func sub_545210(a1 C.int) C.char {
+	p1 := intPtr(a1)
+	v1 := ldPtr(p1, 748)
+	return C.sub_545240(a1, (*C.float)(unsafe.Add(v1, 24*int(ldI8(v1, 544))+556)))
+}
+
+//export sub_545300
+func sub_545300(a1 C.int) C.char {
+	p1 := intPtr(a1)
+	v0 := ldPtr(p1, 748)
+	v1 := ldPtr(v0, 24*(int(ldI8(v0, 544))+23)+4)
+	if v1 != nil {
+		return C.sub_545240(a1, (*C.float)(unsafe.Add(v1, 56)))
+	}
+	return C.char(int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))))
+}
+
+//export sub_5481C0
+func sub_5481C0(a1 C.int) {
+	p1 := intPtr(a1)
+	stU32(p1, 96, 0)
+	stU32(p1, 100, 0)
+	if ldU8(p1, 16)&0x60 == 0 {
+		nox_xxx_getUnitsInRect_517C10((*C.float4)(unsafe.Add(p1, 232)), unsafe.Pointer(C.sub_548220), p1)
+		if ldU8(p1, 16)&8 == 0 {
+			switch ldU32(p1, 172) {
+			case 2:
+				sub_54FEF0(a1)
+			case 3:
+				sub_5504B0(a1)
+			}
+		}
+	}
+}
+
+//export sub_548220
+func sub_548220(a1 *C.int, a2 *C.float) {
+	p1 := unsafe.Pointer(a1)
+	p2 := unsafe.Pointer(a2)
+	u1 := C.int(uintptr(p1))
+	u2 := C.int(uintptr(p2))
+	if sub_548360(u2, u1) != 0 {
+		v2 := ldU32(p2, 8)
+		if v2&0x4000 != 0 {
+			C.sub_551AE0(u2, u1, 0)
+		} else {
+			v3 := ldU32(p1, 8)
+			if v3&0x4000 != 0 {
+				C.sub_551AE0(u1, u2, 1)
+			} else if v2&0x8000 == 0 {
+				if v3&0x8000 == 0 {
+					if v2&0x80 == 0 {
+						if ldU32(p2, 172) == 2 {
+							if v3&0x80 == 0 {
+								if ldU32(p1, 172) == 2 {
+									C.nox_xxx_collisionCheckCircleCircle_550D00(u2, u1)
+								} else if ldU32(p1, 172) == 3 {
+									sub_54AD50(u2, u1, 0)
+								}
+							} else {
+								sub_5488B0(a1, a2, 1)
+							}
+						} else if ldU32(p2, 172) == 3 {
+							if v3&0x80 == 0 {
+								if ldU32(p1, 172) == 2 {
+									sub_54AD50(u1, u2, 1)
+								} else if ldU32(p1, 172) == 3 {
+									C.sub_550F80(a2, u1)
+								}
+							} else {
+								C.sub_551250(C.uint(uintptr(p1)), a2, 1)
+							}
+						}
+					} else {
+						v4 := ldU32(p1, 172)
+						if v4 == 2 {
+							sub_5488B0((*C.int)(p2), (*C.float)(p1), 0)
+						} else if v4 == 3 {
+							C.sub_551250(C.uint(uintptr(p2)), (*C.float)(p1), 0)
+						}
+					}
+				} else {
+					C.sub_551C40(u1, u2)
+				}
+			} else {
+				C.sub_551C40(u2, u1)
+			}
+		}
+	}
+}
+
+//export sub_5488B0
+func sub_5488B0(a1 *C.int, a2 *C.float, a3 C.int) {
+	p1 := unsafe.Pointer(a1)
+	p2 := unsafe.Pointer(a2)
+	v4 := ldPtr(p1, 748)
+	var a1a C.float4
+	a1a.field_0 = C.float(ldF32(p1, 64))
+	a1a.field_4 = C.float(ldF32(p1, 68))
+	v6 := int(ldI16(v4, 40)) + 160
+	if v6 >= 256 {
+		v6 = int(ldI16(v4, 40)) - 96
+	}
+	v25 := memmap.Int32(0x587000, uintptr(192088+8*v6))
+	v26 := memmap.Int32(0x587000, uintptr(192092+8*v6))
+	v30 := 2 * v26
+	a1a.field_8 = C.float(float32(float64(2*v25) + float64(a1a.field_0)))
+	a1a.field_C = C.float(float32(float64(v30) + float64(a1a.field_4)))
+	var a3a C.float2
+	sub_57C790(&a1a, (*C.float2)(unsafe.Add(p2, 64)), &a3a, 32.0)
+	v9 := float64(ldF32(p2, 64) - float32(a3a.field_0))
+	v10 := float64(ldF32(p2, 68) - float32(a3a.field_4))
+	var v27 C.float2
+	v27.field_4 = C.float(float32(v10))
+	v11 := math.Sqrt(v10*float64(v27.field_4) + v9*v9)
+	v31 := float32(v11)
+	if v11 == 0.0 {
+		v31 = 0.1
+	}
+	if float64(v31) < float64(ldF32(p2, 176)) {
+		v27.field_0 = C.float(float32(v9 / float64(v31)))
+		v27.field_4 = C.float(float32(float64(v27.field_4) / float64(v31)))
+		nox_xxx_collSysAddCollision_548630(C.int(uintptr(p2)), C.uint(uintptr(p1)), &v27)
+		stU32(v4, 44, gameFrame())
+		if a3 == 1 {
+			v32 := ldF32(p2, 176) - v31
+			v24 := float32(-(float64(v27.field_4) * float64(ldF32(p2, 84))) - float64(v27.field_0)*float64(ldF32(p2, 80)))
+			v12 := float64(nox_xxx_objectGetMass_4E4A70(C.int(uintptr(p2))))
+			v13 := math.Float32frombits(uint32(C.dword_587000_292492))
+			v14 := math.Sqrt(v12 * float64(v13) * 4.0)
+			v15 := math.Float32frombits(uint32(C.dword_587000_292492))
+			v16 := v14*float64(v24)*0.25 + float64(v15)*float64(v32)
+			v22 := float32(v16 * float64(v27.field_4))
+			v21 := float32(v16 * float64(v27.field_0))
+			sub_548600((*nox_object_t)(p2), C.float(v21), C.float(v22))
+		}
+		v17 := ldU32(p2, 16)
+		if v17&0x8000000 != 0 {
+			if v17&8 == 0 {
+				nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p2))
+			}
+			stU32(p2, 16, ldU32(p2, 16)&0xF7FFFFFF)
+		}
+		nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p1))
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p1)+48)) == 0 || ldU32(v4, 12) != ldU32(v4, 4) ||
+			nox_xxx_servCompareTeams_419150(C.int(uintptr(p1)+48), C.int(uintptr(p2)+48)) != 0 {
+			if a3 == 0 && ldU8(v4, 1) == 0 {
+				v18 := ldPtr(p1, 508)
+				if v18 == nil || v18 == p2 {
+					v33 := ldF32(p2, 176) - v31
+					v19 := float64(v33) * float64(ldF32(p2, 120))
+					var v20 float64
+					if float64(v25)*float64(ldF32(p2, 68)-ldF32(p1, 68))-
+						float64(v26)*float64(ldF32(p2, 64)-ldF32(p1, 64)) <= 0.0 {
+						v20 = v19 + float64(ldF32(v4, 32))
+					} else {
+						v20 = float64(ldF32(v4, 32)) - v19
+					}
+					stF32(v4, 32, float32(v20))
+					sub_548830(C.int(uintptr(v4)))
+					nox_xxx_unitAddToUpdatable_4DA8D0((*nox_object_t)(p1))
+				}
+			}
+		} else if gameFrame() > ldU32(p1, 136) {
+			v23 := ldU8(p1, 52)
+			stU32(p1, 136, gameFrame()+gameFPS())
+			nox_xxx_getTeamByID_418AB0(int(v23))
+			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), internCStr("objcoll.c:GateLockedMechanism"), 0)
+		}
+	}
+}
+
+//export sub_549E90
+func sub_549E90(a1 C.int) C.int {
+	p1 := intPtr(a1)
+	nox_xxx_aud_501960(494, (*nox_object_t)(p1), 0, 0)
+	C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Add(p1, 56)))
+	for off := uintptr(287976); memmap.Uint32(0x587000, off) != 0; off += 4 {
+		id := memmap.Uint32(0x587000, off)
+		v3 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(u32Ptr(id)))
+		if v3 == nil {
+			break
+		}
+		p3 := unsafe.Pointer(v3)
+		var a3 C.float2
+		C.sub_4ED970(30.0, (*C.float2)(unsafe.Add(p1, 56)), &a3)
+		nox_xxx_createAt_4DAA50(v3, nil, a3.field_0, a3.field_4)
+		v9 := nox_common_randomFloat_416030(10.0, 70.0)
+		nox_xxx_unitRaise_4E46F0(v3, C.float(v9))
+		v4 := float32(nox_common_randomFloat_416030(-2.0, 0.0))
+		v5 := ldU32(p3, 16)
+		stF32(p3, 108, v4)
+		stF32(p3, 116, 2.0)
+		stU32(p3, 16, 0x800000|v5)
+		v6 := nox_common_randomInt_415FA0(10, 20)
+		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p3), C.int(int(gameFPS())*v6))
+	}
+	return 1
+}
+
+//export sub_54A310
+func sub_54A310(a1 C.int) C.int {
+	v1 := nox_common_randomInt_415FA0(0, 100)
+	C.sub_54A4C0(a1)
+	if v1 > 20 {
+		if v1 <= 50 {
+			sub_54A390(a1, internCStr("Sword"), internCStr("WeaponPower1"), internCStr("Material2"), nil, nil, 0)
+			return 1
+		}
+		sub_54A390(a1, internCStr("WoodenShield"), nil, internCStr("Material2"), nil, nil, 0)
+	}
+	return 1
+}
+
+//export sub_54A390
+func sub_54A390(a1 C.int, a2, a3, a4, a5, a6 *C.char, a7 C.int) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
+		v8 := nox_xxx_newObjectByTypeID_4E3810(a2)
+		if v8 != nil {
+			p1 := intPtr(a1)
+			p8 := unsafe.Pointer(v8)
+			u8 := C.int(uintptr(p8))
+			var a3a C.float2
+			C.sub_4ED970(50.0, (*C.float2)(unsafe.Add(p1, 56)), &a3a)
+			nox_xxx_createAt_4DAA50(v8, nil, a3a.field_0, a3a.field_4)
+			if ldU32(p8, 8)&0x13001000 != 0 && (a3 != nil || a4 != nil || a5 != nil || a6 != nil) {
+				var v14 [4]C.int
+				v14[0] = C.int(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(a3))))
+				v14[1] = C.int(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(a4))))
+				v14[2] = C.int(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(a5))))
+				v14[3] = C.int(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(a6))))
+				nox_xxx_modifSetItemAttrs_4E4990(v8, &v14[0])
+			}
+			if a7 != 0 && ldU32(p8, 8)&0x1000000 != 0 && ldU8(p8, 12)&0x82 != 0 {
+				stU8(ldPtr(p8, 736), 1, uint8(a7))
+			}
+			res := ldU32(p8, 8)
+			if res&0x2000000 != 0 {
+				sub_53EAE0(u8)
+			} else if res&0x1001000 != 0 {
+				sub_53AAB0(u8)
+			}
+		}
+	}
+}
+
+//export sub_54A750
+func sub_54A750(a1 C.int) C.int {
+	v1 := nox_common_randomInt_415FA0(0, 100)
+	C.sub_54A4C0(a1)
+	if v1 > 20 {
+		if v1 <= 50 {
+			sub_54A390(a1, internCStr("Sword"), internCStr("WeaponPower1"), internCStr("Material2"), nil, nil, 0)
+			return 1
+		}
+		sub_54A390(a1, internCStr("SteelShield"), nil, internCStr("Material2"), nil, nil, 0)
+	}
+	return 1
+}
+
+//export sub_54A7D0
+func sub_54A7D0(a1 C.int) C.int {
+	v1 := nox_common_randomInt_415FA0(0, 100)
+	if v1 > 20 {
+		if v1 <= 50 {
+			sub_54A390(a1, internCStr("Sword"), internCStr("WeaponPower1"), internCStr("Material1"), nil, nil, 0)
+			return 1
+		}
+		sub_54A390(a1, internCStr("WoodenShield"), nil, internCStr("Material1"), nil, nil, 0)
+	}
+	return 1
+}
+
+//export sub_54A890
+func sub_54A890(a1 C.int) C.int {
+	v1 := nox_common_randomInt_415FA0(0, 100)
+	if v1 > 20 {
+		if v1 <= 50 {
+			sub_54A390(a1, internCStr("Bow"), nil, nil, nil, nil, 0)
+			return 1
+		}
+		sub_54A390(a1, internCStr("Quiver"), nil, nil, nil, nil, 0)
+	}
+	return 1
+}
+
+//export sub_54AD50
+func sub_54AD50(a1, a2, a3 C.int) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	v5 := 1
+	var a4 C.float2
+	v6 := float64(C.sub_54A990((*C.float2)(unsafe.Add(p1, 64)), C.float(ldF32(p1, 176)), a2, &a4))
+	if v6 >= 0.0 {
+		var a1a C.float4
+		if ldU32(p1, 8)&0x2204 == 0 || ldU32(p2, 8)&0x2204 == 0 || func() bool {
+			a1a.field_0 = C.float(ldF32(p1, 56))
+			a1a.field_4 = C.float(ldF32(p1, 60))
+			a1a.field_8 = C.float(ldF32(p2, 56))
+			a1a.field_C = C.float(ldF32(p2, 60))
+			return nox_xxx_mapTraceRay_535250(&a1a, nil, nil, 0) != 0
+		}() {
+			nox_xxx_collSysAddCollision_548630(a1, C.uint(a2), &a4)
+			if ldU8(p1, 16)&8 == 8 || ldU8(p2, 16)&8 == 8 {
+				v5 = 0
+			}
+			if a3 != 0 || ldU8(p1, 8)&6 == 0 || ldU32(p2, 16)&0x2000 == 0 {
+				if v5 != 0 {
+					a3c := float32(v6)
+					v12 := float64(math.Float32frombits(uint32(C.dword_587000_292488))) * float64(a3c)
+					f4 := float32(a4.field_0)
+					v22 := float32(float64(a4.field_0) * v12)
+					a3a := float32(float64(a4.field_4) * v12)
+					v13 := float64(ldF32(p1, 80) - ldF32(p2, 80))
+					v14 := float64(ldF32(p1, 84) - ldF32(p2, 84))
+					f0 := float32(-a4.field_4)
+					v19 := float32(float64(f0)*v13 + v14*float64(a4.field_0))
+					v27 := float32(nox_xxx_objectGetMass_4E4A70(a1))
+					var v15 float64
+					if float64(nox_xxx_objectGetMass_4E4A70(a2)) <= float64(v27) {
+						v15 = float64(nox_xxx_objectGetMass_4E4A70(a2))
+					} else {
+						v15 = float64(nox_xxx_objectGetMass_4E4A70(a1))
+					}
+					v16 := v15 * float64(v19)
+					v23 := float32(float64(v22) - v16*float64(f0)*0.69999999)
+					a3b := float32(float64(a3a) - v16*float64(f4)*0.69999999)
+					if a3 != 0 {
+						sub_548600((*nox_object_t)(p2), C.float(-v23), C.float(-a3b))
+					} else {
+						sub_548600((*nox_object_t)(p1), C.float(v23), C.float(a3b))
+					}
+				}
+			}
+			if ldU32(p1, 16)&0x8000000 != 0 {
+				nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p1))
+				stU32(p1, 16, ldU32(p1, 16)&0xF7FFFFFF)
+			}
+			if ldU32(p2, 16)&0x8000000 != 0 {
+				nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p2))
+				stU32(p2, 16, ldU32(p2, 16)&0xF7FFFFFF)
+			}
+		}
+	}
+}
+
+//export nox_xxx_monsterAutoSpells_54C0C0
+func nox_xxx_monsterAutoSpells_54C0C0(a1p *nox_object_t) C.short {
+	p1 := unsafe.Pointer(a1p)
+	v1 := ldPtr(p1, 748)
+	if memmap.Uint32(0x5D4594, 2491640) == 0 {
+		*memmap.PtrUint32(0x5D4594, 2491624) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("UrchinShaman")))
+		*memmap.PtrUint32(0x5D4594, 2491628) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Wizard")))
+		*memmap.PtrUint32(0x5D4594, 2491632) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("WizardWhite")))
+		*memmap.PtrUint32(0x5D4594, 2491636) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Beholder")))
+		*memmap.PtrUint32(0x5D4594, 2491640) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Lich")))
+		*memmap.PtrUint32(0x5D4594, 2491644) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("LichLord")))
+		*memmap.PtrUint32(0x5D4594, 2491648) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Demon")))
+		*memmap.PtrUint32(0x5D4594, 2491652) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("WizardGreen")))
+		*memmap.PtrUint32(0x5D4594, 2491656) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("WillOWisp")))
+	}
+	v2 := uint32(ldU16(p1, 4))
+	if v2 != memmap.Uint32(0x5D4594, 2491624) {
+		if v2 == memmap.Uint32(0x5D4594, 2491628) || v2 == memmap.Uint32(0x5D4594, 2491632) {
+			stU32(v1, 2040, 3)
+			stU32(v1, 1540, 0x8000000)
+			stU32(v1, 1640, 0x8000000)
+			v2 = 0
+			stU32(v1, 1644, 0x10000000)
+			stU32(v1, 1776, 0x20000000)
+			stU32(v1, 1596, 0x40000000)
+			stU32(v1, 1688, 0x40000000)
+			stU32(v1, 1660, 0x40000000)
+			stU32(v1, 1584, 0x40000000)
+			stU32(v1, 1504, 2147483648)
+		} else if v2 == memmap.Uint32(0x5D4594, 2491636) {
+			stU32(v1, 2040, 3)
+			stU32(v1, 1584, 0x40000000)
+			if !nox_common_gameFlags_check_40A5C0(4096) {
+				stU32(v1, 1504, 2147483648)
+				stU8(v1, 2036, 1)
+				return 0
+			}
+			v2 = 1
+		} else {
+			if v2 == memmap.Uint32(0x5D4594, 2491640) {
+				stU32(v1, 2040, 3)
+				stU32(v1, 1540, 0x8000000)
+				stU32(v1, 1640, 0x8000000)
+				stU32(v1, 1772, 0x10000000)
+				stU32(v1, 1776, 0x20000000)
+				stU32(v1, 1620, 0x20000000)
+				stU32(v1, 1644, 2147483648)
+				stU32(v1, 1596, 0x40000000)
+				stU32(v1, 1660, 0x40000000)
+				stU32(v1, 1584, 0x40000000)
+				stU8(v1, 2036, 1)
+				return 0
+			}
+			if v2 == memmap.Uint32(0x5D4594, 2491644) {
+				stU32(v1, 2040, 3)
+				stU32(v1, 1540, 0x8000000)
+				stU32(v1, 1640, 0x8000000)
+				stU32(v1, 1772, 0x10000000)
+				stU16(v1, 1472, 3*uint16(gameFPS()))
+				fps := uint16(gameFPS())
+				stU32(v1, 1612, 0x40000000)
+				stU32(v1, 1644, 2147483648)
+				stU8(v1, 2036, 1)
+				stU16(v1, 1474, 5*fps)
+				return C.short(int16(fps))
+			}
+			if v2 == memmap.Uint32(0x5D4594, 2491648) {
+				stU32(v1, 2040, 3)
+				stU32(v1, 1540, 0x8000000)
+				stU32(v1, 1784, 0x20000000)
+				stU32(v1, 1596, 0x40000000)
+				stU32(v1, 1528, 0x40000000)
+				stU32(v1, 1644, 2147483648)
+				stU8(v1, 2036, 1)
+				return 0
+			}
+			if v2 == memmap.Uint32(0x5D4594, 2491652) {
+				stU32(v1, 2040, 3)
+				stU32(v1, 1640, 0x8000000)
+				stU32(v1, 1536, 0x20000000)
+				stU32(v1, 1720, 0x40000000)
+				stU32(v1, 1728, 0x40000000)
+				stU32(v1, 1688, 0x40000000)
+				stU32(v1, 1504, 2147483648)
+				stU8(v1, 2036, 1)
+				return 0
+			}
+			if v2 == memmap.Uint32(0x5D4594, 2491656) {
+				stU32(v1, 2040, 3)
+				stU32(v1, 1660, 0x40000000)
+				stU8(v1, 2036, 1)
+				return C.short(int16(v2))
+			}
+		}
+		stU8(v1, 2036, 1)
+		return C.short(int16(v2))
+	}
+	stU32(v1, 2040, 2)
+	stU32(v1, 1640, 0x8000000)
+	stU16(v1, 1448, 0)
+	stU16(v1, 1450, uint16(gameFPS()>>1))
+	stU32(v1, 1536, 0x20000000)
+	stU16(v1, 1464, 3*uint16(gameFPS()))
+	v3 := uint16(gameFPS())
+	stU16(v1, 1472, 0)
+	stU16(v1, 1466, 5*v3)
+	stU32(v1, 1720, 0x40000000)
+	stU32(v1, 1696, 0x40000000)
+	v4 := uint16(gameFPS())
+	stU32(v1, 1752, 2147483648)
+	stU16(v1, 1474, 3*v4)
+	stU16(v1, 1480, uint16(gameFPS()))
+	fps := uint16(gameFPS())
+	stU8(v1, 2036, 1)
+	stU16(v1, 1482, 3*fps)
+	return C.short(int16(fps))
+}
+
+//export sub_54C950
+func sub_54C950(a1 C.int) *C.uint32_t {
+	p1 := intPtr(a1)
+	result := nox_xxx_equipClothFindDefByTT_413270(int32(ldU16(p1, 4)))
+	if result != nil {
+		v3 := ldPtr(p1, 556)
+		if v3 != nil {
+			dur := ldU16(result, 52)
+			stU16(v3, 0, dur)
+			stU16(ldPtr(p1, 556), 4, dur)
+			var q uint32
+			if nox_common_gameFlags_check_40A5C0(4096) {
+				q = 1
+			}
+			result = u32Ptr(q)
+			if q != 0 {
+				v6 := float32(nox_xxx_gamedataGetFloat_419D40(internCStr("QuestDurabilityMultiplier")))
+				v4 := float32(float64(ldU16(ldPtr(p1, 556), 0)) * float64(v6))
+				stU16(ldPtr(p1, 556), 0, uint16(nox_float2int(C.float(v4))))
+				v5 := float32(float64(ldU16(ldPtr(p1, 556), 4)) * float64(v6))
+				r := uint32(nox_float2int(C.float(v5)))
+				result = u32Ptr(r)
+				stU16(ldPtr(p1, 556), 4, uint16(r))
+			}
+		}
+	}
+	return (*C.uint32_t)(result)
+}
+
+//export sub_54CBD0
+func sub_54CBD0(a1 C.int) {
+	p1 := intPtr(a1)
+	v1 := ldPtr(p1, 748)
+	v2 := uint32(nox_xxx_playerGetGold_4FA6B0(a1))
+	C.nox_xxx_playerSubGold_4FA5D0(a1, C.uint(v2>>1))
+	sub_54D080(a1)
+	sub_54CC40(a1)
+	sub_54CD30(a1)
+	if ldU8(ldPtr(v1, 276), 2251) == 0 {
+		sub_54CD30(a1)
+	}
+	sub_54CE00(a1)
+	sub_54CE00(a1)
+	sub_54CEE0(a1)
+	sub_54CEE0(a1)
+	sub_54CFB0(a1)
+}
+
+//export sub_54D080
+func sub_54D080(a1 C.int) {
+	var v1 uint8
+	var v17, v13, v15 int32
+	if C.dword_5d4594_2491676 == 0 {
+		C.dword_5d4594_2491676 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Diamond")))
+		*memmap.PtrUint32(0x5D4594, 2491680) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Emerald")))
+		*memmap.PtrUint32(0x5D4594, 2491684) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Ruby")))
+	}
+	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
+		v4 := uint32(ldU16(intPtr(i), 4))
+		if v4 == uint32(C.dword_5d4594_2491676) {
+			v17++
+		} else if v4 == memmap.Uint32(0x5D4594, 2491680) {
+			v13++
+		} else if v4 == memmap.Uint32(0x5D4594, 2491684) {
+			v15++
+		}
+	}
+	v5 := v17
+	if v17&1 != 0 {
+		v5 = v17 - 1
+		v1 = 1
+	}
+	if v13&1 != 0 {
+		v1 |= 2
+		v13--
+	}
+	v6 := v15
+	if v15&1 != 0 {
+		v6 = v15 - 1
+		v1 |= 4
+	}
+	v14 := v13 / 2
+	v7 := v5 / 2
+	v18 := v5 / 2
+	v16 := v6 / 2
+	v8 := nox_xxx_inventoryGetFirst_4E7980(a1)
+	if v8 != 0 {
+		for {
+			v19 := nox_xxx_inventoryGetNext_4E7990(v8)
+			p8 := intPtr(v8)
+			v9 := uint32(ldU16(p8, 4))
+			if v9 == uint32(C.dword_5d4594_2491676) {
+				if v1&1 != 0 {
+					v10 := int32(C.nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
+					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
+					C.nox_xxx_playerAddGold_4FA590(a1, C.int(v10/2))
+					v1 &^= 1
+				} else if v7 > 0 {
+					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
+					v18 = v7 - 1
+				}
+			} else if v9 == memmap.Uint32(0x5D4594, 2491680) {
+				if v1&2 != 0 {
+					v11 := int32(C.nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
+					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
+					C.nox_xxx_playerAddGold_4FA590(a1, C.int(v11/2))
+					v1 &^= 2
+				} else if v14 > 0 {
+					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
+					v14--
+				}
+			} else if v9 == memmap.Uint32(0x5D4594, 2491684) {
+				if v1&4 != 0 {
+					v12 := int32(C.nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
+					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
+					C.nox_xxx_playerAddGold_4FA590(a1, C.int(v12/2))
+					v1 &^= 4
+				} else if v16 > 0 {
+					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
+					v16--
+				}
+			}
+			v8 = v19
+			if v19 == 0 {
+				break
+			}
+			v7 = v18
+		}
+	}
+}
+
+//export nox_xxx_dieCreateObject_54E010
+func nox_xxx_dieCreateObject_54E010(a1 C.int) {
+	p1 := intPtr(a1)
+	v1 := ldPtr(p1, 728)
+	v2 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(v1))
+	if v2 != nil {
+		nox_xxx_createAt_4DAA50(v2, nil, C.float(ldF32(p1, 56)), C.float(ldF32(p1, 60)))
+	}
+	v3 := int32(ldU32(v1, 128))
+	if v3 != 0 {
+		nox_xxx_aud_501960(v3, (*nox_object_t)(p1), 0, 0)
+	}
+	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+}
+
+//export nox_xxx_dieSpawnObject_54E070
+func nox_xxx_dieSpawnObject_54E070(a1 C.int) C.short {
+	p1 := intPtr(a1)
+	v1 := ldPtr(p1, 728)
+	v2 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(v1))
+	if v2 != nil {
+		nox_xxx_createAt_4DAA50(v2, nil, C.float(ldF32(p1, 56)), C.float(ldF32(p1, 60)))
+	}
+	v3 := int32(ldU32(v1, 128))
+	if v3 != 0 {
+		nox_xxx_aud_501960(v3, (*nox_object_t)(p1), 0, 0)
+	}
+	v4 := ldU32(p1, 16) | 0x8000
+	stU32(p1, 16, v4)
+	return C.short(int16(v4))
+}
+
+//export nox_xxx_dieMonsterGen_54E630
+func nox_xxx_dieMonsterGen_54E630(a1 C.int) {
+	p1 := intPtr(a1)
+	v1 := ldPtr(p1, 748)
+	sub_4D71E0(C.int(gameFrame()))
+	C.sub_4D7520(0)
+	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v1, 56), ldPtr(p1, 520), p1, 3)
+	nox_xxx_aud_501960(1000, (*nox_object_t)(p1), 0, 0)
+	C.nox_xxx_sendGeneratorBreakFX_523200((*C.float)(unsafe.Add(p1, 56)), C.char(200-256))
+	if nox_common_gameFlags_check_40A5C0(4096) {
+		if ldU32(p1, 520) != 0 {
+			v2 := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(ldPtr(p1, 520))))
+			if ldU8(v2, 8)&4 != 0 {
+				sub_4D61B0(C.int(uintptr(v2)))
+			}
+		}
+	}
+	v3 := nox_xxx_newObjectByTypeID_4E3810(internCStr("DestroyedGenerator"))
+	if v3 != nil {
+		nox_xxx_createAt_4DAA50(v3, nil, C.float(ldF32(p1, 56)), C.float(ldF32(p1, 60)))
+	}
+	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+}
+
+//export sub_54E850
+func sub_54E850(a1, a2 C.int) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	if int8(ldU8(p1, 8)) >= 0 {
+		if sub_54E730(C.int(ldU32(p2, 0)), a1) != 0 && sub_547DB0(a1, (*C.float2)(ldPtr(p2, 12))) != 0 {
+			stU32(p2, 4, uint32(a1))
+		}
+	} else {
+		v2 := ldPtr(p1, 748)
+		if ldU8(p1, 12)&4 == 0 {
+			v3 := (*C.float2)(ldPtr(p2, 8))
+			v4 := (*C.float2)(ldPtr(p2, 12))
+			var a1a, a2a C.float4
+			a1a.field_0 = v3.field_0
+			a1a.field_4 = v3.field_4
+			a1a.field_8 = v4.field_0
+			a1a.field_C = v4.field_4
+			a2a.field_0 = C.float(ldF32(p1, 56))
+			a2a.field_4 = C.float(ldF32(p1, 60))
+			dir := uintptr(ldU32(v2, 12))
+			a2a.field_8 = C.float(float32(float64(memmap.Int32(0x587000, 196184+8*dir)) + float64(a2a.field_0)))
+			a2a.field_C = C.float(float32(float64(memmap.Int32(0x587000, 196188+8*dir)) + float64(a2a.field_4)))
+			if sub_427980(&a1a, &a2a) != 0 {
+				v6 := ldPtr(p2, 8)
+				v7 := ldPtr(p2, 12)
+				stU32(v7, 0, ldU32(v6, 0))
+				stU32(v7, 4, ldU32(v6, 4))
+				stU32(p2, 4, uint32(a1))
+			}
+		}
+	}
+}
+
+//export sub_54EF60
+func sub_54EF60(a1 *C.float, a2 C.int) {
+	p1 := unsafe.Pointer(a1)
+	if ldU32(p1, 8)&0x20000 == 0 {
+		if ldU32(p1, 20)&0x800 == 0 && sub_547DB0(C.int(uintptr(p1)), (*C.float2)(intPtr(a2))) == 1 {
+			*memmap.PtrUint32(0x5D4594, 2491708) = 1
+		}
+	}
+}
+
+//export sub_54EF90
+func sub_54EF90(a1 C.float, a2, a3, a4 C.int) C.int {
+	p2 := intPtr(a2)
+	p3 := intPtr(a3)
+	p4 := intPtr(a4)
+	v6 := C.char(1)
+	var v12 C.float4
+	v12.field_0 = C.float(ldF32(p2, 0))
+	v12.field_4 = C.float(ldF32(p2, 4))
+	v13 := float32(nox_common_randomFloat_416030(-3.1415927, 3.1415927))
+	if ldU32(p4, 16)&0x4000 != 0 {
+		v6 = 5
+	}
+	v8 := 0
+	for {
+		v9 := float64(v13) + 1.8849558
+		v13 = float32(v9)
+		v12.field_8 = C.float(float32(math.Cos(v9)*float64(a1) + float64(ldF32(p2, 0))))
+		v12.field_C = C.float(float32(math.Sin(float64(v13))*float64(a1) + float64(ldF32(p2, 4))))
+		if nox_xxx_mapTraceRay_535250(&v12, nil, nil, v6) != 0 {
+			if sub_54EF00(&v12.field_8) == 0 && nox_xxx_mapTileAllowTeleport_411A90((*C.float2)(unsafe.Pointer(&v12.field_8))) == 0 {
+				break
+			}
+		}
+		v8++
+		if v8 >= 32 {
+			return 0
+		}
+	}
+	stF32(p3, 0, float32(v12.field_8))
+	stF32(p3, 4, float32(v12.field_C))
+	return 1
+}
+
+//export nox_xxx_updateShootingTrap_54F9A0
+func nox_xxx_updateShootingTrap_54F9A0(a1 C.int) C.int {
+	p1 := intPtr(a1)
+	result := C.int(ldU32(p1, 16))
+	v2 := ldPtr(p1, 748)
+	if uint32(result)&0x1000000 != 0 {
+		if ldU8(v2, 48) == 0 {
+			stU32(v2, 0, 0)
+			stU32(v2, 4, 0)
+		}
+		v3 := ldU32(v2, 0)
+		stU8(v2, 48, 1)
+		if v3 == 0 {
+			sub_54FBB0(a1)
+			stU32(v2, 0, gameFPS())
+		}
+		if ldU8(v2, 8) == 1 && ldU32(v2, 4) == 0 {
+			if memmap.Uint32(0x5D4594, 2491780) == 0 {
+				*memmap.PtrUint32(0x5D4594, 2491780) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap1")))
+				*memmap.PtrUint32(0x5D4594, 2491784) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap2")))
+			}
+			C.nox_xxx_createArrowTrapProjectile_54FA80(a1, C.int(ldU32(v2, 12)))
+			v4 := uint32(ldU16(p1, 4))
+			if v4 == memmap.Uint32(0x5D4594, 2491780) {
+				C.nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Add(p1, 56)), 1)
+			} else if v4 == memmap.Uint32(0x5D4594, 2491784) {
+				C.nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Add(p1, 56)), 2)
+			}
+			stU32(v2, 4, 30)
+		}
+		if c0 := ldU32(v2, 0); c0 != 0 {
+			stU32(v2, 0, c0-1)
+		}
+		result = C.int(ldU32(v2, 4))
+		if result != 0 {
+			result--
+			stU32(v2, 4, uint32(result))
+		}
+	} else {
+		stU8(v2, 48, 0)
+	}
+	return result
+}
+
+//export sub_54FBB0
+func sub_54FBB0(a1 C.int) {
+	p1 := intPtr(a1)
+	v1 := ldPtr(p1, 748)
+	if sub_54FBF0(a1) != 0 {
+		if ldU8(v1, 8) != 1 {
+			stU8(v1, 8, 1)
+			stU32(v1, 4, 0)
+		}
+	} else {
+		stU8(v1, 8, 0)
+	}
+}
+
+//export nox_xxx_unitIsAttackReachable_54FC50
+func nox_xxx_unitIsAttackReachable_54FC50(a1, a2 C.int) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	if ldU8(p1, 8)&6 != 0 && ldU32(p1, 16)&0x8020 == 0 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p2), (*nox_object_t)(p1)) != 0 &&
+		nox_xxx_mapCheck_537110((*nox_object_t)(p1), (*nox_object_t)(p2)) != 0 {
+		if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(p2, 56)), C.int(ldI16(p2, 124)), (*C.float2)(unsafe.Add(p1, 56)))&1 != 0 {
+			*memmap.PtrUint32(0x5D4594, 2491764) = 1
+		}
+	}
+}
+
+//export nox_xxx_collideTrigger_54FCD0
+func nox_xxx_collideTrigger_54FCD0(a1, a2 C.int) {
+	p1 := intPtr(a1)
+	v2 := ldPtr(p1, 748)
+	if ldU32(p1, 16)&0x1000000 != 0 {
+		if ldU8(v2, 8) != 5 {
+			if a2 != 0 {
+				p2 := intPtr(a2)
+				if float64(nox_xxx_objectGetMass_4E4A70(a2)) > 0.0 {
+					v4 := ldU32(v2, 44)
+					if v4 == 0 || v4&ldU32(p2, 8) != 0 {
+						v5 := ldU32(v2, 48)
+						if v5 == 0 || v5&ldU32(p2, 8) == 0 {
+							v6 := ldU8(v2, 52)
+							if v6 == 0 || ldU8(p2, 52) == v6 {
+								v7 := ldU8(v2, 53)
+								if (v7 == 0 || ldU8(p2, 52) != v7) &&
+									(ldI32(v2, 16) == -1 ||
+										ldU32(nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v2, 12), p2, p1, 1), 0) != 0) {
+									v8 := ldU32(v2, 0)
+									stU32(v2, 4, uint32(a2))
+									stU32(v2, 0, v8|1)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	} else {
+		v3 := ldU32(v2, 0)
+		stU32(v2, 4, 0)
+		stU32(v2, 0, v3&^1)
+	}
+}
+
+//export nox_xxx_createSpark_54FD80
+func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float, a8 C.int) *C.float {
+	v8 := nox_xxx_newObjectByTypeID_4E3810(internCStr("Spark"))
+	if v8 == nil {
+		return nil
+	}
+	p8 := unsafe.Pointer(v8)
+	v9 := ldPtr(p8, 700)
+	v10 := ldPtr(p8, 748)
+	nox_xxx_createAt_4DAA50(v8, (*nox_object_t)(intPtr(a8)), a1, a2)
+	stU32(p8, 136, gameFrame())
+	stU32(v10, 0, uint32(a4))
+	stU32(v10, 4, uint32(a4))
+	stU32(v10, 12, uint32(a3))
+	v11 := ldU32(p8, 8) &^ 0x2000
+	v12 := v11 | 0x80000
+	v13 := uint32(ldF32(p8, 16)) & 0xFF7FFFBF
+	stU32(p8, 8, v12)
+	stU32(p8, 16, v13)
+	switch a3 {
+	case 0:
+		stU32(p8, 16, v13|0x40)
+		stU32(p8, 8, v12&0xFFF7FFFF)
+	case 1:
+		v12 |= 0x2000
+		stU32(p8, 8, v12)
+		stU32(p8, 16, 0x800000|v13)
+		stU32(v9, 0, 3)
+		nox_xxx_unitRaise_4E46F0(v8, 28.0)
+		stF32(p8, 108, float32(a7))
+		stF32(p8, 116, 7.0)
+		stF32(p8, 80, float32(a5))
+		stF32(p8, 84, float32(a6))
+		return (*C.float)(p8)
+	case 2:
+		stU32(p8, 16, 0x800040|v13)
+		stU32(v9, 0, 0)
+		nox_xxx_unitRaise_4E46F0(v8, 28.0)
+		stF32(p8, 108, float32(a7))
+		stF32(p8, 116, 7.0)
+		stF32(p8, 80, float32(a5))
+		stF32(p8, 84, float32(a6))
+		return (*C.float)(p8)
+	case 4:
+		stU32(p8, 8, v12&0xFFF7FFFF)
+	}
+	stU32(v9, 0, 0)
+	nox_xxx_unitRaise_4E46F0(v8, 28.0)
+	stF32(p8, 108, float32(a7))
+	stF32(p8, 116, 0.0)
+	stF32(p8, 80, float32(a5))
+	stF32(p8, 84, float32(a6))
+	return (*C.float)(p8)
+}
+
+//export sub_54FEF0
+func sub_54FEF0(a2 C.int) {
+	p2 := intPtr(a2)
+	if ldU32(p2, 8)&0x400000 == 0 {
+		a2a := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 232)) * 0.043478262))))
+		v2 := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 236)) * 0.043478262))))
+		v3 := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 240)) * 0.043478262))))
+		v4 := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 244)) * 0.043478262))))
+		var a1 C.int2
+		for i := v2; i <= v4; i++ {
+			a1.field_4 = C.int(i)
+			for v6 := a2a; v6 <= v3; v6++ {
+				a1.field_0 = C.int(v6)
+				if C.sub_54FFC0(&a1, a2) != 0 {
+					C.sub_548100(&a1, a2)
+				}
+			}
+		}
+	}
+}
+
+//export sub_550380
+func sub_550380(a1, a2 C.int, a3 *C.float2) C.int {
+	p2 := intPtr(a2)
+	v4 := float64(ldF32(p2, 64) - float32(a3.field_0))
+	v5 := float64(ldF32(p2, 68) - float32(a3.field_4))
+	v15 := float32(v5)
+	v6 := math.Sqrt(v5*float64(v15) + v4*v4)
+	v14 := float32(v6)
+	if v6 == 0.0 {
+		v14 = 0.0099999998
+	}
+	if float64(v14) >= float64(ldF32(p2, 176)) {
+		return 0
+	}
+	var v13 C.float2
+	v13.field_0 = C.float(float32(v4 / float64(v14)))
+	v7 := float64(v15) / float64(v14)
+	v13.field_4 = C.float(float32(v7))
+	v8 := -v7*float64(ldF32(p2, 84)) + -float64(v13.field_0)*float64(ldF32(p2, 80))
+	v16 := float32(v8)
+	if v8 > 0.0 && sub_550480(a2) == 0 {
+		stF32(p2, 80, float32(float64(v16)*float64(v13.field_0)+float64(ldF32(p2, 80))))
+		stF32(p2, 84, float32(float64(v16)*float64(v13.field_4)+float64(ldF32(p2, 84))))
+	}
+	v9 := float64(ldF32(p2, 176)-v14) * float64(math.Float32frombits(uint32(C.dword_587000_292492)))
+	v12 := float32(v9 * float64(v13.field_4))
+	v11 := float32(v9 * float64(v13.field_0))
+	sub_548600((*nox_object_t)(p2), C.float(v11), C.float(v12))
+	nox_xxx_collSysAddCollision_548630(a2, 0, &v13)
+	return 1
+}
+
+//export sub_5504B0
+func sub_5504B0(a2 C.int) {
+	p2 := intPtr(a2)
+	if ldU32(p2, 8)&0x400000 == 0 {
+		a2a := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 232)) * 0.043478262))))
+		v2 := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 236)) * 0.043478262))))
+		v3 := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 240)) * 0.043478262))))
+		v4 := int32(nox_float2int(C.float(float32(float64(ldF32(p2, 244)) * 0.043478262))))
+		var a1 C.int2
+		for i := v2; i <= v4; i++ {
+			a1.field_4 = C.int(i)
+			for v6 := a2a; v6 <= v3; v6++ {
+				a1.field_0 = C.int(v6)
+				if C.sub_550580(&a1, (*C.float)(p2)) != 0 {
+					C.sub_548100(&a1, a2)
+				}
+			}
+		}
+	}
+}
