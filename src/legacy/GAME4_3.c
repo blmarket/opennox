@@ -1961,22 +1961,6 @@ char nox_xxx_mobActionMissileAtt_532610(int a1) {
 	return v3;
 }
 
-//----- (00533080) --------------------------------------------------------
-int nox_xxx_projAddVelocitySmth_533080(int a1, int a2, float a3, int a4) {
-	int result;     // eax
-	double v5;      // st7
-	double v6;      // st6
-	long double v7; // st7
-
-	result = a2;
-	v5 = *(float*)(a2 + 56) - *(float*)(a1 + 56);
-	v6 = *(float*)(a2 + 60) - *(float*)(a1 + 60);
-	v7 = sqrt(v6 * v6 + v5 * v5) / a3;
-	*(float*)a4 = v7 * *(float*)(a2 + 80) + *(float*)(a2 + 56);
-	*(float*)(a4 + 4) = v7 * *(float*)(a2 + 84) + *(float*)(a2 + 60);
-	return result;
-}
-
 //----- (00533900) --------------------------------------------------------
 void nox_xxx_orderUnit_533900(nox_object_t* ownerp, nox_object_t* creaturep, int orderType) {
 	int owner = ownerp;
@@ -2185,13 +2169,6 @@ void sub_533EB0(int a1, int a2) {
 	}
 }
 
-//----- (00534120) --------------------------------------------------------
-int sub_534120(int a1, float2* a2) {
-	return *getMemFloatPtr(0x587000, 194140 + 8 * *(short*)(a1 + 124)) * a2->field_4 +
-			   *getMemFloatPtr(0x587000, 194136 + 8 * *(short*)(a1 + 124)) * a2->field_0 >
-		   0.89999998;
-}
-
 //----- (005341A0) --------------------------------------------------------
 void nox_ai_debug_print(char* str);
 void nox_ai_debug_printf_5341A0(char* a1, ...) {
@@ -2226,30 +2203,6 @@ int nox_xxx_monsterCanMelee_534220(int a1) {
 	} else {
 		return 1;
 	}
-}
-
-//----- (00534320) --------------------------------------------------------
-int nox_xxx_monsterIsMoveing_534320(int a1) { return *(float*)(a1 + 548) >= 0.0099999998; }
-
-//----- (00534390) --------------------------------------------------------
-int nox_xxx_monsterCanAttackAtWill_534390(nox_object_t* a1) {
-	return *(float*)(*(uint32_t*)((int)a1 + 748) + 1304) > 0.66000003;
-}
-
-//----- (005343C0) --------------------------------------------------------
-int sub_5343C0(int a1) {
-	int v1; // ecx
-
-	v1 = *(uint32_t*)(a1 + 748);
-	return *(float*)(v1 + 1304) < 0.66000003 && *(float*)(v1 + 1304) > 0.33000001;
-}
-
-//----- (00534400) --------------------------------------------------------
-int sub_534400(int a1) {
-	int v1; // ecx
-
-	v1 = *(uint32_t*)(a1 + 748);
-	return *(float*)(v1 + 1304) < 0.33000001 && *(float*)(v1 + 1304) > 0.079999998;
 }
 
 //----- (00534440) --------------------------------------------------------
@@ -6712,24 +6665,6 @@ char nox_xxx_mobActionCast_5413B0(nox_object_t* a1p, int a2) {
 	return v4;
 }
 
-//----- (00541490) --------------------------------------------------------
-void nox_xxx_mobCastRandomRecoil_541490(int a1, float* a2, float2* a3) {
-	double v3; // st7
-	float v4;  // [esp+4h] [ebp-14h]
-	float v5;  // [esp+1Ch] [ebp+4h]
-	float v6;  // [esp+1Ch] [ebp+4h]
-
-	v5 = 1.0 - *(float*)(*(uint32_t*)(a1 + 748) + 1320);
-	*a3 = *((float2*)a2 + 7);
-	v4 = v5 + 1.0;
-	v3 = nox_common_randomFloat_416030(v5, v4);
-	a3->field_0 = a3->field_0 - v3 * a2[20] * 6.0;
-	a3->field_4 = a3->field_4 - v3 * a2[21] * 6.0;
-	v6 = v5 * 0.80000001 + 0.2;
-	a3->field_0 = nox_common_randomFloat_416030(-60.0, 60.0) * v6 + a3->field_0;
-	a3->field_4 = nox_common_randomFloat_416030(-60.0, 60.0) * v6 + a3->field_4;
-}
-
 //----- (00542BF0) --------------------------------------------------------
 void* nox_objectTypeGetXfer(char* id);
 char* sub_542BF0(int a1, int a2, int a3) {
@@ -7327,32 +7262,6 @@ void nox_xxx_mobSearchEdible2_544A40(int a1, int a2) {
 					}
 				}
 			}
-		}
-	}
-}
-
-//----- (00544AE0) --------------------------------------------------------
-int sub_544AE0(int a1, float a2) {
-	*getMemU32Ptr(0x5D4594, 2489440) = 0;
-	*getMemU32Ptr(0x5D4594, 2489448) = 1259902592;
-	nox_xxx_unitsGetInCircle_517F90((float2*)(a1 + 56), a2, sub_544B20, a1);
-	return *getMemU32Ptr(0x5D4594, 2489440);
-}
-
-//----- (00544B20) --------------------------------------------------------
-void sub_544B20(int a1, int a2) {
-	double v2; // st7
-	double v3; // st6
-	double v4; // st5
-
-	if (*(uint32_t*)(a1 + 8) & 0x1000000 && nox_xxx_playerClassCanUseItem_57B3D0(a1, 0) &&
-		nox_xxx_unitCanInteractWith_5370E0(a2, a1, 0)) {
-		v2 = *(float*)(a1 + 56) - *(float*)(a2 + 56);
-		v3 = *(float*)(a1 + 60) - *(float*)(a2 + 60);
-		v4 = v3 * v3 + v2 * v2;
-		if (v4 < *getMemFloatPtr(0x5D4594, 2489448)) {
-			*getMemFloatPtr(0x5D4594, 2489448) = v4;
-			*getMemU32Ptr(0x5D4594, 2489440) = a1;
 		}
 	}
 }

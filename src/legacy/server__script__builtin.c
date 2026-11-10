@@ -116,17 +116,6 @@ void nox_server_gotoHome(nox_object_t* obj) {
 	}
 }
 
-//----- (00514C60) --------------------------------------------------------
-int nox_script_GetQuestFloat_514C60() {
-	int v0; // eax
-	int v2; // [esp+0h] [ebp-4h]
-
-	v0 = nox_script_pop();
-	*(float*)&v2 = sub_500770((char*)nox_script_getString_512E40(v0));
-	nox_script_push(v2);
-	return 0;
-}
-
 //----- (00515550) --------------------------------------------------------
 int nox_script_JournalDelete_515550() {
 	int v0; // esi

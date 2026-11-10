@@ -2130,13 +2130,6 @@ int sub_521820(int a1, nox_mapgen_room_t* a2) {
 	return result;
 }
 
-//----- (00521880) --------------------------------------------------------
-int nox_xxx_mapGenSetRoomPos_521880(nox_mapgen_room_t* a1, float2* a2) {
-	a1->pos = *a2;
-	nox_xxx_mapGenRoundFloatToPtr_520DF0(a2, (uint32_t*)&a1->grid_pos);
-	return nox_xxx_mapGenUpdateRoomRect_521850(a1);
-}
-
 //----- (00521940) --------------------------------------------------------
 nox_mapgen_room_t* nox_xxx_mapGenMakeRoomStruct_521940(int a1, int a2) {
 	nox_mapgen_room_t* result; // eax
@@ -2183,26 +2176,6 @@ nox_mapgen_room_t* nox_xxx_mapGenPrepareRoom_521990(int a1) {
 		nox_xxx_mapGenRandFunc_526AC0(0, 2);
 	}
 	return nox_xxx_mapGenMakeRoomStruct_521940(v4, v5);
-}
-
-//----- (00521B00) --------------------------------------------------------
-double sub_521B00(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
-	return (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->width - a2->width) * 32.526913 + a1->pos.field_0;
-}
-
-//----- (00521B30) --------------------------------------------------------
-double sub_521B30(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
-	return (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->height - a2->height) * 32.526913 + a1->pos.field_4;
-}
-
-//----- (00521B60) --------------------------------------------------------
-double sub_521B60(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
-	return a2->pos.field_0 - (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->width - a2->width) * 32.526913;
-}
-
-//----- (00521B90) --------------------------------------------------------
-double sub_521B90(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
-	return a2->pos.field_4 - (double)nox_xxx_mapGenRandFunc_526AC0(0, a1->height - a2->height) * 32.526913;
 }
 
 //----- (00521BC0) --------------------------------------------------------
@@ -3091,52 +3064,6 @@ int nox_xxx_netSendVampFx_523270(char a1, short* a2, short a3) {
 	return nox_xxx_netSendFxAllCli_523030(&a1a, a2a, 11);
 }
 
-//----- (00523530) --------------------------------------------------------
-int nox_xxx_netClientPredictLinear_523530(int a1) {
-	short v1;      // ax
-	double v2;     // st7
-	long long v3;  // rax
-	double v4;     // st7
-	long long v5;  // rax
-	double v6;     // st7
-	short v7;      // cx
-	long long v8;  // rax
-	double v9;     // st7
-	long long v10; // rax
-	double v11;    // st7
-	int result;    // eax
-	int i;         // esi
-	char v14[14];  // [esp+4h] [ebp-10h]
-
-	v14[0] = -75;
-	v1 = nox_xxx_netGetUnitCodeServ_578AC0((uint32_t*)a1);
-	v2 = *(float*)(a1 + 56);
-	*(uint16_t*)&v14[1] = v1;
-	*(uint16_t*)&v14[3] = *(uint16_t*)(a1 + 4);
-	v3 = (long long)v2;
-	v4 = *(float*)(a1 + 60);
-	*(uint16_t*)&v14[5] = v3;
-	v5 = (long long)v4;
-	v6 = *(float*)(a1 + 112) * 16.0;
-	v7 = *(uint16_t*)(a1 + 124);
-	*(uint16_t*)&v14[7] = v5;
-	*(uint16_t*)&v14[9] = v7;
-	v8 = (long long)v6;
-	v9 = *(float*)(a1 + 80) * 16.0;
-	v14[11] = v8;
-	v10 = (long long)v9;
-	v11 = *(float*)(a1 + 84) * 16.0;
-	v14[12] = v10;
-	v14[13] = (long long)v11;
-	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
-	for (i = result; result; i = result) {
-		nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), 1, v14,
-										   14);
-		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
-	}
-	return result;
-}
-
 //----- (005235F0) --------------------------------------------------------
 void nox_xxx_mapGenSetFlags_5235F0(char a1) {
 	int v3; // [esp+0h] [ebp-4h]
@@ -3176,26 +3103,6 @@ int nox_xxx_netSendShieldFx_523670(int a1, float* a2) {
 	}
 	v5[3] = v2;
 	return nox_xxx_netSendFxAllCli_523030((float2*)(a1 + 56), v5, 4);
-}
-
-//----- (005236F0) --------------------------------------------------------
-int nox_xxx_sendSummonStartFX_5236F0(short a1, float* a2, char a3, short a4, short a5) {
-	double v5;    // st7
-	long long v6; // rax
-	double v7;    // st7
-	char v9[12];  // [esp+4h] [ebp-Ch]
-
-	v9[0] = 126;
-	*(uint16_t*)&v9[5] = a1;
-	*(uint16_t*)&v9[7] = a4;
-	v5 = *a2;
-	v9[9] = a3;
-	v6 = (long long)v5;
-	v7 = a2[1];
-	*(uint16_t*)&v9[1] = v6;
-	*(uint16_t*)&v9[3] = (long long)v7;
-	*(uint16_t*)&v9[10] = a5;
-	return nox_xxx_netSendPacket0_4E5420(255, v9, 12, 0, 1);
 }
 
 //----- (00523830) --------------------------------------------------------
@@ -3352,70 +3259,6 @@ int sub_523A10(nox_mapgen_room_t* a1, nox_mapgen_room_t* a2) {
 	return sub_521200(a1) == 0;
 }
 
-//----- (00523C30) --------------------------------------------------------
-int sub_523C30(nox_mapgen_room_t* a1, int a2) {
-	int result; // eax
-	int v3;     // edx
-
-	result = (int)a1;
-	switch (a1->kind) {
-	case 2:
-		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
-		result = *(uint32_t*)&a1->rect.field_4;
-		*(uint32_t*)(a2 + 4) = result;
-		break;
-	case 3:
-		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
-		*(uint32_t*)(a2 + 4) = *(uint32_t*)&a1->rect.field_C;
-		break;
-	case 4:
-		v3 = *(uint32_t*)&a1->rect.field_8;
-		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
-		break;
-	case 5:
-		v3 = *(uint32_t*)&a1->rect.field_0;
-		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
-		break;
-	default:
-		return result;
-	}
-	return result;
-}
-
-//----- (00523CB0) --------------------------------------------------------
-int sub_523CB0(nox_mapgen_room_t* a1, int a2) {
-	int result; // eax
-	int v3;     // edx
-
-	result = (int)a1;
-	switch (a1->kind) {
-	case 2:
-		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
-		result = *(uint32_t*)&a1->rect.field_C;
-		*(uint32_t*)(a2 + 4) = result;
-		break;
-	case 3:
-		*(float*)a2 = (a1->rect.field_8 + a1->rect.field_0) * 0.5;
-		*(uint32_t*)(a2 + 4) = *(uint32_t*)&a1->rect.field_4;
-		break;
-	case 4:
-		v3 = *(uint32_t*)&a1->rect.field_0;
-		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
-		break;
-	case 5:
-		v3 = *(uint32_t*)&a1->rect.field_8;
-		*(uint32_t*)a2 = v3;
-		*(float*)(a2 + 4) = (a1->rect.field_C + a1->rect.field_4) * 0.5;
-		break;
-	default:
-		return result;
-	}
-	return result;
-}
-
 //----- (00523D30) --------------------------------------------------------
 float* sub_523D30(nox_mapgen_room_t* a1, float* a2) {
 	float* result;         // eax
@@ -3519,15 +3362,6 @@ nox_mapgen_room_t* nox_xxx_mapGenMakeHall_523EC0(int a1, int a2, int a3) {
 
 	v3 = nox_xxx_mapGenRandFunc2_526B00(*(uint32_t*)(a1 + 4), *(uint32_t*)(a1 + 8));
 	return sub_523E30(a2, a3, v3);
-}
-
-//----- (00524070) --------------------------------------------------------
-int sub_524070(int a1, nox_mapgen_room_t* a2) {
-	nox_mapgen_decor_t* result; // eax
-
-	result = sub_524090(a2, (int*)(a1 + 184));
-	a2->decor = result;
-	return (int)result;
 }
 
 // 524300: using guessed type void  nullsub_28(uint32_t);
@@ -5078,23 +4912,6 @@ int nox_xxx_mapGenPrefabMkRoom_526100(int a1, nox_mapgen_prefab_t* a2) {
 	return result;
 }
 
-//----- (00526260) --------------------------------------------------------
-long long sub_526260(nox_mapgen_room_t* a1, float* a2) {
-	int v2;           // ecx
-	long long result; // rax
-
-	v2 = *getMemU32Ptr(0x5D4594, 2487588 + 4 * *getMemU32Ptr(0x5D4594, 2487608));
-	*a2 = *getMemFloatPtr(0x5D4594, 2487612 + 8 * v2);
-	a2[1] = *getMemFloatPtr(0x5D4594, 2487616 + 8 * v2);
-	++*getMemU32Ptr(0x5D4594, 2487608);
-	*a2 = *a2 - a1->size.field_0 * 0.5;
-	a2[1] = a2[1] - a1->size.field_4 * 0.5;
-	*a2 = (double)(int)(long long)(*a2 * 0.030743772) * 32.526913;
-	result = (long long)(a2[1] * 0.030743772);
-	a2[1] = (double)(int)result * 32.526913;
-	return result;
-}
-
 //----- (005262F0) --------------------------------------------------------
 int sub_5262F0(int a1, nox_mapgen_prefab_t* a2) {
 	int v2;        // eax
@@ -5462,11 +5279,6 @@ int nox_xxx_mapGenPlacePrefabs_526830(int a1) {
 		v1 = v1->next;
 	} while (v1);
 	return 1;
-}
-
-//----- (00526BC0) --------------------------------------------------------
-double sub_526BC0(float a1, float a2) {
-	return (double)(unsigned int)nox_platform_rand() * (a2 - a1) * 0.000030518509 + a1;
 }
 
 //----- (00526DD0) --------------------------------------------------------
@@ -7720,18 +7532,6 @@ LABEL_156:
 // 52ADE0: using guessed type char var_200[256];
 // 52ADE0: using guessed type char var_100[256];
 
-//----- (0052BEB0) --------------------------------------------------------
-int sub_52BEB0(int a1, int a2, int a3, int a4) {
-	int v4;   // eax
-	float v6; // [esp+0h] [ebp-10h]
-
-	v6 = nox_xxx_gamedataGetFloat_419D40("InversionRange");
-	nox_xxx_getMissilesInCircle_518170(a4 + 56, v6, nox_xxx_changeOwner_52BE40, a3);
-	v4 = nox_xxx_spellGetAud44_424800(a1, 0);
-	nox_xxx_aud_501960(v4, a4, 0, 0);
-	return 1;
-}
-
 //----- (0052BF20) --------------------------------------------------------
 int nox_xxx_castSpellWinkORrestoreHealth_52BF20(int a1, int a2, int a3, int a4, int* a5) {
 	int result; // eax
@@ -8332,23 +8132,6 @@ void sub_52CF90(int a1, int a2) {
 			}
 		}
 	}
-}
-
-//----- (0052D060) --------------------------------------------------------
-void sub_52D060(int a1, int a2) {
-	int v2;    // eax
-	int v3;    // eax
-	float4 v5; // [esp+0h] [ebp-10h]
-
-	v2 = *(uint32_t*)(a1 + 748);
-	v5.field_0 = (double)(int)(23 * *(uint32_t*)(v2 + 16)) - 34.0;
-	v5.field_4 = (double)(int)(23 * *(uint32_t*)(v2 + 20)) - 34.0;
-	v5.field_8 = (double)(int)(23 * *(uint32_t*)(v2 + 16)) + 34.0;
-	v3 = *(uint32_t*)(v2 + 20);
-	*getMemU32Ptr(0x5D4594, 2487716) = a2;
-	v5.field_C = (double)(23 * v3) + 34.0;
-	nox_xxx_getUnitsInRect_517C10(&v5, sub_52CE60, 0);
-	*getMemU32Ptr(0x5D4594, 2487716) = 0;
 }
 
 //----- (0052D330) --------------------------------------------------------
@@ -9179,19 +8962,6 @@ LABEL_24:
 	LOWORD(v6) = nox_float2int(v11);
 	nox_xxx_playerManaAdd_4EEB80(a1, v6);
 	return 1;
-}
-
-//----- (0052E610) --------------------------------------------------------
-int sub_52E610(int* a1, int a2) {
-	float v3; // [esp+0h] [ebp-10h]
-
-	*getMemU32Ptr(0x5D4594, 2487828) = 0;
-	*getMemU32Ptr(0x5D4594, 2487876) = 1287568416;
-	*getMemU32Ptr(0x5D4594, 2487836) = *a1;
-	*getMemU32Ptr(0x5D4594, 2487840) = a1[1];
-	v3 = nox_xxx_gamedataGetFloat_419D40("ManaDrainRange");
-	nox_xxx_unitsGetInCircle_517F90((float2*)a1, v3, sub_52E660, a2);
-	return *getMemU32Ptr(0x5D4594, 2487828);
 }
 
 //----- (0052E660) --------------------------------------------------------
