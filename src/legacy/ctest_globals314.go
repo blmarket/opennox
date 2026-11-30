@@ -16,35 +16,35 @@ import "C"
 import "unsafe"
 
 func ctest_4776B0(s *C.wchar2_t) {
-	C.nox_xxx_cursorSetTooltip_4776B0(s)
+	nox_xxx_cursorSetTooltip_4776B0(s)
 }
 
 func ctest_478480(a1, a2 int32, a3 *C.int, a4 int32) int32 {
-	return int32(C.sub_478480(C.int(a1), C.int(a2), a3, C.int(a4)))
+	return int32(sub_478480(C.int(a1), C.int(a2), a3, C.int(a4)))
 }
 
 func ctest_478650(a1, a2 int32, a3 uint32) int32 {
-	return int32(C.sub_478650(C.int(a1), C.int(a2), C.uint(a3)))
+	return int32(sub_478650(C.int(a1), C.int(a2), C.uint(a3)))
 }
 
 func ctest_478850(a1 int32, a2 int16, a3, a4 int32) {
-	C.sub_478850(C.int(a1), C.short(a2), C.int(a3), C.int(a4))
+	sub_478850(C.int(a1), C.short(a2), C.int(a3), C.int(a4))
 }
 
 func ctest_478E50(a1, a2 int32, a3 uint32) int32 {
-	return int32(C.sub_478E50(C.int(a1), C.int(a2), C.uint(a3)))
+	return int32(sub_478E50(C.int(a1), C.int(a2), C.uint(a3)))
 }
 
 func ctest_479280() {
-	C.sub_479280()
+	sub_479280()
 }
 
 func ctest_479B00(a1, a2 int32, a3 *C.int, a4 int32) int32 {
-	return int32(C.nox_xxx_guiDialog_479B00(C.int(a1), C.int(a2), a3, C.int(a4)))
+	return int32(nox_xxx_guiDialog_479B00(C.int(a1), C.int(a2), a3, C.int(a4)))
 }
 
 func ctest_480EF0(a1 int32) uintptr {
-	return uintptr(unsafe.Pointer(C.nox_xxx_edgeDraw_480EF0(C.int(a1), 0, 0, nil, nil, 0, 0, 0, 0, 0)))
+	return uintptr(unsafe.Pointer(nox_xxx_edgeDraw_480EF0(C.int(a1), 0, 0, nil, nil, 0, 0, 0, 0, 0)))
 }
 
 func ctest314_getShopState() (uint32, uint32, uint32, uint32, uint32) {

@@ -710,3 +710,4 @@ nox_gui_animation* nox_wnd_xxx_1309740 = 0;
 void* dword_5d4594_1308156 = 0;
 void* dword_5d4594_1308160 = 0;
 void* dword_5d4594_1308164 = 0;
+uint32_t dword_5d4594_1193156 = 0;
