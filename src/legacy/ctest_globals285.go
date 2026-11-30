@@ -38,7 +38,7 @@ extern uint32_t dword_587000_145668;
 extern uint32_t dword_5d4594_1090040;
 extern uint32_t dword_587000_145664;
 extern uint32_t dword_5d4594_1090044;
-extern uint32_t dword_5d4594_1090100;
+extern nox_window* dword_5d4594_1090100;
 extern unsigned int nox_player_netCode_85319C;
 extern uint32_t dword_5d4594_1090120;
 extern nox_window* dword_5d4594_1090048;
@@ -54,53 +54,53 @@ import "unsafe"
 
 // server__script__file.c
 func ctest_nox_script_readWriteYyy_542380(f1, f2 unsafe.Pointer, a3 int32) int32 {
-	return int32(C.nox_script_readWriteYyy_542380((*C.FILE)(f1), (*C.FILE)(f2), C.int(a3)))
+	return int32(nox_script_readWriteYyy_542380((*C.FILE)(f1), (*C.FILE)(f2), C.int(a3)))
 }
 func ctest_nox_script_readWriteWww_5417C0(a1, a2, a3 unsafe.Pointer) uint32 {
-	return uint32(C.nox_script_readWriteWww_5417C0((*C.FILE)(a1), (*C.FILE)(a2), (*C.FILE)(a3)))
+	return uint32(nox_script_readWriteWww_5417C0((*C.FILE)(a1), (*C.FILE)(a2), (*C.FILE)(a3)))
 }
 func ctest_sub_543110(path *C.char, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_543110(path, (*C.int)(a2)))
+	return int32(sub_543110(path, (*C.int)(a2)))
 }
 
 // server__system__trade.c
 func ctest_sub_50FD60(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_50FD60((*C.nox_trade_item_t)(a1), C.int(a2)))
+	return int32(sub_50FD60((*C.nox_trade_item_t)(a1), C.int(a2)))
 }
 func ctest_nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_servShopStart_50EF10_trade(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_servShopStart_50EF10_trade(C.int(a1), C.int(a2)))
 }
 func ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 unsafe.Pointer, a2 int32, a3 float32) int32 {
-	return int32(C.nox_xxx_tradeP2PAddOffer2_50F820_trade((*C.nox_trade_session_t)(a1), C.int(a2), C.float(a3)))
+	return int32(nox_xxx_tradeP2PAddOffer2_50F820_trade((*C.nox_trade_session_t)(a1), C.int(a2), C.float(a3)))
 }
 func ctest_sub_5100C0_trade(a1 int32, a2 unsafe.Pointer, a3 int32) {
-	C.sub_5100C0_trade(C.int(a1), (*C.nox_trade_session_t)(a2), C.int(a3))
+	sub_5100C0_trade(C.int(a1), (*C.nox_trade_session_t)(a2), C.int(a3))
 }
 func ctest_sub_510640_trade(a1 int32, a2 unsafe.Pointer, a3 int32, a4 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_510640_trade(C.int(a1), (*C.nox_trade_session_t)(a2), C.int(a3), (*C.float)(a4)))
+	return unsafe.Pointer(sub_510640_trade(C.int(a1), (*C.nox_trade_session_t)(a2), C.int(a3), (*C.float)(a4)))
 }
 func ctest_sub_5109C0_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_5109C0_trade((*C.int)(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return unsafe.Pointer(sub_5109C0_trade((*C.int)(a1), C.int(a2), (*C.uint32_t)(a3)))
 }
 func ctest_sub_510BE0_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_510BE0_trade((*C.int)(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return unsafe.Pointer(sub_510BE0_trade((*C.int)(a1), C.int(a2), (*C.uint32_t)(a3)))
 }
 
 // client__gui__guirank.c
 func ctest_nox_xxx_guiDrawRank_46E870() int32 {
-	return int32(C.nox_xxx_guiDrawRank_46E870())
+	return int32(nox_xxx_guiDrawRank_46E870())
 }
 func ctest_sub_46F080(a1, a2 int32) int32 {
-	return int32(C.sub_46F080(C.int(a1), C.int(a2)))
+	return int32(sub_46F080(C.int(a1), C.int(a2)))
 }
 func ctest_sub_46FB50(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_46FB50(C.int(a1), (*C.uint8_t)(a2)))
+	return unsafe.Pointer(sub_46FB50(C.int(a1), (*C.uint8_t)(a2)))
 }
 func ctest_sub_46FC50() int8 {
-	return int8(C.sub_46FC50())
+	return int8(sub_46FC50())
 }
 func ctest_sub_46FD80() int32 {
-	return int32(C.sub_46FD80())
+	return int32(sub_46FD80())
 }
 
 // Helpers

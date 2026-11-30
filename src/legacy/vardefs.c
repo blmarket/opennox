@@ -665,3 +665,7 @@ void* dword_5d4594_830232 = 0;
 uint32_t dword_5d4594_816364 = 0;
 uint32_t dword_5d4594_816376 = 0;
 float2 obj_5d4594_1046620 = {0};
+unsigned int dword_5d4594_2489420 = 0;
+unsigned int dword_5d4594_2489424 = 0;
+unsigned int dword_5d4594_2489428 = 0;
+nox_window* dword_5d4594_1090048 = 0;
