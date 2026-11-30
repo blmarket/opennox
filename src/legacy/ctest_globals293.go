@@ -15,35 +15,35 @@ import "C"
 import "unsafe"
 
 func ctest_sub_495BB0(dr, vp unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_495BB0((*C.nox_drawable)(dr), (*C.nox_draw_viewport_t)(vp)))
+	return unsafe.Pointer(sub_495BB0((*C.nox_drawable)(dr), (*C.nox_draw_viewport_t)(vp)))
 }
 
 func ctest_sub_495D00(a1 *uint32, a2 int32, a3 *uint32) int32 {
-	return int32(C.sub_495D00((*C.uint32_t)(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return int32(sub_495D00((*C.uint32_t)(a1), C.int(a2), (*C.uint32_t)(a3)))
 }
 
 func ctest_sub_49A6A0(vp, dr unsafe.Pointer) {
-	C.sub_49A6A0((*C.nox_draw_viewport_t)(vp), (*C.nox_drawable)(dr))
+	sub_49A6A0((*C.nox_draw_viewport_t)(vp), (*C.nox_drawable)(dr))
 }
 
 func ctest_sub_49B420(a1, a2 int32, a3 *int32, a4 int32) int32 {
-	return int32(C.sub_49B420(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return int32(sub_49B420(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
 }
 
 func ctest_nox_xxx_wnd_49C760(a1, a2 int32, a3 *int32, a4 int32) int32 {
-	return int32(C.nox_xxx_wnd_49C760(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return int32(nox_xxx_wnd_49C760(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
 }
 
 func ctest_sub_49CD30(x, y, w, h, c1, c2 int32) {
-	C.sub_49CD30(C.int(x), C.int(y), C.int(w), C.int(h), C.int(c1), C.int(c2))
+	sub_49CD30(C.int(x), C.int(y), C.int(w), C.int(h), C.int(c1), C.int(c2))
 }
 
 func ctest_sub_49FDB0(a1 int32) {
-	C.sub_49FDB0(C.int(a1))
+	sub_49FDB0(C.int(a1))
 }
 
 func ctest_nox_wol_servers_addResult_4A0030(srv unsafe.Pointer) int32 {
-	return int32(C.nox_wol_servers_addResult_4A0030((*C.nox_gui_server_ent_t)(srv)))
+	return int32(nox_wol_servers_addResult_4A0030((*C.nox_gui_server_ent_t)(srv)))
 }
 
 func ctestvar293_curDrawData() (unsafe.Pointer, int) {
