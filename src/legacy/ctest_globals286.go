@@ -60,60 +60,60 @@ import "unsafe"
 
 // client__gui__guibrief.c
 func ctest_sub_44E410() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_44E410())
+	return unsafe.Pointer(sub_44E410())
 }
 func ctest_sub_44E8E0(a1, a2 int32) int32 {
-	return int32(C.sub_44E8E0(C.int(a1), C.int(a2)))
+	return int32(sub_44E8E0(C.int(a1), C.int(a2)))
 }
 func ctest_sub_44F0F0(a1, a2 int32) int32 {
-	return int32(C.sub_44F0F0(C.int(a1), C.int(a2)))
+	return int32(sub_44F0F0(C.int(a1), C.int(a2)))
 }
 func ctest_sub_44F300(a1, a2 int32) int32 {
-	return int32(C.sub_44F300(C.int(a1), C.int(a2)))
+	return int32(sub_44F300(C.int(a1), C.int(a2)))
 }
 func ctest_nox_xxx_clientQuestWinScreen_450770(a1 int32) int32 {
-	return int32(C.nox_xxx_clientQuestWinScreen_450770(C.int(a1)))
+	return int32(nox_xxx_clientQuestWinScreen_450770(C.int(a1)))
 }
 func ctest_nox_client_showQuestBriefing2_450980(a1, a2 int32) int32 {
-	return int32(C.nox_client_showQuestBriefing2_450980(C.int(a1), C.int(a2)))
+	return int32(nox_client_showQuestBriefing2_450980(C.int(a1), C.int(a2)))
 }
 func ctest_nox_client_showQuestBriefing_450A30(a1, a2 int32) int32 {
-	return int32(C.nox_client_showQuestBriefing_450A30(C.int(a1), C.int(a2)))
+	return int32(nox_client_showQuestBriefing_450A30(C.int(a1), C.int(a2)))
 }
 
 // client__gui__guispell.c
 func ctest_nox_xxx_spellPutInBox_45DEB0(a1 unsafe.Pointer, a2, a3, a4 int32) int32 {
-	return int32(C.nox_xxx_spellPutInBox_45DEB0((*C.int)(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(nox_xxx_spellPutInBox_45DEB0((*C.int)(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 func ctest_nox_client_buildTrap_45E040() {
-	C.nox_client_buildTrap_45E040()
+	nox_client_buildTrap_45E040()
 }
 func ctest_nox_xxx_quickBarCreate_45E190() int32 {
-	return int32(C.nox_xxx_quickBarCreate_45E190())
+	return int32(nox_xxx_quickBarCreate_45E190())
 }
 func ctest_nox_xxx_quickbarButtonBook_45F3F0() int32 {
-	return int32(C.nox_xxx_quickbarButtonBook_45F3F0())
+	return int32(nox_xxx_quickbarButtonBook_45F3F0())
 }
 func ctest_sub_45F480(a1 int32) int32 {
-	return int32(C.sub_45F480(C.int(a1)))
+	return int32(sub_45F480(C.int(a1)))
 }
 func ctest_sub_45F9B0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_45F9B0((*C.uint32_t)(a1)))
+	return int32(sub_45F9B0((*C.uint32_t)(a1)))
 }
 func ctest_nox_xxx_quickbarDraw_45FAC0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_quickbarDraw_45FAC0((*C.uint32_t)(a1)))
+	return int32(nox_xxx_quickbarDraw_45FAC0((*C.uint32_t)(a1)))
 }
 func ctest_nox_xxx_quickBarDrawFn_45FBD0(yTop int32) int32 {
-	return int32(C.nox_xxx_quickBarDrawFn_45FBD0(C.int(yTop)))
+	return int32(nox_xxx_quickBarDrawFn_45FBD0(C.int(yTop)))
 }
 func ctest_nox_xxx_quickBarWarriorDraw_45FDE0(yTop int32) int32 {
-	return int32(C.nox_xxx_quickBarWarriorDraw_45FDE0(C.int(yTop)))
+	return int32(nox_xxx_quickBarWarriorDraw_45FDE0(C.int(yTop)))
 }
 func ctest_sub_460070() int32 {
-	return int32(C.sub_460070())
+	return int32(sub_460070())
 }
 func ctest_nox_xxx_quickbarAddTrap_460EC0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_quickbarAddTrap_460EC0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_quickbarAddTrap_460EC0(C.int(a1)))
 }
 
 // Helpers
