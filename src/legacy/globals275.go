@@ -45,9 +45,6 @@ int sub_48C9F0(int* a1);
 static int nox_go_swprintf_275_int(wchar2_t* dst, wchar2_t* fmt, int a1) {
 	return nox_swprintf(dst, fmt, a1);
 }
-static void nox_go_sub_440A20_275_int(wchar2_t* fmt, int a1) {
-	sub_440A20(fmt, a1);
-}
 static int nox_go_netSendLineMessage_275_int(int a1, wchar2_t* fmt, int v) {
 	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, v);
 }
@@ -241,7 +238,7 @@ func sub_409FB0_settings(a1 C.short, a2 C.ushort) {
 		if nox_client_isConnected_43C700() != 0 {
 			v4 := nox_strman_loadString_40F1D0(internCStr("parsecmd.c:lessonsset"), nil,
 				internCStr("C:\\NoxPost\\src\\Common\\System\\settings.c"), 389)
-			C.nox_go_sub_440A20_275_int(v4, C.int(v3))
+			sub_440A20_1i(v4, C.int(v3))
 		}
 	}
 }

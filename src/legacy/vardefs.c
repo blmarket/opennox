@@ -669,3 +669,7 @@ unsigned int dword_5d4594_2489420 = 0;
 unsigned int dword_5d4594_2489424 = 0;
 unsigned int dword_5d4594_2489428 = 0;
 nox_window* dword_5d4594_1090048 = 0;
+nox_playerInfo* nox_console_playerWhoSent_823692 = 0;
+unsigned int nox_client_consoleIsServer_823684 = 0;
+int dword_5d4594_815104 = 0;
+nox_gui_animation* nox_wnd_xxx_815040 = 0;
