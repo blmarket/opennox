@@ -2,7 +2,7 @@ package legacy
 
 /*
 #include "defs.h"
-int sub_466E20(int a1, int a2, int a3, int a4);
+int sub_466E20(uint32_t* a1);
 extern uint32_t nox_wnd_briefing_831232;
 extern uint32_t dword_5d4594_831260;
 extern uint32_t dword_5d4594_832484;
