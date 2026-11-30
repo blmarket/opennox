@@ -673,3 +673,6 @@ nox_playerInfo* nox_console_playerWhoSent_823692 = 0;
 unsigned int nox_client_consoleIsServer_823684 = 0;
 int dword_5d4594_815104 = 0;
 nox_gui_animation* nox_wnd_xxx_815040 = 0;
+int nox_server_gameSettingsUpdated = 0;
+uint32_t nox_tile_def_cnt = 0;
+nox_tileDef_t nox_tile_defs_arr[176] = {0};

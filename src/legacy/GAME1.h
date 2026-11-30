@@ -162,7 +162,7 @@ void* sub_416640();
 int sub_416650();
 void sub_416690();
 void sub_416720();
-int* sub_416770(int a1, wchar2_t* a2, const char* a3);
+int* sub_416770(int a1, wchar2_t* a2, char* a3);
 void sub_416820(int a1);
 nox_allowed_user_t* sub_416860(int a1);
 int* sub_4168A0(wchar2_t* a1);
