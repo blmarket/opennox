@@ -101,87 +101,87 @@ import "unsafe"
 
 // GAME1_3.c wrappers
 func ctest_nox_client_xxx_switchChatMap_43B510() {
-	C.nox_client_xxx_switchChatMap_43B510()
+	nox_client_xxx_switchChatMap_43B510()
 }
 func ctest_sub_43BC10(a1 unsafe.Pointer, a2 uint8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_43BC10((*C.wchar2_t)(a1), C.uchar(a2)))
+	return unsafe.Pointer(sub_43BC10((*C.wchar2_t)(a1), C.uchar(a2)))
 }
 func ctest_nox_sprintAddrPort_43BC80(addr *C.char, port uint16, dst *C.char) int32 {
-	return int32(C.nox_sprintAddrPort_43BC80(addr, C.ushort(port), dst))
+	return int32(nox_sprintAddrPort_43BC80(addr, C.ushort(port), dst))
 }
 func ctest_nox_xxx_gui_43E1A0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_gui_43E1A0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_gui_43E1A0(C.int(a1)))
 }
 func ctest_sub_43EDB0(a1 unsafe.Pointer) {
-	C.sub_43EDB0(C.HSAMPLE(a1))
+	sub_43EDB0(C.HSAMPLE(a1))
 }
 func ctest_sub_43EE00(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_43EE00(a1))
+	return int32(sub_43EE00(a1))
 }
 func ctest_sub_4417E0(a1 unsafe.Pointer, a2 *C.char) {
-	C.sub_4417E0((*C.wchar2_t)(a1), a2)
+	sub_4417E0((*C.wchar2_t)(a1), a2)
 }
 func ctest_nox_xxx_drawMessageLines_445530() int32 {
-	return int32(C.nox_xxx_drawMessageLines_445530())
+	return int32(nox_xxx_drawMessageLines_445530())
 }
 func ctest_nox_xxx_quitDialogYes_445B20() {
-	C.nox_xxx_quitDialogYes_445B20()
+	nox_xxx_quitDialogYes_445B20()
 }
 func ctest_sub_445C20() {
-	C.sub_445C20()
+	sub_445C20()
 }
 func ctest_sub_4466C0(a1, a2, a3, a4 int32) int32 {
-	return int32(C.sub_4466C0(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(sub_4466C0(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 func ctest_nox_xxx_motdAddSomeTextMB_446730(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(a1)))
+	return unsafe.Pointer(nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(a1)))
 }
 func ctest_nox_xxx_motd_4467F0() {
-	C.nox_xxx_motd_4467F0()
+	nox_xxx_motd_4467F0()
 }
 
 // server__network__sdecode.c wrapper
 func ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data unsafe.Pointer, dsz int32, v8p, unitp, v10p unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(
+	return int32(nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(
 		C.int(a1), (*C.uchar)(data), C.int(dsz), (*C.nox_playerInfo)(v8p), (*C.nox_object_t)(unitp), v10p,
 	))
 }
 
 // client__gui__guibook.c wrappers
 func ctest_nox_xxx_bookShowMB_45AD70(a1 int32) {
-	C.nox_xxx_bookShowMB_45AD70(C.int(a1))
+	nox_xxx_bookShowMB_45AD70(C.int(a1))
 }
 func ctest_nox_xxx_bookDrawList_45BD40(a1 int32) int32 {
-	return int32(C.nox_xxx_bookDrawList_45BD40(C.int(a1)))
+	return int32(nox_xxx_bookDrawList_45BD40(C.int(a1)))
 }
 func ctest_nox_xxx_book_45CF00(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_book_45CF00((*C.uint32_t)(a1)))
+	return int32(nox_xxx_book_45CF00((*C.uint32_t)(a1)))
 }
 func ctest_nox_xxx_bookDrawFn_45C7D0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_bookDrawFn_45C7D0((*C.uint32_t)(a1)))
+	return int32(nox_xxx_bookDrawFn_45C7D0((*C.uint32_t)(a1)))
 }
 func ctest_sub_45D870() {
-	C.sub_45D870()
+	sub_45D870()
 }
 
 // client__draw__lightning.c wrappers
 func ctest_nox_xxx_drawLightningStep_4BB070(a1, a2 int32) int32 {
-	return int32(C.nox_xxx_drawLightningStep_4BB070(C.int(a1), C.int(a2)))
+	return int32(nox_xxx_drawLightningStep_4BB070(C.int(a1), C.int(a2)))
 }
 func ctest_nox_xxx_lightningProc2_4BAE60(a1, a2 unsafe.Pointer, a3 int32, a4 unsafe.Pointer, a5, a6, a7 int32) int32 {
-	return int32(C.nox_xxx_lightningProc2_4BAE60((*C.int2)(a1), (*C.int2)(a2), C.int(a3), (*C.short)(a4), C.int(a5), C.int(a6), C.int(a7)))
+	return int32(nox_xxx_lightningProc2_4BAE60((*C.int2)(a1), (*C.int2)(a2), C.int(a3), (*C.short)(a4), C.int(a5), C.int(a6), C.int(a7)))
 }
 func ctest_nox_thing_lightning_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_lightning_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_lightning_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
 }
 func ctest_nox_thing_chain_lightning_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_chain_lightning_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_chain_lightning_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
 }
 func ctest_nox_thing_energy_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_energy_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_energy_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
 }
 func ctest_nox_thing_green_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_green_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_green_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
 }
 
 // Helpers
