@@ -678,3 +678,4 @@ uint32_t nox_tile_def_cnt = 0;
 nox_tileDef_t nox_tile_defs_arr[176] = {0};
 nox_render_data_t* nox_draw_curDrawData_3799572 = 0;
 nox_list_item_t nox_gui_wol_servers_list = {0};
+void* nox_monsterBin_head_2386924 = 0;

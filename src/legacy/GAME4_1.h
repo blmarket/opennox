@@ -133,7 +133,7 @@ nox_pending_own_t* sub_516F90(int a1, int a2);
 void sub_516FC0();
 int nox_xxx_readStr_517090(FILE* a1, uint8_t* a2);
 int sub_517140(FILE* a1);
-int nox_xxx_servParseMonsterDef_517170(FILE* a1, const char* a2);
+int nox_xxx_servParseMonsterDef_517170(FILE* a1, char* a2);
 uint32_t* nox_xxx_monsterListFree_5174F0();
 int nox_xxx_monsterList_517520();
 nox_monsterDef_t* nox_xxx_monsterDefByTT_517560(int a1);
