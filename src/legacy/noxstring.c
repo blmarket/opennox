@@ -483,3 +483,89 @@ int sub_46DC30(int a1, unsigned char a2, wchar2_t* a3, ...) {
 	va_end(va);
 	return sub_46DC00(a1, a2, (int)getMemAt(0x5D4594, 1089000));
 }
+
+#include "operators.h"
+extern int nox_xxx_cliCanTalkMB_4100F0(short* a1);
+extern int nox_netlist_addToMsgListCli_40EBC0(int a1, int a2, const void* a3, int a4);
+extern int nox_xxx_getFirstPlayerUnit_4DA7C0();
+extern int nox_xxx_getNextPlayerUnit_4DA7F0(int a1);
+
+int nox_xxx_netSendLineMessage_4D9EB0(int a1, wchar2_t* a2, ...) {
+	int result;
+	int v3;
+	char v4;
+	int v5;
+	wchar2_t v6[516];
+	va_list va;
+
+	va_start(va, a2);
+	result = a1;
+	if (a1 && *(uint8_t*)(a1 + 8) & 4) {
+		v3 = *(uint32_t*)(a1 + 748);
+		nox_vswprintf(&v6[260], a2, va);
+		LOBYTE(v6[0]) = -88;
+		*(wchar2_t*)((char*)v6 + 1) = 0;
+		HIBYTE(v6[1]) = 0;
+		if (nox_xxx_cliCanTalkMB_4100F0((short*)&v6[260])) {
+			v4 = HIBYTE(v6[1]) | 2;
+		} else {
+			v4 = HIBYTE(v6[1]) | 4;
+		}
+		HIBYTE(v6[1]) = v4;
+		v6[2] = 0;
+		v6[3] = 0;
+		LOBYTE(v6[5]) = 0;
+		v6[4] = (unsigned char)(nox_wcslen(&v6[260]) + 1);
+		if (v6[1] & 0x400) {
+			nox_wcscpy((wchar2_t*)((char*)&v6[5] + 1), &v6[260]);
+			v5 = 2;
+		} else {
+			nox_sprintf((char*)&v6[5] + 1, "%S", &v6[260]);
+			v5 = 1;
+		}
+		result = nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(v3 + 276) + 2064), 1, v6,
+													v5 * LOBYTE(v6[4]) + 11);
+	}
+	va_end(va);
+	return result;
+}
+
+int nox_xxx_printToAll_4D9FD0(char a1, wchar2_t* a2, ...) {
+	char v2;
+	int v3;
+	int result;
+	int i;
+	wchar2_t v6[516];
+	va_list va;
+
+	va_start(va, a2);
+	nox_vswprintf(&v6[260], a2, va);
+	LOBYTE(v6[0]) = -88;
+	*(wchar2_t*)((char*)v6 + 1) = 0;
+	HIBYTE(v6[1]) = a1;
+	if (nox_xxx_cliCanTalkMB_4100F0((short*)&v6[260])) {
+		v2 = HIBYTE(v6[1]) | 2;
+	} else {
+		v2 = HIBYTE(v6[1]) | 4;
+	}
+	HIBYTE(v6[1]) = v2;
+	v6[2] = 0;
+	v6[3] = 0;
+	LOBYTE(v6[5]) = 0;
+	v6[4] = (unsigned char)(nox_wcslen(&v6[260]) + 1);
+	if (v6[1] & 0x400) {
+		nox_wcscpy((wchar2_t*)((char*)&v6[5] + 1), &v6[260]);
+		v3 = 2;
+	} else {
+		nox_sprintf((char*)&v6[5] + 1, "%S", &v6[260]);
+		v3 = 1;
+	}
+	result = nox_xxx_getFirstPlayerUnit_4DA7C0();
+	for (i = result; result; i = result) {
+		nox_netlist_addToMsgListCli_40EBC0(*(unsigned char*)(*(uint32_t*)(*(uint32_t*)(i + 748) + 276) + 2064), 1, v6,
+										   v3 * LOBYTE(v6[4]) + 11);
+		result = nox_xxx_getNextPlayerUnit_4DA7F0(i);
+	}
+	va_end(va);
+	return result;
+}

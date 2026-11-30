@@ -703,3 +703,4 @@ obj_5D4594_2650668_t** ptr_5D4594_2650668 = 0;
 const int ptr_5D4594_2650668_cap = 128;
 nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX] = {0};
 uint32_t nox_client_fadeObjects_80836 = 1;
+nox_list_item_t nox_common_maplist = {0};
