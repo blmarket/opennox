@@ -659,3 +659,4 @@ nox_window* dword_5d4594_1321236 = 0;
 nox_window* dword_5d4594_1321240 = 0;
 nox_window* dword_5d4594_1321248 = 0;
 nox_window* dword_5d4594_1321244 = 0;
+nox_window* nox_wnd_quitMenu_825760 = 0;
