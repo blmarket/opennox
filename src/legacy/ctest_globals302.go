@@ -13,31 +13,31 @@ import "C"
 import "unsafe"
 
 func ctest_nox_client_invAlterWeapon_4672C0() {
-	C.nox_client_invAlterWeapon_4672C0()
+	nox_client_invAlterWeapon_4672C0()
 }
 func ctest_sub_467470(a1 int32, a2 float32) int32 {
-	return int32(C.sub_467470(C.int(a1), C.float(a2)))
+	return int32(sub_467470(C.int(a1), C.float(a2)))
 }
 func ctest_sub_467C10() int32 {
-	return int32(C.sub_467C10())
+	return int32(sub_467C10())
 }
 func ctest_nox_xxx_cmdSayDo_46A4B0(a1 unsafe.Pointer, a2 int32) uint32 {
-	return uint32(C.nox_xxx_cmdSayDo_46A4B0((*C.wchar2_t)(a1), C.int(a2)))
+	return uint32(nox_xxx_cmdSayDo_46A4B0((*C.wchar2_t)(a1), C.int(a2)))
 }
 func ctest_sub_46A7E0(a1 unsafe.Pointer, a2, a3, a4 int32) int32 {
-	return int32(C.sub_46A7E0((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(sub_46A7E0((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 func ctest_sub_46A820(a1, a2, a3, a4 int32) int32 {
-	return int32(C.sub_46A820(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(sub_46A820(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 func ctest_sub_46E170(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_46E170((*C.wchar2_t)(a1)))
+	return unsafe.Pointer(sub_46E170((*C.wchar2_t)(a1)))
 }
 func ctest_sub_470DE0() int32 {
-	return int32(C.sub_470DE0())
+	return int32(sub_470DE0())
 }
 func ctest_sub_470E90(a1, a2 int32) int32 {
-	return int32(C.sub_470E90(C.int(a1), C.int(a2)))
+	return int32(sub_470E90(C.int(a1), C.int(a2)))
 }
 
 func ctestvar_nox_player_netCode_302() (unsafe.Pointer, int) {
