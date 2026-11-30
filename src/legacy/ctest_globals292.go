@@ -18,43 +18,43 @@ import "C"
 import "unsafe"
 
 func ctest_nox_xxx_guiKick_48D0A0(a1, a2 int32, a3 *int32, a4 int32) int32 {
-	return int32(C.nox_xxx_guiKick_48D0A0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return int32(nox_xxx_guiKick_48D0A0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
 }
 
 func ctest_sub_48D5A0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_48D5A0(C.int(a1)))
+	return unsafe.Pointer(sub_48D5A0(C.int(a1)))
 }
 
 func ctest_sub_48D660() int32 {
-	return int32(C.sub_48D660())
+	return int32(sub_48D660())
 }
 
 func ctest_sub_48E000(a1 unsafe.Pointer, a2 *uint32) bool {
-	return bool(C.sub_48E000((*C.int4)(a1), (*C.uint32_t)(a2)))
+	return bool(sub_48E000((*C.int4)(a1), (*C.uint32_t)(a2)))
 }
 
 func ctest_sub_48E240(a1 int32, a2 unsafe.Pointer) int8 {
-	return int8(C.sub_48E240(C.int(a1), (*C.nox_chat_bubble_t)(a2)))
+	return int8(sub_48E240(C.int(a1), (*C.nox_chat_bubble_t)(a2)))
 }
 
 func ctest_sub_48E5C0(a1 unsafe.Pointer, a2, a3 int32) int32 {
-	return int32(C.sub_48E5C0((*C.nox_chat_bubble_t)(a1), C.int(a2), C.int(a3)))
+	return int32(sub_48E5C0((*C.nox_chat_bubble_t)(a1), C.int(a2), C.int(a3)))
 }
 
 func ctest_nox_xxx_netCliProcUpdateStream_494A60(a1 *byte, a2 int32, a3 *uint32) int32 {
-	return int32(C.nox_xxx_netCliProcUpdateStream_494A60((*C.uchar)(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return int32(nox_xxx_netCliProcUpdateStream_494A60((*C.uchar)(a1), C.int(a2), (*C.uint32_t)(a3)))
 }
 
 func ctest_nox_xxx_netCliUpdateStream2_494C30(a1 *byte, a2 int32, a3 *int32) int32 {
-	return int32(uintptr(unsafe.Pointer(C.nox_xxx_netCliUpdateStream2_494C30((*C.uchar)(a1), C.int(a2), (*C.int)(a3)))))
+	return int32(uintptr(unsafe.Pointer(nox_xxx_netCliUpdateStream2_494C30((*C.uchar)(a1), C.int(a2), (*C.int)(a3)))))
 }
 
 func ctest_sub_495210(a1 int32) int32 {
-	return int32(C.sub_495210(C.int(a1)))
+	return int32(sub_495210(C.int(a1)))
 }
 
 func ctest_sub_495430() int32 {
-	return int32(C.sub_495430())
+	return int32(sub_495430())
 }
 
 func ctestvar292_1197308() (unsafe.Pointer, int) {
