@@ -50,75 +50,75 @@ import "C"
 import "unsafe"
 
 func ctest_nox_thing_door_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_door_draw((*C.uint32_t)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_door_draw((*C.uint32_t)(a1), (*C.nox_drawable)(dr)))
 }
 
 func ctest_nox_thing_monster_gen_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_monster_gen_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_monster_gen_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
 }
 
 func ctest_nox_thing_bubble_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_bubble_draw((*C.uint32_t)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_bubble_draw((*C.uint32_t)(a1), (*C.nox_drawable)(dr)))
 }
 
 func ctest_nox_xxx_clientDrawAll_436100_draw_A() {
-	C.nox_xxx_clientDrawAll_436100_draw_A()
+	nox_xxx_clientDrawAll_436100_draw_A()
 }
 
 func ctest_nox_xxx_clientDrawAll_436100_draw_B() {
-	C.nox_xxx_clientDrawAll_436100_draw_B()
+	nox_xxx_clientDrawAll_436100_draw_B()
 }
 
 func ctest_sub_436F50() int32 {
-	return int32(C.sub_436F50())
+	return int32(sub_436F50())
 }
 
 func ctest_sub_4CBD30() uintptr {
-	return uintptr(unsafe.Pointer(C.sub_4CBD30()))
+	return uintptr(unsafe.Pointer(sub_4CBD30()))
 }
 
 func ctest_sub_4CBF60(a1 uintptr, a2 uint32, a3, a4 int32) int32 {
-	return int32(C.sub_4CBF60(C.int(a1), C.uint(a2), C.int(a3), C.int(a4)))
+	return int32(sub_4CBF60(C.int(a1), C.uint(a2), C.int(a3), C.int(a4)))
 }
 
 func ctest_sub_4A22A0(a1 uintptr, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_4A22A0(C.int(a1), (*C.int)(a2)))
+	return int32(sub_4A22A0(C.int(a1), (*C.int)(a2)))
 }
 
 func ctest_nox_xxx_netDrawRays_49BDD0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netDrawRays_49BDD0((*C.uchar)(a1)))
+	return int32(nox_xxx_netDrawRays_49BDD0((*C.uchar)(a1)))
 }
 
 func ctest_sub_454740() uintptr {
-	return uintptr(unsafe.Pointer(C.sub_454740()))
+	return uintptr(unsafe.Pointer(sub_454740()))
 }
 
 func ctest_nox_xxx_gui_4AD320(a1 int32) int32 {
-	return int32(C.nox_xxx_gui_4AD320(C.int(a1)))
+	return int32(nox_xxx_gui_4AD320(C.int(a1)))
 }
 
 func ctest_sub_4AD840() int32 {
-	return int32(C.sub_4AD840())
+	return int32(sub_4AD840())
 }
 
 func ctest_sub_4A4A20(a1 uintptr, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return int32(C.sub_4A4A20(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return int32(sub_4A4A20(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
 }
 
 func ctest_sub_4A4B70(a1 int32) uintptr {
-	return uintptr(C.sub_4A4B70(C.int(a1)))
+	return uintptr(sub_4A4B70(C.int(a1)))
 }
 
 func ctest_nox_xxx_dieArmor_54E170_obj_die(a1 uintptr) {
-	C.nox_xxx_dieArmor_54E170_obj_die(C.int(a1))
+	nox_xxx_dieArmor_54E170_obj_die(C.int(a1))
 }
 
 func ctest_nox_xxx_dieWeapon_54E370_obj_die(a1 uintptr) {
-	C.nox_xxx_dieWeapon_54E370_obj_die(C.int(a1))
+	nox_xxx_dieWeapon_54E370_obj_die(C.int(a1))
 }
 
 func ctest_nox_thing_animate_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(C.nox_thing_animate_draw((*C.uint32_t)(a1), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_animate_draw((*C.uint32_t)(a1), (*C.nox_drawable)(dr)))
 }
 
 func ctestvar_dword_5d4594_1304328_278() *uint32 {
