@@ -1,0 +1,788 @@
+package legacy
+
+/*
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include "defs.h"
+#include "GAME3_2.h"
+#include "GAME5_2.h"
+#include "noxstring.h"
+
+extern uint32_t dword_5d4594_2516328;
+extern uint32_t dword_5d4594_2516344;
+extern uint32_t dword_5d4594_2516348;
+extern uint32_t dword_5d4594_2516352;
+extern uint32_t dword_5d4594_2516356;
+extern uint32_t dword_5d4594_2523764;
+extern unsigned int dword_5d4594_2650652;
+
+void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur);
+*/
+import "C"
+import (
+	"encoding/binary"
+	"math"
+	"strings"
+	"unsafe"
+
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+//export nox_server_makeServerInfoPacket_554040
+func nox_server_makeServerInfoPacket_554040(inBuf *C.char, inSz C.int, out *C.char) C.uint {
+	v3 := sub_416640()
+	game := unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0))
+	if sub_43AF30() == 0 || sub_4D6F30() != 0 {
+		return 0
+	}
+	playerLimit := int8(nox_xxx_servGetPlrLimit_409FA0())
+	playerCount := int8(nox_common_playerInfoCount_416F40())
+	if noxflags.HasEngine(noxflags.EngineNoRendering) {
+		playerCount--
+		playerLimit--
+	}
+	srvName := nox_xxx_serverOptionsGetServername_40A4C0()
+	var buf [72]byte
+	buf[0] = 0
+	buf[1] = 0
+	buf[2] = 13
+	buf[3] = byte(playerCount)
+	buf[4] = byte(playerLimit)
+	v3_101 := ldU8(v3, 101)
+	buf[5] = v3_101 & 0xF
+	buf[6] = v3_101 >> 4
+	binary.LittleEndian.PutUint32(buf[7:], ldU32(game, 44))
+	mapName := GoString(nox_xxx_mapGetMapName_409B40())
+	copy(buf[10:], mapName)
+	if 10+len(mapName) < len(buf) {
+		buf[10+len(mapName)] = 0
+	}
+	buf[19] = ldU8(v3, 102) | byte(sub_43BE50_get_video_mode_id())
+	v3_100 := ldU8(v3, 100)
+	buf[20] = v3_100
+	buf[21] = v3_100 & 0x10
+	binary.LittleEndian.PutUint32(buf[24:], ldU32(v3, 48))
+	gameFlags := uint32(nox_common_gameFlags_getVal_40A5B0())
+	if nox_xxx_isQuest_4D6F50() != 0 {
+		gameFlags = (gameFlags & 0xFFFFFF7F) | 0x1000
+		binary.LittleEndian.PutUint16(buf[68:], uint16(nox_game_getQuestStage_4E3CC0()))
+	}
+	binary.LittleEndian.PutUint32(buf[28:], gameFlags)
+	binary.LittleEndian.PutUint32(buf[32:], ldU32(game, 48))
+	binary.LittleEndian.PutUint16(buf[36:], ldU16(v3, 105))
+	binary.LittleEndian.PutUint16(buf[38:], ldU16(v3, 107))
+	binary.LittleEndian.PutUint32(buf[40:], ldU32(v3, 44))
+	binary.LittleEndian.PutUint32(buf[44:], ldU32(unsafe.Pointer(inBuf), 8))
+	copy(buf[48:68], unsafe.Slice((*byte)(unsafe.Add(game, 24)), 20))
+	copy(unsafe.Slice((*byte)(unsafe.Pointer(out)), 72), buf[:])
+	C.strcpy((*C.char)(unsafe.Add(unsafe.Pointer(out), 72)), srvName)
+	return C.uint(72 + C.strlen(srvName) + 1)
+}
+
+//export sub_56F1C0
+func sub_56F1C0() C.int {
+	v0 := C.int(C.time(nil))
+	sub_56FF00(v0)
+	C.dword_5d4594_2516352 = 0
+	C.dword_5d4594_2516348 = C.gameFrame()
+	C.dword_5d4594_2516344 = 0
+	*memmap.PtrUint16(0x587000, 311204) = 0
+	C.dword_5d4594_2516356 = 657757279
+	C.dword_5d4594_2516348 ^= C.uint32_t(nox_xxx_protect_56F240())
+	C.dword_5d4594_2516328 = ^C.dword_5d4594_2516348
+	*memmap.PtrUint32(0x5D4594, 2516340) = uint32(nox_xxx_protectionCreateInt_56F400(0))
+	sub_56F250()
+	result := nox_xxx_protectionCreateInt_56F400(1)
+	*memmap.PtrUint32(0x5D4594, 2516332) = uint32(result)
+	return result
+}
+
+//export nox_xxx_protectionCreateStructForFloat_56F480
+func nox_xxx_protectionCreateStructForFloat_56F480(a1 C.int, val C.float) C.int {
+	a2 := math.Float32bits(float32(val))
+	v2 := (*C.nox_protection_t)(C.calloc(1, C.sizeof_nox_protection_t))
+	if v2 == nil {
+		return 0
+	}
+	v2.prev = nil
+	v2.next = nil
+	v3 := C.uint32_t(a1) ^ C.dword_5d4594_2516348
+	v2.key = v3
+	C.dword_5d4594_2516328 ^= v3
+	v4 := C.uint32_t(a2) ^ C.dword_5d4594_2516348
+	v2.value = v4
+	C.dword_5d4594_2516328 ^= v4
+	return sub_56F2F0(v2)
+}
+
+//export nox_xxx_protectData_56F5C0
+func nox_xxx_protectData_56F5C0() C.int {
+	if C.dword_5d4594_2516348 == 0 {
+		nullsub_31(1)
+	}
+	v0 := uint32(C.gameFrame())
+	v1 := uint32(C.dword_5d4594_2516348)
+	v2 := uint32(nox_xxx_protect_56F240()) ^ v0
+	v3 := v2 ^ v1
+	C.dword_5d4594_2516328 = C.uint32_t(^v2)
+	cntPtr := memmap.PtrUint16(0x587000, 311204)
+	v4 := uint32(*cntPtr)
+	for i := int32(0); i < int32(*cntPtr>>2); i++ {
+		v6 := nox_common_randomInt_415FA0(0, int(v4>>1))
+		v7 := nox_common_randomInt_415FA0(int(*cntPtr>>1)+1, int(*cntPtr)-1)
+		if v6 != v7 {
+			v14 := sub_56F6F0(C.int(v7))
+			v8 := sub_56F6F0(C.int(v6))
+			sub_56F720(v8, v14)
+		}
+		v4 = uint32(*cntPtr)
+	}
+	v9 := (*C.nox_protection_t)(intPtr(C.int(C.dword_5d4594_2516344)))
+	C.dword_5d4594_2516348 = 0
+	for v9 != nil {
+		v10 := C.uint32_t(v3) ^ v9.key
+		v11 := C.uint32_t(v3) ^ v9.value
+		v9.key = v10
+		v9.value = v11
+		C.dword_5d4594_2516328 ^= v10
+		C.dword_5d4594_2516328 ^= v9.value
+		v9 = v9.next
+	}
+	result := v2 ^ uint32(C.dword_5d4594_2516348)
+	v12 := v2 == uint32(C.dword_5d4594_2516348)
+	*memmap.PtrUint32(0x5D4594, 2516364)++
+	C.dword_5d4594_2516348 ^= C.uint32_t(v2)
+	if v12 {
+		nullsub_31(1)
+	}
+	return C.int(result)
+}
+
+//export sub_57A1E0
+func sub_57A1E0(a1 *C.int, a2 *C.char, a3 *C.int, a4 C.char, a5 C.short) C.char {
+	v5 := a3
+	v6 := C.int(int32(int16(a5)) & 0x17F0)
+	if a3 != nil {
+		sub_57ADF0(a3)
+	}
+	p1 := unsafe.Pointer(a1)
+	for i := 6; i <= 12; i++ {
+		stU32(p1, 4*i, 0xFFFFFFFF)
+	}
+	if int8(a4)&3 != 0 {
+		v14p, free14 := alloc.Malloc(256)
+		defer free14()
+		v15p, free15 := alloc.Malloc(256)
+		defer free15()
+		v14 := (*C.char)(v14p)
+		v15 := (*C.char)(v15p)
+		stU8(v15p, 0, 0)
+		C.strcpy(v14, internCStr("maps\\"))
+		C.strncat(v14, (*C.char)(p1), 8)
+		C.strcat(v14, internCStr("\\"))
+		var v10 C.int
+		if int8(a4)&2 != 0 {
+			C.strcpy(v15, v14)
+			if a2 != nil {
+				C.strcat(v15, a2)
+			} else {
+				C.strcat(v15, internCStr("user.rul"))
+			}
+			v10 = sub_57A3F0(v15, C.int(uintptr(p1)), C.int(uintptr(unsafe.Pointer(a3))), v6)
+			v5 = a3
+		}
+		if int8(a4)&1 != 0 && v10 == 0 {
+			C.strncat(v14, (*C.char)(p1), 8)
+			C.strncat(v14, internCStr(".rul"), 255)
+			sub_57A3F0(v14, C.int(uintptr(p1)), C.int(uintptr(unsafe.Pointer(v5))), v6)
+		}
+	}
+	if C.dword_5d4594_2650652 != 0 && int8(a4)&4 != 0 {
+		sub_57A3F0(internCStr("internet.rul"), C.int(uintptr(p1)), C.int(uintptr(unsafe.Pointer(v5))), v6)
+	}
+	result := C.char(a5)
+	if int16(a5)&0x40 != 0 {
+		result = C.char(sub_453FA0(C.int(uintptr(unsafe.Add(p1, 24))), 132, 0))
+	}
+	return result
+}
+
+//export sub_57A3F0
+func sub_57A3F0(a1 *C.char, a2, a3, a4 C.int) C.int {
+	C.dword_5d4594_2523764 = 6128
+	v5 := nox_fs_open_text(a1)
+	if v5 == nil {
+		return 0
+	}
+	v8p, free8 := alloc.Malloc(256)
+	defer free8()
+	v9p, free9 := alloc.Malloc(256 * 2)
+	defer free9()
+	v8 := unsafe.Slice((*byte)(v8p), 256)
+	v9 := unsafe.Slice((*uint16)(v9p), 256)
+	if !bool(nox_fs_feof(v5)) {
+		for {
+			clear(v8)
+			nox_fs_fgets(v5, (*C.char)(v8p), 256)
+			for i := 0; i < 256; i++ {
+				if v8[i] == '\n' {
+					v8[i] = 0
+					break
+				}
+				if v8[i] == 0 {
+					break
+				}
+			}
+			if v8[0] != 0 {
+				i := 0
+				for ; i < 255 && v8[i] != 0; i++ {
+					v9[i] = uint16(v8[i])
+				}
+				v9[i] = 0
+				sub_57A4D0((*C.wchar2_t)(v9p), a2, a3, a4)
+			}
+			if bool(nox_fs_feof(v5)) {
+				break
+			}
+		}
+	}
+	nox_fs_close(v5)
+	return 1
+}
+
+//export sub_57A4D0
+func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
+	v12p, free12 := alloc.Malloc(32 * 4)
+	defer free12()
+	v13p, free13 := alloc.Malloc(256 * 2)
+	defer free13()
+	v12 := unsafe.Slice((*uint32)(v12p), 32)
+	v13 := (*C.wchar2_t)(v13p)
+
+	var v4 uint8
+	var v5 int
+	var v11 uint8
+	sub_416580()
+	C.nox_wcscpy(v13, a1)
+	delimQuote := internWStr("\"\n\r")
+	delimSpace := internWStr(" \n\t\r")
+	var v7 *C.wchar2_t
+	if *(*uint16)(v13p) == 34 {
+		v7 = C.nox_wcstok((*C.wchar2_t)(unsafe.Add(v13p, 2)), delimQuote)
+		v5 = 1
+	} else {
+		v7 = C.nox_wcstok(v13, delimSpace)
+	}
+	if v7 != nil {
+		for {
+			v8 := v11
+			v4++
+			v11 = v4
+			v12[v8] = uint32(uintptr(unsafe.Pointer(v7)))
+			n := uintptr(C.nox_wcslen(v7)) + 1
+			if v5 != 0 {
+				n++
+			}
+			v9 := unsafe.Add(unsafe.Pointer(v7), 2*n)
+			if *(*uint16)(v9) == 34 {
+				v7 = C.nox_wcstok((*C.wchar2_t)(unsafe.Add(v9, 2)), delimQuote)
+				v5 = 1
+			} else {
+				v7 = C.nox_wcstok(nil, delimSpace)
+				v5 = 0
+			}
+			if v7 == nil {
+				break
+			}
+		}
+		if v4 != 0 {
+			if sub_57A620(C.uchar(v4), (**C.wchar2_t)(v12p), a2, a4) == 0 {
+				if a3 != 0 {
+					v10 := (*C.nox_wstring_list_item_t)(C.calloc(1, C.sizeof_nox_wstring_list_item_t))
+					C.nox_wcscpy(&v10.text[0], a1)
+					C.nox_common_list_append_4258E0((*C.nox_list_item_t)(intPtr(a3)), (*C.nox_list_item_t)(unsafe.Pointer(v10)))
+				}
+			}
+		}
+	}
+}
+
+func wstrToNarrowBuf(dst []byte, w *C.wchar2_t) {
+	if w == nil {
+		dst[0] = 0
+		return
+	}
+	p := unsafe.Pointer(w)
+	i := 0
+	for ; i < len(dst)-1; i++ {
+		c := *(*uint16)(unsafe.Add(p, uintptr(2*i)))
+		if c == 0 {
+			break
+		}
+		dst[i] = byte(c)
+	}
+	dst[i] = 0
+}
+
+//export sub_57A620
+func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
+	v4 := unsafe.Slice(a2, int(uint8(a1)))
+	v16p, free16 := alloc.Malloc(100)
+	defer free16()
+	v16 := unsafe.Slice((*byte)(v16p), 100)
+	v16c := (*C.char)(v16p)
+
+	wstrToNarrowBuf(v16, v4[0])
+	for v5 := uint8(0); v5 < 7; v5++ {
+		if C.strcmp((*C.char)(*memmap.PtrPtr(0x587000, uintptr(312208+8*int(v5)))), v16c) == 0 {
+			C.dword_5d4594_2523764 = C.uint32_t(memmap.Uint32(0x587000, uintptr(312212+8*int(v5))))
+			return C.int(bool2int(uint32(a4) == uint32(C.dword_5d4594_2523764)))
+		}
+	}
+	if uint32(C.dword_5d4594_2523764)&uint32(a4) == 0 || C._nox_wcsicmp(v4[0], internWStr("set")) != 0 || uint8(a1) <= 1 {
+		return 0
+	}
+	p3 := intPtr(a3)
+	if C._nox_wcsicmp(v4[1], internWStr("spell")) != 0 {
+		if C._nox_wcsicmp(v4[1], internWStr("weapon")) != 0 {
+			if C._nox_wcsicmp(v4[1], internWStr("armor")) != 0 {
+				return 0
+			}
+			if uint8(a1) != 4 {
+				return 0
+			}
+			if !noxflags.HasGame(noxflags.GameFlag(1)) {
+				return 0
+			}
+			wstrToNarrowBuf(v16, v4[2])
+			v13 := sub_415EC0(v16c)
+			if v13 < 0 {
+				return 0
+			}
+			v14 := uint32(sub_415D10(v13))
+			if v14 == 0 {
+				return 0
+			}
+			var v15 uint32
+			if C._nox_wcsicmp(v4[3], internWStr("off")) != 0 {
+				v15 = v14 | ldU32(p3, 48)
+			} else {
+				v15 = ^v14 & ldU32(p3, 48)
+			}
+			stU32(p3, 48, v15)
+		} else {
+			if uint8(a1) != 4 {
+				return 0
+			}
+			if !noxflags.HasGame(noxflags.GameFlag(1)) {
+				return 0
+			}
+			wstrToNarrowBuf(v16, v4[2])
+			v8 := sub_415A30(v16c)
+			if v8 < 0 {
+				return 0
+			}
+			v9 := int32(nox_xxx_ammoCheck_415880(v8))
+			v10 := v9
+			if v9 == 0 {
+				return 0
+			}
+			var v11 uint8
+			var v18 uint8
+			if v9 > 0 {
+				for {
+					v12 := v10 >> 8
+					if v12 > 0 {
+						v10 >>= 8
+					}
+					v11++
+					if v12 <= 0 {
+						break
+					}
+				}
+				v18 = v11
+			}
+			off := int(v18) + 43
+			if C._nox_wcsicmp(v4[3], internWStr("off")) != 0 {
+				stU8(p3, off, ldU8(p3, off)|byte(v10))
+			} else {
+				stU8(p3, off, ldU8(p3, off)&^byte(v10))
+			}
+		}
+	} else {
+		if uint8(a1) != 4 {
+			return 0
+		}
+		wstrToNarrowBuf(v16, v4[2])
+		v6 := nox_xxx_spellNameToN_4243F0(v16c)
+		if v6 == 0 {
+			v6 = nox_xxx_spellByTitle_424960(v4[2])
+			if v6 == 0 {
+				return 0
+			}
+		}
+		if !bool(nox_xxx_spellIsValid_424B50(v6)) {
+			return 0
+		}
+		if uint32(nox_xxx_spellFlags_424A70(v6))&0x7000000 != 0 {
+			if C._nox_wcsicmp(v4[3], internWStr("off")) == 0 {
+				sub_453FA0(C.int(uintptr(unsafe.Add(p3, 24))), C.int(v6), 0)
+			}
+		}
+	}
+	if uint32(a4) == uint32(C.dword_5d4594_2523764) {
+		return 1
+	}
+	return 0
+}
+
+//export sub_57A950
+func sub_57A950(a1 *C.char) C.int {
+	v2p, free2 := alloc.Malloc(256)
+	defer free2()
+	v2 := (*C.char)(v2p)
+	C.strcpy(v2, internCStr("maps\\"))
+	C.strncat(v2, a1, 256-6)
+	n := C.strlen(v2)
+	*(*byte)(unsafe.Add(v2p, uintptr(n)-4)) = 0
+	C.strncat(v2, internCStr("\\"), 256-4)
+	C.strcat(v2, a1)
+	return C.sub_4D0550(v2)
+}
+
+//export sub_57AAA0
+func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
+	p2 := unsafe.Pointer(a2)
+	v3 := int8(ldU8(p2, 52))
+	if v3 < 0 {
+		return C.char(v3)
+	}
+	fnP, freeFn := alloc.Malloc(256)
+	defer freeFn()
+	fn := (*C.char)(fnP)
+	C.strcpy(fn, internCStr("maps\\"))
+	C.strncat(fn, a2, 8)
+	C.strncat(fn, internCStr("\\"), 10)
+	C.strcat(fn, a1)
+	v4 := nox_fs_create_text(fn)
+	if v4 == nil {
+		return 0
+	}
+	v19p, free19 := alloc.Malloc(60)
+	defer free19()
+	v21p, free21 := alloc.Malloc(60)
+	defer free21()
+	v23p, free23 := alloc.Malloc(256)
+	defer free23()
+	v23 := unsafe.Slice((*byte)(v23p), 256)
+	v23c := (*C.char)(v23p)
+	writeStr := func(s string) {
+		copy(v23, s)
+		if len(s) < len(v23) {
+			v23[len(s)] = 0
+		} else {
+			v23[len(v23)-1] = 0
+		}
+		nox_fs_fputs(v4, v23c)
+	}
+
+	if C.dword_5d4594_2650652 != 0 {
+		C.strcpy((*C.char)(v21p), a2)
+		C.strcpy((*C.char)(v19p), a2)
+		mode := C.short(ldU16(p2, 52))
+		sub_57A1E0((*C.int)(v21p), nil, nil, 4, mode)
+		sub_57A1E0((*C.int)(v19p), nil, nil, 3, mode)
+	}
+	if a3 != nil {
+		for it := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a3))); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
+			wstrToNarrowBuf(v23, (*C.wchar2_t)(unsafe.Add(unsafe.Pointer(it), 12)))
+			n := strings.IndexByte(string(v23), 0)
+			if n < 0 {
+				n = len(v23) - 2
+			}
+			if n+1 < len(v23) {
+				v23[n] = '\n'
+				v23[n+1] = 0
+			}
+			nox_fs_fputs(v4, v23c)
+		}
+	}
+	v6 := sub_57A1B0(C.short(ldU16(p2, 52)))
+	nox_fs_fputs(v4, v6)
+	nox_fs_fputs(v4, internCStr("\n"))
+	for v7 := 1; v7 <= 136; v7++ {
+		if bool(nox_xxx_spellIsValid_424B50(v7)) &&
+			sub_454000(C.int(uintptr(unsafe.Add(p2, 24))), C.int(v7)) == 0 &&
+			uint32(nox_xxx_spellFlags_424A70(v7))&0x7000000 != 0 &&
+			(C.dword_5d4594_2650652 == 0 ||
+				sub_454000(C.int(uintptr(unsafe.Add(v21p, 24))), C.int(v7)) != 0 ||
+				sub_454000(C.int(uintptr(unsafe.Add(v19p, 24))), C.int(v7)) == 0) {
+			v9 := GoString(nox_xxx_spellNameByN_424870(v7))
+			writeStr("set spell \"" + v9 + "\" off\n")
+		}
+	}
+	v10 := uint32(1)
+	for v11 := 0; v11 < 26; v11++ {
+		if v10&ldU32(p2, 48) == 0 {
+			if v12 := sub_415E40(int(v10)); v12 != nil {
+				writeStr("set Armor \"" + GoString(v12) + "\" off\n")
+			}
+		}
+		v10 <<= 1
+	}
+	v13 := uint32(1)
+	v14 := uint32(1)
+	v15 := unsafe.Add(p2, 44)
+	for v18 := 0; v18 < 27; v18++ {
+		if byte(v13)&*(*byte)(v15) == 0 {
+			if v16 := sub_4159B0(int(v14)); v16 != nil {
+				writeStr("set weapon \"" + GoString(v16) + "\" off\n")
+			}
+		}
+		if v13 == 128 {
+			v13 = 1
+			v15 = unsafe.Add(v15, 1)
+		} else {
+			v13 <<= 1
+		}
+		v14 <<= 1
+	}
+	nox_fs_close(v4)
+	return 0
+}
+
+//export sub_57CDB0
+func sub_57CDB0(a1 *C.int2, a2 *C.float, a3 *C.float2) C.int {
+	const diag = C.float(0.70709997)
+	v9 := int8(sub_57F2A0((*C.float2)(unsafe.Pointer(a2)), a1.field_0, a1.field_4))
+	v4 := int8(sub_57F1D0((*C.float2)(unsafe.Add(unsafe.Pointer(a2), 8))))
+	switch int8(sub_57B500(int(a1.field_0), int(a1.field_4), 64)) {
+	case 0:
+		if v9 != 1 && v9 != 0 {
+			a3.field_0 = diag
+			a3.field_4 = diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = -diag
+		return 1
+	case 1:
+		if v9 == 1 || v9 == 2 {
+			a3.field_0 = diag
+			a3.field_4 = -diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = diag
+		return 1
+	case 2:
+		switch v9 {
+		case 0:
+			a3.field_0 = -diag
+			if v4&2 == 0 {
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_4 = diag
+			return 1
+		case 1:
+			if v4&1 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = -diag
+			return 1
+		case 2:
+			a3.field_0 = diag
+			if v4&1 != 0 {
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_4 = -diag
+			return 1
+		case 3:
+			if v4&4 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = diag
+			return 1
+		default:
+			return 1
+		}
+	case 3:
+		if v9 == 0 {
+			a3.field_0 = -diag
+			if v4&2 == 0 {
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_4 = diag
+			return 1
+		}
+		if v9 != 1 {
+			a3.field_0 = diag
+			a3.field_4 = diag
+			return 1
+		}
+		if v4&1 == 0 {
+			a3.field_0 = diag
+			a3.field_4 = -diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = -diag
+		return 1
+	case 4:
+		if v9 == 1 {
+			if v4&1 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = -diag
+			return 1
+		}
+		if v9 == 2 {
+			a3.field_0 = diag
+			if v4&1 != 0 {
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_4 = -diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = diag
+		return 1
+	case 5:
+		if v9 == 2 {
+			a3.field_0 = diag
+			if v4&1 != 0 {
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_4 = -diag
+			return 1
+		}
+		if v9 == 3 {
+			if v4&4 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = -diag
+		return 1
+	case 6:
+		if v9 == 0 {
+			a3.field_0 = -diag
+			if v4&2 == 0 {
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_4 = diag
+			return 1
+		}
+		if v9 == 3 {
+			if v4&4 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = diag
+			return 1
+		}
+		a3.field_0 = diag
+		a3.field_4 = -diag
+		return 1
+	case 7:
+		if v9 == 1 {
+			if v4&1 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = -diag
+			return 1
+		}
+		if v4&1 != 0 {
+			a3.field_0 = diag
+			a3.field_4 = diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = diag
+		return 1
+	case 8:
+		if v9 == 2 {
+			a3.field_0 = diag
+			if v4&1 != 0 {
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_4 = -diag
+			return 1
+		}
+		a3.field_0 = -diag
+		if v4&1 == 0 {
+			a3.field_4 = diag
+			return 1
+		}
+		a3.field_4 = -diag
+		return 1
+	case 9:
+		if v9 == 3 {
+			if v4&4 == 0 {
+				a3.field_0 = diag
+				a3.field_4 = diag
+				return 1
+			}
+			a3.field_0 = -diag
+			a3.field_4 = diag
+			return 1
+		}
+		if v4&4 != 0 {
+			a3.field_0 = diag
+			a3.field_4 = -diag
+			return 1
+		}
+		a3.field_0 = -diag
+		a3.field_4 = -diag
+		return 1
+	case 0xA:
+		if v9 != 0 {
+			if v4&2 != 0 {
+				a3.field_0 = diag
+				a3.field_4 = -diag
+				return 1
+			}
+			a3.field_0 = diag
+			a3.field_4 = diag
+			return 1
+		}
+		a3.field_0 = -diag
+		if v4&2 == 0 {
+			a3.field_4 = -diag
+			return 1
+		}
+		a3.field_4 = diag
+		return 1
+	default:
+		return 0
+	}
+}

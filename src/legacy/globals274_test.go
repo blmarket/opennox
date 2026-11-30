@@ -11,8 +11,8 @@ import (
 
 	"github.com/opennox/libs/ifs"
 	"github.com/opennox/libs/spell"
-	"github.com/opennox/opennox/v1/common/memmap"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/stretchr/testify/require"
 )
 
