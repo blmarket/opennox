@@ -473,3 +473,13 @@ int nox_swprintf(wchar2_t* str, const wchar2_t* fmt, ...) {
 }
 
 int nox_vswprintf(wchar2_t* str, const wchar2_t* fmt, va_list ap) { return nox_vsnwprintf(str, 0x3fffffff, fmt, ap); }
+
+#include "memmap.h"
+int sub_46DC00(int a1, unsigned char a2, int a3);
+int sub_46DC30(int a1, unsigned char a2, wchar2_t* a3, ...) {
+	va_list va;
+	va_start(va, a3);
+	nox_vswprintf((wchar2_t*)getMemAt(0x5D4594, 1089000), a3, va);
+	va_end(va);
+	return sub_46DC00(a1, a2, (int)getMemAt(0x5D4594, 1089000));
+}

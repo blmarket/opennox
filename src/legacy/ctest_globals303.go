@@ -13,22 +13,22 @@ import "C"
 import "unsafe"
 
 func ctest_nox_xxx_guiHealthManaTubeProc_472100(a1, a2 int32) int32 {
-	return int32(C.nox_xxx_guiHealthManaTubeProc_472100(C.int(a1), C.int(a2)))
+	return int32(nox_xxx_guiHealthManaTubeProc_472100(C.int(a1), C.int(a2)))
 }
 func ctest_sub_472280() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_472280())
+	return unsafe.Pointer(sub_472280())
 }
 func ctest_sub_472540(a1 int32) int32 {
-	return int32(C.sub_472540(C.int(a1)))
+	return int32(sub_472540(C.int(a1)))
 }
 func ctest_nox_xxx_drawMinimapAndLines_4738E0() int32 {
-	return int32(C.nox_xxx_drawMinimapAndLines_4738E0())
+	return int32(nox_xxx_drawMinimapAndLines_4738E0())
 }
 func ctest_nox_xxx_drawWalls_473C10(vp, data unsafe.Pointer) {
-	C.nox_xxx_drawWalls_473C10((*C.nox_draw_viewport_t)(vp), data)
+	nox_xxx_drawWalls_473C10((*C.nox_draw_viewport_t)(vp), data)
 }
 func ctest_nox_xxx_drawAllMB_475810_draw_B(vp unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_drawAllMB_475810_draw_B((*C.nox_draw_viewport_t)(vp)))
+	return int32(nox_xxx_drawAllMB_475810_draw_B((*C.nox_draw_viewport_t)(vp)))
 }
 
 func ctestvar_dword_8531A0_2576_303() (unsafe.Pointer, int) {
