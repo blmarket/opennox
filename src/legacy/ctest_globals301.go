@@ -23,43 +23,43 @@ import "C"
 import "unsafe"
 
 func ctest_sub_461010() {
-	C.sub_461010()
+	sub_461010()
 }
 func ctest_nox_xxx_netAbilityRewardCli_4611E0(a1, a2 int32, a3 unsafe.Pointer) {
-	C.nox_xxx_netAbilityRewardCli_4611E0(C.int(a1), C.int(a2), (*C.char)(a3))
+	nox_xxx_netAbilityRewardCli_4611E0(C.int(a1), C.int(a2), (*C.char)(a3))
 }
 func ctest_nox_xxx_buttonFindFirstEmptySlot_461250() int32 {
-	return int32(C.nox_xxx_buttonFindFirstEmptySlot_461250())
+	return int32(nox_xxx_buttonFindFirstEmptySlot_461250())
 }
 func ctest_sub_461B50() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_461B50())
+	return unsafe.Pointer(sub_461B50())
 }
 func ctest_sub_4626C0(a1 int32) float64 {
-	return float64(C.sub_4626C0(C.int(a1)))
+	return float64(sub_4626C0(C.int(a1)))
 }
 func ctest_sub_462700(a1 int32) float64 {
-	return float64(C.sub_462700(C.int(a1)))
+	return float64(sub_462700(C.int(a1)))
 }
 func ctest_sub_4633B0(a1 int32, a2, a3 unsafe.Pointer) int32 {
-	return int32(C.sub_4633B0(C.int(a1), (*C.float)(a2), (*C.float)(a3)))
+	return int32(sub_4633B0(C.int(a1), (*C.float)(a2), (*C.float)(a3)))
 }
 func ctest_sub_464770(a1, a2 int32, a3 uint32) int32 {
-	return int32(C.sub_464770(C.int(a1), C.int(a2), C.uint(a3)))
+	return int32(sub_464770(C.int(a1), C.int(a2), C.uint(a3)))
 }
 func ctest_nox_xxx_clientTradeMB_4657E0(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_clientTradeMB_4657E0((*C.uint32_t)(a1)))
+	return int8(nox_xxx_clientTradeMB_4657E0((*C.uint32_t)(a1)))
 }
 func ctest_sub_4658A0(a1 int32, a2 unsafe.Pointer) {
-	C.sub_4658A0(C.int(a1), (*C.int2)(a2))
+	sub_4658A0(C.int(a1), (*C.int2)(a2))
 }
 func ctest_sub_465CD0(a1 unsafe.Pointer, a2, a3, a4 int32) {
-	C.sub_465CD0((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_465CD0((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4))
 }
 func ctest_sub_466220(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return int32(C.sub_466220(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return int32(sub_466220(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
 }
 func ctest_sub_466550(a1 int32, a2 uint32) int32 {
-	return int32(C.sub_466550(C.int(a1), C.uint(a2)))
+	return int32(sub_466550(C.int(a1), C.uint(a2)))
 }
 
 func ctest301_fn_lightng() uint32 { return uint32(C.ctest301_lightng_addr()) }
