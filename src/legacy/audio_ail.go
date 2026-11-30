@@ -249,7 +249,7 @@ func sub_486520(a2 unsafe.Pointer) int {
 }
 
 func Sub_42EBB0(a1 int, a2 unsafe.Pointer, a3 int, a4 string) {
-	C.sub_42EBB0(C.uint(a1), (*[0]byte)(a2), C.int(a3), internCStr(a4))
+	sub_42EBB0(C.uint(a1), a2, C.int(a3), internCStr(a4))
 }
 
 func Get_sub_43E910() unsafe.Pointer {
