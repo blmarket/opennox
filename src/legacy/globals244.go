@@ -7,7 +7,7 @@ extern void* dword_5d4594_1096640;
 extern void* nox_client_spriteUnderCursorXxx_1096644;
 extern uint32_t dword_5d4594_1098616;
 void nox_xxx_clientOnCursorHover_477050(int arg0, int a2);
-int nox_gui_itemAmountDialog_4C0430(wchar2_t* title, int x, int y, int a4, int a5, const void* a6, int a7, int a8,
+int nox_gui_itemAmountDialog_4C0430(wchar2_t* title, int x, int y, int a4, int a5, void* a6, int a7, int a8,
 									void* accept, void* cancel);
 int sub_479690(int a1, short a2, short a3, int a4);
 void sub_479680();
