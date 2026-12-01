@@ -23,7 +23,6 @@ extern uint32_t dword_5d4594_832532;
 extern uint32_t dword_5d4594_832536;
 
 extern uint32_t dword_5d4594_831220;
-extern uint32_t dword_5d4594_831236;
 extern uint32_t dword_5d4594_831244;
 extern uint32_t dword_5d4594_831256;
 extern uint32_t dword_5d4594_831276;
@@ -35,63 +34,60 @@ extern uint32_t dword_5d4594_1045432;
 extern uint32_t dword_5d4594_1045436;
 extern uint32_t dword_587000_126996;
 extern void* dword_587000_127004;
-
-int sub_451850(int a2, void* a3p);
-void sub_4519C0();
 */
 import "C"
 import "unsafe"
 
 func g320Sub44E110() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_44E110())
+	return unsafe.Pointer(sub_44E110())
 }
 
 func g320Sub44E8B0() float64 {
-	return float64(C.sub_44E8B0())
+	return float64(sub_44E8B0())
 }
 
 func g320WndQuestBriefProc(a1, a2, a3, a4 int32) int32 {
-	return int32(C.nox_client_wndQuestBriefProc_44E630(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(nox_client_wndQuestBriefProc_44E630(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 
 func g320Sub451850(a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.sub_451850(C.int(a2), a3))
+	return int32(sub_451850(C.int(a2), a3))
 }
 
 func g320Sub4519C0() {
-	C.sub_4519C0()
+	sub_4519C0()
 }
 
 func g320Sub451CA0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_451CA0((*C.uint32_t)(a1)))
+	return int32(sub_451CA0((*C.uint32_t)(a1)))
 }
 
 func g320Sub452050(a1 unsafe.Pointer) {
-	C.sub_452050((*C.uint32_t)(a1))
+	sub_452050((*C.uint32_t)(a1))
 }
 
 func g320Draw452300(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_draw_452300((*C.uint32_t)(a1)))
+	return unsafe.Pointer(nox_xxx_draw_452300((*C.uint32_t)(a1)))
 }
 
 func g320ReadAVNT(mf unsafe.Pointer, buf unsafe.Pointer) int32 {
-	return int32(C.nox_thing_read_AVNT_452890((*C.nox_memfile)(mf), buf))
+	return int32(nox_thing_read_AVNT_452890((*C.nox_memfile)(mf), buf))
 }
 
 func g320Sub452BD0(mf unsafe.Pointer, buf unsafe.Pointer) int32 {
-	return int32(C.sub_452BD0(C.int(uintptr(mf)), (*C.char)(buf)))
+	return int32(sub_452BD0(C.int(uintptr(mf)), (*C.char)(buf)))
 }
 
 func g320PlaySoundSpecial(a1, a2 int32) {
-	C.nox_xxx_clientPlaySoundSpecial_452D80(C.int(a1), C.int(a2))
+	nox_xxx_clientPlaySoundSpecial_452D80(C.int(a1), C.int(a2))
 }
 
 func g320Sub452DC0(a1, a2, a3 int32) {
-	C.sub_452DC0(C.int(a1), C.int(a2), C.int(a3))
+	sub_452DC0(C.int(a1), C.int(a2), C.int(a3))
 }
 
 func g320Sub452E10(a1, a2, a3 int32) {
-	C.sub_452E10(C.int(a1), C.int(a2), C.int(a3))
+	sub_452E10(C.int(a1), C.int(a2), C.int(a3))
 }
 
 func g320Set44E110Ptrs(font uint32, ptrs [12]uint32) {
