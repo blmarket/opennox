@@ -80,35 +80,35 @@ import "C"
 import "unsafe"
 
 func g321Sub4533D0(a1, a2, a3, a4 int32) int32 {
-	return int32(C.sub_4533D0(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(sub_4533D0(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 
 func g321GuiServerAccessLoad(a1 int32) int32 {
-	return int32(C.nox_xxx_guiServerAccessLoad_4541D0(C.int(a1)))
+	return int32(nox_xxx_guiServerAccessLoad_4541D0(C.int(a1)))
 }
 
 func g321WindowAccessProc(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return int32(C.nox_xxx_windowAccessProc_454BA0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return int32(nox_xxx_windowAccessProc_454BA0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
 }
 
 func g321Sub455770() int32 {
-	return int32(C.sub_455770())
+	return int32(sub_455770())
 }
 
 func g321Sub455800() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_455800())
+	return unsafe.Pointer(sub_455800())
 }
 
 func g321Sub455950(a1 unsafe.Pointer) {
-	C.sub_455950((*C.wchar2_t)(a1))
+	sub_455950((*C.wchar2_t)(a1))
 }
 
 func g321Sub4559B0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4559B0((*C.wchar2_t)(a1)))
+	return int32(sub_4559B0((*C.wchar2_t)(a1)))
 }
 
 func g321Sub456500() int32 {
-	return int32(C.sub_456500())
+	return int32(sub_456500())
 }
 
 func g321AttachStub(w unsafe.Pointer) {
