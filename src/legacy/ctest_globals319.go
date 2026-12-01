@@ -21,51 +21,51 @@ import "C"
 import "unsafe"
 
 func g319Sub502B10() int32 {
-	return int32(C.sub_502B10())
+	return int32(sub_502B10())
 }
 
 func g319Sub502D70(a1 int32) int32 {
-	return int32(C.sub_502D70(C.int(a1)))
+	return int32(sub_502D70(C.int(a1)))
 }
 
 func g319MapgenSaveMap(a1 int32) int32 {
-	return int32(C.nox_xxx_mapgenSaveMap_503830(C.int(a1)))
+	return int32(nox_xxx_mapgenSaveMap_503830(C.int(a1)))
 }
 
 func g319TileAlloc(a1, a2 int32, a3 float32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_tileAllocTileInCoordList_5040A0(C.int(a1), C.int(a2), C.float(a3)))
+	return unsafe.Pointer(nox_xxx_tileAllocTileInCoordList_5040A0(C.int(a1), C.int(a2), C.float(a3)))
 }
 
 func g319TileInit(a1, a2 int32) int32 {
-	return int32(C.nox_xxx_tileInit_504150(C.int(a1), C.int(a2)))
+	return int32(nox_xxx_tileInit_504150(C.int(a1), C.int(a2)))
 }
 
 func g319Sub504330(a1, a2 int32) int32 {
-	return int32(C.sub_504330(C.int(a1), C.int(a2)))
+	return int32(sub_504330(C.int(a1), C.int(a2)))
 }
 
 func g319Sub504560(a1, a2 int32) int32 {
-	return int32(C.sub_504560(C.int(a1), C.int(a2)))
+	return int32(sub_504560(C.int(a1), C.int(a2)))
 }
 
 func g319Sub504980() int32 {
-	return int32(C.sub_504980())
+	return int32(sub_504980())
 }
 
 func g319Sub506870(a1, a2 int32, a3 unsafe.Pointer) int8 {
-	return int8(C.sub_506870(C.int(a1), C.int(a2), (*C.wchar2_t)(a3)))
+	return int8(sub_506870(C.int(a1), C.int(a2), (*C.wchar2_t)(a3)))
 }
 
 func g319Sub5068E0(a1, a2 int32, a3 unsafe.Pointer) int8 {
-	return int8(C.sub_5068E0(C.int(a1), C.int(a2), (*C.wchar2_t)(a3)))
+	return int8(sub_5068E0(C.int(a1), C.int(a2), (*C.wchar2_t)(a3)))
 }
 
 func g319Sub509120(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) {
-	C.sub_509120((*C.uint32_t)(a1), C.int(a2), (*C.char)(a3))
+	sub_509120((*C.uint32_t)(a1), C.int(a2), (*C.char)(a3))
 }
 
 func g319Sub5096F0() int32 {
-	return int32(C.sub_5096F0())
+	return int32(sub_5096F0())
 }
 
 func g319SetMapgenState(v480, v476, v396, v596 uint32, p540, p532, p556, p548 unsafe.Pointer) {

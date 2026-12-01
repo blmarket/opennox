@@ -198,7 +198,7 @@ void sub_507090(nox_vote_t* a1);
 void sub_507100(nox_vote_t* a1);
 int sub_507190(int a1, char a2);
 int sub_5071C0();
-void sub_509120(uint32_t* a1, int a2, const char* a3);
+void sub_509120(uint32_t* a1, int a2, char* a3);
 int sub_5095E0();
 int sub_5096F0();
 
