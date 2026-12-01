@@ -212,3 +212,22 @@ func TestSmallLegacyFiles325(t *testing.T) {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
 	}
 }
+
+func TestGlobals325QuickbarDrawUnsigned(t *testing.T) {
+	g := gui.New(nil)
+	w := g.NewWindowRaw(nil, 0, 0, -1, 10, 10, func(win *gui.Window, ev gui.WindowEvent) gui.WindowEventResp {
+		return gui.RawEventResp(0)
+	})
+	defer w.Destroy()
+	wp := uint32(uintptr(unsafe.Pointer(w.C())))
+	// dword_5d4594_1049536 = 0xFFFFFFFF (-1 as int32), winY = -1 (so v1 == 0), nox_win_height = 600.
+	// C compares uint32(0xFFFFFFFF) > uint32(600) == true and sets dword_5d4594_1049536 = 600 - 74 = 526.
+	g325SetGlobals(0, 600, 0, 0, 0, wp, 0, 0, 0, ^uint32(0), nil)
+	defer g325SetGlobals(0, 480, 0, 0, 0, 0, 0, 0, 0, 0, nil)
+	if got := g325QuickbarDrawFn(); got != 1 {
+		t.Fatalf("quickbarDrawFn = %d, want 1", got)
+	}
+	if v := g325Get536(); v != 526 {
+		t.Fatalf("dword_5d4594_1049536 = %d, want 526 (unsigned comparison)", v)
+	}
+}

@@ -390,7 +390,7 @@ func nox_xxx_quickbarDrawFn_460000() C.int {
 		C.nox_window_setPos_46A9B0(w504, C.int(*(*int32)(unsafe.Pointer(p504 + 16))), C.int(v0-1))
 	} else if v1 < 0 {
 		C.nox_window_setPos_46A9B0(w504, C.int(*(*int32)(unsafe.Pointer(p504 + 16))), C.int(v0+1))
-	} else if int32(C.dword_5d4594_1049536) > int32(C.nox_win_height) {
+	} else if uint32(C.dword_5d4594_1049536) > uint32(C.nox_win_height) {
 		C.sub_460070()
 		C.dword_5d4594_1049536 = C.uint32_t(C.nox_win_height - 74)
 	}

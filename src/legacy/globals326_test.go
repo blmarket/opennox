@@ -14,16 +14,19 @@ import (
 	"github.com/opennox/libs/player"
 	"github.com/opennox/libs/things"
 	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
 type testServer326 struct {
 	testServer
-	h hash.Hash
+	h           hash.Hash
+	lastWallPos types.Pointf
 }
 
 func (s *testServer326) Nox_xxx_mapDamageToWalls_534FC0(rect image.Rectangle, pos types.Pointf, rad float32, dmg int, dtyp object.DamageType, who *server.Object) bool {
+	s.lastWallPos = pos
 	var tmp [28]byte
 	binary.LittleEndian.PutUint32(tmp[0:4], uint32(rect.Min.X))
 	binary.LittleEndian.PutUint32(tmp[4:8], uint32(rect.Min.Y))
@@ -351,5 +354,70 @@ func TestSmallLegacyFiles326(t *testing.T) {
 	const want = "69cdccd795f7a37290087ad8e825c76f553121eb"
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
+	}
+}
+
+func TestGlobals326WarhammerFloat64Precision(t *testing.T) {
+	s := newTestServer(t)
+	h := sha1.New()
+	ts := &testServer326{testServer: testServer{s: s}, h: h}
+	oldGet := GetServer
+	GetServer = func() Server { return ts }
+	defer func() { GetServer = oldGet }()
+	resetTestServer(s)
+
+	s.Types.Free()
+	if err := s.Types.ReadObjectType(&things.Thing{
+		Name: "TestPlayerAnim326WH",
+		Draw: things.PlayerDraw{Anims: map[player.AnimType]*things.PlayerAnim{
+			player.AnimHammerStrike: {FramesPerDir: 8, Field8: 1},
+		}},
+	}); err != nil {
+		t.Fatalf("ReadObjectType: %v", err)
+	}
+	defer s.Types.Free()
+
+	modif, freeModif := alloc.New(server.Modifier{})
+	defer freeModif()
+	modif.TypeInd = 1
+	oldModif := s.Modif.Dword_5d4594_251600
+	s.Modif.Dword_5d4594_251600 = modif
+	defer func() { s.Modif.Dword_5d4594_251600 = oldModif }()
+
+	// Seed dir=6 cosine in 0x587000+194136+6*8 where float64 vs float32 rounding differs by 1 ULP.
+	dirXPtr := memmap.PtrFloat32(0x587000, 194136+6*8)
+	oldDirX := *dirXPtr
+	*dirXPtr = float32(math.Cos(6 * 2 * math.Pi / 256))
+	defer func() { *dirXPtr = oldDirX }()
+
+	unitBuf, freeUnit := alloc.Make([]byte{}, 1024)
+	defer freeUnit()
+	udBuf, freeUD := alloc.Make([]byte{}, 2560)
+	defer freeUD()
+	plInfoBuf, freePlInfo := alloc.Make([]byte{}, 2560)
+	defer freePlInfo()
+	weapBuf, freeWeap := alloc.Make([]byte{}, 1024)
+	defer freeWeap()
+	modifArrBuf, freeModifArr := alloc.Make([]byte{}, 64)
+	defer freeModifArr()
+
+	binary.LittleEndian.PutUint32(unitBuf[8:12], 4)
+	binary.LittleEndian.PutUint32(unitBuf[56:60], math.Float32bits(100.3))
+	binary.LittleEndian.PutUint32(unitBuf[60:64], math.Float32bits(200.7))
+	binary.LittleEndian.PutUint16(unitBuf[124:126], 6)
+	binary.LittleEndian.PutUint32(unitBuf[136:140], 100)
+	binary.LittleEndian.PutUint32(unitBuf[748:752], uint32(uintptr(unsafe.Pointer(&udBuf[0]))))
+	binary.LittleEndian.PutUint32(udBuf[104:108], uint32(uintptr(unsafe.Pointer(&weapBuf[0]))))
+	binary.LittleEndian.PutUint32(udBuf[276:280], uint32(uintptr(unsafe.Pointer(&plInfoBuf[0]))))
+	udBuf[236] = 3
+	binary.LittleEndian.PutUint32(plInfoBuf[4:8], 0x4000)
+	binary.LittleEndian.PutUint16(weapBuf[4:6], 1)
+	binary.LittleEndian.PutUint32(weapBuf[692:696], uint32(uintptr(unsafe.Pointer(&modifArrBuf[0]))))
+	s.SetFrame(108) // curFrame = 4 == 8/2 > prevFrame(3)
+
+	g326PlayerAttack(unsafe.Pointer(&unitBuf[0]))
+	wantBits := uint32(0x4306ebd3) // C double-intermediate result: 134.921188 (float32-intermediate gives 0x4306ebd2)
+	if gotBits := math.Float32bits(ts.lastWallPos.X); gotBits != wantBits {
+		t.Fatalf("warhammer pos.X = %.9g (0x%08x), want 0x%08x", ts.lastWallPos.X, gotBits, wantBits)
 	}
 }

@@ -207,7 +207,7 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 	C.dword_5d4594_1046656 = C.uint32_t(C.nox_xxx_guiFontHeightMB_43F320(nil) + 2)
 	*memmap.PtrUint32(0x5D4594, 1047508) = 0
 	C.dword_5d4594_1047512 = 0
-	v9 := 2*(141/int32(C.dword_5d4594_1046656)) - 2
+	v9 := 2*(141/uint32(C.dword_5d4594_1046656)) - 2
 	allAllowed := bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(C.nox_common_gameFlags_check_40A5C0(4096))
 	if C.dword_5d4594_1046868 == 1 {
 		for i := C.nox_xxx_bookGetFirstCreMB_427300(); i != 0; i = C.nox_xxx_bookGetNextCre_427320(i) {
@@ -245,9 +245,9 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 			}
 		}
 	}
-	n := int32(*memmap.PtrUint32(0x5D4594, 1047508)) - int32(C.dword_5d4594_1047512)
-	*memmap.PtrUint32(0x5D4594, 1046940) = uint32(n/v9 + 1)
-	C.g323_qsort_spells(memmap.PtrOff(0x5D4594, 1046960), C.size_t(uint32(n)))
+	n := *memmap.PtrUint32(0x5D4594, 1047508) - uint32(C.dword_5d4594_1047512)
+	*memmap.PtrUint32(0x5D4594, 1046940) = n/v9 + 1
+	C.g323_qsort_spells(memmap.PtrOff(0x5D4594, 1046960), C.size_t(n))
 	return v1
 }
 
@@ -301,7 +301,7 @@ func nox_xxx_bookWndProc_45B070(a1, a2 C.int) C.int {
 		fn = uint32(C.g323_fn_click_creature())
 	}
 	if C.nox_xxx_aNox_cfg_0_587000_132132 != 0 {
-		if int32(C.dword_5d4594_1046936)+1 < *memmap.PtrInt32(0x5D4594, 1046940) {
+		if uint32(C.dword_5d4594_1046936)+1 < *memmap.PtrUint32(0x5D4594, 1046940) {
 			C.dword_5d4594_1046936++
 		} else {
 			C.dword_5d4594_1046932 = 0
@@ -312,7 +312,7 @@ func nox_xxx_bookWndProc_45B070(a1, a2 C.int) C.int {
 		nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 		return 1
 	}
-	if int32(C.dword_5d4594_1046932) < *memmap.PtrInt32(0x5D4594, 1047508)-int32(C.dword_5d4594_1047512)-1 {
+	if uint32(C.dword_5d4594_1046932) < *memmap.PtrUint32(0x5D4594, 1047508)-uint32(C.dword_5d4594_1047512)-1 {
 		C.dword_5d4594_1046932++
 		g323SetAnim(C.dword_5d4594_1046924, fn, 2)
 		nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
@@ -379,9 +379,9 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *C.uint32_t, a2 C.uint) C.int {
 		return 1
 	}
 	id := *a1
-	pclass := C.int(*(*uint8)(unsafe.Pointer(uintptr(C.dword_5d4594_1047516) + 2251)))
 	if id == 1310 {
 		if C.dword_5d4594_1046872 != 0 {
+			pclass := C.int(*(*uint8)(unsafe.Pointer(uintptr(C.dword_5d4594_1047516) + 2251)))
 			C.dword_5d4594_1046868 = 0
 			C.dword_5d4594_1046872 = 0
 			if nox_xxx_guiSpellSortList_45ADF0(pclass) == 0 {
@@ -409,6 +409,7 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *C.uint32_t, a2 C.uint) C.int {
 		return 1
 	}
 	if C.dword_5d4594_1046872 != 1 {
+		pclass := C.int(*(*uint8)(unsafe.Pointer(uintptr(C.dword_5d4594_1047516) + 2251)))
 		C.dword_5d4594_1046868 = 1
 		C.dword_5d4594_1046872 = 1
 		if nox_xxx_guiSpellSortList_45ADF0(pclass) == 0 {
@@ -458,7 +459,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 		return 0
 	}
 	C.dword_5d4594_1046656 = C.uint32_t(C.nox_xxx_guiFontHeightMB_43F320(nil) + 2)
-	v5 := 141/int32(C.dword_5d4594_1046656) - 1
+	v5 := int32(141/uint32(C.dword_5d4594_1046656) - 1)
 	var v14, ay C.uint
 	w1 := (*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
 	C.nox_gui_getWindowOffs_46AA20(w1, &v14, &ay)
@@ -485,8 +486,8 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 		}
 		C.nox_xxx_aNox_cfg_0_587000_132136 = C.uint32_t(2*v5*int32(C.dword_5d4594_1046936) + v9)
 		C.nox_xxx_wndSetCaptureMain_46ADC0(w1)
-		v10 := int32(C.nox_xxx_aNox_cfg_0_587000_132136)
-		if v10 >= *memmap.PtrInt32(0x5D4594, 1047508)-int32(C.dword_5d4594_1047512) {
+		v10 := uint32(C.nox_xxx_aNox_cfg_0_587000_132136)
+		if v10 >= *memmap.PtrUint32(0x5D4594, 1047508)-uint32(C.dword_5d4594_1047512) {
 			C.nox_xxx_aNox_cfg_0_587000_132136 = ^C.uint32_t(0)
 			return 1
 		}
@@ -514,7 +515,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 				C.nox_xxx_aNox_cfg_0_587000_132136 = ^C.uint32_t(0)
 				return 1
 			}
-			v10 = int32(C.nox_xxx_aNox_cfg_0_587000_132136)
+			v10 = uint32(C.nox_xxx_aNox_cfg_0_587000_132136)
 		}
 		C.dword_5d4594_1047528 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*v10)) + 74)
 		C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047528), 1)

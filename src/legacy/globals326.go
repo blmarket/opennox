@@ -412,8 +412,8 @@ func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 		curFrame = uint8((s.Frame() - ldU32(pA1, 136)) / uint32(v78+1))
 		if int32(curFrame) == int32(v77)/2 && curFrame > prevFrame {
 			dx, dy := g326DirVec(ldI16(pA1, 124))
-			stF32(v82, 16, dx*35.0+ldF32(pA1, 56))
-			stF32(v82, 20, dy*35.0+ldF32(pA1, 60))
+			stF32(v82, 16, float32(float64(dx)*35.0+float64(ldF32(pA1, 56))))
+			stF32(v82, 20, float32(float64(dy)*35.0+float64(ldF32(pA1, 60))))
 			stF32(v82, 0, float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(v1))))
 			stU8(v82, 4, 2)
 			stU32(v82, 12, uint32(a1))

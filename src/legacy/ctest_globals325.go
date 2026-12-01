@@ -104,3 +104,7 @@ func g325SetGlobals(plr2576, winH, v484, v496, w500, w504, w508, w512, w520, v53
 	C.dword_5d4594_1045432 = 0
 	C.dword_5d4594_1047932 = 0
 }
+
+func g325Get536() uint32 {
+	return uint32(C.dword_5d4594_1049536)
+}

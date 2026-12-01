@@ -253,3 +253,45 @@ func TestSmallLegacyFiles323(t *testing.T) {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
 	}
 }
+
+func TestGlobals323EdgeCases(t *testing.T) {
+	g := gui.New(nil)
+	oldCli := GetClient
+	GetClient = func() Client { return &testClient323{} }
+	defer func() { GetClient = oldCli }()
+	w := g.NewWindowRaw(nil, 0, 0, 0, 10, 10, func(win *gui.Window, ev gui.WindowEvent) gui.WindowEventResp {
+		return gui.RawEventResp(0)
+	})
+	defer w.Destroy()
+	wp := uint32(uintptr(unsafe.Pointer(w.C())))
+	animBuf, freeAnim := alloc.Make([]byte{}, 128)
+	defer freeAnim()
+	animSubBuf, freeAnimSub := alloc.Make([]byte{}, 32)
+	defer freeAnimSub()
+	binary.LittleEndian.PutUint32(animBuf[96:100], uint32(uintptr(unsafe.Pointer(&animSubBuf[0]))))
+	ap := uint32(uintptr(unsafe.Pointer(&animBuf[0])))
+	g323SetBookWins(w.C(), wp, wp, wp, ap, ap, 0)
+	defer g323SetBookWins(nil, 0, 0, 0, 0, 0, 0)
+
+	// 1. nox_xxx_bookChildWndProcMB_45B360 must not dereference nil dword_5d4594_1047516
+	// when id is unrelated or the clicked tab is already active (idxMode=1, page=0).
+	g323SetBookState(0, 0, 0, 0, 0, 1, 0)
+	*memmap.PtrUint32(0x5D4594, 1047516) = 0
+	for _, id := range []uint32{9999, 1310} {
+		v := id
+		if got := g323BookChildWndProc(unsafe.Pointer(&v), 5); got != 1 {
+			t.Fatalf("bookChildWndProc(id=%d, nil plr) = %d, want 1", id, got)
+		}
+	}
+
+	// 2. nox_xxx_bookWndProc_45B070: unsigned comparison (0u < 0 - 0 - 1 == 0xFFFFFFFFu -> true).
+	g323SetBookState(0, 0, 0, 0, 0, 0, 0)
+	*memmap.PtrUint32(0x5D4594, 1047508) = 0
+	*memmap.PtrUint32(0x5D4594, 1046932) = 0
+	if got := g323BookWndProc(int32(wp), 5); got != 1 {
+		t.Fatalf("bookWndProc(count=0) = %d, want 1", got)
+	}
+	if idx := g323GetBookState()[1]; idx != 1 {
+		t.Fatalf("bookWndProc(count=0): dword_5d4594_1046932 = %d, want 1 (unsigned wraparound)", idx)
+	}
+}

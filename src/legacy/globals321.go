@@ -541,7 +541,6 @@ func sub_455800() *C.int {
 			for i := C.sub_4168E0(); i != nil; i = C.sub_4168F0(i) {
 				C.g321_call_field_94(w532, 16397, C.uintptr_t(uintptr(unsafe.Pointer(&i.name[0]))), ^C.uintptr_t(0))
 			}
-			var last *C.nox_banned_user_t
 			for j := C.sub_416900(); j != nil; j = C.sub_416910(j) {
 				if j.serial[0] != 0 {
 					C.g321_call_field_94(w528, 16397, C.uintptr_t(uintptr(unsafe.Pointer(&j.name[0]))), ^C.uintptr_t(0))
@@ -549,9 +548,8 @@ func sub_455800() *C.int {
 					C.g321_swprintf_star(&v5[0], &j.name[0])
 					C.g321_call_field_94(w528, 16397, C.uintptr_t(uintptr(unsafe.Pointer(&v5[0]))), ^C.uintptr_t(0))
 				}
-				last = j
 			}
-			result = (*C.int)(unsafe.Pointer(last))
+			result = nil
 		} else {
 			result = nil
 		}

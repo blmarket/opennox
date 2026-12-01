@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/gui"
+	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -333,5 +334,43 @@ func TestSmallLegacyFiles321(t *testing.T) {
 	const want = "b775fbf148871e2f79e94538437b8402ab664a77"
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
+	}
+}
+
+func TestGlobals321Sub455800ReturnNil(t *testing.T) {
+	g := gui.New(nil)
+	w := g.NewWindowRaw(nil, 0, 0, 0, 10, 10, func(win *gui.Window, ev gui.WindowEvent) gui.WindowEventResp {
+		return gui.RawEventResp(0)
+	})
+	defer w.Destroy()
+	wp := uint32(uintptr(unsafe.Pointer(w.C())))
+	g321SetAccessGlobals(wp, wp, wp, wp, wp, wp, wp, wp, wp, wp, wp)
+	defer g321SetAccessGlobals(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+	oldFlags := noxflags.GetGame()
+	noxflags.SetGame(noxflags.GameFlag(1))
+	defer noxflags.SetGame(oldFlags)
+
+	// Link one banned user into list at 0x5D4594+371500.
+	uBuf, freeU := alloc.Make([]byte{}, 128)
+	defer freeU()
+	head := (*[2]uintptr)(memmap.PtrOff(0x5D4594, 371500))
+	node := (*[2]uintptr)(unsafe.Pointer(&uBuf[0]))
+	oldHead := head[0]
+	node[0] = oldHead
+	node[1] = uintptr(unsafe.Pointer(head))
+	if oldHead != 0 {
+		(*[2]uintptr)(unsafe.Pointer(oldHead))[1] = uintptr(unsafe.Pointer(node))
+	}
+	head[0] = uintptr(unsafe.Pointer(node))
+	defer func() {
+		head[0] = oldHead
+		if oldHead != 0 {
+			(*[2]uintptr)(unsafe.Pointer(oldHead))[1] = uintptr(unsafe.Pointer(head))
+		}
+	}()
+
+	if got := g321Sub455800(); got != nil {
+		t.Fatalf("sub_455800 with non-empty banned list returned %v, want nil", got)
 	}
 }
