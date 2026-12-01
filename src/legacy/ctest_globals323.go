@@ -35,43 +35,43 @@ import "C"
 import "unsafe"
 
 func g323GuiSpellSortFn(a1, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_guiSpellSortFn_45ABC0(a1, a2))
+	return int32(nox_xxx_guiSpellSortFn_45ABC0(a1, a2))
 }
 
 func g323ToggleSpellbook() {
-	C.nox_client_toggleSpellbook_45AC70()
+	nox_client_toggleSpellbook_45AC70()
 }
 
 func g323BookHide(a1 int32) int32 {
-	return int32(C.nox_xxx_bookHideMB_45ACA0(C.int(a1)))
+	return int32(nox_xxx_bookHideMB_45ACA0(C.int(a1)))
 }
 
 func g323Book45B010(a1 int32) {
-	C.nox_xxx_book_45B010(C.int(a1))
+	nox_xxx_book_45B010(C.int(a1))
 }
 
 func g323BookWndProc(a1, a2 int32) int32 {
-	return int32(C.nox_xxx_bookWndProc_45B070(C.int(a1), C.int(a2)))
+	return int32(nox_xxx_bookWndProc_45B070(C.int(a1), C.int(a2)))
 }
 
 func g323Book45B210(a1, a2 int32) int32 {
-	return int32(C.nox_xxx_book_45B210(C.int(a1), C.int(a2)))
+	return int32(nox_xxx_book_45B210(C.int(a1), C.int(a2)))
 }
 
 func g323BookChildWndProc(a1 unsafe.Pointer, a2 uint32) int32 {
-	return int32(C.nox_xxx_bookChildWndProcMB_45B360((*C.uint32_t)(a1), C.uint(a2)))
+	return int32(nox_xxx_bookChildWndProcMB_45B360((*C.uint32_t)(a1), C.uint(a2)))
 }
 
 func g323BookListWndProc(a1 int32, a2, a3 uint32) int32 {
-	return int32(C.nox_xxx_bookListWndProc_45B5F0(C.int(a1), C.uint(a2), C.uint(a3)))
+	return int32(nox_xxx_bookListWndProc_45B5F0(C.int(a1), C.uint(a2), C.uint(a3)))
 }
 
 func g323BookMoveToPage(a1 int32) int32 {
-	return int32(C.nox_xxx_bookMoveToPage_45B930(C.int(a1)))
+	return int32(nox_xxx_bookMoveToPage_45B930(C.int(a1)))
 }
 
 func g323BookWndFn(a1 unsafe.Pointer, a2 int32, a3 uint32) int32 {
-	return int32(C.nox_xxx_bookWndFn_45CC10((*C.uint32_t)(a1), C.int(a2), C.uint(a3)))
+	return int32(nox_xxx_bookWndFn_45CC10((*C.uint32_t)(a1), C.int(a2), C.uint(a3)))
 }
 
 func g323SetBookWins(unk1 unsafe.Pointer, w944, w948, w952, animFwd, animBack, plr uint32) {
