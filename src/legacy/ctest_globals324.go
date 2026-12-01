@@ -23,43 +23,43 @@ import "C"
 import "unsafe"
 
 func g324NetSpellReward(a1, a2, a3, a4 int32) {
-	C.nox_xxx_netSpellRewardCli_45CFE0(C.int(a1), C.int(a2), C.int(a3), C.int(a4))
+	nox_xxx_netSpellRewardCli_45CFE0(C.int(a1), C.int(a2), C.int(a3), C.int(a4))
 }
 
 func g324NetGuideReward(a1, a2 int32) {
-	C.nox_xxx_netGuideRewardCli_45D140(C.int(a1), C.int(a2))
+	nox_xxx_netGuideRewardCli_45D140(C.int(a1), C.int(a2))
 }
 
 func g324Sub45D320(a1 int32) int32 {
-	return int32(C.sub_45D320(C.int(a1)))
+	return int32(sub_45D320(C.int(a1)))
 }
 
 func g324Sub45D400(a1 int32) int32 {
-	return int32(C.sub_45D400(C.int(a1)))
+	return int32(sub_45D400(C.int(a1)))
 }
 
 func g324Sub45D7D0(a1, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_45D7D0((*C.int)(a1), (*C.int)(a2)))
+	return int32(sub_45D7D0((*C.int)(a1), (*C.int)(a2)))
 }
 
 func g324Sub45D810() {
-	C.sub_45D810()
+	sub_45D810()
 }
 
 func g324Book45DBE0(a1 unsafe.Pointer, a2, a3 int32) unsafe.Pointer {
-	return C.nox_xxx_book_45DBE0(a1, C.int(a2), C.int(a3))
+	return nox_xxx_book_45DBE0(a1, C.int(a2), C.int(a3))
 }
 
 func g324SetCursor(a1 int32, a2 int8) int32 {
-	return int32(C.nox_xxx_guiSpellSetCursor_45DF60(C.int(a1), C.char(a2)))
+	return int32(nox_xxx_guiSpellSetCursor_45DF60(C.int(a1), C.char(a2)))
 }
 
 func g324Sub45DFC0(a1 int32) int32 {
-	return int32(C.sub_45DFC0(C.int(a1)))
+	return int32(sub_45DFC0(C.int(a1)))
 }
 
 func g324UpdateButtonRow(a1 int32) int32 {
-	return int32(C.nox_xxx_clientUpdateButtonRow_45E110(C.int(a1)))
+	return int32(nox_xxx_clientUpdateButtonRow_45E110(C.int(a1)))
 }
 
 func g324SetGlobals(plr2576, w956, v520, v496 uint32, pack unsafe.Pointer) {
