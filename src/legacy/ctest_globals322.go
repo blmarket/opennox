@@ -23,55 +23,55 @@ import "C"
 import "unsafe"
 
 func g322Sub456D00(a1 int32, out unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_456D00(C.int(a1), (*C.wchar2_t)(out)))
+	return unsafe.Pointer(sub_456D00(C.int(a1), (*C.wchar2_t)(out)))
 }
 
 func g322Sub456EA0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_456EA0((*C.wchar2_t)(a1)))
+	return int32(sub_456EA0((*C.wchar2_t)(a1)))
 }
 
 func g322Sub456F10(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_456F10((*C.wchar2_t)(a1), C.int(a2)))
+	return int32(sub_456F10((*C.wchar2_t)(a1), C.int(a2)))
 }
 
 func g322Sub456FA0() int32 {
-	return int32(C.sub_456FA0())
+	return int32(sub_456FA0())
 }
 
 func g322Sub457140(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_457140(C.int(a1), (*C.wchar2_t)(a2)))
+	return int32(sub_457140(C.int(a1), (*C.wchar2_t)(a2)))
 }
 
 func g322Sub4573A0() int32 {
-	return int32(C.sub_4573A0())
+	return int32(sub_4573A0())
 }
 
 func g322Sub457460(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_457460(C.int(uintptr(a1))))
+	return int32(sub_457460(C.int(uintptr(a1))))
 }
 
 func g322TryHide() int32 {
-	return int32(C.nox_xxx_guiServerOptionsTryHide_4574D0())
+	return int32(nox_xxx_guiServerOptionsTryHide_4574D0())
 }
 
 func g322ServOptsProc(a1, a2, a3, a4 int32) int32 {
-	return int32(C.nox_xxx_guiServerOptionsProc_458590(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return int32(nox_xxx_guiServerOptionsProc_458590(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 
 func g322Sub459A40(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_459A40((*C.char)(a1)))
+	return int32(sub_459A40((*C.char)(a1)))
 }
 
 func g322Sub459AA0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_459AA0(a1))
+	return unsafe.Pointer(sub_459AA0(a1))
 }
 
 func g322Sub459C30() int32 {
-	return int32(C.sub_459C30())
+	return int32(sub_459C30())
 }
 
 func g322NextMinimapObj(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_cliNextMinimapObj_459EC0(C.int(uintptr(a1))))
+	return int32(nox_xxx_cliNextMinimapObj_459EC0(C.int(uintptr(a1))))
 }
 
 func g322SetPlayrlstWins(w684, w688, w692 uint32) {
