@@ -26,67 +26,67 @@ import "C"
 import "unsafe"
 
 func g325QuickBarWnd(a1, a2 int32, a3 uint32) int32 {
-	return int32(C.nox_xxx_quickBarWnd_45EF50(C.int(a1), C.int(a2), C.uint(a3)))
+	return int32(nox_xxx_quickBarWnd_45EF50(C.int(a1), C.int(a2), C.uint(a3)))
 }
 
 func g325QuickbarButtonBookWnd(a1 int32, a2 uint32) int32 {
-	return int32(C.nox_xxx_quickbarButtonBookWnd_45F450(C.int(a1), C.uint(a2)))
+	return int32(nox_xxx_quickbarButtonBookWnd_45F450(C.int(a1), C.uint(a2)))
 }
 
 func g325Sub45F520(a1 int32, a2 uint32) int32 {
-	return int32(C.sub_45F520(C.int(a1), C.uint(a2)))
+	return int32(sub_45F520(C.int(a1), C.uint(a2)))
 }
 
 func g325TrapUpDownProc(a1 int32, a2 uint32) int32 {
-	return int32(C.nox_xxx_quickbarTrapUpDownProc_45F630(C.int(a1), C.uint(a2)))
+	return int32(nox_xxx_quickbarTrapUpDownProc_45F630(C.int(a1), C.uint(a2)))
 }
 
 func g325TrapButtonProc(a1 unsafe.Pointer, a2, a3 uint32) int32 {
-	return int32(C.nox_xxx_quickbarTrapButtonProc_45F7A0((*C.uint32_t)(a1), C.uint(a2), C.uint(a3)))
+	return int32(nox_xxx_quickbarTrapButtonProc_45F7A0((*C.uint32_t)(a1), C.uint(a2), C.uint(a3)))
 }
 
 func g325Sub45F8F0() int32 {
-	return int32(C.sub_45F8F0())
+	return int32(sub_45F8F0())
 }
 
 func g325TrapProc(a1 int32, a2 uint32, a3, a4 int32) int32 {
-	return int32(C.nox_xxx_quickbarTrapProc_45FB90(C.int(a1), C.uint(a2), C.int(a3), C.int(a4)))
+	return int32(nox_xxx_quickbarTrapProc_45FB90(C.int(a1), C.uint(a2), C.int(a3), C.int(a4)))
 }
 
 func g325QuickbarDrawFn() int32 {
-	return int32(C.nox_xxx_quickbarDrawFn_460000())
+	return int32(nox_xxx_quickbarDrawFn_460000())
 }
 
 func g325Sub460380() unsafe.Pointer {
-	return C.sub_460380()
+	return sub_460380()
 }
 
 func g325TrapSetNext() {
-	C.nox_client_trapSetNext_4603A0()
+	nox_client_trapSetNext_4603A0()
 }
 
 func g325TrapSetPrev() {
-	C.nox_client_trapSetPrev_4603F0()
+	nox_client_trapSetPrev_4603F0()
 }
 
 func g325SpellSetNext() int32 {
-	return int32(C.nox_client_spellSetNext_4604F0())
+	return int32(nox_client_spellSetNext_4604F0())
 }
 
 func g325SpellSetPrev() int32 {
-	return int32(C.nox_client_spellSetPrev_460540())
+	return int32(nox_client_spellSetPrev_460540())
 }
 
 func g325QuickBarClose() int32 {
-	return int32(C.nox_xxx_quickBarClose_4606B0())
+	return int32(nox_xxx_quickBarClose_4606B0())
 }
 
 func g325Sub460920() {
-	C.sub_460920()
+	sub_460920()
 }
 
 func g325Sub460B90(a1 int32) int32 {
-	return int32(C.sub_460B90(C.int(a1)))
+	return int32(sub_460B90(C.int(a1)))
 }
 
 func g325SetGlobals(plr2576, winH, v484, v496, w500, w504, w508, w512, w520, v536 uint32, pack unsafe.Pointer) {
