@@ -28,31 +28,31 @@ import (
 )
 
 func g330CallingMeleeAttack(a1, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_TODOsomeCallingMeleeAttack_531B40(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return unsafe.Pointer(nox_xxx_TODOsomeCallingMeleeAttack_531B40(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g330MonsterAction(a1, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_monsterAction_531C60(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return unsafe.Pointer(nox_xxx_monsterAction_531C60(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g330MobActionFightStart(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mobActionFightStart_531E20(C.uint32_t(uintptr(a1))))
+	return int32(nox_xxx_mobActionFightStart_531E20(C.uint32_t(uintptr(a1))))
 }
 func g330MobActionFight(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_mobActionFight_531EC0(C.int(uintptr(a1))))
+	return int8(nox_xxx_mobActionFight_531EC0(C.int(uintptr(a1))))
 }
 func g330MobActionMelee1(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_mobActionMelee1_532130(C.int(uintptr(a1))))
+	return unsafe.Pointer(nox_xxx_mobActionMelee1_532130(C.int(uintptr(a1))))
 }
 func g330Sub532390(a1, a2 unsafe.Pointer) {
-	C.sub_532390(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	sub_532390(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g330MobActionMeleeAtt(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_mobActionMeleeAtt_532440(C.int(uintptr(a1))))
+	return int8(nox_xxx_mobActionMeleeAtt_532440(C.int(uintptr(a1))))
 }
 func g330Sub532540(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_532540(C.int(uintptr(a1))))
+	return unsafe.Pointer(sub_532540(C.int(uintptr(a1))))
 }
 func g330MobActionMissileAtt(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_mobActionMissileAtt_532610(C.int(uintptr(a1))))
+	return int8(nox_xxx_mobActionMissileAtt_532610(C.int(uintptr(a1))))
 }
 
 func g330MeleeCbPtr() uint32      { return uint32(uintptr(C.g330_get_melee_cb())) }
