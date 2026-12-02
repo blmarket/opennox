@@ -1,0 +1,324 @@
+package legacy
+
+/*
+#include "defs.h"
+#include "GAME3_2.h"
+#include "GAME3_3.h"
+#include "GAME4.h"
+#include "GAME4_1.h"
+#include "GAME4_2.h"
+#include "GAME4_3.h"
+
+extern uint32_t dword_5d4594_2488720;
+extern uint32_t dword_5d4594_2488724;
+*/
+import "C"
+import (
+	"unsafe"
+
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+//export sub_53E3A0
+func sub_53E3A0(a1 C.int, obj *C.nox_object_t) C.int {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	po := unsafe.Pointer(obj)
+	if ldU32(po, 8)&0x2000000 == 0 || ldU32(po, 16)&0x100 == 0 {
+		return 0
+	}
+	found := false
+	for it := uintptr(ldU32(p1, 504)); it != 0; it = uintptr(ldU32(unsafe.Pointer(it), 496)) {
+		if it == uintptr(po) {
+			found = true
+			break
+		}
+	}
+	if !found {
+		return 0
+	}
+	stU32(po, 16, ldU32(po, 16)&^uint32(0x100))
+	if ldU8(p1, 12)&0x10 != 0 {
+		nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(po), 0)
+	}
+	stU32(po, 16, ldU32(po, 16)&0xEFFFFFFF)
+	nox_xxx_recalculateArmorVal_53E300((*C.uint32_t)(p1))
+	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(po), a1)
+	return 1
+}
+
+//export sub_53E430
+func sub_53E430(a1 *C.uint32_t, obj *C.nox_object_t, a3, a4 C.int) C.int {
+	p1 := unsafe.Pointer(a1)
+	po := unsafe.Pointer(obj)
+	if ldU32(po, 8)&0x2000000 == 0 {
+		return 0
+	}
+	v4 := ldU32(po, 16)
+	if v4&0x100 == 0 {
+		return 0
+	}
+	v5 := ldU32(p1, 8)
+	if v5&2 != 0 {
+		return sub_53E3A0(C.int(uintptr(p1)), obj)
+	}
+	if v5&4 == 0 {
+		return 0
+	}
+	v8 := unsafe.Pointer(uintptr(ldU32(p1, 187*4)))
+	found := false
+	for it := uintptr(ldU32(p1, 126*4)); it != 0; it = uintptr(ldU32(unsafe.Pointer(it), 496)) {
+		if it == uintptr(po) {
+			found = true
+			break
+		}
+	}
+	if !found {
+		return 0
+	}
+	stU32(po, 16, v4&0xEFFFFEFF)
+	v9 := unsafe.Pointer(uintptr(ldU32(v8, 276)))
+	stU32(v9, 0, ldU32(v9, 0)&^uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(po))))
+	if a3 != 0 {
+		nox_xxx_netReportDequip_4D8590(C.int(ldU8(v9, 2064)), (*nox_object_t)(po))
+	}
+	if a4 != 0 {
+		nox_xxx_netReportDequip_4D84C0(255, (*nox_object_t)(po))
+	}
+	nox_xxx_recalculateArmorVal_53E300(a1)
+	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(po), C.int(uintptr(p1)))
+	if ldU8(po, 12)&2 != 0 {
+		v10 := ldU8(v8, 88)
+		if v10 == 15 || v10 == 16 || v10 == 17 {
+			C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
+		}
+	}
+	return 1
+}
+
+//export nox_xxx_NPCEquipArmor_53E520
+func nox_xxx_NPCEquipArmor_53E520(a1 C.int, a2 *C.uint32_t) C.int {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	p2 := unsafe.Pointer(a2)
+	if ldU32(p2, 8)&0x2000000 == 0 || ldU32(p2, 16)&0x100 != 0 {
+		return 0
+	}
+	found := false
+	for v4 := uintptr(ldU32(p1, 504)); v4 != 0; v4 = uintptr(ldU32(unsafe.Pointer(v4), 496)) {
+		if v4 == uintptr(p2) {
+			found = true
+			break
+		}
+	}
+	if !found {
+		return 0
+	}
+	sub2 := ldU32(p2, 12)
+	for v3 := uintptr(ldU32(p1, 504)); v3 != 0; v3 = uintptr(ldU32(unsafe.Pointer(v3), 496)) {
+		p3 := unsafe.Pointer(v3)
+		if ldU32(p3, 8)&0x2000000 != 0 && ldU32(p3, 16)&0x100 != 0 && ldU32(p3, 12) == sub2 {
+			sub_53E3A0(a1, (*C.nox_object_t)(p3))
+			break
+		}
+	}
+	stU32(p2, 16, ldU32(p2, 16)|0x100)
+	if ldU8(p1, 12)&0x10 != 0 {
+		nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(p2), 1)
+	}
+	if sub_53E2D0(C.int(uintptr(p2))) == 0 {
+		stU32(p2, 16, ldU32(p2, 16)|0x10000000)
+	}
+	nox_xxx_recalculateArmorVal_53E300((*C.uint32_t)(p1))
+	nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(p2), a1)
+	if ldU32(p2, 12)&2 != 0 {
+		sub_53E600((*C.uint32_t)(p1))
+	}
+	return 1
+}
+
+//export sub_53E600
+func sub_53E600(a1 *C.uint32_t) {
+	if a1 == nil {
+		return
+	}
+	p1 := unsafe.Pointer(a1)
+	for i := uintptr(ldU32(p1, 126*4)); i != 0; i = uintptr(ldU32(unsafe.Pointer(i), 124*4)) {
+		pi := unsafe.Pointer(i)
+		if ldU32(pi, 16)&0x100 != 0 && ldU32(pi, 8)&0x1001000 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi))&0x7FFE40C != 0 {
+			nox_xxx_playerDequipWeapon_53A140(a1, (*C.nox_object_t)(pi), 1, 1)
+		}
+	}
+}
+
+//export nox_xxx_playerEquipArmor_53E650
+func nox_xxx_playerEquipArmor_53E650(a1 *C.uint32_t, item *C.nox_object_t, a3, a4 C.int) C.int {
+	p1 := unsafe.Pointer(a1)
+	pi := unsafe.Pointer(item)
+	if ldU32(pi, 8)&0x2000000 == 0 || ldU32(pi, 16)&0x100 != 0 {
+		return 0
+	}
+	v5 := ldU32(p1, 8)
+	if v5&2 != 0 {
+		return nox_xxx_NPCEquipArmor_53E520(C.int(uintptr(p1)), (*C.uint32_t)(pi))
+	}
+	if v5&4 == 0 {
+		return 0
+	}
+	v7 := unsafe.Pointer(uintptr(ldU32(p1, 187*4)))
+	v8 := nox_xxx_armorHaveSameSubclass_53E7B0(C.int(uintptr(p1)), C.int(uintptr(pi)))
+	pl := unsafe.Pointer(uintptr(ldU32(v7, 276)))
+	if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(pi), int8(ldU8(pl, 2251))) == 0 {
+		cs, freeCs := alloc.CString("armor.c:ArmorEquipClassFail")
+		defer freeCs()
+		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
+		if a4 != 0 {
+			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+		}
+		return 0
+	}
+	if !bool(nox_xxx_playerCheckStrength_4F3180((*nox_object_t)(p1), (*nox_object_t)(pi))) {
+		cs, freeCs := alloc.CString("armor.c:ArmorEquipStrengthFail")
+		defer freeCs()
+		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
+		if a4 != 0 {
+			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+		}
+		return 0
+	}
+	if v8 != nil {
+		sub_53E430(a1, (*C.nox_object_t)(unsafe.Pointer(v8)), 1, 1)
+	}
+	stU32(pi, 16, ldU32(pi, 16)|0x100)
+	stU32(pl, 0, ldU32(pl, 0)|uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(pi))))
+	nox_xxx_netReportEquip_4D8540(C.int(ldU8(pl, 2064)), (*C.uint32_t)(pi), a3)
+	if sub_53E2D0(C.int(uintptr(pi))) == 0 {
+		stU32(pi, 16, ldU32(pi, 16)|0x10000000)
+	}
+	nox_xxx_recalculateArmorVal_53E300(a1)
+	nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(pi), C.int(uintptr(p1)))
+	if ldU32(pi, 12)&2 != 0 {
+		sub_53E600(a1)
+	}
+	return 1
+}
+
+func g336HasAnyMod(arrPtr uintptr) bool {
+	for i := 0; i < 4; i++ {
+		if ldU32(unsafe.Pointer(arrPtr), i*4) != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+//export nox_xxx_pickupArmor_53E7F0
+func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	p2 := unsafe.Pointer(uintptr(uint32(a2)))
+	s := GetServer().S()
+	if memmap.Uint32(0x5D4594, 2488712) == 0 {
+		*memmap.PtrUint32(0x5D4594, 2488712) = uint32(s.Types.IndByID("StreetSneakers"))
+		*memmap.PtrUint32(0x5D4594, 2488716) = uint32(s.Types.IndByID("WizardRobe"))
+		C.dword_5d4594_2488720 = C.uint32_t(s.Types.IndByID("WoodenShield"))
+		C.dword_5d4594_2488724 = C.uint32_t(s.Types.IndByID("SteelShield"))
+	}
+	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 && sub_4E7EC0(a1, (*C.nox_object_t)(p2)) != 0 {
+		cs, freeCs := alloc.CString("armor.c:CannotPickupDuplicateArmor")
+		defer freeCs()
+		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
+		nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+		return 0
+	}
+	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && ldU8(p1, 8)&4 != 0 {
+		pl := unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(uintptr(ldU32(p1, 748))), 276)))
+		if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(p2), int8(ldU8(pl, 2251))) == 0 {
+			cs, freeCs := alloc.CString("armor.c:ArmorEquipClassFail")
+			defer freeCs()
+			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
+			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+			return 0
+		}
+	}
+	if nox_xxx_pickupDefault_4F31E0((*nox_object_t)(p1), (*nox_object_t)(p2), int(a3)) != 1 {
+		return 0
+	}
+	if ldU8(p1, 8)&4 != 0 && sub_419E60((*nox_object_t)(p1)) == 0 {
+		v7 := nox_xxx_armorHaveSameSubclass_53E7B0(a1, a2)
+		v6 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
+		sneakID := memmap.Uint32(0x5D4594, 2488712)
+		robeID := memmap.Uint32(0x5D4594, 2488716)
+		woodID := uint32(C.dword_5d4594_2488720)
+		steelID := uint32(C.dword_5d4594_2488724)
+		done := false
+		if v7 != nil {
+			v8 := uint32(ldU16(unsafe.Pointer(v7), 4))
+			if v8 != woodID && v8 != steelID && v8 != sneakID && v8 != robeID {
+				done = true
+			} else if v8 == robeID {
+				if !g336HasAnyMod(uintptr(ldU32(unsafe.Pointer(v7), 173*4))) {
+					nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
+				}
+				done = true
+			}
+		}
+		if !done {
+			if ldU8(p2, 12)&2 == 0 {
+				nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
+			} else if v7 == nil {
+				v11 := uintptr(ldU32(v6, 104))
+				if v11 == 0 || ldU32(unsafe.Pointer(v11), 12)&0x7FFE40C == 0 {
+					nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
+				}
+			} else {
+				v12 := uintptr(ldU32(unsafe.Pointer(v7), 173*4))
+				v13 := uint32(ldU16(unsafe.Pointer(v7), 4))
+				if v13 == woodID {
+					if !g336HasAnyMod(v12) {
+						nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
+					}
+				} else if v13 == steelID {
+					v16 := uint32(ldU16(p2, 4))
+					if v16 == woodID {
+						if !g336HasAnyMod(v12) && g336HasAnyMod(uintptr(ldU32(p2, 692))) {
+							nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
+						}
+					} else if v16 == steelID {
+						if !g336HasAnyMod(v12) {
+							nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
+						}
+					}
+				}
+			}
+		}
+	}
+	v15 := ldU16(p2, 24)
+	switch {
+	case v15&0x10 != 0:
+		nox_xxx_aud_501960(804, (*C.nox_object_t)(p1), 0, 0)
+	case v15&8 != 0:
+		nox_xxx_aud_501960(810, (*C.nox_object_t)(p1), 0, 0)
+	case v15&4 != 0:
+		nox_xxx_aud_501960(807, (*C.nox_object_t)(p1), 0, 0)
+	case v15&2 != 0:
+		if ldU8(p2, 12)&0x20 != 0 {
+			nox_xxx_aud_501960(816, (*C.nox_object_t)(p1), 0, 0)
+		} else {
+			nox_xxx_aud_501960(813, (*C.nox_object_t)(p1), 0, 0)
+		}
+	}
+	nox_xxx_decay_5116F0((*C.nox_object_t)(p2))
+	return 1
+}
+
+//export nox_xxx_dropArmor_53EB70
+func nox_xxx_dropArmor_53EB70(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
+	if C.nox_xxx_dropDefault_4ED290((*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), (*C.nox_object_t)(unsafe.Pointer(a2)), (*C.float2)(unsafe.Pointer(a3))) != 1 {
+		return 0
+	}
+	sub_53EAE0(C.int(uintptr(unsafe.Pointer(a2))))
+	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 {
+		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(unsafe.Pointer(a2)), C.int(25*GetServer().S().TickRate()))
+	}
+	return 1
+}
