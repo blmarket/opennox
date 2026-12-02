@@ -19,28 +19,28 @@ import "C"
 import "unsafe"
 
 func g338Sub542BF0(a1, a2, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_542BF0(C.int(a1), C.int(a2), C.int(a3)))
+	return unsafe.Pointer(sub_542BF0(C.int(a1), C.int(a2), C.int(a3)))
 }
 func g338Sub5435C0(a1 unsafe.Pointer, a2, a3, a4 int32) string {
-	return C.GoString(C.sub_5435C0(C.int(uintptr(a1)), C.int(a2), C.int(a3), C.int(a4)))
+	return C.GoString(sub_5435C0(C.int(uintptr(a1)), C.int(a2), C.int(a3), C.int(a4)))
 }
 func g338Sub543620(a1 unsafe.Pointer, a2 int32) string {
-	return C.GoString(C.sub_543620(C.int(uintptr(a1)), C.int(a2)))
+	return C.GoString(sub_543620(C.int(uintptr(a1)), C.int(a2)))
 }
 func g338Sub543680(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_543680((*C.float)(a1)))
+	return int32(sub_543680((*C.float)(a1)))
 }
 func g338Sub5437E0(a1, a2 unsafe.Pointer, a3 int32) int32 {
-	return int32(C.sub_5437E0((*C.int)(a1), C.int(uintptr(a2)), C.int(a3)))
+	return int32(sub_5437E0((*C.int)(a1), C.int(uintptr(a2)), C.int(a3)))
 }
 func g338MobActionFlee(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_mobActionFlee_544760(C.int(uintptr(a1))))
+	return int8(nox_xxx_mobActionFlee_544760(C.int(uintptr(a1))))
 }
 func g338MobActionDead1(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_mobActionDead1_544D80((*C.uint32_t)(a1)))
+	return int8(nox_xxx_mobActionDead1_544D80((*C.uint32_t)(a1)))
 }
 func g338CreateReleasedSoul(a1 unsafe.Pointer) {
-	C.nox_xxx_createReleasedSoul_544E60(C.int(uintptr(a1)))
+	nox_xxx_createReleasedSoul_544E60(C.int(uintptr(a1)))
 }
 
 func g338DeathCbPtr() uint32    { return uint32(uintptr(C.g338_get_death_cb())) }
