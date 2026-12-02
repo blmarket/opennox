@@ -43,23 +43,23 @@ import (
 )
 
 func g327OnFrameLightning(src unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_onFrameLightning_52F8A0(C.float(math.Float32frombits(uint32(uintptr(src))))))
+	return int32(nox_xxx_onFrameLightning_52F8A0(C.float(math.Float32frombits(uint32(uintptr(src))))))
 }
 
 func g327LightningCanAttackCheck(target, source unsafe.Pointer) {
-	C.nox_xxx_lightningCanAttackCheck_52FF10(C.int(uintptr(target)), C.int(uintptr(source)))
+	nox_xxx_lightningCanAttackCheck_52FF10(C.int(uintptr(target)), C.int(uintptr(source)))
 }
 
 func g327LightningSpellTrapEffect(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_lightningSpellTrapEffect_530020(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_lightningSpellTrapEffect_530020(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 
 func g327SpellTagCreature(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_spellTagCreature_530160((*C.uint32_t)(a1)))
+	return int32(nox_xxx_spellTagCreature_530160((*C.uint32_t)(a1)))
 }
 
 func g327SpellBlink2(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_spellBlink2_530310((*C.uint32_t)(a1)))
+	return int32(nox_xxx_spellBlink2_530310((*C.uint32_t)(a1)))
 }
 
 func g327DamageCbPtr() uint32   { return uint32(uintptr(C.g327_get_damage_cb())) }
