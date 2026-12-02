@@ -1,0 +1,370 @@
+package legacy
+
+/*
+#include "defs.h"
+#include "GAME3_2.h"
+#include "GAME3_3.h"
+#include "GAME4.h"
+#include "GAME4_1.h"
+#include "GAME4_2.h"
+#include "GAME4_3.h"
+
+extern uint64_t qword_581450_10176;
+extern void nullsub_36();
+
+static inline void* g334_fn_53BD10(void) { return (void*)sub_53BD10; }
+static inline uintptr_t g334_nullsub36_addr(void) { return (uintptr_t)nullsub_36; }
+*/
+import "C"
+import (
+	"math"
+	"unsafe"
+
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+//export nox_xxx_updateProjTrail_53AEC0
+func nox_xxx_updateProjTrail_53AEC0(a1 C.int) *C.float {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	v2 := uintptr(8 * int32(int16(ldU16(p1, 124))))
+	spd := ldF32(p1, 544)
+	v4 := float64(memmap.Float32(0x587000, 194136+v2)) * float64(spd)
+	stF32(p1, 22*4, float32(v4*0.25+float64(ldF32(p1, 22*4))))
+	stF32(p1, 23*4, float32(float64(memmap.Float32(0x587000, 194140+v2))*float64(spd)*0.25+float64(ldF32(p1, 23*4))))
+	v14 := (ldF32(p1, 14*4) - ldF32(p1, 18*4)) * 0.25
+	v15 := (ldF32(p1, 15*4) - ldF32(p1, 19*4)) * 0.25
+	var res *C.float
+	for v3 := 0; v3 < 4; v3++ {
+		v5 := float64(v3)
+		v16 := int32(float32(v5*float64(v14) + float64(ldF32(p1, 18*4))))
+		v13 := float32(v5*float64(v15) + float64(ldF32(p1, 19*4)))
+		v20 := float32(int32(v13))
+		v17 := float32(v16)
+		for v6 := 0; v6 < 2; v6++ {
+			v11 := float32(nox_common_randomFloat_416030(-2.0, 2.0))
+			v10 := float32(nox_common_randomFloat_416030(-2.0, 2.0))
+			v9 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v20
+			v8 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v17
+			res = nox_xxx_createSpark_54FD80(C.float(v8), C.float(v9), 1, 6, C.float(v10), C.float(v11), 0.0, a1)
+		}
+	}
+	return res
+}
+
+//export nox_xxx_spellFlyUpdate_53B940
+func nox_xxx_spellFlyUpdate_53B940(a1 C.int) {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	s := GetServer().S()
+	v2 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
+	var v3 float64
+	if ldU32(v2, 4) != 0 {
+		v3 = s.Balance.Float("TargetedSpellLifetime")
+	} else {
+		v3 = s.Balance.Float("UnTargetedSpellLifetime")
+	}
+	if s.Frame()-ldU32(p1, 128) > uint32(int32(float32(v3))) {
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-106), (*C.float2)(unsafe.Add(p1, 56)))
+		sub_4E71F0((*nox_object_t)(p1))
+		return
+	}
+	if u0 := uintptr(ldU32(v2, 0)); u0 != 0 && ldU8(unsafe.Pointer(u0), 16)&0x20 != 0 {
+		stU32(v2, 0, 0)
+	}
+	if u2 := uintptr(ldU32(v2, 8)); u2 != 0 && ldU8(unsafe.Pointer(u2), 16)&0x20 != 0 {
+		stU32(v2, 8, 0)
+	}
+	if u1 := uintptr(ldU32(v2, 4)); u1 != 0 && ldU32(unsafe.Pointer(u1), 16)&0x8020 != 0 {
+		stU32(v2, 4, 0)
+	}
+	if ldU32(v2, 4) == 0 {
+		v7 := ldU32(p1, 136)
+		if s.Frame()-v7 > uint32(int32(s.TickRate())>>2) || v7 == ldU32(p1, 128) {
+			v8 := nox_xxx_spellFlags_424A70(int(ldU32(v2, 12)))
+			tgt := nox_xxx_spellFlySearchTarget_540610(nil, (*nox_object_t)(p1), C.int(v8), 600.0, 0, (*nox_object_t)(unsafe.Pointer(uintptr(ldU32(v2, 0)))))
+			stU32(v2, 4, uint32(uintptr(unsafe.Pointer(tgt))))
+			stU32(p1, 136, s.Frame())
+		}
+	}
+	eps := math.Float64frombits(uint64(C.qword_581450_10176))
+	spd := float64(ldF32(p1, 544))
+	if v9 := uintptr(ldU32(v2, 4)); v9 != 0 {
+		v18 := ldF32(unsafe.Pointer(v9), 56) - ldF32(p1, 56)
+		v17 := ldF32(unsafe.Pointer(v9), 60) - ldF32(p1, 60)
+		v11 := float64(float32(math.Sqrt(float64(v17)*float64(v17)+float64(v18)*float64(v18)) + eps))
+		stU32(p1, 112, 1063675494)
+		stF32(p1, 88, float32(float64(v18)*spd/v11))
+		stF32(p1, 92, float32(float64(v17)*spd/v11))
+	} else {
+		vx := float64(ldF32(p1, 80))
+		vy := float64(ldF32(p1, 84))
+		v13 := float64(float32(math.Sqrt(vx*vx+vy*vy) + eps))
+		stU32(p1, 112, 1063675494)
+		stF32(p1, 88, float32(spd*vx/v13))
+		stF32(p1, 92, float32(spd*vy/v13))
+	}
+}
+
+//export nox_xxx_updateAntiSpellProj_53BB00
+func nox_xxx_updateAntiSpellProj_53BB00(a1 C.int) {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	s := GetServer().S()
+	v1 := s.Frame()
+	v3 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
+	v4 := s.TickRate()
+	if s.Frame()-ldU32(p1, 128) > 5*s.TickRate() {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+		return
+	}
+	if v5 := uintptr(ldU32(v3, 4)); v5 != 0 && ldU8(unsafe.Pointer(v5), 16)&0x20 != 0 {
+		stU32(v3, 4, 0)
+		v1 = s.Frame()
+		v4 = s.TickRate()
+	}
+	if ldU32(v3, 4) == 0 && v1-ldU32(p1, 136) > v4>>2 {
+		*memmap.PtrUint32(0x5D4594, 2488668) = 0
+		*memmap.PtrUint32(0x5D4594, 2488672) = 1287568416
+		nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Add(p1, 56)), 600.0, C.g334_fn_53BD10(), (*nox_object_t)(p1))
+		stU32(v3, 4, memmap.Uint32(0x5D4594, 2488668))
+		stU32(p1, 136, s.Frame())
+	}
+	spd := float64(ldF32(p1, 544))
+	if v6 := uintptr(ldU32(v3, 4)); v6 != 0 {
+		v7 := float64(ldF32(unsafe.Pointer(v6), 56)) - float64(ldF32(p1, 56))
+		v8 := float64(ldF32(unsafe.Pointer(v6), 60)) - float64(ldF32(p1, 60))
+		v10 := math.Sqrt(v8*v8+v7*v7) + 0.1
+		stF32(p1, 88, float32(v7*spd/v10))
+		stF32(p1, 92, float32(v8*spd/v10))
+		if v10 < 10.0 {
+			nox_xxx_aud_501960(20, (*C.nox_object_t)(p1), 0, 0)
+			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(unsafe.Pointer(uintptr(ldU32(v3, 4)))))
+		}
+	} else {
+		vx := float64(ldF32(p1, 80))
+		vy := float64(ldF32(p1, 84))
+		v11 := math.Sqrt(vx*vx+vy*vy) + 0.1
+		stF32(p1, 88, float32(spd*vx/v11))
+		stF32(p1, 92, float32(spd*vy/v11))
+	}
+	v17 := ldF32(p1, 56)
+	v18 := ldF32(p1, 60)
+	v16 := float32(nox_common_randomFloat_416030(-2.0, 2.0))
+	v15 := float32(nox_common_randomFloat_416030(-2.0, 2.0))
+	v14 := nox_common_randomInt_415FA0(15, 30)
+	v13 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v18
+	v12 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v17
+	nox_xxx_createSpark_54FD80(C.float(v12), C.float(v13), 3, C.int(v14), C.float(v15), C.float(v16), 0.0, a1)
+}
+
+//export sub_53C240
+func sub_53C240(a1 *C.float, arg4 C.int) {
+	p1 := unsafe.Pointer(a1)
+	p3 := unsafe.Pointer(uintptr(uint32(arg4)))
+	if ldU8(p1, 16)&0x20 != 0 || ldU32(p1, 8)&0x400000 != 0 {
+		return
+	}
+	v15 := ldF32(p1, 56) - ldF32(p3, 56)
+	v13 := ldF32(p1, 60) - ldF32(p3, 60)
+	v5 := math.Sqrt(float64(v13)*float64(v13)+float64(v15)*float64(v15)) + 0.1
+	v11 := float32(v5)
+	if v5 >= 400.0 {
+		return
+	}
+	a2, freeA2 := alloc.New(C.int2{})
+	defer freeA2()
+	nox_xxx_xferIndexedDirection_509E20(C.int(int16(ldU16(p3, 124))), a2)
+	v10 := v15
+	if v10 < 0 {
+		v10 = -v10
+	}
+	v16 := v13
+	if v16 < 0 {
+		v16 = -v16
+	}
+	ratio := float64(v16) / float64(v10)
+	switch int(a2.field_4) + int(a2.field_0) + 2*int(a2.field_4) + 4 {
+	case 0:
+		if !(v15 < 0 && v13 < 0 && ratio >= 0.57730001 && ratio <= 0.1732) {
+			return
+		}
+	case 1:
+		if !(v13 < 0 && ratio <= 0.3732) {
+			return
+		}
+	case 2:
+		if !(v15 > 0 && v13 < 0 && ratio >= 0.57730001 && ratio <= 0.1732) {
+			return
+		}
+	case 3:
+		if !(v15 < 0 && ratio <= 0.26789999) {
+			return
+		}
+	case 5:
+		if !(v15 > 0 && ratio <= 0.26789999) {
+			return
+		}
+	case 6:
+		if !(v15 < 0 && v13 > 0 && ratio >= 0.57730001 && ratio <= 0.1732) {
+			return
+		}
+	case 7:
+		if !(v13 > 0 && ratio <= 0.3732) {
+			return
+		}
+	case 8:
+		if !(v15 > 0 && v13 > 0 && ratio >= 0.57730001 && ratio <= 0.1732) {
+			return
+		}
+	}
+	if C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p3), (*C.nox_object_t)(p1), 0) != 0 {
+		d := float64(400.0 - v11)
+		v14 := float32(d * d * d * 0.0000005)
+		v9 := float64(v14) / float64(nox_xxx_objectGetMass_4E4A70(C.int(uintptr(p1))))
+		off := uintptr(194136 + 8*int32(int16(ldU16(p3, 124))))
+		stF32(p1, 22*4, float32(v9*float64(memmap.Float32(0x587000, off))+float64(ldF32(p1, 22*4))))
+		stF32(p1, 23*4, float32(v9*float64(memmap.Float32(0x587000, off+4))+float64(ldF32(p1, 23*4))))
+	}
+}
+
+//export nox_xxx_updateObelisk_53C580
+func nox_xxx_updateObelisk_53C580(a1 C.int) C.int {
+	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+	s := GetServer().S()
+	v23 := int32(1)
+	v24 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
+	v3 := nox_xxx_getFirstPlayerUnit_4DA7C0()
+	for v3 != nil {
+		p3 := unsafe.Pointer(v3)
+		if ldU32(p3, 16)&0x8000 == 0 {
+			teamOK := true
+			if nox_xxx_servObjectHasTeam_419130(a1+48) != 0 && nox_xxx_servCompareTeams_419150(a1+48, C.int(uintptr(p3)+48)) == 0 {
+				teamOK = false
+			}
+			if teamOK {
+				v5 := unsafe.Pointer(uintptr(ldU32(p3, 748)))
+				v6 := float64(ldF32(p1, 56)) - float64(ldF32(p3, 56))
+				v7 := float64(ldF32(p1, 60)) - float64(ldF32(p3, 60))
+				v22 := false
+				if v7*v7+v6*v6 < 2500.0 && nox_xxx_mapCheck_537110((*nox_object_t)(p1), v3) != 0 {
+					v23 = 0
+					if int32(ldU32(v24, 0)) >= 1 {
+						v8 := nox_xxx_getRechargeRate_53C940((*C.uint32_t)(unsafe.Pointer(uintptr(ldU32(v5, 104)))))
+						doStaff := true
+						if !noxflags.HasGame(noxflags.GameFlag(0x2000)) || noxflags.HasGame(noxflags.GameFlag(4096)) {
+							if v8 == 0 {
+								doStaff = false
+							}
+						} else {
+							v8 = 1
+						}
+						if doStaff {
+							if v9 := uintptr(ldU32(v5, 104)); v9 != 0 {
+								p9 := unsafe.Pointer(v9)
+								if ldU32(p9, 8)&0x1000 != 0 && ldU32(p9, 12)&0x47F0000 != 0 {
+									v11 := unsafe.Pointer(uintptr(ldU32(p9, 184*4)))
+									if int32(ldU32(v11, 112)) < 100 {
+										if noxflags.HasGame(noxflags.GameFlag(4096)) {
+											if s.Frame()%(s.TickRate()>>1) == 0 {
+												nox_xxx_aud_501960(230, (*C.nox_object_t)(p1), 0, 0)
+											}
+										} else {
+											v22 = true
+											stU32(v24, 0, uint32(int32(ldU32(v24, 0))-1))
+										}
+										if nox_xxx_rechargeItem_53C520(C.int(ldU32(v5, 104)), v8) != 0 {
+											plIdx := ldU8(unsafe.Pointer(uintptr(ldU32(v5, 276))), 2064)
+											C.nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(unsafe.Pointer(uintptr(ldU32(v5, 104)))), C.char(ldU8(v11, 108)), C.char(ldU8(v11, 109)))
+										}
+									}
+								}
+							}
+						}
+					}
+
+					doSync := false
+					if int32(ldU32(v24, 0)) >= 1 && ldU16(v5, 4) < ldU16(v5, 8) {
+						v12 := int16(1)
+						if noxflags.HasGame(noxflags.GameFlag(4096)) {
+							v13 := ldU8(unsafe.Pointer(uintptr(ldU32(v5, 276))), 2251)
+							switch v13 {
+							case 0:
+								v12 = int16(int32(get_nox_xxx_warriorMaxMana_587000_312788()))
+							case 1:
+								v12 = int16(int32(get_nox_xxx_wizardMaximumMana_587000_312820()))
+							case 2:
+								v12 = int16(int32(get_nox_xxx_conjurerMaxMana_587000_312804()))
+							}
+						}
+						v15 := unsafe.Pointer(uintptr(ldU32(v5, 276)))
+						stU16(v5, 4, uint16(int16(ldU16(v5, 4))+v12))
+						nox_xxx_protectMana_56F9E0(C.int(ldU32(v15, 4596)), C.short(v12))
+						v16 := ldU16(v5, 8)
+						if ldU16(v5, 4) > v16 {
+							v17 := unsafe.Pointer(uintptr(ldU32(v5, 276)))
+							stU16(v5, 4, v16)
+							nox_xxx_protectPlayerHPMana_56F870(C.int(ldU32(v17, 4596)), C.ushort(v16))
+						}
+						if noxflags.HasGame(noxflags.GameFlag(4096)) {
+							if s.Frame()%(s.TickRate()>>1) == 0 {
+								nox_xxx_aud_501960(230, (*C.nox_object_t)(p1), 0, 0)
+							}
+							doSync = v22
+						} else {
+							stU32(v24, 0, uint32(int32(ldU32(v24, 0))-1))
+							doSync = true
+						}
+					} else if v22 {
+						doSync = true
+					}
+					if doSync {
+						if int32(ldU32(v24, 0))%8 == 0 {
+							nox_xxx_unitNeedSync_4E44F0((*C.nox_object_t)(p1))
+						}
+						if s.Frame()-ldU32(p1, 136) > uint32(int32(s.TickRate())>>1) {
+							nox_xxx_aud_501960(230, (*C.nox_object_t)(p1), 0, 0)
+							stU32(p1, 136, s.Frame())
+						}
+					}
+				}
+			}
+		}
+		v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3)
+	}
+	if v23 == 0 {
+		return 0
+	}
+	half := s.TickRate() >> 1
+	res := int32(s.Frame() / half)
+	if s.Frame()%half == 0 {
+		res = int32(ldU32(v24, 0))
+		if res < 50 {
+			if res%8 == 0 {
+				nox_xxx_unitNeedSync_4E44F0((*C.nox_object_t)(p1))
+			}
+			stU32(v24, 0, uint32(res+1))
+		}
+	}
+	return C.int(res)
+}
+
+//export nox_xxx_getRechargeRate_53C940
+func nox_xxx_getRechargeRate_53C940(a1 *C.uint32_t) C.int {
+	if a1 == nil {
+		return 0
+	}
+	p1 := unsafe.Pointer(a1)
+	if ldU32(p1, 8)&0x1000 != 0 && ldU32(p1, 12)&0x4000000 != 0 {
+		return C.int(int32(float32(GetServer().S().Balance.Float("OblivionStaffRechargeRate"))))
+	}
+	base := uintptr(ldU32(p1, 173*4))
+	n36 := uint32(C.g334_nullsub36_addr())
+	for v3 := 2; v3 < 4; v3++ {
+		v5 := uintptr(ldU32(unsafe.Pointer(base), v3*4))
+		if v5 != 0 && ldU32(unsafe.Pointer(v5), 40) == n36 {
+			return C.int(ldU32(unsafe.Pointer(v5), 48))
+		}
+	}
+	return 0
+}
