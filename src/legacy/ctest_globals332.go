@@ -27,28 +27,28 @@ import (
 )
 
 func g332PlayerTraceAttack(a1, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_playerTraceAttack_538330(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return int32(nox_xxx_playerTraceAttack_538330(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g332Sub538510(a1, a2 unsafe.Pointer) {
-	C.sub_538510(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	sub_538510(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g332Sub5386A0(a3, a2 unsafe.Pointer) {
-	C.sub_5386A0(C.int(uintptr(a3)), C.int(uintptr(a2)))
+	sub_5386A0(C.int(uintptr(a3)), C.int(uintptr(a2)))
 }
 func g332WarcryStun(a1, a2 unsafe.Pointer) int16 {
-	return int16(C.nox_xxx_warcryStunMonsters_539B90(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return int16(nox_xxx_warcryStunMonsters_539B90(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g332ShootBow1(a1, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_shootBowCrossbow1_539BD0(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return int32(nox_xxx_shootBowCrossbow1_539BD0(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g332ShootBow2(a1, a2, a3 unsafe.Pointer, a4 uintptr) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_shootBowCrossbow2_539D80(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(uintptr(a3)), (*C.char)(unsafe.Pointer(a4))))
+	return unsafe.Pointer(nox_xxx_shootBowCrossbow2_539D80(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(uintptr(a3)), (*C.char)(unsafe.Pointer(a4))))
 }
 func g332Sub539FB0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_539FB0((*C.uint32_t)(a1)))
+	return int32(sub_539FB0((*C.uint32_t)(a1)))
 }
 func g332TryReloadQuiver(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_playerTryReloadQuiver_539FF0((*C.uint32_t)(a1)))
+	return int32(nox_xxx_playerTryReloadQuiver_539FF0((*C.uint32_t)(a1)))
 }
 
 func g332DamageCbPtr() uint32 { return uint32(uintptr(C.g332_get_damage_cb())) }
