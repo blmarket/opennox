@@ -26,30 +26,30 @@ static int g329_get_dmg_last_type(void) { return g329_dmg_last_type; }
 import "C"
 import "unsafe"
 
-func g329ManaBomb(a1 unsafe.Pointer) int32 { return int32(C.nox_xxx_manaBomb_530F90((*C.uint32_t)(a1))) }
+func g329ManaBomb(a1 unsafe.Pointer) int32 { return int32(nox_xxx_manaBomb_530F90((*C.uint32_t)(a1))) }
 func g329ManaBombBoom(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_manaBombBoom_5310C0((*C.int)(a1)))
+	return int32(nox_xxx_manaBombBoom_5310C0((*C.int)(a1)))
 }
-func g329Sub531290(a1 unsafe.Pointer) int32 { return int32(C.sub_531290(C.int(uintptr(a1)))) }
+func g329Sub531290(a1 unsafe.Pointer) int32 { return int32(sub_531290(C.int(uintptr(a1)))) }
 func g329TurnUndeadCreate(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_spellTurnUndeadCreate_531310((*C.uint32_t)(a1)))
+	return int32(nox_xxx_spellTurnUndeadCreate_531310((*C.uint32_t)(a1)))
 }
-func g329Sub531490(a1 unsafe.Pointer) int32 { return int32(C.sub_531490((*C.uint32_t)(a1))) }
-func g329Sub5314F0(a1 unsafe.Pointer) int32 { return int32(C.sub_5314F0(C.int(uintptr(a1)))) }
-func g329Sub531560(a1 unsafe.Pointer) int32 { return int32(C.sub_531560(C.int(uintptr(a1)))) }
+func g329Sub531490(a1 unsafe.Pointer) int32 { return int32(sub_531490((*C.uint32_t)(a1))) }
+func g329Sub5314F0(a1 unsafe.Pointer) int32 { return int32(sub_5314F0(C.int(uintptr(a1)))) }
+func g329Sub531560(a1 unsafe.Pointer) int32 { return int32(sub_531560(C.int(uintptr(a1)))) }
 func g329PlasmaSmth(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_plasmaSmth_531580(C.int(uintptr(a1))))
+	return int32(nox_xxx_plasmaSmth_531580(C.int(uintptr(a1))))
 }
 func g329PlasmaShot(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_plasmaShot_531600(C.int(uintptr(a1))))
+	return int32(nox_xxx_plasmaShot_531600(C.int(uintptr(a1))))
 }
 func g329Sub531920(a1, a2 unsafe.Pointer) {
-	C.sub_531920(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	sub_531920(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g329CreateMoonglow(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_spellCreateMoonglow_531A00((*C.uint32_t)(a1)))
+	return int32(nox_xxx_spellCreateMoonglow_531A00((*C.uint32_t)(a1)))
 }
-func g329Sub531AF0(a1 unsafe.Pointer) int32 { return int32(C.sub_531AF0(C.int(uintptr(a1)))) }
+func g329Sub531AF0(a1 unsafe.Pointer) int32 { return int32(sub_531AF0(C.int(uintptr(a1)))) }
 
 func g329DamageCbPtr() uint32 { return uint32(uintptr(C.g329_get_damage_cb())) }
 func g329ResetDmg()           { C.g329_reset_dmg() }
