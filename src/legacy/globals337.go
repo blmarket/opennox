@@ -274,7 +274,7 @@ func nox_xxx_mobCastInversion_5408D0(a1 C.int) C.int {
 	if nox_xxx_monsterCanCast_534300((*C.nox_object_t)(p1)) == 0 {
 		return 0
 	}
-	if int32(s.Frame()) < int32(ldU32(v1, 1452)) {
+	if s.Frame() < ldU32(v1, 1452) {
 		return 0
 	}
 	if sub_5408A0(a1) != 0 {

@@ -207,3 +207,91 @@ func TestSmallLegacyFiles336(t *testing.T) {
 		t.Fatalf("336 hash mismatch: got %s, want %s", got, want)
 	}
 }
+
+func TestSub53E430ShieldSubclassCheck(t *testing.T) {
+	s := newTestServer(t)
+	ts := &testServer{s: s}
+	oldGet := GetServer
+	GetServer = func() Server { return ts }
+	defer func() { GetServer = oldGet }()
+	resetTestServer(s)
+	s.SetTickRate(30)
+	s.NetList.Init()
+	defer s.NetList.Free()
+	s.Walls.Init()
+	defer s.Walls.Free()
+	s.Map.Init()
+	defer s.Map.Free()
+	s.Objs.Init(64)
+	defer s.Objs.FreeObjects()
+
+	var setStateCalls []server.PlayerState
+	oldSetState := Nox_xxx_playerSetState_4FA020
+	Nox_xxx_playerSetState_4FA020 = func(u *server.Object, st server.PlayerState) bool {
+		setStateCalls = append(setStateCalls, st)
+		return true
+	}
+	defer func() { Nox_xxx_playerSetState_4FA020 = oldSetState }()
+
+	s.Types.Free()
+	for _, name := range []string{"PlateBreast", "SteelShield"} {
+		if err := s.Types.ReadObjectType(&things.Thing{Name: name}); err != nil {
+			t.Fatalf("ReadObjectType %s: %v", name, err)
+		}
+	}
+	s.Nox_xxx_equipArmor_415AB0()
+
+	putU32 := func(b []byte, off int, v uint32) { binary.LittleEndian.PutUint32(b[off:off+4], v) }
+	putU16 := func(b []byte, off int, v uint16) { binary.LittleEndian.PutUint16(b[off:off+2], v) }
+
+	plrObj := s.Objs.NewObject(s.Types.ByID("PlateBreast"))
+	plrBuf := unsafe.Slice((*byte)(plrObj.CObj()), 768)
+	shObj := s.Objs.NewObject(s.Types.ByID("SteelShield"))
+	shBuf := unsafe.Slice((*byte)(shObj.CObj()), 768)
+
+	udBuf, freeUD := alloc.Make([]byte{}, 2560)
+	defer freeUD()
+	plBuf, freePl := alloc.Make([]byte{}, 4096)
+	defer freePl()
+	modifArr, freeModifArr := alloc.Make([]byte{}, 64)
+	defer freeModifArr()
+
+	plrPtr := plrObj.CObj()
+	shPtr := shObj.CObj()
+
+	putU32(plrBuf, 8, uint32(object.ClassPlayer))
+	putU32(plrBuf, 504, uint32(uintptr(shPtr)))
+	putU32(plrBuf, 748, uint32(uintptr(unsafe.Pointer(&udBuf[0]))))
+	putU32(udBuf, 276, uint32(uintptr(unsafe.Pointer(&plBuf[0]))))
+	udBuf[88] = 15 // shield block state
+
+	putU16(shBuf, 4, uint16(s.Types.IndByID("SteelShield")))
+	putU32(shBuf, 8, 0x2000000) // ClassArmor
+	putU32(shBuf, 496, 0)
+	putU32(shBuf, 692, uint32(uintptr(unsafe.Pointer(&modifArr[0]))))
+
+	// Shield (obj_subclass at offset 12 has bit 0x2, field_12 at offset 48 is 0):
+	// original binary checks *(byte*)(obj+12) & 2 -> resets state 15 to 13.
+	putU32(shBuf, 16, 0x100) // equipped
+	putU32(shBuf, 12, 0x2)   // obj_subclass = shield
+	putU32(shBuf, 48, 0x0)   // field_12 = 0
+	setStateCalls = nil
+	if got := g336Sub53E430(plrPtr, shPtr, 0, 0); got != 1 {
+		t.Fatalf("expected dequip to succeed, got %d", got)
+	}
+	if len(setStateCalls) != 1 || setStateCalls[0] != 13 {
+		t.Fatalf("expected playerSetState(13) for shield subclass, got %v", setStateCalls)
+	}
+
+	// Non-shield (obj_subclass=0, field_12=0x2): must NOT reset player state.
+	putU32(shBuf, 16, 0x100)
+	putU32(shBuf, 12, 0x0)
+	putU32(shBuf, 48, 0x2)
+	setStateCalls = nil
+	if got := g336Sub53E430(plrPtr, shPtr, 0, 0); got != 1 {
+		t.Fatalf("expected dequip to succeed, got %d", got)
+	}
+	if len(setStateCalls) != 0 {
+		t.Fatalf("expected no playerSetState call for non-shield, got %v", setStateCalls)
+	}
+}

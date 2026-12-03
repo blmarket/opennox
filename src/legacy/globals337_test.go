@@ -268,3 +268,54 @@ func TestSmallLegacyFiles337(t *testing.T) {
 		t.Fatalf("337 hash mismatch: got %s, want %s", got, want)
 	}
 }
+
+func TestMobCastInversionUnsignedFrameCmp(t *testing.T) {
+	s := newTestServer(t)
+	ts := &testServer{s: s}
+	oldGet := GetServer
+	GetServer = func() Server { return ts }
+	defer func() { GetServer = oldGet }()
+	resetTestServer(s)
+	s.SetTickRate(30)
+	s.Walls.Init()
+	defer s.Walls.Free()
+	s.Map.Init()
+	defer s.Map.Free()
+	s.Objs.Init(64)
+	defer s.Objs.FreeObjects()
+	s.Types.Free()
+	if err := s.Types.ReadObjectType(&things.Thing{Name: "TestMon337"}); err != nil {
+		t.Fatalf("ReadObjectType: %v", err)
+	}
+
+	putU32 := func(b []byte, off int, v uint32) { binary.LittleEndian.PutUint32(b[off:off+4], v) }
+	putF32 := func(b []byte, off int, v float32) { binary.LittleEndian.PutUint32(b[off:off+4], math.Float32bits(v)) }
+
+	monObj := s.Objs.NewObject(s.Types.ByID("TestMon337"))
+	monBuf := unsafe.Slice((*byte)(monObj.CObj()), 768)
+	monUD, freeMonUD := alloc.Make([]byte{}, 2560)
+	defer freeMonUD()
+
+	putU32(monBuf, 8, uint32(object.ClassMonster))
+	putU32(monBuf, 16, 0x1000000) // required flag
+	putF32(monBuf, 56, 500.0)
+	putF32(monBuf, 60, 500.0)
+	putU32(monBuf, 748, uint32(uintptr(unsafe.Pointer(&monUD[0]))))
+	putU32(monUD, 1440, 0x20) // monsterCanCast = 1
+
+	oldSentinel := memmap.Uint32(0x5D4594, 2489156)
+	defer func() { *memmap.PtrUint32(0x5D4594, 2489156) = oldSentinel }()
+
+	// Bit 31 set: unsigned 0xFFFFFFFF > 100, whereas signed int32(-1) < 100.
+	// Must return 0 before zeroing memmap(0x5D4594, 2489156).
+	s.SetFrame(100)
+	putU32(monUD, 1452, 0xFFFFFFFF)
+	*memmap.PtrUint32(0x5D4594, 2489156) = 0x12345678
+
+	if got := g337MobCastInversion(monObj.CObj()); got != 0 {
+		t.Fatalf("expected 0 during cooldown, got %d", got)
+	}
+	if got := memmap.Uint32(0x5D4594, 2489156); got != 0x12345678 {
+		t.Fatalf("expected early return before missile search (sentinel 0x12345678), got %#x", got)
+	}
+}

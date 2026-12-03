@@ -15,6 +15,7 @@ import (
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/things"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -277,5 +278,79 @@ func TestSmallLegacyFiles334(t *testing.T) {
 	const want = "b0f1d57e7b91a38677a6ad66153b49b5827e2997"
 	if got != want {
 		t.Fatalf("334 hash mismatch: got %s, want %s", got, want)
+	}
+}
+
+func TestSub53C240FlagBitChecks(t *testing.T) {
+	s := newTestServer(t)
+	ts := &testServer{s: s}
+	oldGet := GetServer
+	GetServer = func() Server { return ts }
+	defer func() { GetServer = oldGet }()
+	resetTestServer(s)
+	s.Walls.Init()
+	defer s.Walls.Free()
+	s.Map.Init()
+	defer s.Map.Free()
+	s.Objs.Init(64)
+	defer s.Objs.FreeObjects()
+	s.Types.Free()
+	if err := s.Types.ReadObjectType(&things.Thing{Name: "TestObj334Flags"}); err != nil {
+		t.Fatalf("ReadObjectType: %v", err)
+	}
+
+	putU32 := func(b []byte, off int, v uint32) { binary.LittleEndian.PutUint32(b[off:off+4], v) }
+	putU16 := func(b []byte, off int, v uint16) { binary.LittleEndian.PutUint16(b[off:off+2], v) }
+	putF32 := func(b []byte, off int, v float32) { binary.LittleEndian.PutUint32(b[off:off+4], math.Float32bits(v)) }
+	getU32 := func(b []byte, off int) uint32 { return binary.LittleEndian.Uint32(b[off : off+4]) }
+
+	obj1 := s.Objs.NewObject(s.Types.ByID("TestObj334Flags"))
+	b1 := unsafe.Slice((*byte)(obj1.CObj()), 768)
+	obj2 := s.Objs.NewObject(s.Types.ByID("TestObj334Flags"))
+	b2 := unsafe.Slice((*byte)(obj2.CObj()), 768)
+
+	putF32(b2, 56, 500.0)
+	putF32(b2, 60, 500.0)
+	putU16(b2, 124, 0) // +X
+	putF32(b1, 56, 550.0)
+	putF32(b1, 60, 500.0)
+	putF32(b1, 120, 10.0) // mass
+
+	// Seed dir=0 (+X) in both the int direction table (192088) and float unit vector table (194136).
+	cmemmap(0x587000, 192088, 8).restored(t)
+	cmemmap(0x587000, 194136, 8).restored(t)
+	*memmap.PtrInt32(0x587000, 192088) = 0x7FFF
+	*memmap.PtrInt32(0x587000, 192092) = 0
+	*memmap.PtrFloat32(0x587000, 194136) = 1.0
+	*memmap.PtrFloat32(0x587000, 194140) = 0.0
+
+	// Baseline: alive, mobile monster gets pushed along +X.
+	putU32(b1, 8, uint32(object.ClassMonster))
+	putU32(b1, 16, 0)
+	putF32(b1, 88, 0)
+	putF32(b1, 92, 0)
+	g334Sub53C240(obj1.CObj(), obj2.CObj())
+	if getU32(b1, 88) == 0 {
+		t.Fatalf("expected baseline mobile object to receive push force")
+	}
+
+	// obj_flags = 0x20 (OBJ_FLAG_DESTROYED): must be skipped via raw bit test.
+	putU32(b1, 8, uint32(object.ClassMonster))
+	putU32(b1, 16, 0x20)
+	putF32(b1, 88, 0)
+	putF32(b1, 92, 0)
+	g334Sub53C240(obj1.CObj(), obj2.CObj())
+	if getU32(b1, 88) != 0 || getU32(b1, 92) != 0 {
+		t.Fatalf("destroyed object should be skipped, got force (%#x, %#x)", getU32(b1, 88), getU32(b1, 92))
+	}
+
+	// obj_class = 0x400000 (OBJ_CLASS_IMMOBILE): must be skipped via raw bit test.
+	putU32(b1, 8, 0x400000)
+	putU32(b1, 16, 0)
+	putF32(b1, 88, 0)
+	putF32(b1, 92, 0)
+	g334Sub53C240(obj1.CObj(), obj2.CObj())
+	if getU32(b1, 88) != 0 || getU32(b1, 92) != 0 {
+		t.Fatalf("immobile object should be skipped, got force (%#x, %#x)", getU32(b1, 88), getU32(b1, 92))
 	}
 }

@@ -186,7 +186,7 @@ func nox_xxx_mobActionMelee1_532130(a1 C.int) *C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	s := GetServer().S()
 	v1 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
-	if int32(s.Frame()) < int32(ldU32(v1, 512)) {
+	if s.Frame() < ldU32(v1, 512) {
 		if v2 := g330PushAction(a1, 50); v2 != nil {
 			r := float64(ldF32(unsafe.Pointer(uintptr(ldU32(v1, 484))), 112)) * 1.2
 			stF32(v2, 4, float32(r))

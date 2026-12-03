@@ -347,3 +347,62 @@ func TestSmallLegacyFiles330(t *testing.T) {
 		t.Fatalf("330 hash mismatch: got %s, want %s", got, want)
 	}
 }
+
+func TestMobActionMelee1UnsignedFrameCmp(t *testing.T) {
+	s := newTestServer(t)
+	ts := &testServer{s: s}
+	oldGet := GetServer
+	GetServer = func() Server { return ts }
+	defer func() { GetServer = oldGet }()
+	resetTestServer(s)
+	s.SetTickRate(30)
+	s.Walls.Init()
+	defer s.Walls.Free()
+	s.Map.Init()
+	defer s.Map.Free()
+	s.Objs.Init(64)
+	defer s.Objs.FreeObjects()
+	s.Types.Free()
+	if err := s.Types.ReadObjectType(&things.Thing{Name: "TestMon330"}); err != nil {
+		t.Fatalf("ReadObjectType: %v", err)
+	}
+
+	putU32 := func(b []byte, off int, v uint32) { binary.LittleEndian.PutUint32(b[off:off+4], v) }
+	putF32 := func(b []byte, off int, v float32) { binary.LittleEndian.PutUint32(b[off:off+4], math.Float32bits(v)) }
+	getU32 := func(b []byte, off int) uint32 { return binary.LittleEndian.Uint32(b[off : off+4]) }
+
+	monObj := s.Objs.NewObject(s.Types.ByID("TestMon330"))
+	monBuf := unsafe.Slice((*byte)(monObj.CObj()), 768)
+	monUD, freeMonUD := alloc.Make([]byte{}, 2560)
+	defer freeMonUD()
+	binBuf, freeBin := alloc.Make([]byte{}, 512)
+	defer freeBin()
+
+	putU32(monBuf, 8, uint32(object.ClassMonster))
+	putF32(monBuf, 56, 500.0)
+	putF32(monBuf, 60, 500.0)
+	putU32(monBuf, 748, uint32(uintptr(unsafe.Pointer(&monUD[0]))))
+	putU32(monUD, 484, uint32(uintptr(unsafe.Pointer(&binBuf[0]))))
+	putF32(binBuf, 112, 40.0)
+	putU32(binBuf, 128, 5)
+	putU32(binBuf, 132, 5)
+
+	// Bit 31 set: unsigned 0xFFFFFFFF > 100, whereas signed int32(-1) < 100.
+	// Must take the wait branch (push actions 50 & 1, leave lastAttackFrame=0 and nextAttackFrame unchanged).
+	s.SetFrame(100)
+	putU32(monUD, 512, 0xFFFFFFFF)
+	putU32(monBuf, 136, 0)
+	putU32(monUD, 544, 0)
+
+	g330MobActionMelee1(monObj.CObj())
+
+	if got := getU32(monBuf, 136); got != 0 {
+		t.Fatalf("expected wait branch (lastAttackFrame=0), got %d", got)
+	}
+	if got := getU32(monUD, 512); got != 0xFFFFFFFF {
+		t.Fatalf("expected nextAttackFrame unchanged (0xFFFFFFFF), got %#x", got)
+	}
+	if got := monUD[544]; got == 0 {
+		t.Fatalf("expected wait actions pushed onto stack, got stack top %d", got)
+	}
+}
