@@ -100,6 +100,8 @@ func TestSmallLegacyFiles340(t *testing.T) {
 	// --- 1. nox_xxx_netImportant_4E5770 (empty list path) ---
 	{
 		cmemmap(0x5D4594, 1565124, 32*12).restored(t)
+		oldList := g340SwapImportantList(0)
+		defer g340SwapImportantList(oldList)
 		*memmap.PtrUint8(0x5D4594, 1565125+12*1) = 1
 		g340NetImportant(1, 0)
 		rec32("netImp", 1)

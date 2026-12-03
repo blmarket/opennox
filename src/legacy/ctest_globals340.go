@@ -1,11 +1,19 @@
 package legacy
 
 /*
+#include <stdint.h>
 #include "defs.h"
 #include "GAME3_3.h"
+extern uint32_t dword_5d4594_1565516;
 */
 import "C"
 import "unsafe"
+
+func g340SwapImportantList(v uint32) uint32 {
+	old := uint32(C.dword_5d4594_1565516)
+	C.dword_5d4594_1565516 = C.uint32_t(v)
+	return old
+}
 
 func g340NetImportant(a1 uint8, a2 int32) {
 	nox_xxx_netImportant_4E5770(C.uchar(a1), C.int(a2))
