@@ -37,26 +37,26 @@ func g341ChestCalls() int32  { return int32(C.g341_get_chest_calls()) }
 func g341ResetChest()        { C.g341_reset_chest() }
 
 func g341CollideExit(a1, a2 unsafe.Pointer, a3 int32) {
-	C.nox_xxx_collideExit_4E9090(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(a3))
+	nox_xxx_collideExit_4E9090(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(a3))
 }
 func g341CollideManadrain(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_collideManadrain_4E9490(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_collideManadrain_4E9490(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g341SpellFlyCollide(a1, a2, a3 unsafe.Pointer) {
-	C.nox_xxx_spellFlyCollide_4E9500(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
+	nox_xxx_spellFlyCollide_4E9500(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
 }
 func g341CollideBomb(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_collideBomb_4E96F0(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_collideBomb_4E96F0(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g341CollideBoom(a1, a2, a3 unsafe.Pointer) {
-	C.nox_xxx_collideBoom_4E9770(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
+	nox_xxx_collideBoom_4E9770(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
 }
 func g341FireballCollide(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_fireballCollide_4E9AC0(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_fireballCollide_4E9AC0(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g341CollideChest(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_collideChest_4E9C40((*C.uint32_t)(a1), C.int(uintptr(a2)))
+	nox_xxx_collideChest_4E9C40((*C.uint32_t)(a1), C.int(uintptr(a2)))
 }
 func g341CollideSulphurShot(a1, a2, a3 unsafe.Pointer) {
-	C.nox_xxx_collideSulphurShot_4E9E50(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(uintptr(a3)))
+	nox_xxx_collideSulphurShot_4E9E50(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(uintptr(a3)))
 }
