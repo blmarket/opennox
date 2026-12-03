@@ -29,29 +29,29 @@ func g342DmgType() int32   { return int32(C.g342_get_dmg_type()) }
 func g342ResetDmg()        { C.g342_reset_dmg() }
 
 func g342CollidePixie(a1, a2, a3 unsafe.Pointer) {
-	C.nox_xxx_collidePixie_4EA080(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
+	nox_xxx_collidePixie_4EA080(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
 }
 func g342CollideWebbing(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_collideWebbing_4EA380(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_collideWebbing_4EA380(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g342Sub4EA400(a1, a2 unsafe.Pointer) {
-	C.sub_4EA400(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	sub_4EA400(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g342PickupFlagCtf(a1, a2 unsafe.Pointer) {
-	C.nox_xxx_pickupFlagCtf_4EA490(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_pickupFlagCtf_4EA490(C.int(uintptr(a1)), C.int(uintptr(a2)))
 }
 func g342Sub4EA7A0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4EA7A0(C.int(uintptr(a1))))
+	return int32(sub_4EA7A0(C.int(uintptr(a1))))
 }
 func g342Sub4EA800(a1, a2 unsafe.Pointer) int16 {
-	return int16(C.sub_4EA800(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return int16(sub_4EA800(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g342CollideSpellPedestal(a1, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_collideSpellPedestal_4EAD20(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return int32(nox_xxx_collideSpellPedestal_4EAD20(C.int(uintptr(a1)), C.int(uintptr(a2))))
 }
 func g342CollideChakram(a1, a2, a3 unsafe.Pointer) {
-	C.nox_xxx_collideChakram_4EAF00(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
+	nox_xxx_collideChakram_4EAF00(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
 }
 func g342Sub4EB3E0(a1 unsafe.Pointer) {
-	C.sub_4EB3E0(C.int(uintptr(a1)))
+	sub_4EB3E0(C.int(uintptr(a1)))
 }

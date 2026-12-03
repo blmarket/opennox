@@ -1,0 +1,522 @@
+package legacy
+
+/*
+#include <stdint.h>
+#include "defs.h"
+#include "GAME1.h"
+#include "GAME1_1.h"
+#include "GAME1_2.h"
+#include "GAME3_2.h"
+#include "GAME3_3.h"
+#include "GAME4.h"
+#include "GAME4_1.h"
+#include "GAME4_2.h"
+#include "GAME4_3.h"
+#include "GAME5.h"
+#include "GAME5_2.h"
+#include "common__system__team.h"
+
+extern unsigned int dword_5d4594_2650652;
+extern uint32_t dword_5d4594_1567988;
+extern uint64_t qword_581450_9544;
+
+static int g342_call_i5(uintptr_t fn, int a, int b, int c, int d, int e) {
+	return ((int (*)(int, int, int, int, int))fn)(a, b, c, d, e);
+}
+static void g342_call_v5(uintptr_t fn, int a, int b, int c, int d, int e) {
+	((void (*)(int, int, int, int, int))fn)(a, b, c, d, e);
+}
+*/
+import "C"
+import (
+	"math"
+	"unsafe"
+
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+//export nox_xxx_collidePixie_4EA080
+func nox_xxx_collidePixie_4EA080(a1, a2 C.int, a3 *C.float) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	v3 := ldPtr(p1, 700)
+	if a2 != 0 {
+		if C.nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p1), (*C.nox_object_t)(p2)) != 0 {
+			v8 := ldU32(p2, 8)
+			if v8&0x20006 != 0 && ldU32(p2, 16)&0x8020 == 0 {
+				v9 := ldPtr(p1, 508)
+				if v9 == nil || ldU8(v9, 8)&4 != 4 || ldU8(v9, 16)&2 != 2 {
+					if v8&4 == 0 {
+						v15 := C.int(ldU32(v3, 0))
+						v10 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
+						C.g342_call_v5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v10))), a1, v15, 11)
+						nox_xxx_aud_501960(96, (*C.nox_object_t)(p1), 0, 0)
+						nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+						return
+					}
+					if C.nox_xxx_checkInversionEffect_4FA4F0(a2, a1) != 0 {
+						C.nox_xxx_changeOwner_52BE40((*C.nox_object_t)(p1), (*C.nox_object_t)(p2))
+						return
+					}
+					if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 27) != 0 &&
+						C.nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(p2, 56)), C.int(int16(ldU16(p2, 124))), (*C.float2)(unsafe.Add(p1, 56)))&1 != 0 {
+						C.nox_xxx_changeOwner_52BE40((*C.nox_object_t)(p1), (*C.nox_object_t)(p2))
+						nox_xxx_aud_501960(122, (*C.nox_object_t)(p2), 0, 0)
+					} else {
+						v15 := C.int(ldU32(v3, 0))
+						v10 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
+						C.g342_call_v5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v10))), a1, v15, 11)
+						nox_xxx_aud_501960(96, (*C.nox_object_t)(p1), 0, 0)
+						nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+						return
+					}
+				}
+			}
+		}
+	} else if a3 != nil {
+		C.nox_xxx_collideReflect_57B810(a3, C.int(uintptr(unsafe.Add(p1, 80))))
+		v4 := C.nox_xxx_math_509ED0((*C.float2)(unsafe.Add(p1, 80)))
+		v5 := float64(ldF32(p1, 80)) + float64(ldF32(p1, 64))
+		stU16(p1, 126, uint16(v4))
+		stF32(p1, 64, float32(v5))
+		v6 := float64(ldF32(p1, 84)) + float64(ldF32(p1, 68))
+		stF32(p1, 68, float32(v6))
+		v14 := C.int(ldU32(v3, 0))
+		v13 := nox_float2int(C.float(float32(v6 * 0.043478262)))
+		v7 := nox_float2int(C.float(float32(float64(ldF32(p1, 64)) * 0.043478262)))
+		C.nox_xxx_damageToMap_534BC0(v7, v13, v14, 11, (*C.nox_object_t)(p1))
+	} else {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+	}
+}
+
+//export nox_xxx_collideWebbing_4EA380
+func nox_xxx_collideWebbing_4EA380(a1, a2 C.int) {
+	if a2 == 0 {
+		return
+	}
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	s := GetServer().S()
+	nox_xxx_aud_501960(351, (*C.nox_object_t)(p1), 0, 0)
+	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+	v2 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
+	if C.g342_call_i5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v2))), a1, 0, 2) != 0 {
+		if ldU8(p2, 8)&6 != 0 {
+			C.nox_xxx_buffApplyTo_4FF380((*C.nox_object_t)(p2), 4, C.short(4*uint16(s.TickRate())), 3)
+		}
+		if ldU8(p2, 8)&4 != 0 {
+			cs, freeCs := alloc.CString("objcoll.c:WebbingSlow")
+			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
+			freeCs()
+		}
+	}
+}
+
+//export sub_4EA400
+func sub_4EA400(a1, a2 C.int) {
+	if a2 == 0 {
+		return
+	}
+	p2 := intPtr(a2)
+	if ldU32(p2, 16)&0x8000 != 0 {
+		return
+	}
+	if noxflags.HasGame(32) {
+		if ldU8(p2, 8)&4 != 0 {
+			nox_xxx_pickupFlagCtf_4EA490(a1, a2)
+		}
+	} else if noxflags.HasGame(64) {
+		v3 := memmap.Uint32(0x5D4594, 1567996)
+		if v3 == 0 {
+			cs, freeCs := alloc.CString("GameBall")
+			v3 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+			freeCs()
+			*memmap.PtrUint32(0x5D4594, 1567996) = v3
+		}
+		if uint32(ldU16(p2, 4)) == v3 || ldU8(p2, 8)&4 != 0 {
+			sub_4EA800(a1, a2)
+		}
+	}
+}
+
+//export nox_xxx_pickupFlagCtf_4EA490
+func nox_xxx_pickupFlagCtf_4EA490(a1, a2 C.int) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	ud2 := ldPtr(p2, 748)
+	v4 := int8(C.sub_4ECBD0(a1))
+	v16 := ldU8(p1, 52)
+	if C.nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Add(p2, 48))), C.int(uintptr(unsafe.Add(p1, 48)))) != 0 {
+		v5 := ldPtr(p1, 748)
+		thresh := memmap.Float64(0x581450, 10160)
+		if math.Abs(float64(ldF32(p1, 56)-ldF32(v5, 0))) > thresh ||
+			math.Abs(float64(ldF32(p1, 60)-ldF32(v5, 4))) > thresh {
+			C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(v5))
+			nc, freeNc := alloc.New(C.uint32_t(ldU32(p2, 36)))
+			C.nox_xxx_netInformTextMsg2_4DA180(4, (*C.uint8_t)(unsafe.Pointer(nc)))
+			freeNc()
+			stU32(v5, 8, 0)
+			C.sub_4E82C0(C.uchar(ldU8(p2, 52)), 0, C.char(v4), 0)
+		} else {
+			v18, freeV18 := alloc.Make([]byte{}, 10)
+			defer freeV18()
+			for v6 := uintptr(ldU32(p2, 504)); v6 != 0; v6 = uintptr(ldU32(unsafe.Pointer(v6), 496)) {
+				pv6 := unsafe.Pointer(v6)
+				if ldU32(pv6, 8)&0x10000000 != 0 {
+					v9 := int32(uint16(C.nox_xxx_servGamedataGet_40A020(32)))
+					v8 := ldPtr(pv6, 748)
+					v19 := int32(C.sub_4ECBD0(C.int(v6)))
+					v17 := ldU8(pv6, 52)
+					C.nox_xxx_changeScore_4D8E90(a2, 1)
+					C.nox_xxx_netReportLesson_4D8EF0((*C.nox_object_t)(p2))
+					if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p2, 48)))) != 0 {
+						v10 := unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(p2, 52))))
+						C.nox_xxx_netChangeTeamID_419090(C.int(uintptr(v10)), C.int(ldU32(v10, 13*4)+1))
+						if C.dword_5d4594_2650652 != 0 && ud2 != nil {
+							C.sub_425CA0(C.int(ldU32(ud2, 276)), 0)
+						}
+					}
+					C.sub_4ED0C0((*C.nox_object_t)(p2), (*C.nox_object_t)(pv6))
+					C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(pv6), nil, C.float(ldF32(v8, 0)), C.float(ldF32(v8, 4)))
+					C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(pv6), 0.0)
+					C.nox_xxx_netMarkMinimapForAll_4174B0(C.int(v6), 1)
+					stU32(v8, 8, 0)
+					C.sub_4E82C0(C.uchar(v17), 0, C.char(v19), 0)
+					stU32(unsafe.Pointer(&v18[0]), 2, ldU32(p2, 36))
+					stU32(unsafe.Pointer(&v18[0]), 6, uint32(v19))
+					C.nox_xxx_netInformTextMsg2_4DA180(5, (*C.uint8_t)(unsafe.Pointer(&v18[0])))
+					if v9 > 0 {
+						for v11 := C.nox_server_teamFirst_418B10(); v11 != nil; v11 = C.nox_server_teamNext_418B60(v11) {
+							if int32(ldU32(unsafe.Pointer(v11), 13*4)) >= v9 {
+								noxflags.SetGame(8)
+								C.nox_xxx_netFlagWinner_4D8C40_4D8C80(C.int(uintptr(unsafe.Pointer(v11))), 0)
+								return
+							}
+						}
+						return
+					}
+				}
+			}
+		}
+	} else {
+		v20 := ldPtr(p1, 748)
+		if ldU32(p1, 492) == 0 {
+			v12 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(p1, 52)))
+			if v12 != nil && C.sub_418BC0(C.int(uintptr(unsafe.Pointer(v12)))) != 0 {
+				for v13 := uintptr(ldU32(p2, 504)); v13 != 0; v13 = uintptr(ldU32(unsafe.Pointer(v13), 496)) {
+					if ldU32(unsafe.Pointer(v13), 8)&0x10000000 != 0 {
+						C.nox_xxx_invForceDropItem_4ED930(a2, (*C.uint32_t)(unsafe.Pointer(v13)))
+						break
+					}
+				}
+				C.nox_xxx_servFinalizeDelObject_4DADE0((*C.nox_object_t)(p1))
+				v14 := int32(C.sub_4ECBD0(a1))
+				C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(p2), (*C.nox_object_t)(p1), 1)
+				pl := ldPtr(ud2, 276)
+				stU32(pl, 4, ldU32(pl, 4)|1)
+				C.sub_4D82F0(255, (*C.uint32_t)(p1))
+				v18, freeV18 := alloc.Make([]byte{}, 10)
+				stU32(unsafe.Pointer(&v18[0]), 2, ldU32(p2, 36))
+				stU32(unsafe.Pointer(&v18[0]), 6, uint32(v14))
+				C.nox_xxx_netInformTextMsg2_4DA180(6, (*C.uint8_t)(unsafe.Pointer(&v18[0])))
+				freeV18()
+				C.nox_xxx_netUnmarkMinimapSpec_417470(a1, 1)
+				stU32(v20, 8, 0)
+				C.sub_4E82C0(C.uchar(v16), 1, C.char(v4), C.short(ldU16(p2, 36)))
+				sub_4EA7A0(a2)
+			} else {
+				cs, freeCs := alloc.CString("objcoll.c:FlagNoTeam")
+				nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
+				freeCs()
+			}
+		}
+	}
+}
+
+//export sub_4EA7A0
+func sub_4EA7A0(a1 C.int) C.int {
+	p1 := (*nox_object_t)(intPtr(a1))
+	var res C.int
+	for i := 0; i < 32; i++ {
+		res = C.int(nox_xxx_testUnitBuffs_4FF350(p1, C.char(i)))
+		if res != 0 {
+			res = C.nox_xxx_getEnchantSpell_424920(C.int(i))
+			if res != 0 {
+				v3 := C.nox_xxx_getEnchantSpell_424920(C.int(i))
+				res = C.int(bool2int(bool(nox_xxx_spellHasFlags_424A50(int(v3), 0x80000))))
+				if res != 0 {
+					C.nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), C.int(i))
+					res = 0
+				}
+			}
+		}
+	}
+	return res
+}
+
+//export sub_4EA800
+func sub_4EA800(a1, a2 C.int) C.short {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	v2 := uint32(memmap.Uint16(0x5D4594, 1567992))
+	if memmap.Uint32(0x5D4594, 1567992) == 0 {
+		cs, freeCs := alloc.CString("GameBall")
+		v2 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		freeCs()
+		*memmap.PtrUint32(0x5D4594, 1567992) = v2
+	}
+	v3 := p2
+	if ldU8(p2, 8)&4 != 0 {
+		gb := C.nox_xxx_unitIsGameball_4E7C30(a2)
+		v2 = uint32(gb)
+		if gb == 0 {
+			return C.short(int16(v2))
+		}
+		v3 = ldPtr(p2, 516)
+		if v3 == nil {
+			return C.short(int16(v2))
+		}
+		gbID := memmap.Uint32(0x5D4594, 1567992)
+		v2 = uint32(uint16(gbID))
+		for uint32(ldU16(v3, 4)) != gbID {
+			v3 = ldPtr(v3, 512)
+			if v3 == nil {
+				return C.short(int16(v2))
+			}
+		}
+	}
+	if v3 != nil {
+		v4 := ldPtr(v3, 748)
+		if f0 := ldPtr(v4, 0); f0 != nil && ldU8(f0, 16)&0x20 != 0 {
+			stU32(v4, 0, 0)
+		}
+		v5 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(p1, 52)))
+		v6 := C.nox_server_teamNext_418B60(v5)
+		if v6 == nil {
+			v6 = C.nox_server_teamFirst_418B10()
+		}
+		v2 = uint32(uintptr(unsafe.Pointer(v6)))
+		v7 := ldPtr(v4, 0)
+		if v7 != nil {
+			v2 = uint32(ldU8(v7, 52))
+			if v2 == uint32(ldU8(unsafe.Pointer(v6), 57)) {
+				v8 := int32(uint16(C.nox_xxx_servGamedataGet_40A020(64)))
+				C.nox_xxx_changeScore_4D8E90(C.int(uintptr(v7)), 1)
+				C.nox_xxx_netReportLesson_4D8EF0((*C.nox_object_t)(v7))
+				C.nox_xxx_netChangeTeamID_419090(C.int(uintptr(unsafe.Pointer(v6))), C.int(ldU32(unsafe.Pointer(v6), 52)+1))
+				if C.dword_5d4594_2650652 != 0 {
+					if v9 := ldPtr(v7, 748); v9 != nil {
+						C.sub_425CA0(C.int(ldU32(v9, 276)), 0)
+					}
+				}
+				nox_xxx_aud_501960(929, (*C.nox_object_t)(p1), 0, 0)
+				v17, freeV17 := alloc.Make([]byte{}, 10)
+				stU32(unsafe.Pointer(&v17[0]), 2, ldU32(v7, 36))
+				stU32(unsafe.Pointer(&v17[0]), 6, uint32(ldU8(unsafe.Pointer(v6), 57)))
+				C.nox_xxx_netInformTextMsg2_4DA180(9, (*C.uint8_t)(unsafe.Pointer(&v17[0])))
+				freeV17()
+				C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Add(v3, 56)))
+				if v8 > 0 {
+					for v10 := C.nox_server_teamFirst_418B10(); v10 != nil; v10 = C.nox_server_teamNext_418B60(v10) {
+						if int32(ldU32(unsafe.Pointer(v10), 13*4)) >= v8 {
+							noxflags.SetGame(8)
+							C.nox_xxx_netFlagballWinner_4D8C40(C.int(uintptr(unsafe.Pointer(v10))))
+							break
+						}
+					}
+				}
+				if C.dword_5d4594_1567988 == 0 {
+					cs, freeCs := alloc.CString("GameBallStart")
+					C.dword_5d4594_1567988 = C.uint32_t(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+					freeCs()
+				}
+				v11 := 0
+				for i := nox_server_getFirstObject_4DA790(); i != nil; i = nox_server_getNextObject_4DA7A0(i) {
+					if uint32(ldU16(unsafe.Pointer(i), 4)) == uint32(C.dword_5d4594_1567988) {
+						v11++
+					}
+				}
+				v13 := nox_common_randomInt_415FA0(0, v11-1)
+				for j := nox_server_getFirstObject_4DA790(); j != nil; j = nox_server_getNextObject_4DA7A0(j) {
+					pj := unsafe.Pointer(j)
+					v2 = uint32(ldU16(pj, 4))
+					if v2 == uint32(C.dword_5d4594_1567988) {
+						if v13 == 0 {
+							v15 := ldPtr(v3, 748)
+							C.nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(v3))
+							C.sub_4EB9B0(C.int(uintptr(v3)), 0)
+							C.nox_xxx_netChangeTeamMb_419570(unsafe.Add(v3, 48), C.int(ldU32(v3, 36)))
+							C.nox_xxx_unitHPsetOnMax_4EE6F0(C.int(uintptr(v3)))
+							*(*uint64)(unsafe.Add(v15, 8)) = uint64(nox_platform_get_ticks())
+							C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(v3), (*C.float2)(unsafe.Add(pj, 56)))
+							C.sub_4E8290(0, 0)
+							v2 = uint32(uint16(C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Add(v3, 56)))))
+							stU32(v3, 80, 0)
+							stU32(v3, 84, 0)
+							stU32(v3, 88, 0)
+							stU32(v3, 100, 0)
+							return C.short(int16(v2))
+						}
+						v13--
+					}
+				}
+			}
+		}
+	}
+	return C.short(int16(v2))
+}
+
+//export nox_xxx_collideSpellPedestal_4EAD20
+func nox_xxx_collideSpellPedestal_4EAD20(a1, a2 C.int) C.int {
+	if a2 == 0 {
+		return 0
+	}
+	return nox_xxx_spellGrantToPlayer_4FB550((*C.nox_object_t)(intPtr(a2)), C.int(ldU32(ldPtr(intPtr(a1), 700), 0)), 1, 0, 0)
+}
+
+//export nox_xxx_collideChakram_4EAF00
+func nox_xxx_collideChakram_4EAF00(a1, a2 C.int, a3 *C.float) {
+	p1 := intPtr(a1)
+	p2 := intPtr(a2)
+	v4 := ldPtr(p1, 748)
+	v23 := true
+	v5 := nox_xxx_inventoryGetFirst_4E7980(a1)
+	if v5 == 0 || ldU8(intPtr(v5), 16)&0x20 != 0 {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+		return
+	}
+	pv6 := intPtr(v5)
+	if a2 == 0 || ldU8(p2, 24)&0x30 != 0 {
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-106), (*C.float2)(unsafe.Add(p1, 56)))
+	}
+	if a2 == 0 {
+		if a3 == nil {
+			return
+		}
+		if ldU8(v4, 4) != 0 {
+			C.nox_xxx_collideReflect_57B810(a3, C.int(uintptr(unsafe.Add(p1, 80))))
+		} else {
+			sub_4EB3E0(a1)
+		}
+		v8 := ldU8(v4, 4)
+		if v8 != 0 {
+			stU8(v4, 4, v8-1)
+		} else if ldU8(v4, 24) == 0 {
+			stU8(v4, 24, 2)
+			v23 = false
+		}
+		if v9 := unsafe.Pointer(uintptr(C.sub_537760())); v9 != nil {
+			C.nox_xxx_damageToMap_534BC0(C.int(ldU32(v9, 0)), C.int(ldU32(v9, 4)), 1, 0, (*C.nox_object_t)(p1))
+		}
+		if ldU8(v4, 24) == 1 {
+			C.nox_xxx_drop_4ED790((*C.nox_object_t)(p1), (*C.nox_object_t)(pv6), (*C.float2)(unsafe.Add(p1, 56)))
+			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+			return
+		}
+		if ldU8(v4, 4) == 0 && v23 {
+			stU8(v4, 24, 0)
+			stU32(v4, 8, ldU32(p1, 508))
+			return
+		}
+		C.sub_4EB250(a1)
+		return
+	}
+	if uint32(a2) == ldU32(p1, 508) {
+		C.sub_4ED0C0((*C.nox_object_t)(p1), (*C.nox_object_t)(pv6))
+		C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(ldPtr(p1, 508)), (*C.nox_object_t)(pv6), 1)
+		v10 := ldPtr(p1, 508)
+		if v10 != nil && ldU8(v10, 8)&4 != 0 && ldU32(ldPtr(v10, 748), 104) == 0 {
+			nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(v10), (*C.nox_object_t)(pv6), 1, 1)
+		}
+		nox_xxx_aud_501960(892, (*C.nox_object_t)(p1), 0, 0)
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+		return
+	}
+	if C.nox_xxx_unitsHaveSameTeam_4EC520((*C.nox_object_t)(p1), (*C.nox_object_t)(p2)) != 0 {
+		return
+	}
+	v11 := ldPtr(p1, 508)
+	v12 := nox_xxx_getProjectileClassById_413250(int32(ldU16(p1, 4)))
+	if v11 == nil || ldU32(v11, 16)&0x8020 != 0 {
+		C.nox_xxx_drop_4ED790((*C.nox_object_t)(p1), (*C.nox_object_t)(pv6), (*C.float2)(unsafe.Add(p1, 56)))
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+		return
+	}
+	if ldU32(p2, 16)&0x8000 == 0 && v12 != nil {
+		v14 := nox_xxx_unitGetStrength_4F9FD0(C.int(uintptr(v11)))
+		v22, freeV22 := alloc.Make([]uint32{}, 9)
+		defer freeV22()
+		v22[4] = ldU32(p1, 56)
+		v22[5] = ldU32(p1, 60)
+		v22[7] = uint32(a1)
+		v22[0] = math.Float32bits(float32(C.nox_xxx_calcBoltDamage_4EF1E0(v14, C.int(uintptr(v12)))))
+		v22[1] = 0
+		v22[2] = math.Float32bits(float32(float64(ldF32(p1, 176)) + 30.0))
+		v22[3] = uint32(uintptr(v11))
+		v22[6] = 0
+		C.nox_xxx_itemApplyAttackEffect_538840(a1, C.int(uintptr(v11)), C.int(uintptr(unsafe.Pointer(&v22[0]))))
+		C.nox_xxx_playerPreAttackEffects_538290(a2, C.int(uintptr(v11)), a1, C.int(uintptr(unsafe.Pointer(&v22[0]))))
+		dmg := int64(float64(math.Float32frombits(v22[0])) + math.Float64frombits(uint64(C.qword_581450_9544)))
+		C.g342_call_v5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(v11)), a1, C.int(uint32(dmg)), 0)
+		if ldU32(p2, 16)&0x8020 == 0 {
+			stU32(v4, 12, uint32(a2))
+		}
+		if ldU8(v4, 4) != 0 {
+			C.nox_xxx_projectileReflect_4E0A70(a1, a2)
+		} else {
+			sub_4EB3E0(a1)
+		}
+		v17 := ldU8(v4, 4)
+		v18 := true
+		if v17 == 0 && ldU8(v4, 24) == 0 {
+			stU8(v4, 24, 2)
+			v18 = false
+		}
+		if v17 != 0 {
+			stU8(v4, 4, v17-1)
+		}
+		if ldU8(v4, 24) == 1 {
+			v19 := intPtr(nox_xxx_inventoryGetFirst_4E7980(a1))
+			nox_xxx_aud_501960(893, (*C.nox_object_t)(p1), 0, 0)
+			C.sub_4ED0C0((*C.nox_object_t)(p1), (*C.nox_object_t)(v19))
+			C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v19), nil, C.float(ldF32(p1, 56)), C.float(ldF32(p1, 60)))
+			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
+			return
+		}
+		if ldU8(v4, 4) == 0 && v18 {
+			stU32(v4, 8, uint32(uintptr(v11)))
+			stU8(v4, 24, 0)
+			return
+		}
+		C.sub_4EB250(a1)
+	}
+}
+
+//export sub_4EB3E0
+func sub_4EB3E0(a1 C.int) {
+	p1 := intPtr(a1)
+	vx := ldF32(p1, 80)
+	vy := ldF32(p1, 84)
+	v9 := float32(math.Sqrt(float64(vx)*float64(vx) + float64(vy)*float64(vy)))
+	v3 := int32(C.nox_xxx_math_509ED0((*C.float2)(unsafe.Add(p1, 80))))
+	v4 := int32(nox_common_randomInt_415FA0(-64, 64)) + v3 + 128
+	if v4 < 0 {
+		v4 += int32((uint32(255-v4) >> 8) << 8)
+	}
+	if v4 >= 256 {
+		v4 += -256 * int32(uint32(v4)>>8)
+	}
+	v5 := ldU32(p1, 76)
+	stF32(p1, 80, v9*memmap.Float32(0x587000, uintptr(194136+8*v4)))
+	v6 := float64(v9) * float64(memmap.Float32(0x587000, uintptr(194140+8*v4)))
+	v7 := ldU32(p1, 72)
+	stU32(p1, 68, v5)
+	stU32(p1, 64, v7)
+	stU32(p1, 56, v7)
+	stF32(p1, 84, float32(v6))
+	stU32(p1, 60, v5)
+	C.nox_xxx_moveUpdateSpecial_517970((*C.nox_object_t)(p1))
+}
