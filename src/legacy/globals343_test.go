@@ -137,7 +137,7 @@ func TestSmallLegacyFiles343(t *testing.T) {
 		putU32(o2Buf, 16, 0x8000) // dead -> no pickup
 		rB50 := g343Sub4EBB50(o1.CObj(), o2.CObj())
 		rHB := g343CollideHomeBase(o1.CObj(), o2.CObj())
-		rec32("hb", uint32(rB50), uint32(uint16(rHB)))
+		rec32("hb", boolU32(rB50 == int32(uintptr(o2.CObj()))), uint32(uint16(rHB)))
 	}
 
 	// --- 5. sub_4EBE40 ---
@@ -190,7 +190,7 @@ func TestSmallLegacyFiles343(t *testing.T) {
 	}
 
 	got := fmt.Sprintf("%x", h.Sum(nil))
-	const want = "117dde0fb516cdb8efb9862a61cc056af7843786"
+	const want = "199ea39620e1e0e564b2ccd486e5c6b8c713fe89"
 	if got != want {
 		t.Fatalf("343 hash mismatch: got %s, want %s", got, want)
 	}
