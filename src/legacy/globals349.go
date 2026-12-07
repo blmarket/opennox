@@ -1,0 +1,366 @@
+package legacy
+
+/*
+#include <stdint.h>
+#include <stdlib.h>
+#include "defs.h"
+#include "GAME1.h"
+#include "GAME3_2.h"
+#include "GAME3_3.h"
+
+static int g349_call_xfer(void* fn, void* obj, uint32_t a2) {
+	return ((int (*)(void*, uint32_t))fn)(obj, a2);
+}
+*/
+import "C"
+import (
+	"unsafe"
+)
+
+func g349RW(p unsafe.Pointer, n uintptr) {
+	nox_xxx_fileReadWrite_426AC0_file3_fread_impl((*C.uchar)(p), C.size_t(n), nil, 0)
+}
+
+func g349CStrLen(p unsafe.Pointer) uint8 {
+	if p == nil {
+		return 0
+	}
+	n := 0
+	for *(*byte)(unsafe.Add(p, n)) != 0 {
+		n++
+	}
+	return uint8(n)
+}
+
+//export nox_xxx_xfer_4F3E30
+func nox_xxx_xfer_4F3E30(a1 C.ushort, a2p *C.nox_object_t, a3 C.int) C.int {
+	if a3 <= 0 {
+		return 1
+	}
+	a2 := unsafe.Pointer(a2p)
+	for v3 := C.int(0); v3 < a3; v3++ {
+		var v4 uint16
+		if uint16(a1) < 0x3C {
+			var v10 uint8
+			var v13 [256]byte
+			g349RW(unsafe.Pointer(&v10), 1)
+			g349RW(unsafe.Pointer(&v13[0]), uintptr(v10))
+			v13[v10] = 0
+			v4 = uint16(C.nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&v13[0]))))
+			if v4 == 0 {
+				return 0
+			}
+		} else {
+			var v11 uint16
+			g349RW(unsafe.Pointer(&v11), 2)
+			v4 = uint16(nox_xxx_objectTOCgetTT_42C2B0(C.ushort(v11)))
+			if v4 == 0 {
+				return 0
+			}
+		}
+		var v12 uint32
+		nox_xxx_fileCryptReadCrcMB_426C20((*C.uchar)(unsafe.Pointer(&v12)), 4)
+		v5 := C.nox_xxx_newObjectWithTypeInd_4E3450(C.int(v4))
+		if v5 == nil {
+			return 0
+		}
+		v6 := unsafe.Pointer(v5)
+		xferFn := ldPtr(v6, 176*4)
+		if C.g349_call_xfer(xferFn, v6, 0) == 0 {
+			return 0
+		}
+		v7 := ldU32(a2, 504)
+		stU32(v6, 125*4, 0)
+		stU32(v6, 124*4, v7)
+		if v7 != 0 {
+			stU32(unsafe.Pointer(uintptr(v7)), 500, uint32(uintptr(v6)))
+		}
+		stU32(a2, 504, uint32(uintptr(v6)))
+		stU32(v6, 123*4, uint32(uintptr(a2)))
+	}
+	return 1
+}
+
+//export nox_xxx_servMapLoadPlaceObj_4F3F50
+func nox_xxx_servMapLoadPlaceObj_4F3F50(a1p *C.nox_object_t, a2 C.int, a3p unsafe.Pointer) C.int {
+	a1 := unsafe.Pointer(a1p)
+	if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) || C.nox_xxx_getUnitDefDd10_4E3BA0(C.int(ldU16(a1, 4))) != 0 {
+		if a3p != nil {
+			v6 := unsafe.Pointer(nox_xxx_mapGetWallSize_426A70())
+			ax := ldI32(a3p, 0)
+			ay := ldI32(a3p, 4)
+			stF32(a1, 56, float32(float64(ldF32(a1, 56))-float64(int32(23*ldU32(v6, 0)))+float64(ax)-11.0))
+			stF32(a1, 60, float32(float64(ldF32(a1, 60))-float64(int32(23*ldU32(v6, 4)))+float64(ay)-11.0))
+		}
+		if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
+			nox_xxx_unitAddToList_5048A0(C.int(uintptr(a1)))
+			return 1
+		}
+		if bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) || sub_4E3AD0(int(ldU16(a1, 4))) != 0 {
+			C.nox_xxx_createAt_4DAA50(a1p, (*C.nox_object_t)(intPtr(a2)), C.float(ldF32(a1, 56)), C.float(ldF32(a1, 60)))
+			return 1
+		}
+		v7 := ldPtr(a1, 504)
+		for v7 != nil {
+			v8 := ldPtr(v7, 496)
+			C.nox_xxx_objectFreeMem_4E38A0((*C.nox_object_t)(v7))
+			v7 = v8
+		}
+		stU32(a1, 504, 0)
+		C.nox_xxx_objectFreeMem_4E38A0(a1p)
+		return 0
+	}
+	v3 := ldPtr(a1, 504)
+	for v3 != nil {
+		v4 := ldPtr(v3, 496)
+		C.nox_xxx_objectFreeMem_4E38A0((*C.nox_object_t)(v3))
+		v3 = v4
+	}
+	C.nox_xxx_objectFreeMem_4E38A0(a1p)
+	return 0
+}
+
+//export nox_xxx_readObjectOldVer_4F4170
+func nox_xxx_readObjectOldVer_4F4170(a1, a2, a3 C.int) C.int {
+	v3 := intPtr(a1)
+	if nox_crypt_IsReadOnly() == 1 {
+		stU32(v3, 136, 0)
+	}
+	g349RW(unsafe.Add(v3, 40), 4)
+	v4 := ldU32(v3, 16)
+	v21 := v4 & 0x11408162
+	g349RW(unsafe.Pointer(&v21), 4)
+	v5 := v4 & 0xEEBF7E9D
+	if (v4 & 0x40) != 0 {
+		v5 |= 0x40
+	}
+	stU32(v3, 16, v5|v21)
+	if nox_crypt_IsReadOnly() == 1 {
+		if (v21 & 0x1000000) != 0 {
+			nox_xxx_objectSetOn_4E75B0((*nox_object_t)(v3))
+		} else {
+			nox_xxx_objectSetOff_4E7600((*nox_object_t)(v3))
+		}
+	}
+	v8 := int32(a3)
+	v9 := int32(a2)
+	if nox_crypt_IsReadOnly() != 0 {
+		if v8 < 40 || v9 < 4 {
+			var v23 [2]int32
+			g349RW(unsafe.Pointer(&v23[0]), 8)
+			stF32(v3, 56, float32(float64(v23[0])))
+			stF32(v3, 60, float32(float64(v23[1])))
+		} else {
+			g349RW(unsafe.Add(v3, 56), 4)
+			g349RW(unsafe.Add(v3, 60), 4)
+		}
+		stU32(v3, 64, ldU32(v3, 56))
+		stU32(v3, 68, ldU32(v3, 60))
+	} else {
+		g349RW(unsafe.Add(v3, 56), 4)
+		g349RW(unsafe.Add(v3, 60), 4)
+	}
+	if v8 >= 10 {
+		v19 := g349CStrLen(ldPtr(v3, 0))
+		g349RW(unsafe.Pointer(&v19), 1)
+		if nox_crypt_IsReadOnly() == 1 && v19 != 0 {
+			p := C.calloc(1, C.size_t(v19)+1)
+			stU32(v3, 0, uint32(uintptr(p)))
+			if p == nil {
+				return 0
+			}
+		}
+		strPtr := ldPtr(v3, 0)
+		g349RW(strPtr, uintptr(v19))
+		if strPtr != nil {
+			stU8(strPtr, int(v19), 0)
+		}
+	}
+	if v8 >= 20 {
+		g349RW(unsafe.Add(v3, 52), 1)
+	}
+	if v8 >= 30 {
+		v20 := uint8(0)
+		for v13 := ldPtr(v3, 126*4); v13 != nil; v13 = ldPtr(v13, 124*4) {
+			v20++
+		}
+		g349RW(unsafe.Pointer(&v20), 1)
+		if nox_crypt_IsReadOnly() == 1 {
+			stU32(v3, 34*4, uint32(v20))
+		}
+	}
+	if v8 >= 40 {
+		g349RW(unsafe.Add(v3, 44), 4)
+		if ldU32(v3, 44) == 0 && nox_crypt_IsReadOnly() == 1 &&
+			!bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) &&
+			!bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
+			stU32(v3, 44, uint32(nox_server_NextObjectScriptID()))
+		}
+		if v9 >= 2 {
+			cnt := uint16(0)
+			for v15 := ldPtr(v3, 129*4); v15 != nil; v15 = ldPtr(v15, 128*4) {
+				if (ldU8(v15, 16)&0x20) == 0 && sub_4E3B80(int(ldU16(v15, 4))) != 0 {
+					cnt++
+				}
+			}
+			if v9 < 5 {
+				v22 := uint32(cnt)
+				g349RW(unsafe.Pointer(&v22), 4)
+				cnt = uint16(v22)
+			} else {
+				g349RW(unsafe.Pointer(&cnt), 2)
+			}
+			if nox_crypt_IsReadOnly() != 0 {
+				for i := uint16(0); i < cnt; i++ {
+					var ownedID int32
+					g349RW(unsafe.Pointer(&ownedID), 4)
+					if !bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) &&
+						!bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
+						sub_516F90(C.int(ldI32(v3, 44)), C.int(ownedID))
+					}
+				}
+			} else {
+				for j := ldPtr(v3, 129*4); j != nil; j = ldPtr(j, 128*4) {
+					if (ldU8(j, 16)&0x20) == 0 && sub_4E3B80(int(ldU16(j, 4))) != 0 {
+						g349RW(unsafe.Add(j, 44), 4)
+					}
+				}
+			}
+		}
+		if v9 >= 3 {
+			xs := ldU32(v3, 20) & 0x5E
+			g349RW(unsafe.Pointer(&xs), 4)
+			nox_xxx_unitUnsetXStatus_4E4780((*nox_object_t)(v3), 94)
+			nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(v3), xs)
+		}
+	}
+	return 1
+}
+
+//export nox_xxx_mapReadWriteObjData_4F4530
+func nox_xxx_mapReadWriteObjData_4F4530(a1p *C.nox_object_t, a2 C.int) C.int {
+	v2 := unsafe.Pointer(a1p)
+	v3 := int32(a2)
+	v23 := ldI32(v2, 34*4)
+	v5 := int16(0)
+	if v3 >= 40 || nox_crypt_IsReadOnly() == 0 {
+		v18 := int16(64)
+		g349RW(unsafe.Pointer(&v18), 2)
+		v5 = v18
+		if v5 > 64 {
+			return 0
+		}
+	}
+	if v3 < 40 || v5 < 61 {
+		return nox_xxx_readObjectOldVer_4F4170(C.int(uintptr(v2)), C.int(v5), C.int(v3))
+	}
+	if nox_crypt_IsReadOnly() == 1 {
+		stU32(v2, 34*4, 0)
+	}
+	g349RW(unsafe.Add(v2, 40), 4)
+	g349RW(unsafe.Add(v2, 44), 4)
+	if ldU32(v2, 44) == 0 && nox_crypt_IsReadOnly() == 1 &&
+		!bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) &&
+		!bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
+		stU32(v2, 44, uint32(nox_server_NextObjectScriptID()))
+	}
+	if nox_crypt_IsReadOnly() != 0 {
+		if v5 < 4 {
+			var v22 [2]int32
+			g349RW(unsafe.Pointer(&v22[0]), 8)
+			stF32(v2, 56, float32(float64(v22[0])))
+			stF32(v2, 60, float32(float64(v22[1])))
+		} else {
+			g349RW(unsafe.Add(v2, 56), 4)
+			g349RW(unsafe.Add(v2, 60), 4)
+		}
+		stU32(v2, 64, ldU32(v2, 56))
+		stU32(v2, 68, ldU32(v2, 60))
+	} else {
+		g349RW(unsafe.Add(v2, 56), 4)
+		g349RW(unsafe.Add(v2, 60), 4)
+	}
+	hasExt := uint8(sub_4F40A0((*nox_object_t)(v2)))
+	g349RW(unsafe.Pointer(&hasExt), 1)
+	if hasExt == 0 {
+		return 1
+	}
+	v10 := ldU32(v2, 16)
+	v21 := v10 & 0x11408162
+	g349RW(unsafe.Pointer(&v21), 4)
+	v11 := v10 & 0xEEBF7E9D
+	if (v10 & 0x40) != 0 {
+		v11 |= 0x40
+	}
+	stU32(v2, 16, v11|v21)
+	if nox_crypt_IsReadOnly() == 1 {
+		if (v21 & 0x1000000) != 0 {
+			nox_xxx_objectSetOn_4E75B0((*nox_object_t)(v2))
+		} else {
+			nox_xxx_objectSetOff_4E7600((*nox_object_t)(v2))
+		}
+	}
+	slen := g349CStrLen(ldPtr(v2, 0))
+	g349RW(unsafe.Pointer(&slen), 1)
+	if nox_crypt_IsReadOnly() == 1 && slen != 0 {
+		p := C.calloc(1, C.size_t(slen)+1)
+		stU32(v2, 0, uint32(uintptr(p)))
+		if p == nil {
+			return 0
+		}
+	}
+	strPtr := ldPtr(v2, 0)
+	g349RW(strPtr, uintptr(slen))
+	if strPtr != nil {
+		stU8(strPtr, int(slen), 0)
+	}
+	g349RW(unsafe.Add(v2, 52), 1)
+	v19 := uint8(0)
+	for v14 := ldPtr(v2, 126*4); v14 != nil; v14 = ldPtr(v14, 496) {
+		v19++
+	}
+	g349RW(unsafe.Pointer(&v19), 1)
+	if nox_crypt_IsReadOnly() == 1 {
+		stU32(v2, 34*4, uint32(v19))
+	}
+	cnt := uint16(0)
+	for v15 := ldPtr(v2, 129*4); v15 != nil; v15 = ldPtr(v15, 512) {
+		if (ldU8(v15, 16)&0x20) == 0 && sub_4E3B80(int(ldU16(v15, 4))) != 0 {
+			cnt++
+		}
+	}
+	g349RW(unsafe.Pointer(&cnt), 2)
+	if nox_crypt_IsReadOnly() != 0 {
+		for j := uint16(0); j < cnt; j++ {
+			var ownedID int32
+			g349RW(unsafe.Pointer(&ownedID), 4)
+			if !bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) &&
+				!bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
+				sub_516F90(C.int(ldI32(v2, 44)), C.int(ownedID))
+			}
+		}
+	} else {
+		for k := ldPtr(v2, 129*4); k != nil; k = ldPtr(k, 512) {
+			if (ldU8(k, 16)&0x20) == 0 && sub_4E3B80(int(ldU16(k, 4))) != 0 {
+				g349RW(unsafe.Add(k, 44), 4)
+			}
+		}
+	}
+	xs := ldU32(v2, 20) & 0x5E
+	g349RW(unsafe.Pointer(&xs), 4)
+	nox_xxx_unitUnsetXStatus_4E4780((*nox_object_t)(v2), 94)
+	nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(v2), xs)
+	if v5 >= 63 {
+		if res := nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Add(v2, 191*4))), (*C.char)(ldPtr(v2, 189*4))); res == 0 {
+			return res
+		}
+	}
+	if v5 >= 64 {
+		delta := v23 - int32(gameFrame())
+		g349RW(unsafe.Pointer(&delta), 4)
+		if delta > 0 && nox_crypt_IsReadOnly() == 1 && (ldU32(v2, 16)&0x400000) != 0 {
+			stU32(v2, 32*4, uint32(delta))
+		}
+	}
+	return 1
+}
