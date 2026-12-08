@@ -174,14 +174,14 @@ int nox_xxx_map_51E140() {
 int nox_xxx_mapGenSpellIdByName_51E1D0(const char* a1) {
 	unsigned int i; // esi
 	char v3[60];    // [esp+8h] [ebp-78h]
-	char v4;        // [esp+44h] [ebp-3Ch]
+	char v4[60];    // [esp+44h] [ebp-3Ch]
 
 	strcpy(v3, a1);
 	for (i = 0; i < strlen(v3); ++i) {
 		v3[i] = toupper(v3[i]);
 	}
-	nox_sprintf(&v4, "SPELL_%s", v3);
-	return nox_xxx_spellNameToN_4243F0(&v4);
+	nox_sprintf(v4, "SPELL_%s", v3);
+	return nox_xxx_spellNameToN_4243F0(v4);
 }
 // 51E1D0: using guessed type char var_78[60];
 
@@ -521,13 +521,13 @@ int nox_xxx_genReadAlgData_51EBB0(int a1, FILE* a2) {
 	const char** v3;   // eax
 	unsigned char* v4; // esi
 	int v5;            // ecx
-	char v7;           // [esp+10h] [ebp-3Ch]
+	char v7[60];       // [esp+10h] [ebp-3Ch]
 
 	while (nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 		if (!nox_strcmpi("END", (const char*)getMemAt(0x5D4594, 2487264))) {
 			return 1;
 		}
-		if (!nox_xxx_mapGenReadLine_51E540(a2, &v7)) {
+		if (!nox_xxx_mapGenReadLine_51E540(a2, (uint8_t*)v7)) {
 			break;
 		}
 		if (nox_strcmpi("midHallLength", (const char*)getMemAt(0x5D4594, 2487264))) {
