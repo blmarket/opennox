@@ -11,7 +11,7 @@ int sub_51DED0();
 int nox_xxx_xfer_saveObj_51DF90(nox_object_t* a1);
 int nox_xxx_mapSaveMap_51E010(char* a1, int a2);
 int nox_xxx_map_51E140();
-int nox_xxx_mapGenSpellIdByName_51E1D0(const char* a1);
+int nox_xxx_mapGenSpellIdByName_51E1D0(char* a1);
 int nox_xxx_mapGenReadTheme_51E260(int* a1, int a2);
 int nox_xxx_mapGenReadLine_51E540(FILE* a1, uint8_t* a2);
 int sub_51E570(FILE* a1, uint8_t* a2);
