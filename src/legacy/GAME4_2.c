@@ -193,26 +193,23 @@ int sub_51F230(nox_mapgen_itemSet_t* a1, FILE* a2) {
 	char* v51;                  // [esp+24h] [ebp-12C24h]
 	int* v52;                   // [esp+28h] [ebp-12C20h]
 	char* v53;                  // [esp+2Ch] [ebp-12C1Ch]
-	int v55;                    // [esp+34h] [ebp-12C14h]
-	int v56;                    // [esp+38h] [ebp-12C10h]
-	int v57;                    // [esp+3Ch] [ebp-12C0Ch]
-	int v58;                    // [esp+40h] [ebp-12C08h]
+	int v55[4];                 // [esp+34h] [ebp-12C14h]
 	char v60[15360];            // [esp+48h] [ebp-12C00h]
 	char v61[61440];            // [esp+3C48h] [ebp-F000h]
 
-	v55 = 0;
-	v56 = 0;
-	v57 = 0;
-	v58 = 0;
+	v55[0] = 0;
+	v55[1] = 0;
+	v55[2] = 0;
+	v55[3] = 0;
 	while (1) {
 		if (!nox_xxx_mapGenReadLine_51E540(a2, getMemAt(0x5D4594, 2487264))) {
 			return 0;
 		}
 		if (!nox_strcmpi("END", (const char*)getMemAt(0x5D4594, 2487264))) {
 			v50 = v61;
-			v6 = &v55;
+			v6 = v55;
 			k = 0;
-			v52 = &v55;
+			v52 = v55;
 			for (;;) {
 				if (dword_5d4594_2487524) {
 					tmpl = *(nox_mapgen_itemSet_t**)&dword_5d4594_2487524;
@@ -373,10 +370,10 @@ int sub_51F230(nox_mapgen_itemSet_t* a1, FILE* a2) {
 			if (!nox_strcmpi("END", (const char*)getMemAt(0x5D4594, 2487264))) {
 				break;
 			}
-			v3 = *(&v55 + v2);
+			v3 = v55[v2];
 			v47 = &v61[60 * (v3 + (v2 << 8))];
 			strcpy(v47, (const char*)getMemAt(0x5D4594, 2487264));
-			*(&v55 + v2) = v3 + 1;
+			v55[v2] = v3 + 1;
 		}
 	}
 }
