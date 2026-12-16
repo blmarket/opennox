@@ -18,6 +18,7 @@ func platformTicks() uint64 {
 }
 
 func newTestDialog(t *testing.T) *Dialog {
+	t.Setenv("ALSOFT_DRIVERS", "null")
 	timer.PlatformTicks = platformTicks
 
 	handles.Init()
