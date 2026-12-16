@@ -1,18 +1,14 @@
 package cnxz
 
-/*
-#include "nxz.h"
-*/
-import "C"
 import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-// The codec is a port of the original C code, on the same C structures (nxz.h) and in the same C
-// memory. Broken streams make it read and write out of the bounds of its buffers, as the original
-// does, so the memory is accessed as in C: through pointers, with no bounds checks.
+// The codec is a port of the original C code, on structures of the same layout (nxz_types.go) and in
+// the same C memory. Broken streams make it read and write out of the bounds of its buffers, as the
+// original does, so the memory is accessed as in C: through pointers, with no bounds checks.
 
 const (
 	nxzSymbols = 274 // 256 bytes, 16 match lengths, table rebuild (272) and end of block (273)
@@ -20,12 +16,12 @@ const (
 )
 
 // cptr is the pointer in a 32-bit field of a C structure.
-func cptr(field *C.uint32_t) unsafe.Pointer {
+func cptr(field *uint32) unsafe.Pointer {
 	return *(*unsafe.Pointer)(unsafe.Pointer(field))
 }
 
 // setCptr stores a pointer in a 32-bit field of a C structure.
-func setCptr(field *C.uint32_t, p unsafe.Pointer) {
+func setCptr(field *uint32, p unsafe.Pointer) {
 	*(*unsafe.Pointer)(unsafe.Pointer(field)) = p
 }
 
@@ -59,13 +55,13 @@ func rol(v uint32, n int) uint32 {
 }
 
 // newCounts allocates the symbol counts of a Huffman table (sub57DD90).
-func newCounts(counts *C.uint32_t) {
+func newCounts(counts *uint32) {
 	p, _ := alloc.Calloc(nxzSymbols, 2)
 	setCptr(counts, p)
 }
 
 // freeCounts frees the symbol counts of a Huffman table (sub57DDC0).
-func freeCounts(counts *C.uint32_t) {
+func freeCounts(counts *uint32) {
 	alloc.FreePtr(cptr(counts))
 }
 

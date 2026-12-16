@@ -1,9 +1,5 @@
 package cnxz
 
-/*
-#include "nxz.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -17,20 +13,20 @@ const (
 
 // compressor is the compressor state (nxz_compress_t), kept between the parts of a stream.
 type compressor struct {
-	s *C.nxz_compress_t
+	s *nxzCompress
 }
 
 // newCompressor is nxz_compress_new.
 func newCompressor() compressor {
-	s, _ := alloc.New(C.nxz_compress_t{})
+	s, _ := alloc.New(nxzCompress{})
 	s.window, _ = alloc.Calloc(1, nxzWindow)
 	*posPtr(s) = 0
 	// sub_57DF00
 	newCounts(&s.enc.counts)
 	s.enc.countdown = 4096
-	p, _ := alloc.Calloc(1, unsafe.Sizeof(C.nxz_table_6))
+	p, _ := alloc.Calloc(1, unsafe.Sizeof(nxzTable6))
 	setCptr(&s.enc.table, p)
-	memcpy(p, unsafe.Pointer(&C.nxz_table_6[0]), int32(unsafe.Sizeof(C.nxz_table_6)))
+	memcpy(p, unsafe.Pointer(&nxzTable6[0]), int32(unsafe.Sizeof(nxzTable6)))
 	s.hash, _ = alloc.Calloc(1, nxzWindow)
 	for i := int32(0); i < nxzWindow/2; i++ {
 		*at16(s.hash, i) = 0xFFFF
@@ -40,7 +36,7 @@ func newCompressor() compressor {
 
 // posPtr is the position in the window (pos), which the C code keeps in a pointer field. It counts
 // all bytes of the stream; the window position is its low 16 bits.
-func posPtr(s *C.nxz_compress_t) *uint32 {
+func posPtr(s *nxzCompress) *uint32 {
 	return (*uint32)(unsafe.Pointer(&s.pos))
 }
 
@@ -61,7 +57,7 @@ func (c compressor) free() {
 // (sub_57DFC0). The symbols, sorted by count, are split in 16 groups of 1<<groups[i] symbols
 // (the last ones may be cut short); a symbol's code is 4 bits of its group, and its index in it.
 // The groups are chosen so that they have about the same counts.
-func rebuildEncTable(t *C.nxz_enc_table_t, groups *[16]int32) {
+func rebuildEncTable(t *nxzEncTable, groups *[16]int32) {
 	var ent [nxzSymbols]uint32
 	total := countSymbols(cptr(&t.counts), &ent)
 	count := func(i int32) int32 {
@@ -175,7 +171,7 @@ func abs(v int32) int32 {
 
 // encoder writes the codes of the symbols of one call of compress (v135 of nxz_compress).
 type encoder struct {
-	t      *C.nxz_enc_table_t
+	t      *nxzEncTable
 	out    unsafe.Pointer
 	n      int32  // bytes written to out
 	buf    uint32 // bits not written yet, from the highest
@@ -247,20 +243,20 @@ func (e *encoder) match(p unsafe.Pointer, n int32, length, dist uint32) {
 	case length < 8:
 		e.symbol(int32(length) + 256)
 	case length < 38:
-		r := &C.nxz_table_7[(length-8)>>1]
+		r := &nxzTable7[(length-8)>>1]
 		sym := int32(r.v1)
 		extra := int32(r.v2)
 		e.count(sym)
 		n, v := e.code(sym)
 		e.put(extra+n, (length-8)&1|uint32(r.v3)|v<<extra)
 	default:
-		r := &C.nxz_table_7[(length-38)>>5]
+		r := &nxzTable7[(length-38)>>5]
 		sym := int32(r.v1) + 4
 		e.count(sym)
 		e.put(e.code(sym))
 		e.put(int32(r.v2)+4, (uint32(uint8(length))-38)&0x1F|16*uint32(uint16(r.v3)))
 	}
-	r := &C.nxz_table_5[dist>>9]
+	r := &nxzTable5[dist>>9]
 	n, v := int32(r.v1)+9, dist&0x1FF|uint32(r.v2)<<9
 	if n <= 16 {
 		e.put(n, v)
@@ -463,11 +459,11 @@ func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32,
 // symbols. It returns the code lengths of the 16 symbol groups and the code (length and bits) of
 // each symbol, and halves the counts. Counts must be below 0x8000, as they are in a stream.
 func encTable(counts *[274]uint16) (groups [16]int32, codes [274][2]uint16) {
-	var t C.nxz_enc_table_t
+	var t nxzEncTable
 	newCounts(&t.counts)
-	p, _ := alloc.Calloc(1, unsafe.Sizeof(C.nxz_table_6))
+	p, _ := alloc.Calloc(1, unsafe.Sizeof(nxzTable6))
 	setCptr(&t.table, p)
-	memcpy(p, unsafe.Pointer(&C.nxz_table_6[0]), int32(unsafe.Sizeof(C.nxz_table_6)))
+	memcpy(p, unsafe.Pointer(&nxzTable6[0]), int32(unsafe.Sizeof(nxzTable6)))
 	defer func() {
 		alloc.FreePtr(cptr(&t.table))
 		freeCounts(&t.counts)

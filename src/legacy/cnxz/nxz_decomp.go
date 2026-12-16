@@ -1,9 +1,5 @@
 package cnxz
 
-/*
-#include "nxz.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -12,22 +8,22 @@ import (
 
 // decompressor is the decompressor state (nxz_decompress_t), kept between the parts of a stream.
 type decompressor struct {
-	s *C.nxz_decompress_t
+	s *nxzDecompress
 }
 
 // newDecompressor is nxz_decompress_new.
 func newDecompressor() decompressor {
-	s, _ := alloc.New(C.nxz_decompress_t{})
+	s, _ := alloc.New(nxzDecompress{})
 	// sub57E9A0
 	p, _ := alloc.Calloc(1, nxzWindow)
 	setCptr(&s.window, p)
 	s.pos = 0
 	// sub57E8A0
 	newCounts(&s.dec.counts)
-	p, _ = alloc.Calloc(1, unsafe.Sizeof(C.nxz_table_3))
+	p, _ = alloc.Calloc(1, unsafe.Sizeof(nxzTable3))
 	setCptr(&s.dec.table, p)
-	memcpy(p, unsafe.Pointer(&C.nxz_table_3[0]), int32(unsafe.Sizeof(C.nxz_table_3)))
-	memcpy(unsafe.Pointer(&s.dec.lens[0]), unsafe.Pointer(&C.nxz_table_4[0]), int32(unsafe.Sizeof(C.nxz_table_4)))
+	memcpy(p, unsafe.Pointer(&nxzTable3[0]), int32(unsafe.Sizeof(nxzTable3)))
+	memcpy(unsafe.Pointer(&s.dec.lens[0]), unsafe.Pointer(&nxzTable4[0]), int32(unsafe.Sizeof(nxzTable4)))
 	s.bit_cnt = 0
 	s.bit_buf = 0
 	return decompressor{s: s}
@@ -46,8 +42,8 @@ func (d decompressor) free() {
 }
 
 // group is the code of a symbol group: lens[i] (nxz_dec_len_t) as C reads it, for any i.
-func (d decompressor) group(i int32) *C.nxz_dec_len_t {
-	return (*C.nxz_dec_len_t)(unsafe.Add(unsafe.Pointer(&d.s.dec.lens[0]), int(i)*int(unsafe.Sizeof(C.nxz_dec_len_t{}))))
+func (d decompressor) group(i int32) *nxzDecLen {
+	return (*nxzDecLen)(unsafe.Add(unsafe.Pointer(&d.s.dec.lens[0]), int(i)*int(unsafe.Sizeof(nxzDecLen{}))))
 }
 
 // bits reads n bits of the stream from src[*si:end]. It reads a byte if it has less than n bits. If
@@ -60,13 +56,13 @@ func (d decompressor) bits(n int32, src unsafe.Pointer, si *int32, end int32) in
 			s.bit_cnt = 0
 			return -1
 		}
-		s.bit_buf = C.uint32_t(shl(uint32(*at8(src, *si)), 24-cnt) | uint32(s.bit_buf))
+		s.bit_buf = uint32(shl(uint32(*at8(src, *si)), 24-cnt) | uint32(s.bit_buf))
 		*si++
-		s.bit_cnt = C.uint32_t(cnt + 8)
+		s.bit_cnt = uint32(cnt + 8)
 	}
 	v := shr(uint32(s.bit_buf), 32-n)
-	s.bit_buf = C.uint32_t(shl(uint32(s.bit_buf), n))
-	s.bit_cnt -= C.uint32_t(n)
+	s.bit_buf = uint32(shl(uint32(s.bit_buf), n))
+	s.bit_cnt -= uint32(n)
 	return int32(v)
 }
 
@@ -149,9 +145,9 @@ func (d decompressor) readTable(in unsafe.Pointer, si *int32, iend int32) {
 					s.bit_cnt = 0
 					break
 				}
-				s.bit_buf = C.uint32_t(shl(uint32(*at8(in, *si)), 24-cnt) | uint32(s.bit_buf))
+				s.bit_buf = uint32(shl(uint32(*at8(in, *si)), 24-cnt) | uint32(s.bit_buf))
 				*si++
-				s.bit_cnt = C.uint32_t(cnt + 8)
+				s.bit_cnt = uint32(cnt + 8)
 			}
 			one := uint32(s.bit_buf) >> 31
 			s.bit_cnt--
@@ -162,8 +158,8 @@ func (d decompressor) readTable(in unsafe.Pointer, si *int32, iend int32) {
 		}
 		bits += i
 		l := d.group(k)
-		l.bits = C.uint32_t(bits)
-		l.base = C.uint32_t(base)
+		l.bits = uint32(bits)
+		l.base = uint32(base)
 		base += int32(shl(1, bits))
 	}
 }
@@ -176,11 +172,11 @@ func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend i
 		length = sym - 256
 	} else {
 		// nxz_table_1 is read out of its bounds for symbols of broken streams.
-		e := (*C.uint32_vec2)(unsafe.Add(unsafe.Pointer(&C.nxz_table_1[0]), int(sym)*int(unsafe.Sizeof(C.uint32_vec2{}))))
+		e := (*uint32Vec2)(unsafe.Add(unsafe.Pointer(&nxzTable1[0]), int(sym)*int(unsafe.Sizeof(uint32Vec2{}))))
 		length = d.bits(int32(e.v1), in, si, iend) + int32(e.v2)
 	}
 	// The distance: its range (3 bits), then 8 bits and the rest of it.
-	r := &C.nxz_table_2[d.bits(3, in, si, iend)+1]
+	r := &nxzTable2[d.bits(3, in, si, iend)+1]
 	n := int32(r.v1) + 1
 	hi := int32(shl(uint32(d.bits(8, in, si, iend)), n))
 	dist := int32(r.v2)<<9 + (hi | d.bits(n, in, si, iend))
@@ -211,7 +207,7 @@ func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend i
 		memcpy(unsafe.Add(o, n), window, length-n)
 	}
 	copyToWindow(window, uint32(s.pos), o, length)
-	s.pos += C.uint32_t(length)
+	s.pos += uint32(length)
 	*oi += length
 	return true
 }
