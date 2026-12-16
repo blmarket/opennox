@@ -76,3 +76,17 @@ func TestFindFile378(t *testing.T) {
 	require.Nil(t, findAll378(t, dir+"/missing"))
 	require.Nil(t, findAll378(t, dir+"/c[1].txt"))
 }
+
+func TestFindFile378NegatedClass(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"a.txt", "b.txt"} {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name), nil, 0644))
+	}
+
+	// The original glob(3) search treats a leading ! as class negation.
+	require.Equal(t, []any{"b.txt", uint32(0x80), uint32(0), uint32(0)}, findAll378(t, dir+"/[!a].txt"))
+
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "!.txt"), nil, 0644))
+	// Both [ and ! are literal members of this class.
+	require.Equal(t, []any{"!.txt", uint32(0x80), uint32(0), uint32(0)}, findAll378(t, dir+"/[[!].txt"))
+}

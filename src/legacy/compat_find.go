@@ -45,9 +45,27 @@ func fillFindData(p string, fd *WIN32_FIND_DATAA) {
 // escapes, and with no match of a leading dot by a wildcard.
 func globNoEscape(pattern string) []string {
 	pat := pattern
+	// glob(3) accepts ! for class negation, while filepath.Glob requires ^.
+	// Skip the rest of each class so [! inside a class stays literal.
+	if strings.Contains(pat, "[!") {
+		buf := []byte(pat)
+		inClass := false
+		for i, c := range buf {
+			switch c {
+			case '[':
+				if !inClass && i+1 < len(buf) && buf[i+1] == '!' {
+					buf[i+1] = '^'
+				}
+				inClass = true
+			case ']':
+				inClass = false
+			}
+		}
+		pat = string(buf)
+	}
 	if filepath.Separator == '/' {
 		// Escapes the backslashes, for filepath.Glob (which has no escapes on Windows).
-		pat = strings.ReplaceAll(pattern, `\`, `\\`)
+		pat = strings.ReplaceAll(pat, `\`, `\\`)
 	}
 	matches, err := filepath.Glob(pat)
 	if err != nil {
