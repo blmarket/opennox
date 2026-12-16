@@ -315,11 +315,10 @@ func nox_xxx_mapSwitchLevel_4D12E0(a1 int) {
 }
 
 func Nox_xxx_sMakeScorch_537AF0(pos types.Pointf, a2 int) {
-	cpos, pfree := alloc.Make([]float32{}, 2)
+	cpos, pfree := alloc.New(types.Pointf{})
 	defer pfree()
-	cpos[0] = pos.X
-	cpos[1] = pos.Y
-	C.nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(&cpos[0])), C.int(a2))
+	*cpos = pos
+	C.nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(cpos)), C.int(a2))
 }
 
 func Nox_xxx_getSomeMapName_4D0CF0() string {

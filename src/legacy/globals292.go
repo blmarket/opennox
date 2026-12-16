@@ -35,8 +35,10 @@ extern int nox_win_height;
 */
 import "C"
 import (
+	"image"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -135,12 +137,11 @@ func nox_xxx_voteSend_48D260(a1 *C.wchar2_t) *C.char {
 	result := unsafe.Pointer(C.nox_common_playerInfoGetFirst_416EA0())
 	for result != nil {
 		if C.nox_wcscmp((*C.wchar2_t)(unsafe.Add(result, 4704)), a1) == 0 {
-			v3, freeV3 := alloc.Make([]byte{}, 52)
-			defer freeV3()
-			p3 := unsafe.Pointer(&v3[0])
-			stU16(p3, 0, 750)
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(p3, 2)), a1)
-			return (*C.char)(intPtr(C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(p3), 52)))
+			pkt, free := alloc.New(playerNameRequest{})
+			defer free()
+			pkt.Op, pkt.Action = 0xee, 2
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Name[0])), a1)
+			return (*C.char)(intPtr(C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(unsafe.Pointer(pkt)), 52)))
 		}
 		result = unsafe.Pointer(C.nox_common_playerInfoGetNext_416EE0((*C.nox_playerInfo)(result)))
 	}
@@ -152,12 +153,11 @@ func nox_xxx_netSendRenameMb_48D2D0(a1 *C.wchar2_t) *C.char {
 	result := unsafe.Pointer(C.nox_common_playerInfoGetFirst_416EA0())
 	for result != nil {
 		if C.nox_wcscmp((*C.wchar2_t)(unsafe.Add(result, 4704)), a1) == 0 {
-			v3, freeV3 := alloc.Make([]byte{}, 52)
-			defer freeV3()
-			p3 := unsafe.Pointer(&v3[0])
-			stU16(p3, 0, 238)
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(p3, 2)), a1)
-			return (*C.char)(intPtr(C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(p3), 52)))
+			pkt, free := alloc.New(playerNameRequest{})
+			defer free()
+			pkt.Op, pkt.Action = 0xee, 0
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Name[0])), a1)
+			return (*C.char)(intPtr(C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(unsafe.Pointer(pkt)), 52)))
 		}
 		result = unsafe.Pointer(C.nox_common_playerInfoGetNext_416EE0((*C.nox_playerInfo)(result)))
 	}
@@ -507,7 +507,10 @@ func sub_48E000(a1 *C.int4, a2 *C.uint32_t) C.bool {
 	if C.sub_467C80() != 0 {
 		v11.field_C = 279
 		v3 = C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(a1)), &v11)
-		if v3 != 0 || func() bool { v3 = C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(&a1.field_8)), &v11); return v3 != 0 }() {
+		if v3 != 0 || func() bool {
+			v3 = C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(&a1.field_8)), &v11)
+			return v3 != 0
+		}() {
 			a1.field_4 = 279
 			*a2 = 0
 		}
@@ -560,7 +563,10 @@ func sub_48E000(a1 *C.int4, a2 *C.uint32_t) C.bool {
 			v11.field_8 = C.nox_win_width
 			v11.field_C = 145
 			v3 = C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(a1)), &v11)
-			if v3 != 0 || func() bool { v3 = C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(&a1.field_8)), &v11); return v3 != 0 }() {
+			if v3 != 0 || func() bool {
+				v3 = C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(&a1.field_8)), &v11)
+				return v3 != 0
+			}() {
 				a1.field_4 = 145
 				*a2 = 0
 			}
@@ -769,15 +775,10 @@ func nox_xxx_netCliProcUpdateStream_494A60(a1 *C.uchar, a2 C.int, a3 *C.uint32_t
 		v24 := byte(C.nox_xxx_cliGenerateAlias_57B9A0(C.int(uintptr(memmap.PtrOff(0x5D4594, 1198020))), C.int(v3), C.int(v4), C.uint(C.gameFrame())))
 		if v24 != 0xFF {
 			C.sub_57BA10(C.int(uintptr(memmap.PtrOff(0x5D4594, uintptr(1198020+8*int(v24))))), C.short(v3), C.short(v4), -1)
-			v23, freeV23 := alloc.Make([]byte{}, 10)
-			defer freeV23()
-			p23 := unsafe.Pointer(&v23[0])
-			v23[0] = 0xA5
-			v23[1] = v24
-			stU16(p23, 2, v3)
-			stU16(p23, 4, v4)
-			stU32(p23, 6, 0xFFFFFFFF)
-			C.nox_netlist_addToMsgListCli_40EBC0(a2, 0, (*C.uchar)(p23), 10)
+			pkt, free := alloc.New(aliasPacket{})
+			defer free()
+			*pkt = makeAliasPacket(v24, v3, v4, 0xffffffff)
+			C.nox_netlist_addToMsgListCli_40EBC0(a2, 0, (*C.uchar)(unsafe.Pointer(pkt)), 10)
 		}
 	} else {
 		v7 := uintptr(8 * int(ldU8(v22, 0)))
@@ -814,9 +815,8 @@ func nox_xxx_netCliProcUpdateStream_494A60(a1 *C.uchar, a2 C.int, a3 *C.uint32_t
 			C.nox_xxx_spriteSetFrameMB_45AB80(C.int(uintptr(v16)), C.int(v25))
 		}
 	}
-	p3 := unsafe.Pointer(a3)
-	stU32(p3, 0, uint32(v20))
-	stU32(p3, 4, uint32(v21))
+	pos := (*image.Point)(unsafe.Pointer(a3))
+	*pos = image.Pt(int(v20), int(v21))
 	C.nox_xxx_cliUpdateCameraPos_435600(C.int(v20), C.int(v21))
 	return C.int(uintptr(v15) - uintptr(v22))
 }
@@ -845,15 +845,10 @@ func nox_xxx_netCliUpdateStream2_494C30(a1 *C.uchar, a2 C.int, a3 *C.int) *C.uch
 		if v24 != 0xFF {
 			exp := C.int(C.gameFrame() + 60)
 			C.sub_57BA10(C.int(uintptr(memmap.PtrOff(0x5D4594, uintptr(1198020+8*int(v24))))), C.short(v6), C.short(v8), exp)
-			v26, freeV26 := alloc.Make([]byte{}, 10)
-			defer freeV26()
-			p26 := unsafe.Pointer(&v26[0])
-			v26[0] = 0xA5
-			v26[1] = v24
-			stU16(p26, 2, v6)
-			stU16(p26, 4, v8)
-			stU32(p26, 6, uint32(exp))
-			C.nox_netlist_addToMsgListCli_40EBC0(a2, 0, (*C.uchar)(p26), 10)
+			pkt, free := alloc.New(aliasPacket{})
+			defer free()
+			*pkt = makeAliasPacket(v24, v6, v8, uint32(exp))
+			C.nox_netlist_addToMsgListCli_40EBC0(a2, 0, (*C.uchar)(unsafe.Pointer(pkt)), 10)
 		}
 	} else {
 		v11 := uintptr(8 * int(v4))
@@ -861,25 +856,25 @@ func nox_xxx_netCliUpdateStream2_494C30(a1 *C.uchar, a2 C.int, a3 *C.int) *C.uch
 		v6 = memmap.Uint16(0x5D4594, 1198020+v11)
 		v8 = memmap.Uint16(0x5D4594, 1198022+v11)
 	}
-	p3 := unsafe.Pointer(a3)
+	pos := (*image.Point)(unsafe.Pointer(a3))
 	var v14 unsafe.Pointer
 	if v25 {
-		stU32(p3, 0, uint32(int32(ldI16(v10, 0))))
-		stU32(p3, 4, uint32(int32(ldI16(v10, 2))))
+		pos.X = int(ldI16(v10, 0))
+		pos.Y = int(ldI16(v10, 2))
 		v14 = unsafe.Add(v10, 4)
 	} else {
-		stU32(p3, 0, uint32(ldI32(p3, 0)+int32(ldI8(v10, 0))))
-		stU32(p3, 4, uint32(ldI32(p3, 4)+int32(ldI8(v10, 1))))
+		pos.X += int(ldI8(v10, 0))
+		pos.Y += int(ldI8(v10, 1))
 		v14 = unsafe.Add(v10, 2)
 	}
 	negOff := func() *C.uchar {
 		return (*C.uchar)(u32Ptr(uint32(uintptr(base) - uintptr(v14))))
 	}
-	v16 := ldI32(p3, 0)
+	v16 := pos.X
 	if v16 < 0 || v16 > 6000 {
 		return negOff()
 	}
-	v17 := ldI32(p3, 4)
+	v17 := pos.Y
 	if v17 < 0 || v17 > 6000 {
 		return negOff()
 	}
@@ -917,8 +912,7 @@ func nox_xxx_netCliUpdateStream2_494C30(a1 *C.uchar, a2 C.int, a3 *C.int) *C.uch
 		stU32(v18, 72*4, uint32(C.gameFrame()))
 		C.nox_xxx_sprite_49AA00_drawable((*C.nox_drawable)(v18))
 	}
-	stU32(p3, 0, ldU32(v18, 12))
-	stU32(p3, 4, ldU32(v18, 16))
+	*pos = (*client.Drawable)(v18).PosVec
 	return (*C.uchar)(u32Ptr(uint32(uintptr(v14) - uintptr(base))))
 }
 

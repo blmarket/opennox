@@ -1045,8 +1045,8 @@ func (t *ObjectType) parseDraw(d things.Draw) error {
 		if ud == nil {
 			return errors.New("no monster update data")
 		}
-		anims, _ := alloc.Make([]MonsterAnim{}, 16)
-		ud.Field119 = (*[16]MonsterAnim)(anims)
+		anims, _ := alloc.New([16]MonsterAnim{})
+		ud.Field119 = anims
 		for _, st := range d.Anims {
 			if int(st.Type) >= len(anims) {
 				return errors.New("unexpected animation index")

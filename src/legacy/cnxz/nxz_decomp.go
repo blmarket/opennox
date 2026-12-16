@@ -1,6 +1,7 @@
 package cnxz
 
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
@@ -14,18 +15,15 @@ type decompressor struct {
 // newDecompressor is nxz_decompress_new.
 func newDecompressor() decompressor {
 	s, _ := alloc.New(nxzDecompress{})
-	// sub57E9A0
-	p, _ := alloc.Calloc(1, nxzWindow)
-	setCptr(&s.window, p)
-	s.pos = 0
-	// sub57E8A0
-	newCounts(&s.dec.counts)
-	p, _ = alloc.Calloc(1, unsafe.Sizeof(nxzTable3))
-	setCptr(&s.dec.table, p)
-	memcpy(p, unsafe.Pointer(&nxzTable3[0]), int32(unsafe.Sizeof(nxzTable3)))
-	memcpy(unsafe.Pointer(&s.dec.lens[0]), unsafe.Pointer(&nxzTable4[0]), int32(unsafe.Sizeof(nxzTable4)))
-	s.bit_cnt = 0
-	s.bit_buf = 0
+	s.window, _ = alloc.New(nxzHistory{})
+	s.dec.counts, _ = alloc.New(nxzCounts{})
+	s.dec.table, _ = alloc.New(nxzSymbolsByCode{})
+	for i := range s.dec.table {
+		s.dec.table[i] = binary.LittleEndian.Uint16(nxzTable3[2*i:])
+	}
+	for i := range s.dec.lens {
+		s.dec.lens[i] = nxzDecLen{bits: nxzTable4[2*i], base: nxzTable4[2*i+1]}
+	}
 	return decompressor{s: s}
 }
 
@@ -35,15 +33,10 @@ func (d decompressor) free() {
 		return
 	}
 	// sub57EA00, sub57E910
-	alloc.FreePtr(cptr(&d.s.dec.table))
-	freeCounts(&d.s.dec.counts)
-	alloc.FreePtr(cptr(&d.s.window))
+	alloc.Free(d.s.dec.table)
+	alloc.Free(d.s.dec.counts)
+	alloc.Free(d.s.window)
 	alloc.Free(d.s)
-}
-
-// group is the code of a symbol group: lens[i] (nxz_dec_len_t) as C reads it, for any i.
-func (d decompressor) group(i int32) *nxzDecLen {
-	return (*nxzDecLen)(unsafe.Add(unsafe.Pointer(&d.s.dec.lens[0]), int(i)*int(unsafe.Sizeof(nxzDecLen{}))))
 }
 
 // bits reads n bits of the stream from src[*si:end]. It reads a byte if it has less than n bits. If
@@ -74,9 +67,9 @@ func (d decompressor) decompress(dst []byte, dleft *int, src []byte, sleft *int)
 	s := d.s
 	out := unsafe.Pointer(unsafe.SliceData(dst))
 	in := unsafe.Pointer(unsafe.SliceData(src))
-	window := cptr(&s.window)
-	counts := cptr(&s.dec.counts)
-	table := cptr(&s.dec.table)
+	window := s.window
+	counts := s.dec.counts
+	table := s.dec.table
 	oend := int32(*dleft)
 	iend := int32(*sleft)
 	var oi, si int32
@@ -88,16 +81,16 @@ func (d decompressor) decompress(dst []byte, dleft *int, src []byte, sleft *int)
 		// The group of the symbol (4 bits), then its index in the group.
 		g := d.bits(4, in, &si, iend)
 		var sym int32
-		if n := int32(d.group(g).bits); n == 0 {
-			sym = int32(int16(*at16(table, int32(d.group(g).base))))
+		if n := int32(s.dec.lens[g].bits); n == 0 {
+			sym = int32(int16(table[s.dec.lens[g].base]))
 		} else {
-			i := d.bits(n, in, &si, iend) + int32(d.group(g).base)
+			i := d.bits(n, in, &si, iend) + int32(s.dec.lens[g].base)
 			if i >= nxzSymbols {
 				return false
 			}
-			sym = int32(int16(*at16(table, i)))
+			sym = int32(int16(table[i]))
 		}
-		*at16(counts, sym)++
+		counts[sym]++
 		switch {
 		case sym < 256:
 			if oi >= oend {
@@ -105,7 +98,7 @@ func (d decompressor) decompress(dst []byte, dleft *int, src []byte, sleft *int)
 			}
 			*at8(out, oi) = byte(sym)
 			oi++
-			*at8(window, int32(uint16(s.pos))) = byte(sym)
+			window[uint16(s.pos)] = byte(sym)
 			s.pos++
 		case sym == 272:
 			d.readTable(in, &si, iend)
@@ -129,10 +122,10 @@ func (d decompressor) decompress(dst []byte, dleft *int, src []byte, sleft *int)
 func (d decompressor) readTable(in unsafe.Pointer, si *int32, iend int32) {
 	s := d.s
 	var ent [nxzSymbols]uint32
-	countSymbols(cptr(&s.dec.counts), &ent)
-	table := cptr(&s.dec.table)
+	countSymbols(s.dec.counts, &ent)
+	table := s.dec.table
 	for i := int32(0); i < nxzSymbols; i++ {
-		*at16(table, i) = uint16(ent[i])
+		table[i] = uint16(ent[i])
 	}
 	var bits, base int32
 	for k := int32(0); k < 16; k++ {
@@ -157,7 +150,7 @@ func (d decompressor) readTable(in unsafe.Pointer, si *int32, iend int32) {
 			}
 		}
 		bits += i
-		l := d.group(k)
+		l := &s.dec.lens[k]
 		l.bits = uint32(bits)
 		l.base = uint32(base)
 		base += int32(shl(1, bits))
@@ -165,7 +158,7 @@ func (d decompressor) readTable(in unsafe.Pointer, si *int32, iend int32) {
 }
 
 // copyMatch reads the length and the distance of a match of length symbol sym, and copies it.
-func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend int32, in unsafe.Pointer, si *int32, iend int32, window unsafe.Pointer) bool {
+func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend int32, in unsafe.Pointer, si *int32, iend int32, window *nxzHistory) bool {
 	s := d.s
 	var length int32
 	if sym < 264 {
@@ -187,24 +180,13 @@ func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend i
 	}
 	o := unsafe.Add(out, *oi)
 	from := int32(uint16(int32(s.pos) - dist))
-	if length >= dist {
-		// The copy overlaps itself: the first dist bytes come from the window, the rest repeat them.
-		if from+dist <= nxzWindow {
-			memcpy(o, unsafe.Add(window, from), dist)
-		} else {
-			n := nxzWindow - from
-			memcpy(o, unsafe.Add(window, from), n)
-			memcpy(unsafe.Add(o, n), window, dist-n)
-		}
-		for i := int32(0); i < length-dist; i++ {
-			*at8(o, dist+i) = *at8(o, i)
-		}
-	} else if from+length <= nxzWindow {
-		memcpy(o, unsafe.Add(window, from), length)
-	} else {
-		n := nxzWindow - from
-		memcpy(o, unsafe.Add(window, from), n)
-		memcpy(unsafe.Add(o, n), window, length-n)
+	// Copy up to the overlap, wrapping around the history boundary.
+	dst := unsafe.Slice((*byte)(o), length)
+	first := min(dist, length)
+	copied := copy(dst[:first], window[from:])
+	copy(dst[copied:first], window[:first-int32(copied)])
+	for i := dist; i < length; i++ {
+		dst[i] = dst[i-dist]
 	}
 	copyToWindow(window, uint32(s.pos), o, length)
 	s.pos += uint32(length)
@@ -213,13 +195,8 @@ func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend i
 }
 
 // copyToWindow copies n bytes from src to the window at the position pos, wrapping around its end.
-func copyToWindow(window unsafe.Pointer, pos uint32, src unsafe.Pointer, n int32) {
-	off := int32(pos & 0xFFFF)
-	if off+n <= nxzWindow {
-		memcpy(unsafe.Add(window, off), src, n)
-		return
-	}
-	k := nxzWindow - off
-	memcpy(unsafe.Add(window, off), src, k)
-	memcpy(window, unsafe.Add(src, k), n-k)
+func copyToWindow(window *nxzHistory, pos uint32, src unsafe.Pointer, n int32) {
+	data := unsafe.Slice((*byte)(src), n)
+	k := copy(window[uint16(pos):], data)
+	copy(window[:], data[k:])
 }

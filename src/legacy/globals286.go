@@ -152,7 +152,7 @@ func loadImg286(name string) C.int {
 
 //export sub_44E410
 func sub_44E410() *C.wchar2_t {
-	v8, freeV8 := alloc.Malloc(64)
+	v8, freeV8 := alloc.New([64]byte{})
 	defer freeV8()
 	fmtBegin, freeFB := alloc.CString("Briefing:%sChapterBegin%d")
 	defer freeFB()
@@ -181,17 +181,17 @@ func sub_44E410() *C.wchar2_t {
 				v3 = 1
 			}
 			clsStr := *memmap.PtrUint32(0x587000, 122944+uintptr(4*v1))
-			nox_go_sprintf_chap_286((*C.char)(v8), (*C.char)(unsafe.Pointer(fmtBegin)), C.uint32_t(clsStr), C.int(i))
+			nox_go_sprintf_chap_286((*C.char)(unsafe.Pointer(&v8[0])), (*C.char)(unsafe.Pointer(fmtBegin)), C.uint32_t(clsStr), C.int(i))
 			v4 := uintptr(32 * (v1 + v0 + 10*v1))
-			*memmap.PtrUint32(0x5D4594, 831300+v4) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Add(v8, 9))))))
-			s1 := C.nox_strman_loadString_40F1D0((*C.char)(v8), (**C.char)(memmap.PtrOff(0x5D4594, 831308+v4)), (*C.char)(unsafe.Pointer(fileC)), 1221)
+			*memmap.PtrUint32(0x5D4594, 831300+v4) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v8[9]))))))
+			s1 := C.nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(&v8[0])), (**C.char)(memmap.PtrOff(0x5D4594, 831308+v4)), (*C.char)(unsafe.Pointer(fileC)), 1221)
 			*memmap.PtrUint32(0x5D4594, 831304+v4) = uint32(uintptr(unsafe.Pointer(s1)))
 			*memmap.PtrUint32(0x5D4594, 831312+v4) = v3
 
 			clsStr2 := *memmap.PtrUint32(0x587000, 122944+uintptr(4*v1))
-			nox_go_sprintf_chap_286((*C.char)(v8), (*C.char)(unsafe.Pointer(fmtLoss)), C.uint32_t(clsStr2), C.int(i))
-			*memmap.PtrUint32(0x5D4594, 831316+v4) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Add(v8, 9))))))
-			s2 := C.nox_strman_loadString_40F1D0((*C.char)(v8), (**C.char)(memmap.PtrOff(0x5D4594, 831324+v4)), (*C.char)(unsafe.Pointer(fileC)), 1227)
+			nox_go_sprintf_chap_286((*C.char)(unsafe.Pointer(&v8[0])), (*C.char)(unsafe.Pointer(fmtLoss)), C.uint32_t(clsStr2), C.int(i))
+			*memmap.PtrUint32(0x5D4594, 831316+v4) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v8[9]))))))
+			s2 := C.nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(&v8[0])), (**C.char)(memmap.PtrOff(0x5D4594, 831324+v4)), (*C.char)(unsafe.Pointer(fileC)), 1227)
 			*memmap.PtrUint32(0x5D4594, 831320+v4) = uint32(uintptr(unsafe.Pointer(s2)))
 			*memmap.PtrUint32(0x5D4594, 831328+v4) = v3
 		}
@@ -208,15 +208,15 @@ func sub_44E410() *C.wchar2_t {
 func sub_44E8E0(a1, a2 C.int) C.int {
 	a2p := uintptr(uint32(a2))
 	font := unsafe.Pointer(uintptr(rd286U32(a2p, 200)))
-	wcs, freeWcs := alloc.Malloc(24)
+	wcs, freeWcs := alloc.New([12]uint16{})
 	defer freeWcs()
-	v55, freeV55 := alloc.Malloc(514)
+	v55, freeV55 := alloc.New([257]uint16{})
 	defer freeV55()
-	v56, freeV56 := alloc.Malloc(512)
+	v56, freeV56 := alloc.New([256]uint16{})
 	defer freeV56()
-	v57, freeV57 := alloc.Malloc(512)
+	v57, freeV57 := alloc.New([256]uint16{})
 	defer freeV57()
-	v55_1 := (*C.wchar2_t)(unsafe.Add(v55, 2))
+	v55_1 := (*C.wchar2_t)(unsafe.Pointer(&v55[1]))
 
 	v49 := (int32(C.nox_win_width) - 640) / 2
 	v50 := (int32(C.nox_win_height) - 480) / 2
@@ -229,17 +229,17 @@ func sub_44E8E0(a1, a2 C.int) C.int {
 	v4 := loadStr286("GUIBrief.c:GauntletStatTitle", `C:\NoxPost\src\client\Gui\GUIBrief.c`, 449)
 	C.nox_wcscpy(v55_1, v4)
 	v5 := loadStr286("Noxworld.c:Stage", `C:\NoxPost\src\client\Gui\GUIBrief.c`, 451)
-	C.nox_wcscpy((*C.wchar2_t)(v56), v5)
+	C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&v56[0])), v5)
 	wsXX1, freeXX1 := alloc.CString16(" XX1 ")
-	C.nox_wcscat((*C.wchar2_t)(v56), (*C.wchar2_t)(unsafe.Pointer(wsXX1)))
+	C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v56[0])), (*C.wchar2_t)(unsafe.Pointer(wsXX1)))
 	freeXX1()
-	C.nox_itow(C.int(*memmap.PtrInt32(0x5D4594, 831228)), (*C.wchar2_t)(wcs), 10)
-	C.nox_wcscat((*C.wchar2_t)(v56), (*C.wchar2_t)(wcs))
-	nox_go_swprintf_dash_286((*C.wchar2_t)(v57), v55_1, (*C.wchar2_t)(v56))
+	C.nox_itow(C.int(*memmap.PtrInt32(0x5D4594, 831228)), (*C.wchar2_t)(unsafe.Pointer(&wcs[0])), 10)
+	C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v56[0])), (*C.wchar2_t)(unsafe.Pointer(&wcs[0])))
+	nox_go_swprintf_dash_286((*C.wchar2_t)(unsafe.Pointer(&v57[0])), v55_1, (*C.wchar2_t)(unsafe.Pointer(&v56[0])))
 	var v38, v39, v44, v53 C.int
-	C.nox_xxx_drawGetStringSize_43F840(font, (*C.wchar2_t)(v57), &v39, &v38, 0)
+	C.nox_xxx_drawGetStringSize_43F840(font, (*C.wchar2_t)(unsafe.Pointer(&v57[0])), &v39, &v38, 0)
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
-	C.nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(v57), C.int(v2-int32(v39)/2), C.int(int32(v38)+v3-240))
+	C.nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(unsafe.Pointer(&v57[0])), C.int(v2-int32(v39)/2), C.int(int32(v38)+v3-240))
 
 	v40 := int32(*memmap.PtrUint32(0x587000, 122968) - *memmap.PtrUint32(0x587000, 122964))
 	v41 := int32(float32(float64(v38) * 1.5))
@@ -267,7 +267,7 @@ func sub_44E8E0(a1, a2 C.int) C.int {
 				if v12 <= 5 {
 					break
 				}
-				*(*uint16)(unsafe.Add(v55, uintptr(2*v12))) = 0
+				v55[v12] = 0
 				C.nox_xxx_drawGetStringSize_43F840(font, v55_1, &v44, &v53, 0)
 			}
 			C.nox_xxx_drawStringWrap_43FAF0(font, v55_1, C.int(v10), C.int(v8), C.int(v40-8), v38)
@@ -325,24 +325,24 @@ func sub_44E8E0(a1, a2 C.int) C.int {
 		nox_go_swprintf_fmt_0_286(v55_1, v26)
 	}
 	if v43 <= 1 {
-		C.nox_wcscpy((*C.wchar2_t)(v57), v55_1)
+		C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&v57[0])), v55_1)
 	} else {
 		if v45 != 0 {
 			v28 := loadStr286("GeneralPrint:SecretsFoundByFriends", `C:\NoxPost\src\client\Gui\GUIBrief.c`, 606)
 			if v28 != nil {
-				nox_go_swprintf_fmt_int_286((*C.wchar2_t)(v56), v28, C.int(v45))
+				nox_go_swprintf_fmt_int_286((*C.wchar2_t)(unsafe.Pointer(&v56[0])), v28, C.int(v45))
 			}
 		} else {
 			v29 := loadStr286("GeneralPrint:SecretsNoneFoundByFriends", `C:\NoxPost\src\client\Gui\GUIBrief.c`, 612)
-			C.nox_wcscpy((*C.wchar2_t)(v56), v29)
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&v56[0])), v29)
 		}
-		nox_go_swprintf_dash_286((*C.wchar2_t)(v57), v55_1, (*C.wchar2_t)(v56))
+		nox_go_swprintf_dash_286((*C.wchar2_t)(unsafe.Pointer(&v57[0])), v55_1, (*C.wchar2_t)(unsafe.Pointer(&v56[0])))
 	}
-	C.nox_xxx_drawGetStringSize_43F840(font, (*C.wchar2_t)(v57), &v39, &v38, 0)
+	C.nox_xxx_drawGetStringSize_43F840(font, (*C.wchar2_t)(unsafe.Pointer(&v57[0])), &v39, &v38, 0)
 	v30 := v49 - int32(v39)/2 + 320
 	v31 := v50 + 2*(225-int32(v38))
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_orange_2614256))
-	C.nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(v57), C.int(v30), C.int(v31))
+	C.nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(unsafe.Pointer(&v57[0])), C.int(v30), C.int(v31))
 
 	gf := uint32(C.gameFrame())
 	result := C.int(gf / 0x1E)
@@ -367,9 +367,9 @@ func sub_44E8E0(a1, a2 C.int) C.int {
 //export sub_44F0F0
 func sub_44F0F0(a1, a2 C.int) C.int {
 	font := unsafe.Pointer(uintptr(rd286U32(uintptr(uint32(a2)), 200)))
-	v13, freeV13 := alloc.Malloc(512)
+	v13, freeV13 := alloc.New([256]uint16{})
 	defer freeV13()
-	v14, freeV14 := alloc.Malloc(512)
+	v14, freeV14 := alloc.New([256]uint16{})
 	defer freeV14()
 	var v10, v11 C.int
 
@@ -377,13 +377,13 @@ func sub_44F0F0(a1, a2 C.int) C.int {
 	v3 := int32(C.nox_win_height) / 2
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 	v4 := loadStr286("Noxworld.c:Stage", `C:\NoxPost\src\client\Gui\GUIBrief.c`, 668)
-	C.nox_wcscpy((*C.wchar2_t)(v13), v4)
+	C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&v13[0])), v4)
 	wsD, freeD := alloc.CString16(" %d")
-	C.nox_wcscat((*C.wchar2_t)(v13), (*C.wchar2_t)(unsafe.Pointer(wsD)))
+	C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v13[0])), (*C.wchar2_t)(unsafe.Pointer(wsD)))
 	freeD()
-	nox_go_swprintf_fmt_int_286((*C.wchar2_t)(v14), (*C.wchar2_t)(v13), C.nox_gui_getQuestStage_450B10())
-	C.nox_xxx_drawGetStringSize_43F840(font, (*C.wchar2_t)(v14), &v10, &v11, 0)
-	C.nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(v14), C.int(v2-int32(v10)/2), C.int(v3+2*(int32(v11)-80)+int32(v11)-80))
+	nox_go_swprintf_fmt_int_286((*C.wchar2_t)(unsafe.Pointer(&v14[0])), (*C.wchar2_t)(unsafe.Pointer(&v13[0])), C.nox_gui_getQuestStage_450B10())
+	C.nox_xxx_drawGetStringSize_43F840(font, (*C.wchar2_t)(unsafe.Pointer(&v14[0])), &v10, &v11, 0)
+	C.nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(unsafe.Pointer(&v14[0])), C.int(v2-int32(v10)/2), C.int(v3+2*(int32(v11)-80)+int32(v11)-80))
 	if sub := *memmap.PtrUint32(0x5D4594, 832464); sub != 0 {
 		subPtr := (*C.wchar2_t)(unsafe.Pointer(uintptr(sub)))
 		C.nox_xxx_drawGetStringSize_43F840(font, subPtr, &v10, &v11, 0)
@@ -750,20 +750,20 @@ func nox_client_buildTrap_45E040() {
 		return
 	}
 	*memmap.PtrUint8(0x5D4594, 1049488) = 0
-	v9, freeV9 := alloc.Malloc(20)
+	spells, freeV9 := alloc.New([5]uint32{})
 	defer freeV9()
-	v9p := uintptr(v9)
+
 	v2 := uintptr(0)
 	for i := uintptr(0); i < 3; i++ {
 		if val := rd286U32(v0, i*8); val != 0 {
-			wr286U32(v9p, v2*4, val)
+			spells[v2] = val
 			v2++
 		}
 	}
 	if v2 < 5 {
 		v8 := C.char(*memmap.PtrUint8(0x5D4594, 1047924))
-		wr286U32(v9p, v2*4, 34)
-		C.nox_xxx_clientSendSpell_45DB20((*C.char)(v9), C.int(v2+1), v8)
+		spells[v2] = 34
+		C.nox_xxx_clientSendSpell_45DB20((*C.char)(unsafe.Pointer(spells)), C.int(v2+1), v8)
 		*memmap.PtrUint32(0x5D4594, 1047916) = 0
 		*memmap.PtrUint32(0x5D4594, 1049480) = 0
 	}
@@ -946,7 +946,7 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		C.nox_go_set_all_45F9B0_286(v47)
 	}
 
-	v72, freeV72 := alloc.Malloc(32)
+	v72, freeV72 := alloc.New([32]byte{})
 	defer freeV72()
 	fmtNug, freeFN := alloc.CString("QuickBarNugget%d")
 	defer freeFN()
@@ -965,18 +965,18 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		for k := uintptr(0); k < 5; k++ {
 			v53 := C.nox_window_new(nil, 1160, C.int(v51), C.int(v52), 30, 10, nil)
 			if plCls != 0 {
-				nox_go_sprintf_nugget_286((*C.char)(v72), (*C.char)(unsafe.Pointer(fmtNug)), C.int(v0+1))
-				v54 := C.nox_xxx_gLoadImg_42F970((*C.char)(v72))
+				nox_go_sprintf_nugget_286((*C.char)(unsafe.Pointer(&v72[0])), (*C.char)(unsafe.Pointer(fmtNug)), C.int(v0+1))
+				v54 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v72[0])))
 				C.nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(v53))), C.int(uintptr(unsafe.Pointer(v54))))
-				slen := uintptr(C.strlen((*C.char)(v72)))
-				wr286U32(uintptr(v72), slen, *memmap.PtrUint32(0x587000, 134996))
-				v55 := C.nox_xxx_gLoadImg_42F970((*C.char)(v72))
+				slen := uintptr(C.strlen((*C.char)(unsafe.Pointer(&v72[0]))))
+				wr286U32(uintptr(unsafe.Pointer(v72)), slen, *memmap.PtrUint32(0x587000, 134996))
+				v55 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v72[0])))
 				C.nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(v53))), C.int(uintptr(unsafe.Pointer(v55))))
 			} else {
-				nox_go_sprintf_nugget_286((*C.char)(v72), (*C.char)(unsafe.Pointer(fmtWarNug)), C.int(v0+1))
-				v56 := C.nox_xxx_gLoadImg_42F970((*C.char)(v72))
+				nox_go_sprintf_nugget_286((*C.char)(unsafe.Pointer(&v72[0])), (*C.char)(unsafe.Pointer(fmtWarNug)), C.int(v0+1))
+				v56 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v72[0])))
 				C.nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(v53))), C.int(uintptr(unsafe.Pointer(v56))))
-				v57 := C.nox_xxx_gLoadImg_42F970((*C.char)(v72))
+				v57 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v72[0])))
 				C.nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(v53))), C.int(uintptr(unsafe.Pointer(v57))))
 			}
 			C.nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(v53))), C.int(-70-v65), -23)
@@ -1051,16 +1051,16 @@ func sub_45F9B0(a1 *C.uint32_t) C.int {
 		C.nox_window_get_size(w, &v7, &v9)
 		v5 := int32(rd286U8(uintptr(C.nox_xxx_aClosewoodengat_587000_133480), 200)) + 1
 		v2 := loadStr286("SpellSet", `C:\NoxPost\src\Client\Gui\guispell.c`, 1276)
-		v11, freeV11 := alloc.Malloc(64)
+		v11, freeV11 := alloc.New([32]uint16{})
 		defer freeV11()
-		nox_go_swprintf_fmt_int_286((*C.wchar2_t)(v11), v2, C.int(v5))
-		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(v11), &v8, &v10, 0)
+		nox_go_swprintf_fmt_int_286((*C.wchar2_t)(unsafe.Pointer(&v11[0])), v2, C.int(v5))
+		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v11[0])), &v8, &v10, 0)
 		y := int32(yTopu) - int32(C.nox_xxx_guiFontHeightMB_43F320(nil)) +
 			int32(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1049684))))) + 1
 		x := int32(v6u) + (int32(v7)-int32(v8))/2
 		C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 		C.nox_xxx_drawSetColor_4343E0(C.int(*memmap.PtrInt32(0x852978, 4)))
-		C.nox_draw_drawStringHL_43F730(nil, (*C.wchar2_t)(v11), C.int(x), C.int(y))
+		C.nox_draw_drawStringHL_43F730(nil, (*C.wchar2_t)(unsafe.Pointer(&v11[0])), C.int(x), C.int(y))
 	}
 	return 1
 }
@@ -1074,14 +1074,14 @@ func nox_xxx_quickbarDraw_45FAC0(a1 *C.uint32_t) C.int {
 	C.nox_window_get_size(w, &v5, &v8)
 	v4 := int32(*memmap.PtrUint8(0x5D4594, 1048140)) + 1
 	v2 := loadStr286("TrapSet", `C:\NoxPost\src\Client\Gui\guispell.c`, 1299)
-	v9, freeV9 := alloc.Malloc(64)
+	v9, freeV9 := alloc.New([32]uint16{})
 	defer freeV9()
-	nox_go_swprintf_fmt_int_286((*C.wchar2_t)(v9), v2, C.int(v4))
-	C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(v9), &v6, nil, 0)
+	nox_go_swprintf_fmt_int_286((*C.wchar2_t)(unsafe.Pointer(&v9[0])), v2, C.int(v4))
+	C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v9[0])), &v6, nil, 0)
 	x := int32(xLeftu) + (int32(v5)-int32(v6))/2
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 	C.nox_xxx_drawSetColor_4343E0(C.int(*memmap.PtrInt32(0x852978, 4)))
-	C.nox_draw_drawStringHL_43F730(nil, (*C.wchar2_t)(v9), C.int(x), C.int(v7u))
+	C.nox_draw_drawStringHL_43F730(nil, (*C.wchar2_t)(unsafe.Pointer(&v9[0])), C.int(x), C.int(v7u))
 	return 1
 }
 

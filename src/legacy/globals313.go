@@ -702,7 +702,7 @@ func nox_gui_newSlider_4B4EE0(a1 C.int, a2 C.int, a3 C.int, a4 C.int, a5 C.int, 
 			v12 = float64(a6-10) / float64(int32(a8d.max-v11))
 		}
 		a8d.scale = C.float(v12)
-		v13 := (*C.nox_slider_data)(C.calloc(1, C.sizeof_nox_slider_data))
+		v13 := nativeAlloc[C.nox_slider_data]()
 		v13.min = a8d.min
 		v13.max = a8d.max
 		v13.scale = a8d.scale

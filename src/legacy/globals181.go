@@ -51,7 +51,7 @@ func nox_xxx_protect_56FC50(a1 C.int, object *nox_object_t) C.int {
 //export sub_579E70
 func sub_579E70() *C.nox_waypoint_t {
 	// A new waypoint (of the flag 0x1000000), or nil.
-	p := (*C.nox_waypoint_t)(C.calloc(1, C.sizeof_nox_waypoint_t))
+	p := nativeAlloc[C.nox_waypoint_t]()
 	if p != nil {
 		p.flags |= 0x1000000
 	}
@@ -107,7 +107,7 @@ func sub_421230() *C.uchar {
 	v1 := memmap.PtrOff(0x5D4594, uintptr(552228+140*v0))
 	stU32(v1, 0, 0)
 	if nox_common_gameFlags_check_40A5C0(0x200000) {
-		v2 := (*C.nox_polygon_scripts_t)(C.calloc(1, C.sizeof_nox_polygon_scripts_t))
+		v2 := nativeAlloc[C.nox_polygon_scripts_t]()
 		stU32(v1, 0, uint32(uintptr(unsafe.Pointer(v2))))
 		if v2 == nil {
 			C.free(v1)

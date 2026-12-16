@@ -1350,24 +1350,11 @@ func nox_xxx_startShopDialog_548DE0(player, npc *server.Object, snd sound.ID, st
 	pud := player.UpdateDataPlayer()
 	pud.DialogWith = npc
 
-	buf, free := alloc.Make([]byte{}, 135)
+	msg, free := alloc.New(dialogPacket{})
 	defer free()
-	buf[0] = byte(netmsg.MSG_DIALOG)
-	buf[1] = 3
-	copy(buf[2:34], str)
-	v7 := legacy.Sub_4E39F0_obj_db(npc)
-	alloc.StrCopy16B(buf[34:96], v7)
-	buf[96] = 0
-	buf[97] = 0
-	binary.LittleEndian.PutUint32(buf[98:], uint32(snd))
-	if pname := tud.DialogPortrait(); pname != "" {
-		copy(buf[102:134], pname)
-	} else {
-		copy(buf[102:134], "ShopKeeperPic")
-	}
-	buf[134] = tud.DialogFlags
+	msg.init(string(str), legacy.Sub_4E39F0_obj_db(npc), uint32(snd), tud.DialogPortrait(), tud.DialogFlags)
 	pl := player.ControllingPlayer()
-	s.NetSendPacketXxx0(pl.Index(), buf[:135], 0, 1)
+	s.NetSendPacketXxx0(pl.Index(), msg.bytes(), 0, 1)
 	legacy.Nox_xxx_unitFreeze_4E79C0(player, 0)
 }
 

@@ -13,12 +13,6 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
-// These nodes outlive the parser and are freed by the legacy map generator.
-func mapGenAlloc[T any]() *T {
-	var node T
-	return (*T)(C.calloc(1, C.size_t(unsafe.Sizeof(node))))
-}
-
 // Direct reads into names leave the shared directive buffer untouched.
 type themeReader struct {
 	file *C.FILE
@@ -71,7 +65,7 @@ func nox_xxx_gen_520380(f *C.FILE) *C.nox_mapgen_contains_t {
 	remaining, stars := C.int(100), C.int(0)
 alternatives:
 	for r.read() {
-		alt := mapGenAlloc[C.nox_mapgen_contains_t]()
+		alt := nativeAlloc[C.nox_mapgen_contains_t]()
 		if alt == nil {
 			break
 		}
@@ -137,7 +131,7 @@ func nox_xxx_gen_5205B0(f *C.FILE) *C.nox_mapgen_foreach_t {
 	if !r.read() || r.token() != "CONTAINS" {
 		return nil
 	}
-	each := mapGenAlloc[C.nox_mapgen_foreach_t]()
+	each := nativeAlloc[C.nox_mapgen_foreach_t]()
 	if each == nil {
 		return nil
 	}
@@ -160,7 +154,7 @@ func nox_xxx_genDecorReadDecorSet_51FFA0(d *C.nox_mapgen_decor_t, f *C.FILE) C.i
 	if !r.read() {
 		return 0
 	}
-	set := mapGenAlloc[C.nox_mapgen_decorSet_t]()
+	set := nativeAlloc[C.nox_mapgen_decorSet_t]()
 	if set == nil {
 		return 0
 	}
@@ -221,7 +215,7 @@ func (r themeReader) decorItems(set *C.nox_mapgen_decorSet_t) bool {
 			if kind < 0 {
 				return false
 			}
-			item = mapGenAlloc[C.nox_mapgen_decorItem_t]()
+			item = nativeAlloc[C.nox_mapgen_decorItem_t]()
 			if item == nil {
 				return false
 			}
@@ -290,7 +284,7 @@ func nox_xxx_genDecorReadCopy_520660(theme *C.uint32_t, d *C.nox_mapgen_decor_t,
 		return 0
 	}
 	for w := src.wall_floor; w != nil; w = w.next {
-		node := mapGenAlloc[C.nox_mapgen_wallFloor_t]()
+		node := nativeAlloc[C.nox_mapgen_wallFloor_t]()
 		if node == nil {
 			return 0
 		}
@@ -305,7 +299,7 @@ func nox_xxx_genDecorReadCopy_520660(theme *C.uint32_t, d *C.nox_mapgen_decor_t,
 		link = &(*link).next
 	}
 	for s := src.decor_sets; s != nil; s = s.next {
-		node := mapGenAlloc[C.nox_mapgen_decorSet_t]()
+		node := nativeAlloc[C.nox_mapgen_decorSet_t]()
 		if node == nil {
 			return 0
 		}
@@ -432,7 +426,7 @@ func sub_520CE0(theme C.int, f *C.FILE) *C.nox_mapgen_prefab_t {
 	if !r.read() {
 		return nil
 	}
-	p := mapGenAlloc[C.nox_mapgen_prefab_t]()
+	p := nativeAlloc[C.nox_mapgen_prefab_t]()
 	if p == nil {
 		return nil
 	}

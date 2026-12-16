@@ -253,11 +253,9 @@ func sub_478730(a1 *C.int) {
 //export nox_client_tradeXxxBuyAccept_478880
 func nox_client_tradeXxxBuyAccept_478880(a1 C.int, a2 C.short) {
 	if C.sub_467B00(a1, 1) != 0 {
-		buf, freeBuf := alloc.Malloc(4)
-		p := uintptr(buf)
-		*(*uint16)(unsafe.Pointer(p)) = 5833
-		*(*uint16)(unsafe.Pointer(p + 2)) = uint16(a2)
-		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(buf), 4)
+		pkt, freeBuf := alloc.New(tradeRequest{})
+		*pkt = tradeRequest{Op: 0xc9, Action: 22, Item: uint16(a2)}
+		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(unsafe.Pointer(pkt)), 4)
 		freeBuf()
 	} else {
 		C.nox_xxx_clientPlaySoundSpecial_452D80(925, 100)
@@ -271,13 +269,9 @@ func nox_client_tradeXxxBuyAccept_478880(a1 C.int, a2 C.short) {
 //export sub_4788F0
 func sub_4788F0(a1, a2 C.int) {
 	if C.sub_467B00(a1, a2) != 0 {
-		buf, freeBuf := alloc.Malloc(8)
-		p := uintptr(buf)
-		*(*uint8)(unsafe.Pointer(p)) = 0xC9 // -55
-		*(*uint8)(unsafe.Pointer(p + 1)) = 23
-		*(*uint16)(unsafe.Pointer(p + 2)) = uint16(a1)
-		*(*uint8)(unsafe.Pointer(p + 4)) = uint8(a2)
-		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(buf), 5)
+		pkt, freeBuf := alloc.New(tradeQuantity{})
+		*pkt = tradeQuantity{tradeRequest: tradeRequest{Op: 0xc9, Action: 23, Item: uint16(a1)}, Quantity: byte(a2)}
+		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(unsafe.Pointer(pkt)), 5)
 		freeBuf()
 	} else {
 		C.nox_xxx_clientPlaySoundSpecial_452D80(925, 100)

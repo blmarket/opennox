@@ -94,18 +94,17 @@ func sub_487590(a1 *C.nox_audio_channel_t, a2 unsafe.Pointer) C.int {
 //export sub_487D00
 func sub_487D00(a1 *C.uint32_t) C.int {
 	// The size of a sample: unsigned, then shifted as an int.
-	f := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 6)
-	res := int32(f[2] * f[3] * f[4])
-	f[5] = uint32(res)
-	if f[1] == 1 {
+	f := (*AudioFormat)(unsafe.Pointer(a1))
+	res := int32(f.SampleRate * f.Channels * f.BytesPerSample)
+	if f.Compression == 1 {
 		res >>= 2
-		f[5] = uint32(res)
 	}
+	f.BytesPerSecond = uint32(res)
 	return C.int(res)
 }
 
 //export sub_487D60
 func sub_487D60(a1 C.int) C.int {
-	stU32(intPtr(a1), 20, 0)
+	(*AudioFormat)(intPtr(a1)).BytesPerSecond = 0
 	return a1
 }

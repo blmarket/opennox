@@ -37,10 +37,15 @@ type number interface {
 		~uintptr
 }
 
-// New is an analog of builtin new that allocates on C heap.
-// Since passing types as parameters is not supported, the first argument must be a value, instead of a type.
-func New[T comparable](zero T) (*T, func()) {
-	ptr, free := Malloc(unsafe.Sizeof(zero))
+// New allocates zeroed C memory. Its argument supplies only the type.
+func New[T comparable](_ T) (*T, func()) {
+	return NewT[T]()
+}
+
+// NewT is like New without passing a potentially large array by value.
+func NewT[T comparable]() (*T, func()) {
+	var typ *T
+	ptr, free := Malloc(unsafe.Sizeof(*typ))
 	return (*T)(ptr), free
 }
 

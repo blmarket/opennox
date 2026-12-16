@@ -61,7 +61,7 @@ func nox_xxx_parseSoundSetBin_424170(a1 *C.char) C.int {
 		return nox_xxx_parseString_409470(v2, (*C.uint8_t)(unsafe.Pointer(&b[0]))) != 0
 	}
 	for word(&v6) {
-		v3 := (*C.nox_monster_soundset_t)(C.calloc(1, C.sizeof_nox_monster_soundset_t))
+		v3 := nativeAlloc[C.nox_monster_soundset_t]()
 		v3.next = (*C.nox_monster_soundset_t)(intPtr(C.int(C.dword_5d4594_588120)))
 		v3.field_80 = 0
 		C.dword_5d4594_588120 = C.uint32_t(uintptr(unsafe.Pointer(v3)))

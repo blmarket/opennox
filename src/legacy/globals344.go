@@ -137,10 +137,10 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 		v7 := ldPtr(p2, 748)
 		v8 := int32(C.sub_4ECBD0(a2))
 		v14 := ldU8(p2, 52)
-		v13, freeV13 := alloc.Make([]byte{}, 10)
-		stU32(unsafe.Pointer(&v13[0]), 2, ldU32(p1, 36))
-		stU32(unsafe.Pointer(&v13[0]), 6, uint32(v8))
-		C.nox_xxx_netInformTextMsg2_4DA180(7, (*C.uint8_t)(unsafe.Pointer(&v13[0])))
+		v13, freeV13 := alloc.New(teamNotice{})
+		v13.Unit.set(ldU32(p1, 36))
+		v13.Team.set(uint32(v8))
+		C.nox_xxx_netInformTextMsg2_4DA180(7, (*C.uint8_t)(unsafe.Pointer(v13)))
 		freeV13()
 		C.nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
 		stU32(v7, 8, s.Frame())
@@ -242,14 +242,14 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 	}
 	C.nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(p2))
 	C.nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), 30)
-	v11, freeV11 := alloc.Make([]byte{}, 10)
-	stU32(unsafe.Pointer(&v11[0]), 2, ldU32(p1, 36))
+	v11, freeV11 := alloc.New(teamNotice{})
+	v11.Unit.set(ldU32(p1, 36))
 	if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p1, 48)))) != 0 {
-		stU32(unsafe.Pointer(&v11[0]), 6, uint32(ldU8(p1, 52)))
+		v11.Team.set(uint32(ldU8(p1, 52)))
 	} else {
-		stU32(unsafe.Pointer(&v11[0]), 6, 0)
+		v11.Team.set(0)
 	}
-	C.nox_xxx_netInformTextMsg2_4DA180(11, (*C.uint8_t)(unsafe.Pointer(&v11[0])))
+	C.nox_xxx_netInformTextMsg2_4DA180(11, (*C.uint8_t)(unsafe.Pointer(v11)))
 	freeV11()
 	C.nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
 	return 1

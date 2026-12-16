@@ -81,23 +81,23 @@ func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 	if ldU32(p2, 16)&0x8000 != 0 {
 		return
 	}
-	v21, freeV21 := alloc.Make([]uint32{}, 9)
+	v21, freeV21 := alloc.New(attackData{})
 	defer freeV21()
-	v21[4] = ldU32(p1, 56)
-	v21[5] = ldU32(p1, 60)
-	v21[7] = uint32(a1)
-	v21[0] = math.Float32bits(float32(C.nox_xxx_calcBoltDamage_4EF1E0(v5, C.int(uintptr(v3)))))
-	v21[1] = 11
-	v21[2] = ldU32(p1, 176)
+	v21.Position.X = ldF32(p1, 56)
+	v21.Position.Y = ldF32(p1, 60)
+	v21.Item = uint32(a1)
+	v21.Damage = float32(C.nox_xxx_calcBoltDamage_4EF1E0(v5, C.int(uintptr(v3))))
+	v21.DamageType = 11
+	v21.Reach = ldF32(p1, 176)
 	v12 := ldU32(v22, 4)
-	v21[3] = v12
-	v21[6] = 0
-	C.nox_xxx_itemApplyAttackEffect_538840(a1, C.int(v12), C.int(uintptr(unsafe.Pointer(&v21[0]))))
+	v21.Attacker = v12
+	v21.Flags = 0
+	C.nox_xxx_itemApplyAttackEffect_538840(a1, C.int(v12), C.int(uintptr(unsafe.Pointer(v21))))
 	if ldU32(p1, 508) != uint32(a2) {
-		C.nox_xxx_playerPreAttackEffects_538290(a2, C.int(ldU32(v22, 4)), a1, C.int(uintptr(unsafe.Pointer(&v21[0]))))
+		C.nox_xxx_playerPreAttackEffects_538290(a2, C.int(ldU32(v22, 4)), a1, C.int(uintptr(unsafe.Pointer(v21))))
 	}
-	v20 := C.int(v21[1] & 0xFF)
-	v18 := C.int(int64(float64(math.Float32frombits(v21[0])) + math.Float64frombits(uint64(C.qword_581450_9544))))
+	v20 := C.int(v21.DamageType)
+	v18 := C.int(int64(float64(v21.Damage) + math.Float64frombits(uint64(C.qword_581450_9544))))
 	v13 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
 	v14 := int8(C.g343_call_i5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v13))), a1, v18, v20))
 	if uint32(ldU16(p1, 4)) == memmap.Uint32(0x5D4594, 1568000) {

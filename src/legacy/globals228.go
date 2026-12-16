@@ -92,9 +92,9 @@ func sub_502A50(a1 *C.char) C.int {
 	// string (of the byte at 1599608) of none: 0.
 	sub_502DF0()
 	if a1 != nil {
-		C.strncpy((*C.char)(C.dword_5d4594_1599588), a1, 0x7FF)
+		C.strncpy((*C.char)(C.dword_5d4594_1599588), a1, C.size_t(len(mapPathBuffer{})-1))
 		return 1
 	}
-	*(*uint8)(C.dword_5d4594_1599588) = memmap.Uint8(0x5D4594, 1599608)
+	(*mapPathBuffer)(C.dword_5d4594_1599588)[0] = memmap.Uint8(0x5D4594, 1599608)
 	return 0
 }

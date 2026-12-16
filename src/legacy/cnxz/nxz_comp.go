@@ -19,25 +19,28 @@ type compressor struct {
 // newCompressor is nxz_compress_new.
 func newCompressor() compressor {
 	s, _ := alloc.New(nxzCompress{})
-	s.window, _ = alloc.Calloc(1, nxzWindow)
-	*posPtr(s) = 0
-	// sub_57DF00
-	newCounts(&s.enc.counts)
-	s.enc.countdown = 4096
-	p, _ := alloc.Calloc(1, unsafe.Sizeof(nxzTable6))
-	setCptr(&s.enc.table, p)
-	memcpy(p, unsafe.Pointer(&nxzTable6[0]), int32(unsafe.Sizeof(nxzTable6)))
-	s.hash, _ = alloc.Calloc(1, nxzWindow)
-	for i := int32(0); i < nxzWindow/2; i++ {
-		*at16(s.hash, i) = 0xFFFF
+	s.window, _ = alloc.New(nxzHistory{})
+	s.enc = newEncTable()
+	s.hash, _ = alloc.New(nxzHashes{})
+	for i := range s.hash {
+		s.hash[i] = 0xffff
 	}
 	return compressor{s: s}
 }
 
-// posPtr is the position in the window (pos), which the C code keeps in a pointer field. It counts
-// all bytes of the stream; the window position is its low 16 bits.
-func posPtr(s *nxzCompress) *uint32 {
-	return (*uint32)(unsafe.Pointer(&s.pos))
+func newEncTable() nxzEncTable {
+	t := nxzEncTable{countdown: 4096}
+	t.counts, _ = alloc.New(nxzCounts{})
+	t.table, _ = alloc.New(nxzCodes{})
+	for i, v := range nxzTable6 {
+		t.table[i] = nxzCode{length: uint16(v), bits: uint16(v >> 16)}
+	}
+	return t
+}
+
+func (t *nxzEncTable) free() {
+	alloc.Free(t.table)
+	alloc.Free(t.counts)
 }
 
 // free is nxz_compress_free.
@@ -46,10 +49,9 @@ func (c compressor) free() {
 		return
 	}
 	// sub57D150, sub57DF70
-	alloc.FreePtr(c.s.hash)
-	alloc.FreePtr(cptr(&c.s.enc.table))
-	freeCounts(&c.s.enc.counts)
-	alloc.FreePtr(c.s.window)
+	alloc.Free(c.s.hash)
+	c.s.enc.free()
+	alloc.Free(c.s.window)
 	alloc.Free(c.s)
 }
 
@@ -59,7 +61,7 @@ func (c compressor) free() {
 // The groups are chosen so that they have about the same counts.
 func rebuildEncTable(t *nxzEncTable, groups *[16]int32) {
 	var ent [nxzSymbols]uint32
-	total := countSymbols(cptr(&t.counts), &ent)
+	total := countSymbols(t.counts, &ent)
 	count := func(i int32) int32 {
 		return int32(int16(ent[i] >> 16))
 	}
@@ -148,15 +150,15 @@ func rebuildEncTable(t *nxzEncTable, groups *[16]int32) {
 	insert(15, second)
 
 	// The codes.
-	table := cptr(&t.table)
+	table := t.table
 	sym := int32(0)
 	for g := int32(0); g < 16; g++ {
 		bits := groups[g]
 		size := int32(1) << bits
 		for i := int32(0); i < min(size, nxzSymbols-sym); i++ {
 			s := int32(int16(ent[sym+i]))
-			*at16(table, 2*s) = uint16(bits + 4)
-			*at16(table, 2*s+1) = uint16(i | g<<bits)
+			table[s].length = uint16(bits + 4)
+			table[s].bits = uint16(i | g<<bits)
 		}
 		sym += size
 	}
@@ -197,13 +199,13 @@ func (e *encoder) count(sym int32) {
 	if int32(e.t.countdown) <= 0 {
 		e.rebuild()
 	}
-	*at16(cptr(&e.t.counts), sym)++
+	e.t.counts[sym]++
 }
 
 // code is the length and the bits of the code of the symbol sym.
 func (e *encoder) code(sym int32) (int32, uint32) {
-	table := cptr(&e.t.table)
-	return int32(int16(*at16(table, 2*sym))), uint32(*at16(table, 2*sym+1))
+	table := e.t.table
+	return int32(int16(table[sym].length)), uint32(table[sym].bits)
 }
 
 // symbol writes the symbol sym (sub_57E3F0 for one byte).
@@ -216,7 +218,7 @@ func (e *encoder) symbol(sym int32) {
 // groups (sub_57E2C0).
 func (e *encoder) rebuild() {
 	e.t.countdown = 1
-	*at16(cptr(&e.t.counts), 272)++
+	e.t.counts[272]++
 	e.put(e.code(272))
 	var groups [16]int32
 	rebuildEncTable(e.t, &groups)
@@ -308,7 +310,7 @@ func (c compressor) compress(dst, src []byte) int {
 	in := unsafe.Pointer(unsafe.SliceData(src))
 	window := s.window
 	hashes := s.hash
-	pos := posPtr(s)
+	pos := &s.pos
 	end := int32(len(src))
 	// in[at:] is the data left.
 	at := int32(0)
@@ -320,7 +322,7 @@ func (c compressor) compress(dst, src []byte) int {
 	rehash := func(i, n int32, p uint32) {
 		h = roll(h, *at8(in, at+i-1), *at8(in, at+i+4))
 		for k := int32(0); k < n; k++ {
-			*at16(hashes, slot(h)) = uint16(p + uint32(k))
+			hashes[slot(h)] = uint16(p + uint32(k))
 			h = roll(h, *at8(in, at+i+k), *at8(in, at+i+k+5))
 		}
 	}
@@ -352,9 +354,9 @@ func (c compressor) compress(dst, src []byte) int {
 			length := int32(0)
 			backward := false
 			sl := slot(h)
-			from := *at16(hashes, sl)
+			from := hashes[sl]
 			cur := uint16(*pos)
-			*at16(hashes, sl) = cur
+			hashes[sl] = cur
 			if from != 0xFFFF && from != cur {
 				length, backward, from, cur = c.findMatch(in, at, &i, left, from, cur, &h)
 			}
@@ -383,7 +385,7 @@ func (c compressor) compress(dst, src []byte) int {
 			b := *at8(in, at+i)
 			h = roll(h, b, *at8(in, at+i+5))
 			i++
-			*at8(window, int32(uint16(*pos))) = b
+			window[uint16(*pos)] = b
 			*pos++
 		}
 		if matched {
@@ -417,12 +419,12 @@ func (c compressor) compress(dst, src []byte) int {
 func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32, from, cur uint16, h *uint32) (int32, bool, uint16, uint16) {
 	s := c.s
 	window := s.window
-	pos := posPtr(s)
+	pos := &s.pos
 	p := unsafe.Add(in, at+*i)
 	limit := min(int32(cur-from), left-*i, nxzMaxMatch)
 	// Forward, in the window from its source to its end, then from its start.
 	length := int32(0)
-	for length < limit && *at8(window, int32(uint16(int32(from)+length))) == *at8(p, length) {
+	for length < limit && window[uint16(int32(from)+length)] == *at8(p, length) {
 		length++
 	}
 	if uint16(int32(from)+length) == cur {
@@ -441,7 +443,7 @@ func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32,
 	dist := int32(uint16(*pos - uint32(from)))
 	back := min(nxzMaxMatch-length, *i, dist-length, nxzWindow-dist)
 	k := int32(0)
-	for k < back && *at8(window, int32(uint16(int32(from)-1-k))) == *at8(p, -1-k) {
+	for k < back && window[uint16(int32(from)-1-k)] == *at8(p, -1-k) {
 		k++
 	}
 	if k <= 0 {
@@ -459,19 +461,13 @@ func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32,
 // symbols. It returns the code lengths of the 16 symbol groups and the code (length and bits) of
 // each symbol, and halves the counts. Counts must be below 0x8000, as they are in a stream.
 func encTable(counts *[274]uint16) (groups [16]int32, codes [274][2]uint16) {
-	var t nxzEncTable
-	newCounts(&t.counts)
-	p, _ := alloc.Calloc(1, unsafe.Sizeof(nxzTable6))
-	setCptr(&t.table, p)
-	memcpy(p, unsafe.Pointer(&nxzTable6[0]), int32(unsafe.Sizeof(nxzTable6)))
-	defer func() {
-		alloc.FreePtr(cptr(&t.table))
-		freeCounts(&t.counts)
-	}()
-	cnt := unsafe.Slice((*uint16)(cptr(&t.counts)), len(counts))
-	copy(cnt, counts[:])
+	t := newEncTable()
+	defer t.free()
+	*t.counts = *counts
 	rebuildEncTable(&t, &groups)
-	copy(counts[:], cnt)
-	copy(codes[:], unsafe.Slice((*[2]uint16)(cptr(&t.table)), len(codes)))
+	*counts = *t.counts
+	for i, v := range t.table {
+		codes[i] = [2]uint16{v.length, v.bits}
+	}
 	return groups, codes
 }

@@ -207,30 +207,32 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 
 //export nox_things_cond_animate_draw_parse
 func nox_things_cond_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *C.char) C.bool {
-	// The conditional animated draw of the thing obj (of its data at 92 of 56 bytes: of its count
-	// of the animations of a byte, and of their counts of the images at 24, durations of the
-	// frames at 29, kinds of names read to attr_value at 36, and images at 4, of their names read
-	// to attr_value too, of the byte at 830836 of 0x5D4594 at its first byte before each). The
-	// fields are of the offsets of the animations, as of the C code (of its arrays of 5, of no
-	// bounds). Its result is 1, or 0 of no images allocated.
-	p := C.calloc(1, C.sizeof_nox_thing_cond_animate_draw_t)
-	stU32(p, 0, 16)
+	// Each animation owns a separate image table.
 	v23 := int(nox_memfile_read_u8(f))
+	if v23 > len(C.nox_thing_cond_animate_draw_t{}.images) {
+		return false
+	}
+	p := nativeAlloc[C.nox_thing_cond_animate_draw_t]()
+	p.size = 16
 	// (The type keeps its value of the images before, as the variable of the stack of the C code.)
 	var typ C.char
 	for i := 0; i < v23; i++ {
-		stU8(p, 24+i, uint8(nox_memfile_read_u8(f)))
-		stU8(p, 29+i, uint8(nox_memfile_read_u8(f)))
+		p.count[i] = nox_memfile_read_u8(f)
+		p.frame_dur[i] = nox_memfile_read_u8(f)
 		v26 := nox_memfile_read_u8(f)
 		nox_memfile_read(unsafe.Pointer(attr_value), 1, C.int(v26), f)
 		endCStr(attr_value, int(v26))
-		stU32(p, 36+4*i, uint32(get_animation_kind_id_44B4C0(attr_value)))
-		v14 := C.calloc(C.size_t(ldU8(p, 24+i)), 4)
-		stU32(p, 4+4*i, uint32(uintptr(v14)))
-		if v14 == nil {
+		p.kind[i] = C.uint32_t(get_animation_kind_id_44B4C0(attr_value))
+		p.images[i] = (**C.nox_video_bag_image_t)(C.calloc(C.size_t(p.count[i]), C.size_t(unsafe.Sizeof(*p.images[i]))))
+		if p.images[i] == nil {
+			for _, images := range p.images[:i] {
+				C.free(unsafe.Pointer(images))
+			}
+			C.free(unsafe.Pointer(p))
 			return false
 		}
-		for v28 := 0; v28 < int(ldU8(p, 24+i)); v28++ {
+		images := unsafe.Slice(p.images[i], p.count[i])
+		for v28 := range images {
 			v16 := nox_memfile_read_u32(f)
 			*attr_value = C.char(memmap.Uint8(0x5D4594, 830836))
 			if v16 == 0xFFFFFFFF {
@@ -239,12 +241,11 @@ func nox_things_cond_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_val
 				nox_memfile_read(unsafe.Pointer(attr_value), 1, C.int(v27), f)
 				endCStr(attr_value, int(v27))
 			}
-			stImageAt(ldPtr(p, 4+4*i), v28, nox_xxx_readImgMB_42FAA0(C.int(v16), typ, attr_value))
+			images[v28] = nox_xxx_readImgMB_42FAA0(C.int(v16), typ, attr_value)
 		}
 	}
-	o := unsafe.Pointer(obj)
-	stU32(o, 92, uint32(uintptr(p)))
-	stU32(o, 88, uint32(uintptr(unsafe.Pointer(C.nox_thing_cond_animate_draw))))
+	obj.field_5c = unsafe.Pointer(p)
+	obj.draw_func = (*[0]byte)(C.nox_thing_cond_animate_draw)
 	obj.field_60 = 0
 	return true
 }

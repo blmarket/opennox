@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that set the modifiers of items (of their init data, for weapons, armor and team
@@ -24,16 +25,10 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *C.int) *C.int {
 	// persisted ones. Its result is the last value of the C code, of the end of the modifiers or
 	// the updates, or the type of the team bases.
 	p := unsafe.Pointer(a1p)
-	m := unsafe.Pointer(a2)
+	m := (*server.ModifierInitData)(unsafe.Pointer(a2))
 	if ldU32(p, 8)&0x1000 == 0 || ldU32(p, 12)&0x47F0000 == 0 {
-		set := false
-		for i := 0; i < 4; i++ {
-			if ldU32(m, 4*i) != 0 {
-				set = true
-			}
-		}
-		if !set {
-			return (*C.int)(unsafe.Add(m, 16))
+		if !m.HasModifiers() {
+			return (*C.int)(unsafe.Pointer(&m.Field16))
 		}
 	}
 	id := memmap.Uint32(0x5D4594, 1564960)
@@ -45,7 +40,7 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *C.int) *C.int {
 		return (*C.int)(intPtr(C.int(id)))
 	}
 	nox_xxx_unitNeedSync_4E44F0(a1p)
-	C.memcpy(ldPtr(p, 692), m, 20)
+	*(*server.ModifierInitData)(ldPtr(p, 692)) = *m
 	if ldU32(p, 8)&0x20400004 == 0 {
 		return sub_4E4500(a1p, 0x2000000, 512, C.int(sub_4E4C90(a1p, 0x200)))
 	}

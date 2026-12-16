@@ -2,6 +2,7 @@ package legacy
 
 /*
 #include "defs.h"
+#include <string.h>
 extern uint32_t dword_5d4594_1307716;
 extern uint32_t dword_5d4594_1319056;
 extern uint32_t dword_5d4594_1320964;
@@ -163,7 +164,8 @@ func sub_5029F0(a1 C.int) C.int {
 	if a1 < 0 || int32(a1) > int32(C.dword_5d4594_1599596) {
 		return 0
 	}
-	return C.int(C.dword_5d4594_1599576) + 76*a1
+	// The legacy API also accepts the address just past the final entry.
+	return C.int(C.dword_5d4594_1599576) + C.int(unsafe.Sizeof(prefabEntries()[0]))*a1
 }
 
 //export sub_502A20
@@ -171,20 +173,12 @@ func sub_502A20() C.int { return C.int(C.dword_5d4594_1599596) }
 
 //export sub_502AB0
 func sub_502AB0(a1 *C.char) C.int {
-	dst := C.dword_5d4594_1599592
+	dst := (*mapPathBuffer)(C.dword_5d4594_1599592)
 	if a1 == nil {
-		stU8(dst, 0, memmap.Uint8(0x5D4594, 1599612))
+		dst[0] = memmap.Uint8(0x5D4594, 1599612)
 		return 0
 	}
-	// strncpy of 0x7FF bytes: the string, then zeros.
-	src := unsafe.Pointer(a1)
-	i := 0
-	for ; i < 0x7FF && ldU8(src, i) != 0; i++ {
-		stU8(dst, i, ldU8(src, i))
-	}
-	for ; i < 0x7FF; i++ {
-		stU8(dst, i, 0)
-	}
+	C.strncpy((*C.char)(unsafe.Pointer(&dst[0])), a1, C.size_t(len(dst)-1))
 	return 1
 }
 

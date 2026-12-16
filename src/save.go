@@ -142,10 +142,10 @@ func nox_client_countPlayerFiles(flag byte) (int, error) {
 
 func sub_41A000_check0(path string) byte {
 	path = ifs.Denormalize(path)
-	save, freeSave := alloc.Make([]byte{}, 1280)
+	save, freeSave := alloc.New(server.SaveGameInfo{})
 	defer freeSave()
-	legacy.Sub_41A000(path, (*server.SaveGameInfo)(unsafe.Pointer(&save[0])))
-	return save[0]
+	legacy.Sub_41A000(path, save)
+	return byte(save.Flags)
 }
 
 func clientSavePlayerChar(path string, data []byte) int {

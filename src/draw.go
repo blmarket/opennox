@@ -65,7 +65,7 @@ type clientTileData struct {
 
 	nox_arr2_853BC0  [lightGridW][lightGridH]noxrender.RGB
 	nox_arr_84EB20   [lightGridW]nox_arr_84EB20_t
-	lightsOutBuf     []uint32
+	lightsOutBuf     *tileLights
 	nox_light_8529A0 [512]int
 }
 
@@ -336,9 +336,27 @@ const (
 	lightMinIntensity = 1.0
 )
 
+type tileLights struct {
+	Default, Interpolated [3]uint32
+}
+
+func newTileLights() *tileLights {
+	p, _ := alloc.New(tileLights{})
+	p.Default = [3]uint32{255, 255, 255}
+	return p
+}
+
+// The legacy fallback exposes both RGB triples in one contiguous buffer.
+func (p *tileLights) fallback() []uint32 {
+	if p == nil {
+		return nil
+	}
+	return unsafe.Slice(&p.Default[0], len(p.Default)+len(p.Interpolated))
+}
+
 func (c *Client) Sub469920(p image.Point) []uint32 {
 	if noxflags.HasEngine(noxflags.EngineNoSoftLights) {
-		return c.tiles.lightsOutBuf
+		return c.tiles.lightsOutBuf.fallback()
 	}
 
 	x := int(int32(p.X) - int32(c.tiles.noxTilesGpx))
@@ -347,7 +365,7 @@ func (c *Client) Sub469920(p image.Point) []uint32 {
 	xd := x / lightGrid
 	yd := y / lightGrid
 	if xd < 0 || yd < 0 || xd+1 >= lightGridW || yd+1 >= lightGridH {
-		return c.tiles.lightsOutBuf
+		return c.tiles.lightsOutBuf.fallback()
 	}
 
 	xr := x % lightGrid
@@ -373,7 +391,7 @@ func (c *Client) Sub469920(p image.Point) []uint32 {
 	res.G = cr1.G + yr*(cr2.G-cr1.G)/lightGrid
 	res.B = cr1.B + yr*(cr2.B-cr1.B)/lightGrid
 
-	dst := c.tiles.lightsOutBuf[3:]
+	dst := c.tiles.lightsOutBuf.Interpolated[:]
 	dst[0] = uint32(res.R >> 16)
 	dst[1] = uint32(res.G >> 16)
 	dst[2] = uint32(res.B >> 16)
@@ -485,10 +503,7 @@ func (c *Client) nox_xxx_tileInitBuf_430DB0(width, height int) {
 	legacy.Set_nox_video_tileBuf_end_3798844(unsafe.Add(unsafe.Pointer(&c.tiles.noxTileBuf[0]), sz))
 
 	if c.tiles.lightsOutBuf == nil {
-		c.tiles.lightsOutBuf, _ = alloc.Make([]uint32{}, 6)
-		c.tiles.lightsOutBuf[0] = 255
-		c.tiles.lightsOutBuf[1] = 255
-		c.tiles.lightsOutBuf[2] = 255
+		c.tiles.lightsOutBuf = newTileLights()
 	}
 }
 

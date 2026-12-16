@@ -41,17 +41,16 @@ func sub_4BD340(a1, a2, a3, a4 C.int) *C.nox_audio_sample_cache_t {
 	// 84 bytes (at 8), and of its list (at 12) cleared. Of none (freed) if either of its free lists
 	// fails.
 	// (As words: the value a1 at 0 is of no pointer.)
-	v4 := C.calloc(1, C.size_t(unsafe.Sizeof(C.nox_audio_sample_cache_t{})))
-	C.memset(v4, 0, C.size_t(unsafe.Sizeof(C.nox_audio_sample_cache_t{})))
-	stU32(v4, 0, uint32(a1))
-	stU32(v4, 24, uint32(a4))
-	stU32(v4, 4, uint32(uintptr(unsafe.Pointer(sub_4BD280(a2/(a4+24), a4+24)))))
-	stU32(v4, 8, uint32(uintptr(unsafe.Pointer(sub_4BD280(a3, 84)))))
-	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Add(v4, 12)))
-	if ldU32(v4, 4) != 0 && ldU32(v4, 8) != 0 {
-		return (*C.nox_audio_sample_cache_t)(v4)
+	cache := nativeAlloc[C.nox_audio_sample_cache_t]()
+	cache.field_0 = intPtr(a1)
+	cache.field_24 = C.uint32_t(a4)
+	cache.field_4 = unsafe.Pointer(sub_4BD280(a2/(a4+24), a4+24))
+	cache.field_8 = unsafe.Pointer(sub_4BD280(a3, 84))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(&cache.list)))
+	if cache.field_4 != nil && cache.field_8 != nil {
+		return cache
 	}
-	sub_4BD3C0((*C.nox_audio_sample_cache_t)(v4))
+	sub_4BD3C0(cache)
 	return nil
 }
 

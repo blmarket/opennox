@@ -2,6 +2,7 @@ package opennox
 
 import (
 	"context"
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"image"
@@ -9,7 +10,6 @@ import (
 	"net"
 	"net/netip"
 	"time"
-	"unsafe"
 
 	noxlog "github.com/opennox/libs/log"
 	"github.com/opennox/libs/noxnet"
@@ -224,12 +224,12 @@ func clientOnLobbyServer(log *slog.Logger, info *LobbyServerInfo) int {
 	} else {
 		srv.MaxPlayersVal = byte(info.Players.Max)
 	}
-	*(*uint16)(unsafe.Pointer(&srv.Field_26_1)) = info.Field_26_1
-	*(*uint16)(unsafe.Pointer(&srv.Field_26_3)) = info.Field_26_3
+	binary.LittleEndian.PutUint16(srv.Field_26_1[:], info.Field_26_1)
+	binary.LittleEndian.PutUint16(srv.Field_26_3[:], info.Field_26_3)
 	srv.SetMapName(info.Map)
 	copy(srv.Field_33_3[:], info.Field_33_3[:])
-	*(*uint32)(unsafe.Pointer(&srv.Field_38_3)) = info.Field_38_3
-	*(*uint32)(unsafe.Pointer(&srv.Field_39_3)) = info.Field_39_3
+	binary.LittleEndian.PutUint32(srv.Field_38_3[:], info.Field_38_3)
+	binary.LittleEndian.PutUint32(srv.Field_39_3[:], info.Field_39_3)
 	srv.SetFlags(noxflags.GameFlag(info.Flags))
 	srv.SetQuestLevel(info.Level)
 	srv.Field_42 = 0

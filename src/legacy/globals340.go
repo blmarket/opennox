@@ -23,12 +23,12 @@ static void g340_call_v5(uintptr_t fn, int a, int b, int c, int d, int e) {
 */
 import "C"
 import (
-	"encoding/binary"
 	"strings"
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
@@ -92,18 +92,18 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 			}
 			if v15 {
 				if a2 != 0 && idx != 31 {
-					v12, freeV12 := alloc.Make([]byte{}, 1)
-					v12[0] = 0xAA
-					ok := sendFn(unsafe.Pointer(&v12[0]), 1)
+					v12, freeV12 := alloc.New(byte(0))
+					*v12 = 0xaa
+					ok := sendFn(unsafe.Pointer(v12), 1)
 					freeV12()
 					if ok == 0 {
 						return
 					}
 				} else {
-					v18, freeV18 := alloc.Make([]byte{}, 5)
-					v18[0] = 0xAA
-					binary.LittleEndian.PutUint32(v18[1:5], s.Frame())
-					ok := sendFn(unsafe.Pointer(&v18[0]), 5)
+					v18, freeV18 := alloc.New(framePacket{})
+					v18.Op = 0xaa
+					v18.Frame.set(s.Frame())
+					ok := sendFn(unsafe.Pointer(v18), 5)
 					freeV18()
 					if ok == 0 {
 						return
@@ -443,27 +443,27 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 	a1r.field_4 = C.float(v13 - 34.0)
 	a1r.field_8 = C.float(v12 + 34.0)
 	a1r.field_C = C.float(float64(v20) + 34.0)
-	a3a, freeA3a := alloc.Make([]int32{}, 2)
+	a3a, freeA3a := alloc.New(ntype.Point32{})
 	defer freeA3a()
 	switch v11 {
 	case 0:
-		a3a[0] = v9 - 1
-		a3a[1] = v10 - 1
+		a3a.X = v9 - 1
+		a3a.Y = v10 - 1
 	case 8:
-		a3a[0] = v9 + 1
-		a3a[1] = v10 - 1
+		a3a.X = v9 + 1
+		a3a.Y = v10 - 1
 	case 16:
-		a3a[0] = v9 + 1
-		a3a[1] = v10 + 1
+		a3a.X = v9 + 1
+		a3a.Y = v10 + 1
 	case 24:
-		a3a[0] = v9 - 1
-		a3a[1] = v10 + 1
+		a3a.X = v9 - 1
+		a3a.Y = v10 + 1
 	}
 	if noxflags.HasGame(4096) {
 		sub_4E8390(a2)
 		C.sub_4D71E0(C.int(s.Frame()))
 	}
-	C.nox_xxx_getUnitsInRect_517C10(a1r, C.g340_fn_4E8340(), unsafe.Pointer(&a3a[0]))
+	C.nox_xxx_getUnitsInRect_517C10(a1r, C.g340_fn_4E8340(), unsafe.Pointer(a3a))
 	nox_xxx_aud_501960(234, (*C.nox_object_t)(p2), 0, 0)
 	pv8 := unsafe.Pointer(v8)
 	v16 := ldPtr(pv8, 492)

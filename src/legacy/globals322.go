@@ -57,6 +57,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_456BB0
@@ -100,7 +101,7 @@ func sub_456BB0(a1 C.int) {
 
 //export sub_456D00
 func sub_456D00(a1 C.int, a2 *C.wchar2_t) *C.wchar2_t {
-	v6, freeV6 := alloc.Make([]C.wchar2_t{}, 56)
+	v6, freeV6 := alloc.New([56]C.wchar2_t{})
 	defer freeV6()
 	v2 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1045684))), 10502)
 	v3 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94(v2, 16406, C.uintptr_t(uint32(a1)), 0)))))
@@ -126,7 +127,7 @@ func sub_456EA0(a1 *C.wchar2_t) C.int {
 
 //export sub_456F10
 func sub_456F10(a1 *C.wchar2_t, a2 C.int) C.int {
-	v6, freeV6 := alloc.Make([]C.wchar2_t{}, 56)
+	v6, freeV6 := alloc.New([56]C.wchar2_t{})
 	defer freeV6()
 	v2 := (*C.nox_playrlst_item_t)(unsafe.Pointer(C.nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))))
 	v3 := C.int(0)
@@ -174,7 +175,7 @@ func sub_457140(a1 C.int, a2 *C.wchar2_t) C.int {
 	if C.dword_5d4594_1045684 == 0 {
 		return 0
 	}
-	v3 := (*C.nox_playrlst_item_t)(C.calloc(1, C.sizeof_nox_playrlst_item_t))
+	v3 := nativeAlloc[C.nox_playrlst_item_t]()
 	C.sub_425770(unsafe.Pointer(v3))
 	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)), (*C.nox_list_item_t)(unsafe.Pointer(v3)))
 	C.nox_wcscpy(&v3.name[0], a2)
@@ -193,7 +194,7 @@ func sub_4573A0() C.int {
 
 //export sub_457460
 func sub_457460(a1 C.int) C.int {
-	wideBuf, freeWide := alloc.Make([]C.wchar2_t{}, 16)
+	wideBuf, freeWide := alloc.New([16]C.wchar2_t{})
 	defer freeWide()
 	p := uintptr(uint32(a1))
 	C.nox_itow(C.int(*(*uint16)(unsafe.Pointer(p + 54))), &wideBuf[0], 10)
@@ -214,9 +215,9 @@ func nox_xxx_guiServerOptionsTryHide_4574D0() C.int {
 
 //export sub_457B60
 func sub_457B60(a1 C.int) C.int {
-	wideBuf, freeWide := alloc.Make([]C.wchar2_t{}, 16)
+	wideBuf, freeWide := alloc.New([16]C.wchar2_t{})
 	defer freeWide()
-	v20, freeV20 := alloc.Make([]C.wchar2_t{}, 100)
+	v20, freeV20 := alloc.New([100]C.wchar2_t{})
 	defer freeV20()
 
 	v1 := C.nox_xxx_serverOptionsGetServername_40A4C0()
@@ -376,7 +377,7 @@ func sub_459150() C.char {
 		}
 		*(*uint8)(unsafe.Add(v9, 57)) = 0
 		if v8 != 0 {
-			v19, freeV19 := alloc.Make([]C.char{}, 16)
+			v19, freeV19 := alloc.New([16]C.char{})
 			defer freeV19()
 			v10 := *memmap.PtrUint8(0x587000, 131672)
 			C.strcpy(&v19[0], v6)
@@ -466,7 +467,7 @@ func sub_4593B0(a1 C.int) C.int {
 
 //export sub_459700
 func sub_459700() C.int {
-	v5, freeV5 := alloc.Make([]C.wchar2_t{}, 256)
+	v5, freeV5 := alloc.New([256]C.wchar2_t{})
 	defer freeV5()
 	C.sub_416580()
 	v0 := C.sub_4165B0()
@@ -493,9 +494,9 @@ func sub_459700() C.int {
 
 //export sub_459A40
 func sub_459A40(a1 *C.char) C.int {
-	v2, freeV2 := alloc.Make([]C.char{}, 100)
+	v2, freeV2 := alloc.New([100]C.char{})
 	defer freeV2()
-	v3, freeV3 := alloc.Make([]C.wchar2_t{}, 100)
+	v3, freeV3 := alloc.New([100]C.wchar2_t{})
 	defer freeV3()
 	C.strncpy(&v2[0], a1, 15)
 	v2[15] = 0
@@ -505,25 +506,26 @@ func sub_459A40(a1 *C.char) C.int {
 
 //export sub_459AA0
 func sub_459AA0(a1p unsafe.Pointer) *C.char {
-	v7, freeV7 := alloc.Make([]C.char{}, 100)
+	settings := (*server.Settings2)(a1p)
+	v7, freeV7 := alloc.New([100]C.char{})
 	defer freeV7()
 	v1 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94(C.dword_5d4594_1046512, 16413, 0, 0)))))
 	g322_sprintf_S(&v7[0], v1)
-	C.strncpy((*C.char)(unsafe.Add(a1p, 9)), &v7[0], 15)
-	*(*uint16)(unsafe.Add(a1p, 52)) = uint16(C.sub_459C10())
-	C.memcpy(unsafe.Add(a1p, 24), unsafe.Pointer(C.sub_453F90()), 20)
-	*(*uint32)(unsafe.Add(a1p, 44)) = *(*uint32)(unsafe.Pointer(C.sub_453600()))
-	*(*uint32)(unsafe.Add(a1p, 48)) = uint32(C.sub_453610())
+	C.strncpy((*C.char)(unsafe.Pointer(&settings.Field0[9])), &v7[0], 15)
+	settings.Field52 = uint16(C.sub_459C10())
+	settings.Field24 = *(*server.Settings3)(unsafe.Pointer(C.sub_453F90()))
+	settings.Field44 = *(*[4]byte)(unsafe.Pointer(C.sub_453600()))
+	settings.Field48 = uint32(C.sub_453610())
 	v2 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046516))), 16413, 0, 0)))))
 	if *v2 != 0 {
-		*(*uint16)(unsafe.Add(a1p, 54)) = uint16(C.nox_wcstol(v2, nil, 10))
+		settings.Field54 = uint16(C.nox_wcstol(v2, nil, 10))
 	}
 	v3 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046520))), 16413, 0, 0)))))
 	if *v3 != 0 {
-		*(*uint8)(unsafe.Add(a1p, 56)) = uint8(C.nox_wcstol(v3, nil, 10))
+		settings.Field56 = uint8(C.nox_wcstol(v3, nil, 10))
 	}
 	c122 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046492))), 10122)
-	*(*uint8)(unsafe.Add(a1p, 57)) = uint8((uint32(c122.draw_data.field_0) >> 2) & 1)
+	settings.Field57 = uint8((uint32(c122.draw_data.field_0) >> 2) & 1)
 	w496 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046496)))
 	res := C.g322_call_field_94(w496, 16404, 0, 0)
 	if res >= 0 {
@@ -533,7 +535,7 @@ func sub_459AA0(a1p unsafe.Pointer) *C.char {
 		tok := C.strtok(&v7[0], (*C.char)(unsafe.Pointer(sep)))
 		freeSep()
 		if tok != nil {
-			C.strcpy((*C.char)(a1p), tok)
+			C.strcpy((*C.char)(unsafe.Pointer(&settings.Field0[0])), tok)
 			return nil
 		}
 		*(*uint8)(a1p) = 0

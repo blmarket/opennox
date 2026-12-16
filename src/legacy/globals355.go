@@ -139,7 +139,7 @@ func sub_521820(theme C.int, r *C.nox_mapgen_room_t) C.int {
 
 //export nox_xxx_mapGenMakeRoomStruct_521940
 func nox_xxx_mapGenMakeRoomStruct_521940(w, h C.int) *C.nox_mapgen_room_t {
-	r := mapGenAlloc[C.nox_mapgen_room_t]()
+	r := nativeAlloc[C.nox_mapgen_room_t]()
 	if r != nil {
 		r.kind = 1
 		r.width, r.height = w, h
@@ -163,7 +163,7 @@ func nox_xxx_mapGenPrepareRoom_521990(theme C.int) *C.nox_mapgen_room_t {
 
 //export sub_521BC0
 func sub_521BC0(r *C.nox_mapgen_room_t, pos *C.float2, w, h C.float) *C.nox_mapgen_roomObj_t {
-	obj := mapGenAlloc[C.nox_mapgen_roomObj_t]()
+	obj := nativeAlloc[C.nox_mapgen_roomObj_t]()
 	if obj != nil {
 		obj.min = *pos
 		obj.max.field_0 = w + pos.field_0

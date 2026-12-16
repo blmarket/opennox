@@ -309,7 +309,7 @@ func nox_xxx_mapGenMkSmallRoom_4D4F40(a1 *C.uint32_t) *C.nox_mapgen_room_t {
 	for kIdx := uintptr(0); kIdx < 4; kIdx++ {
 		v27 := *memmap.PtrInt32(0x587000, 197924+4*kIdx)
 		for v4 := 0; v4 < 10; v4++ {
-			v6 := (*C.nox_mapgen_room_t)(C.calloc(1, C.sizeof_nox_mapgen_room_t))
+			v6 := nativeAlloc[C.nox_mapgen_room_t]()
 			v30[v24] = v6
 			if v6 == nil {
 				return nil
@@ -372,7 +372,7 @@ func nox_xxx_mapGenMkSmallRoom_4D4F40(a1 *C.uint32_t) *C.nox_mapgen_room_t {
 	v22.field_0 = v26.pos.field_0
 	v22.field_4 = v26.size.field_4 + v26.pos.field_4
 	for v15 := 0; v15 < 8; v15++ {
-		v16 := (*C.nox_mapgen_room_t)(C.calloc(1, C.sizeof_nox_mapgen_room_t))
+		v16 := nativeAlloc[C.nox_mapgen_room_t]()
 		v30[v24] = v16
 		if v16 == nil {
 			return nil
@@ -861,30 +861,29 @@ func sub_4D66E0(a1, a2, a3, a4 C.uint) C.int {
 //export sub_4D6770
 func sub_4D6770(a1 C.int) C.int {
 	v1 := C.nox_common_playerInfoFromNum_417090(a1)
-	v7, freeV7 := alloc.Make([]byte{}, 90)
-	defer freeV7()
-	v7[0] = 0xF0
-	v7[1] = 12
-	*(*uint16)(unsafe.Pointer(&v7[2])) = uint16(C.sub_4D7300())
+	pkt, free := alloc.New(scorePacket{})
+	defer free()
+	pkt.Op, pkt.Action = 0xf0, 12
+	pkt.Field2 = uint16(C.sub_4D7300())
 	v2 := 0
-	v4Off := 8
 	for v3 := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); v3 != nil; v3 = C.nox_xxx_getNextPlayerUnit_4DA7F0(v3) {
 		p := uintptr(unsafe.Pointer(v3))
 		v5 := uintptr(*(*uint32)(unsafe.Pointer(p + 748)))
 		pl := uintptr(*(*uint32)(unsafe.Pointer(v5 + 276)))
-		if *(*uint32)(unsafe.Pointer(pl + 4792)) == 1 && v2 < 6 {
-			*(*uint16)(unsafe.Pointer(&v7[v4Off-2])) = *(*uint16)(unsafe.Pointer(p + 36))
-			*(*uint16)(unsafe.Pointer(&v7[v4Off])) = *(*uint16)(unsafe.Pointer(pl + 4668))
-			*(*uint16)(unsafe.Pointer(&v7[v4Off+6])) = *(*uint16)(unsafe.Pointer(pl + 4664))
-			*(*uint16)(unsafe.Pointer(&v7[v4Off+2])) = *(*uint16)(unsafe.Pointer(pl + 4672))
-			*(*uint16)(unsafe.Pointer(&v7[v4Off+4])) = *(*uint16)(unsafe.Pointer(pl + 4680))
-			*(*uint32)(unsafe.Pointer(&v7[v4Off+8])) = uint32(sub_4D6540(C.int(*(*uint8)(unsafe.Pointer(pl + 2064)))))
+		if *(*uint32)(unsafe.Pointer(pl + 4792)) == 1 && v2 < len(pkt.Players) {
+			entry := &pkt.Players[v2]
+			entry.Unit = *(*uint16)(unsafe.Pointer(p + 36))
+			entry.Field2 = *(*uint16)(unsafe.Pointer(pl + 4668))
+			entry.Field8 = *(*uint16)(unsafe.Pointer(pl + 4664))
+			entry.Field4 = *(*uint16)(unsafe.Pointer(pl + 4672))
+			entry.Field6 = *(*uint16)(unsafe.Pointer(pl + 4680))
+			entry.Value.set(uint32(sub_4D6540(C.int(*(*uint8)(unsafe.Pointer(pl + 2064))))))
 			v2++
-			v4Off += 14
-			*(*uint16)(unsafe.Pointer(&v7[4])) = *(*uint16)(unsafe.Add(unsafe.Pointer(v1), 2344*2))
+
+			pkt.Field4 = *(*uint16)(unsafe.Add(unsafe.Pointer(v1), 2344*2))
 		}
 	}
-	return C.nox_xxx_netSendPacket1_4E5390(a1, C.int(uintptr(unsafe.Pointer(&v7[0]))), 90, 0, 1)
+	return C.nox_xxx_netSendPacket1_4E5390(a1, C.int(uintptr(unsafe.Pointer(pkt))), 90, 0, 1)
 }
 
 //export sub_4D7150

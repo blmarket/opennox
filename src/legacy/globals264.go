@@ -147,8 +147,7 @@ func sub_502E70(a1 C.int) C.double {
 	if int32(a1) < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
 		return -1.0
 	}
-	base := intPtr(C.int(C.dword_5d4594_1599576))
-	return C.double(*(*float32)(unsafe.Add(base, 76*int(a1)+64)))
+	return C.double(prefabEntries()[a1].field_64)
 }
 
 //export sub_502EA0
@@ -156,8 +155,7 @@ func sub_502EA0(a1 C.int) C.double {
 	if int32(a1) < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
 		return -1.0
 	}
-	base := intPtr(C.int(C.dword_5d4594_1599576))
-	return C.double(*(*float32)(unsafe.Add(base, 76*int(a1)+68)))
+	return C.double(prefabEntries()[a1].field_68)
 }
 
 //export sub_503EC0
@@ -295,18 +293,18 @@ func sub_50DFB0(a1 *C.float, a2 C.int) {
 //export nox_xxx_sentry_511020
 func nox_xxx_sentry_511020(a1, a2 C.int) {
 	p1 := intPtr(a1)
-	p2 := intPtr(a2)
+	args := (*sentryArgs)(intPtr(a2))
 	v2 := ldU32(p1, 16)
 	if v2&0x41 == 0 &&
 		(v2&0x10 == 0 || (nox_common_gameFlags_check_40A5C0(4096) && ldU8(p1, 8)&2 != 0 && ldU32(p1, 16)&0x8000 != 0x8000)) &&
 		ldU32(p1, 556) != 0 {
 		var a3 C.float2
-		if nox_xxx_mathPointOnTheLine_57C8A0((*C.float4)(ldPtr(p2, 4)), (*C.float2)(unsafe.Add(p1, 56)), &a3) != 0 {
+		if nox_xxx_mathPointOnTheLine_57C8A0(args.Line, (*C.float2)(unsafe.Add(p1, 56)), &a3) != 0 {
 			dx := float64(*(*float32)(unsafe.Add(p1, 56))) - float64(a3.field_0)
 			dy := float64(*(*float32)(unsafe.Add(p1, 60))) - float64(a3.field_4)
 			r := float64(*(*float32)(unsafe.Add(p1, 176)))
 			if r*r > dy*dy+dx*dx {
-				v7 := ldU32(p2, 0)
+				v7 := args.Source
 				v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(C.int(v7))))
 				ccall.CallVoidInt5(ldPtr(p1, 716), int(a1), int(uintptr(unsafe.Pointer(v6))), int(v7), 500, 16)
 				nox_xxx_aud_501960(298, (*nox_object_t)(p1), 0, 0)

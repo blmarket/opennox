@@ -75,7 +75,7 @@ func genReadItemSet(a1 C.int, a2 *C.FILE, keyword string, headOff, cntOff int) C
 			break
 		}
 		if strings.EqualFold(keyword, tok) {
-			v2 := (*C.nox_mapgen_itemSet_t)(C.calloc(1, C.sizeof_nox_mapgen_itemSet_t))
+			v2 := nativeAlloc[C.nox_mapgen_itemSet_t]()
 			if v2 == nil || nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(buf)) == 0 {
 				return 0
 			}
@@ -275,7 +275,7 @@ func nox_xxx_genReadExit_51F800(a1 C.int, a2 *C.FILE) C.int {
 func nox_xxx_genReadDecor_51F9F0(a1 *C.uint32_t, a2 *C.FILE) C.int {
 	buf := memmap.PtrOff(0x5D4594, 2487264)
 	var v15 *C.nox_mapgen_wallFloor_t
-	v3 := (*C.nox_mapgen_decor_t)(C.calloc(1, C.sizeof_nox_mapgen_decor_t))
+	v3 := nativeAlloc[C.nox_mapgen_decor_t]()
 	if v3 == nil {
 		return 0
 	}
@@ -394,7 +394,7 @@ func nox_xxx_genReadDecor_51F9F0(a1 *C.uint32_t, a2 *C.FILE) C.int {
 //export nox_xxx_genDecorReadWallFloor_51FE00
 func nox_xxx_genDecorReadWallFloor_51FE00(a1 *C.nox_mapgen_decor_t, a2 *C.FILE) *C.nox_mapgen_wallFloor_t {
 	buf := memmap.PtrOff(0x5D4594, 2487264)
-	v3 := (*C.nox_mapgen_wallFloor_t)(C.calloc(1, C.sizeof_nox_mapgen_wallFloor_t))
+	v3 := nativeAlloc[C.nox_mapgen_wallFloor_t]()
 	if v3 == nil {
 		return nil
 	}
@@ -415,7 +415,7 @@ func nox_xxx_genDecorReadWallFloor_51FE00(a1 *C.nox_mapgen_decor_t, a2 *C.FILE) 
 //export sub_51FEC0
 func sub_51FEC0(a1 *C.nox_mapgen_wallFloor_t, a2 C.int, a3 *C.FILE) C.int {
 	buf := memmap.PtrOff(0x5D4594, 2487264)
-	v4 := (*C.nox_mapgen_wallFloorItem_t)(C.calloc(1, C.sizeof_nox_mapgen_wallFloorItem_t))
+	v4 := nativeAlloc[C.nox_mapgen_wallFloorItem_t]()
 	if v4 == nil {
 		return 0
 	}

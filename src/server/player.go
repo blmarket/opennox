@@ -165,7 +165,8 @@ func (s *Server) OnClassStats(cl player.Class, stats ClassStats) {
 }
 
 func (s *serverPlayers) init(srv *Server) {
-	s.list, _ = alloc.Make([]Player{}, common.MaxPlayers)
+	listStorage, _ := alloc.NewT[[common.MaxPlayers]Player]()
+	s.list = listStorage[:]
 	s.Mult.Warrior = ClassStats{
 		Health:   1,
 		Mana:     1,

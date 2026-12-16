@@ -1,7 +1,11 @@
 package legacy
 
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/client"
+)
 
 // Readers of sections of thing.bin of GAME1.c, GAME2.c and client__draw__parse__parse.c, ported to
 // Go. They keep their C names and signatures, for the C code that calls them. As the C code, they
@@ -153,13 +157,13 @@ func nox_thing_skip_AVNT_inner_452B30(f *nox_memfile) C.int {
 
 //export nox_xxx_loadVectorAnimated_44B8B0
 func nox_xxx_loadVectorAnimated_44B8B0(a1 C.int, f *nox_memfile) C.int {
-	p := intPtr(a1)
-	stU16(p, 40, uint16(nox_memfile_read_u8(f)))
-	stU16(p, 42, uint16(nox_memfile_read_u8(f)))
+	ani := (*client.AnimationVector)(intPtr(a1))
+	ani.Cnt40 = uint16(nox_memfile_read_u8(f))
+	ani.Val42 = uint16(nox_memfile_read_u8(f))
 	n := nox_memfile_read_u8(f)
 	var kind [256]byte
 	nox_memfile_read(unsafe.Pointer(&kind[0]), 1, C.int(n), f)
 	kind[n] = 0
-	stU32(p, 44, uint32(get_animation_kind_id_44B4C0((*C.char)(unsafe.Pointer(&kind[0])))))
+	ani.Kind = client.AnimKind(get_animation_kind_id_44B4C0((*C.char)(unsafe.Pointer(&kind[0]))))
 	return 1
 }

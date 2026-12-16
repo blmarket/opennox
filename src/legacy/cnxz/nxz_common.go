@@ -1,42 +1,15 @@
 package cnxz
 
-import (
-	"unsafe"
-
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-)
-
-// The codec is a port of the original C code, on structures of the same layout (nxz_types.go) and in
-// the same C memory. Broken streams make it read and write out of the bounds of its buffers, as the
-// original does, so the memory is accessed as in C: through pointers, with no bounds checks.
+import "unsafe"
 
 const (
 	nxzSymbols = 274 // 256 bytes, 16 match lengths, table rebuild (272) and end of block (273)
 	nxzWindow  = 0x10000
 )
 
-// cptr is the pointer in a 32-bit field of a C structure.
-func cptr(field *uint32) unsafe.Pointer {
-	return *(*unsafe.Pointer)(unsafe.Pointer(field))
-}
-
-// setCptr stores a pointer in a 32-bit field of a C structure.
-func setCptr(field *uint32, p unsafe.Pointer) {
-	*(*unsafe.Pointer)(unsafe.Pointer(field)) = p
-}
-
-// at8 and at16 are the byte and the 16-bit value at index i of a C array p, as p[i] in C.
+// at8 indexes the input and output buffers.
 func at8(p unsafe.Pointer, i int32) *byte {
 	return (*byte)(unsafe.Add(p, i))
-}
-
-func at16(p unsafe.Pointer, i int32) *uint16 {
-	return (*uint16)(unsafe.Add(p, 2*i))
-}
-
-// memcpy is memcpy of n bytes from src to dst; n is a size_t in C, so a negative one crashes.
-func memcpy(dst, src unsafe.Pointer, n int32) {
-	copy(unsafe.Slice((*byte)(dst), uint32(n)), unsafe.Slice((*byte)(src), uint32(n)))
 }
 
 // shl and shr are shifts by n as x86 does them, with the count taken modulo 32. The C code shifts by
@@ -52,17 +25,6 @@ func shr(v uint32, n int32) uint32 {
 // rol is __ROL4__.
 func rol(v uint32, n int) uint32 {
 	return v<<n | v>>(32-n)
-}
-
-// newCounts allocates the symbol counts of a Huffman table (sub57DD90).
-func newCounts(counts *uint32) {
-	p, _ := alloc.Calloc(nxzSymbols, 2)
-	setCptr(counts, p)
-}
-
-// freeCounts frees the symbol counts of a Huffman table (sub57DDC0).
-func freeCounts(counts *uint32) {
-	alloc.FreePtr(cptr(counts))
 }
 
 // sortSymbols sorts n entries of symbols (the low 16 bits) and their counts (the high 16 bits) by
@@ -96,10 +58,10 @@ func sortSymbols(ent []uint32, n int32) {
 
 // countSymbols fills ent with the sorted symbols and their counts, halves the counts and returns
 // their sum before that (sub_57DEA0).
-func countSymbols(counts unsafe.Pointer, ent *[nxzSymbols]uint32) int32 {
+func countSymbols(counts *nxzCounts, ent *[nxzSymbols]uint32) int32 {
 	var sum int32
 	for i := int32(0); i < nxzSymbols; i++ {
-		c := at16(counts, i)
+		c := &counts[i]
 		ent[i] = uint32(i) | uint32(*c)<<16
 		v := int16(*c)
 		sum += int32(v)

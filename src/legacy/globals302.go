@@ -67,63 +67,49 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
+func inventoryButtonData(parent *gui.Window, enabled, highlighted noxrender.ImageHandle) gui.WindowData {
+	return gui.WindowData{Style: gui.StylePushButton, Window: parent, EnImageHnd: enabled,
+		HlImageHnd: highlighted, SelImageHnd: highlighted, TextColorVal: 0x80000000}
+}
+
+func inventorySliderData(parent *gui.Window) (gui.WindowData, gui.SliderData) {
+	return gui.WindowData{Style: gui.StyleVertSlider, Window: parent,
+		BgColorVal: 0x80000000, DisColorVal: 0x80000000, EnColorVal: 0x80000000,
+		HlColorVal: 0x80000000, SelColorVal: 0x80000000}, gui.SliderData{Max: 850}
+}
+
 //export sub_466950
 func sub_466950(a1 C.int) C.int {
-	v5Buf, freeV5 := alloc.Calloc(4, 4)
-	defer freeV5()
-	v6Buf, freeV6 := alloc.Calloc(1, 332)
-	defer freeV6()
-
-	stU32(v6Buf, 24, 0)
-	stU32(v6Buf, 48, 0)
-	stU32(v6Buf, 32, memmap.Uint32(0x5D4594, 1049940))
-	stU32(v6Buf, 40, memmap.Uint32(0x5D4594, 1049944))
-	stU32(v6Buf, 56, memmap.Uint32(0x5D4594, 1049944))
-	stU32(v6Buf, 68, 0x80000000)
-	stU32(v6Buf, 8, 1)
-	stU16(v6Buf, 72, 0)
-	stU32(v6Buf, 16, uint32(a1))
-	v1 := C.nox_gui_newButtonOrCheckbox_4A91A0((*C.nox_window)(intPtr(a1)), 1161, 522, 2, 20, 25, (*C.nox_window_data)(v6Buf))
+	parent := (*gui.Window)(intPtr(a1))
+	imageAt := func(off uintptr) noxrender.ImageHandle { return *memmap.PtrT[noxrender.ImageHandle](0x5D4594, off) }
+	data, freeData := alloc.New(gui.WindowData{})
+	defer freeData()
+	*data = inventoryButtonData(parent, imageAt(1049940), imageAt(1049944))
+	v1 := C.nox_gui_newButtonOrCheckbox_4A91A0((*C.nox_window)(intPtr(a1)), 1161, 522, 2, 20, 25, (*C.nox_window_data)(data.C()))
 	*memmap.PtrUint32(0x5D4594, 1062500) = uint32(uintptr(unsafe.Pointer(v1)))
 	if v1 == nil {
 		return 0
 	}
 	C.nox_xxx_wndSetID_46B080(v1, 9102)
 
-	alloc.Memset(v6Buf, 0, 332)
-	stU32(v6Buf, 32, memmap.Uint32(0x5D4594, 1049948))
-	stU32(v6Buf, 24, 0)
-	stU32(v6Buf, 48, 0)
-	stU32(v6Buf, 40, memmap.Uint32(0x5D4594, 1049952))
-	stU32(v6Buf, 56, memmap.Uint32(0x5D4594, 1049952))
-	stU32(v6Buf, 68, 0x80000000)
-	stU32(v6Buf, 8, 1)
-	stU16(v6Buf, 72, 0)
-	stU32(v6Buf, 16, uint32(a1))
-	v3 := C.nox_gui_newButtonOrCheckbox_4A91A0((*C.nox_window)(intPtr(a1)), 1161, 522, 148, 20, 25, (*C.nox_window_data)(v6Buf))
+	*data = inventoryButtonData(parent, imageAt(1049948), imageAt(1049952))
+	v3 := C.nox_gui_newButtonOrCheckbox_4A91A0((*C.nox_window)(intPtr(a1)), 1161, 522, 148, 20, 25, (*C.nox_window_data)(data.C()))
 	*memmap.PtrUint32(0x5D4594, 1062504) = uint32(uintptr(unsafe.Pointer(v3)))
 	if v3 == nil {
 		return 0
 	}
 	C.nox_xxx_wndSetID_46B080(v3, 9103)
 
-	alloc.Memset(v6Buf, 0, 332)
-	stU32(v5Buf, 8, 0)
-	stU32(v6Buf, 20, 0x80000000)
-	stU32(v6Buf, 44, 0x80000000)
-	stU32(v6Buf, 28, 0x80000000)
-	stU32(v6Buf, 36, 0x80000000)
-	stU32(v6Buf, 52, 0x80000000)
-	stU32(v6Buf, 8, 8)
-	stU32(v6Buf, 16, uint32(a1))
-	stU32(v5Buf, 12, 0)
-	stU32(v5Buf, 0, 0)
-	stU32(v5Buf, 4, 850)
-	v4 := C.nox_gui_newSlider_4B4EE0(a1, 1033, 524, 42, 16, 91, (*C.uint32_t)(v6Buf), (*C.float)(v5Buf))
+	slider, freeSlider := alloc.New(gui.SliderData{})
+	defer freeSlider()
+	*data, *slider = inventorySliderData(parent)
+	v4 := C.nox_gui_newSlider_4B4EE0(a1, 1033, 524, 42, 16, 91, (*C.uint32_t)(data.C()), (*C.float)(unsafe.Pointer(slider)))
 	C.dword_5d4594_1062508 = C.uint32_t(uintptr(unsafe.Pointer(v4)))
 	if v4 == nil {
 		return 0
@@ -415,47 +401,29 @@ func sub_467CD0() C.int {
 //export nox_xxx_cmdSayDo_46A4B0
 func nox_xxx_cmdSayDo_46A4B0(a1 *C.wchar2_t, a2 C.int) C.size_t {
 	v2 := C.nox_xxx_netSpriteByCodeDynamic_45A6F0(C.int(C.nox_player_netCode_85319C))
-	spBuf, freeSp := alloc.Calloc(1, 4)
-	defer freeSp()
-	stU16(spBuf, 0, ' ')
-	v3 := C.nox_wcsspn(a1, (*C.wchar2_t)(spBuf))
+	space, freeSpace := alloc.New([2]C.wchar2_t{})
+	defer freeSpace()
+	space[0] = ' '
+	v3 := C.nox_wcsspn(a1, &space[0])
 	result := C.nox_wcslen(a1)
 	if v3 != result {
 		v5 := (*C.wchar2_t)(unsafe.Add(unsafe.Pointer(a1), uintptr(v3)*2))
-		v8Buf, freeV8 := alloc.Calloc(1, 520)
-		defer freeV8()
-		stU8(v8Buf, 0, uint8(0xA8)) // -88 = MSG_TEXT_MESSAGE
-		stU16(v8Buf, 9, 0)
-		stU16(v8Buf, 1, uint16(C.nox_player_netCode_85319C))
-		stU8(v8Buf, 3, 0)
-		var v6 uint8
-		if C.nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a1))) != 0 {
-			v6 = ldU8(v8Buf, 3) | 2
-		} else {
-			v6 = ldU8(v8Buf, 3) | 4
-		}
-		stU8(v8Buf, 3, v6)
+		pkt, free := alloc.New(chatPacket{})
+		defer free()
+		pkt.init(uint16(C.nox_player_netCode_85319C), 0xffff, 0xffff, 0, byte(C.nox_wcslen(v5)+1), C.nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a1))) != 0)
 		if a2 != 0 {
-			stU8(v8Buf, 3, ldU8(v8Buf, 3)|1)
+			pkt.Flags |= 1
 		}
-		stU8(v8Buf, 8, uint8(C.nox_wcslen(v5)+1))
-		var v7 C.int
-		if (ldU8(v8Buf, 3) & 4) != 0 {
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(v8Buf, 11)), v5)
-			v7 = 2
+		if pkt.Flags&4 != 0 {
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Text[0])), v5)
 		} else {
-			g302_nox_sprintf_S((*C.char)(unsafe.Add(v8Buf, 11)), v5)
-			v7 = 1
+			g302_nox_sprintf_S((*C.char)(unsafe.Pointer(&pkt.Text[0])), v5)
 		}
 		if v2 != nil {
 			v2p := unsafe.Pointer(v2)
-			stU16(v8Buf, 4, ldU16(v2p, 12))
-			stU16(v8Buf, 6, ldU16(v2p, 16))
-		} else {
-			stU16(v8Buf, 6, 0xFFFF)
-			stU16(v8Buf, 4, 0xFFFF)
+			pkt.setPosition(ldU16(v2p, 12), ldU16(v2p, 16))
 		}
-		result = C.size_t(C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(v8Buf), v7*C.int(ldU8(v8Buf, 8))+11))
+		result = C.size_t(C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uchar)(unsafe.Pointer(pkt)), C.int(pkt.size())))
 	}
 	return result
 }

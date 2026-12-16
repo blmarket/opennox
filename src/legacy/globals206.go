@@ -88,7 +88,7 @@ func sub_4BD720(a1 *C.nox_audio_channel_t) *C.nox_audio_voice_t {
 	// and its table of the functions of the voices (at 172, of 256 of the channel). Of the
 	// function of the table of the channel (read again, at 4) of the voice: of 0, the voice; else
 	// it frees it, for none.
-	v1 := (*C.nox_audio_voice_t)(C.calloc(1, C.sizeof_nox_audio_voice_t))
+	v1 := nativeAlloc[C.nox_audio_voice_t]()
 	p := unsafe.Pointer(v1)
 	sub_425770(p)
 	sub_4BDC00(C.int(uintptr(unsafe.Add(p, 120))))

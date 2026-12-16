@@ -100,13 +100,12 @@ func nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4 C.int) *C.nox_tile_t {
 	// Takes a subtile of the free list, which gets a pool of 10 when it is empty.
 	res := (*C.nox_tile_t)(intPtr(C.int(C.dword_5d4594_588084)))
 	if res == nil {
-		pool := (*C.nox_tile_t)(C.calloc(10, C.sizeof_nox_tile_t))
+		tiles := nativeAlloc[[10]C.nox_tile_t]()
+		pool := &tiles[0]
 		C.dword_5d4594_588084 = C.uint32_t(uintptr(unsafe.Pointer(pool)))
-		tiles := unsafe.Slice(pool, 10)
-		for i := 0; i < 9; i++ {
+		for i := 0; i < len(tiles)-1; i++ {
 			tiles[i].next = &tiles[i+1]
 		}
-		tiles[9].next = nil
 		res = pool
 	}
 	C.dword_5d4594_588084 = C.uint32_t(uintptr(unsafe.Pointer(res.next)))

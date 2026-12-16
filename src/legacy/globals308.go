@@ -711,7 +711,7 @@ func sub_4D1210(a1 C.int) {
 	if C.sub_4D12A0(a1) == 0 {
 		v2 := C.nox_common_playerInfoFromNum_417090(a1)
 		if v2 != nil {
-			v3 := (*C.nox_playerInfo_list_item_t)(C.calloc(1, C.sizeof_nox_playerInfo_list_item_t))
+			v3 := nativeAlloc[C.nox_playerInfo_list_item_t]()
 			v3.player = v2
 			nox_common_list_append_4258E0((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1548492)), (*C.nox_list_item_t)(unsafe.Pointer(v3)))
 		}

@@ -68,14 +68,9 @@ import (
 //export sub_502B10
 func sub_502B10() C.int {
 	C.dword_5d4594_1599596 = 0
-	if C.dword_5d4594_1599588 == nil {
-		C.dword_5d4594_1599588 = C.calloc(1, 0x800)
-	}
-	if C.dword_5d4594_1599592 == nil {
-		C.dword_5d4594_1599592 = C.calloc(1, 0x800)
-	}
+	EnsureMapPathBuffers()
 	if C.dword_5d4594_1599576 == 0 {
-		C.dword_5d4594_1599576 = C.uint32_t(uintptr(C.calloc(2048, C.sizeof_nox_mapgen_prefabIndex_t)))
+		C.dword_5d4594_1599576 = C.uint32_t(uintptr(unsafe.Pointer(nativeAlloc[prefabTable]())))
 	}
 	if C.strlen((*C.char)(C.dword_5d4594_1599588)) != 0 {
 		fp := C.sub_502DA0((*C.char)(C.dword_5d4594_1599588))
@@ -83,7 +78,7 @@ func sub_502B10() C.int {
 			var v8 C.int
 			C.nox_fs_fread(C.nox_file_8, unsafe.Pointer(&v8), 4)
 			if v8 == -889266515 {
-				arr := (*[2048]C.nox_mapgen_prefabIndex_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1599576)))
+				arr := prefabEntries()
 				var v4, v5 C.char
 				var v6, v7 C.int
 				var v9, v10 C.float
@@ -156,16 +151,16 @@ func nox_xxx_mapgenSaveMap_503830(a1 C.int) C.int {
 	var v6 C.int
 	var v7 C.char
 	var v8, v9, v10 C.int
-	v11, freeV11 := alloc.Make([]C.int{}, 8)
+	v11, freeV11 := alloc.New(mapCorners{})
 	defer freeV11()
-	v19, freeV19 := alloc.Make([]C.int{}, 2)
+	v19, freeV19 := alloc.New(C.int2{})
 	defer freeV19()
 	var v21, v22, v23 C.int
 	var v24 [4]C.char
 	v25, freeV25 := alloc.New(C.int4{})
 	defer freeV25()
 	var v26 [64]C.char
-	v27, freeV27 := alloc.Make([]C.char{}, 256)
+	v27, freeV27 := alloc.New([256]C.char{})
 	defer freeV27()
 
 	C.nox_fs_fread(v1, unsafe.Pointer(&v22), 4)
@@ -183,20 +178,20 @@ func nox_xxx_mapgenSaveMap_503830(a1 C.int) C.int {
 	if v10 != -889266515 {
 		return 0
 	}
-	C.nox_fs_fread(v1, unsafe.Pointer(&v19[0]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v19[1]), 4)
-	C.nox_xxx_mapWall_426A80(&v19[0])
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[0]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[1]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[6]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[7]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[2]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[3]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[4]), 4)
-	C.nox_fs_fread(v1, unsafe.Pointer(&v11[5]), 4)
-	C.sub_4D3C80((*C.uint32_t)(unsafe.Pointer(&v11[0])))
-	C.memcpy(memmap.PtrOff(0x5D4594, 1599500), unsafe.Pointer(&v11[0]), 0x20)
-	C.sub_428170(unsafe.Pointer(&v11[0]), v25)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v19.field_0), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v19.field_4), 4)
+	C.nox_xxx_mapWall_426A80(&v19.field_0)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[0].X), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[0].Y), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[3].X), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[3].Y), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[1].X), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[1].Y), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[2].X), 4)
+	C.nox_fs_fread(v1, unsafe.Pointer(&v11[2].Y), 4)
+	C.sub_4D3C80((*C.uint32_t)(unsafe.Pointer(v11)))
+	*memmap.PtrT[mapCorners](0x5D4594, 1599500) = *v11
+	C.sub_428170(unsafe.Pointer(v11), v25)
 	C.nox_xxx_cryptSetTypeMB_426A50(1)
 	for {
 		v6 = 0
@@ -207,7 +202,7 @@ func nox_xxx_mapgenSaveMap_503830(a1 C.int) C.int {
 		}
 		C.g319_fread((*C.uchar)(unsafe.Pointer(&v27[0])), C.size_t(uint8(v8)))
 		C.g319_fread((*C.uchar)(unsafe.Pointer(&v24[0])), 4)
-		if C.nox_xxx_mapReadSection_426EA0(unsafe.Pointer(&v11[0]), &v27[0], (*C.uint32_t)(unsafe.Pointer(&v6))) == 0 {
+		if C.nox_xxx_mapReadSection_426EA0(unsafe.Pointer(v11), &v27[0], (*C.uint32_t)(unsafe.Pointer(&v6))) == 0 {
 			if v6 == 1 {
 				C.sub_502DF0()
 				return 0
@@ -247,33 +242,33 @@ func sub_503B30(a1 *C.float2) C.int {
 		}
 		v2 = C.dword_5d4594_3835396
 	}
-	arr := (*[2048]C.nox_mapgen_prefabIndex_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1599576)))
-	v18, freeV18 := alloc.Make([]C.int{}, 8)
+	arr := prefabEntries()
+	v18, freeV18 := alloc.New(mapCorners{})
 	defer freeV18()
 	var v13, v14 C.float2
 	var v16 C.int2
 	var v17 C.int4
 
-	v18[2] = C.int(int64(a2.field_0))
-	v18[3] = C.int(int64(a2.field_4))
+	v18[1].X = uint32(int64(a2.field_0))
+	v18[1].Y = uint32(int64(a2.field_4))
 	v13.field_0 = arr[v2].field_64 + a1.field_0
 	v13.field_4 = arr[v2].field_68 + a1.field_4
 	C.nox_xxx_mapGenFixCoords_4D3D90(&v13, &v14)
-	v18[4] = C.int(int64(v14.field_0))
-	v18[5] = C.int(int64(v14.field_4))
+	v18[2].X = uint32(int64(v14.field_0))
+	v18[2].Y = uint32(int64(v14.field_4))
 	v3 := float64(arr[C.dword_5d4594_3835396].field_64) + float64(a1.field_0)
 	v13.field_4 = a1.field_4
 	v13.field_0 = C.float(v3)
 	C.nox_xxx_mapGenFixCoords_4D3D90(&v13, &v14)
-	v18[0] = C.int(int64(v14.field_0))
-	v18[1] = C.int(int64(v14.field_4))
+	v18[0].X = uint32(int64(v14.field_0))
+	v18[0].Y = uint32(int64(v14.field_4))
 	v13.field_0 = a1.field_0
 	v13.field_4 = arr[C.dword_5d4594_3835396].field_68 + a1.field_4
 	C.nox_xxx_mapGenFixCoords_4D3D90(&v13, &v14)
-	v18[6] = C.int(int64(v14.field_0))
-	v18[7] = C.int(int64(v14.field_4))
-	C.sub_4D3C80((*C.uint32_t)(unsafe.Pointer(&v18[0])))
-	C.sub_428170(unsafe.Pointer(&v18[0]), &v17)
+	v18[3].X = uint32(int64(v14.field_0))
+	v18[3].Y = uint32(int64(v14.field_4))
+	C.sub_4D3C80((*C.uint32_t)(unsafe.Pointer(v18)))
+	C.sub_428170(unsafe.Pointer(v18), &v17)
 	v5 := C.nox_xxx_mapGetWallSize_426A70()
 	v7 := *(*uint32)(unsafe.Pointer(v5))
 	*memmap.PtrUint32(0x5D4594, 1599484) = v7
@@ -341,11 +336,11 @@ func sub_503B30(a1 *C.float2) C.int {
 
 //export nox_xxx_tileAllocTileInCoordList_5040A0
 func nox_xxx_tileAllocTileInCoordList_5040A0(a1 C.int, a2 C.int, a3 C.float) *C.uint32_t {
-	v4 := (*C.nox_mapgen_tile_item_t)(C.calloc(1, C.sizeof_nox_mapgen_tile_item_t))
+	v4 := nativeAlloc[C.nox_mapgen_tile_item_t]()
 	if v4 == nil {
 		return nil
 	}
-	v5 := (*C.nox_tile_t)(C.calloc(1, C.sizeof_nox_tile_t))
+	v5 := nativeAlloc[C.nox_tile_t]()
 	v4.tile = v5
 	if v5 == nil {
 		C.free(unsafe.Pointer(v4))
@@ -392,9 +387,9 @@ func nox_xxx_tileInit_504150(a1 C.int, a2 C.int) C.int {
 			}
 		}
 	}
-	v8, freeV8 := alloc.Make([]byte{}, 72)
+	v8, freeV8 := alloc.New([72]byte{})
 	defer freeV8()
-	C.memcpy(unsafe.Pointer(&v8[0]), unsafe.Pointer(C.sub_4D3C70()), 72)
+	*v8 = *(*[72]byte)(unsafe.Pointer(C.sub_4D3C70()))
 	v5 := (*C.nox_mapgen_tile_item_t)(C.dword_5d4594_1599556)
 	if v5 != nil {
 		v9 := float32(float64(a1))
@@ -485,7 +480,7 @@ func sub_504330(a1 C.int, a2 C.int) C.int {
 
 //export sub_5044B0
 func sub_5044B0(a1 C.int, a2 C.float, a3 C.float) *C.uint32_t {
-	v4 := (*C.nox_dblLinkedList)(C.calloc(1, C.sizeof_nox_dblLinkedList))
+	v4 := nativeAlloc[C.nox_dblLinkedList]()
 	if v4 == nil {
 		return nil
 	}
@@ -550,30 +545,22 @@ func nox_server_mapRWMapIntro_505080() C.int {
 	var v18 C.int = 1
 	var v17 C.size_t = 0
 	var v16 C.char
-	v19, freeV19 := alloc.Make([]C.char{}, 1024)
+	v19, freeV19 := alloc.New([1024]C.char{})
 	defer freeV19()
 
 	v1 := bool(C.nox_common_gameFlags_check_40A5C0(0x200000))
 	C.sub_505060()
 	v2 := C.nox_fs_root()
-	v3 := *memmap.PtrUint16(0x587000, 229832)
 	C.strcpy(&v19[0], v2)
-	v4 := *memmap.PtrUint8(0x587000, 229834)
 	n1 := C.strlen(&v19[0])
-	v5 := unsafe.Pointer(&v19[n1])
-	*(*uint32)(v5) = *memmap.PtrUint32(0x587000, 229828)
-	*(*uint16)(unsafe.Add(v5, 4)) = v3
-	*(*uint8)(unsafe.Add(v5, 6)) = v4
+	copy(v19[n1:], (*[7]C.char)(memmap.PtrOff(0x587000, 229828))[:])
 	C.strcat(&v19[0], C.nox_xxx_mapGetMapName_409B40())
 	n2 := C.strlen(&v19[0])
-	*(*uint16)(unsafe.Pointer(&v19[n2])) = *memmap.PtrUint16(0x587000, 229836)
+	copy(v19[n2:], (*[2]C.char)(memmap.PtrOff(0x587000, 229836))[:])
 	C.strcat(&v19[0], C.nox_xxx_mapGetMapName_409B40())
 	n3 := C.strlen(&v19[0])
-	v6 := unsafe.Pointer(&v19[n3])
-	v7 := *memmap.PtrUint8(0x587000, 229844)
 	v8 := int16(v18)
-	*(*uint32)(v6) = *memmap.PtrUint32(0x587000, 229840)
-	*(*uint8)(unsafe.Add(v6, 4)) = v7
+	copy(v19[n3:], (*[5]C.char)(memmap.PtrOff(0x587000, 229840))[:])
 	C.g319_fread((*C.uchar)(unsafe.Pointer(&v18)), 2)
 	if v8 > int16(v18) {
 		return 0
@@ -644,15 +631,15 @@ func nox_server_mapRWGroupData_505C30() C.int {
 		return 0
 	}
 	var v12, v16, v17, v18 C.int
-	v19, freeV19 := alloc.Make([]C.uint32_t{}, 2)
+	v19, freeV19 := alloc.New([2]C.uint32_t{})
 	defer freeV19()
-	v23, freeV23 := alloc.Make([]C.char{}, 76)
+	v23, freeV23 := alloc.New([76]C.char{})
 	defer freeV23()
-	v24, freeV24 := alloc.Make([]C.char{}, 76)
+	v24, freeV24 := alloc.New([76]C.char{})
 	defer freeV24()
-	v25, freeV25 := alloc.Make([]C.char{}, 76)
+	v25, freeV25 := alloc.New([76]C.char{})
 	defer freeV25()
-	v26, freeV26 := alloc.Make([]C.char{}, 76)
+	v26, freeV26 := alloc.New([76]C.char{})
 	defer freeV26()
 	colon, freeColon := alloc.CString(":")
 	defer freeColon()
@@ -681,7 +668,7 @@ func nox_server_mapRWGroupData_505C30() C.int {
 			if v8 {
 				C.strcpy(&v24[0], C.nox_server_currentMapGetFilename_409B30())
 				n := C.strlen(&v24[0])
-				*(*uint16)(unsafe.Pointer(&v24[n])) = *memmap.PtrUint16(0x587000, 229976)
+				copy(v24[n:], (*[2]C.char)(memmap.PtrOff(0x587000, 229976))[:])
 				C.strcpy(&v26[0], &v23[0])
 				C.strtok(&v26[0], (*C.char)(unsafe.Pointer(colon)))
 				v10 := C.strtok(nil, (*C.char)(unsafe.Pointer(colon)))
@@ -766,7 +753,7 @@ func nox_server_mapRWWaypoints_506260(a1 *C.uint32_t) C.int {
 	var v22, v23 C.float
 	var v26 C.int2
 	var v30 C.int4
-	v31, freeV31 := alloc.Make([]C.char{}, 76)
+	v31, freeV31 := alloc.New([76]C.char{})
 	defer freeV31()
 
 	if C.nox_crypt_IsReadOnly() != 0 {
@@ -1170,17 +1157,17 @@ func sub_5096F0() C.int {
 		return C.sub_40A1F0(0)
 	}
 	C.nox_xxx_setGameFlags_40A4D0(0x4000000)
-	v6, freeV6 := alloc.Make([]byte{}, 5)
+	v6, freeV6 := alloc.New(positionPacket{})
 	defer freeV6()
-	v6[0] = byte(256 - 102)
+	v6.Op = 154
 	for v4p := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); v4p != nil; v4p = C.nox_xxx_getNextPlayerUnit_4DA7F0(v4p) {
 		v4 := uintptr(unsafe.Pointer(v4p))
 		v5 := uintptr(*(*uint32)(unsafe.Pointer(v4 + 748)))
 		if v5 != 0 {
 			pi := uintptr(*(*uint32)(unsafe.Pointer(v5 + 276)))
-			*(*uint16)(unsafe.Pointer(&v6[1])) = uint16(int64(*(*float32)(unsafe.Pointer(pi + 3632))))
-			*(*uint16)(unsafe.Pointer(&v6[3])) = uint16(int64(*(*float32)(unsafe.Pointer(pi + 3636))))
-			C.nox_netlist_addToMsgListCli_40EBC0(C.int(*(*uint8)(unsafe.Pointer(pi + 2064))), 1, (*C.uchar)(unsafe.Pointer(&v6[0])), 5)
+			v6.X.set(uint16(int64(*(*float32)(unsafe.Pointer(pi + 3632)))))
+			v6.Y.set(uint16(int64(*(*float32)(unsafe.Pointer(pi + 3636)))))
+			C.nox_netlist_addToMsgListCli_40EBC0(C.int(*(*uint8)(unsafe.Pointer(pi + 2064))), 1, (*C.uchar)(unsafe.Pointer(v6)), 5)
 		}
 		C.nox_xxx_aud_501960(582, v4p, 2, C.int(*(*uint32)(unsafe.Pointer(v4 + 36))))
 	}
@@ -1189,4 +1176,10 @@ func sub_5096F0() C.int {
 
 func g319_sprintf_map(dst *C.char, a *C.char, b *C.char) {
 	noxSprintfG(unsafe.Pointer(dst), "%s.map:%s", a, b)
+}
+
+type prefabTable [2048]C.nox_mapgen_prefabIndex_t
+
+func prefabEntries() *prefabTable {
+	return (*prefabTable)(unsafe.Pointer(uintptr(C.dword_5d4594_1599576)))
 }

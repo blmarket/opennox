@@ -45,6 +45,7 @@ static int g304b_get_tt(const char* name) {
 */
 import "C"
 import (
+	"image"
 	"math"
 	"unsafe"
 
@@ -419,16 +420,16 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 11, true
 
 	case 0xA4: // MSG_UPDATE_STREAM
-		v384, free384 := alloc.Calloc(1, 32)
-		defer free384()
-		n := C.nox_xxx_netCliProcUpdateStream_494A60((*C.uchar)(unsafe.Add(dp, 1)), a1, (*C.uint32_t)(v384))
+		pos, freePos := alloc.New(image.Point{})
+		defer freePos()
+		n := C.nox_xxx_netCliProcUpdateStream_494A60((*C.uchar)(unsafe.Add(dp, 1)), a1, (*C.uint32_t)(unsafe.Pointer(pos)))
 		v15 := unsafe.Add(dp, int(n)+1)
 		if uintptr(v15) >= end {
 			return 0, true
 		}
 		var v5 int32
 		for {
-			v5 = int32(uintptr(unsafe.Pointer(C.nox_xxx_netCliUpdateStream2_494C30((*C.uchar)(v15), a1, (*C.int)(v384)))))
+			v5 = int32(uintptr(unsafe.Pointer(C.nox_xxx_netCliUpdateStream2_494C30((*C.uchar)(v15), a1, (*C.int)(unsafe.Pointer(pos))))))
 			if v5 <= 0 {
 				break
 			}
@@ -565,10 +566,10 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					if C.dword_5d4594_1200832 != 0 {
 						v330 := intPtr(C.int(C.dword_8531A0_2576 + 4704))
 						v41 := g304bLoadStr("NameChange", 1470)
-						v401, free401 := alloc.Calloc(256, 2)
+						v401, free401 := newMessageText()
 						defer free401()
-						g304b_swprintf1((*C.wchar2_t)(v401), v41, v330)
-						C.nox_xxx_printCentered_445490((*C.wchar2_t)(v401))
+						g304b_swprintf1(&v401[0], v41, v330)
+						C.nox_xxx_printCentered_445490(&v401[0])
 						C.dword_5d4594_1200832 = 0
 					}
 					if C.nox_server_sanctuaryHelp_54276 != 0 {
@@ -708,13 +709,12 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		case 0:
 			nchars := int(ldU8(dp, 15))
 			if C.nox_client_isConnected_43C700() != 0 {
-				v386, free386 := alloc.Calloc(256, 2)
+				v386, free386 := newMessageText()
 				defer free386()
-				alloc.Memcpy(v386, unsafe.Add(dp, 18), uintptr(2*nchars))
-				stU16(v386, nchars*2, 0)
+				v386.setTeamName(unsafe.Slice((*byte)(dp), 18+2*nchars)[18:])
 				if ldU8(dp, 17) != 0 {
 					v271 := C.nox_server_teamTitle_418C20(C.int(ldU8(dp, 16)))
-					g304b_swprintf0((*C.wchar2_t)(v386), v271)
+					g304b_swprintf0(&v386[0], v271)
 				}
 				v272 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU32(dp, 2)))
 				if v272 == nil {
@@ -722,11 +722,11 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				}
 				if v272 != nil {
 					p272 := unsafe.Pointer(v272)
-					C.sub_418800((*C.wchar2_t)(p272), (*C.wchar2_t)(v386), 0)
+					C.sub_418800((*C.wchar2_t)(p272), &v386[0], 0)
 					C.sub_418830(C.int(uintptr(p272)), C.int(ldU32(dp, 6)))
 					C.nox_xxx_netChangeTeamID_419090(C.int(uintptr(p272)), C.int(ldU32(dp, 10)))
 					stU8(p272, 56, ldU8(dp, 16))
-					C.sub_457230((*C.wchar2_t)(v386))
+					C.sub_457230(&v386[0])
 					if (ldU8(dp, 14) & 1) != 0 {
 						v273 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
 						if v273 != nil {
@@ -811,11 +811,11 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			if C.nox_client_isConnected_43C700() != 0 {
 				v5 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU32(dp, 2)))
 				if v5 != nil {
-					v387, free387 := alloc.Calloc(256, 2)
+					v387, free387 := newMessageText()
 					defer free387()
-					C.nox_wcsncpy((*C.wchar2_t)(v387), (*C.wchar2_t)(unsafe.Pointer(v5)), 256)
+					C.nox_wcsncpy(&v387[0], (*C.wchar2_t)(unsafe.Pointer(v5)), 256)
 					C.sub_418F20(v5, 0)
-					C.sub_456EA0((*C.wchar2_t)(v387))
+					C.sub_456EA0(&v387[0])
 				}
 			}
 			return 6, true

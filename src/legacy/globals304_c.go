@@ -234,10 +234,9 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 13
 		}
 		if uint32(C.gameFrame())-ldU32(dp, 9) >= 0x1E {
-			b, freeB := alloc.Malloc(1)
+			request, freeB := newTimerRequest()
 			defer freeB()
-			stU8(b, 0, uint8(0xD4)) // -44
-			C.nox_xxx_netClientSend2_4E53C0(31, b, 1, 0, 1)
+			C.nox_xxx_netClientSend2_4E53C0(31, unsafe.Pointer(request), 1, 0, 1)
 			return 13
 		}
 		if ldU32(dp, 1) != 0 {
@@ -690,54 +689,54 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			v303 := C.nox_common_playerInfoGetByID_417040(C.int(ldU16(dp, 3)))
 			if C.nox_client_isConnected_43C700() != 0 && v303 != nil {
 				p303 := unsafe.Pointer(v303)
-				v405, free405 := alloc.Calloc(256, 2)
+				v405, free405 := newMessageText()
 				defer free405()
 				if uint32(uintptr(p303)) == uint32(C.dword_8531A0_2576) {
 					v348 := C.nox_xxx_spellTitle_424930(C.int(ldU8(dp, 2)))
 					v304 := g304cLoadStr("plyrspel.c:AwardSpell", 8112)
-					g304c_swprintf1((*C.wchar2_t)(v405), v304, unsafe.Pointer(v348))
+					g304c_swprintf1(&v405[0], v304, unsafe.Pointer(v348))
 				} else {
 					v349 := C.nox_xxx_spellTitle_424930(C.int(ldU8(dp, 2)))
 					v305 := g304cLoadStr("plyrspel.c:AwardSpellToOther", 8115)
-					g304c_swprintf2((*C.wchar2_t)(v405), v305, unsafe.Add(p303, 4704), unsafe.Pointer(v349))
+					g304c_swprintf2(&v405[0], v305, unsafe.Add(p303, 4704), unsafe.Pointer(v349))
 				}
-				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v405))
+				C.nox_xxx_printCentered_445490(&v405[0])
 			}
 			return 5
 		case 0x1F:
 			v306 := C.nox_common_playerInfoGetByID_417040(C.int(ldU16(dp, 3)))
 			if C.nox_client_isConnected_43C700() != 0 && v306 != nil {
 				p306 := unsafe.Pointer(v306)
-				v403, free403 := alloc.Calloc(256, 2)
+				v403, free403 := newMessageText()
 				defer free403()
 				if uint32(uintptr(p306)) == uint32(C.dword_8531A0_2576) {
 					v350 := C.nox_xxx_guiCreatureGetName_427240(C.int(ldU8(dp, 2)))
 					v307 := g304cLoadStr("PlyrGide.c:AwardGuide", 8145)
-					g304c_swprintf1((*C.wchar2_t)(v403), v307, intPtr(v350))
+					g304c_swprintf1(&v403[0], v307, intPtr(v350))
 				} else {
 					v351 := C.nox_xxx_guiCreatureGetName_427240(C.int(ldU8(dp, 2)))
 					v308 := g304cLoadStr("PlyrGide.c:AwardGuideToOther", 8148)
-					g304c_swprintf2((*C.wchar2_t)(v403), v308, unsafe.Add(p306, 4704), intPtr(v351))
+					g304c_swprintf2(&v403[0], v308, unsafe.Add(p306, 4704), intPtr(v351))
 				}
-				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v403))
+				C.nox_xxx_printCentered_445490(&v403[0])
 			}
 			return 5
 		case 0x20:
 			v309 := C.nox_common_playerInfoGetByID_417040(C.int(ldU16(dp, 3)))
 			if C.nox_client_isConnected_43C700() != 0 && v309 != nil {
 				p309 := unsafe.Pointer(v309)
-				v404, free404 := alloc.Calloc(256, 2)
+				v404, free404 := newMessageText()
 				defer free404()
 				if uint32(uintptr(p309)) == uint32(C.dword_8531A0_2576) {
 					v352 := C.nox_xxx_abilityGetName_0_425260(C.int(ldU8(dp, 2)))
 					v310 := g304cLoadStr("ComAblty.c:AwardAbility", 8178)
-					g304c_swprintf1((*C.wchar2_t)(v404), v310, unsafe.Pointer(v352))
+					g304c_swprintf1(&v404[0], v310, unsafe.Pointer(v352))
 				} else {
 					v353 := C.nox_xxx_abilityGetName_0_425260(C.int(ldU8(dp, 2)))
 					v311 := g304cLoadStr("ComAblty.c:AwardAbilityToOther", 8181)
-					g304c_swprintf2((*C.wchar2_t)(v404), v311, unsafe.Add(p309, 4704), unsafe.Pointer(v353))
+					g304c_swprintf2(&v404[0], v311, unsafe.Add(p309, 4704), unsafe.Pointer(v353))
 				}
-				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v404))
+				C.nox_xxx_printCentered_445490(&v404[0])
 			}
 			return 5
 		case 0x21:
@@ -751,10 +750,10 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				}
 				v354 := C.g304c_loadstr((*C.char)(v383[ldU8(dp, 51)]), 8217)
 				v312 := C.g304c_loadstr((*C.char)(unsafe.Add(dp, 2)), 8216)
-				v402, free402 := alloc.Calloc(256, 2)
+				v402, free402 := newMessageText()
 				defer free402()
-				g304c_swprintf1((*C.wchar2_t)(v402), v312, unsafe.Pointer(v354))
-				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v402))
+				g304c_swprintf1(&v402[0], v312, unsafe.Pointer(v354))
+				C.nox_xxx_printCentered_445490(&v402[0])
 			}
 			return 52
 		default:

@@ -97,13 +97,13 @@ func nox_xxx_updateSentryGlobe_510E60(a1 C.int) C.int {
 			v10.field_4 = a1a.field_4
 			v10.field_C = a1a.field_C
 		}
-		v8, free8 := alloc.Make([]uint32{}, 2)
-		defer free8()
-		a1aCopy, freeCopy := alloc.New(a1a)
-		defer freeCopy()
-		v8[0] = uint32(a1)
-		v8[1] = uint32(uintptr(unsafe.Pointer(a1aCopy)))
-		C.c295_getUnitsInRect_sentry(&v10, unsafe.Pointer(&v8[0]))
+		args, freeArgs := alloc.New(sentryArgs{})
+		defer freeArgs()
+		line, freeLine := alloc.New(C.float4{})
+		defer freeLine()
+		args.Source = uint32(a1)
+		args.Line = line
+		C.c295_getUnitsInRect_sentry(&v10, unsafe.Pointer(args))
 	} else {
 		stU32(v2, 0, ldU32(v2, 4))
 	}
@@ -348,7 +348,7 @@ func nox_xxx_loadMonsterBin_517010() C.int {
 	if C.nox_binfile_cryptSet_408D40(v1, 23) == 0 {
 		return 0
 	}
-	v2, free2 := alloc.Make([]C.uint8_t{}, 256)
+	v2, free2 := alloc.New([256]C.uint8_t{})
 	defer free2()
 	for C.nox_xxx_readStr_517090(v1, &v2[0]) != 0 && nox_xxx_servParseMonsterDef_517170(v1, (*C.char)(unsafe.Pointer(&v2[0]))) != 0 {
 	}
@@ -358,13 +358,13 @@ func nox_xxx_loadMonsterBin_517010() C.int {
 
 //export nox_xxx_servParseMonsterDef_517170
 func nox_xxx_servParseMonsterDef_517170(a1 *C.FILE, a2 *C.char) C.int {
-	v3 := (*C.nox_monsterDef_t)(C.calloc(1, C.sizeof_nox_monsterDef_t))
+	v3 := nativeAlloc[C.nox_monsterDef_t]()
 	if v3 == nil {
 		return 0
 	}
 	p3 := unsafe.Pointer(v3)
 	C.strcpy((*C.char)(unsafe.Add(p3, uintptr(C.c295_monsterDef_name_off()))), a2)
-	v10, free10 := alloc.Make([]C.char{}, 256)
+	v10, free10 := alloc.New([256]C.char{})
 	defer free10()
 	p10u := (*C.uint8_t)(unsafe.Pointer(&v10[0]))
 	csEnd := C.CString("END")
@@ -469,19 +469,14 @@ func nox_xxx_servParseMonsterDef_517170(a1 *C.FILE, a2 *C.char) C.int {
 //export sub_518040
 func sub_518040(arg0 C.int, a2 C.float, arg8, a4 C.int) C.int {
 	if arg0 != 0 {
-		p0 := intPtr(arg0)
-		a3, free3 := alloc.Make([]uint32{}, 4)
-		defer free3()
-		a3[0] = uint32(arg0)
-		a3[1] = math.Float32bits(float32(a2))
-		a3[2] = uint32(arg8)
-		a3[3] = uint32(a4)
-		var rect C.float4
-		rect.field_0 = C.float(float64(ldF32(p0, 0)) - float64(a2))
-		rect.field_4 = C.float(float64(ldF32(p0, 4)) - float64(a2))
-		rect.field_8 = C.float(float64(a2) + float64(ldF32(p0, 0)))
-		rect.field_C = C.float(float64(a2) + float64(ldF32(p0, 4)))
-		C.c295_getUnitsInRect_5180B0(&rect, unsafe.Pointer(&a3[0]))
+		args, freeArgs := alloc.New(radiusArgs{})
+		defer freeArgs()
+		*args = radiusArgs{Center: (*C.float2)(intPtr(arg0)), Radius: float32(a2), Callback: intPtr(arg8), Arg: uint32(a4)}
+		rect := C.float4{
+			field_0: args.Center.field_0 - a2, field_4: args.Center.field_4 - a2,
+			field_8: args.Center.field_0 + a2, field_C: args.Center.field_4 + a2,
+		}
+		C.c295_getUnitsInRect_5180B0(&rect, unsafe.Pointer(args))
 	}
 	return arg0
 }
@@ -492,29 +487,29 @@ func sub_5180B0(a1, a2 C.int) {
 		return
 	}
 	p1 := intPtr(a1)
-	p2 := intPtr(a2)
+	args := (*radiusArgs)(intPtr(a2))
 	var v5 float64
 	var v8 C.float2
 	shape := ldU32(p1, 172)
 	if shape == 2 {
-		v6 := ldPtr(p2, 0)
+		v6 := unsafe.Pointer(args.Center)
 		v8.field_0 = C.float(ldF32(v6, 0) - ldF32(p1, 56))
 		v7 := float64(ldF32(v6, 4)) - float64(ldF32(p1, 60))
 		v8.field_4 = C.float(v7)
 		v4 := math.Sqrt(v7*float64(v8.field_4)+float64(v8.field_0)*float64(v8.field_0)) - float64(ldF32(p1, 176))
-		v5 = float64(ldF32(p2, 4)) - v4
+		v5 = float64(args.Radius) - v4
 	} else if shape == 3 {
-		v5 = float64(sub_54A990((*C.float2)(ldPtr(p2, 0)), C.float(ldF32(p2, 4)), a1, &v8))
+		v5 = float64(sub_54A990(args.Center, C.float(args.Radius), a1, &v8))
 	} else {
-		v2 := ldPtr(p2, 0)
+		v2 := unsafe.Pointer(args.Center)
 		v8.field_0 = C.float(ldF32(v2, 0) - ldF32(p1, 56))
 		v3 := float64(ldF32(v2, 4)) - float64(ldF32(p1, 60))
 		v8.field_4 = C.float(v3)
 		v4 := math.Sqrt(v3*float64(v8.field_4) + float64(v8.field_0)*float64(v8.field_0))
-		v5 = float64(ldF32(p2, 4)) - v4
+		v5 = float64(args.Radius) - v4
 	}
 	if v5 > 0.0 {
-		C.c295_call_5180B0_cb(ldPtr(p2, 8), a1, C.uint32_t(ldU32(p2, 12)))
+		C.c295_call_5180B0_cb(args.Callback, a1, C.uint32_t(args.Arg))
 	}
 }
 
@@ -536,22 +531,22 @@ func nox_xxx_netSendComplexObject_518960(a1 C.int, a2 *C.uint32_t, a3 C.int) C.i
 			}
 		}
 	}
-	v18, free18 := alloc.Make([]byte{}, 11)
+	v18, free18 := alloc.New(objectUpdatePacket{})
 	defer free18()
-	p18 := unsafe.Pointer(&v18[0])
-	v18[0] = 48
-	stU16(p18, 3, ldU16(p4, 4))
-	stU16(p18, 1, uint16(C.nox_xxx_netGetUnitCodeServ_578AC0((*C.nox_object_t)(p4))))
-	stU16(p18, 5, uint16(C.nox_float2int(C.float(ldF32(p4, 56)))))
-	stU16(p18, 7, uint16(C.nox_float2int(C.float(ldF32(p4, 60)))))
+	p18 := unsafe.Pointer(v18)
+	v18.Op = 48
+	v18.TypeID.set(ldU16(p4, 4))
+	v18.Unit.set(uint16(C.nox_xxx_netGetUnitCodeServ_578AC0((*C.nox_object_t)(p4))))
+	v18.X.set(uint16(C.nox_float2int(C.float(ldF32(p4, 56)))))
+	v18.Y.set(uint16(C.nox_float2int(C.float(ldF32(p4, 60)))))
 	v13 := ldPtr(p4, 187*4)
-	v18[9] = byte(C.nox_xxx_mobActionToAnimation_533790(C.int(uintptr(p4))))
-	v18[10] = ldU8(v13, 481)
+	v18.Animation = byte(C.nox_xxx_mobActionToAnimation_533790(C.int(uintptr(p4))))
+	v18.Frame = ldU8(v13, 481)
 	if ldU8(p4, 12)&0x10 != 0 && ldU8(v13, 2094) != 0 && nox_common_randomInt_415FA0(0, 10) >= 8 {
-		v18[9] = 14
+		v18.Animation = 14
 		var frMax, frDum C.int
 		C.nox_xxx_animPlayerGetFrameRange_4F9F90(50, &frMax, &frDum)
-		v18[10] = byte(nox_common_randomInt_415FA0(0, int(frMax)))
+		v18.Frame = byte(nox_common_randomInt_415FA0(0, int(frMax)))
 	}
 	var a2a C.int2
 	C.nox_xxx_xferIndexedDirection_509E20(C.int(ldI16(p4, 124)), &a2a)
@@ -559,7 +554,7 @@ func nox_xxx_netSendComplexObject_518960(a1 C.int, a2 *C.uint32_t, a3 C.int) C.i
 	if d > 3 {
 		d--
 	}
-	v18[9] |= 16 * d
+	v18.Animation |= 16 * d
 	return C.int(bool2int(bool(C.nox_netlist_addToMsgListSrv_40EF40(v3, (*C.uchar)(p18), 11))))
 }
 
@@ -568,50 +563,50 @@ func nox_xxx_netSpriteUpdate_518AE0(a1, a2 C.int, a3 *C.uint32_t) C.int {
 	p3 := unsafe.Pointer(a3)
 	v4 := uint16(C.nox_xxx_netGetUnitCodeServ_578AC0((*C.nox_object_t)(p3)))
 	v5 := ldU32(p3, 8)
-	buf, freeBuf := alloc.Make([]byte{}, 4)
+	buf, freeBuf := alloc.New(spriteStatePacket{})
 	defer freeBuf()
-	pBuf := unsafe.Pointer(&buf[0])
-	stU16(pBuf, 1, v4)
+	pBuf := unsafe.Pointer(buf)
+	buf.Unit.set(v4)
 	if v5&0x400000 != 0 && ldU32(p3, 12)&0x18 != 0 {
-		buf[0] = 0xB3 // -77
-		buf[3] = ldU8(ldPtr(p3, 187*4), 0)
+		buf.Op = 0xB3 // -77
+		buf.State = ldU8(ldPtr(p3, 187*4), 0)
 		return C.nox_xxx_netSendPacket1_4E5390(a2, C.int(uintptr(pBuf)), 4, 0, 1)
 	}
 	v7 := uint32(ldU16(p3, 4))
 	if v7 == memmap.Uint32(0x5D4594, 2386972) {
-		buf[0] = 57
-		buf[3] = ldU8(ldPtr(p3, 187*4), 20)
+		buf.Op = 57
+		buf.State = ldU8(ldPtr(p3, 187*4), 20)
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v7 == memmap.Uint32(0x5D4594, 2386980) {
-		buf[0] = 57
-		buf[3] = ^(byte(ldU32(p3, 16) >> 24)) & 1
+		buf.Op = 57
+		buf.State = ^(byte(ldU32(p3, 16) >> 24)) & 1
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v7 == memmap.Uint32(0x5D4594, 2386976) {
-		buf[0] = 0xB4 // -76
-		buf[3] = ldU8(ldPtr(p3, 187*4), 0) & 1
+		buf.Op = 0xB4 // -76
+		buf.State = ldU8(ldPtr(p3, 187*4), 0) & 1
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v5&0x4000 != 0 {
-		buf[0] = 57
-		buf[3] = ldU8(ldPtr(p3, 187*4), 16) >> 2
+		buf.Op = 57
+		buf.State = ldU8(ldPtr(p3, 187*4), 16) >> 2
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v5&0x8000 != 0 {
 		v12 := ldPtr(p3, 187*4)
-		buf[0] = 57
+		buf.Op = 57
 		if v12 != nil && ldPtr(v12, 4) != nil {
 			v13 := ldPtr(v12, 4)
-			buf[3] = ldU8(ldPtr(v13, 748), 16) >> 2
+			buf.State = ldU8(ldPtr(v13, 748), 16) >> 2
 		} else {
-			buf[3] = 0
+			buf.State = 0
 		}
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v5&0x80 != 0 {
-		buf[0] = 0xB2 // -78
-		buf[3] = ldU8(ldPtr(p3, 187*4), 12)
+		buf.Op = 0xB2 // -78
+		buf.State = ldU8(ldPtr(p3, 187*4), 12)
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	C.nox_xxx_netUpdateObjectSpecial_527E50((*C.nox_object_t)(intPtr(a1)), (*C.nox_object_t)(p3))
@@ -640,30 +635,30 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 		C.nox_xxx_playerReportAnything_4D9900(C.int(uintptr(p1)))
 	}
 	stU32(ldPtr(v23, 276), 4*int(ldU8(ldPtr(v6, 276), 2064))+4452, uint32(C.gameFrame()))
-	v22, free22 := alloc.Make([]byte{}, 12)
+	v22, free22 := alloc.New(playerUpdatePacket{})
 	defer free22()
-	p22 := unsafe.Pointer(&v22[0])
-	v22[0] = 0xC3 // -61
-	stU16(p22, 3, ldU16(p2, 4))
-	stU16(p22, 1, uint16(C.nox_xxx_netGetUnitCodeServ_578AC0(a2p)))
-	stU16(p22, 5, uint16(C.nox_float2int(C.float(ldF32(p2, 56)))))
-	stU16(p22, 7, uint16(C.nox_float2int(C.float(ldF32(p2, 60)))))
-	v22[9] = 0
-	v22[11] = byte(C.nox_common_mapPlrActionToStateId_4FA2B0(a2p))
+	p22 := unsafe.Pointer(v22)
+	v22.Op = 0xC3 // -61
+	v22.TypeID.set(ldU16(p2, 4))
+	v22.Unit.set(uint16(C.nox_xxx_netGetUnitCodeServ_578AC0(a2p)))
+	v22.X.set(uint16(C.nox_float2int(C.float(ldF32(p2, 56)))))
+	v22.Y.set(uint16(C.nox_float2int(C.float(ldF32(p2, 60)))))
+	v22.Animation = 0
+	v22.State = byte(C.nox_common_mapPlrActionToStateId_4FA2B0(a2p))
 	v16 := ldU8(v6, 88)
 	switch v16 {
 	case 1, 2, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 32:
-		v22[10] = ldU8(v6, 236)
+		v22.Frame = ldU8(v6, 236)
 	default:
-		v22[10] = 0xFF
+		v22.Frame = 0xFF
 	}
 	if ldU16(v6, 160) != 0 && nox_common_randomInt_415FA0(0, 10) >= 8 {
-		v22[11] = 50
-		v22[10] = 0xFF
+		v22.State = 50
+		v22.Frame = 0xFF
 	}
 	if (v16 == 3 || v16 == 4) && ldU32(p2, 131*4) == 16 {
-		v22[11] = 51
-		v22[10] = 0xFF
+		v22.State = 51
+		v22.Frame = 0xFF
 	}
 	if ldU8(v6, 88) != 30 && ldU32(v6, 164) != 0 {
 		var frMax, frDiv C.int
@@ -673,8 +668,8 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 		if v18 >= int32(frMax) || diff >= 4 {
 			stU32(v6, 164, 0)
 		} else {
-			v22[11] = 52
-			v22[10] = byte(v18)
+			v22.State = 52
+			v22.Frame = byte(v18)
 		}
 	}
 	var a2a C.int2
@@ -683,7 +678,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	if d > 3 {
 		d--
 	}
-	v22[9] |= 16 * d
+	v22.Animation |= 16 * d
 	plInd := C.int(ldU8(ldPtr(v23, 276), 2064))
 	if a3 != 0 {
 		return C.int(bool2int(bool(C.nox_netlist_addToMsgListSrv_40EF40(plInd, (*C.uchar)(p22), 12))))
@@ -1048,15 +1043,20 @@ func sub_51D8F0(a1 *C.float2) C.int {
 	if memmap.Uint32(0x973F18, 35912) == 255 {
 		return C.sub_51D9C0(v3, v4, v5, v6, 0)
 	}
-	v8, free8 := alloc.Make([]uint32{}, 8)
-	defer free8()
-	v8[0] = memmap.Uint32(0x973F18, 35912)
-	v8[1] = uint32(C.dword_5d4594_3835348)
-	v8[2] = 0
-	v8[3] = 0xFFFFFFFF
-	v8[4] = 0xFFFFFFFF
-	v8[5] = 0
-	v8[6] = 255
-	v8[7] = 0
-	return C.sub_51D9C0(v3, v4, v5, v6, C.int(uintptr(unsafe.Pointer(&v8[0]))))
+	tile, freeTile := alloc.New(tilePlacement{})
+	defer freeTile()
+	*tile = tilePlacement{Image: memmap.Uint32(0x973F18, 35912), Variation: uint32(C.dword_5d4594_3835348), X: 0xffffffff, Y: 0xffffffff, Field24: 255}
+	return C.sub_51D9C0(v3, v4, v5, v6, C.int(uintptr(unsafe.Pointer(tile))))
+}
+
+type sentryArgs struct {
+	Source uint32
+	Line   *C.float4
+}
+
+type radiusArgs struct {
+	Center   *C.float2
+	Radius   float32
+	Callback unsafe.Pointer
+	Arg      uint32
 }

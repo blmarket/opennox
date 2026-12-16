@@ -49,6 +49,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -149,16 +150,16 @@ func sub_471250(a1 *C.uint32_t) C.int {
 
 //export sub_471450
 func sub_471450(a1 *C.uint32_t) C.int {
-	wsBuf, freeWs := alloc.Calloc(4, 2)
+	wsBuf, freeWs := alloc.New([4]C.wchar2_t{})
 	defer freeWs()
 	idx := ldU32(unsafe.Pointer(a1), 32)
-	C.nox_itow(C.int(C.nox_windows_arr_1093036[idx].field_1), (*C.wchar2_t)(wsBuf), 10)
+	C.nox_itow(C.int(C.nox_windows_arr_1093036[idx].field_1), &wsBuf[0], 10)
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 	var v3 C.int
-	C.nox_xxx_drawGetStringSize_43F840(intPtr(C.int(C.dword_5d4594_1096288)), (*C.ushort)(wsBuf), &v3, nil, 0)
+	C.nox_xxx_drawGetStringSize_43F840(intPtr(C.int(C.dword_5d4594_1096288)), &wsBuf[0], &v3, nil, 0)
 	var v4, y C.uint
 	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(a1)), &v4, &y)
-	C.nox_xxx_drawString_43F6E0(intPtr(C.int(C.dword_5d4594_1096288)), (*C.wchar2_t)(wsBuf), C.int(int32(v4)-int32(v3)/2+8), C.int(int32(y)+1))
+	C.nox_xxx_drawString_43F6E0(intPtr(C.int(C.dword_5d4594_1096288)), &wsBuf[0], C.int(int32(v4)-int32(v3)/2+8), C.int(int32(y)+1))
 	return 1
 }
 
@@ -181,11 +182,11 @@ func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *C.uint32_t) C.int {
 			C.g303_call_draw_bottle(fn, memmap.PtrOff(0x5D4594, 1091908), C.uint32_t(v3))
 		}
 		C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
-		v9Buf, freeV9 := alloc.Calloc(8, 2)
+		v9Buf, freeV9 := alloc.New([8]C.wchar2_t{})
 		defer freeV9()
-		g303_swprintf_d((*C.wchar2_t)(v9Buf), C.int(memmap.Uint16(0x5D4594, 1090312+v2)))
+		g303_swprintf_d(&v9Buf[0], C.int(memmap.Uint16(0x5D4594, 1090312+v2)))
 		v4 := C.nox_xxx_guiFontHeightMB_43F320(intPtr(C.int(C.dword_5d4594_1096288)))
-		C.nox_xxx_drawString_43F6E0(intPtr(C.int(C.dword_5d4594_1096288)), (*C.wchar2_t)(v9Buf), C.int(v8-2), C.int(y-int32(v4)+10))
+		C.nox_xxx_drawString_43F6E0(intPtr(C.int(C.dword_5d4594_1096288)), &v9Buf[0], C.int(v8-2), C.int(y-int32(v4)+10))
 	}
 	v5 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1090300+v2))
 	if v5 != nil {
@@ -823,19 +824,12 @@ func nox_xxx_drawWalls_473C10(vp *C.nox_draw_viewport_t, data unsafe.Pointer) {
 
 	var v77 C.nox_point
 	if memmap.Uint32(0x587000, 80816) != 0 {
-		v83Buf, freeV83 := alloc.Calloc(3, 4)
-		defer freeV83()
-		var v32 unsafe.Pointer
+		light, freeLight := alloc.New(noxrender.RGB{})
+		defer freeLight()
+		var v32 *noxrender.RGB
 		var v34 unsafe.Pointer
-		copyLight := func(p *C.char) unsafe.Pointer {
-			up := unsafe.Pointer(p)
-			if uintptr(up) != 31 {
-				stU32(v83Buf, 0, ldU32(up, 0))
-				stU32(v83Buf, 4, ldU32(up, 4))
-				stU32(v83Buf, 8, ldU32(up, 8))
-				return v83Buf
-			}
-			return up
+		copyLight := func(p *C.char) *noxrender.RGB {
+			return snapshotLight(light, (*noxrender.RGB)(unsafe.Pointer(p)))
 		}
 		switch v74 {
 		case 0, 3:
@@ -884,10 +878,10 @@ func nox_xxx_drawWalls_473C10(vp *C.nox_draw_viewport_t, data unsafe.Pointer) {
 		v46 := C.int(v82 + int32(v45x) - 51)
 		v47 := C.int(-73 - int32(v45y) + v7)
 		C.sub_4345F0(1)
-		C.nox_draw_setColorMultAndIntensityRGB_433CD0(C.uchar(ldU8(v32, 0)), C.uchar(ldU8(v32, 4)), C.uchar(ldU8(v32, 8)))
+		C.nox_draw_setColorMultAndIntensityRGB_433CD0(C.uchar(v32.R), C.uchar(v32.G), C.uchar(v32.B))
 		if (v72 & 2) == 0 {
 			v52 := C.nox_xxx_getWallSprite_46A3B0(C.int(ldU8(v3, 1)), C.int(v84), C.int(ldU8(v3, 2)), v73)
-			C.nox_xxx_edgeDraw_480EF0(C.int(uintptr(v52)), v46, v47, (*C.int)(v32), (*C.int)(v34), C.nox_win_height, a3, a4, 0, C.int(v72))
+			C.nox_xxx_edgeDraw_480EF0(C.int(uintptr(v52)), v46, v47, (*C.int)(unsafe.Pointer(v32)), (*C.int)(v34), C.nox_win_height, a3, a4, 0, C.int(v72))
 		} else if C.sub_47D380(a3, a4) != 0 {
 			C.nox_client_drawEnableAlpha_434560(1)
 			C.nox_client_drawSetAlpha_434580(0x80)
@@ -960,4 +954,13 @@ func nox_xxx_drawAllMB_475810_draw_B(vp *C.nox_draw_viewport_t) C.int {
 
 func g303_swprintf_d(dst *C.wchar2_t, v C.int) C.int {
 	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%d", v))
+}
+
+// The next light lookup may reuse the same storage.
+func snapshotLight(dst, src *noxrender.RGB) *noxrender.RGB {
+	if uintptr(unsafe.Pointer(src)) == 31 {
+		return src
+	}
+	*dst = *src
+	return dst
 }

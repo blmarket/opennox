@@ -401,7 +401,7 @@ func sub_5029A0(a1 *C.char) C.int {
 		return -1
 	}
 	for v1 := int32(0); ; v1++ {
-		if C.nox_strcmpi(a1, (*C.char)(unsafe.Add(intPtr(C.int(C.dword_5d4594_1599576)), 76*int(v1)))) == 0 {
+		if C.nox_strcmpi(a1, &prefabEntries()[v1].name[0]) == 0 {
 			return C.int(v1)
 		}
 		if v1+1 >= n {

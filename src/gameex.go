@@ -153,14 +153,6 @@ func gameexReadConfig(path string) error {
 	return sc.Err()
 }
 
-func gameex_makeExtensionPacket(buf []byte, opcode uint16, needsPlayer bool) {
-	binary.LittleEndian.PutUint16(buf[0:], 0xF13A) // extension packet code
-	binary.LittleEndian.PutUint16(buf[2:], opcode)
-	if needsPlayer {
-		binary.LittleEndian.PutUint32(buf[4:], uint32(legacy.ClientPlayerNetCode())) // playerNetCode
-	}
-}
-
 func MixRecvFromReplacer(pc net.PacketConn, buf1 []byte, from netip.AddrPort) {
 	op := binary.LittleEndian.Uint16(buf1[2:])
 	buf1 = buf1[4:]
@@ -271,10 +263,10 @@ func gameexDropTrap() {
 			// TODO: this currently relies on extension packets, which should not be required for this
 			//       it can be done the "natural way": find the trap in the client-side data structures
 			//       and ask server to drop that item, as the client does when doing the same manually
-			buf, freeBuf := alloc.Make([]byte{}, 10)
-			defer freeBuf()
-			gameex_makeExtensionPacket(buf, 9, true)
-			c.Conn.SendSelfRaw(buf[:8])
+			msg, free := alloc.New(extensionPacket{})
+			defer free()
+			msg.init(9, uint32(legacy.ClientPlayerNetCode()))
+			c.Conn.SendSelfRaw(msg.bytes())
 		}
 	}
 }
@@ -300,10 +292,11 @@ func call_OnLibraryNotice_265(arg3 int) {
 			}
 		}
 	} else {
-		var buf [10]byte
-		gameex_makeExtensionPacket(buf[:], 0, true)
-		buf[8] = byte(a2a)
-		c.Conn.SendSelfRaw(buf[:9])
+		var packet extensionPacket
+		msg := &packet
+		msg.init(0, uint32(legacy.ClientPlayerNetCode()))
+		msg.Direction = byte(a2a)
+		c.Conn.SendSelfRaw(msg.bytes())
 	}
 }
 
@@ -321,11 +314,11 @@ func gameexOnKeyboardPress(kcode keybind.Key) {
 					clientPlaySoundSpecial(sound.SoundNextWeapon, 100)
 				}
 			} else {
-				buf, freeBuf := alloc.Make([]byte{}, 10)
-				defer freeBuf()
-				gameex_makeExtensionPacket(buf, 0, true)
-				buf[8] = v8 | 0x10 // TODO: should it be just v8?
-				c.Conn.SendSelfRaw(buf[:9])
+				msg, free := alloc.New(extensionPacket{})
+				defer free()
+				msg.init(0, uint32(legacy.ClientPlayerNetCode()))
+				msg.Direction = v8 | 0x10
+				c.Conn.SendSelfRaw(msg.bytes())
 			}
 		}
 	}

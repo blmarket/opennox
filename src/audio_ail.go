@@ -49,15 +49,18 @@ func sub_43EC30(a1 unsafe.Pointer) int {
 	s.Dev = audioDev
 	s.Field1 = a1
 	s.Smp = smp
-	b1, _ := alloc.Make([]byte{}, 16384)
-	b2, _ := alloc.Make([]byte{}, 16384)
-	s.Data1 = &b1[0]
-	s.Data2 = &b2[0]
+	initSampleBuffers(s)
 	if smp == 0 {
 		return -2147221504 // 0x80040000
 	}
 	smp.SetUserData(s)
 	return 0
+}
+
+func initSampleBuffers(s *legacy.AudioSample) {
+	b1, _ := alloc.NewT[[16384]byte]()
+	b2, _ := alloc.NewT[[16384]byte]()
+	s.Data1, s.Data2 = &b1[0], &b2[0]
 }
 
 func sub_43ECB0(a1 unsafe.Pointer) int {
@@ -250,15 +253,11 @@ func nox_audio_initall(a3 int) int {
 
 func sub_4311F0() int {
 	legacy.Sub_486FA0(int(memmap.Int32(0x587000, 94032)))
-	v2, free := alloc.Make([]int32{}, 7)
+	format, free := alloc.New(legacy.AudioFormat{})
 	defer free()
-	v2[2] = 22050
-	v2[1] = 0
-	v2[3] = 2
-	v2[4] = 2
-	v2[0] = 4
-	legacy.Sub_487D00(unsafe.Pointer(&v2[0]))
-	v0 := legacy.Sub_487150(-1, unsafe.Pointer(&v2[0]))
+	*format = legacy.AudioFormat{Format: 4, SampleRate: 22050, Channels: 2, BytesPerSample: 2}
+	legacy.Sub_487D00(format)
+	v0 := legacy.Sub_487150(-1, format)
 	legacy.Set_dword_5d4594_805984(v0)
 	return bool2int(v0 != nil && legacy.Sub_487790(v0, 16) == 16)
 }

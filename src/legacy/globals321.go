@@ -234,7 +234,7 @@ func g321ApplyEditField(win *C.nox_window, id int32) C.int {
 			v47 = 0
 		}
 	}
-	wideBuf, freeWide := alloc.Make([]C.wchar2_t{}, 8)
+	wideBuf, freeWide := alloc.New([8]C.wchar2_t{})
 	defer freeWide()
 	switch id {
 	case 10104:
@@ -515,9 +515,9 @@ func sub_455800() *C.int {
 	result := (*C.int)(unsafe.Pointer(uintptr(C.dword_5d4594_1045516)))
 	if C.dword_5d4594_1045516 != 0 {
 		v1 := C.nox_xxx_servGetPlrLimit_409FA0()
-		wideBuf, freeWide := alloc.Make([]C.wchar2_t{}, 10)
+		wideBuf, freeWide := alloc.New([10]C.wchar2_t{})
 		defer freeWide()
-		v5, freeV5 := alloc.Make([]C.wchar2_t{}, 26)
+		v5, freeV5 := alloc.New([26]C.wchar2_t{})
 		defer freeV5()
 		C.nox_itow(v1, &wideBuf[0], 10)
 		C.g321_call_field_94((*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045592)))), 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)

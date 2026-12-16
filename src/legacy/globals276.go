@@ -26,7 +26,6 @@ int nox_thing_monster_draw(nox_draw_viewport_t* vp, nox_drawable* dr);
 */
 import "C"
 import (
-	"encoding/binary"
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
@@ -158,36 +157,22 @@ func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 
 //export nox_xxx_netSendChat_528AC0
 func nox_xxx_netSendChat_528AC0(a1p *C.nox_object_t, a2 *C.wchar2_t, a3 C.wchar2_t) C.int {
-	v11p, free11 := alloc.Malloc(520)
-	defer free11()
-	v11 := unsafe.Slice((*byte)(v11p), 520)
-	v11[0] = byte(0xA8) // -88 MSG_TEXT_MESSAGE
-	v11[3] = 0
-	if nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a2))) != 0 {
-		v11[3] |= 2
-	} else {
-		v11[3] |= 4
-	}
-	v4 := uint16(nox_xxx_netGetUnitCodeServ_578AC0(a1p))
+	pkt, free := alloc.New(chatPacket{})
+	defer free()
+	narrow := nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a2))) != 0
+	code := uint16(nox_xxx_netGetUnitCodeServ_578AC0(a1p))
 	p1 := unsafe.Pointer(a1p)
-	binary.LittleEndian.PutUint16(v11[1:], v4)
-	binary.LittleEndian.PutUint16(v11[4:], uint16(int64(ldF32(p1, 56))))
-	binary.LittleEndian.PutUint16(v11[6:], uint16(int64(ldF32(p1, 60))))
-	binary.LittleEndian.PutUint16(v11[9:], uint16(a3))
-	v11[8] = byte(C.nox_wcslen(a2) + 1)
-	var v8 int
-	if v11[3]&4 != 0 {
-		C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(v11p, 11)), a2)
-		v8 = 2
+	pkt.init(code, uint16(int64(ldF32(p1, 56))), uint16(int64(ldF32(p1, 60))), uint16(a3), byte(C.nox_wcslen(a2)+1), narrow)
+	if narrow {
+		wstrToNarrowBuf(pkt.Text[:], a2)
 	} else {
-		wstrToNarrowBuf(v11[11:], a2)
-		v8 = 1
+		C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Text[0])), a2)
 	}
-	sz := v8*int(v11[8]) + 11
+	sz := pkt.size()
 	var result *C.nox_object_t
 	for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 		pl := ldPtr(ldPtr(unsafe.Pointer(i), 748), 276)
-		nox_netlist_addToMsgListCli_40EBC0(int(ldU8(pl, 2064)), 1, (*C.uchar)(v11p), sz)
+		nox_netlist_addToMsgListCli_40EBC0(int(ldU8(pl, 2064)), 1, (*C.uchar)(unsafe.Pointer(pkt)), sz)
 		result = i
 	}
 	_ = result
@@ -196,16 +181,16 @@ func nox_xxx_netSendChat_528AC0(a1p *C.nox_object_t, a2 *C.wchar2_t, a3 C.wchar2
 
 //export sub_4952E0
 func sub_4952E0(a1 *C.uint16_t) C.int {
-	v11p, free11 := alloc.Malloc(32 * 2)
+	v11p, free11 := alloc.New([32]C.wchar2_t{})
 	defer free11()
-	v12p, free12 := alloc.Malloc(32 * 2)
+	v12p, free12 := alloc.New([32]C.wchar2_t{})
 	defer free12()
-	v13p, free13 := alloc.Malloc(64 * 2)
+	v13p, free13 := alloc.New([64]C.wchar2_t{})
 	defer free13()
-	v11 := (*C.wchar2_t)(v11p)
-	v12 := (*C.wchar2_t)(v12p)
-	v13 := (*C.wchar2_t)(v13p)
-	*(*uint16)(v11p) = 0
+	v11 := &v11p[0]
+	v12 := &v12p[0]
+	v13 := &v13p[0]
+	v11p[0] = 0
 
 	p1 := unsafe.Pointer(a1)
 	file := internCStr("C:\\NoxPost\\src\\client\\Network\\deathmsg.c")
@@ -350,9 +335,8 @@ func nox_thing_weak_arrow_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 
 //export nox_client_screenParticleDraw_489700
 func nox_client_screenParticleDraw_489700(a1p unsafe.Pointer, p *C.nox_screenParticle) C.int {
-	xLeftP, freeXL := alloc.Malloc(8)
+	xLeft, freeXL := alloc.New(C.int2{})
 	defer freeXL()
-	xLeft := (*C.int2)(xLeftP)
 	xLeft.field_0 = C.int(int32(p.field_24) >> 16)
 	xLeft.field_4 = C.int(int32(p.field_28) >> 16)
 	if int32(xLeft.field_0) <= 0 || int32(xLeft.field_4) <= 0 ||

@@ -30,7 +30,7 @@ import (
 
 //export nox_xxx_mapgenAllocBuffer_5213E0
 func nox_xxx_mapgenAllocBuffer_5213E0() C.int {
-	C.dword_5d4594_2487556 = C.uint32_t(uintptr(C.calloc(1, 0x2000)))
+	C.dword_5d4594_2487556 = C.uint32_t(uintptr(unsafe.Pointer(nativeAlloc[[8192]byte]())))
 	return C.int(bool2int(C.dword_5d4594_2487556 != 0))
 }
 

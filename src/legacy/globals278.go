@@ -56,6 +56,7 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
@@ -76,9 +77,8 @@ func nox_thing_door_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 		dr.field_111 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr("DoorLockGoldSW")))))
 		dr.field_112 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr("DoorLockGoldSE")))))
 	}
-	a3Buf, freeA3 := alloc.Malloc(8)
+	a3, freeA3 := alloc.New(C.int2{})
 	defer freeA3()
-	a3 := (*C.int2)(a3Buf)
 	sub_4739E0(a1, (*C.int2)(unsafe.Pointer(&dr.pos)), a3)
 	a3.field_0 -= 64
 	a3.field_4 -= 79
@@ -228,9 +228,8 @@ func nox_thing_bubble_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 			return 0
 		}
 	}
-	xBuf, freeX := alloc.Malloc(8)
+	xLeft, freeX := alloc.New(C.int2{})
 	defer freeX()
-	xLeft := (*C.int2)(xBuf)
 	xLeft.field_0 = C.int(int32(ldU32(p1, 0)) + int32(ldU32(p2, 12)) - int32(ldU32(p1, 16)))
 	v5 := int32(ldU8(p2, 440))
 	xLeft.field_4 = C.int(int32(ldU32(p2, 16)) + int32(ldU32(p1, 4)) - int32(ldU32(p1, 20)) - int32(int16(ldU16(p2, 104))))
@@ -299,9 +298,9 @@ func nox_xxx_clientDrawAll_436100_draw_A() {
 		v10 := nox_xxx_guiFontPtrByName_43F360(internCStr("large"))
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(*memmap.PtrInt32(0x5D4594, 814540)))), 0, 0)
 		v11 := nox_strman_loadString_40F1D0(internCStr("InProgress"), nil, internCStr("C:\\NoxPost\\src\\client\\System\\client.c"), 1550)
-		szBuf, freeSz := alloc.Malloc(4)
+		szBuf, freeSz := alloc.New(C.int(0))
 		defer freeSz()
-		v22 := (*C.int)(szBuf)
+		v22 := szBuf
 		*v22 = 0
 		nox_xxx_drawGetStringSize_43F840(v10, v11, v22, nil, 0)
 		nox_xxx_drawSetTextColor_434390(int(C.nox_color_white_2523948))
@@ -314,9 +313,9 @@ func nox_xxx_clientDrawAll_436100_draw_A() {
 
 //export nox_xxx_clientDrawAll_436100_draw_B
 func nox_xxx_clientDrawAll_436100_draw_B() {
-	v25Buf, freeV25 := alloc.Malloc(256)
+	v25Buf, freeV25 := alloc.New([128]C.wchar2_t{})
 	defer freeV25()
-	v25 := (*C.wchar2_t)(v25Buf)
+	v25 := &v25Buf[0]
 	C.nox_wcscpy(v25, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 811376)))
 	v14 := (int(C.nox_win_width) - 310) / 2
 	v16 := (int(C.nox_win_height) - 200) / 2
@@ -327,10 +326,10 @@ func nox_xxx_clientDrawAll_436100_draw_B() {
 		*v15 = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(name))))
 	}
 	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(*v15))), v14, v16)
-	szBuf, freeSz := alloc.Malloc(8)
+	szBuf, freeSz := alloc.New(C.int2{})
 	defer freeSz()
-	v22 := (*C.int)(szBuf)
-	v23 := (*C.int)(unsafe.Add(szBuf, 4))
+	v22 := &szBuf.field_0
+	v23 := &szBuf.field_4
 	*v22 = 0
 	*v23 = 0
 	nox_xxx_drawGetStringSize_43F840(nil, v25, v22, v23, 220)
@@ -377,9 +376,9 @@ func sub_436F50() C.int {
 
 //export sub_4CBD30
 func sub_4CBD30() *C.char {
-	v12Buf, freeV12 := alloc.Malloc(256)
+	v12Buf, freeV12 := alloc.New([256]C.char{})
 	defer freeV12()
-	v12 := (*C.char)(v12Buf)
+	v12 := &v12Buf[0]
 
 	v0 := ldPtr(unsafe.Pointer(C.dword_5d4594_1522620), 32)
 	sub_42CD90()
@@ -469,10 +468,10 @@ func sub_4A22A0(a1 C.int, a2 *C.int) C.int {
 	p1 := intPtr(a1)
 	p2 := unsafe.Pointer(a2)
 	nox_xxx_bookGet_430B40_get_mouse_prev_seq()
-	posBuf, freePos := alloc.Malloc(8)
+	posBuf, freePos := alloc.New(C.nox_point{})
 	defer freePos()
-	xLeft := (*C.uint)(posBuf)
-	yTop := (*C.uint)(unsafe.Add(posBuf, 4))
+	xLeft := (*C.uint)(unsafe.Pointer(&posBuf.x))
+	yTop := (*C.uint)(unsafe.Pointer(&posBuf.y))
 	nox_client_wndGetPosition_46AA60((*C.nox_window)(p1), xLeft, yTop)
 	if int8(ldU8(p1, 4)) >= 0 {
 		if ldU32(p2, 20) != 0x80000000 {
@@ -598,14 +597,13 @@ func nox_xxx_netDrawRays_49BDD0(a1 *C.uchar) C.int {
 				v6 := nox_common_randomIntMinMax_415FF0(-20, 20, internCStr("C:\\NoxPost\\src\\Client\\Draw\\drawrays.c"), 106)
 				C.sub_499490(C.int(*memmap.PtrInt32(0x5D4594, 1304344)), (*C.uint16_t)(v3), C.int(v6), C.int(v12), C.char(v16), 0)
 			}
-			v19Buf, freeV19 := alloc.Malloc(8)
+			v19Buf, freeV19 := alloc.New(orbEndpoints{})
 			defer freeV19()
-			stU32(v19Buf, 0, ldU32(v2, 5))
-			stU32(v19Buf, 4, ldU32(v3, 0))
+			v19Buf.setPacked(ldU32(v2, 5), ldU32(v3, 0))
 			if nox_common_randomIntMinMax_415FF0(0, 100, internCStr("C:\\NoxPost\\src\\Client\\Draw\\drawrays.c"), 112) < 50 {
 				v13 := nox_common_randomIntMinMax_415FF0(-20, 20, internCStr("C:\\NoxPost\\src\\Client\\Draw\\drawrays.c"), 115)
 				v8 := nox_common_randomIntMinMax_415FF0(-20, 20, internCStr("C:\\NoxPost\\src\\Client\\Draw\\drawrays.c"), 114)
-				C.sub_499490(C.int(*memmap.PtrInt32(0x5D4594, 1304344)), (*C.uint16_t)(v19Buf), C.int(v8), C.int(v13), C.char(v16), 0)
+				C.sub_499490(C.int(*memmap.PtrInt32(0x5D4594, 1304344)), (*C.uint16_t)(unsafe.Pointer(v19Buf)), C.int(v8), C.int(v13), C.char(v16), 0)
 			}
 		case 0x91:
 			v17 := int8(nox_common_randomIntMinMax_415FF0(6, 12, internCStr("C:\\NoxPost\\src\\Client\\Draw\\drawrays.c"), 123))
@@ -635,9 +633,9 @@ func nox_xxx_netDrawRays_49BDD0(a1 *C.uchar) C.int {
 
 //export sub_454740
 func sub_454740() *C.int {
-	wideBuf, freeWide := alloc.Malloc(36)
+	wideBuf, freeWide := alloc.New([18]C.wchar2_t{})
 	defer freeWide()
-	wide := (*C.wchar2_t)(wideBuf)
+	wide := &wideBuf[0]
 
 	v0 := sub_416640()
 	w516 := (*nox_window)(intPtr(C.int(C.dword_5d4594_1045516)))
@@ -650,14 +648,14 @@ func sub_454740() *C.int {
 		p568 := intPtr(C.int(*memmap.PtrUint32(0x5D4594, 1045568)))
 		stU32(p568, 36, ldU32(p568, 36)|4)
 		C.nox_itow(C.int(ldU16(v0, 105)), wide, 10)
-		C.nox_go_window_call_94_278(C.int(C.dword_5d4594_1045584), 16414, C.int(uintptr(wideBuf)), 0)
+		C.nox_go_window_call_94_278(C.int(C.dword_5d4594_1045584), 16414, C.int(uintptr(unsafe.Pointer(wideBuf))), 0)
 	}
 	if int16(ldU16(v0, 107)) != -1 {
 		nox_xxx_wnd_46ABB0((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1045588))), 1)
 		p572 := intPtr(C.int(*memmap.PtrUint32(0x5D4594, 1045572)))
 		stU32(p572, 36, ldU32(p572, 36)|4)
 		C.nox_itow(C.int(ldU16(v0, 107)), wide, 10)
-		C.nox_go_window_call_94_278(C.int(C.dword_5d4594_1045588), 16414, C.int(uintptr(wideBuf)), 0)
+		C.nox_go_window_call_94_278(C.int(C.dword_5d4594_1045588), 16414, C.int(uintptr(unsafe.Pointer(wideBuf))), 0)
 	}
 	v3 := nox_xxx_wndGetChildByID_46B0C0(w516, 10124)
 	if int8(ldU8(v0, 102)) < 0 {
@@ -716,7 +714,7 @@ func sub_454740() *C.int {
 		}
 	}
 	C.nox_itow(C.int(ldU8(v0, 104)), wide, 10)
-	C.nox_go_window_call_94_278(C.int(*memmap.PtrInt32(0x5D4594, 1045592)), 16414, C.int(uintptr(wideBuf)), 0)
+	C.nox_go_window_call_94_278(C.int(*memmap.PtrInt32(0x5D4594, 1045592)), 16414, C.int(uintptr(unsafe.Pointer(wideBuf))), 0)
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
 		p := unsafe.Pointer(i)
 		if ldU8(p, 2064) != 31 || !noxflags.HasEngine(noxflags.EngineNoRendering) {
@@ -1033,9 +1031,19 @@ func nox_thing_animate_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 
 //export nox_things_animate_state_draw_parse
 func nox_things_animate_state_draw_parse(obj *C.nox_thing, f *C.nox_memfile, attrValue *C.char) C.bool {
-	const dataSz = 0x94
-	drawCbData := C.calloc(1, dataSz)
-	stU32(drawCbData, 0, dataSz)
+	data := nativeAlloc[client.AnimateStateDrawData]()
+	if data == nil {
+		return false
+	}
+	data.Size = uint32(unsafe.Sizeof(*data))
+	defer func() {
+		if data != nil {
+			for _, state := range data.States {
+				C.free(unsafe.Pointer(state.Frames[0]))
+			}
+			C.free(unsafe.Pointer(data))
+		}
+	}()
 	for {
 		cmd := C.nox_memfile_read_u32(f)
 		if cmd == 0x454E4420 {
@@ -1058,7 +1066,10 @@ func nox_things_animate_state_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 		} else if params&8 != 0 {
 			offsetIdx = 2
 		}
-		v9 := C.int(uintptr(unsafe.Add(drawCbData, 4*(12*offsetIdx+1))))
+		state := &data.States[offsetIdx]
+		C.free(unsafe.Pointer(state.Frames[0]))
+		state.Frames[0] = nil
+		v9 := C.int(uintptr(unsafe.Pointer(state)))
 		if C.nox_xxx_loadVectorAnimated_44B8B0(v9, f) == 0 {
 			return false
 		}
@@ -1068,7 +1079,8 @@ func nox_things_animate_state_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 	}
 	obj.field_54 = 2
 	obj.draw_func = (*[0]byte)(C.nox_go_ptr_anim_state_draw_278())
-	obj.field_5c = drawCbData
+	obj.field_5c = unsafe.Pointer(data)
+	data = nil
 	return true
 }
 

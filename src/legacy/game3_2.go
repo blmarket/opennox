@@ -71,57 +71,57 @@ func sub_4D0CC0(a1 *C.char) {
 func sub_4D3C80(a1 *C.uint32_t) *C.uint32_t {
 	// Sorts the 4 points by their extremes. As in C, a comparison of a field (uint32_t) with a
 	// local (int) is unsigned, and of two locals is signed.
-	a := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 8)
-	v2 := int32(a[3])
-	v10, v3, v11 := a[0], int32(a[1]), a[1]
+	a := (*mapCorners)(unsafe.Pointer(a1))
+	v2 := int32(a[1].Y)
+	v10, v3, v11 := a[0].X, int32(a[0].Y), a[0].Y
 	if v2 < v3 {
-		v3, v10, v11 = int32(a[3]), a[2], a[3]
+		v3, v10, v11 = int32(a[1].Y), a[1].X, a[1].Y
 	}
-	if a[5] < uint32(v3) {
-		v10, v3, v11 = a[4], int32(a[5]), a[5]
+	if a[2].Y < uint32(v3) {
+		v10, v3, v11 = a[2].X, int32(a[2].Y), a[2].Y
 	}
-	if a[7] < uint32(v3) {
-		v10, v11 = a[6], a[7]
+	if a[3].Y < uint32(v3) {
+		v10, v11 = a[3].X, a[3].Y
 	}
-	v4, v12 := int32(a[2]), a[3]
-	if a[0] < uint32(v4) {
-		v4, v12 = int32(a[0]), a[1]
+	v4, v12 := int32(a[1].X), a[1].Y
+	if a[0].X < uint32(v4) {
+		v4, v12 = int32(a[0].X), a[0].Y
 	}
-	if a[4] < uint32(v4) {
-		v4, v12 = int32(a[4]), a[5]
+	if a[2].X < uint32(v4) {
+		v4, v12 = int32(a[2].X), a[2].Y
 	}
-	v5 := int32(a[6])
+	v5 := int32(a[3].X)
 	if v5 < v4 {
-		v4, v12 = int32(a[6]), a[7]
+		v4, v12 = int32(a[3].X), a[3].Y
 	}
-	v6, v7 := int32(a[4]), a[5]
-	if a[0] > uint32(v6) {
-		v6, v7 = int32(a[0]), a[1]
+	v6, v7 := int32(a[2].X), a[2].Y
+	if a[0].X > uint32(v6) {
+		v6, v7 = int32(a[0].X), a[0].Y
 	}
-	if a[2] > uint32(v6) {
-		v7, v6 = a[3], int32(a[2])
+	if a[1].X > uint32(v6) {
+		v7, v6 = a[1].Y, int32(a[1].X)
 	}
 	if v5 > v6 {
-		v6, v7 = int32(a[6]), a[7]
+		v6, v7 = int32(a[3].X), a[3].Y
 	}
-	v8, v9 := int32(a[7]), a[6]
-	if a[1] > uint32(v8) {
-		v9, v8 = a[0], int32(a[1])
+	v8, v9 := int32(a[3].Y), a[3].X
+	if a[0].Y > uint32(v8) {
+		v9, v8 = a[0].X, int32(a[0].Y)
 	}
 	if v2 > v8 {
-		v9, v8 = a[2], int32(a[3])
+		v9, v8 = a[1].X, int32(a[1].Y)
 	}
-	if a[5] > uint32(v8) {
-		v9, v8 = a[4], int32(a[5])
+	if a[2].Y > uint32(v8) {
+		v9, v8 = a[2].X, int32(a[2].Y)
 	}
-	a[6] = v9
-	a[0] = v10
-	a[2] = uint32(v4)
-	a[7] = uint32(v8)
-	a[1] = v11
-	a[4] = uint32(v6)
-	a[5] = v7
-	a[3] = v12
+	a[3].X = v9
+	a[0].X = v10
+	a[1].X = uint32(v4)
+	a[3].Y = uint32(v8)
+	a[0].Y = v11
+	a[2].X = uint32(v6)
+	a[2].Y = v7
+	a[1].Y = v12
 	return a1
 }
 

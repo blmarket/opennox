@@ -329,6 +329,11 @@ func nox_game_showSelChar4A4DB0() bool {
 	return true
 }
 
+func newCoopSaveSlots() []server.SaveGameInfo {
+	saves, _ := alloc.NewT[[NOX_SAVEGAME_XXX_MAX]server.SaveGameInfo]()
+	return saves[:]
+}
+
 func nox_xxx_findAutosaves_4A5150() {
 	wlist := winCharList
 	wnames := winCharListNames
@@ -339,7 +344,7 @@ func nox_xxx_findAutosaves_4A5150() {
 	ifs.Mkdir(PathName)
 	if noxflags.HasGame(noxflags.GameModeCoop) {
 		saveLog.Printf("scanning path for coop saves: %q", PathName)
-		nox_xxx_saves_arr, _ = alloc.Make([]server.SaveGameInfo{}, NOX_SAVEGAME_XXX_MAX)
+		nox_xxx_saves_arr = newCoopSaveSlots()
 		nox_savegame_sub_46CE40(wlist, wnames, wstyle, nox_xxx_saves_arr)
 		return
 	}

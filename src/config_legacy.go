@@ -629,21 +629,34 @@ func configGetVolumeGain(ind VolumeControl) float32 {
 	return float32(configGetVolume(ind)) / float32(VolumeMax)
 }
 
-func sub_432E50(val string, ind int) error {
-	sub := strings.SplitN(val, ",", 12)
-	if len(sub) > 12 {
-		return fmt.Errorf("invalid filter values: %q", val)
-	}
-	arr, freeArr := alloc.Make([]int32{}, 12)
-	defer freeArr()
-	for i, s := range sub {
-		v, err := strconv.Atoi(s)
+type serverFilter struct {
+	Value int32
+	Data  [11]int32
+}
+
+func (f *serverFilter) parse(val string) error {
+	*f = serverFilter{}
+	for i, part := range strings.SplitN(val, ",", 1+len(f.Data)) {
+		v, err := strconv.Atoi(part)
 		if err != nil {
 			return err
 		}
-		arr[i] = int32(v)
+		if i == 0 {
+			f.Value = int32(v)
+		} else {
+			f.Data[i-1] = int32(v)
+		}
 	}
-	legacy.Sub_489FF0(ind, int(arr[0]), unsafe.Pointer(&arr[1]))
+	return nil
+}
+
+func sub_432E50(val string, ind int) error {
+	f, free := alloc.New(serverFilter{})
+	defer free()
+	if err := f.parse(val); err != nil {
+		return err
+	}
+	legacy.Sub_489FF0(ind, int(f.Value), unsafe.Pointer(&f.Data))
 	return nil
 }
 

@@ -20,6 +20,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_playerMakeDefItems_4EF7D0
@@ -84,70 +85,70 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 			v10 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csUC1)))
 			freeUC1()
 			v11 := C.nox_xxx_modifGetDescById_413330(v10)
-			v18, freeV18 := alloc.Make([]uint32{}, 5)
+			v18, freeV18 := alloc.New(server.ModifierInitData{})
 			defer freeV18()
 
 			pl := ldPtr(v4, 276)
 			if noxflags.HasGame(2560) || ldU8(pl, 2251) != 0 {
 				if (ldU32(pl, 0) & 0x400) == 0 {
-					v18[0] = 0
-					v18[1] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 84))))))
-					v18[2] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 85))))))
-					v18[3] = 0
+					v18.Modifiers[0] = nil
+					v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 84)))))
+					v18.Modifiers[2] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 85)))))
+					v18.Modifiers[3] = nil
 					cs, freeCs := alloc.CString("StreetShirt")
-					C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(&v18[0])), 1, 0)
+					C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
 					freeCs()
 				}
 			}
 			if (ldU8(ldPtr(v4, 276), 0) & 4) == 0 {
-				v18[0] = 0
-				v18[1] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 83))))))
-				v18[2] = 0
-				v18[3] = 0
+				v18.Modifiers[0] = nil
+				v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 83)))))
+				v18.Modifiers[2] = nil
+				v18.Modifiers[3] = nil
 				cs, freeCs := alloc.CString("StreetPants")
-				C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(&v18[0])), 1, 0)
+				C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				freeCs()
 			}
 			if (ldU8(ldPtr(v4, 276), 0) & 1) == 0 {
-				v18[0] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 87))))))
-				v18[1] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 86))))))
-				v18[2] = 0
-				v18[3] = 0
+				v18.Modifiers[0] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 87)))))
+				v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(ldU32(v11, 4) + uint32(ldU8(v19, 86)))))
+				v18.Modifiers[2] = nil
+				v18.Modifiers[3] = nil
 				cs, freeCs := alloc.CString("StreetSneakers")
-				C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(&v18[0])), 1, 0)
+				C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				freeCs()
 			}
 			if noxflags.HasGame(2048) {
 				csAQ, freeAQ := alloc.CString("ArmorQuality1")
 				v13 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csAQ)))
 				freeAQ()
-				v18[0] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(v13)))
-				v18[2] = 0
-				v18[3] = 0
+				v18.Modifiers[0] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v13))
+				v18.Modifiers[2] = nil
+				v18.Modifiers[3] = nil
 				if ldU8(ldPtr(v4, 276), 2251) != 0 {
-					v18[1] = 0
+					v18.Modifiers[1] = nil
 				} else {
 					csM1, freeM1 := alloc.CString("Material1")
 					v14 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csM1)))
 					freeM1()
-					v18[1] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(v14)))
+					v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v14))
 				}
 				namePtr := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(206376+4*uint32(ldU8(ldPtr(v4, 276), 2251)))))
-				r := C.nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(&v18[0])), 1, 0)
+				r := C.nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				v7 = (v7 & 0xFFFFFF00) | uint32(uint8(uintptr(unsafe.Pointer(r))))
 			} else if noxflags.HasGame(4096) && C.sub_4CFE00() >= 0 {
-				v18[0] = 0
-				v18[1] = 0
-				v18[2] = 0
-				v18[3] = 0
+				v18.Modifiers[0] = nil
+				v18.Modifiers[1] = nil
+				v18.Modifiers[2] = nil
+				v18.Modifiers[3] = nil
 				if ldU8(ldPtr(v4, 276), 2251) == 1 {
 					csR1, freeR1 := alloc.CString("Replenishment1")
 					v15 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
 					freeR1()
-					v18[2] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(v15)))
+					v18.Modifiers[2] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v15))
 				}
 				namePtr := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(206388+4*uint32(ldU8(ldPtr(v4, 276), 2251)))))
-				r := C.nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(&v18[0])), 1, 0)
+				r := C.nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				v7 = (v7 & 0xFFFFFF00) | uint32(uint8(uintptr(unsafe.Pointer(r))))
 			} else {
 				cls := ldU8(ldPtr(v4, 276), 2251)

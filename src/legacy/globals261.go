@@ -18,6 +18,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the coordinates of the map generator, of the reports of experience, earthquakes and
@@ -402,10 +403,10 @@ func nox_xxx_calcBoltDamage_4EF1E0(a1, a2 C.int) C.double {
 	if memmap.Uint32(0x5D4594, 1568264) == 0 {
 		*memmap.PtrUint32(0x5D4594, 1568264) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArcherBolt")))
 	}
-	p2 := intPtr(a2)
-	delta := float64(int(a1)-int(ldU16(p2, 60))) * float64(*(*float32)(unsafe.Add(p2, 64)))
-	if !bool(nox_common_gameFlags_check_40A5C0(2048)) || ldU32(p2, 4) != memmap.Uint32(0x5D4594, 1568264) {
-		return C.double(delta + float64(ldU16(p2, 72)))
+	mod := (*server.Modifier)(intPtr(a2))
+	delta := float64(int(a1)-int(mod.ReqStrength60)) * float64(mod.DamageCoeffOrArmor64)
+	if !bool(nox_common_gameFlags_check_40A5C0(2048)) || mod.TypeInd != memmap.Uint32(0x5D4594, 1568264) {
+		return C.double(delta + float64(mod.DamageMin72))
 	}
 	return C.double(GetServer().S().Balance.Float("BoltSoloDamageMin") + delta)
 }

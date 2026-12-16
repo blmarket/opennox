@@ -10,6 +10,7 @@ import (
 	"github.com/opennox/libs/types"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/common/unit/ai"
 	"github.com/opennox/opennox/v1/legacy"
@@ -437,11 +438,11 @@ func (a *aiData) shouldUnitListen(u *server.Object, lis *MonsterListen) bool {
 	}
 	if v12 := legacy.Sub_501C00(lis.pos, lis.obj); v12 != 0 {
 		pos := u.Pos()
-		cpi, free := alloc.Make([]int32{}, 2)
+		cpi, free := alloc.New(ntype.Point32{})
 		defer free()
-		cpi[0] = int32(pos.X)
-		cpi[1] = int32(pos.Y)
-		resp := legacy.Nox_xxx_polygonIsPlayerInPolygon_4217B0(unsafe.Pointer(&cpi[0]), 0)
+		cpi.X = int32(pos.X)
+		cpi.Y = int32(pos.Y)
+		resp := legacy.Nox_xxx_polygonIsPlayerInPolygon_4217B0(unsafe.Pointer(cpi), 0)
 		if resp != nil && byte(v12) != *(*byte)(unsafe.Add(unsafe.Pointer(&resp.Field_0[32]), 2)) {
 			return false
 		}

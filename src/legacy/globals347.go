@@ -12,6 +12,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func g347CountModif(base uintptr, tierMask, itemMask uint32, descOff int, exclOff uintptr, enchFlag uint8) int32 {
@@ -144,7 +145,7 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 		return (*C.uint32_t)(unsafe.Pointer(v14))
 	}
 
-	v67, freeV67 := alloc.Make([]uint32{}, 5)
+	v67, freeV67 := alloc.New(server.ModifierInitData{})
 	defer freeV67()
 
 	var v17 uint16
@@ -221,7 +222,7 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 		if cnt := g347CountModif(210852, v64, v13, 32, 12, 0); cnt != 0 {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, _, ok := g347PickModif(210852, v64, v13, 32, 12, 0, pick); ok {
-				v67[0] = val
+				v67.Modifiers[0] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 			}
 		}
 	}
@@ -229,7 +230,7 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 		if cnt := g347CountModif(210996, v64, v13, 32, 12, 0); cnt != 0 {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, _, ok := g347PickModif(210996, v64, v13, 32, 12, 0, pick); ok {
-				v67[1] = val
+				v67.Modifiers[1] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 			}
 		}
 	}
@@ -238,7 +239,7 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, idx, ok := g347PickModif(209340, v64, v13, 32, 12, 1, pick); ok {
 				v65 = idx
-				v67[2] = val
+				v67.Modifiers[2] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 			}
 		}
 	}
@@ -248,12 +249,12 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, idx, ok := g347PickModif(209340, v55, v13, 32, 12, 2, pick); ok {
 				if memmap.Uint8(0x587000, uintptr(209336+24*v65)) != memmap.Uint8(0x587000, uintptr(209336+24*idx)) {
-					v67[3] = val
+					v67.Modifiers[3] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 				}
 			}
 		}
 	}
-	C.nox_xxx_modifSetItemAttrs_4E4990(v14, (*C.int)(unsafe.Pointer(&v67[0])))
+	C.nox_xxx_modifSetItemAttrs_4E4990(v14, (*C.int)(unsafe.Pointer(v67)))
 	return (*C.uint32_t)(unsafe.Pointer(v14))
 }
 
@@ -311,21 +312,21 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 	p14 := unsafe.Pointer(v13)
 	v14 := C.int(uintptr(p14))
 
-	v76, freeV76 := alloc.Make([]uint32{}, 5)
+	v76, freeV76 := alloc.New(server.ModifierInitData{})
 	defer freeV76()
 
 	if (ldU32(p14, 8)&0x1000) != 0 && (ldU32(p14, 12)&0x47F0000) != 0 {
 		namePtr := *memmap.PtrPtr(0x587000, uintptr(208180+20*v9))
 		if *(*uint8)(namePtr) == 35 {
-			v76[0] = 0
-			v76[1] = 0
+			v76.Modifiers[0] = nil
+			v76.Modifiers[1] = nil
 			csR1, freeR1 := alloc.CString("Replenishment1")
 			v16 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
 			freeR1()
-			v76[2] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(v16)))
-			v76[3] = 0
-			v76[4] = 0
-			C.nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(&v76[0])))
+			v76.Modifiers[2] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v16))
+			v76.Modifiers[3] = nil
+			v76.Field16 = 0
+			C.nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(v76)))
 		}
 		return v14
 	}
@@ -418,7 +419,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 		if cnt := g347CountModif(210708, v72, v73, 28, 16, 0); cnt != 0 {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, _, ok := g347PickModif(210708, v72, v73, 28, 16, 0, pick); ok {
-				v76[0] = val
+				v76.Modifiers[0] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 			}
 		}
 	}
@@ -426,7 +427,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 		if cnt := g347CountModif(210996, v72, v73, 28, 16, 0); cnt != 0 {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, _, ok := g347PickModif(210996, v72, v73, 28, 16, 0, pick); ok {
-				v76[1] = val
+				v76.Modifiers[1] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 			}
 		}
 	}
@@ -436,7 +437,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, idx, ok := g347PickModif(209340, v50, v73, 28, 16, 1, pick); ok {
 				v74 = idx
-				v76[2] = val
+				v76.Modifiers[2] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 			}
 		}
 	}
@@ -446,11 +447,11 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 			pick := int32(C.nox_common_randomInt_415FA0(0, C.int(cnt-1)))
 			if val, idx, ok := g347PickModif(209340, v62, v73, 28, 16, 2, pick); ok {
 				if memmap.Uint8(0x587000, uintptr(209336+24*v74)) != memmap.Uint8(0x587000, uintptr(209336+24*idx)) {
-					v76[3] = val
+					v76.Modifiers[3] = (*server.ModifierEff)(unsafe.Pointer(uintptr(val)))
 				}
 			}
 		}
 	}
-	C.nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(&v76[0])))
+	C.nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(v76)))
 	return v14
 }

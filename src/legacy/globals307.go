@@ -584,7 +584,7 @@ func sub_425AD0(a1 C.int, a2 *C.wchar2_t) *C.nox_player_team_t {
 	if C.sub_425AA0(a1) != 0 {
 		return nil
 	}
-	v2 := (*C.nox_player_team_t)(C.calloc(1, C.sizeof_nox_player_team_t))
+	v2 := nativeAlloc[C.nox_player_team_t]()
 	v2.id = a1
 	C.nox_wcscpy(&v2.name[0], a2)
 	v2.team = 0
@@ -596,7 +596,7 @@ func sub_425AD0(a1 C.int, a2 *C.wchar2_t) *C.nox_player_team_t {
 
 //export sub_425B30
 func sub_425B30(a1 *C.nox_player_team_t, a2 C.int) {
-	v2 := (*C.nox_player_team_member_t)(C.calloc(1, C.sizeof_nox_player_team_member_t))
+	v2 := nativeAlloc[C.nox_player_team_member_t]()
 	v2.player_ind = a2
 	C.sub_425770(unsafe.Pointer(v2))
 	nox_common_list_append_4258E0(&a1.members, &v2.list)

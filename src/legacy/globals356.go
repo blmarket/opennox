@@ -27,7 +27,7 @@ func nox_xxx_mapgen_521C60(theme C.int, rules *C.nox_mapgen_foreach_t) C.int {
 
 //export sub_521CB0
 func sub_521CB0(theme C.int, r *C.nox_mapgen_room_t, item *C.nox_mapgen_decorItem_t, index C.int) C.int {
-	obj := mapGenAlloc[C.nox_mapgen_roomObj_t]()
+	obj := nativeAlloc[C.nox_mapgen_roomObj_t]()
 	if obj == nil || !mapGenFitPrefab(r, obj, index) {
 		C.free(unsafe.Pointer(obj))
 		return 0

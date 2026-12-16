@@ -19,6 +19,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_useLesserFireballStaff_53F290
@@ -121,23 +122,23 @@ func nox_xxx_useWandCastSpell_53F4F0(a1 C.int, a2 *C.uint32_t) C.int {
 	if s.Frame()-ldU32(v2, 104) < cd {
 		return 0
 	}
-	v11, freeV11 := alloc.Make([]uint32{}, 3)
+	v11, freeV11 := alloc.New(server.SpellAcceptArg{})
 	defer freeV11()
-	v11p := unsafe.Pointer(&v11[0])
+	v11p := unsafe.Pointer(v11)
 	if ldU8(p1, 8)&4 != 0 {
 		v4 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
 		pl := unsafe.Pointer(uintptr(ldU32(v4, 276)))
-		stF32(v11p, 4, float32(int32(ldU32(pl, 2284))))
-		stF32(v11p, 8, float32(int32(ldU32(pl, 2288))))
+		v11.Pos.X = float32(int32(ldU32(pl, 2284)))
+		v11.Pos.Y = float32(int32(ldU32(pl, 2288)))
 		if v5 := ldU32(v4, 288); v5 != 0 {
-			v11[0] = v5
+			v11.Obj = (*server.Object)(unsafe.Pointer(uintptr(v5)))
 		} else {
-			v11[0] = uint32(a1)
+			v11.Obj = (*server.Object)(unsafe.Pointer(uintptr(uint32(a1))))
 		}
 	} else {
-		stU32(v11p, 4, ldU32(p1, 56))
-		stU32(v11p, 8, ldU32(p1, 60))
-		v11[0] = uint32(a1)
+		v11.Pos.X = ldF32(p1, 56)
+		v11.Pos.Y = ldF32(p1, 60)
+		v11.Obj = (*server.Object)(unsafe.Pointer(uintptr(uint32(a1))))
 	}
 	v7 := int(ldU32(v2, 92))
 	stU32(v2, 96, ldU32(v2, 96)|4)
@@ -327,19 +328,19 @@ func nox_xxx_mobActionCast_5413B0(a1p *C.nox_object_t, a2 C.int) C.char {
 	}
 	v4 := ldU8(unsafe.Pointer(v2), 481)
 	if uint32(v4) == ldU32(unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(v2), 484))), 216) {
-		v8, freeV8 := alloc.Make([]uint32{}, 3)
+		v8, freeV8 := alloc.New(server.SpellAcceptArg{})
 		defer freeV8()
-		v8p := unsafe.Pointer(&v8[0])
+		v8p := unsafe.Pointer(v8)
 		if a2 != 0 {
 			if a2 != 1 {
 				return C.char(a2 - 1)
 			}
-			v8[0] = 0
-			v8[1] = ldU32(v3, 12)
-			v8[2] = ldU32(v3, 16)
+			v8.Obj = nil
+			v8.Pos.X = ldF32(v3, 12)
+			v8.Pos.Y = ldF32(v3, 16)
 		} else {
-			v8[0] = ldU32(v3, 12)
-			nox_xxx_mobCastRandomRecoil_541490(C.int(uintptr(p1)), (*C.float)(unsafe.Pointer(uintptr(v8[0]))), (*C.float2)(unsafe.Add(v8p, 4)))
+			v8.Obj = (*server.Object)(unsafe.Pointer(uintptr(ldU32(v3, 12))))
+			nox_xxx_mobCastRandomRecoil_541490(C.int(uintptr(p1)), (*C.float)(unsafe.Pointer(v8.Obj)), (*C.float2)(unsafe.Pointer(&v8.Pos)))
 		}
 		b29 := C.nox_xxx_testUnitBuffs_4FF350(a1p, 29)
 		if b29 == 0 {

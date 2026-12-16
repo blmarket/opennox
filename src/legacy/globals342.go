@@ -156,7 +156,7 @@ func nox_xxx_pickupFlagCtf_4EA490(a1, a2 C.int) {
 			stU32(v5, 8, 0)
 			C.sub_4E82C0(C.uchar(ldU8(p2, 52)), 0, C.char(v4), 0)
 		} else {
-			v18, freeV18 := alloc.Make([]byte{}, 10)
+			v18, freeV18 := alloc.New(teamNotice{})
 			defer freeV18()
 			for v6 := uintptr(ldU32(p2, 504)); v6 != 0; v6 = uintptr(ldU32(unsafe.Pointer(v6), 496)) {
 				pv6 := unsafe.Pointer(v6)
@@ -180,9 +180,9 @@ func nox_xxx_pickupFlagCtf_4EA490(a1, a2 C.int) {
 					C.nox_xxx_netMarkMinimapForAll_4174B0(C.int(v6), 1)
 					stU32(v8, 8, 0)
 					C.sub_4E82C0(C.uchar(v17), 0, C.char(v19), 0)
-					stU32(unsafe.Pointer(&v18[0]), 2, ldU32(p2, 36))
-					stU32(unsafe.Pointer(&v18[0]), 6, uint32(v19))
-					C.nox_xxx_netInformTextMsg2_4DA180(5, (*C.uint8_t)(unsafe.Pointer(&v18[0])))
+					v18.Unit.set(ldU32(p2, 36))
+					v18.Team.set(uint32(v19))
+					C.nox_xxx_netInformTextMsg2_4DA180(5, (*C.uint8_t)(unsafe.Pointer(v18)))
 					if v9 > 0 {
 						for v11 := C.nox_server_teamFirst_418B10(); v11 != nil; v11 = C.nox_server_teamNext_418B60(v11) {
 							if int32(ldU32(unsafe.Pointer(v11), 13*4)) >= v9 {
@@ -213,10 +213,10 @@ func nox_xxx_pickupFlagCtf_4EA490(a1, a2 C.int) {
 				pl := ldPtr(ud2, 276)
 				stU32(pl, 4, ldU32(pl, 4)|1)
 				C.sub_4D82F0(255, (*C.uint32_t)(p1))
-				v18, freeV18 := alloc.Make([]byte{}, 10)
-				stU32(unsafe.Pointer(&v18[0]), 2, ldU32(p2, 36))
-				stU32(unsafe.Pointer(&v18[0]), 6, uint32(v14))
-				C.nox_xxx_netInformTextMsg2_4DA180(6, (*C.uint8_t)(unsafe.Pointer(&v18[0])))
+				v18, freeV18 := alloc.New(teamNotice{})
+				v18.Unit.set(ldU32(p2, 36))
+				v18.Team.set(uint32(v14))
+				C.nox_xxx_netInformTextMsg2_4DA180(6, (*C.uint8_t)(unsafe.Pointer(v18)))
 				freeV18()
 				C.nox_xxx_netUnmarkMinimapSpec_417470(a1, 1)
 				stU32(v20, 8, 0)
@@ -308,10 +308,10 @@ func sub_4EA800(a1, a2 C.int) C.short {
 					}
 				}
 				nox_xxx_aud_501960(929, (*C.nox_object_t)(p1), 0, 0)
-				v17, freeV17 := alloc.Make([]byte{}, 10)
-				stU32(unsafe.Pointer(&v17[0]), 2, ldU32(v7, 36))
-				stU32(unsafe.Pointer(&v17[0]), 6, uint32(ldU8(unsafe.Pointer(v6), 57)))
-				C.nox_xxx_netInformTextMsg2_4DA180(9, (*C.uint8_t)(unsafe.Pointer(&v17[0])))
+				v17, freeV17 := alloc.New(teamNotice{})
+				v17.Unit.set(ldU32(v7, 36))
+				v17.Team.set(uint32(ldU8(unsafe.Pointer(v6), 57)))
+				C.nox_xxx_netInformTextMsg2_4DA180(9, (*C.uint8_t)(unsafe.Pointer(v17)))
 				freeV17()
 				C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Add(v3, 56)))
 				if v8 > 0 {
@@ -442,19 +442,19 @@ func nox_xxx_collideChakram_4EAF00(a1, a2 C.int, a3 *C.float) {
 	}
 	if ldU32(p2, 16)&0x8000 == 0 && v12 != nil {
 		v14 := nox_xxx_unitGetStrength_4F9FD0(C.int(uintptr(v11)))
-		v22, freeV22 := alloc.Make([]uint32{}, 9)
+		v22, freeV22 := alloc.New(attackData{})
 		defer freeV22()
-		v22[4] = ldU32(p1, 56)
-		v22[5] = ldU32(p1, 60)
-		v22[7] = uint32(a1)
-		v22[0] = math.Float32bits(float32(C.nox_xxx_calcBoltDamage_4EF1E0(v14, C.int(uintptr(v12)))))
-		v22[1] = 0
-		v22[2] = math.Float32bits(float32(float64(ldF32(p1, 176)) + 30.0))
-		v22[3] = uint32(uintptr(v11))
-		v22[6] = 0
-		C.nox_xxx_itemApplyAttackEffect_538840(a1, C.int(uintptr(v11)), C.int(uintptr(unsafe.Pointer(&v22[0]))))
-		C.nox_xxx_playerPreAttackEffects_538290(a2, C.int(uintptr(v11)), a1, C.int(uintptr(unsafe.Pointer(&v22[0]))))
-		dmg := int64(float64(math.Float32frombits(v22[0])) + math.Float64frombits(uint64(C.qword_581450_9544)))
+		v22.Position.X = ldF32(p1, 56)
+		v22.Position.Y = ldF32(p1, 60)
+		v22.Item = uint32(a1)
+		v22.Damage = float32(C.nox_xxx_calcBoltDamage_4EF1E0(v14, C.int(uintptr(v12))))
+		v22.DamageType = 0
+		v22.Reach = float32(float64(ldF32(p1, 176)) + 30.0)
+		v22.Attacker = uint32(uintptr(v11))
+		v22.Flags = 0
+		C.nox_xxx_itemApplyAttackEffect_538840(a1, C.int(uintptr(v11)), C.int(uintptr(unsafe.Pointer(v22))))
+		C.nox_xxx_playerPreAttackEffects_538290(a2, C.int(uintptr(v11)), a1, C.int(uintptr(unsafe.Pointer(v22))))
+		dmg := int64(float64(v22.Damage) + math.Float64frombits(uint64(C.qword_581450_9544)))
 		C.g342_call_v5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(v11)), a1, C.int(uint32(dmg)), 0)
 		if ldU32(p2, 16)&0x8020 == 0 {
 			stU32(v4, 12, uint32(a2))

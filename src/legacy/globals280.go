@@ -73,6 +73,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func rd280U8(p, off uintptr) uint8       { return *(*uint8)(unsafe.Pointer(p + off)) }
@@ -103,12 +104,12 @@ func playerInfoStructParser_0(a1p unsafe.Pointer) C.char {
 	if v1 == nil {
 		return 0
 	}
-	pDst, freeDst := alloc.Malloc(64)
+	pDst, freeDst := alloc.New([64]C.char{})
 	defer freeDst()
 	for {
 		v1p := uintptr(unsafe.Pointer(v1))
-		nox_CharToOemW((*C.wchar2_t)(unsafe.Pointer(v1p+4704)), (*C.char)(pDst))
-		if C.strcmp((*C.char)(pDst), (*C.char)(unsafe.Pointer(a1+2))) == 0 {
+		nox_CharToOemW((*C.wchar2_t)(unsafe.Pointer(v1p+4704)), &pDst[0])
+		if C.strcmp(&pDst[0], (*C.char)(unsafe.Pointer(a1+2))) == 0 {
 			break
 		}
 		v1 = C.nox_common_playerInfoGetNext_416EE0(v1)
@@ -133,12 +134,12 @@ func playerInfoStructParser_1(a1p unsafe.Pointer, a3 *C.int) C.char {
 	if v3 == nil {
 		return 0
 	}
-	pDst, freeDst := alloc.Malloc(64)
+	pDst, freeDst := alloc.New([64]C.char{})
 	defer freeDst()
 	for {
 		v3p := uintptr(unsafe.Pointer(v3))
-		nox_CharToOemW((*C.wchar2_t)(unsafe.Pointer(v3p+4704)), (*C.char)(pDst))
-		if C.strcmp((*C.char)(pDst), (*C.char)(unsafe.Pointer(a1+2))) == 0 {
+		nox_CharToOemW((*C.wchar2_t)(unsafe.Pointer(v3p+4704)), &pDst[0])
+		if C.strcmp(&pDst[0], (*C.char)(unsafe.Pointer(a1+2))) == 0 {
 			break
 		}
 		v3 = C.nox_common_playerInfoGetNext_416EE0(v3)
@@ -606,7 +607,7 @@ func sub_4C3620() *C.char {
 	w48 := C.int(uintptr(unsafe.Pointer(C.dword_5d4594_1321248)))
 	v0 := uintptr(rd280U32(uintptr(unsafe.Pointer(C.dword_5d4594_1321240)), 32))
 	C.sub_42CD90()
-	v12, freeV12 := alloc.Malloc(256)
+	v12, freeV12 := alloc.New([256]C.char{})
 	defer freeV12()
 	for i := int32(0); i < int32(rd280I16(v0, 44)); i++ {
 		v2 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_280(w40, 16406, C.int(i), 0)))))
@@ -616,12 +617,12 @@ func sub_4C3620() *C.char {
 		v6 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_280(w48, 16406, C.int(i), 0)))))
 		v7 := C.nox_xxx_keybind_nameByTitle_42E960(v6)
 		if v7 != nil {
-			nox_go_sprintf_bind_280((*C.char)(v12), v7, v3)
-			C.nox_client_parseConfigHotkeysLine_42CF50((*C.char)(v12))
+			nox_go_sprintf_bind_280(&v12[0], v7, v3)
+			C.nox_client_parseConfigHotkeysLine_42CF50(&v12[0])
 		}
 		if v5 != nil {
-			nox_go_sprintf_bind_280((*C.char)(v12), v5, v3)
-			C.nox_client_parseConfigHotkeysLine_42CF50((*C.char)(v12))
+			nox_go_sprintf_bind_280(&v12[0], v5, v3)
+			C.nox_client_parseConfigHotkeysLine_42CF50(&v12[0])
 		}
 	}
 	k1, free1 := alloc.CString("bindevent:ToggleQuitMenu")
@@ -633,8 +634,8 @@ func sub_4C3620() *C.char {
 	free2()
 	res := C.nox_xxx_keybind_nameByTitle_42E960(v10)
 	if res != nil {
-		nox_go_sprintf_bind_280((*C.char)(v12), res, v9)
-		return (*C.char)(unsafe.Pointer(uintptr(uint32(C.nox_client_parseConfigHotkeysLine_42CF50((*C.char)(v12))))))
+		nox_go_sprintf_bind_280(&v12[0], res, v9)
+		return (*C.char)(unsafe.Pointer(uintptr(uint32(C.nox_client_parseConfigHotkeysLine_42CF50(&v12[0])))))
 	}
 	return res
 }
@@ -773,7 +774,7 @@ func nox_xxx_guiSpelllistLoad_453850(a1 C.int) C.int {
 	C.sub_453B00()
 	C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045480), 16399, 0, 0)
 	C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045508), 16399, 0, 0)
-	wbuf, freeWbuf := alloc.Malloc(128)
+	wbuf, freeWbuf := alloc.New([64]C.wchar2_t{})
 	defer freeWbuf()
 	for i := C.int(1); i < 137; i++ {
 		if !bool(C.nox_xxx_spellIsValid_424B50(i)) {
@@ -787,29 +788,29 @@ func nox_xxx_guiSpelllistLoad_453850(a1 C.int) C.int {
 			k, freeK := alloc.CString("Common")
 			v7 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 307)
 			freeK()
-			C.nox_wcscpy((*C.wchar2_t)(wbuf), v7)
+			C.nox_wcscpy(&wbuf[0], v7)
 		} else {
 			if (flags & 0x6000000) == 0 {
 				continue
 			}
-			*(*uint16)(wbuf) = 0
+			wbuf[0] = 0
 			if (flags & 0x2000000) != 0 {
 				k, freeK := alloc.CString("SpellWizard")
 				v5 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 314)
 				freeK()
-				C.nox_wcscat((*C.wchar2_t)(wbuf), v5)
+				C.nox_wcscat(&wbuf[0], v5)
 			}
 			if (flags & 0x4000000) != 0 {
 				k, freeK := alloc.CString("SpellConjurer")
 				v6 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 318)
 				freeK()
-				C.nox_wcscat((*C.wchar2_t)(wbuf), v6)
+				C.nox_wcscat(&wbuf[0], v6)
 			}
 		}
-		C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045508), 16397, C.int(uintptr(wbuf)), -1)
+		C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045508), 16397, C.int(uintptr(unsafe.Pointer(wbuf))), -1)
 		title := C.nox_xxx_spellTitle_424930(i)
-		C.nox_wcsncpy((*C.wchar2_t)(wbuf), title, 63)
-		C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045480), 16397, C.int(uintptr(wbuf)), -1)
+		C.nox_wcsncpy(&wbuf[0], title, 63)
+		C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045480), 16397, C.int(uintptr(unsafe.Pointer(wbuf))), -1)
 	}
 	v9 := C.int(uintptr(unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 1113))))
 	C.nox_go_window_call_94_280(C.int(C.dword_5d4594_1045480), 16408, v9, 0)
@@ -870,10 +871,10 @@ func sub_453C00(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 			}
 		}
 		if C.dword_5d4594_2650652 != 0 {
-			v19, freeV19 := alloc.Malloc(15 * 4)
-			C.sub_57A1E0((*C.int)(v19), nil, nil, 4, 6128)
+			rules, freeV19 := alloc.New(server.Settings2{})
+			C.sub_57A1E0((*C.int)(unsafe.Pointer(rules)), nil, nil, 4, 6128)
 			for i := uintptr(0); i < 5; i++ {
-				*memmap.PtrUint32(0x5D4594, 1045488+i*4) &= rd280U32(uintptr(v19), (i+6)*4)
+				*memmap.PtrUint32(0x5D4594, 1045488+i*4) &= rules.Field24.Vals[i]
 			}
 			freeV19()
 		}
@@ -898,9 +899,9 @@ func sub_453C00(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 		}
 		allowed := true
 		if C.dword_5d4594_2650652 != 0 {
-			v19, freeV19 := alloc.Malloc(15 * 4)
-			C.sub_57A1E0((*C.int)(v19), nil, nil, 4, 6128)
-			allowed = C.sub_454000(C.int(uintptr(v19)+6*4), C.int(v13)) != 0
+			rules, freeV19 := alloc.New(server.Settings2{})
+			C.sub_57A1E0((*C.int)(unsafe.Pointer(rules)), nil, nil, 4, 6128)
+			allowed = C.sub_454000(C.int(uintptr(unsafe.Pointer(&rules.Field24))), C.int(v13)) != 0
 			freeV19()
 		}
 		if allowed {

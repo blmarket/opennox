@@ -33,8 +33,10 @@ static wchar2_t* g304a_loadstr(const char* id, int line) {
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -389,38 +391,37 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 5, true
 
 	case 75: // MSG_REPORT_PICKUP
-		v104 := C.nox_xxx_netClearHighBit_578B30(C.short(ldU16(dp, 1)))
+		report := (*pickupReport)(dp)
+		v104 := C.nox_xxx_netClearHighBit_578B30(C.short(report.Unit.value()))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 5, true
 		}
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
-			C.nox_xxx_netTestHighBit_578B70(C.uint(ldU16(dp, 1)))
+			C.nox_xxx_netTestHighBit_578B70(C.uint(report.Unit.value()))
 		}
-		v381, free381 := alloc.Calloc(1, 20)
-		defer free381()
-		stU16(v381, 16, 0xFFFF)
-		stU16(v381, 18, 0xFFFF)
-		if C.nox_xxx_spritePickup_461660(C.int(v104), C.int(ldU16(dp, 3)), v381) == 0 {
+		pickup, freePickup := newPickupData()
+		defer freePickup()
+		if C.nox_xxx_spritePickup_461660(C.int(v104), C.int(report.TypeID.value()), unsafe.Pointer(pickup)) == 0 {
 			C.nox_xxx_send2ServInvenFail_461630(C.short(v104))
 		}
 		return 5, true
 
 	case 76: // MSG_REPORT_MODIFIABLE_PICKUP
-		v106 := C.nox_xxx_netClearHighBit_578B30(C.short(ldU16(dp, 1)))
+		report := (*modifiablePickupReport)(dp)
+		v106 := C.nox_xxx_netClearHighBit_578B30(C.short(report.Unit.value()))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 9, true
 		}
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
-			C.nox_xxx_netTestHighBit_578B70(C.uint(ldU16(dp, 1)))
+			C.nox_xxx_netTestHighBit_578B70(C.uint(report.Unit.value()))
 		}
-		v385, free385 := alloc.Calloc(1, 20)
-		defer free385()
-		for i := 0; i < 4; i++ {
-			stU32(v385, i*4, uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(ldU8(dp, 5+i))))))
+		pickup, freePickup := newPickupData()
+		defer freePickup()
+
+		for i := range pickup.Modifiers {
+			pickup.Modifiers[i] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(report.Modifiers[i])))
 		}
-		stU16(v385, 16, 0xFFFF)
-		stU16(v385, 18, 0xFFFF)
-		if C.nox_xxx_spritePickup_461660(C.int(v106), C.int(ldU16(dp, 3)), v385) == 0 {
+		if C.nox_xxx_spritePickup_461660(C.int(v106), C.int(report.TypeID.value()), unsafe.Pointer(pickup)) == 0 {
 			C.nox_xxx_send2ServInvenFail_461630(C.short(v106))
 		}
 		return 9, true
@@ -451,11 +452,11 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				if bool(C.nox_common_gameFlags_check_40A5C0(1024)) {
 					if ldI32(dp, 7) >= int32(ldU16(unsafe.Pointer(v126), 27*2)) {
 						v128 := g304aLoadStr("Eliminated", 3452)
-						v395, free395 := alloc.Calloc(256, 2)
+						v395, free395 := newMessageText()
 						defer free395()
-						g304a_swprintf1((*C.wchar2_t)(v395), v128, unsafe.Add(p127, 4704))
+						g304a_swprintf1(&v395[0], v128, unsafe.Add(p127, 4704))
 						C.nox_xxx_clientPlaySoundSpecial_452D80(312, 100)
-						C.nox_xxx_printCentered_445490((*C.wchar2_t)(v395))
+						C.nox_xxx_printCentered_445490(&v395[0])
 					}
 				}
 			}
@@ -467,14 +468,13 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			return 7, true
 		}
 		raw := ldU16(dp, 1)
-		v367Buf, free367 := alloc.Calloc(1, 4)
+		modifiers, free367 := emptyModifierIDs()
 		defer free367()
-		stU32(v367Buf, 0, 0xFFFFFFFF)
 		stU16(dp, 1, raw&0x7FFF)
 		if ((raw >> 15) & 1) == 1 {
-			C.nox_xxx_clientEquipWeaponArmor_417AA0(C.char(ldU8(dp, 0)), C.int(ldU16(dp, 1)), C.int(ldU32(dp, 3)), C.int(uintptr(v367Buf)))
+			C.nox_xxx_clientEquipWeaponArmor_417AA0(C.char(ldU8(dp, 0)), C.int(ldU16(dp, 1)), C.int(ldU32(dp, 3)), C.int(uintptr(unsafe.Pointer(modifiers))))
 		} else {
-			C.nox_xxx_clientEquip_49A3D0(C.char(ldU8(dp, 0)), C.int(ldU16(dp, 1)), C.int(ldU32(dp, 3)), C.int(uintptr(v367Buf)))
+			C.nox_xxx_clientEquip_49A3D0(C.char(ldU8(dp, 0)), C.int(ldU16(dp, 1)), C.int(ldU32(dp, 3)), C.int(uintptr(unsafe.Pointer(modifiers))))
 		}
 		return 7, true
 
@@ -515,10 +515,10 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				}
 				if ldU32(p142, 538*4) == ldU32(p142, 539*4)-1 {
 					v143 := g304aLoadStr("SH_NearVictory", 3729)
-					v406, free406 := alloc.Calloc(256, 2)
+					v406, free406 := newMessageText()
 					defer free406()
-					g304a_swprintf1((*C.wchar2_t)(v406), v143, unsafe.Add(p142, 4704))
-					C.nox_xxx_printCentered_445490((*C.wchar2_t)(v406))
+					g304a_swprintf1(&v406[0], v143, unsafe.Add(p142, 4704))
+					C.nox_xxx_printCentered_445490(&v406[0])
 				}
 			}
 		}
@@ -543,22 +543,22 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if !bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 			C.sub_470510()
 		}
-		v400, free400 := alloc.Calloc(256, 2)
+		v400, free400 := newMessageText()
 		defer free400()
 		v145 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
 		var v147 C.int
 		if v145 != nil && C.nox_xxx_teamCompare2_419180(unsafe.Pointer(v145), C.uchar(ldU8(dp, 1))) != 0 {
 			v146 := g304aLoadStr("TeamWon", 3776)
-			g304a_swprintf0((*C.wchar2_t)(v400), v146)
+			g304a_swprintf0(&v400[0], v146)
 			v147 = 0
 		} else {
 			v148 := g304aLoadStr("teamformat", 3781)
-			g304a_swprintf1((*C.wchar2_t)(v400), v148, unsafe.Pointer(v144))
+			g304a_swprintf1(&v400[0], v148, unsafe.Pointer(v144))
 			v149 := g304aLoadStr("FB_Victory", 3782)
-			g304a_swprintf1((*C.wchar2_t)(v400), v149, v400)
+			g304a_swprintf1(&v400[0], v149, unsafe.Pointer(v400))
 			v147 = 1
 		}
-		C.sub_435700((*C.wchar2_t)(v400), v147)
+		C.sub_435700(&v400[0], v147)
 		C.nox_xxx_guiServerOptionsHide_4597E0(0)
 		return 8, true
 
@@ -570,13 +570,13 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if ldI32(dp, 4) <= int32(C.dword_5d4594_1200804) {
 			return 8, true
 		}
-		v393, free393 := alloc.Calloc(256, 2)
+		v393, free393 := newMessageText()
 		defer free393()
-		v398, free398 := alloc.Calloc(256, 2)
+		v398, free398 := newMessageText()
 		defer free398()
 		if ldU8(dp, 3) == 1 {
 			v173 := g304aLoadStr("TimeLimitReached", 4055)
-			g304a_swprintf0((*C.wchar2_t)(v393), v173)
+			g304a_swprintf0(&v393[0], v173)
 		}
 		C.nox_xxx_clientPlaySoundSpecial_452D80(309, 100)
 		if !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
@@ -590,26 +590,26 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		v176 := C.int(0)
 		if v172 != nil {
 			v175 := g304aLoadStr("CTF_Victory", 4071)
-			g304a_swprintf1((*C.wchar2_t)(v398), v175, unsafe.Pointer(v172))
+			g304a_swprintf1(&v398[0], v175, unsafe.Pointer(v172))
 			if v174 == nil || C.nox_xxx_teamCompare2_419180(unsafe.Pointer(v174), C.uchar(ldU8(unsafe.Pointer(v172), 57))) == 0 {
 				v176 = 1
 			}
 		} else {
 			v177 := g304aLoadStr("CTF_Tie", 4083)
-			g304a_swprintf0((*C.wchar2_t)(v398), v177)
+			g304a_swprintf0(&v398[0], v177)
 		}
-		C.nox_wcscat((*C.wchar2_t)(v393), (*C.wchar2_t)(v398))
-		C.sub_435700((*C.wchar2_t)(v393), v176)
+		C.nox_wcscat(&v393[0], &v398[0])
+		C.sub_435700(&v393[0], v176)
 		C.nox_xxx_guiServerOptionsHide_4597E0(0)
 		return 8, true
 
 	case 88: // MSG_REPORT_DEATHMATCH_WINNER
 		v150 := C.int(1)
-		v389, free389 := alloc.Calloc(256, 2)
+		v389, free389 := newMessageText()
 		defer free389()
-		v392, free392 := alloc.Calloc(256, 2)
+		v392, free392 := newMessageText()
 		defer free392()
-		v391, free391 := alloc.Calloc(256, 2)
+		v391, free391 := newMessageText()
 		defer free391()
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 8, true
@@ -619,7 +619,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		}
 		if ldU8(dp, 3) == 1 {
 			v151 := g304aLoadStr("TimeLimitReached", 3823)
-			g304a_swprintf0((*C.wchar2_t)(v391), v151)
+			g304a_swprintf0(&v391[0], v151)
 		}
 		C.nox_xxx_clientPlaySoundSpecial_452D80(309, 100)
 		if !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
@@ -644,53 +644,53 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					}
 					if v153 != uint32(C.nox_player_netCode_85319C) {
 						v159 := g304aLoadStr("DM_Loss", 3899)
-						g304a_swprintf1((*C.wchar2_t)(v389), v159, unsafe.Add(p154, 4704))
+						g304a_swprintf1(&v389[0], v159, unsafe.Add(p154, 4704))
 						v150 = 1
 					} else if ldU8(p154, 2252) == 0 {
 						v314 := g304aLoadStr("DM_MaleVictory", 3905)
-						g304a_swprintf0((*C.wchar2_t)(v389), v314)
+						g304a_swprintf0(&v389[0], v314)
 						v150 = 0
 					} else {
 						v155 := g304aLoadStr("DM_FemaleVictory", 3907)
-						g304a_swprintf0((*C.wchar2_t)(v389), v155)
+						g304a_swprintf0(&v389[0], v155)
 						v150 = 0
 					}
 				}
 			} else {
 				v155 := g304aLoadStr("DM_Tie", 3884)
-				g304a_swprintf0((*C.wchar2_t)(v389), v155)
+				g304a_swprintf0(&v389[0], v155)
 				v150 = 0
 			}
 		} else {
 			if ldU16(dp, 1) == 0 {
 				v155 := g304aLoadStr("HL_Tie", 3847)
-				g304a_swprintf0((*C.wchar2_t)(v389), v155)
+				g304a_swprintf0(&v389[0], v155)
 				v150 = 0
 			} else {
 				v156 := g304aLoadStr("HL_Header", 3852)
-				g304a_swprintf0((*C.wchar2_t)(v389), v156)
+				g304a_swprintf0(&v389[0], v156)
 				if v153 == uint32(C.nox_player_netCode_85319C) {
 					v334 := g304aLoadStr("HL_You", 3855)
 					v157 := g304aLoadStr("HL_Victory", 3855)
-					g304a_swprintf1((*C.wchar2_t)(v392), v157, unsafe.Pointer(v334))
-					C.nox_wcscat((*C.wchar2_t)(v389), (*C.wchar2_t)(v392))
+					g304a_swprintf1(&v392[0], v157, unsafe.Pointer(v334))
+					C.nox_wcscat(&v389[0], &v392[0])
 					v150 = 0
 				} else {
 					if v154 != nil {
 						p154 := unsafe.Pointer(v154)
 						v158 := g304aLoadStr("HL_Victory", 3863)
-						g304a_swprintf1((*C.wchar2_t)(v392), v158, unsafe.Add(p154, 4704))
+						g304a_swprintf1(&v392[0], v158, unsafe.Add(p154, 4704))
 						if ldU8(dp, 3) == 0 {
 							C.sub_4947E0(C.int(uintptr(p154)))
 						}
 					}
-					C.nox_wcscat((*C.wchar2_t)(v389), (*C.wchar2_t)(v392))
+					C.nox_wcscat(&v389[0], &v392[0])
 					v150 = 1
 				}
 			}
 		}
-		C.nox_wcscat((*C.wchar2_t)(v391), (*C.wchar2_t)(v389))
-		C.sub_435700((*C.wchar2_t)(v391), v150)
+		C.nox_wcscat(&v391[0], &v389[0])
+		C.sub_435700(&v391[0], v150)
 		C.nox_xxx_guiServerOptionsHide_4597E0(0)
 		return 8, true
 
@@ -702,17 +702,17 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if ldI32(dp, 4) <= int32(C.dword_5d4594_1200804) {
 			return 8, true
 		}
-		v394, free394 := alloc.Calloc(256, 2)
+		v394, free394 := newMessageText()
 		defer free394()
-		v390, free390 := alloc.Calloc(256, 2)
+		v390, free390 := newMessageText()
 		defer free390()
-		v388, free388 := alloc.Calloc(256, 2)
+		v388, free388 := newMessageText()
 		defer free388()
-		v396, free396 := alloc.Calloc(256, 2)
+		v396, free396 := newMessageText()
 		defer free396()
 		if ldU8(dp, 3) == 1 {
 			v161 := g304aLoadStr("TimeLimitReached", 3945)
-			g304a_swprintf0((*C.wchar2_t)(v394), v161)
+			g304a_swprintf0(&v394[0], v161)
 		}
 		C.nox_xxx_clientPlaySoundSpecial_452D80(309, 100)
 		if !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
@@ -727,23 +727,23 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if bool(C.nox_common_gameFlags_check_40A5C0(1024)) {
 			if v160 == nil {
 				v163 := g304aLoadStr("HL_Tie", 3964)
-				g304a_swprintf0((*C.wchar2_t)(v390), v163)
+				g304a_swprintf0(&v390[0], v163)
 				v164 = 0
 			} else {
 				v165 := g304aLoadStr("HL_Header", 3969)
-				g304a_swprintf0((*C.wchar2_t)(v390), v165)
+				g304a_swprintf0(&v390[0], v165)
 				if v162 != nil && C.nox_xxx_teamCompare2_419180(unsafe.Pointer(v162), C.uchar(ldU8(unsafe.Pointer(v160), 57))) != 0 {
 					v335 := g304aLoadStr("HL_YourTeam", 3973)
 					v166 := g304aLoadStr("HL_Victory", 3973)
-					g304a_swprintf1((*C.wchar2_t)(v388), v166, unsafe.Pointer(v335))
-					C.nox_wcscat((*C.wchar2_t)(v390), (*C.wchar2_t)(v388))
+					g304a_swprintf1(&v388[0], v166, unsafe.Pointer(v335))
+					C.nox_wcscat(&v390[0], &v388[0])
 					v164 = 0
 				} else {
 					v336 := g304aLoadStr("Team", 3980)
 					v167 := g304aLoadStr("HL_Victory", 3980)
-					g304a_swprintf1((*C.wchar2_t)(v388), v167, unsafe.Pointer(v336))
-					g304a_swprintf1((*C.wchar2_t)(v396), (*C.wchar2_t)(v388), unsafe.Pointer(v160))
-					C.nox_wcscat((*C.wchar2_t)(v390), (*C.wchar2_t)(v396))
+					g304a_swprintf1(&v388[0], v167, unsafe.Pointer(v336))
+					g304a_swprintf1(&v396[0], &v388[0], unsafe.Pointer(v160))
+					C.nox_wcscat(&v390[0], &v396[0])
 					v164 = 1
 				}
 				if ldU8(dp, 3) == 0 {
@@ -753,18 +753,18 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		} else {
 			if v160 == nil {
 				v168 := g304aLoadStr("DM_Tie", 3999)
-				g304a_swprintf0((*C.wchar2_t)(v390), v168)
+				g304a_swprintf0(&v390[0], v168)
 				v164 = 0
 			} else {
 				if v162 != nil && C.nox_xxx_teamCompare2_419180(unsafe.Pointer(v162), C.uchar(ldU8(unsafe.Pointer(v160), 57))) != 0 {
 					v169 := g304aLoadStr("DM_TeamVictory", 4006)
-					g304a_swprintf0((*C.wchar2_t)(v390), v169)
+					g304a_swprintf0(&v390[0], v169)
 					v164 = 0
 				} else {
 					v170 := g304aLoadStr("Team", 4011)
-					g304a_swprintf1((*C.wchar2_t)(v388), v170, unsafe.Pointer(v160))
+					g304a_swprintf1(&v388[0], v170, unsafe.Pointer(v160))
 					v171 := g304aLoadStr("DM_Loss", 4012)
-					g304a_swprintf1((*C.wchar2_t)(v390), v171, v388)
+					g304a_swprintf1(&v390[0], v171, unsafe.Pointer(v388))
 					v164 = 1
 				}
 				if ldU8(dp, 3) == 0 {
@@ -772,8 +772,8 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				}
 			}
 		}
-		C.nox_wcscat((*C.wchar2_t)(v394), (*C.wchar2_t)(v390))
-		C.sub_435700((*C.wchar2_t)(v394), v164)
+		C.nox_wcscat(&v394[0], &v390[0])
+		C.sub_435700(&v394[0], v164)
 		C.nox_xxx_guiServerOptionsHide_4597E0(0)
 		return 8, true
 
@@ -1117,4 +1117,17 @@ func g304a_swprintf0(dst *C.wchar2_t, fmt *C.wchar2_t) C.int {
 
 func g304a_swprintf1(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
 	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
+}
+
+// The count in the team packet is one byte, leaving room for the terminator.
+type messageText [256]C.wchar2_t
+
+func newMessageText() (*messageText, func()) { return alloc.New(messageText{}) }
+
+func (dst *messageText) setTeamName(src []byte) {
+	n := len(src) / 2
+	for i := 0; i < n; i++ {
+		dst[i] = C.wchar2_t(binary.LittleEndian.Uint16(src[2*i:]))
+	}
+	dst[n] = 0
 }

@@ -188,32 +188,32 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 	// Sets the tile (a4 = 1) or the edge (a4 = 2) of the cell (a1, a2) of the grid to the one of a3
 	// (none for 0), with its variation by its place (from the one at 12 and 16 of a3).
-	t := intPtr(a3)
+	t := (*tilePlacement)(intPtr(a3))
 	var img, vari C.int
 	switch {
 	case t == nil:
 		img, vari = 255, 0
-	case ldU32(t, 8) != 0 && ldU8(t, 20) == 0:
-		img, vari = C.int(ldU32(t, 0)), 0
-		stU32(t, 12, uint32(a1))
-		stU32(t, 16, uint32(a2))
-		stU8(t, 20, uint8(a4))
+	case t.Relative != 0 && t.Side == 0:
+		img, vari = C.int(t.Image), 0
+		t.X = uint32(a1)
+		t.Y = uint32(a2)
+		t.Side = uint8(a4)
 	default:
 		dx, dy := a1, a2
 		var dir C.int
-		if ldU32(t, 8) == 0 {
+		if t.Relative == 0 {
 			dir = C.int(bool2int(a4 != 1))
 		} else {
-			dx -= C.int(ldU32(t, 12))
-			dy -= C.int(ldU32(t, 16))
-			if d := ldU8(t, 20); C.int(d) != a4 {
+			dx -= C.int(t.X)
+			dy -= C.int(t.Y)
+			if d := t.Side; C.int(d) != a4 {
 				dir = -1
 				if d == 1 {
 					dir = 1
 				}
 			}
 		}
-		img = C.int(ldU32(t, 0))
+		img = C.int(t.Image)
 		w := C.int(C.nox_tile_defs_arr[img].field_52)
 		x := (dy + dx) % w
 		h := C.int(C.nox_tile_defs_arr[img].field_53)
@@ -244,7 +244,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 	if C.dword_5d4594_3835352 == 1 {
 		v1, v2 := C.int(255), C.int(0)
 		if t != nil {
-			v1, v2 = C.int(ldU32(t, 24)), C.int(ldU32(t, 28))
+			v1, v2 = C.int(t.Field24), C.int(t.Field28)
 		}
 		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Add(cell, off)), img, vari, v1, v2, a5)
 	}

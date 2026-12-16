@@ -64,7 +64,7 @@ func sub_56F2F0(a1 *C.nox_protection_t) C.int {
 func nox_xxx_protectionCreateStructForInt_56F280(a1, a2 C.int) C.int {
 	// Adds a protection of the key a1 and the value a2 (both with the key of the protections), and
 	// them to the checksum.
-	p := (*C.nox_protection_t)(C.calloc(1, C.sizeof_nox_protection_t))
+	p := nativeAlloc[C.nox_protection_t]()
 	if p == nil {
 		return 0
 	}

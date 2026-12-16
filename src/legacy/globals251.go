@@ -9,6 +9,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -53,7 +55,7 @@ func nox_things_static_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *C.
 	// The static draw of the thing obj (of its data at 92, of its image), of an image of its name
 	// read to attr_value (of the byte at 830856 of 0x5D4594 at its first byte before). Its result
 	// is 1, or 0 of no data allocated.
-	data := (*C.nox_thing_static_draw_t)(C.calloc(1, C.sizeof_nox_thing_static_draw_t))
+	data := nativeAlloc[C.nox_thing_static_draw_t]()
 	if data == nil {
 		return false
 	}
@@ -79,10 +81,9 @@ func sub_44BE90(a1 C.int, f *nox_memfile) C.int {
 	// The images of the animation of a state a1 (at 4, of its signed count of 16 bits at 40), of
 	// their names read to a buffer (of the byte at 830848 of 0x5D4594 at its first byte before
 	// each). Its result is 1, or 0 of no images allocated (of the negative counts), of 0 at 4.
-	p := intPtr(a1)
-	result := C.calloc(C.size_t(int16(ldU16(p, 40))), 4)
-	stU32(p, 4, uint32(uintptr(result)))
-	if result == nil {
+	ani := (*client.AnimationVector)(intPtr(a1))
+	ani.Frames[0] = (*noxrender.ImageHandle)(C.calloc(C.size_t(int16(ani.Cnt40)), C.size_t(unsafe.Sizeof(*ani.Frames[0]))))
+	if ani.Frames[0] == nil {
 		return 0
 	}
 	// (The type and the buffer keep their values of the images before, as the variables of the
@@ -91,22 +92,17 @@ func sub_44BE90(a1 C.int, f *nox_memfile) C.int {
 		typ C.char
 		v12 [256]C.char
 	)
-	if ldU16(p, 40) > 0 {
-		for v4 := 0; ; {
-			v6 := nox_memfile_read_i32(f)
-			v12[0] = C.char(memmap.Uint8(0x5D4594, 830848))
-			if v6 == -1 {
-				typ = C.char(nox_memfile_read_u8(f))
-				v10 := nox_memfile_read_u8(f)
-				nox_memfile_read(unsafe.Pointer(&v12[0]), 1, C.int(v10), f)
-				v12[v10] = 0
-			}
-			setImageAt(ldPtr(p, 4), v4, nox_xxx_readImgMB_42FAA0(C.int(v6), typ, &v12[0]))
-			v4++
-			if v4 >= int(int16(ldU16(p, 40))) {
-				break
-			}
+	frames := ani.FramesSlice(0)
+	for v4 := range frames {
+		v6 := nox_memfile_read_i32(f)
+		v12[0] = C.char(memmap.Uint8(0x5D4594, 830848))
+		if v6 == -1 {
+			typ = C.char(nox_memfile_read_u8(f))
+			v10 := nox_memfile_read_u8(f)
+			nox_memfile_read(unsafe.Pointer(&v12[0]), 1, C.int(v10), f)
+			v12[v10] = 0
 		}
+		frames[v4] = noxrender.ImageHandle(unsafe.Pointer(nox_xxx_readImgMB_42FAA0(C.int(v6), typ, &v12[0])))
 	}
 	return 1
 }
@@ -116,7 +112,7 @@ func nox_xxx_spriteLoadStaticRandomData_44C000(attr_value *C.char, f *nox_memfil
 	// The data of a static random draw (of its count of a byte and its images), of the names of
 	// the images read to attr_value (of the byte at 830852 of 0x5D4594 at its first byte before
 	// each). Its result is the data, or nil of no images allocated.
-	v4 := (*C.nox_thing_static_random_draw_t)(C.calloc(1, C.sizeof_nox_thing_static_random_draw_t))
+	v4 := nativeAlloc[C.nox_thing_static_random_draw_t]()
 	v4.size = 12
 	v15 := nox_memfile_read_u8(f)
 	v4.count = v15
@@ -153,7 +149,7 @@ func nox_things_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *C
 	// duration of bytes, its kind of a name read to attr_value, and its images, of their names
 	// read to attr_value too, of the byte at 830832 of 0x5D4594 at its first byte before each).
 	// Its result is 1, or 0 of no images allocated.
-	v5 := (*C.nox_thing_animate_draw_t)(C.calloc(1, C.sizeof_nox_thing_animate_draw_t))
+	v5 := nativeAlloc[C.nox_thing_animate_draw_t]()
 	v5.size = 16
 	v5.count = nox_memfile_read_u8(f)
 	v5.frame_dur = nox_memfile_read_u8(f)

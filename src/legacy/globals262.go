@@ -27,6 +27,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/common/ntype"
 )
 
 // Functions of sudden death initialization, tile lookups and teleport checks, sine and cosine
@@ -334,8 +335,8 @@ func nox_xxx_fnFindCloseDoors_4E8340(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
 	if ldU8(p1, 8)&0x80 != 0 {
 		v2 := ldPtr(p1, 748)
-		p2 := intPtr(a2)
-		if ldU32(v2, 16) == ldU32(p2, 0) && ldU32(v2, 20) == ldU32(p2, 4) {
+		pt := (*ntype.Point32)(intPtr(a2))
+		if ldU32(v2, 16) == uint32(pt.X) && ldU32(v2, 20) == uint32(pt.Y) {
 			stU8(v2, 1, 0)
 			if nox_common_gameFlags_check_40A5C0(4096) {
 				sub_4E8390(C.int(uintptr(p1)))

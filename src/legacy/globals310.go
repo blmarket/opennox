@@ -47,6 +47,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_playerIncrementElimDeath_4D8D40
@@ -96,30 +97,30 @@ func nox_xxx_playerIncrementElimDeath_4D8D40(a1 C.int) {
 func nox_xxx_netReportUnitHeight_4D9020(a1 C.int, a2p *C.nox_object_t) C.int {
 	v2 := uintptr(unsafe.Pointer(a2p))
 	if (*(*uint8)(unsafe.Pointer(v2 + 20)) & 0x20) != 0 {
-		v15, freeV15 := alloc.Make([]byte{}, 6)
+		v15, freeV15 := alloc.New(unitHeightPacket{})
 		defer freeV15()
-		v15[0] = 0x9F // -97
-		*(*uint16)(unsafe.Pointer(&v15[1])) = *(*uint16)(unsafe.Pointer(v2 + 36))
-		v15[3] = uint8(int64(*(*float32)(unsafe.Pointer(v2 + 104))))
-		v15[4] = uint8(int64(*(*float32)(unsafe.Pointer(v2 + 108))))
-		v15[5] = uint8(int64(*(*float32)(unsafe.Pointer(v2 + 116))))
-		return C.nox_netlist_addToMsgListCli_40EBC0(a1, 1, (*C.uchar)(unsafe.Pointer(&v15[0])), 6)
+		v15.Op = 0x9F // -97
+		v15.Unit.set(*(*uint16)(unsafe.Pointer(v2 + 36)))
+		v15.Z = uint8(int64(*(*float32)(unsafe.Pointer(v2 + 104))))
+		v15.Velocity = uint8(int64(*(*float32)(unsafe.Pointer(v2 + 108))))
+		v15.Field5 = uint8(int64(*(*float32)(unsafe.Pointer(v2 + 116))))
+		return C.nox_netlist_addToMsgListCli_40EBC0(a1, 1, (*C.uchar)(unsafe.Pointer(v15)), 6)
 	}
-	pkt, freePkt := alloc.Make([]byte{}, 4)
+	pkt, freePkt := alloc.New(spriteStatePacket{})
 	defer freePkt()
 	z := *(*float32)(unsafe.Pointer(v2 + 104))
 	code := uint16(C.nox_xxx_netGetUnitCodeServ_578AC0(a2p))
 	var v11 float64
 	if z < 0.0 {
-		pkt[0] = 95
+		pkt.Op = 95
 		v11 = -float64(z)
 	} else {
-		pkt[0] = 94
+		pkt.Op = 94
 		v11 = float64(z)
 	}
-	*(*uint16)(unsafe.Pointer(&pkt[1])) = code
-	pkt[3] = uint8(int64(v11))
-	return C.nox_netlist_addToMsgListCli_40EBC0(a1, 1, (*C.uchar)(unsafe.Pointer(&pkt[0])), 4)
+	pkt.Unit.set(code)
+	pkt.State = uint8(int64(v11))
+	return C.nox_netlist_addToMsgListCli_40EBC0(a1, 1, (*C.uchar)(unsafe.Pointer(pkt)), 4)
 }
 
 //export nox_xxx_playerReportAnything_4D9900
@@ -440,10 +441,10 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 	for _, off := range []uintptr{1146, 1148, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1157, 1158, 1159, 1147, 1160, 1161} {
 		C.sub_56F4F0((*C.int)(unsafe.Add(pl, off*4)))
 	}
-	buf, freeBuf := alloc.Make([]byte{}, 3)
-	buf[0] = 46
-	*(*uint16)(unsafe.Pointer(&buf[1])) = uint16(C.nox_xxx_netGetUnitCodeServ_578AC0(plr.playerUnit))
-	C.nox_xxx_netSendPacket0_4E5420(ind|0x80, unsafe.Pointer(&buf[0]), 3, 0, 0)
+	buf, freeBuf := alloc.New(unitPacket{})
+	buf.Op = 46
+	buf.Unit.set(uint16(C.nox_xxx_netGetUnitCodeServ_578AC0(plr.playerUnit)))
+	C.nox_xxx_netSendPacket0_4E5420(ind|0x80, unsafe.Pointer(buf), 3, 0, 0)
 	freeBuf()
 	C.nox_xxx_delayedDeleteObject_4E5CC0(plr.playerUnit)
 	plr.playerUnit = nil
@@ -491,25 +492,21 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 
 //export sub_4DF020
 func sub_4DF020() *C.char {
-	v6, freeV6 := alloc.Make([]byte{}, 60)
-	defer freeV6()
-	res := C.sub_459AA0(unsafe.Pointer(&v6[0]))
-	dst := unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 1563214)), 58)
-	same := true
-	for i := 0; i < 58; i++ {
-		if v6[i] != dst[i] {
-			same = false
-			break
-		}
-	}
+	settings, freeSettings := alloc.New(server.Settings2{})
+	defer freeSettings()
+	res := C.sub_459AA0(unsafe.Pointer(settings))
+	// Only the first 58 bytes are part of the wire representation.
+	raw := (*[58]byte)(unsafe.Pointer(settings))
+	dst := memmap.PtrT[[58]byte](0x5D4594, 1563214)
+	same := *raw == *dst
 	if !same {
 		for i := C.nox_common_playerInfoGetFirst_416EA0(); i != nil; i = C.nox_common_playerInfoGetNext_416EE0(i) {
 			pid := *(*uint8)(unsafe.Add(unsafe.Pointer(i), 2064))
 			if pid != 31 {
-				C.nox_xxx_netGuiGameSettings_4DD9B0(1, unsafe.Pointer(&v6[0]), C.int(pid))
+				C.nox_xxx_netGuiGameSettings_4DD9B0(1, unsafe.Pointer(settings), C.int(pid))
 			}
 		}
-		copy(dst, v6[:58])
+		*dst = *raw
 		return nil
 	}
 	return (*C.char)(unsafe.Pointer(res))
@@ -602,13 +599,13 @@ func nox_xxx_stunEffect_4E04D0(a1, a2, a3, a4 C.int) {
 	if (*(*uint8)(unsafe.Pointer(v4 + 8)) & 6) == 0 {
 		return
 	}
-	v9, freeV9 := alloc.Make([]int32{}, 3)
+	target, freeV9 := alloc.New(server.SpellAcceptArg{})
 	defer freeV9()
-	v9[0] = int32(a4)
-	v9[1] = *(*int32)(unsafe.Pointer(v4 + 56))
-	v9[2] = *(*int32)(unsafe.Pointer(v4 + 60))
+	target.Obj = (*server.Object)(intPtr(a4))
+	target.Pos.X = *(*float32)(unsafe.Pointer(v4 + 56))
+	target.Pos.Y = *(*float32)(unsafe.Pointer(v4 + 60))
 	v6 := *(*int32)(unsafe.Pointer(uintptr(uint32(a1)) + 60))
-	C.nox_xxx_castStun_52C2C0(74, a3, a3, a3, (*C.int)(unsafe.Pointer(&v9[0])), C.char(v6))
+	C.nox_xxx_castStun_52C2C0(74, a3, a3, a3, (*C.int)(unsafe.Pointer(target)), C.char(v6))
 	if (*(*uint8)(unsafe.Pointer(v4 + 8)) & 4) != 0 {
 		v8 := uintptr(*(*uint32)(unsafe.Pointer(v4 + 748)))
 		zero := C.int(0)
@@ -623,13 +620,13 @@ func nox_xxx_confuseEffect_4E0670(a1, a2, a3, a4 C.int) {
 	if (*(*uint8)(unsafe.Pointer(v4 + 8)) & 6) == 0 {
 		return
 	}
-	v9, freeV9 := alloc.Make([]int32{}, 3)
+	target, freeV9 := alloc.New(server.SpellAcceptArg{})
 	defer freeV9()
-	v9[0] = int32(a4)
-	v9[1] = *(*int32)(unsafe.Pointer(v4 + 56))
-	v9[2] = *(*int32)(unsafe.Pointer(v4 + 60))
+	target.Obj = (*server.Object)(intPtr(a4))
+	target.Pos.X = *(*float32)(unsafe.Pointer(v4 + 56))
+	target.Pos.Y = *(*float32)(unsafe.Pointer(v4 + 60))
 	v6 := *(*int32)(unsafe.Pointer(uintptr(uint32(a1)) + 60))
-	C.nox_xxx_castConfuse_52C1E0(12, a3, a3, a3, (*C.int)(unsafe.Pointer(&v9[0])), C.char(v6))
+	C.nox_xxx_castConfuse_52C1E0(12, a3, a3, a3, (*C.int)(unsafe.Pointer(target)), C.char(v6))
 	if (*(*uint8)(unsafe.Pointer(v4 + 8)) & 4) != 0 {
 		v8 := uintptr(*(*uint32)(unsafe.Pointer(v4 + 748)))
 		one := C.int(1)
@@ -927,12 +924,12 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 C.int) C.int {
 			v32 = 1
 		}
 		C.nox_xxx_unitAdjustHP_4EE460(o2, C.int(v32))
-		v45, freeV45 := alloc.Make([]int32{}, 4)
-		v45[0] = int32(*(*float32)(unsafe.Pointer(p2 + 56)))
-		v45[1] = int32(*(*float32)(unsafe.Pointer(p2 + 60)))
-		v45[2] = int32(*(*float32)(unsafe.Pointer(p1 + 56)))
-		v45[3] = int32(*(*float32)(unsafe.Pointer(p1 + 60)))
-		C.nox_xxx_netSendVampFx_523270(C.char(int8(162-256)), (*C.short)(unsafe.Pointer(&v45[0])), C.short(v32))
+		line, freeV45 := alloc.New(C.int4{})
+		line.field_0 = C.int(*(*float32)(unsafe.Pointer(p2 + 56)))
+		line.field_4 = C.int(*(*float32)(unsafe.Pointer(p2 + 60)))
+		line.field_8 = C.int(*(*float32)(unsafe.Pointer(p1 + 56)))
+		line.field_C = C.int(*(*float32)(unsafe.Pointer(p1 + 60)))
+		C.nox_xxx_netSendVampFx_523270(C.char(int8(162-256)), (*C.short)(unsafe.Pointer(line)), C.short(v32))
 		freeV45()
 	}
 	nox_xxx_gameballOnPlayerDamage_4E1230(a2, a1, C.int(*dmgPtr))

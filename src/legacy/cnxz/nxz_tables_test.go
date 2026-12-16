@@ -98,3 +98,31 @@ func TestStructLayouts(t *testing.T) {
 	require.EqualValues(t, 144, unsafe.Offsetof(nxzDecompress{}.bit_buf))
 	require.EqualValues(t, 148, unsafe.Offsetof(nxzDecompress{}.bit_cnt))
 }
+
+func TestCodecAllocationLayout(t *testing.T) {
+	c := newCompressor()
+	defer c.free()
+	d := newDecompressor()
+	defer d.free()
+	require.EqualValues(t, 65536, unsafe.Sizeof(*c.s.window))
+	require.EqualValues(t, 65536, unsafe.Sizeof(*c.s.hash))
+	require.EqualValues(t, 548, unsafe.Sizeof(*c.s.enc.counts))
+	require.EqualValues(t, 548, unsafe.Sizeof(*d.s.dec.counts))
+	require.EqualValues(t, unsafe.Sizeof(nxzTable6), unsafe.Sizeof(*c.s.enc.table))
+	require.EqualValues(t, unsafe.Sizeof(nxzTable3), unsafe.Sizeof(*d.s.dec.table))
+	require.Equal(t, nxzTable6, *(*[274]uint32)(unsafe.Pointer(c.s.enc.table)))
+	require.Equal(t, nxzTable3, *(*[548]byte)(unsafe.Pointer(d.s.dec.table)))
+	require.Equal(t, nxzTable4, *(*[32]uint32)(unsafe.Pointer(&d.s.dec.lens)))
+	require.Zero(t, *c.s.enc.counts)
+	require.Zero(t, *d.s.dec.counts)
+	for i, h := range c.s.hash {
+		if h != 0xffff {
+			t.Fatalf("hash %d = %d", i, h)
+		}
+	}
+	src := [4]byte{1, 2, 3, 4}
+	copyToWindow(c.s.window, 65534, unsafe.Pointer(&src[0]), 4)
+	require.Equal(t, src[:2], c.s.window[65534:])
+	require.Equal(t, src[2:], c.s.window[:2])
+	require.Zero(t, *d.s.window)
+}

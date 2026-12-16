@@ -62,6 +62,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -132,7 +134,7 @@ func sub_4617C0(a1 C.int, a2 C.int, a3 unsafe.Pointer, a4 *C.int2) C.int {
 				*(*uint32)(unsafe.Add(v9, 4)) = uint32(a1)
 				*(*uint8)(unsafe.Add(v9, 140)) = 1
 				if (*(*uint32)(unsafe.Add(p10, 112)) & 0x13001000) != 0 {
-					copy(unsafe.Slice((*byte)(unsafe.Add(p10, 432)), 0x14), unsafe.Slice((*byte)(a3), 0x14))
+					setPickupData((*client.Drawable)(p10), (*server.ModifierInitData)(a3))
 				}
 				if a4 != nil {
 					a4.field_0 = C.int(i)
@@ -351,12 +353,12 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 	}
 	C.dword_5d4594_1063120 = C.dword_5d4594_1063116
 
-	v75Buf, freeV75 := alloc.Malloc(512)
+	v75Buf, freeV75 := alloc.New([256]uint16{})
 	defer freeV75()
-	v76Buf, freeV76 := alloc.Malloc(512)
+	v76Buf, freeV76 := alloc.New([256]uint16{})
 	defer freeV76()
-	v75 := (*C.wchar2_t)(v75Buf)
-	v76 := (*C.wchar2_t)(v76Buf)
+	v75 := (*C.wchar2_t)(unsafe.Pointer(&v75Buf[0]))
+	v76 := (*C.wchar2_t)(unsafe.Pointer(&v76Buf[0]))
 
 	v7 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyItem"), nil, internCStr(guiinvFile289), 2545)
 	dst1063124 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1063124))
@@ -402,12 +404,12 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 			c289_swprintf0(v75, v51)
 		}
 	}
-	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063656))), -1, nil, 0)
 	v64 := C.int(*(*uint8)(unsafe.Pointer(pItem + 298)))
 	v14 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyWeight"), nil, internCStr(guiinvFile289), 2620)
 	c289_swprintf1i(v75, v14, v64)
-	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063660))), -1, nil, 0)
 
 	v15 := uintptr(C.dword_5d4594_1063116)
@@ -428,7 +430,7 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 			v22 := C.nox_strman_loadString_40F1D0(internCStr("ArmorValueLabel"), nil, internCStr(guiinvFile289), 2649)
 			c289_swprintf1i(v75, v22, v20)
 		}
-		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063664))), -1, nil, 0)
 	} else if (v16 & 0x1001000) != 0 {
 		v23 := uintptr(C.dword_8531A0_2576)
@@ -490,30 +492,30 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 			v54 := C.nox_strman_loadString_40F1D0(internCStr("WeaponDamageLabelUnknownPlus"), nil, internCStr(guiinvFile289), 2773)
 			c289_swprintf1d(v75, v54, C.double(v70))
 		}
-		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
-		alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
+		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
+		alloc.StrCopy16(v75Buf[:], "  ")
 		v35 := C.nox_strman_loadString_40F1D0(internCStr("BaseDamageLabel"), nil, internCStr(guiinvFile289), 2785)
 		c289_swprintf1d(v76, v35, C.double(v68))
 		C.nox_wcscat(v75, v76)
-		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
-		alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
+		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
+		alloc.StrCopy16(v75Buf[:], "  ")
 		v36 := C.nox_strman_loadString_40F1D0(internCStr("StrengthDamageLabel"), nil, internCStr(guiinvFile289), 2792)
 		c289_swprintf1d(v76, v36, C.double(v69))
 		C.nox_wcscat(v75, v76)
-		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 		if v72 > 0.0 {
-			alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
+			alloc.StrCopy16(v75Buf[:], "  ")
 			v37 := C.nox_strman_loadString_40F1D0(internCStr("FireDamageLabel"), nil, internCStr(guiinvFile289), 2801)
 			c289_swprintf1d(v76, v37, C.double(v72))
 			C.nox_wcscat(v75, v76)
-			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 		}
 		if v71 > 0.0 {
-			alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
+			alloc.StrCopy16(v75Buf[:], "  ")
 			v38 := C.nox_strman_loadString_40F1D0(internCStr("ElectricalDamageLabel"), nil, internCStr(guiinvFile289), 2811)
 			c289_swprintf1d(v76, v38, C.double(v71))
 			C.nox_wcscat(v75, v76)
-			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 		}
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063668))), -1, nil, 0)
 	}
@@ -536,12 +538,12 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 				if v44 != 0 && *(*uintptr)(unsafe.Pointer(v44 + 16)) != 0 {
 					v45 := C.nox_strman_loadString_40F1D0(internCStr("IdentifySpecialAttributes"), nil, internCStr(guiinvFile289), 2851)
 					c289_swprintf0(v75, v45)
-					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 					v46 = 0
-					alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
-					c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43+8)) + 16)))
+					alloc.StrCopy16(v75Buf[:], "  ")
+					c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43 + 8)) + 16)))
 					C.nox_wcscat(v75, v76)
-					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 					v15 = uintptr(C.dword_5d4594_1063116)
 				} else {
 					v46 = v73
@@ -551,14 +553,14 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 					if v46 == 1 {
 						v48 := C.nox_strman_loadString_40F1D0(internCStr("IdentifySpecialAttributes"), nil, internCStr(guiinvFile289), 2868)
 						c289_swprintf0(v75, v48)
-						C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+						C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 						v73 = 0
 						v46 = 0
 					}
-					alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
-					c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43+12)) + 16)))
+					alloc.StrCopy16(v75Buf[:], "  ")
+					c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43 + 12)) + 16)))
 					C.nox_wcscat(v75, v76)
-					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 					v15 = uintptr(C.dword_5d4594_1063116)
 				}
 				if v46 == 0 {
@@ -568,10 +570,10 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 		} else {
 			v41 := C.nox_strman_loadString_40F1D0(internCStr("IdentifySpecialAttributes"), nil, internCStr(guiinvFile289), 2835)
 			c289_swprintf0(v75, v41)
-			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 			v42 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyUnknown"), nil, internCStr(guiinvFile289), 2837)
 			c289_swprintf0(v75, v42)
-			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
+			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(unsafe.Pointer(v75Buf))), -1, nil, 0)
 		}
 		v15 = uintptr(C.dword_5d4594_1063116)
 	}
@@ -585,9 +587,9 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 
 //export nox_client_makePlayerStatsDlg_463880
 func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
-	v77Buf, freeV77 := alloc.Malloc(512)
+	v77Buf, freeV77 := alloc.New([256]uint16{})
 	defer freeV77()
-	v77 := (*C.wchar2_t)(v77Buf)
+	v77 := (*C.wchar2_t)(unsafe.Pointer(&v77Buf[0]))
 
 	fontSmall := unsafe.Pointer(uintptr(C.dword_5d4594_1063636))
 	v1 := int(C.nox_xxx_guiFontHeightMB_43F320(nil))
@@ -1173,10 +1175,9 @@ func nox_xxx_cliInventorySpriteUpd_465A30() {
 	copy(unsafe.Slice((*byte)(unsafe.Add(p1, 432)), 24), unsafe.Slice((*byte)(unsafe.Add(unsafe.Pointer(cell.field_0), 432)), 24))
 	*(*uint16)(unsafe.Add(p1, 292)) = uint16(cell.field_0.field_73_1)
 	*(*uint16)(unsafe.Add(p1, 294)) = uint16(cell.field_0.field_73_2)
-	v3Buf, freeV3 := alloc.Malloc(8)
-	*(*uintptr)(v3Buf) = uintptr(unsafe.Pointer(&cell.field_0))
-	*(*uintptr)(unsafe.Add(v3Buf, 4)) = 0
-	C.sub_461E60((***C.uint64_t)(v3Buf))
+	selection, freeV3 := alloc.New(inventorySelection{})
+	selection.Cell = unsafe.Pointer(cell)
+	C.sub_461E60((***C.uint64_t)(unsafe.Pointer(selection)))
 	freeV3()
 }
 
@@ -1351,10 +1352,10 @@ func nox_xxx_inventoryNameSignInit_4671E0() C.int {
 		result = C.int(*(*int8)(unsafe.Pointer(v1 + 3684)))
 	}
 	if v1 != 0 {
-		v5Buf, freeV5 := alloc.Malloc(100)
-		clsName := *(**C.char)(memmap.PtrOff(0x587000, uintptr(29456+4*uint32(*(*uint8)(unsafe.Pointer(v1+2251))))))
-		c289_sprintf_exp((*C.char)(v5Buf), clsName, result)
-		v4 := C.nox_strman_loadString_40F1D0((*C.char)(v5Buf), nil, internCStr(guiinvFile289), 4763)
+		v5Buf, freeV5 := alloc.New([100]byte{})
+		clsName := *(**C.char)(memmap.PtrOff(0x587000, uintptr(29456+4*uint32(*(*uint8)(unsafe.Pointer(v1 + 2251))))))
+		c289_sprintf_exp((*C.char)(unsafe.Pointer(&v5Buf[0])), clsName, result)
+		v4 := C.nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(&v5Buf[0])), nil, internCStr(guiinvFile289), 4763)
 		freeV5()
 		v3 := C.int(uintptr(C.dword_8531A0_2576) + 4704)
 		v2 := C.nox_strman_loadString_40F1D0(internCStr("ElaborateNameFormat"), nil, internCStr(guiinvFile289), 4761)

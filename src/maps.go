@@ -448,25 +448,23 @@ func nox_server_mapRWObjectData_504CF0_Write(cf *cryptfile.CryptFile, a2 unsafe.
 }
 
 func sub_4280E0(pt image.Point, a2p unsafe.Pointer) bool {
-	a2 := unsafe.Slice((*int32)(a2p), 8)
-	if pt.X < int(a2[2]) || pt.X > int(a2[4]) {
+	corners := (*[4]image.Point)(a2p)
+	top, left, right, bottom := corners[0], corners[1], corners[2], corners[3]
+	if pt.X < left.X || pt.X > right.X || pt.Y < top.Y || pt.Y > bottom.Y {
 		return false
 	}
-	if pt.Y < int(a2[1]) || pt.Y > int(a2[7]) {
-		return false
-	}
-	if pt.Y > int(a2[3]) {
-		if pt.X < int(a2[2])+pt.Y-int(a2[3]) {
+	if pt.Y > left.Y {
+		if pt.X < left.X+pt.Y-left.Y {
 			return false
 		}
-	} else if pt.X < int(a2[0])+int(a2[1])-pt.Y {
+	} else if pt.X < top.X+top.Y-pt.Y {
 		return false
 	}
-	if pt.Y > int(a2[5]) {
-		if pt.X > int(a2[4])+int(a2[5])-pt.Y {
+	if pt.Y > right.Y {
+		if pt.X > right.X+right.Y-pt.Y {
 			return false
 		}
-	} else if pt.X > int(a2[0])+pt.Y-int(a2[1]) {
+	} else if pt.X > top.X+pt.Y-top.Y {
 		return false
 	}
 	return true
@@ -476,9 +474,9 @@ func nox_server_mapRWObjectData_504CF0(cf *cryptfile.CryptFile, ptr unsafe.Point
 	if vers, _ := cf.ReadWriteU16(1); vers > 1 {
 		return fmt.Errorf("wrong section version: %d", int(vers))
 	}
-	v16, free := alloc.New([4]int32{}) // C int4, filled by sub_428170
+	bounds, free := alloc.New(image.Rectangle{})
 	defer free()
-	v16p := unsafe.Pointer(v16)
+	v16p := unsafe.Pointer(bounds)
 	if ptr != nil {
 		legacy.Sub_428170(ptr, v16p)
 	}
@@ -507,14 +505,7 @@ func (s *Server) Nox_xxx_mapReset5028E0() {
 	*memmap.PtrUint32(0x5D4594, 1599492) = 0
 	*memmap.PtrUint32(0x5D4594, 1599496) = 0
 	alloc.Memset(memmap.PtrOff(0x5D4594, 1599500), 0, 32)
-	if legacy.Get_dword_5d4594_1599588() == nil {
-		p, _ := alloc.Malloc(2048)
-		legacy.Set_dword_5d4594_1599588(p)
-	}
-	if legacy.Get_dword_5d4594_1599592() == nil {
-		p, _ := alloc.Malloc(2048)
-		legacy.Set_dword_5d4594_1599592(p)
-	}
+	legacy.EnsureMapPathBuffers()
 }
 
 func (s *Server) Nox_xxx_free503F40() {

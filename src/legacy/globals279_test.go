@@ -253,6 +253,10 @@ func TestSmallLegacyFiles279(t *testing.T) {
 		rOk := ctest_nox_gui_newScrollListBox_4A4310(parent.C(), 0, 0, 0, 100, 80, uintptr(drawData.ptr(0)), opts.ptr(0))
 		require.NotEqual(t, uintptr(0), rOk)
 		res = append(res, "listbox", rNull, rOk != 0, opts.u16(2), opts.u16(52))
+		require.Equal(t, rOk, uintptr(drawData.u32(16)))
+		require.NotZero(t, opts.u32(24))
+		require.NotZero(t, opts.u32(48))
+		require.EqualValues(t, 80, opts.u16(52))
 	}
 
 	// 8. server__mapgen__generate__populate.c: nox_xxx_mapgen_522AD0, nox_xxx_mapGenMakeExit_522A40, sub_5259D0

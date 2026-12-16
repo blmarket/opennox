@@ -74,6 +74,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -190,20 +191,20 @@ func nox_script_readWriteYyy_542380(f1, f2 *C.FILE, a3 C.int) C.int {
 
 //export nox_script_readWriteVvv_541E40
 func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
-	buf, freeBuf := alloc.Malloc(4096)
+	buf, freeBuf := alloc.New([4096]byte{})
 	defer freeBuf()
 	var v4 C.int = 4
 	var v5, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16 C.int
 
-	C.nox_fs_fread(a1, buf, 4)
-	C.nox_fs_fread(a2, buf, 4)
-	C.nox_fs_fwrite(a3, buf, 4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), 4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v4), 4)
-	C.nox_fs_fread(a1, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v4), 4)
-	C.nox_fs_fread(a2, buf, v4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v4), 4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v9), 4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v9), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v9), 4)
@@ -211,9 +212,9 @@ func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
 	C.nox_fs_fread(a2, unsafe.Pointer(&v8), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v8), 4)
 	v4 = 4
-	C.nox_fs_fread(a1, buf, 4)
-	C.nox_fs_fread(a2, buf, v4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v7), 4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v11), 4)
 	v12 = v7 + v11
@@ -222,9 +223,9 @@ func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
 	C.nox_fs_fread(a2, unsafe.Pointer(&v10), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v10), 4)
 	v4 = 4
-	C.nox_fs_fread(a1, buf, 4)
-	C.nox_fs_fread(a2, buf, v4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v13), 4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v14), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v13), 4)
@@ -232,15 +233,15 @@ func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
 	C.nox_fs_fread(a2, unsafe.Pointer(&v15), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v15), 4)
 	v4 = 4
-	C.nox_fs_fread(a1, buf, 4)
-	C.nox_fs_fread(a2, buf, v4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v4), 4)
-	C.nox_fs_fread(a1, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v4), 4)
-	C.nox_fs_fread(a2, buf, v4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v4), 4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v9), 4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v9), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v9), 4)
@@ -248,9 +249,9 @@ func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
 	C.nox_fs_fread(a2, unsafe.Pointer(&v8), 4)
 	C.nox_fs_fwrite(a3, unsafe.Pointer(&v8), 4)
 	v4 = 4
-	C.nox_fs_fread(a1, buf, 4)
-	C.nox_fs_fread(a2, buf, v4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v7), 4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v11), 4)
 	C.dword_5d4594_2489420 = C.uint(v7)
@@ -271,9 +272,9 @@ func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
 		C.nox_fs_fwrite(a3, unsafe.Pointer(&v5), 4)
 	}
 	v4 = 4
-	C.nox_fs_fread(a1, buf, 4)
-	C.nox_fs_fread(a2, buf, v4)
-	C.nox_fs_fwrite(a3, buf, v4)
+	C.nox_fs_fread(a1, unsafe.Pointer(&buf[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&buf[0]), v4)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&buf[0]), v4)
 	C.nox_fs_fread(a1, unsafe.Pointer(&v13), 4)
 	C.nox_fs_fread(a2, unsafe.Pointer(&v14), 4)
 	v16 = v14 + v13 - 4
@@ -285,14 +286,14 @@ func nox_script_readWriteVvv_541E40(a1, a2, a3 *C.FILE) C.int {
 
 //export nox_script_readWriteXxx_541A50
 func nox_script_readWriteXxx_541A50(f1, f2, f3 *C.FILE) C.int {
-	v14, freeV14 := alloc.Malloc(4096)
+	v14, freeV14 := alloc.New([4096]byte{})
 	defer freeV14()
 	var v7 C.int
 	var v8, v9, v10, v11, v12, v13 C.int
 
-	C.nox_fs_fread(f1, v14, 4)
-	C.nox_fs_fread(f2, v14, 4)
-	C.nox_fs_fwrite(f3, v14, 4)
+	C.nox_fs_fread(f1, unsafe.Pointer(&v14[0]), 4)
+	C.nox_fs_fread(f2, unsafe.Pointer(&v14[0]), 4)
+	C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), 4)
 	C.nox_fs_fread(f1, unsafe.Pointer(&v11), 4)
 	C.nox_fs_fread(f2, unsafe.Pointer(&v10), 4)
 	C.dword_5d4594_2489428 = C.uint(v11)
@@ -301,21 +302,21 @@ func nox_script_readWriteXxx_541A50(f1, f2, f3 *C.FILE) C.int {
 	result := nox_script_readWriteVvv_541E40(f1, f2, f3)
 	for i := C.int(0); i < v11-2; i++ {
 		v7 = 4
-		C.nox_fs_fread(f1, v14, 4)
-		C.nox_fs_fwrite(f3, v14, v7)
+		C.nox_fs_fread(f1, unsafe.Pointer(&v14[0]), 4)
+		C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), v7)
 		C.nox_fs_fread(f1, unsafe.Pointer(&v7), 4)
-		C.nox_fs_fread(f1, v14, v7)
-		*(*byte)(unsafe.Add(v14, uintptr(v7))) = 0
+		C.nox_fs_fread(f1, unsafe.Pointer(&v14[0]), v7)
+		v14[v7] = 0
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v7), 4)
-		C.nox_fs_fwrite(f3, v14, v7)
+		C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), v7)
 		C.nox_fs_fread(f1, unsafe.Pointer(&v12), 4)
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v12), 4)
 		C.nox_fs_fread(f1, unsafe.Pointer(&v8), 4)
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v8), 4)
 		C.nox_script_readWriteIii_541D80(f1, f3)
 		v7 = 4
-		C.nox_fs_fread(f1, v14, 4)
-		C.nox_fs_fwrite(f3, v14, v7)
+		C.nox_fs_fread(f1, unsafe.Pointer(&v14[0]), 4)
+		C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), v7)
 		C.nox_fs_fread(f1, unsafe.Pointer(&v9), 4)
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v9), 4)
 		nox_script_readWriteYyy_542380(f1, f3, 0)
@@ -323,21 +324,21 @@ func nox_script_readWriteXxx_541A50(f1, f2, f3 *C.FILE) C.int {
 	}
 	for j := C.int(0); j < v10-2; j++ {
 		v7 = 4
-		C.nox_fs_fread(f2, v14, 4)
-		C.nox_fs_fwrite(f3, v14, v7)
+		C.nox_fs_fread(f2, unsafe.Pointer(&v14[0]), 4)
+		C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), v7)
 		C.nox_fs_fread(f2, unsafe.Pointer(&v7), 4)
-		C.nox_fs_fread(f2, v14, v7)
-		*(*byte)(unsafe.Add(v14, uintptr(v7))) = 0
+		C.nox_fs_fread(f2, unsafe.Pointer(&v14[0]), v7)
+		v14[v7] = 0
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v7), 4)
-		C.nox_fs_fwrite(f3, v14, v7)
+		C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), v7)
 		C.nox_fs_fread(f2, unsafe.Pointer(&v12), 4)
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v12), 4)
 		C.nox_fs_fread(f2, unsafe.Pointer(&v8), 4)
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v8), 4)
 		C.nox_script_readWriteIii_541D80(f2, f3)
 		v7 = 4
-		C.nox_fs_fread(f2, v14, 4)
-		C.nox_fs_fwrite(f3, v14, v7)
+		C.nox_fs_fread(f2, unsafe.Pointer(&v14[0]), 4)
+		C.nox_fs_fwrite(f3, unsafe.Pointer(&v14[0]), v7)
 		C.nox_fs_fread(f2, unsafe.Pointer(&v9), 4)
 		C.nox_fs_fwrite(f3, unsafe.Pointer(&v9), 4)
 		nox_script_readWriteYyy_542380(f2, f3, 1)
@@ -348,19 +349,19 @@ func nox_script_readWriteXxx_541A50(f1, f2, f3 *C.FILE) C.int {
 
 //export nox_script_readWriteWww_5417C0
 func nox_script_readWriteWww_5417C0(a1, a2, a3 *C.FILE) C.size_t {
-	v6, freeV6 := alloc.Malloc(1024)
+	v6, freeV6 := alloc.New([1024]byte{})
 	defer freeV6()
 	C.dword_5d4594_2489420 = 0
 	C.dword_5d4594_2489424 = 0
 	C.dword_5d4594_2489428 = 0
-	C.nox_fs_fread(a1, v6, 8)
-	C.nox_fs_fread(a2, v6, 8)
-	C.nox_fs_fwrite(a3, v6, 8)
+	C.nox_fs_fread(a1, unsafe.Pointer(&v6[0]), 8)
+	C.nox_fs_fread(a2, unsafe.Pointer(&v6[0]), 8)
+	C.nox_fs_fwrite(a3, unsafe.Pointer(&v6[0]), 8)
 	C.nox_script_readWriteJjj_5418C0(a1, a2, a3)
 	nox_script_readWriteXxx_541A50(a1, a2, a3)
-	C.nox_fs_fread(a1, v6, 4)
-	C.nox_fs_fread(a2, v6, 4)
-	return C.size_t(C.nox_fs_fwrite(a3, v6, 4))
+	C.nox_fs_fread(a1, unsafe.Pointer(&v6[0]), 4)
+	C.nox_fs_fread(a2, unsafe.Pointer(&v6[0]), 4)
+	return C.size_t(C.nox_fs_fwrite(a3, unsafe.Pointer(&v6[0]), 4))
 }
 
 //export sub_543110
@@ -370,17 +371,14 @@ func sub_543110(lpExistingFileName *C.char, a2 *C.int) C.int {
 	a2_1 := C.int(*(*int32)(unsafe.Pointer(a2p + 4)))
 	C.sub_542BF0(C.int(C.dword_5d4594_3835312), a2_0, a2_1)
 
-	v19, freeV19 := alloc.Malloc(2048)
+	v19, freeV19 := alloc.New([2048]byte{})
 	defer freeV19()
-	newName, freeNew := alloc.Malloc(2048)
+	newName, freeNew := alloc.New([2048]byte{})
 	defer freeNew()
-	C.strcpy((*C.char)(newName), (*C.char)(memmap.PtrOff(0x973F18, 42152)))
-	v4 := uintptr(newName) + uintptr(C.strlen((*C.char)(newName)))
-	wr285U32(v4, 0, *memmap.PtrUint32(0x587000, 282608))
-	wr285U32(v4, 4, *memmap.PtrUint32(0x587000, 282612))
-	wr285U32(v4, 8, *memmap.PtrUint32(0x587000, 282616))
-	C.nox_fs_copy(lpExistingFileName, (*C.char)(newName))
-	v6 := C.nox_fs_open((*C.char)(newName))
+	C.strcpy((*C.char)(unsafe.Pointer(&newName[0])), (*C.char)(memmap.PtrOff(0x973F18, 42152)))
+	copy(newName[C.strlen((*C.char)(unsafe.Pointer(&newName[0]))):], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, 282608)), 12))
+	C.nox_fs_copy(lpExistingFileName, (*C.char)(unsafe.Pointer(&newName[0])))
+	v6 := C.nox_fs_open((*C.char)(unsafe.Pointer(&newName[0])))
 	if v6 == nil {
 		return 0
 	}
@@ -391,45 +389,45 @@ func sub_543110(lpExistingFileName *C.char, a2 *C.int) C.int {
 	}
 	var v12 C.int
 	var v13, v14, v15, v17, v18 C.int
-	C.nox_fs_fread(v6, v19, 8)
-	C.nox_fs_fwrite(v7, v19, 8)
-	C.nox_fs_fread(v6, v19, 4)
-	C.nox_fs_fwrite(v7, v19, 4)
+	C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), 8)
+	C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), 8)
+	C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), 4)
+	C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), 4)
 	C.nox_fs_fread(v6, unsafe.Pointer(&v14), 4)
 	C.nox_fs_fwrite(v7, unsafe.Pointer(&v14), 4)
 	for i := C.int(0); i < v14; i++ {
 		C.nox_fs_fread(v6, unsafe.Pointer(&v12), 4)
-		C.nox_fs_fread(v6, v19, v12)
-		*(*byte)(unsafe.Add(v19, uintptr(v12))) = 0
+		C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), v12)
+		v19[v12] = 0
 		C.nox_fs_fwrite(v7, unsafe.Pointer(&v12), 4)
-		C.nox_fs_fwrite(v7, v19, v12)
+		C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), v12)
 	}
-	C.nox_fs_fread(v6, v19, 4)
-	C.nox_fs_fwrite(v7, v19, 4)
+	C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), 4)
+	C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), 4)
 	C.nox_fs_fread(v6, unsafe.Pointer(&v15), 4)
 	C.nox_fs_fwrite(v7, unsafe.Pointer(&v15), 4)
 	for v10 := C.int(0); v10 < v15; v10++ {
 		v12 = 4
-		C.nox_fs_fread(v6, v19, 4)
-		C.nox_fs_fwrite(v7, v19, v12)
+		C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), 4)
+		C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), v12)
 		C.nox_fs_fread(v6, unsafe.Pointer(&v12), 4)
-		C.nox_fs_fread(v6, v19, v12)
-		*(*byte)(unsafe.Add(v19, uintptr(v12))) = 0
+		C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), v12)
+		v19[v12] = 0
 		if v10 > 1 {
-			C.sub_5435C0(C.int(uintptr(v19)), C.int(C.dword_5d4594_3835312), a2_0, a2_1)
-			C.strcpy((*C.char)(v19), (*C.char)(memmap.PtrOff(0x5D4594, 2489164)))
-			v12 = C.int(C.strlen((*C.char)(v19)))
+			C.sub_5435C0(C.int(uintptr(unsafe.Pointer(v19))), C.int(C.dword_5d4594_3835312), a2_0, a2_1)
+			C.strcpy((*C.char)(unsafe.Pointer(&v19[0])), (*C.char)(memmap.PtrOff(0x5D4594, 2489164)))
+			v12 = C.int(C.strlen((*C.char)(unsafe.Pointer(&v19[0]))))
 		}
 		C.nox_fs_fwrite(v7, unsafe.Pointer(&v12), 4)
-		C.nox_fs_fwrite(v7, v19, v12)
+		C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), v12)
 		C.nox_fs_fread(v6, unsafe.Pointer(&v18), 4)
 		C.nox_fs_fwrite(v7, unsafe.Pointer(&v18), 4)
 		C.nox_fs_fread(v6, unsafe.Pointer(&v17), 4)
 		C.nox_fs_fwrite(v7, unsafe.Pointer(&v17), 4)
 		C.nox_script_readWriteIii_541D80(v6, v7)
 		v12 = 4
-		C.nox_fs_fread(v6, v19, 4)
-		C.nox_fs_fwrite(v7, v19, v12)
+		C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), 4)
+		C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), v12)
 		v11 := C.nox_fs_ftell(v7)
 		C.nox_fs_fread(v6, unsafe.Pointer(&v13), 4)
 		C.nox_fs_fwrite(v7, unsafe.Pointer(&v13), 4)
@@ -439,11 +437,11 @@ func sub_543110(lpExistingFileName *C.char, a2 *C.int) C.int {
 		C.nox_fs_fwrite(v7, unsafe.Pointer(&v13), 4)
 		C.nox_go_fs_fseek_cur_285(v7, C.long(v13))
 	}
-	C.nox_fs_fread(v6, v19, 4)
-	C.nox_fs_fwrite(v7, v19, 4)
+	C.nox_fs_fread(v6, unsafe.Pointer(&v19[0]), 4)
+	C.nox_fs_fwrite(v7, unsafe.Pointer(&v19[0]), 4)
 	C.nox_fs_close(v6)
 	C.nox_fs_close(v7)
-	if bool(C.nox_fs_remove((*C.char)(newName))) {
+	if bool(C.nox_fs_remove((*C.char)(unsafe.Pointer(&newName[0])))) {
 		return 1
 	}
 	return 0
@@ -482,10 +480,9 @@ func nox_xxx_createPlayerShopSession_50E8F0(a1, a2 C.int) *C.nox_trade_session_t
 
 //export sub_50F0F0
 func sub_50F0F0(a1 C.int, a2 *C.nox_trade_session_t) C.int {
-	v6, freeV6 := alloc.Malloc(86)
+	pkt, freeV6 := alloc.New(tradePlayerPacket{})
 	defer freeV6()
-	v6p := uintptr(v6)
-	wr285U16(v6p, 0, 3529)
+	pkt.Op, pkt.Action = 0xc9, 13
 	v2 := uintptr(uint32(a2.player1))
 	var v3 uintptr
 	if (rd285U8(v2, 8) & 4) != 0 {
@@ -495,20 +492,19 @@ func sub_50F0F0(a1 C.int, a2 *C.nox_trade_session_t) C.int {
 		v3 = uintptr(uint32(a2.player2))
 	}
 	v4 := C.sub_4E39F0_obj_db((*C.nox_object_t)(unsafe.Pointer(v2)))
-	C.nox_wcsncpy((*C.wchar2_t)(unsafe.Pointer(v6p+4)), v4, 0x18)
-	wr285U16(v6p, 52, 0)
-	C.strcpy((*C.char)(unsafe.Pointer(v6p+54)), (*C.char)(unsafe.Pointer(uintptr(rd285U32(v2, 692))+1684)))
-	wr285U16(v6p, 2, rd285U16(v2, 4))
+	C.nox_wcsncpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Name[0])), v4, 0x18)
+	pkt.Name[24] = 0
+	C.strcpy((*C.char)(unsafe.Pointer(&pkt.Account[0])), (*C.char)(unsafe.Pointer(uintptr(rd285U32(v2, 692))+1684)))
+	pkt.Unit = rd285U16(v2, 4)
 	plIdx := rd285U8(uintptr(rd285U32(uintptr(rd285U32(v3, 748)), 276)), 2064)
-	return C.nox_xxx_netSendPacket1_4E5390(C.int(plIdx), C.int(v6p), 86, 0, 1)
+	return C.nox_xxx_netSendPacket1_4E5390(C.int(plIdx), C.int(uintptr(unsafe.Pointer(pkt))), C.int(unsafe.Sizeof(*pkt)), 0, 1)
 }
 
 //export sub_50F1A0
 func sub_50F1A0(a1 C.int, a2 *C.nox_trade_session_t) C.int {
-	v8, freeV8 := alloc.Malloc(52)
+	pkt, freeV8 := alloc.New(tradeNamePacket{})
 	defer freeV8()
-	v8p := uintptr(v8)
-	wr285U16(v8p, 0, 3273)
+	pkt.Op, pkt.Action = 0xc9, 12
 	v2 := C.int(a2.player1)
 	v3 := uintptr(rd285U32(uintptr(uint32(a1)), 748))
 	plIdx := C.int(rd285U8(uintptr(rd285U32(v3, 276)), 2064))
@@ -517,22 +513,22 @@ func sub_50F1A0(a1 C.int, a2 *C.nox_trade_session_t) C.int {
 		v2p := uintptr(uint32(v2))
 		if (rd285U8(v2p, 8) & 4) != 0 {
 			name := (*C.wchar2_t)(unsafe.Pointer(uintptr(rd285U32(uintptr(rd285U32(v2p, 748)), 276)) + 4704))
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v8p+2)), name)
-			return C.nox_xxx_netSendPacket1_4E5390(plIdx, C.int(v8p), 52, 0, 1)
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Name[0])), name)
+			return C.nox_xxx_netSendPacket1_4E5390(plIdx, C.int(uintptr(unsafe.Pointer(pkt))), C.int(unsafe.Sizeof(*pkt)), 0, 1)
 		}
 		v6 = C.sub_4E39F0_obj_db((*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a2.player2)))))
 	} else {
 		v4p := uintptr(uint32(a2.player2))
 		if (rd285U8(v4p, 8) & 4) != 0 {
 			name := (*C.wchar2_t)(unsafe.Pointer(uintptr(rd285U32(uintptr(rd285U32(v4p, 748)), 276)) + 4704))
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v8p+2)), name)
-			return C.nox_xxx_netSendPacket1_4E5390(plIdx, C.int(v8p), 52, 0, 1)
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Name[0])), name)
+			return C.nox_xxx_netSendPacket1_4E5390(plIdx, C.int(uintptr(unsafe.Pointer(pkt))), C.int(unsafe.Sizeof(*pkt)), 0, 1)
 		}
 		v6 = C.sub_4E39F0_obj_db((*C.nox_object_t)(unsafe.Pointer(v4p)))
 	}
-	C.nox_wcsncpy((*C.wchar2_t)(unsafe.Pointer(v8p+2)), v6, 0x18)
-	wr285U16(v8p, 50, 0)
-	return C.nox_xxx_netSendPacket1_4E5390(plIdx, C.int(v8p), 52, 0, 1)
+	C.nox_wcsncpy((*C.wchar2_t)(unsafe.Pointer(&pkt.Name[0])), v6, 0x18)
+	pkt.Name[24] = 0
+	return C.nox_xxx_netSendPacket1_4E5390(plIdx, C.int(uintptr(unsafe.Pointer(pkt))), C.int(unsafe.Sizeof(*pkt)), 0, 1)
 }
 
 //export sub_50FD60
@@ -592,12 +588,12 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 C.int) *C.nox_trade_session_t {
 		v7 := uintptr(rd285U32(a2p, 748))
 		if rd285U32(v7, 280) != 0 {
 			if v2 != 0 {
-				v14, freeV14 := alloc.Malloc(256)
+				v14, freeV14 := alloc.New([128]uint16{})
 				defer freeV14()
 				v13 := rd285U32(v7, 276) + 4704
 				v8 := loadStr285("OtherAlreadyTrading", `C:\NoxPost\src\Server\System\Trade.c`, 1878)
-				nox_go_swprintf_fmt_ptr_285((*C.wchar2_t)(v14), v8, C.uint32_t(v13))
-				nox_go_netSendLineMsg_285(a1, (*C.wchar2_t)(v14))
+				nox_go_swprintf_fmt_ptr_285((*C.wchar2_t)(unsafe.Pointer(&v14[0])), v8, C.uint32_t(v13))
+				nox_go_netSendLineMsg_285(a1, (*C.wchar2_t)(unsafe.Pointer(&v14[0])))
 			}
 			return nil
 		}
@@ -939,15 +935,12 @@ func sub_5109C0_trade(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 		nox_go_netSendLineMsg_285(C.int(a1p), v7)
 		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(unsafe.Pointer(a1p)), 2, C.int(rd285U32(a1p, 36)))
 	} else {
-		v8, freeV8 := alloc.Malloc(8)
-		defer freeV8()
-		v8p := uintptr(v8)
-		wr285U8(v8p, 0, 0xC9)
-		wr285U8(v8p, 1, 29)
-		wr285U16(v8p, 2, uint16(uintptr(unsafe.Pointer(a3))))
+		pkt, freePacket := alloc.New(tradeCostPacket{})
+		defer freePacket()
+		pkt.tradeRequest = tradeRequest{Op: 0xc9, Action: 29, Item: uint16(uintptr(unsafe.Pointer(a3)))}
 		cost := C.nox_xxx_shopGetItemCost_50E3D0(0, (*C.nox_trade_session_t)(unsafe.Pointer(uintptr(uint32(a2)))), C.float(math.Float32frombits(uint32(v4))))
-		wr285U32(v8p, 4, uint32(cost))
-		r := C.nox_xxx_netSendPacket0_4E5420(C.int(rd285U8(uintptr(rd285U32(v3, 276)), 2064)), v8, 8, 0, 1)
+		pkt.Cost = uint32(cost)
+		r := C.nox_xxx_netSendPacket0_4E5420(C.int(rd285U8(uintptr(rd285U32(v3, 276)), 2064)), unsafe.Pointer(pkt), 8, 0, 1)
 		result = (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(r))))
 	}
 	return result
@@ -1079,28 +1072,12 @@ func nox_xxx_guiDrawRank_46E870() C.int {
 	wr285U32(w48, 80, 0x80000000)
 	wr285U32(w48, 88, 0x80000000)
 
-	v49, freeV49 := alloc.Malloc(332)
-	defer freeV49()
-	v49p := uintptr(v49)
-	C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v49p+72)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1090136)))
-	wr285U32(v49p, 68, *memmap.PtrUint32(0x85B3FC, 940))
-	wr285U32(v49p, 20, 0x80000000)
-	wr285U32(v49p, 28, 0x80000000)
-	wr285U32(v49p, 36, 0x80000000)
-	wr285U32(v49p, 44, 0x80000000)
-	wr285U32(v49p, 52, 0x80000000)
-	wr285U32(v49p, 8, 32)
-
-	v48, freeV48 := alloc.Malloc(56)
-	defer freeV48()
-	v48p := uintptr(v48)
-	wr285U16(v48p, 6, 0)
-	wr285U32(v48p, 12, 0)
-	wr285U32(v48p, 16, 0)
-	wr285U32(v48p, 2, uint32(uint16(v0+1)))
-	wr285U8(v48p, 0, '@')
-	wr285U8(v48p, 1, 0)
-	wr285U32(v48p, 8, 1)
+	draw, freeDraw := alloc.New(gui.WindowData{})
+	defer freeDraw()
+	opts, freeOpts := alloc.New(gui.ScrollListBoxData{})
+	defer freeOpts()
+	*draw, *opts = rankListData(uint16(v0+1), *memmap.PtrUint32(0x85B3FC, 940))
+	C.nox_wcscpy(&(*C.nox_window_data)(draw.C()).text[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1090136)))
 
 	v47 := 3 * v0
 	v18 := 3*v0 + 1
@@ -1108,7 +1085,7 @@ func nox_xxx_guiDrawRank_46E870() C.int {
 	v20 := 2 * v0
 	for v17 := uintptr(0); v17 < 2; v17++ {
 		v21 := C.nox_gui_newScrollListBox_4A4310(C.dword_5d4594_1090048, 1088, C.int(int32(v17)*int32(C.dword_5d4594_1090040)), C.int(v18),
-			C.int(C.dword_5d4594_1090040), C.int(int32(C.dword_5d4594_1090044)-v19), C.int(v49p), (*C.nox_scrollListBox_data)(v48))
+			C.int(C.dword_5d4594_1090040), C.int(int32(C.dword_5d4594_1090044)-v19), C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090052+4*v17) = uint32(uintptr(unsafe.Pointer(v21)))
 		c0 := *memmap.PtrInt32(0x5D4594, 1084036)
 		c1 := *memmap.PtrInt32(0x5D4594, 1084040)
@@ -1116,15 +1093,15 @@ func nox_xxx_guiDrawRank_46E870() C.int {
 		c3 := *memmap.PtrInt32(0x5D4594, 1084048)
 		c4 := *memmap.PtrInt32(0x5D4594, 1084052)
 		hBox := C.int(int32(C.dword_5d4594_1090044) - v19)
-		v24 := C.nox_gui_newScrollListBox_4A4310(v21, 1088, 0, C.int(v20), C.int(c0), hBox, C.int(v49p), (*C.nox_scrollListBox_data)(v48))
+		v24 := C.nox_gui_newScrollListBox_4A4310(v21, 1088, 0, C.int(v20), C.int(c0), hBox, C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090060+4*v17) = uint32(uintptr(unsafe.Pointer(v24)))
-		v26 := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0), C.int(v20), C.int(c1), hBox, C.int(v49p), (*C.nox_scrollListBox_data)(v48))
+		v26 := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0), C.int(v20), C.int(c1), hBox, C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090068+4*v17) = uint32(uintptr(unsafe.Pointer(v26)))
-		v27w := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0+c1), C.int(v20), C.int(c2), hBox, C.int(v49p), (*C.nox_scrollListBox_data)(v48))
+		v27w := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0+c1), C.int(v20), C.int(c2), hBox, C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090076+4*v17) = uint32(uintptr(unsafe.Pointer(v27w)))
-		v28 := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0+c1+c2), C.int(v20), C.int(c3), hBox, C.int(v49p), (*C.nox_scrollListBox_data)(v48))
+		v28 := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0+c1+c2), C.int(v20), C.int(c3), hBox, C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090084+4*v17) = uint32(uintptr(unsafe.Pointer(v28)))
-		v29w := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0+c1+c2+c3), C.int(v20), C.int(c4), hBox, C.int(v49p), (*C.nox_scrollListBox_data)(v48))
+		v29w := C.nox_gui_newScrollListBox_4A4310(v21, 1088, C.int(c0+c1+c2+c3), C.int(v20), C.int(c4), hBox, C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090092+4*v17) = uint32(uintptr(unsafe.Pointer(v29w)))
 		C.nox_go_set_rank_proc_285(C.int(uintptr(unsafe.Pointer(v21))))
 		C.sub_46B120(v24, v21)
@@ -1134,29 +1111,26 @@ func nox_xxx_guiDrawRank_46E870() C.int {
 		C.sub_46B120(v29w, v21)
 	}
 
-	v45, freeV45 := alloc.Malloc(12)
-	defer freeV45()
-	v45p := uintptr(v45)
-	wr285U32(v49p, 8, 2048)
-	wr285U32(v49p, 68, uint32(C.nox_color_yellow_2589772))
-	wr285U32(v45p, 0, uint32(uintptr(unsafe.Pointer(loadStr285("yourrank", `C:\NoxPost\src\client\Gui\guirank.c`, 1772)))))
-	wr285U32(v45p, 4, 0)
-	wr285U32(v45p, 8, 0)
+	label, freeLabel := alloc.New(gui.StaticTextData{})
+	defer freeLabel()
+	draw.Style = gui.StyleStaticText
+	draw.TextColorVal = uint32(C.nox_color_yellow_2589772)
+	label.Text = (*uint16)(unsafe.Pointer(loadStr285("yourrank", `C:\NoxPost\src\client\Gui\guirank.c`, 1772)))
 	v30 := v0 + 1
 	C.dword_5d4594_1090100 = C.nox_gui_newStaticText_489300(C.dword_5d4594_1090048, 1088, 0, C.int(v0),
-		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(v49), (*C.nox_staticText_data)(v45))
-	wr285U32(v49p, 68, uint32(C.nox_color_white_2523948))
-	wr285U32(v45p, 0, uint32(uintptr(unsafe.Pointer(loadStr285("WindowDir:Empty", `C:\NoxPost\src\client\Gui\guirank.c`, 1782)))))
+		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(draw.C()), (*C.nox_staticText_data)(unsafe.Pointer(label)))
+	draw.TextColorVal = uint32(C.nox_color_white_2523948)
+	label.Text = (*uint16)(unsafe.Pointer(loadStr285("WindowDir:Empty", `C:\NoxPost\src\client\Gui\guirank.c`, 1782)))
 	C.dword_5d4594_1090112 = C.uint32_t(uintptr(unsafe.Pointer(C.nox_gui_newStaticText_489300(C.dword_5d4594_1090048, 1088, 0, C.int(v20),
-		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(v49), (*C.nox_staticText_data)(v45)))))
-	wr285U32(v49p, 68, *memmap.PtrUint32(0x85B3FC, 940))
-	wr285U32(v45p, 0, uint32(uintptr(unsafe.Pointer(loadStr285("WindowDir:Empty", `C:\NoxPost\src\client\Gui\guirank.c`, 1790)))))
+		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(draw.C()), (*C.nox_staticText_data)(unsafe.Pointer(label))))))
+	draw.TextColorVal = *memmap.PtrUint32(0x85B3FC, 940)
+	label.Text = (*uint16)(unsafe.Pointer(loadStr285("WindowDir:Empty", `C:\NoxPost\src\client\Gui\guirank.c`, 1790)))
 	C.dword_5d4594_1090108 = C.uint32_t(uintptr(unsafe.Pointer(C.nox_gui_newStaticText_489300(C.dword_5d4594_1090048, 1088, 0, C.int(v47),
-		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(v49), (*C.nox_staticText_data)(v45)))))
-	wr285U32(v49p, 68, uint32(C.dword_8531A0_2572))
-	wr285U32(v45p, 0, uint32(uintptr(unsafe.Pointer(loadStr285("TeamPlayerRank", `C:\NoxPost\src\client\Gui\guirank.c`, 1798)))))
+		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(draw.C()), (*C.nox_staticText_data)(unsafe.Pointer(label))))))
+	draw.TextColorVal = uint32(C.dword_8531A0_2572)
+	label.Text = (*uint16)(unsafe.Pointer(loadStr285("TeamPlayerRank", `C:\NoxPost\src\client\Gui\guirank.c`, 1798)))
 	*memmap.PtrUint32(0x5D4594, 1090104) = uint32(uintptr(unsafe.Pointer(C.nox_gui_newStaticText_489300(C.dword_5d4594_1090048, 1088, 0, 0,
-		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(v49), (*C.nox_staticText_data)(v45)))))
+		C.int(C.dword_5d4594_1090040), C.int(v30), (*C.nox_window_data)(draw.C()), (*C.nox_staticText_data)(unsafe.Pointer(label))))))
 	C.dword_587000_145664 = 1
 	return C.int(uintptr(unsafe.Pointer(C.dword_5d4594_1090048)))
 }
@@ -1488,4 +1462,10 @@ func nox_go_sub_46DC30_0_285(a1 C.int, a2 C.uchar, a3 *C.wchar2_t) {
 
 func nox_go_sub_46DC30_1_285(a1 C.int, a2 C.uchar, a3 *C.wchar2_t, arg C.uint32_t) {
 	sub_46DC30(C.int(a1), C.uchar(a2), a3, arg)
+}
+
+func rankListData(height uint16, color uint32) (gui.WindowData, gui.ScrollListBoxData) {
+	return gui.WindowData{Style: gui.StyleScrollListBox, TextColorVal: color,
+		BgColorVal: 0x80000000, DisColorVal: 0x80000000, EnColorVal: 0x80000000,
+		HlColorVal: 0x80000000, SelColorVal: 0x80000000}, gui.ScrollListBoxData{Count: 64, Line_height: height, Field_2: 1}
 }

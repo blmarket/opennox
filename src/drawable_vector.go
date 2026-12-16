@@ -81,7 +81,7 @@ func (c *Client) drawAnimVector(vp *noxrender.Viewport, dr *client.Drawable, ani
 
 func (c *Client) DrawAnimState(vp *noxrender.Viewport, dr *client.Drawable) int {
 	flags := dr.Flags70()
-	dd := dr.DrawData // TODO: reconstruct type
+	dd := (*client.AnimateStateDrawData)(dr.DrawData)
 	var ind int32
 	if flags&2 != 0 {
 		dr.AnimStart = c.Server.Frame()
@@ -91,7 +91,7 @@ func (c *Client) DrawAnimState(vp *noxrender.Viewport, dr *client.Drawable) int 
 	} else {
 		ind = int32((flags&0xff)>>2) & 2
 	}
-	ani := (*client.AnimationVector)(unsafe.Add(dd, 4+48*ind))
+	ani := &dd.States[ind]
 	if ani.Kind == client.AnimLoop {
 		dr.AnimStart = c.Server.Frame()
 	}

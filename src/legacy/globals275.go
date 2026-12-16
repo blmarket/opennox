@@ -99,9 +99,8 @@ func nox_thing_falling_sparks_draw_4B7740(a1, a2 C.int, dr *C.nox_drawable) *C.u
 	pDr := unsafe.Pointer(dr)
 	p2 := intPtr(a2)
 	v3 := (*C.int2)(unsafe.Add(pDr, 12))
-	a2aP, freeA2a := alloc.Malloc(8)
+	a2a, freeA2a := alloc.New(C.int2{})
 	defer freeA2a()
-	a2a := (*C.int2)(a2aP)
 	file := internCStr("C:\\NoxPost\\src\\client\\Draw\\LvUpDraw.c")
 	var result C.int
 	for v4 := 2; v4 > 0; v4-- {

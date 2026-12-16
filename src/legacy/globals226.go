@@ -41,7 +41,7 @@ func sub_486FE0(a1 C.int) *C.nox_audio_driver_t {
 	// and its clear of the count at 16, are of no change; of none, it crashes, as in C): of its
 	// links empty, and of the definition (at 12). Of the function of the definition (at 20) of the
 	// driver: of 0, the driver; else it frees it (sub_487030), for none.
-	v1 := (*C.nox_audio_driver_t)(C.calloc(1, C.sizeof_nox_audio_driver_t))
+	v1 := nativeAlloc[C.nox_audio_driver_t]()
 	p := unsafe.Pointer(v1)
 	sub_425770(p)
 	stU32(p, 12, uint32(a1))

@@ -106,21 +106,21 @@ func nox_client_joinGame_438A90() int {
 
 func nox_client_joinGame() error {
 	endianess := binary.LittleEndian
-	buf, freeBuf := alloc.Make([]byte{}, 100)
+	msg, freeBuf := alloc.New(joinPacket{})
 	defer freeBuf()
-	if s, ok := serial.Serial(); ok {
-		copy(buf[56:], s)
+	if serialNumber, ok := serial.Serial(); ok {
+		copy(msg.Serial[:], serialNumber)
 	}
 	save := clientCurSave()
 	ci := &save.Player
-	alloc.StrCopy16B(buf[4:54], ci.Name())
-	buf[54] = byte(ci.PlayerClass())
-	buf[55] = save.Field1276
-	endianess.PutUint32(buf[80:], uint32(NOX_CLIENT_VERS_CODE))
-	endianess.PutUint32(buf[84:], uint32(legacy.Get_dword_5d4594_2660032()))
-
-	copy(buf[88:98], alloc.GoString((*byte)(memmap.PtrOff(0x85B3FC, 10344))))
-	buf[98] = byte(bool2int(!nox_xxx_checkHasSoloMaps()))
+	msg.Op = 14
+	alloc.StrCopy16B(msg.Name[:], ci.Name())
+	msg.Class = byte(ci.PlayerClass())
+	msg.Field55 = save.Field1276
+	endianess.PutUint32(msg.Version[:], uint32(NOX_CLIENT_VERS_CODE))
+	endianess.PutUint32(msg.Field84[:], uint32(legacy.Get_dword_5d4594_2660032()))
+	copy(msg.Field88[:], alloc.GoString((*byte)(memmap.PtrOff(0x85B3FC, 10344))))
+	msg.NoSolo = byte(bool2int(!nox_xxx_checkHasSoloMaps()))
 
 	legacy.Sub_43AF90(3)
 	legacy.Set_qword_5d4594_814956(platformTicks() + 20000)
@@ -128,15 +128,8 @@ func nox_client_joinGame() error {
 	addr := legacy.Nox_client_getServerAddr_43B300()
 	port := legacy.ClientGetServerPort()
 	netstr.Log.Printf("join server: %s:%d", addr.String(), port)
-	_, err := sendJoinGame(netip.AddrPortFrom(addr, uint16(port)), buf)
+	_, err := sendToServer(netip.AddrPortFrom(addr, uint16(port)), msg.bytes())
 	return err
-}
-
-func sendJoinGame(addr netip.AddrPort, data []byte) (int, error) {
-	data[0] = 0
-	data[1] = 0
-	data[2] = 14 // 0x0E
-	return sendToServer(addr, data)
 }
 
 func sendServerPassword(addr netip.AddrPort, data []byte) (int, error) {

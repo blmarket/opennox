@@ -145,14 +145,23 @@ func nox_shape_box_calc(s *C.nox_shape) {
 	s.box_right_bottom_2 = C.float(v)
 }
 
+type reportName [10]C.char
+
+func newReportNames(count C.size_t) []*reportName {
+	names := unsafe.Slice((**reportName)(C.calloc(count, C.size_t(unsafe.Sizeof((*reportName)(nil))))), count)
+	for i := range names {
+		names[i] = nativeAlloc[reportName]()
+	}
+	return names
+}
+
 //export sub_4282F0
 func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 	v3 := intPtr(a1)
 	if p := ldPtr(v3, 608); p != nil {
 		cnt := uint32(int32(C.dword_5d4594_741332))
-		for i := uint32(0); i < cnt; i++ {
-			C.free(ldPtr(p, int(4*i)))
-			stU32(p, int(4*i), 0)
+		for _, name := range unsafe.Slice((**reportName)(p), cnt) {
+			C.free(unsafe.Pointer(name))
 		}
 		C.free(p)
 		stU32(v3, 608, 0)
@@ -164,13 +173,8 @@ func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 		}
 	}
 	v6 := 4 * a3
-	p608 := C.calloc(a3, 4)
-	stU32(v3, 608, uint32(uintptr(p608)))
-	if a3 != 0 {
-		for v4 := C.size_t(0); v4 < a3; v4++ {
-			stU32(p608, int(4*v4), uint32(uintptr(C.calloc(1, 0xA))))
-		}
-	}
+	names := newReportNames(a3)
+	stU32(v3, 608, uint32(uintptr(unsafe.Pointer(unsafe.SliceData(names)))))
 	stU32(v3, 612, uint32(uintptr(C.calloc(1, v6))))
 	stU32(v3, 616, uint32(uintptr(C.calloc(1, v6))))
 	stU32(v3, 620, uint32(uintptr(C.calloc(1, a3))))
@@ -182,7 +186,7 @@ func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 		j := int32(a2) + 16
 		for v8 := C.size_t(0); v8 < a3; v8++ {
 			v9 := intPtr(C.int(j))
-			C.strcpy((*C.char)(ldPtr(ldPtr(v3, 608), int(4*v8))), (*C.char)(intPtr(C.int(j-16))))
+			C.strcpy(&names[v8][0], (*C.char)(intPtr(C.int(j-16))))
 			stU32(ldPtr(v3, 612), int(4*v8), ldU32(intPtr(C.int(j-4)), 0))
 			stU32(ldPtr(v3, 616), int(4*v8), ldU32(v9, 0))
 			stU8(ldPtr(v3, 620), int(v8), ldU8(v9, 4))
@@ -215,13 +219,8 @@ func sub_4285C0(a1 *C.short) *C.char {
 	}
 	v2 := unsafe.Pointer(a1)
 	n := C.size_t(cnt)
-	v3 := C.calloc(n, 4)
-	stU32(v2, 134*4, uint32(uintptr(v3)))
-	if cnt != 0 {
-		for v4 := uint32(0); v4 < uint32(int32(cnt)); v4++ {
-			stU32(v3, int(4*v4), uint32(uintptr(C.calloc(1, 0xA))))
-		}
-	}
+	names := newReportNames(n)
+	stU32(v2, 134*4, uint32(uintptr(unsafe.Pointer(unsafe.SliceData(names)))))
 	stU32(v2, 135*4, uint32(uintptr(C.calloc(n, 4))))
 	stU32(v2, 144*4, uint32(uintptr(C.calloc(1, n))))
 	stU32(v2, 136*4, uint32(uintptr(C.calloc(1, 4*n))))
@@ -239,7 +238,7 @@ func sub_4285C0(a1 *C.short) *C.char {
 		for v12 != nil {
 			p12 := unsafe.Pointer(v12)
 			if ldU32(p12, 1198*4) != 0 {
-				C.strcpy((*C.char)(ldPtr(ldPtr(v2, 134*4), 4*v20)), (*C.char)(unsafe.Add(p12, 2096)))
+				C.strcpy(&names[v20][0], (*C.char)(unsafe.Add(p12, 2096)))
 				v13 := C.nox_xxx_net_getIP_554200(C.int(ldU8(p12, 2064)) + 1)
 				stU32(ldPtr(v2, 135*4), 4*v20, uint32(C.c296_htonl(C.uint32_t(v13))))
 				stU8(ldPtr(v2, 144*4), v20, ldU8(p12, 2251))
@@ -700,7 +699,7 @@ func nox_server_mapRWSecretWalls_4297C0(a1 *C.uint32_t) C.int {
 	v11 := int32(0)
 	var v12 C.int4
 	for {
-		v2 := (*C.nox_wall_secret_t)(C.calloc(1, C.sizeof_nox_wall_secret_t))
+		v2 := nativeAlloc[C.nox_wall_secret_t]()
 		C.c296_fread(unsafe.Pointer(&v2.x), 8)
 		C.c296_fread(unsafe.Pointer(&v2.delay), 4)
 		C.c296_fread(unsafe.Pointer(&v2.flags), 1)
@@ -1202,7 +1201,7 @@ func sub_42A8B0(a1 *C.uint8_t, a2 *C.int) *C.uint16_t {
 	}
 	if v4 != nil {
 		v6 := *a2
-		v7 := (*C.nox_packet_field_t)(C.calloc(1, C.sizeof_nox_packet_field_t))
+		v7 := nativeAlloc[C.nox_packet_field_t]()
 		var v8 *C.nox_packet_field_t
 		if v7 != nil {
 			v8 = C.sub_42C910(v7, (*C.char)(memmap.PtrOff(0x587000, 71480)), unsafe.Pointer(v4), C.ushort(v6))

@@ -165,6 +165,9 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		pkt[5] = 0x20
 		pkt[6] = 5
 		n1 := ctest_nox_xxx_netCliProcUpdateStream_494A60(&pkt[0], 31, &outPos[0])
+		if outPos[0] != 300 || outPos[1] != 400 {
+			t.Fatalf("absolute stream position %v", outPos)
+		}
 		logf("494A60_a n=%d pos=(%d,%d) cam=(%d,%d)", n1, outPos[0], outPos[1], camX, camY)
 
 		// With 0x80 flag (extra frame byte)
@@ -187,6 +190,9 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		pkt[1] = 0xF6 // -10 as int8
 		pkt[2] = 0
 		rOob := ctest_nox_xxx_netCliUpdateStream2_494C30(&pkt[0], 31, &pos2[0])
+		if pos2[0] != -8 || pos2[1] != 100 {
+			t.Fatalf("relative stream position %v", pos2)
+		}
 		logf("494C30_oob=%d pos=(%d,%d)", rOob, pos2[0], pos2[1])
 	}
 

@@ -6,6 +6,7 @@ package legacy
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
@@ -67,6 +68,14 @@ type Nox_gui_server_ent_t struct {
 	Field_42      byte     // 42, 168
 }
 
+func (s *Nox_gui_server_ent_t) spellMask(i int) uint32 {
+	return binary.LittleEndian.Uint32(s.Field_33_3[4*i:])
+}
+
+func (s *Nox_gui_server_ent_t) armorMask() uint32 {
+	return binary.LittleEndian.Uint32(s.Field_39_3[:])
+}
+
 func (s *Nox_gui_server_ent_t) C() *C.nox_gui_server_ent_t {
 	return (*C.nox_gui_server_ent_t)(unsafe.Pointer(s))
 }
@@ -114,11 +123,11 @@ func (s *Nox_gui_server_ent_t) QuestLevel() int {
 	if s == nil {
 		return 0
 	}
-	return int(*(*uint16)(unsafe.Pointer(&s.QuestLevelVal)))
+	return int(binary.LittleEndian.Uint16(s.QuestLevelVal[:]))
 }
 
 func (s *Nox_gui_server_ent_t) SetQuestLevel(v uint16) {
-	*(*uint16)(unsafe.Pointer(&s.QuestLevelVal)) = v
+	binary.LittleEndian.PutUint16(s.QuestLevelVal[:], v)
 }
 
 func (s *Nox_gui_server_ent_t) Addr() string {
@@ -136,11 +145,11 @@ func (s *Nox_gui_server_ent_t) Port() int {
 	if s == nil {
 		return 0
 	}
-	return int(*(*uint16)(unsafe.Pointer(&s.PortVal)))
+	return int(binary.LittleEndian.Uint16(s.PortVal[:]))
 }
 
 func (s *Nox_gui_server_ent_t) SetPort(v uint16) {
-	*(*uint16)(unsafe.Pointer(&s.PortVal)) = v // port
+	binary.LittleEndian.PutUint16(s.PortVal[:], v) // port
 }
 
 func (s *Nox_gui_server_ent_t) ServerName() string {
@@ -169,11 +178,11 @@ func (s *Nox_gui_server_ent_t) Flags() noxflags.GameFlag {
 	if s == nil {
 		return 0
 	}
-	return noxflags.GameFlag(*(*uint16)(unsafe.Pointer(&s.FlagsVal))) // flags
+	return noxflags.GameFlag(binary.LittleEndian.Uint16(s.FlagsVal[:])) // flags
 }
 
 func (s *Nox_gui_server_ent_t) SetFlags(v noxflags.GameFlag) {
-	*(*uint16)(unsafe.Pointer(&s.FlagsVal)) = uint16(v) // flags
+	binary.LittleEndian.PutUint16(s.FlagsVal[:], uint16(v)) // flags
 }
 
 //export nox_client_refreshServerList_4378B0

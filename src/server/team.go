@@ -58,7 +58,8 @@ func (s *serverTeams) init(sm *strman.StringManager, pr console.Printer) {
 	}
 	s.teamsReloadTitles()
 	const teamsMax = 17
-	s.Arr, _ = alloc.Make([]Team{}, teamsMax)
+	teams, _ := alloc.NewT[[teamsMax]Team]()
+	s.Arr = teams[:]
 }
 
 func (s *serverTeams) teamsReloadTitles() {

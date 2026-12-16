@@ -49,7 +49,7 @@ func sub_4871C0(a1 *C.nox_audio_driver_t, a2 C.int, a3 unsafe.Pointer) *C.nox_au
 	// channel: of 0, the channel; else it frees it (sub_4872C0), for nil.
 	d := unsafe.Pointer(a1)
 	def := ldPtr(d, 12)
-	v4 := (*C.nox_audio_channel_t)(C.calloc(1, C.sizeof_nox_audio_channel_t))
+	v4 := nativeAlloc[C.nox_audio_channel_t]()
 	p := unsafe.Pointer(v4)
 	sub_425770(p)
 	stU32(p, 24, uint32(a2))

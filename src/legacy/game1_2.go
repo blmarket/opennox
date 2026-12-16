@@ -13,20 +13,20 @@ import "unsafe"
 func sub_428170(a1 unsafe.Pointer, a2 *C.int4) C.int {
 	// The bounds of the two points, in the map. A field (uint32_t) and a local (int) are compared
 	// unsigned, as in C.
-	a := unsafe.Slice((*uint32)(a1), 8)
-	if v2 := a[1]; v2 >= a[7] {
+	a := (*mapCorners)(unsafe.Pointer(a1))
+	if v2 := a[0].Y; v2 >= a[3].Y {
 		a2.field_C = C.int(v2)
-		a2.field_4 = C.int(a[7])
+		a2.field_4 = C.int(a[3].Y)
 	} else {
 		a2.field_4 = C.int(v2)
-		a2.field_C = C.int(a[7])
+		a2.field_C = C.int(a[3].Y)
 	}
-	if v3 := a[2]; v3 >= a[4] {
+	if v3 := a[1].X; v3 >= a[2].X {
 		a2.field_8 = C.int(v3)
-		a2.field_0 = C.int(a[4])
+		a2.field_0 = C.int(a[2].X)
 	} else {
 		a2.field_0 = C.int(v3)
-		a2.field_8 = C.int(a[4])
+		a2.field_8 = C.int(a[2].X)
 	}
 	if a2.field_0 < 0 {
 		a2.field_0 = 0

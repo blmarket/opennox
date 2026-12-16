@@ -92,8 +92,11 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func rd283U8(p, off uintptr) uint8       { return *(*uint8)(unsafe.Pointer(p + off)) }
@@ -215,76 +218,66 @@ func sub_4A75C0() C.int {
 		C.nox_savegame_rm_4DBE10((*C.char)(unsafe.Pointer(k)), 0)
 		freeK()
 	}
-	v25, freeV25 := alloc.Malloc(uintptr(C.sizeof_nox_savegame_xxx))
-	defer freeV25()
-	v25p := uintptr(v25)
-	C.memset(v25, 0, 0x4FC)
-	wr283U16(v25p, 1276, 0)
-
+	// The packed C serializer consumes 1278 bytes, excluding Go's tail padding.
+	info, freeInfo := alloc.New(server.SaveGameInfo{})
+	defer freeInfo()
+	player := &info.Player
+	name := (*C.wchar2_t)(unsafe.Pointer(&player.NameBuf[0]))
 	v0 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_283(C.int(C.dword_5d4594_1308152), 16413, 0, 0)))))
 	if *(*uint16)(unsafe.Pointer(v0)) == 0 {
 		v1 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 605)
 		C.nox_wcscpy(v0, v1)
 	}
-	C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v25p+1224)), v0)
-	if C.sub_4A6B50((*C.wchar2_t)(unsafe.Pointer(v25p+1224))) == 0 {
+	C.nox_wcscpy(name, v0)
+	if C.sub_4A6B50(name) == 0 {
 		v2 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 612)
-		C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v25p+1224)), v2)
+		C.nox_wcscpy(name, v2)
 	}
-	wr283U8(v25p, 1276, 1)
-	wr283U8(v25p, 1274, rd283U8(uintptr(C.dword_5d4594_1307784), 66))
+	info.Field1276 = 1
+	player.PlayerClassVal = rd283U8(uintptr(C.dword_5d4594_1307784), 66)
 
 	base16, base8 := selColorRGB283(uint32(C.dword_5d4594_1308096))
-	wr283U16(v25p, 1204, base16)
-	wr283U8(v25p, 1206, base8)
-
-	copyPart := func(chkWnd, colWnd uint32, off uintptr) {
-		if (rd283U8(uintptr(chkWnd), 4) & 8) != 0 {
-			c16, c8 := selColorRGB283(colWnd)
-			wr283U16(v25p, off, c16)
-			wr283U8(v25p, off+2, c8)
-		} else {
-			wr283U16(v25p, off, base16)
-			wr283U8(v25p, off+2, base8)
+	player.SkinColor = packedPlayerColor(base16, base8)
+	copyPart := func(chkWnd, colWnd uint32, dst *types.RGB) {
+		*dst = player.SkinColor
+		if rd283U8(uintptr(chkWnd), 4)&8 != 0 {
+			*dst = packedPlayerColor(selColorRGB283(colWnd))
 		}
 	}
-	copyPart(uint32(C.dword_5d4594_1308136), uint32(C.dword_5d4594_1308100), 1207)
-	copyPart(uint32(C.dword_5d4594_1308140), uint32(C.dword_5d4594_1308104), 1210)
-	copyPart(uint32(C.dword_5d4594_1308144), uint32(C.dword_5d4594_1308108), 1213)
-	copyPart(uint32(C.dword_5d4594_1308148), uint32(C.dword_5d4594_1308112), 1216)
+	copyPart(uint32(C.dword_5d4594_1308136), uint32(C.dword_5d4594_1308100), &player.HairColor)
+	copyPart(uint32(C.dword_5d4594_1308140), uint32(C.dword_5d4594_1308104), &player.MustacheColor)
+	copyPart(uint32(C.dword_5d4594_1308144), uint32(C.dword_5d4594_1308108), &player.GoateeColor)
+	copyPart(uint32(C.dword_5d4594_1308148), uint32(C.dword_5d4594_1308112), &player.BeardColor)
 
-	wr283U8(v25p, 1219, uint8(rd283U32(uintptr(C.dword_5d4594_1308116), 32)>>16))
-	wr283U8(v25p, 1220, uint8(rd283U32(uintptr(C.dword_5d4594_1308120), 32)>>16))
-	wr283U8(v25p, 1221, uint8(rd283U32(uintptr(C.dword_5d4594_1308124), 32)>>16))
-	wr283U8(v25p, 1222, uint8(rd283U32(uintptr(C.dword_5d4594_1308128), 32)>>16))
-	wr283U8(v25p, 1223, uint8(rd283U32(uintptr(C.dword_5d4594_1308132), 32)>>16))
+	player.PantsColor = uint8(rd283U32(uintptr(C.dword_5d4594_1308116), 32) >> 16)
+	player.Shirt1Color = uint8(rd283U32(uintptr(C.dword_5d4594_1308120), 32) >> 16)
+	player.Shirt2Color = uint8(rd283U32(uintptr(C.dword_5d4594_1308124), 32) >> 16)
+	player.Shoes1Color = uint8(rd283U32(uintptr(C.dword_5d4594_1308128), 32) >> 16)
+	player.Shoes2Color = uint8(rd283U32(uintptr(C.dword_5d4594_1308132), 32) >> 16)
 
-	pathPtr := (*C.char)(unsafe.Pointer(v25p + 4))
+	pathPtr := (*C.char)(unsafe.Pointer(&info.PathBuf[0]))
 	C.strcpy(pathPtr, C.nox_fs_root())
-	v16 := v25p + 4 + uintptr(C.strlen(pathPtr))
-	wr283U32(v16, 0, *memmap.PtrUint32(0x587000, 171764))
-	wr283U16(v16, 4, *memmap.PtrUint16(0x587000, 171768))
-	wr283U8(v16, 6, *memmap.PtrUint8(0x587000, 171770))
+	appendPath := func(off uintptr, n int) {
+		copy(info.PathBuf[C.strlen(pathPtr):], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, off)), n))
+	}
+	appendPath(171764, 7)
 	if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
-		v18 := v25p + 4 + uintptr(C.strlen(pathPtr))
-		wr283U32(v18, 0, *memmap.PtrUint32(0x587000, 171772))
-		wr283U32(v18, 4, *memmap.PtrUint32(0x587000, 171776))
-		v18b := v25p + 4 + uintptr(C.strlen(pathPtr))
-		wr283U16(v18b, 0, *memmap.PtrUint16(0x587000, 171780))
+		appendPath(171772, 8)
+		appendPath(171780, 2)
 	}
 	C.nox_fs_mkdir(pathPtr)
 	C.nox_fs_set_workdir(pathPtr)
-	v24, freeV24 := alloc.Malloc(32)
+	v24, freeV24 := alloc.New([32]byte{})
 	defer freeV24()
 	i := C.int(0)
 	if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
 		k, freeK := alloc.CString("Player.plr")
-		C.strcpy((*C.char)(v24), (*C.char)(unsafe.Pointer(k)))
+		C.strcpy((*C.char)(unsafe.Pointer(&v24[0])), (*C.char)(unsafe.Pointer(k)))
 		freeK()
 	} else {
 		for i = 0; i < 100; i++ {
-			nox_go_sprintf_plr_283((*C.char)(v24), unsafe.Pointer(v25p+1224), i)
-			f := C.nox_fs_open((*C.char)(v24))
+			nox_go_sprintf_plr_283((*C.char)(unsafe.Pointer(&v24[0])), unsafe.Pointer(name), i)
+			f := C.nox_fs_open((*C.char)(unsafe.Pointer(&v24[0])))
 			if f == nil {
 				break
 			}
@@ -295,10 +288,10 @@ func sub_4A75C0() C.int {
 	if i > 99 {
 		return 0
 	}
-	C.strcat(pathPtr, (*C.char)(v24))
+	C.strcat(pathPtr, (*C.char)(unsafe.Pointer(&v24[0])))
 	if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
 		var mp string
-		switch rd283U8(v25p, 1274) {
+		switch player.PlayerClassVal {
 		case 0:
 			mp = "war01a.map"
 		case 1:
@@ -312,7 +305,7 @@ func sub_4A75C0() C.int {
 			freeK()
 		}
 	}
-	return C.sub_41CEE0(v25, 1)
+	return C.sub_41CEE0(unsafe.Pointer(info), 1)
 }
 
 // ============================================================================
@@ -323,12 +316,12 @@ func sub_4A75C0() C.int {
 func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 	p := uintptr(uint32(a1))
 	const fn = `C:\NoxPost\src\client\Network\inform.c`
-	v62, free62 := alloc.Malloc(512)
+	v62, free62 := alloc.New([256]uint16{})
 	defer free62()
-	v63, free63 := alloc.Malloc(512)
+	v63, free63 := alloc.New([256]uint16{})
 	defer free63()
-	w62 := (*C.wchar2_t)(v62)
-	w63 := (*C.wchar2_t)(v63)
+	w62 := (*C.wchar2_t)(unsafe.Pointer(&v62[0]))
+	w63 := (*C.wchar2_t)(unsafe.Pointer(&v63[0]))
 
 	switch rd283U8(p, 1) {
 	case 0:
@@ -611,10 +604,10 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	*memmap.PtrUint32(0x5D4594, 1091944) = uint32(C.nox_win_height)
 	*memmap.PtrUint32(0x5D4594, 1091924) = 0
 	*memmap.PtrUint32(0x5D4594, 1091928) = 0
-	v15, free15 := alloc.Malloc(32)
+	v15, free15 := alloc.New([32]byte{})
 	for v2i := 0; v2i < 10; v2i++ {
-		nox_go_sprintf_hm_283((*C.char)(v15), C.int(v2i+1))
-		*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v2i)) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(v15)))))
+		nox_go_sprintf_hm_283((*C.char)(unsafe.Pointer(&v15[0])), C.int(v2i+1))
+		*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v2i)) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v15[0]))))))
 	}
 	free15()
 	if *memmap.PtrUint32(0x5D4594, 1096268) == 0 {
@@ -852,4 +845,8 @@ func nox_go_swprintf_2_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, 
 
 func nox_go_swprintf_int_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func packedPlayerColor(rg uint16, b byte) types.RGB {
+	return types.RGB{R: byte(rg), G: byte(rg >> 8), B: b}
 }

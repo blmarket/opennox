@@ -32,43 +32,43 @@ func nox_xxx_playerTraceAttack_538330(a1, a2 C.int) C.int {
 	if a1 == 0 || a2 == 0 {
 		return 0
 	}
-	p2 := unsafe.Pointer(uintptr(uint32(a2)))
+	attack := (*attackData)(intPtr(a2))
 	v21 := int32(0)
 	C.dword_5d4594_2488656 = 0
 	C.dword_5d4594_2488660 = 0
-	v3 := uintptr(ldU32(p2, 28))
+	v3 := uintptr(attack.Item)
 	if v3 != 0 && (ldU32(unsafe.Pointer(v3), 12)>>8)&0x40 != 0 {
-		sub_518040(a2+16, C.float(ldF32(p2, 8)), C.int(uintptr(C.g332_fn_538510())), a2)
+		sub_518040(C.int(uintptr(unsafe.Pointer(&attack.Position))), C.float(attack.Reach), C.int(uintptr(C.g332_fn_538510())), a2)
 		v21 = 25
 	} else {
 		C.dword_5d4594_2488660 = 0
-		C.dword_5d4594_2488652 = C.uint32_t(ldU32(p2, 8))
-		sub_518040(a1+56, C.float(ldF32(p2, 8)), C.int(uintptr(C.g332_fn_5386A0())), a1)
+		C.dword_5d4594_2488652 = C.uint32_t(math.Float32bits(attack.Reach))
+		sub_518040(a1+56, C.float(attack.Reach), C.int(uintptr(C.g332_fn_5386A0())), a1)
 		if C.dword_5d4594_2488660 != 0 {
 			sub_538510(C.int(C.dword_5d4594_2488660), a2)
 		}
 	}
 	v23 := float32(v21)
-	reach := ldF32(p2, 8)
-	px := ldF32(p2, 16)
-	py := ldF32(p2, 20)
+	reach := attack.Reach
+	px := attack.Position.X
+	py := attack.Position.Y
 	a1a, freeA1a := alloc.New(C.int4{})
 	defer freeA1a()
 	a1a.field_0 = C.int(int32(px-reach-v23) / 23)
 	a1a.field_4 = C.int(int32(py-reach-v23) / 23)
 	a1a.field_8 = C.int(int32(reach+px+v23) / 23)
 	a1a.field_C = C.int(int32(py+reach+v23) / 23)
-	v12 := uintptr(ldU32(p2, 28))
+	v12 := uintptr(attack.Item)
 	if v12 == 0 {
 		v12 = uintptr(uint32(a1))
 	}
 	a3 := v23 + reach
-	dmg := int(int64(float64(ldF32(p2, 0)) + 0.5))
-	nox_xxx_mapDamageToWalls_534FC0(a1a, unsafe.Add(p2, 16), C.float(a3), dmg, int(ldU8(p2, 4)), unsafe.Pointer(v12))
-	if ldU32(p2, 28) != 0 && C.dword_5d4594_2488656 != 0 {
-		v20 := int32(ldU8(p2, 4))
-		v19 := float32(GetServer().S().Balance.Float("ItemDamagePercentage")) * ldF32(p2, 0)
-		nox_xxx_playerDamageWeapon_4E1560(C.int(ldU32(p2, 28)), C.int(ldU32(p2, 12)), C.int(C.dword_5d4594_2488660), C.int(C.dword_5d4594_2488660), C.float(v19), C.int(v20))
+	dmg := int(int64(float64(attack.Damage) + 0.5))
+	nox_xxx_mapDamageToWalls_534FC0(a1a, unsafe.Pointer(&attack.Position), C.float(a3), dmg, int(attack.DamageType), unsafe.Pointer(v12))
+	if attack.Item != 0 && C.dword_5d4594_2488656 != 0 {
+		v20 := int32(attack.DamageType)
+		v19 := float32(GetServer().S().Balance.Float("ItemDamagePercentage")) * attack.Damage
+		nox_xxx_playerDamageWeapon_4E1560(C.int(attack.Item), C.int(attack.Attacker), C.int(C.dword_5d4594_2488660), C.int(C.dword_5d4594_2488660), C.float(v19), C.int(v20))
 	}
 	return C.int(C.dword_5d4594_2488656)
 }
@@ -79,23 +79,23 @@ func sub_538510(a1, a2 C.int) {
 		return
 	}
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	p2 := unsafe.Pointer(uintptr(uint32(a2)))
-	v2 := uintptr(ldU32(p2, 12))
+	attack := (*attackData)(intPtr(a2))
+	v2 := uintptr(attack.Attacker)
 	if v2 == 0 || uintptr(uint32(a1)) == v2 {
 		return
 	}
 	dir := int16(ldU16(unsafe.Pointer(v2), 124))
-	if uint8(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(v2+56)), C.int(dir), (*C.float2)(unsafe.Add(p1, 56))))&ldU8(p2, 32) == 0 {
+	if uint8(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(v2+56)), C.int(dir), (*C.float2)(unsafe.Add(p1, 56))))&attack.DirectionMask == 0 {
 		return
 	}
 	v3 := ldU32(p1, 16)
-	if v3&0x8040 != 0 || (ldU32(p2, 24) == 0 && v3&8 != 0) {
+	if v3&0x8040 != 0 || (attack.Flags == 0 && v3&8 != 0) {
 		return
 	}
 	if ldU16(p1, 24) != 0x4000 {
 		C.dword_5d4594_2488656 = 1
 	}
-	v4 := uintptr(ldU32(p2, 12))
+	v4 := uintptr(attack.Attacker)
 	v12, freeV12 := alloc.New(C.float4{})
 	defer freeV12()
 	v12.field_0 = C.float(ldF32(unsafe.Pointer(v4), 56))
@@ -105,11 +105,11 @@ func sub_538510(a1, a2 C.int) {
 	if C.nox_xxx_mapTraceRay_535250(v12, nil, nil, 5) == 0 {
 		return
 	}
-	nox_xxx_playerPreAttackEffects_538290(a1, C.int(ldU32(p2, 12)), C.int(ldU32(p2, 28)), a2)
-	dmg := uint32(int64(float64(ldF32(p2, 0)) + 0.5))
-	C.g332_call_damage(a1, C.uint32_t(ldU32(p2, 12)), C.uint32_t(ldU32(p2, 28)), C.uint32_t(dmg), C.uint32_t(ldU8(p2, 4)))
+	nox_xxx_playerPreAttackEffects_538290(a1, C.int(attack.Attacker), C.int(attack.Item), a2)
+	dmg := uint32(int64(float64(attack.Damage) + 0.5))
+	C.g332_call_damage(a1, C.uint32_t(attack.Attacker), C.uint32_t(attack.Item), C.uint32_t(dmg), C.uint32_t(attack.DamageType))
 	if noxflags.HasGame(noxflags.GameFlag(2048)) &&
-		ldU8(unsafe.Pointer(uintptr(ldU32(p2, 12))), 8)&4 != 0 &&
+		ldU8(unsafe.Pointer(uintptr(attack.Attacker)), 8)&4 != 0 &&
 		ldU8(p1, 8)&2 == 0 {
 		if v8 := uintptr(ldU32(p1, 556)); v8 != 0 && ldU16(unsafe.Pointer(v8), 4) != 0 {
 			v9 := ldU32(p1, 16)
@@ -118,8 +118,8 @@ func sub_538510(a1, a2 C.int) {
 			}
 		}
 	}
-	if ldU32(p2, 28) == 0 {
-		v10 := uintptr(ldU32(p2, 12))
+	if attack.Item == 0 {
+		v10 := uintptr(attack.Attacker)
 		var v11 uint8
 		if ldU8(unsafe.Pointer(v10), 8)&4 != 0 {
 			v11 = ldU8(unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(v10), 748))), 276))), 8)

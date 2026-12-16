@@ -109,9 +109,9 @@ func sub_526950() *C.char {
 	}
 	// (The name is copied to a buffer of C memory for strtok, which keeps its place in it, as in
 	// the buffer of the stack of the C code.)
-	buf, free := alloc.Malloc(256)
+	buf, free := alloc.New([256]C.char{})
 	defer free()
-	v8 := (*C.char)(buf)
+	v8 := &buf[0]
 	sep := internCStr("-")
 	// (The C code reads the table at 2487672 again for the copies of the names and the entries past
 	// the first: of the table allocated, which the loop does not change.)

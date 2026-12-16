@@ -15,8 +15,10 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func g326DirVec(dir int16) (float32, float32) {
@@ -24,18 +26,18 @@ func g326DirVec(dir int16) (float32, float32) {
 	return memmap.Float32(0x587000, 194136+off), memmap.Float32(0x587000, 194140+off)
 }
 
-func g326MeleeHit(a1p *C.nox_object_t, a1, v4, v1 uintptr, v81 C.int, v82 unsafe.Pointer, dmgType uint8, flag24 uint32, missSound int32) {
-	stU32(v82, 16, ldU32(unsafe.Pointer(a1), 56))
-	stU32(v82, 20, ldU32(unsafe.Pointer(a1), 60))
-	stF32(v82, 0, float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(v1))))
-	stU8(v82, 4, dmgType)
-	stU32(v82, 12, uint32(a1))
-	stU32(v82, 24, flag24)
-	stU8(v82, 32, 1)
+func g326MeleeHit(a1p *C.nox_object_t, a1, v4, v1 uintptr, v81 C.int, v82 *attackData, dmgType uint8, flag24 uint32, missSound int32) {
+	v82.Position.X = ldF32(unsafe.Pointer(a1), 56)
+	v82.Position.Y = ldF32(unsafe.Pointer(a1), 60)
+	v82.Damage = float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(v1)))
+	v82.DamageType = dmgType
+	v82.Attacker = uint32(a1)
+	v82.Flags = flag24
+	v82.DirectionMask = 1
 	reach := float64(ldF32(unsafe.Pointer(a1), 176)) + float64(ldF32(unsafe.Pointer(v1), 17*4))
-	stF32(v82, 8, float32(reach))
-	nox_xxx_itemApplyAttackEffect_538840(C.int(v4), C.int(a1), C.int(uintptr(v82)))
-	if C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(v82))) == 0 {
+	v82.Reach = float32(reach)
+	nox_xxx_itemApplyAttackEffect_538840(C.int(v4), C.int(a1), C.int(uintptr(unsafe.Pointer(v82))))
+	if C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(unsafe.Pointer(v82)))) == 0 {
 		nox_xxx_aud_501960(missSound, a1p, 0, 0)
 	}
 }
@@ -108,10 +110,10 @@ func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 		}
 	}
 
-	v82Buf, freeV82 := alloc.Make([]byte{}, 36)
+	v82, freeV82 := alloc.New(attackData{})
 	defer freeV82()
-	v82 := unsafe.Pointer(&v82Buf[0])
-	stU32(v82, 28, uint32(v4))
+
+	v82.Item = uint32(v4)
 
 	v81 := nox_xxx_unitGetStrength_4F9FD0(C.int(a1))
 
@@ -194,22 +196,22 @@ func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 			v13 = 0.0
 			v14 = 0
 		}
-		v87Buf, freeV87 := alloc.Make([]byte{}, 88)
+		v87, freeV87 := alloc.New(server.Modifier{})
 		defer freeV87()
-		v87 := unsafe.Pointer(&v87Buf[0])
-		stF32(v87, 64, float32(v13))
-		stU16(v87, 72, v14)
-		stU16(v87, 60, 0)
-		stU32(v82, 16, ldU32(pA1, 56))
-		stU32(v82, 20, ldU32(pA1, 60))
-		stF32(v82, 0, float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(uintptr(v87)))))
-		stU8(v82, 4, 10)
-		stU32(v82, 12, uint32(a1))
-		stU32(v82, 24, 0)
-		stF32(v82, 8, float32(float64(ldF32(pA1, 176))+20.0))
-		stU8(v82, 32, 1)
-		stU32(v82, 28, 0)
-		if C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(v82))) == 0 {
+
+		v87.DamageCoeffOrArmor64 = float32(v13)
+		v87.DamageMin72 = v14
+		v87.ReqStrength60 = 0
+		v82.Position.X = ldF32(pA1, 56)
+		v82.Position.Y = ldF32(pA1, 60)
+		v82.Damage = float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(uintptr(unsafe.Pointer(v87)))))
+		v82.DamageType = 10
+		v82.Attacker = uint32(a1)
+		v82.Flags = 0
+		v82.Reach = float32(float64(ldF32(pA1, 176)) + 20.0)
+		v82.DirectionMask = 1
+		v82.Item = 0
+		if C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(unsafe.Pointer(v82)))) == 0 {
 			nox_xxx_aud_501960(879, a1p, 0, 0)
 		}
 		return finish()
@@ -410,16 +412,16 @@ func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 		curFrame = uint8((s.Frame() - ldU32(pA1, 136)) / uint32(v78+1))
 		if int32(curFrame) == int32(v77)/2 && curFrame > prevFrame {
 			dx, dy := g326DirVec(ldI16(pA1, 124))
-			stF32(v82, 16, float32(float64(dx)*35.0+float64(ldF32(pA1, 56))))
-			stF32(v82, 20, float32(float64(dy)*35.0+float64(ldF32(pA1, 60))))
-			stF32(v82, 0, float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(v1))))
-			stU8(v82, 4, 2)
-			stU32(v82, 12, uint32(a1))
-			stF32(v82, 8, ldF32(unsafe.Pointer(v1), 17*4))
-			stU32(v82, 24, 1)
-			stU8(v82, 32, 1)
-			nox_xxx_itemApplyAttackEffect_538840(C.int(v4), C.int(a1), C.int(uintptr(v82)))
-			C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(v82)))
+			v82.Position.X = float32(float64(dx)*35.0 + float64(ldF32(pA1, 56)))
+			v82.Position.Y = float32(float64(dy)*35.0 + float64(ldF32(pA1, 60)))
+			v82.Damage = float32(C.nox_xxx_calcBoltDamage_4EF1E0(v81, C.int(v1)))
+			v82.DamageType = 2
+			v82.Attacker = uint32(a1)
+			v82.Reach = ldF32(unsafe.Pointer(v1), 17*4)
+			v82.Flags = 1
+			v82.DirectionMask = 1
+			nox_xxx_itemApplyAttackEffect_538840(C.int(v4), C.int(a1), C.int(uintptr(unsafe.Pointer(v82))))
+			C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(unsafe.Pointer(v82))))
 			v56 := C.int(float32(float64(v81) * 0.1))
 			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Add(pA1, 56)), v56)
 			nox_xxx_aud_501960(882, a1p, 0, 0)

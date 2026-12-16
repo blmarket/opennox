@@ -309,7 +309,7 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 	defer freeDelim()
 	zeroStr, freeZero := alloc.CString("0")
 	defer freeZero()
-	v4, freeV4 := alloc.Make([]C.wchar2_t{}, 26)
+	v4, freeV4 := alloc.New([26]C.wchar2_t{})
 	defer freeV4()
 	for {
 		if !bool(C.nox_fs_fgets(a1, buf, 1024)) {
@@ -340,7 +340,7 @@ func sub_4E4390(a1 *C.FILE) C.int {
 	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1563936))
 	delim, freeDelim := alloc.CString("\r\t\n")
 	defer freeDelim()
-	v3, freeV3 := alloc.Make([]C.wchar2_t{}, 26)
+	v3, freeV3 := alloc.New([26]C.wchar2_t{})
 	defer freeV3()
 	for bool(C.nox_fs_fgets(a1, buf, 1024)) {
 		v1 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))

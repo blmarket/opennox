@@ -333,12 +333,16 @@ func Sub_486FA0(a1 int) {
 	C.sub_486FA0(C.int(a1))
 }
 
-func Sub_487D00(a1 unsafe.Pointer) {
-	sub_487D00((*C.uint32_t)(a1))
+type AudioFormat struct {
+	Format, Compression, SampleRate, Channels, BytesPerSample, BytesPerSecond, Field24 uint32
 }
 
-func Sub_487150(a1 int, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_487150(C.int(a1), a2))
+func Sub_487D00(a1 *AudioFormat) {
+	sub_487D00((*C.uint32_t)(unsafe.Pointer(a1)))
+}
+
+func Sub_487150(a1 int, a2 *AudioFormat) unsafe.Pointer {
+	return unsafe.Pointer(C.sub_487150(C.int(a1), unsafe.Pointer(a2)))
 }
 
 func Sub_487790(a1 unsafe.Pointer, a2 int) int {

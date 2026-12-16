@@ -49,6 +49,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_509C30
@@ -57,7 +58,7 @@ func sub_509C30(pl *C.nox_playerInfo) {
 		C.nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1599676)))
 		C.dword_5d4594_1599688 = 1
 	}
-	v1 := (*C.nox_playerName_list_item_t)(C.calloc(1, C.sizeof_nox_playerName_list_item_t))
+	v1 := nativeAlloc[C.nox_playerName_list_item_t]()
 	v1.field_24 = pl.field_2068
 	C.strcpy(&v1.name[0], &pl.field_2096[0])
 	v1.playerClass = C.c294_playerClass(pl)
@@ -714,7 +715,7 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 		if v33 != nil {
 			cnt := int(ldU8(v33, 0))
 			if cnt > 0 {
-				v44, free44 := alloc.Make([]uint32{}, 5)
+				attrs, free44 := alloc.New(server.ModifierInitData{})
 				defer free44()
 				fnSpell := uint32(C.c294_fn_XFerSpellReward())
 				fnAbil := uint32(C.c294_fn_XFerAbilityReward())
@@ -727,11 +728,8 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 						v35 := unsafe.Pointer(C.nox_xxx_newObjectWithTypeInd_4E3450(C.int(v34p)))
 						if v35 != nil {
 							if ldU32(v35, 8)&0x13001000 != 0 {
-								v44[0] = ldU32(v34, 8)
-								v44[1] = ldU32(v34, 12)
-								v44[2] = ldU32(v34, 16)
-								v44[3] = ldU32(v34, 20)
-								C.nox_xxx_modifSetItemAttrs_4E4990((*C.nox_object_t)(v35), (*C.int)(unsafe.Pointer(&v44[0])))
+								attrs.Modifiers = *(*[4]*server.ModifierEff)(unsafe.Add(v34, 8))
+								C.nox_xxx_modifSetItemAttrs_4E4990((*C.nox_object_t)(v35), (*C.int)(unsafe.Pointer(attrs)))
 							}
 							xfer := ldU32(v35, 704)
 							if xfer == fnSpell {
@@ -1006,12 +1004,10 @@ func sub_5108D0(a1, a2, a3 C.int) *C.uint32_t {
 	v3 := 0
 	result := ldPtr(p1, 504)
 	v5 := ldPtr(p1, 748)
-	v11, free11 := alloc.Make([]byte{}, 8)
-	defer free11()
-	p11 := unsafe.Pointer(&v11[0])
-	v11[0] = 0xC9 // -55
-	v11[1] = 31
-	stU16(p11, 2, uint16(a3))
+	pkt, freePacket := alloc.New(tradeCostPacket{})
+	defer freePacket()
+	pkt.tradeRequest = tradeRequest{Op: 0xc9, Action: 31, Item: uint16(a3)}
+
 	if result != nil {
 		for ldU32(result, 36) != uint32(a3) {
 			result = ldPtr(result, 496)
@@ -1028,8 +1024,8 @@ func sub_5108D0(a1, a2, a3 C.int) *C.uint32_t {
 		}
 		v9 := ldPtr(result, 556)
 		if (v9 != nil && ldU16(v9, 0) != ldU16(v9, 4) && ldU16(v9, 4) != 0) || v3 != 0 {
-			stU32(p11, 4, uint32(nox_xxx_shopGetItemCost_50E3D0(2, (*C.nox_trade_session_t)(intPtr(a2)), C.float(math.Float32frombits(uint32(uintptr(result)))))))
-			res := C.nox_xxx_netSendPacket0_4E5420(C.int(ldU8(ldPtr(v5, 276), 2064)), p11, 8, 0, 1)
+			pkt.Cost = uint32(nox_xxx_shopGetItemCost_50E3D0(2, (*C.nox_trade_session_t)(intPtr(a2)), C.float(math.Float32frombits(uint32(uintptr(result))))))
+			res := C.nox_xxx_netSendPacket0_4E5420(C.int(ldU8(ldPtr(v5, 276), 2064)), unsafe.Pointer(pkt), 8, 0, 1)
 			return (*C.uint32_t)(intPtr(res))
 		}
 		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 0, 0)

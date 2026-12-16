@@ -13,7 +13,8 @@ type serverNPCs struct {
 }
 
 func (s *serverNPCs) Init() {
-	s.arr, _ = alloc.Make([]NPC{}, maxNPCs)
+	arrStorage, _ := alloc.NewT[[maxNPCs]NPC]()
+	s.arr = arrStorage[:]
 }
 
 func (s *serverNPCs) New(id int) *NPC { // nox_new_npc

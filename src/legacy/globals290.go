@@ -26,6 +26,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_410390
@@ -143,15 +144,12 @@ func sub_415DA0(a1 *C.wchar2_t) C.int {
 
 //export sub_4161E0
 func sub_4161E0() C.int {
-	v15Buf, freeV15 := alloc.Malloc(20)
-	defer freeV15()
-	v11Buf, freeV11 := alloc.Malloc(4)
-	defer freeV11()
-	v15 := unsafe.Slice((*uint32)(v15Buf), 5)
-	v11 := unsafe.Slice((*byte)(v11Buf), 4)
-
-	C.sub_454040((*C.uint32_t)(v15Buf))
-	C.sub_4536B0((*C.uint32_t)(v11Buf))
+	spells, freeSpells := alloc.New(server.Settings3{})
+	defer freeSpells()
+	weapons, freeWeapons := alloc.New([4]byte{})
+	defer freeWeapons()
+	C.sub_454040((*C.uint32_t)(unsafe.Pointer(spells)))
+	C.sub_4536B0((*C.uint32_t)(unsafe.Pointer(weapons)))
 	v12 := uint32(C.sub_453710())
 	v0 := int(C.nox_common_playerInfoCount_416F40())
 	v1 := int(C.nox_xxx_servGetPlrLimit_409FA0())
@@ -211,14 +209,14 @@ func sub_4161E0() C.int {
 	}
 	diffSpells := false
 	for k := 0; k < 5; k++ {
-		if memmap.Uint32(0x5D4594, uintptr(371380+24+4*k)) != v15[k] {
+		if memmap.Uint32(0x5D4594, uintptr(371380+24+4*k)) != spells.Vals[k] {
 			diffSpells = true
 			break
 		}
 	}
 	if diffSpells {
 		C.dword_5d4594_371692 = 1
-		copy(unsafe.Slice((*uint32)(memmap.PtrOff(0x5D4594, 371380+24)), 5), v15)
+		*memmap.PtrT[server.Settings3](0x5D4594, 371380+24) = *spells
 	}
 	if !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
 		return C.int(C.dword_5d4594_371692)
@@ -229,7 +227,7 @@ func sub_4161E0() C.int {
 	}
 	diffWeap := false
 	for k := 0; k < 4; k++ {
-		if memmap.Uint8(0x5D4594, uintptr(371380+44+k)) != v11[k] {
+		if memmap.Uint8(0x5D4594, uintptr(371380+44+k)) != weapons[k] {
 			diffWeap = true
 			break
 		}
@@ -237,7 +235,7 @@ func sub_4161E0() C.int {
 	if !diffWeap {
 		return C.int(C.dword_5d4594_371692)
 	}
-	*memmap.PtrUint32(0x5D4594, 371380+44) = *(*uint32)(v11Buf)
+	*memmap.PtrT[[4]byte](0x5D4594, 371380+44) = *weapons
 	C.dword_5d4594_371692 = 1
 	return 1
 }
@@ -247,7 +245,7 @@ func sub_416690() {}
 
 //export sub_416770
 func sub_416770(a1 C.int, a2 *C.wchar2_t, a3 *C.char) *C.int {
-	v3 := (*C.nox_banned_user_t)(C.calloc(1, C.sizeof_nox_banned_user_t))
+	v3 := nativeAlloc[C.nox_banned_user_t]()
 	C.sub_425770(unsafe.Pointer(v3))
 	C.nox_wcscpy(&v3.name[0], a2)
 	if a3 != nil {
@@ -266,7 +264,7 @@ func sub_416770(a1 C.int, a2 *C.wchar2_t, a3 *C.char) *C.int {
 
 //export sub_4168A0
 func sub_4168A0(a1 *C.wchar2_t) *C.int {
-	v1 := (*C.nox_allowed_user_t)(C.calloc(1, C.sizeof_nox_allowed_user_t))
+	v1 := nativeAlloc[C.nox_allowed_user_t]()
 	C.sub_425770(unsafe.Pointer(v1))
 	C.nox_wcscpy(&v1.name[0], a1)
 	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 371364)), &v1.list)
@@ -345,53 +343,57 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 	if v10 == nil {
 		return
 	}
-	baseColorID := *(*uint32)(unsafe.Add(v10, 4))
-	modBuf, freeMod := alloc.Malloc(4)
+	baseColorID := uint32((*server.ModifierEff)(v10).Index())
+	modIndex := func(id C.int) byte {
+		return byte((*server.ModifierEff)(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(id))).Index())
+	}
+	colorIndex := func(color byte) byte { return modIndex(C.int(baseColorID + uint32(color))) }
+	pl := (*server.Player)(unsafe.Pointer(v2))
+	colors := &pl.Info().Colors
+	mb, freeMod := alloc.New([4]byte{})
 	defer freeMod()
-	mb := unsafe.Slice((*uint8)(modBuf), 4)
-	netCode := C.int(*(*uint32)(unsafe.Pointer(v2 + 2060)))
 
-	if *(*uint8)(unsafe.Pointer(v2 + 2251)) != 0 || bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
+	netCode := C.int(pl.NetCodeVal)
+
+	if byte(pl.Info().PlayerClass()) != 0 || bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
 		mb[0] = 0xFF
-		v11 := unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(C.int(baseColorID + uint32(*(*uint8)(unsafe.Pointer(v2 + 2269))))))
-		v12 := uint32(*(*uint8)(unsafe.Pointer(v2 + 2270)))
-		mb[1] = *(*uint8)(unsafe.Add(v11, 4))
-		mb[2] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(C.int(baseColorID+v12))), 4))
+		mb[1] = colorIndex(colors.Shirt1)
+		mb[2] = colorIndex(colors.Shirt2)
 		mb[3] = 0xFF
 		if (a2 & 1) != 0 {
-			C.nox_xxx_clientEquipWeaponArmor_417AA0(82, netCode, 1024, C.int(uintptr(modBuf)))
+			C.nox_xxx_clientEquipWeaponArmor_417AA0(82, netCode, 1024, C.int(uintptr(unsafe.Pointer(mb))))
 		}
 	}
 	mb[0] = 0xFF
-	mb[1] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(C.int(baseColorID+uint32(*(*uint8)(unsafe.Pointer(v2+2268)))))), 4))
+	mb[1] = colorIndex(colors.Pants)
 	mb[2] = 0xFF
 	mb[3] = 0xFF
 	if (a2 & 2) != 0 {
-		C.nox_xxx_clientEquipWeaponArmor_417AA0(82, netCode, 4, C.int(uintptr(modBuf)))
+		C.nox_xxx_clientEquipWeaponArmor_417AA0(82, netCode, 4, C.int(uintptr(unsafe.Pointer(mb))))
 	}
-	mb[0] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(C.int(baseColorID+uint32(*(*uint8)(unsafe.Pointer(v2+2272)))))), 4))
-	mb[1] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(C.int(baseColorID+uint32(*(*uint8)(unsafe.Pointer(v2+2271)))))), 4))
+	mb[0] = colorIndex(colors.Shoes2)
+	mb[1] = colorIndex(colors.Shoes1)
 	mb[2] = 0xFF
 	mb[3] = 0xFF
 	if (a2 & 4) != 0 {
-		C.nox_xxx_clientEquipWeaponArmor_417AA0(82, netCode, 1, C.int(uintptr(modBuf)))
+		C.nox_xxx_clientEquipWeaponArmor_417AA0(82, netCode, 1, C.int(uintptr(unsafe.Pointer(mb))))
 	}
-	pClass := *(*uint8)(unsafe.Pointer(v2 + 2251))
-	*(*int32)(modBuf) = -1
+	pClass := byte(pl.Info().PlayerClass())
+	*mb = [4]byte{255, 255, 255, 255}
 	if pClass == 1 {
 		if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
 			if (a2 & 8) != 0 {
 				v16 := C.nox_xxx_modifGetIdByName_413290(internCStr("ArmorQuality1"))
-				mb[0] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(v16)), 4))
-				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x8000, C.int(uintptr(modBuf)))
+				mb[0] = modIndex(v16)
+				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x8000, C.int(uintptr(unsafe.Pointer(mb))))
 			}
 		} else if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-			*(*int32)(modBuf) = -1
+			*mb = [4]byte{255, 255, 255, 255}
 			v17 := C.nox_xxx_modifGetIdByName_413290(internCStr("Replenishment1"))
-			mb[2] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(v17)), 4))
-			C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x10000, C.int(uintptr(modBuf)))
+			mb[2] = modIndex(v17)
+			C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x10000, C.int(uintptr(unsafe.Pointer(mb))))
 		} else if (a2 & 0x10) != 0 {
-			C.nox_xxx_clientEquipWeaponArmor_417AA0(79, netCode, 0x4000, C.int(uintptr(modBuf)))
+			C.nox_xxx_clientEquipWeaponArmor_417AA0(79, netCode, 0x4000, C.int(uintptr(unsafe.Pointer(mb))))
 		}
 	}
 	if pClass == 0 {
@@ -400,18 +402,18 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 				v18 := C.nox_xxx_modifGetIdByName_413290(internCStr("ArmorQuality1"))
 				_ = C.nox_xxx_modifGetDescById_413330(v18)
 				v19 := C.nox_xxx_modifGetIdByName_413290(internCStr("Material1"))
-				mb[0] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(v19)), 4))
-				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 256, C.int(uintptr(modBuf)))
+				mb[0] = modIndex(v19)
+				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 256, C.int(uintptr(unsafe.Pointer(mb))))
 			}
 		} else if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-			*(*int32)(modBuf) = -1
-			C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 256, C.int(uintptr(modBuf)))
+			*mb = [4]byte{255, 255, 255, 255}
+			C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 256, C.int(uintptr(unsafe.Pointer(mb))))
 		} else {
 			if (a2 & 0x40) != 0 {
-				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 512, C.int(uintptr(modBuf)))
+				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 512, C.int(uintptr(unsafe.Pointer(mb))))
 			}
 			if int8(a2) < 0 {
-				C.nox_xxx_clientEquipWeaponArmor_417AA0(79, netCode, 0x1000000, C.int(uintptr(modBuf)))
+				C.nox_xxx_clientEquipWeaponArmor_417AA0(79, netCode, 0x1000000, C.int(uintptr(unsafe.Pointer(mb))))
 			}
 		}
 	}
@@ -419,12 +421,12 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 		if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
 			if (a2 & 8) != 0 {
 				v22 := C.nox_xxx_modifGetIdByName_413290(internCStr("ArmorQuality1"))
-				mb[0] = *(*uint8)(unsafe.Add(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(v22)), 4))
-				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x8000, C.int(uintptr(modBuf)))
+				mb[0] = modIndex(v22)
+				C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x8000, C.int(uintptr(unsafe.Pointer(mb))))
 			}
 		} else if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-			*(*int32)(modBuf) = -1
-			C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 4, C.int(uintptr(modBuf)))
+			*mb = [4]byte{255, 255, 255, 255}
+			C.nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 4, C.int(uintptr(unsafe.Pointer(mb))))
 		}
 	}
 }

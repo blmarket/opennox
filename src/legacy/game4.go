@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of GAME4.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -88,39 +92,46 @@ func nox_object_getGold_4FA6D0(a1 *C.nox_object_t) C.int {
 
 // mobMorph turns the unit from the class flag from to the class flag to (keeping the high bits):
 // its update data becomes the one at off of it, and its subclass sub.
-func mobMorph(a1 *C.uint32_t, from, to uint32, off int, sub uint32) C.char {
-	p := unsafe.Pointer(a1)
-	v1 := ldU32(p, 8)
-	if v1&from != 0 {
-		v1 = v1&^0xFF | uint32(uint8(v1)&^uint8(from)|uint8(to))
-		v2 := ldU32(ldPtr(p, 748), off)
-		stU32(p, 8, v1)
-		stU32(p, 748, v2)
-		stU32(p, 12, sub)
-	}
-	return C.char(int8(v1))
-}
-
+//
 //export nox_xxx_mobMorphFromPlayer_4FAAC0
 func nox_xxx_mobMorphFromPlayer_4FAAC0(a1 *C.uint32_t) C.char {
-	return mobMorph(a1, 4, 2, 292, 16)
+	obj := (*server.Object)(unsafe.Pointer(a1))
+	if obj.ObjClass&4 != 0 {
+		obj.UpdateData = unsafe.Pointer((*server.PlayerUpdateData)(obj.UpdateData).Bot)
+		obj.ObjClass = obj.ObjClass&^4 | 2
+		obj.ObjSubClass = 16
+	}
+	return C.char(int8(obj.ObjClass))
 }
 
 //export nox_xxx_mobMorphToPlayer_4FAAF0
 func nox_xxx_mobMorphToPlayer_4FAAF0(a1 *C.uint32_t) C.char {
-	return mobMorph(a1, 2, 4, 2180, 0)
+	obj := (*server.Object)(unsafe.Pointer(a1))
+	if obj.ObjClass&2 != 0 {
+		obj.UpdateData = unsafe.Pointer((*server.MonsterUpdateData)(obj.UpdateData).BotPlayer)
+		obj.ObjClass = obj.ObjClass&^2 | 4
+		obj.ObjSubClass = 0
+	}
+	return C.char(int8(obj.ObjClass))
 }
 
 //export nox_xxx_monsterActionToPlrState_4FABC0
 func nox_xxx_monsterActionToPlrState_4FABC0(a1 C.int) C.char {
-	ud := ldPtr(ldPtr(intPtr(a1), 748), 292)
-	c := int8(ldU8(ud, 544))
-	if c == -1 {
+	obj := (*server.Object)(intPtr(a1))
+	bot := (*server.PlayerUpdateData)(obj.UpdateData).Bot
+	var action uint32
+	switch i := bot.AIStackInd; {
+	case i == -2:
+		// Legacy index -2 aliases the word at byte 504.
+		action = bot.Field126
+	case i < 0 || int(i) >= len(bot.AIStack):
 		return 13
+	default:
+		action = bot.AIStack[i].Action
 	}
-	switch ldU32(ud, 24*(int(c)+23)) {
+	switch action {
 	case 7, 8, 0xA, 0xD, 0x1D:
-		if ldU32(ud, 1440)&0x4000 != 0 {
+		if bot.StatusFlags&0x4000 != 0 {
 			return 5
 		}
 		return 0

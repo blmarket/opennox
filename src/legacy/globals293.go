@@ -70,11 +70,11 @@ func sub_495500(a1 *C.int) *C.int {
 	C.free(unsafe.Pointer(csLarge))
 	v2 := ldI32(p1, 0)
 	v3 := 0
-	v28, free28 := alloc.Make([]C.wchar2_t{}, 32)
+	v28, free28 := alloc.New([32]C.wchar2_t{})
 	defer free28()
-	v29, free29 := alloc.Make([]C.wchar2_t{}, 32)
+	v29, free29 := alloc.New([32]C.wchar2_t{})
 	defer free29()
-	v30, free30 := alloc.Make([]C.wchar2_t{}, 32)
+	v30, free30 := alloc.New([32]C.wchar2_t{})
 	defer free30()
 	v28[0] = 0
 	v29[0] = 0
@@ -467,7 +467,7 @@ func sub_49A6A0(vp *C.nox_draw_viewport_t, dr *C.nox_drawable) {
 	if v2 == nil {
 		return
 	}
-	v13, free13 := alloc.Make([]C.wchar2_t{}, 80)
+	v13, free13 := alloc.New([80]C.wchar2_t{})
 	defer free13()
 	for v2 != nil {
 		v3 := int32(v2.frame)
@@ -514,10 +514,10 @@ func sub_49B420(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 			C.nox_client_quit_4460C0()
 			C.sub_49B6B0()
 		} else if v3 == 10702 {
-			pkt, freePkt := alloc.Make([]uint16{}, 1)
+			pkt, freePkt := alloc.New(uint16(0))
 			defer freePkt()
-			pkt[0] = 1008
-			C.nox_xxx_netClientSend2_4E53C0(31, unsafe.Pointer(&pkt[0]), 2, 0, 1)
+			*pkt = 1008
+			C.nox_xxx_netClientSend2_4E53C0(31, unsafe.Pointer(pkt), 2, 0, 1)
 			C.sub_49B6B0()
 			return 0
 		}
@@ -769,9 +769,9 @@ func sub_49CD30(xLeft, yTop, a3, a4, a5, a6 C.int) {
 //export sub_49FDB0
 func sub_49FDB0(a1 C.int) {
 	if C.dword_5d4594_1305788 == 0 {
-		v8, free8 := alloc.Make([]byte{}, 140)
+		entry, free8 := alloc.New(savedName{})
 		defer free8()
-		p8 := unsafe.Pointer(&v8[0])
+
 		for off := uintptr(165744); off < 166016; off += 16 {
 			v1 := memmap.PtrOff(0x587000, off)
 			cnt := int(ldI8(v1, 0))
@@ -779,8 +779,8 @@ func sub_49FDB0(a1 C.int) {
 				v3 := uintptr(8 * int(ldI8(v1, j+1)))
 				C.sub_420DA0(C.float(memmap.Float32(0x587000, 165104+v3)), C.float(memmap.Float32(0x587000, 165108+v3)))
 			}
-			C.strcpy((*C.char)(unsafe.Add(p8, 4)), (*C.char)(ldPtr(v1, 12)))
-			C.sub_4211D0(C.int(uintptr(p8)))
+			C.strcpy((*C.char)(unsafe.Pointer(&entry.Name[0])), (*C.char)(ldPtr(v1, 12)))
+			C.sub_4211D0(C.int(uintptr(unsafe.Pointer(entry))))
 			C.sub_4214D0()
 		}
 		C.dword_5d4594_1305788 = 1
@@ -789,10 +789,12 @@ func sub_49FDB0(a1 C.int) {
 
 //export nox_wol_servers_addResult_4A0030
 func nox_wol_servers_addResult_4A0030(srv *C.nox_gui_server_ent_t) C.int {
-	sz := C.sizeof_nox_gui_server_ent_t
-	rec := C.calloc(1, C.size_t(sz))
-	C.memcpy(rec, unsafe.Pointer(srv), C.size_t(sz))
-	recEnt := (*C.nox_gui_server_ent_t)(rec)
+	// The packed source ends at byte 169. Both Go views have three
+	// trailing padding bytes, so a whole struct assignment would overread it.
+	entry := nativeAlloc[Nox_gui_server_ent_t]()
+	rec := unsafe.Pointer(entry)
+	C.memcpy(rec, unsafe.Pointer(srv), C.sizeof_nox_gui_server_ent_t)
+	recEnt := entry.C()
 	recItem := (*C.nox_list_item_t)(rec)
 	listPtr := &C.nox_gui_wol_servers_list
 	v2 := C.int(0)
@@ -807,7 +809,7 @@ func nox_wol_servers_addResult_4A0030(srv *C.nox_gui_server_ent_t) C.int {
 			return 0
 		}
 		for v3 != nil {
-			if C.nox_strcmpi((*C.char)(unsafe.Add(rec, 120)), (*C.char)(unsafe.Add(unsafe.Pointer(v3), 120))) <= 0 {
+			if C.nox_strcmpi(&recEnt.server_name[0], &(*C.nox_gui_server_ent_t)(unsafe.Pointer(v3)).server_name[0]) <= 0 {
 				C.nox_common_list_append_4258E0(v3, recItem)
 				return v2
 			}
@@ -825,7 +827,7 @@ func nox_wol_servers_addResult_4A0030(srv *C.nox_gui_server_ent_t) C.int {
 			C.nox_common_list_append_4258E0(listPtr, recItem)
 			return 0
 		}
-		for C.nox_strcmpi((*C.char)(unsafe.Add(rec, 120)), (*C.char)(unsafe.Add(unsafe.Pointer(v3), 120))) < 0 {
+		for C.nox_strcmpi(&recEnt.server_name[0], &(*C.nox_gui_server_ent_t)(unsafe.Pointer(v3)).server_name[0]) < 0 {
 			v2++
 			v3 = C.nox_common_list_getNextSafe_4258A0(v3)
 			if v3 == nil {
@@ -845,14 +847,14 @@ func nox_wol_servers_addResult_4A0030(srv *C.nox_gui_server_ent_t) C.int {
 		if unsafe.Pointer(listPtr.field_1) == unsafe.Pointer(listPtr) {
 			return C.sub_425790((*C.int)(unsafe.Pointer(listPtr)), (*C.uint32_t)(rec))
 		}
-		v6 := C.nox_gui_wol_gameModeString_43BCB0(C.short(ldU16(rec, 163)))
+		v6 := C.nox_gui_wol_gameModeString_43BCB0(C.short(entry.Flags()))
 		v3 := C.nox_common_list_getFirstSafe_425890(listPtr)
 		if v3 == nil {
 			C.nox_common_list_append_4258E0(listPtr, recItem)
 			return 0
 		}
 		for {
-			v7 := C.nox_gui_wol_gameModeString_43BCB0(C.short(ldU16(unsafe.Pointer(v3), 163)))
+			v7 := C.nox_gui_wol_gameModeString_43BCB0(C.short((*Nox_gui_server_ent_t)(unsafe.Pointer(v3)).Flags()))
 			if C.nox_wcscmp(v6, v7) <= 0 {
 				C.nox_common_list_append_4258E0(v3, recItem)
 				return v2
@@ -868,14 +870,14 @@ func nox_wol_servers_addResult_4A0030(srv *C.nox_gui_server_ent_t) C.int {
 		if unsafe.Pointer(listPtr.field_1) == unsafe.Pointer(listPtr) {
 			return C.sub_425790((*C.int)(unsafe.Pointer(listPtr)), (*C.uint32_t)(rec))
 		}
-		v8 := C.nox_gui_wol_gameModeString_43BCB0(C.short(ldU16(rec, 163)))
+		v8 := C.nox_gui_wol_gameModeString_43BCB0(C.short(entry.Flags()))
 		v3 := C.nox_common_list_getFirstSafe_425890(listPtr)
 		if v3 == nil {
 			C.nox_common_list_append_4258E0(listPtr, recItem)
 			return 0
 		}
 		for {
-			v9 := C.nox_gui_wol_gameModeString_43BCB0(C.short(ldU16(unsafe.Pointer(v3), 163)))
+			v9 := C.nox_gui_wol_gameModeString_43BCB0(C.short((*Nox_gui_server_ent_t)(unsafe.Pointer(v3)).Flags()))
 			if C.nox_wcscmp(v8, v9) >= 0 {
 				break
 			}

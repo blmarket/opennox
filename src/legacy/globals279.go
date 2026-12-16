@@ -49,6 +49,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -681,7 +682,7 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 	if uint32(a4) == uint32(C.nox_player_netCode_85319C) {
 		C.sub_455E70(C.uchar(teamID))
 	}
-	v24, freeV24 := alloc.Malloc(256)
+	v24, freeV24 := alloc.New([128]C.wchar2_t{})
 	defer freeV24()
 	if bool(C.nox_common_gameFlags_check_40A5C0(1)) {
 		if bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) {
@@ -693,9 +694,9 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 				}
 				if v7 != 0 && (rd279U8(v7, 8)&4) != 0 {
 					if a5 == 1 && !bool(C.nox_xxx_CheckGameplayFlags_417DA0(2)) && bool(C.nox_common_gameFlags_check_40A5C0(128)) {
-						v21, freeV21 := alloc.Malloc(16)
-						sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(uintptr(rd279U32(v6p, 18*4))+56)), (*C.float2)(v21))
-						C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(unsafe.Pointer(v7)), (*C.float2)(v21))
+						v21, freeV21 := alloc.New(C.float2{})
+						sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(uintptr(rd279U32(v6p, 18*4))+56)), v21)
+						C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(unsafe.Pointer(v7)), v21)
 						freeV21()
 					}
 					v9 := C.nox_common_playerInfoGetByID_417040(a4)
@@ -705,28 +706,24 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 							k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
 							v10 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1848)
 							freeK()
-							nox_go_swprintf_1_279((*C.wchar2_t)(v24), v10, unsafe.Pointer(v9p+4704))
+							nox_go_swprintf_1_279(&v24[0], v10, unsafe.Pointer(v9p+4704))
 						} else {
 							k, freeK := alloc.CString("NewMember")
 							v11 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1850)
 							freeK()
-							nox_go_swprintf_2_279((*C.wchar2_t)(v24), v11, unsafe.Pointer(v9p+4704), unsafe.Pointer(v6p))
+							nox_go_swprintf_2_279(&v24[0], v11, unsafe.Pointer(v9p+4704), unsafe.Pointer(v6p))
 						}
-						nox_xxx_printCentered_445490((*C.wchar2_t)(v24))
+						nox_xxx_printCentered_445490(&v24[0])
 					}
 				}
 			}
 			if a3 != 0 && v7 != 0 && (v8 != nil || uint32(rd279U16(v7, 4)) == uint32(C.dword_5d4594_527660)) {
 				v12 := rd279U16(v7, 4)
 				v13 := uint32(rd279U8(v6p, 57))
-				pkt, freePkt := alloc.Malloc(12)
-				pktP := uintptr(pkt)
-				wr279U16(pktP, 0, 452)
-				wr279U32(pktP, 2, v13)
-				wr279U16(pktP, 6, uint16(a4))
-				wr279U16(pktP, 8, v12)
+				pkt, freePkt := alloc.New(teamMemberPacket{})
+				*pkt = teamMemberPacket{teamCommand: makeTeamCommand(1, v13), Member: uint16(a4), TypeID: v12}
 				C.sub_4571A0(a4, C.int(v13))
-				C.nox_xxx_netSendPacket1_4E5390(159, C.int(pktP), 10, 0, 1)
+				C.nox_xxx_netSendPacket1_4E5390(159, C.int(uintptr(unsafe.Pointer(pkt))), C.int(unsafe.Sizeof(*pkt)), 0, 1)
 				freePkt()
 			}
 		}
@@ -740,14 +737,14 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 					k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
 					v16 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1889)
 					freeK()
-					nox_go_swprintf_1_279((*C.wchar2_t)(v24), v16, unsafe.Pointer(v15p+4704))
+					nox_go_swprintf_1_279(&v24[0], v16, unsafe.Pointer(v15p+4704))
 				} else {
 					k, freeK := alloc.CString("NewMember")
 					v17 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1891)
 					freeK()
-					nox_go_swprintf_2_279((*C.wchar2_t)(v24), v17, unsafe.Pointer(v15p+4704), unsafe.Pointer(v6p))
+					nox_go_swprintf_2_279(&v24[0], v17, unsafe.Pointer(v15p+4704), unsafe.Pointer(v6p))
 				}
-				nox_xxx_printCentered_445490((*C.wchar2_t)(v24))
+				nox_xxx_printCentered_445490(&v24[0])
 			}
 		}
 	}
@@ -780,17 +777,17 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 
 //export nox_gui_newScrollListBox_4A4310
 func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C.int, opts *C.nox_scrollListBox_data) *C.nox_window {
-	a7p := uintptr(uint32(a7))
+	draw := (*C.nox_window_data)(intPtr(a7))
 	a8p := uintptr(unsafe.Pointer(opts))
 	v21 := false
-	fh := int32(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(uintptr(rd279U32(a7p, 200)))))
+	fh := int32(C.nox_xxx_guiFontHeightMB_43F320(draw.font))
 	if int32(opts.line_height) < fh {
-		opts.line_height = C.uint16_t(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(uintptr(rd279U32(a7p, 200)))))
+		opts.line_height = C.uint16_t(C.nox_xxx_guiFontHeightMB_43F320(draw.font))
 	}
-	if rd279U16(a7p, 72) != 0 {
+	if draw.text[0] != 0 {
 		v21 = true
 	}
-	if (rd279U8(a7p, 8) & 0x20) == 0 {
+	if (draw.style & 0x20) == 0 {
 		return nil
 	}
 	v8 := C.nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(C.nox_xxx_wndListboxProcPre_4A30D0))
@@ -799,145 +796,138 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 		return nil
 	}
 	v8p := uintptr(unsafe.Pointer(v8))
-	if rd279U32(a7p, 16) == 0 {
-		wr279U32(a7p, 16, uint32(v8p))
+	if draw.win == nil {
+		draw.win = v8
 	}
-	C.nox_gui_windowCopyDrawData_46AF80(v8, unsafe.Pointer(a7p))
+	C.nox_gui_windowCopyDrawData_46AF80(v8, unsafe.Pointer(draw))
 	v9 := C.calloc(C.size_t(opts.count), C.sizeof_nox_scrollListBox_item)
-	wr279U32(a8p, 6*4, uint32(uintptr(v9)))
+	opts.items = (*C.nox_scrollListBox_item)(v9)
 	if v9 == nil {
 		return nil
 	}
 	C.memset(v9, 0, C.size_t(524*int32(opts.count)))
 	v10 := int32(a6)
-	wr279U16(a8p, 26*2, uint16(a6))
+	opts.field_13_0 = C.uint16_t(a6)
 	if v21 {
-		wr279U16(a8p, 26*2, uint16(int16(rd279U16(a8p, 26*2))-int16(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(uintptr(rd279U32(a7p, 200)))))))
+		opts.field_13_0 -= C.uint16_t(C.nox_xxx_guiFontHeightMB_43F320(draw.font))
 	}
-	v11 := rd279U32(a8p, 4*4)
-	wr279U16(a8p, 27*2, 0)
-	wr279U32(a8p, 12*4, 0xFFFFFFFF)
-	wr279U16(a8p, 23*2, 0)
-	wr279U16(a8p, 22*2, 0)
-	wr279U32(a8p, 10*4, 0)
+	v11 := opts.field_4
+	opts.field_13_1 = 0
+	opts.field_12 = (*C.uint32_t)(intPtr(-1))
+	opts.field_11_1 = 0
+	opts.field_11_0 = 0
+	opts.field_10 = 0
 	if v11 != 0 {
 		v12 := C.calloc(C.size_t(opts.count), 4)
-		wr279U32(a8p, 12*4, uint32(uintptr(v12)))
+		opts.field_12 = (*C.uint32_t)(v12)
 		if v12 == nil {
-			C.free(unsafe.Pointer(uintptr(rd279U32(a8p, 6*4))))
+			C.free(unsafe.Pointer(opts.items))
 			return nil
 		}
 		C.memset(v12, 0xFF, C.size_t(4*int32(opts.count)))
 		v10 = int32(a6)
 	}
-	if rd279U32(a8p, 3*4) != 0 {
-		v24, freeV24 := alloc.Malloc(16)
-		defer freeV24()
-		v25, freeV25 := alloc.Malloc(332)
-		defer freeV25()
-		v24p := uintptr(v24)
-		v25p := uintptr(v25)
-		C.memset(v24, 0, 16)
+	if opts.field_3 != 0 {
+		slider, freeSlider := alloc.New(gui.SliderData{})
+		defer freeSlider()
+		control, freeControl := alloc.New(C.nox_window_data{})
+		defer freeControl()
 		v26 := uint32(a2) & 0xFFFFEFEF
-		v15 := int32(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(uintptr(rd279U32(a7p, 200)))))
+		v15 := int32(C.nox_xxx_guiFontHeightMB_43F320(draw.font))
 		var v22 int32
 		if v21 {
 			v22 = v15 + 1
 			v10 = v10 - v15 - 1
 		}
-		C.memset(v25, 0, 332)
+		*control = C.nox_window_data{}
 		var v23 int32
 		if int8(rd279U8(v8p, 4)) >= 0 {
-			wr279U32(v25p, 20, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 44, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 28, uint32(C.nox_color_orange_2614256))
-			wr279U32(v25p, 36, uint32(C.nox_color_white_2523948))
-			wr279U32(v25p, 52, uint32(C.nox_color_yellow_2589772))
-			wr279U32(v25p, 68, uint32(C.nox_color_orange_2614256))
+			control.bg_color = C.uint32_t(C.nox_color_black_2650656)
+			control.dis_color = C.uint32_t(C.nox_color_black_2650656)
+			control.en_color = C.uint32_t(C.nox_color_orange_2614256)
+			control.hl_color = C.uint32_t(C.nox_color_white_2523948)
+			control.sel_color = C.uint32_t(C.nox_color_yellow_2589772)
+			control.text_color = C.uint32_t(C.nox_color_orange_2614256)
 			k, freeK := alloc.CString("WindowDir:Up")
 			v16 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1483)
 			freeK()
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v25p+72)), v16)
+			C.nox_wcscpy(&control.text[0], v16)
 			v23 = 10
 		} else {
-			loadImg := func(name string) uint32 {
+			loadImg := func(name string) unsafe.Pointer {
 				k, freeK := alloc.CString(name)
 				defer freeK()
-				return uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))))
+				return unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))
 			}
-			wr279U32(v25p, 24, loadImg("DefaultLBUpButton"))
-			wr279U32(v25p, 40, loadImg("DefaultLBUpButtonLit"))
-			wr279U32(v25p, 48, loadImg("DefaultLBUpButtonDis"))
-			wr279U32(v25p, 56, loadImg("DefaultLBUpButtonLit"))
-			wr279U32(v25p, 32, 0)
+			control.bg_image = loadImg("DefaultLBUpButton")
+			control.hl_image = loadImg("DefaultLBUpButtonLit")
+			control.dis_image = loadImg("DefaultLBUpButtonDis")
+			control.sel_image = loadImg("DefaultLBUpButtonLit")
+			control.en_image = nil
 			v23 = 13
 		}
 		v17 := C.int(v26 | 9)
-		wr279U32(v25p, 16, uint32(v8p))
-		wr279U32(v25p, 8, 1)
-		wr279U32(a8p, 7*4, uint32(uintptr(unsafe.Pointer(C.nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, C.int(v22), 10, C.int(v23), (*C.nox_window_data)(v25))))))
+		control.win = v8
+		control.style = 1
+		opts.field_7 = unsafe.Pointer(C.nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, C.int(v22), 10, C.int(v23), control))
 
-		C.memset(v25, 0, 332)
+		*control = C.nox_window_data{}
 		if int8(rd279U8(v8p, 4)) >= 0 {
-			wr279U32(v25p, 20, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 44, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 28, uint32(C.nox_color_orange_2614256))
-			wr279U32(v25p, 36, uint32(C.nox_color_white_2523948))
-			wr279U32(v25p, 52, uint32(C.nox_color_yellow_2589772))
-			wr279U32(v25p, 68, uint32(C.nox_color_orange_2614256))
+			control.bg_color = C.uint32_t(C.nox_color_black_2650656)
+			control.dis_color = C.uint32_t(C.nox_color_black_2650656)
+			control.en_color = C.uint32_t(C.nox_color_orange_2614256)
+			control.hl_color = C.uint32_t(C.nox_color_white_2523948)
+			control.sel_color = C.uint32_t(C.nox_color_yellow_2589772)
+			control.text_color = C.uint32_t(C.nox_color_orange_2614256)
 			k, freeK := alloc.CString("WindowDir:Down")
 			v18 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1519)
 			freeK()
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(v25p+72)), v18)
+			C.nox_wcscpy(&control.text[0], v18)
 		} else {
-			loadImg := func(name string) uint32 {
+			loadImg := func(name string) unsafe.Pointer {
 				k, freeK := alloc.CString(name)
 				defer freeK()
-				return uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))))
+				return unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))
 			}
-			wr279U32(v25p, 24, loadImg("DefaultLBDownButton"))
-			wr279U32(v25p, 40, loadImg("DefaultLBDownButtonLit"))
-			wr279U32(v25p, 48, loadImg("DefaultLBDownButtonDis"))
-			wr279U32(v25p, 56, loadImg("DefaultLBDownButtonLit"))
-			wr279U32(v25p, 32, 0)
+			control.bg_image = loadImg("DefaultLBDownButton")
+			control.hl_image = loadImg("DefaultLBDownButtonLit")
+			control.dis_image = loadImg("DefaultLBDownButtonDis")
+			control.sel_image = loadImg("DefaultLBDownButtonLit")
+			control.en_image = nil
 		}
-		wr279U32(v25p, 8, 1)
-		wr279U32(v25p, 16, uint32(v8p))
-		wr279U32(a8p, 8*4, uint32(uintptr(unsafe.Pointer(C.nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, C.int(v22+v10-v23), 10, C.int(v23), (*C.nox_window_data)(v25))))))
+		control.style = 1
+		control.win = v8
+		opts.field_8 = unsafe.Pointer(C.nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, C.int(v22+v10-v23), 10, C.int(v23), control))
 
-		C.memset(v25, 0, 332)
+		*control = C.nox_window_data{}
 		var v19 int32
 		if int8(rd279U8(v8p, 4)) >= 0 {
-			wr279U32(v25p, 20, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 44, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 36, uint32(C.nox_color_black_2650656))
-			wr279U32(v25p, 28, uint32(C.nox_color_orange_2614256))
-			wr279U32(v25p, 52, uint32(C.nox_color_orange_2614256))
+			control.bg_color = C.uint32_t(C.nox_color_black_2650656)
+			control.dis_color = C.uint32_t(C.nox_color_black_2650656)
+			control.hl_color = C.uint32_t(C.nox_color_black_2650656)
+			control.en_color = C.uint32_t(C.nox_color_orange_2614256)
+			control.sel_color = C.uint32_t(C.nox_color_orange_2614256)
 			v19 = 10
 		} else {
-			loadImg := func(name string) uint32 {
+			loadImg := func(name string) unsafe.Pointer {
 				k, freeK := alloc.CString(name)
 				defer freeK()
-				return uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))))
+				return unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))
 			}
-			wr279U32(v25p, 24, loadImg("DefaultSliderThumb"))
-			wr279U32(v25p, 40, loadImg("DefaultSliderThumbLit"))
-			wr279U32(v25p, 48, loadImg("DefaultSliderThumbDis"))
-			wr279U32(v25p, 56, loadImg("DefaultSliderThumbLit"))
-			wr279U32(v25p, 32, 0)
+			control.bg_image = loadImg("DefaultSliderThumb")
+			control.hl_image = loadImg("DefaultSliderThumbLit")
+			control.dis_image = loadImg("DefaultSliderThumbDis")
+			control.sel_image = loadImg("DefaultSliderThumbLit")
+			control.en_image = nil
 			v19 = 9
 		}
-		wr279U32(v24p, 0, 0)
-		wr279U32(v24p, 4, 0)
-		wr279U32(v24p, 8, 0)
-		wr279U32(v24p, 12, 0)
-		wr279U32(v25p, 8, 8)
-		wr279U32(v25p, 16, uint32(v8p))
-		wr279U32(a8p, 9*4, uint32(uintptr(unsafe.Pointer(C.nox_gui_newSlider_4B4EE0(C.int(v8p), v17, a5-C.int(v19), C.int(v22+v23), C.int(v19), C.int(v10-2*v23), (*C.uint32_t)(v25), (*C.float)(v24))))))
+		control.style = 8
+		control.win = v8
+		opts.field_9 = unsafe.Pointer(C.nox_gui_newSlider_4B4EE0(C.int(v8p), v17, a5-C.int(v19), C.int(v22+v23), C.int(v19), C.int(v10-2*v23), (*C.uint32_t)(unsafe.Pointer(control)), (*C.float)(unsafe.Pointer(slider))))
 	}
-	v20 := C.calloc(1, C.sizeof_nox_scrollListBox_data)
-	C.memcpy(v20, unsafe.Pointer(opts), C.sizeof_nox_scrollListBox_data)
-	wr279U32(v8p, 8*4, uint32(uintptr(v20)))
+	data := nativeAlloc[C.nox_scrollListBox_data]()
+	*data = *opts
+	v8.widget_data = unsafe.Pointer(data)
 	return v8
 }
 

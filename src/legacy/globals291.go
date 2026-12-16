@@ -785,56 +785,51 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 			}
 		}
 	}
-	v23, freeV23 := alloc.Make([]byte{}, 14)
-	defer freeV23()
-	p23 := unsafe.Pointer(&v23[0])
+	report, freeReport := alloc.New(deathReport{})
+	defer freeReport()
 	if C.nox_common_gameFlags_check_40A5C0(0x2000) {
 		var v7 byte
-		v23[10] = 0
-		stU32(p23, 0, 0)
-		stU32(p23, 4, 0)
-		stU16(p23, 8, 0)
 		if v24 != 0 && ldU8(intPtr(v24), 8)&4 != 0 {
-			stU16(p23, 2, ldU16(intPtr(v24), 36))
+			report.Killer = ldU16(intPtr(v24), 36)
 		}
 		v8 := ldPtr(p1, 520)
 		skipV7Check := false
 		if v8 != nil {
 			v9 := ldU32(v8, 8)
 			if v9&2 != 0 {
-				v23[10] = 1
-				stU16(p23, 8, ldU16(v8, 4))
+				report.Kind = 1
+				report.Cause = ldU16(v8, 4)
 				skipV7Check = true
 			} else if v9&4 != 0 {
 				v7 = ldU8(v3, 304)
-				v23[10] = v7
-				stU16(p23, 8, ldU16(v3, 300))
+				report.Kind = v7
+				report.Cause = ldU16(v3, 300)
 			} else {
 				v12 := ldPtr(v8, 508)
 				if v12 != nil {
 					v13 := ldU32(v12, 8)
 					if v13&4 != 0 {
 						v7 = ldU8(v3, 304)
-						v23[10] = v7
-						stU16(p23, 8, ldU16(v3, 300))
+						report.Kind = v7
+						report.Cause = ldU16(v3, 300)
 					} else if v13&2 != 0 {
-						v23[10] = 1
-						stU16(p23, 8, ldU16(v12, 4))
+						report.Kind = 1
+						report.Cause = ldU16(v12, 4)
 						skipV7Check = true
 					}
 				}
 			}
 		}
 		if !skipV7Check && v7 == 0 {
-			v23[10] = ldU8(v3, 304)
-			stU16(p23, 8, ldU16(v3, 300))
+			report.Kind = ldU8(v3, 304)
+			report.Cause = ldU16(v3, 300)
 		}
 		if v2 != 0 && ldU8(intPtr(v2), 8)&4 != 0 {
-			stU16(p23, 4, ldU16(intPtr(v2), 36))
+			report.Assist = ldU16(intPtr(v2), 36)
 		}
-		stU16(p23, 6, ldU16(p1, 36))
-		C.nox_xxx_netInformTextMsg2_4DA180(14, (*C.uchar)(p23))
-		if v23[10] == 2 && ldU16(p23, 8) == 2 {
+		report.Victim = ldU16(p1, 36)
+		C.nox_xxx_netInformTextMsg2_4DA180(14, (*C.uchar)(unsafe.Pointer(report)))
+		if report.Kind == 2 && report.Cause == 2 {
 			C.sub_4FC0B0((*C.nox_object_t)(intPtr(v24)), 1)
 		}
 		v6 = C.int(uintptr(v22))
@@ -898,14 +893,15 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 		} else {
 			v20 := ldPtr(v3, 276)
 			stU32(v3, 548, uint32(C.gameFrame()))
-			v23[0] = 0xF0
-			v23[1] = 2
-			stU16(p23, 8, ldU16(v20, 4688))
-			stU16(p23, 2, ldU16(v20, 4668))
-			stU16(p23, 6, ldU16(v20, 4664))
-			stU16(p23, 4, ldU16(v20, 4672))
-			stU32(p23, 10, 0)
-			C.nox_xxx_netSendPacket0_4E5420(C.int(ldU8(v20, 2064)), p23, 14, 0, 1)
+			report.Op = 0xF0
+			report.Action = 2
+			report.Cause = ldU16(v20, 4688)
+			report.Killer = ldU16(v20, 4668)
+			report.Victim = ldU16(v20, 4664)
+			report.Assist = ldU16(v20, 4672)
+			report.Kind = 0
+			report.Reserved = [3]byte{}
+			C.nox_xxx_netSendPacket0_4E5420(C.int(ldU8(v20, 2064)), unsafe.Pointer(report), 14, 0, 1)
 			C.sub_4D6000((*C.nox_object_t)(p1))
 			C.sub_54CBD0(v1)
 			cs := C.CString("QuestGameStartingExtraLives")

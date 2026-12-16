@@ -16,33 +16,25 @@ import (
 // (for 0x2000), ported to Go. They keep their C names and signatures, for the C code that calls
 // them.
 
-// nameBytes are the offsets of the bytes of the name at 60364 (at 104, 105, 106 and 130 of the
-// saved names).
-var nameBytes = [...][2]uintptr{{104, 60464}, {105, 60465}, {106, 60466}, {130, 60490}}
-
 //export sub_421160
 func sub_421160(a1 C.int) C.int {
 	// Saves the name (at 60364, and its values) to a1.
-	p := intPtr(a1)
-	C.strcpy((*C.char)(unsafe.Add(p, 4)), (*C.char)(memmap.PtrOff(0x587000, 60364)))
-	for _, b := range nameBytes {
-		stU8(p, int(b[0]), memmap.Uint8(0x587000, b[1]))
-	}
-	stU32(p, 132, 0)
-	stU32(p, 136, 0)
+	entry := (*savedName)(intPtr(a1))
+	C.strcpy((*C.char)(unsafe.Pointer(&entry.Name[0])), (*C.char)(memmap.PtrOff(0x587000, 60364)))
+	entry.Values = *memmap.PtrT[[3]byte](0x587000, 60464)
+	entry.Field130 = memmap.Uint8(0x587000, 60490)
+	entry.Field132, entry.Field136 = 0, 0
 	return 0
 }
 
 //export sub_4211D0
 func sub_4211D0(a1 C.int) C.int {
 	// Loads the name (at 60364, and its values) of a1.
-	p := intPtr(a1)
-	C.strcpy((*C.char)(memmap.PtrOff(0x587000, 60364)), (*C.char)(unsafe.Add(p, 4)))
-	for _, b := range nameBytes {
-		*memmap.PtrUint8(0x587000, b[1]) = ldU8(p, int(b[0]))
-	}
-	stU32(p, 132, 0)
-	stU32(p, 136, 0)
+	entry := (*savedName)(intPtr(a1))
+	C.strcpy((*C.char)(memmap.PtrOff(0x587000, 60364)), (*C.char)(unsafe.Pointer(&entry.Name[0])))
+	*memmap.PtrT[[3]byte](0x587000, 60464) = entry.Values
+	*memmap.PtrUint8(0x587000, 60490) = entry.Field130
+	entry.Field132, entry.Field136 = 0, 0
 	return 0
 }
 

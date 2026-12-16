@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the checks of the effectiveness modifiers of the items, the equips of the clients
@@ -60,9 +61,11 @@ func sub_4F27E0(a1 C.int) C.int {
 // at a4, and returns the last one.
 func equipModifiers(e unsafe.Pointer, a4 C.int) *C.char {
 	var res unsafe.Pointer
-	for i := 0; i < 4; i++ {
-		res = nox_xxx_modifGetDescById_413330(int32(ldU8(intPtr(a4), i)))
-		stU32(e, 4+4*i, uint32(uintptr(res)))
+	entry := (*server.EquipmentData)(e)
+	ids := (*[4]byte)(intPtr(a4))
+	for i, id := range ids {
+		res = nox_xxx_modifGetDescById_413330(int32(id))
+		entry.Field4[i] = res
 	}
 	return (*C.char)(res)
 }

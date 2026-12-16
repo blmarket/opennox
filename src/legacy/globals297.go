@@ -142,7 +142,7 @@ func sub_42AC50(a1 *C.uint8_t, a2 *C.size_t) *C.uint8_t {
 }
 
 func c297Push42C8B0(pkt *C.nox_packet_t, tag string, val int32) {
-	f := (*C.nox_packet_field_t)(C.calloc(1, C.sizeof_nox_packet_field_t))
+	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
 		cs := C.CString(tag)
@@ -153,7 +153,7 @@ func c297Push42C8B0(pkt *C.nox_packet_t, tag string, val int32) {
 }
 
 func c297Push42C7F0(pkt *C.nox_packet_t, tag string, val uint8) {
-	f := (*C.nox_packet_field_t)(C.calloc(1, C.sizeof_nox_packet_field_t))
+	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
 		cs := C.CString(tag)
@@ -164,7 +164,7 @@ func c297Push42C7F0(pkt *C.nox_packet_t, tag string, val uint8) {
 }
 
 func c297Push42C8E0(pkt *C.nox_packet_t, tag string, val *C.char) {
-	f := (*C.nox_packet_field_t)(C.calloc(1, C.sizeof_nox_packet_field_t))
+	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
 		cs := C.CString(tag)
@@ -175,7 +175,7 @@ func c297Push42C8E0(pkt *C.nox_packet_t, tag string, val *C.char) {
 }
 
 func c297Push42C820Mem(pkt *C.nox_packet_t, tagPtr unsafe.Pointer, val int16) {
-	f := (*C.nox_packet_field_t)(C.calloc(1, C.sizeof_nox_packet_field_t))
+	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
 		res = C.sub_42C820(f, (*C.char)(tagPtr), C.char(val))
@@ -266,7 +266,7 @@ func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
 			*memmap.PtrUint32(0x5D4594, 741660) = uint32(v92)
 		}
 		v111 := ldPtr(v4, 636)
-		v112 := (*C.nox_packet_field_t)(C.calloc(1, C.sizeof_nox_packet_field_t))
+		v112 := nativeAlloc[C.nox_packet_field_t]()
 		var v113 *C.nox_packet_field_t
 		if v112 != nil {
 			v113 = C.sub_42C910(v112, (*C.char)(memmap.PtrOff(0x587000, 71904)), v111, C.ushort(2*a3))

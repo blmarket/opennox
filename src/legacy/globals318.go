@@ -43,6 +43,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_4F9AB0
@@ -157,32 +158,40 @@ func nox_object_setGold_4FA620(a1p *C.nox_object_t, a2 C.int) {
 	}
 }
 
+// A player temporarily uses its monster state while the AI runs.
+// Keep both links intact when reusing the allocation after respawn.
+func resetBotData(ud *server.PlayerUpdateData) *C.nox_object_Monster_data_t {
+	if ud.Bot == nil {
+		ud.Bot = (*server.MonsterUpdateData)(unsafe.Pointer(nativeAlloc[C.nox_object_Monster_data_t]()))
+		if ud.Bot == nil {
+			return nil
+		}
+	} else {
+		*ud.Bot = server.MonsterUpdateData{}
+	}
+	ud.Bot.BotPlayer = ud
+	return (*C.nox_object_Monster_data_t)(unsafe.Pointer(ud.Bot))
+}
+
 //export nox_xxx_playerBotCreate_4FA700
 func nox_xxx_playerBotCreate_4FA700(a1p *C.nox_object_t) C.int {
-	p := uintptr(unsafe.Pointer(a1p))
-	res := C.int(p)
-	v2 := uintptr(*(*uint32)(unsafe.Pointer(p + 748)))
-	if *(*uint32)(unsafe.Pointer(v2 + 292)) == 0 {
-		mem := C.calloc(1, C.sizeof_nox_object_Monster_data_t)
-		*(*uint32)(unsafe.Pointer(v2 + 292)) = uint32(uintptr(mem))
-		res = C.int(uintptr(mem))
-	}
-	v3 := (*C.nox_object_Monster_data_t)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v2 + 292)))))
+
+	obj := (*server.Object)(unsafe.Pointer(a1p))
+	ud := (*server.PlayerUpdateData)(obj.UpdateData)
+	v3 := resetBotData(ud)
 	if v3 == nil {
-		return res
+		return 0
 	}
-	C.memset(unsafe.Pointer(v3), 0, C.sizeof_nox_object_Monster_data_t)
-	v3.field_545 = C.uint32_t(v2)
 	s, freeS := alloc.CString("NPC")
 	v4 := C.nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(s)))
 	freeS()
 	v3.monsterDef = C.nox_xxx_monsterDefByTT_517560(v4)
 	v3.retreatLevel = 0.25
-	*(*uint8)(unsafe.Pointer(&v3.field_335)) = 1
+	v3.field_335 = 1
 	v3.resumeLevel = 0.8
-	*(*uint8)(unsafe.Pointer(&v3.field_337)) = 1
+	v3.field_337 = 1
 	v3.statusFlags = 186376
-	*(*uint8)(unsafe.Pointer(&v3.field_361)) = 0
+	v3.field_361 = 0
 	v3.aiStackInd = 0
 	v3.aiStack[0].action = 5
 	v3.aiAction = 38
@@ -190,9 +199,9 @@ func nox_xxx_playerBotCreate_4FA700(a1p *C.nox_object_t) C.int {
 	v3.aggression = 0.83
 	v3.sightRange = 150.0
 	v3.field_329 = 30.0
-	*(*uint8)(unsafe.Pointer(&v3.field_333)) = 0xFF
+	v3.field_333 = 255
 	v3.field_330 = 1.0
-	*(*uint8)(unsafe.Pointer(&v3.field_331)) = 30
+	v3.field_331 = 30
 	v3.field_332 = 0.5
 	v3.field_338 = 1.0
 	v3.scriptLookingForEnemy._func = -1
@@ -209,10 +218,10 @@ func nox_xxx_playerBotCreate_4FA700(a1p *C.nox_object_t) C.int {
 	v3.dialogStartFunc = -1
 	v3.dialogEndFunc = -1
 	v3.field_0 = C.uint32_t(0xDEADFACE)
-	v3.direction = C.uint32_t(*(*uint16)(unsafe.Pointer(p + 124)))
-	*(*uint32)(unsafe.Pointer(&v3.pos.field_0)) = *(*uint32)(unsafe.Pointer(p + 56))
-	*(*uint32)(unsafe.Pointer(&v3.pos.field_4)) = *(*uint32)(unsafe.Pointer(p + 60))
-	cls := *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v2 + 276))) + 2251))
+	v3.direction = C.uint32_t(obj.Direction1)
+	v3.pos.field_0 = C.float(obj.PosVec.X)
+	v3.pos.field_4 = C.float(obj.PosVec.Y)
+	cls := ud.Player.Info().PlayerClass()
 	switch cls {
 	case 0:
 		v3.fleeRange = 0.0
@@ -282,29 +291,26 @@ func nox_xxx_playerBotCreate_4FA700(a1p *C.nox_object_t) C.int {
 
 //export nox_xxx_updatePlayerMonsterBot_4FAB20
 func nox_xxx_updatePlayerMonsterBot_4FAB20(a1 *C.uint32_t) C.int {
-	a1u := (*[190]uint32)(unsafe.Pointer(a1))
-	v1 := uintptr(a1u[187])
-	if *(*uint32)(unsafe.Pointer(v1 + 292)) == 0 {
+	obj := (*server.Object)(unsafe.Pointer(a1))
+	ud := (*server.PlayerUpdateData)(obj.UpdateData)
+	if ud.Bot == nil {
 		nox_xxx_playerBotCreate_4FA700((*C.nox_object_t)(unsafe.Pointer(a1)))
-		if *(*uint32)(unsafe.Pointer(v1 + 292)) == 0 {
-			a1u[186] = uint32(uintptr(C.g318_fn_4F8100()))
+		if ud.Bot == nil {
+			obj.Update = unsafe.Pointer(C.g318_fn_4F8100())
 			return 0
 		}
 	}
 	res := nox_xxx_respawnPlayerBot_4FAC70(C.int(uintptr(unsafe.Pointer(a1))))
 	if res == 0 {
-		v3 := uintptr(*(*uint32)(unsafe.Pointer(v1 + 292)))
-		*(*uint32)(unsafe.Pointer(v3 + 1440)) |= 0x100
+		bot := ud.Bot
+		bot.StatusFlags |= 0x100
 		C.nox_xxx_mobMorphFromPlayer_4FAAC0(a1)
 		C.nox_xxx_unitUpdateMonster_50A5C0((*C.nox_object_t)(unsafe.Pointer(a1)))
 		C.nox_xxx_mobMorphToPlayer_4FAAF0(a1)
-		v5 := uint8(C.nox_xxx_monsterActionToPlrState_4FABC0(C.int(uintptr(unsafe.Pointer(a1)))))
-		v6 := uintptr(*(*uint32)(unsafe.Pointer(v1 + 276)))
-		*(*uint8)(unsafe.Pointer(v1 + 88)) = v5
-		*(*uint8)(unsafe.Pointer(v1 + 236)) = *(*uint8)(unsafe.Pointer(v3 + 481))
-		*(*uint32)(unsafe.Pointer(v6 + 3632)) = a1u[14]
-		res = C.int(a1u[15])
-		*(*uint32)(unsafe.Pointer(v6 + 3636)) = a1u[15]
+		ud.State = server.PlayerState(C.nox_xxx_monsterActionToPlrState_4FABC0(C.int(uintptr(unsafe.Pointer(a1)))))
+		ud.Field59_0 = bot.Field120_1
+		ud.Player.Pos3632Vec = obj.PosVec
+		res = C.int(math.Float32bits(obj.PosVec.Y))
 	}
 	return res
 }
@@ -313,17 +319,17 @@ func nox_xxx_updatePlayerMonsterBot_4FAB20(a1 *C.uint32_t) C.int {
 func nox_xxx_respawnPlayerBot_4FAC70(a1 C.int) C.int {
 	p := uintptr(uint32(a1))
 	a1p := (*C.nox_object_t)(unsafe.Pointer(p))
-	v1 := uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(p + 748))) + 292)))
+	obj := (*server.Object)(unsafe.Pointer(a1p))
+	bot := (*server.PlayerUpdateData)(obj.UpdateData).Bot
 	v2 := C.sub_416640()
-	hpPtr := uintptr(*(*uint32)(unsafe.Pointer(p + 556)))
-	if *(*uint16)(unsafe.Pointer(hpPtr)) == 0 {
-		if uint32(C.gameFrame())-*(*uint32)(unsafe.Pointer(v1+548)) < 2*uint32(C.gameFPS()) {
+	if obj.HealthData.Cur == 0 {
+		if uint32(C.gameFrame())-bot.Field137 < 2*uint32(C.gameFPS()) {
 			return 1
 		}
 		nox_xxx_playerBotCreate_4FA700(a1p)
 		C.nox_xxx_playerMakeDefItems_4EF7D0(a1, 1, 0)
 		if C.dword_5d4594_2650652 == 0 || *(*uint32)(unsafe.Add(unsafe.Pointer(v2), 58)) != 0 {
-			C.nox_xxx_respawnPlayerImpl_53FBC0((*C.float)(unsafe.Pointer(p+56)), C.int(*(*int16)(unsafe.Pointer(p + 124))))
+			C.nox_xxx_respawnPlayerImpl_53FBC0((*C.float)(unsafe.Pointer(&obj.PosVec)), C.int(int16(obj.Direction1)))
 		}
 		var v4 C.float2
 		C.nox_xxx_mapFindPlayerStart_4F7AB0(&v4, a1p)
@@ -346,17 +352,17 @@ func nox_xxx_playerDoSchedSpell_4FB0E0(a1p *C.nox_object_t, a2p *C.nox_object_t)
 	}
 	sp := C.int(*(*uint32)(unsafe.Pointer(v3 + 192)))
 	errCode := nox_xxx_checkPlrCantCastSpell_4FD150(a1p, sp, 0)
-	v7, freeV7 := alloc.Make([]uint32{}, 3)
-	defer freeV7()
-	v7[0] = uint32(uintptr(unsafe.Pointer(a2p)))
-	v7[1] = math.Float32bits(float32(float64(*(*int32)(unsafe.Pointer(v3 + 220)))))
-	v7[2] = math.Float32bits(float32(float64(*(*int32)(unsafe.Pointer(v3 + 224)))))
+	target, freeTarget := alloc.New(server.SpellAcceptArg{})
+	defer freeTarget()
+	target.Obj = (*server.Object)(unsafe.Pointer(a2p))
+	target.Pos.X = float32(*(*int32)(unsafe.Pointer(v3 + 220)))
+	target.Pos.Y = float32(*(*int32)(unsafe.Pointer(v3 + 224)))
 	if errCode != 0 {
 		pl := *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v3 + 276))) + 2064))
 		C.g318_inform_msg(C.int(pl), errCode)
 		C.nox_xxx_aud_501960(231, a1p, 0, 0)
 	} else {
-		C.nox_xxx_castSpellByUser_4FDD20(sp, a1p, unsafe.Pointer(&v7[0]))
+		C.nox_xxx_castSpellByUser_4FDD20(sp, a1p, unsafe.Pointer(target))
 	}
 	v5 := uintptr(1)
 	if cnt > 1 {
@@ -380,17 +386,17 @@ func nox_xxx_playerDoSchedSpellQueue_4FB1D0(a1p *C.nox_object_t, a2p *C.nox_obje
 	}
 	sp := C.int(*(*uint32)(unsafe.Pointer(v3 + 4*uintptr(cnt) + 188)))
 	errCode := nox_xxx_checkPlrCantCastSpell_4FD150(a1p, sp, 0)
-	v5, freeV5 := alloc.Make([]uint32{}, 3)
-	defer freeV5()
-	v5[0] = uint32(uintptr(unsafe.Pointer(a2p)))
-	v5[1] = math.Float32bits(float32(float64(*(*int32)(unsafe.Pointer(v3 + 220)))))
-	v5[2] = math.Float32bits(float32(float64(*(*int32)(unsafe.Pointer(v3 + 224)))))
+	target, freeTarget := alloc.New(server.SpellAcceptArg{})
+	defer freeTarget()
+	target.Obj = (*server.Object)(unsafe.Pointer(a2p))
+	target.Pos.X = float32(*(*int32)(unsafe.Pointer(v3 + 220)))
+	target.Pos.Y = float32(*(*int32)(unsafe.Pointer(v3 + 224)))
 	if errCode != 0 {
 		pl := *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v3 + 276))) + 2064))
 		C.g318_inform_msg(C.int(pl), errCode)
 		C.nox_xxx_aud_501960(231, a1p, 0, 0)
 	} else {
-		C.nox_xxx_castSpellByUser_4FDD20(sp, a1p, unsafe.Pointer(&v5[0]))
+		C.nox_xxx_castSpellByUser_4FDD20(sp, a1p, unsafe.Pointer(target))
 	}
 	*(*uint8)(unsafe.Pointer(v3 + 212)) = cnt - 1
 	return 1
@@ -430,11 +436,11 @@ func nox_xxx_spellCastByBook_4FCB80() {
 		v6 := uintptr(v0.spell_ind)
 		v24 := *(*uint32)(unsafe.Add(spBase, 4*v6))
 		if v0.phoneme_ind == 0 {
-			buf, freeBuf := alloc.Make([]byte{}, 2)
-			buf[0] = 112
-			buf[1] = uint8(v24)
+			buf, freeBuf := alloc.New(bytePacket{})
+			buf.Op = 112
+			buf.Value = uint8(v24)
 			pl := *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v4 + 276))) + 2064))
-			C.nox_netlist_addToMsgListCli_40EBC0(C.int(pl), 1, (*C.uchar)(unsafe.Pointer(&buf[0])), 2)
+			C.nox_netlist_addToMsgListCli_40EBC0(C.int(pl), 1, (*C.uchar)(unsafe.Pointer(buf)), 2)
 			freeBuf()
 		}
 		v7 := *(*uint32)(v0.phonemes)
@@ -945,26 +951,23 @@ func nox_xxx_summonStart_500DA0(a1 C.int) C.int {
 			return 1
 		}
 	}
-	v17, free17 := alloc.Make([]byte{}, 16)
+	summon, free17 := alloc.New(summonRecord{})
 	defer free17()
-	if sub_500F40(a1, C.float(math.Float32frombits(uint32(uintptr(unsafe.Pointer(&v17[2])))))) == 0 {
+	if sub_500F40(a1, C.float(math.Float32frombits(uint32(uintptr(unsafe.Pointer(&summon.Position[0])))))) == 0 {
 		return 1
 	}
-	v17[10] = *(*uint8)(unsafe.Pointer(v1 + 124))
+	summon.Direction = *(*uint8)(unsafe.Pointer(v1 + 124))
 	v6 := C.nox_xxx_guideNameByN_427230(v2)
-	*(*uint16)(unsafe.Pointer(&v17[0])) = uint16(C.nox_xxx_getNameId_4E3AA0(v6))
+	summon.TypeID = uint16(C.nox_xxx_getNameId_4E3AA0(v6))
 	cntPtr := memmap.PtrUint16(0x5D4594, 1570276)
 	id := *cntPtr
 	*cntPtr = id + 1
-	*(*uint16)(unsafe.Pointer(&v17[11])) = id
+	summon.ID.set(id)
 	if *cntPtr >= 0xFDE8 {
 		*cntPtr = 0
 	}
-	v17[13] = 0
-	*(*uint32)(unsafe.Pointer(p + 72)) = *(*uint32)(unsafe.Pointer(&v17[0]))
-	*(*uint32)(unsafe.Pointer(p + 76)) = *(*uint32)(unsafe.Pointer(&v17[4]))
-	*(*uint32)(unsafe.Pointer(p + 80)) = *(*uint32)(unsafe.Pointer(&v17[8]))
-	*(*uint16)(unsafe.Pointer(p + 84)) = *(*uint16)(unsafe.Pointer(&v17[12]))
+	summon.Field13 = 0
+	*(*summonRecord)(unsafe.Pointer(p + 72)) = *summon
 	sz := C.nox_xxx_guideGetUnitSize_427460(v2)
 	var v12 C.int
 	switch sz {
@@ -984,10 +987,10 @@ func nox_xxx_summonStart_500DA0(a1 C.int) C.int {
 	}
 	*(*uint32)(unsafe.Pointer(p + 68)) = uint32(v12) + uint32(C.gameFrame())
 	C.nox_xxx_sendSummonStartFX_5236F0(
-		C.short(*(*int16)(unsafe.Pointer(&v17[11]))),
-		(*C.float)(unsafe.Pointer(&v17[2])),
-		C.char(v17[10]),
-		C.short(*(*int16)(unsafe.Pointer(&v17[0]))),
+		C.short(id),
+		(*C.float)(unsafe.Pointer(&summon.Position[0])),
+		C.char(summon.Direction),
+		C.short(summon.TypeID),
 		C.short(v12),
 	)
 	return 0

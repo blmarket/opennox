@@ -43,7 +43,7 @@ func nox_xxx_chest_4EDF00(a1, a2 C.int) {
 	defer freeA1a()
 	v34, freeV34 := alloc.New(C.float4{})
 	defer freeV34()
-	a3, freeA3 := alloc.Make([]C.float2{}, 3)
+	a3, freeA3 := alloc.New([3]C.float2{})
 	defer freeA3()
 
 	v2 := ldU32(p1, 12)

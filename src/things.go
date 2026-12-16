@@ -29,6 +29,11 @@ var (
 	dumpSpells                = os.Getenv("NOX_DUMP_SPELLS") == "true"
 )
 
+func newThingsBuffer() ([]byte, func()) {
+	storage, free := alloc.NewT[[256 * 1024]byte]()
+	return storage[:], free
+}
+
 func getThingName(i int) string {
 	t := noxClient.Things.TypeByInd(i)
 	if t == nil {
@@ -63,7 +68,7 @@ func nox_xxx_loadAllBinFiles_415470() error {
 	if err := nox_xxx_parseSoundSetBin_424170("soundset.bin"); err != nil {
 		return err
 	}
-	buf, freeBuf := alloc.Make([]byte{}, 256*1024)
+	buf, freeBuf := newThingsBuffer()
 	defer freeBuf()
 	if err := noxServer.Modif.Nox_xxx_parseModifierBin_412930("modifier.bin"); err != nil {
 		return fmt.Errorf("failed to load modifiers: %w", err)
@@ -207,7 +212,7 @@ func nox_thing_read_IMAG_one_42F660(f *binfile.MemFile) error {
 
 func (s *Server) nox_read_things_alternative_4E2B60() error {
 	s.Server.FreeObjectTypes()
-	buf, bfree := alloc.Make([]byte{}, 256*1024)
+	buf, bfree := newThingsBuffer()
 	defer bfree()
 	thg, err := openThings()
 	if err != nil {
@@ -294,7 +299,7 @@ func nox_xxx_parseThingBinClient_44C840_read_things() error {
 		return err
 	}
 
-	buf, bfree := alloc.Make([]byte{}, 256*1024)
+	buf, bfree := newThingsBuffer()
 	defer bfree()
 
 	for {

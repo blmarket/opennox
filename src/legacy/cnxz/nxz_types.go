@@ -2,8 +2,13 @@ package cnxz
 
 import "unsafe"
 
-// The codec structures, with the layout of the original C structures. They are allocated in the C
-// heap (alloc.New), and the 32-bit fields keep pointers to C memory, as in C.
+// Keep the original 386 layout while describing each C allocation by its element type.
+type nxzCounts [nxzSymbols]uint16
+type nxzHistory [nxzWindow]byte
+type nxzHashes [nxzWindow / 2]uint16
+type nxzCode struct{ length, bits uint16 }
+type nxzCodes [nxzSymbols]nxzCode
+type nxzSymbolsByCode [nxzSymbols]uint16
 
 type uint32Vec2 struct {
 	v1 uint32
@@ -18,17 +23,17 @@ type uint32Vec3 struct {
 
 // nxzEncTable is the Huffman encoder tables (sub_57DF00), nxz_enc_table_t.
 type nxzEncTable struct {
-	counts    uint32 // 0, 0; uint16_t[274] symbol counts (sub57DD90)
-	countdown uint32 // 1, 4
-	table     uint32 // 2, 8; copy of nxz_table_6
+	counts    *nxzCounts // 0, 0; uint16_t[274] symbol counts (sub57DD90)
+	countdown uint32     // 1, 4
+	table     *nxzCodes  // 2, 8; copy of nxz_table_6
 }
 
 // nxzCompress is the compressor state (nxz_compress_new), nxz_compress_t.
 type nxzCompress struct {
-	window unsafe.Pointer // 0, 0; 0x10000 bytes
-	pos    unsafe.Pointer // 1, 4
-	enc    nxzEncTable    // 2, 8
-	hash   unsafe.Pointer // 5, 20; 0x10000 bytes, uint16_t entries
+	window *nxzHistory // 0, 0; 0x10000 bytes
+	pos    uint32      // 1, 4
+	enc    nxzEncTable // 2, 8
+	hash   *nxzHashes  // 5, 20; 0x10000 bytes, uint16_t entries
 }
 
 // nxzDecLen is nxz_dec_len_t.
@@ -39,14 +44,14 @@ type nxzDecLen struct {
 
 // nxzDecTable is the Huffman decoder tables (sub57E8A0), nxz_dec_table_t.
 type nxzDecTable struct {
-	counts uint32        // 0, 0; uint16_t[274] symbol counts (sub57DD90)
-	lens   [16]nxzDecLen // 1, 4; copy of nxz_table_4
-	table  uint32        // 33, 132; copy of nxz_table_3
+	counts *nxzCounts        // 0, 0; uint16_t[274] symbol counts (sub57DD90)
+	lens   [16]nxzDecLen     // 1, 4; copy of nxz_table_4
+	table  *nxzSymbolsByCode // 33, 132; copy of nxz_table_3
 }
 
 // nxzDecompress is the decompressor state (nxz_decompress_new), nxz_decompress_t.
 type nxzDecompress struct {
-	window  uint32      // 0, 0; 0x10000 bytes
+	window  *nxzHistory // 0, 0; 0x10000 bytes
 	pos     uint32      // 1, 4
 	dec     nxzDecTable // 2, 8
 	bit_buf uint32      // 36, 144

@@ -62,8 +62,9 @@ func sub_461E60(a1 ***C.uint64_t) **C.uint64_t {
 	// Removes the value (of the index at 4) of the cell (at 0) a1 of the inventory, and its item
 	// (deleted) of no values, and the secondary weapon of it (of the flag at 136). Its result is of
 	// the cell for the flag.
-	cell := ldPtr(unsafe.Pointer(a1), 0)
-	for v2 := int(int32(ldU32(unsafe.Pointer(a1), 4))); v2 < int(ldU8(cell, 140))-1; {
+	selection := (*inventorySelection)(unsafe.Pointer(a1))
+	cell := selection.Cell
+	for v2 := int(selection.Index); v2 < int(ldU8(cell, 140))-1; {
 		v2++
 		stU32(cell, 4*v2, ldU32(cell, 4*v2+4))
 	}

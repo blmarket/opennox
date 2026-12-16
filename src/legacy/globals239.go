@@ -24,14 +24,14 @@ func sub_499490(a1 C.int, a2 *C.uint16_t, a3, a4 C.int, a5, a6 C.char) {
 	// of the point at 0 of a2 (at 432 and 434), of a5 (at 443), of a random byte of 3 to 10 (at
 	// 444), and of a6 (at 445 and 446).
 	const file = "C:\\NoxPost\\src\\client\\Draw\\Fx.c"
-	p := unsafe.Pointer(a2)
-	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(a3+C.int(ldU16(p, 4))), int(a4+C.int(ldU16(p, 6))))
+	p := (*orbEndpoints)(unsafe.Pointer(a2))
+	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(a3+C.int(p.X)), int(a4+C.int(p.Y)))
 	if dr == nil {
 		return
 	}
 	q := unsafe.Pointer(dr)
-	stU16(q, 432, ldU16(p, 0))
-	stU16(q, 434, ldU16(p, 2))
+	stU16(q, 432, p.TargetX)
+	stU16(q, 434, p.TargetY)
 	stU8(q, 443, uint8(a5))
 	stU8(q, 444, uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), 138)))
 	stU8(q, 446, uint8(a6))

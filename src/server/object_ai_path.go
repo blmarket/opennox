@@ -162,7 +162,8 @@ func (s *serverAIPaths) appendWorkPath(path []types.Pointf, ind int) int {
 func (s *serverAIPaths) Init(srv *Server) {
 	s.s = srv
 	s.allocVisit = alloc.NewClassT("VisitNodes", AIVisitNode{}, 1024)
-	s.points, _ = alloc.Make([]types.Pointf{}, 1024)
+	pointsStorage, _ := alloc.NewT[[1024]types.Pointf]()
+	s.points = pointsStorage[:]
 	s.lastFrame = 0
 }
 func (s *serverAIPaths) Sub_50B500() {

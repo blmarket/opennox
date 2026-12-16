@@ -74,7 +74,7 @@ func sub_510320(a1 C.int, a2 *C.nox_trade_session_t) {
 func nox_xxx_journalEntryAdd_427490(a1p *nox_playerInfo, a2 *C.char, a3 C.short) *C.nox_playerInfo_journal {
 	// Adds the entry a2 (of up to 63 bytes, of the flags a3) first in the journal (at 3644) of the
 	// player a1. Its result is the entry, or nil.
-	q := (*C.nox_playerInfo_journal)(C.calloc(1, C.sizeof_nox_playerInfo_journal))
+	q := nativeAlloc[C.nox_playerInfo_journal]()
 	if q == nil {
 		return nil
 	}

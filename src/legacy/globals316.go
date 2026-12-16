@@ -58,8 +58,10 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_484C00
@@ -282,7 +284,7 @@ func sub_4873C0(a3 C.int) C.int {
 		head := p + 200
 		for v12 := uintptr(*(*uint32)(unsafe.Pointer(head))); v12 != head; {
 			v13 := uintptr(*(*uint32)(unsafe.Pointer(v12)))
-			if (*(*uint8)(unsafe.Pointer(v12+124))&1) != 0 && *(*uint32)(unsafe.Pointer(v12+288)) != 0 {
+			if (*(*uint8)(unsafe.Pointer(v12 + 124))&1) != 0 && *(*uint32)(unsafe.Pointer(v12 + 288)) != 0 {
 				C.sub_486520(unsafe.Pointer(v12 + 16))
 				hit := v17 != 0 || C.sub_486550(unsafe.Pointer(v12+16)) != 0
 				if !hit {
@@ -472,11 +474,11 @@ func nox_xxx_wndEditDrawNoImage_488160(a1 C.int, a2 C.int) C.int {
 	v21 := int32(*(*uint32)(unsafe.Pointer(p1 + 8)))
 	font := unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(p2 + 200))))
 	v29 := int32(C.nox_xxx_guiFontHeightMB_43F320(font))
-	v7 := int32(yTop) + int32(*(*uint32)(unsafe.Pointer(p1+12)))/2 - v29/2
-	if ((*(*uint32)(unsafe.Pointer(p1+4)) >> 13) & 1) == 1 {
+	v7 := int32(yTop) + int32(*(*uint32)(unsafe.Pointer(p1 + 12)))/2 - v29/2
+	if ((*(*uint32)(unsafe.Pointer(p1 + 4)) >> 13) & 1) == 1 {
 		C.nox_draw_enableTextSmoothing_43F670(1)
 	}
-	if ((*(*uint32)(unsafe.Pointer(p1+4)) >> 3) & 1) != 0 {
+	if ((*(*uint32)(unsafe.Pointer(p1 + 4)) >> 3) & 1) != 0 {
 		if (*(*uint8)(unsafe.Pointer(p2)) & 2) != 0 {
 			v25c = *(*uint32)(unsafe.Pointer(p2 + 36))
 		}
@@ -492,11 +494,11 @@ func nox_xxx_wndEditDrawNoImage_488160(a1 C.int, a2 C.int) C.int {
 	}
 	if v9 := int32(v23.field_1042); v9 > 0 && v21 > v9 {
 		v21 = v9
-		v4 = int32(xLeft) + int32(*(*uint32)(unsafe.Pointer(p1+8))) - v9
+		v4 = int32(xLeft) + int32(*(*uint32)(unsafe.Pointer(p1 + 8))) - v9
 	}
 	if v30 != 0x80000000 {
 		C.nox_client_drawSetColor_434460(C.int(v30))
-		C.nox_client_drawRectFilledOpaque_49CE30(C.int(v4+1), C.int(yTop)+1, C.int(v21-2), C.int(*(*uint32)(unsafe.Pointer(p1+12)))-2)
+		C.nox_client_drawRectFilledOpaque_49CE30(C.int(v4+1), C.int(yTop)+1, C.int(v21-2), C.int(*(*uint32)(unsafe.Pointer(p1 + 12)))-2)
 	}
 	if v25c != 0x80000000 {
 		C.nox_client_drawSetColor_434460(C.int(v25c))
@@ -516,7 +518,7 @@ func nox_xxx_wndEditDrawNoImage_488160(a1 C.int, a2 C.int) C.int {
 		C.nox_xxx_drawGetStringSize_43F840(font, &v31[0], &v22, nil, 0)
 		C.nox_xxx_drawGetStringSize_43F840(font, &v23.ime_text[0], &v24, nil, 0)
 		off := 0
-		if ((*(*uint32)(unsafe.Pointer(p1+4))>>14)&1) == 1 && int32(v24)+int32(v22) > 0 && v21 >= 10 && int32(v24)+int32(v22)+10 > v21 {
+		if ((*(*uint32)(unsafe.Pointer(p1 + 4))>>14)&1) == 1 && int32(v24)+int32(v22) > 0 && v21 >= 10 && int32(v24)+int32(v22)+10 > v21 {
 			for int32(v24)+int32(v22)+10 > v21 {
 				off++
 				C.nox_xxx_drawGetStringSize_43F840(font, &v31[off], &v22, nil, 0)
@@ -547,8 +549,8 @@ func nox_xxx_wndEditDrawNoImage_488160(a1 C.int, a2 C.int) C.int {
 
 //export nox_gui_newEntryField_488500
 func nox_gui_newEntryField_488500(a1p *C.nox_window, a2 C.int, a3 C.int, a4 C.int, a5 C.int, a6 C.int, a7 C.int, a8 *C.nox_entryField_data) *C.nox_window {
-	p7 := uintptr(uint32(a7))
-	if (*(*uint8)(unsafe.Pointer(p7 + 8)) & 0x80) == 0 {
+	draw := asWindowDataP(intPtr(a7))
+	if (draw.Style & 0x80) == 0 {
 		return nil
 	}
 	v8 := C.nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(C.g316_fn_488710()))
@@ -556,10 +558,10 @@ func nox_gui_newEntryField_488500(a1p *C.nox_window, a2 C.int, a3 C.int, a4 C.in
 	if v8 == nil {
 		return nil
 	}
-	if *(*uint32)(unsafe.Pointer(p7 + 16)) == 0 {
-		*(*uint32)(unsafe.Pointer(p7 + 16)) = uint32(uintptr(unsafe.Pointer(v8)))
+	if draw.Window == nil {
+		draw.Window = (*gui.Window)(unsafe.Pointer(v8))
 	}
-	C.nox_gui_windowCopyDrawData_46AF80(v8, unsafe.Pointer(p7))
+	C.nox_gui_windowCopyDrawData_46AF80(v8, draw.C())
 	C.memset(unsafe.Pointer(&a8.text[0]), 0, 0x100)
 	C.memset(unsafe.Pointer(&a8.ime_text[0]), 0, 0x100)
 	a8.text_len = C.uint16_t(C.nox_wcslen(&a8.text[0]))
@@ -568,7 +570,7 @@ func nox_gui_newEntryField_488500(a1p *C.nox_window, a2 C.int, a3 C.int, a4 C.in
 	if a8.max_len >= 256 {
 		a8.max_len = 256
 	}
-	v10 := (*C.nox_entryField_data)(C.calloc(1, C.sizeof_nox_entryField_data))
+	v10 := nativeAlloc[C.nox_entryField_data]()
 	C.memcpy(unsafe.Pointer(v10), unsafe.Pointer(a8), C.sizeof_nox_entryField_data)
 	*(*uint32)(unsafe.Add(unsafe.Pointer(v8), 32)) = uint32(uintptr(unsafe.Pointer(v10)))
 	lang := C.nox_strman_get_lang_code()
@@ -576,28 +578,12 @@ func nox_gui_newEntryField_488500(a1p *C.nox_window, a2 C.int, a3 C.int, a4 C.in
 		v10.field_1048 = nil
 		return v8
 	}
-	v14, free14 := alloc.Make([]byte{}, 56)
-	defer free14()
-	v15, free15 := alloc.Make([]byte{}, 332)
-	defer free15()
-	p14 := uintptr(unsafe.Pointer(&v14[0]))
-	p15 := uintptr(unsafe.Pointer(&v15[0]))
-	*(*uint32)(unsafe.Pointer(p15 + 24)) = 0
-	c68 := *(*uint32)(unsafe.Pointer(p7 + 68))
-	*(*uint32)(unsafe.Pointer(p15 + 28)) = c68
-	*(*uint32)(unsafe.Pointer(p15 + 36)) = 0x80000000
-	*(*uint32)(unsafe.Pointer(p15 + 52)) = 0x80000000
-	*(*uint32)(unsafe.Pointer(p15 + 68)) = c68
-	*(*uint32)(unsafe.Pointer(p14 + 8)) = 1
-	*(*uint32)(unsafe.Pointer(p14 + 12)) = 1
-	*(*uint32)(unsafe.Pointer(p15 + 48)) = 0
-	*(*uint16)(unsafe.Pointer(p14 + 2)) = 0x0a
-	*(*uint16)(unsafe.Pointer(p14 + 0)) = 0x80
-	*(*uint32)(unsafe.Pointer(p14 + 4)) = 0
-	*(*uint32)(unsafe.Pointer(p14 + 16)) = 0
-	*(*uint16)(unsafe.Pointer(p15 + 72)) = 0
-	*(*uint32)(unsafe.Pointer(p15 + 8)) = 288
-	v12 := C.nox_gui_newScrollListBox_4A4310(nil, 17584, 0, a6, 110, 119, C.int(p15), (*C.nox_scrollListBox_data)(unsafe.Pointer(p14)))
+	opts, freeOpts := alloc.New(gui.ScrollListBoxData{})
+	defer freeOpts()
+	list, freeList := alloc.New(gui.WindowData{})
+	defer freeList()
+	*list, *opts = entryListData(draw.TextColorVal)
+	v12 := C.nox_gui_newScrollListBox_4A4310(nil, 17584, 0, a6, 110, 119, C.int(uintptr(list.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(opts)))
 	v10.field_1048 = v12
 	if v12 != nil {
 		C.nox_xxx_wndClearFlag_46AD80(C.int(uintptr(unsafe.Pointer(v12))), 128)
@@ -664,12 +650,12 @@ func nox_xxx_wndEditDrawWithImage_488870(a1 C.int, a2 C.int) C.int {
 	v3 := int32(*(*uint32)(unsafe.Pointer(p1 + 8)))
 	font := unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(p2 + 200))))
 	v23 := int32(C.nox_xxx_guiFontHeightMB_43F320(font))
-	v6 := v21 + int32(*(*uint32)(unsafe.Pointer(p1+12)))/2 - v23/2
-	if ((*(*uint32)(unsafe.Pointer(p1+4)) >> 13) & 1) == 1 {
+	v6 := v21 + int32(*(*uint32)(unsafe.Pointer(p1 + 12)))/2 - v23/2
+	if ((*(*uint32)(unsafe.Pointer(p1 + 4)) >> 13) & 1) == 1 {
 		C.nox_draw_enableTextSmoothing_43F670(1)
 	}
 	var img uint32
-	if ((*(*uint32)(unsafe.Pointer(p1+4)) >> 3) & 1) != 0 {
+	if ((*(*uint32)(unsafe.Pointer(p1 + 4)) >> 3) & 1) != 0 {
 		img = *(*uint32)(unsafe.Pointer(p2 + 24))
 	} else {
 		img = *(*uint32)(unsafe.Pointer(p2 + 48))
@@ -699,7 +685,7 @@ func nox_xxx_wndEditDrawWithImage_488870(a1 C.int, a2 C.int) C.int {
 		C.nox_xxx_drawGetStringSize_43F840(font, &v24[0], &v17, nil, 0)
 		C.nox_xxx_drawGetStringSize_43F840(font, &v22.ime_text[0], &v19, nil, 0)
 		off := 0
-		if ((*(*uint32)(unsafe.Pointer(p1+4))>>14)&1) == 1 && int32(v17)+int32(v19) > 0 && int32(v17)+int32(v19)+10 > v3 {
+		if ((*(*uint32)(unsafe.Pointer(p1 + 4))>>14)&1) == 1 && int32(v17)+int32(v19) > 0 && int32(v17)+int32(v19)+10 > v3 {
 			for int32(v19)+int32(v17)+10 > v3 {
 				off++
 				C.nox_xxx_drawGetStringSize_43F840(font, &v24[off], &v17, nil, 0)
@@ -785,59 +771,53 @@ func sub_489870() C.int {
 
 //export nox_xxx_checkSomeFlagsOnJoin_4899C0
 func nox_xxx_checkSomeFlagsOnJoin_4899C0(srv *C.nox_gui_server_ent_t) C.int {
-	p := uintptr(unsafe.Pointer(srv))
+	entry := (*Nox_gui_server_ent_t)(unsafe.Pointer(srv))
 	v3 := *memmap.PtrUint32(0x5D4594, 1193372)
 	if v3 == 0 {
 		return 1
 	}
 	f := (*[11]uint32)(memmap.PtrOff(0x5D4594, 1193388))
 	if v3 == 1 {
-		v12 := *(*uint8)(unsafe.Pointer(p + 100))
+		v12 := entry.StatusVal
 		if (v12&0x10) != 0 || (v12&0x20) != 0 {
 			return 0
 		}
-		if *(*uint32)(unsafe.Pointer(p + 48)) == uint32(C.NOX_CLIENT_VERS_CODE) {
+		if entry.VersionVal == uint32(C.NOX_CLIENT_VERS_CODE) {
 			return 1
 		}
 		return 0
 	}
 	if v3 == 2 {
 		if f[0] != 0 {
-			v7 := *(*uint32)(unsafe.Pointer(p + 96))
+			v7 := uint32(entry.PingVal)
 			if v7 > f[4] && v7 != 9999 {
 				return 0
 			}
 		}
-		if f[1] != 0 && (*(*uint8)(unsafe.Pointer(p+100))&0x10) != 0 {
+		if f[1] != 0 && (entry.StatusVal&0x10) != 0 {
 			return 0
 		}
-		if f[2] != 0 && (*(*uint8)(unsafe.Pointer(p+100))&0x20) != 0 {
+		if f[2] != 0 && (entry.StatusVal&0x20) != 0 {
 			return 0
 		}
-		v9 := *(*int8)(unsafe.Pointer(p + 102))
+		v9 := int8(entry.Field_25_2)
 		if v9 < 0 && f[3] > uint32(v9&0x7F) {
 			return 0
 		}
 		if f[5] != 0 {
-			var v13 [15]uint32
-			C.strcpy((*C.char)(unsafe.Pointer(&v13[0])), (*C.char)(unsafe.Pointer(p+111)))
-			C.sub_57A1E0((*C.int)(unsafe.Pointer(&v13[0])), nil, nil, 5, C.short(*(*uint16)(unsafe.Pointer(p + 163))))
-			for i := uintptr(0); i < 5; i++ {
-				if v13[6+i] != *(*uint32)(unsafe.Pointer(p + 135 + 4*i)) {
+			var rules server.Settings2
+			C.strcpy((*C.char)(unsafe.Pointer(&rules.Field0[0])), &srv.map_name[0])
+			C.sub_57A1E0((*C.int)(unsafe.Pointer(&rules)), nil, nil, 5, C.short(entry.Flags()))
+			for i, mask := range rules.Field24.Vals {
+				if mask != entry.spellMask(i) {
 					return 0
 				}
 			}
-			b11 := (*[4]uint8)(unsafe.Pointer(&v13[11]))
-			for i := uintptr(0); i < 4; i++ {
-				if b11[i] != *(*uint8)(unsafe.Pointer(p + 155 + i)) {
-					return 0
-				}
-			}
-			if v13[12] != *(*uint32)(unsafe.Pointer(p + 159)) {
+			if rules.Field44 != entry.Field_38_3 || rules.Field48 != entry.armorMask() {
 				return 0
 			}
 		}
-		if f[10] != 0 && *(*uint32)(unsafe.Pointer(p+48)) != uint32(C.NOX_CLIENT_VERS_CODE) {
+		if f[10] != 0 && entry.VersionVal != uint32(C.NOX_CLIENT_VERS_CODE) {
 			return 0
 		}
 	}
@@ -955,4 +935,8 @@ func sub_489FB0() C.int {
 
 func g316_swprintf_d(dst *C.wchar2_t, v C.int) {
 	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
+}
+
+func entryListData(color uint32) (gui.WindowData, gui.ScrollListBoxData) {
+	return gui.WindowData{Style: gui.StyleScrollListBox | gui.StyleMouseTrack, EnColorVal: color, TextColorVal: color, HlColorVal: 0x80000000, SelColorVal: 0x80000000}, gui.ScrollListBoxData{Count: 128, Line_height: 10, Field_2: 1, Field_3: 1}
 }

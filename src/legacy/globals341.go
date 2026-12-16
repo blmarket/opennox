@@ -32,6 +32,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_collideExit_4E9090
@@ -238,10 +239,10 @@ func nox_xxx_spellFlyCollide_4E9500(a1, a2 C.int, a3 *C.float) {
 		}
 	}
 	if ldU32(v5, 4) == uint32(a2) {
-		v12, freeV12 := alloc.Make([]C.int{}, 3)
+		v12, freeV12 := alloc.New(server.SpellAcceptArg{})
 		defer freeV12()
-		v12[0] = a2
-		C.nox_xxx_spellAccept_4FD400(C.int(ldU32(v5, 12)), (*C.nox_object_t)(ldPtr(v5, 8)), (*C.nox_object_t)(ldPtr(v5, 0)), (*C.nox_object_t)(p1), unsafe.Pointer(&v12[0]), C.int(ldU32(v5, 16)))
+		v12.Obj = (*server.Object)(intPtr(a2))
+		C.nox_xxx_spellAccept_4FD400(C.int(ldU32(v5, 12)), (*C.nox_object_t)(ldPtr(v5, 8)), (*C.nox_object_t)(ldPtr(v5, 0)), (*C.nox_object_t)(p1), unsafe.Pointer(v12), C.int(ldU32(v5, 16)))
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 	} else {
 		C.nox_xxx_projectileReflect_4E0A70(a1, a2)

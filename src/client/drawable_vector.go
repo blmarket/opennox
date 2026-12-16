@@ -72,3 +72,9 @@ type AnimateDrawData struct {
 	_        [2]byte                // 2, 10
 	Kind     AnimKind               // 3, 12
 }
+
+// AnimateStateDrawData holds the three vectors selected by drawable state flags.
+type AnimateStateDrawData struct {
+	Size   uint32
+	States [3]AnimationVector
+}

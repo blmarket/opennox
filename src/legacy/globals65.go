@@ -35,8 +35,8 @@ func sub_4D0D70() C.int {
 
 //export nox_xxx_mapWall_426A80
 func nox_xxx_mapWall_426A80(a1 *C.int) {
-	*memmap.PtrUint32(0x5D4594, 739980) = ldU32(unsafe.Pointer(a1), 0)
-	*memmap.PtrUint32(0x5D4594, 739984) = ldU32(unsafe.Pointer(a1), 4)
+	*memmap.PtrUint32(0x5D4594, 739980) = (*mapPoint)(unsafe.Pointer(a1)).X
+	*memmap.PtrUint32(0x5D4594, 739984) = (*mapPoint)(unsafe.Pointer(a1)).Y
 }
 
 //export nox_xxx_clientStoreLastButton_45DAD0

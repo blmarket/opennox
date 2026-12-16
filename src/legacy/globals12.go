@@ -52,7 +52,7 @@ func sub_488BA0() C.int {
 
 //export sub_488B60
 func sub_488B60() C.int {
-	C.dword_5d4594_1193348 = C.uint32_t(uintptr(C.calloc(1, 4)))
+	C.dword_5d4594_1193348 = C.uint32_t(uintptr(unsafe.Pointer(nativeAlloc[uint32]())))
 	return 1
 }
 
@@ -80,7 +80,7 @@ func sub_446490(a1 C.int) unsafe.Pointer {
 
 //export sub_420C40
 func sub_420C40(a1, a2 C.int) *C.nox_polygon_point_remap_t {
-	p := (*C.nox_polygon_point_remap_t)(C.calloc(1, C.sizeof_nox_polygon_point_remap_t))
+	p := nativeAlloc[C.nox_polygon_point_remap_t]()
 	if p != nil {
 		p.ind = C.uint32_t(a1)
 		p.file_ind = C.uint32_t(a2)
@@ -200,7 +200,7 @@ func sub_500790(lpMem unsafe.Pointer) {
 
 //export sub_504290
 func sub_504290(a1, a2 C.char) *C.uint32_t {
-	p := (*C.nox_dblLinkedList)(C.calloc(1, C.sizeof_nox_dblLinkedList))
+	p := nativeAlloc[C.nox_dblLinkedList]()
 	if p == nil {
 		return nil
 	}
@@ -210,7 +210,7 @@ func sub_504290(a1, a2 C.char) *C.uint32_t {
 		(*C.nox_dblLinkedList)(C.dword_5d4594_1599532).prev = unsafe.Pointer(p)
 	}
 	C.dword_5d4594_1599532 = unsafe.Pointer(p)
-	w := (*C.nox_wall_t)(C.calloc(1, C.sizeof_nox_wall_t))
+	w := nativeAlloc[C.nox_wall_t]()
 	p.value = unsafe.Pointer(w)
 	w.x = C.uint8_t(a1)
 	w.y = C.uint8_t(a2)
@@ -219,7 +219,7 @@ func sub_504290(a1, a2 C.char) *C.uint32_t {
 
 //export nox_xxx_unitAddToList_5048A0
 func nox_xxx_unitAddToList_5048A0(a1 C.int) *C.uint32_t {
-	p := (*C.nox_dblLinkedList)(C.calloc(1, C.sizeof_nox_dblLinkedList))
+	p := nativeAlloc[C.nox_dblLinkedList]()
 	if p == nil {
 		return nil
 	}
@@ -247,7 +247,7 @@ func journalQuestSet(a1 *C.char, a2 C.int, typ C.uint32_t) *C.char {
 		(*C.nox_journalQuest_t)(unsafe.Pointer(res)).value = C.uint32_t(a2)
 		return res
 	}
-	q := (*C.nox_journalQuest_t)(C.calloc(1, C.sizeof_nox_journalQuest_t))
+	q := nativeAlloc[C.nox_journalQuest_t]()
 	if q == nil {
 		return nil
 	}

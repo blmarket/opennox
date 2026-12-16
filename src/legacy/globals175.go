@@ -13,7 +13,7 @@ import "unsafe"
 
 // newPacketField allocates a field of zeroes, or none.
 func newPacketField() *C.nox_packet_field_t {
-	return (*C.nox_packet_field_t)(C.calloc(1, C.size_t(unsafe.Sizeof(C.nox_packet_field_t{}))))
+	return nativeAlloc[C.nox_packet_field_t]()
 }
 
 //export sub_42BCE0

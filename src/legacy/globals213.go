@@ -8,8 +8,6 @@ extern uint32_t dword_5d4594_1599596;
 */
 import "C"
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -60,8 +58,7 @@ func sub_502E10(a1 C.int) *C.FILE {
 	if C.nox_file_8 == nil || a1 < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
 		return nil
 	}
-	p := (*C.nox_mapgen_prefabIndex_t)(unsafe.Add(unsafe.Pointer(uintptr(C.dword_5d4594_1599576)),
-		int(a1)*int(unsafe.Sizeof(C.nox_mapgen_prefabIndex_t{}))))
+	p := &prefabEntries()[a1]
 	// The offset of 32 bits unsigned, as a long (of 32 bits, signed).
 	nox_fs_fseek(C.nox_file_8, C.long(p.fileOffset), seekSet)
 	return C.nox_file_8

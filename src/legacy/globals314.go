@@ -735,19 +735,15 @@ func nox_xxx_guiDialog_479B00(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.int {
 		C.nox_xxx_playDialogFile_44D900((*C.uchar)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1115312)))), 100)
 	case 3908:
 		*memmap.PtrUint8(0x5D4594, 1123516) = 1
-		buf, freeBuf := alloc.Make([]byte{}, 4)
-		buf[0] = byte(720 & 0xFF)
-		buf[1] = byte(720 >> 8)
-		buf[2] = 1
-		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uint8_t)(unsafe.Pointer(&buf[0])), 3)
+		pkt, freeBuf := alloc.New(choicePacket{})
+		*pkt = choicePacket{Op: 0xd0, Action: 2, Choice: 1}
+		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uint8_t)(unsafe.Pointer(pkt)), 3)
 		freeBuf()
 	case 3909:
 		*memmap.PtrUint8(0x5D4594, 1123516) = 2
-		buf, freeBuf := alloc.Make([]byte{}, 4)
-		buf[0] = byte(720 & 0xFF)
-		buf[1] = byte(720 >> 8)
-		buf[2] = 2
-		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uint8_t)(unsafe.Pointer(&buf[0])), 3)
+		pkt, freeBuf := alloc.New(choicePacket{})
+		*pkt = choicePacket{Op: 0xd0, Action: 2, Choice: 2}
+		C.nox_netlist_addToMsgListCli_40EBC0(31, 0, (*C.uint8_t)(unsafe.Pointer(pkt)), 3)
 		freeBuf()
 	}
 	return 0

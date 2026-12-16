@@ -126,19 +126,19 @@ func nox_client_xxx_switchChatMap_43B510() {
 	C.nox_client_gui_set_flag_815132(0)
 	C.nox_xxx_setGameFlags_40A4D0(5)
 	C.nox_xxx_setMouseBounds_430A70(0, C.nox_win_width-1, 0, C.nox_win_height-1)
-	v6p, freeV6 := alloc.Malloc(4)
+	v6p, freeV6 := alloc.New(uint32(0))
 	defer freeV6()
-	*(*uint32)(v6p) = *memmap.PtrUint32(0x5D4594, 814916)
-	v7, freeV7 := alloc.Malloc(80)
+	*v6p = *memmap.PtrUint32(0x5D4594, 814916)
+	v7, freeV7 := alloc.New([80]byte{})
 	defer freeV7()
-	C.strcpy((*C.char)(v7), C.nox_client_getChatMap_49FF40((*C.short)(v6p)))
-	if C.strchr((*C.char)(v7), '.') == nil {
-		C.sub_409B50((*C.char)(v7))
-		v2 := uintptr(v7) + uintptr(C.strlen((*C.char)(v7)))
-		wr284U32(v2, 0, *memmap.PtrUint32(0x587000, 90856))
-		wr284U8(v2, 4, 0)
+	C.strcpy((*C.char)(unsafe.Pointer(&v7[0])), C.nox_client_getChatMap_49FF40((*C.short)(unsafe.Pointer(v6p))))
+	if C.strchr((*C.char)(unsafe.Pointer(&v7[0])), '.') == nil {
+		C.sub_409B50((*C.char)(unsafe.Pointer(&v7[0])))
+		suffix := C.strlen((*C.char)(unsafe.Pointer(&v7[0])))
+		copy(v7[suffix:], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, 90856)), 4))
+		v7[suffix+4] = 0
 		if !bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_REPLAY_READ)) {
-			C.nox_xxx_gameSetMapPath_409D70((*C.char)(v7))
+			C.nox_xxx_gameSetMapPath_409D70((*C.char)(unsafe.Pointer(&v7[0])))
 		}
 		C.nox_common_gameFlags_unset_40A540(55280)
 		C.nox_xxx_setGameFlags_40A4D0(128)
@@ -295,17 +295,14 @@ func sub_4417E0(a1 *C.wchar2_t, a2 *C.char) {
 	if a2 == nil {
 		return
 	}
-	v4, freeV4 := alloc.Malloc(64)
+	v4, freeV4 := alloc.New([64]byte{})
 	defer freeV4()
-	v5, freeV5 := alloc.Malloc(128)
+	v5, freeV5 := alloc.New([64]uint16{})
 	defer freeV5()
-	C.strcpy((*C.char)(v4), a2)
-	v2 := *memmap.PtrUint8(0x587000, 103296)
-	v3 := uintptr(v4) + uintptr(C.strlen((*C.char)(v4)))
-	wr284U32(v3, 0, *memmap.PtrUint32(0x587000, 103292))
-	wr284U8(v3, 4, v2)
-	nox_go_swprintf_4417E0_284((*C.wchar2_t)(v5), (*C.char)(v4))
-	C.nox_wcscat(a1, (*C.wchar2_t)(v5))
+	C.strcpy((*C.char)(unsafe.Pointer(&v4[0])), a2)
+	copy(v4[C.strlen((*C.char)(unsafe.Pointer(&v4[0]))):], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, 103292)), 5))
+	nox_go_swprintf_4417E0_284((*C.wchar2_t)(unsafe.Pointer(&v5[0])), (*C.char)(unsafe.Pointer(&v4[0])))
+	C.nox_wcscat(a1, (*C.wchar2_t)(unsafe.Pointer(&v5[0])))
 }
 
 //export nox_xxx_drawMessageLines_445530
@@ -382,10 +379,10 @@ func sub_4466C0(a1, a2, a3, a4 C.int) C.int {
 func nox_xxx_motdAddSomeTextMB_446730(a1 *C.uint8_t) *C.uint8_t {
 	result := a1
 	if *a1 != 0 {
-		v2, freeV2 := alloc.Malloc(512)
+		v2, freeV2 := alloc.New([256]uint16{})
 		defer freeV2()
-		nox_go_swprintf_S_284((*C.wchar2_t)(v2), a1)
-		r := C.nox_go_window_call_94_284(C.int(C.dword_5d4594_826032), 16397, C.int(uintptr(v2)), -1)
+		nox_go_swprintf_S_284((*C.wchar2_t)(unsafe.Pointer(&v2[0])), a1)
+		r := C.nox_go_window_call_94_284(C.int(C.dword_5d4594_826032), 16397, C.int(uintptr(unsafe.Pointer(v2))), -1)
 		result = (*C.uint8_t)(unsafe.Pointer(uintptr(uint32(r))))
 	}
 	return result
@@ -409,23 +406,23 @@ func nox_xxx_motd_4467F0() {
 				}
 				wr284U32(uintptr(C.dword_5d4594_826028), 4, rd284U32(uintptr(C.dword_5d4594_826028), 4)|8)
 				wr284U32(uintptr(C.dword_5d4594_826032), 4, rd284U32(uintptr(C.dword_5d4594_826032), 4)|8)
-				v4, freeV4 := alloc.Malloc(256)
+				v4, freeV4 := alloc.New([256]byte{})
 				defer freeV4()
 				v2 := (*C.char)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 826060))))
 				if v2 != nil {
 					for {
-						v2 = C.sub_4466F0(v2, (*C.uint8_t)(v4))
+						v2 = C.sub_4466F0(v2, (*C.uint8_t)(unsafe.Pointer(&v4[0])))
 						if v2 == nil {
 							break
 						}
-						if *(*byte)(v4) == 0 {
-							*(*byte)(v4) = ' '
-							*(*byte)(unsafe.Add(v4, 1)) = 0
+						if v4[0] == 0 {
+							v4[0] = ' '
+							v4[1] = 0
 						}
-						nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(v4))
+						nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(unsafe.Pointer(&v4[0])))
 					}
-					if *(*byte)(v4) != 0 {
-						nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(v4))
+					if v4[0] != 0 {
+						nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(unsafe.Pointer(&v4[0])))
 					}
 				}
 				v3 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_826028))), 4202)
@@ -654,19 +651,17 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			v61 = uintptr(unsafe.Pointer(C.nox_server_getObjectFromNetCode_4ECCB0(v60)))
 		}
 		if v61 != 0 {
-			v88, freeV88 := alloc.Malloc(4)
+			request, freeV88 := alloc.New(guideRequest{})
 			defer freeV88()
-			v88p := uintptr(v88)
-			wr284U8(v88p, 0, 0xE2)
-			wr284U16(v88p, 1, uint16(C.nox_xxx_netGetUnitCodeServ_578AC0((*C.nox_object_t)(unsafe.Pointer(v61)))))
+			request.setUnit(uint16(C.nox_xxx_netGetUnitCodeServ_578AC0((*C.nox_object_t)(unsafe.Pointer(v61)))))
 			v62 := rd284U8(dp, 3)
 			f736 := uintptr(rd284U32(v61, 736))
 			if v62 == 2 {
-				wr284U8(v88p, 3, uint8(C.nox_xxx_guide_427010((*C.char)(unsafe.Pointer(f736)))))
+				request.Kind = uint8(C.nox_xxx_guide_427010((*C.char)(unsafe.Pointer(f736))))
 			} else {
-				wr284U8(v88p, 3, rd284U8(f736, 0))
+				request.Kind = rd284U8(f736, 0)
 			}
-			C.nox_xxx_netSendPacket0_4E5420(C.int(rd284U8(uintptr(rd284U32(v85, 276)), 2064)), v88, 4, 0, 1)
+			C.nox_xxx_netSendPacket0_4E5420(C.int(rd284U8(uintptr(rd284U32(v85, 276)), 2064)), unsafe.Pointer(request), 4, 0, 1)
 		}
 		return 4
 	case 0xEE: // MSG_VOTE
@@ -846,9 +841,11 @@ func nox_xxx_bookShowMB_45AD70(a1 C.int) {
 func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 	var v65, v68, v70 C.int
 	var v66, v67 C.uint
-	wcsBuf, freeWcs := alloc.Malloc(8)
+	height, freeHeight := alloc.New(C.int(0))
+	defer freeHeight()
+	wcsBuf, freeWcs := alloc.New([4]C.wchar2_t{})
 	defer freeWcs()
-	v71, freeV71 := alloc.Malloc(512)
+	v71, freeV71 := alloc.New([256]uint16{})
 	defer freeV71()
 
 	C.nox_gui_getWindowOffs_46AA20((*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1)))), &v66, &v67)
@@ -871,7 +868,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 	} else if C.nox_xxx_aNox_cfg_0_587000_132132 != 0 {
 		v4 := int32(C.dword_5d4594_1046936)
 		perCol := int32(141/uint32(C.dword_5d4594_1046656)) - 1
-		*(*uint32)(wcsBuf) = uint32(perCol)
+		*height = C.int(perCol)
 		if C.dword_5d4594_1046936 == 0 {
 			C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046944))), 1)
 			v4 = int32(C.dword_5d4594_1046936)
@@ -924,7 +921,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 	} else if C.dword_5d4594_1046868 == 1 {
 		v14 := int32(v67) + 51
 		v15 := loadStr284("Size", `C:\NoxPost\src\Client\Gui\guibook.c`, 978)
-		nox_go_swprintf_s_space_284((*C.wchar2_t)(v71), v15)
+		nox_go_swprintf_s_space_284((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v15)
 		curID := *memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))
 		v16 := int32(C.nox_xxx_guideGetUnitSize_427460(C.int(curID))) - 1
 		var v18, v20 int32
@@ -934,29 +931,29 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 				if v17 == 2 {
 					v18 = 76
 					v19 := loadStr284("Large", `C:\NoxPost\src\Client\Gui\guibook.c`, 995)
-					C.nox_wcscat((*C.wchar2_t)(v71), v19)
+					C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v19)
 					v20 = 0
 				} else {
-					v18 = int32(*(*uint32)(wcsBuf))
-					v20 = int32(*(*uint32)(wcsBuf))
+					v18 = int32(*height)
+					v20 = int32(*height)
 				}
 			} else {
 				v18 = 38
 				v21 := loadStr284("Medium", `C:\NoxPost\src\Client\Gui\guibook.c`, 989)
-				C.nox_wcscat((*C.wchar2_t)(v71), v21)
+				C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v21)
 				v20 = 0
 			}
 		} else {
 			v18 = 38
 			v22 := loadStr284("Small", `C:\NoxPost\src\Client\Gui\guibook.c`, 983)
-			C.nox_wcscat((*C.wchar2_t)(v71), v22)
+			C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v22)
 			v20 = 19
 		}
 		if rd284U8(uintptr(C.dword_5d4594_1047516), 2251) == 2 &&
 			(rd284U32(uintptr(C.dword_5d4594_1047516), 4232) != 0 ||
 				(bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(C.nox_common_gameFlags_check_40A5C0(4096)))) {
-			C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(v71), &v70, nil, 0)
-			C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(v71), C.int((108-int32(v70))/2+int32(v66)+24), C.int(v14), 128, 0)
+			C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), &v70, nil, 0)
+			C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), C.int((108-int32(v70))/2+int32(v66)+24), C.int(v14), 128, 0)
 		}
 		v23 := v14 + v3 + 2
 		v24 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guiCreatureGetName_427240(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))))))))
@@ -974,8 +971,8 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		v28 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guideGetDescById_4272E0(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))))))))
 		v30 := int32(v67) + 52
 		if v28 != nil {
-			C.nox_xxx_drawGetStringSize_43F840(nil, v28, nil, (*C.int)(wcsBuf), 92)
-			v31 := int32(*(*uint32)(wcsBuf))
+			C.nox_xxx_drawGetStringSize_43F840(nil, v28, nil, height, 92)
+			v31 := int32(*height)
 			v37 := (141-v31)/2 + int32(v67) + 17
 			if v37 > v30 {
 				v37 = v30
@@ -996,8 +993,8 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		v36 := C.sub_4252F0(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))))
 		v30 := int32(v67) + 52
 		if v36 != nil {
-			C.nox_xxx_drawGetStringSize_43F840(nil, v36, nil, (*C.int)(wcsBuf), 92)
-			v31 := int32(*(*uint32)(wcsBuf))
+			C.nox_xxx_drawGetStringSize_43F840(nil, v36, nil, height, 92)
+			v31 := int32(*height)
 			v37 := (141-v31)/2 + int32(v67) + 17
 			if v37 > v30 {
 				v37 = v30
@@ -1019,22 +1016,22 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		v43 := v41 + int32(v68) + 2
 		v44 := C.nox_xxx_spellManaCost_4249A0(curID, 1)
 		v45 := loadStr284("ManaCost", `C:\NoxPost\src\Client\Gui\guibook.c`, 1115)
-		nox_go_swprintf_s_space_284((*C.wchar2_t)(v71), v45)
+		nox_go_swprintf_s_space_284((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v45)
 		if v44 != 0 {
-			C.nox_itow(v44, (*C.wchar2_t)(wcsBuf), 10)
-			C.nox_wcscat((*C.wchar2_t)(v71), (*C.wchar2_t)(wcsBuf))
+			C.nox_itow(v44, &wcsBuf[0], 10)
+			C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), &wcsBuf[0])
 		} else if bool(C.nox_xxx_spellHasFlags_424A50(curID, 0x800000)) {
 			ws0, free0 := alloc.CString16("0")
-			C.nox_wcscat((*C.wchar2_t)(v71), (*C.wchar2_t)(unsafe.Pointer(ws0)))
+			C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), (*C.wchar2_t)(unsafe.Pointer(ws0)))
 			free0()
 		} else {
 			wsStar, freeStar := alloc.CString16("*")
-			C.nox_wcscat((*C.wchar2_t)(v71), (*C.wchar2_t)(unsafe.Pointer(wsStar)))
+			C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), (*C.wchar2_t)(unsafe.Pointer(wsStar)))
 			freeStar()
 		}
-		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(v71), &v65, nil, 0)
+		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), &v65, nil, 0)
 		v46 := v43 + 2
-		C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(v71), C.int((108-int32(v65))/2+int32(v66)+24), C.int(v46), 128, 0)
+		C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), C.int((108-int32(v65))/2+int32(v66)+24), C.int(v46), 128, 0)
 		v47 := v46 + v3 + 2
 		if (v38 & 0x100) != 0 {
 			v48 := loadStr284("SpellInstant", `C:\NoxPost\src\Client\Gui\guibook.c`, 1173)
@@ -1062,14 +1059,14 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		}
 		v64 := rd284I32(uintptr(C.dword_5d4594_1047516), 4*uintptr(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932)))+3696)
 		v52 := loadStr284("PowerLevel", `C:\NoxPost\src\Client\Gui\guibook.c`, 1206)
-		nox_go_swprintf_fmt_int_284((*C.wchar2_t)(v71), v52, C.int(v64))
-		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(v71), &v65, nil, 0)
-		C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(v71), C.int((108-int32(v65))/2+int32(v66)+24), C.int(v3+v47), 128, 0)
+		nox_go_swprintf_fmt_int_284((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v52, C.int(v64))
+		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), &v65, nil, 0)
+		C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), C.int((108-int32(v65))/2+int32(v66)+24), C.int(v3+v47), 128, 0)
 		v53 := C.nox_xxx_spellDescription_424A30(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))))
 		v30 := int32(v67) + 52
 		if v53 != nil {
-			C.nox_xxx_drawGetStringSize_43F840(nil, v53, nil, (*C.int)(wcsBuf), 92)
-			v37 := (141-int32(*(*uint32)(wcsBuf)))/2 + int32(v67) + 17
+			C.nox_xxx_drawGetStringSize_43F840(nil, v53, nil, height, 92)
+			v37 := (141-int32(*height))/2 + int32(v67) + 17
 			if v37 > v30 {
 				v37 = v30
 			}

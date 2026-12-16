@@ -63,6 +63,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // =============================================================================
@@ -370,15 +371,13 @@ func sub_4580E0(a1 C.int) C.int {
 
 //export nox_client_guiserv_updateMapList_458230
 func nox_client_guiserv_updateMapList_458230(mode C.int, current *C.char, a3 C.bool) {
-	v19Buf, freeV19 := alloc.Malloc(58)
+	base, freeV19 := alloc.New(server.Settings2{})
 	defer freeV19()
-	v20Buf, freeV20 := alloc.Malloc(58)
+	custom, freeV20 := alloc.New(server.Settings2{})
 	defer freeV20()
-	v21Buf, freeV21 := alloc.Malloc(200)
+	v21Buf, freeV21 := alloc.New([100]uint16{})
 	defer freeV21()
 
-	v19 := unsafe.Slice((*byte)(v19Buf), 58)
-	v20 := unsafe.Slice((*byte)(v20Buf), 58)
 	w496 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046496)))
 
 	C.nox_window_call_field_94_fnc(w496, 16399, 0, 0, nil, 0)
@@ -392,31 +391,19 @@ func nox_client_guiserv_updateMapList_458230(mode C.int, current *C.char, a3 C.b
 		if (C.sub_4CFFC0(C.int(uintptr(unsafe.Pointer(it)))) & mode) == 0 {
 			continue
 		}
-		alloc.StrCopy(v19, alloc.GoString((*byte)(unsafe.Pointer(&it.name[0]))))
-		copy(v20[:58], v19[:58])
-		C.sub_57A1E0((*C.int)(v19Buf), nil, nil, 1, C.short(mode))
-		C.sub_57A1E0((*C.int)(v20Buf), internCStr("user.rul"), nil, 3, C.short(mode))
+		alloc.StrCopy(base.Field0[:], alloc.GoString((*byte)(unsafe.Pointer(&it.name[0]))))
+		*custom = *base
+		C.sub_57A1E0((*C.int)(unsafe.Pointer(base)), nil, nil, 1, C.short(mode))
+		C.sub_57A1E0((*C.int)(unsafe.Pointer(custom)), internCStr("user.rul"), nil, 3, C.short(mode))
 		v6 := C.int(-1)
-		for i := 0; i < 20; i += 4 {
-			if *(*uint32)(unsafe.Pointer(&v19[i+24])) != *(*uint32)(unsafe.Pointer(&v20[i+24])) {
-				v6 = 6
-			}
-		}
-		if v6 == -1 {
-			for j := 0; j < 4; j++ {
-				if v19[j+44] != v20[j+44] {
-					v6 = 6
-				}
-			}
-			if v6 == -1 && *(*uint32)(unsafe.Pointer(&v19[48])) != *(*uint32)(unsafe.Pointer(&v20[48])) {
-				v6 = 6
-			}
+		if !sameRuleMasks(base, custom) {
+			v6 = 6
 		}
 		v16 := C.int(it.field_8_1)
 		v15 := C.int(it.field_8_0)
 		v9 := C.nox_strman_loadString_40F1D0(internCStr("RecPlayers"), nil, internCStr(guiservFile287), 823)
-		c287_swprintf_sii((*C.wchar2_t)(v21Buf), v9, &it.name[0], v15, v16)
-		C.nox_window_call_field_94_fnc(w496, 16397, C.int(uintptr(v21Buf)), v6, nil, 0)
+		c287_swprintf_sii((*C.wchar2_t)(unsafe.Pointer(&v21Buf[0])), v9, &it.name[0], v15, v16)
+		C.nox_window_call_field_94_fnc(w496, 16397, C.int(uintptr(unsafe.Pointer(v21Buf))), v6, nil, 0)
 		if C.nox_strcmpi(current, &it.name[0]) == 0 {
 			v18 = v17
 			C.nox_window_call_field_94_fnc(w496, 16403, C.int(v17), 0, nil, 0)
@@ -437,8 +424,8 @@ func nox_client_guiserv_updateMapList_458230(mode C.int, current *C.char, a3 C.b
 		*(*byte)(unsafe.Pointer(v11)) = 0
 	} else {
 		v13 := C.int(C.nox_window_call_field_94_fnc(w496, 16406, v12, 0, nil, 0))
-		c287_sprintf_W((*C.char)(v21Buf), v13)
-		s := alloc.GoString((*byte)(v21Buf))
+		c287_sprintf_W((*C.char)(unsafe.Pointer(&v21Buf[0])), v13)
+		s := alloc.GoString((*byte)(unsafe.Pointer(&v21Buf[0])))
 		if idx := strings.IndexByte(s, '\t'); idx >= 0 {
 			s = s[:idx]
 		}
@@ -495,10 +482,10 @@ func nox_xxx_guiServerOptionsProcPre_4585D0(a1 C.int, a2 C.uint, a3 C.int, a4 C.
 				}
 			} else if C.int(C.nox_window_call_field_94_fnc(wA3, 16404, 0, 0, nil, 0)) >= 0 {
 				v35 := C.int(C.nox_window_call_field_94_fnc(wA3, 16406, a4, 0, nil, 0))
-				v42Buf, freeV42 := alloc.Malloc(100)
+				v42Buf, freeV42 := alloc.New([100]byte{})
 				defer freeV42()
-				c287_sprintf_W((*C.char)(v42Buf), v35)
-				s := alloc.GoString((*byte)(v42Buf))
+				c287_sprintf_W((*C.char)(unsafe.Pointer(&v42Buf[0])), v35)
+				s := alloc.GoString((*byte)(unsafe.Pointer(&v42Buf[0])))
 				if idx := strings.IndexByte(s, '\t'); idx >= 0 {
 					s = s[:idx]
 				}
@@ -698,13 +685,13 @@ func nox_xxx_guiServerOptionsProcPre_4585D0(a1 C.int, a2 C.uint, a3 C.int, a4 C.
 		return 1
 	}
 	v7 := C.int(C.nox_window_call_field_94_fnc(v4, 16413, 0, 0, nil, 0))
-	v41Buf, freeV41 := alloc.Malloc(100)
+	v41Buf, freeV41 := alloc.New([100]byte{})
 	defer freeV41()
-	c287_sprintf_W((*C.char)(v41Buf), v7)
-	if *(*byte)(v41Buf) == 0 {
+	c287_sprintf_W((*C.char)(unsafe.Pointer(&v41Buf[0])), v7)
+	if v41Buf[0] == 0 {
 		return 1
 	}
-	s41 := alloc.GoString((*byte)(v41Buf))
+	s41 := alloc.GoString((*byte)(unsafe.Pointer(&v41Buf[0])))
 	v8 := parseAtoi287(s41)
 	if v8 < 0 {
 		v8 = 0
@@ -712,7 +699,7 @@ func nox_xxx_guiServerOptionsProcPre_4585D0(a1 C.int, a2 C.uint, a3 C.int, a4 C.
 	if a4 == 10101 {
 		*(*uint32)(unsafe.Add(unsafe.Pointer(v4), 26*4)) = uint32(C.nox_color_rgb_4344A0(230, 165, 65))
 		alloc.StrCopy(unsafe.Slice((*byte)(unsafe.Add(v5, 9)), 100), s41)
-		C.nox_xxx_gameSetServername_40A440((*C.char)(v41Buf))
+		C.nox_xxx_gameSetServername_40A440((*C.char)(unsafe.Pointer(&v41Buf[0])))
 		return 1
 	}
 	if a4 == 10134 {
