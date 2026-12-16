@@ -26,6 +26,8 @@ func (s *testServer) S() *server.Server { return s.s }
 // newTestServer makes a server (with no strings) for GetServer, until the end of the test. (The
 // servers are never freed, so a test makes one, and resets it with resetTestServer.)
 func newTestServer(t testing.TB) *server.Server {
+	// The global decay list contains pointers into the current server’s object pool.
+	cvar(ctestvar_dword_5d4594_2386576()).restored(t).set32(0, 0)
 	initHandles()
 	s := server.New(nil, nil, strman.New())
 	old := GetServer

@@ -18,6 +18,11 @@ import (
 
 // The parser uses the global word buffer even when reading into struct fields.
 func mapGen354Input(t *testing.T) func(string) unsafe.Pointer {
+	// Theme parsing loads both static data tables. Restore the caller’s tables
+	// so subsequent tests see the same values on repeated runs.
+	for _, base := range []uintptr{0x581450, 0x587000} {
+		cmem(memmap.BlobByAddr(base).Data).restored(t)
+	}
 	InitBlobData()
 	newTestServer(t)
 	cmemmap(0x5D4594, 2487264, 260).restored(t)
@@ -339,6 +344,13 @@ func TestMapGen354Grid(t *testing.T) {
 		require.Equal(t, make([]byte, len(cells)), []byte(cells))
 		require.Nil(t, g354Find(p))
 	}
+	// A nonzero unsigned width enters the loop once even if signed width is negative.
+	narrow := room(0, 0, -1, 2)
+	require.Equal(t, 2, g354Mark(narrow))
+	require.True(t, g354Find(room(0, 1, 1, 1)) == narrow)
+	require.Nil(t, g354Find(room(1, 0, 1, 2)))
+	require.Equal(t, 2, g354Clear(narrow))
+	require.Nil(t, g354Find(narrow))
 	theme := newCmem(t, 0x45c)
 	theme.set32(64, math.Float32bits(100))
 	for _, tc := range []struct{ x, y, w, h, ok int }{

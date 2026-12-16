@@ -101,7 +101,7 @@ func TestSmallLegacyFiles336(t *testing.T) {
 
 	udBuf, freeUD := alloc.Make([]byte{}, 2560)
 	defer freeUD()
-	plBuf, freePl := alloc.Make([]byte{}, 4096)
+	plBuf, freePl := alloc.Make([]byte{}, int(unsafe.Sizeof(server.Player{})))
 	defer freePl()
 	npcUD, freeNpcUD := alloc.Make([]byte{}, 2560)
 	defer freeNpcUD()
@@ -252,7 +252,7 @@ func TestSub53E430ShieldSubclassCheck(t *testing.T) {
 
 	udBuf, freeUD := alloc.Make([]byte{}, 2560)
 	defer freeUD()
-	plBuf, freePl := alloc.Make([]byte{}, 4096)
+	plBuf, freePl := alloc.Make([]byte{}, int(unsafe.Sizeof(server.Player{})))
 	defer freePl()
 	modifArr, freeModifArr := alloc.Make([]byte{}, 64)
 	defer freeModifArr()

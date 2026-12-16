@@ -1040,7 +1040,7 @@ func sub_51D5E0(a1 *C.float) *C.float {
 		return nil
 	}
 	if C.dword_5d4594_3835364 == 1 {
-		res = C.sub_527380(&v2.field_0)
+		res = sub_527380(&v2.field_0)
 		if res == 0 {
 			return nil
 		}
