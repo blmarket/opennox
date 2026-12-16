@@ -1,0 +1,78 @@
+package legacy
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
+
+// Unit tests of the file search of compat.c (FindFirstFileA, FindNextFileA, FindClose). The
+// expected values are those of the original C code.
+
+// findAll378 returns the names, attributes and sizes of the files found for the pattern, or nil if
+// none are.
+func findAll378(t *testing.T, pattern string) []any {
+	p := append([]byte(pattern), 0)
+	var fd WIN32_FIND_DATAA
+	h := FindFirstFileA(&p[0], &fd)
+	if int(h) == -1 {
+		return nil
+	}
+	var res []any
+	for {
+		n := strings.IndexByte(string(fd.cFileName[:]), 0)
+		res = append(res, string(fd.cFileName[:n]), fd.FileAttributes, fd.nFileSizeLow, fd.nFileSizeHigh)
+		require.Zero(t, fd.dwReserved0)
+		require.Zero(t, fd.ftLastWriteTime)
+		fd = WIN32_FIND_DATAA{FileAttributes: 0xFFFF}
+		if FindNextFileA(h, &fd) == 0 {
+			break
+		}
+	}
+	require.Equal(t, uint32(0xFFFF), fd.FileAttributes)
+	require.Equal(t, 0, FindNextFileA(h, &fd))
+	FindClose(h)
+	return res
+}
+
+func TestFindFile378(t *testing.T) {
+	dir := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "a.txt"), []byte("hello"), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "b.dat"), nil, 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, ".hidden"), []byte("x"), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "c[1].txt"), []byte("ab"), 0644))
+	require.NoError(t, os.Mkdir(filepath.Join(dir, "sub"), 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "sub", "z.txt"), []byte("zzz"), 0644))
+
+	all := []any{
+		"a.txt", uint32(0x80), uint32(5), uint32(0),
+		"b.dat", uint32(0x80), uint32(0), uint32(0),
+		"c[1].txt", uint32(0x80), uint32(2), uint32(0),
+		"sub", uint32(0x10), uint32(0), uint32(0),
+	}
+	got := findAll378(t, dir+"/*")
+	require.Len(t, got, len(all))
+	got[14] = uint32(0) // (the size of a directory is of the file system)
+	require.Equal(t, all, got)
+	got = findAll378(t, dir+"/*.*")
+	got[14] = uint32(0)
+	require.Equal(t, all, got)
+	got = findAll378(t, strings.ReplaceAll(dir, "/", "\\")+"\\*")
+	got[14] = uint32(0)
+	require.Equal(t, all, got)
+
+	require.Equal(t, []any{"a.txt", uint32(0x80), uint32(5), uint32(0), "c[1].txt", uint32(0x80), uint32(2), uint32(0)}, findAll378(t, dir+"/*.txt"))
+	require.Equal(t, []any{"a.txt", uint32(0x80), uint32(5), uint32(0)}, findAll378(t, dir+"/?.txt"))
+	require.Equal(t, []any{".hidden", uint32(0x80), uint32(1), uint32(0)}, findAll378(t, dir+"/.h*"))
+	require.Equal(t, []any{"z.txt", uint32(0x80), uint32(3), uint32(0)}, findAll378(t, dir+"/*/*.txt"))
+	got = findAll378(t, dir+"/sub")
+	require.Len(t, got, 4)
+	require.Equal(t, []any{"sub", uint32(0x10)}, got[:2])
+	require.Equal(t, []any{"a.txt", uint32(0x80), uint32(5), uint32(0)}, findAll378(t, dir+"/a.txt"))
+	require.Nil(t, findAll378(t, dir+"/nothing*"))
+	require.Nil(t, findAll378(t, dir+"/missing"))
+	require.Nil(t, findAll378(t, dir+"/c[1].txt"))
+}
