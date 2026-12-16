@@ -278,7 +278,7 @@ func nox_client_countSaveFiles_4DC550() C.int {
 //export nox_client_countPlayerFiles02_4DC630
 func nox_client_countPlayerFiles02_4DC630() C.int {
 	v0 := C.int(0)
-	var findData C.struct__WIN32_FIND_DATAA
+	var findData WIN32_FIND_DATAA
 	var pathName [1024]C.char
 	var v10 [1280]C.char
 	var v11 [1024]C.char
@@ -290,24 +290,24 @@ func nox_client_countPlayerFiles02_4DC630() C.int {
 	C.nox_fs_mkdir(&pathName[0])
 	C.nox_fs_set_workdir(&pathName[0])
 	sPat, freePat := alloc.CString("*.plr")
-	v5 := C.FindFirstFileA((*C.char)(unsafe.Pointer(sPat)), &findData)
+	v5 := FindFirstFileA(sPat, &findData)
 	freePat()
-	if uintptr(v5) != ^uintptr(0) {
+	if v5 != ^uintptr(0) {
 		fmt2, freeFmt2 := alloc.CString("%s%s")
 		for {
-			if (findData.dwFileAttributes & 0x10) == 0 {
-				g310_sprintf_2(&pathName[0], (*C.char)(unsafe.Pointer(fmt2)), &v11[0], &findData.cFileName[0])
+			if (findData.FileAttributes & 0x10) == 0 {
+				g310_sprintf_2(&pathName[0], (*C.char)(unsafe.Pointer(fmt2)), &v11[0], (*C.char)(unsafe.Pointer(&findData.cFileName[0])))
 				C.sub_41A000(&pathName[0], (*C.nox_savegame_xxx)(unsafe.Pointer(&v10[0])))
 				if (uint8(v10[0]) & 2) != 0 {
 					v0++
 				}
 			}
-			if C.FindNextFileA(v5, &findData) == 0 {
+			if FindNextFileA(v5, &findData) == 0 {
 				break
 			}
 		}
 		freeFmt2()
-		C.FindClose(v5)
+		FindClose(v5)
 	}
 	C.nox_fs_set_workdir(C.nox_fs_root())
 	return v0

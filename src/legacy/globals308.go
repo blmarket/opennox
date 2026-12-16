@@ -337,31 +337,32 @@ func sub_4CEBA0(a1 C.int, a2 *C.char) C.int {
 
 //export sub_4CED40
 func sub_4CED40(a1 *C.char) unsafe.Pointer {
-	var findData C.struct__WIN32_FIND_DATAA
+	var findData WIN32_FIND_DATAA
 	var fileName [64]C.char
 	var v5 [100]C.wchar2_t
 	C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16399, 0, 0)
 	fmtStr, freeFmt := alloc.CString("maps\\%s\\*.rul")
 	g308_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmtStr)), a1)
 	freeFmt()
-	v2 := C.FindFirstFileA(&fileName[0], &findData)
-	if uintptr(v2) == ^uintptr(0) {
+	v2 := FindFirstFileA((*byte)(unsafe.Pointer(&fileName[0])), &findData)
+	if v2 == ^uintptr(0) {
 		return unsafe.Pointer(v2)
 	}
 	a1Go := alloc.GoString((*byte)(unsafe.Pointer(a1)))
 	for {
-		altLen := C.strlen(&findData.cAlternateFileName[0])
+		altLen := alloc.StrLenS(findData.cAlternateFileName[:])
 		findData.cFileName[altLen+256] = 0
 		altGo := alloc.GoString((*byte)(unsafe.Pointer(&findData.cAlternateFileName[0])))
 		if !strings.EqualFold(a1Go, altGo) && !strings.EqualFold("user", altGo) {
-			g308_swprintf_S(&v5[0], &findData.cAlternateFileName[0])
+			g308_swprintf_S(&v5[0], (*C.char)(unsafe.Pointer(&findData.cAlternateFileName[0])))
 			C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16397, C.int(uintptr(unsafe.Pointer(&v5[0]))), -1)
 		}
-		if C.FindNextFileA(v2, &findData) == 0 {
+		if FindNextFileA(v2, &findData) == 0 {
 			break
 		}
 	}
-	return unsafe.Pointer(uintptr(C.FindClose(v2)))
+	FindClose(v2)
+	return unsafe.Pointer(uintptr(1))
 }
 
 //export sub_4CF060
