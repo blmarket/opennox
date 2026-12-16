@@ -1,6 +1,0 @@
-
-BadGuy
-0
-
-
-GoodGuy

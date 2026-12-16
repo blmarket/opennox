@@ -4,6 +4,7 @@ import (
 	"crypto/sha1"
 	"encoding/hex"
 	"fmt"
+	"os"
 	"testing"
 	"unsafe"
 
@@ -146,7 +147,13 @@ func TestSmallLegacyFiles290(t *testing.T) {
 	rec("4161E0_2=%d flag=%d", ctest290Sub4161E0(), ctest290Get371692())
 	ctest290Sub416690()
 
-	// 6. sub_416770, sub_4168A0, sub_416950
+	// 6. sub_416770, sub_4168A0, sub_416950 (which save the ban list to ban.txt, of the working
+	// directory: it is restored, or removed, at the end of the test)
+	if old, err := os.ReadFile("ban.txt"); err == nil {
+		t.Cleanup(func() { _ = os.WriteFile("ban.txt", old, 0644) })
+	} else {
+		t.Cleanup(func() { _ = os.Remove("ban.txt") })
+	}
 	ctest290ListClear(memmap.PtrOff(0x5D4594, 371364))
 	ctest290ListClear(memmap.PtrOff(0x5D4594, 371500))
 	wBad, freeBad := alloc.CString16("BadGuy")
