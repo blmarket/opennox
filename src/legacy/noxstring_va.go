@@ -7,6 +7,9 @@ import "C"
 
 import (
 	"fmt"
+	"math"
+	"slices"
+	"strconv"
 	"strings"
 	"unsafe"
 
@@ -22,6 +25,9 @@ import (
 // no char above 0xFF (of the flag 2), or of wchar2_t otherwise (of the flag 4, or if it is in the
 // flags already). Its size has the length of the text in a byte, as in the original code.
 func noxLineMsg(flags byte, text []uint16) []byte {
+	if i := slices.Index(text, 0); i >= 0 {
+		text = text[:i]
+	}
 	canTalk := true // nox_xxx_cliCanTalkMB_4100F0
 	for _, c := range text {
 		if c>>8 != 0 {
@@ -124,6 +130,120 @@ func nox_gui_console_Printf_450C00(cl C.uchar, format any, args ...any) C.int {
 	return C.int(nox_gui_console_Print_450B90(cl, (*wchar2_t)(unsafe.Pointer(&nox_gui_console_printBuf[0]))))
 }
 
+// fileField formats one conversion from the legacy vsnprintf call. Keep
+// padding separate so it counts bytes and follows any sign or base prefix.
+type fileField struct {
+	text string
+	null bool
+}
+
+func fileSign(f fmt.State, negative bool) string {
+	switch {
+	case negative:
+		return "-"
+	case f.Flag('+'):
+		return "+"
+	case f.Flag(' '):
+		return " "
+	}
+	return ""
+}
+
+func (s fileField) Format(f fmt.State, verb rune) {
+	prec, hasPrec := f.Precision()
+	text := s.text
+	if hasPrec && verb == 's' && prec < len(text) {
+		if s.null {
+			text = ""
+		} else {
+			text = text[:prec]
+		}
+	}
+	writeFileField(f, "", text, false)
+}
+
+func writeFileField(f fmt.State, prefix, text string, zero bool) {
+	width, _ := f.Width()
+	n := max(0, min(width-len(prefix)-len(text), 2047))
+	switch {
+	case f.Flag('-'):
+		fmt.Fprint(f, prefix, text, strings.Repeat(" ", n))
+	case zero && f.Flag('0'):
+		fmt.Fprint(f, prefix, strings.Repeat("0", n), text)
+	default:
+		fmt.Fprint(f, strings.Repeat(" ", n), prefix, text)
+	}
+}
+
+type fileInteger uint32
+
+func (v fileInteger) Format(f fmt.State, verb rune) {
+	var prefix string
+	base := 10
+	switch verb {
+	case 'd', 'i':
+		negative := int32(v) < 0
+		prefix = fileSign(f, negative)
+		if negative {
+			v = -v
+		}
+	case 'x', 'X':
+		base = 16
+		if f.Flag('#') && v != 0 {
+			prefix = "0" + string(verb)
+		}
+	case 'o':
+		base = 8
+	}
+	prec, hasPrec := f.Precision()
+	digits := strconv.FormatUint(uint64(v), base)
+	if verb == 'X' {
+		digits = strings.ToUpper(digits)
+	}
+	if hasPrec && prec == 0 && v == 0 {
+		digits = ""
+	}
+	if verb == 'o' && f.Flag('#') && !strings.HasPrefix(digits, "0") {
+		prec = max(prec, len(digits)+1)
+	}
+	if prec > len(digits) {
+		digits = strings.Repeat("0", min(prec-len(digits), 2047)) + digits
+	}
+	writeFileField(f, prefix, digits, !hasPrec)
+}
+
+type fileFloat float64
+
+func (v fileFloat) Format(f fmt.State, verb rune) {
+	x := float64(v)
+	sign := fileSign(f, math.Signbit(x))
+	upper := verb >= 'A' && verb <= 'Z'
+	verb |= 0x20
+	var text string
+	switch {
+	case math.IsNaN(x):
+		text = "nan"
+	case math.IsInf(x, 0):
+		text = "inf"
+	default:
+		prec, ok := f.Precision()
+		if !ok {
+			prec = 6
+		} else if verb == 'g' && prec == 0 {
+			prec = 1
+		}
+		spec := "%.*" + string(verb)
+		if f.Flag('#') {
+			spec = "%#.*" + string(verb)
+		}
+		text = fmt.Sprintf(spec, prec, math.Abs(x))
+	}
+	if upper {
+		text = strings.ToUpper(text)
+	}
+	writeFileField(f, sign, text, !math.IsInf(x, 0) && !math.IsNaN(x))
+}
+
 // nox_fs_fprintf writes the text of the format and args (of the standard C printf, into a buffer of
 // 2048 chars) to the file, and returns the result of nox_fs_fputs. Its %S is a wchar2_t string, as
 // in the original (Windows) code: glibc, which the C code called, takes it for a 32-bit wchar_t one.
@@ -156,6 +276,16 @@ func nox_fs_fprintf(f *FILE, format any, args ...any) int {
 			if ch == 0 {
 				panic("nox_fs_fprintf: unterminated format")
 			}
+			if ch == '*' {
+				// Negative precision is omitted. A negative width implies '-'.
+				n := int64(int32(noxPrintfArg(nextArg())))
+				if n < 0 && spec[len(spec)-1] == '.' {
+					spec = spec[:len(spec)-1]
+				} else {
+					spec = strconv.AppendInt(spec, n, 10)
+				}
+				continue
+			}
 			if strings.IndexByte("-+ #0123456789.", ch) < 0 {
 				break
 			}
@@ -166,23 +296,22 @@ func nox_fs_fprintf(f *FILE, format any, args ...any) int {
 		case '%':
 			sb.WriteByte('%')
 			continue
-		case 's':
-			arg = GoStringP(unsafe.Pointer(uintptr(noxPrintfArg(nextArg()))))
-		case 'S':
-			arg = GoWStringP(unsafe.Pointer(uintptr(noxPrintfArg(nextArg()))))
+		case 's', 'S':
+			p := unsafe.Pointer(uintptr(noxPrintfArg(nextArg())))
+			if p == nil {
+				arg = fileField{text: "(null)", null: true}
+			} else if ch == 'S' {
+				arg = fileField{text: GoWStringP(p)}
+			} else {
+				arg = fileField{text: GoStringP(p)}
+			}
 			ch = 's'
-		case 'd', 'i':
-			arg = int32(noxPrintfArg(nextArg()))
-			ch = 'd'
-		case 'u':
-			arg = noxPrintfArg(nextArg())
-			ch = 'd'
-		case 'x', 'X', 'o':
-			arg = noxPrintfArg(nextArg())
+		case 'd', 'i', 'u', 'x', 'X', 'o':
+			arg = fileInteger(noxPrintfArg(nextArg()))
 		case 'c':
-			arg = rune(byte(noxPrintfArg(nextArg())))
-		case 'f', 'g', 'e':
-			arg = noxPrintfFloat(nextArg())
+			arg = fileField{text: string([]byte{byte(noxPrintfArg(nextArg()))})}
+		case 'f', 'g', 'e', 'F', 'G', 'E':
+			arg = fileFloat(noxPrintfFloat(nextArg()))
 		default:
 			panic(fmt.Sprintf("nox_fs_fprintf: unhandled format character: '%c'", ch))
 		}

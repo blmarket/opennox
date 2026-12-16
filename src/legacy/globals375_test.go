@@ -128,6 +128,8 @@ func TestPrintf375Wide(t *testing.T) {
 		{"%.0f", printf375Args(2.5), "2.50000"},
 		{"%.1f|%.1f", printf375Args(0.25, 0.35), "0.2|0.3"},
 		{"%.3f", printf375Args(1e20), "100000000000000000000.000"},
+		// The legacy formatter uses a 32-byte temporary buffer per float.
+		{"%.32f|%d", printf375Args(1.5, 7), "1.50000000000000000000000000000|7"},
 		{"%f|%f|%f", printf375Args(math.Inf(1), math.Inf(-1), math.NaN()), "inf|-inf|nan"},
 		{"%f|%d", printf375Args(-0.25, 7), "-0.25000|7"},
 		{"Ł%c", printf375Args(0x105), "Łą"},

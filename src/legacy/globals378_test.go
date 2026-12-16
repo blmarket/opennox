@@ -90,3 +90,53 @@ func TestFindFile378NegatedClass(t *testing.T) {
 	// Both [ and ! are literal members of this class.
 	require.Equal(t, []any{"!.txt", uint32(0x80), uint32(0), uint32(0)}, findAll378(t, dir+"/[[!].txt"))
 }
+
+func TestFindFile378LiteralClosingBracket(t *testing.T) {
+	dir := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "c[1].txt"), nil, 0644))
+
+	// In glob(3), a closing bracket is literal when it starts a class.
+	require.Equal(t, []any{"c[1].txt", uint32(0x80), uint32(0), uint32(0)}, findAll378(t, dir+"/c[[]1[]].txt"))
+}
+
+func TestFindFile378ClassSyntax(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"-.txt", "2.txt", "[.txt", "a.txt"} {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name), nil, 0644))
+	}
+	for pattern, name := range map[string]string{
+		"[-z].txt":        "-.txt",
+		"[z-].txt":        "-.txt",
+		"[[:digit:]].txt": "2.txt",
+		"[.txt":           "[.txt",
+	} {
+		t.Run(pattern, func(t *testing.T) {
+			require.Equal(t, []any{name, uint32(0x80), uint32(0), uint32(0)}, findAll378(t, dir+"/"+pattern))
+		})
+	}
+}
+
+func TestFindFile378BytePatterns(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"é.txt", "a.txt", "!.txt"} {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name), nil, 0644))
+	}
+	// In the C locale glob counts bytes. A reversed range contributes no
+	// members, and ! at the start of a class always indicates negation.
+	require.Equal(t, []string{filepath.Join(dir, "é.txt")}, globNoEscape(dir+"/??.txt"))
+	require.Equal(t, []string{filepath.Join(dir, "a.txt")}, globNoEscape(dir+"/[az-a].txt"))
+	require.Empty(t, globNoEscape(dir+"/[!].txt"))
+	// These Go regexp extensions are unknown to glob(3).
+	require.Empty(t, globNoEscape(dir+"/[[:word:]].txt"))
+	require.Empty(t, globNoEscape(dir+"/[[:ascii:]].txt"))
+}
+
+func TestFindFile378LiteralDirectory(t *testing.T) {
+	dir := t.TempDir()
+	// glob preserves the last component, including an empty one after '/'.
+	for _, suffix := range []string{"", ".", ".."} {
+		got := findAll378(t, dir+"/"+suffix)
+		require.Len(t, got, 4)
+		require.Equal(t, []any{suffix, uint32(0x10)}, got[:2])
+	}
+}

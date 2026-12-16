@@ -192,7 +192,10 @@ func noxFormat(wide bool, fmtAt func(i int) uint16, args []any) []uint16 {
 			case math.IsInf(v, -1):
 				emitStr("-inf")
 			default:
-				emitStr(strconv.FormatFloat(v, 'f', prec, 64))
+				// snprintf wrote into a 32-byte buffer including the NUL.
+				// A float64 has at most 1074 fractional decimal digits.
+				s := strconv.FormatFloat(v, 'f', min(prec, 1074), 64)
+				emitStr(s[:min(len(s), 31)])
 			}
 		case '%':
 			emit('%')

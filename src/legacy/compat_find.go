@@ -1,8 +1,10 @@
 package legacy
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
@@ -38,56 +40,155 @@ func fillFindData(p string, fd *WIN32_FIND_DATAA) {
 		fd.nFileSizeHigh = uint32(sz >> 32)
 		fd.nFileSizeLow = uint32(sz)
 	}
-	copy(fd.cFileName[:len(fd.cFileName)-1], filepath.Base(p))
+	_, name := filepath.Split(p)
+	copy(fd.cFileName[:len(fd.cFileName)-1], name)
 }
 
-// globNoEscape is glob(3) of GLOB_NOESCAPE: the paths of the pattern, sorted, with no backslash
-// escapes, and with no match of a leading dot by a wildcard.
-func globNoEscape(pattern string) []string {
-	pat := pattern
-	// glob(3) accepts ! for class negation, while filepath.Glob requires ^.
-	// Skip the rest of each class so [! inside a class stays literal.
-	if strings.Contains(pat, "[!") {
-		buf := []byte(pat)
-		inClass := false
-		for i, c := range buf {
-			switch c {
-			case '[':
-				if !inClass && i+1 < len(buf) && buf[i+1] == '!' {
-					buf[i+1] = '^'
+// A leading ] belongs to the class. Consume named classes such as [:digit:]
+// as a unit so their closing bracket doesn't terminate the outer class.
+var globNamedClass = regexp.MustCompile(`^\[:[a-z]+:\]`)
+
+// globBracket translates a bracket expression to a regexp, returning the
+// number of bytes consumed. An unmatched opening bracket is literal.
+func globBracket(part string) (string, int) {
+	i := 1
+	neg := i < len(part) && (part[i] == '!' || part[i] == '^')
+	if neg {
+		i++
+	}
+	var b strings.Builder
+	b.WriteByte('[')
+	if neg {
+		b.WriteByte('^')
+	}
+	// File names cannot contain NUL. Include it so an empty range is valid.
+	b.WriteString(`\x00`)
+	start := i
+	for i < len(part) {
+		if part[i] == ']' && i != start {
+			b.WriteByte(']')
+			return b.String(), i + 1
+		}
+		if part[i] == '[' {
+			if class := globNamedClass.FindString(part[i:]); class != "" {
+				// Go regexp also accepts two non-POSIX names.
+				if class == "[:ascii:]" || class == "[:word:]" {
+					return "", 0
 				}
-				inClass = true
-			case ']':
-				inClass = false
+				b.WriteString(class)
+				i += len(class)
+				continue
 			}
 		}
-		pat = string(buf)
+		lo := part[i]
+		i++
+		if i+1 < len(part) && part[i] == '-' && part[i+1] != ']' {
+			hi := part[i+1]
+			i += 2
+			if lo <= hi {
+				fmt.Fprintf(&b, `\x%02x-\x%02x`, lo, hi)
+			}
+		} else {
+			fmt.Fprintf(&b, `\x%02x`, lo)
+		}
 	}
-	if filepath.Separator == '/' {
-		// Escapes the backslashes, for filepath.Glob (which has no escapes on Windows).
-		pat = strings.ReplaceAll(pat, `\`, `\\`)
+	return `\[`, 1
+}
+
+// globBytes maps each byte to one rune so regexp matches bytes as glob(3)
+// does in the C locale, including for non-UTF-8 file names.
+func globBytes(s string) string {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= 128 {
+			var b strings.Builder
+			b.WriteString(s[:i])
+			for ; i < len(s); i++ {
+				b.WriteRune(rune(s[i]))
+			}
+			return b.String()
+		}
 	}
-	matches, err := filepath.Glob(pat)
-	if err != nil {
+	return s
+}
+
+func globComponent(part string) (*regexp.Regexp, error) {
+	var b strings.Builder
+	b.WriteString("(?s)^")
+	for len(part) > 0 {
+		switch part[0] {
+		case '*':
+			b.WriteString(".*")
+		case '?':
+			b.WriteByte('.')
+		case '[':
+			class, n := globBracket(part)
+			if n == 0 {
+				return nil, filepath.ErrBadPattern
+			}
+			b.WriteString(class)
+			part = part[n:]
+			continue
+		default:
+			b.WriteString(regexp.QuoteMeta(string(rune(part[0]))))
+		}
+		part = part[1:]
+	}
+	b.WriteByte('$')
+	return regexp.Compile(b.String())
+}
+
+// globNoEscape matches each component separately so wildcards cannot cross
+// separators or match a leading dot. Literal components require no directory scan.
+func globNoEscape(pattern string) []string {
+	if pattern == "" {
 		return nil
 	}
-	pparts := strings.Split(filepath.ToSlash(filepath.Clean(pattern)), "/")
-	var res []string
-	for _, m := range matches {
-		mparts := strings.Split(filepath.ToSlash(m), "/")
-		ok := len(mparts) == len(pparts)
-		for i := 0; ok && i < len(mparts); i++ {
-			if strings.HasPrefix(mparts[i], ".") && !strings.HasPrefix(pparts[i], ".") {
-				ok = false
+	// Preserve the final component and symlink traversal of literal paths.
+	if !strings.ContainsAny(pattern, "*?[") {
+		if _, err := os.Lstat(pattern); err != nil {
+			return nil
+		}
+		return []string{pattern}
+	}
+	pattern = filepath.Clean(pattern)
+	root := filepath.VolumeName(pattern)
+	if filepath.IsAbs(pattern) {
+		root += string(filepath.Separator)
+	}
+	paths := []string{root}
+	for _, part := range strings.Split(pattern[len(root):], string(filepath.Separator)) {
+		if !strings.ContainsAny(part, "*?[") {
+			var next []string
+			for _, dir := range paths {
+				p := filepath.Join(dir, part)
+				if _, err := os.Lstat(p); err == nil {
+					next = append(next, p)
+				}
+			}
+			paths = next
+			continue
+		}
+		re, err := globComponent(part)
+		if err != nil {
+			return nil
+		}
+		var next []string
+		for _, dir := range paths {
+			entries, _ := os.ReadDir(filepath.Clean(dir))
+			for _, e := range entries {
+				name := e.Name()
+				if name[0] == '.' && part[0] != '.' {
+					continue
+				}
+				if re.MatchString(globBytes(name)) {
+					next = append(next, filepath.Join(dir, name))
+				}
 			}
 		}
-		if ok {
-			res = append(res, m)
-		}
+		paths = next
 	}
-	// (Sorted as by glob, of the whole paths.)
-	sort.Strings(res)
-	return res
+	sort.Strings(paths)
+	return paths
 }
 
 // FindFirstFileA starts the search of the files of the pattern a1, and sets the data of the first

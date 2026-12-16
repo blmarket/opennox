@@ -1,6 +1,7 @@
 package legacy
 
 import (
+	"math"
 	"os"
 	"path/filepath"
 	"testing"
@@ -46,6 +47,10 @@ func TestSendLineMessage376(t *testing.T) {
 	obj.set8(8, 4)
 	require.Equal(t, int32(1), ctest376SendLine(obj.ptr(0), wstr375(t, "%s has %d gold"), wstr375(t, "Jack"), 42))
 	require.Equal(t, []any{3, 1, lineMsg376(2, "Jack has 42 gold", false)}, nl.take())
+
+	// C string processing stops at the first NUL, including for encoding selection.
+	require.Equal(t, int32(1), ctest376SendLine(obj.ptr(0), wstr375(t, "hi%cŁ"), 0))
+	require.Equal(t, []any{3, 1, lineMsg376(2, "hi", false)}, nl.take())
 
 	// Of chars above 0xFF, it sends the wchar2_t.
 	require.Equal(t, int32(1), ctest376SendLine(obj.ptr(0), wstr375(t, "Łódź %S"), cstr375(t, "x")))
@@ -173,4 +178,36 @@ func TestFsFprintfWide376(t *testing.T) {
 	// string, and wrote nothing. The Go code writes the wchar2_t string, as the original code did.
 	require.Equal(t, []int32{3}, res)
 	require.Equal(t, "AB\n", string(data))
+}
+
+func TestFsFprintf376Bytes(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "out.txt")
+	res := ctest376Fprintf(cstr375(t, path),
+		[]any{cstr375(t, "%3c|%4.2s|%s"), 0xff, cstr375(t, "éx"), nil},
+	)
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+	require.Equal(t, "  \xff|  é|(null)", string(data))
+	require.Equal(t, []int32{15}, res)
+}
+
+func TestFsFprintf376Numeric(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "out.txt")
+	ctest376Fprintf(cstr375(t, path),
+		[]any{cstr375(t, "%g|%+u|%#x|%#.0o|%f"), 1.23456789, 42, 0, 0, math.Inf(1)},
+		[]any{cstr375(t, "|%#08X|%+.0d|%-6.3i|%.3s|%#.3g"), 42, 0, -7, nil, 1.5},
+	)
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+	require.Equal(t, "1.23457|42|0|0|inf|0X00002A|+|-007  ||1.50", string(data))
+}
+
+func TestFsFprintf376DynamicFields(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "out.txt")
+	ctest376Fprintf(cstr375(t, path),
+		[]any{cstr375(t, "%*.*s|%.*d|%.*G|%E|%F"), -5, 2, cstr375(t, "abc"), -1, 7, 3, 12345.0, 1.5, math.Inf(-1)},
+	)
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+	require.Equal(t, "ab   |7|1.23E+04|1.500000E+00|-INF", string(data))
 }
