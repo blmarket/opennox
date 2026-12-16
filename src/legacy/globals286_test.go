@@ -213,6 +213,7 @@ func TestSmallLegacyFiles286(t *testing.T) {
 		add("quickbarBook", ctest_nox_xxx_quickbarButtonBook_45F3F0())
 
 		// sub_45F9B0 & nox_xxx_quickbarDraw_45FAC0
+		_ = cmemmap(0x5D4594, 1047940, 1049684-1047940).restored(t)
 		wTmp := tg.g.NewWindowRaw(nil, 0, 10, 20, 40, 20, nil)
 		qbBuf := ctest286Malloc(512)
 		defer ctest286Free(qbBuf)

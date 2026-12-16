@@ -274,7 +274,7 @@ func nox_xxx_spawnSomeBarrel_4E7470(a1, a2 C.int) {
 		for i := int32(0); i < int32(memmap.Uint32(0x587000, entryOff+4)); i++ {
 			v12 := C.nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(uintptr(memmap.Uint32(0x587000, entryOff)))))
 			if v12 != nil {
-				C.sub_4ED970(35.0, (*C.float2)(intPtr(a2)), a3)
+				sub_4ED970(35.0, (*C.float2)(intPtr(a2)), a3)
 				C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(unsafe.Pointer(v12)), nil, a3.field_0, a3.field_4)
 			}
 		}

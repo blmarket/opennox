@@ -364,7 +364,7 @@ func sub_549FA0(a1 C.int) C.int {
 			if v4 == nil {
 				break
 			}
-			C.sub_4ED970(30.0, v1, &a3)
+			sub_4ED970(30.0, v1, &a3)
 			C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v4), nil, a3.field_0, a3.field_4)
 			v8 := C.float(nox_common_randomFloat_416030(10.0, 70.0))
 			C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(v4), v8)
@@ -423,7 +423,7 @@ func sub_54A4C0(a1 C.int) {
 	C.free(unsafe.Pointer(cs))
 	if v2 != nil {
 		var a3 C.float2
-		C.sub_4ED970(20.0, v1, &a3)
+		sub_4ED970(20.0, v1, &a3)
 		C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v2), nil, a3.field_0, a3.field_4)
 		C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(v2), 40.0)
 		v3 := nox_common_randomFloat_416030(-2.0, 0.0)
@@ -450,7 +450,7 @@ func sub_54A4C0(a1 C.int) {
 				if v9 == nil {
 					break
 				}
-				C.sub_4ED970(20.0, v1, &a3)
+				sub_4ED970(20.0, v1, &a3)
 				C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v9), nil, a3.field_0, a3.field_4)
 				v16 := C.float(nox_common_randomFloat_416030(10.0, 35.0))
 				C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(v9), v16)
@@ -1217,7 +1217,7 @@ func nox_xxx_dieBoulder_54E4B0(a1 C.int) {
 		if v6 == nil {
 			return
 		}
-		C.sub_4ED970(30.0, v2, &a3)
+		sub_4ED970(30.0, v2, &a3)
 		C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v6), nil, a3.field_0, a3.field_4)
 		v9 := C.float(nox_common_randomFloat_416030(10.0, 70.0))
 		C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(v6), v9)

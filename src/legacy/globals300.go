@@ -502,14 +502,14 @@ func sub_4CAFF0(a1 *C.uint32_t, a2 *C.uint32_t) C.int {
 	v4 := ldU32(p2, 5*4)
 	var xLeft, yTop C.uint
 	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(p1), &xLeft, &yTop)
-	w := ldI32(p1, 2*4)
-	h := ldI32(p1, 3*4)
+	w := ldU32(p1, 2*4)
+	h := ldU32(p1, 3*4)
 	if v4 != 0x80000000 {
 		C.nox_client_drawSetColor_434460(C.int(v4))
 		C.nox_client_drawRectFilledOpaque_49CE30(C.int(xLeft), C.int(yTop), C.int(w), C.int(h))
 	}
 	if v3 != 0x80000000 {
-		v5 := w * ldI32(p1, 8*4) / 100
+		v5 := w * ldU32(p1, 8*4) / 100
 		C.nox_client_drawSetColor_434460(C.int(v3))
 		C.nox_client_drawRectFilledOpaque_49CE30(C.int(xLeft), C.int(yTop), C.int(v5), C.int(h))
 	}
@@ -522,8 +522,8 @@ func sub_4CAFF0(a1 *C.uint32_t, a2 *C.uint32_t) C.int {
 		var v12, v13 C.int
 		font := u32Ptr(ldU32(p2, 50*4))
 		C.nox_xxx_drawGetStringSize_43F840(font, &v15[0], &v13, &v12, 64)
-		v6 := int32(xLeft) + w/2 - int32(v13)/2
-		v7 := h/2 - int32(v12)/2 + int32(yTop) + 1
+		v6 := int32(xLeft) + int32(w/2) - int32(v13)/2
+		v7 := int32(h/2) - int32(v12)/2 + int32(yTop) + 1
 		C.nox_xxx_drawSetTextColor_434390(C.int(v11))
 		C.nox_xxx_drawStringWrap_43FAF0(font, &v15[0], C.int(v6), C.int(v7), C.int(w), 0)
 		C.nox_draw_enableTextSmoothing_43F670(0)

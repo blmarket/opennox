@@ -52,7 +52,7 @@ func TestSmallLegacyFiles340(t *testing.T) {
 	t.Cleanup(s.Players.ResetAll)
 
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 	noxflags.SetGame(noxflags.GameHost)
 
 	oldTicks := PlatformTicks

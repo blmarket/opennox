@@ -721,7 +721,7 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 				if v7 != 0 && (rd279U8(v7, 8)&4) != 0 {
 					if a5 == 1 && !bool(C.nox_xxx_CheckGameplayFlags_417DA0(2)) && bool(C.nox_common_gameFlags_check_40A5C0(128)) {
 						v21, freeV21 := alloc.Malloc(16)
-						C.sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(uintptr(rd279U32(v6p, 18*4))+56)), (*C.float2)(v21))
+						sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(uintptr(rd279U32(v6p, 18*4))+56)), (*C.float2)(v21))
 						C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(unsafe.Pointer(v7)), (*C.float2)(v21))
 						freeV21()
 					}

@@ -93,7 +93,7 @@ func TestSmallLegacyFiles328(t *testing.T) {
 	gd.Global[strings.ToLower("TeleportDelay")] = tdArr
 
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 
 	putU32 := func(b []byte, off int, v uint32) { binary.LittleEndian.PutUint32(b[off:off+4], v) }
 	putU16 := func(b []byte, off int, v uint16) { binary.LittleEndian.PutUint16(b[off:off+2], v) }

@@ -208,7 +208,7 @@ func sub_549E90(a1 C.int) C.int {
 		}
 		p3 := unsafe.Pointer(v3)
 		var a3 C.float2
-		C.sub_4ED970(30.0, (*C.float2)(unsafe.Add(p1, 56)), &a3)
+		sub_4ED970(30.0, (*C.float2)(unsafe.Add(p1, 56)), &a3)
 		nox_xxx_createAt_4DAA50(v3, nil, a3.field_0, a3.field_4)
 		v9 := nox_common_randomFloat_416030(10.0, 70.0)
 		nox_xxx_unitRaise_4E46F0(v3, C.float(v9))
@@ -246,7 +246,7 @@ func sub_54A390(a1 C.int, a2, a3, a4, a5, a6 *C.char, a7 C.int) {
 			p8 := unsafe.Pointer(v8)
 			u8 := C.int(uintptr(p8))
 			var a3a C.float2
-			C.sub_4ED970(50.0, (*C.float2)(unsafe.Add(p1, 56)), &a3a)
+			sub_4ED970(50.0, (*C.float2)(unsafe.Add(p1, 56)), &a3a)
 			nox_xxx_createAt_4DAA50(v8, nil, a3a.field_0, a3a.field_4)
 			if ldU32(p8, 8)&0x13001000 != 0 && (a3 != nil || a4 != nil || a5 != nil || a6 != nil) {
 				var v14 [4]C.int

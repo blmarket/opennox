@@ -70,7 +70,7 @@ func TestSmallLegacyFiles327(t *testing.T) {
 
 	// Save & restore game flags and memmap slots.
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 	var savedLevels [6]uint32
 	for i := 0; i < 6; i++ {
 		savedLevels[i] = memmap.Uint32(0x587000, uintptr(260380+4*i))

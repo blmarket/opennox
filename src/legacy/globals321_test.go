@@ -349,7 +349,7 @@ func TestGlobals321Sub455800ReturnNil(t *testing.T) {
 
 	oldFlags := noxflags.GetGame()
 	noxflags.SetGame(noxflags.GameFlag(1))
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 
 	// Link one banned user into list at 0x5D4594+371500.
 	uBuf, freeU := alloc.Make([]byte{}, 128)

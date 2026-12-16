@@ -92,7 +92,7 @@ func TestSmallLegacyFiles332(t *testing.T) {
 		tp.CollideData = unsafe.Pointer(&colBuf[0])
 	}
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 	noxflags.SetGame(noxflags.GameHost)
 	s.Nox_xxx_equipWeapon_4157C0()
 

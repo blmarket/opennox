@@ -406,7 +406,7 @@ func nox_xxx_playerCanCarryItem_513B00(a1p, a2p *C.nox_object_t) {
 			}
 			if v2 != 0 {
 				v7, freeV7 := alloc.New(C.float2{})
-				C.sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(a1+56)), v7)
+				sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(a1+56)), v7)
 				C.nox_xxx_drop_4ED790(a1p, (*C.nox_object_t)(unsafe.Pointer(v2)), v7)
 				freeV7()
 				if C.dword_5d4594_2386852 == 0 {

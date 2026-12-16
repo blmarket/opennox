@@ -42,7 +42,7 @@ func nox_xxx_spellBlink1_530380(a1 *C.int) C.int {
 		v3 := uintptr(ldU32(p, 12*4))
 		v4 := uintptr(ldU32(unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(v3), 748))), 308))
 		if v4 != 0 {
-			C.sub_4ED970(60.0, (*C.float2)(unsafe.Pointer(v4+7*8)), v13)
+			sub_4ED970(60.0, (*C.float2)(unsafe.Pointer(v4+7*8)), v13)
 		} else {
 			nox_xxx_mapFindPlayerStart_4F7AB0(v13, (*C.nox_object_t)(unsafe.Pointer(uintptr(ldU32(p, 12*4)))))
 		}

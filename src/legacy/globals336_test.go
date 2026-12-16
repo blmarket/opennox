@@ -58,7 +58,7 @@ func TestSmallLegacyFiles336(t *testing.T) {
 	defer func() { Nox_xxx_pickupDefault_4F31E0 = oldPickDef }()
 
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 	noxflags.SetGame(noxflags.GameHost)
 
 	s.Types.Free()
@@ -209,6 +209,7 @@ func TestSmallLegacyFiles336(t *testing.T) {
 }
 
 func TestSub53E430ShieldSubclassCheck(t *testing.T) {
+	setGameFlags(t, noxflags.GameHost)
 	s := newTestServer(t)
 	ts := &testServer{s: s}
 	oldGet := GetServer

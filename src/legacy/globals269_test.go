@@ -412,7 +412,13 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 				ud1.setPtr(552+24*23+12, u2)
 			}
 			v := ctest_nox_xxx_mobActionEscort_546430((*int32)(u1.ptr(0)))
-			ret = []any{v != 0, ud1[544], ud1.u32(552 + 24*int(ud1[544]))}
+			ok := v != 0
+			if sub == 1 || sub == 9 || sub == 10 {
+				// Return value is the low byte of the pushed action slot pointer,
+				// which can be 0 depending on allocator alignment.
+				ok = ud1[544] > 0 && uint8(v) == uint8(ud1.addr(552+24*int(ud1[544])))
+			}
+			ret = []any{ok, ud1[544], ud1.u32(552 + 24*int(ud1[544]))}
 		case 6: // sub_5466F0
 			sub := int(seed/30) % 7
 			u1.set32(8, 2)

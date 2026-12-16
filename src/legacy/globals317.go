@@ -839,7 +839,7 @@ func sub_4F80C0(a1 C.int, a3 *C.float2) C.int {
 	*a3 = *src
 	var res C.int
 	for v2 := 32; v2 != 0; v2-- {
-		C.sub_4ED970(60.0, src, a3)
+		sub_4ED970(60.0, src, a3)
 		res = C.nox_xxx_mapTileAllowTeleport_411A90(a3)
 		if res == 0 {
 			break

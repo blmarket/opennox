@@ -172,7 +172,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 	mods1 := newCmem(t, 16)
 	mods2 := newCmem(t, 16)
 	mod0 := newCmem(t, 128)
-	pt1 := newCmem(t, 16)
+	pt1 := newCmem(t, 128)
 	pt2 := newCmem(t, 16)
 	mems = testMems{u1, ud1, u2, ud2, u3, ud3, it1, it2, hp1, hp2, itData1, itData2, mods1, mods2, mod0, pt1, pt2, mat7}
 

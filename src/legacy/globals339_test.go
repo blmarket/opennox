@@ -56,7 +56,7 @@ func TestSmallLegacyFiles339(t *testing.T) {
 	defer func() { Nox_xxx_soundDefaultDamageSound_532E20 = oldDmgSnd }()
 
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 	noxflags.SetGame(noxflags.GameHost)
 
 	gd := &balance.File{Global: make(balance.Config)}
@@ -212,6 +212,8 @@ func TestSmallLegacyFiles339(t *testing.T) {
 
 	// --- 5. sub_4E41B0 / sub_4E42C0 / sub_4E4390 / sub_4E43F0 ---
 	{
+		clear(cmemmap(0x5D4594, 371364, 16).restored(t))
+		clear(cmemmap(0x5D4594, 371500, 16).restored(t))
 		cmemmap(0x587000, 202212, 36).restored(t)
 		copy(unsafe.Slice((*byte)(memmap.PtrOff(0x587000, 202212)), 16), "[Banned Users]\x00")
 		copy(unsafe.Slice((*byte)(memmap.PtrOff(0x587000, 202228)), 16), "[Allowed Users]\x00")

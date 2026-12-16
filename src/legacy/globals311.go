@@ -462,7 +462,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 	sd := uintptr(*(*uint32)(unsafe.Pointer(wp + 32)))
 	winInt := C.int(wp)
 	if ev > 16402 {
-		cnt := *(*int32)(unsafe.Pointer(sd + 0))
+		cnt := int32(*(*uint16)(unsafe.Pointer(sd + 0)))
 		multi := *(*uint32)(unsafe.Pointer(sd + 16)) != 0
 		items := uintptr(*(*uint32)(unsafe.Pointer(sd + 24)))
 		switch ev {
@@ -617,7 +617,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 		return 0
 	}
 	if ev > 0x4007 {
-		cnt := *(*int32)(unsafe.Pointer(sd + 0))
+		cnt := int32(*(*uint16)(unsafe.Pointer(sd + 0)))
 		multi := *(*uint32)(unsafe.Pointer(sd + 16)) != 0
 		items := uintptr(*(*uint32)(unsafe.Pointer(sd + 24)))
 		switch ev {

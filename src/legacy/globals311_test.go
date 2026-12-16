@@ -136,3 +136,42 @@ func TestSmallLegacyFiles311(t *testing.T) {
 		t.Fatalf("hash mismatch:\ngot:  %s\nwant: %s", got, want)
 	}
 }
+
+func TestListBoxCountExcludesLineHeight(t *testing.T) {
+	const itemSize = 524
+	win := newCmem(t, 512)
+	data := newCmem(t, 56)
+	win.setPtr(32, data)
+	data.set16(0, 1) // count
+	data.set16(2, 1) // line_height
+
+	t.Run("text bounds", func(t *testing.T) {
+		items := newCmem(t, 2*itemSize)
+		data.setPtr(24, items)
+		text := func(index uint32) uint32 {
+			return uint32(ctest_nox_xxx_wndListboxProcPre_4A30D0(win.ptr(0), 0x4016, index, 0))
+		}
+		if got, want := text(0), uint32(uintptr(items.ptr(4))); got != want {
+			t.Errorf("text(0) = %#x, want %#x", got, want)
+		}
+		if got := text(1); got != 0 {
+			t.Errorf("text(1) = %#x, want null for index equal to count", got)
+		}
+	})
+
+	t.Run("clear bounds", func(t *testing.T) {
+		// A 32-bit read of count includes line_height and yields 65537.
+		// Back the entire erroneous write so it fails an assertion safely.
+		items := newCmem(t, (1+1<<16)*itemSize)
+		data.setPtr(24, items)
+		items.set8(itemSize-1, 0xaa)
+		items.set8(itemSize, 0xbb)
+		ctest_nox_xxx_wndListboxProcPre_4A30D0(win.ptr(0), 0x400F, 1, 0)
+		if got := items.u8(itemSize - 1); got != 0 {
+			t.Errorf("last byte of item = %#x, want zero after clear", got)
+		}
+		if got := items.u8(itemSize); got != 0xbb {
+			t.Errorf("byte past item = %#x, want unchanged 0xbb", got)
+		}
+	})
+}

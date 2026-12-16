@@ -17,6 +17,8 @@ type testNet struct {
 }
 
 func newTestNet(t testing.TB) *testNet {
+	// Also restore out-of-range sequence slots (indices 32-33) written by tests that pass player index up to 33.
+	_ = cmemmap(0x5D4594, 1565524+0x40, 4).restored(t)
 	return &testNet{
 		cls:  cmemmap(0x5D4594, 1565508, 4).restored(t),
 		head: cvar(ctestvar_dword_5d4594_1565512()).restored(t),

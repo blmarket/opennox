@@ -80,6 +80,7 @@ func TestSmallLegacyFiles325(t *testing.T) {
 		dirWins[i] = dw
 		*(*uint32)(unsafe.Add(packP, 232+4*i)) = uint32(uintptr(dwP))
 	}
+	_ = cmemmap(0x5D4594, 1047940, 1049684-1047940).restored(t)
 	*memmap.PtrUint32(0x5D4594, 1048148) = uint32(uintptr(wTrapBaseP))
 	for row := 0; row < 4; row++ {
 		baseOff := uintptr(1048196 + 256*row)

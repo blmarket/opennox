@@ -57,7 +57,7 @@ func TestSmallLegacyFiles334(t *testing.T) {
 	defer func() { Sub_4E71F0 = oldSub4E71F0 }()
 
 	oldFlags := noxflags.GetGame()
-	defer noxflags.SetGame(oldFlags)
+	defer func() { noxflags.UnsetGame(noxflags.GetGame()); noxflags.SetGame(oldFlags) }()
 
 	s.Types.Free()
 	if err := s.Types.ReadObjectType(&things.Thing{Name: "TestObj334"}); err != nil {

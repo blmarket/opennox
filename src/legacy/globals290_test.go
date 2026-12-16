@@ -29,6 +29,8 @@ func TestSmallLegacyFiles290(t *testing.T) {
 	_ = newTestNet(t)
 	_ = newTestNetList(t, s)
 	_ = traceSounds(t, s)
+	_ = cmemmap(0x5D4594, 371364, 16).restored(t)
+	_ = cmemmap(0x5D4594, 371500, 16).restored(t)
 
 	tg := newTestGUI(t)
 	var calls []any

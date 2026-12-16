@@ -180,6 +180,9 @@ func sub_459650(title *C.wchar2_t) int {
 //export sub_459C10
 func sub_459C10() C.int {
 	v0 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046492))), 10119)
+	if v0 == nil {
+		return 0
+	}
 	return C.int(sub_459650((*C.wchar2_t)(unsafe.Add(unsafe.Pointer(v0), 108))))
 }
 
@@ -1210,7 +1213,7 @@ func sub_4EDD70() C.int {
 		for v2 != 0 {
 			v3 := *(*uintptr)(unsafe.Pointer(v2 + 124*4))
 			if (*(*uint32)(unsafe.Pointer(v2 + 2*4)) & 0x10000000) != 0 {
-				C.sub_4ED970(50.0, (*C.float2)(unsafe.Add(unsafe.Pointer(i), 56)), &a3)
+				sub_4ED970(50.0, (*C.float2)(unsafe.Add(unsafe.Pointer(i), 56)), &a3)
 				C.nox_xxx_drop_4ED790(i, (*C.nox_object_t)(unsafe.Pointer(v2)), &a3)
 			}
 			v2 = v3
@@ -1245,7 +1248,7 @@ func sub_4F1F20() {
 						if v8 := C.nox_xxx_newObjectByTypeID_4E3810(internCStr("Quiver")); v8 != nil {
 							pos7 := (*C.float2)(unsafe.Add(p7, 7*8))
 							a3 = *pos7
-							C.sub_4ED970(30.0, pos7, &a3)
+							sub_4ED970(30.0, pos7, &a3)
 							C.nox_xxx_createAt_4DAA50(v8, nil, a3.field_0, a3.field_4)
 						}
 					}
