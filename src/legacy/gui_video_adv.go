@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "client__gui__window.h"
 extern unsigned int nox_client_translucentFrontWalls_805844;
 extern unsigned int nox_client_highResFrontWalls_80820;
 extern unsigned int nox_client_highResFloors_154952;

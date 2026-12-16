@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME5.h"
 #include "GAME5_2.h"
 void nox_xxx_scriptDialog_548D30(nox_object_t* a1p, char a2);

@@ -1,9 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "noxstring.h"
 #include <string.h>
+#include "defs.h"
 extern int nox_server_gameSettingsUpdated;
 extern uint32_t dword_5d4594_2386576;
 extern uint32_t dword_587000_230092;

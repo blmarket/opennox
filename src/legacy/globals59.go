@@ -1,8 +1,8 @@
 package legacy
 
 /*
+#include <string.h>
 #include "defs.h"
-#include "noxstring.h"
 */
 import "C"
 import (

@@ -1,12 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME1.h"
-#include "GAME2.h"
+#include <stdint.h>
 #include "client__gui__window.h"
-#include "client__gui__guibook.h"
-#include "client__drawable__drawable.h"
 
 extern nox_window* nox_win_unk1;
 extern uint32_t dword_5d4594_1046656;

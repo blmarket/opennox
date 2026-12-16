@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <stdlib.h>
 #include "defs.h"
 extern nox_list_item_t nox_gui_wol_servers_list;
 extern uint32_t dword_5d4594_1045684;

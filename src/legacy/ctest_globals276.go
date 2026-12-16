@@ -2,20 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "client__draw__arrowdraw.h"
-#include "client__draw__boulderdraw.h"
-#include "client__draw__canidraw.h"
-#include "client__draw__glyphdraw.h"
-#include "client__draw__maidendraw.h"
-#include "client__draw__partscrn.h"
-#include "client__draw__weapondraw.h"
-#include "client__gui__guigen.h"
-#include "client__io__win95__focus.h"
-#include "client__network__deathmsg.h"
-#include "server__ability__ability.h"
-#include "server__gamemech__explevel.h"
 
 extern obj_5D4594_754088_t* ptr_5D4594_754088;
 extern int ptr_5D4594_754088_cnt;

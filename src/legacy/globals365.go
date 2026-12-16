@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "GAME4_2.h"
+#include <stdint.h>
 */
 import "C"
 import (

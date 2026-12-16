@@ -1,12 +1,7 @@
 package legacy
 
 /*
-#include <stdint.h>
 #include <stdlib.h>
-#include <string.h>
-#include "defs.h"
-#include "client__gui__guibrief.h"
-#include "client__gui__guispell.h"
 #include "GAME2.h"
 
 extern uint32_t dword_8531A0_2576;

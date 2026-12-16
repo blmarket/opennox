@@ -2,30 +2,13 @@ package legacy
 
 /*
 #include <stdlib.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
 #include "GAME2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
-#include "GAME5.h"
-#include "GAME5_2.h"
-#include "client__system__parsecmd.h"
-#include "common__object__armrlook.h"
-#include "common__object__weaplook.h"
-#include "common__system__team.h"
 #include "client__gui__servopts__playrlst.h"
-#include "client__system__ctrlevnt.h"
-#include "client__video__draw_common.h"
-#include "common__binfile.h"
-#include "common__magic__speltree.h"
-#include "common__net_list.h"
-#include "common__strman.h"
-#include "client__gui__window.h"
 #include "client__io__win95__focus.h"
-#include "input_common.h"
 
 extern uint32_t dword_5d4594_527656;
 extern uint32_t dword_5d4594_526276;

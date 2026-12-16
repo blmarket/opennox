@@ -1,20 +1,13 @@
 package legacy
 
 /*
-#include <stdint.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 
 int nox_common_randomInt_415FA0(int a1, int a2);

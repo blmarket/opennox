@@ -1,15 +1,9 @@
 package legacy
 
 /*
-#include "GAME1_2.h"
-#include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
 #include "GAME3.h"
 #include "GAME3_2.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME5_2.h"
 #include "client__shell__noxworld.h"
 #include "client__shell__selchar.h"
 #include "client__shell__mainmenu.h"

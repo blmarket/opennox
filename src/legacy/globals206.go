@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <stdlib.h>
 #include "defs.h"
 extern uint32_t dword_5d4594_1045428;
 extern void* dword_587000_127004;

@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
 import "C"
 import "unsafe"
 

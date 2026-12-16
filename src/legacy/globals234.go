@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 extern uint32_t nox_color_white_2523948;
 extern uint32_t dword_5d4594_1049864;
 extern uint32_t dword_5d4594_1062480;

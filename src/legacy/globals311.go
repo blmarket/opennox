@@ -1,45 +1,15 @@
 package legacy
 
 /*
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include "compat.h"
-#include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
 #include "GAME1_3.h"
-#include "GAME2.h"
 #include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
 #include "GAME3.h"
-#include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME5_2.h"
-#include "client__draw__animdraw.h"
-#include "client__drawable__drawable.h"
-#include "client__video__draw_common.h"
-#include "common__system__team.h"
-#include "client__gui__guicon.h"
-#include "client__gui__guiquit.h"
-#include "client__gui__window.h"
-#include "client__shell__mainmenu.h"
-#include "client__shell__noxworld.h"
-#include "client__shell__optsback.h"
-#include "client__shell__selchar.h"
-#include "client__shell__selclass.h"
-#include "client__shell__selcolor.h"
-#include "client__draw__drawrays.h"
-#include "client__draw__fx.h"
-#include "client__draw__lvupdraw.h"
-#include "common/fs/nox_fs.h"
-#include "common__binfile.h"
-#include "common__crypt.h"
-#include "input.h"
-#include "input_common.h"
 
 extern uint32_t dword_5d4594_1307716;
 extern uint32_t dword_5d4594_1307720;
@@ -47,7 +17,6 @@ extern uint32_t dword_5d4594_1307720;
 static int g311_wnd_call94(int wnd, int a, int b, int c) {
 	return nox_window_call_field_94((nox_window*)wnd, a, b, c);
 }
-
 */
 import "C"
 import (

@@ -3,11 +3,9 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME4_3.h"
 #include "GAME5.h"
 #include "GAME5_2.h"
-#include "client__gui__window.h"
 */
 import "C"
 import "unsafe"

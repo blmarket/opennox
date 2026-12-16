@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
 import "C"
 
 // Functions of the collides of mimics (of the actions of their attacks of enemies, and their script

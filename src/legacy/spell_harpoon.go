@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_3.h"
-#include "GAME5_2.h"
-*/
 import "C"
 import "github.com/opennox/opennox/v1/server"
 

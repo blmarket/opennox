@@ -1,8 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
-extern int nox_cheat_allowall;
+#include <stdbool.h>
+#include <stdlib.h>
+#include <string.h>
 */
 import "C"
 import (
@@ -77,7 +78,7 @@ func nox_xxx_loadModifyers_4158C0() **C.char {
 func nox_xxx_playerCheckStrength_4F3180(a1p, item *nox_object_t) C.bool {
 	// Whether the player a1p is strong enough for the item (of the definitions of its type: of the
 	// armors of the class 0x2000000, else of the weapons), of all of the cheat.
-	if C.nox_cheat_allowall != 0 {
+	if cheatAllowAll != 0 {
 		return true
 	}
 	p, it := unsafe.Pointer(a1p), unsafe.Pointer(item)

@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "client__gui__window.h"
 int sub_4BDFD0();
 char  mix_MouseKeyboardWeaponRoll(nox_object_t* playerObj, char a2);
 int getFlagValueFromFlagIndex(signed int a1);

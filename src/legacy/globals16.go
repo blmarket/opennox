@@ -1,8 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <string.h>
+#include "defs.h"
 extern void* nox_alloc_screenParticles_806044;
 extern void* nox_alloc_tradeItems_2386496;
 extern void* nox_alloc_tradeSession_2386492;

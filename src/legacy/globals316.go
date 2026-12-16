@@ -1,12 +1,9 @@
 package legacy
 
 /*
-#include <stdio.h>
+#include <wctype.h>
 #include <stdlib.h>
 #include <string.h>
-#include <wctype.h>
-#include "defs.h"
-#include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
 #include "GAME1_3.h"
@@ -16,23 +13,11 @@ package legacy
 #include "GAME2_3.h"
 #include "GAME3.h"
 #include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
-#include "client__gui__window.h"
-#include "client__gui__guicon.h"
 #include "client__gui__gadgets__listbox.h"
 #include "common__binfile.h"
 #include "common/fs/nox_fs.h"
 #include "input.h"
-#include "common__strman.h"
-#include "operators.h"
-#include "nox_wchar.h"
 
 extern uint64_t qword_581450_9552;
 extern uint64_t qword_581450_9544;

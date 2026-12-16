@@ -1,11 +1,10 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern uint32_t dword_5d4594_1203840;
 extern uint32_t dword_5d4594_1203836;
 extern uint32_t dword_8531A0_2576;
-extern int nox_cheat_allowall;
 extern uint32_t dword_5d4594_1305680;
 extern uint32_t nox_server_sanctuaryHelp_54276;
 */
@@ -78,7 +77,7 @@ func sub_57B450(a1p *nox_drawable) C.int {
 	if p == nil || memmap.Uint32(0x852978, 8) == 0 || pi == 0 || ldU32(p, 108) == v1 && ldU8(intPtr(C.int(pi)), 2251) != 1 {
 		return 0
 	}
-	if C.nox_cheat_allowall != 0 {
+	if cheatAllowAll != 0 {
 		return 1
 	}
 	v2 := uint8(1 << ldU8(intPtr(C.int(pi)), 2251))

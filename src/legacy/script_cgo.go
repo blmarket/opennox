@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-#include "server__script__script.h"
-*/
 import "C"
 import (
 	"github.com/opennox/libs/log"

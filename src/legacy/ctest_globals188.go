@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_1.h"
 
 // The usable size of the memory that malloc allocated at p (of the size that the C code asked for),

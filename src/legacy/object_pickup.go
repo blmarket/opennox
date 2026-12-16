@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_3.h"
 #include "GAME4_3.h"
 int nox_xxx_pickupGold_4F3A60_obj_pickup(int a1, int a2, int a3);

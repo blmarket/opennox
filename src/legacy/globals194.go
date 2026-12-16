@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include <string.h>
 int sub_515C80(int a1, uint8_t* a2);
 */
 import "C"

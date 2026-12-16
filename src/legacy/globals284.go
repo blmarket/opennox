@@ -1,53 +1,29 @@
 package legacy
 
 /*
-#include <math.h>
-#include <stdint.h>
-#include <stdlib.h>
 #include <string.h>
-
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
-#include "GAME3.h"
 #include "GAME3_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 #include "MixPatch.h"
 #include "client/audio/ail/compat_mss.h"
 #include "client__draw__fx.h"
-#include "client__draw__lightning.h"
-#include "client__gui__guibook.h"
-#include "client__gui__guicon.h"
 #include "client__gui__guimsg.h"
 #include "client__gui__guiquit.h"
-#include "client__gui__window.h"
-#include "client__io__win95__focus.h"
-#include "client__network__cdecode.h"
-#include "client__shell__mainmenu.h"
-#include "client__shell__noxworld.h"
-#include "client__shell__selchar.h"
-#include "client__shell__selcolor.h"
-#include "client__system__ctrlevnt.h"
-#include "client__system__parsecmd.h"
 #include "client__video__draw_common.h"
-#include "common/fs/nox_fs.h"
-#include "common__binfile.h"
 #include "common__magic__speltree.h"
-#include "common__net_list.h"
 #include "common__strman.h"
-#include "common__system__team.h"
 #include "input_common.h"
 #include "server__system__trade.h"
 

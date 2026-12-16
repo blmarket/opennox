@@ -1,11 +1,8 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include "defs.h"
-#include "GAME4_2.h"
 extern uint32_t dword_5d4594_2487524;
 */
 import "C"

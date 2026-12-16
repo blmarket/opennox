@@ -3,9 +3,6 @@ package legacy
 /*
 #include <stdlib.h>
 #include "defs.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-#include "memmap.h"
 */
 import "C"
 import "unsafe"

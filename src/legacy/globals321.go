@@ -1,27 +1,18 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
 #include "GAME2_1.h"
-#include "GAME2_2.h"
 #include "GAME2_3.h"
 #include "GAME3.h"
-#include "GAME3_1.h"
 #include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
 #include "client__gui__gui_ctf.h"
-#include "client__gui__window.h"
 #include "client__gui__servopts__access.h"
 #include "client__gui__servopts__playrlst.h"
-#include "common__system__settings.h"
-#include "common__system__team.h"
 #include "common__strman.h"
 
 extern uint32_t dword_5d4594_1045460;

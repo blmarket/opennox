@@ -1,12 +1,7 @@
 package legacy
 
 /*
-#include "GAME3.h"
-#include "GAME1.h"
-#include "GAME1_2.h"
-#include "GAME2.h"
-#include "GAME2_2.h"
-#include "GAME3_3.h"
+#include <stdint.h>
 
 extern uint32_t nox_server_sendMotd_108752;
 */

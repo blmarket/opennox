@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__draw__arrowdraw.h"
 #include "client__draw__playerdraw.h"
 #include "client__draw__powderdraw.h"

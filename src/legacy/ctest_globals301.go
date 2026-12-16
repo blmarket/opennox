@@ -1,11 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME2_1.h"
 #include "GAME3_2.h"
-#include "common__object__modifier.h"
-#include "memmap.h"
 
 extern uint32_t dword_5d4594_1049484;
 extern uint32_t dword_5d4594_1049864;

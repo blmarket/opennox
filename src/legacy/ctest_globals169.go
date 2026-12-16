@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME2_1.h"
 #include "GAME3_3.h"
 void sub_495B50(void* a1p);

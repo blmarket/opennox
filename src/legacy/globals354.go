@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "GAME4_2.h"

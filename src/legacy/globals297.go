@@ -9,10 +9,7 @@ package legacy
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-
-#include "defs.h"
 #include "GAME1.h"
-#include "GAME1_1.h"
 #include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
@@ -20,25 +17,13 @@ package legacy
 #include "GAME2_2.h"
 #include "GAME2_3.h"
 #include "GAME3.h"
-#include "GAME3_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 #include "client__draw__partscrn.h"
-#include "client__gui__window.h"
 #include "client__shell__noxworld.h"
 #include "client__shell__selchar.h"
-#include "client__system__ctrlevnt.h"
-#include "common__log.h"
-#include "common__system__settings.h"
-#include "input.h"
 #include "input_common.h"
-#include "memmap.h"
 
 extern void* dword_5d4594_805984;
 extern void* nox_alloc_screenParticles_806044;

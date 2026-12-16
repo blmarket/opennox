@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 int nox_xxx_wndEditProc_487D70(nox_window* a1, int a2, int a3, int a4);
 int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2);
 int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2);

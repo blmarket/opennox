@@ -1,19 +1,15 @@
 package legacy
 
 /*
-#include "client__network__cdecode.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
 #include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
-#include "GAME3.h"
 #include "GAME3_1.h"
 #include "GAME3_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 #include "client__draw__fx.h"
 #include "client__gui__gui_ctf.h"
@@ -27,7 +23,6 @@ package legacy
 #include "client__shell__noxworld.h"
 #include "common__magic__speltree.h"
 #include "common__strman.h"
-#include "defs.h"
 
 extern uint32_t dword_8531A0_2576;
 extern uint32_t nox_client_gui_flag_1556112;

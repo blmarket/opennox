@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern uint32_t dword_5d4594_1565616;
 static char* nox_go_str_gameball_4E6150() { return "GameBall"; }
 */

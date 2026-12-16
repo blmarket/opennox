@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME4_2.h"
 #include "GAME4_3.h"
 int nox_script_GetQuestFloat_514C60();

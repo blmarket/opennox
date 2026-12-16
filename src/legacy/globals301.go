@@ -3,8 +3,6 @@ package legacy
 /*
 #include <stdlib.h>
 #include <string.h>
-
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -13,24 +11,15 @@ package legacy
 #include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
-#include "GAME3.h"
 #include "GAME3_1.h"
 #include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4_1.h"
 #include "GAME5_2.h"
 #include "client__drawable__drawable.h"
 #include "client__gui__guiinv.h"
 #include "client__gui__guijourn.h"
 #include "client__gui__guimeter.h"
 #include "client__gui__guispell.h"
-#include "client__gui__guitrade.h"
-#include "client__gui__tooltip.h"
-#include "client__gui__window.h"
-#include "client__video__draw_common.h"
 #include "common__magic__speltree.h"
-#include "common__object__modifier.h"
-#include "memmap.h"
 
 extern uint32_t dword_8531A0_2576;
 extern uint32_t dword_587000_136184;

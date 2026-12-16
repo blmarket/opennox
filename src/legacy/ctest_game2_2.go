@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME2_2.h"
 #include "GAME5_2.h"
 #include "common__object__modifier.h"

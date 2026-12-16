@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1_2.h"
 int sub_56FB60(nox_object_t* item);
 */

@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__draw__spiderspitdraw.h"
 #include "client__draw__glowdraw.h"
 */

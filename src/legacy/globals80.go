@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern uint32_t nox_color_white_2523948;
 */
 import "C"

@@ -1,11 +1,9 @@
 package legacy
 
 /*
-#include <stddef.h>
 #include "nox_wchar.h"
 
 extern unsigned int nox_client_consoleIsServer_823684;
-extern int nox_cheat_allowall;
 extern int nox_cheat_charmall;
 
 int nox_cmd_set_cycle(int, int, wchar2_t**);
@@ -46,8 +44,10 @@ import (
 	"github.com/opennox/libs/console"
 )
 
+var cheatAllowAll int32
+
 func CheatEquipAll(v bool) {
-	C.nox_cheat_allowall = C.int(bool2int(v))
+	cheatAllowAll = int32(bool2int(v))
 }
 
 func CheatCharmAll(v bool) {

@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stddef.h>
 extern unsigned int dword_5d4594_2489424;
 */
 import "C"

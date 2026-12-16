@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_1.h"
 int sub_4730D0(int2* a1, unsigned char a2, int a3);
 int sub_4733B0(uint32_t* a1);

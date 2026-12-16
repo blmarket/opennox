@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 extern uint32_t dword_587000_87408;
 extern uint32_t nox_wol_wnd_gameList_815012;
 extern uint32_t dword_5d4594_1090120;

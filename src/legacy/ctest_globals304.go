@@ -1,8 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "client__network__cdecode.h"
 int nox_xxx_netOnPacketRecvCli_48EA70_switch(int a1, int op, unsigned char* data, int sz);
 */
 import "C"

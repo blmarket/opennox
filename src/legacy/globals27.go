@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "noxstring.h"
 extern uint32_t dword_5d4594_1599656;
 extern void* nox_alloc_vote_1599652;
 extern uint32_t nox_server_resetQuestMinVotes_229988;

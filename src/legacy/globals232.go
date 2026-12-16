@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <stdlib.h>
 #include "defs.h"
 extern nox_render_data_t* nox_draw_curDrawData_3799572;
 void sub_533EB0(int a1, int a2);

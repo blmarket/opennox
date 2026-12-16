@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3.h"
 #include "common__object__armrlook.h"
 #include "common__object__weaplook.h"

@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <string.h>
 #include "defs.h"
 extern uint32_t dword_5d4594_2386920;
 static char* nox_go_str_moonglow_4E5BF0() { return "Moonglow"; }

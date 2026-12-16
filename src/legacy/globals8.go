@@ -1,9 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "noxstring.h"
 #include <string.h>
+#include "defs.h"
 static char* nox_go_str_NONE() { return "NONE"; }
 extern uint32_t dword_5d4594_1046952;
 extern uint32_t nox_server_needInitNetCodeCache;
@@ -15,7 +14,6 @@ extern uint32_t nox_wol_servers_sorting_166704;
 extern uint32_t dword_5d4594_825736;
 extern uint32_t dword_5d4594_2516328;
 extern void* nox_xxx_aClosewoodengat_587000_133480;
-extern nox_server_netCodeCacheStruct nox_server_netCodeCache;
 extern int nox_server_gameSettingsUpdated;
 extern uint32_t dword_5d4594_2489436;
 extern uint32_t dword_5d4594_3835356;
@@ -273,11 +271,19 @@ func nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 
 // The cache of net codes: 16 entries (of an object, prev and next) in its free or used list.
 
+// Addresses are 32-bit words because the legacy list routines read and
+// write the links directly, including links into objArray itself.
+var netCodeCache struct {
+	firstFreeObject, lastFreeObject uint32
+	objArray                        [16]struct{ value, next, prev uint32 }
+	firstUsedObject, lastUsedObject uint32
+}
+
 func netCodeCacheList(used bool) *C.uint32_t {
 	if used {
-		return (*C.uint32_t)(unsafe.Pointer(&C.nox_server_netCodeCache.firstUsedObject))
+		return (*C.uint32_t)(unsafe.Pointer(&netCodeCache.firstUsedObject))
 	}
-	return (*C.uint32_t)(unsafe.Pointer(&C.nox_server_netCodeCache.firstFreeObject))
+	return (*C.uint32_t)(unsafe.Pointer(&netCodeCache.firstFreeObject))
 }
 
 //export nox_server_netCodeCache_lookupObj_4ECD90
@@ -286,7 +292,7 @@ func nox_server_netCodeCache_lookupObj_4ECD90(a1 C.int) C.int {
 	if C.nox_server_needInitNetCodeCache != 0 {
 		nox_server_netCodeCache_initArray_4ECE50()
 	}
-	v := unsafe.Pointer(C.nox_server_netCodeCache.firstUsedObject)
+	v := intPtr(C.int(netCodeCache.firstUsedObject))
 	if v == nil {
 		return 0
 	}
@@ -303,11 +309,11 @@ func nox_server_netCodeCache_lookupObj_4ECD90(a1 C.int) C.int {
 
 //export nox_server_netCodeCache_initArray_4ECE50
 func nox_server_netCodeCache_initArray_4ECE50() C.int {
-	c := &C.nox_server_netCodeCache
-	c.firstUsedObject = nil
-	c.lastUsedObject = nil
-	c.firstFreeObject = nil
-	c.lastFreeObject = nil
+	c := &netCodeCache
+	c.firstUsedObject = 0
+	c.lastUsedObject = 0
+	c.firstFreeObject = 0
+	c.lastFreeObject = 0
 	var res C.int
 	for i := range c.objArray {
 		res = sub_4ECDE0(netCodeCacheList(false), C.int(uintptr(unsafe.Pointer(&c.objArray[i]))))
@@ -323,10 +329,10 @@ func nox_server_netCodeCache_addObj_4ECEA0(a1 C.int) C.int {
 		stU32(intPtr(v), 0, uint32(a1))
 		return sub_4ECDE0(netCodeCacheList(true), v)
 	}
-	last := C.nox_server_netCodeCache.lastUsedObject
-	last.value = intPtr(a1)
-	sub_4ECE10(netCodeCacheList(true), C.int(uintptr(unsafe.Pointer(last))))
-	return sub_4ECDE0(netCodeCacheList(true), C.int(uintptr(unsafe.Pointer(last))))
+	last := C.int(netCodeCache.lastUsedObject)
+	stU32(intPtr(last), 0, uint32(a1))
+	sub_4ECE10(netCodeCacheList(true), last)
+	return sub_4ECDE0(netCodeCacheList(true), last)
 }
 
 //export sub_4ECFA0
@@ -335,7 +341,7 @@ func sub_4ECFA0(a1 *C.nox_object_t) C.int {
 	if C.nox_server_needInitNetCodeCache != 0 {
 		return C.int(C.nox_server_needInitNetCodeCache)
 	}
-	v := unsafe.Pointer(C.nox_server_netCodeCache.firstUsedObject)
+	v := intPtr(C.int(netCodeCache.firstUsedObject))
 	if v == nil {
 		return 0
 	}
@@ -356,7 +362,7 @@ func sub_4ECFE0() C.int {
 		return C.int(C.nox_server_needInitNetCodeCache)
 	}
 	var res C.int
-	for v := unsafe.Pointer(C.nox_server_netCodeCache.firstUsedObject); v != nil; {
+	for v := intPtr(C.int(netCodeCache.firstUsedObject)); v != nil; {
 		next := ldPtr(v, 8)
 		sub_4ECE10(netCodeCacheList(true), C.int(uintptr(v)))
 		res = sub_4ECDE0(netCodeCacheList(false), C.int(uintptr(v)))

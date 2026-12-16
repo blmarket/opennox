@@ -4,8 +4,6 @@ package legacy
 #include <stdlib.h>
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_3.h"
-#include "GAME2_2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
@@ -14,12 +12,7 @@ package legacy
 #include "GAME4_3.h"
 #include "GAME5.h"
 #include "GAME5_2.h"
-#include "common__crypt.h"
-#include "server__dbase__objdb.h"
 #include "server__script__script.h"
-#include "common__system__team.h"
-#include "client__gui__window.h"
-#include "client__video__draw_common.h"
 
 extern uint32_t dword_5d4594_2490504;
 extern uint32_t dword_5d4594_2491580;
@@ -29,7 +22,6 @@ extern uint32_t dword_5d4594_2491704;
 extern uint32_t dword_587000_292492;
 extern unsigned int dword_5d4594_2650652;
 extern unsigned int nox_player_netCode_85319C;
-
 */
 import "C"
 import (

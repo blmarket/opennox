@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_3.h"
 
 extern obj_5D4594_2650668_t** ptr_5D4594_2650668;

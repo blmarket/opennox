@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 static char* nox_go_str_mimic_534840() { return "Mimic"; }
 static char* nox_go_str_plant_534A10() { return "CarnivorousPlant"; }
 static char* nox_go_str_zombie_534A40() { return "Zombie"; }

@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "noxstring.h"
 */
 import "C"
 import "unsafe"

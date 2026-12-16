@@ -1,9 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <stdlib.h>
 #include <string.h>
+#include "defs.h"
 extern obj_5D4594_754088_t* ptr_5D4594_754088;
 extern obj_5D4594_754088_t* ptr_5D4594_754092;
 extern uint32_t dword_5d4594_1193348;

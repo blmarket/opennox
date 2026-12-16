@@ -1,11 +1,6 @@
 package legacy
 
 /*
-#include "GAME3.h"
-#include "GAME1.h"
-#include "GAME1_2.h"
-#include "GAME2.h"
-#include "GAME2_2.h"
 #include "GAME3_3.h"
 
 extern nox_gui_animation* nox_wnd_xxx_1307732;

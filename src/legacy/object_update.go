@@ -1,8 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
@@ -10,7 +8,6 @@ package legacy
 #include "GAME4_1.h"
 #include "GAME4_3.h"
 #include "GAME5.h"
-#include "server__magic__plyrspel.h"
 
 extern uint32_t nox_tile_def_cnt;
 extern unsigned int dword_5d4594_2650652;

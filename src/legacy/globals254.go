@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdlib.h>
+#include <string.h>
 #include "client__draw__canidraw.h"
 extern uint32_t nox_tile_def_cnt;
 extern nox_tileDef_t nox_tile_defs_arr[176];

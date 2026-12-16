@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
 import "C"
 
 // Functions of the flags of the weapons and armor of respawns (of the types allowed), ported to

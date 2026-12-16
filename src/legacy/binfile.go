@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include <stdbool.h>
+#include <stddef.h>
 #include <stdio.h>
 */
 import "C"

@@ -1,31 +1,20 @@
 package legacy
 
 /*
-#include <errno.h>
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
-#include "GAME2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
 #include "GAME5_2.h"
-#include "common__binfile.h"
 #include "common__crypt.h"
 #include "common__net_list.h"
-#include "common__system__team.h"
 #include "common/fs/nox_fs.h"
-#include "common__magic__speltree.h"
-#include "operators.h"
-#include "server__magic__plyrspel.h"
-#include "server__magic__spell__execdur.h"
 #include "server__script__file.h"
 #include "server__script__script.h"
 

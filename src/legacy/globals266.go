@@ -1,10 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME4_2.h"
-#include "GAME4_3.h"
 #include "GAME5.h"
 #include "GAME5_2.h"
 int nox_xxx_inventoryNameSignInit_4671E0();

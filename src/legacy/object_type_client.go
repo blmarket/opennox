@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "GAME2_3.h"
 #include "client__draw__debugdraw.h"
 
 bool nox_parse_thing_light_dir(nox_thing* obj, nox_memfile* f, char* attr_value);

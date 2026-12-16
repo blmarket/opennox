@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 extern uint32_t dword_5d4594_1045604;
 extern uint32_t dword_5d4594_1045636;
 extern void* nox_gui_itemAmount_dialog_1319228;

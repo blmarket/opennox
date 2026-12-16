@@ -2,8 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "GAME2_1.h"
-#include "GAME1.h"
 
 extern uint32_t dword_8531A0_2576;
 extern uint32_t nox_client_gui_flag_1556112;

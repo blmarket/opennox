@@ -3,7 +3,6 @@
 
 #include <stdint.h>
 #include <wchar.h>
-#include <wctype.h>
 
 #include "static_assert.h"
 

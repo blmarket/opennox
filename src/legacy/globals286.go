@@ -1,11 +1,8 @@
 package legacy
 
 /*
-#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -16,10 +13,8 @@ package legacy
 #include "GAME2_3.h"
 #include "GAME3_2.h"
 #include "client__gui__gamewin__gamewin.h"
-#include "client__gui__guibrief.h"
 #include "client__gui__guimsg.h"
 #include "client__gui__guispell.h"
-#include "client__gui__window.h"
 #include "common__magic__speltree.h"
 #include "common__strman.h"
 

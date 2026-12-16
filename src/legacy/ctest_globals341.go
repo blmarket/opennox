@@ -1,8 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME3_3.h"
+#include <stdint.h>
 
 static int g341_dmg_calls = 0;
 static int g341_dmg_last = 0;

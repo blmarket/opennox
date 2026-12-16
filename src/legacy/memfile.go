@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <stdint.h>
 #include "memfile.h"
 */
 import "C"

@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <string.h>
 int nox_xxx_XFerExit_4F4B90(int a1);
 int nox_xxx_XFerSpellReward_4F5F30(int* a1);
 void nullsub_22();

@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 void nox_xxx_recoilEffect_4E0640(int a1, int a2, int a3, int a4);
 int nox_xxx_effectProjectileSpeed_4E09B0(int a1, int a2, int a3, int a4, int a5);
 */

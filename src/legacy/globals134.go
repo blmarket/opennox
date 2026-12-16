@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 extern uint32_t dword_8531A0_2576;
 extern void* nox_xxx_aClosewoodengat_587000_133480;
 extern uint32_t dword_5d4594_1046864;

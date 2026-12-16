@@ -1,9 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <stdlib.h>
 #include <string.h>
+#include "defs.h"
 extern void* nox_alloc_tradeSession_2386492;
 extern void* nox_alloc_tradeItems_2386496;
 extern uint32_t dword_5d4594_2386500;

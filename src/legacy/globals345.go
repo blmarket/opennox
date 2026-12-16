@@ -1,19 +1,13 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include "defs.h"
-#include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 #include "common__gamemech__pausefx.h"
 #include "server__ability__ability.h"

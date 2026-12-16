@@ -3,8 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "server__script__builtin.h"
 void nox_script_StartupScreen_516600_A();
 int nox_script_BecomeEnemy_516810();
 */

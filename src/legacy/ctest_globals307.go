@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "GAME1_1.h"
 #include "common__system__team.h"
 extern void nox_common_list_clear_425760(nox_list_item_t* a1);
 extern nox_list_item_t* nox_common_list_getNext_425940(nox_list_item_t* a1);

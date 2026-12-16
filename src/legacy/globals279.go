@@ -3,7 +3,6 @@ package legacy
 /*
 #include <stdlib.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -19,19 +18,9 @@ package legacy
 #include "GAME4.h"
 #include "GAME4_1.h"
 #include "GAME4_2.h"
-#include "GAME4_3.h"
 #include "GAME5_2.h"
 #include "client__audio__audevent.h"
-#include "client__draw__fx.h"
-#include "client__gui__gadgets__listbox.h"
-#include "client__gui__guicon.h"
-#include "client__gui__guijourn.h"
-#include "client__gui__guimsg.h"
-#include "client__gui__guivote.h"
-#include "client__gui__servopts__guiserv.h"
-#include "client__gui__window.h"
 #include "common__magic__speltree.h"
-#include "common__system__team.h"
 #include "server__magic__plyrspel.h"
 #include "server__mapgen__generate__populate.h"
 
@@ -54,10 +43,6 @@ extern uint32_t dword_5d4594_2487580;
 static int nox_go_window_call_94_279(int w, int a1, int a2, int a3) {
 	return nox_window_call_field_94(w, a1, a2, a3);
 }
-
-
-
-
 */
 import "C"
 import (

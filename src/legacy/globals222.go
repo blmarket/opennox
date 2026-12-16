@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 int sub_4CE340(int a1, int a2);
 */
 import "C"

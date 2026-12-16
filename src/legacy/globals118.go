@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 static char* nox_go_str_material7_4133D0() { return "Material7"; }
 */
 import "C"

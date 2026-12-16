@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdlib.h>
 #include "client__draw__animdraw.h"
 #include "client__draw__staticdraw.h"
 */

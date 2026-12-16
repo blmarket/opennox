@@ -1,6 +1,8 @@
 package legacy
 
 /*
+#include <stdlib.h>
+#include <string.h>
 #include "defs.h"
 */
 import "C"

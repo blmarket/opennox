@@ -1,10 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "noxstring.h"
 #include <stdlib.h>
 #include <string.h>
+#include "defs.h"
 extern uint32_t dword_5d4594_1305788;
 extern uint32_t dword_5d4594_2516328;
 extern uint32_t dword_5d4594_2516344;

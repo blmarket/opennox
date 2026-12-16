@@ -17,24 +17,15 @@ package legacy
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME5_2.h"
-#include "client__drawable__drawable.h"
-#include "common__system__team.h"
 #include "client__gui__chathelp.h"
-#include "client__gui__gadgets__listbox.h"
 #include "client__gui__guicon.h"
 #include "client__gui__guiinv.h"
 #include "client__gui__guiquit.h"
-#include "client__gui__guivote.h"
-#include "client__gui__window.h"
-#include "client__network__cdecode.h"
-#include "client__network__deathmsg.h"
 #include "client__shell__noxworld.h"
 #include "client__draw__fx.h"
 #include "client__gui__guibook.h"
 #include "client__video__draw_common.h"
 #include "common__magic__speltree.h"
-#include "common__net_list.h"
-#include "defs.h"
 #include "input_common.h"
 
 extern int nox_win_height;
@@ -62,9 +53,6 @@ static void c293_call_draw_fn(void* fn, int vp, int dr) {
 static uint32_t c293_fn_4CA540() {
 	return (uint32_t)(uintptr_t)&nox_xxx_sprite_4CA540;
 }
-
-
-
 */
 import "C"
 import (

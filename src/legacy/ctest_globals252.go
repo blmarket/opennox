@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1_1.h"
 #include "GAME4.h"
 int* nox_server_scriptMoveTo_5123C0(int a1, int a2);

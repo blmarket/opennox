@@ -1,9 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME5_2.h"
 #include <stdlib.h>
+#include "defs.h"
 
 extern uint32_t dword_5d4594_815052;
 extern uint32_t dword_5d4594_2516328;

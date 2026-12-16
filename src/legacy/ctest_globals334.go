@@ -1,8 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME4_3.h"
+#include <stdint.h>
 
 extern void nullsub_36();
 static void* g334_get_nullsub36(void) { return (void*)nullsub_36; }

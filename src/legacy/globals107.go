@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 static char* nox_go_str_gameball_4FDC10() { return "GameBall"; }
 static char* nox_go_str_crown_4FDC10() { return "Crown"; }
 */

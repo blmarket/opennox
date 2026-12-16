@@ -4,10 +4,7 @@ package legacy
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "defs.h"
 #include "GAME3_2.h"
-#include "GAME5_2.h"
-#include "noxstring.h"
 
 extern uint32_t dword_5d4594_2516328;
 extern uint32_t dword_5d4594_2516344;

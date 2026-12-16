@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <string.h>
 static char* nox_go_str_pixie_4E81D0() { return "Pixie"; }
 */

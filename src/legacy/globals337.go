@@ -1,12 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_2.h"
-#include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
 
 static inline uint32_t g337_get_2650652(void) {

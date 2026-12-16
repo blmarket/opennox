@@ -1,13 +1,7 @@
 package legacy
 
 /*
-#include <string.h>
-#include "defs.h"
 #include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME2.h"
-#include "client__gui__window.h"
-#include "client__gui__servopts__access.h"
 
 extern uint32_t dword_5d4594_1045460;
 extern uint32_t dword_5d4594_1045464;

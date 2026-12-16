@@ -3,7 +3,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include "nox_wchar.h"
 int nox_cmd_set_sysop(int tokInd, int tokCnt, wchar2_t** tokens);
 int nox_cmd_allow_user(int tokInd, int tokCnt, wchar2_t** tokens);
 int nox_cmd_allow_ip(int tokInd, int tokCnt, wchar2_t** tokens);

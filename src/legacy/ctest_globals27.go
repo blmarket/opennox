@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME4.h"
 extern uint32_t nox_server_resetQuestMinVotes_229988;
 extern uint32_t nox_server_kickQuestPlayerMinVotes_229992;

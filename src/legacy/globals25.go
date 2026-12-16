@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 extern uint32_t nox_wol_server_result_cnt_815088;
 extern nox_window* nox_wol_wnd_world_814980;
 extern uint32_t dword_5d4594_1309812;

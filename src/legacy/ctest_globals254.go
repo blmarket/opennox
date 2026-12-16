@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME2_2.h"
 #include "client__draw__canidraw.h"

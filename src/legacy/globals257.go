@@ -1,6 +1,7 @@
 package legacy
 
 /*
+#include <stdlib.h>
 #include "defs.h"
 extern uint32_t dword_5d4594_2490508;
 extern void* nox_alloc_spawn_2386216;

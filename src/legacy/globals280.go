@@ -1,9 +1,7 @@
 package legacy
 
 /*
-#include <stdlib.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -16,31 +14,18 @@ package legacy
 #include "GAME3_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
-#include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
-#include "GameEx.h"
-#include "client__draw__magicdrw.h"
 #include "client__drawable__drawable.h"
 #include "client__gui__gamewin__gamewin.h"
 #include "client__gui__guiinput.h"
-#include "client__gui__guimsg.h"
-#include "client__gui__guitrade.h"
 #include "client__gui__servopts__spelllst.h"
-#include "client__gui__window.h"
 #include "client__system__ctrlevnt.h"
 #include "client__video__draw_common.h"
 #include "common__magic__speltree.h"
-#include "common__system__team.h"
 #include "server__gamemech__explevel.h"
-#include "server__magic__plyrspel.h"
-#include "server__script__activator.h"
-#include "server__script__builtin.h"
 #include "server__script__internal.h"
-#include "server__script__script.h"
 
 extern uint32_t dword_5d4594_1313804;
 extern uint32_t nox_color_white_2523948;

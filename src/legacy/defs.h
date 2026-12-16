@@ -2,12 +2,9 @@
 #define NOX_DEFS_H
 
 #include "memfile.h"
-#include <ctype.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
-#include <stdlib.h>
-#include <string.h>
-#include <wctype.h>
 
 #define NOX_DEFAULT_WIDTH 640
 #define NOX_DEFAULT_HEIGHT 480
@@ -1504,14 +1501,6 @@ typedef struct {
 	void* prev;
 } nox_dblLinkedList;
 _Static_assert(sizeof(nox_dblLinkedList) == 12, "wrong size of nox_dblLinkedList structure!");
-
-typedef struct {
-	nox_dblLinkedList* firstFreeObject;
-	nox_dblLinkedList* lastFreeObject;
-	nox_dblLinkedList objArray[16];
-	nox_dblLinkedList* firstUsedObject;
-	nox_dblLinkedList* lastUsedObject;
-} nox_server_netCodeCacheStruct;
 
 typedef struct nox_screenParticle nox_screenParticle;
 typedef struct nox_screenParticle {

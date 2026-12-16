@@ -2,27 +2,15 @@ package legacy
 
 /*
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME4_1.h"
 #include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
-#include "GAME5_2.h"
 #include "common__crypt.h"
-#include "operators.h"
 
 extern uint32_t dword_5d4594_1568868;
 extern unsigned int dword_5d4594_2650652;

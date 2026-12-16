@@ -1,7 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include <string.h>
+#include "client__gui__window.h"
 extern void* nox_xxx_aClosewoodengat_587000_133480;
 */
 import "C"

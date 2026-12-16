@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern int nox_win_width;
 extern int nox_win_height;
 */

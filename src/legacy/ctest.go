@@ -2,7 +2,8 @@ package legacy
 
 /*
 #include <stdlib.h>
-#include "defs.h"
+#include "GAME1.h"
+#include "client__draw__staticdraw.h"
 
 // A callback for the tests: it records its arguments.
 static int ctest_cb_a, ctest_cb_b;
@@ -45,10 +46,6 @@ static int ctest_cb6_reset() {
 	ctest_cb6_n = 0;
 	return n;
 }
-#include "memfile.h"
-#include "GAME1.h"
-#include "client__draw__staticdraw.h"
-#include "client__gui__window.h"
 */
 import "C"
 import "unsafe"

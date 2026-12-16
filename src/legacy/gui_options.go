@@ -1,9 +1,6 @@
 package legacy
 
 /*
-#include "client__gui__window.h"
-#include "GAME1_2.h"
-#include "GAME3.h"
 #include "GAME3_1.h"
 #include "client__shell__inputcfg__inputcfg.h"
 extern void* dword_5d4594_1309720;

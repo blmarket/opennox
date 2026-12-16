@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__draw__staticdraw.h"
 #include "client__draw__animdraw.h"
 #include "client__draw__parse__parse.h"

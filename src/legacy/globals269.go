@@ -1,12 +1,9 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include "defs.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_2.h"
-#include "GAME5.h"
 
 extern void* nox_alloc_hit_2491548;
 extern uint32_t dword_5d4594_2491544;

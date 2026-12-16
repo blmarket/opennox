@@ -3,8 +3,6 @@ package legacy
 /*
 #include <stdlib.h>
 #include "GAME1_1.h"
-#include "GAME2_3.h"
-#include "client__shell__noxworld.h"
 extern nox_render_data_t* nox_draw_curDrawData_3799572;
 extern nox_list_item_t nox_gui_wol_servers_list;
 extern uint32_t nox_wol_servers_sorting_166704;

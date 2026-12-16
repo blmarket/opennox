@@ -1,9 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <stdlib.h>
 #include <string.h>
+#include "defs.h"
 */
 import "C"
 import "unsafe"

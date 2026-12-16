@@ -1,9 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "client__gui__guiinv.h"
-#include "client__gui__window.h"
 #include "client__drawable__drawable.h"
 #include "client__gui__guimsg.h"
 #include "client__gui__tooltip.h"
@@ -60,7 +57,6 @@ extern uint32_t nox_color_black_2650656;
 extern uint32_t nox_color_orange_2614256;
 
 extern nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX];
-
 */
 import "C"
 import (

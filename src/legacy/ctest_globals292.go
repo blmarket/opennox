@@ -1,8 +1,6 @@
 package legacy
 
 /*
-#include "GAME2_3.h"
-#include "client__gui__guivote.h"
 #include "client__network__deathmsg.h"
 int sub_495430();
 extern uint32_t dword_5d4594_1197308;

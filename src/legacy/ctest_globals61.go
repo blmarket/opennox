@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "server__system__server.h"
 */
 import "C"

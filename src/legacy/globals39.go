@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 static char* nox_go_str_glyph_4EF6F0() { return "Glyph"; }
 static char* nox_go_str_crown_4E7BE0() { return "Crown"; }
 static char* nox_go_str_gameball_4E7C30() { return "GameBall"; }

@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "client__gui__window.h"
-*/
 import "C"
 import (
 	"unsafe"

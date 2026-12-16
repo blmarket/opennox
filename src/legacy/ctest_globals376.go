@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "common/fs/nox_fs.h"
 */
 import "C"

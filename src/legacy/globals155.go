@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
 import "C"
 
 // Functions of the reports of the healths and the manas of the players, ported to Go. They keep

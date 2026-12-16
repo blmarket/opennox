@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 static char* nox_go_str_trigger_53B1B0() { return "Trigger"; }
 static char* nox_go_str_plate_53B1B0() { return "PressurePlate"; }
 */

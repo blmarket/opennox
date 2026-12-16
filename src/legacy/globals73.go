@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include "nox_wchar.h"
 static char* nox_go_str_smallfist_551BF0() { return "SmallFist"; }
 static char* nox_go_str_mediumfist_551BF0() { return "MediumFist"; }
 static char* nox_go_str_largefist_551BF0() { return "LargeFist"; }

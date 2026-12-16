@@ -1,8 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <stdlib.h>
+#include "defs.h"
 extern void* nox_alloc_respawn_1568020;
 extern uint32_t dword_5d4594_1568024;
 extern uint32_t nox_xxx_respawnAllow_587000_205200;

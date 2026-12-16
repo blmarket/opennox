@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include "client__gui__window.h"
 extern uint32_t dword_5d4594_826028;
 extern uint32_t dword_5d4594_826032;
 extern void* dword_5d4594_815000;

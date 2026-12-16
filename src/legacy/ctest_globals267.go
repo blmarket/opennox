@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_3.h"

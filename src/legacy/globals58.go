@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 static char* nox_go_str_gameball_550480() { return "GameBall"; }
 */
 import "C"

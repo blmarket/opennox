@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__draw__glowdraw.h"
 */
 import "C"

@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 static char* nox_go_str_undeadkiller_531420() { return "UndeadKiller"; }
 */
 import "C"

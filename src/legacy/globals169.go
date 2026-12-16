@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern uint32_t dword_5d4594_2488604;
 extern uint32_t dword_5d4594_2488608;
 void nox_xxx_collideFist_4EADF0(int a1, int a2);

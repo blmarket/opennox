@@ -1,8 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME4_3.h"
+#include <stdint.h>
 */
 import "C"
 import "unsafe"

@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__gui__guicon.h"
 */
 import "C"

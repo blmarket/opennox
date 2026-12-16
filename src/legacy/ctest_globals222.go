@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__drawable__update__dball.h"
 #include "client__drawable__update__cloud.h"
 #include "client__drawable__update__healup.h"

@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "client__gui__window.h"
 extern uint32_t dword_5d4594_805820;
 extern uint32_t nox_xxx_useAudio_587000_80772;
 extern uint32_t dword_5d4594_815052;

@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME4_2.h"
 #include "client__gui__guirank.h"
 #include "client__shell__noxworld.h"

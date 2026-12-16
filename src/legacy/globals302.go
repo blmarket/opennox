@@ -11,19 +11,12 @@ package legacy
 #include "GAME2_3.h"
 #include "GAME3.h"
 #include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4_1.h"
 #include "GAME5_2.h"
 #include "client__drawable__drawable.h"
-#include "client__gui__window.h"
 #include "client__gui__guiinv.h"
-#include "client__gui__guicon.h"
 #include "client__gui__guirank.h"
 #include "client__gui__guimeter.h"
-#include "client__video__draw_common.h"
 #include "common__net_list.h"
-#include "common__system__team.h"
 
 extern uint32_t dword_8531A0_2576;
 extern uint32_t dword_5d4594_1062552;

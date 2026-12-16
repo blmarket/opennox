@@ -1,47 +1,23 @@
 package legacy
 
 /*
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include "compat.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
 #include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
-#include "client__system__parsecmd.h"
-#include "common__log.h"
 #include "common__net_list.h"
-#include "common__system__team.h"
-#include "server__mapgen__generate__populate.h"
-#include "server__system__server.h"
 #include "client__gui__chathelp.h"
-#include "client__gui__conntype.h"
 #include "client__gui__servopts__guiserv.h"
-#include "client__gui__window.h"
-#include "client__drawable__update__cloud.h"
-#include "client__drawable__update__dball.h"
-#include "MixPatch.h"
-#include "client__video__draw_common.h"
 #include "common/fs/nox_fs.h"
-#include "common__crypt.h"
-#include "common__magic__speltree.h"
-#include "defs.h"
-#include "server__script__builtin.h"
 
 extern uint32_t nox_server_sendMotd_108752;
 extern uint32_t nox_server_sanctuaryHelp_54276;
@@ -64,9 +40,6 @@ static void g310_call_v2_i(void* fn, int a, int b) {
 static void g310_call_v5(void* fn, int a, int b, int c, uint32_t d, int e) {
 	((void (*)(int, int, int, uint32_t, int))fn)(a, b, c, d, e);
 }
-
-
-
 */
 import "C"
 import (

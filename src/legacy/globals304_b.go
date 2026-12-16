@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "client__network__cdecode.h"
+#include <string.h>
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -13,12 +13,10 @@ package legacy
 #include "GAME3.h"
 #include "GAME3_1.h"
 #include "GAME3_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 #include "client__draw__drawrays.h"
 #include "client__draw__fx.h"
 #include "client__gui__chathelp.h"
-#include "client__gui__gui_ctf.h"
 #include "client__gui__guicon.h"
 #include "client__gui__guigen.h"
 #include "client__gui__guimsg.h"
@@ -26,8 +24,6 @@ package legacy
 #include "client__network__inform.h"
 #include "common__random.h"
 #include "common__strman.h"
-#include "common__system__team.h"
-#include "defs.h"
 
 extern uint32_t dword_5d4594_1200832;
 extern uint32_t dword_5d4594_1200776;

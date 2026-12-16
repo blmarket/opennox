@@ -1,9 +1,8 @@
 package legacy
 
 /*
-#include <math.h>
 #include <wctype.h>
-#include "defs.h"
+#include <math.h>
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -14,20 +13,8 @@ package legacy
 #include "GAME2_3.h"
 #include "GAME3.h"
 #include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
-#include "GAME5_2.h"
-#include "client__gui__window.h"
-#include "client__gui__guicon.h"
 #include "common__crypt.h"
-#include "common__strman.h"
-#include "operators.h"
-#include "nox_wchar.h"
 
 extern uint32_t dword_5d4594_1307724;
 extern uint32_t dword_5d4594_1307736;

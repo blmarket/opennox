@@ -1,14 +1,8 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
-#include "defs.h"
-#include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME2.h"
-#include "GAME3_3.h"
 #include "GAME4_2.h"
 #include "common__magic__speltree.h"
 */

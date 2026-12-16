@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "client__gui__gadgets__listbox.h"
 
 extern uint32_t dword_8531A0_2576;
 extern uint32_t dword_8531A0_2572;

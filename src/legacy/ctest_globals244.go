@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME2_2.h"
 #include "client__gui__guishop.h"
 extern void* nox_client_spriteUnderCursorXxx_1096644;

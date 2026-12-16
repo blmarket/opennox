@@ -1,9 +1,7 @@
 package legacy
 
 /*
-#include <stdint.h>
 #include <stdlib.h>
-#include "defs.h"
 #include "GAME1.h"
 */
 import "C"

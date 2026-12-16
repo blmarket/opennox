@@ -1,34 +1,17 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME1.h"
-#include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
 #include "GAME3_1.h"
-#include "GAME3_2.h"
 #include "GAME4.h"
 #include "client__draw__animdraw.h"
-#include "client__draw__armordraw.h"
-#include "client__draw__basedraw.h"
-#include "client__draw__flagdraw.h"
 #include "client__draw__fx.h"
-#include "client__draw__lvupdraw.h"
 #include "client__draw__parse__parse.h"
-#include "client__draw__partrain.h"
 #include "client__draw__slavedraw.h"
 #include "client__draw__staticdraw.h"
-#include "client__draw__triggerdraw.h"
 #include "client__draw__weapondraw.h"
-#include "client__gui__gamewin__gamewin.h"
 #include "client__gui__guicon.h"
-#include "client__gui__guimsg.h"
-#include "client__gui__servopts__advserv.h"
-#include "client__system__parsecmd.h"
-#include "noxstring.h"
 
 extern uint32_t dword_5d4594_1316972;
 extern uint32_t dword_5d4594_1193712;
@@ -41,7 +24,6 @@ extern int nox_win_height;
 extern int nox_server_gameSettingsUpdated;
 
 int sub_48C9F0(int* a1);
-
 */
 import "C"
 import (

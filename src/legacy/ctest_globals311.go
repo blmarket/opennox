@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "GAME3.h"
 #include "common__system__team.h"
 extern uint32_t dword_5d4594_1307716;
 extern uint32_t dword_5d4594_1307720;

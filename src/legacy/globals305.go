@@ -1,10 +1,9 @@
 package legacy
 
 /*
+#include <string.h>
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
 #include "GAME2.h"
 #include "GAME2_1.h"
 #include "GAME3_2.h"
@@ -15,7 +14,6 @@ package legacy
 #include "client__gui__servopts__playrlst.h"
 #include "common__crypt.h"
 #include "common__magic__speltree.h"
-#include "common__system__team.h"
 #include "server__ability__ability.h"
 #include "server__magic__plyrgide.h"
 #include "server__magic__plyrspel.h"

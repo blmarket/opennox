@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern uint32_t nox_xxx_minimap_587000_149232;
 */
 import "C"

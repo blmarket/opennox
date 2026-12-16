@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 void nox_xxx_effectSpeedDisengage_4DFCA0(int a1, int a2);

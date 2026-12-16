@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__shell__noxworld.h"
 extern void* dword_5d4594_815000;
 extern uint32_t dword_5d4594_815096;

@@ -1,21 +1,14 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
 #include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
-#include "GAME3.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
@@ -23,10 +16,8 @@ package legacy
 #include "GAME4_3.h"
 #include "client__gui__gadgets__listbox.h"
 #include "client__gui__guirank.h"
-#include "client__gui__window.h"
 #include "common/fs/nox_fs.h"
 #include "common__strman.h"
-#include "common__system__team.h"
 #include "server__dbase__objdb.h"
 #include "server__script__builtin.h"
 #include "server__script__file.h"

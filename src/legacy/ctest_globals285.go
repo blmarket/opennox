@@ -1,15 +1,9 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "defs.h"
 #include "common/fs/nox_fs.h"
-#include "server__script__file.h"
-#include "server__system__trade.h"
-#include "client__gui__guirank.h"
 
 int nox_script_readWriteYyy_542380(FILE* f1, FILE* f2, int a3);
 int nox_script_readWriteVvv_541E40(FILE* a1, FILE* a2, FILE* a3);

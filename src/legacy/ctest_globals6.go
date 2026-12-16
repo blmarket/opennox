@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3.h"
 #include "GAME3_1.h"
 #include "GAME3_2.h"
@@ -14,7 +13,6 @@ package legacy
 #include "GAME4_3.h"
 #include "GAME5.h"
 #include "GAME5_2.h"
-#include "client__gui__window.h"
 #include "client__gui__guishop.h"
 #include "server__mapgen__generate__populate.h"
 #include "server__script__builtin.h"
@@ -52,7 +50,6 @@ extern uint32_t dword_5d4594_2491552;
 extern uint32_t dword_5d4594_2386212;
 extern unsigned int dword_5d4594_1599628;
 extern uint32_t dword_5d4594_1313788;
-extern nox_server_netCodeCacheStruct nox_server_netCodeCache;
 extern void* dword_5d4594_1599592;
 extern nox_list_item_t nox_common_maplist;
 */
@@ -198,7 +195,7 @@ func ctestvar_dword_5d4594_1313788() (unsafe.Pointer, int) {
 }
 
 func ctestvar_nox_server_netCodeCache() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_server_netCodeCache), int(unsafe.Sizeof(C.nox_server_netCodeCache))
+	return unsafe.Pointer(&netCodeCache), int(unsafe.Sizeof(netCodeCache))
 }
 
 func ctestvar_dword_5d4594_1599592() (unsafe.Pointer, int) {

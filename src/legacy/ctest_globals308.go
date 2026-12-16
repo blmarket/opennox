@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "GAME3_2.h"
 #include "common__system__team.h"
 extern nox_list_item_t nox_common_maplist;
 extern uint32_t dword_5d4594_1523024;

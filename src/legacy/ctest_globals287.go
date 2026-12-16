@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1.h"
 
 extern unsigned int dword_5d4594_1046492;

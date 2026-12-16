@@ -1,12 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
 extern void* nox_alloc_magicEnt_1569668;
 extern uint32_t dword_5d4594_1569672;
 extern uint32_t dword_5d4594_1599476;

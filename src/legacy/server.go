@@ -2,27 +2,11 @@ package legacy
 
 /*
 #include "GAME1.h"
-#include "GAME1_2.h"
 #include "GAME1_1.h"
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
 #include "GAME3_2.h"
-#include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
-#include "client__gui__guiquit.h"
-#include "common__system__team.h"
-#include "server__system__server.h"
-#include "server__script__script.h"
-#include "server__script__activator.h"
-#include "common__magic__speltree.h"
-#include "common__net_list.h"
-#include "common__crypt.h"
-#include "common__log.h"
 
 extern unsigned int dword_5d4594_2650652;
 extern unsigned int dword_5d4594_2649712;

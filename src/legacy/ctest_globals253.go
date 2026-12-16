@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME2_2.h"
 #include "client__draw__fx.h"
 #include "GAME3.h"

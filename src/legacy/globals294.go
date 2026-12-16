@@ -10,22 +10,9 @@ package legacy
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
 #include "GAME5.h"
-#include "GAME5_2.h"
-#include "client__system__ctrlevnt.h"
-#include "common__binfile.h"
-#include "common__crypt.h"
-#include "common__net_list.h"
-#include "common__system__team.h"
-#include "server__gamemech__explevel.h"
-#include "server__magic__plyrspel.h"
-#include "server__system__trade.h"
-#include "client__gui__window.h"
-#include "client__video__draw_common.h"
 #include "common__magic__speltree.h"
-#include "server__script__script.h"
 
 extern uint32_t dword_5d4594_1599688;
 extern uint32_t dword_5d4594_2386212;

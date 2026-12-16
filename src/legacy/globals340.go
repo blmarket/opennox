@@ -1,12 +1,7 @@
 package legacy
 
 /*
-#include <string.h>
-#include <stdint.h>
-#include "defs.h"
 #include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
@@ -14,7 +9,6 @@ package legacy
 #include "GAME4_2.h"
 #include "GAME4_3.h"
 #include "common__net_list.h"
-#include "common__system__team.h"
 
 extern uint32_t dword_5d4594_1565516;
 extern uint32_t dword_5d4594_2649712;

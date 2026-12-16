@@ -2,6 +2,7 @@ package legacy
 
 /*
 #include <stdlib.h>
+#include <string.h>
 #include "defs.h"
 static char* nox_go_str_crown_4CFC30() { return "Crown"; }
 */

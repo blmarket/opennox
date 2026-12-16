@@ -3,7 +3,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdio.h>
 int nox_script_readInt_542B70(FILE* f);
 double nox_script_readFloat_542B90(FILE* f);
 int nox_script_writeFloat_542BD0(float v, FILE* f);

@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stddef.h>
-#include <stdlib.h>
-*/
 import "C"
 import (
 	"unsafe"

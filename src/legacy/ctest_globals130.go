@@ -3,9 +3,7 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME2.h"
-#include "client__gui__window.h"
 #include "GAME2_1.h"
 extern uint32_t dword_5d4594_1062476;
 extern uint32_t dword_5d4594_1062456;

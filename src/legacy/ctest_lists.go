@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -12,7 +11,6 @@ package legacy
 #include "GAME2_3.h"
 #include "GAME3_2.h"
 #include "MixPatch.h"
-#include "client__gui__window.h"
 */
 import "C"
 import "unsafe"

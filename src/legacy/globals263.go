@@ -1,12 +1,9 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
-#include "GAME4.h"
 #include "GAME4_2.h"
-#include "GAME5_2.h"
 int nox_objectCollideDefault(int a1, int a2, float* a3);
 void sub_57C790(float4* a1, float2* a2, float2* a3, float a4);
 extern uint64_t qword_581450_10256;

@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__drawable__update__telwake.h"
 #include "client__drawable__update__sparklup.h"
 #include "client__drawable__update__mtailup.h"

@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "client__gui__window.h"
 extern uint32_t dword_5d4594_1307716;
 extern uint32_t dword_5d4594_1319056;
 extern uint32_t dword_5d4594_1320964;
@@ -37,7 +36,6 @@ extern uint32_t dword_5d4594_2491552;
 extern uint32_t dword_5d4594_2386212;
 extern unsigned int dword_5d4594_1599628;
 extern uint32_t dword_5d4594_1313788;
-extern nox_server_netCodeCacheStruct nox_server_netCodeCache;
 extern void* dword_5d4594_1599592;
 extern nox_list_item_t nox_common_maplist;
 */
@@ -152,12 +150,12 @@ func sub_4D72D0(a1 C.int) C.int {
 
 //export nox_server_netCodeCache_nextUnused_4ECEF0
 func nox_server_netCodeCache_nextUnused_4ECEF0() C.int {
-	res := C.nox_server_netCodeCache.firstFreeObject
-	if res == nil {
+	res := netCodeCache.firstFreeObject
+	if res == 0 {
 		return 0
 	}
-	C.nox_server_netCodeCache.firstFreeObject = (*C.nox_dblLinkedList)(res.prev)
-	return C.int(uintptr(unsafe.Pointer(res)))
+	netCodeCache.firstFreeObject = ldU32(intPtr(C.int(res)), 8)
+	return C.int(res)
 }
 
 //export sub_5029F0

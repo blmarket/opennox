@@ -1,48 +1,20 @@
 package legacy
 
 /*
-#include <stdlib.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
 #include "GAME2_3.h"
 #include "GAME3.h"
 #include "GAME3_2.h"
-#include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
 #include "GAME4_2.h"
-#include "GAME4_3.h"
 #include "GAME5_2.h"
 #include "client__draw__animdraw.h"
 #include "client__draw__fx.h"
-#include "client__draw__harpoondraw.h"
-#include "client__draw__pressureplatedraw.h"
-#include "client__draw__slavedraw.h"
-#include "client__draw__summondraw.h"
-#include "client__draw__udeddraw.h"
-#include "client__draw__vortexdraw.h"
-#include "client__drawable__drawable.h"
-#include "client__drawable__update__fireball.h"
-#include "client__gui__chathelp.h"
-#include "client__gui__conntype.h"
-#include "client__gui__guiggovr.h"
 #include "client__gui__servopts__guiserv.h"
-#include "client__gui__servopts__objlst.h"
-#include "client__gui__window.h"
-#include "client__system__ctrlevnt.h"
-#include "client__video__draw_common.h"
-#include "common__gamemech__pausefx.h"
-#include "noxstring.h"
-#include "server__gamemech__explevel.h"
 #include "server__magic__plyrgide.h"
-#include "server__magic__spell__execdur.h"
-#include "server__object__health.h"
 
 extern uint32_t dword_5d4594_1305680;
 extern uint32_t dword_5d4594_1305684;

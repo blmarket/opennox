@@ -3,10 +3,8 @@ package legacy
 /*
 #include <stdlib.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
-#include "GAME4.h"
 #include "GAME4_2.h"
 #include "GAME4_3.h"
 */

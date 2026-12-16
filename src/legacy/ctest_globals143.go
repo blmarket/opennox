@@ -3,12 +3,10 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
 #include "GAME5_2.h"
-extern int nox_cheat_allowall;
 extern uint32_t nox_server_sanctuaryHelp_54276;
 extern uint32_t dword_5d4594_1203840;
 extern uint32_t dword_5d4594_1203836;
@@ -19,7 +17,7 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_nox_cheat_allowall() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_cheat_allowall), int(unsafe.Sizeof(C.nox_cheat_allowall))
+	return unsafe.Pointer(&cheatAllowAll), int(unsafe.Sizeof(cheatAllowAll))
 }
 
 func ctestvar_nox_server_sanctuaryHelp_54276() (unsafe.Pointer, int) {

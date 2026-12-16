@@ -1,10 +1,8 @@
 package legacy
 
 /*
-#include "GAME2_2.h"
-#include "GAME1.h"
-#include "GAME2.h"
-#include "GAME3.h"
+#include <stdint.h>
+#include "nox_wchar.h"
 
 extern uint32_t dword_5d4594_1098592;
 extern uint32_t dword_5d4594_1107036;

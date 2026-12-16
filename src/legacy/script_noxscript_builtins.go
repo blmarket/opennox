@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdbool.h>
+#include "nox_wchar.h"
 int nox_script_SetQuestInt_514BE0();
 int nox_script_SetQuestFloat_514C10();
 int nox_script_GetQuestInt_514C40();

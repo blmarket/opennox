@@ -9,29 +9,16 @@ package legacy
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
-#include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 #include "common__crypt.h"
 #include "server__script__script.h"
-#include "memmap.h"
 
 extern uint32_t dword_5d4594_741332;
 extern uint32_t dword_5d4594_741356;

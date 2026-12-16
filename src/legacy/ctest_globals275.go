@@ -2,17 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "client__draw__basedraw.h"
-#include "client__draw__armordraw.h"
-#include "client__draw__slavedraw.h"
-#include "client__draw__staticdraw.h"
-#include "client__draw__lvupdraw.h"
-#include "client__draw__partrain.h"
-#include "client__draw__flagdraw.h"
-#include "client__draw__triggerdraw.h"
-#include "client__gui__gamewin__gamewin.h"
-#include "client__gui__servopts__advserv.h"
-#include "client__gui__guimsg.h"
 
 extern uint32_t dword_5d4594_1316972;
 extern uint32_t dword_5d4594_1193712;

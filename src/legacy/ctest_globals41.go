@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
 #include "server__system__trade.h"

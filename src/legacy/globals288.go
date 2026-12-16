@@ -1,20 +1,14 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__system__parsecmd.h"
 #include "client__gui__guicon.h"
 #include "client__gui__guimsg.h"
 #include "client__gui__servopts__general.h"
-#include "client__gui__servopts__guiserv.h"
 #include "common__strman.h"
-#include "common__system__settings.h"
 #include "server__script__script.h"
-#include "common__system__team.h"
-#include "client__video__draw_common.h"
 #include "common__magic__speltree.h"
 #include "client__shell__noxworld.h"
-#include "client__gui__window.h"
 #include "common__object__armrlook.h"
 #include "common__object__weaplook.h"
 #include "input_common.h"
@@ -70,7 +64,6 @@ extern nox_window* dword_5d4594_815004;
 extern nox_window* nox_wol_wnd_world_814980;
 extern int dword_5d4594_815104;
 extern nox_gui_animation* nox_wnd_xxx_815040;
-
 */
 import "C"
 import (

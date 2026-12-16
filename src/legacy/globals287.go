@@ -1,14 +1,10 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "client__gui__servopts__guiserv.h"
-#include "client__gui__window.h"
 #include "common__strman.h"
-#include "common__system__team.h"
 #include "client__video__draw_common.h"
 #include "common__magic__speltree.h"
-#include "server__script__builtin.h"
 #include "server__script__activator.h"
 #include "client__gui__gamewin__gamewin.h"
 #include "client__gui__servopts__playrlst.h"
@@ -18,7 +14,6 @@ package legacy
 #include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
 #include "GAME3.h"
@@ -29,7 +24,6 @@ package legacy
 #include "GAME4_1.h"
 #include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 #include "GAME5_2.h"
 
 extern nox_window* dword_5d4594_1046512;
@@ -59,7 +53,6 @@ extern uint32_t dword_5d4594_1563096;
 extern uint32_t dword_5d4594_608316;
 extern uint32_t dword_5d4594_1568024;
 extern uint32_t dword_5d4594_1599656;
-
 */
 import "C"
 import (

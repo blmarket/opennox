@@ -1,9 +1,7 @@
 package legacy
 
 /*
-#include <stdlib.h>
 #include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -18,18 +16,11 @@ package legacy
 #include "GAME3_3.h"
 #include "client__gui__gamewin__gamewin.h"
 #include "client__gui__guimeter.h"
-#include "client__gui__guimsg.h"
-#include "client__gui__tooltip.h"
-#include "client__gui__window.h"
-#include "client__network__inform.h"
 #include "client__shell__optsback.h"
-#include "client__shell__selcolor.h"
 #include "client__video__draw_common.h"
 #include "common/fs/nox_fs.h"
 #include "common__magic__speltree.h"
-#include "common__system__team.h"
 #include "server__ability__ability.h"
-#include "server__magic__plyrspel.h"
 
 int get_dword_5d4594_3799468();
 

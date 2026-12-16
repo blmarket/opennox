@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
 import "C"
 
 // Functions of the builtins of the scripts of the quests (of the journal, by the strings of the

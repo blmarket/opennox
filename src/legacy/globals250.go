@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <string.h>
 #include "common__savegame.h"
 */
 import "C"

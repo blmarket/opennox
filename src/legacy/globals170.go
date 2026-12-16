@@ -1,8 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
 import "C"
 
 // Functions of the pickups of the usables, the traps, and the books of the spells and the

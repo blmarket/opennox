@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <string.h>
 static char* nox_go_str_teambase_4E4990() { return "TeamBase"; }
 */
 import "C"

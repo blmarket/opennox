@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-#include "GAME4_2.h"
-*/
 import "C"
 import "github.com/opennox/opennox/v1/common/memmap"
 

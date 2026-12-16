@@ -1,33 +1,22 @@
 package legacy
 
 /*
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "defs.h"
+#include <stdio.h>
 #include "GAME1.h"
-#include "GAME1_1.h"
 #include "GAME1_2.h"
 #include "GAME1_3.h"
 #include "GAME2.h"
 #include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME3_1.h"
-#include "GAME3_2.h"
 #include "GAME3_3.h"
-#include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME4_3.h"
 #include "GAME5_2.h"
-#include "client__draw__debugdraw.h"
-#include "client__draw__fx.h"
-#include "client__draw__plasma.h"
 #include "client__drawable__drawable.h"
 #include "client__gui__gamewin__gamewin.h"
-#include "client__gui__guimsg.h"
-#include "client__gui__guishop.h"
 #include "client__gui__guisumn.h"
-#include "client__gui__window.h"
 #include "client__video__draw_common.h"
 #include "common__net_list.h"
 #include "input_common.h"

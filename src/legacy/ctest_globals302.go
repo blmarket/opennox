@@ -2,8 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "GAME2_1.h"
-#include "memmap.h"
 
 extern uint32_t dword_5d4594_1049864;
 extern unsigned int nox_player_netCode_85319C;

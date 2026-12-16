@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern void* nox_gui_itemAmount_item_1319256;
 extern void* nox_gui_itemAmount_dialog_1319228;
 extern uint32_t dword_5d4594_1319264;

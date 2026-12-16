@@ -1,13 +1,8 @@
 package legacy
 
 /*
-#include <stdint.h>
 #include <stdlib.h>
-#include <string.h>
 #include "defs.h"
-#include "GAME1_3.h"
-#include "client__gui__guibook.h"
-#include "client__draw__lightning.h"
 #include "client/audio/ail/compat_mss.h"
 
 void sub_43EDB0(HSAMPLE a1);

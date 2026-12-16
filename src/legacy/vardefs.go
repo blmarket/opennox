@@ -2,7 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "server__script__internal.h"
 extern uint32_t dword_5d4594_1046492;
 extern void* nox_xxx_aClosewoodengat_587000_133480;
 extern nox_window* nox_wol_wnd_world_814980;

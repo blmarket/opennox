@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include <arpa/inet.h>
 extern uint32_t dword_5d4594_815056;
 extern void* dword_5d4594_814624;

@@ -1,8 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
@@ -23,8 +21,6 @@ static inline void g330_units_in_rect_532390(float4* rect, int unit) {
 static inline int g330_call_melee_cb(void* fn, int a1) {
 	return ((int (*)(int))fn)(a1);
 }
-
-
 */
 import "C"
 import (

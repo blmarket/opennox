@@ -1,11 +1,7 @@
 package legacy
 
 /*
-#include <math.h>
-#include <stdlib.h>
 #include <string.h>
-
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -14,23 +10,16 @@ package legacy
 #include "GAME2_1.h"
 #include "GAME2_2.h"
 #include "GAME2_3.h"
-#include "GAME3.h"
 #include "GAME3_1.h"
 #include "GAME3_2.h"
-#include "GAME3_3.h"
 #include "GAME4.h"
-#include "GAME5_2.h"
-#include "client__draw__animdraw.h"
 #include "client__draw__plasma.h"
 #include "client__drawable__drawable.h"
-#include "client__gui__guiinput.h"
 #include "client__gui__servopts__advserv.h"
 #include "client__gui__servopts__objlst.h"
 #include "client__gui__servopts__spelllst.h"
-#include "client__gui__window.h"
 #include "client__video__draw_common.h"
 #include "common__strman.h"
-#include "memmap.h"
 
 extern uint32_t dword_8531A0_2576;
 extern uint32_t dword_587000_180476;

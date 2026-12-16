@@ -4,7 +4,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME2.h"
 #include "GAME3_1.h"
 #include "client__gui__guirank.h"

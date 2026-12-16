@@ -3,9 +3,7 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1_2.h"
-#include "client__gui__window.h"
 #include "GAME1_3.h"
 */
 import "C"

@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1_3.h"
 #include "GAME1_2.h"
 extern uint32_t dword_5d4594_815748;

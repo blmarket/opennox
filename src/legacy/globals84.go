@@ -1,8 +1,10 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "noxstring.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+#include "nox_wchar.h"
 */
 import "C"
 import (

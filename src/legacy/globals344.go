@@ -1,18 +1,13 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
-#include "GAME4_2.h"
 #include "GAME4_3.h"
-#include "GAME5.h"
 
 static int g344_call_drop(uintptr_t fn, int a1, uint32_t* a2, float2* a3) {
 	return ((int (*)(int, uint32_t*, float2*))fn)(a1, a2, a3);

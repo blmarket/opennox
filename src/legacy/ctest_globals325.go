@@ -1,11 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME1.h"
-#include "GAME2.h"
-#include "client__gui__window.h"
-#include "client__gui__guispell.h"
+#include <stdint.h>
 
 extern uint32_t dword_8531A0_2576;
 extern int nox_win_height;

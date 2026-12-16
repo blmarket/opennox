@@ -1,7 +1,8 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
+#include <string.h>
 extern uint32_t dword_5d4594_599496;
 */
 import "C"

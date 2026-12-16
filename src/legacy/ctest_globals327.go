@@ -1,8 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME4_3.h"
+#include <stdint.h>
 
 extern uint32_t nox_xxx_lightningOwner_5d4594_2487900;
 extern uint32_t nox_xxx_lightningTargetArrayIndex_5d4594_2487904;

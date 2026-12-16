@@ -1,22 +1,16 @@
 package legacy
 
 /*
-#include "GAME1.h"
 #include "GAME1_1.h"
-#include "GAME1_2.h"
 #include "GAME2.h"
-#include "GAME2_1.h"
 #include "GAME3_2.h"
 #include "GAME3_3.h"
 #include "GAME4.h"
 #include "GAME4_1.h"
-#include "common__net_list.h"
-#include "defs.h"
 extern unsigned int dword_5d4594_1046492;
 extern unsigned int dword_5d4594_2650652;
 extern unsigned int nox_player_netCode_85319C;
 void nox_xxx_WideScreenDo_515240(bool enable);
-
 */
 import "C"
 import (

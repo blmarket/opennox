@@ -1,6 +1,8 @@
 package legacy
 
 /*
+#include <stdlib.h>
+#include <string.h>
 #include "defs.h"
 static char* nox_go_str_teleportpentagram_518770() { return "TeleportPentagram"; }
 static char* nox_go_str_pressureplate_518770() { return "PressurePlate"; }

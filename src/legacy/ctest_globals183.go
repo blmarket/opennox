@@ -3,7 +3,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <string.h>
 #include "GAME3_1.h"
 
 // Callbacks of voices for the tests (of the ids 0 to 19), added to the generated wrappers: each

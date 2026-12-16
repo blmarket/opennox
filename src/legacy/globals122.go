@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 extern unsigned int nox_player_netCode_85319C;
 */
 import "C"

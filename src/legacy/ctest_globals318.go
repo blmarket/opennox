@@ -1,9 +1,6 @@
 package legacy
 
 /*
-#include "GAME4.h"
-#include "GAME1.h"
-#include "GAME2.h"
 #include "GAME3.h"
 
 extern uint32_t dword_5d4594_1569672;

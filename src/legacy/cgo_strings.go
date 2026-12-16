@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include <stddef.h>
 #include <stdlib.h>
 #include "nox_wchar.h"
 */

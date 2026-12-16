@@ -3,7 +3,6 @@ package legacy
 /*
 #include <stdlib.h>
 #include "GAME4_2.h"
-#include "noxstring.h"
 */
 import "C"
 import (

@@ -2,22 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "GAME1.h"
-#include "GAME2.h"
-#include "client__draw__harpoondraw.h"
-#include "client__draw__pressureplatedraw.h"
-#include "client__draw__summondraw.h"
-#include "client__draw__udeddraw.h"
-#include "client__draw__vortexdraw.h"
-#include "client__drawable__update__fireball.h"
-#include "client__gui__chathelp.h"
-#include "client__gui__conntype.h"
-#include "client__gui__guiggovr.h"
-#include "client__gui__servopts__objlst.h"
-#include "common__gamemech__pausefx.h"
-#include "server__magic__plyrgide.h"
-#include "server__magic__spell__execdur.h"
-#include "server__object__health.h"
 
 int nox_xxx_loadGuides_427070();
 double nox_xxx_unitGiveXP_4EF270(int a1, float a2);

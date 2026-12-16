@@ -1,8 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
-#include "GAME1_1.h"
+#include "nox_wchar.h"
 */
 import "C"
 import "unsafe"

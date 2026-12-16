@@ -2,19 +2,6 @@ package legacy
 
 /*
 #include "defs.h"
-#include "GAME1.h"
-#include "GAME2.h"
-#include "client__draw__animdraw.h"
-#include "client__draw__bubbledraw.h"
-#include "client__draw__doordraw.h"
-#include "client__draw__drawrays.h"
-#include "client__draw__mgendraw.h"
-#include "client__gui__servopts__access.h"
-#include "client__gui__servopts__general.h"
-#include "client__shell__inputcfg__inputcfg.h"
-#include "client__shell__mainmenu.h"
-#include "client__shell__selclass.h"
-#include "server__object__die__die.h"
 
 void nox_xxx_clientDrawAll_436100_draw_A();
 void nox_xxx_clientDrawAll_436100_draw_B();

@@ -3,7 +3,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME3_3.h"
 void nox_xxx_monstersAllBelongToHost_4DB6A0();
 */

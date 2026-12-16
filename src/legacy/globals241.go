@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 extern unsigned int nox_player_netCode_85319C;
 extern uint32_t dword_5d4594_1045636;
 extern uint32_t dword_5d4594_1045640;

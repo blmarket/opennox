@@ -1,7 +1,6 @@
 package legacy
 
 /*
-#include "defs.h"
 #include "GAME1_1.h"
 #include "GAME3_2.h"
 #include "GAME4_1.h"
@@ -11,7 +10,6 @@ package legacy
 
 extern uint32_t dword_5d4594_2491616;
 extern unsigned int dword_5d4594_2650652;
-
 */
 import "C"
 import (

@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdlib.h>
 static char* nox_go_str_glyph_41B3E0() { return "Glyph"; }
 */
 import "C"

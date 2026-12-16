@@ -2,8 +2,6 @@ package legacy
 
 /*
 #include <stdlib.h>
-#include <string.h>
-#include "defs.h"
 #include "GAME1.h"
 #include "GAME1_1.h"
 #include "GAME1_2.h"
@@ -17,17 +15,12 @@ package legacy
 #include "GAME4_1.h"
 #include "GAME5_2.h"
 #include "client__draw__fx.h"
-#include "client__draw__glowdraw.h"
 #include "client__gui__guiquit.h"
 #include "client__gui__guisave.h"
-#include "client__gui__guivote.h"
 #include "client__gui__servopts__guiserv.h"
 #include "client__gui__servopts__playrlst.h"
-#include "client__gui__tooltip.h"
-#include "client__gui__window.h"
 #include "client__system__parsecmd.h"
 #include "common__magic__speltree.h"
-#include "common__system__team.h"
 
 extern unsigned int nox_player_netCode_85319C;
 extern nox_window* nox_wnd_quitMenu_825760;

@@ -1,11 +1,8 @@
 package legacy
 
 /*
-#include <stdint.h>
-#include "compat.h"
 #include "GAME2_2.h"
 #include "client/audio/ail/compat_mss.h"
-#include "client__io__win95__focus.h"
 
 void sub_43E910(int a1);
 void sub_43E8E0(int a1);

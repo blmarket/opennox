@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#include "defs.h"
+#include <stdint.h>
 int nox_xxx_wndRadioButtonProc_4A84E0(uint32_t* a1, int a2, int a3, int a4);
 int nox_xxx_wndRadioButtonDrawNoImg_4A8820(int a1, int a2);
 int nox_xxx_wndRadioButtonDraw_4A8A20(int a1, int a2);
