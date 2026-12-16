@@ -30,9 +30,6 @@ extern uint32_t dword_587000_292492;
 extern unsigned int dword_5d4594_2650652;
 extern unsigned int nox_player_netCode_85319C;
 
-static void c291_ai_debug_printf(const char* s) {
-	nox_ai_debug_printf_5341A0((char*)s);
-}
 */
 import "C"
 import (
@@ -292,7 +289,7 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t, 
 					}
 					if exceeded {
 						cs := C.CString("BuildWaypointPath: Node list exceeded internal buffer.\n")
-						C.c291_ai_debug_printf(cs)
+						c291_ai_debug_printf(cs)
 						C.free(unsafe.Pointer(cs))
 					}
 					v10 := 0
@@ -314,7 +311,7 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t, 
 					}
 					if v10 != v8 {
 						cs := C.CString("BuildWaypointPath: Node list too long.\n")
-						C.c291_ai_debug_printf(cs)
+						c291_ai_debug_printf(cs)
 						C.free(unsafe.Pointer(cs))
 						*memmap.PtrUint32(0x5D4594, 2490500) = 1
 					}
@@ -1591,4 +1588,8 @@ func sub_5516A0(a1, a2 *C.float4, a3 *C.float2, a4, a6 C.int) C.int {
 		}
 	}
 	return v5
+}
+
+func c291_ai_debug_printf(s *C.char) {
+	nox_ai_debug_printf_5341A0(s)
 }

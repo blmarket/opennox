@@ -205,12 +205,37 @@ func noxFormat(wide bool, fmtAt func(i int) uint16, args []any) []uint16 {
 	return out
 }
 
-// noxSprintf is nox_sprintf: it formats the C string format with args into dst, and returns the
-// length of the result (without the NUL).
-func noxSprintf(dst, format unsafe.Pointer, args ...any) int {
-	out := noxFormat(false, func(i int) uint16 {
-		return uint16(*(*byte)(unsafe.Add(format, i)))
-	}, args)
+// noxFmtReader reads the characters of the format: a Go string, or a C string (of chars, or of
+// wchar2_t if wide).
+func noxFmtReader(wide bool, format any) func(i int) uint16 {
+	if str, ok := format.(string); ok {
+		if !wide {
+			return func(i int) uint16 {
+				if i >= len(str) {
+					return 0
+				}
+				return uint16(str[i])
+			}
+		}
+		f := utf16.Encode([]rune(str))
+		return func(i int) uint16 {
+			if i >= len(f) {
+				return 0
+			}
+			return f[i]
+		}
+	}
+	p := unsafe.Pointer(uintptr(noxPrintfArg(format)))
+	if wide {
+		return func(i int) uint16 { return *(*uint16)(unsafe.Add(p, 2*i)) }
+	}
+	return func(i int) uint16 { return uint16(*(*byte)(unsafe.Add(p, i))) }
+}
+
+// noxSprintf is nox_sprintf: it formats the format (a Go string, or a C string) with args into dst,
+// and returns the length of the result (without the NUL).
+func noxSprintf(dst unsafe.Pointer, format any, args ...any) int {
+	out := noxFormat(false, noxFmtReader(false, format), args)
 	buf := unsafe.Slice((*byte)(dst), len(out)+1)
 	for i, c := range out {
 		buf[i] = byte(c)
@@ -219,12 +244,10 @@ func noxSprintf(dst, format unsafe.Pointer, args ...any) int {
 	return len(out)
 }
 
-// noxSwprintf is nox_swprintf: it formats the wchar2_t string format with args into dst, and returns
-// the length of the result (without the NUL).
-func noxSwprintf(dst, format unsafe.Pointer, args ...any) int {
-	out := noxFormat(true, func(i int) uint16 {
-		return *(*uint16)(unsafe.Add(format, 2*i))
-	}, args)
+// noxSwprintf is nox_swprintf: it formats the format (a Go string, or a wchar2_t string) with args
+// into dst, and returns the length of the result (without the NUL).
+func noxSwprintf(dst unsafe.Pointer, format any, args ...any) int {
+	out := noxFormat(true, noxFmtReader(true, format), args)
 	buf := unsafe.Slice((*uint16)(dst), len(out)+1)
 	copy(buf, out)
 	buf[len(out)] = 0
@@ -233,31 +256,10 @@ func noxSwprintf(dst, format unsafe.Pointer, args ...any) int {
 
 // noxSprintfG is noxSprintf with a Go string format.
 func noxSprintfG(dst unsafe.Pointer, format string, args ...any) int {
-	out := noxFormat(false, func(i int) uint16 {
-		if i >= len(format) {
-			return 0
-		}
-		return uint16(format[i])
-	}, args)
-	buf := unsafe.Slice((*byte)(dst), len(out)+1)
-	for i, c := range out {
-		buf[i] = byte(c)
-	}
-	buf[len(out)] = 0
-	return len(out)
+	return noxSprintf(dst, format, args...)
 }
 
 // noxSwprintfG is noxSwprintf with a Go string format.
 func noxSwprintfG(dst unsafe.Pointer, format string, args ...any) int {
-	f := utf16.Encode([]rune(format))
-	out := noxFormat(true, func(i int) uint16 {
-		if i >= len(f) {
-			return 0
-		}
-		return f[i]
-	}, args)
-	buf := unsafe.Slice((*uint16)(dst), len(out)+1)
-	copy(buf, out)
-	buf[len(out)] = 0
-	return len(out)
+	return noxSwprintf(dst, format, args...)
 }

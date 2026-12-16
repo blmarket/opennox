@@ -71,9 +71,6 @@ static int nox_go_window_call_94_278(int w, int a1, int a2, int a3) {
 static void nox_go_wndSetDrawFn_278(void* w, void* fn) {
 	nox_xxx_wndSetDrawFn_46B340((int)w, (int (*)(uint32_t*, int))fn);
 }
-static int nox_go_netSendLineMessage_278_p(int a1, wchar2_t* fmt, void* p) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, p);
-}
 static void* nox_go_ptr_door_draw_278() { return (void*)&nox_thing_door_draw; }
 static void* nox_go_ptr_anim_state_draw_278() { return (void*)&nox_thing_animate_state_draw; }
 static void* nox_go_ptr_gen_proc_278() { return (void*)&nox_xxx_windowServerOptionsGeneralProc_4AD5D0; }
@@ -957,7 +954,7 @@ func nox_xxx_dieArmor_54E170_obj_die(a1 C.int) {
 		v7 = nox_strman_loadString_40F1D0(internCStr("ArmorDieGeneric"), nil, internCStr("C:\\NoxPost\\src\\Server\\Object\\die\\Die.c"), 1579)
 	}
 	v9 := nox_xxx_itemGetName_4E77E0_obj_util(a1)
-	C.nox_go_netSendLineMessage_278_p(v5, v7, unsafe.Pointer(v9))
+	nox_go_netSendLineMessage_278_p(v5, v7, unsafe.Pointer(v9))
 	nox_xxx_audCreate_501A30(v8, v10, 0, 0)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 }
@@ -976,7 +973,7 @@ func nox_xxx_dieWeapon_54E370_obj_die(a1 C.int) {
 	if v3&0x10 != 0 {
 		v7 := nox_xxx_itemGetName_4E77E0_obj_util(a1)
 		v4 := nox_strman_loadString_40F1D0(internCStr("WeaponDieMetal"), nil, internCStr("C:\\NoxPost\\src\\Server\\Object\\die\\Die.c"), 1626)
-		C.nox_go_netSendLineMessage_278_p(v1, v4, unsafe.Pointer(v7))
+		nox_go_netSendLineMessage_278_p(v1, v4, unsafe.Pointer(v7))
 		nox_xxx_audCreate_501A30(818, v2, 0, 0)
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 		return
@@ -984,12 +981,12 @@ func nox_xxx_dieWeapon_54E370_obj_die(a1 C.int) {
 	if v3&8 != 0 {
 		v8 := nox_xxx_itemGetName_4E77E0_obj_util(a1)
 		v5 := nox_strman_loadString_40F1D0(internCStr("WeaponDieWood"), nil, internCStr("C:\\NoxPost\\src\\Server\\Object\\die\\Die.c"), 1633)
-		C.nox_go_netSendLineMessage_278_p(v1, v5, unsafe.Pointer(v8))
+		nox_go_netSendLineMessage_278_p(v1, v5, unsafe.Pointer(v8))
 		nox_xxx_audCreate_501A30(819, v2, 0, 0)
 	} else {
 		v9 := sub_415B60((*nox_object_t)(p1))
 		v6 := nox_strman_loadString_40F1D0(internCStr("WeaponDieGeneric"), nil, internCStr("C:\\NoxPost\\src\\Server\\Object\\die\\Die.c"), 1640)
-		C.nox_go_netSendLineMessage_278_p(v1, v6, unsafe.Pointer(v9))
+		nox_go_netSendLineMessage_278_p(v1, v6, unsafe.Pointer(v9))
 	}
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 }
@@ -1118,4 +1115,8 @@ func nox_go_swprintf_278_iv(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int, a2 unsaf
 
 func nox_go_swprintf_278_presskey(dst *C.wchar2_t, s1 *C.wchar2_t, s2 C.int) C.int {
 	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%s\n'%s'", s1, s2))
+}
+
+func nox_go_netSendLineMessage_278_p(a1 C.int, fmt *C.wchar2_t, p unsafe.Pointer) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), fmt, p))
 }

@@ -50,15 +50,6 @@ extern int ptr_5D4594_754092_cnt;
 
 int nox_thing_monster_draw(nox_draw_viewport_t* vp, nox_drawable* dr);
 
-static int nox_go_console_printf_276_2w(unsigned char cl, wchar2_t* fmt, wchar2_t* a1, wchar2_t* a2) {
-	return nox_gui_console_Printf_450C00(cl, fmt, a1, a2);
-}
-static int nox_go_netSendLineMessage_276_0(int a1, wchar2_t* fmt) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt);
-}
-static int nox_go_netSendLineMessage_276_u(int a1, wchar2_t* fmt, unsigned int v) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, v);
-}
 */
 import "C"
 import (
@@ -270,7 +261,7 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 			nox_go_swprintf_276_ptr(v11, v6, unsafe.Add(unsafe.Pointer(v5), 4704))
 		}
 	}
-	return C.nox_go_console_printf_276_2w(C.NOX_CONSOLE_WHITE, (*C.wchar2_t)(memmap.PtrOff(0x587000, 161668)), v11, v13)
+	return nox_go_console_printf_276_2w(C.NOX_CONSOLE_WHITE, (*C.wchar2_t)(memmap.PtrOff(0x587000, 161668)), v11, v13)
 }
 
 //export nox_thing_maiden_draw
@@ -514,7 +505,7 @@ func sub_4EF2E0_exp_level(a1 C.int) {
 			nox_xxx_aud_501960(902, (*nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
 			v2 := nox_strman_loadString_40F1D0(internCStr("LevelUP"), nil,
 				internCStr("C:\\NoxPost\\src\\Server\\GameMech\\explevel.c"), 253)
-			C.nox_go_netSendLineMessage_276_0(a1, v2)
+			nox_go_netSendLineMessage_276_0(a1, v2)
 		}
 	}
 }
@@ -528,7 +519,7 @@ func nox_xxx_plyrGiveExp_4EF3A0_exp_level(a1 C.int, a2 C.float) {
 	sub_4D81A0(a1)
 	v3 := nox_strman_loadString_40F1D0(internCStr("health.c:gainpoints"), nil,
 		internCStr("C:\\NoxPost\\src\\Server\\GameMech\\explevel.c"), 381)
-	C.nox_go_netSendLineMessage_276_u(a1, v3, C.uint(int64(float32(a2))))
+	nox_go_netSendLineMessage_276_u(a1, v3, C.uint(int64(float32(a2))))
 	sub_4EF2E0_exp_level(a1)
 }
 
@@ -604,7 +595,7 @@ func nox_xxx_abilityRewardServ_4FB9C0_ability(a1, a2, a3 C.int) C.int {
 	if a2 <= 0 || a2 >= 6 {
 		v10 := nox_strman_loadString_40F1D0(internCStr("AwardAbilityError"), nil,
 			internCStr("C:\\NoxPost\\src\\Server\\Ability\\Ability.c"), 108)
-		C.nox_go_netSendLineMessage_276_0(a1, v10)
+		nox_go_netSendLineMessage_276_0(a1, v10)
 		return 0
 	}
 	v3 := ldPtr(p1, 748)
@@ -635,4 +626,16 @@ func nox_xxx_abilityRewardServ_4FB9C0_ability(a1, a2, a3 C.int) C.int {
 
 func nox_go_swprintf_276_ptr(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
 	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
+}
+
+func nox_go_console_printf_276_2w(cl C.uchar, fmt *C.wchar2_t, a1 *C.wchar2_t, a2 *C.wchar2_t) C.int {
+	return C.int(nox_gui_console_Printf_450C00(C.uchar(cl), fmt, a1, a2))
+}
+
+func nox_go_netSendLineMessage_276_0(a1 C.int, fmt *C.wchar2_t) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), fmt))
+}
+
+func nox_go_netSendLineMessage_276_u(a1 C.int, fmt *C.wchar2_t, v C.uint) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), fmt, v))
 }

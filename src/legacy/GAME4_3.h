@@ -72,7 +72,6 @@ void sub_533EB0(int a1, int a2);
 int sub_534020(int a1);
 char nox_xxx_monsterMoveAudio_534030(int a1);
 int sub_534120(int a1, float2* a2);
-void nox_ai_debug_printf_5341A0(char* a1, ...);
 int sub_5341D0(int a1);
 int nox_xxx_monsterCanMelee_534220(int a1);
 int nox_xxx_monsterCanShoot_534280(int a1);

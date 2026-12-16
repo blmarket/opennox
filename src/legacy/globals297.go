@@ -95,9 +95,6 @@ static int c297_call93(void* win, int msg, int a3, int a4) {
 static void c297_setAnimDoneOut() {
 	nox_wnd_xxx_815040->fnc_done_out = sub_43B490;
 }
-static void c297_netlog(const char* s) {
-	nox_xxx_networkLog_printf_413D30("%s", s);
-}
 */
 import "C"
 import (
@@ -691,7 +688,7 @@ func nox_client_guiXxx_43A9D0() C.int {
 func sub_43AA70() *C.char {
 	if C.dword_5d4594_528252 != 0 && C.dword_5d4594_528256 != 0 {
 		cs := C.CString("RECON: Posting server to WOL")
-		C.c297_netlog(cs)
+		c297_netlog(cs)
 		C.free(unsafe.Pointer(cs))
 	}
 	C.nox_game_createOrJoin_815048 = 0
@@ -753,4 +750,8 @@ func sub_43B490() C.int {
 	C.nox_window_set_hidden((*C.nox_window)(C.dword_5d4594_815000), 1)
 	C.nox_client_setCursorType_477610(0)
 	return 1
+}
+
+func c297_netlog(s *C.char) {
+	nox_xxx_networkLog_printf_413D30("%s", s)
 }

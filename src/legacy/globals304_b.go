@@ -37,9 +37,6 @@ extern uint32_t dword_8531A0_2576;
 extern uint32_t nox_server_sanctuaryHelp_54276;
 extern unsigned int nox_player_netCode_85319C;
 
-static void g304b_console_print(int col, const wchar2_t* s) {
-	nox_gui_console_Printf_450C00(col, s);
-}
 static wchar2_t* g304b_loadstr(const char* id, int line) {
 	return nox_strman_loadString_40F1D0((char*)id, 0, "C:\\NoxPost\\src\\Client\\Network\\cdecode.c", line);
 }
@@ -676,7 +673,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			} else {
 				v290 = g304bLoadStr("invalidPass", 6356)
 			}
-			C.g304b_console_print(C.NOX_CONSOLE_RED, v290)
+			g304b_console_print(C.NOX_CONSOLE_RED, v290)
 		}
 		return 2, true
 
@@ -869,4 +866,8 @@ func g304b_swprintf0(dst *C.wchar2_t, fmt *C.wchar2_t) C.int {
 
 func g304b_swprintf1(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
 	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
+}
+
+func g304b_console_print(col C.int, s *C.wchar2_t) {
+	nox_gui_console_Printf_450C00(C.uchar(col), s)
 }

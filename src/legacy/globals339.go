@@ -13,15 +13,6 @@ package legacy
 #include "GAME5_2.h"
 #include "server__script__script.h"
 
-static void g339_fprintf_s(FILE* f, const char* fmt, const char* s) {
-	nox_fs_fprintf(f, fmt, s);
-}
-static void g339_fprintf_S(FILE* f, const char* fmt, const wchar2_t* s) {
-	nox_fs_fprintf(f, fmt, s);
-}
-static void g339_fprintf_0(FILE* f, const char* s) {
-	nox_fs_fprintf(f, "%s", s);
-}
 */
 import "C"
 import (
@@ -380,20 +371,20 @@ func sub_4E43F0(a1 *C.char) *C.FILE {
 	zeroN, freeZeroN := alloc.CString("0\n")
 	defer freeZeroN()
 
-	C.g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtSN)), (*C.char)(memmap.PtrOff(0x587000, 202212)))
+	g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtSN)), (*C.char)(memmap.PtrOff(0x587000, 202212)))
 	for i := sub_416900(); i != nil; i = C.sub_416910(i) {
 		if i.until == 0 {
-			C.g339_fprintf_S(v2, (*C.char)(unsafe.Pointer(fmtWSN)), &i.name[0])
+			g339_fprintf_S(v2, (*C.char)(unsafe.Pointer(fmtWSN)), &i.name[0])
 			if i.serial[0] != 0 {
-				C.g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtSN)), &i.serial[0])
+				g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtSN)), &i.serial[0])
 			} else {
-				C.g339_fprintf_0(v2, (*C.char)(unsafe.Pointer(zeroN)))
+				g339_fprintf_0(v2, (*C.char)(unsafe.Pointer(zeroN)))
 			}
 		}
 	}
-	C.g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtNSN)), (*C.char)(memmap.PtrOff(0x587000, 202228)))
+	g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtNSN)), (*C.char)(memmap.PtrOff(0x587000, 202228)))
 	for j := C.sub_4168E0(); j != nil; j = C.sub_4168F0(j) {
-		C.g339_fprintf_S(v2, (*C.char)(unsafe.Pointer(fmtWSN)), &j.name[0])
+		g339_fprintf_S(v2, (*C.char)(unsafe.Pointer(fmtWSN)), &j.name[0])
 	}
 	C.nox_fs_close(v2)
 	return (*C.FILE)(unsafe.Pointer(uintptr(1)))
@@ -458,4 +449,16 @@ func nox_xxx_setUnitBuffFlags_4E48F0(a1, a2 C.int) *C.int {
 
 func g339_swprintf_S(dst *C.wchar2_t, src *C.char) {
 	noxSwprintfG(unsafe.Pointer(dst), "%S", src)
+}
+
+func g339_fprintf_s(f *C.FILE, fmt *C.char, s *C.char) {
+	nox_fs_fprintf(f, fmt, s)
+}
+
+func g339_fprintf_S(f *C.FILE, fmt *C.char, s *C.wchar2_t) {
+	nox_fs_fprintf(f, fmt, s)
+}
+
+func g339_fprintf_0(f *C.FILE, s *C.char) {
+	nox_fs_fprintf(f, "%s", s)
 }

@@ -34,9 +34,6 @@ extern uint32_t dword_5d4594_2386228;
 extern void* nox_alloc_monsterList_2386220;
 extern void* nox_alloc_tradeItems_2386496;
 
-static void c294_ai_debug_printf(const char* s) {
-	nox_ai_debug_printf_5341A0((char*)s);
-}
 
 static void c294_getUnitsInRect_50DFB0(float4* rect, void* data) {
 	nox_xxx_getUnitsInRect_517C10(rect, (void (*)(nox_object_t*, void*))sub_50DFB0, data);
@@ -326,7 +323,7 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 				return 0
 			}
 			cs := C.CString(" ** Waypoint path failed, doing detailed path\n")
-			C.c294_ai_debug_printf(cs)
+			c294_ai_debug_printf(cs)
 			C.free(unsafe.Pointer(cs))
 			C.nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), (*C.float2)(v3))
 		}
@@ -1123,4 +1120,8 @@ func nox_xxx_shopCancelSession_510DC0(a1p unsafe.Pointer) {
 	} else {
 		sub_50F3A0(a1)
 	}
+}
+
+func c294_ai_debug_printf(s *C.char) {
+	nox_ai_debug_printf_5341A0(s)
 }

@@ -16,9 +16,6 @@ extern unsigned int dword_5d4594_1046492;
 extern unsigned int dword_5d4594_2650652;
 extern unsigned int nox_player_netCode_85319C;
 void nox_xxx_WideScreenDo_515240(bool enable);
-static void nox_xxx_printToAll_4D9FD0_go(int a1, wchar2_t* str) {
-	nox_xxx_printToAll_4D9FD0(a1, str);
-}
 
 */
 import "C"
@@ -186,7 +183,7 @@ func Nox_xxx_netMsgFadeBeginPlayer(ind int, dir int, a3 int) {
 func PrintToPlayers(text string) {
 	cstr, free := CWString(text)
 	defer free()
-	C.nox_xxx_printToAll_4D9FD0_go(0, cstr)
+	nox_xxx_printToAll_4D9FD0_go(0, cstr)
 }
 
 func ClientPlayerNetCode() int {
@@ -351,4 +348,8 @@ func Sub_425E90(pl *server.Player, a2 int8) {
 
 func Sub_4E55F0(pli ntype.PlayerInd) {
 	sub_4E55F0(C.uchar(pli))
+}
+
+func nox_xxx_printToAll_4D9FD0_go(a1 C.int, str *C.wchar2_t) {
+	nox_xxx_printToAll_4D9FD0(int8(a1), str)
 }

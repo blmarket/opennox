@@ -42,12 +42,6 @@ extern int nox_server_gameSettingsUpdated;
 
 int sub_48C9F0(int* a1);
 
-static int nox_go_netSendLineMessage_275_int(int a1, wchar2_t* fmt, int v) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, v);
-}
-static int nox_go_console_printf_275_wstr(unsigned char cl, wchar2_t* fmt, wchar2_t* arg) {
-	return nox_gui_console_Printf_450C00(cl, fmt, arg);
-}
 */
 import "C"
 import (
@@ -250,7 +244,7 @@ func nox_xxx_pickupGold_4F3A60_obj_pickup(a1, a2, a3 C.int) C.int {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a2)))
 		v4 := nox_strman_loadString_40F1D0(internCStr("GoldPickup"), nil,
 			internCStr("C:\\NoxPost\\src\\Server\\Object\\pickdrop\\pickup.c"), 709)
-		C.nox_go_netSendLineMessage_275_int(a1, v4, val)
+		nox_go_netSendLineMessage_275_int(a1, v4, val)
 		nox_xxx_aud_501960(307, (*nox_object_t)(p1), 0, 0)
 		return 1
 	}
@@ -341,9 +335,17 @@ func nox_xxx_printCentered_445490(a1 *C.wchar2_t) {
 	*memmap.PtrUint8(0x5D4594, 824444+v2) = 0
 	v3 := nox_strman_loadString_40F1D0(internCStr("systemmsg"), nil,
 		internCStr("C:\\NoxPost\\src\\Client\\Gui\\guimsg.c"), 69)
-	C.nox_go_console_printf_275_wstr(C.NOX_CONSOLE_RED, v3, a1)
+	nox_go_console_printf_275_wstr(C.NOX_CONSOLE_RED, v3, a1)
 }
 
 func nox_go_swprintf_275_int(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) C.int {
 	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
+}
+
+func nox_go_netSendLineMessage_275_int(a1 C.int, fmt *C.wchar2_t, v C.int) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), fmt, v))
+}
+
+func nox_go_console_printf_275_wstr(cl C.uchar, fmt *C.wchar2_t, arg *C.wchar2_t) C.int {
+	return C.int(nox_gui_console_Printf_450C00(C.uchar(cl), fmt, arg))
 }

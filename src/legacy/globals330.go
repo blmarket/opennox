@@ -24,13 +24,7 @@ static inline int g330_call_melee_cb(void* fn, int a1) {
 	return ((int (*)(int))fn)(a1);
 }
 
-static inline void g330_ai_debug_friend(int frame, const char* name, int id) {
-	nox_ai_debug_printf_5341A0("%d: %s(#%d) Tried to MELEE_ATTACK but friend in the way\n", frame, name, id);
-}
 
-static inline void g330_ai_debug_cannot(int frame, const char* name, int id) {
-	nox_ai_debug_printf_5341A0("%d: %s(#%d) Tried to MELEE_ATTACK but cannot\n", frame, name, id);
-}
 */
 import "C"
 import (
@@ -222,7 +216,7 @@ func nox_xxx_mobActionMelee1_532130(a1 C.int) *C.int {
 		ldU8(p1, 12)&0x10 != 0 {
 		if v6 := uintptr(ldU32(v1, 2064)); v6 != 0 && (ldU32(unsafe.Pointer(v6), 12)>>8)&0x40 != 0 {
 			v8 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
-			C.g330_ai_debug_friend(C.int(s.Frame()), v8, C.int(ldU32(p1, 36)))
+			g330_ai_debug_friend(C.int(s.Frame()), v8, C.int(ldU32(p1, 36)))
 			nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))
 			if v9 := g330PushAction(a1, 27); v9 != nil {
 				stU32(v9, 4, uint32(int32(int16(ldU16(p1, 124)))))
@@ -316,7 +310,7 @@ func nox_xxx_mobActionMeleeAtt_532440(a1 C.int) C.char {
 		return C.char(v3)
 	}
 	v6 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
-	C.g330_ai_debug_cannot(C.int(GetServer().S().Frame()), v6, C.int(ldU32(p1, 36)))
+	g330_ai_debug_cannot(C.int(GetServer().S().Frame()), v6, C.int(ldU32(p1, 36)))
 	return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 }
 
@@ -410,4 +404,12 @@ func nox_xxx_mobActionMissileAtt_532610(a1 C.int) C.char {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
 	return C.char(v3)
+}
+
+func g330_ai_debug_friend(frame C.int, name *C.char, id C.int) {
+	nox_ai_debug_printf_5341A0("%d: %s(#%d) Tried to MELEE_ATTACK but friend in the way\n", frame, name, id)
+}
+
+func g330_ai_debug_cannot(frame C.int, name *C.char, id C.int) {
+	nox_ai_debug_printf_5341A0("%d: %s(#%d) Tried to MELEE_ATTACK but cannot\n", frame, name, id)
 }

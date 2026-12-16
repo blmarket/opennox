@@ -29,9 +29,6 @@ int sub_467CA0();
 void* sub_49BB80(char a1);
 void* nox_xxx_spriteGetMB_476F80();
 int nox_xxx_netOnPacketRecvCli_48EA70(int a1, unsigned char* data, int sz);
-static int nox_xxx_netSendLineMessage_go(nox_object_t* a1, wchar2_t* str) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, str);
-}
 
 nox_drawable* nox_xxx_netSpriteByCodeDynamic_45A6F0(int a1);
 
@@ -167,7 +164,7 @@ func Nox_xxx_netSendLineMessage_4D9EB0(u *server.Object, s string) bool {
 	_ = netmsg.MSG_TEXT_MESSAGE
 	cstr, free := CWString(s)
 	defer free()
-	return C.nox_xxx_netSendLineMessage_go(asObjectC(u), cstr) != 0
+	return nox_xxx_netSendLineMessage_go(asObjectC(u), cstr) != 0
 }
 
 func Nox_server_makeServerInfoPacket_554040(src, dst []byte) int {
@@ -286,4 +283,8 @@ func Nox_xxx_netSendSimpleObject2_4DF360(pli int, obj *server.Object) {
 }
 func Nox_xxx_netCode2ChatBubble_48D850(a1 int) int {
 	return int(nox_xxx_netCode2ChatBubble_48D850(C.int(a1)))
+}
+
+func nox_xxx_netSendLineMessage_go(a1 *C.nox_object_t, str *C.wchar2_t) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), str))
 }

@@ -3,7 +3,6 @@ package legacy
 /*
 #include "defs.h"
 #include "client__gui__guicon.h"
-static int nox_go_console_printf_203(unsigned char cl, wchar2_t* fmt) { return nox_gui_console_Printf_450C00(cl, fmt); }
 */
 import "C"
 import "unsafe"
@@ -12,10 +11,9 @@ import "unsafe"
 // users and the IPs, and the sets of the points of the spells, ported to Go. They keep their C
 // names and signatures, for the command table that calls them.
 
-// consolePrintf203 prints the format fmt (of no arguments) to the console in the color cl, by the
-// printf of the console of the C code (variadic: of a C wrapper for cgo).
+// consolePrintf203 prints the format fmt (of no arguments) to the console in the color cl.
 func consolePrintf203(cl C.uchar, fmt *wchar2_t) C.int {
-	return C.nox_go_console_printf_203(cl, fmt)
+	return nox_gui_console_Printf_450C00(cl, fmt)
 }
 
 //export nox_cmd_set_sysop

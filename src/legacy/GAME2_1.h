@@ -151,7 +151,6 @@ nox_window* nox_client_getWin1064916_46C720();
 int sub_46D6F0();
 int sub_46DB80();
 int sub_46DC00(int a1, unsigned char a2, int a3);
-int sub_46DC30(int a1, unsigned char a2, wchar2_t* a3, ...);
 char* sub_46DCC0();
 int sub_46E080(int a1);
 int sub_46E130(int a1);

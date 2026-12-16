@@ -71,18 +71,6 @@ extern nox_window* nox_wol_wnd_world_814980;
 extern int dword_5d4594_815104;
 extern nox_gui_animation* nox_wnd_xxx_815040;
 
-static void c288_conPrintf0(unsigned char cl, wchar2_t* fmt) {
-	nox_gui_console_Printf_450C00(cl, fmt);
-}
-static void c288_conPrintf1p(unsigned char cl, wchar2_t* fmt, void* a1) {
-	nox_gui_console_Printf_450C00(cl, fmt, a1);
-}
-static void c288_conPrintf2p(unsigned char cl, wchar2_t* fmt, void* a1, void* a2) {
-	nox_gui_console_Printf_450C00(cl, fmt, a1, a2);
-}
-static void c288_printToAll(int a1, wchar2_t* a2) {
-	nox_xxx_printToAll_4D9FD0(a1, a2);
-}
 */
 import "C"
 import (
@@ -127,14 +115,14 @@ func nox_cmd_set_cycle(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 		if wcsIcmpLit288(t, "on") {
 			C.sub_4D0D90(1)
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("MapCycleOn"), nil, internCStr(parsecmdFile288), 2614)
-			C.c288_conPrintf0(C.NOX_CONSOLE_RED, v3)
+			c288_conPrintf0(C.NOX_CONSOLE_RED, v3)
 			C.sub_4AD840()
 			return 1
 		}
 		if wcsIcmpLit288(t, "off") {
 			C.sub_4D0D90(0)
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("MapCycleOff"), nil, internCStr(parsecmdFile288), 2621)
-			C.c288_conPrintf0(C.NOX_CONSOLE_RED, v3)
+			c288_conPrintf0(C.NOX_CONSOLE_RED, v3)
 			C.sub_4AD840()
 			return 1
 		}
@@ -151,7 +139,7 @@ func nox_cmd_set_weapons(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int 
 			C.nox_server_gameSettingsUpdated_40A670()
 			v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:on"), nil, internCStr(parsecmdFile288), 2644)
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("weapons"), nil, internCStr(parsecmdFile288), 2645)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 			return 1
 		}
 		if wcsIcmpLit288(t, "off") {
@@ -159,7 +147,7 @@ func nox_cmd_set_weapons(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int 
 			C.nox_server_gameSettingsUpdated_40A670()
 			v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:off"), nil, internCStr(parsecmdFile288), 2652)
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("weapons"), nil, internCStr(parsecmdFile288), 2653)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 			return 1
 		}
 	}
@@ -175,7 +163,7 @@ func nox_cmd_set_staffs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 			C.nox_server_gameSettingsUpdated_40A670()
 			v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:on"), nil, internCStr(parsecmdFile288), 2674)
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("staffs"), nil, internCStr(parsecmdFile288), 2675)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 			return 1
 		}
 		if wcsIcmpLit288(t, "off") {
@@ -183,7 +171,7 @@ func nox_cmd_set_staffs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 			C.nox_server_gameSettingsUpdated_40A670()
 			v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:off"), nil, internCStr(parsecmdFile288), 2682)
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("staffs"), nil, internCStr(parsecmdFile288), 2683)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 			return 1
 		}
 	}
@@ -221,7 +209,7 @@ func nox_cmd_set_name(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 		if v13[0] != 0 {
 			C.nox_xxx_gameSetServername_40A440((*C.char)(v13Buf))
 			v11 := C.nox_strman_loadString_40F1D0(internCStr("setgamename"), nil, internCStr(parsecmdFile288), 2766)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v11, v13Buf)
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v11, v13Buf)
 		}
 	}
 	return 1
@@ -238,7 +226,7 @@ func nox_cmd_set_mnstrs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				C.nox_server_gameSettingsUpdated_40A670()
 				v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:on"), nil, internCStr(parsecmdFile288), 2810)
 				v3 := C.nox_strman_loadString_40F1D0(internCStr("monsters"), nil, internCStr(parsecmdFile288), 2811)
-				C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+				c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 				return 1
 			}
 			if wcsIcmpLit288(t, "off") {
@@ -246,7 +234,7 @@ func nox_cmd_set_mnstrs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				C.nox_server_gameSettingsUpdated_40A670()
 				v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:off"), nil, internCStr(parsecmdFile288), 2818)
 				v3 := C.nox_strman_loadString_40F1D0(internCStr("monsters"), nil, internCStr(parsecmdFile288), 2819)
-				C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+				c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 				return 1
 			}
 		} else if tokCnt != 3 {
@@ -256,7 +244,7 @@ func nox_cmd_set_mnstrs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				C.nox_server_gameSettingsUpdated_40A670()
 				v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:on"), nil, internCStr(parsecmdFile288), 2788)
 				v3 := C.nox_strman_loadString_40F1D0(internCStr("monsterrespawn"), nil, internCStr(parsecmdFile288), 2789)
-				C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+				c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 				return 1
 			}
 			if wcsIcmpLit288(t3, "off") {
@@ -264,7 +252,7 @@ func nox_cmd_set_mnstrs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				C.nox_server_gameSettingsUpdated_40A670()
 				v5 := C.nox_strman_loadString_40F1D0(internCStr("cmd_token:off"), nil, internCStr(parsecmdFile288), 2796)
 				v3 := C.nox_strman_loadString_40F1D0(internCStr("monsterrespawn"), nil, internCStr(parsecmdFile288), 2797)
-				C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
+				c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(v5))
 				return 1
 			}
 		}
@@ -278,7 +266,7 @@ func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 		t2 := tokAt288(tokens, 2)
 		if bool(C.nox_common_gameFlags_check_40A5C0(128)) {
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("NotInChat"), nil, internCStr(parsecmdFile288), 3293)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
 			return 1
 		}
 		v4 := C.nox_xxx_spellByTitle_424960(t2)
@@ -301,7 +289,7 @@ func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				C.nox_xxx_spellEnable_424B90(v4)
 				C.nox_server_gameSettingsUpdated_40A670()
 				v3 := C.nox_strman_loadString_40F1D0(internCStr("spellenabled"), nil, internCStr(parsecmdFile288), 3324)
-				C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
+				c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
 				return 1
 			}
 			if wcsIcmpLit288(t3, "off") {
@@ -311,12 +299,12 @@ func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				C.nox_xxx_spellDisable_424BB0(v4)
 				C.nox_server_gameSettingsUpdated_40A670()
 				v3 := C.nox_strman_loadString_40F1D0(internCStr("spelldisabled"), nil, internCStr(parsecmdFile288), 3333)
-				C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
+				c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
 				return 1
 			}
 		} else {
 			v7 := C.nox_strman_loadString_40F1D0(internCStr("invalidspell"), nil, internCStr(parsecmdFile288), 3342)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v7, unsafe.Pointer(t2))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v7, unsafe.Pointer(t2))
 		}
 	}
 	return 0
@@ -410,7 +398,7 @@ func nox_cmd_set_players(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int 
 //export nox_cmd_list_users
 func nox_cmd_list_users(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 	v0 := C.nox_strman_loadString_40F1D0(internCStr("userslist"), nil, internCStr(parsecmdFile288), 3839)
-	C.c288_conPrintf0(C.NOX_CONSOLE_RED, v0)
+	c288_conPrintf0(C.NOX_CONSOLE_RED, v0)
 	v5Buf, freeV5 := alloc.Malloc(256)
 	defer freeV5()
 	wComma, freeComma := alloc.CString16(", ")
@@ -429,7 +417,7 @@ func nox_cmd_list_users(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 			v3 := C.nox_strman_loadString_40F1D0(internCStr("ClientMuted"), nil, internCStr(parsecmdFile288), 3857)
 			C.nox_wcscat((*C.wchar2_t)(v5Buf), v3)
 		}
-		C.c288_conPrintf1p(C.NOX_CONSOLE_RED, (*C.wchar2_t)(memmap.PtrOff(0x587000, 106604)), v5Buf)
+		c288_conPrintf1p(C.NOX_CONSOLE_RED, (*C.wchar2_t)(memmap.PtrOff(0x587000, 106604)), v5Buf)
 	}
 	return 1
 }
@@ -487,7 +475,7 @@ func nox_cmd_unmute(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 	} else {
 		v6 = C.nox_strman_loadString_40F1D0(internCStr("UserNotFound"), nil, internCStr(parsecmdFile288), 3921)
 	}
-	C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v6, unsafe.Pointer(v3))
+	c288_conPrintf1p(C.NOX_CONSOLE_RED, v6, unsafe.Pointer(v3))
 	return 1
 }
 
@@ -544,7 +532,7 @@ func nox_cmd_mute(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 	} else {
 		v6 = C.nox_strman_loadString_40F1D0(internCStr("UserNotFound"), nil, internCStr(parsecmdFile288), 3959)
 	}
-	C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v6, unsafe.Pointer(v3))
+	c288_conPrintf1p(C.NOX_CONSOLE_RED, v6, unsafe.Pointer(v3))
 	return 1
 }
 
@@ -591,7 +579,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 			C.nox_xxx_netChangeTeamMb_419570(unsafe.Add(unsafe.Pointer(pl.playerUnit), 48), C.int(pl.netCode))
 		}
 		v9 := C.nox_strman_loadString_40F1D0(internCStr("observermode"), nil, internCStr(parsecmdFile288), 4308)
-		C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v9, unsafe.Pointer(v6))
+		c288_conPrintf1p(C.NOX_CONSOLE_RED, v9, unsafe.Pointer(v6))
 		C.nox_console_playerWhoSent_823692 = nil
 		return 1
 	case 1:
@@ -610,13 +598,13 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		freeV22()
 		if v11 != -1 && C.nox_console_playerWhoSent_823692 != nil {
 			v12 := C.nox_strman_loadString_40F1D0(internCStr("ExecutingFunction"), nil, internCStr(parsecmdFile288), 4332)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v12, unsafe.Pointer(v10))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v12, unsafe.Pointer(v10))
 			u := unsafe.Pointer(C.nox_console_playerWhoSent_823692.playerUnit)
 			C.nox_script_callByIndex_507310(v11, u, u)
 			C.nox_console_playerWhoSent_823692 = nil
 		} else {
 			v9 := C.nox_strman_loadString_40F1D0(internCStr("InvalidFunction"), nil, internCStr(parsecmdFile288), 4329)
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, v9, unsafe.Pointer(v10))
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, v9, unsafe.Pointer(v10))
 			C.nox_console_playerWhoSent_823692 = nil
 		}
 		return 1
@@ -628,19 +616,19 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		}
 		v19 := unsafe.Add(unsafe.Pointer(C.nox_console_playerWhoSent_823692), 4704)
 		v13 := C.nox_strman_loadString_40F1D0(internCStr("RemoteSysop"), nil, internCStr(parsecmdFile288), 4345)
-		C.c288_conPrintf2p(C.NOX_CONSOLE_RED, v13, v19, unsafe.Pointer(a3))
+		c288_conPrintf2p(C.NOX_CONSOLE_RED, v13, v19, unsafe.Pointer(a3))
 		C.nox_server_parseCmdText_443C80(a3, 0)
 		C.nox_console_playerWhoSent_823692 = nil
 		return 1
 	case 3:
-		C.c288_printToAll(0, a3)
+		c288_printToAll(0, a3)
 		C.nox_console_playerWhoSent_823692 = nil
 		return 1
 	case 4:
 		if (*(*uint8)(unsafe.Add(pPl, 3680))&1) == 0 && !bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_REPLAY_READ)) {
 			if bool(C.nox_common_gameFlags_check_40A5C0(1)) {
 				v16 := C.nox_strman_loadString_40F1D0(internCStr("notinobserver"), nil, internCStr(parsecmdFile288), 4392)
-				C.c288_conPrintf0(C.NOX_CONSOLE_RED, v16)
+				c288_conPrintf0(C.NOX_CONSOLE_RED, v16)
 			}
 			C.nox_console_playerWhoSent_823692 = nil
 			return 1
@@ -658,7 +646,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		C.nox_console_playerWhoSent_823692 = nil
 		return 1
 	case 5:
-		C.c288_printToAll(16, a3)
+		c288_printToAll(16, a3)
 		for v14 := C.nox_common_playerInfoGetFirst_416EA0(); v14 != nil; v14 = C.nox_common_playerInfoGetNext_416EE0(v14) {
 			if v14.playerUnit != nil {
 				C.nox_xxx_aud_501960(902, v14.playerUnit, 0, 0)
@@ -668,7 +656,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		return 1
 	default:
 		v18 := C.nox_strman_loadString_40F1D0(internCStr("invalidattempt"), nil, internCStr(parsecmdFile288), 4400)
-		C.c288_conPrintf2p(C.NOX_CONSOLE_RED, v18, unsafe.Add(pPl, 4704), unsafe.Pointer(a3))
+		c288_conPrintf2p(C.NOX_CONSOLE_RED, v18, unsafe.Add(pPl, 4704), unsafe.Pointer(a3))
 		C.nox_console_playerWhoSent_823692 = nil
 		return 1
 	}
@@ -739,13 +727,13 @@ func nox_cmd_list_maps(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 	for v0 := C.nox_common_maplist_first_4D09B0(); v0 != nil; v0 = C.nox_common_maplist_next_4D09C0(v0) {
 		C.sub_4417E0((*C.wchar2_t)(buf), (*C.char)(unsafe.Add(unsafe.Pointer(v0), 12)))
 		if i%4 == 0 {
-			C.c288_conPrintf1p(C.NOX_CONSOLE_RED, (*C.wchar2_t)(memmap.PtrOff(0x587000, 103276)), buf)
+			c288_conPrintf1p(C.NOX_CONSOLE_RED, (*C.wchar2_t)(memmap.PtrOff(0x587000, 103276)), buf)
 			*(*uint16)(buf) = 0
 		}
 		i++
 	}
 	if (i-1)%4 != 0 {
-		C.c288_conPrintf1p(C.NOX_CONSOLE_RED, (*C.wchar2_t)(memmap.PtrOff(0x587000, 103284)), buf)
+		c288_conPrintf1p(C.NOX_CONSOLE_RED, (*C.wchar2_t)(memmap.PtrOff(0x587000, 103284)), buf)
 	}
 	return 1
 }
@@ -1737,4 +1725,20 @@ func c288_swprintf_S_dms(dst *C.wchar2_t, s *C.char, d C.int) {
 
 func c288_sprintf_W(dst *C.char, w *C.wchar2_t) {
 	noxSprintfG(unsafe.Pointer(dst), "%S", w)
+}
+
+func c288_conPrintf0(cl C.uchar, fmt *C.wchar2_t) {
+	nox_gui_console_Printf_450C00(C.uchar(cl), fmt)
+}
+
+func c288_conPrintf1p(cl C.uchar, fmt *C.wchar2_t, a1 unsafe.Pointer) {
+	nox_gui_console_Printf_450C00(C.uchar(cl), fmt, a1)
+}
+
+func c288_conPrintf2p(cl C.uchar, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) {
+	nox_gui_console_Printf_450C00(C.uchar(cl), fmt, a1, a2)
+}
+
+func c288_printToAll(a1 C.int, a2 *C.wchar2_t) {
+	nox_xxx_printToAll_4D9FD0(int8(a1), a2)
 }

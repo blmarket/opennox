@@ -29,12 +29,5 @@ int nox_gui_console_flagXxx_451410();
 int nox_gui_console_Print_450B90(unsigned char cl, wchar2_t* str);
 void nox_gui_console_PrintOrError_450C30(unsigned char cl, wchar2_t* str);
 
-static int nox_gui_console_Printf_450C00(unsigned char cl, wchar2_t* fmt, ...) {
-	static wchar2_t nox_gui_console_printBuf[512] = {0};
-	va_list va;
-	va_start(va, fmt);
-	nox_vswprintf(nox_gui_console_printBuf, fmt, va);
-	return nox_gui_console_Print_450B90(cl, nox_gui_console_printBuf);
-}
 
 #endif // NOX_PORT_CLIENT_GUI_GUICON

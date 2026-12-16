@@ -59,9 +59,6 @@ extern uint32_t nox_color_white_2523948;
 extern uint32_t nox_color_yellow_2589772;
 extern nox_window* dword_5d4594_1090048;
 
-static int nox_go_netSendLineMsg_285(int pl, wchar2_t* msg) {
-	return nox_xxx_netSendLineMessage_4D9EB0((nox_object_t*)(uintptr_t)pl, msg);
-}
 static void nox_go_call_pickup_285(uint32_t fn, int a1, uint32_t* a2, int a3, int a4) {
 	((void (*)(int, uint32_t*, int, int))(uintptr_t)fn)(a1, a2, a3, a4);
 }
@@ -73,12 +70,6 @@ static void nox_go_set_rank_funcs_285(nox_window* w) {
 }
 static void nox_go_set_rank_proc_285(int w) {
 	nox_xxx_wndSetProc_46B2C0(w, (int (*)(int, int, int, int))nox_xxx_Proc_46F070);
-}
-static void nox_go_sub_46DC30_0_285(int a1, unsigned char a2, wchar2_t* a3) {
-	sub_46DC30(a1, a2, a3);
-}
-static void nox_go_sub_46DC30_1_285(int a1, unsigned char a2, wchar2_t* a3, uint32_t arg) {
-	sub_46DC30(a1, a2, a3, arg);
 }
 static int nox_go_fs_fseek_cur_285(FILE* f, long off) {
 	return nox_fs_fseek_cur(f, off);
@@ -600,7 +591,7 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 C.int) *C.nox_trade_session_t {
 		if v3 != nil {
 			if C.int(v3.player2) != a2 {
 				v4 := loadStr285("StarterAlreadyTrading", `C:\NoxPost\src\Server\System\Trade.c`, 1836)
-				C.nox_go_netSendLineMsg_285(a1, v4)
+				nox_go_netSendLineMsg_285(a1, v4)
 			}
 			return nil
 		}
@@ -615,7 +606,7 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 C.int) *C.nox_trade_session_t {
 				v13 := rd285U32(v7, 276) + 4704
 				v8 := loadStr285("OtherAlreadyTrading", `C:\NoxPost\src\Server\System\Trade.c`, 1878)
 				nox_go_swprintf_fmt_ptr_285((*C.wchar2_t)(v14), v8, C.uint32_t(v13))
-				C.nox_go_netSendLineMsg_285(a1, (*C.wchar2_t)(v14))
+				nox_go_netSendLineMsg_285(a1, (*C.wchar2_t)(v14))
 			}
 			return nil
 		}
@@ -735,13 +726,13 @@ func nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 *C.nox_trade_session_t, a2 C.int,
 	}
 	if (rd285U8(uintptr(uint32(a1.player1)), 8) & 4) != 0 {
 		v7 := loadStr285("TradeMaxObjectsReached", `C:\NoxPost\src\Server\System\Trade.c`, 2487)
-		C.nox_go_netSendLineMsg_285(C.int(a1.player1), v7)
+		nox_go_netSendLineMsg_285(C.int(a1.player1), v7)
 	}
 	if (rd285U8(uintptr(uint32(a1.player2)), 8) & 4) == 0 {
 		return 0
 	}
 	v8 := loadStr285("TradeMaxObjectsReached", `C:\NoxPost\src\Server\System\Trade.c`, 2490)
-	C.nox_go_netSendLineMsg_285(C.int(a1.player2), v8)
+	nox_go_netSendLineMsg_285(C.int(a1.player2), v8)
 	return 0
 }
 
@@ -782,7 +773,7 @@ func sub_5100C0_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int) {
 		}
 		if v9 >= lim {
 			v10 := loadStr285("pickup.c:MaxSameItem", `C:\NoxPost\src\Server\System\Trade.c`, 2943)
-			C.nox_go_netSendLineMsg_285(v3, v10)
+			nox_go_netSendLineMsg_285(v3, v10)
 			return
 		}
 	}
@@ -874,7 +865,7 @@ func sub_510640_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int, a4 *C.float
 			}
 			if v9 >= lim {
 				v14 := loadStr285("pickup.c:MaxSameItem", `C:\NoxPost\src\Server\System\Trade.c`, 3108)
-				return (*C.float)(unsafe.Pointer(uintptr(uint32(C.nox_go_netSendLineMsg_285(v4, v14)))))
+				return (*C.float)(unsafe.Pointer(uintptr(uint32(nox_go_netSendLineMsg_285(v4, v14)))))
 			}
 		}
 		if uint32(rd285U16(v7, 4)) == uint32(C.dword_5d4594_2386552) {
@@ -950,11 +941,11 @@ func sub_5109C0_trade(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 	}
 	if C.nox_xxx_ItemIsDroppable_53EBF0(C.int(v4)) == 1 {
 		v6 := loadStr285("CantSellQuestItem", `C:\NoxPost\src\Server\System\Trade.c`, 3298)
-		C.nox_go_netSendLineMsg_285(C.int(a1p), v6)
+		nox_go_netSendLineMsg_285(C.int(a1p), v6)
 		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(unsafe.Pointer(a1p)), 2, C.int(rd285U32(a1p, 36)))
 	} else if uint32(rd285U16(v4, 4)) == *memmap.PtrUint32(0x5D4594, 2386556) {
 		v7 := loadStr285("CantSellItem", `C:\NoxPost\src\Server\System\Trade.c`, 3308)
-		C.nox_go_netSendLineMsg_285(C.int(a1p), v7)
+		nox_go_netSendLineMsg_285(C.int(a1p), v7)
 		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(unsafe.Pointer(a1p)), 2, C.int(rd285U32(a1p, 36)))
 	} else {
 		v8, freeV8 := alloc.Malloc(8)
@@ -997,11 +988,11 @@ func sub_510BE0_trade(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 	}
 	if C.nox_xxx_ItemIsDroppable_53EBF0(C.int(v5)) == 1 {
 		v6 := loadStr285("CantSellQuestItem", `C:\NoxPost\src\Server\System\Trade.c`, 3413)
-		C.nox_go_netSendLineMsg_285(C.int(a1p), v6)
+		nox_go_netSendLineMsg_285(C.int(a1p), v6)
 		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(unsafe.Pointer(a1p)), 2, C.int(rd285U32(a1p, 36)))
 	} else if uint32(rd285U16(v5, 4)) == uint32(C.dword_5d4594_2386560) {
 		v7 := loadStr285("CantSellItem", `C:\NoxPost\src\Server\System\Trade.c`, 3423)
-		C.nox_go_netSendLineMsg_285(C.int(a1p), v7)
+		nox_go_netSendLineMsg_285(C.int(a1p), v7)
 		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(unsafe.Pointer(a1p)), 2, C.int(rd285U32(a1p, 36)))
 	} else {
 		C.sub_4ED0C0((*C.nox_object_t)(unsafe.Pointer(a1p)), (*C.nox_object_t)(unsafe.Pointer(v5)))
@@ -1245,17 +1236,17 @@ func sub_46F080(a1, a2 C.int) C.int {
 			for v12 := uint8(0); v12 < *memmap.PtrUint8(0x5D4594, 1090116); v12++ {
 				v13 = C.sub_46FEB0(C.uchar(v12))
 				v14 := uintptr(56 * uint32(v12))
-				C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrInt32(0x5D4594, 1090060)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146568)), C.uint32_t(uintptr(memmap.PtrOff(0x5D4594, 1087204+v14))))
-				C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090068)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146576)))
-				C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090076)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146580)))
-				C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrInt32(0x5D4594, 1090084)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146584)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1087252+v14)))
-				C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090092)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146592)))
+				nox_go_sub_46DC30_1_285(C.int(*memmap.PtrInt32(0x5D4594, 1090060)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146568)), C.uint32_t(uintptr(memmap.PtrOff(0x5D4594, 1087204+v14))))
+				nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090068)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146576)))
+				nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090076)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146580)))
+				nox_go_sub_46DC30_1_285(C.int(*memmap.PtrInt32(0x5D4594, 1090084)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146584)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1087252+v14)))
+				nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090092)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146592)))
 			}
-			C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090060)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146596)))
-			C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090068)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146600)))
-			C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090076)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146604)))
-			C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090084)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146608)))
-			C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090092)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146612)))
+			nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090060)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146596)))
+			nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090068)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146600)))
+			nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090076)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146604)))
+			nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090084)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146608)))
+			nox_go_sub_46DC30_0_285(C.int(*memmap.PtrInt32(0x5D4594, 1090092)), v13, (*C.wchar2_t)(memmap.PtrOff(0x587000, 146612)))
 			v9 = uint32(C.dword_5d4594_1090120)
 		}
 		v36 := int32(int16(rd285U16(uintptr(rd285U32(uintptr(*memmap.PtrUint32(0x5D4594, 1090060)), 32)), 46)))
@@ -1300,19 +1291,19 @@ func sub_46F080(a1, a2 C.int) C.int {
 					C.dword_587000_145672 = C.uint32_t(int32(int16(rd285U16(uintptr(rd285U32(uintptr(*memmap.PtrUint32(0x5D4594, 1090060+4*v16)), 32)), 46))))
 					*memmap.PtrUint32(0x5D4594, 1088996) = uint32(v32 >> 4)
 				}
-				C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090060+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146616)), C.uint32_t(uintptr(memmap.PtrOff(0x5D4594, 1084132+v17))))
+				nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090060+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146616)), C.uint32_t(uintptr(memmap.PtrOff(0x5D4594, 1084132+v17))))
 				clsIdx := uintptr(*memmap.PtrUint8(0x5D4594, 1084188+v17))
-				C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090076+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146624)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1084056+4*clsIdx)))
+				nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090076+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146624)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1084056+4*clsIdx)))
 				if C.dword_5d4594_1090120 != 5 || *memmap.PtrUint32(0x5D4594, 1084196+v17) > 0 {
-					C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090084+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146632)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1084196+v17)))
+					nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090084+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146632)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1084196+v17)))
 				} else {
-					C.nox_go_sub_46DC30_0_285(C.int(*memmap.PtrUint32(0x5D4594, 1090084+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146640)))
+					nox_go_sub_46DC30_0_285(C.int(*memmap.PtrUint32(0x5D4594, 1090084+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146640)))
 				}
-				C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090092+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146648)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1084200+v17)))
+				nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090092+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146648)), C.uint32_t(*memmap.PtrUint32(0x5D4594, 1084200+v17)))
 				if C.dword_5d4594_1090120 == 5 {
 					v20 := C.nox_common_playerInfoGetByID_417040(C.int(*memmap.PtrUint32(0x5D4594, 1084192+v17)))
 					if v20 != nil {
-						C.nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090068+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146656)), C.uint32_t(uintptr(unsafe.Pointer(v20))+2096))
+						nox_go_sub_46DC30_1_285(C.int(*memmap.PtrUint32(0x5D4594, 1090068+4*v16)), C.uchar(v40), (*C.wchar2_t)(memmap.PtrOff(0x587000, 146656)), C.uint32_t(uintptr(unsafe.Pointer(v20))+2096))
 					}
 				} else {
 					var v37 C.uint8_t
@@ -1494,4 +1485,16 @@ func nox_go_swprintf_s_d_285(dst *C.wchar2_t, s *C.wchar2_t, a C.int) {
 
 func nox_go_swprintf_s_d_d_285(dst *C.wchar2_t, s *C.wchar2_t, a C.int, b C.int) {
 	noxSwprintfG(unsafe.Pointer(dst), "%s %d / %d", s, a, b)
+}
+
+func nox_go_netSendLineMsg_285(pl C.int, msg *C.wchar2_t) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(pl)), msg))
+}
+
+func nox_go_sub_46DC30_0_285(a1 C.int, a2 C.uchar, a3 *C.wchar2_t) {
+	sub_46DC30(C.int(a1), C.uchar(a2), a3)
+}
+
+func nox_go_sub_46DC30_1_285(a1 C.int, a2 C.uchar, a3 *C.wchar2_t, arg C.uint32_t) {
+	sub_46DC30(C.int(a1), C.uchar(a2), a3, arg)
 }

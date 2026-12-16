@@ -169,7 +169,8 @@ func TestFsFprintfWide376(t *testing.T) {
 	res := ctest376Fprintf(cstr375(t, path), []any{cstr375(t, "%S\n"), w.ptr(0)})
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
-	// glibc reads %S as a string of 32-bit wchar_t, so it fails on the wchar2_t string, and writes nothing.
-	require.Equal(t, []int32{0}, res)
-	require.Equal(t, "", string(data))
+	// The C code (of glibc) read %S as a string of 32-bit wchar_t, so it failed on the wchar2_t
+	// string, and wrote nothing. The Go code writes the wchar2_t string, as the original code did.
+	require.Equal(t, []int32{3}, res)
+	require.Equal(t, "AB\n", string(data))
 }

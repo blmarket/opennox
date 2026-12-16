@@ -68,12 +68,6 @@ int nox_xxx_wndButtonProc_4A7F50(nox_window* win, int ev, int a3, int a4);
 static int g302_wnd_call_94(int win, int a2, int a3, int a4) {
 	return nox_window_call_field_94(win, a2, a3, a4);
 }
-static int g302_sub_46DC30_ptr(int a1, unsigned char a2, wchar2_t* fmt, void* arg) {
-	return sub_46DC30(a1, a2, fmt, arg);
-}
-static int g302_sub_46DC30_int(int a1, unsigned char a2, wchar2_t* fmt, int arg) {
-	return sub_46DC30(a1, a2, fmt, arg);
-}
 */
 import "C"
 import (
@@ -917,8 +911,8 @@ func sub_46FFD0() C.uchar {
 					*memmap.PtrUint32(0x5D4594, 1088996) = 0
 				}
 				v6 := v21
-				C.g302_sub_46DC30_ptr(C.int(memmap.Int32(0x5D4594, 1090060)), C.uchar(v21), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147828)), unsafe.Add(v2, -52))
-				C.g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090076)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147836)), C.int(ldU8(v4, 4816)))
+				g302_sub_46DC30_ptr(C.int(memmap.Int32(0x5D4594, 1090060)), C.uchar(v21), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147828)), unsafe.Add(v2, -52))
+				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090076)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147836)), C.int(ldU8(v4, 4816)))
 				v7 := ldU32(v2, 8)
 				v8 := int32(ldU8(v4, 2282))
 				v22 := uint8(4)
@@ -936,8 +930,8 @@ func sub_46FFD0() C.uchar {
 				} else {
 					v22 = 6
 				}
-				C.g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090084)), C.uchar(v22), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147844)), C.int(v8))
-				C.g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090092)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147856)), C.int(memmap.Uint32(0x5D4594, uintptr(1084056+4*int(ldU8(v2, 4))))))
+				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090084)), C.uchar(v22), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147844)), C.int(v8))
+				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090092)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147856)), C.int(memmap.Uint32(0x5D4594, uintptr(1084056+4*int(ldU8(v2, 4))))))
 				var v26 C.uint8_t
 				v11 := C.sub_46FB50(C.int(ldU32(v2, 20)), &v26)
 				C.sub_46DC60(C.int(memmap.Int32(0x5D4594, 1090068)), C.uchar(v26), C.int(uintptr(unsafe.Pointer(v11))))
@@ -1107,4 +1101,12 @@ func sub_470F40_draw(win *C.nox_window) C.int {
 
 func g302_nox_sprintf_S(dst *C.char, src *C.wchar2_t) C.int {
 	return C.int(noxSprintfG(unsafe.Pointer(dst), "%S", src))
+}
+
+func g302_sub_46DC30_ptr(a1 C.int, a2 C.uchar, fmt *C.wchar2_t, arg unsafe.Pointer) C.int {
+	return C.int(sub_46DC30(C.int(a1), C.uchar(a2), fmt, arg))
+}
+
+func g302_sub_46DC30_int(a1 C.int, a2 C.uchar, fmt *C.wchar2_t, arg C.int) C.int {
+	return C.int(sub_46DC30(C.int(a1), C.uchar(a2), fmt, arg))
 }

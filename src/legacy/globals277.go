@@ -59,12 +59,6 @@ extern uint32_t dword_8531A0_2576;
 extern int nox_win_width;
 extern int nox_win_height;
 
-static int nox_go_netSendLineMessage_277_0(int a1, wchar2_t* fmt) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt);
-}
-static int nox_go_netSendLineMessage_277_u(int a1, wchar2_t* fmt, unsigned int v) {
-	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, v);
-}
 static void* nox_go_ptr_wnd_49C760() { return (void*)&nox_xxx_wnd_49C760; }
 static void* nox_go_ptr_sub_4533D0() { return (void*)&sub_4533D0; }
 static void* nox_go_ptr_sub_453350() { return (void*)&sub_453350; }
@@ -102,7 +96,7 @@ func sub_530A30_spell_execdur(a1 C.int) C.int {
 	if nox_xxx_mapTileAllowTeleport_411A90((*C.float2)(unsafe.Add(v1, 52))) != 0 {
 		v4 := nox_strman_loadString_40F1D0(internCStr("UnseenTarget"), nil,
 			internCStr("C:\\NoxPost\\src\\Server\\Magic\\Spell\\ExecDur.c"), 2912)
-		C.nox_go_netSendLineMessage_277_0(C.int(ldU32(v1, 48)), v4)
+		nox_go_netSendLineMessage_277_0(C.int(ldU32(v1, 48)), v4)
 		nox_xxx_aud_501960(231, (*nox_object_t)(ldPtr(v1, 48)), 0, 0)
 		return 1
 	}
@@ -581,7 +575,7 @@ func nox_xxx_soloMonsterKillReward_4EE500_obj_health(a1 C.int) {
 	v6 := nox_xxx_unitGiveXP_4EF270(C.int(uintptr(v4)), C.float(ldF32(p1, 28)))
 	if float64(v6) > 0.0 {
 		v7 := nox_strman_loadString_40F1D0(internCStr("gainpoints"), nil, internCStr("C:\\NoxPost\\src\\Server\\Object\\health.c"), 172)
-		C.nox_go_netSendLineMessage_277_u(C.int(uintptr(v4)), v7, C.uint(uint32(int64(v6))))
+		nox_go_netSendLineMessage_277_u(C.int(uintptr(v4)), v7, C.uint(uint32(int64(v6))))
 	}
 }
 
@@ -633,7 +627,7 @@ func sub_57AF30(a1 C.int, a2 C.int) {
 			p2 := intPtr(C.int(v2))
 			nox_xxx_aud_501960(902, (*nox_object_t)(p2), 2, int32(ldU32(p2, 36)))
 			v4 := nox_strman_loadString_40F1D0(internCStr("expLevel.c:LevelUP"), nil, internCStr("C:\\NoxPost\\src\\common\\GameMech\\PauseFX.c"), 109)
-			C.nox_go_netSendLineMessage_277_0(C.int(C.dword_5d4594_2523780), v4)
+			nox_go_netSendLineMessage_277_0(C.int(C.dword_5d4594_2523780), v4)
 			v2 = uint32(C.dword_5d4594_2523780)
 		}
 	}
@@ -672,7 +666,7 @@ func nox_xxx_awardBeastGuide_4FAE80_magic_plyrgide(a1 C.int, a2 C.int, a3 C.int)
 	}
 	if a2 <= 0 || a2 >= 41 {
 		v16 := nox_strman_loadString_40F1D0(internCStr("AwardGuideError"), nil, internCStr("C:\\NoxPost\\src\\Server\\Magic\\PlyrGide.c"), 39)
-		C.nox_go_netSendLineMessage_277_0(a1, v16)
+		nox_go_netSendLineMessage_277_0(a1, v16)
 		return 0
 	}
 	v4 := ldPtr(v3, 748)
@@ -1022,4 +1016,12 @@ func nox_go_swprintf_277_p(dst *C.wchar2_t, fmt *C.wchar2_t, p unsafe.Pointer) C
 
 func nox_go_swprintf_277_time(dst *C.wchar2_t, s *C.wchar2_t, v C.int) C.int {
 	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%s - %d", s, v))
+}
+
+func nox_go_netSendLineMessage_277_0(a1 C.int, fmt *C.wchar2_t) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), fmt))
+}
+
+func nox_go_netSendLineMessage_277_u(a1 C.int, fmt *C.wchar2_t, v C.uint) C.int {
+	return C.int(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), fmt, v))
 }

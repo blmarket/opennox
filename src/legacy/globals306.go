@@ -50,13 +50,7 @@ static void g306_fread(void* buf, unsigned int sz) {
 	nox_xxx_fileReadWrite_426AC0_file3_fread(buf, sz);
 }
 
-static void g306_netlog0(const char* s) {
-	nox_xxx_networkLog_printf_413D30("%s", s);
-}
 
-static void g306_netlog1(const char* fmt, int a) {
-	nox_xxx_networkLog_printf_413D30(fmt, a);
-}
 
 static void g306_localtime(void* p) {
 	noxGetLocalTime(p);
@@ -609,7 +603,7 @@ func nox_xxx_reconAttempt_41E390() C.int {
 			result = C.int(C.dword_5d4594_528256)
 			if C.dword_5d4594_528256 == 0 {
 				msg, freeMsg := alloc.CString("RECON: Attempting to re-login")
-				C.g306_netlog0((*C.char)(unsafe.Pointer(msg)))
+				g306_netlog0((*C.char)(unsafe.Pointer(msg)))
 				freeMsg()
 				C.sub_40E090()
 				result = C.nox_xxx_officialStringCmp_41FDE0()
@@ -633,7 +627,7 @@ func nox_xxx_reconStart_41E400() {
 		if C.dword_5d4594_528260 == 0 {
 			if C.dword_5d4594_528264 == 0 {
 				fmtStr, freeFmt := alloc.CString("RECON: Starting reconnection process frame (%d)")
-				C.g306_netlog1((*C.char)(unsafe.Pointer(fmtStr)), C.int(C.gameFrame()))
+				g306_netlog1((*C.char)(unsafe.Pointer(fmtStr)), C.int(C.gameFrame()))
 				freeFmt()
 				C.dword_5d4594_528252 = 1
 				C.dword_5d4594_528256 = 0
@@ -647,7 +641,7 @@ func nox_xxx_reconStart_41E400() {
 //export sub_41E470
 func sub_41E470() C.int {
 	fmtStr, freeFmt := alloc.CString("RECON: TryReconnectAgain called on frame (%d)")
-	C.g306_netlog1((*C.char)(unsafe.Pointer(fmtStr)), C.int(C.gameFrame()))
+	g306_netlog1((*C.char)(unsafe.Pointer(fmtStr)), C.int(C.gameFrame()))
 	freeFmt()
 	C.dword_5d4594_528256 = 0
 	result := C.int(C.gameFrame() + 120*C.gameFPS())
@@ -1186,4 +1180,12 @@ func nox_xxx_monsterPolygonEnter_421FF0(a1p *C.nox_object_t) {
 		}
 		*v1 = 0
 	}
+}
+
+func g306_netlog0(s *C.char) {
+	nox_xxx_networkLog_printf_413D30("%s", s)
+}
+
+func g306_netlog1(fmt *C.char, a C.int) {
+	nox_xxx_networkLog_printf_413D30(fmt, a)
 }

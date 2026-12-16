@@ -57,13 +57,7 @@ static int nox_go_window_call_94_279(int w, int a1, int a2, int a3) {
 
 
 
-static void nox_go_netSendLineMessage_279(int a1, wchar2_t* msg) {
-	nox_xxx_netSendLineMessage_4D9EB0(a1, msg);
-}
 
-static void nox_go_printToAll_279(int a1, wchar2_t* msg) {
-	nox_xxx_printToAll_4D9FD0(a1, msg);
-}
 */
 import "C"
 import (
@@ -190,7 +184,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		k, freeK := alloc.CString("AwardSpellError")
 		v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 339)
 		freeK()
-		C.nox_go_netSendLineMessage_279(C.int(a1), v8)
+		nox_go_netSendLineMessage_279(C.int(a1), v8)
 		return 0
 	}
 	v7 := uintptr(rd279U32(a1, 748))
@@ -201,7 +195,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		k, freeK := alloc.CString("MaxSpellLevel")
 		v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 351)
 		freeK()
-		C.nox_go_netSendLineMessage_279(C.int(a1), v8)
+		nox_go_netSendLineMessage_279(C.int(a1), v8)
 		return 0
 	}
 	if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
@@ -211,7 +205,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 				k, freeK := alloc.CString("MaxSpellLevel")
 				v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 386)
 				freeK()
-				C.nox_go_netSendLineMessage_279(C.int(a1), v8)
+				nox_go_netSendLineMessage_279(C.int(a1), v8)
 				return 0
 			}
 		}
@@ -1065,7 +1059,7 @@ func nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 C.int) {
 		k, freeK := alloc.CString("NoExit")
 		for _, ln := range []int{848, 849, 850} {
 			v := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, ln)
-			C.nox_go_printToAll_279(0, v)
+			nox_go_printToAll_279(0, v)
 		}
 		freeK()
 	}
@@ -1111,4 +1105,12 @@ func nox_go_swprintf_1_279(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) 
 
 func nox_go_swprintf_2_279(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2)
+}
+
+func nox_go_netSendLineMessage_279(a1 C.int, msg *C.wchar2_t) {
+	nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), msg)
+}
+
+func nox_go_printToAll_279(a1 C.int, msg *C.wchar2_t) {
+	nox_xxx_printToAll_4D9FD0(int8(a1), msg)
 }

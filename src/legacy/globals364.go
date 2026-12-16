@@ -3,9 +3,6 @@ package legacy
 /*
 #include "GAME4_2.h"
 #include "GAME4_3.h"
-static inline void lostSightDebug364(uint32_t frame, char* name, int id) {
- nox_ai_debug_printf_5341A0("%d: Lost sight of %s(#%d)\n", frame, name, id);
-}
 */
 import "C"
 import (
@@ -29,7 +26,7 @@ func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
 	d := ldPtr(p, 748)
 	off := 1132 + 4*int(index)
 	target := ldPtr(d, off)
-	C.lostSightDebug364(C.uint32_t(gameFrame()), nox_xxx_getUnitName_4E39D0((*nox_object_t)(target)), C.int(ldU32(target, 36)))
+	lostSightDebug364(C.uint32_t(gameFrame()), nox_xxx_getUnitName_4E39D0((*nox_object_t)(target)), C.int(ldU32(target, 36)))
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 1296), target, p, 15)
 	if cur := ldPtr(d, 1196); cur == ldPtr(d, off) {
 		stU32(d, 1196, 0)
@@ -254,4 +251,8 @@ func nox_xxx_monsterCmdSend_528BD0(unit, source C.int, command *C.char, arg C.sh
 		send(unsafe.Pointer(player))
 	}
 	return 0
+}
+
+func lostSightDebug364(frame C.uint32_t, name *C.char, id C.int) {
+	nox_ai_debug_printf_5341A0("%d: Lost sight of %s(#%d)\n", frame, name, id)
 }

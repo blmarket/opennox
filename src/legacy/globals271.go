@@ -12,9 +12,6 @@ package legacy
 extern uint32_t dword_5d4594_2491616;
 extern unsigned int dword_5d4594_2650652;
 
-static inline void aiDebugPrintf271(const char* fmt, uint32_t frame, const char* name, int id) {
-	nox_ai_debug_printf_5341A0((char*)fmt, frame, name, id);
-}
 */
 import "C"
 import (
@@ -79,7 +76,7 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 		if ldU32(v8, 4) == 0 {
 			v19 := ldI32(p1, 36)
 			v10 := nox_xxx_getUnitName_4E39D0(o1)
-			C.aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot find any waypoints\n"), C.uint32_t(gameFrame()), v10, C.int(v19))
+			aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot find any waypoints\n"), C.uint32_t(gameFrame()), v10, C.int(v19))
 			nox_xxx_monsterPopAction_50A160(o1)
 			v11 := pushAction(p1, 1, "nox_xxx_mobActionRoam_5457E0")
 			v3 := uint32(uintptr(v11))
@@ -107,12 +104,12 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 	if ldU8(v2, 284) == 2 {
 		v20 := ldI32(p1, 36)
 		v15 := nox_xxx_getUnitName_4E39D0(o1)
-		C.aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot compute path to waypoint, choosing other\n"), C.uint32_t(gameFrame()), v15, C.int(v20))
+		aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot compute path to waypoint, choosing other\n"), C.uint32_t(gameFrame()), v15, C.int(v20))
 		v16 := sub_545B60(C.int(uintptr(v2)), C.uchar(v22))
 		if v16 == 0 {
 			v21 := ldI32(p1, 36)
 			v17 := nox_xxx_getUnitName_4E39D0(o1)
-			C.aiDebugPrintf271(internCStr("%d: %s(#%d) No previous waypoint, giving up.\n"), C.uint32_t(gameFrame()), v17, C.int(v21))
+			aiDebugPrintf271(internCStr("%d: %s(#%d) No previous waypoint, giving up.\n"), C.uint32_t(gameFrame()), v17, C.int(v21))
 			return C.char(int8(nox_xxx_monsterPopAction_50A160(o1)))
 		}
 		v3 := nox_xxx_monsterRoamDeadEnd_545BB0(u1, v16)
@@ -145,7 +142,7 @@ func nox_xxx_monsterRoamDeadEnd_545BB0(a1, a2 C.int) C.int {
 	}
 	v8 := ldI32(p1, 36)
 	v7 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
-	C.aiDebugPrintf271(internCStr("%d: %s(#%d) Reached dead end, giving up.\n"), C.uint32_t(gameFrame()), v7, C.int(v8))
+	aiDebugPrintf271(internCStr("%d: %s(#%d) Reached dead end, giving up.\n"), C.uint32_t(gameFrame()), v7, C.int(v8))
 	nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))
 	return 0
 }
@@ -350,7 +347,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			} else if gameFrame()-ldU32(v2, 496) > uint32(int32(gameFPS())>>1) {
 				v39 := ldI32(p1, 36)
 				v34 := nox_xxx_getUnitName_4E39D0(a1p)
-				C.aiDebugPrintf271(internCStr("%d: %s(#%d) FRUSTRATED\n"), C.uint32_t(gameFrame()), v34, C.int(v39))
+				aiDebugPrintf271(internCStr("%d: %s(#%d) FRUSTRATED\n"), C.uint32_t(gameFrame()), v34, C.int(v39))
 				stU32(v2, 1440, ldU32(v2, 1440)|0x200000)
 				if nox_xxx_checkMobAction_50A0D0(a1p, 6) != 0 || nox_xxx_checkMobAction_50A0D0(a1p, 14) != 0 ||
 					nox_xxx_checkMobAction_50A0D0(a1p, 24) != 0 {
@@ -942,4 +939,8 @@ label32:
 		t8 := unsafe.Pointer(v8)
 		nox_xxx_netChangeTeamID_419090(C.int(uintptr(t8)), C.int(ldU32(t8, 52)+1))
 	}
+}
+
+func aiDebugPrintf271(fmt *C.char, frame C.uint32_t, name *C.char, id C.int) {
+	nox_ai_debug_printf_5341A0(fmt, frame, name, id)
 }
