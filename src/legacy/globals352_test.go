@@ -10,8 +10,8 @@ import (
 	"testing"
 	"unsafe"
 
-	crypt "github.com/opennox/noxcrypt"
 	"github.com/opennox/libs/things"
+	crypt "github.com/opennox/noxcrypt"
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/client"
@@ -23,6 +23,7 @@ import (
 )
 
 func TestSmallLegacyFiles352(t *testing.T) {
+	InitBlobData()
 	s := newTestServer(t)
 	h := sha1.New()
 	oldGet := GetServer
@@ -356,6 +357,35 @@ func TestSmallLegacyFiles352(t *testing.T) {
 		`)
 	}
 
+	// Conditional directives are evaluated in the shared token buffer. Reading
+	// into a separate destination above only exercises raw tokenization.
+	for _, tc := range []struct {
+		name, input string
+		want        []string
+	}{
+		{"skip nested else", "IF EXPERIENCE_LEVEL == 3 A ELSE B IF WIZARD C ELSE D ENDIF E ENDIF F", []string{"A", "F"}},
+		{"skip nested if", "if EXPERIENCE_LEVEL != 3 A IF WIZARD B ELSE C ENDIF D else E endif F", []string{"E", "F"}},
+		{"no else", "IF WIZARD A ENDIF B", []string{"B"}},
+		{"missing condition", "IF", nil},
+		{"missing true body", "IF EXPERIENCE_LEVEL == 3", nil},
+		{"missing else body", "IF WIZARD A ELSE", nil},
+		{"unterminated false branch", "IF WIZARD A", nil},
+		{"truncated skipped if", "IF WIZARD A IF WIZARD B", nil},
+		{"truncated skipped else", "IF EXPERIENCE_LEVEL == 3 A ELSE IF WIZARD B", []string{"A"}},
+		{"end at eof", "IF EXPERIENCE_LEVEL == 3 A ENDIF", []string{"A"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := openText(tc.input + "\n")
+			defer closeFile(f)
+			buf := memmap.PtrOff(0x5D4594, 2487264)
+			for _, want := range tc.want {
+				require.Equal(t, int32(1), g352MapGenReadLine(f, buf))
+				require.Equal(t, want, g352GoStr(buf))
+			}
+			require.Zero(t, g352MapGenReadLine(f, buf))
+		})
+	}
+
 	// 7. Test nox_xxx_genReadAlgData_51EBB0
 	{
 		sk0 := g352GoStr(*memmap.PtrPtr(0x587000, 253244))
@@ -468,8 +498,105 @@ func TestSmallLegacyFiles352(t *testing.T) {
 		// Theme with truncated AMBIENT_LIGHT -> returns 0
 		writeEncTheme("badamb", "AMBIENT_LIGHT 10 20\n")
 		hashTheme("thm_badamb", g352MapGenReadTheme(thmBuf.ptr(0), "badamb"))
+
+		for _, input := range []string{"AMBIENT_LIGHT", "AMBIENT_LIGHT 10", "EXIT UNKNOWN END"} {
+			writeEncTheme("partial", input+"\n")
+			require.Zero(t, g352MapGenReadTheme(thmBuf.ptr(0), "partial"), input)
+		}
+
+		oldTmpl := g353GetTmplPtr()
+		defer g353SetTmplPtr(oldTmpl)
+		object := g352GoStr(*memmap.PtrPtr(0x587000, 253216))
+		group := g352GoStr(*memmap.PtrPtr(0x587000, 253220))
+		writeEncTheme("complete", fmt.Sprintf(`
+			EXIT LINKDATA NextMap END
+			PREFAB MUST_OCCUR AREAMAP Annex END
+			SPELL_SET END
+			ARMOR_SET END
+			WEAPON_SET END
+			DECOR TEMPLATE Base DECOR_SET 6 9 %[1]s Lamp 1 2 END END
+			DECOR ROOM Vault
+				FREQUENCY UNCOMMON
+				DECOR_SET 2 5
+					%[1]s Chest 1 3
+					CONTAINS 20 %[1]s Gold OR * %[1]s Gem OR * %[1]s Key END
+					%[2]s Guards DENSITY 0.25 * * FOREACH Guard CONTAINS 35 END
+				END
+				COPY Base
+			END
+			DECOR HALL Passage FREQUENCY VERY_RARE END
+			DECOR BACKDROP Sky FREQUENCY HARDLY_EVER END
+		`, object, group))
+		ret := g352MapGenReadTheme(thmBuf.ptr(0), "complete")
+		require.Equal(t, int32(1), ret, "last token %q, rooms %d, halls %d, backdrops %d", g352GoStr(memmap.PtrOff(0x5D4594, 2487264)), thmBuf.u32(92), thmBuf.u32(124), thmBuf.u32(188))
+		require.Equal(t, "NextMap", g352GoStr(thmBuf.ptr(476)))
+		for off, freq := range map[int]uint32{88: 500, 120: 10, 184: 1} {
+			require.Equal(t, uint32(1), thmBuf.u32(off+4))
+			defer ctestFree(ldPtr(thmBuf.ptr(0), off))
+			for i := 0; i < 6; i++ {
+				require.Equal(t, freq, thmBuf.u32(off+8+4*i))
+			}
+		}
+
+		// Sets append in file order, while items prepend within each set.
+		room := ldPtr(thmBuf.ptr(0), 88)
+		require.Equal(t, uint32(2), ldU32(room, 96))
+		first := ldPtr(room, 92)
+		require.NotNil(t, first)
+		defer ctestFree(first)
+		require.Equal(t, uint32(2), ldU32(first, 0))
+		require.Equal(t, uint32(5), ldU32(first, 4))
+		require.Equal(t, uint32(2), ldU32(first, 12))
+		second := ldPtr(first, 20)
+		require.NotNil(t, second)
+		defer ctestFree(second)
+		require.Equal(t, uint32(6), ldU32(second, 0))
+		require.Equal(t, uint32(9), ldU32(second, 4))
+		require.Nil(t, ldPtr(second, 20))
+		prefab := mapGen354Node(t, ldPtr(thmBuf.ptr(0), 80))
+		require.Equal(t, "Annex", g352GoStr(prefab))
+		require.Equal(t, uint32(1), ldU32(prefab, 72))
+		base := mapGen354Node(t, ldPtr(thmBuf.ptr(0), 152))
+		original := mapGen354Node(t, ldPtr(base, 92))
+		lamp := mapGen354Node(t, ldPtr(original, 8))
+		require.Equal(t, "Lamp", g352GoStr(unsafe.Add(lamp, 4)))
+		require.True(t, original != second)
+		require.Equal(t, lamp, ldPtr(second, 8))
+		require.Equal(t, uint32(1), ldU32(second, 16))
+
+		guards := ldPtr(first, 8)
+		require.NotNil(t, guards)
+		defer ctestFree(guards)
+		each := mapGen354Node(t, ldPtr(guards, 84))
+		loot := mapGen354Node(t, ldPtr(each, 4))
+		require.Equal(t, uint32(35), ldU32(loot, 0))
+		require.Equal(t, "Guards", g352GoStr(unsafe.Add(guards, 4)))
+		require.Equal(t, uint32(1), ldU32(guards, 64))
+		require.Zero(t, ldU32(guards, 68))
+		require.Equal(t, uint32(999999), ldU32(guards, 72))
+		require.Equal(t, math.Float32bits(0.25), ldU32(guards, 76))
+		chest := ldPtr(guards, 88)
+		require.NotNil(t, chest)
+		defer ctestFree(chest)
+		require.Equal(t, "Chest", g352GoStr(unsafe.Add(chest, 4)))
+		require.Zero(t, ldU32(chest, 64))
+		require.Equal(t, uint32(1), ldU32(chest, 68))
+		require.Equal(t, uint32(3), ldU32(chest, 72))
+		require.Nil(t, ldPtr(chest, 88))
+
+		// Legacy wildcard chances use remaining / wildcards + 1.
+		alt := ldPtr(chest, 80)
+		for i, name := range []string{"Gold", "Gem", "Key"} {
+			require.NotNil(t, alt)
+			defer ctestFree(alt)
+			require.Equal(t, []uint32{20, 41, 41}[i], ldU32(alt, 0))
+			require.Equal(t, uint32(1), ldU32(alt, 2052))
+			require.Equal(t, name, g352GoStr(unsafe.Add(alt, 8)))
+			alt = ldPtr(alt, 2056)
+		}
+		require.Nil(t, alt)
 	}
 
 	got := fmt.Sprintf("%x", h.Sum(nil))
-	require.Equal(t, "02dc32f81d3210b6804466520003cad831fff949", got)
+	require.Equal(t, "3a5a40575812727018274566fc9c1e40a75900ce", got)
 }

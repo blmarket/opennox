@@ -169,7 +169,7 @@ func nox_xxx_mapGenReadTheme_51E260(a1 *C.int, a2 C.int) C.int {
 		case strings.EqualFold(tok, "EXIT"):
 			v4 = C.nox_xxx_genReadExit_51F800(C.int(uintptr(dst)), v3)
 		case strings.EqualFold(tok, "PREFAB"):
-			v4 = C.nox_xxx_genReadPrefab_520BF0(C.int(uintptr(dst)), v3)
+			v4 = nox_xxx_genReadPrefab_520BF0(C.int(uintptr(dst)), v3)
 		case strings.EqualFold(tok, "AMBIENT_LIGHT"):
 			if nox_xxx_mapGenReadLine_51E540(v3, (*C.uint8_t)(linePtr)) == 0 {
 				v5 = 0

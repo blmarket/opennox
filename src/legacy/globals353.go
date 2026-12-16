@@ -337,37 +337,37 @@ func nox_xxx_genReadDecor_51F9F0(a1 *C.uint32_t, a2 *C.FILE) C.int {
 				return 0
 			}
 		} else if strings.EqualFold("OCCUR_CONSTRAINT", tok) {
-			if C.nox_xxx_genDecorReadOccurConstraint_520810(v3, a2) == 0 {
+			if nox_xxx_genDecorReadOccurConstraint_520810(v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("OCCUR_LIMIT", tok) {
-			if C.nox_xxx_genDecorReadOccurLimit_5208D0(v3, a2) == 0 {
+			if nox_xxx_genDecorReadOccurLimit_5208D0(v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("MUST_OCCUR", tok) {
 			v3.must_occur = 1
 		} else if strings.EqualFold("FREQUENCY", tok) {
-			if C.nox_xxx_genDecorReadFrequency_520910(v3, a2) == 0 {
+			if nox_xxx_genDecorReadFrequency_520910(v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("DOOR", tok) {
-			if C.nox_xxx_genDecorReadDoor_520A90(v3, a2) == 0 {
+			if nox_xxx_genDecorReadDoor_520A90(v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("DOUBLE_DOOR", tok) {
-			if C.nox_xxx_genDecorReadDoubleDoor_520AB0(v3, a2) == 0 {
+			if nox_xxx_genDecorReadDoubleDoor_520AB0(v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("ROOM_SIZE_CONSTRAINT", tok) {
-			if C.nox_xxx_genDecorReadRoomSizeCon_5209F0(v3, a2) == 0 {
+			if nox_xxx_genDecorReadRoomSizeCon_5209F0(v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("COPY", tok) {
-			if C.nox_xxx_genDecorReadCopy_520660(a1, v3, a2) == 0 {
+			if nox_xxx_genDecorReadCopy_520660(a1, v3, a2) == 0 {
 				return 0
 			}
 		} else if strings.EqualFold("DECOR_SET", tok) {
-			if C.nox_xxx_genDecorReadDecorSet_51FFA0(v3, a2) == 0 {
+			if nox_xxx_genDecorReadDecorSet_51FFA0(v3, a2) == 0 {
 				return 0
 			}
 		} else {
