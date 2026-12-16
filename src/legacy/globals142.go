@@ -6,7 +6,6 @@ package legacy
 extern uint32_t dword_5d4594_1197320;
 extern uint32_t dword_5d4594_1197332;
 extern uint32_t dword_5d4594_1197336;
-int nox_strcmpi(const char* string1, const char* string2);
 */
 import "C"
 import (
