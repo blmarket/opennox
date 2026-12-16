@@ -37,12 +37,6 @@ void sub_456140(unsigned char a1);
 void sub_41CC00(char* s);
 void nox_npc_set_328(int id, int a2);
 
-static int g304c_swprintf1(wchar2_t* dst, const wchar2_t* fmt, void* a1) {
-	return nox_swprintf(dst, fmt, a1);
-}
-static int g304c_swprintf2(wchar2_t* dst, const wchar2_t* fmt, void* a1, void* a2) {
-	return nox_swprintf(dst, fmt, a1, a2);
-}
 static wchar2_t* g304c_loadstr(const char* id, int line) {
 	return nox_strman_loadString_40F1D0((char*)id, 0, "C:\\NoxPost\\src\\Client\\Network\\cdecode.c", line);
 }
@@ -706,11 +700,11 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				if uint32(uintptr(p303)) == uint32(C.dword_8531A0_2576) {
 					v348 := C.nox_xxx_spellTitle_424930(C.int(ldU8(dp, 2)))
 					v304 := g304cLoadStr("plyrspel.c:AwardSpell", 8112)
-					C.g304c_swprintf1((*C.wchar2_t)(v405), v304, unsafe.Pointer(v348))
+					g304c_swprintf1((*C.wchar2_t)(v405), v304, unsafe.Pointer(v348))
 				} else {
 					v349 := C.nox_xxx_spellTitle_424930(C.int(ldU8(dp, 2)))
 					v305 := g304cLoadStr("plyrspel.c:AwardSpellToOther", 8115)
-					C.g304c_swprintf2((*C.wchar2_t)(v405), v305, unsafe.Add(p303, 4704), unsafe.Pointer(v349))
+					g304c_swprintf2((*C.wchar2_t)(v405), v305, unsafe.Add(p303, 4704), unsafe.Pointer(v349))
 				}
 				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v405))
 			}
@@ -724,11 +718,11 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				if uint32(uintptr(p306)) == uint32(C.dword_8531A0_2576) {
 					v350 := C.nox_xxx_guiCreatureGetName_427240(C.int(ldU8(dp, 2)))
 					v307 := g304cLoadStr("PlyrGide.c:AwardGuide", 8145)
-					C.g304c_swprintf1((*C.wchar2_t)(v403), v307, intPtr(v350))
+					g304c_swprintf1((*C.wchar2_t)(v403), v307, intPtr(v350))
 				} else {
 					v351 := C.nox_xxx_guiCreatureGetName_427240(C.int(ldU8(dp, 2)))
 					v308 := g304cLoadStr("PlyrGide.c:AwardGuideToOther", 8148)
-					C.g304c_swprintf2((*C.wchar2_t)(v403), v308, unsafe.Add(p306, 4704), intPtr(v351))
+					g304c_swprintf2((*C.wchar2_t)(v403), v308, unsafe.Add(p306, 4704), intPtr(v351))
 				}
 				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v403))
 			}
@@ -742,11 +736,11 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				if uint32(uintptr(p309)) == uint32(C.dword_8531A0_2576) {
 					v352 := C.nox_xxx_abilityGetName_0_425260(C.int(ldU8(dp, 2)))
 					v310 := g304cLoadStr("ComAblty.c:AwardAbility", 8178)
-					C.g304c_swprintf1((*C.wchar2_t)(v404), v310, unsafe.Pointer(v352))
+					g304c_swprintf1((*C.wchar2_t)(v404), v310, unsafe.Pointer(v352))
 				} else {
 					v353 := C.nox_xxx_abilityGetName_0_425260(C.int(ldU8(dp, 2)))
 					v311 := g304cLoadStr("ComAblty.c:AwardAbilityToOther", 8181)
-					C.g304c_swprintf2((*C.wchar2_t)(v404), v311, unsafe.Add(p309, 4704), unsafe.Pointer(v353))
+					g304c_swprintf2((*C.wchar2_t)(v404), v311, unsafe.Add(p309, 4704), unsafe.Pointer(v353))
 				}
 				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v404))
 			}
@@ -764,7 +758,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				v312 := C.g304c_loadstr((*C.char)(unsafe.Add(dp, 2)), 8216)
 				v402, free402 := alloc.Calloc(256, 2)
 				defer free402()
-				C.g304c_swprintf1((*C.wchar2_t)(v402), v312, unsafe.Pointer(v354))
+				g304c_swprintf1((*C.wchar2_t)(v402), v312, unsafe.Pointer(v354))
 				C.nox_xxx_printCentered_445490((*C.wchar2_t)(v402))
 			}
 			return 52
@@ -774,4 +768,12 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 	default:
 		return -1
 	}
+}
+
+func g304c_swprintf1(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
+}
+
+func g304c_swprintf2(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2))
 }

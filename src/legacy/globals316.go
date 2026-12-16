@@ -63,9 +63,6 @@ static void g316_call_voice_v32(int v12) {
 	void (*fn)(int) = *(void (**)(int))(*(uint32_t*)(v12 + 172) + 32);
 	fn(v12);
 }
-static void g316_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
 static void g316_print_bad_wav(const char* s) {
 	printf("error: '%s' is bad - cannot read\n", s);
 }
@@ -886,7 +883,7 @@ func sub_489B80(a1 C.int) *C.uint32_t {
 		setBit4(10028)
 	}
 	var v13 [16]C.wchar2_t
-	C.g316_swprintf_d(&v13[0], C.int(f[4]))
+	g316_swprintf_d(&v13[0], C.int(f[4]))
 	v5 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10031)
 	C.g316_wnd_call94(C.int(uintptr(unsafe.Pointer(v5))), 16414, C.int(uintptr(unsafe.Pointer(&v13[0]))), -1)
 	if f[1] != 0 {
@@ -969,4 +966,8 @@ func sub_489FB0() C.int {
 		C.dword_5d4594_1193380 = 0
 	}
 	return res
+}
+
+func g316_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
 }

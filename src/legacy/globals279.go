@@ -55,13 +55,7 @@ static int nox_go_window_call_94_279(int w, int a1, int a2, int a3) {
 	return nox_window_call_field_94(w, a1, a2, a3);
 }
 
-static void nox_go_swprintf_1_279(wchar2_t* dst, const wchar2_t* fmt, const void* a1) {
-	nox_swprintf(dst, fmt, a1);
-}
 
-static void nox_go_swprintf_2_279(wchar2_t* dst, const wchar2_t* fmt, const void* a1, const void* a2) {
-	nox_swprintf(dst, fmt, a1, a2);
-}
 
 static void nox_go_netSendLineMessage_279(int a1, wchar2_t* msg) {
 	nox_xxx_netSendLineMessage_4D9EB0(a1, msg);
@@ -732,12 +726,12 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 							k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
 							v10 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1848)
 							freeK()
-							C.nox_go_swprintf_1_279((*C.wchar2_t)(v24), v10, unsafe.Pointer(v9p+4704))
+							nox_go_swprintf_1_279((*C.wchar2_t)(v24), v10, unsafe.Pointer(v9p+4704))
 						} else {
 							k, freeK := alloc.CString("NewMember")
 							v11 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1850)
 							freeK()
-							C.nox_go_swprintf_2_279((*C.wchar2_t)(v24), v11, unsafe.Pointer(v9p+4704), unsafe.Pointer(v6p))
+							nox_go_swprintf_2_279((*C.wchar2_t)(v24), v11, unsafe.Pointer(v9p+4704), unsafe.Pointer(v6p))
 						}
 						nox_xxx_printCentered_445490((*C.wchar2_t)(v24))
 					}
@@ -767,12 +761,12 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 					k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
 					v16 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1889)
 					freeK()
-					C.nox_go_swprintf_1_279((*C.wchar2_t)(v24), v16, unsafe.Pointer(v15p+4704))
+					nox_go_swprintf_1_279((*C.wchar2_t)(v24), v16, unsafe.Pointer(v15p+4704))
 				} else {
 					k, freeK := alloc.CString("NewMember")
 					v17 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1891)
 					freeK()
-					C.nox_go_swprintf_2_279((*C.wchar2_t)(v24), v17, unsafe.Pointer(v15p+4704), unsafe.Pointer(v6p))
+					nox_go_swprintf_2_279((*C.wchar2_t)(v24), v17, unsafe.Pointer(v15p+4704), unsafe.Pointer(v6p))
 				}
 				nox_xxx_printCentered_445490((*C.wchar2_t)(v24))
 			}
@@ -1109,4 +1103,12 @@ func nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 C.int) {
 	C.nox_xxx_mapGenPlaceObj_5279B0(pos)
 	C.sub_469B90((*C.int)(unsafe.Pointer(a1p + 536)))
 	C.sub_526A90()
+}
+
+func nox_go_swprintf_1_279(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func nox_go_swprintf_2_279(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2)
 }

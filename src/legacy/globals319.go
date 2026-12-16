@@ -63,9 +63,6 @@ static int g319_fseek_cur(FILE* f, int off) {
 static int g319_call_xfer(uint32_t* v2, int4* v25) {
 	return ((int (*)(uint32_t*, int4*))v2[176])(v2, v25);
 }
-static void g319_sprintf_map(char* dst, const char* a, const char* b) {
-	nox_sprintf(dst, "%s.map:%s", a, b);
-}
 static size_t g319_fread(unsigned char* a1, size_t a2) {
 	return nox_xxx_fileReadWrite_426AC0_file3_fread(a1, a2);
 }
@@ -688,7 +685,7 @@ func nox_server_mapRWGroupData_505C30() C.int {
 					return 0
 				}
 				v9 := C.nox_server_currentMapGetFilename_409B30()
-				C.g319_sprintf_map(&v25[0], v9, &v23[0])
+				g319_sprintf_map(&v25[0], v9, &v23[0])
 				C.strcpy(&v23[0], &v25[0])
 				v8 = uint16(v15) == 2
 			}
@@ -1199,4 +1196,8 @@ func sub_5096F0() C.int {
 		C.nox_xxx_aud_501960(582, v4p, 2, C.int(*(*uint32)(unsafe.Pointer(v4 + 36))))
 	}
 	return C.sub_40A1F0(0)
+}
+
+func g319_sprintf_map(dst *C.char, a *C.char, b *C.char) {
+	noxSprintfG(unsafe.Pointer(dst), "%s.map:%s", a, b)
 }

@@ -80,36 +80,6 @@ static void c288_conPrintf1p(unsigned char cl, wchar2_t* fmt, void* a1) {
 static void c288_conPrintf2p(unsigned char cl, wchar2_t* fmt, void* a1, void* a2) {
 	nox_gui_console_Printf_450C00(cl, fmt, a1, a2);
 }
-static void c288_swprintf0(wchar2_t* dst, wchar2_t* fmt) {
-	nox_swprintf(dst, fmt);
-}
-static void c288_swprintf1i(wchar2_t* dst, wchar2_t* fmt, int a1) {
-	nox_swprintf(dst, fmt, a1);
-}
-static void c288_swprintf_S(wchar2_t* dst, const char* s) {
-	nox_swprintf(dst, L"%S", s);
-}
-static void c288_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
-static void c288_swprintf_dd_nl(wchar2_t* dst, int a, int b) {
-	nox_swprintf(dst, L"%d/%d\n", a, b);
-}
-static void c288_swprintf_dd(wchar2_t* dst, int a, int b) {
-	nox_swprintf(dst, L"%d/%d", a, b);
-}
-static void c288_swprintf_sd(wchar2_t* dst, wchar2_t* s, int d) {
-	nox_swprintf(dst, L"%s %d", s, d);
-}
-static void c288_swprintf_S_dashms(wchar2_t* dst, const char* s) {
-	nox_swprintf(dst, L"%S -- ms", s);
-}
-static void c288_swprintf_S_dms(wchar2_t* dst, const char* s, int d) {
-	nox_swprintf(dst, L"%S %dms", s, d);
-}
-static void c288_sprintf_W(char* dst, wchar2_t* w) {
-	nox_sprintf(dst, "%S", w);
-}
 static void c288_printToAll(int a1, wchar2_t* a2) {
 	nox_xxx_printToAll_4D9FD0(a1, a2);
 }
@@ -132,13 +102,13 @@ const noxworldFile288 = "C:\\NoxPost\\src\\client\\shell\\noxworld.c"
 
 func sub_440A20_0(fmt *C.wchar2_t) {
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 822660))
-	C.c288_swprintf0(dst, fmt)
+	c288_swprintf0(dst, fmt)
 	C.nox_xxx_printCentered_445490(dst)
 }
 
 func sub_440A20_1i(fmt *C.wchar2_t, a1 C.int) {
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 822660))
-	C.c288_swprintf1i(dst, fmt, a1)
+	c288_swprintf1i(dst, fmt, a1)
 	C.nox_xxx_printCentered_445490(dst)
 }
 
@@ -234,7 +204,7 @@ func nox_cmd_set_name(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 	pos := 0
 	if tokInd < tokCnt {
 		for v3 := int(tokInd); v3 < int(tokCnt); v3++ {
-			C.c288_sprintf_W((*C.char)(v14Buf), tokAt288(tokens, v3))
+			c288_sprintf_W((*C.char)(v14Buf), tokAt288(tokens, v3))
 			s := alloc.GoString((*byte)(v14Buf))
 			n := copy(v13[pos:], s)
 			pos += n
@@ -314,7 +284,7 @@ func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 		v4 := C.nox_xxx_spellByTitle_424960(t2)
 		if v4 == 0 {
 			v10Buf, freeV10 := alloc.Malloc(100)
-			C.c288_sprintf_W((*C.char)(v10Buf), t2)
+			c288_sprintf_W((*C.char)(v10Buf), t2)
 			v4 = C.nox_xxx_spellNameToN_4243F0((*C.char)(v10Buf))
 			freeV10()
 		}
@@ -635,7 +605,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		v10 := C.nox_wcstok(nil, (*C.wchar2_t)(unsafe.Pointer(wSp)))
 		freeSp()
 		v22Buf, freeV22 := alloc.Malloc(128)
-		C.c288_sprintf_W((*C.char)(v22Buf), v10)
+		c288_sprintf_W((*C.char)(v22Buf), v10)
 		v11 := C.nox_script_indexByEvent((*C.char)(v22Buf))
 		freeV22()
 		if v11 != -1 && C.nox_console_playerWhoSent_823692 != nil {
@@ -1241,7 +1211,7 @@ func nox_client_gui_serverInfoBlock_4394D0(a1 C.int) {
 		C.nox_sprintAddrPort_43BC80((*C.char)(unsafe.Add(p1, 12)), C.uint16_t(*(*uint16)(unsafe.Add(p1, 109))), (*C.char)(bufPtr))
 	}
 	buf[255] = 0
-	C.c288_swprintf_S(wbuf, (*C.char)(bufPtr))
+	c288_swprintf_S(wbuf, (*C.char)(bufPtr))
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(wbufPtr)), -1, nil, 0)
 
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(memmap.PtrOff(0x587000, 89396))), -1, nil, 0)
@@ -1250,7 +1220,7 @@ func nox_client_gui_serverInfoBlock_4394D0(a1 C.int) {
 	if *(*uint32)(unsafe.Add(p1, 96)) == 9999 {
 		alloc.StrCopy16(unsafe.Slice((*uint16)(wbufPtr), 512), "--")
 	} else {
-		C.c288_swprintf_d(wbuf, C.int(*(*uint32)(unsafe.Add(p1, 96))))
+		c288_swprintf_d(wbuf, C.int(*(*uint32)(unsafe.Add(p1, 96))))
 	}
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(wbufPtr)), -1, nil, 0)
 
@@ -1264,7 +1234,7 @@ func nox_client_gui_serverInfoBlock_4394D0(a1 C.int) {
 		C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(memmap.PtrOff(0x587000, 89520))), -1, nil, 0)
 		stageTitle := C.nox_strman_loadString_40F1D0(internCStr("Stage"), nil, internCStr(noxworldFile288), 794)
 		C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(unsafe.Pointer(stageTitle))), 14, nil, 0)
-		C.c288_swprintf_d(wbuf, C.int(*(*uint16)(unsafe.Add(p1, 165))))
+		c288_swprintf_d(wbuf, C.int(*(*uint16)(unsafe.Add(p1, 165))))
 		C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(wbufPtr)), -1, nil, 0)
 	}
 
@@ -1273,7 +1243,7 @@ func nox_client_gui_serverInfoBlock_4394D0(a1 C.int) {
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(unsafe.Pointer(mapTitle))), 14, nil, 0)
 	alloc.StrCopy(buf, alloc.GoString((*byte)(unsafe.Add(p1, 111))))
 	buf[255] = 0
-	C.c288_swprintf_S(wbuf, (*C.char)(bufPtr))
+	c288_swprintf_S(wbuf, (*C.char)(bufPtr))
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(wbufPtr)), -1, nil, 0)
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(memmap.PtrOff(0x587000, 89636))), -1, nil, 0)
 
@@ -1293,7 +1263,7 @@ func nox_client_gui_serverInfoBlock_4394D0(a1 C.int) {
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(memmap.PtrOff(0x587000, 89788))), -1, nil, 0)
 	playersTitle := C.nox_strman_loadString_40F1D0(internCStr("Occupancy"), nil, internCStr(noxworldFile288), 822)
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(unsafe.Pointer(playersTitle))), 14, nil, 0)
-	C.c288_swprintf_dd_nl(wbuf, C.int(*(*uint8)(unsafe.Add(p1, 103))), C.int(*(*uint8)(unsafe.Add(p1, 104))))
+	c288_swprintf_dd_nl(wbuf, C.int(*(*uint8)(unsafe.Add(p1, 103))), C.int(*(*uint8)(unsafe.Add(p1, 104))))
 	C.nox_window_call_field_94_fnc(w5004, 16397, C.int(uintptr(wbufPtr)), -1, nil, 0)
 
 	if (*(*uint8)(unsafe.Add(p1, 164)) & 0x20) == 0 {
@@ -1544,7 +1514,7 @@ func nox_xxx_windowMultiplayerSub_439E70(a1 C.int, a2 C.uint, a3 *C.int, a4 C.in
 		if C.sub_43AF80() == 10 {
 			v14 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.sub_449E60(4)))))
 			v35Buf, freeV35 := alloc.Malloc(72)
-			C.c288_sprintf_W((*C.char)(v35Buf), v14)
+			c288_sprintf_W((*C.char)(v35Buf), v14)
 			freeV35()
 			v15 := C.nox_strman_loadString_40F1D0(internCStr("Finding"), nil, internCStr(noxworldFile288), 2209)
 			C.sub_449E30(v15)
@@ -1635,18 +1605,18 @@ func nox_gui_wol_newServerLine_43B7C0(srv *C.nox_gui_server_ent_t) {
 		if buf[0] == memmap.Uint8(0x5D4594, 815120) {
 			C.nox_sprintAddrPort_43BC80(&srv.addr[0], C.uint16_t(srvPort), (*C.char)(bufPtr))
 		}
-		C.c288_swprintf_S(wbuf, (*C.char)(bufPtr))
+		c288_swprintf_S(wbuf, (*C.char)(bufPtr))
 		C.sub_43BC10(wbuf, 100)
 		C.nox_window_call_field_94_fnc((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_815016))), 16397, C.int(uintptr(wbufPtr)), 4, nil, 0)
 
-		C.c288_swprintf_dd(wbuf, C.int(srv.players), C.int(srv.max_players))
+		c288_swprintf_dd(wbuf, C.int(srv.players), C.int(srv.max_players))
 		C.nox_window_call_field_94_fnc((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_815020))), 16397, C.int(uintptr(wbufPtr)), 4, nil, 0)
 
 		v6 := C.nox_gui_wol_gameModeString_43BCB0(C.short(srvFlags))
 		w5024 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_815024)))
 		if (srvFlags & 0x1000) != 0 {
 			dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 814772))
-			C.c288_swprintf_sd(dst, v6, C.int(srvQuestLevel))
+			c288_swprintf_sd(dst, v6, C.int(srvQuestLevel))
 			C.nox_window_call_field_94_fnc(w5024, 16397, C.int(uintptr(unsafe.Pointer(dst))), 4, nil, 0)
 		} else {
 			C.nox_window_call_field_94_fnc(w5024, 16397, C.int(uintptr(unsafe.Pointer(v6))), 4, nil, 0)
@@ -1718,13 +1688,53 @@ func nox_gui_wol_newServerLine_43B7C0(srv *C.nox_gui_server_ent_t) {
 			C.nox_sprintAddrPort_43BC80((*C.char)(unsafe.Add(p1, 12)), C.uint16_t(*(*uint16)(unsafe.Add(p1, 109))), (*C.char)(v13Buf))
 		}
 		if *(*uint32)(unsafe.Add(p1, 96)) == 9999 {
-			C.c288_swprintf_S_dashms(wbuf, (*C.char)(v13Buf))
+			c288_swprintf_S_dashms(wbuf, (*C.char)(v13Buf))
 		} else {
-			C.c288_swprintf_S_dms(wbuf, (*C.char)(v13Buf), C.int(*(*uint32)(unsafe.Add(p1, 96))))
+			c288_swprintf_S_dms(wbuf, (*C.char)(v13Buf), C.int(*(*uint32)(unsafe.Add(p1, 96))))
 		}
 		wBtn := *(*uintptr)(unsafe.Add(p1, 28))
 		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(wBtn+36)), wbuf)
 		C.nox_xxx_wndSetProc_46B2C0(C.int(wBtn), (*[0]byte)(C.nox_xxx_windowMultiplayerSub_439E70))
 		*(*uint32)(unsafe.Pointer(wBtn)) = *(*uint32)(unsafe.Add(p1, 36)) + 10070
 	}
+}
+
+func c288_swprintf0(dst *C.wchar2_t, fmt *C.wchar2_t) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt))
+}
+
+func c288_swprintf1i(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func c288_swprintf_S(dst *C.wchar2_t, s *C.char) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S", s)
+}
+
+func c288_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
+}
+
+func c288_swprintf_dd_nl(dst *C.wchar2_t, a C.int, b C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d/%d\n", a, b)
+}
+
+func c288_swprintf_dd(dst *C.wchar2_t, a C.int, b C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d/%d", a, b)
+}
+
+func c288_swprintf_sd(dst *C.wchar2_t, s *C.wchar2_t, d C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s %d", s, d)
+}
+
+func c288_swprintf_S_dashms(dst *C.wchar2_t, s *C.char) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S -- ms", s)
+}
+
+func c288_swprintf_S_dms(dst *C.wchar2_t, s *C.char, d C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S %dms", s, d)
+}
+
+func c288_sprintf_W(dst *C.char, w *C.wchar2_t) {
+	noxSprintfG(unsafe.Pointer(dst), "%S", w)
 }

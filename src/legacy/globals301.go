@@ -77,12 +77,6 @@ extern nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELL
 static int c301_call94(void* win, int msg, int a3, int a4) {
 	return nox_window_call_field_94_fnc((nox_window*)win, msg, a3, a4, "globals301.go", 0);
 }
-static void c301_swprintf_xd(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"X %d", v);
-}
-static void c301_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
 static int c301_is_lightng(uint32_t fn) {
 	return (void*)(uintptr_t)fn == (void*)nox_xxx_lightngEffect_4E06F0;
 }
@@ -406,7 +400,7 @@ func nox_xxx_inventoryDrawAllMB_463430(a1 C.int) C.int {
 		cnt := uint32(ldU8(p008, 8))
 		img := ldPtr(frames, int(4*(gameFrame()%cnt)))
 		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(img), C.int(v3-58), C.int(v4-53))
-		C.c301_swprintf_xd(&v17[0], C.int(memmap.Uint32(0x5D4594, 1050012)))
+		c301_swprintf_xd(&v17[0], C.int(memmap.Uint32(0x5D4594, 1050012)))
 		C.nox_xxx_drawSetTextColor_434390(C.int(memmap.Int32(0x852978, 0)))
 		C.nox_xxx_drawString_43F6E0(u32Ptr(uint32(C.dword_5d4594_1063636)), &v17[0], C.int(v3+20), C.int(v4+9))
 		*memmap.PtrUint32(0x5D4594, 1049812) = uint32(v3 - 30)
@@ -570,14 +564,14 @@ func nox_xxx_guiDrawInventoryTray_4643B0(a1 C.int, a2 C.int) C.int {
 						}
 					}
 					if cell.field_140 > 1 {
-						C.c301_swprintf_d(&wideStr[0], C.int(cell.field_140))
+						c301_swprintf_d(&wideStr[0], C.int(cell.field_140))
 						C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 						C.nox_xxx_drawString_43F6E0(font, &wideStr[0], C.int(v6+6), C.int(v5+6))
 					}
 					if ldU32(v7, 112)&0x13001000 != 0 {
 						v15 := ldI16(v7, 448)
 						if v15 >= 0 {
-							C.c301_swprintf_d(&wideStr[0], C.int(v15))
+							c301_swprintf_d(&wideStr[0], C.int(v15))
 							C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_blue_2650684))
 							C.nox_xxx_drawGetStringSize_43F840(font, &wideStr[0], &v26, nil, 0)
 							C.nox_xxx_drawString_43F6E0(font, &wideStr[0], C.int(v6-int32(v26)+44), C.int(v5+6))
@@ -937,4 +931,12 @@ func sub_466620(a1 C.int, a2 C.int, a3 C.uint) C.int {
 	v3 := C.sub_466660(a1, &a2a)
 	C.nox_xxx_cursorSetTooltip_4776B0(v3)
 	return 1
+}
+
+func c301_swprintf_xd(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "X %d", v)
+}
+
+func c301_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
 }

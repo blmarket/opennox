@@ -96,21 +96,6 @@ static void nox_go_set_anim_283(nox_gui_animation* a, void* f12, void* fout) {
 	a->field_12 = f12;
 	a->fnc_done_out = fout;
 }
-static void nox_go_sprintf_plr_283(char* dst, const void* name, int idx) {
-	nox_sprintf(dst, "%.6s%2.2d.plr", name, idx);
-}
-static void nox_go_sprintf_hm_283(char* dst, int idx) {
-	nox_sprintf(dst, "HealthMana%d", idx);
-}
-static void nox_go_swprintf_1_283(wchar2_t* dst, const wchar2_t* fmt, const void* a1) {
-	nox_swprintf(dst, fmt, a1);
-}
-static void nox_go_swprintf_2_283(wchar2_t* dst, const wchar2_t* fmt, const void* a1, const void* a2) {
-	nox_swprintf(dst, fmt, a1, a2);
-}
-static void nox_go_swprintf_int_283(wchar2_t* dst, const wchar2_t* fmt, int a1) {
-	nox_swprintf(dst, fmt, a1);
-}
 */
 import "C"
 import (
@@ -307,7 +292,7 @@ func sub_4A75C0() C.int {
 		freeK()
 	} else {
 		for i = 0; i < 100; i++ {
-			C.nox_go_sprintf_plr_283((*C.char)(v24), unsafe.Pointer(v25p+1224), i)
+			nox_go_sprintf_plr_283((*C.char)(v24), unsafe.Pointer(v25p+1224), i)
 			f := C.nox_fs_open((*C.char)(v24))
 			if f == nil {
 				break
@@ -361,7 +346,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 	case 1:
 		v50 := C.nox_xxx_spellTitle_424930(C.int(rd283U32(p, 2)))
 		v10 := loadStr283("plyrspel.c:SpellCastSuccess", fn, 117)
-		C.nox_go_swprintf_1_283(w62, v10, unsafe.Pointer(v50))
+		nox_go_swprintf_1_283(w62, v10, unsafe.Pointer(v50))
 		nox_xxx_printCentered_445490(w62)
 		return 6
 	case 2:
@@ -371,7 +356,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		v13 := C.nox_common_playerInfoGetByID_417040(C.int(rd283U32(p, 2)))
 		if v13 != nil {
 			v14 := loadStr283("netserv.c:PlayerTimeout", fn, 147)
-			C.nox_go_swprintf_1_283(w62, v14, unsafe.Pointer(uintptr(unsafe.Pointer(v13))+4704))
+			nox_go_swprintf_1_283(w62, v14, unsafe.Pointer(uintptr(unsafe.Pointer(v13))+4704))
 			nox_xxx_printCentered_445490(w62)
 		}
 		return 6
@@ -379,7 +364,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		v15 := C.nox_common_playerInfoGetByID_417040(C.int(rd283U32(p, 2)))
 		if v15 != nil {
 			v16 := loadStr283("objcoll.c:FlagRetrieveNotice", fn, 164)
-			C.nox_go_swprintf_1_283(w62, v16, unsafe.Pointer(uintptr(unsafe.Pointer(v15))+4704))
+			nox_go_swprintf_1_283(w62, v16, unsafe.Pointer(uintptr(unsafe.Pointer(v15))+4704))
 			nox_xxx_printCentered_445490(w62)
 			C.nox_xxx_clientPlaySoundSpecial_452D80(305, 100)
 		}
@@ -389,7 +374,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if v18 != nil {
 			v54 := C.nox_server_teamTitle_418C20(C.int(rd283U32(p, 6)))
 			v19 := loadStr283("objcoll.c:FlagCaptureNotice", fn, 196)
-			C.nox_go_swprintf_2_283(w62, v19, unsafe.Pointer(uintptr(unsafe.Pointer(v18))+4704), unsafe.Pointer(v54))
+			nox_go_swprintf_2_283(w62, v19, unsafe.Pointer(uintptr(unsafe.Pointer(v18))+4704), unsafe.Pointer(v54))
 			nox_xxx_printCentered_445490(w62)
 			C.nox_xxx_clientPlaySoundSpecial_452D80(306, 100)
 		}
@@ -399,7 +384,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if v20 != nil {
 			v55 := C.nox_server_teamTitle_418C20(C.int(rd283U32(p, 6)))
 			v21 := loadStr283("objcoll.c:FlagPickupNotice", fn, 213)
-			C.nox_go_swprintf_2_283(w62, v21, unsafe.Pointer(uintptr(unsafe.Pointer(v20))+4704), unsafe.Pointer(v55))
+			nox_go_swprintf_2_283(w62, v21, unsafe.Pointer(uintptr(unsafe.Pointer(v20))+4704), unsafe.Pointer(v55))
 			nox_xxx_printCentered_445490(w62)
 			C.nox_xxx_clientPlaySoundSpecial_452D80(303, 100)
 		}
@@ -409,7 +394,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if v22 != nil {
 			v56 := C.nox_server_teamTitle_418C20(C.int(rd283U32(p, 6)))
 			v23 := loadStr283("drop.c:FlagDropNotice", fn, 230)
-			C.nox_go_swprintf_2_283(w62, v23, unsafe.Pointer(uintptr(unsafe.Pointer(v22))+4704), unsafe.Pointer(v56))
+			nox_go_swprintf_2_283(w62, v23, unsafe.Pointer(uintptr(unsafe.Pointer(v22))+4704), unsafe.Pointer(v56))
 			nox_xxx_printCentered_445490(w62)
 			C.nox_xxx_clientPlaySoundSpecial_452D80(304, 100)
 		}
@@ -417,7 +402,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 	case 8:
 		v53 := C.nox_server_teamTitle_418C20(C.int(rd283U32(p, 2)))
 		v17 := loadStr283("update.c:FlagRespawnNotice", fn, 179)
-		C.nox_go_swprintf_1_283(w62, v17, unsafe.Pointer(v53))
+		nox_go_swprintf_1_283(w62, v17, unsafe.Pointer(v53))
 		nox_xxx_printCentered_445490(w62)
 		C.nox_xxx_clientPlaySoundSpecial_452D80(305, 100)
 		return 6
@@ -427,14 +412,14 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if v39 == nil {
 			if v38 != nil {
 				v41 := loadStr283("objcoll.c:FlagBallUnknownNotice", fn, 374)
-				C.nox_go_swprintf_1_283(w62, v41, unsafe.Pointer(v38))
+				nox_go_swprintf_1_283(w62, v41, unsafe.Pointer(v38))
 				nox_xxx_printCentered_445490(w62)
 			}
 			return 10
 		}
 		if v38 != nil {
 			v40 := loadStr283("objcoll.c:FlagBallNotice", fn, 365)
-			C.nox_go_swprintf_2_283(w62, v40, unsafe.Pointer(uintptr(unsafe.Pointer(v39))+4704), unsafe.Pointer(v38))
+			nox_go_swprintf_2_283(w62, v40, unsafe.Pointer(uintptr(unsafe.Pointer(v39))+4704), unsafe.Pointer(v38))
 			nox_xxx_printCentered_445490(w62)
 		}
 		return 10
@@ -444,10 +429,10 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if v34 != nil {
 			if v35 != nil {
 				v36 := loadStr283("pickup.c:PickUpTeamCrown", fn, 334)
-				C.nox_go_swprintf_2_283(w62, v36, unsafe.Pointer(uintptr(unsafe.Pointer(v34))+4704), unsafe.Pointer(v35))
+				nox_go_swprintf_2_283(w62, v36, unsafe.Pointer(uintptr(unsafe.Pointer(v34))+4704), unsafe.Pointer(v35))
 			} else {
 				v37 := loadStr283("pickup.c:PickUpCrown", fn, 343)
-				C.nox_go_swprintf_1_283(w62, v37, unsafe.Pointer(uintptr(unsafe.Pointer(v34))+4704))
+				nox_go_swprintf_1_283(w62, v37, unsafe.Pointer(uintptr(unsafe.Pointer(v34))+4704))
 			}
 			nox_xxx_printCentered_445490(w62)
 		}
@@ -458,10 +443,10 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if v30 != nil {
 			if v31 != nil {
 				v32 := loadStr283("drop.c:DropTeamCrown", fn, 303)
-				C.nox_go_swprintf_2_283(w62, v32, unsafe.Pointer(uintptr(unsafe.Pointer(v30))+4704), unsafe.Pointer(v31))
+				nox_go_swprintf_2_283(w62, v32, unsafe.Pointer(uintptr(unsafe.Pointer(v30))+4704), unsafe.Pointer(v31))
 			} else {
 				v33 := loadStr283("drop.c:DropCrown", fn, 312)
-				C.nox_go_swprintf_1_283(w62, v33, unsafe.Pointer(uintptr(unsafe.Pointer(v30))+4704))
+				nox_go_swprintf_1_283(w62, v33, unsafe.Pointer(uintptr(unsafe.Pointer(v30))+4704))
 			}
 			nox_xxx_printCentered_445490(w62)
 		}
@@ -496,7 +481,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		if rd283U8(p, 2) != 0 {
 			v47 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(p+3)), nil, (*C.char)(unsafe.Pointer(f)), 397)
 			v43 := loadStr283("use.c:SignSays", fn, 396)
-			C.nox_go_swprintf_1_283(w63, v43, unsafe.Pointer(v47))
+			nox_go_swprintf_1_283(w63, v43, unsafe.Pointer(v47))
 			nox_xxx_printCentered_445490(w63)
 		} else {
 			v44 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(p+3)), nil, (*C.char)(unsafe.Pointer(f)), 402)
@@ -507,7 +492,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 	case 16:
 		v49 := C.nox_server_teamTitle_418C20(C.int(rd283U32(p, 2)))
 		v9 := loadStr283("pickup.c:WrongTeam", fn, 105)
-		C.nox_go_swprintf_1_283(w62, v9, unsafe.Pointer(v49))
+		nox_go_swprintf_1_283(w62, v9, unsafe.Pointer(v49))
 		nox_xxx_printCentered_445490(w62)
 		return 6
 	case 17:
@@ -519,7 +504,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		v24 := C.nox_common_playerInfoGetByID_417040(C.int(rd283U32(p, 2)))
 		if v24 != nil {
 			v25 := loadStr283("objcoll.c:PlayerExited", fn, 247)
-			C.nox_go_swprintf_1_283(w62, v25, unsafe.Pointer(uintptr(unsafe.Pointer(v24))+4704))
+			nox_go_swprintf_1_283(w62, v25, unsafe.Pointer(uintptr(unsafe.Pointer(v24))+4704))
 			nox_xxx_printCentered_445490(w62)
 		}
 		return 6
@@ -527,7 +512,7 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		v26 := C.nox_common_playerInfoGetByID_417040(C.int(rd283U32(p, 2)))
 		if v26 != nil {
 			v27 := loadStr283("objcoll.c:PlayerExitedWarp", fn, 265)
-			C.nox_go_swprintf_1_283(w62, v27, unsafe.Pointer(uintptr(unsafe.Pointer(v26))+4704))
+			nox_go_swprintf_1_283(w62, v27, unsafe.Pointer(uintptr(unsafe.Pointer(v26))+4704))
 			nox_xxx_printCentered_445490(w62)
 		}
 		return 6
@@ -535,15 +520,15 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		v7 := C.nox_common_playerInfoGetByID_417040(C.int(rd283U32(p, 2)))
 		if v7 != nil {
 			v8 := loadStr283("GeneralPrint:SecretFoundOther", fn, 90)
-			C.nox_go_swprintf_1_283(w62, v8, unsafe.Pointer(uintptr(unsafe.Pointer(v7))+4704))
+			nox_go_swprintf_1_283(w62, v8, unsafe.Pointer(uintptr(unsafe.Pointer(v7))+4704))
 			nox_xxx_printCentered_445490(w62)
 		}
 		return 6
 	case 21:
 		v28 := loadStr283("GeneralPrint:AdvanceToStage1", fn, 281)
-		C.nox_go_swprintf_int_283(w62, v28, C.int(rd283U32(p, 2)))
+		nox_go_swprintf_int_283(w62, v28, C.int(rd283U32(p, 2)))
 		v29 := loadStr283("use.c:SignSays", fn, 282)
-		C.nox_go_swprintf_1_283(w63, v29, unsafe.Pointer(w62))
+		nox_go_swprintf_1_283(w63, v29, unsafe.Pointer(w62))
 		nox_xxx_printCentered_445490(w63)
 		return 6
 	default:
@@ -637,7 +622,7 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	*memmap.PtrUint32(0x5D4594, 1091928) = 0
 	v15, free15 := alloc.Malloc(32)
 	for v2i := 0; v2i < 10; v2i++ {
-		C.nox_go_sprintf_hm_283((*C.char)(v15), C.int(v2i+1))
+		nox_go_sprintf_hm_283((*C.char)(v15), C.int(v2i+1))
 		*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v2i)) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(v15)))))
 	}
 	free15()
@@ -856,4 +841,24 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
 	}
 	C.sub_472080()
 	return 1
+}
+
+func nox_go_sprintf_plr_283(dst *C.char, name unsafe.Pointer, idx C.int) {
+	noxSprintfG(unsafe.Pointer(dst), "%.6s%2.2d.plr", name, idx)
+}
+
+func nox_go_sprintf_hm_283(dst *C.char, idx C.int) {
+	noxSprintfG(unsafe.Pointer(dst), "HealthMana%d", idx)
+}
+
+func nox_go_swprintf_1_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func nox_go_swprintf_2_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2)
+}
+
+func nox_go_swprintf_int_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
 }

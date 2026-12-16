@@ -65,21 +65,6 @@ static int nox_go_netSendLineMessage_277_0(int a1, wchar2_t* fmt) {
 static int nox_go_netSendLineMessage_277_u(int a1, wchar2_t* fmt, unsigned int v) {
 	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, v);
 }
-static int nox_go_sprintf_277_s(char* dst, const char* fmt, const char* s) {
-	return nox_sprintf(dst, fmt, s);
-}
-static int nox_go_swprintf_277_0(wchar2_t* dst, const wchar2_t* fmt) {
-	return nox_swprintf(dst, fmt);
-}
-static int nox_go_swprintf_277_i(wchar2_t* dst, const wchar2_t* fmt, int v) {
-	return nox_swprintf(dst, fmt, v);
-}
-static int nox_go_swprintf_277_p(wchar2_t* dst, const wchar2_t* fmt, void* p) {
-	return nox_swprintf(dst, fmt, p);
-}
-static int nox_go_swprintf_277_time(wchar2_t* dst, const wchar2_t* s, int v) {
-	return nox_swprintf(dst, L"%s - %d", s, v);
-}
 static void* nox_go_ptr_wnd_49C760() { return (void*)&nox_xxx_wnd_49C760; }
 static void* nox_go_ptr_sub_4533D0() { return (void*)&sub_4533D0; }
 static void* nox_go_ptr_sub_453350() { return (void*)&sub_453350; }
@@ -209,7 +194,7 @@ func nox_xxx_loadGuides_427070() C.int {
 		if v2 == nil {
 			break
 		}
-		C.nox_go_sprintf_277_s(v13, internCStr("creature:%s"), namePtr)
+		nox_go_sprintf_277_s(v13, internCStr("creature:%s"), namePtr)
 		s1 := nox_strman_loadString_40F1D0(v13, nil, internCStr("C:\\NoxPost\\src\\common\\Magic\\ComGuide.c"), 57)
 		stU32(unsafe.Add(i, -4), 0, uint32(uintptr(unsafe.Pointer(s1))))
 		v2Ptr := unsafe.Pointer(v2)
@@ -218,7 +203,7 @@ func nox_xxx_loadGuides_427070() C.int {
 		} else {
 			stU32(i, 0, uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(namePtr)))
 		}
-		C.nox_go_sprintf_277_s(v13, internCStr("creature_desc:%s"), namePtr)
+		nox_go_sprintf_277_s(v13, internCStr("creature_desc:%s"), namePtr)
 		v3 := nox_strman_loadString_40F1D0(v13, nil, internCStr("C:\\NoxPost\\src\\common\\Magic\\ComGuide.c"), 65)
 		stU32(i, 4, uint32(uintptr(unsafe.Pointer(v3))))
 
@@ -386,7 +371,7 @@ func nox_xxx_cliShowHelpGui_49C560() *C.uint32_t {
 			v2 = nox_xxx_wndGetChildByID_46B0C0(res, 4102)
 			v6 := sub_42E8E0(45, 1)
 			v3 := nox_strman_loadString_40F1D0(internCStr("Sanchlp.wnd:Help"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\chathelp.c"), 85)
-			C.nox_go_swprintf_277_p(buf1, v3, unsafe.Pointer(v6))
+			nox_go_swprintf_277_p(buf1, v3, unsafe.Pointer(v6))
 			C.nox_wcscat(buf1, internWStr(" "))
 			v7 = sub_42E8E0(8, 1)
 			v4 = nox_strman_loadString_40F1D0(internCStr("cdecode.c:KeyToChat"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\chathelp.c"), 87)
@@ -394,12 +379,12 @@ func nox_xxx_cliShowHelpGui_49C560() *C.uint32_t {
 			v2 = nox_xxx_wndGetChildByID_46B0C0(res, 4102)
 			v8 := sub_42E8E0(45, 1)
 			v5 := nox_strman_loadString_40F1D0(internCStr("Sanchlp.wnd:ClientHelp"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\chathelp.c"), 94)
-			C.nox_go_swprintf_277_p(buf1, v5, unsafe.Pointer(v8))
+			nox_go_swprintf_277_p(buf1, v5, unsafe.Pointer(v8))
 			C.nox_wcscat(buf1, internWStr(" "))
 			v7 = sub_42E8E0(8, 1)
 			v4 = nox_strman_loadString_40F1D0(internCStr("cdecode.c:KeyToChat"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\chathelp.c"), 96)
 		}
-		C.nox_go_swprintf_277_p(buf2, v4, unsafe.Pointer(v7))
+		nox_go_swprintf_277_p(buf2, v4, unsafe.Pointer(v7))
 		C.nox_wcscat(buf1, buf2)
 		C.nox_go_window_call_94_277(C.int(uintptr(unsafe.Pointer(v2))), 16385, C.int(uintptr(unsafe.Pointer(buf1))), 0)
 		if noxflags.HasGame(noxflags.GameFlag(1)) {
@@ -970,12 +955,12 @@ func sub_49B4B0(a1 *C.ushort) C.int {
 	nox_window_setPos_46A9B0(w, int(C.nox_win_width)/2-int(*v15)/2, int(C.nox_win_height)/2-int(*v14)/2)
 
 	v1 := nox_strman_loadString_40F1D0(internCStr("GGOver.wnd:GeneratorsDestroyed"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIGGOvr.c"), 178)
-	C.nox_go_swprintf_277_i((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1302172)), v1, C.int(ldU16(p1, 2)))
+	nox_go_swprintf_277_i((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1302172)), v1, C.int(ldU16(p1, 2)))
 	v2 := nox_strman_loadString_40F1D0(internCStr("GGOver.wnd:NumSecretsFound"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIGGOvr.c"), 181)
-	C.nox_go_swprintf_277_i((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1301916)), v2, C.int(ldU16(p1, 4)))
+	nox_go_swprintf_277_i((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1301916)), v2, C.int(ldU16(p1, 4)))
 	v3 := nox_strman_loadString_40F1D0(internCStr("GGOver.wnd:Kills"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIGGOvr.c"), 183)
-	C.nox_go_swprintf_277_i((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1302428)), v3, C.int(ldU16(p1, 6)))
-	C.nox_go_swprintf_277_0((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1303196)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1303460)))
+	nox_go_swprintf_277_i((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1302428)), v3, C.int(ldU16(p1, 6)))
+	nox_go_swprintf_277_0((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1303196)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1303460)))
 
 	v4 := nox_xxx_wndGetChildByID_46B0C0(w, 10710)
 	sub_46AEE0(C.int(uintptr(unsafe.Pointer(v4))), C.int(uintptr(memmap.PtrOff(0x5D4594, 1302172))))
@@ -1010,11 +995,31 @@ func sub_49B6E0() C.int {
 			} else {
 				v4 := uint32(v1) / gameFPS()
 				v2 := nox_strman_loadString_40F1D0(internCStr("Rules.c:Time"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIGGOvr.c"), 265)
-				C.nox_go_swprintf_277_time((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1301852)), v2, C.int(v4))
+				nox_go_swprintf_277_time((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1301852)), v2, C.int(v4))
 			}
 			v3 := nox_xxx_wndGetChildByID_46B0C0(w, 10712)
 			result = sub_46AEE0(C.int(uintptr(unsafe.Pointer(v3))), C.int(uintptr(memmap.PtrOff(0x5D4594, 1301852))))
 		}
 	}
 	return result
+}
+
+func nox_go_sprintf_277_s(dst *C.char, fmt *C.char, s *C.char) C.int {
+	return C.int(noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), s))
+}
+
+func nox_go_swprintf_277_0(dst *C.wchar2_t, fmt *C.wchar2_t) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt)))
+}
+
+func nox_go_swprintf_277_i(dst *C.wchar2_t, fmt *C.wchar2_t, v C.int) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), v))
+}
+
+func nox_go_swprintf_277_p(dst *C.wchar2_t, fmt *C.wchar2_t, p unsafe.Pointer) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), p))
+}
+
+func nox_go_swprintf_277_time(dst *C.wchar2_t, s *C.wchar2_t, v C.int) C.int {
+	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%s - %d", s, v))
 }

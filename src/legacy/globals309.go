@@ -52,9 +52,6 @@ static double g309_pow_ld(unsigned int a4, const void* ldptr) {
 	return pow((double)a4, *(const long double*)ldptr);
 }
 
-static void g309_sprintf_1(char* dst, const char* fmt, const char* a) {
-	nox_sprintf(dst, fmt, a);
-}
 */
 import "C"
 import (
@@ -826,10 +823,10 @@ func nox_xxx_mapGenStartAlt_4D5F30() C.int {
 	var fileName [1024]C.char
 	var existingFileName [1024]C.char
 	fmt1, free1 := alloc.CString("%s\\nc.obj")
-	C.g309_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmt1)), C.nox_fs_root())
+	g309_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmt1)), C.nox_fs_root())
 	free1()
 	fmt2, free2 := alloc.CString("%s\\blend.obj")
-	C.g309_sprintf_1(&existingFileName[0], (*C.char)(unsafe.Pointer(fmt2)), C.nox_fs_root())
+	g309_sprintf_1(&existingFileName[0], (*C.char)(unsafe.Pointer(fmt2)), C.nox_fs_root())
 	free2()
 	if !bool(C.nox_fs_remove(&fileName[0])) {
 		return 0
@@ -1034,4 +1031,8 @@ func nox_server_checkWarpGate_4D7600() {
 			}
 		}
 	}
+}
+
+func g309_sprintf_1(dst *C.char, fmt *C.char, a *C.char) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a)
 }

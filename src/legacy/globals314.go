@@ -100,9 +100,6 @@ static void g314_draw_dr300(void* vp, uint32_t dr) {
 	void (*fn)(void*, uint32_t) = *(void (**)(void*, uint32_t))(dr + 300);
 	fn(vp, dr);
 }
-static void g314_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
 static uint8_t* g314_pixbuf_row(int y) {
 	return nox_pixbuffer_rows_3798784[y];
 }
@@ -634,11 +631,11 @@ func sub_478C80() C.int {
 						C.nox_client_drawRectFilledAlpha_49CF10(C.int(v3-5), C.int(v1), 50, 50)
 					}
 					if cnt > 1 {
-						C.g314_swprintf_d(&v11[0], C.int(cnt))
+						g314_swprintf_d(&v11[0], C.int(cnt))
 						C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 						C.nox_xxx_drawStringWrap_43FAF0(nil, &v11[0], C.int(v3), C.int(v1+5), 320, 0)
 					}
-					C.g314_swprintf_d(&v11[0], C.int(price))
+					g314_swprintf_d(&v11[0], C.int(price))
 					C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_yellow_2589772))
 					C.nox_xxx_drawStringWrap_43FAF0(nil, &v11[0], C.int(v3), C.int(v1-v9+45), 320, 0)
 				}
@@ -1089,4 +1086,8 @@ func sub_481770(a1 *C.uint32_t, a2 C.int, a3 C.ushort) *C.char {
 		v4 = memmap.Uint8(0x973F18, 7696)
 	}
 	return (*C.char)(unsafe.Pointer(res))
+}
+
+func g314_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
 }

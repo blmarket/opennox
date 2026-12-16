@@ -65,15 +65,6 @@ void nox_common_writecfgfile(char* a1);
 static int c299_call94(void* win, int msg, int a3, int a4) {
 	return nox_window_call_field_94_fnc((nox_window*)win, msg, a3, a4, "globals299.go", 0);
 }
-static void c299_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
-static void c299_swprintf_paren_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"(%d)", v);
-}
-static void c299_swprintf_fmt_d(wchar2_t* dst, const wchar2_t* fmt, int v) {
-	nox_swprintf(dst, fmt, v);
-}
 static void c299_call_draw_300(uint32_t dr, void* vp) {
 	(*(void (**)(void*, uint32_t))(uintptr_t)(dr + 300))(vp, dr);
 }
@@ -252,11 +243,11 @@ func sub_4C0D00() C.int {
 					stU32(drPtr, 12, uint32(dx+int32(px)+25))
 					stU32(drPtr, 16, uint32(int32(py)+dy+25))
 					C.c299_call_draw_300(C.uint32_t(dr), memmap.PtrOff(0x5D4594, 1320188))
-					C.c299_swprintf_d(&v23[0], C.int(ldU32(slot, 4)))
+					c299_swprintf_d(&v23[0], C.int(ldU32(slot, 4)))
 					C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 					C.nox_xxx_drawString_43F6E0(nil, &v23[0], C.int(dx+int32(px)+5), C.int(int32(py)+dy+5))
 					v9 := int32(py) + dy + 50
-					C.c299_swprintf_d(&v23[0], C.int(ldU32(slot, 34*4)))
+					c299_swprintf_d(&v23[0], C.int(ldU32(slot, 34*4)))
 					C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_yellow_2589772))
 					C.nox_xxx_drawString_43F6E0(nil, &v23[0], C.int(dx+int32(px)+5), C.int(v9-v18-5))
 				}
@@ -365,7 +356,7 @@ func sub_4C1410() C.int {
 	clearGrid(1319284)
 	clearGrid(1320308)
 	var v12 [64]C.wchar2_t
-	C.c299_swprintf_fmt_d(&v12[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319972)), 0)
+	c299_swprintf_fmt_d(&v12[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319972)), 0)
 	C.c299_call94(unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 3711)), 16385, C.int(uintptr(unsafe.Pointer(&v12[0]))), 0)
 	C.c299_call94(unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 3712)), 16385, C.int(uintptr(unsafe.Pointer(&v12[0]))), 0)
 	result := C.c299_call94(unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 3713)), 16385, C.int(uintptr(unsafe.Pointer(&v12[0]))), 0)
@@ -457,13 +448,13 @@ func sub_4C1B50(a1 C.int) C.int {
 		return 0
 	}
 	p1 := intPtr(a1)
-	C.c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320240)), C.int(ldU32(p1, 2)))
+	c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320240)), C.int(ldU32(p1, 2)))
 	if ldU32(p1, 6) != 0 {
-		C.c299_swprintf_paren_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320868)), C.int(ldU32(p1, 6)))
+		c299_swprintf_paren_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320868)), C.int(ldU32(p1, 6)))
 	} else {
 		C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320868)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320984)))
 	}
-	C.c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320100)), C.int(ldU32(p1, 10)))
+	c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320100)), C.int(ldU32(p1, 10)))
 	return C.int(C.nox_wcslen((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320100))))
 }
 
@@ -952,4 +943,16 @@ func sub_4C4100(a1 C.uint) C.int {
 	C.c299_call94(w252, 16403, -1, 0)
 	C.dword_5d4594_1321252 = 0
 	return 1
+}
+
+func c299_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
+}
+
+func c299_swprintf_paren_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "(%d)", v)
+}
+
+func c299_swprintf_fmt_d(dst *C.wchar2_t, fmt *C.wchar2_t, v C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), v)
 }

@@ -55,9 +55,6 @@ void nox_common_writecfgfile(char* a1);
 static int c300_call94(void* win, int msg, int a3, int a4) {
 	return nox_window_call_field_94_fnc((nox_window*)win, msg, a3, a4, "globals300.go", 0);
 }
-static void c300_swprintf_pct(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%i%%", v);
-}
 static nox_window* c300_new_progressbar(int a1, int a2, int a3, int a4, int a5, int a6) {
 	return nox_window_new((nox_window*)(uintptr_t)a1, a2, a3, a4, a5, a6, sub_4CAF80);
 }
@@ -518,7 +515,7 @@ func sub_4CAFF0(a1 *C.uint32_t, a2 *C.uint32_t) C.int {
 			C.nox_draw_enableTextSmoothing_43F670(1)
 		}
 		var v15 [64]C.wchar2_t
-		C.c300_swprintf_pct(&v15[0], C.int(ldU32(p1, 8*4)))
+		c300_swprintf_pct(&v15[0], C.int(ldU32(p1, 8*4)))
 		var v12, v13 C.int
 		font := u32Ptr(ldU32(p2, 50*4))
 		C.nox_xxx_drawGetStringSize_43F840(font, &v15[0], &v13, &v12, 64)
@@ -815,4 +812,8 @@ func sub_4CD120(a1 C.int, a2 *C.uint32_t) C.int {
 		C.sub_4CCEA0(a2, 1)
 	}
 	return 1
+}
+
+func c300_swprintf_pct(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%i%%", v)
 }

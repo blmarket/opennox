@@ -48,9 +48,6 @@ static int g311_wnd_call94(int wnd, int a, int b, int c) {
 	return nox_window_call_field_94((nox_window*)wnd, a, b, c);
 }
 
-static void g311_swprintf_ms(wchar2_t* dst, const char* s, int ms) {
-	nox_swprintf(dst, L"%S   %dms", s, ms);
-}
 */
 import "C"
 import (
@@ -136,7 +133,7 @@ func sub_4A2610(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
 			} else {
 				C.nox_sprintAddrPort_43BC80((*C.char)(unsafe.Pointer(item+12)), C.uint16_t(*(*uint16)(unsafe.Pointer(item + 109))), &v16[0])
 			}
-			C.g311_swprintf_ms(&v17[0], &v16[0], C.int(*(*uint32)(unsafe.Pointer(item + 96))))
+			g311_swprintf_ms(&v17[0], &v16[0], C.int(*(*uint32)(unsafe.Pointer(item + 96))))
 			C.g311_wnd_call94(C.int(uintptr(unsafe.Pointer(v7))), 16397, C.int(uintptr(unsafe.Pointer(&v17[0]))), -1)
 		}
 	}
@@ -1039,4 +1036,8 @@ func nox_xxx_wndListboxDrawWithImage_4A3FC0(a1 *C.uint32_t, a2 C.int) C.int {
 	C.sub_49F860()
 	C.nox_draw_enableTextSmoothing_43F670(0)
 	return 1
+}
+
+func g311_swprintf_ms(dst *C.wchar2_t, s *C.char, ms C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S   %dms", s, ms)
 }

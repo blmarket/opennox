@@ -50,12 +50,6 @@ static nox_window* nox_go_new_wnd_282(const char* name, void* fn) {
 static void nox_go_wnd_set_draw_282(int w, void* f) {
 	nox_xxx_wndSetDrawFn_46B340(w, f);
 }
-static void nox_go_swprintf_s_space_282(wchar2_t* dst, const wchar2_t* s) {
-	nox_swprintf(dst, L"%s ", s);
-}
-static void nox_go_swprintf_fmt_1_282(wchar2_t* dst, const wchar2_t* fmt, const void* a1) {
-	nox_swprintf(dst, fmt, a1);
-}
 */
 import "C"
 import (
@@ -555,7 +549,7 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 			} else {
 				if nox_strman_get_lang_code() != 6 {
 					v22 := loadStr282("BookOf", `C:\NoxPost\src\client\Gui\ToolTip.c`, 292)
-					C.nox_go_swprintf_s_space_282(out, v22)
+					nox_go_swprintf_s_space_282(out, v22)
 					C.nox_wcscat(out, C.nox_xxx_spellTitle_424930(C.int(v19)))
 				} else {
 					C.nox_wcscat(out, C.nox_xxx_spellTitle_424930(C.int(v19)))
@@ -577,7 +571,7 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 					C.nox_wcscat(out, wSpaceC)
 					C.nox_wcscat(out, (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guiCreatureGetName_427240(C.int(v24)))))))
 				} else {
-					C.nox_go_swprintf_s_space_282(out, (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guiCreatureGetName_427240(C.int(v24)))))))
+					nox_go_swprintf_s_space_282(out, (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guiCreatureGetName_427240(C.int(v24)))))))
 					C.nox_wcscat(out, loadStr282("LoreScroll", `C:\NoxPost\src\client\Gui\ToolTip.c`, 320))
 				}
 			}
@@ -593,7 +587,7 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 				C.nox_wcscat(out, wSpaceC)
 				C.nox_wcscat(out, loadStr282("BookOf", `C:\NoxPost\src\client\Gui\ToolTip.c`, 342))
 			} else {
-				C.nox_go_swprintf_s_space_282(out, loadStr282("BookOf", `C:\NoxPost\src\client\Gui\ToolTip.c`, 346))
+				nox_go_swprintf_s_space_282(out, loadStr282("BookOf", `C:\NoxPost\src\client\Gui\ToolTip.c`, 346))
 				C.nox_wcscat(out, C.nox_xxx_abilityGetName_0_425260(C.int(v29)))
 			}
 		} else {
@@ -616,7 +610,7 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 	if v4 == nil {
 		v33 := C.nox_get_thing_name(C.int(rd282U32(v1, 27*4)))
 		v5 := loadStr282("NoArmsInfo", `C:\NoxPost\src\client\Gui\ToolTip.c`, 53)
-		C.nox_go_swprintf_fmt_1_282(out, v5, unsafe.Pointer(v33))
+		nox_go_swprintf_fmt_1_282(out, v5, unsafe.Pointer(v33))
 		return out
 	}
 	var v3, v34, v35, vA1 *C.wchar2_t
@@ -977,4 +971,12 @@ func nox_thing_glow_orb_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 //export nox_thing_glow_orb_move_draw
 func nox_thing_glow_orb_move_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	return C.sub_4B6B80(a1, dr, 1)
+}
+
+func nox_go_swprintf_s_space_282(dst *C.wchar2_t, s *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s ", s)
+}
+
+func nox_go_swprintf_fmt_1_282(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
 }

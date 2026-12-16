@@ -51,9 +51,6 @@ uint32_t nox_xxx_wallFlags(int i);
 static void g303_call_draw_bottle(void* fn, void* a1, uint32_t a2) {
 	((void (*)(void*, uint32_t))fn)(a1, a2);
 }
-static int g303_swprintf_d(wchar2_t* dst, int v) {
-	return nox_swprintf(dst, L"%d", v);
-}
 */
 import "C"
 import (
@@ -194,7 +191,7 @@ func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *C.uint32_t) C.int {
 		C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 		v9Buf, freeV9 := alloc.Calloc(8, 2)
 		defer freeV9()
-		C.g303_swprintf_d((*C.wchar2_t)(v9Buf), C.int(memmap.Uint16(0x5D4594, 1090312+v2)))
+		g303_swprintf_d((*C.wchar2_t)(v9Buf), C.int(memmap.Uint16(0x5D4594, 1090312+v2)))
 		v4 := C.nox_xxx_guiFontHeightMB_43F320(intPtr(C.int(C.dword_5d4594_1096288)))
 		C.nox_xxx_drawString_43F6E0(intPtr(C.int(C.dword_5d4594_1096288)), (*C.wchar2_t)(v9Buf), C.int(v8-2), C.int(y-int32(v4)+10))
 	}
@@ -967,4 +964,8 @@ func nox_xxx_drawAllMB_475810_draw_B(vp *C.nox_draw_viewport_t) C.int {
 		return 0
 	}
 	return 1
+}
+
+func g303_swprintf_d(dst *C.wchar2_t, v C.int) C.int {
+	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%d", v))
 }

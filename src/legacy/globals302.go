@@ -68,9 +68,6 @@ int nox_xxx_wndButtonProc_4A7F50(nox_window* win, int ev, int a3, int a4);
 static int g302_wnd_call_94(int win, int a2, int a3, int a4) {
 	return nox_window_call_field_94(win, a2, a3, a4);
 }
-static int g302_nox_sprintf_S(char* dst, const wchar2_t* src) {
-	return nox_sprintf(dst, "%S", src);
-}
 static int g302_sub_46DC30_ptr(int a1, unsigned char a2, wchar2_t* fmt, void* arg) {
 	return sub_46DC30(a1, a2, fmt, arg);
 }
@@ -460,7 +457,7 @@ func nox_xxx_cmdSayDo_46A4B0(a1 *C.wchar2_t, a2 C.int) C.size_t {
 			C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(v8Buf, 11)), v5)
 			v7 = 2
 		} else {
-			C.g302_nox_sprintf_S((*C.char)(unsafe.Add(v8Buf, 11)), v5)
+			g302_nox_sprintf_S((*C.char)(unsafe.Add(v8Buf, 11)), v5)
 			v7 = 1
 		}
 		if v2 != nil {
@@ -1106,4 +1103,8 @@ func sub_470F40_draw(win *C.nox_window) C.int {
 	}
 	C.sub_465D50_draw(C.int(uintptr(unsafe.Pointer(win))))
 	return 1
+}
+
+func g302_nox_sprintf_S(dst *C.char, src *C.wchar2_t) C.int {
+	return C.int(noxSprintfG(unsafe.Pointer(dst), "%S", src))
 }

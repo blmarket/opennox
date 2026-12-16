@@ -83,12 +83,6 @@ static uint32_t c298_new_wnd_SKey() {
 static int c298_call94(void* win, int msg, int a3, int a4) {
 	return nox_window_call_field_94_fnc((nox_window*)win, msg, a3, a4, "globals298.go", 0);
 }
-static void c298_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
-static void c298_swprintf_str(wchar2_t* dst, const wchar2_t* fmt) {
-	nox_swprintf(dst, fmt);
-}
 static void c298_call_item_cb(uint32_t fn, int2* p, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
 	((void (*)(int2*, uint32_t, uint32_t, uint32_t, uint32_t))(uintptr_t)fn)(p, a2, a3, a4, a5);
 }
@@ -377,7 +371,7 @@ func sub_4BE120(a1 C.int) C.int {
 	}
 	v7 := C.nox_xxx_wndGetChildByID_46B0C0(w, 2110)
 	var v16 [16]C.wchar2_t
-	C.c298_swprintf_d(&v16[0], C.int(ldU32(p1, 70)))
+	c298_swprintf_d(&v16[0], C.int(ldU32(p1, 70)))
 	C.c298_call94(unsafe.Pointer(v7), 16414, C.int(uintptr(unsafe.Pointer(&v16[0]))), -1)
 	switch ldU32(p1, 66) {
 	case 0:
@@ -801,13 +795,13 @@ func sub_4C01C0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.int {
 			return 0
 		}
 		buf164 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319164))
-		C.c298_swprintf_d(buf164, C.int(v8))
+		c298_swprintf_d(buf164, C.int(v8))
 		C.sub_46AEE0(C.int(C.dword_5d4594_1319232), C.int(uintptr(unsafe.Pointer(buf164))))
 		if C.dword_5d4594_1319264 == 0 {
 			return 0
 		}
 		buf068 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319068))
-		C.c298_swprintf_d(buf068, C.int(uint32(C.dword_5d4594_1319260)*v8))
+		c298_swprintf_d(buf068, C.int(uint32(C.dword_5d4594_1319260)*v8))
 		C.sub_46AEE0(w236, C.int(uintptr(unsafe.Pointer(buf068))))
 		return 0
 	case 3603:
@@ -815,11 +809,11 @@ func sub_4C01C0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.int {
 		v10 := int32(C.nox_wcstol(v9, nil, 10))
 		if v10 > 1 {
 			buf164 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319164))
-			C.c298_swprintf_d(buf164, C.int(v10-1))
+			c298_swprintf_d(buf164, C.int(v10-1))
 			C.sub_46AEE0(C.int(C.dword_5d4594_1319232), C.int(uintptr(unsafe.Pointer(buf164))))
 			if C.dword_5d4594_1319264 != 0 {
 				buf068 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319068))
-				C.c298_swprintf_d(buf068, C.int(int32(C.dword_5d4594_1319260)*(v10-1)))
+				c298_swprintf_d(buf068, C.int(int32(C.dword_5d4594_1319260)*(v10-1)))
 				C.sub_46AEE0(w236, C.int(uintptr(unsafe.Pointer(buf068))))
 			}
 		}
@@ -873,13 +867,21 @@ func nox_gui_itemAmountDialog_4C0430(title *C.wchar2_t, x, y, a4, a5 C.int, a6 u
 	C.sub_4BFD40()
 	C.sub_4C0560(x, y)
 	buf164 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319164))
-	C.c298_swprintf_d(buf164, 1)
+	c298_swprintf_d(buf164, 1)
 	C.sub_46AEE0(C.int(C.dword_5d4594_1319232), C.int(uintptr(unsafe.Pointer(buf164))))
 	buf068 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319068))
 	if C.dword_5d4594_1319264 != 0 {
-		C.c298_swprintf_d(buf068, C.int(C.dword_5d4594_1319260))
+		c298_swprintf_d(buf068, C.int(C.dword_5d4594_1319260))
 	} else {
-		C.c298_swprintf_str(buf068, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319272)))
+		c298_swprintf_str(buf068, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319272)))
 	}
 	return C.sub_46AEE0(C.int(C.dword_5d4594_1319236), C.int(uintptr(unsafe.Pointer(buf068))))
+}
+
+func c298_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
+}
+
+func c298_swprintf_str(dst *C.wchar2_t, fmt *C.wchar2_t) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt))
 }

@@ -42,9 +42,6 @@ extern int nox_server_gameSettingsUpdated;
 
 int sub_48C9F0(int* a1);
 
-static int nox_go_swprintf_275_int(wchar2_t* dst, wchar2_t* fmt, int a1) {
-	return nox_swprintf(dst, fmt, a1);
-}
 static int nox_go_netSendLineMessage_275_int(int a1, wchar2_t* fmt, int v) {
 	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, v);
 }
@@ -297,7 +294,7 @@ func sub_4BE2C0(a1 C.int) C.int {
 	v1 := nox_strman_loadString_40F1D0(internCStr("AudCullDesc"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\advserv.c"), 71)
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1316716))
-	C.nox_go_swprintf_275_int(dst, v1, a1)
+	nox_go_swprintf_275_int(dst, v1, a1)
 	v2 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(intPtr(C.int(C.dword_5d4594_1316972))), 2120)
 	return C.int(nox_window_call_field_94_fnc(v2, 16385, int(uintptr(unsafe.Pointer(dst))), -1, internCStr("advserv.c"), 73))
 }
@@ -345,4 +342,8 @@ func nox_xxx_printCentered_445490(a1 *C.wchar2_t) {
 	v3 := nox_strman_loadString_40F1D0(internCStr("systemmsg"), nil,
 		internCStr("C:\\NoxPost\\src\\Client\\Gui\\guimsg.c"), 69)
 	C.nox_go_console_printf_275_wstr(C.NOX_CONSOLE_RED, v3, a1)
+}
+
+func nox_go_swprintf_275_int(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
 }

@@ -50,12 +50,10 @@ func ctest375Slots(args []any) [6]C.uint32_t {
 
 // ctest375Sprintf calls nox_sprintf with the format and arguments into dst, and returns its result.
 func ctest375Sprintf(dst unsafe.Pointer, format unsafe.Pointer, args ...any) int {
-	s := ctest375Slots(args)
-	return int(C.ctest375_sprintf((*C.char)(dst), (*C.char)(format), s[0], s[1], s[2], s[3], s[4], s[5]))
+	return noxSprintf(dst, format, args...)
 }
 
 // ctest375Swprintf calls nox_swprintf with the format and arguments into dst, and returns its result.
 func ctest375Swprintf(dst unsafe.Pointer, format unsafe.Pointer, args ...any) int {
-	s := ctest375Slots(args)
-	return int(C.ctest375_swprintf((*C.wchar2_t)(dst), (*C.wchar2_t)(format), s[0], s[1], s[2], s[3], s[4], s[5]))
+	return noxSwprintf(dst, format, args...)
 }

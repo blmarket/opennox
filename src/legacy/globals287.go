@@ -60,21 +60,6 @@ extern uint32_t dword_5d4594_608316;
 extern uint32_t dword_5d4594_1568024;
 extern uint32_t dword_5d4594_1599656;
 
-static void c287_swprintf0(wchar2_t* dst, wchar2_t* fmt) {
-	nox_swprintf(dst, fmt);
-}
-static void c287_swprintf1i(wchar2_t* dst, wchar2_t* fmt, int a1) {
-	nox_swprintf(dst, fmt, a1);
-}
-static void c287_swprintf2w(wchar2_t* dst, wchar2_t* a1, wchar2_t* a2) {
-	nox_swprintf(dst, L"%s %s", a1, a2);
-}
-static void c287_swprintf_sii(wchar2_t* dst, wchar2_t* fmt, const char* s, int a1, int a2) {
-	nox_swprintf(dst, fmt, s, a1, a2);
-}
-static void c287_sprintf_W(char* dst, int wptr) {
-	nox_sprintf(dst, "%S", wptr);
-}
 */
 import "C"
 import (
@@ -345,14 +330,14 @@ func sub_457FE0() C.int {
 	if bool(C.nox_common_gameFlags_check_40A5C0(0x4000)) {
 		v5 := C.nox_strman_loadString_40F1D0(internCStr("Servopts.wnd:Individual"), nil, internCStr(guiservFile287), 380)
 		v1 := C.nox_strman_loadString_40F1D0(internCStr("Servopts.wnd:Ladder"), nil, internCStr(guiservFile287), 379)
-		C.c287_swprintf2w(dst, v1, v5)
+		c287_swprintf2w(dst, v1, v5)
 	} else if bool(C.nox_common_gameFlags_check_40A5C0(0x8000)) {
 		v6 := C.nox_strman_loadString_40F1D0(internCStr("Servopts.wnd:Clan"), nil, internCStr(guiservFile287), 385)
 		v2 := C.nox_strman_loadString_40F1D0(internCStr("Servopts.wnd:Ladder"), nil, internCStr(guiservFile287), 384)
-		C.c287_swprintf2w(dst, v2, v6)
+		c287_swprintf2w(dst, v2, v6)
 	} else {
 		v3 := C.nox_strman_loadString_40F1D0(internCStr("WindowDir:Empty"), nil, internCStr(guiservFile287), 389)
-		C.c287_swprintf0(dst, v3)
+		c287_swprintf0(dst, v3)
 	}
 	return C.int(C.nox_window_call_field_94_fnc(v0, 16385, C.int(uintptr(unsafe.Pointer(dst))), -1, nil, 0))
 }
@@ -364,15 +349,15 @@ func sub_4580E0(a1 C.int) C.int {
 	dst3 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1046224))
 
 	v1 := C.nox_strman_loadString_40F1D0(internCStr("SettingsMsg"), nil, internCStr(guiservFile287), 736)
-	C.c287_swprintf1i(dst1, v1, a1)
+	c287_swprintf1i(dst1, v1, a1)
 	if bool(C.nox_common_gameFlags_check_40A5C0(128)) {
 		v2 := C.nox_strman_loadString_40F1D0(internCStr("GameType"), nil, internCStr(guiservFile287), 739)
-		C.c287_swprintf0(dst2, v2)
+		c287_swprintf0(dst2, v2)
 	} else {
 		v3 := C.short(C.nox_common_gameFlags_getVal_40A5B0())
 		v10 := nox_xxx_guiServerOptionsGetGametypeName_4573C0(v3)
 		v4 := C.nox_strman_loadString_40F1D0(internCStr("GameTypeIs"), nil, (*C.char)(memmap.PtrOff(0x587000, 131072)), 743)
-		C.c287_swprintf1i(dst2, v4, C.int(uintptr(unsafe.Pointer(v10))))
+		c287_swprintf1i(dst2, v4, C.int(uintptr(unsafe.Pointer(v10))))
 	}
 	var v5 *C.wchar2_t
 	if bool(C.nox_common_gameFlags_check_40A5C0(1)) {
@@ -380,7 +365,7 @@ func sub_4580E0(a1 C.int) C.int {
 	} else {
 		v5 = C.nox_strman_loadString_40F1D0(internCStr("OptsMessage"), nil, internCStr(guiservFile287), 752)
 	}
-	C.c287_swprintf0(dst3, v5)
+	c287_swprintf0(dst3, v5)
 	root := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046492)))
 	v6 := C.nox_xxx_wndGetChildByID_46B0C0(root, 10121)
 	C.nox_window_call_field_94_fnc(v6, 16385, C.int(uintptr(unsafe.Pointer(dst1))), -1, nil, 0)
@@ -437,7 +422,7 @@ func nox_client_guiserv_updateMapList_458230(mode C.int, current *C.char, a3 C.b
 		v16 := C.int(it.field_8_1)
 		v15 := C.int(it.field_8_0)
 		v9 := C.nox_strman_loadString_40F1D0(internCStr("RecPlayers"), nil, internCStr(guiservFile287), 823)
-		C.c287_swprintf_sii((*C.wchar2_t)(v21Buf), v9, &it.name[0], v15, v16)
+		c287_swprintf_sii((*C.wchar2_t)(v21Buf), v9, &it.name[0], v15, v16)
 		C.nox_window_call_field_94_fnc(w496, 16397, C.int(uintptr(v21Buf)), v6, nil, 0)
 		if C.nox_strcmpi(current, &it.name[0]) == 0 {
 			v18 = v17
@@ -459,7 +444,7 @@ func nox_client_guiserv_updateMapList_458230(mode C.int, current *C.char, a3 C.b
 		*(*byte)(unsafe.Pointer(v11)) = 0
 	} else {
 		v13 := C.int(C.nox_window_call_field_94_fnc(w496, 16406, v12, 0, nil, 0))
-		C.c287_sprintf_W((*C.char)(v21Buf), v13)
+		c287_sprintf_W((*C.char)(v21Buf), v13)
 		s := alloc.GoString((*byte)(v21Buf))
 		if idx := strings.IndexByte(s, '\t'); idx >= 0 {
 			s = s[:idx]
@@ -519,7 +504,7 @@ func nox_xxx_guiServerOptionsProcPre_4585D0(a1 C.int, a2 C.uint, a3 C.int, a4 C.
 				v35 := C.int(C.nox_window_call_field_94_fnc(wA3, 16406, a4, 0, nil, 0))
 				v42Buf, freeV42 := alloc.Malloc(100)
 				defer freeV42()
-				C.c287_sprintf_W((*C.char)(v42Buf), v35)
+				c287_sprintf_W((*C.char)(v42Buf), v35)
 				s := alloc.GoString((*byte)(v42Buf))
 				if idx := strings.IndexByte(s, '\t'); idx >= 0 {
 					s = s[:idx]
@@ -722,7 +707,7 @@ func nox_xxx_guiServerOptionsProcPre_4585D0(a1 C.int, a2 C.uint, a3 C.int, a4 C.
 	v7 := C.int(C.nox_window_call_field_94_fnc(v4, 16413, 0, 0, nil, 0))
 	v41Buf, freeV41 := alloc.Malloc(100)
 	defer freeV41()
-	C.c287_sprintf_W((*C.char)(v41Buf), v7)
+	c287_sprintf_W((*C.char)(v41Buf), v7)
 	if *(*byte)(v41Buf) == 0 {
 		return 1
 	}
@@ -836,7 +821,7 @@ func sub_459CD0() C.int {
 		}
 		v2 := C.nox_strman_loadString_40F1D0(internCStr("NumTeamsMsg"), nil, internCStr(guiservFile287), 2071)
 		dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1046364))
-		C.c287_swprintf1i(dst, v2, C.int(v1))
+		c287_swprintf1i(dst, v2, C.int(v1))
 		v3 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046492))), 10110)
 		result = C.int(C.nox_window_call_field_94_fnc(v3, 16385, C.int(uintptr(unsafe.Pointer(dst))), -1, nil, 0))
 	}
@@ -1493,4 +1478,24 @@ func nox_xxx_updateUnits_51B100_D() {
 			C.nox_xxx_getUnitsInRect_517C10(&v66, unsafe.Pointer(C.sub_51B860), nil)
 		}
 	}
+}
+
+func c287_swprintf0(dst *C.wchar2_t, fmt *C.wchar2_t) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt))
+}
+
+func c287_swprintf1i(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func c287_swprintf2w(dst *C.wchar2_t, a1 *C.wchar2_t, a2 *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s %s", a1, a2)
+}
+
+func c287_swprintf_sii(dst *C.wchar2_t, fmt *C.wchar2_t, s *C.char, a1 C.int, a2 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), s, a1, a2)
+}
+
+func c287_sprintf_W(dst *C.char, wptr C.int) {
+	noxSprintfG(unsafe.Pointer(dst), "%S", wptr)
 }

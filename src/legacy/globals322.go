@@ -60,12 +60,6 @@ static inline wchar2_t* g322_wcstok_tab(wchar2_t* s) {
 static inline wchar2_t* g322_wcstok_sp(wchar2_t* s) {
 	return nox_wcstok(s, L" \t\n\r");
 }
-static inline void g322_swprintf_S(wchar2_t* dst, const char* src) {
-	nox_swprintf(dst, L"%S", src);
-}
-static inline void g322_sprintf_S(char* dst, const wchar2_t* src) {
-	nox_sprintf(dst, "%S", src);
-}
 */
 import "C"
 import (
@@ -236,7 +230,7 @@ func sub_457B60(a1 C.int) C.int {
 	defer freeV20()
 
 	v1 := C.nox_xxx_serverOptionsGetServername_40A4C0()
-	C.g322_swprintf_S(&v20[0], v1)
+	g322_swprintf_S(&v20[0], v1)
 	C.g322_call_field_94(C.dword_5d4594_1046512, 16414, C.uintptr_t(uintptr(unsafe.Pointer(&v20[0]))), 0)
 	C.sub_459CD0()
 	w492 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046492)))
@@ -515,7 +509,7 @@ func sub_459A40(a1 *C.char) C.int {
 	defer freeV3()
 	C.strncpy(&v2[0], a1, 15)
 	v2[15] = 0
-	C.g322_swprintf_S(&v3[0], &v2[0])
+	g322_swprintf_S(&v3[0], &v2[0])
 	return C.g322_call_field_94(C.dword_5d4594_1046512, 16414, C.uintptr_t(uintptr(unsafe.Pointer(&v3[0]))), 0)
 }
 
@@ -524,7 +518,7 @@ func sub_459AA0(a1p unsafe.Pointer) *C.char {
 	v7, freeV7 := alloc.Make([]C.char{}, 100)
 	defer freeV7()
 	v1 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94(C.dword_5d4594_1046512, 16413, 0, 0)))))
-	C.g322_sprintf_S(&v7[0], v1)
+	g322_sprintf_S(&v7[0], v1)
 	C.strncpy((*C.char)(unsafe.Add(a1p, 9)), &v7[0], 15)
 	*(*uint16)(unsafe.Add(a1p, 52)) = uint16(C.sub_459C10())
 	C.memcpy(unsafe.Add(a1p, 24), unsafe.Pointer(C.sub_453F90()), 20)
@@ -544,7 +538,7 @@ func sub_459AA0(a1p unsafe.Pointer) *C.char {
 	res := C.g322_call_field_94(w496, 16404, 0, 0)
 	if res >= 0 {
 		v5 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94(w496, 16406, C.uintptr_t(uint32(res)), 0)))))
-		C.g322_sprintf_S(&v7[0], v5)
+		g322_sprintf_S(&v7[0], v5)
 		sep, freeSep := alloc.CString("\t")
 		tok := C.strtok(&v7[0], (*C.char)(unsafe.Pointer(sep)))
 		freeSep()
@@ -584,4 +578,12 @@ func nox_xxx_cliNextMinimapObj_459EC0(a1 C.int) C.int {
 		panic("nox_xxx_cliNextMinimapObj_459EC0: infinite loop!")
 	}
 	return next
+}
+
+func g322_swprintf_S(dst *C.wchar2_t, src *C.char) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S", src)
+}
+
+func g322_sprintf_S(dst *C.char, src *C.wchar2_t) {
+	noxSprintfG(unsafe.Pointer(dst), "%S", src)
 }

@@ -63,19 +63,8 @@ static uint32_t c293_fn_4CA540() {
 	return (uint32_t)(uintptr_t)&nox_xxx_sprite_4CA540;
 }
 
-static void c293_swprintf_copy(wchar2_t* dst, const wchar2_t* fmt) {
-	nox_swprintf(dst, fmt);
-}
 
-static void c293_swprintf_plus_s(wchar2_t* dst, const wchar2_t* s) {
-	static const wchar2_t fmt[] = {'+', '%', 's', 0};
-	nox_swprintf(dst, fmt, s);
-}
 
-static void c293_swprintf_int(wchar2_t* dst, int v) {
-	static const wchar2_t fmt[] = {'%', 'd', 0};
-	nox_swprintf(dst, fmt, v);
-}
 */
 import "C"
 import (
@@ -107,23 +96,23 @@ func sub_495500(a1 *C.int) *C.int {
 		v5 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(v2)))
 		if v5 != nil {
 			v3 = 1
-			C.c293_swprintf_copy(&v29[0], (*C.wchar2_t)(unsafe.Add(v5, 4704)))
+			c293_swprintf_copy(&v29[0], (*C.wchar2_t)(unsafe.Add(v5, 4704)))
 		}
 	}
 	if ldI32(p1, 4) != 0 {
 		v6 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(ldI32(p1, 4))))
 		if v6 != nil {
 			if v3 != 0 {
-				C.c293_swprintf_plus_s(&v28[0], (*C.wchar2_t)(unsafe.Add(v6, 4704)))
+				c293_swprintf_plus_s(&v28[0], (*C.wchar2_t)(unsafe.Add(v6, 4704)))
 			} else {
-				C.c293_swprintf_copy(&v28[0], (*C.wchar2_t)(unsafe.Add(v6, 4704)))
+				c293_swprintf_copy(&v28[0], (*C.wchar2_t)(unsafe.Add(v6, 4704)))
 			}
 		}
 	}
 	if ldI32(p1, 8) != 0 {
 		v7 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(ldI32(p1, 8))))
 		if v7 != nil {
-			C.c293_swprintf_copy(&v30[0], (*C.wchar2_t)(unsafe.Add(v7, 4704)))
+			c293_swprintf_copy(&v30[0], (*C.wchar2_t)(unsafe.Add(v7, 4704)))
 		}
 	}
 	var v8 unsafe.Pointer
@@ -504,7 +493,7 @@ func sub_49A6A0(vp *C.nox_draw_viewport_t, dr *C.nox_drawable) {
 				if d < 0 {
 					d = -d
 				}
-				C.c293_swprintf_int(&v13[0], C.int(d))
+				c293_swprintf_int(&v13[0], C.int(d))
 				var v12 C.int
 				font := u32Ptr(uint32(C.dword_5d4594_1301780))
 				C.nox_xxx_drawGetStringSize_43F840(font, &v13[0], &v12, nil, 0)
@@ -961,4 +950,16 @@ func sub_4A0390() *C.int {
 		v1 = v2
 	}
 	return sub_4A0360()
+}
+
+func c293_swprintf_copy(dst *C.wchar2_t, fmt *C.wchar2_t) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt))
+}
+
+func c293_swprintf_plus_s(dst *C.wchar2_t, s *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "+%s", s)
+}
+
+func c293_swprintf_int(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
 }

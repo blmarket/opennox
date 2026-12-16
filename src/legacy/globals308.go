@@ -74,25 +74,10 @@ static int g308_wnd_call94(int wnd, int a, int b, int c) {
 	return nox_window_call_field_94((nox_window*)wnd, a, b, c);
 }
 
-static void g308_sprintf_Ss(char* dst, const wchar2_t* a, const char* b) {
-	nox_sprintf(dst, "%S%s", a, b);
-}
 
-static void g308_swprintf_S(wchar2_t* dst, const char* s) {
-	nox_swprintf(dst, L"%S", s);
-}
 
-static void g308_sprintf_1(char* dst, const char* fmt, const char* a) {
-	nox_sprintf(dst, fmt, a);
-}
 
-static void g308_sprintf_2(char* dst, const char* fmt, const char* a, const char* b) {
-	nox_sprintf(dst, fmt, a, b);
-}
 
-static void g308_sprintf_3(char* dst, const char* fmt, const char* a, const char* b, const char* c) {
-	nox_sprintf(dst, fmt, a, b, c);
-}
 */
 import "C"
 import (
@@ -357,7 +342,7 @@ func sub_4CED40(a1 *C.char) unsafe.Pointer {
 	var v5 [100]C.wchar2_t
 	C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16399, 0, 0)
 	fmtStr, freeFmt := alloc.CString("maps\\%s\\*.rul")
-	C.g308_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmtStr)), a1)
+	g308_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmtStr)), a1)
 	freeFmt()
 	v2 := C.FindFirstFileA(&fileName[0], &findData)
 	if uintptr(v2) == ^uintptr(0) {
@@ -369,7 +354,7 @@ func sub_4CED40(a1 *C.char) unsafe.Pointer {
 		findData.cFileName[altLen+256] = 0
 		altGo := alloc.GoString((*byte)(unsafe.Pointer(&findData.cAlternateFileName[0])))
 		if !strings.EqualFold(a1Go, altGo) && !strings.EqualFold("user", altGo) {
-			C.g308_swprintf_S(&v5[0], &findData.cAlternateFileName[0])
+			g308_swprintf_S(&v5[0], &findData.cAlternateFileName[0])
 			C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16397, C.int(uintptr(unsafe.Pointer(&v5[0]))), -1)
 		}
 		if C.FindNextFileA(v2, &findData) == 0 {
@@ -419,7 +404,7 @@ func sub_4CF060(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 	case 10172:
 		C.sub_416580()
 		v22 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g308_wnd_call94(C.int(C.dword_5d4594_1523032), 16413, 0, 0)))))
-		C.g308_sprintf_Ss(&v28[0], v22, (*C.char)(memmap.PtrOff(0x587000, 191640)))
+		g308_sprintf_Ss(&v28[0], v22, (*C.char)(memmap.PtrOff(0x587000, 191640)))
 		v23 := C.sub_4165B0()
 		C.sub_459AA0(unsafe.Pointer(v23))
 		v24 := C.sub_4165B0()
@@ -441,7 +426,7 @@ func sub_4CF060(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 		C.sub_416580()
 		v10 := C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16404, 0, 0)
 		v11 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16406, v10, 0)))))
-		C.g308_sprintf_Ss(&v28[0], v11, (*C.char)(memmap.PtrOff(0x587000, 191592)))
+		g308_sprintf_Ss(&v28[0], v11, (*C.char)(memmap.PtrOff(0x587000, 191592)))
 		v12 := C.sub_4165B0()
 		C.sub_459AA0(unsafe.Pointer(v12))
 		v13 := C.sub_4165B0()
@@ -453,7 +438,7 @@ func sub_4CF060(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 		v14 := C.sub_4165B0()
 		v15 := C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16404, 0, 0)
 		v16 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16406, v15, 0)))))
-		C.g308_sprintf_Ss(&v28[0], v16, (*C.char)(memmap.PtrOff(0x587000, 191608)))
+		g308_sprintf_Ss(&v28[0], v16, (*C.char)(memmap.PtrOff(0x587000, 191608)))
 		C.sub_57A1E0((*C.int)(unsafe.Pointer(v14)), &v28[0], nil, 7, C.short(*(*uint16)(unsafe.Add(unsafe.Pointer(v14), 52))))
 		C.sub_453F70(unsafe.Add(unsafe.Pointer(v14), 24))
 		C.sub_4535E0((*C.int)(unsafe.Add(unsafe.Pointer(v14), 44)))
@@ -467,7 +452,7 @@ func sub_4CF060(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 		v18 := C.sub_4165B0()
 		v20 := C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16404, 0, 0)
 		v21 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16406, v20, 0)))))
-		C.g308_sprintf_Ss(&v28[0], v21, (*C.char)(memmap.PtrOff(0x587000, 191624)))
+		g308_sprintf_Ss(&v28[0], v21, (*C.char)(memmap.PtrOff(0x587000, 191624)))
 		C.sub_57A9F0(v18, &v28[0])
 		C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16398, v20, 0)
 		return 1
@@ -605,7 +590,7 @@ func sub_4D0670(a1 *C.char) C.int {
 			*nl = 0
 		}
 		if v7[0] != 0 {
-			C.g308_swprintf_S(&v8[0], &v7[0])
+			g308_swprintf_S(&v8[0], &v7[0])
 			v5 := C.sub_57AE30(&v7[0])
 			if v5 != 0 {
 				v1 = v5
@@ -866,10 +851,10 @@ func nox_xxx_mapGenStart_4D4320() C.int {
 	var fileName [1024]C.char
 	var existingFileName [1024]C.char
 	fmt1, free1 := alloc.CString("%s\\nc.obj")
-	C.g308_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmt1)), C.nox_fs_root())
+	g308_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmt1)), C.nox_fs_root())
 	free1()
 	fmt2, free2 := alloc.CString("%s\\blend.obj")
-	C.g308_sprintf_1(&existingFileName[0], (*C.char)(unsafe.Pointer(fmt2)), C.nox_fs_root())
+	g308_sprintf_1(&existingFileName[0], (*C.char)(unsafe.Pointer(fmt2)), C.nox_fs_root())
 	free2()
 	if C.nox_fs_access(&fileName[0], 0) != -1 {
 		if !bool(C.nox_fs_remove(&fileName[0])) {
@@ -886,11 +871,11 @@ func nox_xxx_mapGenStart_4D4320() C.int {
 	}
 	C.nox_xxx_mapGenMakeInfo_4D5DB0(memmap.PtrOff(0x973F18, 2408))
 	fmt3, free3 := alloc.CString("%s\\Maps\\$%s")
-	C.g308_sprintf_2(&pathName[0], (*C.char)(unsafe.Pointer(fmt3)), C.nox_fs_root(), C.nox_xxx_getRandMapName_4D4310())
+	g308_sprintf_2(&pathName[0], (*C.char)(unsafe.Pointer(fmt3)), C.nox_fs_root(), C.nox_xxx_getRandMapName_4D4310())
 	free3()
 	C.nox_fs_mkdir(&pathName[0])
 	fmt4, free4 := alloc.CString("%s\\Maps\\$%s\\$%s.map")
-	C.g308_sprintf_3(&pathName[0], (*C.char)(unsafe.Pointer(fmt4)), C.nox_fs_root(), C.nox_xxx_getRandMapName_4D4310(), C.nox_xxx_getRandMapName_4D4310())
+	g308_sprintf_3(&pathName[0], (*C.char)(unsafe.Pointer(fmt4)), C.nox_fs_root(), C.nox_xxx_getRandMapName_4D4310(), C.nox_xxx_getRandMapName_4D4310())
 	free4()
 	if C.nox_xxx_mapSaveMap_51E010(&pathName[0], 1) == 0 {
 		return 0
@@ -978,4 +963,24 @@ cleanup:
 	C.sub_520F80()
 	C.sub_520D50((*C.uint32_t)(memmap.PtrOff(0x5D4594, 1549796)))
 	return v2
+}
+
+func g308_sprintf_Ss(dst *C.char, a *C.wchar2_t, b *C.char) {
+	noxSprintfG(unsafe.Pointer(dst), "%S%s", a, b)
+}
+
+func g308_swprintf_S(dst *C.wchar2_t, s *C.char) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S", s)
+}
+
+func g308_sprintf_1(dst *C.char, fmt *C.char, a *C.char) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a)
+}
+
+func g308_sprintf_2(dst *C.char, fmt *C.char, a *C.char, b *C.char) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a, b)
+}
+
+func g308_sprintf_3(dst *C.char, fmt *C.char, a *C.char, b *C.char, c *C.char) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a, b, c)
 }

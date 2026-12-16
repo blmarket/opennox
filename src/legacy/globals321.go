@@ -57,9 +57,6 @@ static inline nox_window* g321_new_access_win(const char* name) {
 static inline void g321_set_draw_454A90(int win) {
 	nox_xxx_wndSetDrawFn_46B340(win, sub_454A90);
 }
-static inline void g321_swprintf_star(wchar2_t* dst, wchar2_t* src) {
-	nox_swprintf(dst, L"*%s", src);
-}
 */
 import "C"
 import (
@@ -545,7 +542,7 @@ func sub_455800() *C.int {
 				if j.serial[0] != 0 {
 					C.g321_call_field_94(w528, 16397, C.uintptr_t(uintptr(unsafe.Pointer(&j.name[0]))), ^C.uintptr_t(0))
 				} else {
-					C.g321_swprintf_star(&v5[0], &j.name[0])
+					g321_swprintf_star(&v5[0], &j.name[0])
 					C.g321_call_field_94(w528, 16397, C.uintptr_t(uintptr(unsafe.Pointer(&v5[0]))), ^C.uintptr_t(0))
 				}
 			}
@@ -677,4 +674,8 @@ func sub_456500() C.int {
 	}
 	C.nox_xxx_wnd_46ABB0(v0, 1)
 	return C.nox_xxx_wnd_46ABB0(v1, 1)
+}
+
+func g321_swprintf_star(dst *C.wchar2_t, src *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "*%s", src)
 }

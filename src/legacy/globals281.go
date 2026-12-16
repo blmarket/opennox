@@ -69,9 +69,6 @@ static int nox_go_sscanf_int_281(const char* s, int* out) {
 static int nox_go_window_call_94_281(int w, int a1, int a2, int a3) {
 	return nox_window_call_field_94(w, a1, a2, a3);
 }
-static void nox_go_swprintf_int_281(wchar2_t* dst, const wchar2_t* fmt, int a1) {
-	nox_swprintf(dst, fmt, a1);
-}
 static void nox_go_wnd_set_all_funcs_281(nox_window* w, void* f1, void* f2, void* f3) {
 	nox_window_set_all_funcs(w, f1, f2, f3);
 }
@@ -370,7 +367,7 @@ func sub_479520(a1 C.int) {
 	v1 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k1)), nil, nil, 1346)
 	free1()
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1097352))
-	C.nox_go_swprintf_int_281(dst, v1, a1)
+	nox_go_swprintf_int_281(dst, v1, a1)
 	k2, free2 := alloc.CString("ShopInformationTitle")
 	v2 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k2)), nil, nil, 1350)
 	free2()
@@ -774,4 +771,8 @@ func nox_thing_plasma_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	}
 	sub_4BA230(C.int(v26), C.int(v9), C.int(y1), C.int(v10), C.int(v11))
 	return 1
+}
+
+func nox_go_swprintf_int_281(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
 }

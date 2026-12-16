@@ -65,15 +65,6 @@ extern unsigned int dword_5d4594_2650652;
 static int nox_go_window_call_94_280(int w, int a1, int a2, int a3) {
 	return nox_window_call_field_94(w, a1, a2, a3);
 }
-static int nox_go_sprintf_oem_280(char* dst, const wchar2_t* src) {
-	return nox_sprintf(dst, "%S", src);
-}
-static void nox_go_sprintf_bind_280(char* dst, const char* a, const char* b) {
-	nox_sprintf(dst, "%s = %s", a, b);
-}
-static void nox_go_swprintf_presskey_280(wchar2_t* dst, const wchar2_t* a, const wchar2_t* b) {
-	nox_swprintf(dst, L"%s\n'%s'", a, b);
-}
 static nox_window* nox_go_new_wnd_280(const char* name, void* fn) {
 	return nox_new_window_from_file((char*)name, fn);
 }
@@ -114,7 +105,7 @@ func wr280F32(p, off uintptr, v float32) { *(*float32)(unsafe.Pointer(p + off)) 
 
 //export nox_CharToOemW
 func nox_CharToOemW(pSrc *C.wchar2_t, pDst *C.char) C.int {
-	return C.nox_go_sprintf_oem_280(pDst, pSrc)
+	return nox_go_sprintf_oem_280(pDst, pSrc)
 }
 
 //export playerInfoStructParser_0
@@ -640,11 +631,11 @@ func sub_4C3620() *C.char {
 		v6 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_280(w48, 16406, C.int(i), 0)))))
 		v7 := C.nox_xxx_keybind_nameByTitle_42E960(v6)
 		if v7 != nil {
-			C.nox_go_sprintf_bind_280((*C.char)(v12), v7, v3)
+			nox_go_sprintf_bind_280((*C.char)(v12), v7, v3)
 			C.nox_client_parseConfigHotkeysLine_42CF50((*C.char)(v12))
 		}
 		if v5 != nil {
-			C.nox_go_sprintf_bind_280((*C.char)(v12), v5, v3)
+			nox_go_sprintf_bind_280((*C.char)(v12), v5, v3)
 			C.nox_client_parseConfigHotkeysLine_42CF50((*C.char)(v12))
 		}
 	}
@@ -657,7 +648,7 @@ func sub_4C3620() *C.char {
 	free2()
 	res := C.nox_xxx_keybind_nameByTitle_42E960(v10)
 	if res != nil {
-		C.nox_go_sprintf_bind_280((*C.char)(v12), res, v9)
+		nox_go_sprintf_bind_280((*C.char)(v12), res, v9)
 		return (*C.char)(unsafe.Pointer(uintptr(uint32(C.nox_client_parseConfigHotkeysLine_42CF50((*C.char)(v12))))))
 	}
 	return res
@@ -749,7 +740,7 @@ func sub_4C3CD0(a1 C.int, a2 C.uint, a3, a4 C.int) C.int {
 				k, freeK := alloc.CString("InputCfg.wnd:PressKey")
 				v6 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 436)
 				freeK()
-				C.nox_go_swprintf_presskey_280((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1321256)), v6, v9)
+				nox_go_swprintf_presskey_280((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1321256)), v6, v9)
 				w32 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1321232)))
 				C.nox_xxx_wndShowModalMB_46A8C0(w32)
 				C.nox_xxx_windowFocus_46B500(w32)
@@ -966,4 +957,16 @@ func sub_453C00(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 		C.nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
 		return 0
 	}
+}
+
+func nox_go_sprintf_oem_280(dst *C.char, src *C.wchar2_t) C.int {
+	return C.int(noxSprintfG(unsafe.Pointer(dst), "%S", src))
+}
+
+func nox_go_sprintf_bind_280(dst *C.char, a *C.char, b *C.char) {
+	noxSprintfG(unsafe.Pointer(dst), "%s = %s", a, b)
+}
+
+func nox_go_swprintf_presskey_280(dst *C.wchar2_t, a *C.wchar2_t, b *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s\n'%s'", a, b)
 }

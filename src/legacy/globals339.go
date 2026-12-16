@@ -13,9 +13,6 @@ package legacy
 #include "GAME5_2.h"
 #include "server__script__script.h"
 
-static void g339_swprintf_S(wchar2_t* dst, const char* src) {
-	nox_swprintf(dst, L"%S", src);
-}
 static void g339_fprintf_s(FILE* f, const char* fmt, const char* s) {
 	nox_fs_fprintf(f, fmt, s);
 }
@@ -334,7 +331,7 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 		if v1 == nil {
 			return 1
 		}
-		C.g339_swprintf_S(&v4[0], v1)
+		g339_swprintf_S(&v4[0], v1)
 		if !bool(C.nox_fs_fgets(a1, buf, 1024)) {
 			return 1
 		}
@@ -362,7 +359,7 @@ func sub_4E4390(a1 *C.FILE) C.int {
 		if v1 == nil {
 			break
 		}
-		C.g339_swprintf_S(&v3[0], v1)
+		g339_swprintf_S(&v3[0], v1)
 		sub_4168A0(&v3[0])
 	}
 	return 1
@@ -457,4 +454,8 @@ func nox_xxx_setUnitBuffFlags_4E48F0(a1, a2 C.int) *C.int {
 	}
 	v6 := sub_4E4C90((*nox_object_t)(p1), 0x80)
 	return sub_4E4500((*C.nox_object_t)(p1), 0x800000, 128, C.int(v6))
+}
+
+func g339_swprintf_S(dst *C.wchar2_t, src *C.char) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S", src)
 }

@@ -37,12 +37,6 @@ extern uint32_t dword_8531A0_2576;
 extern uint32_t nox_server_sanctuaryHelp_54276;
 extern unsigned int nox_player_netCode_85319C;
 
-static int g304b_swprintf0(wchar2_t* dst, const wchar2_t* fmt) {
-	return nox_swprintf(dst, fmt);
-}
-static int g304b_swprintf1(wchar2_t* dst, const wchar2_t* fmt, void* a1) {
-	return nox_swprintf(dst, fmt, a1);
-}
 static void g304b_console_print(int col, const wchar2_t* s) {
 	nox_gui_console_Printf_450C00(col, s);
 }
@@ -580,7 +574,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 						v41 := g304bLoadStr("NameChange", 1470)
 						v401, free401 := alloc.Calloc(256, 2)
 						defer free401()
-						C.g304b_swprintf1((*C.wchar2_t)(v401), v41, v330)
+						g304b_swprintf1((*C.wchar2_t)(v401), v41, v330)
 						C.nox_xxx_printCentered_445490((*C.wchar2_t)(v401))
 						C.dword_5d4594_1200832 = 0
 					}
@@ -727,7 +721,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				stU16(v386, nchars*2, 0)
 				if ldU8(dp, 17) != 0 {
 					v271 := C.nox_server_teamTitle_418C20(C.int(ldU8(dp, 16)))
-					C.g304b_swprintf0((*C.wchar2_t)(v386), v271)
+					g304b_swprintf0((*C.wchar2_t)(v386), v271)
 				}
 				v272 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU32(dp, 2)))
 				if v272 == nil {
@@ -867,4 +861,12 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return -1, true
 	}
 	return 0, false
+}
+
+func g304b_swprintf0(dst *C.wchar2_t, fmt *C.wchar2_t) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt)))
+}
+
+func g304b_swprintf1(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
 }

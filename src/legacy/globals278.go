@@ -71,21 +71,6 @@ static int nox_go_window_call_94_278(int w, int a1, int a2, int a3) {
 static void nox_go_wndSetDrawFn_278(void* w, void* fn) {
 	nox_xxx_wndSetDrawFn_46B340((int)w, (int (*)(uint32_t*, int))fn);
 }
-static int nox_go_sprintf_278_ss(char* dst, const char* s1, const char* s2) {
-	return nox_sprintf(dst, "%s = %s", s1, s2);
-}
-static int nox_go_swprintf_278_S(wchar2_t* dst, const char* s) {
-	return nox_swprintf(dst, L"%S", s);
-}
-static int nox_go_swprintf_278_xy(wchar2_t* dst, int x, int y) {
-	return nox_swprintf(dst, L"X:%d\tY:%d", x, y);
-}
-static int nox_go_swprintf_278_iv(wchar2_t* dst, const wchar2_t* fmt, int a1, void* a2) {
-	return nox_swprintf(dst, fmt, a1, a2);
-}
-static int nox_go_swprintf_278_presskey(wchar2_t* dst, const wchar2_t* s1, int s2) {
-	return nox_swprintf(dst, L"%s\n'%s'", s1, s2);
-}
 static int nox_go_netSendLineMessage_278_p(int a1, wchar2_t* fmt, void* p) {
 	return nox_xxx_netSendLineMessage_4D9EB0(a1, fmt, p);
 }
@@ -398,21 +383,21 @@ func sub_436F50() C.int {
 	nox_xxx_drawSetTextColor_434390(int(C.nox_color_white_2523948))
 	v4 := nox_server_currentMapGetFilename_409B30()
 	buf := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 811120))
-	C.nox_go_swprintf_278_S(buf, v4)
+	nox_go_swprintf_278_S(buf, v4)
 	nox_xxx_drawString_43F6E0(nil, buf, v2, v3)
 	drAddr := *memmap.PtrUint32(0x852978, 8)
 	result := C.int(drAddr)
 	v6 := v0 + v3
 	if drAddr != 0 && C.dword_8531A0_2576 != 0 {
 		drPtr := intPtr(C.int(drAddr))
-		C.nox_go_swprintf_278_xy(buf, C.int(ldU32(drPtr, 12)), C.int(ldU32(drPtr, 16)))
+		nox_go_swprintf_278_xy(buf, C.int(ldU32(drPtr, 12)), C.int(ldU32(drPtr, 16)))
 		nox_xxx_drawString_43F6E0(nil, buf, v2, v6)
 		pInfo := intPtr(C.int(C.dword_8531A0_2576))
 		clsKey := (*C.char)(ldPtr(memmap.PtrOff(0x587000, 29456+4*uintptr(ldU8(pInfo, 2251))), 0))
 		v9 := nox_strman_loadString_40F1D0(clsKey, nil, internCStr("C:\\NoxPost\\src\\client\\System\\client.c"), 1357)
 		v8 := C.int(int8(ldU8(pInfo, 3684)))
 		v7 := nox_strman_loadString_40F1D0(internCStr("PlayerInfo"), nil, internCStr("C:\\NoxPost\\src\\client\\System\\client.c"), 1355)
-		C.nox_go_swprintf_278_iv(buf, v7, v8, unsafe.Pointer(v9))
+		nox_go_swprintf_278_iv(buf, v7, v8, unsafe.Pointer(v9))
 		result = C.int(nox_xxx_drawString_43F6E0(nil, buf, v2, v0+v6))
 	}
 	return result
@@ -438,11 +423,11 @@ func sub_4CBD30() *C.char {
 		v6 := (*C.wchar2_t)(intPtr(C.nox_go_window_call_94_278(w28, 16406, C.int(i), 0)))
 		v7 := nox_xxx_keybind_nameByTitle_42E960(v6)
 		if v7 != nil {
-			C.nox_go_sprintf_278_ss(v12, v7, v3)
+			nox_go_sprintf_278_ss(v12, v7, v3)
 			nox_client_parseConfigHotkeysLine_42CF50(v12)
 		}
 		if v5 != nil {
-			C.nox_go_sprintf_278_ss(v12, v5, v3)
+			nox_go_sprintf_278_ss(v12, v5, v3)
 			nox_client_parseConfigHotkeysLine_42CF50(v12)
 		}
 	}
@@ -451,7 +436,7 @@ func sub_4CBD30() *C.char {
 	v10 := nox_strman_loadString_40F1D0(internCStr("keybind:Esc"), nil, internCStr("C:\\NoxPost\\src\\Client\\shell\\InputCfg\\inputcfg.c"), 193)
 	res := nox_xxx_keybind_nameByTitle_42E960(v10)
 	if res != nil {
-		C.nox_go_sprintf_278_ss(v12, res, v9)
+		nox_go_sprintf_278_ss(v12, res, v9)
 		res = (*C.char)(intPtr(C.int(nox_client_parseConfigHotkeysLine_42CF50(v12))))
 	}
 	return res
@@ -477,7 +462,7 @@ func sub_4CBF60(a1 C.int, a2 C.uint, a3 C.int, a4 C.int) C.int {
 				C.dword_5d4594_1522632 = C.uint32_t(a3)
 				v9 := C.nox_go_window_call_94_278(w20, 16406, C.int(ldU32(v5, 48)), 0)
 				v6 := nox_strman_loadString_40F1D0(internCStr("InputCfg.wnd:PressKey"), nil, internCStr("C:\\NoxPost\\src\\Client\\shell\\InputCfg\\inputcfg.c"), 424)
-				C.nox_go_swprintf_278_presskey((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1522636)), v6, v9)
+				nox_go_swprintf_278_presskey((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1522636)), v6, v9)
 				w12 := (*nox_window)(intPtr(C.int(C.dword_5d4594_1522612)))
 				nox_xxx_wndShowModalMB_46A8C0(w12)
 				nox_xxx_windowFocus_46B500(w12)
@@ -1113,4 +1098,24 @@ func nox_things_animate_state_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 	obj.draw_func = (*[0]byte)(C.nox_go_ptr_anim_state_draw_278())
 	obj.field_5c = drawCbData
 	return true
+}
+
+func nox_go_sprintf_278_ss(dst *C.char, s1 *C.char, s2 *C.char) C.int {
+	return C.int(noxSprintfG(unsafe.Pointer(dst), "%s = %s", s1, s2))
+}
+
+func nox_go_swprintf_278_S(dst *C.wchar2_t, s *C.char) C.int {
+	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%S", s))
+}
+
+func nox_go_swprintf_278_xy(dst *C.wchar2_t, x C.int, y C.int) C.int {
+	return C.int(noxSwprintfG(unsafe.Pointer(dst), "X:%d\tY:%d", x, y))
+}
+
+func nox_go_swprintf_278_iv(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int, a2 unsafe.Pointer) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2))
+}
+
+func nox_go_swprintf_278_presskey(dst *C.wchar2_t, s1 *C.wchar2_t, s2 C.int) C.int {
+	return C.int(noxSwprintfG(unsafe.Pointer(dst), "%s\n'%s'", s1, s2))
 }

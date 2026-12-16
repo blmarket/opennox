@@ -62,24 +62,6 @@ extern nox_window* dword_5d4594_1090048;
 static int nox_go_netSendLineMsg_285(int pl, wchar2_t* msg) {
 	return nox_xxx_netSendLineMessage_4D9EB0((nox_object_t*)(uintptr_t)pl, msg);
 }
-static void nox_go_swprintf_fmt_ptr_285(wchar2_t* dst, const wchar2_t* fmt, uint32_t arg) {
-	nox_swprintf(dst, fmt, arg);
-}
-static void nox_go_swprintf_fmt_int_285(wchar2_t* dst, const wchar2_t* fmt, int a) {
-	nox_swprintf(dst, fmt, a);
-}
-static void nox_go_swprintf_fmt_2int_285(wchar2_t* dst, const wchar2_t* fmt, int a, int b) {
-	nox_swprintf(dst, fmt, a, b);
-}
-static void nox_go_swprintf_lt_s_285(wchar2_t* dst, const wchar2_t* s) {
-	nox_swprintf(dst, L"<%s", s);
-}
-static void nox_go_swprintf_s_d_285(wchar2_t* dst, const wchar2_t* s, int a) {
-	nox_swprintf(dst, L"%s %d", s, a);
-}
-static void nox_go_swprintf_s_d_d_285(wchar2_t* dst, const wchar2_t* s, int a, int b) {
-	nox_swprintf(dst, L"%s %d / %d", s, a, b);
-}
 static void nox_go_call_pickup_285(uint32_t fn, int a1, uint32_t* a2, int a3, int a4) {
 	((void (*)(int, uint32_t*, int, int))(uintptr_t)fn)(a1, a2, a3, a4);
 }
@@ -632,7 +614,7 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 C.int) *C.nox_trade_session_t {
 				defer freeV14()
 				v13 := rd285U32(v7, 276) + 4704
 				v8 := loadStr285("OtherAlreadyTrading", `C:\NoxPost\src\Server\System\Trade.c`, 1878)
-				C.nox_go_swprintf_fmt_ptr_285((*C.wchar2_t)(v14), v8, C.uint32_t(v13))
+				nox_go_swprintf_fmt_ptr_285((*C.wchar2_t)(v14), v8, C.uint32_t(v13))
 				C.nox_go_netSendLineMsg_285(a1, (*C.wchar2_t)(v14))
 			}
 			return nil
@@ -1361,12 +1343,12 @@ func sub_46F080(a1, a2 C.int) C.int {
 				if C.dword_5d4594_1090120 == 1 {
 					v28 := C.nox_gui_getQuestStage_450B10()
 					v23 := loadStr285("Noxworld.c:Stage", `C:\NoxPost\src\client\Gui\guirank.c`, 1499)
-					C.nox_go_swprintf_s_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v23, v28)
+					nox_go_swprintf_s_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v23, v28)
 				} else {
 					v29 := C.int(*memmap.PtrUint8(0x5D4594, 1090118))
 					v27 := C.int(uint8(C.sub_46FEE0()))
 					v24 := loadStr285("yourrank", `C:\NoxPost\src\client\Gui\guirank.c`, 1501)
-					C.nox_go_swprintf_s_d_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v24, v27, v29)
+					nox_go_swprintf_s_d_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v24, v27, v29)
 				}
 			}
 		case 3:
@@ -1380,7 +1362,7 @@ func sub_46F080(a1, a2 C.int) C.int {
 				!bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 				v30 := C.int(*memmap.PtrUint8(0x5D4594, 1090116))
 				v26 := loadStr285("yourteamrank", `C:\NoxPost\src\client\Gui\guirank.c`, 1525)
-				C.nox_go_swprintf_s_d_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v26, v25, v30)
+				nox_go_swprintf_s_d_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v26, v25, v30)
 			}
 		default:
 			v22 = (*C.wchar2_t)(unsafe.Pointer(a2p))
@@ -1409,22 +1391,22 @@ func sub_46FB50(a1 C.int, a2 *C.uint8_t) *C.wchar2_t {
 	switch a1 {
 	case 4:
 		v2 := loadStr285("Ball", `C:\NoxPost\src\client\Gui\guirank.c`, 244)
-		C.nox_go_swprintf_lt_s_285(dst, v2)
+		nox_go_swprintf_lt_s_285(dst, v2)
 		*a2 = 4
 		return dst
 	case 1:
 		v4 := loadStr285("King", `C:\NoxPost\src\client\Gui\guirank.c`, 250)
-		C.nox_go_swprintf_lt_s_285(dst, v4)
+		nox_go_swprintf_lt_s_285(dst, v4)
 		*a2 = 4
 		return dst
 	case 2:
 		v5 := loadStr285("Flag", `C:\NoxPost\src\client\Gui\guirank.c`, 256)
-		C.nox_go_swprintf_lt_s_285(dst, v5)
+		nox_go_swprintf_lt_s_285(dst, v5)
 		*a2 = 7
 		return dst
 	case 3:
 		v6 := loadStr285("Flag", `C:\NoxPost\src\client\Gui\guirank.c`, 262)
-		C.nox_go_swprintf_lt_s_285(dst, v6)
+		nox_go_swprintf_lt_s_285(dst, v6)
 		*a2 = 13
 		return dst
 	default:
@@ -1452,7 +1434,7 @@ func sub_46FC50() C.char {
 			v7 := (v3 % 60000) / 1000
 			v6 := v3 / 60000
 			v4 := loadStr285("TimeRemaining", `C:\NoxPost\src\client\Gui\guirank.c`, 352)
-			C.nox_go_swprintf_fmt_2int_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084068)), v4, C.int(v6), C.int(v7))
+			nox_go_swprintf_fmt_2int_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084068)), v4, C.int(v6), C.int(v7))
 			v2 = C.nox_go_window_call_94_285(C.int(C.dword_5d4594_1090108), 16385, C.int(uintptr(memmap.PtrOff(0x5D4594, 1084068))), 0)
 		}
 	} else {
@@ -1486,6 +1468,30 @@ func sub_46FD80() C.int {
 		v2 = int32(rd285U16(uintptr(unsafe.Pointer(C.nox_xxx_cliGamedataGet_416590(0))), 27*2))
 	}
 	v3 := loadStr285("LessonLimit", `C:\NoxPost\src\client\Gui\guirank.c`, 390)
-	C.nox_go_swprintf_fmt_int_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1083972)), v3, C.int(v2))
+	nox_go_swprintf_fmt_int_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1083972)), v3, C.int(v2))
 	return C.nox_go_window_call_94_285(C.int(C.dword_5d4594_1090112), 16385, C.int(uintptr(memmap.PtrOff(0x5D4594, 1083972))), 0)
+}
+
+func nox_go_swprintf_fmt_ptr_285(dst *C.wchar2_t, fmt *C.wchar2_t, arg C.uint32_t) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), arg)
+}
+
+func nox_go_swprintf_fmt_int_285(dst *C.wchar2_t, fmt *C.wchar2_t, a C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a)
+}
+
+func nox_go_swprintf_fmt_2int_285(dst *C.wchar2_t, fmt *C.wchar2_t, a C.int, b C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a, b)
+}
+
+func nox_go_swprintf_lt_s_285(dst *C.wchar2_t, s *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "<%s", s)
+}
+
+func nox_go_swprintf_s_d_285(dst *C.wchar2_t, s *C.wchar2_t, a C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s %d", s, a)
+}
+
+func nox_go_swprintf_s_d_d_285(dst *C.wchar2_t, s *C.wchar2_t, a C.int, b C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s %d / %d", s, a, b)
 }

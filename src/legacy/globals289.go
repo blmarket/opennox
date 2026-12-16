@@ -61,27 +61,6 @@ extern uint32_t nox_color_orange_2614256;
 
 extern nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX];
 
-static void c289_swprintf0(wchar2_t* dst, wchar2_t* fmt) {
-	nox_swprintf(dst, fmt);
-}
-static void c289_swprintf1i(wchar2_t* dst, wchar2_t* fmt, int a1) {
-	nox_swprintf(dst, fmt, a1);
-}
-static void c289_swprintf2i(wchar2_t* dst, wchar2_t* fmt, int a1, int a2) {
-	nox_swprintf(dst, fmt, a1, a2);
-}
-static void c289_swprintf1d(wchar2_t* dst, wchar2_t* fmt, double a1) {
-	nox_swprintf(dst, fmt, a1);
-}
-static void c289_swprintf_sp(wchar2_t* dst, wchar2_t* s) {
-	nox_swprintf(dst, L"%s ", s);
-}
-static void c289_swprintf_d(wchar2_t* dst, int v) {
-	nox_swprintf(dst, L"%d", v);
-}
-static void c289_sprintf_exp(char* dst, const char* cls, int lvl) {
-	nox_sprintf(dst, "experience:%s%d", cls, lvl);
-}
 */
 import "C"
 import (
@@ -385,7 +364,7 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 
 	v7 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyItem"), nil, internCStr(guiinvFile289), 2545)
 	dst1063124 := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1063124))
-	C.c289_swprintf_sp(dst1063124, v7)
+	c289_swprintf_sp(dst1063124, v7)
 	v8 := C.nox_xxx_clientAskInfoMb_4BF050((*C.nox_drawable)(unsafe.Pointer(uintptr(C.dword_5d4594_1063116))))
 	C.nox_wcsncpy(v75, v8, 256)
 	if C.nox_wcscmp(v75, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1063652))) == 0 {
@@ -403,7 +382,7 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 			var v71, v68 C.float
 			C.sub_4633B0(C.int(pItem), &v71, &v68)
 			v11 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurability"), nil, internCStr(guiinvFile289), 2575)
-			C.c289_swprintf2i(v75, v11, C.int(v71), C.int(v68))
+			c289_swprintf2i(v75, v11, C.int(v71), C.int(v68))
 		} else {
 			v12 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurabilityIndestructable"), nil, internCStr(guiinvFile289), 2583)
 			C.nox_wcsncpy(v75, v12, 256)
@@ -412,26 +391,26 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 		switch C.sub_57B190(C.ushort(*(*uint16)(unsafe.Pointer(pItem + 292))), C.ushort(*(*uint16)(unsafe.Pointer(pItem + 294)))) {
 		case 0:
 			v13 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurabilityNoDamage"), nil, internCStr(guiinvFile289), 2595)
-			C.c289_swprintf0(v75, v13)
+			c289_swprintf0(v75, v13)
 		case 1:
 			v52 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurabilitySlight"), nil, internCStr(guiinvFile289), 2599)
-			C.c289_swprintf0(v75, v52)
+			c289_swprintf0(v75, v52)
 		case 2:
 			v53 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurabilityModerate"), nil, internCStr(guiinvFile289), 2603)
-			C.c289_swprintf0(v75, v53)
+			c289_swprintf0(v75, v53)
 		case 3:
 			v13 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurabilitySevere"), nil, internCStr(guiinvFile289), 2607)
-			C.c289_swprintf0(v75, v13)
+			c289_swprintf0(v75, v13)
 		case 4:
 			v51 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyDurabilityIndestructable"), nil, internCStr(guiinvFile289), 2591)
-			C.c289_swprintf0(v75, v51)
+			c289_swprintf0(v75, v51)
 		}
 	}
 	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063656))), -1, nil, 0)
 	v64 := C.int(*(*uint8)(unsafe.Pointer(pItem + 298)))
 	v14 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyWeight"), nil, internCStr(guiinvFile289), 2620)
-	C.c289_swprintf1i(v75, v14, v64)
+	c289_swprintf1i(v75, v14, v64)
 	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 	C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063660))), -1, nil, 0)
 
@@ -448,10 +427,10 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 		v20 := C.nox_float2int(C.float(v65))
 		if (*(*uint8)(unsafe.Pointer(v15 + 116)) & 2) != 0 {
 			v21 := C.nox_strman_loadString_40F1D0(internCStr("ArmorValueLabelNA"), nil, internCStr(guiinvFile289), 2647)
-			C.c289_swprintf0(v75, v21)
+			c289_swprintf0(v75, v21)
 		} else {
 			v22 := C.nox_strman_loadString_40F1D0(internCStr("ArmorValueLabel"), nil, internCStr(guiinvFile289), 2649)
-			C.c289_swprintf1i(v75, v22, v20)
+			c289_swprintf1i(v75, v22, v20)
 		}
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(memmap.PtrOff(0x5D4594, 1063664))), -1, nil, 0)
@@ -507,36 +486,36 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 		v33 := *(*uint32)(unsafe.Pointer(uintptr(C.dword_5d4594_1063116) + 116))
 		if (v33 & 0xC) != 0 {
 			v34 := C.nox_strman_loadString_40F1D0(internCStr("WeaponDamageLabelNA"), nil, internCStr(guiinvFile289), 2770)
-			C.c289_swprintf0(v75, v34)
+			c289_swprintf0(v75, v34)
 		} else if (v33&2) == 0 || v2 != 0 {
 			v55 := C.nox_strman_loadString_40F1D0(internCStr("WeaponDamageLabel"), nil, internCStr(guiinvFile289), 2776)
-			C.c289_swprintf1d(v75, v55, C.double(v70))
+			c289_swprintf1d(v75, v55, C.double(v70))
 		} else {
 			v54 := C.nox_strman_loadString_40F1D0(internCStr("WeaponDamageLabelUnknownPlus"), nil, internCStr(guiinvFile289), 2773)
-			C.c289_swprintf1d(v75, v54, C.double(v70))
+			c289_swprintf1d(v75, v54, C.double(v70))
 		}
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
 		v35 := C.nox_strman_loadString_40F1D0(internCStr("BaseDamageLabel"), nil, internCStr(guiinvFile289), 2785)
-		C.c289_swprintf1d(v76, v35, C.double(v68))
+		c289_swprintf1d(v76, v35, C.double(v68))
 		C.nox_wcscat(v75, v76)
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
 		v36 := C.nox_strman_loadString_40F1D0(internCStr("StrengthDamageLabel"), nil, internCStr(guiinvFile289), 2792)
-		C.c289_swprintf1d(v76, v36, C.double(v69))
+		c289_swprintf1d(v76, v36, C.double(v69))
 		C.nox_wcscat(v75, v76)
 		C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		if v72 > 0.0 {
 			alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
 			v37 := C.nox_strman_loadString_40F1D0(internCStr("FireDamageLabel"), nil, internCStr(guiinvFile289), 2801)
-			C.c289_swprintf1d(v76, v37, C.double(v72))
+			c289_swprintf1d(v76, v37, C.double(v72))
 			C.nox_wcscat(v75, v76)
 			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		}
 		if v71 > 0.0 {
 			alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
 			v38 := C.nox_strman_loadString_40F1D0(internCStr("ElectricalDamageLabel"), nil, internCStr(guiinvFile289), 2811)
-			C.c289_swprintf1d(v76, v38, C.double(v71))
+			c289_swprintf1d(v76, v38, C.double(v71))
 			C.nox_wcscat(v75, v76)
 			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		}
@@ -560,11 +539,11 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 				var v46 int
 				if v44 != 0 && *(*uintptr)(unsafe.Pointer(v44 + 16)) != 0 {
 					v45 := C.nox_strman_loadString_40F1D0(internCStr("IdentifySpecialAttributes"), nil, internCStr(guiinvFile289), 2851)
-					C.c289_swprintf0(v75, v45)
+					c289_swprintf0(v75, v45)
 					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 					v46 = 0
 					alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
-					C.c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43+8)) + 16)))
+					c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43+8)) + 16)))
 					C.nox_wcscat(v75, v76)
 					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 					v15 = uintptr(C.dword_5d4594_1063116)
@@ -575,13 +554,13 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 				if v47 != 0 && *(*uintptr)(unsafe.Pointer(v47 + 16)) != 0 {
 					if v46 == 1 {
 						v48 := C.nox_strman_loadString_40F1D0(internCStr("IdentifySpecialAttributes"), nil, internCStr(guiinvFile289), 2868)
-						C.c289_swprintf0(v75, v48)
+						c289_swprintf0(v75, v48)
 						C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 						v73 = 0
 						v46 = 0
 					}
 					alloc.StrCopy16(unsafe.Slice((*uint16)(v75Buf), 256), "  ")
-					C.c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43+12)) + 16)))
+					c289_swprintf0(v76, *(**C.wchar2_t)(unsafe.Pointer(*(*uintptr)(unsafe.Pointer(v43+12)) + 16)))
 					C.nox_wcscat(v75, v76)
 					C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 					v15 = uintptr(C.dword_5d4594_1063116)
@@ -592,10 +571,10 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 			}
 		} else {
 			v41 := C.nox_strman_loadString_40F1D0(internCStr("IdentifySpecialAttributes"), nil, internCStr(guiinvFile289), 2835)
-			C.c289_swprintf0(v75, v41)
+			c289_swprintf0(v75, v41)
 			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 			v42 := C.nox_strman_loadString_40F1D0(internCStr("IdentifyUnknown"), nil, internCStr(guiinvFile289), 2837)
-			C.c289_swprintf0(v75, v42)
+			c289_swprintf0(v75, v42)
 			C.nox_window_call_field_94_fnc(v10, 16397, C.int(uintptr(v75Buf)), -1, nil, 0)
 		}
 		v15 = uintptr(C.dword_5d4594_1063116)
@@ -642,14 +621,14 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	v11 := v9 + 2*v1 + 3
 	v52 := C.int(*(*int8)(unsafe.Pointer(v4 + 3684)))
 	v12 := C.nox_strman_loadString_40F1D0(internCStr("StatsLevel"), nil, internCStr(guiinvFile289), 1878)
-	C.c289_swprintf1i(v77, v12, v52)
+	c289_swprintf1i(v77, v12, v52)
 	C.nox_xxx_drawStringWrap_43FAF0(nil, v77, C.int(v10), C.int(v11), 200, 0)
 	v13 := v11 + v1 + 1
 	if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
 		v53 := C.int(int64(C.nox_xxx_gamedataGetFloatTable_419D70(internCStr("XPTable"), C.int(int(*(*int8)(unsafe.Pointer(v4 + 3684)))+1))))
 		v41 := C.int(memmap.Uint32(0x5D4594, 1062544))
 		v14 := C.nox_strman_loadString_40F1D0(internCStr("StatsEXP"), nil, internCStr(guiinvFile289), 1886)
-		C.c289_swprintf2i(v77, v14, v41, v53)
+		c289_swprintf2i(v77, v14, v41, v53)
 		C.nox_xxx_drawStringWrap_43FAF0(nil, v77, C.int(v10), C.int(v13), 200, 0)
 	}
 	v15 := 2*v1 + 2 + v13
@@ -670,11 +649,11 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	v56 := C.nox_float2int(C.float(v70[0]))
 	v42 := C.int(*(*uint32)(unsafe.Pointer(v4 + 2247)))
 	v17 := C.nox_strman_loadString_40F1D0(internCStr("MinMaxFormat"), nil, internCStr(guiinvFile289), 1914)
-	C.c289_swprintf2i(v77, v17, v42, v56)
+	c289_swprintf2i(v77, v17, v42, v56)
 	C.nox_xxx_drawGetStringSize_43F840(fontSmall, v77, &v67, nil, 0)
 	C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10-int(v67)+193), C.int(v15+v73), 200, 0)
 	v18 := C.sub_470CC0()
-	C.c289_swprintf_d(v77, v18)
+	c289_swprintf_d(v77, v18)
 	C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10+45), C.int(v15+v73), 200, 0)
 
 	v19 := v15 + v1 + 1
@@ -696,11 +675,11 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 		v59 := C.nox_float2int(C.float(v70[1]))
 		v43 := C.int(*(*uint32)(unsafe.Pointer(v4 + 2243)))
 		v21 := C.nox_strman_loadString_40F1D0(internCStr("MinMaxFormat"), nil, internCStr(guiinvFile289), 1952)
-		C.c289_swprintf2i(v77, v21, v43, v59)
+		c289_swprintf2i(v77, v21, v43, v59)
 		C.nox_xxx_drawGetStringSize_43F840(fontSmall, v77, &v67, nil, 0)
 		C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10-int(v67)+193), C.int(v19+v73), 200, 0)
 		v22 := C.nox_xxx_cliGetMana_470DD0()
-		C.c289_swprintf_d(v77, v22)
+		c289_swprintf_d(v77, v22)
 		C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10+45), C.int(v19+v73), 200, 0)
 		v19 += v1 + 1
 	}
@@ -717,10 +696,10 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	v61 := C.nox_float2int(C.float(v70[3]))
 	v44 := C.int(*(*uint32)(unsafe.Pointer(v4 + 2239)))
 	v24 := C.nox_strman_loadString_40F1D0(internCStr("MinMaxFormat"), nil, internCStr(guiinvFile289), 1982)
-	C.c289_swprintf2i(v77, v24, v44, v61)
+	c289_swprintf2i(v77, v24, v44, v61)
 	C.nox_xxx_drawGetStringSize_43F840(fontSmall, v77, &v67, nil, 0)
 	C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10-int(v67)+193), C.int(v19+v73), 200, 0)
-	C.c289_swprintf_d(v77, C.int(*(*uint32)(unsafe.Pointer(v4 + 2239))))
+	c289_swprintf_d(v77, C.int(*(*uint32)(unsafe.Pointer(v4 + 2239))))
 	C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10+45), C.int(v19+v73), 200, 0)
 
 	v25 := v19 + v1 + 1
@@ -764,14 +743,14 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	v47 := float32(float64(*(*int32)(unsafe.Pointer(v4+2235)))*100.0/float64(v71[2]) + float64(v68f) + 0.5)
 	v48 := C.nox_float2int(C.float(v47))
 	v28 := C.nox_strman_loadString_40F1D0(internCStr("MinMaxFormat"), nil, internCStr(guiinvFile289), 2045)
-	C.c289_swprintf2i(v77, v28, v48, v64)
+	c289_swprintf2i(v77, v28, v48, v64)
 	var v76 C.int
 	C.nox_xxx_drawGetStringSize_43F840(fontSmall, v77, &v76, nil, 0)
 	C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10-int(v76)+193), C.int(v25+v73), 200, 0)
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 	v65 := float32(float64(*(*int32)(unsafe.Pointer(v4+2235)))*100.0/float64(v71[2]) + float64(v68f) + 0.5)
 	v29 := C.nox_float2int(C.float(v65))
-	C.c289_swprintf_d(v77, v29)
+	c289_swprintf_d(v77, v29)
 	C.nox_xxx_drawStringWrap_43FAF0(fontSmall, v77, C.int(v10+45), C.int(v25+v73), 200, 0)
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 
@@ -788,7 +767,7 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	v49 := float32(float64(memmap.Float32(0x5D4594, 1062548))*1000.0 + 0.5)
 	v50 := C.nox_float2int(C.float(v49))
 	v32 := C.nox_strman_loadString_40F1D0(internCStr("MinMaxFormat"), nil, internCStr(guiinvFile289), 2076)
-	C.c289_swprintf2i(v77, v32, v50, 1000)
+	c289_swprintf2i(v77, v32, v50, 1000)
 	C.nox_xxx_drawStringWrap_43FAF0(nil, v77, C.int(int(v75)+v10+5), C.int(v30), 0, 0)
 
 	v74 := v30 + v1 + 1
@@ -812,7 +791,7 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	C.nox_xxx_drawSetTextColor_434390(v72)
 	v66 := C.int(*(*uint16)(unsafe.Pointer(v4 + 3652)))
 	v38 := C.nox_strman_loadString_40F1D0(internCStr("MinMaxFormat"), nil, internCStr(guiinvFile289), 2107)
-	C.c289_swprintf2i(v77, v38, C.int(itemsWeight), v66)
+	c289_swprintf2i(v77, v38, C.int(itemsWeight), v66)
 	C.nox_xxx_drawStringWrap_43FAF0(nil, v77, C.int(int(v75)+v10+5), C.int(v74), 0, 0)
 }
 
@@ -1378,12 +1357,12 @@ func nox_xxx_inventoryNameSignInit_4671E0() C.int {
 	if v1 != 0 {
 		v5Buf, freeV5 := alloc.Malloc(100)
 		clsName := *(**C.char)(memmap.PtrOff(0x587000, uintptr(29456+4*uint32(*(*uint8)(unsafe.Pointer(v1+2251))))))
-		C.c289_sprintf_exp((*C.char)(v5Buf), clsName, result)
+		c289_sprintf_exp((*C.char)(v5Buf), clsName, result)
 		v4 := C.nox_strman_loadString_40F1D0((*C.char)(v5Buf), nil, internCStr(guiinvFile289), 4763)
 		freeV5()
 		v3 := C.int(uintptr(C.dword_8531A0_2576) + 4704)
 		v2 := C.nox_strman_loadString_40F1D0(internCStr("ElaborateNameFormat"), nil, internCStr(guiinvFile289), 4761)
-		C.c289_swprintf2i(dst, v2, v3, C.int(uintptr(unsafe.Pointer(v4))))
+		c289_swprintf2i(dst, v2, v3, C.int(uintptr(unsafe.Pointer(v4))))
 		result = C.int(C.nox_wcslen(dst))
 	}
 	return result
@@ -1422,4 +1401,32 @@ func sub_467750(a1 C.int, a2 C.char) C.int {
 	}
 	C.dword_5d4594_1062484 = 0
 	return 0
+}
+
+func c289_swprintf0(dst *C.wchar2_t, fmt *C.wchar2_t) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt))
+}
+
+func c289_swprintf1i(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func c289_swprintf2i(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int, a2 C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2)
+}
+
+func c289_swprintf1d(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.double) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
+}
+
+func c289_swprintf_sp(dst *C.wchar2_t, s *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s ", s)
+}
+
+func c289_swprintf_d(dst *C.wchar2_t, v C.int) {
+	noxSwprintfG(unsafe.Pointer(dst), "%d", v)
+}
+
+func c289_sprintf_exp(dst *C.char, cls *C.char, lvl C.int) {
+	noxSprintfG(unsafe.Pointer(dst), "experience:%s%d", cls, lvl)
 }

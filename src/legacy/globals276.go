@@ -50,9 +50,6 @@ extern int ptr_5D4594_754092_cnt;
 
 int nox_thing_monster_draw(nox_draw_viewport_t* vp, nox_drawable* dr);
 
-static int nox_go_swprintf_276_ptr(wchar2_t* dst, wchar2_t* fmt, void* a1) {
-	return nox_swprintf(dst, fmt, a1);
-}
 static int nox_go_console_printf_276_2w(unsigned char cl, wchar2_t* fmt, wchar2_t* a1, wchar2_t* a2) {
 	return nox_gui_console_Printf_450C00(cl, fmt, a1, a2);
 }
@@ -255,22 +252,22 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 	}
 	if v1 != nil {
 		v2 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeAttacker"), nil, file, 48)
-		C.nox_go_swprintf_276_ptr(v13, v2, unsafe.Add(unsafe.Pointer(v1), 4704))
+		nox_go_swprintf_276_ptr(v13, v2, unsafe.Add(unsafe.Pointer(v1), 4704))
 		if id2 := ldU16(p1, 4); id2 != 0 {
 			if v3 := nox_common_playerInfoGetByID_417040(int(id2)); v3 != nil {
-				C.nox_go_swprintf_276_ptr(v12, internWStr(" + %s"), unsafe.Add(unsafe.Pointer(v3), 4704))
+				nox_go_swprintf_276_ptr(v12, internWStr(" + %s"), unsafe.Add(unsafe.Pointer(v3), 4704))
 				C.nox_wcscat(v13, v12)
 			}
 		}
 	} else {
 		v9 := nox_strman_loadString_40F1D0(internCStr("die.c:AttackerNasty"), nil, file, 65)
 		v4 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeAttacker"), nil, file, 64)
-		C.nox_go_swprintf_276_ptr(v13, v4, unsafe.Pointer(v9))
+		nox_go_swprintf_276_ptr(v13, v4, unsafe.Pointer(v9))
 	}
 	if id3 := ldU16(p1, 6); id3 != 0 {
 		if v5 := nox_common_playerInfoGetByID_417040(int(id3)); v5 != nil {
 			v6 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeVictim"), nil, file, 72)
-			C.nox_go_swprintf_276_ptr(v11, v6, unsafe.Add(unsafe.Pointer(v5), 4704))
+			nox_go_swprintf_276_ptr(v11, v6, unsafe.Add(unsafe.Pointer(v5), 4704))
 		}
 	}
 	return C.nox_go_console_printf_276_2w(C.NOX_CONSOLE_WHITE, (*C.wchar2_t)(memmap.PtrOff(0x587000, 161668)), v11, v13)
@@ -552,7 +549,7 @@ func nox_xxx_itemGetName_4E77E0_obj_util(a1 C.int) *C.wchar2_t {
 		if v4 == nil {
 			v12 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
 			v5 := nox_strman_loadString_40F1D0(internCStr("NoInfo"), nil, file, 983)
-			C.nox_go_swprintf_276_ptr(dst, v5, unsafe.Pointer(v12))
+			nox_go_swprintf_276_ptr(dst, v5, unsafe.Pointer(v12))
 			return dst
 		}
 		C.nox_wcscpy(dst, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1567732)))
@@ -634,4 +631,8 @@ func nox_xxx_abilityRewardServ_4FB9C0_ability(a1, a2, a3 C.int) C.int {
 		}
 	}
 	return 1
+}
+
+func nox_go_swprintf_276_ptr(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
+	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
 }

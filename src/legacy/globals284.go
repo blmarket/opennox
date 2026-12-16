@@ -97,21 +97,6 @@ extern uint32_t dword_5d4594_1316436;
 extern uint32_t dword_5d4594_1316476;
 extern uint32_t dword_5d4594_1316492;
 
-static int nox_go_sprintf_addrport_284(char* dst, const char* addr, unsigned short port) {
-	return nox_sprintf(dst, "%s:%d", addr, port);
-}
-static void nox_go_swprintf_4417E0_284(wchar2_t* dst, const char* s) {
-	nox_swprintf(dst, L"%-20.20S\t\t", s);
-}
-static void nox_go_swprintf_S_284(wchar2_t* dst, const uint8_t* s) {
-	nox_swprintf(dst, L"%S", s);
-}
-static void nox_go_swprintf_s_space_284(wchar2_t* dst, const wchar2_t* s) {
-	nox_swprintf(dst, L"%s ", s);
-}
-static void nox_go_swprintf_fmt_int_284(wchar2_t* dst, const wchar2_t* fmt, int v) {
-	nox_swprintf(dst, fmt, v);
-}
 static int nox_go_window_call_94_284(int w, int a2, int a3, int a4) {
 	return nox_window_call_field_94(w, a2, a3, a4);
 }
@@ -206,7 +191,7 @@ func sub_43BC10(a1 *C.wchar2_t, a2 C.uchar) *C.ushort {
 
 //export nox_sprintAddrPort_43BC80
 func nox_sprintAddrPort_43BC80(addr *C.char, port C.ushort, dst *C.char) C.int {
-	return C.nox_go_sprintf_addrport_284(dst, addr, port)
+	return nox_go_sprintf_addrport_284(dst, addr, port)
 }
 
 //export nox_xxx_gui_43E1A0
@@ -343,7 +328,7 @@ func sub_4417E0(a1 *C.wchar2_t, a2 *C.char) {
 	v3 := uintptr(v4) + uintptr(C.strlen((*C.char)(v4)))
 	wr284U32(v3, 0, *memmap.PtrUint32(0x587000, 103292))
 	wr284U8(v3, 4, v2)
-	C.nox_go_swprintf_4417E0_284((*C.wchar2_t)(v5), (*C.char)(v4))
+	nox_go_swprintf_4417E0_284((*C.wchar2_t)(v5), (*C.char)(v4))
 	C.nox_wcscat(a1, (*C.wchar2_t)(v5))
 }
 
@@ -423,7 +408,7 @@ func nox_xxx_motdAddSomeTextMB_446730(a1 *C.uint8_t) *C.uint8_t {
 	if *a1 != 0 {
 		v2, freeV2 := alloc.Malloc(512)
 		defer freeV2()
-		C.nox_go_swprintf_S_284((*C.wchar2_t)(v2), a1)
+		nox_go_swprintf_S_284((*C.wchar2_t)(v2), a1)
 		r := C.nox_go_window_call_94_284(C.int(C.dword_5d4594_826032), 16397, C.int(uintptr(v2)), -1)
 		result = (*C.uint8_t)(unsafe.Pointer(uintptr(uint32(r))))
 	}
@@ -963,7 +948,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 	} else if C.dword_5d4594_1046868 == 1 {
 		v14 := int32(v67) + 51
 		v15 := loadStr284("Size", `C:\NoxPost\src\Client\Gui\guibook.c`, 978)
-		C.nox_go_swprintf_s_space_284((*C.wchar2_t)(v71), v15)
+		nox_go_swprintf_s_space_284((*C.wchar2_t)(v71), v15)
 		curID := *memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))
 		v16 := int32(C.nox_xxx_guideGetUnitSize_427460(C.int(curID))) - 1
 		var v18, v20 int32
@@ -1058,7 +1043,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		v43 := v41 + int32(v68) + 2
 		v44 := C.nox_xxx_spellManaCost_4249A0(curID, 1)
 		v45 := loadStr284("ManaCost", `C:\NoxPost\src\Client\Gui\guibook.c`, 1115)
-		C.nox_go_swprintf_s_space_284((*C.wchar2_t)(v71), v45)
+		nox_go_swprintf_s_space_284((*C.wchar2_t)(v71), v45)
 		if v44 != 0 {
 			C.nox_itow(v44, (*C.wchar2_t)(wcsBuf), 10)
 			C.nox_wcscat((*C.wchar2_t)(v71), (*C.wchar2_t)(wcsBuf))
@@ -1101,7 +1086,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		}
 		v64 := rd284I32(uintptr(C.dword_5d4594_1047516), 4*uintptr(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932)))+3696)
 		v52 := loadStr284("PowerLevel", `C:\NoxPost\src\Client\Gui\guibook.c`, 1206)
-		C.nox_go_swprintf_fmt_int_284((*C.wchar2_t)(v71), v52, C.int(v64))
+		nox_go_swprintf_fmt_int_284((*C.wchar2_t)(v71), v52, C.int(v64))
 		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(v71), &v65, nil, 0)
 		C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(v71), C.int((108-int32(v65))/2+int32(v66)+24), C.int(v3+v47), 128, 0)
 		v53 := C.nox_xxx_spellDescription_424A30(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))))
@@ -1629,4 +1614,24 @@ func nox_thing_green_bolt_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 		C.nox_xxx_makeLightningParticles_4999D0(C.int(*memmap.PtrInt32(0x5D4594, 1316528)), &v20, &a3)
 	}
 	return 1
+}
+
+func nox_go_sprintf_addrport_284(dst *C.char, addr *C.char, port C.ushort) C.int {
+	return C.int(noxSprintfG(unsafe.Pointer(dst), "%s:%d", addr, port))
+}
+
+func nox_go_swprintf_4417E0_284(dst *C.wchar2_t, s *C.char) {
+	noxSwprintfG(unsafe.Pointer(dst), "%-20.20S\t\t", s)
+}
+
+func nox_go_swprintf_S_284(dst *C.wchar2_t, s *C.uint8_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "%S", s)
+}
+
+func nox_go_swprintf_s_space_284(dst *C.wchar2_t, s *C.wchar2_t) {
+	noxSwprintfG(unsafe.Pointer(dst), "%s ", s)
+}
+
+func nox_go_swprintf_fmt_int_284(dst *C.wchar2_t, fmt *C.wchar2_t, v C.int) {
+	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), v)
 }

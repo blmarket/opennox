@@ -65,17 +65,8 @@ static void g310_call_v5(void* fn, int a, int b, int c, uint32_t d, int e) {
 	((void (*)(int, int, int, uint32_t, int))fn)(a, b, c, d, e);
 }
 
-static void g310_sprintf_1(char* dst, const char* fmt, const char* a) {
-	nox_sprintf(dst, fmt, a);
-}
 
-static void g310_sprintf_1d(char* dst, const char* fmt, const char* a, int b) {
-	nox_sprintf(dst, fmt, a, b);
-}
 
-static void g310_sprintf_2(char* dst, const char* fmt, const char* a, const char* b) {
-	nox_sprintf(dst, fmt, a, b);
-}
 */
 import "C"
 import (
@@ -268,7 +259,7 @@ func nox_client_countSaveFiles_4DC550() C.int {
 	freeSave()
 	C.nox_fs_mkdir(&pathName[0])
 	fmtAuto, freeAuto := alloc.CString("%s\\Save\\AUTOSAVE\\Player.plr")
-	C.g310_sprintf_1(&pathName[0], (*C.char)(unsafe.Pointer(fmtAuto)), C.nox_fs_root())
+	g310_sprintf_1(&pathName[0], (*C.char)(unsafe.Pointer(fmtAuto)), C.nox_fs_root())
 	freeAuto()
 	if C.nox_fs_access(&pathName[0], 0) != -1 {
 		v0 = 1
@@ -276,7 +267,7 @@ func nox_client_countSaveFiles_4DC550() C.int {
 	fmtSlot, freeSlot := alloc.CString("%s\\Save\\SAVE%04d\\Player.plr")
 	defer freeSlot()
 	for v6 := 0; v6 < 13; v6++ {
-		C.g310_sprintf_1d(&pathName[0], (*C.char)(unsafe.Pointer(fmtSlot)), C.nox_fs_root(), v0)
+		g310_sprintf_1d(&pathName[0], (*C.char)(unsafe.Pointer(fmtSlot)), C.nox_fs_root(), v0)
 		if C.nox_fs_access(&pathName[0], 0) != -1 {
 			v0++
 		}
@@ -305,7 +296,7 @@ func nox_client_countPlayerFiles02_4DC630() C.int {
 		fmt2, freeFmt2 := alloc.CString("%s%s")
 		for {
 			if (findData.dwFileAttributes & 0x10) == 0 {
-				C.g310_sprintf_2(&pathName[0], (*C.char)(unsafe.Pointer(fmt2)), &v11[0], &findData.cFileName[0])
+				g310_sprintf_2(&pathName[0], (*C.char)(unsafe.Pointer(fmt2)), &v11[0], &findData.cFileName[0])
 				C.sub_41A000(&pathName[0], (*C.nox_savegame_xxx)(unsafe.Pointer(&v10[0])))
 				if (uint8(v10[0]) & 2) != 0 {
 					v0++
@@ -1072,4 +1063,16 @@ func nox_xxx_damageArmor_4E1500(a1, a2, a3, a4, a5 C.int) C.int {
 		}
 	}
 	return 0
+}
+
+func g310_sprintf_1(dst *C.char, fmt *C.char, a *C.char) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a)
+}
+
+func g310_sprintf_1d(dst *C.char, fmt *C.char, a *C.char, b C.int) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a, b)
+}
+
+func g310_sprintf_2(dst *C.char, fmt *C.char, a *C.char, b *C.char) {
+	noxSprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a, b)
 }
