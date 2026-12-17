@@ -508,53 +508,73 @@ func (s *Server) Nox_xxx_mapReset5028E0() {
 	legacy.EnsureMapPathBuffers()
 }
 
+type mapDblListNode struct {
+	Data unsafe.Pointer  // 0
+	Next *mapDblListNode // 4
+	Prev *mapDblListNode // 8
+}
+
+type mapTileNode struct {
+	_    [16]byte
+	Next *mapTileNode // 16
+}
+
+type mapTileListItem struct {
+	Tile *mapTileNode     // 0
+	_    [12]byte         // 4
+	Next *mapTileListItem // 16
+}
+
 func (s *Server) Nox_xxx_free503F40() {
 	{
-		var next unsafe.Pointer
-		for v0 := legacy.Get_dword_5d4594_1599540(); v0 != nil; v0 = next {
-			next = *(*unsafe.Pointer)(unsafe.Add(v0, 4))
+		var next *mapDblListNode
+		for v0 := (*mapDblListNode)(legacy.Get_dword_5d4594_1599540()); v0 != nil; v0 = next {
+			next = v0.Next
 			if legacy.Get_dword_5d4594_1599476() == 0 {
-				s.Objs.FreeObject(asObject(*(*unsafe.Pointer)(unsafe.Add(v0, 0))).SObj())
+				s.Objs.FreeObject(asObject(v0.Data).SObj())
 			}
-			alloc.FreePtr(v0)
+			alloc.FreePtr(unsafe.Pointer(v0))
 		}
 	}
 
 	{
-		var next unsafe.Pointer
-		for it := legacy.Get_dword_5d4594_1599548(); it != nil; it = next {
-			next = *(*unsafe.Pointer)(unsafe.Add(it, 4))
+		var next *mapDblListNode
+		for it := (*mapDblListNode)(legacy.Get_dword_5d4594_1599548()); it != nil; it = next {
+			next = it.Next
 			if legacy.Get_dword_5d4594_1599476() == 0 {
-				*(*unsafe.Pointer)(unsafe.Add(it, 0)) = nil
+				it.Data = nil
 			}
-			alloc.FreePtr(it)
+			alloc.FreePtr(unsafe.Pointer(it))
 		}
 	}
 
 	{
-		var next unsafe.Pointer
-		for it := legacy.Get_dword_5d4594_1599556(); it != nil; it = next {
-			next = *(*unsafe.Pointer)(unsafe.Add(it, 16))
+		var next *mapTileListItem
+		for it := (*mapTileListItem)(legacy.Get_dword_5d4594_1599556()); it != nil; it = next {
+			next = it.Next
 
-			var next2 unsafe.Pointer
-			for it2 := *(*unsafe.Pointer)(unsafe.Add(*(*unsafe.Pointer)(unsafe.Add(it, 0)), 16)); it2 != nil; it2 = next2 {
-				next2 = *(*unsafe.Pointer)(unsafe.Add(it2, 16))
-				legacy.Nox_xxx_tileFreeTileOne_4221E0(it2)
+			var next2 *mapTileNode
+			for it2 := it.Tile.Next; it2 != nil; it2 = next2 {
+				next2 = it2.Next
+				legacy.Nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(it2))
 			}
-			*(*unsafe.Pointer)(unsafe.Add(it, 0)) = nil
-			alloc.FreePtr(it)
+			it.Tile = nil
+			alloc.FreePtr(unsafe.Pointer(it))
 		}
 	}
 
 	{
-		var next unsafe.Pointer
-		for it := legacy.Get_dword_5d4594_1599532(); it != nil; it = next {
-			next = *(*unsafe.Pointer)(unsafe.Add(it, 4))
-			if legacy.Get_dword_5d4594_1599476() == 0 && *(*uint8)(unsafe.Add(*(*unsafe.Pointer)(unsafe.Add(it, 0)), 4))&0x4 != 0 {
-				*(*unsafe.Pointer)(unsafe.Add(*(*unsafe.Pointer)(unsafe.Add(it, 0)), 4*7)) = nil
+		var next *mapDblListNode
+		for it := (*mapDblListNode)(legacy.Get_dword_5d4594_1599532()); it != nil; it = next {
+			next = it.Next
+			if legacy.Get_dword_5d4594_1599476() == 0 {
+				wl := (*server.Wall)(it.Data)
+				if wl.Flags4&0x4 != 0 {
+					wl.Data = nil
+				}
 			}
-			*(*unsafe.Pointer)(unsafe.Add(it, 0)) = nil
-			alloc.FreePtr(it)
+			it.Data = nil
+			alloc.FreePtr(unsafe.Pointer(it))
 		}
 	}
 

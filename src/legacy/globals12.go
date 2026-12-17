@@ -278,10 +278,10 @@ func nox_xxx_journalQuestSetBool_5006B0(a1 *C.char, a2 C.int) *C.char {
 func sub_485F30() C.int {
 	// Frees the images (at 32) of the edges (of 60 bytes, at 0x85B3FC+28644).
 	for i := 0; i < int(int32(C.dword_5d4594_251572)); i++ {
-		p := memmap.PtrOff(0x85B3FC, uintptr(28676+60*i))
-		if v := ldPtr(p, 0); v != nil {
-			C.free(v)
-			stU32(p, 0, 0)
+		e := &tileEdges()[i]
+		if e.Images != nil {
+			C.free(unsafe.Pointer(e.Images))
+			e.Images = nil
 		}
 	}
 	return 1

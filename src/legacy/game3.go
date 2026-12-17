@@ -36,16 +36,14 @@ func sub_4A4800(a1 C.int) C.int {
 	// The index of the first item (of 524 bytes) after the first one with a value above the
 	// one at 54, or 0. The first value is compared unsigned, as in C.
 	p := intPtr(a1)
-	it := ldPtr(p, 24)
+	items := (*[1 << 16][524]byte)(ldPtr(p, 24))
 	v := int32(int16(ldU16(p, 54)))
-	if ldU32(it, 0) > uint32(v) {
+	if ldU32(unsafe.Pointer(&items[0]), 0) > uint32(v) {
 		return 0
 	}
 	n := int32(int16(ldU16(p, 44)))
-	for res := int32(0); res < n; {
-		it = unsafe.Add(it, 524)
-		res++
-		if int32(ldU32(it, 0)) > v {
+	for res := int32(1); res <= n; res++ {
+		if int32(ldU32(unsafe.Pointer(&items[res]), 0)) > v {
 			return C.int(res)
 		}
 	}
@@ -70,13 +68,14 @@ func sub_49E3C0(a1 *C.uint32_t, a2 C.int, a3 C.uint) {
 	if int32(a3) <= 0 {
 		return
 	}
-	p := unsafe.Pointer(a1)
-	for i := uint32(0); i < uint32(a3)>>2; i++ {
-		stU32(p, 0, uint32(a2))
-		p = unsafe.Add(p, 4)
+	n32 := uint32(a3) >> 2
+	s32 := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), n32)
+	for i := range s32 {
+		s32[i] = uint32(a2)
 	}
 	if int32(a3&3) >= 2 {
-		stU16(p, 0, uint16(a2))
+		s16 := unsafe.Slice((*uint16)(unsafe.Pointer(a1)), n32*2+1)
+		s16[n32*2] = uint16(a2)
 	}
 }
 

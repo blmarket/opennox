@@ -66,7 +66,7 @@ func placeTeleportMarker(id, caster, source C.int, slot int) C.int {
 	if source != 0 && uint32(ldU16(intPtr(source), 4)) == glyph {
 		origin = intPtr(source)
 	}
-	pos := (*C.float2)(unsafe.Add(origin, 56))
+	pos := (*C.float2)(unsafe.Pointer(&AsObjectP(origin).PosVec))
 	d := ldPtr(p, 748)
 	names := [4]string{"TeleportGlyph1", "TeleportGlyph2", "TeleportGlyph3", "TeleportGlyph4"}
 	if slot < 0 {

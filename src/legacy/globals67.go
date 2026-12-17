@@ -45,7 +45,7 @@ func nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1p *nox_team_t) C.int {
 	var n C.int
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		p := unsafe.Pointer(u)
-		if nox_xxx_teamCompare2_419180(unsafe.Add(p, 48), C.uchar(ldU8(unsafe.Pointer(a1p), 57))) == 0 {
+		if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(p).TeamVal), C.uchar(ldU8(unsafe.Pointer(a1p), 57))) == 0 {
 			continue
 		}
 		pi := ldPtr(ldPtr(p, 748), 276)
@@ -76,7 +76,7 @@ func nox_xxx_gamePlayIsAnyPlayers_40A8A0() C.int {
 		id := C.uchar(ldU8(unsafe.Pointer(t), 57))
 		for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 			p := unsafe.Pointer(u)
-			if nox_xxx_teamCompare2_419180(unsafe.Add(p, 48), id) != 0 {
+			if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(p).TeamVal), id) != 0 {
 				if v := ldU32(ldPtr(ldPtr(p, 748), 276), 3680); v&1 == 0 || v&0x20 != 0 {
 					n++
 					break
@@ -126,7 +126,10 @@ func sub_4F0450(a1 C.int) C.int {
 	ang := uint16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(ldPtr(p, 692))))
 	stU16(p, 126, ang)
 	stU16(p, 124, ang)
-	res := C.int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Add(ud, 16))))
+	res := C.int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&(*struct {
+		_    [16]byte
+		Name [1]byte
+	})(ud).Name[0]))))
 	stU32(ud, 12, uint32(res))
 	return res
 }

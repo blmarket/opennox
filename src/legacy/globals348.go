@@ -317,7 +317,7 @@ func sub_4F3400(a1, a2, a3 C.int) C.int {
 		C.nox_xxx_aud_501960(313, (*C.nox_object_t)(p1), 0, 0)
 		var v6 [10]byte
 		*(*uint32)(unsafe.Pointer(&v6[2])) = ldU32(p1, 36)
-		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p1, 48)))) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
 			*(*uint32)(unsafe.Pointer(&v6[6])) = uint32(ldU8(p1, 52))
 		} else {
 			*(*uint32)(unsafe.Pointer(&v6[6])) = 0
@@ -348,7 +348,7 @@ func nox_xxx_pickupTreasure_4F3580(a1, a2, a3 C.int) C.int {
 	stU32(pl, 2152, ldU32(pl, 2152)+1)
 	stU32(pl, 2156, uint32(C.nox_xxx_scavengerTreasureMax_4D1600()))
 	C.nox_xxx_scavengerHuntReport_4D8CD0(a1)
-	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p1, 48)))) == 0 {
+	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) == 0 {
 		if ldU32(pl, 2152) == uint32(C.nox_xxx_scavengerTreasureMax_4D1600()) {
 			C.nox_xxx_setGameFlags_40A4D0(8)
 			C.nox_xxx_changeScore_4D8E90(a1, 1)
@@ -368,7 +368,7 @@ func nox_xxx_pickupTreasure_4F3580(a1, a2, a3 C.int) C.int {
 		teamID := ldU8(unsafe.Pointer(v5), 57)
 		for j := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); j != nil; j = C.nox_xxx_getNextPlayerUnit_4DA7F0(j) {
 			jp := unsafe.Pointer(j)
-			if nox_xxx_teamCompare2_419180(unsafe.Add(jp, 48), C.uchar(teamID)) != 0 {
+			if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(jp).TeamVal), C.uchar(teamID)) != 0 {
 				v4 += ldU32(ldPtr(ldPtr(jp, 748), 276), 2152)
 			}
 		}

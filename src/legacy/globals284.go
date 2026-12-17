@@ -88,26 +88,15 @@ static void nox_go_call_collide_284(uint32_t fn, int a, int b, uint32_t c) {
 */
 import "C"
 import (
+	"encoding/binary"
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
-
-func rd284U8(base, off uintptr) uint8   { return *(*uint8)(unsafe.Pointer(base + off)) }
-func rd284U16(base, off uintptr) uint16 { return *(*uint16)(unsafe.Pointer(base + off)) }
-func rd284U32(base, off uintptr) uint32 { return *(*uint32)(unsafe.Pointer(base + off)) }
-func rd284I32(base, off uintptr) int32  { return *(*int32)(unsafe.Pointer(base + off)) }
-func wr284U8(base, off uintptr, v uint8) {
-	*(*uint8)(unsafe.Pointer(base + off)) = v
-}
-func wr284U16(base, off uintptr, v uint16) {
-	*(*uint16)(unsafe.Pointer(base + off)) = v
-}
-func wr284U32(base, off uintptr, v uint32) {
-	*(*uint32)(unsafe.Pointer(base + off)) = v
-}
 
 func loadStr284(key, file string, line int) *C.wchar2_t {
 	ck, freeK := alloc.CString(key)
@@ -142,22 +131,18 @@ func nox_client_xxx_switchChatMap_43B510() {
 		}
 		C.nox_common_gameFlags_unset_40A540(55280)
 		C.nox_xxx_setGameFlags_40A4D0(128)
-		result := uintptr(unsafe.Pointer(C.sub_4165D0(0)))
-		v5 := rd284U16(result, 52) & 0x280F
-		v5 = (v5 & 0xFF00) | uint16((rd284U8(result, 52)&0xF)|0x80)
-		wr284U16(result, 52, v5)
+		settings := (*server.Settings2)(unsafe.Pointer(C.sub_4165D0(0)))
+		settings.Field52 = settings.Field52&0x280f | 0x80
 	}
 }
 
 //export sub_43BC10
 func sub_43BC10(a1 *C.wchar2_t, a2 C.uchar) *C.ushort {
-	a1Len := uintptr(C.nox_wcslen(a1))
-	a1Last := uintptr(unsafe.Pointer(a1)) + 2*a1Len
+	chars := unsafe.Slice(a1, int(C.nox_wcslen(a1))+1)
 	var a1v C.int
-	for {
+	for i := len(chars) - 1; i >= 0; i-- {
 		C.nox_xxx_drawGetStringSize_43F840(nil, a1, &a1v, nil, 0)
-		*(*uint16)(unsafe.Pointer(a1Last)) = 0
-		a1Last -= 2
+		chars[i] = 0
 		if int32(a1v)+5 <= int32(uint8(a2)) {
 			break
 		}
@@ -175,7 +160,7 @@ func nox_xxx_gui_43E1A0(a1 C.int) *C.uint32_t {
 	if a1 != 0 {
 		result := C.nox_window_new(nil, 552, 0, 0, C.nox_win_width, C.nox_win_height, nil)
 		C.dword_5d4594_816412 = C.uint32_t(uintptr(unsafe.Pointer(result)))
-		wr284U32(uintptr(unsafe.Pointer(result)), 14*4, uint32(C.nox_color_black_2650656))
+		result.draw_data.bg_color = C.uint32_t(C.nox_color_black_2650656)
 		return (*C.uint32_t)(unsafe.Pointer(result))
 	}
 	result := (*C.uint32_t)(unsafe.Pointer(uintptr(C.dword_5d4594_816412)))
@@ -188,105 +173,32 @@ func nox_xxx_gui_43E1A0(a1 C.int) *C.uint32_t {
 
 //export sub_43EDB0
 func sub_43EDB0(a1 C.HSAMPLE) {
-	v2 := uintptr(C.AIL_sample_user_data(a1))
-	if rd284U32(v2, 28) == 0 {
-		v4 := rd284U32(v2, 4)
-		C.nox_go_call_fn_u32_284(C.uint32_t(v4+284), C.uint32_t(v4))
-		wr284U32(v2, 28, 1)
+	sample := (*AudioSample)(C.AIL_sample_user_data(a1))
+	if sample.Flag7 == 0 {
+		v := (*AudioVoice)(sample.Field1)
+		C.nox_go_call_fn_u32_284(C.uint32_t(uintptr(unsafe.Pointer(&v.field_284))), C.uint32_t(uintptr(sample.Field1)))
+		sample.Flag7 = 1
+	}
+}
+
+func refillVoice(v *AudioVoice) {
+	arg := C.int(uintptr(unsafe.Pointer(v)))
+	C.nox_go_call_vfn_int_284(C.uint32_t(uintptr(unsafe.Pointer(&v.field_276))), arg)
+	if v.field_300 == 0 {
+		C.nox_go_call_vfn_int_284(C.uint32_t(uintptr(unsafe.Pointer(&v.field_280))), arg)
 	}
 }
 
 //export sub_43EE00
 func sub_43EE00(a1p unsafe.Pointer) C.int {
-	a1 := uintptr(a1p)
-	v20 := C.AIL_sample_buffer_ready(C.HSAMPLE(unsafe.Pointer(uintptr(rd284U32(a1, 8)))))
-	if v20 == -1 {
-		return -1
-	}
+	sample := (*AudioSample)(a1p)
 	for {
-		v3 := uintptr(rd284U32(a1, 4))
-		var v4 int32
-		var v5 uintptr
-		v17 := uintptr(rd284U32(a1, 4*uintptr(v20)+20))
-		var v6 uint32
-		var v7 int32
-		var v21 int32
-		var v19 uintptr
-		var v18 int32
-		var v22 uintptr
-		if rd284U32(a1, 12) == 0 {
-			for {
-				if v4 >= 0x4000 {
-					break
-				}
-				v8 := rd284I32(v3, 300)
-				if v8 == 0 {
-					C.nox_go_call_vfn_int_284(C.uint32_t(v3+276), C.int(v3))
-					v8 = rd284I32(v3, 300)
-					if v8 == 0 {
-						C.nox_go_call_vfn_int_284(C.uint32_t(v3+280), C.int(v3))
-						v8 = rd284I32(v3, 300)
-						if v8 == 0 {
-							wr284U32(a1, 12, 1)
-							break
-						}
-					}
-					v6 = uint32(v18)
-				}
-				fastPath := false
-				if v4 == 0 {
-					v19 = uintptr(rd284U32(v3, 296))
-					if v8 >= 0x4000 && v5 == 0 {
-						v7 = v8
-						fastPath = true
-					}
-				}
-				if !fastPath {
-					if v8+v4 > 0x4000 {
-						v8 = 0x4000 - v4
-					}
-					if v8 != 0 {
-						if v5 != 0 {
-							if v6 != 0 {
-								v11 := v6 >> 2
-								C.memcpy(unsafe.Pointer(v22), unsafe.Pointer(v5), C.size_t(4*v11))
-								v13 := v5 + uintptr(4*v11)
-								v12 := v22 + uintptr(4*v11)
-								v19 = v22
-								v14 := v6 & 3
-								v5 = 0
-								C.memcpy(unsafe.Pointer(v12), unsafe.Pointer(v13), C.size_t(v14))
-							}
-							C.memcpy(unsafe.Pointer(v17), unsafe.Pointer(uintptr(rd284U32(v3, 296))), C.size_t(v8))
-							v4 = v21
-						} else if v6 == 0 {
-							v5 = uintptr(rd284U32(v3, 296))
-							v22 = v17
-							v18 = v8
-						} else {
-							C.memcpy(unsafe.Pointer(v17), unsafe.Pointer(uintptr(rd284U32(v3, 296))), C.size_t(v8))
-							v4 = v21
-						}
-						v7 = v8
-						v17 += uintptr(v8)
-						v6 = uint32(v18)
-					}
-				}
-				wr284U32(v3, 304, uint32(rd284I32(v3, 304)-v7))
-				wr284U32(v3, 300, uint32(rd284I32(v3, 300)-v7))
-				wr284U32(v3, 296, uint32(int32(rd284U32(v3, 296))+v7))
-				v4 += v7
-				v21 = v4
-				if rd284U32(a1, 12) != 0 {
-					break
-				}
-			}
-		}
-		C.AIL_load_sample_buffer(C.HSAMPLE(unsafe.Pointer(uintptr(rd284U32(a1, 8)))), C.uint32_t(v20), unsafe.Pointer(v19), C.uint32_t(v4))
-		v20 = C.AIL_sample_buffer_ready(C.HSAMPLE(unsafe.Pointer(uintptr(rd284U32(a1, 8)))))
-		if v20 == -1 {
+		index := sample.Smp.BufferReady()
+		if index < 0 || index > 1 {
 			return -1
 		}
+		block := sample.nextBlock(index, refillVoice)
+		sample.Smp.LoadBuffer(uint32(index), block)
 	}
 }
 
@@ -404,8 +316,8 @@ func nox_xxx_motd_4467F0() {
 				if v1 != nil {
 					C.nox_xxx_wndShowModalMB_46A8C0(v1)
 				}
-				wr284U32(uintptr(C.dword_5d4594_826028), 4, rd284U32(uintptr(C.dword_5d4594_826028), 4)|8)
-				wr284U32(uintptr(C.dword_5d4594_826032), 4, rd284U32(uintptr(C.dword_5d4594_826032), 4)|8)
+				(*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_826028))).flags |= 8
+				(*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_826032))).flags |= 8
 				v4, freeV4 := alloc.New([256]byte{})
 				defer freeV4()
 				v2 := (*C.char)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 826060))))
@@ -439,51 +351,56 @@ func nox_xxx_motd_4467F0() {
 
 //export nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch
 func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uchar, dsz C.int, v8p *C.nox_playerInfo, unitp *C.nox_object_t, v10p unsafe.Pointer) C.int {
-	v8 := uintptr(unsafe.Pointer(v8p))
+	if data == nil || dsz <= 0 {
+		return -1
+	}
+	b := unsafe.Slice((*byte)(unsafe.Pointer(data)), int(dsz))
+	if n := serverMessageSize(b); n < 0 || len(b) < n {
+		return -1
+	}
 	unit := uintptr(unsafe.Pointer(unitp))
-	v85 := uintptr(v10p)
-	dp := uintptr(unsafe.Pointer(data))
-
-	op := rd284U8(dp, 0)
+	obj := asObjectS(unitp)
+	ud := (*server.PlayerUpdateData)(v10p)
+	op := b[0]
 	switch op {
 	case 0x40: // MSG_PLAYER_SET_WAYPOINT
-		v84 := float32(float64(rd284U16(dp, 5)))
-		v83 := float32(float64(rd284U16(dp, 3)))
+		v84 := float32(float64(binary.LittleEndian.Uint16(b[5:])))
+		v83 := float32(float64(binary.LittleEndian.Uint16(b[3:])))
 		C.nox_xxx_playerSetCustomWP_4F79A0(C.int(unit), C.int(math.Float32bits(v83)), C.int(math.Float32bits(v84)))
 		return 7
 	case 0x72: // MSG_TRY_DROP
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v19 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
-		v7 := uintptr(rd284U32(v85, 276))
-		if (rd284U8(v7, 3680)&3) == 0 && rd284U32(v85, 280) == 0 && rd284U32(v85, 284) == 0 && (rd284U8(unit, 16)&2) == 0 {
+		v7 := ud.Player
+		if (v7.Field3680&3) == 0 && ud.Trade70 == nil && ud.DialogWith == nil && (obj.ObjFlags&2) == 0 {
 			v20 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), v19)
 			if v20 != 0 {
 				var v94 C.float2
-				v94.field_0 = C.float(float64(rd284U16(dp, 3)))
-				v94.field_4 = C.float(float64(rd284U16(dp, 5)))
+				v94.field_0 = C.float(float64(binary.LittleEndian.Uint16(b[3:])))
+				v94.field_4 = C.float(float64(binary.LittleEndian.Uint16(b[5:])))
 				C.nox_xxx_drop_4ED810(C.int(unit), v20, (*C.float)(unsafe.Pointer(&v94)))
 			}
 		}
 		return 7
 	case 0x73: // MSG_TRY_GET
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v22 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if C.nox_xxx_gameGet_4DB1B0() == 0 {
-			v7 := uintptr(rd284U32(v85, 276))
-			if !((rd284U8(v7, 3680)&3) != 0 || rd284U32(v85, 280) != 0 || rd284U32(v85, 284) != 0 || (rd284U8(unit, 16)&2) != 0) {
+			v7 := ud.Player
+			if !((v7.Field3680&3) != 0 || ud.Trade70 != nil || ud.DialogWith != nil || (obj.ObjFlags&2) != 0) {
 				v23 := C.nox_server_getObjectFromNetCode_4ECCB0(v22)
 				if v23 != nil {
 					var v24 int32
 					for i := C.nox_xxx_inventoryGetFirst_4E7980(C.int(unit)); i != 0; i = C.nox_xxx_inventoryGetNext_4E7990(i) {
-						v24 += int32(rd284U8(uintptr(uint32(i)), 488))
+						v24 += int32(AsObjectP(intPtr(C.int(i))).Weight)
 					}
-					if v24+int32(rd284U8(uintptr(unsafe.Pointer(v23)), 488)) <= int32(rd284U16(unit, 490)) {
+					if v24+int32(AsObjectP(unsafe.Pointer(v23)).Weight) <= int32(obj.CarryCapacity) {
 						C.OnLibraryNotice_420(C.uint32_t(unit), C.uint32_t(uintptr(unsafe.Pointer(v23))), C.uint32_t(unit), C.uint32_t(uintptr(unsafe.Pointer(v23))))
 					} else {
 						cs, freeCS := alloc.CString("pickup.c:CarryingTooMuch")
@@ -495,14 +412,14 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		}
 		return 3
 	case 0x74: // MSG_TRY_USE
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v26 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if C.nox_xxx_gameGet_4DB1B0() == 0 {
-			v7 := uintptr(rd284U32(v85, 276))
-			if (rd284U8(v7, 3680) & 3) == 0 {
+			v7 := ud.Player
+			if (v7.Field3680 & 3) == 0 {
 				v27 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), v26)
 				if v27 != 0 {
 					C.nox_xxx_useByNetCode_53F8E0(C.int(unit), v27)
@@ -511,13 +428,13 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		}
 		return 3
 	case 0x75: // MSG_TRY_EQUIP
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v15 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if C.nox_xxx_gameGet_4DB1B0() == 0 {
-			if (rd284U8(uintptr(rd284U32(v85, 276)), 3680) & 3) == 0 {
+			if (ud.Player.Field3680 & 3) == 0 {
 				v16 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), v15)
 				if v16 != 0 {
 					C.nox_xxx_playerTryEquip_4F2F70(unitp, (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(v16)))))
@@ -526,92 +443,92 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		}
 		return 3
 	case 0x76: // MSG_TRY_DEQUIP
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v17 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
-		if (rd284U8(uintptr(rd284U32(v85, 276)), 3680) & 3) == 0 {
+		if (ud.Player.Field3680 & 3) == 0 {
 			v18 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), v17)
 			if v18 != 0 {
 				v18p := uintptr(uint32(v18))
-				if !(rd284U8(v85, 88) == 1 && (rd284U32(v18p, 8)&0x1000000) != 0 && (rd284U8(v18p, 12)&8) != 0) {
+				if !(ud.State == 1 && (AsObjectP(unsafe.Pointer(v18p)).ObjClass&0x1000000) != 0 && (AsObjectP(unsafe.Pointer(v18p)).ObjSubClass&8) != 0) {
 					C.nox_xxx_playerTryDequip_4F2FB0(unitp, (*C.nox_object_t)(unsafe.Pointer(v18p)))
 				}
 			}
 		}
 		return 3
 	case 0x78: // MSG_TRY_CREATURE_COMMAND
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v31 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
-		if (rd284U8(uintptr(rd284U32(v85, 276)), 3680) & 1) == 0 {
+		if (ud.Player.Field3680 & 1) == 0 {
 			if code != 0 {
 				v32 := C.nox_server_getObjectFromNetCode_4ECCB0(v31)
 				if v32 != nil {
-					C.nox_xxx_orderUnit_533900(unitp, v32, C.int(rd284U8(dp, 3)))
+					C.nox_xxx_orderUnit_533900(unitp, v32, C.int(b[3]))
 				}
 			} else {
-				C.nox_xxx_orderUnit_533900(unitp, nil, C.int(rd284U8(dp, 3)))
+				C.nox_xxx_orderUnit_533900(unitp, nil, C.int(b[3]))
 			}
 		}
 		return 4
 	case 0x79: // MSG_TRY_SPELL
 		v34 := true
-		plPtr := uintptr(rd284U32(v85, 276))
-		if (rd284U8(plPtr, 3680) & 1) != 0 {
+		plPtr := ud.Player
+		if (plPtr.Field3680 & 1) != 0 {
 			cs, freeCS := alloc.CString("GeneralPrint:NoSpellWarningGeneral")
 			C.nox_xxx_netPriMsgToPlayer_4DA2C0(unitp, (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCS()
 			v34 = false
 		}
-		if (rd284U8(plPtr, 3680) & 2) != 0 {
+		if (plPtr.Field3680 & 2) != 0 {
 			cs, freeCS := alloc.CString("GeneralPrint:ConjureNoSpellWarning1")
 			C.nox_xxx_netPriMsgToPlayer_4DA2C0(unitp, (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCS()
 			v34 = false
 		}
 		if !bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
-			if (rd284U32(unit, 16) & 0x4000) != 0 {
+			if (obj.ObjFlags & 0x4000) != 0 {
 				v34 = false
 			}
 		}
 		if !bool(C.nox_common_gameFlags_check_40A5C0(128)) && v34 {
 			var v37 int32
 			for k := uintptr(0); k < 5; k++ {
-				if rd284U32(dp, 1+4*k) != 0 {
+				if binary.LittleEndian.Uint32(b[1+4*k:]) != 0 {
 					v37++
 				}
 			}
-			firstSpell := C.int(rd284I32(dp, 1))
-			target := rd284U32(v85, 288)
+			firstSpell := C.int(int32(binary.LittleEndian.Uint32(b[1:])))
+			target := uintptr(unsafe.Pointer(ud.CursorObj))
 			canCast := v37 != 1 ||
 				!bool(C.nox_xxx_spellHasFlags_424A50(firstSpell, 32)) ||
 				target == 0 ||
 				C.nox_xxx_unitIsEnemyTo_5330C0(unitp, (*C.nox_object_t)(unsafe.Pointer(uintptr(target)))) != 0 ||
 				bool(C.nox_common_gameFlags_check_40A5C0(4096))
-			if canCast && C.nox_xxx_spellByBookInsert_4FE340(C.int(unit), (*C.int)(unsafe.Pointer(dp+1)), C.int(v37), 3, C.int(rd284U8(dp, 21))) == 0 && v37 == 1 {
+			if canCast && C.nox_xxx_spellByBookInsert_4FE340(C.int(unit), (*C.int)(unsafe.Pointer(&b[1])), C.int(v37), 3, C.int(b[21])) == 0 && v37 == 1 {
 				for k := uintptr(0); k < 5; k++ {
-					sp := rd284I32(dp, 1+4*k)
+					sp := int32(binary.LittleEndian.Uint32(b[1+4*k:]))
 					if sp != 0 {
-						C.nox_xxx_netReportSpellStat_4D9630(C.int(rd284U8(uintptr(rd284U32(v85, 276)), 2064)), C.int(sp), 0)
+						C.nox_xxx_netReportSpellStat_4D9630(C.int(ud.Player.PlayerInd), C.int(sp), 0)
 					}
 				}
 			}
 		}
 		return 22
 	case 0x7B: // MSG_TRY_COLLIDE
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v28 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
-		if (rd284U8(uintptr(rd284U32(v85, 276)), 3680)&3) == 0 && rd284U32(v85, 280) == 0 && rd284U32(v85, 284) == 0 {
+		if (ud.Player.Field3680&3) == 0 && ud.Trade70 == nil && ud.DialogWith == nil {
 			v29 := C.nox_server_getObjectFromNetCode_4ECCB0(v28)
 			if v29 != nil {
-				v30 := rd284U32(uintptr(unsafe.Pointer(v29)), 696)
+				v30 := uintptr(AsObjectP(unsafe.Pointer(v29)).Collide)
 				if v30 != 0 {
 					C.nox_go_call_collide_284(C.uint32_t(v30), C.int(uintptr(unsafe.Pointer(v29))), C.int(unit), 0)
 				}
@@ -619,13 +536,12 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		}
 		return 3
 	case 0xA5: // MSG_NEW_ALIAS
-		idx := uintptr(rd284U8(dp, 1))
-		wr284U16(v8, 8*idx+16, rd284U16(dp, 2))
-		wr284U16(v8, 8*idx+18, rd284U16(dp, 4))
-		wr284U32(v8, 8*idx+20, rd284U32(dp, 6))
+		if !readPlayerAlias(AsPlayerP(unsafe.Pointer(v8p)), b) {
+			return -1
+		}
 		return 10
 	case 0xE0: // MSG_REPORT_SECONDARY_WEAPON
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v58 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
@@ -638,7 +554,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		}
 		return 3
 	case 0xE2: // MSG_INFO_BOOK_DATA
-		code := rd284U16(dp, 1)
+		code := binary.LittleEndian.Uint16(b[1:])
 		v60 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(code))
@@ -654,37 +570,37 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			request, freeV88 := alloc.New(guideRequest{})
 			defer freeV88()
 			request.setUnit(uint16(C.nox_xxx_netGetUnitCodeServ_578AC0((*C.nox_object_t)(unsafe.Pointer(v61)))))
-			v62 := rd284U8(dp, 3)
-			f736 := uintptr(rd284U32(v61, 736))
+			v62 := b[3]
+			f736 := AsObjectP(unsafe.Pointer(v61)).UseData.Ptr
 			if v62 == 2 {
 				request.Kind = uint8(C.nox_xxx_guide_427010((*C.char)(unsafe.Pointer(f736))))
 			} else {
-				request.Kind = rd284U8(f736, 0)
+				request.Kind = *(*byte)(f736)
 			}
-			C.nox_xxx_netSendPacket0_4E5420(C.int(rd284U8(uintptr(rd284U32(v85, 276)), 2064)), unsafe.Pointer(request), 4, 0, 1)
+			C.nox_xxx_netSendPacket0_4E5420(C.int(ud.Player.PlayerInd), unsafe.Pointer(request), 4, 0, 1)
 		}
 		return 4
 	case 0xEE: // MSG_VOTE
-		switch rd284U8(dp, 1) {
+		switch b[1] {
 		case 0:
 			c1 := C.int(0)
 			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
 				c1 = 3
 			}
-			C.sub_506870(c1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(dp+2)))
+			C.sub_506870(c1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(&b[2])))
 			return 52
 		case 1:
-			C.sub_506870(1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(dp+2)))
+			C.sub_506870(1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(&b[2])))
 			return 52
 		case 2:
 			c2 := C.int(0)
 			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
 				c2 = 3
 			}
-			C.sub_506C90(c2, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(dp+2)))
+			C.sub_506C90(c2, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(&b[2])))
 			return 52
 		case 3:
-			C.sub_506C90(1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(dp+2)))
+			C.sub_506C90(1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(&b[2])))
 			return 52
 		case 4:
 			C.sub_506870(2, C.int(unit), nil)
@@ -696,21 +612,21 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			return -1
 		}
 	case 0xC9: // MSG_TRADE
-		switch rd284U8(dp, 1) {
+		switch b[1] {
 		case 0x0E:
-			if t := rd284U32(v85, 280); t != 0 {
+			if t := uintptr(unsafe.Pointer(ud.Trade70)); t != 0 {
 				C.sub_50F3A0((*C.nox_trade_session_t)(unsafe.Pointer(uintptr(t))))
 			}
 			return 2
 		case 0x0F:
-			code := rd284U16(dp, 2)
+			code := binary.LittleEndian.Uint16(b[2:])
 			v67 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 				C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 			}
 			v68 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), v67)
 			if v68 != 0 {
-				if v69 := rd284U32(v85, 280); v69 != 0 {
+				if v69 := uintptr(unsafe.Pointer(ud.Trade70)); v69 != 0 {
 					v68f := math.Float32frombits(uint32(v68))
 					if C.nox_xxx_tradeP2PAddOffer2_50F820_trade((*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v69))), C.int(unit), C.float(v68f)) == 1 {
 						C.sub_4ED0C0(unitp, (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(v68)))))
@@ -719,79 +635,79 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			}
 			return 4
 		case 0x10:
-			code := rd284U16(dp, 2)
+			code := binary.LittleEndian.Uint16(b[2:])
 			v70 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 				C.nox_xxx_netTestHighBit_578B70(C.uint(code))
 			}
-			if v71 := rd284U32(v85, 280); v71 != 0 {
+			if v71 := uintptr(unsafe.Pointer(ud.Trade70)); v71 != 0 {
 				C.nox_xxx_tradeP2PAddOfferMB_50FE20((*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v71))), v70)
 			}
 			return 4
 		case 0x11:
-			if v66 := rd284U32(v85, 280); v66 != 0 {
+			if v66 := uintptr(unsafe.Pointer(ud.Trade70)); v66 != 0 {
 				C.nox_xxx_tradeAccept_50F5A0((*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v66))), C.int(unit))
 			}
 			return 2
 		case 0x12:
-			if t := rd284U32(v85, 280); t != 0 {
+			if t := uintptr(unsafe.Pointer(ud.Trade70)); t != 0 {
 				C.nox_xxx_shopExit_50F4C0((*C.nox_trade_session_t)(unsafe.Pointer(uintptr(t))))
 			}
 			return 2
 		case 0x15:
-			if C.nox_xxx_gameGet_4DB1B0() == 0 && (rd284U8(uintptr(rd284U32(v85, 276)), 3680)&3) == 0 {
-				v64 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(rd284U16(dp, 2)))
+			if C.nox_xxx_gameGet_4DB1B0() == 0 && (ud.Player.Field3680&3) == 0 {
+				v64 := C.nox_xxx_packetDynamicUnitCode_578B40(C.int(binary.LittleEndian.Uint16(b[2:])))
 				v65 := C.nox_server_getObjectFromNetCode_4ECCB0(v64)
-				if v65 != nil && (rd284U8(uintptr(unsafe.Pointer(v65)), 12)&8) != 0 {
+				if v65 != nil && (AsObjectP(unsafe.Pointer(v65)).ObjSubClass&8) != 0 {
 					C.nox_xxx_servShopStart_50EF10_trade(C.int(unit), C.int(uintptr(unsafe.Pointer(v65))))
 				}
 			}
 			return 4
 		case 0x16:
-			if v72 := rd284U32(v85, 280); v72 != 0 {
-				C.sub_5100C0_trade(C.int(unit), (*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v72))), C.int(rd284U16(dp, 2)))
+			if v72 := uintptr(unsafe.Pointer(ud.Trade70)); v72 != 0 {
+				C.sub_5100C0_trade(C.int(unit), (*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v72))), C.int(binary.LittleEndian.Uint16(b[2:])))
 			}
 			return 4
 		case 0x17:
-			if v73 := rd284U32(v85, 280); v73 != 0 {
-				C.sub_510640_trade(C.int(unit), (*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v73))), C.int(rd284U16(dp, 2)), (*C.float)(unsafe.Pointer(uintptr(rd284U8(dp, 4)))))
+			if v73 := uintptr(unsafe.Pointer(ud.Trade70)); v73 != 0 {
+				C.sub_510640_trade(C.int(unit), (*C.nox_trade_session_t)(unsafe.Pointer(uintptr(v73))), C.int(binary.LittleEndian.Uint16(b[2:])), (*C.float)(unsafe.Pointer(uintptr(b[4]))))
 			}
 			return 5
 		case 0x18:
-			if v74 := rd284U32(v85, 280); v74 != 0 {
-				C.sub_510BE0_trade((*C.int)(unsafe.Pointer(unitp)), C.int(v74), (*C.uint32_t)(unsafe.Pointer(uintptr(rd284U16(dp, 2)))))
+			if v74 := uintptr(unsafe.Pointer(ud.Trade70)); v74 != 0 {
+				C.sub_510BE0_trade((*C.int)(unsafe.Pointer(unitp)), C.int(v74), (*C.uint32_t)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
 			}
 			return 4
 		case 0x19:
-			if v76 := rd284U32(v85, 280); v76 != 0 {
-				C.sub_510D10((*C.int)(unsafe.Pointer(unitp)), C.int(v76), C.int(rd284U16(dp, 2)), C.uint(rd284U8(dp, 4)))
+			if v76 := uintptr(unsafe.Pointer(ud.Trade70)); v76 != 0 {
+				C.sub_510D10((*C.int)(unsafe.Pointer(unitp)), C.int(v76), C.int(binary.LittleEndian.Uint16(b[2:])), C.uint(b[4]))
 			}
 			return 5
 		case 0x1A:
-			if v75 := rd284U32(v85, 280); v75 != 0 {
-				C.sub_510AE0((*C.int)(unsafe.Pointer(unitp)), C.int(v75), (*C.uint32_t)(unsafe.Pointer(uintptr(rd284U16(dp, 2)))))
+			if v75 := uintptr(unsafe.Pointer(ud.Trade70)); v75 != 0 {
+				C.sub_510AE0((*C.int)(unsafe.Pointer(unitp)), C.int(v75), (*C.uint32_t)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
 			}
 			return 4
 		case 0x1C:
-			if v77 := rd284U32(v85, 280); v77 != 0 {
-				C.sub_5109C0_trade((*C.int)(unsafe.Pointer(unitp)), C.int(v77), (*C.uint32_t)(unsafe.Pointer(uintptr(rd284U16(dp, 2)))))
+			if v77 := uintptr(unsafe.Pointer(ud.Trade70)); v77 != 0 {
+				C.sub_5109C0_trade((*C.int)(unsafe.Pointer(unitp)), C.int(v77), (*C.uint32_t)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
 			}
 			return 4
 		case 0x1E:
-			if v78 := rd284U32(v85, 280); v78 != 0 {
-				C.sub_5108D0(C.int(unit), C.int(v78), C.int(rd284U16(dp, 2)))
+			if v78 := uintptr(unsafe.Pointer(ud.Trade70)); v78 != 0 {
+				C.sub_5108D0(C.int(unit), C.int(v78), C.int(binary.LittleEndian.Uint16(b[2:])))
 			}
 			return 4
 		default:
 			return -1
 		}
 	case 0xF0: // MSG_GAUNTLET
-		v79 := rd284U8(dp, 1)
+		v79 := b[1]
 		if v79 == 3 {
-			v80 := uintptr(rd284U32(v85, 276))
-			v81 := uintptr(rd284U32(v80, 2056))
-			if v81 != 0 && (rd284U32(v81, 16)&0x8000) != 0 {
-				wr284U32(v85, 137*4, 0)
+			v80 := ud.Player
+			v81 := v80.PlayerUnit
+			if v81 != nil && (v81.ObjFlags&0x8000) != 0 {
+				ud.Field137 = 0
 				C.nox_xxx_playerRespawn_4F7EF0((*C.nox_object_t)(unsafe.Pointer(v81)))
 			}
 		} else {
@@ -802,9 +718,9 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		}
 		return 2
 	case 0xF1: // MSG_INVENTORY_FAIL
-		v63 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), C.int(rd284U16(dp, 1)))
+		v63 := C.nox_xxx_equipedItemByCode_4F7920(C.int(unit), C.int(binary.LittleEndian.Uint16(b[1:])))
 		if v63 != 0 {
-			C.nox_xxx_drop_4ED790(unitp, (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(v63)))), (*C.float2)(unsafe.Pointer(unit+56)))
+			C.nox_xxx_drop_4ED790(unitp, (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(v63)))), (*C.float2)(unsafe.Pointer(&obj.PosVec)))
 			cs, freeCS := alloc.CString("pickup.c:CarryingTooMuch")
 			C.nox_xxx_netPriMsgToPlayer_4DA2C0(unitp, (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCS()
@@ -828,7 +744,7 @@ func nox_xxx_bookShowMB_45AD70(a1 C.int) {
 		return
 	}
 	if C.dword_8531A0_2576 == 0 ||
-		C.nox_xxx_guiSpellSortList_45ADF0(C.int(rd284U8(uintptr(C.dword_8531A0_2576), 2251))) != 0 {
+		C.nox_xxx_guiSpellSortList_45ADF0(C.int(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).Info().PlayerClass())) != 0 {
 		C.nox_xxx_book_45B010(a1)
 	} else {
 		v2 := loadStr284("EmptyBook", `C:\NoxPost\src\Client\Gui\guibook.c`, 377)
@@ -887,7 +803,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 					v7 = int32(v67) + 19
 				}
 				C.nox_xxx_drawSetTextColor_434390(C.int(*memmap.PtrInt32(0x5D4594, 1046880)))
-				v9 := rd284U8(uintptr(C.dword_5d4594_1047516), 2251)
+				v9 := bookPlayer().Info().PlayerClass()
 				entry := *memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*v8))
 				var v11 *C.wchar2_t
 				if C.dword_5d4594_1046868 == 1 {
@@ -949,8 +865,8 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 			C.nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v22)
 			v20 = 19
 		}
-		if rd284U8(uintptr(C.dword_5d4594_1047516), 2251) == 2 &&
-			(rd284U32(uintptr(C.dword_5d4594_1047516), 4232) != 0 ||
+		if bookPlayer().Info().PlayerClass() == 2 &&
+			(bookPlayer().SpellLvl[134] != 0 ||
 				(bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(C.nox_common_gameFlags_check_40A5C0(4096)))) {
 			C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), &v70, nil, 0)
 			C.nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), C.int((108-int32(v70))/2+int32(v66)+24), C.int(v14), 128, 0)
@@ -979,7 +895,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 			}
 			C.nox_xxx_drawStringWrap_43FAF0(nil, v28, C.int(int32(v66)+153), C.int(v37), 92, 0)
 		}
-	} else if rd284U8(uintptr(C.dword_5d4594_1047516), 2251) == 0 {
+	} else if bookPlayer().Info().PlayerClass() == 0 {
 		curID := C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932)))
 		C.sub_425450(curID)
 		v33 := C.nox_xxx_abilityGetName_0_425260(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))))
@@ -1057,7 +973,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 			C.nox_xxx_drawStringWrap_43FAF0(nil, v51, C.int((108-int32(v65))/2+int32(v66)+24), C.int(v47), 128, 0)
 			v47 += v3
 		}
-		v64 := rd284I32(uintptr(C.dword_5d4594_1047516), 4*uintptr(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932)))+3696)
+		v64 := int32(bookPlayer().SpellLvl[memmap.Uint32(0x5D4594, 1046960+uintptr(4*C.dword_5d4594_1046932))])
 		v52 := loadStr284("PowerLevel", `C:\NoxPost\src\Client\Gui\guibook.c`, 1206)
 		nox_go_swprintf_fmt_int_284((*C.wchar2_t)(unsafe.Pointer(&v71[0])), v52, C.int(v64))
 		C.nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), &v65, nil, 0)
@@ -1084,7 +1000,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 //export nox_xxx_book_45CF00
 func nox_xxx_book_45CF00(a1 *C.uint32_t) C.int {
 	if *a1 == 1310 {
-		if rd284U8(uintptr(C.dword_5d4594_1047516), 2251) == 0 {
+		if bookPlayer().Info().PlayerClass() == 0 {
 			v3 := loadStr284("ToolTipAbilityTab", `C:\NoxPost\src\Client\Gui\guibook.c`, 1640)
 			C.nox_xxx_cursorSetTooltip_4776B0(v3)
 			return 1
@@ -1381,9 +1297,9 @@ func nox_xxx_lightningProc2_4BAE60(a1, a2 *C.int2, a3 C.int, a4 *C.short, a5, a6
 	}
 	*memmap.PtrUint32(0x5D4594, 1316532) = uint32(a3)
 	if a3 == 1 || a3 == 3 {
-		a4p := uintptr(unsafe.Pointer(a4))
-		*memmap.PtrUint16(0x5D4594, 1316432) = rd284U16(a4p, 0)
-		*memmap.PtrUint16(0x5D4594, 1316434) = rd284U16(a4p, 4)
+		a4p := (*C.int2)(unsafe.Pointer(a4))
+		*memmap.PtrUint16(0x5D4594, 1316432) = uint16(a4p.field_0)
+		*memmap.PtrUint16(0x5D4594, 1316434) = uint16(a4p.field_4)
 		v14 := int32(a1.field_0)
 		v15 := int32(a2.field_0)
 		v16 := v14 - v15
@@ -1433,32 +1349,32 @@ func nox_xxx_lightningProc2_4BAE60(a1, a2 *C.int2, a3 C.int, a4 *C.short, a5, a6
 }
 
 func lightningEndpoints284(a1 *C.int, dr *C.nox_drawable) (a1a, a2a, v18, a3 C.int2, ok bool) {
-	a1p := uintptr(unsafe.Pointer(a1))
-	a2 := uintptr(unsafe.Pointer(dr))
-	if rd284U8(a2, 432) == 0 {
-		v2 := rd284I32(a1p, 0)
-		v3 := rd284I32(a1p, 16)
-		v4 := rd284I32(a1p, 20)
-		v19 := rd284I32(a1p, 4)
-		v18.field_0 = C.int(rd284U16(a2, 437))
+	vp := (*noxrender.Viewport)(unsafe.Pointer(a1))
+	bolt := (*boltData)(unsafe.Pointer(&asDrawable(dr).Union))
+	if bolt.Mode == 0 {
+		v2 := int32(vp.Screen.Min.X)
+		v3 := int32(vp.World.Min.X)
+		v4 := int32(vp.World.Min.Y)
+		v19 := int32(vp.Screen.Min.Y)
+		v18.field_0 = C.int(binary.LittleEndian.Uint16(bolt.Endpoints[0:]))
 		a1a.field_0 = C.int(int32(v18.field_0) + v2 - v3)
-		v6 := int32(rd284U16(a2, 441))
-		v18.field_4 = C.int(rd284U16(a2, 439))
+		v6 := int32(binary.LittleEndian.Uint16(bolt.Endpoints[4:]))
+		v18.field_4 = C.int(binary.LittleEndian.Uint16(bolt.Endpoints[2:]))
 		a1a.field_4 = C.int(v19 - v4 + int32(v18.field_4) - 20)
 		a3.field_0 = C.int(v6)
 		a2a.field_0 = C.int(v2 + v6 - v3)
-		a3.field_4 = C.int(rd284U16(a2, 443))
+		a3.field_4 = C.int(binary.LittleEndian.Uint16(bolt.Endpoints[6:]))
 		a2a.field_4 = C.int(int32(a3.field_4) - v4 + v19 - 20)
 		return a1a, a2a, v18, a3, true
 	}
-	c1 := rd284U32(a2, 437)
+	c1 := binary.LittleEndian.Uint32(bolt.Endpoints[0:])
 	var v8 *C.nox_drawable
 	if C.nox_xxx_netTestHighBit_578B70(C.uint(c1)) != 0 {
 		v8 = C.nox_xxx_netSpriteByCodeStatic_45A720(C.int(c1))
 	} else {
 		v8 = C.nox_xxx_netSpriteByCodeDynamic_45A6F0(C.int(c1))
 	}
-	c2 := rd284U32(a2, 441)
+	c2 := binary.LittleEndian.Uint32(bolt.Endpoints[4:])
 	var v9 *C.nox_drawable
 	if C.nox_xxx_netTestHighBit_578B70(C.uint(c2)) != 0 {
 		v9 = C.nox_xxx_netSpriteByCodeStatic_45A720(C.int(c2))
@@ -1468,20 +1384,20 @@ func lightningEndpoints284(a1 *C.int, dr *C.nox_drawable) (a1a, a2a, v18, a3 C.i
 	if v8 == nil || v9 == nil {
 		return a1a, a2a, v18, a3, false
 	}
-	v8p := uintptr(unsafe.Pointer(v8))
-	v9p := uintptr(unsafe.Pointer(v9))
-	v10 := rd284I32(a1p, 16)
-	v11 := rd284I32(a1p, 0) - v10
-	v12 := rd284I32(a1p, 20)
-	v13 := rd284I32(a1p, 4)
-	a1a.field_0 = C.int(rd284I32(a1p, 0) + rd284I32(v8p, 12) - v10)
-	a1a.field_4 = C.int(v13 + rd284I32(v8p, 16) - v12 - 20)
-	v18.field_0 = C.int(rd284I32(v8p, 12))
-	v18.field_4 = C.int(rd284I32(v8p, 16))
-	a2a.field_0 = C.int(rd284I32(v9p, 12) + v11)
-	a2a.field_4 = C.int(rd284I32(v9p, 16) - v12 + v13 - 20)
-	a3.field_0 = C.int(rd284I32(v9p, 12))
-	a3.field_4 = C.int(rd284I32(v9p, 16))
+	v8p := asDrawable(v8).PosVec
+	v9p := asDrawable(v9).PosVec
+	v10 := int32(vp.World.Min.X)
+	v11 := int32(vp.Screen.Min.X) - v10
+	v12 := int32(vp.World.Min.Y)
+	v13 := int32(vp.Screen.Min.Y)
+	a1a.field_0 = C.int(int32(vp.Screen.Min.X) + int32(v8p.X) - v10)
+	a1a.field_4 = C.int(v13 + int32(v8p.Y) - v12 - 20)
+	v18.field_0 = C.int(int32(v8p.X))
+	v18.field_4 = C.int(int32(v8p.Y))
+	a2a.field_0 = C.int(int32(v9p.X) + v11)
+	a2a.field_4 = C.int(int32(v9p.Y) - v12 + v13 - 20)
+	a3.field_0 = C.int(int32(v9p.X))
+	a3.field_4 = C.int(int32(v9p.Y))
 	return a1a, a2a, v18, a3, true
 }
 
@@ -1505,21 +1421,21 @@ func nox_thing_lightning_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 
 //export nox_thing_chain_lightning_bolt_draw
 func nox_thing_chain_lightning_bolt_draw(a1 *C.int, dr *C.nox_drawable) C.int {
-	a1p := uintptr(unsafe.Pointer(a1))
-	a2 := uintptr(unsafe.Pointer(dr))
+	vp := (*noxrender.Viewport)(unsafe.Pointer(a1))
+	bolt := (*boltData)(unsafe.Pointer(&asDrawable(dr).Union))
 	var a1a, a2a, v19, a3 C.int2
-	if rd284U8(a2, 432) == 0 {
-		v2 := int32(rd284U16(a2, 437))
-		v3 := rd284I32(a1p, 0)
-		v4 := rd284I32(a1p, 16)
-		v5 := rd284I32(a1p, 20)
-		v6 := rd284I32(a1p, 4)
+	if bolt.Mode == 0 {
+		v2 := int32(binary.LittleEndian.Uint16(bolt.Endpoints[0:]))
+		v3 := int32(vp.Screen.Min.X)
+		v4 := int32(vp.World.Min.X)
+		v5 := int32(vp.World.Min.Y)
+		v6 := int32(vp.Screen.Min.Y)
 		v19.field_0 = C.int(v2)
 		a1a.field_0 = C.int(v2 + v3 - v4)
-		v7lo := int32(rd284U16(a2, 439))
-		a2a.field_0 = C.int(v3 + int32(rd284U16(a2, 441)) - v4)
+		v7lo := int32(binary.LittleEndian.Uint16(bolt.Endpoints[2:]))
+		a2a.field_0 = C.int(v3 + int32(binary.LittleEndian.Uint16(bolt.Endpoints[4:])) - v4)
 		v19.field_4 = C.int(v7lo)
-		v8 := int32(rd284U16(a2, 443))
+		v8 := int32(binary.LittleEndian.Uint16(bolt.Endpoints[6:]))
 		a1a.field_4 = C.int(v6 - v5 + v7lo - 20)
 		a3.field_0 = C.int(v8)
 		a2a.field_4 = C.int(v8 - v5 + v6 - 20)
@@ -1544,7 +1460,7 @@ func nox_thing_chain_lightning_bolt_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 
 //export nox_thing_energy_bolt_draw
 func nox_thing_energy_bolt_draw(a1 *C.int, dr *C.nox_drawable) C.int {
-	v22 := int8(rd284U8(uintptr(unsafe.Pointer(dr)), 433))
+	v22 := int8((*boltData)(unsafe.Pointer(&asDrawable(dr).Union)).Lifetime[0])
 	a1a, a2a, v20, a3, ok := lightningEndpoints284(a1, dr)
 	if !ok {
 		return 1
@@ -1561,12 +1477,12 @@ func nox_thing_energy_bolt_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 
 //export nox_thing_green_bolt_draw
 func nox_thing_green_bolt_draw(a1 *C.int, dr *C.nox_drawable) C.int {
-	a2 := uintptr(unsafe.Pointer(dr))
-	if rd284U8(a2, 432) == 0 {
-		v2 := rd284U32(a2, 433)
+	bolt := (*boltData)(unsafe.Pointer(&asDrawable(dr).Union))
+	if bolt.Mode == 0 {
+		v2 := binary.LittleEndian.Uint32(bolt.Lifetime[:])
 		if v2 != 0 {
 			v3 := v2 - 1
-			wr284U32(a2, 433, v3)
+			binary.LittleEndian.PutUint32(bolt.Lifetime[:], v3)
 			if v3 == 0 {
 				C.nox_xxx_spriteDeleteStatic_45A4E0_drawable(dr)
 				return 0
@@ -1607,4 +1523,10 @@ func nox_go_swprintf_s_space_284(dst *C.wchar2_t, s *C.wchar2_t) {
 
 func nox_go_swprintf_fmt_int_284(dst *C.wchar2_t, fmt *C.wchar2_t, v C.int) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), v)
+}
+
+type boltData struct {
+	Mode      byte
+	Lifetime  [4]byte
+	Endpoints [8]byte
 }

@@ -81,8 +81,9 @@ func nox_xxx_tileAlloc_410F60_init() C.int {
 
 //export nox_xxx_tileFree_410FC0_free
 func nox_xxx_tileFree_410FC0_free() {
-	for i := 0; i < int(C.ptr_5D4594_2650668_cap); i++ {
-		if row := *(**C.obj_5D4594_2650668_t)(unsafe.Add(unsafe.Pointer(C.ptr_5D4594_2650668), 4*i)); row != nil {
+	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(C.ptr_5D4594_2650668_cap))
+	for _, row := range rows {
+		if row != nil {
 			C.free(unsafe.Pointer(row))
 		}
 	}

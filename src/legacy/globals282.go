@@ -49,17 +49,11 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
-
-func rd282U8(p, off uintptr) uint8       { return *(*uint8)(unsafe.Pointer(p + off)) }
-func rd282I8(p, off uintptr) int8        { return *(*int8)(unsafe.Pointer(p + off)) }
-func rd282U16(p, off uintptr) uint16     { return *(*uint16)(unsafe.Pointer(p + off)) }
-func rd282I16(p, off uintptr) int16      { return *(*int16)(unsafe.Pointer(p + off)) }
-func wr282U16(p, off uintptr, v uint16)  { *(*uint16)(unsafe.Pointer(p + off)) = v }
-func rd282U32(p, off uintptr) uint32     { return *(*uint32)(unsafe.Pointer(p + off)) }
-func wr282U32(p, off uintptr, v uint32)  { *(*uint32)(unsafe.Pointer(p + off)) = v }
 
 func loadStr282(key, file string, line int) *C.wchar2_t {
 	k, freeK := alloc.CString(key)
@@ -79,11 +73,11 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 	if a2 != 16391 {
 		return 0
 	}
-	v3 := int32(C.nox_xxx_wndGetID_46B0A0((*C.nox_window)(unsafe.Pointer(a3))))
+	a3w := (*C.nox_window)(unsafe.Pointer(a3))
+	v3 := int32(C.nox_xxx_wndGetID_46B0A0(a3w))
 	C.nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
-	a3p := uintptr(unsafe.Pointer(a3))
 	clearFlag := func() {
-		wr282U32(a3p, 9*4, rd282U32(a3p, 9*4)&^2)
+		a3w.draw_data.field_0 &^= 2
 	}
 	switch v3 {
 	case 9001:
@@ -99,7 +93,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 		clearFlag()
 		return 0
 	case 9002:
-		v18 := rd282U32(uintptr(*memmap.PtrUint32(0x852978, 8)), 120)
+		v18 := uint32(AsDrawableP(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x852978, 8)))).ObjFlags)
 		if (v18 & 0x8000) == 0 {
 			sub_445C40()
 			if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
@@ -180,7 +174,7 @@ func sub_445C40() {
 	if (C.nox_xxx_wndGetFlags_46ADA0(C.int(qmp)) & 0x10) != 0 {
 		host := *memmap.PtrUint32(0x852978, 8)
 		if host != 0 && bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
-			st := rd282U32(uintptr(host), 276)
+			st := AsDrawableP(unsafe.Pointer(uintptr(host))).AnimInd
 			if st == 2 || st == 1 || st == 51 {
 				return
 			}
@@ -206,8 +200,7 @@ func sub_445C40() {
 			v6 := C.nox_xxx_wndGetChildByID_46B0C0(qm, 9009)
 			C.nox_window_set_hidden(v6, 1)
 			v7 := C.nox_xxx_wndGetChildByID_46B0C0(qm, 9004)
-			v6p := uintptr(unsafe.Pointer(v6))
-			C.nox_window_setPos_46A9B0(v7, C.int(rd282U32(v6p, 16)), C.int(rd282U32(v6p, 20)))
+			C.nox_window_setPos_46A9B0(v7, v6.off_x, v6.off_y)
 			C.sub_413A00(1)
 			C.sub_46AB20((*C.uint)(unsafe.Pointer(qm)), 220, 285)
 		} else {
@@ -230,8 +223,7 @@ func sub_445C40() {
 					C.nox_xxx_wnd_46ABB0(v13, 1)
 				}
 				v14 := C.nox_xxx_wndGetChildByID_46B0C0(qm, 9004)
-				v13p := uintptr(unsafe.Pointer(v13))
-				C.nox_window_setPos_46A9B0(v14, C.int(rd282U32(v13p, 16)), C.int(rd282U32(v13p, 20)+45))
+				C.nox_window_setPos_46A9B0(v14, v13.off_x, v13.off_y+45)
 			}
 			C.sub_46AB20((*C.uint)(unsafe.Pointer(qm)), 220, 330)
 			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
@@ -279,9 +271,6 @@ func nox_xxx_guiServerPlayersLoad_456270(a1 C.int) C.int {
 
 	v3 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10501)
 	v4 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10502)
-	v3p := uintptr(unsafe.Pointer(v3))
-	v4p := uintptr(unsafe.Pointer(v4))
-	v14 := uintptr(rd282U32(v3p, 8*4))
 	k1, free1 := alloc.CString("UISlider")
 	v13 := unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k1))))
 	free1()
@@ -289,24 +278,24 @@ func nox_xxx_guiServerPlayersLoad_456270(a1 C.int) C.int {
 	v5 := unsafe.Pointer(C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k2))))
 	free2()
 
-	setupList := func(parent *C.nox_window, parentP, dataP uintptr, idSl, idUp, idDn C.int) {
+	setupList := func(parent *C.nox_window, idSl, idUp, idDn C.int) {
 		sl := C.nox_xxx_wndGetChildByID_46B0C0(w, idSl)
 		up := C.nox_xxx_wndGetChildByID_46B0C0(w, idUp)
 		dn := C.nox_xxx_wndGetChildByID_46B0C0(w, idDn)
-		slp := uintptr(unsafe.Pointer(sl))
-		slChild := uintptr(rd282U32(slp, 100*4))
-		wr282U32(slChild, 8, 16)
-		wr282U32(slChild, 12, 10)
+		sl.field_100.width = 16
+		sl.field_100.height = 10
 		C.sub_4B5700(sl, nil, nil, v13, v5, v5)
-		C.nox_xxx_wnd_46B280(C.int(slp), C.int(parentP))
-		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(up))), C.int(parentP))
-		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(dn))), C.int(parentP))
-		wr282U32(dataP, 9*4, uint32(slp))
-		wr282U32(dataP, 7*4, uint32(uintptr(unsafe.Pointer(up))))
-		wr282U32(dataP, 8*4, uint32(uintptr(unsafe.Pointer(dn))))
+		parentP := C.int(uintptr(unsafe.Pointer(parent)))
+		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(sl))), parentP)
+		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(up))), parentP)
+		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(dn))), parentP)
+		data := (*gui.ScrollListBoxData)(parent.widget_data)
+		data.Field_9 = unsafe.Pointer(sl)
+		data.Field_7 = unsafe.Pointer(up)
+		data.Field_8 = unsafe.Pointer(dn)
 	}
-	setupList(v3, v3p, v14, 10517, 10515, 10516)
-	setupList(v4, v4p, uintptr(rd282U32(v4p, 8*4)), 10520, 10518, 10519)
+	setupList(v3, 10517, 10515, 10516)
+	setupList(v4, 10520, 10518, 10519)
 
 	C.sub_456500()
 	v9 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10504)
@@ -328,11 +317,11 @@ func sub_4567C0(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 			return 0
 		}
 		if C.nox_xxx_wndGetID_46B0A0(a3w) == 10502 {
-			v3 := uintptr(unsafe.Pointer(C.sub_4165B0()))
+			v3 := (*server.Settings2)(unsafe.Pointer(C.sub_4165B0()))
 			if C.nox_go_window_call_94_282(C.int(uintptr(unsafe.Pointer(a3))), 16404, 0, 0) < 0 {
 				C.nox_xxx_wnd_46ABB0(w88, 0)
 				C.nox_xxx_wnd_46ABB0(w92, 0)
-			} else if bool(C.nox_common_gameFlags_check_40A5C0(0x8000)) || rd282I8(v3, 53) < 0 {
+			} else if bool(C.nox_common_gameFlags_check_40A5C0(0x8000)) || int8(v3.Field52>>8) < 0 {
 				C.nox_xxx_wnd_46ABB0(w88, 0)
 				C.nox_xxx_wnd_46ABB0(w92, 0)
 			} else {
@@ -396,26 +385,24 @@ func sub_4567C0(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 		if v29 != nil {
 			v7 := C.nox_xxx_wndGetChildByID_46B0C0(wRoot, 10501)
 			v8 := C.int(uintptr(unsafe.Pointer(v7)))
-			v10 := uintptr(uint32(C.nox_go_window_call_94_282(v8, 16404, 0, 0)))
-			for i := int32(rd282U32(v10, 0)); i >= 0; {
+			v10 := unsafe.Slice((*int32)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_282(v8, 16404, 0, 0))))), 1<<20)
+			for idx := 0; v10[idx] >= 0; idx++ {
+				i := v10[idx]
 				v12 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_282(v8, 16406, C.int(i), 0)))))
-				v13 := C.nox_xxx_playerByName_4170D0(v12)
+				v13 := AsPlayerP(unsafe.Pointer(C.nox_xxx_playerByName_4170D0(v12)))
 				if v13 != nil {
-					v13p := uintptr(unsafe.Pointer(v13))
-					if (rd282U8(v13p, 3680)&1) == 0 && (rd282U8(v13p, 4)&1) == 0 {
-						netCode := C.int(rd282U32(v13p, 515*4))
+					if (v13.Field3680&1) == 0 && (v13.WeaponEquip&1) == 0 {
+						netCode := C.int(v13.NetCodeVal)
 						v15 := C.nox_xxx_objGetTeamByNetCode_418C80(netCode)
 						if v15 != nil {
 							if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(v15)))) != 0 {
 								C.sub_4196D0(unsafe.Pointer(v15), unsafe.Pointer(v29), netCode, 1)
 							} else {
-								nox_xxx_createAtImpl_4191D0(C.uchar(rd282U8(uintptr(unsafe.Pointer(v29)), 57)), unsafe.Pointer(v15), 1, netCode, 1)
+								nox_xxx_createAtImpl_4191D0(C.uchar(asTeamP(unsafe.Pointer(v29)).IDVal), unsafe.Pointer(v15), 1, netCode, 1)
 							}
 						}
 					}
 				}
-				v10 += 4
-				i = int32(rd282U32(v10, 0))
 			}
 		}
 	}
@@ -428,7 +415,7 @@ func sub_4567C0(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 
 //export sub_457010
 func sub_457010(a1 C.int, a2 *C.wchar2_t) C.int {
-	v2 := uintptr(unsafe.Pointer(C.sub_4165B0()))
+	v2 := (*server.Settings2)(unsafe.Pointer(C.sub_4165B0()))
 	if C.dword_5d4594_1045684 == 0 {
 		return 0
 	}
@@ -439,8 +426,8 @@ func sub_457010(a1 C.int, a2 *C.wchar2_t) C.int {
 	v9, freeV9 := alloc.New([56]C.wchar2_t{})
 	defer freeV9()
 	C.nox_wcscpy(&v9[0], a2)
-	if bool(C.nox_common_gameFlags_check_40A5C0(96)) || (rd282U8(v2, 52)&0x60) != 0 {
-		v6 := rd282U8(uintptr(uint32(a1)), 57)
+	if bool(C.nox_common_gameFlags_check_40A5C0(96)) || (v2.Field52&0x60) != 0 {
+		v6 := byte(asTeamP(unsafe.Pointer(uintptr(uint32(a1)))).IDVal)
 		if v6 < 3 {
 			var v8 *C.wchar2_t
 			if v6 == 1 {
@@ -460,7 +447,7 @@ func sub_457010(a1 C.int, a2 *C.wchar2_t) C.int {
 
 //export sub_457230
 func sub_457230(a1 *C.wchar2_t) *C.char {
-	v1 := uintptr(unsafe.Pointer(C.sub_4165B0()))
+	v1 := (*server.Settings2)(unsafe.Pointer(C.sub_4165B0()))
 	if C.dword_5d4594_1045684 == 0 {
 		return nil
 	}
@@ -469,18 +456,18 @@ func sub_457230(a1 *C.wchar2_t) *C.char {
 	if v4 == nil {
 		return nil
 	}
-	v4p := uintptr(unsafe.Pointer(v4))
-	v3.field_60 = C.uint32_t(rd282U8(v4p, 57))
-	v3.field_68 = C.uint32_t(rd282U8(v4p, 56))
-	v3.field_64 = C.uint8_t(C.sub_457120(C.int(v4p)))
+	v4t := asTeamP(unsafe.Pointer(v4))
+	v3.field_60 = C.uint32_t(v4t.IDVal)
+	v3.field_68 = C.uint32_t(v4t.ColorInd)
+	v3.field_64 = C.uint8_t(C.sub_457120(C.int(uintptr(unsafe.Pointer(v4)))))
 	C.sub_425770(unsafe.Pointer(v3))
 	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)), (*C.nox_list_item_t)(unsafe.Pointer(v3)))
 	C.nox_wcscpy(&v3.name[0], a1)
 	v8, freeV8 := alloc.New([56]C.wchar2_t{})
 	defer freeV8()
 	C.nox_wcscpy(&v8[0], a1)
-	if bool(C.nox_common_gameFlags_check_40A5C0(96)) || (rd282U8(v1, 52)&0x60) != 0 {
-		v5 := rd282U8(v4p, 57)
+	if bool(C.nox_common_gameFlags_check_40A5C0(96)) || (v1.Field52&0x60) != 0 {
+		v5 := byte(v4t.IDVal)
 		if v5 < 3 {
 			var v7 *C.wchar2_t
 			if v5 == 1 {
@@ -508,21 +495,23 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 	if a1p == nil {
 		return out
 	}
+	dr := asDrawable(a1p)
 	v1 := uintptr(unsafe.Pointer(a1p))
-	v2 := rd282U32(v1, 28*4)
+	v2 := uint32(dr.ObjClass)
 	wSpace, freeSpace := alloc.CString16(" ")
 	defer freeSpace()
 	wSpaceC := (*C.wchar2_t)(unsafe.Pointer(wSpace))
 
 	if (v2 & 0x13001000) == 0 {
 		if (v2 & 0x100) == 0 {
-			res := C.nox_get_thing_pretty_name(C.int(rd282U32(v1, 27*4)))
+			res := C.nox_get_thing_pretty_name(C.int(dr.TypeIDVal))
 			if res != nil {
 				return res
 			}
 			return out
 		}
-		v18 := rd282U32(v1, 29*4)
+		v18 := uint32(dr.ObjSubClass)
+		u := dr.UnionEffect()
 		pkt, freePkt := alloc.New(guideRequest{})
 		defer freePkt()
 		pkt.Op = 0xf3
@@ -531,10 +520,10 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 			pkt.Kind = kind
 		}
 		if (v18 & 1) != 0 {
-			v19 := int32(rd282U32(v1, 108*4))
+			v19 := int32(u.Field_108)
 			if v19 == 0 {
 				sendReq(1)
-				wr282U32(v1, 108*4, 137)
+				u.Field_108 = 137
 			} else if v19 == 137 {
 				return out
 			} else {
@@ -549,10 +538,10 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 				}
 			}
 		} else if (v18 & 2) != 0 {
-			v24 := int32(rd282U32(v1, 108*4))
+			v24 := int32(u.Field_108)
 			if v24 == 0 {
 				sendReq(2)
-				wr282U32(v1, 108*4, 41)
+				u.Field_108 = 41
 			} else if v24 == 41 {
 				return out
 			} else {
@@ -567,10 +556,10 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 				}
 			}
 		} else if (v18 & 4) != 0 {
-			v29 := int32(rd282U32(v1, 108*4))
+			v29 := int32(u.Field_108)
 			if v29 == 0 {
 				sendReq(4)
-				wr282U32(v1, 108*4, 6)
+				u.Field_108 = 6
 			} else if v29 == 6 {
 				return out
 			} else if nox_strman_get_lang_code() == 6 {
@@ -582,7 +571,7 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 				C.nox_wcscat(out, C.nox_xxx_abilityGetName_0_425260(C.int(v29)))
 			}
 		} else {
-			if res := C.nox_get_thing_pretty_name(C.int(rd282U32(v1, 27*4))); res != nil {
+			if res := C.nox_get_thing_pretty_name(C.int(dr.TypeIDVal)); res != nil {
 				return res
 			}
 		}
@@ -592,43 +581,44 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 		return out
 	}
 
-	var v4 unsafe.Pointer
+	var v4 *server.Modifier
 	if (v2 & 0x11001000) != 0 {
-		v4 = unsafe.Pointer(C.nox_xxx_getProjectileClassById_413250(C.int(rd282U32(v1, 27*4))))
+		v4 = (*server.Modifier)(C.nox_xxx_getProjectileClassById_413250(C.int(dr.TypeIDVal)))
 	} else {
-		v4 = unsafe.Pointer(C.nox_xxx_equipClothFindDefByTT_413270(C.int(rd282U32(v1, 27*4))))
+		v4 = (*server.Modifier)(C.nox_xxx_equipClothFindDefByTT_413270(C.int(dr.TypeIDVal)))
 	}
 	if v4 == nil {
-		v33 := C.nox_get_thing_name(C.int(rd282U32(v1, 27*4)))
+		v33 := C.nox_get_thing_name(C.int(dr.TypeIDVal))
 		v5 := loadStr282("NoArmsInfo", `C:\NoxPost\src\client\Gui\ToolTip.c`, 53)
 		nox_go_swprintf_fmt_1_282(out, v5, unsafe.Pointer(v33))
 		return out
 	}
 	var v3, v34, v35, vA1 *C.wchar2_t
 	v7 := v2 & 0x1000000
-	if v7 == 0 || (rd282U32(v1, 29*4)&0x7800000) == 0 {
-		if v8 := uintptr(rd282U32(v1, 108*4)); v8 != 0 {
-			if p := rd282U32(v8, 8); p != 0 {
-				v3 = (*C.wchar2_t)(unsafe.Pointer(uintptr(p)))
+	if v7 == 0 || (uint32(dr.ObjSubClass)&0x7800000) == 0 {
+		u := dr.UnionEffect()
+		if v8 := (*server.ModifierEff)(unsafe.Pointer(uintptr(u.Field_108))); v8 != nil {
+			if p := v8.DescPtr(); p != nil {
+				v3 = (*C.wchar2_t)(unsafe.Pointer(p))
 			}
 		}
-		if v10 := uintptr(rd282U32(v1, 109*4)); v10 != 0 {
-			if p := rd282U32(v10, 8); p != 0 {
-				v34 = (*C.wchar2_t)(unsafe.Pointer(uintptr(p)))
+		if v10 := (*server.ModifierEff)(unsafe.Pointer(uintptr(u.Field_109))); v10 != nil {
+			if p := v10.DescPtr(); p != nil {
+				v34 = (*C.wchar2_t)(unsafe.Pointer(p))
 			}
 		}
-		if v13 := uintptr(rd282U32(v1, 110*4)); v13 != 0 {
-			if p := rd282U32(v13, 8); p != 0 {
-				v35 = (*C.wchar2_t)(unsafe.Pointer(uintptr(p)))
+		if v13 := (*server.ModifierEff)(unsafe.Pointer(uintptr(u.Field_110))); v13 != nil {
+			if p := v13.DescPtr(); p != nil {
+				v35 = (*C.wchar2_t)(unsafe.Pointer(p))
 			}
 		}
-		if v15 := uintptr(rd282U32(v1, 111*4)); v15 != 0 {
-			if p := rd282U32(v15, 12); p != 0 {
-				vA1 = (*C.wchar2_t)(unsafe.Pointer(uintptr(p)))
+		if v15 := (*server.ModifierEff)(unsafe.Pointer(uintptr(u.Field_111))); v15 != nil {
+			if p := v15.SecDescPtr(); p != nil {
+				vA1 = (*C.wchar2_t)(unsafe.Pointer(p))
 			}
 		}
 	}
-	v12 := (*C.wchar2_t)(unsafe.Pointer(uintptr(rd282U32(uintptr(v4), 8))))
+	v12 := (*C.wchar2_t)(unsafe.Pointer(v4.Desc8))
 	switch nox_strman_get_lang_code() {
 	case 2:
 		C.nox_wcscat(out, v12)
@@ -730,11 +720,12 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 
 //export sub_4B6770
 func sub_4B6770(a1 *C.int, dr *C.nox_drawable, a3, a4 C.int) C.int {
-	a1p := uintptr(unsafe.Pointer(a1))
-	v4 := uintptr(unsafe.Pointer(dr))
-	v5 := int32(rd282U32(v4, 444))
-	v6 := int32(rd282U32(v4, 448)) - v5
-	v7 := int32(rd282U32(v4, 448)) - int32(C.gameFrame())
+	vp := asViewportP(unsafe.Pointer(a1))
+	d := asDrawable(dr)
+	u := d.UnionEffect()
+	v5 := int32(u.Field_111)
+	v6 := int32(u.Field_112) - v5
+	v7 := int32(u.Field_112) - int32(C.gameFrame())
 	if v7 == v6 {
 		v7--
 	}
@@ -742,12 +733,12 @@ func sub_4B6770(a1 *C.int, dr *C.nox_drawable, a3, a4 C.int) C.int {
 		C.nox_xxx_spriteDeleteStatic_45A4E0_drawable(dr)
 		return 0
 	}
-	v9 := int32(rd282U32(a1p, 0))
-	v10 := int32(rd282U32(a1p, 4))
-	v11 := v9 + int32(rd282U32(v4, 12)) - int32(rd282U32(a1p, 16))
-	v12 := int32(rd282U32(v4, 16)) - int32(rd282I16(v4, 106)) - int32(rd282I16(v4, 104)) - int32(rd282U32(a1p, 20))
+	v9 := int32(vp.Screen.Min.X)
+	v10 := int32(vp.Screen.Min.Y)
+	v11 := v9 + int32(d.PosVec.X) - int32(vp.World.Min.X)
+	v12 := int32(d.PosVec.Y) - int32(int16(d.ZVal2)) - int32(int16(d.ZVal)) - int32(vp.World.Min.Y)
 	v13 := v10 + v12
-	if v11-10 >= v9 && v13-10 >= v10 && v11+10 < int32(rd282U32(a1p, 8)) && v13+10 < int32(rd282U32(a1p, 12)) {
+	if v11-10 >= v9 && v13-10 >= v10 && v11+10 < int32(vp.Screen.Max.X) && v13+10 < int32(vp.Screen.Max.Y) {
 		v14 := v7 * int32(nox_common_randomIntMinMax_415FF0(0, 4, nil, 213)) / v6
 		if v14 != 0 {
 			xLeft, freeX := alloc.New(C.int2{field_0: C.int(v11), field_4: C.int(v13)})
@@ -770,26 +761,26 @@ func nox_thing_magic_sparkle_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 
 //export nox_thing_pixie_draw
 func nox_thing_pixie_draw(a1 *C.int, dr *C.nox_drawable) C.int {
-	a1p := uintptr(unsafe.Pointer(a1))
-	a2 := uintptr(unsafe.Pointer(dr))
-	v3 := rd282I16(a2, 104)
+	vp := asViewportP(unsafe.Pointer(a1))
+	d := asDrawable(dr)
+	v3 := int16(d.ZVal)
 	if nox_common_randomIntMinMax_415FF0(0, 100, nil, 503) < 50 {
 		if v3 > 0 {
-			wr282U16(a2, 104, uint16(v3-1))
+			d.ZVal = uint16(v3 - 1)
 		}
 	} else if v3 < 35 {
-		wr282U16(a2, 104, uint16(v3+1))
+		d.ZVal = uint16(v3 + 1)
 	}
-	v5 := int32(rd282U32(a1p, 0))
-	v6 := int32(rd282U32(a1p, 4))
-	v7 := v5 + int32(rd282U32(a2, 12)) - int32(rd282U32(a1p, 16))
-	v8 := v6 + int32(rd282U32(a2, 16)) - int32(rd282I16(a2, 106)) - int32(rd282I16(a2, 104)) - int32(rd282U32(a1p, 20))
-	if v7-10 >= v5 && v8-10 >= v6 && v7+10 < int32(rd282U32(a1p, 8)) && v8+10 < int32(rd282U32(a1p, 12)) {
+	v5 := int32(vp.Screen.Min.X)
+	v6 := int32(vp.Screen.Min.Y)
+	v7 := v5 + int32(d.PosVec.X) - int32(vp.World.Min.X)
+	v8 := v6 + int32(d.PosVec.Y) - int32(int16(d.ZVal2)) - int32(int16(d.ZVal)) - int32(vp.World.Min.Y)
+	if v7-10 >= v5 && v8-10 >= v6 && v7+10 < int32(vp.Screen.Max.X) && v8+10 < int32(vp.Screen.Max.Y) {
 		v15, freeV15 := alloc.New(C.int2{field_0: C.int(v7), field_4: C.int(v8)})
 		C.sub_4B6720(v15, C.int(*memmap.PtrUint32(0x5D4594, 1313560)), 10, 4)
 		freeV15()
-		v9 := v5 + int32(rd282U32(a2, 32)) - int32(rd282U32(a1p, 16))
-		v10 := v6 + int32(rd282U32(a2, 36)) - int32(rd282I16(a2, 104)) - int32(rd282U32(a1p, 20))
+		v9 := v5 + int32(d.Field_8) - int32(vp.World.Min.X)
+		v10 := v6 + int32(d.Field_9) - int32(int16(d.ZVal)) - int32(vp.World.Min.Y)
 		v11 := v7 - v9
 		v12 := v8 - v10
 		if v11*v11+v12*v12 > 400 {
@@ -815,9 +806,9 @@ func nox_thing_pixie_dust_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 
 //export nox_thing_blue_rain_spark_draw
 func nox_thing_blue_rain_spark_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
-	a2 := uintptr(unsafe.Pointer(dr))
+	d := asDrawable(dr)
 	res := C.sub_4B6970(a1, dr, C.int(C.nox_color_white_2523948), C.int(C.dword_5d4594_1313540))
-	if res == 1 && rd282U8(a2, 296) >= 5 {
+	if res == 1 && uint8(d.VelZ) >= 5 {
 		v3 := *memmap.PtrUint32(0x5D4594, 1313688)
 		if v3 == 0 {
 			k, freeK := alloc.CString("WhiteSpark")
@@ -825,20 +816,22 @@ func nox_thing_blue_rain_spark_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 			freeK()
 			*memmap.PtrUint32(0x5D4594, 1313688) = v3
 		}
-		v4 := uintptr(unsafe.Pointer(C.nox_xxx_spriteLoadAdd_45A360_drawable(C.int(v3), C.int(rd282U32(a2, 12)), C.int(rd282U32(a2, 16)))))
-		if v4 != 0 {
-			if int32(v4) != -432 {
-				wr282U32(v4, 432, rd282U32(a2, 12)<<12)
-				wr282U32(v4, 436, rd282U32(a2, 16)<<12)
-				*(*uint8)(unsafe.Pointer(v4 + 299)) = uint8(nox_common_randomIntMinMax_415FF0(0, 255, nil, 605))
-				wr282U32(v4, 440, uint32(nox_common_randomIntMinMax_415FF0(1, 1611, nil, 608)))
-				wr282U32(v4, 448, uint32(C.gameFrame())+uint32(nox_common_randomIntMinMax_415FF0(10, 96, nil, 611)))
-				wr282U32(v4, 444, uint32(C.gameFrame()))
+		v4c := C.nox_xxx_spriteLoadAdd_45A360_drawable(C.int(v3), C.int(d.PosVec.X), C.int(d.PosVec.Y))
+		if v4c != nil {
+			v4 := asDrawable(v4c)
+			if int32(uintptr(unsafe.Pointer(v4c))) != -432 {
+				u := v4.UnionEffect()
+				u.Field_108 = uint32(d.PosVec.X) << 12
+				u.Field_109 = uint32(d.PosVec.Y) << 12
+				v4.Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, nil, 605))
+				u.Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1, 1611, nil, 608))
+				u.Field_112 = uint32(C.gameFrame()) + uint32(nox_common_randomIntMinMax_415FF0(10, 96, nil, 611))
+				u.Field_111 = uint32(C.gameFrame())
 			}
-			wr282U16(v4, 104, uint16(nox_common_randomIntMinMax_415FF0(5, 15, nil, 618)))
-			wr282U16(v4, 106, 0)
-			*(*uint8)(unsafe.Pointer(v4 + 296)) = uint8(nox_common_randomIntMinMax_415FF0(0, 8, nil, 620))
-			C.nox_xxx_sprite_45A110_drawable((*C.nox_drawable)(unsafe.Pointer(v4)))
+			v4.ZVal = uint16(nox_common_randomIntMinMax_415FF0(5, 15, nil, 618))
+			v4.ZVal2 = 0
+			v4.VelZ = int8(nox_common_randomIntMinMax_415FF0(0, 8, nil, 620))
+			C.nox_xxx_sprite_45A110_drawable(v4c)
 		}
 		C.nox_xxx_spriteDeleteStatic_45A4E0_drawable(dr)
 		return 0
@@ -848,8 +841,9 @@ func nox_thing_blue_rain_spark_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 
 //export nox_thing_rain_orb_draw
 func nox_thing_rain_orb_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
-	a1p := uintptr(unsafe.Pointer(a1))
-	a2 := uintptr(unsafe.Pointer(dr))
+	vp := asViewportP(unsafe.Pointer(a1))
+	d := asDrawable(dr)
+	u := d.UnionEffect()
 	if C.dword_5d4594_1313692 == 0 {
 		k1, free1 := alloc.CString("RainOrbWhite")
 		C.dword_5d4594_1313692 = C.uint32_t(C.nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k1))))
@@ -858,26 +852,27 @@ func nox_thing_rain_orb_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 		*memmap.PtrUint32(0x5D4594, 1313696) = uint32(C.nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k2))))
 		free2()
 	}
-	v3 := rd282I16(a2, 104)
+	v3 := int16(d.ZVal)
 	if v3 > 0 {
 		xLeft, freeX := alloc.New(C.int2{
-			field_0: C.int(int32(rd282U32(a1p, 0)) + int32(rd282U32(a2, 12)) - int32(rd282U32(a1p, 16))),
-			field_4: C.int(int32(rd282U32(a2, 16)) + int32(rd282U32(a1p, 4)) - int32(rd282U32(a1p, 20)) - int32(v3)),
+			field_0: C.int(int32(vp.Screen.Min.X) + int32(d.PosVec.X) - int32(vp.World.Min.X)),
+			field_4: C.int(int32(d.PosVec.Y) + int32(vp.Screen.Min.Y) - int32(vp.World.Min.Y) - int32(v3)),
 		})
 		v17 := *memmap.PtrUint32(0x5D4594, 1313588)
-		if rd282U32(a2, 108) != uint32(C.dword_5d4594_1313692) {
+		if d.TypeIDVal != uint32(C.dword_5d4594_1313692) {
 			v17 = uint32(C.dword_5d4594_1313536)
 		}
-		C.sub_4B6720(xLeft, C.int(v17), C.int(rd282U8(a2, 442)), 5)
-		v19 := int32(rd282I16(a2, 104)) - int32(rd282I16(a2, 440))
+		radius := int32(uint8(u.Field_110 >> 16))
+		C.sub_4B6720(xLeft, C.int(v17), C.int(radius), 5)
+		v19 := int32(int16(d.ZVal)) - int32(int16(u.Field_110))
 		C.nox_client_drawSetColor_434460(C.int(v17))
 		C.nox_client_drawAddPoint_49F500(xLeft.field_0, xLeft.field_4)
 		C.nox_xxx_rasterPointRel_49F570(0, C.int(v19))
 		C.nox_client_drawLineFromPoints_49E4B0()
-		wr282U16(a2, 440, rd282U16(a2, 104))
-		wr282U16(a2, 104, uint16(rd282I16(a2, 104)+int16(rd282I8(a2, 296))))
+		u.Field_110 = u.Field_110&0xffff0000 | uint32(d.ZVal)
+		d.ZVal = uint16(int16(d.ZVal) + int16(d.VelZ))
 		C.nox_client_drawSetColor_434460(C.int(*memmap.PtrUint32(0x5D4594, 1313592)))
-		C.nox_xxx_drawPointMB_499B70(xLeft.field_0, xLeft.field_4, C.int(int32(rd282U8(a2, 442))/3))
+		C.nox_xxx_drawPointMB_499B70(xLeft.field_0, xLeft.field_4, C.int(radius/3))
 		freeX()
 		return 1
 	}
@@ -889,21 +884,21 @@ func nox_thing_rain_orb_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 		*memmap.PtrUint32(0x5D4594, 1313704) = uint32(C.nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k2))))
 		free2()
 	}
-	v4 := int32(rd282U32(a2, 12))
-	v5 := int32(rd282U32(a2, 16))
+	v4 := int32(d.PosVec.X)
+	v5 := int32(d.PosVec.Y)
 	v24, free24 := alloc.New(C.float2{
-		field_0: C.float(float64(v4 - int32(rd282U32(a2, 108*4)))),
-		field_4: C.float(float64(v5 - int32(rd282U32(a2, 436)))),
+		field_0: C.float(float64(v4 - int32(u.Field_108))),
+		field_4: C.float(float64(v5 - int32(u.Field_109))),
 	})
 	v7 := uintptr(C.nox_xxx_math_509ED0(v24))
 	free24()
 	points, free23 := alloc.New(orbEndpoints{})
-	points.TargetX = uint16(int16(float32(float64(*memmap.PtrFloat32(0x587000, 194136+8*v7))*150.0 + float64(int32(rd282U32(a2, 108*4))))))
-	points.TargetY = uint16(int16(float32(float64(*memmap.PtrFloat32(0x587000, 194140+8*v7))*150.0 + float64(int32(rd282U32(a2, 109*4))))))
+	points.TargetX = uint16(int16(float32(float64(*memmap.PtrFloat32(0x587000, 194136+8*v7))*150.0 + float64(int32(u.Field_108)))))
+	points.TargetY = uint16(int16(float32(float64(*memmap.PtrFloat32(0x587000, 194140+8*v7))*150.0 + float64(int32(u.Field_109)))))
 	points.X = uint16(v4)
 	points.Y = uint16(v5 + 20)
 	v11 := *memmap.PtrUint32(0x5D4594, 1313700)
-	if rd282U32(a2, 27*4) != uint32(C.dword_5d4594_1313692) {
+	if d.TypeIDVal != uint32(C.dword_5d4594_1313692) {
 		v11 = *memmap.PtrUint32(0x5D4594, 1313704)
 	}
 	v12 := C.char(nox_common_randomIntMinMax_415FF0(6, 8, nil, 793))

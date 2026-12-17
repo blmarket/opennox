@@ -36,7 +36,7 @@ func sub_4ED050(a1, a2 C.int) {
 		pi := unsafe.Pointer(i)
 		if uint32(ldU16(pi, 4)) == crownID {
 			v4 := ldPtr(pi, 748)
-			nox_xxx_dropCrown_4ED5E0(a1, C.int(i), (*C.int)(unsafe.Add(p1, 56)))
+			nox_xxx_dropCrown_4ED5E0(a1, C.int(i), (*C.int)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 			stU32(v4, 4, uint32(a2))
 		}
 	}
@@ -187,7 +187,11 @@ func nox_GlyphDrop_4ED500(a1, a2 C.int, a3 *C.float2) C.int {
 	}
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
-	*(*C.float2)(unsafe.Add(ldPtr(p2, 692), 28)) = *a3
+	type trapInit344 struct {
+		_   [28]byte
+		Pos C.float2
+	}
+	(*trapInit344)(AsObjectP(p2).InitData).Pos = *a3
 	v5, freeV5 := alloc.New(C.float2{})
 	v5.field_0 = C.float(ldF32(p1, 56)) - a3.field_0
 	v5.field_4 = C.float(ldF32(p1, 60)) - a3.field_4
@@ -227,7 +231,7 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 			for v6 := nox_xxx_getFirstPlayerUnit_4DA7C0(); v6 != nil; v6 = nox_xxx_getNextPlayerUnit_4DA7F0(v6) {
 				pv6 := unsafe.Pointer(v6)
 				v7 := ldPtr(pv6, 748)
-				if C.nox_xxx_teamCompare2_419180(unsafe.Add(pv6, 48), C.uchar(ldU8(p2, 52))) != 0 && ldU32(v7, 264) < v4 {
+				if C.nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(pv6).TeamVal), C.uchar(ldU8(p2, 52))) != 0 && ldU32(v7, 264) < v4 {
 					v4 = ldU32(v7, 264)
 					v5 = pv6
 				}
@@ -244,7 +248,7 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 	C.nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), 30)
 	v11, freeV11 := alloc.New(teamNotice{})
 	v11.Unit.set(ldU32(p1, 36))
-	if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p1, 48)))) != 0 {
+	if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
 		v11.Team.set(uint32(ldU8(p1, 52)))
 	} else {
 		v11.Team.set(0)
@@ -338,7 +342,7 @@ func nox_xxx_invForceDropItem_4ED930(a1 C.int, a2 *C.uint32_t) C.int {
 	p1 := intPtr(a1)
 	v3, freeV3 := alloc.New(C.float2{})
 	defer freeV3()
-	sub_4ED970(50.0, (*C.float2)(unsafe.Add(p1, 56)), v3)
+	sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), v3)
 	return nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(a2)), v3)
 }
 
@@ -474,7 +478,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *C.uint32_t) *C.uint32_t {
 		chk := C.nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v10))
 		res = uintptr(chk)
 		if chk != 0 {
-			res = uintptr(nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(v10)), (*C.float2)(unsafe.Add(p1, 56))))
+			res = uintptr(nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(v10)), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))))
 		}
 		v10 = v11
 	}

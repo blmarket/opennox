@@ -47,5 +47,5 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *C.int) *C.int {
 	for i := 0; i < 32; i++ {
 		stU32(p, 560+4*i, ldU32(p, 560+4*i)&0xFFFFF000|0x2000000)
 	}
-	return (*C.int)(unsafe.Add(p, 560+4*32))
+	return (*C.int)(unsafe.Pointer(&AsObjectP(p).Init))
 }

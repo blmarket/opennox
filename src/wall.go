@@ -153,17 +153,17 @@ func (w *Wall) open() {
 	if !w.Flags4.Has(wall.FlagSecret) {
 		return
 	}
-	p := w.Data
-	st := *(*uint8)(unsafe.Add(p, 21))
+	p := (*server.SecretWallData)(w.Data)
+	st := p.State
 	if st != 3 && st != 4 {
-		*(*uint8)(unsafe.Add(p, 21)) = 4
+		p.State = 4
 		s := w.Server()
 		if s.Walls.NoWallSounds {
 			return
 		}
 		pos := types.Pointf{
-			X: float32(int32(*(*uint32)(unsafe.Add(p, 4)))*23) + 11.5,
-			Y: float32(int32(*(*uint32)(unsafe.Add(p, 8)))*23) + 11.5,
+			X: float32(p.X*23) + 11.5,
+			Y: float32(p.Y*23) + 11.5,
 		}
 		sndName := w.Def().OpenSound()
 		s.Audio.EventPos(sound.ByName(sndName), pos, 0, 0)
@@ -174,17 +174,17 @@ func (w *Wall) close() {
 	if !w.Flags4.Has(wall.FlagSecret) {
 		return
 	}
-	p := w.Data
-	st := *(*uint8)(unsafe.Add(p, 21))
+	p := (*server.SecretWallData)(w.Data)
+	st := p.State
 	if st != 1 && st != 2 {
-		*(*uint8)(unsafe.Add(p, 21)) = 2
+		p.State = 2
 		s := w.Server()
 		if s.Walls.NoWallSounds {
 			return
 		}
 		pos := types.Pointf{
-			X: float32(int32(*(*uint32)(unsafe.Add(p, 4)))*23) + 11.5,
-			Y: float32(int32(*(*uint32)(unsafe.Add(p, 8)))*23) + 11.5,
+			X: float32(p.X*23) + 11.5,
+			Y: float32(p.Y*23) + 11.5,
 		}
 		sndName := w.Def().CloseSound()
 		s.Audio.EventPos(sound.ByName(sndName), pos, 0, 0)
@@ -325,7 +325,7 @@ func (s *Server) Nox_xxx_damageToMap_534BC0(gx, gy int, dmg int, dtyp object.Dam
 		return v7
 	}()) == nil || (func() bool {
 		v8 = 99999999
-		return (int32(*(*uint8)(unsafe.Add(unsafe.Pointer(v7), 8))) & 4) == 0
+		return !v7.Class().Has(object.ClassPlayer)
 	}()) {
 		v8 = dmg
 	}
@@ -366,7 +366,7 @@ func (s *Server) Nox_xxx_wall_4DF1E0(a1 int) {
 		return
 	}
 	for it := s.Objs.First(); it != nil; it = it.Next() {
-		if it.Class().Has(object.ClassDoor) && *(*byte)(unsafe.Add(it.UpdateData, 48)) != 0 {
+		if it.Class().Has(object.ClassDoor) && (*server.DoorUpdateData)(it.UpdateData).Field48 != 0 {
 			s.Sub_4D6A20(a1, it)
 		}
 	}
@@ -377,11 +377,11 @@ func (s *Server) Nox_xxx_wall_4DF1E0(a1 int) {
 }
 func sub_4DF2A0(a1 int8) {
 	v1 := int32(1) << a1
-	for it := nox_xxx_wallSecretGetFirstWall_410780(); it != nil; it = nox_xxx_wallSecretNext_410790(it) {
-		if *(*int32)(unsafe.Add(it, 4*5))&8 != 0 {
-			*(*int32)(unsafe.Add(it, 4*7)) |= v1
+	for it := (*server.SecretWallData)(nox_xxx_wallSecretGetFirstWall_410780()); it != nil; it = it.Next {
+		if it.Flags&8 != 0 {
+			it.Players |= v1
 		} else {
-			*(*int32)(unsafe.Add(it, 4*7)) &^= v1
+			it.Players &^= v1
 		}
 	}
 }

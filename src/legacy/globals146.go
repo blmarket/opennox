@@ -30,7 +30,7 @@ func scanWord(p *C.char) ([]byte, *C.char, bool) {
 	for ; ldU8(s, i) != 0 && !isSpace(ldU8(s, i)); i++ {
 		w = append(w, ldU8(s, i))
 	}
-	return append(w, 0), (*C.char)(unsafe.Add(s, i)), len(w) != 0
+	return append(w, 0), &unsafe.Slice(p, i+1)[i], len(w) != 0
 }
 
 // findSoundWord is the sound of the word w (of a terminating zero).
@@ -113,7 +113,7 @@ func sub_5364E0(a1 *C.char, a2 C.int) C.int {
 	// uninitialized name.)
 	p := intPtr(a2)
 	w, _, _ := scanWord(a1)
-	copy(unsafe.Slice((*byte)(unsafe.Add(p, 16)), len(w)), w)
+	copy(unsafe.Slice((*byte)(p), 16+len(w))[16:], w)
 	stU32(p, 12, 0)
 	return 1
 }

@@ -15,6 +15,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the starts of the blocks of the shields of the monsters, the skips of the scripts
@@ -25,6 +26,14 @@ import (
 // nox_binfile_fseek_409050.
 const seekCur = 1
 
+func monsterAIStackAt(ud *server.MonsterUpdateData, idx int) unsafe.Pointer {
+	if idx >= 0 {
+		return unsafe.Pointer(&ud.AIStack[idx])
+	}
+	// Legacy C code indexes AIStack[-1] when AIStackInd == -1 (offset 528 = 552 - 24).
+	return unsafe.Pointer(&(*[unsafe.Sizeof(*ud)]byte)(unsafe.Pointer(ud))[int(unsafe.Offsetof(ud.AIStack))+idx*int(unsafe.Sizeof(ud.AIStack[0]))])
+}
+
 //export nox_xxx_monsterShieldBlockStart_532070
 func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
 	// The update of the block of the shield of the monster a1, of the action of the top of its
@@ -34,8 +43,8 @@ func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
 	// 0x10 of the subclass (at 12). Its result is the low byte of the end, of the subclass, or of
 	// the pushed action.
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	v1 := unsafe.Add(ud, 24*(int(int8(ldU8(ud, 544)))+23))
+	ud := (*server.MonsterUpdateData)(AsObjectP(p).UpdateData)
+	v1 := monsterAIStackAt(ud, int(ud.AIStackInd))
 	if nox_xxx_monsterTestBlockShield_533E70((*nox_object_t)(p)) != 0 {
 		stU32(v1, 4, gameFrame()+(gameFPS()>>1))
 	}
@@ -115,16 +124,21 @@ func sub_526950() *C.char {
 	sep := internCStr("-")
 	// (The C code reads the table at 2487672 again for the copies of the names and the entries past
 	// the first: of the table allocated, which the loop does not change.)
+	type prefabEntry248 struct {
+		Name  [60]C.char
+		Flags uint32
+	}
+	ents := unsafe.Slice((*prefabEntry248)(result), int(v0))
 	for v7 := int32(0); ; {
-		ent := unsafe.Add(result, 64*int(v7))
+		ent := &ents[v7]
 		C.strcpy(v8, (*C.char)(intPtr(sub_5029F0(C.int(v7)))))
-		C.strcpy((*C.char)(ent), v8)
+		C.strcpy(&ent.Name[0], v8)
 		C.strtok(v8, sep)
 		C.strtok(nil, sep)
 		if v4 := C.strtok(nil, sep); v4 != nil {
 			for v5 := uintptr(0); memmap.Uint8(0x587000, 255032+v5) != 0; v5++ {
 				if C.strchr(v4, C.int(C.char(memmap.Uint8(0x587000, 255032+v5)))) != nil {
-					stU32(ent, 60, ldU32(ent, 60)|1<<v5)
+					ent.Flags |= 1 << v5
 				}
 			}
 		}

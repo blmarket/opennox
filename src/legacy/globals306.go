@@ -40,6 +40,8 @@ static void g306_localtime(void* p) {
 */
 import "C"
 import (
+	"encoding/binary"
+	"github.com/opennox/opennox/v1/server"
 	"math"
 	"strings"
 	"unsafe"
@@ -50,8 +52,8 @@ import (
 
 //export nox_xxx_guiEnchantment_41B9C0
 func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
-	a1 := (*[200]uint32)(a1p)
-	v19 := uintptr(a1[187])
+	a1 := AsObjectP(a1p)
+	ud := (*server.PlayerUpdateData)(a1.UpdateData)
 	var v16 uint8 = 1
 	var v18 uint32 = 5
 	C.g306_fread(unsafe.Pointer(&v18), 2)
@@ -89,8 +91,8 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 					C.g306_fread(unsafe.Pointer(&v21), 1)
 				}
 				v24[0] = C.int(uintptr(a1p))
-				v24[1] = C.int(a1[14])
-				v24[2] = C.int(a1[15])
+				v24[1] = C.int(math.Float32bits(a1.PosVec.X))
+				v24[2] = C.int(math.Float32bits(a1.PosVec.Y))
 				v8 := C.nox_xxx_getEnchantSpell_424920(C.int(v6))
 				obj := (*C.nox_object_t)(a1p)
 				C.nox_xxx_spellAccept_4FD400(v8, obj, obj, obj, unsafe.Pointer(&v24[0]), C.int(uint8(v21)))
@@ -99,13 +101,15 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 					v9 = uint16(C.gameFPS())
 					v17 = uint32(C.gameFPS())
 				}
-				*(*uint16)(unsafe.Add(a1p, uintptr(v6+172)*2)) = v9
+				if v6 >= 0 && v6 < len(a1.BuffsDur) {
+					a1.BuffsDur[v6] = v9
+				}
 				if v6 == 26 && int16(v18) >= 3 {
 					var v23 uint32
 					C.g306_fread(unsafe.Pointer(&v23), 4)
 					v10 := uintptr(uint32(C.sub_4FF2D0(51, C.int(uintptr(a1p)))))
 					if v10 != 0 {
-						*(*uint32)(unsafe.Pointer(v10 + 72)) = v23
+						(*server.DurSpell)(unsafe.Pointer(v10)).Field72 = int32(v23)
 					}
 				}
 			}
@@ -119,21 +123,21 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 					var v20 uint32 = uint32(uint8(C.strlen(v3)))
 					C.g306_fread(unsafe.Pointer(&v20), 1)
 					C.g306_fread(unsafe.Pointer(v3), C.uint(uint8(v20)))
-					C.g306_fread(unsafe.Add(a1p, uintptr(2*i+344)), 2)
+					C.g306_fread(unsafe.Pointer(&a1.BuffsDur[i]), 2)
 					var v21 uint32 = uint32(uint8(C.nox_xxx_buffGetPower_4FF570(obj, C.int(i))))
 					C.g306_fread(unsafe.Pointer(&v21), 1)
 					if i == 26 {
 						var v17 uint32 = 100
 						v4 := uintptr(uint32(C.sub_4FF2D0(51, C.int(uintptr(a1p)))))
 						if v4 != 0 {
-							v17 = *(*uint32)(unsafe.Pointer(v4 + 72))
+							v17 = uint32((*server.DurSpell)(unsafe.Pointer(v4)).Field72)
 						}
 						C.g306_fread(unsafe.Pointer(&v17), 4)
 					}
 				}
 			}
 		}
-		if int16(v18) >= 5 && *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v19 + 276))) + 2251)) == 0 {
+		if int16(v18) >= 5 && ud.Player.PlayerClass() == 0 {
 			obj := (*C.nox_object_t)(a1p)
 			v14 := uint8(C.nox_common_playerIsAbilityActive_4FC250(obj, 1))
 			C.g306_fread(unsafe.Pointer(&v14), 1)
@@ -164,7 +168,7 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 			}
 		}
 	}
-	if uint16(v18) == 4 && *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v19 + 276))) + 2251)) == 0 {
+	if uint16(v18) == 4 && ud.Player.PlayerClass() == 0 {
 		obj := (*C.nox_object_t)(a1p)
 		v14 := uint8(C.nox_common_playerIsAbilityActive_4FC250(obj, 1))
 		C.g306_fread(unsafe.Pointer(&v14), 1)
@@ -199,8 +203,7 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 
 //export sub_41BEC0
 func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
-	v1 := uintptr(a1p)
-	v2 := uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v1 + 748))) + 276)))
+	pl := (*server.PlayerUpdateData)(AsObjectP(a1p).UpdateData).Player
 	var flag uint8 = 1
 	var v10 uint32 = 1
 	C.g306_fread(unsafe.Pointer(&v10), 2)
@@ -218,21 +221,21 @@ func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		return 0
 	}
 	var v8 uint32
-	for i := uintptr(*(*uint32)(unsafe.Pointer(v2 + 3644))); i != 0; i = uintptr(*(*uint32)(unsafe.Pointer(i + 64))) {
+	for i := pl.Journal; i != nil; i = i.Next {
 		v8++
 	}
 	C.g306_fread(unsafe.Pointer(&v8), 2)
 	if C.nox_crypt_IsReadOnly() != 1 {
 		if uint16(v8) > 0 {
-			v6 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 3644)))
-			for j := uintptr(*(*uint32)(unsafe.Pointer(v6 + 64))); j != 0; j = uintptr(*(*uint32)(unsafe.Pointer(j + 64))) {
+			v6 := pl.Journal
+			for j := v6.Next; j != nil; j = j.Next {
 				v6 = j
 			}
-			for ; v6 != 0; v6 = uintptr(*(*uint32)(unsafe.Pointer(v6 + 68))) {
+			for ; v6 != nil; v6 = v6.Prev {
 				var v9 uint32 = uint32(uint8(C.strlen((*C.char)(unsafe.Pointer(v6)))))
 				C.g306_fread(unsafe.Pointer(&v9), 1)
-				C.g306_fread(unsafe.Pointer(v6), C.uint(uint8(v9)))
-				C.g306_fread(unsafe.Pointer(v6+72), 2)
+				C.g306_fread(unsafe.Pointer(&v6.EntryBuf[0]), C.uint(uint8(v9)))
+				C.g306_fread(unsafe.Pointer(&v6.Field3), 2)
 			}
 		}
 		return 1
@@ -258,7 +261,7 @@ func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 //export sub_41C080
 func sub_41C080(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := (*C.nox_object_t)(a1p)
-	v2 := uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Add(a1p, 748))) + 276)))
+	pl := (*server.PlayerUpdateData)(AsObjectP(a1p).UpdateData).Player
 	if bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) {
 		return 1
 	}
@@ -278,12 +281,19 @@ func sub_41C080(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		}
 	}
 	if C.nox_crypt_IsReadOnly() == 0 {
-		C.strcpy((*C.char)(unsafe.Pointer(v2+4760)), C.nox_xxx_mapGetMapName_409B40())
+		alloc.StrCopyZero(pl.SaveNameBuf[:], C.GoString(C.nox_xxx_mapGetMapName_409B40()))
 	}
-	var v4 uint32 = uint32(C.strlen((*C.char)(unsafe.Pointer(v2 + 4760))))
-	C.g306_fread(unsafe.Pointer(&v4), 2)
-	C.g306_fread(unsafe.Pointer(v2+4760), C.uint(2*uint32(uint16(v4))))
-	*(*uint8)(unsafe.Pointer(v2 + 4760 + uintptr(uint16(v4)))) = 0
+	n := uint16(len(alloc.GoStringS(pl.SaveNameBuf[:])))
+	C.g306_fread(unsafe.Pointer(&n), 2)
+	wire := saveMapNameWire(pl, n)
+	if wire == nil {
+		return 0
+	}
+	if n != 0 {
+		C.g306_fread(unsafe.Pointer(&wire[0]), C.uint(len(wire)))
+	}
+	copy(pl.SaveNameBuf[:], wire)
+	pl.SaveNameBuf[n] = 0
 	var result C.int
 	if int16(ver) >= 2 {
 		if C.nox_crypt_IsReadOnly() != 0 {
@@ -336,14 +346,14 @@ func sub_41C280(a1 unsafe.Pointer) C.int {
 		if int16(v4) >= 3 {
 			v2 := C.nox_common_playerInfoGetByID_417040(C.int(C.nox_player_netCode_85319C))
 			if v2 != nil {
-				b = *(*uint8)(unsafe.Add(unsafe.Pointer(v2), 3648))
+				b = byte(asPlayerS(v2).SummonOrderAll)
 			} else {
 				b = 4
 			}
 			C.g306_fread(unsafe.Pointer(&b), 1)
 			if C.nox_crypt_IsReadOnly() == 1 {
 				if bool(C.nox_common_gameFlags_check_40A5C0(2048)) {
-					pid := *(*uint8)(unsafe.Add(unsafe.Pointer(v2), 2064))
+					pid := asPlayerS(v2).PlayerInd
 					C.nox_xxx_orderUnitLocal_500C70(C.int(pid), C.int(b))
 				}
 			}
@@ -434,20 +444,27 @@ func nox_xxx_parseFileInfoData_41C3B0(a1 C.int) C.int {
 
 //export sub_41CAC0
 func sub_41CAC0(a1 *C.char, a2 unsafe.Pointer) {
+	// The native entry point requires a caller-sized destination.
+	readPlayerSections(a1, a2, math.MaxInt)
+}
+
+func readPlayerSections(a1 *C.char, dst unsafe.Pointer, capacity int) {
 	f := C.nox_binfile_open_408CC0(a1, 0)
 	if f == nil {
 		return
 	}
+	defer C.nox_binfile_close_408D90(f)
 	if C.nox_binfile_cryptSet_408D40(f, 27) == 0 {
 		return
 	}
-	v3 := a2
+	offset := 0
 	for {
 		var v13 C.int
 		C.nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&v13)), 4, 1, f)
 		if v13 == 0 {
-			*(*uint32)(v3) = 0
-			C.nox_binfile_close_408D90(f)
+			if offset <= capacity-4 {
+				clear(unsafe.Slice((*byte)(dst), offset+4)[offset:])
+			}
 			return
 		}
 		v5 := C.nox_binfile_ftell_426A50(f)
@@ -456,19 +473,19 @@ func sub_41CAC0(a1 *C.char, a2 unsafe.Pointer) {
 		v6 := C.nox_binfile_ftell_426A50(f)
 		switch uint32(v13) {
 		case 0x2, 0x3, 0x4, 0x5, 0x6, 0x8, 0x9, 0xa, 0xb:
-			v9 := int(v6 - v5)
-			*(*uint32)(v3) = uint32(v13)
-			v10 := unsafe.Add(v3, v9-4)
-			*(*uint32)(v10) = uint32(v12)
-			v3 = unsafe.Add(v10, 8)
-			if v12 != 0 {
-				var b uint8
-				for v11 := int(v12); v11 > 0; v11-- {
-					C.nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&b)), 1, 1, f)
-					*(*uint8)(v3) = b
-					v3 = unsafe.Add(v3, 1)
-				}
+			span, size := int(v6-v5), int(v12)
+			end := int64(offset) + int64(span) + 4 + int64(size)
+			if span < 4 || size < 0 || end > int64(capacity) {
+				return
 			}
+			section := unsafe.Slice((*byte)(dst), int(end))[offset:]
+			payload := saveSectionPayload(section, span, uint32(v13))
+			var b uint8
+			for i := range payload {
+				C.nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&b)), 1, 1, f)
+				payload[i] = b
+			}
+			offset = int(end)
 		default:
 			C.nox_binfile_fseek_409050(f, v12, C.SEEK_CUR)
 		}
@@ -502,13 +519,13 @@ func sub_41D6C0() C.int {
 		v1 := C.nox_common_playerInfoGetFirst_416EA0()
 		var v10 *C.nox_playerInfo
 		for v13 := 25; v13 > 0; v13-- {
-			if *(*byte)(unsafe.Add(unsafe.Pointer(v1), 2096)) != 0 {
+			if asPlayerS(v1).Field2096Buf[0] != 0 {
 				if v0 != 0 {
-					C.strcat(&v15[0], (*C.char)(unsafe.Add(unsafe.Pointer(v1), 2096)))
+					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v1).Field2096Buf[0])))
 					v0 = 0
 				} else {
-					*(*uint16)(unsafe.Add(unsafe.Pointer(&v15[0]), uintptr(C.strlen(&v15[0])))) = *memmap.PtrUint16(0x587000, 58112)
-					C.strcat(&v15[0], (*C.char)(unsafe.Add(unsafe.Pointer(v1), 2096)))
+					binary.LittleEndian.PutUint16((*[1024]byte)(unsafe.Pointer(&v15))[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58112))
+					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v1).Field2096Buf[0])))
 				}
 			}
 			v10 = C.nox_common_playerInfoGetNext_416EE0(v1)
@@ -534,13 +551,13 @@ func sub_41D6C0() C.int {
 			return 0
 		}
 		for v4 != nil {
-			if *(*byte)(unsafe.Add(unsafe.Pointer(v4), 2096)) != 0 {
+			if asPlayerS(v4).Field2096Buf[0] != 0 {
 				if v3 != 0 {
-					C.strcat(&v15[0], (*C.char)(unsafe.Add(unsafe.Pointer(v4), 2096)))
+					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v4).Field2096Buf[0])))
 					v3 = 0
 				} else {
-					*(*uint16)(unsafe.Add(unsafe.Pointer(&v15[0]), uintptr(C.strlen(&v15[0])))) = *memmap.PtrUint16(0x587000, 58116)
-					C.strcat(&v15[0], (*C.char)(unsafe.Add(unsafe.Pointer(v4), 2096)))
+					binary.LittleEndian.PutUint16((*[1024]byte)(unsafe.Pointer(&v15))[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58116))
+					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v4).Field2096Buf[0])))
 				}
 			}
 			v4 = C.nox_common_playerInfoGetNext_416EE0(v4)
@@ -557,13 +574,13 @@ func sub_41D6C0() C.int {
 	v7 := C.nox_common_playerInfoGetFirst_416EA0()
 	if v7 != nil {
 		for v7 != nil {
-			if *(*byte)(unsafe.Add(unsafe.Pointer(v7), 2096)) != 0 {
+			if asPlayerS(v7).Field2096Buf[0] != 0 {
 				if v0 != 0 {
-					C.strcat(&v15[0], (*C.char)(unsafe.Add(unsafe.Pointer(v7), 2096)))
+					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v7).Field2096Buf[0])))
 					v0 = 0
 				} else {
-					*(*uint16)(unsafe.Add(unsafe.Pointer(&v15[0]), uintptr(C.strlen(&v15[0])))) = *memmap.PtrUint16(0x587000, 58120)
-					C.strcat(&v15[0], (*C.char)(unsafe.Add(unsafe.Pointer(v7), 2096)))
+					binary.LittleEndian.PutUint16((*[1024]byte)(unsafe.Pointer(&v15))[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58120))
+					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v7).Field2096Buf[0])))
 				}
 			}
 			v7 = C.nox_common_playerInfoGetNext_416EE0(v7)
@@ -652,19 +669,19 @@ func sub_420230(a1 *C.char, a2 *C.uint16_t) C.int {
 	if a1 == nil || a2 == nil {
 		return 0
 	}
-	v2 := uintptr(C.dword_5d4594_534808)
-	if v2 == 0 {
+	v2 := (*directoryEntry)(unsafe.Pointer(uintptr(C.dword_5d4594_534808)))
+	if v2 == nil {
 		return 0
 	}
 	for {
-		if strings.EqualFold(alloc.GoString((*byte)(unsafe.Pointer(v2+95))), "LAD") {
-			g306ParseHostPort(alloc.GoString((*byte)(unsafe.Pointer(v2+100))), a1, a2)
+		if strings.EqualFold(alloc.GoString(&v2.Kind[0]), "LAD") {
+			g306ParseHostPort(alloc.GoString(&v2.Address[0]), a1, a2)
 			if *a1 != 0 && *a2 != 0 {
 				return 1
 			}
 		}
-		v2 = uintptr(*(*uint32)(unsafe.Pointer(v2 + 20)))
-		if v2 == 0 {
+		v2 = v2.Next
+		if v2 == nil {
 			return 0
 		}
 	}
@@ -677,30 +694,30 @@ func sub_420360(a1 *C.char, a2 *C.uint16_t) C.int {
 	}
 	*a1 = 0
 	*a2 = 0
-	v2 := uintptr(C.dword_5d4594_534808)
-	if v2 == 0 {
+	v2 := (*directoryEntry)(unsafe.Pointer(uintptr(C.dword_5d4594_534808)))
+	if v2 == nil {
 		return 0
 	}
 	for {
-		if strings.EqualFold(alloc.GoString((*byte)(unsafe.Pointer(v2+95))), "GAM") {
+		if strings.EqualFold(alloc.GoString(&v2.Kind[0]), "GAM") {
 			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-				if strings.EqualFold(alloc.GoString((*byte)(unsafe.Pointer(v2+24))), "Quest gameres server") {
-					g306ParseHostPort(alloc.GoString((*byte)(unsafe.Pointer(v2+100))), a1, a2)
+				if strings.EqualFold(alloc.GoString(&v2.Name[0]), "Quest gameres server") {
+					g306ParseHostPort(alloc.GoString(&v2.Address[0]), a1, a2)
 				}
 			} else {
 				if !bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) {
 					return 0
 				}
-				if strings.EqualFold(alloc.GoString((*byte)(unsafe.Pointer(v2+24))), "Gameres server") {
-					g306ParseHostPort(alloc.GoString((*byte)(unsafe.Pointer(v2+100))), a1, a2)
+				if strings.EqualFold(alloc.GoString(&v2.Name[0]), "Gameres server") {
+					g306ParseHostPort(alloc.GoString(&v2.Address[0]), a1, a2)
 				}
 			}
 			if *a1 != 0 && *a2 != 0 {
 				return 1
 			}
 		}
-		v2 = uintptr(*(*uint32)(unsafe.Pointer(v2 + 20)))
-		if v2 == 0 {
+		v2 = v2.Next
+		if v2 == nil {
 			return 0
 		}
 	}
@@ -716,10 +733,7 @@ func sub_420DA0(a1 C.float, a2 C.float) *C.uint {
 		if v3 != 0 {
 			if C.sub_421B40((*C.uint32_t)(unsafe.Pointer(v3))) == 0 {
 				v8 := *(*uint32)(unsafe.Pointer(v3))
-				pCnt := memmap.PtrUint16(0x5D4594, 588072)
-				v9 := *pCnt
-				*pCnt++
-				*memmap.PtrUint32(0x5D4594, 534820+4*uintptr(v9)) = v8
+				appendPolygonIndex(v8)
 			}
 			return nil
 		}
@@ -728,10 +742,7 @@ func sub_420DA0(a1 C.float, a2 C.float) *C.uint {
 		v4 := C.sub_420D10()
 		res := C.nox_xxx_polygonSetAngle_420D40(C.int(math.Float32bits(float32(a1))), C.int(math.Float32bits(float32(a2))), C.uint(v4), 0)
 		v6 := *(*uint32)(unsafe.Pointer(res))
-		pCnt := memmap.PtrUint16(0x5D4594, 588072)
-		v7 := *pCnt
-		*pCnt++
-		*memmap.PtrUint32(0x5D4594, 534820+4*uintptr(v7)) = v6
+		appendPolygonIndex(v6)
 		return res
 	}
 	return nil
@@ -739,25 +750,21 @@ func sub_420DA0(a1 C.float, a2 C.float) *C.uint {
 
 //export sub_420E80
 func sub_420E80(a1 C.float, a2 C.float, a3 C.float) C.int {
-	var v3 uintptr
+	var found *polygonVertex
 	best := float32(a3)
-	if uint32(C.nox_xxx_polygonNextAngle_587000_60356) > 1 {
-		v4 := uintptr(memmap.PtrOff(0x5D4594, 535864))
-		v5 := uint32(C.nox_xxx_polygonNextAngle_587000_60356) - 1
-		for ; v5 > 0; v5-- {
-			if *(*uint32)(unsafe.Pointer(v4 + 8)) != 0 {
-				dy := float64(*(*float32)(unsafe.Pointer(v4 + 4))) - float64(a2)
-				dx := float64(*(*float32)(unsafe.Pointer(v4))) - float64(a1)
-				v7 := dy*dy + dx*dx
-				if v7 < float64(best) {
-					best = float32(v7)
-					v3 = v4 - 4
-				}
-			}
-			v4 += 16
+	vertices := polygonVertices()
+	for i := 1; i < min(len(vertices), int(C.nox_xxx_polygonNextAngle_587000_60356)); i++ {
+		v := &vertices[i]
+		if v.Active == 0 {
+			continue
+		}
+		dy, dx := float64(v.Y)-float64(a2), float64(v.X)-float64(a1)
+		if d := dy*dy + dx*dx; d < float64(best) {
+			best = float32(d)
+			found = v
 		}
 	}
-	return C.int(v3)
+	return C.int(uintptr(unsafe.Pointer(found)))
 }
 
 //export sub_4214D0
@@ -766,47 +773,17 @@ func sub_4214D0() {
 	if *pCnt < 3 {
 		return
 	}
-	v0 := unsafe.Pointer(C.sub_421230())
-	if v0 == nil {
+	poly := (*mapPolygon)(unsafe.Pointer(C.sub_421230()))
+	if poly == nil || *pCnt > 256 {
 		return
 	}
-	arr := C.calloc(C.size_t(*pCnt), 4)
-	*(*uint32)(unsafe.Add(v0, 27*4)) = uint32(uintptr(arr))
-	*(*uint16)(unsafe.Add(v0, 64*2)) = *pCnt
-	for v1 := uintptr(0); v1 < uintptr(*pCnt); v1++ {
-		*(*uint32)(unsafe.Add(arr, 4*v1)) = *memmap.PtrUint32(0x5D4594, 534820+4*v1)
+	ids := (*uint32)(C.calloc(C.size_t(*pCnt), 4))
+	if ids == nil {
+		return
 	}
-	firstIdx := *(*uint32)(arr)
-	v2 := memmap.PtrOff(0x5D4594, 535844+16*uintptr(firstIdx))
-	minX := int32(*(*float32)(unsafe.Add(v2, 4)))
-	minY := int32(*(*float32)(unsafe.Add(v2, 8)))
-	maxX := minX
-	maxY := minY
-	*(*int32)(unsafe.Add(v0, 22*4)) = minX
-	*(*int32)(unsafe.Add(v0, 23*4)) = minY
-	*(*int32)(unsafe.Add(v0, 24*4)) = maxX
-	*(*int32)(unsafe.Add(v0, 25*4)) = maxY
-	cnt := *(*uint16)(unsafe.Add(v0, 64*2))
-	for v4 := uint16(1); v4 < cnt; v4++ {
-		idx := *(*uint32)(unsafe.Add(arr, 4*uintptr(v4)))
-		v6 := memmap.PtrOff(0x5D4594, 535844+16*uintptr(idx))
-		fx := *(*float32)(unsafe.Add(v6, 4))
-		fy := *(*float32)(unsafe.Add(v6, 8))
-		if float64(fx) >= float64(*(*int32)(unsafe.Add(v0, 22*4))) {
-			if float64(fx) > float64(*(*int32)(unsafe.Add(v0, 24*4))) {
-				*(*int32)(unsafe.Add(v0, 24*4)) = int32(fx)
-			}
-		} else {
-			*(*int32)(unsafe.Add(v0, 22*4)) = int32(fx)
-		}
-		if float64(fy) >= float64(*(*int32)(unsafe.Add(v0, 23*4))) {
-			if float64(fy) > float64(*(*int32)(unsafe.Add(v0, 25*4))) {
-				*(*int32)(unsafe.Add(v0, 25*4)) = int32(fy)
-			}
-		} else {
-			*(*int32)(unsafe.Add(v0, 23*4)) = int32(fy)
-		}
-	}
+	poly.Indices, poly.Count = ids, *pCnt
+	copy(poly.indices(), memmap.PtrT[[256]uint32](0x5D4594, 534820)[:poly.Count])
+	poly.updateBounds(polygonVertices()[:])
 	*pCnt = 0
 }
 
@@ -815,7 +792,11 @@ func nox_xxx_polygon_421660(a1 *C.int, a2 C.int) C.int {
 	if a2 == 0 {
 		return 0
 	}
-	poly := uintptr(uint32(a2))
+	poly := (*mapPolygon)(intPtr(a2))
+	ids := poly.indices()
+	if len(ids) == 0 {
+		return 0
+	}
 	var v2 uint8
 	var v12, v16 C.int4
 	pts := (*[2]C.int)(unsafe.Pointer(a1))
@@ -833,26 +814,23 @@ func nox_xxx_polygon_421660(a1 *C.int, a2 C.int) C.int {
 	} else {
 		v16.field_C = 0
 	}
-	v6 := uintptr(*(*uint32)(unsafe.Pointer(poly + 108)))
-	v7 := memmap.PtrOff(0x5D4594, 535844+16*uintptr(*(*uint32)(unsafe.Pointer(v6))))
-	v12.field_0 = C.int(int32(*(*float32)(unsafe.Add(v7, 4))))
-	v12.field_4 = C.int(int32(*(*float32)(unsafe.Add(v7, 8))))
-	v9 := *(*uint16)(unsafe.Pointer(poly + 128))
+	v7 := polygonVertices()[ids[0]]
+	v12.field_0 = C.int(int32(v7.X))
+	v12.field_4 = C.int(int32(v7.Y))
+	v9 := poly.Count
 	for v10 := uint16(1); v10 <= v9; v10++ {
-		arr := uintptr(*(*uint32)(unsafe.Pointer(poly + 108)))
-		idx := *(*uint32)(unsafe.Pointer(arr + 4*uintptr(int(v10)%int(v9))))
-		v11 := memmap.PtrOff(0x5D4594, 535844+16*uintptr(idx))
+		v11 := polygonVertices()[ids[v10%v9]]
 		if (v10 & 1) != 0 {
-			v12.field_8 = C.int(int32(*(*float32)(unsafe.Add(v11, 4))))
-			v12.field_C = C.int(int32(*(*float32)(unsafe.Add(v11, 8))))
+			v12.field_8 = C.int(int32(v11.X))
+			v12.field_C = C.int(int32(v11.Y))
 		} else {
-			v12.field_0 = C.int(int32(*(*float32)(unsafe.Add(v11, 4))))
-			v12.field_4 = C.int(int32(*(*float32)(unsafe.Add(v11, 8))))
+			v12.field_0 = C.int(int32(v11.X))
+			v12.field_4 = C.int(int32(v11.Y))
 		}
 		if C.sub_427C80(&v16, &v12) != 0 {
 			v2++
 		}
-		v9 = *(*uint16)(unsafe.Pointer(poly + 128))
+		v9 = poly.Count
 	}
 	return C.int(v2 & 1)
 }
@@ -861,75 +839,49 @@ func nox_xxx_polygon_421660(a1 *C.int, a2 C.int) C.int {
 func nox_xxx_polygonGetIdxA_421790(a1 *C.int2, a2 C.int) C.int {
 	v2 := nox_xxx_polygonIsPlayerInPolygon_4217B0(a1, a2)
 	if v2 != nil {
-		return *(*C.int)(unsafe.Add(unsafe.Pointer(v2), 20*4))
+		return C.int((*mapPolygon)(unsafe.Pointer(v2)).ID)
 	}
 	return 0
 }
 
 //export nox_xxx_polygonIsPlayerInPolygon_4217B0
 func nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 *C.int2, a2 C.int) *C.nox_player_polygon_check_data {
-	if a2 != 0 && a2 != -559023410 {
-		off := uintptr(140 * int(a2))
-		if *memmap.PtrUint32(0x5D4594, 552312+off) != 0 {
-			if C.nox_xxx_pointInRect_4281F0(a1, (*C.int4)(memmap.PtrOff(0x5D4594, 552316+off))) != 0 {
-				poly := memmap.PtrOff(0x5D4594, 552228+off)
-				if nox_xxx_polygon_421660(&a1.field_0, C.int(uintptr(poly))) != 0 {
-					return (*C.nox_player_polygon_check_data)(poly)
-				}
-			}
-		}
-	}
-	if uint32(C.nox_xxx_polygonNextIdx_587000_60352) <= 1 {
-		return nil
-	}
-	v4 := uint32(1)
-	i := uintptr(memmap.PtrOff(0x5D4594, 552448))
-	for {
-		if *(*uint32)(unsafe.Pointer(i + 4)) != 0 {
-			if *(*uint32)(unsafe.Pointer(i)) != uint32(a2) {
-				if C.nox_xxx_pointInRect_4281F0(a1, (*C.int4)(unsafe.Pointer(i+8))) != 0 {
-					if nox_xxx_polygon_421660(&a1.field_0, C.int(i-80)) != 0 {
-						return (*C.nox_player_polygon_check_data)(unsafe.Pointer(i - 80))
-					}
-				}
-			}
-		}
-		v4++
-		if v4 >= uint32(C.nox_xxx_polygonNextIdx_587000_60352) {
-			return nil
-		}
-		i += 140
-	}
+	p := findMapPolygon(int(a2), int(C.nox_xxx_polygonNextIdx_587000_60352), func(p *mapPolygon) bool {
+		return polygonContains(p, a1)
+	})
+	return (*C.nox_player_polygon_check_data)(unsafe.Pointer(p))
 }
 
 //export sub_421880
 func sub_421880(a1 C.int, a2 C.int, a3 C.float) C.int {
-	poly := uintptr(uint32(a2))
+	poly := (*mapPolygon)(intPtr(a2))
+	ids := poly.indices()
+	if len(ids) == 0 {
+		return 0
+	}
 	var v9 C.int4
-	v3 := memmap.PtrOff(0x5D4594, 535844+16*uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(poly + 108)))))))
-	v9.field_0 = C.int(int32(*(*float32)(unsafe.Add(v3, 4))))
-	v9.field_4 = C.int(int32(*(*float32)(unsafe.Add(v3, 8))))
+	v3 := polygonVertices()[ids[0]]
+	v9.field_0 = C.int(int32(v3.X))
+	v9.field_4 = C.int(int32(v3.Y))
 	v5 := 1
-	v6 := int(*(*uint16)(unsafe.Pointer(poly + 128)))
+	v6 := int(poly.Count)
 	if v6 < 1 {
 		return 0
 	}
 	for {
-		arr := uintptr(*(*uint32)(unsafe.Pointer(poly + 108)))
-		idx := *(*uint32)(unsafe.Pointer(arr + 4*uintptr(v5%v6)))
-		v7 := memmap.PtrOff(0x5D4594, 535844+16*uintptr(idx))
+		v7 := polygonVertices()[ids[v5%v6]]
 		if (v5 & 1) != 0 {
-			v9.field_8 = C.int(int32(*(*float32)(unsafe.Add(v7, 4))))
-			v9.field_C = C.int(int32(*(*float32)(unsafe.Add(v7, 8))))
+			v9.field_8 = C.int(int32(v7.X))
+			v9.field_C = C.int(int32(v7.Y))
 		} else {
-			v9.field_0 = C.int(int32(*(*float32)(unsafe.Add(v7, 4))))
-			v9.field_4 = C.int(int32(*(*float32)(unsafe.Add(v7, 8))))
+			v9.field_0 = C.int(int32(v7.X))
+			v9.field_4 = C.int(int32(v7.Y))
 		}
 		if C.sub_427DF0(a1, (*C.int)(unsafe.Pointer(&v9)), a3) != 0 {
 			return 1
 		}
 		v5++
-		v6 = int(*(*uint16)(unsafe.Pointer(poly + 128)))
+		v6 = int(poly.Count)
 		if v5 > v6 {
 			return 0
 		}
@@ -938,30 +890,10 @@ func sub_421880(a1 C.int, a2 C.int, a3 C.float) C.int {
 
 //export sub_421990
 func sub_421990(a1 *C.int2, a2 C.float, a3 C.int) *C.int {
-	if a3 != 0 && a3 != -559023410 {
-		off := uintptr(140 * int(a3))
-		i := (*C.int)(memmap.PtrOff(0x5D4594, 552228+off))
-		if *memmap.PtrUint32(0x5D4594, 552312+off) != 0 {
-			if sub_421880(C.int(uintptr(unsafe.Pointer(a1))), C.int(uintptr(unsafe.Pointer(i))), a2) != 0 {
-				return i
-			}
-		}
-	}
-	if uint32(C.nox_xxx_polygonNextIdx_587000_60352) > 1 {
-		v5 := uint32(1)
-		i := uintptr(memmap.PtrOff(0x5D4594, 552368))
-		for {
-			if *(*uint32)(unsafe.Pointer(i + 21*4)) != 0 && *(*int32)(unsafe.Pointer(i + 20*4)) != int32(a3) && sub_421880(C.int(uintptr(unsafe.Pointer(a1))), C.int(i), a2) != 0 {
-				return (*C.int)(unsafe.Pointer(i))
-			}
-			v5++
-			if v5 >= uint32(C.nox_xxx_polygonNextIdx_587000_60352) {
-				return nil
-			}
-			i += 140
-		}
-	}
-	return nil
+	p := findMapPolygon(int(a3), int(C.nox_xxx_polygonNextIdx_587000_60352), func(p *mapPolygon) bool {
+		return sub_421880(C.int(uintptr(unsafe.Pointer(a1))), C.int(uintptr(unsafe.Pointer(p))), a2) != 0
+	})
+	return (*C.int)(unsafe.Pointer(p))
 }
 
 //export nox_xxx_polygonDrawColor_421B80
@@ -973,197 +905,170 @@ func nox_xxx_polygonDrawColor_421B80() {
 	var v5, v6 C.int2
 	C.nox_xxx_getSomeCoods_435670(&v5)
 	C.sub_435690((*C.uint32_t)(unsafe.Pointer(&v6)))
-	v2 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(*(*uint32)(unsafe.Pointer(v0 + 128)))))
+	v2 := asPlayerS(C.nox_common_playerInfoGetByID_417040(C.int(AsDrawableP(unsafe.Pointer(v0)).NetCode32)))
 	if v2 == nil {
 		return
 	}
 	if uint32(C.nox_xxx_polygonNextIdx_587000_60352) > 1 {
-		cur := *(*int32)(unsafe.Add(v2, 915*4))
+		cur := int32(v2.Field3660)
 		if !(cur == -559023410 || v5.field_0 != v6.field_0 || v5.field_4 != v6.field_4) {
 			return
 		}
 		v3 := nox_xxx_polygonIsPlayerInPolygon_4217B0(&v5, C.int(cur))
 		if v3 != nil {
-			p3 := (*[35]uint32)(unsafe.Pointer(v3))
-			if *(*uint32)(unsafe.Add(v2, 915*4)) != p3[20] {
-				*(*uint8)(unsafe.Add(v2, 3668)) = uint8(p3[32] >> 16)
-				*(*uint32)(unsafe.Add(v2, 915*4)) = p3[20]
-				c26 := p3[26]
+			p3 := (*mapPolygon)(unsafe.Pointer(v3))
+			if v2.Field3660 != p3.ID {
+				v2.Field3668 = p3.Region
+				v2.Field3660 = p3.ID
+				c26 := p3.Color
 				C.sub_434990(C.int(uint8(c26)), C.int(uint8(c26>>8)), C.int(uint8(c26>>16)))
 			}
 			return
 		}
 	}
-	*(*uint8)(unsafe.Add(v2, 3668)) = 1
-	*(*uint32)(unsafe.Add(v2, 915*4)) = 0
+	v2.Field3668 = 1
+	v2.Field3660 = 0
 	v4 := C.nox_xxx_getAmbientColor_469BB0()
 	C.sub_4349C0((*C.uint32_t)(unsafe.Pointer(v4)))
 }
 
 //export nox_xxx_questCheckSecretArea_421C70
 func nox_xxx_questCheckSecretArea_421C70(a1p *C.nox_object_t) {
-	a1 := uintptr(unsafe.Pointer(a1p))
-	if a1 == 0 || (*(*uint8)(unsafe.Pointer(a1 + 8))&4) == 0 {
+	a1 := asObjectS(a1p)
+	if a1 == nil || (a1.ObjClass&4) == 0 {
 		return
 	}
-	v1 := uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(a1 + 748))) + 276)))
-	var v4 uintptr
-	if *(*uint8)(unsafe.Pointer(v1 + 2064)) == 31 {
-		v11 := *(*int32)(unsafe.Pointer(v1 + 3660))
+	v1 := a1.UpdateDataPlayer().Player
+	var v4 *mapPolygon
+	if v1.PlayerInd == 31 {
+		v11 := int32(v1.Field3660)
 		if v11 == 0 {
-			*(*uint32)(unsafe.Pointer(v1 + 3664)) = 0
+			v1.Field3664 = 0
 		} else if v11 != -559023410 {
-			v4 = uintptr(memmap.PtrOff(0x5D4594, 552228+uintptr(140*int(v11))))
+			v4 = &mapPolygons()[v11]
 		}
 	} else {
-		if *(*int32)(unsafe.Pointer(v1 + 3664)) != -559023410 &&
-			*(*float32)(unsafe.Pointer(a1 + 56)) == *(*float32)(unsafe.Pointer(a1 + 72)) &&
-			*(*float32)(unsafe.Pointer(a1 + 60)) == *(*float32)(unsafe.Pointer(a1 + 76)) {
+		if int32(v1.Field3664) != -559023410 &&
+			a1.PosVec.X == a1.PrevPos.X &&
+			a1.PosVec.Y == a1.PrevPos.Y {
 			return
 		}
 		var v13 C.int2
-		v13.field_0 = C.int(int32(*(*float32)(unsafe.Pointer(a1 + 56))))
-		v13.field_4 = C.int(int32(*(*float32)(unsafe.Pointer(a1 + 60))))
-		v4 = uintptr(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0(&v13, C.int(*(*uint32)(unsafe.Pointer(v1 + 3664))))))
-		if v4 == 0 {
-			v5 := *(*int32)(unsafe.Pointer(v1 + 3664))
+		v13.field_0 = C.int(int32(a1.PosVec.X))
+		v13.field_4 = C.int(int32(a1.PosVec.Y))
+		v4 = (*mapPolygon)(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0(&v13, C.int(v1.Field3664))))
+		if v4 == nil {
+			v5 := int32(v1.Field3664)
 			if v5 != 0 && v5 != -559023410 {
-				v4 = uintptr(memmap.PtrOff(0x5D4594, 552228+uintptr(140*int(v5))))
+				v4 = &mapPolygons()[v5]
 			}
 		}
 	}
-	if v4 == 0 {
-		v12 := *(*int32)(unsafe.Pointer(v1 + 3664))
+	if v4 == nil {
+		v12 := int32(v1.Field3664)
 		if v12 != 0 && v12 != -559023410 {
-			off := uintptr(140 * int(v12))
-			if *memmap.PtrInt32(0x5D4594, 552352+off) != -1 {
-				C.nox_xxx_scriptCallByEventBlock_502490(memmap.PtrOff(0x5D4594, 552348+off), unsafe.Pointer(a1p), nil, 27)
+			old := &mapPolygons()[v12]
+			if old.Exit.Func != -1 {
+				C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&old.Exit), unsafe.Pointer(a1p), nil, 27)
 			}
-			*(*uint32)(unsafe.Pointer(v1 + 3664)) = 0
-			*(*uint8)(unsafe.Pointer(v1 + 3668)) = 1
+			v1.Field3664 = 0
+			v1.Field3668 = 1
 		}
 		return
 	}
-	v6 := *(*int32)(unsafe.Pointer(v1 + 3664))
-	p4 := (*[35]uint32)(unsafe.Pointer(v4))
-	if uint32(v6) != p4[20] {
+	v6 := int32(v1.Field3664)
+
+	if uint32(v6) != v4.ID {
 		if v6 != -559023410 {
 			if v6 != 0 {
-				off := uintptr(140 * int(v6))
-				if *memmap.PtrInt32(0x5D4594, 552352+off) != -1 {
-					C.nox_xxx_scriptCallByEventBlock_502490(memmap.PtrOff(0x5D4594, 552348+off), unsafe.Pointer(a1p), nil, 29)
+				old := &mapPolygons()[v6]
+				if old.Exit.Func != -1 {
+					C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&old.Exit), unsafe.Pointer(a1p), nil, 29)
 				}
 			}
-			bit := uint32(1) << *(*uint8)(unsafe.Pointer(v1 + 2064))
-			if (bit&p4[34]) == 0 && (*(*uint8)(unsafe.Pointer(v4 + 132))&1) != 0 && bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-				C.sub_4D61F0(C.int(a1))
+			bit := uint32(1) << v1.PlayerInd
+			if (bit&v4.Visited) == 0 && (v4.Flags&1) != 0 && bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
+				C.sub_4D61F0(C.int(uintptr(unsafe.Pointer(a1))))
 				msg, freeMsg := alloc.CString("GeneralPrint:SecretFound")
 				C.nox_xxx_netPriMsgToPlayer_4DA2C0(a1p, (*C.char)(unsafe.Pointer(msg)), 0)
 				freeMsg()
 				C.nox_xxx_aud_501960(904, a1p, 0, 0)
 				for i := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = C.nox_xxx_getNextPlayerUnit_4DA7F0(i) {
-					ip := uintptr(unsafe.Pointer(i))
+					ip := asObjectS(i)
 					if ip != a1 {
-						pid := *(*uint8)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(ip + 748))) + 276))) + 2064))
-						C.nox_xxx_netInformTextMsg_4DA0F0(C.int(pid), 20, (*C.int)(unsafe.Pointer(a1+36)))
+						pid := ip.UpdateDataPlayer().Player.PlayerInd
+						C.nox_xxx_netInformTextMsg_4DA0F0(C.int(pid), 20, (*C.int)(unsafe.Pointer(&a1.NetCode)))
 					}
 				}
-				p4[33] &^= 1
+				v4.Flags &^= 1
 			}
-			v10 := int32(p4[29])
-			p4[34] |= bit
+			v10 := int32(v4.Enter.Func)
+			v4.Visited |= bit
 			if v10 != -1 {
-				C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(v4+28*4), unsafe.Pointer(a1p), nil, 28)
+				C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&v4.Enter), unsafe.Pointer(a1p), nil, 28)
 			}
 		}
-		*(*uint32)(unsafe.Pointer(v1 + 3664)) = p4[20]
-		*(*uint8)(unsafe.Pointer(v1 + 3668)) = *(*uint8)(unsafe.Pointer(v4 + 130))
+		v1.Field3664 = v4.ID
+		v1.Field3668 = v4.Region
 	}
 }
 
 //export sub_421F10
 func sub_421F10(a1 *C.int, a2 C.int) *C.uchar {
-	if a2 != 0 && uint32(a2) != 0xDEADFACE {
-		off := uintptr(140 * int(a2))
-		v2 := memmap.PtrOff(0x5D4594, 552228+off)
-		if *memmap.PtrUint32(0x5D4594, 552312+off) != 0 {
-			if *(*int32)(unsafe.Add(v2, 29*4)) != -1 || *(*int32)(unsafe.Add(v2, 31*4)) != -1 {
-				if C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(a1)), (*C.int4)(unsafe.Add(v2, 88))) != 0 {
-					if nox_xxx_polygon_421660(a1, C.int(uintptr(v2))) != 0 {
-						return (*C.uchar)(v2)
-					}
-				}
-			}
-		}
-	}
-	if uint32(C.nox_xxx_polygonNextIdx_587000_60352) <= 1 {
-		return nil
-	}
-	v5 := uint32(1)
-	i := uintptr(memmap.PtrOff(0x5D4594, 552448))
-	for {
-		if *(*uint32)(unsafe.Pointer(i + 4)) != 0 && *(*int32)(unsafe.Pointer(i)) != int32(a2) &&
-			(*(*int32)(unsafe.Pointer(i + 9*4)) != -1 || *(*int32)(unsafe.Pointer(i + 11*4)) != -1) {
-			if C.nox_xxx_pointInRect_4281F0((*C.int2)(unsafe.Pointer(a1)), (*C.int4)(unsafe.Pointer(i+8))) != 0 {
-				if nox_xxx_polygon_421660(a1, C.int(i-80)) != 0 {
-					return (*C.uchar)(unsafe.Pointer(i - 80))
-				}
-			}
-		}
-		v5++
-		if v5 >= uint32(C.nox_xxx_polygonNextIdx_587000_60352) {
-			return nil
-		}
-		i += 140
-	}
+	p := findMapPolygon(int(a2), int(C.nox_xxx_polygonNextIdx_587000_60352), func(p *mapPolygon) bool {
+		return (p.Enter.Func != -1 || p.Exit.Func != -1) && polygonContains(p, (*C.int2)(unsafe.Pointer(a1)))
+	})
+	return (*C.uchar)(unsafe.Pointer(p))
 }
 
 //export nox_xxx_monsterPolygonEnter_421FF0
 func nox_xxx_monsterPolygonEnter_421FF0(a1p *C.nox_object_t) {
-	a1 := uintptr(unsafe.Pointer(a1p))
-	v1 := (*int32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(a1 + 748)))))
-	if a1 == 0 || (*(*uint8)(unsafe.Pointer(a1 + 8))&2) == 0 {
+	a1 := asObjectS(a1p)
+	if a1 == nil || (a1.ObjClass&2) == 0 {
 		return
 	}
-	if !(*v1 == -559023410 || *(*float32)(unsafe.Pointer(a1 + 56)) != *(*float32)(unsafe.Pointer(a1 + 72)) || *(*float32)(unsafe.Pointer(a1 + 60)) != *(*float32)(unsafe.Pointer(a1 + 76))) {
+	v1 := (*int32)(unsafe.Pointer(&a1.UpdateDataMonster().Field0))
+	if !(*v1 == -559023410 || a1.PosVec.X != a1.PrevPos.X || a1.PosVec.Y != a1.PrevPos.Y) {
 		return
 	}
 	var v10 C.int2
-	v10.field_0 = C.int(int32(*(*float32)(unsafe.Pointer(a1 + 56))))
-	v10.field_4 = C.int(int32(*(*float32)(unsafe.Pointer(a1 + 60))))
-	var v6 uintptr
+	v10.field_0 = C.int(int32(a1.PosVec.X))
+	v10.field_4 = C.int(int32(a1.PosVec.Y))
+	var v6 *mapPolygon
 	if *v1 == -559023410 {
-		v6 = uintptr(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0(&v10, 0)))
+		v6 = (*mapPolygon)(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0(&v10, 0)))
 	} else {
-		v6 = uintptr(unsafe.Pointer(sub_421F10(&v10.field_0, C.int(*v1))))
+		v6 = (*mapPolygon)(unsafe.Pointer(sub_421F10(&v10.field_0, C.int(*v1))))
 	}
 	v5 := *v1
-	if v6 != 0 {
-		p6 := (*[35]uint32)(unsafe.Pointer(v6))
-		if uint32(v5) != p6[20] {
+	if v6 != nil {
+
+		if uint32(v5) != v6.ID {
 			if v5 != -559023410 {
 				if v5 != 0 {
-					off := uintptr(140 * int(v5))
-					if *memmap.PtrInt32(0x5D4594, 552352+off) != -1 {
-						C.nox_xxx_scriptCallByEventBlock_502490(memmap.PtrOff(0x5D4594, 552348+off), unsafe.Pointer(a1p), nil, 26)
+					old := &mapPolygons()[v5]
+					if old.Exit.Func != -1 {
+						C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&old.Exit), unsafe.Pointer(a1p), nil, 26)
 					}
 				}
-				if int32(p6[29]) != -1 {
-					C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(v6+28*4), unsafe.Pointer(a1p), nil, 25)
+				if int32(v6.Enter.Func) != -1 {
+					C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&v6.Enter), unsafe.Pointer(a1p), nil, 25)
 				}
 			}
-			*v1 = int32(p6[20])
+			*v1 = int32(v6.ID)
 		}
 	} else if v5 != 0 && v5 != -559023410 {
-		off := uintptr(140 * int(v5))
-		v9 := memmap.PtrOff(0x5D4594, 552228+off)
-		if *memmap.PtrUint32(0x5D4594, 552312+off) != 0 && *(*int32)(unsafe.Add(v9, 31*4)) != -1 {
-			C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v9, 30*4), unsafe.Pointer(a1p), nil, 24)
+		old := &mapPolygons()[v5]
+		if old.Active != 0 && old.Exit.Func != -1 {
+			C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&old.Exit), unsafe.Pointer(a1p), nil, 24)
 		}
 		*v1 = 0
 	}
 }
 
+func polygonContains(p *mapPolygon, point *C.int2) bool {
+	return C.nox_xxx_pointInRect_4281F0(point, (*C.int4)(unsafe.Pointer(&p.Bounds))) != 0 && nox_xxx_polygon_421660(&point.field_0, C.int(uintptr(unsafe.Pointer(p)))) != 0
+}
 func g306_netlog0(s *C.char) {
 	nox_xxx_networkLog_printf_413D30("%s", s)
 }

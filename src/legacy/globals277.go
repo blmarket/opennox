@@ -53,7 +53,24 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type guideEntry277 struct {
+	Title   *C.wchar2_t    // 0 (i-4)
+	TypeID  uint32         // 4 (i+0)
+	Desc    *C.wchar2_t    // 8 (i+4)
+	Img1    unsafe.Pointer // 12 (i+8)
+	Img2    unsafe.Pointer // 16 (i+12)
+	Field20 uint32         // 20 (i+16)
+	Flags   uint8          // 24 (i+20)
+	_       [3]byte        // 25..27
+}
+
+type summonOff277 struct {
+	X, Y int32
+	_    [72]byte
+}
 
 //export sub_530A30_spell_execdur
 func sub_530A30_spell_execdur(a1 C.int) C.int {
@@ -66,7 +83,7 @@ func sub_530A30_spell_execdur(a1 C.int) C.int {
 	if ldU8(v3, 8)&4 != 0 {
 		v2 = ldPtr(v3, 748)
 	}
-	if nox_xxx_mapTileAllowTeleport_411A90((*C.float2)(unsafe.Add(v1, 52))) != 0 {
+	if nox_xxx_mapTileAllowTeleport_411A90((*C.float2)(unsafe.Pointer(&(*server.DurSpell)(v1).Pos2))) != 0 {
 		v4 := nox_strman_loadString_40F1D0(internCStr("UnseenTarget"), nil,
 			internCStr("C:\\NoxPost\\src\\Server\\Magic\\Spell\\ExecDur.c"), 2912)
 		nox_go_netSendLineMessage_277_0(C.int(ldU32(v1, 48)), v4)
@@ -151,26 +168,26 @@ func nox_xxx_loadGuides_427070() C.int {
 	defer freeV13()
 	v13 := (*C.char)(unsafe.Pointer(&v13Buf[0]))
 
-	v0 := memmap.PtrOff(0x587000, 70504)
-	v0End := uintptr(memmap.PtrOff(0x587000, 70664))
-	for i := memmap.PtrOff(0x5D4594, 740108); ; i = unsafe.Add(i, 28) {
-		namePtr := (*C.char)(ldPtr(v0, 0))
+	names := memmap.PtrT[[40]*C.char](0x587000, 70504)
+	guides := memmap.PtrT[[40]guideEntry277](0x5D4594, 740104)
+	for idx, namePtr := range names {
+		g := &guides[idx]
 		v2 := C.sub_44D330(namePtr)
 		if v2 == nil {
-			break
+			return 0
 		}
 		nox_go_sprintf_277_s(v13, internCStr("creature:%s"), namePtr)
 		s1 := nox_strman_loadString_40F1D0(v13, nil, internCStr("C:\\NoxPost\\src\\common\\Magic\\ComGuide.c"), 57)
-		stU32(unsafe.Add(i, -4), 0, uint32(uintptr(unsafe.Pointer(s1))))
+		g.Title = s1
 		v2Ptr := unsafe.Pointer(v2)
 		if C.strcmp((*C.char)(ldPtr(v2Ptr, 0)), internCStr("Bomber")) == 0 {
-			stU32(i, 0, 0)
+			g.TypeID = 0
 		} else {
-			stU32(i, 0, uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(namePtr)))
+			g.TypeID = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(namePtr))
 		}
 		nox_go_sprintf_277_s(v13, internCStr("creature_desc:%s"), namePtr)
 		v3 := nox_strman_loadString_40F1D0(v13, nil, internCStr("C:\\NoxPost\\src\\common\\Magic\\ComGuide.c"), 65)
-		stU32(i, 4, uint32(uintptr(unsafe.Pointer(v3))))
+		g.Desc = v3
 
 		v4 := *memmap.PtrUint32(0x587000, 71248)
 		v5 := *memmap.PtrUint32(0x587000, 71252)
@@ -179,7 +196,7 @@ func nox_xxx_loadGuides_427070() C.int {
 		binary.LittleEndian.PutUint32(v13Buf[4:], v5)
 		C.strcat(v13, namePtr)
 		v7 := nox_xxx_gLoadImg_42F970(v13)
-		stU32(i, 8, uint32(uintptr(unsafe.Pointer(v7))))
+		g.Img1 = unsafe.Pointer(v7)
 
 		v8 := *memmap.PtrUint32(0x587000, 71264)
 		v9 := *memmap.PtrUint32(0x587000, 71268)
@@ -188,23 +205,19 @@ func nox_xxx_loadGuides_427070() C.int {
 		binary.LittleEndian.PutUint32(v13Buf[4:], v9)
 		C.strcat(v13, namePtr)
 		vImg2 := nox_xxx_gLoadImg_42F970(v13)
-		stU32(i, 12, uint32(uintptr(unsafe.Pointer(vImg2))))
-		stU32(i, 16, 0)
+		g.Img2 = unsafe.Pointer(vImg2)
+		g.Field20 = 0
 
 		v11 := ldU32(v2Ptr, 36)
 		if v11&1 != 0 {
-			stU8(i, 20, 1)
+			g.Flags = 1
 		} else if v11&2 != 0 {
-			stU8(i, 20, 2)
+			g.Flags = 2
 		} else {
-			stU8(i, 20, 4)
-		}
-		v0 = unsafe.Add(v0, 4)
-		if uintptr(v0) >= v0End {
-			return 1
+			g.Flags = 4
 		}
 	}
-	return 0
+	return 1
 }
 
 //export sub_4CCEA0
@@ -586,7 +599,7 @@ func sub_57AF30(a1 C.int, a2 C.int) {
 	}
 	if (a2 == 0 || a2 == 1) && v2 != 0 {
 		p2 := intPtr(C.int(v2))
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Add(p2, 56)))
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 		v2 = uint32(C.dword_5d4594_2523780)
 	}
 	set5000 := false
@@ -652,25 +665,21 @@ func nox_xxx_awardBeastGuide_4FAE80_magic_plyrgide(a1 C.int, a2 C.int, a3 C.int)
 		nox_xxx_aud_501960(227, (*nox_object_t)(v3), 0, 0)
 		C.nox_xxx_netSendRewardNotify_4FAD50(a1, 1, a1, C.char(a2))
 	}
-	v8 := memmap.PtrOff(0x587000, 216292)
-	if ldU32(v8, 0) != 0 {
-		for {
-			v9 := ldPtr(v8, 0)
-			if uint32(a2) == ldU32(v9, 0) {
-				v11 := unsafe.Add(v9, 4)
-				v10 := ldU32(v11, 0)
-				for v10 != 0 {
-					pi := ldPtr(v4, 276)
-					gOff := 4*int(v10) + 4244
-					stU32(pi, gOff, 1)
-					C.nox_xxx_playerAwardSpellProtectionCRC_56FCE0(C.int(ldU32(pi, 4640)), C.int(v10), C.int(ldU32(pi, gOff)))
-					v11 = unsafe.Add(v11, 4)
-					v10 = ldU32(v11, 0)
+	groups := unsafe.Slice((**uint32)(memmap.PtrOff(0x587000, 216292)), 64)
+	for _, v9 := range groups {
+		if v9 == nil {
+			break
+		}
+		row := unsafe.Slice(v9, 64)
+		if uint32(a2) == row[0] {
+			for _, v10 := range row[1:] {
+				if v10 == 0 {
+					break
 				}
-			}
-			v8 = unsafe.Add(v8, 4)
-			if ldU32(v8, 0) == 0 {
-				break
+				pi := ldPtr(v4, 276)
+				gOff := 4*int(v10) + 4244
+				stU32(pi, gOff, 1)
+				C.nox_xxx_playerAwardSpellProtectionCRC_56FCE0(C.int(ldU32(pi, 4640)), C.int(v10), C.int(ldU32(pi, gOff)))
 			}
 		}
 	}
@@ -745,7 +754,7 @@ func nox_thing_vortex_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	nox_client_drawLineFromPoints_49E4B0()
 	stU8(p2, 448, ldU8(p2, 448)+ldU8(p2, 449))
 	stU16(p2, 104, ldU16(p2, 104)+uint16(ldU8(p2, 451)))
-	sub_4739E0((*C.uint32_t)(unsafe.Pointer(a1)), (*C.int2)(unsafe.Add(p2, 12)), a3)
+	sub_4739E0((*C.uint32_t)(unsafe.Pointer(a1)), (*C.int2)(unsafe.Pointer(&asDrawable(dr).PosVec)), a3)
 	v11 := float32(float64(int16(ldU16(p2, 104))) * 0.0024999999 * 50.0)
 	v9 := int32(nox_float2int(C.float(v11)))
 	if 50-v9 <= 0 {
@@ -776,9 +785,8 @@ func nox_thing_summon_effect_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 		}
 		C.nox_thing_animate_draw((*C.uint)(unsafe.Pointer(a1)), dr)
 		v10 := uint32(0)
-		v11 := memmap.PtrOff(0x587000, 192092)
-		v11End := uintptr(memmap.PtrOff(0x587000, 194140))
-		for {
+		pts := memmap.PtrT[[26]summonOff277](0x587000, 192088)
+		for k := range pts {
 			cnt := uint32(ldU8(v5, 8))
 			if v10 >= cnt {
 				v10 = 0
@@ -789,18 +797,14 @@ func nox_thing_summon_effect_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 				stU32(v2, 308, v12%cnt)
 			}
 			stU32(v5, 12, 5)
-			v13 := v15 + 2*int32(ldU32(unsafe.Add(v11, -4), 0))
+			v13 := v15 + 2*pts[k].X
 			stU32(v2, 12, uint32(v13))
-			v14 := v17 + 2*int32(ldU32(v11, 0))
+			v14 := v17 + 2*pts[k].Y
 			stU32(v2, 16, uint32(v14))
 			if v13 >= 0 && v13 < 5888 && v14 >= 0 && v14 < 5888 {
 				C.nox_thing_animate_draw((*C.uint)(unsafe.Pointer(a1)), dr)
 			}
-			v11 = unsafe.Add(v11, 80)
 			v10++
-			if uintptr(v11) >= v11End {
-				break
-			}
 		}
 		stU32(v2, 12, uint32(v15))
 		stU32(v2, 16, uint32(v17))
@@ -838,15 +842,10 @@ func sub_49C820() C.int {
 	sub_459D80(1)
 	v0 := nox_xxx_wndGetChildByID_46B0C0(w, 10352)
 	v0Int := C.int(uintptr(unsafe.Pointer(v0)))
-	v1 := memmap.PtrOff(0x587000, 164928)
-	v1End := uintptr(memmap.PtrOff(0x587000, 164944))
-	for {
-		v2 := nox_strman_loadString_40F1D0((*C.char)(ldPtr(v1, 0)), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\conntype.c"), 158)
+	connNames := memmap.PtrT[[4]*C.char](0x587000, 164928)
+	for _, cname := range connNames {
+		v2 := nox_strman_loadString_40F1D0(cname, nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\conntype.c"), 158)
 		C.nox_go_window_call_94_277(v0Int, 16397, C.int(uintptr(unsafe.Pointer(v2))), -1)
-		v1 = unsafe.Add(v1, 4)
-		if uintptr(v1) >= v1End {
-			break
-		}
 	}
 	return C.nox_go_window_call_94_277(v0Int, 16403, 0, 0)
 }
@@ -856,8 +855,7 @@ func sub_49C910() *C.uint32_t {
 	w := (*nox_window)(intPtr(C.int(C.dword_5d4594_1305684)))
 	v0 := nox_xxx_wndGetChildByID_46B0C0(w, 10352)
 	v1 := unsafe.Pointer(v0)
-	v2 := memmap.PtrOff(0x587000, 164928)
-	v2End := uintptr(memmap.PtrOff(0x587000, 164944))
+	connNames := memmap.PtrT[[4]*C.char](0x587000, 164928)
 	fnt := ldPtr(v1, 59*4)
 	v3 := int32(5 * (nox_xxx_guiFontHeightMB_43F320(fnt) + 1))
 	stU32(v1, 28, uint32(int32(ldU32(v1, 20))+v3+2))
@@ -867,19 +865,15 @@ func sub_49C910() *C.uint32_t {
 	v11 := &szBuf.field_0
 	v12 := &szBuf.field_4
 	v4 := int32(0)
-	for {
-		v5 := nox_strman_loadString_40F1D0((*C.char)(ldPtr(v2, 0)), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\conntype.c"), 53)
+	for _, cname := range connNames {
+		v5 := nox_strman_loadString_40F1D0(cname, nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\conntype.c"), 53)
 		nox_xxx_drawGetStringSize_43F840(fnt, v5, v11, nil, 0)
 		if int32(*v11) > v4 {
 			v4 = int32(*v11)
 		}
-		v2 = unsafe.Add(v2, 4)
-		if uintptr(v2) >= v2End {
-			break
-		}
 	}
 	v6 := v4 + 7
-	nox_xxx_drawGetStringSize_43F840(fnt, (*C.wchar2_t)(unsafe.Add(v1, 54*2)), v12, nil, 0)
+	nox_xxx_drawGetStringSize_43F840(fnt, &(*C.nox_window)(v1).draw_data.text[0], v12, nil, 0)
 	if v6 <= int32(*v12) {
 		v6 = int32(*v12)
 	}

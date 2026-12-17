@@ -57,8 +57,9 @@ func sub_4871C0(a1 *C.nox_audio_driver_t, a2 C.int, a3 unsafe.Pointer) *C.nox_au
 	stU32(d, 16, ldU32(d, 16)+1)
 	stU32(d, 24+4*int(a2), uint32(uintptr(p)))
 	stU32(p, 256, ldU32(def, 36))
-	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Add(p, 200)))
-	sub_4864A0(unsafe.Add(p, 88))
+	ch := (*AudioChannel)(p)
+	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(&ch.field_200)))
+	sub_4864A0(unsafe.Pointer(&ch.field_88))
 	stU32(p, 224, 33)
 	stU32(p, 216, uint32(uintptr(unsafe.Pointer(C.sub_4873C0))))
 	if a3 != nil {

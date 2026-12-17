@@ -28,7 +28,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 	p3 := intPtr(a1)
 	obj3 := (*C.nox_object_t)(p3)
 	v4 := ldPtr(p3, 748)
-	v19 := unsafe.Add(ldPtr(v4, 276), 2185)
+	v19 := unsafe.Pointer((*server.Player)(ldPtr(v4, 276)).Info())
 	if a2 != 0 {
 		C.nox_xxx_removePoison_4EE9D0(obj3)
 		C.nox_xxx_unitHPsetOnMax_4EE6F0(a1)

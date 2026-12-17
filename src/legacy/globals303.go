@@ -438,16 +438,16 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 		v30 := C.sub_50CB10()
 		if v29 >= 2 {
 			C.nox_client_drawSetColor_434460(C.int(C.dword_8531A0_2572))
+			pts := unsafe.Slice((*C.float2)(v30), int(v29))
 			for idx := int32(0); idx < v29-1; idx++ {
-				p := unsafe.Add(v30, uintptr(idx)*8)
 				v32 := int32(C.nox_xxx_minimap_587000_149232)
-				x0 := int32(100*(int64(ldF32(p, 0))-int64(v8))) / v32
-				y0 := yTop + int32(100*(int64(ldF32(p, 4))-int64(v9)))/v32
+				x0 := int32(100*(int64(pts[idx].field_0)-int64(v8))) / v32
+				y0 := yTop + int32(100*(int64(pts[idx].field_4)-int64(v9)))/v32
 				xLeft.field_0 = C.int(x0)
 				C.nox_client_drawAddPoint_49F500(C.int(x0), C.int(y0))
 				v34 := int32(C.nox_xxx_minimap_587000_149232)
-				x1 := int32(100*(int64(ldF32(p, 8))-int64(v8))) / v34
-				y1 := yTop + int32(100*(int64(ldF32(p, 12))-int64(v9)))/v34
+				x1 := int32(100*(int64(pts[idx+1].field_0)-int64(v8))) / v34
+				y1 := yTop + int32(100*(int64(pts[idx+1].field_4)-int64(v9)))/v34
 				xLeft.field_0 = C.int(x1)
 				C.nox_client_drawAddPoint_49F500(C.int(x1), C.int(y1))
 				C.nox_client_drawLineFromPoints_49E4B0()
@@ -480,7 +480,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 
 	for k := unsafe.Pointer(C.nox_xxx_cliFirstMinimapObj_459EB0()); k != nil; k = intPtr(C.nox_xxx_cliNextMinimapObj_459EC0(C.int(uintptr(k)))) {
 		kp := k
-		v41 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(unsafe.Add(kp, 12)), 0)
+		v41 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(unsafe.Pointer(&asDrawable((*nox_drawable)(kp)).PosVec)), 0)
 		if v41 != nil {
 			if int32(ldU8(unsafe.Pointer(v41), 130)) != int32(a2) {
 				continue
@@ -601,7 +601,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 				continue
 			}
 		}
-		v63 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(unsafe.Add(lp, 12)), 0)
+		v63 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(unsafe.Pointer(&asDrawable((*nox_drawable)(lp)).PosVec)), 0)
 		if (v63 == nil || int32(ldU8(unsafe.Pointer(v63), 130)) == int32(a2)) && v75 != nil && (ldU8(unsafe.Pointer(v75), 3680)&1) != 1 {
 			v64 := int32(C.nox_xxx_minimap_587000_149232)
 			xLeft.field_0 = C.int(100 * (ldI32(lp, 12) - v8) / v64)

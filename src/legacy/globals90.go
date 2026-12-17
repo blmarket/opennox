@@ -29,7 +29,7 @@ func nox_xxx_monsterPlayHurtSound_532800(a1p *nox_object_t) C.char {
 	stU32(ud, 532, frame+uint32(nox_common_randomInt_415FA0(2*fps, 4*fps)))
 	set := nox_xxx_monsterGetSoundSet_424300(a1p)
 	if set != nil {
-		nox_xxx_aud_501960(int32(ldU32(set, 8)), a1p, 0, 0)
+		nox_xxx_aud_501960(int32((*monsterSoundSet)(set).taunt_sound), a1p, 0, 0)
 	}
 	return C.char(uint8(uintptr(set)))
 }
@@ -41,6 +41,6 @@ func nox_xxx_summonCancel_5011C0(a1 C.int) {
 	p := intPtr(a1)
 	if ldU8(p, 85) == 0 {
 		nox_xxx_sendSummonCancelFX_523760(C.short(ldU16(p, 83)))
-		nox_xxx_audCreate_501A30(900, (*C.float2)(unsafe.Add(p, 74)), 0, 0)
+		nox_xxx_audCreate_501A30(900, (*C.float2)(unsafe.Pointer(&(*[86]byte)(p)[74])), 0, 0)
 	}
 }

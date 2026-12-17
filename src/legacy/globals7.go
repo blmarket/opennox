@@ -77,10 +77,15 @@ func sub_4C1CA0(a1 C.int) C.int {
 func sub_4D0F30() {
 	n := C.dword_5d4594_1548476
 	C.dword_5d4594_1548480 = 1000
-	for p := memmap.PtrOff(0x5D4594, 1525160); n > 0; n-- {
-		stU32(p, -4, 0)
-		stU32(p, 0, 0)
-		p = unsafe.Add(p, 32)
+	if n > 0 {
+		entries := unsafe.Slice((*struct {
+			A, B uint32
+			_    [24]byte
+		})(memmap.PtrOff(0x5D4594, 1525156)), int(n))
+		for i := range entries {
+			entries[i].A = 0
+			entries[i].B = 0
+		}
 	}
 }
 
@@ -209,14 +214,10 @@ func sub_511D20() C.int {
 	*memmap.PtrUint32(0x5D4594, 2386824) = 0
 	*memmap.PtrUint32(0x5D4594, 2386620) = 0
 	*memmap.PtrUint32(0x5D4594, 2386624) = 0
-	end := memmap.PtrOff(0x5D4594, 2386820)
 	var res C.int
-	for v := memmap.PtrOff(0x5D4594, 2386628); ; {
-		res = sub_511CB0(scriptObjList(2386620), C.int(uintptr(v)))
-		v = unsafe.Add(v, 12)
-		if int32(uintptr(v)) >= int32(uintptr(end)) {
-			break
-		}
+	entries := (*[16][3]uint32)(memmap.PtrOff(0x5D4594, 2386628))
+	for i := range entries {
+		res = sub_511CB0(scriptObjList(2386620), C.int(uintptr(unsafe.Pointer(&entries[i]))))
 	}
 	C.dword_587000_237036 = 0
 	return res
@@ -301,8 +302,9 @@ func sub_520E60(a1 *C.int2) *C.nox_mapgen_gridCell_t {
 	if x < 0 || x >= n || y < 0 || y >= n {
 		return nil
 	}
-	row := ldPtr(intPtr(C.int(C.dword_5d4594_2487532)), 4*int(x))
-	return (*C.nox_mapgen_gridCell_t)(unsafe.Add(row, 20*int(y)))
+	rows := unsafe.Slice((**C.nox_mapgen_gridCell_t)(intPtr(C.int(C.dword_5d4594_2487532))), int(n))
+	row := unsafe.Slice(rows[x], int(n))
+	return &row[y]
 }
 
 //export sub_5268F0
@@ -312,15 +314,13 @@ func sub_5268F0(a1 *C.char) C.int {
 	if n <= 0 {
 		return -1
 	}
-	p := intPtr(C.int(C.dword_5d4594_2487672))
-	for i := int32(0); ; i++ {
-		if cstrEq(unsafe.Add(p, 64*int(i)), unsafe.Pointer(a1)) {
+	prefabs := unsafe.Slice((*C.nox_mapgen_prefabName_t)(intPtr(C.int(C.dword_5d4594_2487672))), int(n))
+	for i := range prefabs {
+		if cstrEq(unsafe.Pointer(&prefabs[i]), unsafe.Pointer(a1)) {
 			return C.int(i)
 		}
-		if i+1 >= n {
-			return -1
-		}
 	}
+	return -1
 }
 
 //export sub_537700
@@ -346,9 +346,9 @@ func sub_543FB0(a1 *C.char) C.int {
 	if n <= 0 {
 		return -1
 	}
-	p := memmap.PtrOff(0x85B3FC, 28644)
+	p := tileEdges()
 	for i := int32(0); ; i++ {
-		if cstrEq(unsafe.Add(p, 60*int(i)), unsafe.Pointer(a1)) {
+		if cstrEq(unsafe.Pointer(&p[i].Name[0]), unsafe.Pointer(a1)) {
 			return C.int(i)
 		}
 		if i+1 >= n {

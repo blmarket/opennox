@@ -443,7 +443,7 @@ func (a *aiData) shouldUnitListen(u *server.Object, lis *MonsterListen) bool {
 		cpi.X = int32(pos.X)
 		cpi.Y = int32(pos.Y)
 		resp := legacy.Nox_xxx_polygonIsPlayerInPolygon_4217B0(unsafe.Pointer(cpi), 0)
-		if resp != nil && byte(v12) != *(*byte)(unsafe.Add(unsafe.Pointer(&resp.Field_0[32]), 2)) {
+		if resp != nil && byte(v12) != byte(resp.Field_0[32]>>16) {
 			return false
 		}
 	}
@@ -558,7 +558,7 @@ func nox_xxx_unitUpdateMonster_50A5C0(u *server.Object) {
 	if !u.Flags().HasAny(object.FlagDead | object.FlagDestroyed) {
 		if ud.StatusFlags.Has(object.MonStatusInjured) {
 			if v7 := legacy.Nox_xxx_monsterGetSoundSet_424300(u); v7 != nil {
-				s.Audio.EventObj(sound.ID(*(*uint32)(unsafe.Add(v7, 64))), u, 0, 0)
+				s.Audio.EventObj(sound.ID(legacy.MonsterInjuredSound(v7)), u, 0, 0)
 			}
 			s.noxScript.ScriptCallback(&ud.ScriptIsHit, u.Obj130, u, server.NoxEventMonsterIsHit)
 			if noxflags.HasEngine(noxflags.EngineShowAI) {

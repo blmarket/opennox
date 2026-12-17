@@ -61,17 +61,24 @@ func sub_44C7B0(a1 C.int) unsafe.Pointer {
 	// result is the last one (of the word 53 of the last row, freed), or none.
 	// (Of the words 0, 1 to 26 and 27 to 53 of the rows, in their order: the C code keeps the last
 	// one of the words 27 to 53, the last one of all.)
+	type row245 struct {
+		Items [54]unsafe.Pointer // 0..215
+		_     [48]byte           // 216..263
+	}
+	type table245 struct {
+		_    [52]byte
+		Rows [55]row245
+	}
 	var result unsafe.Pointer
-	v1 := unsafe.Add(intPtr(a1), 52)
-	for v2 := 0; v2 < 55; v2++ {
-		for i := 0; i < 54; i++ {
-			result = ldPtr(v1, 4*i)
+	tbl := (*table245)(intPtr(a1))
+	for v2 := range tbl.Rows {
+		for i := range tbl.Rows[v2].Items {
+			result = tbl.Rows[v2].Items[i]
 			if result != nil {
 				nox_xxx_draw_44C780(C.int(uintptr(result)) + 4)
-				C.free(ldPtr(v1, 4*i))
+				C.free(result)
 			}
 		}
-		v1 = unsafe.Add(v1, 264)
 	}
 	return result
 }

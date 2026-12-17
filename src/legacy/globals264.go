@@ -19,6 +19,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of player custom waypoints, magic entity spells, journal quest values, script group
@@ -29,7 +30,7 @@ import (
 //export nox_xxx_playerSetCustomWP_4F79A0
 func nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3 C.int) {
 	p1 := intPtr(a1)
-	v3 := ldPtr(p1, 748)
+	v3 := AsObjectP(p1).UpdateData
 	if ldU8(ldPtr(v3, 276), 3680)&3 == 0 {
 		off := 168 + 4*int(ldU8(v3, 180))
 		v4 := ldPtr(v3, off)
@@ -51,11 +52,12 @@ func nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3 C.int) {
 //export nox_xxx_spell_4FE680
 func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
 	v3 := unsafe.Pointer(a1p)
+	target := AsObjectP(v3)
 	for v2 := (*C.nox_magic_entity_t)(intPtr(C.int(C.dword_5d4594_1569672))); v2 != nil; {
 		v4 := intPtr(C.int(v2.caster))
-		v6 := float64(*(*float32)(unsafe.Add(v4, 56))) - float64(*(*float32)(unsafe.Add(v3, 56)))
-		v7 := float64(*(*float32)(unsafe.Add(v4, 60))) - float64(*(*float32)(unsafe.Add(v3, 60)))
-		if (ldU8(v4, 8)&4 != 4 || nox_xxx_servCompareTeams_419150(C.int(uintptr(v3)+48), C.int(v2.caster)+48) == 0) &&
+		v6 := float64(AsObjectP(v4).PosVec.X) - float64(target.PosVec.X)
+		v7 := float64(AsObjectP(v4).PosVec.Y) - float64(target.PosVec.Y)
+		if (byte(AsObjectP(v4).ObjClass)&4 != 4 || nox_xxx_servCompareTeams_419150(C.int(uintptr(v3)+48), C.int(v2.caster)+48) == 0) &&
 			math.Sqrt(v7*v7+v6*v6)+0.1 < float64(a2) &&
 			nox_xxx_mapCheck_537110((*nox_object_t)(v3), (*nox_object_t)(intPtr(C.int(v2.caster)))) != 0 {
 			v8 := intPtr(C.int(v2.caster))
@@ -91,7 +93,11 @@ func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
 func sub_500770(a1 *C.char) C.double {
 	v1 := unsafe.Pointer(nox_xxx_scriptGetJournal_5005E0(a1))
 	if v1 != nil {
-		return C.double(*(*float32)(unsafe.Add(v1, 136)))
+		type journalEntry264 struct {
+			_      [136]byte
+			Val136 float32
+		}
+		return C.double((*journalEntry264)(v1).Val136)
 	}
 	return 0.0
 }
@@ -170,7 +176,7 @@ func sub_503EC0(a1 C.int, a2 *C.float) C.int {
 	}
 	var a2a, v4 C.float2
 	sub_4D3E30(&a1a, &a2a)
-	sub_4D3E30((*C.float2)(unsafe.Add(intPtr(a1), 56)), &v4)
+	sub_4D3E30((*C.float2)(unsafe.Pointer(&AsObjectP(intPtr(a1)).PosVec)), &v4)
 	out := unsafe.Slice((*float32)(unsafe.Pointer(a2)), 2)
 	out[0] = float32(float64(v4.field_0) - float64(a2a.field_0))
 	out[1] = float32(float64(v4.field_4) - float64(a2a.field_4))
@@ -185,12 +191,12 @@ func sub_504910(a1, a2 C.int) C.int {
 		v5 := float32(float64(int32(a2)))
 		for v2 != nil {
 			obj := ldPtr(v2, 0)
-			nx := float32(float64(v4) + float64(*(*float32)(unsafe.Add(obj, 56))))
-			ny := float32(float64(v5) + float64(*(*float32)(unsafe.Add(obj, 60))))
-			*(*float32)(unsafe.Add(obj, 56)) = nx
-			*(*float32)(unsafe.Add(obj, 60)) = ny
+			nx := float32(float64(v4) + float64(AsObjectP(obj).PosVec.X))
+			ny := float32(float64(v5) + float64(AsObjectP(obj).PosVec.Y))
+			AsObjectP(obj).PosVec.X = nx
+			AsObjectP(obj).PosVec.Y = ny
 			nox_xxx_createAt_4DAA50((*nox_object_t)(obj), nil, C.float(nx), C.float(ny))
-			stU32(obj, 16, ldU32(obj, 16)|0x80000000)
+			stU32(obj, 16, uint32(AsObjectP(obj).ObjFlags)|0x80000000)
 			v2 = ldPtr(v2, 4)
 		}
 	}
@@ -209,8 +215,9 @@ func nox_xxx_utilNormalizeVector_509F20(a1 *C.float2) {
 //export nox_xxx_updateNPCAnimData_50A850
 func nox_xxx_updateNPCAnimData_50A850(a1p *nox_object_t) C.char {
 	p1 := unsafe.Pointer(a1p)
-	v1 := ldPtr(p1, 748)
-	if ldU8(p1, 12)&0x10 != 0 {
+	obj1 := AsObjectP(p1)
+	v1 := obj1.UpdateData
+	if byte(obj1.ObjSubClass)&0x10 != 0 {
 		act := ldU32(v1, 552+24*int(int8(ldU8(v1, 544))))
 		if act == 16 || act == 17 {
 			stU8(v1, 483, 0)
@@ -273,16 +280,17 @@ func sub_50D8D0() {
 //export sub_50DFB0
 func sub_50DFB0(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
-	f2 := *(*float32)(unsafe.Add(p1, 8))
-	f4 := *(*float32)(unsafe.Add(p1, 16))
+	obj1 := AsObjectP(p1)
+	f2 := math.Float32frombits(uint32(obj1.ObjClass))
+	f4 := math.Float32frombits(uint32(obj1.ObjFlags))
 	if uint8(int32(f2))&2 != 0 && uint32(f4)&0x20 == 0 &&
 		(uint32(f4)&0x8000 != 0x8000 || nox_xxx_unitIsZombie_534A40(C.int(uintptr(p1))) != 0) {
 		p2 := intPtr(a2)
 		v5 := C.float4{
-			field_0: *(*C.float)(unsafe.Add(p2, 56)),
-			field_4: *(*C.float)(unsafe.Add(p2, 60)),
-			field_8: *(*C.float)(unsafe.Add(p1, 56)),
-			field_C: *(*C.float)(unsafe.Add(p1, 60)),
+			field_0: C.float(AsObjectP(p2).PosVec.X),
+			field_4: C.float(AsObjectP(p2).PosVec.Y),
+			field_8: C.float(obj1.PosVec.X),
+			field_C: C.float(obj1.PosVec.Y),
 		}
 		if nox_xxx_mapTraceRay_535250(&v5, nil, nil, 69) == 1 {
 			*memmap.PtrUint32(0x5D4594, 2386208)++
@@ -293,16 +301,17 @@ func sub_50DFB0(a1 *C.float, a2 C.int) {
 //export nox_xxx_sentry_511020
 func nox_xxx_sentry_511020(a1, a2 C.int) {
 	p1 := intPtr(a1)
+	obj1 := AsObjectP(p1)
 	args := (*sentryArgs)(intPtr(a2))
-	v2 := ldU32(p1, 16)
+	v2 := uint32(obj1.ObjFlags)
 	if v2&0x41 == 0 &&
-		(v2&0x10 == 0 || (nox_common_gameFlags_check_40A5C0(4096) && ldU8(p1, 8)&2 != 0 && ldU32(p1, 16)&0x8000 != 0x8000)) &&
+		(v2&0x10 == 0 || (nox_common_gameFlags_check_40A5C0(4096) && byte(obj1.ObjClass)&2 != 0 && uint32(obj1.ObjFlags)&0x8000 != 0x8000)) &&
 		ldU32(p1, 556) != 0 {
 		var a3 C.float2
-		if nox_xxx_mathPointOnTheLine_57C8A0(args.Line, (*C.float2)(unsafe.Add(p1, 56)), &a3) != 0 {
-			dx := float64(*(*float32)(unsafe.Add(p1, 56))) - float64(a3.field_0)
-			dy := float64(*(*float32)(unsafe.Add(p1, 60))) - float64(a3.field_4)
-			r := float64(*(*float32)(unsafe.Add(p1, 176)))
+		if nox_xxx_mathPointOnTheLine_57C8A0(args.Line, (*C.float2)(unsafe.Pointer(&obj1.PosVec)), &a3) != 0 {
+			dx := float64(obj1.PosVec.X) - float64(a3.field_0)
+			dy := float64(obj1.PosVec.Y) - float64(a3.field_4)
+			r := float64(obj1.Shape.Circle.R)
 			if r*r > dy*dy+dx*dx {
 				v7 := args.Source
 				v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(C.int(v7))))
@@ -316,27 +325,30 @@ func nox_xxx_sentry_511020(a1, a2 C.int) {
 //export sub_511250
 func sub_511250(a1 C.int, a2 *C.float) C.int {
 	p2 := unsafe.Pointer(a2)
+	obj2 := AsObjectP(p2)
 	var v7 [9]byte
 	v7[0] = 0x95 // -107
-	*(*uint16)(unsafe.Pointer(&v7[1])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 56))))
-	*(*uint16)(unsafe.Pointer(&v7[3])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 60))))
-	*(*uint16)(unsafe.Pointer(&v7[5])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 156))))
-	*(*uint16)(unsafe.Pointer(&v7[7])) = uint16(sub_419A30(*(*C.float)(unsafe.Add(p2, 160))))
+	*(*uint16)(unsafe.Pointer(&v7[1])) = uint16(sub_419A30(C.float(obj2.PosVec.X)))
+	*(*uint16)(unsafe.Pointer(&v7[3])) = uint16(sub_419A30(C.float(obj2.PosVec.Y)))
+	*(*uint16)(unsafe.Pointer(&v7[5])) = uint16(sub_419A30(C.float(obj2.Pos39.X)))
+	*(*uint16)(unsafe.Pointer(&v7[7])) = uint16(sub_419A30(C.float(obj2.Pos39.Y)))
 	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*C.uchar)(unsafe.Pointer(&v7[0])), 9))
 }
 
 //export nox_xxx_monsterLookAt_5125A0
 func nox_xxx_monsterLookAt_5125A0(obj *nox_object_t, a2 C.int) *C.float {
 	p1 := unsafe.Pointer(obj)
+	obj1 := AsObjectP(p1)
 	ang := uint32(nox_xxx_mathDirection4ToAngle_509E90(a2))
 	res := unsafe.Pointer(uintptr(ang))
-	if ldU8(p1, 8)&2 != 0 && ldU32(p1, 16)&0x8000 == 0 {
-		v4 := float32(float64(memmap.Float32(0x587000, uintptr(194136+8*ang)))*10.0 + float64(*(*float32)(unsafe.Add(p1, 56))))
-		v5 := float32(float64(memmap.Float32(0x587000, uintptr(194140+8*ang)))*10.0 + float64(*(*float32)(unsafe.Add(p1, 60))))
+	if byte(obj1.ObjClass)&2 != 0 && uint32(obj1.ObjFlags)&0x8000 == 0 {
+		v4 := float32(float64(memmap.Float32(0x587000, uintptr(194136+8*ang)))*10.0 + float64(obj1.PosVec.X))
+		v5 := float32(float64(memmap.Float32(0x587000, uintptr(194140+8*ang)))*10.0 + float64(obj1.PosVec.Y))
 		res = pushAction(p1, 25, "nox_xxx_monsterLookAt_5125A0")
 		if res != nil {
-			*(*float32)(unsafe.Add(res, 4)) = v4
-			*(*float32)(unsafe.Add(res, 8)) = v5
+			act := (*server.AIStackItem)(res)
+			act.Args[0] = uintptr(math.Float32bits(v4))
+			act.Args[1] = uintptr(math.Float32bits(v5))
 		}
 	}
 	return (*C.float)(res)
@@ -345,19 +357,20 @@ func nox_xxx_monsterLookAt_5125A0(obj *nox_object_t, a2 C.int) *C.float {
 //export nox_xxx_netSendPhantomPlrMb_5187E0
 func nox_xxx_netSendPhantomPlrMb_5187E0(a1, a2 C.int) C.int {
 	p2 := intPtr(a2)
+	obj2 := AsObjectP(p2)
 	var v10 [11]byte
 	v10[0] = 48
-	*(*uint16)(unsafe.Pointer(&v10[3])) = ldU16(p2, 4)
+	*(*uint16)(unsafe.Pointer(&v10[3])) = obj2.TypeInd
 	*(*uint16)(unsafe.Pointer(&v10[1])) = uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(p2)))
-	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 56)))))
-	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 60)))))
-	if ldU8(p2, 8)&1 != 0 && ldU8(p2, 12)&0x30 != 0 {
-		v10[10] = uint8(ldU16(p2, 124) >> 3)
+	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(obj2.PosVec.X)))
+	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(obj2.PosVec.Y)))
+	if byte(obj2.ObjClass)&1 != 0 && byte(obj2.ObjSubClass)&0x30 != 0 {
+		v10[10] = uint8(uint16(obj2.Direction1) >> 3)
 	} else {
 		v10[10] = 0xFF
 	}
 	var a2a C.int2
-	nox_xxx_xferIndexedDirection_509E20(C.int(int16(ldU16(p2, 124))), &a2a)
+	nox_xxx_xferIndexedDirection_509E20(C.int(int16(uint16(obj2.Direction1))), &a2a)
 	d := uint8(a2a.field_0) + 3*uint8(a2a.field_4) + 4
 	var v7 uint8
 	if d <= 3 {
@@ -372,41 +385,43 @@ func nox_xxx_netSendPhantomPlrMb_5187E0(a1, a2 C.int) C.int {
 //export nox_xxx_netSendSimpleObj_5188A0
 func nox_xxx_netSendSimpleObj_5188A0(a1, a2 C.int) C.int {
 	p2 := intPtr(a2)
-	if ldU32(p2, 8)&0x20000 != 0 {
-		if v2 := ldPtr(p2, 556); v2 != nil {
-			v3 := ldPtr(p2, 748)
+	obj2 := AsObjectP(p2)
+	if uint32(obj2.ObjClass)&0x20000 != 0 {
+		if v2 := unsafe.Pointer(obj2.HealthData); v2 != nil {
+			v3 := obj2.UpdateData
 			if gameFrame()-ldU32(p2, 536) > 2 {
 				v4 := int16(ldU16(v2, 0))
 				v5 := int16(ldU16(v3, 96+2*int(a1)))
 				if v4 != v5 {
-					nox_xxx_netReportHealthDelta_4D8760(a1, C.short(ldU32(p2, 36)), C.short(v4-v5))
-					stU16(v3, 96+2*int(a1), ldU16(ldPtr(p2, 556), 0))
+					nox_xxx_netReportHealthDelta_4D8760(a1, C.short(obj2.NetCode), C.short(v4-v5))
+					stU16(v3, 96+2*int(a1), ldU16(unsafe.Pointer(obj2.HealthData), 0))
 				}
 			}
 		}
 	}
 	var v10 [9]byte
 	v10[0] = 47
-	*(*uint16)(unsafe.Pointer(&v10[3])) = ldU16(p2, 4)
+	*(*uint16)(unsafe.Pointer(&v10[3])) = obj2.TypeInd
 	*(*uint16)(unsafe.Pointer(&v10[1])) = uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(p2)))
-	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 56)))))
-	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(*(*float32)(unsafe.Add(p2, 60)))))
+	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(obj2.PosVec.X)))
+	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(obj2.PosVec.Y)))
 	return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 9))))
 }
 
 //export sub_51B810
 func sub_51B810(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
-	v2 := float64(*(*float32)(unsafe.Add(p1, 88))) + float64(*(*float32)(unsafe.Add(p1, 80)))
+	obj1 := AsObjectP(p1)
+	v2 := float64(obj1.ForceVec.X) + float64(obj1.VelVec.X)
 	v3 := ldU32(p1, 68)
 	stU32(p1, 56, ldU32(p1, 64))
 	stU32(p1, 60, v3)
-	v4 := v2 * float64(*(*float32)(unsafe.Add(p1, 112)))
-	*(*float32)(unsafe.Add(p1, 80)) = float32(v4)
-	v7 := float32((float64(*(*float32)(unsafe.Add(p1, 92))) + float64(*(*float32)(unsafe.Add(p1, 84)))) * float64(*(*float32)(unsafe.Add(p1, 112))))
-	*(*float32)(unsafe.Add(p1, 84)) = v7
-	*(*float32)(unsafe.Add(p1, 64)) = float32(v4 + float64(*(*float32)(unsafe.Add(p1, 64))))
-	*(*float32)(unsafe.Add(p1, 68)) = float32(float64(v7) + float64(*(*float32)(unsafe.Add(p1, 68))))
+	v4 := v2 * float64(obj1.Float28)
+	obj1.VelVec.X = float32(v4)
+	v7 := float32((float64(obj1.ForceVec.Y) + float64(obj1.VelVec.Y)) * float64(obj1.Float28))
+	obj1.VelVec.Y = v7
+	obj1.NewPos.X = float32(v4 + float64(obj1.NewPos.X))
+	obj1.NewPos.Y = float32(float64(v7) + float64(obj1.NewPos.Y))
 	nox_xxx_objectUnkUpdateCoords_4E7290((*nox_object_t)(p1))
 }
 

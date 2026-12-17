@@ -111,14 +111,18 @@ func sub_57B920(a1 unsafe.Pointer) C.int {
 func nox_xxx_cliGenerateAlias_57B9A0(a1, a2, a3 C.int, a4 C.uint) C.char {
 	// The alias of (a2, a3) in the table of 255 (a2, a3, time) at a1, or of the first entry older
 	// than a4, from the low byte of a2 on; -1 for none.
-	p := intPtr(a1)
+	type aliasEnt struct {
+		A, B uint16
+		Time uint32
+	}
+	tbl := (*[255]aliasEnt)(intPtr(a1))
 	start := int(uint8(a2))
 	if start == 255 || start == 0 {
 		start = 1
 	}
 	for i := start; ; {
-		e := unsafe.Add(p, 8*i)
-		if (C.int(ldU16(e, 0)) == a2 && C.int(ldU16(e, 2)) == a3) || ldU32(e, 4) < uint32(a4) {
+		e := &tbl[i]
+		if (C.int(e.A) == a2 && C.int(e.B) == a3) || e.Time < uint32(a4) {
 			return C.char(int8(i))
 		}
 		if i++; i == 255 {

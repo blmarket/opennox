@@ -40,5 +40,5 @@ func nox_xxx_npcSetItemEquipFlags_4E4B20(a1 C.int, item *nox_object_t, a3 C.int)
 	for i := 0; i < 32; i++ {
 		stU32(p, 560+4*i, ldU32(p, 560+4*i)&0xFFFFF000|0x4000000)
 	}
-	return (*C.int)(unsafe.Add(p, 560+4*32))
+	return (*C.int)(unsafe.Pointer(&AsObjectP(p).Init))
 }

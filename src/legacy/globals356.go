@@ -126,7 +126,8 @@ func nox_xxx_mapGenMakeEnchantedItem_5221A0(name *C.char, set *C.nox_mapgen_item
 				continue
 			}
 			j := nox_xxx_mapGenRandFunc_526AC0(0, n-1)
-			mod := (*C.char)(unsafe.Add(unsafe.Pointer(set.lists[i]), 60*int(j)))
+			mods := unsafe.Slice((*[60]byte)(unsafe.Pointer(set.lists[i])), int(n))
+			mod := (*C.char)(unsafe.Pointer(&mods[j][0]))
 			if !strings.EqualFold(GoString(mod), "none") {
 				id := nox_xxx_modifGetIdByName_413290(mod)
 				attrs[i] = C.int(uintptr(nox_xxx_modifGetDescById_413330(id)))

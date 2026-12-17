@@ -26,7 +26,7 @@ func sub_4BD2E0(a1 **C.uint32_t) *C.uint32_t {
 	res := *a1
 	if res != nil {
 		*a1 = (*C.uint32_t)(ldPtr(unsafe.Pointer(res), 0))
-		res = (*C.uint32_t)(unsafe.Add(unsafe.Pointer(res), 4))
+		res = &unsafe.Slice(res, 2)[1]
 	}
 	return res
 }

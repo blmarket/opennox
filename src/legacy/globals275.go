@@ -56,7 +56,7 @@ func nox_thing_armor_animate_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 //export nox_thing_slave_draw
 func nox_thing_slave_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	d := (*C.nox_thing_static_random_draw_t)(dr.field_76)
-	img := *(*unsafe.Pointer)(unsafe.Add(unsafe.Pointer(d.images), uintptr(dr.field_77)*unsafe.Sizeof(unsafe.Pointer(nil))))
+	img := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(d.images)), int(dr.field_77)+1)[dr.field_77]
 	C.nox_xxx_drawObject_4C4770_draw((*C.nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
 	return 1
 }
@@ -82,7 +82,7 @@ func nox_thing_static_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 //export nox_thing_static_random_draw
 func nox_thing_static_random_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	d := (*C.nox_thing_static_random_draw_t)(dr.field_76)
-	img := *(*unsafe.Pointer)(unsafe.Add(unsafe.Pointer(d.images), uintptr(dr.field_77)*unsafe.Sizeof(unsafe.Pointer(nil))))
+	img := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(d.images)), int(dr.field_77)+1)[dr.field_77]
 	C.nox_xxx_drawObject_4C4770_draw((*C.nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
 	return 1
 }
@@ -98,7 +98,7 @@ func nox_things_static_random_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 func nox_thing_falling_sparks_draw_4B7740(a1, a2 C.int, dr *C.nox_drawable) *C.uint32_t {
 	pDr := unsafe.Pointer(dr)
 	p2 := intPtr(a2)
-	v3 := (*C.int2)(unsafe.Add(pDr, 12))
+	v3 := (*C.int2)(unsafe.Pointer(&asDrawable(dr).PosVec))
 	a2a, freeA2a := alloc.New(C.int2{})
 	defer freeA2a()
 	file := internCStr("C:\\NoxPost\\src\\client\\Draw\\LvUpDraw.c")
@@ -295,7 +295,7 @@ func nox_xxx_guiChatIconLoad_445650() C.int {
 	nox_window_set_all_funcs_go(w, nil, unsafe.Pointer(C.nox_xxx_guiChatMode_4456E0), nil)
 	v0 := nox_strman_loadString_40F1D0(internCStr("chatmode"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\chaticon.c"), 73)
-	nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Add(unsafe.Pointer(w), 36)), v0)
+	nox_xxx_wndWddSetTooltip_46B000(&w.draw_data, v0)
 	return 1
 }
 

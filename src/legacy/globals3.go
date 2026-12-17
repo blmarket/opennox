@@ -76,7 +76,7 @@ func nox_xxx_draw_452270(a1 C.int) *C.char {
 	if C.dword_5d4594_1045432 == 0 || a1 < 0 || a1 >= 1023 {
 		return nil
 	}
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(840628+200*a1)))
+	return (*C.char)(unsafe.Pointer(&soundEvents()[a1]))
 }
 
 //export sub_4522A0

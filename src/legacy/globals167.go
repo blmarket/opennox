@@ -50,7 +50,8 @@ func sub_4536B0(a1 *C.uint32_t) C.int {
 	// It is the last value of the C code.
 	v1 := uint8(1)
 	*a1 = 0xFFFFFFFF
-	v3 := unsafe.Pointer(a1)
+	b := (*[4]byte)(unsafe.Pointer(a1))
+	bi := 0
 	var result int
 	for v2, v4 := 1, 27; v4 > 0; v2, v4 = v2*2, v4-1 {
 		result = sub_415840(v2)
@@ -58,12 +59,12 @@ func sub_4536B0(a1 *C.uint32_t) C.int {
 			result = nox_xxx_getUnitDefDd10_4E3BA0(result)
 			if result == 0 {
 				result = int(^v1)
-				*(*uint8)(v3) &^= v1
+				b[bi] &^= v1
 			}
 		}
 		if v1 == 128 {
 			v1 = 1
-			v3 = unsafe.Add(v3, 1)
+			bi++
 		} else {
 			v1 *= 2
 		}

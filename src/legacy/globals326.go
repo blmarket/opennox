@@ -142,8 +142,8 @@ func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 		nox_xxx_animPlayerGetFrameRange_4F9F90(46, &v77, &v78)
 		curFrame = uint8((s.Frame() - ldU32(pA1, 136)) / uint32(v78+1))
 		if curFrame == 3 && prevFrame == 2 { // v76 == 770
-			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Add(pA1, 56)), 15)
-			C.g326_warcry_stun((*C.float2)(unsafe.Add(pA1, 56)), pA1)
+			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Pointer(&AsObjectP(pA1).PosVec.X)), 15)
+			C.g326_warcry_stun((*C.float2)(unsafe.Pointer(&AsObjectP(pA1).PosVec)), pA1)
 			nox_xxx_castCounterSpell_52BBB0(13, a1p, a1p, a1p)
 		}
 		if int32(curFrame) >= int32(v77) {
@@ -423,7 +423,7 @@ func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 			nox_xxx_itemApplyAttackEffect_538840(C.int(v4), C.int(a1), C.int(uintptr(unsafe.Pointer(v82))))
 			C.nox_xxx_playerTraceAttack_538330(C.int(a1), C.int(uintptr(unsafe.Pointer(v82))))
 			v56 := C.int(float32(float64(v81) * 0.1))
-			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Add(pA1, 56)), v56)
+			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Pointer(&AsObjectP(pA1).PosVec.X)), v56)
 			nox_xxx_aud_501960(882, a1p, 0, 0)
 		}
 	case v5&0x800 != 0: // Mace

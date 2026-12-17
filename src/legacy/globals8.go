@@ -72,16 +72,18 @@ func nox_xxx_tileFreeTile_422200(a1 C.int) C.int {
 //export sub_445450
 func sub_445450() *C.wchar2_t {
 	// Sets the names of 3 entries (of 644 bytes) to the one at 0x5D4594+825740, and clears them.
-	end := memmap.PtrOff(0x5D4594, 826372)
+	type entry445450 struct {
+		Name [318]C.wchar2_t
+		Val  uint32
+		Flag uint8
+		_    [3]byte
+	}
 	var res *C.wchar2_t
-	for v0 := memmap.PtrOff(0x5D4594, 824440); ; {
-		res = C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(v0, -636)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 825740)))
-		stU32(v0, 0, 0)
-		stU8(v0, 4, 0)
-		v0 = unsafe.Add(v0, 644)
-		if int32(uintptr(v0)) >= int32(uintptr(end)) {
-			break
-		}
+	entries := (*[3]entry445450)(memmap.PtrOff(0x5D4594, 823804))
+	for i := range entries {
+		res = C.nox_wcscpy(&entries[i].Name[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 825740)))
+		entries[i].Val = 0
+		entries[i].Flag = 0
 	}
 	C.dword_5d4594_825736 = 0
 	return res
@@ -144,16 +146,17 @@ func nox_xxx_buttonSetImgMB_461320(a1 C.int, a2 *C.uint32_t) {
 //export sub_4612A0
 func sub_4612A0() C.int {
 	// The first free slot of the current row, or -1.
-	b := C.nox_xxx_aClosewoodengat_587000_133480
-	row := unsafe.Add(b, 40*int(ldU8(b, 200)))
-	res := C.int(0)
-	for i := row; ldU32(i, 0) != 0; i = unsafe.Add(i, 8) {
-		res++
-		if res >= 5 {
-			return -1
+	type spellBar struct {
+		Rows   [5][5][2]uint32
+		CurRow uint8
+	}
+	sb := (*spellBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	for res := C.int(0); res < 5; res++ {
+		if sb.Rows[sb.CurRow][res][0] == 0 {
+			return res
 		}
 	}
-	return res
+	return -1
 }
 
 //export nox_xxx_buttonHaveSpellInBarMB_4612D0
@@ -256,10 +259,11 @@ func nox_wol_servers_sortBtnHandler_4A0290(id C.int) {
 //export nox_xxx_mapSwitchLevel_4D12E0_tileFree
 func nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 	n := int(C.ptr_5D4594_2650668_cap)
-	rows := unsafe.Pointer(C.ptr_5D4594_2650668)
-	for j := 0; j < n*44; j += 44 {
+	rows := unsafe.Slice(C.ptr_5D4594_2650668, n)
+	for j := 0; j < n; j++ {
 		for k := 0; k < n; k++ {
-			p := unsafe.Add(ldPtr(rows, 4*k), j)
+			row := unsafe.Slice(rows[k], n)
+			p := unsafe.Pointer(&row[j])
 			stU8(p, 0, 0)
 			stU32(p, 4, 255)
 			stU32(p, 24, 255)

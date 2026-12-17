@@ -12,8 +12,9 @@ import "unsafe"
 //export nox_xxx_cliCanTalkMB_4100F0
 func nox_xxx_cliCanTalkMB_4100F0(a1 *C.short) C.int {
 	// Whether the wide string has no character above 0xFF.
-	for p := unsafe.Pointer(a1); ; p = unsafe.Add(p, 2) {
-		c := *(*uint16)(p)
+	s := (*[1 << 20]uint16)(unsafe.Pointer(a1))
+	for i := 0; ; i++ {
+		c := s[i]
 		if c == 0 {
 			return 1
 		}

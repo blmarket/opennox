@@ -105,7 +105,7 @@ func sub_44E110() *C.uint32_t {
 			v = (*C.uint32_t)(unsafe.Pointer(C.nox_new_drawable_for_thing(tid)))
 			*dst = C.uint32_t(uintptr(unsafe.Pointer(v)))
 		}
-		*(*uint32)(unsafe.Add(unsafe.Pointer(v), 30*4)) |= 0x1000000
+		AsDrawableP(unsafe.Pointer(v)).ObjFlags |= 0x1000000
 		return v
 	}
 	loadDr(&C.dword_5d4594_832496, "GauntletExitB")
@@ -135,7 +135,7 @@ func sub_44E560() *C.uint32_t {
 	*ptr831236() = uint32(uintptr(unsafe.Pointer(result)))
 	if result != nil {
 		C.g320_set_brief_proc(C.int(uintptr(unsafe.Pointer(result))))
-		*(*uint32)(unsafe.Pointer(uintptr(*ptr831236()) + 56)) = uint32(C.nox_color_black_2650656)
+		(*C.nox_window)(unsafe.Pointer(uintptr(*ptr831236()))).draw_data.bg_color = C.uint32_t(C.nox_color_black_2650656)
 		fn, freeFn := alloc.CString("Briefing.wnd")
 		w := C.nox_new_window_from_file((*C.char)(unsafe.Pointer(fn)), nil)
 		freeFn()
@@ -239,14 +239,14 @@ func nox_client_lockScreenBriefing_450160(a1 C.int, a2 C.int, a3 C.char) C.int {
 	v3 := int32(a1)
 	C.dword_5d4594_831260 = 1
 	C.dword_5d4594_831244 = 1
-	v14 := uintptr(C.dword_8531A0_2576)
+	pl := asPlayerS((*nox_playerInfo)(unsafe.Pointer(uintptr(C.dword_8531A0_2576))))
 	*memmap.PtrUint32(0x5D4594, 832488) = 0
 	*memmap.PtrUint32(0x5D4594, 832472) = 0
 	C.dword_5d4594_831256 = 0
 	*memmap.PtrUint8(0x5D4594, 831252) = uint8(v3 + 1)
 	var v4 int32
 	if C.dword_8531A0_2576 != 0 {
-		v4 = int32(*(*uint8)(unsafe.Pointer(v14 + 2251)))
+		v4 = int32(pl.PlayerClass())
 	} else {
 		v4 = int32(a2)
 	}
@@ -257,10 +257,10 @@ func nox_client_lockScreenBriefing_450160(a1 C.int, a2 C.int, a3 C.char) C.int {
 	C.g320_set_brief_proc(C.int(*ptr831236()))
 	wBrief := (*C.nox_window)(unsafe.Pointer(uintptr(C.nox_wnd_briefing_831232)))
 	v5 := C.nox_xxx_wndGetChildByID_46B0C0(wBrief, 1010)
-	v5u := (*[64]uint32)(unsafe.Pointer(v5))
+
 	C.g320_set_draw_44E6F0(C.int(uintptr(unsafe.Pointer(v5))))
 	C.dword_5d4594_831220 = C.uint32_t(a2)
-	v15 := (**C.wchar2_t)(unsafe.Pointer(uintptr(v5u[8])))
+	v15 := (**C.wchar2_t)(unsafe.Pointer(v5.widget_data))
 	var v6 C.int
 	if v3 == 255 {
 		C.nox_xxx_wndSetIcon_46AE60(C.int(C.nox_wnd_briefing_831232), 0)
@@ -322,13 +322,13 @@ func nox_client_lockScreenBriefing_450160(a1 C.int, a2 C.int, a3 C.char) C.int {
 		}
 		C.dword_5d4594_831240 = v11
 	}
-	C.nox_xxx_drawGetStringSize_43F840(unsafe.Pointer(uintptr(v5u[59])), *v15, nil, (*C.int)(memmap.PtrOff(0x5D4594, 831280)), 480)
+	C.nox_xxx_drawGetStringSize_43F840(v5.draw_data.font, *v15, nil, (*C.int)(memmap.PtrOff(0x5D4594, 831280)), 480)
 	C.sub_46AB20((*C.uint)(unsafe.Pointer(v5)), 640, C.int(*memmap.PtrInt32(0x5D4594, 831280)))
 	if v3 == 255 {
 		C.dword_5d4594_831276 = 1140457472
 		*memmap.PtrInt32(0x5D4594, 831280) = -20 - *memmap.PtrInt32(0x5D4594, 831280)
 	} else {
-		*memmap.PtrInt32(0x5D4594, 831280) = (480 - int32(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(uintptr(v5u[59])))) - *memmap.PtrInt32(0x5D4594, 831280)) / 2
+		*memmap.PtrInt32(0x5D4594, 831280) = (480 - int32(C.nox_xxx_guiFontHeightMB_43F320(v5.draw_data.font)) - *memmap.PtrInt32(0x5D4594, 831280)) / 2
 		C.dword_5d4594_831276 = C.uint32_t(math.Float32bits(float32(float64(*memmap.PtrInt32(0x5D4594, 831280)))))
 	}
 	C.sub_431290()
@@ -337,15 +337,15 @@ func nox_client_lockScreenBriefing_450160(a1 C.int, a2 C.int, a3 C.char) C.int {
 		if v3 != 254 {
 			C.dword_5d4594_831224 = 1
 		}
-	} else if v3 != 254 {
-		if *(*uint32)(unsafe.Pointer(v14 + uintptr(4*v3) + 4408)) != 0 {
+	} else if pl != nil && uint32(v3) < uint32(len(pl.Briefings)) {
+		if pl.Briefings[v3] != 0 {
 			C.nox_xxx_wndClearCaptureMain_46ADE0(w831236)
 			C.dword_5d4594_831256 = 1
 			C.nox_savegame_sub_46D580()
 			C.nox_xxx_wndSetWindowProc_46B300(C.int(*ptr831236()), nil)
 		} else {
 			C.dword_5d4594_831224 = 1
-			*(*uint32)(unsafe.Pointer(v14 + uintptr(4*v3) + 4408)) = 1
+			pl.Briefings[v3] = 1
 		}
 	}
 	C.sub_43DD70(v6, 50)
@@ -363,12 +363,11 @@ func nox_client_lockScreenBriefing_450160(a1 C.int, a2 C.int, a3 C.char) C.int {
 //export sub_451850
 func sub_451850(a2 C.int, a3p unsafe.Pointer) C.int {
 	a3 := C.uint32_t(uintptr(a3p))
-	v2 := C.int(0)
-	end := uintptr(memmap.PtrOff(0x5D4594, 1045312))
-	for v3 := uintptr(memmap.PtrOff(0x5D4594, 840712)); v3 < end; v3 += 200 {
-		C.sub_451920((*C.uint32_t)(unsafe.Pointer(v3 - 84)))
-		*(*uint32)(unsafe.Pointer(v3)) = uint32(uintptr(unsafe.Pointer(C.nox_xxx_getSndName_40AF80(v2))))
-		v2++
+	events := soundEvents()
+	for i := range events {
+		e := &events[i]
+		C.sub_451920((*C.uint32_t)(unsafe.Pointer(e)))
+		e.Name = (*byte)(unsafe.Pointer(C.nox_xxx_getSndName_40AF80(C.int(i))))
 	}
 	C.dword_5d4594_1045420 = a3
 	C.dword_5d4594_1045428 = C.uint32_t(a2)
@@ -381,7 +380,7 @@ func sub_451850(a2 C.int, a3p unsafe.Pointer) C.int {
 	}
 	C.nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 840612)))
 	C.sub_4864A0(memmap.PtrOff(0x5D4594, 1045228))
-	*(*uint32)(unsafe.Pointer(uintptr(C.dword_5d4594_1045428) + 184)) = uint32(uintptr(memmap.PtrOff(0x5D4594, 1045228)))
+	(*C.nox_audio_channel_t)(intPtr(a2)).field_184 = memmap.PtrOff(0x5D4594, 1045228)
 	C.dword_5d4594_1045432 = 1
 	return 1
 }
@@ -396,59 +395,38 @@ func sub_4519C0() {
 	}
 	*memmap.PtrUint32(0x5D4594, 1045448) = 1
 	C.sub_486520(C.dword_587000_127004)
-	head := uintptr(memmap.PtrOff(0x5D4594, 840612))
-	v1 := uintptr(*memmap.PtrUint32(0x5D4594, 840612))
-	*memmap.PtrUint32(0x5D4594, 1045440)++
-	if v1 != head {
-		for {
-			v2 := uintptr(*(*uint32)(unsafe.Pointer(v1 + 36)))
-			if *(*uint32)(unsafe.Pointer(v2 + 100)) != *memmap.PtrUint32(0x5D4594, 1045440) {
-				C.nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(v2 + 88)))
-				v2b := uintptr(*(*uint32)(unsafe.Pointer(v1 + 36)))
-				*(*uint32)(unsafe.Pointer(v2b + 52)) = 0
-				*(*uint32)(unsafe.Pointer(v2b + 100)) = *memmap.PtrUint32(0x5D4594, 1045440)
-			}
-			C.sub_486520(unsafe.Pointer(v1 + 184))
-			if *(*uint32)(unsafe.Pointer(v1 + 28)) != 4 {
-				C.sub_451BE0(C.int(v1))
-			}
-			v1 = uintptr(*(*uint32)(unsafe.Pointer(v1)))
-			if v1 == head {
-				break
-			}
+	head := (*soundInstance)(memmap.PtrOff(0x5D4594, 840612))
+	generation := memmap.PtrUint32(0x5D4594, 1045440)
+	*generation++
+	for s := head.Next; s != head; s = s.Next {
+		if s.Event.Generation != *generation {
+			C.nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(&s.Event.List)))
+			s.Event.Active = 0
+			s.Event.Generation = *generation
 		}
-		v1 = uintptr(*memmap.PtrUint32(0x5D4594, 840612))
-		if v1 != head {
-			for {
-				C.sub_452510(C.int(v1))
-				v1 = uintptr(*(*uint32)(unsafe.Pointer(v1)))
-				if v1 == head {
-					break
-				}
-			}
-			v1 = uintptr(*memmap.PtrUint32(0x5D4594, 840612))
+		C.sub_486520(s.Timers.C())
+		if s.State != 4 {
+			C.sub_451BE0(C.int(uintptr(unsafe.Pointer(s))))
 		}
 	}
+	for s := head.Next; s != head; s = s.Next {
+		C.sub_452510(C.int(uintptr(unsafe.Pointer(s))))
+	}
 	v3 := int32(0)
+	first := head.Next
 	C.sub_452010()
-	if v1 != head {
-		for {
-			v4 := uintptr(*(*uint32)(unsafe.Pointer(v1 + 176)))
-			v5 := uintptr(*(*uint32)(unsafe.Pointer(v1)))
-			if v4 == 0 || uint32(v1) != *(*uint32)(unsafe.Pointer(v4 + 152)) {
-				C.sub_4523D0(unsafe.Pointer(v1))
-			}
-			if (*(*uint8)(unsafe.Pointer(v1 + 24)) & 1) != 0 {
-				C.sub_451FE0(C.int(v1))
-			} else {
-				v3 += int32((33 * (*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(v1 + 36))) + 20)) >> 16)) >> 14)
-				sub_452050((*C.uint32_t)(unsafe.Pointer(v1)))
-			}
-			v1 = v5
-			if v5 == head {
-				break
-			}
+	for s := first; s != head; {
+		next := s.Next
+		if s.Voice == nil || uint32(uintptr(unsafe.Pointer(s))) != uint32((*C.nox_audio_voice_t)(s.Voice).field_152) {
+			C.sub_4523D0(unsafe.Pointer(s))
 		}
+		if s.Flags&1 != 0 {
+			C.sub_451FE0(C.int(uintptr(unsafe.Pointer(s))))
+		} else {
+			v3 += int32((33 * (s.Event.Volume.Current >> 16)) >> 14)
+			sub_452050((*C.uint32_t)(unsafe.Pointer(s)))
+		}
+		s = next
 	}
 	if v3 <= 100 {
 		C.sub_486350(memmap.PtrOff(0x5D4594, 1045228), 0x4000)
@@ -456,109 +434,88 @@ func sub_4519C0() {
 		C.sub_486350(memmap.PtrOff(0x5D4594, 1045228), C.int(uint32(0x190000)/uint32(v3)))
 	}
 	C.sub_486520(memmap.PtrOff(0x5D4594, 1045228))
-	v6 := uintptr(*memmap.PtrUint32(0x5D4594, 840612))
-	if v6 != head {
-		for {
-			v7 := uintptr(*(*uint32)(unsafe.Pointer(v6)))
-			if *(*uint32)(unsafe.Pointer(v6 + 28)) == 1 {
-				C.sub_451DC0(C.int(v6))
-				v8 := sub_451CA0((*C.uint32_t)(unsafe.Pointer(v6)))
-				*(*uint32)(unsafe.Pointer(v6 + 74*4)) = uint32(v8)
-				if v8 == 0 {
-					for {
-						if C.sub_452120(C.int(v6)) == nil {
-							break
-						}
-						v7 = uintptr(*(*uint32)(unsafe.Pointer(v6)))
-						C.sub_451DC0(C.int(v6))
-						v9 := sub_451CA0((*C.uint32_t)(unsafe.Pointer(v6)))
-						*(*uint32)(unsafe.Pointer(v6 + 74*4)) = uint32(v9)
-						if v9 != 0 {
-							break
-						}
-					}
-				}
-				v10 := sub_451CA0((*C.uint32_t)(unsafe.Pointer(v6)))
-				*(*uint32)(unsafe.Pointer(v6 + 74*4)) = uint32(v10)
-				if v10 == 0 || C.sub_452490((*C.uint32_t)(unsafe.Pointer(v6))) == 0 {
-					C.sub_4523D0(unsafe.Pointer(v6))
-					C.sub_451FE0(C.int(v6))
-				}
+	for s := head.Next; s != head; {
+		next := s.Next
+		if s.State == 1 {
+			addr := C.int(uintptr(unsafe.Pointer(s)))
+			ptr := (*C.uint32_t)(unsafe.Pointer(s))
+			C.sub_451DC0(addr)
+			s.Ready = uint32(sub_451CA0(ptr))
+			for s.Ready == 0 && C.sub_452120(addr) != nil {
+				next = s.Next
+				C.sub_451DC0(addr)
+				s.Ready = uint32(sub_451CA0(ptr))
 			}
-			v6 = v7
-			if v7 == head {
-				break
+			s.Ready = uint32(sub_451CA0(ptr))
+			if s.Ready == 0 || C.sub_452490(ptr) == 0 {
+				C.sub_4523D0(unsafe.Pointer(s))
+				C.sub_451FE0(addr)
 			}
 		}
+		s = next
 	}
 	*memmap.PtrUint32(0x5D4594, 1045448) = 0
 }
 
+func soundEvents() *[1023]soundEvent { return memmap.PtrT[[1023]soundEvent](0x5D4594, 840628) }
+func soundRanks() *[6][10]C.nox_list_item_t {
+	return memmap.PtrT[[6][10]C.nox_list_item_t](0x5D4594, 839892)
+}
+
 //export sub_451CA0
 func sub_451CA0(a1 *C.uint32_t) C.int {
-	u := (*[120]uint32)(unsafe.Pointer(a1))
-	v1 := int32(u[42])
-	u[108] = uint32(v1)
-	if v1 == 0 {
+	s := (*soundInstance)(unsafe.Pointer(a1))
+	s.Remaining = s.Count
+	if s.Count == 0 || s.Count > uint32(len(s.Order)) {
 		return 0
 	}
-	for v3 := int32(0); v3 < int32(u[108]); v3++ {
-		u[76+v3] = uint32(v3)
+	for i := range s.Order[:s.Count] {
+		s.Order[i] = uint32(i)
 	}
-	u[43] = ^uint32(0)
+	s.Index = ^uint32(0)
 	return C.sub_451CF0(a1)
 }
 
 //export sub_451F30
 func sub_451F30(a1 C.int, a2 C.int) C.int {
-	p1 := uintptr(uint32(a1))
-	idx := *(*uint32)(unsafe.Pointer(p1 + 168))
-	sEntry := uintptr(*(*uint32)(unsafe.Pointer(p1 + 36)))
-	sampleID := *(*int16)(unsafe.Pointer(sEntry + uintptr(2*int32(a2)) + 128))
-	res := C.sub_4BD470((*C.nox_audio_sample_cache_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1045424))), C.int(sampleID))
-	*(*uint32)(unsafe.Pointer(p1 + uintptr(4*idx) + 40)) = uint32(uintptr(unsafe.Pointer(res)))
-	v2 := *(*uint32)(unsafe.Pointer(p1 + 168))
-	result := *(*uint32)(unsafe.Pointer(p1 + uintptr(4*v2) + 40))
-	if result != 0 {
-		C.sub_4BD650(C.int(result))
-		result = *(*uint32)(unsafe.Pointer(p1 + 168)) + 1
-		*(*uint32)(unsafe.Pointer(p1 + 168)) = result
+	s := (*soundInstance)(intPtr(a1))
+	if s.Count >= uint32(len(s.Samples)) || uint32(a2) >= uint32(len(s.Event.Samples)) {
+		return 0
 	}
-	return C.int(result)
+	id := s.Event.Samples[a2]
+	res := C.sub_4BD470((*C.nox_audio_sample_cache_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1045424))), C.int(id))
+	s.Samples[s.Count] = unsafe.Pointer(res)
+	if res == nil {
+		return 0
+	}
+	C.sub_4BD650(C.int(uintptr(unsafe.Pointer(res))))
+	s.Count++
+	return C.int(s.Count)
 }
 
 //export sub_452050
 func sub_452050(a1 *C.uint32_t) {
-	a1u := (*[80]uint32)(unsafe.Pointer(a1))
-	v1 := (*[36]uint32)(unsafe.Pointer(uintptr(a1u[9])))
-	v2 := int32(v1[12]) + int32(a1u[75])
-	v3 := (a1u[47] >> 16) / 0x666
-	v4 := uintptr(memmap.PtrOff(0x5D4594, uintptr(839892+120*v2)))
-	frame := *memmap.PtrUint32(0x5D4594, 1045444)
-	if v1[26] == frame {
-		prev := int32(v1[27])
-		if v2 <= prev {
-			if v2 == prev && v3 > v1[31] {
-				v1[31] = v3
-				v7 := (*C.nox_list_item_t)(unsafe.Pointer(&v1[28]))
-				C.nox_common_list_remove_425920(unsafe.Pointer(v7))
-				C.nox_common_list_append_4258E0((*C.nox_list_item_t)(unsafe.Pointer(v4+uintptr(12*v3))), v7)
-			}
-		} else {
-			v1[27] = uint32(v2)
-			v1[31] = v3
-			v6 := (*C.nox_list_item_t)(unsafe.Pointer(&v1[28]))
-			C.nox_common_list_remove_425920(unsafe.Pointer(v6))
-			C.nox_common_list_append_4258E0((*C.nox_list_item_t)(unsafe.Pointer(v4+uintptr(12*v3))), v6)
-		}
-	} else {
-		v1[26] = frame
-		v1[27] = uint32(v2)
-		v1[31] = v3
-		v8 := (*C.nox_list_item_t)(unsafe.Pointer(&v1[28]))
-		C.sub_425770(unsafe.Pointer(v8))
-		C.nox_common_list_append_4258E0((*C.nox_list_item_t)(unsafe.Pointer(v4+uintptr(12*v3))), v8)
+	s := (*soundInstance)(unsafe.Pointer(a1))
+	e := s.Event
+	rank := e.Priority + s.Priority
+	bucket := (s.Timers.Timers[0].Current >> 16) / 0x666
+	ranks := soundRanks()
+	if uint32(rank) >= uint32(len(ranks)) || bucket >= uint32(len(ranks[0])) {
+		return
 	}
+	frame := memmap.Uint32(0x5D4594, 1045444)
+	link := (*C.nox_list_item_t)(unsafe.Pointer(&e.Link))
+	if e.Frame == frame {
+		if rank < e.Rank || rank == e.Rank && bucket <= e.Bucket {
+			return
+		}
+		C.nox_common_list_remove_425920(unsafe.Pointer(link))
+	} else {
+		e.Frame = frame
+		C.sub_425770(unsafe.Pointer(link))
+	}
+	e.Rank, e.Bucket = rank, bucket
+	C.nox_common_list_append_4258E0(&ranks[rank][bucket], link)
 }
 
 //export nox_xxx_draw_452300
@@ -575,211 +532,122 @@ func nox_xxx_draw_452300(a1 *C.uint32_t) *C.uint32_t {
 		}
 	}
 	C.memset(unsafe.Pointer(v1), 0, 0x240)
-	v1u := (*[144]uint32)(unsafe.Pointer(v1))
-	v1u[9] = uint32(uintptr(unsafe.Pointer(a1)))
+	inst := (*soundInstance)(unsafe.Pointer(v1))
+	inst.Event = (*soundEvent)(unsafe.Pointer(a1))
 	C.sub_425770(unsafe.Pointer(v1))
-	v1u[7] = 0
-	v1u[75] = 0
-	v1u[142] = 0
-	v1u[108] = 0
-	v1u[42] = 0
-	C.sub_4864A0(unsafe.Pointer(&v1u[46]))
+	C.sub_4864A0(inst.Timers.C())
 	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 840612)), (*C.nox_list_item_t)(unsafe.Pointer(v1)))
 	cnt := memmap.PtrUint32(0x587000, 127000)
-	v1u[70] = *cnt
+	inst.ID = *cnt
 	*cnt++
 	return (*C.uint32_t)(unsafe.Pointer(v1))
 }
 
-//export nox_thing_read_AVNT_452890
-func nox_thing_read_AVNT_452890(a1p *C.nox_memfile, a2 unsafe.Pointer) C.int {
-	v2 := uintptr(unsafe.Pointer(a1p))
-	v3 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-	v28 := *(*uint8)(unsafe.Pointer(v3))
-	*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v3 + 1)
-	C.nox_memfile_read(a2, 1, C.int(v28), a1p)
-	*(*uint8)(unsafe.Add(a2, int(v28))) = 0
-	v4 := C.nox_xxx_utilFindSound_40AF50((*C.char)(a2))
-	if v4 != 0 {
-		v5p := C.nox_xxx_draw_452270(v4)
-		if v5p != nil {
-			v5 := uintptr(unsafe.Pointer(v5p))
-			v5u := (*[50]uint32)(unsafe.Pointer(v5p))
-			for {
-				v6 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-				v7 := *(*int8)(unsafe.Pointer(v6))
-				v8 := v6 + 1
-				*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8)
-				switch v7 {
-				case 0:
-					v5u[0] = 1
-					return 1
-				case 1:
-					v23 := *(*uint8)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 1)
-					v5u[12] = uint32(v23)
-				case 2:
-					v26 := *(*uint8)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 1)
-					v5u[1] = uint32(v26)
-				case 3:
-					v27 := *(*uint8)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 1)
-					C.sub_4862E0(unsafe.Pointer(v5+16), C.int(163*int32(v27)))
-				case 4:
-					v24 := *(*uint8)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 1)
-					v5u[14] = uint32(v24)
-				case 5:
-					v25 := *(*uint8)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 1)
-					v5u[15] = uint32(v25)
-				case 6:
-					v17 := int32(*(*int8)(unsafe.Pointer(v8)))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 1)
-					v5u[19] = uint32(v17)
-					v18 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-					v19 := int32(*(*int8)(unsafe.Pointer(v18)))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v18 + 1)
-					v5u[20] = uint32(v19)
-				case 7:
-					v9 := int32(0)
-					v22 := v5 + 128
-					for {
-						v10 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-						v29 := *(*uint8)(unsafe.Pointer(v10))
-						*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v10 + 1)
-						if v29 == 0 {
-							break
-						}
-						C.nox_memfile_read(a2, 1, C.int(v29), a1p)
-						*(*uint8)(unsafe.Add(a2, int(v29))) = 0
-						if v9 < 32 {
-							v11 := int16(C.sub_486A10(C.int(C.dword_5d4594_1045420), a2))
-							*(*uint16)(unsafe.Pointer(v22)) = uint16(v11)
-							if v11 != -1 {
-								v9++
-								v22 += 2
-							}
-						}
-					}
-					v5u[48] = uint32(v9)
-				case 8:
-					v12 := *(*uint32)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 4)
-					v5u[17] = v12
-					v13 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-					v14 := *(*uint32)(unsafe.Pointer(v13))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v13 + 4)
-					v5u[18] = v14
-				case 9:
-					v15 := *(*int16)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 2)
-					if v15 > 0 {
-						v5u[16] = uint32(15 * int32(v15))
-					}
-				case 0xA:
-					v16 := *(*int16)(unsafe.Pointer(v8))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 2)
-					v5u[2] = uint32(int32(v16))
-				default:
-					return 0
-				}
-			}
-		}
-	}
-	C.nox_thing_skip_AVNT_inner_452B30(a1p)
-	return 1
+func readSoundString(f *nox_memfile, dst *C.char, n int) {
+	nox_memfile_read(unsafe.Pointer(dst), 1, C.int(n), f)
+	endCStr(dst, n)
 }
 
-//export sub_452BD0
-func sub_452BD0(a1 C.int, a2 *C.char) C.int {
-	v2 := uintptr(uint32(a1))
-	a1p := (*C.nox_memfile)(unsafe.Pointer(v2))
-	v4 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-	v5 := int32(*(*int8)(unsafe.Pointer(v4)))
-	*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v4 + 1)
-	C.nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v5), a1p)
-	*(*byte)(unsafe.Add(unsafe.Pointer(a2), int(v5))) = 0
-	v6 := C.nox_xxx_utilFindSound_40AF50(a2)
-	if v6 != 0 {
-		v7p := C.nox_xxx_draw_452270(v6)
-		if v7p != nil {
-			v7 := uintptr(unsafe.Pointer(v7p))
-			v7u := (*[50]uint32)(unsafe.Pointer(v7p))
-			v8 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v9 := *(*int16)(unsafe.Pointer(v8))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v8 + 2)
-			v7u[1] = 2
-			v7u[2] = uint32(int32(v9))
-			v10 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v30 := *(*uint8)(unsafe.Pointer(v10))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v10 + 1)
-			C.sub_4862E0(unsafe.Pointer(v7+16), C.int(163*int32(v30)))
-			v11 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v12 := *(*int16)(unsafe.Pointer(v11))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v11 + 2)
-			if v12 > 0 {
-				v7u[16] = uint32(15 * int32(v12))
+func readSoundSamples(f *nox_memfile, dst *C.char, e *soundEvent, stripExtension bool) {
+	e.Count = 0
+	for {
+		n := int(nox_memfile_read_u8(f))
+		if n == 0 {
+			return
+		}
+		readSoundString(f, dst, n)
+		if stripExtension {
+			if dot := C.strrchr(dst, 46); dot != nil {
+				*dot = 0
 			}
-			v13 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v14 := int32(*(*int8)(unsafe.Pointer(v13)))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v13 + 1)
-			v7u[14] = uint32(v14)
-			v15 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v16 := int32(*(*int8)(unsafe.Pointer(v15)))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v15 + 1)
-			v7u[19] = uint32(v16)
-			v17 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v18 := int32(*(*int8)(unsafe.Pointer(v17)))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v17 + 1)
-			v7u[20] = uint32(v18)
-			v19 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-			v20 := *(*int8)(unsafe.Pointer(v19))
-			*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v19 + 1)
-			v7u[12] = uint32(int32(v20))
-			if v20 < 3 {
-				v32 := uint32(0)
-				v31 := v7 + 128
-				for {
-					v22 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-					v23 := *(*int8)(unsafe.Pointer(v22))
-					*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(v22 + 1)
-					if v23 == 0 {
-						break
-					}
-					v24 := int32(v23)
-					C.nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v24), a1p)
-					*(*byte)(unsafe.Add(unsafe.Pointer(a2), int(v24))) = 0
-					v25 := C.strrchr(a2, 46)
-					if v25 != nil {
-						*v25 = 0
-					}
-					v26 := int16(C.sub_486A10(C.int(C.dword_5d4594_1045420), unsafe.Pointer(a2)))
-					*(*uint16)(unsafe.Pointer(v31)) = uint16(v26)
-					if v26 != -1 {
-						v32++
-						v31 += 2
-					}
-				}
-				v7u[0] = 1
-				v7u[48] = v32
-				return 1
+		}
+		if e.Count < uint32(len(e.Samples)) {
+			e.addSample(int16(C.sub_486A10(C.int(C.dword_5d4594_1045420), unsafe.Pointer(dst))))
+		}
+	}
+}
+
+func findSoundEvent(f *nox_memfile, dst *C.char) *soundEvent {
+	readSoundString(f, dst, int(nox_memfile_read_u8(f)))
+	id := C.nox_xxx_utilFindSound_40AF50(dst)
+	if id == 0 {
+		return nil
+	}
+	return (*soundEvent)(unsafe.Pointer(C.nox_xxx_draw_452270(id)))
+}
+
+//export nox_thing_read_AVNT_452890
+func nox_thing_read_AVNT_452890(f *C.nox_memfile, a2 unsafe.Pointer) C.int {
+	dst := (*C.char)(a2)
+	e := findSoundEvent(f, dst)
+	if e == nil {
+		C.nox_thing_skip_AVNT_inner_452B30(f)
+		return 1
+	}
+	for {
+		switch nox_memfile_read_u8(f) {
+		case 0:
+			e.Enabled = 1
+			return 1
+		case 1:
+			e.Priority = int32(nox_memfile_read_u8(f))
+		case 2:
+			e.Mode = int32(nox_memfile_read_u8(f))
+		case 3:
+			C.sub_4862E0(e.Volume.C(), 163*C.int(nox_memfile_read_u8(f)))
+		case 4:
+			e.Field56 = int32(nox_memfile_read_u8(f))
+		case 5:
+			e.Field60 = int32(nox_memfile_read_u8(f))
+		case 6:
+			e.Field76 = int32(nox_memfile_read_i8(f))
+			e.Field80 = int32(nox_memfile_read_i8(f))
+		case 7:
+			readSoundSamples(f, dst, e, false)
+		case 8:
+			e.Field68 = uint32(nox_memfile_read_u32(f))
+			e.Field72 = uint32(nox_memfile_read_u32(f))
+		case 9:
+			if delay := nox_memfile_read_i16(f); delay > 0 {
+				e.Delay = 15 * uint32(delay)
 			}
+		case 10:
+			e.Field8 = int32(nox_memfile_read_i16(f))
+		default:
 			return 0
 		}
 	}
-	*(*uint32)(unsafe.Pointer(v2 + 8)) += 9
-	for {
-		v27 := uintptr(*(*uint32)(unsafe.Pointer(v2 + 8)))
-		v28 := *(*int8)(unsafe.Pointer(v27))
-		v29 := uint32(v27 + 1)
-		*(*uint32)(unsafe.Pointer(v2 + 8)) = v29
-		if v28 == 0 {
-			break
+}
+
+//export sub_452BD0
+func sub_452BD0(a1 C.int, dst *C.char) C.int {
+	f := (*nox_memfile)(intPtr(a1))
+	e := findSoundEvent(f, dst)
+	if e == nil {
+		memfileAdvance(f, 9)
+		for {
+			n := nox_memfile_read_u8(f)
+			if n == 0 {
+				return 1
+			}
+			memfileAdvance(f, uintptr(n))
 		}
-		*(*uint32)(unsafe.Pointer(v2 + 8)) = uint32(int32(v29) + int32(v28))
 	}
+	e.Mode = 2
+	e.Field8 = int32(nox_memfile_read_i16(f))
+	C.sub_4862E0(e.Volume.C(), 163*C.int(nox_memfile_read_u8(f)))
+	if delay := nox_memfile_read_i16(f); delay > 0 {
+		e.Delay = 15 * uint32(delay)
+	}
+	e.Field56 = int32(nox_memfile_read_i8(f))
+	e.Field76 = int32(nox_memfile_read_i8(f))
+	e.Field80 = int32(nox_memfile_read_i8(f))
+	e.Priority = int32(nox_memfile_read_i8(f))
+	if e.Priority >= 3 {
+		return 0
+	}
+	readSoundSamples(f, dst, e, true)
+	e.Enabled = 1
 	return 1
 }
 
@@ -824,6 +692,6 @@ func sub_452E10(a1, a2, a3 C.int) {
 	}
 	C.sub_452EE0(C.int(uintptr(unsafe.Pointer(v4))), a2)
 	C.sub_452F80(C.int(uintptr(unsafe.Pointer(v4))), a3)
-	*(*uint32)(unsafe.Add(unsafe.Pointer(v4), 75*4)) = 2
+	(*soundInstance)(unsafe.Pointer(v4)).Priority = 2
 	C.sub_452510(C.int(uintptr(unsafe.Pointer(v4))))
 }

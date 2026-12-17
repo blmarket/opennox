@@ -34,7 +34,7 @@ func nox_xxx_netGameSettings_4DEF00() C.int {
 	v3[0] = 0xB0
 	name := unsafe.Pointer(nox_xxx_serverOptionsGetServername_40A4C0())
 	copy(v3[1:], unsafe.Slice((*byte)(name), C.strlen((*C.char)(name))+1))
-	copy(v3[17:45], unsafe.Slice((*byte)(unsafe.Add(v0, 24)), 0x1C))
+	copy(v3[17:45], (*[52]byte)(v0)[24:52])
 	if sub_40A220() != 0 && (sub_40A300() != 0 || sub_40A180(C.short(ldU16(v0, 52))) != 0) {
 		binary.LittleEndian.PutUint32(v3[45:], uint32(sub_40A230()))
 	}

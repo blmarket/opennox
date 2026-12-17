@@ -178,17 +178,17 @@ func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend i
 	if *oi+length > oend {
 		return false
 	}
-	o := unsafe.Add(out, *oi)
+	outBuf := unsafe.Slice((*byte)(out), oend)
+	dst := outBuf[*oi : *oi+length]
 	from := int32(uint16(int32(s.pos) - dist))
 	// Copy up to the overlap, wrapping around the history boundary.
-	dst := unsafe.Slice((*byte)(o), length)
 	first := min(dist, length)
 	copied := copy(dst[:first], window[from:])
 	copy(dst[copied:first], window[:first-int32(copied)])
 	for i := dist; i < length; i++ {
 		dst[i] = dst[i-dist]
 	}
-	copyToWindow(window, uint32(s.pos), o, length)
+	copyToWindow(window, uint32(s.pos), unsafe.Pointer(&dst[0]), length)
 	s.pos += uint32(length)
 	*oi += length
 	return true

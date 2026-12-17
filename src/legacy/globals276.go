@@ -31,6 +31,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_thing_weapon_draw
@@ -121,7 +122,7 @@ func nox_thing_cond_animate_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	default:
 		return 0
 	}
-	img := *(*unsafe.Pointer)(unsafe.Add(v3, uintptr(v10)*unsafe.Sizeof(unsafe.Pointer(nil))))
+	img := unsafe.Slice((*unsafe.Pointer)(v3), int(v10)+1)[v10]
 	C.nox_xxx_drawObject_4C4770_draw((*C.nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
 	return 1
 }
@@ -135,7 +136,7 @@ func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 		if arr == nil {
 			panic("sub_42EBB0: realloc failed")
 		}
-		el := (*C.obj_5D4594_754088_t)(unsafe.Add(unsafe.Pointer(arr), uintptr(n)*unsafe.Sizeof(C.obj_5D4594_754088_t{})))
+		el := &unsafe.Slice(arr, n+1)[n]
 		el.fnc = (*[0]byte)(fnc)
 		el.field_4 = field_4
 		C.strcpy(&el.name[0], name)
@@ -147,7 +148,7 @@ func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 		if arr == nil {
 			panic("sub_42EBB0: realloc failed")
 		}
-		el := (*C.obj_5D4594_754088_t)(unsafe.Add(unsafe.Pointer(arr), uintptr(n)*unsafe.Sizeof(C.obj_5D4594_754088_t{})))
+		el := &unsafe.Slice(arr, n+1)[n]
 		el.fnc = (*[0]byte)(fnc)
 		el.field_4 = field_4
 		C.strcpy(&el.name[0], name)
@@ -201,10 +202,10 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 	}
 	if v1 != nil {
 		v2 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeAttacker"), nil, file, 48)
-		nox_go_swprintf_276_ptr(v13, v2, unsafe.Add(unsafe.Pointer(v1), 4704))
+		nox_go_swprintf_276_ptr(v13, v2, unsafe.Pointer(&(*server.Player)(unsafe.Pointer(v1)).NameFinal[0]))
 		if id2 := ldU16(p1, 4); id2 != 0 {
 			if v3 := nox_common_playerInfoGetByID_417040(int(id2)); v3 != nil {
-				nox_go_swprintf_276_ptr(v12, internWStr(" + %s"), unsafe.Add(unsafe.Pointer(v3), 4704))
+				nox_go_swprintf_276_ptr(v12, internWStr(" + %s"), unsafe.Pointer(&(*server.Player)(unsafe.Pointer(v3)).NameFinal[0]))
 				C.nox_wcscat(v13, v12)
 			}
 		}
@@ -216,7 +217,7 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 	if id3 := ldU16(p1, 6); id3 != 0 {
 		if v5 := nox_common_playerInfoGetByID_417040(int(id3)); v5 != nil {
 			v6 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeVictim"), nil, file, 72)
-			nox_go_swprintf_276_ptr(v11, v6, unsafe.Add(unsafe.Pointer(v5), 4704))
+			nox_go_swprintf_276_ptr(v11, v6, unsafe.Pointer(&(*server.Player)(unsafe.Pointer(v5)).NameFinal[0]))
 		}
 	}
 	return nox_go_console_printf_276_2w(C.NOX_CONSOLE_WHITE, (*C.wchar2_t)(memmap.PtrOff(0x587000, 161668)), v11, v13)
@@ -262,7 +263,7 @@ func nox_thing_boulder_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	drawCur := func() C.int {
 		imgs := ldPtr(v2, 4)
 		idx := ldU32(pDr, 440) + ldU32(pDr, 444)
-		img := *(*unsafe.Pointer)(unsafe.Add(imgs, uintptr(idx)*4))
+		img := unsafe.Slice((*unsafe.Pointer)(imgs), int(idx)+1)[idx]
 		C.nox_xxx_drawObject_4C4770_draw((*C.nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
 		return 1
 	}

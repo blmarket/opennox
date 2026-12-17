@@ -20,7 +20,7 @@ func markUpdates(p unsafe.Pointer, bit uint32, kind uint) *C.int {
 	for i := 0; i < 32; i++ {
 		stU32(p, 560+4*i, ldU32(p, 560+4*i)&0xFFFFF000|bit)
 	}
-	return (*C.int)(unsafe.Add(p, 560+4*32))
+	return (*C.int)(unsafe.Pointer(&AsObjectP(p).Init))
 }
 
 //export nox_xxx_servMarkObjAnimFrame_4E4880

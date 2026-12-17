@@ -139,9 +139,9 @@ func sub_51F230(a1 *C.nox_mapgen_itemSet_t, a2 *C.FILE) C.int {
 				if C.dword_5d4594_2487524 != 0 {
 					tmpl := (*C.nox_mapgen_itemSet_t)(unsafe.Pointer(uintptr(C.dword_5d4594_2487524)))
 					v9 = int32(tmpl.list_cnt[k])
+					srcList := unsafe.Slice((*[60]byte)(unsafe.Pointer(tmpl.lists[k])), int(v9))
 					for i := int32(0); i < v9; i++ {
-						src := unsafe.Add(unsafe.Pointer(tmpl.lists[k]), uintptr(60*i))
-						copyCStrToSlice(v60[60*i:], src)
+						copyCStrToSlice(v60[60*i:], unsafe.Pointer(&srcList[i][0]))
 					}
 					for i := int32(0); i < cnt[k]; i++ {
 						entry := v61[base61+int(60*i):]
@@ -183,12 +183,11 @@ func sub_51F230(a1 *C.nox_mapgen_itemSet_t, a2 *C.FILE) C.int {
 					if v36 == nil {
 						return 0
 					}
+					dstList := unsafe.Slice((*[60]byte)(v36), int(v9))
 					for i := int32(0); i < v9; i++ {
-						dst := unsafe.Add(v36, uintptr(60*i))
 						s := cStrFromSlice(v60[60*i:])
-						dstSlice := unsafe.Slice((*byte)(dst), len(s)+1)
-						copy(dstSlice, s)
-						dstSlice[len(s)] = 0
+						copy(dstList[i][:], s)
+						dstList[i][len(s)] = 0
 					}
 				}
 				a1.list_cnt[k] = C.int(v9)
@@ -243,13 +242,27 @@ func nox_xxx_genReadExit_51F800(a1 C.int, a2 *C.FILE) C.int {
 			if !strings.EqualFold("LINKDATA", tok) || nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(buf)) == 0 {
 				return 0
 			}
-			copyCStrPtr(unsafe.Add(p, 476), buf)
+			type exitTheme353 struct {
+				_        [216]byte
+				Entries  [4][64]byte // 216..471
+				Count    uint32      // 472
+				LinkData [64]byte    // 476
+			}
+			et := (*exitTheme353)(p)
+			copyCStrPtr(unsafe.Pointer(&et.LinkData[0]), buf)
 		} else {
 			if nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(buf)) == 0 {
 				return 0
 			}
-			cnt := ldU32(p, 472)
-			copyCStrPtr(unsafe.Add(p, uintptr(216+(cnt<<6))), buf)
+			type exitTheme353 struct {
+				_        [216]byte
+				Entries  [4][64]byte // 216..471
+				Count    uint32      // 472
+				LinkData [64]byte    // 476
+			}
+			et := (*exitTheme353)(p)
+			cnt := et.Count
+			copyCStrPtr(unsafe.Pointer(&et.Entries[cnt][0]), buf)
 			if nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(buf)) == 0 {
 				return 0
 			}

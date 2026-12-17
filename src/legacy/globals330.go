@@ -29,6 +29,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func g330PushAction(a1 C.int, act int) unsafe.Pointer {
@@ -111,7 +112,7 @@ func nox_xxx_mobActionFightStart_531E20(a1 C.uint32_t) C.int {
 	if v2 := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(p1)); v2 != nil {
 		nox_xxx_aud_501960(int32(ldU32(v2, 20)), (*C.nox_object_t)(p1), 0, 0)
 	}
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v1, 310*4), unsafe.Pointer(uintptr(ldU32(v1, 299*4))), p1, 13)
+	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(v1).ScriptChangeFocus), unsafe.Pointer(uintptr(ldU32(v1, 299*4))), p1, 13)
 	stU32(v1, 360*4, ldU32(v1, 360*4)|0x100)
 	nox_xxx_frameCounterSetCopy_5281E0()
 	C.nox_xxx_unitUpdateSightMB_5281F0((*C.nox_object_t)(p1))
@@ -122,9 +123,10 @@ func nox_xxx_mobActionFightStart_531E20(a1 C.uint32_t) C.int {
 func nox_xxx_mobActionFight_531EC0(a1 C.int) C.char {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	s := GetServer().S()
-	v1 := uintptr(ldU32(p1, 748))
-	top := int(int8(ldU8(unsafe.Pointer(v1), 544)))
-	v2 := unsafe.Pointer(v1 + uintptr(24*(top+23)))
+	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)
+	v1 := uintptr(unsafe.Pointer(ud))
+	top := int(ud.AIStackInd)
+	v2 := unsafe.Pointer(&ud.AIStack[top])
 	if s.Frame()-ldU32(v2, 12) > 10*s.TickRate() {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
@@ -147,7 +149,7 @@ func nox_xxx_mobActionFight_531EC0(a1 C.int) C.char {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
 	*memmap.PtrUint32(0x5D4594, 2487944) = 0
-	C.g330_units_in_circle_532040((*C.float2)(unsafe.Add(v2, 4)), 30.0, C.int(v1))
+	C.g330_units_in_circle_532040((*C.float2)(unsafe.Pointer(&ud.AIStack[top].Args[0])), 30.0, C.int(v1))
 	if memmap.Uint32(0x5D4594, 2487944) != 0 {
 		nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))
 		v3 := ldU32(unsafe.Pointer(v1), 1200)
@@ -340,7 +342,6 @@ func sub_532540(a1 C.int) *C.uint32_t {
 //export nox_xxx_mobActionMissileAtt_532610
 func nox_xxx_mobActionMissileAtt_532610(a1 C.int) C.char {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	v2 := uintptr(ldU32(p1, 748))
 	if ldU8(p1, 12)&0x10 != 0 {
 		v3 := nox_xxx_playerAttack_538960((*C.nox_object_t)(p1))
 		if v3 == 0 {
@@ -348,11 +349,12 @@ func nox_xxx_mobActionMissileAtt_532610(a1 C.int) C.char {
 		}
 		return C.char(v3)
 	}
-	top := int(int8(ldU8(unsafe.Pointer(v2), 544)))
-	v4 := unsafe.Pointer(v2 + uintptr(24*(top+23)))
-	v5 := uintptr(ldU32(unsafe.Pointer(v2), 484))
-	if uint32(ldU8(unsafe.Pointer(v2), 481)) == ldU32(unsafe.Pointer(v5), 216) && ldU8(unsafe.Pointer(v2), 482) == 0 {
-		v6 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(v5 + 148)))
+	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)
+	top := int(ud.AIStackInd)
+	v4 := unsafe.Pointer(&ud.AIStack[top])
+	mdef := ud.MonsterDef
+	if uint32(ud.Field120_1) == mdef.MissileAttackFrame216 && ud.Field120_2 == 0 {
+		v6 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(&mdef.MissileName148[0])))
 		if v6 != nil {
 			p6 := unsafe.Pointer(v6)
 			v22, freeV22 := alloc.New(C.float2{})
@@ -395,7 +397,7 @@ func nox_xxx_mobActionMissileAtt_532610(a1 C.int) C.char {
 			nox_xxx_aud_501960(int32(ldU32(v14, 44)), (*C.nox_object_t)(p1), 0, 0)
 		}
 	}
-	v3 := ldU8(unsafe.Pointer(v2), 483)
+	v3 := ud.Field120_3
 	if v3 != 0 {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}

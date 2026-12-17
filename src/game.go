@@ -912,10 +912,12 @@ func (s *Server) nox_xxx_gameTick_4D2580_server_D() {
 	v28 := sub_4DB1C0()
 	if dead || !savedone {
 		if v28 != nil && !savedone {
-			asObjectS(u).SetPos(legacy.AsPointf(unsafe.Pointer(*(*uintptr)(unsafe.Add(v28, 700)) + 80)))
+			cd := (*server.ExitCollideData)((*server.Object)(v28).CollideData)
+			asObjectS(u).SetPos(cd.Pos)
 		}
 	} else if v28 != nil {
-		v30 := alloc.GoString(*(**byte)(unsafe.Add(v28, 700)))
+		cd := (*server.ExitCollideData)((*server.Object)(v28).CollideData)
+		v30 := alloc.GoString(&cd.MapName[0])
 		v31, err := nox_client_checkSaveMapExistsTmp(v30)
 		if err == nil && v31 != "" {
 			nox_xxx_gameSetSwitchSolo_4DB220(1)
@@ -1170,7 +1172,7 @@ func (s *Server) nox_xxx_mapExitAndCheckNext_4D1860_server() error {
 		if noxflags.HasGame(noxflags.GameModeChat) && s.Teams.Count() != 0 {
 			if !noxflags.HasGamePlay(noxflags.GameplayFlag2) && !noxflags.HasGame(noxflags.GameFlag16) {
 				if t := k.Team(); t != nil {
-					v61 = s.RandomReachablePointAround(50.0, legacy.AsPointf(unsafe.Add(t.Field_72, 56)))
+					v61 = s.RandomReachablePointAround(50.0, (*server.Object)(t.Field_72).PosVec)
 				}
 			}
 		}
@@ -1296,7 +1298,7 @@ func (s *Server) nox_xxx_mapExitAndCheckNext_4D1860_server() error {
 					np.Obj130 = nil
 					ud.CurrentEnemy = nil
 					ud.Field304 = 0
-					*(*byte)(unsafe.Add(unsafe.Pointer(ud), 1129)) = 0
+					ud.Field282_1 = 0
 					ud.Field0 = 0xDEADFACE
 					p := m.Pos()
 					np.MonsterPushAction(ai.ACTION_ESCORT, p.X, p.Y, m)

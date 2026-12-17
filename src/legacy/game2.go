@@ -93,7 +93,7 @@ func sub_453640(a1 *C.uint32_t, a2, a3 C.int) *C.uint32_t {
 
 // bitArrayWord is the word of the bit a2 in the array at a1: by the low byte of a2/32, as in C.
 func bitArrayWord(a1, a2 C.int) *uint32 {
-	return (*uint32)(unsafe.Add(intPtr(a1), 4*int(uint8(a2/32))))
+	return &(*[256]uint32)(intPtr(a1))[uint8(a2/32)]
 }
 
 // bitArrayMask is the mask of the bit a2 in its word. The C code shifts by a2%32, below 0 for a2

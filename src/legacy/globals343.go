@@ -22,6 +22,7 @@ static void g343_call_v4(uintptr_t fn, int a, uint32_t* b, int c, uint32_t d) {
 */
 import "C"
 import (
+	"github.com/opennox/opennox/v1/server"
 	"math"
 	"unsafe"
 
@@ -34,8 +35,8 @@ import (
 func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
-	v22 := ldPtr(p1, 700)
-	v3 := nox_xxx_getProjectileClassById_413250(int32(ldU16(p1, 4)))
+	v22 := AsObjectP(p1).CollideData
+	v3 := nox_xxx_getProjectileClassById_413250(int32(AsObjectP(p1).TypeInd))
 	if v3 == nil {
 		return
 	}
@@ -63,7 +64,7 @@ func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 				hitWall()
 				return
 			}
-			if ldU8(unsafe.Pointer(v6), 8)&4 != 0 && ldU8(p2, 8)&4 != 0 && C.nox_xxx_unitIsEnemyTo_5330C0(v6, (*C.nox_object_t)(p2)) == 0 {
+			if ldU8(unsafe.Pointer(v6), 8)&4 != 0 && byte(AsObjectP(p2).ObjClass)&4 != 0 && C.nox_xxx_unitIsEnemyTo_5330C0(v6, (*C.nox_object_t)(p2)) == 0 {
 				return
 			}
 		}
@@ -78,7 +79,7 @@ func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 		*memmap.PtrUint32(0x5D4594, 1568000) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
 		freeCs()
 	}
-	if ldU32(p2, 16)&0x8000 != 0 {
+	if uint32(AsObjectP(p2).ObjFlags)&0x8000 != 0 {
 		return
 	}
 	v21, freeV21 := alloc.New(attackData{})
@@ -99,9 +100,9 @@ func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 	v20 := C.int(v21.DamageType)
 	v18 := C.int(int64(float64(v21.Damage) + math.Float64frombits(uint64(C.qword_581450_9544))))
 	v13 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
-	v14 := int8(C.g343_call_i5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v13))), a1, v18, v20))
-	if uint32(ldU16(p1, 4)) == memmap.Uint32(0x5D4594, 1568000) {
-		v15 := ldPtr(p2, 556)
+	v14 := int8(C.g343_call_i5(C.uintptr_t(uintptr(AsObjectP(p2).Damage)), a2, C.int(uintptr(unsafe.Pointer(v13))), a1, v18, v20))
+	if uint32(AsObjectP(p1).TypeInd) == memmap.Uint32(0x5D4594, 1568000) {
+		v15 := unsafe.Pointer(AsObjectP(p2).HealthData)
 		if v15 != nil && ldU16(v15, 0) == 0 {
 			if ldU16(v15, 4) == 0 {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
@@ -167,9 +168,9 @@ func nox_xxx_collideBall_4EBA00(a1, a2 C.int) {
 	p2 := intPtr(a2)
 	s := GetServer().S()
 	var v2 unsafe.Pointer
-	v3 := ldPtr(p1, 748)
+	v3 := AsObjectP(p1).UpdateData
 	if a2 != 0 {
-		v2 = unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(p2, 52))))
+		v2 = unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(byte(AsObjectP(p2).TeamVal.ID))))
 		if ldU32(v3, 0) == uint32(a2) && v2 != nil && C.sub_418BC0(C.int(uintptr(v2))) > 1 {
 			if s.Frame()-memmap.Uint32(0x5D4594, 1568008) > 0x2D {
 				cs, freeCs := alloc.CString("objcoll.c:CantPickupBall")
@@ -181,25 +182,25 @@ func nox_xxx_collideBall_4EBA00(a1, a2 C.int) {
 			return
 		}
 	}
-	if ldU32(p1, 508) != 0 || a2 == 0 || ldU8(p2, 8)&4 == 0 {
+	if ldU32(p1, 508) != 0 || a2 == 0 || byte(AsObjectP(p2).ObjClass)&4 == 0 {
 		nox_xxx_aud_501960(928, (*C.nox_object_t)(p1), 0, 0)
 		return
 	}
 	for res := uintptr(ldU32(p2, 516)); res != 0; res = uintptr(ldU32(unsafe.Pointer(res), 128*4)) {
-		if ldU16(unsafe.Pointer(res), 4) == ldU16(p1, 4) {
+		if ldU16(unsafe.Pointer(res), 4) == AsObjectP(p1).TypeInd {
 			return
 		}
 	}
 	C.nox_xxx_unitSetOwner_4EC290((*C.nox_object_t)(p2), (*C.nox_object_t)(p1))
 	skipTeam := false
-	if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p1, 48)))) != 0 {
+	if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
 		if v2 == nil {
 			skipTeam = true
 		} else {
-			C.sub_4196D0(unsafe.Add(p1, 48), v2, C.int(ldU32(p1, 36)), 0)
+			C.sub_4196D0(unsafe.Pointer(&AsObjectP(p1).TeamVal), v2, C.int(AsObjectP(p1).NetCode), 0)
 		}
 	} else {
-		C.nox_xxx_createAtImpl_4191D0(C.uchar(ldU8(p2, 52)), unsafe.Add(p1, 48), 1, C.int(ldU32(p1, 36)), 0)
+		C.nox_xxx_createAtImpl_4191D0(C.uchar(byte(AsObjectP(p2).TeamVal.ID)), unsafe.Pointer(&AsObjectP(p1).TeamVal), 1, C.int(AsObjectP(p1).NetCode), 0)
 	}
 	if !skipTeam && v2 != nil {
 		if ldU8(v2, 56) == 2 {
@@ -210,7 +211,7 @@ func nox_xxx_collideBall_4EBA00(a1, a2 C.int) {
 	}
 	C.sub_4EB9B0(a1, a2)
 	nox_xxx_aud_501960(927, (*C.nox_object_t)(p1), 0, 0)
-	stU32(p1, 16, ldU32(p1, 16)|0x40)
+	stU32(p1, 16, uint32(AsObjectP(p1).ObjFlags)|0x40)
 	sub_4EA7A0(a2)
 }
 
@@ -219,7 +220,7 @@ func sub_4EBB50(a1, a2 C.int) C.int {
 	res := a2
 	if a2 != 0 {
 		p2 := intPtr(a2)
-		if ldU32(p2, 16)&0x8020 == 0 && ldU8(p2, 8)&4 != 0 {
+		if uint32(AsObjectP(p2).ObjFlags)&0x8020 == 0 && byte(AsObjectP(p2).ObjClass)&4 != 0 {
 			res = C.sub_4F3400(a2, a1, 1)
 		}
 	}
@@ -238,15 +239,15 @@ func nox_xxx_collideHomeBase_4EBB80(a1, a2 C.int) C.short {
 	freeCs2()
 	v14 := v3
 	if a2 != 0 {
-		v3 = uint32(ldU16(p2, 4))
+		v3 = uint32(AsObjectP(p2).TypeInd)
 		if v3 == v2 {
-			v4 := ldPtr(p2, 748)
+			v4 := AsObjectP(p2).UpdateData
 			var v5, v6 unsafe.Pointer
-			if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(p1, 48)))) != 0 {
-				v5 = unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(p1, 52))))
+			if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
+				v5 = unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(byte(AsObjectP(p1).TeamVal.ID))))
 			}
 			f0 := ldPtr(v4, 0)
-			if f0 != nil && C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(f0, 48)))) != 0 {
+			if f0 != nil && C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(f0).TeamVal)))) != 0 {
 				v6 = unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(f0, 52))))
 			}
 			if v5 == v6 {
@@ -263,7 +264,7 @@ func nox_xxx_collideHomeBase_4EBB80(a1, a2 C.int) C.short {
 					}
 				}
 				nox_xxx_aud_501960(929, (*C.nox_object_t)(p1), 0, 0)
-				C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Add(p2, 56)))
+				C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 			}
 			v9 := 0
 			for i := nox_server_getFirstObject_4DA790(); i != nil; i = nox_server_getNextObject_4DA7A0(i) {
@@ -277,11 +278,11 @@ func nox_xxx_collideHomeBase_4EBB80(a1, a2 C.int) C.short {
 			for j != nil {
 				pj := unsafe.Pointer(j)
 				v3 = v14
-				if uint32(ldU16(pj, 4)) == v14 {
+				if uint32(AsObjectP(pj).TypeInd) == v14 {
 					if v11 == 0 {
 						C.nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(p2))
-						C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p2), (*C.float2)(unsafe.Add(pj, 56)))
-						v3 = uint32(uint16(C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Add(p2, 56)))))
+						C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p2), (*C.float2)(unsafe.Pointer(&AsObjectP(pj).PosVec)))
+						v3 = uint32(uint16(C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))))
 						stU32(p2, 80, 0)
 						stU32(p2, 84, 0)
 						stU32(p2, 88, 0)
@@ -303,8 +304,8 @@ func sub_4EBE40(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
 	s := GetServer().S()
-	v7 := ldPtr(p1, 700)
-	if noxflags.HasGame(4096) && a2 != 0 && ldU8(p2, 8)&4 != 0 {
+	v7 := AsObjectP(p1).CollideData
+	if noxflags.HasGame(4096) && a2 != 0 && byte(AsObjectP(p2).ObjClass)&4 != 0 {
 		C.sub_4D7520(0)
 		v3 := 1
 		v4 := nox_xxx_getFirstPlayerUnit_4DA7C0()
@@ -322,10 +323,10 @@ func sub_4EBE40(a1, a2 C.int) {
 				C.sub_4D71E0(C.int(s.Frame()))
 			}
 		}
-		v6 := ldPtr(p2, 748)
+		v6 := AsObjectP(p2).UpdateData
 		if ldU32(v6, 308) != uint32(a1) || s.Frame()-ldU32(v7, 0) > s.TickRate() {
 			nox_xxx_aud_501960(1005, (*C.nox_object_t)(p1), 0, 0)
-			C.nox_xxx_netSendPointFx_522FF0(C.char(-126), (*C.float2)(unsafe.Add(p1, 7*8)))
+			C.nox_xxx_netSendPointFx_522FF0(C.char(-126), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 			cs, freeCs := alloc.CString("objcoll.c:SoulGateCollide")
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCs()
@@ -342,39 +343,29 @@ func nox_xxx_collideAnkhQuest_4EBF40(a1, a2 C.int) {
 	}
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
-	if ldU8(p2, 8)&4 == 0 {
+	if byte(AsObjectP(p2).ObjClass)&4 == 0 {
 		return
 	}
 	s := GetServer().S()
-	v3 := ldPtr(p1, 692)
-	v4 := ldPtr(p2, 748)
+	history := (*ankhHistory)(AsObjectP(p1).InitData)
+	ud := (*server.PlayerUpdateData)(AsObjectP(p2).UpdateData)
+	pl := ud.Player
 	v19 := false
-	pl := ldPtr(v4, 276)
-	for v5 := 0; v5 < 5; v5++ {
-		if ldU32(pl, 4796+4*v5) == uint32(a1) {
+	for _, id := range pl.Ankhs {
+		if id == uint32(a1) {
 			v19 = true
 			break
 		}
 	}
-	for v18 := 0; v18 < 64; v18++ {
-		pv7 := unsafe.Add(v3, 50+80*v18)
-		if s.Frame()-ldU32(pv7, 26) > 240*s.TickRate() {
-			C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(v3, 80*v18)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1568012)))
-			stU8(pv7, 1, memmap.Uint8(0x5D4594, 1568016))
-			stU8(pv7, 0, 0)
-			stU32(pv7, 26, 0)
+	for i := range history.Entries {
+		entry := &history.Entries[i]
+		if s.Frame()-entry.Frame > 240*s.TickRate() {
+			C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&entry.Name[0])), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1568012)))
+			entry.Serial[0] = memmap.Uint8(0x5D4594, 1568016)
+			entry.Class, entry.Frame = 0, 0
 		}
-		v8 := ldPtr(v4, 276)
-		if ldU8(pv7, 0) == ldU8(v8, 2251) &&
-			C.nox_wcscmp((*C.wchar2_t)(unsafe.Add(v3, 80*v18)), (*C.wchar2_t)(unsafe.Add(v8, 2185))) == 0 &&
-			C.strcmp((*C.char)(unsafe.Add(pv7, 1)), (*C.char)(unsafe.Add(ldPtr(v4, 276), 2112))) == 0 {
-			v9 := ldPtr(v4, 276)
-			for v10 := 0; v10 < 5; v10++ {
-				if ldU32(v9, 4796+4*v10) == 0 {
-					stU32(v9, 4796+4*v10, uint32(a1))
-					break
-				}
-			}
+		if entry.Class == byte(pl.Info().PlayerClass()) && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&entry.Name[0])), (*C.wchar2_t)(pl.Info().C())) == 0 && C.strcmp((*C.char)(unsafe.Pointer(&entry.Serial[0])), (*C.char)(unsafe.Pointer(&pl.SerialBuf[0]))) == 0 {
+			rememberAnkh(pl, uint32(a1))
 			if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
 				return
 			}
@@ -398,41 +389,55 @@ func nox_xxx_collideAnkhQuest_4EBF40(a1, a2 C.int) {
 		return
 	}
 	v17 := float32(s.Balance.Float("MaxExtraLives"))
-	if ldU32(v4, 320) < uint32(nox_float2int(C.float(v17))) {
+	if ud.Field80 < uint32(nox_float2int(C.float(v17))) {
 		csAnkh, freeAnkh := alloc.CString("AnkhTradable")
 		v12 := C.nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(csAnkh)))
 		freeAnkh()
 		if v12 != nil {
-			C.g343_call_v4(C.uintptr_t(ldU32(unsafe.Pointer(v12), 177*4)), a2, (*C.uint32_t)(unsafe.Pointer(v12)), 1, 0)
+			C.g343_call_v4(C.uintptr_t(uintptr(AsObjectP(unsafe.Pointer(v12)).Pickup.Ptr)), a2, (*C.uint32_t)(unsafe.Pointer(v12)), 1, 0)
 		}
-		stU32(p1, 136, s.Frame())
+		AsObjectP(p1).Field34 = s.Frame()
 		nox_xxx_aud_501960(1004, (*C.nox_object_t)(p1), 0, 0)
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-126), (*C.float2)(unsafe.Add(p1, 56)))
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-126), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 		csAw, freeAw := alloc.CString("objcoll.c:AwardExtraLife")
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(csAw)), 0)
 		freeAw()
-		v13 := ldPtr(v4, 276)
-		for v14 := 0; v14 < 5; v14++ {
-			if ldU32(v13, 4796+4*v14) == 0 {
-				stU32(v13, 4796+4*v14, uint32(a1))
-				break
-			}
-		}
-		idx := int(ldU8(v3, 5120))
-		C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(v3, 80*idx)), (*C.wchar2_t)(unsafe.Add(ldPtr(v4, 276), 2185)))
-		stU8(v3, 80*idx+50, ldU8(ldPtr(v4, 276), 2251))
-		C.strcpy((*C.char)(unsafe.Add(v3, 80*idx+51)), (*C.char)(unsafe.Add(ldPtr(v4, 276), 2112)))
-		stU32(v3, 80*idx+76, s.Frame())
-		v16 := ldU8(v3, 5120) + 1
-		if v16 >= 0x40 {
-			v16 = 0
-		}
-		stU8(v3, 5120, v16)
+		rememberAnkh(ud.Player, uint32(a1))
+		entry := history.next()
+		C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&entry.Name[0])), (*C.wchar2_t)(ud.Player.Info().C()))
+		entry.Class = byte(ud.Player.Info().PlayerClass())
+		C.strcpy((*C.char)(unsafe.Pointer(&entry.Serial[0])), (*C.char)(unsafe.Pointer(&ud.Player.SerialBuf[0])))
+		entry.Frame = s.Frame()
 	} else if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) > 0x5DC {
 		csMax, freeMax := alloc.CString("pickup.c:MaxTradableAnkhsReached")
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(csMax)), 0)
 		freeMax()
 		nox_xxx_aud_501960(925, (*C.nox_object_t)(p2), 0, 0)
 		C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+	}
+}
+
+type ankhEntry struct {
+	Name   [25]uint16
+	Class  byte
+	Serial [25]byte
+	Frame  uint32
+}
+type ankhHistory struct {
+	Entries [64]ankhEntry
+	Next    byte
+}
+
+func (h *ankhHistory) next() *ankhEntry {
+	i := int(h.Next) % len(h.Entries)
+	h.Next = byte((i + 1) % len(h.Entries))
+	return &h.Entries[i]
+}
+func rememberAnkh(p *server.Player, id uint32) {
+	for i, v := range p.Ankhs {
+		if v == 0 {
+			p.Ankhs[i] = id
+			return
+		}
 	}
 }

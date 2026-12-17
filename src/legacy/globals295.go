@@ -33,10 +33,6 @@ static void c295_getUnitsInRect_5180B0(float4* rect, void* data) {
 static void c295_call_5180B0_cb(void* fn, int obj, uint32_t arg) {
 	((void (*)(int, uint32_t))fn)(obj, arg);
 }
-
-static size_t c295_monsterDef_name_off() {
-	return offsetof(nox_monsterDef_t, name);
-}
 */
 import "C"
 import (
@@ -218,7 +214,7 @@ func nox_xxx_updateObjectsVelocity_5118A0(step C.float) C.int {
 				stF32(j, 68, float32(v16.field_C))
 			}
 			if ldU32(j, 16)&0x4000 == 0 && ldU32(j, 556) != 0 &&
-				C.nox_xxx_tileNFromPoint_411160((*C.float2)(unsafe.Add(j, 64))) == 6 {
+				C.nox_xxx_tileNFromPoint_411160((*C.float2)(unsafe.Pointer(&AsObjectP(j).NewPos))) == 6 {
 				var v15 C.float2
 				C.nox_xxx_collSysAddCollision_548630(C.int(uintptr(j)), 6, &v15)
 			}
@@ -363,7 +359,7 @@ func nox_xxx_servParseMonsterDef_517170(a1 *C.FILE, a2 *C.char) C.int {
 		return 0
 	}
 	p3 := unsafe.Pointer(v3)
-	C.strcpy((*C.char)(unsafe.Add(p3, uintptr(C.c295_monsterDef_name_off()))), a2)
+	C.strcpy(&v3.name[0], a2)
 	v10, free10 := alloc.New([256]C.char{})
 	defer free10()
 	p10u := (*C.uint8_t)(unsafe.Pointer(&v10[0]))
@@ -411,7 +407,7 @@ func nox_xxx_servParseMonsterDef_517170(a1 *C.FILE, a2 *C.char) C.int {
 			C.free(p3)
 			return 0
 		}
-		v6 := unsafe.Add(p3, uintptr(memmap.Uint32(0x587000, v4Off+8)))
+		v6 := unsafe.Pointer(&unsafe.Slice((*byte)(p3), unsafe.Sizeof(*v3))[memmap.Uint32(0x587000, v4Off+8)])
 		switch memmap.Uint32(0x587000, v4Off+4) {
 		case 0:
 			C.nox_xxx_readStr_517090(a1, p10u)
@@ -920,7 +916,7 @@ func nox_xxx_updateFallLogic_51B870(a1p *C.nox_object_t) {
 		if ldF32(p1, 104) < -50.0 {
 			C.nox_xxx_unitRaise_4E46F0(a1p, 90.0)
 			stU32(p1, 16, ldU32(p1, 16)&0xFFFBFFFF)
-			C.nox_xxx_unitMove_4E7010(a1p, (*C.float2)(unsafe.Add(p1, 164)))
+			C.nox_xxx_unitMove_4E7010(a1p, (*C.float2)(unsafe.Pointer(&AsObjectP(p1).Field41)))
 		}
 	} else if v3 != 0.0 || ldF32(p1, 108) != 0.0 {
 		if v2&0x800000 != 0 {

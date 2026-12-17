@@ -33,6 +33,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
@@ -86,7 +87,7 @@ func sub_542BF0(a1, a2, a3 C.int) *C.char {
 	for wp := nox_xxx_waypointGetList_579860(); wp != nil; wp = (*nox_waypoint_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_waypointNext_579870(C.int(uintptr(unsafe.Pointer(wp)))))))) {
 		p := unsafe.Pointer(wp)
 		if int32(ldU32(p, 120*4)) < 0 {
-			namePtr := (*C.char)(unsafe.Add(p, 16))
+			namePtr := &wp.name[0]
 			if C.strlen(namePtr) > 0 {
 				C.strcpy(namePtr, sub_543620(C.int(uintptr(unsafe.Pointer(namePtr))), a1))
 			}
@@ -232,12 +233,13 @@ func sub_5437E0(a1 *C.int, a2, a3 C.int) C.int {
 func nox_xxx_mobActionFlee_544760(a1 C.int) C.char {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	s := GetServer().S()
-	v1 := uintptr(ldU32(p1, 748))
+	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)
+	v1 := uintptr(unsafe.Pointer(ud))
 	if nox_xxx_monsterIsMoveing_534320(a1) == 0 {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
-	top := int(int8(ldU8(unsafe.Pointer(v1), 544)))
-	v3 := unsafe.Pointer(v1 + uintptr(24*(top+23)))
+	top := int(ud.AIStackInd)
+	v3 := unsafe.Pointer(&ud.AIStack[top])
 	if v4 := uintptr(ldU32(unsafe.Pointer(v1), 1196)); v4 != 0 {
 		stU32(v3, 4, ldU32(unsafe.Pointer(v4), 56))
 		stU32(v3, 8, ldU32(unsafe.Pointer(v4), 60))
@@ -269,7 +271,7 @@ func nox_xxx_mobActionFlee_544760(a1 C.int) C.char {
 	}
 	doMove := ldU32(unsafe.Pointer(v1), 8) != 0 || v9-ldU32(unsafe.Pointer(v1), 280) <= 10
 	if !doMove {
-		v11 := nox_xxx_generateRetreatPath_50CA00(unsafe.Pointer(v1+12), 32, (*nox_object_t)(p1), (*C.float2)(unsafe.Add(v3, 4)))
+		v11 := nox_xxx_generateRetreatPath_50CA00(unsafe.Pointer(&ud.Path[0]), 32, (*nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&ud.AIStack[top].Args[0])))
 		stU32(unsafe.Pointer(v1), 8, uint32(v11))
 		stU32(unsafe.Pointer(v1), 280, s.Frame())
 		stU32(unsafe.Pointer(v1), 268, 0)

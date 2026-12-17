@@ -61,7 +61,7 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *C.uint32_t {
 	if v3 == nil {
 		return nil
 	}
-	for unsafe.Add(unsafe.Pointer(v3), 48) != a2p {
+	for unsafe.Pointer(&AsObjectP(unsafe.Pointer(v3)).TeamVal) != a2p {
 		v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3)
 		if v3 == nil {
 			return nil

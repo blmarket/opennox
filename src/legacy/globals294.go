@@ -180,7 +180,7 @@ func sub_50D2E0(a1 C.int) C.int {
 			stU32(v1, 364, uint32(v3+1))
 			v4 = ldPtr(v1, int(4*(v3+1)+300))
 		}
-		v8 := unsafe.Add(v4, 8)
+		v8 := unsafe.Pointer(&(*C.nox_waypoint_t)(v4).pos)
 		C.nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), (*C.float2)(v8))
 		if ldU8(v1, 284) == 0 {
 			v9 := int(ldI32(v1, 8))
@@ -212,8 +212,9 @@ func nox_xxx_creatureActuallyMove_50D3B0(a1 *C.float) C.int {
 			stU32(v1, 8, 0)
 			return 0
 		}
+		mud := (*server.MonsterUpdateData)(v1)
 		for ; v4 < pathLen; v4++ {
-			v5 := unsafe.Add(v1, int(8*v4+12))
+			v5 := unsafe.Pointer(&mud.Path[v4])
 			v23.field_8 = C.float(ldF32(v5, 0))
 			v23.field_C = C.float(ldF32(v5, 4))
 			if C.nox_xxx_mapTraceRay_535250(&v23, nil, nil, C.char(int8(-124))) != 0 {
@@ -278,7 +279,8 @@ func nox_xxx_creatureActuallyMove_50D3B0(a1 *C.float) C.int {
 func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	v1 := ldPtr(p1, 748)
-	v3 := unsafe.Add(v1, 24*int(ldI8(v1, 544))+556)
+	mud := (*server.MonsterUpdateData)(v1)
+	v3 := unsafe.Pointer(&mud.AIStack[mud.AIStackInd].Args[0])
 	v2 := float64(ldF32(v3, 0)) - float64(ldF32(p1, 56))
 	v4 := float64(ldF32(v3, 4)) - float64(ldF32(p1, 60))
 	if math.Sqrt(v4*v4+v2*v2)+memmap.Float64(0x581450, 10288) <= 8.0 {
@@ -363,7 +365,7 @@ func sub_50D960() C.int {
 				a2.field_C = C.float(h + float64(ldF32(v0, 60)) + 100.0)
 				for v3 := (*C.nox_spawn_t)(u32Ptr(uint32(C.dword_5d4594_2386212))); v3 != nil; v3 = v3.next {
 					objP := unsafe.Pointer(v3.obj)
-					if C.sub_428220((*C.float2)(unsafe.Add(objP, 56)), &a2) != 0 {
+					if C.sub_428220((*C.float2)(unsafe.Pointer(&AsObjectP(objP).PosVec)), &a2) != 0 {
 						v39.field_0 = C.float(ldF32(v0, 56))
 						v39.field_4 = C.float(ldF32(v0, 60))
 						v39.field_8 = C.float(ldF32(objP, 56))
@@ -720,26 +722,34 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 				fnSpell := uint32(C.c294_fn_XFerSpellReward())
 				fnAbil := uint32(C.c294_fn_XFerAbilityReward())
 				fnGuide := uint32(C.c294_fn_XFerFieldGuide())
+				type shopItem294 struct {
+					TypeInd uint32
+					Count   uint8
+					_       [3]byte
+					Param   uint32
+					Mods    [4]*server.ModifierEff
+				}
+				sk := (*server.ShopkeeperInitData)(v33)
+				items := unsafe.Slice((*shopItem294)(unsafe.Pointer(&sk.Field4)), cnt)
 				for v42 := 0; v42 < cnt; v42++ {
-					v34 := unsafe.Add(v33, 8+28*v42)
-					n := int(ldU8(v34, 0))
+					it := &items[v42]
+					n := int(it.Count)
 					for v41 := 0; v41 < n; v41++ {
-						v34p := ldU32(v33, 4+28*v42)
-						v35 := unsafe.Pointer(C.nox_xxx_newObjectWithTypeInd_4E3450(C.int(v34p)))
+						v35 := unsafe.Pointer(C.nox_xxx_newObjectWithTypeInd_4E3450(C.int(it.TypeInd)))
 						if v35 != nil {
 							if ldU32(v35, 8)&0x13001000 != 0 {
-								attrs.Modifiers = *(*[4]*server.ModifierEff)(unsafe.Add(v34, 8))
+								attrs.Modifiers = it.Mods
 								C.nox_xxx_modifSetItemAttrs_4E4990((*C.nox_object_t)(v35), (*C.int)(unsafe.Pointer(attrs)))
 							}
 							xfer := ldU32(v35, 704)
 							if xfer == fnSpell {
-								stU8(ldPtr(v35, 736), 0, ldU8(v34, 4))
+								stU8(ldPtr(v35, 736), 0, byte(it.Param))
 							}
 							if xfer == fnAbil {
-								stU8(ldPtr(v35, 736), 0, ldU8(v34, 4))
+								stU8(ldPtr(v35, 736), 0, byte(it.Param))
 							}
 							if xfer == fnGuide {
-								C.strcpy((*C.char)(ldPtr(v35, 736)), C.nox_xxx_getUnitNameByThingType_4E3A80(C.int(ldU32(v34, 4))))
+								C.strcpy((*C.char)(ldPtr(v35, 736)), C.nox_xxx_getUnitNameByThingType_4E3A80(C.int(it.Param)))
 							}
 							addObj(v35)
 						}

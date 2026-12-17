@@ -71,7 +71,20 @@ import (
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type scoreRow302 struct {
+	Name   [26]C.wchar2_t // 0..51 (v2-52)
+	TeamID int32          // 52 (v2+0)
+	Class  uint8          // 56 (v2+4)
+	_      [3]byte        // 57..59
+	NetID  uint32         // 60 (v2+8)
+	_      [8]byte        // 64..71
+	Score  uint32         // 72 (v2+20)
+	Flags  uint8          // 76 (v2+24)
+	_      [3]byte        // 77..79
+}
 
 func inventoryButtonData(parent *gui.Window, enabled, highlighted noxrender.ImageHandle) gui.WindowData {
 	return gui.WindowData{Style: gui.StylePushButton, Window: parent, EnImageHnd: enabled,
@@ -238,12 +251,10 @@ func sub_467650() C.int {
 
 //export sub_467980
 func sub_467980() C.int {
-	cellSize := int(unsafe.Sizeof(C.nox_client_inventory_grid_1050020[0]))
 	rowCount := int(C.NOX_INVENTORY_ROW_COUNT)
-	base := unsafe.Pointer(&C.nox_client_inventory_grid_1050020[0])
 	for col := 0; col < rowCount; col++ {
 		for row := 0; row < 4; row++ {
-			v1 := unsafe.Add(base, (col+row*rowCount)*cellSize)
+			v1 := unsafe.Pointer(&C.nox_client_inventory_grid_1050020[col+row*rowCount])
 			if ldU32(v1, 0) != 0 {
 				C.nox_xxx_spriteDelete_45A4B0((*C.nox_drawable)(intPtr(C.int(ldU32(v1, 0)))))
 				stU32(v1, 0, 0)
@@ -354,7 +365,7 @@ func sub_467CD0() C.int {
 			C.nox_xxx_spritePickup_461660(
 				C.int(ldU32(dragPtr, 128)),
 				C.int(ldU32(dragPtr, 108)),
-				unsafe.Add(dragPtr, 432),
+				unsafe.Pointer(&asDrawable((*nox_drawable)(dragPtr)).Union),
 			)
 			dragPtr = intPtr(C.int(memmap.Uint32(0x5D4594, 1049848)))
 			v2 := C.sub_461EF0(C.int(ldU32(dragPtr, 128)))
@@ -407,7 +418,7 @@ func nox_xxx_cmdSayDo_46A4B0(a1 *C.wchar2_t, a2 C.int) C.size_t {
 	v3 := C.nox_wcsspn(a1, &space[0])
 	result := C.nox_wcslen(a1)
 	if v3 != result {
-		v5 := (*C.wchar2_t)(unsafe.Add(unsafe.Pointer(a1), uintptr(v3)*2))
+		v5 := &unsafe.Slice(a1, int(result)+1)[v3]
 		pkt, free := alloc.New(chatPacket{})
 		defer free()
 		pkt.init(uint16(C.nox_player_netCode_85319C), 0xffff, 0xffff, 0, byte(C.nox_wcslen(v5)+1), C.nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a1))) != 0)
@@ -554,7 +565,7 @@ func sub_46DCC0() *C.char {
 				*memmap.PtrUint32(0x5D4594, 1084200+v31) = uint32(ldU16(v27p, 2148))
 				*memmap.PtrUint32(0x5D4594, 1084208+v31) = ldU32(v27p, 3680)
 				*memmap.PtrUint32(0x5D4594, 1084204+v31) = uint32(C.sub_46E080(C.int(v27)))
-				C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+v31)), (*C.wchar2_t)(unsafe.Add(v27p, 4704)))
+				C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+v31)), (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v27p).NameFinal[0])))
 				sub_46E170((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+uintptr(80*int(memmap.Uint8(0x5D4594, 1090117))))))
 				*memmap.PtrUint8(0x5D4594, 1084188+uintptr(80*int(memmap.Uint8(0x5D4594, 1090117)))) = ldU8(v27p, 2251)
 				v35 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(ldU32(v27p, 2060)))
@@ -668,7 +679,7 @@ func sub_46DCC0() *C.char {
 				*memmap.PtrUint32(0x5D4594, 1084200+v14) = uint32(ldU16(v10p, 2148))
 				*memmap.PtrUint32(0x5D4594, 1084208+v14) = ldU32(v10p, 3680)
 				*memmap.PtrUint32(0x5D4594, 1084204+v14) = uint32(C.sub_46E080(C.int(v10)))
-				C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+v14)), (*C.wchar2_t)(unsafe.Add(v10p, 4704)))
+				C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+v14)), (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v10p).NameFinal[0])))
 				sub_46E170((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+uintptr(80*int(memmap.Uint8(0x5D4594, 1090117))))))
 				*memmap.PtrUint8(0x5D4594, 1084188+uintptr(80*int(memmap.Uint8(0x5D4594, 1090117)))) = ldU8(v10p, 2251)
 				v17 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(ldU32(v10p, 2060)))
@@ -808,7 +819,7 @@ func sub_46E4E0() *C.char {
 			*memmap.PtrUint32(0x5D4594, 1084200+v13) = uint32(ldU16(v9p, 2148))
 			*memmap.PtrUint32(0x5D4594, 1084204+v13) = uint32(C.sub_46E080(C.int(v9)))
 			*memmap.PtrUint32(0x5D4594, 1084208+v13) = ldU32(v9p, 3680)
-			C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+v13)), (*C.wchar2_t)(unsafe.Add(v9p, 4704)))
+			C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+v13)), (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v9p).NameFinal[0])))
 			sub_46E170((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1084132+uintptr(80*int(memmap.Uint8(0x5D4594, 1090117))))))
 			*memmap.PtrUint8(0x5D4594, 1084188+uintptr(80*int(memmap.Uint8(0x5D4594, 1090117)))) = ldU8(v9p, 2251)
 			v16 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(ldU32(v9p, 2060)))
@@ -852,29 +863,30 @@ func sub_46FFD0() C.uchar {
 	v23 := 0
 	if result != 0 {
 		v1 := 1
-		v2 := memmap.PtrOff(0x5D4594, 1084184)
+		rows := unsafe.Slice((*scoreRow302)(memmap.PtrOff(0x5D4594, 1084132)), 256)
 		for {
-			v3 := C.nox_common_playerInfoGetByID_417040(C.int(ldU32(v2, 8)))
+			row := &rows[v23]
+			v3 := C.nox_common_playerInfoGetByID_417040(C.int(row.NetID))
 			v4 := unsafe.Pointer(v3)
 			if v3 != nil && ldU32(v4, 1198*4) != 0 {
 				var v21 uint8
-				if (ldU8(v2, 24) & 1) != 0 {
+				if (row.Flags & 1) != 0 {
 					v21 = 9
-				} else if ldI32(v2, 0) == -1 {
+				} else if row.TeamID == -1 {
 					v21 = 4
 				} else {
-					v5 := C.sub_46FE60(C.int(ldU32(v2, 0)))
+					v5 := C.sub_46FE60(C.int(row.TeamID))
 					v21 = uint8(C.sub_46FEB0(v5))
 				}
-				if ldU32(v2, 8) == uint32(C.nox_player_netCode_85319C) {
+				if row.NetID == uint32(C.nox_player_netCode_85319C) {
 					w32 := ldU32(intPtr(C.int(memmap.Uint32(0x5D4594, 1090060))), 32)
 					C.dword_587000_145672 = C.uint32_t(int32(ldI16(intPtr(C.int(w32)), 46)))
 					*memmap.PtrUint32(0x5D4594, 1088996) = 0
 				}
 				v6 := v21
-				g302_sub_46DC30_ptr(C.int(memmap.Int32(0x5D4594, 1090060)), C.uchar(v21), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147828)), unsafe.Add(v2, -52))
+				g302_sub_46DC30_ptr(C.int(memmap.Int32(0x5D4594, 1090060)), C.uchar(v21), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147828)), unsafe.Pointer(&row.Name[0]))
 				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090076)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147836)), C.int(ldU8(v4, 4816)))
-				v7 := ldU32(v2, 8)
+				v7 := row.NetID
 				v8 := int32(ldU8(v4, 2282))
 				v22 := uint8(4)
 				if v7 == uint32(C.nox_player_netCode_85319C) {
@@ -892,9 +904,9 @@ func sub_46FFD0() C.uchar {
 					v22 = 6
 				}
 				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090084)), C.uchar(v22), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147844)), C.int(v8))
-				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090092)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147856)), C.int(memmap.Uint32(0x5D4594, uintptr(1084056+4*int(ldU8(v2, 4))))))
+				g302_sub_46DC30_int(C.int(memmap.Int32(0x5D4594, 1090092)), C.uchar(v6), (*C.wchar2_t)(memmap.PtrOff(0x587000, 147856)), C.int(memmap.Uint32(0x5D4594, uintptr(1084056+4*int(row.Class)))))
 				var v26 C.uint8_t
-				v11 := C.sub_46FB50(C.int(ldU32(v2, 20)), &v26)
+				v11 := C.sub_46FB50(C.int(row.Score), &v26)
 				C.sub_46DC60(C.int(memmap.Int32(0x5D4594, 1090068)), C.uchar(v26), C.int(uintptr(unsafe.Pointer(v11))))
 				if ldU8(v4, 4824) != 0 {
 					var v19, v18 C.uint
@@ -944,7 +956,6 @@ func sub_46FFD0() C.uchar {
 				v1++
 			}
 			result = C.uchar(v23 + 1)
-			v2 = unsafe.Add(v2, 80)
 			v23++
 			if v23 >= int(memmap.Uint8(0x5D4594, 1090117)) {
 				break

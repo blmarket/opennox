@@ -12,6 +12,7 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Monster and NPC records share the AI payload but evolved on separate version schedules.
@@ -24,7 +25,10 @@ type monsterRecord struct {
 func (r monsterRecord) since(monster, npc int16) bool {
 	return r.npc && r.ver >= npc || !r.npc && r.ver >= monster
 }
-func (r monsterRecord) field(off int, size uintptr) { g349RW(unsafe.Add(r.d, off), size) }
+func (r monsterRecord) field(off int, size uintptr) {
+	raw := unsafe.Slice((*byte)(r.d), unsafe.Sizeof(server.MonsterUpdateData{}))
+	g349RW(unsafe.Pointer(&raw[off]), size)
+}
 func (r monsterRecord) unit() C.int                 { return C.int(uintptr(r.p)) }
 func (r monsterRecord) obj() *nox_object_t          { return (*nox_object_t)(r.p) }
 
@@ -35,15 +39,17 @@ func (r monsterRecord) handlers() {
 	}
 	g349RW(unsafe.Pointer(&dir), 8)
 	names := ldPtr(r.p, 756)
+	raw := unsafe.Slice((*byte)(r.d), unsafe.Sizeof(server.MonsterUpdateData{}))
 	handler := func(off, name int) {
-		block := C.int(uintptr(unsafe.Add(r.d, off)))
+		block := C.int(uintptr(unsafe.Pointer(&raw[off])))
 		if !r.npc && r.ver < 3 {
 			sub_4F5540(block)
 			return
 		}
 		var str *C.char
 		if names != nil {
-			str = (*C.char)(unsafe.Add(names, name))
+			nb := unsafe.Slice((*byte)(names), name+1)
+			str = (*C.char)(unsafe.Pointer(&nb[name]))
 		}
 		nox_xxx_xferReadScriptHandler_4F5580(block, str)
 	}
@@ -71,8 +77,9 @@ func (r monsterRecord) handlers() {
 }
 
 func (r monsterRecord) colors() {
-	for i := 0; i < 6; i++ {
-		color := unsafe.Add(r.d, 2076+3*i)
+	ud := (*server.MonsterUpdateData)(r.d)
+	for i := range ud.Color {
+		color := unsafe.Pointer(&ud.Color[i])
 		g349RW(color, 3)
 		if r.reading {
 			nox_xxx_setNPCColor_4E4A90(r.obj(), byte(i), color)
@@ -86,7 +93,7 @@ func (r monsterRecord) spellTable() bool {
 		return true
 	}
 	f := cryptfile.Global()
-	entries := unsafe.Slice((*uint32)(unsafe.Add(r.d, 1488)), 137)
+	entries := unsafe.Slice(&(*server.MonsterUpdateData)(r.d).Field372, 137)
 	if r.reading {
 		clear(entries)
 		count, err := f.ReadU32()
@@ -225,7 +232,7 @@ func (r monsterRecord) ai() bool {
 }
 
 func (r monsterRecord) text(p unsafe.Pointer, off, capacity int) {
-	buf := unsafe.Slice((*byte)(unsafe.Add(p, off)), capacity)
+	buf := unsafe.Slice((*byte)(p), off+capacity)[off:]
 	f := cryptfile.Global()
 	if r.reading {
 		str, _ := f.ReadString8()
@@ -249,11 +256,12 @@ func (r monsterRecord) health(off int, size uintptr) {
 
 func (r monsterRecord) shop() {
 	data := ldPtr(r.p, 692)
+	sk := (*server.ShopkeeperInitData)(data)
 	if r.ver >= 50 {
-		g349RW(unsafe.Add(data, 1716), 4)
+		g349RW(unsafe.Pointer(&sk.Field1716), 4)
 	}
 	if r.ver >= 61 {
-		g349RW(unsafe.Add(data, 1720), 4)
+		g349RW(unsafe.Pointer(&sk.Field1720), 4)
 	}
 	if r.ver >= 48 {
 		r.text(data, 1684, 32)
@@ -264,8 +272,10 @@ func (r monsterRecord) shop() {
 		return
 	}
 	g349RW(data, 1)
-	for i := 0; i < int(ldU8(data, 0)); i++ {
-		item := unsafe.Add(data, 4+i*28)
+	cnt := int(ldU8(data, 0))
+	items := unsafe.Slice((*[28]byte)(unsafe.Pointer(&sk.Field4)), cnt)
+	for i := 0; i < cnt; i++ {
+		item := unsafe.Pointer(&items[i][0])
 		if r.reading {
 			nox_xxx_XFer_ReadShopItem_52A840(item, int(r.ver))
 		} else {
@@ -300,7 +310,7 @@ func (r monsterRecord) extra() bool {
 	}
 	if r.npc {
 		if r.ver >= 51 {
-			g349RW(unsafe.Add(r.p, 28), 4)
+			g349RW(unsafe.Pointer(&AsObjectP(r.p).Experience), 4)
 		}
 		if r.ver >= 52 {
 			nox_xxx_readNPCVoiceSet_52AD10(r.unit())

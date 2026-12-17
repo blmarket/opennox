@@ -25,6 +25,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_chest_4EDF00
@@ -346,21 +347,17 @@ func nox_xxx_abilGivePlayerAll_4EED40(a1 C.int, a2 C.char, a3 C.int) {
 		return
 	}
 	p1 := intPtr(a1)
-	v3 := unsafe.Pointer(memmap.PtrOff(0x587000, 206108))
-	v4 := unsafe.Add(ldPtr(ldPtr(p1, 748), 276), 3696)
-	v5 := int(int8(a2))
-	for v5 != 0 {
-		val := ldI32(v3, 0)
+	pl := (*server.Player)(ldPtr(ldPtr(p1, 748), 276))
+	n := int(int8(a2))
+	tbl := unsafe.Slice((*int32)(memmap.PtrOff(0x587000, 206108)), n)
+	for i, val := range tbl {
 		if val != 0 {
 			if noxflags.HasGame(4096) || C.nox_xxx_isQuest_4D6F50() != 0 || C.sub_4D6F70() != 0 {
-				stU32(v4, 0, 0)
+				pl.SpellLvl[i] = 0
 			} else {
 				C.nox_xxx_abilityRewardServ_4FB9C0_ability(a1, C.int(val), a3)
 			}
 		}
-		v3 = unsafe.Add(v3, 4)
-		v4 = unsafe.Add(v4, 4)
-		v5--
 	}
 }
 
@@ -440,10 +437,10 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	} else {
 		stU32(v4, 3656, 0)
 	}
-	v13 := ldPtr(v3, 276)
-	v21 := C.int(ldU32(v13, 4628))
-	v14 := C.nox_wcslen((*C.wchar2_t)(unsafe.Add(v13, 2185)))
-	result := C.sub_56FB00((*C.int)(unsafe.Add(ldPtr(v3, 276), 2185)), C.uint(2*v14), v21)
+	v13 := (*server.Player)(ldPtr(v3, 276))
+	v21 := C.int(ldU32(unsafe.Pointer(v13), 4628))
+	v14 := C.nox_wcslen((*C.wchar2_t)(unsafe.Pointer(v13.Info())))
+	result := C.sub_56FB00((*C.int)(unsafe.Pointer((*server.Player)(ldPtr(v3, 276)).Info())), C.uint(2*v14), v21)
 	stU8(v4, 2184, 1)
 	return result
 }
@@ -494,14 +491,11 @@ func sub_4EF410(a1 C.int, a2 C.uchar) {
 	C.sub_56F820(v6, a2)
 	nox_xxx_plrReadVals_4EEDC0((*C.nox_object_t)(p1), 0)
 	if noxflags.HasGame(2048) && ldU8(v3, 2251) == 0 {
-		v4 := C.int(1)
-		v5 := unsafe.Add(v3, 3700)
-		for v4 < 6 {
-			if ldU32(v5, 0) != 0 {
+		pl3 := (*server.Player)(v3)
+		for v4 := C.int(1); v4 < 6; v4++ {
+			if pl3.SpellLvl[v4] != 0 {
 				C.nox_xxx_book_45DBE0(unsafe.Pointer(uintptr(3)), v4, v4-1)
 			}
-			v4++
-			v5 = unsafe.Add(v5, 4)
 		}
 	}
 	if noxflags.HasGame(2048) {

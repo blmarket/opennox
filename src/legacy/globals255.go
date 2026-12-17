@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the reads and the writes (of the crypt file) of the handlers of the scripts, of the
@@ -90,41 +91,47 @@ func sub_460A10(a1, a2, a3 C.int, a4 C.char) C.int {
 	// The size (of its low byte only) and the name of the reads, of the ones of the entry before
 	// of the reads that fail (of stack garbage in the C code before the first: of no reads that
 	// fail of the tests of the first name).
+	type spellSlot255 struct {
+		ID   uint32
+		Flag byte
+		_    [3]byte
+	}
+	type spellRow255 struct {
+		Slots [5]spellSlot255
+	}
 	var v10 C.int
 	var v13 [256]C.char
-	v11 := intPtr(a1)
-	for v12 := a2; v12 > 0; v12-- {
-		v4 := v11
-		for v5 := a3; v5 > 0; v5-- {
+	rows := unsafe.Slice((*spellRow255)(intPtr(a1)), int(a2))
+	for rIdx := range rows {
+		for cIdx := 0; cIdx < int(a3); cIdx++ {
+			sl := &rows[rIdx].Slots[cIdx]
 			if nox_crypt_IsReadOnly() == 1 {
 				rw255(unsafe.Pointer(&v10), 1)
 				rw255(unsafe.Pointer(&v13[0]), C.size_t(uint8(v10)))
 				v13[uint8(v10)] = 0
 				if a4 != 0 {
-					stU32(v4, 0, uint32(nox_xxx_spellNameToN_4243F0(&v13[0])))
+					sl.ID = uint32(nox_xxx_spellNameToN_4243F0(&v13[0]))
 				} else {
-					stU32(v4, 0, uint32(nox_xxx_abilityNameToN_424D80(&v13[0])))
+					sl.ID = uint32(nox_xxx_abilityNameToN_424D80(&v13[0]))
 				}
 			} else {
 				var v6 *C.char
 				var v9 C.size_t
 				if a4 != 0 {
-					*(*uint8)(unsafe.Pointer(&v10)) = uint8(C.strlen(nox_xxx_spellNameByN_424870(int(int32(ldU32(v4, 0))))))
+					*(*uint8)(unsafe.Pointer(&v10)) = uint8(C.strlen(nox_xxx_spellNameByN_424870(int(int32(sl.ID)))))
 					rw255(unsafe.Pointer(&v10), 1)
 					v9 = C.size_t(uint8(v10))
-					v6 = nox_xxx_spellNameByN_424870(int(int32(ldU32(v4, 0))))
+					v6 = nox_xxx_spellNameByN_424870(int(int32(sl.ID)))
 				} else {
-					*(*uint8)(unsafe.Pointer(&v10)) = uint8(C.strlen(nox_xxx_abilityGetName_425250(int(int32(ldU32(v4, 0))))))
+					*(*uint8)(unsafe.Pointer(&v10)) = uint8(C.strlen(nox_xxx_abilityGetName_425250(int(int32(sl.ID)))))
 					rw255(unsafe.Pointer(&v10), 1)
 					v9 = C.size_t(uint8(v10))
-					v6 = nox_xxx_abilityGetName_425250(int(int32(ldU32(v4, 0))))
+					v6 = nox_xxx_abilityGetName_425250(int(int32(sl.ID)))
 				}
 				rw255(unsafe.Pointer(v6), v9)
 			}
-			rw255(unsafe.Add(v4, 4), 1)
-			v4 = unsafe.Add(v4, 8)
+			rw255(unsafe.Pointer(&sl.Flag), 1)
 		}
-		v11 = unsafe.Add(v11, 40)
 	}
 	return 1
 }
@@ -153,8 +160,9 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 	stU32(p, 0, uint32(v3))
 	*(*uint8)(unsafe.Pointer(&v8)) = memmap.Uint8(0x587000, uintptr(255604+16*v3))
 	rw255(unsafe.Pointer(&v8), 1)
+	words := (*[1 << 12]uint32)(p)
 	for v4 := C.int(0); v4 < C.int(uint8(v8)); v4++ {
-		v5 := unsafe.Add(p, 4+8*v4)
+		v5 := unsafe.Pointer(&words[1+2*v4])
 		result := memmap.Uint32(0x587000, uintptr(255608+4*(uint32(v4)+4*ldU32(p, 0))))
 		switch result {
 		case 0:
@@ -163,7 +171,7 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 			if nox_crypt_IsReadOnly() != 0 {
 				rw255(v5, 4)
 			} else if v := ldU32(v5, 0); v != 0 {
-				rw255(unsafe.Add(intPtr(C.int(v)), 44), 4)
+				rw255(unsafe.Pointer(&AsObjectP(intPtr(C.int(v))).ScriptIDVal), 4)
 			} else {
 				v9 := C.int(0)
 				rw255(unsafe.Pointer(&v9), 4)
@@ -190,7 +198,7 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 			return C.int(result)
 		}
 	}
-	return C.int(rw255(unsafe.Add(p, 20), 4))
+	return C.int(rw255(unsafe.Pointer(&act.Field5), 4))
 }
 
 //export nox_xxx_tileReadOne_422A40

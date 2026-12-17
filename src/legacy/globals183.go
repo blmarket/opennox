@@ -33,11 +33,11 @@ func sub_4BD7C0(a1 *C.nox_audio_voice_t) *C.uint32_t {
 	stU32(p, 144, 0)
 	stU32(p, 152, 0)
 	stU32(p, 12, 1)
-	sub_4BDC00(C.int(uintptr(unsafe.Add(p, 120))))
+	sub_4BDC00(C.int(uintptr(unsafe.Pointer(&a1.field_120))))
 	stU32(p, 120, 0)
 	stU32(p, 116, memmap.Uint32(0x5D4594, 1193340))
 	stU32(p, 112, 0)
-	result := sub_4864A0(unsafe.Add(p, 16))
+	result := sub_4864A0(unsafe.Pointer(&a1.field_16[0]))
 	stU32(p, 288, 0)
 	return (*C.uint32_t)(result)
 }
@@ -104,7 +104,7 @@ func sub_4BD9B0(a2 *C.nox_audio_voice_t) C.int {
 	stU32(p, 288, 0)
 	stU32(p, 124, ldU32(p, 124)&0xFFFFFFFA)
 	stU32(p, 128, 0)
-	sub_4864A0(unsafe.Add(p, 16))
+	sub_4864A0(unsafe.Pointer(&a2.field_16[0]))
 	if v2 := ldPtr(p, 144); v2 != nil {
 		return C.int(ccall.CallIntPtr(v2, p))
 	}

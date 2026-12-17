@@ -1135,133 +1135,155 @@ func (s *NoxScriptVM) ScriptCallbackRaw(b *ScriptCallback, caller, trigger *Obje
 }
 
 func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) (string, bool) {
-	sd := obj.Field189
-	if sd == nil {
+	name, index := obj.ScriptHandler(event, noxflags.HasGame(noxflags.GameFlag22|noxflags.GameFlag23))
+	if name != nil {
+		return alloc.GoStringS(name[:]), true
+	}
+	if index == nil {
 		return "", false
 	}
-	funcs := s.Funcs()
+	return s.Funcs()[*index].Name(), true
+}
+
+type TriggerUpdateData struct {
+	Field0, Field4       uint32
+	Field8, Field9       byte
+	_                    [2]byte
+	First, Second, Third ScriptCallback
+	_                    [8]byte
+	Field44, Field48     uint32
+	Field52, Field53     byte
+	Colors               [6]byte
+}
+
+// ScriptHandler returns the storage used by an event in editor or runtime mode.
+// Names and compiled function indices have different orders in the native records.
+func (obj *Object) ScriptHandler(event int, names bool) (*[128]byte, *int32) {
+	sd := obj.Field189
+	if sd == nil {
+		return nil, nil
+	}
+
 	switch event {
 	case 14:
-		if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-			return alloc.GoString(&sd.Handlers[0][0]), true
+		if names {
+			return &sd.Handlers[0], nil
 		}
-		return funcs[obj.ScriptPickup.Func].Name(), true
+		return nil, &obj.ScriptPickup.Func
 	}
 	cl := obj.Class()
 	switch {
 	default:
-		return "", false
+		return nil, nil
 	case cl.Has(object.ClassTrigger):
-		ud := unsafe.Slice((*uint32)(obj.UpdateData), 9)
+		ud := (*TriggerUpdateData)(obj.UpdateData)
 		switch event {
 		case 0:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[4][0]), true
+			if names {
+				return &sd.Handlers[4], nil
 			}
-			return funcs[ud[4]].Name(), true
+			return nil, &ud.First.Func
 		case 1:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[2][0]), true
+			if names {
+				return &sd.Handlers[2], nil
 			}
-			return funcs[ud[6]].Name(), true
+			return nil, &ud.Second.Func
 		case 2:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[3][0]), true
+			if names {
+				return &sd.Handlers[3], nil
 			}
-			return funcs[ud[8]].Name(), true
+			return nil, &ud.Third.Func
 		}
-		return "", false
+		return nil, nil
 	case cl.Has(object.ClassMonster):
-		ud := obj.UpdateDataMonster()
+		ud := (*MonsterUpdateData)(obj.UpdateData)
 		switch ns4.ObjectEvent(event) {
 		case ns4.EventEnemySighted:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[5][0]), true
+			if names {
+				return &sd.Handlers[5], nil
 			}
-			return funcs[ud.ScriptEnemySighted.Func].Name(), true
+			return nil, &ud.ScriptEnemySighted.Func
 		case ns4.EventLookingForEnemy:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[6][0]), true
+			if names {
+				return &sd.Handlers[6], nil
 			}
-			return funcs[ud.ScriptLookingForEnemy.Func].Name(), true
+			return nil, &ud.ScriptLookingForEnemy.Func
 		case ns4.EventDeath:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[7][0]), true
+			if names {
+				return &sd.Handlers[7], nil
 			}
-			return funcs[ud.ScriptDeath.Func].Name(), true
+			return nil, &ud.ScriptDeath.Func
 		case ns4.EventChangeFocus:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[8][0]), true
+			if names {
+				return &sd.Handlers[8], nil
 			}
-			return funcs[ud.ScriptChangeFocus.Func].Name(), true
+			return nil, &ud.ScriptChangeFocus.Func
 		case ns4.EventIsHit:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[9][0]), true
+			if names {
+				return &sd.Handlers[9], nil
 			}
-			return funcs[ud.ScriptIsHit.Func].Name(), true
+			return nil, &ud.ScriptIsHit.Func
 		case ns4.EventRetreat:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[10][0]), true
+			if names {
+				return &sd.Handlers[10], nil
 			}
-			return funcs[ud.ScriptRetreat.Func].Name(), true
+			return nil, &ud.ScriptRetreat.Func
 		case ns4.EventCollision:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[11][0]), true
+			if names {
+				return &sd.Handlers[11], nil
 			}
-			return funcs[ud.ScriptCollision.Func].Name(), true
+			return nil, &ud.ScriptCollision.Func
 		case ns4.EventEnemyHeard:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[12][0]), true
+			if names {
+				return &sd.Handlers[12], nil
 			}
-			return funcs[ud.ScriptHearEnemy.Func].Name(), true
+			return nil, &ud.ScriptHearEnemy.Func
 		case ns4.EventEndOfWaypoint:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[13][0]), true
+			if names {
+				return &sd.Handlers[13], nil
 			}
-			return funcs[ud.ScriptEndOfWaypoint.Func].Name(), true
+			return nil, &ud.ScriptEndOfWaypoint.Func
 		case ns4.EventLostEnemy:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[14][0]), true
+			if names {
+				return &sd.Handlers[14], nil
 			}
-			return funcs[ud.ScriptLostEnemy.Func].Name(), true
+			return nil, &ud.ScriptLostEnemy.Func
 		}
-		return "", false
+		return nil, nil
 	case cl.Has(object.ClassHole):
 		switch event {
 		case 12:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[1][0]), true
+			if names {
+				return &sd.Handlers[1], nil
 			}
-			cd := obj.CollideData
-			ind := *(*uint32)(unsafe.Add(cd, 4))
-			return funcs[ind].Name(), true
+			return nil, &(*ScriptCallback)(obj.CollideData).Func
 		}
-		return "", false
+		return nil, nil
 	case cl.Has(object.ClassMonsterGenerator):
-		ud := obj.UpdateDataMonsterGen()
+		ud := (*MonsterGenUpdateData)(obj.UpdateData)
 		switch event {
 		case 15:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[15][0]), true
+			if names {
+				return &sd.Handlers[15], nil
 			}
-			return funcs[ud.FuncInd52].Name(), true
+			return nil, (*int32)(unsafe.Pointer(&ud.FuncInd52))
 		case 16:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[16][0]), true
+			if names {
+				return &sd.Handlers[16], nil
 			}
-			return funcs[ud.FuncInd60].Name(), true
+			return nil, (*int32)(unsafe.Pointer(&ud.FuncInd60))
 		case 17:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[18][0]), true
+			if names {
+				return &sd.Handlers[18], nil
 			}
-			return funcs[ud.FuncInd68].Name(), true
+			return nil, (*int32)(unsafe.Pointer(&ud.FuncInd68))
 		case 18:
-			if noxflags.HasGame(noxflags.GameFlag22 | noxflags.GameFlag23) {
-				return alloc.GoString(&sd.Handlers[17][0]), true
+			if names {
+				return &sd.Handlers[17], nil
 			}
-			return funcs[ud.FuncInd76].Name(), true
+			return nil, (*int32)(unsafe.Pointer(&ud.FuncInd76))
 		}
-		return "", false
+		return nil, nil
 	}
 }
 

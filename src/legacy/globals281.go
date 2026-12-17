@@ -67,17 +67,26 @@ static int nox_go_item_amount_dlg_281(wchar2_t* title, int x, int y, int a4, int
 */
 import "C"
 import (
+	"encoding/binary"
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-func rd281U8(p, off uintptr) uint8      { return *(*uint8)(unsafe.Pointer(p + off)) }
-func rd281U16(p, off uintptr) uint16    { return *(*uint16)(unsafe.Pointer(p + off)) }
-func rd281U32(p, off uintptr) uint32    { return *(*uint32)(unsafe.Pointer(p + off)) }
-func wr281U32(p, off uintptr, v uint32) { *(*uint32)(unsafe.Pointer(p + off)) = v }
+type shopGridSlot281 struct {
+	Drawable *client.Drawable
+	Count    uint32
+	Items    [32]uint32
+	Cost     uint32
+}
+
+type plasmaPoint281 struct {
+	X, Y, Scale, Dir uint32
+	_                [3]uint32
+}
 
 // ============================================================================
 // 1. client__drawable__drawdb.c
@@ -145,8 +154,8 @@ func sub_4F0640() C.int {
 			break
 		}
 		v3 := v0
-		if *(*byte)(unsafe.Pointer(v0)) == 35 {
-			v3 = (*C.char)(unsafe.Add(unsafe.Pointer(v3), 1))
+		if s := unsafe.Slice((*byte)(unsafe.Pointer(v0)), 2); s[0] == 35 {
+			v3 = (*C.char)(unsafe.Pointer(&s[1]))
 		}
 		*memmap.PtrUint32(0x587000, off+4) = uint32(C.nox_xxx_getNameId_4E3AA0(v3))
 	}
@@ -172,14 +181,16 @@ func nox_xxx_draw_44C650_free_kind(lpMem unsafe.Pointer, kind C.int) {
 	p := uintptr(lpMem)
 	switch kind {
 	case 2, 3:
-		if v := rd281U32(p, 4); v != 0 {
-			C.free(unsafe.Pointer(uintptr(v)))
+		ptrs := unsafe.Slice((*unsafe.Pointer)(lpMem), 2)
+		if ptrs[1] != nil {
+			C.free(ptrs[1])
 		}
 		C.free(lpMem)
 	case 4:
-		for i := uintptr(0); i < 5; i++ {
-			if v := rd281U32(p, 4+i*4); v != 0 {
-				C.free(unsafe.Pointer(uintptr(v)))
+		ptrs := unsafe.Slice((*unsafe.Pointer)(lpMem), 6)
+		for _, ptr := range ptrs[1:] {
+			if ptr != nil {
+				C.free(ptr)
 			}
 		}
 		C.free(lpMem)
@@ -210,9 +221,9 @@ func nox_xxx_draw_44C650_free_kind(lpMem unsafe.Pointer, kind C.int) {
 
 //export sub_478730
 func sub_478730(a1 *C.int) {
-	a1p := uintptr(unsafe.Pointer(a1))
-	ax := int32(rd281U32(a1p, 0))
-	ay := int32(rd281U32(a1p, 4))
+	pos := unsafe.Slice(a1, 2)
+	ax := int32(pos[0])
+	ay := int32(pos[1])
 	v1 := (ax - int32(*memmap.PtrUint32(0x5D4594, 1098380))) / 50
 	v2 := (ay - int32(*memmap.PtrUint32(0x5D4594, 1098384)) + int32(C.dword_5d4594_1107036)) / 50
 	if v1 >= 6 {
@@ -222,13 +233,13 @@ func sub_478730(a1 *C.int) {
 		v2 = 9
 	}
 	v3 := uintptr(v2 + 10*v1)
-	if *memmap.PtrUint32(0x5D4594, 1098640+140*v3) == 0 {
+	slot := &memmap.PtrT[[60]shopGridSlot281](0x5D4594, 1098636)[v3]
+	if slot.Count == 0 {
 		return
 	}
-	v5 := uintptr(memmap.PtrOff(0x5D4594, 1098636+140*v3))
 	v6 := uint32(C.sub_4674A0())
-	v7 := rd281U32(v5, 34*4)
-	v8 := int32(rd281U32(v5, 4))
+	v7 := slot.Cost
+	v8 := int32(slot.Count)
 	if v6 < uint32(v8)*v7 {
 		v8 = int32(v6 / v7)
 	}
@@ -237,13 +248,13 @@ func sub_478730(a1 *C.int) {
 		return
 	}
 	var v9 unsafe.Pointer
-	dr := uintptr(rd281U32(v5, 0))
-	if (rd281U32(dr, 112) & 0x13001000) != 0 {
-		v9 = unsafe.Pointer(dr + 432)
+	dr := slot.Drawable
+	if (uint32(dr.ObjClass) & 0x13001000) != 0 {
+		v9 = unsafe.Pointer(&dr.Union)
 	}
 	C.sub_4C05F0(1, C.int(v7))
-	v14 := C.int(rd281U32(dr, 108))
-	v13 := C.int(rd281U32(v5, 4*uintptr(rd281U32(v5, 4))+4))
+	v14 := C.int(dr.TypeIDVal)
+	v13 := C.int(slot.Items[slot.Count-1])
 	k, freeK := alloc.CString("BuyLabel")
 	v10 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 328)
 	freeK()
@@ -365,20 +376,20 @@ func sub_479740(a1 C.int, a2 C.uint) {
 	if C.dword_5d4594_1098620 == 1 {
 		return
 	}
-	v4 := uintptr(uint32(C.sub_4676D0(a1)))
-	if v4 == 0 {
+	v4 := AsDrawableP(unsafe.Pointer(uintptr(uint32(C.sub_4676D0(a1)))))
+	if v4 == nil {
 		return
 	}
 	var v2 unsafe.Pointer
-	if (rd281U32(v4, 112) & 0x13001000) != 0 {
-		v2 = unsafe.Pointer(v4 + 432)
+	if (uint32(v4.ObjClass) & 0x13001000) != 0 {
+		v2 = unsafe.Pointer(&v4.Union)
 	}
 	C.sub_4C05F0(1, C.int(a2))
 	if uint32(a2) > v10 {
 		sub_479520(C.int(uint32(a2) - v10))
 		C.sub_467680()
 	} else {
-		v9 := C.int(rd281U32(v4, 108))
+		v9 := C.int(v4.TypeIDVal)
 		k, freeK := alloc.CString("RepairLabel")
 		v6 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1580)
 		freeK()
@@ -412,7 +423,7 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() C.int {
 	k, freeK := alloc.CString("ToolTipSummon")
 	v0 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 818)
 	freeK()
-	C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1321036)+36)), v0)
+	C.nox_xxx_wndWddSetTooltip_46B000(&w36.draw_data, v0)
 	*memmap.PtrUint32(0x5D4594, 1320996) = loadImg("CreatureCageBottom")
 	v1 := C.nox_window_new(w36, 160, 0, 0, 1, 1, nil)
 	v2 := loadImg("CreatureCageTop")
@@ -429,7 +440,7 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() C.int {
 	v4 := C.nox_window_new(nil, 168, C.int(C.dword_5d4594_1320988)+27, C.int(C.dword_5d4594_1320992)+12, 34, 34, nil)
 	C.dword_5d4594_1321040 = C.uint32_t(uintptr(unsafe.Pointer(v4)))
 	v4p := uintptr(unsafe.Pointer(v4))
-	wr281U32(v4p, 11*4, rd281U32(v4p, 11*4)|0x100)
+	v4.draw_data.style |= 0x100
 	C.nox_go_wnd_set_all_funcs_281(v4, C.nox_xxx_wndSummonBigButtonProc_4C24B0, nil, C.sub_4C2CE0)
 	C.nox_xxx_wndSetIcon_46AE60(C.int(v4p), C.int(*memmap.PtrUint32(0x5D4594, 1321028)))
 	C.sub_46AEC0(C.int(v4p), C.int(C.dword_5d4594_1321024))
@@ -492,7 +503,7 @@ func nox_xxx_wndSummonCreateList_4C2560(a1 *C.int2) {
 		if i != 2 {
 			v10 := C.nox_window_new(w44, 8, 0, C.int(v8), C.int(sw), C.int(v3+1), nil)
 			C.nox_go_wnd_set_all_funcs_281(v10, C.nox_xxx_clientOrderCreature_4C2A60, C.sub_4C27F0, nil)
-			wr281U32(uintptr(unsafe.Pointer(v10)), 8*4, uint32(i))
+			v10.widget_data = unsafe.Pointer(uintptr(i))
 			v8 += v3 + 2
 		}
 	}
@@ -506,8 +517,7 @@ func sub_4C27F0(a1 *C.uint32_t) C.int {
 		C.dword_5d4594_1321208 = C.uint32_t(C.nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(k))))
 		freeK()
 	}
-	a1p := uintptr(unsafe.Pointer(a1))
-	idx := rd281U32(a1p, 8*4)
+	idx := uint32(uintptr((*C.nox_window)(unsafe.Pointer(a1)).widget_data))
 	if C.dword_5d4594_1321204 == 0 && idx == 1 {
 		return 1
 	}
@@ -666,22 +676,24 @@ func sub_4BA230(a1, a2, a3, a4, a5 C.int) C.int {
 	defer freeA3a()
 	a4a, freeA4a := alloc.New(C.int2{})
 	defer freeA4a()
+	pts := memmap.PtrT[[91]plasmaPoint281](0x5D4594, 1313884)
 	for j := uintptr(0); j < 3; j++ {
 		if result <= 0 {
 			continue
 		}
-		v17 := uintptr(memmap.PtrOff(0x5D4594, 1313896+840*j))
 		for v5 := int32(0); v5 < int32(C.dword_5d4594_1316408); v5++ {
-			v36 := int32(rd281U32(v17-4, 0))
-			v18 := uintptr(rd281U32(v17, 0))
-			a1a.field_0 = C.int(rd281U32(v17-12, 0))
-			a1a.field_4 = C.int(rd281U32(v17-8, 0))
+			cur := &pts[30*j+uintptr(v5)]
+			next := &pts[30*j+uintptr(v5)+1]
+			v36 := int32(cur.Scale)
+			v18 := uintptr(cur.Dir)
+			a1a.field_0 = C.int(cur.X)
+			a1a.field_4 = C.int(cur.Y)
 			v37 := float32(float64(v36))
 			a3a.field_0 = C.int(int32(v37 * (*memmap.PtrFloat32(0x587000, 194136+8*v18))))
 			a3a.field_4 = C.int(int32(v37 * (*memmap.PtrFloat32(0x587000, 194140+8*v18))))
-			a2a.field_0 = C.int(rd281U32(v17, 4*4))
-			a2a.field_4 = C.int(rd281U32(v17, 5*4))
-			v27 := uintptr(rd281U32(v17, 7*4))
+			a2a.field_0 = C.int(next.X)
+			a2a.field_4 = C.int(next.Y)
+			v27 := uintptr(next.Dir)
 			a4a.field_0 = C.int(int32(float32(float64(v37) * float64(*memmap.PtrFloat32(0x587000, 194136+8*v27)))))
 			a4a.field_4 = C.int(int32(v37 * (*memmap.PtrFloat32(0x587000, 194140+8*v27))))
 			col := C.int(*memmap.PtrUint32(0x5D4594, 1313828+4*j))
@@ -693,7 +705,6 @@ func sub_4BA230(a1, a2, a3, a4, a5 C.int) C.int {
 				C.sub_4BEAD0(a1a, a2a, a3a, a4a, 8, 0)
 			}
 			result = int32(C.dword_5d4594_1316408)
-			v17 += 28
 		}
 	}
 	return C.int(result)
@@ -701,33 +712,36 @@ func sub_4BA230(a1, a2, a3, a4, a5 C.int) C.int {
 
 //export nox_thing_plasma_draw
 func nox_thing_plasma_draw(a1 *C.int, dr *C.nox_drawable) C.int {
-	a1p := uintptr(unsafe.Pointer(a1))
-	a2 := uintptr(unsafe.Pointer(dr))
+	vp := asViewportP(unsafe.Pointer(a1))
+	d := asDrawable(dr)
+	raw := unsafe.Slice((*byte)(unsafe.Pointer(&d.Union)), unsafe.Sizeof(d.Union))
 	mpos := C.nox_client_getMousePos_4309F0()
 	var v9, y1, v10, v11 int32
 	var v26 uint8
-	if rd281U8(a2, 432) != 0 {
-		getSprite := func(code uint32) uintptr {
+	if raw[0] != 0 {
+		getSprite := func(code uint32) *client.Drawable {
 			cl := C.nox_xxx_netClearHighBit_578B30(C.short(code))
 			if C.nox_xxx_netTestHighBit_578B70(C.uint(code)) != 0 {
-				return uintptr(unsafe.Pointer(C.nox_xxx_netSpriteByCodeStatic_45A720(cl)))
+				return asDrawable(C.nox_xxx_netSpriteByCodeStatic_45A720(cl))
 			}
-			return uintptr(unsafe.Pointer(C.nox_xxx_netSpriteByCodeDynamic_45A6F0(cl)))
+			return asDrawable(C.nox_xxx_netSpriteByCodeDynamic_45A6F0(cl))
 		}
-		v15 := getSprite(rd281U32(a2, 437))
-		v19 := getSprite(rd281U32(a2, 441))
+		v15 := getSprite(binary.LittleEndian.Uint32(raw[5:]))
+		v19 := getSprite(binary.LittleEndian.Uint32(raw[9:]))
 		var ax int32
-		if v15 != 0 && v19 != 0 {
-			v20 := int32(rd281U32(a1p, 20))
-			v21 := int32(rd281U32(a1p, 16))
-			v22 := int32(rd281U32(a1p, 0))
-			v23 := int32(rd281U32(a1p, 4))
-			v9 = v22 + int32(rd281U32(v15, 12)) - v21
+		if v15 != nil && v19 != nil {
+			v20 := int32(vp.World.Min.Y)
+			v21 := int32(vp.World.Min.X)
+			v22 := int32(vp.Screen.Min.X)
+			v23 := int32(vp.Screen.Min.Y)
+			v9 = v22 + int32(v15.PosVec.X) - v21
 			ax = v9
-			y1 = int32(rd281U32(v15, 16)) - v20 + v23 - 20
-			v10 = v22 + int32(rd281U32(v19, 12)) - v21
-			v11 = int32(rd281U32(v19, 16)) - v20 + v23 - 20
+			y1 = int32(v15.PosVec.Y) - v20 + v23 - 20
+			v10 = v22 + int32(v19.PosVec.X) - v21
+			v11 = int32(v19.PosVec.Y) - v20 + v23 - 20
 		} else {
+			a2 := uintptr(unsafe.Pointer(dr))
+			a1p := uintptr(unsafe.Pointer(a1))
 			v9 = int32(a2)
 			ax = int32(a2)
 			y1 = int32(a1p)
@@ -741,16 +755,16 @@ func nox_thing_plasma_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 		v26 = uint8(C.nox_xxx_math_509ED0(v25))
 		free25()
 	} else {
-		v4 := int32(rd281U16(a2, 439))
-		v26 = rd281U8(a2, 433)
-		v5 := int32(rd281U32(a1p, 20))
-		v6 := int32(rd281U32(a1p, 16))
-		v7 := int32(rd281U32(a1p, 0))
-		v8 := int32(rd281U32(a1p, 4))
-		v9 = v7 + int32(rd281U16(a2, 437)) - v6
+		v4 := int32(binary.LittleEndian.Uint16(raw[7:]))
+		v26 = raw[1]
+		v5 := int32(vp.World.Min.Y)
+		v6 := int32(vp.World.Min.X)
+		v7 := int32(vp.Screen.Min.X)
+		v8 := int32(vp.Screen.Min.Y)
+		v9 = v7 + int32(binary.LittleEndian.Uint16(raw[5:])) - v6
 		y1 = v4 - v5 + v8 - 20
-		v10 = v7 + int32(rd281U16(a2, 441)) - v6
-		v11 = int32(rd281U16(a2, 443)) - v5 + v8 - 20
+		v10 = v7 + int32(binary.LittleEndian.Uint16(raw[9:])) - v6
+		v11 = int32(binary.LittleEndian.Uint16(raw[11:])) - v5 + v8 - 20
 	}
 	sub_4BA230(C.int(v26), C.int(v9), C.int(y1), C.int(v10), C.int(v11))
 	return 1

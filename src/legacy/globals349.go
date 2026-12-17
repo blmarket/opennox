@@ -12,6 +12,8 @@ static int g349_call_xfer(void* fn, void* obj, uint32_t a2) {
 */
 import "C"
 import (
+	"github.com/opennox/libs/object"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"unsafe"
 )
 
@@ -23,11 +25,7 @@ func g349CStrLen(p unsafe.Pointer) uint8 {
 	if p == nil {
 		return 0
 	}
-	n := 0
-	for *(*byte)(unsafe.Add(p, n)) != 0 {
-		n++
-	}
-	return uint8(n)
+	return uint8(alloc.Strlen(p))
 }
 
 //export nox_xxx_xfer_4F3E30
@@ -122,17 +120,17 @@ func nox_xxx_servMapLoadPlaceObj_4F3F50(a1p *C.nox_object_t, a2 C.int, a3p unsaf
 func nox_xxx_readObjectOldVer_4F4170(a1, a2, a3 C.int) C.int {
 	v3 := intPtr(a1)
 	if nox_crypt_IsReadOnly() == 1 {
-		stU32(v3, 136, 0)
+		AsObjectP(v3).Field34 = 0
 	}
-	g349RW(unsafe.Add(v3, 40), 4)
-	v4 := ldU32(v3, 16)
+	g349RW(unsafe.Pointer(&AsObjectP(v3).Extent), 4)
+	v4 := uint32(AsObjectP(v3).ObjFlags)
 	v21 := v4 & 0x11408162
 	g349RW(unsafe.Pointer(&v21), 4)
 	v5 := v4 & 0xEEBF7E9D
 	if (v4 & 0x40) != 0 {
 		v5 |= 0x40
 	}
-	stU32(v3, 16, v5|v21)
+	AsObjectP(v3).ObjFlags = object.Flags(v5 | v21)
 	if nox_crypt_IsReadOnly() == 1 {
 		if (v21 & 0x1000000) != 0 {
 			nox_xxx_objectSetOn_4E75B0((*nox_object_t)(v3))
@@ -149,33 +147,32 @@ func nox_xxx_readObjectOldVer_4F4170(a1, a2, a3 C.int) C.int {
 			stF32(v3, 56, float32(float64(v23[0])))
 			stF32(v3, 60, float32(float64(v23[1])))
 		} else {
-			g349RW(unsafe.Add(v3, 56), 4)
-			g349RW(unsafe.Add(v3, 60), 4)
+			g349RW(unsafe.Pointer(&AsObjectP(v3).PosVec.X), 4)
+			g349RW(unsafe.Pointer(&AsObjectP(v3).PosVec.Y), 4)
 		}
-		stU32(v3, 64, ldU32(v3, 56))
-		stU32(v3, 68, ldU32(v3, 60))
+		AsObjectP(v3).NewPos = AsObjectP(v3).PosVec
 	} else {
-		g349RW(unsafe.Add(v3, 56), 4)
-		g349RW(unsafe.Add(v3, 60), 4)
+		g349RW(unsafe.Pointer(&AsObjectP(v3).PosVec.X), 4)
+		g349RW(unsafe.Pointer(&AsObjectP(v3).PosVec.Y), 4)
 	}
 	if v8 >= 10 {
-		v19 := g349CStrLen(ldPtr(v3, 0))
+		v19 := g349CStrLen(AsObjectP(v3).IDPtr)
 		g349RW(unsafe.Pointer(&v19), 1)
 		if nox_crypt_IsReadOnly() == 1 && v19 != 0 {
 			p := C.calloc(1, C.size_t(v19)+1)
-			stU32(v3, 0, uint32(uintptr(p)))
+			AsObjectP(v3).IDPtr = p
 			if p == nil {
 				return 0
 			}
 		}
-		strPtr := ldPtr(v3, 0)
+		strPtr := AsObjectP(v3).IDPtr
 		g349RW(strPtr, uintptr(v19))
 		if strPtr != nil {
 			stU8(strPtr, int(v19), 0)
 		}
 	}
 	if v8 >= 20 {
-		g349RW(unsafe.Add(v3, 52), 1)
+		g349RW(unsafe.Pointer(&AsObjectP(v3).TeamVal.ID), 1)
 	}
 	if v8 >= 30 {
 		v20 := uint8(0)
@@ -184,15 +181,15 @@ func nox_xxx_readObjectOldVer_4F4170(a1, a2, a3 C.int) C.int {
 		}
 		g349RW(unsafe.Pointer(&v20), 1)
 		if nox_crypt_IsReadOnly() == 1 {
-			stU32(v3, 34*4, uint32(v20))
+			AsObjectP(v3).Field34 = uint32(v20)
 		}
 	}
 	if v8 >= 40 {
-		g349RW(unsafe.Add(v3, 44), 4)
-		if ldU32(v3, 44) == 0 && nox_crypt_IsReadOnly() == 1 &&
+		g349RW(unsafe.Pointer(&AsObjectP(v3).ScriptIDVal), 4)
+		if AsObjectP(v3).ScriptIDVal == 0 && nox_crypt_IsReadOnly() == 1 &&
 			!bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) &&
 			!bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
-			stU32(v3, 44, uint32(nox_server_NextObjectScriptID()))
+			AsObjectP(v3).ScriptIDVal = int(nox_server_NextObjectScriptID())
 		}
 		if v9 >= 2 {
 			cnt := uint16(0)
@@ -220,13 +217,13 @@ func nox_xxx_readObjectOldVer_4F4170(a1, a2, a3 C.int) C.int {
 			} else {
 				for j := ldPtr(v3, 129*4); j != nil; j = ldPtr(j, 128*4) {
 					if (ldU8(j, 16)&0x20) == 0 && sub_4E3B80(int(ldU16(j, 4))) != 0 {
-						g349RW(unsafe.Add(j, 44), 4)
+						g349RW(unsafe.Pointer(&AsObjectP(j).ScriptIDVal), 4)
 					}
 				}
 			}
 		}
 		if v9 >= 3 {
-			xs := ldU32(v3, 20) & 0x5E
+			xs := AsObjectP(v3).Field5 & 0x5E
 			g349RW(unsafe.Pointer(&xs), 4)
 			nox_xxx_unitUnsetXStatus_4E4780((*nox_object_t)(v3), 94)
 			nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(v3), xs)
@@ -253,14 +250,14 @@ func nox_xxx_mapReadWriteObjData_4F4530(a1p *C.nox_object_t, a2 C.int) C.int {
 		return nox_xxx_readObjectOldVer_4F4170(C.int(uintptr(v2)), C.int(v5), C.int(v3))
 	}
 	if nox_crypt_IsReadOnly() == 1 {
-		stU32(v2, 34*4, 0)
+		AsObjectP(v2).Field34 = 0
 	}
-	g349RW(unsafe.Add(v2, 40), 4)
-	g349RW(unsafe.Add(v2, 44), 4)
-	if ldU32(v2, 44) == 0 && nox_crypt_IsReadOnly() == 1 &&
+	g349RW(unsafe.Pointer(&AsObjectP(v2).Extent), 4)
+	g349RW(unsafe.Pointer(&AsObjectP(v2).ScriptIDVal), 4)
+	if AsObjectP(v2).ScriptIDVal == 0 && nox_crypt_IsReadOnly() == 1 &&
 		!bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) &&
 		!bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
-		stU32(v2, 44, uint32(nox_server_NextObjectScriptID()))
+		AsObjectP(v2).ScriptIDVal = int(nox_server_NextObjectScriptID())
 	}
 	if nox_crypt_IsReadOnly() != 0 {
 		if v5 < 4 {
@@ -269,28 +266,27 @@ func nox_xxx_mapReadWriteObjData_4F4530(a1p *C.nox_object_t, a2 C.int) C.int {
 			stF32(v2, 56, float32(float64(v22[0])))
 			stF32(v2, 60, float32(float64(v22[1])))
 		} else {
-			g349RW(unsafe.Add(v2, 56), 4)
-			g349RW(unsafe.Add(v2, 60), 4)
+			g349RW(unsafe.Pointer(&AsObjectP(v2).PosVec.X), 4)
+			g349RW(unsafe.Pointer(&AsObjectP(v2).PosVec.Y), 4)
 		}
-		stU32(v2, 64, ldU32(v2, 56))
-		stU32(v2, 68, ldU32(v2, 60))
+		AsObjectP(v2).NewPos = AsObjectP(v2).PosVec
 	} else {
-		g349RW(unsafe.Add(v2, 56), 4)
-		g349RW(unsafe.Add(v2, 60), 4)
+		g349RW(unsafe.Pointer(&AsObjectP(v2).PosVec.X), 4)
+		g349RW(unsafe.Pointer(&AsObjectP(v2).PosVec.Y), 4)
 	}
 	hasExt := uint8(sub_4F40A0((*nox_object_t)(v2)))
 	g349RW(unsafe.Pointer(&hasExt), 1)
 	if hasExt == 0 {
 		return 1
 	}
-	v10 := ldU32(v2, 16)
+	v10 := uint32(AsObjectP(v2).ObjFlags)
 	v21 := v10 & 0x11408162
 	g349RW(unsafe.Pointer(&v21), 4)
 	v11 := v10 & 0xEEBF7E9D
 	if (v10 & 0x40) != 0 {
 		v11 |= 0x40
 	}
-	stU32(v2, 16, v11|v21)
+	AsObjectP(v2).ObjFlags = object.Flags(v11 | v21)
 	if nox_crypt_IsReadOnly() == 1 {
 		if (v21 & 0x1000000) != 0 {
 			nox_xxx_objectSetOn_4E75B0((*nox_object_t)(v2))
@@ -298,28 +294,28 @@ func nox_xxx_mapReadWriteObjData_4F4530(a1p *C.nox_object_t, a2 C.int) C.int {
 			nox_xxx_objectSetOff_4E7600((*nox_object_t)(v2))
 		}
 	}
-	slen := g349CStrLen(ldPtr(v2, 0))
+	slen := g349CStrLen(AsObjectP(v2).IDPtr)
 	g349RW(unsafe.Pointer(&slen), 1)
 	if nox_crypt_IsReadOnly() == 1 && slen != 0 {
 		p := C.calloc(1, C.size_t(slen)+1)
-		stU32(v2, 0, uint32(uintptr(p)))
+		AsObjectP(v2).IDPtr = p
 		if p == nil {
 			return 0
 		}
 	}
-	strPtr := ldPtr(v2, 0)
+	strPtr := AsObjectP(v2).IDPtr
 	g349RW(strPtr, uintptr(slen))
 	if strPtr != nil {
 		stU8(strPtr, int(slen), 0)
 	}
-	g349RW(unsafe.Add(v2, 52), 1)
+	g349RW(unsafe.Pointer(&AsObjectP(v2).TeamVal.ID), 1)
 	v19 := uint8(0)
 	for v14 := ldPtr(v2, 126*4); v14 != nil; v14 = ldPtr(v14, 496) {
 		v19++
 	}
 	g349RW(unsafe.Pointer(&v19), 1)
 	if nox_crypt_IsReadOnly() == 1 {
-		stU32(v2, 34*4, uint32(v19))
+		AsObjectP(v2).Field34 = uint32(v19)
 	}
 	cnt := uint16(0)
 	for v15 := ldPtr(v2, 129*4); v15 != nil; v15 = ldPtr(v15, 512) {
@@ -340,23 +336,23 @@ func nox_xxx_mapReadWriteObjData_4F4530(a1p *C.nox_object_t, a2 C.int) C.int {
 	} else {
 		for k := ldPtr(v2, 129*4); k != nil; k = ldPtr(k, 512) {
 			if (ldU8(k, 16)&0x20) == 0 && sub_4E3B80(int(ldU16(k, 4))) != 0 {
-				g349RW(unsafe.Add(k, 44), 4)
+				g349RW(unsafe.Pointer(&AsObjectP(k).ScriptIDVal), 4)
 			}
 		}
 	}
-	xs := ldU32(v2, 20) & 0x5E
+	xs := AsObjectP(v2).Field5 & 0x5E
 	g349RW(unsafe.Pointer(&xs), 4)
 	nox_xxx_unitUnsetXStatus_4E4780((*nox_object_t)(v2), 94)
 	nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(v2), xs)
 	if v5 >= 63 {
-		if res := nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Add(v2, 191*4))), (*C.char)(ldPtr(v2, 189*4))); res == 0 {
+		if res := nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Pointer(&AsObjectP(v2).ScriptPickup))), (*C.char)(unsafe.Pointer(AsObjectP(v2).Field189))); res == 0 {
 			return res
 		}
 	}
 	if v5 >= 64 {
 		delta := v23 - int32(gameFrame())
 		g349RW(unsafe.Pointer(&delta), 4)
-		if delta > 0 && nox_crypt_IsReadOnly() == 1 && (ldU32(v2, 16)&0x400000) != 0 {
+		if delta > 0 && nox_crypt_IsReadOnly() == 1 && (uint32(AsObjectP(v2).ObjFlags)&0x400000) != 0 {
 			stU32(v2, 32*4, uint32(delta))
 		}
 	}

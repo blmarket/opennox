@@ -250,11 +250,21 @@ func (c *Client) sub_459F70(dr *client.Drawable) {
 	}
 }
 
+type drawableAudioHandle struct {
+	_        [36]byte
+	Field36  uint32 // 36
+	_        [240]byte
+	Field280 uint32 // 280
+}
+
 func sub_452EB0(a0 *unsafe.Pointer, a1, a2 *uint32) unsafe.Pointer {
 	p := *a0
-	if *a0 != nil && (*a2 != *(*uint32)(unsafe.Add(p, 36)) || *a1 != *(*uint32)(unsafe.Add(p, 280))) {
-		p = nil
-		*a0 = nil
+	if p != nil {
+		h := (*drawableAudioHandle)(p)
+		if *a2 != h.Field36 || *a1 != h.Field280 {
+			p = nil
+			*a0 = nil
+		}
 	}
 	return p
 }

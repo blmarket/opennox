@@ -20,23 +20,26 @@ func sub_4BD280(a1, a2 C.int) *C.uint32_t {
 	// Allocates (zeroed) a free list of a1 entries of a2+4 bytes after its head (of 4 bytes): the
 	// head and each entry point to the next entry (at their first 4 bytes), the last to none. Of
 	// none if the allocation fails (of the size of 32 bits).
-	v2 := a2 + 4
-	result := C.calloc(1, C.size_t(uint32(a1*(a2+4)+4)))
+	v2 := int(a2 + 4)
+	sz := uint32(int(a1)*v2 + 4)
+	result := C.calloc(1, C.size_t(sz))
 	if result != nil {
-		v4 := unsafe.Add(result, 4)
-		stU32(result, 0, uint32(uintptr(v4)))
+		buf := unsafe.Slice((*byte)(result), sz)
+		off := 4
+		stU32(result, 0, uint32(uintptr(unsafe.Pointer(&buf[off]))))
 		if a1 != 1 {
 			v5 := a1 - 1
 			for {
 				v5--
-				stU32(v4, 0, uint32(uintptr(unsafe.Add(v4, v2))))
-				v4 = unsafe.Add(v4, v2)
+				nextOff := off + v2
+				stU32(unsafe.Pointer(&buf[off]), 0, uint32(uintptr(unsafe.Pointer(&buf[nextOff]))))
+				off = nextOff
 				if v5 == 0 {
 					break
 				}
 			}
 		}
-		stU32(v4, 0, 0)
+		stU32(unsafe.Pointer(&buf[off]), 0, 0)
 	}
 	return (*C.uint32_t)(result)
 }
@@ -62,10 +65,10 @@ func sub_4BD840(a3 *C.nox_audio_voice_t) {
 	// its channel (at 132): at 88, and at 184 (of none).
 	p := unsafe.Pointer(a3)
 	v1 := ldPtr(p, 132)
-	v2 := unsafe.Add(p, 176)
+	v2 := unsafe.Pointer(&a3.field_176[0])
 	sub_4864A0(v2)
-	sub_486570(v2, unsafe.Add(p, 16))
-	sub_486620(unsafe.Add(p, 16))
+	sub_486570(v2, unsafe.Pointer(&a3.field_16[0]))
+	sub_486620(unsafe.Pointer(&a3.field_16[0]))
 	if ldU32(p, 112) != 0 {
 		sub_486570(v2, ldPtr(p, 112))
 		sub_486620(ldPtr(p, 112))
@@ -73,7 +76,10 @@ func sub_4BD840(a3 *C.nox_audio_voice_t) {
 	if v3 := ldPtr(p, 116); v3 != nil {
 		sub_486570(v2, v3)
 	}
-	sub_486570(v2, unsafe.Add(v1, 88))
+	sub_486570(v2, unsafe.Pointer(&(*struct {
+		_      [88]byte
+		Timers [96]byte
+	})(v1).Timers[0]))
 	if ldU32(v1, 184) != 0 {
 		sub_486570(v2, ldPtr(v1, 184))
 	}

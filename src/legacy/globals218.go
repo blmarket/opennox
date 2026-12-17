@@ -100,8 +100,10 @@ func sub_451BE0(a1 C.int) C.int {
 	// count, or the limit.
 	p := intPtr(a1)
 	v2 := ldPtr(p, 36)
+	si := (*soundInstance)(p)
+	ev := si.Event
 	v3 := ldU32(p, 188) >> 16
-	list := unsafe.Add(v2, 88)
+	list := unsafe.Pointer(&ev.List[0])
 	v4 := ldPtr(v2, 88)
 	if v4 != list {
 		for {
@@ -129,14 +131,14 @@ func sub_451BE0(a1 C.int) C.int {
 			}
 		}
 	}
-	v7 := unsafe.Add(p, 12)
+	v7 := unsafe.Pointer(&si.List[0])
 	sub_425770(v7)
 	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(v4), (*C.nox_list_item_t)(v7))
 	result := C.int(ldU32(v2, 56))
 	v9 := C.int(ldU32(v2, 52)) + 1
 	stU32(v2, 52, uint32(v9))
 	if result != 0 && v9 > result {
-		v10 := unsafe.Add(ldPtr(v2, 92), -12)
+		v10 := unsafe.Add(ldPtr(v2, 92), -12) // intrusive list container-of soundInstance.List
 		nox_common_list_remove_425920(ldPtr(v2, 92))
 		sub_4523D0(v10)
 		result = C.int(ldU32(v2, 52) - 1)
@@ -165,7 +167,7 @@ func sub_452510(a3 C.int) {
 			}
 			return
 		}
-		if uint64(nox_platform_get_ticks()) <= *(*uint64)(unsafe.Add(p, 288)) {
+		if uint64(nox_platform_get_ticks()) <= (*soundInstance)(p).Ticks {
 			return
 		}
 		stU32(p, 28, ldU32(p, 32))

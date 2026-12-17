@@ -25,12 +25,12 @@ import (
 
 // setImageAt sets the image img at the index i of the array of images p.
 func setImageAt(p unsafe.Pointer, i int, img *nox_video_bag_image_t) {
-	*(**nox_video_bag_image_t)(unsafe.Add(p, 4*i)) = img
+	unsafe.Slice((**nox_video_bag_image_t)(p), i+1)[i] = img
 }
 
 // endCStr ends the C string at p at its length n.
 func endCStr(p *C.char, n int) {
-	*(*C.char)(unsafe.Add(unsafe.Pointer(p), n)) = 0
+	unsafe.Slice(p,n+1)[n]=0
 }
 
 //export nox_parse_thing_pretty_image

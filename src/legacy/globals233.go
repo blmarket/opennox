@@ -30,7 +30,14 @@ func sub_478F10() *C.uint32_t {
 			}
 			stU32(p, 0, 0)
 			stU32(p, 4, 0)
-			clear(unsafe.Slice((*byte)(unsafe.Add(p, 8)), 0x80))
+			type slot233 struct {
+				Dr      unsafe.Pointer // 0
+				Field4  uint32         // 4
+				Data    [0x80]byte     // 8..135
+				Field34 uint32         // 136
+			}
+			sl := (*slot233)(p)
+			clear(sl.Data[:])
 			stU32(p, 136, 0)
 		}
 	}

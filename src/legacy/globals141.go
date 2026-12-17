@@ -30,7 +30,7 @@ func swapSlots(p1 unsafe.Pointer, a2 int, p2 unsafe.Pointer, a3 int) {
 // the spell v.
 func setSlotTooltip(p unsafe.Pointer, a2 int, v uint32) {
 	title := nox_xxx_spellTitle_424930(int(v))
-	nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Add(ldPtr(p, 212+4*a2), 36)), title)
+	nox_xxx_wndWddSetTooltip_46B000(&(*C.nox_window)(ldPtr(p, 212+4*a2)).draw_data, title)
 }
 
 //export nox_xxx_clientSwapQuickbarKeys_45F300
@@ -61,12 +61,13 @@ func nox_xxx_officialStringCmp_41FDE0() C.int {
 	}
 	if v0 := sub_4207E0(); v0 != 0 {
 		p := intPtr(v0)
+		pb := (*[1 << 12]C.char)(p)
 		s3, s4 := (*C.char)(intPtr(C.int(v3))), (*C.char)(intPtr(C.int(v4)))
-		C.strcpy((*C.char)(unsafe.Add(p, 228)), s3)
-		C.strcpy((*C.char)(unsafe.Add(p, 238)), s4)
+		C.strcpy(&pb[228], s3)
+		C.strcpy(&pb[238], s4)
 		sub_41FA50(s3)
-		v1 := C.strcspn((*C.char)(unsafe.Add(p, 24)), internCStr(":"))
-		if C.strncmp(internCStr("Official"), (*C.char)(unsafe.Add(p, 25+int(v1))), 8) == 0 {
+		v1 := C.strcspn(&pb[24], internCStr(":"))
+		if C.strncmp(internCStr("Official"), &pb[25+int(v1)], 8) == 0 {
 			nox_xxx_setGameFlags_40A4D0(0x1000000)
 		} else {
 			nox_common_gameFlags_unset_40A540(0x1000000)

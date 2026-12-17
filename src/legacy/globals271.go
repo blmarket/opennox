@@ -17,14 +17,16 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_mobActionRoam_5457E0
 func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 	p1 := unsafe.Pointer(a1)
+	obj1 := AsObjectP(p1)
 	u1 := C.int(uintptr(p1))
 	o1 := (*nox_object_t)(p1)
-	v2 := ldPtr(p1, 748)
+	v2 := obj1.UpdateData
 	if sub_5343C0(u1) != 0 || nox_xxx_monsterCanAttackAtWill_534390(o1) != 0 {
 		if v3 := sub_545E60(o1); v3 != 0 {
 			return C.char(int8(v3))
@@ -60,18 +62,22 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 			return C.char(int8(v3))
 		}
 	}
-	v8 := unsafe.Add(v2, 24*(int(ldI8(v2, 544))+23))
-	v22 := ldU8(v8, 12)
-	if sub_547EE0(C.int(ldU32(v8, 4)), C.uchar(v22)) == 0 {
-		stU32(v8, 4, 0)
+	ud := (*server.MonsterUpdateData)(v2)
+	action := ud.AIStackHead()
+	if action == nil {
+		return 0
 	}
-	if ldU32(v8, 4) == 0 {
-		v9 := uint32(uintptr(unsafe.Pointer(sub_518740((*C.float2)(unsafe.Add(p1, 56)), v22))))
-		stU32(v8, 4, v9)
-		if v9 == 0 && ldI8(v8, 12) == -128 {
-			stU32(v8, 4, uint32(uintptr(unsafe.Pointer(sub_50CB20(o1, (*C.float2)(unsafe.Add(p1, 56)))))))
+	v22 := byte(action.Args[2])
+	if sub_547EE0(C.int(action.Args[0]), C.uchar(v22)) == 0 {
+		action.Args[0] = uintptr(0)
+	}
+	if action.Args[0] == 0 {
+		v9 := uint32(uintptr(unsafe.Pointer(sub_518740((*C.float2)(unsafe.Pointer(&obj1.PosVec)), v22))))
+		action.Args[0] = uintptr(v9)
+		if v9 == 0 && int8(action.Args[2]) == -128 {
+			action.Args[0] = uintptr(uint32(uintptr(unsafe.Pointer(sub_50CB20(o1, (*C.float2)(unsafe.Pointer(&obj1.PosVec)))))))
 		}
-		if ldU32(v8, 4) == 0 {
+		if action.Args[0] == 0 {
 			v19 := ldI32(p1, 36)
 			v10 := nox_xxx_getUnitName_4E39D0(o1)
 			aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot find any waypoints\n"), C.uint32_t(gameFrame()), v10, C.int(v19))
@@ -84,22 +90,22 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 			}
 			return C.char(int8(v3))
 		}
-		sub_545B00(C.int(uintptr(v2)), C.int(ldU32(v8, 4)))
+		sub_545B00(C.int(uintptr(v2)), C.int(action.Args[0]))
 	}
-	v12 := ldPtr(v8, 4)
-	v13 := float64(ldF32(v12, 8) - ldF32(p1, 56))
-	v14 := float64(ldF32(v12, 12) - ldF32(p1, 60))
+	v12 := (*server.Waypoint)(unsafe.Pointer(action.Args[0]))
+	v13 := float64(v12.PosVec.X - obj1.PosVec.X)
+	v14 := float64(v12.PosVec.Y - obj1.PosVec.Y)
 	if v14*v14+v13*v13 <= 64.0 {
-		v3 := nox_xxx_monsterRoamDeadEnd_545BB0(u1, C.int(ldU32(v8, 4)))
+		v3 := nox_xxx_monsterRoamDeadEnd_545BB0(u1, C.int(action.Args[0]))
 		if v3 == 0 {
 			return C.char(int8(v3))
 		}
-		stU32(v2, 280, 0)
+		ud.Field70 = 0
 	}
-	if ldU32(v2, 8) == 0 {
-		nox_xxx_creatureSetDetailedPath_50D220(o1, (*C.float2)(unsafe.Add(ldPtr(v8, 4), 8)))
+	if ud.Field2 == 0 {
+		nox_xxx_creatureSetDetailedPath_50D220(o1, (*C.float2)(unsafe.Pointer(&(*server.Waypoint)(unsafe.Pointer(action.Args[0])).PosVec)))
 	}
-	if ldU8(v2, 284) == 2 {
+	if byte(ud.Field71) == 2 {
 		v20 := ldI32(p1, 36)
 		v15 := nox_xxx_getUnitName_4E39D0(o1)
 		aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot compute path to waypoint, choosing other\n"), C.uint32_t(gameFrame()), v15, C.int(v20))
@@ -116,7 +122,7 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 		}
 	}
 	if C.nox_xxx_creatureActuallyMove_50D3B0((*C.float)(p1)) != 0 {
-		stU32(v2, 8, 0)
+		ud.Field2 = 0
 	}
 	return nox_xxx_monsterMoveAudio_534030(u1)
 }
@@ -125,14 +131,18 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 func nox_xxx_monsterRoamDeadEnd_545BB0(a1, a2 C.int) C.int {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
-	v2 := ldPtr(p1, 748)
-	v4 := unsafe.Add(v2, 24*(int(ldI8(v2, 544))+23))
-	v3 := ldU8(v4, 12)
-	stU32(v2, 8, 0)
-	if ldU8(p2, 476) != 0 {
-		stU32(v4, 4, uint32(sub_545C60(C.int(uintptr(v2)), a2, C.uchar(v3))))
-		if ldU8(p2, 476) != 0 {
-			if v5 := ldU32(v4, 4); v5 != 0 {
+	v2 := AsObjectP(p1).UpdateData
+	ud := (*server.MonsterUpdateData)(v2)
+	action := ud.AIStackHead()
+	if action == nil {
+		return 0
+	}
+	v3 := byte(action.Args[2])
+	ud.Field2 = 0
+	if (*server.Waypoint)(p2).PointsCnt != 0 {
+		action.Args[0] = uintptr(uint32(sub_545C60(C.int(uintptr(v2)), a2, C.uchar(v3))))
+		if (*server.Waypoint)(p2).PointsCnt != 0 {
+			if v5 := action.Args[0]; v5 != 0 {
 				sub_545B00(C.int(uintptr(v2)), C.int(v5))
 				return 1
 			}
@@ -148,26 +158,21 @@ func nox_xxx_monsterRoamDeadEnd_545BB0(a1, a2 C.int) C.int {
 //export nox_xxx_monsterMainAIFn_547210
 func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
+	obj1 := AsObjectP(p1)
 	u1 := C.int(uintptr(p1))
-	v2 := ldPtr(p1, 748)
-	v3 := int32(ldI8(v2, 544))
-	v4 := unsafe.Add(v2, 8*(3*int(v3)+69))
-	v40 := v4
-	v5 := ldU32(v4, 0)
-	if (v5 == 0 || v5 == 4) && (uint8(gameFrame())+ldU8(p1, 36)-ldU8(v2, 548))&0xF != 0 {
+	v2 := obj1.UpdateData
+	ud := (*server.MonsterUpdateData)(v2)
+	stack := ud.GetAIStack()
+	if len(stack) == 0 {
 		return
 	}
-	v3--
-	if v3 >= 0 {
-		v6 := unsafe.Add(v2, 8*(3*int(v3)+69))
-		for ldU32(v6, 0) != 61 {
-			v3--
-			v6 = unsafe.Add(v6, -24)
-			if v3 < 0 {
-				break
-			}
-		}
-		if v3 >= 0 {
+	v40 := &stack[len(stack)-1]
+	v5 := v40.Action
+	if (v5 == 0 || v5 == 4) && (uint8(gameFrame())+byte(obj1.NetCode)-byte(ud.Field137))&0xf != 0 {
+		return
+	}
+	for _, prev := range stack[:len(stack)-1] {
+		if prev.Action == 61 {
 			return
 		}
 	}
@@ -180,8 +185,8 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 		nox_xxx_checkMobAction_50A0D0(a1p, 2) == 0 {
 		v7 := ldPtr(unsafe.Pointer(nox_getHostPlayerUnit()), 748)
 		v8 := ldPtr(v7, 276)
-		v9 := float64(ldI32(v8, 2284)) - float64(ldF32(p1, 56))
-		v10 := float64(ldI32(v8, 2288)) - float64(ldF32(p1, 60))
+		v9 := float64(ldI32(v8, 2284)) - float64(obj1.PosVec.X)
+		v10 := float64(ldI32(v8, 2288)) - float64(obj1.PosVec.Y)
 		if v10*v10+v9*v9 < 100.0 && nox_xxx_findObjectAtCursor_54AF40(nox_getHostPlayerUnit()) == a1p {
 			v11 := ldU32(p1, 60)
 			stU32(p1, 72, ldU32(p1, 56))
@@ -204,14 +209,14 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				stU32(act26, 4, uint32(uintptr(unsafe.Pointer(nox_getHostPlayerUnit()))))
 			}
 			if ldU32(v7, 284) == 0 && ldU32(v7, 280) == 0 && v44 != nil {
-				nox_xxx_aud_501960(ldI32(v44, 4), a1p, 0, 0)
+				nox_xxx_aud_501960(int32((*monsterSoundSet)(v44).listen_sound), a1p, 0, 0)
 			}
 			return
 		}
 	}
 	if nox_xxx_testUnitBuffs_4FF350(a1p, 3) != 0 && nox_xxx_checkMobAction_50A0D0(a1p, 36) == 0 {
 		v14 := pushAction(p1, 62, "nox_xxx_monsterMainAIFn_547210")
-		v40 = v14
+		v40 = (*server.AIStackItem)(v14)
 		if v14 != nil {
 			stU32(v14, 4, 3)
 		}
@@ -229,7 +234,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				stU32(v16, 12, 0)
 			}
 			if v44 != nil {
-				nox_xxx_aud_501960(ldI32(v44, 48), a1p, 0, 0)
+				nox_xxx_aud_501960(int32((*monsterSoundSet)(v44).flee_sound), a1p, 0, 0)
 			}
 			return
 		}
@@ -250,11 +255,11 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			nox_xxx_testUnitBuffs_4FF350(a1p, 3) == 0 && nox_xxx_mobGetMoveAttemptTime_534810(a1p) == 0 {
 			if targ := ldPtr(v2, 1196); targ != nil {
 				v20 := float64(nox_xxx_calcDistance_4E6C00(a1p, (*nox_object_t)(targ)))
-				if v20 < float64(ldF32(v2, 1356)) {
+				if v20 < float64(ud.FleeRange) {
 					if ldU8(v2, 1440)&0x20 != 0 && ldU32(v2, 1504) != 0 &&
 						nox_xxx_testUnitBuffs_4FF350(a1p, 29) == 0 && int32(gameFrame()) >= ldI32(v2, 1484) {
 						v41 := float32(v20)
-						if float64(ldF32(v2, 1356))*0.5 > float64(v41) {
+						if float64(ud.FleeRange)*0.5 > float64(v41) {
 							v43 := [3]uint32{uint32(uintptr(p1)), ldU32(p1, 56), ldU32(p1, 60)}
 							C.nox_xxx_mobCast_541300(4, (*C.uint32_t)(p1), C.int(uintptr(unsafe.Pointer(&v43[0]))))
 							next := gameFrame() + uint32(nox_common_randomInt_415FA0(int(ldU16(v2, 1480)), int(ldU16(v2, 1482))))
@@ -262,13 +267,13 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 							return
 						}
 					}
-					if nox_xxx_checkMobAction_50A0D0(a1p, 24) == 0 && ldF32(v2, 1356) != 0.0 {
+					if nox_xxx_checkMobAction_50A0D0(a1p, 24) == 0 && ud.FleeRange != 0.0 {
 						if v23 := pushAction(p1, 28, "nox_xxx_monsterMainAIFn_547210"); v23 != nil {
-							stU32(v23, 4, uint32(int32(ldI16(p1, 124))+128))
+							stU32(v23, 4, uint32(int32(int16(obj1.Direction1))+128))
 						}
 						pushAction(p1, 68, "nox_xxx_monsterMainAIFn_547210")
 						if v24 := pushAction(p1, 63, "nox_xxx_monsterMainAIFn_547210"); v24 != nil {
-							*(*float32)(unsafe.Add(v24, 4)) = float32(float64(ldF32(v2, 1356)) + 30.0)
+							(*server.AIStackItem)(v24).Args[0] = uintptr(math.Float32bits(ud.FleeRange + 30))
 						}
 						if v25 := pushAction(p1, 24, "nox_xxx_monsterMainAIFn_547210"); v25 != nil {
 							v26 := ldPtr(v2, 1196)
@@ -278,14 +283,14 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 							stU32(v25, 8, v27)
 						}
 						if nox_common_randomInt_415FA0(0, 1) != 0 && v44 != nil {
-							nox_xxx_aud_501960(ldI32(v44, 48), a1p, 0, 0)
+							nox_xxx_aud_501960(int32((*monsterSoundSet)(v44).flee_sound), a1p, 0, 0)
 						}
 						return
 					}
 				}
 			}
 		}
-		if hp := ldPtr(p1, 556); ldU16(hp, 4) != 0 && nox_xxx_monsterIsMoveing_534320(u1) != 0 &&
+		if hp := unsafe.Pointer(obj1.HealthData); ldU16(hp, 4) != 0 && nox_xxx_monsterIsMoveing_534320(u1) != 0 &&
 			nox_xxx_mobGetMoveAttemptTime_534810(a1p) == 0 && nox_xxx_checkMobAction_50A0D0(a1p, 24) == 0 &&
 			nox_xxx_checkMobAction_50A0D0(a1p, 6) == 0 && nox_xxx_checkMobAction_50A0D0(a1p, 14) == 0 {
 			v42 := float32(float64(ldU16(hp, 0)) / float64(ldU16(hp, 4)))
@@ -293,22 +298,22 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			if float64(v42) <= float64(ldF32(v2, 1336)) || v28 {
 				nox_xxx_monsterPopAttackActions_5471B0(u1)
 				pushAction(p1, 68, "nox_xxx_monsterMainAIFn_547210")
-				if (ldU8(v2, 1440)&0x80 != 0 || ldU8(p1, 12)&0x80 != 0) && nox_common_gameFlags_check_40A5C0(2048) {
+				if (ldU8(v2, 1440)&0x80 != 0 || byte(obj1.ObjSubClass)&0x80 != 0) && nox_common_gameFlags_check_40A5C0(2048) {
 					pushAction(p1, 14, "nox_xxx_monsterMainAIFn_547210")
 				} else {
 					pushAction(p1, 6, "nox_xxx_monsterMainAIFn_547210")
 				}
 				if v44 != nil {
-					nox_xxx_aud_501960(ldI32(v44, 52), a1p, 0, 0)
+					nox_xxx_aud_501960(int32((*monsterSoundSet)(v44).retreat_sound), a1p, 0, 0)
 				}
-				nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v2, 1256), nil, p1, 4)
+				nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&ud.ScriptRetreat), nil, p1, 4)
 				return
 			}
 		}
 		v30 := v40
-		if ldU8(p1, 12)&0x10 != 0 && ldU32(v2, 2056)&0x400 != 0 {
-			if ldU32(v40, 0) != 16 && ldU32(v40, 0) != 17 && nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
-				if ldU32(v40, 0) != 1 && ldU32(v40, 0) != 23 {
+		if byte(obj1.ObjSubClass)&0x10 != 0 && ldU32(v2, 2056)&0x400 != 0 {
+			if v40.Action != 16 && v40.Action != 17 && nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
+				if v40.Action != 1 && v40.Action != 23 {
 					nox_xxx_monsterPopAttackActions_5471B0(u1)
 					if act := pushAction(p1, 1, "nox_xxx_monsterMainAIFn_547210"); act != nil {
 						stU32(act, 4, gameFrame()+gameFPS())
@@ -317,7 +322,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				return
 			}
 		}
-		if nox_xxx_monsterHasShield_5342C0(u1) != 0 && ldU32(v30, 0) != 16 && ldU32(v30, 0) != 17 &&
+		if nox_xxx_monsterHasShield_5342C0(u1) != 0 && v30.Action != 16 && v30.Action != 17 &&
 			nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
 			if nox_xxx_checkMobAction_50A0D0(a1p, 21) == 0 {
 				nox_xxx_monsterPopAttackActions_5471B0(u1)
@@ -334,10 +339,10 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				return
 			}
 		}
-		v31 := ldU32(v30, 0)
+		v31 := v30.Action
 		if v31 == 7 || v31 == 37 || v31 == 8 || v31 == 10 || v31 == 24 {
-			v32 := float64(ldF32(v2, 500) - ldF32(p1, 56))
-			v33 := float64(ldF32(v2, 504) - ldF32(p1, 60))
+			v32 := float64(ldF32(v2, 500) - obj1.PosVec.X)
+			v33 := float64(ldF32(v2, 504) - obj1.PosVec.Y)
 			if v33*v33+v32*v32 > 225.0 {
 				stU32(v2, 496, gameFrame())
 				stU32(v2, 500, ldU32(p1, 56))
@@ -389,11 +394,12 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 //export sub_547F20
 func sub_547F20(a1 C.int, a2 *C.float) C.int {
 	p1 := intPtr(a1)
-	v2 := ldPtr(p1, 748)
-	v3 := sub_50CB20((*nox_object_t)(p1), (*C.float2)(unsafe.Add(p1, 56)))
+	obj1 := AsObjectP(p1)
+	v2 := obj1.UpdateData
+	v3 := sub_50CB20((*nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
 	v4 := sub_50CB20((*nox_object_t)(p1), (*C.float2)(unsafe.Pointer(a2)))
 	if v3 != nil && v4 != nil && v3 != v4 {
-		return C.nox_xxx_BuildWaypointPath_547F70((*C.uint32_t)(unsafe.Pointer(v3)), C.int(uintptr(unsafe.Pointer(v4))), (*C.uint32_t)(unsafe.Add(v2, 300)), 16)
+		return C.nox_xxx_BuildWaypointPath_547F70((*C.uint32_t)(unsafe.Pointer(v3)), C.int(uintptr(unsafe.Pointer(v4))), (*C.uint32_t)(unsafe.Pointer(&(*server.MonsterUpdateData)(v2).Field75)), 16)
 	}
 	return 0
 }
@@ -423,16 +429,18 @@ func sub_548100(a1 *C.int2, a2 C.int) {
 //export sub_5494C0
 func sub_5494C0(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
+	obj1 := AsObjectP(p1)
 	p2 := intPtr(a2)
+	obj2 := AsObjectP(p2)
 	if p2 != p1 && (uint8(int32(ldF32(p1, 16)))&0x11 == 0 || uint8(int32(ldF32(p1, 8)))&6 != 0) {
-		if uint8(int32(ldF32(p1, 8)))&6 != 0 || (ldPtr(p1, 556) != nil && ldU16(ldPtr(p1, 556), 4) != 0) {
+		if uint8(int32(ldF32(p1, 8)))&6 != 0 || (unsafe.Pointer(obj1.HealthData) != nil && ldU16(unsafe.Pointer(obj1.HealthData), 4) != 0) {
 			if nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p2), (*nox_object_t)(p1)) != 0 || memmap.Uint32(0x5D4594, 2491568) != 0 {
-				v4 := float64(ldF32(p1, 56) - ldF32(p2, 56))
-				v7 := ldF32(p1, 60) - ldF32(p2, 60)
-				v5 := memmap.PtrOff(0x587000, 194136+8*uintptr(int32(ldI16(p2, 124))))
+				v4 := float64(obj1.PosVec.X - obj2.PosVec.X)
+				v7 := obj1.PosVec.Y - obj2.PosVec.Y
+				v5 := memmap.PtrOff(0x587000, 194136+8*uintptr(int32(int16(obj2.Direction1))))
 				v8 := float32(math.Sqrt(float64(v7*v7)+v4*v4) + 0.001)
 				if float64(v7/v8*ldF32(v5, 4))+v4/float64(v8)*float64(ldF32(v5, 0)) > 0.5 {
-					v6 := float64(v8 - (ldF32(p1, 176) + ldF32(p2, 176)))
+					v6 := float64(v8 - (obj1.Shape.Circle.R + obj2.Shape.Circle.R))
 					if v6 < float64(*memmap.PtrFloat32(0x5D4594, 2491572)) {
 						*memmap.PtrFloat32(0x5D4594, 2491572) = float32(v6)
 						*memmap.PtrUint32(0x5D4594, 2491564) = uint32(uintptr(p1))
@@ -445,161 +453,166 @@ func sub_5494C0(a1 *C.float, a2 C.int) {
 
 //export sub_54B2D0
 func sub_54B2D0(a1 *C.int, a2 C.int, a3 *C.uint32_t) C.int {
-	p1 := unsafe.Pointer(a1)
+	prefab := (*C.nox_mapgen_prefab_t)(unsafe.Pointer(a1))
+	if a2 < 0 || int(a2) >= len(prefab.exits) {
+		return 0
+	}
+	exit := &prefab.exits[a2]
+	room := (*C.nox_mapgen_room_t)(unsafe.Pointer(a3))
 	p3 := unsafe.Pointer(a3)
-	v3 := ldI32(p1, 4*(4*int(a2)+22))
+	v3 := int32(exit.cnt)
 	var a4 C.int2
 	switch a2 {
 	case 0:
-		v6 := ldI32(p3, 12) - v3
-		a4.field_0 = C.int(ldI32(p3, 4) + ldI32(p3, 12)/2)
-		a4.field_4 = C.int(ldI32(p3, 16) + ldI32(p3, 8) - 1)
+		v6 := int32(room.width) - v3
+		a4.field_0 = C.int(int32(room.grid_pos.field_0) + int32(room.width)/2)
+		a4.field_4 = C.int(int32(room.height) + int32(room.grid_pos.field_4) - 1)
 		if v6 >= 0 {
 			for a2a := int32(0); a2a <= v6; a2a++ {
-				if sub_54B810(C.int(ldI32(p1, 148)), C.int(uintptr(p3)), (*C.int)(unsafe.Add(p1, 80)), &a4, C.int(ldI32(p1, 88))) != 0 {
+				if sub_54B810(C.int(uintptr(unsafe.Pointer(prefab.room))), C.int(uintptr(p3)), (*C.int)(unsafe.Pointer(exit)), &a4, C.int(int32(exit.cnt))) != 0 {
 					return 1
 				}
-				v7 := ldI32(p3, 4)
+				v7 := int32(room.grid_pos.field_0)
 				a4.field_0++
 				if int32(a4.field_0) > v7+v6 {
 					a4.field_0 = C.int(v7)
 				}
 			}
 		}
-		v8 := ldI32(p3, 16)
+		v8 := int32(room.height)
 		v35 := v8 - v3
-		a4.field_4 = C.int(ldI32(p3, 8) + v8/2)
+		a4.field_4 = C.int(int32(room.grid_pos.field_4) + v8/2)
 		if v35 < 0 {
 			return 0
 		}
 		for a2b := int32(0); a2b <= v35; a2b++ {
-			a4.field_0 = C.int(ldI32(p3, 4))
-			if sub_54BD90(C.int(ldI32(p1, 148)), C.int(uintptr(p3)), (*C.int)(unsafe.Add(p1, 80)), &a4.field_0, C.int(ldI32(p1, 88))) != 0 {
+			a4.field_0 = C.int(int32(room.grid_pos.field_0))
+			if sub_54BD90(C.int(uintptr(unsafe.Pointer(prefab.room))), C.int(uintptr(p3)), (*C.int)(unsafe.Pointer(exit)), &a4.field_0, C.int(int32(exit.cnt))) != 0 {
 				return 1
 			}
-			v32 := C.int(ldI32(p1, 88))
-			a4.field_0 = C.int(int32(a4.field_0) + ldI32(p3, 12) - 1)
-			if sub_54BD90(C.int(ldI32(p1, 148)), C.int(uintptr(p3)), (*C.int)(unsafe.Add(p1, 80)), &a4.field_0, v32) != 0 {
+			v32 := C.int(int32(exit.cnt))
+			a4.field_0 = C.int(int32(a4.field_0) + int32(room.width) - 1)
+			if sub_54BD90(C.int(uintptr(unsafe.Pointer(prefab.room))), C.int(uintptr(p3)), (*C.int)(unsafe.Pointer(exit)), &a4.field_0, v32) != 0 {
 				return 1
 			}
 			a4.field_4++
-			if int32(a4.field_4) > ldI32(p3, 8)+v35 {
-				a4.field_4 = C.int(ldI32(p3, 8))
+			if int32(a4.field_4) > int32(room.grid_pos.field_4)+v35 {
+				a4.field_4 = C.int(int32(room.grid_pos.field_4))
 			}
 		}
 		return 0
 	case 1:
-		v12 := ldI32(p3, 12) - v3
-		a4.field_0 = C.int(ldI32(p3, 4) + ldI32(p3, 12)/2)
-		a4.field_4 = C.int(ldI32(p3, 8))
+		v12 := int32(room.width) - v3
+		a4.field_0 = C.int(int32(room.grid_pos.field_0) + int32(room.width)/2)
+		a4.field_4 = C.int(int32(room.grid_pos.field_4))
 		if v12 >= 0 {
 			for a2c := int32(0); a2c <= v12; a2c++ {
-				if sub_54B810(C.int(uintptr(p3)), C.int(ldI32(p1, 148)), &a4.field_0, (*C.int2)(unsafe.Add(p1, 96)), C.int(ldI32(p1, 104))) != 0 {
+				if sub_54B810(C.int(uintptr(p3)), C.int(uintptr(unsafe.Pointer(prefab.room))), &a4.field_0, (*C.int2)(unsafe.Pointer(exit)), C.int(int32(exit.cnt))) != 0 {
 					return 1
 				}
-				v13 := ldI32(p3, 4)
+				v13 := int32(room.grid_pos.field_0)
 				a4.field_0++
 				if int32(a4.field_0) > v13+v12 {
 					a4.field_0 = C.int(v13)
 				}
 			}
 		}
-		v14 := ldI32(p3, 16)
+		v14 := int32(room.height)
 		v36 := v14 - v3
-		a4.field_4 = C.int(ldI32(p3, 8) + v14/2)
+		a4.field_4 = C.int(int32(room.grid_pos.field_4) + v14/2)
 		if v36 < 0 {
 			return 0
 		}
 		for a2d := int32(0); a2d <= v36; a2d++ {
-			a4.field_0 = C.int(ldI32(p3, 4))
-			if sub_54BF20(C.int(ldI32(p1, 148)), C.int(uintptr(p3)), (*C.int)(unsafe.Add(p1, 96)), &a4.field_0, C.int(ldI32(p1, 104))) != 0 {
+			a4.field_0 = C.int(int32(room.grid_pos.field_0))
+			if sub_54BF20(C.int(uintptr(unsafe.Pointer(prefab.room))), C.int(uintptr(p3)), (*C.int)(unsafe.Pointer(exit)), &a4.field_0, C.int(int32(exit.cnt))) != 0 {
 				return 1
 			}
-			v33 := C.int(ldI32(p1, 104))
-			a4.field_0 = C.int(int32(a4.field_0) + ldI32(p3, 12) - 1)
-			if sub_54BF20(C.int(ldI32(p1, 148)), C.int(uintptr(p3)), (*C.int)(unsafe.Add(p1, 96)), &a4.field_0, v33) != 0 {
+			v33 := C.int(int32(exit.cnt))
+			a4.field_0 = C.int(int32(a4.field_0) + int32(room.width) - 1)
+			if sub_54BF20(C.int(uintptr(unsafe.Pointer(prefab.room))), C.int(uintptr(p3)), (*C.int)(unsafe.Pointer(exit)), &a4.field_0, v33) != 0 {
 				return 1
 			}
 			a4.field_4++
-			if int32(a4.field_4) > ldI32(p3, 8)+v36 {
-				a4.field_4 = C.int(ldI32(p3, 8))
+			if int32(a4.field_4) > int32(room.grid_pos.field_4)+v36 {
+				a4.field_4 = C.int(int32(room.grid_pos.field_4))
 			}
 		}
 		return 0
 	case 2:
-		v18 := ldI32(p3, 12) - v3
-		a4.field_0 = C.int(ldI32(p3, 4))
-		a4.field_4 = C.int(ldI32(p3, 8) + ldI32(p3, 16)/2)
+		v18 := int32(room.width) - v3
+		a4.field_0 = C.int(int32(room.grid_pos.field_0))
+		a4.field_4 = C.int(int32(room.grid_pos.field_4) + int32(room.height)/2)
 		if v18 >= 0 {
 			for a2e := int32(0); a2e <= v18; a2e++ {
-				if sub_54BB20(C.int(ldI32(p1, 148)), C.int(uintptr(p3)), (*C.int)(unsafe.Add(p1, 112)), (*C.uint32_t)(unsafe.Pointer(&a4)), C.int(ldI32(p1, 120))) != 0 {
+				if sub_54BB20(C.int(uintptr(unsafe.Pointer(prefab.room))), C.int(uintptr(p3)), (*C.int)(unsafe.Pointer(exit)), (*C.uint32_t)(unsafe.Pointer(&a4)), C.int(int32(exit.cnt))) != 0 {
 					return 1
 				}
-				v19 := ldI32(p3, 8)
+				v19 := int32(room.grid_pos.field_4)
 				a4.field_4++
 				if int32(a4.field_4) > v19+v18 {
 					a4.field_4 = C.int(v19)
 				}
 			}
 		}
-		v20 := ldI32(p3, 12)
+		v20 := int32(room.width)
 		v37 := v20 - v3
-		a4.field_0 = C.int(ldI32(p3, 4) + v20/2)
+		a4.field_0 = C.int(int32(room.grid_pos.field_0) + v20/2)
 		if v37 < 0 {
 			return 0
 		}
 		for a2f := int32(0); a2f <= v37; a2f++ {
-			a4.field_4 = C.int(ldI32(p3, 8))
-			if sub_54BD90(C.int(uintptr(p3)), C.int(ldI32(p1, 148)), &a4.field_0, (*C.int)(unsafe.Add(p1, 112)), C.int(ldI32(p1, 120))) != 0 {
+			a4.field_4 = C.int(int32(room.grid_pos.field_4))
+			if sub_54BD90(C.int(uintptr(p3)), C.int(uintptr(unsafe.Pointer(prefab.room))), &a4.field_0, (*C.int)(unsafe.Pointer(exit)), C.int(int32(exit.cnt))) != 0 {
 				return 1
 			}
-			v22 := C.int(ldI32(p1, 120))
-			a4.field_4 = C.int(int32(a4.field_4) + ldI32(p3, 16) - 1)
-			if sub_54BF20(C.int(uintptr(p3)), C.int(ldI32(p1, 148)), &a4.field_0, (*C.int)(unsafe.Add(p1, 112)), v22) != 0 {
+			v22 := C.int(int32(exit.cnt))
+			a4.field_4 = C.int(int32(a4.field_4) + int32(room.height) - 1)
+			if sub_54BF20(C.int(uintptr(p3)), C.int(uintptr(unsafe.Pointer(prefab.room))), &a4.field_0, (*C.int)(unsafe.Pointer(exit)), v22) != 0 {
 				return 1
 			}
 			a4.field_0++
-			if int32(a4.field_0) > ldI32(p3, 4)+v37 {
-				a4.field_0 = C.int(ldI32(p3, 4))
+			if int32(a4.field_0) > int32(room.grid_pos.field_0)+v37 {
+				a4.field_0 = C.int(int32(room.grid_pos.field_0))
 			}
 		}
 		return 0
 	case 3:
-		v24 := ldI32(p3, 12)
-		a4.field_0 = C.int(ldI32(p3, 4) + v24 - 1)
+		v24 := int32(room.width)
+		a4.field_0 = C.int(int32(room.grid_pos.field_0) + v24 - 1)
 		v27 := v24 - v3
-		a4.field_4 = C.int(ldI32(p3, 8) + ldI32(p3, 16)/2)
+		a4.field_4 = C.int(int32(room.grid_pos.field_4) + int32(room.height)/2)
 		if v27 >= 0 {
 			for a2g := int32(0); a2g <= v27; a2g++ {
-				if sub_54BB20(C.int(uintptr(p3)), C.int(ldI32(p1, 148)), &a4.field_0, (*C.uint32_t)(unsafe.Add(p1, 128)), C.int(ldI32(p1, 136))) != 0 {
+				if sub_54BB20(C.int(uintptr(p3)), C.int(uintptr(unsafe.Pointer(prefab.room))), &a4.field_0, (*C.uint32_t)(unsafe.Pointer(exit)), C.int(int32(exit.cnt))) != 0 {
 					return 1
 				}
-				v28 := ldI32(p3, 8)
+				v28 := int32(room.grid_pos.field_4)
 				a4.field_4++
 				if int32(a4.field_4) > v28+v27 {
 					a4.field_4 = C.int(v28)
 				}
 			}
 		}
-		v29 := ldI32(p3, 12)
+		v29 := int32(room.width)
 		v38 := v29 - v3
-		a4.field_0 = C.int(ldI32(p3, 4) + v29/2)
+		a4.field_0 = C.int(int32(room.grid_pos.field_0) + v29/2)
 		if v38 < 0 {
 			return 0
 		}
 		for a2h := int32(0); a2h <= v38; a2h++ {
-			a4.field_4 = C.int(ldI32(p3, 8))
-			if sub_54BD90(C.int(uintptr(p3)), C.int(ldI32(p1, 148)), &a4.field_0, (*C.int)(unsafe.Add(p1, 128)), C.int(ldI32(p1, 136))) != 0 {
+			a4.field_4 = C.int(int32(room.grid_pos.field_4))
+			if sub_54BD90(C.int(uintptr(p3)), C.int(uintptr(unsafe.Pointer(prefab.room))), &a4.field_0, (*C.int)(unsafe.Pointer(exit)), C.int(int32(exit.cnt))) != 0 {
 				return 1
 			}
-			v31 := C.int(ldI32(p1, 136))
-			a4.field_4 = C.int(int32(a4.field_4) + ldI32(p3, 16) - 1)
-			if sub_54BF20(C.int(uintptr(p3)), C.int(ldI32(p1, 148)), &a4.field_0, (*C.int)(unsafe.Add(p1, 128)), v31) != 0 {
+			v31 := C.int(int32(exit.cnt))
+			a4.field_4 = C.int(int32(a4.field_4) + int32(room.height) - 1)
+			if sub_54BF20(C.int(uintptr(p3)), C.int(uintptr(unsafe.Pointer(prefab.room))), &a4.field_0, (*C.int)(unsafe.Pointer(exit)), v31) != 0 {
 				return 1
 			}
 			a4.field_0++
-			if int32(a4.field_0) > ldI32(p3, 4)+v38 {
-				a4.field_0 = C.int(ldI32(p3, 4))
+			if int32(a4.field_0) > int32(room.grid_pos.field_0)+v38 {
+				a4.field_0 = C.int(int32(room.grid_pos.field_0))
 			}
 		}
 		return 0
@@ -877,14 +890,15 @@ func nox_xxx_createWeapon_54C710(a1 C.int) C.int {
 func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
+	obj2 := AsObjectP(p2)
 	var v3 unsafe.Pointer
 	var v4, v8 *nox_team_t
-	v9 := ldPtr(p1, 748)
+	v9 := AsObjectP(p1).UpdateData
 	if nox_xxx_servObjectHasTeam_419130(a1+48) != 0 {
 		v8 = nox_xxx_getTeamByID_418AB0(int(ldU8(p1, 52)))
 	}
 	if p2 != nil {
-		v3 = ldPtr(p2, 748)
+		v3 = obj2.UpdateData
 		if nox_xxx_servObjectHasTeam_419130(a2+48) != 0 {
 			v4 = nox_xxx_getTeamByID_418AB0(int(ldU8(p2, 52)))
 		}
@@ -903,7 +917,7 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 		return
 	}
 	if p2 != nil {
-		if ldU8(p2, 8)&4 != 0 {
+		if byte(obj2.ObjClass)&4 != 0 {
 			if v4 != nil {
 				if v4 == v8 {
 					nox_xxx_playerSubLessons_4D8EC0(a2, 1)

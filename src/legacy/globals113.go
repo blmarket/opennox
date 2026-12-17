@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the deaths of monsters (of their sounds, script callbacks and the callbacks of their
@@ -20,9 +21,9 @@ func nox_xxx_mobGenericDeath_544C40(a1 C.int) C.int {
 	obj := (*nox_object_t)(p)
 	ud := ldPtr(p, 748)
 	if set := nox_xxx_monsterGetSoundSet_424300(obj); set != nil {
-		nox_xxx_aud_501960(int32(ldU32(set, 60)), obj, 0, 0)
+		nox_xxx_aud_501960(int32((*monsterSoundSet)(set).die_sound), obj, 0, 0)
 	}
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(ud, 1264), nil, p, 7)
+	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(ud).ScriptDeath), nil, p, 7)
 	if fn := ldPtr(ldPtr(ud, 484), 228); fn != nil {
 		return C.int(ccall.CallIntInt(fn, int(a1)))
 	}

@@ -4,6 +4,8 @@ import "C"
 import (
 	"encoding/binary"
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the collides of monsters and their generators (of their script callbacks), and the
@@ -14,7 +16,7 @@ import (
 func nox_xxx_collideMonsterEventProc_4E83B0(a1, a2 C.int) *C.uchar {
 	// Calls the script callback of the collides (at 1272 of its data) of the monster a1, by a2.
 	ud := ldPtr(intPtr(a1), 748)
-	return (*C.uchar)(nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(ud, 1272), intPtr(a2), intPtr(a1), 22))
+	return (*C.uchar)(nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(ud).ScriptCollision), intPtr(a2), intPtr(a1), 22))
 }
 
 //export nox_xxx_collideMonsterGen_4EBE10
@@ -25,7 +27,10 @@ func nox_xxx_collideMonsterGen_4EBE10(a1, a2 C.int) {
 		return
 	}
 	ud := ldPtr(intPtr(a1), 748)
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(ud, 72), intPtr(a2), intPtr(a1), 19)
+	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*struct {
+		_      [72]byte
+		Script server.ScriptCallback
+	})(ud).Script), intPtr(a2), intPtr(a1), 19)
 }
 
 //export nox_xxx_netSendPlayerRespawn_4EFC30

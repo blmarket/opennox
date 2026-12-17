@@ -127,7 +127,11 @@ func sub_41F790(a1 *C.char) *C.uint32_t {
 		return nil
 	}
 	for v := intPtr(C.int(C.dword_5d4594_531648)); v != nil; v = ldPtr(v, 20) {
-		if cstrEq(unsafe.Add(ldPtr(v, 0), 36), unsafe.Pointer(a1)) {
+		name := &(*struct {
+			_    [36]byte
+			Name [1]byte
+		})(ldPtr(v, 0)).Name[0]
+		if cstrEq(unsafe.Pointer(name), unsafe.Pointer(a1)) {
 			return (*C.uint32_t)(v)
 		}
 	}
@@ -157,13 +161,13 @@ func nox_xxx_polygon_420CA0() *C.char {
 		return nil
 	}
 	v := uint32(1)
-	for i := memmap.PtrOff(0x5D4594, 535872); ldU32(i, 0) == 0; i = unsafe.Add(i, 16) {
+	for polygonVertices()[v].Active == 0 {
 		v++
 		if v >= n {
 			return nil
 		}
 	}
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(535844+16*v)))
+	return (*C.char)(unsafe.Pointer(&polygonVertices()[v]))
 }
 
 //export nox_xxx_polygon_420CD0
@@ -174,13 +178,13 @@ func nox_xxx_polygon_420CD0(a1 *C.uint32_t) *C.char {
 	if v >= n {
 		return nil
 	}
-	for i := memmap.PtrOff(0x5D4594, uintptr(535856+16*v)); ldU32(i, 0) == 0; i = unsafe.Add(i, 16) {
+	for polygonVertices()[v].Active == 0 {
 		v++
 		if v >= n {
 			return nil
 		}
 	}
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(535844+16*v)))
+	return (*C.char)(unsafe.Pointer(&polygonVertices()[v]))
 }
 
 //export sub_420D10
@@ -189,7 +193,7 @@ func sub_420D10() C.int {
 	n := uint32(C.nox_xxx_polygonNextAngle_587000_60356)
 	if n > 1 {
 		res := uint32(1)
-		for i := memmap.PtrOff(0x5D4594, 535872); ldU32(i, 0) != 0; i = unsafe.Add(i, 16) {
+		for polygonVertices()[res].Active != 0 {
 			res++
 			if res >= n {
 				break
@@ -206,34 +210,28 @@ func sub_420D10() C.int {
 //export sub_421010
 func sub_421010() *C.char {
 	// Frees all the slots of angles.
-	p := memmap.PtrOff(0x5D4594, 535872)
-	end := memmap.PtrOff(0x5D4594, 552240)
-	for {
-		stU32(p, 0, 0)
-		p = unsafe.Add(p, 16)
-		if int32(uintptr(p)) >= int32(uintptr(end)) {
-			break
-		}
+	vertices := polygonVertices()
+	for i := 1; i < len(vertices); i++ {
+		vertices[i].Active = 0
 	}
 	C.nox_xxx_polygonNextAngle_587000_60356 = 1
-	return (*C.char)(p)
+	return (*C.char)(memmap.PtrOff(0x5D4594, 552240))
 }
 
 //export sub_421040
 func sub_421040(a1 C.int) {
 	// Changes the point indexes of the polygon from the ones of the map file to the ones of the
 	// remaps (of the list at dword_5d4594_588068).
-	p := intPtr(a1)
+	ids := (*mapPolygon)(intPtr(a1)).indices()
 	remaps := (*C.nox_polygon_point_remap_t)(intPtr(C.int(C.dword_5d4594_588068)))
-	for i := 0; i < int(ldU16(p, 128)); i++ {
+	for i, ind := range ids {
 		if remaps == nil {
 			continue
 		}
-		pt := unsafe.Add(ldPtr(p, 108), 4*i)
-		ind := ldU32(pt, 0)
+
 		for r := remaps; r != nil; r = r.next {
 			if uint32(r.file_ind) == ind {
-				stU32(pt, 0, uint32(r.ind))
+				ids[i] = uint32(r.ind)
 				remaps = (*C.nox_polygon_point_remap_t)(intPtr(C.int(C.dword_5d4594_588068)))
 				break
 			}
@@ -249,30 +247,30 @@ func nox_xxx_polygonGetNext_4210A0() *C.char {
 		return nil
 	}
 	v := uint32(1)
-	for i := memmap.PtrOff(0x5D4594, 552452); ldU32(i, 0) == 0; i = unsafe.Add(i, 140) {
+	for mapPolygons()[v].Active == 0 {
 		v++
 		if v >= n {
 			return nil
 		}
 	}
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(552228+140*v)))
+	return (*C.char)(unsafe.Pointer(&mapPolygons()[v]))
 }
 
 //export sub_4210E0
 func sub_4210E0(a1 C.int) *C.char {
 	// The next used slot of polygons after the polygon a1 (with its index at 80).
 	n := uint32(C.nox_xxx_polygonNextIdx_587000_60352)
-	v := ldU32(intPtr(a1), 80) + 1
+	v := (*mapPolygon)(intPtr(a1)).ID + 1
 	if v >= n {
 		return nil
 	}
-	for i := memmap.PtrOff(0x5D4594, uintptr(552312+140*v)); ldU32(i, 0) == 0; i = unsafe.Add(i, 140) {
+	for mapPolygons()[v].Active == 0 {
 		v++
 		if v >= n {
 			return nil
 		}
 	}
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(552228+140*v)))
+	return (*C.char)(unsafe.Pointer(&mapPolygons()[v]))
 }
 
 //export sub_421130
@@ -281,7 +279,7 @@ func sub_421130() C.int {
 	n := uint32(C.nox_xxx_polygonNextIdx_587000_60352)
 	if n > 1 {
 		res := uint32(1)
-		for i := memmap.PtrOff(0x5D4594, 552452); ldU32(i, 0) != 0; i = unsafe.Add(i, 140) {
+		for mapPolygons()[res].Active != 0 {
 			res++
 			if res >= n {
 				break

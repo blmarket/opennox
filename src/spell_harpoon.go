@@ -99,7 +99,11 @@ func (a *abilityHarpoon) createBolt(u *server.Object) {
 		return
 	}
 	r := u.Shape.Circle.R + 1.0
-	*(**server.Object)(unsafe.Add(bolt.CollideData, 4)) = u
+	type harpoonBoltCollideData struct {
+		Field0 uint32
+		Owner  *server.Object
+	}
+	(*harpoonBoltCollideData)(bolt.CollideData).Owner = u
 	dv := u.Direction1.Vec()
 	hpos := u.Pos().Add(dv.Mul(r))
 	a.s.CreateObjectAt(bolt, u, hpos)

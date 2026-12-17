@@ -137,9 +137,10 @@ func sub_520EA0(a1 C.int) C.int {
 			return 0
 		}
 	}
+	rows := unsafe.Slice((**C.nox_mapgen_gridCell_t)(grid), int(size))
 	for y := int32(0); y < size; y++ {
 		for x := int32(0); x < size; x++ {
-			c := (*C.nox_mapgen_gridCell_t)(unsafe.Add(ldPtr(grid, 4*int(x)), int(y)*C.sizeof_nox_mapgen_gridCell_t))
+			c := &unsafe.Slice(rows[x], int(size))[y]
 			c.x = C.int(uint32(x) - uint32(C.dword_5d4594_2487536))
 			c.y = C.int(uint32(y) - uint32(C.dword_5d4594_2487536))
 			c.room = nil
@@ -209,6 +210,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 		return (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
 	}
 	v3 := uint32(C.strlen(buf)) + 1
+	bufS := unsafe.Slice(buf, int(v3))
 	var res unsafe.Pointer
 	switch {
 	case C.GoString(buf) == "*:*":
@@ -217,7 +219,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 			sub_500790(unsafe.Pointer(q))
 			q = next
 		}
-	case unsafe.Pointer(star) == unsafe.Add(unsafe.Pointer(buf), int(v3)-2):
+	case star == &bufS[int(v3)-2]:
 		for q := head(); q != nil; {
 			next := q.next
 			r := C.nox_strnicmp(&q.name[0], buf, C.int(v3-2))
@@ -231,7 +233,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 		for q := head(); q != nil; {
 			next := q.next
 			res = nil
-			if s := C.strstr(&q.name[0], (*C.char)(unsafe.Add(unsafe.Pointer(buf), 1))); s != nil {
+			if s := C.strstr(&q.name[0], &bufS[1]); s != nil {
 				if v3-2 == uint32(C.strlen(s)) {
 					sub_500790(unsafe.Pointer(q))
 				}
@@ -240,7 +242,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 		}
 	default:
 		colon := C.strchr(buf, 58)
-		rest := (*C.char)(unsafe.Add(unsafe.Pointer(colon), 2))
+		rest := &unsafe.Slice(colon, 3)[2]
 		v13 := uint32(C.strlen(rest)) + 1
 		v14 := int(uintptr(unsafe.Pointer(colon)) - uintptr(unsafe.Pointer(buf)))
 		for q := head(); q != nil; {
@@ -248,7 +250,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 			r := C.nox_strnicmp(&q.name[0], buf, C.int(v14+1))
 			res = intPtr(r)
 			if r == 0 {
-				s := C.strstr((*C.char)(unsafe.Add(unsafe.Pointer(&q.name[0]), v14+2)), rest)
+				s := C.strstr(&q.name[v14+2], rest)
 				res = unsafe.Pointer(s)
 				if s != nil {
 					v16 := uint32(C.strlen(s)) + 1

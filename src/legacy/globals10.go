@@ -28,7 +28,7 @@ import (
 
 // invCell is the cell i of the inventory grid, by pointer: the C code reads a cell past it.
 func invCell(i int) unsafe.Pointer {
-	return unsafe.Add(unsafe.Pointer(&C.nox_client_inventory_grid_1050020[0]), 148*i)
+	return unsafe.Pointer(&(*[1 << 20][148]byte)(unsafe.Pointer(&C.nox_client_inventory_grid_1050020[0]))[i])
 }
 
 //export sub_461360
@@ -87,13 +87,13 @@ func sub_4619F0() *C.char {
 	// Clears the field 136 of the cells with items.
 	var res unsafe.Pointer
 	for row := 0; row < C.NOX_INVENTORY_ROW_COUNT; row++ {
-		res = unsafe.Add(invCell(row), 140)
 		for col := 0; col < 4; col++ {
-			if ldU8(res, 0) > 0 {
-				stU32(res, -4, 0)
+			cell := invCell(row + C.NOX_INVENTORY_ROW_COUNT*col)
+			if ldU8(cell, 140) > 0 {
+				stU32(cell, 136, 0)
 			}
-			res = unsafe.Add(res, C.NOX_INVENTORY_ROW_COUNT*148)
 		}
+		res = unsafe.Pointer(&(*[148]byte)(invCell(row + 4*C.NOX_INVENTORY_ROW_COUNT))[140])
 	}
 	return (*C.char)(res)
 }
@@ -121,7 +121,8 @@ func sub_461EF0(a1 C.int) *C.char {
 //export sub_465990
 func sub_465990(a1 *C.uint32_t) C.int {
 	// The slot (of 9 rectangles at 0x587000+136192) of the inventory at the point a1.
-	pt := C.int2{field_0: C.int(*a1) - 11, field_4: C.int(*(*C.uint32_t)(unsafe.Add(unsafe.Pointer(a1), 4))) - 15}
+	in := unsafe.Slice(a1, 2)
+	pt := C.int2{field_0: C.int(in[0]) - 11, field_4: C.int(in[1]) - 15}
 	for v2 := 0; v2 < 9; v2++ {
 		if nox_xxx_pointInRect_4281F0(&pt, (*C.int4)(memmap.PtrOff(0x587000, uintptr(136192+16*v2)))) == 0 {
 			continue
@@ -246,7 +247,7 @@ func nox_xxx_scriptGetJournal_5005E0(a1 *C.char) *C.char {
 	} else {
 		C.strcpy((*C.char)(buf), (*C.char)(memmap.PtrOff(0x5D4594, 1570008)))
 		stU16(buf, int(C.strlen((*C.char)(buf))), memmap.Uint16(0x587000, 217952))
-		C.strcpy((*C.char)(unsafe.Add(buf, int(C.strlen((*C.char)(buf))))), a1)
+		C.strcat((*C.char)(buf), a1)
 	}
 	q := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
 	for ; q != nil; q = q.next {
@@ -278,7 +279,9 @@ func sub_51DD50(a1, a2, a3, a4 C.int) {
 	if a1 <= 0 || a1 >= 127 || a2 <= 0 || a2 >= 127 {
 		return
 	}
-	cell := unsafe.Add(unsafe.Pointer(*(**C.obj_5D4594_2650668_t)(unsafe.Add(unsafe.Pointer(C.ptr_5D4594_2650668), 4*int(a1)))), 44*int(a2))
+	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
+	row := unsafe.Slice(rows[a1], int(a2)+1)
+	cell := unsafe.Pointer(&row[a2])
 	v4 := a3
 	if !(a3&2 != 0 && uint32(a4) == ldU32(cell, 24) || v4&1 != 0 && uint32(a4) == ldU32(cell, 4)) {
 		return

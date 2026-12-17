@@ -18,7 +18,7 @@ import (
 func sub_452010() C.int {
 	// Clears the 60 lists (of 12 bytes) at 839892, and counts it (at 1045444).
 	for i := 0; i < 60; i++ {
-		nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, uintptr(839892+12*i))))
+		nox_common_list_clear_425760(&soundRanks()[i/10][i%10])
 	}
 	*memmap.PtrUint32(0x5D4594, 1045444)++
 	return C.int(memmap.Uint32(0x5D4594, 1045444))

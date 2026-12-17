@@ -170,8 +170,9 @@ func sub_4BDF90(a1 *C.int) C.int {
 	// the bytes (at 44) and the word (at 48) of the flags of the objects; then calls the function
 	// (of the table at 180016) of the current list (at 1316704), if any. Its result, or 0.
 	p := unsafe.Pointer(a1)
-	sub_453F70(unsafe.Add(p, 24))
-	sub_4535E0((*C.int)(unsafe.Add(p, 44)))
+	s := unsafe.Slice(a1, 13)
+	sub_453F70(unsafe.Pointer(&s[6]))
+	sub_4535E0(&s[11])
 	sub_4535F0(C.int(ldU32(p, 48)))
 	var result C.int
 	if fnc := *memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(C.dword_5d4594_1316704))); fnc != nil {

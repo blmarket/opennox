@@ -34,7 +34,10 @@ func sub_4BD690(a1 C.int) C.int {
 	if ldU32(p, 4) != uint32(a1) {
 		nox_common_list_remove_425920(p)
 	}
-	chunks := (*C.nox_list_item_t)(unsafe.Add(p, 32))
+	chunks := &(*struct {
+		_    [32]byte
+		List C.nox_list_item_t
+	})(p).List
 	for i := nox_common_list_getNext_425940(chunks); i != nil; i = nox_common_list_getNext_425940(chunks) {
 		nox_common_list_remove_425920(unsafe.Pointer(i))
 		sub_487D60(C.int(uintptr(unsafe.Pointer(i))))
@@ -163,11 +166,9 @@ func sub_521720(a1 *C.nox_mapgen_room_t) *C.nox_mapgen_room_t {
 //export sub_5218B0
 func sub_5218B0(a1 *C.nox_mapgen_room_t, a2 C.int) C.int {
 	// Whether one of the links a2 of the room is a room (of the kind 1).
-	p := unsafe.Pointer(a1)
-	n := int(ldU8(p, 216+int(a2)))
-	links := unsafe.Add(p, 88+32*int(a2))
+	n := int(a1.links_cnt[a2])
 	for k := 0; k < n; k++ {
-		if r := ldPtr(links, 4*k); r != nil && ldU32(r, 0) == 1 {
+		if r := a1.links[a2][k]; r != nil && r.kind == 1 {
 			return 1
 		}
 	}

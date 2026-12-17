@@ -69,7 +69,10 @@ func nox_xxx_monsterGetObjEscortName_546600(a1 C.int) C.int {
 	// The object of the name of the escort (at 1364 of the data at 748) of the monster a1: a random
 	// player unit of "**PLAYER**" (or none), the owner (at 508) of "**OWNER**", else the object of
 	// the script name. The name is cleared.
-	v1 := (*C.char)(unsafe.Add(ldPtr(intPtr(a1), 748), 1364))
+	v1 := &(*struct {
+		_    [1364]byte
+		Name [1]C.char
+	})(ldPtr(intPtr(a1), 748)).Name[0]
 	var result *nox_object_t
 	switch {
 	case C.strcmp(v1, internCStr("**PLAYER**")) == 0:

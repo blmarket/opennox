@@ -25,6 +25,7 @@ func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
 	}
 	*a2 = C.uint(size)
 	buf := C.calloc(1, C.size_t(size))
+	dst := unsafe.Slice((*byte)(buf), size)
 	stU16(buf, 0, bits.ReverseBytes16(uint16(size)))
 	stU16(buf, 2, bits.ReverseBytes16(uint16(this.id)))
 	off := 4
@@ -33,7 +34,7 @@ func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
 		stU32(buf, off, ldU32(unsafe.Pointer(f), 0))
 		stU32(buf, off+4, ldU32(unsafe.Pointer(f), 4))
 		n := int(bits.ReverseBytes16(uint16(f.size)))
-		copy(unsafe.Slice((*byte)(unsafe.Add(buf, off+8)), n), unsafe.Slice((*byte)(f.data), n))
+		copy(dst[off+8:off+8+n], unsafe.Slice((*byte)(f.data), n))
 		off += 8 + n + (-(n & 3) & 3)
 		sub_42CCE0(f)
 	}

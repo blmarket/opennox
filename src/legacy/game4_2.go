@@ -12,12 +12,11 @@ import "unsafe"
 //export sub_521900
 func sub_521900(a1, a2 *C.nox_mapgen_room_t, a3 C.int) C.int {
 	// Adds a link to a2, in the direction a3 (with no checks of it, as in C).
-	cnt := (*uint8)(unsafe.Add(unsafe.Pointer(&a1.links_cnt), int(a3)))
+	cnt := &a1.links_cnt[a3]
 	if *cnt >= 8 {
 		return 0
 	}
-	links := unsafe.Add(unsafe.Pointer(&a1.links), 4*8*int(a3))
-	*(**C.nox_mapgen_room_t)(unsafe.Add(links, 4*int(*cnt))) = a2
+	a1.links[a3][*cnt] = a2
 	*cnt++
 	return 1
 }

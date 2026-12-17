@@ -1,14 +1,11 @@
 package server
 
 import (
-	"unsafe"
-
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/unit/ai"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -223,35 +220,16 @@ func (s *serverAIPaths) IndexObjects() {
 }
 
 func (s *serverAIPaths) IndexObject(obj *Object) {
-	var (
-		result int32
-		v4     int32
-		v5     float64
-		v6     int32
-		v7     int32
-		v8     int32
-		v9     int32
-		v12    int32
-		v13    int16
-		v14    float32
-		v15    float32
-		v16    float32
-		v17    float32
-		v18    int32
-		v19    int32
-		v20    int32
-		a2     types.Pointf
-		v24    int32
-		v25    [60]byte
-		a1a    int32
-	)
-	v1 := obj
-	result = int32(obj.ObjClass)
-	if !((result&0xC080) == 0 && (result&0x2000 != 0 || (int32(*(*uint8)(unsafe.Add(unsafe.Pointer(obj), 16)))&0x49) == 0) && (result&0x2008 != 0 || int32(*(*uint8)(unsafe.Add(unsafe.Pointer(obj), 16)))&2 != 0)) {
+	s.indexObject(obj, memmap.PtrT[[9]types.Pointf](0x587000, 234104))
+}
+func (s *serverAIPaths) indexObject(obj *Object, offsets *[9]types.Pointf) {
+	result := int32(obj.ObjClass)
+	if !((result&0xC080) == 0 && (result&0x2000 != 0 || (int32(obj.ObjFlags)&0x49) == 0) && (result&0x2008 != 0 || int32(obj.ObjFlags)&2 != 0)) {
 		return
 	}
 	if uint32(result)&0x10000 != 0 {
-		alloc.Memcpy(unsafe.Pointer(&v25[0]), unsafe.Add(unsafe.Pointer(obj), 172), 60)
+		original := obj.Shape
+		defer func() { obj.Shape = original; obj.Nox_xxx_objectUnkUpdateCoords_4E7290() }()
 		if obj.Shape.Kind == 2 {
 			v3 := float64(dword_587000_234176 + obj.Shape.Circle.R)
 			obj.Shape.Circle.R = float32(v3)
@@ -263,62 +241,32 @@ func (s *serverAIPaths) IndexObject(obj *Object) {
 		}
 		obj.Nox_xxx_objectUnkUpdateCoords_4E7290()
 	}
-	v14 = float32(float64(obj.CollideP1.X) / 23)
-	v4 = int32(v14)
-	v5 = float64(obj.CollideP1.Y) / 23
-	v6 = v4
-	v24 = v4
-	v15 = float32(v5)
-	v7 = int32(v15)
-	v16 = float32(float64(obj.CollideP2.X) / 23)
-	v19 = int32(v16)
-	v17 = float32(float64(obj.CollideP2.Y) / 23)
-	v8 = int32(v17)
-	v9 = v7
-	v20 = v8
-	for a1a = v7; v9 <= v8; a1a = v9 {
-		v18 = v6
-		if v6 <= v19 {
-			p := s.MapIndex(int(v6), int(v9))
-			v10 := (*uint8)(unsafe.Pointer(&p.Flags8))
-			for {
-				for _, v11 := range memmap.PtrT[[9]types.Pointf](0x587000, 234104) {
-					v21 := float32(float64(v18) * 23.0)
-					a2.X = v21 + v11.X
-					v22 := float32(float64(a1a) * 23.0)
-					a2.Y = v22 + v11.Y
-					if v1.Sub547DB0(&a2) {
-						*(*uint32)(unsafe.Add(unsafe.Pointer(v10), -int(4*1))) = s.mapIndexGen
-						v12 = int32(v1.ObjClass)
-						if v12&8 != 0 || int32(*(*uint8)(unsafe.Add(unsafe.Pointer(v1), 16)))&2 != 0 {
-							v13 = int16(int32(*(*uint16)(unsafe.Pointer(v10))) | 0x100)
-							*(*uint16)(unsafe.Pointer(v10)) = uint16(v13)
-							if (int32(*(*uint8)(unsafe.Add(unsafe.Pointer(v1), 16))) & 0x10) == 0 {
-								*(*uint8)(unsafe.Add(unsafe.Pointer(&v13), unsafe.Sizeof(int16(0))-1)) |= 2
-								*(*uint16)(unsafe.Pointer(v10)) = uint16(v13)
-							}
-						} else if v12&0x2000 != 0 {
-							*(*uint8)(unsafe.Add(unsafe.Pointer(v10), 1)) |= 4
-						}
-						break
-					}
-				}
-				v6++
-				v10 = (*uint8)(unsafe.Add(unsafe.Pointer(v10), 3072))
-				v18 = v6
-				if v6 > v19 {
-					break
-				}
+	x0, y0 := int(obj.CollideP1.X/23), int(obj.CollideP1.Y/23)
+	x1, y1 := int(obj.CollideP2.X/23), int(obj.CollideP2.Y/23)
+	for y := y0; y <= y1; y++ {
+		for x := x0; x <= x1; x++ {
+			// The original cursor advanced 3072 bytes (one full row) per X sample.
+			cell := s.MapIndex(x0, y+(x-x0))
+			if cell == nil {
+				continue
 			}
-			v9 = a1a
-			v8 = v20
-			v6 = v24
+			for _, offset := range offsets {
+				pt := types.Pointf{X: float32(x*23) + offset.X, Y: float32(y*23) + offset.Y}
+				if !obj.Sub547DB0(&pt) {
+					continue
+				}
+				cell.IndexGen4 = s.mapIndexGen
+				if obj.ObjClass&8 != 0 || obj.ObjFlags&2 != 0 {
+					cell.Flags8 |= 0x100
+					if obj.ObjFlags&0x10 == 0 {
+						cell.Flags8 |= 0x200
+					}
+				} else if obj.ObjClass&0x2000 != 0 {
+					cell.Flags8 |= 0x400
+				}
+				break
+			}
 		}
-		v9++
-	}
-	if v1.ObjClass&0x10000 != 0 {
-		alloc.Memcpy(unsafe.Add(unsafe.Pointer(v1), 172), unsafe.Pointer(&v25[0]), 0x3C)
-		v1.Nox_xxx_objectUnkUpdateCoords_4E7290()
 	}
 }
 
@@ -490,7 +438,7 @@ func (s *serverAIPaths) Sub50AFA0() {
 		v13 int32
 		v14 int32
 		v15 int32
-		v17 *float32
+
 		v23 float32
 		v24 float32
 		v25 float32
@@ -535,7 +483,7 @@ func (s *serverAIPaths) Sub50AFA0() {
 				v7 = int32(v28)
 				s.MapIndex(int(v6), int(v7)).Flags8 |= 0x4
 			} else if (v1 & 0x8000) == 0 {
-				if (int32(*(*uint8)(unsafe.Add(unsafe.Pointer(it), 16))) & 0x49) == 0 {
+				if (int32(it.ObjFlags) & 0x49) == 0 {
 					if uint32(v1)&0x400000 != 0 {
 						v31 = float32(float64(it.CollideP1.X) / 23)
 						v10 = int32(v31)
@@ -555,21 +503,16 @@ func (s *serverAIPaths) Sub50AFA0() {
 							if v12 <= v39 {
 								for {
 									v16p := s.MapIndex(int(v12), int(v15))
-									v17 = memmap.PtrFloat32(0x587000, 234108)
-									for {
+									for _, offset := range memmap.PtrT[[9]types.Pointf](0x587000, 234104) {
 										v41 = float32(float64(v38) * 23.0)
-										a2.X = v41 + *((*float32)(unsafe.Add(unsafe.Pointer(v17), -int(unsafe.Sizeof(float32(0))*1))))
+										a2.X = v41 + offset.X
 										v42 = float32(float64(j) * 23.0)
-										a2.Y = v42 + *v17
+										a2.Y = v42 + offset.Y
 										if it.Sub547DB0(&a2) {
 											v16p.Flags8 |= 1
-											if (int32(*(*uint8)(unsafe.Add(unsafe.Pointer(it), 16))) & 0x10) == 0 {
+											if (int32(it.ObjFlags) & 0x10) == 0 {
 												v16p.Flags8 |= 2
 											}
-											break
-										}
-										v17 = (*float32)(unsafe.Add(unsafe.Pointer(v17), unsafe.Sizeof(float32(0))*2))
-										if int32(uintptr(unsafe.Pointer(v17))) >= int32(uintptr(memmap.PtrOff(0x587000, 234180))) {
 											break
 										}
 									}
@@ -620,53 +563,42 @@ func (s *serverAIPaths) Sub_50AC20(node *AIVisitNode, out *[2]uint16) int32 {
 		if obj == nil {
 			return 0
 		}
-		if int64(uintptr(obj.CollideData)) == -8 {
+		if obj.CollideData == nil {
 			return 0
 		}
-		cd := (*ntype.Point32)(unsafe.Add(obj.CollideData, 8))
+		cd := (*HoleCollideData)(obj.CollideData)
 		if obj.ObjFlags&0x1000000 != 0 {
-			out[0] = uint16(cd.X / 23)
-			out[1] = uint16(cd.Y / 23)
+			out[0] = uint16(int32(cd.X) / 23)
+			out[1] = uint16(int32(cd.Y) / 23)
 			return 1
 		}
-		return 0
-	} else if p.Flags8&AIIndexTransporter != 0 {
-		obj := s.s.Map.Sub517B70byClass(pos, object.ClassTransporter)
-		if obj == nil {
-			return 0
-		}
-		targ := *(**Object)(unsafe.Add(obj.UpdateData, 12))
-		if targ != nil && obj.ObjFlags&0x1000000 != 0 {
-			out[0] = uint16(int16(float64(targ.PosVec.X) / 23))
-			out[1] = uint16(int16(float64(targ.PosVec.Y) / 23))
-			return 1
-		}
-		return 0
-	} else if p.Flags8&AIIndexElevator != 0 {
-		obj := s.s.Map.Sub517B70byClass(pos, object.ClassElevator)
-		if obj == nil {
-			return 0
-		}
-		targ := *(**Object)(unsafe.Add(obj.UpdateData, 4))
-		if targ != nil && obj.ObjFlags&0x1000000 != 0 {
-			out[0] = uint16(int16(float64(targ.PosVec.X) / 23))
-			out[1] = uint16(int16(float64(targ.PosVec.Y) / 23))
-			return 1
-		}
-		return 0
-	} else if p.Flags8&AIIndexElevatorShaft != 0 {
-		obj := s.s.Map.Sub517B70byClass(pos, object.ClassElevatorShaft)
-		if obj == nil {
-			return 0
-		}
-		targ := *(**Object)(unsafe.Add(obj.UpdateData, 4))
-		if targ != nil && obj.ObjFlags&0x1000000 != 0 {
-			out[0] = uint16(int16(float64(targ.PosVec.X) / 23))
-			out[1] = uint16(int16(float64(targ.PosVec.Y) / 23))
-			return 1
-		}
-		return 0
-	} else {
 		return 0
 	}
+	var class object.Class
+	switch {
+	case p.Flags8&AIIndexTransporter != 0:
+		class = object.ClassTransporter
+	case p.Flags8&AIIndexElevator != 0:
+		class = object.ClassElevator
+	case p.Flags8&AIIndexElevatorShaft != 0:
+		class = object.ClassElevatorShaft
+	default:
+		return 0
+	}
+	obj := s.s.Map.Sub517B70byClass(pos, class)
+	if obj == nil || obj.UpdateData == nil || obj.ObjFlags&0x1000000 == 0 {
+		return 0
+	}
+	var target *Object
+	if class == object.ClassTransporter {
+		target = (*TransporterUpdateData)(obj.UpdateData).Target
+	} else {
+		target = obj.UpdateDataElevator().Target
+	}
+	if target == nil {
+		return 0
+	}
+	out[0] = uint16(int16(float64(target.PosVec.X) / 23))
+	out[1] = uint16(int16(float64(target.PosVec.Y) / 23))
+	return 1
 }

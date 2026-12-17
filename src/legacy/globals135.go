@@ -44,7 +44,7 @@ func sub_452690(a3 C.int, a4 C.longlong, a5 C.int) C.longlong {
 	p := intPtr(a3)
 	stU32(p, 32, uint32(a5))
 	res := uint64(a4) + uint64(nox_platform_get_ticks())
-	*(*uint64)(unsafe.Add(p, 288)) = res
+	(*soundInstance)(p).Ticks = res
 	stU32(p, 28, 2)
 	return C.longlong(res)
 }

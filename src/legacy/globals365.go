@@ -124,8 +124,10 @@ func nox_xxx_XFer_ActionData_529CE0(unit C.int) C.int {
 	frame := gameFrame()
 	g349RW(unsafe.Pointer(&frame), 4)
 	delta := C.int(gameFrame() - frame)
-	field := func(off int, size uintptr) { g349RW(unsafe.Add(d, off), size) }
-	adjust := func(off int) { nox_xxx_AssignIfGreater_52A420((*C.int)(unsafe.Add(d, off)), delta) }
+	ud := (*server.MonsterUpdateData)(d)
+	raw := unsafe.Slice((*byte)(d), unsafe.Sizeof(*ud))
+	field := func(off int, size uintptr) { g349RW(unsafe.Pointer(&raw[off]), size) }
+	adjust := func(off int) { nox_xxx_AssignIfGreater_52A420((*C.int)(unsafe.Pointer(&raw[off])), delta) }
 	timer := func(off int) { field(off, 4); adjust(off) }
 	var reserved uint32
 	g349RW(unsafe.Pointer(&reserved), 4)
@@ -195,7 +197,7 @@ func nox_xxx_XFer_ActionData_529CE0(unit C.int) C.int {
 		return 0
 	}
 	for i := 0; i <= top; i++ {
-		sub_52A440(unit, C.int(uintptr(unsafe.Add(d, 552+24*i))), delta)
+		sub_52A440(unit, C.int(uintptr(unsafe.Pointer(&ud.AIStack[i]))), delta)
 	}
 
 	// References are saved as script IDs and resolved after the map loads.
@@ -232,7 +234,7 @@ func nox_xxx_XFer_ActionData_529CE0(unit C.int) C.int {
 	field(2100, 4)
 	field(2104, 1)
 	field(2105, 1)
-	portrait := unsafe.Slice((*byte)(unsafe.Add(d, 2106)), 30)
+	portrait := ud.DialogPortraitBuf[:]
 	size := byte(alloc.StrLenS(portrait))
 	g349RW(unsafe.Pointer(&size), 1)
 	if int(size) >= len(portrait) {

@@ -201,10 +201,19 @@ func nox_xxx_mapGenReadTheme_51E260(a1 *C.int, a2 C.int) C.int {
 	v5 = 1
 done:
 	nox_binfile_close_408D90(v3)
+	type mapgenSettings352 struct {
+		_       [88]byte
+		Field88 C.int // 22*4
+		_       [28]byte
+		Field120 C.int // 30*4
+		_       [60]byte
+		Field184 C.int // 46*4
+	}
+	ms := (*mapgenSettings352)(dst)
 	if v5 != 1 ||
-		(nox_xxx_mapgenCheckSettings_520AD0((*C.int)(unsafe.Add(dst, 22*4))) != 0 &&
-			nox_xxx_mapgenCheckSettings_520AD0((*C.int)(unsafe.Add(dst, 30*4))) != 0 &&
-			(ldU32(dst, 46*4) == 0 || nox_xxx_mapgenCheckSettings_520AD0((*C.int)(unsafe.Add(dst, 46*4))) != 0)) {
+		(nox_xxx_mapgenCheckSettings_520AD0(&ms.Field88) != 0 &&
+			nox_xxx_mapgenCheckSettings_520AD0(&ms.Field120) != 0 &&
+			(ms.Field184 == 0 || nox_xxx_mapgenCheckSettings_520AD0(&ms.Field184) != 0)) {
 		return v5
 	}
 	return 0

@@ -89,7 +89,7 @@ func nox_xxx_updateSpellIcons_45DDF0(a1 C.int) C.int {
 //export nox_xxx_updateSpellIconDir_45DE10
 func nox_xxx_updateSpellIconDir_45DE10(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	ent := unsafe.Add(ldPtr(p, 204), 8*int(a1))
+	ent := unsafe.Pointer(&(*[1 << 16][2]uint32)(ldPtr(p, 204))[a1])
 	win := C.int(ldU32(p, 4*int(a1)+232))
 	if ldU8(ent, 4)&1 != 0 && ldU32(ent, 0) != 0 {
 		return sub_46AE10(win, 1)
@@ -128,7 +128,10 @@ func sub_487C30(a1 *C.uint32_t) {
 	stU32(p, 4, 0)
 	stU32(p, 20, 0)
 	stU32(p, 24, 0)
-	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Add(p, 8)))
+	nox_common_list_clear_425760(&(*struct {
+		_    [8]byte
+		List C.nox_list_item_t
+	})(p).List)
 }
 
 //export sub_487D30

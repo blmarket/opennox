@@ -26,7 +26,11 @@ func nox_xxx_mapGenMakeSpellbook_5220E0(theme C.int, name *C.char) *C.uint32_t {
 	var spell C.char
 	if GoString(name) == "*" {
 		i := nox_xxx_mapGenRandFunc_526AC0(0, count-1)
-		spell = C.char(*(*byte)(unsafe.Add(p, 548+4*int(i))))
+		type spellbookTheme357 struct {
+			_      [548]byte
+			Spells [137]uint32
+		}
+		spell = C.char(byte((*spellbookTheme357)(p).Spells[i]))
 	} else {
 		spell = C.char(nox_xxx_mapGenSpellIdByName_51E1D0(name))
 		if spell == 0 {

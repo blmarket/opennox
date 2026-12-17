@@ -8,8 +8,6 @@ extern uint32_t dword_5d4594_816372;
 */
 import "C"
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -77,12 +75,11 @@ func sub_4540E0(a1 C.int) C.int {
 func sub_45F890() C.int {
 	// Whether one of the 3 spells (of 8 bytes, of their indexes not none) at the pointer at
 	// 1048144 has the flag 8.
-	v0 := intPtr(C.int(memmap.Uint32(0x5D4594, 1048144)))
-	for v1 := 0; v1 < 3; v1++ {
-		if ind := int32(ldU32(v0, 0)); ind != 0 && nox_xxx_spellFlags_424A70(int(ind))&8 == 8 {
+	slots := (*[3][2]uint32)(intPtr(C.int(memmap.Uint32(0x5D4594, 1048144))))
+	for v1 := range slots {
+		if ind := int32(slots[v1][0]); ind != 0 && nox_xxx_spellFlags_424A70(int(ind))&8 == 8 {
 			return 1
 		}
-		v0 = unsafe.Add(v0, 8)
 	}
 	return 0
 }

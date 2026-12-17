@@ -168,7 +168,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		ctest284SetDword816412(0)
 		w := ctest_nox_xxx_gui_43E1A0(1)
 		d1 := ctest284GetDword816412()
-		w14 := *(*uint32)(unsafe.Add(w, 14*4))
+		w14 := cmem(unsafe.Slice((*byte)(w), unsafe.Sizeof(gui.Window{}))).u32(14 * 4)
 		ctest_nox_xxx_gui_43E1A0(0)
 		d2 := ctest284GetDword816412()
 		add("gui_43E1A0", w != nil, d1 != 0, w14, d2)
@@ -239,43 +239,46 @@ func TestSmallLegacyFiles284(t *testing.T) {
 	{
 		unitObj := s.Objs.NewObject(&server.ObjectType{})
 		unitPtr := unitObj.CObj()
-		v8 := ctest284Malloc(4096)
-		defer ctest284Free(v8)
-		v10 := ctest284Malloc(1024)
-		defer ctest284Free(v10)
+		v8Mem := newCmem(t, 4096)
+		v8 := v8Mem.ptr(0)
+
+		v10Mem := newCmem(t, 1024)
+		v10 := v10Mem.ptr(0)
+
 		unitObj.UpdateData = v10
 		// v10[69] = v8 (offset 276)
-		*(*uint32)(unsafe.Add(v10, 276)) = uint32(uintptr(v8))
-		*(*uint8)(unsafe.Add(v8, 2064)) = 1
+		v10Mem.set32(276, uint32(uintptr(v8)))
+		v8Mem.set8(2064, 1)
 
-		pkt := ctest284Malloc(64)
-		defer ctest284Free(pkt)
+		pktMem := newCmem(t, 64)
+		pkt := pktMem.ptr(0)
+
 		pBytes := unsafe.Slice((*byte)(pkt), 64)
 
 		// 0xA5 MSG_NEW_ALIAS
 		pBytes[0] = 0xA5
 		pBytes[1] = 2
-		*(*uint16)(unsafe.Add(pkt, 2)) = 0x1234
-		*(*uint16)(unsafe.Add(pkt, 4)) = 0x5678
-		*(*uint32)(unsafe.Add(pkt, 6)) = 0xDEADBEEF
+		pktMem.set16(2, 0x1234)
+		pktMem.set16(4, 0x5678)
+		pktMem.set32(6, 0xDEADBEEF)
 		rA5 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 10, v8, unitPtr, v10)
 		add("sdecode_A5", rA5,
-			*(*uint16)(unsafe.Add(v8, 8*2+16)),
-			*(*uint16)(unsafe.Add(v8, 8*2+18)),
-			*(*uint32)(unsafe.Add(v8, 8*2+20)),
+			v8Mem.u16(8*2+16),
+			v8Mem.u16(8*2+18),
+			v8Mem.u32(8*2+20),
 		)
 
 		// 0x72 MSG_TRY_DROP (blocked by flag 3)
-		*(*uint8)(unsafe.Add(v8, 3680)) = 3
+		v8Mem.set8(3680, 3)
 		pBytes[0] = 0x72
-		*(*uint16)(unsafe.Add(pkt, 1)) = 5
+		pktMem.set16(1, 5)
 		r72 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 7, v8, unitPtr, v10)
 		add("sdecode_72", r72)
 
 		// 0x73, 0x74, 0x75, 0x76, 0x78, 0x7B (blocked by flag 3)
 		for _, op := range []byte{0x73, 0x74, 0x75, 0x76, 0x78, 0x7B} {
 			pBytes[0] = op
-			*(*uint16)(unsafe.Add(pkt, 1)) = 0
+			pktMem.set16(1, 0)
 			r := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 8, v8, unitPtr, v10)
 			add(fmt.Sprintf("sdecode_%02X", op), r)
 		}
@@ -287,7 +290,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 
 		// 0xE2 MSG_INFO_BOOK_DATA (item not found -> returns 4)
 		pBytes[0] = 0xE2
-		*(*uint16)(unsafe.Add(pkt, 1)) = 123
+		pktMem.set16(1, 123)
 		pBytes[3] = 1
 		rE2 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 4, v8, unitPtr, v10)
 		add("sdecode_E2", rE2)
@@ -314,7 +317,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 
 		// 0xF1 MSG_INVENTORY_FAIL
 		pBytes[0] = 0xF1
-		*(*uint16)(unsafe.Add(pkt, 1)) = 99
+		pktMem.set16(1, 99)
 		add("sdecode_F1", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 3, v8, unitPtr, v10))
 
 		// 0xFF default
@@ -333,10 +336,11 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		bookWin := tg.g.NewWindowRaw(nil, 0, 100, 100, 300, 200, nil)
 		w944 := tg.g.NewWindowRaw(bookWin, 0, 0, 0, 20, 20, nil)
 		w948 := tg.g.NewWindowRaw(bookWin, 0, 0, 0, 20, 20, nil)
-		plInfo := ctest284Malloc(4500)
-		defer ctest284Free(plInfo)
-		*(*uint8)(unsafe.Add(plInfo, 2251)) = 1 // wizard
-		*(*uint32)(unsafe.Add(plInfo, 3696+4*5)) = 3
+		plInfoMem := newCmem(t, 4500)
+		plInfo := plInfoMem.ptr(0)
+
+		plInfoMem.set8(2251, 1) // wizard
+		plInfoMem.set32(3696+4*5, 3)
 
 		*memmap.PtrUint32(0x5D4594, 1046880) = 0x111111
 		*memmap.PtrUint32(0x5D4594, 1046884) = 0x222222
@@ -353,7 +357,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 			*(*uint32)(idBuf) = id
 			add(fmt.Sprintf("book_45CF00_%d_wiz", id), ctest_nox_xxx_book_45CF00(idBuf))
 		}
-		*(*uint8)(unsafe.Add(plInfo, 2251)) = 0 // warrior
+		plInfoMem.set8(2251, 0) // warrior
 		*(*uint32)(idBuf) = 1310
 		add("book_45CF00_1310_war", ctest_nox_xxx_book_45CF00(idBuf))
 
@@ -369,7 +373,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 			{"page_war", 0, 0, 0},
 			{"page_wiz", 0, 0, 1},
 		} {
-			*(*uint8)(unsafe.Add(plInfo, 2251)) = tc.cls
+			plInfoMem.set8(2251, tc.cls)
 			ctest284SetBookGlobals(tc.cfg, tc.mode, 0, 0, uint32(uintptr(w944.C())), uint32(uintptr(w948.C())), 0, 0, 1, 0, uint32(uintptr(plInfo)), 0, 5, 0, 0, 0, 0, 0, 0, 0)
 			r := ctest_nox_xxx_bookDrawList_45BD40(int32(uintptr(bookWin.C())))
 			s656, _, _, _, _, _ := ctest284GetBookState()
@@ -437,19 +441,20 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		add("lightningStep", rStep1, rStep2)
 
 		// nox_xxx_lightningProc2_4BAE60 across distance buckets & a3 modes
-		ptA := ctest284Malloc(8)
-		ptB := ctest284Malloc(8)
-		a4 := ctest284Malloc(8)
-		defer ctest284Free(ptA)
-		defer ctest284Free(ptB)
-		defer ctest284Free(a4)
+		ptAMem := newCmem(t, 8)
+		ptA := ptAMem.ptr(0)
+		ptBMem := newCmem(t, 8)
+		ptB := ptBMem.ptr(0)
+		a4Mem := newCmem(t, 8)
+		a4 := a4Mem.ptr(0)
+
 		*(*int16)(a4) = 11
-		*(*int16)(unsafe.Add(a4, 4)) = 22
+		a4Mem.set16(4, uint16(22))
 		for _, dist := range []int32{30, 90, 180, 350, 600} {
 			*(*int32)(ptA) = 10
-			*(*int32)(unsafe.Add(ptA, 4)) = 20
+			ptAMem.set32(4, uint32(20))
 			*(*int32)(ptB) = 10 + dist
-			*(*int32)(unsafe.Add(ptB, 4)) = 20 + dist/2
+			ptBMem.set32(4, uint32(20+dist/2))
 			ctest284SetLightningGlobals(5, 2, 10, 1, 0x11, 0x22, 0x33, 0x44, 0x55)
 			*memmap.PtrUint8(0x5D4594, 1316420) = 1
 			r := ctest_nox_xxx_lightningProc2_4BAE60(ptA, ptB, 1, a4, 1, 1, 1)
@@ -459,32 +464,34 @@ func TestSmallLegacyFiles284(t *testing.T) {
 
 		// 4 draw functions (pause flag set to avoid particle spawner)
 		noxflags.SetGame(noxflags.GamePause)
-		vp := ctest284Malloc(64)
-		defer ctest284Free(vp)
+		vpMem := newCmem(t, 64)
+		vp := vpMem.ptr(0)
+
 		*(*int32)(vp) = 0
-		*(*int32)(unsafe.Add(vp, 4)) = 0
-		*(*int32)(unsafe.Add(vp, 16)) = 10
-		*(*int32)(unsafe.Add(vp, 20)) = 20
+		vpMem.set32(4, uint32(0))
+		vpMem.set32(16, uint32(10))
+		vpMem.set32(20, uint32(20))
 
 		dr := cl.Objs.New()
 		drPtr := dr.C()
-		*(*uint8)(unsafe.Add(drPtr, 432)) = 0
-		*(*uint8)(unsafe.Add(drPtr, 433)) = 2
-		*(*uint16)(unsafe.Add(drPtr, 437)) = 50
-		*(*uint16)(unsafe.Add(drPtr, 439)) = 60
-		*(*uint16)(unsafe.Add(drPtr, 441)) = 120
-		*(*uint16)(unsafe.Add(drPtr, 443)) = 140
+		drPtrMem := cmem(unsafe.Slice((*byte)(drPtr), unsafe.Sizeof(*dr)))
+		drPtrMem.set8(432, 0)
+		drPtrMem.set8(433, 2)
+		drPtrMem.set16(437, 50)
+		drPtrMem.set16(439, 60)
+		drPtrMem.set16(441, 120)
+		drPtrMem.set16(443, 140)
 
 		add("thing_lightning", ctest_nox_thing_lightning_draw(vp, drPtr))
 		add("thing_chain_lightning", ctest_nox_thing_chain_lightning_bolt_draw(vp, drPtr))
 		add("thing_energy_bolt", ctest_nox_thing_energy_bolt_draw(vp, drPtr))
-		*(*uint32)(unsafe.Add(drPtr, 433)) = 2
-		add("thing_green_bolt", ctest_nox_thing_green_bolt_draw(vp, drPtr), *(*uint32)(unsafe.Add(drPtr, 433)))
+		drPtrMem.set32(433, 2)
+		add("thing_green_bolt", ctest_nox_thing_green_bolt_draw(vp, drPtr), drPtrMem.u32(433))
 
 		// netCode lookup mode (missing sprites -> return 1)
-		*(*uint8)(unsafe.Add(drPtr, 432)) = 1
-		*(*uint32)(unsafe.Add(drPtr, 437)) = 0x1234
-		*(*uint32)(unsafe.Add(drPtr, 441)) = 0x5678
+		drPtrMem.set8(432, 1)
+		drPtrMem.set32(437, 0x1234)
+		drPtrMem.set32(441, 0x5678)
 		add("thing_lightning_net", ctest_nox_thing_lightning_draw(vp, drPtr))
 		add("thing_chain_net", ctest_nox_thing_chain_lightning_bolt_draw(vp, drPtr))
 		add("thing_energy_net", ctest_nox_thing_energy_bolt_draw(vp, drPtr))

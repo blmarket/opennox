@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the updates of triggers (of their sounds, frames and script callbacks), and the
@@ -49,7 +50,7 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 		if ldU8(d, 0)&1 != 0 {
 			nox_xxx_aud_501960(int32(ldU32(d, 36)), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 20), intPtr(C.int(ldU32(d, 4))), p, 8)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Second), intPtr(C.int(ldU32(d, 4))), p, 8)
 			stU8(d, 8, 1)
 			stU32(p, 136, delay+gameFrame())
 		}
@@ -57,7 +58,7 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 == 0 {
 			nox_xxx_aud_501960(int32(ldU32(d, 40)), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 0)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 28), nil, p, 9)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Third), nil, p, 9)
 			st := uint8(0)
 			if ldU32(d, 0)&2 != 0 {
 				st = 5

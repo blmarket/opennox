@@ -50,20 +50,23 @@ func setClassAndThingMaterials(cl, ths unsafe.Pointer) unsafe.Pointer {
 //export sub_4B8E10
 func sub_4B8E10(a1 *C.uint32_t, a2 *C.char) *C.uint32_t {
 	// Materials of the weapon of the bit a2 in the table a1 (of 27 entries of 6 words).
-	res := unsafe.Pointer(a1)
+	type equipRow258 struct {
+		Bit  unsafe.Pointer
+		Mods [5]uint32
+	}
+	rows := unsafe.Slice((*equipRow258)(unsafe.Pointer(a1)), 28)
 	v3 := 0
-	for ldPtr(res, 0) != unsafe.Pointer(a2) {
+	for rows[v3].Bit != unsafe.Pointer(a2) {
 		v3++
-		res = unsafe.Add(res, 24)
 		if v3 >= 27 {
-			return (*C.uint32_t)(res)
+			return (*C.uint32_t)(unsafe.Pointer(&rows[v3]))
 		}
 	}
 	cl := nox_xxx_getProjectileClassById_413250(int32(sub_415840(int(uintptr(unsafe.Pointer(a2))))))
 	if cl == nil {
 		return nil
 	}
-	return (*C.uint32_t)(setClassAndThingMaterials(cl, unsafe.Add(unsafe.Pointer(a1), 24*v3+4)))
+	return (*C.uint32_t)(setClassAndThingMaterials(cl, unsafe.Pointer(&rows[v3].Mods[0])))
 }
 
 //export sub_4BF9F0
@@ -80,7 +83,7 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.short {
 			cl = nox_xxx_getProjectileClassById_413250(int32(ldU32(dr, 108)))
 		}
 		if cl != nil {
-			setClassAndThingMaterials(cl, unsafe.Add(dr, 432))
+			setClassAndThingMaterials(cl, unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
 		}
 		var img uint32
 		if a7 != 0 {
@@ -108,7 +111,7 @@ func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 			cl = nox_xxx_equipClothFindDefByTT_413270(int32(ldU32(dr, 108)))
 		}
 		if cl != nil {
-			setClassAndThingMaterials(cl, unsafe.Add(dr, 432))
+			setClassAndThingMaterials(cl, unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
 		}
 	}
 	x, y := winPos(unsafe.Pointer(a1))

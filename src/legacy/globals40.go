@@ -81,9 +81,9 @@ func sub_4EB9B0(a1, a2 C.int) C.int {
 // tableHas is whether the table (of 12 bytes, of ids at 0, ending in 0) at off (of 0x587000) has
 // the id a1 of a value at 4.
 func tableHas(off uintptr, a1 C.int) bool {
-	p := memmap.PtrOff(0x587000, off)
-	for ; ldU32(p, 0) != 0; p = unsafe.Add(p, 12) {
-		if ldU32(p, 0) == uint32(a1) && ldU32(p, 4) != 0 {
+	tbl := (*[1 << 16][3]uint32)(memmap.PtrOff(0x587000, off))
+	for i := 0; tbl[i][0] != 0; i++ {
+		if tbl[i][0] == uint32(a1) && tbl[i][1] != 0 {
 			return true
 		}
 	}
@@ -109,10 +109,14 @@ func sub_4ECC00(a1 **C.char) C.int {
 	if a1 == nil {
 		return 0
 	}
-	p := memmap.PtrOff(0x587000, 205224)
-	for ; ldPtr(p, 0) != nil; p = unsafe.Add(p, 8) {
-		if C.strcmp(*a1, (*C.char)(ldPtr(p, 0))) == 0 {
-			return C.int(ldU32(p, 4))
+	type nameVal4ECC00 struct {
+		Name *C.char
+		Val  C.int
+	}
+	tbl := (*[1 << 16]nameVal4ECC00)(memmap.PtrOff(0x587000, 205224))
+	for i := 0; tbl[i].Name != nil; i++ {
+		if C.strcmp(*a1, tbl[i].Name) == 0 {
+			return tbl[i].Val
 		}
 	}
 	return 0

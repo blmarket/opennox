@@ -35,20 +35,24 @@ func sub_41CEE0(a1p unsafe.Pointer, a2 C.int) C.int {
 	if nox_xxx_cryptOpen_426910((*C.char)(memmap.PtrOff(0x85B3FC, 10984)), 0, 27) == 0 {
 		return 0
 	}
-	if memmap.Uint32(0x587000, 55936) != 0 {
-		for v4 := memmap.PtrOff(0x587000, 55940); ; v4 = unsafe.Add(v4, 12) {
-			if a2 != 0 || ldU32(v4, 0) == 1 {
-				rw250(v4, 4)
-				nox_xxx_crypt_426C90()
-				v6 := ccall.CallIntInt(ldPtr(v4, 4), 0)
-				nox_xxx_crypt_426D40()
-				if v6 == 0 {
-					nox_xxx_cryptClose_4269F0()
-					return 0
-				}
-			}
-			if ldU32(v4, 8) == 0 {
-				break
+	type saveSec250 struct {
+		Name unsafe.Pointer // 0 (55936)
+		ID   uint32         // 4 (55940)
+		Fn   unsafe.Pointer // 8 (55944)
+	}
+	secs := unsafe.Slice((*saveSec250)(memmap.PtrOff(0x587000, 55936)), 64)
+	for idx := range secs {
+		if secs[idx].Name == nil {
+			break
+		}
+		if a2 != 0 || secs[idx].ID == 1 {
+			rw250(unsafe.Pointer(&secs[idx].ID), 4)
+			nox_xxx_crypt_426C90()
+			v6 := ccall.CallIntInt(secs[idx].Fn, 0)
+			nox_xxx_crypt_426D40()
+			if v6 == 0 {
+				nox_xxx_cryptClose_4269F0()
+				return 0
 			}
 		}
 	}
@@ -137,17 +141,14 @@ func sub_41C780(a1 C.int) C.int {
 	rw250(unsafe.Pointer(&v6[1]), 4)
 	rw250(unsafe.Pointer(&v4), 4)
 	for i := C.int(0); i < v4; i++ {
-		v2 := unsafe.Pointer(sub_43DB40(i))
+		v2 := unsafe.Slice((*uint32)(unsafe.Pointer(sub_43DB40(i))), 4)
 		if nox_crypt_IsReadOnly() == 1 {
-			stU32(v2, 0, 0)
-			stU32(v2, 4, 0)
-			stU32(v2, 8, 0)
-			stU32(v2, 12, 0)
+			v2[0], v2[1], v2[2], v2[3] = 0, 0, 0, 0
 		}
-		rw250(unsafe.Add(v2, 12), 4)
-		rw250(unsafe.Add(v2, 8), 4)
-		rw250(v2, 4)
-		rw250(unsafe.Add(v2, 4), 4)
+		rw250(unsafe.Pointer(&v2[3]), 4)
+		rw250(unsafe.Pointer(&v2[2]), 4)
+		rw250(unsafe.Pointer(&v2[0]), 4)
+		rw250(unsafe.Pointer(&v2[1]), 4)
 	}
 	if nox_crypt_IsReadOnly() == 1 && !bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
 		sub_43D9E0(unsafe.Pointer(&v6))

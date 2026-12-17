@@ -51,6 +51,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func g304bLoadStr(id string, line C.int) *C.wchar2_t {
@@ -91,7 +92,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.nox_xxx_netHandleSummonPacket_4B7C40(
 				C.short(ldU16(dp, 5)),
-				(*C.ushort)(unsafe.Add(dp, 1)),
+				(*C.ushort)(unsafe.Pointer(&unsafe.Slice((*byte)(dp), 12)[1])),
 				C.uint16_t(ldU16(dp, 7)),
 				C.uchar(ldU8(dp, 9)),
 				C.short(ldU16(dp, 10)),
@@ -315,7 +316,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			x1 := int32(ldU16(dp, 5))
 			y1 := int32(ldU16(dp, 7))
 			dr := C.nox_xxx_spriteLoadAdd_45A360_drawable(C.int(memmap.Int32(0x5D4594, 1200844)), C.int(x0+(x1-x0)/2), C.int(y0+(y1-y0)/2))
-			v5 := unsafe.Add(unsafe.Pointer(dr), 432)
+			v5 := unsafe.Pointer(&asDrawable(dr).Union)
 			stU8(v5, 0, 0)
 			stU32(v5, 5, ldU32(dp, 1))
 			stU32(v5, 9, ldU32(dp, 5))
@@ -362,7 +363,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				v5 = C.nox_xxx_netSpriteByCodeDynamic_45A6F0(C.int(v298))
 			}
 			if v5 != nil {
-				p := unsafe.Add(unsafe.Pointer(v5), 432)
+				p := unsafe.Pointer(&asDrawable(v5).Union)
 				stU32(p, 0, uint32(C.gameFrame()))
 				stF32(p, 8, float32(int8(ldU8(dp, 4))))
 				stF32(p, 4, float32(ldU8(dp, 3)))
@@ -373,7 +374,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 
 	case 0xA0: // MSG_FX_TURN_UNDEAD
 		if C.nox_client_isConnected_43C700() != 0 {
-			C.nox_xxx_fxDrawTurnUndead_499880((*C.short)(unsafe.Add(dp, 1)))
+			C.nox_xxx_fxDrawTurnUndead_499880((*C.short)(unsafe.Pointer(&unsafe.Slice((*byte)(dp), 5)[1])))
 		}
 		return 5, true
 
@@ -414,7 +415,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				v323 := C.char(C.g304b_rand(6, 12, 4957))
 				v318 := C.g304b_rand(-20, 20, 4961)
 				v224 := C.g304b_rand(-20, 20, 4960)
-				C.sub_499490(C.int(memmap.Int32(0x5D4594, 1200848)), (*C.uint16_t)(unsafe.Add(dp, 1)), v224, v318, v323, 0)
+				C.sub_499490(C.int(memmap.Int32(0x5D4594, 1200848)), (*C.uint16_t)(unsafe.Pointer(&unsafe.Slice((*byte)(dp), 11)[1])), v224, v318, v323, 0)
 			}
 		}
 		return 11, true
@@ -422,26 +423,28 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 	case 0xA4: // MSG_UPDATE_STREAM
 		pos, freePos := alloc.New(image.Point{})
 		defer freePos()
-		n := C.nox_xxx_netCliProcUpdateStream_494A60((*C.uchar)(unsafe.Add(dp, 1)), a1, (*C.uint32_t)(unsafe.Pointer(pos)))
-		v15 := unsafe.Add(dp, int(n)+1)
-		if uintptr(v15) >= end {
+		rem := int(end - uintptr(dp))
+		buf := unsafe.Slice((*byte)(dp), rem)
+		n := C.nox_xxx_netCliProcUpdateStream_494A60((*C.uchar)(unsafe.Pointer(&buf[1])), a1, (*C.uint32_t)(unsafe.Pointer(pos)))
+		off := int(n) + 1
+		if off >= rem {
 			return 0, true
 		}
 		var v5 int32
 		for {
-			v5 = int32(uintptr(unsafe.Pointer(C.nox_xxx_netCliUpdateStream2_494C30((*C.uchar)(v15), a1, (*C.int)(unsafe.Pointer(pos))))))
+			v5 = int32(uintptr(unsafe.Pointer(C.nox_xxx_netCliUpdateStream2_494C30((*C.uchar)(unsafe.Pointer(&buf[off])), a1, (*C.int)(unsafe.Pointer(pos))))))
 			if v5 <= 0 {
 				break
 			}
-			v15 = unsafe.Add(v15, int(v5))
-			if uintptr(v15) >= end {
+			off += int(v5)
+			if off >= rem {
 				return 0, true
 			}
 		}
 		if v5 < 0 {
 			v5 = -v5
 		}
-		return C.int(uintptr(v15) + uintptr(v5) - uintptr(dp)), true
+		return C.int(off + int(v5)), true
 
 	case 0xA6, 0xA7: // MSG_AUDIO_EVENT, MSG_AUDIO_PLAYER_EVENT
 		if C.nox_client_isConnected_43C700() != 0 {
@@ -521,17 +524,19 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 
 	case 0xB0: // MSG_GAME_SETTINGS_2
 		if !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
+			pkt := unsafe.Slice((*byte)(dp), 49)
 			v37 := unsafe.Pointer(C.nox_xxx_cliGamedataGet_416590(0))
-			C.strncpy((*C.char)(unsafe.Add(v37, 9)), (*C.char)(unsafe.Add(dp, 1)), 0xF)
-			if C.memcmp(memmap.PtrOff(0x5D4594, 1200732), unsafe.Add(dp, 17), 0x14) != 0 {
+			s37 := (*server.Settings2)(v37)
+			C.strncpy((*C.char)(unsafe.Pointer(&s37.Field0[9])), (*C.char)(unsafe.Pointer(&pkt[1])), 0xF)
+			if C.memcmp(memmap.PtrOff(0x5D4594, 1200732), unsafe.Pointer(&pkt[17]), 0x14) != 0 {
 				C.dword_5d4594_1200768 = 1
 			}
 			if memmap.Uint32(0x5D4594, 1200752) != ldU32(dp, 37) ||
 				memmap.Uint32(0x5D4594, 1200756) != ldU32(dp, 41) {
 				C.dword_5d4594_1200768 = 1
 			}
-			alloc.Memcpy(unsafe.Add(v37, 24), unsafe.Add(dp, 17), 0x14)
-			C.sub_4540E0(C.int(uintptr(unsafe.Add(v37, 24))))
+			alloc.Memcpy(unsafe.Pointer(&s37.Field24), unsafe.Pointer(&pkt[17]), 0x14)
+			C.sub_4540E0(C.int(uintptr(unsafe.Pointer(&s37.Field24))))
 			stU32(v37, 44, ldU32(dp, 37))
 			stU32(v37, 48, ldU32(dp, 41))
 			if ldU32(dp, 45) != 0 {
@@ -550,10 +555,11 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 49, true
 
 	case 0xB1: // MSG_UPDATE_GUI_GAME_SETTINGS
+		pkt := unsafe.Slice((*byte)(dp), 0x3A+2)
 		v39 := unsafe.Pointer(C.nox_xxx_cliGamedataGet_416590(C.int(ldU8(dp, 1))))
 		v40 := ldU8(v39, 52)
 		v4b := ldU8(dp, 54)
-		alloc.Memcpy(v39, unsafe.Add(dp, 2), 0x3A)
+		alloc.Memcpy(v39, unsafe.Pointer(&pkt[2]), 0x3A)
 		if ((v40 >> 5) & 1) != ((v4b >> 5) & 1) {
 			C.sub_4573A0()
 		}
@@ -754,7 +760,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					v5 = C.nox_xxx_spriteCreate_48E970(C.int(ldU16(dp, 8)), C.ushort(v275), 0, 0)
 				}
 				if v5 != nil {
-					v276 := unsafe.Add(unsafe.Pointer(v5), 24)
+					v276 := unsafe.Pointer(&asDrawable(v5).TeamVal)
 					v277 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU32(dp, 2)))
 					if v277 != nil {
 						tid := ldU8(unsafe.Pointer(v277), 57)
@@ -793,7 +799,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			if C.nox_client_isConnected_43C700() != 0 {
 				v5 := C.nox_xxx_getTeamByID_418AB0(C.int(ldU32(dp, 2)))
 				if v5 != nil {
-					C.nox_xxx_teamRenameMB_418CD0((*C.wchar2_t)(unsafe.Pointer(v5)), (*C.wchar2_t)(unsafe.Add(dp, 6)))
+					C.nox_xxx_teamRenameMB_418CD0((*C.wchar2_t)(unsafe.Pointer(v5)), (*C.wchar2_t)(unsafe.Pointer(&unsafe.Slice((*byte)(dp), 46)[6])))
 				}
 			}
 			return 46, true

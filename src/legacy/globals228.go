@@ -28,7 +28,8 @@ func cIsSpace(c uint16) bool {
 // restarting the word. Of the new lines read counted at 2487520 (of the lines of the mapgen) if
 // lines. 1, or 0 of a last error set after a read.
 func readWord(a1 *C.FILE, a2 *C.uint8_t, skip func(*C.FILE), lines bool) C.int {
-	v2 := unsafe.Pointer(a2)
+	out := unsafe.Slice((*uint8)(unsafe.Pointer(a2)), 4096)
+	pos := 0
 	v3 := uint32(0)
 	// The byte read, into the first one of its 32 bits (CharType of the C code).
 	var charType uint32
@@ -51,16 +52,16 @@ func readWord(a1 *C.FILE, a2 *C.uint8_t, skip func(*C.FILE), lines bool) C.int {
 		}
 		v4 = false
 		if v3 != '/' || v5 != '/' {
-			*(*uint8)(v2) = uint8(v3)
-			v2 = unsafe.Add(v2, 1)
+			out[pos] = uint8(v3)
+			pos++
 		} else {
 			skip(a1)
-			v2 = unsafe.Pointer(a2)
+			pos = 0
 			v3 = charType
 			v4 = true
 		}
 	}
-	*(*uint8)(v2) = 0
+	out[pos] = 0
 	return 1
 }
 

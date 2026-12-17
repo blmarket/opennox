@@ -759,7 +759,11 @@ func nox_xxx_cliSummonOnDieOrBanish_4C3140(a1 C.int, a2 unsafe.Pointer) {
 		stU32(v4, 30*4, ldU32(v4, 30*4)&0xBFFFFFFF)
 	}
 	p3 := unsafe.Pointer(v3)
-	C.sub_4C3030((*C.int)(unsafe.Add(p3, 12)), C.int(ldU8(p3, 20)), 0)
+	type summonSlot299 struct {
+		_       [12]byte
+		Field12 C.int
+	}
+	C.sub_4C3030(&(*summonSlot299)(p3).Field12, C.int(ldU8(p3, 20)), 0)
 	C.sub_4C3210(C.int(uintptr(p3)))
 	C.sub_4C2F70()
 	C.dword_5d4594_1321196--

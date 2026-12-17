@@ -174,7 +174,7 @@ func sub_57B0A0() {
 	}
 	v1 := int32(C.dword_5d4594_2523780)
 	if C.dword_5d4594_2523780 != 0 && (memmap.Uint32(0x5D4594, 2523772) == 0 || memmap.Uint32(0x5D4594, 2523772) == 1) {
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Add(intPtr(C.int(C.dword_5d4594_2523780)), 56)))
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Pointer(&AsObjectP(intPtr(C.int(C.dword_5d4594_2523780))).PosVec)))
 		v1 = int32(C.dword_5d4594_2523780)
 	}
 	if C.dword_5d4594_2523776 != 0 {

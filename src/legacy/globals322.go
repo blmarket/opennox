@@ -62,8 +62,8 @@ import (
 
 //export sub_456BB0
 func sub_456BB0(a1 C.int) {
-	p2576 := uintptr(C.dword_8531A0_2576)
-	if p2576 == 0 || ((*(*uint8)(unsafe.Pointer(p2576+4))&1) == 0 && (*(*uint8)(unsafe.Pointer(p2576+3680))&1) == 0) {
+	p2576 := AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576)))
+	if p2576 == nil || ((p2576.WeaponEquip&1) == 0 && (p2576.Field3680&1) == 0) {
 		v2 := C.nox_common_gameFlags_check_40A5C0(1)
 		v1 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
 		if v1 != nil {
@@ -79,7 +79,7 @@ func sub_456BB0(a1 C.int) {
 					v4 := C.nox_common_playerInfoGetByID_417040(C.int(C.nox_player_netCode_85319C))
 					if v4 != nil {
 						var v6 C.float2
-						u := (*C.nox_object_t)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Add(unsafe.Pointer(v4), 514*4)))))
+						u := (*C.nox_object_t)(unsafe.Pointer(AsPlayerP(unsafe.Pointer(v4)).PlayerUnit))
 						C.nox_xxx_mapFindPlayerStart_4F7AB0(&v6, u)
 						C.nox_xxx_unitMove_4E7010(u, &v6)
 						*memmap.PtrUint32(0x5D4594, 1045696)++
@@ -88,7 +88,7 @@ func sub_456BB0(a1 C.int) {
 				}
 			} else {
 				if bool(v2) {
-					C.nox_xxx_createAtImpl_4191D0(C.uchar(*(*uint8)(unsafe.Pointer(uintptr(uint32(a1)) + 57))), unsafe.Pointer(v1), 1, C.int(C.nox_player_netCode_85319C), 1)
+					C.nox_xxx_createAtImpl_4191D0(C.uchar((*server.Team)(intPtr(a1)).IDVal), unsafe.Pointer(v1), 1, C.int(C.nox_player_netCode_85319C), 1)
 					*memmap.PtrUint32(0x5D4594, 1045696)++
 					return
 				}
@@ -197,9 +197,9 @@ func sub_457460(a1 C.int) C.int {
 	wideBuf, freeWide := alloc.New([16]C.wchar2_t{})
 	defer freeWide()
 	p := uintptr(uint32(a1))
-	C.nox_itow(C.int(*(*uint16)(unsafe.Pointer(p + 54))), &wideBuf[0], 10)
+	C.nox_itow(C.int((*server.Settings2)(unsafe.Pointer(p)).Field54), &wideBuf[0], 10)
 	C.g322_call_field_94((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046516))), 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
-	C.nox_itow(C.int(*(*uint8)(unsafe.Pointer(p + 56))), &wideBuf[0], 10)
+	C.nox_itow(C.int((*server.Settings2)(unsafe.Pointer(p)).Field56), &wideBuf[0], 10)
 	return C.g322_call_field_94((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046520))), 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
 }
 
@@ -241,15 +241,15 @@ func sub_457B60(a1 C.int) C.int {
 		C.nox_xxx_wnd_46ABB0(w508, 1)
 		if bool(C.nox_common_gameFlags_check_40A5C0(128)) {
 			v3 := C.nox_xxx_cliGamedataGet_416590(1)
-			v4 := *(*uint16)(unsafe.Add(unsafe.Pointer(v3), 52)) & 0x17F0
+			v4 := (*server.Settings2)(unsafe.Pointer(v3)).Field52 & 0x17F0
 			C.nox_client_guiserv_updateMapList_458230(C.int(v4), v3, true)
 			v5 = unsafe.Pointer(C.sub_4165B0())
-			*(*uint16)(unsafe.Add(v5, 52)) = v4 | (*(*uint16)(unsafe.Add(v5, 52)) & 0xE80F)
+			(*server.Settings2)(unsafe.Pointer(v5)).Field52 = v4 | ((*server.Settings2)(unsafe.Pointer(v5)).Field52 & 0xE80F)
 			if C.sub_40A740() != 0 {
 				C.nox_xxx_wnd_46ABB0(w508, 0)
 			} else if bool(C.nox_xxx_CheckGameplayFlags_417DA0(4)) {
 				v6 := C.nox_xxx_wndGetChildByID_46B0C0(w508, 10330)
-				*(*uint32)(unsafe.Add(unsafe.Pointer(v6), 36)) |= 4
+				v6.draw_data.field_0 |= 4
 			} else {
 				C.sub_46AD20((*C.uint)(unsafe.Pointer(w508)), 10331, 10333, 0)
 			}
@@ -260,12 +260,12 @@ func sub_457B60(a1 C.int) C.int {
 				C.sub_46AD20((*C.uint)(unsafe.Pointer(w508)), 10330, 10333, 0)
 			}
 			v5 = unsafe.Pointer(uintptr(uint32(a1)))
-			C.nox_client_guiserv_updateMapList_458230(C.int(*(*uint16)(unsafe.Add(v5, 52))), (*C.char)(v5), false)
+			C.nox_client_guiserv_updateMapList_458230(C.int((*server.Settings2)(unsafe.Pointer(v5)).Field52), (*C.char)(v5), false)
 		}
-		v7 := uint16(C.nox_xxx_servGamedataGet_40A020(C.short(*(*int16)(unsafe.Add(v5, 52)))))
+		v7 := uint16(C.nox_xxx_servGamedataGet_40A020(C.short((*server.Settings2)(unsafe.Pointer(v5)).Field52)))
 		C.nox_itow(C.int(v7), &wideBuf[0], 10)
 		C.g322_call_field_94(w516, 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
-		v8 := uint8(C.sub_40A180(C.short(*(*int16)(unsafe.Add(v5, 52)))))
+		v8 := uint8(C.sub_40A180(C.short((*server.Settings2)(unsafe.Pointer(v5)).Field52)))
 		C.nox_itow(C.int(v8), &wideBuf[0], 10)
 		C.g322_call_field_94(w520, 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
 		C.sub_4580E0(C.int(uintptr(v5)))
@@ -274,31 +274,31 @@ func sub_457B60(a1 C.int) C.int {
 		C.nox_xxx_wnd_46ABB0(v9, 0)
 		w536 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046536)))
 		C.nox_xxx_wnd_46ABB0(w536, 0)
-		*(*uint32)(unsafe.Pointer(uintptr(C.dword_5d4594_1046536) + 4)) |= 8
+		(*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046536))).flags |= 8
 		w504 := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046504)))
 		C.nox_xxx_wnd_46ABB0(w504, 1)
 		C.sub_46AD20((*C.uint)(unsafe.Pointer(w504)), 10134, 10135, 0)
 		C.sub_46ACE0((*C.uint)(unsafe.Pointer(w492)), 10141, 10141, 1)
 		v5 = unsafe.Pointer(uintptr(uint32(a1)))
-		C.nox_client_guiserv_updateMapList_458230(C.int(*(*uint16)(unsafe.Add(v5, 52))), (*C.char)(v5), false)
-		C.nox_itow(C.int(*(*uint16)(unsafe.Add(v5, 54))), &wideBuf[0], 10)
+		C.nox_client_guiserv_updateMapList_458230(C.int((*server.Settings2)(unsafe.Pointer(v5)).Field52), (*C.char)(v5), false)
+		C.nox_itow(C.int((*server.Settings2)(unsafe.Pointer(v5)).Field54), &wideBuf[0], 10)
 		C.g322_call_field_94(w516, 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
-		C.nox_itow(C.int(*(*uint8)(unsafe.Add(v5, 56))), &wideBuf[0], 10)
+		C.nox_itow(C.int((*server.Settings2)(unsafe.Pointer(v5)).Field56), &wideBuf[0], 10)
 		C.g322_call_field_94(w520, 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
 	}
 	v11 := C.nox_xxx_wndGetChildByID_46B0C0(w508, 10331)
 	if bool(C.nox_xxx_CheckGameplayFlags_417DA0(2)) {
-		*(*uint32)(unsafe.Add(unsafe.Pointer(v11), 36)) |= 4
+		v11.draw_data.field_0 |= 4
 	}
 	v13 := C.nox_xxx_wndGetChildByID_46B0C0(w508, 10333)
 	if bool(C.nox_xxx_CheckGameplayFlags_417DA0(1)) {
-		*(*uint32)(unsafe.Add(unsafe.Pointer(v13), 36)) |= 4
+		v13.draw_data.field_0 |= 4
 	}
 	v15 := C.nox_xxx_wndGetChildByID_46B0C0(w492, 10119)
-	v16 := C.nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short(*(*int16)(unsafe.Add(v5, 52))))
+	v16 := C.nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short((*server.Settings2)(unsafe.Pointer(v5)).Field52))
 	C.g322_call_field_94(v15, 16385, C.uintptr_t(uintptr(unsafe.Pointer(v16))), 0)
 	C.sub_459880(C.int(uintptr(v5)))
-	v17 := uint32(*(*uint16)(unsafe.Add(v5, 52)))
+	v17 := uint32((*server.Settings2)(unsafe.Pointer(v5)).Field52)
 	return C.sub_457F30(C.int((v17 >> 12) & 1))
 }
 
@@ -334,7 +334,7 @@ func nox_xxx_guiServerOptionsProc_458590(a1, a2, a3, a4 C.int) C.int {
 //export sub_459150
 func sub_459150() C.char {
 	v0 := unsafe.Pointer(C.sub_4165B0())
-	if (*(*uint8)(unsafe.Add(v0, 52)) & 0x60) != 0 {
+	if ((*server.Settings2)(unsafe.Pointer(v0)).Field52 & 0x60) != 0 {
 		for i := int32(C.nox_xxx_getTeamCounter_417DD0()); i < 2; i++ {
 			v2 := C.nox_xxx_teamCreate_4186D0(0)
 			v3 := C.int(1)
@@ -347,12 +347,12 @@ func sub_459150() C.char {
 				v4 := C.nox_server_teamTitle_418C20(v3)
 				C.sub_418800((*C.wchar2_t)(unsafe.Pointer(v2)), v4, 1)
 			}
-			*(*uint8)(unsafe.Add(unsafe.Pointer(v2), 56)) = uint8(v3)
+			(*server.Team)(unsafe.Pointer(v2)).ColorInd = server.TeamColor(v3)
 			C.sub_4184D0((*C.nox_team_t)(unsafe.Pointer(v2)))
 		}
 		C.nox_xxx_SetGameplayFlag_417D50(4)
 	}
-	v5b := *(*uint8)(unsafe.Add(v0, 57))
+	v5b := (*server.Settings2)(unsafe.Pointer(v0)).Field57
 	var v6 *C.char
 	if v5b != 0 {
 		v6 = C.sub_409B80()
@@ -365,25 +365,25 @@ func sub_459150() C.char {
 		v8 := C.nox_strcmpi(v6, v7)
 		C.sub_4165F0(1, 0)
 		v9 := unsafe.Pointer(C.sub_4165D0(0))
-		C.nox_xxx_gameSetServername_40A440((*C.char)(unsafe.Add(v9, 9)))
-		flags := *(*uint16)(unsafe.Add(v9, 52))
+		C.nox_xxx_gameSetServername_40A440((*C.char)(unsafe.Pointer(&(*server.Settings2)(v9).Field0[9])))
+		flags := (*server.Settings2)(unsafe.Pointer(v9)).Field52
 		if ((flags >> 8) & 0x10) == 0 {
-			C.sub_409FB0_settings(C.short(flags), C.ushort(*(*uint16)(unsafe.Add(v9, 54))))
-			C.sub_40A040_settings(C.short(flags), C.uchar(*(*uint8)(unsafe.Add(v9, 56))))
+			C.sub_409FB0_settings(C.short(flags), C.ushort((*server.Settings2)(unsafe.Pointer(v9)).Field54))
+			C.sub_40A040_settings(C.short(flags), C.uchar((*server.Settings2)(unsafe.Pointer(v9)).Field56))
 		}
 		if bool(C.nox_common_gameFlags_check_40A5C0(128)) {
 			C.nox_common_gameFlags_unset_40A540(49152)
 			C.nox_xxx_setGameFlags_40A4D0(C.uint(flags & 0xC000))
 		}
-		*(*uint8)(unsafe.Add(v9, 57)) = 0
+		(*server.Settings2)(unsafe.Pointer(v9)).Field57 = 0
 		if v8 != 0 {
 			v19, freeV19 := alloc.New([16]C.char{})
 			defer freeV19()
-			v10 := *memmap.PtrUint8(0x587000, 131672)
-			C.strcpy(&v19[0], v6)
-			n := C.strlen(&v19[0])
-			*(*uint32)(unsafe.Pointer(&v19[n])) = *memmap.PtrUint32(0x587000, 131668)
-			*(*uint8)(unsafe.Pointer(&v19[n+4])) = v10
+			buf := (*[16]byte)(unsafe.Pointer(v19))
+			alloc.StrCopyZeroP(buf[:], (*byte)(unsafe.Pointer(v6)))
+			if !appendMapSuffix(buf[:], memmap.PtrT[[5]byte](0x587000, 131668)[:]) {
+				return 0
+			}
 			C.nox_xxx_mapLoad_4D2450(&v19[0])
 			C.sub_416690()
 			C.sub_4165D0(1)
@@ -487,7 +487,7 @@ func sub_459700() C.int {
 	sRul, freeRul := alloc.CString("user.rul")
 	defer freeRul()
 	C.sub_57A9F0(v0, (*C.char)(unsafe.Pointer(sRul)))
-	C.sub_57A1E0((*C.int)(unsafe.Pointer(v0)), (*C.char)(unsafe.Pointer(sRul)), nil, 5, C.short(*(*int16)(unsafe.Add(unsafe.Pointer(v0), 52))))
+	C.sub_57A1E0((*C.int)(unsafe.Pointer(v0)), (*C.char)(unsafe.Pointer(sRul)), nil, 5, C.short((*server.Settings2)(unsafe.Pointer(v0)).Field52))
 	C.sub_459880(C.int(uintptr(unsafe.Pointer(v0))))
 	return C.sub_459D50(1)
 }
@@ -548,24 +548,24 @@ func sub_459AA0(a1p unsafe.Pointer) *C.char {
 //export sub_459C30
 func sub_459C30() C.int {
 	v0 := C.nox_xxx_cliGamedataGet_416590(1)
-	C.sub_453F70(unsafe.Add(unsafe.Pointer(v0), 24))
-	C.sub_4535E0((*C.int)(unsafe.Add(unsafe.Pointer(v0), 44)))
-	C.sub_4535F0(C.int(*(*uint32)(unsafe.Add(unsafe.Pointer(v0), 48))))
+	C.sub_453F70(unsafe.Pointer(&(*server.Settings2)(unsafe.Pointer(v0)).Field24))
+	C.sub_4535E0((*C.int)(unsafe.Pointer(&(*server.Settings2)(unsafe.Pointer(v0)).Field44)))
+	C.sub_4535F0(C.int((*server.Settings2)(unsafe.Pointer(v0)).Field48))
 	if C.dword_5d4594_1046492 == 0 {
 		return 0
 	}
 	C.sub_459880(C.int(uintptr(unsafe.Pointer(v0))))
 	C.sub_4BDF70((*C.int)(unsafe.Pointer(v0)))
-	C.nox_client_guiserv_updateMapList_458230(C.int(*(*uint16)(unsafe.Add(unsafe.Pointer(v0), 52))), v0, false)
+	C.nox_client_guiserv_updateMapList_458230(C.int((*server.Settings2)(unsafe.Pointer(v0)).Field52), v0, false)
 	sub_457460(C.int(uintptr(unsafe.Pointer(v0))))
 	v2 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046492))), 10119)
-	v3 := C.nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short(*(*int16)(unsafe.Add(unsafe.Pointer(v0), 52))))
+	v3 := C.nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short((*server.Settings2)(unsafe.Pointer(v0)).Field52))
 	return C.g322_call_field_94(v2, 16385, C.uintptr_t(uintptr(unsafe.Pointer(v3))), 0)
 }
 
 //export nox_xxx_cliNextMinimapObj_459EC0
 func nox_xxx_cliNextMinimapObj_459EC0(a1 C.int) C.int {
-	next := C.int(*(*uint32)(unsafe.Pointer(uintptr(uint32(a1)) + 408)))
+	next := C.int(uintptr(unsafe.Pointer(AsDrawableP(intPtr(a1)).Field_102)))
 	if a1 != 0 && a1 == next {
 		panic("nox_xxx_cliNextMinimapObj_459EC0: infinite loop!")
 	}

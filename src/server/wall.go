@@ -766,7 +766,7 @@ func (w *Wall) IsEnabled() bool {
 	if w == nil {
 		return false
 	}
-	v3 := *(*byte)(unsafe.Add(w.Data, 21))
+	v3 := (*SecretWallData)(w.Data).State
 	return v3 == 1 || v3 == 2
 }
 
@@ -847,7 +847,7 @@ func (s *Server) Sub_57B500(pos image.Point, flags byte) int8 {
 		return -1
 	}
 	if !wl.Flags4.Has(wall.FlagDoor) {
-		if flags&0x40 == 0 && wl.Flags4.Has(wall.FlagWindow) || wl.Flags4.Has(wall.FlagSecret) && int32(*(*uint8)(unsafe.Add(wl.Data, 22))) > 11 {
+		if flags&0x40 == 0 && wl.Flags4.Has(wall.FlagWindow) || wl.Flags4.Has(wall.FlagSecret) && int32((*SecretWallData)(wl.Data).Progress) > 11 {
 			return -1
 		}
 		return int8(wl.Dir0)
@@ -859,9 +859,9 @@ func (s *Server) Sub_57B500(pos image.Point, flags byte) int8 {
 	if obj == nil {
 		return -1
 	}
-	ud := obj.UpdateData // TODO: which one? door?
+	ud := (*DoorUpdateData)(obj.UpdateData)
 	if flags&0x8 != 0 {
-		if *(*uint8)(unsafe.Add(ud, 1)) == 0 {
+		if ud.Lock == 0 {
 			return -1
 		}
 		if s.Doors.keyHolderSet && s.DoorCheckKey(s.Doors.keyHolder, obj) != nil {
@@ -872,8 +872,8 @@ func (s *Server) Sub_57B500(pos image.Point, flags byte) int8 {
 	if int32(int8(flags)) >= 0 && obj.SubClass().Has(0x4) {
 		return -1
 	}
-	ang := *(*uint32)(unsafe.Add(ud, 12))
-	if ang != *(*uint32)(unsafe.Add(ud, 4)) {
+	ang := ud.Angle
+	if ang != ud.TargetAngle {
 		return -1
 	}
 	dp := DoorSize(byte(ang))
@@ -1079,7 +1079,7 @@ func (s *Server) mapTraceRayImpl(pi image.Point, p1, p2 types.Pointf, flags MapT
 	} else {
 		wl = s.Walls.GetWallAtGrid(pi)
 	}
-	if wl == nil || flags.Has(MapTraceFlag8) && wl.Flags4.Has(wall.FlagSecret) && *(*byte)(unsafe.Add(wl.Data, 20))&0x2 != 0 {
+	if wl == nil || flags.Has(MapTraceFlag8) && wl.Flags4.Has(wall.FlagSecret) && (*SecretWallData)(wl.Data).Flags&0x2 != 0 {
 		return nil
 	}
 	flags2 := s.Walls.DefByInd(int(wl.Tile1)).Flags32

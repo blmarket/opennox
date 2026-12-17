@@ -11,6 +11,7 @@ import (
 
 	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_firewalkTick_52ED40
@@ -26,9 +27,10 @@ func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 			*memmap.PtrUint32(0x5D4594, base+uintptr(4*i)) = uint32(GetServer().S().Types.IndByID(name))
 		}
 	}
-	last := (*types.Pointf)(unsafe.Add(p, 72))
-	prev := (*types.Pointf)(unsafe.Add(p, 80))
-	pos := AsPointf(unsafe.Add(dst, 56))
+	ds := (*server.DurSpell)(p)
+	last := (*types.Pointf)(unsafe.Pointer(&ds.Field72))
+	prev := (*types.Pointf)(unsafe.Pointer(&ds.Field80))
+	pos := AsObjectP(dst).PosVec
 	if ldU32(p, 60) == ldU32(p, 64) {
 		*last, *prev = pos, pos
 		stU32(p, 64, ldU32(p, 64)+1)
@@ -76,7 +78,7 @@ func sub_52EF30(id C.int) C.int {
 		}
 	}
 	stU16(p, 72, ldU16(src, 124))
-	pos := AsPointf(unsafe.Add(src, 56))
+	pos := AsObjectP(src).PosVec
 	if charge := GetServer().S().NewObjectByTypeID("ForceOfNatureCharge"); charge != nil {
 		nox_xxx_createAt_4DAA50(asObjectC(charge), nil, C.float(pos.X), C.float(pos.Y))
 		stU32(p, 76, uint32(uintptr(charge.CObj())))
@@ -119,11 +121,11 @@ func sub_52EFD0(id C.int) C.int {
 	}
 	s := GetServer().S()
 	if ball := s.NewObjectByTypeID("DeathBall"); ball != nil {
-		start := AsPointf(unsafe.Add(p, 28))
+		start := (*server.DurSpell)(p).Pos
 		dir := ldU16(p, 72)
 		offset := 0.0
 		if trap == 0 {
-			start = AsPointf(unsafe.Add(src, 56))
+			start = AsObjectP(src).PosVec
 			dir = ldU16(src, 124)
 			offset = deathBallOffset(src)
 		}

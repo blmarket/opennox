@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the found units of scripts, the names of players (of the list at 1599676), the
@@ -41,13 +42,12 @@ func sub_50EEC0(a1 *C.nox_trade_item_t) C.int {
 	item := unsafe.Pointer(a1.item)
 	fl := uint32(0x1001000)
 	kind := uint32(255)
-	p := memmap.PtrOff(0x581450, 10308)
-	for {
-		if ldU32(item, 8)&fl != 0 && (ldU32(p, 0) == 0 || ldU32(p, 0)&ldU32(item, 12) != 0) {
+	tbl := (*[1 << 16][2]uint32)(memmap.PtrOff(0x581450, 10308))
+	for i := 0; ; i++ {
+		if ldU32(item, 8)&fl != 0 && (tbl[i][0] == 0 || tbl[i][0]&ldU32(item, 12) != 0) {
 			break
 		}
-		fl = ldU32(p, 4)
-		p = unsafe.Add(p, 8)
+		fl = tbl[i][1]
 		kind--
 		if fl == 0 {
 			break
@@ -108,7 +108,7 @@ func sub_509CF0(a1 *C.char, a2 C.char, a3 C.int) C.int {
 func sub_509D80(a1 C.int) C.int {
 	// Whether a player has the name of the player a1.
 	for _, it := range playerNames() {
-		if C.strcmp(&it.name[0], (*C.char)(unsafe.Add(intPtr(a1), 2096))) == 0 {
+		if C.strcmp(&it.name[0], (*C.char)(unsafe.Pointer(&(*server.Player)(intPtr(a1)).Field2096Buf[0]))) == 0 {
 			return 1
 		}
 	}

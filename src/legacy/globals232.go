@@ -148,7 +148,7 @@ func scanFloat(s unsafe.Pointer) (C.float, unsafe.Pointer, bool) {
 	if end == p {
 		return 0, nil, false
 	}
-	return v, unsafe.Add(s, i), true
+	return v, unsafe.Pointer(&unsafe.Slice((*byte)(s), i+1)[i]), true
 }
 
 //export sub_536550
@@ -196,6 +196,6 @@ func nox_xxx_monsterTestBlockShield_533E70(a1 *nox_object_t) C.int {
 	// sub_533EB0: of the nearest (of its distance at 2487988, of 1e9 at most), or 0.
 	*memmap.PtrUint32(0x5D4594, 2487956) = 0
 	*memmap.PtrUint32(0x5D4594, 2487988) = 1315859240 // 1e9
-	nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Add(unsafe.Pointer(a1), 56)), 100.0, unsafe.Pointer(C.sub_533EB0), a1)
+	nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(a1)).PosVec)), 100.0, unsafe.Pointer(C.sub_533EB0), a1)
 	return C.int(memmap.Uint32(0x5D4594, 2487956))
 }

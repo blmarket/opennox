@@ -31,8 +31,14 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 C.int, a2 *C.uint32_t) C.int {
 	if v2 == nil {
 		return 1
 	}
-	if ldU32(v2, 84) == 0 {
-		stU32(v2, 84, uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Add(v2, 4)))))
+	type staffUseData337 struct {
+		Field0 uint32
+		Name   [80]byte
+		TypeID uint32
+	}
+	sd := (*staffUseData337)(v2)
+	if sd.TypeID == 0 {
+		sd.TypeID = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&sd.Name[0]))))
 	}
 	if ldU8(v2, 109) != 0 && ldU8(v2, 108) == 0 {
 		nox_xxx_aud_501960(222, (*C.nox_object_t)(p1), 0, 0)
@@ -279,7 +285,7 @@ func nox_xxx_mobCastInversion_5408D0(a1 C.int) C.int {
 	}
 	*memmap.PtrUint32(0x5D4594, 2489156) = 0
 	v7 := float32(s.Balance.Float("InversionRange") * 0.5)
-	nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Add(p1, 56)), v7, C.g337_fn_540B60(), (*nox_object_t)(p1))
+	nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), v7, C.g337_fn_540B60(), (*nox_object_t)(p1))
 	if memmap.Uint32(0x5D4594, 2489156) == 0 {
 		return 0
 	}
@@ -308,7 +314,7 @@ func nox_xxx_mobCast_541300(a1 C.int, a2 *C.uint32_t, a3 C.int) C.char {
 	if ldU32(v3, 1440)&0x20000 != 0 {
 		nox_xxx_mobMorphToPlayer_4FAAF0(a2)
 	}
-	nox_xxx_mobCalcDir_533CC0(C.int(uintptr(p2)), (*C.float)(unsafe.Add(p3, 4)))
+	nox_xxx_mobCalcDir_533CC0(C.int(uintptr(p2)), (*C.float)(unsafe.Pointer(&(*server.SpellAcceptArg)(p3).Pos.X)))
 	nox_xxx_castSpellByUser_4FDD20(int(a1), (*nox_object_t)(p2), p3)
 	v4 := ldU32(v3, 1440)
 	if v4&0x20000 != 0 {
@@ -320,9 +326,10 @@ func nox_xxx_mobCast_541300(a1 C.int, a2 *C.uint32_t, a3 C.int) C.char {
 //export nox_xxx_mobActionCast_5413B0
 func nox_xxx_mobActionCast_5413B0(a1p *C.nox_object_t, a2 C.int) C.char {
 	p1 := unsafe.Pointer(a1p)
-	v2 := uintptr(ldU32(p1, 187*4))
-	top := int(int8(ldU8(unsafe.Pointer(v2), 544)))
-	v3 := unsafe.Pointer(v2 + uintptr(24*(top+23)))
+	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)
+	v2 := uintptr(unsafe.Pointer(ud))
+	top := int(ud.AIStackInd)
+	v3 := unsafe.Pointer(&ud.AIStack[top])
 	if b482 := ldU8(unsafe.Pointer(v2), 482); b482 != 0 {
 		return C.char(b482)
 	}

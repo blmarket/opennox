@@ -93,7 +93,7 @@ func nox_xxx_clientEquipWeaponArmor_417AA0(a1 C.char, a2, a3, a4 C.int) *C.char 
 			return (*C.char)(pl)
 		}
 	}
-	e := unsafe.Add(pl, off+24*k)
+	e := unsafe.Pointer(&(*[4096]byte)(pl)[off+24*k])
 	stU32(e, 0, uint32(a3))
 	return equipModifiers(e, a4)
 }
@@ -119,7 +119,7 @@ func nox_xxx_clientEquip_49A3D0(a1 C.char, a2, a3, a4 C.int) *C.char {
 			return (*C.char)(npc)
 		}
 	}
-	e := unsafe.Add(npc, off+24*k)
+	e := unsafe.Pointer(&(*[2048]byte)(npc)[off+24*k])
 	stU32(e, 0, uint32(a3))
 	stU32(npc, flags, ldU32(npc, flags)|uint32(a3))
 	return equipModifiers(e, a4)

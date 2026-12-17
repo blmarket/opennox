@@ -35,8 +35,9 @@ func nox_xxx_gameSetMapPath_409D70(a1 *C.char) *C.char {
 	var n C.int
 	var ret *C.char
 	if v2 := C.strrchr(a1, 92); v2 != nil {
-		n = C.int(C.strlen((*C.char)(unsafe.Add(unsafe.Pointer(v2), 1)))) - 4
-		ret = C.strncpy(name, (*C.char)(unsafe.Add(unsafe.Pointer(v2), 1)), C.size_t(n))
+		after := &unsafe.Slice(v2, 2)[1]
+		n = C.int(C.strlen(after)) - 4
+		ret = C.strncpy(name, after, C.size_t(n))
 	} else {
 		n = C.int(C.strlen(path)) - 4
 		if n < 0 {
@@ -44,7 +45,7 @@ func nox_xxx_gameSetMapPath_409D70(a1 *C.char) *C.char {
 		}
 		ret = C.strncpy(name, path, C.size_t(n))
 	}
-	*(*uint8)(unsafe.Add(unsafe.Pointer(name), int(n))) = 0
+	unsafe.Slice((*uint8)(unsafe.Pointer(name)), int(n)+1)[n] = 0
 	C.nox_server_gameSettingsUpdated = 1
 	return ret
 }

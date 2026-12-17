@@ -77,7 +77,7 @@ func nox_xxx_sendGeneratorSpawnFX_523830(coords *C.int4, arg C.short) {
 //export nox_xxx_netSendShieldFx_523670
 func nox_xxx_netSendShieldFx_523670(unit C.int, source *C.float) C.int {
 	p := intPtr(unit)
-	pos := (*C.float2)(unsafe.Add(p, 56))
+	pos := (*C.float2)(unsafe.Pointer(&AsObjectP(p).PosVec))
 	angle := C.int(int16(ldU16(p, 124)))
 	if source != nil {
 		src := (*C.float2)(unsafe.Pointer(source))
@@ -95,7 +95,7 @@ func nox_xxx_netUpdateObjectSpecial_527E50(player, obj *C.nox_object_t) C.int {
 		return 1
 	}
 	p := unsafe.Pointer(obj)
-	flags := (*uint32)(unsafe.Add(p, 560+4*int(ind)))
+	flags := &AsObjectP(p).Field140[ind]
 	if *flags&0xfff0000 == 0 {
 		return 0
 	}

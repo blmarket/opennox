@@ -27,13 +27,18 @@ func typeIndByName(name string) uint32 {
 	return uint32(GetServer().S().Types.IndByID(name))
 }
 
+type droppableItemRec struct {
+	Name    *C.char
+	TypeInd uint32
+	Flags   uint32
+}
+
 //export sub_53EC40
 func sub_53EC40() *C.char {
 	// Sets the indexes of the types of the droppable items (of 12 bytes, at 0x587000+279432).
-	p := memmap.PtrOff(0x587000, 279432)
-	for name := ldPtr(p, 0); name != nil; name = ldPtr(p, 0) {
-		stU32(p, 4, uint32(nox_xxx_getNameId_4E3AA0((*C.char)(name))))
-		p = unsafe.Add(p, 12)
+	tbl := (*[1 << 16]droppableItemRec)(memmap.PtrOff(0x587000, 279432))
+	for i := 0; tbl[i].Name != nil; i++ {
+		tbl[i].TypeInd = uint32(nox_xxx_getNameId_4E3AA0(tbl[i].Name))
 	}
 	C.dword_5d4594_2488728 = 1
 	return nil
@@ -44,18 +49,19 @@ func droppableItem(a1 C.int) int {
 	if C.dword_5d4594_2488728 == 0 {
 		sub_53EC40()
 	}
-	if memmap.Uint32(0x587000, 279432) == 0 {
+	tbl := (*[1 << 16]droppableItemRec)(memmap.PtrOff(0x587000, 279432))
+	if tbl[0].Name == nil {
 		return -1
 	}
 	typ := uint32(ldU16(intPtr(a1), 4))
-	i := 0
-	for p := memmap.PtrOff(0x587000, 279432); ldU32(p, 4) != typ; p = unsafe.Add(p, 12) {
-		if ldU32(p, 12) == 0 {
+	for i := 0; ; i++ {
+		if tbl[i].TypeInd == typ {
+			return i
+		}
+		if tbl[i+1].Name == nil {
 			return -1
 		}
-		i++
 	}
-	return i
 }
 
 //export nox_xxx_ItemIsDroppable_53EBF0
@@ -115,14 +121,18 @@ func sub_4C2DD0(a1 C.int) C.int {
 
 // summonSlot is the first of the 4 summon slots (of 32 bytes, at 1321052) from i that is used.
 func summonSlot(i int32) *C.char {
-	end := int32(uintptr(memmap.PtrOff(0x5D4594, 1321188)))
-	for p := unsafe.Add(memmap.PtrOff(0x5D4594, 1321060), 32*int(i)); ldU32(p, 0) == 0; i++ {
-		p = unsafe.Add(p, 32)
-		if int32(uintptr(p)) >= end {
-			return nil
+	type summonSlotRec struct {
+		_    [8]byte
+		Used uint32
+		_    [20]byte
+	}
+	slots := (*[4]summonSlotRec)(memmap.PtrOff(0x5D4594, 1321052))
+	for ; i < 4; i++ {
+		if slots[i].Used != 0 {
+			return (*C.char)(unsafe.Pointer(&slots[i]))
 		}
 	}
-	return (*C.char)(unsafe.Add(memmap.PtrOff(0x5D4594, 1321052), 32*int(i)))
+	return nil
 }
 
 //export sub_4C2D60
@@ -190,12 +200,19 @@ func nox_xxx_unitIsDangerous_547120(a1p, a2p *C.nox_object_t) C.short {
 func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	// A quest map (of 32 bytes, at 1525132) at random, among the ones played less (at 24) and not
 	// recently (at 28), but the last one (of the index at 0x587000+191880).
+	type questMapEntry struct {
+		ID    uint32
+		Name  [20]C.char
+		Count uint32
+		Last  uint32
+	}
 	n := int32(C.dword_5d4594_1548476)
+	entries := (*[1 << 16]questMapEntry)(memmap.PtrOff(0x5D4594, 1525132))
 	entry := func(i int32) unsafe.Pointer {
-		return unsafe.Add(memmap.PtrOff(0x5D4594, 1525132), 32*int(i))
+		return unsafe.Pointer(&entries[i])
 	}
 	name := func(i int) *C.char {
-		return (*C.char)(unsafe.Add(memmap.PtrOff(0x5D4594, 1525136), 32*i))
+		return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(int32(1525136)+32*int32(i))))
 	}
 	if n == 0 {
 		return nil
@@ -232,7 +249,7 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	last := memmap.Uint32(0x587000, 191880)
 	ok := func(i int32) bool {
 		e := entry(i)
-		lastMap := ldU32(unsafe.Add(memmap.PtrOff(0x5D4594, 1525132), int(int32(32*last))), 0)
+		lastMap := memmap.Uint32(0x5D4594, uintptr(int32(1525132)+int32(32*last)))
 		return ldU32(e, 24) < most && uint32(i) != last && ldU32(e, 0) != lastMap &&
 			uint32(C.dword_5d4594_1548480)-ldU32(e, 28) > 4
 	}

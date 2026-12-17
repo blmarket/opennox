@@ -36,7 +36,7 @@ func spellTypeID(off uintptr, name string) uint32 {
 // Fists and meteors also check the extra ray flag outside quest mode.
 func spellDestination(source, args C.int, falling bool) (types.Pointf, bool) {
 	p := intPtr(source)
-	dest := AsPointf(unsafe.Add(intPtr(args), 4))
+	dest := (*server.SpellAcceptArg)(intPtr(args)).Pos
 	flags := server.MapTraceFlags(9)
 	if falling && !bool(nox_common_gameFlags_check_40A5C0(2048)) {
 		flags = 73
@@ -182,7 +182,7 @@ func nox_xxx_castMeteor_52D9D0(id, owner, caster, source, args, level C.int) C.i
 		return 0
 	}
 	if spawnFallingSpell(typ, caster, level, dest, "MeteorDamage", "MeteorSpeed") != nil {
-		nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*C.float2)(unsafe.Add(intPtr(args), 4)), 0, 0)
+		nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*C.float2)(unsafe.Pointer(&(*server.SpellAcceptArg)(intPtr(args)).Pos)), 0, 0)
 	}
 	return 1
 }
@@ -249,7 +249,7 @@ func sub_52DD50(id, owner, caster, source C.int, args unsafe.Pointer) C.int {
 func nox_xxx_castEquake_52DE40(id, owner, caster, source, args, level C.int) C.int {
 	*memmap.PtrUint32(0x5D4594, 2487700) = uint32(level)
 	s := GetServer().S()
-	pos := unsafe.Add(intPtr(source), 56)
+	pos := unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec)
 	s.Map.EachObjInCircle(AsPointf(pos), float32(s.Balance.Float("EarthquakeRange")), func(it *server.Object) bool {
 		nox_xxx_equakeDamage_52DEC0(C.int(uintptr(it.CObj())), source)
 		return true

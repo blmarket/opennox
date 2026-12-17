@@ -17,10 +17,10 @@ func nox_xxx_objGetTeamByNetCode_418C80(a1 C.int) *C.uint32_t {
 	// dynamic drawable of it of the client, or none.
 	if nox_common_gameFlags_check_40A5C0(1) {
 		if v1 := nox_server_getObjectFromNetCode_4ECCB0(a1); v1 != nil {
-			return (*C.uint32_t)(unsafe.Add(unsafe.Pointer(v1), 48))
+			return (*C.uint32_t)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(v1)).TeamVal))
 		}
 	} else if v3 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(a1)); v3 != nil {
-		return (*C.uint32_t)(unsafe.Add(unsafe.Pointer(v3), 24))
+		return (*C.uint32_t)(unsafe.Pointer(&asDrawable(v3).TeamVal))
 	}
 	return nil
 }
@@ -36,8 +36,8 @@ func sub_4DF2E0(a1 C.int) {
 		sub_4197C0((*C.wchar2_t)(unsafe.Pointer(i)), a1)
 		for j := nox_xxx_getFirstPlayerUnit_4DA7C0(); j != nil; j = nox_xxx_getNextPlayerUnit_4DA7F0(j) {
 			jp := unsafe.Pointer(j)
-			if nox_xxx_teamCompare2_419180(unsafe.Add(jp, 48), C.uchar(ldU8(unsafe.Pointer(i), 57))) != 0 {
-				sub_4198A0(C.int(uintptr(jp)+48), a1, C.int(ldU32(jp, 36)))
+			if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(jp).TeamVal), C.uchar(ldU8(unsafe.Pointer(i), 57))) != 0 {
+				sub_4198A0(C.int(uintptr(unsafe.Pointer(&AsObjectP(jp).TeamVal))), a1, C.int(ldU32(jp, 36)))
 			}
 		}
 	}

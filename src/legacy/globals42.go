@@ -34,7 +34,7 @@ func sub_507000(a1 *C.nox_vote_t) C.int {
 	}
 	n := uint32(0)
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if a1.field_20 != 1 || nox_xxx_servCompareTeams_419150(C.int(a1.team), C.int(uintptr(unsafe.Add(unsafe.Pointer(u), 48)))) != 0 {
+		if a1.field_20 != 1 || nox_xxx_servCompareTeams_419150(C.int(a1.team), C.int(uintptr(unsafe.Pointer(&AsObjectP(unsafe.Pointer(u)).TeamVal)))) != 0 {
 			n++
 		}
 	}

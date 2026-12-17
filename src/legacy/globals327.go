@@ -32,6 +32,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_onFrameLightning_52F8A0
@@ -53,7 +54,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 	if ldU32(pSrc, 20) != 0 {
 		*memmap.PtrUint32(0x5D4594, 2487820) = ldU32(pSrc, 28)
 		*memmap.PtrUint32(0x5D4594, 2487824) = ldU32(pSrc, 32)
-		C.g327_units_in_circle_trap((*C.float2)(unsafe.Add(pSrc, 28)), C.float(lightningRange), C.int(ldU32(pSrc, 16)))
+		C.g327_units_in_circle_trap((*C.float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos)), C.float(lightningRange), C.int(ldU32(pSrc, 16)))
 		return 1
 	}
 	if ldU8(unsafe.Pointer(uintptr(ldU32(pSrc, 16))), 8)&4 != 0 &&
@@ -66,7 +67,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 	}
 	v4 := uintptr(ldU32(pSrc, 16))
 	if ldU8(unsafe.Pointer(v4), 8)&2 != 0 &&
-		C.sub_4FEA70(C.int(v4), (*C.float2)(unsafe.Add(pSrc, 28))) != 0 {
+		C.sub_4FEA70(C.int(v4), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos))) != 0 {
 		return 1
 	}
 	for v5 := uintptr(ldU32(pSrc, 104)); v5 != 0; {
@@ -110,7 +111,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 	}
 	if needSearch {
 		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
-		C.g327_units_in_circle_can((*C.float2)(unsafe.Add(pSrc, 28)), C.float(lightningRange), C.int(ldU32(pSrc, 16)))
+		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos)), C.float(lightningRange), C.int(ldU32(pSrc, 16)))
 		target = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
 		if target == 0 {
 			for i := uintptr(ldU32(pSrc, 104)); i != 0; i = uintptr(ldU32(unsafe.Pointer(i), 116)) {
@@ -137,7 +138,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range1 := float32(float64(lightningRange) * 0.94999999)
 		t0 := memmap.Uint32(0x5D4594, 2487844)
-		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(uintptr(t0)+56)), C.float(range1), C.int(t0))
+		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t0))).PosVec)), C.float(range1), C.int(t0))
 		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
 			v15 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
 			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v15)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
@@ -150,7 +151,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range2 := float32(float64(lightningRange) * 0.89999998)
 		t0 := memmap.Uint32(0x5D4594, 2487844)
-		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(uintptr(t0)+56)), C.float(range2), C.int(t0))
+		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t0))).PosVec)), C.float(range2), C.int(t0))
 		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
 			v16 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
 			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v16)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
@@ -162,7 +163,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		C.nox_xxx_lightningTarget_5d4594_2487908 = 0
 		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range3 := float32(float64(lightningRange) * 0.85000002)
-		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(uintptr(t1)+56)), C.float(range3), C.int(t1))
+		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t1))).PosVec)), C.float(range3), C.int(t1))
 		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
 			v17 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
 			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v17)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
@@ -174,7 +175,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		C.nox_xxx_lightningTarget_5d4594_2487908 = 0
 		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range4 := float32(float64(lightningRange) * 0.80000001)
-		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(uintptr(t2)+56)), C.float(range4), C.int(t2))
+		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t2))).PosVec)), C.float(range4), C.int(t2))
 		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
 			v18 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
 			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v18)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
@@ -247,7 +248,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		}
 		v24 := uintptr(ldU32(unsafe.Pointer(v21), 12*4))
 		if ldU32(unsafe.Pointer(v24), 16)&0x8020 != 0 {
-			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(v24+56)))
+			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(v24)).PosVec)))
 		}
 	}
 	for ; j != 0; j = uintptr(ldU32(unsafe.Pointer(j), 29*4)) {
@@ -365,7 +366,7 @@ func nox_xxx_lightningSpellTrapEffect_530020(a1, a2 C.int) {
 	if C.nox_xxx_mapTraceRay_535250(&v9, nil, nil, 9) != 0 {
 		dmg := int32(float32(GetServer().S().Balance.Float("LightningGlyphDamage")))
 		C.g327_call_damage(C.uint32_t(a1), 0, 0, C.int(dmg), 17)
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Add(p1, 56)))
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 		aud := nox_xxx_spellGetAud44_424800(43, 0)
 		nox_xxx_aud_501960(int32(aud), (*C.nox_object_t)(p1), 0, 0)
 	}

@@ -55,21 +55,30 @@ func nox_xxx_XFerDefault4F49A0(cf *cryptfile.CryptFile, v1 *server.Object, a2 un
 	return nil
 }
 
+type shopItemXfer struct {
+	TypeInd int32                  // 0, 0
+	Field4  uint8                  // 1, 4
+	_       [3]byte                // 1, 5
+	Field8  uint32                 // 2, 8
+	Mods    [4]*server.ModifierEff // 3, 12..24
+}
+
 func nox_xxx_XFer_ReadShopItem_52A840(a1 unsafe.Pointer, a2 int) {
 	s := noxServer
 	cf := cryptfile.Global()
+	item := (*shopItemXfer)(a1)
 	if a2 < 50 {
 		// TODO: why it's unused?
 		_, _ = cf.ReadU32()
 	}
 	b1, _ := cf.ReadU8()
-	*(*uint8)(unsafe.Add(a1, 4)) = b1
+	item.Field4 = b1
 
 	tname, _ := cf.ReadString8()
 	var typ *server.ObjectType
 	if tname != "" {
 		typ = s.Types.ByID(tname)
-		*(*int32)(unsafe.Add(a1, 0)) = int32(typ.Ind())
+		item.TypeInd = int32(typ.Ind())
 	}
 	if a2 >= 47 {
 		name, _ := cf.ReadString8()
@@ -83,7 +92,7 @@ func nox_xxx_XFer_ReadShopItem_52A840(a1 unsafe.Pointer, a2 int) {
 			default:
 				v4 = int(spell.ParseID(name))
 			}
-			*(*uint32)(unsafe.Add(a1, 8)) = uint32(v4)
+			item.Field8 = uint32(v4)
 		}
 	}
 	var mods [4]*server.ModifierEff
@@ -98,18 +107,16 @@ func nox_xxx_XFer_ReadShopItem_52A840(a1 unsafe.Pointer, a2 int) {
 		}
 	}
 
-	*(*unsafe.Pointer)(unsafe.Add(a1, 12)) = mods[0].C()
-	*(*unsafe.Pointer)(unsafe.Add(a1, 16)) = mods[1].C()
-	*(*unsafe.Pointer)(unsafe.Add(a1, 20)) = mods[2].C()
-	*(*unsafe.Pointer)(unsafe.Add(a1, 24)) = mods[3].C()
+	item.Mods = mods
 }
 
 func nox_xxx_XFer_WriteShopItem_52A5F0(a1 unsafe.Pointer) {
 	cf := cryptfile.Global()
-	cf.WriteU8(*(*uint8)(unsafe.Add(a1, 4)))
-	typ := noxServer.Types.ByInd(int(*(*int32)(unsafe.Add(a1, 0))))
+	item := (*shopItemXfer)(a1)
+	cf.WriteU8(item.Field4)
+	typ := noxServer.Types.ByInd(int(item.TypeInd))
 	cf.WriteString8(typ.ID())
-	pind := int(*(*int32)(unsafe.Add(a1, 8)))
+	pind := int(int32(item.Field8))
 	var pname string
 	switch typ.Xfer {
 	case legacy.Get_nox_xxx_XFerFieldGuide_4F6390():
@@ -120,13 +127,7 @@ func nox_xxx_XFer_WriteShopItem_52A5F0(a1 unsafe.Pointer) {
 		pname = spell.ID(pind).String()
 	}
 	cf.WriteString8(pname)
-	mods := [4]*server.ModifierEff{
-		*(**server.ModifierEff)(unsafe.Add(a1, 12)),
-		*(**server.ModifierEff)(unsafe.Add(a1, 16)),
-		*(**server.ModifierEff)(unsafe.Add(a1, 20)),
-		*(**server.ModifierEff)(unsafe.Add(a1, 24)),
-	}
-	for _, m := range mods {
+	for _, m := range item.Mods {
 		if m != nil {
 			cf.WriteString8(m.Name())
 		} else {

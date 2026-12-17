@@ -180,7 +180,7 @@ type ModifierEff struct { // obj_412ae0_t
 	ind4              uint32         // 1, 4
 	desc8             *uint16        // 2, 8
 	secdesc12         *uint16        // 3, 12
-	identdesc16       *uint16        // 4, 16
+	IdentDesc16       *uint16        // 4, 16
 	Price20           int32          // 5, 20
 	Color24           types.RGB      // 6, 24
 	_                 byte           // 6, 27
@@ -206,6 +206,12 @@ type ModifierEff struct { // obj_412ae0_t
 func (p *ModifierEff) C() unsafe.Pointer {
 	return unsafe.Pointer(p)
 }
+
+func (p *ModifierEff) NamePtr() *byte { return p.name0 }
+
+func (p *ModifierEff) DescPtr() *uint16 { return p.desc8 }
+
+func (p *ModifierEff) SecDescPtr() *uint16 { return p.secdesc12 }
 
 func (p *ModifierEff) Name() string {
 	return alloc.GoString(p.name0)
@@ -354,7 +360,7 @@ func (s *serverModifiers) nox_xxx_parseModifDesc_412AE0(typ int, arr []modifiers
 			p.secdesc12, _ = alloc.CString16(s.sm.GetStringInFile(strman.ID(v.SecondDesc), "Modifier.c"))
 		}
 		if v.IdentifyDesc != "" {
-			p.identdesc16, _ = alloc.CString16(s.sm.GetStringInFile(strman.ID(v.IdentifyDesc), "Modifier.c"))
+			p.IdentDesc16, _ = alloc.CString16(s.sm.GetStringInFile(strman.ID(v.IdentifyDesc), "Modifier.c"))
 		}
 		p.Price20 = int32(v.Price)
 		p.Color24 = types.RGB{R: byte(v.Color.R), G: byte(v.Color.G), B: byte(v.Color.B)}
@@ -600,7 +606,7 @@ func ModEffectParseFloat(_ *ModifierEff, p ModParseTarg, s string) bool {
 }
 
 func (s *Server) Nox_xxx_fireEffect_4E0550(a1 unsafe.Pointer, a2, src, targ *Object) {
-	v5 := *(*float32)(unsafe.Add(a1, 56))
+	v5 := (*ModifierEff)(a1).AttackPreHit52.Valf
 	if targ != nil {
 		targ.CallDamage(src, a2, int(v5), object.DamageExplosion)
 		s.Nox_xxx_netSparkExplosionFx_5231B0(targ.PosVec, byte(int8(int64(float64(v5)*10.0))))

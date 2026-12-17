@@ -192,7 +192,7 @@ func nox_xxx_mapGenMoveObject_527A10(raw *C.float, pos *C.float2) *C.float {
 		pt.field_0 = C.float(23 * int(float64(pt.field_0)*0.043478262+0.5))
 		pt.field_4 = C.float(23 * int(float64(pt.field_4)*0.043478262+0.5))
 	}
-	*(*C.float2)(unsafe.Add(p, 56)) = pt
+	*(*C.float2)(unsafe.Pointer(&AsObjectP(p).PosVec)) = pt
 	nox_xxx_createAt_4DAA50(obj, nil, pt.field_0, pt.field_4)
 	nox_xxx_unitClearPendingMB_4DB030()
 	return raw

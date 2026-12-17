@@ -43,7 +43,7 @@ func nox_xxx_updateSwitch_53B320(a1 *C.uint32_t) C.char {
 func moveSound(p unsafe.Pointer) uint8 {
 	set := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(p))
 	if set != nil {
-		nox_xxx_aud_501960(int32(ldU32(set, 72)), (*nox_object_t)(p), 0, 0)
+		nox_xxx_aud_501960(int32((*monsterSoundSet)(set).move_sound), (*nox_object_t)(p), 0, 0)
 	}
 	return uint8(uintptr(set))
 }
@@ -143,11 +143,11 @@ func nox_xxx_summonFinish_5010D0(a1 C.int) C.int {
 			return 1
 		}
 	}
-	obj := nox_xxx_unitDoSummonAt_5016C0(int(ldU16(d, 72)), (*float32)(unsafe.Add(d, 74)), (*nox_object_t)(ldPtr(d, 16)), C.uchar(ldU8(d, 82)))
+	obj := nox_xxx_unitDoSummonAt_5016C0(int(ldU16(d, 72)), (*float32)(unsafe.Pointer(&(*[86]byte)(d)[74])), (*nox_object_t)(ldPtr(d, 16)), C.uchar(ldU8(d, 82)))
 	if obj != nil {
 		nox_xxx_aud_501960(899, obj, 0, 0)
 	}
-	*(*uint8)(unsafe.Add(d, 85)) = 1
+	stU8(d, 85, 1)
 	return 1
 }
 

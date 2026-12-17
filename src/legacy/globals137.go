@@ -44,7 +44,7 @@ func sub_41DA70(a1 C.int, a2 C.short) C.int {
 	off := uintptr(58132 + 16*a1)
 	if v3 := memmap.Uint32(0x587000, off); v3 != 0 {
 		if v4 := int32(memmap.Uint32(0x587000, off+4)); v4 < 23 {
-			*(*uint16)(unsafe.Add(intPtr(C.int(v3)), 2*int(v4))) = uint16(a2)
+			(*[23]uint16)(intPtr(C.int(v3)))[v4] = uint16(a2)
 			*memmap.PtrUint32(0x587000, off+4)++
 			return 16 * a1
 		}

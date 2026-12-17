@@ -78,7 +78,10 @@ func nox_xxx_netSendReportNPC_4D93A0(a1, a2 C.int) *C.uint32_t {
 	if ldU8(p, 540) != 0 {
 		buf[2] |= 0x80
 	}
-	copy(buf[3:], unsafe.Slice((*byte)(unsafe.Add(ldPtr(p, 748), 2076)), 18))
+	copy(buf[3:], (*struct {
+		_      [2076]byte
+		Colors [18]byte
+	})(ldPtr(p, 748)).Colors[:])
 	res := (*C.uint32_t)(intPtr(nox_xxx_netSendPacket_4E5030(a1, unsafe.Pointer(&buf[0]), 21, 0, 1, 1)))
 	for it := ldPtr(p, 504); it != nil; it = ldPtr(it, 496) {
 		if ldU32(it, 16)&0x100 != 0 {

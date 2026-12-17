@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that copy names of the client, find names of abilities and of fields (in tables of
@@ -70,14 +71,13 @@ func sub_4240F0(a1 C.int, a2 *C.char, a3 C.int) C.int {
 
 //export sub_4F7950
 func sub_4F7950(a1p *nox_object_t) {
-	// Deletes the objects (of 3, at 168 of the data) of the player.
-	ud := ldPtr(unsafe.Pointer(a1p), 748)
-	for i := 0; i < 3; i++ {
-		if p := ldPtr(ud, 168+4*i); p != nil {
-			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
+	ud := (*server.PlayerUpdateData)(asObjectS(a1p).UpdateData)
+	for i, wp := range ud.Waypoints[:] {
+		if wp != nil {
+			nox_xxx_delayedDeleteObject_4E5CC0(asObjectC(wp))
 		}
-		stU32(ud, 168+4*i, 0)
+		ud.Waypoints[i] = nil
 	}
-	stU8(ud, 181, 0)
-	stU8(ud, 180, 0)
+	ud.WaypointIndex = 0
+	ud.WaypointCount = 0
 }

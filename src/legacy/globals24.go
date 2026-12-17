@@ -212,19 +212,19 @@ func sub_4A61E0(a1 *C.uint32_t, a2 C.int, a3 *C.uchar) *C.uchar {
 	// the window by the id of a1, by it; sets the value of a1 (at 32) to a2 and its number (9 for
 	// none, for a2 = 1).
 	c := unsafe.Slice((*uint8)(unsafe.Pointer(a3)), 3)
-	res := memmap.PtrOff(0x5D4594, uintptr(1307797+96*int(a2)))
+	colors := (*[33][3]byte)(memmap.PtrOff(0x5D4594, uintptr(1307796+96*int(a2))))
 	id := int(int32(*a1))
 	root := winAt(C.dword_5d4594_1308084)
 	v3 := uint32(0)
 	found := true
-	for ldU8(unsafe.Add(res, -1), 0) != c[0] || ldU8(res, 0) != c[1] || ldU8(res, 1) != c[2] {
+	for colors[v3][0] != c[0] || colors[v3][1] != c[1] || colors[v3][2] != c[2] {
 		v3++
-		res = unsafe.Add(res, 3)
 		if v3 >= 0x20 {
 			found = false
 			break
 		}
 	}
+	res := unsafe.Pointer(&colors[v3][1])
 	if found && a2 == 1 {
 		nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(root, id-10), 1)
 		w := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, id+10))

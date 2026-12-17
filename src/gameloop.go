@@ -743,15 +743,15 @@ func sub_4703F0() {
 		noxClient.GUI.Focus(nil)
 		legacy.Get_dword_5d4594_1090048().Hide()
 		legacy.Get_dword_5d4594_1090100().Hide()
-		*(*uint32)(unsafe.Add(*memmap.PtrPtr(6112660, 1090052), 4)) &= 0xFFFFFFF7
-		*(*uint32)(unsafe.Add(*memmap.PtrPtr(6112660, 1090056), 4)) &= 0xFFFFFFF7
+		(*gui.Window)(*memmap.PtrPtr(6112660, 1090052)).Flags &^= gui.StatusEnabled
+		(*gui.Window)(*memmap.PtrPtr(6112660, 1090056)).Flags &^= gui.StatusEnabled
 	case 1, 2:
 		legacy.Get_dword_5d4594_1090048().ShowModal()
 		sub := legacy.Get_dword_5d4594_1090100()
 		sub.ShowModal()
 		sub.Show()
-		*(*uint32)(unsafe.Add(*memmap.PtrPtr(6112660, 1090052), 4)) |= 8
-		*(*uint32)(unsafe.Add(*memmap.PtrPtr(6112660, 1090056), 4)) |= 8
+		(*gui.Window)(*memmap.PtrPtr(6112660, 1090052)).Flags |= gui.StatusEnabled
+		(*gui.Window)(*memmap.PtrPtr(6112660, 1090056)).Flags |= gui.StatusEnabled
 		legacy.Set_dword_587000_145664(1)
 	case 3, 4, 5:
 		legacy.Set_dword_587000_145664(1)
@@ -939,10 +939,17 @@ func nox_xxx_gameChangeMap_43DEB0() error {
 	return nil
 }
 
+type serverBrowserEntry struct {
+	_        [12]byte
+	Addr     [90]byte // 12
+	ResFlags int8     // 102
+}
+
 func nox_xxx_cliDrawConnectedLoop_43B360() int {
 	noxflags.SetGame(noxflags.GameFlag3)
 	noxflags.UnsetGame(noxflags.GameHost)
-	v0 := alloc.GoString((*byte)(unsafe.Add(legacy.Get_dword_5d4594_814624(), 12)))
+	srv := (*serverBrowserEntry)(legacy.Get_dword_5d4594_814624())
+	v0 := alloc.GoString(&srv.Addr[0])
 	if v0 == "" {
 		clientSetServerHost("localhost")
 	} else {
@@ -952,7 +959,7 @@ func nox_xxx_cliDrawConnectedLoop_43B360() int {
 		clientSetServerHost(v0)
 	}
 	writeConfigLegacy("nox.cfg")
-	v2 := *(*int8)(unsafe.Add(legacy.Get_dword_5d4594_814624(), 102))
+	v2 := srv.ResFlags
 	if v2 >= 0 {
 		videoSetMaxSize(noxVideoMax)
 	} else if res, ok := videoModeByID(byte(v2) & 0x7F); ok {

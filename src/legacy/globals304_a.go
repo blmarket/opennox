@@ -454,7 +454,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 						v128 := g304aLoadStr("Eliminated", 3452)
 						v395, free395 := newMessageText()
 						defer free395()
-						g304a_swprintf1(&v395[0], v128, unsafe.Add(p127, 4704))
+						g304a_swprintf1(&v395[0], v128, unsafe.Pointer(&(*server.Player)(p127).NameFinal[0]))
 						C.nox_xxx_clientPlaySoundSpecial_452D80(312, 100)
 						C.nox_xxx_printCentered_445490(&v395[0])
 					}
@@ -484,7 +484,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			v116 := ldU32(dp, 3)
 			v118 := raw & 0x7FFF
 			stU16(dp, 1, v118)
-			v333 := unsafe.Add(dp, 7)
+			v333 := unsafe.Pointer(&unsafe.Slice((*byte)(dp), 11)[7])
 			if ((raw >> 15) & 1) == 1 {
 				C.nox_xxx_clientEquipWeaponArmor_417AA0(C.char(ldU8(dp, 0)), C.int(v118), C.int(v116), C.int(uintptr(v333)))
 			} else {
@@ -517,7 +517,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					v143 := g304aLoadStr("SH_NearVictory", 3729)
 					v406, free406 := newMessageText()
 					defer free406()
-					g304a_swprintf1(&v406[0], v143, unsafe.Add(p142, 4704))
+					g304a_swprintf1(&v406[0], v143, unsafe.Pointer(&(*server.Player)(p142).NameFinal[0]))
 					C.nox_xxx_printCentered_445490(&v406[0])
 				}
 			}
@@ -644,7 +644,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					}
 					if v153 != uint32(C.nox_player_netCode_85319C) {
 						v159 := g304aLoadStr("DM_Loss", 3899)
-						g304a_swprintf1(&v389[0], v159, unsafe.Add(p154, 4704))
+						g304a_swprintf1(&v389[0], v159, unsafe.Pointer(&(*server.Player)(p154).NameFinal[0]))
 						v150 = 1
 					} else if ldU8(p154, 2252) == 0 {
 						v314 := g304aLoadStr("DM_MaleVictory", 3905)
@@ -679,7 +679,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					if v154 != nil {
 						p154 := unsafe.Pointer(v154)
 						v158 := g304aLoadStr("HL_Victory", 3863)
-						g304a_swprintf1(&v392[0], v158, unsafe.Add(p154, 4704))
+						g304a_swprintf1(&v392[0], v158, unsafe.Pointer(&(*server.Player)(p154).NameFinal[0]))
 						if ldU8(dp, 3) == 0 {
 							C.sub_4947E0(C.int(uintptr(p154)))
 						}
@@ -836,7 +836,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			v5 = C.nox_xxx_netSpriteByCodeDynamic_45A6F0(C.int(v89))
 		}
 		if v5 != nil {
-			C.nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Add(unsafe.Pointer(v5), 136)), C.int(ldU8(dp, 3)), C.int(ldU8(dp, 4)), C.int(ldU8(dp, 5)))
+			C.nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(v5).LightFlags)), C.int(ldU8(dp, 3)), C.int(ldU8(dp, 4)), C.int(ldU8(dp, 5)))
 		}
 		return 6, true
 

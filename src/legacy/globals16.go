@@ -53,8 +53,7 @@ func sub_4E54D0(a1 C.int, a2 *C.nox_important_msg_t, a3 C.int) {
 	// once its target or all of its players (but the excluded one) acked it.
 	if v3 := a2.field_404; v3 != 0 {
 		if d := a2.data[0]; d == 49 || d == 50 || d == 51 {
-			p := (*uint32)(unsafe.Add(intPtr(C.int(v3)), 148))
-			*p &^= uint32(a1)
+			AsObjectP(intPtr(C.int(v3))).Field37 &^= uint32(a1)
 		}
 	}
 	v5 := uint32(C.dword_5d4594_2649712) & uint32(a2.players)
@@ -98,7 +97,7 @@ func sub_4E55F0(a1 C.uchar) C.int {
 //export nox_net_importantACK_4E55A0
 func nox_net_importantACK_4E55A0(a1, a2 C.int) C.int {
 	importantMsgs(func(m *C.nox_important_msg_t) {
-		if *(*C.int)(unsafe.Add(unsafe.Pointer(&m.sent_frame[0]), 4*int(a1))) == a2 {
+		if C.int(m.sent_frame[a1]) == a2 {
 			sub_4E54D0(C.int(1)<<(uint32(a1)&31), m, a1)
 		}
 	})

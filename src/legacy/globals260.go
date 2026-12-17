@@ -9,7 +9,10 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the conversions of floats and doubles to integers, of the difficulty and caps of the
@@ -119,17 +122,17 @@ func sub_4E40F0() C.double {
 
 //export nox_xxx_unitRaise_4E46F0
 func nox_xxx_unitRaise_4E46F0(obj *nox_object_t, a2 C.float) {
-	p := unsafe.Pointer(obj)
-	if *(*float32)(unsafe.Add(p, 104)) != float32(a2) {
+	sobj := AsObjectP(unsafe.Pointer(obj))
+	if sobj.ZVal != float32(a2) {
 		nox_xxx_unitNeedSync_4E44F0(obj)
-		*(*float32)(unsafe.Add(p, 104)) = float32(a2)
-		markUpdates(p, 0x400000, 0x40)
+		sobj.ZVal = float32(a2)
+		markUpdates(unsafe.Pointer(obj), 0x400000, 0x40)
 	}
 }
 
 //export nox_xxx_objectGetMass_4E4A70
 func nox_xxx_objectGetMass_4E4A70(a1 C.int) C.double {
-	return C.double(*(*float32)(unsafe.Add(intPtr(a1), 120)))
+	return C.double(AsObjectP(intPtr(a1)).Mass)
 }
 
 //export sub_57B190
@@ -171,35 +174,35 @@ func nox_xxx_itemDestroyed_4E1650(a1 C.int, a2 *C.uint32_t, a3, a4 C.ushort) C.i
 
 //export nox_xxx_collideReflect_57B810
 func nox_xxx_collideReflect_57B810(a1 *C.float, a2 C.int) C.int {
-	p1 := unsafe.Pointer(a1)
-	p2 := intPtr(a2)
-	v3 := *(*float32)(p2)
-	if float64(*(*float32)(unsafe.Add(p1, 4))**(*float32)(p1)) <= 0.0 {
-		v4 := ldU32(p2, 4)
-		*(*float32)(unsafe.Add(p2, 4)) = *(*float32)(p2)
-		stU32(p2, 0, v4)
+	p1 := (*types.Pointf)(unsafe.Pointer(a1))
+	p2 := (*types.Pointf)(intPtr(a2))
+	v3 := p2.X
+	if float64(p1.Y*p1.X) <= 0.0 {
+		v4 := p2.Y
+		p2.Y = p2.X
+		p2.X = v4
 	} else {
-		*(*float32)(p2) = -*(*float32)(unsafe.Add(p2, 4))
-		*(*float32)(unsafe.Add(p2, 4)) = -v3
+		p2.X = -p2.Y
+		p2.Y = -v3
 	}
 	return a2
 }
 
 //export nox_xxx_map_57B850
 func nox_xxx_map_57B850(a1 *C.float2, a2 *C.float, a3 *C.float2) C.int {
-	p1 := unsafe.Pointer(a1)
-	p2 := unsafe.Pointer(a2)
-	p3 := unsafe.Pointer(a3)
-	f10 := *(*float32)(p1)
-	f14 := *(*float32)(unsafe.Add(p1, 4))
-	f30 := *(*float32)(p3)
-	f34 := *(*float32)(unsafe.Add(p3, 4))
-	v4 := *(*float32)(unsafe.Add(p2, 20)) + f10
-	v5 := *(*float32)(unsafe.Add(p2, 24)) + f14
+	p1 := (*types.Pointf)(unsafe.Pointer(a1))
+	sh := (*server.Shape)(unsafe.Pointer(a2))
+	p3 := (*types.Pointf)(unsafe.Pointer(a3))
+	f10 := p1.X
+	f14 := p1.Y
+	f30 := p3.X
+	f34 := p3.Y
+	v4 := sh.Box.LeftTop + f10
+	v5 := sh.Box.LeftBottom + f14
 	if float64(v5-v4+f30-f34)*0.70709997 < 0.0 &&
-		float64(*(*float32)(unsafe.Add(p2, 32))+f14-(*(*float32)(unsafe.Add(p2, 28))+f10)+f30-f34)*0.70709997 > 0.0 {
-		v6 := *(*float32)(unsafe.Add(p2, 36)) + f10
-		v7 := *(*float32)(unsafe.Add(p2, 40)) + f14
+		float64(sh.Box.LeftTop2+f14-(sh.Box.LeftBottom2+f10)+f30-f34)*0.70709997 > 0.0 {
+		v6 := sh.Box.RightTop + f10
+		v7 := sh.Box.RightBottom + f14
 		if float64(v7+v6-f30-f34)*0.70709997 > 0.0 &&
 			float64(v5+v4-f30-f34)*0.70709997 < 0.0 {
 			return 1

@@ -59,25 +59,26 @@ func sub_478080(a1 C.int) C.int {
 func sub_4780A0(a1 C.int) *C.char {
 	// The first entry with a1 in its 32 ints (at 8), of the entries in use (at 4) of the 6 rows of
 	// 10 entries (of 140 bytes) at 0x5D4594+1098636.
-	end := memmap.PtrOff(0x5D4594, 1100044)
-	v1 := 0
-	for v2 := memmap.PtrOff(0x5D4594, 1098644); ; v2 = unsafe.Add(v2, 140) {
-		v4 := v2
+	type entry4780A0 struct {
+		Val  uint32
+		Used uint32
+		IDs  [32]int32
+		_    [4]byte
+	}
+	grid := (*[6][10]entry4780A0)(memmap.PtrOff(0x5D4594, 1098636))
+	for v1 := 0; v1 < 10; v1++ {
 		for v3 := 0; v3 < 6; v3++ {
-			if ldU32(v4, -4) != 0 {
+			e := &grid[v3][v1]
+			if e.Used != 0 {
 				for v5 := 0; v5 < 32; v5++ {
-					if C.int(ldU32(v4, 4*v5)) == a1 {
-						return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(1098636+140*(v1+10*v3))))
+					if C.int(e.IDs[v5]) == a1 {
+						return (*C.char)(unsafe.Pointer(e))
 					}
 				}
 			}
-			v4 = unsafe.Add(v4, 1400)
-		}
-		v1++
-		if int32(uintptr(unsafe.Add(v2, 140))) >= int32(uintptr(end)) {
-			return nil
 		}
 	}
+	return nil
 }
 
 //export sub_479590
@@ -123,7 +124,11 @@ func sub_4870E0(a1 *C.int) *C.int {
 
 //export sub_4875B0
 func sub_4875B0(a1 *C.int) *C.int {
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Add(C.dword_587000_155144, 12)))))
+	type audioDriverList struct {
+		Drivers  C.nox_list_item_t
+		Channels C.nox_list_item_t
+	}
+	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriverList)(C.dword_587000_155144).Channels)))
 	*a1 = C.int(uintptr(unsafe.Pointer(res)))
 	return res
 }
@@ -211,7 +216,11 @@ func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 	// Whether no server has the name a1 and the port a2.
 	for s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
 		p := unsafe.Pointer(s)
-		if cstrEq(unsafe.Pointer(a1), unsafe.Add(p, 12)) && int32(a2) == int32(ldU16(p, 109)) {
+		name := &(*struct {
+			_    [12]byte
+			Name [1]byte
+		})(p).Name[0]
+		if cstrEq(unsafe.Pointer(a1), unsafe.Pointer(name)) && int32(a2) == int32(ldU16(p, 109)) {
 			return 0
 		}
 	}

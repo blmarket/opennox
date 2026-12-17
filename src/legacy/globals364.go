@@ -26,7 +26,8 @@ func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
 	off := 1132 + 4*int(index)
 	target := ldPtr(d, off)
 	lostSightDebug364(C.uint32_t(gameFrame()), nox_xxx_getUnitName_4E39D0((*nox_object_t)(target)), C.int(ldU32(target, 36)))
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 1296), target, p, 15)
+	ud := (*server.MonsterUpdateData)(d)
+	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&ud.ScriptLostEnemy), target, p, 15)
 	if cur := ldPtr(d, 1196); cur == ldPtr(d, off) {
 		stU32(d, 1196, 0)
 		stU32(d, 1200, ldU32(cur, 36))
@@ -40,7 +41,7 @@ func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
 		stU32(d, 1132+4*i, ldU32(d, 1136+4*i))
 	}
 	// The legacy caller receives the address just past the compacted list.
-	return C.int(uintptr(unsafe.Add(d, 1132+4*int(n))))
+	return C.int(uintptr(unsafe.Pointer(&ud.ObjectRefs[0])) + 4*uintptr(n))
 }
 
 //export sub_528610
@@ -118,7 +119,7 @@ func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate C.int) {
 		fps := int(gameFPS())
 		stU32(d, 536, gameFrame()+uint32(nox_common_randomInt_415FA0(2*fps, 4*fps)))
 	}
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 1232), t, p, 14)
+	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(d).ScriptEnemySighted), t, p, 14)
 }
 
 //export sub_528910

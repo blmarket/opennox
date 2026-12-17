@@ -86,9 +86,15 @@ func sub_4F2960(a1 C.int) C.int {
 			}
 			continue
 		}
+		type itemRec196 struct {
+			Name    *byte
+			TypeInd uint32
+			_       [12]byte
+		}
 		found := false
-		for e := memmap.PtrOff(0x587000, 208180); ldPtr(e, 0) != nil; e = unsafe.Add(e, 20) {
-			if ldU8(ldPtr(e, 0), 0) == '#' && ldU32(e, 4) == uint32(ldU16(p, 4)) {
+		tbl := (*[1 << 16]itemRec196)(memmap.PtrOff(0x587000, 208180))
+		for i := 0; tbl[i].Name != nil; i++ {
+			if *tbl[i].Name == '#' && tbl[i].TypeInd == uint32(ldU16(p, 4)) {
 				found = true
 			}
 		}

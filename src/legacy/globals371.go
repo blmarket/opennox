@@ -27,12 +27,12 @@ func nox_xxx_spellEnergyBoltStop_52E820(id C.int) C.int {
 	if caster := ldPtr(p, 16); caster != nil {
 		nox_xxx_spellCancelDurSpell_4FEB10(43, (*nox_object_t)(caster))
 	}
-	boltFX(unsafe.Add(p, 28))
+	boltFX(unsafe.Pointer(&(*server.DurSpell)(p).Pos))
 	return 0
 }
 
 func boltFacing(src, dst unsafe.Pointer) bool {
-	return nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(src, 56)), C.int(int16(ldU16(src, 124))), (*C.float2)(unsafe.Add(dst, 56)))&1 != 0
+	return nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(src).PosVec)), C.int(int16(ldU16(src, 124))), (*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)))&1 != 0
 }
 
 //export nox_xxx_spellEnergyBoltSetTarget_52EC60
@@ -86,12 +86,12 @@ func nox_xxx_spellEnergyBoltTick_52E850(raw C.float) C.int {
 	}
 	bal := &GetServer().S().Balance
 	r := float32(bal.Float("LightningRange"))
-	start := unsafe.Add(p, 28)
+	start := unsafe.Pointer(&(*server.DurSpell)(p).Pos)
 	if trap {
 		if dst := findBoltTarget(start, r, caster, true); dst != nil {
 			boltDamage(dst, C.int(ldU32(p, 12)), nox_float2int(C.float(bal.Float("EnergyBoltGlyphDamage"))))
 			spellSound367(24, 0, C.int(uintptr(dst)))
-			boltFX(unsafe.Add(dst, 56))
+			boltFX(unsafe.Pointer(&AsObjectP(dst).PosVec))
 		}
 		return 1
 	}
@@ -113,7 +113,7 @@ func nox_xxx_spellEnergyBoltTick_52E850(raw C.float) C.int {
 		}
 	}
 	if dst == nil {
-		dst = findBoltTarget(unsafe.Add(src, 56), r, caster, false)
+		dst = findBoltTarget(unsafe.Pointer(&AsObjectP(src).PosVec), r, caster, false)
 	}
 	stU32(p, 48, uint32(uintptr(dst)))
 	prev := ldPtr(p, 36)
@@ -136,7 +136,7 @@ func nox_xxx_spellEnergyBoltTick_52E850(raw C.float) C.int {
 	boltDamage(dst, caster, amount)
 	dst = ldPtr(p, 48)
 	if ldU32(dst, 16)&0x8020 != 0 {
-		boltFX(unsafe.Add(dst, 56))
+		boltFX(unsafe.Pointer(&AsObjectP(dst).PosVec))
 	}
 	stU32(p, 36, ldU32(p, 48))
 	if ldU8(src, 8)&4 != 0 {

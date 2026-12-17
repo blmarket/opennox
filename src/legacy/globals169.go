@@ -104,7 +104,7 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) C.char {
 		C.dword_5d4594_2488608 = C.uint32_t(uintptr(p))
 		b |= 1
 		stU32(p, 460, 0)
-		*(*uint8)(unsafe.Add(p, 464)) = b
+		stU8(p, 464, b)
 	}
 	return C.char(b)
 }

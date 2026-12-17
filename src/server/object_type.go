@@ -361,7 +361,7 @@ func (s *serverObjTypes) ReadObjectType(thg *things.Thing) error {
 		ud[6] = -1
 		ud[8] = -1
 	} else if typ.Class().Has(object.ClassHole) {
-		*(*int32)(unsafe.Add(typ.CollideData, 4)) = -1
+		(*HoleCollideData)(typ.CollideData).Script.Func = -1
 	}
 	if typ.Class().HasAny(object.ClassWeapon | object.ClassArmor | object.ClassPlayer | object.ClassMonster) {
 		if typ.health == nil {

@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_spellDrainMana_52E210
@@ -22,11 +23,11 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	if caster == 0 && !trap || nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(unit), 8) != 0 {
 		return 1
 	}
-	start := unsafe.Add(p, 28)
+	start := unsafe.Pointer(&(*server.DurSpell)(p).Pos)
 	if trap {
 		center := start
 		if caster != 0 {
-			center = unsafe.Add(unit, 56)
+			center = unsafe.Pointer(&AsObjectP(unit).PosVec)
 		}
 		if target := sub_52E610((*C.int)(center), caster); target != 0 {
 			nox_xxx_playerManaSub_4EEBF0(target, 50)
@@ -42,7 +43,7 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	if sub_4E6BD0(caster) != 0 || math.Abs(float64(ldF32(start, 0)-ldF32(unit, 56))) >= 5 || math.Abs(float64(ldF32(start, 4)-ldF32(unit, 60))) >= 5 {
 		return 1
 	}
-	target := sub_52E610((*C.int)(unsafe.Add(unit, 56)), caster)
+	target := sub_52E610((*C.int)(unsafe.Pointer(&AsObjectP(unit).PosVec)), caster)
 	stU32(p, 48, uint32(target))
 	previous := ldPtr(p, 36)
 	if target == 0 {

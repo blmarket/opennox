@@ -113,7 +113,7 @@ func sub_456140(a1 C.uchar) {
 	// Sets the state (at 1045644) of the ball, and the image (at 24 of its data) and the tooltip of
 	// its window (at 1045636) by the state: at home, away, red or blue (and none for other states).
 	*memmap.PtrUint8(0x5D4594, 1045644) = uint8(a1)
-	v2 := unsafe.Add(intPtr(C.int(C.dword_5d4594_1045636)), 36)
+	v2 := unsafe.Pointer(&(*C.nox_window)(intPtr(C.int(C.dword_5d4594_1045636))).draw_data)
 	var img, name string
 	var line int
 	switch a1 {

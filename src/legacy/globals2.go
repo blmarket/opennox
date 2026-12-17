@@ -141,17 +141,9 @@ func sub_437320(a1 C.int) C.int {
 	// limits at 0x587000+87484.
 	p := intPtr(a1)
 	v1 := 0
-	tbl := memmap.PtrOff(0x587000, 87484)
-	end := memmap.PtrOff(0x587000, 87496)
-	for v2 := tbl; ; {
-		if ldU32(p, 96) <= ldU32(v2, 0) {
-			break
-		}
-		v2 = unsafe.Add(v2, 4)
+	limits := (*[3]uint32)(memmap.PtrOff(0x587000, 87484))
+	for v1 < len(limits) && ldU32(p, 96) > limits[v1] {
 		v1++
-		if int32(uintptr(v2)) >= int32(uintptr(end)) {
-			break
-		}
 	}
 	if v1 > 2 {
 		v1 = 2

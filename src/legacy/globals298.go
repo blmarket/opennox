@@ -82,7 +82,25 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type streamNode298 struct {
+	_       [12]byte
+	Field3  uint32 // 12
+	Field4  uint32 // 16
+	Field5  uint32 // 20
+	Field6  [5]uint32 // 24..40
+	Field11 unsafe.Pointer // 44
+	_       uint32 // 48
+	Field13 unsafe.Pointer // 52
+	Field14 uint32 // 56
+}
+
+type streamBuf298 struct {
+	_    [24]byte
+	Data [1]byte // 24
+}
 
 //export sub_4BA670
 func sub_4BA670(a1, a2, a3, a4, a5 C.int) {
@@ -176,18 +194,19 @@ func sub_4BD470(a1 *C.nox_audio_sample_cache_t, a2 C.int) *C.uint32_t {
 		}
 	}
 	p5 := unsafe.Pointer(v5)
-	stU32(p5, 4*4, uint32(a2))
-	stU32(p5, 13*4, uint32(uintptr(unsafe.Pointer(a1))))
+	n5 := (*streamNode298)(p5)
+	n5.Field4 = uint32(a2)
+	n5.Field13 = unsafe.Pointer(a1)
 	C.sub_425770(p5)
-	stU32(p5, 3*4, 0)
-	C.sub_487C30((*C.uint32_t)(unsafe.Add(p5, 6*4)))
-	stU32(p5, 11*4, uint32(uintptr(unsafe.Add(p5, 14*4))))
+	n5.Field3 = 0
+	C.sub_487C30((*C.uint32_t)(unsafe.Pointer(&n5.Field6[0])))
+	n5.Field11 = unsafe.Pointer(&n5.Field14)
 	v6 := ldI32(unsafe.Pointer(a1.field_0), 71*4)
 	v10 := v6
 	if v6 == 0 {
-		C.sub_486AA0((*C.uint32_t)(unsafe.Pointer(a1.field_0)), C.int(ldU32(p5, 4*4)), (*C.uint32_t)(unsafe.Add(p5, 14*4)))
+		C.sub_486AA0((*C.uint32_t)(unsafe.Pointer(a1.field_0)), C.int(n5.Field4), (*C.uint32_t)(unsafe.Pointer(&n5.Field14)))
 		C.sub_425900((*C.uint32_t)(unsafe.Pointer(&a1.list[0])), v5)
-		stU32(p5, 5*4, 1)
+		n5.Field5 = 1
 		C.sub_486E00(C.int(uintptr(unsafe.Pointer(a1.field_0))))
 		return v5
 	}
@@ -211,18 +230,19 @@ func sub_4BD470(a1 *C.nox_audio_sample_cache_t, a2 C.int) *C.uint32_t {
 				return nil
 			}
 		}
-		C.sub_487D30((*C.uint32_t)(v8), C.int(uintptr(unsafe.Add(v8, 24))), C.int(v7))
-		C.sub_487C50(C.int(uintptr(unsafe.Add(p5, 6*4))), (*C.uint32_t)(v8))
-		v9 := int32(C.sub_486DB0(C.int(uintptr(unsafe.Pointer(a1.field_0))), (*C.char)(unsafe.Add(v8, 24)), C.int(v7)))
+		b8 := (*streamBuf298)(v8)
+		C.sub_487D30((*C.uint32_t)(v8), C.int(uintptr(unsafe.Pointer(&b8.Data[0]))), C.int(v7))
+		C.sub_487C50(C.int(uintptr(unsafe.Pointer(&n5.Field6[0]))), (*C.uint32_t)(v8))
+		v9 := int32(C.sub_486DB0(C.int(uintptr(unsafe.Pointer(a1.field_0))), (*C.char)(unsafe.Pointer(&b8.Data[0])), C.int(v7)))
 		if v9 != v7 {
 			C.sub_4BD690(C.int(uintptr(p5)))
 			return nil
 		}
 		v10 -= v9
 		if v10 == 0 {
-			C.sub_486AA0((*C.uint32_t)(unsafe.Pointer(a1.field_0)), C.int(ldU32(p5, 4*4)), (*C.uint32_t)(unsafe.Add(p5, 14*4)))
+			C.sub_486AA0((*C.uint32_t)(unsafe.Pointer(a1.field_0)), C.int(n5.Field4), (*C.uint32_t)(unsafe.Pointer(&n5.Field14)))
 			C.sub_425900((*C.uint32_t)(unsafe.Pointer(&a1.list[0])), v5)
-			stU32(p5, 5*4, 1)
+			n5.Field5 = 1
 			C.sub_486E00(C.int(uintptr(unsafe.Pointer(a1.field_0))))
 			return v5
 		}
@@ -256,10 +276,10 @@ func sub_4BDC70(a1 *C.int) C.int {
 		C.nox_xxx_wnd_46ABB0(v3, 0)
 		C.dword_5d4594_1316704 = 1
 	}
-	p1 := unsafe.Pointer(a1)
-	C.sub_453F70(unsafe.Add(p1, 6*4))
-	C.sub_4535E0((*C.int)(unsafe.Add(p1, 11*4)))
-	C.sub_4535F0(C.int(ldU32(p1, 12*4)))
+	s2 := (*server.Settings2)(unsafe.Pointer(a1))
+	C.sub_453F70(unsafe.Pointer(&s2.Field24))
+	C.sub_4535E0((*C.int)(unsafe.Pointer(&s2.Field44[0])))
+	C.sub_4535F0(C.int(s2.Field48))
 	return sub_4BDD10()
 }
 
@@ -288,10 +308,10 @@ func nox_xxx_windowAdvancedServProc_4BDDB0(a1 C.int, a2 C.int, a3 *C.int, a4 C.i
 	C.nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
 	switch v3 {
 	case 10148:
-		v5 := unsafe.Pointer(C.sub_4165B0())
-		C.memcpy(unsafe.Add(v5, 24), unsafe.Pointer(C.sub_453F90()), 0x14)
-		stU32(v5, 11*4, ldU32(unsafe.Pointer(C.sub_453600()), 0))
-		stU32(v5, 12*4, uint32(C.sub_453610()))
+		v5 := (*server.Settings2)(unsafe.Pointer(C.sub_4165B0()))
+		C.memcpy(unsafe.Pointer(&v5.Field24), unsafe.Pointer(C.sub_453F90()), 0x14)
+		*(*uint32)(unsafe.Pointer(&v5.Field44[0])) = ldU32(unsafe.Pointer(C.sub_453600()), 0)
+		v5.Field48 = uint32(C.sub_453610())
 		C.sub_4BDF30()
 		return 1
 	case 10164, 10165, 10166, 10167:
@@ -845,7 +865,7 @@ func nox_gui_itemAmountDialog_4C0430(title *C.wchar2_t, x, y, a4, a5 C.int, a6 u
 	C.nox_gui_itemAmount_item_1319256 = item
 	stU32(item, 120, ldU32(item, 120)|0x40000000)
 	if a6 != nil {
-		C.memcpy(unsafe.Add(item, 432), a6, 0x14)
+		C.memcpy(unsafe.Pointer(&asDrawable((*nox_drawable)(item)).Union), a6, 0x14)
 	}
 	*memmap.PtrUint32(0x5D4594, 1319160) = uint32(uintptr(accept))
 	*memmap.PtrUint32(0x5D4594, 1319100) = uint32(uintptr(cancel))

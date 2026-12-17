@@ -4,7 +4,11 @@ package legacy
 #include <stdint.h>
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the updates of toggles (of their sounds, frames and script callbacks), and the
 // sounds of elevators, ported to Go. They keep their C names and signatures, for the C code that
@@ -35,7 +39,7 @@ func nox_xxx_updateToggle_53B060(a1 *C.uint32_t) C.char {
 		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 != 0 {
 			nox_xxx_aud_501960(int32(ldU32(d, 36)), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(C.int(uintptr(p)), 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 20), intPtr(C.int(ldU32(d, 4))), p, 10)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Second), intPtr(C.int(ldU32(d, 4))), p, 10)
 			stU8(d, 8, 3)
 			stU32(p, 136, gameFrame()+gameFPS())
 		}
@@ -43,7 +47,7 @@ func nox_xxx_updateToggle_53B060(a1 *C.uint32_t) C.char {
 		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 != 0 {
 			nox_xxx_aud_501960(int32(ldU32(d, 40)), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(C.int(uintptr(p)), 0)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(d, 28), nil, p, 11)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Third), nil, p, 11)
 			st := uint8(0)
 			if ldU32(d, 0)&2 != 0 {
 				st = 5

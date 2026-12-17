@@ -60,6 +60,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_495500
@@ -84,23 +85,23 @@ func sub_495500(a1 *C.int) *C.int {
 		v5 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(v2)))
 		if v5 != nil {
 			v3 = 1
-			c293_swprintf_copy(&v29[0], (*C.wchar2_t)(unsafe.Add(v5, 4704)))
+			c293_swprintf_copy(&v29[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v5).NameFinal[0])))
 		}
 	}
 	if ldI32(p1, 4) != 0 {
 		v6 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(ldI32(p1, 4))))
 		if v6 != nil {
 			if v3 != 0 {
-				c293_swprintf_plus_s(&v28[0], (*C.wchar2_t)(unsafe.Add(v6, 4704)))
+				c293_swprintf_plus_s(&v28[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v6).NameFinal[0])))
 			} else {
-				c293_swprintf_copy(&v28[0], (*C.wchar2_t)(unsafe.Add(v6, 4704)))
+				c293_swprintf_copy(&v28[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v6).NameFinal[0])))
 			}
 		}
 	}
 	if ldI32(p1, 8) != 0 {
 		v7 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(ldI32(p1, 8))))
 		if v7 != nil {
-			c293_swprintf_copy(&v30[0], (*C.wchar2_t)(unsafe.Add(v7, 4704)))
+			c293_swprintf_copy(&v30[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v7).NameFinal[0])))
 		}
 	}
 	var v8 unsafe.Pointer

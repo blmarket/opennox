@@ -86,6 +86,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_42AC50
@@ -214,8 +215,14 @@ func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
 	c297Push42C7F0(&v118, "VIDM", ldU8(v4, 60))
 	c297Push42C7F0(&v118, "SVRS", ldU8(v4, 61))
 	c297Push42C7F0(&v118, "NTMS", ldU8(v4, 25))
-	c297Push42C8E0(&v118, "SCEN", (*C.char)(unsafe.Add(v4, 96)))
-	c297Push42C8E0(&v118, "GNAM", (*C.char)(unsafe.Add(v4, 352)))
+	type wolGame297A struct {
+		_    [96]byte
+		Scen [256]C.char
+		Gnam [256]C.char
+	}
+	wg4 := (*wolGame297A)(v4)
+	c297Push42C8E0(&v118, "SCEN", &wg4.Scen[0])
+	c297Push42C8E0(&v118, "GNAM", &wg4.Gnam[0])
 	c297Push42C8B0(&v118, "SPL1", ldI32(v4, 64))
 	c297Push42C8B0(&v118, "SPL2", ldI32(v4, 68))
 	c297Push42C8B0(&v118, "SPL3", ldI32(v4, 72))
@@ -316,8 +323,14 @@ func sub_42B810(a1 *C.short, a2 *C.uint) *C.uint16_t {
 	c297Push42C8B0(&v59, "IDNO", ldI32(v2, 4))
 	c297Push42C8B0(&v59, "GSKU", ldI32(v2, 8))
 	c297Push42C8B0(&v59, "GSTY", ldI32(v2, 12))
-	c297Push42C8E0(&v59, "SCEN", (*C.char)(unsafe.Add(v2, 24)))
-	c297Push42C8E0(&v59, "GNAM", (*C.char)(unsafe.Add(v2, 280)))
+	type wolGame297B struct {
+		_    [24]byte
+		Scen [256]C.char
+		Gnam [256]C.char
+	}
+	wg2 := (*wolGame297B)(v2)
+	c297Push42C8E0(&v59, "SCEN", &wg2.Scen[0])
+	c297Push42C8E0(&v59, "GNAM", &wg2.Gnam[0])
 	c297Push42C8B0(&v59, "DURA", ldI32(v2, 20))
 	c297Push42C7F0(&v59, "TRNY", ldU8(v2, 16))
 	c297Push42C820Mem(&v59, memmap.PtrOff(0x587000, 72000), int16(*a1))
@@ -680,14 +693,16 @@ func sub_43AA70() *C.char {
 	C.dword_5d4594_815052 = 1
 	v0 := C.nox_xxx_cliGamedataGet_416590(0)
 	v1 := unsafe.Pointer(C.sub_416640())
-	C.memcpy(unsafe.Add(v1, 111), unsafe.Pointer(v0), 0x3A)
+	s1 := (*server.Settings)(v1)
+	s2 := s1.Settings2()
+	C.memcpy(unsafe.Pointer(s2), unsafe.Pointer(v0), 0x3A)
 	stU16(v1, 163, uint16(C.nox_common_gameFlags_getVal_40A5B0()))
 	for _, off := range []int{135, 139, 143, 147, 151, 155, 159} {
 		stU32(v1, off, 0xFFFFFFFF)
 	}
 	v2 := C.nox_xxx_serverOptionsGetServername_40A4C0()
-	C.strncpy((*C.char)(unsafe.Add(v1, 120)), v2, 0xF)
-	C.strcpy((*C.char)(unsafe.Add(v1, 111)), C.nox_xxx_mapGetMapName_409B40())
+	C.strncpy((*C.char)(unsafe.Pointer(&s2.Field0[9])), v2, 0xF)
+	C.strcpy((*C.char)(unsafe.Pointer(&s2.Field0[0])), C.nox_xxx_mapGetMapName_409B40())
 	if C.nox_xxx_isQuest_4D6F50() != 0 {
 		if C.dword_5d4594_528256 != 0 {
 			stU16(v1, 165, uint16(C.nox_game_getQuestStage_4E3CC0()))

@@ -66,7 +66,8 @@ func sub_452810(a1 C.int, a2 C.char) *C.int {
 			} else {
 				stU32(p, 128, 0)
 			}
-			sub_486320(unsafe.Add(p, 16), 0x4000)
+			v := (*AudioVoice)(p)
+			sub_486320(unsafe.Pointer(&v.field_16), 0x4000)
 		}
 	}
 	return v2
@@ -91,8 +92,9 @@ func sub_4BD720(a1 *C.nox_audio_channel_t) *C.nox_audio_voice_t {
 	v1 := nativeAlloc[C.nox_audio_voice_t]()
 	p := unsafe.Pointer(v1)
 	sub_425770(p)
-	sub_4BDC00(C.int(uintptr(unsafe.Add(p, 120))))
-	sub_4864A0(unsafe.Add(p, 176))
+	v := (*AudioVoice)(p)
+	sub_4BDC00(C.int(uintptr(unsafe.Pointer(&v.field_120))))
+	sub_4864A0(unsafe.Pointer(&v.field_176))
 	sub_4BD7C0(v1)
 	ch := unsafe.Pointer(a1)
 	stU32(p, 132, uint32(uintptr(ch)))
@@ -117,7 +119,7 @@ func sub_4BDB40(a2 C.int) C.int {
 	if ldU32(p, 288) == 0 {
 		return -2147024896
 	}
-	sub_486520(unsafe.Add(p, 16))
+	sub_486520(unsafe.Pointer(&(*AudioVoice)(p).field_16))
 	sub_4BD840((*C.nox_audio_voice_t)(p))
 	result := C.int(ccall.CallIntInt(ldPtr(ldPtr(p, 172), 12), int(a2)))
 	if result == 0 {

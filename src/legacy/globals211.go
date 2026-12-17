@@ -69,7 +69,7 @@ func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 C.int, a2 *C.uint32_t) C.int {
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522996)), int(v3), int(v4)); dr != nil {
 			q := unsafe.Pointer(dr)
 			stU32(q, 300, uint32(uintptr(unsafe.Pointer(C.nox_thing_pixie_dust_draw))))
-			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Add(q, 136)), 255, 200, 75)
+			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 255, 200, 75)
 			stU32(q, 432, uint32(v3<<12))
 			stU32(q, 436, uint32(v4<<12))
 			stU8(q, 299, 0)
@@ -127,7 +127,7 @@ func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523004)), int(v8), int(int32(ldU32(p, 36))+v6/4+v9)); dr != nil {
 			q := unsafe.Pointer(dr)
 			stU32(q, 300, uint32(uintptr(unsafe.Pointer(C.nox_thing_magic_sparkle_draw))))
-			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Add(q, 136)), 128, 128, 255)
+			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 128, 128, 255)
 			stU32(q, 432, ldU32(p, 12)<<12)
 			stU32(q, 436, ldU32(p, 16)<<12)
 			stU8(q, 299, 0)

@@ -85,7 +85,7 @@ func sub_538510(a1, a2 C.int) {
 		return
 	}
 	dir := int16(ldU16(unsafe.Pointer(v2), 124))
-	if uint8(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(v2+56)), C.int(dir), (*C.float2)(unsafe.Add(p1, 56))))&attack.DirectionMask == 0 {
+	if uint8(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(v2)).PosVec)), C.int(dir), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))))&attack.DirectionMask == 0 {
 		return
 	}
 	v3 := ldU32(p1, 16)
@@ -114,7 +114,7 @@ func sub_538510(a1, a2 C.int) {
 		if v8 := uintptr(ldU32(p1, 556)); v8 != 0 && ldU16(unsafe.Pointer(v8), 4) != 0 {
 			v9 := ldU32(p1, 16)
 			if v9&0x8000 == 0 && v9&0x20 == 0 {
-				C.nox_xxx_netSendPointFx_522FF0(C.char(-117), (*C.float2)(unsafe.Add(p1, 56)))
+				C.nox_xxx_netSendPointFx_522FF0(C.char(-117), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 			}
 		}
 	}
@@ -127,7 +127,7 @@ func sub_538510(a1, a2 C.int) {
 			v11 = ldU8(unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(v10), 748))), 2068)
 		}
 		if v11 == 25 {
-			nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(v10+56)), (*nox_object_t)(p1), 20.0)
+			nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(v10)).PosVec)), (*nox_object_t)(p1), 20.0)
 		}
 	}
 }
@@ -178,7 +178,7 @@ func sub_5386A0(a3, a2 C.int) {
 	if shape == 2 {
 		v5 -= float64(ldF32(p3, 176))
 	} else if shape == 3 {
-		v7 := float64(sub_54A990((*C.float2)(unsafe.Add(p2, 56)), C.float(curDist), a3, a4))
+		v7 := float64(sub_54A990((*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), C.float(curDist), a3, a4))
 		if v7 < 0.0 {
 			return
 		}

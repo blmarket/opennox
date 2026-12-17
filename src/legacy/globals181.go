@@ -61,17 +61,13 @@ func sub_579E70() *C.nox_waypoint_t {
 // itemTableHas is whether the table (of ids and values, of 12 bytes, up to an id of 0) at off of
 // 0x587000 has the id a2 of a value not 0.
 func itemTableHas(off uintptr, a2 func() uint32) C.int {
-	v := memmap.Uint32(0x587000, off)
-	if v == 0 {
-		return 0
-	}
-	for i := memmap.PtrOff(0x587000, off); v != a2() || ldU32(i, 4) == 0; i = unsafe.Add(i, 12) {
-		v = ldU32(i, 12)
-		if v == 0 {
-			return 0
+	tbl := (*[1 << 16][3]uint32)(memmap.PtrOff(0x587000, off))
+	for i := 0; tbl[i][0] != 0; i++ {
+		if tbl[i][0] == a2() && tbl[i][1] != 0 {
+			return 1
 		}
 	}
-	return 1
+	return 0
 }
 
 //export sub_4F2700
@@ -104,21 +100,22 @@ func sub_421230() *C.uchar {
 	// scripts (at 0, of the flag 0x200000 of the game). (The C code frees the slot of a failed
 	// calloc.)
 	v0 := sub_421130()
-	v1 := memmap.PtrOff(0x5D4594, uintptr(552228+140*v0))
-	stU32(v1, 0, 0)
+	if uint32(v0) >= uint32(len(mapPolygons())) {
+		return nil
+	}
+	poly := &mapPolygons()[v0]
+	poly.Scripts = nil
 	if nox_common_gameFlags_check_40A5C0(0x200000) {
-		v2 := nativeAlloc[C.nox_polygon_scripts_t]()
-		stU32(v1, 0, uint32(uintptr(unsafe.Pointer(v2))))
-		if v2 == nil {
-			C.free(v1)
+		scripts := nativeAlloc[C.nox_polygon_scripts_t]()
+		if scripts == nil {
 			return nil
 		}
-		v2.field_0[0] = 0
-		(*C.nox_polygon_scripts_t)(ldPtr(v1, 0)).field_128[0] = 0
+		scripts.field_0[0], scripts.field_128[0] = 0, 0
+		poly.Scripts = unsafe.Pointer(scripts)
 	}
-	stU32(v1, 80, uint32(v0))
-	nox_itoa(v0, (*C.char)(unsafe.Add(v1, 4)), 10)
-	sub_421160(C.int(uintptr(v1)))
-	stU32(v1, 84, 1)
-	return (*C.uchar)(memmap.PtrOff(0x5D4594, uintptr(552228+140*v0)))
+	poly.ID = uint32(v0)
+	nox_itoa(v0, (*C.char)(unsafe.Pointer(&poly.Name[0])), 10)
+	sub_421160(C.int(uintptr(unsafe.Pointer(poly))))
+	poly.Active = 1
+	return (*C.uchar)(unsafe.Pointer(poly))
 }

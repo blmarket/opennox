@@ -13,6 +13,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the votes of players (to reset quests, and kick players), that send them as
@@ -184,7 +185,7 @@ func sub_506B00(a1, a2 C.int) *C.uint32_t {
 // namedPlayer is the first player of the name (of 1 at 2092), or nil.
 func namedPlayer(name *C.wchar2_t) unsafe.Pointer {
 	for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-		if ldU32(unsafe.Pointer(p), 2092) == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Add(unsafe.Pointer(p), 4704)), name) == 0 {
+		if ldU32(unsafe.Pointer(p), 2092) == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
 			return unsafe.Pointer(p)
 		}
 	}

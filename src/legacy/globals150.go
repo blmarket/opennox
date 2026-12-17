@@ -19,7 +19,7 @@ func nox_xxx_updateBlackPowderBurn_53CCB0(a1 C.int) {
 	if v1 == v2 {
 		stU32(p, 136, gameFrame()+3)
 	} else if v1 == gameFrame() {
-		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Add(p, 56)), 15, 15, 1, 1, (*nox_object_t)(p), nil)
+		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Pointer(&AsObjectP(p).PosVec)), 15, 15, 1, 1, (*nox_object_t)(p), nil)
 	} else if gameFrame()-v2 >= 2*gameFPS() {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 	}
@@ -32,7 +32,7 @@ func nox_xxx_updateDeathBallFragment_53D220(a1 C.int) {
 	p := intPtr(a1)
 	v1 := int32(gameFrame() - ldU32(p, 128))
 	if v1 > 10 {
-		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Add(p, 56)), 25, 0, 20, 2, (*nox_object_t)(p), nil)
+		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Pointer(&AsObjectP(p).PosVec)), 25, 0, 20, 2, (*nox_object_t)(p), nil)
 	}
 	if uint32(v1) > 2*gameFPS() {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))

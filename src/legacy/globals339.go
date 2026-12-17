@@ -17,7 +17,13 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type mobGenUpdate339 struct {
+	_       [48]byte
+	Event48 uint32
+}
 
 //export sub_4E22A0
 func sub_4E22A0(a1, a2, a3, a4 C.int, a5 C.float, a6 C.int) C.int {
@@ -67,7 +73,7 @@ func sub_4E23C0(a1, a2, a3, a4, a5 C.int) C.int {
 			a3a.field_0 = C.float(ldF32(p3, 72))
 			a3a.field_4 = C.float(ldF32(p3, 76))
 		}
-		if C.nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(p1, 56)), C.int(int16(ldU16(p1, 124))), a3a)&1 != 0 {
+		if C.nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), C.int(int16(ldU16(p1, 124))), a3a)&1 != 0 {
 			v8 := ldPtr(p1, 748)
 			if C.nox_xxx_mobActionGet_50A020(a1) == 21 && uint32(ldU8(v8, 481)) > uint32(ldU8(v8, 480)>>1) {
 				nox_xxx_aud_501960(878, (*C.nox_object_t)(p1), 0, 0)
@@ -129,14 +135,14 @@ func nox_xxx_damageMonsterGen_4E27D0(a1, a2, a3, a4, a5 C.int) C.int {
 			a1a.field_4 = C.float(float32(float64(a1a.field_4)*22.0 + float64(ldF32(p1, 60))))
 			C.sub_523150(C.char(-16), 26, &a1a.field_0)
 		} else {
-			C.sub_523150(C.char(-16), 26, (*C.float)(unsafe.Add(p1, 56)))
+			C.sub_523150(C.char(-16), 26, (*C.float)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)))
 		}
 		nox_xxx_aud_501960(1001, (*C.nox_object_t)(p1), 0, 0)
 	}
 	v7 := int32(uint16(nox_xxx_unitGetHP_4EE780((*C.nox_object_t)(p1))))
 	v17 := nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5)
 	if int32(uint16(nox_xxx_unitGetHP_4EE780((*C.nox_object_t)(p1)))) < v7 {
-		C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v5, 48), intPtr(a2), p1, 23)
+		C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*mobGenUpdate339)(v5).Event48), intPtr(a2), p1, 23)
 	}
 	v8 := ldU32(p1, 16)
 	if v8&0x8000 == 0 && v8&0x20 == 0 {
@@ -252,7 +258,7 @@ func sub_4E3DD0() C.short {
 							for k := 0; k < 32; k++ {
 								stU16(v9, 412+2*k, curHP)
 							}
-							v0 = uint32(uintptr(unsafe.Add(v9, 412+64)))
+							v0 = uint32(uintptr(unsafe.Pointer(&(*server.MonsterUpdateData)(v9).Field119)))
 						}
 					}
 				}
@@ -438,7 +444,7 @@ func nox_xxx_setUnitBuffFlags_4E48F0(a1, a2 C.int) *C.int {
 			v5 := ldU32(p1, 560+4*k)
 			stU32(p1, 560+4*k, 0x800000|(v5&0xFFFFF000))
 		}
-		return (*C.int)(unsafe.Add(p1, 560+32*4))
+		return (*C.int)(unsafe.Pointer(&AsObjectP(p1).Init))
 	}
 	v6 := sub_4E4C90((*nox_object_t)(p1), 0x80)
 	return sub_4E4500((*C.nox_object_t)(p1), 0x800000, 128, C.int(v6))

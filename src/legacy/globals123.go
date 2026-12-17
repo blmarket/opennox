@@ -64,10 +64,14 @@ func sub_510320(a1 C.int, a2 *C.nox_trade_session_t) {
 	if c != 0 {
 		return
 	}
-	for j := i; j < int(ldU8(shop, 0))-1; j++ {
-		C.memcpy(unsafe.Add(shop, 4+28*j), unsafe.Add(shop, 4+28*(j+1)), 28)
-	}
-	stU8(shop, 0, ldU8(shop, 0)-1)
+	sk := (*struct {
+		Count uint8
+		_     [3]byte
+		Items [256][28]byte
+	})(shop)
+	n := int(sk.Count)
+	copy(sk.Items[i:n-1], sk.Items[i+1:n])
+	sk.Count--
 }
 
 //export nox_xxx_journalEntryAdd_427490

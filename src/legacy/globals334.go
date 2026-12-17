@@ -61,7 +61,7 @@ func nox_xxx_spellFlyUpdate_53B940(a1 C.int) {
 		v3 = s.Balance.Float("UnTargetedSpellLifetime")
 	}
 	if s.Frame()-ldU32(p1, 128) > uint32(int32(float32(v3))) {
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-106), (*C.float2)(unsafe.Add(p1, 56)))
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-106), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 		sub_4E71F0((*nox_object_t)(p1))
 		return
 	}
@@ -121,7 +121,7 @@ func nox_xxx_updateAntiSpellProj_53BB00(a1 C.int) {
 	if ldU32(v3, 4) == 0 && v1-ldU32(p1, 136) > v4>>2 {
 		*memmap.PtrUint32(0x5D4594, 2488668) = 0
 		*memmap.PtrUint32(0x5D4594, 2488672) = 1287568416
-		nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Add(p1, 56)), 600.0, C.g334_fn_53BD10(), (*nox_object_t)(p1))
+		nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), 600.0, C.g334_fn_53BD10(), (*nox_object_t)(p1))
 		stU32(v3, 4, memmap.Uint32(0x5D4594, 2488668))
 		stU32(p1, 136, s.Frame())
 	}

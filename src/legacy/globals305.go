@@ -33,6 +33,8 @@ static int g305_call_xfer(void* fn, void* obj) {
 */
 import "C"
 import (
+	"encoding/binary"
+	"github.com/opennox/opennox/v1/server"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -61,15 +63,15 @@ func nox_xxx_unused_418840() C.int {
 			v0++
 			for j := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); j != nil; j = C.nox_xxx_getNextPlayerUnit_4DA7F0(j) {
 				jp := unsafe.Pointer(j)
-				ud := intPtr(C.int(ldU32(jp, 748)))
-				v7 := intPtr(C.int(ldU32(ud, 276)))
-				if ldU32(v7, 515*4) != uint32(C.nox_player_netCode_85319C) ||
+				ud := (*server.PlayerUpdateData)(AsObjectP(jp).UpdateData)
+				v7 := ud.Player
+				if v7.NetCodeVal != uint32(C.nox_player_netCode_85319C) ||
 					!bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
-					v8 := ldU32(v7, 920*4)
+					v8 := v7.Field3680
 					if (v8&1) == 0 || (v8&0x20) != 0 {
-						v9 := ldI32(v7, 517*4)
+						v9 := int32(v7.Field2068)
 						if v9 != 0 && v9 == int32(i.id) {
-							C.nox_xxx_createAtImpl_4191D0(C.uchar(ldU8(intPtr(C.int(i.team)), 57)), unsafe.Add(jp, 48), 1, C.int(ldU32(jp, 36)), 0)
+							C.nox_xxx_createAtImpl_4191D0(C.uchar(ldU8(intPtr(C.int(i.team)), 57)), unsafe.Pointer(&AsObjectP(jp).TeamVal), 1, C.int(AsObjectP(jp).NetCode), 0)
 						}
 					}
 				}
@@ -78,13 +80,13 @@ func nox_xxx_unused_418840() C.int {
 	}
 	for k := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); k != nil; k = C.nox_xxx_getNextPlayerUnit_4DA7F0(k) {
 		kp := unsafe.Pointer(k)
-		if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Add(kp, 48)))) == 0 {
-			ud := intPtr(C.int(ldU32(kp, 748)))
-			v11 := intPtr(C.int(ldU32(ud, 276)))
-			if (ldU32(v11, 2060) != uint32(C.nox_player_netCode_85319C) ||
+		if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(kp).TeamVal)))) == 0 {
+			ud := (*server.PlayerUpdateData)(AsObjectP(kp).UpdateData)
+			v11 := ud.Player
+			if (v11.NetCodeVal != uint32(C.nox_player_netCode_85319C) ||
 				!bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) &&
-				(ldU8(v11, 3680)&1) == 0 {
-				C.nox_xxx_playerGoObserver_4E6860((*C.nox_playerInfo)(v11), 0, 0)
+				(v11.Field3680&1) == 0 {
+				C.nox_xxx_playerGoObserver_4E6860((*C.nox_playerInfo)(unsafe.Pointer(v11)), 0, 0)
 			}
 		}
 	}
@@ -226,13 +228,13 @@ func nox_xxx_cliPlrInfoLoadFromFile_41A2E0(path *C.char, pind C.int) C.int {
 		return 0
 	}
 	plp := unsafe.Pointer(pl)
-	v3 := ldU32(plp, 514*4)
+	v3 := uintptr(unsafe.Pointer(AsPlayerP(plp).PlayerUnit))
 	if v3 == 0 {
 		return 0
 	}
 	v3p := intPtr(C.int(v3))
 	v3obj := (*C.nox_object_t)(v3p)
-	v4 := unsafe.Add(plp, 2185)
+	v4 := AsPlayerP(plp).Info().C()
 	if C.nox_xxx_cryptOpen_426910(path, 1, 27) == 0 {
 		return 0
 	}
@@ -357,11 +359,13 @@ func sub_41A590(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		return 0
 	}
 	v2 := a2p
-	var v3, v4 unsafe.Pointer
+	info := (*savedPlayerInfo)(v2)
+	var v3 *server.PlayerUpdateData
+	var v4 *server.Player
 	if a1p != nil {
-		v3 = intPtr(C.int(ldU32(a1p, 748)))
+		v3 = (*server.PlayerUpdateData)(AsObjectP(a1p).UpdateData)
 		if v3 != nil {
-			v4 = intPtr(C.int(ldU32(v3, 276)))
+			v4 = v3.Player
 		}
 	}
 	tmp, freeTmp := alloc.New(playerInfoTransfer{})
@@ -386,14 +390,14 @@ func sub_41A590(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		tmp.ModeOrLives = uint32(v13)
 		C.g305_fread(unsafe.Pointer(&tmp.ModeOrLives), 4)
 		v13 = int32(tmp.ModeOrLives)
-		if v4 != nil && ldU8(v4, 2064) != 31 {
+		if v4 != nil && v4.PlayerInd != 31 {
 			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
 				if v13 != 4 {
-					C.nox_xxx_playerCallDisconnect_4DEAB0(C.int(ldU8(v4, 2064)), 1)
+					C.nox_xxx_playerCallDisconnect_4DEAB0(C.int(v4.PlayerInd), 1)
 					return 0
 				}
 			} else if v13 == 4 {
-				C.nox_xxx_playerCallDisconnect_4DEAB0(C.int(ldU8(v4, 2064)), 1)
+				C.nox_xxx_playerCallDisconnect_4DEAB0(C.int(v4.PlayerInd), 1)
 				return 0
 			}
 		}
@@ -406,67 +410,67 @@ func sub_41A590(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		return 0
 	}
 	C.g305_fread(v2, C.size_t(2*nameLen))
-	stU16(v2, 2*nameLen, 0)
+	info.Name[nameLen] = [2]byte{}
 	if v3 != nil {
-		pl := intPtr(C.int(ldU32(v3, 276)))
-		C.nox_wcscpy((*C.wchar2_t)(unsafe.Add(pl, 4704)), (*C.wchar2_t)(v2))
+		pl := v3.Player
+		C.nox_wcscpy((*C.wchar2_t)(unsafe.Pointer(&pl.NameFinal[0])), (*C.wchar2_t)(v2))
 	}
 	if C.nox_crypt_IsReadOnly() == 1 && v3 != nil {
 		v6 := C.nox_wcslen((*C.wchar2_t)(v2))
 		v7 := C.nox_xxx_protectionStringCRCLen_56FAE0((*C.int)(v2), C.uint(2*v6))
-		pl := intPtr(C.int(ldU32(v3, 276)))
-		C.nox_xxx_playerResetProtectionCRC_56F7D0(C.int(ldU32(pl, 4628)), v7)
+		pl := v3.Player
+		C.nox_xxx_playerResetProtectionCRC_56F7D0(C.int(pl.ProtPlayerOrigName), v7)
 	}
-	C.g305_fread(unsafe.Add(v2, 50), 4)
-	C.g305_fread(unsafe.Add(v2, 54), 4)
+	C.g305_fread(unsafe.Pointer(&info.Values[0]), 4)
+	C.g305_fread(unsafe.Pointer(&info.Values[1]), 4)
 	if C.nox_crypt_IsReadOnly() == 1 && v3 != nil {
-		pl := intPtr(C.int(ldU32(v3, 276)))
-		C.sub_56F780(C.int(ldU32(pl, 4624)), C.int(ldU32(v2, 54)))
-		C.sub_56F780(C.int(ldU32(pl, 4620)), C.int(ldU32(v2, 50)))
+		pl := v3.Player
+		C.sub_56F780(C.int(pl.ProtPlayerField2239), C.int(binary.LittleEndian.Uint32(info.Values[1][:])))
+		C.sub_56F780(C.int(pl.ProtPlayerField2235), C.int(binary.LittleEndian.Uint32(info.Values[0][:])))
 	}
-	C.g305_fread(unsafe.Add(v2, 58), 4)
-	C.g305_fread(unsafe.Add(v2, 62), 4)
-	C.g305_fread(unsafe.Add(v2, 66), 1)
+	C.g305_fread(unsafe.Pointer(&info.Values[2]), 4)
+	C.g305_fread(unsafe.Pointer(&info.Values[3]), 4)
+	C.g305_fread(unsafe.Pointer(&info.Class), 1)
 	if C.nox_crypt_IsReadOnly() == 1 && v3 != nil {
-		pl := intPtr(C.int(ldU32(v3, 276)))
-		C.sub_56F820(C.int(ldU32(pl, 4616)), C.uchar(ldU8(v2, 66)))
+		pl := v3.Player
+		C.sub_56F820(C.int(pl.ProtPlayerClass), C.uchar(info.Class))
 	}
-	C.g305_fread(unsafe.Add(v2, 67), 1)
-	C.g305_fread(unsafe.Add(v2, 68), 3)
-	C.g305_fread(unsafe.Add(v2, 71), 3)
-	C.g305_fread(unsafe.Add(v2, 74), 3)
-	C.g305_fread(unsafe.Add(v2, 77), 3)
-	C.g305_fread(unsafe.Add(v2, 80), 3)
+	C.g305_fread(unsafe.Pointer(&info.Female), 1)
+	C.g305_fread(unsafe.Pointer(&info.Colors.Hair), 3)
+	C.g305_fread(unsafe.Pointer(&info.Colors.Skin), 3)
+	C.g305_fread(unsafe.Pointer(&info.Colors.Mustache), 3)
+	C.g305_fread(unsafe.Pointer(&info.Colors.Goatee), 3)
+	C.g305_fread(unsafe.Pointer(&info.Colors.Beard), 3)
 	if ver >= 2 {
-		C.g305_fread(unsafe.Add(v2, 83), 1)
-		C.g305_fread(unsafe.Add(v2, 84), 1)
-		C.g305_fread(unsafe.Add(v2, 85), 1)
-		C.g305_fread(unsafe.Add(v2, 86), 1)
-		C.g305_fread(unsafe.Add(v2, 87), 1)
+		C.g305_fread(unsafe.Pointer(&info.Colors.Pants), 1)
+		C.g305_fread(unsafe.Pointer(&info.Colors.Shirt1), 1)
+		C.g305_fread(unsafe.Pointer(&info.Colors.Shirt2), 1)
+		C.g305_fread(unsafe.Pointer(&info.Colors.Shoes1), 1)
+		C.g305_fread(unsafe.Pointer(&info.Colors.Shoes2), 1)
 	}
 	if C.nox_crypt_IsReadOnly() == 1 && a1p != nil {
-		v9 := C.nox_common_playerInfoGetByID_417040(C.int(ldU32(a1p, 36)))
+		v9 := C.nox_common_playerInfoGetByID_417040(C.int(AsObjectP(a1p).NetCode))
 		if v9 != nil {
 			C.nox_xxx_playerInitColors_461460(v9)
 		}
 	}
-	C.g305_fread(unsafe.Add(v2, 88), 1)
+	C.g305_fread(unsafe.Pointer(&info.Field2273), 1)
 	if ver >= 3 {
 		v13 := uint32(0)
 		if v3 != nil {
-			v13 = ldU32(v3, 320)
+			v13 = v3.Field80
 		}
 		tmp.ModeOrLives = v13
 		C.g305_fread(unsafe.Pointer(&tmp.ModeOrLives), 4)
 		v13 = tmp.ModeOrLives
 		if C.nox_crypt_IsReadOnly() == 1 && v3 != nil {
-			stU32(v3, 320, v13)
+			v3.Field80 = v13
 		}
 		cs, freeCs := alloc.CString("MaxExtraLives")
 		v12 := C.nox_xxx_gamedataGetFloat_419D40((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 		v10 := uint32(C.nox_float2int(C.float(v12)))
-		if v3 != nil && ldU32(v3, 320) > v10 {
+		if v3 != nil && v3.Field80 > v10 {
 			return 0
 		}
 		if uint16(ver) == 3 {
@@ -481,18 +485,18 @@ func sub_41A590(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	if ver >= 4 {
 		val := uint32(0)
 		if v4 != nil {
-			val = ldU32(v4, 4696)
+			val = v4.Field4696
 		}
 		tmp.Value = val
 		C.g305_fread(unsafe.Pointer(&tmp.Value), 4)
 		val = tmp.Value
 		if C.nox_crypt_IsReadOnly() == 1 {
 			if v4 != nil {
-				stU32(v4, 4696, val)
+				v4.Field4696 = val
 			}
 			if C.nox_crypt_IsReadOnly() == 1 && v3 != nil {
-				pl := intPtr(C.int(ldU32(v3, 276)))
-				C.sub_4D7450(C.int(ldU8(pl, 2064)), C.short(ldU32(pl, 4696)))
+				pl := v3.Player
+				C.sub_4D7450(C.int(pl.PlayerInd), C.short(pl.Field4696))
 			}
 		}
 	}
@@ -543,23 +547,23 @@ func sub_41AA30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		C.g305_fread(memmap.PtrOff(0x5D4594, 527696), 2)
 		*memmap.PtrUint32(0x5D4594, 527700) = uint32(ldU16(v2, 4))
 		C.g305_fread(memmap.PtrOff(0x5D4594, 527700), 2)
-		tmp.Poison = ldU8(v1, 540)
+		tmp.Poison = AsObjectP(v1).Poison540
 		C.g305_fread(unsafe.Pointer(&tmp.Poison), 1)
 		if C.nox_crypt_IsReadOnly() == 1 {
 			C.nox_xxx_setSomePoisonData_4EEA90(v1i, C.int(tmp.Poison))
 		}
-		C.g305_fread(unsafe.Add(v1, 541), 1)
-		C.g305_fread(unsafe.Add(v1, 542), 2)
-		C.g305_fread(unsafe.Add(v1, 28), 4)
+		C.g305_fread(unsafe.Pointer(&AsObjectP(v1).Field541), 1)
+		C.g305_fread(unsafe.Pointer(&AsObjectP(v1).Field542), 2)
+		C.g305_fread(unsafe.Pointer(&AsObjectP(v1).Experience), 4)
 		if C.nox_crypt_IsReadOnly() == 1 {
 			pl := intPtr(C.int(ldU32(v2, 276)))
-			C.sub_56F8C0(C.int(ldU32(pl, 4604)), C.float(ldF32(v1, 28)))
+			C.sub_56F8C0(C.int(ldU32(pl, 4604)), C.float(AsObjectP(v1).Experience))
 			C.sub_4D81A0(v1i)
 		}
 		if ver >= 2 {
-			C.g305_fread(unsafe.Add(v1, 124), 2)
+			C.g305_fread(unsafe.Pointer(&AsObjectP(v1).Direction1), 2)
 			if C.nox_crypt_IsReadOnly() == 1 {
-				stU16(v1, 126, ldU16(v1, 124))
+				AsObjectP(v1).Direction2 = AsObjectP(v1).Direction1
 			}
 		}
 	}
@@ -571,7 +575,7 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := a1p
 	v1i := C.int(uintptr(v1))
 	v1obj := (*C.nox_object_t)(v1)
-	v40 := intPtr(C.int(ldU32(v1, 187*4)))
+	v40 := (*server.PlayerUpdateData)(AsObjectP(v1).UpdateData)
 	if memmap.Uint32(0x5D4594, 527704) == 0 {
 		cs, freeCs := alloc.CString("Glyph")
 		*memmap.PtrUint32(0x5D4594, 527704) = uint32(C.nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
@@ -601,7 +605,7 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 		if !bool(C.nox_common_gameFlags_check_40A5C0(2048)) && !bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
 			return 0
 		}
-		pl := intPtr(C.int(ldU32(v40, 276)))
+		pl := unsafe.Pointer(v40.Player)
 		tmp.Gold = ldU32(pl, 2164)
 		C.g305_fread(unsafe.Pointer(&tmp.Gold), 4)
 		if C.nox_crypt_IsReadOnly() == 1 {
@@ -760,7 +764,7 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 			m := uint32(0)
 			for m = ldU32(v1, 126*4); m != 0; m = ldU32(intPtr(C.int(m)), 496) {
 				if (ldU32(intPtr(C.int(m)), 16) & 0x100) != 0 {
-					C.g305_fread(unsafe.Add(intPtr(C.int(m)), 44), 4)
+					C.g305_fread(unsafe.Pointer(&AsObjectP(intPtr(C.int(m))).ScriptIDVal), 4)
 				}
 			}
 			v19 := uint32(C.sub_4678B0())
@@ -789,18 +793,18 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 			C.g305_fread(unsafe.Pointer(&tmp.ObjectID), 4)
 		}
 		if ver < 3 {
-			stU8(v40, 244, 0)
+			v40.CurTraps &^= 0xff
 		} else {
-			C.g305_fread(unsafe.Add(v40, 244), 1)
+			C.g305_fread(unsafe.Pointer(&v40.CurTraps), 1)
 		}
 		if C.nox_crypt_IsReadOnly() == 1 && bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-			stU8(v40, 244, 0)
+			v40.CurTraps &^= 0xff
 		}
 	}
 	if bool(C.nox_common_gameFlags_check_40A5C0(4096)) && C.sub_4F2C30(v1i) == 0 {
 		return 0
 	}
-	pl := intPtr(C.int(ldU32(v40, 276)))
+	pl := unsafe.Pointer(v40.Player)
 	C.nox_xxx_netMsgInventoryLoaded_4D96E0(C.int(ldU8(pl, 2064)))
 	return 1
 }
@@ -884,7 +888,7 @@ func nox_xxx_guiSpellbook_41B660(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	if v2 == nil {
 		return 0
 	}
-	v2p := unsafe.Pointer(v2)
+	player := AsPlayerP(unsafe.Pointer(v2))
 	tmp, freeTmp := alloc.New(spellbookTransfer{})
 	defer freeTmp()
 	tmp.Version = 3
@@ -926,16 +930,16 @@ func nox_xxx_guiSpellbook_41B660(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 				C.g305_fread(unsafe.Pointer(&tmp.Level), 4)
 			}
 			v23 := tmp.Level
-			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) && v23 > 3 && ldU8(v2p, 2251) != 0 {
+			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) && v23 > 3 && player.Info().PlayerClass() != 0 {
 				return 0
 			}
-			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) && ldU8(v2p, 2251) != 0 {
+			if bool(C.nox_common_gameFlags_check_40A5C0(4096)) && player.Info().PlayerClass() != 0 {
 				v13 := C.nox_xxx_spellNameToN_4243F0(&name[0])
 				if C.nox_xxx_spell_4F2E70(v13) == 0 {
 					return 0
 				}
 			}
-			if ver < 3 || ldU8(v2p, 2251) != 0 {
+			if ver < 3 || player.Info().PlayerClass() != 0 {
 				v15 := C.nox_xxx_spellNameToN_4243F0(&name[0])
 				C.nox_xxx_spellGrantToPlayer_4FB550((*C.nox_object_t)(a1p), v15, 0, 0, C.int(v23))
 			} else {
@@ -947,38 +951,38 @@ func nox_xxx_guiSpellbook_41B660(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	}
 	cnt := uint8(0)
 	limit := 5
-	if ldU8(v2p, 2251) != 0 {
+	if player.Info().PlayerClass() != 0 {
 		limit = 136
 	}
 	for idx := 0; idx < limit; idx++ {
-		if ldU32(v2p, 3700+idx*4) != 0 {
+		if player.SpellLvl[idx+1] != 0 {
 			cnt++
 		}
 	}
 	tmp.Count = cnt
 	C.g305_fread(unsafe.Pointer(&tmp.Count), 1)
-	if ldU8(v2p, 2251) != 0 {
+	if player.Info().PlayerClass() != 0 {
 		for v8 := C.int(1); v8 < 137; v8++ {
-			slot := unsafe.Add(v2p, 3700+int(v8-1)*4)
-			if ldU32(slot, 0) != 0 {
+			slot := &player.SpellLvl[v8]
+			if *slot != 0 {
 				sn := C.nox_xxx_spellNameByN_424870(v8)
 				slen := uint8(C.strlen(sn))
 				tmp.NameLen = slen
 				C.g305_fread(unsafe.Pointer(&tmp.NameLen), 1)
 				C.g305_fread(unsafe.Pointer(C.nox_xxx_spellNameByN_424870(v8)), C.size_t(slen))
-				C.g305_fread(slot, 4)
+				C.g305_fread(unsafe.Pointer(slot), 4)
 			}
 		}
 	} else {
 		for v8 := C.int(1); v8 < 6; v8++ {
-			slot := unsafe.Add(v2p, 3700+int(v8-1)*4)
-			if ldU32(slot, 0) != 0 {
+			slot := &player.SpellLvl[v8]
+			if *slot != 0 {
 				an := C.nox_xxx_abilityGetName_425250(v8)
 				slen := uint8(C.strlen(an))
 				tmp.NameLen = slen
 				C.g305_fread(unsafe.Pointer(&tmp.NameLen), 1)
 				C.g305_fread(unsafe.Pointer(C.nox_xxx_abilityGetName_425250(v8)), C.size_t(slen))
-				C.g305_fread(slot, 4)
+				C.g305_fread(unsafe.Pointer(slot), 4)
 			}
 		}
 	}

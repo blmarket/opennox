@@ -105,7 +105,10 @@ func sub_4C2FD0(a1 C.int) C.int {
 	// Fits the summon a1 (of a size at 20) in the first of the 4 cells (of 8 bytes, at 184456) of
 	// it, and sets them to it (at 12); or the size.
 	p := intPtr(a1)
-	cell := (*C.int)(unsafe.Add(p, 12))
+	cell := &(*struct {
+		_    [12]byte
+		Cell [2]C.int
+	})(p).Cell[0]
 	for i := 0; ; {
 		size := ldU8(p, 20)
 		stU32(p, 12, memmap.Uint32(0x587000, uintptr(184456+8*i)))
@@ -183,7 +186,7 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	stU8(buf, 15, n)
 	stU8(buf, 16, ldU8(p, 56))
 	stU8(buf, 17, ldU8(p, 68))
-	C.memcpy(unsafe.Add(buf, 18), p, C.size_t(2*int(n)))
+	copy(unsafe.Slice((*byte)(buf), size)[18:], unsafe.Slice((*byte)(p), 2*int(n)))
 	nox_xxx_netSendPacket1_4E5390(a2, C.int(uintptr(buf)), C.int(size), 0, 1)
 	C.free(buf)
 }

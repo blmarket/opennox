@@ -35,7 +35,7 @@ func nox_motd_4463E0(a1 C.int) C.int {
 			nox_binfile_fread_raw_40ADD0((*C.char)(v3), C.size_t(*sz), 1, v2)
 			v3 = C.dword_5d4594_826036
 		}
-		*(*uint8)(unsafe.Add(v3, uintptr(*sz))) = 0
+		unsafe.Slice((*uint8)(v3), *sz+1)[*sz] = 0
 		*sz++
 		nox_fs_close(v2)
 	}
@@ -116,19 +116,23 @@ func sub_4E39F0_obj_db(a1p *nox_object_t) *wchar2_t {
 	if v1 == nil {
 		v1 = nox_xxx_getUnitName_4E39D0(a1p)
 	}
-	v3 := unsafe.Pointer(v1)
-	if v2 := C.strrchr(v1, 58); v2 != nil {
-		v3 = unsafe.Add(unsafe.Pointer(v2), 1)
-	}
-	buf := memmap.PtrOff(0x5D4594, 1563460)
-	C.strcpy((*C.char)(buf), internCStr("NPC:"))
-	v6 := unsafe.Add(buf, uintptr(C.strlen((*C.char)(buf))))
-	for ; *(*uint8)(v3) != 0; v3 = unsafe.Add(v3, 1) {
-		if v5 := *(*uint8)(v3); v5 != 95 {
-			*(*uint8)(v6) = v5
-			v6 = unsafe.Add(v6, 1)
+	s := GoString(v1)
+	if idx := len(s) - 1; idx >= 0 {
+		for idx >= 0 && s[idx] != ':' {
+			idx--
+		}
+		if idx >= 0 {
+			s = s[idx+1:]
 		}
 	}
-	*(*uint8)(v6) = 0
-	return nox_strman_loadString_40F1D0((*C.char)(buf), nil, internCStr("C:\\NoxPost\\src\\Server\\DBase\\objdb.c"), 1577)
+	buf := unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 1563460)), 256)
+	pos := copy(buf, "NPC:")
+	for i := 0; i < len(s); i++ {
+		if s[i] != '_' {
+			buf[pos] = s[i]
+			pos++
+		}
+	}
+	buf[pos] = 0
+	return nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(&buf[0])), nil, internCStr("C:\\NoxPost\\src\\Server\\DBase\\objdb.c"), 1577)
 }

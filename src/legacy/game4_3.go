@@ -171,7 +171,7 @@ func nox_xxx_rechargeItem_53C520(a1, a2 C.int) C.int {
 	if v5 == int32(ldU8(ud, 108)) {
 		return 0
 	}
-	*(*uint8)(unsafe.Add(ud, 108)) = uint8(v5)
+	stU8(ud, 108, uint8(v5))
 	return 1
 }
 
@@ -200,7 +200,7 @@ func sub_540D20(a1 C.int) C.int {
 func sub_544F70(a1 C.int) C.int {
 	ud := ldPtr(intPtr(a1), 748)
 	n := int32(ldU32(ud, 296))
-	*(*uint8)(unsafe.Add(ud, 2094)) = 0
+	stU8(ud, 2094, 0)
 	if n > 0 {
 		for i := int32(0); i < int32(ldU32(ud, 296)); i++ {
 			stU32(ud, 300+4*int(i), 0)
@@ -211,7 +211,7 @@ func sub_544F70(a1 C.int) C.int {
 	for i := 0; i < int(ldU8(ud, 1129)); i++ {
 		stU32(ud, 1132+4*i, 0)
 	}
-	*(*uint8)(unsafe.Add(ud, 1129)) = 0
+	stU8(ud, 1129, 0)
 	stU32(ud, 1196, 0)
 	return C.int(uintptr(ud))
 }

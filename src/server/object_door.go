@@ -1,8 +1,6 @@
 package server
 
 import (
-	"unsafe"
-
 	"github.com/opennox/libs/object"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
@@ -55,8 +53,8 @@ func (s *Server) PlayersHaveSilverKey() *Object {
 }
 
 func (s *Server) DoorCheckKey(u, door *Object) *Object {
-	ud2 := door.UpdateData
-	if *(*uint8)(unsafe.Add(ud2, 1)) == 5 {
+	ud2 := (*DoorUpdateData)(door.UpdateData)
+	if ud2.Lock == 5 {
 		return nil
 	}
 	if door.ObjOwner != nil {
@@ -69,7 +67,7 @@ func (s *Server) DoorCheckKey(u, door *Object) *Object {
 		}
 		tname := s.Types.ByInd(int(it.TypeInd)).ID()
 		exp := ""
-		switch *(*uint8)(unsafe.Add(ud2, 1)) {
+		switch ud2.Lock {
 		case 1:
 			exp = "SilverKey"
 		case 2:
@@ -85,7 +83,7 @@ func (s *Server) DoorCheckKey(u, door *Object) *Object {
 		}
 	}
 	if found == nil && u.Class().Has(object.ClassPlayer) && noxflags.HasGame(noxflags.GameModeQuest) &&
-		s.Doors.Sub_4D72C0() && *(*uint8)(unsafe.Add(ud2, 1)) == 1 {
+		s.Doors.Sub_4D72C0() && ud2.Lock == 1 {
 		return s.PlayersHaveSilverKey()
 	}
 	return found

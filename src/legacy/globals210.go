@@ -2,6 +2,7 @@ package legacy
 
 /*
 #include <stdint.h>
+#include "defs.h"
 int nox_xxx_wndRadioButtonProc_4A84E0(uint32_t* a1, int a2, int a3, int a4);
 int nox_xxx_wndRadioButtonDrawNoImg_4A8820(int a1, int a2);
 int nox_xxx_wndRadioButtonDraw_4A8A20(int a1, int a2);
@@ -84,7 +85,7 @@ func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 C.int) C.int {
 	if ldU32(win, 4)&0x2000 == 0x2000 {
 		nox_draw_enableTextSmoothing_43F670(1)
 	}
-	text := (*wchar2_t)(unsafe.Add(d, 72))
+	text := &(*C.nox_window_data)(d).text[0]
 	if *(*uint32)(ldPtr(win, 32)) != 0 {
 		h := int32(ldU32(win, 12))
 		x += int32(ldU32(win, 8) / 2)
@@ -142,7 +143,7 @@ func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 C.int) C.int {
 	if ldU32(win, 4)&0x2000 == 0x2000 {
 		nox_draw_enableTextSmoothing_43F670(1)
 	}
-	text := (*wchar2_t)(unsafe.Add(d, 72))
+	text := &(*C.nox_window_data)(d).text[0]
 	if *(*uint32)(ldPtr(win, 32)) != 0 {
 		w := int32(ldU32(win, 8))
 		y += int32(ldU32(win, 12) / 2)

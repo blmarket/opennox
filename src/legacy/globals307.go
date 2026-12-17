@@ -25,6 +25,7 @@ static void g307_fread(void* buf, unsigned int sz) {
 */
 import "C"
 import (
+	"github.com/opennox/opennox/v1/server"
 	"math"
 	"math/bits"
 	"strings"
@@ -34,14 +35,8 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-func g307TileRow(x int) uintptr {
-	base := uintptr(unsafe.Pointer(C.ptr_5D4594_2650668))
-	return uintptr(*(*uint32)(unsafe.Pointer(base + uintptr(x)*4)))
-}
-
-func g307TileCell(x, y int) uintptr {
-	return g307TileRow(x) + uintptr(y)*44
-}
+func floorAt(x, y int) *floorCell            { return &floorColumn(int32(x))[y] }
+func writeFloorData(p unsafe.Pointer, n int) { C.g307_fread(p, C.uint32_t(n)) }
 
 //export nox_server_mapRWFloorMap_422230
 func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
@@ -82,9 +77,9 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 						p := C.nox_xxx_tileAllocTileInCoordList_5040A0(C.int(v56), C.int(v58), C.float(math.Float32frombits(1)))
 						v54 = unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(p))))
 					} else {
-						cell := g307TileCell(int(v56), int(v58))
-						*(*uint8)(unsafe.Pointer(cell)) |= 0x1
-						v54 = unsafe.Pointer(cell + 4)
+						cell := floorAt(int(v56), int(v58))
+						cell.Flags |= 0x1
+						v54 = unsafe.Pointer(&cell.First)
 					}
 				} else {
 					v52 := 23 * v50 / 46
@@ -93,9 +88,9 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 						p := C.nox_xxx_tileAllocTileInCoordList_5040A0(C.int(v52), C.int(v53), C.float(math.Float32frombits(2)))
 						v54 = unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(p))))
 					} else {
-						cell := g307TileCell(int(v52), int(v53))
-						*(*uint8)(unsafe.Pointer(cell)) |= 0x2
-						v54 = unsafe.Pointer(cell + 24)
+						cell := floorAt(int(v52), int(v53))
+						cell.Flags |= 0x2
+						v54 = unsafe.Pointer(&cell.Second)
 					}
 				}
 				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(v54))
@@ -107,7 +102,7 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 		capN := int(C.ptr_5D4594_2650668_cap)
 		for i := 0; i < capN; i++ {
 			for j := 0; j < capN; j++ {
-				*(*uint8)(unsafe.Pointer(g307TileCell(j, i))) = 0
+				floorAt(j, i).Flags = 0
 			}
 		}
 		var v59 uint32
@@ -117,14 +112,14 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 			v48 := int((k >> 8) & 0x7F)
 			v49 := int(k & 0x7F)
 			if (k & 0x8000) != 0 {
-				cell := g307TileCell(v48, v49)
-				*(*uint8)(unsafe.Pointer(cell)) |= 0x1
-				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(cell+4)))
+				cell := floorAt(v48, v49)
+				cell.Flags |= 0x1
+				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(&cell.First)))
 			}
 			if (k & 0x80) != 0 {
-				cell := g307TileCell(v48, v49)
-				*(*uint8)(unsafe.Pointer(cell)) |= 0x2
-				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(cell+24)))
+				cell := floorAt(v48, v49)
+				cell.Flags |= 0x2
+				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(&cell.Second)))
 			}
 			C.g307_fread(unsafe.Pointer(&v59), 2)
 		}
@@ -146,7 +141,7 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 		found := false
 		for y := 0; y < capN && !found; y++ {
 			for x := 0; x < capN; x++ {
-				if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+				if floorAt(x, y).Flags != 0 {
 					v61 = int32(y)
 					found = true
 					break
@@ -159,7 +154,7 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 		found = false
 		for y := 127; y >= 0 && !found; y-- {
 			for x := 0; x < capN; x++ {
-				if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+				if floorAt(x, y).Flags != 0 {
 					v63 = int32(y)
 					found = true
 					break
@@ -169,7 +164,7 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 		found = false
 		for x := 0; x < capN && !found; x++ {
 			for y := 0; y < capN; y++ {
-				if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+				if floorAt(x, y).Flags != 0 {
 					v60 = int32(x)
 					found = true
 					break
@@ -180,7 +175,7 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 		found = false
 		for x := capN - 1; x >= 0 && !found; x-- {
 			for y := 0; y < capN; y++ {
-				if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+				if floorAt(x, y).Flags != 0 {
 					v18 = int32(x)
 					found = true
 					break
@@ -201,19 +196,19 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 			v36 := 23*v60 + 11
 			for v65 := v60; v65 <= v64; v65++ {
 				if ((uint8(v33) + uint8(v65)) & 1) == 0 {
-					var v38 uintptr
+					var v38 *floorHalf
 					if (v33 & 1) != 0 {
-						cell := g307TileCell(int((v36-34)/46), int(23*(v33+1)/46))
-						if (*(*uint8)(unsafe.Pointer(cell)) & 1) != 0 {
-							v38 = cell + 4
+						cell := floorAt(int((v36-34)/46), int(23*(v33+1)/46))
+						if (cell.Flags & 1) != 0 {
+							v38 = &cell.First
 						}
 					} else {
-						cell := g307TileCell(int((v36-11)/46), int(23*v33/46))
-						if (*(*uint8)(unsafe.Pointer(cell)) & 2) != 0 {
-							v38 = cell + 24
+						cell := floorAt(int((v36-11)/46), int(23*v33/46))
+						if (cell.Flags & 2) != 0 {
+							v38 = &cell.Second
 						}
 					}
-					if v38 != 0 {
+					if v38 != nil {
 						v69.field_0 = C.int(v36)
 						v69.field_4 = C.int(23*v33 + 34)
 						if C.nox_xxx_wallMath_427F30(&v69, (*C.int)(unsafe.Pointer(uintptr(uint32(a1))))) != 0 {
@@ -232,8 +227,8 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 	}
 	for v23 := v61; v23 <= v63; v23++ {
 		for ii := v60; ii <= v18; ii++ {
-			cell := g307TileCell(int(ii), int(v23))
-			fl := *(*uint8)(unsafe.Pointer(cell))
+			cell := floorAt(int(ii), int(v23))
+			fl := cell.Flags
 			if (fl & 3) != 0 {
 				hdr := uint32(v23) | (uint32(uint8(ii)) << 8)
 				if (fl & 1) != 0 {
@@ -244,13 +239,13 @@ func nox_server_mapRWFloorMap_422230(a1 C.int) C.int {
 				}
 				C.g307_fread(unsafe.Pointer(&hdr), 2)
 			}
-			cell = g307TileCell(int(ii), int(v23))
-			if (*(*uint8)(unsafe.Pointer(cell)) & 1) != 0 {
-				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(cell+4)))
+			cell = floorAt(int(ii), int(v23))
+			if (cell.Flags & 1) != 0 {
+				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(&cell.First)))
 			}
-			cell = g307TileCell(int(ii), int(v23))
-			if (*(*uint8)(unsafe.Pointer(cell)) & 2) != 0 {
-				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(cell+24)))
+			cell = floorAt(int(ii), int(v23))
+			if (cell.Flags & 2) != 0 {
+				C.nox_xxx_tileReadOne_422A40(C.int(v62), (*C.uint8_t)(unsafe.Pointer(&cell.Second)))
 			}
 		}
 	}
@@ -282,7 +277,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 			found := false
 			for y := 0; y < capN && !found; y++ {
 				for x := 0; x < capN; x++ {
-					if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+					if floorAt(x, y).Flags != 0 {
 						v77 = int32(y)
 						found = true
 						break
@@ -295,7 +290,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 			found = false
 			for y := 127; y >= 0 && !found; y-- {
 				for x := 0; x < capN; x++ {
-					if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+					if floorAt(x, y).Flags != 0 {
 						v81 = int32(y)
 						found = true
 						break
@@ -305,7 +300,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 			found = false
 			for x := 0; x < 128 && !found; x++ {
 				for y := 0; y < capN; y++ {
-					if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+					if floorAt(x, y).Flags != 0 {
 						v76 = int32(x)
 						found = true
 						break
@@ -315,7 +310,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 			found = false
 			for x := capN - 1; x >= 0 && !found; x-- {
 				for y := 0; y < capN; y++ {
-					if *(*uint8)(unsafe.Pointer(g307TileCell(x, y))) != 0 {
+					if floorAt(x, y).Flags != 0 {
 						v80 = int32(x)
 						found = true
 						break
@@ -332,30 +327,14 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 		if a2 == 0 {
 			for v28 := v77; v28 <= v81; v28++ {
 				for v26 := v76; v26 <= v80; v26++ {
-					cell := g307TileCell(int(v26), int(v28))
-					C.g307_fread(unsafe.Pointer(cell), 1)
-					fl := *(*uint8)(unsafe.Pointer(cell))
+					cell := floorAt(int(v26), int(v28))
+					C.g307_fread(unsafe.Pointer(&cell.Flags), 1)
+					fl := cell.Flags
 					if (fl & 1) != 0 {
-						C.g307_fread(unsafe.Pointer(cell+4), 16)
-						var cnt uint8
-						for l := uintptr(*(*uint32)(unsafe.Pointer(cell + 20))); l != 0; l = uintptr(*(*uint32)(unsafe.Pointer(l + 16))) {
-							cnt++
-						}
-						C.g307_fread(unsafe.Pointer(&cnt), 1)
-						for m := uintptr(*(*uint32)(unsafe.Pointer(cell + 20))); m != 0; m = uintptr(*(*uint32)(unsafe.Pointer(m + 16))) {
-							C.g307_fread(unsafe.Pointer(m), 16)
-						}
+						cell.First.writeToMap(writeFloorData)
 					}
 					if (fl & 2) != 0 {
-						C.g307_fread(unsafe.Pointer(cell+24), 16)
-						var cnt uint8
-						for n := uintptr(*(*uint32)(unsafe.Pointer(cell + 40))); n != 0; n = uintptr(*(*uint32)(unsafe.Pointer(n + 16))) {
-							cnt++
-						}
-						C.g307_fread(unsafe.Pointer(&cnt), 1)
-						for ii := uintptr(*(*uint32)(unsafe.Pointer(cell + 40))); ii != 0; ii = uintptr(*(*uint32)(unsafe.Pointer(ii + 16))) {
-							C.g307_fread(unsafe.Pointer(ii), 16)
-						}
+						cell.Second.writeToMap(writeFloorData)
 					}
 				}
 			}
@@ -366,33 +345,25 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 			for v37 := v76; v37 <= v80; v37++ {
 				wrote := false
 				if ((uint8(v35) + uint8(v37)) & 1) == 0 {
-					var v40 uintptr
+					var v40 *floorHalf
 					if (v35 & 1) != 0 {
-						cell := g307TileCell(int((v38-34)/46), int(23*(v35+1)/46))
-						if (*(*uint8)(unsafe.Pointer(cell)) & 1) != 0 {
-							v40 = cell + 4
+						cell := floorAt(int((v38-34)/46), int(23*(v35+1)/46))
+						if (cell.Flags & 1) != 0 {
+							v40 = &cell.First
 						}
 					} else {
-						cell := g307TileCell(int((v38-11)/46), int(23*v35/46))
-						if (*(*uint8)(unsafe.Pointer(cell)) & 2) != 0 {
-							v40 = cell + 24
+						cell := floorAt(int((v38-11)/46), int(23*v35/46))
+						if (cell.Flags & 2) != 0 {
+							v40 = &cell.Second
 						}
 					}
-					if v40 != 0 {
+					if v40 != nil {
 						v82.field_0 = C.int(v38)
 						v82.field_4 = C.int(23*v35 + 34)
 						if C.nox_xxx_wallMath_427F30(&v82, (*C.int)(unsafe.Pointer(uintptr(uint32(a2))))) != 0 {
 							var one uint8 = 1
 							C.g307_fread(unsafe.Pointer(&one), 1)
-							C.g307_fread(unsafe.Pointer(v40), 16)
-							var cnt uint8
-							for jj := uintptr(*(*uint32)(unsafe.Pointer(v40 + 16))); jj != 0; jj = uintptr(*(*uint32)(unsafe.Pointer(jj + 16))) {
-								cnt++
-							}
-							C.g307_fread(unsafe.Pointer(&cnt), 1)
-							for kk := uintptr(*(*uint32)(unsafe.Pointer(v40 + 16))); kk != 0; kk = uintptr(*(*uint32)(unsafe.Pointer(kk + 16))) {
-								C.g307_fread(unsafe.Pointer(kk), 16)
-							}
+							v40.writeToMap(writeFloorData)
 							wrote = true
 						}
 					}
@@ -415,19 +386,19 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 		capN := int(C.ptr_5D4594_2650668_cap)
 		for ll := 0; ll < capN; ll++ {
 			for mm := 0; mm < capN; mm++ {
-				*(*uint8)(unsafe.Pointer(g307TileCell(mm, ll))) = 0
+				floorAt(mm, ll).Flags = 0
 			}
 		}
 		for y := v77; y < v77+v79; y++ {
 			for x := v76; x < v76+v78; x++ {
-				cell := g307TileCell(int(x), int(y))
-				C.g307_fread(unsafe.Pointer(cell), 1)
-				if (*(*uint8)(unsafe.Pointer(cell)) & 1) != 0 {
-					C.g307_fread(unsafe.Pointer(cell+4), 16)
+				cell := floorAt(int(x), int(y))
+				C.g307_fread(unsafe.Pointer(&cell.Flags), 1)
+				if (cell.Flags & 1) != 0 {
+					C.g307_fread(unsafe.Pointer(&cell.First), 16)
 					var cnt uint8
 					C.g307_fread(unsafe.Pointer(&cnt), 1)
 					if cnt != 0 {
-						v62 := (*C.nox_tile_t)(unsafe.Pointer(cell + 4))
+						v62 := (*C.nox_tile_t)(unsafe.Pointer(&cell.First))
 						for i := uint8(0); i < cnt; i++ {
 							v63 := C.nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0)
 							C.g307_fread(unsafe.Pointer(v63), 16)
@@ -435,16 +406,16 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 							v62 = v63
 						}
 					} else {
-						*(*uint32)(unsafe.Pointer(cell + 20)) = 0
+						cell.First.Edges = nil
 					}
 				}
-				cell = g307TileCell(int(x), int(y))
-				if (*(*uint8)(unsafe.Pointer(cell)) & 2) != 0 {
-					C.g307_fread(unsafe.Pointer(cell+24), 16)
+				cell = floorAt(int(x), int(y))
+				if (cell.Flags & 2) != 0 {
+					C.g307_fread(unsafe.Pointer(&cell.Second), 16)
 					var cnt uint8
 					C.g307_fread(unsafe.Pointer(&cnt), 1)
 					if cnt != 0 {
-						v73 := (*C.nox_tile_t)(unsafe.Pointer(cell + 24))
+						v73 := (*C.nox_tile_t)(unsafe.Pointer(&cell.Second))
 						for i := uint8(0); i < cnt; i++ {
 							v74 := C.nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0)
 							C.g307_fread(unsafe.Pointer(v74), 16)
@@ -452,7 +423,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 							v73 = v74
 						}
 					} else {
-						*(*uint32)(unsafe.Pointer(cell + 40)) = 0
+						cell.Second.Edges = nil
 					}
 				}
 			}
@@ -468,28 +439,28 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 			var b uint8
 			C.g307_fread(unsafe.Pointer(&b), 1)
 			if b != 0 {
-				var v52 uintptr
+				var v52 *floorHalf
 				if (v46 & 1) != 0 {
 					v64 := (v48 - 23) / 46
 					v66 := (v46 + 23) / 46
 					if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 						p := C.nox_xxx_tileAllocTileInCoordList_5040A0(C.int(v64), C.int(v66), C.float(math.Float32frombits(1)))
-						v52 = uintptr(*(*uint32)(unsafe.Pointer(p)))
+						v52 = *(**floorHalf)(unsafe.Pointer(p))
 					} else {
-						cell := g307TileCell(int(v64), int(v66))
-						*(*uint8)(unsafe.Pointer(cell)) |= 1
-						v52 = cell + 4
+						cell := floorAt(int(v64), int(v66))
+						cell.Flags |= 1
+						v52 = &cell.First
 					}
 				} else {
 					v49 := v48 / 46
 					v51 := v46 / 46
 					if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 						p := C.nox_xxx_tileAllocTileInCoordList_5040A0(C.int(v49), C.int(v51), C.float(math.Float32frombits(2)))
-						v52 = uintptr(*(*uint32)(unsafe.Pointer(p)))
+						v52 = *(**floorHalf)(unsafe.Pointer(p))
 					} else {
-						cell := g307TileCell(int(v49), int(v51))
-						*(*uint8)(unsafe.Pointer(cell)) |= 2
-						v52 = cell + 24
+						cell := floorAt(int(v49), int(v51))
+						cell.Flags |= 2
+						v52 = &cell.Second
 					}
 				}
 				C.g307_fread(unsafe.Pointer(v52), 16)
@@ -504,7 +475,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 						v68 = v69
 					}
 				} else {
-					*(*uint32)(unsafe.Pointer(v52 + 16)) = 0
+					v52.Edges = nil
 				}
 			}
 			v48 += 23
@@ -529,13 +500,13 @@ func set_bitmask_flags_from_plus_separated_names_423930(input *C.char, bitmask *
 //export sub_425790
 func sub_425790(a1 *C.int, a2 *C.uint32_t) C.int {
 	var v2 C.int
-	v3 := *(*int32)(unsafe.Add(unsafe.Pointer(a2), 8))
+	v3 := (*rankedListItem)(unsafe.Pointer(a2)).Rank
 	v4 := C.nox_common_list_getNext_425940((*C.nox_list_item_t)(unsafe.Pointer(a1)))
 	if v4 == nil {
 		nox_common_list_append_4258E0((*C.nox_list_item_t)(unsafe.Pointer(a1)), (*C.nox_list_item_t)(unsafe.Pointer(a2)))
 		return v2
 	}
-	for v3 > *(*int32)(unsafe.Add(unsafe.Pointer(v4), 8)) {
+	for v3 > (*rankedListItem)(unsafe.Pointer(v4)).Rank {
 		v2++
 		v4 = C.nox_common_list_getNext_425940(v4)
 		if v4 == nil {
@@ -549,13 +520,13 @@ func sub_425790(a1 *C.int, a2 *C.uint32_t) C.int {
 
 //export sub_4257F0
 func sub_4257F0(a1 *C.int, a2 *C.uint32_t) {
-	v2 := *(*int32)(unsafe.Add(unsafe.Pointer(a2), 8))
+	v2 := (*rankedListItem)(unsafe.Pointer(a2)).Rank
 	v3 := C.nox_common_list_getNext_425940((*C.nox_list_item_t)(unsafe.Pointer(a1)))
 	if v3 == nil {
 		nox_common_list_append_4258E0((*C.nox_list_item_t)(unsafe.Pointer(a1)), (*C.nox_list_item_t)(unsafe.Pointer(a2)))
 		return
 	}
-	for *(*int32)(unsafe.Add(unsafe.Pointer(v3), 8)) > v2 {
+	for (*rankedListItem)(unsafe.Pointer(v3)).Rank > v2 {
 		v3 = C.nox_common_list_getNext_425940(v3)
 		if v3 == nil {
 			nox_common_list_append_4258E0((*C.nox_list_item_t)(unsafe.Pointer(a1)), (*C.nox_list_item_t)(unsafe.Pointer(a2)))
@@ -613,60 +584,69 @@ func sub_425CA0(a1 C.int, a2 C.int) *C.char {
 	if a1 == 0 {
 		return nil
 	}
-	p1 := uintptr(uint32(a1))
-	p2 := uintptr(uint32(a2))
-	var v13 uint32
-	if *(*int32)(unsafe.Pointer(p1 + 4648)) == -1 {
-		v4 := uint32(C.dword_5d4594_608316)
-		C.dword_5d4594_608316++
-		v13 = v4
-		v5 := uintptr(32 * v4)
-		C.strcpy((*C.char)(memmap.PtrOff(0x5D4594, 600124+v5)), (*C.char)(unsafe.Pointer(p1+2096)))
-		var v6 C.uint
-		if *(*uint8)(unsafe.Pointer(p2 + 2064)) == 31 {
-			v6 = C.nox_xxx_net_getIP_554200(0)
-		} else {
-			v6 = C.nox_xxx_net_getIP_554200(C.int(*(*uint8)(unsafe.Pointer(p1+2064))) + 1)
+	p1, p2 := AsPlayerP(intPtr(a1)), AsPlayerP(intPtr(a2))
+	rows := matchPlayers()
+	if p1.Field4648 == -1 {
+		row := newMatchPlayer(p1)
+		if row == nil {
+			return nil
 		}
-		*memmap.PtrUint32(0x5D4594, 600136+v5) = bits.ReverseBytes32(uint32(v6))
-		*memmap.PtrUint32(0x5D4594, 600140+v5) = *(*uint32)(unsafe.Pointer(p1 + 2068))
-		*memmap.PtrUint8(0x5D4594, 600144+v5) = *(*uint8)(unsafe.Pointer(p1 + 2251))
-		*(*uint32)(unsafe.Pointer(p1 + 4648)) = v13
-	} else {
-		v13 = *(*uint32)(unsafe.Pointer(p1 + 4648))
+		row.setName(p1)
+		row.IP = matchIP(p1, p2.Index() == 31)
 	}
-	var v12 uint32
-	if p2 != 0 {
-		if *(*int32)(unsafe.Pointer(p2 + 4648)) == -1 {
-			v8 := uint32(C.dword_5d4594_608316)
-			C.dword_5d4594_608316++
-			v12 = v8
-			C.strcpy((*C.char)(memmap.PtrOff(0x5D4594, 600124+uintptr(32*v13))), (*C.char)(unsafe.Pointer(p2+2096)))
-			if *(*uint8)(unsafe.Pointer(p2 + 2064)) == 31 {
-				v7 := C.nox_xxx_net_getIP_554200(0)
-				*memmap.PtrUint32(0x5D4594, 600136+uintptr(32*v13)) = bits.ReverseBytes32(uint32(v7))
-			} else {
-				v9 := C.nox_xxx_net_getIP_554200(C.int(*(*uint8)(unsafe.Pointer(p2+2064))) + 1)
-				*memmap.PtrUint32(0x5D4594, 600136+uintptr(32*v12)) = bits.ReverseBytes32(uint32(v9))
+	if uint32(p1.Field4648) >= uint32(len(rows)) {
+		return nil
+	}
+	first := &rows[p1.Field4648]
+	other := byte(255)
+	if p2 != nil {
+		if p2.Field4648 == -1 {
+			row := newMatchPlayer(p2)
+			if row == nil {
+				return nil
 			}
-			v10 := uintptr(32 * v8)
-			*memmap.PtrUint32(0x5D4594, 600140+v10) = *(*uint32)(unsafe.Pointer(p2 + 2068))
-			*memmap.PtrUint8(0x5D4594, 600144+v10) = *(*uint8)(unsafe.Pointer(p2 + 2251))
-			*(*uint32)(unsafe.Pointer(p2 + 4648)) = v8
-		} else {
-			v12 = *(*uint32)(unsafe.Pointer(p2 + 4648))
+			// The original report stores the second name and the host's address
+			// in the first row, even when the players have different indices.
+			first.setName(p2)
+			if p2.Index() == 31 {
+				first.IP = matchIP(p2, true)
+			} else {
+				row.IP = matchIP(p2, false)
+			}
 		}
-	} else {
-		v12 = 0xFF
+		other = byte(p2.Field4648)
 	}
-	v11 := uintptr(C.dword_5d4594_739392)
-	*memmap.PtrUint8(0x5D4594, 608320+2*v11) = uint8(v13)
-	*memmap.PtrUint8(0x5D4594, 608321+2*v11) = uint8(v12)
-	C.dword_5d4594_739392++
-	if uint32(C.dword_5d4594_608316) >= 0xFF {
+	pairs := matchPairs()
+	if i := uint32(C.dword_5d4594_739392); i < uint32(len(pairs)) {
+		pairs[i] = [2]byte{byte(p1.Field4648), other}
+		C.dword_5d4594_739392++
+	}
+	if uint32(C.dword_5d4594_608316) >= 255 || uint32(C.dword_5d4594_739392) >= uint32(len(pairs)) {
 		return nox_xxx_net_4263C0()
 	}
 	return (*C.char)(unsafe.Pointer(uintptr(C.dword_5d4594_608316)))
+}
+
+func matchPlayers() *[256]matchPlayer { return memmap.PtrT[[256]matchPlayer](0x5D4594, 600124) }
+func matchPairs() *[65536][2]byte     { return memmap.PtrT[[65536][2]byte](0x5D4594, 608320) }
+func matchIP(pl *server.Player, host bool) uint32 {
+	slot := pl.Index() + 1
+	if host {
+		slot = 0
+	}
+	return bits.ReverseBytes32(uint32(C.nox_xxx_net_getIP_554200(C.int(slot))))
+}
+func newMatchPlayer(p *server.Player) *matchPlayer {
+	i := uint32(C.dword_5d4594_608316)
+	if i >= uint32(len(matchPlayers())) {
+		return nil
+	}
+	C.dword_5d4594_608316++
+	p.Field4648 = int32(i)
+	row := &matchPlayers()[i]
+	row.Team = p.Field2068
+	row.Class = byte(p.PlayerClass())
+	return row
 }
 
 //export sub_425F10
@@ -674,41 +654,23 @@ func sub_425F10(pl *C.nox_playerInfo) {
 	if !bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) || bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
 		return
 	}
-	if pl == nil {
+	p := AsPlayerP(unsafe.Pointer(pl))
+	if p == nil || p.Field4648 != -1 {
 		return
 	}
-	v2 := uintptr(unsafe.Pointer(pl))
-	if *(*int32)(unsafe.Pointer(v2 + 4648)) != -1 {
+	row := newMatchPlayer(p)
+	if row == nil {
 		return
 	}
-	v4 := uint32(C.dword_5d4594_608316)
-	C.dword_5d4594_608316++
-	v6 := uintptr(32 * v4)
-	C.strcpy((*C.char)(memmap.PtrOff(0x5D4594, 600124+v6)), (*C.char)(unsafe.Pointer(v2+2096)))
-	if *(*uint8)(unsafe.Pointer(v2 + 2064)) == 31 {
-		v8 := C.nox_xxx_net_getIP_554200(0)
-		*memmap.PtrUint32(0x5D4594, 600136+v6) = bits.ReverseBytes32(uint32(v8))
-		v9 := *(*uint32)(unsafe.Pointer(v2 + 3680))
-		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) || ((v9&1) != 0 && (v9&0x20) == 0) {
-			*memmap.PtrUint8(0x5D4594, 600152+v6) = 0
-		} else {
-			*memmap.PtrUint8(0x5D4594, 600152+v6) = 1
-		}
-	} else {
-		v10 := C.nox_xxx_net_getIP_554200(C.int(*(*uint8)(unsafe.Pointer(v2+2064))) + 1)
-		*memmap.PtrUint32(0x5D4594, 600136+v6) = bits.ReverseBytes32(uint32(v10))
-		v11 := *(*uint32)(unsafe.Pointer(v2 + 3680))
-		if (v11&1) != 0 && (v11&0x20) == 0 {
-			*memmap.PtrUint8(0x5D4594, 600152+v6) = 0
-		} else {
-			*memmap.PtrUint8(0x5D4594, 600152+v6) = 1
-		}
+	row.setName(p)
+	host := p.Index() == 31
+	row.IP = matchIP(p, host)
+	row.Active = 1
+	if host && bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) || p.Field3680&1 != 0 && p.Field3680&0x20 == 0 {
+		row.Active = 0
 	}
-	*memmap.PtrUint32(0x5D4594, 600140+v6) = *(*uint32)(unsafe.Pointer(v2 + 2068))
-	*memmap.PtrUint8(0x5D4594, 600144+v6) = *(*uint8)(unsafe.Pointer(v2 + 2251))
-	*memmap.PtrUint32(0x5D4594, 600148+v6) = uint32(C.time(nil))
-	*memmap.PtrUint8(0x5D4594, 600145+v6) = 1
-	*(*uint32)(unsafe.Pointer(v2 + 4648)) = v4
+	row.Timestamp = uint32(C.time(nil))
+	row.Joined = 1
 }
 
 //export nox_xxx_net_4263C0
@@ -723,19 +685,19 @@ func nox_xxx_net_4263C0() *C.char {
 	C.sub_428540(C.int(uintptr(memmap.PtrOff(0x5D4594, 599476))), (*C.char)(memmap.PtrOff(0x5D4594, 608320)), C.int(C.dword_5d4594_739392))
 	*memmap.PtrUint32(0x5D4594, 599504) = uint32(C.time(nil)) - uint32(C.dword_5d4594_600116)
 	C.sub_428810(C.int(uintptr(memmap.PtrOff(0x5D4594, 599476))), 1)
-	C.memset(memmap.PtrOff(0x5D4594, 600124), 0, 0x2000)
-	C.memset(memmap.PtrOff(0x5D4594, 608320), 0, 0x20000)
+	clear(matchPlayers()[:])
+	clear(matchPairs()[:])
 	C.dword_5d4594_608316 = 0
 	C.dword_5d4594_739392 = 0
 	for i := C.nox_common_playerInfoGetFirst_416EA0(); i != nil; i = C.nox_common_playerInfoGetNext_416EE0(i) {
-		*(*int32)(unsafe.Add(unsafe.Pointer(i), 1162*4)) = -1
+		AsPlayerP(unsafe.Pointer(i)).Field4648 = -1
 	}
 	v2 := C.nox_common_playerInfoFromNum_417090(31)
 	if v2 != nil {
 		sub_425F10(v2)
 	}
 	for pl := C.nox_common_playerInfoGetFirst_416EA0(); pl != nil; pl = C.nox_common_playerInfoGetNext_416EE0(pl) {
-		if *(*uint8)(unsafe.Add(unsafe.Pointer(pl), 2064)) != 31 {
+		if AsPlayerP(unsafe.Pointer(pl)).Index() != 31 {
 			sub_425F10(pl)
 		}
 	}
@@ -763,27 +725,25 @@ func sub_4264D0() C.int {
 
 //export nox_xxx_comJournalEntryAdd_427500
 func nox_xxx_comJournalEntryAdd_427500(a1p *C.nox_object_t, a2 *C.char, a3 C.short) {
-	a1 := uintptr(unsafe.Pointer(a1p))
-	v3 := uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(a1 + 748))) + 276)))
+	v3 := (*server.PlayerUpdateData)(asObjectS(a1p).UpdateData).Player
 	v4 := C.nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(unsafe.Pointer(v3)), a2, a3)
 	if v4 != nil {
-		if *(*uint8)(unsafe.Pointer(v3 + 2064)) == 31 {
+		if v3.Index() == 31 {
 			C.nox_xxx_cliBuildJournalString_469BC0()
 		} else {
-			C.nox_xxx_netSendJournalAdd_4D9440(C.int(*(*uint8)(unsafe.Pointer(v3 + 2064))), v4)
+			C.nox_xxx_netSendJournalAdd_4D9440(C.int(v3.Index()), v4)
 		}
 	}
 }
 
 //export nox_xxx_comJournalEntryRemove_427630
 func nox_xxx_comJournalEntryRemove_427630(a1 C.int, a2 *C.char) {
-	p := uintptr(uint32(a1))
-	v2 := uintptr(*(*uint32)(unsafe.Pointer(uintptr(*(*uint32)(unsafe.Pointer(p + 748))) + 276)))
+	v2 := (*server.PlayerUpdateData)(AsObjectP(intPtr(a1)).UpdateData).Player
 	if C.nox_xxx_journalEntryRemove_427590((*C.nox_playerInfo)(unsafe.Pointer(v2)), a2) != 0 {
-		if *(*uint8)(unsafe.Pointer(v2 + 2064)) == 31 {
+		if v2.Index() == 31 {
 			C.nox_xxx_cliBuildJournalString_469BC0()
 		} else {
-			C.nox_xxx_netSendJournalRemove_4D94A0(C.int(*(*uint8)(unsafe.Pointer(v2 + 2064))), a2)
+			C.nox_xxx_netSendJournalRemove_4D94A0(C.int(v2.Index()), a2)
 		}
 	}
 }

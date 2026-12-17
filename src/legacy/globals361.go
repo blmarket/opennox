@@ -8,8 +8,15 @@ import "unsafe"
 
 //export nox_xxx_mapGenMakeRooms_524310
 func nox_xxx_mapGenMakeRooms_524310(theme C.int) C.int {
-	rooms := (*C.int)(unsafe.Add(intPtr(theme), 88))
-	halls := (*C.int)(unsafe.Add(intPtr(theme), 120))
+	type themeDecor361 struct {
+		_     [88]byte
+		Rooms C.int
+		_     [28]byte
+		Halls C.int
+	}
+	th := (*themeDecor361)(intPtr(theme))
+	rooms := &th.Rooms
+	halls := &th.Halls
 	// Reserve mandatory decorations before making any weighted choices.
 	for _, list := range []*C.int{rooms, halls} {
 		for d := (*C.nox_mapgen_decor_t)(intPtr(*list)); d != nil; {

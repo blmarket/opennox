@@ -109,18 +109,20 @@ func sub_4F2590(a1 C.int) C.int {
 		v3 == memmap.Uint32(0x5D4594, 1568336) {
 		return 1
 	}
+	type tableEntry217 struct {
+		Field0 uint32
+		TypeID uint32
+		_      [12]byte
+	}
 	v4 := false
-	if memmap.Uint32(0x587000, 208180) != 0 {
-		for e := memmap.PtrOff(0x587000, 208180); ; {
-			if ldU32(e, 4) == v3 {
-				v4 = true
-				break
-			}
-			v6 := ldU32(e, 20)
-			e = unsafe.Add(e, 20)
-			if v6 == 0 {
-				break
-			}
+	entries := unsafe.Slice((*tableEntry217)(memmap.PtrOff(0x587000, 208180)), 64)
+	for i := range entries {
+		if entries[i].Field0 == 0 {
+			break
+		}
+		if entries[i].TypeID == v3 {
+			v4 = true
+			break
 		}
 	}
 	if v3 == memmap.Uint32(0x5D4594, 1568340) || v3 == memmap.Uint32(0x5D4594, 1568344) ||

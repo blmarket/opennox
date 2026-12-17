@@ -49,23 +49,21 @@ func nox_xxx_unitNeedSync_4E44F0(a1 *C.nox_object_t) {
 
 //export sub_4E4500
 func sub_4E4500(a1 *C.nox_object_t, a2, a3, a4 C.int) *C.int {
-	p := unsafe.Pointer(a1)
-	res := (*uint32)(unsafe.Add(p, 560))
-	for i := 0; i < 32; i++ {
+	obj := AsObjectP(unsafe.Pointer(a1))
+	for i := range obj.Field140 {
 		if a4 != 0 {
-			*res |= uint32(a3)
+			obj.Field140[i] |= uint32(a3)
 		} else {
-			*res &^= uint32(a3)
+			obj.Field140[i] &^= uint32(a3)
 		}
-		v := *res
-		if ldU32(p, 148)&(1<<i) != 0 {
-			*res = uint32(a2) | v
+		v := obj.Field140[i]
+		if obj.Field37&(1<<i) != 0 {
+			obj.Field140[i] = uint32(a2) | v
 		} else if v&uint32(a3) == 0 {
-			*res = v &^ uint32(a2)
+			obj.Field140[i] = v &^ uint32(a2)
 		}
-		res = (*uint32)(unsafe.Add(unsafe.Pointer(res), 4))
 	}
-	return (*C.int)(unsafe.Pointer(res))
+	return (*C.int)(unsafe.Pointer(&obj.Init))
 }
 
 //export sub_4E4C00

@@ -58,7 +58,7 @@ func nox_client_invokeSpellSlot_45DA50(a1 C.int) {
 	if pi == 0 || nox_xxx_playerAnimCheck_4372B0() != 0 {
 		return
 	}
-	slot := unsafe.Add(ldPtr(C.nox_xxx_aClosewoodengat_587000_133480, 204), 8*int(a1))
+	slot := unsafe.Pointer(&(*[1 << 16][2]uint32)(ldPtr(C.nox_xxx_aClosewoodengat_587000_133480, 204))[a1])
 	if ldU8(intPtr(C.int(pi)), 2251) != 0 {
 		nox_xxx_clientSendSpell_45DB20((*C.char)(slot), 1, C.char(ldU8(slot, 4)&1))
 	} else {
@@ -97,7 +97,7 @@ func sub_451920(a2 *C.uint32_t) C.int {
 		stU32(p, 4*i, 0)
 	}
 	stU32(p, 4*16, 600)
-	return C.int(sub_4862E0(unsafe.Add(p, 16), 0x4000))
+	return C.int(sub_4862E0(unsafe.Pointer(&(*soundEvent)(p).Volume), 0x4000))
 }
 
 //export sub_46AF00

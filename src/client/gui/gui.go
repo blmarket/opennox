@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"image"
 	"sync"
-	"unsafe"
 
 	"github.com/opennox/libs/client/keybind"
 
@@ -445,11 +444,11 @@ func (g *GUI) drawWindowBorder(win *Window) {
 		case StyleCheckBox, StyleVertSlider, StyleHorizSlider:
 			return
 		case StyleScrollListBox:
-			ptr := win.WidgetData
+			ptr := (*ScrollListBoxData)(win.WidgetData)
 			dsx := 0
 			dy := 0
-			if *(*uint32)(unsafe.Add(ptr, 12)) != 0 {
-				p1 := *(**Window)(unsafe.Add(ptr, 36))
+			if ptr.Field_3 != 0 {
+				p1 := (*Window)(ptr.Field_9)
 				p2 := p1.Field100()
 				dsx = p2.Size().Y
 			}
@@ -460,7 +459,7 @@ func (g *GUI) drawWindowBorder(win *Window) {
 			return
 		case StyleEntryField:
 			v9 := gpos.X
-			ptr := win.WidgetData
+			ptr := (*EntryFieldData)(win.WidgetData)
 
 			sx := sz.X
 			x := gpos.X
@@ -470,7 +469,7 @@ func (g *GUI) drawWindowBorder(win *Window) {
 				x += tsz.X + 6
 				sx -= tsz.X + 6
 			}
-			v14 := int(int16(*(*uint16)(unsafe.Add(ptr, 1042))))
+			v14 := int(ptr.Field_1042)
 			if int32(v14) > 0 && sx > v14 {
 				sx = v14
 				x = v9 + sz.X - v14

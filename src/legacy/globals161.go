@@ -6,7 +6,6 @@ extern uint32_t dword_5d4594_815056;
 extern void* dword_5d4594_814624;
 */
 import "C"
-import "unsafe"
 
 // Functions of the walls of the doors, and the addresses of the servers, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
@@ -28,5 +27,8 @@ func nox_client_getServerAddr_43B300() C.uint {
 	if C.dword_5d4594_815056 == 0 {
 		return 0
 	}
-	return C.uint(C.inet_addr((*C.char)(unsafe.Add(C.dword_5d4594_814624, 12))))
+	return C.uint(C.inet_addr(&(*struct {
+		_    [12]byte
+		Addr [1]C.char
+	})(C.dword_5d4594_814624).Addr[0]))
 }

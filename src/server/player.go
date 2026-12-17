@@ -554,13 +554,13 @@ func (s *Server) Sub4E8210(u *Object) (types.Pointf, bool) {
 	)
 	for _, u2 := range s.Players.ListUnits() {
 		ptr := u2.UpdateDataPlayer()
-		ptr2 := ptr.Field77
+		ptr2 := (*Object)(ptr.Field77)
 		if ptr2 == nil {
 			continue
 		}
-		if val := **(**uint32)(unsafe.Add(ptr2, 700)); val > max {
+		if val := *(*uint32)(ptr2.CollideData); val > max {
 			max = val
-			v2 = ptr2
+			v2 = ptr.Field77
 		}
 	}
 	if v2 == nil {
@@ -568,7 +568,7 @@ func (s *Server) Sub4E8210(u *Object) (types.Pointf, bool) {
 	}
 	ud := u.UpdateDataPlayer()
 	ud.Field77 = v2
-	out := s.RandomReachablePointAround(60.0, *(*types.Pointf)(unsafe.Add(v2, 56)))
+	out := s.RandomReachablePointAround(60.0, (*Object)(v2).PosVec)
 	return out, true
 }
 
@@ -629,7 +629,7 @@ var (
 	_ = [1]struct{}{}[2282-unsafe.Offsetof(Player{}.Field2282)]
 	_ = [1]struct{}{}[3596-unsafe.Offsetof(Player{}.Frame3596)]
 	_ = [1]struct{}{}[4580-unsafe.Offsetof(Player{}.Field4580)]
-	_ = [1]struct{}{}[4800-unsafe.Offsetof(Player{}.data4800)]
+	_ = [1]struct{}{}[4796-unsafe.Offsetof(Player{}.Ankhs)]
 )
 
 var (
@@ -652,6 +652,7 @@ type Player struct {
 	Field2068           uint32             // 517, 2068
 	Field2072           [10]uint16         // 518, 2072
 	Active              byte               // 523, 2092
+	_                   [3]byte            // 2093, padding before the network name
 	Field2096Buf        [12]byte           // 524, 2096
 	Field2108           uint32             // 527, 2108
 	SerialBuf           [22]byte           // 528, 2112
@@ -667,7 +668,8 @@ type Player struct {
 	GoldVal             uint32 // 541, 2164
 	Field2168           uint32 // 542, 2168
 	Field2172           byte   // 543, 2172
-	_                   [12]byte
+	_                   [11]byte
+	StatsPending        byte             // 2184
 	info                [97]byte         // 2185
 	Field2282           uint16           // 2282
 	CursorVec           image.Point      // 2284
@@ -689,11 +691,12 @@ type Player struct {
 	Obj3640             *Object        // 910, 3640
 	Journal             *PlayerJournal // 911, 3644, pointer to journal
 	SummonOrderAll      uint32         // 912, 3648
-	field3652           uint32
+	Field3652           uint32
 	Field3656           uint32
-	field3660           uint32
-	field3664           uint32
-	field3668           uint32
+	Field3660           uint32
+	Field3664           uint32
+	Field3668           byte
+	_                   [3]byte
 	Field3672           uint32 // 3672
 	Field3676           byte   // 3676, TODO: status?
 	_                   [3]byte
@@ -702,9 +705,9 @@ type Player struct {
 	_                   [3]byte
 	Field3688           uint32
 	Field3692           uint32
-	SpellLvl            [137]uint32 // 3696
-	BeastScrollLvl      [41]uint32  // 4244
-	_                   [43]uint32
+	SpellLvl            [137]uint32  // 3696
+	BeastScrollLvl      [41]uint32   // 4244
+	Briefings           [43]uint32   // 4408
 	Field4580           *MinimapItem // 1145, 4580
 	ProtUnitHPCur       uint32       // 1146, 4584
 	ProtPlayerGold      uint32       // 1147, 4588
@@ -725,29 +728,22 @@ type Player struct {
 	Field4648           int32        // 1162, 4648
 	field4652           uint32       // 1163, 4652
 	field4656           uint32       // 1164, 4656
-	field4660           uint32       // 1165, 4660
-	field4664           uint32       // 1166, 4664
-	field4668           uint32       // 1167, 4668
-	field4672           uint32       // 1168, 4672
-	field4676           uint32       // 1169, 4676
-	field4680           uint32       // 1170, 4680
-	field4684           uint32       // 1171, 4684
-	field4688           uint32       // 1172, 4688
+	Field4660           uint32       // 1165, 4660
+	Field4664           uint32       // 1166, 4664
+	Field4668           uint32       // 1167, 4668
+	Field4672           uint32       // 1168, 4672
+	Field4676           uint32       // 1169, 4676
+	Field4680           uint32       // 1170, 4680
+	Field4684           uint32       // 1171, 4684
+	Field4688           uint32       // 1172, 4688
 	field4692           uint32       // 1173, 4692
-	field4696           uint32       // 1174, 4696
+	Field4696           uint32       // 1174, 4696
 	Field4700           uint32       // 1175, 4700
 	NameFinal           [28]uint16   // 4704, server-approved player name // TODO: size is a wild guess
-	SaveNameBuf         [4]byte      // 1190, 4760
-	field4764           uint32       // 1191, 4764
-	field4768           uint32       // 1192, 4768
-	field4772           uint32       // 1193, 4772
-	field4776           uint32       // 1194, 4776
-	field4780           uint32       // 1195, 4780
-	field4784           uint32       // 1196, 4784
-	field4788           uint32       // 1197, 4788
+	SaveNameBuf         [32]byte     // 1190, 4760
 	Field4792           uint32       // 1198, 4792
-	field4796           uint32       // 1199, 4796
-	data4800            [7]uint32
+	Ankhs               [5]uint32    // 1199, 4796
+	_                   [3]uint32
 }
 
 func (p *Player) ArmorData() (uint32, *EquipArmorData) {
@@ -935,8 +931,8 @@ func (p *Player) ObserveTarget() *Object { // nox_xxx_playerGetPossess_4DDF30
 
 func (p *Player) Sub422140() {
 	if p != nil {
-		p.field3660 = 0xDEADFACE
-		p.field3664 = 0xDEADFACE
+		p.Field3660 = 0xDEADFACE
+		p.Field3664 = 0xDEADFACE
 	}
 }
 

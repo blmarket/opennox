@@ -109,11 +109,9 @@ func sub_467B00(a1, a2 C.int) C.int {
 	// Counts the free inventory slots of the first 20 columns, and the stacks of the type a1 with
 	// room for a2 more.
 	var cnt C.int
-	grid := unsafe.Pointer(&C.nox_client_inventory_grid_1050020[0])
-	end := unsafe.Pointer(&C.nox_client_inventory_grid_1050020[C.NOX_INVENTORY_ROW_COUNT-1])
-	for col, x := grid, C.int(0); ; x++ {
-		cell := col
+	for x := C.int(0); x < C.NOX_INVENTORY_ROW_COUNT-1; x++ {
 		for i := C.int(0); i < 4; i++ {
+			cell := unsafe.Pointer(&C.nox_client_inventory_grid_1050020[int(x)+int(i)*C.NOX_INVENTORY_ROW_COUNT])
 			n := sub_467810(i, x)
 			if n == 0 {
 				cnt++
@@ -129,13 +127,9 @@ func sub_467B00(a1, a2 C.int) C.int {
 					cnt++
 				}
 			}
-			cell = unsafe.Add(cell, C.NOX_INVENTORY_ROW_COUNT*C.sizeof_nox_inventory_cell_t)
-		}
-		col = unsafe.Add(col, C.sizeof_nox_inventory_cell_t)
-		if int32(uintptr(col)) >= int32(uintptr(end)) {
-			return cnt
 		}
 	}
+	return cnt
 }
 
 //export sub_409F40

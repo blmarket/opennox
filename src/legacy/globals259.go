@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the animations of the actions of the NPCs, the updates of the doors, the updates of
@@ -26,8 +27,9 @@ func nox_xxx_unitNPCActionToAnim_533D00(a1 C.int) *C.uchar {
 	p := intPtr(a1)
 	ud := ldPtr(p, 748)
 	if ldU8(p, 12)&0x10 == 0 {
-		if t := ldU32(ud, 476); t != 0 {
-			return (*C.uchar)(unsafe.Pointer(uintptr(t + 16*uint32(nox_xxx_mobActionToAnimation_533790(a1)))))
+		if t := ldPtr(ud, 476); t != nil {
+			anims := (*[1 << 16][16]C.uchar)(t)
+			return &anims[uint32(nox_xxx_mobActionToAnimation_533790(a1))][0]
 		}
 		return nil
 	}
@@ -164,12 +166,14 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 		stU32(e, 4, ldU32(intPtr(C.int(t)), 56))
 		stU32(e, 8, ldU32(intPtr(C.int(t)), 60))
 	}
+	mud := (*server.MonsterUpdateData)(ud)
 	for i := top; i >= 0; i-- {
-		e := unsafe.Add(ud, 552+24*int(i))
+		act := &mud.AIStack[i]
+		e := unsafe.Pointer(act)
 		if memmap.Uint32(0x587000, uintptr(230388+16*ldU32(e, 0))) != 0 {
 			for v5 := uint32(0); ; {
-				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4*ldU32(e, 0)))) == 1 && ldU32(e, 4+8*int(v5)) != 0 {
-					sub_509FF0(C.int(uintptr(unsafe.Add(e, 4+8*int(v5)))))
+				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4*ldU32(e, 0)))) == 1 && act.Args[2*v5] != 0 {
+					sub_509FF0(C.int(uintptr(unsafe.Pointer(&act.Args[2*v5]))))
 				}
 				v5++
 				if int32(v5) >= memmap.Int32(0x587000, uintptr(230388+16*ldU32(e, 0))) {

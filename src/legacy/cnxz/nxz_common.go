@@ -9,7 +9,7 @@ const (
 
 // at8 indexes the input and output buffers.
 func at8(p unsafe.Pointer, i int32) *byte {
-	return (*byte)(unsafe.Add(p, i))
+	return &(*[1 << 28]byte)(p)[i]
 }
 
 // shl and shr are shifts by n as x86 does them, with the count taken modulo 32. The C code shifts by

@@ -24,6 +24,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_manaBomb_530F90
@@ -148,7 +149,7 @@ func sub_531290(a1 C.int) C.int {
 	}
 	res := int32(ldU32(p, 84))
 	if res == 0 {
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-93), (*C.float2)(unsafe.Add(p, 28)))
+		C.nox_xxx_netSendPointFx_522FF0(C.char(-93), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos)))
 		return 0
 	}
 	return C.int(res)
@@ -218,7 +219,7 @@ func sub_5314F0(a1 C.int) C.int {
 		return 1
 	}
 	v3 := uintptr(ldU32(p, 48))
-	if v3 != 0 && ldU8(unsafe.Pointer(v3), 8)&2 != 0 && C.sub_4FEA70(C.int(v3), (*C.float2)(unsafe.Add(p, 28))) != 0 {
+	if v3 != 0 && ldU8(unsafe.Pointer(v3), 8)&2 != 0 && C.sub_4FEA70(C.int(v3), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 {
 		return 1
 	}
 	if ldU32(unsafe.Pointer(uintptr(ldU32(p, 48))), 16)&0x8020 != 0 {
@@ -243,7 +244,7 @@ func nox_xxx_plasmaSmth_531580(a1 C.int) C.int {
 	stU32(p, 72, 0)
 	stU32(p, 76, 0)
 	stU32(p, 48, 0)
-	C.nox_xxx_netSendPointFx_522FF0(C.char(-125), (*C.float2)(unsafe.Add(p, 28)))
+	C.nox_xxx_netSendPointFx_522FF0(C.char(-125), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos)))
 	v1 := uintptr(ldU32(p, 16))
 	if v1 == 0 || ldU8(unsafe.Pointer(v1), 8)&4 == 0 {
 		return 0
@@ -268,7 +269,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 		*memmap.PtrUint32(0x5D4594, 2487940) = uint32(s.Types.IndByID("HecubahWithOrb"))
 	}
 	v1 := uintptr(ldU32(p, 16))
-	if v1 == 0 || ldU8(p, 88)&0x20 != 0 || (ldU8(unsafe.Pointer(v1), 8)&2 != 0 && C.sub_4FEA70(C.int(v1), (*C.float2)(unsafe.Add(p, 28))) != 0) {
+	if v1 == 0 || ldU8(p, 88)&0x20 != 0 || (ldU8(unsafe.Pointer(v1), 8)&2 != 0 && C.sub_4FEA70(C.int(v1), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0) {
 		return 1
 	}
 
@@ -282,7 +283,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 	} else {
 		u16 := uintptr(ldU32(p, 16))
 		dir := int16(ldU16(unsafe.Pointer(u16), 124))
-		if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(u16+56)), C.int(dir), (*C.float2)(unsafe.Pointer(v2+56)))&2 != 0 {
+		if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(u16)).PosVec)), C.int(dir), (*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(v2)).PosVec)))&2 != 0 {
 			if ldU32(p, 76) == 0 {
 				stU32(p, 76, 3*s.TickRate())
 			}
@@ -302,7 +303,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 		C.dword_5d4594_2487932 = 0
 		if v3 == 0 {
 			*memmap.PtrUint32(0x587000, 260404) = 1209810944
-			C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(u16+56)), 400.0, C.int(u16))
+			C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(u16)).PosVec)), 400.0, C.int(u16))
 		} else {
 			if C.nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(unsafe.Pointer(u16)), (*C.nox_object_t)(unsafe.Pointer(v3))) != 0 &&
 				float32(C.nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(unsafe.Pointer(u16)), (*C.nox_object_t)(unsafe.Pointer(v3)))) <= 400.0 {
@@ -310,7 +311,8 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 			}
 			if C.dword_5d4594_2487932 == 0 {
 				*memmap.PtrUint32(0x587000, 260404) = 1209810944
-				C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(uintptr(ldU32(p, 16))+56)), 400.0, C.int(ldU32(p, 16)))
+				u16p := ldU32(p, 16)
+				C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(u16p))).PosVec)), 400.0, C.int(u16p))
 			}
 		}
 		stU32(p, 48, uint32(C.dword_5d4594_2487932))
@@ -345,7 +347,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 		C.g329_call_damage(C.uint32_t(ldU32(p, 48)), C.uint32_t(ldU32(p, 16)), 0, C.int(v10), 14)
 		v11 := uintptr(ldU32(p, 48))
 		if ldU32(unsafe.Pointer(v11), 16)&0x8020 != 0 {
-			C.nox_xxx_netSendPointFx_522FF0(C.char(-125), (*C.float2)(unsafe.Pointer(v11+56)))
+			C.nox_xxx_netSendPointFx_522FF0(C.char(-125), (*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(v11)).PosVec)))
 		}
 		stU32(p, 36, ldU32(p, 48))
 		C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(unsafe.Pointer(uintptr(ldU32(p, 16)))), 22)
@@ -402,7 +404,7 @@ func sub_531920(a1, a2 C.int) {
 		return
 	}
 	dir := int16(ldU16(p2, 124))
-	_ = nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(p2, 56)), C.int(dir), (*C.float2)(unsafe.Add(p1, 56)))
+	_ = nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), C.int(dir), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 	if C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p1), 0) != 0 {
 		v4 := float64(ldF32(p1, 56)) - float64(ldF32(p2, 56))
 		v5 := float64(ldF32(p1, 60)) - float64(ldF32(p2, 60))

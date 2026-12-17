@@ -75,10 +75,9 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 				return
 			}
 			if v2&uint32(v4.sent) != 0 {
-				timeoutPtr := unsafe.Add(unsafe.Pointer(&v4.timeout[0]), idx)
-				v8 := *(*uint8)(timeoutPtr)
+				v8 := uint8(v4.timeout[idx])
 				if v8 != 0 {
-					*(*uint8)(timeoutPtr) = v8 - 1
+					v4.timeout[idx] = C.uint8_t(v8 - 1)
 					v4 = v17
 					continue
 				}
@@ -116,7 +115,7 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 				v11 = sendFn(unsafe.Pointer(&v4.data[0]), int(v4.size))
 			} else {
 				*memmap.PtrUint8(0x5D4594, 1564964) = 0xCC
-				seqVal := *(*uint16)(unsafe.Add(unsafe.Pointer(&v4.seq[0]), 2*idx))
+				seqVal := uint16(v4.seq[idx])
 				*memmap.PtrUint16(0x5D4594, 1564965) = seqVal
 				*memmap.PtrUint8(0x5D4594, 1564967) = uint8(v4.size)
 				sz := int(v4.size)
@@ -125,8 +124,8 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 			}
 			if v11 != 0 {
 				v4.sent |= C.uint32_t(v2)
-				*(*uint8)(unsafe.Add(unsafe.Pointer(&v4.timeout[0]), idx)) = uint8(s.TickRate() * uint32(memmap.Uint8(0x5D4594, uintptr(1565125+12*idx))) / uint32(C.nox_xxx_rateGet_40A6C0()))
-				*(*uint32)(unsafe.Add(unsafe.Pointer(&v4.sent_frame[0]), 4*idx)) = s.Frame()
+				v4.timeout[idx] = C.uint8_t(s.TickRate() * uint32(memmap.Uint8(0x5D4594, uintptr(1565125+12*idx))) / uint32(C.nox_xxx_rateGet_40A6C0()))
+				v4.sent_frame[idx] = C.uint32_t(s.Frame())
 				if noxflags.HasEngine(noxflags.EngineReplayRead) {
 					sub_4E54D0(C.int(v2), v4, C.int(idx))
 				}
@@ -174,7 +173,7 @@ func sub_4E5F40(a1 C.int) C.int {
 	for i := res; res != nil; i = res {
 		pi := unsafe.Pointer(i)
 		if nox_xxx_unitHasThatParent_4EC4F0((*nox_object_t)(pi), p1) != 0 && uint32(ldU16(pi, 4)) == glyphID && ldU8(pi, 16)&0x20 == 0 {
-			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Add(pi, 56)))
+			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(&AsObjectP(pi).PosVec)))
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(pi))
 		}
 		res = nox_server_getNextObject_4DA7A0(i)
@@ -194,7 +193,7 @@ func sub_4E5FC0(a1 C.int) {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(v3)))
 				v3 = v4
 			}
-			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Add(pv1, 56)))
+			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(&AsObjectP(pv1).PosVec)))
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(pv1))
 		}
 		v1 = v2
@@ -304,7 +303,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 		}
 		if doCharge {
 			C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
-			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Add(p1, 56)), 10)
+			C.nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)), 10)
 			sub_4FC300((*nox_object_t)(p1), 1)
 			doPain := true
 			if a2 != 0 {
@@ -315,7 +314,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 				v5 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
 				C.g340_call_v5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v5))), a1, C.int(v4), 2)
 				if ldU32(p2, 8)&0x20006 != 0 {
-					C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Add(p1, 72)))
+					C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))
 					doPain = false
 				} else {
 					v6 := int16(nox_float2int(C.float(float32(s.Balance.Float("BerserkerStunDuration")))))
@@ -324,7 +323,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 			} else {
 				v7 := ldPtr(ldPtr(p1, 748), 296)
 				if v7 != nil && nox_xxx_wallFlags(int(ldU8(v7, 1)))&5 == 0 {
-					C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Add(p1, 72)))
+					C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))
 					doPain = false
 				} else {
 					nox_xxx_aud_501960(171, (*C.nox_object_t)(p1), 0, 0)
@@ -342,7 +341,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 					v10 = 1
 				}
 				C.nox_xxx_unitDamageClear_4EE5E0((*C.nox_object_t)(p1), C.int(v10))
-				C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Add(p1, 72)))
+				C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))
 			}
 		}
 	}

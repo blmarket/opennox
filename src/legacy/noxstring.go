@@ -85,17 +85,16 @@ func noxFormat(wide bool, fmtAt func(i int) uint16, args []any) []uint16 {
 			emitStr("(null)")
 			return
 		}
-		for j := 0; ; j++ {
-			var c uint16
-			if w {
-				c = *(*uint16)(unsafe.Add(p, 2*j))
-			} else {
-				c = uint16(*(*byte)(unsafe.Add(p, j)))
+		if w {
+			s := (*[1 << 20]uint16)(p)
+			for j := 0; s[j] != 0; j++ {
+				emit(s[j])
 			}
-			if c == 0 {
-				break
+		} else {
+			s := (*[1 << 20]byte)(p)
+			for j := 0; s[j] != 0; j++ {
+				emit(uint16(s[j]))
 			}
-			emit(c)
 		}
 	}
 	i := 0
@@ -230,9 +229,11 @@ func noxFmtReader(wide bool, format any) func(i int) uint16 {
 	}
 	p := unsafe.Pointer(uintptr(noxPrintfArg(format)))
 	if wide {
-		return func(i int) uint16 { return *(*uint16)(unsafe.Add(p, 2*i)) }
+		s := (*[1 << 20]uint16)(p)
+		return func(i int) uint16 { return s[i] }
 	}
-	return func(i int) uint16 { return uint16(*(*byte)(unsafe.Add(p, i))) }
+	s := (*[1 << 20]byte)(p)
+	return func(i int) uint16 { return uint16(s[i]) }
 }
 
 // noxSprintf is nox_sprintf: it formats the format (a Go string, or a C string) with args into dst,

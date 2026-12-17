@@ -12,10 +12,11 @@ import "unsafe"
 
 // cstrchr is strchr of C.
 func cstrchr(s unsafe.Pointer, c byte) unsafe.Pointer {
-	for ; ; s = unsafe.Add(s, 1) {
-		b := *(*byte)(s)
+	buf := (*[1 << 24]byte)(s)
+	for i := 0; ; i++ {
+		b := buf[i]
 		if b == c {
-			return s
+			return unsafe.Pointer(&buf[i])
 		}
 		if b == 0 {
 			return nil
@@ -252,7 +253,7 @@ func sub_4DA5C0(a1 C.int, a2 *C.char) C.int {
 // nameAfterColon is the name past its first colon, if any.
 func nameAfterColon(name unsafe.Pointer) unsafe.Pointer {
 	if c := cstrchr(name, ':'); c != nil {
-		return unsafe.Add(c, 1)
+		return unsafe.Pointer(&unsafe.Slice((*byte)(c), 2)[1])
 	}
 	return name
 }
@@ -281,14 +282,15 @@ func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *C.uchar, pl *C.nox_playerInfo) {
 	stU16(b, 102, uint16(pl.field_2140))
 	stU32(b, 104, uint32(pl.field_0))
 	stU32(b, 108, uint32(pl.field_4))
-	*(*byte)(unsafe.Add(b, 116)) = byte(pl.field_2152)
-	*(*byte)(unsafe.Add(b, 117)) = byte(pl.field_2156)
-	*(*byte)(unsafe.Add(b, 118)) = byte(bool2int(pl.field_3676 == 3))
+	bufB := (*[256]byte)(b)
+	bufB[116] = byte(pl.field_2152)
+	bufB[117] = byte(pl.field_2156)
+	bufB[118] = byte(bool2int(pl.field_3676 == 3))
 	stU32(b, 112, uint32(pl.field_3680)&0x423)
 	name := unsafe.Pointer(&pl.field_2096[0])
-	copy(unsafe.Slice((*byte)(unsafe.Add(b, 119)), cstrlen(name)+1), unsafe.Slice((*byte)(name), cstrlen(name)+1))
+	copy(bufB[119:], unsafe.Slice((*byte)(name), cstrlen(name)+1))
 	// The info, at 2185: cgo has no field for it, as it is not aligned.
-	copy(unsafe.Slice((*byte)(unsafe.Add(b, 3)), 97), unsafe.Slice((*byte)(unsafe.Add(unsafe.Pointer(pl), 2185)), 97))
+	copy(bufB[3:100], (*[2282]byte)(unsafe.Pointer(pl))[2185:2282])
 }
 
 //export nox_xxx_inversionEffect_4E03D0

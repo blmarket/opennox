@@ -39,13 +39,14 @@ func sub_52BAF0(a1 C.int) C.int {
 	// bytes: their counts and kinds), the script ids of the objects (1) to the objects, and the
 	// indexes of the waypoints (2) to the waypoints, or none. Its result is the data.
 	ud := ldPtr(intPtr(a1), 748)
+	words := (*[1 << 12]uint32)(ud)
 	for i := 0; i <= int(int8(ldU8(ud, 544))); i++ {
-		act := unsafe.Add(ud, 552+24*i)
-		id := ldU32(act, 0)
+		actOff := 138 + 6*i // (552 + 24*i) / 4
+		id := words[actOff]
 		n := int32(memmap.Uint32(0x587000, uintptr(255604+16*id)))
 		for k := int32(0); k < n; k++ {
-			arg := unsafe.Add(act, 4+8*k)
-			v := ldU32(arg, 0)
+			argOff := actOff + 1 + 2*int(k) // +4 + 8*k bytes
+			v := words[argOff]
 			switch memmap.Uint32(0x587000, uintptr(255608+4*(uint32(k)+4*id))) {
 			case 1:
 				if v != 0 {
@@ -57,7 +58,7 @@ func sub_52BAF0(a1 C.int) C.int {
 				}
 			}
 			// (Of the other kinds, the argument is stored unchanged.)
-			stU32(arg, 0, v)
+			words[argOff] = v
 		}
 	}
 	return C.int(uintptr(ud))

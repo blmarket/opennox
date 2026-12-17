@@ -54,7 +54,7 @@ func newPickupData() (*server.ModifierInitData, func()) {
 }
 
 func setPickupData(d *client.Drawable, data *server.ModifierInitData) {
-	*(*server.ModifierInitData)(unsafe.Pointer(&d.Union)) = *data
+	*pickupData(d) = *data
 }
 
 func emptyModifierIDs() (*[4]byte, func()) {
@@ -115,4 +115,19 @@ type inventorySelection struct {
 type serverPasswordPacket struct {
 	Header   [4]byte
 	Password [9]uint16
+}
+
+func pickupData(d *client.Drawable) *server.ModifierInitData {
+	return (*server.ModifierInitData)(unsafe.Pointer(&d.Union))
+}
+
+func copyEquippedItemData(dst, src *client.Drawable) {
+	// The native copy includes the word immediately after the 20-byte union.
+	dst.Union, dst.Field_113 = src.Union, src.Field_113
+}
+
+func initInventoryDrawable(dst, src *client.Drawable) {
+	dst.ObjFlags |= 0x40000000
+	copyEquippedItemData(dst, src)
+	dst.Field_73_1, dst.Field_73_2 = src.Field_73_1, src.Field_73_2
 }

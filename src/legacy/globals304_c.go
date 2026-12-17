@@ -45,6 +45,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func g304cLoadStr(id string, line C.int) *C.wchar2_t {
@@ -116,7 +117,8 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 2
 		case 8:
 			if C.nox_client_isConnected_43C700() != 0 {
-				C.sub_479300(C.int(ldU16(dp, 2)), C.int(ldU16(dp, 4)), C.int(ldU32(dp, 6)), C.short(ldU32(dp, 10)), C.int(uintptr(unsafe.Add(dp, 14))))
+				pkt := unsafe.Slice((*byte)(dp), 18)
+				C.sub_479300(C.int(ldU16(dp, 2)), C.int(ldU16(dp, 4)), C.int(ldU32(dp, 6)), C.short(ldU32(dp, 10)), C.int(uintptr(unsafe.Pointer(&pkt[14]))))
 			}
 			return 18
 		case 9:
@@ -131,7 +133,8 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 52
 		case 0xD:
 			if C.nox_client_isConnected_43C700() != 0 {
-				C.nox_xxx_cliStartShopDlg_478FD0((*C.wchar2_t)(unsafe.Add(dp, 4)), (*C.char)(unsafe.Add(dp, 54)), C.int(ldU16(dp, 2)))
+				pkt := unsafe.Slice((*byte)(dp), 86)
+				C.nox_xxx_cliStartShopDlg_478FD0((*C.wchar2_t)(unsafe.Pointer(&pkt[4])), (*C.char)(unsafe.Pointer(&pkt[54])), C.int(ldU16(dp, 2)))
 			}
 			return 86
 		case 0x1B:
@@ -253,7 +256,8 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		case 1:
 			if C.nox_client_isConnected_43C700() != 0 {
 				if v296 != 0 {
-					C.nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Add(dp, 2)), C.short(ldU16(dp, 66)))
+					pkt := unsafe.Slice((*byte)(dp), 68)
+					C.nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&pkt[2])), C.short(ldU16(dp, 66)))
 				}
 				C.nox_xxx_cliBuildJournalString_469BC0()
 			}
@@ -261,14 +265,16 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		case 2:
 			if C.nox_client_isConnected_43C700() != 0 {
 				if v296 != 0 {
-					C.nox_xxx_journalEntryRemove_427590((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Add(dp, 2)))
+					pkt := unsafe.Slice((*byte)(dp), 68)
+					C.nox_xxx_journalEntryRemove_427590((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&pkt[2])))
 				}
 				C.nox_xxx_cliBuildJournalString_469BC0()
 			}
 			return 68
 		case 3:
 			if C.nox_client_isConnected_43C700() != 0 && v296 != 0 {
-				C.nox_xxx_journalUpdateEntry_4276B0((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Add(dp, 2)), C.short(ldU16(dp, 66)))
+				pkt := unsafe.Slice((*byte)(dp), 68)
+				C.nox_xxx_journalUpdateEntry_4276B0((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&pkt[2])), C.short(ldU16(dp, 66)))
 			}
 			return 68
 		}
@@ -698,7 +704,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				} else {
 					v349 := C.nox_xxx_spellTitle_424930(C.int(ldU8(dp, 2)))
 					v305 := g304cLoadStr("plyrspel.c:AwardSpellToOther", 8115)
-					g304c_swprintf2(&v405[0], v305, unsafe.Add(p303, 4704), unsafe.Pointer(v349))
+					g304c_swprintf2(&v405[0], v305, unsafe.Pointer(&(*server.Player)(p303).NameFinal[0]), unsafe.Pointer(v349))
 				}
 				C.nox_xxx_printCentered_445490(&v405[0])
 			}
@@ -716,7 +722,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				} else {
 					v351 := C.nox_xxx_guiCreatureGetName_427240(C.int(ldU8(dp, 2)))
 					v308 := g304cLoadStr("PlyrGide.c:AwardGuideToOther", 8148)
-					g304c_swprintf2(&v403[0], v308, unsafe.Add(p306, 4704), intPtr(v351))
+					g304c_swprintf2(&v403[0], v308, unsafe.Pointer(&(*server.Player)(p306).NameFinal[0]), intPtr(v351))
 				}
 				C.nox_xxx_printCentered_445490(&v403[0])
 			}
@@ -734,7 +740,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				} else {
 					v353 := C.nox_xxx_abilityGetName_0_425260(C.int(ldU8(dp, 2)))
 					v311 := g304cLoadStr("ComAblty.c:AwardAbilityToOther", 8181)
-					g304c_swprintf2(&v404[0], v311, unsafe.Add(p309, 4704), unsafe.Pointer(v353))
+					g304c_swprintf2(&v404[0], v311, unsafe.Pointer(&(*server.Player)(p309).NameFinal[0]), unsafe.Pointer(v353))
 				}
 				C.nox_xxx_printCentered_445490(&v404[0])
 			}
@@ -749,7 +755,8 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 					memmap.PtrOff(0x587000, 161112),
 				}
 				v354 := C.g304c_loadstr((*C.char)(v383[ldU8(dp, 51)]), 8217)
-				v312 := C.g304c_loadstr((*C.char)(unsafe.Add(dp, 2)), 8216)
+				pkt := unsafe.Slice((*byte)(dp), 52)
+				v312 := C.g304c_loadstr((*C.char)(unsafe.Pointer(&pkt[2])), 8216)
 				v402, free402 := newMessageText()
 				defer free402()
 				g304c_swprintf1(&v402[0], v312, unsafe.Pointer(v354))

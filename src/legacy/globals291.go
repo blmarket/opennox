@@ -30,7 +30,13 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type mobGenUpdate291 struct {
+	_       [64]byte
+	Event64 uint32
+}
 
 //export sub_545240
 func sub_545240(a1 C.int, a2 *C.float) C.char {
@@ -92,8 +98,9 @@ func nox_xxx_mobActionGuard_546010(a1 C.int) *C.int {
 	pushAct := func(act int) *C.int {
 		return (*C.int)(nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), act, internCStr("GAME5.c"), 0))
 	}
-	v1 := ldPtr(p1, 748)
-	v2 := unsafe.Add(v1, 24*(int(ldI8(v1, 544))+23))
+	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)
+	v1 := unsafe.Pointer(ud)
+	v2 := unsafe.Pointer(&ud.AIStack[ud.AIStackInd])
 	var result *C.int
 	if C.sub_534440(a1) == 0 {
 		result = (*C.int)(intPtr(C.sub_545E60((*C.nox_object_t)(p1))))
@@ -286,16 +293,15 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t, 
 					}
 					v10 := 0
 					if v8 > 0 {
-						v11 := unsafe.Pointer(a3)
+						out := unsafe.Slice((*uint32)(unsafe.Pointer(a3)), v8)
 						v12Off := uintptr(2489472 + 4*v8)
 						for {
-							stU32(v11, 0, memmap.Uint32(0x5D4594, v12Off))
+							out[v10] = memmap.Uint32(0x5D4594, v12Off)
 							if v10 == int(a4) {
 								break
 							}
 							v10++
 							v12Off -= 4
-							v11 = unsafe.Add(v11, 4)
 							if v10 >= v8 {
 								break
 							}
@@ -336,7 +342,7 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t, 
 func sub_549FA0(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	C.nox_xxx_aud_501960(487, (*C.nox_object_t)(p1), 0, 0)
-	v1 := (*C.float2)(unsafe.Add(p1, 56))
+	v1 := (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))
 	C.nox_xxx_netSendPointFx_522FF0(C.char(int8(-118)), v1)
 	var v11 int
 	if C.nox_common_gameFlags_check_40A5C0(2048) {
@@ -405,7 +411,7 @@ func nox_xxx_monsterDeadTroll_54A270(a1 C.int) C.int {
 func sub_54A4C0(a1 C.int) {
 	p1 := intPtr(a1)
 	C.nox_xxx_aud_501960(356, (*C.nox_object_t)(p1), 0, 0)
-	v1 := (*C.float2)(unsafe.Add(p1, 56))
+	v1 := (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))
 	C.nox_xxx_netSendPointFx_522FF0(C.char(int8(-118)), v1)
 	cs := C.CString("Skull")
 	v2 := unsafe.Pointer(C.nox_xxx_newObjectByTypeID_4E3810(cs))
@@ -670,7 +676,7 @@ func nox_xxx_playerCursorScanFn_54AFB0(a1 C.int, a2 *C.float) {
 						a1a.field_4 = C.float(v5)
 						a3.field_0 = C.float(a2x)
 						a3.field_4 = C.float(a2y)
-						shapePtr := (*C.float)(unsafe.Add(v2, 43*4))
+						shapePtr := (*C.float)(unsafe.Pointer(&AsObjectP(v2).Shape))
 						if C.nox_xxx_map_57B850(&a1a, shapePtr, &a3) != 0 {
 							updateBest()
 							return
@@ -1179,7 +1185,7 @@ func nox_xxx_dieMarker_54E460(a1 C.int) {
 			}
 		}
 	}
-	C.nox_xxx_netSendPointFx_522FF0(C.char(int8(-118)), (*C.float2)(unsafe.Add(p1, 56)))
+	C.nox_xxx_netSendPointFx_522FF0(C.char(int8(-118)), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 	C.nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(p1))
 }
 
@@ -1187,7 +1193,7 @@ func nox_xxx_dieMarker_54E460(a1 C.int) {
 func nox_xxx_dieBoulder_54E4B0(a1 C.int) {
 	p1 := intPtr(a1)
 	C.nox_xxx_aud_501960(757, (*C.nox_object_t)(p1), 0, 0)
-	v2 := (*C.float2)(unsafe.Add(p1, 56))
+	v2 := (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))
 	C.nox_xxx_netSendPointFx_522FF0(C.char(int8(-118)), v2)
 	v3 := int(nox_common_randomInt_415FA0(20, 30))
 	if v3 <= 0 {
@@ -1271,7 +1277,7 @@ func nox_xxx_mobGeneratorSpawn_54F070(a1, a2, a3 C.int) *C.uint32_t {
 			}
 			if C.sub_50E030(a1, (*C.uint32_t)(v5)) != 0 {
 				C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v5), nil, C.float(ldF32(p2, 0)), C.float(ldF32(p2, 4)))
-				C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Add(v20, 64), v5, p1, 2)
+				C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*mobGenUpdate291)(v20).Event64), v5, p1, 2)
 				var v22 C.int4
 				var a1a C.float2
 				v22.field_0 = C.nox_float2int(C.float(ldF32(p1, 56)))
@@ -1547,11 +1553,12 @@ func sub_5516A0(a1, a2 *C.float4, a3 *C.float2, a4, a6 C.int) C.int {
 	v9 := C.int(0)
 	v10 := 0
 	if a4 > 0 {
-		v7 := a3
+		out := unsafe.Slice(a3, int(a4))
 		for {
 			if v10 >= 4 {
 				break
 			}
+			v7 := &out[v9]
 			var v6 C.int
 			switch v10 {
 			case 0:
@@ -1566,7 +1573,6 @@ func sub_5516A0(a1, a2 *C.float4, a3 *C.float2, a4, a6 C.int) C.int {
 			v5 = v9
 			if v6 != 0 {
 				v5 = v9 + 1
-				v7 = (*C.float2)(unsafe.Add(unsafe.Pointer(v7), unsafe.Sizeof(C.float2{})))
 				v9++
 			}
 			v10++

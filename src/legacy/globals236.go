@@ -61,7 +61,8 @@ func nox_server_mapRWMapInfo_42A6E0() C.int {
 			v2 := C.int(C.strlen((*C.char)(s)))
 			rw(unsafe.Pointer(&v2), 1)
 			rw(s, C.size_t(v2))
-			*(*byte)(unsafe.Add(s, int(v2))) = 0
+			buf := unsafe.Slice((*byte)(s), int(v2)+1)
+			buf[v2] = 0
 		}
 	}
 	return 1
@@ -93,10 +94,10 @@ func nox_server_mapRWAmbientData_429200() C.int {
 		}
 		return 1
 	}
-	v1 := unsafe.Pointer(nox_xxx_getAmbientColor_469BB0())
-	rw(v1, 4)
-	rw(unsafe.Add(v1, 4), 4)
-	rw(unsafe.Add(v1, 8), 4)
+	v1 := unsafe.Slice((*uint32)(unsafe.Pointer(nox_xxx_getAmbientColor_469BB0())), 3)
+	rw(unsafe.Pointer(&v1[0]), 4)
+	rw(unsafe.Pointer(&v1[1]), 4)
+	rw(unsafe.Pointer(&v1[2]), 4)
 	return 1
 }
 

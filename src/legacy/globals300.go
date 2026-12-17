@@ -160,7 +160,7 @@ func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawabl
 	if (ldU32(a2, 28*4)&0x80000 != 0 && ldU32(a2, 30*4)&0x1000000 != 0) || ldU32(a2, 30*4)&0x40000000 != 0 {
 		v28 = memmap.PtrOff(0x587000, 185472)
 	} else {
-		v28 = unsafe.Pointer(C.sub_469920((*C.nox_point)(unsafe.Add(a2, 12))))
+		v28 = unsafe.Pointer(C.sub_469920((*C.nox_point)(unsafe.Pointer(&asDrawable((*nox_drawable)(a2)).PosVec))))
 	}
 	v29 := ldI16(a2, 52*2)
 	a2b := 0

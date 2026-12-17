@@ -57,7 +57,7 @@ func sub_52F2E0(raw C.float) C.int {
 	if nox_xxx_unitCanInteractWith_5370E0(caster, target, 0) == 0 || nox_xxx_unitGetOldMana_4EEC80(id) == 0 {
 		return 1
 	}
-	if ldU8(src, 8)&2 != 0 && sub_4FEA70(id, (*C.float2)(unsafe.Add(p, 28))) != 0 || sub_4E6BD0(id) != 0 {
+	if ldU8(src, 8)&2 != 0 && sub_4FEA70(id, (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 || sub_4E6BD0(id) != 0 {
 		return 1
 	}
 	if nox_xxx_unitGetMaxHP_4EE7A0(C.int(ldU32(p, 48))) == nox_xxx_unitGetHP_4EE780(target) {
@@ -99,7 +99,7 @@ func sub_52F460(raw C.float) C.int {
 	if caster != nil && nox_xxx_testUnitBuffs_4FF350(caster, 8) != 0 {
 		return 1
 	}
-	if ldU8(dst, 8)&2 != 0 && sub_4FEA70(id, (*C.float2)(unsafe.Add(p, 28))) != 0 {
+	if ldU8(dst, 8)&2 != 0 && sub_4FEA70(id, (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 {
 		return 1
 	}
 	if nox_xxx_playerGetMaxMana_4EECB0(id) == nox_xxx_unitGetOldMana_4EEC80(id) || uint16(nox_xxx_unitGetHP_4EE780(caster)) <= 1 {
@@ -166,7 +166,7 @@ func nox_xxx_unitShieldReduceDamage_52F710(id C.int, damage *C.int, owner, sourc
 	nox_xxx_aud_501960(131, unit, 0, 0)
 	var pos *C.float
 	if src != nil {
-		pos = (*C.float)(unsafe.Add(src, 56))
+		pos = (*C.float)(unsafe.Pointer(&AsObjectP(src).PosVec.X))
 	}
 	nox_xxx_netSendShieldFx_523670(id, pos)
 	if C.int(uint16(nox_xxx_unitGetHP_4EE780(unit))) > *damage {
@@ -177,7 +177,7 @@ func nox_xxx_unitShieldReduceDamage_52F710(id C.int, damage *C.int, owner, sourc
 		nox_xxx_unitShield_52F690(id, *damage)
 		return
 	}
-	if ldU8(dst, 8)&4 != 0 && ldU8(unitPlayerInfo(dst), 2251) == 0 && ldU8(ldPtr(dst, 748), 88) == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(dst, 56)), C.int(int16(ldU16(dst, 124))), (*C.float2)(unsafe.Add(src, 72)))&1 != 0 {
+	if ldU8(dst, 8)&4 != 0 && ldU8(unitPlayerInfo(dst), 2251) == 0 && ldU8(ldPtr(dst, 748), 88) == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), C.int(int16(ldU16(dst, 124))), (*C.float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
 		*damage = 1
 	} else {
 		nox_xxx_unitSetHP_4E4560(unit, 2)
@@ -205,6 +205,6 @@ func nox_xxx_onStartLightning_52F820(id C.int) C.int {
 		}
 	}
 	op := byte(129)
-	nox_xxx_netSendPointFx_522FF0(C.char(op), (*C.float2)(unsafe.Add(p, 28)))
+	nox_xxx_netSendPointFx_522FF0(C.char(op), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos)))
 	return 0
 }

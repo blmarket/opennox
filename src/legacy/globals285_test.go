@@ -13,9 +13,9 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/console"
-	"github.com/opennox/noxscript/ns/asm"
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/libs/strman"
+	"github.com/opennox/noxscript/ns/asm"
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
@@ -231,57 +231,60 @@ func TestSmallLegacyFiles285(t *testing.T) {
 	// ---- 2. server__system__trade.c ----
 	{
 		// sub_50FD60: offer slot limit logic (max 4 distinct types)
-		itemA := ctest285Malloc(64)
-		itemB := ctest285Malloc(64)
-		itemC := ctest285Malloc(64)
-		itemD := ctest285Malloc(64)
-		itemE := ctest285Malloc(64)
-		defer ctest285Free(itemA)
-		defer ctest285Free(itemB)
-		defer ctest285Free(itemC)
-		defer ctest285Free(itemD)
-		defer ctest285Free(itemE)
-		*(*uint16)(unsafe.Add(itemA, 4)) = 10
-		*(*uint16)(unsafe.Add(itemB, 4)) = 20
-		*(*uint16)(unsafe.Add(itemC, 4)) = 30
-		*(*uint16)(unsafe.Add(itemD, 4)) = 40
-		*(*uint16)(unsafe.Add(itemE, 4)) = 50
+		itemAMem := newCmem(t, 64)
+		itemA := itemAMem.ptr(0)
+		itemBMem := newCmem(t, 64)
+		itemB := itemBMem.ptr(0)
+		itemCMem := newCmem(t, 64)
+		itemC := itemCMem.ptr(0)
+		itemDMem := newCmem(t, 64)
+		itemD := itemDMem.ptr(0)
+		itemEMem := newCmem(t, 64)
+		itemE := itemEMem.ptr(0)
+
+		itemAMem.set16(4, 10)
+		itemBMem.set16(4, 20)
+		itemCMem.set16(4, 30)
+		itemDMem.set16(4, 40)
+		itemEMem.set16(4, 50)
 
 		// Build 4-node linked list of nox_trade_item_t (item at 0, cost at 4, next at 8, prev at 12)
-		n1 := ctest285Malloc(32)
-		n2 := ctest285Malloc(32)
-		n3 := ctest285Malloc(32)
+		n1Mem := newCmem(t, 32)
+		n1 := n1Mem.ptr(0)
+		n2Mem := newCmem(t, 32)
+		n2 := n2Mem.ptr(0)
+		n3Mem := newCmem(t, 32)
+		n3 := n3Mem.ptr(0)
 		n4 := ctest285Malloc(32)
-		defer ctest285Free(n1)
-		defer ctest285Free(n2)
-		defer ctest285Free(n3)
+
 		defer ctest285Free(n4)
 		*(*uint32)(n1) = uint32(uintptr(itemA))
-		*(*uint32)(unsafe.Add(n1, 8)) = uint32(uintptr(n2))
+		n1Mem.set32(8, uint32(uintptr(n2)))
 		*(*uint32)(n2) = uint32(uintptr(itemB))
-		*(*uint32)(unsafe.Add(n2, 8)) = uint32(uintptr(n3))
+		n2Mem.set32(8, uint32(uintptr(n3)))
 		*(*uint32)(n3) = uint32(uintptr(itemC))
-		*(*uint32)(unsafe.Add(n3, 8)) = uint32(uintptr(n4))
+		n3Mem.set32(8, uint32(uintptr(n4)))
 		*(*uint32)(n4) = uint32(uintptr(itemD))
 
 		rEmpty := ctest_sub_50FD60(nil, int32(uintptr(itemE)))
 		rFullNew := ctest_sub_50FD60(n1, int32(uintptr(itemE)))
 		rFullMatch := ctest_sub_50FD60(n1, int32(uintptr(itemB)))
-		*(*uint32)(unsafe.Add(itemB, 8)) = 0x1000 // non-stackable flag
+		itemBMem.set32(8, 0x1000) // non-stackable flag
 		rFullNoStack := ctest_sub_50FD60(n1, int32(uintptr(itemB)))
-		*(*uint32)(unsafe.Add(n3, 8)) = 0 // 3 items only
+		n3Mem.set32(8, 0) // 3 items only
 		r3New := ctest_sub_50FD60(n1, int32(uintptr(itemE)))
 		add("trade_50FD60", rEmpty, rFullNew, rFullMatch, rFullNoStack, r3New)
 
 		// nox_xxx_tradeP2PAddOffer2_50F820_trade (player mismatch & full offer rejection)
 		*memmap.PtrUint32(0x5D4594, 2386516) = 99
-		sess := ctest285Malloc(128)
-		defer ctest285Free(sess)
-		*(*uint32)(unsafe.Add(sess, 0)) = 0x1111 // player1
-		*(*uint32)(unsafe.Add(sess, 4)) = 0x2222 // player2
-		*(*uint32)(unsafe.Add(n3, 8)) = uint32(uintptr(n4))
-		*(*uint32)(unsafe.Add(sess, 24)) = uint32(uintptr(n1)) // offer1
-		*(*uint32)(unsafe.Add(sess, 28)) = uint32(uintptr(n1)) // offer2
+		sessMem := newCmem(t, 128)
+		sess := sessMem.ptr(0)
+
+		sessMem.set32(0, 0x1111) // player1
+		sessMem.set32(4, 0x2222) // player2
+		n3Mem.set32(8, uint32(uintptr(n4)))
+		sessMem.set32(24, uint32(uintptr(n1))) // offer1
+		sessMem.set32(28, uint32(uintptr(n1))) // offer2
 		rBadPl := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x3333, math.Float32frombits(uint32(uintptr(itemE))))
 		rFull1 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x1111, math.Float32frombits(uint32(uintptr(itemE))))
 		rFull2 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x2222, math.Float32frombits(uint32(uintptr(itemE))))
@@ -289,11 +292,12 @@ func TestSmallLegacyFiles285(t *testing.T) {
 
 		// sub_5100C0_trade & sub_510640_trade with empty shop_items
 		u1 := s.Objs.NewObject(&server.ObjectType{})
-		u1UD := ctest285Malloc(1024)
+		u1UDMem := newCmem(t, 1024)
+		u1UD := u1UDMem.ptr(0)
 		u1Pl := ctest285Malloc(4800)
-		defer ctest285Free(u1UD)
+
 		defer ctest285Free(u1Pl)
-		*(*uint32)(unsafe.Add(u1UD, 276)) = uint32(uintptr(u1Pl))
+		u1UDMem.set32(276, uint32(uintptr(u1Pl)))
 		u1.UpdateData = u1UD
 		ctest285SetTradeGlobals(77, 77, 77)
 		*memmap.PtrUint32(0x5D4594, 2386556) = 77
@@ -304,8 +308,8 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		add("trade_empty", r640 == nil, r9C0 == unsafe.Pointer(uintptr(999)), rBE0 == unsafe.Pointer(uintptr(77)))
 
 		// nox_xxx_servShopStart_50EF10_trade (StarterAlreadyTrading -> returns nil)
-		*(*uint32)(unsafe.Add(u1.CObj(), 8)) = 4 // player flag
-		*(*uint32)(unsafe.Add(u1UD, 280)) = uint32(uintptr(sess))
+		u1.ObjClass = 4 // player flag
+		u1UDMem.set32(280, uint32(uintptr(sess)))
 		rStart := ctest_nox_xxx_servShopStart_50EF10_trade(int32(uintptr(u1.CObj())), 0x2222)
 		add("trade_start_already", rStart == nil)
 	}
@@ -335,9 +339,10 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		add("rank_FC_FD", rFC, rFD1, rFD2)
 
 		// sub_46F080 across modes 1..5
-		drawData := ctest285Malloc(128)
-		defer ctest285Free(drawData)
-		*(*uint32)(unsafe.Add(drawData, 20)) = 0x80000000
+		drawDataMem := newCmem(t, 128)
+		drawData := drawDataMem.ptr(0)
+
+		drawDataMem.set32(20, 0x80000000)
 		*memmap.PtrUint8(0x5D4594, 1090116) = 0
 		*memmap.PtrUint8(0x5D4594, 1090117) = 0
 		for _, mode := range []uint32{2, 3, 4, 5} {

@@ -23,7 +23,7 @@ func nox_xxx_netChangeTeamID_419090(a1, a2 C.int) {
 		return
 	}
 	p := intPtr(a1)
-	*(*C.int)(unsafe.Add(p, 52)) = a2
+	stU32(p, 52, uint32(a2))
 	if nox_common_gameFlags_check_40A5C0(1) {
 		netSend(159, pkt([]byte{0xC4, 8}, uint32(ldU8(p, 57)), ldU32(p, 52)), 1, true)
 	}

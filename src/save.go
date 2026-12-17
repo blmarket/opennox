@@ -16,7 +16,6 @@ import (
 	"github.com/opennox/libs/ifs"
 	"github.com/opennox/libs/noxnet/netxfer"
 	"github.com/opennox/libs/object"
-	"github.com/opennox/libs/types"
 	crypt "github.com/opennox/noxcrypt"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
@@ -324,7 +323,7 @@ func sub_4DCC10(u *server.Object) int {
 	if dword_5d4594_1563092 != 0 && dword_5d4594_1563092+dword_5d4594_1563088 > u.Server().Frame() {
 		v = false
 	}
-	if *(*uint32)(unsafe.Add(u.UpdateData, 284)) != 0 { // TODO: which type is expected here?
+	if (*server.PlayerUpdateData)(u.UpdateData).DialogWith != nil {
 		v = false
 	}
 	if u.Flags().Has(object.FlagNoUpdate) {
@@ -873,11 +872,8 @@ func nox_xxx_saveMakePlayerLocation_4DB600(a1 unsafe.Pointer) bool {
 	}
 	pos := u.Pos()
 	if a1 != nil {
-		ptr := *(*unsafe.Pointer)(unsafe.Add(a1, 700))
-		pos = types.Pointf{
-			X: *(*float32)(unsafe.Add(ptr, 80)),
-			Y: *(*float32)(unsafe.Add(ptr, 84)),
-		}
+		cd := (*server.ExitCollideData)((*server.Object)(a1).CollideData)
+		pos = cd.Pos
 	}
 	s.CreateObjectAt(obj, nil, pos)
 	s.ObjectsAddPending()

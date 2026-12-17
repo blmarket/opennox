@@ -3,7 +3,6 @@ package opennox
 import (
 	"image"
 	"math"
-	"unsafe"
 
 	"github.com/opennox/libs/types"
 	"github.com/opennox/libs/wall"
@@ -134,7 +133,7 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 				if ii < 4 {
 					v30 = obj
 				} else {
-					v60 := byte(int8(int32(uint16(int16(^(int32(*(*uint16)(unsafe.Add(unsafe.Pointer(obj), 16)))>>8))))&0xD8 | 0x98))
+					v60 := pathWallMask(obj)
 					s.Doors.SetKeyHolder(obj)
 					switch ii {
 					case 4:
@@ -142,8 +141,7 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 						if v36 != 1 && v36 != 6 && v36 != 10 && v36 != 9 && v36 != math.MaxUint8 {
 							continue
 						}
-						*(*uint8)(unsafe.Pointer(&v37)) = uint8(s.Sub_57B500(image.Pt(int(vn3.X0)+1, int(vn3.Y2)), v60))
-						v37 = int32(uint8(int8(v37)))
+						v37 = int32(uint8(s.Sub_57B500(image.Pt(int(vn3.X0)+1, int(vn3.Y2)), v60)))
 						if int32(uint8(int8(v37))) == 1 || v37 == 4 || v37 == 7 {
 							// nop
 						} else {
@@ -157,8 +155,7 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 						if v39 != 1 && v39 != 6 && v39 != 10 && v39 != 9 && v39 != math.MaxUint8 {
 							continue
 						}
-						*(*uint8)(unsafe.Pointer(&v37)) = uint8(s.Sub_57B500(image.Pt(int(vn3.X0), int(vn3.Y2)-1), v60))
-						v37 = int32(uint8(int8(v37)))
+						v37 = int32(uint8(s.Sub_57B500(image.Pt(int(vn3.X0), int(vn3.Y2)-1), v60)))
 						if int32(uint8(int8(v37))) == 1 || v37 == 4 || v37 == 7 {
 							// nop
 						} else {
@@ -360,12 +357,10 @@ func (s *Server) Sub_50CB20(a1 *server.Object, a2 *types.Pointf) *server.Waypoin
 				v18.Y = float32(float64(v8*23 + 11))
 				return s.Sub_518460(v18, 0x80, true)
 			}
-			v9 := memmap.PtrOff(0x587000, 234284)
-			for {
-				x2 := int32(uint32(v6.X0) + *(*uint32)(unsafe.Add(v9, -int(4*1))))
-				y2 := int32(*(*uint32)(unsafe.Pointer(v9)) + uint32(v6.Y2))
+			for _, delta := range memmap.PtrT[[4]ntype.Point32](0x587000, 234280) {
+				x2, y2 := int32(v6.X0)+delta.X, int32(v6.Y2)+delta.Y
 				if p := s.AI.Paths.MapIndex(int(x2), int(y2)); p != nil && p.Index0 != s.AI.Paths.MapIndexLast {
-					v16 := int32(*(*uint32)(unsafe.Pointer(v9)) + uint32(v6.Y2))
+					v16 := y2
 					p.Index0 = s.AI.Paths.MapIndexLast
 					if !s.sub_50B870(a1, int(x2), int(v16)) {
 						if sub_50C830(a1, x2, y2) != 0 {
@@ -380,10 +375,7 @@ func (s *Server) Sub_50CB20(a1 *server.Object, a2 *types.Pointf) *server.Waypoin
 						}
 					}
 				}
-				v9 = unsafe.Add(v9, 8)
-				if uintptr(v9) >= uintptr(memmap.PtrOff(0x587000, 234316)) {
-					break
-				}
+
 			}
 		}
 		v4 = v19
@@ -408,9 +400,9 @@ func (s *Server) sub_57B630(obj *server.Object, x, y int) int8 {
 	if wl.Flags4.Has(wall.FlagDoor) {
 		door := asObject(wl.Data).SObj()
 		if door != nil {
-			ud := door.UpdateData
-			v7 := *(*uint32)(unsafe.Add(ud, 12))
-			if v7 == *(*uint32)(unsafe.Add(ud, 4)) {
+			ud := (*server.DoorUpdateData)(door.UpdateData)
+			v7 := ud.Angle
+			if v7 == ud.TargetAngle {
 				v8x := memmap.Int32(0x587000, uintptr(v7)*8+196184)
 				v8y := memmap.Int32(0x587000, uintptr(v7)*8+196188)
 				if v8x > 0 {
@@ -420,7 +412,7 @@ func (s *Server) sub_57B630(obj *server.Object, x, y int) int8 {
 								return 1
 							}
 						} else {
-							if int32(*(*uint8)(unsafe.Add(ud, 1))) != 0 && s.DoorCheckKey(obj, door) == nil {
+							if ud.Lock != 0 && s.DoorCheckKey(obj, door) == nil {
 								return 1
 							}
 						}
@@ -431,7 +423,7 @@ func (s *Server) sub_57B630(obj *server.Object, x, y int) int8 {
 								return 0
 							}
 						} else {
-							if int32(*(*uint8)(unsafe.Add(ud, 1))) != 0 && s.DoorCheckKey(obj, door) == nil {
+							if ud.Lock != 0 && s.DoorCheckKey(obj, door) == nil {
 								return 0
 							}
 						}
@@ -444,7 +436,7 @@ func (s *Server) sub_57B630(obj *server.Object, x, y int) int8 {
 								return 1
 							}
 						} else {
-							if int32(*(*uint8)(unsafe.Add(ud, 1))) != 0 && s.DoorCheckKey(obj, door) == nil {
+							if ud.Lock != 0 && s.DoorCheckKey(obj, door) == nil {
 								return 1
 							}
 						}
@@ -455,7 +447,7 @@ func (s *Server) sub_57B630(obj *server.Object, x, y int) int8 {
 								return 0
 							}
 						} else {
-							if int32(*(*uint8)(unsafe.Add(ud, 1))) != 0 && s.DoorCheckKey(obj, door) == nil {
+							if ud.Lock != 0 && s.DoorCheckKey(obj, door) == nil {
 								return 0
 							}
 						}
@@ -468,8 +460,8 @@ func (s *Server) sub_57B630(obj *server.Object, x, y int) int8 {
 		if !wl.Flags4.Has(wall.FlagSecret) {
 			return int8(wl.Dir0)
 		}
-		v13 := wl.Data
-		if (int32(*(*uint8)(unsafe.Add(v13, 20)))&2) == 0 && int32(*(*uint8)(unsafe.Add(v13, 22))) <= 11 {
+		v13 := (*server.SecretWallData)(wl.Data)
+		if (v13.Flags&2) == 0 && v13.Progress <= 11 {
 			return int8(wl.Dir0)
 		}
 	}
@@ -499,22 +491,13 @@ func sub_50C830(a1 *server.Object, x, y int32) int32 {
 	if a1.ObjFlags&0x4000 != 0 || sub_534020(a1) != 0 {
 		return 1
 	}
-	v4 := memmap.PtrFloat32(0x587000, 234188)
-	sx := float32(x * 23)
-	sy := float32(y * 23)
-	for {
-		var v6 types.Pointf
-		v6.X = sx + *(*float32)(unsafe.Add(unsafe.Pointer(v4), -int(unsafe.Sizeof(float32(0))*1)))
-		v6.Y = sy + *v4
-		if legacy.Nox_xxx_tileNFromPoint_411160(v6) == 6 {
-			break
-		}
-		v4 = (*float32)(unsafe.Add(unsafe.Pointer(v4), unsafe.Sizeof(float32(0))*2))
-		if int32(uintptr(unsafe.Pointer(v4))) >= int32(uintptr(memmap.PtrOff(0x587000, 234220))) {
-			return 1
+	for _, offset := range memmap.PtrT[[4]types.Pointf](0x587000, 234184) {
+		pt := types.Pointf{X: float32(x*23) + offset.X, Y: float32(y*23) + offset.Y}
+		if legacy.Nox_xxx_tileNFromPoint_411160(pt) == 6 {
+			return 0
 		}
 	}
-	return 0
+	return 1
 }
 
 func (s *Server) nox_xxx_genPathToPoint_50B9A0(path []types.Pointf, u *server.Object, a4 *types.Pointf) int {
@@ -535,11 +518,11 @@ func (s *Server) Nox_xxx_creatureSetDetailedPath_50D220(obj *server.Object, a2 *
 	if (s.Frame() - ud.Field70) >= 10 {
 		ud.Field68 = *a2
 		ud.Field2 = uint32(s.nox_xxx_genPathToPoint_50B9A0(ud.Path[:], obj, a2))
-		*(*uint8)(unsafe.Add(unsafe.Pointer(ud), 284)) = uint8(int8(s.AI.Paths.PathFindStatus()))
+		ud.SetPathStatus(byte(s.AI.Paths.PathFindStatus()))
 		ud.Field70 = s.Frame()
 	} else {
 		ud.Field2 = 0
-		*(*uint8)(unsafe.Add(unsafe.Pointer(ud), 284)) = 1
+		ud.SetPathStatus(1)
 	}
 }
 
@@ -551,3 +534,5 @@ func (s *Server) Sub_50B810(obj *server.Object, pos *types.Pointf) bool {
 	}
 	return s.AI.Paths.Nox_xxx_pathfind_preCheckWalls2_50B8A0(obj, x, y)
 }
+
+func pathWallMask(obj *server.Object) byte { return ^byte(obj.ObjFlags>>8)&0xd8 | 0x98 }

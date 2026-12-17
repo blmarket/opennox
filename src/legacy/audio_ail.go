@@ -123,7 +123,7 @@ func AIL_sample_user_data(s C.HSAMPLE) unsafe.Pointer {
 
 //export sub_43F010
 func sub_43F010(a1 unsafe.Pointer) int {
-	p := *(**AudioSample)(unsafe.Add(a1, 272))
+	p := (*AudioVoice)(a1).Sample()
 	p.Smp.Stop()
 	return 0
 }
@@ -355,4 +355,10 @@ func sub_44D8F0() { Dialogs.Sub_44D8F0() }
 //export sub_44D5C0
 func sub_44D5C0(a1 int, a2 int) {
 	Dialogs.Sub_44D5C0(ail.Stream(a1), a2)
+}
+
+func (v *AudioVoice) consume(n int) {
+	v.field_296 += C.uint32_t(n)
+	v.field_300 -= C.uint32_t(n)
+	v.field_304 -= C.uint32_t(n)
 }

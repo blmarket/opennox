@@ -31,12 +31,11 @@ var (
 )
 
 func sub_43EFD0(a1 unsafe.Pointer) int {
-	s := *(**legacy.AudioSample)(unsafe.Add(a1, 272))
+	s := (*legacy.AudioVoice)(a1).Sample()
 	s.Smp.End()
 	if s.Flag7 == 0 {
 		ptr := s.Field1
-		fptr := (*unsafe.Pointer)(unsafe.Add(ptr, 284))
-		ccall.CallVoidPtr(*fptr, ptr)
+		ccall.CallVoidPtr((*legacy.AudioVoice)(ptr).OnEnd(), ptr)
 		s.Flag7 = 1
 	}
 	return 0
@@ -45,7 +44,7 @@ func sub_43EFD0(a1 unsafe.Pointer) int {
 func sub_43EC30(a1 unsafe.Pointer) int {
 	smp := audioDev.AllocateSample()
 	s, _ := alloc.New(legacy.AudioSample{})
-	*(*unsafe.Pointer)(unsafe.Add(a1, 272)) = unsafe.Pointer(s)
+	(*legacy.AudioVoice)(a1).SetSample(s)
 	s.Dev = audioDev
 	s.Field1 = a1
 	s.Smp = smp
@@ -64,7 +63,7 @@ func initSampleBuffers(s *legacy.AudioSample) {
 }
 
 func sub_43ECB0(a1 unsafe.Pointer) int {
-	p := *(**legacy.AudioSample)(unsafe.Add(a1, 272))
+	p := (*legacy.AudioVoice)(a1).Sample()
 	if p.Smp != 0 {
 		p.Smp.Release()
 	}
@@ -76,6 +75,11 @@ func sub_43ECB0(a1 unsafe.Pointer) int {
 	}
 	alloc.Free(p)
 	return 0
+}
+
+type audioDriverState struct {
+	_           [20]byte
+	MaxChannels uint32
 }
 
 func sub_43E940(a1 unsafe.Pointer) int {
@@ -92,7 +96,7 @@ func sub_43E940(a1 unsafe.Pointer) int {
 	audioTimer93944.Start()
 	legacy.Sub_42EBB0(1, legacy.Get_sub_43E910(), 0, "Audio")
 	legacy.Sub_42EBB0(2, legacy.Get_sub_43E8E0(), 0, "Audio")
-	*(*uint32)(unsafe.Add(a1, 20)) = 1
+	(*audioDriverState)(a1).MaxChannels = 1
 	return 0
 }
 
@@ -116,15 +120,14 @@ func noxAudioServe() { // sub_43F1A0
 }
 
 func sub_43EA20(a1 unsafe.Pointer) int {
-	//char v2[16]; // [esp+4h] [ebp-10h]
-
-	v2 := sub_43EA90(unsafe.Add(a1, 60))
+	channel := (*legacy.AudioChannel)(a1)
+	v2 := sub_43EA90(channel.Format())
 	audioDev = sub_43EAD0(v2)
 	if audioDev == 0 {
 		return -2147221504 // 0x80040000
 	}
 	*memmap.PtrInt32(0x587000, 93948) = 0
-	*(*uint32)(unsafe.Add(a1, 196)) = 24
+	channel.InitVoices()
 	return 0
 }
 
@@ -137,14 +140,14 @@ type audioStruct1 struct {
 	Field14 uint16
 }
 
-func sub_43EA90(a2 unsafe.Pointer) *audioStruct1 {
+func sub_43EA90(format *legacy.AudioFormat) *audioStruct1 {
 	return &audioStruct1{
 		Field0:  1,
-		Field2:  *(*uint16)(unsafe.Add(a2, 12)),
-		Field4:  *(*uint32)(unsafe.Add(a2, 8)),
-		Field8:  *(*uint32)(unsafe.Add(a2, 20)),
-		Field12: *(*uint16)(unsafe.Add(a2, 16)) * *(*uint16)(unsafe.Add(a2, 12)),
-		Field14: 8 * *(*uint16)(unsafe.Add(a2, 16)),
+		Field2:  uint16(format.Channels),
+		Field4:  format.SampleRate,
+		Field8:  format.BytesPerSecond,
+		Field12: uint16(format.BytesPerSample) * uint16(format.Channels),
+		Field14: 8 * uint16(format.BytesPerSample),
 	}
 }
 
@@ -169,20 +172,18 @@ func sub_43F130() ail.Driver {
 }
 
 func sub_43ED00(a1p unsafe.Pointer) int {
-	a1 := unsafe.Slice((*uint32)(a1p), 73)
-	s := *(**legacy.AudioSample)(unsafe.Pointer(&a1[68]))
+	voice := (*legacy.AudioVoice)(a1p)
+	s := voice.Sample()
 	smp := s.Smp
 	smp.Init()
-	s.Field4 = *(*unsafe.Pointer)(unsafe.Add(unsafe.Pointer(uintptr(a1[72])), 20))
-	if s.Field4 == nil {
-		s.Field4 = unsafe.Pointer(uintptr(a1[33]) + 60)
-	}
+	format := voice.Format()
+	s.Field4 = unsafe.Pointer(format)
 	v3 := int32(legacy.Sub_43F0E0(s.Field4))
 	smp.SetType(v3, 0)
-	if *(*uint32)(unsafe.Add(s.Field4, 4)) == 2 {
-		smp.SetADPCMBlockSize(*(*uint32)(unsafe.Add(s.Field4, 24)))
+	if format.Compression == 2 {
+		smp.SetADPCMBlockSize(format.Field24)
 	}
-	sub_43F060(unsafe.Pointer(&a1[0]))
+	sub_43F060(a1p)
 	s.Flag7 = 0
 	s.Field3 = 0
 	smp.RegisterEOBCallback(func() {
@@ -197,13 +198,13 @@ func sub_43ED00(a1p unsafe.Pointer) int {
 }
 
 func sub_43F060(a1p unsafe.Pointer) int {
-	a1 := unsafe.Slice((*uint32)(unsafe.Pointer(a1p)), 69)
-	s := *(**legacy.AudioSample)(unsafe.Pointer(&a1[68]))
+	voice := (*legacy.AudioVoice)(a1p)
+	s := voice.Sample()
 	smp := s.Smp
-	smp.SetVolume(int((127 * (a1[45] >> 16)) >> 14))
-	smp.SetPan(int((127 * (a1[61] >> 16)) >> 14))
-	p2 := s.Field4
-	v2 := legacy.Sub_486640(unsafe.Pointer(&a1[44]), int(*(*uint32)(unsafe.Add(p2, 8))))
+	timers := voice.Timers()
+	smp.SetVolume(audioLevel(timers.Timers[0].Current))
+	smp.SetPan(audioLevel(timers.Timers[2].Current))
+	v2 := legacy.Sub_486640(timers.C(), int((*legacy.AudioFormat)(s.Field4).SampleRate))
 	smp.SetPlaybackRate(v2)
 	return 0
 }
@@ -222,7 +223,7 @@ func nox_audio_initall(a3 int) int {
 	if a3 != 0 {
 		sub_486F30()
 		if sub_4311F0() != 0 {
-			legacy.Set_dword_587000_81128(unsafe.Add(legacy.Get_dword_5d4594_805984(), 88))
+			legacy.Set_dword_587000_81128((*legacy.AudioChannel)(legacy.Get_dword_5d4594_805984()).Timers().C())
 			dword_5d4594_805980 = sub_4866F0("audio", "audio")
 		}
 	}
@@ -262,26 +263,20 @@ func sub_4311F0() int {
 	return bool2int(v0 != nil && legacy.Sub_487790(v0, 16) == 16)
 }
 
+func audioLevel(current uint32) int { return int((127 * (current >> 16)) >> 14) }
 func sub_486F30() int {
-	nox_common_list_clear_425760(legacy.Get_dword_587000_155144())
-	nox_common_list_clear_425760(unsafe.Add(legacy.Get_dword_587000_155144(), 12))
-	*(*uint32)(unsafe.Add(legacy.Get_dword_587000_155144(), 24)) = 0
-	*memmap.PtrPtr(0x5D4594, 1193340) = unsafe.Add(legacy.Get_dword_587000_155144(), 32)
-	(*timer.TimerGroup)(unsafe.Add(legacy.Get_dword_587000_155144(), 32)).Init()
+	lists := (*legacy.AudioLists)(legacy.Get_dword_587000_155144())
+	nox_common_list_clear_425760(unsafe.Pointer(&lists.Drivers))
+	nox_common_list_clear_425760(unsafe.Pointer(&lists.Channels))
+	lists.Depth = 0
+	*memmap.PtrPtr(0x5D4594, 1193340) = lists.Timers.C()
+	lists.Timers.Init()
 	dword_5d4594_1193336 = 1
 	return 0
 }
-
 func sub_486EF0() {
 	if dword_5d4594_1193336 != 0 {
-		if *(*uint32)(unsafe.Add(legacy.Get_dword_587000_155144(), 24)) == 0 {
-			v1 := *(*unsafe.Pointer)(unsafe.Add(legacy.Get_dword_587000_155144(), 12))
-			for it := unsafe.Add(legacy.Get_dword_587000_155144(), 12); v1 != it; v1 = *(*unsafe.Pointer)(v1) {
-				if (*(*int32)(unsafe.Add(v1, 4*3)) & 2) == 0 {
-					ccall.CallVoidPtr(*(*unsafe.Pointer)(unsafe.Add(v1, 4*54)), v1)
-				}
-			}
-		}
+		(*legacy.AudioLists)(legacy.Get_dword_587000_155144()).UpdateChannels(ccall.CallVoidPtr)
 	}
 }
 

@@ -32,7 +32,8 @@ func nox_xxx_drawHealthManaBar_471C00(a1 C.int) C.int {
 	// 8, signed, from the bottom) and its border around them (of the color at 944 of 0x85B3FC for
 	// another bar than the health, at 984 for the flag at 1096264, and violet otherwise).
 	ind := int32(ldU32(intPtr(a1), 32))
-	bar := unsafe.Add(unsafe.Pointer(&C.nox_windows_arr_1093036), 20*int(ind))
+	bars := unsafe.Slice((*[20]byte)(unsafe.Pointer(&C.nox_windows_arr_1093036)), 16)
+	bar := unsafe.Pointer(&bars[ind][0])
 	if nox_xxx_clientIsObserver_4372E0() != 0 || C.nox_gameDisableMapDraw_5d4594_2650672 != 0 ||
 		bool(nox_common_gameFlags_check_40A5C0(0x900000)) {
 		return 1

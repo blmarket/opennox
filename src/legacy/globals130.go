@@ -17,7 +17,7 @@ import "unsafe"
 //export sub_452EE0
 func sub_452EE0(a1, a2 C.int) C.int {
 	// Sets the timer of the volume (at 184) of the sound a1 to the volume a2, and updates it.
-	p := unsafe.Add(intPtr(a1), 184)
+	p := unsafe.Pointer(&(*soundInstance)(intPtr(a1)).Timers.Timers[0])
 	sub_486320(p, int(sub_452F10(a1, a2)))
 	return C.int(sub_4863B0(p))
 }
@@ -25,19 +25,19 @@ func sub_452EE0(a1, a2 C.int) C.int {
 //export sub_452F50
 func sub_452F50(a1, a2 C.int) C.int {
 	// Moves the timer of the volume (at 184) of the sound a1 to the volume a2.
-	return C.int(sub_486350(unsafe.Add(intPtr(a1), 184), int(sub_452F10(a1, a2))))
+	return C.int(sub_486350(unsafe.Pointer(&(*soundInstance)(intPtr(a1)).Timers.Timers[0]), int(sub_452F10(a1, a2))))
 }
 
 //export sub_452F80
 func sub_452F80(a1, a2 C.int) *C.uint32_t {
 	// Sets the timer of the pan (at 248) of the sound a1 to the pan a2.
-	return (*C.uint32_t)(sub_486320(unsafe.Add(intPtr(a1), 248), int(sub_452FA0(a2))))
+	return (*C.uint32_t)(sub_486320(unsafe.Pointer(&(*soundInstance)(intPtr(a1)).Timers.Timers[2]), int(sub_452FA0(a2))))
 }
 
 //export sub_452FE0
 func sub_452FE0(a1, a2 C.int) C.int {
 	// Moves the timer of the pan (at 248) of the sound a1 to the pan a2.
-	return C.int(sub_486350(unsafe.Add(intPtr(a1), 248), int(sub_452FA0(a2))))
+	return C.int(sub_486350(unsafe.Pointer(&(*soundInstance)(intPtr(a1)).Timers.Timers[2]), int(sub_452FA0(a2))))
 }
 
 //export sub_46ACE0

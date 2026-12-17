@@ -74,9 +74,10 @@ func nox_server_makeServerInfoPacket_554040(inBuf *C.char, inSz C.int, out *C.ch
 	binary.LittleEndian.PutUint16(buf[38:], ldU16(v3, 107))
 	binary.LittleEndian.PutUint32(buf[40:], ldU32(v3, 44))
 	binary.LittleEndian.PutUint32(buf[44:], ldU32(unsafe.Pointer(inBuf), 8))
-	copy(buf[48:68], unsafe.Slice((*byte)(unsafe.Add(game, 24)), 20))
-	copy(unsafe.Slice((*byte)(unsafe.Pointer(out)), 72), buf[:])
-	C.strcpy((*C.char)(unsafe.Add(unsafe.Pointer(out), 72)), srvName)
+	copy(buf[48:68], unsafe.Slice((*byte)(unsafe.Pointer(&(*server.Settings2)(game).Field24)), 20))
+	outBytes := unsafe.Slice((*byte)(unsafe.Pointer(out)), 72+int(C.strlen(srvName))+1)
+	copy(outBytes[:72], buf[:])
+	C.strcpy((*C.char)(unsafe.Pointer(&outBytes[72])), srvName)
 	return C.uint(72 + C.strlen(srvName) + 1)
 }
 
@@ -282,9 +283,9 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 			if v5 != 0 {
 				n++
 			}
-			v9 := unsafe.Add(unsafe.Pointer(v7), 2*n)
-			if *(*uint16)(v9) == 34 {
-				v7 = C.nox_wcstok((*C.wchar2_t)(unsafe.Add(v9, 2)), delimQuote)
+			ws := unsafe.Slice((*uint16)(unsafe.Pointer(v7)), n+2)
+			if ws[n] == 34 {
+				v7 = C.nox_wcstok((*C.wchar2_t)(unsafe.Pointer(&ws[n+1])), delimQuote)
 				v5 = 1
 			} else {
 				v7 = C.nox_wcstok(nil, delimSpace)
@@ -311,10 +312,10 @@ func wstrToNarrowBuf(dst []byte, w *C.wchar2_t) {
 		dst[0] = 0
 		return
 	}
-	p := unsafe.Pointer(w)
+	ws := unsafe.Slice((*uint16)(unsafe.Pointer(w)), len(dst))
 	i := 0
 	for ; i < len(dst)-1; i++ {
-		c := *(*uint16)(unsafe.Add(p, uintptr(2*i)))
+		c := ws[i]
 		if c == 0 {
 			break
 		}
@@ -484,7 +485,7 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 	}
 	if a3 != nil {
 		for it := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a3))); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
-			wstrToNarrowBuf(v23, (*C.wchar2_t)(unsafe.Add(unsafe.Pointer(it), 12)))
+			wstrToNarrowBuf(v23, &(*C.nox_wstring_list_item_t)(unsafe.Pointer(it)).text[0])
 			n := strings.IndexByte(string(v23), 0)
 			if n < 0 {
 				n = len(v23) - 2
@@ -533,8 +534,9 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 //export sub_57CDB0
 func sub_57CDB0(a1 *C.int2, a2 *C.float, a3 *C.float2) C.int {
 	const diag = C.float(0.70709997)
-	v9 := int8(sub_57F2A0((*C.float2)(unsafe.Pointer(a2)), a1.field_0, a1.field_4))
-	v4 := int8(sub_57F1D0((*C.float2)(unsafe.Add(unsafe.Pointer(a2), 8))))
+	pts := unsafe.Slice((*C.float2)(unsafe.Pointer(a2)), 2)
+	v9 := int8(sub_57F2A0(&pts[0], a1.field_0, a1.field_4))
+	v4 := int8(sub_57F1D0(&pts[1]))
 	switch int8(sub_57B500(int(a1.field_0), int(a1.field_4), 64)) {
 	case 0:
 		if v9 != 1 && v9 != 0 {

@@ -144,14 +144,15 @@ func nox_client_drawable_testBuff_4356C0(dr *C.nox_drawable, a2 C.char) C.bool {
 
 // cstrstr is strstr of C, for a Go string to find.
 func cstrstr(s unsafe.Pointer, sub string) unsafe.Pointer {
-	for ; ; s = unsafe.Add(s, 1) {
+	b := (*[1 << 24]byte)(s)
+	for off := 0; ; off++ {
 		i := 0
-		for ; i < len(sub) && ldU8(s, i) == sub[i]; i++ {
+		for ; i < len(sub) && b[off+i] == sub[i]; i++ {
 		}
 		if i == len(sub) {
-			return s
+			return unsafe.Pointer(&b[off])
 		}
-		if ldU8(s, 0) == 0 {
+		if b[off] == 0 {
 			return nil
 		}
 	}
@@ -161,7 +162,10 @@ func cstrstr(s unsafe.Pointer, sub string) unsafe.Pointer {
 func sub_439CC0(a1 C.int, a2 *C.char) *C.char {
 	// The name of the player of a game name: up to "'s_game". As in C, with no checks that it is
 	// there.
-	s := unsafe.Add(intPtr(a1), 52)
+	s := unsafe.Pointer(&(*struct {
+		_    [52]byte
+		Name [1]byte
+	})(intPtr(a1)).Name[0])
 	n := uintptr(cstrstr(s, "'s_game")) - uintptr(s)
 	dst := unsafe.Pointer(a2)
 	// strncpy
@@ -250,30 +254,29 @@ func sub_43F0E0(a1 *C.uint32_t) C.int {
 //export sub_4466F0
 func sub_4466F0(a1 *C.char, a2 *C.uint8_t) *C.char {
 	// Copies the line at a1 to a2, and returns the next one, or nil at the end.
-	src, dst := unsafe.Pointer(a1), unsafe.Pointer(a2)
-	stU8(dst, 0, 0)
-	if ldU8(src, 0) == 0 {
+	src := (*[1 << 24]byte)(unsafe.Pointer(a1))
+	dst := (*[1 << 24]byte)(unsafe.Pointer(a2))
+	dst[0] = 0
+	if src[0] == 0 {
 		return nil
 	}
-	for {
-		c := ldU8(src, 0)
+	for i := 0; ; i++ {
+		c := src[i]
 		switch c {
 		case 0:
-			stU8(dst, 0, 0)
+			dst[i] = 0
 			return nil
 		case '\n':
-			stU8(dst, 0, 0)
-			return (*C.char)(unsafe.Add(src, 1))
+			dst[i] = 0
+			return (*C.char)(unsafe.Pointer(&src[i+1]))
 		case '\r':
-			stU8(dst, 0, 0)
-			next := unsafe.Add(src, 1)
-			if ldU8(next, 0) == '\n' {
-				next = unsafe.Add(next, 1)
+			dst[i] = 0
+			next := i + 1
+			if src[next] == '\n' {
+				next++
 			}
-			return (*C.char)(next)
+			return (*C.char)(unsafe.Pointer(&src[next]))
 		}
-		stU8(dst, 0, c)
-		dst = unsafe.Add(dst, 1)
-		src = unsafe.Add(src, 1)
+		dst[i] = c
 	}
 }

@@ -159,13 +159,13 @@ func sub_461060() {
 //export nox_xxx_netAbilityRewardCli_4611E0
 func nox_xxx_netAbilityRewardCli_4611E0(a1 C.int, a2 C.int, a3 *C.char) {
 	if a1 >= 1 && a1 < 6 {
-		for off := uintptr(1047764 + 24*1 + 16); off < 1047924; off += 24 {
-			v3 := memmap.PtrOff(0x5D4594, off)
-			if ldI32(v3, -16) == int32(a1) && ldI32(v3, 0) != int32(a2) {
+		for i := 1; i < len(abilityButtons()); i++ {
+			button := &abilityButtons()[i]
+			if button.ID == uint32(a1) && button.Level != uint32(a2) {
 				if bool(C.nox_common_gameFlags_check_40A5C0(2)) && C.dword_8531A0_2576 != 0 {
-					stU32(u32Ptr(uint32(C.dword_8531A0_2576)), int(4*int32(a1)+3696), uint32(a2))
+					AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).SpellLvl[a1] = uint32(a2)
 				}
-				stU32(v3, 0, uint32(a2))
+				button.Level = uint32(a2)
 				if a2 != 0 {
 					C.nox_xxx_abilityReward_45D290(a1, a3, C.int(uintptr(unsafe.Pointer(a3))))
 				}
@@ -176,12 +176,12 @@ func nox_xxx_netAbilityRewardCli_4611E0(a1 C.int, a2 C.int, a3 *C.char) {
 
 //export nox_xxx_buttonFindFirstEmptySlot_461250
 func nox_xxx_buttonFindFirstEmptySlot_461250() C.int {
-	base := C.nox_xxx_aClosewoodengat_587000_133480
-	start := int32(ldU8(base, 200))
+	base := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	start := int32(base.Selected)
 	v0 := start
 	for {
 		for v1 := int32(0); v1 < 5; v1++ {
-			if ldU32(base, int(40*v0+8*v1)) == 0 {
+			if base.Rows[v0][v1].Spell == 0 {
 				C.nox_xxx_clientUpdateButtonRow_45E110(C.int(v0))
 				return C.int(v1)
 			}

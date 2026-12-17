@@ -107,10 +107,10 @@ func bitStreamNext(p unsafe.Pointer, clearByte bool) uint8 {
 	stU8(p, 4, k)
 	if k == 8 {
 		stU8(p, 4, 0)
-		b := unsafe.Add(ldPtr(p, 0), 1)
-		stU32(p, 0, uint32(uintptr(b)))
+		b := &unsafe.Slice((*uint8)(ldPtr(p, 0)), 2)[1]
+		stU32(p, 0, uint32(uintptr(unsafe.Pointer(b))))
 		if clearByte {
-			*(*uint8)(b) = 0
+			*b = 0
 		}
 	}
 	// The C code shifts by it, which x86 takes modulo 32.
@@ -224,4 +224,10 @@ func nox_xxx_journalUpdateEntry_4276B0(a1 *C.nox_playerInfo, a2 *C.char, a3 C.sh
 		}
 	}
 	return 0
+}
+
+type monsterSoundSet = C.nox_monster_soundset_t
+
+func MonsterInjuredSound(set unsafe.Pointer) uint32 {
+	return uint32((*monsterSoundSet)(set).injured_sound)
 }

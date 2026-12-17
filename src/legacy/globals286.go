@@ -116,20 +116,15 @@ static void nox_go_set_all_45F5D0_286(nox_window* w) {
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-func rd286U8(base, off uintptr) uint8   { return *(*uint8)(unsafe.Pointer(base + off)) }
-func rd286U16(base, off uintptr) uint16 { return *(*uint16)(unsafe.Pointer(base + off)) }
-func rd286U32(base, off uintptr) uint32 { return *(*uint32)(unsafe.Pointer(base + off)) }
-func wr286U8(base, off uintptr, v uint8) {
-	*(*uint8)(unsafe.Pointer(base + off)) = v
-}
-func wr286U32(base, off uintptr, v uint32) {
-	*(*uint32)(unsafe.Pointer(base + off)) = v
+func wndDrawData286(addr uint32) *C.nox_window_data {
+	return &(*C.nox_window)(unsafe.Pointer(uintptr(addr))).draw_data
 }
 
 func loadStr286(key, file string, line int) *C.wchar2_t {
@@ -206,8 +201,7 @@ func sub_44E410() *C.wchar2_t {
 
 //export sub_44E8E0
 func sub_44E8E0(a1, a2 C.int) C.int {
-	a2p := uintptr(uint32(a2))
-	font := unsafe.Pointer(uintptr(rd286U32(a2p, 200)))
+	font := (*C.nox_window_data)(unsafe.Pointer(uintptr(uint32(a2)))).font
 	wcs, freeWcs := alloc.New([12]uint16{})
 	defer freeWcs()
 	v55, freeV55 := alloc.New([257]uint16{})
@@ -366,7 +360,7 @@ func sub_44E8E0(a1, a2 C.int) C.int {
 
 //export sub_44F0F0
 func sub_44F0F0(a1, a2 C.int) C.int {
-	font := unsafe.Pointer(uintptr(rd286U32(uintptr(uint32(a2)), 200)))
+	font := (*C.nox_window_data)(unsafe.Pointer(uintptr(uint32(a2)))).font
 	v13, freeV13 := alloc.New([256]uint16{})
 	defer freeV13()
 	v14, freeV14 := alloc.New([256]uint16{})
@@ -414,7 +408,7 @@ func sub_44F0F0(a1, a2 C.int) C.int {
 //export sub_44F300
 func sub_44F300(a1, a2 C.int) C.int {
 	v2 := unsafe.Pointer(C.nox_draw_getViewport_437250())
-	fontA2 := unsafe.Pointer(uintptr(rd286U32(uintptr(uint32(a2)), 200)))
+	fontA2 := (*C.nox_window_data)(unsafe.Pointer(uintptr(uint32(a2)))).font
 	font84 := unsafe.Pointer(uintptr(C.dword_5d4594_832484))
 	C.sub_44E110()
 	C.nox_client_resetScreenParticles_431510()
@@ -440,7 +434,7 @@ func sub_44F300(a1, a2 C.int) C.int {
 	drawDr := func(x, y int32, dr C.uint32_t) {
 		v34.field_0 = C.int(x)
 		v34.field_4 = C.int(y)
-		C.sub_473A10((*C.uint32_t)(v2), &v34, (*C.uint32_t)(unsafe.Pointer(uintptr(dr)+12)))
+		C.sub_473A10((*C.uint32_t)(v2), &v34, (*C.uint32_t)(unsafe.Pointer(&AsDrawableP(unsafe.Pointer(uintptr(dr))).PosVec)))
 		C.nox_go_call_dr300_286(v2, dr)
 	}
 
@@ -594,32 +588,32 @@ func sub_44F300(a1, a2 C.int) C.int {
 
 //export nox_xxx_clientQuestWinScreen_450770
 func nox_xxx_clientQuestWinScreen_450770(a1 C.int) C.int {
-	a1p := uintptr(uint32(a1))
-	C.memset(memmap.PtrOff(0x5D4594, 832364), 0, 0x60)
-	*memmap.PtrUint32(0x5D4594, 832356) = uint32(rd286U16(a1p, 2))
-	*memmap.PtrUint32(0x5D4594, 831228) = uint32(rd286U16(a1p, 4))
+	pkt := unsafe.Slice((*byte)(unsafe.Pointer(uintptr(uint32(a1)))), 6+6*14)
+	entries := memmap.PtrT[[6]questWinEntry](0x5D4594, 832364)
+	*entries = [6]questWinEntry{}
+	*memmap.PtrUint32(0x5D4594, 832356) = uint32(binary.LittleEndian.Uint16(pkt[2:]))
+	*memmap.PtrUint32(0x5D4594, 831228) = uint32(binary.LittleEndian.Uint16(pkt[4:]))
 	v1 := C.size_t(0)
-	v2Off := uintptr(832368)
-	v3p := a1p + 6
-	for v2Off < 832464 {
-		id := rd286U16(v3p, 0)
+	for i := range entries {
+		rec := pkt[6+i*14:]
+		id := binary.LittleEndian.Uint16(rec[0:])
 		if id != 0 {
 			pl := C.nox_common_playerInfoGetByID_417040(C.int(id))
-			*memmap.PtrUint32(0x5D4594, v2Off-4) = uint32(uintptr(unsafe.Pointer(pl)))
-			*memmap.PtrUint16(0x5D4594, v2Off) = rd286U16(v3p, 8)
-			*memmap.PtrUint16(0x5D4594, v2Off+2) = rd286U16(v3p, 2)
-			*memmap.PtrUint16(0x5D4594, v2Off+4) = rd286U16(v3p, 4)
-			*memmap.PtrUint16(0x5D4594, v2Off+6) = rd286U16(v3p, 6)
-			*memmap.PtrUint32(0x5D4594, v2Off+8) = rd286U32(v3p, 10)
+			entries[i] = questWinEntry{
+				Player:       uint32(uintptr(unsafe.Pointer(pl))),
+				Kills:        binary.LittleEndian.Uint16(rec[8:]),
+				Generators:   binary.LittleEndian.Uint16(rec[2:]),
+				Secrets:      binary.LittleEndian.Uint16(rec[4:]),
+				SecretsFound: binary.LittleEndian.Uint16(rec[6:]),
+				Score:        binary.LittleEndian.Uint32(rec[10:]),
+			}
 			v1++
 		}
-		v2Off += 16
-		v3p += 14
 	}
-	C.nox_go_qsort_450960_286(memmap.PtrOff(0x5D4594, 832364), v1)
+	C.nox_go_qsort_450960_286(unsafe.Pointer(entries), v1)
 	if C.dword_5d4594_832476 == 0 {
 		v4 := C.nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(C.nox_wnd_briefing_831232))), 1010)
-		font := unsafe.Pointer(uintptr(rd286U32(uintptr(unsafe.Pointer(v4)), 59*4)))
+		font := v4.draw_data.font
 		var w C.int
 		for _, it := range []struct {
 			key  string
@@ -645,23 +639,24 @@ func nox_xxx_clientQuestWinScreen_450770(a1 C.int) C.int {
 
 //export nox_client_showQuestBriefing2_450980
 func nox_client_showQuestBriefing2_450980(a1, a2 C.int) C.int {
-	a1p := uintptr(uint32(a1))
+	msg := (*questBriefingMsg)(unsafe.Pointer(uintptr(uint32(a1))))
 	C.dword_5d4594_832480 = 0
 	C.nox_client_resetScreenParticles_431510()
 	C.nox_xxx_bookHideMB_45ACA0(1)
 	C.sub_446780()
-	v2 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(a1p + 5)))
+	v2 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&msg.Image[0])))
 	C.sub_450AD0((*C.char)(unsafe.Pointer(v2)))
-	if C.strlen((*C.char)(unsafe.Pointer(a1p+37))) != 0 {
+	title := (*C.char)(unsafe.Pointer(&msg.Title[0]))
+	if C.strlen(title) != 0 {
 		fileC, freeF := alloc.CString(`C:\NoxPost\src\client\Gui\GUIBrief.c`)
-		v3 := C.nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(a1p+37)), nil, (*C.char)(unsafe.Pointer(fileC)), 1714)
+		v3 := C.nox_strman_loadString_40F1D0(title, nil, (*C.char)(unsafe.Pointer(fileC)), 1714)
 		freeF()
 		C.sub_450AF0(C.int(uintptr(unsafe.Pointer(v3))))
 	} else {
 		C.sub_450AF0(C.int(uintptr(memmap.PtrOff(0x5D4594, 832544))))
 	}
-	C.nox_gui_setQuestStage_450B00(C.int(rd286U16(a1p, 2)))
-	if (rd286U8(a1p, 4) & 2) != 0 {
+	C.nox_gui_setQuestStage_450B00(C.int(msg.Stage))
+	if (msg.Flags & 2) != 0 {
 		C.dword_5d4594_832480 = 1
 	}
 	if a2 != 0 {
@@ -672,22 +667,23 @@ func nox_client_showQuestBriefing2_450980(a1, a2 C.int) C.int {
 
 //export nox_client_showQuestBriefing_450A30
 func nox_client_showQuestBriefing_450A30(a1, a2 C.int) C.int {
-	a1p := uintptr(uint32(a1))
+	msg := (*questBriefingMsg)(unsafe.Pointer(uintptr(uint32(a1))))
 	C.dword_5d4594_832480 = 0
 	C.nox_client_resetScreenParticles_431510()
 	C.nox_xxx_bookHideMB_45ACA0(1)
 	C.sub_446780()
-	v2 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(a1p + 5)))
+	v2 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&msg.Image[0])))
 	C.sub_450AD0((*C.char)(unsafe.Pointer(v2)))
-	if C.strlen((*C.char)(unsafe.Pointer(a1p+37))) != 0 {
+	title := (*C.char)(unsafe.Pointer(&msg.Title[0]))
+	if C.strlen(title) != 0 {
 		fileC, freeF := alloc.CString(`C:\NoxPost\src\client\Gui\GUIBrief.c`)
-		v3 := C.nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(a1p+37)), nil, (*C.char)(unsafe.Pointer(fileC)), 1756)
+		v3 := C.nox_strman_loadString_40F1D0(title, nil, (*C.char)(unsafe.Pointer(fileC)), 1756)
 		freeF()
 		C.sub_450AF0(C.int(uintptr(unsafe.Pointer(v3))))
 	} else {
 		C.sub_450AF0(C.int(uintptr(memmap.PtrOff(0x5D4594, 832548))))
 	}
-	C.nox_gui_setQuestStage_450B00(C.int(rd286U16(a1p, 2)))
+	C.nox_gui_setQuestStage_450B00(C.int(msg.Stage))
 	if a2 != 0 {
 		return C.nox_client_lockScreenBriefing_450160(254, 1, 4)
 	}
@@ -709,10 +705,10 @@ func nox_xxx_spellPutInBox_45DEB0(a1 *C.int, a2, a3, a4 C.int) C.int {
 		}
 		var v5 *C.wchar2_t
 		if bool(C.nox_xxx_spellCanUseInTrap_424BF0(a2)) {
-			v6 := uintptr(rd286U32(a1p, 51*4))
+			v6 := (*quickBar)(unsafe.Pointer(a1)).Current
 			dup := false
 			for v7 := uintptr(0); v7 < 3; v7++ {
-				if rd286U32(v6, v7*8) == uint32(a2) {
+				if v6[v7].Spell == uint32(a2) {
 					dup = true
 					break
 				}
@@ -733,16 +729,16 @@ func nox_xxx_spellPutInBox_45DEB0(a1 *C.int, a2, a3, a4 C.int) C.int {
 
 //export nox_client_buildTrap_45E040
 func nox_client_buildTrap_45E040() {
-	v0 := uintptr(*memmap.PtrUint32(0x5D4594, 1048144))
+	v0 := trapBar().Current
 	hasAny := false
 	for i := uintptr(0); i < 3; i++ {
-		if rd286U32(v0, i*8) != 0 {
+		if v0[i].Spell != 0 {
 			hasAny = true
 			break
 		}
 	}
 	if !hasAny {
-		if C.dword_8531A0_2576 != 0 && rd286U32(uintptr(C.dword_8531A0_2576), 3832) != 0 {
+		if C.dword_8531A0_2576 != 0 && AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).SpellLvl[34] != 0 {
 			v5 := loadStr286("TrapError", `C:\NoxPost\src\Client\Gui\guispell.c`, 1145)
 			C.nox_xxx_printCentered_445490(v5)
 			C.nox_xxx_clientPlaySoundSpecial_452D80(925, 100)
@@ -755,7 +751,7 @@ func nox_client_buildTrap_45E040() {
 
 	v2 := uintptr(0)
 	for i := uintptr(0); i < 3; i++ {
-		if val := rd286U32(v0, i*8); val != 0 {
+		if val := v0[i].Spell; val != 0 {
 			spells[v2] = val
 			v2++
 		}
@@ -793,22 +789,18 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 	if C.dword_8531A0_2576 == 0 {
 		return 0
 	}
-	plCls := rd286U8(uintptr(C.dword_8531A0_2576), 2251)
+	plCls := byte(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).PlayerClass())
 	if plCls != 0 {
 		C.nox_go_qb_init_war_286(C.int(uintptr(C.nox_xxx_aClosewoodengat_587000_133480)), C.int(v1), C.int(v2), 5, 0)
 	} else {
 		C.nox_go_qb_init_fn_286(C.int(uintptr(C.nox_xxx_aClosewoodengat_587000_133480)), C.int(v1), C.int(v2), 5, 0)
 	}
-	for off := uintptr(1048964); off >= 1048196; off -= 256 {
+	for row := 3; row >= 0; row-- {
 		v2 -= 60
-		v4 := uintptr(memmap.PtrOff(0x5D4594, off))
-		C.nox_go_qb_init_war_286(C.int(v4), C.int(v1), C.int(v2), 5, 0)
-		C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(rd286U32(v4, 52*4)))), 1)
-		wr286U8(v4, 200, 0)
-		wr286U32(v4, 51*4, uint32(v4))
-		if off == 1048196 {
-			break
-		}
+		bar := &quickBars()[row]
+		C.nox_go_qb_init_war_286(C.int(uintptr(unsafe.Pointer(bar))), C.int(v1), C.int(v2), 5, 0)
+		C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(bar.Base))), 1)
+		bar.selectRow(0)
 	}
 	if plCls != 0 {
 		w504 := C.nox_window_new(nil, 1160, C.int(C.dword_5d4594_1047548)+260, C.int(C.dword_5d4594_1047552), 45, 66, nil)
@@ -832,7 +824,7 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		C.dword_5d4594_1049536 = C.uint32_t(C.nox_win_height - 74)
 		C.nox_go_set_wproc_45F8D0_286(C.int(C.dword_5d4594_1049504))
 	}
-	noTrap := (C.dword_8531A0_2576 == 0 || rd286U32(uintptr(C.dword_8531A0_2576), 3832) == 0) &&
+	noTrap := (C.dword_8531A0_2576 == 0 || AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).SpellLvl[34] == 0) &&
 		(!bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) || bool(C.nox_common_gameFlags_check_40A5C0(4096)) ||
 			C.nox_xxx_isQuest_4D6F50() != 0 || C.sub_4D6F70() != 0)
 	if plCls == 1 {
@@ -845,9 +837,9 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		} else {
 			C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarTrap"))
 			C.nox_xxx_wndSetIconLit_46AEA0(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarTrapHit"))
-			C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049520)+36)), loadStr286("ToolTipLayTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1805))
+			C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049520)), loadStr286("ToolTipLayTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1805))
 			C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049520), 8)
-			C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049500)+36)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1808))
+			C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049500)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1808))
 			C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049500), 8)
 		}
 	} else if plCls == 2 {
@@ -860,9 +852,9 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		} else {
 			C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarBomber"))
 			C.nox_xxx_wndSetIconLit_46AEA0(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarBomberHit"))
-			C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049520)+36)), loadStr286("ToolTipSummonBomber", `C:\NoxPost\src\Client\Gui\guispell.c`, 1838))
+			C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049520)), loadStr286("ToolTipSummonBomber", `C:\NoxPost\src\Client\Gui\guispell.c`, 1838))
 			C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049520), 8)
-			C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049500)+36)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1841))
+			C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049500)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1841))
 			C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049500), 8)
 		}
 	} else if plCls == 0 {
@@ -872,11 +864,11 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 
 	if plCls != 0 {
 		C.nox_go_qb_init_war_286(C.int(uintptr(memmap.PtrOff(0x5D4594, 1047940))), C.int(C.dword_5d4594_1047548)+122, C.int(C.dword_5d4594_1047552)-17, 3, 21)
-		wTray := C.int(*memmap.PtrInt32(0x5D4594, 1048148))
+		wTray := C.int(int32(trapBar().Base))
 		wTrayPtr := (*C.nox_window)(unsafe.Pointer(uintptr(uint32(wTray))))
 		C.nox_xxx_wndSetIcon_46AE60(wTray, loadImg286("QuickBarTrapTray"))
 		C.nox_xxx_wndSetOffsetMB_46AE40(wTray, -40, -20)
-		*memmap.PtrUint8(0x5D4594, 1048192) |= 1
+		trapBar().Flags |= 1
 		C.nox_window_set_hidden(wTrayPtr, 1)
 		C.dword_5d4594_1049484 = 0
 		v23 := C.nox_window_new(wTrayPtr, 1032, 20, -7, 110, v68, nil)
@@ -886,23 +878,23 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		C.nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(v24))), loadImg286("QuickBarTrapTrayUpLit"))
 		C.nox_go_set_all_updown_286(v24)
 		C.nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(v24))), -55, -32)
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(unsafe.Pointer(v24))+36)), loadStr286("ToolTipPrevTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1883))
-		wr286U32(uintptr(unsafe.Pointer(v24)), 92*4, 3)
+		C.nox_xxx_wndWddSetTooltip_46B000(&v24.draw_data, loadStr286("ToolTipPrevTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1883))
+		v24.field_92 = 3
 
 		v27 := C.nox_window_new(wTrayPtr, 1032, 15, 32, 10, 14, nil)
 		C.nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(v27))), 0)
 		C.nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(v27))), loadImg286("QuickBarTrapTrayDownLit"))
 		C.nox_go_set_all_updown_286(v27)
 		C.nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(v27))), -55, -52)
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(unsafe.Pointer(v27))+36)), loadStr286("ToolTipNextTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1892))
-		wr286U32(uintptr(unsafe.Pointer(v27)), 92*4, 4)
+		C.nox_xxx_wndWddSetTooltip_46B000(&v27.draw_data, loadStr286("ToolTipNextTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1892))
+		v27.field_92 = 4
 
 		w508 := C.nox_window_new(nil, 1032, C.int(C.dword_5d4594_1047548)-1, C.int(C.dword_5d4594_1047552)+26, 61, 48, nil)
 		C.dword_5d4594_1049508 = C.uint32_t(uintptr(unsafe.Pointer(w508)))
 		C.nox_xxx_wndSetOffsetMB_46AE40(C.int(C.dword_5d4594_1049508), 1, -26)
 		C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1049508), loadImg286("QuickBarSpellSetBase"))
 		C.nox_xxx_wndSetIconLit_46AEA0(C.int(C.dword_5d4594_1049508), loadImg286("QuickBarSpellSetBase"))
-		wr286U32(uintptr(C.dword_5d4594_1049508), 368, 5)
+		w508.field_92 = 5
 		C.nox_go_set_all_45F8D0_updown_286(C.dword_5d4594_1049508)
 	} else {
 		w508 := C.nox_window_new(nil, 1032, C.int(C.dword_5d4594_1047548)-1, C.int(C.dword_5d4594_1047552)+26, 61, 48, nil)
@@ -920,7 +912,7 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 	w528 := C.nox_window_new(w524, 1064, 1, 2, 28, 28, nil)
 	*memmap.PtrUint32(0x5D4594, 1049528) = uint32(uintptr(unsafe.Pointer(w528)))
 	C.nox_go_set_all_bookbtn_286(C.uint32_t(*memmap.PtrUint32(0x5D4594, 1049528)))
-	C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1049528))+36)), loadStr286("OpenSpellBookTT", `C:\NoxPost\src\Client\Gui\guispell.c`, 1931))
+	C.nox_xxx_wndWddSetTooltip_46B000(&w528.draw_data, loadStr286("OpenSpellBookTT", `C:\NoxPost\src\Client\Gui\guispell.c`, 1931))
 
 	if plCls != 0 {
 		mkArrow := func(x, y, w, h, ox, oy C.int, img, tt string, line int, tag uint32) {
@@ -929,8 +921,8 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 			C.nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(wn))), 0)
 			C.nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(wn))), loadImg286(img))
 			C.nox_go_set_all_updown_286(wn)
-			wr286U32(uintptr(unsafe.Pointer(wn)), 92*4, tag)
-			C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(unsafe.Pointer(wn))+36)), loadStr286(tt, `C:\NoxPost\src\Client\Gui\guispell.c`, line))
+			wn.field_92 = C.uint(tag)
+			C.nox_xxx_wndWddSetTooltip_46B000(&wn.draw_data, loadStr286(tt, `C:\NoxPost\src\Client\Gui\guispell.c`, line))
 		}
 		mkArrow(30, 0, 15, 19, -29, -26, "QuickBarSpellSetUpLit", "ToolTipPrevSpellSet", 1943, 0)
 		mkArrow(30, 29, 15, 19, -29, -55, "QuickBarSpellSetDownLit", "ToolTipNextSpellSet", 1953, 1)
@@ -956,12 +948,10 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 	for v64 := uint16(0); v64 < 5; v64++ {
 		v0 := int32(0)
 		v65 := int32(0)
-		v48 := uintptr(v64) << 8
-		v49 := uintptr(*memmap.PtrUint32(0x5D4594, 1048404+v48))
-		v71 := uintptr(memmap.PtrOff(0x5D4594, 1048196+v48))
-		v50Off := uintptr(1048428 + v48)
-		v51 := int32(rd286U32(v49, 16)) + 10
-		v52 := int32(rd286U32(v49, 20)) + 5
+		bar := &quickBars()[v64]
+		base := (*C.nox_window)(unsafe.Pointer(uintptr(bar.Base)))
+		v71 := uintptr(unsafe.Pointer(bar))
+		v51, v52 := int32(base.off_x)+10, int32(base.off_y)+5
 		for k := uintptr(0); k < 5; k++ {
 			v53 := C.nox_window_new(nil, 1160, C.int(v51), C.int(v52), 30, 10, nil)
 			if plCls != 0 {
@@ -969,7 +959,7 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 				v54 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v72[0])))
 				C.nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(v53))), C.int(uintptr(unsafe.Pointer(v54))))
 				slen := uintptr(C.strlen((*C.char)(unsafe.Pointer(&v72[0]))))
-				wr286U32(uintptr(unsafe.Pointer(v72)), slen, *memmap.PtrUint32(0x587000, 134996))
+				copy(v72[slen:], memmap.PtrT[[4]byte](0x587000, 134996)[:])
 				v55 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v72[0])))
 				C.nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(v53))), C.int(uintptr(unsafe.Pointer(v55))))
 			} else {
@@ -981,18 +971,18 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 			}
 			C.nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(v53))), C.int(-70-v65), -23)
 			C.nox_go_set_all_45F8D0_only_286(v53)
-			*memmap.PtrUint32(0x5D4594, v50Off+4*k) = uint32(uintptr(unsafe.Pointer(v53)))
+			bar.Icons[k] = uint32(uintptr(unsafe.Pointer(v53)))
 			C.nox_xxx_updateSpellIconDir_45DE10(C.int(v0), C.int(v71))
 			if plCls != 0 {
 				v58 := C.nox_window_new(v53, 1032, 12, 0, 10, 10, nil)
 				C.nox_go_set_all_45F520_286(v58)
-				wr286U32(uintptr(unsafe.Pointer(v58)), 92*4, uint32(v0)|(uint32(v64)<<16))
+				v58.field_92 = C.uint(uint32(v0) | (uint32(v64) << 16))
 			}
 			if v64 == 4 {
-				parent59 := (*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1049452+4*k))))
+				parent59 := (*C.nox_window)(unsafe.Pointer(uintptr(bar.Icons[k])))
 				v59 := C.nox_window_new(parent59, 1032, 13, 39, 10, 10, nil)
 				C.nox_go_set_all_45F5D0_286(v59)
-				wr286U32(uintptr(unsafe.Pointer(v59)), 92*4, uint32(v0))
+				v59.field_92 = C.uint(v0)
 				v0++
 			} else {
 				C.nox_window_set_hidden(v53, 1)
@@ -1003,13 +993,10 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		}
 	}
 	if plCls == 0 {
-		for j := uintptr(0); j < 120; j += 24 {
-			*memmap.PtrUint32(0x5D4594, 1047764+24+j) = *memmap.PtrUint32(0x587000, 133536+j)
-			*memmap.PtrUint32(0x5D4594, 1047764+24+4+j) = *memmap.PtrUint32(0x587000, 133536+4+j)
-			*memmap.PtrUint32(0x5D4594, 1047764+24+8+j) = *memmap.PtrUint32(0x587000, 133536+8+j)
-			*memmap.PtrUint32(0x5D4594, 1047764+24+12+j) = *memmap.PtrUint32(0x587000, 133536+12+j)
-			*memmap.PtrUint32(0x5D4594, 1047764+24+16+j) = *memmap.PtrUint32(0x587000, 133536+16+j)
-			*memmap.PtrUint32(0x5D4594, 1047764+24+20+j) = 0
+		defaults := memmap.PtrT[[5]abilityButton](0x587000, 133536)
+		for i, btn := range defaults {
+			btn.Frame = 0
+			abilityButtons()[i+1] = btn
 		}
 	}
 	C.nox_xxx_clientUpdateButtonRow_45E110(0)
@@ -1030,9 +1017,9 @@ func nox_xxx_quickbarButtonBook_45F3F0() C.int {
 
 //export sub_45F480
 func sub_45F480(a1 C.int) C.int {
-	tag := rd286U32(uintptr(uint32(a1)), 368)
+	tag := uint32((*C.nox_window)(intPtr(a1)).field_92)
 	var v1 *C.wchar2_t
-	if C.sub_45F500(C.int(uint16(tag)), C.int(uintptr(memmap.PtrOff(0x5D4594, 1048196+256*uintptr(uint16(tag>>16)))))) != 0 {
+	if C.sub_45F500(C.int(uint16(tag)), C.int(uintptr(unsafe.Pointer(&quickBars()[tag>>16])))) != 0 {
 		v1 = loadStr286("ToolTipCastOnMe", `C:\NoxPost\src\Client\Gui\guispell.c`, 941)
 	} else {
 		v1 = loadStr286("ToolTipCastAtOther", `C:\NoxPost\src\Client\Gui\guispell.c`, 945)
@@ -1049,7 +1036,7 @@ func sub_45F9B0(a1 *C.uint32_t) C.int {
 		w := (*C.nox_window)(unsafe.Pointer(a1))
 		C.nox_client_wndGetPosition_46AA60(w, &v6u, &yTopu)
 		C.nox_window_get_size(w, &v7, &v9)
-		v5 := int32(rd286U8(uintptr(C.nox_xxx_aClosewoodengat_587000_133480), 200)) + 1
+		v5 := int32((*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Selected) + 1
 		v2 := loadStr286("SpellSet", `C:\NoxPost\src\Client\Gui\guispell.c`, 1276)
 		v11, freeV11 := alloc.New([32]uint16{})
 		defer freeV11()
@@ -1072,7 +1059,7 @@ func nox_xxx_quickbarDraw_45FAC0(a1 *C.uint32_t) C.int {
 	w := (*C.nox_window)(unsafe.Pointer(a1))
 	C.nox_client_wndGetPosition_46AA60(w, &xLeftu, &v7u)
 	C.nox_window_get_size(w, &v5, &v8)
-	v4 := int32(*memmap.PtrUint8(0x5D4594, 1048140)) + 1
+	v4 := int32(trapBar().Selected) + 1
 	v2 := loadStr286("TrapSet", `C:\NoxPost\src\Client\Gui\guispell.c`, 1299)
 	v9, freeV9 := alloc.New([32]uint16{})
 	defer freeV9()
@@ -1088,10 +1075,10 @@ func nox_xxx_quickbarDraw_45FAC0(a1 *C.uint32_t) C.int {
 //export nox_xxx_quickBarDrawFn_45FBD0
 func nox_xxx_quickBarDrawFn_45FBD0(yTop C.int) C.int {
 	v1 := uintptr(uint32(yTop))
-	v3 := uintptr(rd286U32(v1, 368)) + 212
+	bar := (*quickBar)(unsafe.Pointer(uintptr((*C.nox_window)(unsafe.Pointer(v1)).field_92)))
 	v2 := uintptr(0)
 	for v2 < 5 {
-		if uint32(yTop) == rd286U32(v3, v2*4) {
+		if uint32(yTop) == bar.Buttons[v2] {
 			break
 		}
 		v2++
@@ -1103,8 +1090,8 @@ func nox_xxx_quickBarDrawFn_45FBD0(yTop C.int) C.int {
 	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(v1)), &xLeftu, &yTopu)
 	xLeft, yT := C.int(xLeftu), C.int(yTopu)
 	v5 := C.nox_xxx_guiFontHeightMB_43F320(nil)
-	v6 := uintptr(rd286U32(uintptr(C.nox_xxx_aClosewoodengat_587000_133480), 204))
-	v8 := int32(rd286U32(v6, 8*v2))
+	v6 := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Current
+	v8 := int32(v6[v2].Spell)
 	if v8 != 0 {
 		var v9 *C.nox_video_bag_image_t
 		v19 := false
@@ -1116,26 +1103,26 @@ func nox_xxx_quickBarDrawFn_45FBD0(yTop C.int) C.int {
 			v19 = true
 		}
 		v10 := C.nox_xxx_abilityGetName_0_425260(C.int(v8))
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(v1+36)), v10)
+		C.nox_xxx_wndWddSetTooltip_46B000(&(*C.nox_window)(unsafe.Pointer(v1)).draw_data, v10)
 		if v9 != nil {
 			C.nox_client_drawImageAt_47D2C0(v9, xLeft, yT)
 		} else {
 			C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 			line := 1401
-			if *memmap.PtrUint32(0x5D4594, 1047764+12+uintptr(24*v8)) != 0 {
+			if abilityButtons()[v8].Field12 != 0 {
 				line = 1388
 			}
 			v11 := loadStr286("NoIcon", `C:\NoxPost\src\Client\Gui\guispell.c`, line)
 			C.nox_xxx_drawString_43F6E0(nil, v11, xLeft+6, yT+v5+2)
 		}
-		v13 := uintptr(24 * v8)
-		if *memmap.PtrUint32(0x5D4594, 1047764+12+v13) != 0 ||
-			*memmap.PtrUint32(0x5D4594, 1047764+8+v13) == 0 ||
+
+		if abilityButtons()[v8].Field12 != 0 ||
+			abilityButtons()[v8].Field8 == 0 ||
 			C.nox_xxx_playerAnimCheck_4372B0() != 0 {
 			v14 := uint32(C.nox_xxx_abilityCooldown_4252D0(C.int(v8)))
 			fps := uint32(C.gameFPS())
 			if fps != 0 && v14/fps != 0 && !v19 {
-				h := int32(34) - int32((uint32(C.gameFrame())-*memmap.PtrUint32(0x5D4594, 1047764+20+v13))/(v14/fps))
+				h := int32(34) - int32((uint32(C.gameFrame())-abilityButtons()[v8].Frame)/(v14/fps))
 				C.nox_client_drawRectFilledAlpha_49CF10(xLeft, yT, 34, C.int(h))
 			}
 		}
@@ -1146,12 +1133,11 @@ func nox_xxx_quickBarDrawFn_45FBD0(yTop C.int) C.int {
 //export nox_xxx_quickBarWarriorDraw_45FDE0
 func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 	v1 := uintptr(uint32(yTop))
-	v3 := uintptr(rd286U32(v1, 368))
-	v4 := uintptr(rd286U32(v3, 51*4))
-	v5 := v3 + 212
+	v3 := (*quickBar)(unsafe.Pointer(uintptr((*C.nox_window)(unsafe.Pointer(v1)).field_92)))
+	v4 := v3.Current
 	v2 := uintptr(0)
 	for v2 < 5 {
-		if uint32(yTop) == rd286U32(v5, v2*4) {
+		if uint32(yTop) == v3.Buttons[v2] {
 			break
 		}
 		v2++
@@ -1162,7 +1148,7 @@ func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 	var xLeftu, yTopu C.uint
 	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(v1)), &xLeftu, &yTopu)
 	xLeft, yT := C.int(xLeftu), C.int(yTopu)
-	spID := int32(rd286U32(v4, 8*v2))
+	spID := int32(v4[v2].Spell)
 	if spID != 0 {
 		var v9 unsafe.Pointer
 		if uint32(C.gameFrame()) <= 10 || uint32(v2) != *memmap.PtrUint32(0x587000, 133484) ||
@@ -1176,7 +1162,7 @@ func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 			*memmap.PtrUint8(0x5D4594, 1049544+uintptr(spID)) = v10 - 1
 		}
 		v11 := C.nox_xxx_spellTitle_424930(C.int(spID))
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(v1+36)), v11)
+		C.nox_xxx_wndWddSetTooltip_46B000(&(*C.nox_window)(unsafe.Pointer(v1)).draw_data, v11)
 		if v9 != nil {
 			C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(v9), xLeft, yT)
 		} else {
@@ -1189,7 +1175,7 @@ func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 		v14 := int32(C.nox_xxx_spellManaCost_4249A0(C.int(spID), 1))
 		if unsafe.Pointer(v3) == memmap.PtrOff(0x5D4594, 1047940) && v2 > 0 {
 			for k := uintptr(0); k < v2; k++ {
-				if prevSp := int32(rd286U32(v4, 8*k)); prevSp != 0 {
+				if prevSp := int32(v4[k].Spell); prevSp != 0 {
 					v13 -= int32(C.nox_xxx_spellManaCost_4249A0(C.int(prevSp), 2))
 				}
 			}
@@ -1205,7 +1191,7 @@ func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 			return 1
 		}
 	} else {
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(v1+36)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1049716)))
+		C.nox_xxx_wndWddSetTooltip_46B000(&(*C.nox_window)(unsafe.Pointer(v1)).draw_data, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1049716)))
 	}
 	return 1
 }
@@ -1215,22 +1201,22 @@ func sub_460070() C.int {
 	if C.dword_8531A0_2576 == 0 {
 		return 0
 	}
-	cls := rd286U8(uintptr(C.dword_8531A0_2576), 2251)
+	cls := byte(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).PlayerClass())
 	if cls == 1 {
 		C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarTrap"))
 		C.nox_xxx_wndSetIconLit_46AEA0(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarTrapHit"))
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049520)+36)), loadStr286("ToolTipLayTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1544))
+		C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049520)), loadStr286("ToolTipLayTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1544))
 		C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049520), 8)
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049500)+36)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1547))
+		C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049500)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1547))
 		C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049500), 8)
 		return C.nox_go_set_drawfn_null_286(C.int(C.dword_5d4594_1049500))
 	}
 	if cls == 2 {
 		C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarBomber"))
 		C.nox_xxx_wndSetIconLit_46AEA0(C.int(C.dword_5d4594_1049504), loadImg286("QuickBarBomberHit"))
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049520)+36)), loadStr286("ToolTipSummonBomber", `C:\NoxPost\src\Client\Gui\guispell.c`, 1559))
+		C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049520)), loadStr286("ToolTipSummonBomber", `C:\NoxPost\src\Client\Gui\guispell.c`, 1559))
 		C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049520), 8)
-		C.nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(unsafe.Pointer(uintptr(C.dword_5d4594_1049500)+36)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1562))
+		C.nox_xxx_wndWddSetTooltip_46B000(wndDrawData286(uint32(C.dword_5d4594_1049500)), loadStr286("ToolTipTrapConstruct", `C:\NoxPost\src\Client\Gui\guispell.c`, 1562))
 		C.nox_xxx_wnd_46AD60(C.int(C.dword_5d4594_1049500), 8)
 		return C.nox_go_set_drawfn_null_286(C.int(C.dword_5d4594_1049500))
 	}
@@ -1243,10 +1229,10 @@ func nox_xxx_quickbarAddTrap_460EC0(a1 C.int) *C.uint32_t {
 		return (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(sub_460070()))))
 	}
 	result := (*C.uint32_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1049500)))
-	if (rd286U8(uintptr(C.dword_5d4594_1049500), 4) & 8) == 0 {
+	if ((*C.nox_window)(unsafe.Pointer(result)).flags & 8) == 0 {
 		C.dword_5d4594_1049536 = C.uint32_t(C.nox_win_height + 1)
-		baseX := int32(rd286U32(uintptr(C.dword_5d4594_1049504), 16)) + 10
-		baseY := int32(rd286U32(uintptr(C.dword_5d4594_1049504), 20)) + 10
+		baseX := int32((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049504))).off_x) + 10
+		baseY := int32((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049504))).off_y) + 10
 		for v2 := 50; v2 > 0; v2-- {
 			v8 := C.char(nox_common_randomIntMinMax_415FF0(4, 6, nil, 2732))
 			v7 := C.char(nox_common_randomIntMinMax_415FF0(3, 6, nil, 2731))

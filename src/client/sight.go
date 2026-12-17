@@ -4,7 +4,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"unsafe"
 
 	noxcolor "github.com/opennox/libs/color"
 	"github.com/opennox/libs/common"
@@ -704,11 +703,12 @@ func (c *clientSight) Nox_xxx_client_4984B0_drawable_A(vp *noxrender.Viewport, d
 	var vec1, vec2 image.Point
 	if dr.Shape.Kind == 2 {
 		v12 := int(dr.Shape.Circle.R)
-		if *(*uint16)(unsafe.Add(dr.C(), 2)) != 0 {
-			v35 := int(*(*uint16)(unsafe.Add(dr.C(), 6)))
-			vec1.X = pos.X - (int(*(*uint16)(unsafe.Add(dr.C(), 4))) >> 1) - opos.X
+		if uint16(dr.Field_0>>16) != 0 {
+			w := int(uint16(dr.Field_1))
+			v35 := int(uint16(dr.Field_1 >> 16))
+			vec1.X = pos.X - (w >> 1) - opos.X
 			vec1.Y = pos.Y + v12 + int(dr.ZVal) - v35 - opos.Y - int(dr.ZSizeMin)
-			vec2.X = vec1.X + int(*(*uint16)(unsafe.Add(dr.C(), 4)))
+			vec2.X = vec1.X + w
 			vec2.Y = vec1.Y + v35
 		} else {
 			vec1.X = pos.X - v12 - opos.X
@@ -717,11 +717,13 @@ func (c *clientSight) Nox_xxx_client_4984B0_drawable_A(vp *noxrender.Viewport, d
 			vec2.Y = pos.Y + v12 + int(dr.ZVal) - opos2.Y - int(dr.ZSizeMin)
 		}
 	} else {
-		if *(*uint16)(unsafe.Add(dr.C(), 2)) != 0 {
-			vec1.X = pos.X - (int(*(*uint16)(unsafe.Add(dr.C(), 4))) >> 1) - opos.X
+		if uint16(dr.Field_0>>16) != 0 {
+			w := int(uint16(dr.Field_1))
+			h := int(uint16(dr.Field_1 >> 16))
+			vec1.X = pos.X - (w >> 1) - opos.X
 			vec2.Y = int(dr.Shape.Box.RightTop2) + pos.Y + int(dr.ZVal) - opos.Y
-			vec1.Y = vec2.Y - int(*(*uint16)(unsafe.Add(dr.C(), 6)))
-			vec2.X = vec1.X + int(*(*uint16)(unsafe.Add(dr.C(), 4)))
+			vec1.Y = vec2.Y - h
+			vec2.X = vec1.X + w
 		} else {
 			vec1.X = dx + int(dr.Shape.Box.LeftBottom2)
 			v17 := pos.Y - opos.Y - int(dr.ZSizeMax)
@@ -754,7 +756,7 @@ func (c *clientSight) Nox_xxx_client_4984B0_drawable_A(vp *noxrender.Viewport, d
 	} else {
 		scrIn++
 	}
-	if int32(*(*uint16)(unsafe.Add(unsafe.Pointer(dr), 2))) != 0 {
+	if uint16(dr.Field_0>>16) != 0 {
 		if vec2.X-vec1.X > 6 {
 			vec1.X += 3
 			vec2.X -= 3

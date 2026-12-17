@@ -774,6 +774,11 @@ func (s *Server) nox_xxx_teleportPixie_4FD050(u *server.Object, owner *server.Ob
 	s.nox_xxx_moveUpdateSpecial_517970(u)
 }
 
+type pixieUpdateData struct {
+	Field0 uint32
+	Field4 uint32
+}
+
 func (s *Server) nox_xxx_teleportAllPixies_4FD090(u *server.Object) {
 	for it := u.FirstOwned516(); it != nil; it = it.NextOwned512() {
 		if int(it.TypeInd) != noxPixieObjID {
@@ -782,7 +787,7 @@ func (s *Server) nox_xxx_teleportAllPixies_4FD090(u *server.Object) {
 		if it.Flags().HasAny(object.FlagDead) {
 			continue
 		}
-		if *(*uint32)(unsafe.Add(it.UpdateData, 4)) == 0 {
+		if (*pixieUpdateData)(it.UpdateData).Field4 == 0 {
 			s.nox_xxx_teleportPixie_4FD050(it, u)
 		}
 	}

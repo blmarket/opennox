@@ -42,7 +42,7 @@ func sub_4521A0(a1 C.int) *C.int {
 	// rows (of 120 bytes) of the table at 839892, or none.
 	for v1 := 0; v1 < int(a1); v1++ {
 		for v3 := 0; v3 < 10; v3++ {
-			list := (*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, uintptr(839892+120*v1+12*v3)))
+			list := &soundRanks()[v1][v3]
 			if v5 := nox_common_list_getFirstSafe_425890(list); v5 != nil {
 				return (*C.int)(unsafe.Add(unsafe.Pointer(v5), -112))
 			}
@@ -70,7 +70,7 @@ func nox_xxx_checkWinkFlags_4F7DF0(a1p *nox_object_t) C.int {
 		return 0
 	}
 	stU32(v2, 16, ldU32(v2, 16)&^0x40)
-	nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Add(p, 56)), (*nox_object_t)(v2), 100.0)
+	nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(p).PosVec)), (*nox_object_t)(v2), 100.0)
 	stU32(v2, 520, 0)
 	nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v2))
 	nox_xxx_aud_501960(926, a1p, 0, 0)

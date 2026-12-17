@@ -45,7 +45,7 @@ func sub_52BF50(id, owner, caster, source C.int, args *C.int) C.int {
 //export nox_xxx_castPull_52BFA0
 func nox_xxx_castPull_52BFA0(id, owner, caster, source, args, level C.int) C.int {
 	power := -GetServer().S().Balance.Float("PullPowerCoeff") * float64(level)
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Add(intPtr(source), 56), 600, 10, C.float(power), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec), 600, 10, C.float(power), nil, 0, 0)
 	spellSound367(id, 0, caster)
 	return 1
 }
@@ -53,7 +53,7 @@ func nox_xxx_castPull_52BFA0(id, owner, caster, source, args, level C.int) C.int
 //export nox_xxx_castPush_52C000
 func nox_xxx_castPush_52C000(id, owner, caster, source, args, level C.int) C.int {
 	power := GetServer().S().Balance.Float("PushPowerCoeff") * float64(level)
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Add(intPtr(source), 56), 600, 10, C.float(power), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec), 600, 10, C.float(power), nil, 0, 0)
 	spellSound367(id, 0, caster)
 	return 1
 }
@@ -82,14 +82,14 @@ func nox_xxx_castFumble_52C060(id, owner, caster, source C.int, args *C.int) C.i
 			if uint32(ldU16(obj, 4)) != *ball {
 				continue
 			}
-			nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Add(target, 56)), (*nox_object_t)(obj), 100)
+			nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(target).PosVec.X)), (*nox_object_t)(obj), 100)
 			nox_xxx_unitClearOwner_4EC300((*nox_object_t)(obj))
 			nox_xxx_aud_501960(926, (*nox_object_t)(target), 0, 0)
 			break
 		}
 	} else if class&2 == 0 || sub&0x2000 == 0 {
 		nox_xxx_dropAllItems_4EDA40((*C.uint32_t)(target))
-		nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Add(intPtr(source), 56)), (*nox_object_t)(target), 50)
+		nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec.X)), (*nox_object_t)(target), 50)
 	}
 	spellSound367(id, 1, *args)
 	return 1
@@ -144,8 +144,8 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args C.int) C.int {
 		return 0
 	}
 	p := intPtr(source)
-	dest := unsafe.Add(intPtr(args), 4)
-	pos := unsafe.Add(p, 56)
+	dest := unsafe.Pointer(&(*server.SpellAcceptArg)(intPtr(args)).Pos)
+	pos := unsafe.Pointer(&AsObjectP(p).PosVec)
 	if uint32(ldU16(p, 4)) != glyph {
 		ray := C.float4{field_0: C.float(ldF32(p, 56)), field_4: C.float(ldF32(p, 60)), field_8: C.float(ldF32(dest, 0)), field_C: C.float(ldF32(dest, 4))}
 		if nox_xxx_traceRay_5374B0(&ray) == 0 {
@@ -164,7 +164,7 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args C.int) C.int {
 	if obj := nox_xxx_newObjectWithTypeInd_4E3450(int(*flame)); obj != nil {
 		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(p), C.float(ldF32(pos, 0)), C.float(ldF32(pos, 4)))
 		nox_xxx_unitSetDecayTime_511660(obj, nox_float2int(C.float(GetServer().S().Balance.Float("BurnDuration"))))
-		nox_xxx_netSparkExplosionFx_5231B0((*C.float)(unsafe.Add(unsafe.Pointer(obj), 56)), 64)
+		nox_xxx_netSparkExplosionFx_5231B0((*C.float)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(obj)).PosVec.X)), 64)
 	}
 	nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*C.float2)(dest), 0, 0)
 	return 1

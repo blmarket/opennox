@@ -72,14 +72,13 @@ func sub_479300(a1, a2, a3 C.int, a4 C.short, a5 C.int) *C.uint32_t {
 		stU16(ldPtr(v6, 0), 294, uint16(a4))
 		stU16(ldPtr(v6, 0), 292, uint16(a4))
 		if ldU32(ldPtr(v6, 0), 112)&0x13001000 != 0 {
-			v7 := unsafe.Add(ldPtr(v6, 0), 432)
+			u := unsafe.Slice((*uint32)(unsafe.Pointer(&asDrawable((*nox_drawable)(ldPtr(v6, 0))).Union)), 4)
 			for i := 0; i < 4; i++ {
 				if int8(ldU8(intPtr(a5), i)) == -1 {
-					stU32(v7, 0, 0)
+					u[i] = 0
 				} else {
-					stU32(v7, 0, uint32(uintptr(nox_xxx_modifGetDescById_413330(int32(ldU8(intPtr(a5), i))))))
+					u[i] = uint32(uintptr(nox_xxx_modifGetDescById_413330(int32(ldU8(intPtr(a5), i)))))
 				}
-				v7 = unsafe.Add(v7, 4)
 			}
 		}
 		stU32(v6, 4, 0)
@@ -111,7 +110,7 @@ func sub_4795E0(a1, a2 C.int) C.int {
 	}
 	v5 := intPtr(res)
 	if ldU32(v5, 112)&0x13001000 != 0 {
-		v2 = unsafe.Add(v5, 432)
+		v2 = unsafe.Pointer(&asDrawable((*nox_drawable)(v5)).Union)
 	}
 	sub_4C05F0(1, a2)
 	v10 := sub_467700(a1)

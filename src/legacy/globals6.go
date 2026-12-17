@@ -86,14 +86,10 @@ func sub_4A7A60(a1 C.int) C.int {
 func nox_xxx_spriteScanForShield_4B81E0(a1, a2 C.int) {
 	// Sets dword_5d4594_1313788 if the drawable a1 is of a type of the 9 at 0x5D4594+1313748 and
 	// has the value at a2.
-	end := memmap.PtrOff(0x5D4594, 1313784)
-	for v2 := memmap.PtrOff(0x5D4594, 1313748); ; {
-		if ldU32(intPtr(a1), 108) == ldU32(v2, 0) && ldU32(intPtr(a1), 432) == ldU32(intPtr(a2), 0) {
+	types := (*[9]uint32)(memmap.PtrOff(0x5D4594, 1313748))
+	for _, typ := range types {
+		if ldU32(intPtr(a1), 108) == typ && ldU32(intPtr(a1), 432) == ldU32(intPtr(a2), 0) {
 			C.dword_5d4594_1313788 = 1
-		}
-		v2 = unsafe.Add(v2, 4)
-		if int32(uintptr(v2)) >= int32(uintptr(end)) {
-			break
 		}
 	}
 }
@@ -238,7 +234,8 @@ func sub_5259E0() C.int { return C.int(C.dword_5d4594_2487576) }
 
 //export sub_526AA0
 func sub_526AA0(a1 C.int) *C.nox_mapgen_prefabName_t {
-	return (*C.nox_mapgen_prefabName_t)(unsafe.Add(intPtr(C.int(C.dword_5d4594_2487672)), 64*int(a1)))
+	// Legacy ABI permits signed/negative indices (e.g. -1) relative to the base pointer.
+	return (*C.nox_mapgen_prefabName_t)(unsafe.Add(intPtr(C.int(C.dword_5d4594_2487672)), int(unsafe.Sizeof(C.nox_mapgen_prefabName_t{}))*int(a1)))
 }
 
 //export sub_526C40

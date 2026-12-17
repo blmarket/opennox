@@ -12,6 +12,7 @@ extern uint32_t dword_5d4594_251572;
 */
 import "C"
 import (
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -32,26 +33,29 @@ func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 	var name [256]C.char
 	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
 	name[n] = 0
-	e := memmap.PtrOff(0x85B3FC, uintptr(28644+60*C.dword_5d4594_251572))
-	C.strcpy((*C.char)(e), &name[0])
-	stU32(e, 36, uint32(nox_memfile_read_i32(f)))
-	stU32(e, 40, uint32(nox_memfile_read_i32(f)))
-	stU8(e, 57, uint8(nox_memfile_read_u8(f)))
+	e := &tileEdges()[C.dword_5d4594_251572]
+	if int(n) >= len(e.Name) {
+		return 0
+	}
+	copy(e.Name[:], unsafe.Slice((*byte)(unsafe.Pointer(&name)), int(n)+1))
+	e.Field36 = uint32(nox_memfile_read_i32(f))
+	e.Field40 = uint32(nox_memfile_read_i32(f))
+	e.Field57 = uint8(nox_memfile_read_u8(f))
 	v28 := uint8(nox_memfile_read_u8(f))
-	stU8(e, 54, v28)
-	stU16(e, 46, 0)
+	e.Frames = v28
+	e.First = 0
 	v := uint8(nox_memfile_read_u8(f))
-	stU8(e, 55, v)
-	stU8(e, 56, v)
+	e.Field55 = v
+	e.Field56 = v
 	if nox_memfile_read_u8(f) == 1 {
 		return 0
 	}
 	v17 := uint8(nox_memfile_read_u8(f))
-	stU8(e, 53, v17)
+	e.Height = v17
 	v19 := uint8(nox_memfile_read_u8(f))
-	stU8(e, 52, v19)
-	stU16(e, 44, 2*(uint16(v17)+uint16(v19)))
-	stU32(e, 32, 0)
+	e.Width = v19
+	e.Variants = 2 * (uint16(v17) + uint16(v19))
+	e.Images = nil
 	for k := 2 * int32(v28) * (int32(v17) + int32(v19)); k > 0; k-- {
 		v23 := nox_memfile_read_i32(f)
 		*a2 = C.uint8_t(memmap.Uint8(0x5D4594, 251580))
@@ -59,7 +63,7 @@ func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 			nox_memfile_skip(f, 1)
 			m := nox_memfile_read_u8(f)
 			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(m), f)
-			*(*C.uint8_t)(unsafe.Add(unsafe.Pointer(a2), int(m))) = 0
+			unsafe.Slice(a2, int(m)+1)[m] = 0
 		}
 	}
 	if nox_memfile_read_i32(f) != 0x454E4420 { // END
@@ -119,10 +123,10 @@ func sub_467850(a1 C.int) C.int {
 //export nox_xxx_tileCheckRedrawMB_482570
 func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
 	// Whether a tile in the viewport (of the grid at dword_5d4594_3798812, 3798816) is to redraw.
-	a := unsafe.Pointer(vp)
+	a := (*noxrender.Viewport)(unsafe.Pointer(vp))
 	gx, gy := int32(C.dword_5d4594_3798812), int32(C.dword_5d4594_3798816)
 	// (The C code divides the first one as unsigned, and the second one as signed.)
-	v2 := int32((ldU32(a, 16) - ldU32(a, 0) - 11) / 46)
+	v2 := int32((uint32(a.World.Min.X) - uint32(a.Screen.Min.X) - 11) / 46)
 	if v2 < 0 {
 		v2 = 0
 	}
@@ -131,7 +135,7 @@ func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
 		v12 = 127
 		v2 = 127 - gx
 	}
-	v3 := (int32(ldU32(a, 20))-int32(ldU32(a, 4))-11)/46 - 1
+	v3 := (int32(a.World.Min.Y)-int32(a.Screen.Min.Y)-11)/46 - 1
 	if v3 < 0 {
 		v3 = 0
 	}
@@ -140,14 +144,14 @@ func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
 		v3 = 127 - gy
 		v4 = 127
 	}
-	rows := unsafe.Pointer(C.ptr_5D4594_2650668)
+
 	for v11 := v3; v11 < v4; v11++ {
 		for v6 := v2; v6 < v12; v6++ {
-			c := unsafe.Add(ldPtr(rows, 4*int(v6)), 44*int(v11))
-			if ldU8(c, 0)&1 != 0 && C.nox_tile_defs_arr[ldU32(c, 4)].field_58&1 == 1 {
+			c := &floorColumn(v6)[v11]
+			if c.Flags&1 != 0 && C.nox_tile_defs_arr[c.First.Tile].field_58&1 == 1 {
 				return 1
 			}
-			if ldU8(c, 0)&2 != 0 && C.nox_tile_defs_arr[ldU32(c, 24)].field_58&1 == 1 {
+			if c.Flags&2 != 0 && C.nox_tile_defs_arr[c.Second.Tile].field_58&1 == 1 {
 				return 1
 			}
 		}

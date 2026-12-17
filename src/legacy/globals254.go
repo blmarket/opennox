@@ -10,6 +10,8 @@ extern uint32_t dword_5d4594_251572;
 */
 import "C"
 import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -24,16 +26,6 @@ import (
 // length in a byte), as of globals251.go. The names of the buffers of the stack of the C code (of
 // 32, 64 and 128 bytes) are of buffers of 256 bytes, of zeroes before their reads, for the lengths
 // of a byte.
-
-// tileDefAt is the tile of the index i of nox_tile_defs_arr (of no bounds, as of the C code).
-func tileDefAt(i int32) unsafe.Pointer {
-	return unsafe.Add(unsafe.Pointer(&C.nox_tile_defs_arr[0]), 60*int(i))
-}
-
-// stImageAt sets the image img at the index i of the array of images p (as a word).
-func stImageAt(p unsafe.Pointer, i int, img *nox_video_bag_image_t) {
-	stU32(p, 4*i, uint32(uintptr(unsafe.Pointer(img))))
-}
 
 //export nox_thing_read_FLOR_411540
 func nox_thing_read_FLOR_411540(f *nox_memfile, a2 *C.uint8_t) C.int {
@@ -85,7 +77,7 @@ func nox_thing_read_FLOR_411540(f *nox_memfile, a2 *C.uint8_t) C.int {
 			nox_memfile_skip(f, 1)
 			v33 := nox_memfile_read_u8(f)
 			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v33), f)
-			*(*C.uint8_t)(unsafe.Add(unsafe.Pointer(a2), int(v33))) = 0
+			unsafe.Slice(a2, int(v33)+1)[v33] = 0
 		}
 	}
 	C.nox_tile_def_cnt++
@@ -104,20 +96,16 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 	var name [256]C.char
 	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
 	name[n] = 0
-	// (Of no tiles, the index is the address of the file of the length at its low byte, as of the
-	// C code: out of nox_tile_defs_arr.)
-	v7 := int32(uintptr(unsafe.Pointer(f))&^0xFF | uintptr(n))
-	if C.nox_tile_def_cnt > 0 {
-		var v5 int32
-		for v5 = 0; uint32(v5) < uint32(C.nox_tile_def_cnt); v5++ {
-			if C.strcmp((*C.char)(tileDefAt(v5)), &name[0]) == 0 {
-				v7 = v5
-				break
-			}
-		}
-		if uint32(v5) == uint32(C.nox_tile_def_cnt) {
-			return 0
-		}
+	count := int(C.nox_tile_def_cnt)
+	if count <= 0 || count > len(C.nox_tile_defs_arr) {
+		return 0
+	}
+	v7 := 0
+	for v7 < count && C.strcmp(&C.nox_tile_defs_arr[v7].name[0], &name[0]) != 0 {
+		v7++
+	}
+	if v7 == count {
+		return 0
 	}
 	memfileAdvance(f, 12)
 	v9 := memfileAdvance(f, 4)
@@ -126,7 +114,11 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 	typ := C.char(ldU8(v9, 0))
 	cnt := int(ldU8(v9, 0)) * int(ldU8(v9, 1)) * int(ldU8(v9, 2))
 	data := C.calloc(C.size_t(cnt), 4)
-	stU32(tileDefAt(v7), 32, uint32(uintptr(data)))
+	C.nox_tile_defs_arr[v7].data_32 = (**C.nox_video_bag_image_t)(data)
+	if data == nil && cnt != 0 {
+		return 0
+	}
+	images := unsafe.Slice(C.nox_tile_defs_arr[v7].data_32, cnt)
 	for i := 0; i < cnt; i++ {
 		v13 := *(*int32)(memfileAdvance(f, 4))
 		*a2 = C.char(memmap.Uint8(0x5D4594, 1193192))
@@ -136,7 +128,7 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v23), f)
 			endCStr(a2, int(v23))
 		}
-		stImageAt(data, i, nox_xxx_readImgMB_42FAA0(C.int(v13), typ, a2))
+		images[i] = nox_xxx_readImgMB_42FAA0(C.int(v13), typ, a2)
 	}
 	return 1
 }
@@ -154,24 +146,15 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 	var name [256]C.char
 	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
 	name[n] = 0
-	// (Of a count of no edges, the index is the address of the file of the length at its low
-	// byte, as of the C code: out of the edges, of the negative counts.)
-	v7 := int32(uintptr(unsafe.Pointer(f))&^0xFF | uintptr(n))
-	v5 := int32(0)
-	if int32(C.dword_5d4594_251572) > 0 {
-		names := memmap.PtrOff(0x85B3FC, 28644)
-		for {
-			if C.strcmp((*C.char)(unsafe.Add(names, 60*int(v5))), &name[0]) == 0 {
-				v7 = v5
-				break
-			}
-			v5++
-			if v5 >= int32(C.dword_5d4594_251572) {
-				break
-			}
-		}
+	count := int(C.dword_5d4594_251572)
+	if count <= 0 || count > len(tileEdges()) {
+		return 0
 	}
-	if uint32(v5) == uint32(C.dword_5d4594_251572) {
+	v7 := 0
+	for v7 < count && C.strcmp((*C.char)(unsafe.Pointer(&tileEdges()[v7].Name[0])), &name[0]) != 0 {
+		v7++
+	}
+	if v7 == count {
 		return 0
 	}
 	memfileAdvance(f, 9)
@@ -183,13 +166,14 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 	memfileAdvance(f, 2)
 	v14 := int32(2 * v25 * uint32(int32(ldU8(v9, 3))+int32(ldU8(v9, 4))))
 	result := C.calloc(C.size_t(v14), 5)
-	C.memset(result, 0, C.size_t(5*v14))
-	*memmap.PtrUint32(0x85B3FC, uintptr(28676+60*v7)) = uint32(uintptr(result))
+
+	tileEdges()[v7].Images = (*uint32)(result)
 	if result == nil {
 		return 0
 	}
 	// (The type of the indexes is the first size, or the one of the image of -1 before: the bags
 	// do not read it.)
+	images := unsafe.Slice((**C.nox_video_bag_image_t)(result), v14)
 	typ := C.char(v25)
 	for i := int32(0); i < v14; i++ {
 		v17 := *(*int32)(memfileAdvance(f, 4))
@@ -200,7 +184,7 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v27), f)
 			endCStr(a2, int(v27))
 		}
-		stImageAt(result, int(i), nox_xxx_readImgMB_42FAA0(C.int(v17), typ, a2))
+		images[i] = nox_xxx_readImgMB_42FAA0(C.int(v17), typ, a2)
 	}
 	return C.int(bool2int(*(*int32)(memfileAdvance(f, 4)) == 0x454E4420)) // "END "
 }
@@ -256,39 +240,32 @@ func nox_xxx_loadVectorAnimated_44BC50(a1 C.int, f *nox_memfile) C.int {
 	// 16 bits at 40), of their names read to a buffer (of the byte at 830844 of 0x5D4594 at its
 	// first byte before each). Its result is 1, or 0 of an array not allocated (of the negative
 	// counts), of 0 at 4.
-	p := intPtr(a1)
-	// (The type and the buffer keep their values of the images before, as the variables of the
-	// stack of the C code, of zeroes before.)
-	var (
-		typ C.char
-		v16 [256]C.char
-	)
-	for v2 := 0; v2 < 32; v2 += 4 {
-		v13 := v2
-		if v2 >= 16 {
-			v13 = v2 + 4
+	anim := (*client.AnimationVector)(intPtr(a1))
+	var typ C.char
+	var v16 [256]C.char
+	if int16(anim.Cnt40) < 0 {
+		anim.Frames[0] = nil
+		return 0
+	}
+	for dir := range anim.Frames {
+		if dir == 4 {
+			continue
 		}
-		v4 := C.calloc(C.size_t(int16(ldU16(p, 40))), 4)
-		stU32(p, v13+4, uint32(uintptr(v4)))
-		if v4 == nil {
+		anim.Frames[dir] = (*noxrender.ImageHandle)(C.calloc(C.size_t(anim.Cnt40), 4))
+		if anim.Frames[dir] == nil {
 			return 0
 		}
-		if ldU16(p, 40) > 0 {
-			for v5 := 0; ; {
-				v7 := nox_memfile_read_i32(f)
-				v16[0] = C.char(memmap.Uint8(0x5D4594, 830844))
-				if v7 == -1 {
-					typ = C.char(nox_memfile_read_i8(f))
-					v11 := nox_memfile_read_u8(f)
-					nox_memfile_read(unsafe.Pointer(&v16[0]), 1, C.int(v11), f)
-					v16[v11] = 0
-				}
-				stImageAt(ldPtr(p, v13+4), v5, nox_xxx_readImgMB_42FAA0(C.int(v7), typ, &v16[0]))
-				v5++
-				if v5 >= int(int16(ldU16(p, 40))) {
-					break
-				}
+		images := anim.FramesSlice(dir)
+		for i := range images {
+			v7 := nox_memfile_read_i32(f)
+			v16[0] = C.char(memmap.Uint8(0x5D4594, 830844))
+			if v7 == -1 {
+				typ = C.char(nox_memfile_read_i8(f))
+				v11 := nox_memfile_read_u8(f)
+				nox_memfile_read(unsafe.Pointer(&v16[0]), 1, C.int(v11), f)
+				v16[v11] = 0
 			}
+			images[i] = noxrender.ImageHandle(unsafe.Pointer(nox_xxx_readImgMB_42FAA0(C.int(v7), typ, &v16[0])))
 		}
 	}
 	return 1

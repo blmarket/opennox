@@ -77,8 +77,8 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 	}
 	if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(v5), 27) != 0 && v9p != nil {
 		if (ldU8(v9p, 8) & 1) != 0 {
-			v16 := (*C.float2)(unsafe.Add(v5, 56))
-			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, C.int(int16(ldU16(v5, 124))), (*C.float2)(unsafe.Add(v9p, 56))) & 1) != 0 {
+			v16 := (*C.float2)(unsafe.Pointer(&AsObjectP(v5).PosVec))
+			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, C.int(int16(ldU16(v5, 124))), (*C.float2)(unsafe.Pointer(&AsObjectP(v9p).PosVec))) & 1) != 0 {
 				nox_xxx_projectileReflect_4E0A70(v9, a1)
 				if (ldU8(v9p, 12) & 0x40) == 0 {
 					nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v9p))
@@ -94,8 +94,8 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 				return 0
 			}
 		} else if a5 == 16 || a5 == 17 {
-			v16 := (*C.float2)(unsafe.Add(v5, 56))
-			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, C.int(int16(ldU16(v5, 124))), (*C.float2)(unsafe.Add(v9p, 56))) & 1) != 0 {
+			v16 := (*C.float2)(unsafe.Pointer(&AsObjectP(v5).PosVec))
+			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, C.int(int16(ldU16(v5, 124))), (*C.float2)(unsafe.Pointer(&AsObjectP(v9p).PosVec))) & 1) != 0 {
 				if a5 == 16 {
 					C.nox_xxx_netSendPointFx_522FF0(C.char(132-256), v16)
 				}
@@ -125,7 +125,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 		var v21 bool
 		if a3 != 0 {
 			p3 := intPtr(a3)
-			a3a = *(*C.float2)(unsafe.Add(p3, 72))
+			a3a = *(*C.float2)(unsafe.Pointer(&AsObjectP(p3).PrevPos))
 			v20 := uint32(ldU16(p3, 4))
 			v21 = v20 != d0 && v20 != d1 && v20 != d2 && v20 != d3 && v20 != d4 && v20 != d5
 			if a2 != a3 {
@@ -140,7 +140,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 			}
 		} else {
 			p2 := intPtr(a2)
-			a3a = *(*C.float2)(unsafe.Add(p2, 72))
+			a3a = *(*C.float2)(unsafe.Pointer(&AsObjectP(p2).PrevPos))
 			v23 := uint32(ldU16(p2, 4))
 			v21 = v23 != d0 && v23 != d1 && v23 != d2 && v23 != d3
 			if a5 == 10 || a5 == 2 {
@@ -156,7 +156,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 		}
 
 		if a5 != 15 && v21 &&
-			(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(v5, 56)), C.int(int16(ldU16(v5, 124))), &a3a)&1) != 0 {
+			(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(v5).PosVec)), C.int(int16(ldU16(v5, 124))), &a3a)&1) != 0 {
 			c1 := (ldU8(v5, 8) & 4) != 0
 			doShieldBlock := false
 			if ((c1 && ldU8(v12, 88) == 16) || (!c1 && nox_xxx_mobActionGet_50A020(a1) == 21)) && (armorFlags&0x3000000) != 0 {

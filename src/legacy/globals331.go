@@ -170,7 +170,7 @@ func sub_533EB0(a1, a2 C.int) {
 		return
 	}
 	dir := int32(int16(ldU16(p2, 124)))
-	if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Add(p2, 56)), C.int(dir), a3)&1 == 0 {
+	if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), C.int(dir), a3)&1 == 0 {
 		return
 	}
 	off := uintptr(194136 + 8*dir)

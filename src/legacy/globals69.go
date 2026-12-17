@@ -140,8 +140,12 @@ func sub_425B60(lpMem *C.nox_player_team_t, a2 C.int) *C.char {
 		}
 	}
 	p := unsafe.Pointer(lpMem)
-	res := (*C.char)(unsafe.Add(p, 40))
-	if ldPtr(p, 44) == unsafe.Add(p, 40) {
+	head := unsafe.Pointer(&(*struct {
+		_    [40]byte
+		Head [12]byte
+	})(p).Head[0])
+	res := (*C.char)(head)
+	if ldPtr(p, 44) == head {
 		nox_common_list_remove_425920(p)
 		C.free(p)
 	}

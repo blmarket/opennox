@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"image/color"
@@ -749,7 +750,7 @@ func (obj *Object) ScriptVarPtr(i int) *uint32 {
 	if obj == nil || obj.ScriptVars == nil {
 		return nil
 	}
-	return (*uint32)(unsafe.Add(obj.ScriptVars, 4*i))
+	return &unsafe.Slice((*uint32)(obj.ScriptVars), i+1)[i]
 }
 
 func (obj *Object) Ind() int { // aka "extent"
@@ -1276,7 +1277,7 @@ func (obj *Object) Strength() int {
 	case cl.Has(object.ClassPlayer):
 		ud := obj.UpdateDataPlayer()
 		pl := ud.Player
-		return int(*(*uint32)(unsafe.Add(pl.C(), 2239)))
+		return int(binary.LittleEndian.Uint32(pl.Info().field2239[:]))
 	case cl.Has(object.ClassMonster):
 		ud := obj.UpdateDataMonster()
 		sub := obj.SubClass().AsMonster()
@@ -1298,7 +1299,7 @@ func (obj *Object) SetStrength(v int) {
 		ud := obj.UpdateDataPlayer()
 		pl := ud.Player
 		// TODO: do we need to update any cheksums?
-		*(*uint32)(unsafe.Add(pl.C(), 2239)) = uint32(v)
+		binary.LittleEndian.PutUint32(pl.Info().field2239[:], uint32(v))
 	case cl.Has(object.ClassMonster):
 		ud := obj.UpdateDataMonster()
 		sub := obj.SubClass().AsMonster()
@@ -1530,7 +1531,7 @@ func (obj *Object) ZombieStayDown() {
 }
 
 func (obj *Object) IsLocked() bool {
-	return obj.Class().Has(object.ClassDoor) && (*(*uint8)(unsafe.Add(obj.UpdateData, 1))) != 0
+	return obj.Class().Has(object.ClassDoor) && (*DoorUpdateData)(obj.UpdateData).Lock != 0
 }
 
 func (obj *Object) Lock(lock bool) {
@@ -1541,7 +1542,7 @@ func (obj *Object) Lock(lock bool) {
 	if lock {
 		flag, snd = 5, sound.SoundLock
 	}
-	*(*uint8)(unsafe.Add(obj.UpdateData, 1)) = flag
+	(*DoorUpdateData)(obj.UpdateData).Lock = flag
 	obj.Server().Audio.EventObj(snd, obj, 0, 0)
 }
 
@@ -1835,27 +1836,27 @@ func (s *Server) Sub4DE4D0(a1 int) {
 func (s *Server) AttachPending() {
 	for it := s.Objs.Pending; it != nil; it = it.Next() {
 		if it.Class().Has(object.ClassElevator) {
-			ud := it.UpdateData
+			ud := it.UpdateDataElevator()
 			// find elevator shaft and attach them to each other
 			for it2 := s.Objs.Pending; it2 != nil; it2 = it2.Next() {
 				if it2.Class().Has(object.ClassElevatorShaft) {
-					ud2 := it2.UpdateData
-					if *(*uint32)(unsafe.Add(ud, 8)) == it2.Extent {
-						*(**Object)(unsafe.Add(ud, 4)) = it2
-						*(**Object)(unsafe.Add(ud2, 4)) = it
+					ud2 := it2.UpdateDataElevator()
+					if ud.Field_2 == it2.Extent {
+						ud.Target = it2
+						ud2.Target = it
 						break
 					}
 				}
 			}
 		}
 		if it.Class().Has(object.ClassTransporter) {
-			ud := it.UpdateData
-			*(**Object)(unsafe.Add(ud, 12)) = nil
+			ud := (*TransporterUpdateData)(it.UpdateData)
+			ud.Target = nil
 			// if transporter target is set - attach to it
-			if ext := *(*uint32)(unsafe.Add(ud, 16)); ext != 0 {
+			if ext := ud.Extent; ext != 0 {
 				for it2 := s.Objs.Pending; it2 != nil; it2 = it2.Next() {
 					if it2.Class().Has(object.ClassTransporter) && ext == it2.Extent {
-						*(**Object)(unsafe.Add(ud, 12)) = it2
+						ud.Target = it2
 						break
 					}
 				}

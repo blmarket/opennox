@@ -15,6 +15,12 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
+type gameBallUpdate335 struct {
+	Owner     uint32 // 0
+	_         uint32 // 4
+	LastTicks uint64 // 8
+}
+
 //export nox_xxx_updateBlackPowderBarrel_53C9A0
 func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *C.float) {
 	p1 := unsafe.Pointer(a1)
@@ -30,8 +36,8 @@ func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *C.float) {
 			*memmap.PtrUint32(0x5D4594, 2488684) = uint32(s.Types.IndByID("SmallFlame"))
 			*memmap.PtrUint32(0x5D4594, 2488688) = uint32(s.Types.IndByID("MediumFlame"))
 		}
-		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Add(p1, 56)), 100.0, 30.0, 30, 7, (*nox_object_t)(p1), nil)
-		C.nox_xxx_mapPushUnitsAround_52E040(unsafe.Add(p1, 56), 100.0, 30.0, 60.0, (*C.nox_object_t)(p1), 0, 0)
+		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)), 100.0, 30.0, 30, 7, (*nox_object_t)(p1), nil)
+		C.nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(p1).PosVec), 100.0, 30.0, 60.0, (*C.nox_object_t)(p1), 0, 0)
 		v12, freeV12 := alloc.New(C.float4{})
 		defer freeV12()
 		v12.field_0 = C.float(ldF32(p1, 56))
@@ -104,8 +110,8 @@ func nox_xxx_meteorExplode_53D6E0(a6 C.int) {
 	}
 	v1 := unsafe.Pointer(uintptr(ldU32(p6, 748)))
 	nox_xxx_aud_501960(87, (*C.nox_object_t)(p6), 0, 0)
-	nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Add(p6, 56)), 2)
-	nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Add(p6, 56)), 10)
+	nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(&AsObjectP(p6).PosVec.X)), 2)
+	nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Pointer(&AsObjectP(p6).PosVec.X)), 10)
 	cs, freeCs := alloc.CString("MeteorExplode")
 	defer freeCs()
 	if v3 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs))); v3 != nil {
@@ -113,7 +119,7 @@ func nox_xxx_meteorExplode_53D6E0(a6 C.int) {
 	}
 	v4 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p6))
 	dmg := int(int32(ldU32(v1, 0)))
-	nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Add(p6, 56)), 80.0, 30.0, dmg, 7, v4, nil)
+	nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Pointer(&AsObjectP(p6).PosVec.X)), 80.0, 30.0, dmg, 7, v4, nil)
 	px := ldF32(p6, 56)
 	py := ldF32(p6, 60)
 	a1, freeA1 := alloc.New(C.int4{})
@@ -122,7 +128,7 @@ func nox_xxx_meteorExplode_53D6E0(a6 C.int) {
 	a1.field_4 = C.int(int32(py-80.0) / 23)
 	a1.field_8 = C.int(int32(px+80.0) / 23)
 	a1.field_C = C.int(int32(py+80.0) / 23)
-	nox_xxx_mapDamageToWalls_534FC0(a1, unsafe.Add(p6, 56), 80.0, dmg, 7, p6)
+	nox_xxx_mapDamageToWalls_534FC0(a1, unsafe.Pointer(&AsObjectP(p6).PosVec), 80.0, dmg, 7, p6)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p6))
 }
 
@@ -206,10 +212,11 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 	stU32(p3, 112, 1008981770)
 	if u0 := uintptr(ldU32(v1, 0)); u0 != 0 && ldU8(unsafe.Pointer(u0), 16)&0x20 != 0 {
 		sub_4EB9B0(a3, 0)
-		nox_xxx_netChangeTeamMb_419570(unsafe.Add(p3, 48), C.int(ldU32(p3, 36)))
+		nox_xxx_netChangeTeamMb_419570(unsafe.Pointer(&AsObjectP(p3).TeamVal), C.int(ldU32(p3, 36)))
 		sub_4E8290(1, 0)
 	}
-	lastTicks := *(*uint64)(unsafe.Add(v1, 8))
+	gb := (*gameBallUpdate335)(v1)
+	lastTicks := gb.LastTicks
 	if uint64(nox_platform_get_ticks())-lastTicks > 20000 {
 		sub_417F50(a3)
 		return
@@ -218,12 +225,12 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 	if v3 != 0 {
 		if v3 != ldU32(v1, 0) || s.Frame()-ldU32(v1, 16) <= ldU32(v1, 20) {
 			stU32(p3, 16, ldU32(p3, 16)|0x40)
-			*(*uint64)(unsafe.Add(v1, 8)) = uint64(nox_platform_get_ticks())
+			gb.LastTicks = uint64(nox_platform_get_ticks())
 			v5 := unsafe.Pointer(uintptr(ldU32(p3, 508)))
 			if ldU32(v5, 16)&0x8020 != 0 {
 				nox_xxx_unitClearOwner_4EC300((*nox_object_t)(p3))
 				sub_4EB9B0(a3, 0)
-				nox_xxx_netChangeTeamMb_419570(unsafe.Add(p3, 48), C.int(ldU32(p3, 36)))
+				nox_xxx_netChangeTeamMb_419570(unsafe.Pointer(&AsObjectP(p3).TeamVal), C.int(ldU32(p3, 36)))
 				sub_4E8290(1, 0)
 			} else {
 				v7 := float64(ldF32(v5, 176)) + float64(ldF32(p3, 176)) + 10.0

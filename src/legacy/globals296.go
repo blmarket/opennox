@@ -56,6 +56,7 @@ static uint32_t c296_htonl(uint32_t v) {
 */
 import "C"
 import (
+	"github.com/opennox/opennox/v1/server"
 	"math"
 	"unsafe"
 
@@ -236,20 +237,20 @@ func sub_4285C0(a1 *C.short) *C.char {
 	result := (*C.char)(unsafe.Pointer(v12))
 	if v12 != nil {
 		for v12 != nil {
-			p12 := unsafe.Pointer(v12)
-			if ldU32(p12, 1198*4) != 0 {
-				C.strcpy(&names[v20][0], (*C.char)(unsafe.Add(p12, 2096)))
-				v13 := C.nox_xxx_net_getIP_554200(C.int(ldU8(p12, 2064)) + 1)
+			p12 := AsPlayerP(unsafe.Pointer(v12))
+			if p12.Field4792 != 0 {
+				C.strcpy(&names[v20][0], (*C.char)(unsafe.Pointer(&p12.Field2096Buf[0])))
+				v13 := C.nox_xxx_net_getIP_554200(C.int(p12.PlayerInd) + 1)
 				stU32(ldPtr(v2, 135*4), 4*v20, uint32(C.c296_htonl(C.uint32_t(v13))))
-				stU8(ldPtr(v2, 144*4), v20, ldU8(p12, 2251))
-				stU32(ldPtr(v2, 136*4), 4*v20, ldU32(p12, 1172*4))
-				stU32(ldPtr(v2, 137*4), 4*v20, ldU32(p12, 1172*4))
-				stU32(ldPtr(v2, 138*4), 4*v20, ldU32(p12, 1166*4))
-				stU32(ldPtr(v2, 139*4), 4*v20, ldU32(p12, 1165*4))
-				stU32(ldPtr(v2, 140*4), 4*v20, ldU32(p12, 1167*4))
-				stU32(ldPtr(v2, 141*4), 4*v20, ldU32(p12, 1168*4))
-				stU32(ldPtr(v2, 142*4), 4*v20, ldU32(p12, 1171*4))
-				stU32(ldPtr(v2, 143*4), 4*v20, uint32(C.sub_4D6540(C.int(ldU8(p12, 2064)))))
+				stU8(ldPtr(v2, 144*4), v20, byte(p12.Info().PlayerClass()))
+				stU32(ldPtr(v2, 136*4), 4*v20, p12.Field4688)
+				stU32(ldPtr(v2, 137*4), 4*v20, p12.Field4688)
+				stU32(ldPtr(v2, 138*4), 4*v20, p12.Field4664)
+				stU32(ldPtr(v2, 139*4), 4*v20, p12.Field4660)
+				stU32(ldPtr(v2, 140*4), 4*v20, p12.Field4668)
+				stU32(ldPtr(v2, 141*4), 4*v20, p12.Field4672)
+				stU32(ldPtr(v2, 142*4), 4*v20, p12.Field4684)
+				stU32(ldPtr(v2, 143*4), 4*v20, uint32(C.sub_4D6540(C.int(p12.PlayerInd))))
 				v20++
 			}
 			v12 = C.nox_common_playerInfoGetNext_416EE0(v12)
@@ -385,71 +386,51 @@ func nox_server_mapRWPolygons_428CD0(a1 C.int) C.int {
 			}
 			C.c296_fread(unsafe.Pointer(&v27), 1)
 			n := uint8(v27)
-			C.c296_fread(unsafe.Add(v10, 4), C.size_t(n))
-			stU8(v10, int(n)+4, 0)
+			poly := (*mapPolygon)(v10)
+			saved := (*savedName)(v10)
+			if int(n) >= len(saved.Name) {
+				return 0
+			}
+			C.c296_fread(unsafe.Pointer(&saved.Name[0]), C.size_t(n))
+			saved.Name[n] = 0
 			if int16(v26) < 3 {
 				C.c296_fread(unsafe.Pointer(&v31), 4)
 				C.c296_fread(unsafe.Pointer(&v32[0]), 0xC)
-				stU8(v10, 104, v32[0])
-				stU8(v10, 105, v32[4])
-				stU8(v10, 106, v32[8])
+				saved.Values[0] = v32[0]
+				saved.Values[1] = v32[4]
+				saved.Values[2] = v32[8]
 			} else {
 				C.c296_fread(unsafe.Pointer(&a1), 1)
-				stU8(v10, 104, uint8(a1))
+				saved.Values[0] = uint8(a1)
 				C.c296_fread(unsafe.Pointer(&a1), 1)
-				stU8(v10, 105, uint8(a1))
+				saved.Values[1] = uint8(a1)
 				C.c296_fread(unsafe.Pointer(&a1), 1)
-				stU8(v10, 106, uint8(a1))
+				saved.Values[2] = uint8(a1)
 			}
-			C.c296_fread(unsafe.Add(v10, 130), 1)
-			C.c296_fread(unsafe.Add(v10, 128), 2)
-			cnt := ldU16(v10, 128)
+			C.c296_fread(unsafe.Pointer(&poly.Region), 1)
+			C.c296_fread(unsafe.Pointer(&poly.Count), 2)
+			cnt := poly.Count
 			v12 := C.calloc(C.size_t(cnt), 4)
-			stU32(v10, 27*4, uint32(uintptr(v12)))
+			poly.Indices = (*uint32)(v12)
 			if v12 == nil {
 				return 0
 			}
 			C.c296_fread(v12, C.size_t(4*uint32(cnt)))
 			C.sub_421040(C.int(uintptr(v10)))
-			v13 := unsafe.Pointer(C.nox_xxx_polygonGetAngle_421030(C.int(ldU32(ldPtr(v10, 27*4), 0))))
-			stU32(v10, 22*4, uint32(int32(ldF32(v13, 4))))
-			stU32(v10, 23*4, uint32(int32(ldF32(v13, 8))))
-			stU32(v10, 24*4, uint32(int32(ldF32(v13, 4))))
-			stU32(v10, 25*4, uint32(int32(ldF32(v13, 8))))
-			if cnt > 1 {
-				for v15 := uint32(1); v15 < uint32(cnt); v15++ {
-					v17 := unsafe.Pointer(C.nox_xxx_polygonGetAngle_421030(C.int(ldU32(ldPtr(v10, 27*4), int(4*v15)))))
-					fx := ldF32(v17, 4)
-					if float64(fx) >= float64(ldI32(v10, 22*4)) {
-						if float64(fx) > float64(ldI32(v10, 24*4)) {
-							stU32(v10, 24*4, uint32(int32(fx)))
-						}
-					} else {
-						stU32(v10, 22*4, uint32(int32(fx)))
-					}
-					fy := ldF32(v17, 8)
-					if float64(fy) >= float64(ldI32(v10, 23*4)) {
-						if float64(fy) > float64(ldI32(v10, 25*4)) {
-							stU32(v10, 25*4, uint32(int32(fy)))
-						}
-					} else {
-						stU32(v10, 23*4, uint32(int32(fy)))
-					}
-				}
-			}
+			poly.updateBounds(polygonVertices()[:])
 			if int16(v26) >= 2 {
-				v22 := (*C.nox_polygon_scripts_t)(ldPtr(v10, 0))
-				C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(v10)+112), (*C.char)(unsafe.Pointer(v22)))
+				v22 := (*C.nox_polygon_scripts_t)(poly.Scripts)
+				C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Pointer(&poly.Enter))), (*C.char)(unsafe.Pointer(v22)))
 				var v23 *C.char
 				if v22 != nil {
 					v23 = &v22.field_128[0]
 				}
-				C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(v10)+120), v23)
+				C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Pointer(&poly.Exit))), v23)
 			}
 			if int16(v26) >= 4 {
-				v24 := unsafe.Add(v10, 132)
+				v24 := unsafe.Pointer(&poly.Flags)
 				C.c296_fread(v24, 4)
-				if ldU8(v24, 0)&1 != 0 {
+				if poly.Flags&1 != 0 {
 					v30++
 				}
 			}
@@ -465,7 +446,7 @@ func nox_server_mapRWPolygons_428CD0(a1 C.int) C.int {
 	v3 := C.nox_xxx_polygon_420CA0()
 	for j := uint32(0); j < v25; j++ {
 		C.c296_fread(unsafe.Pointer(v3), 4)
-		C.c296_fread(unsafe.Add(unsafe.Pointer(v3), 4), 8)
+		C.c296_fread(unsafe.Pointer(&(*polygonVertex)(unsafe.Pointer(v3)).X), 8)
 		v3 = C.nox_xxx_polygon_420CD0((*C.uint32_t)(unsafe.Pointer(v3)))
 	}
 	v25 = 0
@@ -480,26 +461,28 @@ func nox_server_mapRWPolygons_428CD0(a1 C.int) C.int {
 	var v27 int32
 	for v28 := uint32(0); v28 < v25; v28++ {
 		p6 := unsafe.Pointer(v6)
-		v7 := (*C.nox_polygon_scripts_t)(ldPtr(p6, 0))
-		v27 = int32(uint8(C.strlen((*C.char)(unsafe.Add(p6, 4)))))
+		poly := (*mapPolygon)(p6)
+		saved := (*savedName)(p6)
+		v7 := (*C.nox_polygon_scripts_t)(poly.Scripts)
+		v27 = int32(uint8(C.strlen((*C.char)(unsafe.Pointer(&saved.Name[0])))))
 		C.c296_fread(unsafe.Pointer(&v27), 1)
-		C.c296_fread(unsafe.Add(p6, 4), C.size_t(uint8(v27)))
-		a1 = C.int(ldU8(p6, 104))
+		C.c296_fread(unsafe.Pointer(&saved.Name[0]), C.size_t(uint8(v27)))
+		a1 = C.int(saved.Values[0])
 		C.c296_fread(unsafe.Pointer(&a1), 1)
-		a1 = C.int(ldU8(p6, 105))
+		a1 = C.int(saved.Values[1])
 		C.c296_fread(unsafe.Pointer(&a1), 1)
-		a1 = C.int(ldU8(p6, 106))
+		a1 = C.int(saved.Values[2])
 		C.c296_fread(unsafe.Pointer(&a1), 1)
-		C.c296_fread(unsafe.Add(p6, 130), 1)
-		C.c296_fread(unsafe.Add(p6, 128), 2)
-		C.c296_fread(ldPtr(p6, 27*4), C.size_t(4*uint32(ldU16(p6, 128))))
-		C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(p6)+112), (*C.char)(unsafe.Pointer(v7)))
+		C.c296_fread(unsafe.Pointer(&poly.Region), 1)
+		C.c296_fread(unsafe.Pointer(&poly.Count), 2)
+		C.c296_fread(unsafe.Pointer(poly.Indices), C.size_t(4*uint32(poly.Count)))
+		C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Pointer(&poly.Enter))), (*C.char)(unsafe.Pointer(v7)))
 		var v8 *C.char
 		if v7 != nil {
 			v8 = &v7.field_128[0]
 		}
-		C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(p6)+120), v8)
-		C.c296_fread(unsafe.Add(p6, 132), 4)
+		C.nox_xxx_xferReadScriptHandler_4F5580(C.int(uintptr(unsafe.Pointer(&poly.Exit))), v8)
+		C.c296_fread(unsafe.Pointer(&poly.Flags), 4)
 		v6 = C.sub_4210E0(C.int(uintptr(p6)))
 	}
 	return 1
@@ -561,13 +544,13 @@ func sub_429450(a1 *C.uint8_t, a2 *C.uint32_t) {
 	p1 := unsafe.Pointer(a1)
 	if a2 != nil {
 		var v3 C.int2
-		v3.field_0 = C.int(23 * int32(ldU8(p1, 5)))
-		v3.field_4 = C.int(23 * int32(ldU8(p1, 6)))
+		v3.field_0 = C.int(23 * int32(asWallP(p1).X5))
+		v3.field_4 = C.int(23 * int32(asWallP(p1).Y6))
 		if nox_xxx_wallMath_427F30(&v3, (*C.int)(unsafe.Pointer(a2))) == 0 {
 			return
 		}
 	}
-	if ldU8(p1, 4)&0x40 != 0 {
+	if asWallP(p1).Flags4&0x40 != 0 {
 		*memmap.PtrUint16(0x5D4594, 741336)++
 	}
 }
@@ -577,15 +560,15 @@ func sub_4294B0(a1 *C.uint8_t, a2 *C.uint32_t) {
 	p1 := unsafe.Pointer(a1)
 	var v4 C.int2
 	if a2 != nil {
-		v4.field_0 = C.int(23 * int32(ldU8(p1, 5)))
-		v4.field_4 = C.int(23 * int32(ldU8(p1, 6)))
+		v4.field_0 = C.int(23 * int32(asWallP(p1).X5))
+		v4.field_4 = C.int(23 * int32(asWallP(p1).Y6))
 		if nox_xxx_wallMath_427F30(&v4, (*C.int)(unsafe.Pointer(a2))) == 0 {
 			return
 		}
 	}
-	if ldU8(p1, 4)&0x40 != 0 {
-		v4.field_0 = C.int(ldU8(p1, 5))
-		v4.field_4 = C.int(ldU8(p1, 6))
+	if asWallP(p1).Flags4&0x40 != 0 {
+		v4.field_0 = C.int(asWallP(p1).X5)
+		v4.field_4 = C.int(asWallP(p1).Y6)
 		C.c296_fread(unsafe.Pointer(&v4), 8)
 	}
 }
@@ -648,13 +631,13 @@ func nox_xxx_wall_4296E0(a1 *C.uint8_t, a2 *C.uint32_t) {
 	p1 := unsafe.Pointer(a1)
 	if a2 != nil {
 		var v3 C.int2
-		v3.field_0 = C.int(23 * int32(ldU8(p1, 5)))
-		v3.field_4 = C.int(23 * int32(ldU8(p1, 6)))
+		v3.field_0 = C.int(23 * int32(asWallP(p1).X5))
+		v3.field_4 = C.int(23 * int32(asWallP(p1).Y6))
 		if nox_xxx_wallMath_427F30(&v3, (*C.int)(unsafe.Pointer(a2))) == 0 {
 			return
 		}
 	}
-	if ldU8(p1, 4)&8 != 0 {
+	if asWallP(p1).Flags4&8 != 0 {
 		*memmap.PtrUint16(0x5D4594, 741340)++
 	}
 }
@@ -664,15 +647,15 @@ func sub_429740(a1 *C.uint8_t, a2 *C.uint32_t) {
 	p1 := unsafe.Pointer(a1)
 	var v4 C.int2
 	if a2 != nil {
-		v4.field_0 = C.int(23 * int32(ldU8(p1, 5)))
-		v4.field_4 = C.int(23 * int32(ldU8(p1, 6)))
+		v4.field_0 = C.int(23 * int32(asWallP(p1).X5))
+		v4.field_4 = C.int(23 * int32(asWallP(p1).Y6))
 		if nox_xxx_wallMath_427F30(&v4, (*C.int)(unsafe.Pointer(a2))) == 0 {
 			return
 		}
 	}
-	if ldU8(p1, 4)&8 != 0 {
-		v4.field_0 = C.int(ldU8(p1, 5))
-		v4.field_4 = C.int(ldU8(p1, 6))
+	if asWallP(p1).Flags4&8 != 0 {
+		v4.field_0 = C.int(asWallP(p1).X5)
+		v4.field_4 = C.int(asWallP(p1).Y6)
 		C.c296_fread(unsafe.Pointer(&v4), 8)
 	}
 }
@@ -763,13 +746,13 @@ func sub_429A00(a1 *C.uint8_t, a2 *C.uint32_t) {
 	p1 := unsafe.Pointer(a1)
 	if a2 != nil {
 		var v3 C.int2
-		v3.field_0 = C.int(23 * int32(ldU8(p1, 5)))
-		v3.field_4 = C.int(23 * int32(ldU8(p1, 6)))
+		v3.field_0 = C.int(23 * int32(asWallP(p1).X5))
+		v3.field_4 = C.int(23 * int32(asWallP(p1).Y6))
 		if nox_xxx_wallMath_427F30(&v3, (*C.int)(unsafe.Pointer(a2))) == 0 {
 			return
 		}
 	}
-	if ldU8(p1, 4)&4 != 0 {
+	if asWallP(p1).Flags4&4 != 0 {
 		*memmap.PtrUint16(0x5D4594, 741348)++
 	}
 }
@@ -779,23 +762,23 @@ func sub_429A60(a1 C.int, a2 *C.uint32_t) {
 	p1 := intPtr(a1)
 	var v5 C.int2
 	if a2 != nil {
-		v5.field_0 = C.int(23 * int32(ldU8(p1, 5)))
-		v5.field_4 = C.int(23 * int32(ldU8(p1, 6)))
+		v5.field_0 = C.int(23 * int32(asWallP(p1).X5))
+		v5.field_4 = C.int(23 * int32(asWallP(p1).Y6))
 		if nox_xxx_wallMath_427F30(&v5, (*C.int)(unsafe.Pointer(a2))) == 0 {
 			return
 		}
 	}
-	if ldU8(p1, 4)&4 != 0 {
-		v4 := ldPtr(p1, 28)
-		v5.field_0 = C.int(ldU8(p1, 5))
-		v5.field_4 = C.int(ldU8(p1, 6))
+	if asWallP(p1).Flags4&4 != 0 {
+		v4 := (*server.SecretWallData)(asWallP(p1).Data)
+		v5.field_0 = C.int(asWallP(p1).X5)
+		v5.field_4 = C.int(asWallP(p1).Y6)
 		C.c296_fread(unsafe.Pointer(&v5), 8)
-		C.c296_fread(unsafe.Add(v4, 16), 4)
-		C.c296_fread(unsafe.Add(v4, 20), 1)
-		C.c296_fread(unsafe.Add(v4, 21), 1)
-		C.c296_fread(unsafe.Add(v4, 22), 1)
-		C.c296_fread(unsafe.Add(v4, 24), 4)
-		C.c296_fread(unsafe.Add(v4, 28), 4)
+		C.c296_fread(unsafe.Pointer(&v4.Delay), 4)
+		C.c296_fread(unsafe.Pointer(&v4.Flags), 1)
+		C.c296_fread(unsafe.Pointer(&v4.State), 1)
+		C.c296_fread(unsafe.Pointer(&v4.Progress), 1)
+		C.c296_fread(unsafe.Pointer(&v4.Ticks), 4)
+		C.c296_fread(unsafe.Pointer(&v4.Players), 4)
 	}
 }
 
@@ -895,25 +878,25 @@ func nox_server_mapRWWallMap_429B20(a1 *C.uint32_t) C.int {
 				}
 			}
 			if !skipSet0 {
-				stU8(v17, 0, v24b)
+				asWallP(v17).Dir0 = v24b
 			}
 			if v16 != 0 {
-				stU8(v17, 4, ldU8(v17, 4)|0x80)
+				asWallP(v17).Flags4 = asWallP(v17).Flags4 | 0x80
 			}
-			C.c296_fread(unsafe.Add(v17, 1), 1)
-			C.c296_fread(unsafe.Add(v17, 2), 1)
-			if v31&1 != 0 && int32(ldU8(v17, 2)) >= int32(C.nox_xxx_mapWallMaxVariation_410DD0(C.int(ldU8(v17, 1)), C.int(ldU8(v17, 0)), 0)) {
-				stU8(v17, 2, 0)
+			C.c296_fread(unsafe.Pointer(&asWallP(v17).Tile1), 1)
+			C.c296_fread(unsafe.Pointer(&asWallP(v17).Field2), 1)
+			if v31&1 != 0 && int32(asWallP(v17).Field2) >= int32(C.nox_xxx_mapWallMaxVariation_410DD0(C.int(asWallP(v17).Tile1), C.int(asWallP(v17).Dir0), 0)) {
+				asWallP(v17).Field2 = 0
 			}
-			stU8(v17, 7, uint8(C.nox_xxx_mapWallGetHpByTile_410E20(C.int(ldU8(v17, 1)))))
+			asWallP(v17).Health7 = uint8(C.nox_xxx_mapWallGetHpByTile_410E20(C.int(asWallP(v17).Tile1)))
 			if uint16(v28) == 6 {
 				C.c296_fread(unsafe.Pointer(&v24), 1)
-				stU8(v17, 8, 1)
-				stU32(v17, 12, 0)
+				asWallP(v17).Field8 = 1
+				asWallP(v17).Field12 = 0
 			} else {
-				C.c296_fread(unsafe.Add(v17, 8), 1)
+				C.c296_fread(unsafe.Pointer(&asWallP(v17).Field8), 1)
 				C.c296_fread(unsafe.Pointer(&v24), 1)
-				stU32(v17, 12, uint32(uint8(v24)))
+				asWallP(v17).Field12 = uint32(uint8(v24))
 			}
 			C.c296_fread(unsafe.Pointer(&v22), 1)
 			v15 = v22
@@ -936,28 +919,28 @@ func nox_server_mapRWWallMap_429B20(a1 *C.uint32_t) C.int {
 			if v8 <= v8+v7 {
 				for {
 					v11 := unsafe.Pointer(C.nox_server_getWallAtGrid_410580(C.int(v9), C.int(v26)))
-					if v11 != nil && ldU8(v11, 1) != memmap.Uint8(0x5D4594, 741372) {
+					if v11 != nil && asWallP(v11).Tile1 != memmap.Uint8(0x5D4594, 741372) {
 						ok := true
 						if v2 != nil {
-							v32.field_0 = C.int(23 * int32(ldU8(v11, 5)))
-							v32.field_4 = C.int(23 * int32(ldU8(v11, 6)))
+							v32.field_0 = C.int(23 * int32(asWallP(v11).X5))
+							v32.field_4 = C.int(23 * int32(asWallP(v11).Y6))
 							ok = nox_xxx_wallMath_427F30(&v32, (*C.int)(unsafe.Pointer(v2))) != 0
 						}
 						if ok {
-							C.c296_fread(unsafe.Add(v11, 5), 1)
-							C.c296_fread(unsafe.Add(v11, 6), 1)
-							v24 = ldU8(v11, 0)
+							C.c296_fread(unsafe.Pointer(&asWallP(v11).X5), 1)
+							C.c296_fread(unsafe.Pointer(&asWallP(v11).Y6), 1)
+							v24 = asWallP(v11).Dir0
 							C.c296_fread(unsafe.Pointer(&v24), 1)
-							C.c296_fread(unsafe.Add(v11, 1), 1)
-							C.c296_fread(unsafe.Add(v11, 2), 1)
-							v32.field_0 = C.int(23*int32(ldU8(v11, 5)) + 11)
-							v32.field_4 = C.int(23*int32(ldU8(v11, 6)) + 11)
+							C.c296_fread(unsafe.Pointer(&asWallP(v11).Tile1), 1)
+							C.c296_fread(unsafe.Pointer(&asWallP(v11).Field2), 1)
+							v32.field_0 = C.int(23*int32(asWallP(v11).X5) + 11)
+							v32.field_4 = C.int(23*int32(asWallP(v11).Y6) + 11)
 							v12 := unsafe.Pointer(C.nox_xxx_polygonIsPlayerInPolygon_4217B0(&v32, 0))
 							if v12 == nil {
 								v12 = unsafe.Pointer(C.sub_421990(&v32, 10.0, 0))
 							}
 							if v12 != nil {
-								v23 = ldU8(v12, 32*4+2)
+								v23 = (*mapPolygon)(v12).Region
 							} else {
 								v23 = 100
 							}
@@ -965,7 +948,7 @@ func nox_server_mapRWWallMap_429B20(a1 *C.uint32_t) C.int {
 							if bool(C.nox_common_gameFlags_check_40A5C0(0x200000)) {
 								v24 = 0
 							} else {
-								v24 = ldU8(v11, 12)
+								v24 = byte(asWallP(v11).Field12)
 							}
 							C.c296_fread(unsafe.Pointer(&v24), 1)
 							v2 = a1
@@ -1046,37 +1029,37 @@ func sub_42A150(a1 C.short, a2 *C.uint32_t) C.int {
 						if v13 == nil {
 							v27 = 0xFF
 						} else {
-							v32.field_0 = C.int(23 * int32(ldU8(v13, 5)))
-							v32.field_4 = C.int(23 * int32(ldU8(v13, 6)))
+							v32.field_0 = C.int(23 * int32(asWallP(v13).X5))
+							v32.field_4 = C.int(23 * int32(asWallP(v13).Y6))
 							if nox_xxx_wallMath_427F30(&v32, (*C.int)(unsafe.Pointer(v3))) == 0 {
 								v13 = nil
 								v27 = 0xFF
 							} else {
-								v27 = ldU8(v13, 0)
+								v27 = asWallP(v13).Dir0
 							}
 						}
 					} else if v13 == nil {
 						v27 = 0xFF
 					} else {
-						v27 = ldU8(v13, 0)
+						v27 = asWallP(v13).Dir0
 					}
 					C.c296_fread(unsafe.Pointer(&v27), 1)
 					if v27 != 0xFF {
-						C.c296_fread(unsafe.Add(v13, 1), 1)
-						C.c296_fread(unsafe.Add(v13, 2), 1)
-						v32.field_0 = C.int(23*int32(ldU8(v13, 5)) + 11)
-						v32.field_4 = C.int(23*int32(ldU8(v13, 6)) + 11)
+						C.c296_fread(unsafe.Pointer(&asWallP(v13).Tile1), 1)
+						C.c296_fread(unsafe.Pointer(&asWallP(v13).Field2), 1)
+						v32.field_0 = C.int(23*int32(asWallP(v13).X5) + 11)
+						v32.field_4 = C.int(23*int32(asWallP(v13).Y6) + 11)
 						v14 := unsafe.Pointer(C.nox_xxx_polygonIsPlayerInPolygon_4217B0(&v32, 0))
 						if v14 == nil {
 							v14 = unsafe.Pointer(C.sub_421990(&v32, 10.0, 0))
 						}
 						if v14 != nil {
-							v26 = ldU8(v14, 32*4+2)
+							v26 = (*mapPolygon)(v14).Region
 						} else {
 							v26 = 1
 						}
 						C.c296_fread(unsafe.Pointer(&v26), 1)
-						b12 := ldU8(v13, 12)
+						b12 := byte(asWallP(v13).Field12)
 						C.c296_fread(unsafe.Pointer(&b12), 1)
 					}
 					v10 = int32(memmap.Uint32(0x5D4594, 741360))
@@ -1135,42 +1118,42 @@ func sub_42A150(a1 C.short, a2 *C.uint32_t) C.int {
 							}
 							v23 = v27
 						}
-						stU8(v21, 0, v23)
+						asWallP(v21).Dir0 = v23
 					} else {
 						v20 := C.sub_504290(C.char(v17+int32(memmap.Uint8(0x5D4594, 741360))), C.char(v4+int32(memmap.Uint8(0x5D4594, 741368))))
 						v21 = ldPtr(unsafe.Pointer(v20), 0)
-						stU8(v21, 0, v27)
+						asWallP(v21).Dir0 = v27
 					}
 					if v19 != 0 {
-						stU8(v21, 4, ldU8(v21, 4)|0x80)
+						asWallP(v21).Flags4 = asWallP(v21).Flags4 | 0x80
 					}
 					v24 := int16(a1)
 					if v24 < 2 {
-						stU8(v21, 1, 0)
-						stU8(v21, 7, uint8(C.nox_xxx_mapWallGetHpByTile_410E20(0)))
-						stU8(v21, 8, 1)
+						asWallP(v21).Tile1 = 0
+						asWallP(v21).Health7 = uint8(C.nox_xxx_mapWallGetHpByTile_410E20(0))
+						asWallP(v21).Field8 = 1
 					} else {
-						C.c296_fread(unsafe.Add(v21, 1), 1)
+						C.c296_fread(unsafe.Pointer(&asWallP(v21).Tile1), 1)
 						if v24 >= 3 {
-							C.c296_fread(unsafe.Add(v21, 2), 1)
+							C.c296_fread(unsafe.Pointer(&asWallP(v21).Field2), 1)
 						} else {
 							C.sub_42A650((*C.uchar)(v21))
 						}
-						if v30&1 != 0 && int32(ldU8(v21, 2)) >= int32(C.nox_xxx_mapWallMaxVariation_410DD0(C.int(ldU8(v21, 1)), C.int(ldU8(v21, 0)), 0)) {
-							stU8(v21, 2, 0)
+						if v30&1 != 0 && int32(asWallP(v21).Field2) >= int32(C.nox_xxx_mapWallMaxVariation_410DD0(C.int(asWallP(v21).Tile1), C.int(asWallP(v21).Dir0), 0)) {
+							asWallP(v21).Field2 = 0
 						}
-						stU8(v21, 7, uint8(C.nox_xxx_mapWallGetHpByTile_410E20(C.int(ldU8(v21, 1)))))
+						asWallP(v21).Health7 = uint8(C.nox_xxx_mapWallGetHpByTile_410E20(C.int(asWallP(v21).Tile1)))
 						if v24 < 4 {
-							stU8(v21, 8, 1)
+							asWallP(v21).Field8 = 1
 						} else {
-							C.c296_fread(unsafe.Add(v21, 8), 1)
+							C.c296_fread(unsafe.Pointer(&asWallP(v21).Field8), 1)
 						}
 						var a2b byte
 						if v24 >= 5 {
 							C.c296_fread(unsafe.Pointer(&a2b), 1)
 						}
 						v4 = v31
-						stU32(v21, 12, uint32(a2b))
+						asWallP(v21).Field12 = uint32(a2b)
 					}
 				}
 				v16 = v28

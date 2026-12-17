@@ -19,8 +19,22 @@ import (
 
 // edgeSize is the size (in tiles, at 52 and 53) of the edge a1 (of 60 bytes, at 0x85B3FC+28644).
 func edgeSize(a1 C.int) (C.int, C.int) {
-	p := unsafe.Add(memmap.PtrOff(0x85B3FC, 28696), 60*int(a1))
-	return C.int(ldU8(p, 0)), C.int(ldU8(p, 1))
+	if a1 < 0 {
+		// Legacy maps can contain signed edge IDs. The two dimension bytes
+		// then alias a word in the sine table immediately before the edges.
+		sine := memmap.PtrT[[4096]uint32](0x85B3FC, 12260)
+		word := int64(len(sine)) + 15*int64(a1) + 13
+		if word < 0 {
+			return 0, 0
+		}
+		dims := sine[word]
+		return C.int(byte(dims)), C.int(byte(dims >> 8))
+	}
+	if int(a1) >= len(tileEdges()) {
+		return 0, 0
+	}
+	e := &tileEdges()[a1]
+	return C.int(e.Width), C.int(e.Height)
 }
 
 //export sub_411490
@@ -89,7 +103,7 @@ func sub_543E60(a1, a2 C.int) C.int {
 	// 0x587000+282736), unless there is none.
 	p := intPtr(a1)
 	i := a2 + 12*sub_411490(C.int(ldU32(p, 8)), C.int(ldU32(p, 12)))
-	e := ldU32(unsafe.Add(memmap.PtrOff(0x587000, 282736), 4*int(i)), 0)
+	e := memmap.Uint32(0x587000, uintptr(282736+4*int(i)))
 	if e == 255 {
 		return 0
 	}
@@ -156,18 +170,21 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 		return 1
 	}
 	// Removes the subtiles after a matching one that take its variation, while there are some.
+	type subtileNode struct {
+		_    [16]byte
+		Next *subtileNode
+	}
 	for ldU32(a, 16) != 0 {
 		removed := false
 		for t := a; ; {
 			t = ldPtr(t, 16)
 			if same(t) {
-				slot := unsafe.Add(t, 16)
-				for j := t; ldU32(j, 16) != 0; slot = unsafe.Add(j, 16) {
-					s := ldPtr(slot, 0)
-					if same(s) && sub_543E60(C.int(uintptr(t)), sub_411490(C.int(ldU32(s, 8)), C.int(ldU32(s, 12)))) != 0 {
+				for j := (*subtileNode)(t); j.Next != nil; {
+					s := j.Next
+					if same(unsafe.Pointer(s)) && sub_543E60(C.int(uintptr(t)), sub_411490(C.int(ldU32(unsafe.Pointer(s), 8)), C.int(ldU32(unsafe.Pointer(s), 12)))) != 0 {
 						removed = true
-						stU32(slot, 0, ldU32(s, 16))
-						nox_xxx_tileFreeTileOne_4221E0(s)
+						j.Next = s.Next
+						nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(s))
 					} else {
 						j = s
 					}
@@ -240,13 +257,14 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 	default:
 		return 0
 	}
-	cell := unsafe.Add(ldPtr(unsafe.Pointer(C.ptr_5D4594_2650668), 4*int(a1)), 44*int(a2))
+	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
+	cell := unsafe.Pointer(&unsafe.Slice(rows[a1], int(a2)+1)[a2])
 	if C.dword_5d4594_3835352 == 1 {
 		v1, v2 := C.int(255), C.int(0)
 		if t != nil {
 			v1, v2 = C.int(t.Field24), C.int(t.Field28)
 		}
-		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Add(cell, off)), img, vari, v1, v2, a5)
+		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Pointer(&(*[44]byte)(cell)[off])), img, vari, v1, v2, a5)
 	}
 	if C.int(ldU32(cell, off)) == img && C.int(ldU32(cell, off+4)) == vari {
 		return 0
@@ -274,7 +292,8 @@ func sub_543BC0(a1, a2, a3, a4, a5, a6 C.int) {
 	if a3&1 != 0 && a2 == 1 || a3&2 != 0 && a1 == 1 {
 		return
 	}
-	cell := unsafe.Add(ldPtr(unsafe.Pointer(C.ptr_5D4594_2650668), 4*int(a1)), 44*int(a2))
+	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
+	cell := unsafe.Pointer(&unsafe.Slice(rows[a1], int(a2)+1)[a2])
 	if a3&2 != 0 && a4 == C.int(ldU32(cell, 24)) {
 		return
 	}

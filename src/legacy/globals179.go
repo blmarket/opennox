@@ -27,16 +27,8 @@ func sub_428540(a1 C.int, a2 *C.char, a3 C.int) C.uint {
 	stU32(p, 636, uint32(uintptr(C.calloc(C.size_t(a3), 2))))
 	var result uint32
 	if n := uint32(2 * a3); n != 0 {
-		src := unsafe.Pointer(a2)
-		for {
-			dst := ldPtr(p, 636)
-			*(*byte)(unsafe.Add(dst, result)) = *(*byte)(unsafe.Add(src, result))
-			*(*byte)(unsafe.Add(dst, result+1)) = *(*byte)(unsafe.Add(src, result+1))
-			result += 2
-			if result >= n {
-				break
-			}
-		}
+		copy(unsafe.Slice((*byte)(ldPtr(p, 636)), n), unsafe.Slice((*byte)(unsafe.Pointer(a2)), n))
+		result = n
 	}
 	*memmap.PtrUint32(0x5D4594, 741308) = uint32(a3)
 	return C.uint(result)
