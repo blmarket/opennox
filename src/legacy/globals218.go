@@ -25,13 +25,14 @@ func sub_4523D0(a1p unsafe.Pointer) C.int {
 	// sets its state (at 28) to 4, its id (at 280) to 0 and its flag 1 (of its flags read again).
 	// Its flags, or 0.
 	var result C.int
-	if ldU32(a1p, 24)&1 == 0 {
+	si := (*soundInstance)(a1p)
+	if si.Flags&1 == 0 {
 		sub_452410(C.int(uintptr(a1p)))
 		sub_451F90(C.int(uintptr(a1p)))
-		stU32(a1p, 28, 4)
-		stU32(a1p, 280, 0)
-		result = C.int(ldU32(a1p, 24) | 1)
-		stU32(a1p, 24, uint32(result))
+		si.State = 4
+		si.ID = 0
+		si.Flags |= 1
+		result = C.int(si.Flags)
 	}
 	return result
 }
@@ -43,9 +44,9 @@ func sub_4521F0() C.int {
 	result := C.int(C.dword_5d4594_1045432)
 	if C.dword_5d4594_1045432 != 0 {
 		head := memmap.PtrOff(0x5D4594, 840612)
-		if v1 := ldPtr(head, 0); v1 != head {
+		if v1 := *(*unsafe.Pointer)(head); v1 != head {
 			for {
-				v2 := ldPtr(v1, 0)
+				v2 := unsafe.Pointer((*soundInstance)(v1).Next)
 				sub_4523D0(v1)
 				result = sub_451FE0(C.int(uintptr(v1)))
 				v1 = v2
@@ -64,18 +65,18 @@ func sub_452120(a1 C.int) *C.int {
 	// sound a1 plus the one at 48 of its event) out of its list (sub_452190), and stops its sounds
 	// of the list (at 36, of the next one read before), back to the free list. Whether of a sound
 	// stopped (1 or 0, as a pointer), or none of no event.
-	p := intPtr(a1)
-	v3 := sub_4521A0(C.int(ldU32(p, 300) + ldU32(ldPtr(p, 36), 48)))
+	si := (*soundInstance)(intPtr(a1))
+	v3 := sub_4521A0(C.int(si.Priority + si.Event.Priority))
 	if v3 == nil {
 		return nil
 	}
 	sub_452190(C.int(uintptr(unsafe.Pointer(v3))))
 	var v1 C.int
 	head := memmap.PtrOff(0x5D4594, 840612)
-	if v4 := ldPtr(head, 0); v4 != head {
+	if v4 := *(*unsafe.Pointer)(head); v4 != head {
 		for {
-			v5 := ldPtr(v4, 0)
-			if ldPtr(v4, 36) == unsafe.Pointer(v3) {
+			v5 := unsafe.Pointer((*soundInstance)(v4).Next)
+			if (*soundInstance)(v4).Event == (*soundEvent)(unsafe.Pointer(v3)) {
 				sub_4523D0(v4)
 				sub_451FE0(C.int(uintptr(v4)))
 				v1 = 1
@@ -89,6 +90,10 @@ func sub_452120(a1 C.int) *C.int {
 	return (*C.int)(intPtr(v1))
 }
 
+func soundFromListNode(node unsafe.Pointer) *soundInstance {
+	return (*soundInstance)(unsafe.Add(node, -int(unsafe.Offsetof(soundInstance{}.List)))) //pointeraudit:ignore Native list links point inside the sound and carry no owner pointer.
+}
+
 //export sub_451BE0
 func sub_451BE0(a1 C.int) C.int {
 	// Puts the item (at 12) of the sound a1 in the list (at 88) of its event (at 36), before the
@@ -98,27 +103,27 @@ func sub_451BE0(a1 C.int) C.int {
 	// Then it counts it (at 52), and of a limit (at 56, of none for 0) of less (signed), it takes
 	// the last sound out of the list, stops it and uncounts it (of the count read again). The
 	// count, or the limit.
-	p := intPtr(a1)
-	v2 := ldPtr(p, 36)
-	si := (*soundInstance)(p)
+	si := (*soundInstance)(intPtr(a1))
 	ev := si.Event
-	v3 := ldU32(p, 188) >> 16
+	v3 := si.Timers.Timers[0].Current >> 16
 	list := unsafe.Pointer(&ev.List[0])
-	v4 := ldPtr(v2, 88)
+	links := (*[3]unsafe.Pointer)(list)
+	v4 := links[0]
 	if v4 != list {
 		for {
-			t := ldU32(v4, 176) >> 16
+			other := soundFromListNode(v4)
+			t := other.Timers.Timers[0].Current >> 16
 			v5 := int32(t - v3)
 			if v5 < 0 {
 				v5 = int32(v3 - t)
 			}
-			if uint32(v5) >= (ldU32(v2, 20)>>16)/10 {
+			if uint32(v5) >= (ev.Volume.Current>>16)/10 {
 				if t < v3 {
 					break
 				}
 			} else {
-				v6 := ldU32(v4, 16)
-				if ldU8(v2, 4)&0x10 != 0 {
+				v6 := other.State
+				if ev.Mode&0x10 != 0 {
 					if v6 != 0 {
 						break
 					}
@@ -126,7 +131,7 @@ func sub_451BE0(a1 C.int) C.int {
 					break
 				}
 			}
-			if v4 = ldPtr(v4, 0); v4 == list {
+			if v4 = *(*unsafe.Pointer)(v4); v4 == list {
 				break
 			}
 		}
@@ -134,15 +139,15 @@ func sub_451BE0(a1 C.int) C.int {
 	v7 := unsafe.Pointer(&si.List[0])
 	sub_425770(v7)
 	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(v4), (*C.nox_list_item_t)(v7))
-	result := C.int(ldU32(v2, 56))
-	v9 := C.int(ldU32(v2, 52)) + 1
-	stU32(v2, 52, uint32(v9))
+	result := C.int(ev.Field56)
+	ev.Active++
+	v9 := C.int(ev.Active)
 	if result != 0 && v9 > result {
-		v10 := unsafe.Add(ldPtr(v2, 92), -12) // intrusive list container-of soundInstance.List
-		nox_common_list_remove_425920(ldPtr(v2, 92))
-		sub_4523D0(v10)
-		result = C.int(ldU32(v2, 52) - 1)
-		stU32(v2, 52, uint32(result))
+		last := links[1]
+		nox_common_list_remove_425920(last)
+		sub_4523D0(unsafe.Pointer(soundFromListNode(last)))
+		ev.Active--
+		result = C.int(ev.Active)
 	}
 	return result
 }
@@ -153,11 +158,12 @@ func sub_452510(a3 C.int) {
 	// of 0, it starts the sound (sub_452580), else stops it; of 2, of its time (at 288) passed (of
 	// the ticks of 32 bits), to its next state (at 32), again; of 4, it stops the sound.
 	p := intPtr(a3)
+	si := (*soundInstance)(p)
 	if C.dword_587000_126996 == 0 {
-		stU32(p, 28, 4)
+		si.State = 4
 	}
 	for {
-		v1 := ldU32(p, 28)
+		v1 := si.State
 		if v1 == 0 {
 			break
 		}
@@ -167,10 +173,10 @@ func sub_452510(a3 C.int) {
 			}
 			return
 		}
-		if uint64(nox_platform_get_ticks()) <= (*soundInstance)(p).Ticks {
+		if uint64(nox_platform_get_ticks()) <= si.Ticks {
 			return
 		}
-		stU32(p, 28, ldU32(p, 32))
+		si.State = si.Field32
 	}
 	if C.sub_452580((*C.uint32_t)(p)) == 0 {
 		sub_4523D0(p)

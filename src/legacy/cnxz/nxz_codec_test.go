@@ -608,3 +608,10 @@ func TestFreeNil(t *testing.T) {
 	compressor{}.free()
 	decompressor{}.free()
 }
+
+func TestCopyMatchRejectsInvalidLengthSymbol(t *testing.T) {
+	var d decompressor
+	if d.copyMatch(int32(len(nxzTable1)), nil, nil, 0, nil, nil, 0, nil) {
+		t.Fatal("accepted a length symbol past the table")
+	}
+}

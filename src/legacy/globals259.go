@@ -170,10 +170,11 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 	for i := top; i >= 0; i-- {
 		act := &mud.AIStack[i]
 		e := unsafe.Pointer(act)
+		words := (*[1 << 12]uint32)(e)
 		if memmap.Uint32(0x587000, uintptr(230388+16*ldU32(e, 0))) != 0 {
 			for v5 := uint32(0); ; {
-				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4*ldU32(e, 0)))) == 1 && act.Args[2*v5] != 0 {
-					sub_509FF0(C.int(uintptr(unsafe.Pointer(&act.Args[2*v5]))))
+				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4*ldU32(e, 0)))) == 1 && words[1+2*v5] != 0 {
+					sub_509FF0(C.int(uintptr(unsafe.Pointer(&words[1+2*v5]))))
 				}
 				v5++
 				if int32(v5) >= memmap.Int32(0x587000, uintptr(230388+16*ldU32(e, 0))) {

@@ -101,10 +101,14 @@ func sub_460A10(a1, a2, a3 C.int, a4 C.char) C.int {
 	}
 	var v10 C.int
 	var v13 [256]C.char
+	if a2 <= 0 || a3 <= 0 {
+		return 1
+	}
 	rows := unsafe.Slice((*spellRow255)(intPtr(a1)), int(a2))
 	for rIdx := range rows {
-		for cIdx := 0; cIdx < int(a3); cIdx++ {
-			sl := &rows[rIdx].Slots[cIdx]
+		slots := unsafe.Slice(&rows[rIdx].Slots[0], int(a3))
+		for cIdx := range slots {
+			sl := &slots[cIdx]
 			if nox_crypt_IsReadOnly() == 1 {
 				rw255(unsafe.Pointer(&v10), 1)
 				rw255(unsafe.Pointer(&v13[0]), C.size_t(uint8(v10)))
@@ -148,6 +152,7 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 	// a byte (7); of the other kinds, its result is the kind; then of the word at 20 of a2 (of its
 	// result). a1 is not used.
 	p := intPtr(a2)
+	act := (*server.AIStackItem)(p)
 	var v11 [256]C.char
 	C.strcpy(&v11[0], sub_534650(C.int(ldU32(p, 0))))
 	// The size and the count (of their low bytes only).

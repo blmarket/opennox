@@ -164,8 +164,10 @@ func (d decompressor) copyMatch(sym int32, out unsafe.Pointer, oi *int32, oend i
 	if sym < 264 {
 		length = sym - 256
 	} else {
-		// nxz_table_1 is read out of its bounds for symbols of broken streams.
-		e := (*uint32Vec2)(unsafe.Add(unsafe.Pointer(&nxzTable1[0]), int(sym)*int(unsafe.Sizeof(uint32Vec2{}))))
+		if sym >= int32(len(nxzTable1)) {
+			return false
+		}
+		e := &nxzTable1[sym]
 		length = d.bits(int32(e.v1), in, si, iend) + int32(e.v2)
 	}
 	// The distance: its range (3 bits), then 8 bits and the rest of it.

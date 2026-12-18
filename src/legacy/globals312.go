@@ -92,9 +92,9 @@ static int g312_iswspace(wchar2_t c) {
 	return iswspace(c) ? 1 : 0;
 }
 static void g312_call_fn372(uint32_t win, int a2, int a3, int a4) {
-	void (*fn)(uint32_t, int, int, int) = *(void (**)(uint32_t, int, int, int))(win + 372);
-	if (fn) {
-		fn(win, a2, a3, a4);
+	nox_window* w = (nox_window*)(uintptr_t)win;
+	if (w->field_93) {
+		w->field_93(w, a2, a3, a4);
 	}
 }
 static int g312_fread(void* p, uint32_t n) {

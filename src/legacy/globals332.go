@@ -14,7 +14,8 @@ static inline void* g332_fn_538510(void) { return (void*)sub_538510; }
 static inline void* g332_fn_5386A0(void) { return (void*)sub_5386A0; }
 
 static inline void g332_call_damage(int target, uint32_t src, uint32_t weap, uint32_t dmg, uint32_t dtype) {
-	(*(void (**)(int, uint32_t, uint32_t, uint32_t, uint32_t))((uintptr_t)target + 716))(target, src, weap, dmg, dtype);
+	nox_object_t* obj = (nox_object_t*)(uintptr_t)target;
+	obj->func_damage(obj, (nox_object_t*)(uintptr_t)src, (int)weap, (int)dmg, (int)dtype);
 }
 */
 import "C"

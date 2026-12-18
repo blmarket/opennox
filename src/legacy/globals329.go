@@ -15,7 +15,8 @@ static inline void g329_units_in_circle_plasma(float2* pos, float r, int src) {
 }
 
 static inline void g329_call_damage(uint32_t target, uint32_t src, uint32_t a3, int dmg, int dtype) {
-	(*(void (**)(uint32_t, uint32_t, uint32_t, int, int))((uintptr_t)target + 716))(target, src, a3, dmg, dtype);
+	nox_object_t* obj = (nox_object_t*)(uintptr_t)target;
+	obj->func_damage(obj, (nox_object_t*)(uintptr_t)src, (int)a3, dmg, dtype);
 }
 */
 import "C"

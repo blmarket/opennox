@@ -33,7 +33,8 @@ static void g318_inform_msg(int pl, int code) {
 	nox_xxx_netInformTextMsg_4DA0F0(pl, 0, &code);
 }
 static void g318_call_dmg716(int a2, int a1, int dmg) {
-	(*(void (**)(int, int, int, int, int))(a2 + 716))(a2, a1, a1, dmg, 9);
+	nox_object_t* target = (nox_object_t*)(uintptr_t)a2;
+	target->func_damage(target, (nox_object_t*)(uintptr_t)a1, a1, dmg, 9);
 }
 */
 import "C"

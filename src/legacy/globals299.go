@@ -54,7 +54,8 @@ static int c299_call94(void* win, int msg, int a3, int a4) {
 	return nox_window_call_field_94_fnc((nox_window*)win, msg, a3, a4, "globals299.go", 0);
 }
 static void c299_call_draw_300(uint32_t dr, void* vp) {
-	(*(void (**)(void*, uint32_t))(uintptr_t)(dr + 300))(vp, dr);
+	void (*fn)(void*, uint32_t) = (void (*)(void*, uint32_t))((nox_drawable*)(uintptr_t)dr)->draw_func;
+	fn(vp, dr);
 }
 static void c299_set_vote_funcs(uint32_t w) {
 	nox_window_set_all_funcs((nox_window*)(uintptr_t)w, 0, sub_4C3410, 0);

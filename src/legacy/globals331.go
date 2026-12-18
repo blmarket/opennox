@@ -7,7 +7,8 @@ package legacy
 extern uint32_t dword_5d4594_2488620;
 
 static inline void g331_call_collide(int a1, int a2, float2* a3) {
-	(*(void (**)(int, int, float2*))((uintptr_t)a1 + 696))(a1, a2, a3);
+	void (*fn)(int, int, float2*) = (void (*)(int, int, float2*))((nox_object_t*)(uintptr_t)a1)->func_collide;
+	fn(a1, a2, a3);
 }
 */
 import "C"

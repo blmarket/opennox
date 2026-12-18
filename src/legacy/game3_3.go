@@ -5,9 +5,11 @@ package legacy
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of GAME3_3.c, ported to Go. They keep their C names and signatures, for the C code that
@@ -44,7 +46,7 @@ func stU32(p unsafe.Pointer, off int, v uint32) {
 
 //export nox_xxx_unitNeedSync_4E44F0
 func nox_xxx_unitNeedSync_4E44F0(a1 *C.nox_object_t) {
-	stU32(unsafe.Pointer(a1), 152, 0xFFFFFFFF)
+	AsObjectP(unsafe.Pointer(a1)).Field38 = 0xFFFFFFFF
 }
 
 //export sub_4E4500
@@ -95,30 +97,27 @@ func sub_4E4C80(item *C.nox_object_t) C.int {
 	if item == nil {
 		return 0
 	}
-	return C.int(ldU32(unsafe.Pointer(item), 0))
+	return C.int(uintptr(AsObjectP(unsafe.Pointer(item)).IDPtr))
 }
 
 //export sub_4E7700
 func sub_4E7700(a1 C.int) C.int {
-	p := intPtr(a1)
-	res := ldU32(p, 340)
-	for _, off := range []int{248, 120, 128, 132, 136, 148, 152} {
-		res ^= ldU32(p, off)
+	o := AsObjectP(intPtr(a1))
+	res := o.Buffs ^ o.Field62[0] ^ math.Float32bits(o.Mass) ^ o.Field32 ^ o.Field33 ^ o.Field34 ^ o.Field37 ^ o.Field38
+	res ^= uint32(int16(o.Direction1)) ^ uint32(int16(o.Direction2))
+	for _, v := range [...]float32{o.Field27, o.ZVal, o.Pos24.Y, o.Pos24.X, o.ForceVec.Y, o.ForceVec.X, o.VelVec.Y, o.VelVec.X, o.PrevPos.Y, o.PrevPos.X, o.NewPos.Y, o.NewPos.X, o.PosVec.Y, o.PosVec.X} {
+		res ^= math.Float32bits(v)
 	}
-	res ^= uint32(int16(ldU16(p, 124))) ^ uint32(int16(ldU16(p, 126)))
-	for _, off := range []int{108, 104, 100, 96, 92, 88, 84, 80, 76, 72, 68, 64, 60, 16, 20, 36, 40, 44, 56} {
-		res ^= ldU32(p, off)
-	}
-	res ^= uint32(ldU16(p, 4)) ^ uint32(ldU8(p, 52))
-	if v := ldPtr(p, 556); v != nil {
-		res ^= uint32(ldU16(v, 0)) ^ uint32(ldU16(v, 2)) ^ uint32(ldU16(v, 4))
+	res ^= uint32(o.ObjFlags) ^ o.Field5 ^ o.NetCode ^ o.Extent ^ uint32(o.ScriptIDVal) ^ uint32(o.TypeInd) ^ uint32(o.TeamVal.ID)
+	if h := o.HealthData; h != nil {
+		res ^= uint32(h.Cur) ^ uint32(h.Field2) ^ uint32(h.Max)
 	}
 	return C.int(res)
 }
 
 //export nox_xxx_inventoryGetFirst_4E7980
 func nox_xxx_inventoryGetFirst_4E7980(a1 C.int) C.int {
-	return C.int(ldU32(intPtr(a1), 504))
+	return C.int(uintptr(AsObjectP(intPtr(a1)).InvFirstItem.CObj()))
 }
 
 //export nox_xxx_inventoryGetNext_4E7990
@@ -126,7 +125,7 @@ func nox_xxx_inventoryGetNext_4E7990(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(a1), 496))
+	return C.int(uintptr(AsObjectP(intPtr(a1)).InvNextItem.CObj()))
 }
 
 //export sub_4E7BC0
@@ -134,7 +133,7 @@ func sub_4E7BC0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((ldU32(intPtr(a1), 8) >> 2) & 1)
+	return C.int((AsObjectP(intPtr(a1)).ObjClass >> 2) & 1)
 }
 
 //export nox_xxx_unitCountSlaves_4E7CF0
@@ -143,8 +142,8 @@ func nox_xxx_unitCountSlaves_4E7CF0(a1, a2, a3 C.int) C.int {
 		return 0
 	}
 	var n C.int
-	for i := ldPtr(intPtr(a1), 516); i != nil; i = ldPtr(i, 512) {
-		if uint32(a2)&ldU32(i, 8) != 0 && uint32(a3)&ldU32(i, 12) != 0 {
+	for i := AsObjectP(intPtr(a1)).Field129; i != nil; i = i.Field128 {
+		if uint32(a2)&uint32(i.ObjClass) != 0 && uint32(a3)&uint32(i.ObjSubClass) != 0 {
 			n++
 		}
 	}
@@ -157,8 +156,8 @@ func nox_xxx_inventoryCountObjects_4E7D30(a1, a2 C.int) C.int {
 		return 0
 	}
 	var n C.int
-	for i := ldPtr(intPtr(a1), 504); i != nil; i = ldPtr(i, 496) {
-		if a2 == 0 || C.int(ldU16(i, 4)) == a2 && ldU8(i, 16)&0x20 == 0 {
+	for i := AsObjectP(intPtr(a1)).InvFirstItem; i != nil; i = i.InvNextItem {
+		if a2 == 0 || C.int(i.TypeInd) == a2 && i.ObjFlags&0x20 == 0 {
 			n++
 		}
 	}
@@ -167,57 +166,40 @@ func nox_xxx_inventoryCountObjects_4E7D30(a1, a2 C.int) C.int {
 
 //export sub_4E7DE0
 func sub_4E7DE0(a1 C.int, item *C.nox_object_t) C.int {
-	p := intPtr(a1)
-	if p == nil || item == nil || ldU16(p, 4) != uint16(item.typ_ind) {
+	p := AsObjectP(intPtr(a1))
+	if p == nil || item == nil || p.TypeInd != uint16(item.typ_ind) {
 		return 0
 	}
-	flags := ldU32(p, 8)
-	if flags&0x13001000 != 0 {
-		d1, d2 := ldPtr(p, 692), item.init_data
-		for i := 0; i < 4; i++ {
-			if ldU32(d1, 4*i) != ldU32(d2, 4*i) {
-				return 0
-			}
-		}
+	if p.ObjClass&0x13001000 != 0 && *(*[4]uint32)(p.InitData) != *(*[4]uint32)(item.init_data) {
+		return 0
 	}
-	if flags&0x100 == 0 {
+	if p.ObjClass&0x100 == 0 {
 		return 1
 	}
-	u1, u2 := ldPtr(p, 736), item.use_data
-	if ldU32(p, 12)&3 == 2 {
-		// Equal strings.
-		for i := 0; ; i++ {
-			c := ldU8(u1, i)
-			if c != ldU8(u2, i) {
-				return 0
-			}
-			if c == 0 {
-				return 1
-			}
-		}
+	u1, u2 := p.UseData.Ptr, item.use_data
+	if p.ObjSubClass&3 == 2 {
+		return C.int(bool2int(cStrcmp((*C.char)(u1), (*C.char)(u2)) == 0))
 	}
-	return C.int(bool2int(ldU8(u1, 0) == ldU8(u2, 0)))
+	return C.int(bool2int(*(*byte)(u1) == *(*byte)(u2)))
 }
 
 //export nox_xxx_collidePentagram_4EAB20
 func nox_xxx_collidePentagram_4EAB20(a1 C.int) C.int {
-	stU32(ldPtr(intPtr(a1), 748), 4, 1)
+	(*[2]uint32)(AsObjectP(intPtr(a1)).UpdateData)[1] = 1
 	return a1
 }
 
 //export nox_xxx_collideSign_4EAB40
 func nox_xxx_collideSign_4EAB40(a1, a2 C.int) {
-	if a2 != 0 && ldU8(intPtr(a2), 8)&4 != 0 {
-		ccall.CallVoidInt2(ldPtr(intPtr(a1), 732), int(a2), int(a1))
+	if a2 != 0 && AsObjectP(intPtr(a2)).ObjClass&4 != 0 {
+		ccall.CallVoidInt2(AsObjectP(intPtr(a1)).Use.Ptr, int(a2), int(a1))
 	}
 }
 
-// observerSlave is the first object of the list from obj that is a player with the flag 0x80 at
-// 1440 of its update data.
-func observerSlave(obj unsafe.Pointer) C.int {
-	for ; obj != nil; obj = ldPtr(obj, 512) {
-		if ldU8(obj, 8)&2 != 0 && ldU8(ldPtr(obj, 748), 1440)&0x80 != 0 {
-			return C.int(uintptr(obj))
+func observerSlave(obj *server.Object) C.int {
+	for ; obj != nil; obj = obj.Field128 {
+		if obj.ObjClass&2 != 0 && (*server.MonsterUpdateData)(obj.UpdateData).StatusFlags&0x80 != 0 {
+			return C.int(uintptr(obj.CObj()))
 		}
 	}
 	return 0
@@ -228,15 +210,15 @@ func nox_xxx_playerObserverFindGoodSlave2_4EC3E0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return observerSlave(ldPtr(intPtr(a1), 516))
+	return observerSlave(AsObjectP(intPtr(a1)).Field129)
 }
 
 //export nox_xxx_playerObserverFindGoodSlave_4EC420
 func nox_xxx_playerObserverFindGoodSlave_4EC420(a1 C.int) C.int {
-	if a1 == 0 || ldU32(intPtr(a1), 508) == 0 {
+	if a1 == 0 || AsObjectP(intPtr(a1)).ObjOwner == nil {
 		return 0
 	}
-	return observerSlave(ldPtr(intPtr(a1), 512))
+	return observerSlave(AsObjectP(intPtr(a1)).Field128)
 }
 
 //export nox_xxx_unitRemoveChild_4EC470
@@ -244,68 +226,72 @@ func nox_xxx_unitRemoveChild_4EC470(a1 *C.nox_object_t) {
 	if a1 == nil {
 		return
 	}
-	p := unsafe.Pointer(a1)
-	for v := ldPtr(p, 516); v != nil; {
-		next := ldPtr(v, 512)
-		stU32(v, 508, 0)
-		stU32(v, 512, 0)
+	p := AsObjectP(unsafe.Pointer(a1))
+	for v := p.Field129; v != nil; {
+		next := v.Field128
+		v.ObjOwner = nil
+		v.Field128 = nil
 		v = next
 	}
-	stU32(p, 516, 0)
+	p.Field129 = nil
+}
+
+type legacyChain struct{ first, last *legacyLink }
+type legacyLink struct {
+	value      uint32
+	prev, next *legacyLink
 }
 
 //export sub_4ECDE0
 func sub_4ECDE0(a1 *C.uint32_t, a2 C.int) C.int {
-	l, p := unsafe.Pointer(a1), intPtr(a2)
-	stU32(p, 4, 0)
-	head := ldU32(l, 0)
-	stU32(p, 8, head)
-	if head != 0 {
-		stU32(intPtr(C.int(head)), 4, uint32(a2))
+	l, p := (*legacyChain)(unsafe.Pointer(a1)), (*legacyLink)(intPtr(a2))
+	p.prev = nil
+	p.next = l.first
+	if l.first != nil {
+		l.first.prev = p
 	} else {
-		stU32(l, 4, uint32(a2))
+		l.last = p
 	}
-	stU32(l, 0, uint32(a2))
+	l.first = p
 	return a2
 }
 
 //export sub_4ECE10
 func sub_4ECE10(a1 *C.uint32_t, a2 C.int) C.int {
-	l, p := unsafe.Pointer(a1), intPtr(a2)
-	if v := ldPtr(p, 8); v != nil {
-		stU32(v, 4, ldU32(p, 4))
+	l, p := (*legacyChain)(unsafe.Pointer(a1)), (*legacyLink)(intPtr(a2))
+	if p.next != nil {
+		p.next.prev = p.prev
 	} else {
-		stU32(l, 4, ldU32(p, 4))
+		l.last = p.prev
 	}
-	if v := ldPtr(p, 4); v != nil {
-		stU32(v, 8, ldU32(p, 8))
+	if p.prev != nil {
+		p.prev.next = p.next
 		return a2
 	}
-	res := ldU32(p, 8)
-	stU32(l, 0, res)
-	return C.int(res)
+	l.first = p.next
+	return C.int(uintptr(unsafe.Pointer(p.next)))
 }
 
 //export nox_xxx_unitDropCheckSome_4EDCD0
 func nox_xxx_unitDropCheckSome_4EDCD0(a1, a2 C.int) C.int {
-	v := ldU32(intPtr(a2), 16)
-	return C.int(bool2int(v&0x20 != 0 || ldU8(intPtr(a1), 8)&6 == 0 || v&0x10000000 == 0))
+	v := AsObjectP(intPtr(a2)).ObjFlags
+	return C.int(bool2int(v&0x20 != 0 || AsObjectP(intPtr(a1)).ObjClass&6 == 0 || v&0x10000000 == 0))
 }
 
 //export nox_xxx_playerHP_4EE730
 func nox_xxx_playerHP_4EE730(a1 C.int) {
-	p := intPtr(a1)
-	if p == nil || ldU8(p, 8)&4 == 0 {
+	p := AsObjectP(intPtr(a1))
+	if p == nil || p.ObjClass&4 == 0 || p.HealthData == nil {
 		return
 	}
-	ud := ldPtr(p, 748)
-	if ldPtr(p, 556) == nil {
-		return
+	// The native HP history spans words 3 through the low half of word 19.
+	history := (*struct {
+		prefix [12]byte
+		hp     [33]uint16
+	})(p.UpdateData)
+	for i := range history.hp {
+		history.hp[i] = p.HealthData.Cur
 	}
-	for i := 0; i < 32; i++ {
-		stU16(ud, 12+2*i, ldU16(ldPtr(p, 556), 0))
-	}
-	stU16(ud, 76, ldU16(ldPtr(p, 556), 0))
 }
 
 //export nox_xxx_unitGetHP_4EE780
@@ -313,7 +299,7 @@ func nox_xxx_unitGetHP_4EE780(item *C.nox_object_t) C.short {
 	if item == nil || item.health_data == nil {
 		return 0
 	}
-	return C.short(ldU16(item.health_data, 0))
+	return C.short(AsObjectP(unsafe.Pointer(item)).HealthData.Cur)
 }
 
 //export nox_xxx_unitGetMaxHP_4EE7A0
@@ -321,11 +307,11 @@ func nox_xxx_unitGetMaxHP_4EE7A0(a1 C.int) C.short {
 	if a1 == 0 {
 		return 0
 	}
-	h := ldPtr(intPtr(a1), 556)
+	h := AsObjectP(intPtr(a1)).HealthData
 	if h == nil {
 		return 0
 	}
-	return C.short(ldU16(h, 4))
+	return C.short(h.Max)
 }
 
 //export nox_xxx_unitSetMaxHP_4EE7C0
@@ -333,11 +319,11 @@ func nox_xxx_unitSetMaxHP_4EE7C0(a1 C.int, a2 C.short) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	h := ldPtr(intPtr(a1), 556)
+	h := AsObjectP(intPtr(a1)).HealthData
 	if h != nil {
-		stU16(h, 4, uint16(a2))
+		h.Max = uint16(a2)
 	}
-	return C.int(uintptr(h))
+	return C.int(uintptr(unsafe.Pointer(h)))
 }
 
 //export nox_xxx_unitGetOldMana_4EEC80
@@ -345,9 +331,9 @@ func nox_xxx_unitGetOldMana_4EEC80(unit C.int) C.short {
 	if unit == 0 {
 		return 0
 	}
-	flags := ldU32(intPtr(unit), 8)
+	flags := AsObjectP(intPtr(unit)).ObjClass
 	if flags&4 != 0 { // is player
-		return C.short(ldU16(ldPtr(intPtr(unit), 748), 4))
+		return C.short(AsObjectP(intPtr(unit)).UpdateDataPlayer().ManaCur)
 	}
 	if flags&2 != 0 { // owned monster
 		return 1000
@@ -357,36 +343,33 @@ func nox_xxx_unitGetOldMana_4EEC80(unit C.int) C.short {
 
 //export nox_xxx_playerGetMaxMana_4EECB0
 func nox_xxx_playerGetMaxMana_4EECB0(unit C.int) C.short {
-	if unit == 0 || ldU8(intPtr(unit), 8)&4 == 0 { // is player
+	if unit == 0 || AsObjectP(intPtr(unit)).ObjClass&4 == 0 { // is player
 		return 0
 	}
-	return C.short(ldU16(ldPtr(intPtr(unit), 748), 8))
+	return C.short(AsObjectP(intPtr(unit)).UpdateDataPlayer().ManaMax)
 }
 
 //export nox_xxx_playerSetMaxMana_4EECD0
 func nox_xxx_playerSetMaxMana_4EECD0(unit C.int, amount C.short) C.int {
-	if unit == 0 || ldU8(intPtr(unit), 8)&4 == 0 { // is player
+	if unit == 0 || AsObjectP(intPtr(unit)).ObjClass&4 == 0 { // is player
 		return unit
 	}
-	ud := ldPtr(intPtr(unit), 748)
-	stU16(ud, 8, uint16(amount))
-	return C.int(uintptr(ud))
+	ud := AsObjectP(intPtr(unit)).UpdateDataPlayer()
+	ud.ManaMax = uint16(amount)
+	return C.int(uintptr(unsafe.Pointer(ud)))
 }
 
 //export nox_xxx_unitSparkInit_4F0390
 func nox_xxx_unitSparkInit_4F0390(a1 C.int) *C.uint32_t {
-	ud := ldPtr(intPtr(a1), 748)
-	stU32(ud, 4, 32)
-	stU32(ud, 0, 32)
-	return (*C.uint32_t)(ud)
+	ud := (*[2]C.uint32_t)(AsObjectP(intPtr(a1)).UpdateData)
+	ud[1], ud[0] = 32, 32
+	return &ud[0]
 }
 
 //export nox_xxx_unitBoulderInit_4F0420
 func nox_xxx_unitBoulderInit_4F0420(a1 *C.uint32_t) *C.uint32_t {
-	p := unsafe.Pointer(a1)
-	v := ldU32(p, 60)
-	stU32(p, 156, ldU32(p, 56))
-	stU32(p, 160, v)
+	p := AsObjectP(unsafe.Pointer(a1))
+	p.Pos39 = p.PosVec
 	return a1
 }
 

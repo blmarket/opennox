@@ -4,16 +4,22 @@ package legacy
 #include "client__draw__staticdraw.h"
 */
 import "C"
-import "unsafe"
+import (
+	"image"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
+)
 
 // Functions of GAME2_1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
 //export sub_4622E0
 func sub_4622E0(a1 C.int) C.int {
-	p := intPtr(a1)
-	v1 := ldU32(p, 112)
-	b := ldU8(p, 116)
+	p := (*client.Drawable)(intPtr(a1))
+	v1, b := p.ObjClass, p.ObjSubClass
 	if v1&0x1000000 != 0 && b&2 != 0 {
 		return 0
 	}
@@ -22,7 +28,7 @@ func sub_4622E0(a1 C.int) C.int {
 			return 1
 		}
 		switch {
-		case ldU32(p, 116)&0x144 != 0:
+		case b&0x144 != 0:
 			return 2
 		case b&0x90 != 0:
 			return 3
@@ -73,12 +79,7 @@ func sub_46AE10(a1, a2 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	p := intPtr(a1)
-	if a2 != 0 {
-		stU32(p, 36, ldU32(p, 36)|2)
-	} else {
-		stU32(p, 36, ldU32(p, 36)&0xFFFFFFFD)
-	}
+	(*gui.Window)(intPtr(a1)).DrawData().Field0Set(2, a2 != 0)
 	return a1
 }
 
@@ -87,33 +88,35 @@ func nox_xxx_wndSetOffsetMB_46AE40(a1, a2, a3 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	stU32(intPtr(a1), 96, uint32(a2))
-	stU32(intPtr(a1), 100, uint32(a3))
+	(*gui.Window)(intPtr(a1)).DrawData().ImgPtVal = image.Pt(int(a2), int(a3))
 	return a1
-}
-
-// wndSetField sets the field at off of the window, or returns -2 for no window.
-func wndSetField(a1 C.int, off int, a2 C.int) C.int {
-	if a1 == 0 {
-		return -2
-	}
-	stU32(intPtr(a1), off, uint32(a2))
-	return 0
 }
 
 //export nox_xxx_wndSetIcon_46AE60
 func nox_xxx_wndSetIcon_46AE60(a1, a2 C.int) C.int {
-	return wndSetField(a1, 60, a2)
+	if a1 == 0 {
+		return -2
+	}
+	(*gui.Window)(intPtr(a1)).DrawData().BgImageHnd = noxrender.ImageHandle(intPtr(a2))
+	return 0
 }
 
 //export nox_xxx_wndSetIconLit_46AEA0
 func nox_xxx_wndSetIconLit_46AEA0(a1, a2 C.int) C.int {
-	return wndSetField(a1, 76, a2)
+	if a1 == 0 {
+		return -2
+	}
+	(*gui.Window)(intPtr(a1)).DrawData().HlImageHnd = noxrender.ImageHandle(intPtr(a2))
+	return 0
 }
 
 //export sub_46AEC0
 func sub_46AEC0(a1, a2 C.int) C.int {
-	return wndSetField(a1, 92, a2)
+	if a1 == 0 {
+		return -2
+	}
+	(*gui.Window)(intPtr(a1)).DrawData().SelImageHnd = noxrender.ImageHandle(intPtr(a2))
+	return 0
 }
 
 //export sub_46AF40
@@ -121,24 +124,23 @@ func sub_46AF40(a1 unsafe.Pointer) unsafe.Pointer {
 	if a1 == nil {
 		return nil
 	}
-	return ldPtr(a1, 236)
+	return (*gui.Window)(a1).DrawData().FontPtr
 }
 
 //export sub_46B630
 func sub_46B630(a1 *C.nox_window, a2, a3 C.int) *C.nox_window {
 	// The deepest visible window under the point.
-	res := unsafe.Pointer(a1)
+	res := (*gui.Window)(unsafe.Pointer(a1))
 	for res != nil {
-		var found unsafe.Pointer
-		for i := ldPtr(res, 400); i != nil; i = ldPtr(i, 388) {
-			x, y := ldU32(i, 16), ldU32(i, 20)
-			for v := ldPtr(i, 396); v != nil; v = ldPtr(v, 396) {
-				x += ldU32(v, 16)
-				y += ldU32(v, 20)
+		var found *gui.Window
+		for i := res.Field100Ptr; i != nil; i = i.Prev() {
+			pos := i.Off
+			for v := i.Parent(); v != nil; v = v.Parent() {
+				pos = pos.Add(v.Off)
 			}
 			// The ends are compared unsigned, as in C (int + uint32_t).
-			if a2 >= C.int(x) && uint32(a2) <= x+ldU32(i, 8) && a3 >= C.int(y) && uint32(a3) <= y+ldU32(i, 12) &&
-				ldU8(i, 4)&0x10 == 0 {
+			end := pos.Add(i.SizeVal)
+			if int(a2) >= pos.X && uint32(a2) <= uint32(end.X) && int(a3) >= pos.Y && uint32(a3) <= uint32(end.Y) && i.Flags&gui.StatusHidden == 0 {
 				found = i
 				break
 			}
@@ -148,14 +150,14 @@ func sub_46B630(a1 *C.nox_window, a2, a3 C.int) *C.nox_window {
 		}
 		res = found
 	}
-	return (*C.nox_window)(res)
+	return (*C.nox_window)(unsafe.Pointer(res))
 }
 
 //export nox_xxx_wnd_46C2A0
 func nox_xxx_wnd_46C2A0(a1 *C.nox_window) C.int {
 	// Whether the window or one of its parents is hidden.
-	for p := unsafe.Pointer(a1); p != nil; p = ldPtr(p, 396) {
-		if ldU8(p, 4)&0x10 != 0 {
+	for p := (*gui.Window)(unsafe.Pointer(a1)); p != nil; p = p.Parent() {
+		if p.Flags&gui.StatusHidden != 0 {
 			return 1
 		}
 	}
@@ -194,24 +196,24 @@ func isStaticDraw(fnc unsafe.Pointer) bool {
 
 //export nox_xxx_sprite_4756E0_drawable
 func nox_xxx_sprite_4756E0_drawable(dr *C.nox_drawable) C.int {
-	p := unsafe.Pointer(dr)
-	draw := ldPtr(p, 300)
+	p := (*client.Drawable)(unsafe.Pointer(dr))
+	draw := p.DrawFuncPtr
 	if draw == nil {
 		return 0
 	}
-	v3, v4 := ldU32(p, 120), ldU32(p, 112)
+	v3, v4 := p.ObjFlags, p.ObjClass
 	return C.int(bool2int(v3&0x1000 == 0 && v3&1 != 0 && isStaticDraw(draw) && v4&0x80800000 == 0 &&
 		(v3&0x48 != 0 || v4&0x400000 != 0) && v3&0x800 == 0))
 }
 
 //export nox_xxx_sprite_475740_drawable
 func nox_xxx_sprite_475740_drawable(dr *C.nox_drawable) C.int {
-	p := unsafe.Pointer(dr)
-	draw := ldPtr(p, 300)
+	p := (*client.Drawable)(unsafe.Pointer(dr))
+	draw := p.DrawFuncPtr
 	if draw == nil {
 		return 0
 	}
-	v3, v4 := ldU32(p, 120), ldU32(p, 112)
+	v3, v4 := p.ObjFlags, p.ObjClass
 	if v3&0x1000 != 0 || v3&1 == 0 {
 		return 0
 	}
@@ -223,20 +225,20 @@ func nox_xxx_sprite_475740_drawable(dr *C.nox_drawable) C.int {
 
 //export nox_xxx_sprite_4757A0_drawable
 func nox_xxx_sprite_4757A0_drawable(dr *C.nox_drawable) C.int {
-	p := unsafe.Pointer(dr)
-	if ldU32(p, 300) == 0 {
+	p := (*client.Drawable)(unsafe.Pointer(dr))
+	if p.DrawFuncPtr == nil {
 		return 0
 	}
-	v := ldU32(p, 120)
+	v := p.ObjFlags
 	return C.int(bool2int(v&0x1000 == 0 && v&0x4000 != 0 && v&0x40 != 0))
 }
 
 //export sub_4757D0_drawable
 func sub_4757D0_drawable(dr *C.nox_drawable) C.int {
-	p := unsafe.Pointer(dr)
-	if ldU32(p, 300) == 0 {
+	p := (*client.Drawable)(unsafe.Pointer(dr))
+	if p.DrawFuncPtr == nil {
 		return 0
 	}
-	v := ldU32(p, 120)
-	return C.int(bool2int(v&1 == 0 && (ldU32(p, 112)&0x2000 == 0 || v&0x1000000 != 0) && v&0x1000 == 0))
+	v := p.ObjFlags
+	return C.int(bool2int(v&1 == 0 && (p.ObjClass&0x2000 == 0 || v&0x1000000 != 0) && v&0x1000 == 0))
 }

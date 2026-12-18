@@ -578,7 +578,7 @@ func nox_server_mapRWMapIntro_505080() C.int {
 			C.nox_xxx_cryptSeekCur_40E0A0(C.int(v17))
 			return 1
 		}
-		var v14 uintptr
+		var v14 []byte
 		if v1 {
 			v0 = C.nox_fs_create(&v19[0])
 			if v0 == nil {
@@ -590,15 +590,14 @@ func nox_server_mapRWMapIntro_505080() C.int {
 			if v13 == nil {
 				return 0
 			}
-			v14 = uintptr(v13)
+			v14 = unsafe.Slice((*byte)(v13), v17)
 		}
 		for i := int32(0); i < int32(v17); i++ {
 			C.g319_fread((*C.uchar)(unsafe.Pointer(&v16)), 1)
 			if v1 {
 				C.nox_fs_fwrite(v0, unsafe.Pointer(&v16), 1)
 			} else {
-				*(*uint8)(unsafe.Pointer(v14)) = uint8(v16)
-				v14++
+				v14[i] = uint8(v16)
 			}
 		}
 		if v0 != nil {

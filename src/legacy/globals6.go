@@ -235,7 +235,7 @@ func sub_5259E0() C.int { return C.int(C.dword_5d4594_2487576) }
 //export sub_526AA0
 func sub_526AA0(a1 C.int) *C.nox_mapgen_prefabName_t {
 	// Legacy ABI permits signed/negative indices (e.g. -1) relative to the base pointer.
-	return (*C.nox_mapgen_prefabName_t)(unsafe.Add(intPtr(C.int(C.dword_5d4594_2487672)), int(unsafe.Sizeof(C.nox_mapgen_prefabName_t{}))*int(a1)))
+	return (*C.nox_mapgen_prefabName_t)(unsafe.Add(intPtr(C.int(C.dword_5d4594_2487672)), int(unsafe.Sizeof(C.nox_mapgen_prefabName_t{}))*int(a1))) //pointeraudit:ignore ABI permits negative indexes relative to an interior pointer.
 }
 
 //export sub_526C40

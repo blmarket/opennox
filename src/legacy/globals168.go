@@ -44,7 +44,7 @@ func sub_4521A0(a1 C.int) *C.int {
 		for v3 := 0; v3 < 10; v3++ {
 			list := &soundRanks()[v1][v3]
 			if v5 := nox_common_list_getFirstSafe_425890(list); v5 != nil {
-				return (*C.int)(unsafe.Add(unsafe.Pointer(v5), -112))
+				return (*C.int)(unsafe.Add(unsafe.Pointer(v5), -112)) //pointeraudit:ignore Intrusive list returns only the embedded node, without its enclosing block.
 			}
 		}
 	}

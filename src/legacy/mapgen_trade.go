@@ -167,8 +167,8 @@ func sub_521720(a1 *C.nox_mapgen_room_t) *C.nox_mapgen_room_t {
 func sub_5218B0(a1 *C.nox_mapgen_room_t, a2 C.int) C.int {
 	// Whether one of the links a2 of the room is a room (of the kind 1).
 	n := int(a1.links_cnt[a2])
-	for k := 0; k < n; k++ {
-		if r := a1.links[a2][k]; r != nil && r.kind == 1 {
+	for _, r := range unsafe.Slice(&a1.links[a2][0], n) {
+		if r != nil && r.kind == 1 {
 			return 1
 		}
 	}

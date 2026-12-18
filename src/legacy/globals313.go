@@ -58,9 +58,9 @@ static int g313_wnd_call94(int w, int a2, int a3, int a4) {
 	return nox_window_call_field_94(w, a2, a3, a4);
 }
 static void g313_call_fn372(uint32_t win, int a2, int a3, int a4) {
-	void (*fn)(uint32_t, int, int, int) = *(void (**)(uint32_t, int, int, int))(win + 372);
-	if (fn) {
-		fn(win, a2, a3, a4);
+	nox_window* w = (nox_window*)(uintptr_t)win;
+	if (w->field_93) {
+		w->field_93(w, a2, a3, a4);
 	}
 }
 static int g313_fread(void* p, uint32_t n) {

@@ -76,7 +76,8 @@ static int c301_is_4E0380(uint32_t fn) {
 	return (void*)(uintptr_t)fn == (void*)sub_4E0380;
 }
 static void c301_call_draw_300(uint32_t dr, void* vp) {
-	(*(void (**)(void*, uint32_t))(uintptr_t)(dr + 300))(vp, dr);
+	void (*fn)(void*, uint32_t) = (void (*)(void*, uint32_t))((nox_drawable*)(uintptr_t)dr)->draw_func;
+	fn(vp, dr);
 }
 static void c301_setup_inv_windows() {
 	nox_window_set_all_funcs(dword_5d4594_1062452, 0, nox_xxx_movEax1Sub_4661C0, 0);
@@ -85,14 +86,14 @@ static void c301_setup_inv_windows() {
 	nox_window* w456 = nox_window_new(dword_5d4594_1062452, 40, 0, 0, 563, 224, sub_466220);
 	dword_5d4594_1062456 = (uint32_t)(uintptr_t)w456;
 	nox_window_set_all_funcs(w456, sub_464BD0, nox_xxx_inventoryDrawAllMB_463430, sub_466620);
-	*(uint32_t*)((uint8_t*)w456 + 44) |= 0x100u;
+	w456->draw_data.style |= 0x100;
 	nox_window* w472 = nox_window_new(dword_5d4594_1062452, 40, 0, 0, 1, 1, 0);
 	*getMemU32Ptr(0x5D4594, 1062472) = (uint32_t)(uintptr_t)w472;
 	nox_window_set_all_funcs(w472, sub_464BD0, nox_xxx_movEax1Sub_4661C0, 0);
 	nox_window* w468 = nox_window_new(w456, 40, 173, 174, 50, 50, 0);
 	dword_5d4594_1062468 = (uint32_t)(uintptr_t)w468;
 	nox_window_set_all_funcs(w468, sub_464770, sub_4625D0, sub_4661D0);
-	*(uint32_t*)((uint8_t*)w468 + 44) |= 0x100u;
+	w468->draw_data.style |= 0x100;
 }
 static void c301_setup_unk5_funcs() {
 	nox_window_set_all_funcs(nox_win_unk5, nox_xxx_inventoryWndProc_464BB0, nox_xxx_inventoryDrawProc_466580, 0);

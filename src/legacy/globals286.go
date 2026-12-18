@@ -60,7 +60,8 @@ extern uint32_t dword_5d4594_1049504;
 extern void* nox_xxx_aClosewoodengat_587000_133480;
 
 static void nox_go_call_dr300_286(void* vp, uint32_t dr) {
-	(*(void (**)(void*, uint32_t))(uintptr_t)(dr + 300))(vp, dr);
+	void (*fn)(void*, uint32_t) = (void (*)(void*, uint32_t))((nox_drawable*)(uintptr_t)dr)->draw_func;
+	fn(vp, dr);
 }
 static void nox_go_qsort_450960_286(void* base, size_t n) {
 	qsort(base, n, 0x10u, (int (*)(const void*, const void*))sub_450960);
