@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"sort"
 	"strings"
 	"sync"
@@ -111,8 +112,11 @@ func globBytes(s string) string {
 	return s
 }
 
-func globComponent(part string) (*regexp.Regexp, error) {
+func globComponent(part string, foldCase bool) (*regexp.Regexp, error) {
 	var b strings.Builder
+	if foldCase {
+		b.WriteString("(?i)")
+	}
 	b.WriteString("(?s)^")
 	for len(part) > 0 {
 		switch part[0] {
@@ -168,7 +172,7 @@ func globNoEscape(pattern string) []string {
 			paths = next
 			continue
 		}
-		re, err := globComponent(part)
+		re, err := globComponent(part, runtime.GOOS == "windows")
 		if err != nil {
 			return nil
 		}

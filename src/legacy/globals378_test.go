@@ -140,3 +140,21 @@ func TestFindFile378LiteralDirectory(t *testing.T) {
 		require.Equal(t, []any{suffix, uint32(0x10)}, got[:2])
 	}
 }
+
+func TestMapRuleName(t *testing.T) {
+	for file, want := range map[string]string{"Custom.Mode.rul": "Custom.Mode", "ARENA.rul": "", "User.RUL": "", ".rul": ""} {
+		var fd WIN32_FIND_DATAA
+		fillFindData(filepath.Join(t.TempDir(), file), &fd)
+		require.Equal(t, want, mapRuleName(&fd, "arena"), file)
+	}
+}
+
+func TestGlobPlayerExtension(t *testing.T) {
+	for _, windows := range []bool{false, true} {
+		re, err := globComponent("*.plr", windows)
+		require.NoError(t, err)
+		require.Equal(t, windows, re.MatchString("Hero.PLR"))
+		require.True(t, re.MatchString("Hero.plr"))
+		require.False(t, re.MatchString("Hero.plr.bak"))
+	}
+}

@@ -314,11 +314,23 @@ func sub_4CEBA0(a1 C.int, a2 *C.char) C.int {
 	return C.int(C.dword_5d4594_1523024)
 }
 
+func mapRuleName(fd *WIN32_FIND_DATAA, mapName string) string {
+	name := alloc.GoStringS(fd.cFileName[:])
+	if len(name) < 4 || !strings.EqualFold(name[len(name)-4:], ".rul") {
+		return ""
+	}
+	name = name[:len(name)-4]
+	if strings.EqualFold(mapName, name) || strings.EqualFold("user", name) {
+		return ""
+	}
+	return name
+}
+
 //export sub_4CED40
 func sub_4CED40(a1 *C.char) unsafe.Pointer {
 	var findData WIN32_FIND_DATAA
 	var fileName [64]C.char
-	var v5 [100]C.wchar2_t
+	var v5 [100]uint16
 	C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16399, 0, 0)
 	fmtStr, freeFmt := alloc.CString("maps\\%s\\*.rul")
 	g308_sprintf_1(&fileName[0], (*C.char)(unsafe.Pointer(fmtStr)), a1)
@@ -329,11 +341,8 @@ func sub_4CED40(a1 *C.char) unsafe.Pointer {
 	}
 	a1Go := alloc.GoString((*byte)(unsafe.Pointer(a1)))
 	for {
-		altLen := alloc.StrLenS(findData.cAlternateFileName[:])
-		findData.cFileName[altLen+256] = 0
-		altGo := alloc.GoString((*byte)(unsafe.Pointer(&findData.cAlternateFileName[0])))
-		if !strings.EqualFold(a1Go, altGo) && !strings.EqualFold("user", altGo) {
-			g308_swprintf_S(&v5[0], (*C.char)(unsafe.Pointer(&findData.cAlternateFileName[0])))
+		if name := mapRuleName(&findData, a1Go); name != "" {
+			alloc.StrCopyZero16(v5[:], name)
 			C.g308_wnd_call94(C.int(C.dword_5d4594_1523028), 16397, C.int(uintptr(unsafe.Pointer(&v5[0]))), -1)
 		}
 		if FindNextFileA(v2, &findData) == 0 {
