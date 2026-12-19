@@ -83,7 +83,7 @@ func (c *thingCursor) u8() byte {
 }
 
 func (c *thingCursor) skip(n int) {
-	c.p = unsafe.Add(c.p, n)
+	c.p = unsafe.Add(c.p, n) //pointeraudit:ignore The thing.bin cursor accepts signed skips and has no length field.
 }
 
 func (c *thingCursor) i32() int32 {

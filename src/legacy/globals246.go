@@ -51,12 +51,12 @@ func sub_4CB1A0(a1 *C.uint32_t, a2 C.int) C.int {
 	// 100, unsigned), for a width not 0; of the flag and the rectangles of the drawing data saved
 	// before and restored after.
 	p := unsafe.Pointer(a1)
-	img := ldU32(intPtr(a2), 24)
+	img := (*[7]uint32)(intPtr(a2))[6]
 	var x, y C.uint
 	nox_client_wndGetPosition_46AA60((*C.nox_window)(p), &x, &y)
 	nox_xxx_wndDraw_49F7F0()
-	w := int32(ldU32(p, 8) * ldU32(p, 32) / 100)
-	nox_client_copyRect_49F6F0(C.int(x), C.int(y), C.int(w), C.int(ldU32(p, 12)))
+	w := int32((*[9]uint32)(p)[2] * (*[9]uint32)(p)[8] / 100)
+	nox_client_copyRect_49F6F0(C.int(x), C.int(y), C.int(w), C.int((*[9]uint32)(p)[3]))
 	if img != 0 && w > 0 {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(img))), int(int32(x)), int(int32(y)))
 	}
@@ -66,7 +66,7 @@ func sub_4CB1A0(a1 *C.uint32_t, a2 C.int) C.int {
 
 // flagAt is the low byte of the flags (at 4) of the window v.
 func flagAt(v C.uint32_t) uint8 {
-	return ldU8(intPtr(C.int(v)), 4)
+	return (*[5]uint8)(intPtr(C.int(v)))[4]
 }
 
 //export sub_4CEED0
@@ -81,12 +81,12 @@ func sub_4CEED0(a1, a2 C.int) C.int {
 	win := intPtr(a1)
 	var x, y C.uint
 	nox_client_wndGetPosition_46AA60((*C.nox_window)(win), &x, &y)
-	if int8(ldU8(win, 4)) >= 0 {
-		if ldU32(intPtr(a2), 20) != 0x80000000 {
-			nox_client_drawRectFilledOpaque_49CE30(int(int32(x)), int(int32(y)), int(int32(ldU32(win, 8))), int(int32(ldU32(win, 12))))
+	if int8(uint8(AsWindowP(win).Flags)) >= 0 {
+		if (*[6]uint32)(intPtr(a2))[5] != 0x80000000 {
+			nox_client_drawRectFilledOpaque_49CE30(int(int32(x)), int(int32(y)), int(int32(uint32(AsWindowP(win).SizeVal.X))), int(int32(uint32(AsWindowP(win).SizeVal.Y))))
 		}
 	} else {
-		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(ldPtr(intPtr(a2), 24)), int(int32(x)), int(int32(y)))
+		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)((*[7]unsafe.Pointer)(intPtr(a2))[6]), int(int32(x)), int(int32(y)))
 	}
 	v2 := int32(callField94(winAt(C.dword_5d4594_1523028), 16404, 0, 0))
 	v3 := flagAt(C.dword_5d4594_1523040)
@@ -113,8 +113,8 @@ func sub_4CEED0(a1, a2 C.int) C.int {
 	}
 	v4 := intPtr(C.int(callField94(winAt(C.dword_5d4594_1523032), 16413, 0, 0)))
 	v5 := unsafe.Pointer(nox_xxx_wndGetFocus_46B4F0())
-	if v5 != nil && ldU32(v5, 0) == 10171 {
-		if v4 != nil && ldU16(v4, 0) != 0 {
+	if v5 != nil && *(*uint32)(v5) == 10171 {
+		if v4 != nil && *(*uint16)(v4) != 0 {
 			if flagAt(C.dword_5d4594_1523036)&8 == 0 {
 				nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523036), 1)
 				return 1

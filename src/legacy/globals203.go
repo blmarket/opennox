@@ -21,7 +21,13 @@ func nox_cmd_set_sysop(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
 	if tokCnt != 3 {
 		return 0
 	}
-	nox_xxx_sysopSetPass_40A610((*wchar2_t)(ldPtr(unsafe.Pointer(tokens), 4*int(tokInd))))
+	var token *wchar2_t
+	if tokInd < 0 {
+		token = *(**wchar2_t)(unsafe.Add(unsafe.Pointer(tokens), int(tokInd)*int(unsafe.Sizeof(*tokens)))) //pointeraudit:ignore Native console passes an interior token pointer and accepts negative indices.
+	} else {
+		token = unsafe.Slice(tokens, int(tokInd)+1)[tokInd]
+	}
+	nox_xxx_sysopSetPass_40A610(token)
 	s := nox_strman_loadString_40F1D0(internCStr("sysoppasswordset"), nil, internCStr("C:\\NoxPost\\src\\Client\\System\\parsecmd.c"), 1352)
 	consolePrintf203(C.NOX_CONSOLE_RED, s)
 	return 1

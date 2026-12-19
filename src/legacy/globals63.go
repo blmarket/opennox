@@ -54,7 +54,7 @@ func sub_4D1250(a1 C.int) *C.int {
 	// Removes (and frees) the item of the player a1 of the list at 1548492, if any.
 	l := (*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1548492))
 	for it := nox_common_list_getFirstSafe_425890(l); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
-		if C.int(ldU8(ldPtr(unsafe.Pointer(it), 12), 2064)) == a1 {
+		if C.int(AsPlayerP((*[4]unsafe.Pointer)(unsafe.Pointer(it))[3]).PlayerInd) == a1 {
 			nox_common_list_remove_425920(unsafe.Pointer(it))
 			C.free(unsafe.Pointer(it))
 			return (*C.int)(unsafe.Pointer(it))
@@ -69,7 +69,7 @@ func nox_xxx_mapFindCrown_4CFC30() {
 	id := typeID(1523076, C.nox_go_str_crown_4CFC30())
 	for o := nox_server_getFirstObject_4DA790(); o != nil; {
 		next := nox_server_getNextObject_4DA7A0(o)
-		if uint32(ldU16(unsafe.Pointer(o), 4)) == id {
+		if uint32((*[3]uint16)(unsafe.Pointer(o))[2]) == id {
 			nox_xxx_delayedDeleteObject_4E5CC0(o)
 			sub_4EC6A0(C.int(uintptr(unsafe.Pointer(o))))
 		}
@@ -83,11 +83,11 @@ func nox_xxx_netReportDestroyObject_5289D0(a1p *nox_object_t) {
 	// it of their friends (for units).
 	p := unsafe.Pointer(a1p)
 	for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
-		ind := C.int(ldU8(unsafe.Pointer(pi), 2064))
-		if uint32(1)<<(uint32(ind)&31)&ldU32(p, 148) != 0 {
-			netSend(ind, pkt([]byte{ldU8(p, 20)>>6 | 0x31}, unitCode(p)), 1, false)
+		ind := C.int(AsPlayerP(unsafe.Pointer(pi)).PlayerInd)
+		if uint32(1)<<(uint32(ind)&31)&(*[38]uint32)(p)[37] != 0 {
+			netSend(ind, pkt([]byte{(*[21]uint8)(p)[20]>>6 | 0x31}, unitCode(p)), 1, false)
 		}
-		if ldU8(p, 8)&6 != 0 {
+		if (*[9]uint8)(p)[8]&6 != 0 {
 			nox_xxx_netFriendAddRemove_4D97A0(ind, (*C.uint32_t)(p), 0)
 		}
 	}

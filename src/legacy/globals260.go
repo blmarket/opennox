@@ -157,12 +157,12 @@ func sub_57B190(a1, a2 C.ushort) C.int {
 //export nox_xxx_itemDestroyed_4E1650
 func nox_xxx_itemDestroyed_4E1650(a1 C.int, a2 *C.uint32_t, a3, a4 C.ushort) C.int {
 	p := unsafe.Pointer(a2)
-	res := C.int(ldU32(p, 556))
+	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
 	if res != 0 {
 		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
 			return nox_xxx_itemReportHealth_4D87A0(a1, (*nox_object_t)(p))
 		}
-		maxHP := C.ushort(ldU16(ldPtr(p, 556), 4))
+		maxHP := C.ushort(AsObjectP(p).HealthData.Max)
 		v5 := sub_57B190(a3, maxHP)
 		res = sub_57B190(a4, maxHP)
 		if v5 != res {

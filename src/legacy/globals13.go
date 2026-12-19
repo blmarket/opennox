@@ -57,7 +57,7 @@ func sub_520F80() {
 	// Frees the rows (of dword_5d4594_2487540) of the mapgen grid, and the grid.
 	grid := intPtr(C.int(C.dword_5d4594_2487532))
 	for i := 0; i < int(int32(C.dword_5d4594_2487540)); i++ {
-		C.free(ldPtr(grid, 4*i))
+		C.free(unsafe.Slice((*unsafe.Pointer)(grid), int32(C.dword_5d4594_2487540))[i])
 	}
 	C.free(grid)
 }

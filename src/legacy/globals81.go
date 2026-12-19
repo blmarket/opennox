@@ -18,8 +18,8 @@ import (
 
 // draggedItem is the dragged item (at 1049848) if it is of the net code a1 (at 128), or nil.
 func draggedItem(a1 C.int) unsafe.Pointer {
-	p := ldPtr(memmap.PtrOff(0x5D4594, 1049848), 0)
-	if p == nil || C.int(ldU32(p, 128)) != a1 {
+	p := *(*unsafe.Pointer)(memmap.PtrOff(0x5D4594, 1049848))
+	if p == nil || C.int((*[33]uint32)(p)[32]) != a1 {
 		return nil
 	}
 	return p
@@ -30,14 +30,14 @@ func foundCell(a1 C.int) unsafe.Pointer {
 	if sub_461EF0(a1) == nil {
 		return nil
 	}
-	return ldPtr(memmap.PtrOff(0x5D4594, 1049788), 0)
+	return *(*unsafe.Pointer)(memmap.PtrOff(0x5D4594, 1049788))
 }
 
 //export sub_4676D0
 func sub_4676D0(a1 C.int) C.int {
 	// The drawable of the item a1, or the dragged item of it, or 0.
 	if cell := foundCell(a1); cell != nil {
-		return C.int(ldU32(cell, 0))
+		return C.int(*(*uint32)(cell))
 	}
 	return C.int(uintptr(draggedItem(a1)))
 }
@@ -46,7 +46,7 @@ func sub_4676D0(a1 C.int) C.int {
 func sub_467700(a1 C.int) C.int {
 	// The count (at 140) of the cell of the item a1, or 1 for the dragged item of it, or 0.
 	if cell := foundCell(a1); cell != nil {
-		return C.int(ldU8(cell, 140))
+		return C.int((*[141]uint8)(cell)[140])
 	}
 	if draggedItem(a1) != nil {
 		return 1
@@ -59,14 +59,14 @@ func sub_4675E0(a1 C.int, a2, a3 C.short) C.short {
 	// Sets the position (at 292) of the drawable of the item a1, or of the dragged item of it. Its
 	// result is the low word of the drawable, or else of the dragged item, or a3.
 	if cell := foundCell(a1); cell != nil {
-		d := ldPtr(cell, 0)
-		stU16(d, 292, uint16(a2))
-		stU16(d, 294, uint16(a3))
+		d := *(*unsafe.Pointer)(cell)
+		(*[148]uint16)(d)[146] = uint16(a2)
+		(*[148]uint16)(d)[147] = uint16(a3)
 		return C.short(uintptr(d))
 	}
 	if d := draggedItem(a1); d != nil {
-		stU16(d, 292, uint16(a2))
-		stU16(d, 294, uint16(a3))
+		(*[148]uint16)(d)[146] = uint16(a2)
+		(*[148]uint16)(d)[147] = uint16(a3)
 		return a3
 	}
 	return C.short(memmap.Uint16(0x5D4594, 1049848))
@@ -83,10 +83,10 @@ func sub_467930(a1, a2, a3 C.int) *C.char {
 	if cell == nil {
 		return nil
 	}
-	d := ldPtr(cell, 0)
-	stU16(d, 448, uint16(a2))
-	stU16(d, 450, uint16(a3))
-	if ldU32(cell, 132) == 1 {
+	d := *(*unsafe.Pointer)(cell)
+	(*[226]uint16)(d)[224] = uint16(a2)
+	(*[226]uint16)(d)[225] = uint16(a3)
+	if (*[34]uint32)(cell)[33] == 1 {
 		return (*C.char)(intPtr(sub_470D90(a2, a3)))
 	}
 	return (*C.char)(cell)
@@ -96,7 +96,7 @@ func sub_467930(a1, a2, a3 C.int) *C.char {
 func sub_41DA10(a1 C.int) C.int {
 	// Clears the data (of 46 bytes, if any) of the entry a1 (of 16 bytes, at 58132), and its flag.
 	off := uintptr(58132 + 16*int(a1))
-	if p := ldPtr(memmap.PtrOff(0x587000, off), 0); p != nil {
+	if p := *(*unsafe.Pointer)(memmap.PtrOff(0x587000, off)); p != nil {
 		clear(unsafe.Slice((*byte)(p), 46))
 		*memmap.PtrUint32(0x587000, off+4) = 0
 	}
@@ -124,7 +124,7 @@ func sub_42C770(this *C.nox_packet_field_t) C.int {
 	this.data_type = 0
 	this.size = 0
 	// (As words: the stores of Go pointers see the old values, of the string over them.)
-	stU32(unsafe.Pointer(this), 8, 0)
-	stU32(unsafe.Pointer(this), 12, 0)
+	(*[4]uint32)(unsafe.Pointer(this))[2] = 0
+	(*[4]uint32)(unsafe.Pointer(this))[3] = 0
 	return 0
 }

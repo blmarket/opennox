@@ -17,9 +17,9 @@ import (
 func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	// The duration callback passes its pointer in the bits of the float argument.
 	p := u32Ptr(math.Float32bits(float32(raw)))
-	caster := C.int(ldU32(p, 16))
+	caster := C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16))))
 	unit := intPtr(caster)
-	trap := ldU32(p, 20) != 0
+	trap := asDurSpell(p).Flag20 != 0
 	if caster == 0 && !trap || nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(unit), 8) != 0 {
 		return 1
 	}
@@ -34,28 +34,28 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 		}
 		return 1
 	}
-	if ldU8(unit, 8)&4 != 0 && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= uint16(nox_xxx_playerGetMaxMana_4EECB0(caster)) {
+	if uint8(AsObjectP(unit).ObjClass)&4 != 0 && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= uint16(nox_xxx_playerGetMaxMana_4EECB0(caster)) {
 		return 1
 	}
-	if ldU8(unit, 8)&2 != 0 && sub_4FEA70(caster, (*C.float2)(start)) != 0 {
+	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70(caster, (*C.float2)(start)) != 0 {
 		return 1
 	}
-	if sub_4E6BD0(caster) != 0 || math.Abs(float64(ldF32(start, 0)-ldF32(unit, 56))) >= 5 || math.Abs(float64(ldF32(start, 4)-ldF32(unit, 60))) >= 5 {
+	if sub_4E6BD0(caster) != 0 || math.Abs(float64(*(*float32)(start)-AsObjectP(unit).PosVec.X)) >= 5 || math.Abs(float64((*[2]float32)(start)[1]-AsObjectP(unit).PosVec.Y)) >= 5 {
 		return 1
 	}
 	target := sub_52E610((*C.int)(unsafe.Pointer(&AsObjectP(unit).PosVec)), caster)
-	stU32(p, 48, uint32(target))
-	previous := ldPtr(p, 36)
+	(*[13]uint32)(p)[12] = uint32(target)
+	previous := unsafe.Pointer(uintptr(asDurSpell(p).Field36))
 	if target == 0 {
 		if previous != nil {
 			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(previous))
 		}
 		return 1
 	}
-	rate := GetServer().S().Balance.FloatInd("ManaDrainCoeff", int(ldU32(p, 8))-1)
-	total := float32(rate + float64(ldF32(p, 72)))
+	rate := GetServer().S().Balance.FloatInd("ManaDrainCoeff", int(asDurSpell(p).Level)-1)
+	total := float32(rate + float64((*[19]float32)(p)[18]))
 	amount := nox_float2int(C.float(total))
-	stF32(p, 72, total-float32(amount))
+	(*[19]float32)(p)[18] = total - float32(amount)
 	if intPtr(target) != previous {
 		if previous != nil {
 			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(previous))
@@ -66,39 +66,39 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 		nox_xxx_aud_501960(230, (*nox_object_t)(unit), 0, 0)
 		nox_xxx_aud_501960(229, (*nox_object_t)(intPtr(target)), 0, 0)
 	}
-	stU32(p, 36, ldU32(p, 48))
+	asDurSpell(p).Field36 = uint32(uintptr(unsafe.Pointer(asDurSpell(p).Target48)))
 	return 0
 }
 
 //export sub_52E450
 func sub_52E450(caster, target, amount C.int) C.int {
 	src, dst := intPtr(caster), intPtr(target)
-	player := ldU8(src, 8)&4 != 0
-	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= ldU16(ldPtr(src, 748), 8) {
+	player := uint8(AsObjectP(src).ObjClass)&4 != 0
+	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= (*[5]uint16)(AsObjectP(src).UpdateData)[4] {
 		return 0
 	}
 	quest := bool(nox_common_gameFlags_check_40A5C0(4096))
-	class := ldU32(dst, 8)
-	data := ldPtr(dst, 748)
+	class := uint32(AsObjectP(dst).ObjClass)
+	data := AsObjectP(dst).UpdateData
 	switch {
-	case class&0x400000 != 0 && ldU8(dst, 12)&0x18 != 0:
+	case class&0x400000 != 0 && uint8(AsObjectP(dst).ObjSubClass)&0x18 != 0:
 		if nox_xxx_servObjectHasTeam_419130(target+48) != 0 && nox_xxx_servCompareTeams_419150(target+48, caster+48) == 0 {
 			return 0
 		}
-		available := C.int(ldI32(data, 0))
+		available := C.int(*(*int32)(data))
 		amount = min(amount, available)
 		if !quest {
-			stU32(data, 0, uint32(available-amount))
+			*(*uint32)(data) = uint32(available - amount)
 			if amount != 0 {
 				nox_xxx_unitNeedSync_4E44F0((*nox_object_t)(dst))
 			}
 		}
 	case class&2 != 0:
-		if ldU8(data, 1440)&0x20 != 0 {
+		if uint8(asMonsterUpdate(data).StatusFlags)&0x20 != 0 {
 			amount = 1
 		}
 	case class&4 != 0:
-		amount = min(amount, C.int(ldU16(data, 4)))
+		amount = min(amount, C.int((*[3]uint16)(data)[2]))
 		nox_xxx_playerManaSub_4EEBF0(target, amount)
 	}
 	if amount <= 0 {
@@ -106,7 +106,7 @@ func sub_52E450(caster, target, amount C.int) C.int {
 	}
 	if quest && player {
 		mult := &GetServer().S().Players.Mult
-		switch ldU8(unitPlayerInfo(src), 2251) {
+		switch uint8(AsPlayerP(unitPlayerInfo(src)).PlayerClass()) {
 		case 0:
 			amount = nox_float2int(C.float(float64(amount) * float64(mult.Warrior.Mana)))
 		case 1:
@@ -122,18 +122,18 @@ func sub_52E450(caster, target, amount C.int) C.int {
 //export sub_52E660
 func sub_52E660(candidate, caster C.int) {
 	p := intPtr(candidate)
-	if candidate == caster || sub_52E7C0(candidate) == 0 || ldU32(p, 16)&0x8020 != 0 {
+	if candidate == caster || sub_52E7C0(candidate) == 0 || uint32(AsObjectP(p).ObjFlags)&0x8020 != 0 {
 		return
 	}
 	obj, src := (*nox_object_t)(p), (*nox_object_t)(intPtr(caster))
-	class := ldU32(p, 8)
+	class := uint32(AsObjectP(p).ObjClass)
 	weight := 1.0
 	if class&2 != 0 {
-		if caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || ldU8(ldPtr(p, 748), 1440)&0x20 == 0 {
+		if caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || uint8(asMonsterUpdate(AsObjectP(p).UpdateData).StatusFlags)&0x20 == 0 {
 			return
 		}
-	} else if class&0x400000 == 0 || ldU8(p, 12)&0x18 == 0 {
-		if class&4 == 0 || caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || nox_xxx_unitsHaveSameTeam_4EC520(obj, src) != 0 || ldU8(unitPlayerInfo(p), 3680)&1 != 0 {
+	} else if class&0x400000 == 0 || uint8(AsObjectP(p).ObjSubClass)&0x18 == 0 {
+		if class&4 == 0 || caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || nox_xxx_unitsHaveSameTeam_4EC520(obj, src) != 0 || uint8(AsPlayerP(unitPlayerInfo(p)).Field3680)&1 != 0 {
 			return
 		}
 		// Players compete at half their squared distance to the caster.

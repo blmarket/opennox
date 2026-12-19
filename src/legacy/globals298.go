@@ -78,6 +78,7 @@ static void c298_call_item_cb(uint32_t fn, int2* p, uint32_t a2, uint32_t a3, ui
 */
 import "C"
 import (
+	"encoding/binary"
 	"math"
 	"unsafe"
 
@@ -87,14 +88,14 @@ import (
 
 type streamNode298 struct {
 	_       [12]byte
-	Field3  uint32 // 12
-	Field4  uint32 // 16
-	Field5  uint32 // 20
-	Field6  [5]uint32 // 24..40
+	Field3  uint32         // 12
+	Field4  uint32         // 16
+	Field5  uint32         // 20
+	Field6  [5]uint32      // 24..40
 	Field11 unsafe.Pointer // 44
-	_       uint32 // 48
+	_       uint32         // 48
 	Field13 unsafe.Pointer // 52
-	Field14 uint32 // 56
+	Field14 uint32         // 56
 }
 
 type streamBuf298 struct {
@@ -154,12 +155,8 @@ func sub_4BA670(a1, a2, a3, a4, a5 C.int) {
 			if v19 > 0 {
 				off := uintptr(1313872 + 28*(v19+30*v17))
 				for v19 > 0 {
-					v20 := memmap.PtrOff(0x5D4594, off)
-					stU32(v20, 6*4, ldU32(v20, -4))
-					stU32(v20, 7*4, ldU32(v20, 0))
-					stU32(v20, 8*4, ldU32(v20, 4))
-					stU32(v20, 9*4, ldU32(v20, 8))
-					stU32(v20, 5*4, ldU32(v20, -8))
+					pair := memmap.PtrT[[2][7]uint32](0x5D4594, off-8)
+					copy(pair[1][:5], pair[0][:5])
 					off -= 28
 					v19--
 				}
@@ -201,7 +198,7 @@ func sub_4BD470(a1 *C.nox_audio_sample_cache_t, a2 C.int) *C.uint32_t {
 	n5.Field3 = 0
 	C.sub_487C30((*C.uint32_t)(unsafe.Pointer(&n5.Field6[0])))
 	n5.Field11 = unsafe.Pointer(&n5.Field14)
-	v6 := ldI32(unsafe.Pointer(a1.field_0), 71*4)
+	v6 := (*[72]int32)(unsafe.Pointer(a1.field_0))[71]
 	v10 := v6
 	if v6 == 0 {
 		C.sub_486AA0((*C.uint32_t)(unsafe.Pointer(a1.field_0)), C.int(n5.Field4), (*C.uint32_t)(unsafe.Pointer(&n5.Field14)))
@@ -267,11 +264,11 @@ func sub_4BDC70(a1 *C.int) C.int {
 	w := (*C.nox_window)(u32Ptr(uint32(C.dword_5d4594_1316708)))
 	if bool(C.nox_common_gameFlags_check_40A5C0(1)) {
 		v1 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 10167))
-		stU32(v1, 9*4, ldU32(v1, 9*4)|4)
+		(*[10]uint32)(v1)[9] = (*[10]uint32)(v1)[9] | 4
 		C.dword_5d4594_1316704 = 0
 	} else {
 		v2 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 10164))
-		stU32(v2, 9*4, ldU32(v2, 9*4)|4)
+		(*[10]uint32)(v2)[9] = (*[10]uint32)(v2)[9] | 4
 		v3 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10167)
 		C.nox_xxx_wnd_46ABB0(v3, 0)
 		C.dword_5d4594_1316704 = 1
@@ -310,7 +307,7 @@ func nox_xxx_windowAdvancedServProc_4BDDB0(a1 C.int, a2 C.int, a3 *C.int, a4 C.i
 	case 10148:
 		v5 := (*server.Settings2)(unsafe.Pointer(C.sub_4165B0()))
 		C.memcpy(unsafe.Pointer(&v5.Field24), unsafe.Pointer(C.sub_453F90()), 0x14)
-		*(*uint32)(unsafe.Pointer(&v5.Field44[0])) = ldU32(unsafe.Pointer(C.sub_453600()), 0)
+		*(*uint32)(unsafe.Pointer(&v5.Field44[0])) = *(*uint32)(unsafe.Pointer(C.sub_453600()))
 		v5.Field48 = uint32(C.sub_453610())
 		C.sub_4BDF30()
 		return 1
@@ -343,7 +340,7 @@ func sub_4BDFD0() C.int {
 	if C.nox_xxx_guiFontHeightMB_43F320(nil) > 10 {
 		v1 = 2
 	}
-	namePtr := (*C.char)(ldPtr(memmap.PtrOff(0x587000, uintptr(180048+4*v1)), 0))
+	namePtr := (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, uintptr(180048+4*v1))))
 	v3 := C.c298_new_wnd_4BE330(namePtr)
 	C.dword_5d4594_1316972 = v3
 	w := (*C.nox_window)(u32Ptr(uint32(v3)))
@@ -367,38 +364,38 @@ func sub_4BE120(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	w := (*C.nox_window)(u32Ptr(uint32(C.dword_5d4594_1316972)))
 	v1 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 2102))
-	if ldU32(p1, 58) != 0 {
-		stU32(v1, 9*4, ldU32(v1, 9*4)|4)
+	if binary.LittleEndian.Uint32((*[62]byte)(p1)[58:]) != 0 {
+		(*[10]uint32)(v1)[9] = (*[10]uint32)(v1)[9] | 4
 	} else {
-		stU32(v1, 9*4, ldU32(v1, 9*4)&0xFFFFFFFB)
+		(*[10]uint32)(v1)[9] = (*[10]uint32)(v1)[9] & 0xFFFFFFFB
 	}
 	v4 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 2103))
-	if ldU32(p1, 62) != 0 {
-		stU32(v4, 9*4, ldU32(v4, 9*4)|4)
+	if binary.LittleEndian.Uint32((*[66]byte)(p1)[62:]) != 0 {
+		(*[10]uint32)(v4)[9] = (*[10]uint32)(v4)[9] | 4
 	} else {
-		stU32(v4, 9*4, ldU32(v4, 9*4)&0xFFFFFFFB)
+		(*[10]uint32)(v4)[9] = (*[10]uint32)(v4)[9] & 0xFFFFFFFB
 	}
 	v7 := C.nox_xxx_wndGetChildByID_46B0C0(w, 2110)
 	var v16 [16]C.wchar2_t
-	c298_swprintf_d(&v16[0], C.int(ldU32(p1, 70)))
+	c298_swprintf_d(&v16[0], C.int(binary.LittleEndian.Uint32((*[74]byte)(p1)[70:])))
 	C.c298_call94(unsafe.Pointer(v7), 16414, C.int(uintptr(unsafe.Pointer(&v16[0]))), -1)
-	switch ldU32(p1, 66) {
+	switch binary.LittleEndian.Uint32((*[70]byte)(p1)[66:]) {
 	case 0:
 		C.nox_xxx_wnd_46ABB0(C.nox_xxx_wndGetChildByID_46B0C0(w, 2110), 0)
 		v10 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 2106))
-		stU32(v10, 9*4, ldU32(v10, 9*4)|4)
+		(*[10]uint32)(v10)[9] = (*[10]uint32)(v10)[9] | 4
 	case 1:
 		C.nox_xxx_wnd_46ABB0(C.nox_xxx_wndGetChildByID_46B0C0(w, 2110), 0)
 		v10 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 2107))
-		stU32(v10, 9*4, ldU32(v10, 9*4)|4)
+		(*[10]uint32)(v10)[9] = (*[10]uint32)(v10)[9] | 4
 	case 2:
 		C.nox_xxx_wnd_46ABB0(C.nox_xxx_wndGetChildByID_46B0C0(w, 2110), 0)
 		v10 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 2108))
-		stU32(v10, 9*4, ldU32(v10, 9*4)|4)
+		(*[10]uint32)(v10)[9] = (*[10]uint32)(v10)[9] | 4
 	case 3:
 		C.nox_xxx_wnd_46ABB0(C.nox_xxx_wndGetChildByID_46B0C0(w, 2110), 1)
 		v10 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 2109))
-		stU32(v10, 9*4, ldU32(v10, 9*4)|4)
+		(*[10]uint32)(v10)[9] = (*[10]uint32)(v10)[9] | 4
 	}
 	return 0
 }
@@ -418,7 +415,7 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 					v22 = 0
 				}
 				if C.nox_xxx_wndGetID_46B0A0((*C.nox_window)(unsafe.Pointer(a3))) == 2110 {
-					stU32(v20, 70, uint32(v22))
+					binary.LittleEndian.PutUint32((*[74]byte)(v20)[70:], uint32(v22))
 					return 1
 				}
 			}
@@ -443,7 +440,7 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 					v8 = 0
 				}
 				if a4 == 2110 {
-					stU32(v5, 70, uint32(v8))
+					binary.LittleEndian.PutUint32((*[74]byte)(v5)[70:], uint32(v8))
 					return 1
 				}
 			}
@@ -456,10 +453,10 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 	switch v9 {
 	case 2102:
 		v10 := unsafe.Pointer(C.sub_416640())
-		stU32(v10, 58, ldU32(v10, 58)^1)
+		binary.LittleEndian.PutUint32((*[62]byte)(v10)[58:], binary.LittleEndian.Uint32((*[62]byte)(v10)[58:])^1)
 	case 2103:
 		v11 := unsafe.Pointer(C.sub_416640())
-		stU32(v11, 62, ldU32(v11, 62)^1)
+		binary.LittleEndian.PutUint32((*[66]byte)(v11)[62:], binary.LittleEndian.Uint32((*[66]byte)(v11)[62:])^1)
 	case 2106, 2107, 2108, 2109:
 		v12 := unsafe.Pointer(C.sub_416640())
 		v13 := C.nox_xxx_wndGetChildByID_46B0C0(w, 2110)
@@ -468,7 +465,7 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 			en = 1
 		}
 		C.nox_xxx_wnd_46ABB0(v13, en)
-		stU32(v12, 66, uint32(v9-2106))
+		binary.LittleEndian.PutUint32((*[70]byte)(v12)[66:], uint32(v9-2106))
 		C.sub_40A6A0(1)
 	case 2130:
 		C.sub_4BE610()
@@ -640,22 +637,22 @@ func sub_4BEDE0(a1, a2, a3, a4 *C.int2, a5 C.int, a6 C.float, a7 C.int, a8 C.int
 //export sub_4BF7E0
 func sub_4BF7E0(a1 *C.uint32_t) C.short {
 	p1 := unsafe.Pointer(a1)
-	v1 := ldI32(p1, 4) + 15
-	v2 := ldI32(p1, 0) + 11
+	v1 := (*[2]int32)(p1)[1] + 15
+	v2 := *(*int32)(p1) + 11
 	v13 := v1
 	C.nox_client_drawSetColor_434460(C.int(C.nox_color_black_2650656))
 	C.nox_client_drawRectFilledOpaque_49CE30(C.int(v2), C.int(v1), 200, 200)
 	v3 := int32(memmap.Uint16(0x852978, 8))
 	if memmap.Uint32(0x852978, 8) != 0 && C.dword_8531A0_2576 != 0 {
 		v4 := u32Ptr(uint32(C.dword_8531A0_2576))
-		C.nox_draw_setMaterial_4341D0(1, C.int(ldU32(v4, 2296)))
-		C.nox_draw_setMaterial_4341D0(2, C.int(ldU32(v4, 2304)))
-		C.nox_draw_setMaterial_4341D0(3, C.int(ldU32(v4, 2312)))
-		C.nox_draw_setMaterial_4341D0(4, C.int(ldU32(v4, 2308)))
-		C.nox_draw_setMaterial_4341D0(5, C.int(ldU32(v4, 2300)))
-		C.nox_draw_setMaterial_4341D0(6, C.int(ldU32(v4, 2292)))
-		cls := uintptr(ldU8(v4, 2252))
-		if ldU32(v4, 2292) == ldU32(v4, 2296) {
+		C.nox_draw_setMaterial_4341D0(1, C.int((*[579]uint32)(v4)[574]))
+		C.nox_draw_setMaterial_4341D0(2, C.int((*[579]uint32)(v4)[576]))
+		C.nox_draw_setMaterial_4341D0(3, C.int((*[579]uint32)(v4)[578]))
+		C.nox_draw_setMaterial_4341D0(4, C.int((*[579]uint32)(v4)[577]))
+		C.nox_draw_setMaterial_4341D0(5, C.int((*[579]uint32)(v4)[575]))
+		C.nox_draw_setMaterial_4341D0(6, C.int((*[579]uint32)(v4)[573]))
+		cls := uintptr((*[2253]uint8)(v4)[2252])
+		if (*[579]uint32)(v4)[573] == (*[579]uint32)(v4)[574] {
 			C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x973A20, 24+4*cls))), C.int(v2), C.int(v1))
 		} else {
 			C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x973A20, 16+4*cls))), C.int(v2), C.int(v1))
@@ -663,25 +660,25 @@ func sub_4BF7E0(a1 *C.uint32_t) C.short {
 		v14 := memmap.PtrOff(0x973A20, 32+104*cls)
 		for v5 := uint32(0); v5 < 26; v5++ {
 			bit := uint32(1) << v5
-			if ldU32(v4, 0)&bit != 0 && bit&0x3000000 == 0 {
+			if *(*uint32)(v4)&bit != 0 && bit&0x3000000 == 0 {
 				v6 := C.sub_415CD0(C.int(bit))
 				C.sub_4BF9F0(C.int(bit), v6, C.int(v2), C.int(v13), C.int(uintptr(v14)), C.int(v5), 0)
 			}
 		}
-		if ldU8(v4, 0)&2 != 0 {
+		if *(*uint8)(v4)&2 != 0 {
 			v7 := C.sub_415CD0(2)
 			C.sub_4BF9F0(2, v7, C.int(v2), C.int(v13), C.int(uintptr(v14)), 0, 1)
 		}
 		for v8 := uint32(0); v8 < 26; v8++ {
 			bit := uint32(1) << v8
-			if ldU32(v4, 0)&bit != 0 && bit&0x3000000 != 0 {
+			if *(*uint32)(v4)&bit != 0 && bit&0x3000000 != 0 {
 				v9 := C.sub_415CD0(C.int(bit))
 				C.sub_4BF9F0(C.int(bit), v9, C.int(v2), C.int(v13), C.int(uintptr(v14)), C.int(v8), 0)
 			}
 		}
 		v15 := memmap.PtrOff(0x973A20, 256+108*cls)
 		for v10 := uint32(0); v10 < 27; v10++ {
-			v3 = ldI32(v4, 4)
+			v3 = (*[2]int32)(v4)[1]
 			bit := uint32(1) << v10
 			if uint32(v3)&bit != 0 {
 				v11 := C.sub_415840(C.int(bit))
@@ -863,7 +860,7 @@ func nox_gui_itemAmountDialog_4C0430(title *C.wchar2_t, x, y, a4, a5 C.int, a6 u
 	C.sub_46AEE0(C.int(uintptr(unsafe.Pointer(v10))), C.int(uintptr(unsafe.Pointer(title))))
 	item := unsafe.Pointer(C.nox_new_drawable_for_thing(a5))
 	C.nox_gui_itemAmount_item_1319256 = item
-	stU32(item, 120, ldU32(item, 120)|0x40000000)
+	(*[31]uint32)(item)[30] = (*[31]uint32)(item)[30] | 0x40000000
 	if a6 != nil {
 		C.memcpy(unsafe.Pointer(&asDrawable((*nox_drawable)(item)).Union), a6, 0x14)
 	}

@@ -25,6 +25,7 @@ extern uint32_t dword_5d4594_1049864;
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -50,7 +51,7 @@ func sub_478080(a1 C.int) C.int {
 		return 0
 	}
 	if v := sub_4780A0(a1); v != nil {
-		return C.int(ldU32(unsafe.Pointer(v), 0))
+		return C.int(*(*uint32)(unsafe.Pointer(v)))
 	}
 	return 0
 }
@@ -136,12 +137,12 @@ func sub_4875B0(a1 *C.int) *C.int {
 //export sub_4876A0
 func sub_4876A0(a1 **C.uint32_t) unsafe.Pointer {
 	d := C.dword_587000_155144
-	stU32(d, 24, ldU32(d, 24)+1)
+	(*[7]uint32)(d)[6] = (*[7]uint32)(d)[6] + 1
 	nox_common_list_remove_425920(unsafe.Pointer(a1))
-	res := ldU32(d, 24) - 1
-	stU32(d, 24, res)
+	res := (*[7]uint32)(d)[6] - 1
+	(*[7]uint32)(d)[6] = res
 	if int32(res) < 0 {
-		stU32(d, 24, 0)
+		(*[7]uint32)(d)[6] = 0
 		return d
 	}
 	return intPtr(C.int(res))
@@ -220,7 +221,7 @@ func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 			_    [12]byte
 			Name [1]byte
 		})(p).Name[0]
-		if cstrEq(unsafe.Pointer(a1), unsafe.Pointer(name)) && int32(a2) == int32(ldU16(p, 109)) {
+		if cstrEq(unsafe.Pointer(a1), unsafe.Pointer(name)) && int32(a2) == int32(binary.LittleEndian.Uint16((*[111]byte)(p)[109:])) {
 			return 0
 		}
 	}
@@ -230,7 +231,7 @@ func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 //export sub_4A0490
 func sub_4A0490(a1 C.int) *C.int {
 	for s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
-		if C.int(ldU32(unsafe.Pointer(s), 36)) == a1 {
+		if C.int((*[10]uint32)(unsafe.Pointer(s))[9]) == a1 {
 			return (*C.int)(unsafe.Pointer(s))
 		}
 	}

@@ -36,12 +36,12 @@ func sub_476D70(a1 *C.uint32_t, a2 *C.int, a3 C.uint) C.short {
 	n := int(a3 >> 2)
 	var v6 uint32
 	for i := 0; i < n; i++ {
-		v6 = ldU32(src, 4*i)
-		stU32(dst, 4*i, v6)
+		v6 = unsafe.Slice((*uint32)(src), n)[i]
+		unsafe.Slice((*uint32)(dst), n)[i] = v6
 	}
 	if a3&3 != 0 {
-		w := ldU16(src, 4*n)
-		stU16(dst, 4*n, w)
+		w := unsafe.Slice((*uint16)(src), int(2*n)+1)[2*n]
+		unsafe.Slice((*uint16)(dst), int(2*n)+1)[2*n] = w
 		v6 = v6&0xFFFF0000 | uint32(w)
 	}
 	return C.short(int16(v6))
@@ -74,14 +74,14 @@ func sub_57B450(a1p *nox_drawable) C.int {
 	}
 	p := unsafe.Pointer(a1p)
 	pi := C.dword_8531A0_2576
-	if p == nil || memmap.Uint32(0x852978, 8) == 0 || pi == 0 || ldU32(p, 108) == v1 && ldU8(intPtr(C.int(pi)), 2251) != 1 {
+	if p == nil || memmap.Uint32(0x852978, 8) == 0 || pi == 0 || AsDrawableP(p).TypeIDVal == v1 && uint8(AsPlayerP(intPtr(C.int(pi))).PlayerClass()) != 1 {
 		return 0
 	}
 	if cheatAllowAll != 0 {
 		return 1
 	}
-	v2 := uint8(1 << ldU8(intPtr(C.int(pi)), 2251))
-	return C.int(bool2int(v2&sub_57B370(int32(ldU32(p, 112)), int32(ldU32(p, 116)), int32(ldU32(p, 108))) != 0))
+	v2 := uint8(1 << uint8(AsPlayerP(intPtr(C.int(pi))).PlayerClass()))
+	return C.int(bool2int(v2&sub_57B370(int32(uint32(AsDrawableP(p).ObjClass)), int32(uint32(AsDrawableP(p).ObjSubClass)), int32(AsDrawableP(p).TypeIDVal)) != 0))
 }
 
 //export sub_49C7A0
@@ -93,7 +93,7 @@ func sub_49C7A0() C.int {
 	}
 	w := winAt(C.dword_5d4594_1305680)
 	child := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 4104))
-	C.nox_server_sanctuaryHelp_54276 = C.uint32_t(^ldU32(child, 36) >> 2 & 1)
+	C.nox_server_sanctuaryHelp_54276 = C.uint32_t(^(*[10]uint32)(child)[9] >> 2 & 1)
 	nox_xxx_wnd_46C6E0(w)
 	nox_xxx_wndClearCaptureMain_46ADE0(w)
 	nox_xxx_windowDestroyMB_46C4E0(w)

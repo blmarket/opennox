@@ -19,10 +19,10 @@ func sub_4133D0(a1p *nox_object_t) C.int {
 	// at 4 of its init data at 692; its desc found once).
 	p := unsafe.Pointer(a1p)
 	desc := memmap.Uint32(0x5D4594, 251620)
-	data := ldPtr(p, 692)
+	data := AsObjectP(p).InitData
 	if desc == 0 {
 		desc = uint32(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(C.nox_go_str_material7_4133D0()))))
 		*memmap.PtrUint32(0x5D4594, 251620) = desc
 	}
-	return C.int(bool2int(ldU32(p, 8)&0x13001000 != 0 && ldU32(data, 4) == desc))
+	return C.int(bool2int(uint32(AsObjectP(p).ObjClass)&0x13001000 != 0 && (*[2]uint32)(data)[1] == desc))
 }

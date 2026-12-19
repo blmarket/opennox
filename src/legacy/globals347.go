@@ -23,9 +23,9 @@ func g347CountModif(base uintptr, tierMask, itemMask uint32, descOff int, exclOf
 	for off := base; ; off += 24 {
 		desc := unsafe.Pointer(uintptr(memmap.Uint32(0x587000, off)))
 		if (tierMask&memmap.Uint32(0x587000, off+8)) != 0 &&
-			(itemMask&ldU32(desc, descOff)) != 0 &&
+			(itemMask&(*[9]uint32)(desc)[descOff/4]) != 0 &&
 			(itemMask&memmap.Uint32(0x587000, off+exclOff)) == 0 &&
-			(enchFlag == 0 || (ldU8(desc, 36)&enchFlag) != 0) {
+			(enchFlag == 0 || ((*[37]uint8)(desc)[36]&enchFlag) != 0) {
 			cnt++
 		}
 		if memmap.Uint32(0x587000, off+28) == 0 {
@@ -44,9 +44,9 @@ func g347PickModif(base uintptr, tierMask, itemMask uint32, descOff int, exclOff
 		off := base + uintptr(24*k)
 		desc := unsafe.Pointer(uintptr(memmap.Uint32(0x587000, off)))
 		if (tierMask&memmap.Uint32(0x587000, off+8)) != 0 &&
-			(itemMask&ldU32(desc, descOff)) != 0 &&
+			(itemMask&(*[9]uint32)(desc)[descOff/4]) != 0 &&
 			(itemMask&memmap.Uint32(0x587000, off+exclOff)) == 0 &&
-			(enchFlag == 0 || (ldU8(desc, 36)&enchFlag) != 0) {
+			(enchFlag == 0 || ((*[37]uint8)(desc)[36]&enchFlag) != 0) {
 			if cur == pick {
 				return memmap.Uint32(0x587000, off), k, true
 			}
@@ -315,7 +315,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 	v76, freeV76 := alloc.New(server.ModifierInitData{})
 	defer freeV76()
 
-	if (ldU32(p14, 8)&0x1000) != 0 && (ldU32(p14, 12)&0x47F0000) != 0 {
+	if ((*[4]uint32)(p14)[2]&0x1000) != 0 && ((*[4]uint32)(p14)[3]&0x47F0000) != 0 {
 		namePtr := *memmap.PtrPtr(0x587000, uintptr(208180+20*v9))
 		if *(*uint8)(namePtr) == 35 {
 			v76.Modifiers[0] = nil

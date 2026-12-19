@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that get the values of the guides of players, check the glyphs, free lists, find the
@@ -18,15 +19,15 @@ import (
 //export sub_4FB000
 func sub_4FB000(a1, a2 C.int) C.int {
 	// The value (at 4248) of the guide of the creature a2 of the player a1.
-	if a1 == 0 || a2 == 0 || ldU8(intPtr(a1), 8)&4 == 0 || ldU8(intPtr(a2), 8)&2 == 0 {
+	if a1 == 0 || a2 == 0 || uint8(AsObjectP(intPtr(a1)).ObjClass)&4 == 0 || uint8(AsObjectP(intPtr(a2)).ObjClass)&2 == 0 {
 		return 0
 	}
-	ud := ldPtr(intPtr(a1), 748)
+	ud := AsObjectP(intPtr(a1)).UpdateData
 	g := nox_xxx_guide_427010(nox_xxx_getUnitName_4E39D0((*nox_object_t)(intPtr(a2))))
 	if g == 0 {
 		return 0
 	}
-	return C.int(ldU32(ldPtr(ud, 276), int(4*g+4244)))
+	return C.int(asPlayerUpdate(ud).Player.BeastScrollLvl[g])
 }
 
 //export sub_41B3E0
@@ -34,10 +35,10 @@ func sub_41B3E0(a1 C.int) C.int {
 	// Whether the object a1 is not a glyph, and not of the flag 0x40.
 	id := typeID(527724, C.nox_go_str_glyph_41B3E0())
 	p := intPtr(a1)
-	if ldU8(p, 8)&0x40 == 0x40 {
+	if (*[9]uint8)(p)[8]&0x40 == 0x40 {
 		return 0
 	}
-	return C.int(bool2int(uint32(ldU16(p, 4)) != id))
+	return C.int(bool2int(uint32((*[3]uint16)(p)[2]) != id))
 }
 
 // listFree removes the items of the list, and frees them; it is the first item.
@@ -92,11 +93,11 @@ func sub_415E80(a1 C.int) C.int {
 func nox_xxx_initFrog_4F03B0(a1 C.int) C.int {
 	// Inits the frog a1: of a random value of 55 to 60, and a random direction.
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	stU8(ud, 0, uint8(nox_common_randomInt_415FA0(55, 60)))
-	stU8(ud, 1, 1)
-	stU8(ud, 2, 0)
+	ud := AsObjectP(p).UpdateData
+	*(*uint8)(ud) = uint8(nox_common_randomInt_415FA0(55, 60))
+	(*[3]uint8)(ud)[1] = 1
+	(*[3]uint8)(ud)[2] = 0
 	res := nox_common_randomInt_415FA0(0, 255)
-	stU16(p, 126, uint16(res))
+	AsObjectP(p).Direction2 = server.Dir16(uint16(res))
 	return C.int(res)
 }

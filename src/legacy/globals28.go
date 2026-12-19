@@ -7,6 +7,8 @@ import "C"
 import (
 	"encoding/binary"
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that report values of units, players and games to players, as important messages,
@@ -25,12 +27,12 @@ func unitCode(p unsafe.Pointer) uint16 {
 
 // unitPlayerInfo is the player info of the player unit (by its update data).
 func unitPlayerInfo(unit unsafe.Pointer) unsafe.Pointer {
-	return ldPtr(ldPtr(unit, 748), 276)
+	return unsafe.Pointer(asPlayerUpdate(AsObjectP(unit).UpdateData).Player)
 }
 
 // unitPlayer is the index of the player of the player unit.
 func unitPlayer(unit unsafe.Pointer) C.int {
-	return C.int(ldU8(unitPlayerInfo(unit), 2064))
+	return C.int(AsPlayerP(unitPlayerInfo(unit)).PlayerInd)
 }
 
 // pkt is a packet of the bytes, then the values (of 16 or 32 bits, by their types).
@@ -51,7 +53,7 @@ func pkt(head []byte, vals ...any) []byte {
 
 //export sub_4D6A20
 func sub_4D6A20(a1, a2 C.int) C.int {
-	return netSend(a1, pkt(nil, uint16(4080), ldU16(intPtr(a2), 40)), 1, false)
+	return netSend(a1, pkt(nil, uint16(4080), (*[21]uint16)(intPtr(a2))[20]), 1, false)
 }
 
 //export sub_4D7280
@@ -83,19 +85,19 @@ func nox_xxx_netReportObjectPoison_4D7F40(a1 C.int, a2 *C.uint32_t, a3 C.char) C
 //export nox_xxx_netReportAnimFrame_4D81F0
 func nox_xxx_netReportAnimFrame_4D81F0(a1 C.int, a2 *C.uint32_t) C.int {
 	p := unsafe.Pointer(a2)
-	return netSend(a1, pkt([]byte{107}, unitCode(p), ldU32(p, 132)), 1, false)
+	return netSend(a1, pkt([]byte{107}, unitCode(p), (*[34]uint32)(p)[33]), 1, false)
 }
 
 //export nox_xxx_netReportXStatus_4D8230
 func nox_xxx_netReportXStatus_4D8230(a1 C.int, a2 *C.uint32_t) C.int {
 	p := unsafe.Pointer(a2)
-	return netSend(a1, pkt([]byte{101}, unitCode(p), ldU32(p, 20)), 1, false)
+	return netSend(a1, pkt([]byte{101}, unitCode(p), (*[6]uint32)(p)[5]), 1, false)
 }
 
 //export nox_xxx_netReportPlrStatus_4D8270
 func nox_xxx_netReportPlrStatus_4D8270(a1 C.int) C.int {
 	p := intPtr(a1)
-	return netSend(unitPlayer(p), pkt([]byte{102}, ldU32(p, 16)), 1, false)
+	return netSend(unitPlayer(p), pkt([]byte{102}, uint32(AsObjectP(p).ObjFlags)), 1, false)
 }
 
 //export nox_xxx_netReportCharges_4D82B0
@@ -111,11 +113,11 @@ func nox_xxx_netReportDequip_4D8590(a1 C.int, object *nox_object_t) C.int {
 //export nox_xxx_netReportTotalHealth_4D85C0
 func nox_xxx_netReportTotalHealth_4D85C0(a1 C.int, a2 *C.uint32_t) C.int {
 	p := unsafe.Pointer(a2)
-	res := C.int(ldU32(p, 556))
+	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
 	if res != 0 {
 		code := unitCode(p)
-		h := ldPtr(p, 556)
-		res = netSend(a1, pkt([]byte{0xDD}, code, ldU16(h, 0), ldU16(h, 4)), 1, true)
+		h := unsafe.Pointer(AsObjectP(p).HealthData)
+		res = netSend(a1, pkt([]byte{0xDD}, code, *(*uint16)(h), (*server.HealthData)(h).Max), 1, true)
 	}
 	return res
 }
@@ -123,10 +125,10 @@ func nox_xxx_netReportTotalHealth_4D85C0(a1 C.int, a2 *C.uint32_t) C.int {
 //export nox_xxx_netReportUnitCurrentHP_4D8620
 func nox_xxx_netReportUnitCurrentHP_4D8620(a1 C.int, a2 *C.uint32_t) C.int {
 	p := unsafe.Pointer(a2)
-	res := C.int(ldU32(p, 556))
+	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
 	if res != 0 {
 		code := unitCode(p)
-		res = netSend(a1, pkt([]byte{65}, code, uint8(ldU16(ldPtr(p, 556), 0)>>1)), 1, true)
+		res = netSend(a1, pkt([]byte{65}, code, uint8(*(*uint16)(unsafe.Pointer(AsObjectP(p).HealthData))>>1)), 1, true)
 	}
 	return res
 }
@@ -135,11 +137,11 @@ func nox_xxx_netReportUnitCurrentHP_4D8620(a1 C.int, a2 *C.uint32_t) C.int {
 func nox_xxx_netSendTeam_4D8670(a1 C.int, a2 *C.uint32_t) C.int {
 	// (By the percent of the health of the unit.)
 	p := unsafe.Pointer(a2)
-	res := C.int(ldU32(p, 556))
+	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
 	if res != 0 {
 		code := unitCode(p)
-		h := ldPtr(p, 556)
-		res = netSend(a1, pkt([]byte{0xC4, 12}, code, uint8(100*int(ldU16(h, 0))/int(ldU16(h, 4)))), 1, true)
+		h := unsafe.Pointer(AsObjectP(p).HealthData)
+		res = netSend(a1, pkt([]byte{0xC4, 12}, code, uint8(100*int(*(*uint16)(h))/int((*server.HealthData)(h).Max))), 1, true)
 	}
 	return res
 }
@@ -155,11 +157,11 @@ func nox_xxx_netReportHealthDelta_4D8760(a1 C.int, a2, a3 C.short) C.short {
 //export nox_xxx_itemReportHealth_4D87A0
 func nox_xxx_itemReportHealth_4D87A0(a1 C.int, item *nox_object_t) C.int {
 	p := unsafe.Pointer(item)
-	res := C.int(ldU32(p, 556))
-	if res != 0 && ldU16(ldPtr(p, 556), 4) != 0 {
+	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
+	if res != 0 && AsObjectP(p).HealthData.Max != 0 {
 		code := unitCode(p)
-		h := ldPtr(p, 556)
-		res = netSend(a1, pkt([]byte{68}, code, ldU16(h, 0), ldU16(h, 4)), 0, true)
+		h := unsafe.Pointer(AsObjectP(p).HealthData)
+		res = netSend(a1, pkt([]byte{68}, code, *(*uint16)(h), (*server.HealthData)(h).Max), 0, true)
 	}
 	return res
 }
@@ -167,37 +169,37 @@ func nox_xxx_itemReportHealth_4D87A0(a1 C.int, item *nox_object_t) C.int {
 //export nox_xxx_netReportStamina_4D8800
 func nox_xxx_netReportStamina_4D8800(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	if ldU8(p, 8)&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return a2
 	}
-	return netSend(a1, []byte{71, ldU8(ldPtr(p, 748), 91)}, 1, true)
+	return netSend(a1, []byte{71, (*[92]uint8)(AsObjectP(p).UpdateData)[91]}, 1, true)
 }
 
 //export sub_4D8840
 func sub_4D8840(a1, a2 C.int) C.int {
-	return netSend(a1, []byte{91, ldU8(intPtr(a2), 440)}, 1, false)
+	return netSend(a1, []byte{91, (*[441]uint8)(intPtr(a2))[440]}, 1, false)
 }
 
 //export sub_4D8870
 func sub_4D8870(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	if ldU8(p, 8)&4 == 0 {
+	if (*[9]uint8)(p)[8]&4 == 0 {
 		return a2
 	}
-	return netSend(a1, pkt([]byte{74}, ldU32(unitPlayerInfo(p), 2164)), 1, false)
+	return netSend(a1, pkt([]byte{74}, AsPlayerP(unitPlayerInfo(p)).GoldVal), 1, false)
 }
 
 //export nox_xxx_servSendStats_4D8990
 func nox_xxx_servSendStats_4D8990(a1, a2 C.int, a3 C.char) C.char {
 	p := intPtr(a2)
-	res := C.char(ldU8(p, 8))
+	res := C.char(uint8(AsObjectP(p).ObjClass))
 	if res&4 == 0 {
 		return res
 	}
-	ud := ldPtr(p, 748)
-	pi := ldPtr(ud, 276)
-	b := pkt([]byte{72}, unitCode(p), ldU16(ldPtr(p, 556), 4), ldU16(ud, 8), ldU16(p, 490),
-		ldU16(pi, 2235), ldU16(pi, 2239), uint8(a3))
+	ud := AsObjectP(p).UpdateData
+	pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
+	b := pkt([]byte{72}, unitCode(p), AsObjectP(p).HealthData.Max, asPlayerUpdate(ud).ManaMax, AsObjectP(p).CarryCapacity,
+		binary.LittleEndian.Uint16((*[2237]byte)(pi)[2235:]), binary.LittleEndian.Uint16((*[2241]byte)(pi)[2239:]), uint8(a3))
 	return C.char(netSend(a1, b, 1, false))
 }
 
@@ -209,14 +211,14 @@ func nox_xxx_netReportArmorVal_4D8A30(a1, a2 C.int) C.int {
 //export nox_xxx_netReportDrop_4D8B50
 func nox_xxx_netReportDrop_4D8B50(a1 C.int, object *nox_object_t) C.int {
 	p := unsafe.Pointer(object)
-	return netSend(a1, pkt([]byte{77}, unitCode(p), ldU16(p, 4)), 0, true)
+	return netSend(a1, pkt([]byte{77}, unitCode(p), (*[3]uint16)(p)[2]), 0, true)
 }
 
 //export nox_xxx_netSendDMWinner_4D8B90
 func nox_xxx_netSendDMWinner_4D8B90(a1 C.int, a2 C.char) C.int {
 	var code uint16
 	if a1 != 0 {
-		if ldU8(intPtr(a1), 8)&4 == 0 {
+		if (*[9]uint8)(intPtr(a1))[8]&4 == 0 {
 			return a1
 		}
 		code = unitCode(intPtr(a1))
@@ -229,7 +231,7 @@ func teamOf(a1 C.int, none uint16) uint16 {
 	if a1 == 0 {
 		return none
 	}
-	return uint16(ldU8(intPtr(a1), 57))
+	return uint16(uint8(asTeamP(intPtr(a1)).IDVal))
 }
 
 //export nox_xxx_netSendDMTeamWinner_4D8BF0
@@ -239,7 +241,7 @@ func nox_xxx_netSendDMTeamWinner_4D8BF0(a1 C.int, a2 C.char) C.int {
 
 //export nox_xxx_netFlagballWinner_4D8C40
 func nox_xxx_netFlagballWinner_4D8C40(a1 C.int) C.int {
-	return netSend(255, pkt([]byte{86}, uint16(ldU8(intPtr(a1), 57)), uint8(0), gameFrame()), 1, true)
+	return netSend(255, pkt([]byte{86}, uint16(uint8(asTeamP(intPtr(a1)).IDVal)), uint8(0), gameFrame()), 1, true)
 }
 
 //export nox_xxx_netFlagWinner_4D8C40_4D8C80
@@ -250,17 +252,17 @@ func nox_xxx_netFlagWinner_4D8C40_4D8C80(a1 C.int, a2 C.char) C.int {
 //export nox_xxx_scavengerHuntReport_4D8CD0
 func nox_xxx_scavengerHuntReport_4D8CD0(a1 C.int) C.int {
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	if ldU8(p, 8)&4 == 0 {
+	ud := AsObjectP(p).UpdateData
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return a1
 	}
-	pi := ldPtr(ud, 276)
-	return netSend(255, pkt([]byte{85}, unitCode(p), ldU16(pi, 2152), ldU16(pi, 2156)), 1, false)
+	pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
+	return netSend(255, pkt([]byte{85}, unitCode(p), uint16(AsPlayerP(pi).Field2152), uint16(AsPlayerP(pi).Field2156)), 1, false)
 }
 
 //export nox_xxx_netReportLesson_4D8EF0
 func nox_xxx_netReportLesson_4D8EF0(a1p *nox_object_t) C.int {
 	p := unsafe.Pointer(a1p)
 	pi := unitPlayerInfo(p)
-	return netSend(255, pkt([]byte{78}, ldU16(p, 36), ldU32(pi, 2136), ldU32(pi, 2140)), 1, true)
+	return netSend(255, pkt([]byte{78}, uint16(AsObjectP(p).NetCode), uint32(AsPlayerP(pi).Lessons), AsPlayerP(pi).Field2140), 1, true)
 }

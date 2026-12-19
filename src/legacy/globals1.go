@@ -126,11 +126,11 @@ func sub_41F790(a1 *C.char) *C.uint32_t {
 	if a1 == nil || C.dword_5d4594_531648 == 0 {
 		return nil
 	}
-	for v := intPtr(C.int(C.dword_5d4594_531648)); v != nil; v = ldPtr(v, 20) {
+	for v := intPtr(C.int(C.dword_5d4594_531648)); v != nil; v = (*[6]unsafe.Pointer)(v)[5] {
 		name := &(*struct {
 			_    [36]byte
 			Name [1]byte
-		})(ldPtr(v, 0)).Name[0]
+		})(*(*unsafe.Pointer)(v)).Name[0]
 		if cstrEq(unsafe.Pointer(name), unsafe.Pointer(a1)) {
 			return (*C.uint32_t)(v)
 		}
@@ -295,7 +295,7 @@ func sub_421130() C.int {
 
 //export nox_xxx_tileFreeTileOne_4221E0
 func nox_xxx_tileFreeTileOne_4221E0(a1 unsafe.Pointer) C.int {
-	stU32(a1, 16, uint32(C.dword_5d4594_588084))
+	(*[5]uint32)(a1)[4] = uint32(C.dword_5d4594_588084)
 	C.dword_5d4594_588084 = C.uint32_t(uintptr(a1))
 	return C.int(uintptr(a1))
 }
@@ -322,7 +322,7 @@ func sub_424CB0(a1 C.int) C.char {
 	tbl := memmap.PtrOff(0x587000, 66000)
 	var res int8
 	for i := int32(0); i < n; i++ {
-		if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(intPtr(a1)), C.char(int8(ldU32(tbl, 4*int(i))))) != 0 {
+		if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(intPtr(a1)), C.char(int8(unsafe.Slice((*uint32)(tbl), n)[i]))) != 0 {
 			res++
 		}
 	}
@@ -346,11 +346,11 @@ func sub_424D20(a1 C.int) C.int {
 	}
 	tbl := memmap.PtrOff(0x587000, 66000)
 	v := int32(0)
-	for int32(ldU32(tbl, 4*int(v))) != int32(a1) || v >= n-1 {
+	for int32(unsafe.Slice((*uint32)(tbl), n)[v]) != int32(a1) || v >= n-1 {
 		v++
 		if v >= n {
 			return -1
 		}
 	}
-	return C.int(ldU32(tbl, 4+4*int(v)))
+	return C.int(unsafe.Slice((*uint32)(tbl), n)[v+1])
 }

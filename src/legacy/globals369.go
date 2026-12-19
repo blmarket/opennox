@@ -7,6 +7,7 @@ extern uint32_t dword_5d4594_2487804;
 import "C"
 
 import (
+	"github.com/opennox/libs/object"
 	"slices"
 	"unsafe"
 
@@ -42,7 +43,7 @@ func spellDestination(source, args C.int, falling bool) (types.Pointf, bool) {
 		flags = 73
 	}
 	ok := GetServer().S().MapTraceRayAt(asObjectS((*nox_object_t)(p)).Pos(), dest, nil, nil, flags)
-	if !ok && ldU8(p, 8)&4 != 0 {
+	if !ok && uint8(AsObjectP(p).ObjClass)&4 != 0 {
 		msg := C.int(2)
 		nox_xxx_netInformTextMsg_4DA0F0(unitPlayer(p), 0, &msg)
 	}
@@ -55,12 +56,12 @@ func spawnFallingSpell(typ uint32, owner, level C.int, dest types.Pointf, damage
 		p := unsafe.Pointer(obj)
 		bal := &GetServer().S().Balance
 		amount := nox_float2int(C.float(bal.FloatInd(damage, int(level)-1)))
-		stU32(ldPtr(p, 748), 0, uint32(amount))
+		*(*uint32)(AsObjectP(p).UpdateData) = uint32(amount)
 		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(intPtr(owner)), C.float(dest.X), C.float(dest.Y))
 		if speed != "" {
-			stU32(p, 20, ldU32(p, 20)|0x20)
+			AsObjectP(p).Field5 = AsObjectP(p).Field5 | 0x20
 			nox_xxx_unitRaise_4E46F0(obj, 255)
-			stF32(p, 108, -float32(bal.Float(speed)))
+			AsObjectP(p).Field27 = -float32(bal.Float(speed))
 		}
 	}
 	return obj
@@ -86,8 +87,8 @@ func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level C.int) C.int
 	}
 	if obj := spawnFallingSpell(ids[level-1], source, level, dest, "FistOfVengeanceDamage", "FistSpeed"); obj != nil {
 		p := unsafe.Pointer(obj)
-		stU32(p, 16, ldU32(p, 16)|0x800000)
-		stF32(p, 116, 9)
+		(*[5]uint32)(p)[4] = (*[5]uint32)(p)[4] | 0x800000
+		(*[30]float32)(p)[29] = 9
 		spellSound367(id, 0, source)
 	}
 	return 1
@@ -129,10 +130,10 @@ func nox_xxx_spellCastCleansingFlame_52D5C0(id C.int, owner, caster, source *C.n
 func launchCleanseFlame(source, flame *nox_object_t) {
 	p := unsafe.Pointer(flame)
 	dir := nox_common_randomInt_415FA0(0, 255)
-	stU16(p, 124, uint16(dir))
-	distance := float64(ldF32(p, 176)) + float64(ldF32(unsafe.Pointer(source), 176)) + 4
+	AsObjectP(p).Direction1 = server.Dir16(uint16(dir))
+	distance := float64(AsObjectP(p).Shape.Circle.R) + float64((*[45]float32)(unsafe.Pointer(source))[44]) + 4
 	vec := memmap.PtrOff(0x587000, 194136+uintptr(dir)*8)
-	dx, dy := ldF32(vec, 0), ldF32(vec, 4)
+	dx, dy := *(*float32)(vec), (*[2]float32)(vec)[1]
 	start := asObjectS(source).Pos()
 	dest := types.Ptf(float32(float64(start.X)+distance*float64(dx)), float32(float64(start.Y)+distance*float64(dy)))
 	if !GetServer().S().MapTraceRayAt(start, dest, nil, nil, 65) {
@@ -140,16 +141,16 @@ func launchCleanseFlame(source, flame *nox_object_t) {
 		return
 	}
 	nox_xxx_createAt_4DAA50(flame, source, C.float(dest.X), C.float(dest.Y))
-	stU16(p, 126, ldU16(p, 124))
+	AsObjectP(p).Direction2 = server.Dir16(uint16(AsObjectP(p).Direction1))
 	asObjectS(flame).VelVec = types.Ptf(4*dx, 4*dy)
 	fps := int(gameFPS())
-	stU32(p, 136, gameFrame()+uint32(nox_common_randomInt_415FA0(3*fps, 6*fps)))
-	stF32(p, 156, start.X)
-	stF32(p, 160, start.Y)
-	stU32(p, 744, uint32(uintptr(C.nox_xxx_updateFlameCleanse_53D510)))
+	AsObjectP(p).Field34 = gameFrame() + uint32(nox_common_randomInt_415FA0(3*fps, 6*fps))
+	AsObjectP(p).Pos39.X = start.X
+	AsObjectP(p).Pos39.Y = start.Y
+	(*[187]uint32)(p)[186] = uint32(uintptr(C.nox_xxx_updateFlameCleanse_53D510))
 	nox_xxx_unitAddToUpdatable_4DA8D0(flame)
-	stF32(p, 112, 0)
-	stU32(p, 8, ldU32(p, 8)|0x40000000)
+	AsObjectP(p).Float28 = 0
+	AsObjectP(p).ObjClass = object.Class(uint32(AsObjectP(p).ObjClass) | 0x40000000)
 	nox_xxx_netClientPredictLinear_523530(C.int(uintptr(p)))
 }
 
@@ -196,10 +197,10 @@ func nox_xxx_castToxicCloud_52DB60(id, owner, caster, source, args C.int) C.int 
 	}
 	obj := nox_xxx_newObjectWithTypeInd_4E3450(int(typ))
 	if obj != nil {
-		data := ldPtr(unsafe.Pointer(obj), 748)
+		data := AsObjectP(unsafe.Pointer(obj)).UpdateData
 		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(intPtr(caster)), C.float(dest.X), C.float(dest.Y))
 		lifetime := GetServer().S().Balance.Float("ToxicCloudLifetime") * float64(gameFPS())
-		stU32(data, 0, uint32(nox_float2int(C.float(lifetime))))
+		*(*uint32)(data) = uint32(nox_float2int(C.float(lifetime)))
 	}
 	spellSound367(id, 0, C.int(uintptr(unsafe.Pointer(obj))))
 	return 1
@@ -220,7 +221,7 @@ func nox_xxx_spellArachna_52DC80(id, owner, caster, source, args C.int) C.int {
 
 //export sub_52DD50
 func sub_52DD50(id, owner, caster, source C.int, args unsafe.Pointer) C.int {
-	target := C.int(ldU32(args, 0))
+	target := C.int(*(*uint32)(args))
 	if target == 0 {
 		return 0
 	}
@@ -230,8 +231,8 @@ func sub_52DD50(id, owner, caster, source C.int, args unsafe.Pointer) C.int {
 		return 1
 	}
 	amount := float32(GetServer().S().Balance.Float("LesserHealAmount"))
-	if caster != 0 && ldU8(intPtr(caster), 8)&4 != 0 {
-		switch ldU8(unitPlayerInfo(intPtr(caster)), 2251) {
+	if caster != 0 && (*[9]uint8)(intPtr(caster))[8]&4 != 0 {
+		switch uint8(AsPlayerP(unitPlayerInfo(intPtr(caster))).PlayerClass()) {
 		case 0:
 			amount *= float32(get_nox_xxx_warriorMaxHealth_587000_312784())
 		case 1:
@@ -241,7 +242,7 @@ func sub_52DD50(id, owner, caster, source C.int, args unsafe.Pointer) C.int {
 		}
 	}
 	nox_xxx_unitAdjustHP_4EE460(obj, nox_float2int(C.float(amount)))
-	spellSound367(id, 1, C.int(ldU32(args, 0)))
+	spellSound367(id, 1, C.int(*(*uint32)(args)))
 	return 1
 }
 
@@ -268,7 +269,7 @@ func nox_xxx_equakeDamage_52DEC0(target, source C.int) C.short {
 		return C.short(owner)
 	}
 	p := intPtr(target)
-	if flags := ldU32(p, 16); flags&0x4000 != 0 {
+	if flags := uint32(AsObjectP(p).ObjFlags); flags&0x4000 != 0 {
 		return C.short(flags)
 	}
 	obj := (*nox_object_t)(p)
@@ -280,5 +281,5 @@ func nox_xxx_equakeDamage_52DEC0(target, source C.int) C.short {
 	factor := float32(1 - float64(dist)/bal.Float("EarthquakeRange"))
 	level := memmap.Uint32(0x5D4594, 2487700)
 	damage := bal.FloatInd("EarthquakeDamage", int(level)-1) * float64(factor)
-	return C.short(ccall.CallIntInt5(ldPtr(p, 716), int(target), int(owner), int(source), int(int64(damage)), 11))
+	return C.short(ccall.CallIntInt5(AsObjectP(p).Damage, int(target), int(owner), int(source), int(int64(damage)), 11))
 }

@@ -21,17 +21,17 @@ func sub_4F27E0(a1 C.int) C.int {
 	// modifier (at 28 for weapons, else at 32), and not in the flags of the entry (at 20 for
 	// weapons, else at 16).
 	p := intPtr(a1)
-	v1 := ldPtr(ldPtr(p, 692), 0)
+	v1 := *(*unsafe.Pointer)(AsObjectP(p).InitData)
 	if v1 == nil {
 		return 1
 	}
 	var v2 uint32
-	if ldU32(p, 8)&0x1000000 != 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x1000000 != 0 {
 		v2 = uint32(nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p)))
 	} else {
 		v2 = uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(p)))
 	}
-	weapon := ldU32(p, 8)&0x1000000 != 0
+	weapon := uint32(AsObjectP(p).ObjClass)&0x1000000 != 0
 	base := uintptr(210848)
 	if weapon {
 		base = 210704
@@ -48,10 +48,10 @@ func sub_4F27E0(a1 C.int) C.int {
 	}
 	e := memmap.PtrOff(0x587000, base+24*v4)
 	if weapon {
-		if v2&ldU32(v1, 28) == 0 || v2&ldU32(e, 20) != 0 {
+		if v2&(*[9]uint32)(v1)[7] == 0 || v2&(*[6]uint32)(e)[5] != 0 {
 			return 0
 		}
-	} else if v2&ldU32(v1, 32) == 0 || v2&ldU32(e, 16) != 0 {
+	} else if v2&(*[9]uint32)(v1)[8] == 0 || v2&(*[6]uint32)(e)[4] != 0 {
 		return 0
 	}
 	return 1
@@ -81,21 +81,20 @@ func nox_xxx_clientEquipWeaponArmor_417AA0(a1 C.char, a2, a3, a4 C.int) *C.char 
 	if pl == nil {
 		return nil
 	}
-	flags, off, n := 0, 2972, 26
+	owner := AsPlayerP(pl)
+	flags, items := &owner.ArmorEquip, owner.Armor[:]
 	if a1 == 81 || a1 == 80 {
-		flags, off, n = 4, 2324, 27
+		flags, items = &owner.WeaponEquip, owner.Weapon[:]
 	}
-	stU32(pl, flags, ldU32(pl, flags)|uint32(a3))
-	k := 0
-	for ldU32(pl, off+24*k) != 0 {
-		k++
-		if k >= n {
-			return (*C.char)(pl)
+	*flags |= uint32(a3)
+	for i := range items {
+		if items[i].Field0 == 0 {
+			items[i].Field0 = uint32(a3)
+
+			return equipModifiers(unsafe.Pointer(&items[i]), a4)
 		}
 	}
-	e := unsafe.Pointer(&(*[4096]byte)(pl)[off+24*k])
-	stU32(e, 0, uint32(a3))
-	return equipModifiers(e, a4)
+	return (*C.char)(pl)
 }
 
 //export nox_xxx_clientEquip_49A3D0
@@ -108,21 +107,20 @@ func nox_xxx_clientEquip_49A3D0(a1 C.char, a2, a3, a4 C.int) *C.char {
 	if npc == nil {
 		return nil
 	}
-	off, flags, n := 680, 1308, 26
+	owner := (*server.NPC)(npc)
+	flags, items := &owner.ArmorEquip, owner.Armor[:]
 	if a1 == 81 || a1 == 80 {
-		off, flags, n = 32, 1304, 27
+		flags, items = &owner.WeaponEquip, owner.Weapon[:]
 	}
-	k := 0
-	for ldU32(npc, off+24*k) != 0 {
-		k++
-		if k >= n {
-			return (*C.char)(npc)
+
+	for i := range items {
+		if items[i].Field0 == 0 {
+			items[i].Field0 = uint32(a3)
+			*flags |= uint32(a3)
+			return equipModifiers(unsafe.Pointer(&items[i]), a4)
 		}
 	}
-	e := unsafe.Pointer(&(*[2048]byte)(npc)[off+24*k])
-	stU32(e, 0, uint32(a3))
-	stU32(npc, flags, ldU32(npc, flags)|uint32(a3))
-	return equipModifiers(e, a4)
+	return (*C.char)(npc)
 }
 
 //export nox_xxx_mobActionToAnimation_533790
@@ -131,12 +129,12 @@ func nox_xxx_mobActionToAnimation_533790(a1 C.int) C.int {
 	// 552) of the monster a1 (8 of none): of the flag 0x4000 (at 1440) of the attacks; of the
 	// animation 8, 0 for the mimics of the flag 0x40000 and 14 for the plants of no word at 1196;
 	// of the animation 9, 15 for the zombies of the flag 0x80000.
-	v1 := ldPtr(intPtr(a1), 748)
+	v1 := AsObjectP(intPtr(a1)).UpdateData
 	v3 := uint32(8)
-	if v2 := int8(ldU8(v1, 544)); v2 != -1 {
-		switch ldU32(v1, 24*(int(v2)+23)) {
+	if v2 := asMonsterUpdate(v1).AIStackInd; v2 != -1 {
+		switch currentMonsterAction(v1).Action {
 		case 7, 8, 0xA, 0xD, 0x1D, 0x24, 0x25:
-			v3 = (ldU32(v1, 1440)&0x4000 | 0x30000) >> 14
+			v3 = (uint32(asMonsterUpdate(v1).StatusFlags)&0x4000 | 0x30000) >> 14
 		case 9:
 			v3 = 12
 		case 0x10:
@@ -162,18 +160,18 @@ func nox_xxx_mobActionToAnimation_533790(a1 C.int) C.int {
 		}
 	}
 	if nox_xxx_unitIsMimic_534840(a1) != 0 && v3 == 8 {
-		if ldU32(v1, 1440)&0x40000 != 0 {
+		if uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 != 0 {
 			return 0
 		}
 		return C.int(v3)
 	}
 	if nox_xxx_unitIsPlant_534A10(a1) != 0 && v3 == 8 {
-		if ldU32(v1, 1196) == 0 {
+		if uint32(uintptr(unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy))) == 0 {
 			return 14
 		}
 		return C.int(v3)
 	}
-	if nox_xxx_unitIsZombie_534A40(a1) == 0 || v3 != 9 || ldU32(v1, 1440)&0x80000 == 0 {
+	if nox_xxx_unitIsZombie_534A40(a1) == 0 || v3 != 9 || uint32(asMonsterUpdate(v1).StatusFlags)&0x80000 == 0 {
 		return C.int(v3)
 	}
 	return 15
@@ -186,8 +184,8 @@ func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
 	// of the weapons (at 4 of the player at 276): 29 or 31 (of the bit 2 of the byte at 96 of the
 	// data at 736 of the weapon at 104) of the flags 0x47F0000, the byte at 8 of the player of the
 	// flags 0 or 1, else of the state of the weapon (sub_4FA280).
-	v1 := ldPtr(unsafe.Pointer(a1), 748)
-	switch ldU8(v1, 88) {
+	v1 := AsObjectP(unsafe.Pointer(a1)).UpdateData
+	switch (*[89]uint8)(v1)[88] {
 	case 0:
 		return 4
 	case 1, 0xE, 0x16:
@@ -197,13 +195,13 @@ func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
 		if nox_common_playerIsAbilityActive_4FC250(a1, 1) != 0 {
 			return 45
 		}
-		pl := ldPtr(v1, 276)
-		v3 := ldU32(pl, 4)
+		pl := unsafe.Pointer(asPlayerUpdate(v1).Player)
+		v3 := (*[2]uint32)(pl)[1]
 		if v3&0x47F0000 != 0 {
-			return C.int(^ldU8(ldPtr(ldPtr(v1, 104), 736), 96)&2 | 0x1D)
+			return C.int(^(*[97]uint8)((*[185]unsafe.Pointer)(unsafe.Pointer(uintptr(asPlayerUpdate(v1).Field26)))[184])[96]&2 | 0x1D)
 		}
 		if v3 == 0 || v3 == 1 {
-			if b := ldU8(pl, 8); b != 0 {
+			if b := (*[9]uint8)(pl)[8]; b != 0 {
 				return C.int(b)
 			}
 		}
@@ -219,7 +217,7 @@ func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
 	case 0xC:
 		return 3
 	case 0xD:
-		if ldU32(ldPtr(v1, 276), 4)&0x400 != 0 {
+		if asPlayerUpdate(v1).Player.WeaponEquip&0x400 != 0 {
 			return 0x26
 		}
 		return 0

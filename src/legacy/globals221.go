@@ -17,6 +17,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
@@ -35,7 +37,7 @@ func sub_4B51A0(a1 C.int) C.int {
 	}
 	win := intPtr(a1)
 	draw := unsafe.Pointer(C.sub_4B51E0)
-	if int8(ldU8(win, 4)) < 0 {
+	if int8(uint8(AsWindowP(win).Flags)) < 0 {
 		draw = unsafe.Pointer(C.sub_4B52C0)
 	}
 	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), unsafe.Pointer(C.sub_4B4860), draw, nil))
@@ -49,25 +51,25 @@ func sub_4B51E0(a1, a2 C.int) C.int {
 	// no flag 8), and its bar (of 3 high in its middle, of the half height unsigned, and of its
 	// width; of the enabled color at 28).
 	win, d := intPtr(a1), intPtr(a2)
-	bar := ldU32(d, 28)
-	bg := ldU32(d, 20)
+	bar := (*[12]uint32)(d)[7]
+	bg := (*[12]uint32)(d)[5]
 	x, y := winPos(win)
-	if ldU8(win, 4)&8 != 0 {
-		if ldU8(d, 0)&2 != 0 && ldU32(d, 36) != 0x80000000 {
-			nox_client_drawSetColor_434460(int(int32(ldU32(d, 36))))
-			nox_client_drawBorderLines_49CC70(int(x), int(y), int(int32(ldU32(win, 8))), int(int32(ldU32(win, 12))))
+	if uint8(AsWindowP(win).Flags)&8 != 0 {
+		if *(*uint8)(d)&2 != 0 && (*[12]uint32)(d)[9] != 0x80000000 {
+			nox_client_drawSetColor_434460(int(int32((*[12]uint32)(d)[9])))
+			nox_client_drawBorderLines_49CC70(int(x), int(y), int(int32(uint32(AsWindowP(win).SizeVal.X))), int(int32(uint32(AsWindowP(win).SizeVal.Y))))
 		}
 	} else {
-		bg = ldU32(d, 44)
+		bg = (*[12]uint32)(d)[11]
 	}
 	if bg != 0x80000000 {
 		nox_client_drawSetColor_434460(int(int32(bg)))
-		nox_client_drawRectFilledOpaque_49CE30(int(x+1), int(y+1), int(int32(ldU32(win, 8)-2)), int(int32(ldU32(win, 12)-2)))
+		nox_client_drawRectFilledOpaque_49CE30(int(x+1), int(y+1), int(int32(uint32(AsWindowP(win).SizeVal.X)-2)), int(int32(uint32(AsWindowP(win).SizeVal.Y)-2)))
 	}
-	mid := y + int32(ldU32(win, 12)/2)
+	mid := y + int32(uint32(AsWindowP(win).SizeVal.Y)/2)
 	if bar != 0x80000000 {
 		nox_client_drawSetColor_434460(int(int32(bar)))
-		nox_client_drawRectFilledOpaque_49CE30(int(x), int(mid-1), int(int32(ldU32(win, 8))), 3)
+		nox_client_drawRectFilledOpaque_49CE30(int(x), int(mid-1), int(int32(uint32(AsWindowP(win).SizeVal.X))), 3)
 	}
 	return 1
 }
@@ -77,10 +79,10 @@ func sub_4B52C0(a1, a2 C.int) C.int {
 	// Draws the horizontal slider a1 of the draw data a2 with images: its background image (at 24,
 	// of the disabled one at 48 for no flag 8 at 4 of the window), of any, at its position.
 	win, d := intPtr(a1), intPtr(a2)
-	img := ldPtr(d, 24)
+	img := (*[13]unsafe.Pointer)(d)[6]
 	x, y := winPos(win)
-	if ldU8(win, 4)&8 == 0 {
-		img = ldPtr(d, 48)
+	if uint8(AsWindowP(win).Flags)&8 == 0 {
+		img = (*[13]unsafe.Pointer)(d)[12]
 	}
 	if img != nil {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
@@ -114,9 +116,9 @@ func sub_4C0030(a1 C.int) C.int {
 	}
 	drawAt(tagged(1319196, 1319216))
 	item := C.nox_gui_itemAmount_item_1319256
-	stU32(item, 12, uint32(px)+uint32(C.dword_587000_183456))
-	stU32(item, 16, uint32(py)+uint32(C.dword_587000_183460))
-	ccall.CallVoidPtr2(ldPtr(item, 300), memmap.PtrOff(0x5D4594, 1319108), item)
+	AsObjectP(item).ObjSubClass = object.SubClass(uint32(px) + uint32(C.dword_587000_183456))
+	AsObjectP(item).ObjFlags = object.Flags(uint32(py) + uint32(C.dword_587000_183460))
+	ccall.CallVoidPtr2((*[76]unsafe.Pointer)(item)[75], memmap.PtrOff(0x5D4594, 1319108), item)
 	// pressed is the flag 4 of the draw data of the child of the id of the dialog.
 	pressed := func(id int) bool {
 		return nox_xxx_wndGetChildByID_46B0C0((*nox_window)(C.nox_gui_itemAmount_dialog_1319228), id).draw_data.field_0&4 != 0

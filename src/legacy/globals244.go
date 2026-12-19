@@ -16,6 +16,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -62,34 +64,40 @@ func sub_479300(a1, a2, a3 C.int, a4 C.short, a5 C.int) *C.uint32_t {
 	if v6 == nil {
 		return nil
 	}
-	if ldU32(v6, 0) == 0 {
-		dr := unsafe.Pointer(nox_new_drawable_for_thing(int(a1)))
-		stU32(v6, 0, uint32(uintptr(dr)))
+	entry := (*shopGridSlot281)(v6)
+	if entry.Drawable == nil {
+		dr := AsDrawableP(unsafe.Pointer(nox_new_drawable_for_thing(int(a1))))
+		entry.Drawable = dr
 		if dr == nil {
 			return nil
 		}
-		stU32(dr, 120, ldU32(dr, 120)|0x40000000)
-		stU16(ldPtr(v6, 0), 294, uint16(a4))
-		stU16(ldPtr(v6, 0), 292, uint16(a4))
-		if ldU32(ldPtr(v6, 0), 112)&0x13001000 != 0 {
-			u := unsafe.Slice((*uint32)(unsafe.Pointer(&asDrawable((*nox_drawable)(ldPtr(v6, 0))).Union)), 4)
-			for i := 0; i < 4; i++ {
-				if int8(ldU8(intPtr(a5), i)) == -1 {
-					u[i] = 0
+		dr.ObjFlags |= object.Flags(0x40000000)
+		dr.Field_73_1 = uint16(a4)
+		dr.Field_73_2 = uint16(a4)
+		if uint32(dr.ObjClass)&0x13001000 != 0 {
+			mods := (*[4]uint32)(unsafe.Pointer(&dr.Union))
+			for i, id := range (*[4]byte)(intPtr(a5)) {
+				if id == 0xff {
+					mods[i] = 0
 				} else {
-					u[i] = uint32(uintptr(nox_xxx_modifGetDescById_413330(int32(ldU8(intPtr(a5), i)))))
+					mods[i] = uint32(uintptr(nox_xxx_modifGetDescById_413330(int32(id))))
 				}
 			}
 		}
-		stU32(v6, 4, 0)
+		entry.Count = 0
 	}
-	// (The index of the item past the count is of 32 bits: a count of -1 or -2 is of the item in
-	// the count or the drawable, as the wraps of the C code.)
-	stU32(v6, int(int32(4*(ldU32(v6, 4)+2))), uint32(a2))
-	res := ldU32(v6, 4) + 1
-	stU32(v6, 136, uint32(a3))
-	stU32(v6, 4, res)
-	return (*C.uint32_t)(unsafe.Pointer(uintptr(res)))
+	// The 32-bit byte offset wraps before the write. Negative counts can
+	// overwrite the previous fields, so read the count again afterwards.
+	slot := int32(entry.Count*4) / 4
+	if slot >= 0 && slot < int32(len(entry.Items)) {
+		entry.Items[slot] = uint32(a2)
+	} else {
+		(*[35]uint32)(v6)[slot+2] = uint32(a2)
+	}
+	res := entry.Count + 1
+	entry.Cost = uint32(a3)
+	entry.Count = res
+	return (*C.uint32_t)(unsafe.Pointer(uintptr(res))) //pointeraudit:ignore The C return type carries the new item count.
 }
 
 //export sub_4795E0
@@ -109,12 +117,12 @@ func sub_4795E0(a1, a2 C.int) C.int {
 		return res
 	}
 	v5 := intPtr(res)
-	if ldU32(v5, 112)&0x13001000 != 0 {
+	if uint32(AsDrawableP(v5).ObjClass)&0x13001000 != 0 {
 		v2 = unsafe.Pointer(&asDrawable((*nox_drawable)(v5)).Union)
 	}
 	sub_4C05F0(1, a2)
 	v10 := sub_467700(a1)
-	v9 := C.int(ldU32(v5, 108))
+	v9 := C.int(AsDrawableP(v5).TypeIDVal)
 	str := nox_strman_loadString_40F1D0(internCStr("SellLabel"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIShop.c"), 1504)
 	res = C.nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, unsafe.Pointer(C.sub_479690), unsafe.Pointer(C.sub_479680))
 	C.dword_5d4594_1098616 = 1

@@ -53,7 +53,7 @@ func droppableItem(a1 C.int) int {
 	if tbl[0].Name == nil {
 		return -1
 	}
-	typ := uint32(ldU16(intPtr(a1), 4))
+	typ := uint32((*[3]uint16)(intPtr(a1))[2])
 	for i := 0; ; i++ {
 		if tbl[i].TypeInd == typ {
 			return i
@@ -116,19 +116,14 @@ func sub_4C2DD0(a1 C.int) C.int {
 	if C.dword_5d4594_1321208 == 0 {
 		C.dword_5d4594_1321208 = C.uint32_t(typeIndByName("CarnivorousPlant"))
 	}
-	return C.int(bool2int(ldU32(intPtr(a1), 4) != uint32(C.dword_5d4594_1321208)))
+	return C.int(bool2int((*summonSlotRec)(intPtr(a1)).Type != uint32(C.dword_5d4594_1321208)))
 }
 
 // summonSlot is the first of the 4 summon slots (of 32 bytes, at 1321052) from i that is used.
 func summonSlot(i int32) *C.char {
-	type summonSlotRec struct {
-		_    [8]byte
-		Used uint32
-		_    [20]byte
-	}
-	slots := (*[4]summonSlotRec)(memmap.PtrOff(0x5D4594, 1321052))
+	slots := summonSlots()
 	for ; i < 4; i++ {
-		if slots[i].Used != 0 {
+		if slots[i].Active != 0 {
 			return (*C.char)(unsafe.Pointer(&slots[i]))
 		}
 	}
@@ -142,7 +137,7 @@ func sub_4C2D60() *C.char {
 
 //export sub_4C2D90
 func sub_4C2D90(a1 C.int) *C.char {
-	i := int32(ldU32(intPtr(a1), 24)) + 1
+	i := int32((*summonSlotRec)(intPtr(a1)).Index) + 1
 	if i >= 4 {
 		return nil
 	}
@@ -172,7 +167,7 @@ func nox_xxx_unitIsDangerous_547120(a1p, a2p *C.nox_object_t) C.short {
 		*memmap.PtrUint32(0x5D4594, 2489472) = typeIndByName("SmallToxicCloud")
 	}
 	a1, a2 := unsafe.Pointer(a1p), unsafe.Pointer(a2p)
-	flags := ldU32(a1, 8)
+	flags := (*[3]uint32)(a1)[2]
 	var res C.int
 	if flags&0x2000 != 0 {
 		res = sub_534020(C.int(uintptr(a2)))
@@ -180,9 +175,9 @@ func nox_xxx_unitIsDangerous_547120(a1p, a2p *C.nox_object_t) C.short {
 			C.dword_5d4594_2489460 = 0
 		}
 	} else {
-		typ := uint32(ldU16(a1, 4))
+		typ := uint32((*[3]uint16)(a1)[2])
 		if typ == *clouds || typ == memmap.Uint32(0x5D4594, 2489472) {
-			res = C.int(ldU32(a2, 12))
+			res = C.int((*[4]uint32)(a2)[3])
 			if res&0x200 == 0 {
 				C.dword_5d4594_2489460 = 0
 			}
@@ -228,7 +223,7 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	}
 	most := uint32(0)
 	for i := int32(0); i < n; i++ {
-		if v := ldU32(entry(i), 24); v > most {
+		if v := (*[7]uint32)(entry(i))[6]; v > most {
 			most = v
 		}
 	}
@@ -238,7 +233,7 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	same := true
 	for k := int32(0); k < n; k++ {
 		for m := int32(1); m < n; m++ {
-			if ldU32(entry(k), 24) != ldU32(entry(m), 24) {
+			if (*[7]uint32)(entry(k))[6] != (*[7]uint32)(entry(m))[6] {
 				same = false
 			}
 		}
@@ -250,8 +245,8 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	ok := func(i int32) bool {
 		e := entry(i)
 		lastMap := memmap.Uint32(0x5D4594, uintptr(int32(1525132)+int32(32*last)))
-		return ldU32(e, 24) < most && uint32(i) != last && ldU32(e, 0) != lastMap &&
-			uint32(C.dword_5d4594_1548480)-ldU32(e, 28) > 4
+		return (*[8]uint32)(e)[6] < most && uint32(i) != last && *(*uint32)(e) != lastMap &&
+			uint32(C.dword_5d4594_1548480)-(*[8]uint32)(e)[7] > 4
 	}
 	cnt := int32(0)
 	for i := int32(0); i < n; i++ {
@@ -274,3 +269,5 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 		}
 	}
 }
+
+func summonSlots() *[4]summonSlotRec { return memmap.PtrT[[4]summonSlotRec](0x5D4594, 1321052) }

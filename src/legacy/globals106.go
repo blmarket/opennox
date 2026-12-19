@@ -1,7 +1,11 @@
 package legacy
 
 import "C"
-import "github.com/opennox/opennox/v1/common/memmap"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
 
 // Functions of the tables of the kinds of objects (of 12 bytes, and of lists of ids), ported to
 // Go. They keep their C names and signatures, for the C code that calls them.
@@ -20,15 +24,15 @@ func sub_4F2EF0(a1 C.int) C.int {
 	}
 	for off := uintptr(207032); ; off += 4 {
 		l := memmap.PtrOff(0x587000, off)
-		p := ldPtr(l, 0)
+		p := *(*unsafe.Pointer)(l)
 		if p == nil {
 			break
 		}
-		if ldU32(p, 0) == 0 {
+		if *(*uint32)(p) == 0 {
 			continue
 		}
 		for i := 1; ; i++ {
-			v := ldU32(p, 4*i)
+			v := unsafe.Slice((*uint32)(p), int(i)+1)[i]
 			if C.int(v) == a1 {
 				found = true
 				break

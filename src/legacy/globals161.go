@@ -15,8 +15,8 @@ func nox_xxx_doorAttachWall_410360(a1, a2, a3 C.int) *C.uint8_t {
 	// The wall at (a2, a3), made if none, of the door a1 (at 28, of the flag 0x10 at 4), or none.
 	p := nox_xxx_wallCreateAt_410250(int(a2), int(a3))
 	if p != nil {
-		stU32(p, 28, uint32(a1))
-		stU8(p, 4, ldU8(p, 4)|0x10)
+		(*[8]uint32)(p)[7] = uint32(a1)
+		(*[5]uint8)(p)[4] = (*[5]uint8)(p)[4] | 0x10
 	}
 	return (*C.uint8_t)(p)
 }

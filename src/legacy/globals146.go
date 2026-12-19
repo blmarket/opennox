@@ -21,16 +21,18 @@ func scanInt(p *C.char) (C.int, *C.char, bool) {
 // scanWord scans a word of p (as "%s", of a terminating zero), of the rest of p, or not.
 func scanWord(p *C.char) ([]byte, *C.char, bool) {
 	isSpace := func(c byte) bool { return c == ' ' || c >= '\t' && c <= '\r' }
-	s := unsafe.Pointer(p)
+	src := unsafe.Slice((*byte)(unsafe.Pointer(p)), cstrlen(unsafe.Pointer(p))+1)
 	i := 0
-	for ldU8(s, i) != 0 && isSpace(ldU8(s, i)) {
+	for isSpace(src[i]) {
 		i++
 	}
-	var w []byte
-	for ; ldU8(s, i) != 0 && !isSpace(ldU8(s, i)); i++ {
-		w = append(w, ldU8(s, i))
+	start := i
+	for src[i] != 0 && !isSpace(src[i]) {
+		i++
 	}
-	return append(w, 0), &unsafe.Slice(p, i+1)[i], len(w) != 0
+	w := make([]byte, i-start+1)
+	copy(w, src[start:i])
+	return w, (*C.char)(unsafe.Pointer(&src[i])), i != start
 }
 
 // findSoundWord is the sound of the word w (of a terminating zero).
@@ -48,7 +50,7 @@ func sub_536580(a1 *C.char, a2 C.int) C.int {
 		if !ok {
 			break
 		}
-		stU32(p, 4*i, uint32(v))
+		(*[3]uint32)(p)[i] = uint32(v)
 		s = rest
 	}
 	return 1
@@ -58,7 +60,7 @@ func sub_536580(a1 *C.char, a2 C.int) C.int {
 func sub_536600(a1 *C.char, a2 C.int) C.int {
 	// Scans the number of a1, if any.
 	if v, _, ok := scanInt(a1); ok {
-		stU32(intPtr(a2), 0, uint32(v))
+		*(*uint32)(intPtr(a2)) = uint32(v)
 	}
 	return 1
 }
@@ -67,7 +69,7 @@ func sub_536600(a1 *C.char, a2 C.int) C.int {
 func sub_536D80(a1 *C.char, a2 C.int) C.int {
 	// Scans the number of a1, if any.
 	if v, _, ok := scanInt(a1); ok {
-		stU32(intPtr(a2), 0, uint32(v))
+		*(*uint32)(intPtr(a2)) = uint32(v)
 	}
 	return 1
 }
@@ -93,7 +95,7 @@ func sub_536B40(a1 *C.char, a2 C.int) C.int {
 		copy(unsafe.Slice((*byte)(p), len(w)), w)
 		w, _, _ = scanWord(rest)
 	}
-	stU32(p, 128, uint32(findSoundWord(w)))
+	(*[33]uint32)(p)[32] = uint32(findSoundWord(w))
 	return 1
 }
 
@@ -114,6 +116,6 @@ func sub_5364E0(a1 *C.char, a2 C.int) C.int {
 	p := intPtr(a2)
 	w, _, _ := scanWord(a1)
 	copy(unsafe.Slice((*byte)(p), 16+len(w))[16:], w)
-	stU32(p, 12, 0)
+	(*[4]uint32)(p)[3] = 0
 	return 1
 }

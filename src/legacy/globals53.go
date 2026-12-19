@@ -24,7 +24,7 @@ func nox_xxx_mathDirection4ToAngle_509E90(a1 C.int) C.int {
 func nox_xxx_xferDirectionToAngle_509E00(a1 *C.uint32_t) C.int {
 	// The angle of the direction (x, y) of -1 to 1 (of the table at 230072, of its center).
 	p := unsafe.Pointer(a1)
-	return C.int(memmap.Uint32(0x587000, uintptr(230072+4*(ldU32(p, 0)+3*ldU32(p, 4)))))
+	return C.int(memmap.Uint32(0x587000, uintptr(230072+4*(*(*uint32)(p)+3*(*[2]uint32)(p)[1]))))
 }
 
 //export nox_xxx_getQuestStage_51A930
@@ -45,8 +45,8 @@ func sub_51D2C0(a1, a2 C.int) C.int {
 //export nox_xxx_mobGetMoveAttemptTime_534810
 func nox_xxx_mobGetMoveAttemptTime_534810(a1 *nox_object_t) C.int {
 	// Whether the monster moved (of the frame at 508 of its data) for less than 3 seconds.
-	ud := ldPtr(unsafe.Pointer(a1), 748)
-	return C.int(bool2int(gameFrame()-ldU32(ud, 508) < 3*gameFPS()))
+	ud := AsObjectP(unsafe.Pointer(a1)).UpdateData
+	return C.int(bool2int(gameFrame()-asMonsterUpdate(ud).Field127 < 3*gameFPS()))
 }
 
 //export nox_xxx_mapLoadRequired_4DCC80

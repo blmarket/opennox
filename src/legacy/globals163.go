@@ -21,24 +21,24 @@ func sub_476080(a1 *C.uchar) C.int {
 	// The side (of the y of the cells of 23) of the wall a1 (of its kind at 0, and its place at 5
 	// and 6) to the player: of the bottom (of 22 more) for the player behind the diagonal.
 	p := unsafe.Pointer(a1)
-	y := 23 * int32(ldU8(p, 6))
+	y := 23 * int32((*[7]uint8)(p)[6])
 	pd := playerDrawable()
 	if pd == nil {
 		return C.int(y + 11)
 	}
 	var v1, v2 int32
-	switch ldU8(p, 0) {
+	switch *(*uint8)(p) {
 	case 0, 3, 0xB:
-		v1, v2 = -23, 23*int32(ldU8(p, 5))+22
+		v1, v2 = -23, 23*int32((*[7]uint8)(p)[5])+22
 	case 1, 4, 0xC:
-		v1, v2 = 23, 23*int32(ldU8(p, 5))
+		v1, v2 = 23, 23*int32((*[7]uint8)(p)[5])
 	default:
 		return C.int(y + 11)
 	}
-	v4 := int32(ldU32(pd, 12)) - v2
-	v5 := v1*(int32(ldU32(pd, 16))-y) - 23*v4
+	v4 := int32((*[5]uint32)(pd)[3]) - v2
+	v5 := v1*(int32((*[5]uint32)(pd)[4])-y) - 23*v4
 	if v1 < 0 {
-		v5 = 23*v4 - v1*(int32(ldU32(pd, 16))-y)
+		v5 = 23*v4 - v1*(int32((*[5]uint32)(pd)[4])-y)
 	}
 	if v5 < 0 {
 		y += 22
@@ -51,18 +51,18 @@ func sub_4761B0(a1p *nox_drawable) C.int {
 	// The side (of the y) of the drawable a1p (of its direction at 299, of its offsets at 196184)
 	// to the player: of the offset for the player on its side.
 	p := unsafe.Pointer(a1p)
-	k := uintptr(ldU8(p, 299))
+	k := uintptr((*[300]uint8)(p)[299])
 	dx := int32(memmap.Uint32(0x587000, 196184+8*k))
 	dy := int32(memmap.Uint32(0x587000, 196188+8*k))
-	res := int32(ldU32(p, 16))
+	res := int32((*[5]uint32)(p)[4])
 	pd := playerDrawable()
 	if pd == nil {
 		return C.int(res + dy/2)
 	}
-	px, py := int32(ldU32(pd, 12)), int32(ldU32(pd, 16))
-	v3 := (py-res)*dx - (px-int32(ldU32(p, 12)))*dy
+	px, py := int32((*[5]uint32)(pd)[3]), int32((*[5]uint32)(pd)[4])
+	v3 := (py-res)*dx - (px-int32((*[5]uint32)(p)[3]))*dy
 	if dx < 0 {
-		v3 = (px-int32(ldU32(p, 12)))*dy - (py-res)*dx
+		v3 = (px-int32((*[5]uint32)(p)[3]))*dy - (py-res)*dx
 	}
 	v4 := res + dy
 	if v3 >= 0 {
@@ -81,7 +81,7 @@ func gridOfType(off uintptr, a1 C.int) *C.char {
 	for v1 := uintptr(0); v1 < 2; v1++ {
 		for v3 := uintptr(0); v3 < 2; v3++ {
 			d := intPtr(C.int(memmap.Uint32(0x5D4594, off+140*v1+280*v3)))
-			if d != nil && ldU32(d, 108) == uint32(a1) && ldU32(d, 112)&0x13001000 == 0 {
+			if d != nil && AsDrawableP(d).TypeIDVal == uint32(a1) && uint32(AsDrawableP(d).ObjClass)&0x13001000 == 0 {
 				return (*C.char)(memmap.PtrOff(0x5D4594, off+140*(v1+2*v3)))
 			}
 		}

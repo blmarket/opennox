@@ -115,15 +115,15 @@ func sub_467B00(a1, a2 C.int) C.int {
 			n := sub_467810(i, x)
 			if n == 0 {
 				cnt++
-			} else if d := ldPtr(cell, 0); C.int(ldU32(d, 108)) == a1 {
+			} else if d := *(*unsafe.Pointer)(cell); C.int(AsDrawableP(d).TypeIDVal) == a1 {
 				max := C.int(31)
-				if ldU8(d, 112)&0x10 != 0 {
+				if uint8(AsDrawableP(d).ObjClass)&0x10 != 0 {
 					max = 3
 					if nox_common_gameFlags_check_40A5C0(6144) {
 						max = 9
 					}
 				}
-				if ldU32(d, 112)&0x4000000 == 0 && a2+n <= max {
+				if uint32(AsDrawableP(d).ObjClass)&0x4000000 == 0 && a2+n <= max {
 					cnt++
 				}
 			}

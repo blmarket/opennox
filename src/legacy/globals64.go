@@ -5,6 +5,7 @@ package legacy
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -63,7 +64,8 @@ func sub_4240F0(a1 C.int, a2 *C.char, a3 C.int) C.int {
 			return 0
 		}
 		if C.strcmp(a2, name) == 0 {
-			stU32(intPtr(a1), int(int32(memmap.Uint32(0x587000, uintptr(64708+8*i)))), uint32(a3))
+			offset := int(memmap.Uint32(0x587000, uintptr(64708+8*i)))
+			binary.LittleEndian.PutUint32(unsafe.Slice((*byte)(intPtr(a1)), offset+4)[offset:], uint32(a3))
 			return 1
 		}
 	}

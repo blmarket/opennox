@@ -26,7 +26,7 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *C.int) *C.int {
 	// the updates, or the type of the team bases.
 	p := unsafe.Pointer(a1p)
 	m := (*server.ModifierInitData)(unsafe.Pointer(a2))
-	if ldU32(p, 8)&0x1000 == 0 || ldU32(p, 12)&0x47F0000 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x1000 == 0 || uint32(AsObjectP(p).ObjSubClass)&0x47F0000 == 0 {
 		if !m.HasModifiers() {
 			return (*C.int)(unsafe.Pointer(&m.Field16))
 		}
@@ -36,16 +36,16 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *C.int) *C.int {
 		id = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_teambase_4E4990()))
 		*memmap.PtrUint32(0x5D4594, 1564960) = id
 	}
-	if ldU32(p, 8)&0x13001000 == 0 && uint32(ldU16(p, 4)) != id {
+	if uint32(AsObjectP(p).ObjClass)&0x13001000 == 0 && uint32(AsObjectP(p).TypeInd) != id {
 		return (*C.int)(intPtr(C.int(id)))
 	}
 	nox_xxx_unitNeedSync_4E44F0(a1p)
-	*(*server.ModifierInitData)(ldPtr(p, 692)) = *m
-	if ldU32(p, 8)&0x20400004 == 0 {
+	*(*server.ModifierInitData)(AsObjectP(p).InitData) = *m
+	if uint32(AsObjectP(p).ObjClass)&0x20400004 == 0 {
 		return sub_4E4500(a1p, 0x2000000, 512, C.int(sub_4E4C90(a1p, 0x200)))
 	}
 	for i := 0; i < 32; i++ {
-		stU32(p, 560+4*i, ldU32(p, 560+4*i)&0xFFFFF000|0x2000000)
+		AsObjectP(p).Field140[i] = AsObjectP(p).Field140[i]&0xFFFFF000 | 0x2000000
 	}
 	return (*C.int)(unsafe.Pointer(&AsObjectP(p).Init))
 }

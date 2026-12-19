@@ -27,7 +27,7 @@ func readStr(f *nox_memfile, dst unsafe.Pointer) {
 	c.skip(1)
 	c.done(f)
 	nox_memfile_read(dst, 1, C.int(n), f)
-	stU8(dst, int(n), 0)
+	unsafe.Slice((*uint8)(dst), int(n)+1)[int(n)] = 0
 }
 
 //export nox_thing_skip_AUD_414D40

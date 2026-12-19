@@ -27,15 +27,15 @@ func sendTeam(a1, a2 C.int, a3 C.short, op byte) C.char {
 	if a1 == 0 || a2 == 0 {
 		return C.char(a1)
 	}
-	team := C.char(ldU8(intPtr(a1), 57))
+	team := C.char(uint8(asTeamP(intPtr(a1)).IDVal))
 	// (As the C code: of the team as signed, and the one of a2 as unsigned.)
-	if C.int(ldU8(intPtr(a2), 4)) == C.int(team) {
+	if C.int((*[5]uint8)(intPtr(a2))[4]) == C.int(team) {
 		return team
 	}
 	// (The bytes 8 and 9 are uninitialized in the C code.)
 	var b [10]byte
 	b[0], b[1] = 0xC4, op
-	binary.LittleEndian.PutUint32(b[2:], uint32(ldU8(intPtr(a1), 57)))
+	binary.LittleEndian.PutUint32(b[2:], uint32(uint8(asTeamP(intPtr(a1)).IDVal)))
 	binary.LittleEndian.PutUint16(b[6:], uint16(a3))
 	return C.char(nox_xxx_netClientSend2_4E53C0(31, unsafe.Pointer(&b[0]), 10, 0, 1))
 }
@@ -58,11 +58,11 @@ func nox_client_invokeSpellSlot_45DA50(a1 C.int) {
 	if pi == 0 || nox_xxx_playerAnimCheck_4372B0() != 0 {
 		return
 	}
-	slot := unsafe.Pointer(&(*[1 << 16][2]uint32)(ldPtr(C.nox_xxx_aClosewoodengat_587000_133480, 204))[a1])
-	if ldU8(intPtr(C.int(pi)), 2251) != 0 {
-		nox_xxx_clientSendSpell_45DB20((*C.char)(slot), 1, C.char(ldU8(slot, 4)&1))
+	slot := &(*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Current[a1]
+	if AsPlayerP(intPtr(C.int(pi))).PlayerClass() != 0 {
+		nox_xxx_clientSendSpell_45DB20((*C.char)(unsafe.Pointer(slot)), 1, C.char(slot.Direction&1))
 	} else {
-		nox_xxx_clientSendAbil_45DAF0(C.int(ldU32(slot, 0)))
+		nox_xxx_clientSendAbil_45DAF0(C.int(slot.Spell))
 	}
 	nox_xxx_clientStoreLastButton_45DAD0(a1)
 }
@@ -90,13 +90,13 @@ func sub_451920(a2 *C.uint32_t) C.int {
 	// Resets the sound a2, and inits its timer (at 16) to 0x4000.
 	p := unsafe.Pointer(a2)
 	for _, i := range []int{0, 1, 2, 14, 15, 19, 20} {
-		stU32(p, 4*i, 0)
+		(*[49]uint32)(p)[i] = 0
 	}
-	stU32(p, 4*12, 1)
+	(*[17]uint32)(p)[12] = 1
 	for _, i := range []int{48, 18, 17, 25, 26} {
-		stU32(p, 4*i, 0)
+		(*[49]uint32)(p)[i] = 0
 	}
-	stU32(p, 4*16, 600)
+	(*[17]uint32)(p)[16] = 600
 	return C.int(sub_4862E0(unsafe.Pointer(&(*soundEvent)(p).Volume), 0x4000))
 }
 
@@ -107,7 +107,7 @@ func sub_46AF00(a1 unsafe.Pointer) *wchar2_t {
 	if a1 == nil {
 		return nil
 	}
-	v1 := ldU32(a1, 44)
+	v1 := (*[12]uint32)(a1)[11]
 	if v1&0x800 != 0 {
 		return (*wchar2_t)(intPtr(C.int(callField94((*nox_window)(a1), 16386, 0, 0))))
 	}
@@ -120,7 +120,7 @@ func sub_46AF00(a1 unsafe.Pointer) *wchar2_t {
 //export sub_4C2EF0
 func sub_4C2EF0(a1 C.int) C.int {
 	// The kind of the type a1 of things, of its subclass (at 36): 1 for 1, 2 for 2, or 4.
-	v1 := ldU32(unsafe.Pointer(nox_get_thing(int(a1))), 36)
+	v1 := (*[10]uint32)(unsafe.Pointer(nox_get_thing(int(a1))))[9]
 	if v1&1 != 0 {
 		return 1
 	}
@@ -138,8 +138,8 @@ func nox_xxx_cliUseCurePoison_4674E0(a1 C.int) {
 		return
 	}
 	if p := unsafe.Pointer(nox_xxx_cliInventoryFirstItemByTT_467520(a1)); p != nil {
-		stU32(ldPtr(p, 0), 128, ldU32(p, 4))
-		nox_xxx_clientUse_465C70(C.int(ldU32(p, 0)))
+		(*[33]uint32)(*(*unsafe.Pointer)(p))[32] = (*[2]uint32)(p)[1]
+		nox_xxx_clientUse_465C70(C.int(*(*uint32)(p)))
 	}
 }
 
@@ -148,7 +148,7 @@ func nox_xxx_clientSetAltWeapon_461550(a1 C.int) C.int {
 	// Sets the cell a1 (if any) of the inventory as the one of the secondary weapon (at 1062480, of
 	// the value of the last at 1062484), and reports its item (of its value at 4).
 	if prev := C.dword_5d4594_1062480; prev != 0 {
-		C.dword_5d4594_1062484 = C.uint32_t(ldU32(intPtr(C.int(prev)), 4))
+		C.dword_5d4594_1062484 = C.uint32_t((*[2]uint32)(intPtr(C.int(prev)))[1])
 	} else {
 		C.dword_5d4594_1062484 = 0
 	}
@@ -158,7 +158,7 @@ func nox_xxx_clientSetAltWeapon_461550(a1 C.int) C.int {
 		return nox_xxx_clientReportSecondaryWeapon_4BF010(0)
 	}
 	p := intPtr(C.int(C.dword_5d4594_1062480))
-	stU32(ldPtr(p, 0), 128, ldU32(intPtr(a1), 4))
-	stU32(p, 136, 1)
-	return nox_xxx_clientReportSecondaryWeapon_4BF010(C.int(ldU32(p, 0)))
+	(*[33]uint32)(*(*unsafe.Pointer)(p))[32] = (*[2]uint32)(intPtr(a1))[1]
+	(*[35]uint32)(p)[34] = 1
+	return nox_xxx_clientReportSecondaryWeapon_4BF010(C.int(*(*uint32)(p)))
 }

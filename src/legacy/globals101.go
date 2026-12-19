@@ -17,28 +17,28 @@ func nox_xxx_npcSetItemEquipFlags_4E4B20(a1 C.int, item *nox_object_t, a3 C.int)
 	// the bit 0x4000000 (of the kind 1024), all of them for the classes of players, the immobile
 	// and persisted ones. Its result is the end of the updates.
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
+	ud := AsObjectP(p).UpdateData
 	nox_xxx_unitNeedSync_4E44F0((*C.nox_object_t)(p))
-	if ldU32(unsafe.Pointer(item), 8)&0x1001000 != 0 {
+	if (*[3]uint32)(unsafe.Pointer(item))[2]&0x1001000 != 0 {
 		v := uint32(nox_xxx_weaponInventoryEquipFlags_415820(item))
 		if a3 == 1 {
-			stU32(ud, 2056, ldU32(ud, 2056)|v)
+			asMonsterUpdate(ud).Field514 = asMonsterUpdate(ud).Field514 | v
 		} else {
-			stU32(ud, 2056, ldU32(ud, 2056)&^v)
+			asMonsterUpdate(ud).Field514 = asMonsterUpdate(ud).Field514 &^ v
 		}
 	} else {
 		v := uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70(item))
 		if a3 == 1 {
-			stU32(ud, 2060, v|ldU32(ud, 2060))
+			asMonsterUpdate(ud).Field515 = v | asMonsterUpdate(ud).Field515
 		} else {
-			stU32(ud, 2060, ^v&ldU32(ud, 2060))
+			asMonsterUpdate(ud).Field515 = ^v & asMonsterUpdate(ud).Field515
 		}
 	}
-	if ldU32(p, 8)&0x20400004 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x20400004 == 0 {
 		return sub_4E4500((*C.nox_object_t)(p), 0x4000000, 1024, 1)
 	}
 	for i := 0; i < 32; i++ {
-		stU32(p, 560+4*i, ldU32(p, 560+4*i)&0xFFFFF000|0x4000000)
+		AsObjectP(p).Field140[i] = AsObjectP(p).Field140[i]&0xFFFFF000 | 0x4000000
 	}
 	return (*C.int)(unsafe.Pointer(&AsObjectP(p).Init))
 }

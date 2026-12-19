@@ -7,6 +7,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -21,7 +23,7 @@ func nox_xxx_playerUnsetStatus_417530(a1p *nox_playerInfo, a2 C.int) C.char {
 	// timeout of the mode and the limit, and of the bits 0x423, reports the statuses. Its result
 	// is the result of the report (of the bit 1 too), or whether of the flag 1 of the game.
 	p := unsafe.Pointer(a1p)
-	stU32(p, 3680, ldU32(p, 3680)&^uint32(a2))
+	AsPlayerP(p).Field3680 = AsPlayerP(p).Field3680 &^ uint32(a2)
 	if !nox_common_gameFlags_check_40A5C0(1) {
 		return 0
 	}
@@ -62,16 +64,16 @@ func nox_xxx_checkWinkFlags_4F7DF0(a1p *nox_object_t) C.int {
 		*memmap.PtrUint32(0x5D4594, 1568872) = v1
 	}
 	p := unsafe.Pointer(a1p)
-	v2 := ldPtr(p, 516)
-	for v2 != nil && uint32(ldU16(v2, 4)) != v1 {
-		v2 = ldPtr(v2, 512)
+	v2 := unsafe.Pointer(AsObjectP(p).Field129)
+	for v2 != nil && uint32(AsObjectP(v2).TypeInd) != v1 {
+		v2 = unsafe.Pointer(AsObjectP(v2).Field128)
 	}
 	if v2 == nil {
 		return 0
 	}
-	stU32(v2, 16, ldU32(v2, 16)&^0x40)
+	AsObjectP(v2).ObjFlags = object.Flags(uint32(AsObjectP(v2).ObjFlags) &^ 0x40)
 	nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(p).PosVec)), (*nox_object_t)(v2), 100.0)
-	stU32(v2, 520, 0)
+	(*[131]uint32)(v2)[130] = 0
 	nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v2))
 	nox_xxx_aud_501960(926, a1p, 0, 0)
 	sub_4E8290(1, 0)

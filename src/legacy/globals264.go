@@ -17,6 +17,8 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 	"github.com/opennox/opennox/v1/server"
@@ -31,9 +33,9 @@ import (
 func nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3 C.int) {
 	p1 := intPtr(a1)
 	v3 := AsObjectP(p1).UpdateData
-	if ldU8(ldPtr(v3, 276), 3680)&3 == 0 {
-		off := 168 + 4*int(ldU8(v3, 180))
-		v4 := ldPtr(v3, off)
+	if uint8(asPlayerUpdate(v3).Player.Field3680)&3 == 0 {
+		off := 168 + 4*int((*[181]uint8)(v3)[180])
+		v4 := (*[46]unsafe.Pointer)(v3)[off/4]
 		if v4 != nil {
 			v5 := C.float2{
 				field_0: C.float(math.Float32frombits(uint32(a2))),
@@ -42,8 +44,8 @@ func nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3 C.int) {
 			nox_xxx_unitMove_4E7010((*nox_object_t)(v4), &v5)
 		} else {
 			nw := nox_xxx_newObjectByTypeID_4E3810(internCStr("PlayerWaypoint"))
-			stU32(v3, off, uint32(uintptr(unsafe.Pointer(nw))))
-			nox_xxx_createAt_4DAA50((*nox_object_t)(ldPtr(v3, off)), (*nox_object_t)(p1),
+			(*[46]uint32)(v3)[off/4] = uint32(uintptr(unsafe.Pointer(nw)))
+			nox_xxx_createAt_4DAA50((*nox_object_t)((*[46]unsafe.Pointer)(v3)[off/4]), (*nox_object_t)(p1),
 				C.float(math.Float32frombits(uint32(a2))), C.float(math.Float32frombits(uint32(a3))))
 		}
 	}
@@ -61,12 +63,12 @@ func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
 			math.Sqrt(v7*v7+v6*v6)+0.1 < float64(a2) &&
 			nox_xxx_mapCheck_537110((*nox_object_t)(v3), (*nox_object_t)(intPtr(C.int(v2.caster)))) != 0 {
 			v8 := intPtr(C.int(v2.caster))
-			if ldU8(v8, 8)&4 == 4 {
-				v9 := ldPtr(v8, 748)
-				stU32(v9, 216, 0)
-				stU8(v9, 188, 0)
+			if uint8(AsObjectP(v8).ObjClass)&4 == 4 {
+				v9 := AsObjectP(v8).UpdateData
+				asPlayerUpdate(v9).SpellCastStart = 0
+				asPlayerUpdate(v9).Field47_0 = 0
 				msg := C.int(15)
-				nox_xxx_netInformTextMsg_4DA0F0(C.int(ldU8(ldPtr(v9, 276), 2064)), 0, &msg)
+				nox_xxx_netInformTextMsg_4DA0F0(C.int(asPlayerUpdate(v9).Player.PlayerInd), 0, &msg)
 				nox_xxx_aud_501960(231, (*nox_object_t)(intPtr(C.int(v2.caster))), 0, 0)
 				nox_xxx_playerSetState_4FA020((*nox_object_t)(intPtr(C.int(v2.caster))), 13)
 			}
@@ -110,13 +112,13 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *C.uchar, expecte
 		return
 	}
 	gp := unsafe.Pointer(groupPtr)
-	switch ldU8(gp, 0) {
+	switch *(*uint8)(gp) {
 	case 0:
 		if expectedType != 0 {
 			break
 		}
-		for i := ldPtr(gp, 84); i != nil; i = ldPtr(i, 8) {
-			if v5 := nox_xxx_netGetUnitByExtent_4ED020(C.int(ldU32(i, 0))); v5 != 0 {
+		for i := (*[22]unsafe.Pointer)(gp)[21]; i != nil; i = (*[3]unsafe.Pointer)(i)[2] {
+			if v5 := nox_xxx_netGetUnitByExtent_4ED020(C.int(*(*uint32)(i))); v5 != 0 {
 				ccall.CallVoidInt2(unsafe.Pointer(a3), int(v5), int(a4))
 			}
 		}
@@ -124,8 +126,8 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *C.uchar, expecte
 		if expectedType != 1 {
 			break
 		}
-		for j := ldPtr(gp, 84); j != nil; j = ldPtr(j, 8) {
-			if v7 := nox_server_getWaypointById_579C40(int(ldU32(j, 0))); v7 != nil {
+		for j := (*[22]unsafe.Pointer)(gp)[21]; j != nil; j = (*[3]unsafe.Pointer)(j)[2] {
+			if v7 := nox_server_getWaypointById_579C40(int(*(*uint32)(j))); v7 != nil {
 				ccall.CallVoidInt2(unsafe.Pointer(a3), int(uintptr(unsafe.Pointer(v7))), int(a4))
 			}
 		}
@@ -133,15 +135,15 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *C.uchar, expecte
 		if expectedType != 2 {
 			break
 		}
-		for k := ldPtr(gp, 84); k != nil; k = ldPtr(k, 8) {
-			if v9 := nox_server_getWallAtGrid_410580(int(ldU32(k, 0)), int(ldU32(k, 4))); v9 != nil {
+		for k := (*[22]unsafe.Pointer)(gp)[21]; k != nil; k = (*[3]unsafe.Pointer)(k)[2] {
+			if v9 := nox_server_getWallAtGrid_410580(int(*(*uint32)(k)), int((*[2]uint32)(k)[1])); v9 != nil {
 				ccall.CallVoidInt2(unsafe.Pointer(a3), int(uintptr(v9)), int(a4))
 			}
 		}
 		fallthrough
 	case 3:
-		for l := ldPtr(gp, 84); l != nil; l = ldPtr(l, 8) {
-			if v11 := nox_server_scriptGetGroup_57C0A0(int(ldU32(l, 0))); v11 != nil {
+		for l := (*[22]unsafe.Pointer)(gp)[21]; l != nil; l = (*[3]unsafe.Pointer)(l)[2] {
+			if v11 := nox_server_scriptGetGroup_57C0A0(int(*(*uint32)(l))); v11 != nil {
 				nox_server_scriptExecuteFnForEachGroupObj_502670((*C.uchar)(v11), expectedType, a3, a4)
 			}
 		}
@@ -190,14 +192,14 @@ func sub_504910(a1, a2 C.int) C.int {
 		v4 := float32(float64(int32(a1)))
 		v5 := float32(float64(int32(a2)))
 		for v2 != nil {
-			obj := ldPtr(v2, 0)
+			obj := *(*unsafe.Pointer)(v2)
 			nx := float32(float64(v4) + float64(AsObjectP(obj).PosVec.X))
 			ny := float32(float64(v5) + float64(AsObjectP(obj).PosVec.Y))
 			AsObjectP(obj).PosVec.X = nx
 			AsObjectP(obj).PosVec.Y = ny
 			nox_xxx_createAt_4DAA50((*nox_object_t)(obj), nil, C.float(nx), C.float(ny))
-			stU32(obj, 16, uint32(AsObjectP(obj).ObjFlags)|0x80000000)
-			v2 = ldPtr(v2, 4)
+			AsObjectP(obj).ObjFlags = object.Flags(uint32(AsObjectP(obj).ObjFlags) | 0x80000000)
+			v2 = (*[2]unsafe.Pointer)(v2)[1]
 		}
 	}
 	return 1
@@ -218,37 +220,37 @@ func nox_xxx_updateNPCAnimData_50A850(a1p *nox_object_t) C.char {
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
 	if byte(obj1.ObjSubClass)&0x10 != 0 {
-		act := ldU32(v1, 552+24*int(int8(ldU8(v1, 544))))
+		act := currentMonsterAction(v1).Action
 		if act == 16 || act == 17 {
-			stU8(v1, 483, 0)
+			asMonsterUpdate(v1).Field120_3 = 0
 			return C.char(int8(act))
 		}
 	}
-	v2b := ldU8(v1, 483)
+	v2b := asMonsterUpdate(v1).Field120_3
 	if v2b == 0 {
 		v2 := unsafe.Pointer(nox_xxx_unitNPCActionToAnim_533D00(C.int(uintptr(p1))))
 		v2b = uint8(uintptr(v2))
 		if v2 != nil {
-			n := ldU8(v2, 9)
-			stU8(v1, 480, n)
+			n := (*[11]uint8)(v2)[9]
+			asMonsterUpdate(v1).Field120_0 = n
 			if n == 0 {
-				stU8(v1, 483, 1)
+				asMonsterUpdate(v1).Field120_3 = 1
 				return C.char(int8(v2b))
 			}
-			v3 := ldU8(v1, 482) + 1
-			stU8(v1, 482, v3)
-			if int(v3) >= int(ldU8(v2, 10))+1 {
-				v4 := ldU8(v1, 481) + 1
-				stU8(v1, 482, 0)
-				stU8(v1, 481, v4)
-				v6 := ldU8(v2, 9)
+			v3 := asMonsterUpdate(v1).Field120_2 + 1
+			asMonsterUpdate(v1).Field120_2 = v3
+			if int(v3) >= int((*[11]uint8)(v2)[10])+1 {
+				v4 := asMonsterUpdate(v1).Field120_1 + 1
+				asMonsterUpdate(v1).Field120_2 = 0
+				asMonsterUpdate(v1).Field120_1 = v4
+				v6 := (*[11]uint8)(v2)[9]
 				if v4 >= v6 {
-					if ldU32(v2, 12) != 0 {
-						stU8(v1, 481, 0)
+					if (*[4]uint32)(v2)[3] != 0 {
+						asMonsterUpdate(v1).Field120_1 = 0
 						return C.char(int8(v2b))
 					}
-					stU8(v1, 481, v6-1)
-					stU8(v1, 483, 1)
+					asMonsterUpdate(v1).Field120_1 = v6 - 1
+					asMonsterUpdate(v1).Field120_3 = 1
 					return C.char(int8(v2b))
 				}
 			}
@@ -264,8 +266,8 @@ func sub_50D8D0() {
 		v2 := 1
 		for v3 := nox_xxx_getFirstPlayerUnit_4DA7C0(); v3 != nil; v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3) {
 			p3 := unsafe.Pointer(v3)
-			v4 := ldPtr(p3, 748)
-			if ldU32(ldPtr(v4, 276), 4792) == 1 && ldU32(v4, 312) == 0 &&
+			v4 := AsObjectP(p3).UpdateData
+			if asPlayerUpdate(v4).Player.Field4792 == 1 && asPlayerUpdate(v4).Field78 == 0 &&
 				float64(nox_xxx_calcDistance_4E6C00(v3, v0.obj)) < 700.0 {
 				v2 = 0
 			}
@@ -306,7 +308,7 @@ func nox_xxx_sentry_511020(a1, a2 C.int) {
 	v2 := uint32(obj1.ObjFlags)
 	if v2&0x41 == 0 &&
 		(v2&0x10 == 0 || (nox_common_gameFlags_check_40A5C0(4096) && byte(obj1.ObjClass)&2 != 0 && uint32(obj1.ObjFlags)&0x8000 != 0x8000)) &&
-		ldU32(p1, 556) != 0 {
+		AsObjectP(p1).HealthData != nil {
 		var a3 C.float2
 		if nox_xxx_mathPointOnTheLine_57C8A0(args.Line, (*C.float2)(unsafe.Pointer(&obj1.PosVec)), &a3) != 0 {
 			dx := float64(obj1.PosVec.X) - float64(a3.field_0)
@@ -315,7 +317,7 @@ func nox_xxx_sentry_511020(a1, a2 C.int) {
 			if r*r > dy*dy+dx*dx {
 				v7 := args.Source
 				v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(C.int(v7))))
-				ccall.CallVoidInt5(ldPtr(p1, 716), int(a1), int(uintptr(unsafe.Pointer(v6))), int(v7), 500, 16)
+				ccall.CallVoidInt5(AsObjectP(p1).Damage, int(a1), int(uintptr(unsafe.Pointer(v6))), int(v7), 500, 16)
 				nox_xxx_aud_501960(298, (*nox_object_t)(p1), 0, 0)
 			}
 		}
@@ -389,12 +391,12 @@ func nox_xxx_netSendSimpleObj_5188A0(a1, a2 C.int) C.int {
 	if uint32(obj2.ObjClass)&0x20000 != 0 {
 		if v2 := unsafe.Pointer(obj2.HealthData); v2 != nil {
 			v3 := obj2.UpdateData
-			if gameFrame()-ldU32(p2, 536) > 2 {
-				v4 := int16(ldU16(v2, 0))
-				v5 := int16(ldU16(v3, 96+2*int(a1)))
+			if gameFrame()-AsObjectP(p2).Frame134 > 2 {
+				v4 := int16(*(*uint16)(v2))
+				v5 := int16((*[80]uint16)(v3)[48+int(a1)])
 				if v4 != v5 {
 					nox_xxx_netReportHealthDelta_4D8760(a1, C.short(obj2.NetCode), C.short(v4-v5))
-					stU16(v3, 96+2*int(a1), ldU16(unsafe.Pointer(obj2.HealthData), 0))
+					(*[80]uint16)(v3)[48+int(a1)] = *(*uint16)(unsafe.Pointer(obj2.HealthData))
 				}
 			}
 		}
@@ -413,9 +415,9 @@ func sub_51B810(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
 	obj1 := AsObjectP(p1)
 	v2 := float64(obj1.ForceVec.X) + float64(obj1.VelVec.X)
-	v3 := ldU32(p1, 68)
-	stU32(p1, 56, ldU32(p1, 64))
-	stU32(p1, 60, v3)
+	v3 := math.Float32bits(AsObjectP(p1).NewPos.Y)
+	AsObjectP(p1).PosVec.X = math.Float32frombits(math.Float32bits(AsObjectP(p1).NewPos.X))
+	AsObjectP(p1).PosVec.Y = math.Float32frombits(v3)
 	v4 := v2 * float64(obj1.Float28)
 	obj1.VelVec.X = float32(v4)
 	v7 := float32((float64(obj1.ForceVec.Y) + float64(obj1.VelVec.Y)) * float64(obj1.Float28))

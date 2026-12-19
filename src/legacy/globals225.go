@@ -22,17 +22,17 @@ func sub_42A650(a1 *C.uchar) C.int {
 	// 0 and 1 (at 0), else 0. Returns the sprite of its definition (at 1), direction, variation and
 	// flag 8 (at 4, as 2), and sets the variation to 0 of none.
 	p := unsafe.Pointer(a1)
-	v1 := ldU8(p, 0)
-	stU8(p, 2, 0)
+	v1 := *(*uint8)(p)
+	(*[6]uint8)(p)[2] = 0
 	if v1 == 0 {
-		stU8(p, 2, ldU8(p, 5)%3)
+		(*[6]uint8)(p)[2] = (*[6]uint8)(p)[5] % 3
 	}
 	if v1 == 1 {
-		stU8(p, 2, ldU8(p, 5)%3)
+		(*[6]uint8)(p)[2] = (*[6]uint8)(p)[5] % 3
 	}
-	result := C.int(uintptr(nox_xxx_getWallSprite_46A3B0(int(ldU8(p, 1)), int(v1), int(ldU8(p, 2)), int(ldU8(p, 4)>>2&2))))
+	result := C.int(uintptr(nox_xxx_getWallSprite_46A3B0(int((*[6]uint8)(p)[1]), int(v1), int((*[6]uint8)(p)[2]), int((*[6]uint8)(p)[4]>>2&2))))
 	if result == 0 {
-		stU8(p, 2, 0)
+		(*[6]uint8)(p)[2] = 0
 	}
 	return result
 }
@@ -50,7 +50,7 @@ func sub_4678D0() C.int {
 	var v3 C.int
 	for v1 := 1; ; {
 		if 1<<v1 != 2 {
-			if uint32(1<<v1)&ldU32(v0, 4) != 0 {
+			if uint32(1<<v1)&(*[2]uint32)(v0)[1] != 0 {
 				v2 := sub_415840(1 << v1)
 				v3 = sub_461600(C.int(v2))
 				if v3 != 0 {
@@ -62,11 +62,11 @@ func sub_4678D0() C.int {
 			return 0
 		}
 	}
-	v5 := sub_461EF0(C.int(ldU32(intPtr(v3), 128)))
+	v5 := sub_461EF0(C.int((*[33]uint32)(intPtr(v3))[32]))
 	if v5 == nil {
 		return 0
 	}
-	return C.int(ldU32(ldPtr(unsafe.Pointer(v5), 0), 0))
+	return C.int(*(*uint32)(*(*unsafe.Pointer)(unsafe.Pointer(v5))))
 }
 
 //export sub_46E080
@@ -76,7 +76,7 @@ func sub_46E080(a1 C.int) C.int {
 	// 1090132; else of the flag 16, 1 for the buff 30 of its drawable. 0 of none.
 	p := intPtr(a1)
 	if nox_common_gameFlags_check_40A5C0(32) {
-		v1 := ldU32(p, 2060)
+		v1 := AsPlayerP(p).NetCodeVal
 		if v1 == uint32(memmap.Uint16(0x5D4594, 1090128)) {
 			return 2
 		}
@@ -84,11 +84,11 @@ func sub_46E080(a1 C.int) C.int {
 			return 3
 		}
 	} else if nox_common_gameFlags_check_40A5C0(64) {
-		if ldU32(p, 2060) == uint32(memmap.Uint16(0x5D4594, 1090132)) {
+		if AsPlayerP(p).NetCodeVal == uint32(memmap.Uint16(0x5D4594, 1090132)) {
 			return 4
 		}
 	} else if nox_common_gameFlags_check_40A5C0(16) {
-		if v3 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(ldU32(p, 2060))); v3 != nil {
+		if v3 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(AsPlayerP(p).NetCodeVal)); v3 != nil {
 			if nox_client_drawable_testBuff_4356C0(v3, 30) {
 				return 1
 			}

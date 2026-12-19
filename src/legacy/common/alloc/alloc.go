@@ -138,30 +138,27 @@ func strlen[T comparable](s *T) int {
 		return 0
 	}
 	var zero T
-	elem := unsafe.Sizeof(zero)
-	n := 0
-	for *s != zero {
-		n++
-		s = (*T)(unsafe.Add(unsafe.Pointer(s), elem))
+	for n := 0; ; n++ {
+		if unsafe.Slice(s, n+1)[n] == zero {
+			return n
+		}
 	}
-	return n
 }
 
 func strlenN[T comparable](s *T, max int) int {
-	if s == nil {
+	if s == nil || max == 0 {
 		return 0
 	}
+	if max < 0 {
+		return strlen(s)
+	}
 	var zero T
-	elem := unsafe.Sizeof(zero)
-	n := 0
-	for *s != zero {
-		s = (*T)(unsafe.Add(unsafe.Pointer(s), elem))
-		if n == max {
+	for n := 0; n < max; n++ {
+		if unsafe.Slice(s, n+1)[n] == zero {
 			return n
 		}
-		n++
 	}
-	return n
+	return max
 }
 
 func strlenS[T comparable](s []T) int {

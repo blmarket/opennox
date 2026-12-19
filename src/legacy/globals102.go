@@ -23,50 +23,50 @@ func nox_xxx_updateToggle_53B060(a1 *C.uint32_t) C.char {
 	// and the update (of 8). Its result is the low byte of the flags.
 	p := unsafe.Pointer(a1)
 	obj := (*nox_object_t)(p)
-	d := ldPtr(p, 748)
-	if ldU32(p, 16)&0x1000000 == 0 {
-		v := ldU32(d, 0) &^ 9
-		stU32(d, 0, v)
+	d := (*server.TriggerUpdateData)(AsObjectP(p).UpdateData)
+	if uint32(AsObjectP(p).ObjFlags)&0x1000000 == 0 {
+		v := d.Field0 &^ 9
+		d.Field0 = v
 		return C.char(v)
 	}
-	if ldU8(d, 0)&8 == 0 {
-		stU8(d, 8, 0)
-		stU32(p, 136, gameFrame())
+	if uint8(d.Field0)&8 == 0 {
+		d.Field8 = 0
+		AsObjectP(p).Field34 = gameFrame()
 		nox_xxx_servMarkObjAnimFrame_4E4880(C.int(uintptr(p)), 0)
 	}
-	switch ldU8(d, 8) {
+	switch d.Field8 {
 	case 0:
-		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 != 0 {
-			nox_xxx_aud_501960(int32(ldU32(d, 36)), obj, 0, 0)
+		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 != 0 {
+			nox_xxx_aud_501960(int32(d.PressSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(C.int(uintptr(p)), 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Second), intPtr(C.int(ldU32(d, 4))), p, 10)
-			stU8(d, 8, 3)
-			stU32(p, 136, gameFrame()+gameFPS())
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Second), intPtr(C.int(d.Field4)), p, 10)
+			d.Field8 = 3
+			AsObjectP(p).Field34 = gameFrame() + gameFPS()
 		}
 	case 1:
-		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 != 0 {
-			nox_xxx_aud_501960(int32(ldU32(d, 40)), obj, 0, 0)
+		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 != 0 {
+			nox_xxx_aud_501960(int32(d.ReleaseSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(C.int(uintptr(p)), 0)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Third), nil, p, 11)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Third), nil, p, 11)
 			st := uint8(0)
-			if ldU32(d, 0)&2 != 0 {
+			if d.Field0&2 != 0 {
 				st = 5
 			}
-			stU8(d, 8, st)
-			stU32(p, 136, gameFrame()+gameFPS())
+			d.Field8 = st
+			AsObjectP(p).Field34 = gameFrame() + gameFPS()
 		}
 	case 3:
-		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 == 0 {
-			stU8(d, 8, 1)
+		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 == 0 {
+			d.Field8 = 1
 		}
 	}
-	v := ldU32(d, 0)
+	v := d.Field0
 	if v&1 != 0 {
 		v |= 4
 	} else {
 		v &^= 4
 	}
-	stU32(d, 0, v&^1|8)
+	d.Field0 = v&^1 | 8
 	return C.char(v)
 }
 
@@ -76,11 +76,11 @@ func nox_xxx_elevatorAud_53B490(a1, a2 C.int) {
 	// for a2, or else of its stop (of the next sound).
 	p := intPtr(a1)
 	var snd int32
-	switch ldU16(p, 24) {
+	switch AsObjectP(p).Material {
 	case 8:
 		snd = 257
 	case 16:
-		switch f := ldU32(p, 12); {
+		switch f := uint32(AsObjectP(p).ObjSubClass); {
 		case f&0x20 != 0:
 			snd = 253
 		case f&0x40 != 0:
@@ -90,7 +90,7 @@ func nox_xxx_elevatorAud_53B490(a1, a2 C.int) {
 		}
 	case 32:
 		snd = 249
-		if ldU8(p, 12)&2 != 0 {
+		if uint8(AsObjectP(p).ObjSubClass)&2 != 0 {
 			snd = 255
 		}
 	default:

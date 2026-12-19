@@ -26,20 +26,20 @@ func sub_4BD280(a1, a2 C.int) *C.uint32_t {
 	if result != nil {
 		buf := unsafe.Slice((*byte)(result), sz)
 		off := 4
-		stU32(result, 0, uint32(uintptr(unsafe.Pointer(&buf[off]))))
+		*(*uint32)(result) = uint32(uintptr(unsafe.Pointer(&buf[off])))
 		if a1 != 1 {
 			v5 := a1 - 1
 			for {
 				v5--
 				nextOff := off + v2
-				stU32(unsafe.Pointer(&buf[off]), 0, uint32(uintptr(unsafe.Pointer(&buf[nextOff]))))
+				*(*uint32)(unsafe.Pointer(&buf[off])) = uint32(uintptr(unsafe.Pointer(&buf[nextOff])))
 				off = nextOff
 				if v5 == 0 {
 					break
 				}
 			}
 		}
-		stU32(unsafe.Pointer(&buf[off]), 0, 0)
+		*(*uint32)(unsafe.Pointer(&buf[off])) = 0
 	}
 	return (*C.uint32_t)(result)
 }
@@ -54,7 +54,7 @@ func sub_4BD2D0(lpMem unsafe.Pointer) {
 func sub_4BD7A0(lpMem *C.nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr(ldPtr(ldPtr(p, 172), 8), p)
+	ccall.CallVoidPtr((*[3]unsafe.Pointer)((*[44]unsafe.Pointer)(p)[43])[2], p)
 	C.free(p)
 }
 
@@ -64,23 +64,23 @@ func sub_4BD840(a3 *C.nox_audio_voice_t) {
 	// updates cleared), at 112 (of none, cleared too) and at 116 (of none), and of the timers of
 	// its channel (at 132): at 88, and at 184 (of none).
 	p := unsafe.Pointer(a3)
-	v1 := ldPtr(p, 132)
+	v1 := unsafe.Pointer(uintptr(AsDrawableP(p).Field_33))
 	v2 := unsafe.Pointer(&a3.field_176[0])
 	sub_4864A0(v2)
 	sub_486570(v2, unsafe.Pointer(&a3.field_16[0]))
 	sub_486620(unsafe.Pointer(&a3.field_16[0]))
-	if ldU32(p, 112) != 0 {
-		sub_486570(v2, ldPtr(p, 112))
-		sub_486620(ldPtr(p, 112))
+	if uint32(AsDrawableP(p).ObjClass) != 0 {
+		sub_486570(v2, (*[30]unsafe.Pointer)(p)[28])
+		sub_486620((*[30]unsafe.Pointer)(p)[28])
 	}
-	if v3 := ldPtr(p, 116); v3 != nil {
+	if v3 := (*[30]unsafe.Pointer)(p)[29]; v3 != nil {
 		sub_486570(v2, v3)
 	}
 	sub_486570(v2, unsafe.Pointer(&(*struct {
 		_      [88]byte
 		Timers [96]byte
 	})(v1).Timers[0]))
-	if ldU32(v1, 184) != 0 {
-		sub_486570(v2, ldPtr(v1, 184))
+	if (*[47]uint32)(v1)[46] != 0 {
+		sub_486570(v2, (*[47]unsafe.Pointer)(v1)[46])
 	}
 }

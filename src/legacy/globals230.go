@@ -31,7 +31,7 @@ func nox_xxx_wndEdit_488830(a1 C.int) C.int {
 	}
 	win := intPtr(a1)
 	draw := unsafe.Pointer(C.nox_xxx_wndEditDrawNoImage_488160)
-	if int8(ldU8(win, 4)) < 0 {
+	if int8(uint8(AsWindowP(win).Flags)) < 0 {
 		draw = unsafe.Pointer(C.nox_xxx_wndEditDrawWithImage_488870)
 	}
 	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), unsafe.Pointer(C.nox_xxx_wndEditProc_487D70), draw, nil))
@@ -47,7 +47,7 @@ func sub_4CAFB0(a1 C.int) C.int {
 	}
 	win := intPtr(a1)
 	draw := unsafe.Pointer(C.sub_4CAFF0)
-	if int8(ldU8(win, 4)) < 0 {
+	if int8(uint8(AsWindowP(win).Flags)) < 0 {
 		draw = unsafe.Pointer(C.sub_4CB1A0)
 	}
 	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), nil, draw, nil))
@@ -64,30 +64,30 @@ func nox_xxx_wndScrollBoxButtonCreate_4B5640(a1, a2, a3 C.int) C.int {
 	// the height of a1 at 12 for the style 0x10 of the horizontal sliders at 8 of a3, of the width
 	// of a1 at 8 and 10 high otherwise.
 	win, src := intPtr(a1), intPtr(a3)
-	v3 := ldU32(src, 68)
+	v3 := asWindowDataP(src).TextColorVal
 	data, free := alloc.New(gui.WindowData{})
 	defer free()
 	d := unsafe.Pointer(data)
 	status := a2&^0x10 | 0xC
-	stU32(d, 16, uint32(a1))
-	stU32(d, 8, 1)
-	stU32(d, 68, v3)
+	(*[5]uint32)(d)[4] = uint32(a1)
+	(*[3]uint32)(d)[2] = 1
+	asWindowDataP(d).TextColorVal = v3
 	if status&0x80 == 0 {
-		stU32(d, 52, ldU32(src, 52))
-		stU32(d, 28, ldU32(src, 20))
-		stU32(d, 20, ldU32(src, 28))
+		asWindowDataP(d).SelColorVal = asWindowDataP(src).SelColorVal
+		asWindowDataP(d).EnColorVal = asWindowDataP(src).BgColorVal
+		asWindowDataP(d).BgColorVal = asWindowDataP(src).EnColorVal
 	} else {
-		stU32(d, 32, ldU32(src, 32))
-		stU32(d, 48, ldU32(src, 48))
-		stU32(d, 56, ldU32(src, 56))
-		stU32(d, 24, ldU32(src, 24))
-		stU32(d, 40, ldU32(src, 40))
+		(*[15]uint32)(d)[8] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).EnImageHnd)))
+		(*[15]uint32)(d)[12] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).DisImageHnd)))
+		(*[15]uint32)(d)[14] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).SelImageHnd)))
+		(*[7]uint32)(d)[6] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).BgImageHnd)))
+		(*[15]uint32)(d)[10] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).HlImageHnd)))
 	}
 	var btn *nox_window
-	if ldU8(src, 8)&0x10 != 0 {
-		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, 10, C.int(ldU32(win, 12)), (*C.nox_window_data)(d))
+	if uint8(asWindowDataP(src).Style)&0x10 != 0 {
+		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, 10, C.int(uint32(AsWindowP(win).SizeVal.Y)), (*C.nox_window_data)(d))
 	} else {
-		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, C.int(ldU32(win, 8)), 10, (*C.nox_window_data)(d))
+		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, C.int(uint32(AsWindowP(win).SizeVal.X)), 10, (*C.nox_window_data)(d))
 	}
 	return C.int(uintptr(unsafe.Pointer(btn)))
 }

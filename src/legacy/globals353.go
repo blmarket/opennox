@@ -49,21 +49,21 @@ func nox_xxx_genReadSpellSet_51EFB0(a1 C.int, a2 *C.FILE) C.int {
 		if nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(buf)) == 0 {
 			return 0
 		}
-		if strings.EqualFold("END", GoString((*C.char)(buf))) || ldU32(p, 1096) >= 137 {
+		if strings.EqualFold("END", GoString((*C.char)(buf))) || (*themeSettings)(p).SpellCount >= 137 {
 			break
 		}
 		v2 := nox_xxx_mapGenSpellIdByName_51E1D0((*C.char)(buf))
 		if v2 != 0 {
-			cnt := ldU32(p, 1096)
-			stU32(p, 548+4*int(cnt), uint32(v2))
-			stU32(p, 1096, cnt+1)
+			cnt := (*themeSettings)(p).SpellCount
+			(*themeSettings)(p).Spells[cnt] = uint32(v2)
+			(*themeSettings)(p).SpellCount = cnt + 1
 		}
 	}
 	return 1
 }
 
-func genReadItemSet(a1 C.int, a2 *C.FILE, keyword string, headOff, cntOff int) C.int {
-	p := intPtr(a1)
+func genReadItemSet(a1 C.int, a2 *C.FILE, keyword string, kind int) C.int {
+	set := &(*themeSettings)(intPtr(a1)).ItemSets[kind]
 	buf := memmap.PtrOff(0x5D4594, 2487264)
 	C.dword_5d4594_2487524 = 0
 	for {
@@ -92,16 +92,16 @@ func genReadItemSet(a1 C.int, a2 *C.FILE, keyword string, headOff, cntOff int) C
 			}
 			if !strings.EqualFold("TEMPLATE", GoString(&v2.obj_type[0])) {
 				v2.next = nil
-				v3 := (*C.nox_mapgen_itemSet_t)(ldPtr(p, headOff))
+				v3 := (*C.nox_mapgen_itemSet_t)(u32Ptr(set.Head))
 				if v3 != nil {
 					for i := v3.next; i != nil; i = i.next {
 						v3 = i
 					}
 					v3.next = v2
-					stU32(p, cntOff, ldU32(p, cntOff)+1)
+					set.Count = set.Count + 1
 				} else {
-					stU32(p, headOff, uint32(uintptr(unsafe.Pointer(v2))))
-					stU32(p, cntOff, ldU32(p, cntOff)+1)
+					set.Head = uint32(uintptr(unsafe.Pointer(v2)))
+					set.Count = set.Count + 1
 				}
 			} else {
 				C.dword_5d4594_2487524 = C.uint32_t(uintptr(unsafe.Pointer(v2)))
@@ -117,7 +117,7 @@ func genReadItemSet(a1 C.int, a2 *C.FILE, keyword string, headOff, cntOff int) C
 
 //export nox_xxx_genReadWeaponSet_51F030
 func nox_xxx_genReadWeaponSet_51F030(a1 C.int, a2 *C.FILE) C.int {
-	return genReadItemSet(a1, a2, "WEAPON", 1100, 1104)
+	return genReadItemSet(a1, a2, "WEAPON", 0)
 }
 
 //export sub_51F230
@@ -223,7 +223,7 @@ func sub_51F230(a1 *C.nox_mapgen_itemSet_t, a2 *C.FILE) C.int {
 
 //export nox_xxx_genReadArmorSet_51F640
 func nox_xxx_genReadArmorSet_51F640(a1 C.int, a2 *C.FILE) C.int {
-	return genReadItemSet(a1, a2, "ARMOR", 1108, 1112)
+	return genReadItemSet(a1, a2, "ARMOR", 1)
 }
 
 //export nox_xxx_genReadExit_51F800
@@ -267,18 +267,18 @@ func nox_xxx_genReadExit_51F800(a1 C.int, a2 *C.FILE) C.int {
 				return 0
 			}
 			dirTok := GoString((*C.char)(buf))
-			cnt = ldU32(p, 472)
-			dirOff := int(216 + (cnt << 6) + 60)
+			cnt = (*themeSettings)(p).ExitCount
+
 			if strings.EqualFold("NORTH", dirTok) {
-				stU32(p, dirOff, 0)
+				(*themeSettings)(p).Exits[cnt].Direction = 0
 			} else if strings.EqualFold("SOUTH", dirTok) {
-				stU32(p, dirOff, 1)
+				(*themeSettings)(p).Exits[cnt].Direction = 1
 			} else if strings.EqualFold("EAST", dirTok) {
-				stU32(p, dirOff, 2)
+				(*themeSettings)(p).Exits[cnt].Direction = 2
 			} else if strings.EqualFold("WEST", dirTok) {
-				stU32(p, dirOff, 3)
+				(*themeSettings)(p).Exits[cnt].Direction = 3
 			}
-			stU32(p, 472, cnt+1)
+			(*themeSettings)(p).ExitCount = cnt + 1
 		}
 	}
 	return 1
@@ -314,7 +314,7 @@ func nox_xxx_genReadDecor_51F9F0(a1 *C.uint32_t, a2 *C.FILE) C.int {
 	} else {
 		return 0
 	}
-	a1p := unsafe.Pointer(a1)
+	settings := (*themeSettings)(unsafe.Pointer(a1))
 	for {
 		if nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(buf)) == 0 {
 			return 0
@@ -323,21 +323,25 @@ func nox_xxx_genReadDecor_51F9F0(a1 *C.uint32_t, a2 *C.FILE) C.int {
 		if strings.EqualFold("END", tok) {
 			switch v3.kind {
 			case 0:
-				v3.next = (*C.nox_mapgen_decor_t)(ldPtr(a1p, 22*4))
-				stU32(a1p, 22*4, uint32(uintptr(unsafe.Pointer(v3))))
-				stU32(a1p, 23*4, ldU32(a1p, 23*4)+1)
+				group := &settings.Decor[0]
+				v3.next = (*C.nox_mapgen_decor_t)(intPtr(group.Head))
+				group.Head = C.int(uintptr(unsafe.Pointer(v3)))
+				group.Count++
 			case 1:
-				v3.next = (*C.nox_mapgen_decor_t)(ldPtr(a1p, 30*4))
-				stU32(a1p, 30*4, uint32(uintptr(unsafe.Pointer(v3))))
-				stU32(a1p, 31*4, ldU32(a1p, 31*4)+1)
+				group := &settings.Decor[1]
+				v3.next = (*C.nox_mapgen_decor_t)(intPtr(group.Head))
+				group.Head = C.int(uintptr(unsafe.Pointer(v3)))
+				group.Count++
 			case 2:
-				v3.next = (*C.nox_mapgen_decor_t)(ldPtr(a1p, 38*4))
-				stU32(a1p, 38*4, uint32(uintptr(unsafe.Pointer(v3))))
-				stU32(a1p, 39*4, ldU32(a1p, 39*4)+1)
+				group := &settings.Decor[2]
+				v3.next = (*C.nox_mapgen_decor_t)(intPtr(group.Head))
+				group.Head = C.int(uintptr(unsafe.Pointer(v3)))
+				group.Count++
 			case 3:
-				v3.next = (*C.nox_mapgen_decor_t)(ldPtr(a1p, 46*4))
-				stU32(a1p, 46*4, uint32(uintptr(unsafe.Pointer(v3))))
-				stU32(a1p, 47*4, ldU32(a1p, 47*4)+1)
+				group := &settings.Decor[3]
+				v3.next = (*C.nox_mapgen_decor_t)(intPtr(group.Head))
+				group.Head = C.int(uintptr(unsafe.Pointer(v3)))
+				group.Count++
 			}
 			return 1
 		}

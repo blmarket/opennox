@@ -56,11 +56,11 @@ static uint32_t c296_htonl(uint32_t v) {
 */
 import "C"
 import (
-	"github.com/opennox/opennox/v1/server"
 	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_wallMath_427F30
@@ -156,56 +156,98 @@ func newReportNames(count C.size_t) []*reportName {
 	return names
 }
 
+// The two WOL report formats share the string widths but use different
+// headers and player columns. All column storage belongs to the C allocator.
+type gameReport struct {
+	_                          [6]byte
+	Count                      int16
+	MaxPlayers, ID, SKU, Style int32
+	Clan, Teams, Tournament    byte
+	_                          byte
+	Duration, Limit, TimeLimit int32
+	Restricted                 byte
+	_                          [3]byte
+	MinE, MaxE, MinP, MaxP     int32
+	Video, Server              byte
+	_                          [2]byte
+	Spells                     [3]int32
+	_                          [8]byte
+	Weapons                    [3]byte
+	_                          byte
+	Armor, Staff               int32
+	Scenario, Name             [256]C.char
+	Names                      **reportName
+	IP, Connection             *uint32
+	Class, CMP                 *byte
+	Durations                  *uint32
+	PAR                        *byte
+	Extra                      unsafe.Pointer
+}
+
+type scoreReport struct {
+	Count                                                int16
+	_                                                    [2]byte
+	ID, SKU, Style                                       int32
+	Tournament                                           byte
+	_                                                    [3]byte
+	Duration                                             int32
+	Scenario, Name                                       [256]C.char
+	Names                                                **reportName
+	IP, CSTS, HSTS, MKLS, ANKS, GNDS, SECS, BPTS, Scores *uint32
+	Class                                                *byte
+}
+
+type reportPlayer struct {
+	Name           [12]C.char
+	IP, Connection uint32
+	Class, CMP     byte
+	_              [2]byte
+	Time           int32
+	PAR            byte
+	_              [3]byte
+}
+
 //export sub_4282F0
 func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
-	v3 := intPtr(a1)
-	if p := ldPtr(v3, 608); p != nil {
-		cnt := uint32(int32(C.dword_5d4594_741332))
-		for _, name := range unsafe.Slice((**reportName)(p), cnt) {
+	r := (*gameReport)(intPtr(a1))
+	if r.Names != nil {
+		for _, name := range unsafe.Slice(r.Names, uint32(C.dword_5d4594_741332)) {
 			C.free(unsafe.Pointer(name))
 		}
-		C.free(p)
-		stU32(v3, 608, 0)
+		C.free(unsafe.Pointer(r.Names))
 	}
-	for _, off := range []int{612, 616, 620, 624, 628, 632} {
-		if p := ldPtr(v3, off); p != nil {
-			C.free(p)
-			stU32(v3, off, 0)
-		}
-	}
-	v6 := 4 * a3
+	C.free(unsafe.Pointer(r.IP))
+	C.free(unsafe.Pointer(r.Connection))
+	C.free(unsafe.Pointer(r.Class))
+	C.free(unsafe.Pointer(r.CMP))
+	C.free(unsafe.Pointer(r.Durations))
+	C.free(unsafe.Pointer(r.PAR))
 	names := newReportNames(a3)
-	stU32(v3, 608, uint32(uintptr(unsafe.Pointer(unsafe.SliceData(names)))))
-	stU32(v3, 612, uint32(uintptr(C.calloc(1, v6))))
-	stU32(v3, 616, uint32(uintptr(C.calloc(1, v6))))
-	stU32(v3, 620, uint32(uintptr(C.calloc(1, a3))))
-	stU32(v3, 624, uint32(uintptr(C.calloc(1, a3))))
-	stU32(v3, 628, uint32(uintptr(C.calloc(1, v6))))
-	result := C.calloc(1, a3)
-	stU32(v3, 632, uint32(uintptr(result)))
+	r.Names = unsafe.SliceData(names)
+	r.IP = (*uint32)(C.calloc(a3, 4))
+	r.Connection = (*uint32)(C.calloc(a3, 4))
+	r.Class = (*byte)(C.calloc(a3, 1))
+	r.CMP = (*byte)(C.calloc(a3, 1))
+	r.Durations = (*uint32)(C.calloc(a3, 4))
+	r.PAR = (*byte)(C.calloc(a3, 1))
+	result := unsafe.Pointer(r.PAR)
 	if a3 != 0 {
-		j := int32(a2) + 16
-		for v8 := C.size_t(0); v8 < a3; v8++ {
-			v9 := intPtr(C.int(j))
-			C.strcpy(&names[v8][0], (*C.char)(intPtr(C.int(j-16))))
-			stU32(ldPtr(v3, 612), int(4*v8), ldU32(intPtr(C.int(j-4)), 0))
-			stU32(ldPtr(v3, 616), int(4*v8), ldU32(v9, 0))
-			stU8(ldPtr(v3, 620), int(v8), ldU8(v9, 4))
-			stU8(ldPtr(v3, 624), int(v8), ldU8(v9, 5))
-			stU8(ldPtr(v3, 632), int(v8), ldU8(v9, 12))
-			v10 := ldI32(v9, 8)
-			v11 := int32(C.time(nil)) - v10
-			stU32(v9, 8, uint32(v11))
-			stU32(ldPtr(v3, 628), int(4*v8), uint32(v11))
-			result = u32Ptr(uint32(a3))
-			j += 32
+		players := unsafe.Slice((*reportPlayer)(intPtr(a2)), a3)
+		for i := range players {
+			pl := &players[i]
+			C.strcpy(&names[i][0], &pl.Name[0])
+			unsafe.Slice(r.IP, a3)[i] = pl.IP
+			unsafe.Slice(r.Connection, a3)[i] = pl.Connection
+			unsafe.Slice(r.Class, a3)[i] = pl.Class
+			unsafe.Slice(r.CMP, a3)[i] = pl.CMP
+			unsafe.Slice(r.PAR, a3)[i] = pl.PAR
+			pl.Time = int32(C.time(nil)) - pl.Time
+			unsafe.Slice(r.Durations, a3)[i] = uint32(pl.Time)
 		}
-		stU16(v3, 6, uint16(a3))
-		C.dword_5d4594_741332 = C.uint32_t(a3)
-	} else {
-		stU16(v3, 6, 0)
-		C.dword_5d4594_741332 = 0
+		result = u32Ptr(uint32(a3))
 	}
+	r.Count = int16(a3)
+	C.dword_5d4594_741332 = C.uint32_t(a3)
 	return result
 }
 
@@ -218,20 +260,20 @@ func sub_4285C0(a1 *C.short) *C.char {
 		C.dword_5d4594_741332 = C.uint32_t(int32(cnt))
 		return (*C.char)(intPtr(res))
 	}
-	v2 := unsafe.Pointer(a1)
+	r := (*scoreReport)(unsafe.Pointer(a1))
 	n := C.size_t(cnt)
 	names := newReportNames(n)
-	stU32(v2, 134*4, uint32(uintptr(unsafe.Pointer(unsafe.SliceData(names)))))
-	stU32(v2, 135*4, uint32(uintptr(C.calloc(n, 4))))
-	stU32(v2, 144*4, uint32(uintptr(C.calloc(1, n))))
-	stU32(v2, 136*4, uint32(uintptr(C.calloc(1, 4*n))))
-	stU32(v2, 137*4, uint32(uintptr(C.calloc(n, 4))))
-	stU32(v2, 138*4, uint32(uintptr(C.calloc(1, 4*n))))
-	stU32(v2, 139*4, uint32(uintptr(C.calloc(1, 4*n))))
-	stU32(v2, 140*4, uint32(uintptr(C.calloc(n, 4))))
-	stU32(v2, 141*4, uint32(uintptr(C.calloc(1, 4*n))))
-	stU32(v2, 142*4, uint32(uintptr(C.calloc(1, 4*n))))
-	stU32(v2, 143*4, uint32(uintptr(C.calloc(n, 4))))
+	r.Names = unsafe.SliceData(names)
+	r.IP = (*uint32)(C.calloc(n, 4))
+	r.Class = (*byte)(C.calloc(n, 1))
+	r.CSTS = (*uint32)(C.calloc(n, 4))
+	r.HSTS = (*uint32)(C.calloc(n, 4))
+	r.MKLS = (*uint32)(C.calloc(n, 4))
+	r.ANKS = (*uint32)(C.calloc(n, 4))
+	r.GNDS = (*uint32)(C.calloc(n, 4))
+	r.SECS = (*uint32)(C.calloc(n, 4))
+	r.BPTS = (*uint32)(C.calloc(n, 4))
+	r.Scores = (*uint32)(C.calloc(n, 4))
 	v20 := 0
 	v12 := C.nox_common_playerInfoGetFirst_416EA0()
 	result := (*C.char)(unsafe.Pointer(v12))
@@ -241,16 +283,16 @@ func sub_4285C0(a1 *C.short) *C.char {
 			if p12.Field4792 != 0 {
 				C.strcpy(&names[v20][0], (*C.char)(unsafe.Pointer(&p12.Field2096Buf[0])))
 				v13 := C.nox_xxx_net_getIP_554200(C.int(p12.PlayerInd) + 1)
-				stU32(ldPtr(v2, 135*4), 4*v20, uint32(C.c296_htonl(C.uint32_t(v13))))
-				stU8(ldPtr(v2, 144*4), v20, byte(p12.Info().PlayerClass()))
-				stU32(ldPtr(v2, 136*4), 4*v20, p12.Field4688)
-				stU32(ldPtr(v2, 137*4), 4*v20, p12.Field4688)
-				stU32(ldPtr(v2, 138*4), 4*v20, p12.Field4664)
-				stU32(ldPtr(v2, 139*4), 4*v20, p12.Field4660)
-				stU32(ldPtr(v2, 140*4), 4*v20, p12.Field4668)
-				stU32(ldPtr(v2, 141*4), 4*v20, p12.Field4672)
-				stU32(ldPtr(v2, 142*4), 4*v20, p12.Field4684)
-				stU32(ldPtr(v2, 143*4), 4*v20, uint32(C.sub_4D6540(C.int(p12.PlayerInd))))
+				unsafe.Slice(r.IP, n)[v20] = uint32(C.c296_htonl(C.uint32_t(v13)))
+				unsafe.Slice(r.Class, n)[v20] = byte(p12.Info().PlayerClass())
+				unsafe.Slice(r.CSTS, n)[v20] = p12.Field4688
+				unsafe.Slice(r.HSTS, n)[v20] = p12.Field4688
+				unsafe.Slice(r.MKLS, n)[v20] = p12.Field4664
+				unsafe.Slice(r.ANKS, n)[v20] = p12.Field4660
+				unsafe.Slice(r.GNDS, n)[v20] = p12.Field4668
+				unsafe.Slice(r.SECS, n)[v20] = p12.Field4672
+				unsafe.Slice(r.BPTS, n)[v20] = p12.Field4684
+				unsafe.Slice(r.Scores, n)[v20] = uint32(C.sub_4D6540(C.int(p12.PlayerInd)))
 				v20++
 			}
 			v12 = C.nox_common_playerInfoGetNext_416EE0(v12)
@@ -507,21 +549,21 @@ func nox_server_mapRWWindowWalls_4292C0(a1 *C.uint32_t) C.int {
 				if a1 != nil {
 					v3 := unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70())
 					C.sub_428170(unsafe.Pointer(a1), &v9)
-					v7.field_0 += C.int(int32(v9.field_0)/23) - C.int(ldU32(v3, 0))
-					v7.field_4 += C.int(int32(v9.field_4)/23) - C.int(ldU32(v3, 4))
+					v7.field_0 += C.int(int32(v9.field_0)/23) - C.int(*(*uint32)(v3))
+					v7.field_4 += C.int(int32(v9.field_4)/23) - C.int((*[2]uint32)(v3)[1])
 				}
 				if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 					v4 := C.nox_xxx_cliWallGet_5042F0(v7.field_0, v7.field_4)
 					if v4 != nil {
-						v2 = ldPtr(unsafe.Pointer(v4), 0)
+						v2 = *(*unsafe.Pointer)(unsafe.Pointer(v4))
 					}
 				} else {
 					v2 = unsafe.Pointer(C.nox_server_getWallAtGrid_410580(v7.field_0, v7.field_4))
 				}
 				if v2 != nil {
-					stU8(v2, 4, ldU8(v2, 4)|0x40)
+					(*[5]uint8)(v2)[4] = (*[5]uint8)(v2)[4] | 0x40
 					if int16(v5) < 2 {
-						stU8(v2, 2, 0)
+						(*[5]uint8)(v2)[2] = 0
 					}
 				}
 				v6++
@@ -592,20 +634,20 @@ func nox_server_mapRWDestructableWalls_429530(a1 *C.uint32_t) C.int {
 				if a1 != nil {
 					v3 := unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70())
 					C.sub_428170(unsafe.Pointer(a1), &v9)
-					v7.field_0 += C.int(int32(v9.field_0)/23) - C.int(ldU32(v3, 0))
-					v7.field_4 += C.int(int32(v9.field_4)/23) - C.int(ldU32(v3, 4))
+					v7.field_0 += C.int(int32(v9.field_0)/23) - C.int(*(*uint32)(v3))
+					v7.field_4 += C.int(int32(v9.field_4)/23) - C.int((*[2]uint32)(v3)[1])
 				}
 				if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 					v4 := C.nox_xxx_cliWallGet_5042F0(v7.field_0, v7.field_4)
 					if v4 != nil {
-						v2 = ldPtr(unsafe.Pointer(v4), 0)
+						v2 = *(*unsafe.Pointer)(unsafe.Pointer(v4))
 					}
 				} else {
 					v2 = unsafe.Pointer(C.nox_server_getWallAtGrid_410580(v7.field_0, v7.field_4))
 				}
 				if v2 != nil {
-					stU8(v2, 4, ldU8(v2, 4)|8)
-					stU16(v2, 10, memmap.Uint16(0x5D4594, 741344))
+					(*[5]uint8)(v2)[4] = (*[5]uint8)(v2)[4] | 8
+					(*[6]uint16)(v2)[5] = memmap.Uint16(0x5D4594, 741344)
 					*memmap.PtrUint32(0x5D4594, 741344)++
 					if !bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 						C.nox_xxx_wallBreackableListAdd_410840(v2)
@@ -696,8 +738,8 @@ func nox_server_mapRWSecretWalls_4297C0(a1 *C.uint32_t) C.int {
 		if a1 != nil {
 			v5 := unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70())
 			C.sub_428170(unsafe.Pointer(a1), &v12)
-			v2.x += C.int(int32(v12.field_0)/23) - C.int(ldU32(v5, 0))
-			v2.y += C.int(int32(v12.field_4)/23) - C.int(ldU32(v5, 4))
+			v2.x += C.int(int32(v12.field_0)/23) - C.int(*(*uint32)(v5))
+			v2.y += C.int(int32(v12.field_4)/23) - C.int((*[2]uint32)(v5)[1])
 		}
 		var v7 unsafe.Pointer
 		if !bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
@@ -708,15 +750,15 @@ func nox_server_mapRWSecretWalls_4297C0(a1 *C.uint32_t) C.int {
 			if v6 == nil {
 				v7 = v10
 			} else {
-				v7 = ldPtr(unsafe.Pointer(v6), 0)
+				v7 = *(*unsafe.Pointer)(unsafe.Pointer(v6))
 				v10 = v7
 			}
 		}
 		if v7 != nil {
-			v8 := ldU8(v7, 4)
-			stU32(v7, 28, uint32(uintptr(unsafe.Pointer(v2))))
-			stU8(v7, 4, v8|4)
-			stU16(v7, 10, memmap.Uint16(0x5D4594, 741352))
+			v8 := (*[5]uint8)(v7)[4]
+			(*[8]uint32)(v7)[7] = uint32(uintptr(unsafe.Pointer(v2)))
+			(*[5]uint8)(v7)[4] = v8 | 4
+			(*[6]uint16)(v7)[5] = memmap.Uint16(0x5D4594, 741352)
 			*memmap.PtrUint32(0x5D4594, 741352)++
 			v2.wall = C.uint32_t(uintptr(v7))
 			if v2.state == 0 {
@@ -859,15 +901,15 @@ func nox_server_mapRWWallMap_429B20(a1 *C.uint32_t) C.int {
 			var v17 unsafe.Pointer
 			skipSet0 := false
 			if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
-				v17 = ldPtr(unsafe.Pointer(C.sub_504290(C.char(v30), C.char(ay2))), 0)
+				v17 = *(*unsafe.Pointer)(unsafe.Pointer(C.sub_504290(C.char(v30), C.char(ay2))))
 			} else {
 				v19 := unsafe.Pointer(C.nox_server_getWallAtGrid_410580(C.int(v30), C.int(ay2)))
 				v17 = v19
 				if v19 != nil {
 					if v31&1 != 0 {
-						stU8(v19, 0, uint8(C.nox_xxx_wall_42A6C0(C.uchar(ldU8(v19, 0)), C.uchar(v24b))))
+						*(*uint8)(v19) = uint8(C.nox_xxx_wall_42A6C0(C.uchar(*(*uint8)(v19)), C.uchar(v24b)))
 					} else {
-						stU8(v19, 0, v24b)
+						*(*uint8)(v19) = v24b
 					}
 					skipSet0 = true
 				} else {
@@ -1107,7 +1149,7 @@ func sub_42A150(a1 C.short, a2 *C.uint32_t) C.int {
 						var v23 byte
 						if v22 != nil {
 							if v30&1 != 0 {
-								v23 = uint8(C.nox_xxx_wall_42A6C0(C.uchar(ldU8(v22, 0)), C.uchar(v27)))
+								v23 = uint8(C.nox_xxx_wall_42A6C0(C.uchar(*(*uint8)(v22)), C.uchar(v27)))
 							} else {
 								v23 = v27
 							}
@@ -1121,7 +1163,7 @@ func sub_42A150(a1 C.short, a2 *C.uint32_t) C.int {
 						asWallP(v21).Dir0 = v23
 					} else {
 						v20 := C.sub_504290(C.char(v17+int32(memmap.Uint8(0x5D4594, 741360))), C.char(v4+int32(memmap.Uint8(0x5D4594, 741368))))
-						v21 = ldPtr(unsafe.Pointer(v20), 0)
+						v21 = *(*unsafe.Pointer)(unsafe.Pointer(v20))
 						asWallP(v21).Dir0 = v27
 					}
 					if v19 != 0 {
@@ -1272,7 +1314,7 @@ func sub_42ABF0(a1 C.int, a2 C.int, a3 C.int) {
 		if v5 < 0 {
 			v5 = -v5
 		}
-		stU8(dst, int(i), uint8(v5))
+		unsafe.Slice((*uint8)(dst), a2)[i] = uint8(v5)
 		v3 = sub_42AAA0(&a3)
 	}
 }

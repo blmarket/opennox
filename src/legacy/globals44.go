@@ -37,10 +37,10 @@ func nox_xxx_playerForceSendLessons_416E50(a1 C.int) *C.char {
 	// 2056) for a1. Its result is of the end of the list.
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
 		p := unsafe.Pointer(it)
-		stU32(p, 2136, 0)
-		stU32(p, 2140, 0)
+		AsPlayerP(p).Lessons = int32(0)
+		AsPlayerP(p).Field2140 = 0
 		if a1 != 0 {
-			if u := ldPtr(p, 2056); u != nil {
+			if u := unsafe.Pointer(AsPlayerP(p).PlayerUnit); u != nil {
 				nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(u))
 			}
 		}
@@ -53,7 +53,7 @@ func nox_xxx_netNeedTimestampStatus_4174F0(a1p *nox_playerInfo, a2 C.int) C.int 
 	// Sets the flags a2 of the status (at 3680) of the player a1, and reports it for the flag 1 of
 	// the game, of the flags 0x423. Its result is of the flag or the report.
 	p := unsafe.Pointer(a1p)
-	stU32(p, 3680, ldU32(p, 3680)|uint32(a2))
+	AsPlayerP(p).Field3680 = AsPlayerP(p).Field3680 | uint32(a2)
 	res := C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(1))))
 	if res != 0 && a2&0x423 != 0 {
 		res = nox_xxx_netReportPlayerStatus_417630(a1p)
@@ -69,9 +69,9 @@ func nox_xxx_sendAllClientStatus_4175C0(a1 C.int) *C.char {
 		p := unsafe.Pointer(it)
 		var buf [7]byte
 		buf[0] = 106
-		binary.LittleEndian.PutUint16(buf[1:], ldU16(p, 2060))
-		binary.LittleEndian.PutUint32(buf[3:], ldU32(p, 3680)&0x423)
-		nox_xxx_netSendPacket_4E5030(C.int(ldU8(intPtr(a1), 2064)), unsafe.Pointer(&buf[0]), 7, 0, 0, 1)
+		binary.LittleEndian.PutUint16(buf[1:], uint16(AsPlayerP(p).NetCodeVal))
+		binary.LittleEndian.PutUint32(buf[3:], AsPlayerP(p).Field3680&0x423)
+		nox_xxx_netSendPacket_4E5030(C.int(AsPlayerP(intPtr(a1)).PlayerInd), unsafe.Pointer(&buf[0]), 7, 0, 0, 1)
 	}
 	return nil
 }
@@ -86,7 +86,7 @@ func nox_xxx_countObserverPlayers_425BF0() C.int {
 	}
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
 		p := unsafe.Pointer(it)
-		if v := ldU32(p, 3680); v&1 != 0 && v&0x20 == 0 && ldU8(p, 2064) != 31 {
+		if v := AsPlayerP(p).Field3680; v&1 != 0 && v&0x20 == 0 && AsPlayerP(p).PlayerInd != 31 {
 			n++
 		}
 	}
@@ -98,10 +98,10 @@ func nox_xxx_comJournalEntryUpdate_427720(a1 C.int, a2 *C.char, a3 C.short) C.in
 	// Updates the entry a2 (of the flags a3) of the journal of the player of the unit a1 (at 276 of
 	// its data), and sends it to the player (of its index at 2064, but 31). Its result is of the
 	// update or the send.
-	pi := ldPtr(ldPtr(intPtr(a1), 748), 276)
+	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)
 	res := nox_xxx_journalUpdateEntry_4276B0((*C.nox_playerInfo)(pi), a2, a3)
-	if res != 0 && ldU8(pi, 2064) != 31 {
-		res = nox_xxx_netSendJournalUpdate_4D9500(C.int(ldU8(pi, 2064)), res)
+	if res != 0 && AsPlayerP(pi).PlayerInd != 31 {
+		res = nox_xxx_netSendJournalUpdate_4D9500(C.int(AsPlayerP(pi).PlayerInd), res)
 	}
 	return res
 }

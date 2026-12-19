@@ -16,7 +16,7 @@ import (
 func nox_xxx_mapgen_521C60(theme C.int, rules *C.nox_mapgen_foreach_t) C.int {
 	for obj := sub_504980(); obj != 0; obj = sub_5049C0(obj) {
 		for rule := rules; rule != nil; rule = rule.next {
-			if C.uint32_t(ldU16(intPtr(obj), 4)) == rule.type_id {
+			if C.uint32_t((*[3]uint16)(intPtr(obj))[2]) == rule.type_id {
 				nox_xxx_mapgen_521FE0(theme, obj, rule.contains)
 				break
 			}
@@ -143,7 +143,7 @@ func nox_xxx_mapGenMakeEnchantedItem_5221A0(name *C.char, set *C.nox_mapgen_item
 }
 
 func mapGenThemeItem(theme C.int, kind C.uint32_t, name *C.char) *C.uint32_t {
-	off := 1100 + 8*int(kind-3)
-	sets := (*C.nox_mapgen_itemSet_t)(ldPtr(intPtr(theme), off))
-	return nox_xxx_mapGenMakeEnchantedItem_5221A0(name, sets, C.int(ldU32(intPtr(theme), off+4)))
+	set := &(*themeSettings)(intPtr(theme)).ItemSets[kind-3]
+	sets := (*C.nox_mapgen_itemSet_t)(u32Ptr(set.Head))
+	return nox_xxx_mapGenMakeEnchantedItem_5221A0(name, sets, C.int(set.Count))
 }

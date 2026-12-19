@@ -17,7 +17,7 @@ import (
 // playerUnitFrom is the first unit (at 2056) of the players from the player info p, or nil.
 func playerUnitFrom(p *nox_playerInfo) *nox_object_t {
 	for ; p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-		if u := ldPtr(unsafe.Pointer(p), 2056); u != nil {
+		if u := unsafe.Pointer(AsPlayerP(unsafe.Pointer(p)).PlayerUnit); u != nil {
 			return (*nox_object_t)(u)
 		}
 	}
@@ -32,7 +32,7 @@ func nox_xxx_getFirstPlayerUnit_4DA7C0() *nox_object_t {
 //export nox_xxx_getNextPlayerUnit_4DA7F0
 func nox_xxx_getNextPlayerUnit_4DA7F0(obj *nox_object_t) *nox_object_t {
 	p := unsafe.Pointer(obj)
-	if p == nil || ldU8(p, 8)&4 == 0 {
+	if p == nil || (*[9]uint8)(p)[8]&4 == 0 {
 		return nil
 	}
 	pi := (*nox_playerInfo)(unitPlayerInfo(p))
@@ -44,7 +44,7 @@ func sub_516570() C.int {
 	// Ends the chapter, for the observer (or the last player of a unit).
 	var pi unsafe.Pointer
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if pi = unitPlayerInfo(unsafe.Pointer(u)); ldU8(pi, 2064) == 31 {
+		if pi = unitPlayerInfo(unsafe.Pointer(u)); AsPlayerP(pi).PlayerInd == 31 {
 			break
 		}
 	}
@@ -52,7 +52,7 @@ func sub_516570() C.int {
 	if pi == nil {
 		return 0
 	}
-	return nox_xxx_netSendChapterEnd_4D9560(C.int(ldU8(pi, 2064)), C.char(memmap.Uint8(0x5D4594, 2386828)), C.int(memmap.Int32(0x5D4594, 2386832)))
+	return nox_xxx_netSendChapterEnd_4D9560(C.int(AsPlayerP(pi).PlayerInd), C.char(memmap.Uint8(0x5D4594, 2386828)), C.int(memmap.Int32(0x5D4594, 2386832)))
 }
 
 //export sub_4E5450

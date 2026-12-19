@@ -18,7 +18,7 @@ func nox_xxx_newPlayerSendAllPlayers_4DE300(a1 C.int) *C.char {
 	// player, or of 0 here.)
 	var buf [132]byte
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
-		ind := ldU8(unsafe.Pointer(it), 2064)
+		ind := AsPlayerP(unsafe.Pointer(it)).PlayerInd
 		if C.int(ind) == a1 || ind == 31 && noxflags.HasEngine(noxflags.EngineNoRendering) {
 			continue
 		}

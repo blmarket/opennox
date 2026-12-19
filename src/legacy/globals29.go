@@ -12,17 +12,17 @@ import "unsafe"
 //export nox_xxx_netReportEnchant_4D8F90
 func nox_xxx_netReportEnchant_4D8F90(a1 C.int, a2 *C.uint32_t) C.int {
 	p := unsafe.Pointer(a2)
-	return netSend(a1, pkt([]byte{90}, unitCode(p), ldU32(p, 340)), 1, true)
+	return netSend(a1, pkt([]byte{90}, unitCode(p), (*[86]uint32)(p)[85]), 1, true)
 }
 
 //export nox_xxx_netReportObjHidden_4D8FD0
 func nox_xxx_netReportObjHidden_4D8FD0(a1 C.int, a2 *C.uint32_t) {
 	p := unsafe.Pointer(a2)
-	if ldU32(p, 8)&0x800000 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x800000 == 0 {
 		return
 	}
 	op := byte(56)
-	if ldU32(p, 16)&0x1000000 != 0 {
+	if uint32(AsObjectP(p).ObjFlags)&0x1000000 != 0 {
 		op = 55
 	}
 	netSend(a1, pkt([]byte{op}, unitCode(p)), 1, false)
@@ -30,7 +30,7 @@ func nox_xxx_netReportObjHidden_4D8FD0(a1 C.int, a2 *C.uint32_t) {
 
 //export nox_xxx_netFxShield_0_4D9200
 func nox_xxx_netFxShield_0_4D9200(a1, a2 C.int) C.int {
-	b := pkt([]byte{109}, ldU16(intPtr(a2), 36))
+	b := pkt([]byte{109}, uint16(AsObjectP(intPtr(a2)).NetCode))
 	if nox_common_gameFlags_check_40A5C0(0x8000000) {
 		b[2] |= 0x80
 	}
@@ -53,7 +53,7 @@ func journalMsg(op byte, name unsafe.Pointer, val uint16) []byte {
 	b := make([]byte, 68)
 	b[0], b[1] = 0xD5, op
 	for i := 0; i < 64; i++ {
-		if b[2+i] = ldU8(name, i); b[2+i] == 0 {
+		if b[2+i] = (*[64]uint8)(name)[i]; b[2+i] == 0 {
 			break
 		}
 	}
@@ -64,7 +64,7 @@ func journalMsg(op byte, name unsafe.Pointer, val uint16) []byte {
 //export nox_xxx_netSendJournalAdd_4D9440
 func nox_xxx_netSendJournalAdd_4D9440(a1 C.int, a2p *C.nox_playerInfo_journal) C.int {
 	p := unsafe.Pointer(a2p)
-	return netSend(a1, journalMsg(1, p, ldU16(p, 72)), 1, false)
+	return netSend(a1, journalMsg(1, p, (*[37]uint16)(p)[36]), 1, false)
 }
 
 //export nox_xxx_netSendJournalRemove_4D94A0
@@ -75,7 +75,7 @@ func nox_xxx_netSendJournalRemove_4D94A0(a1 C.int, a2 *C.char) C.int {
 //export nox_xxx_netSendJournalUpdate_4D9500
 func nox_xxx_netSendJournalUpdate_4D9500(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	return netSend(a1, journalMsg(3, p, ldU16(p, 72)), 1, false)
+	return netSend(a1, journalMsg(3, p, (*[37]uint16)(p)[36]), 1, false)
 }
 
 //export nox_xxx_netSendChapterEnd_4D9560
@@ -139,23 +139,23 @@ func sub_4D9CF0(a1 C.int) C.int {
 
 //export sub_4D9D20
 func sub_4D9D20(a1 C.int, a2p *nox_object_t) C.int {
-	return netSend(a1, pkt([]byte{0xF0, 1}, ldU16(unsafe.Pointer(a2p), 36)), 1, true)
+	return netSend(a1, pkt([]byte{0xF0, 1}, (*[19]uint16)(unsafe.Pointer(a2p))[18]), 1, true)
 }
 
 //export sub_4D9D60
 func sub_4D9D60(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	return netSend(a1, pkt([]byte{0xF0, 4, ldU8(ldPtr(p, 748), 320)}, ldU16(p, 36)), 1, false)
+	return netSend(a1, pkt([]byte{0xF0, 4, (*[321]uint8)(AsObjectP(p).UpdateData)[320]}, uint16(AsObjectP(p).NetCode)), 1, false)
 }
 
 //export sub_4D9DF0
 func sub_4D9DF0(a1, a2 C.int, a3 C.char) C.int {
-	return netSend(a1, pkt([]byte{0xF0, 22, byte(a3)}, ldU16(intPtr(a2), 36)), 1, false)
+	return netSend(a1, pkt([]byte{0xF0, 22, byte(a3)}, (*[19]uint16)(intPtr(a2))[18]), 1, false)
 }
 
 //export sub_4D9E30
 func sub_4D9E30(a1, a2 C.int, a3 C.char) C.int {
-	return netSend(a1, pkt([]byte{0xF0, 23, byte(a3)}, ldU16(intPtr(a2), 36)), 1, false)
+	return netSend(a1, pkt([]byte{0xF0, 23, byte(a3)}, (*[19]uint16)(intPtr(a2))[18]), 1, false)
 }
 
 //export nox_xxx_netGauntlet_4D9E70

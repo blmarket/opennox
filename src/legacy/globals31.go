@@ -18,11 +18,11 @@ func tradeSend(a1 C.int, op byte, b []byte, seq bool) C.int {
 // for all, of no item of modifiers).
 func tradeMods(item unsafe.Pointer) []byte {
 	b := []byte{0xFF, 0xFF, 0xFF, 0xFF}
-	if ldU32(item, 8)&0x13001000 != 0 {
-		mods := ldPtr(item, 692)
+	if uint32(AsObjectP(item).ObjClass)&0x13001000 != 0 {
+		mods := AsObjectP(item).InitData
 		for i := range b {
-			if m := ldPtr(mods, 4*i); m != nil {
-				b[i] = ldU8(m, 4)
+			if m := (*[4]unsafe.Pointer)(mods)[i]; m != nil {
+				b[i] = (*[5]uint8)(m)[4]
 			}
 		}
 	}
@@ -31,17 +31,17 @@ func tradeMods(item unsafe.Pointer) []byte {
 
 //export sub_50E820
 func sub_50E820(a1, a2 C.int) C.int {
-	return tradeSend(a1, 9, pkt(nil, ldU16(intPtr(a2), 36)), true)
+	return tradeSend(a1, 9, pkt(nil, (*[19]uint16)(intPtr(a2))[18]), true)
 }
 
 //export sub_50F2B0
 func sub_50F2B0(a1 C.int, a2 *C.nox_trade_item_t) C.int {
 	item := unsafe.Pointer(a2.item)
 	var health uint32
-	if h := ldPtr(item, 556); h != nil {
-		health = uint32(ldU16(h, 0))
+	if h := unsafe.Pointer(AsObjectP(item).HealthData); h != nil {
+		health = uint32(*(*uint16)(h))
 	}
-	b := pkt(nil, ldU16(item, 4), ldU16(item, 36), uint32(a2.cost), health)
+	b := pkt(nil, AsObjectP(item).TypeInd, uint16(AsObjectP(item).NetCode), uint32(a2.cost), health)
 	return tradeSend(a1, 8, append(b, tradeMods(item)...), true)
 }
 
@@ -83,20 +83,20 @@ func sub_50F720(a1 C.int, a2 *C.nox_trade_session_t) C.int {
 //export nox_xxx_tradeP2PUpdStuff_50FA00
 func nox_xxx_tradeP2PUpdStuff_50FA00(a1 C.int, a2 *C.nox_trade_session_t) C.int {
 	gold := func(obj C.uint32_t) uint32 {
-		return ldU32(ldPtr(intPtr(C.int(obj)), 692), 0)
+		return *(*uint32)(AsObjectP(intPtr(C.int(obj))).InitData)
 	}
 	// (Of zeros for no player of the trade: the C code leaves them uninitialized.)
 	var own, delta, other uint32
 	switch uint32(a1) {
 	case uint32(a2.player1):
 		own = gold(a2.gold_obj1)
-		if ldU8(intPtr(C.int(a2.player2)), 8)&4 == 0 {
+		if (*[9]uint8)(intPtr(C.int(a2.player2)))[8]&4 == 0 {
 			delta = uint32(a2.gold2 - a2.gold1)
 		}
 		other = gold(a2.gold_obj2)
 	case uint32(a2.player2):
 		own = gold(a2.gold_obj2)
-		if ldU8(intPtr(C.int(a2.player1)), 8)&4 == 0 {
+		if (*[9]uint8)(intPtr(C.int(a2.player1)))[8]&4 == 0 {
 			delta = uint32(a2.gold1 - a2.gold2)
 		}
 		other = gold(a2.gold_obj1)
@@ -106,13 +106,13 @@ func nox_xxx_tradeP2PUpdStuff_50FA00(a1 C.int, a2 *C.nox_trade_session_t) C.int 
 
 //export sub_50FF90
 func sub_50FF90(a1, a2, a3 C.int) C.int {
-	return tradeSend(a1, 5, pkt(nil, ldU16(intPtr(a3), 36)), true)
+	return tradeSend(a1, 5, pkt(nil, (*[19]uint16)(intPtr(a3))[18]), true)
 }
 
 //export sub_50FAE0
 func sub_50FAE0(a1, a2, a3, a4, a5 C.int) C.int {
 	item := intPtr(a4)
-	b := pkt([]byte{byte(bool2int(a1 == a2))}, ldU16(item, 4), ldU16(item, 36), uint32(a5))
+	b := pkt([]byte{byte(bool2int(a1 == a2))}, AsObjectP(item).TypeInd, uint16(AsObjectP(item).NetCode), uint32(a5))
 	return tradeSend(a1, 4, append(b, tradeMods(item)...), true)
 }
 

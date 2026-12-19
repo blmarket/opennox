@@ -59,7 +59,7 @@ func sub_467CA0() C.int {
 		res = C.int(C.dword_5d4594_1062508)
 		if res != 0 {
 			p := intPtr(res)
-			res = C.int(callField94((*nox_window)(p), 16394, int(ldU32(ldPtr(p, 32), 4)), 0))
+			res = C.int(callField94((*nox_window)(p), 16394, int((*[2]uint32)((*[9]unsafe.Pointer)(p)[8])[1]), 0))
 		}
 	}
 	return res
@@ -90,8 +90,8 @@ func sub_446780() C.int {
 	nox_xxx_windowFocus_46B500(nil)
 	nox_window_set_hidden(winAt(C.dword_5d4594_826028), 1)
 	p, p2 := intPtr(C.int(C.dword_5d4594_826028)), intPtr(C.int(C.dword_5d4594_826032))
-	stU32(p, 4, ldU32(p, 4)&0xFFFFFFF7)
-	stU32(p2, 4, ldU32(p2, 4)&0xFFFFFFF7)
+	(*[2]uint32)(p)[1] = (*[2]uint32)(p)[1] & 0xFFFFFFF7
+	(*[2]uint32)(p2)[1] = (*[2]uint32)(p2)[1] & 0xFFFFFFF7
 	callField94(winAt(C.dword_5d4594_826032), 16399, 0, 0)
 	return 1
 }
@@ -109,8 +109,8 @@ func sub_46A6A0() C.int {
 	nox_xxx_wnd_46C6E0(winAt(C.dword_5d4594_1064856))
 	nox_window_set_hidden(winAt(C.dword_5d4594_1064856), 1)
 	p, p2 := intPtr(C.int(C.dword_5d4594_1064856)), intPtr(C.int(C.dword_5d4594_1064860))
-	stU32(p, 4, ldU32(p, 4)&0xFFFFFFF7)
-	stU32(p2, 4, ldU32(p2, 4)&0xFFFFFFF7)
+	(*[2]uint32)(p)[1] = (*[2]uint32)(p)[1] & 0xFFFFFFF7
+	(*[2]uint32)(p2)[1] = (*[2]uint32)(p2)[1] & 0xFFFFFFF7
 	set_dword_5d4594_3799468(1)
 	C.dword_5d4594_1064868 = 0
 	return 1

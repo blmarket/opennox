@@ -12,6 +12,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
@@ -20,12 +22,12 @@ import (
 func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
-	v2 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
-	if ldU32(p2, 8)&0x1001000 == 0 || ldU32(p2, 16)&0x100 == 0 {
+	v2 := AsObjectP(p1).UpdateData
+	if uint32(AsObjectP(p2).ObjClass)&0x1001000 == 0 || uint32(AsObjectP(p2).ObjFlags)&0x100 == 0 {
 		return 0
 	}
 	found := false
-	for it := uintptr(ldU32(p1, 504)); it != 0; it = uintptr(ldU32(unsafe.Pointer(it), 496)) {
+	for it := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); it != 0; it = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(it)).InvNextItem)) {
 		if it == uintptr(uint32(a2)) {
 			found = true
 			break
@@ -34,16 +36,16 @@ func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 	if !found {
 		return 0
 	}
-	stU8(v2, 2068, 0)
-	stU32(p2, 16, ldU32(p2, 16)&^uint32(0x100))
-	if ldU8(p1, 12)&0x10 != 0 {
+	(*[2069]uint8)(v2)[2068] = 0
+	AsObjectP(p2).ObjFlags = object.Flags(uint32(AsObjectP(p2).ObjFlags) &^ uint32(0x100))
+	if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
 		nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(p2), 0)
 	}
-	if ldU8(p2, 12)&0xC != 0 {
+	if uint8(AsObjectP(p2).ObjSubClass)&0xC != 0 {
 		sub_53A0F0(a1, 1, 1)
 	}
-	if ldU8(p2, 12)&2 == 0 {
-		stU32(v2, 2064, 0)
+	if uint8(AsObjectP(p2).ObjSubClass)&2 == 0 {
+		asMonsterUpdate(v2).Field516 = 0
 	}
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(p2), a1)
 	sub_4FEB60(a1, a2)
@@ -53,8 +55,8 @@ func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 //export sub_53A0F0
 func sub_53A0F0(a1, a2, a3 C.int) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	for v3 := uintptr(ldU32(p1, 504)); v3 != 0; v3 = uintptr(ldU32(unsafe.Pointer(v3), 496)) {
-		if ldU32(unsafe.Pointer(v3), 16)&0x100 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(v3))) == 2 {
+	for v3 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v3 != 0; v3 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v3)).InvNextItem)) {
+		if uint32(AsObjectP(unsafe.Pointer(v3)).ObjFlags)&0x100 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(v3))) == 2 {
 			nox_xxx_playerDequipWeapon_53A140((*C.uint32_t)(p1), (*C.nox_object_t)(unsafe.Pointer(v3)), a2, a3)
 			return
 		}
@@ -66,17 +68,17 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 	p1 := unsafe.Pointer(a1)
 	pi := unsafe.Pointer(item)
 	eflags := nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi))
-	if ldU32(p1, 8)&2 != 0 {
+	if uint32(AsObjectP(p1).ObjClass)&2 != 0 {
 		return nox_xxx_equipWeaponNPC_53A030(C.int(uintptr(p1)), C.int(uintptr(pi)))
 	}
-	if ldU32(p1, 8)&4 == 0 || ldU32(pi, 8)&0x1001000 == 0 {
+	if uint32(AsObjectP(p1).ObjClass)&4 == 0 || uint32(AsObjectP(pi).ObjClass)&0x1001000 == 0 {
 		return 0
 	}
-	v10 := unsafe.Pointer(uintptr(ldU32(p1, 187*4)))
-	if ldU8(v10, 88) == 1 {
+	v10 := AsObjectP(p1).UpdateData
+	if (*[89]uint8)(v10)[88] == 1 {
 		C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 	}
-	v11 := uintptr(ldU32(v10, 104))
+	v11 := uintptr((*[27]uint32)(v10)[26])
 	if v11 == 0 || (v11 != uintptr(pi) && eflags != 2) {
 		return 0
 	}
@@ -84,37 +86,37 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 		sub_53A0F0(C.int(uintptr(p1)), a3, a4)
 	}
 	sub_4FEB60(C.int(uintptr(p1)), C.int(uintptr(pi)))
-	pl := unsafe.Pointer(uintptr(ldU32(v10, 276)))
+	pl := unsafe.Pointer(asPlayerUpdate(v10).Player)
 	if eflags == 2 {
-		stU32(pi, 16, ldU32(pi, 16)&0xFFFFFEFF)
-		stU32(pl, 4, ldU32(pl, 4)&0xFFFFFFFD)
+		AsObjectP(pi).ObjFlags = object.Flags(uint32(AsObjectP(pi).ObjFlags) & 0xFFFFFEFF)
+		AsPlayerP(pl).WeaponEquip = AsPlayerP(pl).WeaponEquip & 0xFFFFFFFD
 		if a3 != 0 {
-			nox_xxx_netReportDequip_4D8590(C.int(ldU8(pl, 2064)), (*nox_object_t)(pi))
+			nox_xxx_netReportDequip_4D8590(C.int(AsPlayerP(pl).PlayerInd), (*nox_object_t)(pi))
 		}
 		if a4 != 0 {
 			nox_xxx_netReportDequip_4D84C0(255, (*nox_object_t)(pi))
 		}
-	} else if v13 := uintptr(ldU32(v10, 104)); v13 != 0 {
+	} else if v13 := uintptr((*[27]uint32)(v10)[26]); v13 != 0 {
 		p13 := unsafe.Pointer(v13)
-		stU32(p13, 16, ldU32(p13, 16)&0xFFFFFEFF)
-		stU32(pl, 4, ldU32(pl, 4)&^uint32(nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p13))))
+		AsObjectP(p13).ObjFlags = object.Flags(uint32(AsObjectP(p13).ObjFlags) & 0xFFFFFEFF)
+		AsPlayerP(pl).WeaponEquip = AsPlayerP(pl).WeaponEquip &^ uint32(nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p13)))
 		if a3 != 0 {
-			nox_xxx_netReportDequip_4D8590(C.int(ldU8(pl, 2064)), (*nox_object_t)(p13))
+			nox_xxx_netReportDequip_4D8590(C.int(AsPlayerP(pl).PlayerInd), (*nox_object_t)(p13))
 		}
 		if a4 != 0 {
 			nox_xxx_netReportDequip_4D84C0(255, (*nox_object_t)(pi))
 		}
-		stU32(v10, 104, 0)
+		(*[27]uint32)(v10)[26] = 0
 	}
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(pi), C.int(uintptr(p1)))
 	if C.gameex_flags&2 != 0 {
 		sub_980523((*nox_object_t)(p1))
-		v16 := unsafe.Pointer(uintptr(ldU32(p1, 187*4)))
-		w108 := uintptr(ldU32(v16, 108))
+		v16 := AsObjectP(p1).UpdateData
+		w108 := uintptr((*[28]uint32)(v16)[27])
 		if w108 == 0 || nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(w108)))&0x7FFE40C == 0 {
-			pl2 := unsafe.Pointer(uintptr(ldU32(v16, 276)))
-			v17 := uintptr(ldU32(pl2, 2500))
-			if v17 != 0 && ldU8(unsafe.Pointer(v17), 16) == 16 {
+			pl2 := unsafe.Pointer(asPlayerUpdate(v16).Player)
+			v17 := uintptr((*[626]uint32)(pl2)[625])
+			if v17 != 0 && uint8(AsObjectP(unsafe.Pointer(v17)).ObjFlags) == 16 {
 				C.nox_xxx_playerTryEquip_4F2F70((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(v17)))
 			} else if v18 := sub_9805EB((*C.nox_object_t)(p1)); v18 != nil {
 				C.nox_xxx_playerTryEquip_4F2F70((*C.nox_object_t)(p1), v18)
@@ -128,12 +130,12 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 func nox_xxx_NPCEquipWeapon_53A2C0(a1 C.int, item *C.nox_object_t) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	pi := unsafe.Pointer(item)
-	v2 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
-	if ldU32(pi, 8)&0x1001000 == 0 || ldU32(pi, 16)&0x100 != 0 {
+	v2 := AsObjectP(p1).UpdateData
+	if uint32(AsObjectP(pi).ObjClass)&0x1001000 == 0 || uint32(AsObjectP(pi).ObjFlags)&0x100 != 0 {
 		return 0
 	}
 	found := false
-	for it := uintptr(ldU32(p1, 504)); it != 0; it = uintptr(ldU32(unsafe.Pointer(it), 496)) {
+	for it := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); it != 0; it = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(it)).InvNextItem)) {
 		if it == uintptr(pi) {
 			found = true
 			break
@@ -142,26 +144,26 @@ func nox_xxx_NPCEquipWeapon_53A2C0(a1 C.int, item *C.nox_object_t) C.int {
 	if !found {
 		return 0
 	}
-	stU8(v2, 2068, 0)
-	if ldU32(pi, 12)&0xC == 0 {
+	(*[2069]uint8)(v2)[2068] = 0
+	if uint32(AsObjectP(pi).ObjSubClass)&0xC == 0 {
 		sub_53A0F0(a1, 1, 1)
 	}
-	v5 := ldU32(pi, 12)
+	v5 := uint32(AsObjectP(pi).ObjSubClass)
 	if v5&2 == 0 {
-		for v6 := uintptr(ldU32(p1, 504)); v6 != 0; v6 = uintptr(ldU32(unsafe.Pointer(v6), 496)) {
+		for v6 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v6 != 0; v6 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v6)).InvNextItem)) {
 			p6 := unsafe.Pointer(v6)
-			if ldU32(p6, 16)&0x100 != 0 && ldU32(p6, 8)&0x1001000 != 0 && (v5&0xC == 0 || ldU8(p6, 12)&2 == 0) {
+			if (*[5]uint32)(p6)[4]&0x100 != 0 && (*[5]uint32)(p6)[2]&0x1001000 != 0 && (v5&0xC == 0 || (*[13]uint8)(p6)[12]&2 == 0) {
 				nox_xxx_equipWeaponNPC_53A030(a1, C.int(v6))
 				break
 			}
 		}
 	}
-	stU32(pi, 16, ldU32(pi, 16)|0x100)
-	if ldU8(p1, 12)&0x10 != 0 {
+	AsObjectP(pi).ObjFlags = object.Flags(uint32(AsObjectP(pi).ObjFlags) | 0x100)
+	if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
 		nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(pi), 1)
 	}
-	if ldU32(pi, 12)&2 == 0 {
-		stU32(v2, 2064, uint32(uintptr(pi)))
+	if uint32(AsObjectP(pi).ObjSubClass)&2 == 0 {
+		asMonsterUpdate(v2).Field516 = uint32(uintptr(pi))
 	}
 	nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(pi), a1)
 	if nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi))&0x7FFE40C != 0 {
@@ -176,9 +178,9 @@ func sub_53A3D0(a1 *C.uint32_t) {
 		return
 	}
 	p1 := unsafe.Pointer(a1)
-	for i := uintptr(ldU32(p1, 126*4)); i != 0; i = uintptr(ldU32(unsafe.Pointer(i), 124*4)) {
+	for i := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); i != 0; i = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(i)).InvNextItem)) {
 		pi := unsafe.Pointer(i)
-		if ldU32(pi, 8)&0x2000000 != 0 && ldU32(pi, 16)&0x100 != 0 && nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(pi))&0x3000000 != 0 {
+		if uint32(AsObjectP(pi).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(pi).ObjFlags)&0x100 != 0 && nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(pi))&0x3000000 != 0 {
 			C.sub_53E430(a1, (*C.nox_object_t)(pi), 1, 1)
 		}
 	}
@@ -189,27 +191,27 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 	p1 := unsafe.Pointer(a1)
 	pi := unsafe.Pointer(item)
 	v4 := nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi))
-	if ldU32(pi, 8)&0x1001000 == 0 || ldU32(pi, 16)&0x100 != 0 {
+	if uint32(AsObjectP(pi).ObjClass)&0x1001000 == 0 || uint32(AsObjectP(pi).ObjFlags)&0x100 != 0 {
 		return 0
 	}
-	v6 := ldU32(p1, 8)
+	v6 := uint32(AsObjectP(p1).ObjClass)
 	if v6&2 != 0 {
 		return nox_xxx_NPCEquipWeapon_53A2C0(C.int(uintptr(p1)), item)
 	}
 	if v6&4 == 0 {
 		return 0
 	}
-	v8 := unsafe.Pointer(uintptr(ldU32(p1, 187*4)))
+	v8 := AsObjectP(p1).UpdateData
 	if nox_xxx_probablyWarcryCheck_4FC3E0((*nox_object_t)(p1), 2) != 0 || nox_xxx_probablyWarcryCheck_4FC3E0((*nox_object_t)(p1), 1) != 0 {
 		return 0
 	}
-	pl := unsafe.Pointer(uintptr(ldU32(v8, 276)))
-	if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(pi), int8(ldU8(pl, 2251))) == 0 {
+	pl := unsafe.Pointer(asPlayerUpdate(v8).Player)
+	if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(pi), int8(uint8(AsPlayerP(pl).PlayerClass()))) == 0 {
 		cs, freeCs := alloc.CString("weapon.c:WeaponEquipClassFail")
 		defer freeCs()
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
 		if a4 != 0 {
-			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 		}
 		return 0
 	}
@@ -218,12 +220,12 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 		defer freeCs()
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
 		if a4 != 0 {
-			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 		}
 		return 0
 	}
 	found := false
-	for it := uintptr(ldU32(p1, 126*4)); it != 0; it = uintptr(ldU32(unsafe.Pointer(it), 496)) {
+	for it := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); it != 0; it = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(it)).InvNextItem)) {
 		if it == uintptr(pi) {
 			found = true
 			break
@@ -232,41 +234,41 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 	if !found {
 		return 0
 	}
-	if ldU8(v8, 88) == 1 {
+	if (*[89]uint8)(v8)[88] == 1 {
 		C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 	}
 	if v4 == 2 {
-		if ldU8(pl, 4)&0xC == 0 && sub_53A680(C.int(uintptr(p1))) == 0 {
+		if uint8(AsPlayerP(pl).WeaponEquip)&0xC == 0 && sub_53A680(C.int(uintptr(p1))) == 0 {
 			cs, freeCs := alloc.CString("weapon.c:BowNotFound")
 			defer freeCs()
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
 			if a4 != 0 {
-				nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+				nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 			}
 			return 0
 		}
 		sub_53A0F0(C.int(uintptr(p1)), 1, 1)
 	}
-	if v10 := uintptr(ldU32(v8, 104)); v10 != 0 && v4 != 2 {
+	if v10 := uintptr((*[27]uint32)(v8)[26]); v10 != 0 && v4 != 2 {
 		if nox_xxx_playerDequipWeapon_53A140(a1, (*C.nox_object_t)(unsafe.Pointer(v10)), 1, 1) == 0 {
 			return 0
 		}
 	}
-	stU32(pi, 16, ldU32(pi, 16)|0x100)
-	stU32(pl, 4, ldU32(pl, 4)|uint32(v4))
-	nox_xxx_netReportEquip_4D8540(C.int(ldU8(pl, 2064)), (*C.uint32_t)(pi), a3)
+	AsObjectP(pi).ObjFlags = object.Flags(uint32(AsObjectP(pi).ObjFlags) | 0x100)
+	AsPlayerP(pl).WeaponEquip = AsPlayerP(pl).WeaponEquip | uint32(v4)
+	nox_xxx_netReportEquip_4D8540(C.int(AsPlayerP(pl).PlayerInd), (*C.uint32_t)(pi), a3)
 	if v4 != 2 {
-		stU32(v8, 104, uint32(uintptr(pi)))
+		(*[27]uint32)(v8)[26] = uint32(uintptr(pi))
 	}
-	v12 := ldU32(pi, 8)
-	udItem := unsafe.Pointer(uintptr(ldU32(pi, 736)))
-	if v12&0x1000 != 0 && ldU32(pi, 12)&0x47F0000 != 0 {
-		C.nox_xxx_netReportCharges_4D82B0(C.int(ldU8(pl, 2064)), item, C.char(ldU8(udItem, 108)), C.char(ldU8(udItem, 109)))
+	v12 := uint32(AsObjectP(pi).ObjClass)
+	udItem := AsObjectP(pi).UseData.Ptr
+	if v12&0x1000 != 0 && uint32(AsObjectP(pi).ObjSubClass)&0x47F0000 != 0 {
+		C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*mapWeaponUse)(udItem).Current), C.char((*mapWeaponUse)(udItem).Limit))
 	} else if v12&0x1000000 != 0 {
 		if v4&0x82 != 0 {
-			C.nox_xxx_netReportCharges_4D82B0(C.int(ldU8(pl, 2064)), item, C.char(ldU8(udItem, 1)), C.char(ldU8(udItem, 0)))
+			C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*[2]uint8)(udItem)[1]), C.char(*(*uint8)(udItem)))
 		} else if v4&0xC != 0 {
-			stU8(udItem, 0, 0)
+			*(*uint8)(udItem) = 0
 		}
 	}
 	nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(pi), C.int(uintptr(p1)))
@@ -279,7 +281,7 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 //export sub_53A680
 func sub_53A680(a1 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	for item := uintptr(ldU32(p1, 504)); item != 0; item = uintptr(ldU32(unsafe.Pointer(item), 496)) {
+	for item := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); item != 0; item = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(item)).InvNextItem)) {
 		if nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(item)))&0xC != 0 {
 			return nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(p1), (*C.nox_object_t)(unsafe.Pointer(item)), 1, 1)
 		}
@@ -292,9 +294,9 @@ func sub_53A720(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	pi := unsafe.Pointer(item)
 	v5 := 0
-	if ldU8(p1, 8)&4 != 0 && noxflags.HasGame(noxflags.GameFlag(4096)) && ldU32(pi, 12)&0x200000 != 0 {
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && noxflags.HasGame(noxflags.GameFlag(4096)) && uint32(AsObjectP(pi).ObjSubClass)&0x200000 != 0 {
 		v6 := int32(float32(GetServer().S().Balance.Float("ForceOfNatureStaffLimit")))
-		if int32(nox_xxx_inventoryCountObjects_4E7D30(a1, C.int(ldU32(pi, 16)))) >= v6 {
+		if int32(nox_xxx_inventoryCountObjects_4E7D30(a1, C.int(uint32(AsObjectP(pi).ObjFlags)))) >= v6 {
 			cs, freeCs := alloc.CString("pickup.c:MaxSameItem")
 			defer freeCs()
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
@@ -303,65 +305,65 @@ func sub_53A720(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.int {
 		}
 	}
 	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 {
-		if ldU32(pi, 12)&0x82 == 0 && sub_4E7EC0(a1, item) != 0 {
+		if uint32(AsObjectP(pi).ObjSubClass)&0x82 == 0 && sub_4E7EC0(a1, item) != 0 {
 			v5 = 1
 		}
-		if ldU32(pi, 12)&0x40 != 0 {
-			for v8 := uintptr(ldU32(p1, 516)); v8 != 0; v8 = uintptr(ldU32(unsafe.Pointer(v8), 512)) {
-				if ldU32(unsafe.Pointer(v8), 8)&0x1000000 != 0 && ldU8(unsafe.Pointer(v8), 12)&0x40 != 0 {
-					if ldU8(p1, 8)&4 != 0 {
+		if uint32(AsObjectP(pi).ObjSubClass)&0x40 != 0 {
+			for v8 := uintptr(unsafe.Pointer(AsObjectP(p1).Field129)); v8 != 0; v8 = uintptr((*[129]uint32)(unsafe.Pointer(v8))[128]) {
+				if (*[3]uint32)(unsafe.Pointer(v8))[2]&0x1000000 != 0 && (*[13]uint8)(unsafe.Pointer(v8))[12]&0x40 != 0 {
+					if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 						cs, freeCs := alloc.CString("weapon.c:CannotPickupDuplicateWeapon")
 						defer freeCs()
 						nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
-						nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+						nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 					}
 					return 0
 				}
 			}
 		}
 		if v5 == 1 {
-			if ldU8(p1, 8)&4 != 0 {
+			if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("weapon.c:CannotPickupDuplicateWeapon")
 				defer freeCs()
 				nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
-				nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+				nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 			}
 			return 0
 		}
 	}
-	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && ldU8(p1, 8)&4 != 0 {
-		pl := unsafe.Pointer(uintptr(ldU32(unsafe.Pointer(uintptr(ldU32(p1, 748))), 276)))
-		if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(pi), int8(ldU8(pl, 2251))) == 0 {
+	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && uint8(AsObjectP(p1).ObjClass)&4 != 0 {
+		pl := unsafe.Pointer(uintptr(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(AsObjectP(p1).UpdateData).Player)))))
+		if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(pi), int8(uint8(AsPlayerP(pl).PlayerClass()))) == 0 {
 			cs, freeCs := alloc.CString("weapon.c:WeaponEquipClassFail")
 			defer freeCs()
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*C.char)(unsafe.Pointer(cs)), 0)
-			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(ldU32(p1, 36)))
+			nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 			return 0
 		}
 	}
 	if nox_xxx_pickupDefault_4F31E0((*nox_object_t)(p1), (*nox_object_t)(pi), int(a3)) != 1 {
 		return 0
 	}
-	if ldU8(p1, 8)&4 != 0 {
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 		v9 := C.int(0)
-		v13 := unsafe.Pointer(uintptr(ldU32(p1, 748)))
-		if ldU32(v13, 104) == 0 && sub_419E60((*nox_object_t)(p1)) == 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi)) != 2 {
+		v13 := AsObjectP(p1).UpdateData
+		if (*[27]uint32)(v13)[26] == 0 && sub_419E60((*nox_object_t)(p1)) == 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi)) != 2 {
 			v9 = nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(p1), item, a4, 0)
 		}
 		if sub_419E60((*nox_object_t)(p1)) == 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi)) == 2 {
-			v10 := ldU32(unsafe.Pointer(uintptr(ldU32(v13, 276))), 4)
+			v10 := (*[2]uint32)(unsafe.Pointer(asPlayerUpdate(v13).Player))[1]
 			if v10&0xC != 0 && v10&2 == 0 {
 				v9 = nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(p1), item, a4, 0)
 			}
 		}
 		if v9 == 0 {
-			v11 := ldU32(pi, 8)
-			pl := unsafe.Pointer(uintptr(ldU32(v13, 276)))
-			udItem := unsafe.Pointer(uintptr(ldU32(pi, 736)))
-			if v11&0x1000 != 0 && ldU32(pi, 12)&0x47F0000 != 0 {
-				C.nox_xxx_netReportCharges_4D82B0(C.int(ldU8(pl, 2064)), item, C.char(ldU8(udItem, 108)), C.char(ldU8(udItem, 109)))
-			} else if v11&0x1000000 != 0 && ldU32(pi, 12)&0x82 != 0 {
-				C.nox_xxx_netReportCharges_4D82B0(C.int(ldU8(pl, 2064)), item, C.char(ldU8(udItem, 1)), C.char(ldU8(udItem, 0)))
+			v11 := uint32(AsObjectP(pi).ObjClass)
+			pl := unsafe.Pointer(asPlayerUpdate(v13).Player)
+			udItem := AsObjectP(pi).UseData.Ptr
+			if v11&0x1000 != 0 && uint32(AsObjectP(pi).ObjSubClass)&0x47F0000 != 0 {
+				C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*mapWeaponUse)(udItem).Current), C.char((*mapWeaponUse)(udItem).Limit))
+			} else if v11&0x1000000 != 0 && uint32(AsObjectP(pi).ObjSubClass)&0x82 != 0 {
+				C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*[2]uint8)(udItem)[1]), C.char(*(*uint8)(udItem)))
 			}
 		}
 	}
@@ -375,8 +377,8 @@ func nox_xxx_sendMsgOblivionPickup_53A9C0(a1 C.int, item *C.nox_object_t, a3, a4
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	pi := unsafe.Pointer(item)
 	v4 := sub_53A720(a1, item, a3, a4)
-	if v4 == 1 && ldU8(p1, 8)&4 != 0 && sub_419E60((*nox_object_t)(p1)) == 0 {
-		v5 := ldU32(pi, 12)
+	if v4 == 1 && uint8(AsObjectP(p1).ObjClass)&4 != 0 && sub_419E60((*nox_object_t)(p1)) == 0 {
+		v5 := (*[4]uint32)(pi)[3]
 		var msg string
 		var snd int32
 		switch {

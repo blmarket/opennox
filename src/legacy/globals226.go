@@ -44,12 +44,21 @@ func sub_486FE0(a1 C.int) *C.nox_audio_driver_t {
 	v1 := nativeAlloc[C.nox_audio_driver_t]()
 	p := unsafe.Pointer(v1)
 	sub_425770(p)
-	stU32(p, 12, uint32(a1))
-	if ccall.CallIntPtr(ldPtr(intPtr(a1), 20), p) == 0 {
+	(*[4]uint32)(p)[3] = uint32(a1)
+	if ccall.CallIntPtr((*[6]unsafe.Pointer)(intPtr(a1))[5], p) == 0 {
 		return v1
 	}
 	sub_487030(v1)
 	return nil
+}
+
+func audioChannelSlot(driver *C.nox_audio_driver_t, index int) **C.nox_audio_channel_t {
+	if index >= 0 && index < len(driver.channels) {
+		return &driver.channels[index]
+	}
+	// Driver callbacks can change both the base and the signed index.
+	base := unsafe.Pointer(&driver.channels[0])
+	return (**C.nox_audio_channel_t)(unsafe.Add(base, index*int(unsafe.Sizeof(driver.channels[0])))) //pointeraudit:ignore Native drivers may pass an interior base with slots outside the inline array.
 }
 
 //export sub_4872C0
@@ -60,13 +69,14 @@ func sub_4872C0(lpMem *C.nox_audio_channel_t) {
 	// driver (at 16, read again; of 0 at least, signed).
 	p := unsafe.Pointer(lpMem)
 	sub_487910(C.int(uintptr(p)), -1)
-	ccall.CallVoidPtr(ldPtr(ldPtr(ldPtr(p, 20), 12), 32), p)
-	stU32(ldPtr(p, 20), 24+4*int(int32(ldU32(p, 24))), 0)
-	v1 := ldPtr(p, 20)
-	v2 := int32(ldU32(v1, 16) - 1)
-	stU32(v1, 16, uint32(v2))
+	ccall.CallVoidPtr((*[9]unsafe.Pointer)((*[4]unsafe.Pointer)((*[6]unsafe.Pointer)(p)[5])[3])[8], p)
+
+	*audioChannelSlot(lpMem.field_20, int(int32(lpMem.field_24))) = nil
+	v1 := (*[6]unsafe.Pointer)(p)[5]
+	v2 := int32((*[5]uint32)(v1)[4] - 1)
+	(*[5]uint32)(v1)[4] = uint32(v2)
 	if v2 < 0 {
-		stU32(ldPtr(p, 20), 16, 0)
+		(*[5]uint32)((*[6]unsafe.Pointer)(p)[5])[4] = 0
 	}
 	C.free(p)
 }
@@ -79,20 +89,20 @@ func sub_452490(a1 *C.uint32_t) C.int {
 	// starts the sample of its voice (read again, sub_4BDB40): of 0, 1; else it sets back its
 	// state to 1 and its sample, and clears its flag 2 (of its flags read again), for 0.
 	p := unsafe.Pointer(a1)
-	v1 := ldPtr(p, 176)
-	if p != ldPtr(v1, 152) {
+	v1 := (*[45]unsafe.Pointer)(p)[44]
+	if p != (*[39]unsafe.Pointer)(v1)[38] {
 		return 0
 	}
-	v3 := ldU32(p, 296)
+	v3 := (*[75]uint32)(p)[74]
 	sub_4BDB90((*C.nox_audio_voice_t)(v1), (*C.uint32_t)(intPtr(C.int(v3))))
-	stU32(p, 28, 3)
-	stU32(p, 24, ldU32(p, 24)|2)
-	stU32(p, 296, 0)
-	if sub_4BDB40(C.int(ldU32(p, 176))) == 0 {
+	(*[8]uint32)(p)[7] = 3
+	(*[7]uint32)(p)[6] = (*[7]uint32)(p)[6] | 2
+	(*[75]uint32)(p)[74] = 0
+	if sub_4BDB40(C.int((*[45]uint32)(p)[44])) == 0 {
 		return 1
 	}
-	stU32(p, 28, 1)
-	stU32(p, 296, v3)
-	stU32(p, 24, ldU32(p, 24)&0xFFFFFFFD)
+	(*[8]uint32)(p)[7] = 1
+	(*[75]uint32)(p)[74] = v3
+	(*[7]uint32)(p)[6] = (*[7]uint32)(p)[6] & 0xFFFFFFFD
 	return 0
 }

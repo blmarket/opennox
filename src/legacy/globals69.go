@@ -27,10 +27,10 @@ func sub_5345B0(a1 C.int) *C.char {
 	// action 38.
 	for off := uintptr(262056); off < 262072; off += 4 {
 		if memmap.Uint32(0x587000, off) == uint32(a1) && a1 >= 0 && a1 < 39 {
-			return (*C.char)(ldPtr(memmap.PtrOff(0x587000, uintptr(261768+4*a1)), 0))
+			return (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, uintptr(261768+4*a1))))
 		}
 	}
-	return (*C.char)(ldPtr(memmap.PtrOff(0x587000, 261920), 0))
+	return (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, 261920)))
 }
 
 //export nox_xxx_spell_4F2E70
@@ -60,19 +60,19 @@ func sub_495FC0(a1 unsafe.Pointer, a2p *nox_drawable) {
 	if a1 == nil || a2 == nil {
 		return
 	}
-	stU32(a1, 60, uint32(uintptr(a2)))
-	stU32(a1, 72, memmap.Uint32(0x5D4594, 1203872))
-	stU32(a1, 76, 0)
+	(*[20]uint32)(a1)[15] = uint32(uintptr(a2))
+	(*[20]uint32)(a1)[18] = memmap.Uint32(0x5D4594, 1203872)
+	(*[20]uint32)(a1)[19] = 0
 	if h := memmap.Uint32(0x5D4594, 1203872); h != 0 {
-		stU32(intPtr(C.int(h)), 76, uint32(uintptr(a1)))
+		(*[20]uint32)(intPtr(C.int(h)))[19] = uint32(uintptr(a1))
 	}
 	*memmap.PtrUint32(0x5D4594, 1203872) = uint32(uintptr(a1))
-	stU32(a1, 64, ldU32(a2, 456))
-	stU32(a1, 68, 0)
-	if v := ldU32(a2, 456); v != 0 {
-		stU32(intPtr(C.int(v)), 68, uint32(uintptr(a1)))
+	(*[20]uint32)(a1)[16] = (*[115]uint32)(a2)[114]
+	(*[20]uint32)(a1)[17] = 0
+	if v := (*[115]uint32)(a2)[114]; v != 0 {
+		(*[18]uint32)(intPtr(C.int(v)))[17] = uint32(uintptr(a1))
 	}
-	stU32(a2, 456, uint32(uintptr(a1)))
+	(*[115]uint32)(a2)[114] = uint32(uintptr(a1))
 }
 
 //export sub_554300
@@ -80,7 +80,7 @@ func sub_554300() C.int {
 	// The average of the pings (of more than 0) of the players, but the observer.
 	var sum, n int32
 	for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
-		ind := ldU8(unsafe.Pointer(pi), 2064)
+		ind := AsPlayerP(unsafe.Pointer(pi)).PlayerInd
 		if ind != 31 && sub_554240(int(ind)) > 0 {
 			sum += int32(sub_554240(int(ind)))
 			n++
@@ -98,7 +98,7 @@ func sub_554290() C.uint {
 	low := ^uint32(0)
 	n := 0
 	for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
-		ind := ldU8(unsafe.Pointer(pi), 2064)
+		ind := AsPlayerP(unsafe.Pointer(pi)).PlayerInd
 		if ind != 31 && sub_554240(int(ind)) > 0 {
 			if v := uint32(sub_554240(int(ind))); v < low {
 				low = v
@@ -145,7 +145,7 @@ func sub_425B60(lpMem *C.nox_player_team_t, a2 C.int) *C.char {
 		Head [12]byte
 	})(p).Head[0])
 	res := (*C.char)(head)
-	if ldPtr(p, 44) == head {
+	if (*[12]unsafe.Pointer)(p)[11] == head {
 		nox_common_list_remove_425920(p)
 		C.free(p)
 	}
@@ -193,7 +193,7 @@ func sub_4A7B40(a1 *C.char) C.int {
 		return 0
 	}
 	for off := uintptr(171856); ; off += 8 {
-		name := (*C.char)(ldPtr(memmap.PtrOff(0x587000, off), 0))
+		name := (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off)))
 		if name == nil {
 			return 1
 		}
@@ -208,12 +208,12 @@ func sub_4A7B40(a1 *C.char) C.int {
 func sub_51A550() *C.char {
 	// Sets the types of the pairs of names (of 16 bytes, ending in none at 8) at 249896.
 	for off := uintptr(249896); ; off += 16 {
-		name := (*C.char)(ldPtr(memmap.PtrOff(0x587000, off+8), 0))
+		name := (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off+8)))
 		if name == nil {
 			break
 		}
 		*memmap.PtrUint32(0x587000, off+12) = uint32(nox_xxx_getNameId_4E3AA0(name))
-		*memmap.PtrUint32(0x587000, off+4) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(ldPtr(memmap.PtrOff(0x587000, off), 0))))
+		*memmap.PtrUint32(0x587000, off+4) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off)))))
 	}
 	*memmap.PtrUint32(0x5D4594, 2388664) = 1
 	return nil
@@ -229,7 +229,7 @@ func sub_51A500(a1 C.int) C.int {
 		return 0
 	}
 	for off := uintptr(249896); ; off += 16 {
-		if memmap.Uint32(0x587000, off+4) == uint32(ldU16(intPtr(a1), 4)) {
+		if memmap.Uint32(0x587000, off+4) == uint32((*[3]uint16)(intPtr(a1))[2]) {
 			return C.int(memmap.Uint32(0x587000, off+12))
 		}
 		if memmap.Uint32(0x587000, off+24) == 0 {

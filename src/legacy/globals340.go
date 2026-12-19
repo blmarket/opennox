@@ -26,10 +26,13 @@ import (
 	"strings"
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_netImportant_4E5770
@@ -46,11 +49,11 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 		}
 		return int32(C.nox_netlist_clientSendWrap_40ECA0(C.int(idx), a2, (*C.uchar)(buf), C.int(sz)))
 	}
-	if v3 == nil || !noxflags.HasGame(1) || ldU8(v3, 3680)&0x10 != 0 {
+	if v3 == nil || !noxflags.HasGame(1) || uint8(AsPlayerP(v3).Field3680)&0x10 != 0 {
 		for v4 := (*C.nox_important_msg_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1565516))); v4 != nil; {
 			v17 := v4.prev
 			v5 := uintptr(v4.field_404)
-			if v5 != 0 && ldU8(unsafe.Pointer(v5), 16)&0x20 != 0 {
+			if v5 != 0 && (*[17]uint8)(unsafe.Pointer(v5))[16]&0x20 != 0 {
 				v4.field_404 = 0
 			}
 			if v2&uint32(v4.acked) != 0 {
@@ -70,7 +73,7 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 				}
 			}
 			v7 := uintptr(v4.field_404)
-			if (v7 != 0 && v2&ldU32(unsafe.Pointer(v7), 148) == 0) || (v4.field_180 != 0 && v2&uint32(C.dword_5d4594_2649712) == 0) {
+			if (v7 != 0 && v2&(*[38]uint32)(unsafe.Pointer(v7))[37] == 0) || (v4.field_180 != 0 && v2&uint32(C.dword_5d4594_2649712) == 0) {
 				sub_4E54D0(C.int(v2), v4, C.int(idx))
 				return
 			}
@@ -142,18 +145,18 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 func nox_xxx_playerRemoveSpawnedStuff_4E5AD0(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
 	a1 := C.int(uintptr(p1))
-	if ldU8(p1, 8)&4 != 0 {
-		v1 := ldU8(ldPtr(ldPtr(p1, 748), 276), 2251)
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
+		v1 := uint8(asPlayerUpdate(AsObjectP(p1).UpdateData).Player.PlayerClass())
 		if v1 == 1 {
 			sub_4E5F40(a1)
 		} else if v1 == 2 {
 			sub_4E5FC0(a1)
 		}
 	}
-	for v2 := uintptr(ldU32(p1, 516)); v2 != 0; {
+	for v2 := uintptr(unsafe.Pointer(AsObjectP(p1).Field129)); v2 != 0; {
 		p2 := unsafe.Pointer(v2)
-		v3 := uintptr(ldU32(p2, 512))
-		if ldU8(p2, 8)&1 != 0 || sub_4E3B80(int(ldU16(p2, 4))) == 0 {
+		v3 := uintptr(unsafe.Pointer(AsObjectP(p2).Field128))
+		if uint8(AsObjectP(p2).ObjClass)&1 != 0 || sub_4E3B80(int(AsObjectP(p2).TypeInd)) == 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p2))
 		}
 		v2 = v3
@@ -172,7 +175,7 @@ func sub_4E5F40(a1 C.int) C.int {
 	res := nox_server_getFirstObject_4DA790()
 	for i := res; res != nil; i = res {
 		pi := unsafe.Pointer(i)
-		if nox_xxx_unitHasThatParent_4EC4F0((*nox_object_t)(pi), p1) != 0 && uint32(ldU16(pi, 4)) == glyphID && ldU8(pi, 16)&0x20 == 0 {
+		if nox_xxx_unitHasThatParent_4EC4F0((*nox_object_t)(pi), p1) != 0 && uint32(AsObjectP(pi).TypeInd) == glyphID && uint8(AsObjectP(pi).ObjFlags)&0x20 == 0 {
 			C.nox_xxx_netSendPointFx_522FF0(C.char(-127), (*C.float2)(unsafe.Pointer(&AsObjectP(pi).PosVec)))
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(pi))
 		}
@@ -184,9 +187,9 @@ func sub_4E5F40(a1 C.int) C.int {
 //export sub_4E5FC0
 func sub_4E5FC0(a1 C.int) {
 	p1 := intPtr(a1)
-	for v1 := uintptr(ldU32(p1, 516)); v1 != 0; {
+	for v1 := uintptr(unsafe.Pointer(AsObjectP(p1).Field129)); v1 != 0; {
 		pv1 := unsafe.Pointer(v1)
-		v2 := uintptr(ldU32(pv1, 512))
+		v2 := uintptr(unsafe.Pointer(AsObjectP(pv1).Field128))
 		if nox_xxx_creatureIsMonitored_500CC0((*nox_object_t)(p1), (*nox_object_t)(pv1)) != 0 {
 			for v3 := nox_xxx_inventoryGetFirst_4E7980(C.int(v1)); v3 != 0; {
 				v4 := nox_xxx_inventoryGetNext_4E7990(v3)
@@ -206,23 +209,23 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *C.nox_playerInfo) {
 		return
 	}
 	p := unsafe.Pointer(pl)
-	v1 := ldPtr(p, 2056)
+	v1 := unsafe.Pointer(AsPlayerP(p).PlayerUnit)
 	if v1 == nil {
 		return
 	}
-	if uintptr(ldU32(v1, 744)) == uintptr(C.g340_fn_4FAB20()) {
+	if uintptr(uint32(uintptr(AsObjectP(v1).Update))) == uintptr(C.g340_fn_4FAB20()) {
 		return
 	}
 	C.nox_xxx_playerUnsetStatus_417530(pl, 289)
 	C.nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(v1), 0)
-	stU32(v1, 744, uint32(C.g340_fn_4F8100()))
-	stU32(v1, 16, ldU32(v1, 16)&0xFFFFFFBF)
-	C.nox_xxx_monsterMarkUpdate_4E8020((*C.nox_object_t)(ldPtr(p, 2056)))
+	(*[187]uint32)(v1)[186] = uint32(C.g340_fn_4F8100())
+	AsObjectP(v1).ObjFlags = object.Flags(uint32(AsObjectP(v1).ObjFlags) & 0xFFFFFFBF)
+	C.nox_xxx_monsterMarkUpdate_4E8020((*C.nox_object_t)(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))
 	if noxflags.HasGame(16) && bool(C.nox_xxx_CheckGameplayFlags_417DA0(4)) {
-		team := unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(ldU8(ldPtr(p, 2056), 52))))
-		v3 := ldPtr(team, 19*4)
-		if v3 != nil && ldU32(v3, 492) == 0 {
-			C.sub_4F3400(C.int(uintptr(ldPtr(p, 2056))), C.int(uintptr(v3)), 1)
+		team := unsafe.Pointer(C.nox_xxx_getTeamByID_418AB0(C.int(uint8(AsObjectP(unsafe.Pointer(AsPlayerP(p).PlayerUnit)).TeamVal.ID))))
+		v3 := (*[20]unsafe.Pointer)(team)[19]
+		if v3 != nil && AsObjectP(v3).InvHolder == nil {
+			C.sub_4F3400(C.int(uintptr(unsafe.Pointer(AsPlayerP(p).PlayerUnit))), C.int(uintptr(v3)), 1)
 		}
 	}
 	if noxflags.HasGame(49152) && C.sub_509D80(C.int(uintptr(p))) == 0 {
@@ -231,8 +234,8 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *C.nox_playerInfo) {
 	if noxflags.HasGame(4096) {
 		for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 			pi := unsafe.Pointer(i)
-			if ldU32(ldPtr(ldPtr(pi, 187*4), 276), 4792) == 1 {
-				C.nox_xxx_netReportEnchant_4D8F90(C.int(ldU8(p, 2064)), (*C.uint32_t)(pi))
+			if asPlayerUpdate(AsObjectP(pi).UpdateData).Player.Field4792 == 1 {
+				C.nox_xxx_netReportEnchant_4D8F90(C.int(AsPlayerP(p).PlayerInd), (*C.uint32_t)(pi))
 			}
 		}
 	}
@@ -284,19 +287,19 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 		if a2 == 0 {
 			doCharge = true
 		} else {
-			v2 := ldU32(p2, 8)
+			v2 := uint32(AsObjectP(p2).ObjClass)
 			skip := false
-			if v2&6 == 0 || (ldU16(ldPtr(p2, 556), 0) == 0 && ldU16(ldPtr(p2, 556), 4) != 0) {
-				if v2&0x400000 == 0 && int8(ldU8(p2, 16)) >= 0 && float64(ldF32(p2, 120)) <= float64(ldF32(p1, 120)) {
+			if v2&6 == 0 || (*(*uint16)(unsafe.Pointer(AsObjectP(p2).HealthData)) == 0 && AsObjectP(p2).HealthData.Max != 0) {
+				if v2&0x400000 == 0 && int8(uint8(AsObjectP(p2).ObjFlags)) >= 0 && float64(AsObjectP(p2).Mass) <= float64(AsObjectP(p1).Mass) {
 					skip = true
 				}
 			}
 			if !skip {
 				if v2&0x80 == 0 {
-					if ldU8(p2, 16)&9 == 0 && v2&1 == 0 {
+					if uint8(AsObjectP(p2).ObjFlags)&9 == 0 && v2&1 == 0 {
 						doCharge = true
 					}
-				} else if ldU8(ldPtr(p2, 748), 1) != 0 {
+				} else if (*[2]uint8)(AsObjectP(p2).UpdateData)[1] != 0 {
 					doCharge = true
 				}
 			}
@@ -308,12 +311,12 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 			doPain := true
 			if a2 != 0 {
 				v4 := int32(nox_float2int(C.float(float32(s.Balance.Float("BerserkerDamage")))))
-				if ldU32(p2, 8)&0x400000 == 0 {
+				if uint32(AsObjectP(p2).ObjClass)&0x400000 == 0 {
 					sub_4E86E0(a1, (*C.float)(p2))
 				}
 				v5 := C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
-				C.g340_call_v5(C.uintptr_t(ldU32(p2, 716)), a2, C.int(uintptr(unsafe.Pointer(v5))), a1, C.int(v4), 2)
-				if ldU32(p2, 8)&0x20006 != 0 {
+				C.g340_call_v5(C.uintptr_t(uint32(uintptr(AsObjectP(p2).Damage))), a2, C.int(uintptr(unsafe.Pointer(v5))), a1, C.int(v4), 2)
+				if uint32(AsObjectP(p2).ObjClass)&0x20006 != 0 {
 					C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))
 					doPain = false
 				} else {
@@ -321,21 +324,21 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 					C.nox_xxx_buffApplyTo_4FF380((*C.nox_object_t)(p1), 5, C.short(v6), 5)
 				}
 			} else {
-				v7 := ldPtr(ldPtr(p1, 748), 296)
-				if v7 != nil && nox_xxx_wallFlags(int(ldU8(v7, 1)))&5 == 0 {
+				v7 := (*[75]unsafe.Pointer)(AsObjectP(p1).UpdateData)[74]
+				if v7 != nil && nox_xxx_wallFlags(int((*[2]uint8)(v7)[1]))&5 == 0 {
 					C.nox_xxx_unitMove_4E7010((*C.nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))
 					doPain = false
 				} else {
 					nox_xxx_aud_501960(171, (*C.nox_object_t)(p1), 0, 0)
 					v8 := int16(nox_float2int(C.float(float32(s.Balance.Float("BerserkerStunDuration")))))
 					C.nox_xxx_buffApplyTo_4FF380((*C.nox_object_t)(p1), 5, C.short(v8), 5)
-					v15 := nox_float2int(C.float(float32(float64(ldF32(p1, 68)) * 0.043478262)))
-					v9 := nox_float2int(C.float(float32(float64(ldF32(p1, 64)) * 0.043478262)))
+					v15 := nox_float2int(C.float(float32(float64(AsObjectP(p1).NewPos.Y) * 0.043478262)))
+					v9 := nox_float2int(C.float(float32(float64(AsObjectP(p1).NewPos.X) * 0.043478262)))
 					C.nox_xxx_damageToMap_534BC0(v9, v15, 100, 2, (*C.nox_object_t)(p1))
 				}
 			}
 			if doPain {
-				v19 := float32(s.Balance.Float("BerserkerPainRatio") * float64(ldU16(ldPtr(p1, 556), 0)))
+				v19 := float32(s.Balance.Float("BerserkerPainRatio") * float64(*(*uint16)(unsafe.Pointer(AsObjectP(p1).HealthData))))
 				v10 := int32(nox_float2int(C.float(v19)))
 				if v10 < 1 {
 					v10 = 1
@@ -345,7 +348,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 C.int) {
 			}
 		}
 	}
-	if a2 != 0 && ldU8(p2, 8)&4 != 0 && ldU32(p2, 16)&0x8000 == 0 {
+	if a2 != 0 && uint8(AsObjectP(p2).ObjClass)&4 != 0 && uint32(AsObjectP(p2).ObjFlags)&0x8000 == 0 {
 		if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p1), 16) != 0 {
 			if uint32(C.nox_xxx_unitGetBuffTimer_4FF550((*C.nox_object_t)(p1), 16)) < 14*s.TickRate() {
 				v12 := C.nox_xxx_buffGetPower_4FF570((*C.nox_object_t)(p1), 16)
@@ -361,19 +364,19 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 	p2 := intPtr(a2)
 	p3 := intPtr(a3)
 	s := GetServer().S()
-	v3 := ldPtr(p2, 748)
-	if a3 == 0 || ldU32(v3, 12) != ldU32(v3, 4) {
+	v3 := AsObjectP(p2).UpdateData
+	if a3 == 0 || (*server.DoorUpdateData)(v3).Angle != (*server.DoorUpdateData)(v3).TargetAngle {
 		return
 	}
-	v4 := C.int(ldU32(p2, 508))
+	v4 := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p2).ObjOwner))))
 	if v4 != 0 {
-		if ldU32(p2, 136) <= s.Frame() {
-			stU32(p2, 508, 0)
+		if AsObjectP(p2).Field34 <= s.Frame() {
+			(*[128]uint32)(p2)[127] = 0
 		} else if v4 != a3 {
 			if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
 				return
 			}
-			if ldU8(p2, 12)&4 != 0 {
+			if uint8(AsObjectP(p2).ObjSubClass)&4 != 0 {
 				nox_xxx_aud_501960(244, (*C.nox_object_t)(p2), 0, 0)
 				cs, freeCs := alloc.CString("objcoll.c:GateLockedMagic")
 				nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p3), (*C.char)(unsafe.Pointer(cs)), 0)
@@ -388,7 +391,7 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 			return
 		}
 	}
-	v6 := ldU8(v3, 1)
+	v6 := (*server.DoorUpdateData)(v3).Lock
 	if v6 == 0 {
 		return
 	}
@@ -396,7 +399,7 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 		if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
 			return
 		}
-		if ldU8(p2, 12)&4 != 0 {
+		if uint8(AsObjectP(p2).ObjSubClass)&4 != 0 {
 			nox_xxx_aud_501960(244, (*C.nox_object_t)(p2), 0, 0)
 			cs, freeCs := alloc.CString("objcoll.c:GateLockedMechanism")
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p3), (*C.char)(unsafe.Pointer(cs)), 0)
@@ -415,24 +418,24 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 		if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
 			return
 		}
-		if ldU8(p2, 12)&4 != 0 {
+		if uint8(AsObjectP(p2).ObjSubClass)&4 != 0 {
 			nox_xxx_aud_501960(244, (*C.nox_object_t)(p2), 0, 0)
 			cs, freeCs := alloc.CString("objcoll.c:GateLockedKey")
-			sub_4FADD0(a3, (*C.char)(unsafe.Pointer(cs)), C.char(ldU8(v3, 1)))
+			sub_4FADD0(a3, (*C.char)(unsafe.Pointer(cs)), C.char((*server.DoorUpdateData)(v3).Lock))
 			freeCs()
 		} else {
 			nox_xxx_aud_501960(240, (*C.nox_object_t)(p2), 0, 0)
 			cs, freeCs := alloc.CString("objcoll.c:DoorLockedKey")
-			sub_4FADD0(a3, (*C.char)(unsafe.Pointer(cs)), C.char(ldU8(v3, 1)))
+			sub_4FADD0(a3, (*C.char)(unsafe.Pointer(cs)), C.char((*server.DoorUpdateData)(v3).Lock))
 			freeCs()
 		}
 		C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 		return
 	}
-	v9 := int32(ldU32(v3, 16))
-	v10 := int32(ldU32(v3, 20))
-	stU8(v3, 1, 0)
-	v11 := ldU32(v3, 4)
+	v9 := int32(uint32((*server.DoorUpdateData)(v3).GridX))
+	v10 := int32(uint32((*server.DoorUpdateData)(v3).GridY))
+	(*server.DoorUpdateData)(v3).Lock = 0
+	v11 := (*server.DoorUpdateData)(v3).TargetAngle
 	a1r, freeA1r := alloc.New(C.float4{})
 	defer freeA1r()
 	v12 := float64(23 * v9)
@@ -465,8 +468,8 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 	C.nox_xxx_getUnitsInRect_517C10(a1r, C.g340_fn_4E8340(), unsafe.Pointer(a3a))
 	nox_xxx_aud_501960(234, (*C.nox_object_t)(p2), 0, 0)
 	pv8 := unsafe.Pointer(v8)
-	v16 := ldPtr(pv8, 492)
-	if v16 != nil && p3 != v16 && ldU8(v16, 8)&4 != 0 && noxflags.HasGame(4096) && C.sub_4D72C0() == 1 {
+	v16 := unsafe.Pointer(AsObjectP(pv8).InvHolder)
+	if v16 != nil && p3 != v16 && uint8(AsObjectP(v16).ObjClass)&4 != 0 && noxflags.HasGame(4096) && C.sub_4D72C0() == 1 {
 		cs, freeCs := alloc.CString("GeneralPrint:KeyShared1")
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(v16), (*C.char)(unsafe.Pointer(cs)), 0)
 		freeCs()
@@ -493,10 +496,10 @@ func sub_4E8E60() C.int {
 		return C.sub_40A1F0(0)
 	}
 	for v6 != nil {
-		v7 := ldPtr(unsafe.Pointer(v6), 748)
-		if ldU32(ldPtr(v7, 276), 4792) == 1 {
+		v7 := AsObjectP(unsafe.Pointer(v6)).UpdateData
+		if asPlayerUpdate(v7).Player.Field4792 == 1 {
 			v1++
-			if ldU32(v7, 312) != 0 {
+			if asPlayerUpdate(v7).Field78 != 0 {
 				v13++
 			}
 		}

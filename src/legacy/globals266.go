@@ -18,10 +18,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func ldF32(p unsafe.Pointer, off int) float32 {
-	return *(*float32)(unsafe.Add(p, off))
-}
-
 func bool2Cint(v bool) C.int {
 	if v {
 		return 1
@@ -33,15 +29,15 @@ func bool2Cint(v bool) C.int {
 func sub_534440(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	v1 := AsObjectP(p1).UpdateData
-	return bool2Cint(ldF32(v1, 1304) < float32(0.079999998))
+	return bool2Cint(asMonsterUpdate(v1).Aggression < float32(0.079999998))
 }
 
 //export sub_534470
 func sub_534470(a1 C.int) C.double {
 	p1 := intPtr(a1)
 	v1 := AsObjectP(p1).UpdateData
-	def := ldPtr(v1, 484)
-	return C.double(ldF32(def, 112))
+	def := unsafe.Pointer(asMonsterUpdate(v1).MonsterDef)
+	return C.double(asMonsterDef(def).MeleeAttackRange112)
 }
 
 //export nox_xxx_mobActionRandomWalk_545020
@@ -52,11 +48,11 @@ func nox_xxx_mobActionRandomWalk_545020(a1 C.int) C.char {
 	v2 := int16(sub_545090(a1))
 	obj1.Direction1 = server.Dir16(v2)
 	obj1.Direction2 = server.Dir16(v2)
-	v3 := ldU32(v1, 1440)
+	v3 := uint32(asMonsterUpdate(v1).StatusFlags)
 	var v4 float64
 	if v3&0x4000 != 0 {
-		def := ldPtr(v1, 484)
-		v4 = float64(ldF32(def, 96)) * float64(obj1.SpeedCur)
+		def := unsafe.Pointer(asMonsterUpdate(v1).MonsterDef)
+		v4 = float64(asMonsterDef(def).RunMultiplier96) * float64(obj1.SpeedCur)
 	} else {
 		v4 = float64(obj1.SpeedCur)
 	}
@@ -99,13 +95,13 @@ func nox_xxx_monsterCanResumeAttack_545520(a1 C.int) C.int {
 	obj1 := AsObjectP(p1)
 	v1 := unsafe.Pointer(obj1.HealthData)
 	var v2 float64
-	if maxHP := ldU16(v1, 4); maxHP != 0 {
-		v2 = float64(ldU16(v1, 0)) / float64(maxHP)
+	if maxHP := (*[3]uint16)(v1)[2]; maxHP != 0 {
+		v2 = float64(*(*uint16)(v1)) / float64(maxHP)
 	} else {
 		v2 = 1.0
 	}
 	ud := obj1.UpdateData
-	return bool2Cint(v2 >= float64(ldF32(ud, 1344)))
+	return bool2Cint(v2 >= float64(asMonsterUpdate(ud).ResumeLevel))
 }
 
 //export nox_xxx_strikeOgre_549220
@@ -115,8 +111,8 @@ func nox_xxx_strikeOgre_549220(a1 C.float) C.int {
 	obj1 := AsObjectP(p1)
 	v1 := (*C.float2)(unsafe.Pointer(&obj1.PosVec))
 	ud := obj1.UpdateData
-	def := ldPtr(ud, 484)
-	v2 := float64(ldF32(def, 112)) + float64(obj1.Shape.Circle.R)
+	def := unsafe.Pointer(asMonsterUpdate(ud).MonsterDef)
+	v2 := float64(asMonsterDef(def).MeleeAttackRange112) + float64(obj1.Shape.Circle.R)
 	*memmap.PtrUint32(0x5D4594, 2491556) = 0
 	v5 := float32(v2 + float64(*memmap.PtrFloat32(0x587000, 287328)))
 	nox_xxx_unitsGetInCircle_517F90(v1, C.float(v5), unsafe.Pointer(C.sub_549270), p1)
@@ -126,17 +122,17 @@ func nox_xxx_strikeOgre_549220(a1 C.float) C.int {
 //export nox_xxx_monsterPickMeleeTarget_549440
 func nox_xxx_monsterPickMeleeTarget_549440(a3, a2 C.int) C.int {
 	p3 := intPtr(a3)
-	v2 := ldPtr(p3, 748)
-	def := ldPtr(v2, 484)
-	v3 := float64(ldF32(def, 112)) + float64(ldF32(p3, 176)) + float64(*memmap.PtrFloat32(0x587000, 287328))
+	v2 := AsObjectP(p3).UpdateData
+	def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
+	v3 := float64(asMonsterDef(def).MeleeAttackRange112) + float64(AsObjectP(p3).Shape.Circle.R) + float64(*memmap.PtrFloat32(0x587000, 287328))
 	var a1 C.float4
-	a1.field_0 = C.float(float32(float64(ldF32(p3, 56)) - v3))
-	a1.field_4 = C.float(float32(float64(ldF32(p3, 60)) - v3))
-	a1.field_8 = C.float(float32(v3 + float64(ldF32(p3, 56))))
-	v4 := v3 + float64(ldF32(p3, 60))
+	a1.field_0 = C.float(float32(float64(AsObjectP(p3).PosVec.X) - v3))
+	a1.field_4 = C.float(float32(float64(AsObjectP(p3).PosVec.Y) - v3))
+	a1.field_8 = C.float(float32(v3 + float64(AsObjectP(p3).PosVec.X)))
+	v4 := v3 + float64(AsObjectP(p3).PosVec.Y)
 	*memmap.PtrUint32(0x5D4594, 2491568) = uint32(a2)
 	a1.field_C = C.float(float32(v4))
-	v5 := ldU32(def, 112)
+	v5 := math.Float32bits(asMonsterDef(def).MeleeAttackRange112)
 	*memmap.PtrUint32(0x5D4594, 2491564) = 0
 	*memmap.PtrUint32(0x5D4594, 2491572) = v5
 	nox_xxx_getUnitsInRect_517C10(&a1, unsafe.Pointer(C.sub_5494C0), p3)
@@ -156,8 +152,8 @@ func nox_xxx_sendEquakeAfterGolem_549800(a1 C.float) C.int {
 	obj1 := AsObjectP(p1)
 	v1 := (*C.float2)(unsafe.Pointer(&obj1.PosVec))
 	ud := obj1.UpdateData
-	def := ldPtr(ud, 484)
-	v2 := float64(ldF32(def, 112)) + float64(obj1.Shape.Circle.R)
+	def := unsafe.Pointer(asMonsterUpdate(ud).MonsterDef)
+	v2 := float64(asMonsterDef(def).MeleeAttackRange112) + float64(obj1.Shape.Circle.R)
 	*memmap.PtrUint32(0x5D4594, 2491576) = 0
 	v5 := float32(v2 + float64(*memmap.PtrFloat32(0x587000, 287328)))
 	nox_xxx_unitsGetInCircle_517F90(v1, C.float(v5), unsafe.Pointer(C.nox_xxx_monsterAttackAreaDamage_549860), p1)
@@ -201,10 +197,10 @@ func sub_54A250(a1 C.int) C.int {
 func nox_xxx_findObjectAtCursor_54AF40(a1p *nox_object_t) *nox_object_t {
 	p1 := unsafe.Pointer(a1p)
 	ud := AsObjectP(p1).UpdateData
-	v1 := ldPtr(ud, 276)
+	v1 := unsafe.Pointer(asPlayerUpdate(ud).Player)
 	var a1a C.float2
-	a1a.field_0 = C.float(float32(float64(int32(ldU32(v1, 2284)))))
-	v2 := float64(int32(ldU32(v1, 2288)))
+	a1a.field_0 = C.float(float32(float64(int32(uint32(AsPlayerP(v1).CursorVec.X)))))
+	v2 := float64(int32(uint32(AsPlayerP(v1).CursorVec.Y)))
 	C.dword_5d4594_2491592 = C.uint32_t(uintptr(p1))
 	a1a.field_4 = C.float(float32(v2))
 	*memmap.PtrUint32(0x5D4594, 2491596) = 0
@@ -232,8 +228,8 @@ func sub_54E810(a1 C.int, a2 *C.float2, a3 C.int) C.int {
 //export sub_54EF00
 func sub_54EF00(a3 *C.float) C.int {
 	p3 := unsafe.Pointer(a3)
-	x := ldF32(p3, 0)
-	y := ldF32(p3, 4)
+	x := *(*float32)(p3)
+	y := (*[2]float32)(p3)[1]
 	*memmap.PtrUint32(0x5D4594, 2491708) = 0
 	var a1 C.float4
 	a1.field_0 = C.float(float32(float64(x) - 15.0))
@@ -247,8 +243,8 @@ func sub_54EF00(a3 *C.float) C.int {
 //export sub_54FBF0
 func sub_54FBF0(a3 C.int) C.int {
 	p3 := intPtr(a3)
-	x := ldF32(p3, 56)
-	y := ldF32(p3, 60)
+	x := AsObjectP(p3).PosVec.X
+	y := AsObjectP(p3).PosVec.Y
 	var a1 C.float4
 	a1.field_0 = C.float(float32(float64(x) - 350.0))
 	a1.field_4 = C.float(float32(float64(y) - 350.0))
@@ -265,7 +261,7 @@ func sub_550280(a1 C.int, a2, a3 C.float, a4, a5, a6, a7 C.int) C.int {
 	p1 := intPtr(a1)
 	p6 := intPtr(a6)
 	p7 := intPtr(a7)
-	v7 := (float64(ldF32(p6, 0)) - float64(ldF32(p1, 0)) + float64(ldF32(p6, 4)) - float64(ldF32(p1, 4))) * 0.70709997 * 0.70709997
+	v7 := (float64(*(*float32)(p6)) - float64(*(*float32)(p1)) + float64((*[2]float32)(p6)[1]) - float64((*[2]float32)(p1)[1])) * 0.70709997 * 0.70709997
 	if v7 < float64(a2) {
 		if a4 == 0 {
 			return 0
@@ -279,8 +275,8 @@ func sub_550280(a1 C.int, a2, a3 C.float, a4, a5, a6, a7 C.int) C.int {
 		v7 = float64(a3)
 	}
 	p7f := (*C.float2)(p7)
-	p7f.field_0 = C.float(float32(v7 + float64(ldF32(p1, 0))))
-	p7f.field_4 = C.float(float32(v7 + float64(ldF32(p1, 4))))
+	p7f.field_0 = C.float(float32(v7 + float64(*(*float32)(p1))))
+	p7f.field_4 = C.float(float32(v7 + float64((*[2]float32)(p1)[1])))
 	return 1
 }
 

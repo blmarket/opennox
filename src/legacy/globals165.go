@@ -82,18 +82,18 @@ func nox_xxx_playerCheckStrength_4F3180(a1p, item *nox_object_t) C.bool {
 		return true
 	}
 	p, it := unsafe.Pointer(a1p), unsafe.Pointer(item)
-	if ldU8(p, 8)&4 == 0 {
+	if (*[9]uint8)(p)[8]&4 == 0 {
 		return false
 	}
 	v2 := nox_xxx_unitGetStrength_4F9FD0(C.int(uintptr(p)))
 	var v3 unsafe.Pointer
-	if ldU32(it, 8)&0x2000000 == 0 {
-		v3 = nox_xxx_getProjectileClassById_413250(int32(ldU16(it, 4)))
+	if (*[3]uint32)(it)[2]&0x2000000 == 0 {
+		v3 = nox_xxx_getProjectileClassById_413250(int32((*[3]uint16)(it)[2]))
 	} else {
-		v3 = nox_xxx_equipClothFindDefByTT_413270(int32(ldU16(it, 4)))
+		v3 = nox_xxx_equipClothFindDefByTT_413270(int32((*[3]uint16)(it)[2]))
 	}
 	if v3 == nil {
 		return false
 	}
-	return C.bool(int32(v2) >= int32(ldU16(v3, 60)))
+	return C.bool(int32(v2) >= int32((*[31]uint16)(v3)[30]))
 }

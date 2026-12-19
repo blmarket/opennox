@@ -66,14 +66,14 @@ func sub_479480(a1 C.int) *C.char {
 	}
 	p := unsafe.Pointer(v2)
 	sub_4794D0(C.int(uintptr(p)), a1)
-	cnt := ldU32(p, 4) - 1
-	stU32(p, 4, cnt)
+	cnt := (*[2]uint32)(p)[1] - 1
+	(*[2]uint32)(p)[1] = cnt
 	if cnt != 0 {
 		return (*C.char)(intPtr(C.int(cnt)))
 	}
-	res := nox_xxx_spriteDelete_45A4B0((*nox_drawable)(ldPtr(p, 0)))
-	stU32(p, 0, 0)
-	stU32(p, 136, 0)
+	res := nox_xxx_spriteDelete_45A4B0((*nox_drawable)(*(*unsafe.Pointer)(p)))
+	*(*uint32)(p) = 0
+	(*[35]uint32)(p)[34] = 0
 	return (*C.char)(intPtr(C.int(res)))
 }
 

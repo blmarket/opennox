@@ -20,7 +20,7 @@ func sub_44E8D0() C.int { return 1 }
 //export sub_450960
 func sub_450960(a1, a2 unsafe.Pointer) C.int {
 	// Compares for qsort, in decreasing order of the field at 12.
-	v2, v3 := ldU32(a1, 12), ldU32(a2, 12)
+	v2, v3 := (*[4]uint32)(a1)[3], (*[4]uint32)(a2)[3]
 	if v2 == v3 {
 		return 0
 	}
@@ -32,7 +32,7 @@ func sub_450960(a1, a2 unsafe.Pointer) C.int {
 
 //export sub_4526D0
 func sub_4526D0(a1 C.int) C.int {
-	stU32(ldPtr(intPtr(a1), 152), 28, 4)
+	(*[8]uint32)((*[39]unsafe.Pointer)(intPtr(a1))[38])[7] = 4
 	return 0
 }
 
@@ -43,8 +43,8 @@ func sub_452E90(a1 *C.uint32_t, a2 C.int) C.int {
 	if a2 == 0 {
 		return 0
 	}
-	ref[1] = ldU32(intPtr(a2), 280)
-	ref[2] = ldU32(intPtr(a2), 36)
+	ref[1] = (*[71]uint32)(intPtr(a2))[70]
+	ref[2] = (*[10]uint32)(intPtr(a2))[9]
 	return C.int(ref[2])
 }
 
@@ -52,7 +52,7 @@ func sub_452E90(a1 *C.uint32_t, a2 C.int) C.int {
 func sub_452EB0(a1 *C.int) C.int {
 	ref := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 3)
 	p := intPtr(C.int(ref[0]))
-	if p != nil && (ref[2] != ldU32(p, 36) || ref[1] != ldU32(p, 280)) {
+	if p != nil && (ref[2] != (*[10]uint32)(p)[9] || ref[1] != (*[71]uint32)(p)[70]) {
 		ref[0] = 0
 		return 0
 	}
@@ -62,7 +62,7 @@ func sub_452EB0(a1 *C.int) C.int {
 //export sub_452F10
 func sub_452F10(a1, a2 C.int) C.uint {
 	v := min(max(a2, 0), 100)
-	return C.uint(uint32(163*v) * (ldU32(ldPtr(intPtr(a1), 36), 20) >> 16) >> 14)
+	return C.uint(uint32(163*v) * ((*[6]uint32)((*[10]unsafe.Pointer)(intPtr(a1))[9])[5] >> 16) >> 14)
 }
 
 //export sub_452FA0
@@ -121,7 +121,7 @@ func sub_454000(a1, a2 C.int) C.int {
 //export sub_459DB0
 func sub_459DB0(dr *C.nox_drawable) C.int {
 	p := unsafe.Pointer(dr)
-	return C.int(bool2int(ldU32(p, 112)&0x400000 != 0 && ldU8(p, 116)&8 != 0))
+	return C.int(bool2int(uint32(AsDrawableP(p).ObjClass)&0x400000 != 0 && uint8(AsDrawableP(p).ObjSubClass)&8 != 0))
 }
 
 //export sub_45A010
@@ -134,22 +134,22 @@ func nox_drawable_next_45A070(a1 *C.nox_drawable) *C.nox_drawable {
 	if a1 == nil {
 		return nil
 	}
-	return (*C.nox_drawable)(ldPtr(unsafe.Pointer(a1), 368))
+	return (*C.nox_drawable)((*[93]unsafe.Pointer)(unsafe.Pointer(a1))[92])
 }
 
 //export nox_xxx_spriteSetActiveMB_45A990_drawable
 func nox_xxx_spriteSetActiveMB_45A990_drawable(a1 C.int) C.int {
 	p := intPtr(a1)
-	stU32(p, 120, ldU32(p, 120)|4)
+	(*[31]uint32)(p)[30] = (*[31]uint32)(p)[30] | 4
 	return a1
 }
 
 //export nox_xxx_spriteSetFrameMB_45AB80
 func nox_xxx_spriteSetFrameMB_45AB80(a1, a2 C.int) C.int {
 	p := intPtr(a1)
-	if ldU8(p, 112)&2 == 0 || ldU32(p, 116)&0x40000 == 0 || ldU32(p, 276) != 8 {
-		stU32(p, 312, ldU32(p, 308))
-		stU32(p, 308, uint32(a2))
+	if uint8(AsDrawableP(p).ObjClass)&2 == 0 || uint32(AsDrawableP(p).ObjSubClass)&0x40000 == 0 || AsDrawableP(p).AnimInd != 8 {
+		AsDrawableP(p).Field_78 = AsDrawableP(p).AnimFrameSlave
+		AsDrawableP(p).AnimFrameSlave = uint32(a2)
 	}
 	return a1
 }
@@ -165,7 +165,11 @@ func sub_45EF40() C.int { return 0 }
 
 //export sub_45F500
 func sub_45F500(a1, a2 C.int) C.int {
-	return C.int((ldU32(ldPtr(intPtr(a2), 232+4*int(a1)), 36) >> 1) & 1)
+	// The icon list can extend beyond the five inline slots.
+	bar := (*quickBar)(intPtr(a2))
+	icons := unsafe.Slice(&bar.Icons[0], int(a1)+1)
+	data := (*[10]uint32)(u32Ptr(icons[a1]))
+	return C.int(data[9] >> 1 & 1)
 }
 
 //export nox_xxx_quickbar_45F8D0

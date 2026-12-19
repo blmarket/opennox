@@ -15,7 +15,7 @@ import "unsafe"
 //export nox_xxx_netSendInterestingId_4D7BE0
 func nox_xxx_netSendInterestingId_4D7BE0(a1 C.int) C.int {
 	p := intPtr(a1)
-	b := pkt([]byte{0xD2}, unitCode(p), ldU16(p, 4), uint8(2), uint8(2))
+	b := pkt([]byte{0xD2}, unitCode(p), (*[3]uint16)(p)[2], uint8(2), uint8(2))
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		netSend(unitPlayer(unsafe.Pointer(u)), b, 1, false)
 	}
@@ -27,17 +27,17 @@ func sub_4D7E50(a1 *nox_object_t) C.int {
 	// Resets the interesting unit of the player unit, reporting it (of a value at 260).
 	p := unsafe.Pointer(a1)
 	res := C.int(uintptr(p))
-	if ldU8(p, 8)&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return res
 	}
-	ud := ldPtr(p, 748)
-	stU32(ud, 248, 0)
-	stU32(ud, 252, 0)
-	stU32(ud, 256, gameFrame())
-	if ldU32(ud, 260) != 0 {
+	ud := AsObjectP(p).UpdateData
+	(*[66]uint32)(ud)[62] = 0
+	(*[66]uint32)(ud)[63] = 0
+	(*[66]uint32)(ud)[64] = gameFrame()
+	if (*[66]uint32)(ud)[65] != 0 {
 		res = nox_xxx_netSendInterestingId_4D7BE0(res)
 	}
-	stU32(ud, 260, 0)
+	(*[66]uint32)(ud)[65] = 0
 	return res
 }
 

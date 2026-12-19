@@ -36,8 +36,8 @@ func sub_4DF2E0(a1 C.int) {
 		sub_4197C0((*C.wchar2_t)(unsafe.Pointer(i)), a1)
 		for j := nox_xxx_getFirstPlayerUnit_4DA7C0(); j != nil; j = nox_xxx_getNextPlayerUnit_4DA7F0(j) {
 			jp := unsafe.Pointer(j)
-			if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(jp).TeamVal), C.uchar(ldU8(unsafe.Pointer(i), 57))) != 0 {
-				sub_4198A0(C.int(uintptr(unsafe.Pointer(&AsObjectP(jp).TeamVal))), a1, C.int(ldU32(jp, 36)))
+			if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(jp).TeamVal), C.uchar(uint8(asTeamP(unsafe.Pointer(i)).IDVal))) != 0 {
+				sub_4198A0(C.int(uintptr(unsafe.Pointer(&AsObjectP(jp).TeamVal))), a1, C.int(AsObjectP(jp).NetCode))
 			}
 		}
 	}

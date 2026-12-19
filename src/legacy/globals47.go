@@ -15,7 +15,7 @@ import "github.com/opennox/opennox/v1/common/memmap"
 
 // typeOf is the type (at 4) of the object a1.
 func typeOf(a1 C.int) uint32 {
-	return uint32(ldU16(intPtr(a1), 4))
+	return uint32(AsObjectP(intPtr(a1)).TypeInd)
 }
 
 //export nox_xxx_unitIsMimic_534840
@@ -41,10 +41,10 @@ func nox_xxx_unitIsZombie_534A40(a1 C.int) C.int {
 func nox_xxx_unitIsMagicMissile_540B60(a1, a2 C.int) C.int {
 	// Marks (at 2489156) the magic missile (of the bit 1 at 8, 2 at 12) of the owner a2.
 	p := intPtr(a1)
-	if ldU8(p, 8)&1 == 0 || ldU8(p, 12)&2 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&1 == 0 || uint8(AsObjectP(p).ObjSubClass)&2 == 0 {
 		return a1
 	}
-	if ldU32(ldPtr(p, 748), 4) == uint32(a2) {
+	if (*[2]uint32)(AsObjectP(p).UpdateData)[1] == uint32(a2) {
 		*memmap.PtrUint32(0x5D4594, 2489156) = 1
 	}
 	return a2
@@ -61,9 +61,9 @@ func sub_534650(a1 C.int) *C.char {
 
 //export sub_532880
 func sub_532880(a1 C.int) C.int {
-	ud := ldPtr(intPtr(a1), 748)
-	if ldU32(ud, 520) == 0 {
-		stU32(ud, 520, gameFrame())
+	ud := AsObjectP(intPtr(a1)).UpdateData
+	if asMonsterUpdate(ud).Field130 == 0 {
+		asMonsterUpdate(ud).Field130 = gameFrame()
 	}
 	return C.int(uintptr(ud))
 }

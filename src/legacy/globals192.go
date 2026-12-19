@@ -23,16 +23,16 @@ func sub_40AA70(pl *nox_playerInfo) C.int {
 		if nox_common_gameFlags_check_40A5C0(4096) {
 			return C.int(bool2int(sub_40A770() < 6))
 		}
-		if ldU32(p, 3680)&0x100 != 0 && memmap.Uint32(0x5D4594, 3508) == 0 {
+		if AsPlayerP(p).Field3680&0x100 != 0 && memmap.Uint32(0x5D4594, 3508) == 0 {
 			return 0
 		}
 		if sub_40A740() != 0 || bool(nox_common_gameFlags_check_40A5C0(0x8000)) {
-			team := ldU32(p, 2068)
+			team := AsPlayerP(p).Field2068
 			if team == 0 {
 				return 0
 			}
 			if nox_server_teamByXxx_418AE0(int(team)) == nil {
-				limit := ldU8(settings, 52)
+				limit := (*[53]uint8)(settings)[52]
 				if bool(nox_common_gameFlags_check_40A5C0(96) || nox_common_gameFlags_check_40A5C0(16) && nox_xxx_CheckGameplayFlags_417DA0(4)) && limit > 2 {
 					limit = 2
 				}
@@ -49,7 +49,7 @@ func sub_40AA70(pl *nox_playerInfo) C.int {
 		return 1
 	}
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
-		if int32(ldU32(unsafe.Pointer(it), 2140)) > 0 {
+		if int32(AsPlayerP(unsafe.Pointer(it)).Field2140) > 0 {
 			return C.int(bool2int(sub_40AA00() == 0))
 		}
 	}

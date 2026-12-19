@@ -2,6 +2,7 @@ package legacy
 
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -35,7 +36,7 @@ func nox_xxx_clientRemoveRayEffect_49C450(a1 C.int) {
 	p := intPtr(a1)
 	for i := uintptr(0); i < 96; i++ {
 		slot := memmap.PtrPtr(0x5D4594, 1303924+4*i)
-		if dr := *slot; dr != nil && uint32(ldU16(p, 3)) == ldU32(dr, 437) && uint32(ldU16(p, 5)) == ldU32(dr, 441) {
+		if dr := *slot; dr != nil && uint32(binary.LittleEndian.Uint16((*[5]byte)(p)[3:])) == binary.LittleEndian.Uint32(drawableEffectBytes(dr)[5:]) && uint32(binary.LittleEndian.Uint16((*[7]byte)(p)[5:])) == binary.LittleEndian.Uint32(drawableEffectBytes(dr)[9:]) {
 			nox_xxx_spriteDeleteStatic_45A4E0_drawable((*nox_drawable)(dr))
 			*slot = nil
 			return
@@ -54,15 +55,15 @@ func nox_xxx_drawShinySpot_4C4F40(vp *nox_draw_viewport_t, dr *nox_drawable) C.s
 	if *anim == nil {
 		*anim = Nox_xxx_gLoadAnim("ShinySpot").C()
 	}
-	frames := ldPtr(*anim, 96)
-	n := uint32(ldU8(frames, 8))
+	frames := (*[25]unsafe.Pointer)(*anim)[24]
+	n := uint32((*[9]uint8)(frames)[8])
 	p, v := unsafe.Pointer(dr), unsafe.Pointer(vp)
-	t := gameFrame() + ldU32(p, 128)
+	t := gameFrame() + AsDrawableP(p).NetCode32
 	cycles := t / (8 * n)
 	if k := int32((t % (8 * n)) >> 1); k < int32(n) {
-		img := (*nox_video_bag_image_t)(ldPtr(ldPtr(frames, 4), int(4*k)))
-		x := ldU32(p, 12) - ldU32(v, 16) + ldU32(v, 0) - 64
-		y := ldU32(v, 4) - uint32(int16(ldU16(p, 106))) - uint32(int16(ldU16(p, 104))) - ldU32(v, 20) + ldU32(p, 16) - 64
+		img := (*nox_video_bag_image_t)(unsafe.Slice((*unsafe.Pointer)((*[2]unsafe.Pointer)(frames)[1]), n)[k])
+		x := uint32(AsDrawableP(p).PosVec.X) - uint32(asViewportP(v).World.Min.X) + uint32(asViewportP(v).Screen.Min.X) - 64
+		y := uint32(asViewportP(v).Screen.Min.Y) - uint32(int16(AsDrawableP(p).ZVal2)) - uint32(int16(AsDrawableP(p).ZVal)) - uint32(asViewportP(v).World.Min.Y) + uint32(AsDrawableP(p).PosVec.Y) - 64
 		nox_client_drawImageAt_47D2C0(img, int(int32(x)), int(int32(y)))
 	}
 	return C.short(cycles)

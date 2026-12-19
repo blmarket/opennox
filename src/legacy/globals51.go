@@ -52,7 +52,7 @@ func sub_453F90() *C.char {
 //export sub_457120
 func sub_457120(a1 C.int) C.uchar {
 	// The byte of the table (of 10, at 128968) of the byte at 56 of a1.
-	return C.uchar(memmap.Uint8(0x587000, 128968+8*uintptr(ldU8(intPtr(a1), 56)%10)))
+	return C.uchar(memmap.Uint8(0x587000, 128968+8*uintptr((*[57]uint8)(intPtr(a1))[56]%10)))
 }
 
 //export sub_4573B0

@@ -4,7 +4,12 @@ package legacy
 #include <stdint.h>
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // Functions of GAME3.c, GAME2_3.c, GameEx.c, GAME1.c, client__draw__magicdrw.c,
 // client__draw__parse__parse.c and server__system__server.c, ported to Go. They keep their C names
@@ -35,15 +40,15 @@ func sub_4A2830(a1, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 func sub_4A4800(a1 C.int) C.int {
 	// The index of the first item (of 524 bytes) after the first one with a value above the
 	// one at 54, or 0. The first value is compared unsigned, as in C.
-	p := intPtr(a1)
-	items := (*[1 << 16][524]byte)(ldPtr(p, 24))
-	v := int32(int16(ldU16(p, 54)))
-	if ldU32(unsafe.Pointer(&items[0]), 0) > uint32(v) {
+	list := (*gui.ScrollListBoxData)(intPtr(a1))
+	v := int32(int16(list.Field_13_1))
+	if list.Items.Field_0 > uint32(v) {
 		return 0
 	}
-	n := int32(int16(ldU16(p, 44)))
+	n := int32(int16(list.Field_11_0))
+	items := unsafe.Slice(list.Items, max(1, n+1))
 	for res := int32(1); res <= n; res++ {
-		if int32(ldU32(unsafe.Pointer(&items[res]), 0)) > v {
+		if int32(items[res].Field_0) > v {
 			return C.int(res)
 		}
 	}
@@ -81,7 +86,7 @@ func sub_49E3C0(a1 *C.uint32_t, a2 C.int, a3 C.uint) {
 
 //export getPlayerClassFromObjPtr
 func getPlayerClassFromObjPtr(a1 C.int) C.char {
-	return C.char(int8(ldU8(playerOf(intPtr(a1)), 2251)))
+	return C.char(int8(uint8(AsPlayerP(playerOf(intPtr(a1))).PlayerClass())))
 }
 
 //export getFlagValueFromFlagIndex
@@ -112,7 +117,7 @@ func getFlagValueFromFlagIndex(a1 C.int) C.int {
 //export sub_413F60
 func sub_413F60(a1, a2 unsafe.Pointer) C.int {
 	// Compares for qsort, by the field at 80.
-	return C.int(ldU32(a1, 80) - ldU32(a2, 80))
+	return C.int((*[21]uint32)(a1)[20] - (*[21]uint32)(a2)[20])
 }
 
 //export nox_thing_drain_mana_draw
@@ -130,14 +135,7 @@ func get_animation_kind_id_44B4C0(a1 *C.char) C.int {
 }
 
 // cstrEqStr is whether the C string is s.
-func cstrEqStr(p unsafe.Pointer, s string) bool {
-	for i := 0; i < len(s); i++ {
-		if ldU8(p, i) != s[i] {
-			return false
-		}
-	}
-	return ldU8(p, len(s)) == 0
-}
+func cstrEqStr(p unsafe.Pointer, s string) bool { return alloc.GoString((*byte)(p)) == s }
 
 //export nullsub_25
 func nullsub_25(a1 C.uint32_t) {}

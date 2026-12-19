@@ -81,7 +81,7 @@ func sub_455D80(a1 C.uchar, a2 C.char) {
 	}
 	var name string
 	var line int
-	if ldU16(unsafe.Pointer(win), 4)&0x20 != 0 {
+	if (*[3]uint16)(unsafe.Pointer(win))[2]&0x20 != 0 {
 		switch a2 {
 		case 0:
 			name, line = "FlagHomeTT", 242
@@ -128,7 +128,7 @@ func sub_456140(a1 C.uchar) {
 	default:
 		return
 	}
-	stU32(v2, 24, uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr(img))))))
+	(*[7]uint32)(v2)[6] = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr(img)))))
 	v3 := nox_strman_loadString_40F1D0(internCStr(name), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\guifb.c"), line)
 	nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(v2), v3)
 }

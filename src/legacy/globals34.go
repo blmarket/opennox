@@ -15,8 +15,8 @@ import "unsafe"
 // a player of no bit 1 (at 3680).
 func watchable(u *nox_object_t) bool {
 	p := unsafe.Pointer(u)
-	pi := unsafe.Pointer(nox_common_playerInfoGetByID_417040(int(ldU32(p, 36))))
-	return ldU32(p, 16)&0x20 == 0 && ldU8(pi, 3680)&1 == 0
+	pi := unsafe.Pointer(nox_common_playerInfoGetByID_417040(int(AsObjectP(p).NetCode)))
+	return uint32(AsObjectP(p).ObjFlags)&0x20 == 0 && uint8(AsPlayerP(pi).Field3680)&1 == 0
 }
 
 //export sub_4E6150
@@ -28,8 +28,8 @@ func sub_4E6150(a1p *nox_playerInfo) *nox_object_t {
 	}
 	var u *nox_object_t
 	found := false
-	if cur := (*nox_object_t)(ldPtr(unsafe.Pointer(a1p), 3628)); cur != nil {
-		if ldU8(unsafe.Pointer(cur), 8)&4 != 0 {
+	if cur := (*nox_object_t)((*[908]unsafe.Pointer)(unsafe.Pointer(a1p))[907]); cur != nil {
+		if (*[9]uint8)(unsafe.Pointer(cur))[8]&4 != 0 {
 			u, found = nox_xxx_getNextPlayerUnit_4DA7F0(cur), true
 		}
 	} else if nox_common_gameFlags_check_40A5C0(64) {
@@ -41,7 +41,7 @@ func sub_4E6150(a1p *nox_playerInfo) *nox_object_t {
 		u = nox_xxx_getFirstPlayerUnit_4DA7C0()
 	}
 	if u != nil {
-		if ldU8(unsafe.Pointer(u), 8)&4 != 0 {
+		if (*[9]uint8)(unsafe.Pointer(u))[8]&4 != 0 {
 			for u != nil && !watchable(u) {
 				u = nox_xxx_getNextPlayerUnit_4DA7F0(u)
 			}

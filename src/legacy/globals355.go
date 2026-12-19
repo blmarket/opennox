@@ -121,7 +121,7 @@ func sub_5217A0(theme C.int, r *C.nox_mapgen_room_t) C.int {
 	for j := C.int(0); j < r.height; j++ {
 		x := float64(r.pos.field_0)
 		for i := C.int(0); i < r.width; i++ {
-			limit := float64(ldF32(intPtr(theme), 64))
+			limit := float64(AsObjectP(intPtr(theme)).NewPos.X)
 			if !(limit >= math.Abs(x) && limit >= math.Abs(y)) {
 				return 0
 			}
@@ -152,10 +152,10 @@ func nox_xxx_mapGenMakeRoomStruct_521940(w, h C.int) *C.nox_mapgen_room_t {
 //export nox_xxx_mapGenPrepareRoom_521990
 func nox_xxx_mapGenPrepareRoom_521990(theme C.int) *C.nox_mapgen_room_t {
 	p := intPtr(theme)
-	size, spread := C.int(ldU32(p, 32)), C.int(ldU32(p, 36))
+	size, spread := C.int((*[15]uint32)(p)[8]), C.int((*[15]uint32)(p)[9])
 	w := max(5, nox_xxx_mapGenRandFunc2_526B00(size, spread))
 	h := max(5, size-spread, nox_xxx_mapGenRandFunc2_526B00(w, C.int(float64(w)*0.30000001)))
-	if ldU32(p, 56) != 0 {
+	if (*[15]uint32)(p)[14] != 0 {
 		nox_xxx_mapGenRandFunc_526AC0(0, 2)
 	}
 	return nox_xxx_mapGenMakeRoomStruct_521940(w, h)

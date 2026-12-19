@@ -28,7 +28,7 @@ func sub_452010() C.int {
 func nox_xxx_checkFacade_4117E0(tile *C.nox_tileDef_t) C.int {
 	// Whether the name of the tile is of the names of facades (ending in none, at 26488).
 	for off := uintptr(26488); ; off += 4 {
-		name := (*C.char)(ldPtr(memmap.PtrOff(0x587000, off), 0))
+		name := (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off)))
 		if name == nil {
 			return 0
 		}
@@ -42,12 +42,12 @@ func nox_xxx_checkFacade_4117E0(tile *C.nox_tileDef_t) C.int {
 func sub_4C4EC0(a1 *C.uint32_t, a2 C.int) C.char {
 	// The volume (of 128 at most, or -1 for the buff 21 of the drawable of the player) of the
 	// distance of the point a2 (at 12) to the center of the rectangle a1 (at 16, of sizes at 32).
-	if dr := (*C.nox_drawable)(ldPtr(memmap.PtrOff(0x852978, 8), 0)); dr != nil && bool(nox_client_drawable_testBuff_4356C0(dr, 21)) {
+	if dr := (*C.nox_drawable)(*(*unsafe.Pointer)(memmap.PtrOff(0x852978, 8))); dr != nil && bool(nox_client_drawable_testBuff_4356C0(dr, 21)) {
 		return -1
 	}
 	p, q := unsafe.Pointer(a1), intPtr(a2)
-	v3 := int32(ldU32(q, 12) - ldU32(p, 32)/2 - ldU32(p, 16))
-	v4 := int32(ldU32(q, 16) - ldU32(p, 36)/2 - ldU32(p, 20))
+	v3 := int32((*[5]uint32)(q)[3] - (*[10]uint32)(p)[8]/2 - (*[10]uint32)(p)[4])
+	v4 := int32((*[5]uint32)(q)[4] - (*[10]uint32)(p)[9]/2 - (*[10]uint32)(p)[5])
 	v5 := int32(128 - uint32((v3*v3+v4*v4)<<7)/memmap.Uint32(0x587000, 185464))
 	if v5 < 0 {
 		return 0

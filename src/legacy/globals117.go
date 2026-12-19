@@ -27,10 +27,10 @@ func nox_xxx_servMinimapRevealFlag_4DE380(a1 C.int) C.int {
 	}
 	for obj := nox_server_getFirstObject_4DA790(); obj != nil; obj = nox_server_getNextObject_4DA7A0(obj) {
 		p := unsafe.Pointer(obj)
-		if ldU8(p, 16)&4 == 0 {
+		if (*[17]uint8)(p)[16]&4 == 0 {
 			continue
 		}
-		if typ := uint32(ldU16(p, 4)); typ == memmap.Uint32(0x5D4594, 1563284) || typ == memmap.Uint32(0x5D4594, 1563272) {
+		if typ := uint32((*[3]uint16)(p)[2]); typ == memmap.Uint32(0x5D4594, 1563284) || typ == memmap.Uint32(0x5D4594, 1563272) {
 			nox_xxx_netMarkMinimapObject_417190(int(a1), obj, 1)
 		}
 	}
@@ -42,7 +42,7 @@ func sub_4E9A30(a1p, a2p *nox_object_t) C.int {
 	// Whether the unit a1 can harm a2: not for the flag 2048 of the game of the first unit of the
 	// players of the flag 2 at 16, of the same teams (or owners), of the players of their owners for
 	// the flag 512, or of the ability 4 of a2.
-	if nox_common_gameFlags_check_40A5C0(2048) && ldU8(unsafe.Pointer(nox_xxx_getFirstPlayerUnit_4DA7C0()), 16)&2 == 2 {
+	if nox_common_gameFlags_check_40A5C0(2048) && (*[17]uint8)(unsafe.Pointer(nox_xxx_getFirstPlayerUnit_4DA7C0()))[16]&2 == 2 {
 		return 0
 	}
 	res := C.int(1)
@@ -51,7 +51,7 @@ func sub_4E9A30(a1p, a2p *nox_object_t) C.int {
 			res = 0
 		} else if nox_common_gameFlags_check_40A5C0(512) {
 			o1, o2 := nox_xxx_findParentChainPlayer_4EC580(a1p), nox_xxx_findParentChainPlayer_4EC580(a2p)
-			if ldU8(unsafe.Pointer(o1), 8)&4 != 0 && ldU8(unsafe.Pointer(o2), 8)&4 != 0 {
+			if (*[9]uint8)(unsafe.Pointer(o1))[8]&4 != 0 && (*[9]uint8)(unsafe.Pointer(o2))[8]&4 != 0 {
 				res = 0
 			}
 		}

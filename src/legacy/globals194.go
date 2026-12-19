@@ -24,12 +24,12 @@ func nox_xxx_moverGoTo_5124C0(a1, a2 *C.uint32_t) C.int {
 	// 748 cleared) to the target *a2 (at 8 of its data, read after the stores before it), and adds
 	// it to the updatables. Its result is a1.
 	p := unsafe.Pointer(a1)
-	ud := ldPtr(p, 748)
+	ud := AsObjectP(p).UpdateData
 	nox_xxx_objectSetOn_4E75B0((*nox_object_t)(p))
-	stU32(p, 80, 0)
-	stU32(p, 84, 0)
-	stU8(ud, 0, 0)
-	stU32(ud, 8, uint32(*a2))
+	AsObjectP(p).VelVec.X = 0
+	AsObjectP(p).VelVec.Y = 0
+	*(*uint8)(ud) = 0
+	(*[3]uint32)(ud)[2] = uint32(*a2)
 	nox_xxx_unitAddToUpdatable_4DA8D0((*nox_object_t)(p))
 	return C.int(uintptr(p))
 }
@@ -61,7 +61,7 @@ func sub_4198A0(a1, a2, a3 C.int) {
 	if v3 == nil {
 		return
 	}
-	netSend(a2, pkt([]byte{0xC4, 1}, uint32(ldU8(intPtr(a1), 4)), uint16(a3), ldU16(v3, 4)), 1, true)
+	netSend(a2, pkt([]byte{0xC4, 1}, uint32((*[5]uint8)(intPtr(a1))[4]), uint16(a3), (*[3]uint16)(v3)[2]), 1, true)
 }
 
 //export nox_xxx_monsterGetObjEscortName_546600
@@ -72,7 +72,7 @@ func nox_xxx_monsterGetObjEscortName_546600(a1 C.int) C.int {
 	v1 := &(*struct {
 		_    [1364]byte
 		Name [1]C.char
-	})(ldPtr(intPtr(a1), 748)).Name[0]
+	})(AsObjectP(intPtr(a1)).UpdateData).Name[0]
 	var result *nox_object_t
 	switch {
 	case C.strcmp(v1, internCStr("**PLAYER**")) == 0:
@@ -86,7 +86,7 @@ func nox_xxx_monsterGetObjEscortName_546600(a1 C.int) C.int {
 			result = nox_xxx_getNextPlayerUnit_4DA7F0(result)
 		}
 	case C.strcmp(v1, internCStr("**OWNER**")) == 0:
-		result = (*nox_object_t)(ldPtr(intPtr(a1), 508))
+		result = (*nox_object_t)(unsafe.Pointer(AsObjectP(intPtr(a1)).ObjOwner))
 	default:
 		result = nox_xxx_getObjectByScrName_4DA4F0(v1)
 	}

@@ -106,14 +106,14 @@ func sub_4E4E50(a1 C.int) C.int {
 		rate = uint32(nox_xxx_rateGet_40A6C0())
 	}
 	p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*a1))
-	n := uint32(ldU8(p, 1))
+	n := uint32((*[2]uint8)(p)[1])
 	if n > 2 {
-		stU32(p, 8, uint32(ldU8(p, 0))*(n-1)*(gameFPS()/rate))
+		(*[3]uint32)(p)[2] = uint32(*(*uint8)(p)) * (n - 1) * (gameFPS() / rate)
 	} else {
-		stU32(p, 8, 0)
+		(*[3]uint32)(p)[2] = 0
 	}
-	res := n * uint32(ldU8(p, 0)) * (gameFPS() / rate)
-	stU32(p, 4, res)
+	res := n * uint32(*(*uint8)(p)) * (gameFPS() / rate)
+	(*[3]uint32)(p)[1] = res
 	return C.int(res)
 }
 
@@ -131,9 +131,9 @@ func sub_4E4DE0() C.int {
 	var res C.int
 	for i := 0; i < 32; i++ {
 		p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*i))
-		stU8(p, 1, 2)
-		stU8(p, 0, 1)
-		stU8(p, 2, uint8(nox_xxx_rateGet_40A6C0()))
+		(*[3]uint8)(p)[1] = 2
+		*(*uint8)(p) = 1
+		(*[3]uint8)(p)[2] = uint8(nox_xxx_rateGet_40A6C0())
 		res = sub_4E4E50(C.int(i))
 	}
 	return res
@@ -144,30 +144,30 @@ func nox_xxx_unitSetDecayTime_511660(a1p *C.nox_object_t, a2 C.int) C.int {
 	// Adds the object to the list of decays (by 468, by their times at 136), to decay a2 frames
 	// from now.
 	a := unsafe.Pointer(a1p)
-	if ldU32(a, 16)&0x10000 != 0 {
-		return C.int(ldU32(a, 16))
+	if (*[5]uint32)(a)[4]&0x10000 != 0 {
+		return C.int((*[5]uint32)(a)[4])
 	}
-	if ldU32(a, 16)&0x400000 != 0 {
+	if (*[5]uint32)(a)[4]&0x400000 != 0 {
 		nox_xxx_decay_5116F0(a1p)
 	}
 	tm := gameFrame() + uint32(a2)
-	stU32(a, 136, gameFrame()+uint32(a2))
+	(*[35]uint32)(a)[34] = gameFrame() + uint32(a2)
 	var prev unsafe.Pointer
 	next := intPtr(C.int(C.dword_5d4594_2386576))
 	for next != nil {
-		if tm < ldU32(next, 136) {
+		if tm < (*[35]uint32)(next)[34] {
 			break
 		}
 		prev = next
-		next = ldPtr(next, 468)
+		next = (*[118]unsafe.Pointer)(next)[117]
 	}
 	if prev != nil {
-		stU32(prev, 468, uint32(uintptr(a)))
+		(*[118]uint32)(prev)[117] = uint32(uintptr(a))
 	} else {
 		C.dword_5d4594_2386576 = C.uint32_t(uintptr(a))
 	}
-	stU32(a, 468, uint32(uintptr(next)))
-	res := ldU32(a, 16) | 0x400000
-	stU32(a, 16, res)
+	(*[118]uint32)(a)[117] = uint32(uintptr(next))
+	res := (*[5]uint32)(a)[4] | 0x400000
+	(*[5]uint32)(a)[4] = res
 	return C.int(res)
 }

@@ -25,7 +25,7 @@ func nox_xxx_spellGetPower_4FE7B0(a1 C.int, a2p *nox_object_t) C.int {
 	}
 	p := unsafe.Pointer(a2p)
 	// (The C code reads the type before the check of the caster.)
-	if uint32(ldU16(p, 4)) == v2 {
+	if uint32(AsObjectP(p).TypeInd) == v2 {
 		return 1
 	}
 	if nox_common_gameFlags_check_40A5C0(1392) {
@@ -34,14 +34,14 @@ func nox_xxx_spellGetPower_4FE7B0(a1 C.int, a2p *nox_object_t) C.int {
 	if p == nil {
 		return 2
 	}
-	v4 := ldU32(p, 8)
+	v4 := uint32(AsObjectP(p).ObjClass)
 	if v4&4 != 0 {
-		return C.int(ldU32(playerOf(p), 3696+4*int(a1)))
+		return C.int(AsPlayerP(playerOf(p)).SpellLvl[int(a1)])
 	}
 	if v4&2 == 0 {
 		return 3
 	}
-	return C.int(ldU32(ldPtr(p, 748), 2040))
+	return C.int(asMonsterUpdate(AsObjectP(p).UpdateData).Field510)
 }
 
 //export sub_4536B0
@@ -80,13 +80,13 @@ func sub_53AB90(a1, a2 C.int) {
 	if p == nil {
 		return
 	}
-	v2 := ldPtr(p, 748)
+	v2 := AsObjectP(p).UpdateData
 	if a2 != 0 {
 		item := (*nox_object_t)(intPtr(a2))
-		if nox_xxx_playerClassCanUseItem_57B3D0(item, int8(ldU8(ldPtr(v2, 276), 2251))) == 0 ||
+		if nox_xxx_playerClassCanUseItem_57B3D0(item, int8(uint8(asPlayerUpdate(v2).Player.PlayerClass()))) == 0 ||
 			!bool(nox_xxx_playerCheckStrength_4F3180((*nox_object_t)(p), item)) {
-			nox_xxx_netSendSecondaryWeapon_4D9670(C.int(ldU8(ldPtr(v2, 276), 2064)), nil, 1)
+			nox_xxx_netSendSecondaryWeapon_4D9670(C.int(asPlayerUpdate(v2).Player.PlayerInd), nil, 1)
 		}
 	}
-	stU32(v2, 108, uint32(a2))
+	asPlayerUpdate(v2).Field27 = uint32(a2)
 }

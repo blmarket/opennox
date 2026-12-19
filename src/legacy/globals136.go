@@ -48,10 +48,10 @@ func sub_416720() {
 func sub_4B94E0(dr *nox_drawable) C.int {
 	// The value of the name (at 436) of the drawable dr of the flag 0x10000000 (at 112), or 0.
 	p := unsafe.Pointer(dr)
-	if ldU32(p, 112)&0x10000000 == 0 {
+	if (*[29]uint32)(p)[28]&0x10000000 == 0 {
 		return 0
 	}
-	return sub_4B9470((**C.char)(ldPtr(p, 436)))
+	return sub_4B9470((**C.char)((*[110]unsafe.Pointer)(p)[109]))
 }
 
 //export sub_43A920
@@ -71,7 +71,7 @@ func sub_43A920() C.int {
 func nox_cmd_cheat_ability(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
 	if !noxflags.HasGame(0x2000) {
 		for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
-			if u := ldU32(unsafe.Pointer(it), 2056); u != 0 {
+			if u := uint32(uintptr(unsafe.Pointer(AsPlayerP(unsafe.Pointer(it)).PlayerUnit))); u != 0 {
 				nox_xxx_playerCancelAbils_4FC180((*nox_object_t)(intPtr(C.int(u))))
 			}
 		}

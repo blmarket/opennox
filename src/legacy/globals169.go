@@ -42,22 +42,22 @@ func sub_495B50(a1p unsafe.Pointer) {
 	if p == nil {
 		return
 	}
-	if v2 := ldPtr(p, 72); v2 != nil {
-		stU32(v2, 76, ldU32(p, 76))
+	if v2 := (*[20]unsafe.Pointer)(p)[18]; v2 != nil {
+		(*[20]uint32)(v2)[19] = (*[20]uint32)(p)[19]
 	}
-	if v3 := ldPtr(p, 76); v3 != nil {
-		stU32(v3, 72, ldU32(p, 72))
+	if v3 := (*[20]unsafe.Pointer)(p)[19]; v3 != nil {
+		(*[19]uint32)(v3)[18] = (*[20]uint32)(p)[18]
 	} else {
-		*memmap.PtrUint32(0x5D4594, 1203872) = ldU32(p, 72)
+		*memmap.PtrUint32(0x5D4594, 1203872) = (*[20]uint32)(p)[18]
 	}
-	v4, v5 := ldPtr(p, 64), ldPtr(p, 60)
+	v4, v5 := (*[20]unsafe.Pointer)(p)[16], (*[20]unsafe.Pointer)(p)[15]
 	if v4 != nil {
-		stU32(v4, 68, ldU32(p, 68))
+		(*[18]uint32)(v4)[17] = (*[20]uint32)(p)[17]
 	}
-	if v6 := ldPtr(p, 68); v6 != nil {
-		stU32(v6, 64, ldU32(p, 64))
+	if v6 := (*[20]unsafe.Pointer)(p)[17]; v6 != nil {
+		(*[17]uint32)(v6)[16] = (*[20]uint32)(p)[16]
 	} else {
-		stU32(v5, 456, ldU32(p, 64))
+		(*[115]uint32)(v5)[114] = (*[20]uint32)(p)[16]
 	}
 }
 
@@ -70,41 +70,41 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) C.char {
 	// 0x2008, the paths of the AI are of the objects again. Its result is the low byte of the last
 	// value of the C code.
 	p := unsafe.Pointer(a1p)
-	v1 := ldU32(p, 744)
+	v1 := uint32(uintptr(AsObjectP(p).Update))
 	if v1 == 0 {
-		if v1 = ldU32(p, 696); v1 == 0 || ldU8(p, 16)&0x40 != 0 {
+		if v1 = uint32(uintptr(AsObjectP(p).Collide)); v1 == 0 || uint8(AsObjectP(p).ObjFlags)&0x40 != 0 {
 			return C.char(uint8(v1))
 		}
 	}
-	v2 := ldU32(p, 8)
-	ok := v2&0x400000 == 0 && ldU8(p, 16)&8 == 0
+	v2 := uint32(AsObjectP(p).ObjClass)
+	ok := v2&0x400000 == 0 && uint8(AsObjectP(p).ObjFlags)&8 == 0
 	if !ok {
 		v3 := uint32(nox_xxx_getNameId_4E3AA0(internCStr("Spike")))
 		v1 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("PeriodicSpike")))
-		v2 = ldU32(p, 8)
-		v4 := ldPtr(p, 696)
-		v5 := uint32(ldU16(p, 4))
+		v2 = uint32(AsObjectP(p).ObjClass)
+		v4 := AsObjectP(p).Collide
+		v5 := uint32(AsObjectP(p).TypeInd)
 		ok = v2&0xE080 != 0 || v4 == unsafe.Pointer(C.nox_xxx_collideFist_4EADF0) ||
 			v4 == unsafe.Pointer(C.nox_xxx_collideUndeadKiller_4EBD40) || v5 == v3 || v5 == v1
 	}
-	if !ok || ldU8(p, 16)&4 == 0 {
+	if !ok || uint8(AsObjectP(p).ObjFlags)&4 == 0 {
 		return C.char(uint8(v1))
 	}
 	if v2&0x2008 != 0 {
 		sub_50B500()
 	}
 	nullsub_30(C.uint32_t(uintptr(p)))
-	b := ldU8(p, 464)
+	b := uint8(AsObjectP(p).Field116)
 	if b&1 == 0 {
 		if last := intPtr(C.int(C.dword_5d4594_2488608)); last != nil {
-			stU32(last, 460, uint32(uintptr(p)))
+			(*[116]uint32)(last)[115] = uint32(uintptr(p))
 		} else {
 			C.dword_5d4594_2488604 = C.uint32_t(uintptr(p))
 		}
 		C.dword_5d4594_2488608 = C.uint32_t(uintptr(p))
 		b |= 1
-		stU32(p, 460, 0)
-		stU8(p, 464, b)
+		AsObjectP(p).Field115 = 0
+		(*[465]uint8)(p)[464] = b
 	}
 	return C.char(b)
 }

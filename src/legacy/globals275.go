@@ -105,9 +105,9 @@ func nox_thing_falling_sparks_draw_4B7740(a1, a2 C.int, dr *C.nox_drawable) *C.u
 	var result C.int
 	for v4 := 2; v4 > 0; v4-- {
 		a2a.field_0 = v3.field_0 + C.int(nox_common_randomIntMinMax_415FF0(-15, 15, file, 35))
-		v5 := int32(ldU32(pDr, 16)) + int32(nox_common_randomIntMinMax_415FF0(-15, 15, file, 36))
+		v5 := int32(uint32(AsDrawableP(pDr).PosVec.Y)) + int32(nox_common_randomIntMinMax_415FF0(-15, 15, file, 36))
 		a2a.field_4 = C.int(v5)
-		v6 := v5 - int32(ldU32(p2, 20))
+		v6 := v5 - int32((*[6]uint32)(p2)[5])
 		v7 := int8(nox_common_randomIntMinMax_415FF0(8, 12, file, 40))
 		result = C.sub_499950(a1, a2a, v3, C.ushort(v6), C.char(-v7))
 	}
@@ -143,11 +143,11 @@ func nox_thing_flag_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	C.nox_thing_weapon_animate_draw(a1, dr)
 	if noxflags.HasGame(noxflags.GameFlag(128)) {
 		pDr := unsafe.Pointer(dr)
-		if ldU32(pDr, 120)&0x1000000 != 0 {
+		if uint32(AsDrawableP(pDr).ObjFlags)&0x1000000 != 0 {
 			p1 := unsafe.Pointer(a1)
-			v3 := int32(ldU32(p1, 0)) + int32(ldU32(pDr, 12)) - int32(ldU32(p1, 16))
-			v4 := int32(ldU32(pDr, 16)) + int32(ldU32(p1, 4)) - int32(int16(ldU16(pDr, 104))) -
-				int32(int64(ldF32(pDr, 100))) - int32(ldU32(p1, 20))
+			v3 := int32(uint32(asViewportP(p1).Screen.Min.X)) + int32(uint32(AsDrawableP(pDr).PosVec.X)) - int32(uint32(asViewportP(p1).World.Min.X))
+			v4 := int32(uint32(AsDrawableP(pDr).PosVec.Y)) + int32(uint32(asViewportP(p1).Screen.Min.Y)) - int32(int16(AsDrawableP(pDr).ZVal)) -
+				int32(int64(AsDrawableP(pDr).ZSizeMax)) - int32(uint32(asViewportP(p1).World.Min.Y))
 			v5 := sub_4B94E0(dr)
 			v6 := (*wchar2_t)(unsafe.Pointer(sub_418A80(v5)))
 			if v6 != nil {
@@ -164,8 +164,8 @@ func nox_thing_flag_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 //export nox_thing_trigger_draw
 func nox_thing_trigger_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	p1 := unsafe.Pointer(a1)
-	v2 := int32(ldU32(p1, 0)) - int32(ldU32(p1, 16))
-	v3 := int32(ldU32(p1, 4)) - int32(ldU32(p1, 20))
+	v2 := int32(uint32(asViewportP(p1).Screen.Min.X)) - int32(uint32(asViewportP(p1).World.Min.X))
+	v3 := int32(uint32(asViewportP(p1).Screen.Min.Y)) - int32(uint32(asViewportP(p1).World.Min.Y))
 
 	px := int32(dr.pos.x)
 	py := int32(dr.pos.y)
@@ -218,9 +218,9 @@ func sub_409FB0_settings(a1 C.short, a2 C.ushort) {
 //export nox_xxx_pickupGold_4F3A60_obj_pickup
 func nox_xxx_pickupGold_4F3A60_obj_pickup(a1, a2, a3 C.int) C.int {
 	p1 := intPtr(a1)
-	if ldU8(p1, 8)&4 != 0 {
-		v3 := ldPtr(intPtr(a2), 692)
-		val := C.int(ldU32(v3, 0))
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
+		v3 := AsObjectP(intPtr(a2)).InitData
+		val := C.int(*(*uint32)(v3))
 		C.nox_xxx_playerAddGold_4FA590(a1, val)
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a2)))
 		v4 := nox_strman_loadString_40F1D0(internCStr("GoldPickup"), nil,
@@ -245,7 +245,7 @@ func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 	}
 	if a1p != nil {
 		p1 := unsafe.Pointer(a1p)
-		v2 := ldU32(p1, 108)
+		v2 := (*[28]uint32)(p1)[27]
 		if v2 == memmap.Uint32(0x5D4594, 1064928) ||
 			v2 == memmap.Uint32(0x5D4594, 1064932) ||
 			v2 == memmap.Uint32(0x5D4594, 1064936) ||
@@ -265,7 +265,7 @@ func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 
 //export sub_4BE2C0
 func sub_4BE2C0(a1 C.int) C.int {
-	stU32(sub_416640(), 74, uint32(a1))
+	binary.LittleEndian.PutUint32((*[78]byte)(sub_416640())[74:], uint32(a1))
 	v1 := nox_strman_loadString_40F1D0(internCStr("AudCullDesc"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\advserv.c"), 71)
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1316716))

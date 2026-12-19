@@ -21,13 +21,13 @@ func nox_xxx_shopExit_50F4C0(a1 *C.nox_trade_session_t) {
 	// for the flag 4096 of the game, or freed.
 	sub_50F490(a1, C.int(a1.player1))
 	sub_50F490(a1, C.int(a1.player2))
-	if ldU8(intPtr(C.int(a1.player1)), 8)&4 != 0 {
+	if uint8(AsObjectP(intPtr(C.int(a1.player1))).ObjClass)&4 != 0 {
 		nox_xxx_unitUnFreeze_4E7A60((*nox_object_t)(intPtr(C.int(a1.player1))), 0)
 	} else {
 		nox_xxx_unitUnFreeze_4E7A60((*nox_object_t)(intPtr(C.int(a1.player2))), 0)
 	}
 	var pl C.int
-	if ldU8(intPtr(C.int(a1.player1)), 8)&4 != 0 {
+	if uint8(AsObjectP(intPtr(C.int(a1.player1))).ObjClass)&4 != 0 {
 		nox_xxx_sendEndTradeMsg_50F560(C.int(a1.player1))
 		pl = C.int(a1.player1)
 	} else {
@@ -35,7 +35,7 @@ func nox_xxx_shopExit_50F4C0(a1 *C.nox_trade_session_t) {
 		pl = C.int(a1.player2)
 	}
 	if nox_common_gameFlags_check_40A5C0(4096) {
-		ind := ldU8(ldPtr(ldPtr(intPtr(pl), 748), 276), 2064)
+		ind := AsPlayerP(unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(pl)).UpdateData).Player)).PlayerInd
 		*memmap.PtrUint32(0x5D4594, 2386364+4*uintptr(ind)) = uint32(uintptr(unsafe.Pointer(a1)))
 	} else {
 		sub_510000(a1)

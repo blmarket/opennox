@@ -63,6 +63,7 @@ static void c299_set_vote_funcs(uint32_t w) {
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -78,19 +79,19 @@ func sub_4C0630(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 		v12 := C.nox_xxx_wndGetChildByID_46B0C0(w, 3704)
 		if bool(C.nox_xxx_wndPointInWnd_46AAB0((*C.uint)(unsafe.Pointer(v12)), a1a.field_0, a1a.field_4)) {
 			v13 := u32Ptr(uint32(uint8(sub_4C0910(&a1a))))
-			if ldU32(v13, 4) != 0 {
+			if (*shopGridSlot281)(v13).Count != 0 {
 				C.nox_xxx_wndSetCaptureMain_46ADC0(w)
 				C.nox_xxx_setKeybTimeout_4160D0(2)
 				*(*C.int2)(memmap.PtrOff(0x5D4594, 1319276)) = a1a
-				C.dword_5d4594_1320968 = C.uint32_t(ldU32(v13, 0))
-				cnt := int(ldU32(v13, 4))
-				stU32(u32Ptr(uint32(C.dword_5d4594_1320968)), 128, ldU32(v13, (cnt+1)*4))
-				stU32(v13, (cnt+1)*4, 0)
+				C.dword_5d4594_1320968 = C.uint32_t(*(*uint32)(v13))
+				cnt := int((*shopGridSlot281)(v13).Count)
+				AsDrawableP(u32Ptr(uint32(C.dword_5d4594_1320968))).NetCode32 = (*shopGridSlot281)(v13).Items[cnt-1]
+				(*shopGridSlot281)(v13).Items[cnt-1] = 0
 				C.nox_xxx_cursorSetDraggedItem_477690((*C.nox_drawable)(u32Ptr(uint32(C.dword_5d4594_1320968))))
 				v15 := uint32(cnt - 1)
-				stU32(v13, 4, v15)
+				(*shopGridSlot281)(v13).Count = v15
 				if v15 == 0 {
-					stU32(v13, 0, 0)
+					*(*uint32)(v13) = 0
 				}
 				C.dword_5d4594_1320972 = C.uint32_t(uintptr(v13))
 				*memmap.PtrUint32(0x5D4594, 1320304) = 0
@@ -136,11 +137,11 @@ func sub_4C0630(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 		}
 	}
 	p972 := u32Ptr(uint32(C.dword_5d4594_1320972))
-	idx := ldU32(p972, 4)
-	stU32(p972, 4, idx+1)
-	stU32(p972, int(4*idx+8), ldU32(u32Ptr(uint32(C.dword_5d4594_1320968)), 128))
-	if ldU32(p972, 4) == 1 {
-		stU32(p972, 0, uint32(C.dword_5d4594_1320968))
+	idx := (*shopGridSlot281)(p972).Count
+	(*shopGridSlot281)(p972).Count = idx + 1
+	(*shopGridSlot281)(p972).Items[idx] = AsDrawableP(u32Ptr(uint32(C.dword_5d4594_1320968))).NetCode32
+	if (*shopGridSlot281)(p972).Count == 1 {
+		*(*uint32)(p972) = uint32(C.dword_5d4594_1320968)
 	}
 	C.nox_xxx_cursorResetDraggedItem_4776A0()
 	C.dword_5d4594_1320968 = 0
@@ -205,14 +206,14 @@ func sub_4C0D00() C.int {
 	v3 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 3708))
 	if C.dword_5d4594_1320944 != 0 {
 		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x5D4594, 1320172))), x0, y0)
-	} else if ldU32(v3, 9*4)&4 != 0 {
+	} else if (*[10]uint32)(v3)[9]&4 != 0 {
 		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x5D4594, 1320168))), x0, y0)
 	}
 	if C.dword_5d4594_1320948 != 0 {
 		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x5D4594, 1320176))), x0, y0)
 	}
 	v4 := unsafe.Pointer(C.nox_xxx_wndGetChildByID_46B0C0(w, 3710))
-	if memmap.Uint32(0x5D4594, 1320960) != 0 || ldU32(v4, 9*4)&4 != 0 {
+	if memmap.Uint32(0x5D4594, 1320960) != 0 || (*[10]uint32)(v4)[9]&4 != 0 {
 		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x5D4594, 1320180))), x0, y0)
 	}
 
@@ -226,17 +227,17 @@ func sub_4C0D00() C.int {
 			for col := 0; col < 2; col++ {
 				dx := int32(col * 50)
 				slot := memmap.PtrOff(0x5D4594, baseOff+uintptr(row*140+col*280))
-				if ldU32(slot, 4) != 0 {
-					dr := ldU32(slot, 0)
+				if (*[2]uint32)(slot)[1] != 0 {
+					dr := *(*uint32)(slot)
 					drPtr := u32Ptr(dr)
-					stU32(drPtr, 12, uint32(dx+int32(px)+25))
-					stU32(drPtr, 16, uint32(int32(py)+dy+25))
+					(*[5]uint32)(drPtr)[3] = uint32(dx + int32(px) + 25)
+					(*[5]uint32)(drPtr)[4] = uint32(int32(py) + dy + 25)
 					C.c299_call_draw_300(C.uint32_t(dr), memmap.PtrOff(0x5D4594, 1320188))
-					c299_swprintf_d(&v23[0], C.int(ldU32(slot, 4)))
+					c299_swprintf_d(&v23[0], C.int((*[2]uint32)(slot)[1]))
 					C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 					C.nox_xxx_drawString_43F6E0(nil, &v23[0], C.int(dx+int32(px)+5), C.int(int32(py)+dy+5))
 					v9 := int32(py) + dy + 50
-					c299_swprintf_d(&v23[0], C.int(ldU32(slot, 34*4)))
+					c299_swprintf_d(&v23[0], C.int((*[35]uint32)(slot)[34]))
 					C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_yellow_2589772))
 					C.nox_xxx_drawString_43F6E0(nil, &v23[0], C.int(dx+int32(px)+5), C.int(v9-v18-5))
 				}
@@ -267,8 +268,8 @@ func sub_4C1120(a1 C.int, a2 C.int, a3 **C.wchar2_t) C.int {
 			v4 = unsafe.Pointer(a3)
 		}
 	}
-	if p := ldPtr(v4, 0); p != nil {
-		stU32(p, 32*4, ldU32(v4, 2*4))
+	if p := *(*unsafe.Pointer)(v4); p != nil {
+		AsDrawableP(p).NetCode32 = (*[3]uint32)(v4)[2]
 		v6 := C.nox_xxx_clientAskInfoMb_4BF050((*C.nox_drawable)(p))
 		C.nox_xxx_cursorSetTooltip_4776B0(v6)
 	}
@@ -334,11 +335,11 @@ func sub_4C1410() C.int {
 		for row := 0; row < 2; row++ {
 			for col := 0; col < 2; col++ {
 				slot := memmap.PtrOff(0x5D4594, baseOff+uintptr(row*140+col*280))
-				if p := ldPtr(slot, 0); p != nil {
+				if p := *(*unsafe.Pointer)(slot); p != nil {
 					C.nox_xxx_spriteDelete_45A4B0((*C.nox_drawable)(p))
 				}
-				stU32(slot, 0, 0)
-				stU32(slot, 4, 0)
+				*(*uint32)(slot) = 0
+				(*[2]uint32)(slot)[1] = 0
 			}
 		}
 	}
@@ -379,9 +380,9 @@ func nox_xxx_tradeClientAddItem_4C1790(a1 C.int) *C.char {
 	p1 := intPtr(a1)
 	C.dword_5d4594_1320944 = 0
 	C.dword_5d4594_1320948 = 0
-	tt := C.int(ldU16(p1, 3))
+	tt := C.int(binary.LittleEndian.Uint16((*[5]byte)(p1)[3:]))
 	var v3 unsafe.Pointer
-	if ldU8(p1, 2) == 1 {
+	if (*[3]uint8)(p1)[2] == 1 {
 		if C.dword_5d4594_1320932 != 0 {
 			if C.sub_4C18E0(tt, (*C.uint32_t)(u32Ptr(uint32(C.dword_5d4594_1320932)))) != 0 {
 				v3 = u32Ptr(uint32(C.dword_5d4594_1320932))
@@ -405,27 +406,27 @@ func nox_xxx_tradeClientAddItem_4C1790(a1 C.int) *C.char {
 	if v3 == nil {
 		return nil
 	}
-	if ldU32(v3, 0) == 0 {
+	if *(*uint32)(v3) == 0 {
 		v4 := unsafe.Pointer(C.nox_new_drawable_for_thing(tt))
-		stU32(v3, 0, uint32(uintptr(v4)))
-		if ldU32(v4, 28*4)&0x13001000 != 0 {
+		*(*uint32)(v3) = uint32(uintptr(v4))
+		if (*[29]uint32)(v4)[28]&0x13001000 != 0 {
 			for i := 0; i < 4; i++ {
-				b := ldU8(p1, 11+i)
+				b := (*[15]uint8)(p1)[11+i]
 				if b == 0xFF {
-					stU32(v4, (108+i)*4, 0)
+					(*[112]uint32)(v4)[108+i] = 0
 				} else {
-					stU32(v4, (108+i)*4, uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(b)))))
+					(*[112]uint32)(v4)[108+i] = uint32(uintptr(C.nox_xxx_modifGetDescById_413330(C.int(b))))
 				}
 			}
 		}
-		stU32(v3, 4, 0)
-		stU32(v3, 34*4, 0)
+		(*shopGridSlot281)(v3).Count = 0
+		(*shopGridSlot281)(v3).Cost = 0
 	}
-	cnt := ldU32(v3, 4)
-	stU32(v3, int(4*cnt+8), uint32(ldU16(p1, 5)))
-	stU32(v3, 4, cnt+1)
-	res := ldU32(p1, 7) + ldU32(v3, 34*4)
-	stU32(v3, 34*4, res)
+	cnt := (*shopGridSlot281)(v3).Count
+	(*shopGridSlot281)(v3).Items[cnt] = uint32(binary.LittleEndian.Uint16((*[7]byte)(p1)[5:]))
+	(*shopGridSlot281)(v3).Count = cnt + 1
+	res := binary.LittleEndian.Uint32((*[11]byte)(p1)[7:]) + (*shopGridSlot281)(v3).Cost
+	(*shopGridSlot281)(v3).Cost = res
 	C.dword_5d4594_1320932 = 0
 	C.dword_5d4594_1320936 = 0
 	return (*C.char)(u32Ptr(res))
@@ -437,13 +438,13 @@ func sub_4C1B50(a1 C.int) C.int {
 		return 0
 	}
 	p1 := intPtr(a1)
-	c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320240)), C.int(ldU32(p1, 2)))
-	if ldU32(p1, 6) != 0 {
-		c299_swprintf_paren_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320868)), C.int(ldU32(p1, 6)))
+	c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320240)), C.int(binary.LittleEndian.Uint32((*[6]byte)(p1)[2:])))
+	if binary.LittleEndian.Uint32((*[10]byte)(p1)[6:]) != 0 {
+		c299_swprintf_paren_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320868)), C.int(binary.LittleEndian.Uint32((*[10]byte)(p1)[6:])))
 	} else {
 		C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320868)), (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320984)))
 	}
-	c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320100)), C.int(ldU32(p1, 10)))
+	c299_swprintf_d((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320100)), C.int(binary.LittleEndian.Uint32((*[14]byte)(p1)[10:])))
 	return C.int(C.nox_wcslen((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1320100))))
 }
 
@@ -492,10 +493,11 @@ func nox_xxx_guiDrawSummonBox_4C1FE0(a1 *C.uint32_t) C.int {
 		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(img)), C.int(C.dword_5d4594_1320988), C.int(C.dword_5d4594_1320992))
 	}
 	v22, v23 := int32(0), int32(0)
-	for off := uintptr(1321064); off < 1321192; off += 32 {
-		v2 := memmap.PtrOff(0x5D4594, off)
-		if ldU32(v2, -4) != 0 {
-			switch ldU8(v2, 8) {
+	slots := summonSlots()
+	for i := range slots {
+		slot := &slots[i]
+		if slot.Active != 0 {
+			switch slot.Size {
 			case 1:
 				v22, v23 = 1, 1
 			case 2:
@@ -503,16 +505,16 @@ func nox_xxx_guiDrawSummonBox_4C1FE0(a1 *C.uint32_t) C.int {
 			case 4:
 				v22, v23 = 2, 2
 			}
-			v3 := int32(v28) + 38*ldI32(v2, 0) + 2
-			v5 := int32(v29) + 38*ldI32(v2, 4) + 2
+			v3 := int32(v28) + 38*slot.X + 2
+			v5 := int32(v29) + 38*slot.Y + 2
 			bw := 38*v22 - 4
 			bh := 38*v23 - 4
-			if ldU32(v2, 16) != 0 {
+			if slot.Highlight != 0 {
 				C.nox_client_drawSetColor_434460(C.int(C.nox_color_yellow_2589772))
-				stU32(v2, 16, 0)
+				slot.Highlight = 0
 				C.nox_client_drawRectFilledOpaque_49CE30(C.int(v3), C.int(v5), C.int(bw), C.int(bh))
 			} else {
-				v6 := C.nox_xxx_guiDrawSummon_4C2440(C.int(ldU32(v2, -8)))
+				v6 := C.nox_xxx_guiDrawSummon_4C2440(C.int(slot.Type))
 				if v6 != 0 {
 					C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(intPtr(v6)), C.int(v3), C.int(v5))
 				} else {
@@ -525,7 +527,7 @@ func nox_xxx_guiDrawSummonBox_4C1FE0(a1 *C.uint32_t) C.int {
 			}
 			var v27, v26 C.uint16_t
 			var v19 C.uint8_t
-			if C.sub_495180(C.int(ldU32(v2, -12)), &v27, &v26, &v19) != 0 {
+			if C.sub_495180(C.int(slot.Unit), &v27, &v26, &v19) != 0 {
 				var v9 int32
 				if uint16(v26) != 0 {
 					v9 = bh * int32(uint16(v27)) / int32(uint16(v26))
@@ -554,13 +556,13 @@ func nox_xxx_guiDrawSummonBox_4C1FE0(a1 *C.uint32_t) C.int {
 		v13 := nox_xxx_wndSummonGet_4C2410(&a1a)
 		*memmap.PtrUint32(0x5D4594, 1321212) = 0
 		for v14 := C.sub_4C2D60(); v14 != nil; v14 = C.sub_4C2D90(C.int(uintptr(unsafe.Pointer(v14)))) {
-			v15 := unsafe.Pointer(C.nox_xxx_netSpriteByCodeDynamic_45A6F0(C.int(ldU32(unsafe.Pointer(v14), 0))))
+			v15 := unsafe.Pointer(C.nox_xxx_netSpriteByCodeDynamic_45A6F0(C.int(*(*uint32)(unsafe.Pointer(v14)))))
 			if v15 != nil {
 				if uintptr(unsafe.Pointer(v14)) == uintptr(uint32(v13)) || v10 {
-					stU32(v15, 30*4, ldU32(v15, 30*4)|0x40000000)
+					(*[31]uint32)(v15)[30] = (*[31]uint32)(v15)[30] | 0x40000000
 					*memmap.PtrUint32(0x5D4594, 1321212) = 1
 				} else {
-					stU32(v15, 30*4, ldU32(v15, 30*4)&0xBFFFFFFF)
+					(*[31]uint32)(v15)[30] = (*[31]uint32)(v15)[30] & 0xBFFFFFFF
 				}
 			}
 		}
@@ -593,7 +595,7 @@ func nox_xxx_guiHideSummonWindow_4C2470() C.int {
 	C.dword_5d4594_1321204 = 0
 	C.nox_xxx_clientPlaySoundSpecial_452D80(920, 100)
 	p := u32Ptr(uint32(C.dword_5d4594_1321040))
-	stU32(p, 36, ldU32(p, 36)&0xFFFFFFFD)
+	(*[10]uint32)(p)[9] = (*[10]uint32)(p)[9] & 0xFFFFFFFD
 	return C.int(C.dword_5d4594_1321040)
 }
 
@@ -609,15 +611,15 @@ func nox_xxx_wndSummonBigButtonProc_4C24B0(a1 C.int, a2 C.int, a3 C.uint) C.int 
 		a1a.field_0 = C.int(uint16(a3))
 		C.nox_xxx_wndSummonCreateList_4C2560(&a1a)
 		p := u32Ptr(uint32(C.dword_5d4594_1321040))
-		stU32(p, 36, ldU32(p, 36)|2)
+		(*[10]uint32)(p)[9] = (*[10]uint32)(p)[9] | 2
 		return 1
 	case 17:
 		p := u32Ptr(uint32(C.dword_5d4594_1321040))
-		stU32(p, 36, ldU32(p, 36)|2)
+		(*[10]uint32)(p)[9] = (*[10]uint32)(p)[9] | 2
 		return 0
 	case 18:
 		p := u32Ptr(uint32(C.dword_5d4594_1321040))
-		stU32(p, 36, ldU32(p, 36)&0xFFFFFFFD)
+		(*[10]uint32)(p)[9] = (*[10]uint32)(p)[9] & 0xFFFFFFFD
 		return 0
 	default:
 		return 0
@@ -629,7 +631,7 @@ func nox_client_orderCreature(creature C.int, command C.int) {
 	var buf [4]C.uchar
 	buf[0] = 0x78
 	if creature != 0 {
-		v := ldU16(intPtr(creature), 0)
+		v := *(*uint16)(intPtr(creature))
 		buf[1] = C.uchar(v)
 		buf[2] = C.uchar(v >> 8)
 	} else {
@@ -656,7 +658,7 @@ func nox_xxx_clientOrderCreature_4C2A60(a1 C.int, a2 C.uint) C.int {
 			return 1
 		}
 		if a2 == 7 {
-			res := ldI32(intPtr(a1), 32)
+			res := (*[9]int32)(intPtr(a1))[8]
 			if res == 2 || (C.dword_5d4594_1321204 == 0 && res == 1) {
 				return 1
 			}
@@ -710,7 +712,7 @@ func sub_4C2C60(a1 *C.uint32_t, a2 *C.int2) C.int {
 	a1a.field_4 = C.int((int32(a2.field_4) - int32(wy)) / 38)
 	v4 := nox_xxx_wndSummonGet_4C2410(&a1a)
 	if v4 != 0 {
-		return C.int(uintptr(unsafe.Pointer(C.nox_get_thing_pretty_name(C.int(ldU32(intPtr(v4), 4))))))
+		return C.int(uintptr(unsafe.Pointer(C.nox_get_thing_pretty_name(C.int((*[2]uint32)(intPtr(v4))[1])))))
 	}
 	return 0
 }
@@ -718,17 +720,17 @@ func sub_4C2C60(a1 *C.uint32_t, a2 *C.int2) C.int {
 //export nox_xxx_cliSummonCreat_4C2E50
 func nox_xxx_cliSummonCreat_4C2E50(a1 C.int, a2 C.int, a3 C.int) C.char {
 	for v3 := C.sub_4C2D60(); v3 != nil; v3 = C.sub_4C2D90(C.int(uintptr(unsafe.Pointer(v3)))) {
-		p := unsafe.Pointer(v3)
-		if ldI32(p, 0) == int32(a1) && ldI32(p, 4) == int32(a2) {
-			return C.char(uintptr(p))
+		p := (*summonSlotRec)(unsafe.Pointer(v3))
+		if int32(p.Unit) == int32(a1) && int32(p.Type) == int32(a2) {
+			return C.char(uintptr(unsafe.Pointer(p)))
 		}
 	}
 	v3 := C.sub_4C2F20()
 	if v3 != nil {
-		p := unsafe.Pointer(v3)
-		stU32(p, 0, uint32(a1))
-		stU32(p, 4, uint32(a2))
-		stU8(p, 20, uint8(C.sub_4C2EF0(a2)))
+		p := (*summonSlotRec)(unsafe.Pointer(v3))
+		p.Unit = uint32(a1)
+		p.Type = uint32(a2)
+		p.Size = uint8(C.sub_4C2EF0(a2))
 		C.sub_4C2F70()
 		st := memmap.Uint8(0x5D4594, 1321200)
 		var ret C.char = C.char(st)
@@ -757,14 +759,11 @@ func nox_xxx_cliSummonOnDieOrBanish_4C3140(a1 C.int, a2 unsafe.Pointer) {
 	}
 	v4 := unsafe.Pointer(C.nox_xxx_netSpriteByCodeDynamic_45A6F0(a1))
 	if v4 != nil {
-		stU32(v4, 30*4, ldU32(v4, 30*4)&0xBFFFFFFF)
+		(*[31]uint32)(v4)[30] = (*[31]uint32)(v4)[30] & 0xBFFFFFFF
 	}
 	p3 := unsafe.Pointer(v3)
-	type summonSlot299 struct {
-		_       [12]byte
-		Field12 C.int
-	}
-	C.sub_4C3030(&(*summonSlot299)(p3).Field12, C.int(ldU8(p3, 20)), 0)
+	slot := (*summonSlotRec)(p3)
+	C.sub_4C3030((*C.int)(unsafe.Pointer(&slot.X)), C.int(slot.Size), 0)
 	C.sub_4C3210(C.int(uintptr(p3)))
 	C.sub_4C2F70()
 	C.dword_5d4594_1321196--
@@ -879,8 +878,8 @@ func sub_4C3FC0(a1 C.uint) C.int {
 		return 1
 	}
 	w244 := unsafe.Pointer(C.dword_5d4594_1321244)
-	v8 := ldPtr(w244, 32)
-	if n := ldU16(v8, 44); n > 0 {
+	v8 := (*[9]unsafe.Pointer)(w244)[8]
+	if n := (*[23]uint16)(v8)[22]; n > 0 {
 		for v7 := 0; v7 < int(int16(n)); v7++ {
 			v9 := (*C.wchar2_t)(intPtr(C.c299_call94(w244, 16406, C.int(v7), 0)))
 			if C.nox_wcscmp(v9, v6) == 0 {
@@ -889,8 +888,8 @@ func sub_4C3FC0(a1 C.uint) C.int {
 		}
 	}
 	w248 := unsafe.Pointer(C.dword_5d4594_1321248)
-	v11 := ldPtr(w248, 32)
-	if n := ldU16(v11, 44); n > 0 {
+	v11 := (*[9]unsafe.Pointer)(w248)[8]
+	if n := (*[23]uint16)(v11)[22]; n > 0 {
 		for v10 := 0; v10 < int(int16(n)); v10++ {
 			v12 := (*C.wchar2_t)(intPtr(C.c299_call94(w248, 16406, C.int(v10), 0)))
 			if C.nox_wcscmp(v12, v6) == 0 {
@@ -899,7 +898,7 @@ func sub_4C3FC0(a1 C.uint) C.int {
 		}
 	}
 	w252 := u32Ptr(uint32(C.dword_5d4594_1321252))
-	C.c299_call94(w252, 16407, C.int(uintptr(unsafe.Pointer(v6))), C.int(ldU32(ldPtr(w252, 32), 48)))
+	C.c299_call94(w252, 16407, C.int(uintptr(unsafe.Pointer(v6))), C.int((*[13]uint32)((*[9]unsafe.Pointer)(w252)[8])[12]))
 	C.c299_call94(w252, 16403, -1, 0)
 	C.dword_5d4594_1321252 = 0
 	return 1
@@ -912,8 +911,8 @@ func sub_4C4100(a1 C.uint) C.int {
 		return 1
 	}
 	w244 := unsafe.Pointer(C.dword_5d4594_1321244)
-	v3 := ldPtr(w244, 32)
-	if n := ldU16(v3, 44); n > 0 {
+	v3 := (*[9]unsafe.Pointer)(w244)[8]
+	if n := (*[23]uint16)(v3)[22]; n > 0 {
 		for v2 := 0; v2 < int(int16(n)); v2++ {
 			v4 := (*C.wchar2_t)(intPtr(C.c299_call94(w244, 16406, C.int(v2), 0)))
 			if C.nox_wcscmp(v4, v1) == 0 {
@@ -922,8 +921,8 @@ func sub_4C4100(a1 C.uint) C.int {
 		}
 	}
 	w248 := unsafe.Pointer(C.dword_5d4594_1321248)
-	v6 := ldPtr(w248, 32)
-	if n := ldU16(v6, 44); n > 0 {
+	v6 := (*[9]unsafe.Pointer)(w248)[8]
+	if n := (*[23]uint16)(v6)[22]; n > 0 {
 		for v5 := 0; v5 < int(int16(n)); v5++ {
 			v7 := (*C.wchar2_t)(intPtr(C.c299_call94(w248, 16406, C.int(v5), 0)))
 			if C.nox_wcscmp(v7, v1) == 0 {
@@ -932,7 +931,7 @@ func sub_4C4100(a1 C.uint) C.int {
 		}
 	}
 	w252 := u32Ptr(uint32(C.dword_5d4594_1321252))
-	C.c299_call94(w252, 16407, C.int(uintptr(unsafe.Pointer(v1))), C.int(ldU32(ldPtr(w252, 32), 48)))
+	C.c299_call94(w252, 16407, C.int(uintptr(unsafe.Pointer(v1))), C.int((*[13]uint32)((*[9]unsafe.Pointer)(w252)[8])[12]))
 	C.c299_call94(w252, 16403, -1, 0)
 	C.dword_5d4594_1321252 = 0
 	return 1

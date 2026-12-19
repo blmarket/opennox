@@ -52,7 +52,7 @@ func sub_4875F0() C.int {
 	// taking the next channel before each free, of the lock count of the audio (at 24) taken
 	// during them. It is the lock count after (signed), which it sets to 0 if negative.
 	d := C.dword_587000_155144
-	stU32(d, 24, ldU32(d, 24)+1)
+	(*[7]uint32)(d)[6] = (*[7]uint32)(d)[6] + 1
 	var cur *C.int
 	v0 := sub_4875B0((*C.int)(unsafe.Pointer(&cur)))
 	for v0 != nil {
@@ -61,10 +61,10 @@ func sub_4875F0() C.int {
 		v0 = v1
 	}
 	d = C.dword_587000_155144
-	res := C.int(ldU32(d, 24) - 1)
-	stU32(d, 24, uint32(res))
+	res := C.int((*[7]uint32)(d)[6] - 1)
+	(*[7]uint32)(d)[6] = uint32(res)
 	if res < 0 {
-		stU32(d, 24, 0)
+		(*[7]uint32)(d)[6] = 0
 	}
 	return res
 }
@@ -112,15 +112,15 @@ func sub_4B7EE0(a1 C.short) {
 	if dr == nil {
 		return
 	}
-	for ldU32(unsafe.Pointer(dr), 108) != memmap.Uint32(0x5D4594, 1313744) || C.int(ldU16(unsafe.Pointer(dr), 438)) != C.int(a1) {
+	for (*[28]uint32)(unsafe.Pointer(dr))[27] != memmap.Uint32(0x5D4594, 1313744) || C.int((*[220]uint16)(unsafe.Pointer(dr))[219]) != C.int(a1) {
 		dr = nox_drawable_next_45A070(dr)
 		if dr == nil {
 			return
 		}
 	}
 	p := unsafe.Pointer(dr)
-	nox_xxx_makePointFxCli_499610(C.int(C.dword_5d4594_1313740), 50, 1000, 30, C.int(ldU32(p, 12)), C.int(ldU32(p, 16)))
-	nox_xxx_spriteDelete_45A4B0((*nox_drawable)(ldPtr(p, 432)))
+	nox_xxx_makePointFxCli_499610(C.int(C.dword_5d4594_1313740), 50, 1000, 30, C.int((*[5]uint32)(p)[3]), C.int((*[5]uint32)(p)[4]))
+	nox_xxx_spriteDelete_45A4B0((*nox_drawable)((*[109]unsafe.Pointer)(p)[108]))
 	nox_xxx_spriteDeleteStatic_45A4E0_drawable(dr)
 }
 
@@ -139,18 +139,18 @@ func sub_4BA8B0(a1, a2, a3 *C.int) C.char {
 	cachedSpriteType(1316416, "CyanSpark")
 	v6 := 28 * (int32(C.dword_5d4594_1316412) + 30*v3)
 	v5 := C.dword_5d4594_1316412 + 1
-	*memmap.PtrUint32(0x5D4594, uintptr(1313884+v6)) = ldU32(p1, 0)
-	*memmap.PtrUint32(0x5D4594, uintptr(1313888+v6)) = ldU32(p1, 4)
-	*memmap.PtrUint32(0x5D4594, uintptr(1313912+v6)) = ldU32(p2, 0)
-	*memmap.PtrUint32(0x5D4594, uintptr(1313916+v6)) = ldU32(p2, 4)
+	*memmap.PtrUint32(0x5D4594, uintptr(1313884+v6)) = *(*uint32)(p1)
+	*memmap.PtrUint32(0x5D4594, uintptr(1313888+v6)) = (*[2]uint32)(p1)[1]
+	*memmap.PtrUint32(0x5D4594, uintptr(1313912+v6)) = *(*uint32)(p2)
+	*memmap.PtrUint32(0x5D4594, uintptr(1313916+v6)) = (*[2]uint32)(p2)[1]
 	res := C.char(gameFrame())
 	C.dword_5d4594_1316412 = v5
 	if gameFrame()&4 != 0 {
 		v := nox_common_randomIntMinMax_415FF0(0, 10, internCStr(file), 135)
 		res = C.char(v)
 		if v > 5 {
-			res = C.char(nox_xxx_drawEnergyBolt_499710(C.int(ldU32(p2, 0)+ldU32(vp, 16)-ldU32(vp, 0)),
-				C.int(ldU32(p2, 4)+ldU32(vp, 20)-ldU32(vp, 4)), 8, C.int(memmap.Int32(0x5D4594, 1316416))))
+			res = C.char(nox_xxx_drawEnergyBolt_499710(C.int(*(*uint32)(p2)+uint32(asViewportP(vp).World.Min.X)-uint32(asViewportP(vp).Screen.Min.X)),
+				C.int((*[2]uint32)(p2)[1]+uint32(asViewportP(vp).World.Min.Y)-uint32(asViewportP(vp).Screen.Min.Y)), 8, C.int(memmap.Int32(0x5D4594, 1316416))))
 		}
 	}
 	return res

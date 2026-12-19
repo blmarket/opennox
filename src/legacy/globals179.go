@@ -20,14 +20,14 @@ func sub_428540(a1 C.int, a2 *C.char, a3 C.int) C.uint {
 	// Copies the a3 characters (of 16 bits) of a2 to a new text (at 636 of a1, freeing the old
 	// one), and sets the count (at 741308) to a3. It is the count of the bytes copied.
 	p := intPtr(a1)
-	if old := ldPtr(p, 636); old != nil {
+	if old := (*[160]unsafe.Pointer)(p)[159]; old != nil {
 		C.free(old)
-		stU32(p, 636, 0)
+		(*[160]uint32)(p)[159] = 0
 	}
-	stU32(p, 636, uint32(uintptr(C.calloc(C.size_t(a3), 2))))
+	(*[160]uint32)(p)[159] = uint32(uintptr(C.calloc(C.size_t(a3), 2)))
 	var result uint32
 	if n := uint32(2 * a3); n != 0 {
-		copy(unsafe.Slice((*byte)(ldPtr(p, 636)), n), unsafe.Slice((*byte)(unsafe.Pointer(a2)), n))
+		copy(unsafe.Slice((*byte)((*[160]unsafe.Pointer)(p)[159]), n), unsafe.Slice((*byte)(unsafe.Pointer(a2)), n))
 		result = n
 	}
 	*memmap.PtrUint32(0x5D4594, 741308) = uint32(a3)

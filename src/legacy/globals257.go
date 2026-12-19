@@ -9,10 +9,12 @@ int nox_xxx_collidePentagram_4EAB20(int a1);
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the orients of the objects of the generation of the maps, the picks of the decors
@@ -31,17 +33,17 @@ func nox_xxx_mapGenOrientObj_527C60(a1, a2 C.int) C.int {
 		return 0
 	}
 	p := intPtr(a1)
-	if ldU8(p, 8)&2 == 2 {
-		v2 := ldPtr(p, 748)
+	if uint8(AsObjectP(p).ObjClass)&2 == 2 {
+		v2 := AsObjectP(p).UpdateData
 		v4 := nox_xxx_mathDirection4ToAngle_509E90(sub_4D3FF0(a2))
-		stU32(v2, 376, uint32(v4))
-		stU16(p, 124, uint16(v4))
+		(*[95]uint32)(v2)[94] = uint32(v4)
+		AsObjectP(p).Direction1 = server.Dir16(uint16(v4))
 		return 1
 	}
-	if ldU32(p, 8)&0x80 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x80 == 0 {
 		return 0
 	}
-	v6 := ldPtr(p, 748)
+	v6 := AsObjectP(p).UpdateData
 	var dir uint32
 	switch a2 {
 	case 1:
@@ -55,10 +57,10 @@ func nox_xxx_mapGenOrientObj_527C60(a1, a2 C.int) C.int {
 	default:
 		return 0
 	}
-	stU32(v6, 12, dir)
-	v := ldU32(v6, 12)
-	stU32(v6, 4, v)
-	stU32(v6, 8, v)
+	(*[4]uint32)(v6)[3] = dir
+	v := (*[4]uint32)(v6)[3]
+	(*[4]uint32)(v6)[1] = v
+	(*[4]uint32)(v6)[2] = v
 	return 1
 }
 
@@ -124,21 +126,21 @@ func sub_520D50(a1 *C.uint32_t) *C.uint32_t {
 	// and 120, of the item sets at 1100 and 1108 (nox_xxx_mapGenFreeStr_51F1F0), and of the
 	// prefabs at 80, each next read before its free. Of none (the end of the last list).
 	p := unsafe.Pointer(a1)
-	for _, off := range []int{88, 120} {
-		for v := (*C.nox_mapgen_decor_t)(ldPtr(p, off)); v != nil; {
+	for _, group := range (*themeSettings)(p).Decor[:2] {
+		for v := (*C.nox_mapgen_decor_t)(intPtr(group.Head)); v != nil; {
 			next := v.next
 			C.free(unsafe.Pointer(v))
 			v = next
 		}
 	}
-	for _, off := range []int{1100, 1108} {
-		for v := (*C.nox_mapgen_itemSet_t)(ldPtr(p, off)); v != nil; {
+	for _, group := range (*themeSettings)(p).ItemSets {
+		for v := (*C.nox_mapgen_itemSet_t)(u32Ptr(group.Head)); v != nil; {
 			next := v.next
 			nox_xxx_mapGenFreeStr_51F1F0(v)
 			v = next
 		}
 	}
-	for v := (*C.nox_mapgen_prefab_t)(ldPtr(p, 80)); v != nil; {
+	for v := (*C.nox_mapgen_prefab_t)((*[21]unsafe.Pointer)(p)[20]); v != nil; {
 		next := v.next
 		C.free(unsafe.Pointer(v))
 		v = next
@@ -155,10 +157,10 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 	// of the monster, a new glyph (if any) of the 3 words at 2044 of its data (and of the count
 	// of the non-zero ones at 20), of 0 at 24 and of the position of the monster (at 28 and 32
 	// of its init data), put into the inventory of the monster (also of none). Of 1 else.
-	v2 := ldPtr(intPtr(a1), 748)
+	v2 := AsObjectP(intPtr(a1)).UpdateData
 	p := unsafe.Pointer(a2)
-	v3 := ldPtr(p, 748)
-	if ldU32(v3, 2196) != 0 {
+	v3 := AsObjectP(p).UpdateData
+	if (*[550]uint32)(v3)[549] != 0 {
 		return 1
 	}
 	v5 := (*C.nox_spawn_t)(alloc.AsClass(C.nox_alloc_spawn_2386216).NewObject())
@@ -166,24 +168,24 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 		return 0
 	}
 	sub_50E110(v5)
-	stU32(unsafe.Pointer(v5), 0, uint32(uintptr(p)))
-	stU8(v2, 86, ldU8(v2, 86)+1)
-	stU32(v3, 2196, uint32(uintptr(unsafe.Pointer(v5))))
-	stU32(v3, 2192, uint32(a1))
-	if ldU32(p, 12)&0x2000 != 0 {
+	*(*uint32)(unsafe.Pointer(v5)) = uint32(uintptr(p))
+	(*[87]uint8)(v2)[86] = (*[87]uint8)(v2)[86] + 1
+	(*[550]uint32)(v3)[549] = uint32(uintptr(unsafe.Pointer(v5)))
+	(*[550]uint32)(v3)[548] = uint32(a1)
+	if uint32(AsObjectP(p).ObjSubClass)&0x2000 != 0 {
 		v7 := nox_xxx_newObjectByTypeID_4E3810(internCStr("Glyph"))
 		if v7 != nil {
-			v8 := ldPtr(unsafe.Pointer(v7), 692)
+			v8 := AsObjectP(unsafe.Pointer(v7)).InitData
 			for k := 0; k < 3; k++ {
-				stU32(v8, 4*k, ldU32(v3, 2044+4*k))
+				(*[3]uint32)(v8)[k] = monsterGlyphs(v3)[k]
 			}
-			stU32(v8, 24, 0)
-			stU32(v8, 28, ldU32(p, 56))
-			stU32(v8, 32, ldU32(p, 60))
-			stU8(v8, 20, 0)
+			(*[9]uint32)(v8)[6] = 0
+			(*[9]uint32)(v8)[7] = math.Float32bits(AsObjectP(p).PosVec.X)
+			(*[9]uint32)(v8)[8] = math.Float32bits(AsObjectP(p).PosVec.Y)
+			(*[21]uint8)(v8)[20] = 0
 			for k := 0; k < 3; k++ {
-				if ldU32(v8, 4*k) != 0 {
-					stU8(v8, 20, ldU8(v8, 20)+1)
+				if (*[3]uint32)(v8)[k] != 0 {
+					(*[21]uint8)(v8)[20] = (*[21]uint8)(v8)[20] + 1
 				}
 			}
 		}
@@ -214,29 +216,29 @@ func sub_548360(a1, a2 C.int) C.int {
 	}
 	p1, p3 := intPtr(a1), intPtr(a2)
 	pent := uint32(uintptr(unsafe.Pointer(C.nox_xxx_collidePentagram_4EAB20)))
-	v4 := ldU32(p1, 696)
-	if v4 == pent && uint32(ldU16(p3, 4)) == v2 {
+	v4 := uint32(uintptr(AsObjectP(p1).Collide))
+	if v4 == pent && uint32(AsObjectP(p3).TypeInd) == v2 {
 		return 0
 	}
-	v5 := ldU32(p3, 696)
-	if v5 == pent && uint32(ldU16(p1, 4)) == v2 {
+	v5 := uint32(uintptr(AsObjectP(p3).Collide))
+	if v5 == pent && uint32(AsObjectP(p1).TypeInd) == v2 {
 		return 0
 	}
-	v6 := ldU32(p1, 8)
+	v6 := uint32(AsObjectP(p1).ObjClass)
 	v12 := v6 & 0x80
-	if v12 != 0 && ldU8(p3, 16)&9 != 0 {
+	if v12 != 0 && uint8(AsObjectP(p3).ObjFlags)&9 != 0 {
 		return 0
 	}
-	v14 := ldU32(p3, 8)
-	if v14&0x80 != 0 && ldU8(p1, 16)&9 != 0 {
+	v14 := uint32(AsObjectP(p3).ObjClass)
+	if v14&0x80 != 0 && uint8(AsObjectP(p1).ObjFlags)&9 != 0 {
 		return 0
 	}
-	v7 := ldU32(p1, 16)
+	v7 := uint32(AsObjectP(p1).ObjFlags)
 	v13 := v7
 	if v7&0x60 != 0 {
 		return 0
 	}
-	v8 := ldU32(p3, 16)
+	v8 := uint32(AsObjectP(p3).ObjFlags)
 	if v8&0x60 != 0 || a1 == a2 || v4 == 0 || v5 == 0 {
 		return 0
 	}
@@ -248,15 +250,15 @@ func sub_548360(a1, a2 C.int) C.int {
 	if v9&2 != 0 && v8&0x4000 != 0 && v6&0xCC00 != 0 {
 		return sub_5485B0(a2, a1)
 	}
-	if v6&0x2000 != 0 && uint32(ldU16(p3, 4)) == memmap.Uint32(0x5D4594, 2490512) {
+	if v6&0x2000 != 0 && uint32(AsObjectP(p3).TypeInd) == memmap.Uint32(0x5D4594, 2490512) {
 		return 1
 	}
-	if v9&0x2000 != 0 && uint32(ldU16(p1, 4)) == memmap.Uint32(0x5D4594, 2490512) {
+	if v9&0x2000 != 0 && uint32(AsObjectP(p1).TypeInd) == memmap.Uint32(0x5D4594, 2490512) {
 		return 1
 	}
-	v11 := ldU32(p1, 16)
+	v11 := uint32(AsObjectP(p1).ObjFlags)
 	if v13&8 != 0 && v8&8 != 0 || v12 != 0 && v8&8 != 0 || v14&0x80 != 0 && v13&8 != 0 ||
-		uint32(ldU16(p1, 4)) != uint32(C.dword_5d4594_2490508) && uint32(ldU16(p3, 4)) != uint32(C.dword_5d4594_2490508) &&
+		uint32(AsObjectP(p1).TypeInd) != uint32(C.dword_5d4594_2490508) && uint32(AsObjectP(p3).TypeInd) != uint32(C.dword_5d4594_2490508) &&
 			(v13&0x11 != 0 && v8&0x24000 != 0 || v8&0x11 != 0 && v11&0x24000 != 0) ||
 		v12 != 0 && v14&0x80 != 0 || v6&0x4000 != 0 && v14&0x4000 != 0 || v6&0x8000 != 0 && v14&0x8000 != 0 ||
 		v11&0x400 != 0 && nox_xxx_unitsHaveSameTeam_4EC520((*C.nox_object_t)(p1), (*C.nox_object_t)(p3)) != 0 {

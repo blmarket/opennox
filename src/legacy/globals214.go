@@ -19,12 +19,12 @@ import (
 // the colors of the table at off (of 64, of a third of a second each).
 func drawArrowTail(vp *C.uint32_t, dr *nox_drawable, off uintptr) {
 	v, p := unsafe.Pointer(vp), unsafe.Pointer(dr)
-	y0 := ldU32(p, 16)
-	x1 := ldU32(p, 12) + ldU32(v, 0) - ldU32(v, 16)
-	y1 := y0 + ldU32(v, 4) - uint32(int16(ldU16(p, 106))) - uint32(int16(ldU16(p, 104))) - ldU32(v, 20)
-	dy := ldU32(p, 436) - y0
-	x2 := ldU32(p, 432) + ldU32(v, 0) - ldU32(v, 16)
-	if left := ldU32(p, 356) - gameFrame(); left != 0 {
+	y0 := uint32(AsDrawableP(p).PosVec.Y)
+	x1 := uint32(AsDrawableP(p).PosVec.X) + uint32(asViewportP(v).Screen.Min.X) - uint32(asViewportP(v).World.Min.X)
+	y1 := y0 + uint32(asViewportP(v).Screen.Min.Y) - uint32(int16(AsDrawableP(p).ZVal2)) - uint32(int16(AsDrawableP(p).ZVal)) - uint32(asViewportP(v).World.Min.Y)
+	dy := AsDrawableP(p).UnionEffect().Field_109 - y0
+	x2 := AsDrawableP(p).UnionEffect().Field_108 + uint32(asViewportP(v).Screen.Min.X) - uint32(asViewportP(v).World.Min.X)
+	if left := AsDrawableP(p).Deadline - gameFrame(); left != 0 {
 		k := int32((left << 6) / (gameFPS() / 3))
 		if k >= 64 {
 			k = 63
@@ -59,7 +59,7 @@ func nox_thing_player_waypoint_draw(a1 C.int, dr *nox_drawable) C.int {
 	// viewport a1.
 	v, p := intPtr(a1), unsafe.Pointer(dr)
 	cl := memmap.Int32(0x85B3FC, 940)
-	x, y := int32(ldU32(p, 12)-ldU32(v, 16)), int32(ldU32(p, 16)-ldU32(v, 20))
+	x, y := int32(uint32(AsDrawableP(p).PosVec.X)-(*[6]uint32)(v)[4]), int32(uint32(AsDrawableP(p).PosVec.Y)-(*[6]uint32)(v)[5])
 	nox_xxx_spriteDrawCircleMB_4C32A0(C.int(x), C.int(y), 10, C.int(cl))
 	k := uint32(uint8(2 * uint8(gameFrame())))
 	nox_client_drawEnableAlpha_434560(1)
@@ -85,8 +85,8 @@ func nox_thing_black_powder_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
 	// The grains of the powder (of 4 squares of the color at 956 of 0x85B3FC) at the point of dr in
 	// the viewport a1.
 	v, p := unsafe.Pointer(a1), unsafe.Pointer(dr)
-	x := int32(ldU32(v, 0) + ldU32(p, 12) - ldU32(v, 16))
-	y := int32(ldU32(p, 16) + ldU32(v, 4) - ldU32(v, 20))
+	x := int32(uint32(asViewportP(v).Screen.Min.X) + uint32(AsDrawableP(p).PosVec.X) - uint32(asViewportP(v).World.Min.X))
+	y := int32(uint32(AsDrawableP(p).PosVec.Y) + uint32(asViewportP(v).Screen.Min.Y) - uint32(asViewportP(v).World.Min.Y))
 	nox_client_drawSetColor_434460(int(memmap.Int32(0x85B3FC, 956)))
 	nox_client_drawRectFilledOpaque_49CE30(int(x-1), int(y-1), 3, 3)
 	nox_client_drawRectFilledOpaque_49CE30(int(x-5), int(y), 1, 1)

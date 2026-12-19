@@ -15,7 +15,7 @@ import (
 //export nox_xxx_collideMonsterEventProc_4E83B0
 func nox_xxx_collideMonsterEventProc_4E83B0(a1, a2 C.int) *C.uchar {
 	// Calls the script callback of the collides (at 1272 of its data) of the monster a1, by a2.
-	ud := ldPtr(intPtr(a1), 748)
+	ud := AsObjectP(intPtr(a1)).UpdateData
 	return (*C.uchar)(nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(ud).ScriptCollision), intPtr(a2), intPtr(a1), 22))
 }
 
@@ -23,10 +23,10 @@ func nox_xxx_collideMonsterEventProc_4E83B0(a1, a2 C.int) *C.uchar {
 func nox_xxx_collideMonsterGen_4EBE10(a1, a2 C.int) {
 	// Calls the script callback of the collides (at 72 of its data) of the generator a1, by the
 	// player a2.
-	if a2 == 0 || ldU8(intPtr(a2), 8)&4 == 0 {
+	if a2 == 0 || (*[9]uint8)(intPtr(a2))[8]&4 == 0 {
 		return
 	}
-	ud := ldPtr(intPtr(a1), 748)
+	ud := AsObjectP(intPtr(a1)).UpdateData
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*struct {
 		_      [72]byte
 		Script server.ScriptCallback
@@ -39,7 +39,7 @@ func nox_xxx_netSendPlayerRespawn_4EFC30(a1 C.int, a2 C.char) C.int {
 	// weapons and armor of respawns, and a2).
 	var buf [9]byte
 	buf[0] = 0xE9
-	binary.LittleEndian.PutUint16(buf[1:], ldU16(intPtr(a1), 36))
+	binary.LittleEndian.PutUint16(buf[1:], uint16(AsObjectP(intPtr(a1)).NetCode))
 	binary.LittleEndian.PutUint32(buf[3:], gameFrame())
 	buf[7] = byte(nox_xxx_getRespawnWeaponFlags_4EF580())
 	buf[8] = byte(a2)

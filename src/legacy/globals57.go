@@ -20,15 +20,15 @@ func sub_54E730(a1, a2 C.int) C.int {
 	// Whether a1 collides with a2: of their flags (at 16), functions of collisions (at 696),
 	// teams, and the enemies of the owner (of a monster) of a1.
 	p1, p2 := intPtr(a1), intPtr(a2)
-	if ldU8(p2, 8)&1 != 0 {
+	if uint8(AsObjectP(p2).ObjClass)&1 != 0 {
 		return 0
 	}
-	v2 := ldU32(p1, 16)
+	v2 := uint32(AsObjectP(p1).ObjFlags)
 	if v2&0x20 != 0 {
 		return 0
 	}
-	v3 := ldU32(p2, 16)
-	if v3&0x20 != 0 || ldU32(p1, 696) == 0 || ldU32(p2, 696) == 0 || v3&0x40 != 0 {
+	v3 := uint32(AsObjectP(p2).ObjFlags)
+	if v3&0x20 != 0 || uint32(uintptr(AsObjectP(p1).Collide)) == 0 || uint32(uintptr(AsObjectP(p2).Collide)) == 0 || v3&0x40 != 0 {
 		return 0
 	}
 	if v3&0x80 != 0 {
@@ -38,8 +38,8 @@ func sub_54E730(a1, a2 C.int) C.int {
 		(v2&0x400 != 0 || v3&0x400 != 0) && sameTeam(a2, a1) {
 		return 0
 	}
-	if v5 := C.int(ldU32(p1, 508)); v5 != 0 && ldU8(p1, 8)&1 != 0 && ldU8(p1, 12)&2 == 0 &&
-		ldU8(intPtr(v5), 8)&2 != 0 && ldU8(p2, 8)&2 != 0 &&
+	if v5 := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner)))); v5 != 0 && uint8(AsObjectP(p1).ObjClass)&1 != 0 && uint8(AsObjectP(p1).ObjSubClass)&2 == 0 &&
+		uint8(AsObjectP(intPtr(v5)).ObjClass)&2 != 0 && uint8(AsObjectP(p2).ObjClass)&2 != 0 &&
 		(nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(v5)), (*nox_object_t)(p2)) == 0 || sameTeam(a2, v5)) {
 		return 0
 	}
@@ -61,12 +61,12 @@ func sub_417270(a1 C.int) C.int {
 	if a1 < 0 || a1 >= C.NOX_PLAYERINFO_MAX {
 		return 0
 	}
-	head := ldPtr(unsafe.Pointer(nox_common_playerInfoFromNumRaw(int(a1))), 4580)
+	head := (*[1146]unsafe.Pointer)(unsafe.Pointer(nox_common_playerInfoFromNumRaw(int(a1))))[1145]
 	if head == nil {
 		return 0
 	}
 	n := C.int(1)
-	for it := ldPtr(head, 8); it != head; it = ldPtr(it, 8) {
+	for it := (*[3]unsafe.Pointer)(head)[2]; it != head; it = (*[3]unsafe.Pointer)(it)[2] {
 		n++
 	}
 	return n
@@ -76,9 +76,9 @@ func sub_417270(a1 C.int) C.int {
 func sub_519710(a1 unsafe.Pointer) C.int {
 	// Whether the player (of the data a1) can act again: of its count of items (of 60 at most in a
 	// second), since the frame at 268.
-	n := sub_417270(C.int(ldU8(ldPtr(a1, 276), 2064)))
+	n := sub_417270(C.int(asPlayerUpdate(a1).Player.PlayerInd))
 	if n == 0 {
 		return 0
 	}
-	return C.int(bool2int(n > 60 || gameFrame()-ldU32(a1, 268) > uint32(60/n)))
+	return C.int(bool2int(n > 60 || gameFrame()-asPlayerUpdate(a1).Field67 > uint32(60/n)))
 }

@@ -17,8 +17,8 @@ func nox_xxx_cancelAllSpells_4FEE90(a1p *nox_object_t) {
 	// 16).
 	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; {
 		next := nox_xxx_spellCastedNext_4FE940(p)
-		if ldPtr(p, 16) == unsafe.Pointer(a1p) {
-			switch ldU32(p, 4) {
+		if (*[5]unsafe.Pointer)(p)[4] == unsafe.Pointer(a1p) {
+			switch (*[2]uint32)(p)[1] {
 			case 24, 43, 35, 8, 22, 59, 67:
 				nox_xxx_spellCancelSpellDo_4FE9D0(p)
 			}
@@ -32,8 +32,8 @@ func sub_4FF2D0(a1, a2 C.int) C.int {
 	// The duration spell of the spell a1 (at 4) of the target a2 (at 48), not cancelled (of the
 	// bit 1 at 88), or 0.
 	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; p = nox_xxx_spellCastedNext_4FE940(p) {
-		if ldU8(p, 88)&1 == 0 && ldU32(p, 4) == uint32(a1) {
-			if t := ldU32(p, 48); t != 0 && t == uint32(a2) {
+		if (*[89]uint8)(p)[88]&1 == 0 && (*[2]uint32)(p)[1] == uint32(a1) {
+			if t := (*[13]uint32)(p)[12]; t != 0 && t == uint32(a2) {
 				return C.int(uintptr(p))
 			}
 		}
@@ -65,7 +65,7 @@ func nox_script_BecomePet_5167D0() C.int {
 	pi := unsafe.Pointer(nox_common_playerInfoFromNum_417090(31))
 	obj := nox_server_scriptValToObjectPtr_511B60(nox_script_pop())
 	if obj != nil {
-		if u := ldU32(pi, 2056); u != 0 {
+		if u := uint32(uintptr(unsafe.Pointer(AsPlayerP(pi).PlayerUnit))); u != 0 {
 			nox_xxx_unitBecomePet_4E7B00(C.int(u), C.int(uintptr(unsafe.Pointer(obj))))
 		}
 	}

@@ -6,6 +6,7 @@ extern uint32_t nox_color_white_2523948;
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -21,12 +22,12 @@ func nox_thing_spider_spit_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
 	// the viewport a1: of 2 lines (of their sides of the larger distance) and a square of the color
 	// at 956 of 0x85B3FC, then of a line and a square of the white color.
 	v, p := unsafe.Pointer(a1), unsafe.Pointer(dr)
-	h := uint32(int16(ldU16(p, 104)))
-	x1 := int(int32(ldU32(p, 12) + ldU32(v, 0) - ldU32(v, 16)))
-	y1 := int(int32(ldU32(v, 4) + ldU32(p, 16) - ldU32(v, 20) - h))
-	x2 := int(int32(ldU32(v, 0) + ldU32(p, 32) - ldU32(v, 16)))
-	y2 := int(int32(ldU32(v, 4) + ldU32(p, 36) - ldU32(v, 20) - h))
-	dx, dy := int32(ldU32(p, 12)-ldU32(p, 32)), int32(ldU32(p, 16)-ldU32(p, 36))
+	h := uint32(int16(AsDrawableP(p).ZVal))
+	x1 := int(int32(uint32(AsDrawableP(p).PosVec.X) + uint32(asViewportP(v).Screen.Min.X) - uint32(asViewportP(v).World.Min.X)))
+	y1 := int(int32(uint32(asViewportP(v).Screen.Min.Y) + uint32(AsDrawableP(p).PosVec.Y) - uint32(asViewportP(v).World.Min.Y) - h))
+	x2 := int(int32(uint32(asViewportP(v).Screen.Min.X) + AsDrawableP(p).Field_8 - uint32(asViewportP(v).World.Min.X)))
+	y2 := int(int32(uint32(asViewportP(v).Screen.Min.Y) + AsDrawableP(p).Field_9 - uint32(asViewportP(v).World.Min.Y) - h))
+	dx, dy := int32(uint32(AsDrawableP(p).PosVec.X)-AsDrawableP(p).Field_8), int32(uint32(AsDrawableP(p).PosVec.Y)-AsDrawableP(p).Field_9)
 	if dx < 0 {
 		dx = -dx
 	}
@@ -62,10 +63,10 @@ func nox_thing_particle_draw(a1 C.int, dr *nox_drawable) C.int {
 	// The point of the drawable dr (at 12) of its particle (at 432: of its point at 80, of 16 bits
 	// of fractions), and the update of the particle (by its function at 124, of any).
 	p := unsafe.Pointer(dr)
-	part := ldPtr(p, 432)
-	stU32(p, 12, ldU32(part, 80)>>16)
-	stU32(p, 16, ldU32(part, 84)>>16)
-	if fnc := ldPtr(part, 124); fnc != nil {
+	part := (*[109]unsafe.Pointer)(p)[108]
+	AsDrawableP(p).PosVec.X = int(math.Float32bits(AsObjectP(part).VelVec.X) >> 16)
+	AsDrawableP(p).PosVec.Y = int(math.Float32bits(AsObjectP(part).VelVec.Y) >> 16)
+	if fnc := (*[32]unsafe.Pointer)(part)[31]; fnc != nil {
 		ccall.CallVoidPtr(fnc, part)
 	}
 	return 1

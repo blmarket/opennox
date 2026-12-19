@@ -10,6 +10,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
@@ -85,7 +87,7 @@ func nox_xxx_loadReflSheild_499360() C.int {
 		if dr == nil {
 			return 0
 		}
-		stU32(dr, 120, ldU32(dr, 120)|0x1000000)
+		AsDrawableP(dr).ObjFlags = object.Flags(uint32(AsDrawableP(dr).ObjFlags) | 0x1000000)
 	}
 	*memmap.PtrUint32(0x5D4594, 1217504) = 0
 	return 1
@@ -127,7 +129,7 @@ func nox_xxx_getShopPic_4790F0(a1 C.int) *C.char {
 		}
 	}
 	res := (*C.char)(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr(pic))))
-	stU32(win, 60, uint32(uintptr(unsafe.Pointer(res))))
+	(*[16]uint32)(win)[15] = uint32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
@@ -145,22 +147,22 @@ func nox_thing_blue_rain_draw(a1 C.int, dr *nox_drawable) C.int {
 	cachedSpriteType(1313716, "BlueRainSpark")
 	p := unsafe.Pointer(dr)
 	for i := 0; i < 2; i++ {
-		v4 := int32(ldU32(p, 12)) + int32(nox_common_randomIntMinMax_415FF0(-10, 10, internCStr(file), 42))
-		v6 := int32(ldU32(p, 16)) + int32(nox_common_randomIntMinMax_415FF0(-10, 10, internCStr(file), 43))
+		v4 := int32(uint32(AsDrawableP(p).PosVec.X)) + int32(nox_common_randomIntMinMax_415FF0(-10, 10, internCStr(file), 42))
+		v6 := int32(uint32(AsDrawableP(p).PosVec.Y)) + int32(nox_common_randomIntMinMax_415FF0(-10, 10, internCStr(file), 43))
 		sp := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1313716)), int(v4), int(v6))
 		if sp == nil {
 			continue
 		}
 		q := unsafe.Pointer(sp)
-		stU32(q, 432, uint32(v4<<12))
-		stU32(q, 436, uint32(v6<<12))
-		stU8(q, 299, 0)
-		stU32(q, 440, 0)
-		stU32(q, 448, gameFrame()+uint32(nox_common_randomIntMinMax_415FF0(90, 120, internCStr(file), 63)))
-		stU32(q, 444, gameFrame())
-		stU16(q, 106, 0)
-		stU8(q, 296, 0xFB)
-		stU16(q, 104, uint16(v6)-ldU16(intPtr(a1), 20))
+		AsDrawableP(q).UnionEffect().Field_108 = uint32(v4 << 12)
+		AsDrawableP(q).UnionEffect().Field_109 = uint32(v6 << 12)
+		AsDrawableP(q).Field_74_4 = 0
+		AsDrawableP(q).UnionEffect().Field_110 = 0
+		AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(90, 120, internCStr(file), 63))
+		AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
+		AsDrawableP(q).ZVal2 = 0
+		AsDrawableP(q).VelZ = -5
+		AsDrawableP(q).ZVal = uint16(v6) - (*[11]uint16)(intPtr(a1))[10]
 		nox_xxx_sprite_45A110_drawable(sp)
 	}
 	return 1

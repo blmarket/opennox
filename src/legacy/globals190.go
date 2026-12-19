@@ -38,9 +38,9 @@ func sub_52BAF0(a1 C.int) C.int {
 	// negative one): of their kinds of the table of the actions at 255604 of 0x587000 (of 16
 	// bytes: their counts and kinds), the script ids of the objects (1) to the objects, and the
 	// indexes of the waypoints (2) to the waypoints, or none. Its result is the data.
-	ud := ldPtr(intPtr(a1), 748)
+	ud := AsObjectP(intPtr(a1)).UpdateData
 	words := (*[1 << 12]uint32)(ud)
-	for i := 0; i <= int(int8(ldU8(ud, 544))); i++ {
+	for i := 0; i <= int(int8(uint8(asMonsterUpdate(ud).AIStackInd))); i++ {
 		actOff := 138 + 6*i // (552 + 24*i) / 4
 		id := words[actOff]
 		n := int32(memmap.Uint32(0x587000, uintptr(255604+16*id)))

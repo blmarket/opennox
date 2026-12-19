@@ -21,9 +21,9 @@ func setField(this *C.nox_packet_field_t, a2 *C.char, typ C.uint16_t, p unsafe.P
 	this.size = n
 	data := C.calloc(1, C.size_t(n))
 	// (The pointers as words: the stores of Go pointers see the old values, which can be of none.)
-	stU32(unsafe.Pointer(this), 8, uint32(uintptr(data)))
+	(*[4]uint32)(unsafe.Pointer(this))[2] = uint32(uintptr(data))
 	C.memcpy(data, p, C.size_t(this.size))
-	stU32(unsafe.Pointer(this), 12, 0)
+	(*[4]uint32)(unsafe.Pointer(this))[3] = 0
 	return data
 }
 
@@ -61,35 +61,35 @@ func sub_42CC50(this *C.nox_packet_field_t) C.int {
 
 //export sub_42C7F0
 func sub_42C7F0(this *C.nox_packet_field_t, a2 *C.char, a3 C.char) *C.nox_packet_field_t {
-	stU32(unsafe.Pointer(this), 8, 0)
+	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
 	sub_42C9A0(this, a2, a3)
 	return this
 }
 
 //export sub_42C820
 func sub_42C820(this *C.nox_packet_field_t, a2 *C.char, a3 C.char) *C.nox_packet_field_t {
-	stU32(unsafe.Pointer(this), 8, 0)
+	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
 	sub_42CA00(this, a2, a3)
 	return this
 }
 
 //export sub_42C8B0
 func sub_42C8B0(this *C.nox_packet_field_t, a2 *C.char, a3 C.char) *C.nox_packet_field_t {
-	stU32(unsafe.Pointer(this), 8, 0)
+	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
 	sub_42CB20(this, a2, a3)
 	return this
 }
 
 //export sub_42C8E0
 func sub_42C8E0(this *C.nox_packet_field_t, a2 *C.char, a3 *C.char) *C.nox_packet_field_t {
-	stU32(unsafe.Pointer(this), 8, 0)
+	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
 	sub_42CB80(this, a2, a3)
 	return this
 }
 
 //export sub_42C910
 func sub_42C910(this *C.nox_packet_field_t, a2 *C.char, a3 unsafe.Pointer, a4 C.ushort) *C.nox_packet_field_t {
-	stU32(unsafe.Pointer(this), 8, 0)
+	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
 	sub_42CBF0(this, a2, a3, a4)
 	return this
 }

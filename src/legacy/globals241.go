@@ -27,8 +27,8 @@ func sub_418BC0(a1 C.int) C.int {
 		return 0
 	}
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
-		if v4 := nox_xxx_objGetTeamByNetCode_418C80(C.int(ldU32(unsafe.Pointer(i), 2060))); v4 != nil {
-			if nox_xxx_teamCompare2_419180(unsafe.Pointer(v4), C.uchar(ldU8(intPtr(a1), 57))) != 0 {
+		if v4 := nox_xxx_objGetTeamByNetCode_418C80(C.int(AsPlayerP(unsafe.Pointer(i)).NetCodeVal)); v4 != nil {
+			if nox_xxx_teamCompare2_419180(unsafe.Pointer(v4), C.uchar(uint8(asTeamP(intPtr(a1)).IDVal))) != 0 {
 				v1++
 			}
 		}
@@ -44,8 +44,8 @@ func sub_474B40(dr *nox_drawable) C.int {
 	// of a drawable of the class 4 (but the one of the player), for nothing.
 	a1 := unsafe.Pointer(dr)
 	if v1 := nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C)); v1 != nil {
-		if v2 := nox_xxx_objGetTeamByNetCode_418C80(C.int(ldU32(a1, 128))); v2 != nil {
-			if uint32(C.nox_player_netCode_85319C) == ldU32(a1, 128) ||
+		if v2 := nox_xxx_objGetTeamByNetCode_418C80(C.int(AsDrawableP(a1).NetCode32)); v2 != nil {
+			if uint32(C.nox_player_netCode_85319C) == AsDrawableP(a1).NetCode32 ||
 				nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(v1))), C.int(uintptr(unsafe.Pointer(v2)))) != 0 {
 				return 1
 			}
@@ -61,9 +61,9 @@ func sub_474B40(dr *nox_drawable) C.int {
 		}
 		v3 = memmap.Uint32(0x852978, 8)
 	}
-	if ldU8(a1, 112)&4 != 0 {
+	if uint8(AsDrawableP(a1).ObjClass)&4 != 0 {
 		if uint32(uintptr(a1)) != v3 {
-			nox_common_playerInfoGetByID_417040(int(ldU32(a1, 128)))
+			nox_common_playerInfoGetByID_417040(int(AsDrawableP(a1).NetCode32))
 		}
 	}
 	return 0
@@ -95,10 +95,10 @@ func sub_455F60() C.int {
 	}
 	C.dword_5d4594_1045640 = 1
 	win := unsafe.Pointer(winAt(C.dword_5d4594_1045636))
-	stU32(win, 16, uint32(v1)-ldU32(win, 8)/3-91)
-	stU32(win, 24, ldU32(win, 8)+ldU32(win, 16))
-	stU32(win, 20, uint32(C.int(v2))-120)
-	stU32(win, 28, ldU32(win, 12)+ldU32(win, 20))
+	AsWindowP(win).Off.X = int(uint32(v1) - uint32(AsWindowP(win).SizeVal.X)/3 - 91)
+	AsWindowP(win).EndPos.X = int(uint32(AsWindowP(win).SizeVal.X) + uint32(AsWindowP(win).Off.X))
+	AsWindowP(win).Off.Y = int(uint32(C.int(v2)) - 120)
+	AsWindowP(win).EndPos.Y = int(uint32(AsWindowP(win).SizeVal.Y) + uint32(AsWindowP(win).Off.Y))
 	*memmap.PtrUint8(0x5D4594, 1045644) = 0
 	return C.int(nox_xxx_wndShowModalMB_46A8C0(winAt(C.dword_5d4594_1045636)))
 }

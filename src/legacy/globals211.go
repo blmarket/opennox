@@ -32,19 +32,19 @@ func nox_xxx_updDrawTeleportWake_4CD8D0(a1, a2 C.int) C.int {
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\telwake.c"
 	cachedSpriteType(1522980, "BlueSpark")
 	p := intPtr(a2)
-	v2 := int32(ldU32(p, 12)) + int32(nox_common_randomIntMinMax_415FF0(-5, 5, internCStr(file), 32))
+	v2 := int32(uint32(AsDrawableP(p).PosVec.X)) + int32(nox_common_randomIntMinMax_415FF0(-5, 5, internCStr(file), 32))
 	v3 := int32(nox_common_randomIntMinMax_415FF0(-5, 5, internCStr(file), 33))
-	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522980)), int(v2), int(int32(ldU32(p, 16))+v3))
+	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522980)), int(v2), int(int32(uint32(AsDrawableP(p).PosVec.Y))+v3))
 	if dr != nil {
 		q := unsafe.Pointer(dr)
-		stU32(q, 432, ldU32(q, 12)<<12)
-		stU32(q, 436, ldU32(q, 16)<<12)
-		stU8(q, 299, uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 43)))
-		stU32(q, 440, uint32(nox_common_randomIntMinMax_415FF0(1, 100, internCStr(file), 46)))
-		stU32(q, 448, gameFrame()+uint32(nox_common_randomIntMinMax_415FF0(10, 32, internCStr(file), 49)))
-		stU32(q, 444, gameFrame())
-		stU16(q, 104, 0)
-		stU8(q, 296, uint8(nox_common_randomIntMinMax_415FF0(3, 8, internCStr(file), 55)))
+		AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(q).PosVec.X) << 12
+		AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(q).PosVec.Y) << 12
+		AsDrawableP(q).Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 43))
+		AsDrawableP(q).UnionEffect().Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1, 100, internCStr(file), 46))
+		AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(10, 32, internCStr(file), 49))
+		AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
+		AsDrawableP(q).ZVal = 0
+		AsDrawableP(q).VelZ = int8(uint8(nox_common_randomIntMinMax_415FF0(3, 8, internCStr(file), 55)))
 		nox_xxx_sprite_45A110_drawable(dr)
 	}
 	return 1
@@ -59,26 +59,26 @@ func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 C.int, a2 *C.uint32_t) C.int {
 	// the frame at 444), of the z of the drawable (at 104 and 106), and of no height (at 296).
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\sparklup.c"
 	p := unsafe.Pointer(a2)
-	v10 := int32(ldU32(p, 12) - ldU32(p, 32))
-	v11 := int32(ldU32(p, 16) - ldU32(p, 36))
+	v10 := int32(uint32(AsDrawableP(p).PosVec.X) - AsDrawableP(p).Field_8)
+	v11 := int32(uint32(AsDrawableP(p).PosVec.Y) - AsDrawableP(p).Field_9)
 	cachedSpriteType(1522996, "BlueSpark")
 	var v8, v12 int32
 	for i := 0; i < 5; i++ {
-		v3 := int32(ldU32(p, 32)) + v12/5 + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 28))
-		v4 := int32(ldU32(p, 36)) + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 29)) + v8/5
+		v3 := int32(AsDrawableP(p).Field_8) + v12/5 + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 28))
+		v4 := int32(AsDrawableP(p).Field_9) + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 29)) + v8/5
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522996)), int(v3), int(v4)); dr != nil {
 			q := unsafe.Pointer(dr)
-			stU32(q, 300, uint32(uintptr(unsafe.Pointer(C.nox_thing_pixie_dust_draw))))
+			(*[76]uint32)(q)[75] = uint32(uintptr(unsafe.Pointer(C.nox_thing_pixie_dust_draw)))
 			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 255, 200, 75)
-			stU32(q, 432, uint32(v3<<12))
-			stU32(q, 436, uint32(v4<<12))
-			stU8(q, 299, 0)
-			stU32(q, 440, 0)
-			stU32(q, 448, gameFrame()+uint32(nox_common_randomIntMinMax_415FF0(2, 10, internCStr(file), 51)))
-			stU32(q, 444, gameFrame())
-			stU16(q, 104, ldU16(p, 104))
-			stU16(q, 106, ldU16(p, 106))
-			stU8(q, 296, 0)
+			AsDrawableP(q).UnionEffect().Field_108 = uint32(v3 << 12)
+			AsDrawableP(q).UnionEffect().Field_109 = uint32(v4 << 12)
+			AsDrawableP(q).Field_74_4 = 0
+			AsDrawableP(q).UnionEffect().Field_110 = 0
+			AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(2, 10, internCStr(file), 51))
+			AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
+			AsDrawableP(q).ZVal = AsDrawableP(p).ZVal
+			AsDrawableP(q).ZVal2 = AsDrawableP(p).ZVal2
+			AsDrawableP(q).VelZ = int8(0)
 			nox_xxx_sprite_45A110_drawable(dr)
 		}
 		v12 += v10
@@ -100,43 +100,43 @@ func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
 	// drawable (at 104 and 106), and of no height (at 296).
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\mtailup.c"
 	p := unsafe.Pointer(a2)
-	v3 := int32(ldU32(p, 12) - ldU32(p, 432))
-	dy := ldU32(p, 16) - ldU32(p, 436)
+	v3 := int32(uint32(AsDrawableP(p).PosVec.X) - AsDrawableP(p).UnionEffect().Field_108)
+	dy := uint32(AsDrawableP(p).PosVec.Y) - AsDrawableP(p).UnionEffect().Field_109
 	if uint32(v3*v3)+dy*dy > 200 {
 		v4 := memmap.Uint32(0x5D4594, 1523000)
 		if v4 == 0 {
 			v4 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("MagicTailLink")))
 			*memmap.PtrUint32(0x5D4594, 1523000) = v4
 		}
-		v5 := nox_xxx_spriteLoadAdd_45A360_drawable(int(int32(v4)), int(int32(ldU32(p, 432))), int(int32(ldU32(p, 436))))
+		v5 := nox_xxx_spriteLoadAdd_45A360_drawable(int(int32(v4)), int(int32(AsDrawableP(p).UnionEffect().Field_108)), int(int32(AsDrawableP(p).UnionEffect().Field_109)))
 		q := unsafe.Pointer(v5)
-		stU32(q, 432, ldU32(p, 12))
-		stU32(q, 436, ldU32(p, 16))
+		AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X)
+		AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y)
 		nox_xxx_sprite_45A110_drawable(v5)
-		stU32(p, 432, ldU32(p, 12))
-		stU32(p, 436, ldU32(p, 16))
+		AsDrawableP(p).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X)
+		AsDrawableP(p).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y)
 		nox_xxx_spriteTransparentDecay_49B950(v5, int(int32(gameFPS())))
 	}
-	v13 := int32(ldU32(p, 12) - ldU32(p, 32))
-	v14 := int32(ldU32(p, 16) - ldU32(p, 36))
+	v13 := int32(uint32(AsDrawableP(p).PosVec.X) - AsDrawableP(p).Field_8)
+	v14 := int32(uint32(AsDrawableP(p).PosVec.Y) - AsDrawableP(p).Field_9)
 	cachedSpriteType(1523004, "BlueSpark")
 	var v6, v7 int32
 	for i := 0; i < 4; i++ {
-		v8 := int32(ldU32(p, 32)) + v7/4 + int32(nox_common_randomIntMinMax_415FF0(-8, 8, internCStr(file), 66))
+		v8 := int32(AsDrawableP(p).Field_8) + v7/4 + int32(nox_common_randomIntMinMax_415FF0(-8, 8, internCStr(file), 66))
 		v9 := int32(nox_common_randomIntMinMax_415FF0(-8, 8, internCStr(file), 68))
-		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523004)), int(v8), int(int32(ldU32(p, 36))+v6/4+v9)); dr != nil {
+		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523004)), int(v8), int(int32(AsDrawableP(p).Field_9)+v6/4+v9)); dr != nil {
 			q := unsafe.Pointer(dr)
-			stU32(q, 300, uint32(uintptr(unsafe.Pointer(C.nox_thing_magic_sparkle_draw))))
+			(*[76]uint32)(q)[75] = uint32(uintptr(unsafe.Pointer(C.nox_thing_magic_sparkle_draw)))
 			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 128, 128, 255)
-			stU32(q, 432, ldU32(p, 12)<<12)
-			stU32(q, 436, ldU32(p, 16)<<12)
-			stU8(q, 299, 0)
-			stU32(q, 440, 0)
-			stU32(q, 448, gameFrame()+uint32(nox_common_randomIntMinMax_415FF0(10, 20, internCStr(file), 90)))
-			stU32(q, 444, gameFrame())
-			stU16(q, 104, ldU16(p, 104))
-			stU16(q, 106, ldU16(p, 106))
-			stU8(q, 296, 0)
+			AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X) << 12
+			AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y) << 12
+			AsDrawableP(q).Field_74_4 = 0
+			AsDrawableP(q).UnionEffect().Field_110 = 0
+			AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(10, 20, internCStr(file), 90))
+			AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
+			AsDrawableP(q).ZVal = AsDrawableP(p).ZVal
+			AsDrawableP(q).ZVal2 = AsDrawableP(p).ZVal2
+			AsDrawableP(q).VelZ = int8(0)
 			nox_xxx_sprite_45A110_drawable(dr)
 		}
 		v7 += v13
@@ -162,24 +162,24 @@ func nox_xxx_updDrawMagicMissile_4CD9E0(a1 C.int, a2 *C.uint32_t) C.int {
 		*memmap.PtrUint32(0x5D4594, 1522992) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("MagicMissileTailLink")))
 	}
 	p := unsafe.Pointer(a2)
-	v3 := int32(ldU32(p, 12) - ldU32(p, 32))
-	v15 := int32(ldU32(p, 16) - ldU32(p, 36))
+	v3 := int32(uint32(AsDrawableP(p).PosVec.X) - AsDrawableP(p).Field_8)
+	v15 := int32(uint32(AsDrawableP(p).PosVec.Y) - AsDrawableP(p).Field_9)
 	if memmap.Uint32(0x587000, 190108) > 0 {
 		for v16 := int32(0); ; {
-			v4 := int32(ldU32(p, 32))
-			v5 := int32(ldU32(p, 36))
+			v4 := int32(AsDrawableP(p).Field_8)
+			v5 := int32(AsDrawableP(p).Field_9)
 			v6 := v3*int32(nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 40))/100 + v4
 			v8 := v15*int32(nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 41))/100 + v5
 			if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522984)), int(v6), int(v8)); dr != nil {
 				q := unsafe.Pointer(dr)
-				stU32(q, 432, uint32(v6<<12))
-				stU32(q, 436, uint32(v8<<12))
-				stU8(q, 299, uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 52)))
-				stU32(q, 440, 0)
-				stU32(q, 448, gameFrame()+uint32(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), 59)))
-				stU32(q, 444, gameFrame())
-				stU16(q, 104, 20)
-				stU8(q, 296, uint8(nox_common_randomIntMinMax_415FF0(0, 6, internCStr(file), 65)))
+				AsDrawableP(q).UnionEffect().Field_108 = uint32(v6 << 12)
+				AsDrawableP(q).UnionEffect().Field_109 = uint32(v8 << 12)
+				AsDrawableP(q).Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 52))
+				AsDrawableP(q).UnionEffect().Field_110 = 0
+				AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), 59))
+				AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
+				AsDrawableP(q).ZVal = 20
+				AsDrawableP(q).VelZ = int8(uint8(nox_common_randomIntMinMax_415FF0(0, 6, internCStr(file), 65)))
 				nox_xxx_sprite_45A110_drawable(dr)
 			}
 			v16++
@@ -188,16 +188,16 @@ func nox_xxx_updDrawMagicMissile_4CD9E0(a1 C.int, a2 *C.uint32_t) C.int {
 			}
 		}
 	}
-	v11 := ldU32(p, 432)
-	dx, dy := ldU32(p, 12)-v11, ldU32(p, 16)-ldU32(p, 436)
+	v11 := AsDrawableP(p).UnionEffect().Field_108
+	dx, dy := uint32(AsDrawableP(p).PosVec.X)-v11, uint32(AsDrawableP(p).PosVec.Y)-AsDrawableP(p).UnionEffect().Field_109
 	if dx*dx+dy*dy > 200 {
-		v12 := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522992)), int(int32(v11)), int(int32(ldU32(p, 436))))
+		v12 := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522992)), int(int32(v11)), int(int32(AsDrawableP(p).UnionEffect().Field_109)))
 		q := unsafe.Pointer(v12)
-		stU32(q, 432, ldU32(p, 12))
-		stU32(q, 436, ldU32(p, 16))
+		AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X)
+		AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y)
 		nox_xxx_sprite_45A110_drawable(v12)
-		stU32(p, 432, ldU32(p, 12))
-		stU32(p, 436, ldU32(p, 16))
+		AsDrawableP(p).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X)
+		AsDrawableP(p).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y)
 		nox_xxx_spriteTransparentDecay_49B950(v12, int(gameFPS()/3))
 	}
 	return 1
@@ -222,22 +222,22 @@ func nox_xxx_updDrawVortexSource_4CC950(a1, a2 C.int) C.int {
 	v9 := memmap.Uint32(0x5D4594, 1522948)
 	v4 := nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 54)
 	p := intPtr(a2)
-	x := int32(ldU32(p, 12)) + 50*memmap.Int32(0x587000, uintptr(192088+8*v4))/16
-	y := int32(ldU32(p, 16)) + 50*memmap.Int32(0x587000, uintptr(192092+8*v4))/16
+	x := int32(uint32(AsDrawableP(p).PosVec.X)) + 50*memmap.Int32(0x587000, uintptr(192088+8*v4))/16
+	y := int32(uint32(AsDrawableP(p).PosVec.Y)) + 50*memmap.Int32(0x587000, uintptr(192092+8*v4))/16
 	if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(v3), int(x), int(y)); dr != nil {
 		q := unsafe.Pointer(dr)
-		stU8(q, 448, uint8(v4))
-		stU16(p, 104, 0)
-		stU8(q, 449, uint8(nox_common_randomIntMinMax_415FF0(2, 3, internCStr(file), 74)))
+		drawableEffectBytes(q)[16] = uint8(v4)
+		AsDrawableP(p).ZVal = 0
+		drawableEffectBytes(q)[17] = uint8(nox_common_randomIntMinMax_415FF0(2, 3, internCStr(file), 74))
 		if nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 75) > 50 {
-			stU8(q, 449, -ldU8(q, 449))
+			drawableEffectBytes(q)[17] = -drawableEffectBytes(q)[17]
 		}
-		stU8(q, 451, 1)
-		stU8(q, 450, 50)
-		stU32(q, 440, ldU32(p, 12))
-		stU32(q, 444, ldU32(p, 16))
-		stU32(q, 432, v2)
-		stU32(q, 436, v9)
+		drawableEffectBytes(q)[19] = 1
+		drawableEffectBytes(q)[18] = 50
+		AsDrawableP(q).UnionEffect().Field_110 = uint32(AsDrawableP(p).PosVec.X)
+		AsDrawableP(q).UnionEffect().Field_111 = uint32(AsDrawableP(p).PosVec.Y)
+		AsDrawableP(q).UnionEffect().Field_108 = v2
+		AsDrawableP(q).UnionEffect().Field_109 = v9
 		nox_xxx_sprite_45A110_drawable(dr)
 		nox_xxx_spriteToSightDestroyList_49BAB0_drawable(dr)
 	}

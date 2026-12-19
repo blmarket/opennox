@@ -21,21 +21,21 @@ func sub_486DB0(a1 C.int, a2 *C.char, a3 C.int) C.int {
 	// Reads a3 bytes (at most the count left, at 284, signed) of the current file of the stream
 	// (at 280) into a2, of the count read (of 0 for none, or of no file), taken off the count left.
 	p := intPtr(a1)
-	if ldU32(p, 280) == 0 {
+	if (*[72]uint32)(p)[70] == 0 {
 		return 0
 	}
 	v4 := a3
-	if a3 > C.int(ldU32(p, 284)) {
-		v4 = C.int(ldU32(p, 284))
+	if a3 > C.int((*[72]uint32)(p)[71]) {
+		v4 = C.int((*[72]uint32)(p)[71])
 	}
 	var result C.int
 	if v4 > 0 {
-		result = C.int(nox_binfile_fread_raw_40ADD0(a2, 1, C.size_t(v4), (*C.FILE)(ldPtr(p, 280))))
+		result = C.int(nox_binfile_fread_raw_40ADD0(a2, 1, C.size_t(v4), (*C.FILE)((*[71]unsafe.Pointer)(p)[70])))
 		if result < 0 {
 			result = 0
 		}
 	}
-	stU32(p, 284, ldU32(p, 284)-uint32(result))
+	(*[72]uint32)(p)[71] = (*[72]uint32)(p)[71] - uint32(result)
 	return result
 }
 
@@ -44,12 +44,12 @@ func sub_486E00(a1 C.int) *C.FILE {
 	// Closes the file of waves of the stream (at 272, of none too), and clears it and its current
 	// file (at 280). Of none.
 	p := intPtr(a1)
-	result := (*C.FILE)(ldPtr(p, 272))
-	stU32(p, 280, 0)
+	result := (*C.FILE)((*[69]unsafe.Pointer)(p)[68])
+	(*[71]uint32)(p)[70] = 0
 	if result != nil {
 		nox_fs_close(result)
 		result = nil
-		stU32(p, 272, 0)
+		(*[71]uint32)(p)[68] = 0
 	}
 	return result
 }
@@ -59,9 +59,9 @@ func sub_487030(lpMem *C.nox_audio_driver_t) {
 	// Frees the driver, after the function of its definition (at 24 of its definition at 12) of
 	// it, and the clear of the flag 1 of its definition (read again, at 12).
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr(ldPtr(ldPtr(p, 12), 24), p)
-	def := ldPtr(p, 12)
-	stU32(def, 12, ldU32(def, 12)&0xFFFFFFFE)
+	ccall.CallVoidPtr((*[7]unsafe.Pointer)((*[4]unsafe.Pointer)(p)[3])[6], p)
+	def := (*[4]unsafe.Pointer)(p)[3]
+	(*[4]uint32)(def)[3] = (*[4]uint32)(def)[3] & 0xFFFFFFFE
 	C.free(p)
 }
 
@@ -76,7 +76,7 @@ func sub_487910(a1, a2 C.int) C.int {
 	}
 	for {
 		v4 := sub_4877F0(&cur)
-		if a2 == -1 || C.int(ldU32(unsafe.Pointer(v2), 12)) == a2 {
+		if a2 == -1 || C.int((*[4]uint32)(unsafe.Pointer(v2))[3]) == a2 {
 			sub_4BDA60(unsafe.Pointer(v2))
 		}
 		v2 = v4
@@ -100,7 +100,7 @@ func sub_487970(a1, a2 C.int) *C.int {
 			v5 := sub_4877F0(&cur)
 			// (The C code keeps the next voice, of none at the last voice: of the result.)
 			result = 0
-			if a2 == -1 || C.int(ldU32(unsafe.Pointer(v3), 12)) == a2 {
+			if a2 == -1 || C.int((*[4]uint32)(unsafe.Pointer(v3))[3]) == a2 {
 				result = uintptr(uint32(sub_4BDA80(C.int(uintptr(unsafe.Pointer(v3))))))
 			}
 			v3 = v5

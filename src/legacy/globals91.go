@@ -5,9 +5,11 @@ package legacy
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/unit/ai"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that pop and push the actions of the stacks of monsters (their gets up, stops of
@@ -23,7 +25,7 @@ func pushAction(u unsafe.Pointer, act int, from string) unsafe.Pointer {
 // popIfPops pops the action of the monster a1, if it pops them (at 483 of its data). Its result is
 // the low byte of the result of the pop, or of a1.
 func popIfPops(a1 C.int) C.char {
-	if ldU8(ldPtr(intPtr(a1), 748), 483) != 0 {
+	if (*[484]uint8)(AsObjectP(intPtr(a1)).UpdateData)[483] != 0 {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(intPtr(a1))))
 	}
 	return C.char(a1)
@@ -46,10 +48,10 @@ func sub_5453E0(a1 C.int) C.char {
 	// Sets the directions (at 126 and 124) of the monster a1 to the low byte of the first word of
 	// its action, and pops it.
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	v := ldU16(ud, 24*int(int8(ldU8(ud, 544)))+556) & 0xFF
-	stU16(p, 126, v)
-	stU16(p, 124, v)
+	ud := AsObjectP(p).UpdateData
+	v := uint16(currentMonsterAction(ud).Args[0]) & 0xFF
+	AsObjectP(p).Direction2 = server.Dir16(v)
+	AsObjectP(p).Direction1 = server.Dir16(v)
 	return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p)))
 }
 
@@ -57,11 +59,11 @@ func sub_5453E0(a1 C.int) C.char {
 func nox_xxx_monsterAction_50A360(a1, a2 C.int) *C.int {
 	// Pushes the action a2 of the monster a1, unless it is the one of its top.
 	p := intPtr(a1)
-	if ldU8(p, 8)&2 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&2 == 0 {
 		return nil
 	}
-	ud := ldPtr(p, 748)
-	if C.int(ldU32(ud, 24*(int(int8(ldU8(ud, 544)))+23))) == a2 {
+	ud := AsObjectP(p).UpdateData
+	if C.int(currentMonsterAction(ud).Action) == a2 {
 		return nil
 	}
 	return (*C.int)(pushAction(p, int(a2), "nox_xxx_monsterAction_50A360"))
@@ -71,11 +73,11 @@ func nox_xxx_monsterAction_50A360(a1, a2 C.int) *C.int {
 func nox_xxx_mobActionHunt_5449D0(a1 C.int) *C.int {
 	// Pushes the hunt (10) of the monster a1, of its value at 1304 (0.85).
 	p := intPtr(a1)
-	stU32(ldPtr(p, 748), 1304, 1062501089)
+	asMonsterUpdate(AsObjectP(p).UpdateData).Aggression = math.Float32frombits(1062501089)
 	res := pushAction(p, 10, "nox_xxx_mobActionHunt_5449D0")
 	if res != nil {
-		stU32(res, 4, 0)
-		stU8(res, 12, 0x80)
+		(*server.AIStackItem)(res).Args[0] = uintptr(0)
+		(*[13]uint8)(res)[12] = 0x80
 	}
 	return (*C.int)(res)
 }
@@ -84,7 +86,7 @@ func nox_xxx_mobActionHunt_5449D0(a1 C.int) *C.int {
 // 0x8000 of its flags (at 16).
 func resetAction(obj *nox_object_t, act int, from string) {
 	p := unsafe.Pointer(obj)
-	if p == nil || ldU8(p, 8)&2 == 0 || int8(ldU8(p, 17)) < 0 {
+	if p == nil || (*[9]uint8)(p)[8]&2 == 0 || int8((*[18]uint8)(p)[17]) < 0 {
 		return
 	}
 	nox_xxx_monsterClearActionStack_50A3A0(obj)
@@ -105,8 +107,8 @@ func nox_xxx_monsterLookAtDamager_5466B0(a1 C.int) C.int {
 		return 0
 	}
 	if v := pushAction(p, 25, "nox_xxx_monsterLookAtDamager_5466B0"); v != nil {
-		stU32(v, 4, ldU32(p, 528))
-		stU32(v, 8, ldU32(p, 532))
+		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(p).Pos132.X))
+		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(p).Pos132.Y))
 	}
 	return 1
 }

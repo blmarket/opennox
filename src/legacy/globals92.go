@@ -5,7 +5,10 @@ package legacy
 */
 import "C"
 import (
+	"math"
 	"unsafe"
+
+	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
@@ -17,8 +20,8 @@ import (
 // deleteDead marks the object as dead (of 0x8000 at 16), and deletes it: by its delete override
 // (at 724), if any.
 func deleteDead(p unsafe.Pointer) {
-	fn := ldPtr(p, 724)
-	stU32(p, 16, ldU32(p, 16)|0x8000)
+	fn := AsObjectP(p).Death
+	AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) | 0x8000)
 	if fn != nil {
 		ccall.CallVoidPtr(fn, p)
 	} else {
@@ -30,7 +33,7 @@ func deleteDead(p unsafe.Pointer) {
 func nox_xxx_updateLifetime_53B8F0(unit C.int) {
 	// Deletes the object past its lifetime (at 0 of its data), from its frame at 128.
 	p := intPtr(unit)
-	if gameFrame()-ldU32(p, 128) > ldU32(ldPtr(p, 748), 0) {
+	if gameFrame()-AsObjectP(p).Field32 > *(*uint32)(AsObjectP(p).UpdateData) {
 		deleteDead(p)
 	}
 }
@@ -41,7 +44,7 @@ func nox_xxx_collideDie_4E99B0(unit, a2 C.int) {
 	if a2 == 0 || nox_xxx_unitsHaveSameTeam_4EC520((*C.nox_object_t)(intPtr(unit)), (*C.nox_object_t)(intPtr(a2))) != 0 {
 		return
 	}
-	if ldU8(intPtr(a2), 8)&6 != 0 {
+	if uint8(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 {
 		deleteDead(intPtr(unit))
 	}
 }
@@ -51,17 +54,17 @@ func nox_xxx_updateSpark_53ADC0(a1 C.int) {
 	// Counts down the frames of the spark (at 4 of its data), and deletes it at their end. Its
 	// value at 112 is 1.0 of the kind 4 (at 12), or else 0.95.
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	n := int32(ldU32(ud, 4))
+	ud := AsObjectP(p).UpdateData
+	n := int32((*[4]uint32)(ud)[1])
 	if n <= 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 		return
 	}
-	stU32(ud, 4, uint32(n-1))
-	if ldU32(ud, 12) == 4 {
-		stU32(p, 112, 1065353216)
+	(*[4]uint32)(ud)[1] = uint32(n - 1)
+	if (*[4]uint32)(ud)[3] == 4 {
+		AsObjectP(p).Float28 = math.Float32frombits(1065353216)
 	} else {
-		stU32(p, 112, 1064514355)
+		AsObjectP(p).Float28 = math.Float32frombits(1064514355)
 	}
 }
 
@@ -71,16 +74,16 @@ func nox_xxx_updateBreakAndRemove_53DC30(a1 *C.uint32_t) {
 	// 16), to 4 for 2 seconds (to the frame at 136), and to 8, then deletes it.
 	p := unsafe.Pointer(a1)
 	obj := (*nox_object_t)(p)
-	switch ldU32(p, 20) {
+	switch AsObjectP(p).Field5 {
 	case 2:
-		if ldU32(p, 16)&0x8000 != 0 {
+		if uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 {
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 2)
 			nox_xxx_unitSetXStatus_4E4800(obj, 4)
-			stU32(p, 136, gameFrame()+2*gameFPS())
-			stU32(p, 16, ldU32(p, 16)|0x40)
+			AsObjectP(p).Field34 = gameFrame() + 2*gameFPS()
+			AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) | 0x40)
 		}
 	case 4:
-		if gameFrame() > ldU32(p, 136) {
+		if gameFrame() > AsObjectP(p).Field34 {
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 4)
 			nox_xxx_unitSetXStatus_4E4800(obj, 8)
 		}

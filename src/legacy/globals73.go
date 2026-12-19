@@ -9,6 +9,8 @@ static char* nox_go_str_meteor_551BF0() { return "Meteor"; }
 */
 import "C"
 import (
+	"unsafe"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -54,9 +56,9 @@ func nox_xxx_updateUndeadKiller_53E190(a1 C.int) {
 	// Deletes the undead killer a1 when its spell (at 700) is done (of the flag 1 at 88), or after
 	// 70 frames (of its time at 136).
 	p := intPtr(a1)
-	if sp := ldPtr(ldPtr(p, 700), 0); sp != nil && ldU8(sp, 88)&1 != 0 {
+	if sp := *(*unsafe.Pointer)(AsObjectP(p).CollideData); sp != nil && (*[89]uint8)(sp)[88]&1 != 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
-	} else if gameFrame()-ldU32(p, 136) > 70 {
+	} else if gameFrame()-AsObjectP(p).Field34 > 70 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 	}
 }

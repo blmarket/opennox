@@ -6,6 +6,8 @@ extern uint32_t dword_5d4594_1599708;
 */
 import "C"
 import (
+	"unsafe"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -32,7 +34,7 @@ func sub_50CAC0(a1, a2 C.int) {
 func sub_510E20(a1 C.int) {
 	// Frees the trade session (if any, of the 32 at 2386364) of the player a1, and clears it.
 	off := uintptr(2386364 + 4*int(a1))
-	if p := ldPtr(memmap.PtrOff(0x5D4594, off), 0); p != nil {
+	if p := *(*unsafe.Pointer)(memmap.PtrOff(0x5D4594, off)); p != nil {
 		sub_510000((*C.nox_trade_session_t)(p))
 	}
 	*memmap.PtrUint32(0x5D4594, off) = 0

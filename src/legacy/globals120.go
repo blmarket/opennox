@@ -1,6 +1,11 @@
 package legacy
 
 import "C"
+import (
+	"math"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the collides of mimics (of the actions of their attacks of enemies, and their script
 // callbacks), ported to Go. They keep their C names and signatures, for the C code that calls them.
@@ -13,15 +18,15 @@ func nox_xxx_collideMimic_4E83D0(a1, a2 C.int) *C.uchar {
 	if a2 != 0 {
 		p, q := intPtr(a1), intPtr(a2)
 		const from = "nox_xxx_collideMimic_4E83D0"
-		if ldU32(q, 16)&0x8000 == 0 && ldU8(q, 8)&6 != 0 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p), (*nox_object_t)(q)) != 0 &&
+		if uint32(AsObjectP(q).ObjFlags)&0x8000 == 0 && uint8(AsObjectP(q).ObjClass)&6 != 0 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p), (*nox_object_t)(q)) != 0 &&
 			nox_xxx_monsterIsActionScheduled_50A090(a1, 15) == 0 {
 			if v := pushAction(p, 43, from); v != nil {
-				stU32(v, 4, gameFrame())
+				(*server.AIStackItem)(v).Args[0] = uintptr(gameFrame())
 			}
 			if v := pushAction(p, 15, from); v != nil {
-				stU32(v, 4, ldU32(q, 56))
-				stU32(v, 8, ldU32(q, 60))
-				stU32(v, 12, gameFrame())
+				(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(q).PosVec.X))
+				(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(q).PosVec.Y))
+				(*server.AIStackItem)(v).Args[2] = uintptr(gameFrame())
 			}
 		}
 	}

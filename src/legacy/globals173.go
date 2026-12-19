@@ -18,13 +18,13 @@ import (
 // applyModEffects calls the functions (at off) of the 4 modifiers (of the init data at 692) of the
 // item, of the modifier and the arguments a2 to a5.
 func applyModEffects(item unsafe.Pointer, off int, a2, a3, a4, a5 int) {
-	mods := ldPtr(item, 692)
+	mods := AsObjectP(item).InitData
 	for k := 0; k < 4; k++ {
-		m := ldPtr(mods, 4*k)
+		m := (*[4]unsafe.Pointer)(mods)[k]
 		if m == nil {
 			continue
 		}
-		if fn := ldPtr(m, off); fn != nil {
+		if fn := (*[17]unsafe.Pointer)(m)[off/4]; fn != nil {
 			ccall.CallVoidInt5(fn, int(uintptr(m)), a2, a3, a4, a5)
 		}
 	}
@@ -53,16 +53,16 @@ func nox_xxx_shootApplyEffects_539F40(a1, a2, a3 C.int) C.int {
 	// the init data of the projectile, else the speed of the projectile (of its function at 40) is
 	// applied. Its result is 0, the last count of the C code.
 	// (The C code reads the init data of the projectile first.)
-	pdata := ldPtr(intPtr(a3), 692)
-	mods := ldPtr(intPtr(a2), 692)
+	pdata := AsObjectP(intPtr(a3)).InitData
+	mods := AsObjectP(intPtr(a2)).InitData
 	for k := 0; k < 2; k++ {
-		m := ldPtr(mods, 8+4*k)
+		m := (*[4]unsafe.Pointer)(mods)[2+k]
 		if m == nil {
 			continue
 		}
-		if ldPtr(m, 52) == unsafe.Pointer(C.nox_xxx_recoilEffect_4E0640) {
-			stU32(pdata, 12, uint32(uintptr(m)))
-		} else if ldPtr(m, 40) == unsafe.Pointer(C.nox_xxx_effectProjectileSpeed_4E09B0) {
+		if (*[14]unsafe.Pointer)(m)[13] == unsafe.Pointer(C.nox_xxx_recoilEffect_4E0640) {
+			(*[4]uint32)(pdata)[3] = uint32(uintptr(m))
+		} else if (*[14]unsafe.Pointer)(m)[10] == unsafe.Pointer(C.nox_xxx_effectProjectileSpeed_4E09B0) {
 			nox_xxx_effectProjectileSpeed_4E09B0(C.int(uintptr(m)), a2, a1, 0, a3)
 		}
 	}
@@ -75,14 +75,14 @@ func nox_xxx_useRead_53F7C0(a1, a2 C.int) C.int {
 	// sight, at most once in 3 seconds (of the frame at 256 of the use data, or of none). Its
 	// result is 1.
 	p, item := intPtr(a1), intPtr(a2)
-	if ldU8(p, 8)&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return 1
 	}
-	v2 := ldPtr(item, 736)
-	v3 := ldU32(v2, 256)
+	v2 := AsObjectP(item).UseData.Ptr
+	v3 := (*[65]uint32)(v2)[64]
 	if (gameFrame()-v3 > 3*gameFPS() || v3 == 0) && nox_xxx_mapCheck_537110((*nox_object_t)(p), (*nox_object_t)(item)) == 1 {
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p), (*C.char)(v2), 1)
-		stU32(v2, 256, gameFrame())
+		(*[65]uint32)(v2)[64] = gameFrame()
 	}
 	return 1
 }

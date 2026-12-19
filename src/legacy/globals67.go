@@ -9,6 +9,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that compare the teams of objects, count the players (not eliminated) of teams,
@@ -18,7 +19,7 @@ import (
 //export nox_xxx_teamCompare2_419180
 func nox_xxx_teamCompare2_419180(a1 unsafe.Pointer, a2 C.uchar) C.int {
 	// Whether the team a1 (of an object) is of the id a2, and in the members of its team.
-	if a1 == nil || ldU8(a1, 4) != uint8(a2) {
+	if a1 == nil || uint8((*server.ObjectTeam)(a1).ID) != uint8(a2) {
 		return 0
 	}
 	t := nox_xxx_getTeamByID_418AB0(int(a2))
@@ -45,11 +46,11 @@ func nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1p *nox_team_t) C.int {
 	var n C.int
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		p := unsafe.Pointer(u)
-		if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(p).TeamVal), C.uchar(ldU8(unsafe.Pointer(a1p), 57))) == 0 {
+		if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(p).TeamVal), C.uchar(uint8(asTeamP(unsafe.Pointer(a1p)).IDVal))) == 0 {
 			continue
 		}
-		pi := ldPtr(ldPtr(p, 748), 276)
-		if ldU8(pi, 3680)&1 == 0 && (ldU8(pi, 2064) != 31 || !noxflags.HasEngine(noxflags.EngineNoRendering)) {
+		pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
+		if uint8(AsPlayerP(pi).Field3680)&1 == 0 && (AsPlayerP(pi).PlayerInd != 31 || !noxflags.HasEngine(noxflags.EngineNoRendering)) {
 			n++
 		}
 	}
@@ -64,8 +65,8 @@ func nox_xxx_gamePlayIsAnyPlayers_40A8A0() C.int {
 	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
 		for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
 			p := unsafe.Pointer(pi)
-			if ldU32(p, 2056) != 0 {
-				if v := ldU32(p, 3680); v&1 == 0 || v&0x20 != 0 {
+			if AsPlayerP(p).PlayerUnit != nil {
+				if v := AsPlayerP(p).Field3680; v&1 == 0 || v&0x20 != 0 {
 					n++
 				}
 			}
@@ -73,11 +74,11 @@ func nox_xxx_gamePlayIsAnyPlayers_40A8A0() C.int {
 		return C.int(bool2int(n > 1))
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		id := C.uchar(ldU8(unsafe.Pointer(t), 57))
+		id := C.uchar(uint8(asTeamP(unsafe.Pointer(t)).IDVal))
 		for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 			p := unsafe.Pointer(u)
 			if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(p).TeamVal), id) != 0 {
-				if v := ldU32(ldPtr(ldPtr(p, 748), 276), 3680); v&1 == 0 || v&0x20 != 0 {
+				if v := asPlayerUpdate(AsObjectP(p).UpdateData).Player.Field3680; v&1 == 0 || v&0x20 != 0 {
 					n++
 					break
 				}
@@ -92,13 +93,13 @@ func nox_xxx_teamAssignFlags_418640() C.int {
 	// Sets the flags (of the class 0x10000000) of the teams (of their ids at 52), and their kinds.
 	for p := nox_server_getFirstObject_4DA790(); p != nil; p = nox_server_getNextObject_4DA7A0(p) {
 		o := unsafe.Pointer(p)
-		if ldU32(o, 8)&0x10000000 == 0 {
+		if (*[3]uint32)(o)[2]&0x10000000 == 0 {
 			continue
 		}
 		kind := uint8(sub_4ECBD0(C.int(uintptr(o))))
-		if t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(ldU8(o, 52)))); t != nil {
-			stU8(t, 56, kind)
-			stU32(t, 72, uint32(uintptr(o)))
+		if t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int((*[53]uint8)(o)[52]))); t != nil {
+			(*[57]uint8)(t)[56] = kind
+			(*[19]uint32)(t)[18] = uint32(uintptr(o))
 		}
 	}
 	return 0
@@ -122,15 +123,15 @@ func sub_4F0450(a1 C.int) C.int {
 	// Sets the angles of the object a1 (of its direction at 692), and the kind of its name (at 16
 	// of its data).
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	ang := uint16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(ldPtr(p, 692))))
-	stU16(p, 126, ang)
-	stU16(p, 124, ang)
+	ud := AsObjectP(p).UpdateData
+	ang := uint16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(AsObjectP(p).InitData)))
+	AsObjectP(p).Direction2 = server.Dir16(ang)
+	AsObjectP(p).Direction1 = server.Dir16(ang)
 	res := C.int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&(*struct {
 		_    [16]byte
 		Name [1]byte
 	})(ud).Name[0]))))
-	stU32(ud, 12, uint32(res))
+	(*[4]uint32)(ud)[3] = uint32(res)
 	return res
 }
 

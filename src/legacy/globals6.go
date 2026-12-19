@@ -42,6 +42,7 @@ extern nox_list_item_t nox_common_maplist;
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -88,7 +89,7 @@ func nox_xxx_spriteScanForShield_4B81E0(a1, a2 C.int) {
 	// has the value at a2.
 	types := (*[9]uint32)(memmap.PtrOff(0x5D4594, 1313748))
 	for _, typ := range types {
-		if ldU32(intPtr(a1), 108) == typ && ldU32(intPtr(a1), 432) == ldU32(intPtr(a2), 0) {
+		if (*[28]uint32)(intPtr(a1))[27] == typ && (*[109]uint32)(intPtr(a1))[108] == *(*uint32)(intPtr(a2)) {
 			C.dword_5d4594_1313788 = 1
 		}
 	}
@@ -113,8 +114,8 @@ func sub_4C5020(a1 C.int) C.int {
 	res := C.int(C.dword_5d4594_1321800)
 	if res < 32 {
 		res++
-		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321532+8*res))) = ldU32(intPtr(a1), 1)
-		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321536+8*res))) = ldU32(intPtr(a1), 5)
+		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321532+8*res))) = binary.LittleEndian.Uint32((*[5]byte)(intPtr(a1))[1:])
+		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321536+8*res))) = binary.LittleEndian.Uint32((*[9]byte)(intPtr(a1))[5:])
 		C.dword_5d4594_1321800 = C.uint32_t(res)
 	}
 	return res
@@ -151,7 +152,7 @@ func nox_server_netCodeCache_nextUnused_4ECEF0() C.int {
 	if res == 0 {
 		return 0
 	}
-	netCodeCache.firstFreeObject = ldU32(intPtr(C.int(res)), 8)
+	netCodeCache.firstFreeObject = (*[3]uint32)(intPtr(C.int(res)))[2]
 	return C.int(res)
 }
 
@@ -292,10 +293,10 @@ func nox_xxx_tileCheckByte4_5440A0(a1 C.int) C.int {
 //export sub_548830
 func sub_548830(a1 C.int) {
 	p := intPtr(a1)
-	if ldU32(p, 28) == 0 {
-		stU32(p, 36, uint32(C.dword_5d4594_2491552))
+	if (*[10]uint32)(p)[7] == 0 {
+		(*[10]uint32)(p)[9] = uint32(C.dword_5d4594_2491552)
 		C.dword_5d4594_2491552 = C.uint32_t(a1)
-		stU32(p, 28, 1)
+		(*[10]uint32)(p)[7] = 1
 	}
 }
 

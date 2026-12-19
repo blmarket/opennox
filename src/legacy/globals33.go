@@ -25,7 +25,7 @@ func nox_xxx_player_4E3CE0() C.int {
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		pi := unitPlayerInfo(unsafe.Pointer(u))
 		if (!bool(nox_common_gameFlags_check_40A5C0(1)) || !noxflags.HasEngine(noxflags.EngineNoRendering) ||
-			ldU8(pi, 2064) != 31) && ldU32(pi, 4792) == 1 {
+			AsPlayerP(pi).PlayerInd != 31) && AsPlayerP(pi).Field4792 == 1 {
 			n++
 		}
 	}
@@ -46,7 +46,7 @@ func sub_4D71F0() C.uint {
 	}
 	found := false
 	for ; u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if ldU32(ldPtr(unsafe.Pointer(u), 748), 308) != 0 {
+		if (*[78]uint32)(AsObjectP(unsafe.Pointer(u)).UpdateData)[77] != 0 {
 			found = true
 		}
 	}
@@ -85,7 +85,7 @@ func sub_50E7A0(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 		a1.shop_items = v.next
 	}
 	pl := a1.player1
-	if ldU8(intPtr(C.int(pl)), 8)&4 == 0 {
+	if (*[9]uint8)(intPtr(C.int(pl)))[8]&4 == 0 {
 		pl = a1.player2
 	}
 	sub_50E820(C.int(pl), C.int(uintptr(unsafe.Pointer(v.item))))

@@ -22,21 +22,21 @@ func sub_4B69F0(a1 C.int) C.short {
 	// frame, and of the bounce off the ground of 9/10 of the speed, but under 2. Its result is the
 	// height, or of the speed (as the C code).
 	p := intPtr(a1)
-	v1 := int8(ldU8(p, 296))
-	stU16(p, 104, ldU16(p, 104)+uint16(int16(v1)))
-	res := int16(ldU16(p, 104))
+	v1 := int8((*[297]uint8)(p)[296])
+	(*[53]uint16)(p)[52] = (*[53]uint16)(p)[52] + uint16(int16(v1))
+	res := int16((*[53]uint16)(p)[52])
 	if res >= 0 {
 		if uint8(gameFrame())&1 != 0 {
-			stU8(p, 296, uint8(v1-1))
+			(*[297]uint8)(p)[296] = uint8(v1 - 1)
 		}
 		return C.short(res)
 	}
-	stU16(p, 104, uint16(-res))
+	(*[53]uint16)(p)[52] = uint16(-res)
 	v3 := -9 * int32(v1) / 10
-	stU8(p, 296, uint8(v3))
+	(*[297]uint8)(p)[296] = uint8(v3)
 	if int8(v3) < 2 {
-		stU16(p, 104, 0)
-		stU8(p, 296, 0)
+		(*[53]uint16)(p)[52] = 0
+		(*[297]uint8)(p)[296] = 0
 	}
 	return C.short(int16(26209 * int32(v1)))
 }
@@ -53,7 +53,7 @@ func sub_4793C0(a1 C.int) *C.char {
 				continue
 			}
 			d := intPtr(C.int(memmap.Uint32(0x5D4594, off)))
-			if ldU32(d, 108) == uint32(a1) && ldU32(d, 112)&0x4000000 == 0 {
+			if AsDrawableP(d).TypeIDVal == uint32(a1) && uint32(AsDrawableP(d).ObjClass)&0x4000000 == 0 {
 				return (*C.char)(memmap.PtrOff(0x5D4594, 1098636+140*(v1+10*v3)))
 			}
 		}

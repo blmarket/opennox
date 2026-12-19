@@ -14,15 +14,15 @@ import (
 // applyEffects calls the functions (at off) of the 2 modifiers (at 8 of the init data at 692) of
 // the item with a2. Its result is of the last modifier (or none), or of its function.
 func applyEffects(item unsafe.Pointer, a2 C.int, off int) C.int {
-	data := ldPtr(item, 692)
+	data := AsObjectP(item).InitData
 	var res C.int
 	for k := 0; k < 2; k++ {
-		m := ldPtr(data, 8+4*k)
+		m := (*[4]unsafe.Pointer)(data)[2+k]
 		res = C.int(uintptr(m))
 		if m == nil {
 			continue
 		}
-		if fn := ldPtr(m, off); fn != nil {
+		if fn := (*[30]unsafe.Pointer)(m)[off/4]; fn != nil {
 			res = C.int(ccall.CallIntInt3(fn, int(uintptr(m)), int(a2), int(uintptr(item))))
 		}
 	}

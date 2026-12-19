@@ -10,10 +10,10 @@ extern uint32_t dword_5d4594_251572;
 */
 import "C"
 import (
-	"github.com/opennox/opennox/v1/client"
-	"github.com/opennox/opennox/v1/client/noxrender"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -69,7 +69,7 @@ func nox_thing_read_FLOR_411540(f *nox_memfile, a2 *C.uint8_t) C.int {
 	p.field_56 = v14
 	p.field_44 = C.uint16_t(int(p.field_52) * int(p.field_53))
 	n := int(p.field_52) * (int(p.field_53) * int(p.field_54))
-	stU32(unsafe.Pointer(p), 32, 0)
+	(*[9]uint32)(unsafe.Pointer(p))[8] = 0
 	for i := 0; i < n; i++ {
 		v26 := nox_memfile_read_i32(f)
 		*a2 = C.uint8_t(memmap.Uint8(0x5D4594, 251576))
@@ -111,8 +111,8 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 	v9 := memfileAdvance(f, 4)
 	// (The type of the indexes is the first size, or the one of the image of -1 before: the bags
 	// do not read it.)
-	typ := C.char(ldU8(v9, 0))
-	cnt := int(ldU8(v9, 0)) * int(ldU8(v9, 1)) * int(ldU8(v9, 2))
+	typ := C.char(*(*uint8)(v9))
+	cnt := int(*(*uint8)(v9)) * int((*[3]uint8)(v9)[1]) * int((*[3]uint8)(v9)[2])
 	data := C.calloc(C.size_t(cnt), 4)
 	C.nox_tile_defs_arr[v7].data_32 = (**C.nox_video_bag_image_t)(data)
 	if data == nil && cnt != 0 {
@@ -159,12 +159,12 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 	}
 	memfileAdvance(f, 9)
 	v9 := memfileAdvance(f, 3)
-	v25 := uint32(ldU8(v9, 0))
-	if ldU8(v9, 2) == 1 {
+	v25 := uint32(*(*uint8)(v9))
+	if (*[5]uint8)(v9)[2] == 1 {
 		return 0
 	}
 	memfileAdvance(f, 2)
-	v14 := int32(2 * v25 * uint32(int32(ldU8(v9, 3))+int32(ldU8(v9, 4))))
+	v14 := int32(2 * v25 * uint32(int32((*[5]uint8)(v9)[3])+int32((*[5]uint8)(v9)[4])))
 	result := C.calloc(C.size_t(v14), 5)
 
 	tileEdges()[v7].Images = (*uint32)(result)
@@ -210,7 +210,7 @@ func nox_things_cond_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_val
 		p.images[i] = (**C.nox_video_bag_image_t)(C.calloc(C.size_t(p.count[i]), C.size_t(unsafe.Sizeof(*p.images[i]))))
 		if p.images[i] == nil {
 			for _, images := range p.images[:i] {
-				C.free(unsafe.Pointer(images))
+				C.free(unsafe.Pointer(images)) //pointeraudit:ignore This is the allocation returned by calloc, selected from an array of pointers.
 			}
 			C.free(unsafe.Pointer(p))
 			return false

@@ -1,6 +1,11 @@
 package legacy
 
 import "C"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the reports of the healths and the manas of the players, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
@@ -20,28 +25,28 @@ func sub_528030(a1 C.int) C.short {
 	// of changes of a tenth of the max, or after a quarter of second. Its result is the low half of
 	// the frame of the report of the mana, or the mana, or none.
 	p := intPtr(a1)
-	ud := ldPtr(p, 748)
-	hp := ldPtr(p, 556)
-	pl := ldPtr(ud, 276)
-	ind := C.int(ldU8(pl, 2064))
+	ud := AsObjectP(p).UpdateData
+	hp := unsafe.Pointer(AsObjectP(p).HealthData)
+	pl := unsafe.Pointer(asPlayerUpdate(ud).Player)
+	ind := C.int(AsPlayerP(pl).PlayerInd)
 	frame, fps := gameFrame(), gameFPS()
-	if ldU16(ud, 10) != ldU16(hp, 0) {
-		if absInt(int(ldU16(hp, 0))-int(ldU16(ud, 10))) >= int(ldU16(hp, 4))/10 || frame-ldU32(pl, 2176) > uint32(int32(fps)>>2) {
+	if asPlayerUpdate(ud).Field2_1 != *(*uint16)(hp) {
+		if absInt(int(*(*uint16)(hp))-int(asPlayerUpdate(ud).Field2_1)) >= int((*server.HealthData)(hp).Max)/10 || frame-(*[545]uint32)(pl)[544] > uint32(int32(fps)>>2) {
 			nox_xxx_netSendPlrHealthToTeam_4D86E0(ind)
-			stU16(ud, 10, ldU16(ldPtr(p, 556), 0))
-			stU32(ldPtr(ud, 276), 2176, gameFrame())
+			asPlayerUpdate(ud).Field2_1 = *(*uint16)(unsafe.Pointer(AsObjectP(p).HealthData))
+			(*[546]uint32)(unsafe.Pointer(asPlayerUpdate(ud).Player))[544] = gameFrame()
 		}
 	}
 	// (The C code compares the last mana to the mana as a short: of the manas of 0x8000 and up,
 	// never equal.)
-	res := int16(ldU16(ud, 4))
-	if int(ldU16(ud, 6)) == int(res) {
+	res := int16(asPlayerUpdate(ud).ManaCur)
+	if int(asPlayerUpdate(ud).ManaPrev) == int(res) {
 		return C.short(res)
 	}
-	if absInt(int(ldU16(ud, 4))-int(ldU16(ud, 6))) >= int(ldU16(ud, 8))/10 || frame-ldU32(ldPtr(ud, 276), 2180) > fps>>2 {
+	if absInt(int(asPlayerUpdate(ud).ManaCur)-int(asPlayerUpdate(ud).ManaPrev)) >= int(asPlayerUpdate(ud).ManaMax)/10 || frame-(*[546]uint32)(unsafe.Pointer(asPlayerUpdate(ud).Player))[545] > fps>>2 {
 		nox_xxx_netReportMana_4D8930(ind, a1)
-		stU16(ud, 6, ldU16(ud, 4))
-		stU32(ldPtr(ud, 276), 2180, gameFrame())
+		asPlayerUpdate(ud).ManaPrev = asPlayerUpdate(ud).ManaCur
+		(*[546]uint32)(unsafe.Pointer(asPlayerUpdate(ud).Player))[545] = gameFrame()
 		return C.short(uint16(gameFrame()))
 	}
 	return 0

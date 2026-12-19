@@ -19,12 +19,12 @@ import (
 func nox_xxx_getSomeShopData_5103A0(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 	// The index of the item a2 in the shop (of 28 bytes, at 692 of its player, the first at 8 or
 	// the second at 12), or -1.
-	pl := ldPtr(unsafe.Pointer(a1), 8)
-	if ldU8(pl, 8)&4 != 0 {
-		pl = ldPtr(unsafe.Pointer(a1), 12)
+	pl := (*[4]unsafe.Pointer)(unsafe.Pointer(a1))[2]
+	if uint8(AsObjectP(pl).ObjClass)&4 != 0 {
+		pl = (*[4]unsafe.Pointer)(unsafe.Pointer(a1))[3]
 	}
-	shop := ldPtr(pl, 692)
-	n := int(ldU8(shop, 0))
+	shop := AsObjectP(pl).InitData
+	n := int(*(*uint8)(shop))
 	if n == 0 {
 		return -1
 	}
@@ -46,25 +46,25 @@ func sub_5103F0(a1, a2 C.int) C.int {
 		return 0
 	}
 	o, e := intPtr(a1), intPtr(a2)
-	if uint32(ldU16(o, 4)) != ldU32(e, 0) {
+	if uint32(AsObjectP(o).TypeInd) != *(*uint32)(e) {
 		return 0
 	}
 	res := C.int(1)
-	cls := ldU32(o, 8)
+	cls := uint32(AsObjectP(o).ObjClass)
 	if cls&0x13001000 != 0 {
-		mods := ldPtr(o, 692)
+		mods := AsObjectP(o).InitData
 		for k := 0; k < 4; k++ {
-			if ldU32(e, 12+4*k) != ldU32(mods, 4*k) {
+			if (*[7]uint32)(e)[3+k] != (*[4]uint32)(mods)[k] {
 				res = 0
 			}
 		}
 	}
 	if cls&0x100 != 0 {
-		if sub := ldU32(o, 12); sub&1 != 0 || sub&4 != 0 {
-			if uint32(ldU8(ldPtr(o, 736), 0)) != ldU32(e, 8) {
+		if sub := uint32(AsObjectP(o).ObjSubClass); sub&1 != 0 || sub&4 != 0 {
+			if uint32(*(*uint8)(AsObjectP(o).UseData.Ptr)) != (*[3]uint32)(e)[2] {
 				return 0
 			}
-		} else if C.strcmp((*C.char)(ldPtr(o, 736)), nox_xxx_getUnitNameByThingType_4E3A80(int(ldU32(e, 8)))) != 0 {
+		} else if C.strcmp((*C.char)(AsObjectP(o).UseData.Ptr), nox_xxx_getUnitNameByThingType_4E3A80(int((*[3]uint32)(e)[2]))) != 0 {
 			res = 0
 		}
 	}
@@ -76,13 +76,13 @@ func sub_4ECF10(a1 C.int) C.int {
 	// The object of the script id a1 (at 44, not of the flag 0x20), of the objects (and their
 	// inventories), the new objects and the missiles.
 	match := func(p unsafe.Pointer) bool {
-		return ldU8(p, 16)&0x20 == 0 && ldU32(p, 44) == uint32(a1)
+		return (*[17]uint8)(p)[16]&0x20 == 0 && (*[12]uint32)(p)[11] == uint32(a1)
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; o = nox_server_getNextObject_4DA7A0(o) {
 		if match(unsafe.Pointer(o)) {
 			return C.int(uintptr(unsafe.Pointer(o)))
 		}
-		for it := ldPtr(unsafe.Pointer(o), 504); it != nil; it = ldPtr(it, 496) {
+		for it := unsafe.Pointer(AsObjectP(unsafe.Pointer(o)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 			if match(it) {
 				return C.int(uintptr(it))
 			}
@@ -105,9 +105,9 @@ func sub_4ECF10(a1 C.int) C.int {
 func sub_516FC0() {
 	// Sets the pending owners (of the list at 2386920, of the script ids of the objects and their
 	// owners), and frees them.
-	for p := intPtr(C.int(C.dword_5d4594_2386920)); p != nil; p = ldPtr(p, 8) {
-		obj := sub_4ECF10(C.int(ldU32(p, 0)))
-		owner := sub_4ECF10(C.int(ldU32(p, 4)))
+	for p := intPtr(C.int(C.dword_5d4594_2386920)); p != nil; p = (*[3]unsafe.Pointer)(p)[2] {
+		obj := sub_4ECF10(C.int(*(*uint32)(p)))
+		owner := sub_4ECF10(C.int((*[2]uint32)(p)[1]))
 		if obj != 0 && owner != 0 {
 			nox_xxx_unitSetOwner_4EC290((*nox_object_t)(intPtr(obj)), (*nox_object_t)(intPtr(owner)))
 		}
@@ -123,9 +123,9 @@ func sub_4E5BF0(a1 C.int) {
 	for o := nox_server_getFirstObject_4DA790(); o != nil; {
 		next := nox_server_getNextObject_4DA7A0(o)
 		p := unsafe.Pointer(o)
-		if a1 == 0 || ldU8(p, 8)&4 == 0 &&
-			(ldPtr(p, 492) == nil || ldU8(ldPtr(p, 492), 8)&4 == 0) &&
-			(uint32(ldU16(p, 4)) != id || ldPtr(p, 508) == nil || ldU8(ldPtr(p, 508), 8)&4 == 0) &&
+		if a1 == 0 || uint8(AsObjectP(p).ObjClass)&4 == 0 &&
+			(unsafe.Pointer(AsObjectP(p).InvHolder) == nil || (*[9]uint8)(unsafe.Pointer(AsObjectP(p).InvHolder))[8]&4 == 0) &&
+			(uint32(AsObjectP(p).TypeInd) != id || unsafe.Pointer(AsObjectP(p).ObjOwner) == nil || (*[9]uint8)(unsafe.Pointer(AsObjectP(p).ObjOwner))[8]&4 == 0) &&
 			nox_xxx_isUnit_4E5B50(o) == 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0(o)
 		}

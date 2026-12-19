@@ -30,7 +30,7 @@ func setImageAt(p unsafe.Pointer, i int, img *nox_video_bag_image_t) {
 
 // endCStr ends the C string at p at its length n.
 func endCStr(p *C.char, n int) {
-	unsafe.Slice(p,n+1)[n]=0
+	unsafe.Slice(p, n+1)[n] = 0
 }
 
 //export nox_parse_thing_pretty_image
@@ -48,6 +48,14 @@ func nox_parse_thing_pretty_image(obj *nox_thing, f *nox_memfile, attr_value *C.
 	nox_memfile_read(unsafe.Pointer(&v10[0]), 1, C.int(n), f)
 	obj.pretty_image = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_readImgMB_42FAA0(C.int(knownIdx), C.char(v8), &v10[0]))))
 	return true
+}
+
+// Native thing records may contain uninitialized bytes in both slots.
+// Store the C addresses as words so the Go write barrier never interprets
+// the previous contents as heap pointers. Both addresses must be C-owned.
+func setNativeThingDraw(obj *nox_thing, fn, data unsafe.Pointer) {
+	*(*uintptr)(unsafe.Pointer(&obj.draw_func)) = uintptr(fn)
+	*(*uintptr)(unsafe.Pointer(&obj.field_5c)) = uintptr(data)
 }
 
 //export nox_things_static_draw_parse
@@ -71,8 +79,7 @@ func nox_things_static_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *C.
 		endCStr(attr_value, int(v11))
 	}
 	data.img = nox_xxx_readImgMB_42FAA0(C.int(v8), typ, attr_value)
-	obj.draw_func = (*[0]byte)(C.nox_thing_static_draw)
-	obj.field_5c = unsafe.Pointer(data)
+	setNativeThingDraw(obj, unsafe.Pointer(C.nox_thing_static_draw), unsafe.Pointer(data))
 	return true
 }
 
@@ -82,7 +89,8 @@ func sub_44BE90(a1 C.int, f *nox_memfile) C.int {
 	// their names read to a buffer (of the byte at 830848 of 0x5D4594 at its first byte before
 	// each). Its result is 1, or 0 of no images allocated (of the negative counts), of 0 at 4.
 	ani := (*client.AnimationVector)(intPtr(a1))
-	ani.Frames[0] = (*noxrender.ImageHandle)(C.calloc(C.size_t(int16(ani.Cnt40)), C.size_t(unsafe.Sizeof(*ani.Frames[0]))))
+	// This native frame slot can also contain uninitialized bytes.
+	*(*uintptr)(unsafe.Pointer(&ani.Frames[0])) = uintptr(C.calloc(C.size_t(int16(ani.Cnt40)), C.size_t(unsafe.Sizeof(*ani.Frames[0]))))
 	if ani.Frames[0] == nil {
 		return 0
 	}
@@ -181,7 +189,6 @@ func nox_things_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *C
 			}
 		}
 	}
-	obj.field_5c = unsafe.Pointer(v5)
-	obj.draw_func = (*[0]byte)(C.nox_thing_animate_draw)
+	setNativeThingDraw(obj, unsafe.Pointer(C.nox_thing_animate_draw), unsafe.Pointer(v5))
 	return true
 }

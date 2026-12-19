@@ -74,17 +74,17 @@ func nox_xxx_netSendReportNPC_4D93A0(a1, a2 C.int) *C.uint32_t {
 	p := intPtr(a2)
 	var buf [21]byte
 	buf[0] = 105
-	binary.LittleEndian.PutUint16(buf[1:], ldU16(p, 36))
-	if ldU8(p, 540) != 0 {
+	binary.LittleEndian.PutUint16(buf[1:], uint16(AsObjectP(p).NetCode))
+	if AsObjectP(p).Poison540 != 0 {
 		buf[2] |= 0x80
 	}
 	copy(buf[3:], (*struct {
 		_      [2076]byte
 		Colors [18]byte
-	})(ldPtr(p, 748)).Colors[:])
+	})(AsObjectP(p).UpdateData).Colors[:])
 	res := (*C.uint32_t)(intPtr(nox_xxx_netSendPacket_4E5030(a1, unsafe.Pointer(&buf[0]), 21, 0, 1, 1)))
-	for it := ldPtr(p, 504); it != nil; it = ldPtr(it, 496) {
-		if ldU32(it, 16)&0x100 != 0 {
+	for it := unsafe.Pointer(AsObjectP(p).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		if uint32(AsObjectP(it).ObjFlags)&0x100 != 0 {
 			res = sub_4D82F0(a1, (*C.uint32_t)(it))
 		}
 	}
@@ -117,7 +117,7 @@ func nox_xxx_netInformTextMsg2_4DA180(a1 C.int, a2 *C.uchar) C.int {
 		return a1
 	}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ind := ldU8(unitPlayerInfo(unsafe.Pointer(u)), 2064)
+		ind := AsPlayerP(unitPlayerInfo(unsafe.Pointer(u))).PlayerInd
 		nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*C.uchar)(b), n)
 	}
 	return 0

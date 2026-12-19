@@ -118,7 +118,7 @@ func sub_4A72D0(a1 C.ushort) *C.uint32_t {
 		c := nox_xxx_wndGetChildByID_46B0C0(win, int(int32(C.dword_5d4594_1307792)))
 		res = unsafe.Pointer(c)
 		if c != nil {
-			stU32(res, 32, uint32(memmap.Uint16(0x5D4594, 1307788))|uint32(a1)<<16)
+			(*[9]uint32)(res)[8] = uint32(memmap.Uint16(0x5D4594, 1307788)) | uint32(a1)<<16
 		}
 	}
 	return (*C.uint32_t)(res)
@@ -135,7 +135,7 @@ func sub_445FF0() *C.uint32_t {
 	for i := 9001; i <= 9006; i++ {
 		res = nox_xxx_wndGetChildByID_46B0C0(quit, i)
 		if res != nil {
-			stU32(unsafe.Pointer(res), 104, uint32(C.nox_color_orange_2614256))
+			(*[27]uint32)(unsafe.Pointer(res))[26] = uint32(C.nox_color_orange_2614256)
 		}
 	}
 	return (*C.uint32_t)(unsafe.Pointer(res))
@@ -149,7 +149,7 @@ func sub_4A7530(a1 C.ushort) *C.uint32_t {
 	for i := 761; i <= 792; i++ {
 		res = nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1308088), i)
 		if res != nil {
-			stU32(unsafe.Pointer(res), 32, uint32(a1)|uint32(uint16(i-761))<<16)
+			(*[9]uint32)(unsafe.Pointer(res))[8] = uint32(a1) | uint32(uint16(i-761))<<16
 		}
 	}
 	return (*C.uint32_t)(unsafe.Pointer(res))
@@ -228,13 +228,13 @@ func sub_4A61E0(a1 *C.uint32_t, a2 C.int, a3 *C.uchar) *C.uchar {
 	if found && a2 == 1 {
 		nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(root, id-10), 1)
 		w := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, id+10))
-		stU32(w, 36, ldU32(w, 36)|6)
+		(*[10]uint32)(w)[9] = (*[10]uint32)(w)[9] | 6
 		res = w
 	}
 	if v3 == 32 && a2 == 1 {
 		res = intPtr(nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(root, id-10), 0))
 		v3 = 9
 	}
-	stU32(unsafe.Pointer(a1), 32, uint32(uint16(a2))|uint32(uint16(v3))<<16)
+	(*[9]uint32)(unsafe.Pointer(a1))[8] = uint32(uint16(a2)) | uint32(uint16(v3))<<16
 	return (*C.uchar)(res)
 }

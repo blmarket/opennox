@@ -102,13 +102,13 @@ func sub_543E60(a1, a2 C.int) C.int {
 	// Sets the variation of the subtile a1 to one of the edge in the direction a2 (of the table at
 	// 0x587000+282736), unless there is none.
 	p := intPtr(a1)
-	i := a2 + 12*sub_411490(C.int(ldU32(p, 8)), C.int(ldU32(p, 12)))
+	i := a2 + 12*sub_411490(C.int((*[4]uint32)(p)[2]), C.int((*[4]uint32)(p)[3]))
 	e := memmap.Uint32(0x587000, uintptr(282736+4*int(i)))
 	if e == 255 {
 		return 0
 	}
-	if v := nox_xxx_mapGenEdge_543EB0(C.int(ldU32(p, 8)), C.int(e)); uint32(v) != ldU32(p, 12) {
-		stU32(p, 12, uint32(v))
+	if v := nox_xxx_mapGenEdge_543EB0(C.int((*[4]uint32)(p)[2]), C.int(e)); uint32(v) != (*[4]uint32)(p)[3] {
+		(*[4]uint32)(p)[3] = uint32(v)
 	}
 	return 1
 }
@@ -123,50 +123,50 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 		return uint32(uintptr(unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a2, a3, a4, v))))
 	}
 	if a2 == 255 || a4 == 255 {
-		prev, last := a, ldPtr(a, 16)
+		prev, last := a, (*[5]unsafe.Pointer)(a)[4]
 		if last != nil {
-			for i := ldPtr(last, 16); i != nil; i = ldPtr(i, 16) {
+			for i := (*[5]unsafe.Pointer)(last)[4]; i != nil; i = (*[5]unsafe.Pointer)(i)[4] {
 				prev, last = last, i
 			}
 			nox_xxx_tileFreeTileOne_4221E0(last)
-			stU32(prev, 16, 0)
+			(*[5]uint32)(prev)[4] = 0
 		}
 		return 1
 	}
-	if ldU32(a, 0) == 255 {
+	if *(*uint32)(a) == 255 {
 		return 1
 	}
 	same := func(p unsafe.Pointer) bool {
-		return C.int(ldU32(p, 0)) == a2 && C.int(ldU32(p, 4)) == a3 && C.int(ldU32(p, 8)) == a4
+		return C.int(*(*uint32)(p)) == a2 && C.int((*[5]uint32)(p)[1]) == a3 && C.int((*[5]uint32)(p)[2]) == a4
 	}
 	if a6 == 0 {
 		p := a
-		for ldU32(p, 16) != 0 {
-			p = ldPtr(p, 16)
-			if same(p) && C.int(ldU32(p, 12)) == a5 {
+		for (*[5]uint32)(p)[4] != 0 {
+			p = (*[5]unsafe.Pointer)(p)[4]
+			if same(p) && C.int((*[5]uint32)(p)[3]) == a5 {
 				return 0
 			}
 		}
-		stU32(p, 16, newSubtile(a5))
+		(*[5]uint32)(p)[4] = newSubtile(a5)
 		return 1
 	}
-	if ldU32(a, 16) == 0 {
-		stU32(a, 16, newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5)))
+	if (*[5]uint32)(a)[4] == 0 {
+		(*[5]uint32)(a)[4] = newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5))
 		return 1
 	}
 	found := false
 	p := a
 	for {
-		p = ldPtr(p, 16)
+		p = (*[5]unsafe.Pointer)(p)[4]
 		if same(p) && sub_543E60(C.int(uintptr(p)), a5) != 0 {
 			found = true
 		}
-		if ldU32(p, 16) == 0 {
+		if (*[5]uint32)(p)[4] == 0 {
 			break
 		}
 	}
 	if !found {
-		stU32(p, 16, newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5)))
+		(*[5]uint32)(p)[4] = newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5))
 		return 1
 	}
 	// Removes the subtiles after a matching one that take its variation, while there are some.
@@ -174,14 +174,14 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 		_    [16]byte
 		Next *subtileNode
 	}
-	for ldU32(a, 16) != 0 {
+	for (*[5]uint32)(a)[4] != 0 {
 		removed := false
 		for t := a; ; {
-			t = ldPtr(t, 16)
+			t = (*[5]unsafe.Pointer)(t)[4]
 			if same(t) {
 				for j := (*subtileNode)(t); j.Next != nil; {
 					s := j.Next
-					if same(unsafe.Pointer(s)) && sub_543E60(C.int(uintptr(t)), sub_411490(C.int(ldU32(unsafe.Pointer(s), 8)), C.int(ldU32(unsafe.Pointer(s), 12)))) != 0 {
+					if same(unsafe.Pointer(s)) && sub_543E60(C.int(uintptr(t)), sub_411490(C.int((*[4]uint32)(unsafe.Pointer(s))[2]), C.int((*[4]uint32)(unsafe.Pointer(s))[3]))) != 0 {
 						removed = true
 						j.Next = s.Next
 						nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(s))
@@ -190,7 +190,7 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 					}
 				}
 			}
-			if ldU32(t, 16) == 0 {
+			if (*[5]uint32)(t)[4] == 0 {
 				break
 			}
 		}
@@ -266,18 +266,18 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 		}
 		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Pointer(&(*[44]byte)(cell)[off])), img, vari, v1, v2, a5)
 	}
-	if C.int(ldU32(cell, off)) == img && C.int(ldU32(cell, off+4)) == vari {
+	if C.int((*[11]uint32)(cell)[(off)/4]) == img && C.int((*[11]uint32)(cell)[(off+4)/4]) == vari {
 		return 0
 	}
-	stU32(cell, off, uint32(img))
-	stU32(cell, off+4, uint32(vari))
+	(*[11]uint32)(cell)[(off)/4] = uint32(img)
+	(*[11]uint32)(cell)[(off+4)/4] = uint32(vari)
 	if img == 255 {
 		nox_xxx_tileFreeTile_422200(C.int(uintptr(cell)) + C.int(off))
 	}
 	if t != nil {
-		stU8(cell, 0, ldU8(cell, 0)|flag)
+		*(*uint8)(cell) = *(*uint8)(cell) | flag
 	} else {
-		stU8(cell, 0, ldU8(cell, 0)&^flag)
+		*(*uint8)(cell) = *(*uint8)(cell) &^ flag
 	}
 	return 1
 }
@@ -294,12 +294,12 @@ func sub_543BC0(a1, a2, a3, a4, a5, a6 C.int) {
 	}
 	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
 	cell := unsafe.Pointer(&unsafe.Slice(rows[a1], int(a2)+1)[a2])
-	if a3&2 != 0 && a4 == C.int(ldU32(cell, 24)) {
+	if a3&2 != 0 && a4 == C.int((*[7]uint32)(cell)[6]) {
 		return
 	}
-	if a3&1 == 0 || a4 != C.int(ldU32(cell, 4)) {
+	if a3&1 == 0 || a4 != C.int((*[7]uint32)(cell)[1]) {
 		if a5 != 0 {
-			stU32(intPtr(a5), 28, uint32(a6))
+			(*[8]uint32)(intPtr(a5))[7] = uint32(a6)
 			sub_51DA70(a1, a2, a5, a3, 1)
 		}
 	}

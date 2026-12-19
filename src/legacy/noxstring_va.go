@@ -62,12 +62,12 @@ func noxLineMsg(flags byte, text []uint16) []byte {
 // nox_xxx_netSendLineMessage_4D9EB0 sends the line of text (of the format and args) to the player
 // of the unit a1. It returns a1 if it is not a unit of a player.
 func nox_xxx_netSendLineMessage_4D9EB0(a1 unsafe.Pointer, format any, args ...any) C.int {
-	if a1 == nil || ldU8(a1, 8)&4 == 0 {
+	if a1 == nil || uint8(AsObjectP(a1).ObjClass)&4 == 0 {
 		return C.int(uintptr(a1))
 	}
 	msg := noxLineMsg(0, noxFormat(true, noxFmtReader(true, format), args))
-	pi := ldPtr(ldPtr(a1, 748), 276)
-	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(ldU8(pi, 2064)), 1, (*C.uchar)(unsafe.Pointer(&msg[0])), len(msg)))
+	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(a1).UpdateData).Player)
+	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pi).PlayerInd), 1, (*C.uchar)(unsafe.Pointer(&msg[0])), len(msg)))
 }
 
 // nox_xxx_printToAll_4D9FD0 sends the line of text (of the format and args, and of the flags a1)
@@ -75,8 +75,8 @@ func nox_xxx_netSendLineMessage_4D9EB0(a1 unsafe.Pointer, format any, args ...an
 func nox_xxx_printToAll_4D9FD0(a1 int8, format any, args ...any) C.int {
 	msg := noxLineMsg(byte(a1), noxFormat(true, noxFmtReader(true, format), args))
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		pi := ldPtr(ldPtr(unsafe.Pointer(u), 748), 276)
-		nox_netlist_addToMsgListCli_40EBC0(int(ldU8(pi, 2064)), 1, (*C.uchar)(unsafe.Pointer(&msg[0])), len(msg))
+		pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Player)
+		nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pi).PlayerInd), 1, (*C.uchar)(unsafe.Pointer(&msg[0])), len(msg))
 	}
 	return 0
 }

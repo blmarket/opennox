@@ -22,14 +22,14 @@ func nox_server_questMaybeWarp_4E8F60() C.bool {
 	n := 0
 	allow := bool(nox_server_questAllowDefault())
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ud := ldPtr(unsafe.Pointer(u), 748)
-		pi := ldPtr(ud, 276)
-		if playerCounted(pi) && ldU32(pi, 4792) != 0 {
+		ud := AsObjectP(unsafe.Pointer(u)).UpdateData
+		pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
+		if playerCounted(pi) && AsPlayerP(pi).Field4792 != 0 {
 			n++
-			if ldU32(ud, 316) == 0 {
+			if asPlayerUpdate(ud).Field79 == 0 {
 				return false
 			}
-			if ldU32(pi, 4696) >= to {
+			if AsPlayerP(pi).Field4696 >= to {
 				allow = true
 			}
 		}
@@ -42,7 +42,7 @@ func sub_40A770() C.int {
 	// The count of the players not eliminated (of the flag 1 at 3680, and the observer when
 	// rendering), or of the teams (of any such players).
 	alive := func(pi unsafe.Pointer) bool {
-		return ldU8(pi, 3680)&1 == 0 && (ldU8(pi, 2064) != 31 || !noxflags.HasEngine(noxflags.EngineNoRendering))
+		return uint8(AsPlayerP(pi).Field3680)&1 == 0 && (AsPlayerP(pi).PlayerInd != 31 || !noxflags.HasEngine(noxflags.EngineNoRendering))
 	}
 	n := 0
 	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
@@ -55,7 +55,7 @@ func sub_40A770() C.int {
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
 		for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-			if alive(ldPtr(ldPtr(unsafe.Pointer(u), 748), 276)) {
+			if alive(unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Player)) {
 				n++
 				break
 			}

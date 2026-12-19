@@ -6,6 +6,7 @@ package legacy
 */
 import "C"
 import (
+	"encoding/binary"
 	"math/bits"
 	"unsafe"
 )
@@ -26,13 +27,13 @@ func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
 	*a2 = C.uint(size)
 	buf := C.calloc(1, C.size_t(size))
 	dst := unsafe.Slice((*byte)(buf), size)
-	stU16(buf, 0, bits.ReverseBytes16(uint16(size)))
-	stU16(buf, 2, bits.ReverseBytes16(uint16(this.id)))
+	*(*uint16)(buf) = bits.ReverseBytes16(uint16(size))
+	(*[2]uint16)(buf)[1] = bits.ReverseBytes16(uint16(this.id))
 	off := 4
 	for f := this.head; f != nil; f = f.next {
 		sub_42CC70(f)
-		stU32(buf, off, ldU32(unsafe.Pointer(f), 0))
-		stU32(buf, off+4, ldU32(unsafe.Pointer(f), 4))
+		binary.LittleEndian.PutUint32(dst[off:], *(*uint32)(unsafe.Pointer(f)))
+		binary.LittleEndian.PutUint32(dst[off+4:], (*[2]uint32)(unsafe.Pointer(f))[1])
 		n := int(bits.ReverseBytes16(uint16(f.size)))
 		copy(dst[off+8:off+8+n], unsafe.Slice((*byte)(f.data), n))
 		off += 8 + n + (-(n & 3) & 3)

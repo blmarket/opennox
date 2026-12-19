@@ -75,6 +75,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
@@ -899,7 +900,7 @@ func sub_510640_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int, a4 *C.float
 		C.nox_xxx_playerSubGold_4FA5D0(v4, C.uint(v8))
 		C.sub_4D8870(C.int(v20.Player.PlayerInd), v4)
 		v18++
-		result = unsafe.Pointer(uintptr(v18))
+		result = unsafe.Pointer(uintptr(v18)) //pointeraudit:ignore The native result carries the number of completed purchases.
 		if v18 >= limit {
 			return (*C.float)(result)
 		}

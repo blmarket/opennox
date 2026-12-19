@@ -8,6 +8,7 @@ package legacy
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -110,19 +111,19 @@ func sub_4C2FD0(a1 C.int) C.int {
 		Cell [2]C.int
 	})(p).Cell[0]
 	for i := 0; ; {
-		size := ldU8(p, 20)
-		stU32(p, 12, memmap.Uint32(0x587000, uintptr(184456+8*i)))
-		stU32(p, 16, memmap.Uint32(0x587000, uintptr(184460+8*i)))
+		size := (*[21]uint8)(p)[20]
+		(*[5]uint32)(p)[3] = memmap.Uint32(0x587000, uintptr(184456+8*i))
+		(*[5]uint32)(p)[4] = memmap.Uint32(0x587000, uintptr(184460+8*i))
 		if sub_4C30C0(cell, C.int(size)) != 0 {
 			break
 		}
-		res := ldU8(p, 20)
+		res := (*[21]uint8)(p)[20]
 		i += int(res)
 		if i >= 4 {
 			return C.int(res)
 		}
 	}
-	return sub_4C3030(cell, C.int(ldU8(p, 20)), a1)
+	return sub_4C3030(cell, C.int((*[21]uint8)(p)[20]), a1)
 }
 
 //export sub_4705F0
@@ -178,14 +179,14 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	n := uint8(C.nox_wcslen(a1))
 	size := 2*int(n) + 18
 	buf := C.calloc(1, C.size_t(size))
-	stU16(buf, 0, 196)
-	stU32(buf, 2, uint32(ldU8(p, 57)))
-	stU32(buf, 6, ldU32(p, 60))
-	stU32(buf, 10, ldU32(p, 52))
-	stU8(buf, 14, uint8(bool2int(bool(nox_common_gameFlags_check_40A5C0(512)))))
-	stU8(buf, 15, n)
-	stU8(buf, 16, ldU8(p, 56))
-	stU8(buf, 17, ldU8(p, 68))
+	*(*uint16)(buf) = 196
+	binary.LittleEndian.PutUint32((*[6]byte)(buf)[2:], uint32(uint8(asTeamP(p).IDVal)))
+	binary.LittleEndian.PutUint32((*[10]byte)(buf)[6:], (*[16]uint32)(p)[15])
+	binary.LittleEndian.PutUint32((*[14]byte)(buf)[10:], uint32(asTeamP(p).Lessons))
+	(*[18]uint8)(buf)[14] = uint8(bool2int(bool(nox_common_gameFlags_check_40A5C0(512))))
+	(*[18]uint8)(buf)[15] = n
+	(*[18]uint8)(buf)[16] = (*[57]uint8)(p)[56]
+	(*[18]uint8)(buf)[17] = (*[69]uint8)(p)[68]
 	copy(unsafe.Slice((*byte)(buf), size)[18:], unsafe.Slice((*byte)(p), 2*int(n)))
 	nox_xxx_netSendPacket1_4E5390(a2, C.int(uintptr(buf)), C.int(size), 0, 1)
 	C.free(buf)

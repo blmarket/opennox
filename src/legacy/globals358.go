@@ -141,7 +141,7 @@ func sub_522D30(theme C.int) *C.float {
 				sub_522C80(&from.field_0)
 				sub_522C80(&to.field_0)
 				sub_51D3F0(&from, &to)
-				if ldU32(intPtr(theme), 60) == 0 {
+				if (*[16]uint32)(intPtr(theme))[15] == 0 {
 					sub_51D3F0(&to, &from)
 				}
 			}
@@ -152,7 +152,7 @@ func sub_522D30(theme C.int) *C.float {
 
 //export nox_xxx_mapGenTryNextRoom_522F40
 func nox_xxx_mapGenTryNextRoom_522F40(theme *C.uint32_t) *C.uchar {
-	if ldU32(unsafe.Pointer(theme), 60) != 0 {
+	if (*[16]uint32)(unsafe.Pointer(theme))[15] != 0 {
 		return (*C.uchar)(unsafe.Pointer(theme))
 	}
 	for r := nox_xxx_mapGenGetTopRoom_521710(); r != nil; r = r.next {

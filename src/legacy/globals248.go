@@ -46,14 +46,14 @@ func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
 	ud := (*server.MonsterUpdateData)(AsObjectP(p).UpdateData)
 	v1 := monsterAIStackAt(ud, int(ud.AIStackInd))
 	if nox_xxx_monsterTestBlockShield_533E70((*nox_object_t)(p)) != 0 {
-		stU32(v1, 4, gameFrame()+(gameFPS()>>1))
+		(*[2]uint32)(v1)[1] = gameFrame() + (gameFPS() >> 1)
 	}
-	v2 := ldU32(v1, 4)
+	v2 := (*[2]uint32)(v1)[1]
 	if gameFrame() <= v2 {
 		return C.char(v2)
 	}
 	nox_xxx_monsterPopAction_50A160((*nox_object_t)(p))
-	res := ldU8(p, 12)
+	res := uint8(AsObjectP(p).ObjSubClass)
 	if res&0x10 == 0 {
 		res = uint8(uintptr(pushAction(p, 22, "nox_xxx_monsterShieldBlockStart_532070")))
 	}
@@ -144,7 +144,7 @@ func sub_526950() *C.char {
 		}
 		v7++
 		if v7 >= int32(C.dword_5d4594_2487676) {
-			return (*C.char)(unsafe.Pointer(uintptr(v7)))
+			return (*C.char)(unsafe.Pointer(uintptr(v7))) //pointeraudit:ignore The C return type carries the prefab count.
 		}
 	}
 }

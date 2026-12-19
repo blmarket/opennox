@@ -20,13 +20,13 @@ func nox_xxx_itemCheckReadinessEffect_4E0960(a1 C.int) C.int {
 	// third and fourth ones of the data (at 692) of the item a1 (of the class 0x13001000), or 0.
 	p := intPtr(a1)
 	// (The C code reads the data before the check of the item.)
-	v1 := ldPtr(p, 692)
-	if p == nil || ldU32(p, 8)&0x13001000 == 0 {
+	v1 := AsObjectP(p).InitData
+	if p == nil || uint32(AsObjectP(p).ObjClass)&0x13001000 == 0 {
 		return 0
 	}
 	for v2 := 2; v2 < 4; v2++ {
-		if m := ldPtr(v1, 4*v2); m != nil && ldPtr(m, 40) == unsafe.Pointer(C.nullsub_22) {
-			return C.int(ldU32(m, 48))
+		if m := (*[4]unsafe.Pointer)(v1)[v2]; m != nil && (*[11]unsafe.Pointer)(m)[10] == unsafe.Pointer(C.nullsub_22) {
+			return C.int((*[13]uint32)(m)[12])
 		}
 	}
 	return 0
@@ -43,7 +43,7 @@ func nox_xxx_mapGenFinishSpellbook_527DB0(a1 C.int, a2 C.char) C.int {
 	if nox_objectTypeGetXfer(nox_xxx_getUnitName_4E39D0((*nox_object_t)(p))) != unsafe.Pointer(C.nox_xxx_XFerSpellReward_4F5F30) {
 		return 0
 	}
-	*(*C.char)(ldPtr(p, 736)) = a2
+	*(*C.char)(AsObjectP(p).UseData.Ptr) = a2
 	return 1
 }
 
@@ -58,6 +58,6 @@ func sub_527D50(a1 C.int, a2 *C.char) C.int {
 	if nox_objectTypeGetXfer(nox_xxx_getUnitName_4E39D0((*nox_object_t)(p))) != unsafe.Pointer(C.nox_xxx_XFerExit_4F4B90) {
 		return 0
 	}
-	C.strncpy((*C.char)(ldPtr(p, 700)), a2, 0x50)
+	C.strncpy((*C.char)(AsObjectP(p).CollideData), a2, 0x50)
 	return 1
 }

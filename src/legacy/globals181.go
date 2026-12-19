@@ -76,18 +76,18 @@ func sub_4F2700(a1 C.int) C.int {
 	// of the byte of its data (at 207108, of the flag 1), of the guide of the name of its data (at
 	// 207796, of the flag 2), or of an ability of the byte of its data from 1 to 5 (of the flag 4).
 	p := intPtr(a1)
-	v1 := ldU32(p, 12)
+	v1 := uint32(AsObjectP(p).ObjSubClass)
 	if v1&1 != 0 {
-		return itemTableHas(207108, func() uint32 { return uint32(ldU8(ldPtr(p, 736), 0)) })
+		return itemTableHas(207108, func() uint32 { return uint32(*(*uint8)(AsObjectP(p).UseData.Ptr)) })
 	}
 	if v1&2 != 0 {
-		v5 := uint32(nox_xxx_guide_427010((*C.char)(ldPtr(p, 736))))
+		v5 := uint32(nox_xxx_guide_427010((*C.char)(AsObjectP(p).UseData.Ptr)))
 		return itemTableHas(207796, func() uint32 { return v5 })
 	}
 	if v1&4 == 0 {
 		return 0
 	}
-	if v8 := ldU8(ldPtr(p, 736), 0); v8 == 0 || v8 >= 6 {
+	if v8 := *(*uint8)(AsObjectP(p).UseData.Ptr); v8 == 0 || v8 >= 6 {
 		return 0
 	}
 	return 1

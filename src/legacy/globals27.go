@@ -27,8 +27,8 @@ func firstVote() *C.nox_vote_t {
 
 // voterInfo is the player info of the unit, and its bit of the votes.
 func voterInfo(unit unsafe.Pointer) (unsafe.Pointer, uint32) {
-	pi := ldPtr(ldPtr(unit, 748), 276)
-	return pi, 1 << (uint32(ldU8(pi, 2064)) & 31)
+	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unit).UpdateData).Player)
+	return pi, 1 << (uint32(AsPlayerP(pi).PlayerInd) & 31)
 }
 
 //export nox_xxx_netSendVote_506840
@@ -66,7 +66,7 @@ func sub_5067B0(a1 *C.nox_vote_t) {
 //export sub_506A20
 func sub_506A20(a1, a2 C.int) *C.nox_vote_t {
 	// A new vote of the kind a1, by the player unit a2.
-	if a2 == 0 || ldU8(intPtr(a2), 8)&4 == 0 {
+	if a2 == 0 || (*[9]uint8)(intPtr(a2))[8]&4 == 0 {
 		return nil
 	}
 	first := C.dword_5d4594_1599656 == 0
@@ -105,7 +105,7 @@ func unvote(v *C.nox_vote_t, bit uint32) {
 //export sub_506740
 func sub_506740(a1 *C.nox_object_t) C.int {
 	// Removes the votes of the player unit (with the votes of none, by then).
-	if a1 == nil || ldU8(unsafe.Pointer(a1), 8)&4 == 0 {
+	if a1 == nil || (*[9]uint8)(unsafe.Pointer(a1))[8]&4 == 0 {
 		return C.int(uintptr(unsafe.Pointer(a1)))
 	}
 	_, bit := voterInfo(unsafe.Pointer(a1))
@@ -126,7 +126,7 @@ func sub_506740(a1 *C.nox_object_t) C.int {
 //export sub_506DE0
 func sub_506DE0(a1 C.int) {
 	// Removes the vote of the player unit of the first vote of the kind 2.
-	if a1 == 0 || ldU8(intPtr(a1), 8)&4 == 0 {
+	if a1 == 0 || (*[9]uint8)(intPtr(a1))[8]&4 == 0 {
 		return
 	}
 	_, bit := voterInfo(intPtr(a1))
@@ -176,7 +176,7 @@ func sub_506B00(a1, a2 C.int) *C.uint32_t {
 		return (*C.uint32_t)(res)
 	}
 	pi, bit := voterInfo(intPtr(a2))
-	if ldU32(pi, 4792) == 0 {
+	if AsPlayerP(pi).Field4792 == 0 {
 		return (*C.uint32_t)(pi)
 	}
 	return (*C.uint32_t)(addVote(a1, a2, 0, bit))
@@ -185,7 +185,7 @@ func sub_506B00(a1, a2 C.int) *C.uint32_t {
 // namedPlayer is the first player of the name (of 1 at 2092), or nil.
 func namedPlayer(name *C.wchar2_t) unsafe.Pointer {
 	for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-		if ldU32(unsafe.Pointer(p), 2092) == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
+		if (*[524]uint32)(unsafe.Pointer(p))[523] == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
 			return unsafe.Pointer(p)
 		}
 	}
@@ -194,14 +194,14 @@ func namedPlayer(name *C.wchar2_t) unsafe.Pointer {
 
 // unvotePlayer removes the vote of the player unit a1 of the kind for the player of the name a2.
 func unvotePlayer(kind uint32, a1 C.int, a2 *C.wchar2_t) {
-	if a1 == 0 || a2 == nil || ldU8(intPtr(a1), 8)&4 == 0 {
+	if a1 == 0 || a2 == nil || (*[9]uint8)(intPtr(a1))[8]&4 == 0 {
 		return
 	}
 	p := namedPlayer(a2)
-	if p == nil || ldU8(p, 2064) == 31 {
+	if p == nil || AsPlayerP(p).PlayerInd == 31 {
 		return
 	}
-	target := ldU32(p, 2056)
+	target := uint32(uintptr(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))
 	if target == 0 {
 		return
 	}
@@ -242,22 +242,22 @@ func sub_506B80(a1, a2 C.int, a3 *C.wchar2_t) *C.uint32_t {
 		return nil
 	}
 	pi, bit := voterInfo(intPtr(a2))
-	if ldU32(pi, 4792) == 0 {
+	if AsPlayerP(pi).Field4792 == 0 {
 		return (*C.uint32_t)(pi)
 	}
 	p := namedPlayer(a3)
 	if p == nil {
 		return nil
 	}
-	if ldU8(p, 2064) == 31 {
+	if AsPlayerP(p).PlayerInd == 31 {
 		// (Of the comparison of the names.)
 		return nil
 	}
-	res := ldU32(p, 4792)
+	res := AsPlayerP(p).Field4792
 	if res == 0 {
 		return nil
 	}
-	target := ldU32(p, 2056)
+	target := uint32(uintptr(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))
 	if target == 0 || uint32(a2) == target {
 		return (*C.uint32_t)(intPtr(C.int(res)))
 	}

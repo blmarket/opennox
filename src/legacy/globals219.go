@@ -24,7 +24,7 @@ import (
 func sub_418A10() *C.char {
 	// The first team of no word at 60, or a new team (of a free id) if there is none.
 	t := nox_server_teamFirst_418B10()
-	for t != nil && ldU32(unsafe.Pointer(t), 60) != 0 {
+	for t != nil && (*[16]uint32)(unsafe.Pointer(t))[15] != 0 {
 		t = nox_server_teamNext_418B60(t)
 	}
 	if t == nil {
@@ -41,7 +41,7 @@ func sub_46FAE0() {
 	win := *memmap.PtrPtr(0x5D4594, uintptr(1090060+4*memmap.Uint32(0x5D4594, 1088996)))
 	var x, y C.uint
 	nox_client_wndGetPosition_46AA60((*C.nox_window)(win), &x, &y)
-	h := int32(int16(ldU16(ldPtr(win, 32), 2)))
+	h := int32(int16((*[2]uint16)(AsWindowP(win).WidgetData)[1]))
 	y += C.uint(uint32(C.dword_587000_145672)*uint32(h) + uint32(h/2))
 	nox_client_drawSetColor_434460(int(C.nox_color_yellow_2589772))
 	nox_xxx_drawPointMB_499B70(int(int32(x+1)), int(int32(y)), 3)
@@ -61,7 +61,7 @@ func sub_4BDF70(a1 *C.int) C.int {
 func nox_xxx_tileCallDrawEdges_481BF0(a1, a2 C.int) {
 	// Calls the function of the draws of the edges (at func_587000_154944, read for each call) of
 	// a1 and each edge of the list from a2 (of their nexts at 16, read after each call).
-	for i := a2; i != 0; i = C.int(ldU32(intPtr(i), 16)) {
+	for i := a2; i != 0; i = C.int((*[5]uint32)(intPtr(i))[4]) {
 		ccall.CallIntInt2(unsafe.Pointer(C.func_587000_154944), int(a1), int(i))
 	}
 }

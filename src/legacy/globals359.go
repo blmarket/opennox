@@ -9,6 +9,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -185,9 +187,9 @@ func nox_xxx_mapGenMoveObject_527A10(raw *C.float, pos *C.float2) *C.float {
 	}
 	p := unsafe.Pointer(raw)
 	obj := (*nox_object_t)(p)
-	stU32(p, 40, uint32(C.dword_5d4594_3835392))
+	AsObjectP(p).Extent = uint32(C.dword_5d4594_3835392)
 	C.dword_5d4594_3835392++
-	stU32(p, 16, ldU32(p, 16)|0x1000000)
+	AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) | 0x1000000)
 	if nox_objectTypeGetXfer(nox_xxx_getUnitName_4E39D0(obj)) == unsafe.Pointer(C.nox_xxx_XFerDoor_4F4CB0) {
 		pt.field_0 = C.float(23 * int(float64(pt.field_0)*0.043478262+0.5))
 		pt.field_4 = C.float(23 * int(float64(pt.field_4)*0.043478262+0.5))
@@ -209,7 +211,7 @@ func nox_xxx_mapGenMakeMonsterInRoom_522810(r *C.nox_mapgen_room_t, name *C.char
 	obj := nox_xxx_mapGenPlaceObj_5279B0(&pt)
 	id := C.int(uintptr(unsafe.Pointer(obj)))
 	// The legacy test converts the third float to a byte before masking.
-	if obj != nil && byte(ldF32(unsafe.Pointer(obj), 8))&2 != 0 {
+	if obj != nil && byte((*[3]float32)(unsafe.Pointer(obj))[2])&2 != 0 {
 		dir := C.float2{field_0: cx - pt.field_0, field_4: cy - pt.field_4}
 		nox_xxx_mapGenOrientObj_527C60(id, nox_xxx_math_509EA0(nox_xxx_math_509ED0(&dir)))
 	}

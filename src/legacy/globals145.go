@@ -55,10 +55,10 @@ func sub_5365B0(a1 *C.char, a2 C.int) C.int {
 	// Parses the sounds (at 36 and 40) of the words of a1.
 	p := intPtr(a2)
 	if v := C.strtok(a1, space); v != nil {
-		stU32(p, 36, uint32(nox_xxx_utilFindSound_40AF50(v)))
+		(*[11]uint32)(p)[9] = uint32(nox_xxx_utilFindSound_40AF50(v))
 	}
 	if v := C.strtok(nil, space); v != nil {
-		stU32(p, 40, uint32(nox_xxx_utilFindSound_40AF50(v)))
+		(*[11]uint32)(p)[10] = uint32(nox_xxx_utilFindSound_40AF50(v))
 	}
 	return 1
 }
@@ -70,7 +70,7 @@ func nox_xxx_collideDamageLoad_536E10(a1 *C.char, a2 C.int) C.int {
 	p := intPtr(a2)
 	*(*uint8)(p) = uint8(C.atoi(C.strtok(a1, space)))
 	v := nox_xxx_parseDamageTypeByName_4E0A00(C.strtok(nil, space))
-	stU32(p, 4, uint32(v))
+	(*[2]uint32)(p)[1] = uint32(v)
 	return C.int(bool2int(v != 18))
 }
 
@@ -86,6 +86,6 @@ func sub_536E80(a1 *C.char, a2 *C.int) C.int {
 	// Parses the numbers (both of the first word, as the C code) of a1.
 	p := unsafe.Pointer(a2)
 	*a2 = C.atoi(C.strtok(a1, space))
-	stU32(p, 4, uint32(C.atoi(C.strtok(a1, space))))
+	(*[2]uint32)(p)[1] = uint32(C.atoi(C.strtok(a1, space)))
 	return 1
 }

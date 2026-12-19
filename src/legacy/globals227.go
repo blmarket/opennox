@@ -72,7 +72,7 @@ func sub_48D000_initGuiKick() C.int {
 	C.dword_5d4594_1197316 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(v0, 4320))))
 	C.dword_5d4594_1197320 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1197312), 4321))))
 	win := unsafe.Pointer(winAt(C.dword_5d4594_1197312))
-	nox_window_setPos_46A9B0(winAt(C.dword_5d4594_1197312), int((C.nox_win_width-C.int(ldU32(win, 8)))/2), int(int32(ldU32(win, 20))))
+	nox_window_setPos_46A9B0(winAt(C.dword_5d4594_1197312), int((C.nox_win_width-C.int(uint32(AsWindowP(win).SizeVal.X)))/2), int(int32(uint32(AsWindowP(win).Off.Y))))
 	nox_window_set_hidden(winAt(C.dword_5d4594_1197312), 1)
 	C.dword_5d4594_1197324 = 0
 	C.dword_5d4594_1197328 = 0

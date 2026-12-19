@@ -20,7 +20,7 @@ import (
 
 //export nox_xxx_orderUnitLocal_500C70
 func nox_xxx_orderUnitLocal_500C70(owner, orderType C.int) C.int {
-	stU32(unsafe.Pointer(nox_common_playerInfoFromNum_417090(int(owner))), 3648, uint32(orderType))
+	(*[913]uint32)(unsafe.Pointer(nox_common_playerInfoFromNum_417090(int(owner))))[912] = uint32(orderType)
 	return nox_xxx_netCreatureCmd_4D7EE0(owner, C.char(orderType))
 }
 
@@ -28,17 +28,17 @@ func nox_xxx_orderUnitLocal_500C70(owner, orderType C.int) C.int {
 func sub_4F7DB0(a1 C.int, a2 C.char) {
 	// Takes the stamina a2 of the player unit, and reports it.
 	p := intPtr(a1)
-	if ldU8(p, 8)&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return
 	}
-	ud := ldPtr(p, 748)
-	stU8(ud, 91, ldU8(ud, 91)-uint8(a2))
+	ud := AsObjectP(p).UpdateData
+	(*[92]uint8)(ud)[91] = (*[92]uint8)(ud)[91] - uint8(a2)
 	nox_xxx_netReportStamina_4D8800(unitPlayer(p), a1)
 }
 
 //export sub_500CA0
 func sub_500CA0(a1, a2 C.int) C.int {
-	if a2 == 0 || ldU8(intPtr(a2), 8)&4 == 0 {
+	if a2 == 0 || (*[9]uint8)(intPtr(a2))[8]&4 == 0 {
 		return 0
 	}
 	return C.int(memmap.Uint32(0x587000, uintptr(217668+4*a1)))
@@ -66,7 +66,7 @@ func nox_xxx_servSendShopItems_50F280(a1 C.int, a2 *C.nox_trade_session_t) C.int
 
 // typeIn is whether the type (at 4) of the object a1 is one of the ids (at the offs of 0x5D4594).
 func typeIn(a1 C.int, offs ...uintptr) C.int {
-	typ := uint32(ldU16(intPtr(a1), 4))
+	typ := uint32((*[3]uint16)(intPtr(a1))[2])
 	for _, off := range offs {
 		if typ == memmap.Uint32(0x5D4594, off) {
 			return 1

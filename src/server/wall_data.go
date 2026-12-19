@@ -22,7 +22,10 @@ type DoorUpdateData struct {
 	InitialAngle uint32
 	Angle        uint32
 	GridX, GridY int32
-	_            [16]byte
+	_            [4]byte
+	Field28      uint32
+	Velocity     float32
+	Next         *DoorUpdateData
 	Direction    uint16
 	_            [6]byte
 	Field48      byte

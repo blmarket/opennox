@@ -48,7 +48,7 @@ func sub_40A970() {
 	v4 := float32(nox_xxx_gamedataGetFloat_419D40(internCStr("SuddenDeathLifeTime")))
 	*memmap.PtrUint32(0x5D4594, 1392) = uint32(nox_float2int(C.float(v4)))
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
-		if ldU32(unsafe.Pointer(i), 3680)&0x100 != 0 {
+		if AsPlayerP(unsafe.Pointer(i)).Field3680&0x100 != 0 {
 			nox_xxx_playerUnsetStatus_417530(i, 256)
 		}
 	}
@@ -77,16 +77,16 @@ func nox_xxx_tileNFromPoint_411160(a1 *C.float2) C.int {
 	if v4 <= v5 {
 		if 46-v4 <= v5 {
 			cell := unsafe.Pointer(&unsafe.Slice(rows[i], 128)[j])
-			result = C.int(int32(ldU32(cell, 24)))
-			if f10 := (*C.int)(ldPtr(cell, 40)); f10 != nil {
+			result = C.int(int32((*[7]uint32)(cell)[6]))
+			if f10 := (*C.int)((*[11]unsafe.Pointer)(cell)[10]); f10 != nil {
 				v16[0] = C.int(v4)
 				v16[1] = C.int(v5 - 23)
 				result = sub_411350(f10, &v16[0], result)
 			}
 		} else {
 			cell := unsafe.Pointer(&unsafe.Slice(rows[i-1], 128)[j])
-			result = C.int(int32(ldU32(cell, 4)))
-			if f5 := (*C.int)(ldPtr(cell, 20)); f5 != nil {
+			result = C.int(int32((*[7]uint32)(cell)[1]))
+			if f5 := (*C.int)((*[11]unsafe.Pointer)(cell)[5]); f5 != nil {
 				v16[1] = C.int(v5)
 				v16[0] = C.int(v4 + 23)
 				result = sub_411350(f5, &v16[0], result)
@@ -94,16 +94,16 @@ func nox_xxx_tileNFromPoint_411160(a1 *C.float2) C.int {
 		}
 	} else if 46-v4 <= v5 {
 		cell := unsafe.Pointer(&unsafe.Slice(rows[i], 128)[j])
-		result = C.int(int32(ldU32(cell, 4)))
-		if f5 := (*C.int)(ldPtr(cell, 20)); f5 != nil {
+		result = C.int(int32((*[7]uint32)(cell)[1]))
+		if f5 := (*C.int)((*[11]unsafe.Pointer)(cell)[5]); f5 != nil {
 			v16[1] = C.int(v5)
 			v16[0] = C.int(v4 - 23)
 			result = sub_411350(f5, &v16[0], result)
 		}
 	} else {
 		cell := unsafe.Pointer(&unsafe.Slice(rows[i], 128)[j-1])
-		result = C.int(int32(ldU32(cell, 24)))
-		if f10 := (*C.int)(ldPtr(cell, 40)); f10 != nil {
+		result = C.int(int32((*[7]uint32)(cell)[6]))
+		if f10 := (*C.int)((*[11]unsafe.Pointer)(cell)[10]); f10 != nil {
 			v16[0] = C.int(v4)
 			v16[1] = C.int(v5 + 23)
 			result = sub_411350(f10, &v16[0], result)
@@ -163,8 +163,8 @@ func nox_xxx_initSinCosTables_414C90() C.char {
 //export sub_415BD0
 func sub_415BD0(a1 C.int) C.double {
 	p := intPtr(a1)
-	if ldU32(p, 8)&0x2000000 != 0 {
-		if v1 := nox_xxx_equipClothFindDefByTT_413270(int32(ldU16(p, 4))); v1 != nil {
+	if (*[3]uint32)(p)[2]&0x2000000 != 0 {
+		if v1 := nox_xxx_equipClothFindDefByTT_413270(int32((*[3]uint16)(p)[2])); v1 != nil {
 			return C.double((*server.Modifier)(v1).DamageCoeffOrArmor64)
 		}
 	}
@@ -174,17 +174,17 @@ func sub_415BD0(a1 C.int) C.double {
 //export nox_xxx_itemApplyDefendEffect_415C00
 func nox_xxx_itemApplyDefendEffect_415C00(a1 C.int) C.double {
 	p := intPtr(a1)
-	if ldU32(p, 8)&0x2000000 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x2000000 == 0 {
 		return 0.0
 	}
-	v1 := ldPtr(p, 692)
-	v2 := nox_xxx_equipClothFindDefByTT_413270(int32(ldU16(p, 4)))
+	v1 := AsObjectP(p).InitData
+	v2 := nox_xxx_equipClothFindDefByTT_413270(int32(AsObjectP(p).TypeInd))
 	if v2 == nil {
 		return 0.0
 	}
 	v6 := C.float((*server.Modifier)(v2).DamageCoeffOrArmor64)
-	if v4 := ldPtr(v1, 0); v4 != nil {
-		if v5 := ldPtr(v4, 76); v5 != nil {
+	if v4 := *(*unsafe.Pointer)(v1); v4 != nil {
+		if v5 := (*[20]unsafe.Pointer)(v4)[19]; v5 != nil {
 			v6 = C.callModDefend262(v5, C.int(uintptr(v4)), a1, 0, a1, 0, v6)
 		}
 	}
@@ -206,8 +206,8 @@ func nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4 C.int, a5 C.float) {
 		v10 = math.Float32frombits((*server.MonsterUpdateData)(obj1.UpdateData).Field518)
 	}
 	v8 := C.int(int32(math.Float32bits(float32(a5))))
-	for v7 := ldPtr(p1, 504); v7 != nil; v7 = ldPtr(v7, 496) {
-		if ldU32(v7, 8)&0x2000000 != 0 && ldU32(v7, 16)&0x100 != 0 {
+	for v7 := unsafe.Pointer(AsObjectP(p1).InvFirstItem); v7 != nil; v7 = unsafe.Pointer(AsObjectP(v7).InvNextItem) {
+		if uint32(AsObjectP(v7).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(v7).ObjFlags)&0x100 != 0 {
 			it := C.int(uintptr(v7))
 			v11 := float32(float64(nox_xxx_itemApplyDefendEffect_415C00(it)) / float64(v10) * float64(a4))
 			nox_xxx_equipDamage_4E16D0(it, a1, a2, a3, C.float(v11), v8)
@@ -218,11 +218,11 @@ func nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4 C.int, a5 C.float) {
 //export sub_4E2220
 func sub_4E2220(a1 C.int) C.double {
 	v5 := float32(1.0)
-	for v1 := ldPtr(intPtr(a1), 504); v1 != nil; v1 = ldPtr(v1, 496) {
-		if ldU32(v1, 8)&0x2000000 != 0 && ldU8(v1, 24)&0x10 != 0 && ldU32(v1, 16)&0x100 != 0 {
+	for v1 := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); v1 != nil; v1 = unsafe.Pointer(AsObjectP(v1).InvNextItem) {
+		if uint32(AsObjectP(v1).ObjClass)&0x2000000 != 0 && uint8(AsObjectP(v1).Material)&0x10 != 0 && uint32(AsObjectP(v1).ObjFlags)&0x100 != 0 {
 			if sub_4133D0((*nox_object_t)(v1)) == 0 {
 				var v3 float64
-				if ldU32(v1, 12)&0x2000000 != 0 {
+				if uint32(AsObjectP(v1).ObjSubClass)&0x2000000 != 0 {
 					v3 = float64(memmap.Float32(0x587000, 201108))
 				} else {
 					v3 = float64(sub_415BD0(C.int(uintptr(v1))))
@@ -238,8 +238,8 @@ func sub_4E2220(a1 C.int) C.double {
 func sub_4E2330(a1, a2, a3, a4 C.int, a5 C.float, a6 C.int) C.int {
 	p1 := intPtr(a1)
 	var item unsafe.Pointer
-	for i := ldPtr(p1, 504); i != nil; i = ldPtr(i, 496) {
-		if ldU32(i, 16)&0x100 != 0 && uint32(a4)&ldU32(i, 12) != 0 {
+	for i := unsafe.Pointer(AsObjectP(p1).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
+		if uint32(AsObjectP(i).ObjFlags)&0x100 != 0 && uint32(a4)&uint32(AsObjectP(i).ObjSubClass) != 0 {
 			item = i
 			break
 		}
@@ -252,10 +252,10 @@ func sub_4E2330(a1, a2, a3, a4 C.int, a5 C.float, a6 C.int) C.int {
 	if item == nil {
 		return 0
 	}
-	if ldU32(item, 16)&0x20 == 0 {
+	if uint32(AsObjectP(item).ObjFlags)&0x20 == 0 {
 		return 0
 	}
-	if ldU8(p1, 8)&4 != 0 {
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 		nox_xxx_playerSetState_4FA020((*nox_object_t)(p1), 13)
 	} else {
 		nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))
@@ -327,9 +327,9 @@ func nox_server_testTwoPointsAndDirection_4E6E50(a1 *C.float2, a2 C.int, a3 *C.f
 //export nox_xxx_teleportToMB_4E7190
 func nox_xxx_teleportToMB_4E7190(a1 *C.uint8_t, a2 *C.float) {
 	p1 := unsafe.Pointer(a1)
-	if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p1), 14) == 0 && ldU8(p1, 16)&2 == 0 &&
-		(!nox_common_gameFlags_check_40A5C0(4096) || ldU8(p1, 8)&2 == 0 || ldU8(p1, 12)&8 == 0) &&
-		(nox_common_gameFlags_check_40A5C0(2048) || ldU8(p1, 8)&6 != 0) {
+	if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p1), 14) == 0 && uint8(AsObjectP(p1).ObjFlags)&2 == 0 &&
+		(!nox_common_gameFlags_check_40A5C0(4096) || uint8(AsObjectP(p1).ObjClass)&2 == 0 || uint8(AsObjectP(p1).ObjSubClass)&8 == 0) &&
+		(nox_common_gameFlags_check_40A5C0(2048) || uint8(AsObjectP(p1).ObjClass)&6 != 0) {
 		nox_xxx_unitMove_4E7010((*nox_object_t)(p1), (*C.float2)(unsafe.Pointer(a2)))
 	}
 }
@@ -341,8 +341,8 @@ func nox_xxx_fnFindCloseDoors_4E8340(a1 *C.float, a2 C.int) {
 	if byte(obj1.ObjClass)&0x80 != 0 {
 		v2 := obj1.UpdateData
 		pt := (*ntype.Point32)(intPtr(a2))
-		if ldU32(v2, 16) == uint32(pt.X) && ldU32(v2, 20) == uint32(pt.Y) {
-			stU8(v2, 1, 0)
+		if (*[6]uint32)(v2)[4] == uint32(pt.X) && (*[6]uint32)(v2)[5] == uint32(pt.Y) {
+			(*[2]uint8)(v2)[1] = 0
 			if nox_common_gameFlags_check_40A5C0(4096) {
 				sub_4E8390(C.int(uintptr(p1)))
 			}
@@ -393,9 +393,9 @@ func nox_xxx_collideFist_4EADF0(a1, a2 C.int) {
 	obj1 := AsObjectP(p1)
 	if obj1.ZVal <= 0.0 && a2 != 0 {
 		p2 := intPtr(a2)
-		v3 := C.int(int32(ldU32(obj1.UpdateData, 0)))
+		v3 := C.int(int32(*(*uint32)(obj1.UpdateData)))
 		v2 := C.int(uintptr(unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1)))))
-		C.callObjDamage262(ldPtr(p2, 716), a2, v2, a1, v3, 2)
+		C.callObjDamage262(AsObjectP(p2).Damage, a2, v2, a1, v3, 2)
 	}
 }
 
@@ -405,8 +405,8 @@ func sub_4EB250(a1 C.int) C.int {
 	obj1 := AsObjectP(p1)
 	v2 := obj1.UpdateData
 	C.dword_5d4594_1567928 = 0
-	*memmap.PtrUint32(0x5D4594, 1567932) = ldU32(v2, 12)
-	*memmap.PtrUint32(0x5D4594, 1567840) = ldU32(p1, 508)
+	*memmap.PtrUint32(0x5D4594, 1567932) = (*[4]uint32)(v2)[3]
+	*memmap.PtrUint32(0x5D4594, 1567840) = uint32(uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner)))
 	*memmap.PtrUint32(0x5D4594, 1567924) = uint32(a1)
 	*memmap.PtrUint32(0x5D4594, 1567836) = 1259902592
 	x := obj1.PosVec.X
@@ -419,7 +419,7 @@ func sub_4EB250(a1 C.int) C.int {
 	nox_xxx_getUnitsInRect_517C10(&a1a, C.sub_4EB340, unsafe.Pointer(&obj1.PosVec))
 	result := C.int(C.dword_5d4594_1567928)
 	if result != 0 {
-		stU8(v2, 24, 2)
+		(*[25]uint8)(v2)[24] = 2
 		pt := intPtr(result)
 		v4 := float64(AsObjectP(pt).PosVec.X - x)
 		v5 := float64(AsObjectP(pt).PosVec.Y - y)
@@ -461,32 +461,32 @@ func nox_xxx_unitInitGenerator_4F0590(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
-	switch ldU8(v1, int(nox_xxx_getQuestStage_51A930())+83) {
+	switch (*[88]uint8)(v1)[int(nox_xxx_getQuestStage_51A930())+83] {
 	case 0:
-		stU8(v1, 87, uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesHigh")))))
+		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesHigh"))))
 	case 1:
-		stU8(v1, 87, uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesNormal")))))
+		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesNormal"))))
 	case 2:
-		stU8(v1, 87, uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesLow")))))
+		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesLow"))))
 	case 3:
-		stU8(v1, 87, uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesSingular")))))
+		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesSingular"))))
 	}
 	result := C.int(int32(uint32(obj1.ObjSubClass)))
 	switch {
 	case result&1 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(0)
-		stU16(p1, 124, uint16(result))
+		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
 	case result&2 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(2)
-		stU16(p1, 124, uint16(result))
+		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
 	case result&4 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(8)
-		stU16(p1, 124, uint16(result))
+		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
 	case result&8 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(6)
-		stU16(p1, 124, uint16(result))
+		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
 	}
-	stU16(p1, 126, uint16(obj1.Direction1))
+	AsObjectP(p1).Direction2 = server.Dir16(uint16(obj1.Direction1))
 	return result
 }
 

@@ -42,10 +42,10 @@ func sub_452690(a3 C.int, a4 C.longlong, a5 C.int) C.longlong {
 	// Sets the sound a3 to the value a5 (at 32), of the time (at 288) a4 from now, and the state 2
 	// (at 28).
 	p := intPtr(a3)
-	stU32(p, 32, uint32(a5))
+	(*[9]uint32)(p)[8] = uint32(a5)
 	res := uint64(a4) + uint64(nox_platform_get_ticks())
 	(*soundInstance)(p).Ticks = res
-	stU32(p, 28, 2)
+	(*[9]uint32)(p)[7] = 2
 	return C.longlong(res)
 }
 

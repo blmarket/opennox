@@ -35,13 +35,13 @@ import (
 func setClassAndThingMaterials(cl, ths unsafe.Pointer) unsafe.Pointer {
 	for i := 0; i < 6; i++ {
 		off := 15 + 3*i
-		nox_draw_setMaterial_4340A0(i+1, int(ldU8(cl, off)), int(ldU8(cl, off+1)), int(ldU8(cl, off+2)))
+		nox_draw_setMaterial_4340A0(i+1, int((*[36]uint8)(cl)[off]), int((*[36]uint8)(cl)[off+1]), int((*[36]uint8)(cl)[off+2]))
 	}
 	var last unsafe.Pointer
 	for k := 0; k < 4; k++ {
-		last = ldPtr(ths, 4*k)
+		last = (*[4]unsafe.Pointer)(ths)[k]
 		if last != nil {
-			nox_draw_setMaterial_4340A0(int(int32(ldU32(cl, 36+4*k))), int(ldU8(last, 24)), int(ldU8(last, 25)), int(ldU8(last, 26)))
+			nox_draw_setMaterial_4340A0(int(int32((*[16]uint32)(cl)[9+k])), int((*[27]uint8)(last)[24]), int((*[27]uint8)(last)[25]), int((*[27]uint8)(last)[26]))
 		}
 	}
 	return last
@@ -77,10 +77,10 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.short {
 	if v7 != 0 {
 		dr := intPtr(v7)
 		var cl unsafe.Pointer
-		if ldU32(dr, 112)&0x2000000 != 0 {
-			cl = nox_xxx_equipClothFindDefByTT_413270(int32(ldU32(dr, 108)))
+		if uint32(AsDrawableP(dr).ObjClass)&0x2000000 != 0 {
+			cl = nox_xxx_equipClothFindDefByTT_413270(int32(AsDrawableP(dr).TypeIDVal))
 		} else {
-			cl = nox_xxx_getProjectileClassById_413250(int32(ldU32(dr, 108)))
+			cl = nox_xxx_getProjectileClassById_413250(int32(AsDrawableP(dr).TypeIDVal))
 		}
 		if cl != nil {
 			setClassAndThingMaterials(cl, unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
@@ -89,7 +89,7 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.short {
 		if a7 != 0 {
 			img = memmap.Uint32(0x5D4594, 1319052)
 		} else {
-			img = ldU32(intPtr(a5), 4*int(a6))
+			img = unsafe.Slice((*uint32)(intPtr(a5)), int(a6)+1)[a6]
 		}
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(img))), int(a3), int(a4))
 	}
@@ -103,12 +103,12 @@ func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 		return 1
 	}
 	dr := intPtr(C.int(C.dword_5d4594_1063116))
-	if fl := ldU32(dr, 112); fl&0x13001000 != 0 {
+	if fl := uint32(AsDrawableP(dr).ObjClass); fl&0x13001000 != 0 {
 		var cl unsafe.Pointer
 		if fl&0x11001000 != 0 {
-			cl = nox_xxx_getProjectileClassById_413250(int32(ldU32(dr, 108)))
+			cl = nox_xxx_getProjectileClassById_413250(int32(AsDrawableP(dr).TypeIDVal))
 		} else {
-			cl = nox_xxx_equipClothFindDefByTT_413270(int32(ldU32(dr, 108)))
+			cl = nox_xxx_equipClothFindDefByTT_413270(int32(AsDrawableP(dr).TypeIDVal))
 		}
 		if cl != nil {
 			setClassAndThingMaterials(cl, unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
@@ -116,7 +116,7 @@ func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 	}
 	x, y := winPos(unsafe.Pointer(a1))
 	d := unsafe.Pointer(a2)
-	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(ldPtr(d, 24)), int(x+int32(ldU32(d, 60))), int(y+int32(ldU32(d, 64))))
+	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)((*[7]unsafe.Pointer)(d)[6]), int(x+int32((*[17]uint32)(d)[15])), int(y+int32((*[17]uint32)(d)[16])))
 	return 1
 }
 
@@ -126,30 +126,30 @@ func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 	x, y := winPos(unsafe.Pointer(a1))
 	gridColor := func(w C.uint32_t) int {
 		p := intPtr(C.int(w))
-		off := 1307796 + 3*(uintptr(ldU16(p, 34))+32*uintptr(ldU16(p, 32)))
+		off := 1307796 + 3*(uintptr((*[18]uint16)(p)[17])+32*uintptr((*[18]uint16)(p)[16]))
 		return int(int32(nox_color_rgb_4344A0(int(memmap.Uint8(0x5D4594, off)), int(memmap.Uint8(0x5D4594, off+1)), int(memmap.Uint8(0x5D4594, off+2)))))
 	}
 	v4 := gridColor(C.dword_5d4594_1308096)
 	nox_draw_setMaterial_4341D0(6, v4)
 	nox_draw_setMaterial_4341D0(1, gridColor(C.dword_5d4594_1308100))
-	if ldU8(intPtr(C.int(C.dword_5d4594_1308144)), 4)&8 != 0 {
+	if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1308144)))[4]&8 != 0 {
 		nox_draw_setMaterial_4341D0(2, gridColor(C.dword_5d4594_1308108))
 	} else {
 		nox_draw_setMaterial_4341D0(2, v4)
 	}
 	nox_draw_setMaterial_4341D0(3, v4)
-	if ldU8(intPtr(C.int(C.dword_5d4594_1308148)), 4)&8 != 0 {
+	if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1308148)))[4]&8 != 0 {
 		nox_draw_setMaterial_4341D0(4, gridColor(C.dword_5d4594_1308112))
 	} else {
 		nox_draw_setMaterial_4341D0(4, v4)
 	}
-	if ldU8(intPtr(C.int(C.dword_5d4594_1308140)), 4)&8 != 0 {
+	if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1308140)))[4]&8 != 0 {
 		nox_draw_setMaterial_4341D0(5, gridColor(C.dword_5d4594_1308104))
 	} else {
 		nox_draw_setMaterial_4341D0(5, v4)
 	}
-	cls := uintptr(ldU8(intPtr(C.int(C.dword_5d4594_1307784)), 67))
-	if ldU8(intPtr(C.int(C.dword_5d4594_1308136)), 4)&8 != 0 {
+	cls := uintptr((*[68]uint8)(intPtr(C.int(C.dword_5d4594_1307784)))[67])
+	if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1308136)))[4]&8 != 0 {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 16+4*cls)), int(x), int(y))
 	} else {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 24+4*cls)), int(x), int(y))
@@ -157,7 +157,7 @@ func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 	setClothBase := func(cl unsafe.Pointer) {
 		for i := 0; i < 6; i++ {
 			off := 15 + 3*i
-			nox_draw_setMaterial_4340A0(i+1, int(ldU8(cl, off)), int(ldU8(cl, off+1)), int(ldU8(cl, off+2)))
+			nox_draw_setMaterial_4340A0(i+1, int((*[36]uint8)(cl)[off]), int((*[36]uint8)(cl)[off+1]), int((*[36]uint8)(cl)[off+2]))
 		}
 	}
 	for _, k := range []uintptr{0, 2, 10} {
@@ -165,17 +165,17 @@ func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 		case 0:
 			cl := C.dword_5d4594_1308164
 			setClothBase(cl)
-			nox_draw_setMaterial_4341D0(int(int32(ldU32(cl, 40))), gridColor(C.dword_5d4594_1308128))
-			nox_draw_setMaterial_4341D0(int(int32(ldU32(cl, 36))), gridColor(C.dword_5d4594_1308132))
+			nox_draw_setMaterial_4341D0(int(int32((*[12]uint32)(cl)[10])), gridColor(C.dword_5d4594_1308128))
+			nox_draw_setMaterial_4341D0(int(int32((*[12]uint32)(cl)[9])), gridColor(C.dword_5d4594_1308132))
 		case 2:
 			cl := C.dword_5d4594_1308156
 			setClothBase(cl)
-			nox_draw_setMaterial_4341D0(int(int32(ldU32(cl, 40))), gridColor(C.dword_5d4594_1308116))
+			nox_draw_setMaterial_4341D0(int(int32((*[12]uint32)(cl)[10])), gridColor(C.dword_5d4594_1308116))
 		case 10:
 			cl := C.dword_5d4594_1308160
 			setClothBase(cl)
-			nox_draw_setMaterial_4341D0(int(int32(ldU32(cl, 40))), gridColor(C.dword_5d4594_1308120))
-			nox_draw_setMaterial_4341D0(int(int32(ldU32(cl, 44))), gridColor(C.dword_5d4594_1308124))
+			nox_draw_setMaterial_4341D0(int(int32((*[12]uint32)(cl)[10])), gridColor(C.dword_5d4594_1308120))
+			nox_draw_setMaterial_4341D0(int(int32((*[12]uint32)(cl)[11])), gridColor(C.dword_5d4594_1308124))
 		}
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 32+104*cls+4*k)), int(x), int(y))
 	}

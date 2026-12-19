@@ -19,7 +19,7 @@ import (
 func sub_4F7CE0(a1, a2 C.int) C.int {
 	// Whether the object a1 is of the flag 0x1000000, and of the team a2 (of none, or of a1 of no
 	// team).
-	if ldU32(intPtr(a1), 16)&0x1000000 == 0 {
+	if (*[5]uint32)(intPtr(a1))[4]&0x1000000 == 0 {
 		return 0
 	}
 	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(a1+48) == 0 ||
@@ -35,21 +35,21 @@ func sub_41FA50(a1 *C.char) {
 
 //export nox_xxx_updateOneSecondDie_53CB60
 func nox_xxx_updateOneSecondDie_53CB60(a1 C.int) {
-	if gameFrame()-ldU32(intPtr(a1), 128) >= gameFPS() {
+	if gameFrame()-AsObjectP(intPtr(a1)).Field32 >= gameFPS() {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
 	}
 }
 
 //export nox_xxx_updateSelfDestruct_53CC90
 func nox_xxx_updateSelfDestruct_53CC90(a1 C.int) {
-	if gameFrame()-ldU32(intPtr(a1), 128) > 2 {
+	if gameFrame()-AsObjectP(intPtr(a1)).Field32 > 2 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
 	}
 }
 
 //export nox_xxx_updateExpire_53DB00
 func nox_xxx_updateExpire_53DB00(a1 C.int) {
-	if ldU32(intPtr(a1), 128) > gameFrame() || ldU32(intPtr(a1), 136) < gameFrame() {
+	if AsObjectP(intPtr(a1)).Field32 > gameFrame() || AsObjectP(intPtr(a1)).Field34 < gameFrame() {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
 	}
 }
@@ -58,7 +58,7 @@ func nox_xxx_updateExpire_53DB00(a1 C.int) {
 func sub_40A740() C.int {
 	// Whether the game is of the flag 128, and its settings of the flag 0x80 at 53.
 	v0 := unsafe.Pointer(sub_4165B0())
-	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(128)) && int8(ldU8(v0, 53)) < 0))
+	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(128)) && int8((*[54]uint8)(v0)[53]) < 0))
 }
 
 //export sub_4259C0
@@ -87,7 +87,7 @@ func nox_xxx_copyServerIPAndPort_431790(a1 *C.char) *C.char {
 
 //export nox_xxx_initChest_4F0400
 func nox_xxx_initChest_4F0400(a1 C.int) *C.int {
-	if ldU8(intPtr(a1), 20)&0xE == 0 {
+	if uint8(AsObjectP(intPtr(a1)).Field5)&0xE == 0 {
 		nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(intPtr(a1)), 2)
 	}
 	return (*C.int)(intPtr(a1))
@@ -95,7 +95,7 @@ func nox_xxx_initChest_4F0400(a1 C.int) *C.int {
 
 //export nox_xxx_breakInit_4F0570
 func nox_xxx_breakInit_4F0570(a1 C.int) *C.int {
-	if ldU8(intPtr(a1), 20)&0xE == 0 {
+	if uint8(AsObjectP(intPtr(a1)).Field5)&0xE == 0 {
 		nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(intPtr(a1)), 2)
 	}
 	return (*C.int)(intPtr(a1))

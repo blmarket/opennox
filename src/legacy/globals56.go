@@ -16,7 +16,7 @@ func sub_495020(a1 C.int) *C.char {
 	// The entry (of 16 bytes) of the id a1, of the ones in use (at 12), or nil.
 	for i := 0; i < 32; i++ {
 		p := memmap.PtrOff(0x5D4594, uintptr(1200916+16*i))
-		if ldU32(p, 12) != 0 && ldU32(p, 0) == uint32(a1) {
+		if (*[4]uint32)(p)[3] != 0 && *(*uint32)(p) == uint32(a1) {
 			return (*C.char)(p)
 		}
 	}
@@ -29,7 +29,7 @@ func sub_4950C0(a1 C.int) C.int {
 	if p == nil {
 		return 0
 	}
-	stU32(p, 12, 0)
+	(*[4]uint32)(p)[3] = 0
 	return 1
 }
 
@@ -39,7 +39,7 @@ func sub_4950F0(a1 C.int, a2 C.char) C.int {
 	if p == nil {
 		return 0
 	}
-	stU8(p, 4, uint8(a2))
+	(*[5]uint8)(p)[4] = uint8(a2)
 	return 1
 }
 
@@ -49,7 +49,7 @@ func sub_495150(a1 C.int, a2 C.short) C.int {
 	if p == nil {
 		return 0
 	}
-	stU16(p, 6, uint16(a2))
+	(*[4]uint16)(p)[3] = uint16(a2)
 	return 1
 }
 
@@ -64,10 +64,10 @@ func sub_45DB90() C.int {
 func sub_469B90(a1 *C.int) C.int {
 	// Sets the color (of 3 values) a1 at 142296.
 	p := unsafe.Pointer(a1)
-	*memmap.PtrUint32(0x587000, 142296) = ldU32(p, 0)
-	*memmap.PtrUint32(0x587000, 142300) = ldU32(p, 4)
-	*memmap.PtrUint32(0x587000, 142304) = ldU32(p, 8)
-	return C.int(ldU32(p, 8))
+	*memmap.PtrUint32(0x587000, 142296) = *(*uint32)(p)
+	*memmap.PtrUint32(0x587000, 142300) = (*[3]uint32)(p)[1]
+	*memmap.PtrUint32(0x587000, 142304) = (*[3]uint32)(p)[2]
+	return C.int((*[3]uint32)(p)[2])
 }
 
 //export sub_470680

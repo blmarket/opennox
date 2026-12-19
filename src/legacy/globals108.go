@@ -22,12 +22,12 @@ func nox_xxx_spellCheckSmth_4FCEF0(a1 C.int, a2 *C.int, a3 C.int) C.int {
 	if noxflags.HasEngine(noxflags.EngineGodMode) {
 		return 1
 	}
-	if ldU8(intPtr(a1), 8)&2 != 0 {
+	if (*[9]uint8)(intPtr(a1))[8]&2 != 0 {
 		return 1
 	}
 	mana := int32(uint16(nox_xxx_unitGetOldMana_4EEC80(a1)))
 	for i := int32(0); i < int32(a3); i++ {
-		id := int32(ldU32(unsafe.Pointer(a2), 4*int(i)))
+		id := int32(unsafe.Slice((*uint32)(unsafe.Pointer(a2)), a3)[i])
 		var cost int32
 		if id < 75 || id > 114 {
 			cost = int32(nox_xxx_spellManaCost_4249A0(int(id), 2))

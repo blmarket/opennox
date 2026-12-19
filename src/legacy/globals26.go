@@ -84,21 +84,24 @@ func nox_xxx_netSendPacket_4E5030(a1 C.int, a2 unsafe.Pointer, a3 C.int, a4, a5 
 	m.frame = C.uint32_t(gameFrame())
 	C.memset(unsafe.Pointer(&m.seq[0]), 0, 0x40)
 	if m.has_seq != 0 {
-		seq := unsafe.Pointer(&m.seq[0])
+
 		switch {
 		case a1 == 255:
 			for i := 0; i < 32; i++ {
 				if uint32(m.players)&(1<<i) != 0 {
-					stU16(seq, 2*i, uint16(nextSeq(i)))
+					m.seq[i] = nextSeq(i)
 				}
 			}
 		case uint32(a1)&0x80 == 0:
-			stU16(seq, 2*int(a1), uint16(nextSeq(int(a1))))
+			// Legacy direct targets also index the words following seq.
+			// Keep the write bounded by the enclosing message.
+			const words = (unsafe.Sizeof(*m) - unsafe.Offsetof(m.seq)) / 2
+			unsafe.Slice(&m.seq[0], words)[a1] = nextSeq(int(a1))
 		default:
 			t := int(m.target & 0x7F)
 			for i := 0; i < 32; i++ {
 				if i != t && uint32(m.players)&(1<<i) != 0 {
-					stU16(seq, 2*i, uint16(nextSeq(i)))
+					m.seq[i] = nextSeq(i)
 				}
 			}
 		}
@@ -182,33 +185,33 @@ func nox_xxx_importantCheckRate2_4E5670(a1 C.uchar) C.uint {
 		}
 	}
 	p := memmap.PtrOff(0x5D4594, 1565124+12*uintptr(a1))
-	if r := nox_xxx_rateGet_40A6C0(); r != C.int(ldU8(p, 2)) {
-		stU8(p, 2, uint8(r))
+	if r := nox_xxx_rateGet_40A6C0(); r != C.int((*[3]uint8)(p)[2]) {
+		(*[3]uint8)(p)[2] = uint8(r)
 	}
-	if uint32(cnt) <= ldU32(p, 4) {
-		if v := int32(ldU32(p, 8)); v > 0 && int32(cnt) < v {
-			if ldU8(p, 0) == 2 {
-				stU8(p, 0, 1)
+	if uint32(cnt) <= (*[3]uint32)(p)[1] {
+		if v := int32((*[3]uint32)(p)[2]); v > 0 && int32(cnt) < v {
+			if *(*uint8)(p) == 2 {
+				*(*uint8)(p) = 1
 				return C.uint(sub_4E4E50(C.int(a1)))
 			}
-			v1 := ldU8(p, 1) - 1
-			stU8(p, 1, v1)
+			v1 := (*[3]uint8)(p)[1] - 1
+			(*[3]uint8)(p)[1] = v1
 			if v1 < 2 {
-				stU8(p, 1, 2)
+				(*[3]uint8)(p)[1] = 2
 			}
 		}
 		return C.uint(sub_4E4E50(C.int(a1)))
 	}
-	v1 := ldU8(p, 1) + 1
-	stU8(p, 1, v1)
+	v1 := (*[3]uint8)(p)[1] + 1
+	(*[3]uint8)(p)[1] = v1
 	if v1 > 5 {
-		if ldU8(p, 0) == 2 {
+		if *(*uint8)(p) == 2 {
 			nox_xxx_playerKickDueToRate_4E5360(C.int(a1))
 		}
-		stU8(p, 1, 5)
-		stU8(p, 0, 2)
+		(*[3]uint8)(p)[1] = 5
+		*(*uint8)(p) = 2
 	}
-	stU8(p, 2, uint8(nox_xxx_rateGet_40A6C0()))
+	(*[3]uint8)(p)[2] = uint8(nox_xxx_rateGet_40A6C0())
 	return C.uint(sub_4E4E50(C.int(a1)))
 }
 

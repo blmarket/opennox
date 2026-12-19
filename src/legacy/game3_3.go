@@ -20,30 +20,6 @@ func intPtr(a C.int) unsafe.Pointer {
 	return unsafe.Pointer(uintptr(a))
 }
 
-func ldU8(p unsafe.Pointer, off int) uint8 {
-	return *(*uint8)(unsafe.Add(p, off))
-}
-
-func ldU16(p unsafe.Pointer, off int) uint16 {
-	return *(*uint16)(unsafe.Add(p, off))
-}
-
-func ldU32(p unsafe.Pointer, off int) uint32 {
-	return *(*uint32)(unsafe.Add(p, off))
-}
-
-func ldPtr(p unsafe.Pointer, off int) unsafe.Pointer {
-	return *(*unsafe.Pointer)(unsafe.Add(p, off))
-}
-
-func stU16(p unsafe.Pointer, off int, v uint16) {
-	*(*uint16)(unsafe.Add(p, off)) = v
-}
-
-func stU32(p unsafe.Pointer, off int, v uint32) {
-	*(*uint32)(unsafe.Add(p, off)) = v
-}
-
 //export nox_xxx_unitNeedSync_4E44F0
 func nox_xxx_unitNeedSync_4E44F0(a1 *C.nox_object_t) {
 	AsObjectP(unsafe.Pointer(a1)).Field38 = 0xFFFFFFFF

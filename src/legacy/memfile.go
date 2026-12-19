@@ -28,7 +28,7 @@ func asMemfileP(p unsafe.Pointer) *binfile.MemFile {
 
 func memfileAdvance(f *nox_memfile, n uintptr) unsafe.Pointer {
 	p := unsafe.Pointer(f.cur)
-	f.cur = (*C.char)(unsafe.Add(p, n))
+	f.cur = (*C.char)(unsafe.Add(p, n)) //pointeraudit:ignore The native reader advances even past the logical end of the file.
 	return p
 }
 

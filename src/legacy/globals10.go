@@ -18,6 +18,7 @@ extern uint32_t dword_5d4594_1548480;
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -35,14 +36,14 @@ func invCell(i int) unsafe.Pointer {
 func sub_461360(a1 C.int) C.int {
 	// Removes the spell a1 from the rows of the spell bar, from the current one.
 	b := C.nox_xxx_aClosewoodengat_587000_133480
-	cur := int(ldU8(b, 200))
+	cur := int((*[201]uint8)(b)[200])
 	v2 := cur
 	var res int
 	for {
 		res = 40 * v2
 		for v4 := 5; v4 > 0; v4-- {
-			if C.int(ldU32(b, res)) == a1 {
-				stU32(b, res, 0)
+			if C.int((*quickBar)(b).Rows[res/40][res%40/8].Spell) == a1 {
+				(*quickBar)(b).Rows[res/40][res%40/8].Spell = 0
 				b = C.nox_xxx_aClosewoodengat_587000_133480
 			}
 			res += 8
@@ -61,8 +62,8 @@ func sub_461360(a1 C.int) C.int {
 //export sub_461600
 func sub_461600(a1 C.int) C.int {
 	for k := range C.array_5D4594_1049872 {
-		for d := intPtr(C.int(C.array_5D4594_1049872[k])); d != nil; d = ldPtr(d, 368) {
-			if C.int(ldU32(d, 108)) == a1 {
+		for d := intPtr(C.int(C.array_5D4594_1049872[k])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
+			if C.int(AsDrawableP(d).TypeIDVal) == a1 {
 				return C.int(uintptr(d))
 			}
 		}
@@ -73,8 +74,8 @@ func sub_461600(a1 C.int) C.int {
 //export sub_461930
 func sub_461930() C.int {
 	for k := range C.array_5D4594_1049872 {
-		for d := intPtr(C.int(C.array_5D4594_1049872[k])); d != nil; d = ldPtr(d, 368) {
-			if ldU32(d, 112)&0x1001000 != 0 {
+		for d := intPtr(C.int(C.array_5D4594_1049872[k])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
+			if uint32(AsDrawableP(d).ObjClass)&0x1001000 != 0 {
 				return 1
 			}
 		}
@@ -89,8 +90,8 @@ func sub_4619F0() *C.char {
 	for row := 0; row < C.NOX_INVENTORY_ROW_COUNT; row++ {
 		for col := 0; col < 4; col++ {
 			cell := invCell(row + C.NOX_INVENTORY_ROW_COUNT*col)
-			if ldU8(cell, 140) > 0 {
-				stU32(cell, 136, 0)
+			if (*[141]uint8)(cell)[140] > 0 {
+				(*[35]uint32)(cell)[34] = 0
 			}
 		}
 		res = unsafe.Pointer(&(*[148]byte)(invCell(row + 4*C.NOX_INVENTORY_ROW_COUNT))[140])
@@ -105,9 +106,9 @@ func sub_461EF0(a1 C.int) *C.char {
 	for row := 0; row <= C.NOX_INVENTORY_ROW_COUNT; row++ {
 		for col := 0; col < C.NOX_INVENTORY_COL_COUNT; col++ {
 			p := invCell(row + C.NOX_INVENTORY_ROW_COUNT*col)
-			n := int(ldU8(p, 140))
+			n := int((*[141]uint8)(p)[140])
 			for k := 0; k < n; k++ {
-				if C.int(ldU32(p, 4+4*k)) == a1 {
+				if C.int(unsafe.Slice((*uint32)(p), n+1)[k+1]) == a1 {
 					*memmap.PtrUint32(0x5D4594, 1049792) = uint32(k)
 					*memmap.PtrUint32(0x5D4594, 1049788) = uint32(uintptr(p))
 					return (*C.char)(memmap.PtrOff(0x5D4594, 1049788))
@@ -128,8 +129,8 @@ func sub_465990(a1 *C.uint32_t) C.int {
 			continue
 		}
 		if v2 == 6 {
-			for d := intPtr(C.int(C.array_5D4594_1049872[8])); d != nil; d = ldPtr(d, 368) {
-				if ldU32(d, 112)&0x2000000 != 0 && ldU8(d, 116)&2 != 0 {
+			for d := intPtr(C.int(C.array_5D4594_1049872[8])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
+				if uint32(AsDrawableP(d).ObjClass)&0x2000000 != 0 && uint8(AsDrawableP(d).ObjSubClass)&2 != 0 {
 					return 8
 				}
 			}
@@ -150,7 +151,7 @@ func nox_xxx_cliInventoryFirstItemByTT_467520(a1 C.int) *C.char {
 	for row := 0; row < C.NOX_INVENTORY_ROW_COUNT; row++ {
 		for col := 0; col < 4; col++ {
 			p := invCell(row + C.NOX_INVENTORY_ROW_COUNT*col)
-			if ldU8(p, 140) != 0 && C.int(ldU32(ldPtr(p, 0), 108)) == a1 {
+			if (*[141]uint8)(p)[140] != 0 && C.int((*[28]uint32)(*(*unsafe.Pointer)(p))[27]) == a1 {
 				return (*C.char)(p)
 			}
 		}
@@ -199,15 +200,15 @@ func sub_47FCE0(a1 *C.uint32_t, a2 C.int) C.int {
 	n := int32(C.dword_5d4594_3804684)
 	for v2 := int32(0); v2 < n; v2++ {
 		e := memmap.PtrOff(0x973F18, uintptr(6088+16*v2))
-		if ldU32(e, 0) == ldU32(p, 12) && ldU32(e, 4) == ldU32(p, 8) && ldU32(e, 8) == ldU32(p, 84) && ldU32(e, 12) == ldU32(p, 104) {
+		if *(*uint32)(e) == (*[4]uint32)(p)[3] && (*[4]uint32)(e)[1] == (*[3]uint32)(p)[2] && (*[4]uint32)(e)[2] == (*[27]uint32)(p)[21] && (*[4]uint32)(e)[3] == (*[27]uint32)(p)[26] {
 			return 1
 		}
 	}
 	off := uintptr(uint32(16 * C.dword_5d4594_3804684))
-	*memmap.PtrUint32(0x973F18, 6088+off) = ldU32(p, 12)
-	*memmap.PtrUint32(0x973F18, 6092+off) = ldU32(p, 8)
-	*memmap.PtrUint32(0x973F18, 6096+off) = ldU32(p, 84)
-	*memmap.PtrUint32(0x973F18, 6100+off) = ldU32(p, 104)
+	*memmap.PtrUint32(0x973F18, 6088+off) = (*[4]uint32)(p)[3]
+	*memmap.PtrUint32(0x973F18, 6092+off) = (*[3]uint32)(p)[2]
+	*memmap.PtrUint32(0x973F18, 6096+off) = (*[27]uint32)(p)[21]
+	*memmap.PtrUint32(0x973F18, 6100+off) = (*[27]uint32)(p)[26]
 	C.dword_5d4594_3804684++
 	return 1
 }
@@ -220,8 +221,8 @@ func sub_4798A0(a1 *C.uint32_t) C.int {
 	}
 	p := unsafe.Pointer(a1)
 	// (The C code divides them as unsigned.)
-	v2 := int32((ldU32(p, 0) - memmap.Uint32(0x5D4594, 1098380)) / 50)
-	v3 := int32((ldU32(p, 4) - memmap.Uint32(0x5D4594, 1098384) + uint32(C.dword_5d4594_1107036)) / 50)
+	v2 := int32((*(*uint32)(p) - memmap.Uint32(0x5D4594, 1098380)) / 50)
+	v3 := int32(((*[2]uint32)(p)[1] - memmap.Uint32(0x5D4594, 1098384) + uint32(C.dword_5d4594_1107036)) / 50)
 	if v2 >= 6 {
 		v2 = 5
 	}
@@ -233,8 +234,8 @@ func sub_4798A0(a1 *C.uint32_t) C.int {
 		return 0
 	}
 	v5 := memmap.PtrOff(0x5D4594, 1098636+v4)
-	stU32(ldPtr(v5, 0), 128, ldU32(v5, 8))
-	return C.int(ldU32(v5, 0))
+	(*[33]uint32)(*(*unsafe.Pointer)(v5))[32] = (*[3]uint32)(v5)[2]
+	return C.int(*(*uint32)(v5))
 }
 
 //export nox_xxx_scriptGetJournal_5005E0
@@ -246,7 +247,7 @@ func nox_xxx_scriptGetJournal_5005E0(a1 *C.char) *C.char {
 		C.strcpy((*C.char)(buf), a1)
 	} else {
 		C.strcpy((*C.char)(buf), (*C.char)(memmap.PtrOff(0x5D4594, 1570008)))
-		stU16(buf, int(C.strlen((*C.char)(buf))), memmap.Uint16(0x587000, 217952))
+		binary.LittleEndian.PutUint16((*[132]byte)(buf)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217952))
 		C.strcat((*C.char)(buf), a1)
 	}
 	q := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
@@ -267,7 +268,7 @@ func nox_xxx_math_509EA0(a1 C.int) C.int {
 
 //export nox_xxx_unit_511810
 func nox_xxx_unit_511810(a1 *C.nox_object_t) {
-	if ldU8(unsafe.Pointer(a1), 8)&1 == 0 && sub_537580(C.int(uintptr(unsafe.Pointer(a1)))) != 0 {
+	if (*[9]uint8)(unsafe.Pointer(a1))[8]&1 == 0 && sub_537580(C.int(uintptr(unsafe.Pointer(a1)))) != 0 {
 		sub_5375A0(C.int(uintptr(unsafe.Pointer(a1))))
 	}
 }
@@ -283,7 +284,7 @@ func sub_51DD50(a1, a2, a3, a4 C.int) {
 	row := unsafe.Slice(rows[a1], int(a2)+1)
 	cell := unsafe.Pointer(&row[a2])
 	v4 := a3
-	if !(a3&2 != 0 && uint32(a4) == ldU32(cell, 24) || v4&1 != 0 && uint32(a4) == ldU32(cell, 4)) {
+	if !(a3&2 != 0 && uint32(a4) == (*[7]uint32)(cell)[6] || v4&1 != 0 && uint32(a4) == (*[7]uint32)(cell)[1]) {
 		return
 	}
 	if !((v4&1 == 0 || a2 != 1) && (a3&2 == 0 || a1 != 1)) {
@@ -292,7 +293,7 @@ func sub_51DD50(a1, a2, a3, a4 C.int) {
 	n := int32(C.dword_5d4594_2487248)
 	for v5 := int32(0); v5 < n; v5++ {
 		e := memmap.PtrOff(0x973F18, uintptr(16200+12*v5))
-		if C.int(ldU32(e, 0)) == a1 && C.int(ldU32(e, 4)) == a2 && C.int(ldU32(e, 8)) == v4 {
+		if C.int(*(*uint32)(e)) == a1 && C.int((*[3]uint32)(e)[1]) == a2 && C.int((*[3]uint32)(e)[2]) == v4 {
 			return
 		}
 	}
@@ -325,13 +326,13 @@ func sub_4D10F0(a1 *C.char) {
 	v5 := C.dword_5d4594_1548480
 	*memmap.PtrUint32(0x587000, 191880) = uint32(v1)
 	e := memmap.PtrOff(0x5D4594, uintptr(1525132+32*v1))
-	stU32(e, 24, ldU32(e, 24)+1)
-	stU32(e, 28, uint32(v5))
+	(*[8]uint32)(e)[6] = (*[8]uint32)(e)[6] + 1
+	(*[8]uint32)(e)[7] = uint32(v5)
 	for v6 := int32(0); v6 < n; v6++ {
 		o := memmap.PtrOff(0x5D4594, uintptr(1525132+32*v6))
-		if ldU32(o, 0) == ldU32(e, 0) && v1 != v6 {
-			stU32(o, 24, ldU32(o, 24)+1)
-			stU32(o, 28, uint32(v5))
+		if *(*uint32)(o) == *(*uint32)(e) && v1 != v6 {
+			(*[8]uint32)(o)[6] = (*[8]uint32)(o)[6] + 1
+			(*[8]uint32)(o)[7] = uint32(v5)
 		}
 	}
 	C.dword_5d4594_1548480 = v5 + 1

@@ -18,14 +18,14 @@ import (
 
 // journalRemove removes the entry e of the journal (at 3644) of the player info pi, and frees it.
 func journalRemove(pi, e unsafe.Pointer) {
-	if prev := ldPtr(e, 68); prev != nil {
-		stU32(prev, 64, ldU32(e, 64))
+	if prev := (*[18]unsafe.Pointer)(e)[17]; prev != nil {
+		(*[17]uint32)(prev)[16] = (*[18]uint32)(e)[16]
 	}
-	if next := ldPtr(e, 64); next != nil {
-		stU32(next, 68, ldU32(e, 68))
+	if next := (*[18]unsafe.Pointer)(e)[16]; next != nil {
+		(*[18]uint32)(next)[17] = (*[18]uint32)(e)[17]
 	}
-	if e == ldPtr(pi, 3644) {
-		stU32(pi, 3644, ldU32(e, 64))
+	if e == (*[912]unsafe.Pointer)(pi)[911] {
+		(*[912]uint32)(pi)[911] = (*[18]uint32)(e)[16]
 	}
 	C.free(e)
 }
@@ -34,9 +34,9 @@ func journalRemove(pi, e unsafe.Pointer) {
 func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *C.char) C.int {
 	// Removes the entry of the name a2 of the journal of the player.
 	pi := unsafe.Pointer(a1p)
-	e := ldPtr(pi, 3644)
+	e := (*[912]unsafe.Pointer)(pi)[911]
 	for e != nil && C.strcmp((*C.char)(e), a2) != 0 {
-		e = ldPtr(e, 64)
+		e = (*[17]unsafe.Pointer)(e)[16]
 	}
 	if e == nil {
 		return 0
@@ -48,10 +48,10 @@ func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *C.char) C.int {
 //export sub_4277B0
 func sub_4277B0(a1p *nox_object_t, a2 C.ushort) C.int {
 	// Removes the entries of the flags a2 (at 72) of the journal of the player of the unit a1.
-	pi := ldPtr(ldPtr(unsafe.Pointer(a1p), 748), 276)
-	for e := ldPtr(pi, 3644); e != nil; {
-		next := ldPtr(e, 64)
-		if uint16(a2)&ldU16(e, 72) != 0 {
+	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(a1p)).UpdateData).Player)
+	for e := (*[912]unsafe.Pointer)(pi)[911]; e != nil; {
+		next := (*[17]unsafe.Pointer)(e)[16]
+		if uint16(a2)&(*[37]uint16)(e)[36] != 0 {
 			journalRemove(pi, e)
 		}
 		e = next
@@ -81,7 +81,7 @@ func sub_4259F0() *C.int {
 // playerCounted is whether the player info pi counts: not of the observer (in a game of the flag
 // 1, when not rendering).
 func playerCounted(pi unsafe.Pointer) bool {
-	return !bool(nox_common_gameFlags_check_40A5C0(1)) || !noxflags.HasEngine(noxflags.EngineNoRendering) || ldU8(pi, 2064) != 31
+	return !bool(nox_common_gameFlags_check_40A5C0(1)) || !noxflags.HasEngine(noxflags.EngineNoRendering) || AsPlayerP(pi).PlayerInd != 31
 }
 
 //export sub_4E4100
@@ -93,8 +93,8 @@ func sub_4E4100() C.int {
 	}
 	n := 0
 	for ; u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		pi := ldPtr(ldPtr(unsafe.Pointer(u), 748), 276)
-		if playerCounted(pi) && ldU32(pi, 4792) != 0 {
+		pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Player)
+		if playerCounted(pi) && AsPlayerP(pi).Field4792 != 0 {
 			n++
 		}
 	}
@@ -107,11 +107,11 @@ func sub_4E9010() C.int {
 	// 312 (of their data).
 	n := 0
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ud := ldPtr(unsafe.Pointer(u), 748)
-		pi := ldPtr(ud, 276)
-		if playerCounted(pi) && ldU32(pi, 4792) != 0 {
+		ud := AsObjectP(unsafe.Pointer(u)).UpdateData
+		pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
+		if playerCounted(pi) && AsPlayerP(pi).Field4792 != 0 {
 			n++
-			if ldU32(ud, 312) == 0 {
+			if asPlayerUpdate(ud).Field78 == 0 {
 				return 0
 			}
 		}
@@ -127,14 +127,15 @@ func sub_417B80(a1 C.char, a2, a3 C.int) *C.char {
 	if pi == nil {
 		return nil
 	}
-	flags, off, n := 0, 2972, 26
+	pl := AsPlayerP(pi)
+	flags, items := &pl.ArmorEquip, pl.Armor[:]
 	if a1 == 84 {
-		flags, off, n = 4, 2324, 27
+		flags, items = &pl.WeaponEquip, pl.Weapon[:]
 	}
-	stU32(pi, flags, ^uint32(a3)&ldU32(pi, flags))
-	for i := 0; i < n; i++ {
-		if ldU32(pi, off+24*i) == uint32(a3) {
-			stU32(pi, off+24*i, 0)
+	*flags &^= uint32(a3)
+	for i := range items {
+		if items[i].Field0 == uint32(a3) {
+			items[i].Field0 = 0
 			break
 		}
 	}
@@ -146,23 +147,23 @@ func sub_530270(a1 C.int) C.int {
 	// Reports the target (at 48) of the trap a1 to the player of its owner (at 16), and unmarks
 	// it of its minimap, unless a player.
 	p := intPtr(a1)
-	res := ldU32(p, 16)
+	res := (*[5]uint32)(p)[4]
 	if res == 0 {
 		return 0
 	}
 	owner := intPtr(C.int(res))
-	if ldU8(owner, 8)&4 == 0 {
+	if uint8(AsObjectP(owner).ObjClass)&4 == 0 {
 		return C.int(res)
 	}
-	ud := ldPtr(owner, 748)
-	tg := ldPtr(p, 48)
+	ud := AsObjectP(owner).UpdateData
+	tg := (*[13]unsafe.Pointer)(p)[12]
 	if tg == nil {
 		return 0
 	}
-	ind := C.int(ldU8(ldPtr(ud, 276), 2064))
-	if ldU8(tg, 8)&4 == 0 {
+	ind := C.int(asPlayerUpdate(ud).Player.PlayerInd)
+	if uint8(AsObjectP(tg).ObjClass)&4 == 0 {
 		nox_xxx_netUnmarkMinimapObj_417300(int(ind), (*nox_object_t)(tg), 1)
 	}
-	b := pkt([]byte{0xD2}, unitCode(ldPtr(p, 48)), ldU16(ldPtr(p, 48), 4), uint8(2), uint8(1))
+	b := pkt([]byte{0xD2}, unitCode((*[13]unsafe.Pointer)(p)[12]), (*[3]uint16)((*[13]unsafe.Pointer)(p)[12])[2], uint8(2), uint8(1))
 	return nox_xxx_netSendPacket0_4E5420(ind, unsafe.Pointer(&b[0]), 7, 0, 1)
 }

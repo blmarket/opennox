@@ -16,7 +16,7 @@ func nox_xxx_spellTurnUndeadDelete_531420(a1 C.int) C.int {
 	id := typeID(2487928, C.nox_go_str_undeadkiller_531420())
 	for o := nox_server_getFirstObject_4DA790(); o != nil; o = nox_server_getNextObject_4DA7A0(o) {
 		p := unsafe.Pointer(o)
-		if uint32(ldU16(p, 4)) == id && ldU32(ldPtr(p, 700), 0) == uint32(a1) {
+		if uint32(AsObjectP(p).TypeInd) == id && *(*uint32)(AsObjectP(p).CollideData) == uint32(a1) {
 			nox_xxx_delayedDeleteObject_4E5CC0(o)
 		}
 	}
@@ -27,15 +27,15 @@ func nox_xxx_spellTurnUndeadDelete_531420(a1 C.int) C.int {
 func sub_4D79C0(a1p *nox_object_t) C.int {
 	// Resets the quest of the player of the unit, and its marks (at 324, 452, 484 and 516 of the
 	// data) of the units of the players.
-	ind := int(ldU8(unitPlayerInfo(unsafe.Pointer(a1p)), 2064))
+	ind := int(AsPlayerP(unitPlayerInfo(unsafe.Pointer(a1p))).PlayerInd)
 	sub_4D9D20(255, a1p)
 	sub_4D6000(a1p)
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ud := ldPtr(unsafe.Pointer(u), 748)
-		stU8(ud, 452+ind, 0)
-		stU32(ud, 324+4*ind, 0)
-		stU8(ud, 484+ind, 0)
-		stU8(ud, 516+ind, 0)
+		ud := AsObjectP(unsafe.Pointer(u)).UpdateData
+		asPlayerUpdate(ud).LastReported80[ind] = 0
+		asPlayerUpdate(ud).LastReport[ind] = 0
+		asPlayerUpdate(ud).SentSilverKey[ind] = 0
+		asPlayerUpdate(ud).SentGoldKey[ind] = 0
 	}
 	return 0
 }

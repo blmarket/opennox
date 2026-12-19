@@ -35,6 +35,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -46,7 +48,7 @@ func sub_4C1BC0(a1 C.int) C.int {
 	if C.dword_5d4594_1320964 == 0 {
 		return C.int(C.dword_5d4594_1320964)
 	}
-	b := ldU8(intPtr(a1), 2)
+	b := (*[3]uint8)(intPtr(a1))[2]
 	C.dword_5d4594_1320944 = C.uint32_t(b & 1)
 	C.dword_5d4594_1320948 = C.uint32_t(b >> 1 & 1)
 	return a1
@@ -94,12 +96,12 @@ func sub_4D0F30() {
 //export nox_xxx_unitNewAddShadow_4DA9A0
 func nox_xxx_unitNewAddShadow_4DA9A0(a1 *C.nox_object_t) *C.uint32_t {
 	p := unsafe.Pointer(a1)
-	if f := ldU32(p, 16); f&0x410000 == 0 {
-		stU32(p, 472, 0)
-		stU32(p, 16, f|0x10000)
-		stU32(p, 468, uint32(C.dword_5d4594_1556856))
+	if f := uint32(AsObjectP(p).ObjFlags); f&0x410000 == 0 {
+		AsObjectP(p).Field118 = 0
+		AsObjectP(p).ObjFlags = object.Flags(f | 0x10000)
+		AsObjectP(p).Field117 = uint32(C.dword_5d4594_1556856)
 		if C.dword_5d4594_1556856 != 0 {
-			stU32(intPtr(C.int(C.dword_5d4594_1556856)), 472, uint32(uintptr(p)))
+			(*[119]uint32)(intPtr(C.int(C.dword_5d4594_1556856)))[118] = uint32(uintptr(p))
 		}
 		C.dword_5d4594_1556856 = C.uint32_t(uintptr(p))
 	}
@@ -109,15 +111,15 @@ func nox_xxx_unitNewAddShadow_4DA9A0(a1 *C.nox_object_t) *C.uint32_t {
 //export nox_xxx_action_4DA9F0
 func nox_xxx_action_4DA9F0(a1 *C.nox_object_t) *C.uint32_t {
 	p := unsafe.Pointer(a1)
-	if f := ldU32(p, 16); f&0x10000 != 0 {
-		stU32(p, 16, f&0xFFFEFFFF)
-		if prev := ldPtr(p, 472); prev != nil {
-			stU32(prev, 468, ldU32(p, 468))
+	if f := uint32(AsObjectP(p).ObjFlags); f&0x10000 != 0 {
+		AsObjectP(p).ObjFlags = object.Flags(f & 0xFFFEFFFF)
+		if prev := unsafe.Pointer(uintptr(AsObjectP(p).Field118)); prev != nil {
+			(*[118]uint32)(prev)[117] = AsObjectP(p).Field117
 		} else {
-			C.dword_5d4594_1556856 = C.uint32_t(ldU32(p, 468))
+			C.dword_5d4594_1556856 = C.uint32_t(AsObjectP(p).Field117)
 		}
-		if next := ldPtr(p, 468); next != nil {
-			stU32(next, 472, ldU32(p, 472))
+		if next := unsafe.Pointer(uintptr(AsObjectP(p).Field117)); next != nil {
+			(*[119]uint32)(next)[118] = AsObjectP(p).Field118
 		}
 	}
 	return (*C.uint32_t)(p)
@@ -175,7 +177,7 @@ func nox_xxx_sentryUpdateList_510FD0(a1 *C.uint32_t) *C.uint32_t {
 	// Clears the flag 0x80000000. The C code would remove the sentry from its list (by 496 and
 	// 500) for a negative flags, but it compares them as unsigned (a1[4] < 0), so it never does.
 	p := unsafe.Pointer(a1)
-	stU32(p, 16, ldU32(p, 16)&0x7FFFFFFF)
+	AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) & 0x7FFFFFFF)
 	return a1
 }
 
@@ -192,19 +194,19 @@ func nox_xxx_script_511C50(a1 C.int) *C.nox_object_t {
 	if C.dword_587000_237036 != 0 {
 		sub_511D20()
 	}
-	v := ldPtr(unsafe.Pointer(scriptObjList(2386820)), 0)
+	v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820)))
 	if v == nil {
 		return nil
 	}
-	for ldU8(ldPtr(v, 0), 16)&0x20 != 0 || C.int(ldU32(ldPtr(v, 0), 44)) != a1 {
-		v = ldPtr(v, 8)
+	for uint8(AsObjectP(*(*unsafe.Pointer)(v)).ObjFlags)&0x20 != 0 || C.int(uint32(AsObjectP(*(*unsafe.Pointer)(v)).ScriptIDVal)) != a1 {
+		v = (*[3]unsafe.Pointer)(v)[2]
 		if v == nil {
 			return nil
 		}
 	}
 	sub_511CE0(scriptObjList(2386820), C.int(uintptr(v)))
 	sub_511CB0(scriptObjList(2386820), C.int(uintptr(v)))
-	return (*C.nox_object_t)(ldPtr(v, 0))
+	return (*C.nox_object_t)(*(*unsafe.Pointer)(v))
 }
 
 //export sub_511D20
@@ -229,12 +231,12 @@ func sub_511DE0(a1 *C.nox_object_t) C.int {
 	if C.dword_587000_237036 != 0 {
 		return C.int(C.dword_587000_237036)
 	}
-	v := ldPtr(unsafe.Pointer(scriptObjList(2386820)), 0)
+	v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820)))
 	if v == nil {
 		return C.int(C.dword_587000_237036)
 	}
-	for ldPtr(v, 0) != unsafe.Pointer(a1) {
-		v = ldPtr(v, 8)
+	for *(*unsafe.Pointer)(v) != unsafe.Pointer(a1) {
+		v = (*[3]unsafe.Pointer)(v)[2]
 		if v == nil {
 			return C.int(uintptr(unsafe.Pointer(a1)))
 		}
@@ -250,8 +252,8 @@ func sub_511E20() C.int {
 	if res != 0 {
 		return res
 	}
-	for v := ldPtr(unsafe.Pointer(scriptObjList(2386820)), 0); v != nil; {
-		next := ldPtr(v, 8)
+	for v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820))); v != nil; {
+		next := (*[3]unsafe.Pointer)(v)[2]
 		sub_511CE0(scriptObjList(2386820), C.int(uintptr(v)))
 		res = sub_511CB0(scriptObjList(2386620), C.int(uintptr(v)))
 		v = next
@@ -327,12 +329,12 @@ func sub_5268F0(a1 *C.char) C.int {
 func sub_537700() *C.nox_object_t {
 	// Takes the first object of the list (by 460).
 	res := intPtr(C.int(C.dword_5d4594_2488604))
-	C.dword_5d4594_2488604 = C.uint32_t(ldU32(res, 460))
+	C.dword_5d4594_2488604 = C.uint32_t(AsObjectP(res).Field115)
 	if C.dword_5d4594_2488604 == 0 {
 		C.dword_5d4594_2488608 = 0
 	}
-	stU32(res, 460, 0xFFFFFFFF)
-	stU8(res, 464, ldU8(res, 464)&0xFE)
+	AsObjectP(res).Field115 = 0xFFFFFFFF
+	(*[465]uint8)(res)[464] = uint8(AsObjectP(res).Field116) & 0xFE
 	return (*C.nox_object_t)(res)
 }
 

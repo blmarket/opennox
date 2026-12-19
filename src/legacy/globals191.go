@@ -23,29 +23,29 @@ func nox_xxx_mapInfoSetKotr_4180D0() C.int {
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; {
 		next := nox_server_getNextObject_4DA7A0(o)
-		if ldU32(unsafe.Pointer(o), 8)&0x10000000 != 0 {
+		if (*[3]uint32)(unsafe.Pointer(o))[2]&0x10000000 != 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0(o)
 		}
 		o = next
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		stU32(unsafe.Pointer(t), 76, 0)
+		(*[20]uint32)(unsafe.Pointer(t))[19] = 0
 	}
 	found := false
 	for o := nox_server_getFirstObject_4DA790(); o != nil; {
 		next := nox_server_getNextObject_4DA7A0(o)
 		p := unsafe.Pointer(o)
-		if uint32(ldU16(p, 4)) == memmap.Uint32(0x5D4594, 527652) {
+		if uint32(AsObjectP(p).TypeInd) == memmap.Uint32(0x5D4594, 527652) {
 			found = true
-			stU32(ldPtr(p, 748), 4, 0)
-			team := ldU8(p, 52)
+			(*[2]uint32)(AsObjectP(p).UpdateData)[1] = 0
+			team := uint8(AsObjectP(p).TeamVal.ID)
 			if (team != 0) != bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
 				nox_xxx_delayedDeleteObject_4E5CC0(o)
 				sub_4EC6A0(C.int(uintptr(p)))
 			} else if team == 0 {
 				nox_xxx_netMarkMinimapForAll_4174B0(C.int(uintptr(p)), 1)
 			} else if t := nox_xxx_getTeamByID_418AB0(int(team)); t != nil {
-				stU32(unsafe.Pointer(t), 76, uint32(uintptr(p)))
+				(*[20]uint32)(unsafe.Pointer(t))[19] = uint32(uintptr(p))
 				nox_xxx_netMarkMinimapForAll_4174B0(C.int(uintptr(p)), 1)
 			}
 		}
@@ -58,7 +58,7 @@ func nox_xxx_mapInfoSetKotr_4180D0() C.int {
 func nox_xxx_toggleAllTeamFlags_418690(a1 C.int) *C.char {
 	// Sets on (of a1) or off the flags (the objects at 72) of the active teams. Its result is none.
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		if f := (*nox_object_t)(ldPtr(unsafe.Pointer(t), 72)); f != nil {
+		if f := (*nox_object_t)((*[19]unsafe.Pointer)(unsafe.Pointer(t))[18]); f != nil {
 			if a1 != 0 {
 				nox_xxx_objectSetOn_4E75B0(f)
 			} else {

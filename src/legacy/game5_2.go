@@ -60,11 +60,11 @@ func nox_xxx_netGetUnitCodeCli_578B00(a1 C.int) C.uint {
 		return 0
 	}
 	p := intPtr(a1)
-	res := ldU32(p, 128)
+	res := AsDrawableP(p).NetCode32
 	if res >= 0x8000 {
 		return 0
 	}
-	if ldU32(p, 112)&0x20400000 != 0 {
+	if uint32(AsDrawableP(p).ObjClass)&0x20400000 != 0 {
 		res |= 0x8000
 	}
 	return C.uint(res)
@@ -85,7 +85,7 @@ func nox_xxx_waypointNext_579870(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(a1), 484))
+	return C.int(uint32(uintptr(unsafe.Pointer(asWaypoint(intPtr(a1)).WpNext))))
 }
 
 //export sub_5798A0
@@ -93,12 +93,12 @@ func sub_5798A0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(a1), 484))
+	return C.int((*[122]uint32)(intPtr(a1))[121])
 }
 
 //export sub_579EE0
 func sub_579EE0(a1 *C.nox_waypoint_t, a2 C.uchar) C.int {
-	return C.int(bool2int(uint8(a2)&ldU8(unsafe.Pointer(a1), 477) != 0))
+	return C.int(bool2int(uint8(a2)&(*[478]uint8)(unsafe.Pointer(a1))[477] != 0))
 }
 
 //export sub_57B920
@@ -137,9 +137,9 @@ func nox_xxx_cliGenerateAlias_57B9A0(a1, a2, a3 C.int, a4 C.uint) C.char {
 //export sub_57BA10
 func sub_57BA10(a1 C.int, a2, a3 C.short, a4 C.int) C.int {
 	p := intPtr(a1)
-	stU16(p, 0, uint16(a2))
-	stU16(p, 2, uint16(a3))
-	stU32(p, 4, uint32(a4))
+	*(*uint16)(p) = uint16(a2)
+	(*[2]uint16)(p)[1] = uint16(a3)
+	(*[2]uint32)(p)[1] = uint32(a4)
 	return a1
 }
 
@@ -148,5 +148,5 @@ func nox_server_getNextMapGroup_57C090(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(a1), 88))
+	return C.int((*[23]uint32)(intPtr(a1))[22])
 }

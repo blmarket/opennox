@@ -57,14 +57,11 @@ func sub_4C2BF0() *C.int {
 func sub_4C2F20() *C.char {
 	// The first of the 4 summons (of 32 bytes, at 1321052) not in use (at 8), cleared and set in
 	// use, of its index (at 24), or nil.
-	for i := 0; i < 4; i++ {
-		off := uintptr(1321052 + 32*i)
-		if memmap.Uint32(0x5D4594, off+8) == 0 {
-			p := memmap.PtrOff(0x5D4594, off)
-			clear(unsafe.Slice((*byte)(p), 32))
-			*memmap.PtrUint32(0x5D4594, off+8) = 1
-			*memmap.PtrUint32(0x5D4594, off+24) = uint32(i)
-			return (*C.char)(p)
+	slots := summonSlots()
+	for i := range slots {
+		if slots[i].Active == 0 {
+			slots[i] = summonSlotRec{Active: 1, Index: uint32(i)}
+			return (*C.char)(unsafe.Pointer(&slots[i]))
 		}
 	}
 	return nil
@@ -82,11 +79,11 @@ func sub_495060(a1 C.int, a2, a3 C.short) C.int {
 	if p == nil {
 		return 0
 	}
-	stU16(p, 6, uint16(a2))
-	stU16(p, 8, uint16(a3))
-	stU32(p, 12, 1)
-	stU8(p, 4, 0)
-	stU32(p, 0, uint32(a1))
+	(*[5]uint16)(p)[3] = uint16(a2)
+	(*[5]uint16)(p)[4] = uint16(a3)
+	(*[4]uint32)(p)[3] = 1
+	(*[5]uint8)(p)[4] = 0
+	*(*uint32)(p) = uint32(a1)
 	return 1
 }
 
@@ -96,7 +93,7 @@ func sub_456E40(a1, a2 C.int) C.int {
 	// a2, or -1.
 	i := C.int(0)
 	for p := listNext(memmap.PtrOff(0x5D4594, 1045652)); p != nil; p = listNext(p) {
-		if ldU32(p, 60) == uint32(a1) {
+		if (*[16]uint32)(p)[15] == uint32(a1) {
 			if a2 != 0 {
 				nox_common_list_remove_425920(p)
 				C.free(p)
@@ -115,7 +112,7 @@ func sub_4B9470(a1 **C.char) C.int {
 		return 0
 	}
 	for off := uintptr(177488); ; off += 8 {
-		name := (*C.char)(ldPtr(memmap.PtrOff(0x587000, off), 0))
+		name := (*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off)))
 		if name == nil {
 			return 0
 		}

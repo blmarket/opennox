@@ -32,6 +32,7 @@ extern nox_window* nox_wnd_quitMenu_825760;
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -43,7 +44,7 @@ import (
 //export sub_42A0F0
 func sub_42A0F0(a1 C.int) C.int {
 	// Extends the bounds (min at the memory map, max at the globals) with the bytes at 5 and 6.
-	x, y := int32(ldU8(intPtr(a1), 5)), int32(ldU8(intPtr(a1), 6))
+	x, y := int32((*[7]uint8)(intPtr(a1))[5]), int32((*[7]uint8)(intPtr(a1))[6])
 	if p := memmap.PtrInt32(0x5D4594, 741360); x < *p {
 		*p = x
 	}
@@ -129,10 +130,10 @@ func sub_435F60() C.int {
 //export nox_xxx_clientIsObserver_4372E0
 func nox_xxx_clientIsObserver_4372E0() C.int {
 	pl := intPtr(C.int(C.dword_8531A0_2576))
-	if pl == nil || ldU32(pl, 2092) != 1 {
+	if pl == nil || (*[524]uint32)(pl)[523] != 1 {
 		return 0
 	}
-	return C.int(bool2int(ldU32(pl, 3680)&3 != 0))
+	return C.int(bool2int(AsPlayerP(pl).Field3680&3 != 0))
 }
 
 //export sub_437320
@@ -142,25 +143,25 @@ func sub_437320(a1 C.int) C.int {
 	p := intPtr(a1)
 	v1 := 0
 	limits := (*[3]uint32)(memmap.PtrOff(0x587000, 87484))
-	for v1 < len(limits) && ldU32(p, 96) > limits[v1] {
+	for v1 < len(limits) && (*[25]uint32)(p)[24] > limits[v1] {
 		v1++
 	}
 	if v1 > 2 {
 		v1 = 2
 	}
-	d := ldPtr(p, 28)
+	d := (*[8]unsafe.Pointer)(p)[7]
 	off := uintptr(16 * v1)
 	var res uint32
 	if C.dword_587000_87412 == -1 {
-		stU32(d, 76, memmap.Uint32(0x5D4594, 814568+off))
-		stU32(d, 60, memmap.Uint32(0x5D4594, 814564+off))
+		(*[22]uint32)(d)[19] = memmap.Uint32(0x5D4594, 814568+off)
+		(*[22]uint32)(d)[15] = memmap.Uint32(0x5D4594, 814564+off)
 		res = memmap.Uint32(0x5D4594, 814564+off)
 	} else {
-		stU32(d, 76, memmap.Uint32(0x5D4594, 814560+off))
-		stU32(d, 60, memmap.Uint32(0x5D4594, 814556+off))
+		(*[22]uint32)(d)[19] = memmap.Uint32(0x5D4594, 814560+off)
+		(*[22]uint32)(d)[15] = memmap.Uint32(0x5D4594, 814556+off)
 		res = memmap.Uint32(0x5D4594, 814556+off)
 	}
-	stU32(d, 84, res)
+	(*[22]uint32)(d)[21] = res
 	return C.int(res)
 }
 
@@ -235,7 +236,7 @@ func sub_43B340() C.int {
 	if C.dword_5d4594_815056 == 0 {
 		return 0
 	}
-	return C.int(ldU16(C.dword_5d4594_814624, 163))
+	return C.int(binary.LittleEndian.Uint16((*[165]byte)(C.dword_5d4594_814624)[163:]))
 }
 
 //export sub_43B6D0

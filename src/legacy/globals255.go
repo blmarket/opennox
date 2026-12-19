@@ -51,7 +51,7 @@ func nox_xxx_xferReadScriptHandler_4F5580(a1 C.int, a2 *C.char) C.int {
 			if nox_common_gameFlags_check_40A5C0(0x600000) {
 				C.strcpy(a2, &v7[0])
 			} else {
-				stU32(intPtr(a1), 4, uint32(nox_script_indexByEvent(&v7[0])))
+				(*[2]uint32)(intPtr(a1))[1] = uint32(nox_script_indexByEvent(&v7[0]))
 			}
 		}
 	} else {
@@ -63,7 +63,7 @@ func nox_xxx_xferReadScriptHandler_4F5580(a1 C.int, a2 *C.char) C.int {
 				rw255(unsafe.Pointer(a2), v5)
 				done = true
 			}
-		} else if v4 := C.int(ldU32(intPtr(a1), 4)); v4 != -1 {
+		} else if v4 := C.int((*[2]uint32)(intPtr(a1))[1]); v4 != -1 {
 			// (The names of the scripts are never of none.)
 			if name := nox_script_callbackName(int(v4)); name != nil {
 				v5 = C.strlen(name)
@@ -154,7 +154,7 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 	p := intPtr(a2)
 	act := (*server.AIStackItem)(p)
 	var v11 [256]C.char
-	C.strcpy(&v11[0], sub_534650(C.int(ldU32(p, 0))))
+	C.strcpy(&v11[0], sub_534650(C.int(*(*uint32)(p))))
 	// The size and the count (of their low bytes only).
 	var v10, v8 C.int
 	*(*uint8)(unsafe.Pointer(&v10)) = uint8(C.strlen(&v11[0]))
@@ -162,20 +162,20 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 	rw255(unsafe.Pointer(&v11[0]), C.size_t(uint8(v10)))
 	v11[uint8(v10)] = 0
 	v3 := nox_xxx_actionByName_534670(&v11[0])
-	stU32(p, 0, uint32(v3))
+	*(*uint32)(p) = uint32(v3)
 	*(*uint8)(unsafe.Pointer(&v8)) = memmap.Uint8(0x587000, uintptr(255604+16*v3))
 	rw255(unsafe.Pointer(&v8), 1)
 	words := (*[1 << 12]uint32)(p)
 	for v4 := C.int(0); v4 < C.int(uint8(v8)); v4++ {
 		v5 := unsafe.Pointer(&words[1+2*v4])
-		result := memmap.Uint32(0x587000, uintptr(255608+4*(uint32(v4)+4*ldU32(p, 0))))
+		result := memmap.Uint32(0x587000, uintptr(255608+4*(uint32(v4)+4**(*uint32)(p))))
 		switch result {
 		case 0:
 			rw255(v5, 8)
 		case 1:
 			if nox_crypt_IsReadOnly() != 0 {
 				rw255(v5, 4)
-			} else if v := ldU32(v5, 0); v != 0 {
+			} else if v := *(*uint32)(v5); v != 0 {
 				rw255(unsafe.Pointer(&AsObjectP(intPtr(C.int(v))).ScriptIDVal), 4)
 			} else {
 				v9 := C.int(0)
@@ -184,7 +184,7 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 		case 2:
 			if nox_crypt_IsReadOnly() != 0 {
 				rw255(v5, 4)
-			} else if v := ldU32(v5, 0); v != 0 {
+			} else if v := *(*uint32)(v5); v != 0 {
 				rw255(intPtr(C.int(v)), 4)
 			} else {
 				v9 := C.int(0)
@@ -217,29 +217,29 @@ func nox_xxx_tileReadOne_422A40(a1 C.int, a2 *C.uint8_t) C.uchar {
 	// used.
 	v2 := unsafe.Pointer(a2)
 	// The byte and the short of the reads (of the ones before of the reads that fail).
-	b := ldU8(v2, 0)
+	b := *(*uint8)(v2)
 	rw255(unsafe.Pointer(&b), 1)
-	w := ldU16(v2, 4)
-	stU32(v2, 0, uint32(b))
+	w := (*[3]uint16)(v2)[2]
+	*(*uint32)(v2) = uint32(b)
 	rw255(unsafe.Pointer(&w), 2)
-	b8 := ldU8(v2, 8)
-	stU32(v2, 4, uint32(int32(int16(w))))
+	b8 := (*[13]uint8)(v2)[8]
+	(*[5]uint32)(v2)[1] = uint32(int32(int16(w)))
 	b = b8
 	rw255(unsafe.Pointer(&b), 1)
-	b12 := ldU8(v2, 12)
-	stU32(v2, 8, uint32(b))
+	b12 := (*[13]uint8)(v2)[12]
+	(*[5]uint32)(v2)[2] = uint32(b)
 	b = b12
 	rw255(unsafe.Pointer(&b), 1)
-	v6 := ldPtr(v2, 16)
-	stU32(v2, 12, uint32(b))
+	v6 := (*[5]unsafe.Pointer)(v2)[4]
+	(*[5]uint32)(v2)[3] = uint32(b)
 	var v15 uint8
-	for ; v6 != nil; v6 = ldPtr(v6, 16) {
+	for ; v6 != nil; v6 = (*[5]unsafe.Pointer)(v6)[4] {
 		v15++
 	}
 	rw255(unsafe.Pointer(&v15), 1)
 	var result C.uchar
 	if nox_crypt_IsReadOnly() != 0 {
-		stU32(v2, 16, 0)
+		(*[5]uint32)(v2)[4] = 0
 		v12 := v2
 		for v10 := 0; v10 < int(v15); v10++ {
 			v13 := nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0)
@@ -251,18 +251,18 @@ func nox_xxx_tileReadOne_422A40(a1 C.int, a2 *C.uint8_t) C.uchar {
 			v13.field_8 = C.uint32_t(b)
 			result = C.uchar(rw255(unsafe.Pointer(&b), 1))
 			v13.field_12 = C.uint32_t(b)
-			stU32(v12, 16, uint32(uintptr(unsafe.Pointer(v13))))
+			(*[5]uint32)(v12)[4] = uint32(uintptr(unsafe.Pointer(v13)))
 			v12 = unsafe.Pointer(v13)
 		}
 	} else {
-		for i := ldPtr(v2, 16); i != nil; i = ldPtr(i, 16) {
-			b = ldU8(i, 0)
+		for i := (*[5]unsafe.Pointer)(v2)[4]; i != nil; i = (*[5]unsafe.Pointer)(i)[4] {
+			b = *(*uint8)(i)
 			rw255(unsafe.Pointer(&b), 1)
-			w = ldU16(i, 4)
+			w = (*[3]uint16)(i)[2]
 			rw255(unsafe.Pointer(&w), 2)
-			b = ldU8(i, 8)
+			b = (*[13]uint8)(i)[8]
 			rw255(unsafe.Pointer(&b), 1)
-			b = ldU8(i, 12)
+			b = (*[13]uint8)(i)[12]
 			result = C.uchar(rw255(unsafe.Pointer(&b), 1))
 		}
 	}

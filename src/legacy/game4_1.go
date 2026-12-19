@@ -4,6 +4,7 @@ package legacy
 #include <stdint.h>
 */
 import "C"
+import "unsafe"
 
 // Functions of GAME4_1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -11,8 +12,8 @@ import "C"
 //export sub_509FF0
 func sub_509FF0(a1 C.int) C.int {
 	p := intPtr(a1)
-	if ldU8(ldPtr(p, 0), 16)&0x20 != 0 {
-		stU32(p, 0, 0)
+	if (*[17]uint8)(*(*unsafe.Pointer)(p))[16]&0x20 != 0 {
+		*(*uint32)(p) = 0
 	}
 	return a1
 }
@@ -30,9 +31,9 @@ func nox_xxx_mobActionGet_50A020(a1 C.int) C.int {
 //export nox_xxx_monsterIsActionScheduled_50A090
 func nox_xxx_monsterIsActionScheduled_50A090(a1, a2 C.int) C.int {
 	// Whether an action below the current one in the stack is a2.
-	ud := ldPtr(intPtr(a1), 748)
-	for i := int(int8(ldU8(ud, 544))) - 1; i >= 0; i-- {
-		if ldU32(ud, 552+24*i) == uint32(a2) {
+	ud := AsObjectP(intPtr(a1)).UpdateData
+	for i := int(int8(uint8(asMonsterUpdate(ud).AIStackInd))) - 1; i >= 0; i-- {
+		if asMonsterUpdate(ud).AIStack[i].Action == uint32(a2) {
 			return 1
 		}
 	}
@@ -54,11 +55,11 @@ func sub_511CE0(a1 *C.uint32_t, a2 C.int) C.int {
 //export sub_515C80
 func sub_515C80(a1 C.int, a2 *C.uint8_t) C.int {
 	p := intPtr(a1)
-	if p == nil || ldU8(p, 8)&2 == 0 {
+	if p == nil || uint8(AsObjectP(p).ObjClass)&2 == 0 {
 		return a1
 	}
-	ud := ldPtr(p, 748)
-	stU8(ud, 1332, uint8(*a2))
+	ud := AsObjectP(p).UpdateData
+	(*[1333]uint8)(ud)[1332] = uint8(*a2)
 	return C.int(uintptr(ud))
 }
 
@@ -67,18 +68,18 @@ func sub_51D300(a1, a2 C.int, a3 C.char) C.int {
 	// Adds (a2, a3) to the list of up to 31 at 92, unless it is there. The byte of an entry is
 	// compared with a3 as in C: unsigned with signed.
 	p := intPtr(a1)
-	n := int(ldU8(p, 476))
+	n := int((*[477]uint8)(p)[476])
 	if n >= 31 || a1 == a2 {
 		return 0
 	}
 	for i := 0; i < n; i++ {
-		if ldU32(p, 92+8*i) == uint32(a2) && C.int(ldU8(p, 96+8*i)) == C.int(a3) {
+		if uint32(uintptr(unsafe.Pointer(asWaypoint(p).Points[i].Waypoint))) == uint32(a2) && C.int(asWaypoint(p).Points[i].Ind) == C.int(a3) {
 			return 0
 		}
 	}
-	stU32(p, 92+8*n, uint32(a2))
-	c := ldU8(p, 476)
-	stU8(p, 476, c+1)
-	stU8(p, 96+8*int(c), uint8(a3))
+	asWaypoint(p).Points[n].Waypoint = asWaypoint(intPtr(a2))
+	c := (*[477]uint8)(p)[476]
+	(*[477]uint8)(p)[476] = c + 1
+	asWaypoint(p).Points[int(c)].Ind = uint8(a3)
 	return 1
 }

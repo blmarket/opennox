@@ -36,17 +36,17 @@ func sub_438E30(a1 *C.uint32_t, a2 C.int) C.int {
 	// position of a1 and their offsets (at 16 and 20).
 	p := unsafe.Pointer(a1)
 	x, y := winPos(p)
-	dy := int32(ldU32(p, 100))
-	img := ldPtr(p, 60)
-	if ldU32(p, 36)&6 != 0 {
-		img = ldPtr(p, 76)
+	dy := int32((*[26]uint32)(p)[25])
+	img := (*[16]unsafe.Pointer)(p)[15]
+	if (*[10]uint32)(p)[9]&6 != 0 {
+		img = (*[20]unsafe.Pointer)(p)[19]
 	}
-	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x+int32(ldU32(p, 96))), int(y+dy))
-	for c := ldPtr(p, 400); c != nil; c = ldPtr(c, 388) {
-		if ldU8(c, 4)&0x10 == 0 && ldU32(c, 44) == 2048 {
-			s := (*wchar2_t)(ldPtr(ldPtr(c, 32), 0))
+	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x+int32((*[26]uint32)(p)[24])), int(y+dy))
+	for c := (*[101]unsafe.Pointer)(p)[100]; c != nil; c = (*[98]unsafe.Pointer)(c)[97] {
+		if (*[5]uint8)(c)[4]&0x10 == 0 && (*[12]uint32)(c)[11] == 2048 {
+			s := (*wchar2_t)(*(*unsafe.Pointer)((*[9]unsafe.Pointer)(c)[8]))
 			nox_xxx_drawSetTextColor_434390(int(int32(C.nox_color_white_2523948)))
-			nox_xxx_drawStringStyle_43F7B0(ldPtr(c, 236), s, int(x+int32(ldU32(c, 16))), int(y+int32(ldU32(c, 20))))
+			nox_xxx_drawStringStyle_43F7B0((*[60]unsafe.Pointer)(c)[59], s, int(x+int32((*[12]uint32)(c)[4])), int(y+int32((*[12]uint32)(c)[5])))
 		}
 	}
 	return 1
@@ -72,10 +72,10 @@ func sub_4625D0(a1 *C.uint32_t) C.int {
 	if y+int32(h) > 0 {
 		nox_xxx_drawSetTextColor_434390(int(int32(C.nox_color_white_2523948)))
 		cell := intPtr(C.int(C.dword_5d4594_1062480))
-		if cell != nil && ldPtr(cell, 0) != nil {
-			stU32(ldPtr(cell, 0), 12, uint32(x+int32(w)/2))
-			stU32(ldPtr(cell, 0), 16, uint32(y+int32(h)/2))
-			ccall.CallVoidPtr2(ldPtr(ldPtr(cell, 0), 300), memmap.PtrOff(0x5D4594, 1049732), ldPtr(cell, 0))
+		if cell != nil && *(*unsafe.Pointer)(cell) != nil {
+			(*[5]uint32)(*(*unsafe.Pointer)(cell))[3] = uint32(x + int32(w)/2)
+			(*[5]uint32)(*(*unsafe.Pointer)(cell))[4] = uint32(y + int32(h)/2)
+			ccall.CallVoidPtr2((*[76]unsafe.Pointer)(*(*unsafe.Pointer)(cell))[75], memmap.PtrOff(0x5D4594, 1049732), *(*unsafe.Pointer)(cell))
 		}
 		if s := sub_42E8E0(35, 1); s != nil {
 			nox_xxx_drawString_43F6E0(intPtr(C.int(C.dword_5d4594_1063636)), s, int(x+22), int(y+41))
@@ -91,12 +91,12 @@ func sub_48C9F0(a1 *C.int) C.int {
 	// window a1 (at 60) at its position and its point of the images (at 96 and 100).
 	p := unsafe.Pointer(a1)
 	x, y := winPos(p)
-	x += int32(ldU32(p, 96))
-	y += int32(ldU32(p, 100))
+	x += int32((*[26]uint32)(p)[24])
+	y += int32((*[26]uint32)(p)[25])
 	if C.dword_8531A0_2576 != 0 {
 		s := nox_strman_loadString_40F1D0(internCStr("observermode"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\guiobs.c"), 41)
 		nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(intPtr(C.int(C.dword_5d4594_1193712+36))), s)
-		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(ldPtr(p, 60)), int(x), int(y))
+		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)((*[16]unsafe.Pointer)(p)[15]), int(x), int(y))
 	}
 	return 1
 }
@@ -114,12 +114,12 @@ func nox_xxx_bookDrawIconFn_45CB30(a1 *C.uint32_t) C.int {
 	}
 	var img unsafe.Pointer
 	if C.dword_5d4594_1046868 != 0 {
-		if C.dword_5d4594_1046868 != 1 || ldU8(pl, 2251) != 2 ||
-			ldU32(pl, 4232) == 0 && (!nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096)) {
+		if C.dword_5d4594_1046868 != 1 || uint8(AsPlayerP(pl).PlayerClass()) != 2 ||
+			(*[1059]uint32)(pl)[1058] == 0 && (!nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096)) {
 			return 1
 		}
 		img = nox_xxx_spellIcon_424A90(int(int32(spell() + 74)))
-	} else if ldU8(pl, 2251) != 0 {
+	} else if uint8(AsPlayerP(pl).PlayerClass()) != 0 {
 		img = nox_xxx_spellIcon_424A90(int(int32(spell())))
 	} else {
 		img = unsafe.Pointer(nox_xxx_spellGetAbilityIcon_425310(int(int32(spell())), 0))

@@ -7,7 +7,12 @@ extern uint32_t dword_5d4594_1569672;
 extern uint32_t dword_5d4594_2386836;
 */
 import "C"
-import "unsafe"
+import (
+	"math"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the teams of the fewest players, the removes of the members of the teams (of the
 // units of the players), the resets of the spells and of the imaginary casters, and the moves of
@@ -40,8 +45,8 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *C.uint32_t {
 		return (*C.uint32_t)(a1p)
 	}
 	a2 := uint32(uintptr(a2p))
-	if ldU32(a1p, 44) == a2 {
-		stU32(a1p, 44, ldU32(a2p, 0))
+	if (*[12]uint32)(a1p)[11] == a2 {
+		(*[12]uint32)(a1p)[11] = *(*uint32)(a2p)
 	} else {
 		result := (*C.uint32_t)(intPtr(nox_xxx_teamCheckSmth_418C60(C.int(uintptr(a1p)))))
 		if result == nil {
@@ -53,10 +58,10 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *C.uint32_t {
 				return nil
 			}
 		}
-		*result = C.uint32_t(ldU32(a2p, 0))
+		*result = C.uint32_t(*(*uint32)(a2p))
 	}
-	stU32(a2p, 0, 0)
-	stU8(a2p, 4, 0)
+	*(*uint32)(a2p) = 0
+	(*[5]uint8)(a2p)[4] = 0
 	v3 := nox_xxx_getFirstPlayerUnit_4DA7C0()
 	if v3 == nil {
 		return nil
@@ -68,12 +73,12 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *C.uint32_t {
 		}
 	}
 	p := unsafe.Pointer(v3)
-	v4 := ldPtr(p, 748)
-	sub_4D97E0(C.int(ldU8(ldPtr(v4, 276), 2064)))
-	sub_4E8110(C.int(ldU8(ldPtr(v4, 276), 2064)))
+	v4 := AsObjectP(p).UpdateData
+	sub_4D97E0(C.int(asPlayerUpdate(v4).Player.PlayerInd))
+	sub_4E8110(C.int(asPlayerUpdate(v4).Player.PlayerInd))
 	nox_xxx_monsterMarkUpdate_4E8020(v3)
-	for i := ldPtr(p, 516); i != nil; i = ldPtr(i, 512) {
-		if ldU8(i, 8)&6 != 0 {
+	for i := unsafe.Pointer(AsObjectP(p).Field129); i != nil; i = unsafe.Pointer(AsObjectP(i).Field128) {
+		if uint8(AsObjectP(i).ObjClass)&6 != 0 {
 			nox_xxx_monsterMarkUpdate_4E8020((*nox_object_t)(i))
 		}
 	}
@@ -90,15 +95,15 @@ func nox_xxx_Fn_4FCAC0(a1, a2 C.int) C.int {
 	nox_alloc_class_free_all((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668))
 	C.dword_5d4594_1569672 = 0
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		v3 := ldPtr(unsafe.Pointer(u), 748)
-		stU8(v3, 188, 0)
-		stU32(v3, 216, 0)
-		stU32(v3, 192, 0)
-		stU32(v3, 196, 0)
-		stU32(v3, 200, 0)
-		stU32(v3, 204, 0)
-		stU32(v3, 208, 0)
-		stU8(v3, 212, 0)
+		v3 := AsObjectP(unsafe.Pointer(u)).UpdateData
+		(*[189]uint8)(v3)[188] = 0
+		(*[55]uint32)(v3)[54] = 0
+		(*[55]uint32)(v3)[48] = 0
+		(*[55]uint32)(v3)[49] = 0
+		(*[55]uint32)(v3)[50] = 0
+		(*[55]uint32)(v3)[51] = 0
+		(*[55]uint32)(v3)[52] = 0
+		(*[213]uint8)(v3)[212] = 0
 	}
 	if a2 != 0 && nox_setImaginaryCaster() == 0 {
 		return 0
@@ -116,36 +121,36 @@ func nox_server_scriptMoveTo_5123C0(a1, a2 C.int) *C.int {
 	// is the flags of a dead a1, the move of the monster, the result of the go of the mover a1,
 	// or none.
 	p, wp := intPtr(a1), intPtr(a2)
-	flags := ldU32(p, 16)
+	flags := uint32(AsObjectP(p).ObjFlags)
 	if int8(uint8(flags>>8)) < 0 {
 		return (*C.int)(intPtr(C.int(flags)))
 	}
-	if ldU8(p, 8)&2 != 0 {
-		v3 := ldPtr(p, 748)
+	if uint8(AsObjectP(p).ObjClass)&2 != 0 {
+		v3 := AsObjectP(p).UpdateData
 		nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(p))
 		if v := pushAction(p, 32, "nox_server_scriptMoveTo_5123C0"); v != nil {
-			stU32(v, 4, 8)
+			(*server.AIStackItem)(v).Args[0] = uintptr(8)
 		}
-		if ldU8(wp, 476) != 0 {
+		if asWaypoint(wp).PointsCnt != 0 {
 			if v := pushAction(p, 10, "nox_server_scriptMoveTo_5123C0"); v != nil {
-				stU32(v, 4, uint32(a2))
-				stU8(v, 12, ldU8(v3, 1332))
+				(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
+				(*[13]uint8)(v)[12] = uint8(asMonsterUpdate(v3).Field333)
 			}
 		}
 		res := pushAction(p, 8, "nox_server_scriptMoveTo_5123C0")
 		if res != nil {
-			stU32(res, 4, ldU32(wp, 8))
-			stU32(res, 8, ldU32(wp, 12))
-			stU32(res, 12, 0)
+			(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(asWaypoint(wp).PosVec.X))
+			(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(asWaypoint(wp).PosVec.Y))
+			(*server.AIStackItem)(res).Args[2] = uintptr(0)
 		}
 		return (*C.int)(res)
 	}
-	if uint32(ldU16(p, 4)) == uint32(C.dword_5d4594_2386836) {
+	if uint32(AsObjectP(p).TypeInd) == uint32(C.dword_5d4594_2386836) {
 		return (*C.int)(intPtr(nox_xxx_moverGoTo_5124C0((*C.uint32_t)(p), (*C.uint32_t)(wp))))
 	}
 	for i := nox_server_getFirstObject_4DA790(); i != nil; i = nox_server_getNextObject_4DA7A0(i) {
 		ip := unsafe.Pointer(i)
-		if uint32(ldU16(ip, 4)) == uint32(C.dword_5d4594_2386836) && ldU32(ldPtr(ip, 748), 32) == ldU32(p, 40) {
+		if uint32(AsObjectP(ip).TypeInd) == uint32(C.dword_5d4594_2386836) && (*[9]uint32)(AsObjectP(ip).UpdateData)[8] == AsObjectP(p).Extent {
 			nox_xxx_moverGoTo_5124C0((*C.uint32_t)(ip), (*C.uint32_t)(wp))
 		}
 	}

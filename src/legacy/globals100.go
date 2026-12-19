@@ -17,30 +17,30 @@ func nox_xxx_updateTrapDoor_53DE80(a1 *C.uint32_t) *C.int {
 	// last value of the C code, of the statuses or the frame (of no use to the updates).
 	p := unsafe.Pointer(a1)
 	obj := (*nox_object_t)(p)
-	data := ldPtr(p, 700)
+	data := AsObjectP(p).CollideData
 	var res uint32
-	if ldU32(p, 16)&0x1000000 != 0 {
-		res = ldU32(p, 20)
+	if uint32(AsObjectP(p).ObjFlags)&0x1000000 != 0 {
+		res = AsObjectP(p).Field5
 		switch st := uint8(res); {
 		case st&2 != 0:
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 2)
 			nox_xxx_unitSetXStatus_4E4800(obj, 8)
 		case st&4 != 0:
-			res = ldU32(data, 16)
+			res = (*[7]uint32)(data)[4]
 			if gameFrame() >= res {
 				nox_xxx_unitUnsetXStatus_4E4780(obj, 4)
 				nox_xxx_unitSetXStatus_4E4800(obj, 8)
 			}
 		default:
-			stU32(data, 24, 0)
+			(*[7]uint32)(data)[6] = 0
 		}
 	} else {
-		res = ldU32(data, 16)
+		res = (*[7]uint32)(data)[4]
 		if res != 0 && gameFrame() >= res {
 			nox_xxx_unitSetOnOff_4E4670(C.int(uintptr(p)), 1)
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 2)
 			nox_xxx_unitSetXStatus_4E4800(obj, 4)
-			stU32(data, 16, ldU32(data, 16)+5*gameFPS())
+			(*[7]uint32)(data)[4] = (*[7]uint32)(data)[4] + 5*gameFPS()
 			nox_xxx_aud_501960(874, obj, 0, 0)
 		}
 	}

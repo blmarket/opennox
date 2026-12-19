@@ -5,6 +5,8 @@ package legacy
 */
 import "C"
 import (
+	"unsafe"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -15,8 +17,8 @@ import (
 //export nox_xxx_playerAnimCheck_4372B0
 func nox_xxx_playerAnimCheck_4372B0() C.int {
 	// Whether the drawable of the player (if any) is of the animations 1, 2 or 51 (at 276).
-	if p := ldPtr(memmap.PtrOff(0x852978, 8), 0); p != nil {
-		if v := ldU32(p, 276); v != 1 && v != 2 && v != 51 {
+	if p := *(*unsafe.Pointer)(memmap.PtrOff(0x852978, 8)); p != nil {
+		if v := uint32(uintptr(unsafe.Pointer(asPlayerUpdate(p).Player))); v != 1 && v != 2 && v != 51 {
 			return 0
 		}
 	}
@@ -128,7 +130,7 @@ func sub_46E1E0(a1 C.int) C.int {
 func sub_48D560(a1 C.ushort) C.int {
 	// Whether a1 is of the votes (of values at 8) of the list at 1197340.
 	for p := listNext(memmap.PtrOff(0x5D4594, 1197340)); p != nil; p = listNext(p) {
-		if ldU32(p, 8) == uint32(a1) {
+		if (*[3]uint32)(p)[2] == uint32(a1) {
 			return 1
 		}
 	}

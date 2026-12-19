@@ -20,10 +20,10 @@ func sub_980523(unit *nox_object_t) {
 		return
 	}
 	u := unsafe.Pointer(unit)
-	for it := ldPtr(u, 504); it != nil; it = ldPtr(it, 496) {
-		if ldU32(it, 8)&0x2000000 != 0 && ldU32(it, 16)&0x100 != 0 {
+	for it := unsafe.Pointer(AsObjectP(u).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		if uint32(AsObjectP(it).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(it).ObjFlags)&0x100 != 0 {
 			if nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(it))&0x3000000 != 0 {
-				stU32(ldPtr(ldPtr(u, 748), 276), 2500, uint32(uintptr(it)))
+				(*[626]uint32)(unsafe.Pointer(asPlayerUpdate(AsObjectP(u).UpdateData).Player))[625] = uint32(uintptr(it))
 			}
 		}
 	}

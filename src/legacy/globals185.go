@@ -10,24 +10,24 @@ import "unsafe"
 //export sub_5095E0
 func sub_5095E0() C.int {
 	// Of the lowest scores.
-	return dmWinner(0x7FFFFFFF, 2140, func(v, best int32) bool { return v <= best })
+	return dmWinner(0x7FFFFFFF, true, func(v, best int32) bool { return v <= best })
 }
 
 //export sub_5098A0
 func sub_5098A0() C.int {
 	// Of the highest scores.
-	return dmWinner(-0x80000000, 2136, func(v, best int32) bool { return v >= best })
+	return dmWinner(-0x80000000, false, func(v, best int32) bool { return v >= best })
 }
 
 // dmWinner sets the flag 8 of the game, and reports the winner of the best score (of the signed
 // compares, from best, of the last of the best): of the active teams (at 52), then of the units of
 // the players of no teams, not observers (of the flag 1 at 3680), of their scores at off. It
 // reports no team of a tie (of the best of a previous one, team or unit of its kind).
-func dmWinner(best int32, off int, better func(v, best int32) bool) C.int {
+func dmWinner(best int32, fewest bool, better func(v, best int32) bool) C.int {
 	var team, unit unsafe.Pointer
 	tie := false
 	for i := nox_server_teamFirst_418B10(); i != nil; i = nox_server_teamNext_418B60(i) {
-		if v := int32(ldU32(unsafe.Pointer(i), 52)); better(v, best) {
+		if v := int32(asTeamP(unsafe.Pointer(i)).Lessons); better(v, best) {
 			tie = v == best && team != nil
 			best = v
 			team = unsafe.Pointer(i)
@@ -38,11 +38,15 @@ func dmWinner(best int32, off int, better func(v, best int32) bool) C.int {
 		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p)+48)) != 0 {
 			continue
 		}
-		pl := ldPtr(ldPtr(p, 748), 276)
-		if ldU8(pl, 3680)&1 != 0 {
+		pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
+		if uint8(AsPlayerP(pl).Field3680)&1 != 0 {
 			continue
 		}
-		if v := int32(ldU32(pl, off)); better(v, best) {
+		v := AsPlayerP(pl).Lessons
+		if fewest {
+			v = int32(AsPlayerP(pl).Field2140)
+		}
+		if better(v, best) {
 			tie = v == best && unit != nil
 			best = v
 			unit = p
@@ -78,12 +82,12 @@ func nox_server_checkVictory_509A60() {
 		var team, unit unsafe.Pointer
 		for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 			p := unsafe.Pointer(u)
-			pl := ldPtr(ldPtr(p, 748), 276)
-			if ldU8(pl, 3680)&1 != 0 || ldU32(pl, 2140) >= limit {
+			pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
+			if uint8(AsPlayerP(pl).Field3680)&1 != 0 || AsPlayerP(pl).Field2140 >= limit {
 				continue
 			}
 			if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p)+48)) != 0 {
-				t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(ldU8(p, 52))))
+				t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p).TeamVal.ID))))
 				if team == nil {
 					team = t
 				} else if team != t {
@@ -115,7 +119,7 @@ func nox_server_checkVictory_509A60() {
 		return
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		if int32(ldU32(unsafe.Pointer(t), 52)) >= limit {
+		if int32((*[14]uint32)(unsafe.Pointer(t))[13]) >= limit {
 			nox_xxx_setGameFlags_40A4D0(8)
 			nox_xxx_netSendDMTeamWinner_4D8BF0(C.int(uintptr(unsafe.Pointer(t))), 0)
 			return
@@ -123,8 +127,8 @@ func nox_server_checkVictory_509A60() {
 	}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		p := unsafe.Pointer(u)
-		pl := ldPtr(ldPtr(p, 748), 276)
-		if ldU8(pl, 3680)&1 == 0 && int32(ldU32(pl, 2136)) >= limit {
+		pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
+		if uint8(AsPlayerP(pl).Field3680)&1 == 0 && int32(uint32(AsPlayerP(pl).Lessons)) >= limit {
 			nox_xxx_setGameFlags_40A4D0(8)
 			nox_xxx_netSendDMWinner_4D8B90(C.int(uintptr(p)), 0)
 			break

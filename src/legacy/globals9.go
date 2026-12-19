@@ -14,6 +14,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -55,7 +57,7 @@ func sub_410550(a1 C.short) C.int {
 	// The wall of the secret wall with the id (at 10 of the wall) a1.
 	for v := C.int(uintptr(nox_xxx_wallSecretGetFirstWall_410780())); v != 0; v = nox_xxx_wallSecretNext_410790((*C.int)(intPtr(v))) {
 		w := (*C.nox_wall_secret_t)(intPtr(v))
-		if C.int(ldU16(intPtr(C.int(w.wall)), 10)) == C.int(a1) {
+		if C.int((*[6]uint16)(intPtr(C.int(w.wall)))[5]) == C.int(a1) {
 			return C.int(w.wall)
 		}
 	}
@@ -85,7 +87,7 @@ func sub_41F800(a1 *C.char) C.int {
 func nox_xxx_spellBoxPointToWnd_45DE60(a1, a2, a3 C.int) C.int {
 	// The button (of 5, at 212) of the spell box at the point.
 	for i := 0; ; i++ {
-		if nox_xxx_wndPointInWnd_46AAB0((*C.uint)(ldPtr(intPtr(a1), 212+4*i)), a2, a3) {
+		if nox_xxx_wndPointInWnd_46AAB0((*C.uint)(u32Ptr((*quickBar)(intPtr(a1)).Buttons[i])), a2, a3) {
 			return C.int(i)
 		}
 		if i+1 >= 5 {
@@ -180,11 +182,11 @@ func nox_xxx_xferIndexedDirection_509E20(a1 C.int, a2 *C.int2) C.int {
 func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 	// Removes the item (of the flag 0x400000) from the list of decays (by 468).
 	p := unsafe.Pointer(item)
-	res := C.int(ldU32(p, 16))
+	res := C.int(uint32(AsObjectP(p).ObjFlags))
 	if res&0x400000 == 0 {
 		return res
 	}
-	stU32(p, 16, uint32(res)&0xFFBFFFFF)
+	AsObjectP(p).ObjFlags = object.Flags(uint32(res) & 0xFFBFFFFF)
 	res = C.int(C.dword_5d4594_2386576)
 	if res == 0 {
 		return 0
@@ -192,16 +194,16 @@ func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 	var prev unsafe.Pointer
 	for intPtr(res) != p {
 		prev = intPtr(res)
-		res = C.int(ldU32(prev, 468))
+		res = C.int((*[118]uint32)(prev)[117])
 		if res == 0 {
 			return 0
 		}
 	}
 	if prev != nil {
-		res = C.int(ldU32(p, 468))
-		stU32(prev, 468, uint32(res))
+		res = C.int(AsObjectP(p).Field117)
+		(*[118]uint32)(prev)[117] = uint32(res)
 	} else {
-		C.dword_5d4594_2386576 = C.uint32_t(ldU32(p, 468))
+		C.dword_5d4594_2386576 = C.uint32_t(AsObjectP(p).Field117)
 	}
 	return res
 }
@@ -210,7 +212,7 @@ func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 func nox_xxx_decayDestroy_5117B0() C.int {
 	res := C.int(C.dword_5d4594_2386576)
 	for res != 0 {
-		next := C.int(ldU32(intPtr(res), 468))
+		next := C.int(AsObjectP(intPtr(res)).Field117)
 		nox_xxx_decay_5116F0((*C.nox_object_t)(intPtr(res)))
 		res = next
 	}
@@ -230,39 +232,39 @@ func sub_521290(a1 *C.int2) *C.nox_mapgen_room_t {
 func sub_5375A0(a1 C.int) {
 	// Removes the object (of the flag 1 at 464) from the list (by 460).
 	p := intPtr(a1)
-	if ldU8(p, 464)&1 == 0 || C.dword_5d4594_2488604 == 0 {
+	if (*[465]uint8)(p)[464]&1 == 0 || C.dword_5d4594_2488604 == 0 {
 		return
 	}
 	var prev unsafe.Pointer
 	for v := intPtr(C.int(C.dword_5d4594_2488604)); v != p; {
 		prev = v
-		v = ldPtr(v, 460)
+		v = (*[116]unsafe.Pointer)(v)[115]
 		if v == nil {
 			return
 		}
 	}
 	if prev != nil {
-		stU32(prev, 460, ldU32(p, 460))
+		(*[116]uint32)(prev)[115] = (*[116]uint32)(p)[115]
 	} else {
-		C.dword_5d4594_2488604 = C.uint32_t(ldU32(p, 460))
+		C.dword_5d4594_2488604 = C.uint32_t((*[116]uint32)(p)[115])
 	}
 	if uint32(a1) == uint32(C.dword_5d4594_2488608) {
 		C.dword_5d4594_2488608 = C.uint32_t(uintptr(prev))
 	}
-	stU32(p, 460, 0xFFFFFFFF)
-	stU8(p, 464, ldU8(p, 464)&0xFE)
+	(*[116]uint32)(p)[115] = 0xFFFFFFFF
+	(*[465]uint8)(p)[464] = (*[465]uint8)(p)[464] & 0xFE
 }
 
 //export sub_548860
 func sub_548860(a1 C.int, a2 C.short) {
 	// Turns the monster by a2, modulo 256. (The C code also adds 256 while the direction is below
 	// 0, but it is unsigned.)
-	ud := ldPtr(intPtr(a1), 748)
-	v := ldU16(ud, 40) + uint16(a2)
+	ud := AsObjectP(intPtr(a1)).UpdateData
+	v := (*[21]uint16)(ud)[20] + uint16(a2)
 	for v >= 256 {
 		v -= 256
 	}
-	stU16(ud, 40, v)
+	(*[21]uint16)(ud)[20] = v
 	sub_548830(C.int(uintptr(ud)))
 }
 
@@ -275,7 +277,7 @@ func nox_xxx_playerApplyProtectionCRC_56FD50(a1 C.int, a2 unsafe.Pointer, a3 C.i
 	if p := sub_56F590(a1); p != nil {
 		var v3 C.int
 		for v5 := C.int(1); v5 < a3; v5++ {
-			v3 |= sub_56FCB0(v5, C.int(ldU32(a2, 4*int(v5))))
+			v3 |= sub_56FCB0(v5, C.int(unsafe.Slice((*uint32)(a2), a3)[v5]))
 		}
 		if C.uint32_t(v3)^C.dword_5d4594_2516348 == p.value {
 			return 1

@@ -7,12 +7,12 @@ package legacy
 */
 import "C"
 import (
-	"github.com/opennox/opennox/v1/server"
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_spellBlink1_530380
@@ -98,7 +98,7 @@ func nox_xxx_spellTeleportCreateWake_530560(a1 C.int, a2 *C.int, a3 *C.uint32_t)
 	s := GetServer().S()
 	res := s.Frame() + s.TickRate()
 	wake.Field34 = res
-	return (*C.uint32_t)(unsafe.Pointer(uintptr(res)))
+	return (*C.uint32_t)(unsafe.Pointer(uintptr(res))) //pointeraudit:ignore The C return type carries the wake expiration frame.
 }
 
 //export sub_5305D0

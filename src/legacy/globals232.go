@@ -46,13 +46,14 @@ func isScanDigit(c int, hex bool) bool {
 // p of hex, of a sign) of digits, of none of no digits (of the digits of the exponent past it);
 // it converts them by strtof.
 func scanFloat(s unsafe.Pointer) (C.float, unsafe.Pointer, bool) {
+	src := unsafe.Slice((*byte)(s), cstrlen(s)+1)
 	i := 0
-	for isScanSpace(int(ldU8(s, i))) {
+	for isScanSpace(int(src[i])) {
 		i++
 	}
 	// (The next byte, or -1 of the end, of glibc's EOF.)
 	next := func() int {
-		c := int(ldU8(s, i))
+		c := int(src[i])
 		if c == 0 {
 			return -1
 		}
@@ -148,7 +149,7 @@ func scanFloat(s unsafe.Pointer) (C.float, unsafe.Pointer, bool) {
 	if end == p {
 		return 0, nil, false
 	}
-	return v, unsafe.Pointer(&unsafe.Slice((*byte)(s), i+1)[i]), true
+	return v, unsafe.Pointer(&src[i]), true
 }
 
 //export sub_536550
@@ -157,12 +158,12 @@ func sub_536550(a1 *C.char, a2 *C.uint32_t) C.int {
 	// the second past a first not scanned, and copies the word at 0 to 4.
 	p := unsafe.Pointer(a2)
 	if v, rest, ok := scanFloat(unsafe.Pointer(a1)); ok {
-		stU32(p, 0, math.Float32bits(float32(v)))
+		*(*uint32)(p) = math.Float32bits(float32(v))
 		if v, _, ok := scanFloat(rest); ok {
-			stU32(p, 8, math.Float32bits(float32(v)))
+			(*[3]uint32)(p)[2] = math.Float32bits(float32(v))
 		}
 	}
-	stU32(p, 4, ldU32(p, 0))
+	(*[3]uint32)(p)[1] = *(*uint32)(p)
 	return 1
 }
 

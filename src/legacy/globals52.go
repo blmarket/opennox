@@ -18,12 +18,12 @@ func sub_4CFE00() C.int {
 
 //export nox_xxx_mapGetTypeMB_4CFFA0
 func nox_xxx_mapGetTypeMB_4CFFA0(a1 unsafe.Pointer) C.int {
-	return C.int(nox_mapToGameFlags_4CFF50(int(int32(ldU32(a1, 1392)))))
+	return C.int(nox_mapToGameFlags_4CFF50(int(int32((*[349]uint32)(a1)[348]))))
 }
 
 //export sub_4CFFC0
 func sub_4CFFC0(a1 C.int) C.int {
-	return C.int(nox_mapToGameFlags_4CFF50(int(int32(ldU32(intPtr(a1), 28)))))
+	return C.int(nox_mapToGameFlags_4CFF50(int(int32((*[8]uint32)(intPtr(a1))[7]))))
 }
 
 //export sub_4D0C70
@@ -147,5 +147,5 @@ func sub_4E8E50() *C.uchar {
 func sub_4E6BD0(a1 C.int) C.int {
 	// Whether the object has a value at 556, of a frame (at 536) of now or the last one.
 	p := intPtr(a1)
-	return C.int(bool2int(ldU32(p, 556) != 0 && gameFrame()-ldU32(p, 536) <= 1))
+	return C.int(bool2int(AsObjectP(p).HealthData != nil && gameFrame()-AsObjectP(p).Frame134 <= 1))
 }

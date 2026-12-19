@@ -4,7 +4,13 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/libs/object"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of GAME4_2.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -45,13 +51,13 @@ func sub_521AA0(a1 *C.nox_mapgen_room_t, a2 C.int) C.int {
 func sub_522300(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
 	// Adds a2 first in the inventory of a1.
 	p, it := intPtr(a1), unsafe.Pointer(a2)
-	stU32(it, 500, 0)
-	stU32(it, 496, ldU32(p, 504))
-	if first := ldPtr(p, 504); first != nil {
-		stU32(first, 500, uint32(uintptr(it)))
+	(*[126]uint32)(it)[125] = 0
+	(*[126]uint32)(it)[124] = uint32(uintptr(unsafe.Pointer(AsObjectP(p).InvFirstItem)))
+	if first := unsafe.Pointer(AsObjectP(p).InvFirstItem); first != nil {
+		(*[126]uint32)(first)[125] = uint32(uintptr(it))
 	}
-	stU32(p, 504, uint32(uintptr(it)))
-	stU32(it, 492, uint32(a1))
+	(*[127]uint32)(p)[126] = uint32(uintptr(it))
+	(*[126]uint32)(it)[123] = uint32(a1)
 	return a2
 }
 
@@ -101,19 +107,22 @@ func nox_xxx_mapGenChkDecorFillsRoom_5241F0(a1 *C.nox_mapgen_decor_t, a2 *C.nox_
 
 //export nox_xxx_checkIsKillable_528190
 func nox_xxx_checkIsKillable_528190(a1 *C.nox_object_t) C.int {
-	hp := ldPtr(unsafe.Pointer(a1), 556)
+	hp := unsafe.Pointer(AsObjectP(unsafe.Pointer(a1)).HealthData)
 	if hp == nil {
 		return 0
 	}
-	return C.int(bool2int(ldU16(hp, 0) != 0 || ldU16(hp, 4) == 0))
+	return C.int(bool2int(*(*uint16)(hp) != 0 || (*server.HealthData)(hp).Max == 0))
 }
 
 //export sub_528950
 func sub_528950(a1, a2 C.int) C.int {
-	ud := ldPtr(intPtr(a1), 748)
-	n := int(ldU8(ud, 1129))
-	for i := 0; i < n; i++ {
-		if ldU32(ud, 1132+4*i) == uint32(a2) {
+	ud := AsObjectP(intPtr(a1)).UpdateData
+	// Native membership checks use the count byte even when it extends
+	// past the 16 normal slots into the following words of the update block.
+	data := asMonsterUpdate(ud)
+	refs := unsafe.Slice(&data.ObjectRefs[0], data.Field282_1)
+	for _, ref := range refs {
+		if ref == uint32(a2) {
 			return 1
 		}
 	}
@@ -135,21 +144,21 @@ func sub_52BA70(a1 C.int) C.int {
 		return 0
 	}
 	var v2, v3 bool
-	for it := ldPtr(intPtr(a1), 504); it != nil; it = ldPtr(it, 496) {
-		v4 := ldU32(it, 16)
+	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		v4 := uint32(AsObjectP(it).ObjFlags)
 		if v4&0x100 == 0 {
 			continue
 		}
-		v5 := ldU32(it, 8)
-		if v5&0x1001000 != 0 && ldU32(it, 12)&0x7FFE40C != 0 {
+		v5 := uint32(AsObjectP(it).ObjClass)
+		if v5&0x1001000 != 0 && uint32(AsObjectP(it).ObjSubClass)&0x7FFE40C != 0 {
 			if v3 {
-				stU32(it, 16, v4&^0x100)
+				AsObjectP(it).ObjFlags = object.Flags(v4 &^ 0x100)
 			} else {
 				v2 = true
 			}
-		} else if v5&0x2000000 != 0 && ldU8(it, 12)&2 != 0 {
+		} else if v5&0x2000000 != 0 && uint8(AsObjectP(it).ObjSubClass)&2 != 0 {
 			if v2 {
-				stU32(it, 16, v4&^0x100)
+				AsObjectP(it).ObjFlags = object.Flags(v4 &^ 0x100)
 			} else {
 				v3 = true
 			}
@@ -161,17 +170,17 @@ func sub_52BA70(a1 C.int) C.int {
 //export nox_xxx_isObjectMovable_52E020
 func nox_xxx_isObjectMovable_52E020(a1 C.int) C.uint {
 	p := intPtr(a1)
-	if ldU32(p, 16)&0x8068 != 0 {
+	if uint32(AsObjectP(p).ObjFlags)&0x8068 != 0 {
 		return 0
 	}
-	return C.uint((^ldU32(p, 8) >> 22) & 1)
+	return C.uint((^uint32(AsObjectP(p).ObjClass) >> 22) & 1)
 }
 
 //export sub_52F650
 func sub_52F650(a1 C.int) C.int {
-	v := ldPtr(intPtr(a1), 48)
+	v := (*[13]unsafe.Pointer)(intPtr(a1))[12]
 	if v == nil {
 		return 1
 	}
-	return C.int(bool2int(ldU32(v, 16)&0x8020 != 0))
+	return C.int(bool2int((*[5]uint32)(v)[4]&0x8020 != 0))
 }

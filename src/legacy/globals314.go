@@ -124,7 +124,7 @@ func sub_476AE0(vp *C.nox_draw_viewport_t, dr *C.nox_drawable) unsafe.Pointer {
 	if v7 < int32(C.dword_5d4594_3798820) || v7+v5 >= int32(C.dword_5d4594_3798820)+int32(C.dword_5d4594_3798800) ||
 		resY < int32(C.dword_5d4594_3798824) || resY+v6 >= int32(C.dword_5d4594_3798824)+int32(C.dword_5d4594_3798808) {
 		d.Field_86 = 0
-		return unsafe.Pointer(uintptr(uint32(resY)))
+		return unsafe.Pointer(uintptr(uint32(resY))) //pointeraudit:ignore The C return type carries a screen coordinate.
 	}
 	v10 := int32(C.nox_xxx_waypointCounterMB_587000_154948)
 	if v10 <= 0 {
@@ -133,7 +133,7 @@ func sub_476AE0(vp *C.nox_draw_viewport_t, dr *C.nox_drawable) unsafe.Pointer {
 	}
 	if v10-int32(d.Field_86) <= 1 && v10 > 0 {
 		d.Field_86 = uint32(v10)
-		return unsafe.Pointer(uintptr(uint32(resY)))
+		return unsafe.Pointer(uintptr(uint32(resY))) //pointeraudit:ignore The C return type carries a screen coordinate.
 	}
 	pitch := int(C.dword_5d4594_3798804)
 	row := int(resY) + int(C.dword_5d4594_3798840) - int(C.dword_5d4594_3798824)
@@ -736,11 +736,11 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 	clipL := int32(C.dword_5d4594_3807140)
 	clipT := int32(C.dword_5d4594_3807136)
 	if resX > clipR || v17 > clipB {
-		return (*C.int)(unsafe.Pointer(uintptr(uint32(resX))))
+		return (*C.int)(unsafe.Pointer(uintptr(uint32(resX)))) //pointeraudit:ignore The C return type carries a screen coordinate.
 	}
 	if resX < clipL {
 		if resX+v12 < clipL {
-			return (*C.int)(unsafe.Pointer(uintptr(uint32(resX))))
+			return (*C.int)(unsafe.Pointer(uintptr(uint32(resX)))) //pointeraudit:ignore The C return type carries a screen coordinate.
 		}
 		v10 = clipL - resX
 		v40 = v12 - (clipL - resX)
@@ -751,7 +751,7 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 	}
 	if v17 < clipT {
 		if v13+v17 < clipT {
-			return (*C.int)(unsafe.Pointer(uintptr(uint32(resX))))
+			return (*C.int)(unsafe.Pointer(uintptr(uint32(resX)))) //pointeraudit:ignore The C return type carries a screen coordinate.
 		}
 		v18 := clipT - v17
 		v17 = clipT
@@ -765,7 +765,7 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 		v41 = v13
 	}
 	if v40 <= 0 || v13 <= 0 {
-		return (*C.int)(unsafe.Pointer(uintptr(uint32(resX))))
+		return (*C.int)(unsafe.Pointer(uintptr(uint32(resX)))) //pointeraudit:ignore The C return type carries a screen coordinate.
 	}
 	v19 := int32(a6)
 	if v19 < v17 {
@@ -784,7 +784,7 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 		v40 = int32(a8) - v10 - resX
 	}
 	if v40 <= 0 {
-		return (*C.int)(unsafe.Pointer(uintptr(uint32(resX))))
+		return (*C.int)(unsafe.Pointer(uintptr(uint32(resX)))) //pointeraudit:ignore The C return type carries a screen coordinate.
 	}
 	for i := int32(0); i < v44; i++ {
 		if _, ok := runs.drawEdgeRow(nil, int(v43), 0, nil); !ok {

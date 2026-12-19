@@ -23,8 +23,8 @@ func sub_4E80C0(a1 C.char) C.int {
 	mask := ^(uint32(1) << (uint32(a1) & 31))
 	for ; p != nil; p = nox_server_getNextObject_4DA7A0(p) {
 		o := unsafe.Pointer(p)
-		stU32(o, 144, ldU32(o, 144)&mask)
-		stU32(o, 140, ldU32(o, 140)&mask)
+		(*[37]uint32)(o)[36] = (*[37]uint32)(o)[36] & mask
+		(*[37]uint32)(o)[35] = (*[37]uint32)(o)[35] & mask
 	}
 	return 0
 }
@@ -38,11 +38,11 @@ func sub_4E81D0(a1p *nox_object_t) C.int {
 		*memmap.PtrUint32(0x5D4594, 1567728) = uint32(res)
 	}
 	p := unsafe.Pointer(a1p)
-	if p == nil || C.int(ldU16(p, 4)) != res {
+	if p == nil || C.int(AsObjectP(p).TypeInd) != res {
 		return res
 	}
-	ud := ldPtr(p, 748)
-	stU32(ud, 4, 0)
+	ud := AsObjectP(p).UpdateData
+	(*[2]uint32)(ud)[1] = 0
 	return C.int(uintptr(ud))
 }
 
@@ -50,31 +50,31 @@ func sub_4E81D0(a1p *nox_object_t) C.int {
 func sub_4E7540(a1, a2 *nox_object_t) {
 	// Sets the player of the unit a1 (at 3604 of the player of the unit a2), with the frame.
 	p1, p2 := unsafe.Pointer(a1), unsafe.Pointer(a2)
-	if p1 == nil || p2 == nil || ldU8(p1, 8)&4 == 0 || ldU8(p2, 8)&4 == 0 || p1 == p2 {
+	if p1 == nil || p2 == nil || (*[9]uint8)(p1)[8]&4 == 0 || (*[9]uint8)(p2)[8]&4 == 0 || p1 == p2 {
 		return
 	}
 	pi := unitPlayerInfo(p2)
-	stU32(pi, 3604, uint32(ldU8(unitPlayerInfo(p1), 2064)))
-	stU32(pi, 3608, gameFrame())
-	stU32(pi, 3600, 1)
+	AsPlayerP(pi).Field3604 = uint32(AsPlayerP(unitPlayerInfo(p1)).PlayerInd)
+	(*[903]uint32)(pi)[902] = gameFrame()
+	AsPlayerP(pi).Field3600 = 1
 }
 
 //export sub_4EB9B0
 func sub_4EB9B0(a1, a2 C.int) C.int {
 	// Sets the player of the owners of a2 (and its team) in the data of a1, or none.
-	ud := ldPtr(intPtr(a1), 748)
+	ud := AsObjectP(intPtr(a1)).UpdateData
 	res := a2
 	if a2 != 0 {
 		res = C.int(uintptr(unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a2))))))
-		if res != 0 && ldU8(intPtr(res), 8)&4 != 0 {
-			stU32(ud, 0, uint32(res))
-			stU32(ud, 4, uint32(ldU8(intPtr(res), 52)))
-			stU32(ud, 16, gameFrame())
+		if res != 0 && (*[9]uint8)(intPtr(res))[8]&4 != 0 {
+			*(*uint32)(ud) = uint32(res)
+			(*[5]uint32)(ud)[1] = uint32((*[53]uint8)(intPtr(res))[52])
+			(*[5]uint32)(ud)[4] = gameFrame()
 			return res
 		}
 	}
-	stU32(ud, 0, 0)
-	stU32(ud, 4, 0)
+	*(*uint32)(ud) = 0
+	(*[5]uint32)(ud)[1] = 0
 	return res
 }
 
@@ -125,8 +125,8 @@ func sub_4ECC00(a1 **C.char) C.int {
 //export sub_4ECBD0
 func sub_4ECBD0(a1 C.int) C.int {
 	p := intPtr(a1)
-	if ldU32(p, 8)&0x10000000 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x10000000 == 0 {
 		return 0
 	}
-	return sub_4ECC00((**C.char)(ldPtr(ldPtr(p, 692), 4)))
+	return sub_4ECC00((**C.char)((*[2]unsafe.Pointer)(AsObjectP(p).InitData)[1]))
 }

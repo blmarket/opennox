@@ -15,8 +15,8 @@ import (
 
 //export nox_xxx_equipedItemByCode_4F7920
 func nox_xxx_equipedItemByCode_4F7920(a1, a2 C.int) C.int {
-	for it := ldPtr(intPtr(a1), 504); it != nil; it = ldPtr(it, 496) {
-		if ldU32(it, 36) == uint32(a2) {
+	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		if AsObjectP(it).NetCode == uint32(a2) {
 			return C.int(uintptr(it))
 		}
 	}
@@ -48,13 +48,14 @@ func nox_xxx_weaponGetStaminaByType_4F7E80(a1 C.int) C.int {
 
 //export sub_4F9A80
 func sub_4F9A80(a1 *C.nox_object_t) C.int {
-	ud := ldPtr(unsafe.Pointer(a1), 748)
-	return C.int(bool2int(ldU32(ud, 4*int(ldU8(ud, 181))+168) != 0))
+	ud := AsObjectP(unsafe.Pointer(a1)).UpdateData
+	player := asPlayerUpdate(ud)
+	return C.int(bool2int(unsafe.Slice(&player.Waypoints[0], int(player.WaypointIndex)+1)[player.WaypointIndex] != nil))
 }
 
 // playerOf is the player info of the unit.
 func playerOf(unit unsafe.Pointer) unsafe.Pointer {
-	return ldPtr(ldPtr(unit, 748), 276)
+	return unsafe.Pointer(asPlayerUpdate(AsObjectP(unit).UpdateData).Player)
 }
 
 //export nox_xxx_unitGetStrength_4F9FD0
@@ -63,31 +64,31 @@ func nox_xxx_unitGetStrength_4F9FD0(a1 C.int) C.int {
 	if p == nil {
 		return 0
 	}
-	flags := ldU32(p, 8)
+	flags := uint32(AsObjectP(p).ObjClass)
 	if flags&4 != 0 {
-		return C.int(ldU32(playerOf(p), 2239))
+		return C.int(AsPlayerP(playerOf(p)).Info().Field2239())
 	}
 	if flags&2 == 0 {
 		return 0
 	}
-	if ldU8(p, 12)&0x10 != 0 {
-		return C.int(ldU8(ldPtr(p, 748), 1324))
+	if uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
+		return C.int(uint8(asMonsterUpdate(AsObjectP(p).UpdateData).Field331))
 	}
 	return 30
 }
 
 //export nox_xxx_playerGetGold_4FA6B0
 func nox_xxx_playerGetGold_4FA6B0(a1 C.int) C.int {
-	return C.int(ldU32(playerOf(intPtr(a1)), 2164))
+	return C.int(AsPlayerP(playerOf(intPtr(a1))).GoldVal)
 }
 
 //export nox_object_getGold_4FA6D0
 func nox_object_getGold_4FA6D0(a1 *C.nox_object_t) C.int {
 	p := unsafe.Pointer(a1)
-	if p == nil || ldU8(p, 8)&4 == 0 {
+	if p == nil || (*[9]uint8)(p)[8]&4 == 0 {
 		return 0
 	}
-	return C.int(ldU32(playerOf(p), 2164))
+	return C.int(AsPlayerP(playerOf(p)).GoldVal)
 }
 
 // mobMorph turns the unit from the class flag from to the class flag to (keeping the high bits):
@@ -184,7 +185,7 @@ func sub_5049C0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(a1), 444))
+	return C.int((*[112]uint32)(intPtr(a1))[111])
 }
 
 //export sub_5049E0
@@ -192,5 +193,5 @@ func sub_5049E0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(a1), 4))
+	return C.int((*[2]uint32)(intPtr(a1))[1])
 }

@@ -58,8 +58,8 @@ func sub_486A10(a1 C.int, a2 unsafe.Pointer) C.uint {
 	// The index of the name a2 (of any case) in the table a1 (of entries of 36 bytes at 0, sorted,
 	// and their count at 4), or -1.
 	p := intPtr(a1)
-	base := ldPtr(p, 0)
-	v2 := C.bsearch(a2, base, C.size_t(ldU32(p, 4)), 0x24, (*[0]byte)(unsafe.Pointer(C.nox_strcmpi)))
+	base := *(*unsafe.Pointer)(p)
+	v2 := C.bsearch(a2, base, C.size_t((*[2]uint32)(p)[1]), 0x24, (*[0]byte)(unsafe.Pointer(C.nox_strcmpi)))
 	if v2 == nil {
 		return 0xFFFFFFFF
 	}

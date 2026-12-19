@@ -209,15 +209,15 @@ func sub_50E140(a1 C.int) {
 	if a1 == 0 {
 		return
 	}
-	ud := ldPtr(intPtr(a1), 748)
-	if v2 := ldPtr(ud, 2192); v2 != nil {
-		ud2 := ldPtr(v2, 748)
-		stU8(ud2, 86, ldU8(ud2, 86)-1)
-		stU32(ud, 2192, 0)
+	ud := AsObjectP(intPtr(a1)).UpdateData
+	if v2 := unsafe.Pointer(asMonsterUpdate(ud).Field548); v2 != nil {
+		ud2 := AsObjectP(v2).UpdateData
+		(*[87]uint8)(ud2)[86] = (*[87]uint8)(ud2)[86] - 1
+		(*[550]uint32)(ud)[548] = 0
 	}
-	if s := ldPtr(ud, 2196); s != nil {
+	if s := unsafe.Pointer(uintptr(asMonsterUpdate(ud).Field549)); s != nil {
 		sub_50E1B0((*C.nox_spawn_t)(s))
-		alloc.AsClass(C.nox_alloc_spawn_2386216).FreeObjectFirst(ldPtr(ud, 2196))
-		stU32(ud, 2196, 0)
+		alloc.AsClass(C.nox_alloc_spawn_2386216).FreeObjectFirst(unsafe.Pointer(uintptr(asMonsterUpdate(ud).Field549)))
+		asMonsterUpdate(ud).Field549 = 0
 	}
 }

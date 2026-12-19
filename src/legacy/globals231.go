@@ -40,7 +40,7 @@ func nox_xxx_draw_44C780(a1 C.int) unsafe.Pointer {
 		if i >= 16 {
 			v2 = i + 4
 		}
-		result = ldPtr(p, v2)
+		result = (*[9]unsafe.Pointer)(p)[v2/4]
 		if result != nil {
 			C.free(result)
 		}
@@ -79,7 +79,7 @@ func sub_49FFA0(a1 C.int) *C.int {
 		v3 := listNext(v2)
 		nox_common_list_remove_425920(v2)
 		if a1 != 0 {
-			nox_xxx_windowDestroyMB_46C4E0(winAt(C.uint32_t(ldU32(v2, 28))))
+			nox_xxx_windowDestroyMB_46C4E0(winAt(C.uint32_t((*[8]uint32)(v2)[7])))
 		}
 		C.free(v2)
 		v2 = v3

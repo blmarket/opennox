@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 	"github.com/opennox/opennox/v1/server"
@@ -35,8 +36,8 @@ func sub_52BF50(id, owner, caster, source C.int, args *C.int) C.int {
 		return 0
 	}
 	p := intPtr(*args)
-	if ldU8(p, 8)&4 != 0 {
-		nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(p), C.short(ldU16(ldPtr(p, 748), 8)))
+	if uint8(AsObjectP(p).ObjClass)&4 != 0 {
+		nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(p), C.short((*[5]uint16)(AsObjectP(p).UpdateData)[4]))
 		nox_xxx_aud_501960(755, (*nox_object_t)(p), 0, 0)
 	}
 	return 1
@@ -64,12 +65,12 @@ func nox_xxx_castFumble_52C060(id, owner, caster, source C.int, args *C.int) C.i
 		return 0
 	}
 	target := intPtr(*args)
-	class, sub := ldU32(target, 8), ldU32(target, 12)
+	class, sub := uint32(AsObjectP(target).ObjClass), uint32(AsObjectP(target).ObjSubClass)
 	if class&4 != 0 || class&2 != 0 && sub&0x10 != 0 {
-		for item := ldPtr(target, 504); item != nil; {
-			next := ldPtr(item, 496)
-			kind := ldU32(item, 8)
-			if ldU32(item, 16)&0x100 != 0 && (kind&0x1001000 != 0 || kind&0x2000000 != 0 && ldU8(item, 12)&2 != 0) {
+		for item := unsafe.Pointer(AsObjectP(target).InvFirstItem); item != nil; {
+			next := unsafe.Pointer(AsObjectP(item).InvNextItem)
+			kind := uint32(AsObjectP(item).ObjClass)
+			if uint32(AsObjectP(item).ObjFlags)&0x100 != 0 && (kind&0x1001000 != 0 || kind&0x2000000 != 0 && uint8(AsObjectP(item).ObjSubClass)&2 != 0) {
 				nox_xxx_invForceDropItem_4ED930(*args, (*C.uint32_t)(item))
 			}
 			item = next
@@ -78,8 +79,8 @@ func nox_xxx_castFumble_52C060(id, owner, caster, source C.int, args *C.int) C.i
 		if *ball == 0 {
 			*ball = uint32(GetServer().S().Types.IndByID("GameBall"))
 		}
-		for obj := ldPtr(target, 516); obj != nil; obj = ldPtr(obj, 512) {
-			if uint32(ldU16(obj, 4)) != *ball {
+		for obj := unsafe.Pointer(AsObjectP(target).Field129); obj != nil; obj = unsafe.Pointer(AsObjectP(obj).Field128) {
+			if uint32(AsObjectP(obj).TypeInd) != *ball {
 				continue
 			}
 			nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(target).PosVec.X)), (*nox_object_t)(obj), 100)
@@ -116,10 +117,10 @@ func nox_xxx_castStun_52C2C0(id, owner, caster, source C.int, args *C.int, level
 		return 0
 	}
 	p := intPtr(*args)
-	class := ldU32(p, 8)
-	slow := class&2 != 0 && ldF32(p, 120) > 15
+	class := uint32(AsObjectP(p).ObjClass)
+	slow := class&2 != 0 && AsObjectP(p).Mass > 15
 	if class&4 != 0 {
-		slow = ldU8(unitPlayerInfo(p), 2251) == 0
+		slow = uint8(AsPlayerP(unitPlayerInfo(p)).PlayerClass()) == 0
 	}
 	buff := C.int(5)
 	if slow {
@@ -146,10 +147,10 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args C.int) C.int {
 	p := intPtr(source)
 	dest := unsafe.Pointer(&(*server.SpellAcceptArg)(intPtr(args)).Pos)
 	pos := unsafe.Pointer(&AsObjectP(p).PosVec)
-	if uint32(ldU16(p, 4)) != glyph {
-		ray := C.float4{field_0: C.float(ldF32(p, 56)), field_4: C.float(ldF32(p, 60)), field_8: C.float(ldF32(dest, 0)), field_C: C.float(ldF32(dest, 4))}
+	if uint32(AsObjectP(p).TypeInd) != glyph {
+		ray := C.float4{field_0: C.float(AsObjectP(p).PosVec.X), field_4: C.float(AsObjectP(p).PosVec.Y), field_8: C.float(*(*float32)(dest)), field_C: C.float((*[2]float32)(dest)[1])}
 		if nox_xxx_traceRay_5374B0(&ray) == 0 {
-			if ldU8(p, 8)&4 != 0 {
+			if uint8(AsObjectP(p).ObjClass)&4 != 0 {
 				msg := C.int(2)
 				nox_xxx_netInformTextMsg_4DA0F0(unitPlayer(p), 0, &msg)
 			}
@@ -162,7 +163,7 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args C.int) C.int {
 		*flame = uint32(GetServer().S().Types.IndByID("MediumFlame"))
 	}
 	if obj := nox_xxx_newObjectWithTypeInd_4E3450(int(*flame)); obj != nil {
-		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(p), C.float(ldF32(pos, 0)), C.float(ldF32(pos, 4)))
+		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(p), C.float(*(*float32)(pos)), C.float((*[2]float32)(pos)[1]))
 		nox_xxx_unitSetDecayTime_511660(obj, nox_float2int(C.float(GetServer().S().Balance.Float("BurnDuration"))))
 		nox_xxx_netSparkExplosionFx_5231B0((*C.float)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(obj)).PosVec.X)), 64)
 	}
@@ -176,9 +177,9 @@ func nox_xxx_useShock_52C5A0(id, owner, caster, source C.int, args *C.int, level
 		return 0
 	}
 	glyph := glyphType367()
-	if source != 0 && uint32(ldU16(intPtr(source), 4)) == glyph {
+	if source != 0 && uint32((*[3]uint16)(intPtr(source))[2]) == glyph {
 		damage := nox_float2int(C.float(GetServer().S().Balance.FloatInd("ShockTrapDamage", int(level)-1)))
-		ccall.CallVoidInt5(ldPtr(intPtr(*args), 716), int(*args), int(caster), int(caster), int(damage), 9)
+		ccall.CallVoidInt5(AsObjectP(intPtr(*args)).Damage, int(*args), int(caster), int(caster), int(damage), 9)
 	} else {
 		enchant367(*args, 22, "ShockEnchantDuration", C.char(level))
 	}
@@ -202,7 +203,7 @@ func nox_xxx_castCurePoison_52CDB0(id, owner, caster, source C.int, args *C.int,
 	}
 	p := intPtr(*args)
 	obj := (*nox_object_t)(p)
-	if poison := ldU8(p, 540); poison != 0 {
+	if poison := AsObjectP(p).Poison540; poison != 0 {
 		if C.int(poison) > level {
 			nox_xxx_updatePoison_4EE8F0(obj, level)
 			nox_xxx_netPriMsgToPlayer_4DA2C0(obj, internCStr("ExecSpel.c:PoisonCure"), 0)
@@ -224,10 +225,10 @@ func nox_xxx_castTelekinesis_52D330(id, owner, caster, source C.int, args *C.int
 		return 0
 	}
 	p := intPtr(*args)
-	if ldU8(p, 8)&4 != 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 != 0 {
 		if hand := nox_xxx_newObjectByTypeID_4E3810(internCStr("TelekinesisHand")); hand != nil {
 			obj := (*nox_object_t)(p)
-			nox_xxx_createAt_4DAA50(hand, obj, C.float(ldF32(p, 56)), C.float(ldF32(p, 60)))
+			nox_xxx_createAt_4DAA50(hand, obj, C.float(AsObjectP(p).PosVec.X), C.float(AsObjectP(p).PosVec.Y))
 			nox_xxx_buffApplyTo_4FF380(obj, 24, C.short(20*gameFPS()), level)
 			nox_xxx_spellCancelDurSpell_4FEB10(24, obj)
 			nox_xxx_spellCancelDurSpell_4FEB10(43, obj)
@@ -286,9 +287,9 @@ func (push radialPush) apply(unit C.int) {
 	if push.callback != 0 {
 		ccall.CallVoidInt3(intPtr(push.callback), int(unit), int(math.Float32bits(d)), int(push.context))
 	}
-	stF32(p, 88, ldF32(p, 88)+accel*delta.X/d)
-	stF32(p, 92, ldF32(p, 92)+accel*delta.Y/d)
-	if ldU8(p, 8)&1 == 0 {
+	AsObjectP(p).ForceVec.X = AsObjectP(p).ForceVec.X + accel*delta.X/d
+	AsObjectP(p).ForceVec.Y = AsObjectP(p).ForceVec.Y + accel*delta.Y/d
+	if uint8(AsObjectP(p).ObjClass)&1 == 0 {
 		nox_xxx_unitHasCollideOrUpdateFn_537610(obj)
 	}
 }

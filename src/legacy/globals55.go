@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that get guides of creatures, polygons and names of quests, and set values of the
@@ -28,9 +29,9 @@ func sub_4D70B0() *C.char {
 func sub_4F0490(a1 C.int) C.int {
 	// Sets the angles (at 124 and 126) of the object of the direction of its data (at 692).
 	p := intPtr(a1)
-	res := nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(ldPtr(p, 692)))
-	stU16(p, 126, uint16(res))
-	stU16(p, 124, uint16(res))
+	res := nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(AsObjectP(p).InitData))
+	AsObjectP(p).Direction2 = server.Dir16(uint16(res))
+	AsObjectP(p).Direction1 = server.Dir16(uint16(res))
 	return res
 }
 
@@ -110,7 +111,7 @@ func sub_427430(a1 C.int) C.int {
 //export sub_435690
 func sub_435690(a1 *C.uint32_t) *C.uint32_t {
 	p := unsafe.Pointer(a1)
-	stU32(p, 0, memmap.Uint32(0x5D4594, 811364))
-	stU32(p, 4, memmap.Uint32(0x5D4594, 811368))
+	*(*uint32)(p) = memmap.Uint32(0x5D4594, 811364)
+	(*[2]uint32)(p)[1] = memmap.Uint32(0x5D4594, 811368)
 	return a1
 }

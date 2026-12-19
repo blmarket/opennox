@@ -16,7 +16,7 @@ import (
 
 //export sub_4E8390
 func sub_4E8390(a1 C.int) C.int {
-	stU8(ldPtr(intPtr(a1), 748), 48, 1)
+	(*[49]uint8)(AsObjectP(intPtr(a1)).UpdateData)[48] = 1
 	return sub_4D6A20(255, a1)
 }
 
@@ -24,10 +24,10 @@ func sub_4E8390(a1 C.int) C.int {
 func sub_4E82C0(a1 C.uchar, a2, a3 C.char, a4 C.short) C.int {
 	// Sets the status of the flag a1 (of 6 bytes, at 1567740), and reports it.
 	p := memmap.PtrOff(0x5D4594, 1567740+6*uintptr(a1))
-	stU8(p, 0, uint8(a1))
-	stU8(p, 1, uint8(a3))
-	stU8(p, 2, uint8(a2))
-	stU16(p, 4, uint16(a4))
+	*(*uint8)(p) = uint8(a1)
+	(*[3]uint8)(p)[1] = uint8(a3)
+	(*[3]uint8)(p)[2] = uint8(a2)
+	(*[3]uint16)(p)[2] = uint16(a4)
 	return nox_xxx_netSendFlagStatus_4D95A0(255, C.char(a1), a2, a3, a4)
 }
 
@@ -38,7 +38,7 @@ func nox_xxx_mobInformOwnerHP_4EE4C0(obj *nox_object_t) {
 	if p == nil {
 		return
 	}
-	if owner := ldPtr(p, 508); owner != nil && ldU8(owner, 8)&4 != 0 {
+	if owner := unsafe.Pointer(AsObjectP(p).ObjOwner); owner != nil && uint8(AsObjectP(owner).ObjClass)&4 != 0 {
 		nox_xxx_netReportUnitCurrentHP_4D8620(unitPlayer(owner), (*C.uint32_t)(p))
 	}
 }
@@ -46,9 +46,9 @@ func nox_xxx_mobInformOwnerHP_4EE4C0(obj *nox_object_t) {
 // resetRate resets the rate a1 (of 12 bytes, at 1565124) of important messages.
 func resetRate(a1 C.int) C.int {
 	p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*a1))
-	stU8(p, 1, 2)
-	stU8(p, 0, 1)
-	stU8(p, 2, uint8(nox_xxx_rateGet_40A6C0()))
+	(*[3]uint8)(p)[1] = 2
+	*(*uint8)(p) = 1
+	(*[3]uint8)(p)[2] = uint8(nox_xxx_rateGet_40A6C0())
 	return sub_4E4E50(a1)
 }
 
@@ -66,7 +66,7 @@ func sub_4E4ED0() C.int {
 
 //export sub_4E4F30
 func sub_4E4F30(a1 C.int) C.int {
-	stU16(memmap.PtrOff(0x5D4594, uintptr(1565524+2*a1)), 0, 0)
+	*(*uint16)(memmap.PtrOff(0x5D4594, uintptr(1565524+2*a1))) = 0
 	return a1
 }
 

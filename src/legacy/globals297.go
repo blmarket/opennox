@@ -83,6 +83,7 @@ static void c297_setAnimDoneOut() {
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -120,20 +121,21 @@ func sub_42AC50(a1 *C.uint8_t, a2 *C.size_t) *C.uint8_t {
 	}
 	v11 := uint8(int64(float64(sub_42AAA0(&v19))*float64(v23))) + 10
 	v13 := int32(0)
-	p1 := unsafe.Pointer(a1)
-	p5 := unsafe.Pointer(v5)
+	input := unsafe.Slice((*byte)(unsafe.Pointer(a1)), sz)
+	mask := unsafe.Slice((*byte)(v3), sz)
+	output := unsafe.Slice((*byte)(unsafe.Pointer(v5)), sz+5)
 	if int32(sz) > 0 {
 		v21 := int32(v11)
 		for v12 := int32(0); v12 < int32(sz); v12++ {
 			if v13 == 5 {
-				stU8(p5, 5, v11)
+				output[5] = v11
 				v13 = 6
 			}
 			if v13 == v21 {
-				stU32(p5, int(v13), uint32(v22))
+				binary.LittleEndian.PutUint32(output[v13:], uint32(v22))
 				v13 += 4
 			}
-			stU8(p5, int(v13), ldU8(p1, int(v12))^ldU8(v3, int(v12)))
+			output[v13] = input[v12] ^ mask[v12]
 			v13++
 		}
 	}
@@ -198,42 +200,36 @@ func c297Call42BCE0(pkt *C.nox_packet_t, tag string, val uint8) {
 
 //export sub_42ADA0
 func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
-	v4 := intPtr(a1)
+	r := (*gameReport)(intPtr(a1))
 	var v118 C.nox_packet_t
-	c297Push42C8B0(&v118, "MXPL", ldI32(v4, 8))
-	c297Push42C8B0(&v118, "IDNO", ldI32(v4, 12))
-	c297Push42C8B0(&v118, "GSKU", ldI32(v4, 16))
-	c297Push42C8B0(&v118, "GSTY", ldI32(v4, 20))
-	c297Push42C7F0(&v118, "CLGM", ldU8(v4, 24))
-	c297Push42C8B0(&v118, "LIMT", ldI32(v4, 32))
-	c297Push42C8B0(&v118, "TLMT", ldI32(v4, 36))
-	c297Push42C7F0(&v118, "RSTC", ldU8(v4, 40))
-	c297Push42C8B0(&v118, "MINE", ldI32(v4, 44))
-	c297Push42C8B0(&v118, "MAXE", ldI32(v4, 48))
-	c297Push42C8B0(&v118, "MINP", ldI32(v4, 52))
-	c297Push42C8B0(&v118, "MAXP", ldI32(v4, 56))
-	c297Push42C7F0(&v118, "VIDM", ldU8(v4, 60))
-	c297Push42C7F0(&v118, "SVRS", ldU8(v4, 61))
-	c297Push42C7F0(&v118, "NTMS", ldU8(v4, 25))
-	type wolGame297A struct {
-		_    [96]byte
-		Scen [256]C.char
-		Gnam [256]C.char
-	}
-	wg4 := (*wolGame297A)(v4)
-	c297Push42C8E0(&v118, "SCEN", &wg4.Scen[0])
-	c297Push42C8E0(&v118, "GNAM", &wg4.Gnam[0])
-	c297Push42C8B0(&v118, "SPL1", ldI32(v4, 64))
-	c297Push42C8B0(&v118, "SPL2", ldI32(v4, 68))
-	c297Push42C8B0(&v118, "SPL3", ldI32(v4, 72))
-	c297Push42C8B0(&v118, "ARMR", ldI32(v4, 88))
-	c297Push42C7F0(&v118, "WPN1", ldU8(v4, 84))
-	c297Push42C7F0(&v118, "WPN2", ldU8(v4, 85))
-	c297Push42C7F0(&v118, "WPN3", ldU8(v4, 86))
-	c297Push42C8B0(&v118, "STAF", ldI32(v4, 92))
-	c297Push42C8B0(&v118, "DURA", ldI32(v4, 28))
+	c297Push42C8B0(&v118, "MXPL", r.MaxPlayers)
+	c297Push42C8B0(&v118, "IDNO", r.ID)
+	c297Push42C8B0(&v118, "GSKU", r.SKU)
+	c297Push42C8B0(&v118, "GSTY", r.Style)
+	c297Push42C7F0(&v118, "CLGM", r.Clan)
+	c297Push42C8B0(&v118, "LIMT", r.Limit)
+	c297Push42C8B0(&v118, "TLMT", r.TimeLimit)
+	c297Push42C7F0(&v118, "RSTC", r.Restricted)
+	c297Push42C8B0(&v118, "MINE", r.MinE)
+	c297Push42C8B0(&v118, "MAXE", r.MaxE)
+	c297Push42C8B0(&v118, "MINP", r.MinP)
+	c297Push42C8B0(&v118, "MAXP", r.MaxP)
+	c297Push42C7F0(&v118, "VIDM", r.Video)
+	c297Push42C7F0(&v118, "SVRS", r.Server)
+	c297Push42C7F0(&v118, "NTMS", r.Teams)
+	c297Push42C8E0(&v118, "SCEN", &r.Scenario[0])
+	c297Push42C8E0(&v118, "GNAM", &r.Name[0])
+	c297Push42C8B0(&v118, "SPL1", r.Spells[0])
+	c297Push42C8B0(&v118, "SPL2", r.Spells[1])
+	c297Push42C8B0(&v118, "SPL3", r.Spells[2])
+	c297Push42C8B0(&v118, "ARMR", r.Armor)
+	c297Push42C7F0(&v118, "WPN1", r.Weapons[0])
+	c297Push42C7F0(&v118, "WPN2", r.Weapons[1])
+	c297Push42C7F0(&v118, "WPN3", r.Weapons[2])
+	c297Push42C8B0(&v118, "STAF", r.Staff)
+	c297Push42C8B0(&v118, "DURA", r.Duration)
 	c297Push42C7F0(&v118, "FINI", 1)
-	c297Push42C7F0(&v118, "TRNY", ldU8(v4, 26))
+	c297Push42C7F0(&v118, "TRNY", r.Tournament)
 
 	switch a2 {
 	case 0:
@@ -246,33 +242,33 @@ func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
 		*memmap.PtrUint32(0x5D4594, 741668) = v83
 		c297Push42C8B0(&v118, "SEQU", int32(int8(v83)))
 		c297Push42C7F0(&v118, "ENDF", 1)
-		c297Push42C820Mem(&v118, memmap.PtrOff(0x587000, 71896), ldI16(v4, 6))
+		c297Push42C820Mem(&v118, memmap.PtrOff(0x587000, 71896), r.Count)
 		*memmap.PtrUint32(0x5D4594, 741660) = 0
-		for v92 := int32(0); v92 < int32(ldI16(v4, 6)); {
+		for v92 := int32(0); v92 < int32(r.Count); {
 			*memmap.PtrUint8(0x587000, 71491) = uint8(v92 + 48)
-			c297Push42C8E0(&v118, "LGL?", (*C.char)(ldPtr(ldPtr(v4, 608), int(4*v92))))
+			c297Push42C8E0(&v118, "LGL?", (*C.char)(unsafe.Pointer(unsafe.Slice(r.Names, r.Count)[v92])))
 			idx := int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71499) = uint8(idx + 48)
-			c297Push42C8B0(&v118, "IPL?", ldI32(ldPtr(v4, 612), 4*idx))
+			c297Push42C8B0(&v118, "IPL?", int32(unsafe.Slice(r.IP, r.Count)[idx]))
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71515) = uint8(idx + 48)
-			c297Push42C8B0(&v118, "CNL?", ldI32(ldPtr(v4, 616), 4*idx))
+			c297Push42C8B0(&v118, "CNL?", int32(unsafe.Slice(r.Connection, r.Count)[idx]))
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71507) = uint8(idx + 48)
-			c297Push42C7F0(&v118, "CLL?", ldU8(ldPtr(v4, 620), idx))
+			c297Push42C7F0(&v118, "CLL?", unsafe.Slice(r.Class, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71523) = uint8(idx + 48)
-			c297Push42C7F0(&v118, "CMP?", ldU8(ldPtr(v4, 624), idx))
+			c297Push42C7F0(&v118, "CMP?", unsafe.Slice(r.CMP, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71531) = uint8(idx + 48)
-			c297Push42C8B0(&v118, "DUR?", ldI32(ldPtr(v4, 628), 4*idx))
+			c297Push42C8B0(&v118, "DUR?", int32(unsafe.Slice(r.Durations, r.Count)[idx]))
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71539) = uint8(idx + 48)
-			c297Push42C7F0(&v118, "PAR?", ldU8(ldPtr(v4, 632), idx))
+			c297Push42C7F0(&v118, "PAR?", unsafe.Slice(r.PAR, r.Count)[idx])
 			v92 = int32(memmap.Uint32(0x5D4594, 741660)) + 1
 			*memmap.PtrUint32(0x5D4594, 741660) = uint32(v92)
 		}
-		v111 := ldPtr(v4, 636)
+		v111 := r.Extra
 		v112 := nativeAlloc[C.nox_packet_field_t]()
 		var v113 *C.nox_packet_field_t
 		if v112 != nil {
@@ -283,33 +279,33 @@ func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
 		*memmap.PtrUint32(0x5D4594, 741668)++
 		c297Call42BDC0(&v118, "SEQU", uint32(memmap.Uint8(0x5D4594, 741668)))
 		c297Call42BCE0(&v118, "ENDF", 0)
-		C.sub_42BD50(&v118, (*C.char)(memmap.PtrOff(0x587000, 71928)), C.char(ldU16(v4, 6)))
+		C.sub_42BD50(&v118, (*C.char)(memmap.PtrOff(0x587000, 71928)), C.char(r.Count))
 		*memmap.PtrUint32(0x5D4594, 741660) = 0
-		for v114 := int32(0); v114 < int32(ldI16(v4, 6)); {
+		for v114 := int32(0); v114 < int32(r.Count); {
 			*memmap.PtrUint8(0x587000, 71491) = uint8(v114 + 48)
-			C.sub_42BE30(&v118, (*C.char)(memmap.PtrOff(0x587000, 71488)), (*C.char)(ldPtr(ldPtr(v4, 608), int(4*v114))))
+			C.sub_42BE30(&v118, (*C.char)(memmap.PtrOff(0x587000, 71488)), (*C.char)(unsafe.Pointer(unsafe.Slice(r.Names, r.Count)[v114])))
 			idx := int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71499) = uint8(idx + 48)
-			c297Call42BDC0(&v118, "IPL?", ldU32(ldPtr(v4, 612), 4*idx))
+			c297Call42BDC0(&v118, "IPL?", unsafe.Slice(r.IP, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71515) = uint8(idx + 48)
-			c297Call42BDC0(&v118, "CNL?", ldU32(ldPtr(v4, 616), 4*idx))
+			c297Call42BDC0(&v118, "CNL?", unsafe.Slice(r.Connection, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71507) = uint8(idx + 48)
-			c297Call42BCE0(&v118, "CLL?", ldU8(ldPtr(v4, 620), idx))
+			c297Call42BCE0(&v118, "CLL?", unsafe.Slice(r.Class, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71523) = uint8(idx + 48)
-			c297Call42BCE0(&v118, "CMP?", ldU8(ldPtr(v4, 624), idx))
+			c297Call42BCE0(&v118, "CMP?", unsafe.Slice(r.CMP, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71531) = uint8(idx + 48)
-			c297Call42BDC0(&v118, "DUR?", ldU32(ldPtr(v4, 628), 4*idx))
+			c297Call42BDC0(&v118, "DUR?", unsafe.Slice(r.Durations, r.Count)[idx])
 			idx = int(memmap.Uint32(0x5D4594, 741660))
 			*memmap.PtrUint8(0x587000, 71539) = uint8(idx + 48)
-			c297Call42BCE0(&v118, "PAR?", ldU8(ldPtr(v4, 632), idx))
+			c297Call42BCE0(&v118, "PAR?", unsafe.Slice(r.PAR, r.Count)[idx])
 			v114 = int32(memmap.Uint32(0x5D4594, 741660)) + 1
 			*memmap.PtrUint32(0x5D4594, 741660) = uint32(v114)
 		}
-		C.sub_42BEA0(&v118, (*C.char)(memmap.PtrOff(0x587000, 71936)), ldPtr(v4, 636), C.ushort(2*a3))
+		C.sub_42BEA0(&v118, (*C.char)(memmap.PtrOff(0x587000, 71936)), r.Extra, C.ushort(2*a3))
 	}
 	v115 := C.sub_42C480(&v118, a4)
 	C.sub_42C330(&v118)
@@ -318,57 +314,51 @@ func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
 
 //export sub_42B810
 func sub_42B810(a1 *C.short, a2 *C.uint) *C.uint16_t {
-	v2 := unsafe.Pointer(a1)
+	r := (*scoreReport)(unsafe.Pointer(a1))
 	var v59 C.nox_packet_t
-	c297Push42C8B0(&v59, "IDNO", ldI32(v2, 4))
-	c297Push42C8B0(&v59, "GSKU", ldI32(v2, 8))
-	c297Push42C8B0(&v59, "GSTY", ldI32(v2, 12))
-	type wolGame297B struct {
-		_    [24]byte
-		Scen [256]C.char
-		Gnam [256]C.char
-	}
-	wg2 := (*wolGame297B)(v2)
-	c297Push42C8E0(&v59, "SCEN", &wg2.Scen[0])
-	c297Push42C8E0(&v59, "GNAM", &wg2.Gnam[0])
-	c297Push42C8B0(&v59, "DURA", ldI32(v2, 20))
-	c297Push42C7F0(&v59, "TRNY", ldU8(v2, 16))
+	c297Push42C8B0(&v59, "IDNO", r.ID)
+	c297Push42C8B0(&v59, "GSKU", r.SKU)
+	c297Push42C8B0(&v59, "GSTY", r.Style)
+	c297Push42C8E0(&v59, "SCEN", &r.Scenario[0])
+	c297Push42C8E0(&v59, "GNAM", &r.Name[0])
+	c297Push42C8B0(&v59, "DURA", r.Duration)
+	c297Push42C7F0(&v59, "TRNY", r.Tournament)
 	c297Push42C820Mem(&v59, memmap.PtrOff(0x587000, 72000), int16(*a1))
 	c297Push42C8B0(&v59, "SEQU", int32(int8(memmap.Uint8(0x5D4594, 741672))))
 	*memmap.PtrUint32(0x5D4594, 741664) = 0
 	for v27 := int32(0); v27 < int32(*a1); {
 		*memmap.PtrUint8(0x587000, 71547) = uint8(v27 + 48)
-		c297Push42C8E0(&v59, "LGLS", (*C.char)(ldPtr(ldPtr(v2, 134*4), int(4*v27))))
+		c297Push42C8E0(&v59, "LGLS", (*C.char)(unsafe.Pointer(unsafe.Slice(r.Names, r.Count)[v27])))
 		idx := int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71555) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "IPLS", ldI32(ldPtr(v2, 135*4), 4*idx))
+		c297Push42C8B0(&v59, "IPLS", int32(unsafe.Slice(r.IP, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71563) = uint8(idx + 48)
-		c297Push42C7F0(&v59, "CLLS", ldU8(ldPtr(v2, 144*4), idx))
+		c297Push42C7F0(&v59, "CLLS", unsafe.Slice(r.Class, r.Count)[idx])
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71571) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "CSTS", ldI32(ldPtr(v2, 136*4), 4*idx))
+		c297Push42C8B0(&v59, "CSTS", int32(unsafe.Slice(r.CSTS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71579) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "HSTS", ldI32(ldPtr(v2, 137*4), 4*idx))
+		c297Push42C8B0(&v59, "HSTS", int32(unsafe.Slice(r.HSTS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71587) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "MKLS", ldI32(ldPtr(v2, 138*4), 4*idx))
+		c297Push42C8B0(&v59, "MKLS", int32(unsafe.Slice(r.MKLS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71595) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "ANKS", ldI32(ldPtr(v2, 139*4), 4*idx))
+		c297Push42C8B0(&v59, "ANKS", int32(unsafe.Slice(r.ANKS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71603) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "GNDS", ldI32(ldPtr(v2, 140*4), 4*idx))
+		c297Push42C8B0(&v59, "GNDS", int32(unsafe.Slice(r.GNDS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71611) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "SECS", ldI32(ldPtr(v2, 141*4), 4*idx))
+		c297Push42C8B0(&v59, "SECS", int32(unsafe.Slice(r.SECS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71619) = uint8(idx + 48)
-		c297Push42C8B0(&v59, "BPTS", ldI32(ldPtr(v2, 142*4), 4*idx))
+		c297Push42C8B0(&v59, "BPTS", int32(unsafe.Slice(r.BPTS, r.Count)[idx]))
 		idx = int(memmap.Uint32(0x5D4594, 741664))
 		*memmap.PtrUint8(0x587000, 71627) = uint8(idx + 48)
-		c297Call42BDC0(&v59, "SCRS", ldU32(ldPtr(v2, 143*4), 4*idx))
+		c297Call42BDC0(&v59, "SCRS", unsafe.Slice(r.Scores, r.Count)[idx])
 		v27 = int32(memmap.Uint32(0x5D4594, 741664)) + 1
 		*memmap.PtrUint32(0x5D4594, 741664) = uint32(v27)
 	}
@@ -509,25 +499,25 @@ func sub_438480() C.int {
 	} {
 		C.sub_46B120((*C.nox_window)(u32Ptr(uint32(w))), gl)
 	}
-	w815004 := ldPtr(unsafe.Pointer(C.dword_5d4594_815004), 32)
-	stU32(ldPtr(w815004, 28), 0, 10035)
-	stU32(ldPtr(w815004, 32), 0, 10036)
-	stU32(ldPtr(w815004, 36), 0, 10032)
+	w815004 := (*[9]unsafe.Pointer)(unsafe.Pointer(C.dword_5d4594_815004))[8]
+	*(*uint32)((*[10]unsafe.Pointer)(w815004)[7]) = 10035
+	*(*uint32)((*[10]unsafe.Pointer)(w815004)[8]) = 10036
+	*(*uint32)((*[10]unsafe.Pointer)(w815004)[9]) = 10032
 
-	glData := ldPtr(u32Ptr(uint32(C.nox_wol_wnd_gameList_815012)), 32)
+	glData := (*[9]unsafe.Pointer)(u32Ptr(uint32(C.nox_wol_wnd_gameList_815012)))[8]
 	wins := []C.uint32_t{
 		C.dword_5d4594_815016, C.dword_5d4594_815020, C.dword_5d4594_815024,
 		C.dword_5d4594_815028, C.dword_5d4594_815032,
 	}
 	for _, w := range wins {
-		C.c297_call94(w, 16408, C.int(ldU32(glData, 28)), 0)
+		C.c297_call94(w, 16408, C.int((*[10]uint32)(glData)[7]), 0)
 	}
 	for _, w := range wins {
-		C.c297_call94(w, 16409, C.int(ldU32(glData, 32)), 0)
+		C.c297_call94(w, 16409, C.int((*[10]uint32)(glData)[8]), 0)
 	}
 	var ret C.int
 	for _, w := range wins {
-		ret = C.c297_call94(w, 16410, C.int(ldU32(glData, 36)), 0)
+		ret = C.c297_call94(w, 16410, C.int((*[10]uint32)(glData)[9]), 0)
 	}
 	return ret
 }
@@ -535,12 +525,12 @@ func sub_438480() C.int {
 //export sub_438EF0
 func sub_438EF0(a1 *C.uint32_t, a2 C.int, a3 C.uint, a4 C.int) C.int {
 	if a2 == 19 || a2 == 20 {
-		v := ldPtr(unsafe.Pointer(a1), 32)
+		v := (*[9]unsafe.Pointer)(unsafe.Pointer(a1))[8]
 		off := 28
 		if a2 == 20 {
 			off = 32
 		}
-		arg := C.int(ldU32(v, off))
+		arg := C.int((*[9]uint32)(v)[off/4])
 		for _, w := range []C.uint32_t{
 			C.nox_wol_wnd_gameList_815012, C.dword_5d4594_815016, C.dword_5d4594_815020,
 			C.dword_5d4594_815024, C.dword_5d4594_815028, C.dword_5d4594_815032,
@@ -593,7 +583,7 @@ func sub_439050(a1 C.int, a2 C.uint, a3 *C.int, a4 C.uint) C.int {
 				}
 			}
 		case 0x4009:
-			v4 := ldU32(intPtr(a1), 32)
+			v4 := (*[9]uint32)(intPtr(a1))[8]
 			C.nox_xxx_wndListboxProcPre_4A30D0((*C.nox_window)(intPtr(a1)), 0x4009, C.uint32_t(uintptr(unsafe.Pointer(a3))), C.int(a4))
 			v5 := C.sub_4A4800(C.int(v4))
 			for _, w := range wins {
@@ -664,7 +654,7 @@ func nox_client_guiXxx_43A9D0() C.int {
 	C.nox_xxx_wndClearCaptureMain_46ADE0((*C.nox_window)(C.dword_5d4594_814984))
 	C.sub_489FB0()
 	C.sub_4A2890()
-	if C.dword_5d4594_815000 != nil && ldU32(C.dword_5d4594_815000, 396) == 0 {
+	if C.dword_5d4594_815000 != nil && (*[100]uint32)(C.dword_5d4594_815000)[99] == 0 {
 		C.nox_xxx_wnd_46C6E0((*C.nox_window)(C.dword_5d4594_815000))
 		C.nox_xxx_windowDestroyMB_46C4E0((*C.nox_window)(C.dword_5d4594_815000))
 		C.dword_5d4594_815000 = nil
@@ -696,40 +686,40 @@ func sub_43AA70() *C.char {
 	s1 := (*server.Settings)(v1)
 	s2 := s1.Settings2()
 	C.memcpy(unsafe.Pointer(s2), unsafe.Pointer(v0), 0x3A)
-	stU16(v1, 163, uint16(C.nox_common_gameFlags_getVal_40A5B0()))
+	binary.LittleEndian.PutUint16((*[165]byte)(v1)[163:], uint16(C.nox_common_gameFlags_getVal_40A5B0()))
 	for _, off := range []int{135, 139, 143, 147, 151, 155, 159} {
-		stU32(v1, off, 0xFFFFFFFF)
+		binary.LittleEndian.PutUint32((*[163]byte)(v1)[off:], 0xFFFFFFFF)
 	}
 	v2 := C.nox_xxx_serverOptionsGetServername_40A4C0()
 	C.strncpy((*C.char)(unsafe.Pointer(&s2.Field0[9])), v2, 0xF)
 	C.strcpy((*C.char)(unsafe.Pointer(&s2.Field0[0])), C.nox_xxx_mapGetMapName_409B40())
 	if C.nox_xxx_isQuest_4D6F50() != 0 {
 		if C.dword_5d4594_528256 != 0 {
-			stU16(v1, 165, uint16(C.nox_game_getQuestStage_4E3CC0()))
+			binary.LittleEndian.PutUint16((*[167]byte)(v1)[165:], uint16(C.nox_game_getQuestStage_4E3CC0()))
 		} else {
-			stU16(v1, 165, 1)
+			binary.LittleEndian.PutUint16((*[167]byte)(v1)[165:], 1)
 		}
 	}
-	stU8(v1, 104, uint8(C.nox_xxx_servGetPlrLimit_409FA0()))
+	(*[105]uint8)(v1)[104] = uint8(C.nox_xxx_servGetPlrLimit_409FA0())
 	v3 := uint8(C.nox_common_playerInfoCount_416F40())
-	stU8(v1, 103, v3)
+	(*[105]uint8)(v1)[103] = v3
 	if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
-		stU8(v1, 103, v3-1)
-		stU8(v1, 104, ldU8(v1, 104)-1)
+		(*[105]uint8)(v1)[103] = v3 - 1
+		(*[105]uint8)(v1)[104] = (*[105]uint8)(v1)[104] - 1
 	}
 	v4 := uint8(C.sub_43BE50_get_video_mode_id())
-	v5 := ldU8(v1, 102)
-	stU32(v1, 12*4, uint32(C.NOX_CLIENT_VERS_CODE))
-	stU8(v1, 102, (v5&0x80)|v4)
-	stU32(v1, 11*4, memmap.Uint32(0x5D4594, 814916))
-	stU16(v1, 109, uint16(C.nox_xxx_servGetPort_40A430()))
+	v5 := (*[105]uint8)(v1)[102]
+	(*[13]uint32)(v1)[12] = uint32(C.NOX_CLIENT_VERS_CODE)
+	(*[105]uint8)(v1)[102] = (v5 & 0x80) | v4
+	(*[13]uint32)(v1)[11] = memmap.Uint32(0x5D4594, 814916)
+	binary.LittleEndian.PutUint16((*[111]byte)(v1)[109:], uint16(C.nox_xxx_servGetPort_40A430()))
 	lh := C.CString("localhost")
 	C.nox_client_setServerConnectAddr_435720(lh)
 	C.free(unsafe.Pointer(lh))
 	result := C.nox_xxx_cliGamedataGet_416590(1)
 	rp := unsafe.Pointer(result)
-	v8 := (ldU16(rp, 26*2) & 0xE90F) | 0x0100
-	stU16(rp, 26*2, v8)
+	v8 := ((*[27]uint16)(rp)[26] & 0xE90F) | 0x0100
+	(*[27]uint16)(rp)[26] = v8
 	return result
 }
 

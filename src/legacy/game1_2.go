@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/client/gui"
+)
 
 // Functions of GAME1_2.c, client__gui__window.c and GAME1_3.c, ported to Go. They keep their C
 // names and signatures, for the C code that calls them.
@@ -56,9 +60,10 @@ func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 	// bytes (with the escape twice). The length of a run is in a byte, as in C, and a byte is
 	// compared with the byte of the run (a char) as an int: the bytes from 0x80 have no runs.
 	in, out := unsafe.Pointer(a1), unsafe.Pointer(a2)
+	input := unsafe.Slice((*byte)(in), max(0, int(*a3)))
 	var counts [256]int32
 	for i := 0; i < int(*a3); i++ {
-		counts[ldU8(in, i)]++
+		counts[input[i]]++
 	}
 	minCnt, esc := counts[0], uint8(0)
 	i := 0
@@ -70,20 +75,21 @@ func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 	if i < 256 {
 		esc = uint8(i)
 	}
-	stU8(out, 0, esc)
-	b := int8(ldU8(in, 0))
+	*(*uint8)(out) = esc
+
 	res := 1
 	if *a3 < 1 {
 		*a3 = 1
 		return 1
 	}
+	b := int8(input[0])
 	put := func(v uint8) {
-		stU8(out, res, v)
+		unsafe.Slice((*uint8)(out), res+1)[res] = v
 		res++
 	}
 	run, prev := int8(1), uint8(1)
 	for j := 1; ; {
-		if int32(ldU8(in, j)) != int32(b) || j >= int(*a3) {
+		if j >= int(*a3) || int32(input[j]) != int32(b) {
 			if uint8(run) <= 3 {
 				for k := int(prev); k > 0; k-- {
 					if uint8(b) == esc {
@@ -97,7 +103,9 @@ func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 				put(uint8(b))
 			}
 			run = 1
-			b = int8(ldU8(in, j))
+			if j < len(input) {
+				b = int8(input[j])
+			}
 		} else {
 			run++
 		}
@@ -114,22 +122,18 @@ func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 //export sub_435120
 func sub_435120(a1, a2 unsafe.Pointer) {
 	// RGB to RGBX (with 4) of 256 colors.
-	for i := 0; i < 256; i++ {
-		stU8(a1, 4*i, ldU8(a2, 3*i))
-		stU8(a1, 4*i+1, ldU8(a2, 3*i+1))
-		stU8(a1, 4*i+3, 4)
-		stU8(a1, 4*i+2, ldU8(a2, 3*i+2))
+	dst, src := (*[256][4]byte)(a1), (*[256][3]byte)(a2)
+	for i, c := range src {
+		dst[i] = [4]byte{c[0], c[1], c[2], 4}
 	}
 }
 
 //export sub_435150
 func sub_435150(a1 *C.uint8_t, a2 *C.char) {
 	// RGBX to RGB of 256 colors.
-	dst, src := unsafe.Pointer(a1), unsafe.Pointer(a2)
-	for i := 0; i < 256; i++ {
-		stU8(dst, 3*i, ldU8(src, 4*i))
-		stU8(dst, 3*i+1, ldU8(src, 4*i+1))
-		stU8(dst, 3*i+2, ldU8(src, 4*i+2))
+	dst, src := (*[256][3]byte)(unsafe.Pointer(a1)), (*[256][4]byte)(unsafe.Pointer(a2))
+	for i, c := range src {
+		dst[i] = [3]byte{c[0], c[1], c[2]}
 	}
 }
 
@@ -139,7 +143,7 @@ func nox_client_drawable_testBuff_4356C0(dr *C.nox_drawable, a2 C.char) C.bool {
 		return false
 	}
 	// The C code shifts by a2, which x86 takes modulo 32.
-	return C.bool((uint32(1)<<(uint32(a2)&31))&ldU32(unsafe.Pointer(dr), 124) != 0)
+	return C.bool((uint32(1)<<(uint32(a2)&31))&(*[32]uint32)(unsafe.Pointer(dr))[31] != 0)
 }
 
 // cstrstr is strstr of C, for a Go string to find.
@@ -168,15 +172,9 @@ func sub_439CC0(a1 C.int, a2 *C.char) *C.char {
 	})(intPtr(a1)).Name[0])
 	n := uintptr(cstrstr(s, "'s_game")) - uintptr(s)
 	dst := unsafe.Pointer(a2)
-	// strncpy
-	var i uintptr
-	for ; i < n && ldU8(s, int(i)) != 0; i++ {
-		stU8(dst, int(i), ldU8(s, int(i)))
-	}
-	for ; i < n; i++ {
-		stU8(dst, int(i), 0)
-	}
-	stU8(dst, int(n), 0)
+	output := unsafe.Slice((*byte)(dst), n+1)
+	copy(output, unsafe.Slice((*byte)(s), n))
+	output[n] = 0
 	return a2
 }
 
@@ -197,8 +195,8 @@ func nox_xxx_wnd_46AD60(a1, a2 C.int) C.int {
 	if a1 == 0 {
 		return -2
 	}
-	res := ldU32(intPtr(a1), 4)
-	stU32(intPtr(a1), 4, uint32(a2)|res)
+	res := uint32(AsWindowP(intPtr(a1)).Flags)
+	AsWindowP(intPtr(a1)).Flags = gui.StatusFlags(uint32(a2) | res)
 	return C.int(res)
 }
 
@@ -207,8 +205,8 @@ func nox_xxx_wndClearFlag_46AD80(a1, a2 C.int) C.int {
 	if a1 == 0 {
 		return -2
 	}
-	res := ldU32(intPtr(a1), 4)
-	stU32(intPtr(a1), 4, res&^uint32(a2))
+	res := uint32(AsWindowP(intPtr(a1)).Flags)
+	AsWindowP(intPtr(a1)).Flags = gui.StatusFlags(res &^ uint32(a2))
 	return C.int(res)
 }
 
@@ -217,7 +215,7 @@ func nox_xxx_wndGetFlags_46ADA0(a1 C.int) C.int {
 	if a1 == 0 {
 		return -2
 	}
-	return C.int(ldU32(intPtr(a1), 4))
+	return C.int(uint32(AsWindowP(intPtr(a1)).Flags))
 }
 
 //export nox_xxx_wnd_46B280
@@ -226,9 +224,9 @@ func nox_xxx_wnd_46B280(a1, a2 C.int) C.int {
 		return -2
 	}
 	if a2 != 0 {
-		stU32(intPtr(a1), 52, uint32(a2))
+		(*[14]uint32)(intPtr(a1))[13] = uint32(a2)
 	} else {
-		stU32(intPtr(a1), 52, uint32(a1))
+		(*[14]uint32)(intPtr(a1))[13] = uint32(a1)
 	}
 	return 0
 }

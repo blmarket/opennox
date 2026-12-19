@@ -2,6 +2,8 @@ package legacy
 
 import "C"
 import (
+	"unsafe"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -14,7 +16,7 @@ func nox_xxx_scorchInit_537BD0() C.int {
 	// Sets the types of the 3 scorches (of names and types, of 8 bytes, at 276824).
 	var id int
 	for off := uintptr(276824); off < 276848; off += 8 {
-		id = nox_xxx_getNameId_4E3AA0((*C.char)(ldPtr(memmap.PtrOff(0x587000, off), 0)))
+		id = nox_xxx_getNameId_4E3AA0((*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off))))
 		*memmap.PtrUint32(0x587000, off+4) = uint32(id)
 	}
 	*memmap.PtrUint32(0x5D4594, 2488636) = 1

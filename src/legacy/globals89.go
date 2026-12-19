@@ -2,6 +2,8 @@ package legacy
 
 import "C"
 import (
+	"unsafe"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -17,18 +19,18 @@ func nox_xxx_enchantItemTestInventory_4DFBB0(a1 C.int, a2 C.char) C.int {
 	if a1 == 0 || a2 == 0 {
 		return 0
 	}
-	for it := ldPtr(intPtr(a1), 504); it != nil; it = ldPtr(it, 496) {
-		if ldU32(it, 16)&0x100 == 0 || ldU32(it, 8)&0x13001000 == 0 {
+	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		if uint32(AsObjectP(it).ObjFlags)&0x100 == 0 || uint32(AsObjectP(it).ObjClass)&0x13001000 == 0 {
 			continue
 		}
-		mods := ldPtr(it, 692)
+		mods := AsObjectP(it).InitData
 		for k := 0; k < 4; k++ {
-			m := ldPtr(mods, 4*k)
+			m := (*[4]unsafe.Pointer)(mods)[k]
 			if m == nil {
 				continue
 			}
 			for off := uintptr(200160); off < 200280; off += 20 {
-				if ldU32(m, 112) == memmap.Uint32(0x587000, off) && C.int(a2) == C.int(memmap.Uint8(0x587000, off+4)) {
+				if (*[29]uint32)(m)[28] == memmap.Uint32(0x587000, off) && C.int(a2) == C.int(memmap.Uint8(0x587000, off+4)) {
 					return 1
 				}
 			}
@@ -42,7 +44,7 @@ func nox_xxx_enchantItemTestInventory_4DFBB0(a1 C.int, a2 C.char) C.int {
 func disengage(a2 C.int, flag uint8, snd int32) {
 	if nox_xxx_enchantItemTestInventory_4DFBB0(a2, C.char(flag)) == 0 {
 		p := intPtr(a2)
-		stU8(p, 440, ldU8(p, 440)&^flag)
+		(*[441]uint8)(p)[440] = (*[441]uint8)(p)[440] &^ flag
 	}
 	nox_xxx_aud_501960(snd, (*nox_object_t)(intPtr(a2)), 0, 0)
 }
@@ -65,7 +67,7 @@ func sub_4DFE10(a1, a2 C.int) { disengage(a2, 2, 111) }
 
 //export sub_4E0170
 func sub_4E0170(a1, a2 C.int) {
-	if a2 != 0 && ldU8(intPtr(a2), 8)&4 != 0 {
+	if a2 != 0 && (*[9]uint8)(intPtr(a2))[8]&4 != 0 {
 		disengage(a2, 32, 124)
 	}
 }
@@ -78,7 +80,7 @@ func sub_53EAE0(a1 C.int) {
 	}
 	p := intPtr(a1)
 	var snd int32
-	switch m := ldU16(p, 24); {
+	switch m := AsObjectP(p).Material; {
 	case m&0x10 != 0:
 		snd = 805
 	case m&8 != 0:
@@ -87,7 +89,7 @@ func sub_53EAE0(a1 C.int) {
 		snd = 808
 	case m&2 != 0:
 		snd = 814
-		if ldU8(p, 12)&0x20 != 0 {
+		if uint8(AsObjectP(p).ObjSubClass)&0x20 != 0 {
 			snd = 817
 		}
 	default:

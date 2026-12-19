@@ -34,7 +34,7 @@ func NewMemFile(data unsafe.Pointer, sz int) *MemFile {
 	nf.size = int32(sz)
 	nf.data = data
 	nf.cur = nf.data
-	nf.end = unsafe.Add(data, sz)
+	nf.end = unsafe.Add(data, sz) //pointeraudit:ignore C stores the one-past-end address separately from the file size.
 	return nf
 }
 
@@ -101,7 +101,7 @@ func (f *MemFile) Seek(offset int64, whence int) (int64, error) {
 		f.cur = f.end
 		return int64(f.size), nil
 	}
-	f.cur = unsafe.Add(f.data, int(offset))
+	f.cur = unsafe.Pointer(&f.RawData()[offset])
 	return offset, nil
 }
 
@@ -116,7 +116,7 @@ func (f *MemFile) Skip(n int) {
 	if uintptr(sp)+uintptr(n) >= uintptr(ep) {
 		f.cur = f.end
 	} else {
-		f.cur = unsafe.Add(sp, n)
+		f.cur = unsafe.Pointer(&f.RawData()[f.offset()+n])
 	}
 }
 

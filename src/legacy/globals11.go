@@ -12,9 +12,9 @@ extern uint32_t dword_5d4594_251572;
 */
 import "C"
 import (
-	"github.com/opennox/opennox/v1/client/noxrender"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -79,34 +79,34 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 	// last one of a stack (of the flags 0x2000000 at 112, and 0x10 or 0x140 at 116), else first.
 	p := unsafe.Pointer(a1)
 	var res unsafe.Pointer
-	if ldU32(p, 112)&0x2000000 != 0 {
-		v2 := ldU32(p, 116)
+	if uint32(AsDrawableP(p).ObjClass)&0x2000000 != 0 {
+		v2 := uint32(AsDrawableP(p).ObjSubClass)
 		if v2&0x140 != 0 || v2&0x10 != 0 {
 			res = intPtr(C.int(C.array_5D4594_1049872[a2]))
 			if res != nil {
-				for ldPtr(res, 368) != nil {
-					res = ldPtr(res, 368)
+				for unsafe.Pointer(AsDrawableP(res).NextPtr) != nil {
+					res = unsafe.Pointer(AsDrawableP(res).NextPtr)
 				}
-				if v2&0x140 != 0 && v2&0x40 != 0 && ldU32(res, 112)&0x2000000 != 0 && ldU32(res, 116)&0x100 != 0 {
-					res = ldPtr(res, 372)
+				if v2&0x140 != 0 && v2&0x40 != 0 && uint32(AsDrawableP(res).ObjClass)&0x2000000 != 0 && uint32(AsDrawableP(res).ObjSubClass)&0x100 != 0 {
+					res = unsafe.Pointer(AsDrawableP(res).Field_93)
 				}
 			}
 		}
 	}
 	if res != nil {
-		if v5 := ldPtr(res, 368); v5 != nil {
-			stU32(v5, 372, uint32(uintptr(p)))
+		if v5 := unsafe.Pointer(AsDrawableP(res).NextPtr); v5 != nil {
+			(*[94]uint32)(v5)[93] = uint32(uintptr(p))
 		}
-		stU32(p, 368, ldU32(res, 368))
-		stU32(res, 368, uint32(uintptr(p)))
-		stU32(p, 372, uint32(uintptr(res)))
+		(*[94]uint32)(p)[92] = uint32(uintptr(unsafe.Pointer(AsDrawableP(res).NextPtr)))
+		(*[94]uint32)(res)[92] = uint32(uintptr(p))
+		(*[94]uint32)(p)[93] = uint32(uintptr(res))
 		return (*C.uint32_t)(res)
 	}
-	stU32(p, 372, 0)
-	stU32(p, 368, uint32(C.array_5D4594_1049872[a2]))
+	(*[94]uint32)(p)[93] = 0
+	(*[94]uint32)(p)[92] = uint32(C.array_5D4594_1049872[a2])
 	res = intPtr(C.int(C.array_5D4594_1049872[a2]))
 	if res != nil {
-		stU32(res, 372, uint32(uintptr(p)))
+		(*[94]uint32)(res)[93] = uint32(uintptr(p))
 	}
 	C.array_5D4594_1049872[a2] = C.uint32_t(uintptr(p))
 	return (*C.uint32_t)(res)
@@ -115,7 +115,7 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 //export sub_467850
 func sub_467850(a1 C.int) C.int {
 	if v := nox_xxx_cliInventoryFirstItemByTT_467520(a1); v != nil {
-		return C.int(ldU8(unsafe.Pointer(v), 140))
+		return C.int((*[141]uint8)(unsafe.Pointer(v))[140])
 	}
 	return 0
 }

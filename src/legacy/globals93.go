@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/libs/object"
+)
 
 // Functions of the updates of opens and breaks of objects (of their statuses), and the buffs of the
 // spells of enchantments, ported to Go. They keep their C names and signatures, for the C code
@@ -17,25 +21,25 @@ import "unsafe"
 func updateStatuses(a1 *C.uint32_t, mark bool) *C.int {
 	p := unsafe.Pointer(a1)
 	obj := (*nox_object_t)(p)
-	res := uintptr(ldU32(p, 20))
+	res := uintptr(AsObjectP(p).Field5)
 	switch st := uint8(res); {
 	case st&2 != 0:
-		res = uintptr(ldU32(p, 16))
+		res = uintptr(uint32(AsObjectP(p).ObjFlags))
 		if int8(uint8(res>>8)) < 0 {
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 2)
 			nox_xxx_unitSetXStatus_4E4800(obj, 4)
 			if mark {
-				res = uintptr(ldU32(p, 16) | 0x40)
-				stU32(p, 136, gameFrame()+2*gameFPS())
-				stU32(p, 16, uint32(res))
+				res = uintptr(uint32(AsObjectP(p).ObjFlags) | 0x40)
+				AsObjectP(p).Field34 = gameFrame() + 2*gameFPS()
+				AsObjectP(p).ObjFlags = object.Flags(uint32(res))
 			} else {
 				res = uintptr(gameFrame())
-				stU32(p, 136, gameFrame()+2*gameFPS())
+				AsObjectP(p).Field34 = gameFrame() + 2*gameFPS()
 			}
 		}
 	case st&4 != 0:
 		res = uintptr(gameFrame())
-		if gameFrame() > ldU32(p, 136) {
+		if gameFrame() > AsObjectP(p).Field34 {
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 4)
 			nox_xxx_unitSetXStatus_4E4800(obj, 8)
 		}

@@ -503,7 +503,7 @@ func nox_xxx_wndSummonCreateList_4C2560(a1 *C.int2) {
 		if i != 2 {
 			v10 := C.nox_window_new(w44, 8, 0, C.int(v8), C.int(sw), C.int(v3+1), nil)
 			C.nox_go_wnd_set_all_funcs_281(v10, C.nox_xxx_clientOrderCreature_4C2A60, C.sub_4C27F0, nil)
-			v10.widget_data = unsafe.Pointer(uintptr(i))
+			v10.widget_data = unsafe.Pointer(uintptr(i)) //pointeraudit:ignore The widget stores its list index as opaque data.
 			v8 += v3 + 2
 		}
 	}

@@ -726,8 +726,8 @@ type Player struct {
 	Prot4640            uint32       // 1160, 4640
 	ProtPlayerLevel     uint32       // 1161, 4644
 	Field4648           int32        // 1162, 4648
-	field4652           uint32       // 1163, 4652
-	field4656           uint32       // 1164, 4656
+	Field4652           uint32       // 1163, 4652
+	Field4656           uint32       // 1164, 4656
 	Field4660           uint32       // 1165, 4660
 	Field4664           uint32       // 1166, 4664
 	Field4668           uint32       // 1167, 4668
@@ -736,7 +736,7 @@ type Player struct {
 	Field4680           uint32       // 1170, 4680
 	Field4684           uint32       // 1171, 4684
 	Field4688           uint32       // 1172, 4688
-	field4692           uint32       // 1173, 4692
+	Field4692           uint32       // 1173, 4692
 	Field4696           uint32       // 1174, 4696
 	Field4700           uint32       // 1175, 4700
 	NameFinal           [28]uint16   // 4704, server-approved player name // TODO: size is a wild guess

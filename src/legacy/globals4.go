@@ -24,6 +24,7 @@ extern uint32_t dword_8531A0_2576;
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -53,7 +54,7 @@ func sub_467590() C.int {
 	if pl == nil {
 		return 1
 	}
-	return C.int(int8(ldU8(pl, 3684)))
+	return C.int(int8(AsPlayerP(pl).Level))
 }
 
 //export sub_4675B0
@@ -96,7 +97,7 @@ func sub_4678B0() C.int {
 	if C.dword_5d4594_1062480 == 0 {
 		return 0
 	}
-	return C.int(ldU32(intPtr(C.int(C.dword_5d4594_1062480)), 4))
+	return C.int((*[2]uint32)(intPtr(C.int(C.dword_5d4594_1062480)))[1])
 }
 
 //export sub_4678C0
@@ -133,7 +134,7 @@ func sub_470C40(a1 C.int) C.int {
 //export nox_xxx_cliSetTotalHealth_470C80
 func nox_xxx_cliSetTotalHealth_470C80(a1, a2 C.int) C.int {
 	if pl := intPtr(C.int(C.dword_8531A0_2576)); pl != nil {
-		stU32(pl, 2247, uint32(a2))
+		binary.LittleEndian.PutUint32((*[2251]byte)(pl)[2247:], uint32(a2))
 	}
 	C.nox_windows_arr_1093036[0].field_2 = C.uint32_t(a2)
 	C.nox_windows_arr_1093036[0].field_1 = C.uint32_t(a1)
@@ -156,7 +157,7 @@ func sub_470CD0() C.int { return C.int(C.nox_windows_arr_1093036[0].field_2) }
 //export nox_xxx_cliSetManaAndMax_470CE0
 func nox_xxx_cliSetManaAndMax_470CE0(a1, a2 C.int) C.int {
 	if pl := intPtr(C.int(C.dword_8531A0_2576)); pl != nil {
-		stU32(pl, 2243, uint32(a2))
+		binary.LittleEndian.PutUint32((*[2247]byte)(pl)[2243:], uint32(a2))
 	}
 	C.nox_windows_arr_1093036[1].field_2 = C.uint32_t(a2)
 	C.nox_windows_arr_1093036[1].field_1 = C.uint32_t(a1)

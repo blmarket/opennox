@@ -16,7 +16,7 @@ import (
 )
 
 func mapGenPrefabs(theme C.int) *C.nox_mapgen_prefab_t {
-	return (*C.nox_mapgen_prefab_t)(ldPtr(intPtr(theme), 80))
+	return (*C.nox_mapgen_prefab_t)((*[21]unsafe.Pointer)(intPtr(theme))[20])
 }
 
 //export nox_xxx_mapGen_InPrefab1_525D20
@@ -52,8 +52,8 @@ func nox_xxx_mapGen_InPrefab1_525D20(theme C.int) C.int {
 func sub_525DF0(raw C.float) {
 	// The legacy entry point passes the theme address as the bits of a float.
 	theme := u32Ptr(math.Float32bits(float32(raw)))
-	radius := ldF32(theme, 64) * 0.5
-	n := min(int(ldU32(theme, 84)), 5)
+	radius := AsObjectP(theme).NewPos.X * 0.5
+	n := min(int(math.Float32bits(AsObjectP(theme).VelVec.Y)), 5)
 	C.dword_5d4594_2487652 = C.uint32_t(n)
 	*memmap.PtrUint32(0x5D4594, 2487608) = 0
 	order := (*[5]uint32)(memmap.PtrOff(0x5D4594, 2487588))
@@ -106,7 +106,7 @@ func sub_525DF0(raw C.float) {
 }
 
 func mapGenMarker(obj C.int) int {
-	id := uint32(ldU16(intPtr(obj), 4))
+	id := uint32((*[3]uint16)(intPtr(obj))[2])
 	switch id {
 	case uint32(C.dword_5d4594_2487656):
 		return 0
@@ -160,7 +160,7 @@ func sub_5262F0(theme C.int, f *C.nox_mapgen_prefab_t) C.int {
 			count++
 		}
 	}
-	limit := ldU32(intPtr(theme), 12) + ldU32(intPtr(theme), 16)
+	limit := (*[5]uint32)(intPtr(theme))[3] + (*[5]uint32)(intPtr(theme))[4]
 	vertical := f.exits[0].present != 0 || f.exits[1].present != 0
 	horizontal := f.exits[2].present != 0 || f.exits[3].present != 0
 	return C.int(bool2int(uint32(f.margin) <= limit && count <= 2 && !(vertical && horizontal)))

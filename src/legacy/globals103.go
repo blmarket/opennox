@@ -6,6 +6,7 @@ static char* nox_go_str_plate_53B1B0() { return "PressurePlate"; }
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -26,54 +27,54 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 	// flags.
 	p := intPtr(a1)
 	obj := (*nox_object_t)(p)
-	d := ldPtr(p, 748)
+	d := (*server.TriggerUpdateData)(AsObjectP(p).UpdateData)
 	if memmap.Uint32(0x5D4594, 2488680) == 0 {
 		*memmap.PtrUint32(0x5D4594, 2488680) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_trigger_53B1B0()))
 		*memmap.PtrUint32(0x5D4594, 2488676) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_plate_53B1B0()))
 	}
 	delay := gameFPS()
-	if typ := uint32(ldU16(p, 4)); typ == memmap.Uint32(0x5D4594, 2488680) || typ == memmap.Uint32(0x5D4594, 2488676) {
+	if typ := uint32(AsObjectP(p).TypeInd); typ == memmap.Uint32(0x5D4594, 2488680) || typ == memmap.Uint32(0x5D4594, 2488676) {
 		delay = 0
 	}
-	if ldU32(p, 16)&0x1000000 == 0 {
-		v := ldU32(d, 0) &^ 9
-		stU32(d, 0, v)
+	if uint32(AsObjectP(p).ObjFlags)&0x1000000 == 0 {
+		v := d.Field0 &^ 9
+		d.Field0 = v
 		return C.char(v)
 	}
-	if ldU8(d, 0)&8 == 0 {
-		stU8(d, 8, 0)
-		stU32(p, 136, gameFrame())
+	if uint8(d.Field0)&8 == 0 {
+		d.Field8 = 0
+		AsObjectP(p).Field34 = gameFrame()
 		nox_xxx_servMarkObjAnimFrame_4E4880(a1, 0)
 	}
-	switch ldU8(d, 8) {
+	switch d.Field8 {
 	case 0:
-		if ldU8(d, 0)&1 != 0 {
-			nox_xxx_aud_501960(int32(ldU32(d, 36)), obj, 0, 0)
+		if uint8(d.Field0)&1 != 0 {
+			nox_xxx_aud_501960(int32(d.PressSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Second), intPtr(C.int(ldU32(d, 4))), p, 8)
-			stU8(d, 8, 1)
-			stU32(p, 136, delay+gameFrame())
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Second), intPtr(C.int(d.Field4)), p, 8)
+			d.Field8 = 1
+			AsObjectP(p).Field34 = delay + gameFrame()
 		}
 	case 1:
-		if gameFrame() > ldU32(p, 136) && ldU8(d, 0)&1 == 0 {
-			nox_xxx_aud_501960(int32(ldU32(d, 40)), obj, 0, 0)
+		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 == 0 {
+			nox_xxx_aud_501960(int32(d.ReleaseSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 0)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(d).Third), nil, p, 9)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Third), nil, p, 9)
 			st := uint8(0)
-			if ldU32(d, 0)&2 != 0 {
+			if d.Field0&2 != 0 {
 				st = 5
 			}
-			stU8(d, 8, st)
+			d.Field8 = st
 		}
 	}
-	v := ldU32(d, 0)
+	v := d.Field0
 	if v&1 != 0 {
 		v |= 4
 	} else {
 		v &^= 4
 	}
 	v = v&^1 | 8
-	stU32(d, 0, v)
+	d.Field0 = v
 	return C.char(v)
 }
 
@@ -84,38 +85,38 @@ func sub_531D50(a1, a2 C.int) *C.int {
 	// at 212, 40, and the move (7) to its position).
 	p := intPtr(a1)
 	t := intPtr(a2)
-	ud := ldPtr(p, 748)
+	ud := AsObjectP(p).UpdateData
 	const from = "sub_531D50"
 	if v := pushAction(p, 60, from); v != nil {
-		stU32(v, 4, uint32(a2))
+		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
 	if v := pushAction(p, 45, from); v != nil {
-		stU32(v, 4, uint32(a2))
+		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
 	if v := pushAction(p, 17, from); v != nil {
-		stU32(v, 4, ldU32(t, 56))
-		stU32(v, 8, ldU32(t, 60))
-		stU32(v, 12, uint32(a2))
+		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(t).PosVec.X))
+		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(t).PosVec.Y))
+		(*server.AIStackItem)(v).Args[2] = uintptr(uint32(a2))
 	}
 	if v := pushAction(p, 26, from); v != nil {
-		stU32(v, 4, uint32(a2))
+		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
 	if res := sub_534710(a1); res != 0 {
 		return (*C.int)(intPtr(res))
 	}
 	if v := pushAction(p, 47, from); v != nil {
-		stU32(v, 4, uint32(a2))
+		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
 	if v := pushAction(p, 49, from); v != nil {
-		stU32(v, 12, uint32(a2))
-		stU32(v, 4, ldU32(ldPtr(ud, 484), 212))
+		(*server.AIStackItem)(v).Args[2] = uintptr(uint32(a2))
+		(*server.AIStackItem)(v).Args[0] = uintptr((*[54]uint32)(unsafe.Pointer(asMonsterUpdate(ud).MonsterDef))[53])
 	}
 	pushAction(p, 40, from)
 	res := pushAction(p, 7, from)
 	if res != nil {
-		stU32(res, 4, ldU32(t, 56))
-		stU32(res, 8, ldU32(t, 60))
-		stU32(res, 12, uint32(a2))
+		(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(AsObjectP(t).PosVec.X))
+		(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(AsObjectP(t).PosVec.Y))
+		(*server.AIStackItem)(res).Args[2] = uintptr(uint32(a2))
 	}
 	return (*C.int)(res)
 }

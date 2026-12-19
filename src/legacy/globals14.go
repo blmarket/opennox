@@ -26,6 +26,7 @@ int sub_41DA70(int a1, short a2);
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -121,7 +122,7 @@ func nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4 C.int) *C.nox_tile_t {
 func sub_520EA0(a1 C.int) C.int {
 	// Allocates the mapgen grid of 2n+1 cells (n at a1+68) on a side, with their positions from
 	// the center.
-	n := ldU32(intPtr(a1), 68)
+	n := (*[18]uint32)(intPtr(a1))[17]
 	C.dword_5d4594_2487540 = C.uint32_t(2*n + 1)
 	C.dword_5d4594_2487536 = C.uint32_t(n)
 	C.dword_5d4594_2487532 = C.uint32_t(uintptr(C.calloc(C.size_t(C.dword_5d4594_2487540), 4)))
@@ -132,7 +133,7 @@ func sub_520EA0(a1 C.int) C.int {
 	size := int32(C.dword_5d4594_2487540)
 	for i := int32(0); i < size; i++ {
 		row := C.calloc(C.size_t(uint32(size)), C.sizeof_nox_mapgen_gridCell_t)
-		stU32(grid, 4*int(i), uint32(uintptr(row)))
+		unsafe.Slice((*uint32)(grid), size)[i] = uint32(uintptr(row))
 		if row == nil {
 			return 0
 		}
@@ -153,24 +154,24 @@ func sub_520EA0(a1 C.int) C.int {
 func sub_4289D0(a1 *unsafe.Pointer) unsafe.Pointer {
 	// Frees the buffers (at 134 to 144) of a font.
 	a := unsafe.Pointer(a1)
-	if arr := ldPtr(a, 4*134); arr != nil {
+	if arr := (*[135]unsafe.Pointer)(a)[134]; arr != nil {
 		for i := uint32(0); i < uint32(C.dword_5d4594_741332); i++ {
-			C.free(ldPtr(arr, 4*int(i)))
-			stU32(arr, 4*int(i), 0)
+			C.free(unsafe.Slice((*unsafe.Pointer)(arr), uint32(C.dword_5d4594_741332))[i])
+			unsafe.Slice((*uint32)(arr), uint32(C.dword_5d4594_741332))[i] = 0
 		}
 		C.free(arr)
-		stU32(a, 4*134, 0)
+		(*[135]uint32)(a)[134] = 0
 	}
 	for _, i := range []int{135, 144, 136, 137, 138, 139, 140, 141, 142} {
-		if p := ldPtr(a, 4*i); p != nil {
+		if p := (*[145]unsafe.Pointer)(a)[i]; p != nil {
 			C.free(p)
-			stU32(a, 4*i, 0)
+			(*[145]uint32)(a)[i] = 0
 		}
 	}
-	res := ldPtr(a, 4*143)
+	res := (*[144]unsafe.Pointer)(a)[143]
 	if res != nil {
 		C.free(res)
-		stU32(a, 4*143, 0)
+		(*[144]uint32)(a)[143] = 0
 	}
 	return res
 }
@@ -187,7 +188,7 @@ func sub_5009B0(a1 *C.char) C.uint {
 	}
 	name := memmap.PtrOff(0x5D4594, 1570008)
 	C.memcpy(buf, name, C.strlen((*C.char)(name))+1)
-	stU16(buf, int(C.strlen((*C.char)(buf))), memmap.Uint16(0x587000, 217960))
+	binary.LittleEndian.PutUint16((*[132]byte)(buf)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217960))
 	C.strcat((*C.char)(buf), a1)
 	return 0
 }
@@ -270,8 +271,8 @@ func sub_5007E0(a1 *C.char) *C.char {
 func sub_41F4B0() C.int {
 	// Frees the list (by 20) at dword_5d4594_531648, with their buffers.
 	for p := intPtr(C.int(C.dword_5d4594_531648)); p != nil; {
-		next := ldPtr(p, 20)
-		if b := ldPtr(p, 0); b != nil {
+		next := (*[6]unsafe.Pointer)(p)[5]
+		if b := *(*unsafe.Pointer)(p); b != nil {
 			C.free(b)
 		}
 		C.free(p)
@@ -293,18 +294,18 @@ func sub_41EC30() C.int {
 	// buffers.
 	C.dword_5d4594_529332 = 0
 	C.dword_5d4594_529336 = 0
-	for p := intPtr(C.int(C.dword_5d4594_529316)); p != nil; p = ldPtr(p, 36) {
-		for it := ldPtr(p, 28); it != nil; {
-			next := ldPtr(it, 40)
-			if b := ldPtr(it, 0); b != nil {
+	for p := intPtr(C.int(C.dword_5d4594_529316)); p != nil; p = (*[10]unsafe.Pointer)(p)[9] {
+		for it := (*[10]unsafe.Pointer)(p)[7]; it != nil; {
+			next := (*[11]unsafe.Pointer)(it)[10]
+			if b := *(*unsafe.Pointer)(it); b != nil {
 				C.free(b)
 			}
 			C.free(it)
 			it = next
 		}
-		stU32(p, 28, 0)
-		stU32(p, 32, 0)
-		stU32(p, 24, 0)
+		(*[9]uint32)(p)[7] = 0
+		(*[9]uint32)(p)[8] = 0
+		(*[9]uint32)(p)[6] = 0
 	}
 	res := sub_41E2F0()
 	if res == 7 {

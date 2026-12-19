@@ -5,7 +5,12 @@ package legacy
 static void nox_call_defendEffect_go(void (*fnc)(int, uint32_t*, int, int, int, int2*), int a1, uint32_t* a2, int a3, int a4, int a5, int2* a6) { fnc(a1, a2, a3, a4, a5, a6); }
 */
 import "C"
-import "unsafe"
+import (
+	"encoding/binary"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // Functions of GAME3_2.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -25,31 +30,15 @@ func cstrchr(s unsafe.Pointer, c byte) unsafe.Pointer {
 }
 
 // cstrEq is whether the C strings are equal.
-func cstrEq(a, b unsafe.Pointer) bool {
-	for i := 0; ; i++ {
-		c := ldU8(a, i)
-		if c != ldU8(b, i) {
-			return false
-		}
-		if c == 0 {
-			return true
-		}
-	}
-}
+func cstrEq(a, b unsafe.Pointer) bool { return cStrcmp((*C.char)(a), (*C.char)(b)) == 0 }
 
 // cstrlen is strlen of C.
-func cstrlen(s unsafe.Pointer) int {
-	n := 0
-	for ldU8(s, n) != 0 {
-		n++
-	}
-	return n
-}
+func cstrlen(s unsafe.Pointer) int { return alloc.StrLen((*byte)(s)) }
 
 //export sub_4CE340
 func sub_4CE340(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	stU16(p, 104, ldU16(p, 104)+uint16(ldU8(p, 432)))
+	(*[53]uint16)(p)[52] = (*[53]uint16)(p)[52] + uint16((*[433]uint8)(p)[432])
 	return 1
 }
 
@@ -149,37 +138,41 @@ func sub_4D3FF0(a1 C.int) C.int {
 	return -1
 }
 
-// playerStat counts a stat of the player of the unit (not for units with the flag 0x20): it adds 1
-// to the counters at offs, sets the flag at 4692, and returns the player.
-func playerStat(a1 C.int, flag uint32, offs ...int) C.int {
-	p := intPtr(a1)
-	if ldU8(p, 16)&0x20 == 0x20 {
+// Each quest event increments its counters and marks them for reporting.
+func playerStat(a1 C.int, flag uint32) C.int {
+	obj := AsObjectP(intPtr(a1))
+	if obj.ObjFlags&0x20 != 0 {
 		return a1
 	}
-	ud := ldPtr(p, 748)
-	for _, off := range offs {
-		pl := ldPtr(ud, 276)
-		stU32(pl, off, ldU32(pl, off)+1)
+	pl := asPlayerUpdate(obj.UpdateData).Player
+	switch flag {
+	case 2:
+		pl.Field4660++
+	case 4:
+		pl.Field4664++
+	case 8:
+		pl.Field4668++
+	case 0x10:
+		pl.Field4672++
+		pl.Field4676++
 	}
-	pl := ldPtr(ud, 276)
-	stU32(pl, 4692, ldU32(pl, 4692)|flag)
-	return C.int(uintptr(pl))
+	pl.Field4692 |= flag
+	return C.int(uintptr(unsafe.Pointer(pl)))
 }
 
 //export sub_4D60E0
 func sub_4D60E0(a1 C.int) *C.uint32_t {
 	p := intPtr(a1)
-	if ldU8(p, 16)&0x20 == 0x20 {
+	if uint8(AsObjectP(p).ObjFlags)&0x20 == 0x20 {
 		return (*C.uint32_t)(p)
 	}
-	ud := ldPtr(p, 748)
-	pl := ldPtr(ud, 276)
-	if ldU32(pl, 4792) == 1 {
-		stU32(pl, 4652, ldU32(pl, 4652)+1)
-		pl = ldPtr(ud, 276)
-		stU32(pl, 4692, ldU32(pl, 4692)|1)
+	ud := AsObjectP(p).UpdateData
+	pl := asPlayerUpdate(ud).Player
+	if pl.Field4792 == 1 {
+		pl.Field4652++
+		pl.Field4692 |= 1
 	}
-	return (*C.uint32_t)(pl)
+	return (*C.uint32_t)(unsafe.Pointer(pl))
 }
 
 //export sub_4D6130
@@ -187,7 +180,7 @@ func sub_4D6130(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return playerStat(a1, 2, 4660)
+	return playerStat(a1, 2)
 }
 
 //export sub_4D6170
@@ -195,13 +188,13 @@ func sub_4D6170(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return playerStat(a1, 4, 4664)
+	return playerStat(a1, 4)
 }
 
 //export sub_4D61B0
 func sub_4D61B0(a1 C.int) {
 	if a1 != 0 {
-		playerStat(a1, 8, 4668)
+		playerStat(a1, 8)
 	}
 }
 
@@ -210,28 +203,28 @@ func sub_4D61F0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return playerStat(a1, 0x10, 4672, 4676)
+	return playerStat(a1, 0x10)
 }
 
 //export nox_xxx_changeScore_4D8E90
 func nox_xxx_changeScore_4D8E90(a1, a2 C.int) C.int {
 	p := intPtr(a1)
-	if ldU8(p, 8)&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return a1
 	}
-	pl := ldPtr(ldPtr(p, 748), 276)
-	stU32(pl, 2136, ldU32(pl, 2136)+uint32(a2))
+	pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
+	AsPlayerP(pl).Lessons = int32(uint32(AsPlayerP(pl).Lessons) + uint32(a2))
 	return C.int(uintptr(pl))
 }
 
 //export nox_xxx_playerSubLessons_4D8EC0
 func nox_xxx_playerSubLessons_4D8EC0(a1, a2 C.int) C.int {
 	p := intPtr(a1)
-	if ldU8(p, 8)&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return a1
 	}
-	pl := ldPtr(ldPtr(p, 748), 276)
-	stU32(pl, 2136, ldU32(pl, 2136)-uint32(a2))
+	pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
+	AsPlayerP(pl).Lessons = int32(uint32(AsPlayerP(pl).Lessons) - uint32(a2))
 	return C.int(uintptr(pl))
 }
 
@@ -239,11 +232,11 @@ func nox_xxx_playerSubLessons_4D8EC0(a1, a2 C.int) C.int {
 func sub_4DA5C0(a1 C.int, a2 *C.char) C.int {
 	// The object or the first of its inventory with the name.
 	p := intPtr(a1)
-	if name := ldPtr(p, 0); name != nil && cstrEq(name, unsafe.Pointer(a2)) {
+	if name := AsObjectP(p).IDPtr; name != nil && cstrEq(name, unsafe.Pointer(a2)) {
 		return a1
 	}
-	for it := ldPtr(p, 504); it != nil; it = ldPtr(it, 496) {
-		if name := ldPtr(it, 0); name != nil && cstrEq(name, unsafe.Pointer(a2)) {
+	for it := unsafe.Pointer(AsObjectP(p).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		if name := AsObjectP(it).IDPtr; name != nil && cstrEq(name, unsafe.Pointer(a2)) {
 			return C.int(uintptr(it))
 		}
 	}
@@ -262,11 +255,11 @@ func nameAfterColon(name unsafe.Pointer) unsafe.Pointer {
 func sub_4DA660(a1 C.int, a2 *C.char) C.int {
 	// As sub_4DA5C0, with the names past their colon.
 	p := intPtr(a1)
-	if name := ldPtr(p, 0); name != nil && cstrEq(nameAfterColon(name), unsafe.Pointer(a2)) {
+	if name := AsObjectP(p).IDPtr; name != nil && cstrEq(nameAfterColon(name), unsafe.Pointer(a2)) {
 		return a1
 	}
-	for it := ldPtr(p, 504); it != nil; it = ldPtr(it, 496) {
-		if name := ldPtr(it, 0); name != nil && cstrEq(nameAfterColon(name), unsafe.Pointer(a2)) {
+	for it := unsafe.Pointer(AsObjectP(p).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		if name := AsObjectP(it).IDPtr; name != nil && cstrEq(nameAfterColon(name), unsafe.Pointer(a2)) {
 			return C.int(uintptr(it))
 		}
 	}
@@ -277,16 +270,16 @@ func sub_4DA660(a1 C.int, a2 *C.char) C.int {
 func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *C.uchar, pl *C.nox_playerInfo) {
 	b := unsafe.Pointer(buf)
 	*(*byte)(b) = 45 // MSG_NEW_PLAYER
-	stU16(b, 1, uint16(pl.netCode))
-	stU16(b, 100, uint16(pl.lessons))
-	stU16(b, 102, uint16(pl.field_2140))
-	stU32(b, 104, uint32(pl.field_0))
-	stU32(b, 108, uint32(pl.field_4))
+	binary.LittleEndian.PutUint16((*[3]byte)(b)[1:], uint16(pl.netCode))
+	(*[52]uint16)(b)[50] = uint16(pl.lessons)
+	(*[52]uint16)(b)[51] = uint16(pl.field_2140)
+	(*[29]uint32)(b)[26] = uint32(pl.field_0)
+	(*[29]uint32)(b)[27] = uint32(pl.field_4)
 	bufB := (*[256]byte)(b)
 	bufB[116] = byte(pl.field_2152)
 	bufB[117] = byte(pl.field_2156)
 	bufB[118] = byte(bool2int(pl.field_3676 == 3))
-	stU32(b, 112, uint32(pl.field_3680)&0x423)
+	(*[29]uint32)(b)[28] = uint32(pl.field_3680) & 0x423
 	name := unsafe.Pointer(&pl.field_2096[0])
 	copy(bufB[119:], unsafe.Slice((*byte)(name), cstrlen(name)+1))
 	// The info, at 2185: cgo has no field for it, as it is not aligned.
@@ -295,35 +288,35 @@ func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *C.uchar, pl *C.nox_playerInfo) {
 
 //export nox_xxx_inversionEffect_4E03D0
 func nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
-	*a6 = C.int(bool2int(ldU32(intPtr(a1), 96) >= 1))
+	*a6 = C.int(bool2int((*[25]uint32)(intPtr(a1))[24] >= 1))
 	return *a6
 }
 
 //export nox_xxx_gripEffect_4E0480
 func nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
-	*a6 = C.int(bool2int(ldU32(intPtr(a1), 96) < 1))
+	*a6 = C.int(bool2int((*[25]uint32)(intPtr(a1))[24] < 1))
 	return *a6
 }
 
 //export sub_4E1400
 func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
 	if a2 == nil {
-		v2 := ldU32(intPtr(a1), 8)
+		v2 := (*[3]uint32)(intPtr(a1))[2]
 		if v2&4 != 0 {
 			return 1
 		}
-		return C.int(bool2int(v2&2 != 0 && ldU8(intPtr(a1), 12)&0x10 != 0))
+		return C.int(bool2int(v2&2 != 0 && (*[13]uint8)(intPtr(a1))[12]&0x10 != 0))
 	}
 	p := unsafe.Pointer(a2)
-	v4 := ldU32(p, 8)
+	v4 := uint32(AsObjectP(p).ObjClass)
 	if v4&0x1000 != 0 {
-		if ldU32(p, 12)&0x47F0000 == 0 {
+		if uint32(AsObjectP(p).ObjSubClass)&0x47F0000 == 0 {
 			return 1
 		}
-		if ldU8(ldPtr(p, 736), 96)&2 != 0 {
+		if (*[97]uint8)(AsObjectP(p).UseData.Ptr)[96]&2 != 0 {
 			return 1
 		}
-	} else if v4&0x1000000 != 0 && ldU32(p, 12)&0x47F00FE == 0 {
+	} else if v4&0x1000000 != 0 && uint32(AsObjectP(p).ObjSubClass)&0x47F00FE == 0 {
 		return 1
 	}
 	return C.int((uint8(v4) >> 1) & 1)
@@ -332,7 +325,7 @@ func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
 //export sub_4E1470
 func sub_4E1470(a1 C.int) C.int {
 	p := intPtr(a1)
-	return C.int(bool2int(p != nil && ldU32(p, 8)&0x1000000 != 0 && ldU32(p, 12)&0x4000 != 0))
+	return C.int(bool2int(p != nil && (*[4]uint32)(p)[2]&0x1000000 != 0 && (*[4]uint32)(p)[3]&0x4000 != 0))
 }
 
 //export sub_4E14A0
@@ -343,18 +336,18 @@ func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 C.int, a4 *C.int, a5 C.int
 	// Calls the defend effects of the 2 modifiers (at 8 of the init data) of the items with the
 	// flag 0x100 of the unit a1, which change the damage at a4.
 	res := a1
-	for it := ldPtr(intPtr(a1), 504); it != nil; it = ldPtr(it, 496) {
-		res = C.int(ldU32(it, 16))
+	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+		res = C.int(uint32(AsObjectP(it).ObjFlags))
 		if res&0x100 == 0 {
 			continue
 		}
-		mods := ldPtr(it, 692)
+		mods := AsObjectP(it).InitData
 		for k := 0; k < 2; k++ {
-			m := ldPtr(mods, 8+4*k)
+			m := (*[4]unsafe.Pointer)(mods)[2+k]
 			if m == nil {
 				continue
 			}
-			if fnc := ldPtr(m, 76); fnc != nil {
+			if fnc := (*[20]unsafe.Pointer)(m)[19]; fnc != nil {
 				v := C.int2{field_0: *a4, field_4: a5}
 				C.nox_call_defendEffect_go((*[0]byte)(fnc), C.int(uintptr(m)), (*C.uint32_t)(it), a1, a3, a2, &v)
 				*a4 = v.field_0

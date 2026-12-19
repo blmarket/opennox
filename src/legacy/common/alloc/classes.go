@@ -174,14 +174,13 @@ func NewClass(name string, size uintptr, cnt int) *Class {
 
 	// pre-allocate a fixed amount
 	const hdr = 16
-	al.static.ptr, al.static.free = Calloc(cnt, size+hdr)
+	stride := size + hdr
+	al.static.ptr, al.static.free = Calloc(cnt, stride)
+	pool := unsafe.Slice((*byte)(al.static.ptr), uintptr(cnt)*stride)
 	for i := 0; i < cnt; i++ {
-		obj := &object{
-			al:  al,
-			ptr: unsafe.Add(al.static.ptr, (size+hdr)*uintptr(i)),
-		}
-		Memset(obj.ptr, DeadChar, hdr)
-		obj.ptr = unsafe.Add(obj.ptr, hdr)
+		slot := pool[uintptr(i)*stride:][:stride]
+		Memset(unsafe.Pointer(&slot[0]), DeadChar, hdr)
+		obj := &object{al: al, ptr: unsafe.Pointer(&slot[hdr])}
 		al.byPtr[obj.ptr] = obj
 		al.static.AddLast(obj)
 	}

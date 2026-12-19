@@ -50,18 +50,15 @@ func nox_xxx_getSomeMapName_4D0CF0() *C.char {
 func sub_4EF660(a1p *nox_object_t) C.int {
 	// Resets the unit of the player (of its data and info), and counts its glyphs (of no 2048).
 	p := unsafe.Pointer(a1p)
-	ud := ldPtr(p, 748)
-	for _, off := range []int{116, 120, 124, 128, 308} {
-		stU32(ud, off, 0)
-	}
-	pi := ldPtr(ud, 276)
-	for off := 4796; off < 4816; off += 4 {
-		stU32(pi, off, 0)
-	}
+	ud := AsObjectP(p).UpdateData
+	clear(asPlayerUpdate(ud).Field29[:])
+	asPlayerUpdate(ud).Field77 = nil
+	pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
+	clear(AsPlayerP(pi).Ankhs[:])
 	if !nox_common_gameFlags_check_40A5C0(2048) {
-		stU8(ud, 244, uint8(sub_4EF6F0(C.int(uintptr(p)))))
+		(*[245]uint8)(ud)[244] = uint8(sub_4EF6F0(C.int(uintptr(p))))
 	}
-	stU32(ud, 264, 0)
-	stU32(p, 520, 0)
+	asPlayerUpdate(ud).Field66 = 0
+	(*[131]uint32)(p)[130] = 0
 	return sub_422140(C.int(uintptr(pi)))
 }

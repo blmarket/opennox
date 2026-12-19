@@ -17,8 +17,8 @@ func sub_4FD0E0(a1p *nox_object_t, a2 C.int) C.int {
 		return 10
 	}
 	p := unsafe.Pointer(a1p)
-	if ldU8(p, 8)&4 != 0 {
-		return nox_xxx_playerCheckSpellClass_57AEA0(C.int(ldU8(ldPtr(ldPtr(p, 748), 276), 2251)), a2)
+	if uint8(AsObjectP(p).ObjClass)&4 != 0 {
+		return nox_xxx_playerCheckSpellClass_57AEA0(C.int(uint8(AsPlayerP(unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)).PlayerClass())), a2)
 	}
 	if sub_57AEE0(int(a2), owner) != 0 {
 		return 0

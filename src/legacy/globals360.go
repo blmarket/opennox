@@ -11,17 +11,17 @@ func nox_xxx_netSendFxAllCli_523030(pos *C.float2, data unsafe.Pointer, size C.i
 	for unit := nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
 		camera := unsafe.Pointer(unit)
 		pl := unitPlayerInfo(camera)
-		if ldU8(pl, 3680)&3 != 0 {
-			if watched := ldPtr(pl, 3628); watched != nil {
+		if uint8(AsPlayerP(pl).Field3680)&3 != 0 {
+			if watched := unsafe.Pointer(AsPlayerP(pl).CameraFollowObj); watched != nil {
 				camera = watched
 			}
 		}
-		x, y := float64(ldF32(camera, 56)), float64(ldF32(camera, 60))
-		dx, dy := float64(ldU16(pl, 10))+50, float64(ldU16(pl, 12))+50
+		x, y := float64(AsObjectP(camera).PosVec.X), float64(AsObjectP(camera).PosVec.Y)
+		dx, dy := float64(AsPlayerP(pl).Field10)+50, float64(AsPlayerP(pl).Field12)+50
 		// The original stores three edges as floats and compares the right
 		// edge in double precision. Points directly on an edge are excluded.
 		if pos.field_0 > C.float(x-dx) && float64(pos.field_0) < x+dx && pos.field_4 > C.float(y-dy) && pos.field_4 < C.float(y+dy) {
-			nox_netlist_addToMsgListCli_40EBC0(int(ldU8(pl, 2064)), 1, (*C.uchar)(data), int(size))
+			nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pl).PlayerInd), 1, (*C.uchar)(data), int(size))
 		}
 	}
 	return 0
@@ -61,9 +61,9 @@ func nox_xxx_sendArrowTrapFX_5238A0(p *C.float, arg C.char) {
 //export nox_xxx_netSendVampFx_523270
 func nox_xxx_netSendVampFx_523270(op C.char, coords *C.short, arg C.short) C.int {
 	p := unsafe.Pointer(coords)
-	x, y := ldU16(p, 8), ldU16(p, 12)
+	x, y := (*[7]uint16)(p)[4], (*[7]uint16)(p)[6]
 	pos := C.float2{field_0: C.float(x), field_4: C.float(y)}
-	data := pkt([]byte{byte(op)}, ldU16(p, 0), ldU16(p, 4), x, y, uint16(arg))
+	data := pkt([]byte{byte(op)}, *(*uint16)(p), (*[7]uint16)(p)[2], x, y, uint16(arg))
 	return nox_xxx_netSendFxAllCli_523030(&pos, unsafe.Pointer(&data[0]), C.int(len(data)))
 }
 
@@ -78,7 +78,7 @@ func nox_xxx_sendGeneratorSpawnFX_523830(coords *C.int4, arg C.short) {
 func nox_xxx_netSendShieldFx_523670(unit C.int, source *C.float) C.int {
 	p := intPtr(unit)
 	pos := (*C.float2)(unsafe.Pointer(&AsObjectP(p).PosVec))
-	angle := C.int(int16(ldU16(p, 124)))
+	angle := C.int(int16(uint16(AsObjectP(p).Direction1)))
 	if source != nil {
 		src := (*C.float2)(unsafe.Pointer(source))
 		delta := C.float2{field_0: pos.field_0 - src.field_0, field_4: pos.field_4 - src.field_4}

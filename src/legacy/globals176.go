@@ -24,9 +24,9 @@ func nox_xxx_collidePickup_4E8DF0(a1, a2 C.int) C.int {
 	if a2 == 0 {
 		return a2
 	}
-	v3 := ldU32(intPtr(a2), 8)
-	if v3&2 == 0 && gameFrame()-ldU32(intPtr(a1), 128) >= uint32(int32(gameFPS())>>1) &&
-		(v3&4 == 0 || ldU8(ldPtr(intPtr(a2), 748), 240)&1 != 0) {
+	v3 := uint32(AsObjectP(intPtr(a2)).ObjClass)
+	if v3&2 == 0 && gameFrame()-AsObjectP(intPtr(a1)).Field32 >= uint32(int32(gameFPS())>>1) &&
+		(v3&4 == 0 || (*[241]uint8)(AsObjectP(intPtr(a2)).UpdateData)[240]&1 != 0) {
 		return C.int(nox_xxx_inventoryServPlace_4F36F0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1)), 1, 1))
 	}
 	return a2
@@ -37,26 +37,26 @@ func nox_xxx_collidePickup_4E8DF0(a1, a2 C.int) C.int {
 // monster, to the unit of the player 31 (of the flag 2048 of the game, of the subclass 0x10 at 12)
 // or to its owner at 508 (of the subclass 0x80).
 func poisonEnd(p unsafe.Pointer, fade bool) {
-	v2 := ldPtr(p, 556)
-	stU8(p, 540, 0)
+	v2 := unsafe.Pointer(AsObjectP(p).HealthData)
+	AsObjectP(p).Poison540 = 0
 	if v2 != nil {
-		stU32(v2, 16, 0)
+		(*[5]uint32)(v2)[4] = 0
 	}
-	v3 := ldU32(p, 8)
+	v3 := uint32(AsObjectP(p).ObjClass)
 	if v3&4 != 0 {
 		nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(unitPlayerInfo(p)), 1024)
 		if fade {
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p), internCStr("Health.c:PoisonFade"), 0)
 		}
 	} else if v3&2 != 0 {
-		if nox_common_gameFlags_check_40A5C0(2048) && ldU8(p, 12)&0x10 != 0 {
+		if nox_common_gameFlags_check_40A5C0(2048) && uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
 			if v4 := unsafe.Pointer(nox_common_playerInfoFromNum_417090(31)); v4 != nil {
-				if v5 := ldU32(v4, 2056); v5 != 0 {
+				if v5 := uint32(uintptr(unsafe.Pointer(AsPlayerP(v4).PlayerUnit))); v5 != 0 {
 					nox_xxx_netReportObjectPoison_4D7F40(C.int(v5), (*C.uint32_t)(p), 0)
 				}
 			}
-		} else if ldU8(p, 12)&0x80 != 0 {
-			if v6 := ldU32(p, 508); v6 != 0 {
+		} else if uint8(AsObjectP(p).ObjSubClass)&0x80 != 0 {
+			if v6 := uint32(uintptr(unsafe.Pointer(AsObjectP(p).ObjOwner))); v6 != 0 {
 				nox_xxx_netReportObjectPoison_4D7F40(C.int(v6), (*C.uint32_t)(p), 0)
 			}
 		}
@@ -71,8 +71,8 @@ func nox_xxx_updatePoison_4EE8F0(a1p *nox_object_t, a2 C.int) {
 	if p == nil {
 		return
 	}
-	if v := ldU8(p, 540); C.int(v) > a2 {
-		stU8(p, 540, v-uint8(a2))
+	if v := AsObjectP(p).Poison540; C.int(v) > a2 {
+		AsObjectP(p).Poison540 = v - uint8(a2)
 		return
 	}
 	poisonEnd(p, true)
@@ -82,7 +82,7 @@ func nox_xxx_updatePoison_4EE8F0(a1p *nox_object_t, a2 C.int) {
 func nox_xxx_removePoison_4EE9D0(a1p *nox_object_t) {
 	// Ends the poison (at 540) of the unit a1p, if any.
 	p := unsafe.Pointer(a1p)
-	if p == nil || ldU8(p, 540) == 0 {
+	if p == nil || AsObjectP(p).Poison540 == 0 {
 		return
 	}
 	poisonEnd(p, false)
@@ -98,16 +98,16 @@ func nox_xxx_pickupFood_4F3350(a1, a2, a3 C.int) C.int {
 		return 0
 	}
 	p2 := intPtr(a2)
-	if sub_419E60((*nox_object_t)(intPtr(a1))) == 0 && ldU8(p2, 12)&0x84 == 0 {
-		ccall.CallVoidInt2(ldPtr(p2, 732), int(a1), int(a2))
+	if sub_419E60((*nox_object_t)(intPtr(a1))) == 0 && uint8(AsObjectP(p2).ObjSubClass)&0x84 == 0 {
+		ccall.CallVoidInt2((*[184]unsafe.Pointer)(p2)[183], int(a1), int(a2))
 	}
-	if ldU8(p2, 16)&0x20 != 0 {
+	if uint8(AsObjectP(p2).ObjFlags)&0x20 != 0 {
 		return 1
 	}
 	v4 := C.int(nox_xxx_pickupDefault_4F31E0((*nox_object_t)(intPtr(a1)), (*nox_object_t)(p2), int(a3)))
 	if v4 != 0 && memmap.Uint16(0x587000, 215646) != 0 {
 		v5 := uintptr(215640)
-		for ldU32(p2, 12)&memmap.Uint32(0x587000, v5) == 0 && memmap.Uint16(0x587000, v5+4)&ldU16(p2, 24) == 0 {
+		for uint32(AsObjectP(p2).ObjSubClass)&memmap.Uint32(0x587000, v5) == 0 && memmap.Uint16(0x587000, v5+4)&AsObjectP(p2).Material == 0 {
 			v5 += 8
 			if memmap.Uint16(0x587000, v5+6) == 0 {
 				return v4

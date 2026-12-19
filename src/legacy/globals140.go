@@ -9,6 +9,7 @@ import (
 	"math/bits"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -73,7 +74,7 @@ func sub_4571A0(a1, a2 C.int) C.int {
 	if C.dword_5d4594_1045684 == 0 {
 		return 0
 	}
-	v3 := ldPtr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045684), 10501)), 32)
+	v3 := (*[9]unsafe.Pointer)(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045684), 10501)))[8]
 	v4 := sub_456E40(a1, 0)
 	if v4 == -1 {
 		return v4
@@ -81,12 +82,12 @@ func sub_4571A0(a1, a2 C.int) C.int {
 	v5 := 3
 	if a2 != 0 {
 		for i := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668))); i != nil; i = nox_common_list_getNextSafe_4258A0(i) {
-			if ldU32(unsafe.Pointer(i), 60) == uint32(a2) {
-				v5 = int(ldU8(unsafe.Pointer(i), 64))
+			if (*[16]uint32)(unsafe.Pointer(i))[15] == uint32(a2) {
+				v5 = int((*[65]uint8)(unsafe.Pointer(i))[64])
 			}
 		}
 	}
-	ents := ldPtr(v3, 24)
-	stU32(ents, 524*int(v4)+516, ldU32(ldPtr(memmap.PtrOff(0x85B3FC, uintptr(132+4*v5)), 0), 0))
-	return C.int(uintptr(ents))
+	ents := (*gui.ScrollListBoxData)(v3).Items
+	unsafe.Slice(ents, int(v4)+1)[v4].Field_129 = *(*uint32)(*(*unsafe.Pointer)(memmap.PtrOff(0x85B3FC, uintptr(132+4*v5))))
+	return C.int(uintptr(unsafe.Pointer(ents)))
 }

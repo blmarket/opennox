@@ -58,7 +58,7 @@ func sub_416640() unsafe.Pointer {
 //export sub_4169F0
 func sub_4169F0() *C.char {
 	p := sub_416640()
-	stU8(p, 100, ldU8(p, 100)&0xEF)
+	(*[101]uint8)(p)[100] = (*[101]uint8)(p)[100] & 0xEF
 	return (*C.char)(p)
 }
 

@@ -17,8 +17,8 @@ import (
 //export nox_xxx_firewalkTick_52ED40
 func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 	p := unsafe.Pointer(raw)
-	dst := ldPtr(p, 48)
-	if dst == nil || ldU32(dst, 16)&0x8020 != 0 {
+	dst := unsafe.Pointer(asDurSpell(p).Target48)
+	if dst == nil || uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 {
 		return 1
 	}
 	const base = 2487888
@@ -31,17 +31,17 @@ func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 	last := (*types.Pointf)(unsafe.Pointer(&ds.Field72))
 	prev := (*types.Pointf)(unsafe.Pointer(&ds.Field80))
 	pos := AsObjectP(dst).PosVec
-	if ldU32(p, 60) == ldU32(p, 64) {
+	if asDurSpell(p).Frame60 == asDurSpell(p).Frame64 {
 		*last, *prev = pos, pos
-		stU32(p, 64, ldU32(p, 64)+1)
+		asDurSpell(p).Frame64 = asDurSpell(p).Frame64 + 1
 		return 0
 	}
 	delta := pos.Sub(*last)
-	if math.Hypot(float64(delta.X), float64(delta.Y))-float64(ldF32(dst, 176)) <= 15 {
+	if math.Hypot(float64(delta.X), float64(delta.Y))-float64(AsObjectP(dst).Shape.Circle.R) <= 15 {
 		return 0
 	}
 	maxSize := 0
-	switch level := ldI32(p, 8); {
+	switch level := int32(asDurSpell(p).Level); {
 	case level >= 4:
 		maxSize = 2
 	case level >= 2:
@@ -69,31 +69,31 @@ func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 //export sub_52EF30
 func sub_52EF30(id C.int) C.int {
 	p := intPtr(id)
-	src := ldPtr(p, 16)
-	if ldU32(p, 20) != 0 {
-		src = ldPtr(p, 24)
-	} else if ldU8(src, 8)&4 != 0 {
-		if item := ldPtr(ldPtr(src, 748), 104); item != nil && ldU32(item, 12)&0x200000 != 0 && ldU8(ldPtr(item, 736), 96)&4 != 0 {
-			stU8(p, 88, ldU8(p, 88)|2)
+	src := unsafe.Pointer(asDurSpell(p).Caster16)
+	if asDurSpell(p).Flag20 != 0 {
+		src = unsafe.Pointer(asDurSpell(p).Obj24)
+	} else if uint8(AsObjectP(src).ObjClass)&4 != 0 {
+		if item := (*[27]unsafe.Pointer)(AsObjectP(src).UpdateData)[26]; item != nil && uint32(AsObjectP(item).ObjSubClass)&0x200000 != 0 && (*[97]uint8)(AsObjectP(item).UseData.Ptr)[96]&4 != 0 {
+			(*[89]uint8)(p)[88] = uint8(asDurSpell(p).Flags88) | 2
 		}
 	}
-	stU16(p, 72, ldU16(src, 124))
+	(*[37]uint16)(p)[36] = uint16(AsObjectP(src).Direction1)
 	pos := AsObjectP(src).PosVec
 	if charge := GetServer().S().NewObjectByTypeID("ForceOfNatureCharge"); charge != nil {
 		nox_xxx_createAt_4DAA50(asObjectC(charge), nil, C.float(pos.X), C.float(pos.Y))
-		stU32(p, 76, uint32(uintptr(charge.CObj())))
+		asDurSpell(p).Field76 = uintptr(uint32(uintptr(charge.CObj())))
 	}
 	return 0
 }
 
 func deathBallOffset(src unsafe.Pointer) float64 {
-	switch ldU32(src, 172) {
+	switch (*[44]uint32)(src)[43] {
 	case 1:
 		return 4
 	case 2:
-		return float64(ldF32(src, 176)) + 4
+		return float64((*[48]float32)(src)[44]) + 4
 	case 3:
-		return float64(max(ldF32(src, 184), ldF32(src, 188))) + 4
+		return float64(max((*[48]float32)(src)[46], (*[48]float32)(src)[47])) + 4
 	default:
 		return 24
 	}
@@ -102,19 +102,19 @@ func deathBallOffset(src unsafe.Pointer) float64 {
 //export sub_52EFD0
 func sub_52EFD0(id C.int) C.int {
 	p := intPtr(id)
-	src := ldPtr(p, 16)
+	src := unsafe.Pointer(asDurSpell(p).Caster16)
 	caster := (*nox_object_t)(src)
 	if src != nil && nox_xxx_testUnitBuffs_4FF350(caster, 8) != 0 {
 		return 1
 	}
-	remaining := ldU32(p, 68) - gameFrame()
-	if remaining == 7 && ldPtr(p, 76) != nil {
-		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(ldPtr(p, 76)))
-		stU32(p, 76, 0)
+	remaining := asDurSpell(p).Frame68 - gameFrame()
+	if remaining == 7 && (*[20]unsafe.Pointer)(p)[19] != nil {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)((*[20]unsafe.Pointer)(p)[19]))
+		asDurSpell(p).Field76 = uintptr(0)
 	}
-	trap := ldU32(p, 20)
+	trap := asDurSpell(p).Flag20
 	if remaining != 1 {
-		if trap == 0 && src != nil && ldU8(src, 8)&4 != 0 {
+		if trap == 0 && src != nil && uint8(AsObjectP(src).ObjClass)&4 != 0 {
 			nox_xxx_playerSetState_4FA020(caster, 10)
 		}
 		return 0
@@ -122,11 +122,11 @@ func sub_52EFD0(id C.int) C.int {
 	s := GetServer().S()
 	if ball := s.NewObjectByTypeID("DeathBall"); ball != nil {
 		start := (*server.DurSpell)(p).Pos
-		dir := ldU16(p, 72)
+		dir := uint16(asDurSpell(p).Field72)
 		offset := 0.0
 		if trap == 0 {
 			start = AsObjectP(src).PosVec
-			dir = ldU16(src, 124)
+			dir = uint16(AsObjectP(src).Direction1)
 			offset = deathBallOffset(src)
 		}
 		vec := AsPointf(memmap.PtrOff(0x587000, uintptr(194136+8*int(int16(dir)))))
@@ -137,14 +137,14 @@ func sub_52EFD0(id C.int) C.int {
 		nox_xxx_createAt_4DAA50(asObjectC(ball), caster, C.float(end.X), C.float(end.Y))
 		b := ball.CObj()
 		if trap == 1 {
-			stF32(b, 80, 0)
-			stF32(b, 84, 0)
+			AsObjectP(b).VelVec.X = 0
+			AsObjectP(b).VelVec.Y = 0
 		} else {
-			stF32(b, 80, vec.X*ldF32(b, 544))
-			stF32(b, 84, vec.Y*ldF32(b, 544))
+			AsObjectP(b).VelVec.X = vec.X * AsObjectP(b).SpeedCur
+			AsObjectP(b).VelVec.Y = vec.Y * AsObjectP(b).SpeedCur
 		}
-		stU16(b, 124, dir)
-		stU16(b, 126, dir)
+		AsObjectP(b).Direction1 = server.Dir16(dir)
+		AsObjectP(b).Direction2 = server.Dir16(dir)
 		nox_xxx_aud_501960(38, caster, 0, 0)
 	}
 	return 1

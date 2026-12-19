@@ -34,7 +34,7 @@ func sub_4E79B0(a1 C.int) C.int {
 //export nox_xxx_isUnit_4E5B50
 func nox_xxx_isUnit_4E5B50(a1p *nox_object_t) C.int {
 	p := unsafe.Pointer(a1p)
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) || ldU8(p, 8)&2 == 0 || ldU32(p, 12)&0x100 == 0 {
+	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) || (*[9]uint8)(p)[8]&2 == 0 || (*[4]uint32)(p)[3]&0x100 == 0 {
 		return 0
 	}
 	return 1
@@ -46,7 +46,7 @@ func sub_4EF6F0(a1 C.int) C.int {
 	id := typeID(1568268, C.nox_go_str_glyph_4EF6F0())
 	var n C.int
 	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
-		if uint32(ldU16(intPtr(i), 4)) == id {
+		if uint32((*[3]uint16)(intPtr(i))[2]) == id {
 			n++
 		}
 	}
@@ -55,8 +55,8 @@ func sub_4EF6F0(a1 C.int) C.int {
 
 // hasChild is whether the object has a child (at 516, of 512) of the type id.
 func hasChild(a1 C.int, id uint32) C.int {
-	for p := ldPtr(intPtr(a1), 516); p != nil; p = ldPtr(p, 512) {
-		if uint32(ldU16(p, 4)) == id {
+	for p := unsafe.Pointer(AsObjectP(intPtr(a1)).Field129); p != nil; p = (*[129]unsafe.Pointer)(p)[128] {
+		if uint32((*[3]uint16)(p)[2]) == id {
 			return 1
 		}
 	}
@@ -78,10 +78,10 @@ func sub_4E5B80(a1p *nox_object_t) C.int {
 	// Whether the object is a pixie of a player (for 2048).
 	id := typeID(1565592, C.nox_go_str_pixie_4E5B80())
 	p := unsafe.Pointer(a1p)
-	if p == nil || ldU8(p, 8)&1 == 0 || !bool(nox_common_gameFlags_check_40A5C0(2048)) || uint32(ldU16(p, 4)) != id {
+	if p == nil || (*[9]uint8)(p)[8]&1 == 0 || !bool(nox_common_gameFlags_check_40A5C0(2048)) || uint32((*[3]uint16)(p)[2]) != id {
 		return 0
 	}
-	if pl := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580(a1p)); pl != nil && ldU8(pl, 8)&4 != 0 {
+	if pl := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580(a1p)); pl != nil && (*[9]uint8)(pl)[8]&4 != 0 {
 		return 1
 	}
 	return 0

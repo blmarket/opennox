@@ -37,18 +37,18 @@ func sub_454A90(a1, a2 C.int) C.int {
 	// char), else hides it; then it shows the window at 1045548 for a selection of the window at
 	// 1045596 (of the event 16404, not negative), else hides it.
 	drawServOptsList(a1, a2)
-	if ldU8(intPtr(C.int(C.dword_5d4594_1045540)), 4)&8 != 0 {
+	if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1045540)))[4]&8 != 0 {
 		v2 := intPtr(C.int(callField94(winAt(C.dword_5d4594_1045540), 16413, 0, 0)))
-		if v2 != nil && ldU16(v2, 0) != 0 {
-			if ldU8(intPtr(C.int(C.dword_5d4594_1045544)), 4)&8 == 0 {
+		if v2 != nil && *(*uint16)(v2) != 0 {
+			if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1045544)))[4]&8 == 0 {
 				nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1045544), 1)
 			}
-		} else if ldU8(intPtr(C.int(C.dword_5d4594_1045544)), 4)&8 != 0 {
+		} else if (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1045544)))[4]&8 != 0 {
 			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1045544), 0)
 		}
 	}
 	v3 := int32(callField94(winAt(C.dword_5d4594_1045596), 16404, 0, 0))
-	v4 := ldU8(intPtr(C.int(C.dword_5d4594_1045548)), 4)
+	v4 := (*[5]uint8)(intPtr(C.int(C.dword_5d4594_1045548)))[4]
 	if v3 < 0 {
 		if v4&8 != 0 {
 			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1045548), 0)
@@ -105,9 +105,9 @@ func nox_xxx_inventoryDrawProc_466580(a1 *C.uint32_t) C.int {
 	p := unsafe.Pointer(a1)
 	var img unsafe.Pointer
 	if memmap.Uint8(0x5D4594, 1049868) != 0 {
-		img = ldPtr(p, 76)
+		img = (*[20]unsafe.Pointer)(p)[19]
 	} else {
-		img = ldPtr(p, 60)
+		img = (*[20]unsafe.Pointer)(p)[15]
 	}
 	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
 	nox_xxx_drawSetTextColor_434390(int(int32(C.nox_color_white_2523948)))
@@ -130,7 +130,7 @@ func sub_478BC0(a1 *C.int) *wchar2_t {
 	nox_window_get_size(v1, &w, &h)
 	nox_xxx_drawSetTextColor_434390(int(int32(C.nox_color_white_2523948)))
 	p := unsafe.Pointer(a1)
-	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(C.dword_5d4594_1098456))), int(int32(ldU32(p, 0))), int(int32(ldU32(p, 4))))
+	nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(C.dword_5d4594_1098456))), int(int32(*(*uint32)(p))), int(int32((*[2]uint32)(p)[1])))
 	if C.dword_5d4594_1098600 == 0 {
 		// (Of the string at 1098600 for the output of the load: none, then.)
 		s := nox_strman_loadString_40F1D0(internCStr("RepairInstructions"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIShop.c"), 628)

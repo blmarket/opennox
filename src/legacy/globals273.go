@@ -196,8 +196,8 @@ func sub_57B0A0() {
 func sub_57F1D0(a1 *C.float2) C.char {
 	p1 := unsafe.Pointer(a1)
 	var v1 uint8
-	v2 := int32(nox_float2int(C.float(ldF32(p1, 0))))
-	v7 := uint8(int32(nox_float2int(C.float(ldF32(p1, 4)))) % 23)
+	v2 := int32(nox_float2int(C.float(*(*float32)(p1))))
+	v7 := uint8(int32(nox_float2int(C.float((*[2]float32)(p1)[1]))) % 23)
 	v3 := float64(uint8(v2 % 23))
 	if v3 >= 11.5 {
 		v4 := float64(v7)
@@ -223,9 +223,9 @@ func sub_57F1D0(a1 *C.float2) C.char {
 //export sub_57F2A0
 func sub_57F2A0(a1 *C.float2, a2, a3 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
-	v7 := float32(float64(ldF32(p1, 0)) - float64(23*int32(a2)))
+	v7 := float32(float64(*(*float32)(p1)) - float64(23*int32(a2)))
 	v3 := int32(nox_float2int(C.float(v7)))
-	v8 := float32(float64(ldF32(p1, 4)) - float64(23*int32(a3)))
+	v8 := float32(float64((*[2]float32)(p1)[1]) - float64(23*int32(a3)))
 	v4 := int32(nox_float2int(C.float(v8)))
 	if v3 <= v4 {
 		v4 = (v4 & ^int32(0xFF)) | int32(bool2int(22-v3 <= v4)&0xFF)

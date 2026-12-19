@@ -13,7 +13,7 @@ import (
 // removableArmor is whether the item p is an equipped armor (of the flag 0x100), but of the bits
 // 0x405 (of the shirts, the pants and the sneakers).
 func removableArmor(p unsafe.Pointer) bool {
-	return ldU32(p, 16)&0x100 != 0 && ldU32(p, 8)&0x2000000 != 0 && sub_415D10(int(ldU16(p, 4)))&0x405 == 0
+	return uint32(AsObjectP(p).ObjFlags)&0x100 != 0 && uint32(AsObjectP(p).ObjClass)&0x2000000 != 0 && sub_415D10(int(AsObjectP(p).TypeInd))&0x405 == 0
 }
 
 //export sub_54CD30
@@ -46,20 +46,20 @@ func sub_54CFB0(a1 C.int) C.char {
 	// Clears a random slot (1 to 5, at 3696) of the player of the unit a1 (of the class 0 at 2251),
 	// of its report (4848) to the player. Its result is the low byte of the last value of the C
 	// code (of no use to its callers).
-	pl := ldPtr(ldPtr(intPtr(a1), 748), 276)
-	if v := ldU8(pl, 2251); v != 0 {
+	pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)
+	if v := uint8(AsPlayerP(pl).PlayerClass()); v != 0 {
 		return C.char(v)
 	}
 	v3 := 0
 	for v4 := 0; v4 < 6; v4++ {
-		if ldU32(pl, 3696+4*v4) != 0 && sub_4F2570(C.int(v4)) != 0 {
+		if AsPlayerP(pl).SpellLvl[v4] != 0 && sub_4F2570(C.int(v4)) != 0 {
 			v3++
 		}
 	}
 	v2 := nox_common_randomInt_415FA0(1, v3)
 	want, v6 := v2, 1
 	for v7 := 1; v7 < 6; v7++ {
-		if ldU32(pl, 3696+4*v7) == 0 {
+		if AsPlayerP(pl).SpellLvl[v7] == 0 {
 			continue
 		}
 		v2 = int(sub_4F2570(C.int(v7)))
@@ -67,9 +67,9 @@ func sub_54CFB0(a1 C.int) C.char {
 			continue
 		}
 		if v6 == want {
-			stU32(pl, 3696+4*v7, 0)
+			AsPlayerP(pl).SpellLvl[v7] = 0
 			b := [4]byte{0xF0, 0x12, byte(v7), byte(v7 >> 8)}
-			return C.char(nox_xxx_netSendPacket0_4E5420(C.int(ldU8(pl, 2064)), unsafe.Pointer(&b[0]), 4, 0, 1))
+			return C.char(nox_xxx_netSendPacket0_4E5420(C.int(AsPlayerP(pl).PlayerInd), unsafe.Pointer(&b[0]), 4, 0, 1))
 		}
 		v6++
 	}
@@ -84,15 +84,15 @@ func sub_4D7A80() C.int {
 	for k := 0; k < 32; k++ {
 		at := memmap.PtrUint32(0x5D4594, 1556172+4*uintptr(k))
 		pl := unsafe.Pointer(nox_common_playerInfoFromNum_417090(k))
-		if pl != nil && ldU32(pl, 2092) != 0 && ldU32(pl, 2056) != 0 && ldU32(pl, 4792) == 1 {
+		if pl != nil && (*[524]uint32)(pl)[523] != 0 && AsPlayerP(pl).PlayerUnit != nil && AsPlayerP(pl).Field4792 == 1 {
 			*at = 0
 		} else if *at != 0 && gameFrame()-*at > 30*gameFPS() {
 			for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-				ud := ldPtr(unsafe.Pointer(u), 748)
-				stU8(ud, 452+k, 0)
-				stU32(ud, 324+4*k, 0)
-				stU8(ud, 484+k, 0)
-				stU8(ud, 516+k, 0)
+				ud := AsObjectP(unsafe.Pointer(u)).UpdateData
+				asPlayerUpdate(ud).LastReported80[k] = 0
+				asPlayerUpdate(ud).LastReport[k] = 0
+				asPlayerUpdate(ud).SentSilverKey[k] = 0
+				asPlayerUpdate(ud).SentGoldKey[k] = 0
 			}
 			*at = 0
 		}

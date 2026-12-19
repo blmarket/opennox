@@ -14,7 +14,7 @@ import (
 //export nox_xxx_mapGenMakeSpellbook_5220E0
 func nox_xxx_mapGenMakeSpellbook_5220E0(theme C.int, name *C.char) *C.uint32_t {
 	p := intPtr(theme)
-	count := C.int(ldU32(p, 1096))
+	count := C.int((*[275]uint32)(p)[274])
 	if count == 0 {
 		return nil
 	}
@@ -82,6 +82,6 @@ func sub_523E30(kind, width, length C.int) *C.nox_mapgen_room_t {
 //export nox_xxx_mapGenMakeHall_523EC0
 func nox_xxx_mapGenMakeHall_523EC0(theme, kind, width C.int) *C.nox_mapgen_room_t {
 	p := intPtr(theme)
-	length := nox_xxx_mapGenRandFunc2_526B00(C.int(ldU32(p, 4)), C.int(ldU32(p, 8)))
+	length := nox_xxx_mapGenRandFunc2_526B00(C.int((*[3]uint32)(p)[1]), C.int((*[3]uint32)(p)[2]))
 	return sub_523E30(kind, width, length)
 }

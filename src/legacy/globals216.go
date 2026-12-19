@@ -51,8 +51,8 @@ func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
 func setClassMaterials(c unsafe.Pointer) uint32 {
 	v := uint32(uintptr(c))
 	for i := 0; i < 6; i++ {
-		r := ldU8(c, 15+3*i)
-		nox_draw_setMaterial_4340A0(1+i, int(r), int(ldU8(c, 16+3*i)), int(ldU8(c, 17+3*i)))
+		r := (*[36]uint8)(c)[15+3*i]
+		nox_draw_setMaterial_4340A0(1+i, int(r), int((*[36]uint8)(c)[16+3*i]), int((*[36]uint8)(c)[17+3*i]))
 		v = lowByte(v, r)
 	}
 	return v
@@ -69,11 +69,11 @@ func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) *C.uint32_t {
 	p := unsafe.Pointer(dr)
 	var v uint32
 	for i := 0; i < 4; i++ {
-		th := ldPtr(p, 432+4*i)
+		th := (*[112]unsafe.Pointer)(p)[108+i]
 		v = uint32(uintptr(th))
 		if th != nil {
-			r := ldU8(th, 24)
-			nox_draw_setMaterial_4340A0(int(int32(ldU32(c, 36+4*i))), int(r), int(ldU8(th, 25)), int(ldU8(th, 26)))
+			r := (*[27]uint8)(th)[24]
+			nox_draw_setMaterial_4340A0(int(int32((*[16]uint32)(c)[9+i])), int(r), int((*[27]uint8)(th)[25]), int((*[27]uint8)(th)[26]))
 			v = lowByte(v, r)
 		}
 	}
@@ -91,10 +91,10 @@ func sub_4B9650(a1 C.int) *C.uint32_t {
 
 //export sub_4B95D0
 func sub_4B95D0(dr *nox_drawable) *C.uint32_t {
-	return setDrawableMaterials(dr, nox_xxx_getProjectileClassById_413250(int32(ldU32(unsafe.Pointer(dr), 108))))
+	return setDrawableMaterials(dr, nox_xxx_getProjectileClassById_413250(int32((*[28]uint32)(unsafe.Pointer(dr))[27])))
 }
 
 //export sub_4B96F0
 func sub_4B96F0(dr *nox_drawable) *C.uint32_t {
-	return setDrawableMaterials(dr, nox_xxx_equipClothFindDefByTT_413270(int32(ldU32(unsafe.Pointer(dr), 108))))
+	return setDrawableMaterials(dr, nox_xxx_equipClothFindDefByTT_413270(int32((*[28]uint32)(unsafe.Pointer(dr))[27])))
 }

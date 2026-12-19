@@ -6,6 +6,7 @@ int sub_4CE340(int a1, int a2);
 */
 import "C"
 import (
+	"encoding/binary"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -40,17 +41,17 @@ func updDrawAddRndSparks(a1 C.int, n int32) (*nox_drawable, bool) {
 	p := intPtr(a1)
 	var dr *nox_drawable
 	for {
-		dr = nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523008)), int(int32(ldU32(p, 12))), int(int32(ldU32(p, 16))))
+		dr = nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523008)), int(int32(uint32(AsDrawableP(p).PosVec.X))), int(int32(uint32(AsDrawableP(p).PosVec.Y))))
 		if dr != nil {
 			q := unsafe.Pointer(dr)
-			stU32(q, 432, ldU32(p, 12)<<12)
-			stU32(q, 436, ldU32(p, 16)<<12)
-			stU8(q, 299, uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 37)))
-			stU32(q, 440, uint32(nox_common_randomIntMinMax_415FF0(1000, 3000, internCStr(file), 40)))
-			stU32(q, 448, gameFrame()+uint32(nox_common_randomIntMinMax_415FF0(10, 40, internCStr(file), 43)))
-			stU32(q, 444, gameFrame())
-			stU16(q, 104, 22)
-			stU8(q, 296, uint8(nox_common_randomIntMinMax_415FF0(0, 4, internCStr(file), 49)))
+			AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X) << 12
+			AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y) << 12
+			AsDrawableP(q).Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 37))
+			AsDrawableP(q).UnionEffect().Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1000, 3000, internCStr(file), 40))
+			AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(10, 40, internCStr(file), 43))
+			AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
+			AsDrawableP(q).ZVal = 22
+			AsDrawableP(q).VelZ = int8(uint8(nox_common_randomIntMinMax_415FF0(0, 4, internCStr(file), 49)))
 			nox_xxx_sprite_45A110_drawable(dr)
 		}
 		if n--; n == 0 {
@@ -80,18 +81,18 @@ func sub_4CE200(a1, a2, a3, a4 C.int) C.int {
 	for {
 		v5 := nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 40)
 		v6 := int32(nox_common_randomIntMinMax_415FF0(0, int(a4), internCStr(file), 41))
-		x := int32(ldU32(p, 12)) + v6*memmap.Int32(0x587000, uintptr(192088+8*v5))/16
-		y := int32(ldU32(p, 16)) + v6*memmap.Int32(0x587000, uintptr(192092+8*v5))/16
+		x := int32(uint32(AsDrawableP(p).PosVec.X)) + v6*memmap.Int32(0x587000, uintptr(192088+8*v5))/16
+		y := int32(uint32(AsDrawableP(p).PosVec.Y)) + v6*memmap.Int32(0x587000, uintptr(192092+8*v5))/16
 		typ := memmap.Int32(0x5D4594, 1523020)
 		if nox_common_randomIntMinMax_415FF0(0, 10, internCStr(file), 46) >= 3 {
 			typ = memmap.Int32(0x5D4594, 1523016)
 		}
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(typ), int(x), int(y)); dr != nil {
 			q := unsafe.Pointer(dr)
-			stU16(q, 104, 0)
+			AsDrawableP(q).ZVal = 0
 			nox_xxx_sprite_45A110_drawable(dr)
-			stU8(q, 432, uint8(nox_common_randomIntMinMax_415FF0(1, 3, internCStr(file), 57)))
-			stU32(q, 460, uint32(uintptr(unsafe.Pointer(C.sub_4CE340))))
+			drawableEffectBytes(q)[0] = uint8(nox_common_randomIntMinMax_415FF0(1, 3, internCStr(file), 57))
+			(*[116]uint32)(q)[115] = uint32(uintptr(unsafe.Pointer(C.sub_4CE340)))
 			nox_xxx_spriteTransparentDecay_49B950(dr, nox_common_randomIntMinMax_415FF0(10, 32, internCStr(file), 61))
 			nox_xxx_spriteToList_49BC80_drawable(dr)
 			nox_xxx_spriteToSightDestroyList_49BAB0_drawable(dr)
@@ -115,27 +116,27 @@ func netSpriteByCode(code uint32) *nox_drawable {
 // and 437 (of none, for false, when either is not found, of the lines ln[2:]) when its byte at
 // 432 is set, else of the pairs of words at 441 and 437 (of the lines ln[:2]); swapped for rev.
 func upOrbEnds(dr unsafe.Pointer, rev bool, file string, ln [4]int) (x, y int32, sx, sy uint16, ok bool) {
-	if ldU8(dr, 432) != 0 {
+	if drawableEffectBytes(dr)[0] != 0 {
 		// (The C code checks dr against -432 after its read at 432 of it, of no effect.)
-		src := unsafe.Pointer(netSpriteByCode(ldU32(dr, 437)))
-		dst := unsafe.Pointer(netSpriteByCode(ldU32(dr, 441)))
+		src := unsafe.Pointer(netSpriteByCode(binary.LittleEndian.Uint32(drawableEffectBytes(dr)[5:])))
+		dst := unsafe.Pointer(netSpriteByCode(binary.LittleEndian.Uint32(drawableEffectBytes(dr)[9:])))
 		if src == nil || dst == nil {
 			return 0, 0, 0, 0, false
 		}
 		if rev {
 			src, dst = dst, src
 		}
-		x = int32(ldU32(dst, 12)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[2]))
-		y = int32(ldU32(dst, 16)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[3]))
-		return x, y, uint16(ldU32(src, 12)), uint16(ldU32(src, 16)), true
+		x = int32(uint32(AsDrawableP(dst).PosVec.X)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[2]))
+		y = int32(uint32(AsDrawableP(dst).PosVec.Y)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[3]))
+		return x, y, uint16(uint32(AsDrawableP(src).PosVec.X)), uint16(uint32(AsDrawableP(src).PosVec.Y)), true
 	}
 	to, from := 441, 437
 	if rev {
 		to, from = from, to
 	}
-	x = int32(ldU16(dr, to)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[0]))
-	y = int32(ldU16(dr, to+2)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[1]))
-	return x, y, ldU16(dr, from), ldU16(dr, from+2), true
+	x = int32(binary.LittleEndian.Uint16((*[445]byte)(dr)[to:])) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[0]))
+	y = int32(binary.LittleEndian.Uint16((*[445]byte)(dr)[to+2:])) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[1]))
+	return x, y, binary.LittleEndian.Uint16((*[445]byte)(dr)[from:]), binary.LittleEndian.Uint16((*[445]byte)(dr)[from+2:]), true
 }
 
 // spawnUpOrb spawns an orb of the type typ at (x, y) of the drawable dr, kept on the screen of the
@@ -143,14 +144,14 @@ func upOrbEnds(dr unsafe.Pointer, rev bool, file string, ln [4]int) (x, y int32,
 // screen at 32 unsigned for unsigned), of the source (sx, sy) (at 432), of random lifes (at 443
 // and 444, of the lines ln1 and ln2 of the file).
 func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned bool, file string, ln1, ln2 int) {
-	v := func(i int) uint32 { return ldU32(vp, 4*i) }
+	v := func(i int) uint32 { return (*[13]uint32)(vp)[i] }
 	ge := func(a, b uint32) bool {
 		if unsigned {
 			return a >= b
 		}
 		return int32(a) >= int32(b)
 	}
-	z := uint32(int32(int16(ldU16(dr, 104))))
+	z := uint32(int32(int16(AsDrawableP(dr).ZVal)))
 	dx := uint32(x) + v(0) - v(4)
 	dy := uint32(y) + v(1) - v(5) - z
 	if int32(dx) < 0 {
@@ -170,10 +171,10 @@ func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned 
 		return
 	}
 	r := uint8(nox_common_randomIntMinMax_415FF0(6, 12, internCStr(file), ln1))
-	stU16(q, 432, sx)
-	stU16(q, 434, sy)
-	stU8(q, 443, r)
-	stU8(q, 444, uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), ln2)))
+	drawableEffectWords(q)[0] = sx
+	drawableEffectWords(q)[1] = sy
+	drawableEffectBytes(q)[11] = r
+	drawableEffectBytes(q)[12] = uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), ln2))
 }
 
 //export sub_4CD450

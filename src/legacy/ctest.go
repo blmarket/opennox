@@ -76,7 +76,7 @@ func ctestMemfile(fnc func(f *C.nox_memfile) C.int, data []byte) (int, int) {
 	f.data = (*C.char)(unsafe.Pointer(&data[0]))
 	f.size = C.int(len(data))
 	f.cur = f.data
-	f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data)))
+	f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data))) //pointeraudit:ignore The C test file stores a one-past-end pointer.
 	res := int(fnc(&f))
 	return res, int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
 }
@@ -105,8 +105,8 @@ func ctestMemfileAt(data []byte, off int) *C.nox_memfile {
 	if data != nil {
 		f.data = (*C.char)(unsafe.Pointer(&data[0]))
 		f.size = C.int(len(data))
-		f.cur = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), off))
-		f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data)))
+		f.cur = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), off))       //pointeraudit:ignore Native test fixtures can position the cursor at or beyond the logical end.
+		f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data))) //pointeraudit:ignore The C test file stores a one-past-end pointer.
 	}
 	return f
 }

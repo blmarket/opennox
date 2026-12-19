@@ -41,18 +41,18 @@ func nox_xxx_netReportAllLatency_4D3050() *C.char {
 		return nil
 	}
 	// (As the C code: of a player, the next are never none.)
-	for k := 0; ldU8(unsafe.Pointer(res), 2064) != 31 && k < 32; k++ {
-		if sub_554240(int(ldU8(unsafe.Pointer(res), 2064))) != 0 {
+	for k := 0; AsPlayerP(unsafe.Pointer(res)).PlayerInd != 31 && k < 32; k++ {
+		if sub_554240(int(AsPlayerP(unsafe.Pointer(res)).PlayerInd)) != 0 {
 			break
 		}
 		res = setLatencyPlayer(nox_common_playerInfoGetNext_416EE0(latencyPlayer()))
 	}
 	var b [5]byte
 	b[0] = 0xD7
-	binary.LittleEndian.PutUint16(b[1:], ldU16(unsafe.Pointer(res), 2060))
-	binary.LittleEndian.PutUint16(b[3:], uint16(sub_554240(int(ldU8(unsafe.Pointer(res), 2064)))))
+	binary.LittleEndian.PutUint16(b[1:], uint16(AsPlayerP(unsafe.Pointer(res)).NetCodeVal))
+	binary.LittleEndian.PutUint16(b[3:], uint16(sub_554240(int(AsPlayerP(unsafe.Pointer(res)).PlayerInd))))
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
-		nox_netlist_addToMsgListCli_40EBC0(int(ldU8(unsafe.Pointer(i), 2064)), 1, (*C.uchar)(unsafe.Pointer(&b[0])), 5)
+		nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(unsafe.Pointer(i)).PlayerInd), 1, (*C.uchar)(unsafe.Pointer(&b[0])), 5)
 	}
 	return nil
 }

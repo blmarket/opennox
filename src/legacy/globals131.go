@@ -35,21 +35,21 @@ func sub_44D040(i C.int) C.int {
 	if t == nil {
 		return 0
 	}
-	return C.int(ldU32(unsafe.Pointer(t), 32) >> 22 & 1)
+	return C.int((*[9]uint32)(unsafe.Pointer(t))[8] >> 22 & 1)
 }
 
 //export sub_44D060
 func sub_44D060(a1 C.int) C.int {
 	// Whether the type a1 of things is of the class 0x400000 (at 32), and of the subclasses 0x18 (at 36).
 	t := nox_get_thing(int(a1))
-	return C.int(bool2int(t != nil && ldU32(unsafe.Pointer(t), 32)&0x400000 != 0 && ldU8(unsafe.Pointer(t), 36)&0x18 != 0))
+	return C.int(bool2int(t != nil && (*[9]uint32)(unsafe.Pointer(t))[8]&0x400000 != 0 && (*[37]uint8)(unsafe.Pointer(t))[36]&0x18 != 0))
 }
 
 //export sub_44D090
 func sub_44D090(a1 C.int) C.int {
 	// Whether the type a1 of things is of the classes 0x20400000 (at 32).
 	t := nox_get_thing(int(a1))
-	return C.int(bool2int(t != nil && ldU32(unsafe.Pointer(t), 32)&0x20400000 != 0))
+	return C.int(bool2int(t != nil && (*[9]uint32)(unsafe.Pointer(t))[8]&0x20400000 != 0))
 }
 
 //export sub_46AEE0
@@ -97,7 +97,7 @@ func sub_4705B0() {
 func nox_xxx_cliToggleObsWindow_4357A0() C.int {
 	// Hides the window of the observers for the player of the client of the flag 1 at 3680, or
 	// shows it.
-	if pi := C.dword_8531A0_2576; pi != 0 && ldU8(intPtr(C.int(pi)), 3680)&1 != 0 {
+	if pi := C.dword_8531A0_2576; pi != 0 && uint8(AsPlayerP(intPtr(C.int(pi))).Field3680)&1 != 0 {
 		return nox_xxx_showObserverWindow_48CA70(0)
 	}
 	return nox_xxx_showObserverWindow_48CA70(1)

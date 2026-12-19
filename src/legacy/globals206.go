@@ -25,19 +25,19 @@ func sub_452410(a1 C.int) C.int {
 	// and its timers at 112, and the voice of the sound. The voice (read again after the stop), or
 	// the one at 176 of another owner.
 	p := intPtr(a1)
-	result := C.int(ldU32(p, 176))
-	if result != 0 && uint32(a1) == ldU32(intPtr(result), 152) {
-		if ldU8(p, 24)&2 != 0 {
-			sub_4BDA80(C.int(ldU32(p, 176)))
+	result := C.int((*[45]uint32)(p)[44])
+	if result != 0 && uint32(a1) == (*[39]uint32)(intPtr(result))[38] {
+		if (*[25]uint8)(p)[24]&2 != 0 {
+			sub_4BDA80(C.int((*[45]uint32)(p)[44]))
 		}
-		sub_4BDB30(C.int(ldU32(p, 176)))
-		stU32(ldPtr(p, 176), 152, 0)
-		stU32(ldPtr(p, 176), 148, 0)
-		result = C.int(ldU32(p, 176))
-		stU32(intPtr(result), 140, 0)
-		stU32(ldPtr(p, 176), 144, 0)
-		stU32(ldPtr(p, 176), 112, 0)
-		stU32(p, 176, 0)
+		sub_4BDB30(C.int((*[45]uint32)(p)[44]))
+		(*[39]uint32)((*[45]unsafe.Pointer)(p)[44])[38] = 0
+		(*[39]uint32)((*[45]unsafe.Pointer)(p)[44])[37] = 0
+		result = C.int((*[45]uint32)(p)[44])
+		(*[39]uint32)(intPtr(result))[35] = 0
+		(*[39]uint32)((*[45]unsafe.Pointer)(p)[44])[36] = 0
+		(*[29]uint32)((*[45]unsafe.Pointer)(p)[44])[28] = 0
+		(*[45]uint32)(p)[44] = 0
 	}
 	return result
 }
@@ -55,16 +55,16 @@ func sub_452810(a1 C.int, a2 C.char) *C.int {
 		v2 = v3
 		if v3 != nil {
 			p := unsafe.Pointer(v3)
-			if ldU32(p, 124)&0x15 != 0 && int32(ldU32(p, 120)) > int32(a1) {
+			if (*[33]uint32)(p)[31]&0x15 != 0 && int32((*[33]uint32)(p)[30]) > int32(a1) {
 				return nil
 			}
 			sub_4BDA80(C.int(uintptr(p)))
-			stU32(p, 116, uint32(uintptr(C.dword_587000_127004)))
-			stU32(p, 120, uint32(a1))
+			(*[33]uint32)(p)[29] = uint32(uintptr(C.dword_587000_127004))
+			(*[33]uint32)(p)[30] = uint32(a1)
 			if a2&1 != 0 {
-				stU32(p, 128, 0xFFFFFFFF)
+				(*[33]uint32)(p)[32] = 0xFFFFFFFF
 			} else {
-				stU32(p, 128, 0)
+				(*[33]uint32)(p)[32] = 0
 			}
 			v := (*AudioVoice)(p)
 			sub_486320(unsafe.Pointer(&v.field_16), 0x4000)
@@ -97,9 +97,9 @@ func sub_4BD720(a1 *C.nox_audio_channel_t) *C.nox_audio_voice_t {
 	sub_4864A0(unsafe.Pointer(&v.field_176))
 	sub_4BD7C0(v1)
 	ch := unsafe.Pointer(a1)
-	stU32(p, 132, uint32(uintptr(ch)))
-	stU32(p, 172, ldU32(ch, 256))
-	if ccall.CallIntPtr(ldPtr(ldPtr(ch, 256), 4), p) == 0 {
+	(*[34]uint32)(p)[33] = uint32(uintptr(ch))
+	(*[44]uint32)(p)[43] = (*[65]uint32)(ch)[64]
+	if ccall.CallIntPtr((*[2]unsafe.Pointer)((*[65]unsafe.Pointer)(ch)[64])[1], p) == 0 {
 		return v1
 	}
 	sub_4BD7A0(v1)
@@ -113,17 +113,17 @@ func sub_4BDB40(a2 C.int) C.int {
 	// (sub_4BD840), and calls the function of the driver (at 12 of the table at 172) of the voice:
 	// of 0, it sets its flag 1 (read again). The result of the function.
 	p := intPtr(a2)
-	if ldU8(p, 124)&5 != 0 {
+	if (*[125]uint8)(p)[124]&5 != 0 {
 		return -2146500608
 	}
-	if ldU32(p, 288) == 0 {
+	if (*[73]uint32)(p)[72] == 0 {
 		return -2147024896
 	}
 	sub_486520(unsafe.Pointer(&(*AudioVoice)(p).field_16))
 	sub_4BD840((*C.nox_audio_voice_t)(p))
-	result := C.int(ccall.CallIntInt(ldPtr(ldPtr(p, 172), 12), int(a2)))
+	result := C.int(ccall.CallIntInt((*[4]unsafe.Pointer)((*[44]unsafe.Pointer)(p)[43])[3], int(a2)))
 	if result == 0 {
-		stU32(p, 124, ldU32(p, 124)|1)
+		(*[32]uint32)(p)[31] = (*[32]uint32)(p)[31] | 1
 	}
 	return result
 }

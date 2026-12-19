@@ -24,22 +24,22 @@ func sub_51DED0() C.int {
 	}
 	for v0 != nil {
 		p := unsafe.Pointer(v0)
-		thingType := int(ldU32(p, 27*4))
+		thingType := int(AsDrawableP(p).TypeIDVal)
 		if sub_4E3AD0(thingType) == 0 && sub_4E3B80(thingType) != 0 {
 			v1 := nox_get_thing_name(thingType)
 			v3 := nox_xxx_newObjectByTypeID_4E3810(v1)
 			v3p := unsafe.Pointer(v3)
-			v4 := ldU32(v3p, 36)
-			stF32(v3p, 56, float32(float64(int32(ldU32(p, 12)))+0.5))
-			stF32(v3p, 60, float32(float64(int32(ldU32(p, 16)))+0.5))
-			v5 := ldU32(p, 32*4)
-			stU32(v3p, 40, v5)
-			stU32(v3p, 44, v5)
-			stU32(v3p, 36, v5)
-			stU32(v3p, 16, ldU32(p, 30*4))
-			stU32(v3p, 20, ldU32(p, 70*4))
+			v4 := (*[12]uint32)(v3p)[9]
+			(*[16]float32)(v3p)[14] = float32(float64(int32(uint32(AsDrawableP(p).PosVec.X))) + 0.5)
+			(*[16]float32)(v3p)[15] = float32(float64(int32(uint32(AsDrawableP(p).PosVec.Y))) + 0.5)
+			v5 := AsDrawableP(p).NetCode32
+			(*[12]uint32)(v3p)[10] = v5
+			(*[12]uint32)(v3p)[11] = v5
+			(*[12]uint32)(v3p)[9] = v5
+			(*[12]uint32)(v3p)[4] = uint32(AsDrawableP(p).ObjFlags)
+			(*[12]uint32)(v3p)[5] = AsDrawableP(p).Flags70Val
 			nox_xxx_xfer_saveObj_51DF90(v3)
-			stU32(v3p, 36, v4)
+			(*[12]uint32)(v3p)[9] = v4
 			nox_xxx_objectFreeMem_4E38A0(v3)
 		}
 		v0 = (*nox_drawable)(unsafe.Pointer(nox_drawable_next_45A070((*C.nox_drawable)(unsafe.Pointer(v0)))))
@@ -115,34 +115,47 @@ func nox_xxx_mapGenSpellIdByName_51E1D0(a1 *C.char) C.int {
 	return C.nox_xxx_spellNameToN_4243F0(cstr)
 }
 
+type themeDecorGroup struct {
+	Head  C.int
+	Count uint32
+	_     [24]byte
+}
+
+type themeSettings struct {
+	Skeleton                                                           uint32
+	MidHallLength, HallLengthVariance, MidHallWidth, HallWidthVariance uint32
+	HallLimit, HallBranchRate, HallRoomRate, MidRoomSize, RoomVariance uint32
+	IrregularRoomRate, EmptyRoomRate, MergeRate, AdjacentPortalRate    uint32
+	UseDoors, Debug                                                    uint32
+	MapSize                                                            float32
+	_                                                                  uint32
+	RecursionLimit, Seed                                               uint32
+	_                                                                  [8]byte
+	Decor                                                              [4]themeDecorGroup
+	Exits                                                              [4]struct {
+		Name      [60]byte
+		Direction uint32
+	}
+	ExitCount    uint32
+	_            [60]byte
+	AmbientLight [3]uint32
+	Spells       [137]uint32
+	SpellCount   uint32
+	ItemSets     [2]struct{ Head, Count uint32 }
+}
+
 //export nox_xxx_mapGenReadTheme_51E260
 func nox_xxx_mapGenReadTheme_51E260(a1 *C.int, a2 C.int) C.int {
 	dst := unsafe.Pointer(a1)
-	clear(unsafe.Slice((*byte)(dst), 0x45C))
+	ms := (*themeSettings)(dst)
 	name := GoString((*C.char)(intPtr(a2)))
 	path := fmt.Sprintf("mapgen/%s.thm", name)
-
-	stU32(dst, 3*4, 3)
-	stU32(dst, 5*4, 3)
-	stU32(dst, 1*4, 5)
-	stU32(dst, 2*4, 2)
-	stU32(dst, 4*4, 1)
-	stU32(dst, 6*4, 40)
-	stU32(dst, 7*4, 20)
-	stU32(dst, 8*4, 10)
-	stU32(dst, 9*4, 5)
-	stU32(dst, 10*4, 20)
-	stU32(dst, 16*4, 1157234688)
-	stU32(dst, 18*4, 100)
-	stU32(dst, 19*4, uint32(time.Now().Unix()))
-	stU32(dst, 14*4, 1)
-	stU32(dst, 22*4, 0)
-	stU32(dst, 11*4, 0)
-	stU32(dst, 12*4, 100)
-	stU32(dst, 13*4, 100)
-	stU32(dst, 30*4, 0)
-	stU32(dst, 38*4, 0)
-	stU32(dst, 46*4, 0)
+	*ms = themeSettings{
+		MidHallLength: 5, HallLengthVariance: 2, MidHallWidth: 3, HallWidthVariance: 1,
+		HallLimit: 3, HallBranchRate: 40, HallRoomRate: 20, MidRoomSize: 10, RoomVariance: 5,
+		IrregularRoomRate: 20, MergeRate: 100, AdjacentPortalRate: 100, UseDoors: 1,
+		MapSize: 2000, RecursionLimit: 100, Seed: uint32(time.Now().Unix()),
+	}
 	*memmap.PtrUint32(0x5D4594, 2487520) = 0
 
 	cpath := CString(path)
@@ -169,17 +182,17 @@ func nox_xxx_mapGenReadTheme_51E260(a1 *C.int, a2 C.int) C.int {
 				v5 = 0
 				goto done
 			}
-			stU32(dst, 134*4, uint32(C.atoi((*C.char)(linePtr))))
+			ms.AmbientLight[0] = uint32(C.atoi((*C.char)(linePtr)))
 			if nox_xxx_mapGenReadLine_51E540(v3, (*C.uint8_t)(linePtr)) == 0 {
 				v5 = 0
 				goto done
 			}
-			stU32(dst, 135*4, uint32(C.atoi((*C.char)(linePtr))))
+			ms.AmbientLight[1] = uint32(C.atoi((*C.char)(linePtr)))
 			if nox_xxx_mapGenReadLine_51E540(v3, (*C.uint8_t)(linePtr)) == 0 {
 				v5 = 0
 				goto done
 			}
-			stU32(dst, 136*4, uint32(C.atoi((*C.char)(linePtr))))
+			ms.AmbientLight[2] = uint32(C.atoi((*C.char)(linePtr)))
 			continue
 		case strings.EqualFold(tok, "SPELL_SET"):
 			v4 = C.nox_xxx_genReadSpellSet_51EFB0(C.int(uintptr(dst)), v3)
@@ -201,19 +214,10 @@ func nox_xxx_mapGenReadTheme_51E260(a1 *C.int, a2 C.int) C.int {
 	v5 = 1
 done:
 	nox_binfile_close_408D90(v3)
-	type mapgenSettings352 struct {
-		_       [88]byte
-		Field88 C.int // 22*4
-		_       [28]byte
-		Field120 C.int // 30*4
-		_       [60]byte
-		Field184 C.int // 46*4
-	}
-	ms := (*mapgenSettings352)(dst)
 	if v5 != 1 ||
-		(nox_xxx_mapgenCheckSettings_520AD0(&ms.Field88) != 0 &&
-			nox_xxx_mapgenCheckSettings_520AD0(&ms.Field120) != 0 &&
-			(ms.Field184 == 0 || nox_xxx_mapgenCheckSettings_520AD0(&ms.Field184) != 0)) {
+		(nox_xxx_mapgenCheckSettings_520AD0(&ms.Decor[0].Head) != 0 &&
+			nox_xxx_mapgenCheckSettings_520AD0(&ms.Decor[1].Head) != 0 &&
+			(ms.Decor[3].Head == 0 || nox_xxx_mapgenCheckSettings_520AD0(&ms.Decor[3].Head) != 0)) {
 		return v5
 	}
 	return 0
@@ -325,7 +329,7 @@ func sub_51E800(a1 C.int, a2 *C.uint32_t) C.int {
 	if strings.EqualFold(tok, "WIZARD") {
 		*a2 = 0
 		for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-			if ldU8(unsafe.Pointer(p), 2251) == 1 {
+			if uint8(AsPlayerP(unsafe.Pointer(p)).PlayerClass()) == 1 {
 				*a2 = 1
 				return 1
 			}
@@ -335,7 +339,7 @@ func sub_51E800(a1 C.int, a2 *C.uint32_t) C.int {
 	if strings.EqualFold(tok, "CONJURER") {
 		*a2 = 0
 		for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-			if ldU8(unsafe.Pointer(p), 2251) == 2 {
+			if uint8(AsPlayerP(unsafe.Pointer(p)).PlayerClass()) == 2 {
 				*a2 = 1
 				return 1
 			}
@@ -345,7 +349,7 @@ func sub_51E800(a1 C.int, a2 *C.uint32_t) C.int {
 	if strings.EqualFold(tok, "WARRIOR") {
 		*a2 = 0
 		for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-			if ldU8(unsafe.Pointer(p), 2251) == 0 {
+			if uint8(AsPlayerP(unsafe.Pointer(p)).PlayerClass()) == 0 {
 				*a2 = 1
 				return 1
 			}
@@ -426,7 +430,7 @@ func sub_51EAF0(a1 C.int, a2 *C.uint32_t) C.int {
 
 //export nox_xxx_genReadAlgData_51EBB0
 func nox_xxx_genReadAlgData_51EBB0(a1 C.int, a2 *C.FILE) C.int {
-	dst := intPtr(a1)
+	settings := (*themeSettings)(intPtr(a1))
 	linePtr := memmap.PtrOff(0x5D4594, 2487264)
 	var v7 [60]byte
 	for nox_xxx_mapGenReadLine_51E540(a2, (*C.uint8_t)(linePtr)) != 0 {
@@ -441,49 +445,49 @@ func nox_xxx_genReadAlgData_51EBB0(a1 C.int, a2 *C.FILE) C.int {
 		val := GoString(valC)
 		switch {
 		case strings.EqualFold(key, "midHallLength"):
-			stU32(dst, 4, uint32(C.atoi(valC)))
+			settings.MidHallLength = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "hallLengthVariance"):
-			stU32(dst, 8, uint32(C.atoi(valC)))
+			settings.HallLengthVariance = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "midHallWidth"):
-			stU32(dst, 12, uint32(C.atoi(valC)))
+			settings.MidHallWidth = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "hallWidthVariance"):
-			stU32(dst, 16, uint32(C.atoi(valC)))
+			settings.HallWidthVariance = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "hallLimit"):
-			stU32(dst, 20, uint32(C.atoi(valC)))
+			settings.HallLimit = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "hallBranchRate"):
-			stU32(dst, 24, uint32(C.atoi(valC)))
+			settings.HallBranchRate = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "hallRoomRate"):
-			stU32(dst, 28, uint32(C.atoi(valC)))
+			settings.HallRoomRate = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "midRoomSize"):
-			stU32(dst, 32, uint32(C.atoi(valC)))
+			settings.MidRoomSize = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "roomVariance"):
-			stU32(dst, 36, uint32(C.atoi(valC)))
+			settings.RoomVariance = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "irregularRoomRate"):
-			stU32(dst, 40, uint32(C.atoi(valC)))
+			settings.IrregularRoomRate = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "mapSize"):
-			stF32(dst, 64, float32(C.atof(valC)))
+			settings.MapSize = float32(C.atof(valC))
 		case strings.EqualFold(key, "recursionLimit"):
-			stU32(dst, 72, uint32(C.atoi(valC)))
+			settings.RecursionLimit = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "seed"):
-			stU32(dst, 76, uint32(C.atoi(valC)))
+			settings.Seed = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "emptyRoomRate"):
-			stU32(dst, 44, uint32(C.atoi(valC)))
+			settings.EmptyRoomRate = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "mergeRate"):
-			stU32(dst, 48, uint32(C.atoi(valC)))
+			settings.MergeRate = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "useDoors"):
 			if strings.EqualFold(val, "true") {
-				stU32(dst, 56, 1)
+				settings.UseDoors = 1
 			} else {
-				stU32(dst, 56, 0)
+				settings.UseDoors = 0
 			}
 		case strings.EqualFold(key, "debug"):
 			if strings.EqualFold(val, "true") {
-				stU32(dst, 60, 1)
+				settings.Debug = 1
 			} else {
-				stU32(dst, 60, 0)
+				settings.Debug = 0
 			}
 		case strings.EqualFold(key, "adjacentPortalRate"):
-			stU32(dst, 52, uint32(C.atoi(valC)))
+			settings.AdjacentPortalRate = uint32(C.atoi(valC))
 		case strings.EqualFold(key, "skeleton"):
 			v2 := uint32(0)
 			for {
@@ -497,9 +501,9 @@ func nox_xxx_genReadAlgData_51EBB0(a1 C.int, a2 *C.FILE) C.int {
 				v2++
 			}
 			if *memmap.PtrPtr(0x587000, uintptr(253244+4*v2)) != nil {
-				stU32(dst, 0, v2)
+				settings.Skeleton = v2
 			} else {
-				stU32(dst, 0, 0)
+				settings.Skeleton = 0
 			}
 		}
 	}

@@ -49,31 +49,31 @@ func nox_server_makeServerInfoPacket_554040(inBuf *C.char, inSz C.int, out *C.ch
 	buf[2] = 13
 	buf[3] = byte(playerCount)
 	buf[4] = byte(playerLimit)
-	v3_101 := ldU8(v3, 101)
+	v3_101 := (*[103]uint8)(v3)[101]
 	buf[5] = v3_101 & 0xF
 	buf[6] = v3_101 >> 4
-	binary.LittleEndian.PutUint32(buf[7:], ldU32(game, 44))
+	binary.LittleEndian.PutUint32(buf[7:], (*[13]uint32)(game)[11])
 	mapName := GoString(nox_xxx_mapGetMapName_409B40())
 	copy(buf[10:], mapName)
 	if 10+len(mapName) < len(buf) {
 		buf[10+len(mapName)] = 0
 	}
-	buf[19] = ldU8(v3, 102) | byte(sub_43BE50_get_video_mode_id())
-	v3_100 := ldU8(v3, 100)
+	buf[19] = (*[103]uint8)(v3)[102] | byte(sub_43BE50_get_video_mode_id())
+	v3_100 := (*[103]uint8)(v3)[100]
 	buf[20] = v3_100
 	buf[21] = v3_100 & 0x10
-	binary.LittleEndian.PutUint32(buf[24:], ldU32(v3, 48))
+	binary.LittleEndian.PutUint32(buf[24:], (*[13]uint32)(v3)[12])
 	gameFlags := uint32(nox_common_gameFlags_getVal_40A5B0())
 	if nox_xxx_isQuest_4D6F50() != 0 {
 		gameFlags = (gameFlags & 0xFFFFFF7F) | 0x1000
 		binary.LittleEndian.PutUint16(buf[68:], uint16(nox_game_getQuestStage_4E3CC0()))
 	}
 	binary.LittleEndian.PutUint32(buf[28:], gameFlags)
-	binary.LittleEndian.PutUint32(buf[32:], ldU32(game, 48))
-	binary.LittleEndian.PutUint16(buf[36:], ldU16(v3, 105))
-	binary.LittleEndian.PutUint16(buf[38:], ldU16(v3, 107))
-	binary.LittleEndian.PutUint32(buf[40:], ldU32(v3, 44))
-	binary.LittleEndian.PutUint32(buf[44:], ldU32(unsafe.Pointer(inBuf), 8))
+	binary.LittleEndian.PutUint32(buf[32:], (*[13]uint32)(game)[12])
+	binary.LittleEndian.PutUint16(buf[36:], binary.LittleEndian.Uint16((*[107]byte)(v3)[105:]))
+	binary.LittleEndian.PutUint16(buf[38:], binary.LittleEndian.Uint16((*[109]byte)(v3)[107:]))
+	binary.LittleEndian.PutUint32(buf[40:], (*[13]uint32)(v3)[11])
+	binary.LittleEndian.PutUint32(buf[44:], (*[3]uint32)(unsafe.Pointer(inBuf))[2])
 	copy(buf[48:68], unsafe.Slice((*byte)(unsafe.Pointer(&(*server.Settings2)(game).Field24)), 20))
 	outBytes := unsafe.Slice((*byte)(unsafe.Pointer(out)), 72+int(C.strlen(srvName))+1)
 	copy(outBytes[:72], buf[:])

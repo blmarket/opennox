@@ -1,7 +1,11 @@
 package legacy
 
 import "C"
-import "github.com/opennox/opennox/v1/common/memmap"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
 
 // Functions of the next sounds of the events of the audio, and the random names, ported to Go.
 // They keep their C names and signatures, for the C code that calls them.
@@ -13,26 +17,26 @@ func sub_451E80(a1 C.int) C.int {
 	// definition at 36), from the last. Of the random events (of the flag 2 at 4 of the definition),
 	// a random one of the sounds left, removed; else the last one.
 	p := intPtr(a1)
-	def := ldPtr(p, 36)
-	flags := ldU32(def, 4)
-	if int32(ldU32(p, 568)) <= 0 {
-		n := int32(ldU32(def, 192))
-		stU32(p, 568, uint32(n))
+	def := (*[10]unsafe.Pointer)(p)[9]
+	flags := (*[2]uint32)(def)[1]
+	if int32((*[143]uint32)(p)[142]) <= 0 {
+		n := int32((*[49]uint32)(def)[48])
+		(*[143]uint32)(p)[142] = uint32(n)
 		for i := int32(0); i < n; {
-			stU32(p, int(440+4*i), uint32(n-i-1))
+			(*[142]uint32)(p)[110+i] = uint32(n - i - 1)
 			i++
-			n = int32(ldU32(p, 568))
+			n = int32((*[143]uint32)(p)[142])
 		}
 	}
-	last := int32(ldU32(p, 568)) - 1
-	stU32(p, 568, uint32(last))
+	last := int32((*[143]uint32)(p)[142]) - 1
+	(*[143]uint32)(p)[142] = uint32(last)
 	if flags&2 == 0 {
-		return C.int(ldU32(p, int(440+4*last)))
+		return C.int((*[142]uint32)(p)[110+last])
 	}
 	k := int32(nox_common_randomIntMinMax_415FF0(0, int(last), internCStr("C:\\NoxPost\\src\\client\\Audio\\AudEvent.c"), 431))
-	v := ldU32(p, int(440+4*k))
-	for i := k; i < int32(ldU32(p, 568)); i++ {
-		stU32(p, int(440+4*i), ldU32(p, int(440+4*(i+1))))
+	v := (*[142]uint32)(p)[110+k]
+	for i := k; i < int32((*[143]uint32)(p)[142]); i++ {
+		(*[142]uint32)(p)[110+i] = (*[142]uint32)(p)[110+(i+1)]
 	}
 	return C.int(v)
 }

@@ -47,27 +47,27 @@ func sub_4947E0(a1 C.int) *C.char {
 	if nox_common_gameFlags_check_40A5C0(1) {
 		v2 = uint32(uint16(nox_xxx_servGamedataGet_40A020(C.short(nox_common_gameFlags_getVal_40A5B0()))))
 	} else {
-		v2 = uint32(ldU16(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0)), 54))
+		v2 = uint32((*[28]uint16)(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0)))[27])
 	}
 	for pl := nox_common_playerInfoGetFirst_416EA0(); pl != nil; pl = nox_common_playerInfoGetNext_416EE0(pl) {
 		p := unsafe.Pointer(pl)
-		if ldU8(p, 3680)&1 != 0 {
+		if uint8(AsPlayerP(p).Field3680)&1 != 0 {
 			continue
 		}
 		flag := bool(nox_common_gameFlags_check_40A5C0(1024))
 		switch {
 		case uintptr(p) == uintptr(a1) && flag:
-			if ldU32(p, 2140) >= v2 {
-				stU32(p, 2140, v2-1)
+			if AsPlayerP(p).Field2140 >= v2 {
+				AsPlayerP(p).Field2140 = v2 - 1
 			}
 		case uintptr(p) == uintptr(a1):
-			stU32(p, 2136, v2)
+			AsPlayerP(p).Lessons = int32(v2)
 		case flag:
-			if ldU32(p, 2140) < v2 {
-				stU32(p, 2140, v2)
+			if AsPlayerP(p).Field2140 < v2 {
+				AsPlayerP(p).Field2140 = v2
 			}
-		case ldU32(p, 2136) >= v2:
-			stU32(p, 2136, v2-1)
+		case uint32(AsPlayerP(p).Lessons) >= v2:
+			AsPlayerP(p).Lessons = int32(v2 - 1)
 		}
 	}
 	return nil
@@ -85,9 +85,9 @@ func nox_xxx_game_4DCCB0() C.int {
 	if pl == nil {
 		return 0
 	}
-	v2 := ldPtr(pl, 2056)
+	v2 := unsafe.Pointer(AsPlayerP(pl).PlayerUnit)
 	if v2 == nil || sub_4DCC90() != 0 || sub_4139B0() != 0 || gameFrame()-memmap.Uint32(0x5D4594, 1563068) < 30 ||
-		nox_xxx_guiCursor_477600() != 0 || ldU32(v2, 16)&0x4000 != 0 {
+		nox_xxx_guiCursor_477600() != 0 || uint32(AsObjectP(v2).ObjFlags)&0x4000 != 0 {
 		return 0
 	}
 	return C.int(bool2int(sub_4DCC10((*nox_object_t)(v2)) != 0))

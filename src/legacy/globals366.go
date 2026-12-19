@@ -6,6 +6,8 @@ package legacy
 import "C"
 
 import (
+	"github.com/opennox/libs/object"
+	"math"
 	"unsafe"
 
 	"github.com/opennox/libs/spell"
@@ -29,16 +31,16 @@ func (r monsterRecord) field(off int, size uintptr) {
 	raw := unsafe.Slice((*byte)(r.d), unsafe.Sizeof(server.MonsterUpdateData{}))
 	g349RW(unsafe.Pointer(&raw[off]), size)
 }
-func (r monsterRecord) unit() C.int                 { return C.int(uintptr(r.p)) }
-func (r monsterRecord) obj() *nox_object_t          { return (*nox_object_t)(r.p) }
+func (r monsterRecord) unit() C.int        { return C.int(uintptr(r.p)) }
+func (r monsterRecord) obj() *nox_object_t { return (*nox_object_t)(r.p) }
 
 func (r monsterRecord) handlers() {
 	var dir C.int2
 	if !r.reading {
-		nox_xxx_xferIndexedDirection_509E20(C.int(int16(ldU16(r.p, 124))), &dir)
+		nox_xxx_xferIndexedDirection_509E20(C.int(int16((*[64]uint16)(r.p)[62])), &dir)
 	}
 	g349RW(unsafe.Pointer(&dir), 8)
-	names := ldPtr(r.p, 756)
+	names := (*[190]unsafe.Pointer)(r.p)[189]
 	raw := unsafe.Slice((*byte)(r.d), unsafe.Sizeof(server.MonsterUpdateData{}))
 	handler := func(off, name int) {
 		block := C.int(uintptr(unsafe.Pointer(&raw[off])))
@@ -67,8 +69,8 @@ func (r monsterRecord) handlers() {
 	}
 	if r.reading {
 		angle := uint16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(unsafe.Pointer(&dir))))
-		stU16(r.p, 124, angle)
-		stU16(r.p, 126, angle)
+		(*[64]uint16)(r.p)[62] = angle
+		(*[64]uint16)(r.p)[63] = angle
 	}
 	if r.npc || r.ver >= 11 {
 		var unused uint32
@@ -154,7 +156,7 @@ func (r monsterRecord) ai() bool {
 		r.field(1440, 4)
 	} else {
 		flags, _ := f.ReadU16()
-		stU32(r.d, 1440, uint32(flags))
+		asMonsterUpdate(r.d).StatusFlags = object.MonsterStatus(uint32(flags))
 	}
 	for _, off := range []int{1352, 1336, 1344, 1312} {
 		r.field(off, 4)
@@ -165,7 +167,7 @@ func (r monsterRecord) ai() bool {
 		nox_xxx_cryptSeekCur_40E0A0(2)
 	}
 	r.field(1304, 4)
-	stU32(r.d, 1308, ldU32(r.d, 1304))
+	asMonsterUpdate(r.d).Aggression2 = math.Float32frombits(math.Float32bits(asMonsterUpdate(r.d).Aggression))
 	if !r.since(34, 35) {
 		r.field(1360, 4)
 	}
@@ -179,7 +181,7 @@ func (r monsterRecord) ai() bool {
 				r.field(off, 2)
 			} else {
 				v, _ := f.ReadU8()
-				stU16(r.d, off, uint16(v))
+				(*[742]uint16)(r.d)[off/2] = uint16(v)
 			}
 		}
 		if !r.since(33, 34) {
@@ -198,7 +200,7 @@ func (r monsterRecord) ai() bool {
 		r.field(1320, 4)
 		if r.ver < 42 {
 			if hp, _ := f.ReadU16(); hp == 0 {
-				stU8(r.d, 1445, 1)
+				(*[1446]uint8)(r.d)[1445] = 1
 			}
 		}
 		for _, off := range []int{2044, 2048, 2052} {
@@ -209,9 +211,9 @@ func (r monsterRecord) ai() bool {
 				if err != nil {
 					return false
 				}
-				stU32(r.d, off, uint32(max(0, int(spell.ParseID(name)))))
+				monsterGlyphs(r.d)[(off-2044)/4] = uint32(max(0, int(spell.ParseID(name))))
 			} else {
-				f.WriteString8(spell.ID(ldU32(r.d, off)).String())
+				f.WriteString8(spell.ID(monsterGlyphs(r.d)[(off-2044)/4]).String())
 			}
 		}
 	}
@@ -223,9 +225,9 @@ func (r monsterRecord) ai() bool {
 			}
 			str, free := alloc.CString(name)
 			defer free()
-			stU32(r.d, 1360, uint32(nox_xxx_actionNByNameMB_5345F0((*C.char)(unsafe.Pointer(str)))))
+			asMonsterUpdate(r.d).AIAction340 = uint32(nox_xxx_actionNByNameMB_5345F0((*C.char)(unsafe.Pointer(str))))
 		} else {
-			f.WriteString8(GoString(sub_5345B0(C.int(ldU32(r.d, 1360)))))
+			f.WriteString8(GoString(sub_5345B0(C.int(asMonsterUpdate(r.d).AIAction340))))
 		}
 	}
 	return true
@@ -243,19 +245,19 @@ func (r monsterRecord) text(p unsafe.Pointer, off, capacity int) {
 }
 
 func (r monsterRecord) health(off int, size uintptr) {
-	hp := ldPtr(r.p, 556)
+	hp := unsafe.Pointer(AsObjectP(r.p).HealthData)
 	var value uint32
 	if hp != nil {
-		value = uint32(ldU16(hp, off))
+		value = uint32((*[3]uint16)(hp)[off/2])
 	}
 	g349RW(unsafe.Pointer(&value), size)
 	if hp != nil {
-		stU16(hp, off, uint16(value))
+		(*[3]uint16)(hp)[off/2] = uint16(value)
 	}
 }
 
 func (r monsterRecord) shop() {
-	data := ldPtr(r.p, 692)
+	data := AsObjectP(r.p).InitData
 	sk := (*server.ShopkeeperInitData)(data)
 	if r.ver >= 50 {
 		g349RW(unsafe.Pointer(&sk.Field1716), 4)
@@ -272,7 +274,7 @@ func (r monsterRecord) shop() {
 		return
 	}
 	g349RW(data, 1)
-	cnt := int(ldU8(data, 0))
+	cnt := int(*(*uint8)(data))
 	items := unsafe.Slice((*[28]byte)(unsafe.Pointer(&sk.Field4)), cnt)
 	for i := 0; i < cnt; i++ {
 		item := unsafe.Pointer(&items[i][0])
@@ -291,7 +293,7 @@ func (r monsterRecord) extra() bool {
 	if r.ver >= 42 {
 		r.field(1445, 1)
 	}
-	if !r.npc && r.ver >= 43 && ldU8(r.p, 12)&8 != 0 {
+	if !r.npc && r.ver >= 43 && uint8(AsObjectP(r.p).ObjSubClass)&8 != 0 {
 		r.shop()
 	}
 	if r.ver >= 44 {
@@ -301,9 +303,9 @@ func (r monsterRecord) extra() bool {
 		r.health(4, 4)
 	}
 	if r.since(45, 46) {
-		flags := ldU32(r.p, 12) & 0x180
+		flags := uint32(AsObjectP(r.p).ObjSubClass) & 0x180
 		g349RW(unsafe.Pointer(&flags), 4)
-		stU32(r.p, 12, ldU32(r.p, 12)|flags)
+		AsObjectP(r.p).ObjSubClass = object.SubClass(uint32(AsObjectP(r.p).ObjSubClass) | flags)
 	}
 	if r.since(49, 48) {
 		r.health(0, 2)
@@ -321,7 +323,7 @@ func (r monsterRecord) extra() bool {
 				r.field(off, 1)
 			}
 		}
-		if r.ver >= 54 && ldU8(r.p, 12)&0x20 != 0 {
+		if r.ver >= 54 && uint8(AsObjectP(r.p).ObjSubClass)&0x20 != 0 {
 			r.colors()
 			if r.ver >= 55 {
 				nox_xxx_readNPCVoiceSet_52AD10(r.unit())
@@ -331,23 +333,23 @@ func (r monsterRecord) extra() bool {
 	if r.since(62, 61) && nox_xxx_XFer_ReadMonsterBuffs_52AAB0((*C.uint32_t)(r.p)) == 0 {
 		return false
 	}
-	if !r.npc && r.ver >= 63 && ldU32(r.p, 12)&0x80000 != 0 {
+	if !r.npc && r.ver >= 63 && uint32(AsObjectP(r.p).ObjSubClass)&0x80000 != 0 {
 		nox_xxx_readNPCVoiceSet_52AD10(r.unit())
 	}
 	if r.since(64, 62) {
-		poison := ldU8(r.p, 540)
+		poison := AsObjectP(r.p).Poison540
 		g349RW(unsafe.Pointer(&poison), 1)
 		if r.reading && poison != 0 {
 			nox_xxx_setSomePoisonData_4EEA90(r.unit(), C.int(poison))
 		}
 	}
 	if r.reading {
-		if hp := ldPtr(r.p, 556); hp != nil && ldU8(r.d, 1445) != 0 && bool(nox_common_gameFlags_check_40A5C0(1)) {
-			stU16(hp, 4, 0)
-			stU16(hp, 0, 0)
+		if hp := unsafe.Pointer(AsObjectP(r.p).HealthData); hp != nil && (*[1446]uint8)(r.d)[1445] != 0 && bool(nox_common_gameFlags_check_40A5C0(1)) {
+			(*server.HealthData)(hp).Max = 0
+			*(*uint16)(hp) = 0
 		}
-		if flags := ldU32(r.p, 16); flags&0x8000 != 0 && (r.npc || nox_xxx_unitIsZombie_534A40(r.unit()) == 0) {
-			stU32(r.p, 16, flags|0x40)
+		if flags := uint32(AsObjectP(r.p).ObjFlags); flags&0x8000 != 0 && (r.npc || nox_xxx_unitIsZombie_534A40(r.unit()) == 0) {
+			AsObjectP(r.p).ObjFlags = object.Flags(flags | 0x40)
 		}
 	}
 	return true
@@ -355,13 +357,13 @@ func (r monsterRecord) extra() bool {
 
 func (r monsterRecord) restoreGlyph() {
 	for item := nox_xxx_inventoryGetFirst_4E7980(r.unit()); item != 0; item = nox_xxx_inventoryGetNext_4E7990(item) {
-		if uint32(ldU16(intPtr(item), 4)) == memmap.Uint32(0x5D4594, 2487692) {
+		if uint32((*[3]uint16)(intPtr(item))[2]) == memmap.Uint32(0x5D4594, 2487692) {
 			return
 		}
 	}
 	n := 0
 	for i := 0; i < 3; i++ {
-		if ldU32(r.d, 2044+i*4) != 0 {
+		if monsterGlyphs(r.d)[i] != 0 {
 			n++
 		}
 	}
@@ -370,32 +372,32 @@ func (r monsterRecord) restoreGlyph() {
 	}
 	glyph := nox_xxx_newObjectByTypeID_4E3810(internCStr("Glyph"))
 	if glyph != nil {
-		data := ldPtr(unsafe.Pointer(glyph), 692)
+		data := AsObjectP(unsafe.Pointer(glyph)).InitData
 		for i := 0; i < n; i++ {
-			stU32(data, 4*i, ldU32(r.d, 2044+4*i))
+			(*[3]uint32)(data)[i] = monsterGlyphs(r.d)[i]
 		}
-		stU8(data, 20, byte(n))
-		stU32(data, 24, 0)
-		stU32(data, 28, ldU32(r.p, 56))
-		stU32(data, 32, ldU32(r.p, 60))
+		(*[21]uint8)(data)[20] = byte(n)
+		(*[9]uint32)(data)[6] = 0
+		(*[9]uint32)(data)[7] = math.Float32bits(AsObjectP(r.p).PosVec.X)
+		(*[9]uint32)(data)[8] = math.Float32bits(AsObjectP(r.p).PosVec.Y)
 	}
 	nox_xxx_inventoryPutImpl_4F3070(r.obj(), glyph, 1)
 }
 
 func (r monsterRecord) finish(saved uint32) C.int {
-	if n := ldU32(r.p, 136); r.reading && n != 0 && nox_xxx_xfer_4F3E30(C.ushort(r.ver), r.obj(), C.int(n)) == 0 {
+	if n := AsObjectP(r.p).Field34; r.reading && n != 0 && nox_xxx_xfer_4F3E30(C.ushort(r.ver), r.obj(), C.int(n)) == 0 {
 		return 0
 	}
 	if r.npc {
 		sub_52BA70(r.unit())
 		if r.reading && bool(nox_common_gameFlags_check_40A5C0(1)) {
-			for item := ldPtr(r.p, 504); item != nil; item = ldPtr(item, 496) {
-				flags := ldU32(item, 16)
+			for item := unsafe.Pointer(AsObjectP(r.p).InvFirstItem); item != nil; item = unsafe.Pointer(AsObjectP(item).InvNextItem) {
+				flags := uint32(AsObjectP(item).ObjFlags)
 				if flags&0x100 == 0 {
 					continue
 				}
-				stU32(item, 16, flags&^0x100)
-				if ldU32(item, 8)&0x1001000 != 0 {
+				AsObjectP(item).ObjFlags = object.Flags(flags &^ 0x100)
+				if uint32(AsObjectP(item).ObjClass)&0x1001000 != 0 {
 					nox_xxx_NPCEquipWeapon_53A2C0(r.unit(), (*nox_object_t)(item))
 				} else {
 					nox_xxx_NPCEquipArmor_53E520(r.unit(), (*C.uint32_t)(item))
@@ -406,27 +408,27 @@ func (r monsterRecord) finish(saved uint32) C.int {
 		if bool(nox_common_gameFlags_check_40A5C0(0x200000)) || nox_xxx_gameIsSwitchToSolo_4DB240() == 0 {
 			nox_xxx_monsterOnSpawnSpellcaster_529BC0(r.unit())
 		}
-		if ldU8(r.p, 8)&2 != 0 && ldU32(r.p, 12)&0x2000 != 0 {
+		if uint8(AsObjectP(r.p).ObjClass)&2 != 0 && uint32(AsObjectP(r.p).ObjSubClass)&0x2000 != 0 {
 			r.restoreGlyph()
 		}
 	}
-	stU32(r.p, 136, saved)
+	AsObjectP(r.p).Field34 = saved
 	return 1
 }
 
 func transferMonster(obj *nox_object_t, npc bool, version int16) C.int {
 	p := unsafe.Pointer(obj)
-	r := monsterRecord{p: p, d: ldPtr(p, 748), npc: npc, reading: nox_crypt_IsReadOnly() != 0, ver: version}
-	saved := ldU32(p, 136)
+	r := monsterRecord{p: p, d: AsObjectP(p).UpdateData, npc: npc, reading: nox_crypt_IsReadOnly() != 0, ver: version}
+	saved := AsObjectP(p).Field34
 	g349RW(unsafe.Pointer(&r.ver), 2)
 	if r.ver > version {
 		return 0
 	}
 	if npc && r.reading {
-		def := unsafe.Pointer(nox_xxx_monsterDefByTT_517560(C.int(ldU16(p, 4))))
-		stU32(r.d, 484, uint32(uintptr(def)))
+		def := unsafe.Pointer(nox_xxx_monsterDefByTT_517560(C.int(AsObjectP(p).TypeInd)))
+		(*[122]uint32)(r.d)[121] = uint32(uintptr(def))
 		if def != nil {
-			stU32(r.d, 1440, ldU32(def, 92))
+			asMonsterUpdate(r.d).StatusFlags = object.MonsterStatus(uint32(asMonsterDef(def).StatusFlags92))
 		}
 	}
 	if nox_xxx_mapReadWriteObjData_4F4530(obj, C.int(r.ver)) == 0 {

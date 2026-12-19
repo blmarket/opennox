@@ -8,6 +8,8 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
@@ -27,7 +29,7 @@ func sub_4F2960(a1 C.int) C.int {
 	// next) of the equipped flags of the item in their flags (at 28 for weapons, of the class
 	// 0x1000000, else at 32) and not in the flags of the entry (at 20 for weapons, else at 16).
 	p := intPtr(a1)
-	v16 := ldPtr(p, 692)
+	v16 := AsObjectP(p).InitData
 	if C.dword_5d4594_1568308 == 0 {
 		desc := func(name string) uint32 {
 			return uint32(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(internCStr(name)))))
@@ -37,7 +39,7 @@ func sub_4F2960(a1 C.int) C.int {
 		*memmap.PtrUint32(0x5D4594, 1568316) = desc("Replenishment3")
 		*memmap.PtrUint32(0x5D4594, 1568320) = desc("Replenishment4")
 	}
-	weapon := ldU32(p, 8)&0x1000000 != 0
+	weapon := uint32(AsObjectP(p).ObjClass)&0x1000000 != 0
 	var v5 uint32
 	if weapon {
 		v5 = uint32(nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p)))
@@ -45,11 +47,11 @@ func sub_4F2960(a1 C.int) C.int {
 		v5 = uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(p)))
 	}
 	for v6 := 2; v6 < 4; v6++ {
-		v7 := ldPtr(v16, 4*v6)
+		v7 := (*[4]unsafe.Pointer)(v16)[v6]
 		if v7 == nil {
 			continue
 		}
-		v8 := ldU8(v7, 36)
+		v8 := (*[37]uint8)(v7)[36]
 		if v6 == 2 {
 			if v8&1 == 0 {
 				return 0
@@ -78,10 +80,10 @@ func sub_4F2960(a1 C.int) C.int {
 				return 0
 			}
 			if weapon {
-				if v5&ldU32(v7, 28) == 0 || v5&ldU32(v9, 20) != 0 {
+				if v5&(*[9]uint32)(v7)[7] == 0 || v5&(*[6]uint32)(v9)[5] != 0 {
 					return 0
 				}
-			} else if v5&ldU32(v7, 32) == 0 || v5&ldU32(v9, 16) != 0 {
+			} else if v5&(*[9]uint32)(v7)[8] == 0 || v5&(*[6]uint32)(v9)[4] != 0 {
 				return 0
 			}
 			continue
@@ -94,7 +96,7 @@ func sub_4F2960(a1 C.int) C.int {
 		found := false
 		tbl := (*[1 << 16]itemRec196)(memmap.PtrOff(0x587000, 208180))
 		for i := 0; tbl[i].Name != nil; i++ {
-			if *tbl[i].Name == '#' && tbl[i].TypeInd == uint32(ldU16(p, 4)) {
+			if *tbl[i].Name == '#' && tbl[i].TypeInd == uint32(AsObjectP(p).TypeInd) {
 				found = true
 			}
 		}
@@ -116,15 +118,15 @@ func nox_xxx_setSomePoisonData_4EEA90(a1, a2 C.int) {
 		return
 	}
 	p := intPtr(a1)
-	if ldU8(p, 540) == 0 && a2 > 0 {
-		if h := ldPtr(p, 556); h != nil {
-			stU32(h, 16, gameFrame())
+	if AsObjectP(p).Poison540 == 0 && a2 > 0 {
+		if h := unsafe.Pointer(AsObjectP(p).HealthData); h != nil {
+			(*[5]uint32)(h)[4] = gameFrame()
 		}
 	}
-	v3 := ldU32(p, 8)
-	stU8(p, 540, uint8(a2))
+	v3 := uint32(AsObjectP(p).ObjClass)
+	AsObjectP(p).Poison540 = uint8(a2)
 	if v3&4 != 0 {
-		pl := (*nox_playerInfo)(ldPtr(ldPtr(p, 748), 276))
+		pl := (*nox_playerInfo)(unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player))
 		if a2 != 0 {
 			nox_xxx_netNeedTimestampStatus_4174F0(pl, 1024)
 		} else {
@@ -132,21 +134,21 @@ func nox_xxx_setSomePoisonData_4EEA90(a1, a2 C.int) {
 		}
 	} else if v3&2 != 0 {
 		var v6 unsafe.Pointer
-		if nox_common_gameFlags_check_40A5C0(2048) && ldU8(p, 12)&0x10 != 0 {
+		if nox_common_gameFlags_check_40A5C0(2048) && uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
 			if pi := nox_common_playerInfoFromNum_417090(31); pi != nil {
-				v6 = ldPtr(unsafe.Pointer(pi), 2056)
+				v6 = unsafe.Pointer(AsPlayerP(unsafe.Pointer(pi)).PlayerUnit)
 			}
-		} else if int8(ldU8(p, 12)) < 0 {
-			v6 = ldPtr(p, 508)
+		} else if int8(uint8(AsObjectP(p).ObjSubClass)) < 0 {
+			v6 = unsafe.Pointer(AsObjectP(p).ObjOwner)
 		}
 		if v6 != nil {
 			nox_xxx_netReportObjectPoison_4D7F40(C.int(uintptr(v6)), (*C.uint32_t)(p), C.char(bool2int(a2 != 0)))
 		}
 	}
 	if a2 != 0 {
-		stU16(p, 542, 1000)
+		AsObjectP(p).Field542 = 1000
 	} else {
-		stU16(p, 542, 0)
+		AsObjectP(p).Field542 = 0
 	}
 }
 
@@ -159,30 +161,30 @@ func nox_xxx_inventoryPutImpl_4F3070(a1p, item *nox_object_t, a3 C.int) {
 	// above its capacity (at 490). For a key (of the class 0x40), plays the sound 820.
 	a1 := unsafe.Pointer(a1p)
 	it := unsafe.Pointer(item)
-	if a1 == nil || it == nil || ldU8(a1, 16)&0x20 != 0 || ldU8(it, 16)&0x20 != 0 {
+	if a1 == nil || it == nil || uint8(AsObjectP(a1).ObjFlags)&0x20 != 0 || uint8(AsObjectP(it).ObjFlags)&0x20 != 0 {
 		return
 	}
-	stU32(it, 500, 0)
-	stU32(it, 496, ldU32(a1, 504))
-	if v4 := ldPtr(a1, 504); v4 != nil {
-		stU32(v4, 500, uint32(uintptr(it)))
+	AsObjectP(it).Field125 = nil
+	AsObjectP(it).InvNextItem = AsObjectP(u32Ptr(uint32(uintptr(unsafe.Pointer(AsObjectP(a1).InvFirstItem)))))
+	if v4 := unsafe.Pointer(AsObjectP(a1).InvFirstItem); v4 != nil {
+		AsObjectP(v4).Field125 = AsObjectP(u32Ptr(uint32(uintptr(it))))
 	}
-	stU32(a1, 504, uint32(uintptr(it)))
-	stU32(it, 492, uint32(uintptr(a1)))
+	AsObjectP(a1).InvFirstItem = AsObjectP(u32Ptr(uint32(uintptr(it))))
+	AsObjectP(it).InvHolder = AsObjectP(u32Ptr(uint32(uintptr(a1))))
 	nox_xxx_unitSetOwner_4EC290(a1p, item)
-	if ldU8(a1, 8)&4 != 0 {
-		v5 := ldPtr(ldPtr(a1, 748), 276)
+	if uint8(AsObjectP(a1).ObjClass)&4 != 0 {
+		v5 := unsafe.Pointer(asPlayerUpdate(AsObjectP(a1).UpdateData).Player)
 		if a3 != 0 {
-			nox_xxx_netReportPickup_4D8A60(C.int(ldU8(v5, 2064)), item)
+			nox_xxx_netReportPickup_4D8A60(C.int(AsPlayerP(v5).PlayerInd), item)
 		}
-		nox_xxx_protect_56FBF0(C.int(ldU32(v5, 4632)), item)
+		nox_xxx_protect_56FBF0(C.int(AsPlayerP(v5).Prot4632), item)
 		v3 := int32(0)
-		for i := ldPtr(a1, 504); i != nil; i = ldPtr(i, 496) {
-			v3 += int32(ldU8(i, 488))
+		for i := unsafe.Pointer(AsObjectP(a1).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
+			v3 += int32(AsObjectP(i).Weight)
 		}
-		stU32(v5, 3656, uint32(bool2int(v3 > int32(ldU16(a1, 490)))))
+		AsPlayerP(v5).Field3656 = uint32(bool2int(v3 > int32(AsObjectP(a1).CarryCapacity)))
 	}
-	if ldU8(it, 8)&0x40 != 0 {
+	if uint8(AsObjectP(it).ObjClass)&0x40 != 0 {
 		nox_xxx_aud_501960(820, a1p, 0, 0)
 	}
 }
@@ -193,14 +195,14 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
 	// ability (1 to 5), or of the flag 2 at 4 of its data at 692, of a random one of the allowed
 	// abilities (of the bytes of 1 at 145 to 150, of their indexes). It is none of the ability 0,
 	// of none allowed, or of no book made.
-	v1 := ldPtr(intPtr(a1), 692)
+	v1 := AsObjectP(intPtr(a1)).InitData
 	var v8 int
-	if ldU8(v1, 4)&2 == 0 {
+	if (*[5]uint8)(v1)[4]&2 == 0 {
 		v8 = nox_common_randomInt_415FA0(1, 5)
 	} else {
 		v2 := 0
 		for i := 0; i < 6; i++ {
-			if ldU8(v1, 145+i) == 1 {
+			if (*rewardMarkerInit)(v1).Abilities[i] == 1 {
 				v2++
 			}
 		}
@@ -210,7 +212,7 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
 		v5 := nox_common_randomInt_415FA0(0, v2-1)
 		v6, v7 := 0, 0
 		for {
-			if ldU8(v1, 145+v7) == 1 {
+			if (*rewardMarkerInit)(v1).Abilities[v7] == 1 {
 				if v6 == v5 {
 					break
 				}
@@ -227,7 +229,7 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
 	}
 	res := nox_xxx_newObjectByTypeID_4E3810(internCStr("AbilityBook"))
 	if res != nil {
-		stU8(ldPtr(unsafe.Pointer(res), 736), 0, uint8(v8))
+		*(*uint8)(AsObjectP(unsafe.Pointer(res)).UseData.Ptr) = uint8(v8)
 	}
 	return (*C.uint32_t)(unsafe.Pointer(res))
 }
@@ -243,18 +245,18 @@ func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *C.char, a3 *C.int, 
 		return nil
 	}
 	p := unsafe.Pointer(v6)
-	if fn := ldPtr(p, 688); fn != nil {
+	if fn := AsObjectP(p).Init; fn != nil {
 		ccall.CallVoidUPtr2(fn, uintptr(p), 0)
 	}
 	if a3 != nil {
 		nox_xxx_modifSetItemAttrs_4E4990(v6, a3)
 	}
 	nox_xxx_inventoryServPlace_4F36F0(a1p, v6, int(a4), int(a5))
-	v8 := ldU32(p, 8)
-	stU32(p, 16, ldU32(p, 16)&0xFFF7FFFF)
+	v8 := uint32(AsObjectP(p).ObjClass)
+	AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) & 0xFFF7FFFF)
 	if v8&0x3001000 != 0 {
-		u := ldPtr(p, 748)
-		stU32(u, 4, ldU32(u, 4)|1)
+		u := AsObjectP(p).UpdateData
+		(*[2]uint32)(u)[1] = (*[2]uint32)(u)[1] | 1
 	}
 	return v6
 }

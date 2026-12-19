@@ -19,7 +19,7 @@ func nox_script_BecomeEnemy_516810() C.int {
 	if obj == nil {
 		return 0
 	}
-	if unit := ldPtr(pl, 2056); unit != nil {
+	if unit := unsafe.Pointer(AsPlayerP(pl).PlayerUnit); unit != nil {
 		nox_xxx_monsterRemoveMonitors_4E7B60((*nox_object_t)(unit), obj)
 	}
 	return 0
@@ -31,7 +31,7 @@ func nox_script_StartupScreen_516600_A() {
 	// unit), deletes its items of the class 0x40, and sets the flag of the startup (at 2386832).
 	u := nox_xxx_getFirstPlayerUnit_4DA7C0()
 	for ; u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if ldU8(ldPtr(ldPtr(unsafe.Pointer(u), 748), 276), 2064) == 31 {
+		if AsPlayerP(unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Player)).PlayerInd == 31 {
 			break
 		}
 	}
@@ -39,7 +39,7 @@ func nox_script_StartupScreen_516600_A() {
 	a1 := C.int(uintptr(unsafe.Pointer(u)))
 	for it := nox_xxx_inventoryGetFirst_4E7980(a1); it != 0; {
 		next := nox_xxx_inventoryGetNext_4E7990(it)
-		if ldU8(intPtr(it), 8)&0x40 != 0 {
+		if uint8(AsObjectP(intPtr(it)).ObjClass)&0x40 != 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(it)))
 		}
 		it = next

@@ -15,7 +15,7 @@ func nox_server_getObjectFromNetCode_4ECCB0(a1 C.int) *nox_object_t {
 		return (*nox_object_t)(intPtr(r))
 	}
 	match := func(p unsafe.Pointer) bool {
-		return ldU8(p, 16)&0x20 == 0 && ldU32(p, 36) == uint32(a1)
+		return uint8(AsObjectP(p).ObjFlags)&0x20 == 0 && AsObjectP(p).NetCode == uint32(a1)
 	}
 	cached := func(p unsafe.Pointer) *nox_object_t {
 		nox_server_netCodeCache_addObj_4ECEA0(C.int(uintptr(p)))
@@ -25,7 +25,7 @@ func nox_server_getObjectFromNetCode_4ECCB0(a1 C.int) *nox_object_t {
 		if match(unsafe.Pointer(o)) {
 			return cached(unsafe.Pointer(o))
 		}
-		for it := ldPtr(unsafe.Pointer(o), 504); it != nil; it = ldPtr(it, 496) {
+		for it := unsafe.Pointer(AsObjectP(unsafe.Pointer(o)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 			if match(it) {
 				return cached(it)
 			}
@@ -37,7 +37,7 @@ func nox_server_getObjectFromNetCode_4ECCB0(a1 C.int) *nox_object_t {
 		}
 	}
 	for pl := nox_common_playerInfoGetFirst_416EA0(); pl != nil; pl = nox_common_playerInfoGetNext_416EE0(pl) {
-		if u := ldPtr(unsafe.Pointer(pl), 2056); u != nil && match(u) {
+		if u := unsafe.Pointer(AsPlayerP(unsafe.Pointer(pl)).PlayerUnit); u != nil && match(u) {
 			return (*nox_object_t)(u)
 		}
 	}

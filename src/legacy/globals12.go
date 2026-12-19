@@ -125,24 +125,24 @@ func sub_421430() unsafe.Pointer {
 	owned := memmap.Uint32(0x5D4594, 588076) != 0
 	for i := 0; i < 255; i++ {
 		p := memmap.PtrOff(0x5D4594, uintptr(552368+140*i))
-		if v := ldPtr(p, 0); v != nil {
+		if v := *(*unsafe.Pointer)(p); v != nil {
 			if owned {
 				C.free(v)
 			}
-			stU32(p, 0, 0)
+			*(*uint32)(p) = 0
 		}
-		res = ldPtr(p, 108)
+		res = (*[28]unsafe.Pointer)(p)[27]
 		if res != nil {
 			if owned {
 				C.free(res)
 			}
-			stU32(p, 108, 0)
+			AsObjectP(p).Field27 = 0
 		}
-		stU16(p, 128, 0)
-		stU32(p, 80, 0)
-		stU32(p, 116, 0xFFFFFFFF)
-		stU32(p, 124, 0xFFFFFFFF)
-		stU32(p, 84, 0)
+		(*[65]uint16)(p)[64] = 0
+		AsObjectP(p).VelVec.X = 0
+		AsObjectP(p).Field29 = 0xFFFFFFFF
+		(*[32]uint32)(p)[31] = 0xFFFFFFFF
+		AsObjectP(p).VelVec.Y = 0
 	}
 	C.nox_xxx_polygonNextIdx_587000_60352 = 1
 	return res

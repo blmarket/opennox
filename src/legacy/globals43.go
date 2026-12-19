@@ -44,7 +44,7 @@ func sub_50EEC0(a1 *C.nox_trade_item_t) C.int {
 	kind := uint32(255)
 	tbl := (*[1 << 16][2]uint32)(memmap.PtrOff(0x581450, 10308))
 	for i := 0; ; i++ {
-		if ldU32(item, 8)&fl != 0 && (tbl[i][0] == 0 || tbl[i][0]&ldU32(item, 12) != 0) {
+		if uint32(AsObjectP(item).ObjClass)&fl != 0 && (tbl[i][0] == 0 || tbl[i][0]&uint32(AsObjectP(item).ObjSubClass) != 0) {
 			break
 		}
 		fl = tbl[i][1]
@@ -64,7 +64,7 @@ func sub_511DC0() C.int {
 	if res == 0 {
 		return 0
 	}
-	*p = ldU32(intPtr(C.int(res)), 8)
+	*p = (*[3]uint32)(intPtr(C.int(res)))[2]
 	return C.int(res)
 }
 
@@ -74,11 +74,11 @@ func nox_xxx_scriptPrepareFoundUnit_511D70(obj *nox_object_t) C.int {
 	a1 := uint32(uintptr(unsafe.Pointer(obj)))
 	list := (*C.uint32_t)(memmap.PtrOff(0x5D4594, 2386820))
 	if v := sub_511DC0(); v != 0 {
-		stU32(intPtr(v), 0, a1)
+		*(*uint32)(intPtr(v)) = a1
 		return C.sub_511CB0(list, v)
 	}
 	last := C.int(memmap.Uint32(0x5D4594, 2386824))
-	stU32(intPtr(last), 0, a1)
+	*(*uint32)(intPtr(last)) = a1
 	C.sub_511CE0(list, last)
 	return C.sub_511CB0(list, last)
 }

@@ -1146,14 +1146,14 @@ func (s *NoxScriptVM) Nox_script_objCallbackName_508CB0(obj *Object, event int) 
 }
 
 type TriggerUpdateData struct {
-	Field0, Field4       uint32
-	Field8, Field9       byte
-	_                    [2]byte
-	First, Second, Third ScriptCallback
-	_                    [8]byte
-	Field44, Field48     uint32
-	Field52, Field53     byte
-	Colors               [6]byte
+	Field0, Field4           uint32
+	Field8, Field9           byte
+	_                        [2]byte
+	First, Second, Third     ScriptCallback
+	PressSound, ReleaseSound uint32
+	Field44, Field48         uint32
+	Field52, Field53         byte
+	Colors                   [6]byte
 }
 
 // ScriptHandler returns the storage used by an event in editor or runtime mode.

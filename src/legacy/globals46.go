@@ -17,13 +17,15 @@ func wrapScriptGo(fnc func() C.int) noxscript.Builtin {
 	}
 }
 
-// pushPlayerFlag pushes whether the unit of the player of the index 31 has a value at off of its
-// data.
-func pushPlayerFlag(off int) C.int {
+// pushPlayerFlag pushes whether the unit of the player of the index 31 is talking or trading.
+func pushPlayerFlag(talking bool) C.int {
 	pi := unsafe.Pointer(nox_common_playerInfoFromNum_417090(31))
 	v := 0
-	if pi != nil && ldU32(ldPtr(ldPtr(pi, 2056), 748), off) != 0 {
-		v = 1
+	if pi != nil {
+		ud := asPlayerUpdate(AsPlayerP(pi).PlayerUnit.UpdateData)
+		if talking && ud.DialogWith != nil || !talking && ud.Trade70 != nil {
+			v = 1
+		}
 	}
 	nox_script_push(v)
 	return 0
@@ -31,12 +33,12 @@ func pushPlayerFlag(off int) C.int {
 
 //export nox_script_IsTalking_5166A0
 func nox_script_IsTalking_5166A0() C.int {
-	return pushPlayerFlag(284)
+	return pushPlayerFlag(true)
 }
 
 //export nox_script_PlayerIsTrading_5166E0
 func nox_script_PlayerIsTrading_5166E0() C.int {
-	return pushPlayerFlag(280)
+	return pushPlayerFlag(false)
 }
 
 //export nox_script_MakeFriendly_516720
@@ -49,8 +51,8 @@ func nox_script_MakeFriendly_516720() C.int {
 		return 0
 	}
 	p := unsafe.Pointer(obj)
-	stU32(p, 12, ldU32(p, 12)|0x100)
-	if u := ldPtr(pi, 2056); u != nil {
+	(*[4]uint32)(p)[3] = (*[4]uint32)(p)[3] | 0x100
+	if u := unsafe.Pointer(AsPlayerP(pi).PlayerUnit); u != nil {
 		nox_xxx_unitSetOwner_4EC290((*nox_object_t)(u), obj)
 	}
 	return 0
@@ -64,7 +66,7 @@ func nox_script_MakeEnemy_516760() C.int {
 		return 0
 	}
 	p := unsafe.Pointer(obj)
-	stU32(p, 12, ldU32(p, 12)&^0x100)
+	(*[4]uint32)(p)[3] = (*[4]uint32)(p)[3] &^ 0x100
 	nox_xxx_unitClearOwner_4EC300(obj)
 	return 0
 }

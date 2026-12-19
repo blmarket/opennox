@@ -28,10 +28,10 @@ func sub_4560D0(a1, a2 C.int) C.int {
 	// flag 0x20 (at 4), the image of the selected ones (at 1045648, of any) around it.
 	win := intPtr(a1)
 	x, y := winPos(win)
-	if img := ldPtr(intPtr(a2), 24); img != nil {
+	if img := (*[7]unsafe.Pointer)(intPtr(a2))[6]; img != nil {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
 	}
-	if ldU8(win, 4)&0x20 != 0 && memmap.Uint32(0x5D4594, 1045648) != 0 {
+	if uint8(AsWindowP(win).Flags)&0x20 != 0 && memmap.Uint32(0x5D4594, 1045648) != 0 {
 		img := *memmap.PtrPtr(0x5D4594, 1045648)
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x-4), int(y-4))
 	}
@@ -41,7 +41,7 @@ func sub_4560D0(a1, a2 C.int) C.int {
 //export sub_479CB0
 func sub_479CB0(a1, a2 C.int) C.int {
 	// The image of the draw data a2 (at 24) at the offset of the screen from its default size.
-	img := (*nox_video_bag_image_t)(ldPtr(intPtr(a2), 24))
+	img := (*nox_video_bag_image_t)((*[7]unsafe.Pointer)(intPtr(a2))[6])
 	nox_client_drawImageAt_47D2C0(img, int(C.nox_win_width-C.NOX_DEFAULT_WIDTH), int(C.nox_win_height-C.NOX_DEFAULT_HEIGHT))
 	return 1
 }
@@ -51,9 +51,9 @@ func sub_4A49D0(a1, a2 C.int) C.int {
 	// Of a window a1 of an id (at 0) other than the one at 1307740, a rectangle at its position, of
 	// its ends (at 24) less its offsets (at 16).
 	win := intPtr(a1)
-	if memmap.Uint32(0x5D4594, 1307740) != ldU32(win, 0) {
+	if memmap.Uint32(0x5D4594, 1307740) != *(*uint32)(win) {
 		x, y := winPos(win)
-		w, h := int32(ldU32(win, 24)-ldU32(win, 16)), int32(ldU32(win, 28)-ldU32(win, 20))
+		w, h := int32(uint32(AsWindowP(win).EndPos.X)-uint32(AsWindowP(win).Off.X)), int32(uint32(AsWindowP(win).EndPos.Y)-uint32(AsWindowP(win).Off.Y))
 		nox_client_drawRectFilledAlpha_49CF10(int(x), int(y), int(w), int(h))
 	}
 	return 1
@@ -63,8 +63,8 @@ func sub_4A49D0(a1, a2 C.int) C.int {
 // point of the image (at 96).
 func drawWinImage(p unsafe.Pointer) {
 	x, y := winPos(p)
-	img := (*nox_video_bag_image_t)(ldPtr(p, 60))
-	nox_client_drawImageAt_47D2C0(img, int(x+int32(ldU32(p, 96))), int(y+int32(ldU32(p, 100))))
+	img := (*nox_video_bag_image_t)((*[16]unsafe.Pointer)(p)[15])
+	nox_client_drawImageAt_47D2C0(img, int(x+int32((*[26]uint32)(p)[24])), int(y+int32((*[26]uint32)(p)[25])))
 }
 
 //export sub_4AB420
@@ -84,6 +84,6 @@ func sub_4ADEF0(a1 *C.uint32_t, a2 C.int) C.int {
 	// A rectangle at the position of the window a1, of its size (at 8).
 	p := unsafe.Pointer(a1)
 	x, y := winPos(p)
-	nox_client_drawRectFilledAlpha_49CF10(int(x), int(y), int(int32(ldU32(p, 8))), int(int32(ldU32(p, 12))))
+	nox_client_drawRectFilledAlpha_49CF10(int(x), int(y), int(int32((*[4]uint32)(p)[2])), int(int32((*[4]uint32)(p)[3])))
 	return 1
 }

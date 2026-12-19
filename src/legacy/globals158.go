@@ -16,7 +16,7 @@ func nox_xxx_guiBottleSlotProc_471B90(a1, a2 C.int) C.int {
 	// bottle of the slot (of 536 bytes at 1090308), if any.
 	switch a2 {
 	case 5:
-		if v := memmap.Uint32(0x5D4594, 1090308+536*uintptr(ldU32(intPtr(a1), 32))); v != 0 {
+		if v := memmap.Uint32(0x5D4594, 1090308+536*uintptr((*[9]uint32)(intPtr(a1))[8])); v != 0 {
 			nox_xxx_cliUseCurePoison_4674E0(C.int(v))
 		}
 		return 1
@@ -50,11 +50,11 @@ func sub_46AB20(a1 *C.uint, a2, a3 C.int) C.int {
 		return -2
 	}
 	p := unsafe.Pointer(a1)
-	stU32(p, 24, uint32(a2)+ldU32(p, 16))
-	v4 := uint32(a3) + ldU32(p, 20)
-	stU32(p, 8, uint32(a2))
-	stU32(p, 12, uint32(a3))
-	stU32(p, 28, v4)
+	(*[8]uint32)(p)[6] = uint32(a2) + (*[8]uint32)(p)[4]
+	v4 := uint32(a3) + (*[8]uint32)(p)[5]
+	(*[8]uint32)(p)[2] = uint32(a2)
+	(*[8]uint32)(p)[3] = uint32(a3)
+	(*[8]uint32)(p)[7] = v4
 	callField94((*nox_window)(p), 16388, int(a2), int(a3))
 	return 0
 }

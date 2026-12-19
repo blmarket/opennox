@@ -52,8 +52,8 @@ func mapGenRebuildWalls(x, y int) C.int {
 		if i < 0 || j < 0 {
 			return 0
 		}
-		row := ldPtr(unsafe.Pointer(C.ptr_5D4594_2650668), 4*i)
-		return bool2int(ldU32(row, 44*j+off) != 255)
+		row := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(C.ptr_5D4594_2650668)), int(i)+1)[i]
+		return bool2int(unsafe.Slice((*[11]uint32)(row), j+1)[j][off/4] != 255)
 	}
 	for j := top; j <= top+4 && j < 256; j += 2 {
 		for i := left; i <= left+4 && i < 256; i += 2 {

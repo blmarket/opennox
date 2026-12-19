@@ -28,18 +28,18 @@ func sub_4E8110(a1 C.int) *C.char {
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; o = nox_server_getNextObject_4DA7A0(o) {
 		p := unsafe.Pointer(o)
-		stU32(p, 144, ldU32(p, 144)&^v1)
-		stU32(p, 140, ldU32(p, 140)&^v1)
-		if ldU8(p, 8)&6 == 0 {
+		(*[37]uint32)(p)[36] = (*[37]uint32)(p)[36] &^ v1
+		(*[37]uint32)(p)[35] = (*[37]uint32)(p)[35] &^ v1
+		if (*[9]uint8)(p)[8]&6 == 0 {
 			continue
 		}
-		unit := ldPtr(pl, 2056)
+		unit := unsafe.Pointer(AsPlayerP(pl).PlayerUnit)
 		if unit == nil {
 			continue
 		}
 		if nox_xxx_unitIsHostileMimic_4E7F90((*nox_object_t)(unit), o) == 1 {
-			stU32(p, 144, ldU32(p, 144)|v1)
-			stU32(p, 140, ldU32(p, 140)|v1)
+			(*[37]uint32)(p)[36] = (*[37]uint32)(p)[36] | v1
+			(*[37]uint32)(p)[35] = (*[37]uint32)(p)[35] | v1
 		}
 	}
 	return nil
@@ -52,11 +52,11 @@ func sub_4F28C0(a1 C.int) C.int {
 	// flags of the item in the flags of the modifier (at 28 for weapons, of the class 0x1000000,
 	// else at 32), and not in the flags of the entry (at 20 for weapons, else at 16).
 	p := intPtr(a1)
-	v1 := ldPtr(ldPtr(p, 692), 4)
+	v1 := (*[2]unsafe.Pointer)(AsObjectP(p).InitData)[1]
 	if v1 == nil {
 		return 1
 	}
-	weapon := ldU32(p, 8)&0x1000000 != 0
+	weapon := uint32(AsObjectP(p).ObjClass)&0x1000000 != 0
 	var v2 uint32
 	if weapon {
 		v2 = uint32(nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p)))
@@ -75,10 +75,10 @@ func sub_4F28C0(a1 C.int) C.int {
 	}
 	e := memmap.PtrOff(0x587000, 210992+24*v3)
 	if weapon {
-		if v2&ldU32(v1, 28) == 0 || v2&ldU32(e, 20) != 0 {
+		if v2&(*[9]uint32)(v1)[7] == 0 || v2&(*[6]uint32)(e)[5] != 0 {
 			return 0
 		}
-	} else if v2&ldU32(v1, 32) == 0 || v2&ldU32(e, 16) != 0 {
+	} else if v2&(*[9]uint32)(v1)[8] == 0 || v2&(*[6]uint32)(e)[4] != 0 {
 		return 0
 	}
 	return 1

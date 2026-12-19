@@ -51,19 +51,19 @@ func sub_4F2B60(a1 C.int) C.int {
 		v1 := nox_xxx_modifGetIdByName_413290(internCStr("Replenishment1"))
 		*memmap.PtrUint32(0x5D4594, 1568324) = uint32(uintptr(nox_xxx_modifGetDescById_413330(v1)))
 	}
-	if ldU32(p, 8)&0x1000000 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p))&0x10000 != 0 {
-		v2 := ldPtr(p, 692)
-		if ldU32(v2, 0) != 0 || ldU32(v2, 4) != 0 || ldU32(v2, 8) != memmap.Uint32(0x5D4594, 1568324) || ldU32(v2, 12) != 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x1000000 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p))&0x10000 != 0 {
+		v2 := AsObjectP(p).InitData
+		if *(*uint32)(v2) != 0 || (*[4]uint32)(v2)[1] != 0 || (*[4]uint32)(v2)[2] != memmap.Uint32(0x5D4594, 1568324) || (*[4]uint32)(v2)[3] != 0 {
 			return 0
 		}
 	}
-	if ldU32(p, 8)&0x2000000 != 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x2000000 != 0 {
 		v4 := int16(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(p)))
-		v5 := ldPtr(p, 692)
+		v5 := AsObjectP(p).InitData
 		if v4&0x405 != 0 {
 			for i := 0; i < 4; i++ {
-				m := ldPtr(v5, 4*i)
-				if m != nil && C.nox_strnicmp((*C.char)(ldPtr(m, 0)), internCStr("UserColo"), 8) != 0 {
+				m := (*[4]unsafe.Pointer)(v5)[i]
+				if m != nil && C.nox_strnicmp((*C.char)(*(*unsafe.Pointer)(m)), internCStr("UserColo"), 8) != 0 {
 					return 0
 				}
 			}
@@ -94,17 +94,17 @@ func sub_4F2590(a1 C.int) C.int {
 		}
 	}
 	p := intPtr(a1)
-	v1 := ldU32(p, 8)
+	v1 := (*[4]uint32)(p)[2]
 	if v1&0x40 != 0 {
 		return 0
 	}
 	if v1&0x10 != 0 {
-		return C.int(bool2int(ldU32(p, 12)&0x1FF78 != 0))
+		return C.int(bool2int((*[4]uint32)(p)[3]&0x1FF78 != 0))
 	}
 	if v1&0x100 != 0 {
 		return sub_4F2700(a1)
 	}
-	v3 := uint32(ldU16(p, 4))
+	v3 := uint32((*[3]uint16)(p)[2])
 	if v3 == memmap.Uint32(0x5D4594, 1568328) || v3 == memmap.Uint32(0x5D4594, 1568332) ||
 		v3 == memmap.Uint32(0x5D4594, 1568336) {
 		return 1

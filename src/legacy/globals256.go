@@ -52,13 +52,13 @@ func sub_4624D0(a1 C.int) C.int {
 	if v3 == nil {
 		return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 	}
-	cell := ldPtr(v3, 0)
-	stU32(cell, 132, 0)
+	cell := *(*unsafe.Pointer)(v3)
+	(*[35]uint32)(cell)[33] = 0
 	if C.dword_5d4594_1062492 != C.uint32_t(v2) {
-		if nox_xxx_ammoCheck_415880(int(ldU32(p, 108)))&0xC != 0 && C.dword_5d4594_1062480 != 0 {
+		if nox_xxx_ammoCheck_415880(int(AsDrawableP(p).TypeIDVal))&0xC != 0 && C.dword_5d4594_1062480 != 0 {
 			alt := intPtr(C.int(C.dword_5d4594_1062480))
-			if nox_xxx_ammoCheck_415880(int(ldU32(ldPtr(alt, 0), 108))) == 2 {
-				stU32(alt, 136, 0)
+			if nox_xxx_ammoCheck_415880(int((*[28]uint32)(*(*unsafe.Pointer)(alt))[27])) == 2 {
+				(*[35]uint32)(alt)[34] = 0
 				nox_xxx_clientSetAltWeapon_461550(0)
 			}
 		}
@@ -67,13 +67,13 @@ func sub_4624D0(a1 C.int) C.int {
 	C.dword_5d4594_1062492 = 0
 	if C.dword_5d4594_1062480 != 0 {
 		alt := intPtr(C.int(C.dword_5d4594_1062480))
-		C.dword_5d4594_1062496 = C.uint32_t(ldU32(p, 128))
-		w := ldPtr(alt, 0)
-		stU32(w, 128, ldU32(alt, 4))
+		C.dword_5d4594_1062496 = C.uint32_t(AsDrawableP(p).NetCode32)
+		w := *(*unsafe.Pointer)(alt)
+		(*[33]uint32)(w)[32] = (*[2]uint32)(alt)[1]
 		nox_xxx_clientEquip_4623B0(C.int(uintptr(w)))
 	} else {
 		nox_xxx_clientSetAltWeapon_461550(C.int(uintptr(cell)))
-		stU32(cell, 136, 1)
+		(*[35]uint32)(cell)[34] = 1
 	}
 	return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 }
@@ -81,9 +81,9 @@ func sub_4624D0(a1 C.int) C.int {
 //export sub_4505E0
 func sub_4505E0() C.int {
 	// Destruction of the window of the briefing and deletion of its sprites.
-	if p, _ := ctestvar_dword_5d4594_831236(); ldU32(p, 0) != 0 {
-		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(intPtr(C.int(ldU32(p, 0)))))
-		stU32(p, 0, 0)
+	if p, _ := ctestvar_dword_5d4594_831236(); *(*uint32)(p) != 0 {
+		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(intPtr(C.int(*(*uint32)(p)))))
+		*(*uint32)(p) = 0
 		C.nox_wnd_briefing_831232 = 0
 	}
 	C.dword_5d4594_831260 = 0
@@ -124,12 +124,12 @@ func sub_466C40(a1 C.int) C.int {
 	} {
 		buf = [332]byte{}
 		p := unsafe.Pointer(&buf[0])
-		stU32(p, 8, 1)
-		stU32(p, 16, uint32(a1))
-		stU32(p, 24, b.img)
-		stU32(p, 56, b.lit)
-		stU32(p, 60, uint32(-b.x))
-		stU32(p, 64, uint32(-b.y))
+		(*[3]uint32)(p)[2] = 1
+		(*[5]uint32)(p)[4] = uint32(a1)
+		(*[7]uint32)(p)[6] = b.img
+		(*[17]uint32)(p)[14] = b.lit
+		(*[17]uint32)(p)[15] = uint32(-b.x)
+		(*[17]uint32)(p)[16] = uint32(-b.y)
 		w := nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(intPtr(a1)), 1161, b.x, b.y, b.w, b.h, (*C.nox_window_data)(p))
 		*b.dst = uint32(uintptr(unsafe.Pointer(w)))
 		if w == nil {

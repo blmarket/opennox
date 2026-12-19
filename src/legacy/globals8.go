@@ -39,7 +39,7 @@ import (
 func nox_xxx_gameSetServername_40A440(a1 *C.char) *C.char {
 	name := memmap.PtrOff(0x5D4594, 1324)
 	if a1 == nil {
-		stU8(name, 0, 0)
+		*(*uint8)(name) = 0
 		C.nox_server_gameSettingsUpdated = 1
 		return nil
 	}
@@ -140,7 +140,7 @@ func nox_xxx_buttonSetImgMB_461320(a1 C.int, a2 *C.uint32_t) {
 		return
 	}
 	s := unsafe.Slice((*C.uint)(unsafe.Pointer(a2)), 2)
-	nox_client_wndGetPosition_46AA60((*C.nox_window)(ldPtr(C.nox_xxx_aClosewoodengat_587000_133480, 4*int(a1)+212)), &s[0], &s[1])
+	nox_client_wndGetPosition_46AA60((*C.nox_window)(u32Ptr((*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Buttons[a1])), &s[0], &s[1])
 }
 
 //export sub_4612A0
@@ -162,11 +162,11 @@ func sub_4612A0() C.int {
 //export nox_xxx_buttonHaveSpellInBarMB_4612D0
 func nox_xxx_buttonHaveSpellInBarMB_4612D0(a1 C.int) C.int {
 	b := C.nox_xxx_aClosewoodengat_587000_133480
-	cur := int(ldU8(b, 200))
+	cur := int((*quickBar)(b).Selected)
 	v1 := cur
 	for {
 		for v2 := 0; v2 < 5; v2++ {
-			if C.int(ldU32(b, 40*v1+8*v2)) == a1 {
+			if C.int((*quickBar)(b).Rows[v1][v2].Spell) == a1 {
 				return 1
 			}
 		}
@@ -187,8 +187,8 @@ func sub_461400() C.int {
 	for i := 0; i < 40; i += 8 {
 		res = i
 		for v2 := 5; v2 > 0; v2-- {
-			stU32(b, res, memmap.Uint32(0x5D4594, uintptr(1047564+res)))
-			stU8(b, res+4, memmap.Uint8(0x5D4594, uintptr(1047568+res)))
+			(*quickBar)(b).Rows[res/40][res%40/8].Spell = memmap.Uint32(0x5D4594, uintptr(1047564+res))
+			(*quickBar)(b).Rows[res/40][res%40/8].Direction = memmap.Uint8(0x5D4594, uintptr(1047568+res))
 			res += 40
 		}
 	}
@@ -264,9 +264,9 @@ func nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 		for k := 0; k < n; k++ {
 			row := unsafe.Slice(rows[k], n)
 			p := unsafe.Pointer(&row[j])
-			stU8(p, 0, 0)
-			stU32(p, 4, 255)
-			stU32(p, 24, 255)
+			*(*uint8)(p) = 0
+			(*[7]uint32)(p)[1] = 255
+			(*[7]uint32)(p)[6] = 255
 			nox_xxx_tileFreeTile_422200(C.int(uintptr(p) + 4))
 			nox_xxx_tileFreeTile_422200(C.int(uintptr(p) + 24))
 		}
@@ -300,15 +300,15 @@ func nox_server_netCodeCache_lookupObj_4ECD90(a1 C.int) C.int {
 	if v == nil {
 		return 0
 	}
-	for C.int(ldU32(ldPtr(v, 0), 36)) != a1 {
-		v = ldPtr(v, 8)
+	for C.int(AsObjectP(*(*unsafe.Pointer)(v)).NetCode) != a1 {
+		v = (*[3]unsafe.Pointer)(v)[2]
 		if v == nil {
 			return 0
 		}
 	}
 	sub_4ECE10(netCodeCacheList(true), C.int(uintptr(v)))
 	sub_4ECDE0(netCodeCacheList(true), C.int(uintptr(v)))
-	return C.int(ldU32(v, 0))
+	return C.int(*(*uint32)(v))
 }
 
 //export nox_server_netCodeCache_initArray_4ECE50
@@ -330,11 +330,11 @@ func nox_server_netCodeCache_initArray_4ECE50() C.int {
 func nox_server_netCodeCache_addObj_4ECEA0(a1 C.int) C.int {
 	// Adds the object first in the used list, in a free entry or in the last used one.
 	if v := nox_server_netCodeCache_nextUnused_4ECEF0(); v != 0 {
-		stU32(intPtr(v), 0, uint32(a1))
+		*(*uint32)(intPtr(v)) = uint32(a1)
 		return sub_4ECDE0(netCodeCacheList(true), v)
 	}
 	last := C.int(netCodeCache.lastUsedObject)
-	stU32(intPtr(last), 0, uint32(a1))
+	*(*uint32)(intPtr(last)) = uint32(a1)
 	sub_4ECE10(netCodeCacheList(true), last)
 	return sub_4ECDE0(netCodeCacheList(true), last)
 }
@@ -349,8 +349,8 @@ func sub_4ECFA0(a1 *C.nox_object_t) C.int {
 	if v == nil {
 		return 0
 	}
-	for ldPtr(v, 0) != unsafe.Pointer(a1) {
-		v = ldPtr(v, 8)
+	for *(*unsafe.Pointer)(v) != unsafe.Pointer(a1) {
+		v = (*[3]unsafe.Pointer)(v)[2]
 		if v == nil {
 			return C.int(uintptr(unsafe.Pointer(a1)))
 		}
@@ -367,7 +367,7 @@ func sub_4ECFE0() C.int {
 	}
 	var res C.int
 	for v := intPtr(C.int(netCodeCache.firstUsedObject)); v != nil; {
-		next := ldPtr(v, 8)
+		next := (*[3]unsafe.Pointer)(v)[2]
 		sub_4ECE10(netCodeCacheList(true), C.int(uintptr(v)))
 		res = sub_4ECDE0(netCodeCacheList(false), C.int(uintptr(v)))
 		v = next

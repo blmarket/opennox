@@ -20,25 +20,25 @@ func nox_xxx_attribContinualReplen_4E02C0(a1 C.int, a2 *C.uint32_t) {
 	if a2 == nil {
 		return
 	}
-	if gameFrame()%ldU32(intPtr(a1), 108) != 0 {
+	if gameFrame()%(*[28]uint32)(intPtr(a1))[27] != 0 {
 		return
 	}
 	p := unsafe.Pointer(a2)
-	if ldU32(p, 8)&0x1000 == 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x1000 == 0 {
 		return
 	}
-	d := ldPtr(p, 736)
-	cur, max := ldU8(d, 108), ldU8(d, 109)
-	stU8(d, 108, cur+1)
+	d := AsObjectP(p).UseData.Ptr
+	cur, max := (*mapWeaponUse)(d).Current, (*mapWeaponUse)(d).Limit
+	(*mapWeaponUse)(d).Current = cur + 1
 	if cur+1 > max {
-		stU8(d, 108, max)
+		(*mapWeaponUse)(d).Current = max
 	}
-	v := ldU8(d, 108)
+	v := (*mapWeaponUse)(d).Current
 	if cur == v {
 		return
 	}
-	if h := ldPtr(p, 492); h != nil && ldU8(h, 8)&4 != 0 {
-		ind := ldU8(ldPtr(ldPtr(h, 748), 276), 2064)
+	if h := unsafe.Pointer(AsObjectP(p).InvHolder); h != nil && uint8(AsObjectP(h).ObjClass)&4 != 0 {
+		ind := asPlayerUpdate(AsObjectP(h).UpdateData).Player.PlayerInd
 		nox_xxx_netReportCharges_4D82B0(C.int(ind), (*nox_object_t)(p), C.char(v), C.char(max))
 	}
 }
@@ -50,25 +50,28 @@ func sub_510320(a1 C.int, a2 *C.nox_trade_session_t) {
 	if a1 == 0 || a2 == nil {
 		return
 	}
-	pl := ldPtr(unsafe.Pointer(a2), 8)
-	if ldU8(pl, 8)&4 != 0 {
-		pl = ldPtr(unsafe.Pointer(a2), 12)
+	pl := (*[4]unsafe.Pointer)(unsafe.Pointer(a2))[2]
+	if uint8(AsObjectP(pl).ObjClass)&4 != 0 {
+		pl = (*[4]unsafe.Pointer)(unsafe.Pointer(a2))[3]
 	}
-	shop := ldPtr(pl, 692)
+	shop := AsObjectP(pl).InitData
 	i := int(nox_xxx_getSomeShopData_5103A0(a2, a1))
 	if i == -1 {
-		return
-	}
-	c := ldU8(shop, 28*i+8) - 1
-	stU8(shop, 28*i+8, c)
-	if c != 0 {
 		return
 	}
 	sk := (*struct {
 		Count uint8
 		_     [3]byte
-		Items [256][28]byte
+		Items [256]struct {
+			_     uint32
+			Count byte
+			_     [23]byte
+		}
 	})(shop)
+	sk.Items[i].Count--
+	if sk.Items[i].Count != 0 {
+		return
+	}
 	n := int(sk.Count)
 	copy(sk.Items[i:n-1], sk.Items[i+1:n])
 	sk.Count--
