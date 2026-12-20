@@ -97,18 +97,26 @@ func nox_xxx_mapGenEdge_543EB0(a1, a2 C.int) C.int {
 	return a2 + 2*(v2+v3) - 12
 }
 
+type subtileNode struct {
+	Tile    uint32
+	Var     uint32
+	Edge    uint32
+	EdgeVar uint32
+	Next    *subtileNode
+}
+
 //export sub_543E60
 func sub_543E60(a1, a2 C.int) C.int {
 	// Sets the variation of the subtile a1 to one of the edge in the direction a2 (of the table at
 	// 0x587000+282736), unless there is none.
-	p := intPtr(a1)
-	i := a2 + 12*sub_411490(C.int((*[4]uint32)(p)[2]), C.int((*[4]uint32)(p)[3]))
+	p := (*subtileNode)(intPtr(a1))
+	i := a2 + 12*sub_411490(C.int(p.Edge), C.int(p.EdgeVar))
 	e := memmap.Uint32(0x587000, uintptr(282736+4*int(i)))
 	if e == 255 {
 		return 0
 	}
-	if v := nox_xxx_mapGenEdge_543EB0(C.int((*[4]uint32)(p)[2]), C.int(e)); uint32(v) != (*[4]uint32)(p)[3] {
-		(*[4]uint32)(p)[3] = uint32(v)
+	if v := nox_xxx_mapGenEdge_543EB0(C.int(p.Edge), C.int(e)); uint32(v) != p.EdgeVar {
+		p.EdgeVar = uint32(v)
 	}
 	return 1
 }
@@ -118,70 +126,66 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 	// Updates the subtiles (by 16) of the tile a1 with the subtile (a2, a3, a4, a5): removes the
 	// last one for none (255), else adds it, or with a6 sets the variations of the ones of the same
 	// edge and merges them.
-	a := unsafe.Pointer(a1)
-	newSubtile := func(v C.int) uint32 {
-		return uint32(uintptr(unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a2, a3, a4, v))))
+	a := (*subtileNode)(unsafe.Pointer(a1))
+	newSubtile := func(v C.int) *subtileNode {
+		return (*subtileNode)(unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a2, a3, a4, v)))
 	}
 	if a2 == 255 || a4 == 255 {
-		prev, last := a, (*[5]unsafe.Pointer)(a)[4]
+		prev, last := a, a.Next
 		if last != nil {
-			for i := (*[5]unsafe.Pointer)(last)[4]; i != nil; i = (*[5]unsafe.Pointer)(i)[4] {
+			for i := last.Next; i != nil; i = i.Next {
 				prev, last = last, i
 			}
-			nox_xxx_tileFreeTileOne_4221E0(last)
-			(*[5]uint32)(prev)[4] = 0
+			nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(last))
+			prev.Next = nil
 		}
 		return 1
 	}
-	if *(*uint32)(a) == 255 {
+	if a.Tile == 255 {
 		return 1
 	}
-	same := func(p unsafe.Pointer) bool {
-		return C.int(*(*uint32)(p)) == a2 && C.int((*[5]uint32)(p)[1]) == a3 && C.int((*[5]uint32)(p)[2]) == a4
+	same := func(p *subtileNode) bool {
+		return C.int(p.Tile) == a2 && C.int(p.Var) == a3 && C.int(p.Edge) == a4
 	}
 	if a6 == 0 {
 		p := a
-		for (*[5]uint32)(p)[4] != 0 {
-			p = (*[5]unsafe.Pointer)(p)[4]
-			if same(p) && C.int((*[5]uint32)(p)[3]) == a5 {
+		for p.Next != nil {
+			p = p.Next
+			if same(p) && C.int(p.EdgeVar) == a5 {
 				return 0
 			}
 		}
-		(*[5]uint32)(p)[4] = newSubtile(a5)
+		p.Next = newSubtile(a5)
 		return 1
 	}
-	if (*[5]uint32)(a)[4] == 0 {
-		(*[5]uint32)(a)[4] = newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5))
+	if a.Next == nil {
+		a.Next = newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5))
 		return 1
 	}
 	found := false
 	p := a
 	for {
-		p = (*[5]unsafe.Pointer)(p)[4]
-		if same(p) && sub_543E60(C.int(uintptr(p)), a5) != 0 {
+		p = p.Next
+		if same(p) && sub_543E60(C.int(uintptr(unsafe.Pointer(p))), a5) != 0 {
 			found = true
 		}
-		if (*[5]uint32)(p)[4] == 0 {
+		if p.Next == nil {
 			break
 		}
 	}
 	if !found {
-		(*[5]uint32)(p)[4] = newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5))
+		p.Next = newSubtile(nox_xxx_mapGenEdge_543EB0(a4, a5))
 		return 1
 	}
 	// Removes the subtiles after a matching one that take its variation, while there are some.
-	type subtileNode struct {
-		_    [16]byte
-		Next *subtileNode
-	}
-	for (*[5]uint32)(a)[4] != 0 {
+	for a.Next != nil {
 		removed := false
 		for t := a; ; {
-			t = (*[5]unsafe.Pointer)(t)[4]
+			t = t.Next
 			if same(t) {
-				for j := (*subtileNode)(t); j.Next != nil; {
+				for j := t; j.Next != nil; {
 					s := j.Next
-					if same(unsafe.Pointer(s)) && sub_543E60(C.int(uintptr(t)), sub_411490(C.int((*[4]uint32)(unsafe.Pointer(s))[2]), C.int((*[4]uint32)(unsafe.Pointer(s))[3]))) != 0 {
+					if same(s) && sub_543E60(C.int(uintptr(unsafe.Pointer(t))), sub_411490(C.int(s.Edge), C.int(s.EdgeVar))) != 0 {
 						removed = true
 						j.Next = s.Next
 						nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(s))
@@ -190,7 +194,7 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 					}
 				}
 			}
-			if (*[5]uint32)(t)[4] == 0 {
+			if t.Next == nil {
 				break
 			}
 		}
@@ -247,37 +251,37 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 			vari = x + y*w
 		}
 	}
-	var off int
-	var flag uint8
+	var imgPtr, varPtr *C.int
+	var flag C.uint8_t
+	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
+	cell := &unsafe.Slice(rows[a1], int(a2)+1)[a2]
 	switch a4 {
 	case 2:
-		off, flag = 24, 2
+		imgPtr, varPtr, flag = &cell.field_6, &cell.field_7, 2
 	case 1:
-		off, flag = 4, 1
+		imgPtr, varPtr, flag = &cell.field_1, &cell.field_2, 1
 	default:
 		return 0
 	}
-	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
-	cell := unsafe.Pointer(&unsafe.Slice(rows[a1], int(a2)+1)[a2])
 	if C.dword_5d4594_3835352 == 1 {
 		v1, v2 := C.int(255), C.int(0)
 		if t != nil {
 			v1, v2 = C.int(t.Field24), C.int(t.Field28)
 		}
-		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Pointer(&(*[44]byte)(cell)[off])), img, vari, v1, v2, a5)
+		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Pointer(imgPtr)), img, vari, v1, v2, a5)
 	}
-	if C.int((*[11]uint32)(cell)[(off)/4]) == img && C.int((*[11]uint32)(cell)[(off+4)/4]) == vari {
+	if *imgPtr == img && *varPtr == vari {
 		return 0
 	}
-	(*[11]uint32)(cell)[(off)/4] = uint32(img)
-	(*[11]uint32)(cell)[(off+4)/4] = uint32(vari)
+	*imgPtr = img
+	*varPtr = vari
 	if img == 255 {
-		nox_xxx_tileFreeTile_422200(C.int(uintptr(cell)) + C.int(off))
+		nox_xxx_tileFreeTile_422200(C.int(uintptr(unsafe.Pointer(imgPtr))))
 	}
 	if t != nil {
-		*(*uint8)(cell) = *(*uint8)(cell) | flag
+		cell.field_0 |= flag
 	} else {
-		*(*uint8)(cell) = *(*uint8)(cell) &^ flag
+		cell.field_0 &^= flag
 	}
 	return 1
 }
@@ -293,13 +297,13 @@ func sub_543BC0(a1, a2, a3, a4, a5, a6 C.int) {
 		return
 	}
 	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
-	cell := unsafe.Pointer(&unsafe.Slice(rows[a1], int(a2)+1)[a2])
-	if a3&2 != 0 && a4 == C.int((*[7]uint32)(cell)[6]) {
+	cell := &unsafe.Slice(rows[a1], int(a2)+1)[a2]
+	if a3&2 != 0 && a4 == cell.field_6 {
 		return
 	}
-	if a3&1 == 0 || a4 != C.int((*[7]uint32)(cell)[1]) {
+	if a3&1 == 0 || a4 != cell.field_1 {
 		if a5 != 0 {
-			(*[8]uint32)(intPtr(a5))[7] = uint32(a6)
+			(*tilePlacement)(intPtr(a5)).Field28 = uint32(a6)
 			sub_51DA70(a1, a2, a5, a3, 1)
 		}
 	}

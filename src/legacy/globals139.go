@@ -46,11 +46,11 @@ func sub_461970(a1, a2 C.int) *C.int {
 	for row := 0; row < C.NOX_INVENTORY_ROW_COUNT-1; row++ {
 		for col := 0; col < 4; col++ {
 			p := invCell(row + C.NOX_INVENTORY_ROW_COUNT*col)
-			cnt := (*[141]uint8)(p)[140]
-			if cnt != 0 && C.int((*[28]uint32)(*(*unsafe.Pointer)(p))[27]) == a2 && cnt < 0x20 {
-				inventoryCellIDs((*nativeInventoryCell)(p))[cnt] = uint32(a1)
-				(*[141]uint8)(p)[140] = cnt + 1
-				return (*C.int)(p)
+			cnt := p.field_140
+			if cnt != 0 && C.int(AsDrawableP(unsafe.Pointer(p.field_0)).TypeIDVal) == a2 && cnt < 0x20 {
+				inventoryCellIDs((*nativeInventoryCell)(unsafe.Pointer(p)))[cnt] = uint32(a1)
+				p.field_140 = cnt + 1
+				return (*C.int)(unsafe.Pointer(p))
 			}
 		}
 	}

@@ -37,8 +37,14 @@ func cstrlen(s unsafe.Pointer) int { return alloc.StrLen((*byte)(s)) }
 
 //export sub_4CE340
 func sub_4CE340(a1, a2 C.int) C.int {
-	p := intPtr(a2)
-	(*[53]uint16)(p)[52] = (*[53]uint16)(p)[52] + uint16((*[433]uint8)(p)[432])
+	type accRec struct {
+		_     [104]byte
+		Sum   uint16
+		_     [326]byte
+		Delta uint8
+	}
+	p := (*accRec)(intPtr(a2))
+	p.Sum += uint16(p.Delta)
 	return 1
 }
 
@@ -268,55 +274,78 @@ func sub_4DA660(a1 C.int, a2 *C.char) C.int {
 
 //export nox_xxx_netNewPlayerMakePacket_4DDA90
 func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *C.uchar, pl *C.nox_playerInfo) {
-	b := unsafe.Pointer(buf)
-	*(*byte)(b) = 45 // MSG_NEW_PLAYER
-	binary.LittleEndian.PutUint16((*[3]byte)(b)[1:], uint16(pl.netCode))
-	(*[52]uint16)(b)[50] = uint16(pl.lessons)
-	(*[52]uint16)(b)[51] = uint16(pl.field_2140)
-	(*[29]uint32)(b)[26] = uint32(pl.field_0)
-	(*[29]uint32)(b)[27] = uint32(pl.field_4)
-	bufB := (*[256]byte)(b)
-	bufB[116] = byte(pl.field_2152)
-	bufB[117] = byte(pl.field_2156)
-	bufB[118] = byte(bool2int(pl.field_3676 == 3))
-	(*[29]uint32)(b)[28] = uint32(pl.field_3680) & 0x423
+	type newPlayerPacket struct {
+		Opcode    byte
+		NetCode   [2]byte
+		Info      [97]byte
+		Lessons   uint16
+		Field2140 uint16
+		Field0    uint32
+		Field4    uint32
+		Field3680 uint32
+		Field2152 byte
+		Field2156 byte
+		IsGhost   byte
+		Name      [137]byte
+	}
+	pkt := (*newPlayerPacket)(unsafe.Pointer(buf))
+	pkt.Opcode = 45 // MSG_NEW_PLAYER
+	binary.LittleEndian.PutUint16(pkt.NetCode[:], uint16(pl.netCode))
+	pkt.Lessons = uint16(pl.lessons)
+	pkt.Field2140 = uint16(pl.field_2140)
+	pkt.Field0 = uint32(pl.field_0)
+	pkt.Field4 = uint32(pl.field_4)
+	pkt.Field2152 = byte(pl.field_2152)
+	pkt.Field2156 = byte(pl.field_2156)
+	pkt.IsGhost = byte(bool2int(pl.field_3676 == 3))
+	pkt.Field3680 = uint32(pl.field_3680) & 0x423
 	name := unsafe.Pointer(&pl.field_2096[0])
-	copy(bufB[119:], unsafe.Slice((*byte)(name), cstrlen(name)+1))
+	copy(pkt.Name[:], unsafe.Slice((*byte)(name), cstrlen(name)+1))
 	// The info, at 2185: cgo has no field for it, as it is not aligned.
-	copy(bufB[3:100], (*[2282]byte)(unsafe.Pointer(pl))[2185:2282])
+	copy(pkt.Info[:], (*[2282]byte)(unsafe.Pointer(pl))[2185:2282])
+}
+
+type spellEffectArg struct {
+	_       [96]byte
+	Charges uint32
 }
 
 //export nox_xxx_inversionEffect_4E03D0
 func nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
-	*a6 = C.int(bool2int((*[25]uint32)(intPtr(a1))[24] >= 1))
+	*a6 = C.int(bool2int((*spellEffectArg)(intPtr(a1)).Charges >= 1))
 	return *a6
 }
 
 //export nox_xxx_gripEffect_4E0480
 func nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
-	*a6 = C.int(bool2int((*[25]uint32)(intPtr(a1))[24] < 1))
+	*a6 = C.int(bool2int((*spellEffectArg)(intPtr(a1)).Charges < 1))
 	return *a6
 }
 
 //export sub_4E1400
 func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
 	if a2 == nil {
-		v2 := (*[3]uint32)(intPtr(a1))[2]
+		obj1 := AsObjectP(intPtr(a1))
+		v2 := uint32(obj1.ObjClass)
 		if v2&4 != 0 {
 			return 1
 		}
-		return C.int(bool2int(v2&2 != 0 && (*[13]uint8)(intPtr(a1))[12]&0x10 != 0))
+		return C.int(bool2int(v2&2 != 0 && byte(obj1.ObjSubClass)&0x10 != 0))
 	}
-	p := unsafe.Pointer(a2)
-	v4 := uint32(AsObjectP(p).ObjClass)
+	obj2 := AsObjectP(unsafe.Pointer(a2))
+	v4 := uint32(obj2.ObjClass)
 	if v4&0x1000 != 0 {
-		if uint32(AsObjectP(p).ObjSubClass)&0x47F0000 == 0 {
+		if uint32(obj2.ObjSubClass)&0x47F0000 == 0 {
 			return 1
 		}
-		if (*[97]uint8)(AsObjectP(p).UseData.Ptr)[96]&2 != 0 {
+		type staffFlagsUse struct {
+			_     [96]byte
+			Flags uint8
+		}
+		if (*staffFlagsUse)(obj2.UseData.Ptr).Flags&2 != 0 {
 			return 1
 		}
-	} else if v4&0x1000000 != 0 && uint32(AsObjectP(p).ObjSubClass)&0x47F00FE == 0 {
+	} else if v4&0x1000000 != 0 && uint32(obj2.ObjSubClass)&0x47F00FE == 0 {
 		return 1
 	}
 	return C.int((uint8(v4) >> 1) & 1)
@@ -325,7 +354,11 @@ func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
 //export sub_4E1470
 func sub_4E1470(a1 C.int) C.int {
 	p := intPtr(a1)
-	return C.int(bool2int(p != nil && (*[4]uint32)(p)[2]&0x1000000 != 0 && (*[4]uint32)(p)[3]&0x4000 != 0))
+	if p == nil {
+		return 0
+	}
+	obj := AsObjectP(p)
+	return C.int(bool2int(uint32(obj.ObjClass)&0x1000000 != 0 && uint32(obj.ObjSubClass)&0x4000 != 0))
 }
 
 //export sub_4E14A0
@@ -335,19 +368,27 @@ func sub_4E14A0() C.int { return 0 }
 func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 C.int, a4 *C.int, a5 C.int) C.int {
 	// Calls the defend effects of the 2 modifiers (at 8 of the init data) of the items with the
 	// flag 0x100 of the unit a1, which change the damage at a4.
+	type itemModInit struct {
+		_    [8]byte
+		Mods [2]unsafe.Pointer
+	}
+	type modDefendEff struct {
+		_        [76]byte
+		DefendFn unsafe.Pointer
+	}
 	res := a1
 	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		res = C.int(uint32(AsObjectP(it).ObjFlags))
 		if res&0x100 == 0 {
 			continue
 		}
-		mods := AsObjectP(it).InitData
+		mods := (*itemModInit)(AsObjectP(it).InitData)
 		for k := 0; k < 2; k++ {
-			m := (*[4]unsafe.Pointer)(mods)[2+k]
+			m := mods.Mods[k]
 			if m == nil {
 				continue
 			}
-			if fnc := (*[20]unsafe.Pointer)(m)[19]; fnc != nil {
+			if fnc := (*modDefendEff)(m).DefendFn; fnc != nil {
 				v := C.int2{field_0: *a4, field_4: a5}
 				C.nox_call_defendEffect_go((*[0]byte)(fnc), C.int(uintptr(m)), (*C.uint32_t)(it), a1, a3, a2, &v)
 				*a4 = v.field_0

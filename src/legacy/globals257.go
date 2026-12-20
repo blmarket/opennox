@@ -9,7 +9,6 @@ int nox_xxx_collidePentagram_4EAB20(int a1);
 */
 import "C"
 import (
-	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -34,16 +33,16 @@ func nox_xxx_mapGenOrientObj_527C60(a1, a2 C.int) C.int {
 	}
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&2 == 2 {
-		v2 := AsObjectP(p).UpdateData
+		v2 := asMonsterUpdate(AsObjectP(p).UpdateData)
 		v4 := nox_xxx_mathDirection4ToAngle_509E90(sub_4D3FF0(a2))
-		(*[95]uint32)(v2)[94] = uint32(v4)
+		v2.Direction94 = uint32(v4)
 		AsObjectP(p).Direction1 = server.Dir16(uint16(v4))
 		return 1
 	}
 	if uint32(AsObjectP(p).ObjClass)&0x80 == 0 {
 		return 0
 	}
-	v6 := AsObjectP(p).UpdateData
+	v6 := (*server.DoorUpdateData)(AsObjectP(p).UpdateData)
 	var dir uint32
 	switch a2 {
 	case 1:
@@ -57,10 +56,10 @@ func nox_xxx_mapGenOrientObj_527C60(a1, a2 C.int) C.int {
 	default:
 		return 0
 	}
-	(*[4]uint32)(v6)[3] = dir
-	v := (*[4]uint32)(v6)[3]
-	(*[4]uint32)(v6)[1] = v
-	(*[4]uint32)(v6)[2] = v
+	v6.Angle = dir
+	v := v6.Angle
+	v6.TargetAngle = v
+	v6.InitialAngle = v
 	return 1
 }
 
@@ -140,7 +139,11 @@ func sub_520D50(a1 *C.uint32_t) *C.uint32_t {
 			v = next
 		}
 	}
-	for v := (*C.nox_mapgen_prefab_t)((*[21]unsafe.Pointer)(p)[20]); v != nil; {
+	type themePrefabs257 struct {
+		_       [80]byte
+		Prefabs *C.nox_mapgen_prefab_t
+	}
+	for v := (*themePrefabs257)(p).Prefabs; v != nil; {
 		next := v.next
 		C.free(unsafe.Pointer(v))
 		v = next
@@ -157,10 +160,28 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 	// of the monster, a new glyph (if any) of the 3 words at 2044 of its data (and of the count
 	// of the non-zero ones at 20), of 0 at 24 and of the position of the monster (at 28 and 32
 	// of its init data), put into the inventory of the monster (also of none). Of 1 else.
-	v2 := AsObjectP(intPtr(a1)).UpdateData
+	type genCount257 struct {
+		_        [86]byte
+		CurCount uint8
+	}
+	type monsterSpawn257 struct {
+		_     [2192]byte
+		Gen   uint32
+		Spawn uint32
+	}
+	type glyphInitData struct {
+		Spells [3]uint32
+		_      [8]byte
+		Count  uint8
+		_      [3]byte
+		Flags  uint32
+		X, Y   float32
+	}
+	v2 := (*genCount257)(AsObjectP(intPtr(a1)).UpdateData)
 	p := unsafe.Pointer(a2)
 	v3 := AsObjectP(p).UpdateData
-	if (*[550]uint32)(v3)[549] != 0 {
+	ms := (*monsterSpawn257)(v3)
+	if ms.Spawn != 0 {
 		return 1
 	}
 	v5 := (*C.nox_spawn_t)(alloc.AsClass(C.nox_alloc_spawn_2386216).NewObject())
@@ -168,24 +189,24 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 		return 0
 	}
 	sub_50E110(v5)
-	*(*uint32)(unsafe.Pointer(v5)) = uint32(uintptr(p))
-	(*[87]uint8)(v2)[86] = (*[87]uint8)(v2)[86] + 1
-	(*[550]uint32)(v3)[549] = uint32(uintptr(unsafe.Pointer(v5)))
-	(*[550]uint32)(v3)[548] = uint32(a1)
+	v5.obj = (*nox_object_t)(p)
+	v2.CurCount++
+	ms.Spawn = uint32(uintptr(unsafe.Pointer(v5)))
+	ms.Gen = uint32(a1)
 	if uint32(AsObjectP(p).ObjSubClass)&0x2000 != 0 {
 		v7 := nox_xxx_newObjectByTypeID_4E3810(internCStr("Glyph"))
 		if v7 != nil {
-			v8 := AsObjectP(unsafe.Pointer(v7)).InitData
+			v8 := (*glyphInitData)(AsObjectP(unsafe.Pointer(v7)).InitData)
 			for k := 0; k < 3; k++ {
-				(*[3]uint32)(v8)[k] = monsterGlyphs(v3)[k]
+				v8.Spells[k] = monsterGlyphs(v3)[k]
 			}
-			(*[9]uint32)(v8)[6] = 0
-			(*[9]uint32)(v8)[7] = math.Float32bits(AsObjectP(p).PosVec.X)
-			(*[9]uint32)(v8)[8] = math.Float32bits(AsObjectP(p).PosVec.Y)
-			(*[21]uint8)(v8)[20] = 0
+			v8.Flags = 0
+			v8.X = AsObjectP(p).PosVec.X
+			v8.Y = AsObjectP(p).PosVec.Y
+			v8.Count = 0
 			for k := 0; k < 3; k++ {
-				if (*[3]uint32)(v8)[k] != 0 {
-					(*[21]uint8)(v8)[20] = (*[21]uint8)(v8)[20] + 1
+				if v8.Spells[k] != 0 {
+					v8.Count++
 				}
 			}
 		}

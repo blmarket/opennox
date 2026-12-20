@@ -34,30 +34,43 @@ func sub_46FF70(a1 C.int) C.char {
 	return C.char(v1)
 }
 
+type effectOwner169 struct {
+	_    [456]byte
+	Head *effectNode169
+}
+
+type effectNode169 struct {
+	_          [60]byte
+	Owner      *effectOwner169
+	OwnerPrev  *effectNode169
+	OwnerNext  *effectNode169
+	GlobalPrev *effectNode169
+	GlobalNext *effectNode169
+}
+
 //export sub_495B50
 func sub_495B50(a1p unsafe.Pointer) {
 	// Unlinks the effect a1p from its lists: of the previous and next at 72 and 76 (of the head at
 	// 1203872), and at 64 and 68 (of the head at 456 of its owner at 60).
-	p := a1p
+	p := (*effectNode169)(a1p)
 	if p == nil {
 		return
 	}
-	if v2 := (*[20]unsafe.Pointer)(p)[18]; v2 != nil {
-		(*[20]uint32)(v2)[19] = (*[20]uint32)(p)[19]
+	if p.GlobalPrev != nil {
+		p.GlobalPrev.GlobalNext = p.GlobalNext
 	}
-	if v3 := (*[20]unsafe.Pointer)(p)[19]; v3 != nil {
-		(*[19]uint32)(v3)[18] = (*[20]uint32)(p)[18]
+	if p.GlobalNext != nil {
+		p.GlobalNext.GlobalPrev = p.GlobalPrev
 	} else {
-		*memmap.PtrUint32(0x5D4594, 1203872) = (*[20]uint32)(p)[18]
+		*memmap.PtrUint32(0x5D4594, 1203872) = uint32(uintptr(unsafe.Pointer(p.GlobalPrev)))
 	}
-	v4, v5 := (*[20]unsafe.Pointer)(p)[16], (*[20]unsafe.Pointer)(p)[15]
-	if v4 != nil {
-		(*[18]uint32)(v4)[17] = (*[20]uint32)(p)[17]
+	if p.OwnerPrev != nil {
+		p.OwnerPrev.OwnerNext = p.OwnerNext
 	}
-	if v6 := (*[20]unsafe.Pointer)(p)[17]; v6 != nil {
-		(*[17]uint32)(v6)[16] = (*[20]uint32)(p)[16]
+	if p.OwnerNext != nil {
+		p.OwnerNext.OwnerPrev = p.OwnerPrev
 	} else {
-		(*[115]uint32)(v5)[114] = (*[20]uint32)(p)[16]
+		p.Owner.Head = p.OwnerPrev
 	}
 }
 
@@ -96,15 +109,15 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) C.char {
 	nullsub_30(C.uint32_t(uintptr(p)))
 	b := uint8(AsObjectP(p).Field116)
 	if b&1 == 0 {
-		if last := intPtr(C.int(C.dword_5d4594_2488608)); last != nil {
-			(*[116]uint32)(last)[115] = uint32(uintptr(p))
+		if last := AsObjectP(intPtr(C.int(C.dword_5d4594_2488608))); last != nil {
+			last.Field115 = uint32(uintptr(p))
 		} else {
 			C.dword_5d4594_2488604 = C.uint32_t(uintptr(p))
 		}
 		C.dword_5d4594_2488608 = C.uint32_t(uintptr(p))
 		b |= 1
 		AsObjectP(p).Field115 = 0
-		(*[465]uint8)(p)[464] = b
+		AsObjectP(p).Field116 = AsObjectP(p).Field116&^0xff | uint32(b)
 	}
 	return C.char(b)
 }

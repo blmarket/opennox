@@ -17,6 +17,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
@@ -149,7 +150,7 @@ func sub_5488B0(a1 *C.int, a2 *C.float, a3 C.int) {
 		v27.field_0 = C.float(float32(v9 / float64(v31)))
 		v27.field_4 = C.float(float32(float64(v27.field_4) / float64(v31)))
 		nox_xxx_collSysAddCollision_548630(C.int(uintptr(p2)), C.uint(uintptr(p1)), &v27)
-		(*[12]uint32)(v4)[11] = gameFrame()
+		(*server.DoorUpdateData)(v4).Field44 = gameFrame()
 		if a3 == 1 {
 			v32 := obj2.Shape.Circle.R - v31
 			v24 := float32(-(float64(v27.field_4) * float64(obj2.VelVec.Y)) - float64(v27.field_0)*float64(obj2.VelVec.X))
@@ -219,7 +220,7 @@ func sub_549E90(a1 C.int) C.int {
 		v4 := float32(nox_common_randomFloat_416030(-2.0, 0.0))
 		v5 := uint32(AsObjectP(p3).ObjFlags)
 		AsObjectP(p3).Field27 = v4
-		(*[30]float32)(p3)[29] = 2.0
+		AsObjectP(p3).Field29 = math.Float32bits(2.0)
 		AsObjectP(p3).ObjFlags = object.Flags(0x800000 | v5)
 		v6 := nox_common_randomInt_415FA0(10, 20)
 		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p3), C.int(int(gameFPS())*v6))
@@ -261,7 +262,11 @@ func sub_54A390(a1 C.int, a2, a3, a4, a5, a6 *C.char, a7 C.int) {
 				nox_xxx_modifSetItemAttrs_4E4990(v8, &v14[0])
 			}
 			if a7 != 0 && uint32(AsObjectP(p8).ObjClass)&0x1000000 != 0 && uint8(AsObjectP(p8).ObjSubClass)&0x82 != 0 {
-				(*[2]uint8)(AsObjectP(p8).UseData.Ptr)[1] = uint8(a7)
+				type potionUseData struct {
+					_     byte
+					Level uint8
+				}
+				(*potionUseData)(AsObjectP(p8).UseData.Ptr).Level = uint8(a7)
 			}
 			res := uint32(AsObjectP(p8).ObjClass)
 			if res&0x2000000 != 0 {
@@ -501,7 +506,7 @@ func sub_54C950(a1 C.int) *C.uint32_t {
 	if result != nil {
 		v3 := unsafe.Pointer(AsObjectP(p1).HealthData)
 		if v3 != nil {
-			dur := (*[27]uint16)(result)[26]
+			dur := uint16((*server.Modifier)(result).Durability52)
 			*(*uint16)(v3) = dur
 			AsObjectP(p1).HealthData.Max = dur
 			var q uint32
@@ -552,7 +557,7 @@ func sub_54D080(a1 C.int) {
 		*memmap.PtrUint32(0x5D4594, 2491684) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Ruby")))
 	}
 	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
-		v4 := uint32((*[3]uint16)(intPtr(i))[2])
+		v4 := uint32(AsObjectP(intPtr(i)).TypeInd)
 		if v4 == uint32(C.dword_5d4594_2491676) {
 			v17++
 		} else if v4 == memmap.Uint32(0x5D4594, 2491680) {
@@ -634,7 +639,11 @@ func nox_xxx_dieCreateObject_54E010(a1 C.int) {
 	if v2 != nil {
 		nox_xxx_createAt_4DAA50(v2, nil, C.float(obj1.PosVec.X), C.float(obj1.PosVec.Y))
 	}
-	v3 := int32((*[33]uint32)(v1)[32])
+	type dieCreateDeathData struct {
+		Type  [128]byte
+		Sound int32
+	}
+	v3 := (*dieCreateDeathData)(v1).Sound
 	if v3 != 0 {
 		nox_xxx_aud_501960(v3, (*nox_object_t)(p1), 0, 0)
 	}
@@ -650,7 +659,11 @@ func nox_xxx_dieSpawnObject_54E070(a1 C.int) C.short {
 	if v2 != nil {
 		nox_xxx_createAt_4DAA50(v2, nil, C.float(obj1.PosVec.X), C.float(obj1.PosVec.Y))
 	}
-	v3 := int32((*[33]uint32)(v1)[32])
+	type dieCreateDeathData struct {
+		Type  [128]byte
+		Sound int32
+	}
+	v3 := (*dieCreateDeathData)(v1).Sound
 	if v3 != 0 {
 		nox_xxx_aud_501960(v3, (*nox_object_t)(p1), 0, 0)
 	}
@@ -676,7 +689,7 @@ func nox_xxx_dieMonsterGen_54E630(a1 C.int) {
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		if AsObjectP(p1).Obj130 != nil {
 			v2 := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(unsafe.Pointer(obj1.Obj130))))
-			if (*[9]uint8)(v2)[8]&4 != 0 {
+			if byte(AsObjectP(v2).ObjClass)&4 != 0 {
 				sub_4D61B0(C.int(uintptr(v2)))
 			}
 		}
@@ -690,34 +703,37 @@ func nox_xxx_dieMonsterGen_54E630(a1 C.int) {
 
 //export sub_54E850
 func sub_54E850(a1, a2 C.int) {
+	type rayTargetScan struct {
+		Ignore C.int
+		Target uint32
+		Start  *types.Pointf
+		End    *types.Pointf
+	}
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	p2 := intPtr(a2)
+	scan := (*rayTargetScan)(intPtr(a2))
 	if int8(byte(obj1.ObjClass)) >= 0 {
-		if sub_54E730(C.int(*(*uint32)(p2)), a1) != 0 && sub_547DB0(a1, (*C.float2)((*[4]unsafe.Pointer)(p2)[3])) != 0 {
-			(*[2]uint32)(p2)[1] = uint32(a1)
+		if sub_54E730(scan.Ignore, a1) != 0 && sub_547DB0(a1, (*C.float2)(unsafe.Pointer(scan.End))) != 0 {
+			scan.Target = uint32(a1)
 		}
 	} else {
-		v2 := obj1.UpdateData
+		v2 := (*shootingTrapUpdateData)(obj1.UpdateData)
 		if byte(obj1.ObjSubClass)&4 == 0 {
-			v3 := (*C.float2)((*[4]unsafe.Pointer)(p2)[2])
-			v4 := (*C.float2)((*[4]unsafe.Pointer)(p2)[3])
+			v3 := scan.Start
+			v4 := scan.End
 			var a1a, a2a C.float4
-			a1a.field_0 = v3.field_0
-			a1a.field_4 = v3.field_4
-			a1a.field_8 = v4.field_0
-			a1a.field_C = v4.field_4
+			a1a.field_0 = C.float(v3.X)
+			a1a.field_4 = C.float(v3.Y)
+			a1a.field_8 = C.float(v4.X)
+			a1a.field_C = C.float(v4.Y)
 			a2a.field_0 = C.float(obj1.PosVec.X)
 			a2a.field_4 = C.float(obj1.PosVec.Y)
-			dir := uintptr((*[4]uint32)(v2)[3])
+			dir := uintptr(v2.Dir)
 			a2a.field_8 = C.float(float32(float64(memmap.Int32(0x587000, 196184+8*dir)) + float64(a2a.field_0)))
 			a2a.field_C = C.float(float32(float64(memmap.Int32(0x587000, 196188+8*dir)) + float64(a2a.field_4)))
 			if sub_427980(&a1a, &a2a) != 0 {
-				v6 := (*[4]unsafe.Pointer)(p2)[2]
-				v7 := (*[4]unsafe.Pointer)(p2)[3]
-				*(*uint32)(v7) = *(*uint32)(v6)
-				(*[2]uint32)(v7)[1] = (*[2]uint32)(v6)[1]
-				(*[2]uint32)(p2)[1] = uint32(a1)
+				*scan.End = *scan.Start
+				scan.Target = uint32(a1)
 			}
 		}
 	}
@@ -726,8 +742,9 @@ func sub_54E850(a1, a2 C.int) {
 //export sub_54EF60
 func sub_54EF60(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
-	if (*[6]uint32)(p1)[2]&0x20000 == 0 {
-		if (*[6]uint32)(p1)[5]&0x800 == 0 && sub_547DB0(C.int(uintptr(p1)), (*C.float2)(intPtr(a2))) == 1 {
+	obj1 := AsObjectP(p1)
+	if uint32(obj1.ObjClass)&0x20000 == 0 {
+		if obj1.Field5&0x800 == 0 && sub_547DB0(C.int(uintptr(p1)), (*C.float2)(intPtr(a2))) == 1 {
 			*memmap.PtrUint32(0x5D4594, 2491708) = 1
 		}
 	}
@@ -735,23 +752,23 @@ func sub_54EF60(a1 *C.float, a2 C.int) {
 
 //export sub_54EF90
 func sub_54EF90(a1 C.float, a2, a3, a4 C.int) C.int {
-	p2 := intPtr(a2)
-	p3 := intPtr(a3)
-	p4 := intPtr(a4)
+	p2 := (*types.Pointf)(intPtr(a2))
+	p3 := (*types.Pointf)(intPtr(a3))
+	obj4 := AsObjectP(intPtr(a4))
 	v6 := C.char(1)
 	var v12 C.float4
-	v12.field_0 = C.float(*(*float32)(p2))
-	v12.field_4 = C.float((*[2]float32)(p2)[1])
+	v12.field_0 = C.float(p2.X)
+	v12.field_4 = C.float(p2.Y)
 	v13 := float32(nox_common_randomFloat_416030(-3.1415927, 3.1415927))
-	if (*[5]uint32)(p4)[4]&0x4000 != 0 {
+	if uint32(obj4.ObjFlags)&0x4000 != 0 {
 		v6 = 5
 	}
 	v8 := 0
 	for {
 		v9 := float64(v13) + 1.8849558
 		v13 = float32(v9)
-		v12.field_8 = C.float(float32(math.Cos(v9)*float64(a1) + float64(*(*float32)(p2))))
-		v12.field_C = C.float(float32(math.Sin(float64(v13))*float64(a1) + float64((*[2]float32)(p2)[1])))
+		v12.field_8 = C.float(float32(math.Cos(v9)*float64(a1) + float64(p2.X)))
+		v12.field_C = C.float(float32(math.Sin(float64(v13))*float64(a1) + float64(p2.Y)))
 		if nox_xxx_mapTraceRay_535250(&v12, nil, nil, v6) != 0 {
 			if sub_54EF00(&v12.field_8) == 0 && nox_xxx_mapTileAllowTeleport_411A90((*C.float2)(unsafe.Pointer(&v12.field_8))) == 0 {
 				break
@@ -762,9 +779,19 @@ func sub_54EF90(a1 C.float, a2, a3, a4 C.int) C.int {
 			return 0
 		}
 	}
-	*(*float32)(p3) = float32(v12.field_8)
-	(*[2]float32)(p3)[1] = float32(v12.field_C)
+	p3.X = float32(v12.field_8)
+	p3.Y = float32(v12.field_C)
 	return 1
+}
+
+type shootingTrapUpdateData struct {
+	ScanTimer uint32
+	FireTimer uint32
+	HasTarget uint8
+	_         [3]byte
+	Dir       uint32
+	_         [32]byte
+	Active    uint8
 }
 
 //export nox_xxx_updateShootingTrap_54F9A0
@@ -772,42 +799,42 @@ func nox_xxx_updateShootingTrap_54F9A0(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	result := C.int(uint32(obj1.ObjFlags))
-	v2 := obj1.UpdateData
+	v2 := (*shootingTrapUpdateData)(obj1.UpdateData)
 	if uint32(result)&0x1000000 != 0 {
-		if (*[49]uint8)(v2)[48] == 0 {
-			*(*uint32)(v2) = 0
-			(*[4]uint32)(v2)[1] = 0
+		if v2.Active == 0 {
+			v2.ScanTimer = 0
+			v2.FireTimer = 0
 		}
-		v3 := *(*uint32)(v2)
-		(*[49]uint8)(v2)[48] = 1
+		v3 := v2.ScanTimer
+		v2.Active = 1
 		if v3 == 0 {
 			sub_54FBB0(a1)
-			*(*uint32)(v2) = gameFPS()
+			v2.ScanTimer = gameFPS()
 		}
-		if (*[9]uint8)(v2)[8] == 1 && (*[4]uint32)(v2)[1] == 0 {
+		if v2.HasTarget == 1 && v2.FireTimer == 0 {
 			if memmap.Uint32(0x5D4594, 2491780) == 0 {
 				*memmap.PtrUint32(0x5D4594, 2491780) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap1")))
 				*memmap.PtrUint32(0x5D4594, 2491784) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap2")))
 			}
-			C.nox_xxx_createArrowTrapProjectile_54FA80(a1, C.int((*[4]uint32)(v2)[3]))
+			C.nox_xxx_createArrowTrapProjectile_54FA80(a1, C.int(v2.Dir))
 			v4 := uint32(obj1.TypeInd)
 			if v4 == memmap.Uint32(0x5D4594, 2491780) {
 				C.nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 1)
 			} else if v4 == memmap.Uint32(0x5D4594, 2491784) {
 				C.nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 2)
 			}
-			(*[4]uint32)(v2)[1] = 30
+			v2.FireTimer = 30
 		}
-		if c0 := *(*uint32)(v2); c0 != 0 {
-			*(*uint32)(v2) = c0 - 1
+		if c0 := v2.ScanTimer; c0 != 0 {
+			v2.ScanTimer = c0 - 1
 		}
-		result = C.int((*[4]uint32)(v2)[1])
+		result = C.int(v2.FireTimer)
 		if result != 0 {
 			result--
-			(*[4]uint32)(v2)[1] = uint32(result)
+			v2.FireTimer = uint32(result)
 		}
 	} else {
-		(*[49]uint8)(v2)[48] = 0
+		v2.Active = 0
 	}
 	return result
 }
@@ -815,14 +842,14 @@ func nox_xxx_updateShootingTrap_54F9A0(a1 C.int) C.int {
 //export sub_54FBB0
 func sub_54FBB0(a1 C.int) {
 	p1 := intPtr(a1)
-	v1 := AsObjectP(p1).UpdateData
+	v1 := (*shootingTrapUpdateData)(AsObjectP(p1).UpdateData)
 	if sub_54FBF0(a1) != 0 {
-		if (*[9]uint8)(v1)[8] != 1 {
-			(*[9]uint8)(v1)[8] = 1
-			(*[2]uint32)(v1)[1] = 0
+		if v1.HasTarget != 1 {
+			v1.HasTarget = 1
+			v1.FireTimer = 0
 		}
 	} else {
-		(*[9]uint8)(v1)[8] = 0
+		v1.HasTarget = 0
 	}
 }
 
@@ -844,25 +871,25 @@ func nox_xxx_unitIsAttackReachable_54FC50(a1, a2 C.int) {
 func nox_xxx_collideTrigger_54FCD0(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	v2 := obj1.UpdateData
+	v2 := (*server.TriggerUpdateData)(obj1.UpdateData)
 	if uint32(obj1.ObjFlags)&0x1000000 != 0 {
-		if (*[9]uint8)(v2)[8] != 5 {
+		if v2.Field8 != 5 {
 			if a2 != 0 {
 				p2 := intPtr(a2)
+				obj2 := AsObjectP(p2)
 				if float64(nox_xxx_objectGetMass_4E4A70(a2)) > 0.0 {
-					v4 := (*[13]uint32)(v2)[11]
-					if v4 == 0 || v4&(*[3]uint32)(p2)[2] != 0 {
-						v5 := (*[13]uint32)(v2)[12]
-						if v5 == 0 || v5&(*[3]uint32)(p2)[2] == 0 {
-							v6 := (*[54]uint8)(v2)[52]
-							if v6 == 0 || (*[53]uint8)(p2)[52] == v6 {
-								v7 := (*[54]uint8)(v2)[53]
-								if (v7 == 0 || (*[53]uint8)(p2)[52] != v7) &&
-									((*[5]int32)(v2)[4] == -1 ||
-										*(*uint32)(nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.TriggerUpdateData)(v2).First), p2, p1, 1)) != 0) {
-									v8 := *(*uint32)(v2)
-									(*[2]uint32)(v2)[1] = uint32(a2)
-									*(*uint32)(v2) = v8 | 1
+					v4 := v2.Field44
+					if v4 == 0 || v4&uint32(obj2.ObjClass) != 0 {
+						v5 := v2.Field48
+						if v5 == 0 || v5&uint32(obj2.ObjClass) == 0 {
+							v6 := v2.Field52
+							if v6 == 0 || uint8(obj2.TeamVal.ID) == v6 {
+								v7 := v2.Field53
+								if (v7 == 0 || uint8(obj2.TeamVal.ID) != v7) &&
+									(v2.First.Func == -1 ||
+										*(*uint32)(nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&v2.First), p2, p1, 1)) != 0) {
+									v2.Field4 = uint32(a2)
+									v2.Field0 |= 1
 								}
 							}
 						}
@@ -871,29 +898,34 @@ func nox_xxx_collideTrigger_54FCD0(a1, a2 C.int) {
 			}
 		}
 	} else {
-		v3 := *(*uint32)(v2)
-		(*[2]uint32)(v2)[1] = 0
-		*(*uint32)(v2) = v3 &^ 1
+		v2.Field4 = 0
+		v2.Field0 &^= 1
 	}
 }
 
 //export nox_xxx_createSpark_54FD80
 func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float, a8 C.int) *C.float {
+	type sparkUpdateData struct {
+		Timer    uint32
+		MaxTimer uint32
+		_        uint32
+		Kind     uint32
+	}
 	v8 := nox_xxx_newObjectByTypeID_4E3810(internCStr("Spark"))
 	if v8 == nil {
 		return nil
 	}
 	p8 := unsafe.Pointer(v8)
 	v9 := AsObjectP(p8).CollideData
-	v10 := AsObjectP(p8).UpdateData
+	v10 := (*sparkUpdateData)(AsObjectP(p8).UpdateData)
 	nox_xxx_createAt_4DAA50(v8, (*nox_object_t)(intPtr(a8)), a1, a2)
 	AsObjectP(p8).Field34 = gameFrame()
-	*(*uint32)(v10) = uint32(a4)
-	(*[4]uint32)(v10)[1] = uint32(a4)
-	(*[4]uint32)(v10)[3] = uint32(a3)
+	v10.Timer = uint32(a4)
+	v10.MaxTimer = uint32(a4)
+	v10.Kind = uint32(a3)
 	v11 := uint32(AsObjectP(p8).ObjClass) &^ 0x2000
 	v12 := v11 | 0x80000
-	v13 := uint32((*[5]float32)(p8)[4]) & 0xFF7FFFBF
+	v13 := uint32(math.Float32frombits(uint32(AsObjectP(p8).ObjFlags))) & 0xFF7FFFBF
 	AsObjectP(p8).ObjClass = object.Class(v12)
 	AsObjectP(p8).ObjFlags = object.Flags(v13)
 	switch a3 {
@@ -907,7 +939,7 @@ func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float
 		*(*uint32)(v9) = 3
 		nox_xxx_unitRaise_4E46F0(v8, 28.0)
 		AsObjectP(p8).Field27 = float32(a7)
-		(*[30]float32)(p8)[29] = 7.0
+		AsObjectP(p8).Field29 = math.Float32bits(7.0)
 		AsObjectP(p8).VelVec.X = float32(a5)
 		AsObjectP(p8).VelVec.Y = float32(a6)
 		return (*C.float)(p8)
@@ -916,7 +948,7 @@ func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float
 		*(*uint32)(v9) = 0
 		nox_xxx_unitRaise_4E46F0(v8, 28.0)
 		AsObjectP(p8).Field27 = float32(a7)
-		(*[30]float32)(p8)[29] = 7.0
+		AsObjectP(p8).Field29 = math.Float32bits(7.0)
 		AsObjectP(p8).VelVec.X = float32(a5)
 		AsObjectP(p8).VelVec.Y = float32(a6)
 		return (*C.float)(p8)
@@ -926,7 +958,7 @@ func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float
 	*(*uint32)(v9) = 0
 	nox_xxx_unitRaise_4E46F0(v8, 28.0)
 	AsObjectP(p8).Field27 = float32(a7)
-	(*[30]float32)(p8)[29] = 0.0
+	AsObjectP(p8).Field29 = math.Float32bits(0.0)
 	AsObjectP(p8).VelVec.X = float32(a5)
 	AsObjectP(p8).VelVec.Y = float32(a6)
 	return (*C.float)(p8)
@@ -934,12 +966,12 @@ func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float
 
 //export sub_54FEF0
 func sub_54FEF0(a2 C.int) {
-	p2 := intPtr(a2)
-	if (*[3]uint32)(p2)[2]&0x400000 == 0 {
-		a2a := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[58]) * 0.043478262))))
-		v2 := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[59]) * 0.043478262))))
-		v3 := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[60]) * 0.043478262))))
-		v4 := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[61]) * 0.043478262))))
+	obj2 := AsObjectP(intPtr(a2))
+	if uint32(obj2.ObjClass)&0x400000 == 0 {
+		a2a := int32(nox_float2int(C.float(float32(float64(obj2.CollideP1.X) * 0.043478262))))
+		v2 := int32(nox_float2int(C.float(float32(float64(obj2.CollideP1.Y) * 0.043478262))))
+		v3 := int32(nox_float2int(C.float(float32(float64(obj2.CollideP2.X) * 0.043478262))))
+		v4 := int32(nox_float2int(C.float(float32(float64(obj2.CollideP2.Y) * 0.043478262))))
 		var a1 C.int2
 		for i := v2; i <= v4; i++ {
 			a1.field_4 = C.int(i)
@@ -989,11 +1021,12 @@ func sub_550380(a1, a2 C.int, a3 *C.float2) C.int {
 //export sub_5504B0
 func sub_5504B0(a2 C.int) {
 	p2 := intPtr(a2)
-	if (*[3]uint32)(p2)[2]&0x400000 == 0 {
-		a2a := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[58]) * 0.043478262))))
-		v2 := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[59]) * 0.043478262))))
-		v3 := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[60]) * 0.043478262))))
-		v4 := int32(nox_float2int(C.float(float32(float64((*[62]float32)(p2)[61]) * 0.043478262))))
+	obj2 := AsObjectP(p2)
+	if uint32(obj2.ObjClass)&0x400000 == 0 {
+		a2a := int32(nox_float2int(C.float(float32(float64(obj2.CollideP1.X) * 0.043478262))))
+		v2 := int32(nox_float2int(C.float(float32(float64(obj2.CollideP1.Y) * 0.043478262))))
+		v3 := int32(nox_float2int(C.float(float32(float64(obj2.CollideP2.X) * 0.043478262))))
+		v4 := int32(nox_float2int(C.float(float32(float64(obj2.CollideP2.Y) * 0.043478262))))
 		var a1 C.int2
 		for i := v2; i <= v4; i++ {
 			a1.field_4 = C.int(i)

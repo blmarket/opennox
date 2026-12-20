@@ -15,8 +15,12 @@ import (
 
 //export sub_418830
 func sub_418830(a1, a2 C.int) C.int {
+	type teamSlotRec struct {
+		_       [60]byte
+		Field60 uint32
+	}
 	if a1 != 0 {
-		(*[16]uint32)(intPtr(a1))[15] = uint32(a2)
+		(*teamSlotRec)(intPtr(a1)).Field60 = uint32(a2)
 	}
 	return a1
 }
@@ -26,7 +30,7 @@ func nox_xxx_teamCheckSmth_418C60(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((*[12]uint32)(intPtr(a1))[11])
+	return C.int((*server.Team)(intPtr(a1)).Field44)
 }
 
 //export sub_418C70
@@ -56,9 +60,14 @@ func nox_xxx_servCompareTeams_419150(a1, a2 C.int) C.int {
 
 //export sub_422140
 func sub_422140(a1 C.int) C.int {
+	type sentinelRec struct {
+		_      [3660]byte
+		Marker [2]uint32
+	}
 	if a1 != 0 {
-		(*[917]uint32)(intPtr(a1))[915] = 0xDEADFACE
-		(*[917]uint32)(intPtr(a1))[916] = 0xDEADFACE
+		r := (*sentinelRec)(intPtr(a1))
+		r.Marker[0] = 0xDEADFACE
+		r.Marker[1] = 0xDEADFACE
 	}
 	return a1
 }
@@ -69,7 +78,7 @@ func nox_xxx_monsterGetSoundSet_424300(a1 *C.nox_object_t) unsafe.Pointer {
 	if p == nil || uint8(AsObjectP(p).ObjClass)&2 == 0 {
 		return nil
 	}
-	return (*[123]unsafe.Pointer)(AsObjectP(p).UpdateData)[122]
+	return asMonsterUpdate(AsObjectP(p).UpdateData).SoundSet122
 }
 
 //export nox_xxx_setNPCVoiceSet_424320
@@ -81,40 +90,47 @@ func nox_xxx_setNPCVoiceSet_424320(a1, a2 C.int) C.int {
 	if uint8(AsObjectP(p).ObjClass)&2 == 0 {
 		return 0
 	}
-	(*[123]uint32)(AsObjectP(p).UpdateData)[122] = uint32(a2)
+	asMonsterUpdate(AsObjectP(p).UpdateData).SoundSet122 = intPtr(a2)
 	return 1
 }
 
 // Bit streams: a pointer to the current byte, and the index of the current bit in it.
+type bitStream struct {
+	Ptr uintptr
+	Bit uint8
+}
 
 // bitReaderInit starts the stream st to read buf, and returns its first bit.
 func bitReaderInit(st, buf unsafe.Pointer) uint8 {
-	*(*uint32)(st) = uint32(uintptr(buf))
-	(*[5]uint8)(st)[4] = 0
+	s := (*bitStream)(st)
+	s.Ptr = uintptr(buf)
+	s.Bit = 0
 	return *(*uint8)(buf) & 1
 }
 
 // bitWriterInit starts the stream st to write buf, with v as its first byte.
 func bitWriterInit(st, buf unsafe.Pointer, v uint8) {
-	*(*uint32)(st) = uint32(uintptr(buf))
-	(*[5]uint8)(st)[4] = 0
+	s := (*bitStream)(st)
+	s.Ptr = uintptr(buf)
+	s.Bit = 0
 	*(*uint8)(buf) = v
 }
 
 // bitStreamNext moves the stream at p to its next bit, and returns the index of the bit.
 func bitStreamNext(p unsafe.Pointer, clearByte bool) uint8 {
-	k := (*[5]uint8)(p)[4] + 1
-	(*[5]uint8)(p)[4] = k
+	s := (*bitStream)(p)
+	k := s.Bit + 1
+	s.Bit = k
 	if k == 8 {
-		(*[5]uint8)(p)[4] = 0
-		b := &unsafe.Slice((*uint8)(*(*unsafe.Pointer)(p)), 2)[1]
-		*(*uint32)(p) = uint32(uintptr(unsafe.Pointer(b)))
+		s.Bit = 0
+		b := &unsafe.Slice((*uint8)(unsafe.Pointer(s.Ptr)), 2)[1]
+		s.Ptr = uintptr(unsafe.Pointer(b))
 		if clearByte {
 			*b = 0
 		}
 	}
 	// The C code shifts by it, which x86 takes modulo 32.
-	return (*[5]uint8)(p)[4] & 31
+	return s.Bit & 31
 }
 
 // bitRead reads the next bit of the stream st.
@@ -152,64 +168,75 @@ func sub_425520(a1 C.int, a2 C.char) C.char {
 	return C.char(bitWrite(intPtr(a1), int8(a2)))
 }
 
+type listNode struct {
+	Next uintptr
+	Prev uintptr
+	List uintptr
+}
+
 //export nox_common_list_clear_425760
 func nox_common_list_clear_425760(list *C.nox_list_item_t) {
 	// (As words: the stores of Go pointers see the old values, which can be of no pointers, as of
 	// new memory.)
-	p := unsafe.Pointer(list)
-	*(*uint32)(p) = uint32(uintptr(p))
-	(*[3]uint32)(p)[1] = uint32(uintptr(p))
-	(*[3]uint32)(p)[2] = uint32(uintptr(p))
+	n := (*listNode)(unsafe.Pointer(list))
+	self := uintptr(unsafe.Pointer(list))
+	n.Next = self
+	n.Prev = self
+	n.List = self
 }
 
 //export sub_425770
 func sub_425770(a1 unsafe.Pointer) unsafe.Pointer {
-	*(*uint32)(a1) = uint32(uintptr(a1))
-	(*[3]uint32)(a1)[1] = uint32(uintptr(a1))
-	(*[3]uint32)(a1)[2] = 0
+	n := (*listNode)(a1)
+	self := uintptr(a1)
+	n.Next = self
+	n.Prev = self
+	n.List = 0
 	return a1
 }
 
 //export sub_4258C0
 func sub_4258C0(a1 **C.uint32_t, a2 C.int) *C.uint32_t {
 	// The item a2 of the list, from 0, or nil.
-	head := unsafe.Pointer(a1)
-	res := *(*unsafe.Pointer)(head)
+	head := uintptr(unsafe.Pointer(a1))
+	res := (*listNode)(unsafe.Pointer(a1)).Next
 	if res == head {
 		return nil
 	}
 	for n := a2; n != 0; n-- {
-		res = *(*unsafe.Pointer)(res)
+		res = (*listNode)(unsafe.Pointer(res)).Next
 		if res == head {
 			return nil
 		}
 	}
-	return (*C.uint32_t)(res)
+	return (*C.uint32_t)(unsafe.Pointer(res))
 }
 
 //export sub_425900
 func sub_425900(a1, a2 *C.uint32_t) *C.uint32_t {
 	// Inserts a2 first in the list.
-	head, it := unsafe.Pointer(a1), unsafe.Pointer(a2)
-	(*[2]uint32)(it)[1] = uint32(uintptr(head))
-	*(*uint32)(it) = *(*uint32)(head)
-	*(*uint32)(head) = uint32(uintptr(it))
-	(*[2]uint32)(*(*unsafe.Pointer)(it))[1] = uint32(uintptr(it))
+	head := (*listNode)(unsafe.Pointer(a1))
+	it := (*listNode)(unsafe.Pointer(a2))
+	it.Prev = uintptr(unsafe.Pointer(a1))
+	it.Next = head.Next
+	head.Next = uintptr(unsafe.Pointer(a2))
+	(*listNode)(unsafe.Pointer(it.Next)).Prev = uintptr(unsafe.Pointer(a2))
 	return a2
 }
 
 //export nox_common_list_remove_425920
 func nox_common_list_remove_425920(a1 unsafe.Pointer) {
-	*(*uint32)((*[2]unsafe.Pointer)(a1)[1]) = *(*uint32)(a1)
-	(*[2]uint32)(*(*unsafe.Pointer)(a1))[1] = (*[2]uint32)(a1)[1]
-	*(*uint32)(a1) = uint32(uintptr(a1))
-	(*[2]uint32)(a1)[1] = uint32(uintptr(a1))
+	n := (*listNode)(a1)
+	(*listNode)(unsafe.Pointer(n.Prev)).Next = n.Next
+	(*listNode)(unsafe.Pointer(n.Next)).Prev = n.Prev
+	n.Next = uintptr(a1)
+	n.Prev = uintptr(a1)
 }
 
 //export sub_425960
 func sub_425960(a1 C.int) C.int {
-	last := (*[2]uint32)(intPtr(a1))[1]
-	if (*[3]uint32)(intPtr(C.int(last)))[2] != last {
+	last := (*listNode)(intPtr(a1)).Prev
+	if (*listNode)(unsafe.Pointer(last)).List != last {
 		return C.int(last)
 	}
 	return 0
@@ -217,10 +244,11 @@ func sub_425960(a1 C.int) C.int {
 
 //export nox_xxx_journalUpdateEntry_4276B0
 func nox_xxx_journalUpdateEntry_4276B0(a1 *C.nox_playerInfo, a2 *C.char, a3 C.short) C.int {
-	for e := (*[912]unsafe.Pointer)(unsafe.Pointer(a1))[911]; e != nil; e = (*[17]unsafe.Pointer)(e)[16] {
-		if cstrEq(e, unsafe.Pointer(a2)) {
-			(*[37]uint16)(e)[36] = uint16(a3)
-			return C.int(uintptr(e))
+	pl := (*server.Player)(unsafe.Pointer(a1))
+	for e := pl.Journal; e != nil; e = e.Next {
+		if cstrEq(unsafe.Pointer(&e.EntryBuf[0]), unsafe.Pointer(a2)) {
+			e.Field3 = uint16(a3)
+			return C.int(uintptr(unsafe.Pointer(e)))
 		}
 	}
 	return 0

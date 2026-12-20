@@ -23,6 +23,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
@@ -54,10 +55,10 @@ func nox_xxx_updateWaterBarrel_53CB90(a1 C.int) {
 func nox_xxx_waterBarrel_53CC30(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
-	p2 := intPtr(a2)
+	p2 := (*types.Pointf)(intPtr(a2))
 	if uint32(obj1.ObjClass)&0x2000 != 0 {
-		v3 := float64(*(*float32)(p2) - obj1.PosVec.X)
-		v4 := float64((*[2]float32)(p2)[1] - obj1.PosVec.Y)
+		v3 := float64(p2.X - obj1.PosVec.X)
+		v4 := float64(p2.Y - obj1.PosVec.Y)
 		if math.Sqrt(v4*v4+v3*v3)-float64(obj1.Shape.Circle.R) <= 40.0 {
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 			*memmap.PtrUint32(0x5D4594, 2488664) = 1
@@ -244,19 +245,23 @@ func nox_xxx_toxicCloudPoison_53D9D0(a1, a2 C.int) {
 
 //export nox_xxx_updateFlag_53DDF0
 func nox_xxx_updateFlag_53DDF0(a1 C.int) C.int {
+	type flagUpdateData struct {
+		Pos   types.Pointf
+		Frame uint32
+	}
 	v1 := intPtr(a1)
-	v2 := AsObjectP(v1).UpdateData
-	result := C.int((*[3]uint32)(v2)[2])
+	v2 := (*flagUpdateData)(AsObjectP(v1).UpdateData)
+	result := C.int(v2.Frame)
 	if result != 0 {
 		v4 := sub_4ECBD0(a1)
-		v5 := (*[3]uint32)(v2)[2]
+		v5 := v2.Frame
 		v7 := uint8(AsObjectP(v1).TeamVal.ID)
 		result = C.int(3 * gameFPS())
 		if gameFrame()-v5 > 30*gameFPS() {
 			nox_xxx_aud_501960(305, (*nox_object_t)(v1), 0, 0)
-			(*[3]uint32)(v2)[2] = 0
+			v2.Frame = 0
 			sub_4E82C0(C.uchar(v7), 0, C.char(v4), 0)
-			nox_xxx_unitMove_4E7010((*nox_object_t)(v1), (*C.float2)(v2))
+			nox_xxx_unitMove_4E7010((*nox_object_t)(v1), (*C.float2)(unsafe.Pointer(&v2.Pos)))
 			result = nox_xxx_netInformTextMsg2_4DA180(8, (*C.uchar)(unsafe.Pointer(&v4)))
 		}
 	}
@@ -265,13 +270,17 @@ func nox_xxx_updateFlag_53DDF0(a1 C.int) C.int {
 
 //export nox_xxx_updateCrown_53E1D0
 func nox_xxx_updateCrown_53E1D0(a1 C.int) {
+	type crownUpdateData struct {
+		Prev   *server.Object
+		Holder *server.Object
+	}
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	v1 := obj1.UpdateData
-	v2 := (*[2]unsafe.Pointer)(v1)[1]
-	if v2 == nil || (*[5]uint32)(v2)[4]&0x8020 != 0 {
-		if p0 := *(*unsafe.Pointer)(v1); p0 != nil && (*[17]uint8)(p0)[16]&0x20 != 0 {
-			*(*uint32)(v1) = 0
+	v1 := (*crownUpdateData)(obj1.UpdateData)
+	v2 := v1.Holder
+	if v2 == nil || uint32(v2.ObjFlags)&0x8020 != 0 {
+		if p0 := v1.Prev; p0 != nil && uint8(p0.ObjFlags)&0x20 != 0 {
+			v1.Prev = nil
 		}
 		v3 := unsafe.Pointer(obj1.ObjOwner)
 		if v3 != nil {
@@ -292,7 +301,7 @@ func nox_xxx_updateCrown_53E1D0(a1 C.int) {
 			}
 		}
 	} else {
-		C.sub_4F3400(C.int(uintptr(v2)), a1, 1)
+		C.sub_4F3400(C.int(uintptr(unsafe.Pointer(v2))), a1, 1)
 	}
 }
 
@@ -311,11 +320,11 @@ func nox_xxx_recalculateArmorVal_53E300(a1 *C.uint32_t) C.int {
 	}
 	result := uint32(obj1.ObjClass)
 	if result&4 != 0 {
-		result = uint32(uintptr(AsObjectP(p1).UpdateData))
-		(*[58]float32)(intPtr(C.int(result)))[57] = v4
+		result = uint32(uintptr(obj1.UpdateData))
+		asPlayerUpdate(obj1.UpdateData).Field57 = math.Float32bits(v4)
 	} else if result&2 != 0 {
 		result = math.Float32bits(v4)
-		(*[519]float32)(obj1.UpdateData)[518] = v4
+		asMonsterUpdate(obj1.UpdateData).Field518 = result
 	}
 	return C.int(result)
 }
@@ -468,9 +477,9 @@ func nox_xxx_mobHealSomeone_5411A0(a3p *nox_object_t) C.int {
 	}
 	v2 := uint32(asMonsterUpdate(v1).StatusFlags)
 	if v2&0x800 != 0 {
-		v3 := unsafe.Pointer(AsObjectP(p3).HealthData)
-		v4 := (*[3]uint16)(v3)[2]
-		if v4 != 0 && *(*uint16)(v3) < v4>>1 {
+		v3 := AsObjectP(p3).HealthData
+		v4 := v3.Max
+		if v4 != 0 && v3.Cur < v4>>1 {
 			nox_xxx_monsterCast_540A30(a3p, 41, a3p)
 			return 0
 		}
@@ -550,13 +559,12 @@ func nox_xxx_mobActionMoveTo_5443F0(a1 C.int) C.char {
 	}
 	mud := (*server.MonsterUpdateData)(v2)
 	act4 := &mud.AIStack[mud.AIStackInd]
-	v4 := unsafe.Pointer(act4)
 	if sub_50A040(a1) == 3 {
 		v5 := float64(asMonsterUpdate(v2).Field329) * 3.0
 		v14 := float64(float32(v5))
 		v6 := v5 + 30.0
-		v7 := float64((*[3]float32)(v4)[1] - AsObjectP(v1).PosVec.X)
-		v8 := float64((*[3]float32)(v4)[2] - AsObjectP(v1).PosVec.Y)
+		v7 := float64(math.Float32frombits(uint32(act4.Args[0])) - AsObjectP(v1).PosVec.X)
+		v8 := float64(math.Float32frombits(uint32(act4.Args[1])) - AsObjectP(v1).PosVec.Y)
 		v9 := v8*v8 + v7*v7
 		if v9 >= v14*v14 {
 			if v9 > v6*v6 {
@@ -572,7 +580,7 @@ func nox_xxx_mobActionMoveTo_5443F0(a1 C.int) C.char {
 		if v10 == 1 {
 			asMonsterUpdate(v2).Field135 = gameFrame()
 		}
-		if v10 == 0 && sub_547F10() == 0 && (*[4]uint32)(v4)[3] == 0 {
+		if v10 == 0 && sub_547F10() == 0 && act4.Args[2] == 0 {
 			C.nox_xxx_mobCalcDir_533CC0(a1, (*C.float)(unsafe.Pointer(&act4.Args[0])))
 			nox_xxx_monsterPopAction_50A160((*nox_object_t)(v1))
 		}
@@ -625,9 +633,9 @@ func nox_xxx_mobActionDodge_544640(a1 C.int) {
 			nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v1), 5) == 0 &&
 			nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v1), 28) == 0 {
 			mud := (*server.MonsterUpdateData)(v2)
-			act := unsafe.Pointer(&mud.AIStack[mud.AIStackInd])
-			v3 := float64((*[3]float32)(act)[1] - AsObjectP(v1).PosVec.X)
-			v4 := float64((*[3]float32)(act)[2] - AsObjectP(v1).PosVec.Y)
+			act := &mud.AIStack[mud.AIStackInd]
+			v3 := float64(math.Float32frombits(uint32(act.Args[0])) - AsObjectP(v1).PosVec.X)
+			v4 := float64(math.Float32frombits(uint32(act.Args[1])) - AsObjectP(v1).PosVec.Y)
 			v7 := float64(float32(v4))
 			v5 := math.Sqrt(v4*v7+v3*v3) + 0.000099999997
 			v8 := float64(float32(v5))
@@ -690,18 +698,17 @@ func nox_xxx_mobActionPickupObject_544B90(a1 C.int) C.char {
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
 	mud := (*server.MonsterUpdateData)(v1)
-	v2 := unsafe.Pointer(&mud.AIStack[mud.AIStackInd])
-	v3 := (*[2]unsafe.Pointer)(v2)[1]
+	v2 := &mud.AIStack[mud.AIStackInd]
+	v3 := unsafe.Pointer(v2.Args[0])
 	target := AsObjectP(v3)
 	if v3 != nil {
 		v4 := float64(target.PosVec.X - obj1.PosVec.X)
 		v5 := float64(target.PosVec.Y - obj1.PosVec.Y)
 		if v5*v5+v4*v4 < 5625.0 {
 			if nox_xxx_unitCanInteractWith_5370E0((*nox_object_t)(p1), (*nox_object_t)(v3), 0) != 0 {
-				nox_xxx_inventoryServPlace_4F36F0((*nox_object_t)(p1), (*nox_object_t)((*[2]unsafe.Pointer)(v2)[1]), 1, 1)
-				v6 := (*[2]unsafe.Pointer)(v2)[1]
-				if (*[13]uint8)(v6)[12]&0x10 != 0 {
-					nox_xxx_useByNetCode_53F8E0(a1, C.int(uintptr(v6)))
+				nox_xxx_inventoryServPlace_4F36F0((*nox_object_t)(p1), (*nox_object_t)(v3), 1, 1)
+				if byte(target.ObjSubClass)&0x10 != 0 {
+					nox_xxx_useByNetCode_53F8E0(a1, C.int(uintptr(v3)))
 				}
 			}
 		}
@@ -755,9 +762,9 @@ func nox_xxx_mobActionDead2_544EC0(a1 C.int) {
 		}
 	} else {
 		nox_xxx_unitRemoveFromUpdatable_4DA920((*nox_object_t)(p1))
-		(*[187]uint32)(p1)[186] = 0
+		obj1.Update = nil
 		sub_544F70(a1)
-		if (*[93]uint8)(unsafe.Pointer(asMonsterUpdate(v1).MonsterDef))[92]&1 != 0 {
+		if byte(asMonsterUpdate(v1).MonsterDef.StatusFlags92)&1 != 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 		}
 	}

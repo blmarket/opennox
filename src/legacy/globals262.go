@@ -76,34 +76,34 @@ func nox_xxx_tileNFromPoint_411160(a1 *C.float2) C.int {
 	var v16 [2]C.int
 	if v4 <= v5 {
 		if 46-v4 <= v5 {
-			cell := unsafe.Pointer(&unsafe.Slice(rows[i], 128)[j])
-			result = C.int(int32((*[7]uint32)(cell)[6]))
-			if f10 := (*C.int)((*[11]unsafe.Pointer)(cell)[10]); f10 != nil {
+			cell := &unsafe.Slice(rows[i], 128)[j]
+			result = cell.field_6
+			if f10 := (*C.int)(cell.field_10); f10 != nil {
 				v16[0] = C.int(v4)
 				v16[1] = C.int(v5 - 23)
 				result = sub_411350(f10, &v16[0], result)
 			}
 		} else {
-			cell := unsafe.Pointer(&unsafe.Slice(rows[i-1], 128)[j])
-			result = C.int(int32((*[7]uint32)(cell)[1]))
-			if f5 := (*C.int)((*[11]unsafe.Pointer)(cell)[5]); f5 != nil {
+			cell := &unsafe.Slice(rows[i-1], 128)[j]
+			result = cell.field_1
+			if f5 := (*C.int)(cell.field_5); f5 != nil {
 				v16[1] = C.int(v5)
 				v16[0] = C.int(v4 + 23)
 				result = sub_411350(f5, &v16[0], result)
 			}
 		}
 	} else if 46-v4 <= v5 {
-		cell := unsafe.Pointer(&unsafe.Slice(rows[i], 128)[j])
-		result = C.int(int32((*[7]uint32)(cell)[1]))
-		if f5 := (*C.int)((*[11]unsafe.Pointer)(cell)[5]); f5 != nil {
+		cell := &unsafe.Slice(rows[i], 128)[j]
+		result = cell.field_1
+		if f5 := (*C.int)(cell.field_5); f5 != nil {
 			v16[1] = C.int(v5)
 			v16[0] = C.int(v4 - 23)
 			result = sub_411350(f5, &v16[0], result)
 		}
 	} else {
-		cell := unsafe.Pointer(&unsafe.Slice(rows[i], 128)[j-1])
-		result = C.int(int32((*[7]uint32)(cell)[6]))
-		if f10 := (*C.int)((*[11]unsafe.Pointer)(cell)[10]); f10 != nil {
+		cell := &unsafe.Slice(rows[i], 128)[j-1]
+		result = cell.field_6
+		if f10 := (*C.int)(cell.field_10); f10 != nil {
 			v16[0] = C.int(v4)
 			v16[1] = C.int(v5 + 23)
 			result = sub_411350(f10, &v16[0], result)
@@ -162,9 +162,9 @@ func nox_xxx_initSinCosTables_414C90() C.char {
 
 //export sub_415BD0
 func sub_415BD0(a1 C.int) C.double {
-	p := intPtr(a1)
-	if (*[3]uint32)(p)[2]&0x2000000 != 0 {
-		if v1 := nox_xxx_equipClothFindDefByTT_413270(int32((*[3]uint16)(p)[2])); v1 != nil {
+	obj := AsObjectP(intPtr(a1))
+	if uint32(obj.ObjClass)&0x2000000 != 0 {
+		if v1 := nox_xxx_equipClothFindDefByTT_413270(int32(obj.TypeInd)); v1 != nil {
 			return C.double((*server.Modifier)(v1).DamageCoeffOrArmor64)
 		}
 	}
@@ -173,6 +173,10 @@ func sub_415BD0(a1 C.int) C.double {
 
 //export nox_xxx_itemApplyDefendEffect_415C00
 func nox_xxx_itemApplyDefendEffect_415C00(a1 C.int) C.double {
+	type modDefendEff struct {
+		_        [76]byte
+		DefendFn unsafe.Pointer
+	}
 	p := intPtr(a1)
 	if uint32(AsObjectP(p).ObjClass)&0x2000000 == 0 {
 		return 0.0
@@ -184,7 +188,7 @@ func nox_xxx_itemApplyDefendEffect_415C00(a1 C.int) C.double {
 	}
 	v6 := C.float((*server.Modifier)(v2).DamageCoeffOrArmor64)
 	if v4 := *(*unsafe.Pointer)(v1); v4 != nil {
-		if v5 := (*[20]unsafe.Pointer)(v4)[19]; v5 != nil {
+		if v5 := (*modDefendEff)(v4).DefendFn; v5 != nil {
 			v6 = C.callModDefend262(v5, C.int(uintptr(v4)), a1, 0, a1, 0, v6)
 		}
 	}
@@ -339,10 +343,10 @@ func nox_xxx_fnFindCloseDoors_4E8340(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	if byte(obj1.ObjClass)&0x80 != 0 {
-		v2 := obj1.UpdateData
+		v2 := (*server.DoorUpdateData)(obj1.UpdateData)
 		pt := (*ntype.Point32)(intPtr(a2))
-		if (*[6]uint32)(v2)[4] == uint32(pt.X) && (*[6]uint32)(v2)[5] == uint32(pt.Y) {
-			(*[2]uint8)(v2)[1] = 0
+		if v2.GridX == int32(pt.X) && v2.GridY == int32(pt.Y) {
+			v2.Lock = 0
 			if nox_common_gameFlags_check_40A5C0(4096) {
 				sub_4E8390(C.int(uintptr(p1)))
 			}
@@ -401,11 +405,17 @@ func nox_xxx_collideFist_4EADF0(a1, a2 C.int) {
 
 //export sub_4EB250
 func sub_4EB250(a1 C.int) C.int {
+	type homingProjUpdateData struct {
+		_      [12]byte
+		Ignore uint32
+		_      [8]byte
+		State  uint8
+	}
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	v2 := obj1.UpdateData
+	v2 := (*homingProjUpdateData)(obj1.UpdateData)
 	C.dword_5d4594_1567928 = 0
-	*memmap.PtrUint32(0x5D4594, 1567932) = (*[4]uint32)(v2)[3]
+	*memmap.PtrUint32(0x5D4594, 1567932) = v2.Ignore
 	*memmap.PtrUint32(0x5D4594, 1567840) = uint32(uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner)))
 	*memmap.PtrUint32(0x5D4594, 1567924) = uint32(a1)
 	*memmap.PtrUint32(0x5D4594, 1567836) = 1259902592
@@ -419,7 +429,7 @@ func sub_4EB250(a1 C.int) C.int {
 	nox_xxx_getUnitsInRect_517C10(&a1a, C.sub_4EB340, unsafe.Pointer(&obj1.PosVec))
 	result := C.int(C.dword_5d4594_1567928)
 	if result != 0 {
-		(*[25]uint8)(v2)[24] = 2
+		v2.State = 2
 		pt := intPtr(result)
 		v4 := float64(AsObjectP(pt).PosVec.X - x)
 		v5 := float64(AsObjectP(pt).PosVec.Y - y)
@@ -458,18 +468,23 @@ func sub_4EB340(a1 *C.float, a2 C.int) {
 
 //export nox_xxx_unitInitGenerator_4F0590
 func nox_xxx_unitInitGenerator_4F0590(a1 C.int) C.int {
+	type generatorInitData struct {
+		_        [83]byte
+		MaxRates [4]byte
+		MaxCount byte
+	}
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	v1 := obj1.UpdateData
-	switch (*[88]uint8)(v1)[int(nox_xxx_getQuestStage_51A930())+83] {
+	v1 := (*generatorInitData)(obj1.UpdateData)
+	switch v1.MaxRates[int(nox_xxx_getQuestStage_51A930())] {
 	case 0:
-		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesHigh"))))
+		v1.MaxCount = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesHigh"))))
 	case 1:
-		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesNormal"))))
+		v1.MaxCount = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesNormal"))))
 	case 2:
-		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesLow"))))
+		v1.MaxCount = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesLow"))))
 	case 3:
-		(*[88]uint8)(v1)[87] = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesSingular"))))
+		v1.MaxCount = uint8(int64(nox_xxx_gamedataGetFloat_419D40(internCStr("GeneratorMaxActiveCreaturesSingular"))))
 	}
 	result := C.int(int32(uint32(obj1.ObjSubClass)))
 	switch {

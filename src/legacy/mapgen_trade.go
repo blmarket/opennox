@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of audio sample caches, trades and map generation (of GAME3_1.c, GAME4_1.c, GAME4_2.c
 // and server__system__trade.c), ported to Go. They keep their C names and signatures, for the C
@@ -30,25 +34,39 @@ func sub_4BD600(a1 *C.nox_audio_sample_cache_t) C.int {
 //export sub_4BD690
 func sub_4BD690(a1 C.int) C.int {
 	// Frees the sample entry and its data chunks to the free lists of its cache.
-	p := intPtr(a1)
-	if (*[2]uint32)(p)[1] != uint32(a1) {
-		nox_common_list_remove_425920(p)
+	type sampleEntry struct {
+		Prev   uint32
+		Next   uint32
+		_      [24]byte
+		Chunks C.nox_list_item_t
+		_      [8]byte
+		Cache  *C.nox_audio_sample_cache_t
 	}
-	chunks := &(*struct {
-		_    [32]byte
-		List C.nox_list_item_t
-	})(p).List
+	se := (*sampleEntry)(intPtr(a1))
+	if se.Next != uint32(a1) {
+		nox_common_list_remove_425920(unsafe.Pointer(se))
+	}
+	chunks := &se.Chunks
 	for i := nox_common_list_getNext_425940(chunks); i != nil; i = nox_common_list_getNext_425940(chunks) {
 		nox_common_list_remove_425920(unsafe.Pointer(i))
 		sub_487D60(C.int(uintptr(unsafe.Pointer(i))))
-		sub_4BD300((*C.uint32_t)((*[3]unsafe.Pointer)((*[14]unsafe.Pointer)(p)[13])[1]), C.int(uintptr(unsafe.Pointer(i))))
+		sub_4BD300((*C.uint32_t)(se.Cache.field_4), C.int(uintptr(unsafe.Pointer(i))))
 	}
 	nullsub_9(C.uint32_t(a1 + 24))
-	return sub_4BD300((*C.uint32_t)((*[3]unsafe.Pointer)((*[14]unsafe.Pointer)(p)[13])[2]), a1)
+	return sub_4BD300((*C.uint32_t)(se.Cache.field_8), a1)
 }
 
 //export sub_4BDB90
 func sub_4BDB90(a1 *C.nox_audio_voice_t, a2 *C.uint32_t) {
+	type voiceBufNode struct {
+		_    [12]byte
+		Data uint32
+		Size uint32
+	}
+	type sampleBufHdr struct {
+		Data uint32
+		Size uint32
+	}
 	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
 	(*[73]uint32)(unsafe.Pointer(a1))[72] = uint32(uintptr(unsafe.Pointer(a2)))
 	if a2 == nil {
@@ -57,15 +75,16 @@ func sub_4BDB90(a1 *C.nox_audio_voice_t, a2 *C.uint32_t) {
 	v2 := sub_487C80(C.int(uintptr(unsafe.Pointer(a2))))
 	a1.field_292 = C.uint32_t(v2)
 	if v2 != 0 {
-		a1.field_296 = C.uint32_t((*[5]uint32)(intPtr(v2))[3])
-		v3 := C.uint32_t((*[5]uint32)(intPtr(v2))[4])
+		n := (*voiceBufNode)(intPtr(v2))
+		a1.field_296 = C.uint32_t(n.Data)
+		v3 := C.uint32_t(n.Size)
 		a1.field_300 = v3
 		a1.field_304 = v3
 		*a2 = 0
 	} else {
-		v4 := unsafe.Pointer(a1.field_288)
-		a1.field_296 = C.uint32_t(*(*uint32)(v4))
-		v5 := C.uint32_t((*[2]uint32)(v4)[1])
+		v4 := (*sampleBufHdr)(unsafe.Pointer(a1.field_288))
+		a1.field_296 = C.uint32_t(v4.Data)
+		v5 := C.uint32_t(v4.Size)
 		a1.field_300 = v5
 		a1.field_304 = v5
 	}
@@ -75,7 +94,7 @@ func sub_4BDB90(a1 *C.nox_audio_voice_t, a2 *C.uint32_t) {
 func nox_xxx_tradeSetPlayer_50F370(a1 *C.nox_trade_session_t, a2 C.int) *C.nox_trade_session_t {
 	a1.field_0 = 1
 	if uint8(AsObjectP(intPtr(a2)).ObjClass)&4 != 0 {
-		(*[71]uint32)(AsObjectP(intPtr(a2)).UpdateData)[70] = uint32(uintptr(unsafe.Pointer(a1)))
+		asPlayerUpdate(AsObjectP(intPtr(a2)).UpdateData).Trade70 = (*server.TradeSession)(unsafe.Pointer(a1))
 	}
 	return a1
 }
@@ -86,11 +105,11 @@ func sub_50F490(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 	if uint8(AsObjectP(intPtr(a2)).ObjClass)&4 == 0 {
 		return a2
 	}
-	ud := AsObjectP(intPtr(a2)).UpdateData
-	if (*[71]unsafe.Pointer)(ud)[70] == unsafe.Pointer(a1) {
-		(*[71]uint32)(ud)[70] = 0
+	ud := asPlayerUpdate(AsObjectP(intPtr(a2)).UpdateData)
+	if ud.Trade70 == (*server.TradeSession)(unsafe.Pointer(a1)) {
+		ud.Trade70 = nil
 	}
-	return C.int(uintptr(ud))
+	return C.int(uintptr(unsafe.Pointer(ud)))
 }
 
 //export sub_50FD20
@@ -111,7 +130,7 @@ func sub_50FD20(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 func sub_50FFE0(a1 *C.nox_trade_item_t, a2 C.int) *C.nox_trade_item_t {
 	// The trade item of the object with the net code a2.
 	for it := a1; it != nil; it = it.next {
-		if (*[10]uint32)(unsafe.Pointer(it.item))[9] == uint32(a2) {
+		if AsObjectP(unsafe.Pointer(it.item)).NetCode == uint32(a2) {
 			return it
 		}
 	}
@@ -120,7 +139,7 @@ func sub_50FFE0(a1 *C.nox_trade_item_t, a2 C.int) *C.nox_trade_item_t {
 
 //export sub_510DE0
 func sub_510DE0(a1, a2 C.int) C.int {
-	s := (*C.nox_trade_session_t)((*[71]unsafe.Pointer)(AsObjectP(intPtr(a1)).UpdateData)[70])
+	s := (*C.nox_trade_session_t)(unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Trade70))
 	if s == nil {
 		return 0
 	}
@@ -196,29 +215,31 @@ func nox_xxx_mapGenDecorChkLimit_524220(a1 *C.int, a2 *C.nox_mapgen_decor_t) C.c
 			s[2+k] -= f
 		}
 	}
-	d := uint32(uintptr(unsafe.Pointer(a2)))
-	i := s[0]
-	var prev unsafe.Pointer
-	for i != 0 && i != d {
-		prev = intPtr(C.int(i))
-		i = (*[56]uint32)(prev)[55]
+	d := a2
+	i := (*C.nox_mapgen_decor_t)(intPtr(C.int(s[0])))
+	var prev *C.nox_mapgen_decor_t
+	for i != nil && i != d {
+		prev = i
+		i = i.next
 	}
+	lastNext := uint32(uintptr(unsafe.Pointer(i)))
 	if prev != nil {
-		i = uint32(uintptr(unsafe.Pointer(a2.next)))
-		(*[56]uint32)(prev)[55] = i
+		prev.next = a2.next
+		lastNext = uint32(uintptr(unsafe.Pointer(a2.next)))
 	} else {
 		s[0] = uint32(uintptr(unsafe.Pointer(a2.next)))
 	}
 	if s[0] != 0 {
-		last := intPtr(C.int(s[0]))
-		for i = (*[56]uint32)(last)[55]; i != 0; i = (*[56]uint32)(last)[55] {
-			last = intPtr(C.int(i))
+		last := (*C.nox_mapgen_decor_t)(intPtr(C.int(s[0])))
+		for last.next != nil {
+			last = last.next
 		}
-		(*[56]uint32)(last)[55] = d
+		last.next = d
+		lastNext = 0
 	} else {
-		s[0] = d
+		s[0] = uint32(uintptr(unsafe.Pointer(d)))
 	}
 	a2.next = nil
 	a2.field_66 = 1
-	return C.char(int8(uint8(i)))
+	return C.char(int8(uint8(lastNext)))
 }

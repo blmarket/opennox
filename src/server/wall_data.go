@@ -27,6 +27,7 @@ type DoorUpdateData struct {
 	Velocity     float32
 	Next         *DoorUpdateData
 	Direction    uint16
-	_            [6]byte
+	_            [2]byte
+	Field44      uint32
 	Field48      byte
 }

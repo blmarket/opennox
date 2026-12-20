@@ -11,10 +11,22 @@ import "unsafe"
 
 //export sub_4BC720
 func sub_4BC720(a1 C.int) C.int {
-	p := intPtr(a1)
-	typ := (*[77]unsafe.Pointer)(p)[76]
-	(*[109]uint32)(p)[108] = uint32((*[33]uint8)(typ)[27]) * (uint32((*[33]uint8)(typ)[32]) + 1)
-	return C.int(uintptr(typ))
+	type monsterGenType struct {
+		_ [27]byte
+		A uint8
+		_ [4]byte
+		B uint8
+	}
+	type monsterGenRec struct {
+		_     [304]byte
+		Type  *monsterGenType
+		_     [124]byte
+		Value uint32
+	}
+	r := (*monsterGenRec)(intPtr(a1))
+	typ := r.Type
+	r.Value = uint32(typ.A) * (uint32(typ.B) + 1)
+	return C.int(uintptr(unsafe.Pointer(typ)))
 }
 
 //export nox_xxx_updDrawMonsterGen_4BC920
@@ -42,36 +54,46 @@ func sub_4BD300(a1 *C.uint32_t, a2 C.int) C.int {
 
 //export sub_4BD420
 func sub_4BD420(a1 *C.nox_audio_sample_cache_t, a2 C.int) *C.uint32_t {
+	type audioCacheEntry struct {
+		_      [16]byte
+		ID     uint32
+		Active uint32
+	}
 	list := unsafe.Pointer(&a1.list)
 	for it := *(*unsafe.Pointer)(list); it != list; it = *(*unsafe.Pointer)(it) {
-		if (*[6]uint32)(it)[4] == uint32(a2) && (*[6]uint32)(it)[5] != 0 {
+		e := (*audioCacheEntry)(it)
+		if e.ID == uint32(a2) && e.Active != 0 {
 			return (*C.uint32_t)(it)
 		}
 	}
 	return nil
 }
 
+type refCountRec struct {
+	_     [12]byte
+	Count int32
+}
+
 //export sub_4BD650
 func sub_4BD650(a1 C.int) C.int {
-	p := intPtr(a1)
-	(*[4]uint32)(p)[3] = (*[4]uint32)(p)[3] + 1
+	(*refCountRec)(intPtr(a1)).Count++
 	return a1
 }
 
 //export sub_4BD660
 func sub_4BD660(a1 C.int) C.int {
-	p := intPtr(a1)
-	res := C.int((*[4]uint32)(p)[3] - 1)
-	(*[4]uint32)(p)[3] = uint32(res)
+	r := (*refCountRec)(intPtr(a1))
+	res := r.Count - 1
+	r.Count = res
 	if res < 0 {
-		(*[4]uint32)(p)[3] = 0
+		r.Count = 0
 	}
-	return res
+	return C.int(res)
 }
 
 //export sub_4BD680
 func sub_4BD680(a1 C.int) C.int {
-	return C.int((*[4]uint32)(intPtr(a1))[3])
+	return C.int((*refCountRec)(intPtr(a1)).Count)
 }
 
 //export sub_4BD710
@@ -81,23 +103,25 @@ func sub_4BD710(a1 C.int) C.int {
 
 //export sub_4BDB20
 func sub_4BDB20(a1 C.int) C.int {
-	p := intPtr(a1)
-	(*[32]uint32)(p)[31] = (*[32]uint32)(p)[31] | 0x10
+	(*C.nox_audio_voice_t)(intPtr(a1)).field_124 |= 0x10
 	return a1
 }
 
 //export sub_4BDB30
 func sub_4BDB30(a1 C.int) C.int {
-	p := intPtr(a1)
-	(*[32]uint32)(p)[31] = (*[32]uint32)(p)[31] & 0xFFFFFFEF
+	(*C.nox_audio_voice_t)(intPtr(a1)).field_124 &^= 0x10
 	return a1
 }
 
 //export sub_4BDC00
 func sub_4BDC00(a1 C.int) C.int {
-	p := intPtr(a1)
-	(*[3]uint32)(p)[2] = 0
-	(*[3]uint32)(p)[1] = 0
+	type voiceRangeRec struct {
+		_    uint32
+		A, B uint32
+	}
+	r := (*voiceRangeRec)(intPtr(a1))
+	r.B = 0
+	r.A = 0
 	return a1
 }
 
@@ -145,11 +169,15 @@ func sub_4C1760(a1, a2 C.int) C.int {
 
 //export sub_4C18E0
 func sub_4C18E0(a1 C.int, a2 *C.uint32_t) C.int {
-	p := unsafe.Pointer(a2)
-	if (*[2]uint32)(p)[1] == 0 {
+	type shopItemSlot struct {
+		Draw   unsafe.Pointer
+		Active uint32
+	}
+	slot := (*shopItemSlot)(unsafe.Pointer(a2))
+	if slot.Active == 0 {
 		return 1
 	}
-	obj := *(*unsafe.Pointer)(p)
+	obj := slot.Draw
 	if AsDrawableP(obj).TypeIDVal != uint32(a1) || uint32(AsDrawableP(obj).ObjClass)&0x13001000 != 0 {
 		return 0
 	}
@@ -167,14 +195,22 @@ func sub_4C2BE0() C.int { return 1 }
 
 //export sub_4C3210
 func sub_4C3210(a1 C.int) C.int {
-	(*[3]uint32)(intPtr(a1))[2] = 0
+	type slotClearRec struct {
+		_      [8]byte
+		Field8 uint32
+	}
+	(*slotClearRec)(intPtr(a1)).Field8 = 0
 	return a1
 }
 
 //export sub_4CAF80
 func sub_4CAF80(a1, a2, a3, a4 C.int) C.int {
+	type sliderRec struct {
+		_     [32]byte
+		Value uint32
+	}
 	if a2 == 16416 && a3 >= 0 && a3 <= 100 {
-		(*[9]uint32)(intPtr(a1))[8] = uint32(a3)
+		(*sliderRec)(intPtr(a1)).Value = uint32(a3)
 	}
 	return 0
 }

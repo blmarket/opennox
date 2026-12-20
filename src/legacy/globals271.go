@@ -17,6 +17,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
@@ -178,7 +179,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			return
 		}
 	}
-	if int8((*[18]uint8)(p1)[17]) < 0 {
+	if uint32(obj1.ObjFlags)&0x8000 != 0 {
 		return
 	}
 	v44 := nox_xxx_monsterGetSoundSet_424300(a1p)
@@ -243,11 +244,11 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 		if uint8(gameFrame())&0xF == 0 && (sub_5343C0(u1) != 0 || nox_xxx_monsterCanAttackAtWill_534390(a1p) != 0) {
 			if nox_xxx_checkMobAction_50A0D0(a1p, 4) != 0 && nox_xxx_mobActionGet_50A020(u1) != 4 &&
 				nox_xxx_checkMobAction_50A0D0(a1p, 15) == 0 {
-				if v17 := unsafe.Pointer(nox_xxx_enemyAggro_5335D0(a1p, 100.0)); v17 != nil && (*[9]uint8)(v17)[8]&6 != 0 {
+				if v17 := unsafe.Pointer(nox_xxx_enemyAggro_5335D0(a1p, 100.0)); v17 != nil && byte(AsObjectP(v17).ObjClass)&6 != 0 {
 					v18 := uint32(asMonsterUpdate(v2).StatusFlags) | 0x200
-					v19 := uint32(uintptr(unsafe.Pointer(asMonsterUpdate(v2).CurrentEnemy)))
+					v19 := asMonsterUpdate(v2).CurrentEnemy
 					asMonsterUpdate(v2).StatusFlags = object.MonsterStatus(v18)
-					(*[131]uint32)(p1)[130] = v19
+					AsObjectP(p1).Obj130 = v19
 					AsObjectP(p1).Field131 = 11
 					AsObjectP(p1).Frame134 = gameFrame()
 				}
@@ -335,7 +336,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			return
 		}
 		if nox_common_gameFlags_check_40A5C0(2048) && sub_534440(u1) == 0 && nox_xxx_testUnitBuffs_4FF350(a1p, 3) == 0 &&
-			(*[93]uint8)(unsafe.Pointer(asMonsterUpdate(v2).MonsterDef))[92]&8 != 0 && nox_xxx_checkMobAction_50A0D0(a1p, 9) == 0 &&
+			byte(asMonsterUpdate(v2).MonsterDef.StatusFlags92)&8 != 0 && nox_xxx_checkMobAction_50A0D0(a1p, 9) == 0 &&
 			nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
 			if nox_xxx_monsterCheckDodgeables_547C50(u1) != 0 {
 				return
@@ -343,8 +344,8 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 		}
 		v31 := v30.Action
 		if v31 == 7 || v31 == 37 || v31 == 8 || v31 == 10 || v31 == 24 {
-			v32 := float64((*[127]float32)(v2)[125] - obj1.PosVec.X)
-			v33 := float64((*[127]float32)(v2)[126] - obj1.PosVec.Y)
+			v32 := float64(math.Float32frombits(ud.Field125) - obj1.PosVec.X)
+			v33 := float64(math.Float32frombits(ud.Field126) - obj1.PosVec.Y)
 			if v33*v33+v32*v32 > 225.0 {
 				asMonsterUpdate(v2).Field124 = gameFrame()
 				asMonsterUpdate(v2).Field125 = math.Float32bits(AsObjectP(p1).PosVec.X)
@@ -408,20 +409,25 @@ func sub_547F20(a1 C.int, a2 *C.float) C.int {
 
 //export sub_548100
 func sub_548100(a1 *C.int2, a2 C.int) {
-	v2 := nox_server_getWallAtGrid_410580(int(a1.field_0), int(a1.field_4))
-	if v2 != nil && (*[5]uint8)(v2)[4]&4 != 0 && (*[9]uint8)(intPtr(a2))[8]&6 != 0 {
-		v3 := (*[8]unsafe.Pointer)(v2)[7]
-		if (*[23]uint8)(v3)[21] == 1 && (*[23]uint8)(v3)[20]&2 != 0 {
-			(*[23]uint8)(v3)[21] = 4
-			v4 := (*[3]int32)(v3)[1]
-			(*[23]uint8)(v3)[22] = 0
-			v5 := 23 * v4
-			v10 := 23 * (*[3]int32)(v3)[2]
-			v6 := int((*[5]uint8)(v2)[1])
+	type secretWallData struct {
+		_     [4]byte
+		GridX int32
+		GridY int32
+		_     [8]byte
+		Flags byte
+		State byte
+		Timer byte
+	}
+	v2 := (*server.Wall)(nox_server_getWallAtGrid_410580(int(a1.field_0), int(a1.field_4)))
+	if v2 != nil && byte(v2.Flags4)&4 != 0 && byte(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 {
+		v3 := (*secretWallData)(v2.Data)
+		if v3.State == 1 && v3.Flags&2 != 0 {
+			v3.State = 4
+			v3.Timer = 0
 			var v9 C.float2
-			v9.field_0 = C.float(float64(v5) + 11.5)
-			v9.field_4 = C.float(float64(v10) + 11.5)
-			v7 := nox_xxx_wallFindOpenSound_410EE0(v6)
+			v9.field_0 = C.float(float64(23*v3.GridX) + 11.5)
+			v9.field_4 = C.float(float64(23*v3.GridY) + 11.5)
+			v7 := nox_xxx_wallFindOpenSound_410EE0(int(v2.Tile1))
 			v8 := nox_xxx_utilFindSound_40AF50(v7)
 			nox_xxx_audCreate_501A30(int32(v8), &v9, 0, 0)
 		}
@@ -434,14 +440,14 @@ func sub_5494C0(a1 *C.float, a2 C.int) {
 	obj1 := AsObjectP(p1)
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
-	if p2 != p1 && (uint8(int32((*[5]float32)(p1)[4]))&0x11 == 0 || uint8(int32((*[5]float32)(p1)[2]))&6 != 0) {
-		if uint8(int32((*[5]float32)(p1)[2]))&6 != 0 || (unsafe.Pointer(obj1.HealthData) != nil && obj1.HealthData.Max != 0) {
+	if p2 != p1 && (uint8(int32(math.Float32frombits(uint32(obj1.ObjFlags))))&0x11 == 0 || uint8(int32(math.Float32frombits(uint32(obj1.ObjClass))))&6 != 0) {
+		if uint8(int32(math.Float32frombits(uint32(obj1.ObjClass))))&6 != 0 || (unsafe.Pointer(obj1.HealthData) != nil && obj1.HealthData.Max != 0) {
 			if nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p2), (*nox_object_t)(p1)) != 0 || memmap.Uint32(0x5D4594, 2491568) != 0 {
 				v4 := float64(obj1.PosVec.X - obj2.PosVec.X)
 				v7 := obj1.PosVec.Y - obj2.PosVec.Y
-				v5 := memmap.PtrOff(0x587000, 194136+8*uintptr(int32(int16(obj2.Direction1))))
+				v5 := (*types.Pointf)(memmap.PtrOff(0x587000, 194136+8*uintptr(int32(int16(obj2.Direction1)))))
 				v8 := float32(math.Sqrt(float64(v7*v7)+v4*v4) + 0.001)
-				if float64(v7/v8*(*[2]float32)(v5)[1])+v4/float64(v8)*float64(*(*float32)(v5)) > 0.5 {
+				if float64(v7/v8*v5.Y)+v4/float64(v8)*float64(v5.X) > 0.5 {
 					v6 := float64(v8 - (obj1.Shape.Circle.R + obj2.Shape.Circle.R))
 					if v6 < float64(*memmap.PtrFloat32(0x5D4594, 2491572)) {
 						*memmap.PtrFloat32(0x5D4594, 2491572) = float32(v6)
@@ -625,9 +631,9 @@ func sub_54B2D0(a1 *C.int, a2 C.int, a3 *C.uint32_t) C.int {
 
 //export sub_54B810
 func sub_54B810(a1, a2 C.int, a3 *C.int, a4 *C.int2, a5 C.int) C.int {
-	p3 := unsafe.Pointer(a3)
-	p4 := unsafe.Pointer(a4)
-	v20 := *(*int32)(p4) - *(*int32)(p3)
+	p3 := (*C.int2)(unsafe.Pointer(a3))
+	p4 := a4
+	v20 := int32(p4.field_0) - int32(p3.field_0)
 	v7 := v20
 	if v20 < 0 {
 		v7 = -v7
@@ -638,43 +644,43 @@ func sub_54B810(a1, a2 C.int, a3 *C.int, a4 *C.int2, a5 C.int) C.int {
 		if v7 < 3 {
 			return 0
 		}
-		v10 := (*[2]int32)(p3)[1]
-		v11 := (*[2]int32)(p4)[1]
+		v10 := int32(p3.field_4)
+		v11 := int32(p4.field_4)
 		*memmap.PtrUint32(0x5D4594, 2491608) = 0
 		v14 := v10 - (v10-v11)/2 - 1
-		v15 := C.sub_523E30(2, a5, C.int((*[2]int32)(p3)[1]-v14))
+		v15 := C.sub_523E30(2, a5, C.int(v10-v14))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v15)))
-		a2a.field_0 = C.float(float64(*(*int32)(p3)) * 32.526913)
+		a2a.field_0 = C.float(float64(int32(p3.field_0)) * 32.526913)
 		v16 := float64(v14) * 32.526913
 		a2a.field_4 = C.float(v16)
 		nox_xxx_mapGenSetRoomPos_521880(v15, &a2a)
 		*memmap.PtrUint32(0x5D4594, 2491608)++
 		if v20 <= 0 {
-			v17 := C.sub_523E30(5, a5, C.int(*(*int32)(p3)-*(*int32)(p4)))
+			v17 := C.sub_523E30(5, a5, C.int(int32(p3.field_0)-int32(p4.field_0)))
 			a2a.field_4 = C.float(v16)
 			*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v17)))
-			a2a.field_0 = C.float(float64(*(*int32)(p4)) * 32.526913)
+			a2a.field_0 = C.float(float64(int32(p4.field_0)) * 32.526913)
 			sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 3)
 		} else {
-			v17 := C.sub_523E30(4, a5, C.int(*(*int32)(p4)-*(*int32)(p3)))
+			v17 := C.sub_523E30(4, a5, C.int(int32(p4.field_0)-int32(p3.field_0)))
 			*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v17)))
 			a2a.field_4 = C.float(v16)
-			a2a.field_0 = C.float(float64(int32(a5)+*(*int32)(p3)) * 32.526913)
+			a2a.field_0 = C.float(float64(int32(a5)+int32(p3.field_0)) * 32.526913)
 			sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 2)
 		}
 		nox_xxx_mapGenSetRoomPos_521880((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))))), &a2a)
 		*memmap.PtrUint32(0x5D4594, 2491608)++
-		v18 := C.sub_523E30(2, a5, C.int(v14-(*[2]int32)(p4)[1]-1))
+		v18 := C.sub_523E30(2, a5, C.int(v14-int32(p4.field_4)-1))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v18)))
-		a2a.field_0 = C.float(float64(*(*int32)(p4)) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]+1) * 32.526913)
+		a2a.field_0 = C.float(float64(int32(p4.field_0)) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)+1) * 32.526913)
 		nox_xxx_mapGenSetRoomPos_521880(v18, &a2a)
 		sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), (*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491620))), 0)
 	} else {
-		v8 := C.sub_523E30(2, a5, C.int((*[2]int32)(p3)[1]-(*[2]int32)(p4)[1]-1))
+		v8 := C.sub_523E30(2, a5, C.int(int32(p3.field_4)-int32(p4.field_4)-1))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v8)))
-		a2a.field_0 = C.float(float64(*(*int32)(p4)) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]+1) * 32.526913)
+		a2a.field_0 = C.float(float64(int32(p4.field_0)) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)+1) * 32.526913)
 		nox_xxx_mapGenSetRoomPos_521880(v8, &a2a)
 	}
 	*memmap.PtrUint32(0x5D4594, 2491608)++
@@ -683,9 +689,9 @@ func sub_54B810(a1, a2 C.int, a3 *C.int, a4 *C.int2, a5 C.int) C.int {
 
 //export sub_54BB20
 func sub_54BB20(a1, a2 C.int, a3 *C.int, a4 *C.uint32_t, a5 C.int) C.int {
-	p3 := unsafe.Pointer(a3)
-	p4 := unsafe.Pointer(a4)
-	v16 := (*[2]int32)(p4)[1] - (*[2]int32)(p3)[1]
+	p3 := (*C.int2)(unsafe.Pointer(a3))
+	p4 := (*C.int2)(unsafe.Pointer(a4))
+	v16 := int32(p4.field_4) - int32(p3.field_4)
 	v6 := v16
 	if v6 < 0 {
 		v6 = -v6
@@ -696,43 +702,43 @@ func sub_54BB20(a1, a2 C.int, a3 *C.int, a4 *C.uint32_t, a5 C.int) C.int {
 		if v6 < 3 {
 			return 0
 		}
-		v9 := *(*int32)(p3)
-		v10 := *(*int32)(p4) - v9
+		v9 := int32(p3.field_0)
+		v10 := int32(p4.field_0) - v9
 		*memmap.PtrUint32(0x5D4594, 2491608) = 0
 		v11 := v9 + v10/2
 		v12 := int32(a5)
 		v13 := C.sub_523E30(4, a5, C.int(v11-v9+v12-1))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v13)))
-		a2a.field_0 = C.float(float64(*(*int32)(p3)+1) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p3)[1]) * 32.526913)
+		a2a.field_0 = C.float(float64(v9+1) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p3.field_4)) * 32.526913)
 		nox_xxx_mapGenSetRoomPos_521880(v13, &a2a)
 		*memmap.PtrUint32(0x5D4594, 2491608)++
 		if v16 <= 0 {
-			r := C.sub_523E30(2, a5, C.int((*[2]int32)(p3)[1]-(*[2]int32)(p4)[1]))
+			r := C.sub_523E30(2, a5, C.int(int32(p3.field_4)-int32(p4.field_4)))
 			*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(r)))
 			a2a.field_0 = C.float(float64(v11) * 32.526913)
-			a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+			a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 			sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 0)
 		} else {
-			r := C.sub_523E30(3, a5, C.int((*[2]int32)(p4)[1]-(*[2]int32)(p3)[1]))
+			r := C.sub_523E30(3, a5, C.int(int32(p4.field_4)-int32(p3.field_4)))
 			*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(r)))
 			a2a.field_0 = C.float(float64(v11) * 32.526913)
-			a2a.field_4 = C.float(float64((*[2]int32)(p3)[1]+v12) * 32.526913)
+			a2a.field_4 = C.float(float64(int32(p3.field_4)+v12) * 32.526913)
 			sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 1)
 		}
 		nox_xxx_mapGenSetRoomPos_521880((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))))), &a2a)
 		*memmap.PtrUint32(0x5D4594, 2491608)++
-		v14 := C.sub_523E30(4, a5, C.int(*(*int32)(p4)-v11-v12))
+		v14 := C.sub_523E30(4, a5, C.int(int32(p4.field_0)-v11-v12))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v14)))
 		a2a.field_0 = C.float(float64(v12+v11) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 		nox_xxx_mapGenSetRoomPos_521880(v14, &a2a)
 		sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), (*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491620))), 2)
 	} else {
-		v7 := C.sub_523E30(4, a5, C.int(*(*int32)(p4)-*(*int32)(p3)-1))
+		v7 := C.sub_523E30(4, a5, C.int(int32(p4.field_0)-int32(p3.field_0)-1))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v7)))
-		a2a.field_0 = C.float(float64(*(*int32)(p3)+1) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p3)[1]) * 32.526913)
+		a2a.field_0 = C.float(float64(int32(p3.field_0)+1) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p3.field_4)) * 32.526913)
 		nox_xxx_mapGenSetRoomPos_521880(v7, &a2a)
 	}
 	*memmap.PtrUint32(0x5D4594, 2491608)++
@@ -741,35 +747,35 @@ func sub_54BB20(a1, a2 C.int, a3 *C.int, a4 *C.uint32_t, a5 C.int) C.int {
 
 //export sub_54BD90
 func sub_54BD90(a1, a2 C.int, a3, a4 *C.int, a5 C.int) C.int {
-	p3 := unsafe.Pointer(a3)
-	p4 := unsafe.Pointer(a4)
-	if (*[2]int32)(p4)[1] > (*[2]int32)(p3)[1]-int32(a5) {
+	p3 := (*C.int2)(unsafe.Pointer(a3))
+	p4 := (*C.int2)(unsafe.Pointer(a4))
+	if int32(p4.field_4) > int32(p3.field_4)-int32(a5) {
 		return 0
 	}
-	v6 := *(*int32)(p3)
-	v7 := *(*int32)(p4)
+	v6 := int32(p3.field_0)
+	v7 := int32(p4.field_0)
 	*memmap.PtrUint32(0x5D4594, 2491608) = 0
 	v8 := v7 - v6
-	v9 := C.sub_523E30(2, a5, C.int((*[2]int32)(p3)[1]-(*[2]int32)(p4)[1]))
+	v9 := C.sub_523E30(2, a5, C.int(int32(p3.field_4)-int32(p4.field_4)))
 	*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v9)))
 	var a2a C.float2
-	a2a.field_0 = C.float(float64(*(*int32)(p3)) * 32.526913)
-	a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+	a2a.field_0 = C.float(float64(v6) * 32.526913)
+	a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 	nox_xxx_mapGenSetRoomPos_521880(v9, &a2a)
 	*memmap.PtrUint32(0x5D4594, 2491608)++
 	var v10 C.int
 	if v8 <= 0 {
-		r := C.sub_523E30(5, a5, C.int(*(*int32)(p3)-*(*int32)(p4)-1))
+		r := C.sub_523E30(5, a5, C.int(v6-v7-1))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(r)))
-		a2a.field_0 = C.float(float64(*(*int32)(p4)+1) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+		a2a.field_0 = C.float(float64(v7+1) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 		sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 3)
 		v10 = 2
 	} else {
-		r := C.sub_523E30(4, a5, C.int(*(*int32)(p4)-*(*int32)(p3)-int32(a5)))
+		r := C.sub_523E30(4, a5, C.int(v7-v6-int32(a5)))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(r)))
-		a2a.field_0 = C.float(float64(int32(a5)+*(*int32)(p3)) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+		a2a.field_0 = C.float(float64(int32(a5)+v6) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 		sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 2)
 		v10 = 3
 	}
@@ -780,34 +786,34 @@ func sub_54BD90(a1, a2 C.int, a3, a4 *C.int, a5 C.int) C.int {
 
 //export sub_54BF20
 func sub_54BF20(a1, a2 C.int, a3, a4 *C.int, a5 C.int) C.int {
-	p3 := unsafe.Pointer(a3)
-	p4 := unsafe.Pointer(a4)
-	if (*[2]int32)(p4)[1] <= (*[2]int32)(p3)[1] {
+	p3 := (*C.int2)(unsafe.Pointer(a3))
+	p4 := (*C.int2)(unsafe.Pointer(a4))
+	if int32(p4.field_4) <= int32(p3.field_4) {
 		return 0
 	}
-	v7 := *(*int32)(p3)
-	v8 := *(*int32)(p4)
+	v7 := int32(p3.field_0)
+	v8 := int32(p4.field_0)
 	*memmap.PtrUint32(0x5D4594, 2491608) = 0
-	v9 := C.sub_523E30(3, a5, C.int((*[2]int32)(p4)[1]-(*[2]int32)(p3)[1]+int32(a5)-1))
+	v9 := C.sub_523E30(3, a5, C.int(int32(p4.field_4)-int32(p3.field_4)+int32(a5)-1))
 	*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(v9)))
 	var a2a C.float2
-	a2a.field_0 = C.float(float64(*(*int32)(p3)) * 32.526913)
-	a2a.field_4 = C.float(float64((*[2]int32)(p3)[1]+1) * 32.526913)
+	a2a.field_0 = C.float(float64(v7) * 32.526913)
+	a2a.field_4 = C.float(float64(int32(p3.field_4)+1) * 32.526913)
 	nox_xxx_mapGenSetRoomPos_521880(v9, &a2a)
 	*memmap.PtrUint32(0x5D4594, 2491608)++
 	var v10 C.int
 	if v8-v7 <= 0 {
-		r := C.sub_523E30(5, a5, C.int(*(*int32)(p3)-*(*int32)(p4)-1))
+		r := C.sub_523E30(5, a5, C.int(v7-v8-1))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(r)))
-		a2a.field_0 = C.float(float64(*(*int32)(p4)+1) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+		a2a.field_0 = C.float(float64(v8+1) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 		sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 3)
 		v10 = 2
 	} else {
-		r := C.sub_523E30(4, a5, C.int(*(*int32)(p4)-*(*int32)(p3)-int32(a5)))
+		r := C.sub_523E30(4, a5, C.int(v8-v7-int32(a5)))
 		*memmap.PtrUint32(0x5D4594, 2491612+4*uintptr(memmap.Uint32(0x5D4594, 2491608))) = uint32(uintptr(unsafe.Pointer(r)))
-		a2a.field_0 = C.float(float64(int32(a5)+*(*int32)(p3)) * 32.526913)
-		a2a.field_4 = C.float(float64((*[2]int32)(p4)[1]) * 32.526913)
+		a2a.field_0 = C.float(float64(int32(a5)+v7) * 32.526913)
+		a2a.field_4 = C.float(float64(int32(p4.field_4)) * 32.526913)
 		sub_521A70((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), (*C.nox_mapgen_room_t)(u32Ptr(uint32(C.dword_5d4594_2491616))), 2)
 		v10 = 3
 	}
@@ -828,7 +834,7 @@ func nox_xxx_createWeapon_54C710(a1 C.int) C.int {
 	}
 	if v3 != nil {
 		if v4 := unsafe.Pointer(AsObjectP(p1).HealthData); v4 != nil {
-			dur := (*[27]uint16)(v3)[26]
+			dur := uint16((*server.Modifier)(v3).Durability52)
 			*(*uint16)(v4) = dur
 			AsObjectP(p1).HealthData.Max = dur
 			if nox_common_gameFlags_check_40A5C0(4096) {
@@ -840,20 +846,25 @@ func nox_xxx_createWeapon_54C710(a1 C.int) C.int {
 			}
 		}
 	}
+	type weaponInitData struct {
+		_    [8]byte
+		Mod1 uint32
+		Mod2 uint32
+	}
 	v5 := uint32(AsObjectP(p1).TypeInd)
 	if v5 == memmap.Uint32(0x5D4594, 2491660) {
 		v6 := nox_xxx_modifGetIdByName_413290(internCStr("Lightning4"))
-		(*[4]uint32)(v2)[2] = uint32(uintptr(nox_xxx_modifGetDescById_413330(v6)))
+		(*weaponInitData)(v2).Mod1 = uint32(uintptr(nox_xxx_modifGetDescById_413330(v6)))
 	} else if v5 == memmap.Uint32(0x5D4594, 2491664) {
 		v7 := nox_xxx_modifGetIdByName_413290(internCStr("Vampirism2"))
-		(*[4]uint32)(v2)[2] = uint32(uintptr(nox_xxx_modifGetDescById_413330(v7)))
+		(*weaponInitData)(v2).Mod1 = uint32(uintptr(nox_xxx_modifGetDescById_413330(v7)))
 		v8 := nox_xxx_modifGetIdByName_413290(internCStr("Lightning3"))
-		(*[4]uint32)(v2)[3] = uint32(uintptr(nox_xxx_modifGetDescById_413330(v8)))
+		(*weaponInitData)(v2).Mod2 = uint32(uintptr(nox_xxx_modifGetDescById_413330(v8)))
 	}
 	if uint32(AsObjectP(p1).ObjClass)&0x1000000 != 0 {
 		v9 := uint32(AsObjectP(p1).ObjSubClass)
 		if v9&0x82 != 0 {
-			v10 := AsObjectP(p1).UseData.Ptr
+			ammo := (*mapAmmoUse)(AsObjectP(p1).UseData.Ptr)
 			var v11 C.double
 			if nox_common_gameFlags_check_40A5C0(4096) {
 				v11 = nox_xxx_gamedataGetFloat_419D40(internCStr("DefaultAmmoAmountQuest"))
@@ -862,11 +873,11 @@ func nox_xxx_createWeapon_54C710(a1 C.int) C.int {
 			}
 			v17 := C.float(v11)
 			v12 := uint8(nox_float2int(v17))
-			(*[3]uint8)(v10)[1] = v12
-			(*[3]uint8)(v10)[2] = 0
-			*(*uint8)(v10) = v12
+			ammo.Field1 = v12
+			ammo.Field2 = 0
+			ammo.Field0 = v12
 		} else if v9&0xC != 0 {
-			*(*uint8)(AsObjectP(p1).UseData.Ptr) = 0
+			(*mapAmmoUse)(AsObjectP(p1).UseData.Ptr).Field0 = 0
 		}
 	}
 	if !nox_common_gameFlags_check_40A5C0(4096) {
@@ -910,8 +921,8 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 		C.nox_xxx_playerIncrementElimDeath_4D8D40(a1)
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 		if v8 != nil {
-			t8 := unsafe.Pointer(v8)
-			nox_xxx_netChangeTeamID_419090(C.int(uintptr(t8)), C.int((*[14]uint32)(t8)[13]+1))
+			t8 := (*server.Team)(unsafe.Pointer(v8))
+			nox_xxx_netChangeTeamID_419090(C.int(uintptr(unsafe.Pointer(t8))), C.int(t8.Lessons+1))
 		}
 		if C.dword_5d4594_2650652 != 0 && v3 != nil {
 			C.sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))))
@@ -950,8 +961,8 @@ label32:
 	C.nox_xxx_playerIncrementElimDeath_4D8D40(a1)
 	nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 	if v8 != nil {
-		t8 := unsafe.Pointer(v8)
-		nox_xxx_netChangeTeamID_419090(C.int(uintptr(t8)), C.int((*[14]uint32)(t8)[13]+1))
+		t8 := (*server.Team)(unsafe.Pointer(v8))
+		nox_xxx_netChangeTeamID_419090(C.int(uintptr(unsafe.Pointer(t8))), C.int(t8.Lessons+1))
 	}
 }
 

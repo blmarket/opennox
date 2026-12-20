@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that remove the entries of journals (by names, or flags), free the teams of players,
@@ -17,26 +18,26 @@ import (
 // calls them.
 
 // journalRemove removes the entry e of the journal (at 3644) of the player info pi, and frees it.
-func journalRemove(pi, e unsafe.Pointer) {
-	if prev := (*[18]unsafe.Pointer)(e)[17]; prev != nil {
-		(*[17]uint32)(prev)[16] = (*[18]uint32)(e)[16]
+func journalRemove(pi *server.Player, e *server.PlayerJournal) {
+	if prev := e.Prev; prev != nil {
+		prev.Next = e.Next
 	}
-	if next := (*[18]unsafe.Pointer)(e)[16]; next != nil {
-		(*[18]uint32)(next)[17] = (*[18]uint32)(e)[17]
+	if next := e.Next; next != nil {
+		next.Prev = e.Prev
 	}
-	if e == (*[912]unsafe.Pointer)(pi)[911] {
-		(*[912]uint32)(pi)[911] = (*[18]uint32)(e)[16]
+	if e == pi.Journal {
+		pi.Journal = e.Next
 	}
-	C.free(e)
+	C.free(unsafe.Pointer(e))
 }
 
 //export nox_xxx_journalEntryRemove_427590
 func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *C.char) C.int {
 	// Removes the entry of the name a2 of the journal of the player.
-	pi := unsafe.Pointer(a1p)
-	e := (*[912]unsafe.Pointer)(pi)[911]
-	for e != nil && C.strcmp((*C.char)(e), a2) != 0 {
-		e = (*[17]unsafe.Pointer)(e)[16]
+	pi := AsPlayerP(unsafe.Pointer(a1p))
+	e := pi.Journal
+	for e != nil && C.strcmp((*C.char)(unsafe.Pointer(&e.EntryBuf[0])), a2) != 0 {
+		e = e.Next
 	}
 	if e == nil {
 		return 0
@@ -48,10 +49,10 @@ func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *C.char) C.int {
 //export sub_4277B0
 func sub_4277B0(a1p *nox_object_t, a2 C.ushort) C.int {
 	// Removes the entries of the flags a2 (at 72) of the journal of the player of the unit a1.
-	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(a1p)).UpdateData).Player)
-	for e := (*[912]unsafe.Pointer)(pi)[911]; e != nil; {
-		next := (*[17]unsafe.Pointer)(e)[16]
-		if uint16(a2)&(*[37]uint16)(e)[36] != 0 {
+	pi := asPlayerUpdate(AsObjectP(unsafe.Pointer(a1p)).UpdateData).Player
+	for e := pi.Journal; e != nil; {
+		next := e.Next
+		if uint16(a2)&e.Field3 != 0 {
 			journalRemove(pi, e)
 		}
 		e = next
@@ -146,24 +147,23 @@ func sub_417B80(a1 C.char, a2, a3 C.int) *C.char {
 func sub_530270(a1 C.int) C.int {
 	// Reports the target (at 48) of the trap a1 to the player of its owner (at 16), and unmarks
 	// it of its minimap, unless a player.
-	p := intPtr(a1)
-	res := (*[5]uint32)(p)[4]
-	if res == 0 {
+	sp := asDurSpell(intPtr(a1))
+	owner := sp.Caster16
+	if owner == nil {
 		return 0
 	}
-	owner := intPtr(C.int(res))
-	if uint8(AsObjectP(owner).ObjClass)&4 == 0 {
-		return C.int(res)
+	if uint8(owner.ObjClass)&4 == 0 {
+		return C.int(uintptr(unsafe.Pointer(owner)))
 	}
-	ud := AsObjectP(owner).UpdateData
-	tg := (*[13]unsafe.Pointer)(p)[12]
+	ud := asPlayerUpdate(owner.UpdateData)
+	tg := sp.Target48
 	if tg == nil {
 		return 0
 	}
-	ind := C.int(asPlayerUpdate(ud).Player.PlayerInd)
-	if uint8(AsObjectP(tg).ObjClass)&4 == 0 {
-		nox_xxx_netUnmarkMinimapObj_417300(int(ind), (*nox_object_t)(tg), 1)
+	ind := C.int(ud.Player.PlayerInd)
+	if uint8(tg.ObjClass)&4 == 0 {
+		nox_xxx_netUnmarkMinimapObj_417300(int(ind), (*nox_object_t)(unsafe.Pointer(tg)), 1)
 	}
-	b := pkt([]byte{0xD2}, unitCode((*[13]unsafe.Pointer)(p)[12]), (*[3]uint16)((*[13]unsafe.Pointer)(p)[12])[2], uint8(2), uint8(1))
+	b := pkt([]byte{0xD2}, unitCode(unsafe.Pointer(tg)), tg.TypeInd, uint8(2), uint8(1))
 	return nox_xxx_netSendPacket0_4E5420(ind, unsafe.Pointer(&b[0]), 7, 0, 1)
 }
