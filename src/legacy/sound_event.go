@@ -54,7 +54,7 @@ type soundInstance struct {
 	Order     [32]uint32
 	Remaining uint32
 	LoopCount uint32
-	_         [32]uint32
+	Pool      [32]uint32 // 440
 	Field568  uint32
 	_         uint32
 }

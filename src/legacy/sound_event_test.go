@@ -12,7 +12,7 @@ func TestSoundRecordLayout(t *testing.T) {
 	if unsafe.Sizeof(e) != 200 || unsafe.Offsetof(e.Volume) != 16 || unsafe.Offsetof(e.Priority) != 48 || unsafe.Offsetof(e.Delay) != 64 || unsafe.Offsetof(e.Name) != 84 || unsafe.Offsetof(e.List) != 88 || unsafe.Offsetof(e.Generation) != 100 || unsafe.Offsetof(e.Link) != 112 || unsafe.Offsetof(e.Samples) != 128 || unsafe.Offsetof(e.Count) != 192 {
 		t.Fatal("sound event layout changed")
 	}
-	if unsafe.Sizeof(s) != 576 || unsafe.Offsetof(s.Flags) != 24 || unsafe.Offsetof(s.Event) != 36 || unsafe.Offsetof(s.Samples) != 40 || unsafe.Offsetof(s.Count) != 168 || unsafe.Offsetof(s.Voice) != 176 || unsafe.Offsetof(s.Timers) != 184 || unsafe.Offsetof(s.ID) != 280 || unsafe.Offsetof(s.Delay) != 284 || unsafe.Offsetof(s.Ready) != 296 || unsafe.Offsetof(s.Priority) != 300 || unsafe.Offsetof(s.Order) != 304 || unsafe.Offsetof(s.Remaining) != 432 || unsafe.Offsetof(s.LoopCount) != 436 || unsafe.Offsetof(s.Field568) != 568 {
+	if unsafe.Sizeof(s) != 576 || unsafe.Offsetof(s.Flags) != 24 || unsafe.Offsetof(s.Event) != 36 || unsafe.Offsetof(s.Samples) != 40 || unsafe.Offsetof(s.Count) != 168 || unsafe.Offsetof(s.Voice) != 176 || unsafe.Offsetof(s.Timers) != 184 || unsafe.Offsetof(s.ID) != 280 || unsafe.Offsetof(s.Delay) != 284 || unsafe.Offsetof(s.Ready) != 296 || unsafe.Offsetof(s.Priority) != 300 || unsafe.Offsetof(s.Order) != 304 || unsafe.Offsetof(s.Remaining) != 432 || unsafe.Offsetof(s.LoopCount) != 436 || unsafe.Offsetof(s.Pool) != 440 || unsafe.Offsetof(s.Field568) != 568 {
 		t.Fatal("sound instance layout changed")
 	}
 	if unsafe.Offsetof(server.Player{}.Briefings) != 4408 {

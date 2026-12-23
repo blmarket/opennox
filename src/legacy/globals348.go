@@ -17,6 +17,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_rewardMakePotion_4F1C40
@@ -182,7 +183,7 @@ func sub_4F2210() C.int {
 		p := unsafe.Pointer(cur)
 		v6 := uint32(AsObjectP(p).TypeInd)
 		if v6 == d0 {
-			if ((*[217]uint8)(AsObjectP(p).InitData)[216] & 1) == 0 {
+			if ((*rewardMarkerInit)(AsObjectP(p).InitData).Flags & 1) == 0 {
 				v3++
 			}
 		} else if v6 == d2 {
@@ -206,16 +207,14 @@ func sub_4F2210() C.int {
 		p := unsafe.Pointer(cur)
 		v10 := uint32(AsObjectP(p).TypeInd)
 		if v10 == d0 {
-			v11 := AsObjectP(p).InitData
-			v12 := (*[217]uint8)(v11)[216]
-			if (v12 & 1) != 0 {
-				(*[217]uint8)(v11)[216] = v12 | 0x80
+			rm := (*rewardMarkerInit)(AsObjectP(p).InitData)
+			if (rm.Flags & 1) != 0 {
+				rm.Flags |= 0x80
 			} else {
 				markers = append(markers, cur)
 			}
 		} else if v10 == d1 {
-			v11 := AsObjectP(p).InitData
-			(*[217]uint8)(v11)[216] = (*[217]uint8)(v11)[216] | 0x80
+			(*rewardMarkerInit)(AsObjectP(p).InitData).Flags |= 0x80
 		} else if v10 == d2 {
 			potions = append(potions, cur)
 		}
@@ -229,8 +228,7 @@ func sub_4F2210() C.int {
 			markers[r], markers[idx] = markers[idx], markers[r]
 		}
 		for i := 0; i < v14; i++ {
-			v11 := AsObjectP(unsafe.Pointer(markers[i])).InitData
-			(*[217]uint8)(v11)[216] = (*[217]uint8)(v11)[216] | 0x80
+			(*rewardMarkerInit)(AsObjectP(unsafe.Pointer(markers[i])).InitData).Flags |= 0x80
 		}
 	}
 
@@ -267,7 +265,7 @@ func sub_4F2C30(a1 C.int) C.int {
 		return 1
 	}
 	p1 := intPtr(a1)
-	if ((*[9]uint8)(p1)[8] & 4) == 0 {
+	if (uint8(AsObjectP(p1).ObjClass) & 4) == 0 {
 		return 1
 	}
 	for i := uintptr(0); i < 12; i++ {
@@ -311,7 +309,7 @@ func sub_4F3400(a1, a2, a3 C.int) C.int {
 	}
 	v5 := C.nox_xxx_pickupDefault_4F31E0((*C.nox_object_t)(p1), (*C.nox_object_t)(p2), a3)
 	if v5 != 0 {
-		(*[67]uint32)(AsObjectP(p1).UpdateData)[66] = gameFrame()
+		asPlayerUpdate(AsObjectP(p1).UpdateData).Field66 = gameFrame()
 		C.nox_xxx_unitSetOwner_4EC290((*C.nox_object_t)(p1), (*C.nox_object_t)(p2))
 		C.nox_xxx_buffApplyTo_4FF380((*C.nox_object_t)(p1), 30, 0, 5)
 		C.nox_xxx_aud_501960(313, (*C.nox_object_t)(p1), 0, 0)
@@ -325,7 +323,7 @@ func sub_4F3400(a1, a2, a3 C.int) C.int {
 		C.nox_xxx_netInformTextMsg2_4DA180(10, (*C.uchar)(unsafe.Pointer(&v6[0])))
 		C.nox_xxx_netUnmarkMinimapSpec_417470(a2, 1)
 	}
-	(*[2]uint32)(v3)[1] = 0
+	(*mapItemUpdate)(v3).Field4 = 0
 	return v5
 }
 
@@ -392,24 +390,18 @@ func nox_xxx_pickupAmmo_4F3B00(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.i
 		return C.sub_53A720(a1, item, a3, a4)
 	}
 	itemPtr := unsafe.Pointer(item)
-	v8 := AsObjectP(itemPtr).InitData
-	v19 := AsObjectP(itemPtr).UseData.Ptr
+	v8 := (*server.ModifierInitData)(AsObjectP(itemPtr).InitData)
+	v19 := (*mapAmmoUse)(AsObjectP(itemPtr).UseData.Ptr)
 	itemTyp := AsObjectP(itemPtr).TypeInd
 
-	var v9 unsafe.Pointer
+	var v9 *mapAmmoUse
 	for {
 		if AsObjectP(v7).TypeInd == itemTyp &&
 			(uint32(AsObjectP(v7).ObjClass)&0x1000000) != 0 &&
 			(uint32(C.nox_xxx_weaponInventoryEquipFlags_415820((*C.nox_object_t)(v7)))&v5) != 0 {
-			v9 = AsObjectP(v7).UseData.Ptr
-			v7Init := AsObjectP(v7).InitData
-			match := true
-			for k := uintptr(0); k < 4; k++ {
-				if (*[4]uint32)(v7Init)[k] != (*[4]uint32)(v8)[k] {
-					match = false
-				}
-			}
-			if match && (*[3]uint8)(v9)[2] == 0 && int(*(*uint8)(v19))+int(*(*uint8)(v9)) <= 250 {
+			v9 = (*mapAmmoUse)(AsObjectP(v7).UseData.Ptr)
+			v7Init := (*server.ModifierInitData)(AsObjectP(v7).InitData)
+			if v7Init.Modifiers == v8.Modifiers && v9.Field2 == 0 && int(v19.Field0)+int(v9.Field0) <= 250 {
 				break
 			}
 		}
@@ -418,11 +410,11 @@ func nox_xxx_pickupAmmo_4F3B00(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.i
 			return C.sub_53A720(a1, item, a3, a4)
 		}
 	}
-	v15 := (*[2]uint8)(v19)[1] + (*[3]uint8)(v9)[1]
-	v16 := *(*uint8)(v9)
-	(*[3]uint8)(v9)[1] = v15
-	v17 := *(*uint8)(v19) + v16
-	*(*uint8)(v9) = v17
+	v15 := v19.Field1 + v9.Field1
+	v16 := v9.Field0
+	v9.Field1 = v15
+	v17 := v19.Field0 + v16
+	v9.Field0 = v17
 	C.nox_xxx_netReportCharges_4D82B0(C.int(asPlayerUpdate(v21).Player.PlayerInd), (*C.nox_object_t)(v7), C.char(v15), C.char(v17))
 	C.nox_xxx_delayedDeleteObject_4E5CC0(item)
 	C.sub_53A6C0(a1, item)

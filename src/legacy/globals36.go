@@ -6,7 +6,11 @@ extern uint32_t dword_5d4594_1563276;
 static char* nox_go_str_flag_4DDE10() { return "Flag"; }
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions that report items (equipped, dropped, picked up), creatures, and mana and health of
 // units to players, as important messages, ported to Go. They keep their C names and signatures,
@@ -15,12 +19,12 @@ import "unsafe"
 // itemMods are the bytes (at 4) of the 4 modifiers of the item (at 692), of 0xFF for none, and
 // whether it has any.
 func itemMods(item unsafe.Pointer) ([]byte, bool) {
-	mods := AsObjectP(item).InitData
+	mods := (*server.ModifierInitData)(AsObjectP(item).InitData)
 	b := []byte{0xFF, 0xFF, 0xFF, 0xFF}
 	has := false
-	for i := range b {
-		if m := (*[4]unsafe.Pointer)(mods)[i]; m != nil {
-			b[i] = (*[5]uint8)(m)[4]
+	for i, m := range mods.Modifiers {
+		if m != nil {
+			b[i] = uint8(m.Index())
 			has = true
 		}
 	}
@@ -29,9 +33,9 @@ func itemMods(item unsafe.Pointer) ([]byte, bool) {
 
 // holderCode is the code of the holder of the item (at 492), of the bit 0x8000 for a player.
 func holderCode(item unsafe.Pointer) uint16 {
-	h := unsafe.Pointer(AsObjectP(item).InvHolder)
-	code := (*[19]uint16)(h)[18]
-	if (*[9]uint8)(h)[8]&4 != 0 {
+	h := AsObjectP(item).InvHolder
+	code := uint16(h.NetCode)
+	if uint8(h.ObjClass)&4 != 0 {
 		code |= 0x8000
 	}
 	return code
@@ -92,7 +96,7 @@ func nox_xxx_netReportDequip_4D84C0(a1 C.int, object *nox_object_t) C.int {
 //export nox_xxx_netReportAcquireCreature_4D91A0
 func nox_xxx_netReportAcquireCreature_4D91A0(a1 C.int, a2p *nox_object_t) C.int {
 	p := unsafe.Pointer(a2p)
-	b := pkt([]byte{108}, unitCode(p), (*[3]uint16)(p)[2])
+	b := pkt([]byte{108}, unitCode(p), AsObjectP(p).TypeInd)
 	if nox_common_gameFlags_check_40A5C0(0x8000000) {
 		b[4] |= 0x80
 	}
@@ -103,7 +107,7 @@ func nox_xxx_netReportAcquireCreature_4D91A0(a1 C.int, a2p *nox_object_t) C.int 
 //export nox_xxx_netMonitorCreature_4D9250
 func nox_xxx_netMonitorCreature_4D9250(a1, a2 C.int) C.int {
 	p := intPtr(a2)
-	netSend(a1, pkt([]byte{0xDB}, unitCode(p), (*[3]uint16)(p)[2]), 1, true)
+	netSend(a1, pkt([]byte{0xDB}, unitCode(p), AsObjectP(p).TypeInd), 1, true)
 	return nox_xxx_netReportTotalHealth_4D85C0(a1, (*C.uint32_t)(p))
 }
 
@@ -136,10 +140,10 @@ func nox_xxx_netReportTotalMana_4D88C0(a1, a2 C.int) C.int {
 //export nox_xxx_netReportPickup_4D8A60
 func nox_xxx_netReportPickup_4D8A60(a1 C.int, item *nox_object_t) C.int {
 	p := unsafe.Pointer(item)
-	if (*[3]uint32)(p)[2]&0x13001000 != 0 {
+	if uint32(AsObjectP(p).ObjClass)&0x13001000 != 0 {
 		return nox_xxx_netReportModifiablePickup_4D8AD0(a1, item)
 	}
-	netSend(a1, pkt([]byte{75}, unitCode(p), (*[3]uint16)(p)[2]), 0, true)
+	netSend(a1, pkt([]byte{75}, unitCode(p), AsObjectP(p).TypeInd), 0, true)
 	return nox_xxx_itemReportHealth_4D87A0(a1, item)
 }
 
@@ -147,7 +151,7 @@ func nox_xxx_netReportPickup_4D8A60(a1 C.int, item *nox_object_t) C.int {
 func nox_xxx_netReportModifiablePickup_4D8AD0(a1 C.int, item *nox_object_t) C.int {
 	p := unsafe.Pointer(item)
 	mods, _ := itemMods(p)
-	netSend(a1, append(pkt([]byte{76}, unitCode(p), (*[3]uint16)(p)[2]), mods...), 0, true)
+	netSend(a1, append(pkt([]byte{76}, unitCode(p), AsObjectP(p).TypeInd), mods...), 0, true)
 	return nox_xxx_itemReportHealth_4D87A0(a1, item)
 }
 

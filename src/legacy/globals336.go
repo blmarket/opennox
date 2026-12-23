@@ -16,6 +16,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export sub_53E3A0
@@ -86,7 +87,7 @@ func sub_53E430(a1 *C.uint32_t, obj *C.nox_object_t, a3, a4 C.int) C.int {
 	nox_xxx_recalculateArmorVal_53E300(a1)
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(po), C.int(uintptr(p1)))
 	if uint8(AsObjectP(po).ObjSubClass)&2 != 0 {
-		v10 := (*[89]uint8)(v8)[88]
+		v10 := uint8(asPlayerUpdate(v8).State)
 		if v10 == 15 || v10 == 16 || v10 == 17 {
 			C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 		}
@@ -200,9 +201,12 @@ func nox_xxx_playerEquipArmor_53E650(a1 *C.uint32_t, item *C.nox_object_t, a3, a
 	return 1
 }
 
-func g336HasAnyMod(arrPtr uintptr) bool {
-	for i := 0; i < 4; i++ {
-		if (*[4]uint32)(unsafe.Pointer(arrPtr))[i] != 0 {
+func g336HasAnyMod(mods unsafe.Pointer) bool {
+	if mods == nil {
+		return false
+	}
+	for _, m := range (*server.ModifierInitData)(mods).Modifiers {
+		if m != nil {
 			return true
 		}
 	}
@@ -253,7 +257,7 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
 			if v8 != woodID && v8 != steelID && v8 != sneakID && v8 != robeID {
 				done = true
 			} else if v8 == robeID {
-				if !g336HasAnyMod(uintptr(uint32(uintptr(AsObjectP(unsafe.Pointer(v7)).InitData)))) {
+				if !g336HasAnyMod(AsObjectP(unsafe.Pointer(v7)).InitData) {
 					nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
 				}
 				done = true
@@ -263,12 +267,12 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
 			if uint8(AsObjectP(p2).ObjSubClass)&2 == 0 {
 				nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
 			} else if v7 == nil {
-				v11 := uintptr((*[27]uint32)(v6)[26])
-				if v11 == 0 || (*[4]uint32)(unsafe.Pointer(v11))[3]&0x7FFE40C == 0 {
+				wep := (*server.Object)(unsafe.Pointer(uintptr(asPlayerUpdate(v6).Field26)))
+				if wep == nil || uint32(wep.ObjSubClass)&0x7FFE40C == 0 {
 					nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
 				}
 			} else {
-				v12 := uintptr(uint32(uintptr(AsObjectP(unsafe.Pointer(v7)).InitData)))
+				v12 := AsObjectP(unsafe.Pointer(v7)).InitData
 				v13 := uint32(AsObjectP(unsafe.Pointer(v7)).TypeInd)
 				if v13 == woodID {
 					if !g336HasAnyMod(v12) {
@@ -277,7 +281,7 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
 				} else if v13 == steelID {
 					v16 := uint32(AsObjectP(p2).TypeInd)
 					if v16 == woodID {
-						if !g336HasAnyMod(v12) && g336HasAnyMod(uintptr(uint32(uintptr(AsObjectP(p2).InitData)))) {
+						if !g336HasAnyMod(v12) && g336HasAnyMod(AsObjectP(p2).InitData) {
 							nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(p1), (*C.nox_object_t)(p2), a4, 0)
 						}
 					} else if v16 == steelID {

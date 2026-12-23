@@ -7,6 +7,8 @@ extern uint32_t dword_8531A0_2576;
 extern uint32_t dword_5d4594_1320964;
 extern uint32_t dword_5d4594_1321040;
 extern uint32_t dword_5d4594_1321204;
+extern nox_window* dword_5d4594_1321244;
+extern nox_window* dword_5d4594_1321248;
 extern uint32_t dword_5d4594_1321252;
 */
 import "C"
@@ -75,4 +77,10 @@ func ctestvar_dword_5d4594_1320964_299() (unsafe.Pointer, int) {
 }
 func ctestvar_dword_8531A0_2576_299() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&C.dword_8531A0_2576), 4
+}
+func ctestvar_dword_5d4594_1321244_299() (unsafe.Pointer, int) {
+	return unsafe.Pointer(&C.dword_5d4594_1321244), 4
+}
+func ctestvar_dword_5d4594_1321248_299() (unsafe.Pointer, int) {
+	return unsafe.Pointer(&C.dword_5d4594_1321248), 4
 }

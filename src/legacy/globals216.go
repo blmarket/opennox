@@ -11,6 +11,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the colors of the bars of the health and the mana, and of the materials of the
@@ -49,11 +50,12 @@ func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
 // setClassMaterials sets the materials 1 to 6 of the colors of the class c (of 3 bytes each, at
 // 15). Its result is c of its low byte of the last red (as the C code leaves it).
 func setClassMaterials(c unsafe.Pointer) uint32 {
+	mod := (*server.Modifier)(c)
 	v := uint32(uintptr(c))
 	for i := 0; i < 6; i++ {
-		r := (*[36]uint8)(c)[15+3*i]
-		nox_draw_setMaterial_4340A0(1+i, int(r), int((*[36]uint8)(c)[16+3*i]), int((*[36]uint8)(c)[17+3*i]))
-		v = lowByte(v, r)
+		col := mod.Colors12[1+i]
+		nox_draw_setMaterial_4340A0(1+i, int(col.R), int(col.G), int(col.B))
+		v = lowByte(v, col.R)
 	}
 	return v
 }
@@ -66,15 +68,16 @@ func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) *C.uint32_t {
 		return nil
 	}
 	setClassMaterials(c)
-	p := unsafe.Pointer(dr)
+	mod := (*server.Modifier)(c)
+	slots := [4]int32{mod.Effectiveness36, mod.Material40, mod.PriEnchant44, mod.SecEnchant48}
+	mods := (*server.ModifierInitData)(unsafe.Pointer(&AsDrawableP(unsafe.Pointer(dr)).Union)).Modifiers
 	var v uint32
-	for i := 0; i < 4; i++ {
-		th := (*[112]unsafe.Pointer)(p)[108+i]
-		v = uint32(uintptr(th))
+	for i, th := range mods {
+		v = uint32(uintptr(unsafe.Pointer(th)))
 		if th != nil {
-			r := (*[27]uint8)(th)[24]
-			nox_draw_setMaterial_4340A0(int(int32((*[16]uint32)(c)[9+i])), int(r), int((*[27]uint8)(th)[25]), int((*[27]uint8)(th)[26]))
-			v = lowByte(v, r)
+			col := th.Color24
+			nox_draw_setMaterial_4340A0(int(slots[i]), int(col.R), int(col.G), int(col.B))
+			v = lowByte(v, col.R)
 		}
 	}
 	return (*C.uint32_t)(unsafe.Pointer(uintptr(v)))
@@ -91,10 +94,10 @@ func sub_4B9650(a1 C.int) *C.uint32_t {
 
 //export sub_4B95D0
 func sub_4B95D0(dr *nox_drawable) *C.uint32_t {
-	return setDrawableMaterials(dr, nox_xxx_getProjectileClassById_413250(int32((*[28]uint32)(unsafe.Pointer(dr))[27])))
+	return setDrawableMaterials(dr, nox_xxx_getProjectileClassById_413250(int32(AsDrawableP(unsafe.Pointer(dr)).TypeIDVal)))
 }
 
 //export sub_4B96F0
 func sub_4B96F0(dr *nox_drawable) *C.uint32_t {
-	return setDrawableMaterials(dr, nox_xxx_equipClothFindDefByTT_413270(int32((*[28]uint32)(unsafe.Pointer(dr))[27])))
+	return setDrawableMaterials(dr, nox_xxx_equipClothFindDefByTT_413270(int32(AsDrawableP(unsafe.Pointer(dr)).TypeIDVal)))
 }

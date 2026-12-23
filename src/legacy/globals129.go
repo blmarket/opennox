@@ -36,7 +36,7 @@ func nox_xxx_clientTalk_42E7B0(a1p *nox_drawable) {
 	// Sends the talk (0xD0, 1) with the drawable a1 (of its net code at 128), unless of a shown
 	// window or quit menu.
 	if a1p != nil && clientFree() && sub_478030() != 1 && nox_gui_xxx_check_446360() != 1 {
-		clientList(withCode([]byte{0xD0, 0x01}, (*[65]uint16)(unsafe.Pointer(a1p))[64]))
+		clientList(withCode([]byte{0xD0, 0x01}, uint16(AsDrawableP(unsafe.Pointer(a1p)).NetCode32)))
 	}
 }
 
@@ -62,9 +62,11 @@ func nox_xxx_clientSendSpell_45DB20(a1 *C.char, a2 C.int, a3 C.char) C.int {
 	}
 	var buf [22]byte
 	buf[0] = 121
-	for i := 0; i < 5; i++ {
-		if C.int(i) < a2 {
-			binary.LittleEndian.PutUint32(buf[1+4*i:], (*[5]uint32)(unsafe.Pointer(a1))[i])
+	if a2 > 0 {
+		n := min(int(a2), 5)
+		words := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), n)
+		for i, w := range words {
+			binary.LittleEndian.PutUint32(buf[1+4*i:], w)
 		}
 	}
 	buf[21] = byte(a3)
@@ -124,8 +126,8 @@ func nox_xxx_netStartDurationRaySpell_4FF130(a1 C.int) *C.char {
 		}
 		return res
 	case 0x2B:
-		for it := unsafe.Pointer(asDurSpell(p).Sub108); it != nil; it = (*[30]unsafe.Pointer)(it)[29] {
-			res = nox_xxx_netStartDurationRaySpell_4FF130(C.int(uintptr(it)))
+		for it := asDurSpell(p).Sub108; it != nil; it = it.Next {
+			res = nox_xxx_netStartDurationRaySpell_4FF130(C.int(uintptr(unsafe.Pointer(it))))
 		}
 		return res
 	case 0x3B:

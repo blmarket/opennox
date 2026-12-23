@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions that report trades to players, as important messages, ported to Go. They keep their
 // C names and signatures, for the C code that calls them.
@@ -19,10 +23,10 @@ func tradeSend(a1 C.int, op byte, b []byte, seq bool) C.int {
 func tradeMods(item unsafe.Pointer) []byte {
 	b := []byte{0xFF, 0xFF, 0xFF, 0xFF}
 	if uint32(AsObjectP(item).ObjClass)&0x13001000 != 0 {
-		mods := AsObjectP(item).InitData
-		for i := range b {
-			if m := (*[4]unsafe.Pointer)(mods)[i]; m != nil {
-				b[i] = (*[5]uint8)(m)[4]
+		mods := (*server.ModifierInitData)(AsObjectP(item).InitData)
+		for i, m := range mods.Modifiers {
+			if m != nil {
+				b[i] = uint8(m.Index())
 			}
 		}
 	}
@@ -31,15 +35,15 @@ func tradeMods(item unsafe.Pointer) []byte {
 
 //export sub_50E820
 func sub_50E820(a1, a2 C.int) C.int {
-	return tradeSend(a1, 9, pkt(nil, (*[19]uint16)(intPtr(a2))[18]), true)
+	return tradeSend(a1, 9, pkt(nil, uint16(AsObjectP(intPtr(a2)).NetCode)), true)
 }
 
 //export sub_50F2B0
 func sub_50F2B0(a1 C.int, a2 *C.nox_trade_item_t) C.int {
 	item := unsafe.Pointer(a2.item)
 	var health uint32
-	if h := unsafe.Pointer(AsObjectP(item).HealthData); h != nil {
-		health = uint32(*(*uint16)(h))
+	if h := AsObjectP(item).HealthData; h != nil {
+		health = uint32(h.Cur)
 	}
 	b := pkt(nil, AsObjectP(item).TypeInd, uint16(AsObjectP(item).NetCode), uint32(a2.cost), health)
 	return tradeSend(a1, 8, append(b, tradeMods(item)...), true)
@@ -83,20 +87,20 @@ func sub_50F720(a1 C.int, a2 *C.nox_trade_session_t) C.int {
 //export nox_xxx_tradeP2PUpdStuff_50FA00
 func nox_xxx_tradeP2PUpdStuff_50FA00(a1 C.int, a2 *C.nox_trade_session_t) C.int {
 	gold := func(obj C.uint32_t) uint32 {
-		return *(*uint32)(AsObjectP(intPtr(C.int(obj))).InitData)
+		return (*server.GoldInitData)(AsObjectP(intPtr(C.int(obj))).InitData).Amount
 	}
 	// (Of zeros for no player of the trade: the C code leaves them uninitialized.)
 	var own, delta, other uint32
 	switch uint32(a1) {
 	case uint32(a2.player1):
 		own = gold(a2.gold_obj1)
-		if (*[9]uint8)(intPtr(C.int(a2.player2)))[8]&4 == 0 {
+		if uint8(AsObjectP(intPtr(C.int(a2.player2))).ObjClass)&4 == 0 {
 			delta = uint32(a2.gold2 - a2.gold1)
 		}
 		other = gold(a2.gold_obj2)
 	case uint32(a2.player2):
 		own = gold(a2.gold_obj2)
-		if (*[9]uint8)(intPtr(C.int(a2.player1)))[8]&4 == 0 {
+		if uint8(AsObjectP(intPtr(C.int(a2.player1))).ObjClass)&4 == 0 {
 			delta = uint32(a2.gold1 - a2.gold2)
 		}
 		other = gold(a2.gold_obj1)
@@ -106,7 +110,7 @@ func nox_xxx_tradeP2PUpdStuff_50FA00(a1 C.int, a2 *C.nox_trade_session_t) C.int 
 
 //export sub_50FF90
 func sub_50FF90(a1, a2, a3 C.int) C.int {
-	return tradeSend(a1, 5, pkt(nil, (*[19]uint16)(intPtr(a3))[18]), true)
+	return tradeSend(a1, 5, pkt(nil, uint16(AsObjectP(intPtr(a3)).NetCode)), true)
 }
 
 //export sub_50FAE0

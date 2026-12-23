@@ -9,6 +9,7 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -22,18 +23,19 @@ func sub_455CD0(a1 *C.uint8_t, a2 *C.uint32_t) C.int {
 	// of the state of the flag (of the bytes at 1045612, by the low byte of the id of the window
 	// less 107): of 1, at 32, of 2, at 48, else at 24; and of the flag 0x20 of the window (at 4),
 	// the image of the borders of the flags (at 1045632, of any) around it.
-	win, d := unsafe.Pointer(a1), unsafe.Pointer(a2)
+	win := unsafe.Pointer(a1)
+	d := (*gui.WindowData)(unsafe.Pointer(a2))
 	st := memmap.Uint8(0x5D4594, 1045612+uintptr(*(*uint8)(win)-107))
 	x, y := winPos(win)
-	off := 24
+	img := d.BgImageHnd
 	switch st {
 	case 1:
-		off = 32
+		img = d.EnImageHnd
 	case 2:
-		off = 48
+		img = d.DisImageHnd
 	}
-	if img := (*[13]unsafe.Pointer)(d)[off/4]; img != nil {
-		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
+	if img != nil {
+		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(unsafe.Pointer(img)), int(x), int(y))
 	}
 	if uint8(AsWindowP(win).Flags)&0x20 != 0 && memmap.Uint32(0x5D4594, 1045632) != 0 {
 		img := *memmap.PtrPtr(0x5D4594, 1045632)
@@ -69,7 +71,8 @@ func sub_4A6D20(a1, a2 C.int) C.int {
 	// its column (at 34).
 	win := intPtr(a1)
 	x, y := winPos(win)
-	off := 1307796 + 3*(uintptr((*[18]uint16)(win)[17])+32*uintptr((*[18]uint16)(win)[16]))
+	cell := uint32(uintptr(AsWindowP(win).WidgetData))
+	off := 1307796 + 3*(uintptr(cell>>16)+32*uintptr(cell&0xFFFF))
 	w, h := int32(uint32(AsWindowP(win).EndPos.X)-uint32(AsWindowP(win).Off.X)), int32(uint32(AsWindowP(win).EndPos.Y)-uint32(AsWindowP(win).Off.Y))
 	cl := nox_color_rgb_4344A0(int(memmap.Uint8(0x5D4594, off)), int(memmap.Uint8(0x5D4594, off+1)), int(memmap.Uint8(0x5D4594, off+2)))
 	nox_client_drawSetColor_434460(int(int32(cl)))

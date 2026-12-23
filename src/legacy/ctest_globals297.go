@@ -3,6 +3,13 @@ package legacy
 /*
 #include <stdlib.h>
 #include "defs.h"
+
+extern uint32_t nox_wol_wnd_gameList_815012;
+extern uint32_t dword_5d4594_815016;
+extern uint32_t dword_5d4594_815020;
+extern uint32_t dword_5d4594_815024;
+extern uint32_t dword_5d4594_815028;
+extern uint32_t dword_5d4594_815032;
 */
 import "C"
 import "unsafe"
@@ -36,4 +43,20 @@ func ctest_sub_439D00(a1 unsafe.Pointer, a2 int32, a3 uint32, a4 int32) int32 {
 }
 func ctest_free297(p unsafe.Pointer) {
 	C.free(p)
+}
+func ctest_sub_43AA70() unsafe.Pointer {
+	return unsafe.Pointer(sub_43AA70())
+}
+func ctest_sub_438EF0(a1 unsafe.Pointer, a2 int32, a3 uint32, a4 int32) int32 {
+	return int32(sub_438EF0((*C.uint32_t)(a1), C.int(a2), C.uint(a3), C.int(a4)))
+}
+func ctestvar_gamelist_wins_297() [6]unsafe.Pointer {
+	return [6]unsafe.Pointer{
+		unsafe.Pointer(&C.nox_wol_wnd_gameList_815012),
+		unsafe.Pointer(&C.dword_5d4594_815016),
+		unsafe.Pointer(&C.dword_5d4594_815020),
+		unsafe.Pointer(&C.dword_5d4594_815024),
+		unsafe.Pointer(&C.dword_5d4594_815028),
+		unsafe.Pointer(&C.dword_5d4594_815032),
+	}
 }

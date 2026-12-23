@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that test the enchantments of the items of inventories (of a table of modifiers),
@@ -23,14 +24,13 @@ func nox_xxx_enchantItemTestInventory_4DFBB0(a1 C.int, a2 C.char) C.int {
 		if uint32(AsObjectP(it).ObjFlags)&0x100 == 0 || uint32(AsObjectP(it).ObjClass)&0x13001000 == 0 {
 			continue
 		}
-		mods := AsObjectP(it).InitData
-		for k := 0; k < 4; k++ {
-			m := (*[4]unsafe.Pointer)(mods)[k]
+		mods := (*server.ModifierInitData)(AsObjectP(it).InitData)
+		for _, m := range mods.Modifiers {
 			if m == nil {
 				continue
 			}
 			for off := uintptr(200160); off < 200280; off += 20 {
-				if (*[29]uint32)(m)[28] == memmap.Uint32(0x587000, off) && C.int(a2) == C.int(memmap.Uint8(0x587000, off+4)) {
+				if uint32(uintptr(m.Engage112)) == memmap.Uint32(0x587000, off) && C.int(a2) == C.int(memmap.Uint8(0x587000, off+4)) {
 					return 1
 				}
 			}
@@ -43,8 +43,7 @@ func nox_xxx_enchantItemTestInventory_4DFBB0(a1 C.int, a2 C.char) C.int {
 // enchantment of it, and plays its sound.
 func disengage(a2 C.int, flag uint8, snd int32) {
 	if nox_xxx_enchantItemTestInventory_4DFBB0(a2, C.char(flag)) == 0 {
-		p := intPtr(a2)
-		(*[441]uint8)(p)[440] = (*[441]uint8)(p)[440] &^ flag
+		AsObjectP(intPtr(a2)).Field110 &^= uint32(flag)
 	}
 	nox_xxx_aud_501960(snd, (*nox_object_t)(intPtr(a2)), 0, 0)
 }
@@ -67,7 +66,7 @@ func sub_4DFE10(a1, a2 C.int) { disengage(a2, 2, 111) }
 
 //export sub_4E0170
 func sub_4E0170(a1, a2 C.int) {
-	if a2 != 0 && (*[9]uint8)(intPtr(a2))[8]&4 != 0 {
+	if a2 != 0 && uint8(AsObjectP(intPtr(a2)).ObjClass)&4 != 0 {
 		disengage(a2, 32, 124)
 	}
 }

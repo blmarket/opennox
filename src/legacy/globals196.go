@@ -12,6 +12,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the checks of the replenishment modifiers of the items, the poisons of the units,
@@ -29,7 +30,7 @@ func sub_4F2960(a1 C.int) C.int {
 	// next) of the equipped flags of the item in their flags (at 28 for weapons, of the class
 	// 0x1000000, else at 32) and not in the flags of the entry (at 20 for weapons, else at 16).
 	p := intPtr(a1)
-	v16 := AsObjectP(p).InitData
+	v16 := (*server.ModifierInitData)(AsObjectP(p).InitData)
 	if C.dword_5d4594_1568308 == 0 {
 		desc := func(name string) uint32 {
 			return uint32(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(internCStr(name)))))
@@ -46,12 +47,20 @@ func sub_4F2960(a1 C.int) C.int {
 	} else {
 		v5 = uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(p)))
 	}
+	type modTableEntry196 struct {
+		Field0     uint32
+		Desc       *server.ModifierEff
+		Field8     uint32
+		Field12    uint32
+		ExclArmor  uint32
+		ExclWeapon uint32
+	}
 	for v6 := 2; v6 < 4; v6++ {
-		v7 := (*[4]unsafe.Pointer)(v16)[v6]
+		v7 := v16.Modifiers[v6]
 		if v7 == nil {
 			continue
 		}
-		v8 := (*[37]uint8)(v7)[36]
+		v8 := uint8(v7.AllowPos36)
 		if v6 == 2 {
 			if v8&1 == 0 {
 				return 0
@@ -59,11 +68,12 @@ func sub_4F2960(a1 C.int) C.int {
 		} else if v8&2 == 0 {
 			return 0
 		}
-		var v9 unsafe.Pointer
+		var v9 *modTableEntry196
 		if memmap.Uint32(0x587000, 209344) != 0 {
 			for v10 := uintptr(0); ; {
-				if memmap.Uint32(0x587000, 209340+24*v10) == uint32(uintptr(v7)) {
-					v9 = memmap.PtrOff(0x587000, 209336+24*v10)
+				e := (*modTableEntry196)(memmap.PtrOff(0x587000, 209336+24*v10))
+				if e.Desc == v7 {
+					v9 = e
 					break
 				}
 				v10++
@@ -72,7 +82,7 @@ func sub_4F2960(a1 C.int) C.int {
 				}
 			}
 		}
-		w := uint32(uintptr(v7))
+		w := uint32(uintptr(unsafe.Pointer(v7)))
 		repl := w == uint32(C.dword_5d4594_1568308) || w == memmap.Uint32(0x5D4594, 1568312) ||
 			w == memmap.Uint32(0x5D4594, 1568316) || w == memmap.Uint32(0x5D4594, 1568320)
 		if !repl {
@@ -80,10 +90,10 @@ func sub_4F2960(a1 C.int) C.int {
 				return 0
 			}
 			if weapon {
-				if v5&(*[9]uint32)(v7)[7] == 0 || v5&(*[6]uint32)(v9)[5] != 0 {
+				if v5&v7.AllowWeapons28 == 0 || v5&v9.ExclWeapon != 0 {
 					return 0
 				}
-			} else if v5&(*[9]uint32)(v7)[8] == 0 || v5&(*[6]uint32)(v9)[4] != 0 {
+			} else if v5&v7.AllowArmor32 == 0 || v5&v9.ExclArmor != 0 {
 				return 0
 			}
 			continue
@@ -94,9 +104,12 @@ func sub_4F2960(a1 C.int) C.int {
 			_       [12]byte
 		}
 		found := false
-		tbl := (*[1 << 16]itemRec196)(memmap.PtrOff(0x587000, 208180))
-		for i := 0; tbl[i].Name != nil; i++ {
-			if *tbl[i].Name == '#' && tbl[i].TypeInd == uint32(AsObjectP(p).TypeInd) {
+		for off := uintptr(208180); ; off += 20 {
+			rec := (*itemRec196)(memmap.PtrOff(0x587000, off))
+			if rec.Name == nil {
+				break
+			}
+			if *rec.Name == '#' && rec.TypeInd == uint32(AsObjectP(p).TypeInd) {
 				found = true
 			}
 		}
@@ -119,8 +132,8 @@ func nox_xxx_setSomePoisonData_4EEA90(a1, a2 C.int) {
 	}
 	p := intPtr(a1)
 	if AsObjectP(p).Poison540 == 0 && a2 > 0 {
-		if h := unsafe.Pointer(AsObjectP(p).HealthData); h != nil {
-			(*[5]uint32)(h)[4] = gameFrame()
+		if h := AsObjectP(p).HealthData; h != nil {
+			h.Field16 = gameFrame()
 		}
 	}
 	v3 := uint32(AsObjectP(p).ObjClass)
@@ -195,14 +208,14 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
 	// ability (1 to 5), or of the flag 2 at 4 of its data at 692, of a random one of the allowed
 	// abilities (of the bytes of 1 at 145 to 150, of their indexes). It is none of the ability 0,
 	// of none allowed, or of no book made.
-	v1 := AsObjectP(intPtr(a1)).InitData
+	v1 := (*rewardMarkerInit)(AsObjectP(intPtr(a1)).InitData)
 	var v8 int
-	if (*[5]uint8)(v1)[4]&2 == 0 {
+	if v1.Field4&2 == 0 {
 		v8 = nox_common_randomInt_415FA0(1, 5)
 	} else {
 		v2 := 0
 		for i := 0; i < 6; i++ {
-			if (*rewardMarkerInit)(v1).Abilities[i] == 1 {
+			if v1.Abilities[i] == 1 {
 				v2++
 			}
 		}
@@ -212,7 +225,7 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
 		v5 := nox_common_randomInt_415FA0(0, v2-1)
 		v6, v7 := 0, 0
 		for {
-			if (*rewardMarkerInit)(v1).Abilities[v7] == 1 {
+			if v1.Abilities[v7] == 1 {
 				if v6 == v5 {
 					break
 				}
@@ -255,8 +268,7 @@ func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *C.char, a3 *C.int, 
 	v8 := uint32(AsObjectP(p).ObjClass)
 	AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) & 0xFFF7FFFF)
 	if v8&0x3001000 != 0 {
-		u := AsObjectP(p).UpdateData
-		(*[2]uint32)(u)[1] = (*[2]uint32)(u)[1] | 1
+		(*mapItemUpdate)(AsObjectP(p).UpdateData).Field4 |= 1
 	}
 	return v6
 }

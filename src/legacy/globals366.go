@@ -37,10 +37,10 @@ func (r monsterRecord) obj() *nox_object_t { return (*nox_object_t)(r.p) }
 func (r monsterRecord) handlers() {
 	var dir C.int2
 	if !r.reading {
-		nox_xxx_xferIndexedDirection_509E20(C.int(int16((*[64]uint16)(r.p)[62])), &dir)
+		nox_xxx_xferIndexedDirection_509E20(C.int(int16(AsObjectP(r.p).Direction1)), &dir)
 	}
 	g349RW(unsafe.Pointer(&dir), 8)
-	names := (*[190]unsafe.Pointer)(r.p)[189]
+	names := unsafe.Pointer(AsObjectP(r.p).Field189)
 	raw := unsafe.Slice((*byte)(r.d), unsafe.Sizeof(server.MonsterUpdateData{}))
 	handler := func(off, name int) {
 		block := C.int(uintptr(unsafe.Pointer(&raw[off])))
@@ -68,9 +68,9 @@ func (r monsterRecord) handlers() {
 		}
 	}
 	if r.reading {
-		angle := uint16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(unsafe.Pointer(&dir))))
-		(*[64]uint16)(r.p)[62] = angle
-		(*[64]uint16)(r.p)[63] = angle
+		angle := server.Dir16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(unsafe.Pointer(&dir))))
+		AsObjectP(r.p).Direction1 = angle
+		AsObjectP(r.p).Direction2 = angle
 	}
 	if r.npc || r.ver >= 11 {
 		var unused uint32
@@ -162,7 +162,7 @@ func (r monsterRecord) ai() bool {
 		r.field(off, 4)
 	}
 	if r.npc {
-		r.health(0, 2)
+		r.health(false, 2)
 	} else if r.ver < 33 {
 		nox_xxx_cryptSeekCur_40E0A0(2)
 	}
@@ -175,13 +175,20 @@ func (r monsterRecord) ai() bool {
 	if !r.spellTable() {
 		return false
 	}
-	for base := 1448; base <= 1480; base += 8 {
-		for _, off := range []int{base, base + 2} {
+	ud := asMonsterUpdate(r.d)
+	for _, pair := range [5][2]*uint16{
+		{&ud.Field362_0, &ud.Field362_2},
+		{&ud.Field364_0, &ud.Field364_2},
+		{&ud.Field366_0, &ud.Field366_2},
+		{&ud.Field368_0, &ud.Field368_2},
+		{&ud.Field370_0, &ud.Field370_2},
+	} {
+		for _, dst := range pair {
 			if r.since(46, 47) {
-				r.field(off, 2)
+				g349RW(unsafe.Pointer(dst), 2)
 			} else {
 				v, _ := f.ReadU8()
-				(*[742]uint16)(r.d)[off/2] = uint16(v)
+				*dst = uint16(v)
 			}
 		}
 		if !r.since(33, 34) {
@@ -200,7 +207,7 @@ func (r monsterRecord) ai() bool {
 		r.field(1320, 4)
 		if r.ver < 42 {
 			if hp, _ := f.ReadU16(); hp == 0 {
-				(*[1446]uint8)(r.d)[1445] = 1
+				ud.Field361 = (ud.Field361 &^ 0xFF00) | (1 << 8)
 			}
 		}
 		for _, off := range []int{2044, 2048, 2052} {
@@ -244,15 +251,20 @@ func (r monsterRecord) text(p unsafe.Pointer, off, capacity int) {
 	}
 }
 
-func (r monsterRecord) health(off int, size uintptr) {
-	hp := unsafe.Pointer(AsObjectP(r.p).HealthData)
+func (r monsterRecord) health(maxField bool, size uintptr) {
+	hp := AsObjectP(r.p).HealthData
+	var field *uint16
 	var value uint32
 	if hp != nil {
-		value = uint32((*[3]uint16)(hp)[off/2])
+		field = &hp.Cur
+		if maxField {
+			field = &hp.Max
+		}
+		value = uint32(*field)
 	}
 	g349RW(unsafe.Pointer(&value), size)
-	if hp != nil {
-		(*[3]uint16)(hp)[off/2] = uint16(value)
+	if field != nil {
+		*field = uint16(value)
 	}
 }
 
@@ -275,9 +287,9 @@ func (r monsterRecord) shop() {
 	}
 	g349RW(data, 1)
 	cnt := int(*(*uint8)(data))
-	items := unsafe.Slice((*[28]byte)(unsafe.Pointer(&sk.Field4)), cnt)
+	items := unsafe.Slice((*shopItemRec)(unsafe.Pointer(&sk.Field4)), cnt)
 	for i := 0; i < cnt; i++ {
-		item := unsafe.Pointer(&items[i][0])
+		item := unsafe.Pointer(&items[i])
 		if r.reading {
 			nox_xxx_XFer_ReadShopItem_52A840(item, int(r.ver))
 		} else {
@@ -300,7 +312,7 @@ func (r monsterRecord) extra() bool {
 		r.field(0, 4)
 	}
 	if r.npc && r.ver >= 45 {
-		r.health(4, 4)
+		r.health(true, 4)
 	}
 	if r.since(45, 46) {
 		flags := uint32(AsObjectP(r.p).ObjSubClass) & 0x180
@@ -308,7 +320,7 @@ func (r monsterRecord) extra() bool {
 		AsObjectP(r.p).ObjSubClass = object.SubClass(uint32(AsObjectP(r.p).ObjSubClass) | flags)
 	}
 	if r.since(49, 48) {
-		r.health(0, 2)
+		r.health(false, 2)
 	}
 	if r.npc {
 		if r.ver >= 51 {
@@ -344,9 +356,9 @@ func (r monsterRecord) extra() bool {
 		}
 	}
 	if r.reading {
-		if hp := unsafe.Pointer(AsObjectP(r.p).HealthData); hp != nil && (*[1446]uint8)(r.d)[1445] != 0 && bool(nox_common_gameFlags_check_40A5C0(1)) {
-			(*server.HealthData)(hp).Max = 0
-			*(*uint16)(hp) = 0
+		if hp := AsObjectP(r.p).HealthData; hp != nil && uint8(asMonsterUpdate(r.d).Field361>>8) != 0 && bool(nox_common_gameFlags_check_40A5C0(1)) {
+			hp.Max = 0
+			hp.Cur = 0
 		}
 		if flags := uint32(AsObjectP(r.p).ObjFlags); flags&0x8000 != 0 && (r.npc || nox_xxx_unitIsZombie_534A40(r.unit()) == 0) {
 			AsObjectP(r.p).ObjFlags = object.Flags(flags | 0x40)
@@ -357,7 +369,7 @@ func (r monsterRecord) extra() bool {
 
 func (r monsterRecord) restoreGlyph() {
 	for item := nox_xxx_inventoryGetFirst_4E7980(r.unit()); item != 0; item = nox_xxx_inventoryGetNext_4E7990(item) {
-		if uint32((*[3]uint16)(intPtr(item))[2]) == memmap.Uint32(0x5D4594, 2487692) {
+		if uint32(AsObjectP(intPtr(item)).TypeInd) == memmap.Uint32(0x5D4594, 2487692) {
 			return
 		}
 	}
@@ -372,14 +384,13 @@ func (r monsterRecord) restoreGlyph() {
 	}
 	glyph := nox_xxx_newObjectByTypeID_4E3810(internCStr("Glyph"))
 	if glyph != nil {
-		data := AsObjectP(unsafe.Pointer(glyph)).InitData
+		gd := (*server.GlyphInitData)(AsObjectP(unsafe.Pointer(glyph)).InitData)
 		for i := 0; i < n; i++ {
-			(*[3]uint32)(data)[i] = monsterGlyphs(r.d)[i]
+			gd.Spells[i] = monsterGlyphs(r.d)[i]
 		}
-		(*[21]uint8)(data)[20] = byte(n)
-		(*[9]uint32)(data)[6] = 0
-		(*[9]uint32)(data)[7] = math.Float32bits(AsObjectP(r.p).PosVec.X)
-		(*[9]uint32)(data)[8] = math.Float32bits(AsObjectP(r.p).PosVec.Y)
+		gd.SpellsCnt = (gd.SpellsCnt &^ 0xFF) | uint32(byte(n))
+		gd.SpellArg.Obj = nil
+		gd.SpellArg.Pos = AsObjectP(r.p).PosVec
 	}
 	nox_xxx_inventoryPutImpl_4F3070(r.obj(), glyph, 1)
 }
@@ -426,7 +437,7 @@ func transferMonster(obj *nox_object_t, npc bool, version int16) C.int {
 	}
 	if npc && r.reading {
 		def := unsafe.Pointer(nox_xxx_monsterDefByTT_517560(C.int(AsObjectP(p).TypeInd)))
-		(*[122]uint32)(r.d)[121] = uint32(uintptr(def))
+		asMonsterUpdate(r.d).MonsterDef = asMonsterDef(def)
 		if def != nil {
 			asMonsterUpdate(r.d).StatusFlags = object.MonsterStatus(uint32(asMonsterDef(def).StatusFlags92))
 		}

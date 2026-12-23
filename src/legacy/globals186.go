@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the adds of the units around the moving walls to the list of the collides or
@@ -35,7 +36,7 @@ func OnLibraryNotice_420(arg1, arg2, arg3, arg4 C.uint32_t) {
 	place := func() {
 		nox_xxx_inventoryServPlace_4F36F0((*nox_object_t)(u), (*nox_object_t)(it), 1, 1)
 	}
-	if (*[11]uint8)(it)[10] != 17 {
+	if uint8(AsObjectP(it).ObjClass>>16) != 17 {
 		place()
 		return
 	}
@@ -61,11 +62,10 @@ func nox_xxx_unusedCheckGripEffect_4E03F0(a1, a2, a3, a4 C.int) C.int {
 		return 0
 	}
 	v5 := a4
-	mods := AsObjectP(p).InitData
-	for i := 2; i < 4; i++ {
-		m := (*[4]unsafe.Pointer)(mods)[i]
-		if m != nil && (*[23]unsafe.Pointer)(m)[22] == unsafe.Pointer(C.nox_xxx_gripEffect_4E0480) {
-			nox_xxx_gripEffect_4E0480(C.int(uintptr(m)), a3, a2, v5, a1, &a4)
+	mods := (*server.ModifierInitData)(AsObjectP(p).InitData)
+	for _, m := range mods.Modifiers[2:4] {
+		if m != nil && m.DefendCollide88.Fnc == unsafe.Pointer(C.nox_xxx_gripEffect_4E0480) {
+			nox_xxx_gripEffect_4E0480(C.int(uintptr(unsafe.Pointer(m))), a3, a2, v5, a1, &a4)
 			if a4 == 0 {
 				return 1
 			}
@@ -83,13 +83,12 @@ func nox_xxx_checkInversionEffect_4FA4F0(a1, a2 C.int) C.int {
 		if uint32(AsObjectP(it).ObjFlags)&0x100 == 0 || uint32(AsObjectP(it).ObjClass)&0x13001000 == 0 {
 			continue
 		}
-		mods := AsObjectP(it).InitData
-		for i := 2; i < 4; i++ {
+		mods := (*server.ModifierInitData)(AsObjectP(it).InitData)
+		for _, m := range mods.Modifiers[2:4] {
 			var v10 C.int
-			m := (*[4]unsafe.Pointer)(mods)[i]
-			if m != nil && (*[23]unsafe.Pointer)(m)[22] == unsafe.Pointer(C.nox_xxx_inversionEffect_4E03D0) {
+			if m != nil && m.DefendCollide88.Fnc == unsafe.Pointer(C.nox_xxx_inversionEffect_4E03D0) {
 				v8 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a2)))
-				nox_xxx_inversionEffect_4E03D0(C.int(uintptr(m)), C.int(uintptr(it)), a1, a2, C.int(uintptr(unsafe.Pointer(v8))), &v10)
+				nox_xxx_inversionEffect_4E03D0(C.int(uintptr(unsafe.Pointer(m))), C.int(uintptr(it)), a1, a2, C.int(uintptr(unsafe.Pointer(v8))), &v10)
 				if v10 == 1 {
 					return 1
 				}
@@ -123,9 +122,9 @@ func sub_54CC40(a1 C.int) {
 	}
 	if v4&0x104 != 0 {
 		none := true
-		mods := AsObjectP(it).InitData
-		for i := 0; i < 4; i++ {
-			if (*[4]uint32)(mods)[i] != 0 {
+		mods := (*server.ModifierInitData)(AsObjectP(it).InitData)
+		for _, m := range mods.Modifiers {
+			if m != nil {
 				none = false
 			}
 		}

@@ -9,6 +9,8 @@ void nullsub_22();
 import "C"
 import (
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the readinesses of the items, and the spellbooks and the exits of the maps
@@ -20,13 +22,13 @@ func nox_xxx_itemCheckReadinessEffect_4E0960(a1 C.int) C.int {
 	// third and fourth ones of the data (at 692) of the item a1 (of the class 0x13001000), or 0.
 	p := intPtr(a1)
 	// (The C code reads the data before the check of the item.)
-	v1 := AsObjectP(p).InitData
+	v1 := (*server.ModifierInitData)(AsObjectP(p).InitData)
 	if p == nil || uint32(AsObjectP(p).ObjClass)&0x13001000 == 0 {
 		return 0
 	}
-	for v2 := 2; v2 < 4; v2++ {
-		if m := (*[4]unsafe.Pointer)(v1)[v2]; m != nil && (*[11]unsafe.Pointer)(m)[10] == unsafe.Pointer(C.nullsub_22) {
-			return C.int((*[13]uint32)(m)[12])
+	for _, m := range v1.Modifiers[2:4] {
+		if m != nil && m.Attack40.Fnc == unsafe.Pointer(C.nullsub_22) {
+			return C.int(m.Attack40.Val)
 		}
 	}
 	return 0

@@ -10,7 +10,22 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type summonSpellData struct {
+	_         [4]byte
+	Spell     uint32
+	_         [8]byte
+	Caster    *server.Object
+	_         [48]byte
+	Frame     uint32
+	ThingType uint16
+	Pos       [8]byte
+	Dir       uint8
+	_         [2]byte
+	Done      uint8
+}
 
 // Functions of the updates of the switches, the sounds of the moves of the monsters, the effects
 // before the attacks of the players, the ends of the summons, and the uses of the warps of the
@@ -94,7 +109,7 @@ func nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4 C.int) C.int {
 	if a3 == 0 {
 		return 0
 	}
-	mods := AsObjectP(intPtr(a3)).InitData
+	mods := (*server.ModifierInitData)(AsObjectP(intPtr(a3)).InitData)
 	if !bool(nox_xxx_CheckGameplayFlags_417DA0(1)) && a2 != 0 && uint8(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 &&
 		nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1))) == 0 {
 		return 0
@@ -105,13 +120,12 @@ func nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4 C.int) C.int {
 	if r := nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(intPtr(a1)), 27); r != 0 {
 		return r
 	}
-	for k := 0; k < 2; k++ {
-		m := (*[4]unsafe.Pointer)(mods)[2+k]
+	for _, m := range mods.Modifiers[2:4] {
 		if m == nil {
 			continue
 		}
-		if fn := (*[14]unsafe.Pointer)(m)[13]; fn != nil {
-			ccall.CallVoidInt5(fn, int(uintptr(m)), int(a3), int(a2), int(a1), int(a4))
+		if fn := m.AttackPreHit52.Fnc; fn != nil {
+			ccall.CallVoidInt5(fn, int(uintptr(unsafe.Pointer(m))), int(a3), int(a2), int(a1), int(a4))
 		}
 	}
 	return 0
@@ -125,31 +139,31 @@ func nox_xxx_summonFinish_5010D0(a1 C.int) C.int {
 	// scroll of the beast (at 4244 of the player, of the flag 512 of the game) or over the limit of
 	// the creatures. Of no caster, or the flags 0x8020 at 16 of it, nothing is done. Its result is 0
 	// before the frame, else 1.
-	d := intPtr(a1)
-	caster := (*[5]unsafe.Pointer)(d)[4]
-	if caster == nil || uint32(AsObjectP(caster).ObjFlags)&0x8020 != 0 {
+	s := (*summonSpellData)(intPtr(a1))
+	caster := s.Caster
+	if caster == nil || uint32(caster.ObjFlags)&0x8020 != 0 {
 		return 1
 	}
-	if (*[18]uint32)(d)[17]-1 != gameFrame() {
+	if s.Frame-1 != gameFrame() {
 		return 0
 	}
-	ind := int(int32((*[2]uint32)(d)[1] - 74))
-	if uint8(AsObjectP(caster).ObjClass)&4 != 0 {
-		ud := AsObjectP(caster).UpdateData
+	ind := int(int32(s.Spell - 74))
+	if uint8(caster.ObjClass)&4 != 0 {
+		ud := caster.UpdateData
 		if nox_common_gameFlags_check_40A5C0(512) && summonGuideLevel(asPlayerUpdate(ud).Player, ind) == 0 {
-			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)((*[5]unsafe.Pointer)(d)[4]), internCStr("Summon.c:NeedGuideToSummon"), 0)
+			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(unsafe.Pointer(s.Caster)), internCStr("Summon.c:NeedGuideToSummon"), 0)
 			return 1
 		}
-		if !nox_xxx_checkSummonedCreaturesLimit_500D70((*nox_object_t)((*[5]unsafe.Pointer)(d)[4]), ind) {
-			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)((*[5]unsafe.Pointer)(d)[4]), internCStr("Summon.c:CreatureControlFailed"), 0)
+		if !nox_xxx_checkSummonedCreaturesLimit_500D70((*nox_object_t)(unsafe.Pointer(s.Caster)), ind) {
+			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(unsafe.Pointer(s.Caster)), internCStr("Summon.c:CreatureControlFailed"), 0)
 			return 1
 		}
 	}
-	obj := nox_xxx_unitDoSummonAt_5016C0(int((*[37]uint16)(d)[36]), (*float32)(unsafe.Pointer(&(*[86]byte)(d)[74])), (*nox_object_t)((*[5]unsafe.Pointer)(d)[4]), C.uchar((*[86]uint8)(d)[82]))
+	obj := nox_xxx_unitDoSummonAt_5016C0(int(s.ThingType), (*float32)(unsafe.Pointer(&s.Pos[0])), (*nox_object_t)(unsafe.Pointer(s.Caster)), C.uchar(s.Dir))
 	if obj != nil {
 		nox_xxx_aud_501960(899, obj, 0, 0)
 	}
-	(*[86]uint8)(d)[85] = 1
+	s.Done = 1
 	return 1
 }
 
@@ -164,8 +178,8 @@ func sub_53F830(a1, a2 C.int) C.int {
 		return 1
 	}
 	ud := AsObjectP(p).UpdateData
-	use := AsObjectP(warp).UseData.Ptr
-	v5 := (*[65]uint32)(use)[64]
+	use := (*readableText)(AsObjectP(warp).UseData.Ptr)
+	v5 := use.Field256
 	if (gameFrame()-v5 > 3*gameFPS() || v5 == 0) && nox_xxx_mapCheck_537110((*nox_object_t)(p), (*nox_object_t)(warp)) == 1 {
 		if sub_4D75E0() != 0 {
 			lvl := nox_game_getQuestStage_4E3CC0()
@@ -174,7 +188,7 @@ func sub_53F830(a1, a2 C.int) C.int {
 		} else {
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p), internCStr("GeneralPrint:WarpClosed"), 1)
 		}
-		(*[65]uint32)(use)[64] = gameFrame()
+		use.Field256 = gameFrame()
 	}
 	return 1
 }

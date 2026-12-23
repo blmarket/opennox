@@ -43,14 +43,17 @@ func findSoundWord(w []byte) int {
 //export sub_536580
 func sub_536580(a1 *C.char, a2 C.int) C.int {
 	// Scans the 3 numbers (at 0, 4 and 8) of a1, but those past one not scanned.
-	p := intPtr(a2)
+	type intTriple struct {
+		V [3]uint32
+	}
+	p := (*intTriple)(intPtr(a2))
 	s := a1
-	for i := 0; i < 3; i++ {
+	for i := range p.V {
 		v, rest, ok := scanInt(s)
 		if !ok {
 			break
 		}
-		(*[3]uint32)(p)[i] = uint32(v)
+		p.V[i] = uint32(v)
 		s = rest
 	}
 	return 1
@@ -89,13 +92,17 @@ func sub_536DE0(a1 *C.char, a2 *C.uint8_t) C.int {
 func sub_536B40(a1 *C.char, a2 C.int) C.int {
 	// Scans the name (at 0) and the sound (at 128) of the words of a1. (The C code needs two words:
 	// else of an uninitialized sound.)
-	p := intPtr(a2)
+	type nameSound struct {
+		Name  [128]byte
+		Sound uint32
+	}
+	p := (*nameSound)(intPtr(a2))
 	w, rest, ok := scanWord(a1)
 	if ok {
-		copy(unsafe.Slice((*byte)(p), len(w)), w)
+		copy(unsafe.Slice(&p.Name[0], len(w)), w)
 		w, _, _ = scanWord(rest)
 	}
-	(*[33]uint32)(p)[32] = uint32(findSoundWord(w))
+	p.Sound = uint32(findSoundWord(w))
 	return 1
 }
 
@@ -113,9 +120,14 @@ func sub_536DA0(a1 *C.char, a2 *C.int) C.int {
 func sub_5364E0(a1 *C.char, a2 C.int) C.int {
 	// Scans the word of a1 (to 16), and clears the 12. (The C code needs a word: else of an
 	// uninitialized name.)
-	p := intPtr(a2)
+	type wordData struct {
+		_       [12]byte
+		Field12 uint32
+		Word    [1]byte
+	}
+	p := (*wordData)(intPtr(a2))
 	w, _, _ := scanWord(a1)
-	copy(unsafe.Slice((*byte)(p), 16+len(w))[16:], w)
-	(*[4]uint32)(p)[3] = 0
+	copy(unsafe.Slice(&p.Word[0], len(w)), w)
+	p.Field12 = 0
 	return 1
 }

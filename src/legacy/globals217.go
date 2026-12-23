@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the checks of the modifiers of the weapons and the armors, of the replenishments of
@@ -52,18 +53,18 @@ func sub_4F2B60(a1 C.int) C.int {
 		*memmap.PtrUint32(0x5D4594, 1568324) = uint32(uintptr(nox_xxx_modifGetDescById_413330(v1)))
 	}
 	if uint32(AsObjectP(p).ObjClass)&0x1000000 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p))&0x10000 != 0 {
-		v2 := AsObjectP(p).InitData
-		if *(*uint32)(v2) != 0 || (*[4]uint32)(v2)[1] != 0 || (*[4]uint32)(v2)[2] != memmap.Uint32(0x5D4594, 1568324) || (*[4]uint32)(v2)[3] != 0 {
+		v2 := (*server.ModifierInitData)(AsObjectP(p).InitData)
+		repl1 := (*server.ModifierEff)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 1568324))))
+		if v2.Modifiers[0] != nil || v2.Modifiers[1] != nil || v2.Modifiers[2] != repl1 || v2.Modifiers[3] != nil {
 			return 0
 		}
 	}
 	if uint32(AsObjectP(p).ObjClass)&0x2000000 != 0 {
 		v4 := int16(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(p)))
-		v5 := AsObjectP(p).InitData
+		v5 := (*server.ModifierInitData)(AsObjectP(p).InitData)
 		if v4&0x405 != 0 {
-			for i := 0; i < 4; i++ {
-				m := (*[4]unsafe.Pointer)(v5)[i]
-				if m != nil && C.nox_strnicmp((*C.char)(*(*unsafe.Pointer)(m)), internCStr("UserColo"), 8) != 0 {
+			for _, m := range v5.Modifiers {
+				if m != nil && C.nox_strnicmp((*C.char)(unsafe.Pointer(m.NamePtr())), internCStr("UserColo"), 8) != 0 {
 					return 0
 				}
 			}
@@ -93,18 +94,18 @@ func sub_4F2590(a1 C.int) C.int {
 			*memmap.PtrUint32(0x5D4594, e.off) = uint32(nox_xxx_getNameId_4E3AA0(internCStr(e.name)))
 		}
 	}
-	p := intPtr(a1)
-	v1 := (*[4]uint32)(p)[2]
+	obj := AsObjectP(intPtr(a1))
+	v1 := uint32(obj.ObjClass)
 	if v1&0x40 != 0 {
 		return 0
 	}
 	if v1&0x10 != 0 {
-		return C.int(bool2int((*[4]uint32)(p)[3]&0x1FF78 != 0))
+		return C.int(bool2int(uint32(obj.ObjSubClass)&0x1FF78 != 0))
 	}
 	if v1&0x100 != 0 {
 		return sub_4F2700(a1)
 	}
-	v3 := uint32((*[3]uint16)(p)[2])
+	v3 := uint32(obj.TypeInd)
 	if v3 == memmap.Uint32(0x5D4594, 1568328) || v3 == memmap.Uint32(0x5D4594, 1568332) ||
 		v3 == memmap.Uint32(0x5D4594, 1568336) {
 		return 1

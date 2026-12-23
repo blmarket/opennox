@@ -42,3 +42,6 @@ func ctest_nox_xxx_guiFieldbook_41B420(a1, a2 unsafe.Pointer) int32 {
 func ctest_nox_xxx_guiSpellbook_41B660(a1, a2 unsafe.Pointer) int32 {
 	return int32(nox_xxx_guiSpellbook_41B660(a1, a2))
 }
+func ctest_nox_xxx_unused_418840() int32 {
+	return int32(nox_xxx_unused_418840())
+}

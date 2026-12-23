@@ -5,7 +5,6 @@ package legacy
 */
 import "C"
 import (
-	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -19,10 +18,8 @@ import (
 func sub_521EB0(a1 *C.nox_mapgen_room_t, a2 *C.nox_mapgen_roomObj_t) C.int {
 	// Whether the object a2 (of its min at 4 and max at 12) is in the rect (at 36) of the room a1,
 	// of halves (of the double precision of the C code).
-	r, o := unsafe.Pointer(a1), unsafe.Pointer(a2)
-	f := func(p unsafe.Pointer, off int) float64 { return float64(math.Float32frombits((*[13]uint32)(p)[off/4])) }
-	if f(o, 4)+0.5 >= f(r, 36) && f(o, 12)-0.5 <= f(r, 44) &&
-		f(o, 8)+0.5 >= f(r, 40) && f(o, 16)-0.5 <= f(r, 48) {
+	if float64(a2.min.field_0)+0.5 >= float64(a1.rect.field_0) && float64(a2.max.field_0)-0.5 <= float64(a1.rect.field_8) &&
+		float64(a2.min.field_4)+0.5 >= float64(a1.rect.field_4) && float64(a2.max.field_4)-0.5 <= float64(a1.rect.field_C) {
 		return 1
 	}
 	return 0

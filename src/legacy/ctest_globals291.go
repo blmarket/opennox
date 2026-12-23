@@ -45,3 +45,15 @@ func ctest_sub_550CB0(a1, a2 unsafe.Pointer) int8 {
 func ctest_sub_5516A0(a1, a2, a3 unsafe.Pointer, a4, a6 int32) int32 {
 	return int32(sub_5516A0((*C.float4)(a1), (*C.float4)(a2), (*C.float2)(a3), C.int(a4), C.int(a6)))
 }
+
+func ctest_nox_xxx_diePlayer_54D2B0(a1 unsafe.Pointer) int32 {
+	return int32(nox_xxx_diePlayer_54D2B0(C.int(uintptr(a1))))
+}
+
+func ctest_nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 unsafe.Pointer) {
+	nox_xxx_playerUpdateScore_54D980(C.int(uintptr(a1)), C.int(uintptr(a2)), C.int(uintptr(a3)), C.int(uintptr(a4)))
+}
+
+func ctest_nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 unsafe.Pointer) {
+	nox_xxx_playerHandleKotrDeath_54DC40(C.int(uintptr(a1)), C.int(uintptr(a2)))
+}

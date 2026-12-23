@@ -14,6 +14,8 @@ import "C"
 import (
 	"encoding/binary"
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the messages of the teams of the client, the slots of the spells, the shows and hides
@@ -29,7 +31,7 @@ func sendTeam(a1, a2 C.int, a3 C.short, op byte) C.char {
 	}
 	team := C.char(uint8(asTeamP(intPtr(a1)).IDVal))
 	// (As the C code: of the team as signed, and the one of a2 as unsigned.)
-	if C.int((*[5]uint8)(intPtr(a2))[4]) == C.int(team) {
+	if C.int((*server.ObjectTeam)(intPtr(a2)).ID) == C.int(team) {
 		return team
 	}
 	// (The bytes 8 and 9 are uninitialized in the C code.)
@@ -88,16 +90,22 @@ func sub_45D500(a1 C.int) C.int {
 //export sub_451920
 func sub_451920(a2 *C.uint32_t) C.int {
 	// Resets the sound a2, and inits its timer (at 16) to 0x4000.
-	p := unsafe.Pointer(a2)
-	for _, i := range []int{0, 1, 2, 14, 15, 19, 20} {
-		(*[49]uint32)(p)[i] = 0
-	}
-	(*[17]uint32)(p)[12] = 1
-	for _, i := range []int{48, 18, 17, 25, 26} {
-		(*[49]uint32)(p)[i] = 0
-	}
-	(*[17]uint32)(p)[16] = 600
-	return C.int(sub_4862E0(unsafe.Pointer(&(*soundEvent)(p).Volume), 0x4000))
+	e := (*soundEvent)(unsafe.Pointer(a2))
+	e.Enabled = 0
+	e.Mode = 0
+	e.Field8 = 0
+	e.Field56 = 0
+	e.Field60 = 0
+	e.Field76 = 0
+	e.Field80 = 0
+	e.Priority = 1
+	e.Count = 0
+	e.Field72 = 0
+	e.Field68 = 0
+	e.Generation = 0
+	e.Frame = 0
+	e.Delay = 600
+	return C.int(sub_4862E0(unsafe.Pointer(&e.Volume), 0x4000))
 }
 
 //export sub_46AF00
@@ -107,7 +115,7 @@ func sub_46AF00(a1 unsafe.Pointer) *wchar2_t {
 	if a1 == nil {
 		return nil
 	}
-	v1 := (*[12]uint32)(a1)[11]
+	v1 := uint32(AsWindowP(a1).DrawData().Style)
 	if v1&0x800 != 0 {
 		return (*wchar2_t)(intPtr(C.int(callField94((*nox_window)(a1), 16386, 0, 0))))
 	}
@@ -120,7 +128,7 @@ func sub_46AF00(a1 unsafe.Pointer) *wchar2_t {
 //export sub_4C2EF0
 func sub_4C2EF0(a1 C.int) C.int {
 	// The kind of the type a1 of things, of its subclass (at 36): 1 for 1, 2 for 2, or 4.
-	v1 := (*[10]uint32)(unsafe.Pointer(nox_get_thing(int(a1))))[9]
+	v1 := uint32(nox_get_thing(int(a1)).sub_class)
 	if v1&1 != 0 {
 		return 1
 	}
@@ -138,8 +146,9 @@ func nox_xxx_cliUseCurePoison_4674E0(a1 C.int) {
 		return
 	}
 	if p := unsafe.Pointer(nox_xxx_cliInventoryFirstItemByTT_467520(a1)); p != nil {
-		(*[33]uint32)(*(*unsafe.Pointer)(p))[32] = (*[2]uint32)(p)[1]
-		nox_xxx_clientUse_465C70(C.int(*(*uint32)(p)))
+		cell := (*shopGridSlot281)(p)
+		cell.Drawable.NetCode32 = cell.Count
+		nox_xxx_clientUse_465C70(C.int(uintptr(unsafe.Pointer(cell.Drawable))))
 	}
 }
 
@@ -148,7 +157,7 @@ func nox_xxx_clientSetAltWeapon_461550(a1 C.int) C.int {
 	// Sets the cell a1 (if any) of the inventory as the one of the secondary weapon (at 1062480, of
 	// the value of the last at 1062484), and reports its item (of its value at 4).
 	if prev := C.dword_5d4594_1062480; prev != 0 {
-		C.dword_5d4594_1062484 = C.uint32_t((*[2]uint32)(intPtr(C.int(prev)))[1])
+		C.dword_5d4594_1062484 = C.uint32_t((*shopGridSlot281)(intPtr(C.int(prev))).Count)
 	} else {
 		C.dword_5d4594_1062484 = 0
 	}
@@ -157,8 +166,8 @@ func nox_xxx_clientSetAltWeapon_461550(a1 C.int) C.int {
 	if C.dword_5d4594_1062480 == 0 {
 		return nox_xxx_clientReportSecondaryWeapon_4BF010(0)
 	}
-	p := intPtr(C.int(C.dword_5d4594_1062480))
-	(*[33]uint32)(*(*unsafe.Pointer)(p))[32] = (*[2]uint32)(intPtr(a1))[1]
-	(*[35]uint32)(p)[34] = 1
-	return nox_xxx_clientReportSecondaryWeapon_4BF010(C.int(*(*uint32)(p)))
+	cell := (*shopGridSlot281)(intPtr(C.int(C.dword_5d4594_1062480)))
+	cell.Drawable.NetCode32 = (*shopGridSlot281)(intPtr(a1)).Count
+	cell.Cost = 1
+	return nox_xxx_clientReportSecondaryWeapon_4BF010(C.int(uintptr(unsafe.Pointer(cell.Drawable))))
 }

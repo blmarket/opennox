@@ -13,6 +13,15 @@ import "unsafe"
 func ctest_nox_xxx_guiHealthManaTubeProc_472100(a1, a2 int32) int32 {
 	return int32(nox_xxx_guiHealthManaTubeProc_472100(C.int(a1), C.int(a2)))
 }
+func ctest_sub_471250(a1 unsafe.Pointer) int32 {
+	return int32(sub_471250((*C.uint32_t)(a1)))
+}
+func ctest_sub_471450(a1 unsafe.Pointer) int32 {
+	return int32(sub_471450((*C.uint32_t)(a1)))
+}
+func ctest_nox_xxx_guiBottleSlotDrawFn_471A80(a1 unsafe.Pointer) int32 {
+	return int32(nox_xxx_guiBottleSlotDrawFn_471A80((*C.uint32_t)(a1)))
+}
 func ctest_sub_472280() unsafe.Pointer {
 	return unsafe.Pointer(sub_472280())
 }

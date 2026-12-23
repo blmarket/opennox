@@ -28,11 +28,12 @@ func nox_xxx_monsterOnSpawnSpellcaster_529BC0(unit C.int) {
 		return
 	}
 	d := AsObjectP(p).UpdateData
-	if (*[1446]uint8)(d)[1445] == 0 {
-		hp := unsafe.Pointer(AsObjectP(p).HealthData)
-		for _, off := range []int{0, 4, 2} {
-			(*[3]uint16)(hp)[off/2] = (*[35]uint16)(def)[34]
-		}
+	if uint8(asMonsterUpdate(d).Field361>>8) == 0 {
+		hp := AsObjectP(p).HealthData
+		h := uint16(asMonsterDef(def).Health68)
+		hp.Cur = h
+		hp.Max = h
+		hp.Field2 = h
 	}
 	flags := uint32(asMonsterDef(def).StatusFlags92)
 	if uint8(asMonsterUpdate(d).Field361) != 1 {
@@ -83,7 +84,7 @@ func nox_xxx_XFer_ReadMonsterBuffs_52AAB0(ptr *C.uint32_t) C.int {
 			if enc == server.ENCHANT_SHIELD && ver >= 2 {
 				value, _ := file.ReadU32()
 				if shield := sub_4FF2D0(51, unit); shield != 0 {
-					(*[19]uint32)(intPtr(shield))[18] = value
+					asDurSpell(intPtr(shield)).Field72 = int32(value)
 				}
 			}
 		}
@@ -99,7 +100,7 @@ func nox_xxx_XFer_ReadMonsterBuffs_52AAB0(ptr *C.uint32_t) C.int {
 		if id == C.int(server.ENCHANT_SHIELD) {
 			value := uint32(100)
 			if shield := sub_4FF2D0(51, unit); shield != 0 {
-				value = (*[19]uint32)(intPtr(shield))[18]
+				value = uint32(asDurSpell(intPtr(shield)).Field72)
 			}
 			file.WriteU32(value)
 		}
@@ -217,7 +218,7 @@ func nox_xxx_XFer_ActionData_529CE0(unit C.int) C.int {
 		}
 		var id uint32
 		if p != nil {
-			id = (*[12]uint32)(p)[11]
+			id = uint32(AsObjectP(p).ScriptIDVal)
 		}
 		file.WriteU32(id)
 	}

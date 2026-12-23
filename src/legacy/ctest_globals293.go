@@ -15,6 +15,12 @@ import "unsafe"
 func ctest_sub_495BB0(dr, vp unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_495BB0((*C.nox_drawable)(dr), (*C.nox_draw_viewport_t)(vp)))
 }
+func ctest_sub_495500(a1 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_495500((*C.int)(a1)))
+}
+func ctest_nox_xxx_fxDrawTurnUndead_499880(a1 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_fxDrawTurnUndead_499880((*C.short)(a1)))
+}
 
 func ctest_sub_495D00(a1 *uint32, a2 int32, a3 *uint32) int32 {
 	return int32(sub_495D00((*C.uint32_t)(a1), C.int(a2), (*C.uint32_t)(a3)))

@@ -2,8 +2,6 @@ package legacy
 
 import "C"
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -16,27 +14,30 @@ func sub_451E80(a1 C.int) C.int {
 	// none left, its sounds left are the indexes of its sounds (of their count at 192 of its
 	// definition at 36), from the last. Of the random events (of the flag 2 at 4 of the definition),
 	// a random one of the sounds left, removed; else the last one.
-	p := intPtr(a1)
-	def := (*[10]unsafe.Pointer)(p)[9]
-	flags := (*[2]uint32)(def)[1]
-	if int32((*[143]uint32)(p)[142]) <= 0 {
-		n := int32((*[49]uint32)(def)[48])
-		(*[143]uint32)(p)[142] = uint32(n)
+	s := (*soundInstance)(intPtr(a1))
+	def := s.Event
+	flags := def.Mode
+	if int32(s.Field568) <= 0 {
+		n := int32(def.Count)
+		s.Field568 = uint32(n)
 		for i := int32(0); i < n; {
-			(*[142]uint32)(p)[110+i] = uint32(n - i - 1)
+			s.Pool[i] = uint32(n - i - 1)
 			i++
-			n = int32((*[143]uint32)(p)[142])
+			n = int32(s.Field568)
 		}
 	}
-	last := int32((*[143]uint32)(p)[142]) - 1
-	(*[143]uint32)(p)[142] = uint32(last)
+	last := int32(s.Field568) - 1
+	s.Field568 = uint32(last)
 	if flags&2 == 0 {
-		return C.int((*[142]uint32)(p)[110+last])
+		if last < 0 {
+			return C.int(s.LoopCount)
+		}
+		return C.int(s.Pool[last])
 	}
 	k := int32(nox_common_randomIntMinMax_415FF0(0, int(last), internCStr("C:\\NoxPost\\src\\client\\Audio\\AudEvent.c"), 431))
-	v := (*[142]uint32)(p)[110+k]
-	for i := k; i < int32((*[143]uint32)(p)[142]); i++ {
-		(*[142]uint32)(p)[110+i] = (*[142]uint32)(p)[110+(i+1)]
+	v := s.Pool[k]
+	for i := k; i < int32(s.Field568); i++ {
+		s.Pool[i] = s.Pool[i+1]
 	}
 	return C.int(v)
 }

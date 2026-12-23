@@ -47,6 +47,18 @@ func ctest_nox_xxx_netSpriteUpdate_518AE0(a1, a2 int32, a3 *uint32) int32 {
 	return int32(nox_xxx_netSpriteUpdate_518AE0(C.int(a1), C.int(a2), (*C.uint32_t)(a3)))
 }
 
+func ctest_nox_xxx_netPlayerObjSend_518C30(a1, a2 unsafe.Pointer, a3, a4 int32) int32 {
+	return int32(nox_xxx_netPlayerObjSend_518C30((*C.nox_object_t)(a1), (*C.nox_object_t)(a2), C.int(a3), C.int(a4)))
+}
+
+func ctest_nox_xxx_spawnHecubahQuest_51A5A0(pos unsafe.Pointer) {
+	nox_xxx_spawnHecubahQuest_51A5A0((*C.int)(pos))
+}
+
+func ctest_nox_xxx_spawnNecroQuest_51A7A0(pos unsafe.Pointer) {
+	nox_xxx_spawnNecroQuest_51A7A0((*C.int)(pos))
+}
+
 func ctest_nox_xxx_updateFallLogic_51B870(obj unsafe.Pointer) {
 	nox_xxx_updateFallLogic_51B870((*C.nox_object_t)(obj))
 }

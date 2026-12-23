@@ -19,6 +19,22 @@ func ctest_nox_xxx_creatureActuallyMove_50D3B0(a1 *float32) int32 {
 	return int32(nox_xxx_creatureActuallyMove_50D3B0((*C.float)(a1)))
 }
 
+func ctest_sub_50D2A0(a1, a2 int32) int32 {
+	return int32(sub_50D2A0(C.int(a1), C.int(a2)))
+}
+
+func ctest_sub_50D2E0(a1 int32) int32 {
+	return int32(sub_50D2E0(C.int(a1)))
+}
+
+func ctest_nox_xxx_tradeAccept_50F5A0(a1 unsafe.Pointer, a2 int32) {
+	nox_xxx_tradeAccept_50F5A0((*C.nox_trade_session_t)(a1), C.int(a2))
+}
+
+func ctest_sub_50FB90(a1 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_50FB90((*C.nox_trade_session_t)(a1)))
+}
+
 func ctest_nox_xxx_creatureSetMovePath_50D5A0(a1 int32) int32 {
 	return int32(nox_xxx_creatureSetMovePath_50D5A0(C.int(a1)))
 }

@@ -5,8 +5,35 @@ package legacy
 
 extern uint32_t dword_5d4594_1316408;
 extern uint32_t dword_5d4594_1313880;
+extern uint32_t dword_5d4594_1316972;
+extern uint32_t dword_5d4594_1316708;
 extern uint32_t dword_587000_180476;
 extern uint32_t dword_587000_180480;
+extern uint32_t dword_8531A0_2576;
+
+static int ctest298_stub94_calls = 0;
+static int ctest298_stub94_last_msg = 0;
+static int ctest298_stub94_last_a3 = 0;
+static uint16_t ctest298_stub94_ret_str[8] = {'4', '2', 0};
+static int ctest298_stub94_ret_mode = 0;
+
+static int ctest298_stub94(void* w, int msg, int a3, int a4) {
+	(void)w; (void)a4;
+	ctest298_stub94_calls++;
+	ctest298_stub94_last_msg = msg;
+	ctest298_stub94_last_a3 = a3;
+	if (ctest298_stub94_ret_mode == 1 && msg == 16413) {
+		return (int)(uintptr_t)ctest298_stub94_ret_str;
+	}
+	if (ctest298_stub94_ret_mode == 2 && msg == 16406) {
+		return (int)(uintptr_t)ctest298_stub94_ret_str;
+	}
+	return 0;
+}
+static void* ctest298_stub94_ptr() { return (void*)ctest298_stub94; }
+static void ctest298_stub94_reset(int mode) { ctest298_stub94_calls = 0; ctest298_stub94_last_msg = 0; ctest298_stub94_last_a3 = 0; ctest298_stub94_ret_mode = mode; }
+static int ctest298_stub94_get_calls() { return ctest298_stub94_calls; }
+static uint16_t* ctest298_stub94_str() { return ctest298_stub94_ret_str; }
 
 static int ctest298_pts[128];
 static int ctest298_cnt = 0;
@@ -78,3 +105,19 @@ func ctestvar_dword_587000_180476() (unsafe.Pointer, int) {
 func ctestvar_dword_587000_180480() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&C.dword_587000_180480), 4
 }
+func ctestvar_dword_5d4594_1316972_298() (unsafe.Pointer, int) {
+	return unsafe.Pointer(&C.dword_5d4594_1316972), 4
+}
+func ctestvar_dword_8531A0_2576_298() (unsafe.Pointer, int) {
+	return unsafe.Pointer(&C.dword_8531A0_2576), 4
+}
+func ctest_sub_4BE120(a1 unsafe.Pointer) int32 {
+	return int32(sub_4BE120(C.int(uintptr(a1))))
+}
+func ctest_sub_4BF7E0(a1 unsafe.Pointer) int16 {
+	return int16(sub_4BF7E0((*C.uint32_t)(a1)))
+}
+func ctest_stub94_ptr() unsafe.Pointer    { return C.ctest298_stub94_ptr() }
+func ctest_stub94_reset(mode int32)       { C.ctest298_stub94_reset(C.int(mode)) }
+func ctest_stub94_calls() int32           { return int32(C.ctest298_stub94_get_calls()) }
+func ctest_stub94_str() unsafe.Pointer    { return unsafe.Pointer(C.ctest298_stub94_str()) }

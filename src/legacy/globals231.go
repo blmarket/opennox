@@ -33,14 +33,21 @@ func nox_xxx_mapGenFreeStr_51F1F0(lpMem *C.nox_mapgen_itemSet_t) {
 func nox_xxx_draw_44C780(a1 C.int) unsafe.Pointer {
 	// Frees the images (if any) of the table at a1: its pointers at 0 to 12 and at 20 to 32 (not
 	// at 16). Its result is the last one (at 32, freed).
-	p := intPtr(a1)
+	type drawImageTable struct {
+		Head [4]unsafe.Pointer
+		_    unsafe.Pointer
+		Tail [4]unsafe.Pointer
+	}
+	t := (*drawImageTable)(intPtr(a1))
 	var result unsafe.Pointer
-	for i := 0; i < 32; i += 4 {
-		v2 := i
-		if i >= 16 {
-			v2 = i + 4
+	for _, p := range t.Head {
+		result = p
+		if result != nil {
+			C.free(result)
 		}
-		result = (*[9]unsafe.Pointer)(p)[v2/4]
+	}
+	for _, p := range t.Tail {
+		result = p
 		if result != nil {
 			C.free(result)
 		}
@@ -79,7 +86,11 @@ func sub_49FFA0(a1 C.int) *C.int {
 		v3 := listNext(v2)
 		nox_common_list_remove_425920(v2)
 		if a1 != 0 {
-			nox_xxx_windowDestroyMB_46C4E0(winAt(C.uint32_t((*[8]uint32)(v2)[7])))
+			type wolServerEntry struct {
+				_   [28]byte
+				Win uint32
+			}
+			nox_xxx_windowDestroyMB_46C4E0(winAt(C.uint32_t((*wolServerEntry)(v2).Win)))
 		}
 		C.free(v2)
 		v2 = v3

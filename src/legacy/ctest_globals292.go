@@ -9,6 +9,8 @@ extern uint32_t dword_5d4594_1197356;
 extern uint32_t dword_5d4594_1203832;
 extern uint32_t dword_5d4594_1203836;
 extern uint32_t dword_5d4594_1203840;
+extern void* nox_alloc_chat_1197364;
+extern uint32_t dword_5d4594_1197372;
 extern int nox_win_width;
 extern int nox_win_height;
 */
@@ -81,4 +83,19 @@ func ctestvar292_1203840() (unsafe.Pointer, int) {
 
 func ctestvar292_winSize() (*int32, *int32) {
 	return (*int32)(unsafe.Pointer(&C.nox_win_width)), (*int32)(unsafe.Pointer(&C.nox_win_height))
+}
+func ctest_nox_xxx_createTextBubble_48D880(pkt, text unsafe.Pointer) {
+	nox_xxx_createTextBubble_48D880(pkt, (*C.wchar2_t)(text))
+}
+func ctest_sub_48DCF0(vp unsafe.Pointer) {
+	sub_48DCF0((*C.uint32_t)(vp))
+}
+func ctest_sub_48D990(vp unsafe.Pointer) {
+	sub_48D990((*C.nox_draw_viewport_t)(vp))
+}
+func ctestvar292_allocChat() (unsafe.Pointer, int) {
+	return unsafe.Pointer(&C.nox_alloc_chat_1197364), 4
+}
+func ctestvar292_chatTail() (unsafe.Pointer, int) {
+	return unsafe.Pointer(&C.dword_5d4594_1197372), 4
 }
