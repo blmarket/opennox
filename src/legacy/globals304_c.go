@@ -49,6 +49,25 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
+type playerView304c struct {
+	_         [2148]byte
+	Latency   uint16
+	_         [2666]byte
+	Field4816 uint8
+	_         [3]byte
+	Field4820 uint32
+	Field4824 uint8
+	Field4825 uint8
+}
+
+var (
+	_ = [1]struct{}{}[2148-unsafe.Offsetof(playerView304c{}.Latency)]
+	_ = [1]struct{}{}[4816-unsafe.Offsetof(playerView304c{}.Field4816)]
+	_ = [1]struct{}{}[4820-unsafe.Offsetof(playerView304c{}.Field4820)]
+	_ = [1]struct{}{}[4824-unsafe.Offsetof(playerView304c{}.Field4824)]
+	_ = [1]struct{}{}[4825-unsafe.Offsetof(playerView304c{}.Field4825)]
+)
+
 func g304cLoadStr(id string, line C.int) *C.wchar2_t {
 	cs, freeCs := alloc.CString(id)
 	defer freeCs()
@@ -80,7 +99,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 1
 
 	case 0xC9: // MSG_SERVER_QUIT_ACK
-		msg := (*[14]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 14)
 		switch msg[1] {
 		case 1:
 			if C.nox_client_isConnected_43C700() != 0 {
@@ -159,7 +178,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		}
 
 	case 0xCA: // MSG_CHAT_KILL
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			if int16(binary.LittleEndian.Uint16(msg[1:])) == -8531 {
 				C.sub_48E940()
@@ -176,14 +195,14 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 1
 
 	case 0xCC: // MSG_SEQ_IMPORTANT
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_48D5A0(C.int(uintptr(dp)))
 		}
 		return C.int(msg[3]) + 4
 
 	case 0xCD: // MSG_REPORT_ABILITY_AWARD
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			v87 := int8(msg[2])
 			v86 := uintptr(0)
@@ -195,28 +214,28 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 3
 
 	case 0xCE: // MSG_REPORT_ABILITY_STATE
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_461090(C.int(msg[1]), C.int(msg[2]))
 		}
 		return 3
 
 	case 0xCF: // MSG_REPORT_ACTIVE_ABILITIES
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_461120(C.int(msg[1]), C.int(msg[2]))
 		}
 		return 3
 
 	case 0xD1: // MSG_REPORT_GUIDE_AWARD
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.nox_xxx_netGuideRewardCli_45D140(C.int(msg[1]), C.int(msg[2]&0x7F))
 		}
 		return 3
 
 	case 0xD2: // MSG_INTERESTING_ID
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v282 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7
@@ -242,7 +261,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 7
 
 	case 0xD3: // MSG_TIMER_STATUS
-		msg := (*[13]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 13)
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 13
 		}
@@ -261,14 +280,13 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 13
 
 	case 0xD5: // MSG_JOURNAL_MSG
-		msg := (*[68]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 68)
 		v296 := C.dword_8531A0_2576
 		switch msg[1] {
 		case 1:
 			if C.nox_client_isConnected_43C700() != 0 {
 				if v296 != 0 {
-					pkt := unsafe.Slice((*byte)(dp), 68)
-					C.nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&pkt[2])), C.short(binary.LittleEndian.Uint16(msg[66:])))
+					C.nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&msg[2])), C.short(binary.LittleEndian.Uint16(msg[66:])))
 				}
 				C.nox_xxx_cliBuildJournalString_469BC0()
 			}
@@ -276,38 +294,36 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		case 2:
 			if C.nox_client_isConnected_43C700() != 0 {
 				if v296 != 0 {
-					pkt := unsafe.Slice((*byte)(dp), 68)
-					C.nox_xxx_journalEntryRemove_427590((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&pkt[2])))
+					C.nox_xxx_journalEntryRemove_427590((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&msg[2])))
 				}
 				C.nox_xxx_cliBuildJournalString_469BC0()
 			}
 			return 68
 		case 3:
 			if C.nox_client_isConnected_43C700() != 0 && v296 != 0 {
-				pkt := unsafe.Slice((*byte)(dp), 68)
-				C.nox_xxx_journalUpdateEntry_4276B0((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&pkt[2])), C.short(binary.LittleEndian.Uint16(msg[66:])))
+				C.nox_xxx_journalUpdateEntry_4276B0((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&msg[2])), C.short(binary.LittleEndian.Uint16(msg[66:])))
 			}
 			return 68
 		}
 		return -1
 
 	case 0xD6: // MSG_CHAPTER_END
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.nox_client_lockScreenBriefing_450160(C.int(msg[1]), C.int(msg[2]), 0)
 		}
 		return 3
 
 	case 0xD7: // MSG_REPORT_ALL_LATENCY
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		v5 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[1:])))
 		if v5 != nil {
-			(*[1075]uint16)(unsafe.Pointer(v5))[1074] = binary.LittleEndian.Uint16(msg[3:])
+			(*playerView304c)(unsafe.Pointer(v5)).Latency = binary.LittleEndian.Uint16(msg[3:])
 		}
 		return 5
 
 	case 0xD8: // MSG_REPORT_FLAG_STATUS
-		msg := (*[6]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 6)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_455D80(C.uchar(msg[2]), C.char(msg[1]))
 			C.sub_4705F0(C.char(msg[1]), C.char(msg[3]), C.short(binary.LittleEndian.Uint16(msg[4:])))
@@ -315,7 +331,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 6
 
 	case 0xD9: // MSG_REPORT_BALL_STATUS
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_456140(C.uchar(msg[1]))
 			C.sub_470650(C.char(msg[1]), C.short(binary.LittleEndian.Uint16(msg[2:])))
@@ -323,7 +339,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 4
 
 	case 0xDA: // MSG_REPORT_OBJECT_POISON
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		v138 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if C.nox_xxx_unitSpriteCheckAlly_4951F0(C.int(v138)) != 0 {
@@ -334,7 +350,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 4
 
 	case 0xDB: // MSG_REPORT_MONITOR_CREATURE
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		v194 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			var v195 *C.nox_drawable
@@ -354,7 +370,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 5
 
 	case 0xDC: // MSG_REPORT_UNMONITOR_CREATURE
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v197 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 3
@@ -372,7 +388,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 3
 
 	case 0xDD: // MSG_REPORT_TOTAL_HEALTH
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v91 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7
@@ -388,7 +404,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 7
 
 	case 0xDE: // MSG_REPORT_TOTAL_MANA
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v95 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7
@@ -402,12 +418,12 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 7
 
 	case 0xDF: // MSG_REPORT_SPELL_STAT
-		msg := (*[6]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 6)
 		C.sub_460EB0(C.int(binary.LittleEndian.Uint32(msg[1:])), C.char(msg[5]))
 		return 6
 
 	case 0xE0: // MSG_REPORT_SECONDARY_WEAPON
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		v292 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
@@ -420,13 +436,13 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 4
 
 	case 0xE1: // MSG_REPORT_LAST_QUIVER
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v293 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		C.sub_467740(C.int(v293))
 		return 3
 
 	case 0xE2: // MSG_INFO_BOOK_DATA
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		v295 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
@@ -448,7 +464,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 4
 
 	case 0xE5: // MSG_MUSIC_EVENT
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_43D9B0(C.int(msg[1]), C.int(msg[2]))
 		}
@@ -467,7 +483,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 3
 
 	case 0xE8: // MSG_PLAYER_DIED
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			v5 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[1:])))
 			if v5 != nil {
@@ -488,7 +504,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 3
 
 	case 0xE9: // MSG_PLAYER_RESPAWN
-		msg := (*[9]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 9)
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) {
 				if uint32(binary.LittleEndian.Uint16(msg[1:])) == uint32(C.nox_player_netCode_85319C) {
@@ -505,28 +521,28 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return 9
 
 	case 0xEA: // MSG_FORGET_DRAWABLES
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		if bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) {
 			C.sub_45A670(C.uint(binary.LittleEndian.Uint32(msg[1:])))
 		}
 		return 5
 
 	case 0xEB: // MSG_RESET_ABILITIES
-		msg := (*[2]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 2)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_4610D0(C.uchar(msg[1]))
 		}
 		return 2
 
 	case 0xED: // MSG_REPORT_CREATURE_CMD
-		msg := (*[2]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 2)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_4C1CA0(C.int(msg[1]))
 		}
 		return 2
 
 	case 0xEE: // MSG_VOTE
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if msg[1] == 6 {
 			C.sub_48D4B0(C.int(msg[2]))
 			return 3
@@ -537,7 +553,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		return -1
 
 	case 0xF0: // MSG_GAUNTLET
-		msg := (*[52]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 52)
 		switch msg[1] {
 		case 0:
 			if C.nox_client_isConnected_43C700() == 1 {
@@ -571,7 +587,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if C.nox_client_isConnected_43C700() != 0 {
 				v300 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[3:])))
 				if v300 != nil {
-					(*[4817]uint8)(unsafe.Pointer(v300))[4816] = msg[2]
+					(*playerView304c)(unsafe.Pointer(v300)).Field4816 = msg[2]
 				}
 				if uint32(binary.LittleEndian.Uint16(msg[3:])) == uint32(C.nox_player_netCode_85319C) {
 					C.sub_463420(C.int(msg[2]))
@@ -648,7 +664,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if C.nox_client_isConnected_43C700() != 0 {
 				v5 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[6:])))
 				if v5 != nil {
-					(*[1206]uint32)(unsafe.Pointer(v5))[1205] = binary.LittleEndian.Uint32(msg[2:])
+					(*playerView304c)(unsafe.Pointer(v5)).Field4820 = binary.LittleEndian.Uint32(msg[2:])
 				}
 			}
 			return 8
@@ -656,7 +672,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if C.nox_client_isConnected_43C700() != 0 {
 				v5 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[3:])))
 				if v5 != nil {
-					(*[4826]uint8)(unsafe.Pointer(v5))[4824] = msg[2]
+					(*playerView304c)(unsafe.Pointer(v5)).Field4824 = msg[2]
 				}
 			}
 			return 5
@@ -664,7 +680,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if C.nox_client_isConnected_43C700() != 0 {
 				v5 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[3:])))
 				if v5 != nil {
-					(*[4826]uint8)(unsafe.Pointer(v5))[4825] = msg[2]
+					(*playerView304c)(unsafe.Pointer(v5)).Field4825 = msg[2]
 				}
 			}
 			return 5
@@ -768,8 +784,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 					memmap.PtrOff(0x587000, 161112),
 				}
 				v354 := C.g304c_loadstr((*C.char)(v383[msg[51]]), 8217)
-				pkt := unsafe.Slice((*byte)(dp), 52)
-				v312 := C.g304c_loadstr((*C.char)(unsafe.Pointer(&pkt[2])), 8216)
+				v312 := C.g304c_loadstr((*C.char)(unsafe.Pointer(&msg[2])), 8216)
 				v402, free402 := newMessageText()
 				defer free402()
 				g304c_swprintf1(&v402[0], v312, unsafe.Pointer(v354))

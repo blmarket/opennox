@@ -11,6 +11,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the changes of the healths of the client, the limits of the players, and the checks
@@ -47,7 +48,7 @@ func sub_4947E0(a1 C.int) *C.char {
 	if nox_common_gameFlags_check_40A5C0(1) {
 		v2 = uint32(uint16(nox_xxx_servGamedataGet_40A020(C.short(nox_common_gameFlags_getVal_40A5B0()))))
 	} else {
-		v2 = uint32((*[28]uint16)(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0)))[27])
+		v2 = uint32((*server.Settings2)(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0))).Field54)
 	}
 	for pl := nox_common_playerInfoGetFirst_416EA0(); pl != nil; pl = nox_common_playerInfoGetNext_416EE0(pl) {
 		p := unsafe.Pointer(pl)

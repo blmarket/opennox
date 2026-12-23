@@ -84,11 +84,10 @@ func nox_xxx_servMapLoadPlaceObj_4F3F50(a1p *C.nox_object_t, a2 C.int, a3p unsaf
 	a1 := unsafe.Pointer(a1p)
 	if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) || C.nox_xxx_getUnitDefDd10_4E3BA0(C.int(AsObjectP(a1).TypeInd)) != 0 {
 		if a3p != nil {
-			v6 := unsafe.Pointer(nox_xxx_mapGetWallSize_426A70())
-			ax := *(*int32)(a3p)
-			ay := (*[2]int32)(a3p)[1]
-			AsObjectP(a1).PosVec.X = float32(float64(AsObjectP(a1).PosVec.X) - float64(int32(23**(*uint32)(v6))) + float64(ax) - 11.0)
-			AsObjectP(a1).PosVec.Y = float32(float64(AsObjectP(a1).PosVec.Y) - float64(int32(23*(*[2]uint32)(v6)[1])) + float64(ay) - 11.0)
+			wall := (*C.int2)(unsafe.Pointer(nox_xxx_mapGetWallSize_426A70()))
+			off := (*C.int2)(a3p)
+			AsObjectP(a1).PosVec.X = float32(float64(AsObjectP(a1).PosVec.X) - float64(int32(23*uint32(wall.field_0))) + float64(int32(off.field_0)) - 11.0)
+			AsObjectP(a1).PosVec.Y = float32(float64(AsObjectP(a1).PosVec.Y) - float64(int32(23*uint32(wall.field_4))) + float64(int32(off.field_4)) - 11.0)
 		}
 		if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 			nox_xxx_unitAddToList_5048A0(C.int(uintptr(a1)))

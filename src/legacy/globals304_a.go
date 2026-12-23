@@ -39,9 +39,27 @@ import (
 
 	"github.com/opennox/libs/object"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
+)
+
+type playerView304a struct {
+	_           [2160]byte
+	Field2160   uint32
+	_           [79]byte
+	Field2243   [4]byte
+	Field2247   [4]byte
+	_           [1401]byte
+	Field3652Lo uint16
+}
+
+var (
+	_ = [1]struct{}{}[2160-unsafe.Offsetof(playerView304a{}.Field2160)]
+	_ = [1]struct{}{}[2243-unsafe.Offsetof(playerView304a{}.Field2243)]
+	_ = [1]struct{}{}[2247-unsafe.Offsetof(playerView304a{}.Field2247)]
+	_ = [1]struct{}{}[3652-unsafe.Offsetof(playerView304a{}.Field3652Lo)]
 )
 
 func g304aLoadStr(id string, line C.int) *C.wchar2_t {
@@ -54,7 +72,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 	dp := unsafe.Pointer(data)
 	switch op {
 	case 47: // MSG_SIMPLE_OBJ
-		msg := (*[9]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 9)
 		C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ADDITIONAL_NETWORK_TEST)) {
@@ -68,7 +86,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 9, true
 
 	case 48: // MSG_COMPLEX_OBJ
-		msg := (*[11]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 11)
 		C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 11, true
@@ -104,7 +122,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 11, true
 
 	case 50: // MSG_OBJECT_OUT_OF_SIGHT
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v50 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 3, true
@@ -122,9 +140,8 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			return 3, true
 		}
 		v5p := unsafe.Pointer(v5)
-		if uintptr(uint32(uintptr(AsDrawableP(v5p).DrawFuncPtr))) == uintptr(C.nox_thing_animate_draw) {
-			v52 := uint32(uintptr(AsDrawableP(v5p).DrawData))
-			if v52 != 0 && (*[4]uint32)(intPtr(C.int(v52)))[3] == 1 {
+		if uintptr(AsDrawableP(v5p).DrawFuncPtr) == uintptr(C.nox_thing_animate_draw) {
+			if dd := (*client.AnimateDrawData)(AsDrawableP(v5p).DrawData); dd != nil && dd.Kind == client.AnimOneShotRemove {
 				return 3, true
 			}
 		}
@@ -139,7 +156,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 51: // MSG_OBJECT_IN_SHADOWS
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v55 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 3, true
@@ -164,7 +181,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			if uint32(uintptr(v5p)) != memmap.Uint32(0x852978, 8) {
 				C.nox_xxx_spriteTransparentDecay_49B950(v5, C.int(C.gameFPS()))
 			}
-		} else if uintptr(uint32(uintptr(AsDrawableP(v5p).DrawFuncPtr))) != uintptr(C.nox_thing_animate_draw) || uint32(uintptr(AsDrawableP(v5p).DrawData)) == 0 || (*[4]uint32)(intPtr(C.int(uint32(uintptr(AsDrawableP(v5p).DrawData)))))[3] != 1 {
+		} else if uintptr(AsDrawableP(v5p).DrawFuncPtr) != uintptr(C.nox_thing_animate_draw) || AsDrawableP(v5p).DrawData == nil || (*client.AnimateDrawData)(AsDrawableP(v5p).DrawData).Kind != client.AnimOneShotRemove {
 			if uint32(uintptr(v5p)) != memmap.Uint32(0x852978, 8) {
 				if C.nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
 					C.nox_xxx_cliDestroyObj_45A9A0(v5)
@@ -177,7 +194,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 52: // MSG_OBJECT_FRIEND_ADD
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v58 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.nox_xxx_cliAddObjFriend_4959F0(C.int(v58))
@@ -185,7 +202,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 53: // MSG_OBJECT_FRIEND_REMOVE
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v60 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_495A20(C.int(v60))
@@ -199,7 +216,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 1, true
 
 	case 55: // MSG_ENABLE_OBJECT
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v63 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -218,7 +235,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 56: // MSG_DISABLE_OBJECT
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v65 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -233,7 +250,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			if v5 != nil {
 				v5p := unsafe.Pointer(v5)
 				if (uint32(AsDrawableP(v5p).ObjClass) & 0x40000) != 0 {
-					(*[76]uint32)(v5p)[75] = 0
+					AsDrawableP(v5p).DrawFuncPtr = nil
 				}
 				AsDrawableP(v5p).ObjFlags = object.Flags(uint32(AsDrawableP(v5p).ObjFlags) & 0xFEFFFFFF)
 			}
@@ -241,7 +258,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 57: // MSG_DRAW_FRAME
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		v17 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 4, true
@@ -258,34 +275,32 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 4, true
 
 	case 59: // MSG_OPEN_WALL
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 && !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
-			v5 := intPtr(C.sub_410550(C.short(binary.LittleEndian.Uint16(msg[1:]))))
-			if v5 != nil && ((*[5]uint8)(v5)[4]&4) != 0 {
-				v67 := intPtr(C.int((*[8]uint32)(v5)[7]))
-				(*[23]uint8)(v67)[22] = 23
-				(*[23]uint8)(v67)[21] = 3
+			w := (*server.Wall)(intPtr(C.sub_410550(C.short(binary.LittleEndian.Uint16(msg[1:])))))
+			if w != nil && (w.Flags4&4) != 0 {
+				sec := (*server.SecretWallData)(w.Data)
+				sec.Progress = 23
+				sec.State = 3
 			}
 		}
 		return 3, true
 
 	case 60: // MSG_CLOSE_WALL
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 && !bool(C.nox_common_gameFlags_check_40A5C0(1)) {
-			v5 := intPtr(C.sub_410550(C.short(binary.LittleEndian.Uint16(msg[1:]))))
-			if v5 != nil && ((*[5]uint8)(v5)[4]&4) != 0 {
-				v68 := (*[8]uint32)(v5)[7]
-				if v68 != 0 {
-					p68 := intPtr(C.int(v68))
-					(*[23]uint8)(p68)[22] = 0
-					(*[23]uint8)(p68)[21] = 1
+			w := (*server.Wall)(intPtr(C.sub_410550(C.short(binary.LittleEndian.Uint16(msg[1:])))))
+			if w != nil && (w.Flags4&4) != 0 {
+				if sec := (*server.SecretWallData)(w.Data); sec != nil {
+					sec.Progress = 0
+					sec.State = 1
 				}
 			}
 		}
 		return 3, true
 
 	case 61: // MSG_CHANGE_OR_ADD_WALL_MAGIC
-		msg := (*[6]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 6)
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 6, true
 		}
@@ -296,25 +311,25 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				return 6, true
 			}
 		}
-		v5p := unsafe.Pointer(v5)
-		(*[7]uint8)(v5p)[1] = msg[1]
-		*(*uint8)(v5p) = msg[2]
-		(*[7]uint8)(v5p)[2] = msg[3]
+		w := (*server.Wall)(unsafe.Pointer(v5))
+		w.Tile1 = msg[1]
+		w.Dir0 = msg[2]
+		w.Field2 = msg[3]
 		return 6, true
 
 	case 62: // MSG_REMOVE_WALL_MAGIC
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			v5 := C.nox_server_getWallAtGrid_410580(C.int(msg[1]), C.int(msg[2]))
 			if v5 != nil {
-				v5p := unsafe.Pointer(v5)
-				C.nox_xxx_mapDelWallAtPt_410430(C.int((*[7]uint8)(v5p)[5]), C.int((*[7]uint8)(v5p)[6]))
+				w := (*server.Wall)(unsafe.Pointer(v5))
+				C.nox_xxx_mapDelWallAtPt_410430(C.int(w.X5), C.int(w.Y6))
 			}
 		}
 		return 3, true
 
 	case 65: // MSG_REPORT_HEALTH
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 4, true
@@ -328,7 +343,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 4, true
 
 	case 66: // MSG_REPORT_HEALTH_DELTA
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 && bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			C.nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
@@ -337,14 +352,14 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 5, true
 
 	case 67: // MSG_REPORT_PLAYER_HEALTH
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_470CB0(C.int(int16(binary.LittleEndian.Uint16(msg[1:]))))
 		}
 		return 3, true
 
 	case 68: // MSG_REPORT_ITEM_HEALTH
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v93 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7, true
@@ -356,7 +371,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 69: // MSG_REPORT_MANA
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		v97 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 5, true
@@ -370,14 +385,14 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 5, true
 
 	case 71: // MSG_REPORT_STAMINA
-		msg := (*[2]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 2)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_470D20(C.int(msg[1]), C.int(memmap.Int32(0x587000, 157092)))
 		}
 		return 2, true
 
 	case 72: // MSG_REPORT_STATS
-		msg := (*[14]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 14)
 		v100 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		v99 := C.dword_8531A0_2576
 		if C.nox_client_isConnected_43C700() != 0 {
@@ -387,12 +402,13 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			if uint32(v100) == uint32(C.nox_player_netCode_85319C) {
 				if !bool(C.nox_common_gameFlags_check_40A5C0(1)) && v99 != 0 {
 					p99 := intPtr(C.int(v99))
-					binary.LittleEndian.PutUint32((*[2251]byte)(p99)[2247:], uint32(binary.LittleEndian.Uint16(msg[3:])))
-					binary.LittleEndian.PutUint32((*[2247]byte)(p99)[2243:], uint32(binary.LittleEndian.Uint16(msg[5:])))
+					pv := (*playerView304a)(p99)
+					binary.LittleEndian.PutUint32(pv.Field2247[:], uint32(binary.LittleEndian.Uint16(msg[3:])))
+					binary.LittleEndian.PutUint32(pv.Field2243[:], uint32(binary.LittleEndian.Uint16(msg[5:])))
 					v332 := float32(float64(binary.LittleEndian.Uint16(msg[9:])))
 					AsPlayerP(p99).Info().SetField2235(uint32(C.nox_float2int(C.float(v332))))
 					AsPlayerP(p99).Info().SetField2239(uint32(binary.LittleEndian.Uint16(msg[11:])))
-					(*[1827]uint16)(p99)[1826] = binary.LittleEndian.Uint16(msg[7:])
+					pv.Field3652Lo = binary.LittleEndian.Uint16(msg[7:])
 					AsPlayerP(p99).Level = msg[13]
 				}
 				C.nox_xxx_j_inventoryNameSignInit_467460()
@@ -401,14 +417,14 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 14, true
 
 	case 73: // MSG_REPORT_ARMOR_VALUE
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_467450(C.int(binary.LittleEndian.Uint32(msg[1:])))
 		}
 		return 5, true
 
 	case 74: // MSG_REPORT_GOLD
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		v102 := binary.LittleEndian.Uint32(msg[1:])
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_467490(C.int(v102))
@@ -452,7 +468,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 9, true
 
 	case 77: // MSG_REPORT_DROP
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v110 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 5, true
@@ -464,7 +480,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 5, true
 
 	case 78: // MSG_REPORT_LESSON
-		msg := (*[11]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 11)
 		v125 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		v126 := C.nox_xxx_cliGamedataGet_416590(0)
 		if C.nox_client_isConnected_43C700() != 0 {
@@ -477,7 +493,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					AsPlayerP(p127).Field2144 = uint32(C.gameFrame())
 				}
 				if bool(C.nox_common_gameFlags_check_40A5C0(1024)) {
-					if int32(binary.LittleEndian.Uint32(msg[7:])) >= int32((*[28]uint16)(unsafe.Pointer(v126))[27]) {
+					if int32(binary.LittleEndian.Uint32(msg[7:])) >= int32((*server.Settings2)(unsafe.Pointer(v126)).Field54) {
 						v128 := g304aLoadStr("Eliminated", 3452)
 						v395, free395 := newMessageText()
 						defer free395()
@@ -491,7 +507,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 11, true
 
 	case 79, 80: // MSG_REPORT_MUNDANE_ARMOR_EQUIP, MSG_REPORT_MUNDANE_WEAPON_EQUIP
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7, true
 		}
@@ -507,13 +523,13 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 81, 82: // MSG_REPORT_MODIFIABLE_WEAPON_EQUIP, MSG_REPORT_MODIFIABLE_ARMOR_EQUIP
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 11)
 		if C.nox_client_isConnected_43C700() != 0 {
 			raw := binary.LittleEndian.Uint16(msg[1:])
 			v116 := binary.LittleEndian.Uint32(msg[3:])
 			v118 := raw & 0x7FFF
 			binary.LittleEndian.PutUint16(msg[1:], v118)
-			v333 := unsafe.Pointer(&unsafe.Slice((*byte)(dp), 11)[7])
+			v333 := unsafe.Pointer(&msg[7])
 			if ((raw >> 15) & 1) == 1 {
 				C.nox_xxx_clientEquipWeaponArmor_417AA0(C.char(msg[0]), C.int(v118), C.int(v116), C.int(uintptr(v333)))
 			} else {
@@ -523,14 +539,14 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 11, true
 
 	case 83, 84: // MSG_REPORT_ARMOR_DEQUIP, MSG_REPORT_WEAPON_DEQUIP
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_417B80(C.char(msg[0]), C.int(binary.LittleEndian.Uint16(msg[1:])), C.int(binary.LittleEndian.Uint32(msg[3:])))
 		}
 		return 7, true
 
 	case 85: // MSG_REPORT_TREASURE_COUNT
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v141 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -539,10 +555,11 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			v142 := C.nox_common_playerInfoGetByID_417040(C.int(v141))
 			if v142 != nil {
 				p142 := unsafe.Pointer(v142)
-				if !bool(C.nox_common_gameFlags_check_40A5C0(1)) && uint32(C.gameFrame()) > (*[541]uint32)(p142)[540] {
+				pv := (*playerView304a)(p142)
+				if !bool(C.nox_common_gameFlags_check_40A5C0(1)) && uint32(C.gameFrame()) > pv.Field2160 {
 					AsPlayerP(p142).Field2152 = uint32(binary.LittleEndian.Uint16(msg[3:]))
 					AsPlayerP(p142).Field2156 = uint32(binary.LittleEndian.Uint16(msg[5:]))
-					(*[541]uint32)(p142)[540] = uint32(C.gameFrame())
+					pv.Field2160 = uint32(C.gameFrame())
 				}
 				if AsPlayerP(p142).Field2152 == AsPlayerP(p142).Field2156-1 {
 					v143 := g304aLoadStr("SH_NearVictory", 3729)
@@ -556,7 +573,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 86: // MSG_REPORT_FLAG_BALL_WINNER
-		msg := (*[8]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 8)
 		v144 := C.nox_xxx_getTeamByID_418AB0(C.int(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 8, true
@@ -595,7 +612,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 8, true
 
 	case 87: // MSG_REPORT_FLAG_WINNER
-		msg := (*[8]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 8)
 		v172 := C.nox_xxx_getTeamByID_418AB0(C.int(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 8, true
@@ -637,7 +654,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 8, true
 
 	case 88: // MSG_REPORT_DEATHMATCH_WINNER
-		msg := (*[8]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 8)
 		v150 := C.int(1)
 		v389, free389 := newMessageText()
 		defer free389()
@@ -680,7 +697,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 						v159 := g304aLoadStr("DM_Loss", 3899)
 						g304a_swprintf1(&v389[0], v159, unsafe.Pointer(&(*server.Player)(p154).NameFinal[0]))
 						v150 = 1
-					} else if (*[2253]uint8)(p154)[2252] == 0 {
+					} else if !AsPlayerP(p154).Info().IsFemale() {
 						v314 := g304aLoadStr("DM_MaleVictory", 3905)
 						g304a_swprintf0(&v389[0], v314)
 						v150 = 0
@@ -729,7 +746,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 8, true
 
 	case 89: // MSG_REPORT_DEATHMATCH_TEAM_WINNER
-		msg := (*[8]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 8)
 		v160 := C.nox_xxx_getTeamByID_418AB0(C.int(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 8, true
@@ -813,7 +830,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 8, true
 
 	case 90: // MSG_REPORT_ENCHANTMENT
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v133 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7, true
@@ -832,7 +849,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		}
 		v134 := unsafe.Pointer(v5)
 		v135 := bool(C.nox_client_drawable_testBuff_4356C0(v5, 15))
-		(*[32]uint32)(v134)[31] = binary.LittleEndian.Uint32(msg[3:])
+		AsDrawableP(v134).Buffs = binary.LittleEndian.Uint32(msg[3:])
 		if uint32(uintptr(v134)) == memmap.Uint32(0x852978, 8) {
 			C.sub_467410(C.int(binary.LittleEndian.Uint32(msg[3:])))
 		}
@@ -840,12 +857,12 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			(uint32(uintptr(v134)) == memmap.Uint32(0x852978, 8) && (uint8(C.sub_467430())&8) != 0) {
 			return 7, true
 		}
-		v136 := C.nox_get_thing(C.int((*[32]uint32)(v134)[27]))
+		v136 := C.nox_get_thing(C.int(AsDrawableP(v134).TypeIDVal))
 		C.nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(v134)+136), v136.light_intensity)
 		return 7, true
 
 	case 91: // MSG_REPORT_ITEM_ENCHANTMENT
-		msg := (*[2]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 2)
 		if C.nox_client_isConnected_43C700() != 0 {
 			v130 := (uint8(C.sub_467430()) >> 3) & 1
 			C.sub_467420(C.char(msg[1]))
@@ -859,7 +876,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 2, true
 
 	case 92: // MSG_REPORT_LIGHT_COLOR
-		msg := (*[6]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 6)
 		v89 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 6, true
@@ -879,7 +896,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 6, true
 
 	case 93: // MSG_REPORT_LIGHT_INTENSITY
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v85 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7, true
@@ -899,7 +916,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 94: // MSG_REPORT_Z_PLUS
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		v179 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			var v5 *C.nox_drawable
@@ -915,7 +932,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 4, true
 
 	case 95: // MSG_REPORT_Z_MINUS
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		v181 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			var v5 *C.nox_drawable
@@ -931,7 +948,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 4, true
 
 	case 96: // MSG_REPORT_EQUIP
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v121 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -942,7 +959,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 97: // MSG_REPORT_DEQUIP
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v123 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -953,7 +970,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 100: // MSG_REPORT_CHARGES
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		v183 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_467930(C.int(v183), C.int(msg[3]), C.int(msg[4]))
@@ -961,7 +978,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 5, true
 
 	case 101: // MSG_REPORT_X_STATUS
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v72 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -991,14 +1008,14 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 102: // MSG_REPORT_PLAYER_STATUS
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		if C.nox_client_isConnected_43C700() != 0 && memmap.Uint32(0x852978, 8) != 0 {
-			(*[31]uint32)(intPtr(C.int(memmap.Uint32(0x852978, 8))))[30] = binary.LittleEndian.Uint32(msg[1:])
+			AsDrawableP(intPtr(C.int(memmap.Uint32(0x852978, 8)))).ObjFlags = object.Flags(binary.LittleEndian.Uint32(msg[1:]))
 		}
 		return 5, true
 
 	case 103: // MSG_REPORT_MODIFIER
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v78 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() != 0 {
 			if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -1022,7 +1039,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 104: // MSG_REPORT_STAT_MODIFIER
-		msg := (*[8]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 8)
 		v83 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 8, true
@@ -1036,7 +1053,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 8, true
 
 	case 105: // MSG_REPORT_NPC
-		msg := (*[21]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 21)
 		if C.nox_client_isConnected_43C700() != 0 {
 			raw := binary.LittleEndian.Uint16(msg[1:])
 			v285 := raw & 0x7FFF
@@ -1060,7 +1077,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 21, true
 
 	case 106: // MSG_REPORT_CLIENT_STATUS
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v119 := C.nox_common_playerInfoGetByID_417040(C.int(binary.LittleEndian.Uint16(msg[1:])))
 		if v119 == nil {
 			return 7, true
@@ -1079,7 +1096,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 107: // MSG_REPORT_ANIMATION_FRAME
-		msg := (*[7]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 7)
 		v70 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 7, true
@@ -1099,7 +1116,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 7, true
 
 	case 108: // MSG_REPORT_ACQUIRE_CREATURE
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		v185 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 5, true
@@ -1124,7 +1141,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 5, true
 
 	case 109: // MSG_REPORT_LOSE_CREATURE
-		msg := (*[3]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 3)
 		v190 := C.nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
 		if C.nox_client_isConnected_43C700() == 0 {
 			return 3, true
@@ -1146,14 +1163,14 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		return 3, true
 
 	case 110: // MSG_REPORT_EXPERIENCE
-		msg := (*[5]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 5)
 		if C.nox_client_isConnected_43C700() != 0 {
 			C.sub_467440(C.int(binary.LittleEndian.Uint32(msg[1:])))
 		}
 		return 5, true
 
 	case 111: // MSG_REPORT_SPELL_AWARD
-		msg := (*[4]byte)(dp)
+		msg := unsafe.Slice((*byte)(dp), 4)
 		if C.nox_client_isConnected_43C700() != 0 {
 			v139 := C.int(0)
 			if (msg[3] & 0x80) != 0 {

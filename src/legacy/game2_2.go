@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/timer"
+)
 
 // Functions of GAME2_2.c, and the empty effects of common__object__modifier.c, ported to Go. They
 // keep their C names and signatures, for the C code that calls them.
@@ -49,10 +53,10 @@ func sub_479D00() C.int { return 1 }
 func sub_480220(a1, a2 *C.uint8_t) *C.uint8_t {
 	// RGB565 to RGB.
 	rgb := unsafe.Slice((*uint8)(unsafe.Pointer(a1)), 3)
-	c := unsafe.Pointer(a2)
-	rgb[0] = 8 * *(*uint8)(c)
-	rgb[1] = uint8((*(*uint16)(c) >> 3) & 0xFC)
-	rgb[2] = (*[2]uint8)(c)[1] & 0xF8
+	v := *(*uint16)(unsafe.Pointer(a2))
+	rgb[0] = 8 * uint8(v)
+	rgb[1] = uint8((v >> 3) & 0xFC)
+	rgb[2] = uint8(v>>8) & 0xF8
 	return a2
 }
 
@@ -66,18 +70,23 @@ func sub_480250(a1 *C.uint8_t, a2 *C.uint16_t) *C.uint16_t {
 
 //export nox_xxx_spriteChangeLightColor_484BE0
 func nox_xxx_spriteChangeLightColor_484BE0(a1 *C.uint32_t, a2, a3, a4 C.int) *C.uint32_t {
-	p := unsafe.Pointer(a1)
-	(*[7]uint32)(p)[4] = uint32(a2)
-	*(*uint32)(p) = 2
-	(*[7]uint32)(p)[5] = uint32(a3)
-	(*[7]uint32)(p)[6] = uint32(a4)
+	type spriteLightColorGame22 struct {
+		Flags   uint32
+		_       [12]byte
+		R, G, B uint32
+	}
+	l := (*spriteLightColorGame22)(unsafe.Pointer(a1))
+	l.R = uint32(a2)
+	l.Flags = 2
+	l.G = uint32(a3)
+	l.B = uint32(a4)
 	return a1
 }
 
 //export sub_486640
 func sub_486640(a1 unsafe.Pointer, a2 C.int) C.int {
 	// Unsigned, as in C (int * unsigned).
-	return C.int(uint32(a2) * ((*[10]uint32)(a1)[9] >> 16) / 100)
+	return C.int(uint32(a2) * ((*timer.TimerGroup)(a1).Timers[1].Current >> 16) / 100)
 }
 
 //export sub_4866D0

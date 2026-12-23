@@ -79,7 +79,7 @@ func sub_445450() *C.wchar2_t {
 		_    [3]byte
 	}
 	var res *C.wchar2_t
-	entries := (*[3]entry445450)(memmap.PtrOff(0x5D4594, 823804))
+	entries := memmap.PtrT[[3]entry445450](0x5D4594, 823804)
 	for i := range entries {
 		res = C.nox_wcscpy(&entries[i].Name[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 825740)))
 		entries[i].Val = 0
@@ -263,23 +263,27 @@ func nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 	for j := 0; j < n; j++ {
 		for k := 0; k < n; k++ {
 			row := unsafe.Slice(rows[k], n)
-			p := unsafe.Pointer(&row[j])
-			*(*uint8)(p) = 0
-			(*[7]uint32)(p)[1] = 255
-			(*[7]uint32)(p)[6] = 255
-			nox_xxx_tileFreeTile_422200(C.int(uintptr(p) + 4))
-			nox_xxx_tileFreeTile_422200(C.int(uintptr(p) + 24))
+			cell := &row[j]
+			cell.field_0 = 0
+			cell.field_1 = 255
+			cell.field_6 = 255
+			nox_xxx_tileFreeTile_422200(C.int(uintptr(unsafe.Pointer(&cell.field_1))))
+			nox_xxx_tileFreeTile_422200(C.int(uintptr(unsafe.Pointer(&cell.field_6))))
 		}
 	}
 }
 
 // The cache of net codes: 16 entries (of an object, prev and next) in its free or used list.
 
+type netCodeCacheEntry struct {
+	value, next, prev uint32
+}
+
 // Addresses are 32-bit words because the legacy list routines read and
 // write the links directly, including links into objArray itself.
 var netCodeCache struct {
 	firstFreeObject, lastFreeObject uint32
-	objArray                        [16]struct{ value, next, prev uint32 }
+	objArray                        [16]netCodeCacheEntry
 	firstUsedObject, lastUsedObject uint32
 }
 
@@ -301,7 +305,7 @@ func nox_server_netCodeCache_lookupObj_4ECD90(a1 C.int) C.int {
 		return 0
 	}
 	for C.int(AsObjectP(*(*unsafe.Pointer)(v)).NetCode) != a1 {
-		v = (*[3]unsafe.Pointer)(v)[2]
+		v = intPtr(C.int((*netCodeCacheEntry)(v).prev))
 		if v == nil {
 			return 0
 		}
@@ -350,7 +354,7 @@ func sub_4ECFA0(a1 *C.nox_object_t) C.int {
 		return 0
 	}
 	for *(*unsafe.Pointer)(v) != unsafe.Pointer(a1) {
-		v = (*[3]unsafe.Pointer)(v)[2]
+		v = intPtr(C.int((*netCodeCacheEntry)(v).prev))
 		if v == nil {
 			return C.int(uintptr(unsafe.Pointer(a1)))
 		}
@@ -367,7 +371,7 @@ func sub_4ECFE0() C.int {
 	}
 	var res C.int
 	for v := intPtr(C.int(netCodeCache.firstUsedObject)); v != nil; {
-		next := (*[3]unsafe.Pointer)(v)[2]
+		next := intPtr(C.int((*netCodeCacheEntry)(v).prev))
 		sub_4ECE10(netCodeCacheList(true), C.int(uintptr(v)))
 		res = sub_4ECDE0(netCodeCacheList(false), C.int(uintptr(v)))
 		v = next

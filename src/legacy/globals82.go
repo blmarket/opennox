@@ -12,6 +12,12 @@ import "unsafe"
 // their lists, ported to Go. They keep their C names and signatures, for the C code that calls
 // them.
 
+type packetFieldRaw82 struct {
+	_    [8]byte
+	Data uint32
+	Next uint32
+}
+
 // setField resets the field, and sets its id a2 (of 4 bytes), its type, and its data (of n bytes,
 // of a copy of p).
 func setField(this *C.nox_packet_field_t, a2 *C.char, typ C.uint16_t, p unsafe.Pointer, n C.uint16_t) unsafe.Pointer {
@@ -21,9 +27,10 @@ func setField(this *C.nox_packet_field_t, a2 *C.char, typ C.uint16_t, p unsafe.P
 	this.size = n
 	data := C.calloc(1, C.size_t(n))
 	// (The pointers as words: the stores of Go pointers see the old values, which can be of none.)
-	(*[4]uint32)(unsafe.Pointer(this))[2] = uint32(uintptr(data))
+	raw := (*packetFieldRaw82)(unsafe.Pointer(this))
+	raw.Data = uint32(uintptr(data))
 	C.memcpy(data, p, C.size_t(this.size))
-	(*[4]uint32)(unsafe.Pointer(this))[3] = 0
+	raw.Next = 0
 	return data
 }
 
@@ -61,35 +68,35 @@ func sub_42CC50(this *C.nox_packet_field_t) C.int {
 
 //export sub_42C7F0
 func sub_42C7F0(this *C.nox_packet_field_t, a2 *C.char, a3 C.char) *C.nox_packet_field_t {
-	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
+	(*packetFieldRaw82)(unsafe.Pointer(this)).Data = 0
 	sub_42C9A0(this, a2, a3)
 	return this
 }
 
 //export sub_42C820
 func sub_42C820(this *C.nox_packet_field_t, a2 *C.char, a3 C.char) *C.nox_packet_field_t {
-	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
+	(*packetFieldRaw82)(unsafe.Pointer(this)).Data = 0
 	sub_42CA00(this, a2, a3)
 	return this
 }
 
 //export sub_42C8B0
 func sub_42C8B0(this *C.nox_packet_field_t, a2 *C.char, a3 C.char) *C.nox_packet_field_t {
-	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
+	(*packetFieldRaw82)(unsafe.Pointer(this)).Data = 0
 	sub_42CB20(this, a2, a3)
 	return this
 }
 
 //export sub_42C8E0
 func sub_42C8E0(this *C.nox_packet_field_t, a2 *C.char, a3 *C.char) *C.nox_packet_field_t {
-	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
+	(*packetFieldRaw82)(unsafe.Pointer(this)).Data = 0
 	sub_42CB80(this, a2, a3)
 	return this
 }
 
 //export sub_42C910
 func sub_42C910(this *C.nox_packet_field_t, a2 *C.char, a3 unsafe.Pointer, a4 C.ushort) *C.nox_packet_field_t {
-	(*[3]uint32)(unsafe.Pointer(this))[2] = 0
+	(*packetFieldRaw82)(unsafe.Pointer(this)).Data = 0
 	sub_42CBF0(this, a2, a3, a4)
 	return this
 }

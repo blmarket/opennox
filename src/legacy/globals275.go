@@ -33,6 +33,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_thing_base_draw
@@ -107,7 +108,7 @@ func nox_thing_falling_sparks_draw_4B7740(a1, a2 C.int, dr *C.nox_drawable) *C.u
 		a2a.field_0 = v3.field_0 + C.int(nox_common_randomIntMinMax_415FF0(-15, 15, file, 35))
 		v5 := int32(uint32(AsDrawableP(pDr).PosVec.Y)) + int32(nox_common_randomIntMinMax_415FF0(-15, 15, file, 36))
 		a2a.field_4 = C.int(v5)
-		v6 := v5 - int32((*[6]uint32)(p2)[5])
+		v6 := v5 - int32(asViewportP(p2).World.Min.Y)
 		v7 := int8(nox_common_randomIntMinMax_415FF0(8, 12, file, 40))
 		result = C.sub_499950(a1, a2a, v3, C.ushort(v6), C.char(-v7))
 	}
@@ -245,7 +246,7 @@ func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 	}
 	if a1p != nil {
 		p1 := unsafe.Pointer(a1p)
-		v2 := (*[28]uint32)(p1)[27]
+		v2 := AsDrawableP(p1).TypeIDVal
 		if v2 == memmap.Uint32(0x5D4594, 1064928) ||
 			v2 == memmap.Uint32(0x5D4594, 1064932) ||
 			v2 == memmap.Uint32(0x5D4594, 1064936) ||
@@ -265,7 +266,7 @@ func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 
 //export sub_4BE2C0
 func sub_4BE2C0(a1 C.int) C.int {
-	binary.LittleEndian.PutUint32((*[78]byte)(sub_416640())[74:], uint32(a1))
+	binary.LittleEndian.PutUint32((*server.Settings)(sub_416640()).AudioThreshold[:], uint32(a1))
 	v1 := nox_strman_loadString_40F1D0(internCStr("AudCullDesc"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\advserv.c"), 71)
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1316716))

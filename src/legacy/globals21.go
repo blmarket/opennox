@@ -122,11 +122,17 @@ func sub_504A10(a1 C.int) C.int {
 	if unsafe.Pointer(n) == C.dword_5d4594_1599540 {
 		C.dword_5d4594_1599540 = n.next
 	}
-	if v := unsafe.Pointer(AsObjectP(n.value).ObjNext); v != nil {
-		(*[113]uint32)(v)[112] = uint32(uintptr(unsafe.Pointer(AsObjectP(n.value).ObjPrev)))
+	type objLinks21 struct {
+		_    [444]byte
+		Next uint32
+		Prev uint32
 	}
-	if v := unsafe.Pointer(AsObjectP(n.value).ObjPrev); v != nil {
-		(*[113]uint32)(v)[111] = uint32(uintptr(unsafe.Pointer(AsObjectP(n.value).ObjNext)))
+	links := (*objLinks21)(n.value)
+	if v := intPtr(C.int(links.Next)); v != nil {
+		(*objLinks21)(v).Prev = links.Prev
+	}
+	if v := intPtr(C.int(links.Prev)); v != nil {
+		(*objLinks21)(v).Next = links.Next
 	}
 	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(n.value))
 	C.free(unsafe.Pointer(n))
@@ -146,7 +152,7 @@ func nox_xxx_decay_511750() {
 				return
 			}
 			nox_xxx_decay_5116F0((*C.nox_object_t)(p))
-			(*[21]uint8)(p)[20] = uint8(AsObjectP(p).Field5) | 0x80
+			AsObjectP(p).Field5 |= 0x80
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 		}
 		p = next
@@ -160,7 +166,7 @@ func sub_4E6230() C.int {
 		C.dword_5d4594_1565616 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_gameball_4E6230()))
 	}
 	for p := nox_server_getFirstObject_4DA790(); p != nil; p = nox_server_getNextObject_4DA7A0(p) {
-		if uint32((*[3]uint16)(unsafe.Pointer(p))[2]) == uint32(C.dword_5d4594_1565616) {
+		if uint32(AsObjectP(unsafe.Pointer(p)).TypeInd) == uint32(C.dword_5d4594_1565616) {
 			return C.int(uintptr(unsafe.Pointer(p)))
 		}
 	}
@@ -175,7 +181,7 @@ func minimapMonster(p *nox_object_t) C.int {
 		if p == nil {
 			return 0
 		}
-		if (*[9]uint8)(unsafe.Pointer(p))[8]&2 != 0 {
+		if AsObjectP(unsafe.Pointer(p)).ObjClass&2 != 0 {
 			return C.int(uintptr(unsafe.Pointer(p))) + 56
 		}
 		p = nox_server_getNextObject_4DA7A0(p)

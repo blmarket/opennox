@@ -19,7 +19,7 @@ func nox_xxx_npcSetItemEquipFlags_4E4B20(a1 C.int, item *nox_object_t, a3 C.int)
 	p := intPtr(a1)
 	ud := AsObjectP(p).UpdateData
 	nox_xxx_unitNeedSync_4E44F0((*C.nox_object_t)(p))
-	if (*[3]uint32)(unsafe.Pointer(item))[2]&0x1001000 != 0 {
+	if uint32(AsObjectP(unsafe.Pointer(item)).ObjClass)&0x1001000 != 0 {
 		v := uint32(nox_xxx_weaponInventoryEquipFlags_415820(item))
 		if a3 == 1 {
 			asMonsterUpdate(ud).Field514 = asMonsterUpdate(ud).Field514 | v

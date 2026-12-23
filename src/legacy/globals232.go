@@ -156,14 +156,19 @@ func scanFloat(s unsafe.Pointer) (C.float, unsafe.Pointer, bool) {
 func sub_536550(a1 *C.char, a2 *C.uint32_t) C.int {
 	// Scans the 2 floats of the data a1 of the update of a push (as "%f %f") to 0 and 8 of a2, but
 	// the second past a first not scanned, and copies the word at 0 to 4.
-	p := unsafe.Pointer(a2)
+	type pushUpdateData232 struct {
+		Val0 uint32
+		Val1 uint32
+		Val2 uint32
+	}
+	p := (*pushUpdateData232)(unsafe.Pointer(a2))
 	if v, rest, ok := scanFloat(unsafe.Pointer(a1)); ok {
-		*(*uint32)(p) = math.Float32bits(float32(v))
+		p.Val0 = math.Float32bits(float32(v))
 		if v, _, ok := scanFloat(rest); ok {
-			(*[3]uint32)(p)[2] = math.Float32bits(float32(v))
+			p.Val2 = math.Float32bits(float32(v))
 		}
 	}
-	(*[3]uint32)(p)[1] = *(*uint32)(p)
+	p.Val1 = p.Val0
 	return 1
 }
 

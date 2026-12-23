@@ -125,16 +125,16 @@ func mapGenFloorCenter(item *C.nox_mapgen_wallFloorItem_t, origin C.float2, w, h
 //export sub_524950
 func sub_524950(theme C.int, item *C.nox_mapgen_wallFloorItem_t, p *C.float, size *C.int) C.int {
 	nox_xxx_tileGetDefByName_51D4D0(&item.floor[0])
-	dims := (*[2]C.int)(unsafe.Pointer(size))
-	sub_5245A0(theme, p, dims[0], dims[1])
-	return mapGenFloorCenter(item, *(*C.float2)(unsafe.Pointer(p)), dims[0], dims[1])
+	dims := (*C.int2)(unsafe.Pointer(size))
+	sub_5245A0(theme, p, dims.field_0, dims.field_4)
+	return mapGenFloorCenter(item, *(*C.float2)(unsafe.Pointer(p)), dims.field_0, dims.field_4)
 }
 
 //export sub_5249C0
 func sub_5249C0(theme C.int, item *C.nox_mapgen_wallFloorItem_t, p *C.float, size *C.int) C.int {
 	nox_xxx_tileGetDefByName_51D4D0(&item.floor[0])
-	dims := (*[2]C.int)(unsafe.Pointer(size))
-	w, h := dims[0], dims[1]
+	dims := (*C.int2)(unsafe.Pointer(size))
+	w, h := dims.field_0, dims.field_4
 	origin := *(*C.float2)(unsafe.Pointer(p))
 	// Expand from each end toward the center. Even heights paint the
 	// middle row twice, which matters for tile variations.
@@ -158,8 +158,8 @@ func sub_5249C0(theme C.int, item *C.nox_mapgen_wallFloorItem_t, p *C.float, siz
 
 //export sub_524B50
 func sub_524B50(theme C.int, item *C.nox_mapgen_wallFloorItem_t, p *C.float, size *C.int) {
-	dims := (*[2]C.int)(unsafe.Pointer(size))
-	w, h := dims[0], dims[1]
+	dims := (*C.int2)(unsafe.Pointer(size))
+	w, h := dims.field_0, dims.field_4
 	if w < 3 || h < 3 {
 		return
 	}

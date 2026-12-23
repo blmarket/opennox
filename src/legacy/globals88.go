@@ -14,7 +14,7 @@ import (
 // engageSound marks the effect (at 440) of the object a2, and plays its sound.
 func engageSound(a2 C.int, flag uint8, snd int32) {
 	p := intPtr(a2)
-	(*[441]uint8)(p)[440] = uint8(AsObjectP(p).Field110) | flag
+	AsObjectP(p).Field110 |= uint32(flag)
 	nox_xxx_aud_501960(snd, (*nox_object_t)(p), 0, 0)
 }
 
@@ -67,7 +67,7 @@ func sub_4EAAA0(a1 C.int) {
 //export sub_4EAAD0
 func sub_4EAAD0(a1, a2 C.int) {
 	// Of the object a2 of the class 4, and the sound of the table at 700.
-	if a2 != 0 && (*[9]uint8)(intPtr(a2))[8]&4 != 0 {
+	if a2 != 0 && AsObjectP(intPtr(a2)).ObjClass&4 != 0 {
 		hitSound(a1, 30, func() int32 { return int32(*(*uint32)(AsObjectP(intPtr(a1)).CollideData)) })
 	}
 }
@@ -79,8 +79,7 @@ func sub_4F3DD0(a1, a2 C.int) C.int {
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return 0
 	}
-	ud := AsObjectP(p).UpdateData
-	(*[81]uint32)(ud)[80] = (*[81]uint32)(ud)[80] + 1
+	asPlayerUpdate(AsObjectP(p).UpdateData).Field80++
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a2)))
 	nox_xxx_aud_501960(1004, (*nox_object_t)(p), 0, 0)
 	return 1
@@ -89,9 +88,10 @@ func sub_4F3DD0(a1, a2 C.int) C.int {
 // materialSound plays the sound (of the 3) of the class (at 8) or material (at 24) of the item p,
 // for the object a1.
 func materialSound(a1 C.int, p *nox_object_t, sounds [3]int32) {
-	if (*[3]uint32)(unsafe.Pointer(p))[2]&0x1000 != 0 {
+	obj := AsObjectP(unsafe.Pointer(p))
+	if obj.ObjClass&0x1000 != 0 {
 		nox_xxx_aud_501960(sounds[0], (*nox_object_t)(intPtr(a1)), 0, 0)
-	} else if m := (*[13]uint16)(unsafe.Pointer(p))[12]; m&0x10 != 0 {
+	} else if m := obj.Material; m&0x10 != 0 {
 		nox_xxx_aud_501960(sounds[1], (*nox_object_t)(intPtr(a1)), 0, 0)
 	} else if m&8 != 0 {
 		nox_xxx_aud_501960(sounds[2], (*nox_object_t)(intPtr(a1)), 0, 0)

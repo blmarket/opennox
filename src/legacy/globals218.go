@@ -107,8 +107,7 @@ func sub_451BE0(a1 C.int) C.int {
 	ev := si.Event
 	v3 := si.Timers.Timers[0].Current >> 16
 	list := unsafe.Pointer(&ev.List[0])
-	links := (*[3]unsafe.Pointer)(list)
-	v4 := links[0]
+	v4 := u32Ptr(ev.List[0])
 	if v4 != list {
 		for {
 			other := soundFromListNode(v4)
@@ -143,7 +142,7 @@ func sub_451BE0(a1 C.int) C.int {
 	ev.Active++
 	v9 := C.int(ev.Active)
 	if result != 0 && v9 > result {
-		last := links[1]
+		last := u32Ptr(ev.List[1])
 		nox_common_list_remove_425920(last)
 		sub_4523D0(unsafe.Pointer(soundFromListNode(last)))
 		ev.Active--

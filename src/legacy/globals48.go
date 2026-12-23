@@ -6,6 +6,11 @@ import "github.com/opennox/opennox/v1/common/memmap"
 // Functions of frames, counts of walls, values of the generator of maps, and timers of objects,
 // ported to Go. They keep their C names and signatures, for the C code that calls them.
 
+type objOwner48 struct {
+	_     [508]byte
+	Owner uint32
+}
+
 //export sub_52CE60
 func sub_52CE60(a1 C.int) {
 	// Sets the owner (of 2487716) and the timer (of 60 seconds) of the object, of the bit 0x80.
@@ -13,7 +18,7 @@ func sub_52CE60(a1 C.int) {
 	if uint8(AsObjectP(p).ObjClass)&0x80 == 0 {
 		return
 	}
-	(*[128]uint32)(p)[127] = memmap.Uint32(0x5D4594, 2487716)
+	(*objOwner48)(p).Owner = memmap.Uint32(0x5D4594, 2487716)
 	AsObjectP(p).Field34 = gameFrame() + 60*gameFPS()
 }
 
@@ -32,15 +37,15 @@ func nox_xxx_frameCounterSetCopy_5281E0() C.int {
 //export nox_xxx_mapCountWallsMB_51DEA0
 func nox_xxx_mapCountWallsMB_51DEA0(a1 C.int) C.int {
 	// Takes the minimums of the coordinates (at 5 and 6) of the wall (at 2487252 and 2487256).
-	p := intPtr(a1)
+	w := asWallP(intPtr(a1))
 	x, y := memmap.PtrUint32(0x5D4594, 2487252), memmap.PtrUint32(0x5D4594, 2487256)
-	if int32((*[7]uint8)(p)[5]) < int32(*x) {
-		*x = uint32((*[7]uint8)(p)[5])
+	if int32(w.X5) < int32(*x) {
+		*x = uint32(w.X5)
 	}
-	if int32((*[7]uint8)(p)[6]) < int32(*y) {
-		*y = uint32((*[7]uint8)(p)[6])
+	if int32(w.Y6) < int32(*y) {
+		*y = uint32(w.Y6)
 	}
-	return C.int((*[7]uint8)(p)[6])
+	return C.int(w.Y6)
 }
 
 //export sub_526D50

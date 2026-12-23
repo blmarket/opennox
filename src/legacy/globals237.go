@@ -31,9 +31,13 @@ func nox_xxx_drawHealthManaBar_471C00(a1 C.int) C.int {
 	// above it), its fill (of the color at 12 of the bar, of 48 of its value at 4 of its maximum at
 	// 8, signed, from the bottom) and its border around them (of the color at 944 of 0x85B3FC for
 	// another bar than the health, at 984 for the flag at 1096264, and violet otherwise).
-	ind := int32((*[9]uint32)(intPtr(a1))[8])
-	bars := unsafe.Slice((*[20]byte)(unsafe.Pointer(&C.nox_windows_arr_1093036)), 16)
-	bar := unsafe.Pointer(&bars[ind][0])
+	type barWin237 struct {
+		_   [32]byte
+		Ind int32
+	}
+	ind := (*barWin237)(intPtr(a1)).Ind
+	bars := unsafe.Slice(&C.nox_windows_arr_1093036[0], 16)
+	bar := &bars[ind]
 	if nox_xxx_clientIsObserver_4372E0() != 0 || C.nox_gameDisableMapDraw_5d4594_2650672 != 0 ||
 		bool(nox_common_gameFlags_check_40A5C0(0x900000)) {
 		return 1
@@ -43,10 +47,10 @@ func nox_xxx_drawHealthManaBar_471C00(a1 C.int) C.int {
 		x = int32(C.nox_win_width/2 + 21)
 	}
 	y := int32(C.nox_win_height/2 - 48)
-	h := 48 * int32((*[4]uint32)(bar)[1]) / int32((*[4]uint32)(bar)[2])
+	h := 48 * int32(bar.field_1) / int32(bar.field_2)
 	nox_client_drawSetColor_434460(int(int32(C.nox_color_black_2650656)))
 	nox_client_drawRectFilledOpaque_49CE30(int(x), int(y), 2, 48)
-	nox_client_drawSetColor_434460(int(int32((*[4]uint32)(bar)[3])))
+	nox_client_drawSetColor_434460(int(int32(bar.color_1)))
 	nox_client_drawRectFilledOpaque_49CE30(int(x), int(y-h+48), 2, int(h))
 	switch {
 	case ind != 0:

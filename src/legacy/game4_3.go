@@ -17,11 +17,11 @@ import (
 
 //export sub_530250
 func sub_530250(a1 C.int) C.uint {
-	v := (*[13]unsafe.Pointer)(intPtr(a1))[12]
+	v := asDurSpell(intPtr(a1)).Target48
 	if v == nil {
 		return 1
 	}
-	return C.uint((((*[5]uint32)(v)[4] & 0xFF) >> 5) & 1)
+	return C.uint(((uint32(v.ObjFlags) & 0xFF) >> 5) & 1)
 }
 
 //export nox_xxx_spellTurnUndeadUpdate_531410
@@ -29,18 +29,22 @@ func nox_xxx_spellTurnUndeadUpdate_531410() C.int { return 0 }
 
 //export sub_5319E0
 func sub_5319E0(a1 C.int) C.int {
-	obj := (*[19]unsafe.Pointer)(intPtr(a1))[18]
+	type staffFlagsUseGame43 struct {
+		_     [96]byte
+		Flags uint32
+	}
+	obj := intPtr(C.int(asDurSpell(intPtr(a1)).Field72))
 	if obj == nil {
 		return 0
 	}
 	ud := AsObjectP(obj).UseData.Ptr
-	(*[25]uint32)(ud)[24] = (*[25]uint32)(ud)[24] & 0xFFFFFFFB
+	(*staffFlagsUseGame43)(ud).Flags &^= 4
 	return C.int(uintptr(ud))
 }
 
 //export sub_534020
 func sub_534020(a1 C.int) C.int {
-	return C.int(((*[4]uint32)(intPtr(a1))[3] >> 10) & 1)
+	return C.int((uint32(AsObjectP(intPtr(a1)).ObjSubClass) >> 10) & 1)
 }
 
 //export nox_xxx_monsterCanShoot_534280
@@ -50,7 +54,7 @@ func nox_xxx_monsterCanShoot_534280(a1 C.int) C.int {
 	if uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
 		return C.int(bool2int(asMonsterUpdate(ud).Field514&0x47F00FE != 0))
 	}
-	return C.int(bool2int((*[149]uint8)(unsafe.Pointer(asMonsterUpdate(ud).MonsterDef))[148] != 0))
+	return C.int(bool2int(asMonsterUpdate(ud).MonsterDef.MissileName148[0] != 0))
 }
 
 //export nox_xxx_monsterHasShield_5342C0
@@ -137,7 +141,7 @@ func nox_xxx_isNotPoisoned_5347F0(a1 C.int) C.int {
 
 //export sub_537580
 func sub_537580(a1 C.int) C.int {
-	return C.int((*[465]uint8)(intPtr(a1))[464] & 1)
+	return C.int(AsObjectP(intPtr(a1)).Field116 & 1)
 }
 
 //export sub_537750
@@ -145,7 +149,7 @@ func sub_537750(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((*[116]uint32)(intPtr(a1))[115])
+	return C.int(AsObjectP(intPtr(a1)).Field115)
 }
 
 //export sub_53B300
@@ -183,9 +187,9 @@ func nox_xxx_rechargeItem_53C520(a1, a2 C.int) C.int {
 
 //export nox_xxx_armorHaveSameSubclass_53E7B0
 func nox_xxx_armorHaveSameSubclass_53E7B0(a1, a2 C.int) *C.uint32_t {
-	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
-		if uint32(AsObjectP(it).ObjFlags)&0x100 != 0 && uint32(AsObjectP(it).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(it).ObjSubClass) == (*[4]uint32)(intPtr(a2))[3] {
-			return (*C.uint32_t)(it)
+	for it := AsObjectP(intPtr(a1)).InvFirstItem; it != nil; it = it.InvNextItem {
+		if it.ObjFlags&0x100 != 0 && it.ObjClass&0x2000000 != 0 && it.ObjSubClass == AsObjectP(intPtr(a2)).ObjSubClass {
+			return (*C.uint32_t)(unsafe.Pointer(it))
 		}
 	}
 	return nil
@@ -216,6 +220,6 @@ func sub_544F70(a1 C.int) C.int {
 	m.Field91 = 0
 	clear(unsafe.Slice(&m.ObjectRefs[0], m.Field282_1))
 	asMonsterUpdate(ud).Field282_1 = 0
-	(*[300]uint32)(ud)[299] = 0
+	*(*uint32)(unsafe.Pointer(&m.CurrentEnemy)) = 0
 	return C.int(uintptr(ud))
 }

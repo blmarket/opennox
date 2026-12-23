@@ -42,7 +42,7 @@ func sub_4211D0(a1 C.int) C.int {
 func sub_418A80(a1 C.int) *C.char {
 	// The team of the color a1 (at 56), or nil.
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		if C.int((*[57]uint8)(unsafe.Pointer(t))[56]) == a1 {
+		if C.int(asTeamP(unsafe.Pointer(t)).ColorInd) == a1 {
 			return (*C.char)(unsafe.Pointer(t))
 		}
 	}
@@ -137,7 +137,7 @@ func playerValue(a1 unsafe.Pointer, a2 C.char, off int) C.int {
 	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
 		return 1
 	}
-	res := int32((*[1163]uint32)(a1)[1162])
+	res := AsPlayerP(a1).Field4648
 	if res == -1 {
 		return -1
 	}

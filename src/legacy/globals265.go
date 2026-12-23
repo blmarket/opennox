@@ -173,12 +173,12 @@ func sub_52BEB0(a1, a2, a3, a4 C.int) C.int {
 //export sub_52D060
 func sub_52D060(a1, a2 C.int) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	v2 := AsObjectP(p1).UpdateData
+	door := (*server.DoorUpdateData)(AsObjectP(p1).UpdateData)
 	var v5 C.float4
-	v5.field_0 = C.float(float64(int32(23*(*[6]uint32)(v2)[4])) - 34.0)
-	v5.field_4 = C.float(float64(int32(23*(*[6]uint32)(v2)[5])) - 34.0)
-	v5.field_8 = C.float(float64(int32(23*(*[6]uint32)(v2)[4])) + 34.0)
-	v3 := int32((*[6]uint32)(v2)[5])
+	v5.field_0 = C.float(float64(23*door.GridX) - 34.0)
+	v5.field_4 = C.float(float64(23*door.GridY) - 34.0)
+	v5.field_8 = C.float(float64(23*door.GridX) + 34.0)
+	v3 := door.GridY
 	*memmap.PtrUint32(0x5D4594, 2487716) = uint32(a2)
 	v5.field_C = C.float(float64(23*v3) + 34.0)
 	nox_xxx_getUnitsInRect_517C10(&v5, unsafe.Pointer(C.sub_52CE60), nil)
@@ -188,10 +188,11 @@ func sub_52D060(a1, a2 C.int) {
 //export sub_52E610
 func sub_52E610(a1 *C.int, a2 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
+	pt := (*C.int2)(p1)
 	*memmap.PtrUint32(0x5D4594, 2487828) = 0
 	*memmap.PtrUint32(0x5D4594, 2487876) = 1287568416
-	*memmap.PtrUint32(0x5D4594, 2487836) = *(*uint32)(p1)
-	*memmap.PtrUint32(0x5D4594, 2487840) = (*[2]uint32)(p1)[1]
+	*memmap.PtrUint32(0x5D4594, 2487836) = uint32(pt.field_0)
+	*memmap.PtrUint32(0x5D4594, 2487840) = uint32(pt.field_4)
 	v3 := C.float(GetServer().S().Balance.Float("ManaDrainRange"))
 	nox_xxx_unitsGetInCircle_517F90((*C.float2)(p1), v3, unsafe.Pointer(C.sub_52E660), unsafe.Pointer(uintptr(uint32(a2))))
 	return C.int(int32(*memmap.PtrUint32(0x5D4594, 2487828)))
@@ -215,7 +216,7 @@ func nox_xxx_projAddVelocitySmth_533080(a1, a2 C.int, a3 C.float, a4 C.int) C.in
 //export sub_534120
 func sub_534120(a1 C.int, a2 *C.float2) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	dir := int(int16((*[63]uint16)(p1)[62]))
+	dir := int(int16(AsObjectP(p1).Direction1))
 	val := float64(*memmap.PtrFloat32(0x587000, uintptr(194140+8*dir)))*float64(a2.field_4) +
 		float64(*memmap.PtrFloat32(0x587000, uintptr(194136+8*dir)))*float64(a2.field_0)
 	return C.int(bool2int(val > 0.89999998))

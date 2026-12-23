@@ -179,11 +179,11 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *C.nox_object_t, damageAmount C.int) {
 	}
 	p := unsafe.Pointer(unitp)
 	unit := C.int(uintptr(p))
-	healthData := unsafe.Pointer(AsObjectP(p).HealthData)
+	healthData := AsObjectP(p).HealthData
 	if healthData == nil {
 		return
 	}
-	if (*[3]uint16)(healthData)[2] == 0 || (noxflags.HasEngine(noxflags.EngineGodMode) && (uint8(AsObjectP(p).ObjClass)&4) != 0) {
+	if healthData.Max == 0 || (noxflags.HasEngine(noxflags.EngineGodMode) && (uint8(AsObjectP(p).ObjClass)&4) != 0) {
 		return
 	}
 	if (uint8(AsObjectP(p).ObjClass) & 4) != 0 {
@@ -194,7 +194,7 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *C.nox_object_t, damageAmount C.int) {
 			}
 		}
 	}
-	curHP := *(*uint16)(unsafe.Pointer(AsObjectP(p).HealthData))
+	curHP := healthData.Cur
 	if int32(curHP) > int32(damageAmount) {
 		nox_xxx_unitSetHP_4E4560(unitp, C.ushort(int32(curHP)-int32(damageAmount)))
 	} else {
@@ -270,9 +270,8 @@ func nox_xxx_activatePoison_4EE7E0(a1, a2, a3 C.int) C.int {
 		v8 = v3
 	}
 	if v3 == 0 && v8 > 0 {
-		v9 := unsafe.Pointer(AsObjectP(p1).HealthData)
-		if v9 != nil {
-			(*[5]uint32)(v9)[4] = GetServer().S().Frame()
+		if v9 := AsObjectP(p1).HealthData; v9 != nil {
+			v9.Field16 = GetServer().S().Frame()
 		}
 	}
 	return 1
@@ -422,14 +421,14 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	}
 
 	AsObjectP(p2).Mass = float32(float64(int32(AsPlayerP(v4).Info().Field2239()))/float64(v25[3])*20.0 + 10.0)
-	pl := unsafe.Pointer(asPlayerUpdate(v3).Player)
+	pl := asPlayerUpdate(v3).Player
 	capVal := uint16(int64((float64(int32(AsPlayerP(v4).Info().Field2239()))/float64(v25[3])*1250.0 + 750.0) * memmap.Float64(0x581450, 10216)))
-	(*[1827]uint16)(pl)[1826] = capVal
-	AsObjectP(p2).CarryCapacity = uint16(AsPlayerP(pl).Field3652)
-	C.sub_56F780(C.int(AsPlayerP(pl).ProtPlayerField2239), C.int(AsPlayerP(v4).Info().Field2239()))
-	C.sub_56F780(C.int(AsPlayerP(pl).ProtPlayerField2235), C.int(AsPlayerP(v4).Info().Field2235()))
-	C.nox_xxx_protectPlayerHPMana_56F870(C.int(AsPlayerP(pl).ProtUnitManaMax), C.ushort(asPlayerUpdate(v3).ManaMax))
-	C.nox_xxx_protectPlayerHPMana_56F870(C.int(AsPlayerP(pl).ProtUnitHPMax), C.ushort(AsObjectP(p2).HealthData.Max))
+	pl.Field3652 = pl.Field3652&0xFFFF0000 | uint32(capVal)
+	AsObjectP(p2).CarryCapacity = uint16(pl.Field3652)
+	C.sub_56F780(C.int(pl.ProtPlayerField2239), C.int(AsPlayerP(v4).Info().Field2239()))
+	C.sub_56F780(C.int(pl.ProtPlayerField2235), C.int(AsPlayerP(v4).Info().Field2235()))
+	C.nox_xxx_protectPlayerHPMana_56F870(C.int(pl.ProtUnitManaMax), C.ushort(asPlayerUpdate(v3).ManaMax))
+	C.nox_xxx_protectPlayerHPMana_56F870(C.int(pl.ProtUnitHPMax), C.ushort(AsObjectP(p2).HealthData.Max))
 
 	for i := unsafe.Pointer(AsObjectP(p2).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
 		v23 += int32(AsObjectP(i).Weight)
@@ -439,11 +438,11 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	} else {
 		AsPlayerP(v4).Field3656 = 0
 	}
-	v13 := (*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player))
-	v21 := C.int((*[1158]uint32)(unsafe.Pointer(v13))[1157])
+	v13 := asPlayerUpdate(v3).Player
+	v21 := C.int(v13.ProtPlayerOrigName)
 	v14 := C.nox_wcslen((*C.wchar2_t)(unsafe.Pointer(v13.Info())))
-	result := C.sub_56FB00((*C.int)(unsafe.Pointer((*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)).Info())), C.uint(2*v14), v21)
-	(*[2185]uint8)(v4)[2184] = 1
+	result := C.sub_56FB00((*C.int)(unsafe.Pointer(v13.Info())), C.uint(2*v14), v21)
+	AsPlayerP(v4).StatsPending = 1
 	return result
 }
 

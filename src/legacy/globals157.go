@@ -8,7 +8,6 @@ extern uint32_t dword_5d4594_1568024;
 */
 import "C"
 import (
-	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -33,16 +32,16 @@ func nox_xxx_respawnAdd_4EC5E0(a1p *nox_object_t) *C.uint32_t {
 	a1 := unsafe.Pointer(a1p)
 	v2.obj = C.uint32_t(uintptr(a1))
 	v2.type_id = C.uint32_t(AsObjectP(a1).TypeInd)
-	*(*uint32)(unsafe.Pointer(&v2.pos)) = math.Float32bits(AsObjectP(a1).PosVec.X)
-	(*[2]uint32)(unsafe.Pointer(&v2.pos))[1] = math.Float32bits(AsObjectP(a1).PosVec.Y)
+	v2.pos.field_0 = C.float(AsObjectP(a1).PosVec.X)
+	v2.pos.field_4 = C.float(AsObjectP(a1).PosVec.Y)
 	v2.dir = C.uint16_t(uint16(AsObjectP(a1).Direction1))
 	if uint32(AsObjectP(a1).ObjClass)&0x13001000 != 0 {
 		copy(unsafe.Slice((*byte)(unsafe.Pointer(&v2.modifiers)), 20), unsafe.Slice((*byte)(AsObjectP(a1).InitData), 20))
 	}
 	if uint32(AsObjectP(a1).ObjClass)&0x1000000 != 0 && nox_xxx_weaponInventoryEquipFlags_415820(a1p)&0x82 != 0 {
-		v4 := AsObjectP(a1).UseData.Ptr
-		v2.field_48 = C.uint8_t((*[2]uint8)(v4)[1])
-		v2.field_49 = C.uint8_t(*(*uint8)(v4))
+		v4 := (*mapAmmoUse)(AsObjectP(a1).UseData.Ptr)
+		v2.field_48 = C.uint8_t(v4.Field1)
+		v2.field_49 = C.uint8_t(v4.Field0)
 	}
 	v2.prev = nil
 	old := (*C.nox_respawn_t)(intPtr(C.int(C.dword_5d4594_1568024)))
@@ -69,7 +68,7 @@ func nox_xxx_monstersAllBelongToHost_4DB6A0() {
 	}
 	v2 := nox_server_getFirstObject_4DA790()
 	for ; v2 != nil; v2 = nox_server_getNextObject_4DA7A0(v2) {
-		if uint32((*[3]uint16)(unsafe.Pointer(v2))[2]) == *loc {
+		if uint32(AsObjectP(unsafe.Pointer(v2)).TypeInd) == *loc {
 			break
 		}
 	}
@@ -82,7 +81,7 @@ func nox_xxx_monstersAllBelongToHost_4DB6A0() {
 		v4 := unsafe.Pointer(AsObjectP(v3).Field128)
 		nox_xxx_unitSetOwner_4EC290((*nox_object_t)(unsafe.Pointer(AsPlayerP(pl).PlayerUnit)), (*nox_object_t)(v3))
 		if uint8(AsObjectP(v3).ObjClass)&2 != 0 && uint8(asMonsterUpdate(AsObjectP(v3).UpdateData).StatusFlags)&0x80 != 0 {
-			(*[13]uint8)(v3)[12] = uint8(AsObjectP(v3).ObjSubClass) | 0x80
+			AsObjectP(v3).ObjSubClass |= 0x80
 			nox_xxx_netReportAcquireCreature_4D91A0(C.int(ind), (*nox_object_t)(v3))
 			nox_xxx_netMarkMinimapObject_417190(ind, (*nox_object_t)(v3), 1)
 		}

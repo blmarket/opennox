@@ -1404,8 +1404,8 @@ func nox_xxx_windowMultiplayerSub_439E70(a1 C.int, a2 C.uint, a3 *C.int, a4 C.in
 			sub_43A810()
 			C.nox_client_refreshServerList_4378B0()
 			if bool(C.nox_common_gameFlags_check_40A5C0(0x2000000)) {
-				v24 := (*[2]uint32)(unsafe.Pointer(C.sub_4A7EF0()))
-				C.sub_439D90(C.uint(v24[0]+216), C.uint(v24[1]+27))
+				v24 := (*C.nox_point)(unsafe.Pointer(C.sub_4A7EF0()))
+				C.sub_439D90(C.uint(uint32(v24.x)+216), C.uint(uint32(v24.y)+27))
 			} else {
 				C.sub_439D90(0x198, 0xEF)
 			}

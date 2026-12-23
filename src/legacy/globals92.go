@@ -49,19 +49,26 @@ func nox_xxx_collideDie_4E99B0(unit, a2 C.int) {
 	}
 }
 
+type sparkUpdate92 struct {
+	_     uint32
+	Count int32
+	_     uint32
+	Kind  uint32
+}
+
 //export nox_xxx_updateSpark_53ADC0
 func nox_xxx_updateSpark_53ADC0(a1 C.int) {
 	// Counts down the frames of the spark (at 4 of its data), and deletes it at their end. Its
 	// value at 112 is 1.0 of the kind 4 (at 12), or else 0.95.
 	p := intPtr(a1)
-	ud := AsObjectP(p).UpdateData
-	n := int32((*[4]uint32)(ud)[1])
+	ud := (*sparkUpdate92)(AsObjectP(p).UpdateData)
+	n := ud.Count
 	if n <= 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 		return
 	}
-	(*[4]uint32)(ud)[1] = uint32(n - 1)
-	if (*[4]uint32)(ud)[3] == 4 {
+	ud.Count = n - 1
+	if ud.Kind == 4 {
 		AsObjectP(p).Float28 = math.Float32frombits(1065353216)
 	} else {
 		AsObjectP(p).Float28 = math.Float32frombits(1064514355)

@@ -758,19 +758,19 @@ func nox_xxx_comRemoveEntryAll_427680(a1 *C.char) C.int {
 
 //export sub_427DF0
 func sub_427DF0(a1 C.int, a2 *C.int, a3 C.float) C.int {
-	seg := (*[4]int32)(unsafe.Pointer(a2))
-	pt := (*[2]int32)(unsafe.Pointer(uintptr(uint32(a1))))
-	v16 := float32(seg[0])
-	v17 := float32(seg[1])
-	v8 := float32(float64(seg[2]) - float64(v16))
-	v3 := float64(seg[3]) - float64(v17)
+	seg := (*C.int4)(unsafe.Pointer(a2))
+	pt := (*C.int2)(unsafe.Pointer(uintptr(uint32(a1))))
+	v16 := float32(int32(seg.field_0))
+	v17 := float32(int32(seg.field_4))
+	v8 := float32(float64(int32(seg.field_8)) - float64(v16))
+	v3 := float64(int32(seg.field_C)) - float64(v17)
 	v11 := float32(v3)
 	v7 := float32(math.Sqrt(v3*float64(v11) + float64(v8)*float64(v8)))
 	v14 := v8 / v7
 	v4 := float64(v11) / float64(v7)
 	v15 := float32(v4)
-	v9 := float32(float64(pt[0]) - float64(v16))
-	v12 := float32(float64(pt[1]) - float64(v17))
+	v9 := float32(float64(int32(pt.field_0)) - float64(v16))
+	v12 := float32(float64(int32(pt.field_4)) - float64(v17))
 	if float32(math.Abs(float64(v9)*(-v4)+float64(v12)*float64(v14))) > float32(a3) {
 		return 0
 	}
@@ -784,7 +784,7 @@ func sub_427DF0(a1 C.int, a2 *C.int, a3 C.float) C.int {
 	}
 	v10 := v18*v14 + v16
 	v13 := v18*v15 + v17
-	pt[0] = int32(v10)
-	pt[1] = int32(v13)
+	pt.field_0 = C.int(int32(v10))
+	pt.field_4 = C.int(int32(v13))
 	return 1
 }

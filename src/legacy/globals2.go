@@ -36,6 +36,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of GAME1_2.c and GAME1_3.c that use globals, ported to Go. They keep their C names and
@@ -44,7 +45,8 @@ import (
 //export sub_42A0F0
 func sub_42A0F0(a1 C.int) C.int {
 	// Extends the bounds (min at the memory map, max at the globals) with the bytes at 5 and 6.
-	x, y := int32((*[7]uint8)(intPtr(a1))[5]), int32((*[7]uint8)(intPtr(a1))[6])
+	w := (*server.Wall)(intPtr(a1))
+	x, y := int32(w.X5), int32(w.Y6)
 	if p := memmap.PtrInt32(0x5D4594, 741360); x < *p {
 		*p = x
 	}
@@ -130,7 +132,7 @@ func sub_435F60() C.int {
 //export nox_xxx_clientIsObserver_4372E0
 func nox_xxx_clientIsObserver_4372E0() C.int {
 	pl := intPtr(C.int(C.dword_8531A0_2576))
-	if pl == nil || (*[524]uint32)(pl)[523] != 1 {
+	if pl == nil || (*C.nox_playerInfo)(pl).active != 1 {
 		return 0
 	}
 	return C.int(bool2int(AsPlayerP(pl).Field3680&3 != 0))
@@ -140,28 +142,42 @@ func nox_xxx_clientIsObserver_4372E0() C.int {
 func sub_437320(a1 C.int) C.int {
 	// Sets the colors of the drawing data (at 28) of the window a1 for its value at 96, from the
 	// limits at 0x587000+87484.
-	p := intPtr(a1)
+	type wndColorEntry2 struct {
+		_   [28]byte
+		Dst unsafe.Pointer
+		_   [64]byte
+		Val uint32
+	}
+	type wndDrawImg2 struct {
+		_        [60]byte
+		BgImage  uint32
+		_        [12]byte
+		HlImage  uint32
+		_        [4]byte
+		DisImage uint32
+	}
+	e := (*wndColorEntry2)(intPtr(a1))
 	v1 := 0
-	limits := (*[3]uint32)(memmap.PtrOff(0x587000, 87484))
-	for v1 < len(limits) && (*[25]uint32)(p)[24] > limits[v1] {
+	limits := memmap.PtrT[[3]uint32](0x587000, 87484)
+	for v1 < len(limits) && e.Val > limits[v1] {
 		v1++
 	}
 	if v1 > 2 {
 		v1 = 2
 	}
-	d := (*[8]unsafe.Pointer)(p)[7]
+	d := (*wndDrawImg2)(e.Dst)
 	off := uintptr(16 * v1)
 	var res uint32
 	if C.dword_587000_87412 == -1 {
-		(*[22]uint32)(d)[19] = memmap.Uint32(0x5D4594, 814568+off)
-		(*[22]uint32)(d)[15] = memmap.Uint32(0x5D4594, 814564+off)
+		d.HlImage = memmap.Uint32(0x5D4594, 814568+off)
+		d.BgImage = memmap.Uint32(0x5D4594, 814564+off)
 		res = memmap.Uint32(0x5D4594, 814564+off)
 	} else {
-		(*[22]uint32)(d)[19] = memmap.Uint32(0x5D4594, 814560+off)
-		(*[22]uint32)(d)[15] = memmap.Uint32(0x5D4594, 814556+off)
+		d.HlImage = memmap.Uint32(0x5D4594, 814560+off)
+		d.BgImage = memmap.Uint32(0x5D4594, 814556+off)
 		res = memmap.Uint32(0x5D4594, 814556+off)
 	}
-	(*[22]uint32)(d)[21] = res
+	d.DisImage = res
 	return C.int(res)
 }
 
@@ -236,7 +252,11 @@ func sub_43B340() C.int {
 	if C.dword_5d4594_815056 == 0 {
 		return 0
 	}
-	return C.int(binary.LittleEndian.Uint16((*[165]byte)(C.dword_5d4594_814624)[163:]))
+	type serverInfo2 struct {
+		_    [163]byte
+		Port [2]byte
+	}
+	return C.int(binary.LittleEndian.Uint16((*serverInfo2)(C.dword_5d4594_814624).Port[:]))
 }
 
 //export sub_43B6D0

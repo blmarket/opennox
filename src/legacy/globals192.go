@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the checks of the joins of the players, ported to Go. They keep their C names and
@@ -32,7 +33,7 @@ func sub_40AA70(pl *nox_playerInfo) C.int {
 				return 0
 			}
 			if nox_server_teamByXxx_418AE0(int(team)) == nil {
-				limit := (*[53]uint8)(settings)[52]
+				limit := (*server.Settings)(settings).Field52
 				if bool(nox_common_gameFlags_check_40A5C0(96) || nox_common_gameFlags_check_40A5C0(16) && nox_xxx_CheckGameplayFlags_417DA0(4)) && limit > 2 {
 					limit = 2
 				}

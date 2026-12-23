@@ -92,7 +92,11 @@ func sub_4CE200(a1, a2, a3, a4 C.int) C.int {
 			AsDrawableP(q).ZVal = 0
 			nox_xxx_sprite_45A110_drawable(dr)
 			drawableEffectBytes(q)[0] = uint8(nox_common_randomIntMinMax_415FF0(1, 3, internCStr(file), 57))
-			(*[116]uint32)(q)[115] = uint32(uintptr(unsafe.Pointer(C.sub_4CE340)))
+			type drawableCloudUpd222 struct {
+				_        [460]byte
+				UpdateFn uint32
+			}
+			(*drawableCloudUpd222)(q).UpdateFn = uint32(uintptr(unsafe.Pointer(C.sub_4CE340)))
 			nox_xxx_spriteTransparentDecay_49B950(dr, nox_common_randomIntMinMax_415FF0(10, 32, internCStr(file), 61))
 			nox_xxx_spriteToList_49BC80_drawable(dr)
 			nox_xxx_spriteToSightDestroyList_49BAB0_drawable(dr)
@@ -130,13 +134,14 @@ func upOrbEnds(dr unsafe.Pointer, rev bool, file string, ln [4]int) (x, y int32,
 		y = int32(uint32(AsDrawableP(dst).PosVec.Y)) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[3]))
 		return x, y, uint16(uint32(AsDrawableP(src).PosVec.X)), uint16(uint32(AsDrawableP(src).PosVec.Y)), true
 	}
-	to, from := 441, 437
+	eff := drawableEffectBytes(dr)
+	to, from := 9, 5
 	if rev {
 		to, from = from, to
 	}
-	x = int32(binary.LittleEndian.Uint16((*[445]byte)(dr)[to:])) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[0]))
-	y = int32(binary.LittleEndian.Uint16((*[445]byte)(dr)[to+2:])) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[1]))
-	return x, y, binary.LittleEndian.Uint16((*[445]byte)(dr)[from:]), binary.LittleEndian.Uint16((*[445]byte)(dr)[from+2:]), true
+	x = int32(binary.LittleEndian.Uint16(eff[to:])) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[0]))
+	y = int32(binary.LittleEndian.Uint16(eff[to+2:])) + int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), ln[1]))
+	return x, y, binary.LittleEndian.Uint16(eff[from:]), binary.LittleEndian.Uint16(eff[from+2:]), true
 }
 
 // spawnUpOrb spawns an orb of the type typ at (x, y) of the drawable dr, kept on the screen of the
@@ -144,7 +149,7 @@ func upOrbEnds(dr unsafe.Pointer, rev bool, file string, ln [4]int) (x, y int32,
 // screen at 32 unsigned for unsigned), of the source (sx, sy) (at 432), of random lifes (at 443
 // and 444, of the lines ln1 and ln2 of the file).
 func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned bool, file string, ln1, ln2 int) {
-	v := func(i int) uint32 { return (*[13]uint32)(vp)[i] }
+	v := asViewportP(vp)
 	ge := func(a, b uint32) bool {
 		if unsigned {
 			return a >= b
@@ -152,19 +157,19 @@ func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned 
 		return int32(a) >= int32(b)
 	}
 	z := uint32(int32(int16(AsDrawableP(dr).ZVal)))
-	dx := uint32(x) + v(0) - v(4)
-	dy := uint32(y) + v(1) - v(5) - z
+	dx := uint32(x) + uint32(v.Screen.Min.X) - uint32(v.World.Min.X)
+	dy := uint32(y) + uint32(v.Screen.Min.Y) - uint32(v.World.Min.Y) - z
 	if int32(dx) < 0 {
-		x = int32(v(4) + v(0) + 1)
+		x = int32(uint32(v.World.Min.X) + uint32(v.Screen.Min.X) + 1)
 	}
 	if int32(dy) < 0 {
-		y = int32(v(5) - z + v(1) + 1)
+		y = int32(uint32(v.World.Min.Y) - z + uint32(v.Screen.Min.Y) + 1)
 	}
-	if ge(dx, v(8)) {
-		x = int32(v(2) + v(4) - 1)
+	if ge(dx, uint32(v.Size.X)) {
+		x = int32(uint32(v.Screen.Max.X) + uint32(v.World.Min.X) - 1)
 	}
-	if ge(dy, v(9)) {
-		y = int32(v(3) - z + v(5) - 1)
+	if ge(dy, uint32(v.Size.Y)) {
+		y = int32(uint32(v.Screen.Max.Y) - z + uint32(v.World.Min.Y) - 1)
 	}
 	q := unsafe.Pointer(nox_xxx_spriteLoadAdd_45A360_drawable(int(typ), int(x), int(y)))
 	if q == nil {

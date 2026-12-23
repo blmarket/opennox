@@ -13,6 +13,7 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -60,19 +61,21 @@ func sub_495FC0(a1 unsafe.Pointer, a2p *nox_drawable) {
 	if a1 == nil || a2 == nil {
 		return
 	}
-	(*[20]uint32)(a1)[15] = uint32(uintptr(a2))
-	(*[20]uint32)(a1)[18] = memmap.Uint32(0x5D4594, 1203872)
-	(*[20]uint32)(a1)[19] = 0
+	fx := (*client.DrawableFX)(a1)
+	dr := AsDrawableP(a2)
+	fx.Field60 = uint32(uintptr(a2))
+	fx.Field72 = memmap.Uint32(0x5D4594, 1203872)
+	fx.Field76 = 0
 	if h := memmap.Uint32(0x5D4594, 1203872); h != 0 {
-		(*[20]uint32)(intPtr(C.int(h)))[19] = uint32(uintptr(a1))
+		(*client.DrawableFX)(intPtr(C.int(h))).Field76 = uint32(uintptr(a1))
 	}
 	*memmap.PtrUint32(0x5D4594, 1203872) = uint32(uintptr(a1))
-	(*[20]uint32)(a1)[16] = (*[115]uint32)(a2)[114]
-	(*[20]uint32)(a1)[17] = 0
-	if v := (*[115]uint32)(a2)[114]; v != 0 {
-		(*[18]uint32)(intPtr(C.int(v)))[17] = uint32(uintptr(a1))
+	fx.Field64 = uint32(uintptr(unsafe.Pointer(dr.Field_114)))
+	fx.Field68 = 0
+	if v := dr.Field_114; v != nil {
+		v.Field68 = uint32(uintptr(a1))
 	}
-	(*[115]uint32)(a2)[114] = uint32(uintptr(a1))
+	dr.Field_114 = fx
 }
 
 //export sub_554300
@@ -140,12 +143,9 @@ func sub_425B60(lpMem *C.nox_player_team_t, a2 C.int) *C.char {
 		}
 	}
 	p := unsafe.Pointer(lpMem)
-	head := unsafe.Pointer(&(*struct {
-		_    [40]byte
-		Head [12]byte
-	})(p).Head[0])
-	res := (*C.char)(head)
-	if (*[12]unsafe.Pointer)(p)[11] == head {
+	head := &lpMem.members
+	res := (*C.char)(unsafe.Pointer(head))
+	if lpMem.members.field_1 == head {
 		nox_common_list_remove_425920(p)
 		C.free(p)
 	}
@@ -229,7 +229,7 @@ func sub_51A500(a1 C.int) C.int {
 		return 0
 	}
 	for off := uintptr(249896); ; off += 16 {
-		if memmap.Uint32(0x587000, off+4) == uint32((*[3]uint16)(intPtr(a1))[2]) {
+		if memmap.Uint32(0x587000, off+4) == uint32(AsObjectP(intPtr(a1)).TypeInd) {
 			return C.int(memmap.Uint32(0x587000, off+12))
 		}
 		if memmap.Uint32(0x587000, off+24) == 0 {

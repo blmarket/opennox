@@ -119,7 +119,7 @@ func nox_server_checkVictory_509A60() {
 		return
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		if int32((*[14]uint32)(unsafe.Pointer(t))[13]) >= limit {
+		if int32(asTeam(t).Lessons) >= limit {
 			nox_xxx_setGameFlags_40A4D0(8)
 			nox_xxx_netSendDMTeamWinner_4D8BF0(C.int(uintptr(unsafe.Pointer(t))), 0)
 			return

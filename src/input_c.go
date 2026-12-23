@@ -258,7 +258,7 @@ func (c *CtrlEventHandler) nox_xxx_input_42D220_A(inp *input.Handler) *CtrlEvent
 }
 
 func loadRect(p unsafe.Pointer) image.Rectangle {
-	rp := (*[4]int32)(p)
+	rp := unsafe.Slice((*int32)(p), 4)
 	return image.Rect(
 		int(rp[0]), int(rp[1]),
 		int(rp[2]), int(rp[3]),

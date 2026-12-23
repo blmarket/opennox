@@ -43,6 +43,7 @@ static void g310_call_v5(void* fn, int a, int b, int c, uint32_t d, int e) {
 */
 import "C"
 import (
+	"bytes"
 	"math"
 	"unsafe"
 
@@ -473,17 +474,16 @@ func sub_4DF020() *C.char {
 	defer freeSettings()
 	res := C.sub_459AA0(unsafe.Pointer(settings))
 	// Only the first 58 bytes are part of the wire representation.
-	raw := (*[58]byte)(unsafe.Pointer(settings))
+	raw := unsafe.Slice((*byte)(unsafe.Pointer(settings)), 58)
 	dst := memmap.PtrT[[58]byte](0x5D4594, 1563214)
-	same := *raw == *dst
-	if !same {
+	if !bytes.Equal(raw, dst[:]) {
 		for i := C.nox_common_playerInfoGetFirst_416EA0(); i != nil; i = C.nox_common_playerInfoGetNext_416EE0(i) {
 			pid := asPlayerS(i).PlayerInd
 			if pid != 31 {
 				C.nox_xxx_netGuiGameSettings_4DD9B0(1, unsafe.Pointer(settings), C.int(pid))
 			}
 		}
-		*dst = *raw
+		copy(dst[:], raw)
 		return nil
 	}
 	return (*C.char)(unsafe.Pointer(res))

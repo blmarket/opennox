@@ -69,8 +69,26 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
+
+type progressBarWin300 struct {
+	_      [4]byte
+	Flags  uint32 // 4
+	Width  uint32 // 8
+	Height uint32 // 12
+	_      [16]byte
+	Value  uint32 // 32
+}
+
+type drawableFallEffect300 struct {
+	Frame  uint32  // 108, 432
+	Z      float32 // 109, 436
+	VelZ   float32 // 110, 440
+	Bounce float32 // 111, 444
+}
 
 //export nox_xxx_drawObject_4C4770_draw
 func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawable, img unsafe.Pointer) {
@@ -112,7 +130,7 @@ func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawabl
 	v11 := int32(int16(AsDrawableP(a2).ZVal2))
 	v59a := v9 + v8 - int32(uint8(AsDrawableP(a2).Field_0))
 	v12 := int32(AsDrawableP(a2).PosVec.Y)
-	v13 := v12 - v11 - int32((*[2]uint8)(a2)[1]) - int32(int16(AsDrawableP(a2).ZVal))
+	v13 := v12 - v11 - int32(uint8(AsDrawableP(a2).Field_0>>8)) - int32(int16(AsDrawableP(a2).ZVal))
 	v14 := int32(asViewportP(a1).World.Min.Y)
 	v59b := v10 + v13 - v14
 	a4 := C.nox_win_width
@@ -183,7 +201,8 @@ func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawabl
 		C.nox_draw_setColorMultAndIntensity_433E40(C.int(C.nox_color_blue_2650684))
 	} else {
 		C.sub_4345F0(1)
-		C.nox_draw_setColorMultAndIntensityRGB_433CD0(C.uchar(*(*uint8)(v28)), C.uchar((*[9]uint8)(v28)[4]), C.uchar((*[9]uint8)(v28)[8]))
+		rgb := (*noxrender.RGB)(v28)
+		C.nox_draw_setColorMultAndIntensityRGB_433CD0(C.uchar(rgb.R), C.uchar(rgb.G), C.uchar(rgb.B))
 	}
 
 	if AsDrawableP(a2).Field_120 != 0 {
@@ -322,10 +341,10 @@ func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawabl
 	if a2b != 0 {
 		C.sub_49F860()
 	}
-	(*[4]uint16)(a2)[1] = 1
-	(*[4]uint16)(a2)[2] = memmap.Uint16(0x973F18, 88)
-	(*[4]uint16)(a2)[3] = memmap.Uint16(0x973F18, 76)
-	(*[3]uint32)(a2)[2] = uint32(uintptr(img))
+	dr0 := AsDrawableP(a2)
+	dr0.Field_0 = (dr0.Field_0 & 0xFFFF) | (1 << 16)
+	dr0.Field_1 = uint32(memmap.Uint16(0x973F18, 88)) | (uint32(memmap.Uint16(0x973F18, 76)) << 16)
+	dr0.Field_2 = img
 }
 
 //export sub_4C5060
@@ -426,11 +445,12 @@ func sub_4C51D0(a1 *C.int2, a2 *C.int2) C.int {
 //export nox_xxx_sprite_4CA540
 func nox_xxx_sprite_4CA540(a1 *C.uint32_t, a2 C.int) C.int {
 	v2 := intPtr(a2)
+	dr := AsDrawableP(v2)
 	v3 := 0.0
-	v4 := float64((*[120]float32)(v2)[117])
-	v5 := float64((*[120]float32)(v2)[118])
+	v4 := float64(math.Float32frombits(dr.Field_117))
+	v5 := float64(math.Float32frombits(dr.Field_118))
 	v6 := 0.0
-	drag := float64((*[120]float32)(v2)[119])
+	drag := float64(math.Float32frombits(dr.Field_119))
 	v7 := int32(gameFrame()) - int32(AsDrawableP(v2).AnimStart) + 1
 	for {
 		v7--
@@ -460,50 +480,50 @@ func nox_xxx_sprite_4CA540(a1 *C.uint32_t, a2 C.int) C.int {
 
 //export nox_gui_newProgressBar_4CAF10
 func nox_gui_newProgressBar_4CAF10(a1, a2, a3, a4, a5, a6 C.int, a7 *C.uint32_t) *C.nox_window {
-	p7 := unsafe.Pointer(a7)
-	if (*[5]uint32)(p7)[2]&0x1000 == 0 {
+	p7 := (*C.nox_window_data)(unsafe.Pointer(a7))
+	if p7.style&0x1000 == 0 {
 		return nil
 	}
 	v8 := C.c300_new_progressbar(a1, a2&^8, a3, a4, a5, a6)
 	C.sub_4CAFB0(C.int(uintptr(unsafe.Pointer(v8))))
 	if v8 != nil {
-		if (*[5]uint32)(p7)[4] == 0 {
-			(*[5]uint32)(p7)[4] = uint32(uintptr(unsafe.Pointer(v8)))
+		if p7.win == nil {
+			p7.win = v8
 		}
-		C.nox_gui_windowCopyDrawData_46AF80(v8, p7)
+		C.nox_gui_windowCopyDrawData_46AF80(v8, unsafe.Pointer(p7))
 	}
 	return v8
 }
 
 //export sub_4CAFF0
 func sub_4CAFF0(a1 *C.uint32_t, a2 *C.uint32_t) C.int {
-	p1 := unsafe.Pointer(a1)
-	p2 := unsafe.Pointer(a2)
-	v11 := (*[18]uint32)(p2)[17]
-	v3 := (*[10]uint32)(p2)[9]
-	v14 := (*[8]uint32)(p2)[7]
-	v4 := (*[6]uint32)(p2)[5]
+	p1 := (*progressBarWin300)(unsafe.Pointer(a1))
+	p2 := (*C.nox_window_data)(unsafe.Pointer(a2))
+	v11 := uint32(p2.text_color)
+	v3 := uint32(p2.hl_color)
+	v14 := uint32(p2.en_color)
+	v4 := uint32(p2.bg_color)
 	var xLeft, yTop C.uint
-	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(p1), &xLeft, &yTop)
-	w := (*[9]uint32)(p1)[2]
-	h := (*[9]uint32)(p1)[3]
+	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(a1)), &xLeft, &yTop)
+	w := p1.Width
+	h := p1.Height
 	if v4 != 0x80000000 {
 		C.nox_client_drawSetColor_434460(C.int(v4))
 		C.nox_client_drawRectFilledOpaque_49CE30(C.int(xLeft), C.int(yTop), C.int(w), C.int(h))
 	}
 	if v3 != 0x80000000 {
-		v5 := w * (*[9]uint32)(p1)[8] / 100
+		v5 := w * p1.Value / 100
 		C.nox_client_drawSetColor_434460(C.int(v3))
 		C.nox_client_drawRectFilledOpaque_49CE30(C.int(xLeft), C.int(yTop), C.int(v5), C.int(h))
 	}
 	if v11 != 0x80000000 {
-		if (*[9]uint32)(p1)[1]&0x2000 == 0x2000 {
+		if p1.Flags&0x2000 == 0x2000 {
 			C.nox_draw_enableTextSmoothing_43F670(1)
 		}
 		var v15 [64]C.wchar2_t
-		c300_swprintf_pct(&v15[0], C.int((*[9]uint32)(p1)[8]))
+		c300_swprintf_pct(&v15[0], C.int(p1.Value))
 		var v12, v13 C.int
-		font := u32Ptr((*[51]uint32)(p2)[50])
+		font := p2.font
 		C.nox_xxx_drawGetStringSize_43F840(font, &v15[0], &v13, &v12, 64)
 		v6 := int32(xLeft) + int32(w/2) - int32(v13)/2
 		v7 := int32(h/2) - int32(v12)/2 + int32(yTop) + 1
@@ -542,10 +562,10 @@ func sub_4CB880() C.int {
 	if C.dword_5d4594_1522616 == nil {
 		return 0
 	}
-	v1 := (*[9]unsafe.Pointer)(unsafe.Pointer(C.dword_5d4594_1522616))[8]
-	*(*uint32)((*[10]unsafe.Pointer)(v1)[7]) = 921
-	*(*uint32)((*[10]unsafe.Pointer)(v1)[8]) = 922
-	*(*uint32)((*[10]unsafe.Pointer)(v1)[9]) = 920
+	v1 := (*C.nox_scrollListBox_data)(C.dword_5d4594_1522616.widget_data)
+	(*C.nox_window)(v1.field_7).id = 921
+	(*C.nox_window)(v1.field_8).id = 922
+	(*C.nox_window)(v1.field_9).id = 920
 	C.c300_setup_inputcfg_children()
 	C.sub_46B120(C.dword_5d4594_1522620, C.dword_5d4594_1522616)
 	C.sub_46B120(C.dword_5d4594_1522624, C.dword_5d4594_1522616)
@@ -656,29 +676,29 @@ func sub_4CC280(a1 C.uint) C.int {
 	if C.dword_5d4594_1522632 == 0 {
 		return 1
 	}
-	w624 := unsafe.Pointer(C.dword_5d4594_1522624)
-	v8 := (*[9]unsafe.Pointer)(w624)[8]
-	if n := (*[23]uint16)(v8)[22]; n > 0 {
+	w624 := C.dword_5d4594_1522624
+	v8 := (*gui.ScrollListBoxData)(w624.widget_data)
+	if n := v8.Field_11_0; n > 0 {
 		for v7 := 0; v7 < int(int16(n)); v7++ {
-			v9 := (*C.wchar2_t)(intPtr(C.c300_call94(w624, 16406, C.int(v7), 0)))
+			v9 := (*C.wchar2_t)(intPtr(C.c300_call94(unsafe.Pointer(w624), 16406, C.int(v7), 0)))
 			if C.nox_wcscmp(v9, v6) == 0 {
-				C.c300_call94(w624, 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187824))), C.int(v7))
+				C.c300_call94(unsafe.Pointer(w624), 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187824))), C.int(v7))
 			}
 		}
 	}
-	w628 := unsafe.Pointer(C.dword_5d4594_1522628)
-	v11 := (*[9]unsafe.Pointer)(w628)[8]
-	if n := (*[23]uint16)(v11)[22]; n > 0 {
+	w628 := C.dword_5d4594_1522628
+	v11 := (*gui.ScrollListBoxData)(w628.widget_data)
+	if n := v11.Field_11_0; n > 0 {
 		for v10 := 0; v10 < int(int16(n)); v10++ {
-			v12 := (*C.wchar2_t)(intPtr(C.c300_call94(w628, 16406, C.int(v10), 0)))
+			v12 := (*C.wchar2_t)(intPtr(C.c300_call94(unsafe.Pointer(w628), 16406, C.int(v10), 0)))
 			if C.nox_wcscmp(v12, v6) == 0 {
-				C.c300_call94(w628, 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187828))), C.int(v10))
+				C.c300_call94(unsafe.Pointer(w628), 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187828))), C.int(v10))
 			}
 		}
 	}
-	w632 := u32Ptr(uint32(C.dword_5d4594_1522632))
-	C.c300_call94(w632, 16407, C.int(uintptr(unsafe.Pointer(v6))), C.int((*[13]uint32)((*[9]unsafe.Pointer)(w632)[8])[12]))
-	C.c300_call94(w632, 16403, -1, 0)
+	w632 := (*C.nox_window)(u32Ptr(uint32(C.dword_5d4594_1522632)))
+	C.c300_call94(unsafe.Pointer(w632), 16407, C.int(uintptr(unsafe.Pointer(v6))), C.int((*gui.ScrollListBoxData)(w632.widget_data).Field_12))
+	C.c300_call94(unsafe.Pointer(w632), 16403, -1, 0)
 	C.dword_5d4594_1522632 = 0
 	return 1
 }
@@ -689,74 +709,76 @@ func sub_4CC3C0(a1 C.uint) C.int {
 	if C.dword_5d4594_1522632 == 0 {
 		return 1
 	}
-	w624 := unsafe.Pointer(C.dword_5d4594_1522624)
-	v3 := (*[9]unsafe.Pointer)(w624)[8]
-	if n := (*[23]uint16)(v3)[22]; n > 0 {
+	w624 := C.dword_5d4594_1522624
+	v3 := (*gui.ScrollListBoxData)(w624.widget_data)
+	if n := v3.Field_11_0; n > 0 {
 		for v2 := 0; v2 < int(int16(n)); v2++ {
-			v4 := (*C.wchar2_t)(intPtr(C.c300_call94(w624, 16406, C.int(v2), 0)))
+			v4 := (*C.wchar2_t)(intPtr(C.c300_call94(unsafe.Pointer(w624), 16406, C.int(v2), 0)))
 			if C.nox_wcscmp(v4, v1) == 0 {
-				C.c300_call94(w624, 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187832))), C.int(v2))
+				C.c300_call94(unsafe.Pointer(w624), 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187832))), C.int(v2))
 			}
 		}
 	}
-	w628 := unsafe.Pointer(C.dword_5d4594_1522628)
-	v6 := (*[9]unsafe.Pointer)(w628)[8]
-	if n := (*[23]uint16)(v6)[22]; n > 0 {
+	w628 := C.dword_5d4594_1522628
+	v6 := (*gui.ScrollListBoxData)(w628.widget_data)
+	if n := v6.Field_11_0; n > 0 {
 		for v5 := 0; v5 < int(int16(n)); v5++ {
-			v7 := (*C.wchar2_t)(intPtr(C.c300_call94(w628, 16406, C.int(v5), 0)))
+			v7 := (*C.wchar2_t)(intPtr(C.c300_call94(unsafe.Pointer(w628), 16406, C.int(v5), 0)))
 			if C.nox_wcscmp(v7, v1) == 0 {
-				C.c300_call94(w628, 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187836))), C.int(v5))
+				C.c300_call94(unsafe.Pointer(w628), 16407, C.int(uintptr(memmap.PtrOff(0x587000, 187836))), C.int(v5))
 			}
 		}
 	}
-	w632 := u32Ptr(uint32(C.dword_5d4594_1522632))
-	C.c300_call94(w632, 16407, C.int(uintptr(unsafe.Pointer(v1))), C.int((*[13]uint32)((*[9]unsafe.Pointer)(w632)[8])[12]))
-	C.c300_call94(w632, 16403, -1, 0)
+	w632 := (*C.nox_window)(u32Ptr(uint32(C.dword_5d4594_1522632)))
+	C.c300_call94(unsafe.Pointer(w632), 16407, C.int(uintptr(unsafe.Pointer(v1))), C.int((*gui.ScrollListBoxData)(w632.widget_data).Field_12))
+	C.c300_call94(unsafe.Pointer(w632), 16403, -1, 0)
 	C.dword_5d4594_1522632 = 0
 	return 1
 }
 
 //export sub_4CCD00
 func sub_4CCD00(a1 C.int, a2 C.int) C.int {
-	p := intPtr(a2)
-	for i := AsDrawableP(p).UnionEffect().Field_108; i < gameFrame(); i++ {
-		if (*[111]float32)(p)[109] > 0.0 {
-			(*[111]float32)(p)[109] = (*[111]float32)(p)[110] + (*[111]float32)(p)[109]
-			(*[111]float32)(p)[110] = (*[111]float32)(p)[110] - 1.0
+	dr := AsDrawableP(intPtr(a2))
+	fx := (*drawableFallEffect300)(unsafe.Pointer(&dr.Union))
+	for i := fx.Frame; i < gameFrame(); i++ {
+		if fx.Z > 0.0 {
+			fx.Z = fx.VelZ + fx.Z
+			fx.VelZ = fx.VelZ - 1.0
 		}
-		if (*[111]float32)(p)[109] <= 0.0 {
-			AsDrawableP(p).UnionEffect().Field_109 = 0
-			AsDrawableP(p).UnionEffect().Field_110 = 0
+		if fx.Z <= 0.0 {
+			fx.Z = 0
+			fx.VelZ = 0
 		}
 	}
-	AsDrawableP(p).ZVal = uint16(int64((*[111]float32)(p)[109]))
-	AsDrawableP(p).VelZ = int8(uint8(int64((*[111]float32)(p)[110])))
-	AsDrawableP(p).UnionEffect().Field_108 = gameFrame()
+	dr.ZVal = uint16(int64(fx.Z))
+	dr.VelZ = int8(uint8(int64(fx.VelZ)))
+	fx.Frame = gameFrame()
 	return 1
 }
 
 //export nox_xxx_updDrawFist_4CCDB0
 func nox_xxx_updDrawFist_4CCDB0(a1 C.int, a2 C.int) C.int {
-	p := intPtr(a2)
-	for i := AsDrawableP(p).UnionEffect().Field_108; i < gameFrame(); i++ {
-		v3 := float64((*[112]float32)(p)[109]) + float64((*[112]float32)(p)[110])
-		(*[112]float32)(p)[109] = float32(v3)
+	dr := AsDrawableP(intPtr(a2))
+	fx := (*drawableFallEffect300)(unsafe.Pointer(&dr.Union))
+	for i := fx.Frame; i < gameFrame(); i++ {
+		v3 := float64(fx.Z) + float64(fx.VelZ)
+		fx.Z = float32(v3)
 		if v3 >= 0.0 {
-			(*[112]float32)(p)[110] = float32(float64((*[112]float32)(p)[110]) - 0.5)
+			fx.VelZ = float32(float64(fx.VelZ) - 0.5)
 		} else {
-			v4 := -float64((*[112]float32)(p)[110]) * float64((*[112]float32)(p)[111])
-			AsDrawableP(p).UnionEffect().Field_109 = 0
+			v4 := -float64(fx.VelZ) * float64(fx.Bounce)
+			fx.Z = 0
 			v5 := v4 * 0.1
-			(*[112]float32)(p)[110] = float32(v5)
+			fx.VelZ = float32(v5)
 			if v5 < 2.0 {
-				AsDrawableP(p).UnionEffect().Field_109 = 0
-				AsDrawableP(p).UnionEffect().Field_110 = 0
+				fx.Z = 0
+				fx.VelZ = 0
 			}
 		}
 	}
-	AsDrawableP(p).ZVal = uint16(int64((*[112]float32)(p)[109]))
-	AsDrawableP(p).VelZ = int8(uint8(int64((*[112]float32)(p)[110])))
-	AsDrawableP(p).UnionEffect().Field_108 = gameFrame()
+	dr.ZVal = uint16(int64(fx.Z))
+	dr.VelZ = int8(uint8(int64(fx.VelZ)))
+	fx.Frame = gameFrame()
 	return 1
 }
 

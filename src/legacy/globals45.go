@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the settings of games (rules, flags of games, and their tables), ported to Go.
@@ -58,7 +59,7 @@ func sub_416640() unsafe.Pointer {
 //export sub_4169F0
 func sub_4169F0() *C.char {
 	p := sub_416640()
-	(*[101]uint8)(p)[100] = (*[101]uint8)(p)[100] & 0xEF
+	(*server.Settings)(p).Flags100 &= 0xEF
 	return (*C.char)(p)
 }
 

@@ -16,7 +16,7 @@ import (
 func nox_xxx_mapgen_521C60(theme C.int, rules *C.nox_mapgen_foreach_t) C.int {
 	for obj := sub_504980(); obj != 0; obj = sub_5049C0(obj) {
 		for rule := rules; rule != nil; rule = rule.next {
-			if C.uint32_t((*[3]uint16)(intPtr(obj))[2]) == rule.type_id {
+			if C.uint32_t(AsObjectP(intPtr(obj)).TypeInd) == rule.type_id {
 				nox_xxx_mapgen_521FE0(theme, obj, rule.contains)
 				break
 			}
@@ -126,8 +126,8 @@ func nox_xxx_mapGenMakeEnchantedItem_5221A0(name *C.char, set *C.nox_mapgen_item
 				continue
 			}
 			j := nox_xxx_mapGenRandFunc_526AC0(0, n-1)
-			mods := unsafe.Slice((*[60]byte)(unsafe.Pointer(set.lists[i])), int(n))
-			mod := (*C.char)(unsafe.Pointer(&mods[j][0]))
+			mods := unsafe.Slice((*mapGenModName)(unsafe.Pointer(set.lists[i])), int(n))
+			mod := (*C.char)(unsafe.Pointer(&mods[j].name[0]))
 			if !strings.EqualFold(GoString(mod), "none") {
 				id := nox_xxx_modifGetIdByName_413290(mod)
 				attrs[i] = C.int(uintptr(nox_xxx_modifGetDescById_413330(id)))

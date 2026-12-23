@@ -35,7 +35,7 @@ func nox_xxx_unitBecomePet_4E7B00(a1, a2 C.int) {
 		return
 	}
 	p2 := intPtr(a2)
-	(*[13]uint8)(p2)[12] = uint8(AsObjectP(p2).ObjSubClass) | 0x80
+	AsObjectP(p2).ObjSubClass |= 0x80
 	ind := AsPlayerP(unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)).PlayerInd
 	nox_xxx_netMonitorCreature_4D9250(C.int(ind), a2)
 	nox_xxx_netMarkMinimapObject_417190(int(ind), (*nox_object_t)(p2), 1)

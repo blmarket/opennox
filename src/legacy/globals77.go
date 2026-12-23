@@ -126,11 +126,16 @@ func sub_46E1E0(a1 C.int) C.int {
 	return foundItem(1090117, 1084192, 80, a1)
 }
 
+type voteListItem77 struct {
+	_   [8]byte
+	Val uint32
+}
+
 //export sub_48D560
 func sub_48D560(a1 C.ushort) C.int {
 	// Whether a1 is of the votes (of values at 8) of the list at 1197340.
 	for p := listNext(memmap.PtrOff(0x5D4594, 1197340)); p != nil; p = listNext(p) {
-		if (*[3]uint32)(p)[2] == uint32(a1) {
+		if (*voteListItem77)(p).Val == uint32(a1) {
 			return 1
 		}
 	}

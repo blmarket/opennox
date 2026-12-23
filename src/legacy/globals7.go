@@ -48,7 +48,11 @@ func sub_4C1BC0(a1 C.int) C.int {
 	if C.dword_5d4594_1320964 == 0 {
 		return C.int(C.dword_5d4594_1320964)
 	}
-	b := (*[3]uint8)(intPtr(a1))[2]
+	type pkt4C1BC0 struct {
+		_     [2]byte
+		Flags uint8
+	}
+	b := (*pkt4C1BC0)(intPtr(a1)).Flags
 	C.dword_5d4594_1320944 = C.uint32_t(b & 1)
 	C.dword_5d4594_1320948 = C.uint32_t(b >> 1 & 1)
 	return a1
@@ -101,7 +105,7 @@ func nox_xxx_unitNewAddShadow_4DA9A0(a1 *C.nox_object_t) *C.uint32_t {
 		AsObjectP(p).ObjFlags = object.Flags(f | 0x10000)
 		AsObjectP(p).Field117 = uint32(C.dword_5d4594_1556856)
 		if C.dword_5d4594_1556856 != 0 {
-			(*[119]uint32)(intPtr(C.int(C.dword_5d4594_1556856)))[118] = uint32(uintptr(p))
+			AsObjectP(intPtr(C.int(C.dword_5d4594_1556856))).Field118 = uint32(uintptr(p))
 		}
 		C.dword_5d4594_1556856 = C.uint32_t(uintptr(p))
 	}
@@ -114,12 +118,12 @@ func nox_xxx_action_4DA9F0(a1 *C.nox_object_t) *C.uint32_t {
 	if f := uint32(AsObjectP(p).ObjFlags); f&0x10000 != 0 {
 		AsObjectP(p).ObjFlags = object.Flags(f & 0xFFFEFFFF)
 		if prev := unsafe.Pointer(uintptr(AsObjectP(p).Field118)); prev != nil {
-			(*[118]uint32)(prev)[117] = AsObjectP(p).Field117
+			AsObjectP(prev).Field117 = AsObjectP(p).Field117
 		} else {
 			C.dword_5d4594_1556856 = C.uint32_t(AsObjectP(p).Field117)
 		}
 		if next := unsafe.Pointer(uintptr(AsObjectP(p).Field117)); next != nil {
-			(*[119]uint32)(next)[118] = AsObjectP(p).Field118
+			AsObjectP(next).Field118 = AsObjectP(p).Field118
 		}
 	}
 	return (*C.uint32_t)(p)
@@ -184,6 +188,12 @@ func nox_xxx_sentryUpdateList_510FD0(a1 *C.uint32_t) *C.uint32_t {
 // Script objects: 16 entries (of an object, prev and next) at 0x5D4594+2386628, in the free list
 // at 2386620 or the used list at 2386820. dword_587000_237036 marks them to reset.
 
+type scriptObjNode7 struct {
+	Obj  uint32
+	Prev uint32
+	Next uint32
+}
+
 func scriptObjList(off uintptr) *C.uint32_t {
 	return (*C.uint32_t)(memmap.PtrOff(0x5D4594, off))
 }
@@ -199,7 +209,7 @@ func nox_xxx_script_511C50(a1 C.int) *C.nox_object_t {
 		return nil
 	}
 	for uint8(AsObjectP(*(*unsafe.Pointer)(v)).ObjFlags)&0x20 != 0 || C.int(uint32(AsObjectP(*(*unsafe.Pointer)(v)).ScriptIDVal)) != a1 {
-		v = (*[3]unsafe.Pointer)(v)[2]
+		v = intPtr(C.int((*scriptObjNode7)(v).Next))
 		if v == nil {
 			return nil
 		}
@@ -217,7 +227,7 @@ func sub_511D20() C.int {
 	*memmap.PtrUint32(0x5D4594, 2386620) = 0
 	*memmap.PtrUint32(0x5D4594, 2386624) = 0
 	var res C.int
-	entries := (*[16][3]uint32)(memmap.PtrOff(0x5D4594, 2386628))
+	entries := memmap.PtrT[[16]scriptObjNode7](0x5D4594, 2386628)
 	for i := range entries {
 		res = sub_511CB0(scriptObjList(2386620), C.int(uintptr(unsafe.Pointer(&entries[i]))))
 	}
@@ -236,7 +246,7 @@ func sub_511DE0(a1 *C.nox_object_t) C.int {
 		return C.int(C.dword_587000_237036)
 	}
 	for *(*unsafe.Pointer)(v) != unsafe.Pointer(a1) {
-		v = (*[3]unsafe.Pointer)(v)[2]
+		v = intPtr(C.int((*scriptObjNode7)(v).Next))
 		if v == nil {
 			return C.int(uintptr(unsafe.Pointer(a1)))
 		}
@@ -253,7 +263,7 @@ func sub_511E20() C.int {
 		return res
 	}
 	for v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820))); v != nil; {
-		next := (*[3]unsafe.Pointer)(v)[2]
+		next := intPtr(C.int((*scriptObjNode7)(v).Next))
 		sub_511CE0(scriptObjList(2386820), C.int(uintptr(v)))
 		res = sub_511CB0(scriptObjList(2386620), C.int(uintptr(v)))
 		v = next
@@ -334,7 +344,7 @@ func sub_537700() *C.nox_object_t {
 		C.dword_5d4594_2488608 = 0
 	}
 	AsObjectP(res).Field115 = 0xFFFFFFFF
-	(*[465]uint8)(res)[464] = uint8(AsObjectP(res).Field116) & 0xFE
+	AsObjectP(res).Field116 &^= 1
 	return (*C.nox_object_t)(res)
 }
 

@@ -67,8 +67,12 @@ func sub_4BDB90(a1 *C.nox_audio_voice_t, a2 *C.uint32_t) {
 		Data uint32
 		Size uint32
 	}
+	type voiceSampleField struct {
+		_      [288]byte
+		Sample uint32
+	}
 	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
-	(*[73]uint32)(unsafe.Pointer(a1))[72] = uint32(uintptr(unsafe.Pointer(a2)))
+	(*voiceSampleField)(unsafe.Pointer(a1)).Sample = uint32(uintptr(unsafe.Pointer(a2)))
 	if a2 == nil {
 		return
 	}

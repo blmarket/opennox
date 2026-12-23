@@ -53,6 +53,13 @@ func sub_4521A0(a1 C.int) *C.int {
 	return nil
 }
 
+type ballObj168 struct {
+	_        [520]byte
+	Field130 uint32 // 130, 520
+}
+
+var _ = [1]struct{}{}[520-unsafe.Offsetof(ballObj168{}.Field130)]
+
 //export nox_xxx_checkWinkFlags_4F7DF0
 func nox_xxx_checkWinkFlags_4F7DF0(a1p *nox_object_t) C.int {
 	// Drops the first ball (of its type at 1568872) of the objects owned (at 516, of the next at
@@ -73,7 +80,7 @@ func nox_xxx_checkWinkFlags_4F7DF0(a1p *nox_object_t) C.int {
 	}
 	AsObjectP(v2).ObjFlags = object.Flags(uint32(AsObjectP(v2).ObjFlags) &^ 0x40)
 	nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&AsObjectP(p).PosVec)), (*nox_object_t)(v2), 100.0)
-	(*[131]uint32)(v2)[130] = 0
+	(*ballObj168)(v2).Field130 = 0
 	nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v2))
 	nox_xxx_aud_501960(926, a1p, 0, 0)
 	sub_4E8290(1, 0)

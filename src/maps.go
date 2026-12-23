@@ -448,7 +448,7 @@ func nox_server_mapRWObjectData_504CF0_Write(cf *cryptfile.CryptFile, a2 unsafe.
 }
 
 func sub_4280E0(pt image.Point, a2p unsafe.Pointer) bool {
-	corners := (*[4]image.Point)(a2p)
+	corners := unsafe.Slice((*image.Point)(a2p), 4)
 	top, left, right, bottom := corners[0], corners[1], corners[2], corners[3]
 	if pt.X < left.X || pt.X > right.X || pt.Y < top.Y || pt.Y > bottom.Y {
 		return false
@@ -602,8 +602,8 @@ func nox_xxx_mapSetDataDefault_416500() {
 	// TODO: cannot replace because of struct size mismatch
 	//*getSettings2ByInd(0) = server.Settings2{}
 	//*getSettings2ByInd(1) = server.Settings2{}
-	*(*[58]byte)(unsafe.Pointer(getSettings2ByInd(0))) = [58]byte{}
-	*(*[58]byte)(unsafe.Pointer(getSettings2ByInd(1))) = [58]byte{}
+	clear(unsafe.Slice((*byte)(unsafe.Pointer(getSettings2ByInd(0))), 58))
+	clear(unsafe.Slice((*byte)(unsafe.Pointer(getSettings2ByInd(1))), 58))
 
 	sinfo := getServerSettings()
 	*sinfo = server.Settings{}

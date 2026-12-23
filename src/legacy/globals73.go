@@ -56,7 +56,7 @@ func nox_xxx_updateUndeadKiller_53E190(a1 C.int) {
 	// Deletes the undead killer a1 when its spell (at 700) is done (of the flag 1 at 88), or after
 	// 70 frames (of its time at 136).
 	p := intPtr(a1)
-	if sp := *(*unsafe.Pointer)(AsObjectP(p).CollideData); sp != nil && (*[89]uint8)(sp)[88]&1 != 0 {
+	if sp := *(*unsafe.Pointer)(AsObjectP(p).CollideData); sp != nil && asDurSpell(sp).Flags88&1 != 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 	} else if gameFrame()-AsObjectP(p).Field34 > 70 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))

@@ -12,7 +12,7 @@ import "unsafe"
 //export sub_506C90
 func sub_506C90(a1, a2 C.int, a3 *C.wchar2_t) {
 	// Takes the vote a1 of the player unit a2.
-	if a2 == 0 || (*[9]uint8)(intPtr(a2))[8]&4 == 0 {
+	if a2 == 0 || AsObjectP(intPtr(a2)).ObjClass&4 == 0 {
 		return
 	}
 	switch a1 {

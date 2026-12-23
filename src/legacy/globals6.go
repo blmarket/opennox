@@ -87,9 +87,10 @@ func sub_4A7A60(a1 C.int) C.int {
 func nox_xxx_spriteScanForShield_4B81E0(a1, a2 C.int) {
 	// Sets dword_5d4594_1313788 if the drawable a1 is of a type of the 9 at 0x5D4594+1313748 and
 	// has the value at a2.
-	types := (*[9]uint32)(memmap.PtrOff(0x5D4594, 1313748))
+	types := memmap.PtrT[[9]uint32](0x5D4594, 1313748)
+	d := AsDrawableP(intPtr(a1))
 	for _, typ := range types {
-		if (*[28]uint32)(intPtr(a1))[27] == typ && (*[109]uint32)(intPtr(a1))[108] == *(*uint32)(intPtr(a2)) {
+		if d.TypeIDVal == typ && d.UnionEffect().Field_108 == *(*uint32)(intPtr(a2)) {
 			C.dword_5d4594_1313788 = 1
 		}
 	}
@@ -111,11 +112,17 @@ func sub_4C12C0() C.int { return C.int(C.dword_5d4594_1320964) }
 //export sub_4C5020
 func sub_4C5020(a1 C.int) C.int {
 	// Adds the pair of the ints at a1+1 to the 32 at 0x5D4594+1321540.
+	type pairPkt6 struct {
+		_ byte
+		A [4]byte
+		B [4]byte
+	}
 	res := C.int(C.dword_5d4594_1321800)
 	if res < 32 {
 		res++
-		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321532+8*res))) = binary.LittleEndian.Uint32((*[5]byte)(intPtr(a1))[1:])
-		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321536+8*res))) = binary.LittleEndian.Uint32((*[9]byte)(intPtr(a1))[5:])
+		pkt := (*pairPkt6)(intPtr(a1))
+		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321532+8*res))) = binary.LittleEndian.Uint32(pkt.A[:])
+		*memmap.PtrUint32(0x5D4594, uintptr(uint32(1321536+8*res))) = binary.LittleEndian.Uint32(pkt.B[:])
 		C.dword_5d4594_1321800 = C.uint32_t(res)
 	}
 	return res
@@ -152,7 +159,7 @@ func nox_server_netCodeCache_nextUnused_4ECEF0() C.int {
 	if res == 0 {
 		return 0
 	}
-	netCodeCache.firstFreeObject = (*[3]uint32)(intPtr(C.int(res)))[2]
+	netCodeCache.firstFreeObject = (*netCodeCacheEntry)(intPtr(C.int(res))).prev
 	return C.int(res)
 }
 
@@ -292,11 +299,17 @@ func nox_xxx_tileCheckByte4_5440A0(a1 C.int) C.int {
 
 //export sub_548830
 func sub_548830(a1 C.int) {
-	p := intPtr(a1)
-	if (*[10]uint32)(p)[7] == 0 {
-		(*[10]uint32)(p)[9] = uint32(C.dword_5d4594_2491552)
+	type doorListNode6 struct {
+		_      [28]byte
+		Active uint32
+		_      [4]byte
+		Next   uint32
+	}
+	d := (*doorListNode6)(intPtr(a1))
+	if d.Active == 0 {
+		d.Next = uint32(C.dword_5d4594_2491552)
 		C.dword_5d4594_2491552 = C.uint32_t(a1)
-		(*[10]uint32)(p)[7] = 1
+		d.Active = 1
 	}
 }
 

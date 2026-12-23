@@ -16,26 +16,41 @@ import (
 // of all), and the frees of the drivers, ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
+type audioStream212 struct {
+	_         [272]byte
+	WaveFile  uint32 // 68, 272
+	_         [4]byte
+	CurFile   uint32 // 70, 280
+	BytesLeft uint32 // 71, 284
+}
+
+type audioDriverDef212 struct {
+	_       [12]byte
+	Flags   uint32 // 3, 12
+	_       [8]byte
+	Destroy unsafe.Pointer // 6, 24
+}
+
 //export sub_486DB0
 func sub_486DB0(a1 C.int, a2 *C.char, a3 C.int) C.int {
 	// Reads a3 bytes (at most the count left, at 284, signed) of the current file of the stream
 	// (at 280) into a2, of the count read (of 0 for none, or of no file), taken off the count left.
-	p := intPtr(a1)
-	if (*[72]uint32)(p)[70] == 0 {
+	s := (*audioStream212)(intPtr(a1))
+	if s.CurFile == 0 {
 		return 0
 	}
 	v4 := a3
-	if a3 > C.int((*[72]uint32)(p)[71]) {
-		v4 = C.int((*[72]uint32)(p)[71])
+	if a3 > C.int(s.BytesLeft) {
+		v4 = C.int(s.BytesLeft)
 	}
 	var result C.int
 	if v4 > 0 {
-		result = C.int(nox_binfile_fread_raw_40ADD0(a2, 1, C.size_t(v4), (*C.FILE)((*[71]unsafe.Pointer)(p)[70])))
+		result = C.int(nox_binfile_fread_raw_40ADD0(a2, 1, C.size_t(v4), (*C.FILE)(u32Ptr(s.CurFile))))
 		if result < 0 {
 			result = 0
 		}
 	}
-	(*[72]uint32)(p)[71] = (*[72]uint32)(p)[71] - uint32(result)
+	s.BytesLeft -= uint32(result)
 	return result
 }
 
@@ -43,13 +58,13 @@ func sub_486DB0(a1 C.int, a2 *C.char, a3 C.int) C.int {
 func sub_486E00(a1 C.int) *C.FILE {
 	// Closes the file of waves of the stream (at 272, of none too), and clears it and its current
 	// file (at 280). Of none.
-	p := intPtr(a1)
-	result := (*C.FILE)((*[69]unsafe.Pointer)(p)[68])
-	(*[71]uint32)(p)[70] = 0
+	s := (*audioStream212)(intPtr(a1))
+	result := (*C.FILE)(u32Ptr(s.WaveFile))
+	s.CurFile = 0
 	if result != nil {
 		nox_fs_close(result)
 		result = nil
-		(*[71]uint32)(p)[68] = 0
+		s.WaveFile = 0
 	}
 	return result
 }
@@ -59,9 +74,9 @@ func sub_487030(lpMem *C.nox_audio_driver_t) {
 	// Frees the driver, after the function of its definition (at 24 of its definition at 12) of
 	// it, and the clear of the flag 1 of its definition (read again, at 12).
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr((*[7]unsafe.Pointer)((*[4]unsafe.Pointer)(p)[3])[6], p)
-	def := (*[4]unsafe.Pointer)(p)[3]
-	(*[4]uint32)(def)[3] = (*[4]uint32)(def)[3] & 0xFFFFFFFE
+	ccall.CallVoidPtr((*audioDriverDef212)(lpMem.field_12).Destroy, p)
+	def := (*audioDriverDef212)(lpMem.field_12)
+	def.Flags &^= 1
 	C.free(p)
 }
 
@@ -76,7 +91,7 @@ func sub_487910(a1, a2 C.int) C.int {
 	}
 	for {
 		v4 := sub_4877F0(&cur)
-		if a2 == -1 || C.int((*[4]uint32)(unsafe.Pointer(v2))[3]) == a2 {
+		if a2 == -1 || C.int((*C.nox_audio_voice_t)(unsafe.Pointer(v2)).field_12) == a2 {
 			sub_4BDA60(unsafe.Pointer(v2))
 		}
 		v2 = v4
@@ -100,7 +115,7 @@ func sub_487970(a1, a2 C.int) *C.int {
 			v5 := sub_4877F0(&cur)
 			// (The C code keeps the next voice, of none at the last voice: of the result.)
 			result = 0
-			if a2 == -1 || C.int((*[4]uint32)(unsafe.Pointer(v3))[3]) == a2 {
+			if a2 == -1 || C.int((*C.nox_audio_voice_t)(unsafe.Pointer(v3)).field_12) == a2 {
 				result = uintptr(uint32(sub_4BDA80(C.int(uintptr(unsafe.Pointer(v3))))))
 			}
 			v3 = v5

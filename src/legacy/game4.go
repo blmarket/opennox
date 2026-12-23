@@ -85,7 +85,7 @@ func nox_xxx_playerGetGold_4FA6B0(a1 C.int) C.int {
 //export nox_object_getGold_4FA6D0
 func nox_object_getGold_4FA6D0(a1 *C.nox_object_t) C.int {
 	p := unsafe.Pointer(a1)
-	if p == nil || (*[9]uint8)(p)[8]&4 == 0 {
+	if p == nil || AsObjectP(p).ObjClass&4 == 0 {
 		return 0
 	}
 	return C.int(AsPlayerP(playerOf(p)).GoldVal)
@@ -185,7 +185,7 @@ func sub_5049C0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((*[112]uint32)(intPtr(a1))[111])
+	return C.int(*(*uint32)(unsafe.Pointer(&AsObjectP(intPtr(a1)).ObjNext)))
 }
 
 //export sub_5049E0
@@ -193,5 +193,9 @@ func sub_5049E0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((*[2]uint32)(intPtr(a1))[1])
+	type nextLink4Game4 struct {
+		_    [4]byte
+		Next uint32
+	}
+	return C.int((*nextLink4Game4)(intPtr(a1)).Next)
 }

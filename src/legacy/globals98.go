@@ -30,6 +30,11 @@ func nox_xxx_objectSetOff_4E7600(obj *nox_object_t) C.int {
 	return C.int(res)
 }
 
+type fleeArgs98 struct {
+	From   unsafe.Pointer
+	Frames uint32
+}
+
 //export nox_server_scriptFleeFrom_515F70
 func nox_server_scriptFleeFrom_515F70(a1 *nox_object_t, a2 unsafe.Pointer) {
 	// Pushes the flee (24) of the monster from the object (at 0 of a2) for its frames (at 4), of the
@@ -38,16 +43,16 @@ func nox_server_scriptFleeFrom_515F70(a1 *nox_object_t, a2 unsafe.Pointer) {
 	if p == nil || uint8(AsObjectP(p).ObjClass)&2 == 0 || uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 || nox_xxx_checkMobAction_50A0D0(a1, 24) != 0 {
 		return
 	}
+	args := (*fleeArgs98)(a2)
 	if v := pushAction(p, 32, "nox_server_scriptFleeFrom_515F70"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(24)
 	}
 	if v := pushAction(p, 41, "nox_server_scriptFleeFrom_515F70"); v != nil {
-		(*server.AIStackItem)(v).Args[0] = uintptr(gameFrame() + (*[2]uint32)(a2)[1])
+		(*server.AIStackItem)(v).Args[0] = uintptr(gameFrame() + args.Frames)
 	}
 	if v := pushAction(p, 24, "nox_server_scriptFleeFrom_515F70"); v != nil {
-		from := *(*unsafe.Pointer)(a2)
-		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(from).PosVec.X))
-		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(from).PosVec.Y))
+		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(args.From).PosVec.X))
+		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(args.From).PosVec.Y))
 		(*server.AIStackItem)(v).Args[2] = uintptr(0)
 	}
 }

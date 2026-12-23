@@ -10,7 +10,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_spellDrainMana_52E210
@@ -23,9 +22,9 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	if caster == 0 && !trap || nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(unit), 8) != 0 {
 		return 1
 	}
-	start := unsafe.Pointer(&(*server.DurSpell)(p).Pos)
+	start := &asDurSpell(p).Pos
 	if trap {
-		center := start
+		center := unsafe.Pointer(start)
 		if caster != 0 {
 			center = unsafe.Pointer(&AsObjectP(unit).PosVec)
 		}
@@ -37,14 +36,14 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	if uint8(AsObjectP(unit).ObjClass)&4 != 0 && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= uint16(nox_xxx_playerGetMaxMana_4EECB0(caster)) {
 		return 1
 	}
-	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70(caster, (*C.float2)(start)) != 0 {
+	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70(caster, (*C.float2)(unsafe.Pointer(start))) != 0 {
 		return 1
 	}
-	if sub_4E6BD0(caster) != 0 || math.Abs(float64(*(*float32)(start)-AsObjectP(unit).PosVec.X)) >= 5 || math.Abs(float64((*[2]float32)(start)[1]-AsObjectP(unit).PosVec.Y)) >= 5 {
+	if sub_4E6BD0(caster) != 0 || math.Abs(float64(start.X-AsObjectP(unit).PosVec.X)) >= 5 || math.Abs(float64(start.Y-AsObjectP(unit).PosVec.Y)) >= 5 {
 		return 1
 	}
 	target := sub_52E610((*C.int)(unsafe.Pointer(&AsObjectP(unit).PosVec)), caster)
-	(*[13]uint32)(p)[12] = uint32(target)
+	asDurSpell(p).Target48 = AsObjectP(intPtr(target))
 	previous := unsafe.Pointer(uintptr(asDurSpell(p).Field36))
 	if target == 0 {
 		if previous != nil {
@@ -53,9 +52,9 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 		return 1
 	}
 	rate := GetServer().S().Balance.FloatInd("ManaDrainCoeff", int(asDurSpell(p).Level)-1)
-	total := float32(rate + float64((*[19]float32)(p)[18]))
+	total := float32(rate + float64(math.Float32frombits(uint32(asDurSpell(p).Field72))))
 	amount := nox_float2int(C.float(total))
-	(*[19]float32)(p)[18] = total - float32(amount)
+	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	if intPtr(target) != previous {
 		if previous != nil {
 			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(previous))
@@ -74,7 +73,7 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 func sub_52E450(caster, target, amount C.int) C.int {
 	src, dst := intPtr(caster), intPtr(target)
 	player := uint8(AsObjectP(src).ObjClass)&4 != 0
-	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= (*[5]uint16)(AsObjectP(src).UpdateData)[4] {
+	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= asPlayerUpdate(AsObjectP(src).UpdateData).ManaMax {
 		return 0
 	}
 	quest := bool(nox_common_gameFlags_check_40A5C0(4096))
@@ -98,7 +97,7 @@ func sub_52E450(caster, target, amount C.int) C.int {
 			amount = 1
 		}
 	case class&4 != 0:
-		amount = min(amount, C.int((*[3]uint16)(data)[2]))
+		amount = min(amount, C.int(asPlayerUpdate(data).ManaCur))
 		nox_xxx_playerManaSub_4EEBF0(target, amount)
 	}
 	if amount <= 0 {

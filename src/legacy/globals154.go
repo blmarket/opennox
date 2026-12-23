@@ -83,8 +83,8 @@ func sub_4D7A80() C.int {
 	// the players) after 30 seconds. Its result is the count of the players.
 	for k := 0; k < 32; k++ {
 		at := memmap.PtrUint32(0x5D4594, 1556172+4*uintptr(k))
-		pl := unsafe.Pointer(nox_common_playerInfoFromNum_417090(k))
-		if pl != nil && (*[524]uint32)(pl)[523] != 0 && AsPlayerP(pl).PlayerUnit != nil && AsPlayerP(pl).Field4792 == 1 {
+		pl := nox_common_playerInfoFromNum_417090(k)
+		if pl != nil && pl.active != 0 && asPlayerS(pl).PlayerUnit != nil && asPlayerS(pl).Field4792 == 1 {
 			*at = 0
 		} else if *at != 0 && gameFrame()-*at > 30*gameFPS() {
 			for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {

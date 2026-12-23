@@ -15,6 +15,11 @@ import (
 // the sprites they spawn), ported to Go. They keep their C names and signatures, for the C code
 // that calls them.
 
+type drawableDrawFn211 struct {
+	_      [300]byte
+	DrawFn uint32
+}
+
 // cachedSpriteType caches at off of 0x5D4594 the type of sprites of the name, when none is cached
 // (of 0).
 func cachedSpriteType(off uintptr, name string) {
@@ -68,7 +73,7 @@ func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 C.int, a2 *C.uint32_t) C.int {
 		v4 := int32(AsDrawableP(p).Field_9) + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 29)) + v8/5
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522996)), int(v3), int(v4)); dr != nil {
 			q := unsafe.Pointer(dr)
-			(*[76]uint32)(q)[75] = uint32(uintptr(unsafe.Pointer(C.nox_thing_pixie_dust_draw)))
+			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(unsafe.Pointer(C.nox_thing_pixie_dust_draw)))
 			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 255, 200, 75)
 			AsDrawableP(q).UnionEffect().Field_108 = uint32(v3 << 12)
 			AsDrawableP(q).UnionEffect().Field_109 = uint32(v4 << 12)
@@ -126,7 +131,7 @@ func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
 		v9 := int32(nox_common_randomIntMinMax_415FF0(-8, 8, internCStr(file), 68))
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523004)), int(v8), int(int32(AsDrawableP(p).Field_9)+v6/4+v9)); dr != nil {
 			q := unsafe.Pointer(dr)
-			(*[76]uint32)(q)[75] = uint32(uintptr(unsafe.Pointer(C.nox_thing_magic_sparkle_draw)))
+			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(unsafe.Pointer(C.nox_thing_magic_sparkle_draw)))
 			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 128, 128, 255)
 			AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X) << 12
 			AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y) << 12

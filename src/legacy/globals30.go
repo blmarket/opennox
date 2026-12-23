@@ -31,7 +31,7 @@ func nox_xxx_netChangeTeamID_419090(a1, a2 C.int) {
 
 // unitPlayerOf is the index of the player of the unit, if a player unit.
 func unitPlayerOf(a1 C.int) (C.int, bool) {
-	if (*[9]uint8)(intPtr(a1))[8]&4 == 0 {
+	if AsObjectP(intPtr(a1)).ObjClass&4 == 0 {
 		return 0, false
 	}
 	return unitPlayer(intPtr(a1)), true

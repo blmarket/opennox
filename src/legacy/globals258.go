@@ -50,8 +50,9 @@ func setClassAndThingMaterials(cl, ths unsafe.Pointer) unsafe.Pointer {
 		nox_draw_setMaterial_4340A0(i+1, int(c.Base[i][0]), int(c.Base[i][1]), int(c.Base[i][2]))
 	}
 	var last unsafe.Pointer
-	for k := 0; k < 4; k++ {
-		last = (*[4]unsafe.Pointer)(ths)[k]
+	things := unsafe.Slice((*unsafe.Pointer)(ths), 4)
+	for k, p := range things {
+		last = p
 		if last != nil {
 			m := (*thingMat258)(last)
 			nox_draw_setMaterial_4340A0(int(c.ModMat[k]), int(m.RGB[0]), int(m.RGB[1]), int(m.RGB[2]))
@@ -128,9 +129,9 @@ func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 		}
 	}
 	type identDrawData struct {
-		_   [24]byte
-		Img *nox_video_bag_image_t
-		_   [32]byte
+		_    [24]byte
+		Img  *nox_video_bag_image_t
+		_    [32]byte
 		OffX int32
 		OffY int32
 	}
@@ -144,9 +145,9 @@ func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 	// Draw of the character preview and of its clothes in the color selection window a1.
 	type colorGridWidget struct {
-		_    [32]byte
-		Row  uint16
-		Col  uint16
+		_   [32]byte
+		Row uint16
+		Col uint16
 	}
 	type toggleFlagWidget struct {
 		_     [4]byte

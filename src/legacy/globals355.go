@@ -151,11 +151,11 @@ func nox_xxx_mapGenMakeRoomStruct_521940(w, h C.int) *C.nox_mapgen_room_t {
 
 //export nox_xxx_mapGenPrepareRoom_521990
 func nox_xxx_mapGenPrepareRoom_521990(theme C.int) *C.nox_mapgen_room_t {
-	p := intPtr(theme)
-	size, spread := C.int((*[15]uint32)(p)[8]), C.int((*[15]uint32)(p)[9])
+	ts := (*themeSettings)(intPtr(theme))
+	size, spread := C.int(ts.MidRoomSize), C.int(ts.RoomVariance)
 	w := max(5, nox_xxx_mapGenRandFunc2_526B00(size, spread))
 	h := max(5, size-spread, nox_xxx_mapGenRandFunc2_526B00(w, C.int(float64(w)*0.30000001)))
-	if (*[15]uint32)(p)[14] != 0 {
+	if ts.UseDoors != 0 {
 		nox_xxx_mapGenRandFunc_526AC0(0, 2)
 	}
 	return nox_xxx_mapGenMakeRoomStruct_521940(w, h)
@@ -242,11 +242,10 @@ func mapGenSampleRoom(r *C.nox_mapgen_room_t, scale C.float, out *C.float2) C.in
 	rect := r.rect
 	cx, cy := (rect.field_0+rect.field_8)*0.5, (rect.field_4+rect.field_C)*0.5
 	dx, dy := (rect.field_8-rect.field_0)*0.5, (rect.field_C-rect.field_4)*0.5
-	pt := (*[2]C.float)(unsafe.Pointer(out))
 	for range 10 {
-		pt[0] = C.float(sub_526BC0(-dx, dx)*C.double(scale) + C.double(cx))
-		pt[1] = C.float(sub_526BC0(-dy, dy)*C.double(scale) + C.double(cy))
-		if sub_5227B0(r, &pt[0]) == 0 {
+		out.field_0 = C.float(sub_526BC0(-dx, dx)*C.double(scale) + C.double(cx))
+		out.field_4 = C.float(sub_526BC0(-dy, dy)*C.double(scale) + C.double(cy))
+		if sub_5227B0(r, &out.field_0) == 0 {
 			return 1
 		}
 	}
@@ -255,9 +254,9 @@ func mapGenSampleRoom(r *C.nox_mapgen_room_t, scale C.float, out *C.float2) C.in
 
 //export sub_5227B0
 func sub_5227B0(r *C.nox_mapgen_room_t, p *C.float) C.int {
-	pt := (*[2]C.float)(unsafe.Pointer(p))
+	pt := (*C.float2)(unsafe.Pointer(p))
 	for obj := r.objs; obj != nil; obj = obj.next {
-		if pt[0] < obj.min.field_0 || pt[0] > obj.max.field_0 || pt[1] < obj.min.field_4 || pt[1] > obj.max.field_4 {
+		if pt.field_0 < obj.min.field_0 || pt.field_0 > obj.max.field_0 || pt.field_4 < obj.min.field_4 || pt.field_4 > obj.max.field_4 {
 			continue
 		}
 		return 1

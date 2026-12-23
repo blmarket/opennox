@@ -45,8 +45,10 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *C.uint32_t {
 		return (*C.uint32_t)(a1p)
 	}
 	a2 := uint32(uintptr(a2p))
-	if (*[12]uint32)(a1p)[11] == a2 {
-		(*[12]uint32)(a1p)[11] = *(*uint32)(a2p)
+	tm := asTeamP(a1p)
+	objTeam := (*server.ObjectTeam)(a2p)
+	if tm.Field44 == a2 {
+		tm.Field44 = objTeam.Field0
 	} else {
 		result := (*C.uint32_t)(intPtr(nox_xxx_teamCheckSmth_418C60(C.int(uintptr(a1p)))))
 		if result == nil {
@@ -58,10 +60,10 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *C.uint32_t {
 				return nil
 			}
 		}
-		*result = C.uint32_t(*(*uint32)(a2p))
+		*result = C.uint32_t(objTeam.Field0)
 	}
-	*(*uint32)(a2p) = 0
-	(*[5]uint8)(a2p)[4] = 0
+	objTeam.Field0 = 0
+	objTeam.ID = 0
 	v3 := nox_xxx_getFirstPlayerUnit_4DA7C0()
 	if v3 == nil {
 		return nil
@@ -95,15 +97,11 @@ func nox_xxx_Fn_4FCAC0(a1, a2 C.int) C.int {
 	nox_alloc_class_free_all((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668))
 	C.dword_5d4594_1569672 = 0
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		v3 := AsObjectP(unsafe.Pointer(u)).UpdateData
-		(*[189]uint8)(v3)[188] = 0
-		(*[55]uint32)(v3)[54] = 0
-		(*[55]uint32)(v3)[48] = 0
-		(*[55]uint32)(v3)[49] = 0
-		(*[55]uint32)(v3)[50] = 0
-		(*[55]uint32)(v3)[51] = 0
-		(*[55]uint32)(v3)[52] = 0
-		(*[213]uint8)(v3)[212] = 0
+		pud := asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData)
+		pud.Field47_0 = 0
+		pud.SpellCastStart = 0
+		pud.TrapSpells = [5]uint32{}
+		pud.TrapSpellsCnt &^= 0xFF
 	}
 	if a2 != 0 && nox_setImaginaryCaster() == 0 {
 		return 0
@@ -133,8 +131,9 @@ func nox_server_scriptMoveTo_5123C0(a1, a2 C.int) *C.int {
 		}
 		if asWaypoint(wp).PointsCnt != 0 {
 			if v := pushAction(p, 10, "nox_server_scriptMoveTo_5123C0"); v != nil {
-				(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
-				(*[13]uint8)(v)[12] = uint8(asMonsterUpdate(v3).Field333)
+				act := (*server.AIStackItem)(v)
+				act.Args[0] = uintptr(uint32(a2))
+				act.Args[2] = (act.Args[2] &^ 0xFF) | uintptr(uint8(asMonsterUpdate(v3).Field333))
 			}
 		}
 		res := pushAction(p, 8, "nox_server_scriptMoveTo_5123C0")
@@ -150,7 +149,7 @@ func nox_server_scriptMoveTo_5123C0(a1, a2 C.int) *C.int {
 	}
 	for i := nox_server_getFirstObject_4DA790(); i != nil; i = nox_server_getNextObject_4DA7A0(i) {
 		ip := unsafe.Pointer(i)
-		if uint32(AsObjectP(ip).TypeInd) == uint32(C.dword_5d4594_2386836) && (*[9]uint32)(AsObjectP(ip).UpdateData)[8] == AsObjectP(p).Extent {
+		if uint32(AsObjectP(ip).TypeInd) == uint32(C.dword_5d4594_2386836) && AsObjectP(ip).UpdateDataMover().Field_8 == AsObjectP(p).Extent {
 			nox_xxx_moverGoTo_5124C0((*C.uint32_t)(ip), (*C.uint32_t)(wp))
 		}
 	}

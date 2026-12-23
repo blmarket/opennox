@@ -17,6 +17,7 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions with globals, or that call ported functions with globals (windows, secret walls,
@@ -57,7 +58,7 @@ func sub_410550(a1 C.short) C.int {
 	// The wall of the secret wall with the id (at 10 of the wall) a1.
 	for v := C.int(uintptr(nox_xxx_wallSecretGetFirstWall_410780())); v != 0; v = nox_xxx_wallSecretNext_410790((*C.int)(intPtr(v))) {
 		w := (*C.nox_wall_secret_t)(intPtr(v))
-		if C.int((*[6]uint16)(intPtr(C.int(w.wall)))[5]) == C.int(a1) {
+		if C.int((*server.Wall)(intPtr(C.int(w.wall))).Field10) == C.int(a1) {
 			return C.int(w.wall)
 		}
 	}
@@ -194,14 +195,14 @@ func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 	var prev unsafe.Pointer
 	for intPtr(res) != p {
 		prev = intPtr(res)
-		res = C.int((*[118]uint32)(prev)[117])
+		res = C.int(AsObjectP(prev).Field117)
 		if res == 0 {
 			return 0
 		}
 	}
 	if prev != nil {
 		res = C.int(AsObjectP(p).Field117)
-		(*[118]uint32)(prev)[117] = uint32(res)
+		AsObjectP(prev).Field117 = uint32(res)
 	} else {
 		C.dword_5d4594_2386576 = C.uint32_t(AsObjectP(p).Field117)
 	}
@@ -232,27 +233,28 @@ func sub_521290(a1 *C.int2) *C.nox_mapgen_room_t {
 func sub_5375A0(a1 C.int) {
 	// Removes the object (of the flag 1 at 464) from the list (by 460).
 	p := intPtr(a1)
-	if (*[465]uint8)(p)[464]&1 == 0 || C.dword_5d4594_2488604 == 0 {
+	obj := AsObjectP(p)
+	if obj.Field116&1 == 0 || C.dword_5d4594_2488604 == 0 {
 		return
 	}
 	var prev unsafe.Pointer
 	for v := intPtr(C.int(C.dword_5d4594_2488604)); v != p; {
 		prev = v
-		v = (*[116]unsafe.Pointer)(v)[115]
+		v = intPtr(C.int(AsObjectP(v).Field115))
 		if v == nil {
 			return
 		}
 	}
 	if prev != nil {
-		(*[116]uint32)(prev)[115] = (*[116]uint32)(p)[115]
+		AsObjectP(prev).Field115 = obj.Field115
 	} else {
-		C.dword_5d4594_2488604 = C.uint32_t((*[116]uint32)(p)[115])
+		C.dword_5d4594_2488604 = C.uint32_t(obj.Field115)
 	}
 	if uint32(a1) == uint32(C.dword_5d4594_2488608) {
 		C.dword_5d4594_2488608 = C.uint32_t(uintptr(prev))
 	}
-	(*[116]uint32)(p)[115] = 0xFFFFFFFF
-	(*[465]uint8)(p)[464] = (*[465]uint8)(p)[464] & 0xFE
+	obj.Field115 = 0xFFFFFFFF
+	obj.Field116 &^= 1
 }
 
 //export sub_548860
@@ -260,11 +262,12 @@ func sub_548860(a1 C.int, a2 C.short) {
 	// Turns the monster by a2, modulo 256. (The C code also adds 256 while the direction is below
 	// 0, but it is unsigned.)
 	ud := AsObjectP(intPtr(a1)).UpdateData
-	v := (*[21]uint16)(ud)[20] + uint16(a2)
+	d := (*server.DoorUpdateData)(ud)
+	v := d.Direction + uint16(a2)
 	for v >= 256 {
 		v -= 256
 	}
-	(*[21]uint16)(ud)[20] = v
+	d.Direction = v
 	sub_548830(C.int(uintptr(ud)))
 }
 

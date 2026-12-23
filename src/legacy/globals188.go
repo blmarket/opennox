@@ -50,11 +50,18 @@ func sub_4BD2D0(lpMem unsafe.Pointer) {
 	C.free(lpMem)
 }
 
+type audioVoiceVtable188 struct {
+	_    [8]byte
+	Free unsafe.Pointer // 2, 8
+}
+
+var _ = [1]struct{}{}[8-unsafe.Offsetof(audioVoiceVtable188{}.Free)]
+
 //export sub_4BD7A0
 func sub_4BD7A0(lpMem *C.nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr((*[3]unsafe.Pointer)((*[44]unsafe.Pointer)(p)[43])[2], p)
+	ccall.CallVoidPtr((*audioVoiceVtable188)(lpMem.field_172).Free, p)
 	C.free(p)
 }
 
@@ -63,24 +70,20 @@ func sub_4BD840(a3 *C.nox_audio_voice_t) {
 	// Mixes the timers of the voice (at 176, reset): of its timers at 16 (their flags of the
 	// updates cleared), at 112 (of none, cleared too) and at 116 (of none), and of the timers of
 	// its channel (at 132): at 88, and at 184 (of none).
-	p := unsafe.Pointer(a3)
-	v1 := unsafe.Pointer(uintptr(AsDrawableP(p).Field_33))
+	v1 := a3.field_132
 	v2 := unsafe.Pointer(&a3.field_176[0])
 	sub_4864A0(v2)
 	sub_486570(v2, unsafe.Pointer(&a3.field_16[0]))
 	sub_486620(unsafe.Pointer(&a3.field_16[0]))
-	if uint32(AsDrawableP(p).ObjClass) != 0 {
-		sub_486570(v2, (*[30]unsafe.Pointer)(p)[28])
-		sub_486620((*[30]unsafe.Pointer)(p)[28])
+	if a3.field_112 != nil {
+		sub_486570(v2, a3.field_112)
+		sub_486620(a3.field_112)
 	}
-	if v3 := (*[30]unsafe.Pointer)(p)[29]; v3 != nil {
+	if v3 := a3.field_116; v3 != nil {
 		sub_486570(v2, v3)
 	}
-	sub_486570(v2, unsafe.Pointer(&(*struct {
-		_      [88]byte
-		Timers [96]byte
-	})(v1).Timers[0]))
-	if (*[47]uint32)(v1)[46] != 0 {
-		sub_486570(v2, (*[47]unsafe.Pointer)(v1)[46])
+	sub_486570(v2, unsafe.Pointer(&v1.field_88[0]))
+	if v1.field_184 != nil {
+		sub_486570(v2, v1.field_184)
 	}
 }

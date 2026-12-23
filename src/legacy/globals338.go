@@ -89,12 +89,13 @@ func sub_542BF0(a1, a2, a3 C.int) *C.char {
 	var res unsafe.Pointer
 	for wp := nox_xxx_waypointGetList_579860(); wp != nil; wp = (*nox_waypoint_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_waypointNext_579870(C.int(uintptr(unsafe.Pointer(wp)))))))) {
 		p := unsafe.Pointer(wp)
-		if int32((*[121]uint32)(p)[120]) < 0 {
+		w := asWaypoint(p)
+		if int32(w.Flags) < 0 {
 			namePtr := &wp.name[0]
 			if C.strlen(namePtr) > 0 {
 				C.strcpy(namePtr, sub_543620(C.int(uintptr(unsafe.Pointer(namePtr))), a1))
 			}
-			(*[121]uint32)(p)[120] = (*[121]uint32)(p)[120] & 0x7FFFFFFF
+			w.Flags &^= 0x80000000
 		}
 		res = p
 	}
@@ -144,9 +145,9 @@ func sub_543680(a1 *C.float) C.int {
 
 //export sub_5437E0
 func sub_5437E0(a1 *C.int, a2, a3 C.int) C.int {
-	pa1 := unsafe.Pointer(a1)
-	v3 := float64(int32(*(*uint32)(pa1))) + 11.5
-	v6 := float64(int32((*[2]uint32)(pa1)[1])) + 11.5
+	pt := (*C.int2)(unsafe.Pointer(a1))
+	v3 := float64(int32(pt.field_0)) + 11.5
+	v6 := float64(int32(pt.field_4)) + 11.5
 	v5 := int32(int64(v3 * 0.021739131))
 	v7 := int32(int64(v6 * 0.021739131))
 	v8 := int32(int64(v3)) % 46
@@ -160,21 +161,21 @@ func sub_5437E0(a1 *C.int, a2, a3 C.int) C.int {
 	} else if v8 <= v9 {
 		if int32(a3)-v8 <= v9 {
 			row := uintptr(C.g338_get_2650668_row(C.int(v5)))
-			v11 = C.int(unsafe.Slice((*[11]uint32)(unsafe.Pointer(row)), v7+1)[v7][6])
+			v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7].field_6
 			sub_51DD50(C.int(v5), C.int(v7), 2, v11)
 		} else {
 			v13 := v5 - 1
 			row := uintptr(C.g338_get_2650668_row(C.int(v13)))
-			v11 = C.int(unsafe.Slice((*[11]uint32)(unsafe.Pointer(row)), v7+1)[v7][1])
+			v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7].field_1
 			sub_51DD50(C.int(v13), C.int(v7), 1, v11)
 		}
 	} else if int32(a3)-v8 <= v9 {
 		row := uintptr(C.g338_get_2650668_row(C.int(v5)))
-		v11 = C.int(unsafe.Slice((*[11]uint32)(unsafe.Pointer(row)), v7+1)[v7][1])
+		v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7].field_1
 		sub_51DD50(C.int(v5), C.int(v7), 1, v11)
 	} else {
 		row := uintptr(C.g338_get_2650668_row(C.int(v5)))
-		v11 = C.int(unsafe.Slice((*[11]uint32)(unsafe.Pointer(row)), v7+1)[v7-1][6])
+		v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7-1].field_6
 		sub_51DD50(C.int(v5), C.int(v7-1), 2, v11)
 	}
 
@@ -242,10 +243,9 @@ func nox_xxx_mobActionFlee_544760(a1 C.int) C.char {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
 	top := int(ud.AIStackInd)
-	v3 := unsafe.Pointer(&ud.AIStack[top])
 	if v4 := uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)); v4 != 0 {
-		(*[3]uint32)(v3)[1] = math.Float32bits(AsObjectP(unsafe.Pointer(v4)).PosVec.X)
-		(*[3]uint32)(v3)[2] = math.Float32bits(AsObjectP(unsafe.Pointer(v4)).PosVec.Y)
+		ud.AIStack[top].Args[0] = uintptr(math.Float32bits(AsObjectP(unsafe.Pointer(v4)).PosVec.X))
+		ud.AIStack[top].Args[1] = uintptr(math.Float32bits(AsObjectP(unsafe.Pointer(v4)).PosVec.Y))
 		v5 := uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy))
 		v6 := float64(AsObjectP(unsafe.Pointer(v5)).PosVec.X) - float64(AsObjectP(p1).PosVec.X)
 		v7 := float64(AsObjectP(unsafe.Pointer(v5)).PosVec.Y) - float64(AsObjectP(p1).PosVec.Y)
@@ -281,9 +281,9 @@ func nox_xxx_mobActionFlee_544760(a1 C.int) C.char {
 		if v11 > 1 {
 			doMove = true
 		} else {
-			(*[3]uint32)(v3)[1] = math.Float32bits(AsObjectP(p1).PosVec.X)
+			ud.AIStack[top].Args[0] = uintptr(math.Float32bits(AsObjectP(p1).PosVec.X))
 			v2 := math.Float32bits(AsObjectP(p1).PosVec.Y)
-			(*[3]uint32)(v3)[2] = v2
+			ud.AIStack[top].Args[1] = uintptr(v2)
 			return C.char(v2)
 		}
 	}
@@ -339,8 +339,8 @@ func nox_xxx_createReleasedSoul_544E60(a1 C.int) {
 	if v3 := nox_xxx_newObjectWithTypeInd_4E3450(v1); v3 != nil {
 		p3 := unsafe.Pointer(v3)
 		nox_xxx_createAt_4DAA50(v3, nil, C.float(AsObjectP(p1).PosVec.X), C.float(AsObjectP(p1).PosVec.Y))
-		v4 := uint16(AsObjectP(p1).Direction1)
-		(*[64]uint16)(p3)[63] = v4
-		(*[64]uint16)(p3)[62] = v4
+		v4 := AsObjectP(p1).Direction1
+		AsObjectP(p3).Direction2 = v4
+		AsObjectP(p3).Direction1 = v4
 	}
 }

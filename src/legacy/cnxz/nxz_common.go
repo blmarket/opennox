@@ -7,9 +7,9 @@ const (
 	nxzWindow  = 0x10000
 )
 
-// at8 indexes the input and output buffers.
+// at8 indexes the input and output buffers, including up to 4 trailing hash bytes past chunk end.
 func at8(p unsafe.Pointer, i int32) *byte {
-	return &(*[1 << 28]byte)(p)[i]
+	return (*byte)(unsafe.Add(p, i)) //pointeraudit:ignore Original codec hashes up to 4 trailing bytes past chunk end in native buffer.
 }
 
 // shl and shr are shifts by n as x86 does them, with the count taken modulo 32. The C code shifts by

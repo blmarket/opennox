@@ -40,7 +40,7 @@ func sub_417DE0() C.char {
 	// The count of the teams of a value at 60.
 	var n C.char
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		if (*[16]uint32)(unsafe.Pointer(t))[15] != 0 {
+		if asTeamP(unsafe.Pointer(t)).Ind60() != 0 {
 			n++
 		}
 	}

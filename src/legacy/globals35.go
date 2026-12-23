@@ -15,7 +15,7 @@ import "unsafe"
 //export nox_xxx_netSendInterestingId_4D7BE0
 func nox_xxx_netSendInterestingId_4D7BE0(a1 C.int) C.int {
 	p := intPtr(a1)
-	b := pkt([]byte{0xD2}, unitCode(p), (*[3]uint16)(p)[2], uint8(2), uint8(2))
+	b := pkt([]byte{0xD2}, unitCode(p), AsObjectP(p).TypeInd, uint8(2), uint8(2))
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		netSend(unitPlayer(unsafe.Pointer(u)), b, 1, false)
 	}
@@ -30,14 +30,14 @@ func sub_4D7E50(a1 *nox_object_t) C.int {
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return res
 	}
-	ud := AsObjectP(p).UpdateData
-	(*[66]uint32)(ud)[62] = 0
-	(*[66]uint32)(ud)[63] = 0
-	(*[66]uint32)(ud)[64] = gameFrame()
-	if (*[66]uint32)(ud)[65] != 0 {
+	ud := asPlayerUpdate(AsObjectP(p).UpdateData)
+	ud.Field62 = 0
+	ud.Field63 = 0
+	ud.Field64 = gameFrame()
+	if ud.IsCamping != 0 {
 		res = nox_xxx_netSendInterestingId_4D7BE0(res)
 	}
-	(*[66]uint32)(ud)[65] = 0
+	ud.IsCamping = 0
 	return res
 }
 

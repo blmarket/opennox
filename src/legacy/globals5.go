@@ -66,7 +66,7 @@ func sub_4780A0(a1 C.int) *C.char {
 		IDs  [32]int32
 		_    [4]byte
 	}
-	grid := (*[6][10]entry4780A0)(memmap.PtrOff(0x5D4594, 1098636))
+	grid := memmap.PtrT[[6][10]entry4780A0](0x5D4594, 1098636)
 	for v1 := 0; v1 < 10; v1++ {
 		for v3 := 0; v3 < 6; v3++ {
 			e := &grid[v3][v1]
@@ -123,13 +123,15 @@ func sub_4870E0(a1 *C.int) *C.int {
 	return res
 }
 
+type audioDriver5 struct {
+	Drivers  C.nox_list_item_t
+	Channels C.nox_list_item_t
+	LockCnt  uint32
+}
+
 //export sub_4875B0
 func sub_4875B0(a1 *C.int) *C.int {
-	type audioDriverList struct {
-		Drivers  C.nox_list_item_t
-		Channels C.nox_list_item_t
-	}
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriverList)(C.dword_587000_155144).Channels)))
+	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriver5)(C.dword_587000_155144).Channels)))
 	*a1 = C.int(uintptr(unsafe.Pointer(res)))
 	return res
 }
@@ -137,12 +139,13 @@ func sub_4875B0(a1 *C.int) *C.int {
 //export sub_4876A0
 func sub_4876A0(a1 **C.uint32_t) unsafe.Pointer {
 	d := C.dword_587000_155144
-	(*[7]uint32)(d)[6] = (*[7]uint32)(d)[6] + 1
+	drv := (*audioDriver5)(d)
+	drv.LockCnt++
 	nox_common_list_remove_425920(unsafe.Pointer(a1))
-	res := (*[7]uint32)(d)[6] - 1
-	(*[7]uint32)(d)[6] = res
+	res := drv.LockCnt - 1
+	drv.LockCnt = res
 	if int32(res) < 0 {
-		(*[7]uint32)(d)[6] = 0
+		drv.LockCnt = 0
 		return d
 	}
 	return intPtr(C.int(res))
@@ -212,16 +215,21 @@ func nox_xxx_wndDraw_49F7F0() {
 //export sub_4A0020
 func sub_4A0020() *C.char { return (*C.char)(unsafe.Pointer(&C.nox_gui_wol_servers_list)) }
 
+type wolServer5 struct {
+	_    [12]byte
+	Name [1]byte
+	_    [23]byte
+	ID   uint32
+	_    [69]byte
+	Port [2]byte
+}
+
 //export sub_4A0410
 func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 	// Whether no server has the name a1 and the port a2.
 	for s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
-		p := unsafe.Pointer(s)
-		name := &(*struct {
-			_    [12]byte
-			Name [1]byte
-		})(p).Name[0]
-		if cstrEq(unsafe.Pointer(a1), unsafe.Pointer(name)) && int32(a2) == int32(binary.LittleEndian.Uint16((*[111]byte)(p)[109:])) {
+		srv := (*wolServer5)(unsafe.Pointer(s))
+		if cstrEq(unsafe.Pointer(a1), unsafe.Pointer(&srv.Name[0])) && int32(a2) == int32(binary.LittleEndian.Uint16(srv.Port[:])) {
 			return 0
 		}
 	}
@@ -231,7 +239,7 @@ func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 //export sub_4A0490
 func sub_4A0490(a1 C.int) *C.int {
 	for s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
-		if C.int((*[10]uint32)(unsafe.Pointer(s))[9]) == a1 {
+		if C.int((*wolServer5)(unsafe.Pointer(s)).ID) == a1 {
 			return (*C.int)(unsafe.Pointer(s))
 		}
 	}

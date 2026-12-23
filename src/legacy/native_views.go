@@ -33,20 +33,20 @@ func asMonsterDef(p unsafe.Pointer) *server.MonsterDef { return (*server.Monster
 func currentMonsterAction(p unsafe.Pointer) *server.AIStackItem {
 	ud := asMonsterUpdate(p)
 	if ud.AIStackInd < 0 {
-		return &(*[23]server.AIStackItem)(p)[23+int(ud.AIStackInd)]
+		return &unsafe.Slice((*server.AIStackItem)(p), 23)[23+int(ud.AIStackInd)]
 	}
 	// Native action records may extend beyond the inline stack.
 	return &unsafe.Slice(&ud.AIStack[0], int(ud.AIStackInd)+1)[ud.AIStackInd]
 }
 
-func monsterWaypoints(p unsafe.Pointer) *[16]uint32 {
-	return (*[16]uint32)(unsafe.Pointer(&asMonsterUpdate(p).Field75))
+func monsterWaypoints(p unsafe.Pointer) []uint32 {
+	return unsafe.Slice(&asMonsterUpdate(p).Field75, 16)
 }
-func monsterSpellFlags(p unsafe.Pointer) *[136]uint32 {
-	return (*[136]uint32)(unsafe.Pointer(&asMonsterUpdate(p).Field373))
+func monsterSpellFlags(p unsafe.Pointer) []uint32 {
+	return unsafe.Slice(&asMonsterUpdate(p).Field373, 136)
 }
-func monsterGlyphs(p unsafe.Pointer) *[3]uint32 {
-	return (*[3]uint32)(unsafe.Pointer(&asMonsterUpdate(p).Field511))
+func monsterGlyphs(p unsafe.Pointer) []uint32 {
+	return unsafe.Slice(&asMonsterUpdate(p).Field511, 3)
 }
 
 type monsterCastTimer struct {
@@ -54,17 +54,17 @@ type monsterCastTimer struct {
 	Next     uint32
 }
 
-func monsterCastTimers(p unsafe.Pointer) *[4]monsterCastTimer {
-	return (*[4]monsterCastTimer)(unsafe.Pointer(&asMonsterUpdate(p).Field364_0))
+func monsterCastTimers(p unsafe.Pointer) []monsterCastTimer {
+	return unsafe.Slice((*monsterCastTimer)(unsafe.Pointer(&asMonsterUpdate(p).Field364_0)), 4)
 }
 
 // Effects share a 20-byte union. Some animations address individual bytes,
 // others use aligned 16-bit coordinates.
-func drawableEffectBytes(p unsafe.Pointer) *[20]byte {
-	return (*[20]byte)(unsafe.Pointer(&AsDrawableP(p).Union))
+func drawableEffectBytes(p unsafe.Pointer) []byte {
+	return unsafe.Slice((*byte)(unsafe.Pointer(&AsDrawableP(p).Union)), 20)
 }
-func drawableEffectWords(p unsafe.Pointer) *[10]uint16 {
-	return (*[10]uint16)(unsafe.Pointer(&AsDrawableP(p).Union))
+func drawableEffectWords(p unsafe.Pointer) []uint16 {
+	return unsafe.Slice((*uint16)(unsafe.Pointer(&AsDrawableP(p).Union)), 10)
 }
 
 type summonSlotRec struct {

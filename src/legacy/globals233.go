@@ -132,13 +132,18 @@ func sub_461F90(a1 C.int) C.int {
 			if AsDrawableP(v3).NetCode32 != uint32(a1) {
 				continue
 			}
+			type drawableLinks233 struct {
+				_    [368]byte
+				Next uint32 // 92, 368
+				Prev uint32 // 93, 372
+			}
 			if v5 := unsafe.Pointer(AsDrawableP(v3).Field_93); v5 != nil {
-				(*[93]uint32)(v5)[92] = uint32(uintptr(unsafe.Pointer(AsDrawableP(v3).NextPtr)))
+				(*drawableLinks233)(v5).Next = uint32(uintptr(unsafe.Pointer(AsDrawableP(v3).NextPtr)))
 			} else {
 				arr[i] = C.uint32_t(uint32(uintptr(unsafe.Pointer(AsDrawableP(v3).NextPtr))))
 			}
 			if v6 := unsafe.Pointer(AsDrawableP(v3).NextPtr); v6 != nil {
-				(*[94]uint32)(v6)[93] = uint32(uintptr(unsafe.Pointer(AsDrawableP(v3).Field_93)))
+				(*drawableLinks233)(v6).Prev = uint32(uintptr(unsafe.Pointer(AsDrawableP(v3).Field_93)))
 			}
 			if uint32(AsDrawableP(v3).ObjClass)&0x1000 != 0 || nox_xxx_ammoCheck_415880(int(int32(AsDrawableP(v3).TypeIDVal))) == 2 ||
 				nox_xxx_ammoCheck_415880(int(int32(AsDrawableP(v3).TypeIDVal))) == 128 {

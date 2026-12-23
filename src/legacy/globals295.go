@@ -50,12 +50,12 @@ import (
 func nox_xxx_updateSentryGlobe_510E60(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	result := int32(AsObjectP(p1).ObjFlags)
-	v2 := AsObjectP(p1).UpdateData
+	v2 := (*sentryUpdateData295)(AsObjectP(p1).UpdateData)
 	if result >= 0 {
 		AsObjectP(p1).Field125 = nil
 		AsObjectP(p1).InvNextItem = AsObjectP(u32Ptr(uint32(C.dword_5d4594_2386564)))
 		if C.dword_5d4594_2386564 != 0 {
-			(*[126]uint32)(u32Ptr(uint32(C.dword_5d4594_2386564)))[125] = uint32(a1)
+			AsObjectP(u32Ptr(uint32(C.dword_5d4594_2386564))).Field125 = AsObjectP(p1)
 		}
 		C.dword_5d4594_2386564 = C.uint32_t(a1)
 		result = int32(uint32(AsObjectP(p1).ObjFlags) | 0x80000000)
@@ -69,7 +69,7 @@ func nox_xxx_updateSentryGlobe_510E60(a1 C.int) C.int {
 		var a2 C.float2
 		a1a.field_0 = C.float(AsObjectP(p1).PosVec.X)
 		a1a.field_4 = C.float(AsObjectP(p1).PosVec.Y)
-		ang := float64(*(*float32)(v2))
+		ang := float64(v2.Angle)
 		a1a.field_8 = C.float(math.Cos(ang)*600.0 + float64(AsObjectP(p1).PosVec.X))
 		a1a.field_C = C.float(math.Sin(ang)*600.0 + float64(AsObjectP(p1).PosVec.Y))
 		if C.nox_xxx_mapTraceRay_535250(&a1a, &a2, nil, 5) != 0 {
@@ -81,7 +81,7 @@ func nox_xxx_updateSentryGlobe_510E60(a1 C.int) C.int {
 			a1a.field_8 = a2.field_0
 			a1a.field_C = a2.field_4
 		}
-		*(*float32)(v2) = (*[3]float32)(v2)[2] + *(*float32)(v2)
+		v2.Angle = v2.Speed + v2.Angle
 		if float64(a1a.field_0) >= float64(a1a.field_8) {
 			v10.field_8 = a1a.field_0
 			v10.field_0 = a1a.field_8
@@ -104,7 +104,7 @@ func nox_xxx_updateSentryGlobe_510E60(a1 C.int) C.int {
 		args.Line = line
 		C.c295_getUnitsInRect_sentry(&v10, unsafe.Pointer(args))
 	} else {
-		*(*uint32)(v2) = (*[2]uint32)(v2)[1]
+		v2.Angle = v2.BaseAngle
 	}
 	return C.int(result)
 }
@@ -142,8 +142,8 @@ func sub_511100(a1 C.int) {
 				C.sub_511250(a1, (*C.float)(v3))
 			}
 		} else {
-			ud := AsObjectP(v3).UpdateData
-			*(*uint32)(ud) = (*[2]uint32)(ud)[1]
+			ud := (*sentryUpdateData295)(AsObjectP(v3).UpdateData)
+			ud.Angle = ud.BaseAngle
 		}
 	}
 }
@@ -260,17 +260,18 @@ func nox_xxx_monsterGoPatrol_515680(a1p *C.nox_object_t, a2p unsafe.Pointer) {
 	p1 := unsafe.Pointer(a1p)
 	v2 := AsObjectP(p1).UpdateData
 	if uint8(AsObjectP(p1).ObjClass)&2 != 0 && uint32(AsObjectP(p1).ObjFlags)&0x8000 == 0 {
+		args := (*monsterPatrolArgs295)(a2p)
 		var v5 C.float2
-		v5.field_0 = C.float((*[4]float32)(a2p)[2] - *(*float32)(a2p))
-		v5.field_4 = C.float((*[4]float32)(a2p)[3] - (*[4]float32)(a2p)[1])
+		v5.field_0 = C.float(args.X1 - args.X0)
+		v5.field_4 = C.float(args.Y1 - args.Y0)
 		C.nox_xxx_monsterClearActionStack_50A3A0(a1p)
 		v4 := nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), 4, internCStr("GAME4_1.c"), 317)
 		if v4 != nil {
-			(*server.AIStackItem)(v4).Args[0] = uintptr(*(*uint32)(a2p))
-			(*server.AIStackItem)(v4).Args[1] = uintptr((*[5]uint32)(a2p)[1])
+			(*server.AIStackItem)(v4).Args[0] = uintptr(math.Float32bits(args.X0))
+			(*server.AIStackItem)(v4).Args[1] = uintptr(math.Float32bits(args.Y0))
 			(*server.AIStackItem)(v4).Args[2] = uintptr(uint32(nox_xxx_math_509ED0(&v5)))
 		}
-		asMonsterUpdate(v2).SightRange = math.Float32frombits((*[5]uint32)(a2p)[4])
+		asMonsterUpdate(v2).SightRange = args.SightRange
 	}
 }
 
@@ -491,18 +492,16 @@ func sub_5180B0(a1, a2 C.int) {
 	var v8 C.float2
 	shape := uint32(AsObjectP(p1).Shape.Kind)
 	if shape == 2 {
-		v6 := unsafe.Pointer(args.Center)
-		v8.field_0 = C.float(*(*float32)(v6) - AsObjectP(p1).PosVec.X)
-		v7 := float64((*[2]float32)(v6)[1]) - float64(AsObjectP(p1).PosVec.Y)
+		v8.field_0 = C.float(float32(args.Center.field_0) - AsObjectP(p1).PosVec.X)
+		v7 := float64(args.Center.field_4) - float64(AsObjectP(p1).PosVec.Y)
 		v8.field_4 = C.float(v7)
 		v4 := math.Sqrt(v7*float64(v8.field_4)+float64(v8.field_0)*float64(v8.field_0)) - float64(AsObjectP(p1).Shape.Circle.R)
 		v5 = float64(args.Radius) - v4
 	} else if shape == 3 {
 		v5 = float64(sub_54A990(args.Center, C.float(args.Radius), a1, &v8))
 	} else {
-		v2 := unsafe.Pointer(args.Center)
-		v8.field_0 = C.float(*(*float32)(v2) - AsObjectP(p1).PosVec.X)
-		v3 := float64((*[2]float32)(v2)[1]) - float64(AsObjectP(p1).PosVec.Y)
+		v8.field_0 = C.float(float32(args.Center.field_0) - AsObjectP(p1).PosVec.X)
+		v3 := float64(args.Center.field_4) - float64(AsObjectP(p1).PosVec.Y)
 		v8.field_4 = C.float(v3)
 		v4 := math.Sqrt(v3*float64(v8.field_4) + float64(v8.field_0)*float64(v8.field_0))
 		v5 = float64(args.Radius) - v4
@@ -574,7 +573,7 @@ func nox_xxx_netSpriteUpdate_518AE0(a1, a2 C.int, a3 *C.uint32_t) C.int {
 	v7 := uint32(AsObjectP(p3).TypeInd)
 	if v7 == memmap.Uint32(0x5D4594, 2386972) {
 		buf.Op = 57
-		buf.State = (*[21]uint8)(AsObjectP(p3).UpdateData)[20]
+		buf.State = (*pentagramState)(AsObjectP(p3).UpdateData).Frame
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v7 == memmap.Uint32(0x5D4594, 2386980) {
@@ -589,15 +588,14 @@ func nox_xxx_netSpriteUpdate_518AE0(a1, a2 C.int, a3 *C.uint32_t) C.int {
 	}
 	if v5&0x4000 != 0 {
 		buf.Op = 57
-		buf.State = (*[21]uint8)(AsObjectP(p3).UpdateData)[16] >> 2
+		buf.State = uint8(AsObjectP(p3).UpdateDataElevator().Field_4) >> 2
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	if v5&0x8000 != 0 {
-		v12 := AsObjectP(p3).UpdateData
+		v12 := AsObjectP(p3).UpdateDataElevator()
 		buf.Op = 57
-		if v12 != nil && (*[2]unsafe.Pointer)(v12)[1] != nil {
-			v13 := (*[2]unsafe.Pointer)(v12)[1]
-			buf.State = (*[17]uint8)(AsObjectP(v13).UpdateData)[16] >> 2
+		if v12 != nil && v12.Target != nil {
+			buf.State = uint8(v12.Target.UpdateDataElevator().Field_4) >> 2
 		} else {
 			buf.State = 0
 		}
@@ -605,7 +603,7 @@ func nox_xxx_netSpriteUpdate_518AE0(a1, a2 C.int, a3 *C.uint32_t) C.int {
 	}
 	if v5&0x80 != 0 {
 		buf.Op = 0xB2 // -78
-		buf.State = (*[13]uint8)(AsObjectP(p3).UpdateData)[12]
+		buf.State = uint8((*server.DoorUpdateData)(AsObjectP(p3).UpdateData).Angle)
 		return C.nox_netlist_addToMsgListCli_40EBC0(a2, 1, (*C.uchar)(pBuf), 4)
 	}
 	C.nox_xxx_netUpdateObjectSpecial_527E50((*C.nox_object_t)(intPtr(a1)), (*C.nox_object_t)(p3))
@@ -620,13 +618,14 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	v6 := AsObjectP(p2).UpdateData
 	v7 := int(asPlayerUpdate(v23).Player.PlayerInd)
 	if a4 != 0 {
-		v8 := unsafe.Pointer(AsObjectP(p2).HealthData)
+		v8 := AsObjectP(p2).HealthData
 		if v8 != nil && uint32(C.gameFrame())-AsObjectP(p2).Frame134 > 2 {
-			v9 := *(*int16)(v8)
-			v10 := (*[38]int16)(v6)[6+v7]
+			v9 := int16(v8.Cur)
+			healthGraph := unsafe.Slice((*uint16)(unsafe.Pointer(&asPlayerUpdate(v6).Field3)), 32)
+			v10 := int16(healthGraph[v7])
 			if v9 != v10 {
 				C.nox_xxx_netReportHealthDelta_4D8760(C.int(v7), C.short(AsObjectP(p2).NetCode), C.short(v9-v10))
-				(*[38]uint16)(v6)[6+v7] = *(*uint16)(unsafe.Pointer(AsObjectP(p2).HealthData))
+				healthGraph[v7] = AsObjectP(p2).HealthData.Cur
 			}
 		}
 	}
@@ -644,7 +643,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	v22.Y.set(uint16(C.nox_float2int(C.float(AsObjectP(p2).PosVec.Y))))
 	v22.Animation = 0
 	v22.State = byte(C.nox_common_mapPlrActionToStateId_4FA2B0(a2p))
-	v16 := (*[89]uint8)(v6)[88]
+	v16 := uint8(asPlayerUpdate(v6).State)
 	switch v16 {
 	case 1, 2, 10, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 32:
 		v22.Frame = asPlayerUpdate(v6).Field59_0
@@ -659,7 +658,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 		v22.State = 51
 		v22.Frame = 0xFF
 	}
-	if (*[89]uint8)(v6)[88] != 30 && asPlayerUpdate(v6).Field41 != 0 {
+	if asPlayerUpdate(v6).State != 30 && asPlayerUpdate(v6).Field41 != 0 {
 		var frMax, frDiv C.int
 		C.nox_xxx_animPlayerGetFrameRange_4F9F90(52, &frMax, &frDiv)
 		diff := uint32(C.gameFrame()) - asPlayerUpdate(v6).Field41
@@ -790,11 +789,10 @@ func nox_xxx_spawnHecubahQuest_51A5A0(a1 *C.int) {
 	if v1 != nil {
 		v2 := AsObjectP(v1).UpdateData
 		var v4 int32
-		v3 := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-		if v3 != nil {
-			v4 = (*[19]int32)(v3)[18]
+		if def := asMonsterUpdate(v2).MonsterDef; def != nil {
+			v4 = int32(def.HealthQuest72)
 		} else {
-			v4 = int32((*[3]uint16)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd)))[2])
+			v4 = int32((*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd))).Max)
 		}
 		if v16 < 1.0 {
 			v16 = 1.0
@@ -823,7 +821,8 @@ func nox_xxx_spawnHecubahQuest_51A5A0(a1 *C.int) {
 		C.nox_xxx_gamedataGetFloat_419D40(csS)
 		C.free(unsafe.Pointer(csS))
 		asMonsterUpdate(v2).Field330 = math.Float32frombits(1062836634)
-		C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v1), nil, C.float(*(*float32)(p1)), C.float((*[2]float32)(p1)[1]))
+		pos := (*C.float2)(p1)
+		C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v1), nil, pos.field_0, pos.field_4)
 		csR := C.CString("RewardMarker")
 		v7 := unsafe.Pointer(C.nox_xxx_newObjectByTypeID_4E3810(csR))
 		C.free(unsafe.Pointer(csR))
@@ -850,11 +849,10 @@ func nox_xxx_spawnNecroQuest_51A7A0(a1 *C.int) {
 	if v1 != nil {
 		v2 := AsObjectP(v1).UpdateData
 		var v4 int32
-		v3 := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-		if v3 != nil {
-			v4 = (*[19]int32)(v3)[18]
+		if def := asMonsterUpdate(v2).MonsterDef; def != nil {
+			v4 = int32(def.HealthQuest72)
 		} else {
-			v4 = int32((*[3]uint16)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd)))[2])
+			v4 = int32((*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd))).Max)
 		}
 		if v10 < 1.0 {
 			v10 = 1.0
@@ -878,7 +876,8 @@ func nox_xxx_spawnNecroQuest_51A7A0(a1 *C.int) {
 		asMonsterUpdate(v2).Field410 = 0x8000000
 		asMonsterUpdate(v2).Field444 = 0x20000000
 		asMonsterUpdate(v2).Field415 = 0x40000000
-		C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v1), nil, C.float(*(*float32)(p1)), C.float((*[2]float32)(p1)[1]))
+		pos := (*C.float2)(p1)
+		C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(v1), nil, pos.field_0, pos.field_4)
 		csR := C.CString("RewardMarker")
 		v7 := unsafe.Pointer(C.nox_xxx_newObjectByTypeID_4E3810(csR))
 		C.free(unsafe.Pointer(csR))
@@ -929,7 +928,7 @@ func nox_xxx_updateFallLogic_51B870(a1p *C.nox_object_t) {
 				AsObjectP(p1).Field27 = float32(float64(AsObjectP(p1).Field27) - 0.5)
 			} else {
 				C.nox_xxx_unitRaise_4E46F0(a1p, 0.0)
-				v8 := -float64(AsObjectP(p1).Field27) * float64((*[30]float32)(p1)[29]) * 0.1
+				v8 := -float64(AsObjectP(p1).Field27) * float64(math.Float32frombits(AsObjectP(p1).Field29)) * 0.1
 				AsObjectP(p1).Field27 = float32(v8)
 				if v8 < 2.0 {
 					C.nox_xxx_unitRaise_4E46F0(a1p, 0.0)
@@ -1058,4 +1057,16 @@ type radiusArgs struct {
 	Radius   float32
 	Callback unsafe.Pointer
 	Arg      uint32
+}
+
+type sentryUpdateData295 struct {
+	Angle     float32 // 0
+	BaseAngle float32 // 4
+	Speed     float32 // 8
+}
+
+type monsterPatrolArgs295 struct {
+	X0, Y0     float32 // 0, 4
+	X1, Y1     float32 // 8, 12
+	SightRange float32 // 16
 }

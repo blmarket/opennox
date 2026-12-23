@@ -50,14 +50,14 @@ func sub_521AA0(a1 *C.nox_mapgen_room_t, a2 C.int) C.int {
 //export sub_522300
 func sub_522300(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
 	// Adds a2 first in the inventory of a1.
-	p, it := intPtr(a1), unsafe.Pointer(a2)
-	(*[126]uint32)(it)[125] = 0
-	(*[126]uint32)(it)[124] = uint32(uintptr(unsafe.Pointer(AsObjectP(p).InvFirstItem)))
-	if first := unsafe.Pointer(AsObjectP(p).InvFirstItem); first != nil {
-		(*[126]uint32)(first)[125] = uint32(uintptr(it))
+	p, it := AsObjectP(intPtr(a1)), AsObjectP(unsafe.Pointer(a2))
+	it.Field125 = nil
+	it.InvNextItem = p.InvFirstItem
+	if first := p.InvFirstItem; first != nil {
+		first.Field125 = it
 	}
-	(*[127]uint32)(p)[126] = uint32(uintptr(it))
-	(*[126]uint32)(it)[123] = uint32(a1)
+	p.InvFirstItem = it
+	it.InvHolder = p
 	return a2
 }
 
@@ -178,9 +178,9 @@ func nox_xxx_isObjectMovable_52E020(a1 C.int) C.uint {
 
 //export sub_52F650
 func sub_52F650(a1 C.int) C.int {
-	v := (*[13]unsafe.Pointer)(intPtr(a1))[12]
+	v := asDurSpell(intPtr(a1)).Target48
 	if v == nil {
 		return 1
 	}
-	return C.int(bool2int((*[5]uint32)(v)[4]&0x8020 != 0))
+	return C.int(bool2int(v.ObjFlags&0x8020 != 0))
 }

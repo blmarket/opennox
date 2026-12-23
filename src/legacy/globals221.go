@@ -50,17 +50,17 @@ func sub_4B51E0(a1, a2 C.int) C.int {
 	// data, its background inside it (of the background color at 20, of the disabled one at 44 for
 	// no flag 8), and its bar (of 3 high in its middle, of the half height unsigned, and of its
 	// width; of the enabled color at 28).
-	win, d := intPtr(a1), intPtr(a2)
-	bar := (*[12]uint32)(d)[7]
-	bg := (*[12]uint32)(d)[5]
+	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
+	bar := wd.EnColorVal
+	bg := wd.BgColorVal
 	x, y := winPos(win)
 	if uint8(AsWindowP(win).Flags)&8 != 0 {
-		if *(*uint8)(d)&2 != 0 && (*[12]uint32)(d)[9] != 0x80000000 {
-			nox_client_drawSetColor_434460(int(int32((*[12]uint32)(d)[9])))
+		if uint8(wd.Field0)&2 != 0 && wd.HlColorVal != 0x80000000 {
+			nox_client_drawSetColor_434460(int(int32(wd.HlColorVal)))
 			nox_client_drawBorderLines_49CC70(int(x), int(y), int(int32(uint32(AsWindowP(win).SizeVal.X))), int(int32(uint32(AsWindowP(win).SizeVal.Y))))
 		}
 	} else {
-		bg = (*[12]uint32)(d)[11]
+		bg = wd.DisColorVal
 	}
 	if bg != 0x80000000 {
 		nox_client_drawSetColor_434460(int(int32(bg)))
@@ -78,11 +78,11 @@ func sub_4B51E0(a1, a2 C.int) C.int {
 func sub_4B52C0(a1, a2 C.int) C.int {
 	// Draws the horizontal slider a1 of the draw data a2 with images: its background image (at 24,
 	// of the disabled one at 48 for no flag 8 at 4 of the window), of any, at its position.
-	win, d := intPtr(a1), intPtr(a2)
-	img := (*[13]unsafe.Pointer)(d)[6]
+	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
+	img := unsafe.Pointer(wd.BgImageHnd)
 	x, y := winPos(win)
 	if uint8(AsWindowP(win).Flags)&8 == 0 {
-		img = (*[13]unsafe.Pointer)(d)[12]
+		img = unsafe.Pointer(wd.DisImageHnd)
 	}
 	if img != nil {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
@@ -118,7 +118,7 @@ func sub_4C0030(a1 C.int) C.int {
 	item := C.nox_gui_itemAmount_item_1319256
 	AsObjectP(item).ObjSubClass = object.SubClass(uint32(px) + uint32(C.dword_587000_183456))
 	AsObjectP(item).ObjFlags = object.Flags(uint32(py) + uint32(C.dword_587000_183460))
-	ccall.CallVoidPtr2((*[76]unsafe.Pointer)(item)[75], memmap.PtrOff(0x5D4594, 1319108), item)
+	ccall.CallVoidPtr2(AsDrawableP(item).DrawFuncPtr, memmap.PtrOff(0x5D4594, 1319108), item)
 	// pressed is the flag 4 of the draw data of the child of the id of the dialog.
 	pressed := func(id int) bool {
 		return nox_xxx_wndGetChildByID_46B0C0((*nox_window)(C.nox_gui_itemAmount_dialog_1319228), id).draw_data.field_0&4 != 0

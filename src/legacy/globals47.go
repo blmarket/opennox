@@ -7,7 +7,10 @@ static char* nox_go_str_zombie_534A40() { return "Zombie"; }
 static char* nox_go_str_vilezombie_534A40() { return "VileZombie"; }
 */
 import "C"
-import "github.com/opennox/opennox/v1/common/memmap"
+import (
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the kinds of monsters (mimics, plants, zombies, magic missiles), and of the names
 // of actions of monsters, ported to Go. They keep their C names and signatures, for the C code
@@ -44,7 +47,7 @@ func nox_xxx_unitIsMagicMissile_540B60(a1, a2 C.int) C.int {
 	if uint8(AsObjectP(p).ObjClass)&1 == 0 || uint8(AsObjectP(p).ObjSubClass)&2 == 0 {
 		return a1
 	}
-	if (*[2]uint32)(AsObjectP(p).UpdateData)[1] == uint32(a2) {
+	if (*server.SpellProjectileUpdateData)(AsObjectP(p).UpdateData).Field4 == uint32(a2) {
 		*memmap.PtrUint32(0x5D4594, 2489156) = 1
 	}
 	return a2

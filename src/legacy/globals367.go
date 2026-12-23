@@ -37,7 +37,7 @@ func sub_52BF50(id, owner, caster, source C.int, args *C.int) C.int {
 	}
 	p := intPtr(*args)
 	if uint8(AsObjectP(p).ObjClass)&4 != 0 {
-		nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(p), C.short((*[5]uint16)(AsObjectP(p).UpdateData)[4]))
+		nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(p), C.short(asPlayerUpdate(AsObjectP(p).UpdateData).ManaMax))
 		nox_xxx_aud_501960(755, (*nox_object_t)(p), 0, 0)
 	}
 	return 1
@@ -145,10 +145,10 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args C.int) C.int {
 		return 0
 	}
 	p := intPtr(source)
-	dest := unsafe.Pointer(&(*server.SpellAcceptArg)(intPtr(args)).Pos)
-	pos := unsafe.Pointer(&AsObjectP(p).PosVec)
+	dest := &(*server.SpellAcceptArg)(intPtr(args)).Pos
+	pos := &AsObjectP(p).PosVec
 	if uint32(AsObjectP(p).TypeInd) != glyph {
-		ray := C.float4{field_0: C.float(AsObjectP(p).PosVec.X), field_4: C.float(AsObjectP(p).PosVec.Y), field_8: C.float(*(*float32)(dest)), field_C: C.float((*[2]float32)(dest)[1])}
+		ray := C.float4{field_0: C.float(AsObjectP(p).PosVec.X), field_4: C.float(AsObjectP(p).PosVec.Y), field_8: C.float(dest.X), field_C: C.float(dest.Y)}
 		if nox_xxx_traceRay_5374B0(&ray) == 0 {
 			if uint8(AsObjectP(p).ObjClass)&4 != 0 {
 				msg := C.int(2)
@@ -163,11 +163,11 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args C.int) C.int {
 		*flame = uint32(GetServer().S().Types.IndByID("MediumFlame"))
 	}
 	if obj := nox_xxx_newObjectWithTypeInd_4E3450(int(*flame)); obj != nil {
-		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(p), C.float(*(*float32)(pos)), C.float((*[2]float32)(pos)[1]))
+		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(p), C.float(pos.X), C.float(pos.Y))
 		nox_xxx_unitSetDecayTime_511660(obj, nox_float2int(C.float(GetServer().S().Balance.Float("BurnDuration"))))
 		nox_xxx_netSparkExplosionFx_5231B0((*C.float)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(obj)).PosVec.X)), 64)
 	}
-	nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*C.float2)(dest), 0, 0)
+	nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*C.float2)(unsafe.Pointer(dest)), 0, 0)
 	return 1
 }
 
@@ -177,7 +177,7 @@ func nox_xxx_useShock_52C5A0(id, owner, caster, source C.int, args *C.int, level
 		return 0
 	}
 	glyph := glyphType367()
-	if source != 0 && uint32((*[3]uint16)(intPtr(source))[2]) == glyph {
+	if source != 0 && uint32(AsObjectP(intPtr(source)).TypeInd) == glyph {
 		damage := nox_float2int(C.float(GetServer().S().Balance.FloatInd("ShockTrapDamage", int(level)-1)))
 		ccall.CallVoidInt5(AsObjectP(intPtr(*args)).Damage, int(*args), int(caster), int(caster), int(damage), 9)
 	} else {

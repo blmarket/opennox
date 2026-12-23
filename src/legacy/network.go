@@ -32,7 +32,7 @@ int nox_xxx_netOnPacketRecvCli_48EA70_switch(int a1, int op, unsigned char* data
 */
 import "C"
 import (
-	"net"
+	"encoding/binary"
 	"net/netip"
 	"unsafe"
 
@@ -59,10 +59,9 @@ var (
 )
 
 func int2ip(v uint32) netip.Addr {
-	b := (*[4]byte)(unsafe.Pointer(&v))[:]
-	ip := net.IPv4(b[0], b[1], b[2], b[3])
-	addr, _ := netip.AddrFromSlice(ip.To4())
-	return addr
+	var b [4]byte
+	binary.NativeEndian.PutUint32(b[:], v)
+	return netip.AddrFrom4(b)
 }
 
 func ip2int(ip netip.Addr) uint32 {

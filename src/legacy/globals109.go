@@ -23,7 +23,7 @@ func nox_xxx_collideMonsterEventProc_4E83B0(a1, a2 C.int) *C.uchar {
 func nox_xxx_collideMonsterGen_4EBE10(a1, a2 C.int) {
 	// Calls the script callback of the collides (at 72 of its data) of the generator a1, by the
 	// player a2.
-	if a2 == 0 || (*[9]uint8)(intPtr(a2))[8]&4 == 0 {
+	if a2 == 0 || uint8(AsObjectP(intPtr(a2)).ObjClass)&4 == 0 {
 		return
 	}
 	ud := AsObjectP(intPtr(a1)).UpdateData

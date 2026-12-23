@@ -49,8 +49,7 @@ func sub_4A7580(a1, a2 C.int) C.int {
 	win := winAt(C.dword_5d4594_1308088)
 	nox_xxx_wndShowModalMB_46A8C0(win)
 	sub_46C690(win)
-	p := unsafe.Pointer(win)
-	return C.int(nox_window_setPos_46A9B0(win, int(int32(uint32(a1)-(*[4]uint32)(p)[2])), int(int32(uint32(a2)-(*[4]uint32)(p)[3]/2))))
+	return C.int(nox_window_setPos_46A9B0(win, int(int32(uint32(a1)-uint32(win.width))), int(int32(uint32(a2)-uint32(win.height)/2))))
 }
 
 //export sub_4BFBF0
@@ -101,9 +100,9 @@ func nox_client_chatStart_46A430(a1 C.int) {
 	if C.dword_5d4594_1064868 != 0 {
 		return
 	}
-	buf := intPtr(C.int(C.dword_5d4594_1064864))
-	*(*uint16)(buf) = 0
-	(*[527]uint16)(buf)[526] = 0
+	buf := unsafe.Slice((*uint16)(intPtr(C.int(C.dword_5d4594_1064864))), 527)
+	buf[0] = 0
+	buf[526] = 0
 	nox_xxx_wndShowModalMB_46A8C0(winAt(C.dword_5d4594_1064856))
 	sub_46C690(winAt(C.dword_5d4594_1064856))
 	nox_xxx_windowFocus_46B500(winAt(C.dword_5d4594_1064860))

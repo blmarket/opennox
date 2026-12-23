@@ -24,21 +24,37 @@ func damageObj(a2, a1 C.int, dmg, typ int) {
 	ccall.CallVoidInt5(AsObjectP(intPtr(a2)).Damage, int(a2), int(uintptr(unsafe.Pointer(v))), int(a1), dmg, typ)
 }
 
+type collideDamageData180 struct {
+	Damage uint8 // 0, 0
+	_      [3]byte
+	Type   uint32 // 1, 4
+}
+
+type collideArrowData180 struct {
+	QuestDamage  uint32 // 0, 0
+	NormalDamage uint32 // 1, 4
+}
+
+var (
+	_ = [1]struct{}{}[4-unsafe.Offsetof(collideDamageData180{}.Type)]
+	_ = [1]struct{}{}[4-unsafe.Offsetof(collideArrowData180{}.NormalDamage)]
+)
+
 //export nox_xxx_collideDamage_4E9430
 func nox_xxx_collideDamage_4E9430(a1, a2 C.int) {
 	// Damages the target a2 (of a health data at 556) by the collider a1, of the damage of its data
 	// at 700 (the byte at 0 halved, but 1 of 1 on the odd frames) and its type (at 4).
-	v2 := AsObjectP(intPtr(a1)).CollideData
+	v2 := (*collideDamageData180)(AsObjectP(intPtr(a1)).CollideData)
 	if a2 == 0 || uint32(uintptr(unsafe.Pointer(AsObjectP(intPtr(a2)).HealthData))) == 0 {
 		return
 	}
 	var v3 int
-	if *(*uint8)(v2) == 1 && uint8(gameFrame())&1 != 0 {
+	if v2.Damage == 1 && uint8(gameFrame())&1 != 0 {
 		v3 = 1
 	} else {
-		v3 = int(*(*uint8)(v2) >> 1)
+		v3 = int(v2.Damage >> 1)
 	}
-	damageObj(a2, a1, v3, int((*[2]uint32)(v2)[1]))
+	damageObj(a2, a1, v3, int(v2.Type))
 }
 
 //export nox_xxx_collideUndeadKiller_4EBD40
@@ -59,17 +75,17 @@ func nox_xxx_collideUndeadKiller_4EBD40(a1, a2, a3 C.int) {
 	}
 	v4 := AsObjectP(intPtr(a1)).CollideData
 	v7 := int32(uint16(nox_xxx_unitGetHP_4EE780((*C.nox_object_t)(p2))))
-	v11 := *(*unsafe.Pointer)(v4)
-	v8 := int32((*[19]uint32)(v11)[18])
+	v11 := asDurSpell(*(*unsafe.Pointer)(v4))
+	v8 := v11.Field72
 	if v8 > v7 {
 		damageObj(a2, a1, int(v7), 6)
-		(*[19]uint32)(v11)[18] = uint32(v8 - v7)
+		v11.Field72 = v8 - v7
 		return
 	}
 	if v8 != 0 {
 		damageObj(a2, a1, int(v8), 6)
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
-		(*[19]uint32)(v11)[18] = (*[19]uint32)(v11)[18] - uint32(v8)
+		v11.Field72 -= v8
 		return
 	}
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
@@ -81,22 +97,22 @@ func nox_xxx_collideMonsterArrow_4EB800(a1, a2 C.int) {
 	// damage of its data at 700 (at 0 of the flag 2048 of the game, else at 4), and deletes the
 	// arrow; of no target, damages the walls of the map at the position of the collide (at 2488612,
 	// of the type 11), if any, and deletes the arrow.
-	v2 := AsObjectP(intPtr(a1)).CollideData
+	v2 := (*collideArrowData180)(AsObjectP(intPtr(a1)).CollideData)
 	var v3 int
 	if nox_common_gameFlags_check_40A5C0(2048) {
-		v3 = int(*(*uint32)(v2))
+		v3 = int(v2.QuestDamage)
 	} else {
-		v3 = int((*[2]uint32)(v2)[1])
+		v3 = int(v2.NormalDamage)
 	}
 	if a2 != 0 {
-		if (*[5]uint32)(intPtr(a2))[4]&0x8000 == 0 {
+		if uint32(AsObjectP(intPtr(a2)).ObjFlags)&0x8000 == 0 {
 			damageObj(a2, a1, v3, 3)
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
 		}
 		return
 	}
-	if v6 := intPtr(C.int(sub_537760())); v6 != nil {
-		nox_xxx_damageToMap_534BC0(int(*(*uint32)(v6)), int((*[2]uint32)(v6)[1]), v3, 11, (*nox_object_t)(intPtr(a1)))
+	if v6 := (*C.int2)(intPtr(C.int(sub_537760()))); v6 != nil {
+		nox_xxx_damageToMap_534BC0(int(v6.field_0), int(v6.field_4), v3, 11, (*nox_object_t)(intPtr(a1)))
 	}
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
 }
@@ -125,7 +141,7 @@ func nox_xxx_objectSetOn_4E75B0(obj *nox_object_t) C.char {
 func sub_5117F0(a1 *nox_object_t) C.char {
 	// Adds the object a1 to the list of the collides or updates, of no class 1. Its result is the
 	// one of the add, or the low byte of the address of a1.
-	if (*[9]uint8)(unsafe.Pointer(a1))[8]&1 == 0 {
+	if uint8(AsObjectP(unsafe.Pointer(a1)).ObjClass)&1 == 0 {
 		return nox_xxx_unitHasCollideOrUpdateFn_537610(a1)
 	}
 	return C.char(uint8(uintptr(unsafe.Pointer(a1))))

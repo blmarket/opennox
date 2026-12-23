@@ -18,6 +18,13 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
+type playerShieldSlot333 struct {
+	_      [2500]byte
+	Shield uint32
+}
+
+var _ = [1]struct{}{}[2500-unsafe.Offsetof(playerShieldSlot333{}.Shield)]
+
 //export nox_xxx_equipWeaponNPC_53A030
 func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
@@ -36,7 +43,7 @@ func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 	if !found {
 		return 0
 	}
-	(*[2069]uint8)(v2)[2068] = 0
+	asMonsterUpdate(v2).Field517 &^= 0xFF
 	AsObjectP(p2).ObjFlags = object.Flags(uint32(AsObjectP(p2).ObjFlags) &^ uint32(0x100))
 	if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
 		nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(p2), 0)
@@ -75,10 +82,10 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 		return 0
 	}
 	v10 := AsObjectP(p1).UpdateData
-	if (*[89]uint8)(v10)[88] == 1 {
+	if asPlayerUpdate(v10).State == 1 {
 		C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 	}
-	v11 := uintptr((*[27]uint32)(v10)[26])
+	v11 := uintptr(asPlayerUpdate(v10).Field26)
 	if v11 == 0 || (v11 != uintptr(pi) && eflags != 2) {
 		return 0
 	}
@@ -96,7 +103,7 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 		if a4 != 0 {
 			nox_xxx_netReportDequip_4D84C0(255, (*nox_object_t)(pi))
 		}
-	} else if v13 := uintptr((*[27]uint32)(v10)[26]); v13 != 0 {
+	} else if v13 := uintptr(asPlayerUpdate(v10).Field26); v13 != 0 {
 		p13 := unsafe.Pointer(v13)
 		AsObjectP(p13).ObjFlags = object.Flags(uint32(AsObjectP(p13).ObjFlags) & 0xFFFFFEFF)
 		AsPlayerP(pl).WeaponEquip = AsPlayerP(pl).WeaponEquip &^ uint32(nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(p13)))
@@ -106,16 +113,16 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 		if a4 != 0 {
 			nox_xxx_netReportDequip_4D84C0(255, (*nox_object_t)(pi))
 		}
-		(*[27]uint32)(v10)[26] = 0
+		asPlayerUpdate(v10).Field26 = 0
 	}
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(pi), C.int(uintptr(p1)))
 	if C.gameex_flags&2 != 0 {
 		sub_980523((*nox_object_t)(p1))
 		v16 := AsObjectP(p1).UpdateData
-		w108 := uintptr((*[28]uint32)(v16)[27])
+		w108 := uintptr(asPlayerUpdate(v16).Field27)
 		if w108 == 0 || nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(w108)))&0x7FFE40C == 0 {
 			pl2 := unsafe.Pointer(asPlayerUpdate(v16).Player)
-			v17 := uintptr((*[626]uint32)(pl2)[625])
+			v17 := uintptr((*playerShieldSlot333)(pl2).Shield)
 			if v17 != 0 && uint8(AsObjectP(unsafe.Pointer(v17)).ObjFlags) == 16 {
 				C.nox_xxx_playerTryEquip_4F2F70((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(v17)))
 			} else if v18 := sub_9805EB((*C.nox_object_t)(p1)); v18 != nil {
@@ -144,7 +151,7 @@ func nox_xxx_NPCEquipWeapon_53A2C0(a1 C.int, item *C.nox_object_t) C.int {
 	if !found {
 		return 0
 	}
-	(*[2069]uint8)(v2)[2068] = 0
+	asMonsterUpdate(v2).Field517 &^= 0xFF
 	if uint32(AsObjectP(pi).ObjSubClass)&0xC == 0 {
 		sub_53A0F0(a1, 1, 1)
 	}
@@ -152,7 +159,7 @@ func nox_xxx_NPCEquipWeapon_53A2C0(a1 C.int, item *C.nox_object_t) C.int {
 	if v5&2 == 0 {
 		for v6 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v6 != 0; v6 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v6)).InvNextItem)) {
 			p6 := unsafe.Pointer(v6)
-			if (*[5]uint32)(p6)[4]&0x100 != 0 && (*[5]uint32)(p6)[2]&0x1001000 != 0 && (v5&0xC == 0 || (*[13]uint8)(p6)[12]&2 == 0) {
+			if uint32(AsObjectP(p6).ObjFlags)&0x100 != 0 && uint32(AsObjectP(p6).ObjClass)&0x1001000 != 0 && (v5&0xC == 0 || uint8(AsObjectP(p6).ObjSubClass)&2 == 0) {
 				nox_xxx_equipWeaponNPC_53A030(a1, C.int(v6))
 				break
 			}
@@ -234,7 +241,7 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 	if !found {
 		return 0
 	}
-	if (*[89]uint8)(v8)[88] == 1 {
+	if asPlayerUpdate(v8).State == 1 {
 		C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 	}
 	if v4 == 2 {
@@ -249,7 +256,7 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 		}
 		sub_53A0F0(C.int(uintptr(p1)), 1, 1)
 	}
-	if v10 := uintptr((*[27]uint32)(v8)[26]); v10 != 0 && v4 != 2 {
+	if v10 := uintptr(asPlayerUpdate(v8).Field26); v10 != 0 && v4 != 2 {
 		if nox_xxx_playerDequipWeapon_53A140(a1, (*C.nox_object_t)(unsafe.Pointer(v10)), 1, 1) == 0 {
 			return 0
 		}
@@ -258,7 +265,7 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 	AsPlayerP(pl).WeaponEquip = AsPlayerP(pl).WeaponEquip | uint32(v4)
 	nox_xxx_netReportEquip_4D8540(C.int(AsPlayerP(pl).PlayerInd), (*C.uint32_t)(pi), a3)
 	if v4 != 2 {
-		(*[27]uint32)(v8)[26] = uint32(uintptr(pi))
+		asPlayerUpdate(v8).Field26 = uint32(uintptr(pi))
 	}
 	v12 := uint32(AsObjectP(pi).ObjClass)
 	udItem := AsObjectP(pi).UseData.Ptr
@@ -266,7 +273,7 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 		C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*mapWeaponUse)(udItem).Current), C.char((*mapWeaponUse)(udItem).Limit))
 	} else if v12&0x1000000 != 0 {
 		if v4&0x82 != 0 {
-			C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*[2]uint8)(udItem)[1]), C.char(*(*uint8)(udItem)))
+			C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*mapAmmoUse)(udItem).Field1), C.char((*mapAmmoUse)(udItem).Field0))
 		} else if v4&0xC != 0 {
 			*(*uint8)(udItem) = 0
 		}
@@ -309,8 +316,8 @@ func sub_53A720(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.int {
 			v5 = 1
 		}
 		if uint32(AsObjectP(pi).ObjSubClass)&0x40 != 0 {
-			for v8 := uintptr(unsafe.Pointer(AsObjectP(p1).Field129)); v8 != 0; v8 = uintptr((*[129]uint32)(unsafe.Pointer(v8))[128]) {
-				if (*[3]uint32)(unsafe.Pointer(v8))[2]&0x1000000 != 0 && (*[13]uint8)(unsafe.Pointer(v8))[12]&0x40 != 0 {
+			for v8 := uintptr(unsafe.Pointer(AsObjectP(p1).Field129)); v8 != 0; v8 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v8)).Field128)) {
+				if uint32(AsObjectP(unsafe.Pointer(v8)).ObjClass)&0x1000000 != 0 && uint8(AsObjectP(unsafe.Pointer(v8)).ObjSubClass)&0x40 != 0 {
 					if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 						cs, freeCs := alloc.CString("weapon.c:CannotPickupDuplicateWeapon")
 						defer freeCs()
@@ -347,11 +354,11 @@ func sub_53A720(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.int {
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 		v9 := C.int(0)
 		v13 := AsObjectP(p1).UpdateData
-		if (*[27]uint32)(v13)[26] == 0 && sub_419E60((*nox_object_t)(p1)) == 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi)) != 2 {
+		if asPlayerUpdate(v13).Field26 == 0 && sub_419E60((*nox_object_t)(p1)) == 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi)) != 2 {
 			v9 = nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(p1), item, a4, 0)
 		}
 		if sub_419E60((*nox_object_t)(p1)) == 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(pi)) == 2 {
-			v10 := (*[2]uint32)(unsafe.Pointer(asPlayerUpdate(v13).Player))[1]
+			v10 := asPlayerUpdate(v13).Player.WeaponEquip
 			if v10&0xC != 0 && v10&2 == 0 {
 				v9 = nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(p1), item, a4, 0)
 			}
@@ -363,7 +370,7 @@ func sub_53A720(a1 C.int, item *C.nox_object_t, a3, a4 C.int) C.int {
 			if v11&0x1000 != 0 && uint32(AsObjectP(pi).ObjSubClass)&0x47F0000 != 0 {
 				C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*mapWeaponUse)(udItem).Current), C.char((*mapWeaponUse)(udItem).Limit))
 			} else if v11&0x1000000 != 0 && uint32(AsObjectP(pi).ObjSubClass)&0x82 != 0 {
-				C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*[2]uint8)(udItem)[1]), C.char(*(*uint8)(udItem)))
+				C.nox_xxx_netReportCharges_4D82B0(C.int(AsPlayerP(pl).PlayerInd), item, C.char((*mapAmmoUse)(udItem).Field1), C.char((*mapAmmoUse)(udItem).Field0))
 			}
 		}
 	}
@@ -378,7 +385,7 @@ func nox_xxx_sendMsgOblivionPickup_53A9C0(a1 C.int, item *C.nox_object_t, a3, a4
 	pi := unsafe.Pointer(item)
 	v4 := sub_53A720(a1, item, a3, a4)
 	if v4 == 1 && uint8(AsObjectP(p1).ObjClass)&4 != 0 && sub_419E60((*nox_object_t)(p1)) == 0 {
-		v5 := (*[4]uint32)(pi)[3]
+		v5 := uint32(AsObjectP(pi).ObjSubClass)
 		var msg string
 		var snd int32
 		switch {

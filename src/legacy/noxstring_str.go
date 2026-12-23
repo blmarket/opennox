@@ -15,7 +15,7 @@ import (
 // code that calls them.
 
 func wcsAt(s *C.wchar2_t, i uintptr) *C.wchar2_t {
-	return &(*[1 << 20]C.wchar2_t)(unsafe.Pointer(s))[i]
+	return (*C.wchar2_t)(unsafe.Add(unsafe.Pointer(s), i*unsafe.Sizeof(C.wchar2_t(0)))) //pointeraudit:ignore NUL-terminated C wide string has no known length.
 }
 
 //export nox_itow
@@ -177,9 +177,9 @@ func noxCmpSign(v int) C.int {
 
 //export nox_strcmpi
 func nox_strcmpi(l, r *C.char) C.int {
-	lb, rb := (*[1 << 24]byte)(unsafe.Pointer(l)), (*[1 << 24]byte)(unsafe.Pointer(r))
+	lp, rp := unsafe.Pointer(l), unsafe.Pointer(r)
 	for i := 0; ; i++ {
-		a, b := lb[i], rb[i]
+		a, b := cByteAt(lp, i), cByteAt(rp, i)
 		if a == 0 || b == 0 || (a != b && noxTolower(a) != noxTolower(b)) {
 			return noxCmpSign(noxTolower(a) - noxTolower(b))
 		}
@@ -193,9 +193,9 @@ func nox_strnicmp(l, r *C.char, sz C.int) C.int {
 		return 0
 	}
 	n--
-	lb, rb := (*[1 << 24]byte)(unsafe.Pointer(l)), (*[1 << 24]byte)(unsafe.Pointer(r))
+	lp, rp := unsafe.Pointer(l), unsafe.Pointer(r)
 	for i := 0; ; i++ {
-		a, b := lb[i], rb[i]
+		a, b := cByteAt(lp, i), cByteAt(rp, i)
 		if a == 0 || b == 0 || n == 0 || (a != b && noxTolower(a) != noxTolower(b)) {
 			return noxCmpSign(noxTolower(a) - noxTolower(b))
 		}

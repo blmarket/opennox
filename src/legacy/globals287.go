@@ -1117,9 +1117,9 @@ func sub_4EC720() {
 								if (v14 & 0x1000) != 0 {
 									C.nox_xxx_rechargeItem_53C520(C.int(uintptr(unsafe.Pointer(v13))), 100)
 								} else if (v14&0x1000000) != 0 && (C.nox_xxx_weaponInventoryEquipFlags_415820(asObjectC(v13))&0x82) != 0 {
-									v15 := v13.UseData.Ptr
-									(*[2]byte)(v15)[1] = uint8(v0.field_48)
-									(*[2]byte)(v15)[0] = uint8(v0.field_49)
+									v15 := (*mapAmmoUse)(v13.UseData.Ptr)
+									v15.Field1 = uint8(v0.field_48)
+									v15.Field0 = uint8(v0.field_49)
 								}
 								v16 := AsObjectP(unsafe.Pointer(uintptr(v0.obj)))
 								if v17 := v16.HealthData; v17 != nil {
@@ -1154,9 +1154,9 @@ func sub_4EC720() {
 				C.nox_xxx_modifSetItemAttrs_4E4990(v5, (*C.int)(unsafe.Pointer(&v0.modifiers[0])))
 			}
 			if (uint32(v6.ObjClass)&0x1000000) != 0 && (C.nox_xxx_weaponInventoryEquipFlags_415820(v5)&0x82) != 0 {
-				v8 := v6.UseData.Ptr
-				(*[2]byte)(v8)[1] = uint8(v0.field_48)
-				(*[2]byte)(v8)[0] = uint8(v0.field_49)
+				v8 := (*mapAmmoUse)(v6.UseData.Ptr)
+				v8.Field1 = uint8(v0.field_48)
+				v8.Field0 = uint8(v0.field_49)
 			}
 			C.nox_xxx_aud_501960(283, v5, 0, 0)
 		}

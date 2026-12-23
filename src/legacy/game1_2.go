@@ -5,9 +5,12 @@ package legacy
 */
 import "C"
 import (
+	"bytes"
+	"strings"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of GAME1_2.c, client__gui__window.c and GAME1_3.c, ported to Go. They keep their C
@@ -119,21 +122,26 @@ func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 	return C.int(res)
 }
 
+type paletteRGBGame12 struct{ R, G, B byte }
+type paletteRGBXGame12 struct{ R, G, B, X byte }
+
 //export sub_435120
 func sub_435120(a1, a2 unsafe.Pointer) {
 	// RGB to RGBX (with 4) of 256 colors.
-	dst, src := (*[256][4]byte)(a1), (*[256][3]byte)(a2)
+	dst := unsafe.Slice((*paletteRGBXGame12)(a1), 256)
+	src := unsafe.Slice((*paletteRGBGame12)(a2), 256)
 	for i, c := range src {
-		dst[i] = [4]byte{c[0], c[1], c[2], 4}
+		dst[i] = paletteRGBXGame12{c.R, c.G, c.B, 4}
 	}
 }
 
 //export sub_435150
 func sub_435150(a1 *C.uint8_t, a2 *C.char) {
 	// RGBX to RGB of 256 colors.
-	dst, src := (*[256][3]byte)(unsafe.Pointer(a1)), (*[256][4]byte)(unsafe.Pointer(a2))
+	dst := unsafe.Slice((*paletteRGBGame12)(unsafe.Pointer(a1)), 256)
+	src := unsafe.Slice((*paletteRGBXGame12)(unsafe.Pointer(a2)), 256)
 	for i, c := range src {
-		dst[i] = [3]byte{c[0], c[1], c[2]}
+		dst[i] = paletteRGBGame12{c.R, c.G, c.B}
 	}
 }
 
@@ -143,23 +151,17 @@ func nox_client_drawable_testBuff_4356C0(dr *C.nox_drawable, a2 C.char) C.bool {
 		return false
 	}
 	// The C code shifts by a2, which x86 takes modulo 32.
-	return C.bool((uint32(1)<<(uint32(a2)&31))&(*[32]uint32)(unsafe.Pointer(dr))[31] != 0)
+	return C.bool((uint32(1)<<(uint32(a2)&31))&AsDrawableP(unsafe.Pointer(dr)).Buffs != 0)
 }
 
 // cstrstr is strstr of C, for a Go string to find.
 func cstrstr(s unsafe.Pointer, sub string) unsafe.Pointer {
-	b := (*[1 << 24]byte)(s)
-	for off := 0; ; off++ {
-		i := 0
-		for ; i < len(sub) && b[off+i] == sub[i]; i++ {
-		}
-		if i == len(sub) {
-			return unsafe.Pointer(&b[off])
-		}
-		if b[off] == 0 {
-			return nil
-		}
+	n := alloc.StrLen((*byte)(s))
+	b := unsafe.Slice((*byte)(s), n+1)
+	if i := strings.Index(unsafe.String(&b[0], n), sub); i >= 0 {
+		return unsafe.Pointer(&b[i])
 	}
+	return nil
 }
 
 //export sub_439CC0
@@ -223,10 +225,11 @@ func nox_xxx_wnd_46B280(a1, a2 C.int) C.int {
 	if a1 == 0 {
 		return -2
 	}
+	dst := (*uint32)(unsafe.Pointer(&AsWindowP(intPtr(a1)).DrawData().Window))
 	if a2 != 0 {
-		(*[14]uint32)(intPtr(a1))[13] = uint32(a2)
+		*dst = uint32(a2)
 	} else {
-		(*[14]uint32)(intPtr(a1))[13] = uint32(a1)
+		*dst = uint32(a1)
 	}
 	return 0
 }
@@ -252,29 +255,31 @@ func sub_43F0E0(a1 *C.uint32_t) C.int {
 //export sub_4466F0
 func sub_4466F0(a1 *C.char, a2 *C.uint8_t) *C.char {
 	// Copies the line at a1 to a2, and returns the next one, or nil at the end.
-	src := (*[1 << 24]byte)(unsafe.Pointer(a1))
-	dst := (*[1 << 24]byte)(unsafe.Pointer(a2))
-	dst[0] = 0
-	if src[0] == 0 {
+	srcPtr := (*byte)(unsafe.Pointer(a1))
+	n := alloc.StrLen(srcPtr)
+	src := unsafe.Slice(srcPtr, n+1)
+	if n == 0 {
+		*a2 = 0
 		return nil
 	}
-	for i := 0; ; i++ {
-		c := src[i]
-		switch c {
-		case 0:
-			dst[i] = 0
-			return nil
-		case '\n':
-			dst[i] = 0
-			return (*C.char)(unsafe.Pointer(&src[i+1]))
-		case '\r':
-			dst[i] = 0
-			next := i + 1
-			if src[next] == '\n' {
-				next++
-			}
-			return (*C.char)(unsafe.Pointer(&src[next]))
+	i := bytes.IndexAny(src[:n], "\r\n")
+	if i < 0 {
+		i = n
+	}
+	c := src[i]
+	dst := unsafe.Slice((*byte)(unsafe.Pointer(a2)), i+1)
+	copy(dst, src[:i])
+	dst[i] = 0
+	switch c {
+	case '\n':
+		return (*C.char)(unsafe.Pointer(&src[i+1]))
+	case '\r':
+		next := i + 1
+		if src[next] == '\n' {
+			next++
 		}
-		dst[i] = c
+		return (*C.char)(unsafe.Pointer(&src[next]))
+	default:
+		return nil
 	}
 }

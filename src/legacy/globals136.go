@@ -47,11 +47,11 @@ func sub_416720() {
 //export sub_4B94E0
 func sub_4B94E0(dr *nox_drawable) C.int {
 	// The value of the name (at 436) of the drawable dr of the flag 0x10000000 (at 112), or 0.
-	p := unsafe.Pointer(dr)
-	if (*[29]uint32)(p)[28]&0x10000000 == 0 {
+	d := AsDrawableP(unsafe.Pointer(dr))
+	if uint32(d.ObjClass)&0x10000000 == 0 {
 		return 0
 	}
-	return sub_4B9470((**C.char)((*[110]unsafe.Pointer)(p)[109]))
+	return sub_4B9470((**C.char)(intPtr(C.int(d.UnionEffect().Field_109))))
 }
 
 //export sub_43A920

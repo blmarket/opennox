@@ -25,8 +25,9 @@ func nox_xxx_scriptMonsterRoam_512930(obj *nox_object_t) {
 		(*server.AIStackItem)(v).Args[0] = uintptr(10)
 	}
 	if v := pushAction(p, 10, "nox_xxx_scriptMonsterRoam_512930"); v != nil {
-		(*server.AIStackItem)(v).Args[0] = uintptr(0)
-		(*[13]uint8)(v)[12] = uint8(asMonsterUpdate(ud).Field333)
+		item := (*server.AIStackItem)(v)
+		item.Args[0] = uintptr(0)
+		item.Args[2] = item.Args[2]&^0xFF | uintptr(uint8(asMonsterUpdate(ud).Field333))
 	}
 }
 
@@ -34,7 +35,7 @@ func nox_xxx_scriptMonsterRoam_512930(obj *nox_object_t) {
 func nox_xxx_unitSetFollow_5158C0(obj1, obj2 *nox_object_t) {
 	// Makes the monster obj1 (of no hunt, of 0x8000 at 16) follow (3) obj2, of its position.
 	a1, a2 := unsafe.Pointer(obj1), unsafe.Pointer(obj2)
-	if a1 == nil || a2 == nil || (*[9]uint8)(a1)[8]&2 == 0 || a1 == a2 || (*[5]uint32)(a1)[4]&0x8000 != 0 {
+	if a1 == nil || a2 == nil || uint8(AsObjectP(a1).ObjClass)&2 == 0 || a1 == a2 || uint32(AsObjectP(a1).ObjFlags)&0x8000 != 0 {
 		return
 	}
 	nox_xxx_monsterClearActionStack_50A3A0(obj1)

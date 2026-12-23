@@ -45,9 +45,10 @@ func sub_4C4EC0(a1 *C.uint32_t, a2 C.int) C.char {
 	if dr := (*C.nox_drawable)(*(*unsafe.Pointer)(memmap.PtrOff(0x852978, 8))); dr != nil && bool(nox_client_drawable_testBuff_4356C0(dr, 21)) {
 		return -1
 	}
-	p, q := unsafe.Pointer(a1), intPtr(a2)
-	v3 := int32((*[5]uint32)(q)[3] - (*[10]uint32)(p)[8]/2 - (*[10]uint32)(p)[4])
-	v4 := int32((*[5]uint32)(q)[4] - (*[10]uint32)(p)[9]/2 - (*[10]uint32)(p)[5])
+	vp := (*C.nox_draw_viewport_t)(unsafe.Pointer(a1))
+	dr := AsDrawableP(intPtr(a2))
+	v3 := int32(uint32(dr.PosVec.X) - uint32(vp.width)/2 - uint32(vp.field_4))
+	v4 := int32(uint32(dr.PosVec.Y) - uint32(vp.height)/2 - uint32(vp.field_5))
 	v5 := int32(128 - uint32((v3*v3+v4*v4)<<7)/memmap.Uint32(0x587000, 185464))
 	if v5 < 0 {
 		return 0

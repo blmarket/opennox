@@ -3,6 +3,7 @@ package legacy
 /*
 #include <stdlib.h>
 #include <string.h>
+#include "defs.h"
 */
 import "C"
 import (
@@ -67,6 +68,16 @@ func sub_4C2F20() *C.char {
 	return nil
 }
 
+type allyEntry78 struct {
+	ID     uint32
+	Field4 uint8
+	_      byte
+	X      uint16
+	Y      uint16
+	_      [2]byte
+	Active uint32
+}
+
 //export sub_495060
 func sub_495060(a1 C.int, a2, a3 C.short) C.int {
 	// Whether the ally a1 is in use, or else whether it is added (at a free one, of (a2, a3)).
@@ -79,11 +90,12 @@ func sub_495060(a1 C.int, a2, a3 C.short) C.int {
 	if p == nil {
 		return 0
 	}
-	(*[5]uint16)(p)[3] = uint16(a2)
-	(*[5]uint16)(p)[4] = uint16(a3)
-	(*[4]uint32)(p)[3] = 1
-	(*[5]uint8)(p)[4] = 0
-	*(*uint32)(p) = uint32(a1)
+	e := (*allyEntry78)(p)
+	e.X = uint16(a2)
+	e.Y = uint16(a3)
+	e.Active = 1
+	e.Field4 = 0
+	e.ID = uint32(a1)
 	return 1
 }
 
@@ -93,7 +105,7 @@ func sub_456E40(a1, a2 C.int) C.int {
 	// a2, or -1.
 	i := C.int(0)
 	for p := listNext(memmap.PtrOff(0x5D4594, 1045652)); p != nil; p = listNext(p) {
-		if (*[16]uint32)(p)[15] == uint32(a1) {
+		if uint32((*C.nox_playrlst_item_t)(p).field_60) == uint32(a1) {
 			if a2 != 0 {
 				nox_common_list_remove_425920(p)
 				C.free(p)

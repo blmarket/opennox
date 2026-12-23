@@ -31,7 +31,7 @@ func sub_4E22A0(a1, a2, a3, a4 C.int, a5 C.float, a6 C.int) C.int {
 	var i uintptr
 	for i = uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); i != 0; i = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(i)).InvNextItem)) {
 		pi := unsafe.Pointer(i)
-		if (*[5]uint32)(pi)[4]&0x100 != 0 && uint32(a4)&(*[5]uint32)(pi)[3] != 0 {
+		if uint32(AsObjectP(pi).ObjFlags)&0x100 != 0 && uint32(a4)&uint32(AsObjectP(pi).ObjSubClass) != 0 {
 			break
 		}
 	}
@@ -66,16 +66,16 @@ func sub_4E23C0(a1, a2, a3, a4, a5 C.int) C.int {
 		defer freeA3a()
 		if a3 == 0 {
 			p2 := intPtr(a2)
-			a3a.field_0 = C.float((*[20]float32)(p2)[18])
-			a3a.field_4 = C.float((*[20]float32)(p2)[19])
+			a3a.field_0 = C.float(AsObjectP(p2).PrevPos.X)
+			a3a.field_4 = C.float(AsObjectP(p2).PrevPos.Y)
 		} else {
 			p3 := intPtr(a3)
-			a3a.field_0 = C.float((*[20]float32)(p3)[18])
-			a3a.field_4 = C.float((*[20]float32)(p3)[19])
+			a3a.field_0 = C.float(AsObjectP(p3).PrevPos.X)
+			a3a.field_4 = C.float(AsObjectP(p3).PrevPos.Y)
 		}
 		if C.nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), C.int(int16(uint16(AsObjectP(p1).Direction1))), a3a)&1 != 0 {
-			v8 := AsObjectP(p1).UpdateData
-			if C.nox_xxx_mobActionGet_50A020(a1) == 21 && uint32((*[482]uint8)(v8)[481]) > uint32((*[482]uint8)(v8)[480]>>1) {
+			v8 := asMonsterUpdate(AsObjectP(p1).UpdateData)
+			if C.nox_xxx_mobActionGet_50A020(a1) == 21 && uint32(v8.Field120_1) > uint32(v8.Field120_0>>1) {
 				nox_xxx_aud_501960(878, (*C.nox_object_t)(p1), 0, 0)
 				return 1
 			}
@@ -146,9 +146,9 @@ func nox_xxx_damageMonsterGen_4E27D0(a1, a2, a3, a4, a5 C.int) C.int {
 	}
 	v8 := uint32(AsObjectP(p1).ObjFlags)
 	if v8&0x8000 == 0 && v8&0x20 == 0 {
-		v9 := unsafe.Pointer(AsObjectP(p1).HealthData)
-		v10 := int32(*(*uint16)(v9))
-		v14 := float32(float64((*[3]uint16)(v9)[2]) * 0.333)
+		v9 := AsObjectP(p1).HealthData
+		v10 := int32(v9.Cur)
+		v14 := float32(float64(v9.Max) * 0.333)
 		if v10 > int32(nox_float2int(C.float(v14))) {
 			v15 := float32(float64(AsObjectP(p1).HealthData.Max) * 0.66600001)
 			if v10 <= int32(nox_float2int(C.float(v15))) {
@@ -192,17 +192,17 @@ func sub_4E3DD0() C.short {
 		p1 := unsafe.Pointer(v1)
 		v0 = uint32(AsObjectP(p1).ObjClass)
 		if v0&0x20000 != 0 && uint32(AsObjectP(p1).ObjFlags)&0x8000 == 0 {
-			hpPtr := unsafe.Pointer(AsObjectP(p1).HealthData)
-			v0 = uint32(uintptr(hpPtr))
-			v4 := (*[3]uint16)(hpPtr)[2]
+			hpPtr := AsObjectP(p1).HealthData
+			v0 = uint32(uintptr(unsafe.Pointer(hpPtr)))
+			v4 := hpPtr.Max
 			if v4 != 0 {
-				cur := *(*uint16)(hpPtr)
+				cur := hpPtr.Cur
 				v0 = (v0 & 0xFFFF0000) | uint32(cur)
 				if cur != 0 && cur == v4 {
-					v5 := nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd))
-					v15 := float32(float64(C.sub_4E40F0()) * float64((*[3]uint16)(v5)[2]))
+					v5 := (*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd)))
+					v15 := float32(float64(C.sub_4E40F0()) * float64(v5.Max))
 					v6 := uint16(nox_float2int16_abs(C.float(v15)))
-					v16 := float32(float64(C.sub_4E40F0()) * float64(*(*uint16)(v5)))
+					v16 := float32(float64(C.sub_4E40F0()) * float64(v5.Cur))
 					v7 := uint16(nox_float2int16_abs(C.float(v16)))
 					if v7 == 0 {
 						v7 = 1
@@ -223,21 +223,21 @@ func sub_4E3DD0() C.short {
 		} else if v0&2 != 0 {
 			v0 = uint32(AsObjectP(p1).ObjFlags)
 			if v0&0x8000 == 0 {
-				hpPtr := unsafe.Pointer(AsObjectP(p1).HealthData)
-				v0 = uint32(uintptr(hpPtr))
-				v8 := (*[3]uint16)(hpPtr)[2]
+				hpPtr := AsObjectP(p1).HealthData
+				v0 = uint32(uintptr(unsafe.Pointer(hpPtr)))
+				v8 := hpPtr.Max
 				if v8 != 0 {
-					cur := *(*uint16)(hpPtr)
+					cur := hpPtr.Cur
 					v0 = (v0 & 0xFFFF0000) | uint32(cur)
 					if cur != 0 && cur == v8 {
-						v0a := nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd))
+						v0a := (*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd)))
 						v9 := AsObjectP(p1).UpdateData
-						v10 := unsafe.Pointer(asMonsterUpdate(v9).MonsterDef)
+						v10 := asMonsterUpdate(v9).MonsterDef
 						var baseHP uint16
 						if v10 != nil {
-							baseHP = (*[37]uint16)(v10)[36]
+							baseHP = uint16(v10.HealthQuest72)
 						} else {
-							baseHP = (*[3]uint16)(v0a)[2]
+							baseHP = v0a.Max
 						}
 						v0 = (v0 & 0xFFFF0000) | uint32(baseHP)
 						if int8(uint8(asMonsterUpdate(v9).StatusFlags)) >= 0 {

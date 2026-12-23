@@ -75,8 +75,8 @@ func tileEdges() *[64]tileEdgeDef {
 	return memmap.PtrT[[64]tileEdgeDef](0x85B3FC, 28644)
 }
 
-func floorColumn(x int32) *[128]floorCell {
-	return (*[128]floorCell)(C.g315_grid_col(C.int(x)))
+func floorColumn(x int32) []floorCell {
+	return unsafe.Slice((*floorCell)(C.g315_grid_col(C.int(x))), 128)
 }
 
 //export nox_xxx_tileDrawMB_481C20_A
@@ -238,9 +238,8 @@ func nox_xxx_tileDrawMB_481C20_B(vp *C.nox_draw_viewport_t, v78 C.int) {
 
 //export nox_xxx_tileDrawImpl_4826A0
 func nox_xxx_tileDrawImpl_4826A0(vp *C.nox_draw_viewport_t) C.int {
-	a1 := (*[6]int32)(unsafe.Pointer(vp))
-	v1 := a1[4] - a1[0]
-	v2 := a1[5] - a1[1]
+	v1 := int32(vp.field_4 - vp.x1)
+	v2 := int32(vp.field_5 - vp.y1)
 	C.dword_5d4594_3798836 = 0
 	C.dword_5d4594_3798840 = 0
 	C.sub_481410()

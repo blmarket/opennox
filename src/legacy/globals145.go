@@ -6,7 +6,11 @@ package legacy
 #include <string.h>
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the random numbers of the generation of the maps, and the parses of the data of the
 // updates and the collides of the types of the objects, ported to Go. They keep their C names and
@@ -53,24 +57,32 @@ func nox_xxx_mapGenRandFunc2_526B00(a1, a2 C.int) C.int {
 //export sub_5365B0
 func sub_5365B0(a1 *C.char, a2 C.int) C.int {
 	// Parses the sounds (at 36 and 40) of the words of a1.
-	p := intPtr(a2)
+	d := (*server.TriggerUpdateData)(intPtr(a2))
 	if v := C.strtok(a1, space); v != nil {
-		(*[11]uint32)(p)[9] = uint32(nox_xxx_utilFindSound_40AF50(v))
+		d.PressSound = uint32(nox_xxx_utilFindSound_40AF50(v))
 	}
 	if v := C.strtok(nil, space); v != nil {
-		(*[11]uint32)(p)[10] = uint32(nox_xxx_utilFindSound_40AF50(v))
+		d.ReleaseSound = uint32(nox_xxx_utilFindSound_40AF50(v))
 	}
 	return 1
 }
+
+type collideDamage145 struct {
+	Amount uint8
+	_      [3]byte
+	Type   uint32
+}
+
+var _ = [1]struct{}{}[4-unsafe.Offsetof(collideDamage145{}.Type)]
 
 //export nox_xxx_collideDamageLoad_536E10
 func nox_xxx_collideDamageLoad_536E10(a1 *C.char, a2 C.int) C.int {
 	// Parses the amount (at 0) and the type of the damage (at 4) of the words of a1. Whether of a
 	// type.
-	p := intPtr(a2)
-	*(*uint8)(p) = uint8(C.atoi(C.strtok(a1, space)))
+	d := (*collideDamage145)(intPtr(a2))
+	d.Amount = uint8(C.atoi(C.strtok(a1, space)))
 	v := nox_xxx_parseDamageTypeByName_4E0A00(C.strtok(nil, space))
-	(*[2]uint32)(p)[1] = uint32(v)
+	d.Type = uint32(v)
 	return C.int(bool2int(v != 18))
 }
 
@@ -84,8 +96,8 @@ func sub_536E50(a1 *C.char, a2 *C.uint8_t) C.int {
 //export sub_536E80
 func sub_536E80(a1 *C.char, a2 *C.int) C.int {
 	// Parses the numbers (both of the first word, as the C code) of a1.
-	p := unsafe.Pointer(a2)
-	*a2 = C.atoi(C.strtok(a1, space))
-	(*[2]uint32)(p)[1] = uint32(C.atoi(C.strtok(a1, space)))
+	s := unsafe.Slice(a2, 2)
+	s[0] = C.atoi(C.strtok(a1, space))
+	s[1] = C.atoi(C.strtok(a1, space))
 	return 1
 }

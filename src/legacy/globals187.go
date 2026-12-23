@@ -15,6 +15,7 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
@@ -31,29 +32,33 @@ func sub_454120() C.char {
 	// at 1045480) from its first one shown, and hides the ones of no titles. Sets their flag 4 (of
 	// their draw data, at 36) for the spells of the titles set in the flags of the spells (at
 	// 1045488), and clears it of the others. The low byte of the flags of the last one.
-	lst := intPtr(C.int((*[9]uint32)(intPtr(C.int(C.dword_5d4594_1045480)))[8]))
-	v1 := 524 * uint32(sub_4A4800(C.int(uintptr(lst))))
+	lst := (*gui.ScrollListBoxData)(winAt(C.dword_5d4594_1045480).widget_data)
+	v1 := 524 * uint32(sub_4A4800(C.int(uintptr(unsafe.Pointer(lst)))))
 	var v6 uint32
 	for v0 := 1120; v0 <= 1133; v0++ {
 		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045484), v0)
 		v3 := 0
 		// (The title of none only at the end of the memory, as in C.)
-		if it := (*[7]uint32)(lst)[6] + v1; it != 0xFFFFFFFC && (*[3]uint16)(intPtr(C.int(it)))[2] != 0 {
-			v3 = nox_xxx_spellByTitle_424960((*wchar2_t)(intPtr(C.int(it + 4))))
-			nox_window_set_hidden(v2, 0)
+		if it := uint32(uintptr(unsafe.Pointer(lst.Items))) + v1; it != 0xFFFFFFFC {
+			item := (*gui.ScrollListBoxItem)(intPtr(C.int(it)))
+			if item.Text[0] != 0 {
+				v3 = nox_xxx_spellByTitle_424960((*wchar2_t)(unsafe.Pointer(&item.Text[0])))
+				nox_window_set_hidden(v2, 0)
+			} else {
+				nox_window_set_hidden(v2, 1)
+			}
 		} else {
 			nox_window_set_hidden(v2, 1)
 		}
 		v1 += 524
 		set := v3 != 0 && sub_454000(C.int(uintptr(memmap.PtrOff(0x5D4594, 1045488))), C.int(v3)) != 0
-		w := unsafe.Pointer(v2)
-		v6 = (*[10]uint32)(w)[9]
+		v6 = uint32(v2.draw_data.field_0)
 		if set {
 			v6 |= 4
 		} else {
 			v6 &^= 4
 		}
-		(*[10]uint32)(w)[9] = v6
+		v2.draw_data.field_0 = C.uint(v6)
 	}
 	return C.char(v6)
 }
@@ -66,7 +71,7 @@ func sub_453750() C.char {
 	// at 1045460, as a signed int), and hides the others. Sets the flag 4 (of their draw data, at
 	// 36) of the shown ones for the objects set (sub_453080), and clears it of the others. The low
 	// byte of the flags of the last one, or of the result of its hide.
-	v0 := int32(sub_4A4800(C.int((*[9]uint32)(intPtr(C.int(C.dword_5d4594_1045464)))[8])))
+	v0 := int32(sub_4A4800(C.int(uintptr(winAt(C.dword_5d4594_1045464).widget_data))))
 	var v4 uint32
 	for i := 1520; i <= 1533; i++ {
 		j := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045468), i)
@@ -79,14 +84,13 @@ func sub_453750() C.char {
 		} else {
 			nox_window_set_hidden(j, 0)
 			set := sub_453080(C.char(v0)) != 0
-			w := unsafe.Pointer(j)
-			v4 = (*[10]uint32)(w)[9]
+			v4 = uint32(j.draw_data.field_0)
 			if set {
 				v4 |= 4
 			} else {
 				v4 &^= 4
 			}
-			(*[10]uint32)(w)[9] = v4
+			j.draw_data.field_0 = C.uint(v4)
 		}
 		v0++
 	}
@@ -99,7 +103,7 @@ func sub_459560(a1 C.int) C.int {
 	// than a1, then the one of a1, to the end of the children of the parent of the one of a1 (at
 	// 396), or of the windows of the top of none.
 	v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1046492), int(a1))
-	v2 := (*nox_window)((*[100]unsafe.Pointer)(unsafe.Pointer(v1))[99])
+	v2 := v1.parent
 	move := func(id int) {
 		w := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1046492), id)
 		sub_46B120(w, nil)
@@ -169,11 +173,10 @@ func sub_4BDF90(a1 *C.int) C.int {
 	// Sets the settings of the servers of a1: the flags of the spells (of 20 bytes, at 24), and
 	// the bytes (at 44) and the word (at 48) of the flags of the objects; then calls the function
 	// (of the table at 180016) of the current list (at 1316704), if any. Its result, or 0.
-	p := unsafe.Pointer(a1)
 	s := unsafe.Slice(a1, 13)
 	sub_453F70(unsafe.Pointer(&s[6]))
 	sub_4535E0(&s[11])
-	sub_4535F0(C.int((*[13]uint32)(p)[12]))
+	sub_4535F0(s[12])
 	var result C.int
 	if fnc := *memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(C.dword_5d4594_1316704))); fnc != nil {
 		result = C.int(ccall.CallIntVoid(fnc))

@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the pops of the actions of the monsters, the hostile mimics of the players, and the
@@ -27,10 +28,10 @@ func sub_4E8110(a1 C.int) *C.char {
 		return nil
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; o = nox_server_getNextObject_4DA7A0(o) {
-		p := unsafe.Pointer(o)
-		(*[37]uint32)(p)[36] = (*[37]uint32)(p)[36] &^ v1
-		(*[37]uint32)(p)[35] = (*[37]uint32)(p)[35] &^ v1
-		if (*[9]uint8)(p)[8]&6 == 0 {
+		obj := AsObjectP(unsafe.Pointer(o))
+		obj.Field36 &^= v1
+		obj.Field35 &^= v1
+		if uint8(obj.ObjClass)&6 == 0 {
 			continue
 		}
 		unit := unsafe.Pointer(AsPlayerP(pl).PlayerUnit)
@@ -38,12 +39,23 @@ func sub_4E8110(a1 C.int) *C.char {
 			continue
 		}
 		if nox_xxx_unitIsHostileMimic_4E7F90((*nox_object_t)(unit), o) == 1 {
-			(*[37]uint32)(p)[36] = (*[37]uint32)(p)[36] | v1
-			(*[37]uint32)(p)[35] = (*[37]uint32)(p)[35] | v1
+			obj.Field36 |= v1
+			obj.Field35 |= v1
 		}
 	}
 	return nil
 }
+
+type modAllowEntry151 struct {
+	_               [16]byte
+	DisallowArmor   uint32
+	DisallowWeapons uint32
+}
+
+var (
+	_ = [1]struct{}{}[16-unsafe.Offsetof(modAllowEntry151{}.DisallowArmor)]
+	_ = [1]struct{}{}[20-unsafe.Offsetof(modAllowEntry151{}.DisallowWeapons)]
+)
 
 //export sub_4F28C0
 func sub_4F28C0(a1 C.int) C.int {
@@ -52,7 +64,7 @@ func sub_4F28C0(a1 C.int) C.int {
 	// flags of the item in the flags of the modifier (at 28 for weapons, of the class 0x1000000,
 	// else at 32), and not in the flags of the entry (at 20 for weapons, else at 16).
 	p := intPtr(a1)
-	v1 := (*[2]unsafe.Pointer)(AsObjectP(p).InitData)[1]
+	v1 := (*server.ModifierInitData)(AsObjectP(p).InitData).Modifiers[1]
 	if v1 == nil {
 		return 1
 	}
@@ -67,18 +79,18 @@ func sub_4F28C0(a1 C.int) C.int {
 		return 0
 	}
 	v3 := uintptr(0)
-	for memmap.Uint32(0x587000, 210996+24*v3) != uint32(uintptr(v1)) {
+	for memmap.Uint32(0x587000, 210996+24*v3) != uint32(uintptr(unsafe.Pointer(v1))) {
 		v3++
 		if memmap.Uint32(0x587000, 211000+24*v3) == 0 {
 			return 0
 		}
 	}
-	e := memmap.PtrOff(0x587000, 210992+24*v3)
+	e := (*modAllowEntry151)(memmap.PtrOff(0x587000, 210992+24*v3))
 	if weapon {
-		if v2&(*[9]uint32)(v1)[7] == 0 || v2&(*[6]uint32)(e)[5] != 0 {
+		if v2&v1.AllowWeapons28 == 0 || v2&e.DisallowWeapons != 0 {
 			return 0
 		}
-	} else if v2&(*[9]uint32)(v1)[8] == 0 || v2&(*[6]uint32)(e)[4] != 0 {
+	} else if v2&v1.AllowArmor32 == 0 || v2&e.DisallowArmor != 0 {
 		return 0
 	}
 	return 1

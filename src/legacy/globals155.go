@@ -10,6 +10,17 @@ import (
 // Functions of the reports of the healths and the manas of the players, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
+type playerReportFrames155 struct {
+	_           [2176]byte
+	HealthFrame uint32 // 544, 2176
+	ManaFrame   uint32 // 545, 2180
+}
+
+var (
+	_ = [1]struct{}{}[2176-unsafe.Offsetof(playerReportFrames155{}.HealthFrame)]
+	_ = [1]struct{}{}[2180-unsafe.Offsetof(playerReportFrames155{}.ManaFrame)]
+)
+
 // absInt is the absolute value of v.
 func absInt(v int) int {
 	if v < 0 {
@@ -31,10 +42,10 @@ func sub_528030(a1 C.int) C.short {
 	ind := C.int(AsPlayerP(pl).PlayerInd)
 	frame, fps := gameFrame(), gameFPS()
 	if asPlayerUpdate(ud).Field2_1 != *(*uint16)(hp) {
-		if absInt(int(*(*uint16)(hp))-int(asPlayerUpdate(ud).Field2_1)) >= int((*server.HealthData)(hp).Max)/10 || frame-(*[545]uint32)(pl)[544] > uint32(int32(fps)>>2) {
+		if absInt(int(*(*uint16)(hp))-int(asPlayerUpdate(ud).Field2_1)) >= int((*server.HealthData)(hp).Max)/10 || frame-(*playerReportFrames155)(pl).HealthFrame > uint32(int32(fps)>>2) {
 			nox_xxx_netSendPlrHealthToTeam_4D86E0(ind)
 			asPlayerUpdate(ud).Field2_1 = *(*uint16)(unsafe.Pointer(AsObjectP(p).HealthData))
-			(*[546]uint32)(unsafe.Pointer(asPlayerUpdate(ud).Player))[544] = gameFrame()
+			(*playerReportFrames155)(unsafe.Pointer(asPlayerUpdate(ud).Player)).HealthFrame = gameFrame()
 		}
 	}
 	// (The C code compares the last mana to the mana as a short: of the manas of 0x8000 and up,
@@ -43,10 +54,10 @@ func sub_528030(a1 C.int) C.short {
 	if int(asPlayerUpdate(ud).ManaPrev) == int(res) {
 		return C.short(res)
 	}
-	if absInt(int(asPlayerUpdate(ud).ManaCur)-int(asPlayerUpdate(ud).ManaPrev)) >= int(asPlayerUpdate(ud).ManaMax)/10 || frame-(*[546]uint32)(unsafe.Pointer(asPlayerUpdate(ud).Player))[545] > fps>>2 {
+	if absInt(int(asPlayerUpdate(ud).ManaCur)-int(asPlayerUpdate(ud).ManaPrev)) >= int(asPlayerUpdate(ud).ManaMax)/10 || frame-(*playerReportFrames155)(unsafe.Pointer(asPlayerUpdate(ud).Player)).ManaFrame > fps>>2 {
 		nox_xxx_netReportMana_4D8930(ind, a1)
 		asPlayerUpdate(ud).ManaPrev = asPlayerUpdate(ud).ManaCur
-		(*[546]uint32)(unsafe.Pointer(asPlayerUpdate(ud).Player))[545] = gameFrame()
+		(*playerReportFrames155)(unsafe.Pointer(asPlayerUpdate(ud).Player)).ManaFrame = gameFrame()
 		return C.short(uint16(gameFrame()))
 	}
 	return 0

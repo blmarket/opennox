@@ -63,7 +63,7 @@ func sub_52F2E0(raw C.float) C.int {
 	if nox_xxx_unitGetMaxHP_4EE7A0(C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Target48))))) == nox_xxx_unitGetHP_4EE780(target) {
 		return 1
 	}
-	total := (*[19]float32)(p)[18] + *memmap.PtrFloat32(0x587000, 260360+4*uintptr(asDurSpell(p).Level))
+	total := math.Float32frombits(uint32(asDurSpell(p).Field72)) + *memmap.PtrFloat32(0x587000, 260360+4*uintptr(asDurSpell(p).Level))
 	if uint8(AsObjectP(src).ObjClass)&4 != 0 {
 		switch uint8(AsPlayerP(unitPlayerInfo(src)).PlayerClass()) {
 		case 0:
@@ -75,7 +75,7 @@ func sub_52F2E0(raw C.float) C.int {
 		}
 	}
 	amount := nox_float2int(C.float(total))
-	(*[19]float32)(p)[18] = total - float32(amount)
+	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	nox_xxx_unitAdjustHP_4EE460(target, amount)
 	nox_xxx_playerManaSub_4EEBF0(id, 1)
 	return 0
@@ -106,9 +106,9 @@ func sub_52F460(raw C.float) C.int {
 		return 1
 	}
 	rate := GetServer().S().Balance.FloatInd("ChannelLifeCoeff", int(asDurSpell(p).Level)-1)
-	total := float32(rate + float64((*[19]float32)(p)[18]))
+	total := float32(rate + float64(math.Float32frombits(uint32(asDurSpell(p).Field72))))
 	amount := nox_float2int(C.float(total))
-	(*[19]float32)(p)[18] = total - float32(amount)
+	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	nox_xxx_playerManaAdd_4EEB80(target, C.short(amount))
 	nox_xxx_unitDamageClear_4EE5E0(caster, 1)
 	return 0
@@ -117,8 +117,8 @@ func sub_52F460(raw C.float) C.int {
 //export nox_xxx_castShield1_52F5A0
 func nox_xxx_castShield1_52F5A0(raw *C.uint32_t) C.int {
 	sd := (*server.DurSpell)(unsafe.Pointer(raw))
-	dst := sd.Target48.CObj()
-	if dst == nil || (*[5]uint32)(dst)[4]&0x8020 != 0 || (*[13]uint8)(dst)[8]&6 == 0 || (*[13]uint8)(dst)[8]&2 != 0 && (*[13]uint8)(dst)[12]&4 != 0 {
+	target := sd.Target48
+	if target == nil || uint32(target.ObjFlags)&0x8020 != 0 || uint8(target.ObjClass)&6 == 0 || uint8(target.ObjClass)&2 != 0 && uint8(target.ObjSubClass)&4 != 0 {
 		return 1
 	}
 	bal := &GetServer().S().Balance
@@ -132,8 +132,8 @@ func nox_xxx_castShield1_52F5A0(raw *C.uint32_t) C.int {
 
 //export sub_52F670
 func sub_52F670(id C.int) C.int {
-	if dst := (*[13]unsafe.Pointer)(intPtr(id))[12]; dst != nil {
-		return nox_xxx_spellBuffOff_4FF5B0((*nox_object_t)(dst), 26)
+	if dst := asDurSpell(intPtr(id)).Target48; dst != nil {
+		return nox_xxx_spellBuffOff_4FF5B0(asObjectC(dst), 26)
 	}
 	return 0
 }
@@ -146,7 +146,7 @@ func nox_xxx_unitShield_52F690(id, amount C.int) {
 		if sd.Target48 != target || spell.ID(sd.Spell) != spell.SPELL_SHIELD {
 			continue
 		}
-		if target != nil && (*[5]uint32)(target.CObj())[4]&0x8020 == 0 && sd.Field72 > int32(amount) {
+		if target != nil && uint32(target.ObjFlags)&0x8020 == 0 && sd.Field72 > int32(amount) {
 			sd.Field72 -= int32(amount)
 		} else {
 			dur.CancelSpell(sd)
@@ -177,20 +177,24 @@ func nox_xxx_unitShieldReduceDamage_52F710(id C.int, damage *C.int, owner, sourc
 		nox_xxx_unitShield_52F690(id, *damage)
 		return
 	}
-	if uint8(AsObjectP(dst).ObjClass)&4 != 0 && uint8(AsPlayerP(unitPlayerInfo(dst)).PlayerClass()) == 0 && (*[89]uint8)(AsObjectP(dst).UpdateData)[88] == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), C.int(int16(uint16(AsObjectP(dst).Direction1))), (*C.float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
+	if uint8(AsObjectP(dst).ObjClass)&4 != 0 && uint8(AsPlayerP(unitPlayerInfo(dst)).PlayerClass()) == 0 && asPlayerUpdate(AsObjectP(dst).UpdateData).State == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), C.int(int16(uint16(AsObjectP(dst).Direction1))), (*C.float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
 		*damage = 1
 	} else {
 		nox_xxx_unitSetHP_4E4560(unit, 2)
 		*damage = 0
 	}
 	nox_xxx_unitShield_52F690(id, 999999)
-	(*[131]uint32)(dst)[130] = uint32(source)
+	AsObjectP(dst).Obj130 = AsObjectP(src)
 	AsObjectP(dst).Field131 = uint32(owner)
 	AsObjectP(dst).Frame134 = gameFrame()
 }
 
 //export nox_xxx_onStartLightning_52F820
 func nox_xxx_onStartLightning_52F820(id C.int) C.int {
+	type staffFlagsUse373 struct {
+		_     [96]byte
+		Flags uint8
+	}
 	p := intPtr(id)
 	asDurSpell(p).Field72 = int32(0)
 	asDurSpell(p).Field76 = uintptr(0)
@@ -199,9 +203,9 @@ func nox_xxx_onStartLightning_52F820(id C.int) C.int {
 		nox_xxx_spellCancelDurSpell_4FEB10(24, (*nox_object_t)(src))
 	}
 	if asDurSpell(p).Flag20 == 0 && uint8(AsObjectP(src).ObjClass)&4 != 0 {
-		if item := (*[27]unsafe.Pointer)(AsObjectP(src).UpdateData)[26]; item != nil && uint32(AsObjectP(item).ObjSubClass)&0x40000 != 0 && (*[97]uint8)(AsObjectP(item).UseData.Ptr)[96]&4 != 0 {
+		if item := u32Ptr(asPlayerUpdate(AsObjectP(src).UpdateData).Field26); item != nil && uint32(AsObjectP(item).ObjSubClass)&0x40000 != 0 && (*staffFlagsUse373)(AsObjectP(item).UseData.Ptr).Flags&4 != 0 {
 			asDurSpell(p).Field72 = int32(uint32(uintptr(item)))
-			(*[89]uint8)(p)[88] = uint8(asDurSpell(p).Flags88) | 2
+			asDurSpell(p).Flags88 |= 2
 		}
 	}
 	op := byte(129)

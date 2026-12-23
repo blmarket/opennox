@@ -121,28 +121,43 @@ func nox_xxx_polygonSetAngle_420D40(a1, a2 C.int, a3 C.uint, a4 C.int) *C.uint {
 //export sub_421430
 func sub_421430() unsafe.Pointer {
 	// Resets the 255 polygons (of 140 bytes), and frees their two buffers if they are owned.
+	type mapPolygonRaw12 struct {
+		Scripts   uint32
+		_         [76]byte
+		ID        uint32
+		Active    uint32
+		_         [20]byte
+		Indices   uint32
+		_         [4]byte
+		EnterFunc uint32
+		_         [4]byte
+		ExitFunc  uint32
+		Count     uint16
+		_         [10]byte
+	}
 	var res unsafe.Pointer
 	owned := memmap.Uint32(0x5D4594, 588076) != 0
-	for i := 0; i < 255; i++ {
-		p := memmap.PtrOff(0x5D4594, uintptr(552368+140*i))
-		if v := *(*unsafe.Pointer)(p); v != nil {
+	polys := memmap.PtrT[[255]mapPolygonRaw12](0x5D4594, 552368)
+	for i := range polys {
+		p := &polys[i]
+		if p.Scripts != 0 {
 			if owned {
-				C.free(v)
+				C.free(intPtr(C.int(p.Scripts)))
 			}
-			*(*uint32)(p) = 0
+			p.Scripts = 0
 		}
-		res = (*[28]unsafe.Pointer)(p)[27]
+		res = intPtr(C.int(p.Indices))
 		if res != nil {
 			if owned {
 				C.free(res)
 			}
-			AsObjectP(p).Field27 = 0
+			p.Indices = 0
 		}
-		(*[65]uint16)(p)[64] = 0
-		AsObjectP(p).VelVec.X = 0
-		AsObjectP(p).Field29 = 0xFFFFFFFF
-		(*[32]uint32)(p)[31] = 0xFFFFFFFF
-		AsObjectP(p).VelVec.Y = 0
+		p.Count = 0
+		p.ID = 0
+		p.EnterFunc = 0xFFFFFFFF
+		p.ExitFunc = 0xFFFFFFFF
+		p.Active = 0
 	}
 	C.nox_xxx_polygonNextIdx_587000_60352 = 1
 	return res

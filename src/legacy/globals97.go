@@ -55,8 +55,8 @@ func sub_545DA0(a1 C.int) C.int {
 	// Pushes the retreat of the monster (of its flag at 388, for 3 seconds from the frame at 404):
 	// of 59, 56, a wait (1) of 1 to 2 seconds, and the look (25) at the position at 396.
 	p := intPtr(a1)
-	ud := AsObjectP(p).UpdateData
-	if (*[102]uint32)(ud)[97] == 0 || gameFrame()-(*[102]uint32)(ud)[101] >= 3*gameFPS() {
+	mu := asMonsterUpdate(AsObjectP(p).UpdateData)
+	if mu.Field97 == 0 || gameFrame()-mu.Field101 >= 3*gameFPS() {
 		return 0
 	}
 	pushAction(p, 59, "sub_545DA0")
@@ -66,10 +66,10 @@ func sub_545DA0(a1 C.int) C.int {
 		(*server.AIStackItem)(v).Args[0] = uintptr(gameFrame() + uint32(nox_common_randomInt_415FA0(fps, 2*fps)))
 	}
 	if v := pushAction(p, 25, "sub_545DA0"); v != nil {
-		(*server.AIStackItem)(v).Args[0] = uintptr((*[102]uint32)(ud)[99])
-		(*server.AIStackItem)(v).Args[1] = uintptr((*[102]uint32)(ud)[100])
+		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(mu.Field99X))
+		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(mu.Field99Y))
 	}
-	(*[102]uint32)(ud)[97] = 0
+	mu.Field97 = 0
 	return 1
 }
 

@@ -14,6 +14,13 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
+type mapGenTheme358 struct {
+	_       [60]byte
+	Field60 uint32
+}
+
+var _ = [1]struct{}{}[60-unsafe.Offsetof(mapGenTheme358{}.Field60)]
+
 //export nox_xxx_mapGenSetFlags_5235F0
 func nox_xxx_mapGenSetFlags_5235F0(code C.char) {
 	if noxflags.HasGame(0x200000) {
@@ -99,7 +106,7 @@ func sub_523D30(hall *C.nox_mapgen_room_t, out *C.float) *C.float {
 			return result
 		}
 	}
-	*(*[2]C.float)(unsafe.Pointer(out)) = [2]C.float{x, y}
+	*(*C.float2)(unsafe.Pointer(out)) = C.float2{field_0: x, field_4: y}
 	return result
 }
 
@@ -141,7 +148,7 @@ func sub_522D30(theme C.int) *C.float {
 				sub_522C80(&from.field_0)
 				sub_522C80(&to.field_0)
 				sub_51D3F0(&from, &to)
-				if (*[16]uint32)(intPtr(theme))[15] == 0 {
+				if (*mapGenTheme358)(intPtr(theme)).Field60 == 0 {
 					sub_51D3F0(&to, &from)
 				}
 			}
@@ -152,7 +159,7 @@ func sub_522D30(theme C.int) *C.float {
 
 //export nox_xxx_mapGenTryNextRoom_522F40
 func nox_xxx_mapGenTryNextRoom_522F40(theme *C.uint32_t) *C.uchar {
-	if (*[16]uint32)(unsafe.Pointer(theme))[15] != 0 {
+	if (*mapGenTheme358)(unsafe.Pointer(theme)).Field60 != 0 {
 		return (*C.uchar)(unsafe.Pointer(theme))
 	}
 	for r := nox_xxx_mapGenGetTopRoom_521710(); r != nil; r = r.next {

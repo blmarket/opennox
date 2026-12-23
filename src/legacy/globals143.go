@@ -92,8 +92,8 @@ func sub_49C7A0() C.int {
 		return 0
 	}
 	w := winAt(C.dword_5d4594_1305680)
-	child := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 4104))
-	C.nox_server_sanctuaryHelp_54276 = C.uint32_t(^(*[10]uint32)(child)[9] >> 2 & 1)
+	child := nox_xxx_wndGetChildByID_46B0C0(w, 4104)
+	C.nox_server_sanctuaryHelp_54276 = C.uint32_t(^uint32(child.draw_data.field_0) >> 2 & 1)
 	nox_xxx_wnd_46C6E0(w)
 	nox_xxx_wndClearCaptureMain_46ADE0(w)
 	nox_xxx_windowDestroyMB_46C4E0(w)

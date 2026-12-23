@@ -7,9 +7,11 @@ extern uint32_t dword_5d4594_2487804;
 import "C"
 
 import (
-	"github.com/opennox/libs/object"
+	"math"
 	"slices"
 	"unsafe"
+
+	"github.com/opennox/libs/object"
 
 	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -69,7 +71,7 @@ func spawnFallingSpell(typ uint32, owner, level C.int, dest types.Pointf, damage
 
 //export nox_xxx_castFist_52D3C0
 func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level C.int) C.int {
-	ids := (*[5]uint32)(memmap.PtrOff(0x5D4594, 2487740))
+	ids := unsafe.Slice(memmap.PtrUint32(0x5D4594, 2487740), 5)
 	if init := memmap.PtrUint32(0x5D4594, 2487736); *init == 0 {
 		for i, name := range []string{"SmallFist", "MediumFist", "LargeFist", "LargeFist", "LargeFist"} {
 			ids[i] = uint32(GetServer().S().Types.IndByID(name))
@@ -87,8 +89,8 @@ func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level C.int) C.int
 	}
 	if obj := spawnFallingSpell(ids[level-1], source, level, dest, "FistOfVengeanceDamage", "FistSpeed"); obj != nil {
 		p := unsafe.Pointer(obj)
-		(*[5]uint32)(p)[4] = (*[5]uint32)(p)[4] | 0x800000
-		(*[30]float32)(p)[29] = 9
+		AsObjectP(p).ObjFlags |= 0x800000
+		AsObjectP(p).Field29 = math.Float32bits(9)
 		spellSound367(id, 0, source)
 	}
 	return 1
@@ -96,7 +98,7 @@ func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level C.int) C.int
 
 //export nox_xxx_spellCastCleansingFlame_52D5C0
 func nox_xxx_spellCastCleansingFlame_52D5C0(id C.int, owner, caster, source *C.nox_object_t, args unsafe.Pointer, level C.int) C.int {
-	ids := (*[10]uint32)(memmap.PtrOff(0x5D4594, 2487760))
+	ids := unsafe.Slice(memmap.PtrUint32(0x5D4594, 2487760), 10)
 	if ids[0] == 0 {
 		for i, name := range []string{"SmallFlameCleanse", "SmallFlameCleanse", "MediumFlameCleanse", "FlameCleanse", "LargeFlameCleanse", "SmallBlueFlameCleanse", "SmallBlueFlameCleanse", "MediumBlueFlameCleanse", "BlueFlameCleanse", "LargeBlueFlameCleanse"} {
 			ids[i] = uint32(GetServer().S().Types.IndByID(name))
@@ -131,9 +133,9 @@ func launchCleanseFlame(source, flame *nox_object_t) {
 	p := unsafe.Pointer(flame)
 	dir := nox_common_randomInt_415FA0(0, 255)
 	AsObjectP(p).Direction1 = server.Dir16(uint16(dir))
-	distance := float64(AsObjectP(p).Shape.Circle.R) + float64((*[45]float32)(unsafe.Pointer(source))[44]) + 4
-	vec := memmap.PtrOff(0x587000, 194136+uintptr(dir)*8)
-	dx, dy := *(*float32)(vec), (*[2]float32)(vec)[1]
+	distance := float64(AsObjectP(p).Shape.Circle.R) + float64(asObjectS(source).Shape.Circle.R) + 4
+	vec := AsPointf(memmap.PtrOff(0x587000, 194136+uintptr(dir)*8))
+	dx, dy := vec.X, vec.Y
 	start := asObjectS(source).Pos()
 	dest := types.Ptf(float32(float64(start.X)+distance*float64(dx)), float32(float64(start.Y)+distance*float64(dy)))
 	if !GetServer().S().MapTraceRayAt(start, dest, nil, nil, 65) {
@@ -147,7 +149,7 @@ func launchCleanseFlame(source, flame *nox_object_t) {
 	AsObjectP(p).Field34 = gameFrame() + uint32(nox_common_randomInt_415FA0(3*fps, 6*fps))
 	AsObjectP(p).Pos39.X = start.X
 	AsObjectP(p).Pos39.Y = start.Y
-	(*[187]uint32)(p)[186] = uint32(uintptr(C.nox_xxx_updateFlameCleanse_53D510))
+	AsObjectP(p).Update = unsafe.Pointer(C.nox_xxx_updateFlameCleanse_53D510)
 	nox_xxx_unitAddToUpdatable_4DA8D0(flame)
 	AsObjectP(p).Float28 = 0
 	AsObjectP(p).ObjClass = object.Class(uint32(AsObjectP(p).ObjClass) | 0x40000000)
@@ -231,7 +233,7 @@ func sub_52DD50(id, owner, caster, source C.int, args unsafe.Pointer) C.int {
 		return 1
 	}
 	amount := float32(GetServer().S().Balance.Float("LesserHealAmount"))
-	if caster != 0 && (*[9]uint8)(intPtr(caster))[8]&4 != 0 {
+	if caster != 0 && uint8(AsObjectP(intPtr(caster)).ObjClass)&4 != 0 {
 		switch uint8(AsPlayerP(unitPlayerInfo(intPtr(caster))).PlayerClass()) {
 		case 0:
 			amount *= float32(get_nox_xxx_warriorMaxHealth_587000_312784())

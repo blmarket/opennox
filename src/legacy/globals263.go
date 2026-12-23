@@ -148,9 +148,9 @@ func nox_xxx_collideProjectileGeneric_4E87B0(a1, a2 C.int) {
 			return
 		}
 	} else {
-		v7 := intPtr(C.int(sub_537760()))
+		v7 := (*C.int2)(intPtr(C.int(sub_537760())))
 		if v7 != nil {
-			nox_xxx_damageToMap_534BC0(int(int32(*(*uint32)(v7))), int(int32((*[2]uint32)(v7)[1])), int(v5), 11, (*nox_object_t)(p1))
+			nox_xxx_damageToMap_534BC0(int(v7.field_0), int(v7.field_4), int(v5), 11, (*nox_object_t)(p1))
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 			return
 		}
@@ -265,10 +265,14 @@ func nox_xxx_collideWallReflectSpark_4EA200(a1, a2 C.int, a3 *C.float2) {
 
 //export nox_xxx_collideSpark_4EA300
 func nox_xxx_collideSpark_4EA300(a1, a2 C.int, a3 *C.float) {
+	type sparkUpdate263 struct {
+		_    [12]byte
+		Kind uint32
+	}
 	p1 := intPtr(a1)
-	ud1 := AsObjectP(p1).UpdateData
-	if (*[4]uint32)(ud1)[3] != 4 {
-		if (*[4]uint32)(ud1)[3] == 5 {
+	ud1 := (*sparkUpdate263)(AsObjectP(p1).UpdateData)
+	if ud1.Kind != 4 {
+		if ud1.Kind == 5 {
 			if a2 != 0 {
 				p2 := intPtr(a2)
 				nox_xxx_aud_501960(351, (*nox_object_t)(p1), 0, 0)
@@ -345,13 +349,13 @@ func nox_xxx_collideTrapDoor_4EAB60(a1, a2 C.int) {
 //export sub_4EACA0
 func sub_4EACA0(a1, a2 C.int) {
 	p1 := intPtr(a1)
-	v3 := (*[2]int32)(AsObjectP(p1).CollideData)
+	v3 := (*C.int2)(AsObjectP(p1).CollideData)
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		if int8(byte(AsObjectP(p2).ObjClass)) >= 0 {
 			C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 			nox_xxx_aud_501960(147, (*nox_object_t)(p2), 0, 0)
-			point := setTeleportPoint(AsObjectP(p2), v3[0], v3[1])
+			point := setTeleportPoint(AsObjectP(p2), int32(v3.field_0), int32(v3.field_4))
 			nox_xxx_teleportToMB_4E7190((*C.uint8_t)(p2), (*C.float)(unsafe.Pointer(point)))
 			C.nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 			nox_xxx_aud_501960(147, (*nox_object_t)(p2), 0, 0)
@@ -366,8 +370,8 @@ func nox_xxx_collideTeleportWake_4EAE30(a1, a2 C.int) {
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 14) == 0 {
-			v3 := unsafe.Pointer(AsObjectP(p1).ObjOwner)
-			if !nox_common_gameFlags_check_40A5C0(4096) || v3 == nil || (*[9]uint8)(v3)[8]&4 != 0 {
+			v3 := AsObjectP(p1).ObjOwner
+			if !nox_common_gameFlags_check_40A5C0(4096) || v3 == nil || uint8(v3.ObjClass)&4 != 0 {
 				if uint32(AsObjectP(p2).ObjClass)&0x3001016 != 0 {
 					if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 0) == 0 {
 						C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
@@ -427,7 +431,7 @@ func sub_4FC960(a1 C.int, a2 C.char) C.int {
 	for i := res; res != nil; i = res {
 		pi := unsafe.Pointer(i)
 		if pi != p1 {
-			v5 := int32((*[10]uint32)(pi)[9])
+			v5 := int32(AsObjectP(pi).NetCode)
 			v4 := int32(nox_xxx_spellGetPhoneme_4FE1C0(C.int(int32(AsObjectP(p1).NetCode)), a2))
 			nox_xxx_aud_501960(v4, (*nox_object_t)(p1), 2, v5)
 		}

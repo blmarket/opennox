@@ -10,6 +10,14 @@ import (
 	"unsafe"
 )
 
+func cByteAt(p unsafe.Pointer, i int) byte {
+	return *(*byte)(unsafe.Add(p, i)) //pointeraudit:ignore NUL-terminated C string has no known length.
+}
+
+func cUint16At(p unsafe.Pointer, i int) uint16 {
+	return *(*uint16)(unsafe.Add(p, i*2)) //pointeraudit:ignore NUL-terminated C string has no known length.
+}
+
 // noxPrintfArg converts a printf argument (an integer, a bool or a pointer) to its 32-bit stack slot value.
 func noxPrintfArg(a any) uint32 {
 	switch v := a.(type) {
@@ -86,14 +94,20 @@ func noxFormat(wide bool, fmtAt func(i int) uint16, args []any) []uint16 {
 			return
 		}
 		if w {
-			s := (*[1 << 20]uint16)(p)
-			for j := 0; s[j] != 0; j++ {
-				emit(s[j])
+			for j := 0; ; j++ {
+				c := cUint16At(p, j)
+				if c == 0 {
+					break
+				}
+				emit(c)
 			}
 		} else {
-			s := (*[1 << 20]byte)(p)
-			for j := 0; s[j] != 0; j++ {
-				emit(uint16(s[j]))
+			for j := 0; ; j++ {
+				c := cByteAt(p, j)
+				if c == 0 {
+					break
+				}
+				emit(uint16(c))
 			}
 		}
 	}
@@ -229,11 +243,9 @@ func noxFmtReader(wide bool, format any) func(i int) uint16 {
 	}
 	p := unsafe.Pointer(uintptr(noxPrintfArg(format)))
 	if wide {
-		s := (*[1 << 20]uint16)(p)
-		return func(i int) uint16 { return s[i] }
+		return func(i int) uint16 { return cUint16At(p, i) }
 	}
-	s := (*[1 << 20]byte)(p)
-	return func(i int) uint16 { return uint16(s[i]) }
+	return func(i int) uint16 { return uint16(cByteAt(p, i)) }
 }
 
 // noxSprintf is nox_sprintf: it formats the format (a Go string, or a C string) with args into dst,

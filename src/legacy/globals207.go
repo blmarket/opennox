@@ -29,16 +29,16 @@ func drawLines(pts ...[2]C.int) C.int {
 //export sub_4733B0
 func sub_4733B0(a1 *C.uint32_t) C.int {
 	// The lines of the shape of a hook at the point a1.
-	p := (*[2]C.uint32_t)(unsafe.Pointer(a1))
-	x, y := C.int(p[0]), C.int(p[1])
+	p := (*C.int2)(unsafe.Pointer(a1))
+	x, y := p.field_0, p.field_4
 	return drawLines([2]C.int{x - 2, y + 4}, [2]C.int{x - 2, y - 4}, [2]C.int{x + 2, y - 4}, [2]C.int{x + 2, y}, [2]C.int{x - 2, y})
 }
 
 //export sub_473420
 func sub_473420(a1 *C.uint32_t) C.int {
 	// The lines of the shape of a crown at the point a1.
-	p := (*[2]C.uint32_t)(unsafe.Pointer(a1))
-	x, y := C.int(p[0]), C.int(p[1])
+	p := (*C.int2)(unsafe.Pointer(a1))
+	x, y := p.field_0, p.field_4
 	return drawLines([2]C.int{x - 4, y + 6}, [2]C.int{x - 6, y - 6}, [2]C.int{x - 2, y}, [2]C.int{x, y - 6},
 		[2]C.int{x + 2, y}, [2]C.int{x + 6, y - 6}, [2]C.int{x + 4, y + 6}, [2]C.int{x - 4, y + 6})
 }

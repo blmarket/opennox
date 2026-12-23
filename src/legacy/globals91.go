@@ -25,7 +25,7 @@ func pushAction(u unsafe.Pointer, act int, from string) unsafe.Pointer {
 // popIfPops pops the action of the monster a1, if it pops them (at 483 of its data). Its result is
 // the low byte of the result of the pop, or of a1.
 func popIfPops(a1 C.int) C.char {
-	if (*[484]uint8)(AsObjectP(intPtr(a1)).UpdateData)[483] != 0 {
+	if asMonsterUpdate(AsObjectP(intPtr(a1)).UpdateData).Field120_3 != 0 {
 		return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(intPtr(a1))))
 	}
 	return C.char(a1)
@@ -76,8 +76,9 @@ func nox_xxx_mobActionHunt_5449D0(a1 C.int) *C.int {
 	asMonsterUpdate(AsObjectP(p).UpdateData).Aggression = math.Float32frombits(1062501089)
 	res := pushAction(p, 10, "nox_xxx_mobActionHunt_5449D0")
 	if res != nil {
-		(*server.AIStackItem)(res).Args[0] = uintptr(0)
-		(*[13]uint8)(res)[12] = 0x80
+		item := (*server.AIStackItem)(res)
+		item.Args[0] = 0
+		item.Args[2] = (item.Args[2] &^ 0xff) | 0x80
 	}
 	return (*C.int)(res)
 }
@@ -86,7 +87,7 @@ func nox_xxx_mobActionHunt_5449D0(a1 C.int) *C.int {
 // 0x8000 of its flags (at 16).
 func resetAction(obj *nox_object_t, act int, from string) {
 	p := unsafe.Pointer(obj)
-	if p == nil || (*[9]uint8)(p)[8]&2 == 0 || int8((*[18]uint8)(p)[17]) < 0 {
+	if p == nil || AsObjectP(p).ObjClass&2 == 0 || AsObjectP(p).ObjFlags&0x8000 != 0 {
 		return
 	}
 	nox_xxx_monsterClearActionStack_50A3A0(obj)

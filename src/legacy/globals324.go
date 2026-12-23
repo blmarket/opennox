@@ -344,14 +344,14 @@ func sub_45D7D0(a1 *C.int, a2 *C.int) C.int {
 	cnt := *memmap.PtrInt32(0x5D4594, 1046680)
 	if cnt < 20 {
 		cnt++
-		p1 := (*[2]int32)(unsafe.Pointer(a1))
-		p2 := (*[2]int32)(unsafe.Pointer(a2))
+		p1 := (*C.int2)(unsafe.Pointer(a1))
+		p2 := (*C.int2)(unsafe.Pointer(a2))
 		off := uintptr(8 * cnt)
-		*memmap.PtrFloat32(0x5D4594, 1046676+off) = float32(float64(p1[0]))
-		*memmap.PtrFloat32(0x5D4594, 1046680+off) = float32(float64(p1[1]))
-		*memmap.PtrFloat32(0x5D4594, 1046684+off) = float32(float64(p2[0]))
+		*memmap.PtrFloat32(0x5D4594, 1046676+off) = float32(float64(int32(p1.field_0)))
+		*memmap.PtrFloat32(0x5D4594, 1046680+off) = float32(float64(int32(p1.field_4)))
+		*memmap.PtrFloat32(0x5D4594, 1046684+off) = float32(float64(int32(p2.field_0)))
 		*memmap.PtrInt32(0x5D4594, 1046680) = cnt
-		*memmap.PtrFloat32(0x5D4594, 1046688+off) = float32(float64(p2[1]))
+		*memmap.PtrFloat32(0x5D4594, 1046688+off) = float32(float64(int32(p2.field_4)))
 	}
 	return C.int(cnt)
 }

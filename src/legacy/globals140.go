@@ -66,6 +66,17 @@ func sub_479430() *C.char {
 	return nil
 }
 
+type playerOptEntry140 struct {
+	_       [60]byte
+	ID      uint32
+	ColorID uint8
+}
+
+var (
+	_ = [1]struct{}{}[60-unsafe.Offsetof(playerOptEntry140{}.ID)]
+	_ = [1]struct{}{}[64-unsafe.Offsetof(playerOptEntry140{}.ColorID)]
+)
+
 //export sub_4571A0
 func sub_4571A0(a1, a2 C.int) C.int {
 	// Sets the color (at 516) of the entry of the option a1 of the players (of the child 10501 of
@@ -74,7 +85,7 @@ func sub_4571A0(a1, a2 C.int) C.int {
 	if C.dword_5d4594_1045684 == 0 {
 		return 0
 	}
-	v3 := (*[9]unsafe.Pointer)(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045684), 10501)))[8]
+	v3 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045684), 10501).widget_data
 	v4 := sub_456E40(a1, 0)
 	if v4 == -1 {
 		return v4
@@ -82,8 +93,9 @@ func sub_4571A0(a1, a2 C.int) C.int {
 	v5 := 3
 	if a2 != 0 {
 		for i := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668))); i != nil; i = nox_common_list_getNextSafe_4258A0(i) {
-			if (*[16]uint32)(unsafe.Pointer(i))[15] == uint32(a2) {
-				v5 = int((*[65]uint8)(unsafe.Pointer(i))[64])
+			ent := (*playerOptEntry140)(unsafe.Pointer(i))
+			if ent.ID == uint32(a2) {
+				v5 = int(ent.ColorID)
 			}
 		}
 	}

@@ -120,6 +120,10 @@ func nox_xxx_genReadWeaponSet_51F030(a1 C.int, a2 *C.FILE) C.int {
 	return genReadItemSet(a1, a2, "WEAPON", 0)
 }
 
+type mapGenModName struct {
+	name [60]byte
+}
+
 //export sub_51F230
 func sub_51F230(a1 *C.nox_mapgen_itemSet_t, a2 *C.FILE) C.int {
 	buf := memmap.PtrOff(0x5D4594, 2487264)
@@ -139,9 +143,9 @@ func sub_51F230(a1 *C.nox_mapgen_itemSet_t, a2 *C.FILE) C.int {
 				if C.dword_5d4594_2487524 != 0 {
 					tmpl := (*C.nox_mapgen_itemSet_t)(unsafe.Pointer(uintptr(C.dword_5d4594_2487524)))
 					v9 = int32(tmpl.list_cnt[k])
-					srcList := unsafe.Slice((*[60]byte)(unsafe.Pointer(tmpl.lists[k])), int(v9))
+					srcList := unsafe.Slice((*mapGenModName)(unsafe.Pointer(tmpl.lists[k])), int(v9))
 					for i := int32(0); i < v9; i++ {
-						copyCStrToSlice(v60[60*i:], unsafe.Pointer(&srcList[i][0]))
+						copyCStrToSlice(v60[60*i:], unsafe.Pointer(&srcList[i].name[0]))
 					}
 					for i := int32(0); i < cnt[k]; i++ {
 						entry := v61[base61+int(60*i):]
@@ -183,11 +187,11 @@ func sub_51F230(a1 *C.nox_mapgen_itemSet_t, a2 *C.FILE) C.int {
 					if v36 == nil {
 						return 0
 					}
-					dstList := unsafe.Slice((*[60]byte)(v36), int(v9))
+					dstList := unsafe.Slice((*mapGenModName)(v36), int(v9))
 					for i := int32(0); i < v9; i++ {
 						s := cStrFromSlice(v60[60*i:])
-						copy(dstList[i][:], s)
-						dstList[i][len(s)] = 0
+						copy(dstList[i].name[:], s)
+						dstList[i].name[len(s)] = 0
 					}
 				}
 				a1.list_cnt[k] = C.int(v9)

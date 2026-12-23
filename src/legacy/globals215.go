@@ -62,11 +62,15 @@ func nox_thing_spider_spit_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
 func nox_thing_particle_draw(a1 C.int, dr *nox_drawable) C.int {
 	// The point of the drawable dr (at 12) of its particle (at 432: of its point at 80, of 16 bits
 	// of fractions), and the update of the particle (by its function at 124, of any).
+	type particle215 struct {
+		_        [124]byte
+		UpdateFn unsafe.Pointer
+	}
 	p := unsafe.Pointer(dr)
-	part := (*[109]unsafe.Pointer)(p)[108]
+	part := u32Ptr(AsDrawableP(p).UnionEffect().Field_108)
 	AsDrawableP(p).PosVec.X = int(math.Float32bits(AsObjectP(part).VelVec.X) >> 16)
 	AsDrawableP(p).PosVec.Y = int(math.Float32bits(AsObjectP(part).VelVec.Y) >> 16)
-	if fnc := (*[32]unsafe.Pointer)(part)[31]; fnc != nil {
+	if fnc := (*particle215)(part).UpdateFn; fnc != nil {
 		ccall.CallVoidPtr(fnc, part)
 	}
 	return 1

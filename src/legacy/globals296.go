@@ -547,10 +547,10 @@ func nox_server_mapRWWindowWalls_4292C0(a1 *C.uint32_t) C.int {
 			for {
 				C.c296_fread(unsafe.Pointer(&v7), 8)
 				if a1 != nil {
-					v3 := unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70())
+					v3 := (*C.int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
 					C.sub_428170(unsafe.Pointer(a1), &v9)
-					v7.field_0 += C.int(int32(v9.field_0)/23) - C.int(*(*uint32)(v3))
-					v7.field_4 += C.int(int32(v9.field_4)/23) - C.int((*[2]uint32)(v3)[1])
+					v7.field_0 += C.int(int32(v9.field_0)/23) - v3.field_0
+					v7.field_4 += C.int(int32(v9.field_4)/23) - v3.field_4
 				}
 				if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 					v4 := C.nox_xxx_cliWallGet_5042F0(v7.field_0, v7.field_4)
@@ -561,9 +561,9 @@ func nox_server_mapRWWindowWalls_4292C0(a1 *C.uint32_t) C.int {
 					v2 = unsafe.Pointer(C.nox_server_getWallAtGrid_410580(v7.field_0, v7.field_4))
 				}
 				if v2 != nil {
-					(*[5]uint8)(v2)[4] = (*[5]uint8)(v2)[4] | 0x40
+					asWallP(v2).Flags4 |= 0x40
 					if int16(v5) < 2 {
-						(*[5]uint8)(v2)[2] = 0
+						asWallP(v2).Field2 = 0
 					}
 				}
 				v6++
@@ -632,10 +632,10 @@ func nox_server_mapRWDestructableWalls_429530(a1 *C.uint32_t) C.int {
 			for {
 				C.c296_fread(unsafe.Pointer(&v7), 8)
 				if a1 != nil {
-					v3 := unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70())
+					v3 := (*C.int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
 					C.sub_428170(unsafe.Pointer(a1), &v9)
-					v7.field_0 += C.int(int32(v9.field_0)/23) - C.int(*(*uint32)(v3))
-					v7.field_4 += C.int(int32(v9.field_4)/23) - C.int((*[2]uint32)(v3)[1])
+					v7.field_0 += C.int(int32(v9.field_0)/23) - v3.field_0
+					v7.field_4 += C.int(int32(v9.field_4)/23) - v3.field_4
 				}
 				if bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 					v4 := C.nox_xxx_cliWallGet_5042F0(v7.field_0, v7.field_4)
@@ -646,8 +646,8 @@ func nox_server_mapRWDestructableWalls_429530(a1 *C.uint32_t) C.int {
 					v2 = unsafe.Pointer(C.nox_server_getWallAtGrid_410580(v7.field_0, v7.field_4))
 				}
 				if v2 != nil {
-					(*[5]uint8)(v2)[4] = (*[5]uint8)(v2)[4] | 8
-					(*[6]uint16)(v2)[5] = memmap.Uint16(0x5D4594, 741344)
+					asWallP(v2).Flags4 |= 8
+					asWallP(v2).Field10 = memmap.Uint16(0x5D4594, 741344)
 					*memmap.PtrUint32(0x5D4594, 741344)++
 					if !bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
 						C.nox_xxx_wallBreackableListAdd_410840(v2)
@@ -736,10 +736,10 @@ func nox_server_mapRWSecretWalls_4297C0(a1 *C.uint32_t) C.int {
 			C.c296_fread(unsafe.Pointer(&v2.field_28), 4)
 		}
 		if a1 != nil {
-			v5 := unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70())
+			v5 := (*C.int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
 			C.sub_428170(unsafe.Pointer(a1), &v12)
-			v2.x += C.int(int32(v12.field_0)/23) - C.int(*(*uint32)(v5))
-			v2.y += C.int(int32(v12.field_4)/23) - C.int((*[2]uint32)(v5)[1])
+			v2.x += C.int(int32(v12.field_0)/23) - v5.field_0
+			v2.y += C.int(int32(v12.field_4)/23) - v5.field_4
 		}
 		var v7 unsafe.Pointer
 		if !bool(C.nox_common_gameFlags_check_40A5C0(0x400000)) {
@@ -755,10 +755,11 @@ func nox_server_mapRWSecretWalls_4297C0(a1 *C.uint32_t) C.int {
 			}
 		}
 		if v7 != nil {
-			v8 := (*[5]uint8)(v7)[4]
-			(*[8]uint32)(v7)[7] = uint32(uintptr(unsafe.Pointer(v2)))
-			(*[5]uint8)(v7)[4] = v8 | 4
-			(*[6]uint16)(v7)[5] = memmap.Uint16(0x5D4594, 741352)
+			w7 := asWallP(v7)
+			v8 := w7.Flags4
+			w7.Data = unsafe.Pointer(v2)
+			w7.Flags4 = v8 | 4
+			w7.Field10 = memmap.Uint16(0x5D4594, 741352)
 			*memmap.PtrUint32(0x5D4594, 741352)++
 			v2.wall = C.uint32_t(uintptr(v7))
 			if v2.state == 0 {

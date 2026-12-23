@@ -21,22 +21,22 @@ func sub_4B69F0(a1 C.int) C.short {
 	// Bounces the drawable a1: of its height (at 104) by its speed (at 296), slowed every other
 	// frame, and of the bounce off the ground of 9/10 of the speed, but under 2. Its result is the
 	// height, or of the speed (as the C code).
-	p := intPtr(a1)
-	v1 := int8((*[297]uint8)(p)[296])
-	(*[53]uint16)(p)[52] = (*[53]uint16)(p)[52] + uint16(int16(v1))
-	res := int16((*[53]uint16)(p)[52])
+	d := AsDrawableP(intPtr(a1))
+	v1 := d.VelZ
+	d.ZVal += uint16(int16(v1))
+	res := int16(d.ZVal)
 	if res >= 0 {
 		if uint8(gameFrame())&1 != 0 {
-			(*[297]uint8)(p)[296] = uint8(v1 - 1)
+			d.VelZ = v1 - 1
 		}
 		return C.short(res)
 	}
-	(*[53]uint16)(p)[52] = uint16(-res)
+	d.ZVal = uint16(-res)
 	v3 := -9 * int32(v1) / 10
-	(*[297]uint8)(p)[296] = uint8(v3)
+	d.VelZ = int8(v3)
 	if int8(v3) < 2 {
-		(*[53]uint16)(p)[52] = 0
-		(*[297]uint8)(p)[296] = 0
+		d.ZVal = 0
+		d.VelZ = 0
 	}
 	return C.short(int16(26209 * int32(v1)))
 }

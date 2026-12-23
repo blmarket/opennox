@@ -68,16 +68,20 @@ func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 
 //export sub_52EF30
 func sub_52EF30(id C.int) C.int {
+	type staffFlagsUse372 struct {
+		_     [96]byte
+		Flags uint8
+	}
 	p := intPtr(id)
 	src := unsafe.Pointer(asDurSpell(p).Caster16)
 	if asDurSpell(p).Flag20 != 0 {
 		src = unsafe.Pointer(asDurSpell(p).Obj24)
 	} else if uint8(AsObjectP(src).ObjClass)&4 != 0 {
-		if item := (*[27]unsafe.Pointer)(AsObjectP(src).UpdateData)[26]; item != nil && uint32(AsObjectP(item).ObjSubClass)&0x200000 != 0 && (*[97]uint8)(AsObjectP(item).UseData.Ptr)[96]&4 != 0 {
-			(*[89]uint8)(p)[88] = uint8(asDurSpell(p).Flags88) | 2
+		if item := u32Ptr(asPlayerUpdate(AsObjectP(src).UpdateData).Field26); item != nil && uint32(AsObjectP(item).ObjSubClass)&0x200000 != 0 && (*staffFlagsUse372)(AsObjectP(item).UseData.Ptr).Flags&4 != 0 {
+			asDurSpell(p).Flags88 |= 2
 		}
 	}
-	(*[37]uint16)(p)[36] = uint16(AsObjectP(src).Direction1)
+	asDurSpell(p).Field72 = int32(uint32(asDurSpell(p).Field72)&0xffff0000 | uint32(uint16(AsObjectP(src).Direction1)))
 	pos := AsObjectP(src).PosVec
 	if charge := GetServer().S().NewObjectByTypeID("ForceOfNatureCharge"); charge != nil {
 		nox_xxx_createAt_4DAA50(asObjectC(charge), nil, C.float(pos.X), C.float(pos.Y))
@@ -87,13 +91,14 @@ func sub_52EF30(id C.int) C.int {
 }
 
 func deathBallOffset(src unsafe.Pointer) float64 {
-	switch (*[44]uint32)(src)[43] {
-	case 1:
+	shape := &AsObjectP(src).Shape
+	switch shape.Kind {
+	case server.ShapeKindCenter:
 		return 4
-	case 2:
-		return float64((*[48]float32)(src)[44]) + 4
-	case 3:
-		return float64(max((*[48]float32)(src)[46], (*[48]float32)(src)[47])) + 4
+	case server.ShapeKindCircle:
+		return float64(shape.Circle.R) + 4
+	case server.ShapeKindBox:
+		return float64(max(shape.Box.W, shape.Box.H)) + 4
 	default:
 		return 24
 	}
@@ -108,9 +113,9 @@ func sub_52EFD0(id C.int) C.int {
 		return 1
 	}
 	remaining := asDurSpell(p).Frame68 - gameFrame()
-	if remaining == 7 && (*[20]unsafe.Pointer)(p)[19] != nil {
-		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)((*[20]unsafe.Pointer)(p)[19]))
-		asDurSpell(p).Field76 = uintptr(0)
+	if remaining == 7 && asDurSpell(p).Field76 != 0 {
+		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(u32Ptr(uint32(asDurSpell(p).Field76))))
+		asDurSpell(p).Field76 = 0
 	}
 	trap := asDurSpell(p).Flag20
 	if remaining != 1 {

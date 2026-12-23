@@ -34,11 +34,11 @@ func sub_4FB000(a1, a2 C.int) C.int {
 func sub_41B3E0(a1 C.int) C.int {
 	// Whether the object a1 is not a glyph, and not of the flag 0x40.
 	id := typeID(527724, C.nox_go_str_glyph_41B3E0())
-	p := intPtr(a1)
-	if (*[9]uint8)(p)[8]&0x40 == 0x40 {
+	obj := AsObjectP(intPtr(a1))
+	if obj.ObjClass&0x40 == 0x40 {
 		return 0
 	}
-	return C.int(bool2int(uint32((*[3]uint16)(p)[2]) != id))
+	return C.int(bool2int(uint32(obj.TypeInd) != id))
 }
 
 // listFree removes the items of the list, and frees them; it is the first item.
@@ -89,14 +89,20 @@ func sub_415E80(a1 C.int) C.int {
 	return keyValue(35496, a1)
 }
 
+type frogUpdate75 struct {
+	Field0 uint8
+	Field1 uint8
+	Field2 uint8
+}
+
 //export nox_xxx_initFrog_4F03B0
 func nox_xxx_initFrog_4F03B0(a1 C.int) C.int {
 	// Inits the frog a1: of a random value of 55 to 60, and a random direction.
 	p := intPtr(a1)
-	ud := AsObjectP(p).UpdateData
-	*(*uint8)(ud) = uint8(nox_common_randomInt_415FA0(55, 60))
-	(*[3]uint8)(ud)[1] = 1
-	(*[3]uint8)(ud)[2] = 0
+	ud := (*frogUpdate75)(AsObjectP(p).UpdateData)
+	ud.Field0 = uint8(nox_common_randomInt_415FA0(55, 60))
+	ud.Field1 = 1
+	ud.Field2 = 0
 	res := nox_common_randomInt_415FA0(0, 255)
 	AsObjectP(p).Direction2 = server.Dir16(uint16(res))
 	return C.int(res)

@@ -292,10 +292,10 @@ func nox_xxx_mapGenMkSmallRoom_4D4F40(a1 *C.uint32_t) *C.nox_mapgen_room_t {
 		res := C.nox_xxx_mapGenPrepareRoom_521990(C.int(uintptr(unsafe.Pointer(a1))))
 		C.dword_5d4594_1550916 = C.uint32_t(uintptr(unsafe.Pointer(res)))
 		if res != nil {
-			a1s := (*[20]int32)(unsafe.Pointer(a1))
+			ts := (*themeSettings)(unsafe.Pointer(a1))
 			var v22 C.float2
 			v22.field_0 = 0.0
-			v22.field_4 = C.float(float64(a1s[17])*32.526913 - float64(res.size.field_4) + 97.580734)
+			v22.field_4 = C.float(float64(ts.Field68)*32.526913 - float64(res.size.field_4) + 97.580734)
 			C.nox_xxx_mapGenSetRoomPos_521880(res, &v22)
 			C.nox_xxx_mapGenAddNewRoom_521730(res)
 			res.field_84 = (*C.nox_mapgen_room_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1550912)))

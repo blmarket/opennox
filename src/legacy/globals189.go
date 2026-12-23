@@ -13,6 +13,23 @@ import (
 // of the actions of the players, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
+type modifRuleEntry189 struct {
+	_            [16]byte
+	DisallowArm  uint32 // 4, 16
+	DisallowWeap uint32 // 5, 20
+}
+
+type weaponUse189 struct {
+	_       [96]byte
+	Field96 uint8 // 96
+}
+
+var (
+	_ = [1]struct{}{}[16-unsafe.Offsetof(modifRuleEntry189{}.DisallowArm)]
+	_ = [1]struct{}{}[20-unsafe.Offsetof(modifRuleEntry189{}.DisallowWeap)]
+	_ = [1]struct{}{}[96-unsafe.Offsetof(weaponUse189{}.Field96)]
+)
+
 //export sub_4F27E0
 func sub_4F27E0(a1 C.int) C.int {
 	// Whether the modifier (at 0 of the data at 692) of the item a1 is allowed for it: of its entry
@@ -46,12 +63,13 @@ func sub_4F27E0(a1 C.int) C.int {
 			return 0
 		}
 	}
-	e := memmap.PtrOff(0x587000, base+24*v4)
+	eff := (*server.ModifierEff)(v1)
+	ent := (*modifRuleEntry189)(memmap.PtrOff(0x587000, base+24*v4))
 	if weapon {
-		if v2&(*[9]uint32)(v1)[7] == 0 || v2&(*[6]uint32)(e)[5] != 0 {
+		if v2&eff.AllowWeapons28 == 0 || v2&ent.DisallowWeap != 0 {
 			return 0
 		}
-	} else if v2&(*[9]uint32)(v1)[8] == 0 || v2&(*[6]uint32)(e)[4] != 0 {
+	} else if v2&eff.AllowArmor32 == 0 || v2&ent.DisallowArm != 0 {
 		return 0
 	}
 	return 1
@@ -62,7 +80,7 @@ func sub_4F27E0(a1 C.int) C.int {
 func equipModifiers(e unsafe.Pointer, a4 C.int) *C.char {
 	var res unsafe.Pointer
 	entry := (*server.EquipmentData)(e)
-	ids := (*[4]byte)(intPtr(a4))
+	ids := unsafe.Slice((*byte)(intPtr(a4)), 4)
 	for i, id := range ids {
 		res = nox_xxx_modifGetDescById_413330(int32(id))
 		entry.Field4[i] = res
@@ -185,7 +203,7 @@ func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
 	// data at 736 of the weapon at 104) of the flags 0x47F0000, the byte at 8 of the player of the
 	// flags 0 or 1, else of the state of the weapon (sub_4FA280).
 	v1 := AsObjectP(unsafe.Pointer(a1)).UpdateData
-	switch (*[89]uint8)(v1)[88] {
+	switch asPlayerUpdate(v1).State {
 	case 0:
 		return 4
 	case 1, 0xE, 0x16:
@@ -195,13 +213,14 @@ func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
 		if nox_common_playerIsAbilityActive_4FC250(a1, 1) != 0 {
 			return 45
 		}
-		pl := unsafe.Pointer(asPlayerUpdate(v1).Player)
-		v3 := (*[2]uint32)(pl)[1]
+		pl := asPlayerUpdate(v1).Player
+		v3 := pl.WeaponEquip
 		if v3&0x47F0000 != 0 {
-			return C.int(^(*[97]uint8)((*[185]unsafe.Pointer)(unsafe.Pointer(uintptr(asPlayerUpdate(v1).Field26)))[184])[96]&2 | 0x1D)
+			useData := AsObjectP(intPtr(C.int(asPlayerUpdate(v1).Field26))).UseData.Ptr
+			return C.int(^(*weaponUse189)(useData).Field96&2 | 0x1D)
 		}
 		if v3 == 0 || v3 == 1 {
-			if b := (*[9]uint8)(pl)[8]; b != 0 {
+			if b := uint8(pl.Field8); b != 0 {
 				return C.int(b)
 			}
 		}

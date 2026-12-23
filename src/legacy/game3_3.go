@@ -146,7 +146,10 @@ func sub_4E7DE0(a1 C.int, item *C.nox_object_t) C.int {
 	if p == nil || item == nil || p.TypeInd != uint16(item.typ_ind) {
 		return 0
 	}
-	if p.ObjClass&0x13001000 != 0 && *(*[4]uint32)(p.InitData) != *(*[4]uint32)(item.init_data) {
+	type itemInitKeyGame33 struct {
+		Mods [4]uint32
+	}
+	if p.ObjClass&0x13001000 != 0 && *(*itemInitKeyGame33)(p.InitData) != *(*itemInitKeyGame33)(item.init_data) {
 		return 0
 	}
 	if p.ObjClass&0x100 == 0 {
@@ -161,7 +164,7 @@ func sub_4E7DE0(a1 C.int, item *C.nox_object_t) C.int {
 
 //export nox_xxx_collidePentagram_4EAB20
 func nox_xxx_collidePentagram_4EAB20(a1 C.int) C.int {
-	(*[2]uint32)(AsObjectP(intPtr(a1)).UpdateData)[1] = 1
+	(*pentagramState)(AsObjectP(intPtr(a1)).UpdateData).Target = 1
 	return a1
 }
 
@@ -337,9 +340,12 @@ func nox_xxx_playerSetMaxMana_4EECD0(unit C.int, amount C.short) C.int {
 
 //export nox_xxx_unitSparkInit_4F0390
 func nox_xxx_unitSparkInit_4F0390(a1 C.int) *C.uint32_t {
-	ud := (*[2]C.uint32_t)(AsObjectP(intPtr(a1)).UpdateData)
-	ud[1], ud[0] = 32, 32
-	return &ud[0]
+	type sparkInitDataGame33 struct {
+		Field0, Field4 C.uint32_t
+	}
+	ud := (*sparkInitDataGame33)(AsObjectP(intPtr(a1)).UpdateData)
+	ud.Field4, ud.Field0 = 32, 32
+	return &ud.Field0
 }
 
 //export nox_xxx_unitBoulderInit_4F0420

@@ -231,16 +231,16 @@ func (e *encoder) rebuild() {
 }
 
 // literals writes the bytes of p (sub_57E3F0).
-func (e *encoder) literals(p unsafe.Pointer, n int32) {
-	for i := int32(0); i < n; i++ {
-		e.symbol(int32(*at8(p, i)))
+func (e *encoder) literals(p []byte) {
+	for _, b := range p {
+		e.symbol(int32(b))
 	}
 }
 
-// match writes the n literals of p, then a match of the length 4+length at the distance dist
+// match writes the literals of p, then a match of the length 4+length at the distance dist
 // (sub_57E4C0).
-func (e *encoder) match(p unsafe.Pointer, n int32, length, dist uint32) {
-	e.literals(p, n)
+func (e *encoder) match(p []byte, length, dist uint32) {
+	e.literals(p)
 	switch {
 	case length < 8:
 		e.symbol(int32(length) + 256)
@@ -282,10 +282,10 @@ func (e *encoder) end() int32 {
 }
 
 // hash5 is the hash of the 5 bytes at p.
-func hash5(p unsafe.Pointer) uint32 {
+func hash5(p []byte) uint32 {
 	var h uint32
-	for i := int32(0); i < 5; i++ {
-		h = rol(uint32(*at8(p, i))^h, 5)
+	for i := 0; i < 5; i++ {
+		h = rol(uint32(p[i])^h, 5)
 	}
 	return h
 }
@@ -312,12 +312,11 @@ func (c compressor) compress(dst, src []byte) int {
 	hashes := s.hash
 	pos := &s.pos
 	end := int32(len(src))
-	inBuf := (*[1 << 28]byte)(in)
-	// in[at:] is the data left.
+	// src[at:] is the data left.
 	at := int32(0)
 	var h uint32
 	if end >= 5 {
-		h = hash5(in)
+		h = hash5(src)
 	}
 	// rehash adds n positions from at+i to the hash table, where h is the hash at at+i-1.
 	rehash := func(i, n int32, p uint32) {
@@ -331,13 +330,13 @@ func (c compressor) compress(dst, src []byte) int {
 	// past them. The hashes of the match bytes are added from at+i+first, where hi is the hash at
 	// at+i.
 	emit := func(i, n int32, dist uint32, hi uint32, first int32) {
-		e.match(unsafe.Pointer(&inBuf[at]), i, uint32(n-4), dist)
+		e.match(src[at:at+i], uint32(n-4), dist)
 		h = hi
 		if first == 2 {
 			h = roll(h, *at8(in, at+i), *at8(in, at+i+5))
 		}
 		rehash(i+first, min(n-first, end-at-i-first), *pos+uint32(first))
-		copyToWindow(window, *pos, unsafe.Pointer(&inBuf[at+i]), n)
+		copyToWindow(window, *pos, unsafe.Pointer(&src[at+i]), n)
 		*pos += uint32(n)
 		at += i + n
 	}
@@ -359,7 +358,7 @@ func (c compressor) compress(dst, src []byte) int {
 			cur := uint16(*pos)
 			hashes[sl] = cur
 			if from != 0xFFFF && from != cur {
-				length, backward, from, cur = c.findMatch(in, at, &i, left, from, cur, &h)
+				length, backward, from, cur = c.findMatch(src, at, &i, left, from, cur, &h)
 			}
 			if pendLen >= 4 {
 				if length <= pendLen {
@@ -398,42 +397,41 @@ func (c compressor) compress(dst, src []byte) int {
 		}
 		if i+5 >= left && left <= nxzStep {
 			// The end of the part: all the rest are literals.
-			copyToWindow(window, *pos, unsafe.Pointer(&inBuf[at+i]), left-i)
+			copyToWindow(window, *pos, unsafe.Pointer(&src[at+i]), left-i)
 			*pos += uint32(left - i)
 			i = left
 		}
-		e.literals(unsafe.Pointer(&inBuf[at]), i)
+		e.literals(src[at : at+i])
 		at += i
 	}
 	if left := end - at; left != 0 {
-		copyToWindow(window, *pos, unsafe.Pointer(&inBuf[at]), left)
+		copyToWindow(window, *pos, unsafe.Pointer(&src[at]), left)
 		*pos += uint32(left)
-		e.literals(unsafe.Pointer(&inBuf[at]), left)
+		e.literals(src[at : at+left])
 	}
 	return int(e.end())
 }
 
-// findMatch finds the length of the match at in[at+*i:] of the data at from in the window, and
+// findMatch finds the length of the match at src[at+*i:] of the data at from in the window, and
 // extends it backward. It returns its length, whether it was extended, and its source and position
 // in the window; a match extended backward starts before *i, which it updates, with the position
 // and the hash h.
-func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32, from, cur uint16, h *uint32) (int32, bool, uint16, uint16) {
+func (c compressor) findMatch(src []byte, at int32, i *int32, left int32, from, cur uint16, h *uint32) (int32, bool, uint16, uint16) {
 	s := c.s
 	window := s.window
 	pos := &s.pos
-	inBuf := (*[1 << 28]byte)(in)
 	base := at + *i
 	limit := min(int32(cur-from), left-*i, nxzMaxMatch)
 	// Forward, in the window from its source to its end, then from its start.
 	length := int32(0)
-	for length < limit && window[uint16(int32(from)+length)] == inBuf[base+length] {
+	for length < limit && window[uint16(int32(from)+length)] == src[base+length] {
 		length++
 	}
 	if uint16(int32(from)+length) == cur {
 		// The match reaches the current position: it goes on in the data.
 		more := min(left-length-*i, nxzMaxMatch-length)
 		k := int32(0)
-		for k < more && inBuf[base+k] == inBuf[base+k+length] {
+		for k < more && src[base+k] == src[base+k+length] {
 			k++
 		}
 		length += k
@@ -445,7 +443,7 @@ func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32,
 	dist := int32(uint16(*pos - uint32(from)))
 	back := min(nxzMaxMatch-length, *i, dist-length, nxzWindow-dist)
 	k := int32(0)
-	for k < back && window[uint16(int32(from)-1-k)] == inBuf[base-1-k] {
+	for k < back && window[uint16(int32(from)-1-k)] == src[base-1-k] {
 		k++
 	}
 	if k <= 0 {
@@ -455,7 +453,7 @@ func (c compressor) findMatch(in unsafe.Pointer, at int32, i *int32, left int32,
 	*pos -= uint32(k)
 	from -= uint16(k)
 	cur = uint16(*pos)
-	*h = hash5(unsafe.Pointer(&inBuf[at+*i]))
+	*h = hash5(src[at+*i:])
 	return length + k, true, from, cur
 }
 

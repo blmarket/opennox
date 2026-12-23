@@ -48,21 +48,21 @@ func sub_499520(a1 C.int, a2 *C.short, a3 C.short, a4, a5 C.char) {
 	// 443), of a random byte of 3 to 10 (at 444), of a5 (at 445 and 446), and of the update
 	// sub_4CA720 (at 464).
 	const file = "C:\\NoxPost\\src\\client\\Draw\\Fx.c"
-	p := unsafe.Pointer(a2)
-	x := int32(int16(uint16(AsDrawableP(p).Field_1)))
-	y := int32(int16((*[4]uint16)(p)[3]))
+	ep := (*orbEndpoints)(unsafe.Pointer(a2))
+	x := int32(int16(ep.X))
+	y := int32(int16(ep.Y))
 	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(x), int(y))
 	if dr == nil {
 		return
 	}
 	q := unsafe.Pointer(dr)
-	drawableEffectWords(q)[0] = uint16(AsDrawableP(p).Field_0)
-	drawableEffectWords(q)[1] = (*[4]uint16)(p)[1]
+	drawableEffectWords(q)[0] = ep.TargetX
+	drawableEffectWords(q)[1] = ep.TargetY
 	drawableEffectWords(q)[2] = uint16(x)
 	drawableEffectWords(q)[3] = uint16(y)
 	drawableEffectBytes(q)[10] = uint8(a3)
-	dx := x - int32(int16(uint16(AsDrawableP(p).Field_0)))
-	dy := y - int32(int16((*[4]uint16)(p)[1]))
+	dx := x - int32(int16(ep.TargetX))
+	dy := y - int32(int16(ep.TargetY))
 	var dist uint16
 	if d := dx*dx + dy*dy; d >= 0 {
 		dist = uint16(int64(math.Sqrt(float64(d))))
@@ -72,8 +72,15 @@ func sub_499520(a1 C.int, a2 *C.short, a3 C.short, a4, a5 C.char) {
 	drawableEffectBytes(q)[12] = uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), 182))
 	drawableEffectBytes(q)[14] = uint8(a5)
 	drawableEffectBytes(q)[13] = uint8(a5)
-	(*[117]uint32)(q)[116] = uint32(uintptr(unsafe.Pointer(C.sub_4CA720)))
-	(*[255]uint16)(q)[254] = uint16(a3)
+	type drawableArc239 struct {
+		_            [464]byte
+		ClientUpdate uint32 // 116, 464
+		_            [40]byte
+		Angle508     uint16 // 127, 508
+	}
+	arc := (*drawableArc239)(q)
+	arc.ClientUpdate = uint32(uintptr(unsafe.Pointer(C.sub_4CA720)))
+	arc.Angle508 = uint16(a3)
 	nox_xxx_sprite_45A110_drawable(dr)
 }
 

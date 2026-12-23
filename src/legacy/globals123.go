@@ -6,7 +6,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the replenishes of the charges of items, the removes of the items of shops, and the
 // adds of the entries of journals, ported to Go. They keep their C names and signatures, for the C
@@ -20,7 +24,7 @@ func nox_xxx_attribContinualReplen_4E02C0(a1 C.int, a2 *C.uint32_t) {
 	if a2 == nil {
 		return
 	}
-	if gameFrame()%(*[28]uint32)(intPtr(a1))[27] != 0 {
+	if gameFrame()%uint32((*server.ModifierEff)(intPtr(a1)).Update100.Val) != 0 {
 		return
 	}
 	p := unsafe.Pointer(a2)
@@ -50,9 +54,9 @@ func sub_510320(a1 C.int, a2 *C.nox_trade_session_t) {
 	if a1 == 0 || a2 == nil {
 		return
 	}
-	pl := (*[4]unsafe.Pointer)(unsafe.Pointer(a2))[2]
+	pl := intPtr(C.int(a2.player1))
 	if uint8(AsObjectP(pl).ObjClass)&4 != 0 {
-		pl = (*[4]unsafe.Pointer)(unsafe.Pointer(a2))[3]
+		pl = intPtr(C.int(a2.player2))
 	}
 	shop := AsObjectP(pl).InitData
 	i := int(nox_xxx_getSomeShopData_5103A0(a2, a1))

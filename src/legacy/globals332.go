@@ -29,6 +29,13 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
+type arrowCollideData332 struct {
+	Field0 uint32
+	Owner  uint32
+}
+
+var _ = [1]struct{}{}[4-unsafe.Offsetof(arrowCollideData332{}.Owner)]
+
 //export nox_xxx_playerTraceAttack_538330
 func nox_xxx_playerTraceAttack_538330(a1, a2 C.int) C.int {
 	if a1 == 0 || a2 == 0 {
@@ -39,7 +46,7 @@ func nox_xxx_playerTraceAttack_538330(a1, a2 C.int) C.int {
 	C.dword_5d4594_2488656 = 0
 	C.dword_5d4594_2488660 = 0
 	v3 := uintptr(attack.Item)
-	if v3 != 0 && ((*[4]uint32)(unsafe.Pointer(v3))[3]>>8)&0x40 != 0 {
+	if v3 != 0 && (uint32(AsObjectP(unsafe.Pointer(v3)).ObjSubClass)>>8)&0x40 != 0 {
 		sub_518040(C.int(uintptr(unsafe.Pointer(&attack.Position))), C.float(attack.Reach), C.int(uintptr(C.g332_fn_538510())), a2)
 		v21 = 25
 	} else {
@@ -111,9 +118,9 @@ func sub_538510(a1, a2 C.int) {
 	dmg := uint32(int64(float64(attack.Damage) + 0.5))
 	C.g332_call_damage(a1, C.uint32_t(attack.Attacker), C.uint32_t(attack.Item), C.uint32_t(dmg), C.uint32_t(attack.DamageType))
 	if noxflags.HasGame(noxflags.GameFlag(2048)) &&
-		(*[9]uint8)(unsafe.Pointer(uintptr(attack.Attacker)))[8]&4 != 0 &&
+		uint8(AsObjectP(unsafe.Pointer(uintptr(attack.Attacker))).ObjClass)&4 != 0 &&
 		uint8(AsObjectP(p1).ObjClass)&2 == 0 {
-		if v8 := uintptr(unsafe.Pointer(AsObjectP(p1).HealthData)); v8 != 0 && (*[3]uint16)(unsafe.Pointer(v8))[2] != 0 {
+		if hd := AsObjectP(p1).HealthData; hd != nil && hd.Max != 0 {
 			v9 := uint32(AsObjectP(p1).ObjFlags)
 			if v9&0x8000 == 0 && v9&0x20 == 0 {
 				C.nox_xxx_netSendPointFx_522FF0(C.char(-117), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
@@ -124,7 +131,7 @@ func sub_538510(a1, a2 C.int) {
 		v10 := uintptr(attack.Attacker)
 		var v11 uint8
 		if uint8(AsObjectP(unsafe.Pointer(v10)).ObjClass)&4 != 0 {
-			v11 = (*[9]uint8)(unsafe.Pointer(uintptr(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(v10)).UpdateData).Player))))))[8]
+			v11 = uint8(asPlayerUpdate(AsObjectP(unsafe.Pointer(v10)).UpdateData).Player.Field8)
 		} else {
 			v11 = uint8(asMonsterUpdate(AsObjectP(unsafe.Pointer(v10)).UpdateData).Field517)
 		}
@@ -191,8 +198,8 @@ func sub_5386A0(a3, a2 C.int) {
 	}
 	best := uintptr(C.dword_5d4594_2488660)
 	curDist = math.Float32frombits(uint32(C.dword_5d4594_2488652))
-	if (v5 < float64(curDist) || (best != 0 && (*[9]uint8)(unsafe.Pointer(best))[8]&2 == 0 && uint8(AsObjectP(p3).ObjClass)&2 == 2)) &&
-		(best == 0 || (*[9]uint8)(unsafe.Pointer(best))[8]&2 == 0) {
+	if (v5 < float64(curDist) || (best != 0 && uint8(AsObjectP(unsafe.Pointer(best)).ObjClass)&2 == 0 && uint8(AsObjectP(p3).ObjClass)&2 == 2)) &&
+		(best == 0 || uint8(AsObjectP(unsafe.Pointer(best)).ObjClass)&2 == 0) {
 		C.dword_5d4594_2488652 = C.uint32_t(math.Float32bits(float32(v5)))
 		C.dword_5d4594_2488660 = C.uint32_t(a3)
 	}
@@ -237,8 +244,8 @@ func nox_xxx_shootBowCrossbow1_539BD0(a1, a2 C.int) C.int {
 
 	for v6 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v6 != 0; v6 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v6)).InvNextItem)) {
 		if uint32(AsObjectP(unsafe.Pointer(v6)).ObjFlags)&0x100 != 0 && nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(v6))) == 2 {
-			v8 := AsObjectP(unsafe.Pointer(v6)).UseData.Ptr
-			if (*[3]uint8)(v8)[1] != 0 || (*[3]uint8)(v8)[2] == 1 {
+			v8 := (*mapAmmoUse)(AsObjectP(unsafe.Pointer(v6)).UseData.Ptr)
+			if v8.Field1 != 0 || v8.Field2 == 1 {
 				nox_xxx_shootBowCrossbow2_539D80(a1, C.int(v6), a2, (*C.char)(unsafe.Pointer(v4)))
 				return 1
 			}
@@ -313,7 +320,7 @@ func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 C.int, a4 *C.char) *C.uint32_t 
 		v11 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs)))
 		if v11 != nil {
 			p11 := unsafe.Pointer(v11)
-			(*[2]uint32)(AsObjectP(p11).CollideData)[1] = uint32(a1)
+			(*arrowCollideData332)(AsObjectP(p11).CollideData).Owner = uint32(a1)
 			nox_xxx_createAt_4DAA50(v11, (*nox_object_t)(p1), C.float(v17), C.float(v18))
 			if a2 != 0 {
 				nox_xxx_modifSetItemAttrs_4E4990(v11, (*C.int)(unsafe.Pointer(uintptr(uint32(uintptr(AsObjectP(unsafe.Pointer(uintptr(uint32(a2)))).InitData))))))
@@ -326,14 +333,15 @@ func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 C.int, a4 *C.char) *C.uint32_t 
 			AsObjectP(p11).Direction1 = server.Dir16(v13)
 			AsObjectP(p11).Direction2 = server.Dir16(v13)
 		}
-		if a2 != 0 && (*[3]uint8)(v5)[2] == 0 && uint8(AsObjectP(p1).ObjClass)&4 != 0 {
+		if a2 != 0 && (*mapAmmoUse)(v5).Field2 == 0 && uint8(AsObjectP(p1).ObjClass)&4 != 0 {
+			ammo := (*mapAmmoUse)(v5)
 			v14 := AsObjectP(p1).UpdateData
-			v15 := (*[3]uint8)(v5)[1] - 1
-			v16 := *(*uint8)(v5)
-			(*[3]uint8)(v5)[1] = v15
+			v15 := ammo.Field1 - 1
+			v16 := ammo.Field0
+			ammo.Field1 = v15
 			plIdx := asPlayerUpdate(v14).Player.PlayerInd
 			C.nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))), C.char(v15), C.char(v16))
-			if (*[3]uint8)(v5)[1] == 0 {
+			if ammo.Field1 == 0 {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))))
 			}
 		}

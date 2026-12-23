@@ -4,7 +4,11 @@ package legacy
 #include <stdint.h>
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 // Functions of the updates of trap doors (of their statuses, ons, and frames of opens and
 // closes), ported to Go. They keep their C names and signatures, for the C code that calls them.
@@ -17,7 +21,7 @@ func nox_xxx_updateTrapDoor_53DE80(a1 *C.uint32_t) *C.int {
 	// last value of the C code, of the statuses or the frame (of no use to the updates).
 	p := unsafe.Pointer(a1)
 	obj := (*nox_object_t)(p)
-	data := AsObjectP(p).CollideData
+	data := (*server.HoleCollideData)(AsObjectP(p).CollideData)
 	var res uint32
 	if uint32(AsObjectP(p).ObjFlags)&0x1000000 != 0 {
 		res = AsObjectP(p).Field5
@@ -26,21 +30,21 @@ func nox_xxx_updateTrapDoor_53DE80(a1 *C.uint32_t) *C.int {
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 2)
 			nox_xxx_unitSetXStatus_4E4800(obj, 8)
 		case st&4 != 0:
-			res = (*[7]uint32)(data)[4]
+			res = data.Field16
 			if gameFrame() >= res {
 				nox_xxx_unitUnsetXStatus_4E4780(obj, 4)
 				nox_xxx_unitSetXStatus_4E4800(obj, 8)
 			}
 		default:
-			(*[7]uint32)(data)[6] = 0
+			data.Field24 = 0
 		}
 	} else {
-		res = (*[7]uint32)(data)[4]
+		res = data.Field16
 		if res != 0 && gameFrame() >= res {
 			nox_xxx_unitSetOnOff_4E4670(C.int(uintptr(p)), 1)
 			nox_xxx_unitUnsetXStatus_4E4780(obj, 2)
 			nox_xxx_unitSetXStatus_4E4800(obj, 4)
-			(*[7]uint32)(data)[4] = (*[7]uint32)(data)[4] + 5*gameFPS()
+			data.Field16 += 5 * gameFPS()
 			nox_xxx_aud_501960(874, obj, 0, 0)
 		}
 	}

@@ -68,20 +68,36 @@ func nox_xxx_wndScrollBoxButtonCreate_4B5640(a1, a2, a3 C.int) C.int {
 	data, free := alloc.New(gui.WindowData{})
 	defer free()
 	d := unsafe.Pointer(data)
+	type winDataRaw230 struct {
+		_        [16]byte
+		Win      uint32 // 4, 16
+		_        [4]byte
+		BgImage  uint32 // 6, 24
+		_        [4]byte
+		EnImage  uint32 // 8, 32
+		_        [4]byte
+		HlImage  uint32 // 10, 40
+		_        [4]byte
+		DisImage uint32 // 12, 48
+		_        [4]byte
+		SelImage uint32 // 14, 56
+	}
+	dstRaw := (*winDataRaw230)(d)
+	srcRaw := (*winDataRaw230)(src)
 	status := a2&^0x10 | 0xC
-	(*[5]uint32)(d)[4] = uint32(a1)
-	(*[3]uint32)(d)[2] = 1
-	asWindowDataP(d).TextColorVal = v3
+	dstRaw.Win = uint32(a1)
+	data.Style = 1
+	data.TextColorVal = v3
 	if status&0x80 == 0 {
-		asWindowDataP(d).SelColorVal = asWindowDataP(src).SelColorVal
-		asWindowDataP(d).EnColorVal = asWindowDataP(src).BgColorVal
-		asWindowDataP(d).BgColorVal = asWindowDataP(src).EnColorVal
+		data.SelColorVal = asWindowDataP(src).SelColorVal
+		data.EnColorVal = asWindowDataP(src).BgColorVal
+		data.BgColorVal = asWindowDataP(src).EnColorVal
 	} else {
-		(*[15]uint32)(d)[8] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).EnImageHnd)))
-		(*[15]uint32)(d)[12] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).DisImageHnd)))
-		(*[15]uint32)(d)[14] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).SelImageHnd)))
-		(*[7]uint32)(d)[6] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).BgImageHnd)))
-		(*[15]uint32)(d)[10] = uint32(uintptr(unsafe.Pointer(asWindowDataP(src).HlImageHnd)))
+		dstRaw.EnImage = srcRaw.EnImage
+		dstRaw.DisImage = srcRaw.DisImage
+		dstRaw.SelImage = srcRaw.SelImage
+		dstRaw.BgImage = srcRaw.BgImage
+		dstRaw.HlImage = srcRaw.HlImage
 	}
 	var btn *nox_window
 	if uint8(asWindowDataP(src).Style)&0x10 != 0 {

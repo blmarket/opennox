@@ -60,10 +60,10 @@ func nox_xxx_sendArrowTrapFX_5238A0(p *C.float, arg C.char) {
 
 //export nox_xxx_netSendVampFx_523270
 func nox_xxx_netSendVampFx_523270(op C.char, coords *C.short, arg C.short) C.int {
-	p := unsafe.Pointer(coords)
-	x, y := (*[7]uint16)(p)[4], (*[7]uint16)(p)[6]
+	c := (*C.int4)(unsafe.Pointer(coords))
+	x, y := uint16(c.field_8), uint16(c.field_C)
 	pos := C.float2{field_0: C.float(x), field_4: C.float(y)}
-	data := pkt([]byte{byte(op)}, *(*uint16)(p), (*[7]uint16)(p)[2], x, y, uint16(arg))
+	data := pkt([]byte{byte(op)}, uint16(c.field_0), uint16(c.field_4), x, y, uint16(arg))
 	return nox_xxx_netSendFxAllCli_523030(&pos, unsafe.Pointer(&data[0]), C.int(len(data)))
 }
 

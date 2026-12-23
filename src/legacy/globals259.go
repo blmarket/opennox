@@ -28,9 +28,9 @@ func nox_xxx_unitNPCActionToAnim_533D00(a1 C.int) *C.uchar {
 	p := intPtr(a1)
 	ud := AsObjectP(p).UpdateData
 	if uint8(AsObjectP(p).ObjSubClass)&0x10 == 0 {
-		if t := unsafe.Pointer(asMonsterUpdate(ud).Field119); t != nil {
-			anims := (*[1 << 16][16]C.uchar)(t)
-			return &anims[uint32(nox_xxx_mobActionToAnimation_533790(a1))][0]
+		if t := asMonsterUpdate(ud).Field119; t != nil {
+			idx := uint32(nox_xxx_mobActionToAnimation_533790(a1))
+			return (*C.uchar)(unsafe.Pointer(&unsafe.Slice(&t[0], idx+1)[idx]))
 		}
 		return nil
 	}
@@ -126,7 +126,7 @@ func nox_xxx_updateDoor_53AC50(a1 C.int) C.char {
 		v6 = (*server.DoorUpdateData)(ud).Angle
 		(*server.DoorUpdateData)(ud).InitialAngle = v6
 	}
-	if uint32(AsObjectP(p).ObjFlags)&0x1000000 != 0 && gameFrame()-(*[12]uint32)(ud)[11] > uint32(int32(gameFPS())>>1) {
+	if uint32(AsObjectP(p).ObjFlags)&0x1000000 != 0 && gameFrame()-(*server.DoorUpdateData)(ud).Field44 > uint32(int32(gameFPS())>>1) {
 		if v7 := (*server.DoorUpdateData)(ud).TargetAngle; v6 != v7 {
 			d := int32(v6 - v7)
 			if d < 0 {
@@ -156,54 +156,60 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 	// cleared; of 0xF, of the enemy at 1196; and of 0x11, of the target seen.
 	a1 := unsafe.Pointer(a1p)
 	ud := AsObjectP(a1).UpdateData
-	if v2 := asMonsterUpdate(ud).Field304; v2 != 0 && (*[5]uint32)(intPtr(C.int(v2)))[4]&0x8020 != 0 {
+	if v2 := asMonsterUpdate(ud).Field304; v2 != 0 && uint32(AsObjectP(intPtr(C.int(v2))).ObjFlags)&0x8020 != 0 {
 		asMonsterUpdate(ud).Field304 = 0
 	}
 	top := C.int(int8(uint8(asMonsterUpdate(ud).AIStackInd)))
 	if top < 0 {
 		return top
 	}
-	pos := func(e unsafe.Pointer, t uint32) {
-		(*[4]uint32)(e)[1] = math.Float32bits(AsObjectP(intPtr(C.int(t))).PosVec.X)
-		(*[4]uint32)(e)[2] = math.Float32bits(AsObjectP(intPtr(C.int(t))).PosVec.Y)
+	pos := func(act *server.AIStackItem, t uint32) {
+		act.Args[0] = uintptr(math.Float32bits(AsObjectP(intPtr(C.int(t))).PosVec.X))
+		act.Args[1] = uintptr(math.Float32bits(AsObjectP(intPtr(C.int(t))).PosVec.Y))
+	}
+	type actionArg259 struct {
+		Val, Pad uint32
 	}
 	mud := (*server.MonsterUpdateData)(ud)
 	for i := top; i >= 0; i-- {
 		act := &mud.AIStack[i]
-		e := unsafe.Pointer(act)
-		words := (*[1 << 12]uint32)(e)
-		if memmap.Uint32(0x587000, uintptr(230388+16**(*uint32)(e))) != 0 {
+		if cnt := memmap.Int32(0x587000, uintptr(230388+16*act.Action)); cnt != 0 {
+			n := cnt
+			if n < 1 {
+				n = 1
+			}
+			args := unsafe.Slice((*actionArg259)(unsafe.Pointer(&act.Args[0])), int(n))
 			for v5 := uint32(0); ; {
-				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4**(*uint32)(e)))) == 1 && words[1+2*v5] != 0 {
-					sub_509FF0(C.int(uintptr(unsafe.Pointer(&words[1+2*v5]))))
+				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4*act.Action))) == 1 && args[v5].Val != 0 {
+					sub_509FF0(C.int(uintptr(unsafe.Pointer(&args[v5].Val))))
 				}
 				v5++
-				if int32(v5) >= memmap.Int32(0x587000, uintptr(230388+16**(*uint32)(e))) {
+				if int32(v5) >= memmap.Int32(0x587000, uintptr(230388+16*act.Action)) {
 					break
 				}
 			}
 		}
-		switch *(*uint32)(e) {
+		switch act.Action {
 		case 3:
-			if t := (*[4]uint32)(e)[3]; t != 0 {
-				pos(e, t)
+			if t := uint32(act.Args[2]); t != 0 {
+				pos(act, t)
 			}
 		case 7, 8:
-			if t := (*[4]uint32)(e)[3]; t != 0 {
+			if t := uint32(act.Args[2]); t != 0 {
 				if nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(C.int(t))), 0) != 0 ||
 					nox_xxx_checkMobAction_50A0D0(a1p, 3) != 0 {
-					pos(e, (*[4]uint32)(e)[3])
+					pos(act, uint32(act.Args[2]))
 				} else {
-					(*[4]uint32)(e)[3] = 0
+					act.Args[2] = 0
 				}
 			}
 		case 0xF:
 			if t := uint32(uintptr(unsafe.Pointer(asMonsterUpdate(ud).CurrentEnemy))); t != 0 {
-				pos(e, t)
+				pos(act, t)
 			}
 		case 0x11:
-			if t := (*[4]uint32)(e)[3]; t != 0 && nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(C.int(t))), 0) != 0 {
-				pos(e, (*[4]uint32)(e)[3])
+			if t := uint32(act.Args[2]); t != 0 && nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(C.int(t))), 0) != 0 {
+				pos(act, uint32(act.Args[2]))
 			}
 		}
 	}
@@ -247,20 +253,21 @@ func nox_xxx_spellGetPhoneme_4FE1C0(a1 C.int, a2 C.char) C.int {
 	// of the pointer arithmetic of the C code; else of its drawable, at 112); else of its player
 	// (none for none), of the second set of the byte at 2252.
 	if nox_common_gameFlags_check_40A5C0(1) {
-		obj := unsafe.Pointer(nox_server_getObjectFromNetCode_4ECCB0(a1))
-		if (*[9]struct {
+		type objStride259 struct {
 			Data [unsafe.Sizeof(nox_object_t{})]byte
-		})(obj)[8].Data[0]&4 == 0 {
+		}
+		obj := unsafe.Pointer(nox_server_getObjectFromNetCode_4ECCB0(a1))
+		if unsafe.Slice((*objStride259)(obj), 9)[8].Data[0]&4 == 0 {
 			return phoneme4FE1C0(a2, false)
 		}
-	} else if (*[29]uint32)(unsafe.Pointer(nox_xxx_netSpriteByCodeDynamic_45A6F0(int(a1))))[28]&4 == 0 {
+	} else if uint32(AsDrawableP(unsafe.Pointer(nox_xxx_netSpriteByCodeDynamic_45A6F0(int(a1)))).ObjClass)&4 == 0 {
 		return phoneme4FE1C0(a2, false)
 	}
 	pl := unsafe.Pointer(nox_common_playerInfoGetByID_417040(int(a1)))
 	if pl == nil {
 		return 0
 	}
-	return phoneme4FE1C0(a2, (*[2253]uint8)(pl)[2252] != 0)
+	return phoneme4FE1C0(a2, AsPlayerP(pl).Info().IsFemale())
 }
 
 //export sub_545C60
@@ -300,7 +307,7 @@ func sub_545C60(a1, a2 C.int, a3 C.uchar) C.int {
 		}
 		// The native code wraps only once. An out-of-range cursor
 		// can select a neighboring word in the update block.
-		v12 := (*[unsafe.Sizeof(*asMonsterUpdate(p)) / 4]uint32)(p)[75+v11]
+		v12 := unsafe.Slice((*uint32)(p), unsafe.Sizeof(*asMonsterUpdate(p))/4)[75+v11]
 		if v12 == 0 {
 			continue
 		}

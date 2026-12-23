@@ -46,29 +46,42 @@ static void g303_call_draw_bottle(void* fn, void* a1, uint32_t a2) {
 */
 import "C"
 import (
-	"encoding/binary"
 	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
+)
+
+type meterSpan303 struct {
+	XOff  uint8
+	YOff  uint8
+	Width uint8
+	_     byte
+	Seq   uint32
+}
+
+var (
+	_ = [1]struct{}{}[8-unsafe.Sizeof(meterSpan303{})]
+	_ = [1]struct{}{}[4-unsafe.Offsetof(meterSpan303{}.Seq)]
 )
 
 //export sub_471250
 func sub_471250(a1 *C.uint32_t) C.int {
-	idx := (*[9]uint32)(unsafe.Pointer(a1))[8]
-	v20 := unsafe.Pointer(&C.nox_windows_arr_1093036[idx])
+	idx := uint32(uintptr((*C.nox_window)(unsafe.Pointer(a1)).widget_data))
+	v20 := &C.nox_windows_arr_1093036[idx]
 	v1 := v20
 	var v18u, v17u C.uint
 	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(a1)), &v18u, &v17u)
 	v18 := int32(v18u)
 	v17 := int32(v17u)
 	v2 := int32(1)
-	if (*[3]int32)(v1)[2] >= 1 {
+	if int32(v1.field_2) >= 1 {
 		v15 := int32(1)
 		v19 := uint32(C.nox_xxx_bookGet_430B40_get_mouse_prev_seq())
-		v6 := (*[3]int32)(v1)[2]
+		v6 := int32(v1.field_2)
 		if v6 > 30 {
 			v15 = 0
 			v2 = 0
@@ -82,10 +95,10 @@ func sub_471250(a1 *C.uint32_t) C.int {
 			q9512 := math.Float64frombits(uint64(C.qword_581450_9512))
 			for {
 				var v9 uint32
-				if v16 >= (*[3]int32)(v1)[1] {
-					v9 = (*[5]uint32)(v1)[4]
+				if v16 >= int32(v1.field_1) {
+					v9 = uint32(v1.color_2)
 				} else {
-					v9 = (*[5]uint32)(v1)[3]
+					v9 = uint32(v1.color_1)
 				}
 				v10 := v8
 				v8 -= v7 + v2
@@ -114,13 +127,13 @@ func sub_471250(a1 *C.uint32_t) C.int {
 						if off >= 148393 {
 							break
 						}
-						v14 := memmap.PtrOff(0x587000, uintptr(off))
-						if binary.LittleEndian.Uint32((*[7]byte)(v14)[3:]) != v19 {
-							xOff := int32(memmap.Uint8(0x587000, uintptr(off-1)))
-							yOff := int32(*(*uint8)(v14))
-							w := int32((*[2]uint8)(v14)[1])
+						span := (*meterSpan303)(memmap.PtrOff(0x587000, uintptr(off-1)))
+						if span.Seq != v19 {
+							xOff := int32(span.XOff)
+							yOff := int32(span.YOff)
+							w := int32(span.Width)
 							C.nox_client_drawRectFilledOpaque_49CE30(C.int(v18+xOff), C.int(v17+yOff), C.int(w), 1)
-							binary.LittleEndian.PutUint32((*[7]byte)(v14)[3:], v19)
+							span.Seq = v19
 						}
 						off += 8
 						v11--
@@ -128,7 +141,7 @@ func sub_471250(a1 *C.uint32_t) C.int {
 				}
 				C.nox_client_drawEnableAlpha_434560(0)
 				v16++
-				if v16 >= (*[3]int32)(v20)[2] {
+				if v16 >= int32(v20.field_2) {
 					break
 				}
 				v2 = v15
@@ -137,7 +150,7 @@ func sub_471250(a1 *C.uint32_t) C.int {
 		}
 		return 1
 	}
-	C.nox_client_drawSetColor_434460(C.int((*[5]uint32)(v1)[3]))
+	C.nox_client_drawSetColor_434460(C.int(v1.color_1))
 	C.nox_client_drawEnableAlpha_434560(1)
 	for off := 147905; off < 148393; off += 8 {
 		xOff := int32(memmap.Uint8(0x587000, uintptr(off-1)))
@@ -153,7 +166,7 @@ func sub_471250(a1 *C.uint32_t) C.int {
 func sub_471450(a1 *C.uint32_t) C.int {
 	wsBuf, freeWs := alloc.New([4]C.wchar2_t{})
 	defer freeWs()
-	idx := (*[9]uint32)(unsafe.Pointer(a1))[8]
+	idx := uint32(uintptr((*C.nox_window)(unsafe.Pointer(a1)).widget_data))
 	C.nox_itow(C.int(C.nox_windows_arr_1093036[idx].field_1), &wsBuf[0], 10)
 	C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
 	var v3 C.int
@@ -166,7 +179,7 @@ func sub_471450(a1 *C.uint32_t) C.int {
 
 //export nox_xxx_guiBottleSlotDrawFn_471A80
 func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *C.uint32_t) C.int {
-	v1 := int((*[9]int32)(unsafe.Pointer(a1))[8])
+	v1 := int(int32(uintptr((*C.nox_window)(unsafe.Pointer(a1)).widget_data)))
 	var v8u, yu C.uint
 	C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(a1)), &v8u, &yu)
 	v8 := int32(v8u)
@@ -175,11 +188,11 @@ func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *C.uint32_t) C.int {
 	if memmap.Uint16(0x5D4594, 1090312+v2) != 0 {
 		v3 := memmap.Uint32(0x5D4594, 1090296+v2)
 		if v3 != 0 {
-			(*[4]uint32)(intPtr(C.int(v3)))[3] = uint32(v8 + 14)
+			AsDrawableP(intPtr(C.int(v3))).PosVec.X = int(v8 + 14)
 			v3 = memmap.Uint32(0x5D4594, 1090296+v2)
-			(*[5]uint32)(intPtr(C.int(v3)))[4] = uint32(y + 15)
+			AsDrawableP(intPtr(C.int(v3))).PosVec.Y = int(y + 15)
 			v3 = memmap.Uint32(0x5D4594, 1090296+v2)
-			fn := intPtr(C.int((*[76]uint32)(intPtr(C.int(v3)))[75]))
+			fn := AsDrawableP(intPtr(C.int(v3))).DrawFuncPtr
 			C.g303_call_draw_bottle(fn, memmap.PtrOff(0x5D4594, 1091908), C.uint32_t(v3))
 		}
 		C.nox_xxx_drawSetTextColor_434390(C.int(C.nox_color_white_2523948))
@@ -273,7 +286,7 @@ func sub_472540(a1 C.int) C.int {
 	}
 	if v2 != 0 {
 		poly := C.nox_xxx_polygonGetByIdx_4214A0(v2)
-		return C.int((*[131]uint8)(unsafe.Pointer(poly))[130])
+		return C.int((*mapPolygon)(unsafe.Pointer(poly)).Region)
 	}
 	return 1
 }
@@ -374,16 +387,16 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 								v17 := C.nox_server_getWallAtGrid_410580(C.int(dx+wx), C.int(dy+wy))
 								drawDoor := false
 								if v17 != nil {
-									if (*[4]uint32)(unsafe.Pointer(v17))[3] != 0 {
+									if asWallP(unsafe.Pointer(v17)).Field12 != 0 {
 										drawDoor = true
 									}
 								} else {
 									v18 := C.nox_server_getWallAtGrid_410580(C.int(dx+wx), C.int(wy))
-									if v18 != nil && (*[4]uint32)(unsafe.Pointer(v18))[3] != 0 {
+									if v18 != nil && asWallP(unsafe.Pointer(v18)).Field12 != 0 {
 										drawDoor = true
 									} else {
 										v19 := C.nox_server_getWallAtGrid_410580(C.int(wx), C.int(dy+wy))
-										if v19 != nil && (*[4]uint32)(unsafe.Pointer(v19))[3] != 0 {
+										if v19 != nil && asWallP(unsafe.Pointer(v19)).Field12 != 0 {
 											drawDoor = true
 										}
 									}
@@ -417,7 +430,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 						v27 := uint8(asWallP(v11).Flags4)
 						ok := true
 						if (v27 & 4) != 0 {
-							v28 := (*[22]uint8)(intPtr(C.int(uint32(uintptr(asWallP(v11).Data)))))[21]
+							v28 := (*server.SecretWallData)(asWallP(v11).Data).State
 							if v28 == 3 || v28 == 2 {
 								ok = false
 							}
@@ -457,8 +470,9 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 		for j := intPtr(C.nox_xxx_minimapFirstMonster_50AAE0()); j != nil; j = intPtr(C.nox_xxx_minimapNextMonster_50AB10()) {
 			C.nox_client_drawSetColor_434460(C.int(memmap.Int32(0x85B3FC, 940)))
 			v37 := int32(C.nox_xxx_minimap_587000_149232)
-			xm := int32(100*(int64(*(*float32)(j))-int64(v8))) / v37
-			ym := yTop + int32(100*(int64((*[2]float32)(j)[1])-int64(v9)))/v37
+			pt := (*C.float2)(j)
+			xm := int32(100*(int64(pt.field_0)-int64(v8))) / v37
+			ym := yTop + int32(100*(int64(pt.field_4)-int64(v9)))/v37
 			xLeft.field_0 = C.int(xm)
 			C.nox_xxx_minimapDrawPoint_473570(C.int(xm), C.int(ym))
 		}
@@ -483,7 +497,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 		kp := k
 		v41 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(unsafe.Pointer(&asDrawable((*nox_drawable)(kp)).PosVec)), 0)
 		if v41 != nil {
-			if int32((*[131]uint8)(unsafe.Pointer(v41))[130]) != int32(a2) {
+			if int32((*mapPolygon)(unsafe.Pointer(v41)).Region) != int32(a2) {
 				continue
 			}
 		} else if a2 != 1 {
@@ -516,7 +530,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 			C.nox_client_drawSetColor_434460(C.int(C.dword_8531A0_2572))
 			v46 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(AsDrawableP(kp).NetCode32))
 			if v46 != nil {
-				v47 := C.nox_xxx_getTeamByID_418AB0(C.int((*[5]uint8)(unsafe.Pointer(v46))[4]))
+				v47 := C.nox_xxx_getTeamByID_418AB0(C.int((*server.ObjectTeam)(unsafe.Pointer(v46)).ID))
 				if v47 != nil {
 					v48 := C.nox_xxx_materialGetTeamColor_418D50(v47)
 					C.nox_client_drawSetColor_434460(C.int(v48))
@@ -528,7 +542,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 		if v44 == memmap.Int32(0x5D4594, 1096308) {
 			v49 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(AsDrawableP(kp).NetCode32))
 			if v49 != nil && C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(v49)))) != 0 {
-				v51 := C.nox_xxx_getTeamByID_418AB0(C.int((*[5]uint8)(unsafe.Pointer(v49))[4]))
+				v51 := C.nox_xxx_getTeamByID_418AB0(C.int((*server.ObjectTeam)(unsafe.Pointer(v49)).ID))
 				if v51 != nil {
 					v52 := C.nox_xxx_materialGetTeamColor_418D50(v51)
 					C.nox_client_drawSetColor_434460(C.int(v52))
@@ -566,12 +580,12 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 				continue
 			}
 			v56 := C.nox_common_playerInfoGetByID_417040(C.int(AsDrawableP(kp).NetCode32))
-			if v56 != nil && ((*[2]uint32)(unsafe.Pointer(v56))[1]&1) != 0 {
+			if v56 != nil && (AsPlayerP(unsafe.Pointer(v56)).WeaponEquip&1) != 0 {
 				C.nox_client_drawSetColor_434460(C.int(C.nox_color_white_2523948))
 				v57 := C.nox_xxx_objGetTeamByNetCode_418C80(C.int(AsDrawableP(kp).NetCode32))
 				if v57 != nil {
 					var teamID C.int = 1
-					if (*[5]uint8)(unsafe.Pointer(v57))[4] == 1 {
+					if (*server.ObjectTeam)(unsafe.Pointer(v57)).ID == 1 {
 						teamID = 2
 					}
 					v55 := C.nox_xxx_getTeamByID_418AB0(teamID)
@@ -603,7 +617,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 			}
 		}
 		v63 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(unsafe.Pointer(&asDrawable((*nox_drawable)(lp)).PosVec)), 0)
-		if (v63 == nil || int32((*[131]uint8)(unsafe.Pointer(v63))[130]) == int32(a2)) && v75 != nil && (uint8(AsPlayerP(unsafe.Pointer(v75)).Field3680)&1) != 1 {
+		if (v63 == nil || int32((*mapPolygon)(unsafe.Pointer(v63)).Region) == int32(a2)) && v75 != nil && (uint8(AsPlayerP(unsafe.Pointer(v75)).Field3680)&1) != 1 {
 			v64 := int32(C.nox_xxx_minimap_587000_149232)
 			xLeft.field_0 = C.int(100 * (int32(AsDrawableP(lp).PosVec.X) - v8) / v64)
 			xLeft.field_4 = C.int(yTop + 100*(int32(AsDrawableP(lp).PosVec.Y)-v9)/v64)
@@ -614,7 +628,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 			}
 			if v60 {
 				if v62 != nil {
-					v65 := C.nox_xxx_getTeamByID_418AB0(C.int((*[5]uint8)(unsafe.Pointer(v62))[4]))
+					v65 := C.nox_xxx_getTeamByID_418AB0(C.int((*server.ObjectTeam)(unsafe.Pointer(v62)).ID))
 					if v65 != nil {
 						v66 := C.nox_xxx_materialGetTeamColor_418D50(v65)
 						C.nox_client_drawSetColor_434460(C.int(v66))
@@ -789,9 +803,8 @@ func nox_xxx_drawWalls_473C10(vp *C.nox_draw_viewport_t, data unsafe.Pointer) {
 			}
 		}
 		if v19 >= a4 {
-			v26 := uint8(asWallP(v3).Flags4)
 			asWallP(v3).Field3 = 0
-			(*[5]uint8)(v3)[4] = v26 & 0xFC
+			asWallP(v3).Flags4 &= 0xFC
 			return
 		}
 	}
@@ -899,13 +912,13 @@ func nox_xxx_drawWalls_473C10(vp *C.nox_draw_viewport_t, data unsafe.Pointer) {
 	} else {
 		v77.x = C.int(23*int32(asWallP(v3).X5) + 11)
 		v77.y = C.int(23*int32(asWallP(v3).Y6) + 11)
-		v54 := unsafe.Pointer(C.sub_469920(&v77))
+		v54 := (*noxrender.RGB)(unsafe.Pointer(C.sub_469920(&v77)))
 		var v55x, v55y C.int
 		C.nox_xxx_getWallDrawOffset_46A3F0(C.int(asWallP(v3).Tile1), C.int(v84), C.int(asWallP(v3).Field2), v73, &v55x, &v55y)
 		v56 := C.int(v82 + int32(v55x) - 50)
 		v57 := C.int(-72 - int32(v55y) + v7)
 		C.sub_4345F0(1)
-		C.nox_draw_setColorMultAndIntensityRGB_433CD0(C.uchar(*(*uint8)(v54)), C.uchar((*[9]uint8)(v54)[4]), C.uchar((*[9]uint8)(v54)[8]))
+		C.nox_draw_setColorMultAndIntensityRGB_433CD0(C.uchar(v54.R), C.uchar(v54.G), C.uchar(v54.B))
 		if (v72 & 2) == 0 {
 			if C.sub_47D380(a3, a4) != 0 {
 				hr := C.int(0)
@@ -934,7 +947,7 @@ func nox_xxx_drawWalls_473C10(vp *C.nox_draw_viewport_t, data unsafe.Pointer) {
 
 	C.sub_4345F0(0)
 	asWallP(v3).Field3 = 0
-	(*[5]uint8)(v3)[4] = uint8(asWallP(v3).Flags4) & 0xFC
+	asWallP(v3).Flags4 &= 0xFC
 	asWallP(v3).Field12 = 1
 }
 

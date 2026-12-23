@@ -29,7 +29,7 @@ func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&ud.ScriptLostEnemy), target, p, 15)
 	if cur := unsafe.Pointer(asMonsterUpdate(d).CurrentEnemy); cur == u32Ptr(ud.ObjectRefs[index]) {
 		asMonsterUpdate(d).CurrentEnemy = nil
-		asMonsterUpdate(d).Field300 = (*[10]uint32)(cur)[9]
+		asMonsterUpdate(d).Field300 = AsObjectP(cur).NetCode
 	}
 	n := asMonsterUpdate(d).Field282_1 - 1
 	asMonsterUpdate(d).Field282_1 = n
@@ -76,8 +76,8 @@ func nox_xxx_monsterUpdateSeenEnemies_5286D0(candidate, unit C.int) {
 		dx := float64(AsObjectP(t).PosVec.X - AsObjectP(p).PosVec.X)
 		dy := AsObjectP(t).PosVec.Y - AsObjectP(p).PosVec.Y
 		dist := float32(math.Sqrt(dx*dx+float64(dy)*float64(dy)) + 0.001)
-		dir := memmap.PtrOff(0x587000, 194136+8*uintptr(uint16(AsObjectP(p).Direction1)))
-		if float64(dy/dist*(*[2]float32)(dir)[1])+dx/float64(dist)*float64(*(*float32)(dir)) < 0.5 {
+		dir := AsPointf(memmap.PtrOff(0x587000, 194136+8*uintptr(uint16(AsObjectP(p).Direction1))))
+		if float64(dy/dist*dir.Y)+dx/float64(dist)*float64(dir.X) < 0.5 {
 			return
 		}
 	}
@@ -111,7 +111,7 @@ func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate C.int) {
 	obj := (*nox_object_t)(p)
 	if gameFrame() > asMonsterUpdate(d).Field134 && nox_xxx_unitIsEnemyTo_5330C0(obj, (*nox_object_t)(t)) != 0 && (nox_xxx_unitIsZombie_534A40(unit) == 0 || uint32(AsObjectP(p).ObjFlags)&0x8000 == 0) {
 		if sounds := nox_xxx_monsterGetSoundSet_424300(obj); sounds != nil {
-			nox_xxx_aud_501960(int32((*[18]uint32)(sounds)[17]), obj, 0, 0)
+			nox_xxx_aud_501960(int32((*monsterSoundSet)(sounds).recognize_sound), obj, 0, 0)
 		}
 		fps := int(gameFPS())
 		asMonsterUpdate(d).Field134 = gameFrame() + uint32(nox_common_randomInt_415FA0(2*fps, 4*fps))
@@ -135,7 +135,7 @@ func sub_528910(unit, target C.int) C.int {
 func sub_528990(target *C.nox_object_t) C.int {
 	for obj := nox_xxx_getFirstUpdatableObject_4DA8A0(); obj != nil; obj = nox_xxx_getNextUpdatableObject_4DA8B0(obj) {
 		p := unsafe.Pointer(obj)
-		if (*[9]uint8)(p)[8]&2 != 0 && (*[17]uint8)(p)[16]&0x20 == 0 {
+		if uint8(AsObjectP(p).ObjClass)&2 != 0 && uint8(AsObjectP(p).ObjFlags)&0x20 == 0 {
 			unit := C.int(uintptr(p))
 			sub_528910(unit, C.int(uintptr(unsafe.Pointer(target))))
 			sub_528610(unit)
@@ -203,7 +203,7 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *C.nox_object_t) {
 		} else {
 			delay := 5 * gameFPS()
 			dist := float32(sub_5336D0(obj))
-			(*[132]float32)(d)[131] = dist
+			asMonsterUpdate(d).Field131 = math.Float32bits(dist)
 			switch {
 			case dist < 0:
 				asMonsterUpdate(d).Field302 = gameFrame() + delay
@@ -239,7 +239,7 @@ func nox_xxx_monsterCmdSend_528BD0(unit, source C.int, command *C.char, arg C.sh
 		return C.int(nox_netlist_addToMsgListCli_40EBC0(int(unitPlayer(player)), 1, (*C.uchar)(&packet[0]), len(packet)))
 	}
 	if source != 0 {
-		if (*[9]uint8)(intPtr(source))[8]&4 == 0 {
+		if uint8(AsObjectP(intPtr(source)).ObjClass)&4 == 0 {
 			return source
 		}
 		return send(intPtr(source))

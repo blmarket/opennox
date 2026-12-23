@@ -49,6 +49,13 @@ func sub_46DB80() C.int {
 	return C.int(res)
 }
 
+type invWidget133 struct {
+	_      uint32
+	Field4 uint32
+}
+
+var _ = [1]struct{}{}[4-unsafe.Offsetof(invWidget133{}.Field4)]
+
 //export sub_467CA0
 func sub_467CA0() C.int {
 	// Unless of the modes 1 and 2 of the inventory, resets the flag at 1062516, and calls the window
@@ -58,8 +65,8 @@ func sub_467CA0() C.int {
 		C.dword_5d4594_1062516 = 0
 		res = C.int(C.dword_5d4594_1062508)
 		if res != 0 {
-			p := intPtr(res)
-			res = C.int(callField94((*nox_window)(p), 16394, int((*[2]uint32)((*[9]unsafe.Pointer)(p)[8])[1]), 0))
+			w := (*nox_window)(intPtr(res))
+			res = C.int(callField94(w, 16394, int((*invWidget133)(w.widget_data).Field4), 0))
 		}
 	}
 	return res
@@ -89,9 +96,9 @@ func sub_446780() C.int {
 	}
 	nox_xxx_windowFocus_46B500(nil)
 	nox_window_set_hidden(winAt(C.dword_5d4594_826028), 1)
-	p, p2 := intPtr(C.int(C.dword_5d4594_826028)), intPtr(C.int(C.dword_5d4594_826032))
-	(*[2]uint32)(p)[1] = (*[2]uint32)(p)[1] & 0xFFFFFFF7
-	(*[2]uint32)(p2)[1] = (*[2]uint32)(p2)[1] & 0xFFFFFFF7
+	w1, w2 := winAt(C.dword_5d4594_826028), winAt(C.dword_5d4594_826032)
+	w1.flags &^= 8
+	w2.flags &^= 8
 	callField94(winAt(C.dword_5d4594_826032), 16399, 0, 0)
 	return 1
 }
@@ -108,9 +115,9 @@ func sub_46A6A0() C.int {
 	}
 	nox_xxx_wnd_46C6E0(winAt(C.dword_5d4594_1064856))
 	nox_window_set_hidden(winAt(C.dword_5d4594_1064856), 1)
-	p, p2 := intPtr(C.int(C.dword_5d4594_1064856)), intPtr(C.int(C.dword_5d4594_1064860))
-	(*[2]uint32)(p)[1] = (*[2]uint32)(p)[1] & 0xFFFFFFF7
-	(*[2]uint32)(p2)[1] = (*[2]uint32)(p2)[1] & 0xFFFFFFF7
+	w1, w2 := winAt(C.dword_5d4594_1064856), winAt(C.dword_5d4594_1064860)
+	w1.flags &^= 8
+	w2.flags &^= 8
 	set_dword_5d4594_3799468(1)
 	C.dword_5d4594_1064868 = 0
 	return 1

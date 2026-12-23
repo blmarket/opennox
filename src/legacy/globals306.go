@@ -510,6 +510,7 @@ func sub_41D6C0() C.int {
 	var v9 C.uint16_t
 	var v14 [72]C.char
 	var v15 [1024]C.char
+	v15b := unsafe.Slice((*byte)(unsafe.Pointer(&v15[0])), len(v15))
 	v11 := 1
 	v12 := 1
 	if sub_420230(&v14[0], &v9) == 0 {
@@ -524,7 +525,7 @@ func sub_41D6C0() C.int {
 					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v1).Field2096Buf[0])))
 					v0 = 0
 				} else {
-					binary.LittleEndian.PutUint16((*[1024]byte)(unsafe.Pointer(&v15))[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58112))
+					binary.LittleEndian.PutUint16(v15b[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58112))
 					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v1).Field2096Buf[0])))
 				}
 			}
@@ -556,7 +557,7 @@ func sub_41D6C0() C.int {
 					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v4).Field2096Buf[0])))
 					v3 = 0
 				} else {
-					binary.LittleEndian.PutUint16((*[1024]byte)(unsafe.Pointer(&v15))[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58116))
+					binary.LittleEndian.PutUint16(v15b[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58116))
 					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v4).Field2096Buf[0])))
 				}
 			}
@@ -579,7 +580,7 @@ func sub_41D6C0() C.int {
 					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v7).Field2096Buf[0])))
 					v0 = 0
 				} else {
-					binary.LittleEndian.PutUint16((*[1024]byte)(unsafe.Pointer(&v15))[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58120))
+					binary.LittleEndian.PutUint16(v15b[C.strlen(&v15[0]):], *memmap.PtrUint16(0x587000, 58120))
 					C.strcat(&v15[0], (*C.char)(unsafe.Pointer(&asPlayerS(v7).Field2096Buf[0])))
 				}
 			}
@@ -799,9 +800,9 @@ func nox_xxx_polygon_421660(a1 *C.int, a2 C.int) C.int {
 	}
 	var v2 uint8
 	var v12, v16 C.int4
-	pts := (*[2]C.int)(unsafe.Pointer(a1))
-	v16.field_0 = pts[0]
-	v16.field_4 = pts[1]
+	pts := (*C.int2)(unsafe.Pointer(a1))
+	v16.field_0 = pts.field_0
+	v16.field_4 = pts.field_4
 	pRay := memmap.PtrUint32(0x5D4594, 588080)
 	if (*pRay & 2) != 0 {
 		v16.field_8 = 0x1700

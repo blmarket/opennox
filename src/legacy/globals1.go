@@ -126,11 +126,17 @@ func sub_41F790(a1 *C.char) *C.uint32_t {
 	if a1 == nil || C.dword_5d4594_531648 == 0 {
 		return nil
 	}
-	for v := intPtr(C.int(C.dword_5d4594_531648)); v != nil; v = (*[6]unsafe.Pointer)(v)[5] {
-		name := &(*struct {
-			_    [36]byte
-			Name [1]byte
-		})(*(*unsafe.Pointer)(v)).Name[0]
+	type soundRecInfo1 struct {
+		_    [36]byte
+		Name [1]byte
+	}
+	type soundRec1 struct {
+		Info *soundRecInfo1
+		_    [16]byte
+		Next uint32
+	}
+	for v := intPtr(C.int(C.dword_5d4594_531648)); v != nil; v = intPtr(C.int((*soundRec1)(v).Next)) {
+		name := &(*soundRec1)(v).Info.Name[0]
 		if cstrEq(unsafe.Pointer(name), unsafe.Pointer(a1)) {
 			return (*C.uint32_t)(v)
 		}
@@ -295,7 +301,11 @@ func sub_421130() C.int {
 
 //export nox_xxx_tileFreeTileOne_4221E0
 func nox_xxx_tileFreeTileOne_4221E0(a1 unsafe.Pointer) C.int {
-	(*[5]uint32)(a1)[4] = uint32(C.dword_5d4594_588084)
+	type tileFreeNode1 struct {
+		_    [16]byte
+		Next uint32
+	}
+	(*tileFreeNode1)(a1).Next = uint32(C.dword_5d4594_588084)
 	C.dword_5d4594_588084 = C.uint32_t(uintptr(a1))
 	return C.int(uintptr(a1))
 }

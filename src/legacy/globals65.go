@@ -103,9 +103,9 @@ func nox_xxx_unitSpriteCheckAlly_4951F0(a1 C.int) C.int {
 func sub_4C31D0(a1 C.int) *C.char {
 	// The summon (of 4, of 32 bytes, at 1321052) of the id a1, of the ones in use (at 8), or nil.
 	for i := 0; i < 4; i++ {
-		p := memmap.PtrOff(0x5D4594, uintptr(1321052+32*i))
-		if (*[3]uint32)(p)[2] != 0 && *(*uint32)(p) == uint32(a1) {
-			return (*C.char)(p)
+		rec := (*summonSlotRec)(memmap.PtrOff(0x5D4594, uintptr(1321052+32*i)))
+		if rec.Active != 0 && rec.Unit == uint32(a1) {
+			return (*C.char)(unsafe.Pointer(rec))
 		}
 	}
 	return nil
@@ -113,7 +113,7 @@ func sub_4C31D0(a1 C.int) *C.char {
 
 //export nox_xxx_sprite_4C3220
 func nox_xxx_sprite_4C3220(a1 *nox_drawable) C.int {
-	return C.int(bool2int(sub_4C31D0(C.int((*[33]uint32)(unsafe.Pointer(a1))[32])) != nil))
+	return C.int(bool2int(sub_4C31D0(C.int(AsDrawableP(unsafe.Pointer(a1)).NetCode32)) != nil))
 }
 
 //export sub_4C3260

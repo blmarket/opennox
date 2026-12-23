@@ -15,7 +15,6 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the starts of the blocks of the shields of the monsters, the skips of the scripts
@@ -26,14 +25,6 @@ import (
 // nox_binfile_fseek_409050.
 const seekCur = 1
 
-func monsterAIStackAt(ud *server.MonsterUpdateData, idx int) unsafe.Pointer {
-	if idx >= 0 {
-		return unsafe.Pointer(&ud.AIStack[idx])
-	}
-	// Legacy C code indexes AIStack[-1] when AIStackInd == -1 (offset 528 = 552 - 24).
-	return unsafe.Pointer(&(*[unsafe.Sizeof(*ud)]byte)(unsafe.Pointer(ud))[int(unsafe.Offsetof(ud.AIStack))+idx*int(unsafe.Sizeof(ud.AIStack[0]))])
-}
-
 //export nox_xxx_monsterShieldBlockStart_532070
 func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
 	// The update of the block of the shield of the monster a1, of the action of the top of its
@@ -43,12 +34,11 @@ func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
 	// 0x10 of the subclass (at 12). Its result is the low byte of the end, of the subclass, or of
 	// the pushed action.
 	p := intPtr(a1)
-	ud := (*server.MonsterUpdateData)(AsObjectP(p).UpdateData)
-	v1 := monsterAIStackAt(ud, int(ud.AIStackInd))
+	v1 := currentMonsterAction(AsObjectP(p).UpdateData)
 	if nox_xxx_monsterTestBlockShield_533E70((*nox_object_t)(p)) != 0 {
-		(*[2]uint32)(v1)[1] = gameFrame() + (gameFPS() >> 1)
+		v1.Args[0] = uintptr(gameFrame() + (gameFPS() >> 1))
 	}
-	v2 := (*[2]uint32)(v1)[1]
+	v2 := uint32(v1.Args[0])
 	if gameFrame() <= v2 {
 		return C.char(v2)
 	}

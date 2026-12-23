@@ -93,20 +93,25 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 			}
 		}
 	}
+	type drawableLinks11 struct {
+		_    [368]byte
+		Next uint32
+		Prev uint32
+	}
 	if res != nil {
 		if v5 := unsafe.Pointer(AsDrawableP(res).NextPtr); v5 != nil {
-			(*[94]uint32)(v5)[93] = uint32(uintptr(p))
+			(*drawableLinks11)(v5).Prev = uint32(uintptr(p))
 		}
-		(*[94]uint32)(p)[92] = uint32(uintptr(unsafe.Pointer(AsDrawableP(res).NextPtr)))
-		(*[94]uint32)(res)[92] = uint32(uintptr(p))
-		(*[94]uint32)(p)[93] = uint32(uintptr(res))
+		(*drawableLinks11)(p).Next = (*drawableLinks11)(res).Next
+		(*drawableLinks11)(res).Next = uint32(uintptr(p))
+		(*drawableLinks11)(p).Prev = uint32(uintptr(res))
 		return (*C.uint32_t)(res)
 	}
-	(*[94]uint32)(p)[93] = 0
-	(*[94]uint32)(p)[92] = uint32(C.array_5D4594_1049872[a2])
+	(*drawableLinks11)(p).Prev = 0
+	(*drawableLinks11)(p).Next = uint32(C.array_5D4594_1049872[a2])
 	res = intPtr(C.int(C.array_5D4594_1049872[a2]))
 	if res != nil {
-		(*[94]uint32)(res)[93] = uint32(uintptr(p))
+		(*drawableLinks11)(res).Prev = uint32(uintptr(p))
 	}
 	C.array_5D4594_1049872[a2] = C.uint32_t(uintptr(p))
 	return (*C.uint32_t)(res)
@@ -115,7 +120,7 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 //export sub_467850
 func sub_467850(a1 C.int) C.int {
 	if v := nox_xxx_cliInventoryFirstItemByTT_467520(a1); v != nil {
-		return C.int((*[141]uint8)(unsafe.Pointer(v))[140])
+		return C.int((*C.nox_inventory_cell_t)(unsafe.Pointer(v)).field_140)
 	}
 	return 0
 }

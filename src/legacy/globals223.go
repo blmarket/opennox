@@ -126,7 +126,7 @@ func nox_xxx_client_57B400(a1 C.int) C.int {
 		return 0
 	}
 	pl := intPtr(C.int(C.dword_8531A0_2576))
-	if (*[28]uint32)(intPtr(a1))[27] != v1 || uint8(AsPlayerP(pl).PlayerClass()) == 1 {
+	if AsDrawableP(intPtr(a1)).TypeIDVal != v1 || uint8(AsPlayerP(pl).PlayerClass()) == 1 {
 		return 1
 	}
 	return 0

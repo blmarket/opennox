@@ -466,8 +466,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			}
 			return 0
 		}
-		v6 := (*[128]uint8)(unsafe.Pointer(C.sub_416640()))
-		v6[100] ^= 1 << uint(a4)
+		(*server.Settings)(unsafe.Pointer(C.sub_416640())).Flags100 ^= 1 << uint(a4)
 		return 0
 	case 16415:
 		win := (*C.nox_window)(unsafe.Pointer(a3))

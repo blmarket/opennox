@@ -128,8 +128,12 @@ func nox_xxx_getShopPic_4790F0(a1 C.int) *C.char {
 			break
 		}
 	}
+	type shopPicWin247 struct {
+		_     [60]byte
+		BgImg uint32
+	}
 	res := (*C.char)(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr(pic))))
-	(*[16]uint32)(win)[15] = uint32(uintptr(unsafe.Pointer(res)))
+	(*shopPicWin247)(win).BgImg = uint32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
@@ -162,7 +166,7 @@ func nox_thing_blue_rain_draw(a1 C.int, dr *nox_drawable) C.int {
 		AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
 		AsDrawableP(q).ZVal2 = 0
 		AsDrawableP(q).VelZ = -5
-		AsDrawableP(q).ZVal = uint16(v6) - (*[11]uint16)(intPtr(a1))[10]
+		AsDrawableP(q).ZVal = uint16(v6) - uint16(asViewportP(intPtr(a1)).World.Min.Y)
 		nox_xxx_sprite_45A110_drawable(sp)
 	}
 	return 1

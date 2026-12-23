@@ -39,21 +39,27 @@ func nox_xxx_guiMotdLoad_4465C0() C.int {
 	C.dword_5d4594_826028 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
 	v1 := nox_xxx_wndGetChildByID_46B0C0(v0, 4203)
 	C.dword_5d4594_826032 = C.uint32_t(uintptr(unsafe.Pointer(v1)))
-	v2 := (*[9]unsafe.Pointer)(unsafe.Pointer(v1))[8]
+	type motdWidgetData249 struct {
+		_       [28]byte
+		BtnUp   uint32 // 7, 28
+		BtnDown uint32 // 8, 32
+		Slider  uint32 // 9, 36
+	}
+	v2 := (*motdWidgetData249)(v1.widget_data)
 	v7 := nox_xxx_gLoadImg_42F970(internCStr("UISlider"))
 	v3 := nox_xxx_gLoadImg_42F970(internCStr("UISliderLit"))
 	v4 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_826028), 4204)
 	v5 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_826028), 4205)
 	v8 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_826028), 4206)
-	(*[4]uint32)((*[101]unsafe.Pointer)(unsafe.Pointer(v4))[100])[2] = 16
-	(*[4]uint32)((*[101]unsafe.Pointer)(unsafe.Pointer(v4))[100])[3] = 10
+	v4.field_100.width = 16
+	v4.field_100.height = 10
 	sub_4B5700(v4, nil, nil, unsafe.Pointer(v7), unsafe.Pointer(v3), unsafe.Pointer(v3))
 	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v4))), C.int(C.dword_5d4594_826032))
 	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v5))), C.int(C.dword_5d4594_826032))
 	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v8))), C.int(C.dword_5d4594_826032))
-	(*[10]uint32)(v2)[9] = uint32(uintptr(unsafe.Pointer(v4)))
-	(*[10]uint32)(v2)[7] = uint32(uintptr(unsafe.Pointer(v5)))
-	(*[10]uint32)(v2)[8] = uint32(uintptr(unsafe.Pointer(v8)))
+	v2.Slider = uint32(uintptr(unsafe.Pointer(v4)))
+	v2.BtnUp = uint32(uintptr(unsafe.Pointer(v5)))
+	v2.BtnDown = uint32(uintptr(unsafe.Pointer(v8)))
 	return C.int(C.dword_5d4594_826028)
 }
 
@@ -71,10 +77,11 @@ func sub_438C80(a1, a2 C.int) C.int {
 		var v2 [404]byte
 		copy(v2[:], unsafe.Slice((*byte)(C.dword_5d4594_815000), len(v2)))
 		p := unsafe.Pointer(&v2[0])
-		(*[6]uint32)(p)[4] = (*[6]uint32)(p)[4] - 32
-		(*[6]uint32)(p)[5] = (*[6]uint32)(p)[5] - 32
-		(*[6]uint32)(p)[2] = (*[6]uint32)(p)[2] + 64
-		(*[6]uint32)(p)[3] = (*[6]uint32)(p)[3] + 64
+		win := (*C.nox_window)(p)
+		win.off_x -= 32
+		win.off_y -= 32
+		win.width += 64
+		win.height += 64
 		if C.dword_5d4594_815044 == 0 && !nox_xxx_wndPointInWnd_46AAB0((*C.uint)(p), mpos.x, mpos.y) {
 			nox_window_set_hidden((*nox_window)(C.dword_5d4594_815000), 1)
 			callField94(winAt(C.nox_wol_wnd_gameList_815012), 16403, -1, 0)

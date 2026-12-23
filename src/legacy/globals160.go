@@ -43,7 +43,7 @@ func sub_4C2F70() *C.char {
 	sub_4C2BF0()
 	for _, size := range []uint8{1, 2, 4} {
 		for j := sub_4C2D60(); j != nil; j = sub_4C2D90(C.int(uintptr(unsafe.Pointer(j)))) {
-			if (*[21]uint8)(unsafe.Pointer(j))[20] == size {
+			if (*summonSlotRec)(unsafe.Pointer(j)).Size == size {
 				sub_4C2FD0(C.int(uintptr(unsafe.Pointer(j))))
 			}
 		}

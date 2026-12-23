@@ -28,8 +28,8 @@ func sub_4E6150(a1p *nox_playerInfo) *nox_object_t {
 	}
 	var u *nox_object_t
 	found := false
-	if cur := (*nox_object_t)((*[908]unsafe.Pointer)(unsafe.Pointer(a1p))[907]); cur != nil {
-		if (*[9]uint8)(unsafe.Pointer(cur))[8]&4 != 0 {
+	if cur := (*nox_object_t)(unsafe.Pointer(AsPlayerP(unsafe.Pointer(a1p)).CameraFollowObj)); cur != nil {
+		if AsObjectP(unsafe.Pointer(cur)).ObjClass&4 != 0 {
 			u, found = nox_xxx_getNextPlayerUnit_4DA7F0(cur), true
 		}
 	} else if nox_common_gameFlags_check_40A5C0(64) {
@@ -41,7 +41,7 @@ func sub_4E6150(a1p *nox_playerInfo) *nox_object_t {
 		u = nox_xxx_getFirstPlayerUnit_4DA7C0()
 	}
 	if u != nil {
-		if (*[9]uint8)(unsafe.Pointer(u))[8]&4 != 0 {
+		if AsObjectP(unsafe.Pointer(u)).ObjClass&4 != 0 {
 			for u != nil && !watchable(u) {
 				u = nox_xxx_getNextPlayerUnit_4DA7F0(u)
 			}

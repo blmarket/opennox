@@ -125,7 +125,9 @@ func sub_486B60(a1 C.int, a2 C.int) C.int {
 	if bag.UseExternal == 0 {
 		return v12
 	}
-	var v15 [12]byte
+	var hdr struct {
+		riff, size, wave uint32
+	}
 	path, freePath := alloc.CString(alloc.GoStringS(bag.Path[:]) + alloc.GoStringS(entry.Name[:]) + ".wav")
 	defer freePath()
 	pathPtr := (*C.char)(unsafe.Pointer(path))
@@ -134,8 +136,7 @@ func sub_486B60(a1 C.int, a2 C.int) C.int {
 	if v6 == nil {
 		return v12
 	}
-	hdr := (*[3]uint32)(unsafe.Pointer(&v15[0]))
-	if C.nox_binfile_fread_raw_40ADD0((*C.char)(unsafe.Pointer(&v15[0])), 0xC, 1, v6) != 1 || hdr[0] != 1179011410 || hdr[2] != 1163280727 {
+	if C.nox_binfile_fread_raw_40ADD0((*C.char)(unsafe.Pointer(&hdr)), 0xC, 1, v6) != 1 || hdr.riff != 1179011410 || hdr.wave != 1163280727 {
 		C.g316_print_bad_wav(pathPtr)
 		if bag.External != nil {
 			C.nox_fs_close(bag.External)
@@ -740,30 +741,40 @@ func nox_xxx_onChar_488BD0(a1 C.ushort) {
 	}
 }
 
+type serverFilter316 struct {
+	checkPing  uint32 // 0
+	hideFull   uint32 // 4
+	hideClosed uint32 // 8
+	skillFlags uint32 // 12
+	maxPing    uint32 // 16
+	checkRules uint32 // 20
+	_          [16]byte
+	checkVers  uint32 // 40
+}
+
 //export sub_489870
 func sub_489870() C.int {
 	root := (*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1193380)))
 	if *memmap.PtrUint32(0x5D4594, 1193372) == 2 {
-		v1 := memmap.PtrUint32(0x5D4594, 1193388)
-		f := (*[11]uint32)(unsafe.Pointer(v1))
-		f[0] = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10028).draw_data.field_0) >> 2) & 1
+		f := memmap.PtrT[serverFilter316](0x5D4594, 1193388)
+		f.checkPing = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10028).draw_data.field_0) >> 2) & 1
 		v2 := C.nox_xxx_wndGetChildByID_46B0C0(root, 10031)
 		v3 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g316_wnd_call94(C.int(uintptr(unsafe.Pointer(v2))), 16413, 0, 0)))))
-		f[4] = uint32(C.nox_wcstol(v3, nil, 10))
-		f[1] = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10029).draw_data.field_0) >> 2) & 1
+		f.maxPing = uint32(C.nox_wcstol(v3, nil, 10))
+		f.hideFull = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10029).draw_data.field_0) >> 2) & 1
 		v4 := uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10030).draw_data.field_0)
-		f[3] = 0
-		f[2] = (v4 >> 2) & 1
+		f.skillFlags = 0
+		f.hideClosed = (v4 >> 2) & 1
 		if (C.nox_xxx_wndGetChildByID_46B0C0(root, 10015).draw_data.field_0 & 4) != 0 {
-			f[3] |= 0x80
+			f.skillFlags |= 0x80
 			if (C.nox_xxx_wndGetChildByID_46B0C0(root, 10016).draw_data.field_0 & 4) != 0 {
-				f[3] |= 1
+				f.skillFlags |= 1
 			} else {
-				f[3] |= 2
+				f.skillFlags |= 2
 			}
 		}
-		f[5] = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10014).draw_data.field_0) >> 2) & 1
-		f[10] = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10018).draw_data.field_0) >> 2) & 1
+		f.checkRules = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10014).draw_data.field_0) >> 2) & 1
+		f.checkVers = (uint32(C.nox_xxx_wndGetChildByID_46B0C0(root, 10018).draw_data.field_0) >> 2) & 1
 	}
 	return C.nox_window_set_hidden(root, 1)
 }
@@ -775,7 +786,7 @@ func nox_xxx_checkSomeFlagsOnJoin_4899C0(srv *C.nox_gui_server_ent_t) C.int {
 	if v3 == 0 {
 		return 1
 	}
-	f := (*[11]uint32)(memmap.PtrOff(0x5D4594, 1193388))
+	f := memmap.PtrT[serverFilter316](0x5D4594, 1193388)
 	if v3 == 1 {
 		v12 := entry.StatusVal
 		if (v12&0x10) != 0 || (v12&0x20) != 0 {
@@ -787,23 +798,23 @@ func nox_xxx_checkSomeFlagsOnJoin_4899C0(srv *C.nox_gui_server_ent_t) C.int {
 		return 0
 	}
 	if v3 == 2 {
-		if f[0] != 0 {
+		if f.checkPing != 0 {
 			v7 := uint32(entry.PingVal)
-			if v7 > f[4] && v7 != 9999 {
+			if v7 > f.maxPing && v7 != 9999 {
 				return 0
 			}
 		}
-		if f[1] != 0 && (entry.StatusVal&0x10) != 0 {
+		if f.hideFull != 0 && (entry.StatusVal&0x10) != 0 {
 			return 0
 		}
-		if f[2] != 0 && (entry.StatusVal&0x20) != 0 {
+		if f.hideClosed != 0 && (entry.StatusVal&0x20) != 0 {
 			return 0
 		}
 		v9 := int8(entry.Field_25_2)
-		if v9 < 0 && f[3] > uint32(v9&0x7F) {
+		if v9 < 0 && f.skillFlags > uint32(v9&0x7F) {
 			return 0
 		}
-		if f[5] != 0 {
+		if f.checkRules != 0 {
 			var rules server.Settings2
 			C.strcpy((*C.char)(unsafe.Pointer(&rules.Field0[0])), &srv.map_name[0])
 			C.sub_57A1E0((*C.int)(unsafe.Pointer(&rules)), nil, nil, 5, C.short(entry.Flags()))
@@ -816,7 +827,7 @@ func nox_xxx_checkSomeFlagsOnJoin_4899C0(srv *C.nox_gui_server_ent_t) C.int {
 				return 0
 			}
 		}
-		if f[10] != 0 && entry.VersionVal != uint32(C.NOX_CLIENT_VERS_CODE) {
+		if f.checkVers != 0 && entry.VersionVal != uint32(C.NOX_CLIENT_VERS_CODE) {
 			return 0
 		}
 	}
@@ -834,7 +845,7 @@ func sub_489B80(a1 C.int) *C.uint32_t {
 	}
 	w2 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10012)
 	C.dword_5d4594_1193384 = C.uint32_t(uintptr(unsafe.Pointer(w2)))
-	f := (*[11]uint32)(memmap.PtrOff(0x5D4594, 1193388))
+	f := memmap.PtrT[serverFilter316](0x5D4594, 1193388)
 	C.sub_46B120(w, (*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1)))))
 	C.sub_46B120(w2, w)
 	C.nox_xxx_wndSetProc_46B2C0(C.int(uintptr(unsafe.Pointer(w2))), (*[0]byte)(C.g316_fn_489E70()))
@@ -843,32 +854,32 @@ func sub_489B80(a1 C.int) *C.uint32_t {
 		c.draw_data.field_0 |= 4
 		return c
 	}
-	if f[0] != 0 {
+	if f.checkPing != 0 {
 		setBit4(10028)
 	}
 	var v13 [16]C.wchar2_t
-	g316_swprintf_d(&v13[0], C.int(f[4]))
+	g316_swprintf_d(&v13[0], C.int(f.maxPing))
 	v5 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10031)
 	C.g316_wnd_call94(C.int(uintptr(unsafe.Pointer(v5))), 16414, C.int(uintptr(unsafe.Pointer(&v13[0]))), -1)
-	if f[1] != 0 {
+	if f.hideFull != 0 {
 		setBit4(10029)
 	}
-	if f[2] != 0 {
+	if f.hideClosed != 0 {
 		setBit4(10030)
 	}
-	if f[3] != 0 {
+	if f.skillFlags != 0 {
 		setBit4(10015)
 	}
 	var v10 *C.nox_window
-	if (uint8(f[3]) & 2) != 0 {
+	if (uint8(f.skillFlags) & 2) != 0 {
 		v10 = setBit4(10017)
 	} else {
 		v10 = setBit4(10016)
 	}
-	if f[5] != 0 {
+	if f.checkRules != 0 {
 		v10 = setBit4(10014)
 	}
-	if f[10] != 0 {
+	if f.checkVers != 0 {
 		v10 = setBit4(10018)
 	}
 	switch *memmap.PtrUint32(0x5D4594, 1193372) {

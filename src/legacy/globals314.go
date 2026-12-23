@@ -206,7 +206,7 @@ func nox_xxx_clientOnCursorHover_477050(arg0 C.int, a2 C.int) {
 	v29 := int32(C.nox_float2int(C.float(v23)))
 	v24 := float32(float64(int32(v2.PosVec.Y)) - float64(v2.ZSizeMin) - float64(int16(v2.ZVal)))
 	v8i := int32(C.nox_float2int(C.float(v24)))
-	p2 := (*[2]int32)(intPtr(a2))
+	p2 := (*C.int2)(intPtr(a2))
 	hit := false
 	var v15i, v16i int32
 	if v2.Shape.Kind == 2 {
@@ -216,11 +216,11 @@ func nox_xxx_clientOnCursorHover_477050(arg0 C.int, a2 C.int) {
 		v18 := int32(v2.PosVec.X)
 		v19 := v18 - v17
 		v20 := v18 + v17
-		v21 := p2[1]
+		v21 := int32(p2.field_4)
 		if v21 <= v8i {
 			v8i = v29
 			if v21 >= v29 {
-				mx := p2[0]
+				mx := int32(p2.field_0)
 				if mx <= v19 || mx >= v20 {
 					return
 				}
@@ -228,7 +228,7 @@ func nox_xxx_clientOnCursorHover_477050(arg0 C.int, a2 C.int) {
 			}
 		}
 		if !hit {
-			dx := p2[0] - v18
+			dx := int32(p2.field_0) - v18
 			dy := v21 - v8i
 			v15i = radSq
 			v16i = dx*dx + dy*dy
@@ -240,8 +240,8 @@ func nox_xxx_clientOnCursorHover_477050(arg0 C.int, a2 C.int) {
 		var a1f, a3f C.float2
 		a1f.field_0 = C.float(float64(int32(v2.PosVec.X)))
 		a1f.field_4 = C.float(float64(v8i))
-		a3f.field_0 = C.float(float64(p2[0]))
-		a3f.field_4 = C.float(float64(p2[1]))
+		a3f.field_0 = C.float(float64(int32(p2.field_0)))
+		a3f.field_4 = C.float(float64(int32(p2.field_4)))
 		if C.nox_xxx_map_57B850(&a1f, (*C.float)(unsafe.Pointer(&v2.Shape)), &a3f) != 0 {
 			hit = true
 		} else {
@@ -252,8 +252,8 @@ func nox_xxx_clientOnCursorHover_477050(arg0 C.int, a2 C.int) {
 				v9 := int32(v2.PosVec.X) + int32(C.nox_float2int(C.float(v2.Shape.Box.LeftBottom2)))
 				v10 := v29 + int32(C.nox_float2int(C.float(v2.Shape.Box.LeftTop2)))
 				v11 := v8i + int32(C.nox_float2int(C.float(v2.Shape.Box.LeftTop2)))
-				mx := p2[0]
-				my := p2[1]
+				mx := int32(p2.field_0)
+				my := int32(p2.field_4)
 				if uint32(mx) > uint32(v9) && mx < int32(v2.PosVec.X) && uint32(my) > uint32(v10) && my < v11 {
 					hit = true
 				} else {
@@ -696,9 +696,9 @@ func sub_479C40(a1 *C.uint32_t, a2 C.int) C.int {
 	v2 := uint8(C.nox_xxx_bookGet_430B40_get_mouse_prev_seq())
 	if C.sub_44D930() == 0 && (v2&0x7F) < 0x1E && (v2&8) != 0 {
 		var xLeft, yTop C.uint
-		C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(a1)), &xLeft, &yTop)
-		a1u := (*[4]uint32)(unsafe.Pointer(a1))
-		C.sub_49CD30(C.int(xLeft), C.int(yTop), C.int(a1u[2]), C.int(a1u[3]-2), C.int(*memmap.PtrInt32(0x5D4594, 1107052)), 4)
+		w := (*C.nox_window)(unsafe.Pointer(a1))
+		C.nox_client_wndGetPosition_46AA60(w, &xLeft, &yTop)
+		C.sub_49CD30(C.int(xLeft), C.int(yTop), w.width, w.height-2, C.int(*memmap.PtrInt32(0x5D4594, 1107052)), 4)
 	}
 	return C.nox_xxx_wndButtonDrawNoImg_4A81D0((*C.nox_window)(unsafe.Pointer(a1)), (*C.nox_window_data)(unsafe.Pointer(uintptr(uint32(a2)))))
 }
@@ -796,7 +796,7 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 	if v41 <= 0 {
 		return (*C.int)(unsafe.Pointer(uintptr(^uint32(0))))
 	}
-	first, last := (*[3]int32)(unsafe.Pointer(a4)), (*[3]int32)(unsafe.Pointer(a5))
+	first, last := unsafe.Slice((*int32)(unsafe.Pointer(a4)), 3), unsafe.Slice((*int32)(unsafe.Pointer(a5)), 3)
 	var base, step [3]uint32
 	for i := range base {
 		base[i] = uint32(first[i] << 8)
@@ -836,9 +836,9 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 }
 
 func tileStart(point *C.uint32_t, shift byte, pitch int) int {
-	xy := (*[2]int32)(unsafe.Pointer(point))
-	row := int(xy[1]) + int(C.dword_5d4594_3798840) - int(C.dword_5d4594_3798824)
-	col := int(xy[0]) + int(C.dword_5d4594_3798836) - int(C.dword_5d4594_3798820)
+	xy := (*C.int2)(unsafe.Pointer(point))
+	row := int(xy.field_4) + int(C.dword_5d4594_3798840) - int(C.dword_5d4594_3798824)
+	col := int(xy.field_0) + int(C.dword_5d4594_3798836) - int(C.dword_5d4594_3798820)
 	return row*pitch + (col << shift)
 }
 

@@ -6,6 +6,7 @@ static void nox_call_defendEffect_go(void (*fnc)(int, uint32_t*, int, int, int, 
 */
 import "C"
 import (
+	"bytes"
 	"encoding/binary"
 	"unsafe"
 
@@ -17,16 +18,11 @@ import (
 
 // cstrchr is strchr of C.
 func cstrchr(s unsafe.Pointer, c byte) unsafe.Pointer {
-	buf := (*[1 << 24]byte)(s)
-	for i := 0; ; i++ {
-		b := buf[i]
-		if b == c {
-			return unsafe.Pointer(&buf[i])
-		}
-		if b == 0 {
-			return nil
-		}
+	b := unsafe.Slice((*byte)(s), alloc.StrLen((*byte)(s))+1)
+	if i := bytes.IndexByte(b, c); i >= 0 {
+		return unsafe.Pointer(&b[i])
 	}
+	return nil
 }
 
 // cstrEq is whether the C strings are equal.
@@ -302,7 +298,7 @@ func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *C.uchar, pl *C.nox_playerInfo) {
 	name := unsafe.Pointer(&pl.field_2096[0])
 	copy(pkt.Name[:], unsafe.Slice((*byte)(name), cstrlen(name)+1))
 	// The info, at 2185: cgo has no field for it, as it is not aligned.
-	copy(pkt.Info[:], (*[2282]byte)(unsafe.Pointer(pl))[2185:2282])
+	copy(pkt.Info[:], unsafe.Slice((*byte)(unsafe.Pointer(AsPlayerP(unsafe.Pointer(pl)).Info())), len(pkt.Info)))
 }
 
 type spellEffectArg struct {

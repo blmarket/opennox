@@ -4,7 +4,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // Functions of GAME1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -12,16 +16,13 @@ import "unsafe"
 //export nox_xxx_cliCanTalkMB_4100F0
 func nox_xxx_cliCanTalkMB_4100F0(a1 *C.short) C.int {
 	// Whether the wide string has no character above 0xFF.
-	s := (*[1 << 20]uint16)(unsafe.Pointer(a1))
-	for i := 0; ; i++ {
-		c := s[i]
-		if c == 0 {
-			return 1
-		}
+	p := (*uint16)(unsafe.Pointer(a1))
+	for _, c := range unsafe.Slice(p, alloc.StrLen(p)) {
 		if c>>8 != 0 {
 			return 0
 		}
 	}
+	return 1
 }
 
 //export nox_xxx_wallSecretNext_410790

@@ -35,6 +35,16 @@ func nox_xxx_tile_51D5C0(a1 C.int) C.int {
 	return 1
 }
 
+type tradeKind43 struct {
+	SubClass uint32
+	Class    uint32
+}
+
+type foundUnitNode43 struct {
+	_    [8]byte
+	Next uint32
+}
+
 //export sub_50EEC0
 func sub_50EEC0(a1 *C.nox_trade_item_t) C.int {
 	// The cost of the item, and (at 24) the kind of the item (of the table, of flags and masks,
@@ -42,12 +52,12 @@ func sub_50EEC0(a1 *C.nox_trade_item_t) C.int {
 	item := unsafe.Pointer(a1.item)
 	fl := uint32(0x1001000)
 	kind := uint32(255)
-	tbl := (*[1 << 16][2]uint32)(memmap.PtrOff(0x581450, 10308))
+	tbl := unsafe.Slice((*tradeKind43)(memmap.PtrOff(0x581450, 10308)), 1<<16)
 	for i := 0; ; i++ {
-		if uint32(AsObjectP(item).ObjClass)&fl != 0 && (tbl[i][0] == 0 || tbl[i][0]&uint32(AsObjectP(item).ObjSubClass) != 0) {
+		if uint32(AsObjectP(item).ObjClass)&fl != 0 && (tbl[i].SubClass == 0 || tbl[i].SubClass&uint32(AsObjectP(item).ObjSubClass) != 0) {
 			break
 		}
-		fl = tbl[i][1]
+		fl = tbl[i].Class
 		kind--
 		if fl == 0 {
 			break
@@ -64,7 +74,7 @@ func sub_511DC0() C.int {
 	if res == 0 {
 		return 0
 	}
-	*p = (*[3]uint32)(intPtr(C.int(res)))[2]
+	*p = (*foundUnitNode43)(intPtr(C.int(res))).Next
 	return C.int(res)
 }
 

@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the parses of the pairs, the loads of the looks of the armors and the weapons, and
@@ -82,18 +83,18 @@ func nox_xxx_playerCheckStrength_4F3180(a1p, item *nox_object_t) C.bool {
 		return true
 	}
 	p, it := unsafe.Pointer(a1p), unsafe.Pointer(item)
-	if (*[9]uint8)(p)[8]&4 == 0 {
+	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return false
 	}
 	v2 := nox_xxx_unitGetStrength_4F9FD0(C.int(uintptr(p)))
 	var v3 unsafe.Pointer
-	if (*[3]uint32)(it)[2]&0x2000000 == 0 {
-		v3 = nox_xxx_getProjectileClassById_413250(int32((*[3]uint16)(it)[2]))
+	if uint32(AsObjectP(it).ObjClass)&0x2000000 == 0 {
+		v3 = nox_xxx_getProjectileClassById_413250(int32(AsObjectP(it).TypeInd))
 	} else {
-		v3 = nox_xxx_equipClothFindDefByTT_413270(int32((*[3]uint16)(it)[2]))
+		v3 = nox_xxx_equipClothFindDefByTT_413270(int32(AsObjectP(it).TypeInd))
 	}
 	if v3 == nil {
 		return false
 	}
-	return C.bool(int32(v2) >= int32((*[31]uint16)(v3)[30]))
+	return C.bool(int32(v2) >= int32((*server.Modifier)(v3).ReqStrength60))
 }

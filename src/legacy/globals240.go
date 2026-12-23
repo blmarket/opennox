@@ -47,26 +47,35 @@ func sub_4871C0(a1 *C.nox_audio_driver_t, a2 C.int, a3 unsafe.Pointer) *C.nox_au
 	// C code after its calloc, its stores of zeros and its calls of nullsub_10 make no change (of
 	// no memory, it crashes, as in C). Then of the init function of the definition (at 28) of the
 	// channel: of 0, the channel; else it frees it (sub_4872C0), for nil.
-	d := unsafe.Pointer(a1)
-	def := (*[4]unsafe.Pointer)(d)[3]
+	type audioDriverDef240 struct {
+		_           [28]byte
+		ChanInit    unsafe.Pointer // 7, 28
+		_           [4]byte
+		VoiceVtable uint32 // 9, 36
+	}
+	type audioChanVtable240 struct {
+		_           [256]byte
+		VoiceVtable uint32 // 64, 256
+	}
+	def := (*audioDriverDef240)(a1.field_12)
 	v4 := nativeAlloc[C.nox_audio_channel_t]()
 	p := unsafe.Pointer(v4)
 	sub_425770(p)
-	(*[7]uint32)(p)[6] = uint32(a2)
-	(*[6]uint32)(p)[5] = uint32(uintptr(d))
-	(*[5]uint32)(d)[4] = (*[5]uint32)(d)[4] + 1
+	v4.field_24 = C.uint32_t(a2)
+	v4.field_20 = a1
+	a1.field_16++
 
 	*audioChannelSlot(a1, int(a2)) = v4
-	(*[65]uint32)(p)[64] = (*[10]uint32)(def)[9]
+	(*audioChanVtable240)(p).VoiceVtable = def.VoiceVtable
 	ch := (*AudioChannel)(p)
 	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(&ch.field_200)))
 	sub_4864A0(unsafe.Pointer(&ch.field_88))
-	(*[57]uint32)(p)[56] = 33
-	(*[55]uint32)(p)[54] = uint32(uintptr(unsafe.Pointer(C.sub_4873C0)))
+	v4.field_224 = 33
+	v4.field_216 = (*[0]byte)(C.sub_4873C0)
 	if a3 != nil {
 		sub_487590(v4, a3)
 	}
-	if ccall.CallIntPtr((*[8]unsafe.Pointer)(def)[7], p) == 0 {
+	if ccall.CallIntPtr(def.ChanInit, p) == 0 {
 		return v4
 	}
 	sub_4872C0(v4)

@@ -166,7 +166,7 @@ func (p *Modifier) Desc() string {
 }
 
 func (p *Modifier) ColorIndexes() *[4]int32 {
-	return (*[4]int32)(unsafe.Pointer(&p.Effectiveness36))
+	return (*[4]int32)(unsafe.Pointer(&p.Effectiveness36)) //pointeraudit:ignore Aliases the four contiguous int32 color index fields in Modifier.
 }
 
 type ModifierEffFnc struct {

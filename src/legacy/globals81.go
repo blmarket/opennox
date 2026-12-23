@@ -16,10 +16,24 @@ import (
 // flags, the modes of the client, and the fields of packets, ported to Go. They keep their C names
 // and signatures, for the C code that calls them.
 
+type invCell81 struct {
+	Drawable uint32
+	_        [128]byte
+	Field132 uint32
+	_        [4]byte
+	Count    uint8
+}
+
+type packetFieldRaw81 struct {
+	_    [8]byte
+	Data uint32
+	Next uint32
+}
+
 // draggedItem is the dragged item (at 1049848) if it is of the net code a1 (at 128), or nil.
 func draggedItem(a1 C.int) unsafe.Pointer {
 	p := *(*unsafe.Pointer)(memmap.PtrOff(0x5D4594, 1049848))
-	if p == nil || C.int((*[33]uint32)(p)[32]) != a1 {
+	if p == nil || C.int(AsDrawableP(p).NetCode32) != a1 {
 		return nil
 	}
 	return p
@@ -46,7 +60,7 @@ func sub_4676D0(a1 C.int) C.int {
 func sub_467700(a1 C.int) C.int {
 	// The count (at 140) of the cell of the item a1, or 1 for the dragged item of it, or 0.
 	if cell := foundCell(a1); cell != nil {
-		return C.int((*[141]uint8)(cell)[140])
+		return C.int((*invCell81)(cell).Count)
 	}
 	if draggedItem(a1) != nil {
 		return 1
@@ -60,13 +74,15 @@ func sub_4675E0(a1 C.int, a2, a3 C.short) C.short {
 	// result is the low word of the drawable, or else of the dragged item, or a3.
 	if cell := foundCell(a1); cell != nil {
 		d := *(*unsafe.Pointer)(cell)
-		(*[148]uint16)(d)[146] = uint16(a2)
-		(*[148]uint16)(d)[147] = uint16(a3)
+		dr := AsDrawableP(d)
+		dr.Field_73_1 = uint16(a2)
+		dr.Field_73_2 = uint16(a3)
 		return C.short(uintptr(d))
 	}
 	if d := draggedItem(a1); d != nil {
-		(*[148]uint16)(d)[146] = uint16(a2)
-		(*[148]uint16)(d)[147] = uint16(a3)
+		dr := AsDrawableP(d)
+		dr.Field_73_1 = uint16(a2)
+		dr.Field_73_2 = uint16(a3)
 		return a3
 	}
 	return C.short(memmap.Uint16(0x5D4594, 1049848))
@@ -84,9 +100,10 @@ func sub_467930(a1, a2, a3 C.int) *C.char {
 		return nil
 	}
 	d := *(*unsafe.Pointer)(cell)
-	(*[226]uint16)(d)[224] = uint16(a2)
-	(*[226]uint16)(d)[225] = uint16(a3)
-	if (*[34]uint32)(cell)[33] == 1 {
+	w := drawableEffectWords(d)
+	w[8] = uint16(a2)
+	w[9] = uint16(a3)
+	if (*invCell81)(cell).Field132 == 1 {
 		return (*C.char)(intPtr(sub_470D90(a2, a3)))
 	}
 	return (*C.char)(cell)
@@ -124,7 +141,8 @@ func sub_42C770(this *C.nox_packet_field_t) C.int {
 	this.data_type = 0
 	this.size = 0
 	// (As words: the stores of Go pointers see the old values, of the string over them.)
-	(*[4]uint32)(unsafe.Pointer(this))[2] = 0
-	(*[4]uint32)(unsafe.Pointer(this))[3] = 0
+	raw := (*packetFieldRaw81)(unsafe.Pointer(this))
+	raw.Data = 0
+	raw.Next = 0
 	return 0
 }

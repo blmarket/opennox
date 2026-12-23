@@ -265,7 +265,7 @@ func nox_xxx_scriptGetJournal_5005E0(a1 *C.char) *C.char {
 		C.strcpy((*C.char)(buf), a1)
 	} else {
 		C.strcpy((*C.char)(buf), (*C.char)(memmap.PtrOff(0x5D4594, 1570008)))
-		binary.LittleEndian.PutUint16((*[132]byte)(buf)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217952))
+		binary.LittleEndian.PutUint16(unsafe.Slice((*byte)(buf), 132)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217952))
 		C.strcat((*C.char)(buf), a1)
 	}
 	q := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))

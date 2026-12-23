@@ -1,11 +1,7 @@
 package legacy
 
 import "C"
-import (
-	"unsafe"
-
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
-)
+import "github.com/opennox/opennox/v1/legacy/common/ccall"
 
 // Functions that set the tiles of the corners of the grids of the map generator (by their sides),
 // and use objects by their functions of uses, ported to Go. They keep their C names and
@@ -38,7 +34,7 @@ func nox_xxx_useByNetCode_53F8E0(a1, a2 C.int) C.int {
 	if a2 == 0 {
 		return 1
 	}
-	fn := (*[184]unsafe.Pointer)(intPtr(a2))[183]
+	fn := AsObjectP(intPtr(a2)).Use.Ptr
 	if fn == nil {
 		return 1
 	}

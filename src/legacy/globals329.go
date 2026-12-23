@@ -79,7 +79,7 @@ func nox_xxx_manaBombBoom_5310C0(a1 *C.int) C.int {
 	if asDurSpell(p).Frame68-1 == s.Frame() {
 		v1 = 1
 	}
-	if v2 != 0 && (*[9]uint8)(unsafe.Pointer(v2))[8]&4 != 0 && C.nox_xxx_unitGetOldMana_4EEC80(C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16))))) == 0 {
+	if v2 != 0 && uint8(AsObjectP(unsafe.Pointer(v2)).ObjClass)&4 != 0 && C.nox_xxx_unitGetOldMana_4EEC80(C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16))))) == 0 {
 		v1 = 1
 	}
 	if uint32(asDurSpell(p).Field76) != 0 {
@@ -201,7 +201,7 @@ func sub_531490(a1 *C.uint32_t) C.int {
 	s := GetServer().S()
 	v1 := uintptr(unsafe.Pointer(asDurSpell(p).Target48))
 	v2 := 20 * asDurSpell(p).Level * s.TickRate()
-	if v1 == 0 || (*[9]uint8)(unsafe.Pointer(v1))[8]&4 == 0 {
+	if v1 == 0 || uint8(AsObjectP(unsafe.Pointer(v1)).ObjClass)&4 == 0 {
 		return 1
 	}
 	sub_4FF310((*nox_object_t)(unsafe.Pointer(asDurSpell(p).Target48)))
@@ -221,10 +221,10 @@ func sub_5314F0(a1 C.int) C.int {
 		return 1
 	}
 	v3 := uintptr(unsafe.Pointer(asDurSpell(p).Target48))
-	if v3 != 0 && (*[9]uint8)(unsafe.Pointer(v3))[8]&2 != 0 && C.sub_4FEA70(C.int(v3), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 {
+	if v3 != 0 && uint8(AsObjectP(unsafe.Pointer(v3)).ObjClass)&2 != 0 && C.sub_4FEA70(C.int(v3), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 {
 		return 1
 	}
-	if (*[5]uint32)(unsafe.Pointer(asDurSpell(p).Target48))[4]&0x8020 != 0 {
+	if uint32(AsObjectP(unsafe.Pointer(asDurSpell(p).Target48)).ObjFlags)&0x8020 != 0 {
 		return 1
 	}
 	return 0
@@ -242,20 +242,24 @@ func sub_531560(a1 C.int) C.int {
 
 //export nox_xxx_plasmaSmth_531580
 func nox_xxx_plasmaSmth_531580(a1 C.int) C.int {
+	type staffFlagsUse329 struct {
+		_     [96]byte
+		Flags uint8
+	}
 	p := unsafe.Pointer(uintptr(uint32(a1)))
 	asDurSpell(p).Field72 = int32(0)
 	asDurSpell(p).Field76 = uintptr(0)
-	(*[13]uint32)(p)[12] = 0
+	asDurSpell(p).Target48 = nil
 	C.nox_xxx_netSendPointFx_522FF0(C.char(-125), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos)))
 	v1 := uintptr(unsafe.Pointer(asDurSpell(p).Caster16))
 	if v1 == 0 || uint8(AsObjectP(unsafe.Pointer(v1)).ObjClass)&4 == 0 {
 		return 0
 	}
-	v2 := uintptr((*[27]uint32)(AsObjectP(unsafe.Pointer(v1)).UpdateData)[26])
+	v2 := uintptr(asPlayerUpdate(AsObjectP(unsafe.Pointer(v1)).UpdateData).Field26)
 	if v2 != 0 && uint32(AsObjectP(unsafe.Pointer(v2)).ObjSubClass)&0x4000000 != 0 {
-		if (*[97]uint8)(AsObjectP(unsafe.Pointer(v2)).UseData.Ptr)[96]&4 != 0 {
+		if (*staffFlagsUse329)(AsObjectP(unsafe.Pointer(v2)).UseData.Ptr).Flags&4 != 0 {
 			asDurSpell(p).Field72 = int32(uint32(v2))
-			(*[89]uint8)(p)[88] = uint8(asDurSpell(p).Flags88) | 2
+			asDurSpell(p).Flags88 |= 2
 		}
 		return 0
 	}
@@ -271,7 +275,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 		*memmap.PtrUint32(0x5D4594, 2487940) = uint32(s.Types.IndByID("HecubahWithOrb"))
 	}
 	v1 := uintptr(unsafe.Pointer(asDurSpell(p).Caster16))
-	if v1 == 0 || uint8(asDurSpell(p).Flags88)&0x20 != 0 || ((*[9]uint8)(unsafe.Pointer(v1))[8]&2 != 0 && C.sub_4FEA70(C.int(v1), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0) {
+	if v1 == 0 || uint8(asDurSpell(p).Flags88)&0x20 != 0 || (uint8(AsObjectP(unsafe.Pointer(v1)).ObjClass)&2 != 0 && C.sub_4FEA70(C.int(v1), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0) {
 		return 1
 	}
 
@@ -280,7 +284,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 	if v2 == 0 {
 		needSearch = true
 	} else if uint32(AsObjectP(unsafe.Pointer(v2)).ObjFlags)&0x8020 != 0 {
-		(*[13]uint32)(p)[12] = 0
+		asDurSpell(p).Target48 = nil
 		needSearch = true
 	} else {
 		u16 := uintptr(unsafe.Pointer(asDurSpell(p).Caster16))
@@ -294,14 +298,14 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 		}
 		if float32(C.nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(unsafe.Pointer(asDurSpell(p).Target48)), (*C.nox_object_t)(unsafe.Pointer(asDurSpell(p).Caster16)))) > 400.0 ||
 			C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(unsafe.Pointer(asDurSpell(p).Caster16)), (*C.nox_object_t)(unsafe.Pointer(asDurSpell(p).Target48)), 0) == 0 {
-			(*[13]uint32)(p)[12] = 0
+			asDurSpell(p).Target48 = nil
 			needSearch = true
 		}
 	}
 
 	if needSearch {
 		u16 := uintptr(unsafe.Pointer(asDurSpell(p).Caster16))
-		v3 := uintptr((*[73]uint32)(AsObjectP(unsafe.Pointer(u16)).UpdateData)[72])
+		v3 := uintptr(unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u16)).UpdateData).CursorObj))
 		C.dword_5d4594_2487932 = 0
 		if v3 == 0 {
 			*memmap.PtrUint32(0x587000, 260404) = 1209810944
@@ -317,7 +321,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 				C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(u16p))).PosVec)), 400.0, C.int(u16p))
 			}
 		}
-		(*[13]uint32)(p)[12] = uint32(C.dword_5d4594_2487932)
+		asDurSpell(p).Target48 = AsObjectP(unsafe.Pointer(uintptr(C.dword_5d4594_2487932)))
 		asDurSpell(p).Field76 = uintptr(0)
 	}
 
@@ -325,7 +329,7 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 		v5 := v4 - 1
 		asDurSpell(p).Field76 = uintptr(v5)
 		if v5 == 0 {
-			(*[13]uint32)(p)[12] = 0
+			asDurSpell(p).Target48 = nil
 		}
 	}
 

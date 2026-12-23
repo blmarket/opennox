@@ -46,7 +46,7 @@ func sub_4D71F0() C.uint {
 	}
 	found := false
 	for ; u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if (*[78]uint32)(AsObjectP(unsafe.Pointer(u)).UpdateData)[77] != 0 {
+		if asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Field77 != nil {
 			found = true
 		}
 	}
@@ -85,7 +85,7 @@ func sub_50E7A0(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 		a1.shop_items = v.next
 	}
 	pl := a1.player1
-	if (*[9]uint8)(intPtr(C.int(pl)))[8]&4 == 0 {
+	if AsObjectP(intPtr(C.int(pl))).ObjClass&4 == 0 {
 		pl = a1.player2
 	}
 	sub_50E820(C.int(pl), C.int(uintptr(unsafe.Pointer(v.item))))

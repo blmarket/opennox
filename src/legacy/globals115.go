@@ -41,7 +41,7 @@ func nox_xxx_netPriMsgToPlayer_4DA2C0(a1p *nox_object_t, a2 *C.char, a3 C.char) 
 	// Sends the private message a2 (of 1 to 48 bytes, of the kind a3) to the player a1 (but of
 	// sub_419E60).
 	p := unsafe.Pointer(a1p)
-	if p == nil || (*[9]uint8)(p)[8]&4 == 0 || a2 == nil || sub_419E60(a1p) != 0 {
+	if p == nil || uint8(AsObjectP(p).ObjClass)&4 == 0 || a2 == nil || sub_419E60(a1p) != 0 {
 		return
 	}
 	n := int(C.strlen(a2))

@@ -93,10 +93,10 @@ func sub_545090(a1 C.int) C.int {
 func nox_xxx_monsterCanResumeAttack_545520(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	v1 := unsafe.Pointer(obj1.HealthData)
+	v1 := obj1.HealthData
 	var v2 float64
-	if maxHP := (*[3]uint16)(v1)[2]; maxHP != 0 {
-		v2 = float64(*(*uint16)(v1)) / float64(maxHP)
+	if maxHP := v1.Max; maxHP != 0 {
+		v2 = float64(v1.Cur) / float64(maxHP)
 	} else {
 		v2 = 1.0
 	}
@@ -228,8 +228,9 @@ func sub_54E810(a1 C.int, a2 *C.float2, a3 C.int) C.int {
 //export sub_54EF00
 func sub_54EF00(a3 *C.float) C.int {
 	p3 := unsafe.Pointer(a3)
-	x := *(*float32)(p3)
-	y := (*[2]float32)(p3)[1]
+	pt := (*C.float2)(p3)
+	x := float32(pt.field_0)
+	y := float32(pt.field_4)
 	*memmap.PtrUint32(0x5D4594, 2491708) = 0
 	var a1 C.float4
 	a1.field_0 = C.float(float32(float64(x) - 15.0))
@@ -258,10 +259,10 @@ func sub_54FBF0(a3 C.int) C.int {
 
 //export sub_550280
 func sub_550280(a1 C.int, a2, a3 C.float, a4, a5, a6, a7 C.int) C.int {
-	p1 := intPtr(a1)
-	p6 := intPtr(a6)
-	p7 := intPtr(a7)
-	v7 := (float64(*(*float32)(p6)) - float64(*(*float32)(p1)) + float64((*[2]float32)(p6)[1]) - float64((*[2]float32)(p1)[1])) * 0.70709997 * 0.70709997
+	p1 := (*C.float2)(intPtr(a1))
+	p6 := (*C.float2)(intPtr(a6))
+	p7f := (*C.float2)(intPtr(a7))
+	v7 := (float64(p6.field_0) - float64(p1.field_0) + float64(p6.field_4) - float64(p1.field_4)) * 0.70709997 * 0.70709997
 	if v7 < float64(a2) {
 		if a4 == 0 {
 			return 0
@@ -274,9 +275,8 @@ func sub_550280(a1 C.int, a2, a3 C.float, a4, a5, a6, a7 C.int) C.int {
 		}
 		v7 = float64(a3)
 	}
-	p7f := (*C.float2)(p7)
-	p7f.field_0 = C.float(float32(v7 + float64(*(*float32)(p1))))
-	p7f.field_4 = C.float(float32(v7 + float64((*[2]float32)(p1)[1])))
+	p7f.field_0 = C.float(float32(v7 + float64(p1.field_0)))
+	p7f.field_4 = C.float(float32(v7 + float64(p1.field_4)))
 	return 1
 }
 

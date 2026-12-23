@@ -36,7 +36,7 @@ type droppableItemRec struct {
 //export sub_53EC40
 func sub_53EC40() *C.char {
 	// Sets the indexes of the types of the droppable items (of 12 bytes, at 0x587000+279432).
-	tbl := (*[1 << 16]droppableItemRec)(memmap.PtrOff(0x587000, 279432))
+	tbl := unsafe.Slice((*droppableItemRec)(memmap.PtrOff(0x587000, 279432)), 1<<16)
 	for i := 0; tbl[i].Name != nil; i++ {
 		tbl[i].TypeInd = uint32(nox_xxx_getNameId_4E3AA0(tbl[i].Name))
 	}
@@ -49,11 +49,11 @@ func droppableItem(a1 C.int) int {
 	if C.dword_5d4594_2488728 == 0 {
 		sub_53EC40()
 	}
-	tbl := (*[1 << 16]droppableItemRec)(memmap.PtrOff(0x587000, 279432))
+	tbl := unsafe.Slice((*droppableItemRec)(memmap.PtrOff(0x587000, 279432)), 1<<16)
 	if tbl[0].Name == nil {
 		return -1
 	}
-	typ := uint32((*[3]uint16)(intPtr(a1))[2])
+	typ := uint32(AsObjectP(intPtr(a1)).TypeInd)
 	for i := 0; ; i++ {
 		if tbl[i].TypeInd == typ {
 			return i
@@ -167,7 +167,7 @@ func nox_xxx_unitIsDangerous_547120(a1p, a2p *C.nox_object_t) C.short {
 		*memmap.PtrUint32(0x5D4594, 2489472) = typeIndByName("SmallToxicCloud")
 	}
 	a1, a2 := unsafe.Pointer(a1p), unsafe.Pointer(a2p)
-	flags := (*[3]uint32)(a1)[2]
+	flags := uint32(AsObjectP(a1).ObjClass)
 	var res C.int
 	if flags&0x2000 != 0 {
 		res = sub_534020(C.int(uintptr(a2)))
@@ -175,9 +175,9 @@ func nox_xxx_unitIsDangerous_547120(a1p, a2p *C.nox_object_t) C.short {
 			C.dword_5d4594_2489460 = 0
 		}
 	} else {
-		typ := uint32((*[3]uint16)(a1)[2])
+		typ := uint32(AsObjectP(a1).TypeInd)
 		if typ == *clouds || typ == memmap.Uint32(0x5D4594, 2489472) {
-			res = C.int((*[4]uint32)(a2)[3])
+			res = C.int(AsObjectP(a2).ObjSubClass)
 			if res&0x200 == 0 {
 				C.dword_5d4594_2489460 = 0
 			}
@@ -202,10 +202,6 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 		Last  uint32
 	}
 	n := int32(C.dword_5d4594_1548476)
-	entries := (*[1 << 16]questMapEntry)(memmap.PtrOff(0x5D4594, 1525132))
-	entry := func(i int32) unsafe.Pointer {
-		return unsafe.Pointer(&entries[i])
-	}
 	name := func(i int) *C.char {
 		return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(int32(1525136)+32*int32(i))))
 	}
@@ -221,9 +217,10 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	if n <= 0 {
 		return name(random(int32(uint32(n) - 1)))
 	}
+	entries := unsafe.Slice((*questMapEntry)(memmap.PtrOff(0x5D4594, 1525132)), int(n))
 	most := uint32(0)
 	for i := int32(0); i < n; i++ {
-		if v := (*[7]uint32)(entry(i))[6]; v > most {
+		if v := entries[i].Count; v > most {
 			most = v
 		}
 	}
@@ -233,7 +230,7 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	same := true
 	for k := int32(0); k < n; k++ {
 		for m := int32(1); m < n; m++ {
-			if (*[7]uint32)(entry(k))[6] != (*[7]uint32)(entry(m))[6] {
+			if entries[k].Count != entries[m].Count {
 				same = false
 			}
 		}
@@ -243,10 +240,10 @@ func nox_xxx_getQuestMapFile_4D0F60() *C.char {
 	}
 	last := memmap.Uint32(0x587000, 191880)
 	ok := func(i int32) bool {
-		e := entry(i)
+		e := &entries[i]
 		lastMap := memmap.Uint32(0x5D4594, uintptr(int32(1525132)+int32(32*last)))
-		return (*[8]uint32)(e)[6] < most && uint32(i) != last && *(*uint32)(e) != lastMap &&
-			uint32(C.dword_5d4594_1548480)-(*[8]uint32)(e)[7] > 4
+		return e.Count < most && uint32(i) != last && e.ID != lastMap &&
+			uint32(C.dword_5d4594_1548480)-e.Last > 4
 	}
 	cnt := int32(0)
 	for i := int32(0); i < n; i++ {

@@ -18,8 +18,11 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that create protections (at random places), set rates of important messages, and set
@@ -98,6 +101,15 @@ func sub_56F250() C.int {
 	return res
 }
 
+type importantRateRec struct {
+	Mult  uint8
+	Level uint8
+	Rate  uint8
+	_     byte
+	High  uint32
+	Low   uint32
+}
+
 //export sub_4E4E50
 func sub_4E4E50(a1 C.int) C.int {
 	// Sets the times (at 4 and 8) of the rate a1 (of 12 bytes, at 1565124) of important messages.
@@ -105,15 +117,15 @@ func sub_4E4E50(a1 C.int) C.int {
 	if C.dword_5d4594_2650652 == 1 {
 		rate = uint32(nox_xxx_rateGet_40A6C0())
 	}
-	p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*a1))
-	n := uint32((*[2]uint8)(p)[1])
+	p := (*importantRateRec)(memmap.PtrOff(0x5D4594, uintptr(1565124+12*a1)))
+	n := uint32(p.Level)
 	if n > 2 {
-		(*[3]uint32)(p)[2] = uint32(*(*uint8)(p)) * (n - 1) * (gameFPS() / rate)
+		p.Low = uint32(p.Mult) * (n - 1) * (gameFPS() / rate)
 	} else {
-		(*[3]uint32)(p)[2] = 0
+		p.Low = 0
 	}
-	res := n * uint32(*(*uint8)(p)) * (gameFPS() / rate)
-	(*[3]uint32)(p)[1] = res
+	res := n * uint32(p.Mult) * (gameFPS() / rate)
+	p.High = res
 	return C.int(res)
 }
 
@@ -129,11 +141,12 @@ func sub_4E4DE0() C.int {
 	C.dword_5d4594_1565512 = 0
 	C.dword_5d4594_1565516 = 0
 	var res C.int
-	for i := 0; i < 32; i++ {
-		p := memmap.PtrOff(0x5D4594, uintptr(1565124+12*i))
-		(*[3]uint8)(p)[1] = 2
-		*(*uint8)(p) = 1
-		(*[3]uint8)(p)[2] = uint8(nox_xxx_rateGet_40A6C0())
+	rates := memmap.PtrT[[32]importantRateRec](0x5D4594, 1565124)
+	for i := range rates {
+		p := &rates[i]
+		p.Level = 2
+		p.Mult = 1
+		p.Rate = uint8(nox_xxx_rateGet_40A6C0())
 		res = sub_4E4E50(C.int(i))
 	}
 	return res
@@ -143,31 +156,31 @@ func sub_4E4DE0() C.int {
 func nox_xxx_unitSetDecayTime_511660(a1p *C.nox_object_t, a2 C.int) C.int {
 	// Adds the object to the list of decays (by 468, by their times at 136), to decay a2 frames
 	// from now.
-	a := unsafe.Pointer(a1p)
-	if (*[5]uint32)(a)[4]&0x10000 != 0 {
-		return C.int((*[5]uint32)(a)[4])
+	obj := AsObjectP(unsafe.Pointer(a1p))
+	if obj.ObjFlags&0x10000 != 0 {
+		return C.int(obj.ObjFlags)
 	}
-	if (*[5]uint32)(a)[4]&0x400000 != 0 {
+	if obj.ObjFlags&0x400000 != 0 {
 		nox_xxx_decay_5116F0(a1p)
 	}
 	tm := gameFrame() + uint32(a2)
-	(*[35]uint32)(a)[34] = gameFrame() + uint32(a2)
-	var prev unsafe.Pointer
-	next := intPtr(C.int(C.dword_5d4594_2386576))
+	obj.Field34 = gameFrame() + uint32(a2)
+	var prev *server.Object
+	next := AsObjectP(intPtr(C.int(C.dword_5d4594_2386576)))
 	for next != nil {
-		if tm < (*[35]uint32)(next)[34] {
+		if tm < next.Field34 {
 			break
 		}
 		prev = next
-		next = (*[118]unsafe.Pointer)(next)[117]
+		next = AsObjectP(intPtr(C.int(next.Field117)))
 	}
 	if prev != nil {
-		(*[118]uint32)(prev)[117] = uint32(uintptr(a))
+		prev.Field117 = uint32(uintptr(unsafe.Pointer(a1p)))
 	} else {
-		C.dword_5d4594_2386576 = C.uint32_t(uintptr(a))
+		C.dword_5d4594_2386576 = C.uint32_t(uintptr(unsafe.Pointer(a1p)))
 	}
-	(*[118]uint32)(a)[117] = uint32(uintptr(next))
-	res := (*[5]uint32)(a)[4] | 0x400000
-	(*[5]uint32)(a)[4] = res
+	obj.Field117 = uint32(uintptr(unsafe.Pointer(next)))
+	res := uint32(obj.ObjFlags) | 0x400000
+	obj.ObjFlags = object.Flags(res)
 	return C.int(res)
 }

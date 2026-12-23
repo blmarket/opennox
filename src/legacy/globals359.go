@@ -7,6 +7,7 @@ extern uint32_t dword_5d4594_3835388, dword_5d4594_3835392;
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/libs/object"
@@ -211,7 +212,7 @@ func nox_xxx_mapGenMakeMonsterInRoom_522810(r *C.nox_mapgen_room_t, name *C.char
 	obj := nox_xxx_mapGenPlaceObj_5279B0(&pt)
 	id := C.int(uintptr(unsafe.Pointer(obj)))
 	// The legacy test converts the third float to a byte before masking.
-	if obj != nil && byte((*[3]float32)(unsafe.Pointer(obj))[2])&2 != 0 {
+	if obj != nil && byte(math.Float32frombits(uint32(AsObjectP(unsafe.Pointer(obj)).ObjClass)))&2 != 0 {
 		dir := C.float2{field_0: cx - pt.field_0, field_4: cy - pt.field_4}
 		nox_xxx_mapGenOrientObj_527C60(id, nox_xxx_math_509EA0(nox_xxx_math_509ED0(&dir)))
 	}

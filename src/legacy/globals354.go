@@ -278,7 +278,7 @@ func nox_xxx_genDecorReadCopy_520660(theme *C.uint32_t, d *C.nox_mapgen_decor_t,
 	}
 	src = find(src)
 	if src == nil {
-		src = find((*C.nox_mapgen_decor_t)((*[39]unsafe.Pointer)(unsafe.Pointer(theme))[38]))
+		src = find((*C.nox_mapgen_decor_t)(intPtr((*themeSettings)(unsafe.Pointer(theme)).Decor[2].Head)))
 	}
 	if src == nil {
 		return 0
@@ -431,9 +431,9 @@ func sub_520CE0(theme C.int, f *C.FILE) *C.nox_mapgen_prefab_t {
 		return nil
 	}
 	copyCStrPtr(unsafe.Pointer(&p.name[0]), unsafe.Pointer(r.word))
-	dst := intPtr(theme)
-	p.next = (*C.nox_mapgen_prefab_t)((*[21]unsafe.Pointer)(dst)[20])
-	(*[22]uint32)(dst)[20] = uint32(uintptr(unsafe.Pointer(p)))
-	(*[22]uint32)(dst)[21] = (*[22]uint32)(dst)[21] + 1
+	ts := (*themeSettings)(intPtr(theme))
+	p.next = (*C.nox_mapgen_prefab_t)(intPtr(C.int(ts.PrefabsHead)))
+	ts.PrefabsHead = uint32(uintptr(unsafe.Pointer(p)))
+	ts.PrefabsCount++
 	return p
 }

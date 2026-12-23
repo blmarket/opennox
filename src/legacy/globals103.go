@@ -109,7 +109,7 @@ func sub_531D50(a1, a2 C.int) *C.int {
 	}
 	if v := pushAction(p, 49, from); v != nil {
 		(*server.AIStackItem)(v).Args[2] = uintptr(uint32(a2))
-		(*server.AIStackItem)(v).Args[0] = uintptr((*[54]uint32)(unsafe.Pointer(asMonsterUpdate(ud).MonsterDef))[53])
+		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(asMonsterUpdate(ud).MonsterDef.MissileAttackRange212))
 	}
 	pushAction(p, 40, from)
 	res := pushAction(p, 7, from)

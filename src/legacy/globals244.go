@@ -75,8 +75,8 @@ func sub_479300(a1, a2, a3 C.int, a4 C.short, a5 C.int) *C.uint32_t {
 		dr.Field_73_1 = uint16(a4)
 		dr.Field_73_2 = uint16(a4)
 		if uint32(dr.ObjClass)&0x13001000 != 0 {
-			mods := (*[4]uint32)(unsafe.Pointer(&dr.Union))
-			for i, id := range (*[4]byte)(intPtr(a5)) {
+			mods := unsafe.Slice((*uint32)(unsafe.Pointer(&dr.Union)), 4)
+			for i, id := range unsafe.Slice((*byte)(intPtr(a5)), 4) {
 				if id == 0xff {
 					mods[i] = 0
 				} else {
@@ -92,7 +92,7 @@ func sub_479300(a1, a2, a3 C.int, a4 C.short, a5 C.int) *C.uint32_t {
 	if slot >= 0 && slot < int32(len(entry.Items)) {
 		entry.Items[slot] = uint32(a2)
 	} else {
-		(*[35]uint32)(v6)[slot+2] = uint32(a2)
+		unsafe.Slice((*uint32)(v6), 35)[slot+2] = uint32(a2)
 	}
 	res := entry.Count + 1
 	entry.Cost = uint32(a3)

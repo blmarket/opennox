@@ -4,6 +4,7 @@ package legacy
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "defs.h"
 */
 import "C"
 import (
@@ -51,7 +52,7 @@ func nox_xxx_xferReadScriptHandler_4F5580(a1 C.int, a2 *C.char) C.int {
 			if nox_common_gameFlags_check_40A5C0(0x600000) {
 				C.strcpy(a2, &v7[0])
 			} else {
-				(*[2]uint32)(intPtr(a1))[1] = uint32(nox_script_indexByEvent(&v7[0]))
+				(*server.ScriptCallback)(intPtr(a1)).Func = int32(nox_script_indexByEvent(&v7[0]))
 			}
 		}
 	} else {
@@ -63,7 +64,7 @@ func nox_xxx_xferReadScriptHandler_4F5580(a1 C.int, a2 *C.char) C.int {
 				rw255(unsafe.Pointer(a2), v5)
 				done = true
 			}
-		} else if v4 := C.int((*[2]uint32)(intPtr(a1))[1]); v4 != -1 {
+		} else if v4 := C.int((*server.ScriptCallback)(intPtr(a1)).Func); v4 != -1 {
 			// (The names of the scripts are never of none.)
 			if name := nox_script_callbackName(int(v4)); name != nil {
 				v5 = C.strlen(name)
@@ -165,10 +166,13 @@ func sub_52A440(a1, a2, a3 C.int) C.int {
 	*(*uint32)(p) = uint32(v3)
 	*(*uint8)(unsafe.Pointer(&v8)) = memmap.Uint8(0x587000, uintptr(255604+16*v3))
 	rw255(unsafe.Pointer(&v8), 1)
-	words := (*[1 << 12]uint32)(p)
-	for v4 := C.int(0); v4 < C.int(uint8(v8)); v4++ {
-		v5 := unsafe.Pointer(&words[1+2*v4])
-		result := memmap.Uint32(0x587000, uintptr(255608+4*(uint32(v4)+4**(*uint32)(p))))
+	type actionArg255 struct {
+		Lo, Hi uint32
+	}
+	args := unsafe.Slice((*actionArg255)(unsafe.Pointer(&act.Args[0])), int(uint8(v8)))
+	for v4 := range args {
+		v5 := unsafe.Pointer(&args[v4])
+		result := memmap.Uint32(0x587000, uintptr(255608+4*(uint32(v4)+4*act.Action)))
 		switch result {
 		case 0:
 			rw255(v5, 8)
@@ -215,32 +219,32 @@ func nox_xxx_tileReadOne_422A40(a1 C.int, a2 *C.uint8_t) C.uchar {
 	// the writes, of the fields of its subtiles. Its result is the low byte of the last result of
 	// the reads (or the writes) of the subtiles, or 0 of none (of a count read of 0). a1 is not
 	// used.
-	v2 := unsafe.Pointer(a2)
+	t := (*C.nox_tile_t)(unsafe.Pointer(a2))
 	// The byte and the short of the reads (of the ones before of the reads that fail).
-	b := *(*uint8)(v2)
+	b := uint8(t.image)
 	rw255(unsafe.Pointer(&b), 1)
-	w := (*[3]uint16)(v2)[2]
-	*(*uint32)(v2) = uint32(b)
+	w := uint16(t.variation)
+	t.image = C.uint32_t(b)
 	rw255(unsafe.Pointer(&w), 2)
-	b8 := (*[13]uint8)(v2)[8]
-	(*[5]uint32)(v2)[1] = uint32(int32(int16(w)))
+	b8 := uint8(t.field_8)
+	t.variation = C.uint32_t(int32(int16(w)))
 	b = b8
 	rw255(unsafe.Pointer(&b), 1)
-	b12 := (*[13]uint8)(v2)[12]
-	(*[5]uint32)(v2)[2] = uint32(b)
+	b12 := uint8(t.field_12)
+	t.field_8 = C.uint32_t(b)
 	b = b12
 	rw255(unsafe.Pointer(&b), 1)
-	v6 := (*[5]unsafe.Pointer)(v2)[4]
-	(*[5]uint32)(v2)[3] = uint32(b)
+	v6 := t.next
+	t.field_12 = C.uint32_t(b)
 	var v15 uint8
-	for ; v6 != nil; v6 = (*[5]unsafe.Pointer)(v6)[4] {
+	for ; v6 != nil; v6 = v6.next {
 		v15++
 	}
 	rw255(unsafe.Pointer(&v15), 1)
 	var result C.uchar
 	if nox_crypt_IsReadOnly() != 0 {
-		(*[5]uint32)(v2)[4] = 0
-		v12 := v2
+		t.next = nil
+		v12 := t
 		for v10 := 0; v10 < int(v15); v10++ {
 			v13 := nox_xxx_tileListAddNewSubtile_422160(0, 0, 0, 0)
 			rw255(unsafe.Pointer(&b), 1)
@@ -251,18 +255,18 @@ func nox_xxx_tileReadOne_422A40(a1 C.int, a2 *C.uint8_t) C.uchar {
 			v13.field_8 = C.uint32_t(b)
 			result = C.uchar(rw255(unsafe.Pointer(&b), 1))
 			v13.field_12 = C.uint32_t(b)
-			(*[5]uint32)(v12)[4] = uint32(uintptr(unsafe.Pointer(v13)))
-			v12 = unsafe.Pointer(v13)
+			v12.next = v13
+			v12 = v13
 		}
 	} else {
-		for i := (*[5]unsafe.Pointer)(v2)[4]; i != nil; i = (*[5]unsafe.Pointer)(i)[4] {
-			b = *(*uint8)(i)
+		for i := t.next; i != nil; i = i.next {
+			b = uint8(i.image)
 			rw255(unsafe.Pointer(&b), 1)
-			w = (*[3]uint16)(i)[2]
+			w = uint16(i.variation)
 			rw255(unsafe.Pointer(&w), 2)
-			b = (*[13]uint8)(i)[8]
+			b = uint8(i.field_8)
 			rw255(unsafe.Pointer(&b), 1)
-			b = (*[13]uint8)(i)[12]
+			b = uint8(i.field_12)
 			result = C.uchar(rw255(unsafe.Pointer(&b), 1))
 		}
 	}

@@ -189,19 +189,20 @@ func sub_487810(a1, a2 C.int) *C.int {
 	lowAge, lowPrio, oldPrio := uint32(0xFFFFFFFF), int32(127), int32(127)
 	var low, old unsafe.Pointer
 	for v := unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))); v != nil; v = listNext(v) {
-		if C.int((*[4]uint32)(v)[3]) != a2 {
+		voice := (*C.nox_audio_voice_t)(v)
+		if C.int(voice.field_12) != a2 {
 			continue
 		}
-		flags := (*[32]uint32)(v)[31]
+		flags := uint32(voice.field_124)
 		if flags&0x15 == 0 {
 			return (*C.int)(v)
 		}
-		prio := int32((*[31]uint32)(v)[30])
+		prio := int32(voice.field_120)
 		if flags&1 != 0 {
 			if prio < lowPrio {
-				lowAge, lowPrio, low = (*[46]uint32)(v)[45], prio, v
+				lowAge, lowPrio, low = uint32(voice.field_176[1]), prio, v
 			} else if prio == lowPrio {
-				if age := (*[46]uint32)(v)[45]; age < lowAge && lowAge-age >= 0x666 {
+				if age := uint32(voice.field_176[1]); age < lowAge && lowAge-age >= 0x666 {
 					lowPrio, low, lowAge = prio, v, age
 				}
 			}

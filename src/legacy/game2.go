@@ -20,7 +20,11 @@ func sub_44E8D0() C.int { return 1 }
 //export sub_450960
 func sub_450960(a1, a2 unsafe.Pointer) C.int {
 	// Compares for qsort, in decreasing order of the field at 12.
-	v2, v3 := (*[4]uint32)(a1)[3], (*[4]uint32)(a2)[3]
+	type sortKey12Game2 struct {
+		_   [12]byte
+		Key uint32
+	}
+	v2, v3 := (*sortKey12Game2)(a1).Key, (*sortKey12Game2)(a2).Key
 	if v2 == v3 {
 		return 0
 	}
@@ -32,7 +36,7 @@ func sub_450960(a1, a2 unsafe.Pointer) C.int {
 
 //export sub_4526D0
 func sub_4526D0(a1 C.int) C.int {
-	(*[8]uint32)((*[39]unsafe.Pointer)(intPtr(a1))[38])[7] = 4
+	(*soundInstance)(u32Ptr(uint32((*C.nox_audio_voice_t)(intPtr(a1)).field_152))).State = 4
 	return 0
 }
 
@@ -43,8 +47,9 @@ func sub_452E90(a1 *C.uint32_t, a2 C.int) C.int {
 	if a2 == 0 {
 		return 0
 	}
-	ref[1] = (*[71]uint32)(intPtr(a2))[70]
-	ref[2] = (*[10]uint32)(intPtr(a2))[9]
+	inst := (*soundInstance)(intPtr(a2))
+	ref[1] = inst.ID
+	ref[2] = *(*uint32)(unsafe.Pointer(&inst.Event))
 	return C.int(ref[2])
 }
 
@@ -52,9 +57,12 @@ func sub_452E90(a1 *C.uint32_t, a2 C.int) C.int {
 func sub_452EB0(a1 *C.int) C.int {
 	ref := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 3)
 	p := intPtr(C.int(ref[0]))
-	if p != nil && (ref[2] != (*[10]uint32)(p)[9] || ref[1] != (*[71]uint32)(p)[70]) {
-		ref[0] = 0
-		return 0
+	if p != nil {
+		inst := (*soundInstance)(p)
+		if ref[2] != *(*uint32)(unsafe.Pointer(&inst.Event)) || ref[1] != inst.ID {
+			ref[0] = 0
+			return 0
+		}
 	}
 	return C.int(ref[0])
 }
@@ -62,7 +70,7 @@ func sub_452EB0(a1 *C.int) C.int {
 //export sub_452F10
 func sub_452F10(a1, a2 C.int) C.uint {
 	v := min(max(a2, 0), 100)
-	return C.uint(uint32(163*v) * ((*[6]uint32)((*[10]unsafe.Pointer)(intPtr(a1))[9])[5] >> 16) >> 14)
+	return C.uint(uint32(163*v) * ((*soundInstance)(intPtr(a1)).Event.Volume.Current >> 16) >> 14)
 }
 
 //export sub_452FA0
@@ -93,7 +101,7 @@ func sub_453640(a1 *C.uint32_t, a2, a3 C.int) *C.uint32_t {
 
 // bitArrayWord is the word of the bit a2 in the array at a1: by the low byte of a2/32, as in C.
 func bitArrayWord(a1, a2 C.int) *uint32 {
-	return &(*[256]uint32)(intPtr(a1))[uint8(a2/32)]
+	return &unsafe.Slice((*uint32)(intPtr(a1)), 256)[uint8(a2/32)]
 }
 
 // bitArrayMask is the mask of the bit a2 in its word. The C code shifts by a2%32, below 0 for a2
@@ -134,13 +142,12 @@ func nox_drawable_next_45A070(a1 *C.nox_drawable) *C.nox_drawable {
 	if a1 == nil {
 		return nil
 	}
-	return (*C.nox_drawable)((*[93]unsafe.Pointer)(unsafe.Pointer(a1))[92])
+	return (*C.nox_drawable)(unsafe.Pointer(AsDrawableP(unsafe.Pointer(a1)).NextPtr))
 }
 
 //export nox_xxx_spriteSetActiveMB_45A990_drawable
 func nox_xxx_spriteSetActiveMB_45A990_drawable(a1 C.int) C.int {
-	p := intPtr(a1)
-	(*[31]uint32)(p)[30] = (*[31]uint32)(p)[30] | 4
+	AsDrawableP(intPtr(a1)).ObjFlags |= 4
 	return a1
 }
 
@@ -168,8 +175,7 @@ func sub_45F500(a1, a2 C.int) C.int {
 	// The icon list can extend beyond the five inline slots.
 	bar := (*quickBar)(intPtr(a2))
 	icons := unsafe.Slice(&bar.Icons[0], int(a1)+1)
-	data := (*[10]uint32)(u32Ptr(icons[a1]))
-	return C.int(data[9] >> 1 & 1)
+	return C.int((AsWindowP(u32Ptr(icons[a1])).DrawData().Field0 >> 1) & 1)
 }
 
 //export nox_xxx_quickbar_45F8D0

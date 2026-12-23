@@ -15,19 +15,27 @@ import (
 // Functions of the copies of the texts of the strings, and the checksums of the items, ported to
 // Go. They keep their C names and signatures, for the C code that calls them.
 
+type textBufRec179 struct {
+	_    [636]byte
+	Text uint32 // 159, 636
+}
+
+var _ = [1]struct{}{}[636-unsafe.Offsetof(textBufRec179{}.Text)]
+
 //export sub_428540
 func sub_428540(a1 C.int, a2 *C.char, a3 C.int) C.uint {
 	// Copies the a3 characters (of 16 bits) of a2 to a new text (at 636 of a1, freeing the old
 	// one), and sets the count (at 741308) to a3. It is the count of the bytes copied.
-	p := intPtr(a1)
-	if old := (*[160]unsafe.Pointer)(p)[159]; old != nil {
+	rec := (*textBufRec179)(intPtr(a1))
+	if old := intPtr(C.int(rec.Text)); old != nil {
 		C.free(old)
-		(*[160]uint32)(p)[159] = 0
+		rec.Text = 0
 	}
-	(*[160]uint32)(p)[159] = uint32(uintptr(C.calloc(C.size_t(a3), 2)))
+	buf := C.calloc(C.size_t(a3), 2)
+	rec.Text = uint32(uintptr(buf))
 	var result uint32
 	if n := uint32(2 * a3); n != 0 {
-		copy(unsafe.Slice((*byte)((*[160]unsafe.Pointer)(p)[159]), n), unsafe.Slice((*byte)(unsafe.Pointer(a2)), n))
+		copy(unsafe.Slice((*byte)(buf), n), unsafe.Slice((*byte)(unsafe.Pointer(a2)), n))
 		result = n
 	}
 	*memmap.PtrUint32(0x5D4594, 741308) = uint32(a3)

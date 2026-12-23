@@ -39,7 +39,7 @@ func sub_52BAF0(a1 C.int) C.int {
 	// bytes: their counts and kinds), the script ids of the objects (1) to the objects, and the
 	// indexes of the waypoints (2) to the waypoints, or none. Its result is the data.
 	ud := AsObjectP(intPtr(a1)).UpdateData
-	words := (*[1 << 12]uint32)(ud)
+	words := unsafe.Slice((*uint32)(ud), 1<<12)
 	for i := 0; i <= int(int8(uint8(asMonsterUpdate(ud).AIStackInd))); i++ {
 		actOff := 138 + 6*i // (552 + 24*i) / 4
 		id := words[actOff]

@@ -184,34 +184,34 @@ func nox_xxx_importantCheckRate2_4E5670(a1 C.uchar) C.uint {
 			cnt++
 		}
 	}
-	p := memmap.PtrOff(0x5D4594, 1565124+12*uintptr(a1))
-	if r := nox_xxx_rateGet_40A6C0(); r != C.int((*[3]uint8)(p)[2]) {
-		(*[3]uint8)(p)[2] = uint8(r)
+	p := (*importantRateRec)(memmap.PtrOff(0x5D4594, 1565124+12*uintptr(a1)))
+	if r := nox_xxx_rateGet_40A6C0(); r != C.int(p.Rate) {
+		p.Rate = uint8(r)
 	}
-	if uint32(cnt) <= (*[3]uint32)(p)[1] {
-		if v := int32((*[3]uint32)(p)[2]); v > 0 && int32(cnt) < v {
-			if *(*uint8)(p) == 2 {
-				*(*uint8)(p) = 1
+	if uint32(cnt) <= p.High {
+		if v := int32(p.Low); v > 0 && int32(cnt) < v {
+			if p.Mult == 2 {
+				p.Mult = 1
 				return C.uint(sub_4E4E50(C.int(a1)))
 			}
-			v1 := (*[3]uint8)(p)[1] - 1
-			(*[3]uint8)(p)[1] = v1
+			v1 := p.Level - 1
+			p.Level = v1
 			if v1 < 2 {
-				(*[3]uint8)(p)[1] = 2
+				p.Level = 2
 			}
 		}
 		return C.uint(sub_4E4E50(C.int(a1)))
 	}
-	v1 := (*[3]uint8)(p)[1] + 1
-	(*[3]uint8)(p)[1] = v1
+	v1 := p.Level + 1
+	p.Level = v1
 	if v1 > 5 {
-		if *(*uint8)(p) == 2 {
+		if p.Mult == 2 {
 			nox_xxx_playerKickDueToRate_4E5360(C.int(a1))
 		}
-		(*[3]uint8)(p)[1] = 5
-		*(*uint8)(p) = 2
+		p.Level = 5
+		p.Mult = 2
 	}
-	(*[3]uint8)(p)[2] = uint8(nox_xxx_rateGet_40A6C0())
+	p.Rate = uint8(nox_xxx_rateGet_40A6C0())
 	return C.uint(sub_4E4E50(C.int(a1)))
 }
 

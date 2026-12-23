@@ -105,17 +105,17 @@ func nox_xxx_spellEnergyBoltTick_52E850(raw C.float) C.int {
 	obj := (*nox_object_t)(dst)
 	if dst != nil && (uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 || !boltFacing(src, dst) || nox_xxx_calcDistance_4E6C00(obj, unit) > C.double(r) || nox_xxx_unitCanInteractWith_5370E0(unit, obj, 0) == 0) {
 		dst = nil
-		(*[13]uint32)(p)[12] = 0
+		asDurSpell(p).Target48 = nil
 	}
 	if dst == nil && uint8(AsObjectP(src).ObjClass)&4 != 0 {
-		if selected := (*nox_object_t)((*[73]unsafe.Pointer)(AsObjectP(src).UpdateData)[72]); selected != nil && nox_xxx_unitIsEnemyTo_5330C0(unit, selected) != 0 && nox_xxx_calcDistance_4E6C00(unit, selected) <= C.double(r) {
+		if selected := asObjectC(asPlayerUpdate(AsObjectP(src).UpdateData).CursorObj); selected != nil && nox_xxx_unitIsEnemyTo_5330C0(unit, selected) != 0 && nox_xxx_calcDistance_4E6C00(unit, selected) <= C.double(r) {
 			dst = unsafe.Pointer(selected)
 		}
 	}
 	if dst == nil {
 		dst = findBoltTarget(unsafe.Pointer(&AsObjectP(src).PosVec), r, caster, false)
 	}
-	(*[13]uint32)(p)[12] = uint32(uintptr(dst))
+	asDurSpell(p).Target48 = AsObjectP(dst)
 	prev := unsafe.Pointer(uintptr(asDurSpell(p).Field36))
 	if dst == nil {
 		if prev != nil {
@@ -124,9 +124,9 @@ func nox_xxx_spellEnergyBoltTick_52E850(raw C.float) C.int {
 		}
 		return 0
 	}
-	total := float32(bal.FloatInd("EnergyBoltDamage", int(asDurSpell(p).Level)-1) + float64((*[19]float32)(p)[18]))
+	total := float32(bal.FloatInd("EnergyBoltDamage", int(asDurSpell(p).Level)-1) + float64(math.Float32frombits(uint32(asDurSpell(p).Field72))))
 	amount := nox_float2int(C.float(total))
-	(*[19]float32)(p)[18] = total - float32(amount)
+	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	if prev != dst {
 		if prev != nil {
 			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(prev))

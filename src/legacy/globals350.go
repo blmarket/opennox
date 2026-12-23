@@ -463,7 +463,7 @@ func nox_xxx_XFerInvLight_4F5AA0(a1 *C.int) C.int {
 	obj := AsObjectP(p1)
 	v5 := obj.Field34
 	var light client.Drawable
-	raw := (*[140]byte)(unsafe.Pointer(&light.LightFlags))
+	raw := unsafe.Slice((*byte)(unsafe.Pointer(&light.LightFlags)), len(server.ObjectEditData{}.Light))
 	v3 := int16(60)
 	g349RW(unsafe.Pointer(&v3), 2)
 	if v3 > 60 {
@@ -492,16 +492,16 @@ func nox_xxx_XFerInvLight_4F5AA0(a1 *C.int) C.int {
 			}
 		}
 		if v2 != nil {
-			*raw = *(*[140]byte)(unsafe.Pointer(&asDrawable(v2).LightFlags))
+			copy(raw, unsafe.Slice((*byte)(unsafe.Pointer(&asDrawable(v2).LightFlags)), len(raw)))
 		}
 	}
 	readColorLight(&light, v3, func(p unsafe.Pointer, n uint32) { g349RW(p, uintptr(n)) })
 	if nox_crypt_IsReadOnly() == 1 {
 		if v3 < 2 && (light.LightIntensity > 63 || float64(int32(light.LightIntensityU16))*memmap.Float64(0x581450, 9752) > memmap.Float64(0x581450, 9744)) {
-			sub_484CE0(C.int(uintptr(unsafe.Pointer(raw))), 63.0)
+			sub_484CE0(C.int(uintptr(unsafe.Pointer(&light.LightFlags))), 63.0)
 		}
 		if bool(C.nox_common_gameFlags_check_40A5C0(6291456)) {
-			obj.Field189.Light = *raw
+			copy(obj.Field189.Light[:], raw)
 		}
 	}
 	return g350XferInvFinish(v3, p1, v5)

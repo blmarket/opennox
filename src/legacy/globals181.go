@@ -58,12 +58,20 @@ func sub_579E70() *C.nox_waypoint_t {
 	return p
 }
 
+type itemTableEntry181 struct {
+	ID    uint32 // 0, 0
+	Value uint32 // 1, 4
+	_     uint32 // 2, 8
+}
+
+var _ = [1]struct{}{}[12-unsafe.Sizeof(itemTableEntry181{})]
+
 // itemTableHas is whether the table (of ids and values, of 12 bytes, up to an id of 0) at off of
 // 0x587000 has the id a2 of a value not 0.
 func itemTableHas(off uintptr, a2 func() uint32) C.int {
-	tbl := (*[1 << 16][3]uint32)(memmap.PtrOff(0x587000, off))
-	for i := 0; tbl[i][0] != 0; i++ {
-		if tbl[i][0] == a2() && tbl[i][1] != 0 {
+	tbl := unsafe.Slice((*itemTableEntry181)(memmap.PtrOff(0x587000, off)), 1<<16)
+	for i := 0; tbl[i].ID != 0; i++ {
+		if tbl[i].ID == a2() && tbl[i].Value != 0 {
 			return 1
 		}
 	}

@@ -67,19 +67,19 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		return 1
 	}
 	v4 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16))
-	if (*[9]uint8)(unsafe.Pointer(v4))[8]&2 != 0 &&
+	if uint8(AsObjectP(unsafe.Pointer(v4)).ObjClass)&2 != 0 &&
 		C.sub_4FEA70(C.int(v4), (*C.float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos))) != 0 {
 		return 1
 	}
 	for v5 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); v5 != 0; {
-		v6 := uintptr((*[30]uint32)(unsafe.Pointer(v5))[29])
+		v6 := uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v5)).Next))
 		C.sub_4FE980(unsafe.Pointer(v5))
 		v5 = v6
 	}
 
 	v7 := asDurSpell(pSrc).Level
-	(*[28]uint32)(pSrc)[26] = uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub108)))
-	(*[28]uint32)(pSrc)[27] = 0
+	asDurSpell(pSrc).Sub104 = asDurSpell(pSrc).Sub108
+	asDurSpell(pSrc).Sub108 = nil
 	C.nox_xxx_lightningTarget_5d4594_2487908 = 0
 	C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = 0
 	owner := uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))
@@ -96,7 +96,7 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 	needSearch := true
 	if uint8(AsObjectP(unsafe.Pointer(v10)).ObjClass)&4 != 0 {
 		v11 := uintptr(uint32(uintptr(AsObjectP(unsafe.Pointer(v10)).UpdateData)))
-		v12 := (*[73]uint32)(unsafe.Pointer(v11))[72]
+		v12 := uint32(uintptr(unsafe.Pointer(asPlayerUpdate(unsafe.Pointer(v11)).CursorObj)))
 		if v12 != 0 {
 			if C.nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(unsafe.Pointer(v10)), (*C.nox_object_t)(unsafe.Pointer(uintptr(v12)))) != 0 &&
 				float32(C.nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(unsafe.Pointer(asDurSpell(pSrc).Caster16)), (*C.nox_object_t)(unsafe.Pointer(uintptr(v12))))) <= lightningRange {
@@ -115,17 +115,17 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos)), C.float(lightningRange), C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))))
 		target = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
 		if target == 0 {
-			for i := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); i != 0; i = uintptr((*[30]uint32)(unsafe.Pointer(i))[29]) {
-				if t48 := (*[13]uint32)(unsafe.Pointer(i))[12]; t48 != 0 {
+			for i := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); i != 0; i = uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(i)).Next)) {
+				if t48 := uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(i)).Target48))); t48 != 0 {
 					C.nox_xxx_netStopRaySpell_4FEF90(unsafe.Pointer(i), (*C.nox_object_t)(unsafe.Pointer(uintptr(t48))))
 				}
 			}
 			for v33 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); v33 != 0; {
-				v34 := uintptr((*[30]uint32)(unsafe.Pointer(v33))[29])
+				v34 := uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v33)).Next))
 				C.sub_4FE980(unsafe.Pointer(v33))
 				v33 = v34
 			}
-			(*[28]uint32)(pSrc)[26] = 0
+			asDurSpell(pSrc).Sub104 = nil
 			return 0
 		}
 	}
@@ -225,9 +225,9 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		return 0
 	}
 
-	damage := float32(s.Balance.Float("LightningDamage")) + (*[20]float32)(pSrc)[19]
+	damage := float32(s.Balance.Float("LightningDamage")) + math.Float32frombits(uint32(asDurSpell(pSrc).Field76))
 	v20 := int32(damage)
-	(*[20]float32)(pSrc)[19] = float32(float64(damage) - float64(v20))
+	asDurSpell(pSrc).Field76 = uintptr(math.Float32bits(float32(float64(damage) - float64(v20))))
 
 	v21 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub108))
 	j := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104))

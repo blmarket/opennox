@@ -13,8 +13,8 @@ import (
 
 //export nox_xxx_mapGenMakeSpellbook_5220E0
 func nox_xxx_mapGenMakeSpellbook_5220E0(theme C.int, name *C.char) *C.uint32_t {
-	p := intPtr(theme)
-	count := C.int((*[275]uint32)(p)[274])
+	ts := (*themeSettings)(intPtr(theme))
+	count := C.int(ts.SpellCount)
 	if count == 0 {
 		return nil
 	}
@@ -26,11 +26,7 @@ func nox_xxx_mapGenMakeSpellbook_5220E0(theme C.int, name *C.char) *C.uint32_t {
 	var spell C.char
 	if GoString(name) == "*" {
 		i := nox_xxx_mapGenRandFunc_526AC0(0, count-1)
-		type spellbookTheme357 struct {
-			_      [548]byte
-			Spells [137]uint32
-		}
-		spell = C.char(byte((*spellbookTheme357)(p).Spells[i]))
+		spell = C.char(byte(ts.Spells[i]))
 	} else {
 		spell = C.char(nox_xxx_mapGenSpellIdByName_51E1D0(name))
 		if spell == 0 {
@@ -81,7 +77,7 @@ func sub_523E30(kind, width, length C.int) *C.nox_mapgen_room_t {
 
 //export nox_xxx_mapGenMakeHall_523EC0
 func nox_xxx_mapGenMakeHall_523EC0(theme, kind, width C.int) *C.nox_mapgen_room_t {
-	p := intPtr(theme)
-	length := nox_xxx_mapGenRandFunc2_526B00(C.int((*[3]uint32)(p)[1]), C.int((*[3]uint32)(p)[2]))
+	ts := (*themeSettings)(intPtr(theme))
+	length := nox_xxx_mapGenRandFunc2_526B00(C.int(ts.MidHallLength), C.int(ts.HallLengthVariance))
 	return sub_523E30(kind, width, length)
 }

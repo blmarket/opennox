@@ -93,13 +93,14 @@ func nox_xxx_teamAssignFlags_418640() C.int {
 	// Sets the flags (of the class 0x10000000) of the teams (of their ids at 52), and their kinds.
 	for p := nox_server_getFirstObject_4DA790(); p != nil; p = nox_server_getNextObject_4DA7A0(p) {
 		o := unsafe.Pointer(p)
-		if (*[3]uint32)(o)[2]&0x10000000 == 0 {
+		obj := AsObjectP(o)
+		if obj.ObjClass&0x10000000 == 0 {
 			continue
 		}
 		kind := uint8(sub_4ECBD0(C.int(uintptr(o))))
-		if t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int((*[53]uint8)(o)[52]))); t != nil {
-			(*[57]uint8)(t)[56] = kind
-			(*[19]uint32)(t)[18] = uint32(uintptr(o))
+		if t := asTeamP(unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(obj.TeamVal.ID)))); t != nil {
+			t.ColorInd = server.TeamColor(kind)
+			t.Field_72 = o
 		}
 	}
 	return 0
@@ -118,20 +119,23 @@ func nox_xxx_guiSpell_45DA10(a1 C.int) C.int {
 	return 1
 }
 
+type updateData67 struct {
+	_      [12]byte
+	TypeID uint32
+	Name   [1]byte
+}
+
 //export sub_4F0450
 func sub_4F0450(a1 C.int) C.int {
 	// Sets the angles of the object a1 (of its direction at 692), and the kind of its name (at 16
 	// of its data).
 	p := intPtr(a1)
-	ud := AsObjectP(p).UpdateData
+	ud := (*updateData67)(AsObjectP(p).UpdateData)
 	ang := uint16(nox_xxx_xferDirectionToAngle_509E00((*C.uint32_t)(AsObjectP(p).InitData)))
 	AsObjectP(p).Direction2 = server.Dir16(ang)
 	AsObjectP(p).Direction1 = server.Dir16(ang)
-	res := C.int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&(*struct {
-		_    [16]byte
-		Name [1]byte
-	})(ud).Name[0]))))
-	(*[4]uint32)(ud)[3] = uint32(res)
+	res := C.int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&ud.Name[0]))))
+	ud.TypeID = uint32(res)
 	return res
 }
 

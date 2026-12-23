@@ -117,7 +117,11 @@ func getFlagValueFromFlagIndex(a1 C.int) C.int {
 //export sub_413F60
 func sub_413F60(a1, a2 unsafe.Pointer) C.int {
 	// Compares for qsort, by the field at 80.
-	return C.int((*[21]uint32)(a1)[20] - (*[21]uint32)(a2)[20])
+	type sortKey80Game3 struct {
+		_   [80]byte
+		Key uint32
+	}
+	return C.int((*sortKey80Game3)(a1).Key - (*sortKey80Game3)(a2).Key)
 }
 
 //export nox_thing_drain_mana_draw

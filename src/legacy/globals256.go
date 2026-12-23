@@ -52,13 +52,13 @@ func sub_4624D0(a1 C.int) C.int {
 	if v3 == nil {
 		return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 	}
-	cell := *(*unsafe.Pointer)(v3)
-	(*[35]uint32)(cell)[33] = 0
+	cell := *(**C.nox_inventory_cell_t)(v3)
+	cell.field_132 = 0
 	if C.dword_5d4594_1062492 != C.uint32_t(v2) {
 		if nox_xxx_ammoCheck_415880(int(AsDrawableP(p).TypeIDVal))&0xC != 0 && C.dword_5d4594_1062480 != 0 {
-			alt := intPtr(C.int(C.dword_5d4594_1062480))
-			if nox_xxx_ammoCheck_415880(int((*[28]uint32)(*(*unsafe.Pointer)(alt))[27])) == 2 {
-				(*[35]uint32)(alt)[34] = 0
+			alt := (*C.nox_inventory_cell_t)(intPtr(C.int(C.dword_5d4594_1062480)))
+			if nox_xxx_ammoCheck_415880(int(AsDrawableP(unsafe.Pointer(alt.field_0)).TypeIDVal)) == 2 {
+				alt.field_136 = 0
 				nox_xxx_clientSetAltWeapon_461550(0)
 			}
 		}
@@ -66,14 +66,14 @@ func sub_4624D0(a1 C.int) C.int {
 	}
 	C.dword_5d4594_1062492 = 0
 	if C.dword_5d4594_1062480 != 0 {
-		alt := intPtr(C.int(C.dword_5d4594_1062480))
+		alt := (*C.nox_inventory_cell_t)(intPtr(C.int(C.dword_5d4594_1062480)))
 		C.dword_5d4594_1062496 = C.uint32_t(AsDrawableP(p).NetCode32)
-		w := *(*unsafe.Pointer)(alt)
-		(*[33]uint32)(w)[32] = (*[2]uint32)(alt)[1]
+		w := unsafe.Pointer(alt.field_0)
+		AsDrawableP(w).NetCode32 = uint32(alt.field_4)
 		nox_xxx_clientEquip_4623B0(C.int(uintptr(w)))
 	} else {
-		nox_xxx_clientSetAltWeapon_461550(C.int(uintptr(cell)))
-		(*[35]uint32)(cell)[34] = 1
+		nox_xxx_clientSetAltWeapon_461550(C.int(uintptr(unsafe.Pointer(cell))))
+		cell.field_136 = 1
 	}
 	return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 }
@@ -116,21 +116,37 @@ func sub_466C40(a1 C.int) C.int {
 		x, y, w, h C.int
 		id         int
 	}
-	var buf [332]byte
+	// Pointer-free overlay of C.nox_window_data (332 bytes) so synthetic test handles and
+	// scribbled stack buffers never expose non-pointer integers to Go's 32-bit GC.
+	type windowDataRaw256 struct {
+		_        [8]byte
+		Style    uint32
+		_        [4]byte
+		Win      uint32
+		_        [4]byte
+		BgImage  uint32
+		_        [28]byte
+		SelImage uint32
+		ImgPX    int32
+		ImgPY    int32
+		_        [264]byte
+	}
+	var _ = [1]struct{}{}[unsafe.Sizeof(C.nox_window_data{})-unsafe.Sizeof(windowDataRaw256{})]
+	var buf windowDataRaw256
 	for _, b := range []btn{
 		{(*uint32)(&C.dword_5d4594_1062528), 0, uint32(C.dword_5d4594_1049976), 243, 170, 34, 34, 9105},
 		{(*uint32)(&C.dword_5d4594_1062524), uint32(C.dword_5d4594_1049992), uint32(C.dword_5d4594_1049996), 5, 186, 34, 34, 9107},
 		{memmap.PtrUint32(0x5D4594, 1062532), 0, memmap.Uint32(0x5D4594, 1049972), 547, 2, 16, 16, 9111},
 	} {
-		buf = [332]byte{}
-		p := unsafe.Pointer(&buf[0])
-		(*[3]uint32)(p)[2] = 1
-		(*[5]uint32)(p)[4] = uint32(a1)
-		(*[7]uint32)(p)[6] = b.img
-		(*[17]uint32)(p)[14] = b.lit
-		(*[17]uint32)(p)[15] = uint32(-b.x)
-		(*[17]uint32)(p)[16] = uint32(-b.y)
-		w := nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(intPtr(a1)), 1161, b.x, b.y, b.w, b.h, (*C.nox_window_data)(p))
+		buf = windowDataRaw256{
+			Style:    1,
+			Win:      uint32(a1),
+			BgImage:  b.img,
+			SelImage: b.lit,
+			ImgPX:    int32(-b.x),
+			ImgPY:    int32(-b.y),
+		}
+		w := nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(intPtr(a1)), 1161, b.x, b.y, b.w, b.h, (*C.nox_window_data)(unsafe.Pointer(&buf)))
 		*b.dst = uint32(uintptr(unsafe.Pointer(w)))
 		if w == nil {
 			return 0

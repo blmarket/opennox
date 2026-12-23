@@ -209,11 +209,15 @@ func sub_50E140(a1 C.int) {
 	if a1 == 0 {
 		return
 	}
+	type spawnOwnerUD16 struct {
+		_     [86]byte
+		Count uint8
+	}
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	if v2 := unsafe.Pointer(asMonsterUpdate(ud).Field548); v2 != nil {
 		ud2 := AsObjectP(v2).UpdateData
-		(*[87]uint8)(ud2)[86] = (*[87]uint8)(ud2)[86] - 1
-		(*[550]uint32)(ud)[548] = 0
+		(*spawnOwnerUD16)(ud2).Count--
+		asMonsterUpdate(ud).Field548 = nil
 	}
 	if s := unsafe.Pointer(uintptr(asMonsterUpdate(ud).Field549)); s != nil {
 		sub_50E1B0((*C.nox_spawn_t)(s))

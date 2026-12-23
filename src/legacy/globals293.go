@@ -49,28 +49,53 @@ extern unsigned int nox_player_netCode_85319C;
 static void c293_call_draw_fn(void* fn, int vp, int dr) {
 	((void (*)(int, int))fn)(vp, dr);
 }
-
-static uint32_t c293_fn_4CA540() {
-	return (uint32_t)(uintptr_t)&nox_xxx_sprite_4CA540;
-}
 */
 import "C"
 import (
 	"encoding/binary"
+	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
+type deathFeedEntry293 struct {
+	Killer int32
+	Assist int32
+	Victim int32
+	Cause  int32
+	Kind   int32
+	Frame  uint32
+}
+
+type point16_293 struct {
+	X, Y int16
+}
+
+type rayEffectPacket293 struct {
+	Op       byte
+	Kind     byte
+	Param    byte
+	NetCode1 wireUint16
+	NetCode2 wireUint16
+}
+
+type regionPoly293 struct {
+	Count   int8
+	Indices [11]int8
+	Name    uint32
+}
+
 //export sub_495500
 func sub_495500(a1 *C.int) *C.int {
-	p1 := unsafe.Pointer(a1)
+	e := (*deathFeedEntry293)(unsafe.Pointer(a1))
 	csLarge := C.CString("large")
 	v1 := C.nox_xxx_guiFontPtrByName_43F360(csLarge)
 	C.free(unsafe.Pointer(csLarge))
-	v2 := *(*int32)(p1)
+	v2 := e.Killer
 	v3 := 0
 	v28, free28 := alloc.New([32]C.wchar2_t{})
 	defer free28()
@@ -89,8 +114,8 @@ func sub_495500(a1 *C.int) *C.int {
 			c293_swprintf_copy(&v29[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v5).NameFinal[0])))
 		}
 	}
-	if (*[5]int32)(p1)[1] != 0 {
-		v6 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int((*[5]int32)(p1)[1])))
+	if e.Assist != 0 {
+		v6 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(e.Assist)))
 		if v6 != nil {
 			if v3 != 0 {
 				c293_swprintf_plus_s(&v28[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v6).NameFinal[0])))
@@ -99,16 +124,16 @@ func sub_495500(a1 *C.int) *C.int {
 			}
 		}
 	}
-	if (*[5]int32)(p1)[2] != 0 {
-		v7 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int((*[5]int32)(p1)[2])))
+	if e.Victim != 0 {
+		v7 := unsafe.Pointer(C.nox_common_playerInfoGetByID_417040(C.int(e.Victim)))
 		if v7 != nil {
 			c293_swprintf_copy(&v30[0], (*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(v7).NameFinal[0])))
 		}
 	}
 	var v8 unsafe.Pointer
-	if (*[5]int32)(p1)[4] != 1 {
-		if (*[5]int32)(p1)[4] == 2 {
-			switch (*[5]int32)(p1)[3] {
+	if e.Kind != 1 {
+		if e.Kind == 2 {
+			switch e.Cause {
 			case 1, 12:
 				v8 = unsafe.Pointer(C.nox_xxx_spellIcon_424A90(5))
 			case 2:
@@ -130,12 +155,12 @@ func sub_495500(a1 *C.int) *C.int {
 			v8 = u32Ptr(memmap.Uint32(0x5D4594, 1203828))
 		}
 	} else {
-		t9 := C.nox_get_thing(C.int((*[5]int32)(p1)[3]))
+		t9 := C.nox_get_thing(C.int(e.Cause))
 		if t9 == nil {
 			v8 = u32Ptr(memmap.Uint32(0x5D4594, 1203828))
 		} else {
 			if t9.pri_class&0x1001000 != 0 {
-				C.sub_4B9650(C.int((*[5]int32)(p1)[3]))
+				C.sub_4B9650(C.int(e.Cause))
 			}
 			v8 = u32Ptr(uint32(t9.pretty_image))
 		}
@@ -155,16 +180,16 @@ func sub_495500(a1 *C.int) *C.int {
 	v16 := C.int(36 * C.dword_5d4594_1203832)
 	C.nox_client_drawRectFilledAlpha_49CF10(v14/2-5, v16, v13, 36)
 	v17 := v16 + (36-v22)/2
-	if *(*int32)(p1) != 0 {
+	if e.Killer != 0 {
 		C.nox_xxx_drawSetTextColor_434390(C.int(memmap.Int32(0x5D4594, 2597996)))
-		if uint32(*(*int32)(p1)) == uint32(C.nox_player_netCode_85319C) {
+		if uint32(e.Killer) == uint32(C.nox_player_netCode_85319C) {
 			C.nox_xxx_drawSetTextColor_434390(C.int(C.dword_8531A0_2572))
 		}
 		v15 = C.nox_xxx_drawString_43F6E0(v1, &v29[0], v14/2, v17)
 	}
-	if (*[5]int32)(p1)[1] != 0 {
+	if e.Assist != 0 {
 		C.nox_xxx_drawSetTextColor_434390(C.int(memmap.Int32(0x5D4594, 2597996)))
-		if uint32((*[5]int32)(p1)[1]) == uint32(C.nox_player_netCode_85319C) {
+		if uint32(e.Assist) == uint32(C.nox_player_netCode_85319C) {
 			C.nox_xxx_drawSetTextColor_434390(C.int(C.dword_8531A0_2572))
 		}
 		v15 = C.nox_xxx_drawString_43F6E0(v1, &v28[0], v15, v17)
@@ -175,9 +200,9 @@ func sub_495500(a1 *C.int) *C.int {
 	}
 	result := a1
 	v20 := v18 + v23 + 5
-	if (*[5]int32)(p1)[2] != 0 {
+	if e.Victim != 0 {
 		C.nox_xxx_drawSetTextColor_434390(C.int(memmap.Int32(0x5D4594, 2597996)))
-		if uint32((*[5]int32)(p1)[2]) == uint32(C.nox_player_netCode_85319C) {
+		if uint32(e.Victim) == uint32(C.nox_player_netCode_85319C) {
 			C.nox_xxx_drawSetTextColor_434390(C.int(C.dword_8531A0_2572))
 		}
 		result = (*C.int)(intPtr(C.nox_xxx_drawString_43F6E0(v1, &v30[0], v20, v17)))
@@ -189,18 +214,18 @@ func sub_495500(a1 *C.int) *C.int {
 func sub_495BB0(dr *C.nox_drawable, vp *C.nox_draw_viewport_t) *C.uint32_t {
 	p1 := unsafe.Pointer(dr)
 	p2 := unsafe.Pointer(vp)
-	result := unsafe.Pointer(AsDrawableP(p1).Field_114)
+	result := AsDrawableP(p1).Field_114
 	for result != nil {
-		v3 := (*[17]unsafe.Pointer)(result)[16]
-		kind := *(*uint32)(result)
+		v3 := (*client.DrawableFX)(u32Ptr(result.Field64))
+		kind := result.Field0
 		if kind == 1 {
-			sub_495BF0(C.int(uintptr(p1)), C.int(uintptr(result)), C.int(uintptr(p2)))
+			sub_495BF0(C.int(uintptr(p1)), C.int(uintptr(unsafe.Pointer(result))), C.int(uintptr(p2)))
 		} else if kind == 2 {
-			sub_495D00((*C.uint32_t)(p1), C.int(uintptr(result)), (*C.uint32_t)(p2))
+			sub_495D00((*C.uint32_t)(p1), C.int(uintptr(unsafe.Pointer(result))), (*C.uint32_t)(p2))
 		}
 		result = v3
 	}
-	return (*C.uint32_t)(result)
+	return (*C.uint32_t)(unsafe.Pointer(result))
 }
 
 // Five historical positions and a sixth slot used by the adjacent-point check.
@@ -335,23 +360,24 @@ func nox_xxx_fxDrawTurnUndead_499880(a1 *C.short) *C.uint32_t {
 		*memmap.PtrUint32(0x5D4594, 1217508) = uint32(C.nox_xxx_getTTByNameSpriteMB_44CFC0(cs))
 		C.free(unsafe.Pointer(cs))
 	}
-	p1 := unsafe.Pointer(a1)
-	x := int32(*(*int16)(p1))
-	y := int32((*[2]int16)(p1)[1])
+	pt := (*point16_293)(unsafe.Pointer(a1))
+	x := int32(pt.X)
+	y := int32(pt.Y)
 	var result unsafe.Pointer
-	fn4CA540 := uint32(C.c293_fn_4CA540())
+	fn4CA540 := unsafe.Pointer(C.nox_xxx_sprite_4CA540)
 	for i := 0; i < 256; i += 6 {
 		result = unsafe.Pointer(C.nox_xxx_spriteLoadAdd_45A360_drawable(C.int(memmap.Int32(0x5D4594, 1217508)), C.int(x), C.int(y)))
 		if result != nil {
+			dr := AsDrawableP(result)
 			v4 := uintptr(8 * int16(i))
-			(*[255]uint16)(result)[254] = uint16(i)
-			(*[119]float32)(result)[117] = float32(float64(memmap.Float32(0x587000, 194136+v4)) * 4.0)
-			(*[119]float32)(result)[118] = float32(float64(memmap.Float32(0x587000, 194140+v4)) * 4.0)
-			AsDrawableP(result).Field_119 = 0
-			AsDrawableP(result).AnimStart = uint32(C.gameFrame())
-			AsDrawableP(result).Field_81 = uint32(x)
-			AsDrawableP(result).Field_82 = uint32(y)
-			(*[116]uint32)(result)[115] = fn4CA540
+			dr.Field_127 = (dr.Field_127 & 0xFFFF0000) | uint32(uint16(i))
+			dr.Field_117 = math.Float32bits(float32(float64(memmap.Float32(0x587000, 194136+v4)) * 4.0))
+			dr.Field_118 = math.Float32bits(float32(float64(memmap.Float32(0x587000, 194140+v4)) * 4.0))
+			dr.Field_119 = 0
+			dr.AnimStart = uint32(C.gameFrame())
+			dr.Field_81 = uint32(x)
+			dr.Field_82 = uint32(y)
+			dr.Field_115 = fn4CA540
 			C.nox_xxx_spriteToList_49BC80_drawable((*C.nox_drawable)(result))
 			C.nox_xxx_spriteToSightDestroyList_49BAB0_drawable((*C.nox_drawable)(result))
 		}
@@ -412,11 +438,12 @@ func sub_499F60(a1, a2, a3 C.int, a4 C.short, a5, a6, a7, a8, a9 C.char, a10 C.i
 	}
 	v13 := unsafe.Pointer(C.nox_xxx_spriteLoadAdd_45A360_drawable(a1, a2, a3))
 	if v13 != nil {
-		AsDrawableP(v13).ZVal = uint16(a4)
-		r := C.int((*[153]uint8)(v13)[152]) | (C.int(uint16(a4)>>8) << 8)
-		g := C.int((*[161]uint8)(v13)[156])
-		b := C.int((*[161]uint8)(v13)[160])
-		AsDrawableP(v13).UnionEffect().Field_108 = uint32(C.nox_color_rgb_4344A0(r, g, b))
+		dr := AsDrawableP(v13)
+		dr.ZVal = uint16(a4)
+		r := C.int(uint8(dr.LightColor.R)) | (C.int(uint16(a4)>>8) << 8)
+		g := C.int(uint8(dr.LightColor.G))
+		b := C.int(uint8(dr.LightColor.B))
+		dr.UnionEffect().Field_108 = uint32(C.nox_color_rgb_4344A0(r, g, b))
 		var v14 C.uint32_t
 		u1 := uint32(a1)
 		switch {
@@ -635,8 +662,9 @@ func nox_xxx_clientAddRayEffect_49C160(a1 C.int) *C.uint32_t {
 				C.free(unsafe.Pointer(cs))
 			}
 		}
-		nc1 := binary.LittleEndian.Uint16((*[5]byte)(p1)[3:])
-		nc2 := binary.LittleEndian.Uint16((*[7]byte)(p1)[5:])
+		pkt := (*rayEffectPacket293)(p1)
+		nc1 := pkt.NetCode1.value()
+		nc2 := pkt.NetCode2.value()
 		v3 := C.nox_xxx_netClearHighBit_578B30(C.short(nc1))
 		v5 := C.nox_xxx_netClearHighBit_578B30(C.short(nc2))
 		var v7, r2 unsafe.Pointer
@@ -659,7 +687,7 @@ func nox_xxx_clientAddRayEffect_49C160(a1 C.int) *C.uint32_t {
 			midY := v9 + v10/2
 			result = u32Ptr(uint32(midY))
 			var v12 uint32
-			switch (*[3]uint8)(p1)[1] {
+			switch pkt.Kind {
 			case 1:
 				v12 = memmap.Uint32(0x5D4594, 1304368)
 			case 2:
@@ -686,7 +714,7 @@ func nox_xxx_clientAddRayEffect_49C160(a1 C.int) *C.uint32_t {
 			drawableEffectBytes(result)[0] = 1
 			binary.LittleEndian.PutUint32(drawableEffectBytes(result)[5:], uint32(nc1))
 			binary.LittleEndian.PutUint32(drawableEffectBytes(result)[9:], uint32(nc2))
-			binary.LittleEndian.PutUint32(drawableEffectBytes(result)[1:], uint32((*[3]uint8)(p1)[2]))
+			binary.LittleEndian.PutUint32(drawableEffectBytes(result)[1:], uint32(pkt.Param))
 			for v13 := uintptr(0); 1303924+4*v13 < 1304308; v13++ {
 				if memmap.Uint32(0x5D4594, 1303924+4*v13) == 0 {
 					*memmap.PtrUint32(0x5D4594, 1303924+4*v13) = uint32(uintptr(result))
@@ -772,13 +800,13 @@ func sub_49FDB0(a1 C.int) {
 		defer free8()
 
 		for off := uintptr(165744); off < 166016; off += 16 {
-			v1 := memmap.PtrOff(0x587000, off)
-			cnt := int(*(*int8)(v1))
+			poly := (*regionPoly293)(memmap.PtrOff(0x587000, off))
+			cnt := int(poly.Count)
 			for j := 0; j < cnt; j++ {
-				v3 := uintptr(8 * int(unsafe.Slice((*int8)(v1), cnt+1)[j+1]))
+				v3 := uintptr(8 * int(poly.Indices[j]))
 				C.sub_420DA0(C.float(memmap.Float32(0x587000, 165104+v3)), C.float(memmap.Float32(0x587000, 165108+v3)))
 			}
-			C.strcpy((*C.char)(unsafe.Pointer(&entry.Name[0])), (*C.char)((*[4]unsafe.Pointer)(v1)[3]))
+			C.strcpy((*C.char)(unsafe.Pointer(&entry.Name[0])), (*C.char)(u32Ptr(poly.Name)))
 			C.sub_4211D0(C.int(uintptr(unsafe.Pointer(entry))))
 			C.sub_4214D0()
 		}

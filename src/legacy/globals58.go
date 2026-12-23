@@ -11,14 +11,25 @@ import "unsafe"
 // game balls), players that can talk, and resets of the quests of players, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
+type allyEntry58 struct {
+	ID     uint32
+	Field4 uint8
+	_      byte
+	X      uint16
+	Y      uint16
+	_      [2]byte
+	Active uint32
+}
+
 //export sub_495120
 func sub_495120(a1 C.int, a2, a3 C.short) C.int {
 	p := unsafe.Pointer(sub_495020(a1))
 	if p == nil {
 		return 0
 	}
-	(*[5]uint16)(p)[3] = uint16(a2)
-	(*[5]uint16)(p)[4] = uint16(a3)
+	e := (*allyEntry58)(p)
+	e.X = uint16(a2)
+	e.Y = uint16(a3)
 	return 1
 }
 
@@ -28,9 +39,10 @@ func sub_495180(a1 C.int, a2, a3 *C.uint16_t, a4 *C.uint8_t) C.int {
 	if p == nil {
 		return 0
 	}
-	*a2 = C.uint16_t((*[5]uint16)(p)[3])
-	*a3 = C.uint16_t((*[5]uint16)(p)[4])
-	*a4 = C.uint8_t((*[5]uint8)(p)[4])
+	e := (*allyEntry58)(p)
+	*a2 = C.uint16_t(e.X)
+	*a3 = C.uint16_t(e.Y)
+	*a4 = C.uint8_t(e.Field4)
 	return 1
 }
 

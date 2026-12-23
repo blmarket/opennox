@@ -93,12 +93,12 @@ func sub_5798A0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((*[122]uint32)(intPtr(a1))[121])
+	return C.int(*(*uint32)(unsafe.Pointer(&asWaypoint(intPtr(a1)).WpNext)))
 }
 
 //export sub_579EE0
 func sub_579EE0(a1 *C.nox_waypoint_t, a2 C.uchar) C.int {
-	return C.int(bool2int(uint8(a2)&(*[478]uint8)(unsafe.Pointer(a1))[477] != 0))
+	return C.int(bool2int(uint8(a2)&asWaypoint(unsafe.Pointer(a1)).Flags2 != 0))
 }
 
 //export sub_57B920
@@ -107,15 +107,16 @@ func sub_57B920(a1 unsafe.Pointer) C.int {
 	return 0
 }
 
+type aliasEntGame52 struct {
+	A, B uint16
+	Time uint32
+}
+
 //export nox_xxx_cliGenerateAlias_57B9A0
 func nox_xxx_cliGenerateAlias_57B9A0(a1, a2, a3 C.int, a4 C.uint) C.char {
 	// The alias of (a2, a3) in the table of 255 (a2, a3, time) at a1, or of the first entry older
 	// than a4, from the low byte of a2 on; -1 for none.
-	type aliasEnt struct {
-		A, B uint16
-		Time uint32
-	}
-	tbl := (*[255]aliasEnt)(intPtr(a1))
+	tbl := unsafe.Slice((*aliasEntGame52)(intPtr(a1)), 255)
 	start := int(uint8(a2))
 	if start == 255 || start == 0 {
 		start = 1
@@ -136,10 +137,10 @@ func nox_xxx_cliGenerateAlias_57B9A0(a1, a2, a3 C.int, a4 C.uint) C.char {
 
 //export sub_57BA10
 func sub_57BA10(a1 C.int, a2, a3 C.short, a4 C.int) C.int {
-	p := intPtr(a1)
-	*(*uint16)(p) = uint16(a2)
-	(*[2]uint16)(p)[1] = uint16(a3)
-	(*[2]uint32)(p)[1] = uint32(a4)
+	e := (*aliasEntGame52)(intPtr(a1))
+	e.A = uint16(a2)
+	e.B = uint16(a3)
+	e.Time = uint32(a4)
 	return a1
 }
 
@@ -148,5 +149,9 @@ func nox_server_getNextMapGroup_57C090(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int((*[23]uint32)(intPtr(a1))[22])
+	type mapGroupNextGame52 struct {
+		_    [88]byte
+		Next uint32
+	}
+	return C.int((*mapGroupNextGame52)(intPtr(a1)).Next)
 }

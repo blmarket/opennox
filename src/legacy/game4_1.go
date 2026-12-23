@@ -11,9 +11,12 @@ import "unsafe"
 
 //export sub_509FF0
 func sub_509FF0(a1 C.int) C.int {
-	p := intPtr(a1)
-	if (*[17]uint8)(*(*unsafe.Pointer)(p))[16]&0x20 != 0 {
-		*(*uint32)(p) = 0
+	type objSlotGame41 struct {
+		Obj uint32
+	}
+	slot := (*objSlotGame41)(intPtr(a1))
+	if AsObjectP(u32Ptr(slot.Obj)).ObjFlags&0x20 != 0 {
+		slot.Obj = 0
 	}
 	return a1
 }
@@ -59,7 +62,7 @@ func sub_515C80(a1 C.int, a2 *C.uint8_t) C.int {
 		return a1
 	}
 	ud := AsObjectP(p).UpdateData
-	(*[1333]uint8)(ud)[1332] = uint8(*a2)
+	*(*uint8)(unsafe.Pointer(&asMonsterUpdate(ud).Field333)) = uint8(*a2)
 	return C.int(uintptr(ud))
 }
 
@@ -67,19 +70,19 @@ func sub_515C80(a1 C.int, a2 *C.uint8_t) C.int {
 func sub_51D300(a1, a2 C.int, a3 C.char) C.int {
 	// Adds (a2, a3) to the list of up to 31 at 92, unless it is there. The byte of an entry is
 	// compared with a3 as in C: unsigned with signed.
-	p := intPtr(a1)
-	n := int((*[477]uint8)(p)[476])
+	wp := asWaypoint(intPtr(a1))
+	n := int(wp.PointsCnt)
 	if n >= 31 || a1 == a2 {
 		return 0
 	}
 	for i := 0; i < n; i++ {
-		if uint32(uintptr(unsafe.Pointer(asWaypoint(p).Points[i].Waypoint))) == uint32(a2) && C.int(asWaypoint(p).Points[i].Ind) == C.int(a3) {
+		if uint32(uintptr(unsafe.Pointer(wp.Points[i].Waypoint))) == uint32(a2) && C.int(wp.Points[i].Ind) == C.int(a3) {
 			return 0
 		}
 	}
-	asWaypoint(p).Points[n].Waypoint = asWaypoint(intPtr(a2))
-	c := (*[477]uint8)(p)[476]
-	(*[477]uint8)(p)[476] = c + 1
-	asWaypoint(p).Points[int(c)].Ind = uint8(a3)
+	wp.Points[n].Waypoint = asWaypoint(intPtr(a2))
+	c := wp.PointsCnt
+	wp.PointsCnt = c + 1
+	wp.Points[int(c)].Ind = uint8(a3)
 	return 1
 }

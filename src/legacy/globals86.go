@@ -23,11 +23,8 @@ func takeRandom(pi unsafe.Pointer, values []uint32, typ uint16, ok func(i int) b
 		}
 		if j == k {
 			values[i] = 0
-			var buf [4]byte
-			p := unsafe.Pointer(&buf[0])
-			*(*uint16)(p) = typ
-			(*[2]uint16)(p)[1] = uint16(i)
-			nox_xxx_netSendPacket0_4E5420(C.int(AsPlayerP(pi).PlayerInd), p, 4, 0, 1)
+			buf := [2]uint16{typ, uint16(i)}
+			nox_xxx_netSendPacket0_4E5420(C.int(AsPlayerP(pi).PlayerInd), unsafe.Pointer(&buf[0]), 4, 0, 1)
 			return
 		}
 		j++

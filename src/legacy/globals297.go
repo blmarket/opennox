@@ -499,25 +499,25 @@ func sub_438480() C.int {
 	} {
 		C.sub_46B120((*C.nox_window)(u32Ptr(uint32(w))), gl)
 	}
-	w815004 := (*[9]unsafe.Pointer)(unsafe.Pointer(C.dword_5d4594_815004))[8]
-	*(*uint32)((*[10]unsafe.Pointer)(w815004)[7]) = 10035
-	*(*uint32)((*[10]unsafe.Pointer)(w815004)[8]) = 10036
-	*(*uint32)((*[10]unsafe.Pointer)(w815004)[9]) = 10032
+	w815004 := (*C.nox_scrollListBox_data)(C.dword_5d4594_815004.widget_data)
+	(*C.nox_window)(w815004.field_7).id = 10035
+	(*C.nox_window)(w815004.field_8).id = 10036
+	(*C.nox_window)(w815004.field_9).id = 10032
 
-	glData := (*[9]unsafe.Pointer)(u32Ptr(uint32(C.nox_wol_wnd_gameList_815012)))[8]
+	glData := (*C.nox_scrollListBox_data)(gl.widget_data)
 	wins := []C.uint32_t{
 		C.dword_5d4594_815016, C.dword_5d4594_815020, C.dword_5d4594_815024,
 		C.dword_5d4594_815028, C.dword_5d4594_815032,
 	}
 	for _, w := range wins {
-		C.c297_call94(w, 16408, C.int((*[10]uint32)(glData)[7]), 0)
+		C.c297_call94(w, 16408, C.int(uintptr(glData.field_7)), 0)
 	}
 	for _, w := range wins {
-		C.c297_call94(w, 16409, C.int((*[10]uint32)(glData)[8]), 0)
+		C.c297_call94(w, 16409, C.int(uintptr(glData.field_8)), 0)
 	}
 	var ret C.int
 	for _, w := range wins {
-		ret = C.c297_call94(w, 16410, C.int((*[10]uint32)(glData)[9]), 0)
+		ret = C.c297_call94(w, 16410, C.int(uintptr(glData.field_9)), 0)
 	}
 	return ret
 }
@@ -525,12 +525,11 @@ func sub_438480() C.int {
 //export sub_438EF0
 func sub_438EF0(a1 *C.uint32_t, a2 C.int, a3 C.uint, a4 C.int) C.int {
 	if a2 == 19 || a2 == 20 {
-		v := (*[9]unsafe.Pointer)(unsafe.Pointer(a1))[8]
-		off := 28
+		v := (*C.nox_scrollListBox_data)((*C.nox_window)(unsafe.Pointer(a1)).widget_data)
+		arg := C.int(uintptr(v.field_7))
 		if a2 == 20 {
-			off = 32
+			arg = C.int(uintptr(v.field_8))
 		}
-		arg := C.int((*[9]uint32)(v)[off/4])
 		for _, w := range []C.uint32_t{
 			C.nox_wol_wnd_gameList_815012, C.dword_5d4594_815016, C.dword_5d4594_815020,
 			C.dword_5d4594_815024, C.dword_5d4594_815028, C.dword_5d4594_815032,
@@ -583,9 +582,9 @@ func sub_439050(a1 C.int, a2 C.uint, a3 *C.int, a4 C.uint) C.int {
 				}
 			}
 		case 0x4009:
-			v4 := (*[9]uint32)(intPtr(a1))[8]
+			v4 := (*C.nox_window)(intPtr(a1)).widget_data
 			C.nox_xxx_wndListboxProcPre_4A30D0((*C.nox_window)(intPtr(a1)), 0x4009, C.uint32_t(uintptr(unsafe.Pointer(a3))), C.int(a4))
-			v5 := C.sub_4A4800(C.int(v4))
+			v5 := C.sub_4A4800(C.int(uintptr(v4)))
 			for _, w := range wins {
 				C.c297_call94(w, 16412, v5, 0)
 			}
@@ -654,7 +653,7 @@ func nox_client_guiXxx_43A9D0() C.int {
 	C.nox_xxx_wndClearCaptureMain_46ADE0((*C.nox_window)(C.dword_5d4594_814984))
 	C.sub_489FB0()
 	C.sub_4A2890()
-	if C.dword_5d4594_815000 != nil && (*[100]uint32)(C.dword_5d4594_815000)[99] == 0 {
+	if C.dword_5d4594_815000 != nil && (*C.nox_window)(C.dword_5d4594_815000).parent == nil {
 		C.nox_xxx_wnd_46C6E0((*C.nox_window)(C.dword_5d4594_815000))
 		C.nox_xxx_windowDestroyMB_46C4E0((*C.nox_window)(C.dword_5d4594_815000))
 		C.dword_5d4594_815000 = nil
@@ -686,40 +685,41 @@ func sub_43AA70() *C.char {
 	s1 := (*server.Settings)(v1)
 	s2 := s1.Settings2()
 	C.memcpy(unsafe.Pointer(s2), unsafe.Pointer(v0), 0x3A)
-	binary.LittleEndian.PutUint16((*[165]byte)(v1)[163:], uint16(C.nox_common_gameFlags_getVal_40A5B0()))
-	for _, off := range []int{135, 139, 143, 147, 151, 155, 159} {
-		binary.LittleEndian.PutUint32((*[163]byte)(v1)[off:], 0xFFFFFFFF)
+	s2.Field52 = uint16(C.nox_common_gameFlags_getVal_40A5B0())
+	for i := range s2.Field24.Vals {
+		s2.Field24.Vals[i] = 0xFFFFFFFF
 	}
+	binary.LittleEndian.PutUint32(s2.Field44[:], 0xFFFFFFFF)
+	s2.Field48 = 0xFFFFFFFF
 	v2 := C.nox_xxx_serverOptionsGetServername_40A4C0()
 	C.strncpy((*C.char)(unsafe.Pointer(&s2.Field0[9])), v2, 0xF)
 	C.strcpy((*C.char)(unsafe.Pointer(&s2.Field0[0])), C.nox_xxx_mapGetMapName_409B40())
 	if C.nox_xxx_isQuest_4D6F50() != 0 {
 		if C.dword_5d4594_528256 != 0 {
-			binary.LittleEndian.PutUint16((*[167]byte)(v1)[165:], uint16(C.nox_game_getQuestStage_4E3CC0()))
+			s2.Field54 = uint16(C.nox_game_getQuestStage_4E3CC0())
 		} else {
-			binary.LittleEndian.PutUint16((*[167]byte)(v1)[165:], 1)
+			s2.Field54 = 1
 		}
 	}
-	(*[105]uint8)(v1)[104] = uint8(C.nox_xxx_servGetPlrLimit_409FA0())
+	s1.MaxPlayers104 = uint8(C.nox_xxx_servGetPlrLimit_409FA0())
 	v3 := uint8(C.nox_common_playerInfoCount_416F40())
-	(*[105]uint8)(v1)[103] = v3
+	s1.CurPlayers103 = v3
 	if bool(C.nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
-		(*[105]uint8)(v1)[103] = v3 - 1
-		(*[105]uint8)(v1)[104] = (*[105]uint8)(v1)[104] - 1
+		s1.CurPlayers103 = v3 - 1
+		s1.MaxPlayers104 = s1.MaxPlayers104 - 1
 	}
 	v4 := uint8(C.sub_43BE50_get_video_mode_id())
-	v5 := (*[105]uint8)(v1)[102]
-	(*[13]uint32)(v1)[12] = uint32(C.NOX_CLIENT_VERS_CODE)
-	(*[105]uint8)(v1)[102] = (v5 & 0x80) | v4
-	(*[13]uint32)(v1)[11] = memmap.Uint32(0x5D4594, 814916)
-	binary.LittleEndian.PutUint16((*[111]byte)(v1)[109:], uint16(C.nox_xxx_servGetPort_40A430()))
+	v5 := uint8(s1.Flags102)
+	s1.Version48 = uint32(C.NOX_CLIENT_VERS_CODE)
+	s1.Flags102 = server.ServerFlags2((v5 & 0x80) | v4)
+	s1.Field44 = memmap.Uint32(0x5D4594, 814916)
+	binary.LittleEndian.PutUint16(s1.Port109[:], uint16(C.nox_xxx_servGetPort_40A430()))
 	lh := C.CString("localhost")
 	C.nox_client_setServerConnectAddr_435720(lh)
 	C.free(unsafe.Pointer(lh))
 	result := C.nox_xxx_cliGamedataGet_416590(1)
-	rp := unsafe.Pointer(result)
-	v8 := ((*[27]uint16)(rp)[26] & 0xE90F) | 0x0100
-	(*[27]uint16)(rp)[26] = v8
+	rs2 := (*server.Settings2)(unsafe.Pointer(result))
+	rs2.Field52 = (rs2.Field52 & 0xE90F) | 0x0100
 	return result
 }
 

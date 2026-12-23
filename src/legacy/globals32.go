@@ -32,7 +32,7 @@ func nox_xxx_getFirstPlayerUnit_4DA7C0() *nox_object_t {
 //export nox_xxx_getNextPlayerUnit_4DA7F0
 func nox_xxx_getNextPlayerUnit_4DA7F0(obj *nox_object_t) *nox_object_t {
 	p := unsafe.Pointer(obj)
-	if p == nil || (*[9]uint8)(p)[8]&4 == 0 {
+	if p == nil || AsObjectP(p).ObjClass&4 == 0 {
 		return nil
 	}
 	pi := (*nox_playerInfo)(unitPlayerInfo(p))

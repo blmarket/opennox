@@ -22,7 +22,7 @@ func nox_xxx_spellCheckSmth_4FCEF0(a1 C.int, a2 *C.int, a3 C.int) C.int {
 	if noxflags.HasEngine(noxflags.EngineGodMode) {
 		return 1
 	}
-	if (*[9]uint8)(intPtr(a1))[8]&2 != 0 {
+	if uint8(AsObjectP(intPtr(a1)).ObjClass)&2 != 0 {
 		return 1
 	}
 	mana := int32(uint16(nox_xxx_unitGetOldMana_4EEC80(a1)))

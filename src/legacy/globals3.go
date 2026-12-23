@@ -44,7 +44,7 @@ func sub_44D990() C.int { return C.int(C.dword_587000_122848) }
 //export sub_451FE0
 func sub_451FE0(a1 C.int) C.int {
 	nox_common_list_remove_425920(intPtr(a1))
-	(*[71]uint32)(intPtr(a1))[70] = 0
+	(*soundInstance)(intPtr(a1)).ID = 0
 	return sub_4BD300((*C.uint32_t)(intPtr(C.int(C.dword_5d4594_1045436))), a1)
 }
 
@@ -59,7 +59,7 @@ func sub_452230() *****C.int {
 	if res != head {
 		for {
 			next := *(*unsafe.Pointer)(res)
-			if (*[25]uint8)(res)[24]&1 != 0 {
+			if (*soundInstance)(res).Flags&1 != 0 {
 				sub_451FE0(C.int(uintptr(res)))
 			}
 			res = next
@@ -84,7 +84,7 @@ func sub_4522A0(a1 C.int) C.int {
 	if C.dword_5d4594_1045432 == 0 {
 		return 0
 	}
-	return C.int((*[17]uint32)(intPtr(a1))[16])
+	return C.int((*soundEvent)(intPtr(a1)).Delay)
 }
 
 //export sub_453050
@@ -124,5 +124,5 @@ func sub_45D9B0() C.int { return C.int(C.dword_5d4594_1047520) }
 
 //export nox_xxx_buttonsGetSelectedRow_45E180
 func nox_xxx_buttonsGetSelectedRow_45E180() C.int {
-	return C.int((*[201]uint8)(C.nox_xxx_aClosewoodengat_587000_133480)[200])
+	return C.int((*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Selected)
 }

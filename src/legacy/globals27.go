@@ -66,7 +66,7 @@ func sub_5067B0(a1 *C.nox_vote_t) {
 //export sub_506A20
 func sub_506A20(a1, a2 C.int) *C.nox_vote_t {
 	// A new vote of the kind a1, by the player unit a2.
-	if a2 == 0 || (*[9]uint8)(intPtr(a2))[8]&4 == 0 {
+	if a2 == 0 || AsObjectP(intPtr(a2)).ObjClass&4 == 0 {
 		return nil
 	}
 	first := C.dword_5d4594_1599656 == 0
@@ -105,7 +105,7 @@ func unvote(v *C.nox_vote_t, bit uint32) {
 //export sub_506740
 func sub_506740(a1 *C.nox_object_t) C.int {
 	// Removes the votes of the player unit (with the votes of none, by then).
-	if a1 == nil || (*[9]uint8)(unsafe.Pointer(a1))[8]&4 == 0 {
+	if a1 == nil || AsObjectP(unsafe.Pointer(a1)).ObjClass&4 == 0 {
 		return C.int(uintptr(unsafe.Pointer(a1)))
 	}
 	_, bit := voterInfo(unsafe.Pointer(a1))
@@ -126,7 +126,7 @@ func sub_506740(a1 *C.nox_object_t) C.int {
 //export sub_506DE0
 func sub_506DE0(a1 C.int) {
 	// Removes the vote of the player unit of the first vote of the kind 2.
-	if a1 == 0 || (*[9]uint8)(intPtr(a1))[8]&4 == 0 {
+	if a1 == 0 || AsObjectP(intPtr(a1)).ObjClass&4 == 0 {
 		return
 	}
 	_, bit := voterInfo(intPtr(a1))
@@ -185,7 +185,7 @@ func sub_506B00(a1, a2 C.int) *C.uint32_t {
 // namedPlayer is the first player of the name (of 1 at 2092), or nil.
 func namedPlayer(name *C.wchar2_t) unsafe.Pointer {
 	for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-		if (*[524]uint32)(unsafe.Pointer(p))[523] == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
+		if (*C.nox_playerInfo)(unsafe.Pointer(p)).active == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
 			return unsafe.Pointer(p)
 		}
 	}
@@ -194,7 +194,7 @@ func namedPlayer(name *C.wchar2_t) unsafe.Pointer {
 
 // unvotePlayer removes the vote of the player unit a1 of the kind for the player of the name a2.
 func unvotePlayer(kind uint32, a1 C.int, a2 *C.wchar2_t) {
-	if a1 == 0 || a2 == nil || (*[9]uint8)(intPtr(a1))[8]&4 == 0 {
+	if a1 == 0 || a2 == nil || AsObjectP(intPtr(a1)).ObjClass&4 == 0 {
 		return
 	}
 	p := namedPlayer(a2)

@@ -59,7 +59,7 @@ func nox_thing_player_waypoint_draw(a1 C.int, dr *nox_drawable) C.int {
 	// viewport a1.
 	v, p := intPtr(a1), unsafe.Pointer(dr)
 	cl := memmap.Int32(0x85B3FC, 940)
-	x, y := int32(uint32(AsDrawableP(p).PosVec.X)-(*[6]uint32)(v)[4]), int32(uint32(AsDrawableP(p).PosVec.Y)-(*[6]uint32)(v)[5])
+	x, y := int32(uint32(AsDrawableP(p).PosVec.X)-uint32(asViewportP(v).World.Min.X)), int32(uint32(AsDrawableP(p).PosVec.Y)-uint32(asViewportP(v).World.Min.Y))
 	nox_xxx_spriteDrawCircleMB_4C32A0(C.int(x), C.int(y), 10, C.int(cl))
 	k := uint32(uint8(2 * uint8(gameFrame())))
 	nox_client_drawEnableAlpha_434560(1)

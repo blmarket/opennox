@@ -930,21 +930,21 @@ func sub_4B64C0() C.int {
 func sub_4B6880(a1 *C.uint32_t, a2 C.int, a3 C.int, a4 C.int) C.int {
 	d := AsDrawableP(intPtr(a2))
 	fx := d.UnionEffect()
-	a1i := (*[6]int32)(unsafe.Pointer(a1))
+	vp := (*C.nox_draw_viewport_t)(unsafe.Pointer(a1))
 	v5 := int32(fx.Field_112) - int32(fx.Field_111)
 	v15 := int32(fx.Field_112) - int32(C.gameFrame())
 	if v15 == v5 {
 		v15--
 	}
 	if v15 > 0 {
-		v8 := a1i[0] + int32(d.PosVec.X) - a1i[4]
-		v9 := int32(d.PosVec.Y) - int32(int16(d.ZVal2)) - int32(int16(d.ZVal)) - a1i[5]
-		v10 := a1i[1]
+		v8 := int32(vp.x1) + int32(d.PosVec.X) - int32(vp.field_4)
+		v9 := int32(d.PosVec.Y) - int32(int16(d.ZVal2)) - int32(int16(d.ZVal)) - int32(vp.field_5)
+		v10 := int32(vp.y1)
 		v11 := v10 + v9
 		var xLeft C.int2
 		xLeft.field_0 = C.int(v8)
 		xLeft.field_4 = C.int(v11)
-		if v8-10 >= a1i[0] && v11-10 >= v10 && v8+10 < a1i[2] && v11+10 < a1i[3] {
+		if v8-10 >= int32(vp.x1) && v11-10 >= v10 && v8+10 < int32(vp.x2) && v11+10 < int32(vp.y2) {
 			v13 := 4 * v15 / v5
 			C.sub_4B6720(&xLeft, a4, C.int(2*v13+1), C.char(5*v15/v5))
 			C.nox_client_drawSetColor_434460(a3)
@@ -1016,14 +1016,14 @@ func sub_4B6B80(a1 *C.int, dr *C.nox_drawable, a3 C.int) C.int {
 		ny := int32(d.PosVec.Y) + v7*spd/(v8+1)
 		C.nox_xxx_updateSpritePosition_49AA90(dr, C.int(nx), C.int(ny))
 	}
-	a1i := (*[6]int32)(unsafe.Pointer(a1))
-	v10 := a1i[0]
-	v11 := a1i[1]
+	vp := (*C.nox_draw_viewport_t)(unsafe.Pointer(a1))
+	v10 := int32(vp.x1)
+	v11 := int32(vp.y1)
 	var xLeft C.int2
-	xLeft.field_0 = C.int(int32(d.PosVec.X) + v10 - a1i[4])
-	xLeft.field_4 = C.int(int32(d.PosVec.Y) - a1i[5] + v11 - 22)
+	xLeft.field_0 = C.int(int32(d.PosVec.X) + v10 - int32(vp.field_4))
+	xLeft.field_4 = C.int(int32(d.PosVec.Y) - int32(vp.field_5) + v11 - 22)
 	v13 := int32(orb.Radius)
-	if int32(xLeft.field_0)-v13 < v10 || int32(xLeft.field_4)-v13 < v11 || v13+int32(xLeft.field_0) >= a1i[2] || v13+int32(xLeft.field_4) >= a1i[3] {
+	if int32(xLeft.field_0)-v13 < v10 || int32(xLeft.field_4)-v13 < v11 || v13+int32(xLeft.field_0) >= int32(vp.x2) || v13+int32(xLeft.field_4) >= int32(vp.y2) {
 		return 1
 	}
 	C.sub_4B6720(&xLeft, v21, C.int(v13), 5)
@@ -1056,11 +1056,14 @@ func sub_4B6B80(a1 *C.int, dr *C.nox_drawable, a3 C.int) C.int {
 
 //export nox_xxx_netHandleSummonPacket_4B7C40
 func nox_xxx_netHandleSummonPacket_4B7C40(a1 C.short, a2 *C.ushort, a3 C.ushort, a4 C.uchar, a5 C.short) *C.uint32_t {
-	a2s := (*[2]uint16)(unsafe.Pointer(a2))
+	type summonPos313 struct {
+		x, y uint16
+	}
+	pos := (*summonPos313)(unsafe.Pointer(a2))
 	s, freeS := alloc.CString("SummonEffect")
 	v5 := C.nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s)))
 	freeS()
-	v7 := C.nox_xxx_spriteLoadAdd_45A360_drawable(v5, C.int(a2s[0]), C.int(a2s[1]))
+	v7 := C.nox_xxx_spriteLoadAdd_45A360_drawable(v5, C.int(pos.x), C.int(pos.y))
 	if v7 == nil {
 		return nil
 	}
@@ -1070,8 +1073,8 @@ func nox_xxx_netHandleSummonPacket_4B7C40(a1 C.short, a2 *C.ushort, a3 C.ushort,
 	}
 	effect := AsDrawableP(unsafe.Pointer(v7))
 	summon := AsDrawableP(unsafe.Pointer(v8))
-	summon.PosVec.X = int(a2s[0])
-	summon.PosVec.Y = int(a2s[1])
+	summon.PosVec.X = int(pos.x)
+	summon.PosVec.Y = int(pos.y)
 	summon.AnimDir = uint8(C.nox_xxx_math_509EA0(C.int(a4)))
 	v11 := (uint32(uint16(a1)) << 16) | uint32(uint16(a5))
 	summon.AnimInd = 8

@@ -100,8 +100,14 @@ type mapTeamBase struct {
 	Field448, Field450 uint16
 }
 
-func teamBaseData(d *client.Drawable) *mapTeamBase  { return (*mapTeamBase)(unsafe.Pointer(&d.Union)) }
-func pressurePlateData(d *client.Drawable) *[6]byte { return (*[6]byte)(unsafe.Pointer(&d.Union)) }
+type mapPressurePlate struct {
+	Data [6]byte
+}
+
+func teamBaseData(d *client.Drawable) *mapTeamBase { return (*mapTeamBase)(unsafe.Pointer(&d.Union)) }
+func pressurePlateData(d *client.Drawable) *[6]byte {
+	return &(*mapPressurePlate)(unsafe.Pointer(&d.Union)).Data
+}
 
 // Orb effects reuse the drawable union starting at byte 432.
 type orbAnimation struct {
@@ -110,6 +116,10 @@ type orbAnimation struct {
 	Speed, Radius, Period, Remaining byte
 }
 
+type mapLightCounts struct {
+	Counts [3]byte
+}
+
 func lightCounts(d *client.Drawable) *[3]byte {
-	return (*[3]byte)(unsafe.Pointer(&d.Union))
+	return &(*mapLightCounts)(unsafe.Pointer(&d.Union)).Counts
 }

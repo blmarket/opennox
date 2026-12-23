@@ -122,7 +122,11 @@ func nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4 C.int) *C.nox_tile_t {
 func sub_520EA0(a1 C.int) C.int {
 	// Allocates the mapgen grid of 2n+1 cells (n at a1+68) on a side, with their positions from
 	// the center.
-	n := (*[18]uint32)(intPtr(a1))[17]
+	type mapgenCfg14 struct {
+		_    [68]byte
+		Size uint32
+	}
+	n := (*mapgenCfg14)(intPtr(a1)).Size
 	C.dword_5d4594_2487540 = C.uint32_t(2*n + 1)
 	C.dword_5d4594_2487536 = C.uint32_t(n)
 	C.dword_5d4594_2487532 = C.uint32_t(uintptr(C.calloc(C.size_t(C.dword_5d4594_2487540), 4)))
@@ -153,25 +157,30 @@ func sub_520EA0(a1 C.int) C.int {
 //export sub_4289D0
 func sub_4289D0(a1 *unsafe.Pointer) unsafe.Pointer {
 	// Frees the buffers (at 134 to 144) of a font.
-	a := unsafe.Pointer(a1)
-	if arr := (*[135]unsafe.Pointer)(a)[134]; arr != nil {
+	type fontBufs14 struct {
+		_    [134 * 4]byte
+		Arr  uint32
+		Bufs [10]uint32
+	}
+	f := (*fontBufs14)(unsafe.Pointer(a1))
+	if arr := intPtr(C.int(f.Arr)); arr != nil {
 		for i := uint32(0); i < uint32(C.dword_5d4594_741332); i++ {
 			C.free(unsafe.Slice((*unsafe.Pointer)(arr), uint32(C.dword_5d4594_741332))[i])
 			unsafe.Slice((*uint32)(arr), uint32(C.dword_5d4594_741332))[i] = 0
 		}
 		C.free(arr)
-		(*[135]uint32)(a)[134] = 0
+		f.Arr = 0
 	}
-	for _, i := range []int{135, 144, 136, 137, 138, 139, 140, 141, 142} {
-		if p := (*[145]unsafe.Pointer)(a)[i]; p != nil {
+	for _, i := range []int{0, 9, 1, 2, 3, 4, 5, 6, 7} {
+		if p := intPtr(C.int(f.Bufs[i])); p != nil {
 			C.free(p)
-			(*[145]uint32)(a)[i] = 0
+			f.Bufs[i] = 0
 		}
 	}
-	res := (*[144]unsafe.Pointer)(a)[143]
+	res := intPtr(C.int(f.Bufs[8]))
 	if res != nil {
 		C.free(res)
-		(*[144]uint32)(a)[143] = 0
+		f.Bufs[8] = 0
 	}
 	return res
 }
@@ -188,7 +197,7 @@ func sub_5009B0(a1 *C.char) C.uint {
 	}
 	name := memmap.PtrOff(0x5D4594, 1570008)
 	C.memcpy(buf, name, C.strlen((*C.char)(name))+1)
-	binary.LittleEndian.PutUint16((*[132]byte)(buf)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217960))
+	binary.LittleEndian.PutUint16(unsafe.Slice((*byte)(buf), 132)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217960))
 	C.strcat((*C.char)(buf), a1)
 	return 0
 }
@@ -270,9 +279,15 @@ func sub_5007E0(a1 *C.char) *C.char {
 //export sub_41F4B0
 func sub_41F4B0() C.int {
 	// Frees the list (by 20) at dword_5d4594_531648, with their buffers.
+	type dialogListNode14 struct {
+		Buf  uint32
+		_    [16]byte
+		Next uint32
+	}
 	for p := intPtr(C.int(C.dword_5d4594_531648)); p != nil; {
-		next := (*[6]unsafe.Pointer)(p)[5]
-		if b := *(*unsafe.Pointer)(p); b != nil {
+		node := (*dialogListNode14)(p)
+		next := intPtr(C.int(node.Next))
+		if b := intPtr(C.int(node.Buf)); b != nil {
 			C.free(b)
 		}
 		C.free(p)
@@ -292,20 +307,33 @@ func sub_41F4B0() C.int {
 func sub_41EC30() C.int {
 	// Frees the lists (at 28, by 40) of the list (by 36) at dword_5d4594_529316, with their
 	// buffers.
+	type dialogGroup14 struct {
+		_      [24]byte
+		Field6 uint32
+		Head   uint32
+		Tail   uint32
+		Next   uint32
+	}
+	type dialogItem14 struct {
+		Buf  uint32
+		_    [36]byte
+		Next uint32
+	}
 	C.dword_5d4594_529332 = 0
 	C.dword_5d4594_529336 = 0
-	for p := intPtr(C.int(C.dword_5d4594_529316)); p != nil; p = (*[10]unsafe.Pointer)(p)[9] {
-		for it := (*[10]unsafe.Pointer)(p)[7]; it != nil; {
-			next := (*[11]unsafe.Pointer)(it)[10]
-			if b := *(*unsafe.Pointer)(it); b != nil {
+	for p := (*dialogGroup14)(intPtr(C.int(C.dword_5d4594_529316))); p != nil; p = (*dialogGroup14)(intPtr(C.int(p.Next))) {
+		for it := intPtr(C.int(p.Head)); it != nil; {
+			item := (*dialogItem14)(it)
+			next := intPtr(C.int(item.Next))
+			if b := intPtr(C.int(item.Buf)); b != nil {
 				C.free(b)
 			}
 			C.free(it)
 			it = next
 		}
-		(*[9]uint32)(p)[7] = 0
-		(*[9]uint32)(p)[8] = 0
-		(*[9]uint32)(p)[6] = 0
+		p.Head = 0
+		p.Tail = 0
+		p.Field6 = 0
 	}
 	res := sub_41E2F0()
 	if res == 7 {

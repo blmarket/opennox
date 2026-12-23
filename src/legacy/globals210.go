@@ -178,20 +178,20 @@ func nox_xxx_wndScrollBoxDraw_4B5540(a1, a2 C.int) C.int {
 	// 8), and its bar (of 3 wide in its middle, of the half width unsigned, and of its height less
 	// 8 from 4 below its top; of the enabled color at 28, of the selected one at 52 for the flags 8
 	// and 2).
-	win, d := intPtr(a1), intPtr(a2)
-	bar := (*[14]uint32)(d)[7]
-	bg := (*[6]uint32)(d)[5]
+	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
+	bar := wd.EnColorVal
+	bg := wd.BgColorVal
 	x, y := winPos(win)
 	if uint8(AsWindowP(win).Flags)&8 != 0 {
-		if *(*uint8)(d)&2 != 0 {
-			bar = (*[14]uint32)(d)[13]
-			if (*[14]uint32)(d)[9] != 0x80000000 {
-				nox_client_drawSetColor_434460(int(int32((*[14]uint32)(d)[9])))
+		if uint8(wd.Field0)&2 != 0 {
+			bar = wd.SelColorVal
+			if wd.HlColorVal != 0x80000000 {
+				nox_client_drawSetColor_434460(int(int32(wd.HlColorVal)))
 				nox_client_drawBorderLines_49CC70(int(x), int(y), int(int32(uint32(AsWindowP(win).SizeVal.X))), int(int32(uint32(AsWindowP(win).SizeVal.Y))))
 			}
 		}
 	} else {
-		bg = (*[14]uint32)(d)[11]
+		bg = wd.DisColorVal
 	}
 	if bg != 0x80000000 {
 		nox_client_drawSetColor_434460(int(int32(bg)))

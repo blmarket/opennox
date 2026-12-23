@@ -18,10 +18,20 @@ import (
 )
 
 type gameBallUpdate335 struct {
-	Owner     uint32 // 0
-	_         uint32 // 4
-	LastTicks uint64 // 8
+	Owner         uint32  // 0
+	_             uint32  // 4
+	LastTicks     uint64  // 8
+	HoldStart     uint32  // 16
+	HoldDuration  uint32  // 20
+	ResetVelocity float32 // 24
 }
+
+var (
+	_ = [1]struct{}{}[unsafe.Offsetof(gameBallUpdate335{}.LastTicks)-8]
+	_ = [1]struct{}{}[unsafe.Offsetof(gameBallUpdate335{}.HoldStart)-16]
+	_ = [1]struct{}{}[unsafe.Offsetof(gameBallUpdate335{}.HoldDuration)-20]
+	_ = [1]struct{}{}[unsafe.Offsetof(gameBallUpdate335{}.ResetVelocity)-24]
+)
 
 //export nox_xxx_updateBlackPowderBarrel_53C9A0
 func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *C.float) {
@@ -162,31 +172,31 @@ func nox_xxx_updateChakramInMotion_53DCC0(a1 C.int) {
 	s := GetServer().S()
 	v2 := AsObjectP(p1).UpdateData
 	v3 := uintptr(uint32(nox_xxx_inventoryGetFirst_4E7980(a1)))
-	if v3 == 0 || (*[17]uint8)(unsafe.Pointer(v3))[16]&0x20 != 0 {
+	if v3 == 0 || uint8(AsObjectP(unsafe.Pointer(v3)).ObjFlags)&0x20 != 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 		return
 	}
-	if v4 := uintptr(unsafe.Pointer((*chakramUpdateData)(v2).LastHit)); v4 != 0 && (*[17]uint8)(unsafe.Pointer(v4))[16]&0x20 != 0 {
-		(*[4]uint32)(v2)[3] = 0
+	if v4 := (*chakramUpdateData)(v2).LastHit; v4 != nil && uint8(v4.ObjFlags)&0x20 != 0 {
+		(*chakramUpdateData)(v2).LastHit = nil
 	}
 	v5 := uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner))
 	if v5 == 0 || uint8(AsObjectP(unsafe.Pointer(v5)).ObjFlags)&0x20 != 0 {
 		(*chakramUpdateData)(v2).State = 1
-		(*[4]uint32)(v2)[2] = 0
+		(*chakramUpdateData)(v2).Target = nil
 	} else {
 		(*chakramUpdateData)(v2).HomePos.X = math.Float32frombits(math.Float32bits(AsObjectP(unsafe.Pointer(v5)).PosVec.X))
 		(*chakramUpdateData)(v2).HomePos.Y = math.Float32frombits(math.Float32bits(AsObjectP(unsafe.Pointer(v5)).PosVec.Y))
 		skipSteer := false
 		if nox_xxx_mapCheck_537110((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(AsObjectP(p1).ObjOwner))) == 0 {
-			(*[4]uint32)(v2)[2] = 0
+			(*chakramUpdateData)(v2).Target = nil
 		} else if (*chakramUpdateData)(v2).State == 0 {
-			(*[4]uint32)(v2)[2] = uint32(uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner)))
+			(*chakramUpdateData)(v2).Target = AsObjectP(p1).ObjOwner
 		} else {
 			skipSteer = true
 		}
 		if !skipSteer && (*chakramUpdateData)(v2).State == 0 {
-			if v6 := uintptr(unsafe.Pointer((*chakramUpdateData)(v2).Target)); v6 != 0 && (*[5]uint32)(unsafe.Pointer(v6))[4]&0x8020 != 0 {
-				(*[4]uint32)(v2)[2] = 0
+			if v6 := (*chakramUpdateData)(v2).Target; v6 != nil && uint32(v6.ObjFlags)&0x8020 != 0 {
+				(*chakramUpdateData)(v2).Target = nil
 				(*chakramUpdateData)(v2).State = 1
 			} else {
 				v8 := float64((*chakramUpdateData)(v2).HomePos.X) - float64(AsObjectP(p1).PosVec.X)
@@ -202,7 +212,7 @@ func nox_xxx_updateChakramInMotion_53DCC0(a1 C.int) {
 	}
 	if s.Frame()-AsObjectP(p1).Field32 > 5*s.TickRate() {
 		(*chakramUpdateData)(v2).State = 1
-		(*[4]uint32)(v2)[2] = 0
+		(*chakramUpdateData)(v2).Target = nil
 	}
 }
 
@@ -211,13 +221,13 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 	p3 := unsafe.Pointer(uintptr(uint32(a3)))
 	s := GetServer().S()
 	v1 := AsObjectP(p3).UpdateData
+	gb := (*gameBallUpdate335)(v1)
 	AsObjectP(p3).Float28 = math.Float32frombits(1008981770)
-	if u0 := uintptr(*(*uint32)(v1)); u0 != 0 && (*[17]uint8)(unsafe.Pointer(u0))[16]&0x20 != 0 {
+	if u0 := uintptr(gb.Owner); u0 != 0 && uint8(AsObjectP(unsafe.Pointer(u0)).ObjFlags)&0x20 != 0 {
 		sub_4EB9B0(a3, 0)
 		nox_xxx_netChangeTeamMb_419570(unsafe.Pointer(&AsObjectP(p3).TeamVal), C.int(AsObjectP(p3).NetCode))
 		sub_4E8290(1, 0)
 	}
-	gb := (*gameBallUpdate335)(v1)
 	lastTicks := gb.LastTicks
 	if uint64(nox_platform_get_ticks())-lastTicks > 20000 {
 		sub_417F50(a3)
@@ -225,7 +235,7 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 	}
 	v3 := uint32(uintptr(unsafe.Pointer(AsObjectP(p3).ObjOwner)))
 	if v3 != 0 {
-		if v3 != *(*uint32)(v1) || s.Frame()-(*[6]uint32)(v1)[4] <= (*[6]uint32)(v1)[5] {
+		if v3 != gb.Owner || s.Frame()-gb.HoldStart <= gb.HoldDuration {
 			AsObjectP(p3).ObjFlags = object.Flags(uint32(AsObjectP(p3).ObjFlags) | 0x40)
 			gb.LastTicks = uint64(nox_platform_get_ticks())
 			v5 := unsafe.Pointer(AsObjectP(p3).ObjOwner)
@@ -249,8 +259,8 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 			}
 		} else {
 			AsObjectP(p3).ObjFlags = object.Flags(uint32(AsObjectP(p3).ObjFlags) & 0xFFFFFFBF)
-			(*[131]uint32)(p3)[130] = 0
-			v4 := int32(int16((*[63]uint16)(unsafe.Pointer(AsObjectP(p3).ObjOwner))[62])) + int32(nox_common_randomInt_415FA0(-32, 32))
+			AsObjectP(p3).Obj130 = nil
+			v4 := int32(int16(uint16(AsObjectP(p3).ObjOwner.Direction1))) + int32(nox_common_randomInt_415FA0(-32, 32))
 			if v4 < 0 {
 				v4 += int32((uint32(255-v4) >> 8) << 8)
 			}
@@ -271,8 +281,8 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 		v8 := float64(AsObjectP(p3).VelVec.Y)
 		v9 := float64(AsObjectP(p3).VelVec.X)
 		AsObjectP(p3).ObjFlags = object.Flags(uint32(AsObjectP(p3).ObjFlags) &^ uint32(0x40))
-		if float64((*[7]float32)(v1)[6]) > math.Sqrt(v9*v9+v8*v8) {
-			*(*uint32)(v1) = 0
+		if float64(gb.ResetVelocity) > math.Sqrt(v9*v9+v8*v8) {
+			gb.Owner = 0
 		}
 	}
 }

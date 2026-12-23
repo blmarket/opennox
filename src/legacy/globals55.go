@@ -108,10 +108,15 @@ func sub_427430(a1 C.int) C.int {
 	return C.int(memmap.Uint32(0x5D4594, uintptr(740088+28*a1)))
 }
 
+type pair55 struct {
+	A uint32
+	B uint32
+}
+
 //export sub_435690
 func sub_435690(a1 *C.uint32_t) *C.uint32_t {
-	p := unsafe.Pointer(a1)
-	*(*uint32)(p) = memmap.Uint32(0x5D4594, 811364)
-	(*[2]uint32)(p)[1] = memmap.Uint32(0x5D4594, 811368)
+	p := (*pair55)(unsafe.Pointer(a1))
+	p.A = memmap.Uint32(0x5D4594, 811364)
+	p.B = memmap.Uint32(0x5D4594, 811368)
 	return a1
 }

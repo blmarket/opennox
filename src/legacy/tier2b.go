@@ -5,8 +5,6 @@ package legacy
 */
 import "C"
 import (
-	"unsafe"
-
 	"github.com/opennox/libs/object"
 )
 
@@ -53,8 +51,9 @@ func sub_545B60(a1 C.int, a2 C.uchar) C.int {
 	// The last of the 16 waypoints of the ring at 300 (before the one at 364) with the flag
 	// a2, or 0.
 	p := intPtr(a1)
+	ud := asMonsterUpdate(p)
 	for i := int32(1); i < 16; i++ {
-		k := int32((*[92]uint32)(p)[91]) - i
+		k := int32(ud.Field91) - i
 		if k < 0 {
 			k += 16
 		}
@@ -73,8 +72,8 @@ func sub_546420(a1 C.int) C.int { return sub_534780(a1) }
 
 //export sub_547EE0
 func sub_547EE0(a1 C.int, a2 C.uchar) C.int {
-	return C.int(bool2int(a1 != 0 && (*[481]uint8)(intPtr(a1))[480]&1 != 0 &&
-		sub_579EE0((*C.nox_waypoint_t)(intPtr(a1)), a2) != 0))
+	wp := (*C.nox_waypoint_t)(intPtr(a1))
+	return C.int(bool2int(wp != nil && wp.flags&1 != 0 && sub_579EE0(wp, a2) != 0))
 }
 
 //export nox_xxx_createFnObelisk_54CA10
@@ -96,17 +95,16 @@ func nox_xxx_protectionStringCRCLen_56FAE0(a1 *C.int, a2 C.uint) C.int {
 //export nox_xxx_wnd_46ABB0
 func nox_xxx_wnd_46ABB0(win *C.nox_window, a2 C.int) C.int {
 	// Sets or clears the flag 8 of the window and of its children.
-	p := unsafe.Pointer(win)
-	if p == nil {
+	if win == nil {
 		return -2
 	}
 	if a2 != 0 {
-		(*[2]uint32)(p)[1] = (*[2]uint32)(p)[1] | 8
+		win.flags |= 8
 	} else {
-		(*[2]uint32)(p)[1] = (*[2]uint32)(p)[1] & 0xFFFFFFF7
+		win.flags &^= 8
 	}
-	for c := (*[101]unsafe.Pointer)(p)[100]; c != nil; c = (*[98]unsafe.Pointer)(c)[97] {
-		nox_xxx_wnd_46ABB0((*C.nox_window)(c), a2)
+	for c := win.field_100; c != nil; c = c.prev {
+		nox_xxx_wnd_46ABB0(c, a2)
 	}
 	return 0
 }

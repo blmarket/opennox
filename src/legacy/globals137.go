@@ -44,7 +44,7 @@ func sub_41DA70(a1 C.int, a2 C.short) C.int {
 	off := uintptr(58132 + 16*a1)
 	if v3 := memmap.Uint32(0x587000, off); v3 != 0 {
 		if v4 := int32(memmap.Uint32(0x587000, off+4)); v4 < 23 {
-			(*[23]uint16)(intPtr(C.int(v3)))[v4] = uint16(a2)
+			unsafe.Slice((*uint16)(intPtr(C.int(v3))), 23)[v4] = uint16(a2)
 			*memmap.PtrUint32(0x587000, off+4)++
 			return 16 * a1
 		}
@@ -56,6 +56,18 @@ func sub_41DA70(a1 C.int, a2 C.short) C.int {
 	return res
 }
 
+type tradeSlot137 struct {
+	Sprite   uint32
+	Count    uint32
+	_        [128]byte
+	Field136 uint32
+}
+
+var (
+	_ = [1]struct{}{}[4-unsafe.Offsetof(tradeSlot137{}.Count)]
+	_ = [1]struct{}{}[136-unsafe.Offsetof(tradeSlot137{}.Field136)]
+)
+
 //export sub_479480
 func sub_479480(a1 C.int) *C.char {
 	// Removes the item a1 of its entry of the trade, and the entry (of its sprite) for its count (at
@@ -65,15 +77,15 @@ func sub_479480(a1 C.int) *C.char {
 		return nil
 	}
 	p := unsafe.Pointer(v2)
+	slot := (*tradeSlot137)(p)
 	sub_4794D0(C.int(uintptr(p)), a1)
-	cnt := (*[2]uint32)(p)[1] - 1
-	(*[2]uint32)(p)[1] = cnt
-	if cnt != 0 {
-		return (*C.char)(intPtr(C.int(cnt)))
+	slot.Count--
+	if slot.Count != 0 {
+		return (*C.char)(intPtr(C.int(slot.Count)))
 	}
-	res := nox_xxx_spriteDelete_45A4B0((*nox_drawable)(*(*unsafe.Pointer)(p)))
-	*(*uint32)(p) = 0
-	(*[35]uint32)(p)[34] = 0
+	res := nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(C.int(slot.Sprite))))
+	slot.Sprite = 0
+	slot.Field136 = 0
 	return (*C.char)(intPtr(C.int(res)))
 }
 

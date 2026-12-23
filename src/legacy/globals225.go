@@ -21,18 +21,18 @@ func sub_42A650(a1 *C.uchar) C.int {
 	// Sets the variation (at 2) of the wall a1: its position x (at 5) modulo 3 for the directions
 	// 0 and 1 (at 0), else 0. Returns the sprite of its definition (at 1), direction, variation and
 	// flag 8 (at 4, as 2), and sets the variation to 0 of none.
-	p := unsafe.Pointer(a1)
-	v1 := *(*uint8)(p)
-	(*[6]uint8)(p)[2] = 0
+	w := asWallP(unsafe.Pointer(a1))
+	v1 := w.Dir0
+	w.Field2 = 0
 	if v1 == 0 {
-		(*[6]uint8)(p)[2] = (*[6]uint8)(p)[5] % 3
+		w.Field2 = w.X5 % 3
 	}
 	if v1 == 1 {
-		(*[6]uint8)(p)[2] = (*[6]uint8)(p)[5] % 3
+		w.Field2 = w.X5 % 3
 	}
-	result := C.int(uintptr(nox_xxx_getWallSprite_46A3B0(int((*[6]uint8)(p)[1]), int(v1), int((*[6]uint8)(p)[2]), int((*[6]uint8)(p)[4]>>2&2))))
+	result := C.int(uintptr(nox_xxx_getWallSprite_46A3B0(int(w.Tile1), int(v1), int(w.Field2), int(uint8(w.Flags4)>>2&2))))
 	if result == 0 {
-		(*[6]uint8)(p)[2] = 0
+		w.Field2 = 0
 	}
 	return result
 }
@@ -50,7 +50,7 @@ func sub_4678D0() C.int {
 	var v3 C.int
 	for v1 := 1; ; {
 		if 1<<v1 != 2 {
-			if uint32(1<<v1)&(*[2]uint32)(v0)[1] != 0 {
+			if uint32(1<<v1)&AsPlayerP(v0).WeaponEquip != 0 {
 				v2 := sub_415840(1 << v1)
 				v3 = sub_461600(C.int(v2))
 				if v3 != 0 {
@@ -62,7 +62,7 @@ func sub_4678D0() C.int {
 			return 0
 		}
 	}
-	v5 := sub_461EF0(C.int((*[33]uint32)(intPtr(v3))[32]))
+	v5 := sub_461EF0(C.int(AsDrawableP(intPtr(v3)).NetCode32))
 	if v5 == nil {
 		return 0
 	}

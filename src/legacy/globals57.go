@@ -61,12 +61,12 @@ func sub_417270(a1 C.int) C.int {
 	if a1 < 0 || a1 >= C.NOX_PLAYERINFO_MAX {
 		return 0
 	}
-	head := (*[1146]unsafe.Pointer)(unsafe.Pointer(nox_common_playerInfoFromNumRaw(int(a1))))[1145]
+	head := AsPlayerP(unsafe.Pointer(nox_common_playerInfoFromNumRaw(int(a1)))).Field4580
 	if head == nil {
 		return 0
 	}
 	n := C.int(1)
-	for it := (*[3]unsafe.Pointer)(head)[2]; it != head; it = (*[3]unsafe.Pointer)(it)[2] {
+	for it := head.Field8; it != head; it = it.Field8 {
 		n++
 	}
 	return n

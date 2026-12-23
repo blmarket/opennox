@@ -455,7 +455,7 @@ func nox_xxx_interesting_xfer_4D0010(a1 *C.uint32_t, a2 C.int) C.int {
 		assignMapExtent(asObjectS(i), uint32(a2))
 		a2++
 	}
-	a1s := (*[2]uint32)(unsafe.Pointer(a1))
+	a1s := (*C.int2)(unsafe.Pointer(a1))
 	for v3 := C.nox_server_getFirstObjectUninited_4DA870(); v3 != nil; v3 = C.nox_server_getNextObjectUninited_4DA880(v3) {
 		obj := asObjectS(v3)
 		v4 := C.nox_xxx_getUnitName_4E39D0(v3)
@@ -472,13 +472,13 @@ func nox_xxx_interesting_xfer_4D0010(a1 *C.uint32_t, a2 C.int) C.int {
 			link.Extent = mapTargetExtent(link.Target)
 		case C.nox_xxx_XFerHole_4F51D0:
 			dest := (*holeDestination)(obj.CollideData)
-			wall := (*[2]uint32)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
-			dest.X += a1s[0] - 23*wall[0]
-			dest.Y += a1s[1] - 23*wall[1]
+			wall := (*C.int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
+			dest.X += uint32(a1s.field_0) - 23*uint32(wall.field_0)
+			dest.Y += uint32(a1s.field_4) - 23*uint32(wall.field_4)
 		case C.nox_xxx_XFerExit_4F4B90:
 			dest := (*exitDestination)(obj.CollideData)
-			wall := (*[2]uint32)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
-			translateMapPoint(&dest.Pos, int32(a1s[0]-23*wall[0]), int32(a1s[1]-23*wall[1]))
+			wall := (*C.int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
+			translateMapPoint(&dest.Pos, int32(uint32(a1s.field_0)-23*uint32(wall.field_0)), int32(uint32(a1s.field_4)-23*uint32(wall.field_4)))
 		case C.nox_xxx_XFerMover_4F5730:
 			m := (*server.MoverUpdateData)(obj.UpdateData)
 			wp := C.sub_579C60(C.uint(m.Field_2))
@@ -489,8 +489,8 @@ func nox_xxx_interesting_xfer_4D0010(a1 *C.uint32_t, a2 C.int) C.int {
 			m.Field_8 = mapTargetExtent(asObjectS(C.sub_4CFFE0(C.int(m.Field_8))))
 		case C.nox_xxx_XFerGlyph_4F5890:
 			glyph := (*server.GlyphInitData)(obj.InitData)
-			wall := (*[2]uint32)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
-			translateMapPoint(&glyph.SpellArg.Pos, int32(a1s[0]-23*wall[0]), int32(a1s[1]-23*wall[1]))
+			wall := (*C.int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
+			translateMapPoint(&glyph.SpellArg.Pos, int32(uint32(a1s.field_0)-23*uint32(wall.field_0)), int32(uint32(a1s.field_4)-23*uint32(wall.field_4)))
 		}
 	}
 	return a2
@@ -522,7 +522,8 @@ func sub_4D0550(a1 *C.char) C.int {
 		v10[int(v9)+1] = 0
 	}
 append1:
-	if !appendMapSuffix((*[256]byte)(unsafe.Pointer(&v10))[:], memmap.PtrT[[9]byte](0x587000, 191748)[:]) {
+	v10b := unsafe.Slice((*byte)(unsafe.Pointer(&v10[0])), len(v10))
+	if !appendMapSuffix(v10b, memmap.PtrT[[9]byte](0x587000, 191748)[:]) {
 		return 0
 	}
 	if sub_4D0670(&v10[0]) == 0 {
@@ -532,7 +533,7 @@ append1:
 		if ln2 >= 4 {
 			v10[ln2-4] = 0
 		}
-		if !appendMapSuffix((*[256]byte)(unsafe.Pointer(&v10))[:], memmap.PtrT[[5]byte](0x587000, 191760)[:]) {
+		if !appendMapSuffix(v10b, memmap.PtrT[[5]byte](0x587000, 191760)[:]) {
 			return 0
 		}
 		sub_4D0670(&v10[0])
@@ -743,7 +744,7 @@ func sub_4D39F0(a3 *C.char) C.int {
 	C.nox_xxx_mapReset_5028E0()
 	var v18 [2048]C.char
 	C.strcpy(&v18[0], a3)
-	if !appendMapSuffix((*[2048]byte)(unsafe.Pointer(&v18))[:], memmap.PtrT[[13]byte](0x587000, 197580)[:]) {
+	if !appendMapSuffix(unsafe.Slice((*byte)(unsafe.Pointer(&v18[0])), len(v18)), memmap.PtrT[[13]byte](0x587000, 197580)[:]) {
 		return 0
 	}
 	C.sub_502A50(&v18[0])

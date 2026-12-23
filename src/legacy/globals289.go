@@ -1426,6 +1426,6 @@ func c289_sprintf_exp(dst *C.char, cls *C.char, lvl C.int) {
 // The first and last IDs are named separately in the C declaration.
 type nativeInventoryCell = C.nox_inventory_cell_t
 
-func inventoryCellIDs(cell *nativeInventoryCell) *[32]uint32 {
-	return (*[32]uint32)(unsafe.Pointer(&cell.field_4))
+func inventoryCellIDs(cell *nativeInventoryCell) []uint32 {
+	return unsafe.Slice((*uint32)(unsafe.Pointer(&cell.field_4)), 32)
 }

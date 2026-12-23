@@ -58,7 +58,7 @@ func nox_xxx_officialStringCmp_41FDE0() C.int {
 	}
 	if v0 := sub_4207E0(); v0 != 0 {
 		p := intPtr(v0)
-		pb := (*[1 << 12]C.char)(p)
+		pb := unsafe.Slice((*C.char)(p), 1<<12)
 		s3, s4 := (*C.char)(intPtr(C.int(v3))), (*C.char)(intPtr(C.int(v4)))
 		C.strcpy(&pb[228], s3)
 		C.strcpy(&pb[238], s4)

@@ -26,20 +26,21 @@ func sub_51DED0() C.int {
 		p := unsafe.Pointer(v0)
 		thingType := int(AsDrawableP(p).TypeIDVal)
 		if sub_4E3AD0(thingType) == 0 && sub_4E3B80(thingType) != 0 {
+			dr := AsDrawableP(p)
 			v1 := nox_get_thing_name(thingType)
 			v3 := nox_xxx_newObjectByTypeID_4E3810(v1)
-			v3p := unsafe.Pointer(v3)
-			v4 := (*[12]uint32)(v3p)[9]
-			(*[16]float32)(v3p)[14] = float32(float64(int32(uint32(AsDrawableP(p).PosVec.X))) + 0.5)
-			(*[16]float32)(v3p)[15] = float32(float64(int32(uint32(AsDrawableP(p).PosVec.Y))) + 0.5)
-			v5 := AsDrawableP(p).NetCode32
-			(*[12]uint32)(v3p)[10] = v5
-			(*[12]uint32)(v3p)[11] = v5
-			(*[12]uint32)(v3p)[9] = v5
-			(*[12]uint32)(v3p)[4] = uint32(AsDrawableP(p).ObjFlags)
-			(*[12]uint32)(v3p)[5] = AsDrawableP(p).Flags70Val
+			obj := asObjectS(v3)
+			v4 := obj.NetCode
+			obj.PosVec.X = float32(float64(int32(uint32(dr.PosVec.X))) + 0.5)
+			obj.PosVec.Y = float32(float64(int32(uint32(dr.PosVec.Y))) + 0.5)
+			v5 := dr.NetCode32
+			obj.Extent = v5
+			obj.ScriptIDVal = int(int32(v5))
+			obj.NetCode = v5
+			obj.ObjFlags = dr.ObjFlags
+			obj.Field5 = dr.Flags70Val
 			nox_xxx_xfer_saveObj_51DF90(v3)
-			(*[12]uint32)(v3p)[9] = v4
+			obj.NetCode = v4
 			nox_xxx_objectFreeMem_4E38A0(v3)
 		}
 		v0 = (*nox_drawable)(unsafe.Pointer(nox_drawable_next_45A070((*C.nox_drawable)(unsafe.Pointer(v0)))))
@@ -128,9 +129,9 @@ type themeSettings struct {
 	IrregularRoomRate, EmptyRoomRate, MergeRate, AdjacentPortalRate    uint32
 	UseDoors, Debug                                                    uint32
 	MapSize                                                            float32
-	_                                                                  uint32
+	Field68                                                            int32
 	RecursionLimit, Seed                                               uint32
-	_                                                                  [8]byte
+	PrefabsHead, PrefabsCount                                          uint32
 	Decor                                                              [4]themeDecorGroup
 	Exits                                                              [4]struct {
 		Name      [60]byte

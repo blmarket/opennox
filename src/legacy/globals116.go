@@ -17,8 +17,9 @@ func nox_xxx_cancelAllSpells_4FEE90(a1p *nox_object_t) {
 	// 16).
 	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; {
 		next := nox_xxx_spellCastedNext_4FE940(p)
-		if (*[5]unsafe.Pointer)(p)[4] == unsafe.Pointer(a1p) {
-			switch (*[2]uint32)(p)[1] {
+		sp := asDurSpell(p)
+		if sp.Caster16 == AsObjectP(unsafe.Pointer(a1p)) {
+			switch sp.Spell {
 			case 24, 43, 35, 8, 22, 59, 67:
 				nox_xxx_spellCancelSpellDo_4FE9D0(p)
 			}
@@ -32,8 +33,9 @@ func sub_4FF2D0(a1, a2 C.int) C.int {
 	// The duration spell of the spell a1 (at 4) of the target a2 (at 48), not cancelled (of the
 	// bit 1 at 88), or 0.
 	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; p = nox_xxx_spellCastedNext_4FE940(p) {
-		if (*[89]uint8)(p)[88]&1 == 0 && (*[2]uint32)(p)[1] == uint32(a1) {
-			if t := (*[13]uint32)(p)[12]; t != 0 && t == uint32(a2) {
+		sp := asDurSpell(p)
+		if sp.Flags88&1 == 0 && sp.Spell == uint32(a1) {
+			if t := uint32(uintptr(unsafe.Pointer(sp.Target48))); t != 0 && t == uint32(a2) {
 				return C.int(uintptr(p))
 			}
 		}

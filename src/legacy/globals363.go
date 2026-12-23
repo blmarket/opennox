@@ -15,8 +15,22 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
+type mapGenTheme363 struct {
+	_       [12]byte
+	Field12 uint32
+	Field16 uint32
+	_       [60]byte
+	Prefabs uint32
+}
+
+var (
+	_ = [1]struct{}{}[12-unsafe.Offsetof(mapGenTheme363{}.Field12)]
+	_ = [1]struct{}{}[16-unsafe.Offsetof(mapGenTheme363{}.Field16)]
+	_ = [1]struct{}{}[80-unsafe.Offsetof(mapGenTheme363{}.Prefabs)]
+)
+
 func mapGenPrefabs(theme C.int) *C.nox_mapgen_prefab_t {
-	return (*C.nox_mapgen_prefab_t)((*[21]unsafe.Pointer)(intPtr(theme))[20])
+	return (*C.nox_mapgen_prefab_t)(u32Ptr((*mapGenTheme363)(intPtr(theme)).Prefabs))
 }
 
 //export nox_xxx_mapGen_InPrefab1_525D20
@@ -56,7 +70,7 @@ func sub_525DF0(raw C.float) {
 	n := min(int(math.Float32bits(AsObjectP(theme).VelVec.Y)), 5)
 	C.dword_5d4594_2487652 = C.uint32_t(n)
 	*memmap.PtrUint32(0x5D4594, 2487608) = 0
-	order := (*[5]uint32)(memmap.PtrOff(0x5D4594, 2487588))
+	order := unsafe.Slice(memmap.PtrUint32(0x5D4594, 2487588), 5)
 	for i := 0; i < n; i++ {
 		order[i] = uint32(i)
 	}
@@ -97,7 +111,7 @@ func sub_525DF0(raw C.float) {
 	}
 	// sub_526260 reads the contiguous table. Keep the extracted globals
 	// for the second and third position in sync with their original slots.
-	copy((*[10]float32)(memmap.PtrOff(0x5D4594, 2487612))[:], points)
+	copy(unsafe.Slice(memmap.PtrFloat32(0x5D4594, 2487612), 10), points)
 	for i, dst := range []*C.uint32_t{&C.dword_5d4594_2487620, &C.dword_5d4594_2487624, &C.dword_5d4594_2487628, &C.dword_5d4594_2487632} {
 		if 2+i < len(points) {
 			*dst = C.uint32_t(math.Float32bits(points[2+i]))
@@ -106,7 +120,7 @@ func sub_525DF0(raw C.float) {
 }
 
 func mapGenMarker(obj C.int) int {
-	id := uint32((*[3]uint16)(intPtr(obj))[2])
+	id := uint32(AsObjectP(intPtr(obj)).TypeInd)
 	switch id {
 	case uint32(C.dword_5d4594_2487656):
 		return 0
@@ -160,7 +174,8 @@ func sub_5262F0(theme C.int, f *C.nox_mapgen_prefab_t) C.int {
 			count++
 		}
 	}
-	limit := (*[5]uint32)(intPtr(theme))[3] + (*[5]uint32)(intPtr(theme))[4]
+	th := (*mapGenTheme363)(intPtr(theme))
+	limit := th.Field12 + th.Field16
 	vertical := f.exits[0].present != 0 || f.exits[1].present != 0
 	horizontal := f.exits[2].present != 0 || f.exits[3].present != 0
 	return C.int(bool2int(uint32(f.margin) <= limit && count <= 2 && !(vertical && horizontal)))

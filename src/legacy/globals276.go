@@ -194,9 +194,15 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 	v13 := &v13p[0]
 	v11p[0] = 0
 
-	p1 := unsafe.Pointer(a1)
+	type deathMsgPkt276 struct {
+		_         uint16
+		Attacker1 uint16
+		Attacker2 uint16
+		Victim    uint16
+	}
+	pkt := (*deathMsgPkt276)(unsafe.Pointer(a1))
 	file := internCStr("C:\\NoxPost\\src\\client\\Network\\deathmsg.c")
-	id1 := (*[4]uint16)(p1)[1]
+	id1 := pkt.Attacker1
 	var v1 *nox_playerInfo
 	if id1 != 0 {
 		v1 = nox_common_playerInfoGetByID_417040(int(id1))
@@ -204,7 +210,7 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 	if v1 != nil {
 		v2 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeAttacker"), nil, file, 48)
 		nox_go_swprintf_276_ptr(v13, v2, unsafe.Pointer(&(*server.Player)(unsafe.Pointer(v1)).NameFinal[0]))
-		if id2 := (*[4]uint16)(p1)[2]; id2 != 0 {
+		if id2 := pkt.Attacker2; id2 != 0 {
 			if v3 := nox_common_playerInfoGetByID_417040(int(id2)); v3 != nil {
 				nox_go_swprintf_276_ptr(v12, internWStr(" + %s"), unsafe.Pointer(&(*server.Player)(unsafe.Pointer(v3)).NameFinal[0]))
 				C.nox_wcscat(v13, v12)
@@ -215,7 +221,7 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 		v4 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeAttacker"), nil, file, 64)
 		nox_go_swprintf_276_ptr(v13, v4, unsafe.Pointer(v9))
 	}
-	if id3 := (*[4]uint16)(p1)[3]; id3 != 0 {
+	if id3 := pkt.Victim; id3 != 0 {
 		if v5 := nox_common_playerInfoGetByID_417040(int(id3)); v5 != nil {
 			v6 := nox_strman_loadString_40F1D0(internCStr("die.c:LocalizeVictim"), nil, file, 72)
 			nox_go_swprintf_276_ptr(v11, v6, unsafe.Pointer(&(*server.Player)(unsafe.Pointer(v5)).NameFinal[0]))
@@ -227,22 +233,21 @@ func sub_4952E0(a1 *C.uint16_t) C.int {
 //export nox_thing_maiden_draw
 func nox_thing_maiden_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	if !noxflags.HasGame(noxflags.GameFlag(0x200000)) {
-		v9 := nox_npc_by_id(int(dr.field_32))
-		if v9 == nil {
+		npc := (*server.NPC)(nox_npc_by_id(int(dr.field_32)))
+		if npc == nil {
 			return 1
 		}
-		for v10 := 0; v10 < 6; v10++ {
-			nox_draw_setMaterial_4341D0(v10+1, int(int32((*[8]uint32)(v9)[2+v10])))
+		for v10, col := range npc.Color8 {
+			nox_draw_setMaterial_4341D0(v10+1, int(int32(col)))
 		}
 		return C.nox_thing_monster_draw((*C.nox_draw_viewport_t)(unsafe.Pointer(a1)), dr)
 	}
 	v2 := nox_server_getFirstObject_4DA790()
 	for v2 != nil {
 		if dr.field_32 == v2.extent {
-			v5 := unsafe.Pointer(v2.data_update)
-			for v6 := 0; v6 < 6; v6++ {
-				off := 2076 + 3*v6
-				nox_draw_setMaterial_4340A0(v6+1, int((*[36]uint8)(v5)[off]), int((*[36]uint8)(v5)[off+1]), int((*[36]uint8)(v5)[off+2]))
+			mud := asMonsterUpdate(unsafe.Pointer(v2.data_update))
+			for v6, col := range mud.Color {
+				nox_draw_setMaterial_4340A0(v6+1, int(col.R), int(col.G), int(col.B))
 			}
 			break
 		}
@@ -262,9 +267,9 @@ func nox_thing_boulder_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	v3 := int32(uint32(AsDrawableP(pDr).PosVec.X)) - int32(AsDrawableP(pDr).UnionEffect().Field_108)
 	v4 := int32(uint32(AsDrawableP(pDr).PosVec.Y)) - int32(AsDrawableP(pDr).UnionEffect().Field_109)
 	drawCur := func() C.int {
-		imgs := (*[2]unsafe.Pointer)(v2)[1]
+		d := (*C.nox_thing_static_random_draw_t)(v2)
 		idx := AsDrawableP(pDr).UnionEffect().Field_110 + AsDrawableP(pDr).UnionEffect().Field_111
-		img := unsafe.Slice((*unsafe.Pointer)(imgs), int(idx)+1)[idx]
+		img := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(d.images)), int(idx)+1)[idx]
 		C.nox_xxx_drawObject_4C4770_draw((*C.nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
 		return 1
 	}
@@ -341,9 +346,10 @@ func nox_client_screenParticleDraw_489700(a1p unsafe.Pointer, p *C.nox_screenPar
 	defer freeXL()
 	xLeft.field_0 = C.int(int32(p.field_24) >> 16)
 	xLeft.field_4 = C.int(int32(p.field_28) >> 16)
+	vp := asViewportP(a1p)
 	if int32(xLeft.field_0) <= 0 || int32(xLeft.field_4) <= 0 ||
-		int32(xLeft.field_0) >= int32((*[10]uint32)(a1p)[8]) ||
-		int32(xLeft.field_4) >= int32((*[10]uint32)(a1p)[9]) {
+		int32(xLeft.field_0) >= int32(vp.Size.X) ||
+		int32(xLeft.field_4) >= int32(vp.Size.Y) {
 		sub_431700((*C.uint64_t)(unsafe.Pointer(p)))
 		return 0
 	}
@@ -388,8 +394,8 @@ func nox_client_screenParticleDraw_489700(a1p unsafe.Pointer, p *C.nox_screenPar
 
 //export nox_xxx_mapGenClientText_4A9D00
 func nox_xxx_mapGenClientText_4A9D00(a1 *C.uchar) C.short {
-	p1 := unsafe.Pointer(a1)
-	v2 := uint32(binary.LittleEndian.Uint16((*[3]byte)(p1)[1:]))
+	pkt := unsafe.Slice((*byte)(unsafe.Pointer(a1)), 3)
+	v2 := uint32(binary.LittleEndian.Uint16(pkt[1:3]))
 	if v2 == memmap.Uint32(0x5D4594, 1309668) {
 		return C.short(v2)
 	}
@@ -405,7 +411,7 @@ func nox_xxx_mapGenClientText_4A9D00(a1 *C.uchar) C.short {
 	nox_client_drawImageAt_47D2C0(img1, v4, v3)
 	nox_client_drawImageAt_47D2C0(img2, v4, v3)
 	file := internCStr("C:\\NoxPost\\src\\client\\Gui\\guigen.c")
-	switch *(*uint8)(p1) {
+	switch pkt[0] {
 	case 0x9B:
 		v5 := nox_strman_loadString_40F1D0(internCStr("Generating"), nil, file, 89)
 		*memmap.PtrUint32(0x5D4594, 1309660) = uint32(uintptr(unsafe.Pointer(v5)))
@@ -504,29 +510,31 @@ func nox_xxx_itemGetName_4E77E0_obj_util(a1 C.int) *C.wchar2_t {
 		}
 		C.nox_wcscpy(dst, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1567732)))
 		space := internWStr(" ")
-		if m0 := *(*unsafe.Pointer)(v2); m0 != nil {
-			if s0 := (*C.wchar2_t)((*[3]unsafe.Pointer)(m0)[2]); s0 != nil {
+		mods := (*server.ModifierInitData)(v2)
+		mod := (*server.Modifier)(v4)
+		if m0 := mods.Modifiers[0]; m0 != nil {
+			if s0 := (*C.wchar2_t)(unsafe.Pointer(m0.DescPtr())); s0 != nil {
 				C.nox_wcscat(dst, s0)
 				C.nox_wcscat(dst, space)
 			}
 		}
-		if m1 := (*[4]unsafe.Pointer)(v2)[1]; m1 != nil {
-			if s1 := (*C.wchar2_t)((*[3]unsafe.Pointer)(m1)[2]); s1 != nil {
+		if m1 := mods.Modifiers[1]; m1 != nil {
+			if s1 := (*C.wchar2_t)(unsafe.Pointer(m1.DescPtr())); s1 != nil {
 				C.nox_wcscat(dst, s1)
 				C.nox_wcscat(dst, space)
 			}
 		}
-		if s4 := (*C.wchar2_t)((*[3]unsafe.Pointer)(v4)[2]); s4 != nil {
+		if s4 := (*C.wchar2_t)(unsafe.Pointer(mod.Desc8)); s4 != nil {
 			C.nox_wcscat(dst, s4)
 		}
-		if m2 := (*[4]unsafe.Pointer)(v2)[2]; m2 != nil {
-			if s2 := (*C.wchar2_t)((*[3]unsafe.Pointer)(m2)[2]); s2 != nil {
+		if m2 := mods.Modifiers[2]; m2 != nil {
+			if s2 := (*C.wchar2_t)(unsafe.Pointer(m2.DescPtr())); s2 != nil {
 				C.nox_wcscat(dst, space)
 				C.nox_wcscat(dst, s2)
 			}
 		}
-		if m3 := (*[4]unsafe.Pointer)(v2)[3]; m3 != nil {
-			if s3 := (*C.wchar2_t)((*[4]unsafe.Pointer)(m3)[3]); s3 != nil {
+		if m3 := mods.Modifiers[3]; m3 != nil {
+			if s3 := (*C.wchar2_t)(unsafe.Pointer(m3.SecDescPtr())); s3 != nil {
 				C.nox_wcscat(dst, space)
 				C.nox_wcscat(dst, s3)
 			}

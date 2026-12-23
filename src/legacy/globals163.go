@@ -20,25 +20,26 @@ func playerDrawable() unsafe.Pointer {
 func sub_476080(a1 *C.uchar) C.int {
 	// The side (of the y of the cells of 23) of the wall a1 (of its kind at 0, and its place at 5
 	// and 6) to the player: of the bottom (of 22 more) for the player behind the diagonal.
-	p := unsafe.Pointer(a1)
-	y := 23 * int32((*[7]uint8)(p)[6])
+	w := asWallP(unsafe.Pointer(a1))
+	y := 23 * int32(w.Y6)
 	pd := playerDrawable()
 	if pd == nil {
 		return C.int(y + 11)
 	}
 	var v1, v2 int32
-	switch *(*uint8)(p) {
+	switch w.Dir0 {
 	case 0, 3, 0xB:
-		v1, v2 = -23, 23*int32((*[7]uint8)(p)[5])+22
+		v1, v2 = -23, 23*int32(w.X5)+22
 	case 1, 4, 0xC:
-		v1, v2 = 23, 23*int32((*[7]uint8)(p)[5])
+		v1, v2 = 23, 23*int32(w.X5)
 	default:
 		return C.int(y + 11)
 	}
-	v4 := int32((*[5]uint32)(pd)[3]) - v2
-	v5 := v1*(int32((*[5]uint32)(pd)[4])-y) - 23*v4
+	pdr := AsDrawableP(pd)
+	v4 := int32(pdr.PosVec.X) - v2
+	v5 := v1*(int32(pdr.PosVec.Y)-y) - 23*v4
 	if v1 < 0 {
-		v5 = 23*v4 - v1*(int32((*[5]uint32)(pd)[4])-y)
+		v5 = 23*v4 - v1*(int32(pdr.PosVec.Y)-y)
 	}
 	if v5 < 0 {
 		y += 22
@@ -50,19 +51,20 @@ func sub_476080(a1 *C.uchar) C.int {
 func sub_4761B0(a1p *nox_drawable) C.int {
 	// The side (of the y) of the drawable a1p (of its direction at 299, of its offsets at 196184)
 	// to the player: of the offset for the player on its side.
-	p := unsafe.Pointer(a1p)
-	k := uintptr((*[300]uint8)(p)[299])
+	d := AsDrawableP(unsafe.Pointer(a1p))
+	k := uintptr(d.Field_74_4)
 	dx := int32(memmap.Uint32(0x587000, 196184+8*k))
 	dy := int32(memmap.Uint32(0x587000, 196188+8*k))
-	res := int32((*[5]uint32)(p)[4])
+	res := int32(d.PosVec.Y)
 	pd := playerDrawable()
 	if pd == nil {
 		return C.int(res + dy/2)
 	}
-	px, py := int32((*[5]uint32)(pd)[3]), int32((*[5]uint32)(pd)[4])
-	v3 := (py-res)*dx - (px-int32((*[5]uint32)(p)[3]))*dy
+	pdr := AsDrawableP(pd)
+	px, py := int32(pdr.PosVec.X), int32(pdr.PosVec.Y)
+	v3 := (py-res)*dx - (px-int32(d.PosVec.X))*dy
 	if dx < 0 {
-		v3 = (px-int32((*[5]uint32)(p)[3]))*dy - (py-res)*dx
+		v3 = (px-int32(d.PosVec.X))*dy - (py-res)*dx
 	}
 	v4 := res + dy
 	if v3 >= 0 {

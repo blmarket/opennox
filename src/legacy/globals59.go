@@ -9,7 +9,13 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
+
+type playerListItem59 struct {
+	_      C.nox_list_item_t
+	Player *server.Player
+}
 
 // Functions of tables of names (of actions, kinds of maps, damages and modes of games), and of
 // objects (their owners and slaves, ids of extents, flags of players, and enemies of players),
@@ -85,7 +91,7 @@ func sub_57AE30(a1 *C.char) C.int {
 func sub_532040(a1, a2 C.int) C.int {
 	// Marks (at 2487944) the object of the id (at 36) of the monster a2 (at 1200), of 0x8000.
 	p := intPtr(a1)
-	if AsObjectP(p).NetCode == (*[301]uint32)(intPtr(a2))[300] && uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 {
+	if AsObjectP(p).NetCode == asMonsterUpdate(intPtr(a2)).Field300 && uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 {
 		*memmap.PtrUint32(0x5D4594, 2487944) = 1
 	}
 	return a1
@@ -154,8 +160,8 @@ func nox_xxx_playerAimsAtEnemy_4F9DC0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	target := (*[73]unsafe.Pointer)(AsObjectP(intPtr(a1)).UpdateData)[72]
-	if target == nil || nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a1)), (*nox_object_t)(target)) != 0 ||
+	target := asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).CursorObj
+	if target == nil || nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a1)), asObjectC(target)) != 0 ||
 		nox_common_gameFlags_check_40A5C0(4096) {
 		return 1
 	}
@@ -167,7 +173,7 @@ func sub_4D12A0(a1 C.int) C.int {
 	// Whether the player a1 is in the list at 1548492.
 	l := (*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1548492))
 	for it := nox_common_list_getFirstSafe_425890(l); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
-		if C.int(AsPlayerP((*[4]unsafe.Pointer)(unsafe.Pointer(it))[3]).PlayerInd) == a1 {
+		if C.int((*playerListItem59)(unsafe.Pointer(it)).Player.PlayerInd) == a1 {
 			return 1
 		}
 	}

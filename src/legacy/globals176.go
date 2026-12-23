@@ -26,7 +26,7 @@ func nox_xxx_collidePickup_4E8DF0(a1, a2 C.int) C.int {
 	}
 	v3 := uint32(AsObjectP(intPtr(a2)).ObjClass)
 	if v3&2 == 0 && gameFrame()-AsObjectP(intPtr(a1)).Field32 >= uint32(int32(gameFPS())>>1) &&
-		(v3&4 == 0 || (*[241]uint8)(AsObjectP(intPtr(a2)).UpdateData)[240]&1 != 0) {
+		(v3&4 == 0 || uint8(asPlayerUpdate(AsObjectP(intPtr(a2)).UpdateData).Field60)&1 != 0) {
 		return C.int(nox_xxx_inventoryServPlace_4F36F0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1)), 1, 1))
 	}
 	return a2
@@ -37,10 +37,10 @@ func nox_xxx_collidePickup_4E8DF0(a1, a2 C.int) C.int {
 // monster, to the unit of the player 31 (of the flag 2048 of the game, of the subclass 0x10 at 12)
 // or to its owner at 508 (of the subclass 0x80).
 func poisonEnd(p unsafe.Pointer, fade bool) {
-	v2 := unsafe.Pointer(AsObjectP(p).HealthData)
+	v2 := AsObjectP(p).HealthData
 	AsObjectP(p).Poison540 = 0
 	if v2 != nil {
-		(*[5]uint32)(v2)[4] = 0
+		v2.Field16 = 0
 	}
 	v3 := uint32(AsObjectP(p).ObjClass)
 	if v3&4 != 0 {
@@ -99,7 +99,7 @@ func nox_xxx_pickupFood_4F3350(a1, a2, a3 C.int) C.int {
 	}
 	p2 := intPtr(a2)
 	if sub_419E60((*nox_object_t)(intPtr(a1))) == 0 && uint8(AsObjectP(p2).ObjSubClass)&0x84 == 0 {
-		ccall.CallVoidInt2((*[184]unsafe.Pointer)(p2)[183], int(a1), int(a2))
+		ccall.CallVoidInt2(AsObjectP(p2).Use.Ptr, int(a1), int(a2))
 	}
 	if uint8(AsObjectP(p2).ObjFlags)&0x20 != 0 {
 		return 1

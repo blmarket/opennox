@@ -11,6 +11,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the goes of the movers, the sends of the objects of the teams (of their net codes),
@@ -24,12 +25,12 @@ func nox_xxx_moverGoTo_5124C0(a1, a2 *C.uint32_t) C.int {
 	// 748 cleared) to the target *a2 (at 8 of its data, read after the stores before it), and adds
 	// it to the updatables. Its result is a1.
 	p := unsafe.Pointer(a1)
-	ud := AsObjectP(p).UpdateData
+	ud := (*server.MoverUpdateData)(AsObjectP(p).UpdateData)
 	nox_xxx_objectSetOn_4E75B0((*nox_object_t)(p))
 	AsObjectP(p).VelVec.X = 0
 	AsObjectP(p).VelVec.Y = 0
-	*(*uint8)(ud) = 0
-	(*[3]uint32)(ud)[2] = uint32(*a2)
+	ud.Field_0 = 0
+	ud.Field_2 = int32(*a2)
 	nox_xxx_unitAddToUpdatable_4DA8D0((*nox_object_t)(p))
 	return C.int(uintptr(p))
 }
@@ -61,7 +62,7 @@ func sub_4198A0(a1, a2, a3 C.int) {
 	if v3 == nil {
 		return
 	}
-	netSend(a2, pkt([]byte{0xC4, 1}, uint32((*[5]uint8)(intPtr(a1))[4]), uint16(a3), (*[3]uint16)(v3)[2]), 1, true)
+	netSend(a2, pkt([]byte{0xC4, 1}, uint32((*server.ObjectTeam)(intPtr(a1)).ID), uint16(a3), AsObjectP(v3).TypeInd), 1, true)
 }
 
 //export nox_xxx_monsterGetObjEscortName_546600

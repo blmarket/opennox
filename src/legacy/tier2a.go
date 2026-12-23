@@ -2,6 +2,7 @@ package legacy
 
 /*
 #include "defs.h"
+#include "common__system__team.h"
 */
 import "C"
 import "unsafe"
@@ -16,8 +17,9 @@ func sub_418800(a1, a2 *C.wchar2_t, a3 C.int) {
 		return
 	}
 	C.nox_wcsncpy(a1, a2, 20)
-	(*[21]uint16)(unsafe.Pointer(a1))[20] = 0
-	(*[18]uint32)(unsafe.Pointer(a1))[17] = uint32(a3)
+	team := (*C.nox_team_t)(unsafe.Pointer(a1))
+	team.name[20] = 0
+	team.field_68 = C.uint32_t(a3)
 }
 
 //export set_one_bitmask_flag_by_name_4239C0
@@ -59,16 +61,17 @@ func sub_425550(a1, a2 *C.uint8_t, a3 C.int) C.int {
 
 //export sub_451F90
 func sub_451F90(a1 C.int) C.int {
-	p := intPtr(a1)
-	res := int32((*[43]uint32)(p)[42])
+	si := (*soundInstance)(intPtr(a1))
+	res := int32(si.Count)
 	if res > 0 {
 		for i := int32(0); i < res; i++ {
-			sub_4BD660(C.int(unsafe.Slice((*uint32)(p), 10+res)[10+i]))
-			unsafe.Slice((*uint32)(p), 10+res)[10+i] = 0
-			res = int32((*[43]uint32)(p)[42])
+			samples := unsafe.Slice((*uint32)(unsafe.Pointer(&si.Samples[0])), res)
+			sub_4BD660(C.int(samples[i]))
+			samples[i] = 0
+			res = int32(si.Count)
 		}
 	}
-	(*[43]uint32)(p)[42] = 0
+	si.Count = 0
 	return C.int(res)
 }
 
@@ -99,20 +102,20 @@ func nox_xxx_updateSpellIconDir_45DE10(a1, a2 C.int) C.int {
 
 //export sub_486AA0
 func sub_486AA0(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t) C.int {
-	v := intPtr(sub_4866D0(a1, a2))
-	out := unsafe.Slice((*uint32)(unsafe.Pointer(a3)), 7)
-	out[0] = 4
-	out[2] = (*[9]uint32)(v)[6]
-	out[3] = uint32(bool2int((*[9]uint32)(v)[7]&1 != 0) + 1)
-	out[6] = (*[9]uint32)(v)[8]
-	if (*[9]uint32)(v)[7]&8 != 0 {
-		out[1] = 2
-		out[4] = 2
+	e := (*audioBagEntry)(intPtr(sub_4866D0(a1, a2)))
+	out := (*AudioFormat)(unsafe.Pointer(a3))
+	out.Format = 4
+	out.SampleRate = e.Rate
+	out.Channels = uint32(bool2int(e.Format&1 != 0) + 1)
+	out.Field24 = e.Field32
+	if e.Format&8 != 0 {
+		out.Compression = 2
+		out.BytesPerSample = 2
 		return 2
 	}
-	out[1] = 0
-	res := bool2int((*[9]uint32)(v)[7]&4 != 0) + 1
-	out[4] = uint32(res)
+	out.Compression = 0
+	res := bool2int(e.Format&4 != 0) + 1
+	out.BytesPerSample = uint32(res)
 	return C.int(res)
 }
 
@@ -123,24 +126,35 @@ func sub_487090(a1 **C.uint32_t) {
 
 //export sub_487C30
 func sub_487C30(a1 *C.uint32_t) {
-	p := unsafe.Pointer(a1)
-	*(*uint32)(p) = 0
-	(*[7]uint32)(p)[1] = 0
-	(*[7]uint32)(p)[5] = 0
-	(*[7]uint32)(p)[6] = 0
-	nox_common_list_clear_425760(&(*struct {
-		_    [8]byte
-		List C.nox_list_item_t
-	})(p).List)
+	type audioQueueInit struct {
+		Field0 uint32
+		Size   uint32
+		List   C.nox_list_item_t
+		Field5 uint32
+		Field6 uint32
+	}
+	q := (*audioQueueInit)(unsafe.Pointer(a1))
+	q.Field0 = 0
+	q.Size = 0
+	q.Field5 = 0
+	q.Field6 = 0
+	nox_common_list_clear_425760(&q.List)
 }
 
 //export sub_487D30
 func sub_487D30(a1 *C.uint32_t, a2, a3 C.int) *C.uint32_t {
+	type audioQueueNodeInit struct {
+		_     [12]byte
+		Data  uint32
+		Size  uint32
+		Queue uint32
+	}
 	p := unsafe.Pointer(a1)
-	(*[6]uint32)(p)[4] = uint32(a3)
-	(*[6]uint32)(p)[3] = uint32(a2)
+	n := (*audioQueueNodeInit)(p)
+	n.Size = uint32(a3)
+	n.Data = uint32(a2)
 	res := sub_425770(p)
-	(*[6]uint32)(p)[5] = 0
+	n.Queue = 0
 	return (*C.uint32_t)(res)
 }
 
@@ -210,7 +224,7 @@ func nox_xxx_playerCanAttack_4F9C40(a1 *C.nox_object_t) C.int {
 	if nox_xxx_testUnitBuffs_4FF350(a1, 25) != 0 {
 		return 0
 	}
-	return C.int(bool2int((*[89]uint8)(ud)[88] != 23))
+	return C.int(bool2int(asPlayerUpdate(ud).State != 23))
 }
 
 //export sub_50A040

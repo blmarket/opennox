@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that check the teams of objects, delete the expired objects, clear lists, copy names
@@ -19,7 +20,7 @@ import (
 func sub_4F7CE0(a1, a2 C.int) C.int {
 	// Whether the object a1 is of the flag 0x1000000, and of the team a2 (of none, or of a1 of no
 	// team).
-	if (*[5]uint32)(intPtr(a1))[4]&0x1000000 == 0 {
+	if AsObjectP(intPtr(a1)).ObjFlags&0x1000000 == 0 {
 		return 0
 	}
 	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(a1+48) == 0 ||
@@ -58,7 +59,7 @@ func nox_xxx_updateExpire_53DB00(a1 C.int) {
 func sub_40A740() C.int {
 	// Whether the game is of the flag 128, and its settings of the flag 0x80 at 53.
 	v0 := unsafe.Pointer(sub_4165B0())
-	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(128)) && int8((*[54]uint8)(v0)[53]) < 0))
+	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(128)) && (*server.Settings2)(v0).Field52&0x8000 != 0))
 }
 
 //export sub_4259C0

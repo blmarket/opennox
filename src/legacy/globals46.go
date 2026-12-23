@@ -51,7 +51,7 @@ func nox_script_MakeFriendly_516720() C.int {
 		return 0
 	}
 	p := unsafe.Pointer(obj)
-	(*[4]uint32)(p)[3] = (*[4]uint32)(p)[3] | 0x100
+	AsObjectP(p).ObjSubClass |= 0x100
 	if u := unsafe.Pointer(AsPlayerP(pi).PlayerUnit); u != nil {
 		nox_xxx_unitSetOwner_4EC290((*nox_object_t)(u), obj)
 	}
@@ -66,7 +66,7 @@ func nox_script_MakeEnemy_516760() C.int {
 		return 0
 	}
 	p := unsafe.Pointer(obj)
-	(*[4]uint32)(p)[3] = (*[4]uint32)(p)[3] &^ 0x100
+	AsObjectP(p).ObjSubClass &^= 0x100
 	nox_xxx_unitClearOwner_4EC300(obj)
 	return 0
 }

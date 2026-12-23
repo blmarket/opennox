@@ -27,8 +27,8 @@ func sub_527380(p *C.float) C.int {
 
 //export sub_527450
 func sub_527450(point *C.uint32_t) C.int {
-	xy := (*[2]int32)(unsafe.Pointer(point))
-	return mapGenRebuildWalls(int(xy[0]), int(xy[1]))
+	xy := (*C.int2)(unsafe.Pointer(point))
+	return mapGenRebuildWalls(int(xy.field_0), int(xy.field_4))
 }
 
 func mapGenRebuildWalls(x, y int) C.int {
@@ -48,20 +48,24 @@ func mapGenRebuildWalls(x, y int) C.int {
 	}
 	// Each tile cell contributes to two wall vertices on the rotated grid.
 	// The two masks use opposite orderings for their shared tile halves.
-	filled := func(i, j, off int) int {
+	filled := func(i, j int, second bool) int {
 		if i < 0 || j < 0 {
 			return 0
 		}
-		row := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(C.ptr_5D4594_2650668)), int(i)+1)[i]
-		return bool2int(unsafe.Slice((*[11]uint32)(row), j+1)[j][off/4] != 255)
+		row := unsafe.Slice(C.ptr_5D4594_2650668, i+1)[i]
+		cell := &unsafe.Slice(row, j+1)[j]
+		if second {
+			return bool2int(cell.field_6 != 255)
+		}
+		return bool2int(cell.field_1 != 255)
 	}
 	for j := top; j <= top+4 && j < 256; j += 2 {
 		for i := left; i <= left+4 && i < 256; i += 2 {
 			col, row := i/2, j/2
-			above := filled(col, row-1, 24)
-			west := filled(col-1, row, 4)
-			even := west | filled(col, row, 4)<<1 | above<<2 | filled(col, row, 24)<<3
-			odd := filled(col-1, row-1, 24) | above<<1 | filled(col-1, row-1, 4)<<2 | west<<3
+			above := filled(col, row-1, true)
+			west := filled(col-1, row, false)
+			even := west | filled(col, row, false)<<1 | above<<2 | filled(col, row, true)<<3
+			odd := filled(col-1, row-1, true) | above<<1 | filled(col-1, row-1, false)<<2 | west<<3
 			mapGenWallVertex(image.Pt(i, j), even)
 			mapGenWallVertex(image.Pt(i-1, j-1), odd)
 		}

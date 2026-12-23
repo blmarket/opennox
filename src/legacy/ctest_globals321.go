@@ -110,7 +110,7 @@ func g321AttachStub(w unsafe.Pointer) {
 }
 
 func g321SetStubText(s string) {
-	buf := (*[64]C.wchar2_t)(unsafe.Pointer(C.g321_get_text_buf()))
+	buf := unsafe.Slice(C.g321_get_text_buf(), 64)
 	for i := 0; i < len(s) && i < 63; i++ {
 		buf[i] = C.wchar2_t(s[i])
 	}
@@ -122,7 +122,7 @@ func g321SetStubText(s string) {
 }
 
 func g321GetSetBuf() []uint16 {
-	buf := (*[64]C.wchar2_t)(unsafe.Pointer(C.g321_get_set_buf()))
+	buf := unsafe.Slice(C.g321_get_set_buf(), 64)
 	var out []uint16
 	for i := 0; i < 64 && buf[i] != 0; i++ {
 		out = append(out, uint16(buf[i]))
@@ -131,7 +131,7 @@ func g321GetSetBuf() []uint16 {
 }
 
 func g321SetSel(vals ...int32) {
-	arr := (*[4]C.int)(unsafe.Pointer(C.g321_get_sel_arr()))
+	arr := unsafe.Slice(C.g321_get_sel_arr(), 4)
 	for i := 0; i < 4; i++ {
 		if i < len(vals) {
 			arr[i] = C.int(vals[i])
@@ -147,7 +147,7 @@ func g321ResetLog() {
 
 func g321GetLog() []int32 {
 	n := int(C.g321_get_call_cnt())
-	log := (*[64]C.int)(unsafe.Pointer(C.g321_get_call_log()))
+	log := unsafe.Slice(C.g321_get_call_log(), n)
 	out := make([]int32, n)
 	for i := 0; i < n; i++ {
 		out[i] = int32(log[i])

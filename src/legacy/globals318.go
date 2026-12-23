@@ -734,7 +734,7 @@ func nox_xxx_spellByBookInsert_4FE340(a1 C.int, a2 *C.int, a3 C.int, a4 C.int, a
 	if (p.ObjFlags & 0x8022) != 0 {
 		return 0
 	}
-	a2s := (*[5]int32)(unsafe.Pointer(a2))
+	a2s := unsafe.Slice((*int32)(unsafe.Pointer(a2)), 5)
 	if a3 > C.int(len(a2s)) {
 		return 0
 	}
@@ -1265,10 +1265,10 @@ func sub_501C00(a1 *C.float, a2p *C.nox_object_t) C.char {
 			}
 		}
 	}
-	a1s := (*[2]C.float)(unsafe.Pointer(a1))
+	a1s := (*C.float2)(unsafe.Pointer(a1))
 	var v9 C.int2
-	v9.field_0 = C.nox_float2int(a1s[0])
-	v9.field_4 = C.nox_float2int(a1s[1])
+	v9.field_0 = C.nox_float2int(a1s.field_0)
+	v9.field_4 = C.nox_float2int(a1s.field_4)
 	v7 := C.nox_xxx_polygonIsPlayerInPolygon_4217B0(&v9, 0)
 	if v7 != nil {
 		b := (*mapPolygon)(unsafe.Pointer(v7)).Region

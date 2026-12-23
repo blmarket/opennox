@@ -92,12 +92,18 @@ func sub_467870(a1, a2 C.int) *C.char {
 	return (*C.char)(unsafe.Pointer(&C.nox_client_inventory_grid_1050020[a2+C.NOX_INVENTORY_ROW_COUNT*a1].field_4))
 }
 
+type playerStats4 struct {
+	_         [2243]byte
+	MaxMana   [4]byte
+	MaxHealth [4]byte
+}
+
 //export sub_4678B0
 func sub_4678B0() C.int {
 	if C.dword_5d4594_1062480 == 0 {
 		return 0
 	}
-	return C.int((*[2]uint32)(intPtr(C.int(C.dword_5d4594_1062480)))[1])
+	return C.int((*C.nox_inventory_cell_t)(intPtr(C.int(C.dword_5d4594_1062480))).field_4)
 }
 
 //export sub_4678C0
@@ -134,7 +140,7 @@ func sub_470C40(a1 C.int) C.int {
 //export nox_xxx_cliSetTotalHealth_470C80
 func nox_xxx_cliSetTotalHealth_470C80(a1, a2 C.int) C.int {
 	if pl := intPtr(C.int(C.dword_8531A0_2576)); pl != nil {
-		binary.LittleEndian.PutUint32((*[2251]byte)(pl)[2247:], uint32(a2))
+		binary.LittleEndian.PutUint32((*playerStats4)(pl).MaxHealth[:], uint32(a2))
 	}
 	C.nox_windows_arr_1093036[0].field_2 = C.uint32_t(a2)
 	C.nox_windows_arr_1093036[0].field_1 = C.uint32_t(a1)
@@ -157,7 +163,7 @@ func sub_470CD0() C.int { return C.int(C.nox_windows_arr_1093036[0].field_2) }
 //export nox_xxx_cliSetManaAndMax_470CE0
 func nox_xxx_cliSetManaAndMax_470CE0(a1, a2 C.int) C.int {
 	if pl := intPtr(C.int(C.dword_8531A0_2576)); pl != nil {
-		binary.LittleEndian.PutUint32((*[2247]byte)(pl)[2243:], uint32(a2))
+		binary.LittleEndian.PutUint32((*playerStats4)(pl).MaxMana[:], uint32(a2))
 	}
 	C.nox_windows_arr_1093036[1].field_2 = C.uint32_t(a2)
 	C.nox_windows_arr_1093036[1].field_1 = C.uint32_t(a1)

@@ -53,13 +53,20 @@ func nox_xxx_netTimerStatus_4D8F50(a1, a2 C.int) C.int {
 	return nox_xxx_netSendPacket_4E5030(a1, unsafe.Pointer(&b[0]), 13, 0, 1, 1)
 }
 
+type sortedNameTable142 struct {
+	Base  uint32
+	Count uint32
+}
+
+var _ = [1]struct{}{}[4-unsafe.Offsetof(sortedNameTable142{}.Count)]
+
 //export sub_486A10
 func sub_486A10(a1 C.int, a2 unsafe.Pointer) C.uint {
 	// The index of the name a2 (of any case) in the table a1 (of entries of 36 bytes at 0, sorted,
 	// and their count at 4), or -1.
-	p := intPtr(a1)
-	base := *(*unsafe.Pointer)(p)
-	v2 := C.bsearch(a2, base, C.size_t((*[2]uint32)(p)[1]), 0x24, (*[0]byte)(unsafe.Pointer(C.nox_strcmpi)))
+	tbl := (*sortedNameTable142)(intPtr(a1))
+	base := intPtr(C.int(tbl.Base))
+	v2 := C.bsearch(a2, base, C.size_t(tbl.Count), 0x24, (*[0]byte)(unsafe.Pointer(C.nox_strcmpi)))
 	if v2 == nil {
 		return 0xFFFFFFFF
 	}

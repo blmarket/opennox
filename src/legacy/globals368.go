@@ -24,8 +24,8 @@ func nox_xxx_castFireball_52C790(id, owner, caster, source, args, level C.int) C
 	}
 	p := intPtr(source)
 	dir := uint16(AsObjectP(p).Direction1)
-	vec := memmap.PtrOff(0x587000, 194136+8*uintptr(dir))
-	dx, dy := float64(*(*float32)(vec)), float64((*[2]float32)(vec)[1])
+	vec := AsPointf(memmap.PtrOff(0x587000, 194136+8*uintptr(dir)))
+	dx, dy := float64(vec.X), float64(vec.Y)
 	size := 2 * float64(AsObjectP(p).Shape.Circle.R)
 	start := asObjectS((*nox_object_t)(p)).Pos()
 	end := types.Ptf(float32(float64(start.X)+size*dx)+AsObjectP(p).VelVec.X, float32(float64(start.Y)+size*dy+float64(AsObjectP(p).VelVec.Y)))
@@ -38,8 +38,8 @@ func nox_xxx_castFireball_52C790(id, owner, caster, source, args, level C.int) C
 	obj.SpeedCur = float32(speed)
 	obj.VelVec.X = float32(speed*dx) + AsObjectP(p).VelVec.X
 	obj.VelVec.Y = float32(speed*dy + float64(AsObjectP(p).VelVec.Y))
-	(*[64]uint16)(unsafe.Pointer(missile))[62] = dir
-	(*[64]uint16)(unsafe.Pointer(missile))[63] = dir
+	obj.Direction1 = server.Dir16(dir)
+	obj.Direction2 = server.Dir16(dir)
 	spellSound367(id, 0, source)
 	return 1
 }
@@ -64,7 +64,7 @@ func placeTeleportMarker(id, caster, source C.int, slot int) C.int {
 		return 1
 	}
 	origin := p
-	if source != 0 && uint32((*[3]uint16)(intPtr(source))[2]) == glyph {
+	if source != 0 && uint32(AsObjectP(intPtr(source)).TypeInd) == glyph {
 		origin = intPtr(source)
 	}
 	pos := (*C.float2)(unsafe.Pointer(&AsObjectP(origin).PosVec))
@@ -144,7 +144,7 @@ func nox_xxx_castLock_52CE90(id, owner, caster, source C.int) C.int {
 		nox_xxx_netPriMsgToPlayer_4DA2C0(obj, internCStr("ExecSpel.c:DoorAlreadyLocked"), 0)
 		return 0
 	}
-	(*[128]uint32)(p)[127] = uint32(caster)
+	AsObjectP(p).ObjOwner = AsObjectP(intPtr(caster))
 	AsObjectP(p).Field34 = gameFrame() + 60*gameFPS()
 	sub_52D060(door, caster)
 	spellSound367(id, 0, door)
@@ -162,9 +162,9 @@ func sub_52CF90(unit, source C.int) {
 	if dist > 150*150 || dist >= *best {
 		return
 	}
-	delta := memmap.PtrOff(0x587000, 196184+8*uintptr((*[4]uint32)(AsObjectP(p).UpdateData)[3]))
+	delta := (*C.int2)(memmap.PtrOff(0x587000, 196184+8*uintptr((*server.DoorUpdateData)(AsObjectP(p).UpdateData).Angle)))
 	start := asObjectS((*nox_object_t)(intPtr(source))).Pos()
-	end := types.Ptf(AsObjectP(p).PosVec.X+float32(*(*int32)(delta))*0.5, AsObjectP(p).PosVec.Y+float32((*[2]int32)(delta)[1])*0.5)
+	end := types.Ptf(AsObjectP(p).PosVec.X+float32(delta.field_0)*0.5, AsObjectP(p).PosVec.Y+float32(delta.field_4)*0.5)
 	if GetServer().S().MapTraceRayAt(start, end, nil, nil, 0) {
 		C.dword_5d4594_2487708 = C.uint32_t(unit)
 		*best = dist

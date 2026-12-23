@@ -19,9 +19,10 @@ import (
 // setListLines4 sets the height (at 12) of the list v1 to 4 lines of the height of its font (at
 // 236), plus 1, plus 2, and its end y (at 28) to its offset y (at 20) plus the height.
 func setListLines4(v1 unsafe.Pointer) {
-	v2 := C.int(nox_xxx_guiFontHeightMB_43F320((*[60]unsafe.Pointer)(v1)[59])) + 1
-	(*[8]uint32)(v1)[7] = uint32(C.int((*[8]uint32)(v1)[5]) + 4*v2 + 2)
-	(*[8]uint32)(v1)[3] = uint32(4*v2 + 2)
+	w := AsWindowP(v1)
+	v2 := C.int(nox_xxx_guiFontHeightMB_43F320(w.DrawData().FontPtr)) + 1
+	w.EndPos.Y = int(C.int(w.Off.Y) + 4*v2 + 2)
+	w.SizeVal.Y = int(4*v2 + 2)
 }
 
 //export sub_454640
@@ -31,26 +32,27 @@ func sub_454640() C.int {
 	// names of the warriors, the wizards and the conjurers (of its font), plus 7, and its end x (at
 	// 24) to its offset x (at 16) plus the width. Returns the end x.
 	v1 := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045516), 10123))
+	w := AsWindowP(v1)
 	setListLines4(v1)
 	file := internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\access.c")
 	var v9, v10 C.int
 	v3 := nox_strman_loadString_40F1D0(internCStr("WARRIOR"), nil, file, 88)
-	nox_xxx_drawGetStringSize_43F840((*[60]unsafe.Pointer)(v1)[59], v3, &v9, nil, 0)
+	nox_xxx_drawGetStringSize_43F840(w.DrawData().FontPtr, v3, &v9, nil, 0)
 	v4 := nox_strman_loadString_40F1D0(internCStr("WIZARD"), nil, file, 89)
-	nox_xxx_drawGetStringSize_43F840((*[60]unsafe.Pointer)(v1)[59], v4, &v10, nil, 0)
+	nox_xxx_drawGetStringSize_43F840(w.DrawData().FontPtr, v4, &v10, nil, 0)
 	if v10 > v9 {
 		v9 = v10
 	}
 	v5 := nox_strman_loadString_40F1D0(internCStr("CONJURER"), nil, file, 94)
-	nox_xxx_drawGetStringSize_43F840((*[60]unsafe.Pointer)(v1)[59], v5, &v10, nil, 0)
+	nox_xxx_drawGetStringSize_43F840(w.DrawData().FontPtr, v5, &v10, nil, 0)
 	v6 := v9
 	if v10 > v9 {
 		v6 = v10
 	}
 	v9 = v6 + 7
-	(*[7]uint32)(v1)[2] = uint32(v9)
-	result := v9 + C.int((*[7]uint32)(v1)[4])
-	(*[7]uint32)(v1)[6] = uint32(result)
+	w.SizeVal.X = int(v9)
+	result := v9 + C.int(w.Off.X)
+	w.EndPos.X = int(result)
 	return result
 }
 
@@ -62,13 +64,14 @@ func sub_4AD4B0() C.int {
 	// no less than 0), plus 7, but no less than the width of the child 10316, and its offset x (at
 	// 16) to its end x (at 24) less the width. Returns the width of the child 10316.
 	v1 := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1309812), 10317))
+	w := AsWindowP(v1)
 	setListLines4(v1)
 	v3 := C.int(0)
 	var v9 C.int
 	for off := uintptr(173540); off < 173556; off += 4 {
 		v5 := nox_strman_loadString_40F1D0((*C.char)(intPtr(C.int(memmap.Uint32(0x587000, off)))), nil,
 			internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\general.c"), 92)
-		nox_xxx_drawGetStringSize_43F840((*[60]unsafe.Pointer)(v1)[59], v5, &v9, nil, 0)
+		nox_xxx_drawGetStringSize_43F840(w.DrawData().FontPtr, v5, &v9, nil, 0)
 		if v9 > v3 {
 			v3 = v9
 		}
@@ -78,8 +81,8 @@ func sub_4AD4B0() C.int {
 	if v7 <= result {
 		v7 = result
 	}
-	v8 := C.int((*[7]uint32)(v1)[6])
-	(*[7]uint32)(v1)[2] = uint32(v7)
-	(*[7]uint32)(v1)[4] = uint32(v8 - v7)
+	v8 := C.int(w.EndPos.X)
+	w.SizeVal.X = int(v7)
+	w.Off.X = int(v8 - v7)
 	return result
 }
