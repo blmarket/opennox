@@ -84,19 +84,6 @@ func sub_53EC80(a1, a2 C.int) C.int {
 	return C.int(bool2int(uint32(a2)&memmap.Uint32(0x587000, 279440+12*uintptr(i)) != 0))
 }
 
-//export nox_xxx_mapGenGetObjID_527940
-func nox_xxx_mapGenGetObjID_527940(a1 *C.char) C.int {
-	if C.nox_strcmpi(a1, C.nox_go_str_none_527940()) == 0 {
-		C.dword_5d4594_3835388 = 0
-		return 1
-	}
-	if a1 == nil {
-		return 0
-	}
-	C.dword_5d4594_3835388 = C.uint32_t(nox_xxx_getNameId_4E3AA0(a1))
-	return 1
-}
-
 //export nox_xxx_monsterList_517520
 func nox_xxx_monsterList_517520() C.int {
 	// Sets the indexes of the types of the monster definitions, or frees them for an unknown one.

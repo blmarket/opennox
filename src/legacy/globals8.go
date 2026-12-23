@@ -401,23 +401,6 @@ func nox_xxx_tileGetDefByName_51D4D0(a1 *C.char) C.int {
 	return 0
 }
 
-//export sub_5029A0
-func sub_5029A0(a1 *C.char) C.int {
-	// The index of the prefab with the name a1 (case insensitive).
-	n := int32(C.dword_5d4594_1599596)
-	if n <= 0 {
-		return -1
-	}
-	for v1 := int32(0); ; v1++ {
-		if C.nox_strcmpi(a1, &prefabEntries()[v1].name[0]) == 0 {
-			return C.int(v1)
-		}
-		if v1+1 >= n {
-			return -1
-		}
-	}
-}
-
 //export sub_544020
 func sub_544020(a1 *C.char) C.int {
 	C.dword_5d4594_2489436 = 0

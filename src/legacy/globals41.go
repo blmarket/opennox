@@ -106,17 +106,3 @@ func sub_51A940(a1 C.int) C.int {
 	return a1
 }
 
-//export sub_51D100
-func sub_51D100(a1 C.int) C.int {
-	if a1 != 1 && a1 != 0 {
-		return 0
-	}
-	*memmap.PtrUint32(0x973F18, 35976) = uint32(a1)
-	return 1
-}
-
-//export sub_51D0F0
-func sub_51D0F0(a1 C.char) C.int {
-	*memmap.PtrUint8(0x973F18, 35972) = uint8(a1)
-	return 1
-}

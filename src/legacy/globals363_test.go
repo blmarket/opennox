@@ -254,6 +254,6 @@ func TestMapGen363RemoveMarkers(t *testing.T) {
 	node.set32(0, uint32(uintptr(obj.CObj())))
 	head := cvar(ctestvar_dword_5d4594_1599540())
 	head.setPtr(0, node)
-	mapGenRemoveExitMarkers()
+	MapGen().RemoveExitMarkers()
 	require.Zero(t, head.u32(0))
 }

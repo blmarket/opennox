@@ -13,7 +13,7 @@ import (
 )
 
 func TestMigratedStructLayouts(t *testing.T) {
-	var mi mapInfoHeader
+	var mi server.MapInfo
 	if unsafe.Offsetof(mi.Summary) != 0 ||
 		unsafe.Offsetof(mi.Description) != 64 ||
 		unsafe.Offsetof(mi.Version) != 576 ||
@@ -90,8 +90,8 @@ func TestMigratedStructLayouts(t *testing.T) {
 }
 
 func TestMapGenMakeInfoAndModes(t *testing.T) {
-	var info mapInfoHeader
-	nox_xxx_mapGenMakeInfo_4D5DB0(unsafe.Pointer(&info))
+	var info server.MapInfo
+	nox_xxx_mapGenMakeInfo_4D5DB0(&info)
 
 	if got := alloc.GoStringS(info.Summary[:]); got != "Generated Map" {
 		t.Fatalf("Summary = %q", got)

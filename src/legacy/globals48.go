@@ -48,17 +48,3 @@ func nox_xxx_mapCountWallsMB_51DEA0(a1 C.int) C.int {
 	return C.int(w.Y6)
 }
 
-//export sub_526D50
-func sub_526D50(a1 C.int) C.int {
-	if a1 < 0 || a1 >= 15 {
-		*memmap.PtrUint32(0x973F18, 35952) = 0
-		return 0
-	}
-	*memmap.PtrUint32(0x973F18, 35952) = uint32(a1)
-	return 1
-}
-
-//export sub_5239B0
-func sub_5239B0(a1 C.int) C.int {
-	return sub_523960(sub_523970(a1))
-}

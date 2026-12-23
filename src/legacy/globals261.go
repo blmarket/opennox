@@ -29,34 +29,6 @@ import (
 // damages of objects, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export nox_xxx_mapGenFixCoords_4D3D90
-func nox_xxx_mapGenFixCoords_4D3D90(a1, a2 *C.float2) C.int {
-	if a1 == nil || a2 == nil {
-		return 0
-	}
-	p1 := (*types.Pointf)(unsafe.Pointer(a1))
-	p2 := (*types.Pointf)(unsafe.Pointer(a2))
-	f10 := p1.X
-	f14 := p1.Y
-	x := float32(float64(f14+f10)*0.70710677 + 2957.0)
-	y := float32(float64(f14-f10)*0.70710677 + 2956.0)
-	if float64(x) <= 80.5 {
-		x = 82.5
-	}
-	if float64(y) <= 80.5 {
-		y = 81.5
-	}
-	if float64(x) >= 5853.5 {
-		x = 5851.5
-	}
-	if float64(y) >= 5853.5 {
-		y = 5852.5
-	}
-	p2.X = x
-	p2.Y = y
-	return 1
-}
-
 //export sub_4D3E30
 func sub_4D3E30(a1, a2 *C.float2) C.int {
 	if a1 == nil || a2 == nil {

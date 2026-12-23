@@ -36,7 +36,6 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -115,122 +114,6 @@ func sub_543620(a1, a2 C.int) *C.char {
 	buf := memmap.PtrOff(0x5D4594, 2489164)
 	copy(unsafe.Slice((*byte)(buf), 32), "ERROR_NAME_TOO_LONG!\x00")
 	return (*C.char)(buf)
-}
-
-//export sub_543680
-func sub_543680(a1 *C.float) C.int {
-	if C.g338_get_3835356() == 255 {
-		return 1
-	}
-	a2, freeA2 := alloc.New(C.float2{})
-	defer freeA2()
-	res := nox_xxx_mapGenFixCoords_4D3D90((*C.float2)(unsafe.Pointer(a1)), a2)
-	if res != 0 {
-		tile, freeV4 := alloc.New(tilePlacement{})
-		defer freeV4()
-		v3, freeV3 := alloc.New(C.int2{})
-		defer freeV3()
-		tile.Image = memmap.Uint32(0x973F18, 35912)
-		C.g338_set_3835352(1)
-		tile.Variation = uint32(C.g338_get_3835348())
-		tile.Field24 = uint32(C.g338_get_3835356())
-		tile.Field28 = uint32(C.g338_get_3835360())
-		v3.field_0 = C.int(int64(a2.field_0))
-		v3.field_4 = C.int(int64(a2.field_4))
-		res = sub_5437E0(&v3.field_0, C.int(uintptr(unsafe.Pointer(tile))), 46)
-		C.g338_set_3835352(0)
-	}
-	return res
-}
-
-//export sub_5437E0
-func sub_5437E0(a1 *C.int, a2, a3 C.int) C.int {
-	pt := (*C.int2)(unsafe.Pointer(a1))
-	v3 := float64(int32(pt.field_0)) + 11.5
-	v6 := float64(int32(pt.field_4)) + 11.5
-	v5 := int32(int64(v3 * 0.021739131))
-	v7 := int32(int64(v6 * 0.021739131))
-	v8 := int32(int64(v3)) % 46
-	*memmap.PtrUint32(0x973F18, 22200) = 0
-	v9 := int32(int64(float32(v6))) % 46
-	C.g338_set_2487248(0)
-
-	var v11 C.int
-	if v5 <= 0 || v5 >= 127 || v7 <= 0 || v7 >= 127 {
-		v11 = a3
-	} else if v8 <= v9 {
-		if int32(a3)-v8 <= v9 {
-			row := uintptr(C.g338_get_2650668_row(C.int(v5)))
-			v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7].field_6
-			sub_51DD50(C.int(v5), C.int(v7), 2, v11)
-		} else {
-			v13 := v5 - 1
-			row := uintptr(C.g338_get_2650668_row(C.int(v13)))
-			v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7].field_1
-			sub_51DD50(C.int(v13), C.int(v7), 1, v11)
-		}
-	} else if int32(a3)-v8 <= v9 {
-		row := uintptr(C.g338_get_2650668_row(C.int(v5)))
-		v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7].field_1
-		sub_51DD50(C.int(v5), C.int(v7), 1, v11)
-	} else {
-		row := uintptr(C.g338_get_2650668_row(C.int(v5)))
-		v11 = unsafe.Slice((*C.obj_5D4594_2650668_t)(unsafe.Pointer(row)), v7+1)[v7-1].field_6
-		sub_51DD50(C.int(v5), C.int(v7-1), 2, v11)
-	}
-
-	for v16 := int32(0); v16 < int32(C.g338_get_2487248()); v16++ {
-		off := uintptr(16204 + 12*v16)
-		v19 := C.int(memmap.Int32(0x973F18, off-4))
-		v20 := C.int(memmap.Int32(0x973F18, off))
-		v18 := memmap.Int32(0x973F18, off+4)
-		if v18&2 != 0 {
-			sub_51DD50(v19, v20, 1, v11)
-			sub_51DD50(v19, v20+1, 1, v11)
-			sub_51DD50(v19-1, v20, 1, v11)
-			sub_51DD50(v19-1, v20+1, 1, v11)
-		} else if v18&1 != 0 {
-			sub_51DD50(v19+1, v20, 2, v11)
-			sub_51DD50(v19+1, v20-1, 2, v11)
-			sub_51DD50(v19, v20, 2, v11)
-			sub_51DD50(v19, v20-1, 2, v11)
-		}
-	}
-
-	o1, freeO1 := alloc.New(C.uint32_t(0))
-	defer freeO1()
-	o2, freeO2 := alloc.New(C.uint32_t(0))
-	defer freeO2()
-	o3, freeO3 := alloc.New(C.uint32_t(0))
-	defer freeO3()
-	for sub_51DE30(o1, o2, o3) != 0 {
-		x := C.int(*o1)
-		y := C.int(*o2)
-		f := uint32(*o3)
-		if f&2 != 0 {
-			sub_543BC0(x, y, 1, v11, a2, 1)
-			sub_543BC0(x, y+1, 1, v11, a2, 4)
-			sub_543BC0(x-1, y, 1, v11, a2, 3)
-			sub_543BC0(x-1, y+1, 1, v11, a2, 6)
-			sub_543BC0(x, y-1, 2, v11, a2, 0)
-			sub_543BC0(x+1, y, 2, v11, a2, 2)
-			sub_543BC0(x-1, y, 2, v11, a2, 5)
-			sub_543BC0(x, y+1, 2, v11, a2, 7)
-		} else if f&1 != 0 {
-			sub_543BC0(x+1, y, 2, v11, a2, 4)
-			sub_543BC0(x+1, y-1, 2, v11, a2, 1)
-			sub_543BC0(x, y, 2, v11, a2, 6)
-			sub_543BC0(x, y-1, 2, v11, a2, 3)
-			sub_543BC0(x, y-1, 1, v11, a2, 0)
-			sub_543BC0(x+1, y, 1, v11, a2, 2)
-			sub_543BC0(x-1, y, 1, v11, a2, 5)
-			sub_543BC0(x, y+1, 1, v11, a2, 7)
-		}
-	}
-	if memmap.Uint32(0x973F18, 22200) == 0 {
-		return 1
-	}
-	return 0
 }
 
 //export nox_xxx_mobActionFlee_544760

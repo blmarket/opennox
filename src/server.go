@@ -748,9 +748,7 @@ func (s *Server) nox_xxx_servEndSession_4D3200() {
 }
 
 func sub_4D3C30() {
-	noxServer.Nox_xxx_free503F40()
-	legacy.Sub_51D0E0()
-	legacy.Sub_502DF0()
+	legacy.MapGen().Close()
 }
 
 func (s *Server) nox_server_loadMapFile_4CF5F0(mname string, noCrypt bool) error {
@@ -766,19 +764,20 @@ func (s *Server) nox_server_loadMapFile_4CF5F0(mname string, noCrypt bool) error
 		mname = alloc.GoString((*byte)(memmap.PtrOff(0x5D4594, 1523080)))
 	} else if strings.HasPrefix(mname, "#") {
 		v3 := datapath.Data()
-		legacy.Sub_4D39F0(v3)
+		mg := legacy.MapGen()
+		mg.Init(v3)
 		v13 := mname[1:]
 		if i := strings.IndexByte(mname, '.'); i > 0 {
 			v13 = v3[:i]
 		}
-		legacy.Sub_4D42E0(v13)
+		mg.SetTheme(v13)
 		v12 := fmt.Sprintf("$%s.map", v13)
 		s.nox_xxx_gameSetMapPath_409D70(v12)
-		if legacy.Nox_xxx_mapGenStart_4D4320() == 0 {
+		if err := mg.Run(); err != nil {
 			s.nox_xxx_mapSwitchLevel_4D12E0(true)
-			return errors.New("nox_xxx_mapGenStart_4D4320 failed")
+			return err
 		}
-		sub_4D3C30()
+		mg.Close()
 		mname = v12
 	}
 	var fname string
@@ -929,7 +928,7 @@ func (s *Server) SwitchMap(fname string) {
 }
 
 func nox_gameModeFromMapPtr(a1 unsafe.Pointer) noxflags.GameFlag {
-	v := (*mapInfoHeader)(a1).Flags
+	v := (*server.MapInfo)(a1).Flags
 	if v&0x4 != 0 {
 		return noxflags.GameModeArena
 	}
@@ -984,7 +983,7 @@ func nox_mapToGameFlags(v int) noxflags.GameFlag {
 }
 
 func nox_xxx_mapGetTypeMB_4CFFA0(a1 unsafe.Pointer) noxflags.GameFlag {
-	val := int32((*mapInfoHeader)(a1).Flags)
+	val := int32((*server.MapInfo)(a1).Flags)
 	return nox_mapToGameFlags(int(val))
 }
 

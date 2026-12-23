@@ -42,11 +42,6 @@ func sub_51A950() C.int {
 	return C.int(memmap.Uint32(0x5D4594, 2388656))
 }
 
-//export sub_51D2C0
-func sub_51D2C0(a1, a2 C.int) C.int {
-	return sub_51D300(a1, a2, C.char(memmap.Uint8(0x973F18, 35972)))
-}
-
 //export nox_xxx_mobGetMoveAttemptTime_534810
 func nox_xxx_mobGetMoveAttemptTime_534810(a1 *nox_object_t) C.int {
 	// Whether the monster moved (of the frame at 508 of its data) for less than 3 seconds.
@@ -99,14 +94,6 @@ func sub_4D0DC0(a1, a2 C.int) C.int {
 func sub_4D0DA0() {
 	clear(memmap.Slice(0x5D4594, 1548452)[:24])
 	clear(memmap.Slice(0x5D4594, 1548428)[:24])
-}
-
-//export sub_4D42E0
-func sub_4D42E0(a1 *C.char) C.uint {
-	// Copies the name a1 (with its end) to 197860.
-	n := C.strlen(a1) + 1
-	copy(memmap.Slice(0x587000, 197860)[:n], unsafe.Slice((*byte)(unsafe.Pointer(a1)), n))
-	return C.uint(n)
 }
 
 //export nox_xxx_setQuest_4D6F60

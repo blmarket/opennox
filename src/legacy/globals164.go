@@ -14,17 +14,6 @@ import (
 // names of the modes of the games and the modifiers, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export sub_521EB0
-func sub_521EB0(a1 *C.nox_mapgen_room_t, a2 *C.nox_mapgen_roomObj_t) C.int {
-	// Whether the object a2 (of its min at 4 and max at 12) is in the rect (at 36) of the room a1,
-	// of halves (of the double precision of the C code).
-	if float64(a2.min.field_0)+0.5 >= float64(a1.rect.field_0) && float64(a2.max.field_0)-0.5 <= float64(a1.rect.field_8) &&
-		float64(a2.min.field_4)+0.5 >= float64(a1.rect.field_4) && float64(a2.max.field_4)-0.5 <= float64(a1.rect.field_C) {
-		return 1
-	}
-	return 0
-}
-
 const guirankFile = "C:\\NoxPost\\src\\client\\Gui\\guirank.c"
 
 //export sub_46DC60

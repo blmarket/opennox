@@ -4,7 +4,10 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestMigratedCustomStructLayouts(t *testing.T) {
@@ -172,14 +175,13 @@ func TestMigratedCustomStructLayouts(t *testing.T) {
 		unsafe.Offsetof(serverFilter316{}.checkVers) != 40 {
 		t.Fatalf("serverFilter316 layout mismatch: size=%d", unsafe.Sizeof(serverFilter316{}))
 	}
-	if unsafe.Offsetof(themeSettings{}.Field68) != 68 ||
-		unsafe.Offsetof(themeSettings{}.PrefabsHead) != 80 ||
-		unsafe.Offsetof(themeSettings{}.PrefabsCount) != 84 ||
-		unsafe.Sizeof(mapGenModName{}) != 60 ||
-		unsafe.Offsetof(mapGenTheme358{}.Field60) != 60 ||
-		unsafe.Offsetof(mapGenTheme363{}.Field12) != 12 ||
-		unsafe.Offsetof(mapGenTheme363{}.Field16) != 16 ||
-		unsafe.Offsetof(mapGenTheme363{}.Prefabs) != 80 {
+	if unsafe.Offsetof(mapgen.Theme{}.GridRadius) != 68 ||
+		unsafe.Offsetof(mapgen.Theme{}.PrefabsHead) != 80 ||
+		unsafe.Offsetof(mapgen.Theme{}.PrefabsCount) != 84 ||
+		unsafe.Sizeof(mapgen.ModName{}) != 60 ||
+		unsafe.Offsetof(mapgen.Theme{}.Debug) != 60 ||
+		unsafe.Offsetof(mapgen.Theme{}.MidHallWidth) != 12 ||
+		unsafe.Offsetof(mapgen.Theme{}.HallWidthVariance) != 16 {
 		t.Fatalf("mapgen theme struct layout mismatch")
 	}
 }
@@ -283,7 +285,7 @@ func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 		t.Fatalf("sub_5227B0 outside = 1 want 0")
 	}
 
-	// Test mapGenSampleRoom with scale=0 (deterministic center) unblocked vs blocked.
+	// Test MapGen().SampleRoom with scale=0 (deterministic center) unblocked vs blocked.
 	room.rect.field_0 = 0
 	room.rect.field_4 = 0
 	room.rect.field_8 = 20
@@ -291,23 +293,23 @@ func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 	room.objs = nil
 	out, freeOut := alloc.New(_Ctype_float2{})
 	defer freeOut()
-	if got := mapGenSampleRoom(room, 0, out); got != 1 {
-		t.Fatalf("mapGenSampleRoom(unblocked) = %d want 1", got)
+	if got := MapGen().SampleRoom((*mapgen.Room)(unsafe.Pointer(room)), 0, (*types.Pointf)(unsafe.Pointer(out))); got != 1 {
+		t.Fatalf("SampleRoom(unblocked) = %d want 1", got)
 	}
 	if out.field_0 != 10 || out.field_4 != 10 {
-		t.Fatalf("mapGenSampleRoom(scale=0) = (%v, %v) want (10, 10)", out.field_0, out.field_4)
+		t.Fatalf("SampleRoom(scale=0) = (%v, %v) want (10, 10)", out.field_0, out.field_4)
 	}
 	// Cover center (10, 10) so all 10 samples collide.
 	obj1.min = _Ctype_float2{field_0: 5, field_4: 5}
 	obj1.max = _Ctype_float2{field_0: 15, field_4: 15}
 	obj1.next = nil
 	room.objs = obj1
-	if got := mapGenSampleRoom(room, 0, out); got != 0 {
-		t.Fatalf("mapGenSampleRoom(fully blocked) = %d want 0", got)
+	if got := MapGen().SampleRoom((*mapgen.Room)(unsafe.Pointer(room)), 0, (*types.Pointf)(unsafe.Pointer(out))); got != 0 {
+		t.Fatalf("SampleRoom(fully blocked) = %d want 0", got)
 	}
 
-	// Test nox_xxx_mapGenPrepareRoom_521990 reads themeSettings fields cleanly.
-	ts, freeTS := alloc.New(themeSettings{})
+	// Test nox_xxx_mapGenPrepareRoom_521990 reads mapgen.Theme fields cleanly.
+	ts, freeTS := alloc.New(mapgen.Theme{})
 	defer freeTS()
 	ts.MidRoomSize = 10
 	ts.RoomVariance = 2

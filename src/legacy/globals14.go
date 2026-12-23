@@ -118,42 +118,6 @@ func nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4 C.int) *C.nox_tile_t {
 	return res
 }
 
-//export sub_520EA0
-func sub_520EA0(a1 C.int) C.int {
-	// Allocates the mapgen grid of 2n+1 cells (n at a1+68) on a side, with their positions from
-	// the center.
-	type mapgenCfg14 struct {
-		_    [68]byte
-		Size uint32
-	}
-	n := (*mapgenCfg14)(intPtr(a1)).Size
-	C.dword_5d4594_2487540 = C.uint32_t(2*n + 1)
-	C.dword_5d4594_2487536 = C.uint32_t(n)
-	C.dword_5d4594_2487532 = C.uint32_t(uintptr(C.calloc(C.size_t(C.dword_5d4594_2487540), 4)))
-	if C.dword_5d4594_2487532 == 0 {
-		return 0
-	}
-	grid := intPtr(C.int(C.dword_5d4594_2487532))
-	size := int32(C.dword_5d4594_2487540)
-	for i := int32(0); i < size; i++ {
-		row := C.calloc(C.size_t(uint32(size)), C.sizeof_nox_mapgen_gridCell_t)
-		unsafe.Slice((*uint32)(grid), size)[i] = uint32(uintptr(row))
-		if row == nil {
-			return 0
-		}
-	}
-	rows := unsafe.Slice((**C.nox_mapgen_gridCell_t)(grid), int(size))
-	for y := int32(0); y < size; y++ {
-		for x := int32(0); x < size; x++ {
-			c := &unsafe.Slice(rows[x], int(size))[y]
-			c.x = C.int(uint32(x) - uint32(C.dword_5d4594_2487536))
-			c.y = C.int(uint32(y) - uint32(C.dword_5d4594_2487536))
-			c.room = nil
-		}
-	}
-	return 1
-}
-
 //export sub_4289D0
 func sub_4289D0(a1 *unsafe.Pointer) unsafe.Pointer {
 	// Frees the buffers (at 134 to 144) of a font.

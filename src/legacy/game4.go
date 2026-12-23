@@ -180,14 +180,6 @@ func nox_xxx_buffGetPower_4FF570(unit *C.nox_object_t, buff C.int) C.char {
 	return C.char(int8(unit.buffs_power[buff]))
 }
 
-//export sub_5049C0
-func sub_5049C0(a1 C.int) C.int {
-	if a1 == 0 {
-		return 0
-	}
-	return C.int(*(*uint32)(unsafe.Pointer(&AsObjectP(intPtr(a1)).ObjNext)))
-}
-
 //export sub_5049E0
 func sub_5049E0(a1 C.int) C.int {
 	if a1 == 0 {

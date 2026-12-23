@@ -18,42 +18,6 @@ import (
 
 var space = internCStr(" ")
 
-//export nox_xxx_mapGenSetRngSeed_526AB0
-func nox_xxx_mapGenSetRngSeed_526AB0(a1 C.uint) { nox_platform_srand(a1) }
-
-//export nox_xxx_mapGenRandFunc_526AC0
-func nox_xxx_mapGenRandFunc_526AC0(a1, a2 C.int) C.int {
-	// A random number of a1 to a2 (of a division of none of the signs, as the C code).
-	res := C.int(uint32(a1) + uint32((a2-a1+1)*C.int(nox_platform_rand()))/0x7FFF)
-	if res > a2 {
-		res = a2
-	}
-	return res
-}
-
-//export nox_xxx_mapGenRandFunc2_526B00
-func nox_xxx_mapGenRandFunc2_526B00(a1, a2 C.int) C.int {
-	// A random number of a1-a2 to a1+a2, of a distribution of a triangle.
-	if a2 == 0 {
-		return a1
-	}
-	v3 := 10000 / a2
-	var v4, v5 C.int
-	for {
-		for {
-			v4 = nox_xxx_mapGenRandFunc_526AC0(-a2, a2)
-			v5 = nox_xxx_mapGenRandFunc_526AC0(0, 10000/a2)
-			if v5 < v3*(a2-v4)/a2 {
-				break
-			}
-		}
-		if v5 < v3*(v4+a2)/a2 {
-			break
-		}
-	}
-	return v4 + a1
-}
-
 //export sub_5365B0
 func sub_5365B0(a1 *C.char, a2 C.int) C.int {
 	// Parses the sounds (at 36 and 40) of the words of a1.

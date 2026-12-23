@@ -221,14 +221,6 @@ func nox_xxx_decayDestroy_5117B0() C.int {
 	return res
 }
 
-//export sub_521290
-func sub_521290(a1 *C.int2) *C.nox_mapgen_room_t {
-	if c := sub_520E60(a1); c != nil {
-		return c.room
-	}
-	return nil
-}
-
 //export sub_5375A0
 func sub_5375A0(a1 C.int) {
 	// Removes the object (of the flag 1 at 464) from the list (by 460).

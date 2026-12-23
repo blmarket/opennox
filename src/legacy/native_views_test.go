@@ -8,6 +8,7 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 // Native offsets are independent of the Go layout. Check the start of each
@@ -400,13 +401,13 @@ func TestNativeFieldOffsets(t *testing.T) {
 	check(scoreReport{}, map[string]uintptr{"Count": 0, "ID": 4, "Tournament": 16, "Duration": 20, "Scenario": 24, "Name": 280, "Names": 536, "IP": 540, "Scores": 572, "Class": 576})
 	check(reportPlayer{}, map[string]uintptr{"IP": 12, "Connection": 16, "Class": 20, "CMP": 21, "Time": 24, "PAR": 28})
 	check(shopGridSlot281{}, map[string]uintptr{"Drawable": 0, "Count": 4, "Items": 8, "Cost": 136})
-	check(themeSettings{}, map[string]uintptr{"MidHallLength": 4, "UseDoors": 56, "MapSize": 64, "Seed": 76, "Decor": 88, "Exits": 216, "ExitCount": 472, "AmbientLight": 536, "Spells": 548, "SpellCount": 1096, "ItemSets": 1100})
+	check(mapgen.Theme{}, map[string]uintptr{"MidHallLength": 4, "UseDoors": 56, "MapSize": 64, "Seed": 76, "Decor": 88, "Exits": 216, "ExitCount": 472, "AmbientLight": 536, "Spells": 548, "SpellCount": 1096, "ItemSets": 1100})
 	check(server.DoorUpdateData{}, map[string]uintptr{"Field28": 28, "Velocity": 32, "Next": 36, "Direction": 40})
 	check(spriteTrail{}, map[string]uintptr{"Points": 8, "Count": 56})
 	for _, tc := range []struct {
 		v    any
 		size uintptr
-	}{{gameReport{}, 640}, {scoreReport{}, 580}, {reportPlayer{}, 32}, {themeDecorGroup{}, 32}, {themeSettings{}, 0x45c}} {
+	}{{gameReport{}, 640}, {scoreReport{}, 580}, {reportPlayer{}, 32}, {mapgen.DecorGroup{}, 32}, {mapgen.Theme{}, 0x45c}} {
 		if got := reflect.TypeOf(tc.v).Size(); got != tc.size {
 			t.Errorf("%T size = %d, want %d", tc.v, got, tc.size)
 		}

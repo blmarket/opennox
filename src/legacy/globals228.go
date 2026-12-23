@@ -72,13 +72,6 @@ func nox_xxx_readStr_517090(a1 *C.FILE, a2 *C.uint8_t) C.int {
 	return readWord(a1, a2, func(f *C.FILE) { sub_517140(f) }, false)
 }
 
-//export sub_51E570
-func sub_51E570(a1 *C.FILE, a2 *C.uint8_t) C.int {
-	// Reads a word of the file of the mapgen a1 to a2 (of the comments skipped to the ends of
-	// their lines, and of the new lines counted): 1, or 0 of a last error set.
-	return readWord(a1, a2, func(f *C.FILE) { sub_51E630(f) }, true)
-}
-
 //export nox_xxx_parseString_409470
 func nox_xxx_parseString_409470(a1 *C.FILE, a2 *C.uint8_t) C.int {
 	// Reads a word of the binfile a1 to a2 (of the comments skipped by its skip of a line): 1, or
@@ -86,16 +79,3 @@ func nox_xxx_parseString_409470(a1 *C.FILE, a2 *C.uint8_t) C.int {
 	return readWord(a1, a2, func(f *C.FILE) { nox_binfile_skipLine_409520(f) }, false)
 }
 
-//export sub_502A50
-func sub_502A50(a1 *C.char) C.int {
-	// Closes the file of the prefabs of the mapgen, and sets its path (of the buffer at
-	// dword_5d4594_1599588) to a1, of up to 0x7FF bytes (of zeroes past it): 1; or to the empty
-	// string (of the byte at 1599608) of none: 0.
-	sub_502DF0()
-	if a1 != nil {
-		C.strncpy((*C.char)(C.dword_5d4594_1599588), a1, C.size_t(len(mapPathBuffer{})-1))
-		return 1
-	}
-	(*mapPathBuffer)(C.dword_5d4594_1599588)[0] = memmap.Uint8(0x5D4594, 1599608)
-	return 0
-}

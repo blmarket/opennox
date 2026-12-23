@@ -136,9 +136,6 @@ func nox_common_maplist_first_4D09B0() *C.nox_map_list_item {
 	return (*C.nox_map_list_item)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&C.nox_common_maplist)))
 }
 
-//export sub_4D42C0
-func sub_4D42C0() C.int { return C.int(C.dword_5d4594_1550916) }
-
 //export sub_4D71E0
 func sub_4D71E0(a1 C.int) C.int {
 	C.dword_5d4594_1556136 = C.uint32_t(a1)
@@ -161,29 +158,6 @@ func nox_server_netCodeCache_nextUnused_4ECEF0() C.int {
 	}
 	netCodeCache.firstFreeObject = (*netCodeCacheEntry)(intPtr(C.int(res))).prev
 	return C.int(res)
-}
-
-//export sub_5029F0
-func sub_5029F0(a1 C.int) C.int {
-	if a1 < 0 || int32(a1) > int32(C.dword_5d4594_1599596) {
-		return 0
-	}
-	// The legacy API also accepts the address just past the final entry.
-	return C.int(C.dword_5d4594_1599576) + C.int(unsafe.Sizeof(prefabEntries()[0]))*a1
-}
-
-//export sub_502A20
-func sub_502A20() C.int { return C.int(C.dword_5d4594_1599596) }
-
-//export sub_502AB0
-func sub_502AB0(a1 *C.char) C.int {
-	dst := (*mapPathBuffer)(C.dword_5d4594_1599592)
-	if a1 == nil {
-		dst[0] = memmap.Uint8(0x5D4594, 1599612)
-		return 0
-	}
-	C.strncpy((*C.char)(unsafe.Pointer(&dst[0])), a1, C.size_t(len(dst)-1))
-	return 1
 }
 
 //export sub_5049D0
@@ -227,41 +201,6 @@ func sub_512E80(a1 *C.wchar2_t) C.int {
 		C.dword_5d4594_1599628 = v
 	}
 	return C.int(v - 1)
-}
-
-//export sub_51D0E0
-func sub_51D0E0() { C.dword_5d4594_2487244 = 0 }
-
-//export nox_xxx_mapGenGetTopRoom_521710
-func nox_xxx_mapGenGetTopRoom_521710() *C.nox_mapgen_room_t {
-	return (*C.nox_mapgen_room_t)(intPtr(C.int(C.dword_5d4594_2487560)))
-}
-
-//export sub_5259E0
-func sub_5259E0() C.int { return C.int(C.dword_5d4594_2487576) }
-
-//export sub_526AA0
-func sub_526AA0(a1 C.int) *C.nox_mapgen_prefabName_t {
-	// Legacy ABI permits signed/negative indices (e.g. -1) relative to the base pointer.
-	return (*C.nox_mapgen_prefabName_t)(unsafe.Add(intPtr(C.int(C.dword_5d4594_2487672)), int(unsafe.Sizeof(C.nox_mapgen_prefabName_t{}))*int(a1))) //pointeraudit:ignore ABI permits negative indexes relative to an interior pointer.
-}
-
-//export sub_526C40
-func sub_526C40(a1 C.int) C.int {
-	if a1 != 1 && a1 != 0 {
-		return 0
-	}
-	C.dword_5d4594_3835364 = C.uint32_t(a1)
-	return 1
-}
-
-//export sub_526C80
-func sub_526C80(a1 C.int) C.int {
-	if a1 != 1 && a1 != 0 {
-		return 0
-	}
-	C.dword_5d4594_3835368 = C.uint32_t(a1)
-	return 1
 }
 
 //export sub_537740

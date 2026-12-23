@@ -262,12 +262,13 @@ func mainloopConnectOrHost() (again bool, _ error) {
 		return false, nil
 	}
 	if noxflags.HasGame(noxflags.GameHost) && noxflags.HasGame(noxflags.GameFlag23) && noxflags.HasEngine(noxflags.EngineFlag1) {
-		legacy.Sub_4D39F0(datapath.Data())
-		if legacy.Nox_xxx_mapGenStart_4D4320() == 0 {
+		mg := legacy.MapGen()
+		mg.Init(datapath.Data())
+		if err := mg.Run(); err != nil {
 			noxServer.nox_xxx_mapSwitchLevel_4D12E0(false)
 			return false, nil
 		}
-		sub_4D3C30()
+		mg.Close()
 		noxflags.UnsetGame(noxflags.GameFlag23)
 	}
 	err := CONNECT_OR_HOST()

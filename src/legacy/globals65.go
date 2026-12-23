@@ -23,11 +23,6 @@ func sub_4D0DE0(a1 C.int) C.int {
 	return C.int(memmap.Uint32(0x5D4594, uintptr(1548452+4*sub_4D0D50(a1))))
 }
 
-//export sub_523960
-func sub_523960(a1 C.int) C.int {
-	return C.int(memmap.Uint32(0x587000, uintptr(254952+4*a1)))
-}
-
 //export sub_4D0D70
 func sub_4D0D70() C.int {
 	return C.int(bool2int(memmap.Uint32(0x5D4594, 1548484) != 0 || noxflags.HasEngine(noxflags.EngineNoRendering)))

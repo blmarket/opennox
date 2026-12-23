@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestQuestRecordOffsets(t *testing.T) {
@@ -50,7 +51,7 @@ func TestQuestRecordOffsets(t *testing.T) {
 	if unsafe.Offsetof(playerInfoLookup280{}.Team) != 1 || unsafe.Offsetof(playerInfoLookup280{}.Name) != 2 {
 		t.Fatal("player info lookup layout")
 	}
-	if unsafe.Offsetof(mapgenParams279{}.DebugCrystals) != 60 || unsafe.Offsetof(mapgenParams279{}.Exits) != 216 || unsafe.Offsetof(mapgenParams279{}.ExitCnt) != 472 || unsafe.Offsetof(mapgenParams279{}.ExitName) != 476 || unsafe.Offsetof(mapgenParams279{}.Field536) != 536 {
+	if unsafe.Offsetof(mapgen.Theme{}.Debug) != 60 || unsafe.Offsetof(mapgen.Theme{}.Exits) != 216 || unsafe.Offsetof(mapgen.Theme{}.ExitCount) != 472 || unsafe.Offsetof(mapgen.Theme{}.ExitLinkData) != 476 || unsafe.Offsetof(mapgen.Theme{}.AmbientLight) != 536 {
 		t.Fatal("mapgen params layout")
 	}
 }

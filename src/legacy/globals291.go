@@ -707,33 +707,6 @@ func nox_xxx_playerCursorScanFn_54AFB0(a1 C.int, a2 *C.float) {
 	}
 }
 
-//export sub_54BA60
-func sub_54BA60(a1, a2, a3, a4 C.int) C.int {
-	v4 := int32(memmap.Uint32(0x5D4594, 2491608))
-	if v4 > 0 {
-		for v5 := int32(0); v5 < int32(memmap.Uint32(0x5D4594, 2491608)); v5++ {
-			if C.sub_521200((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, uintptr(2491612+4*v5))))) != nil {
-				if memmap.Uint32(0x5D4594, 2491608) > 0 {
-					for v10 := int32(0); v10 < int32(memmap.Uint32(0x5D4594, 2491608)); v10++ {
-						C.sub_521A10((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, uintptr(2491612+4*v10)))))
-					}
-				}
-				return 0
-			}
-			v4 = int32(memmap.Uint32(0x5D4594, 2491608))
-		}
-	}
-	if v4 > 0 {
-		for v7 := int32(0); v7 < int32(memmap.Uint32(0x5D4594, 2491608)); v7++ {
-			C.nox_xxx_mapGenAddNewRoom_521730((*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, uintptr(2491612+4*v7)))))
-		}
-	}
-	C.sub_521A70((*C.nox_mapgen_room_t)(intPtr(a1)), (*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, 2491612))), a3)
-	lastIdx := memmap.Uint32(0x5D4594, 2491608)
-	C.sub_521A70((*C.nox_mapgen_room_t)(intPtr(a2)), (*C.nox_mapgen_room_t)(u32Ptr(memmap.Uint32(0x5D4594, uintptr(2491608+4*lastIdx)))), a4)
-	return 1
-}
-
 //export nox_xxx_diePolyp_54CB10
 func nox_xxx_diePolyp_54CB10(a1 C.int) {
 	p1 := intPtr(a1)

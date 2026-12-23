@@ -28,38 +28,12 @@ import (
 // images, monster definitions, and lists of maps and walls, ported to Go. They keep their C names
 // and signatures, for the C code that calls them.
 
-//export nox_xxx_mapgenAllocBuffer_5213E0
-func nox_xxx_mapgenAllocBuffer_5213E0() C.int {
-	C.dword_5d4594_2487556 = C.uint32_t(uintptr(unsafe.Pointer(nativeAlloc[[8192]byte]())))
-	return C.int(bool2int(C.dword_5d4594_2487556 != 0))
-}
-
-//export nox_xxx_mapgenFreeBuffer_521400
-func nox_xxx_mapgenFreeBuffer_521400() {
-	C.free(intPtr(C.int(C.dword_5d4594_2487556)))
-}
-
-//export sub_526A90
-func sub_526A90() {
-	C.free(intPtr(C.int(C.dword_5d4594_2487672)))
-}
-
 //export sub_4896E0
 func sub_4896E0() C.int {
 	if C.dword_5d4594_1193360 != 0 {
 		C.free(intPtr(C.int(C.dword_5d4594_1193360)))
 	}
 	return 1
-}
-
-//export sub_520F80
-func sub_520F80() {
-	// Frees the rows (of dword_5d4594_2487540) of the mapgen grid, and the grid.
-	grid := intPtr(C.int(C.dword_5d4594_2487532))
-	for i := 0; i < int(int32(C.dword_5d4594_2487540)); i++ {
-		C.free(unsafe.Slice((*unsafe.Pointer)(grid), int32(C.dword_5d4594_2487540))[i])
-	}
-	C.free(grid)
 }
 
 //export nox_xxx_tileAlloc_410F60_init
@@ -112,28 +86,6 @@ func nox_xxx_monsterListFree_5174F0() *C.uint32_t {
 		}
 		C.nox_monsterBin_head_2386924 = nil
 	}
-	return (*C.uint32_t)(unsafe.Pointer(p))
-}
-
-//export sub_521A10
-func sub_521A10(lpMem *C.nox_mapgen_room_t) {
-	for o := lpMem.objs; o != nil; {
-		next := o.next
-		C.free(unsafe.Pointer(o))
-		o = next
-	}
-	C.free(unsafe.Pointer(lpMem))
-}
-
-//export nox_xxx_mapGenFreeTopRoom_521A40
-func nox_xxx_mapGenFreeTopRoom_521A40() *C.uint32_t {
-	p := (*C.nox_mapgen_room_t)(intPtr(C.int(C.dword_5d4594_2487560)))
-	for p != nil {
-		next := p.next
-		sub_521A10(p)
-		p = next
-	}
-	C.dword_5d4594_2487560 = 0
 	return (*C.uint32_t)(unsafe.Pointer(p))
 }
 

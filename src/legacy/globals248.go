@@ -14,7 +14,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of the starts of the blocks of the shields of the monsters, the skips of the scripts
@@ -87,54 +86,3 @@ func nox_xxx_mapgenMakeScript_502790(a1 *C.FILE, a2 *C.char) C.int {
 	return C.int(v7)
 }
 
-//export sub_526950
-func sub_526950() *C.char {
-	// Makes the table of the names of the prefabs (at 2487672, of their count at 2487676; of 64
-	// bytes: the names and their flags at 60) of the names of sub_5029F0 (of the count of
-	// sub_502A20): of the bits of the flags of the letters (at 255032) in the third part of "-" of
-	// the names (of strtok). Its result is the count as a pointer, the table of a count of none,
-	// or nil for a table not allocated (of a count of none then).
-	v0 := sub_502A20()
-	C.dword_5d4594_2487676 = C.uint32_t(v0)
-	result := C.calloc(C.size_t(v0), 64)
-	C.dword_5d4594_2487672 = C.uint32_t(uintptr(result))
-	if result == nil {
-		C.dword_5d4594_2487676 = 0
-		return nil
-	}
-	// (The count of the check of the C code is unsigned: of the negative ones, the allocs fail.)
-	if C.dword_5d4594_2487676 == 0 {
-		return (*C.char)(result)
-	}
-	// (The name is copied to a buffer of C memory for strtok, which keeps its place in it, as in
-	// the buffer of the stack of the C code.)
-	buf, free := alloc.New([256]C.char{})
-	defer free()
-	v8 := &buf[0]
-	sep := internCStr("-")
-	// (The C code reads the table at 2487672 again for the copies of the names and the entries past
-	// the first: of the table allocated, which the loop does not change.)
-	type prefabEntry248 struct {
-		Name  [60]C.char
-		Flags uint32
-	}
-	ents := unsafe.Slice((*prefabEntry248)(result), int(v0))
-	for v7 := int32(0); ; {
-		ent := &ents[v7]
-		C.strcpy(v8, (*C.char)(intPtr(sub_5029F0(C.int(v7)))))
-		C.strcpy(&ent.Name[0], v8)
-		C.strtok(v8, sep)
-		C.strtok(nil, sep)
-		if v4 := C.strtok(nil, sep); v4 != nil {
-			for v5 := uintptr(0); memmap.Uint8(0x587000, 255032+v5) != 0; v5++ {
-				if C.strchr(v4, C.int(C.char(memmap.Uint8(0x587000, 255032+v5)))) != nil {
-					ent.Flags |= 1 << v5
-				}
-			}
-		}
-		v7++
-		if v7 >= int32(C.dword_5d4594_2487676) {
-			return (*C.char)(unsafe.Pointer(uintptr(v7))) //pointeraudit:ignore The C return type carries the prefab count.
-		}
-	}
-}

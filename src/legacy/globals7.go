@@ -292,49 +292,6 @@ func nox_xxx_tileCheckImageVari_51D570(a1 C.int) C.int {
 	return 0
 }
 
-//export sub_51DE30
-func sub_51DE30(a1, a2, a3 *C.uint32_t) C.int {
-	// Pops the last of the triples at 0x973F18+16200.
-	if int32(C.dword_5d4594_2487248) <= 0 {
-		return 0
-	}
-	C.dword_5d4594_2487248--
-	off := uintptr(12 * C.dword_5d4594_2487248)
-	*a1 = C.uint32_t(memmap.Uint32(0x973F18, 16200+off))
-	*a2 = C.uint32_t(memmap.Uint32(0x973F18, 16204+off))
-	*a3 = C.uint32_t(memmap.Uint32(0x973F18, 16208+off))
-	return 1
-}
-
-//export sub_520E60
-func sub_520E60(a1 *C.int2) *C.nox_mapgen_gridCell_t {
-	off := int32(C.dword_5d4594_2487536)
-	x, y := off+int32(a1.field_0), off+int32(a1.field_4)
-	n := int32(C.dword_5d4594_2487540)
-	if x < 0 || x >= n || y < 0 || y >= n {
-		return nil
-	}
-	rows := unsafe.Slice((**C.nox_mapgen_gridCell_t)(intPtr(C.int(C.dword_5d4594_2487532))), int(n))
-	row := unsafe.Slice(rows[x], int(n))
-	return &row[y]
-}
-
-//export sub_5268F0
-func sub_5268F0(a1 *C.char) C.int {
-	// The index of the prefab with the name a1.
-	n := int32(C.dword_5d4594_2487676)
-	if n <= 0 {
-		return -1
-	}
-	prefabs := unsafe.Slice((*C.nox_mapgen_prefabName_t)(intPtr(C.int(C.dword_5d4594_2487672))), int(n))
-	for i := range prefabs {
-		if cstrEq(unsafe.Pointer(&prefabs[i]), unsafe.Pointer(a1)) {
-			return C.int(i)
-		}
-	}
-	return -1
-}
-
 //export sub_537700
 func sub_537700() *C.nox_object_t {
 	// Takes the first object of the list (by 460).

@@ -163,41 +163,6 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *C.uchar, expecte
 	}
 }
 
-//export sub_502E70
-func sub_502E70(a1 C.int) C.double {
-	if int32(a1) < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
-		return -1.0
-	}
-	return C.double(prefabEntries()[a1].field_64)
-}
-
-//export sub_502EA0
-func sub_502EA0(a1 C.int) C.double {
-	if int32(a1) < 0 || int32(a1) >= int32(C.dword_5d4594_1599596) {
-		return -1.0
-	}
-	return C.double(prefabEntries()[a1].field_68)
-}
-
-//export sub_503EC0
-func sub_503EC0(a1 C.int, a2 *C.float) C.int {
-	if C.dword_5d4594_1599480 != C.dword_5d4594_3835396 || int32(C.dword_5d4594_1599480) == -1 ||
-		C.dword_5d4594_1599476 == 1 {
-		return 0
-	}
-	a1a := C.float2{
-		field_0: C.float(float64(memmap.Int32(0x5D4594, 1599508))),
-		field_4: C.float(float64(memmap.Int32(0x5D4594, 1599512))),
-	}
-	var a2a, v4 C.float2
-	sub_4D3E30(&a1a, &a2a)
-	sub_4D3E30((*C.float2)(unsafe.Pointer(&AsObjectP(intPtr(a1)).PosVec)), &v4)
-	out := unsafe.Slice((*float32)(unsafe.Pointer(a2)), 2)
-	out[0] = float32(float64(v4.field_0) - float64(a2a.field_0))
-	out[1] = float32(float64(v4.field_4) - float64(a2a.field_4))
-	return 1
-}
-
 //export sub_504910
 func sub_504910(a1, a2 C.int) C.int {
 	type prefabObjNode struct {
@@ -455,29 +420,3 @@ func sub_51B810(a1p *nox_object_t) {
 	nox_xxx_objectUnkUpdateCoords_4E7290((*nox_object_t)(p1))
 }
 
-//export nox_xxx_mapGenRoundFloatToPtr_520DF0
-func nox_xxx_mapGenRoundFloatToPtr_520DF0(a1 *C.float2, a2 *C.uint32_t) C.longlong {
-	v2 := 0.5
-	if float64(a1.field_0) < 0.0 {
-		v2 = -0.5
-	}
-	out := unsafe.Slice((*uint32)(unsafe.Pointer(a2)), 2)
-	out[0] = uint32(int64(float64(a1.field_0)*0.030743772 + v2))
-	v3 := 0.5
-	if float64(a1.field_4) < 0.0 {
-		v3 = -0.5
-	}
-	res := int64(float64(a1.field_4)*0.030743772 + v3)
-	out[1] = uint32(res)
-	return C.longlong(res)
-}
-
-//export nox_xxx_mapGenUpdateRoomRect_521850
-func nox_xxx_mapGenUpdateRoomRect_521850(a1 *C.nox_mapgen_room_t) C.int {
-	v2 := float32(float64(a1.size.field_0) + float64(a1.pos.field_0))
-	a1.rect.field_0 = a1.pos.field_0
-	a1.rect.field_4 = a1.pos.field_4
-	a1.rect.field_8 = C.float(v2)
-	a1.rect.field_C = C.float(float32(float64(a1.size.field_4) + float64(a1.pos.field_4)))
-	return C.int(uintptr(unsafe.Pointer(a1)))
-}

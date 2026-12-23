@@ -96,49 +96,6 @@ func sub_510000(a1 *C.nox_trade_session_t) {
 	alloc.AsClass(C.nox_alloc_tradeSession_2386492).FreeObjectFirst(unsafe.Pointer(a1))
 }
 
-//export sub_504A10
-func sub_504A10(a1 C.int) C.int {
-	// Removes the unit a1 from the list of units (and from the list of objects, by 444 and 448),
-	// and frees it.
-	if a1 == 0 {
-		return 0
-	}
-	n := (*C.nox_dblLinkedList)(C.dword_5d4594_1599540)
-	if n == nil {
-		return 0
-	}
-	for C.int(uintptr(n.value)) != a1 {
-		n = (*C.nox_dblLinkedList)(n.next)
-		if n == nil {
-			return 0
-		}
-	}
-	if next := (*C.nox_dblLinkedList)(n.next); next != nil {
-		next.prev = n.prev
-	}
-	if prev := (*C.nox_dblLinkedList)(n.prev); prev != nil {
-		prev.next = n.next
-	}
-	if unsafe.Pointer(n) == C.dword_5d4594_1599540 {
-		C.dword_5d4594_1599540 = n.next
-	}
-	type objLinks21 struct {
-		_    [444]byte
-		Next uint32
-		Prev uint32
-	}
-	links := (*objLinks21)(n.value)
-	if v := intPtr(C.int(links.Next)); v != nil {
-		(*objLinks21)(v).Prev = links.Prev
-	}
-	if v := intPtr(C.int(links.Prev)); v != nil {
-		(*objLinks21)(v).Next = links.Next
-	}
-	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(n.value))
-	C.free(unsafe.Pointer(n))
-	return 1
-}
-
 //export nox_xxx_decay_511750
 func nox_xxx_decay_511750() {
 	// Removes the objects of the list of decays (by 468) to decay now (at 136, or with 492), and

@@ -67,11 +67,6 @@ func sub_4D3C70() *C.uchar {
 	return (*C.uchar)(memmap.PtrOff(0x973F18, 35912))
 }
 
-//export nox_xxx_getRandMapName_4D4310
-func nox_xxx_getRandMapName_4D4310() *C.char {
-	return (*C.char)(memmap.PtrOff(0x587000, 197860))
-}
-
 //export sub_4D6940
 func sub_4D6940() *C.char {
 	return (*C.char)(memmap.PtrOff(0x973F18, 3838))

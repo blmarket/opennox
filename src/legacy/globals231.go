@@ -18,17 +18,6 @@ import (
 // WOL and of the options and the players of the options of the server, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_mapGenFreeStr_51F1F0
-func nox_xxx_mapGenFreeStr_51F1F0(lpMem *C.nox_mapgen_itemSet_t) {
-	// Frees the item set: its lists of non-zero counts, and itself.
-	for i := 0; i < 4; i++ {
-		if lpMem.list_cnt[i] != 0 {
-			C.free(unsafe.Pointer(lpMem.lists[i]))
-		}
-	}
-	C.free(unsafe.Pointer(lpMem))
-}
-
 //export nox_xxx_draw_44C780
 func nox_xxx_draw_44C780(a1 C.int) unsafe.Pointer {
 	// Frees the images (if any) of the table at a1: its pointers at 0 to 12 and at 20 to 32 (not

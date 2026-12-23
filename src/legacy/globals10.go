@@ -291,42 +291,6 @@ func nox_xxx_unit_511810(a1 *C.nox_object_t) {
 	}
 }
 
-//export sub_51DD50
-func sub_51DD50(a1, a2, a3, a4 C.int) {
-	// Adds the edge (a1, a2, a3) to the stack (of up to 500, at 0x973F18+16200) of the walls to
-	// fix, if the tile there is a4 and it is not there.
-	type wallFixEntry struct {
-		X, Y, Edge C.int
-	}
-	if a1 <= 0 || a1 >= 127 || a2 <= 0 || a2 >= 127 {
-		return
-	}
-	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
-	row := unsafe.Slice(rows[a1], int(a2)+1)
-	cell := &row[a2]
-	v4 := a3
-	if !(a3&2 != 0 && a4 == cell.field_6 || v4&1 != 0 && a4 == cell.field_1) {
-		return
-	}
-	if !((v4&1 == 0 || a2 != 1) && (a3&2 == 0 || a1 != 1)) {
-		return
-	}
-	n := int32(C.dword_5d4594_2487248)
-	for v5 := int32(0); v5 < n; v5++ {
-		e := (*wallFixEntry)(memmap.PtrOff(0x973F18, uintptr(16200+12*v5)))
-		if e.X == a1 && e.Y == a2 && e.Edge == v4 {
-			return
-		}
-	}
-	if C.dword_5d4594_2487248 >= 500 {
-		*memmap.PtrUint32(0x973F18, 22200) = 1
-		return
-	}
-	off := uintptr(uint32(12 * C.dword_5d4594_2487248))
-	C.dword_5d4594_2487248++
-	*(*wallFixEntry)(memmap.PtrOff(0x973F18, 16200+off)) = wallFixEntry{X: a1, Y: a2, Edge: v4}
-}
-
 //export sub_4D10F0
 func sub_4D10F0(a1 *C.char) {
 	// Marks the use of the entry (of 32 bytes, at 0x5D4594+1525132) with the name a1, and of the

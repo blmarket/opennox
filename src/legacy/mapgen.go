@@ -1,11 +1,13 @@
 package legacy
 
 import "C"
-import "unsafe"
+import (
+	"unsafe"
 
-var (
-	Nox_xxx_mapGenMakeInfo_4D5DB0 func(p unsafe.Pointer)
+	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_xxx_mapGenMakeInfo_4D5DB0
-func nox_xxx_mapGenMakeInfo_4D5DB0(p unsafe.Pointer) { Nox_xxx_mapGenMakeInfo_4D5DB0(p) }
+func nox_xxx_mapGenMakeInfo_4D5DB0(p unsafe.Pointer) {
+	MapGen().FillMapInfo((*server.MapInfo)(p))
+}

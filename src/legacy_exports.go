@@ -60,7 +60,6 @@ func init() {
 	legacy.Sub_4AAA10 = sub_4AAA10
 	legacy.Nox_new_window_from_file = nox_new_window_from_file
 	legacy.Sub_445B40 = clientLoadCoopAuto445B40
-	legacy.Nox_xxx_mapGenMakeInfo_4D5DB0 = nox_xxx_mapGenMakeInfo_4D5DB0
 	legacy.Nox_common_checkMapFile = nox_common_checkMapFile
 	legacy.Nox_xxx_mapWriteSectionsMB_426E20 = nox_xxx_mapWriteSectionsMB_426E20
 	legacy.NetworkLogPrint = networkLogPrint
