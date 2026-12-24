@@ -1,5 +1,7 @@
 package legacy
 
+import "github.com/opennox/opennox/v1/server/mapio"
+
 // Coordinates are unsigned 16-bit words in the legacy drawing API.
 type orbEndpoints struct{ TargetX, TargetY, X, Y uint16 }
 
@@ -16,15 +18,7 @@ type tilePlacement struct {
 	Field24, Field28           uint32
 }
 
-type savedName struct {
-	Field0             uint32
-	Name               [100]byte
-	Values             [3]byte
-	_                  [23]byte
-	Field130           byte
-	_                  byte
-	Field132, Field136 uint32
-}
+type savedName = mapio.SavedName
 
 // mapCorners is sorted into top, left, right and bottom by sub_4D3C80.
 // The original comparisons mix unsigned coordinates with signed temporaries.

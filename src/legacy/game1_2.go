@@ -16,46 +16,6 @@ import (
 // Functions of GAME1_2.c, client__gui__window.c and GAME1_3.c, ported to Go. They keep their C
 // names and signatures, for the C code that calls them.
 
-//export sub_428170
-func sub_428170(a1 unsafe.Pointer, a2 *C.int4) C.int {
-	// The bounds of the two points, in the map. A field (uint32_t) and a local (int) are compared
-	// unsigned, as in C.
-	a := (*mapCorners)(unsafe.Pointer(a1))
-	if v2 := a[0].Y; v2 >= a[3].Y {
-		a2.field_C = C.int(v2)
-		a2.field_4 = C.int(a[3].Y)
-	} else {
-		a2.field_4 = C.int(v2)
-		a2.field_C = C.int(a[3].Y)
-	}
-	if v3 := a[1].X; v3 >= a[2].X {
-		a2.field_8 = C.int(v3)
-		a2.field_0 = C.int(a[2].X)
-	} else {
-		a2.field_0 = C.int(v3)
-		a2.field_8 = C.int(a[2].X)
-	}
-	if a2.field_0 < 0 {
-		a2.field_0 = 0
-	}
-	if a2.field_4 < 0 {
-		a2.field_4 = 0
-	}
-	if a2.field_8 >= 5888 {
-		a2.field_8 = 5887
-	}
-	if a2.field_C >= 5888 {
-		a2.field_C = 5887
-	}
-	return 0
-}
-
-//export nox_xxx_pointInRect_4281F0
-func nox_xxx_pointInRect_4281F0(a1 *C.int2, a2 *C.int4) C.int {
-	return C.int(bool2int(a1.field_0 >= a2.field_0 && a1.field_0 <= a2.field_8 &&
-		a1.field_4 >= a2.field_4 && a1.field_4 <= a2.field_C))
-}
-
 //export sub_42A970
 func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 	// Compresses *a3 bytes of a1 to a2 with runs: an escape (the first byte not used, or the least

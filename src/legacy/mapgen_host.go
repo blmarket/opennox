@@ -93,6 +93,8 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapgen"
+	"github.com/opennox/opennox/v1/server/mapio"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 var (
@@ -348,7 +350,7 @@ func (legacyMapGenHost) SortMapCorners(corners *mapgen.MapCorners) {
 	C.sub_4D3C80((*C.uint32_t)(unsafe.Pointer(corners)))
 }
 func (legacyMapGenHost) ComputeMapBounds(corners *mapgen.MapCorners, out *mapgen.Int4) {
-	C.sub_428170(unsafe.Pointer(corners), (*C.int4)(unsafe.Pointer(out)))
+	mapio.ComputeMapBounds((*mapio.MapCorners)(unsafe.Pointer(corners)), (*mapio.Int4)(unsafe.Pointer(out)))
 }
 func (legacyMapGenHost) MapSetWallSize(sz *mapgen.Int2) {
 	C.nox_xxx_mapWall_426A80((*C.int)(unsafe.Pointer(sz)))
@@ -365,19 +367,19 @@ func (legacyMapGenHost) CallObjectXFer(obj *server.Object, bounds *mapgen.Int4) 
 	return int(C.mg_call_xfer((*C.uint32_t)(unsafe.Pointer(obj)), (*C.int4)(unsafe.Pointer(bounds))))
 }
 func (legacyMapGenHost) PlaceLoadedObject(obj *server.Object, flags int, bounds *mapgen.Int4) {
-	C.nox_xxx_servMapLoadPlaceObj_4F3F50((*C.nox_object_t)(unsafe.Pointer(obj)), C.int(flags), unsafe.Pointer(bounds))
+	legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(C.int(flags))), (*xfer.Int2)(unsafe.Pointer(bounds)))
 }
 func (legacyMapGenHost) InterestingXFer(bounds *mapgen.Int4, nextExtent uint32) uint32 {
-	return uint32(C.nox_xxx_interesting_xfer_4D0010((*C.uint32_t)(unsafe.Pointer(bounds)), C.int(nextExtent)))
+	return uint32(legacyXFerCodec.InterestingXFer((*xfer.Int2)(unsafe.Pointer(bounds)), int32(nextExtent)))
 }
 func (legacyMapGenHost) TileInitMerge(dx, dy int32) int {
-	return int(nox_xxx_tileInit_504150(C.int(dx), C.int(dy)))
+	return legacyMapIO.MergePendingTiles(dx, dy)
 }
 func (legacyMapGenHost) WallInitMerge(dx, dy int32) int {
-	return int(sub_504330(C.int(dx), C.int(dy)))
+	return legacyMapIO.MergePendingWalls(dx, dy)
 }
 func (legacyMapGenHost) PolygonInitMerge(dx, dy int32) int {
-	return int(sub_504560(C.int(dx), C.int(dy)))
+	return legacyMapIO.MergePendingWaypoints(dx, dy)
 }
 func (legacyMapGenHost) WaypointInitMerge(dx, dy uint32) int {
 	return int(C.sub_504720(C.uint(dx), C.uint(dy)))

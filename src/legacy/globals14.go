@@ -36,16 +36,6 @@ import (
 // subtiles and the mapgen grid, and delete journal quests by patterns, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export sub_421B10
-func sub_421B10() *C.uint32_t {
-	sub_421430()
-	sub_421010()
-	res := sub_420C70()
-	*memmap.PtrUint32(0x5D4594, 588076) = 1
-	*memmap.PtrUint16(0x5D4594, 588072) = 0
-	return (*C.uint32_t)(unsafe.Pointer(res))
-}
-
 //export sub_49FF20
 func sub_49FF20() *C.uint32_t {
 	if C.dword_5d4594_1305788 == 0 {
@@ -94,28 +84,6 @@ func sub_56F510(a1 C.int) C.int {
 	C.dword_5d4594_2516328 ^= p.value
 	C.free(unsafe.Pointer(p))
 	return 1
-}
-
-//export nox_xxx_tileListAddNewSubtile_422160
-func nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4 C.int) *C.nox_tile_t {
-	// Takes a subtile of the free list, which gets a pool of 10 when it is empty.
-	res := (*C.nox_tile_t)(intPtr(C.int(C.dword_5d4594_588084)))
-	if res == nil {
-		tiles := nativeAlloc[[10]C.nox_tile_t]()
-		pool := &tiles[0]
-		C.dword_5d4594_588084 = C.uint32_t(uintptr(unsafe.Pointer(pool)))
-		for i := 0; i < len(tiles)-1; i++ {
-			tiles[i].next = &tiles[i+1]
-		}
-		res = pool
-	}
-	C.dword_5d4594_588084 = C.uint32_t(uintptr(unsafe.Pointer(res.next)))
-	res.image = C.uint32_t(a1)
-	res.variation = C.uint32_t(a2)
-	res.field_8 = C.uint32_t(a3)
-	res.field_12 = C.uint32_t(a4)
-	res.next = nil
-	return res
 }
 
 //export sub_4289D0

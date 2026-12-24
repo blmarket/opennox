@@ -1,55 +1,18 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
 )
 
-type polygonVertex struct {
-	ID     uint32
-	X, Y   float32
-	Active uint32
-}
-
-type mapPolygon struct {
-	Scripts        unsafe.Pointer
-	Name           [76]byte
-	ID, Active     uint32
-	Bounds         [4]int32
-	Color          uint32
-	Indices        *uint32
-	Enter, Exit    server.ScriptCallback
-	Count          uint16
-	Region         byte
-	_              byte
-	Flags, Visited uint32
-}
+type polygonVertex = mapio.PolygonVertex
+type mapPolygon = mapio.MapPolygon
 
 func polygonVertices() *[1024]polygonVertex {
 	return memmap.PtrT[[1024]polygonVertex](0x5D4594, 535844)
 }
 func mapPolygons() *[256]mapPolygon {
 	return memmap.PtrT[[256]mapPolygon](0x5D4594, 552228)
-}
-func (p *mapPolygon) indices() []uint32 {
-	return unsafe.Slice(p.Indices, p.Count)
-}
-func (p *mapPolygon) updateBounds(vertices []polygonVertex) {
-	ids := p.indices()
-	if len(ids) == 0 {
-		return
-	}
-	first := vertices[ids[0]]
-	p.Bounds = [4]int32{int32(first.X), int32(first.Y), int32(first.X), int32(first.Y)}
-	for _, idx := range ids[1:] {
-		v := vertices[idx]
-		p.Bounds[0] = min(p.Bounds[0], int32(v.X))
-		p.Bounds[1] = min(p.Bounds[1], int32(v.Y))
-		p.Bounds[2] = max(p.Bounds[2], int32(v.X))
-		p.Bounds[3] = max(p.Bounds[3], int32(v.Y))
-	}
 }
 
 // Try the cached slot first, then visit active polygons in slot order.

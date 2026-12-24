@@ -7,8 +7,10 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
 	"github.com/stretchr/testify/require"
 )
 
@@ -31,8 +33,11 @@ func setup366(t *testing.T) *server.Server {
 		Nox_xxx_gameIsSwitchToSolo_4DB240, Nox_xxx_XFer_ReadShopItem_52A840, Nox_xxx_XFer_WriteShopItem_52A5F0 = solo, read, write
 	})
 	Nox_xxx_gameIsSwitchToSolo_4DB240 = func() bool { return false }
-	Nox_xxx_XFer_ReadShopItem_52A840 = func(p unsafe.Pointer, v int) { require.Equal(t, 64, v); g349RW(p, 4) }
-	Nox_xxx_XFer_WriteShopItem_52A5F0 = func(p unsafe.Pointer) { g349RW(p, 4) }
+	Nox_xxx_XFer_ReadShopItem_52A840 = func(p unsafe.Pointer, v int) {
+		require.Equal(t, 64, v)
+		_, _ = cryptfile.Global().ReadWrite(unsafe.Slice((*byte)(p), 4))
+	}
+	Nox_xxx_XFer_WriteShopItem_52A5F0 = func(p unsafe.Pointer) { _, _ = cryptfile.Global().ReadWrite(unsafe.Slice((*byte)(p), 4)) }
 	return s
 }
 
@@ -129,13 +134,13 @@ func TestMonster366Records(t *testing.T) {
 func TestMonster366LegacyAI(t *testing.T) {
 	s := setup366(t)
 	p, d, h, _ := unit366(t, s)
-	read := func(ver int16, npc bool, data []byte, fn func(monsterRecord)) {
+	read := func(ver int16, npc bool, data []byte, fn func(xfer.MonsterRecord)) {
 		t.Helper()
-		r := monsterRecord{p: p.ptr(0), d: d.ptr(0), npc: npc, reading: true, ver: ver}
+		r := XFer().NewMonsterRecord(AsObjectP(p.ptr(0)), d.ptr(0), npc, true, ver)
 		load365(t, p, func(int32) int { fn(r); return 1 }, data)
 	}
-	readAI := func(r monsterRecord) { require.True(t, r.ai()) }
-	read(2, false, make([]byte, 46), monsterRecord.handlers)
+	readAI := func(r xfer.MonsterRecord) { require.True(t, r.AI()) }
+	read(2, false, make([]byte, 46), xfer.MonsterRecord.Handlers)
 	require.Equal(t, ^uint32(0), d.u32(1236))
 	read(31, true, append(make([]byte, 20), 1, 3, 'o', 'l', 'd', 4, 5), readAI)
 	for _, npc := range []bool{false, true} {
@@ -175,14 +180,14 @@ func TestMonster366LegacyAI(t *testing.T) {
 	require.Equal(t, byte(1), d[1445])
 
 	p.set32(692, 0)
-	read(43, false, []byte{0}, monsterRecord.shop)
-	read(41, false, []byte{5, 0}, func(r monsterRecord) { require.False(t, r.extra()) })
+	read(43, false, []byte{0}, xfer.MonsterRecord.Shop)
+	read(41, false, []byte{5, 0}, func(r xfer.MonsterRecord) { require.False(t, r.Extra()) })
 }
 
 func TestMonster366Inventory(t *testing.T) {
 	s := setup366(t)
 	p, d, _, _ := unit366(t, s)
-	r := monsterRecord{p: p.ptr(0), d: d.ptr(0), reading: true, ver: 64}
+	r := XFer().NewMonsterRecord(AsObjectP(p.ptr(0)), d.ptr(0), false, true, 64)
 	p.set32(12, 0x2000)
 	p.setf32(56, 12)
 	p.setf32(60, 34)
@@ -191,11 +196,11 @@ func TestMonster366Inventory(t *testing.T) {
 	typ.InitData = newCmem(t, 40).ptr(0)
 	defer func() { typ.InitDataSize = 0; typ.InitData = nil }()
 	cmemmap(0x5D4594, 2487692, 4).set32(0, uint32(typ.Ind2()))
-	require.Equal(t, 1, int(r.finish(0)))
+	require.Equal(t, 1, int(r.Finish(0)))
 	require.Zero(t, p.u32(504))
 	d.set32(2044, 8)
 	d.set32(2048, 10)
-	require.Equal(t, 1, int(r.finish(0)))
+	require.Equal(t, 1, int(r.Finish(0)))
 	glyph := ldPtr(p.ptr(0), 504)
 	require.NotNil(t, glyph)
 	data := ldPtr(glyph, 692)
@@ -205,13 +210,13 @@ func TestMonster366Inventory(t *testing.T) {
 	require.Equal(t, byte(2), ldU8(data, 20))
 	require.Equal(t, float32(12), ldF32(data, 28))
 	require.Equal(t, float32(34), ldF32(data, 32))
-	require.Equal(t, 1, int(r.finish(0)))
+	require.Equal(t, 1, int(r.Finish(0)))
 	require.Equal(t, glyph, ldPtr(p.ptr(0), 504))
 	old := Nox_xxx_objectTOCgetTT
 	defer func() { Nox_xxx_objectTOCgetTT = old }()
 	Nox_xxx_objectTOCgetTT = func(uint16) int { return 0 }
 	p.set32(136, 1)
-	require.Zero(t, load365(t, p, func(int32) int { return int(r.finish(0)) }, []byte{0, 0}))
+	require.Zero(t, load365(t, p, func(int32) int { return int(r.Finish(0)) }, []byte{0, 0}))
 }
 
 func TestMonster366Host(t *testing.T) {
@@ -248,8 +253,8 @@ func TestMonster366Host(t *testing.T) {
 	item.setPtr(496, other)
 	p.setPtr(504, skip)
 	p.set32(136, 0)
-	r := monsterRecord{p: p.ptr(0), d: d.ptr(0), reading: true, ver: 62, npc: true}
-	require.Equal(t, 1, int(r.finish(9)))
+	r := XFer().NewMonsterRecord(AsObjectP(p.ptr(0)), d.ptr(0), true, true, 62)
+	require.Equal(t, 1, int(r.Finish(9)))
 	require.Equal(t, uint32(item.addr(0)), d.u32(2064))
 	require.Zero(t, other.u32(16)&0x100)
 	require.Equal(t, uint32(9), p.u32(136))

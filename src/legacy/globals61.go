@@ -27,25 +27,6 @@ func sub_51A920(a1 C.int) C.int {
 	return a1
 }
 
-//export nox_xxx_getSomeMapName_4D0CF0
-func nox_xxx_getSomeMapName_4D0CF0() *C.char {
-	// The next of the names of maps (of 128 bytes, of 25 of each kind, at 1529228) of the kind of
-	// the game, of their count (at 1548428) and index (at 1548452), or nil.
-	kind := sub_4D0D50(C.int(nox_common_gameFlags_getVal_40A5B0()))
-	n := int32(memmap.Uint32(0x5D4594, uintptr(1548428+4*kind)))
-	if n == 0 {
-		return nil
-	}
-	ind := memmap.PtrUint32(0x5D4594, uintptr(1548452+4*kind))
-	cur := int32(*ind)
-	if cur > n {
-		*ind = 0
-		cur = 0
-	}
-	*ind = (*ind + 1) % uint32(n)
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(1529228+128*(cur+25*int32(kind)))))
-}
-
 type playerCurTrapsByte61 struct {
 	_            [244]byte
 	CurTrapsByte uint8

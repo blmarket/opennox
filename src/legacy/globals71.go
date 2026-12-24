@@ -11,19 +11,14 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 // Functions that find the items of shops, find the objects of script ids, set the pending owners,
 // and delete the objects of maps (but the ones of players), ported to Go. They keep their C names
 // and signatures, for the C code that calls them.
 
-type shopItemRec struct {
-	TypeInd uint32
-	Count   uint8
-	_       [3]byte
-	Param   uint32
-	Mods    [4]*server.ModifierEff
-}
+type shopItemRec = xfer.ShopItemRec
 
 //export nox_xxx_getSomeShopData_5103A0
 func nox_xxx_getSomeShopData_5103A0(a1 *C.nox_trade_session_t, a2 C.int) C.int {

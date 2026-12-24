@@ -58,20 +58,6 @@ func nox_xxx_servCompareTeams_419150(a1, a2 C.int) C.int {
 	return C.int(bool2int(v2 != 0 && v2 == uint8((*server.ObjectTeam)(intPtr(a2)).ID)))
 }
 
-//export sub_422140
-func sub_422140(a1 C.int) C.int {
-	type sentinelRec struct {
-		_      [3660]byte
-		Marker [2]uint32
-	}
-	if a1 != 0 {
-		r := (*sentinelRec)(intPtr(a1))
-		r.Marker[0] = 0xDEADFACE
-		r.Marker[1] = 0xDEADFACE
-	}
-	return a1
-}
-
 //export nox_xxx_monsterGetSoundSet_424300
 func nox_xxx_monsterGetSoundSet_424300(a1 *C.nox_object_t) unsafe.Pointer {
 	p := unsafe.Pointer(a1)

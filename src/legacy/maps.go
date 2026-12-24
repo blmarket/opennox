@@ -20,8 +20,9 @@ import (
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/legacy/cnxz"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 var (
@@ -75,80 +76,80 @@ func sub_51A100() {
 }
 
 func Nox_server_mapRWMapInfo_42A6E0(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if nox_server_mapRWMapInfo_42A6E0() == 0 {
+	if legacyMapIO.RWMapInfo() == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWWallMap_429B20(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWWallMap_429B20, a1) == 0 {
+	if legacyMapIO.RWWallMap((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWFloorMap_422230(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWFloorMap_422230, a1) == 0 {
+	if legacyMapIO.RWFloorMap((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWSecretWalls_4297C0(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWSecretWalls_4297C0, a1) == 0 {
+	if legacyMapIO.RWSecretWalls((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWDestructableWalls_429530(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWDestructableWalls_429530, a1) == 0 {
+	if legacyMapIO.RWDestructableWalls((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWWaypoints_506260(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWWaypoints_506260, a1) == 0 {
+	if legacyMapIO.RWWaypoints((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWWindowWalls_4292C0(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWWindowWalls_4292C0, a1) == 0 {
+	if legacyMapIO.RWWindowWalls((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWGroupData_505C30(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWGroupData_505C30, a1) == 0 {
+	if legacyMapIO.RWGroupData() == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWAmbientData_429200(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if nox_server_mapRWAmbientData_429200() == 0 {
+	if legacyMapIO.RWAmbientData() == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWPolygons_428CD0(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWPolygons_428CD0, a1) == 0 {
+	if legacyMapIO.RWPolygons((*mapio.MapCorners)(a1)) == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWMapIntro_505080(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWMapIntro_505080, a1) == 0 {
+	if legacyMapIO.RWMapIntro() == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 func Nox_server_mapRWObjectTOC_428B30(_ *cryptfile.CryptFile, a1 unsafe.Pointer) error {
-	if ccall.CallIntPtr(C.nox_server_mapRWObjectTOC_428B30, a1) == 0 {
+	if legacyMapIO.RWObjectTOC() == 0 {
 		return fmt.Errorf("%s failed", caller(0))
 	}
 	return nil
 }
 
 func Nox_xxx_servMapLoadPlaceObj_4F3F50(obj *server.Object, a2 int, a3 unsafe.Pointer) int {
-	return int(C.nox_xxx_servMapLoadPlaceObj_4F3F50(asObjectC(obj), C.int(a2), a3))
+	return legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(C.int(a2))), (*xfer.Int2)(a3))
 }
 
 func Nox_xxx_prepareLightningEffects_4BAB30() {

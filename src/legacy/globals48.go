@@ -34,17 +34,3 @@ func nox_xxx_frameCounterSetCopy_5281E0() C.int {
 	return C.int(gameFrame())
 }
 
-//export nox_xxx_mapCountWallsMB_51DEA0
-func nox_xxx_mapCountWallsMB_51DEA0(a1 C.int) C.int {
-	// Takes the minimums of the coordinates (at 5 and 6) of the wall (at 2487252 and 2487256).
-	w := asWallP(intPtr(a1))
-	x, y := memmap.PtrUint32(0x5D4594, 2487252), memmap.PtrUint32(0x5D4594, 2487256)
-	if int32(w.X5) < int32(*x) {
-		*x = uint32(w.X5)
-	}
-	if int32(w.Y6) < int32(*y) {
-		*y = uint32(w.Y6)
-	}
-	return C.int(w.Y6)
-}
-

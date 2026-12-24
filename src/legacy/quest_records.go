@@ -1,6 +1,9 @@
 package legacy
 
-import "github.com/opennox/opennox/v1/server"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
+)
 
 type elevatorState struct {
 	_     [16]byte
@@ -10,11 +13,7 @@ type elevatorShaftState struct {
 	_        uint32
 	Elevator *server.Object
 }
-type generatorLimits struct {
-	Rates      [3]byte
-	Difficulty [4]byte
-	MaxActive  byte
-}
+type generatorLimits = xfer.GeneratorLimits
 type questWinEntry struct {
 	Player       uint32
 	Kills        uint16

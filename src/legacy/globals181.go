@@ -100,30 +100,3 @@ func sub_4F2700(a1 C.int) C.int {
 	}
 	return 1
 }
-
-//export sub_421230
-func sub_421230() *C.uchar {
-	// A new polygon (of the first free slot of 140 bytes at 552228, or a new one), of its index
-	// (at 80), the name (at 4, of the index before it), its use (at 84), and the names of its
-	// scripts (at 0, of the flag 0x200000 of the game). (The C code frees the slot of a failed
-	// calloc.)
-	v0 := sub_421130()
-	if uint32(v0) >= uint32(len(mapPolygons())) {
-		return nil
-	}
-	poly := &mapPolygons()[v0]
-	poly.Scripts = nil
-	if nox_common_gameFlags_check_40A5C0(0x200000) {
-		scripts := nativeAlloc[C.nox_polygon_scripts_t]()
-		if scripts == nil {
-			return nil
-		}
-		scripts.field_0[0], scripts.field_128[0] = 0, 0
-		poly.Scripts = unsafe.Pointer(scripts)
-	}
-	poly.ID = uint32(v0)
-	nox_itoa(v0, (*C.char)(unsafe.Pointer(&poly.Name[0])), 10)
-	sub_421160(C.int(uintptr(unsafe.Pointer(poly))))
-	poly.Active = 1
-	return (*C.uchar)(unsafe.Pointer(poly))
-}

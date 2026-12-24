@@ -29,7 +29,7 @@ func TestMapItemRestore(t *testing.T) {
 		{5, 5, 100, true, true}, {6, 5, 99, true, false}, {4, 6, 99, true, false}, {1, 5, -1, true, false}, {3, 5, 101, true, false}, {6, 7, -1, false, true},
 	} {
 		w := mapWeaponUse{Current: 2, Limit: 5, Value: 100}
-		w.restore(tc.cur, tc.limit, tc.val, tc.restricted)
+		w.Restore(tc.cur, tc.limit, tc.val, tc.restricted)
 		want := mapWeaponUse{Limit: 5}
 		if tc.valid {
 			want.Current, want.Limit, want.Value = tc.cur, tc.limit, tc.val

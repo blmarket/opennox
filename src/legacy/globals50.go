@@ -34,11 +34,6 @@ func sub_4207E0() C.int {
 	return C.int(memmap.Uint32(0x5D4594, 534812))
 }
 
-//export nox_xxx_polygonGetAngle_421030
-func nox_xxx_polygonGetAngle_421030(a1 C.int) *C.char {
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(535844+16*a1)))
-}
-
 //export sub_425A50
 func sub_425A50() *C.nox_player_team_t {
 	// The first of the teams (of the list at 599460).
@@ -68,16 +63,6 @@ func nox_xxx_guideGetDescById_4272E0(a1 C.int) C.int {
 //export nox_xxx_guideGetUnitSize_427460
 func nox_xxx_guideGetUnitSize_427460(a1 C.int) C.uchar {
 	return C.uchar(memmap.Uint8(0x5D4594, uintptr(740100+28*a1)))
-}
-
-//export nox_xxx_wallBreakableCounterClear_429520
-func nox_xxx_wallBreakableCounterClear_429520() {
-	*memmap.PtrUint32(0x5D4594, 741344) = 0
-}
-
-//export nox_xxx_wallSecretCounterClear_4297B0
-func nox_xxx_wallSecretCounterClear_4297B0() {
-	*memmap.PtrUint32(0x5D4594, 741352) = 0
 }
 
 //export nox_xxx_wall_42A6C0

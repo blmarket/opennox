@@ -16,27 +16,6 @@ import (
 // overlaps of the chat bubbles, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-//export sub_42A650
-func sub_42A650(a1 *C.uchar) C.int {
-	// Sets the variation (at 2) of the wall a1: its position x (at 5) modulo 3 for the directions
-	// 0 and 1 (at 0), else 0. Returns the sprite of its definition (at 1), direction, variation and
-	// flag 8 (at 4, as 2), and sets the variation to 0 of none.
-	w := asWallP(unsafe.Pointer(a1))
-	v1 := w.Dir0
-	w.Field2 = 0
-	if v1 == 0 {
-		w.Field2 = w.X5 % 3
-	}
-	if v1 == 1 {
-		w.Field2 = w.X5 % 3
-	}
-	result := C.int(uintptr(nox_xxx_getWallSprite_46A3B0(int(w.Tile1), int(v1), int(w.Field2), int(uint8(w.Flags4)>>2&2))))
-	if result == 0 {
-		w.Field2 = 0
-	}
-	return result
-}
-
 //export sub_4678D0
 func sub_4678D0() C.int {
 	// The word (at 0, its item) of the cell of the inventory of the item (at 128) of the first

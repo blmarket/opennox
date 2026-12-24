@@ -36,31 +36,10 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of GAME1_2.c and GAME1_3.c that use globals, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
-
-//export sub_42A0F0
-func sub_42A0F0(a1 C.int) C.int {
-	// Extends the bounds (min at the memory map, max at the globals) with the bytes at 5 and 6.
-	w := (*server.Wall)(intPtr(a1))
-	x, y := int32(w.X5), int32(w.Y6)
-	if p := memmap.PtrInt32(0x5D4594, 741360); x < *p {
-		*p = x
-	}
-	if x > int32(C.dword_5d4594_741356) {
-		C.dword_5d4594_741356 = C.uint32_t(x)
-	}
-	if p := memmap.PtrInt32(0x5D4594, 741368); y < *p {
-		*p = y
-	}
-	if y > int32(C.dword_5d4594_741364) {
-		C.dword_5d4594_741364 = C.uint32_t(y)
-	}
-	return C.int(y)
-}
 
 //export sub_430AA0
 func sub_430AA0(a1 C.int) C.int {

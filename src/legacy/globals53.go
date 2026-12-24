@@ -20,18 +20,6 @@ func nox_xxx_mathDirection4ToAngle_509E90(a1 C.int) C.int {
 	return C.int(memmap.Uint32(0x587000, uintptr(230056+4*(a1%9))))
 }
 
-type dirPair53 struct {
-	X uint32
-	Y uint32
-}
-
-//export nox_xxx_xferDirectionToAngle_509E00
-func nox_xxx_xferDirectionToAngle_509E00(a1 *C.uint32_t) C.int {
-	// The angle of the direction (x, y) of -1 to 1 (of the table at 230072, of its center).
-	d := (*dirPair53)(unsafe.Pointer(a1))
-	return C.int(memmap.Uint32(0x587000, uintptr(230072+4*(d.X+3*d.Y))))
-}
-
 //export nox_xxx_getQuestStage_51A930
 func nox_xxx_getQuestStage_51A930() C.int {
 	return C.int(memmap.Uint32(0x5D4594, 2388660))

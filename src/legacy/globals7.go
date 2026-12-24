@@ -129,16 +129,6 @@ func nox_xxx_action_4DA9F0(a1 *C.nox_object_t) *C.uint32_t {
 	return (*C.uint32_t)(p)
 }
 
-//export nox_xxx_cliWallGet_5042F0
-func nox_xxx_cliWallGet_5042F0(a1, a2 C.int) *C.uint32_t {
-	for n := (*C.nox_dblLinkedList)(C.dword_5d4594_1599532); n != nil; n = (*C.nox_dblLinkedList)(n.next) {
-		w := (*C.nox_wall_t)(n.value)
-		if C.int(w.x) == a1 && C.int(w.y) == a2 {
-			return (*C.uint32_t)(unsafe.Pointer(n))
-		}
-	}
-	return nil
-}
 
 //export sub_506810
 func sub_506810(a1 *C.nox_vote_t) C.int {

@@ -73,15 +73,6 @@ func sub_4BE810(a1, a2, a3 C.int, a4 C.char) C.char {
 	return a4
 }
 
-//export nox_xxx_polygonGetByIdx_4214A0
-func nox_xxx_polygonGetByIdx_4214A0(a1 C.int) *C.char {
-	// The polygon (of 140 bytes, at 552228) a1, or nil for 0xDEADBEEE.
-	if a1 == -559023410 {
-		return nil
-	}
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(552228+140*a1)))
-}
-
 //export nox_xxx_guiCreatureGetName_427240
 func nox_xxx_guiCreatureGetName_427240(a1 C.int) C.int {
 	// The name of the guide (of 28 bytes, at 740076) of the creature a1, of 1 to 40 (if it has one

@@ -56,16 +56,6 @@ func sub_488B60() C.int {
 	return 1
 }
 
-//export sub_505060
-func sub_505060() unsafe.Pointer {
-	res := intPtr(C.int(C.dword_5d4594_1599616))
-	if res != nil {
-		C.free(res)
-		C.dword_5d4594_1599616 = 0
-	}
-	return res
-}
-
 //export sub_446490
 func sub_446490(a1 C.int) unsafe.Pointer {
 	res := C.dword_5d4594_826036
@@ -75,91 +65,6 @@ func sub_446490(a1 C.int) unsafe.Pointer {
 	}
 	C.dword_5d4594_826036 = nil
 	*memmap.PtrUint32(0x5D4594, 826040+4*uintptr(uint32(a1))) = 0
-	return res
-}
-
-//export sub_420C40
-func sub_420C40(a1, a2 C.int) *C.nox_polygon_point_remap_t {
-	p := nativeAlloc[C.nox_polygon_point_remap_t]()
-	if p != nil {
-		p.ind = C.uint32_t(a1)
-		p.file_ind = C.uint32_t(a2)
-		p.next = (*C.nox_polygon_point_remap_t)(intPtr(C.int(C.dword_5d4594_588068)))
-		C.dword_5d4594_588068 = C.uint32_t(uintptr(unsafe.Pointer(p)))
-	}
-	return p
-}
-
-//export sub_420C70
-func sub_420C70() *C.nox_polygon_point_remap_t {
-	p := (*C.nox_polygon_point_remap_t)(intPtr(C.int(C.dword_5d4594_588068)))
-	for p != nil {
-		next := p.next
-		C.free(unsafe.Pointer(p))
-		p = next
-	}
-	C.dword_5d4594_588068 = 0
-	return p
-}
-
-//export nox_xxx_polygonSetAngle_420D40
-func nox_xxx_polygonSetAngle_420D40(a1, a2 C.int, a3 C.uint, a4 C.int) *C.uint {
-	if a4 != 0 {
-		sub_420C40(C.int(a3), a4)
-	}
-	p := memmap.PtrUint32(0x5D4594, 535844+16*uintptr(a3))
-	*p = uint32(a3)
-	if uint32(a3) >= uint32(C.nox_xxx_polygonNextAngle_587000_60356) {
-		C.nox_xxx_polygonNextAngle_587000_60356 = C.uint32_t(a3 + 1)
-	}
-	*memmap.PtrUint32(0x5D4594, 535848+16*uintptr(a3)) = uint32(a1)
-	*memmap.PtrUint32(0x5D4594, 535852+16*uintptr(a3)) = uint32(a2)
-	*memmap.PtrUint32(0x5D4594, 535856+16*uintptr(a3)) = 1
-	return (*C.uint)(unsafe.Pointer(p))
-}
-
-//export sub_421430
-func sub_421430() unsafe.Pointer {
-	// Resets the 255 polygons (of 140 bytes), and frees their two buffers if they are owned.
-	type mapPolygonRaw12 struct {
-		Scripts   uint32
-		_         [76]byte
-		ID        uint32
-		Active    uint32
-		_         [20]byte
-		Indices   uint32
-		_         [4]byte
-		EnterFunc uint32
-		_         [4]byte
-		ExitFunc  uint32
-		Count     uint16
-		_         [10]byte
-	}
-	var res unsafe.Pointer
-	owned := memmap.Uint32(0x5D4594, 588076) != 0
-	polys := memmap.PtrT[[255]mapPolygonRaw12](0x5D4594, 552368)
-	for i := range polys {
-		p := &polys[i]
-		if p.Scripts != 0 {
-			if owned {
-				C.free(intPtr(C.int(p.Scripts)))
-			}
-			p.Scripts = 0
-		}
-		res = intPtr(C.int(p.Indices))
-		if res != nil {
-			if owned {
-				C.free(res)
-			}
-			p.Indices = 0
-		}
-		p.Count = 0
-		p.ID = 0
-		p.EnterFunc = 0xFFFFFFFF
-		p.ExitFunc = 0xFFFFFFFF
-		p.Active = 0
-	}
-	C.nox_xxx_polygonNextIdx_587000_60352 = 1
 	return res
 }
 
@@ -211,49 +116,6 @@ func sub_500790(lpMem unsafe.Pointer) {
 		C.dword_5d4594_1570272 = C.uint32_t(uintptr(unsafe.Pointer(q.next)))
 	}
 	C.free(lpMem)
-}
-
-//export sub_504290
-func sub_504290(a1, a2 C.char) *C.uint32_t {
-	p := nativeAlloc[C.nox_dblLinkedList]()
-	if p == nil {
-		return nil
-	}
-	p.prev = nil
-	p.next = C.dword_5d4594_1599532
-	if C.dword_5d4594_1599532 != nil {
-		(*C.nox_dblLinkedList)(C.dword_5d4594_1599532).prev = unsafe.Pointer(p)
-	}
-	C.dword_5d4594_1599532 = unsafe.Pointer(p)
-	w := nativeAlloc[C.nox_wall_t]()
-	p.value = unsafe.Pointer(w)
-	w.x = C.uint8_t(a1)
-	w.y = C.uint8_t(a2)
-	return (*C.uint32_t)(unsafe.Pointer(p))
-}
-
-//export nox_xxx_unitAddToList_5048A0
-func nox_xxx_unitAddToList_5048A0(a1 C.int) *C.uint32_t {
-	p := nativeAlloc[C.nox_dblLinkedList]()
-	if p == nil {
-		return nil
-	}
-	p.prev = nil
-	p.value = intPtr(a1)
-	p.next = C.dword_5d4594_1599540
-	if C.dword_5d4594_1599540 != nil {
-		(*C.nox_dblLinkedList)(C.dword_5d4594_1599540).prev = unsafe.Pointer(p)
-	}
-	C.dword_5d4594_1599540 = unsafe.Pointer(p)
-	obj := (*C.nox_object_t)(p.value)
-	obj.object_prev = nil
-	if next := (*C.nox_dblLinkedList)(p.next); next != nil {
-		obj.object_next = (*C.nox_object_t)(next.value)
-		(*C.nox_object_t)(next.value).object_prev = obj
-	} else {
-		obj.object_next = nil
-	}
-	return (*C.uint32_t)(unsafe.Pointer(p))
 }
 
 // journalQuestSet sets the value of the quest a1 (of the type typ when it adds it).

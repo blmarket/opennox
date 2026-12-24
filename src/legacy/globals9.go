@@ -157,28 +157,6 @@ func nox_xxx_wndScrollBoxDraw_4B5620(a1 *C.uint32_t, a2 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_xferIndexedDirection_509E20
-func nox_xxx_xferIndexedDirection_509E20(a1 C.int, a2 *C.int2) C.int {
-	// The signs (with a dead zone of dword_587000_230092) of the direction a1.
-	lim := int32(C.dword_587000_230092)
-	sign := func(v int32) C.int {
-		if v > lim {
-			return 1
-		}
-		if v >= -lim {
-			return 0
-		}
-		return -1
-	}
-	a2.field_0 = sign(int32(memmap.Uint32(0x587000, uintptr(uint32(192088+8*a1)))))
-	v3 := int32(memmap.Uint32(0x587000, uintptr(uint32(192092+8*a1))))
-	a2.field_4 = sign(v3)
-	if v3 <= lim {
-		return C.int(-lim)
-	}
-	return C.int(lim)
-}
-
 //export nox_xxx_decay_5116F0
 func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 	// Removes the item (of the flag 0x400000) from the list of decays (by 468).

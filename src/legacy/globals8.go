@@ -55,20 +55,6 @@ func nox_xxx_gameSetServername_40A440(a1 *C.char) *C.char {
 	return res
 }
 
-//export nox_xxx_tileFreeTile_422200
-func nox_xxx_tileFreeTile_422200(a1 C.int) C.int {
-	// Frees the subtiles of the tile.
-	t := (*C.nox_tile_t)(intPtr(a1))
-	res := t.next
-	for res != nil {
-		next := res.next
-		nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(res))
-		res = next
-	}
-	t.next = nil
-	return C.int(uintptr(unsafe.Pointer(res)))
-}
-
 //export sub_445450
 func sub_445450() *C.wchar2_t {
 	// Sets the names of 3 entries (of 644 bytes) to the one at 0x5D4594+825740, and clears them.
@@ -253,23 +239,6 @@ func nox_wol_servers_sortBtnHandler_4A0290(id C.int) {
 	if k := id - 10047; k >= 0 && k <= 4 {
 		s := C.uint32_t(2 * k)
 		C.nox_wol_servers_sorting_166704 = C.uint32_t(bool2int(C.nox_wol_servers_sorting_166704 == s)) + s
-	}
-}
-
-//export nox_xxx_mapSwitchLevel_4D12E0_tileFree
-func nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
-	n := int(C.ptr_5D4594_2650668_cap)
-	rows := unsafe.Slice(C.ptr_5D4594_2650668, n)
-	for j := 0; j < n; j++ {
-		for k := 0; k < n; k++ {
-			row := unsafe.Slice(rows[k], n)
-			cell := &row[j]
-			cell.field_0 = 0
-			cell.field_1 = 255
-			cell.field_6 = 255
-			nox_xxx_tileFreeTile_422200(C.int(uintptr(unsafe.Pointer(&cell.field_1))))
-			nox_xxx_tileFreeTile_422200(C.int(uintptr(unsafe.Pointer(&cell.field_6))))
-		}
 	}
 }
 
