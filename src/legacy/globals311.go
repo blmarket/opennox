@@ -43,7 +43,7 @@ func sub_4A2560(a1 *C.uint32_t, a2 C.int) C.int {
 //export sub_4A25C0
 func sub_4A25C0(a1 *C.uint32_t, a2 *C.int) C.int {
 	var v2 C.int
-	for v3 := C.nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a2))); v3 != nil; v3 = C.nox_common_list_getNextSafe_4258A0(v3) {
+	for v3 := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a2))); v3 != nil; v3 = nox_common_list_getNextSafe_4258A0(v3) {
 		if sub_4A2560(a1, C.int(uintptr(unsafe.Pointer(v3)))) != 0 {
 			v2++
 		}
@@ -54,7 +54,7 @@ func sub_4A25C0(a1 *C.uint32_t, a2 *C.int) C.int {
 //export sub_4A2610
 func sub_4A2610(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
 	C.dword_5d4594_1307720 = 0
-	for i := C.nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a3))); i != nil; i = C.nox_common_list_getNextSafe_4258A0(i) {
+	for i := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a3))); i != nil; i = nox_common_list_getNextSafe_4258A0(i) {
 		if sub_4A2560(a2, C.int(uintptr(unsafe.Pointer(i)))) != 0 {
 			v4 := uintptr(C.dword_5d4594_1307720)
 			*memmap.PtrUint32(0x5D4594, 1307316+4*v4) = uint32(uintptr(unsafe.Pointer(i)))
@@ -64,29 +64,29 @@ func sub_4A2610(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
 	if int32(C.dword_5d4594_1307720) > 0 {
 		fn, freeFn := alloc.CString("proxlist.wnd")
 		cb := unsafe.Pointer((*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1)))).field_94)
-		w := C.nox_new_window_from_file((*C.char)(unsafe.Pointer(fn)), cb)
+		w := nox_new_window_from_file((*C.char)(unsafe.Pointer(fn)), cb)
 		freeFn()
 		C.dword_5d4594_1307716 = C.uint32_t(uintptr(unsafe.Pointer(w)))
 		a2s := (*C.int2)(unsafe.Pointer(a2))
 		var v15 [2]C.uint32_t
-		C.sub_4A2830(C.int(uint32(a2s.field_0)+216), C.int(uint32(a2s.field_4)+27), &v15[0])
-		C.nox_window_setPos_46A9B0(w, C.int(v15[0]), C.int(v15[1]))
-		C.nox_xxx_wnd_46B280(C.int(C.dword_5d4594_1307716), a1)
-		v5 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10064)
-		v6 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10062)
-		v13 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10063)
-		v7 := C.nox_xxx_wndGetChildByID_46B0C0(w, 10061)
+		sub_4A2830(C.int(uint32(a2s.field_0)+216), C.int(uint32(a2s.field_4)+27), &v15[0])
+		nox_window_setPos_46A9B0(w, int(v15[0]), int(v15[1]))
+		nox_xxx_wnd_46B280(C.int(C.dword_5d4594_1307716), a1)
+		v5 := nox_xxx_wndGetChildByID_46B0C0(w, 10064)
+		v6 := nox_xxx_wndGetChildByID_46B0C0(w, 10062)
+		v13 := nox_xxx_wndGetChildByID_46B0C0(w, 10063)
+		v7 := nox_xxx_wndGetChildByID_46B0C0(w, 10061)
 		v8 := (*listBoxState)(v7.widget_data)
 		s1, freeS1 := alloc.CString("UISlider")
-		v14 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s1)))
+		v14 := nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s1)))
 		freeS1()
 		s2, freeS2 := alloc.CString("UISliderLit")
-		v9 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s2)))
+		v9 := nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s2)))
 		freeS2()
-		C.sub_4B5700(v5, nil, nil, unsafe.Pointer(v14), unsafe.Pointer(v9), unsafe.Pointer(v9))
-		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v5))), C.int(uintptr(unsafe.Pointer(v7))))
-		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v6))), C.int(uintptr(unsafe.Pointer(v7))))
-		C.nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v13))), C.int(uintptr(unsafe.Pointer(v7))))
+		sub_4B5700(v5, nil, nil, unsafe.Pointer(v14), unsafe.Pointer(v9), unsafe.Pointer(v9))
+		nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v5))), C.int(uintptr(unsafe.Pointer(v7))))
+		nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v6))), C.int(uintptr(unsafe.Pointer(v7))))
+		nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v13))), C.int(uintptr(unsafe.Pointer(v7))))
 		v8.Slider = uint32(uintptr(unsafe.Pointer(v5)))
 		v8.Up = uint32(uintptr(unsafe.Pointer(v6)))
 		v8.Down = uint32(uintptr(unsafe.Pointer(v13)))
@@ -101,7 +101,7 @@ func sub_4A2610(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
 				C.strncpy(&v16[0], (*C.char)(unsafe.Pointer(&item.ServerNameBuf[0])), 15)
 				v16[15] = 0
 			} else {
-				C.nox_sprintAddrPort_43BC80((*C.char)(unsafe.Pointer(&item.AddrBuf[0])), C.uint16_t(item.Port()), &v16[0])
+				nox_sprintAddrPort_43BC80((*C.char)(unsafe.Pointer(&item.AddrBuf[0])), C.uint16_t(item.Port()), &v16[0])
 			}
 			g311_swprintf_ms(&v17[0], &v16[0], C.int(item.PingVal))
 			C.g311_wnd_call94(C.int(uintptr(unsafe.Pointer(v7))), 16397, C.int(uintptr(unsafe.Pointer(&v17[0]))), -1)
@@ -123,9 +123,9 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *C.uint32_t, a2 C.int, a3 C.u
 		prevSel := v5.Selection
 		v13 := int32(a3 >> 16)
 		var wx, wy C.uint
-		C.nox_client_wndGetPosition_46AA60(win, &wx, &wy)
+		nox_client_wndGetPosition_46AA60(win, &wx, &wy)
 		if draw.text[0] != 0 {
-			wy += C.uint(C.nox_xxx_guiFontHeightMB_43F320(draw.font) + 1)
+			wy += C.uint(nox_xxx_guiFontHeightMB_43F320(draw.font) + 1)
 		}
 		v15 := int32(0)
 		v5.Selection = -2
@@ -163,9 +163,9 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *C.uint32_t, a2 C.int, a3 C.u
 	case 10, 11:
 		v18 := int32(a3 >> 16)
 		var wx, wy C.uint
-		C.nox_client_wndGetPosition_46AA60(win, &wx, &wy)
+		nox_client_wndGetPosition_46AA60(win, &wx, &wy)
 		if draw.text[0] != 0 {
-			wy += C.uint(C.nox_xxx_guiFontHeightMB_43F320(draw.font) + 1)
+			wy += C.uint(nox_xxx_guiFontHeightMB_43F320(draw.font) + 1)
 		}
 		items := v5.rows()
 		visH := int32(v5.VisibleHeight)
@@ -216,7 +216,7 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *C.uint32_t, a2 C.int, a3 C.u
 		switch a3 {
 		case 0xF, 0xCD:
 			if a4 == 2 {
-				C.nox_xxx_wndRetNULL_46A8A0()
+				nox_xxx_wndRetNULL_46A8A0()
 			}
 			return 1
 		case 0x1C, 0x39:
@@ -244,7 +244,7 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *C.uint32_t, a2 C.int, a3 C.u
 			return 1
 		case 0xCB:
 			if a4 == 2 {
-				C.nox_xxx_wndRetNULL_0_46A8B0()
+				nox_xxx_wndRetNULL_0_46A8B0()
 			}
 			return 1
 		case 0xD0:
@@ -277,7 +277,7 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *C.uint32_t, a2 C.int, a3 C.u
 //export nox_xxx_wndListBox_4A2D10
 func nox_xxx_wndListBox_4A2D10(a1, a2, a3 C.int) C.int {
 	v3 := (*listBoxState)((*gui.Window)(unsafe.Pointer(uintptr(uint32(a1)))).WidgetData)
-	v4 := int32(a2) + int32(C.sub_4A4800(C.int(uintptr(unsafe.Pointer(v3)))))
+	v4 := int32(a2) + int32(sub_4A4800(C.int(uintptr(unsafe.Pointer(v3)))))
 	if v4 >= 0 {
 		v5 := int32(v3.Used)
 		if v4 >= v5 {
@@ -325,10 +325,10 @@ func nox_xxx_wndListboxProcWithData10_4A2DE0(a1, a2 C.int, a3 C.uint, a4 C.int) 
 	case 6, 7:
 		v7 := int32(a3 >> 16)
 		var wx, wy C.uint
-		C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(p1)), &wx, &wy)
+		nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(p1)), &wx, &wy)
 		v9 := int32(wy)
 		if draw.text[0] != 0 {
-			v9 += int32(C.nox_xxx_guiFontHeightMB_43F320(draw.font)) + 1
+			v9 += int32(nox_xxx_guiFontHeightMB_43F320(draw.font)) + 1
 		}
 		items := v5.rows()
 		visH := int32(v5.VisibleHeight)
@@ -361,10 +361,10 @@ func nox_xxx_wndListboxProcWithData10_4A2DE0(a1, a2 C.int, a3 C.uint, a4 C.int) 
 	case 10, 11:
 		v16 := int32(a3 >> 16)
 		var wx, wy C.uint
-		C.nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(p1)), &wx, &wy)
+		nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(p1)), &wx, &wy)
 		v18 := int32(wy)
 		if draw.text[0] != 0 {
-			v18 += int32(C.nox_xxx_guiFontHeightMB_43F320(draw.font)) + 1
+			v18 += int32(nox_xxx_guiFontHeightMB_43F320(draw.font)) + 1
 		}
 		items := v5.rows()
 		visH := int32(v5.VisibleHeight)
@@ -403,7 +403,7 @@ func nox_xxx_wndListboxProcWithData10_4A2DE0(a1, a2 C.int, a3 C.uint, a4 C.int) 
 			return 0
 		}
 		if a4 == 2 {
-			C.nox_xxx_wndRetNULL_46A8A0()
+			nox_xxx_wndRetNULL_46A8A0()
 		}
 		return 1
 	default:
@@ -487,8 +487,8 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 				return 0
 			}
 			dst := (*C.wchar2_t)(unsafe.Pointer(&items[ind].Text[0]))
-			C.nox_wcsncpy(dst, wstr, 255)
-			items[ind].Text[min(255, int(C.nox_wcslen(wstr)))] = 0
+			nox_wcsncpy(dst, wstr, 255)
+			items[ind].Text[min(255, int(nox_wcslen(wstr)))] = 0
 			return 0
 		case 0x4018:
 			sd.Up = uint32(a3)
@@ -513,7 +513,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 				for v42 := int32(0); int(v42) < len(sel) && sel[v42] >= 0; v42++ {
 					v43 := sel[v42]
 					if ind < v43 {
-						C.sub_4A3090((*C.short)(unsafe.Pointer(sd)), C.int(v42))
+						sub_4A3090((*C.short)(unsafe.Pointer(sd)), C.int(v42))
 						v42--
 					} else {
 						sel[v42] = v43 - ind
@@ -648,7 +648,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 					v16 := sel[v15]
 					if ind >= v16 {
 						if ind == v16 {
-							C.sub_4A3090((*C.short)(unsafe.Pointer(sd)), C.int(v15))
+							sub_4A3090((*C.short)(unsafe.Pointer(sd)), C.int(v15))
 							v15--
 						}
 					} else {
@@ -697,26 +697,26 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 	}
 	if ev == 16385 {
 		wstr := (*C.wchar2_t)(unsafe.Pointer(uintptr(a3)))
-		C.nox_wcsncpy(&win.draw_data.text[0], wstr, 63)
-		win.draw_data.text[C.nox_wcslen(wstr)] = 0
+		nox_wcsncpy(&win.draw_data.text[0], wstr, 63)
+		win.draw_data.text[nox_wcslen(wstr)] = 0
 		return 0
 	}
 	if ev == 16388 {
 		if v9 := uintptr(sd.Up); v9 != 0 {
-			C.nox_window_setPos_46A9B0((*C.nox_window)(unsafe.Pointer(v9)), C.int(int32(a3)-int32((*C.nox_window)(unsafe.Pointer(v9)).width)), 0)
+			nox_window_setPos_46A9B0((*C.nox_window)(unsafe.Pointer(v9)), int(int32(a3)-int32((*C.nox_window)(unsafe.Pointer(v9)).width)), 0)
 		}
 		if v10 := uintptr(sd.Down); v10 != 0 {
-			C.nox_window_setPos_46A9B0((*C.nox_window)(unsafe.Pointer(v10)), C.int(int32(a3)-int32((*C.nox_window)(unsafe.Pointer(v10)).width)), C.int(int32(a4)-int32((*C.nox_window)(unsafe.Pointer(v10)).height)))
+			nox_window_setPos_46A9B0((*C.nox_window)(unsafe.Pointer(v10)), int(int32(a3)-int32((*C.nox_window)(unsafe.Pointer(v10)).width)), int(int32(a4)-int32((*C.nox_window)(unsafe.Pointer(v10)).height)))
 		}
 		if v11 := uintptr(sd.Slider); v11 != 0 {
 			v7h := (*C.nox_window)(unsafe.Pointer(uintptr(sd.Up))).height
-			C.nox_window_setPos_46A9B0((*C.nox_window)(unsafe.Pointer(v11)), C.int(int32(a3)-int32((*C.nox_window)(unsafe.Pointer(v11)).width)), C.int(v7h))
+			nox_window_setPos_46A9B0((*C.nox_window)(unsafe.Pointer(v11)), int(int32(a3)-int32((*C.nox_window)(unsafe.Pointer(v11)).width)), int(v7h))
 			th := int32((*C.nox_window)(unsafe.Pointer(v11)).field_100.height)
-			C.sub_46AB20((*C.uint)(unsafe.Pointer(v11)), C.int(int32((*C.nox_window)(unsafe.Pointer(v11)).width)), C.int(int32(a4)-2*th))
+			sub_46AB20((*C.uint)(unsafe.Pointer(v11)), C.int(int32((*C.nox_window)(unsafe.Pointer(v11)).width)), C.int(int32(a4)-2*th))
 		}
 		sd.VisibleHeight = int16(a4)
 		if win.draw_data.text[0] != 0 {
-			sd.VisibleHeight -= int16(C.nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(win.draw_data.font)))
+			sd.VisibleHeight -= int16(nox_xxx_guiFontHeightMB_43F320(unsafe.Pointer(win.draw_data.font)))
 		}
 		return 0
 	}
@@ -737,8 +737,8 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 		} else {
 			win.draw_data.field_0 &^= 2
 		}
-		v7 := C.nox_xxx_wndGetID_46B0A0(win)
-		C.g311_wnd_call94(C.int(uintptr(unsafe.Pointer(win.draw_data.win))), 16387, C.int(a3), v7)
+		v7 := nox_xxx_wndGetID_46B0A0(win)
+		C.g311_wnd_call94(C.int(uintptr(unsafe.Pointer(win.draw_data.win))), 16387, C.int(a3), C.int(v7))
 		return 1
 	}
 	return 0
@@ -778,9 +778,9 @@ func nox_xxx_wndListBoxAddLine_4A3AC0(a1 *C.wchar2_t, a2 C.int, a3 *C.uint32_t) 
 	}
 	v6 := (*C.wchar2_t)(unsafe.Pointer(&item.Text[0]))
 	if a1 != nil {
-		C.nox_wcsncpy(v6, a1, 0xFF)
+		nox_wcsncpy(v6, a1, 0xFF)
 		item.Text[255] = 0
-		if ln := C.nox_wcslen(v6); ln > 0 {
+		if ln := nox_wcslen(v6); ln > 0 {
 			last := &item.Text[ln-1]
 			if *last == 10 {
 				*last = 0
@@ -792,10 +792,10 @@ func nox_xxx_wndListBoxAddLine_4A3AC0(a1 *C.wchar2_t, a2 C.int, a3 *C.uint32_t) 
 	}
 	font := win.draw_data.font
 	if (uint32(win.flags) & 0x4000) == 0x4000 {
-		item.Height = uint8(C.nox_xxx_guiFontHeightMB_43F320(font))
+		item.Height = uint8(nox_xxx_guiFontHeightMB_43F320(font))
 	} else {
 		var h C.int
-		C.nox_xxx_drawGetStringSize_43F840(font, v6, nil, &h, C.int(v5))
+		nox_xxx_drawGetStringSize_43F840(font, v6, nil, &h, int(v5))
 		item.Height = uint8(h)
 	}
 	v4.Cursor++
@@ -843,7 +843,7 @@ func g311DrawListboxItems(a1 *C.uint32_t, a2 *C.nox_window_data, v2 *listBoxStat
 			continue
 		}
 		v12 := int32(v10.Height) + 1
-		C.nox_xxx_drawSetTextColor_434390(C.int(v10.Color))
+		nox_xxx_drawSetTextColor_434390(int(v10.Color))
 		selected := false
 		if v2.Multi != 0 {
 			sel := v2.selections()
@@ -860,26 +860,26 @@ func g311DrawListboxItems(a1 *C.uint32_t, a2 *C.nox_window_data, v2 *listBoxStat
 			selected = true
 		}
 		if selected && uint32(a2.sel_color) != 0x80000000 {
-			C.nox_client_drawSetColor_434460(C.int(uint32(a2.sel_color)))
-			C.nox_client_drawRectFilledOpaque_49CE30(xLeft, C.int(v21), v22, C.int(v12))
+			nox_client_drawSetColor_434460(int(uint32(a2.sel_color)))
+			nox_client_drawRectFilledOpaque_49CE30(int(xLeft), int(v21), int(v22), int(v12))
 		}
-		C.nox_xxx_drawSetTextColor_434390(C.int(v10.Color))
+		nox_xxx_drawSetTextColor_434390(int(v10.Color))
 		if (uint32(win.flags) & 0x4000) == 0x4000 {
-			C.nox_wcscpy(&v30[0], (*C.wchar2_t)(unsafe.Pointer(&v10.Text[0])))
-			ln := int(C.nox_wcslen(&v30[0]))
+			nox_wcscpy(&v30[0], (*C.wchar2_t)(unsafe.Pointer(&v10.Text[0])))
+			ln := int(nox_wcslen(&v30[0]))
 			v16 := int32(v22) - 7
 			var w C.int
 			for {
 				v30[ln] = 0
 				ln--
-				C.nox_xxx_drawGetStringSize_43F840(font, &v30[0], &w, nil, 0)
+				nox_xxx_drawGetStringSize_43F840(font, &v30[0], &w, nil, 0)
 				if int32(w) <= v16 || ln < 0 {
 					break
 				}
 			}
-			C.nox_xxx_drawStringWrap_43FAF0(font, &v30[0], xLeft+5, C.int(v21+2), C.int(v16), C.int(v12))
+			nox_xxx_drawStringWrap_43FAF0(font, &v30[0], int(xLeft+5), int(v21+2), int(v16), int(v12))
 		} else {
-			C.nox_xxx_drawStringWrap_43FAF0(font, (*C.wchar2_t)(unsafe.Pointer(&v10.Text[0])), xLeft+5, C.int(v21+2), v22-7, C.int(v12))
+			nox_xxx_drawStringWrap_43FAF0(font, (*C.wchar2_t)(unsafe.Pointer(&v10.Text[0])), int(xLeft+5), int(v21+2), int(v22-7), int(v12))
 		}
 		v21 += v12
 	}
@@ -893,24 +893,24 @@ func nox_xxx_wndListboxDrawNoImage_4A3C50(a1 *C.uint32_t, a2 C.int) C.int {
 	v20 := uint32(p2.en_color)
 	v23 := uint32(p2.bg_color)
 	var wxu, wyu C.uint
-	C.nox_client_wndGetPosition_46AA60(win, &wxu, &wyu)
+	nox_client_wndGetPosition_46AA60(win, &wxu, &wyu)
 	xLeft, yTop := C.int(wxu), C.int(wyu)
 	font := p2.font
-	v3 := C.nox_xxx_guiFontHeightMB_43F320(font)
+	v3 := nox_xxx_guiFontHeightMB_43F320(font)
 	v4 := win.height
 	v22 := win.width
 	if (uint32(win.flags) & 0x2000) == 0x2000 {
-		C.nox_draw_enableTextSmoothing_43F670(1)
+		nox_draw_enableTextSmoothing_43F670(1)
 	}
-	C.nox_xxx_wndDraw_49F7F0()
+	nox_xxx_wndDraw_49F7F0()
 	if v2.HasSlider != 0 {
 		v22 -= 10
 	}
 	if p2.text[0] != 0 {
-		C.nox_xxx_drawSetTextColor_434390(C.int(uint32(p2.text_color)))
-		C.nox_xxx_drawStringWrap_43FAF0(font, &p2.text[0], xLeft+1, yTop, v22, v3)
-		v4 += -1 - v3
-		yTop += v3 + 1
+		nox_xxx_drawSetTextColor_434390(int(uint32(p2.text_color)))
+		nox_xxx_drawStringWrap_43FAF0(font, &p2.text[0], int(xLeft+1), int(yTop), int(v22), v3)
+		v4 += -1 - C.int(v3)
+		yTop += C.int(v3) + 1
 	}
 	var v5, v6 uint32
 	if (uint32(win.flags) & 8) != 0 {
@@ -925,17 +925,17 @@ func nox_xxx_wndListboxDrawNoImage_4A3C50(a1 *C.uint32_t, a2 C.int) C.int {
 		v6 = v20
 	}
 	if v5 != 0x80000000 {
-		C.nox_client_drawSetColor_434460(C.int(v5))
-		C.nox_client_drawRectFilledOpaque_49CE30(xLeft, yTop, v22, v4)
+		nox_client_drawSetColor_434460(int(v5))
+		nox_client_drawRectFilledOpaque_49CE30(int(xLeft), int(yTop), int(v22), int(v4))
 	}
 	if v6 != 0x80000000 {
-		C.nox_client_drawSetColor_434460(C.int(v6))
-		C.nox_client_drawBorderLines_49CC70(xLeft, yTop, v22, v4)
+		nox_client_drawSetColor_434460(int(v6))
+		nox_client_drawBorderLines_49CC70(int(xLeft), int(yTop), int(v22), int(v4))
 	}
-	C.nox_client_copyRect_49F6F0(xLeft, yTop, v22, v4)
+	nox_client_copyRect_49F6F0(xLeft, yTop, v22, v4)
 	g311DrawListboxItems(a1, p2, v2, xLeft, yTop, v22)
-	C.sub_49F860()
-	C.nox_draw_enableTextSmoothing_43F670(0)
+	sub_49F860()
+	nox_draw_enableTextSmoothing_43F670(0)
 	return 1
 }
 
@@ -947,14 +947,14 @@ func nox_xxx_wndListboxDrawWithImage_4A3FC0(a1 *C.uint32_t, a2 C.int) C.int {
 	imgA := p2.bg_image
 	v28 := uint32(p2.en_color)
 	var wxu, wyu C.uint
-	C.nox_client_wndGetPosition_46AA60(win, &wxu, &wyu)
+	nox_client_wndGetPosition_46AA60(win, &wxu, &wyu)
 	xLeft, yTop := C.int(wxu), C.int(wyu)
 	v4 := win.height
 	v22 := win.width
 	if (uint32(win.flags) & 0x2000) == 0x2000 {
-		C.nox_draw_enableTextSmoothing_43F670(1)
+		nox_draw_enableTextSmoothing_43F670(1)
 	}
-	C.nox_xxx_wndDraw_49F7F0()
+	nox_xxx_wndDraw_49F7F0()
 	if v3.HasSlider != 0 {
 		v22 -= 10
 	}
@@ -963,24 +963,24 @@ func nox_xxx_wndListboxDrawWithImage_4A3FC0(a1 *C.uint32_t, a2 C.int) C.int {
 		v5 = p2.dis_image
 	}
 	if v5 != nil {
-		C.nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(v5), xLeft, yTop)
+		nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(v5), int(xLeft), int(yTop))
 	}
 	if p2.text[0] != 0 {
 		font := p2.font
-		C.nox_xxx_drawSetTextColor_434390(C.int(uint32(p2.text_color)))
-		C.nox_xxx_drawStringWrap_43FAF0(font, &p2.text[0], xLeft+1, yTop, v22, 0)
-		h := C.nox_xxx_guiFontHeightMB_43F320(font)
-		yTop += h + 1
-		v4 += -1 - C.nox_xxx_guiFontHeightMB_43F320(font)
+		nox_xxx_drawSetTextColor_434390(int(uint32(p2.text_color)))
+		nox_xxx_drawStringWrap_43FAF0(font, &p2.text[0], int(xLeft+1), int(yTop), int(v22), 0)
+		h := nox_xxx_guiFontHeightMB_43F320(font)
+		yTop += C.int(h) + 1
+		v4 += -1 - C.int(nox_xxx_guiFontHeightMB_43F320(font))
 	}
 	if v28 != 0x80000000 {
-		C.nox_client_drawSetColor_434460(C.int(v28))
-		C.nox_client_drawBorderLines_49CC70(xLeft, yTop, v22, v4)
+		nox_client_drawSetColor_434460(int(v28))
+		nox_client_drawBorderLines_49CC70(int(xLeft), int(yTop), int(v22), int(v4))
 	}
-	C.nox_client_copyRect_49F6F0(xLeft, yTop, v22, v4)
+	nox_client_copyRect_49F6F0(xLeft, yTop, v22, v4)
 	g311DrawListboxItems(a1, p2, v3, xLeft, yTop, v22)
-	C.sub_49F860()
-	C.nox_draw_enableTextSmoothing_43F670(0)
+	sub_49F860()
+	nox_draw_enableTextSmoothing_43F670(0)
 	return 1
 }
 

@@ -28,7 +28,7 @@ func sub_545210(a1 C.int) C.char {
 	p1 := intPtr(a1)
 	v1 := AsObjectP(p1).UpdateData
 	mud := (*server.MonsterUpdateData)(v1)
-	return C.sub_545240(a1, (*C.float)(unsafe.Pointer(&mud.AIStack[mud.AIStackInd].Args[0])))
+	return sub_545240(a1, (*C.float)(unsafe.Pointer(&mud.AIStack[mud.AIStackInd].Args[0])))
 }
 
 //export sub_545300
@@ -37,7 +37,7 @@ func sub_545300(a1 C.int) C.char {
 	v0 := AsObjectP(p1).UpdateData
 	v1 := unsafe.Pointer(currentMonsterAction(v0).Args[0])
 	if v1 != nil {
-		return C.sub_545240(a1, (*C.float)(unsafe.Pointer(&AsObjectP(v1).PosVec)))
+		return sub_545240(a1, (*C.float)(unsafe.Pointer(&AsObjectP(v1).PosVec)))
 	}
 	return C.char(int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))))
 }
@@ -69,18 +69,18 @@ func sub_548220(a1 *C.int, a2 *C.float) {
 	if sub_548360(u2, u1) != 0 {
 		v2 := uint32(AsObjectP(p2).ObjClass)
 		if v2&0x4000 != 0 {
-			C.sub_551AE0(u2, u1, 0)
+			sub_551AE0(u2, u1, 0)
 		} else {
 			v3 := uint32(AsObjectP(p1).ObjClass)
 			if v3&0x4000 != 0 {
-				C.sub_551AE0(u1, u2, 1)
+				sub_551AE0(u1, u2, 1)
 			} else if v2&0x8000 == 0 {
 				if v3&0x8000 == 0 {
 					if v2&0x80 == 0 {
 						if uint32(AsObjectP(p2).Shape.Kind) == 2 {
 							if v3&0x80 == 0 {
 								if uint32(AsObjectP(p1).Shape.Kind) == 2 {
-									C.nox_xxx_collisionCheckCircleCircle_550D00(u2, u1)
+									nox_xxx_collisionCheckCircleCircle_550D00(u2, u1)
 								} else if uint32(AsObjectP(p1).Shape.Kind) == 3 {
 									sub_54AD50(u2, u1, 0)
 								}
@@ -92,10 +92,10 @@ func sub_548220(a1 *C.int, a2 *C.float) {
 								if uint32(AsObjectP(p1).Shape.Kind) == 2 {
 									sub_54AD50(u1, u2, 1)
 								} else if uint32(AsObjectP(p1).Shape.Kind) == 3 {
-									C.sub_550F80(a2, u1)
+									sub_550F80(a2, u1)
 								}
 							} else {
-								C.sub_551250(C.uint(uintptr(p1)), a2, 1)
+								sub_551250(C.uint(uintptr(p1)), a2, 1)
 							}
 						}
 					} else {
@@ -103,14 +103,14 @@ func sub_548220(a1 *C.int, a2 *C.float) {
 						if v4 == 2 {
 							sub_5488B0((*C.int)(p2), (*C.float)(p1), 0)
 						} else if v4 == 3 {
-							C.sub_551250(C.uint(uintptr(p2)), (*C.float)(p1), 0)
+							sub_551250(C.uint(uintptr(p2)), (*C.float)(p1), 0)
 						}
 					}
 				} else {
-					C.sub_551C40(u1, u2)
+					sub_551C40(u1, u2)
 				}
 			} else {
-				C.sub_551C40(u2, u1)
+				sub_551C40(u2, u1)
 			}
 		}
 	}
@@ -204,7 +204,7 @@ func sub_549E90(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	nox_xxx_aud_501960(494, (*nox_object_t)(p1), 0, 0)
-	C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
+	nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
 	for off := uintptr(287976); memmap.Uint32(0x587000, off) != 0; off += 4 {
 		id := memmap.Uint32(0x587000, off)
 		v3 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(u32Ptr(id)))
@@ -231,7 +231,7 @@ func sub_549E90(a1 C.int) C.int {
 //export sub_54A310
 func sub_54A310(a1 C.int) C.int {
 	v1 := nox_common_randomInt_415FA0(0, 100)
-	C.sub_54A4C0(a1)
+	sub_54A4C0(a1)
 	if v1 > 20 {
 		if v1 <= 50 {
 			sub_54A390(a1, internCStr("Sword"), internCStr("WeaponPower1"), internCStr("Material2"), nil, nil, 0)
@@ -281,7 +281,7 @@ func sub_54A390(a1 C.int, a2, a3, a4, a5, a6 *C.char, a7 C.int) {
 //export sub_54A750
 func sub_54A750(a1 C.int) C.int {
 	v1 := nox_common_randomInt_415FA0(0, 100)
-	C.sub_54A4C0(a1)
+	sub_54A4C0(a1)
 	if v1 > 20 {
 		if v1 <= 50 {
 			sub_54A390(a1, internCStr("Sword"), internCStr("WeaponPower1"), internCStr("Material2"), nil, nil, 0)
@@ -326,7 +326,7 @@ func sub_54AD50(a1, a2, a3 C.int) {
 	obj2 := AsObjectP(p2)
 	v5 := 1
 	var a4 C.float2
-	v6 := float64(C.sub_54A990((*C.float2)(unsafe.Pointer(&obj1.NewPos)), C.float(obj1.Shape.Circle.R), a2, &a4))
+	v6 := float64(sub_54A990((*C.float2)(unsafe.Pointer(&obj1.NewPos)), C.float(obj1.Shape.Circle.R), a2, &a4))
 	if v6 >= 0.0 {
 		var a1a C.float4
 		if uint32(obj1.ObjClass)&0x2204 == 0 || uint32(obj2.ObjClass)&0x2204 == 0 || func() bool {
@@ -533,7 +533,7 @@ func sub_54CBD0(a1 C.int) {
 	p1 := intPtr(a1)
 	v1 := AsObjectP(p1).UpdateData
 	v2 := uint32(nox_xxx_playerGetGold_4FA6B0(a1))
-	C.nox_xxx_playerSubGold_4FA5D0(a1, C.uint(v2>>1))
+	nox_xxx_playerSubGold_4FA5D0(a1, C.uint(v2>>1))
 	sub_54D080(a1)
 	sub_54CC40(a1)
 	sub_54CD30(a1)
@@ -592,9 +592,9 @@ func sub_54D080(a1 C.int) {
 			v9 := uint32(AsObjectP(p8).TypeInd)
 			if v9 == uint32(C.dword_5d4594_2491676) {
 				if v1&1 != 0 {
-					v10 := int32(C.nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
+					v10 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
-					C.nox_xxx_playerAddGold_4FA590(a1, C.int(v10/2))
+					nox_xxx_playerAddGold_4FA590(a1, C.int(v10/2))
 					v1 &^= 1
 				} else if v7 > 0 {
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
@@ -602,9 +602,9 @@ func sub_54D080(a1 C.int) {
 				}
 			} else if v9 == memmap.Uint32(0x5D4594, 2491680) {
 				if v1&2 != 0 {
-					v11 := int32(C.nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
+					v11 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
-					C.nox_xxx_playerAddGold_4FA590(a1, C.int(v11/2))
+					nox_xxx_playerAddGold_4FA590(a1, C.int(v11/2))
 					v1 &^= 2
 				} else if v14 > 0 {
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
@@ -612,9 +612,9 @@ func sub_54D080(a1 C.int) {
 				}
 			} else if v9 == memmap.Uint32(0x5D4594, 2491684) {
 				if v1&4 != 0 {
-					v12 := int32(C.nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
+					v12 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
-					C.nox_xxx_playerAddGold_4FA590(a1, C.int(v12/2))
+					nox_xxx_playerAddGold_4FA590(a1, C.int(v12/2))
 					v1 &^= 4
 				} else if v16 > 0 {
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
@@ -678,14 +678,14 @@ func nox_xxx_dieMonsterGen_54E630(a1 C.int) {
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
 	sub_4D71E0(C.int(gameFrame()))
-	C.sub_4D7520(0)
+	sub_4D7520(0)
 	type genUpdate270 struct {
 		_       [56]byte
 		Event56 uint32
 	}
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*genUpdate270)(v1).Event56), unsafe.Pointer(obj1.Obj130), p1, 3)
 	nox_xxx_aud_501960(1000, (*nox_object_t)(p1), 0, 0)
-	C.nox_xxx_sendGeneratorBreakFX_523200((*C.float)(unsafe.Pointer(&obj1.PosVec)), C.char(200-256))
+	nox_xxx_sendGeneratorBreakFX_523200((*C.float)(unsafe.Pointer(&obj1.PosVec)), C.char(200-256))
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		if AsObjectP(p1).Obj130 != nil {
 			v2 := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(unsafe.Pointer(obj1.Obj130))))
@@ -816,12 +816,12 @@ func nox_xxx_updateShootingTrap_54F9A0(a1 C.int) C.int {
 				*memmap.PtrUint32(0x5D4594, 2491780) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap1")))
 				*memmap.PtrUint32(0x5D4594, 2491784) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap2")))
 			}
-			C.nox_xxx_createArrowTrapProjectile_54FA80(a1, C.int(v2.Dir))
+			nox_xxx_createArrowTrapProjectile_54FA80(a1, C.int(v2.Dir))
 			v4 := uint32(obj1.TypeInd)
 			if v4 == memmap.Uint32(0x5D4594, 2491780) {
-				C.nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 1)
+				nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 1)
 			} else if v4 == memmap.Uint32(0x5D4594, 2491784) {
-				C.nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 2)
+				nox_xxx_sendArrowTrapFX_5238A0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 2)
 			}
 			v2.FireTimer = 30
 		}
@@ -977,8 +977,8 @@ func sub_54FEF0(a2 C.int) {
 			a1.field_4 = C.int(i)
 			for v6 := a2a; v6 <= v3; v6++ {
 				a1.field_0 = C.int(v6)
-				if C.sub_54FFC0(&a1, a2) != 0 {
-					C.sub_548100(&a1, a2)
+				if sub_54FFC0(&a1, a2) != 0 {
+					sub_548100(&a1, a2)
 				}
 			}
 		}
@@ -1032,8 +1032,8 @@ func sub_5504B0(a2 C.int) {
 			a1.field_4 = C.int(i)
 			for v6 := a2a; v6 <= v3; v6++ {
 				a1.field_0 = C.int(v6)
-				if C.sub_550580(&a1, (*C.float)(p2)) != 0 {
-					C.sub_548100(&a1, a2)
+				if sub_550580(&a1, (*C.float)(p2)) != 0 {
+					sub_548100(&a1, a2)
 				}
 			}
 		}

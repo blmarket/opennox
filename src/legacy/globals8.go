@@ -46,7 +46,7 @@ func nox_xxx_gameSetServername_40A440(a1 *C.char) *C.char {
 	var v2 [16]C.char
 	C.strncpy(&v2[0], a1, 15)
 	v2[15] = 0
-	if C.nox_strcmpi((*C.char)(name), &v2[0]) == 0 {
+	if nox_strcmpi((*C.char)(name), &v2[0]) == 0 {
 		return nil
 	}
 	res := C.strncpy((*C.char)(name), &v2[0], 15)
@@ -67,7 +67,7 @@ func sub_445450() *C.wchar2_t {
 	var res *C.wchar2_t
 	entries := memmap.PtrT[[3]entry445450](0x5D4594, 823804)
 	for i := range entries {
-		res = C.nox_wcscpy(&entries[i].Name[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 825740)))
+		res = nox_wcscpy(&entries[i].Name[0], (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 825740)))
 		entries[i].Val = 0
 		entries[i].Flag = 0
 	}
@@ -354,12 +354,12 @@ func nox_xxx_tileGetDefByName_51D4D0(a1 *C.char) C.int {
 	cur := memmap.PtrUint32(0x973F18, 35912)
 	found := false
 	for i := range C.nox_tile_defs_arr {
-		if C.nox_strcmpi(&C.nox_tile_defs_arr[i].name[0], a1) == 0 {
+		if nox_strcmpi(&C.nox_tile_defs_arr[i].name[0], a1) == 0 {
 			found = true
 			*cur = uint32(i)
 		}
 	}
-	if C.nox_strcmpi(a1, C.nox_go_str_NONE()) == 0 {
+	if nox_strcmpi(a1, C.nox_go_str_NONE()) == 0 {
 		*cur = 255
 		return 1
 	}
@@ -373,7 +373,7 @@ func nox_xxx_tileGetDefByName_51D4D0(a1 *C.char) C.int {
 //export sub_544020
 func sub_544020(a1 *C.char) C.int {
 	C.dword_5d4594_2489436 = 0
-	if C.nox_strcmpi(C.nox_go_str_NONE(), a1) == 0 {
+	if nox_strcmpi(C.nox_go_str_NONE(), a1) == 0 {
 		C.dword_5d4594_3835356 = 255
 		return 1
 	}

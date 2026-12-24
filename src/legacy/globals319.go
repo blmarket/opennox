@@ -75,9 +75,9 @@ func sub_506870(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 		case 1:
 			return sub_5068E0(1, a2, a3)
 		case 2:
-			return C.char(uintptr(unsafe.Pointer(C.sub_506B00(2, a2))))
+			return C.char(uintptr(unsafe.Pointer(sub_506B00(2, a2))))
 		case 3:
-			return C.char(uintptr(unsafe.Pointer(C.sub_506B80(3, a2, a3))))
+			return C.char(uintptr(unsafe.Pointer(sub_506B80(3, a2, a3))))
 		}
 	}
 	return result
@@ -93,19 +93,19 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	p2 := AsObjectP(intPtr(a2))
 	pl := (*server.PlayerUpdateData)(p2.UpdateData).Player.Index()
 	v4 := uint32(1) << uint(pl)
-	v5p := C.nox_common_playerInfoGetFirst_416EA0()
+	v5p := nox_common_playerInfoGetFirst_416EA0()
 	if v5p == nil {
 		return 0
 	}
 	for {
 		v5 := AsPlayerP(unsafe.Pointer(v5p))
 		if v5.Active == 1 {
-			v3 = C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&v5.NameFinal[0])), a3)
+			v3 = nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&v5.NameFinal[0])), a3)
 			if v3 == 0 {
 				break
 			}
 		}
-		v5p = C.nox_common_playerInfoGetNext_416EE0(v5p)
+		v5p = nox_common_playerInfoGetNext_416EE0(v5p)
 		if v5p == nil {
 			return 0
 		}
@@ -118,8 +118,8 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	if v6 == 0 || uint32(a2) == v6 {
 		return C.char(v3)
 	}
-	if !bool(C.nox_xxx_CheckGameplayFlags_417DA0(4)) || func() bool {
-		v3 = C.nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&p2.TeamVal))), C.int(uintptr(unsafe.Pointer(&v5.PlayerUnit.TeamVal))))
+	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) || func() bool {
+		v3 = nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&p2.TeamVal))), C.int(uintptr(unsafe.Pointer(&v5.PlayerUnit.TeamVal))))
 		return v3 != 0
 	}() {
 		v7 := (*C.nox_vote_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1599656)))
@@ -127,12 +127,12 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 			v7 = v7.next
 		}
 		if v7 == nil {
-			v7 = C.sub_506A20(a1, a2)
+			v7 = sub_506A20(a1, a2)
 			if v7 == nil {
 				return 0
 			}
 			v7.target = C.uint32_t(v6)
-			if bool(C.nox_xxx_CheckGameplayFlags_417DA0(4)) {
+			if bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
 				v7.field_20 = 1
 			}
 		}
@@ -151,32 +151,32 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 func sub_506F80(a1 *C.nox_vote_t) {
 	v1 := AsObjectP(unsafe.Pointer(uintptr(a1.target)))
 	if (v1.ObjFlags & 0x20) != 0 {
-		C.sub_5067B0(a1)
+		sub_5067B0(a1)
 		return
 	}
 	a1.team = C.uint32_t(uintptr(unsafe.Pointer(&v1.TeamVal)))
-	if C.sub_507000(a1) == 1 {
+	if sub_507000(a1) == 1 {
 		pi := (*server.PlayerUpdateData)(v1.UpdateData).Player
-		C.nox_xxx_playerCallDisconnect_4DEAB0(C.int(pi.Index()), 4)
-		C.sub_416770(15, (*C.wchar2_t)(unsafe.Pointer(&pi.NameFinal[0])), (*C.char)(unsafe.Pointer(&pi.SerialBuf[0])))
-		C.sub_5067B0(a1)
+		nox_xxx_playerCallDisconnect_4DEAB0(int(pi.Index()), 4)
+		sub_416770(15, (*C.wchar2_t)(unsafe.Pointer(&pi.NameFinal[0])), (*C.char)(unsafe.Pointer(&pi.SerialBuf[0])))
+		sub_5067B0(a1)
 	}
 }
 
 //export sub_507090
 func sub_507090(a1 *C.nox_vote_t) {
-	C.nox_xxx_player_4E3CE0()
-	if uint32(a1.count) >= uint32(C.nox_xxx_player_4E3CE0()) {
-		for ip := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); ip != nil; ip = C.nox_xxx_getNextPlayerUnit_4DA7F0(ip) {
+	nox_xxx_player_4E3CE0()
+	if uint32(a1.count) >= uint32(nox_xxx_player_4E3CE0()) {
+		for ip := nox_xxx_getFirstPlayerUnit_4DA7C0(); ip != nil; ip = nox_xxx_getNextPlayerUnit_4DA7F0(ip) {
 			v3 := (*server.PlayerUpdateData)(asObjectS(ip).UpdateData).Player
 			if v3.Field4792 == 1 {
-				C.nox_xxx_playerRespawn_4F7EF0((*C.nox_object_t)(unsafe.Pointer(v3.PlayerUnit)))
+				nox_xxx_playerRespawn_4F7EF0((*C.nox_object_t)(unsafe.Pointer(v3.PlayerUnit)))
 			}
 		}
-		C.nox_game_setQuestStage_4E3CD0(0)
-		v4 := C.nox_xxx_getQuestMapFile_4D0F60()
-		C.nox_xxx_mapLoad_4D2450(v4)
-		C.sub_5067B0(a1)
+		nox_game_setQuestStage_4E3CD0(0)
+		v4 := nox_xxx_getQuestMapFile_4D0F60()
+		nox_xxx_mapLoad_4D2450(v4)
+		sub_5067B0(a1)
 	}
 }
 
@@ -184,88 +184,88 @@ func sub_507090(a1 *C.nox_vote_t) {
 func sub_507100(a1 *C.nox_vote_t) {
 	v1 := AsObjectP(unsafe.Pointer(uintptr(a1.target)))
 	if v1 == nil || (v1.ObjFlags&0x20) != 0 {
-		C.sub_5067B0(a1)
+		sub_5067B0(a1)
 		return
 	}
 	pi := (*server.PlayerUpdateData)(v1.UpdateData).Player
 	if pi.Field4792 == 0 {
-		C.sub_5067B0(a1)
+		sub_5067B0(a1)
 		return
 	}
 	if uint32(a1.count) < uint32(a1.needed) {
-		v3 := uint32(C.nox_xxx_player_4E3CE0())
+		v3 := uint32(nox_xxx_player_4E3CE0())
 		if v3 <= 1 {
-			C.sub_5067B0(a1)
+			sub_5067B0(a1)
 			return
 		}
 		if !(uint32(a1.count) >= v3-1 && uint32(a1.count) >= 2) {
 			return
 		}
 	}
-	C.sub_4DCFB0((*C.nox_object_t)(unsafe.Pointer(v1)))
-	C.sub_416770(15, (*C.wchar2_t)(unsafe.Pointer(&pi.NameFinal[0])), (*C.char)(unsafe.Pointer(&pi.SerialBuf[0])))
-	C.sub_5067B0(a1)
+	sub_4DCFB0((*C.nox_object_t)(unsafe.Pointer(v1)))
+	sub_416770(15, (*C.wchar2_t)(unsafe.Pointer(&pi.NameFinal[0])), (*C.char)(unsafe.Pointer(&pi.SerialBuf[0])))
+	sub_5067B0(a1)
 }
 
 //export sub_509120
 func sub_509120(a1 *C.uint32_t, a2 C.int, a3 *C.char) {
 	obj := AsObjectP(unsafe.Pointer(a1))
-	name, index := obj.ScriptHandler(int(a2), bool(C.nox_common_gameFlags_check_40A5C0(6291456)))
+	name, index := obj.ScriptHandler(int(a2), bool(nox_common_gameFlags_check_40A5C0(6291456)))
 	if name != nil {
 		alloc.StrCopyZeroP(name[:], (*byte)(unsafe.Pointer(a3)))
 	} else if index != nil {
-		*index = int32(C.nox_script_indexByEvent(a3))
+		*index = int32(nox_script_indexByEvent(a3))
 	}
 }
 
 //export sub_5096F0
 func sub_5096F0() C.int {
-	result := C.sub_40A1A0()
+	result := sub_40A1A0()
 	if result == 0 {
-		return result
+		return C.int(result)
 	}
-	if bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-		v1 := C.sub_4E8E50()
-		C.nox_xxx_mapLoad_4D2450((*C.char)(unsafe.Pointer(v1)))
+	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+		v1 := sub_4E8E50()
+		nox_xxx_mapLoad_4D2450((*C.char)(unsafe.Pointer(v1)))
 		s, freeS := alloc.CString("chklimit.c:AutoExitToNextMap")
-		C.nox_xxx_netPrintLineToAll_4DA390((*C.char)(unsafe.Pointer(s)))
+		nox_xxx_netPrintLineToAll_4DA390((*C.char)(unsafe.Pointer(s)))
 		freeS()
-		for v2p := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); v2p != nil; v2p = C.nox_xxx_getNextPlayerUnit_4DA7F0(v2p) {
+		for v2p := nox_xxx_getFirstPlayerUnit_4DA7C0(); v2p != nil; v2p = nox_xxx_getNextPlayerUnit_4DA7F0(v2p) {
 			v3 := (*server.PlayerUpdateData)(asObjectS(v2p).UpdateData)
 			if v3.Field78 == 0 && v3.Player.Field4792 == 1 {
-				C.sub_4D60E0(C.int(uintptr(unsafe.Pointer(v2p))))
+				sub_4D60E0(C.int(uintptr(unsafe.Pointer(v2p))))
 			}
 		}
-		return C.sub_40A1F0(0)
+		return sub_40A1F0(0)
 	}
-	if C.sub_40A300() == 0 {
-		if bool(C.nox_common_gameFlags_check_40A5C0(96)) {
-			C.sub_5099B0()
-			return C.sub_40A1F0(0)
+	if sub_40A300() == 0 {
+		if bool(nox_common_gameFlags_check_40A5C0(96)) {
+			sub_5099B0()
+			return sub_40A1F0(0)
 		}
-		if bool(C.nox_common_gameFlags_check_40A5C0(272)) {
-			C.sub_5098A0()
-			return C.sub_40A1F0(0)
+		if bool(nox_common_gameFlags_check_40A5C0(272)) {
+			sub_5098A0()
+			return sub_40A1F0(0)
 		}
-		if bool(C.nox_common_gameFlags_check_40A5C0(1024)) {
-			C.sub_5095E0()
+		if bool(nox_common_gameFlags_check_40A5C0(1024)) {
+			sub_5095E0()
 		}
-		return C.sub_40A1F0(0)
+		return sub_40A1F0(0)
 	}
-	C.nox_xxx_setGameFlags_40A4D0(0x4000000)
+	nox_xxx_setGameFlags_40A4D0(0x4000000)
 	v6, freeV6 := alloc.New(positionPacket{})
 	defer freeV6()
 	v6.Op = 154
-	for v4p := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); v4p != nil; v4p = C.nox_xxx_getNextPlayerUnit_4DA7F0(v4p) {
+	for v4p := nox_xxx_getFirstPlayerUnit_4DA7C0(); v4p != nil; v4p = nox_xxx_getNextPlayerUnit_4DA7F0(v4p) {
 		v4 := asObjectS(v4p)
 		if v5 := (*server.PlayerUpdateData)(v4.UpdateData); v5 != nil {
 			pi := v5.Player
 			v6.X.set(uint16(int64(pi.Pos3632Vec.X)))
 			v6.Y.set(uint16(int64(pi.Pos3632Vec.Y)))
-			C.nox_netlist_addToMsgListCli_40EBC0(C.int(pi.Index()), 1, (*C.uchar)(unsafe.Pointer(v6)), 5)
+			nox_netlist_addToMsgListCli_40EBC0(int(pi.Index()), 1, (*C.uchar)(unsafe.Pointer(v6)), 5)
 		}
-		C.nox_xxx_aud_501960(582, v4p, 2, C.int(v4.NetCode))
+		nox_xxx_aud_501960(582, v4p, 2, int32(v4.NetCode))
 	}
-	return C.sub_40A1F0(0)
+	return sub_40A1F0(0)
 }
 

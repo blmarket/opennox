@@ -181,7 +181,7 @@ func Nox_xxx_math_509ED0(pos types.Pointf) int {
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	return int(C.nox_xxx_math_509ED0((*C.float2)(unsafe.Pointer(cpos))))
+	return int(nox_xxx_math_509ED0((*C.float2)(unsafe.Pointer(cpos))))
 }
 
 func Nox_xxx_math_509EA0(a1 int) int {

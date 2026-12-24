@@ -92,13 +92,13 @@ func Sub_43DB60() {
 	sub_43DB60()
 }
 func Nox_xxx_mapGenStart_4D4320() int {
-	return int(C.nox_xxx_mapGenStart_4D4320())
+	return int(nox_xxx_mapGenStart_4D4320())
 }
 func Nox_xxx_servResetPlayers_4D23C0() {
-	C.nox_xxx_servResetPlayers_4D23C0()
+	nox_xxx_servResetPlayers_4D23C0()
 }
 func Nox_xxx_gameLoopMemDump_413E30() {
-	C.nox_xxx_gameLoopMemDump_413E30()
+	nox_xxx_gameLoopMemDump_413E30()
 }
 func Sub_4137E0() {
 	sub_4137E0()
@@ -128,7 +128,7 @@ func Sub_43AF40() int {
 	return int(sub_43AF40())
 }
 func Sub_43AA70() {
-	C.sub_43AA70()
+	sub_43AA70()
 }
 func Nox_server_gameDoSwitchMap_40A680() int {
 	return int(nox_server_gameDoSwitchMap_40A680())
@@ -140,10 +140,10 @@ func Sub_459DA0() int {
 	return int(sub_459DA0())
 }
 func Sub_4DF020() {
-	C.sub_4DF020()
+	sub_4DF020()
 }
 func Sub_4161E0() {
-	C.sub_4161E0()
+	sub_4161E0()
 }
 func Sub_473960() {
 	sub_473960()
@@ -176,7 +176,7 @@ func Nox_xxx_netSavePlayer_41CE00() {
 	nox_xxx_netSavePlayer_41CE00()
 }
 func Sub_4D39F0(a1 string) {
-	C.sub_4D39F0(internCStr(a1))
+	sub_4D39F0(internCStr(a1))
 }
 func Sub_48D4B0(a1 int) {
 	sub_48D4B0(C.int(a1))
@@ -191,12 +191,12 @@ func Nox_xxx_gameSetMapPath_409D70(a1 string) {
 	nox_xxx_gameSetMapPath_409D70(internCStr(a1))
 }
 func Nox_xxx_gui_43E1A0(a1 int) {
-	C.nox_xxx_gui_43E1A0(C.int(a1))
+	nox_xxx_gui_43E1A0(C.int(a1))
 }
 func Nox_xxx_printCentered_445490(str string) {
 	wstr, free := CWString(str)
 	defer free()
-	C.nox_xxx_printCentered_445490(wstr)
+	nox_xxx_printCentered_445490(wstr)
 }
 func Nox_xxx_mapValidateMB_4CF470(a1 string, a2 uint32) int {
 	return int(nox_xxx_mapValidateMB_4CF470(internCStr(a1), C.int(a2)))

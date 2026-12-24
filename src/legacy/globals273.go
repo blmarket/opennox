@@ -30,7 +30,7 @@ func sub_56F780(a1, a2 C.int) *C.uint32_t {
 			v3 := C.uint32_t(a2) ^ C.dword_5d4594_2516348
 			p.value = v3
 			C.dword_5d4594_2516328 ^= v3
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -47,7 +47,7 @@ func nox_xxx_playerResetProtectionCRC_56F7D0(a1, a2 C.int) *C.uint32_t {
 			v3 := C.uint32_t(a2) ^ C.dword_5d4594_2516348
 			p.value = v3
 			C.dword_5d4594_2516328 ^= v3
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -64,7 +64,7 @@ func sub_56F820(a1 C.int, a2 C.uchar) *C.uint32_t {
 			v3 := C.dword_5d4594_2516348 ^ C.uint32_t(uint8(a2))
 			p.value = v3
 			C.dword_5d4594_2516328 ^= v3
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -81,7 +81,7 @@ func nox_xxx_protectPlayerHPMana_56F870(a1 C.int, a2 C.ushort) *C.uint32_t {
 			v3 := C.dword_5d4594_2516348 ^ C.uint32_t(uint16(a2))
 			p.value = v3
 			C.dword_5d4594_2516328 ^= v3
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -98,7 +98,7 @@ func sub_56F8C0(a1 C.int, a2 C.float) *C.uint32_t {
 			v4 := C.dword_5d4594_2516348 ^ C.uint32_t(uint64(int64(float32(a2))))
 			v3.value = v4
 			C.dword_5d4594_2516328 ^= v4
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -115,7 +115,7 @@ func sub_56F920(a1, a2 C.int) *C.uint32_t {
 			v3 := C.dword_5d4594_2516348 ^ (C.uint32_t(a2) + (C.dword_5d4594_2516348 ^ p.value))
 			p.value = v3
 			C.dword_5d4594_2516328 ^= v3
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -132,7 +132,7 @@ func nox_xxx_protectMana_56F9E0(a1 C.int, a2 C.short) *C.uint32_t {
 			v3 := C.dword_5d4594_2516348 ^ (C.uint32_t(int32(int16(a2))) + (C.dword_5d4594_2516348 ^ p.value))
 			p.value = v3
 			C.dword_5d4594_2516328 ^= v3
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -149,7 +149,7 @@ func sub_56FA40(a1 C.int, a2 C.float) *C.uint32_t {
 			v4 := C.dword_5d4594_2516348 ^ C.uint32_t(uint64(int64(float64(uint32(C.dword_5d4594_2516348^v3.value))+float64(float32(a2)))))
 			v3.value = v4
 			C.dword_5d4594_2516328 ^= v4
-			result = (*C.uint32_t)(intPtr(C.nox_xxx_protectData_56F5C0()))
+			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
@@ -174,7 +174,7 @@ func sub_57B0A0() {
 	}
 	v1 := int32(C.dword_5d4594_2523780)
 	if C.dword_5d4594_2523780 != 0 && (memmap.Uint32(0x5D4594, 2523772) == 0 || memmap.Uint32(0x5D4594, 2523772) == 1) {
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Pointer(&AsObjectP(intPtr(C.int(C.dword_5d4594_2523780))).PosVec)))
+		nox_xxx_netSendPointFx_522FF0(C.char(-102), (*C.float2)(unsafe.Pointer(&AsObjectP(intPtr(C.int(C.dword_5d4594_2523780))).PosVec)))
 		v1 = int32(C.dword_5d4594_2523780)
 	}
 	if C.dword_5d4594_2523776 != 0 {

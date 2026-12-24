@@ -31,16 +31,16 @@ func nox_xxx_unitMove_4E7010(a1 *nox_object_t, pos *C.float2) {
 	Nox_xxx_unitMove_4E7010(asObjectS(a1), AsPointf(unsafe.Pointer(pos)))
 }
 func Nox_xxx_unitSetHP_4E4560(a1 *server.Object, a2 uint16) {
-	C.nox_xxx_unitSetHP_4E4560(asObjectC(a1), C.ushort(a2))
+	nox_xxx_unitSetHP_4E4560(asObjectC(a1), C.ushort(a2))
 }
 func Nox_xxx_mobInformOwnerHP_4EE4C0(a1 *server.Object) {
 	nox_xxx_mobInformOwnerHP_4EE4C0(asObjectC(a1))
 }
 func Nox_xxx_protectMana_56F9E0(a1 int, a2 int16) {
-	C.nox_xxx_protectMana_56F9E0(C.int(a1), C.short(a2))
+	nox_xxx_protectMana_56F9E0(C.int(a1), C.short(a2))
 }
 func Nox_xxx_monsterWalkTo_514110(a1 *server.Object, a2 float32, a3 float32) {
-	C.nox_xxx_monsterWalkTo_514110(asObjectC(a1), C.float(a2), C.float(a3))
+	nox_xxx_monsterWalkTo_514110(asObjectC(a1), C.float(a2), C.float(a3))
 }
 func Nox_xxx_monsterLookAt_5125A0(a1 *server.Object, a2 int) {
 	nox_xxx_monsterLookAt_5125A0(asObjectC(a1), C.int(a2))
@@ -55,7 +55,7 @@ func Nox_xxx_scriptMonsterRoam_512930(a1 *server.Object) {
 	nox_xxx_scriptMonsterRoam_512930(asObjectC(a1))
 }
 func Nox_server_gotoHome(a1 *server.Object) {
-	C.nox_server_gotoHome(asObjectC(a1))
+	nox_server_gotoHome(asObjectC(a1))
 }
 func Nox_xxx_unitIdle_515820(a1 *server.Object) {
 	nox_xxx_unitIdle_515820(asObjectC(a1))
@@ -67,8 +67,8 @@ func Nox_xxx_unitHunt_5157A0(a1 *server.Object) {
 	nox_xxx_unitHunt_5157A0(asObjectC(a1))
 }
 func Nox_xxx_playerSubGold_4FA5D0(a1 *server.Object, a2 int) {
-	C.nox_xxx_playerSubGold_4FA5D0(C.int(uintptr(a1.CObj())), C.uint(a2))
+	nox_xxx_playerSubGold_4FA5D0(C.int(uintptr(a1.CObj())), C.uint(a2))
 }
 func Nox_xxx_playerAddGold_4FA590(a1 *server.Object, a2 int) {
-	C.nox_xxx_playerAddGold_4FA590(C.int(uintptr(a1.CObj())), C.int(a2))
+	nox_xxx_playerAddGold_4FA590(C.int(uintptr(a1.CObj())), C.int(a2))
 }

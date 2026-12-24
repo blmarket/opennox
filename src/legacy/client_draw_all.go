@@ -166,7 +166,7 @@ func nox_thing_npc_draw(vp *nox_draw_viewport_t, dr *nox_drawable) int {
 }
 
 func Nox_xxx_drawObject_4C4770_draw(vp *noxrender.Viewport, dr *client.Drawable, img noxrender.ImageHandle) {
-	C.nox_xxx_drawObject_4C4770_draw((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(dr.C()), unsafe.Pointer(img))
+	nox_xxx_drawObject_4C4770_draw((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(dr.C()), unsafe.Pointer(img))
 }
 func Sub_495180(id int) (cur, max int, alt, ok bool) {
 	var (

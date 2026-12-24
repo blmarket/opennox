@@ -112,19 +112,19 @@ var (
 )
 
 func Sub_4519C0() {
-	C.sub_4519C0()
+	sub_4519C0()
 }
 
 func Sub_495430() {
-	C.sub_495430()
+	sub_495430()
 }
 
 func Sub_479280() {
-	C.sub_479280()
+	sub_479280()
 }
 
 func Sub_45D810() {
-	C.sub_45D810()
+	sub_45D810()
 }
 
 func Nox_xxx_sprite_49C4F0() {
@@ -144,5 +144,5 @@ func Nox_xxx_createTextBubble_48D880(pck []byte, text string) {
 	defer pfree()
 	ctext, tfree := CWString(text)
 	defer tfree()
-	C.nox_xxx_createTextBubble_48D880(unsafe.Pointer(&cpck[0]), ctext)
+	nox_xxx_createTextBubble_48D880(unsafe.Pointer(&cpck[0]), ctext)
 }

@@ -137,7 +137,7 @@ func nox_xxx_mobActionFlee_544760(a1 C.int) C.char {
 			asMonsterUpdate(unsafe.Pointer(v1)).Field2 = 0
 		}
 		if nox_xxx_monsterCanCast_534300((*C.nox_object_t)(p1)) != 0 &&
-			C.nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29) == 0 &&
+			nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29) == 0 &&
 			sub_534400(a1) == 0 && sub_534440(a1) == 0 {
 			var v8 C.int
 			if nox_xxx_checkMobAction_50A0D0((*nox_object_t)(p1), 6) != 0 {
@@ -145,7 +145,7 @@ func nox_xxx_mobActionFlee_544760(a1 C.int) C.char {
 			} else {
 				v8 = nox_xxx_monsterBuffSelf_540B90(a1)
 			}
-			if v8 == 0 && C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)))), 0) != 0 {
+			if v8 == 0 && nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)))), 0) != 0 {
 				nox_xxx_monsterCastOffensive_540F20(a1, C.int(uint32(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)))))
 			}
 		}

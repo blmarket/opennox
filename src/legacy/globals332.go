@@ -111,7 +111,7 @@ func sub_538510(a1, a2 C.int) {
 	v12.field_4 = C.float(AsObjectP(unsafe.Pointer(v4)).PosVec.Y)
 	v12.field_8 = C.float(AsObjectP(p1).PosVec.X)
 	v12.field_C = C.float(AsObjectP(p1).PosVec.Y)
-	if C.nox_xxx_mapTraceRay_535250(v12, nil, nil, 5) == 0 {
+	if nox_xxx_mapTraceRay_535250(v12, nil, nil, 5) == 0 {
 		return
 	}
 	nox_xxx_playerPreAttackEffects_538290(a1, C.int(attack.Attacker), C.int(attack.Item), a2)
@@ -123,7 +123,7 @@ func sub_538510(a1, a2 C.int) {
 		if hd := AsObjectP(p1).HealthData; hd != nil && hd.Max != 0 {
 			v9 := uint32(AsObjectP(p1).ObjFlags)
 			if v9&0x8000 == 0 && v9&0x20 == 0 {
-				C.nox_xxx_netSendPointFx_522FF0(C.char(-117), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+				nox_xxx_netSendPointFx_522FF0(C.char(-117), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 			}
 		}
 	}
@@ -155,13 +155,13 @@ func sub_5386A0(a3, a2 C.int) {
 	if !(uint8(AsObjectP(p3).ObjClass)&6 != 0 || v2&0x10 == 0 || v2&0x80 != 0) {
 		return
 	}
-	if C.nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p2), (*C.nox_object_t)(p3)) == 0 && uint8(AsObjectP(p3).ObjClass)&6 != 0 {
+	if nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p2), (*C.nox_object_t)(p3)) == 0 && uint8(AsObjectP(p3).ObjClass)&6 != 0 {
 		return
 	}
 	if uint32(AsObjectP(p3).ObjFlags)&0x8000 != 0 {
 		return
 	}
-	if C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p3), 1) == 0 {
+	if nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p3), 1) == 0 {
 		return
 	}
 	curDist := math.Float32frombits(uint32(C.dword_5d4594_2488652))
@@ -280,7 +280,7 @@ func nox_xxx_shootBowCrossbow1_539BD0(a1, a2 C.int) C.int {
 	} else if v4 == 8 {
 		nox_xxx_aud_501960(888, (*C.nox_object_t)(p1), 0, 0)
 	}
-	C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
+	nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 	return 0
 }
 
@@ -303,7 +303,7 @@ func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 C.int, a4 *C.char) *C.uint32_t 
 	v19.field_4 = C.float(AsObjectP(p1).PosVec.Y)
 	v19.field_8 = C.float(v17)
 	v19.field_C = C.float(v18)
-	res := C.nox_xxx_mapTraceRay_535250(v19, nil, nil, 5)
+	res := nox_xxx_mapTraceRay_535250(v19, nil, nil, 5)
 	if res != 0 {
 		var name string
 		if a2 != 0 {
@@ -340,7 +340,7 @@ func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 C.int, a4 *C.char) *C.uint32_t 
 			v16 := ammo.Field0
 			ammo.Field1 = v15
 			plIdx := asPlayerUpdate(v14).Player.PlayerInd
-			C.nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))), C.char(v15), C.char(v16))
+			nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))), C.char(v15), C.char(v16))
 			if ammo.Field1 == 0 {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))))
 			}
@@ -359,7 +359,7 @@ func sub_539FB0(a1 *C.uint32_t) C.int {
 	p1 := unsafe.Pointer(a1)
 	for item := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); item != 0; item = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(item)).InvNextItem)) {
 		if nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(item))) == 128 {
-			return C.nox_xxx_playerEquipWeapon_53A420(a1, (*C.nox_object_t)(unsafe.Pointer(item)), 1, 1)
+			return nox_xxx_playerEquipWeapon_53A420(a1, (*C.nox_object_t)(unsafe.Pointer(item)), 1, 1)
 		}
 	}
 	return 0
@@ -370,7 +370,7 @@ func nox_xxx_playerTryReloadQuiver_539FF0(a1 *C.uint32_t) C.int {
 	p1 := unsafe.Pointer(a1)
 	for item := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); item != 0; item = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(item)).InvNextItem)) {
 		if nox_xxx_weaponInventoryEquipFlags_415820((*nox_object_t)(unsafe.Pointer(item))) == 2 {
-			return C.nox_xxx_playerEquipWeapon_53A420(a1, (*C.nox_object_t)(unsafe.Pointer(item)), 1, 1)
+			return nox_xxx_playerEquipWeapon_53A420(a1, (*C.nox_object_t)(unsafe.Pointer(item)), 1, 1)
 		}
 	}
 	return 0

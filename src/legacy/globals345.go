@@ -35,7 +35,7 @@ func nox_xxx_chest_4EDF00(a1, a2 C.int) {
 	if a1 == 0 || a2 == 0 {
 		return
 	}
-	v31 := C.nox_xxx_inventoryCountObjects_4E7D30(a1, 0)
+	v31 := nox_xxx_inventoryCountObjects_4E7D30(a1, 0)
 	if v31 == 0 {
 		return
 	}
@@ -66,8 +66,8 @@ func nox_xxx_chest_4EDF00(a1, a2 C.int) {
 		a1a.field_0 = C.float(AsObjectP(p2).PosVec.X - AsObjectP(p1).PosVec.X)
 		a1a.field_4 = C.float(AsObjectP(p2).PosVec.Y - AsObjectP(p1).PosVec.Y)
 	}
-	C.nox_xxx_utilNormalizeVector_509F20(a1a)
-	v3 := float64(C.sub_4EE2A0(a1)) + 4.0 + 15.0
+	nox_xxx_utilNormalizeVector_509F20(a1a)
+	v3 := float64(sub_4EE2A0(a1)) + 4.0 + 15.0
 	a3[0].field_0 = C.float(v3*float64(a1a.field_0) + float64(AsObjectP(p1).PosVec.X))
 	a3[0].field_4 = C.float(v3*float64(a1a.field_4) + float64(AsObjectP(p1).PosVec.Y))
 	v4 := -float64(a1a.field_4)
@@ -127,40 +127,40 @@ func nox_xxx_chest_4EDF00(a1, a2 C.int) {
 	v34.field_4 = C.float(AsObjectP(p1).PosVec.Y)
 	v34.field_8 = a3[2].field_0
 	v34.field_C = a3[2].field_4
-	if C.nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
+	if nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
 		a3[2].field_0 = C.float(AsObjectP(p2).PosVec.X)
 		a3[2].field_4 = C.float(AsObjectP(p2).PosVec.Y)
 	}
 	v34.field_8 = a3[1].field_0
 	v34.field_C = a3[1].field_4
-	if C.nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
+	if nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
 		a3[1].field_0 = C.float(AsObjectP(p2).PosVec.X)
 		a3[1].field_4 = C.float(AsObjectP(p2).PosVec.Y)
 	}
 	v34.field_8 = a3[0].field_0
 	v34.field_C = a3[0].field_4
-	if C.nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
+	if nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
 		a3[0].field_0 = C.float(AsObjectP(p2).PosVec.X)
 		a3[0].field_4 = C.float(AsObjectP(p2).PosVec.Y)
 	}
 
 	if v31 == 1 {
-		v23 := C.nox_xxx_inventoryGetFirst_4E7980(a1)
+		v23 := nox_xxx_inventoryGetFirst_4E7980(a1)
 		p23 := intPtr(v23)
 		if int8(AsObjectP(p23).Weight) != -1 && (uint8(AsObjectP(p23).ObjClass)&2) == 0 {
 			AsObjectP(p23).ObjFlags = object.Flags(uint32(AsObjectP(p23).ObjFlags) | 0x40)
-			C.nox_xxx_unit_511810((*C.nox_object_t)(p23))
+			nox_xxx_unit_511810((*C.nox_object_t)(p23))
 			nox_xxx_drop_4ED790((*C.nox_object_t)(p1), (*C.nox_object_t)(p23), &a3[0])
 		}
 	} else {
-		v25 := C.nox_xxx_inventoryGetFirst_4E7980(a1)
+		v25 := nox_xxx_inventoryGetFirst_4E7980(a1)
 		v26 := 0
 		for v25 != 0 {
-			v32 := C.nox_xxx_inventoryGetNext_4E7990(v25)
+			v32 := nox_xxx_inventoryGetNext_4E7990(v25)
 			p25 := intPtr(v25)
 			if int8(AsObjectP(p25).Weight) != -1 && (uint8(AsObjectP(p25).ObjClass)&2) == 0 {
 				AsObjectP(p25).ObjFlags = object.Flags(uint32(AsObjectP(p25).ObjFlags) | 0x40)
-				C.nox_xxx_unit_511810((*C.nox_object_t)(p25))
+				nox_xxx_unit_511810((*C.nox_object_t)(p25))
 				nox_xxx_drop_4ED790((*C.nox_object_t)(p1), (*C.nox_object_t)(p25), &a3[v26])
 				v26++
 				if v26 >= 3 {
@@ -190,7 +190,7 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *C.nox_object_t, damageAmount C.int) {
 		v3 := AsObjectP(p).UpdateData
 		if v3 != nil {
 			if uint8(asPlayerUpdate(v3).Player.PlayerClass()) == 0 && asPlayerUpdate(v3).HarpoonTarg != nil {
-				C.nox_xxx_harpoonBreakForPlr_537520(unitp)
+				nox_xxx_harpoonBreakForPlr_537520(unitp)
 			}
 		}
 	}
@@ -202,24 +202,24 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *C.nox_object_t, damageAmount C.int) {
 		v4 := uint32(AsObjectP(p).ObjFlags)
 		if (v4 & 0x8000) == 0 {
 			AsObjectP(p).ObjFlags = object.Flags(v4 | 0x8000)
-			C.nox_xxx_spellBuffOff_4FF5B0(unitp, 16)
-			if C.nox_xxx_unitIsZombie_534A40(unit) == 0 {
-				C.nox_xxx_soloMonsterKillReward_4EE500_obj_health(unit)
+			nox_xxx_spellBuffOff_4FF5B0(unitp, 16)
+			if nox_xxx_unitIsZombie_534A40(unit) == 0 {
+				nox_xxx_soloMonsterKillReward_4EE500_obj_health(unit)
 			}
 			if (uint8(AsObjectP(p).ObjClass) & 2) != 0 {
-				C.nox_xxx_monsterCallDieFn_50A3D0((*C.uint32_t)(p))
+				nox_xxx_monsterCallDieFn_50A3D0((*C.uint32_t)(p))
 			} else {
 				deleteOverride := uintptr(uint32(uintptr(AsObjectP(p).Death)))
 				if deleteOverride != 0 {
 					C.g345_call_delete(C.uintptr_t(deleteOverride), unit)
 				} else {
-					C.nox_xxx_delayedDeleteObject_4E5CC0(unitp)
+					nox_xxx_delayedDeleteObject_4E5CC0(unitp)
 				}
 			}
 		}
 	}
 	if (uint8(AsObjectP(p).ObjClass) & 2) != 0 {
-		C.nox_xxx_mobInformOwnerHP_4EE4C0(unitp)
+		nox_xxx_mobInformOwnerHP_4EE4C0(unitp)
 	}
 }
 
@@ -234,7 +234,7 @@ func nox_xxx_activatePoison_4EE7E0(a1, a2, a3 C.int) C.int {
 	if (uint8(AsObjectP(p1).ObjFlags) & 2) != 0 {
 		return 0
 	}
-	if C.nox_xxx_testUnitBuffs_4FF350(obj1, 23) != 0 {
+	if nox_xxx_testUnitBuffs_4FF350(obj1, 23) != 0 {
 		return 0
 	}
 	v5 := uint32(AsObjectP(p1).ObjClass)
@@ -246,25 +246,25 @@ func nox_xxx_activatePoison_4EE7E0(a1, a2, a3 C.int) C.int {
 			return 0
 		}
 	}
-	v10 := float32(float64(C.nox_xxx_getPoisonDmg_4E0040((*C.uint32_t)(p1))) * 100.0)
+	v10 := float32(float64(nox_xxx_getPoisonDmg_4E0040((*C.uint32_t)(p1))) * 100.0)
 	v7 := int32(nox_float2int(C.float(v10)))
-	if int32(C.nox_common_randomInt_415FA0(0, 100)) < v7 {
+	if int32(nox_common_randomInt_415FA0(0, 100)) < v7 {
 		cs, freeCs := alloc.CString("Health.c:ResistPoison")
-		C.nox_xxx_netPriMsgToPlayer_4DA2C0(obj1, (*C.char)(unsafe.Pointer(cs)), 0)
+		nox_xxx_netPriMsgToPlayer_4DA2C0(obj1, (*C.char)(unsafe.Pointer(cs)), 0)
 		freeCs()
 		return 0
 	}
 	v8 := v3 + int32(a2)
 	if v8 <= int32(a3) {
 		if v8 != v3 {
-			C.nox_xxx_setSomePoisonData_4EEA90(a1, C.int(v8))
-			C.nox_xxx_aud_501960(100, obj1, 0, 0)
+			nox_xxx_setSomePoisonData_4EEA90(a1, C.int(v8))
+			nox_xxx_aud_501960(100, obj1, 0, 0)
 		}
 	} else if v3 <= int32(a3) {
 		v8 = int32(a3)
 		if v8 != v3 {
-			C.nox_xxx_setSomePoisonData_4EEA90(a1, C.int(v8))
-			C.nox_xxx_aud_501960(100, obj1, 0, 0)
+			nox_xxx_setSomePoisonData_4EEA90(a1, C.int(v8))
+			nox_xxx_aud_501960(100, obj1, 0, 0)
 		}
 	} else {
 		v8 = v3
@@ -291,10 +291,10 @@ func nox_xxx_playerManaAdd_4EEB80(unitp *C.nox_object_t, amount C.short) C.ushor
 		if newAmount > maxMana {
 			asPlayerUpdate(manaData).ManaCur = maxMana
 		}
-		C.nox_xxx_protectMana_56F9E0(C.int(asPlayerUpdate(manaData).Player.ProtUnitManaCur), amount)
+		nox_xxx_protectMana_56F9E0(C.int(asPlayerUpdate(manaData).Player.ProtUnitManaCur), amount)
 		result = asPlayerUpdate(manaData).ManaMax
 		if asPlayerUpdate(manaData).ManaCur > result {
-			r := C.nox_xxx_protectPlayerHPMana_56F870(C.int(asPlayerUpdate(manaData).Player.ProtUnitManaCur), C.ushort(result))
+			r := nox_xxx_protectPlayerHPMana_56F870(C.int(asPlayerUpdate(manaData).Player.ProtUnitManaCur), C.ushort(result))
 			result = uint16(uintptr(unsafe.Pointer(r)))
 		}
 	}
@@ -318,9 +318,9 @@ func nox_xxx_playerManaSub_4EEBF0(unit, amount C.int) *C.uint32_t {
 			}
 			pl := unsafe.Pointer(asPlayerUpdate(resPtr).Player)
 			if int32(asPlayerUpdate(resPtr).ManaCur) > int32(amount) {
-				result = C.nox_xxx_protectMana_56F9E0(C.int(AsPlayerP(pl).ProtUnitManaCur), C.short(-int16(amount)))
+				result = nox_xxx_protectMana_56F9E0(C.int(AsPlayerP(pl).ProtUnitManaCur), C.short(-int16(amount)))
 			} else {
-				result = C.nox_xxx_protectMana_56F9E0(C.int(AsPlayerP(pl).ProtUnitManaCur), C.short(-int16(asPlayerUpdate(resPtr).ManaCur)))
+				result = nox_xxx_protectMana_56F9E0(C.int(AsPlayerP(pl).ProtUnitManaCur), C.short(-int16(asPlayerUpdate(resPtr).ManaCur)))
 			}
 		}
 	}
@@ -337,7 +337,7 @@ func nox_xxx_playerManaRefresh_4EECF0(unit C.int) *C.uint32_t {
 		asPlayerUpdate(manaData).ManaPrev = asPlayerUpdate(manaData).ManaCur
 		v4 := int16(asPlayerUpdate(manaData).ManaMax)
 		asPlayerUpdate(manaData).ManaCur = uint16(v4)
-		result = C.nox_xxx_protectMana_56F9E0(C.int(AsPlayerP(v3).ProtUnitManaCur), C.short(v4))
+		result = nox_xxx_protectMana_56F9E0(C.int(AsPlayerP(v3).ProtUnitManaCur), C.short(v4))
 	}
 	return result
 }
@@ -353,10 +353,10 @@ func nox_xxx_abilGivePlayerAll_4EED40(a1 C.int, a2 C.char, a3 C.int) {
 	tbl := unsafe.Slice((*int32)(memmap.PtrOff(0x587000, 206108)), n)
 	for i, val := range tbl {
 		if val != 0 {
-			if noxflags.HasGame(4096) || C.nox_xxx_isQuest_4D6F50() != 0 || C.sub_4D6F70() != 0 {
+			if noxflags.HasGame(4096) || nox_xxx_isQuest_4D6F50() != 0 || sub_4D6F70() != 0 {
 				pl.SpellLvl[i] = 0
 			} else {
-				C.nox_xxx_abilityRewardServ_4FB9C0_ability(a1, C.int(val), a3)
+				nox_xxx_abilityRewardServ_4FB9C0_ability(a1, C.int(val), a3)
 			}
 		}
 	}
@@ -374,9 +374,9 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	v3 := AsObjectP(p2).UpdateData
 	v23 := int32(0)
 	v4 := unsafe.Pointer(asPlayerUpdate(v3).Player)
-	v26 := float4Arr(C.sub_57B350())
-	v5 := float4Arr(C.nox_xxx_plrGetMaxVarsPtr_57B360(C.int(uint8(AsPlayerP(v4).PlayerClass()))))
-	v25 := float4Arr(C.nox_xxx_plrGetMaxVarsPtr_57B360(0))
+	v26 := float4Arr(sub_57B350())
+	v5 := float4Arr(nox_xxx_plrGetMaxVarsPtr_57B360(int(uint8(AsPlayerP(v4).PlayerClass()))))
+	v25 := float4Arr(nox_xxx_plrGetMaxVarsPtr_57B360(0))
 
 	if noxflags.HasGame(0x2000) {
 		AsObjectP(p2).HealthData.Max = uint16(nox_float2int(C.float(v5[0])))
@@ -388,7 +388,7 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 		v16 := v5[2]
 		AsObjectP(p2).SpeedBase = float32(float64(v5[2]) * 0.000099999997)
 		AsPlayerP(v4).Info().SetField2235(uint32(nox_float2int(C.float(v16))))
-		if uint8(AsPlayerP(v4).PlayerClass()) == 0 && !noxflags.HasGame(4096) && C.sub_4D6F30() == 0 {
+		if uint8(AsPlayerP(v4).PlayerClass()) == 0 && !noxflags.HasGame(4096) && sub_4D6F30() == 0 {
 			nox_xxx_abilGivePlayerAll_4EED40(v2, 10, 0)
 		}
 	} else {
@@ -425,10 +425,10 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	capVal := uint16(int64((float64(int32(AsPlayerP(v4).Info().Field2239()))/float64(v25[3])*1250.0 + 750.0) * memmap.Float64(0x581450, 10216)))
 	pl.Field3652 = pl.Field3652&0xFFFF0000 | uint32(capVal)
 	AsObjectP(p2).CarryCapacity = uint16(pl.Field3652)
-	C.sub_56F780(C.int(pl.ProtPlayerField2239), C.int(AsPlayerP(v4).Info().Field2239()))
-	C.sub_56F780(C.int(pl.ProtPlayerField2235), C.int(AsPlayerP(v4).Info().Field2235()))
-	C.nox_xxx_protectPlayerHPMana_56F870(C.int(pl.ProtUnitManaMax), C.ushort(asPlayerUpdate(v3).ManaMax))
-	C.nox_xxx_protectPlayerHPMana_56F870(C.int(pl.ProtUnitHPMax), C.ushort(AsObjectP(p2).HealthData.Max))
+	sub_56F780(C.int(pl.ProtPlayerField2239), C.int(AsPlayerP(v4).Info().Field2239()))
+	sub_56F780(C.int(pl.ProtPlayerField2235), C.int(AsPlayerP(v4).Info().Field2235()))
+	nox_xxx_protectPlayerHPMana_56F870(C.int(pl.ProtUnitManaMax), C.ushort(asPlayerUpdate(v3).ManaMax))
+	nox_xxx_protectPlayerHPMana_56F870(C.int(pl.ProtUnitHPMax), C.ushort(AsObjectP(p2).HealthData.Max))
 
 	for i := unsafe.Pointer(AsObjectP(p2).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
 		v23 += int32(AsObjectP(i).Weight)
@@ -440,8 +440,8 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	}
 	v13 := asPlayerUpdate(v3).Player
 	v21 := C.int(v13.ProtPlayerOrigName)
-	v14 := C.nox_wcslen((*C.wchar2_t)(unsafe.Pointer(v13.Info())))
-	result := C.sub_56FB00((*C.int)(unsafe.Pointer(v13.Info())), C.uint(2*v14), v21)
+	v14 := nox_wcslen((*C.wchar2_t)(unsafe.Pointer(v13.Info())))
+	result := sub_56FB00((*C.int)(unsafe.Pointer(v13.Info())), C.uint(2*v14), v21)
 	AsPlayerP(v4).StatsPending = 1
 	return result
 }
@@ -454,20 +454,20 @@ func sub_4EF140(a1 C.int) C.int {
 	if noxflags.HasGame(0x2000) {
 		v2 := C.int(AsPlayerP(v1).ProtPlayerLevel)
 		AsPlayerP(v1).Level = maxLevel
-		C.sub_56F820(v2, 0xA)
+		sub_56F820(v2, 0xA)
 		return nox_xxx_plrReadVals_4EEDC0((*C.nox_object_t)(p1), 0)
 	}
 	cs, freeCs := alloc.CString("XPTable")
 	defer freeCs()
 	var i int
 	for i = 0; i <= maxLevel; i++ {
-		if float32(C.nox_xxx_gamedataGetFloatTable_419D70((*C.char)(unsafe.Pointer(cs)), C.int(i))) > AsObjectP(p1).Experience {
+		if float32(nox_xxx_gamedataGetFloatTable_419D70((*C.char)(unsafe.Pointer(cs)), int(i))) > AsObjectP(p1).Experience {
 			break
 		}
 	}
 	v5 := C.int(AsPlayerP(v1).ProtPlayerLevel)
 	AsPlayerP(v1).Level = uint8(i - 1)
-	C.sub_56F820(v5, C.uchar(i-1))
+	sub_56F820(v5, C.uchar(i-1))
 	return nox_xxx_plrReadVals_4EEDC0((*C.nox_object_t)(p1), 0)
 }
 
@@ -483,23 +483,23 @@ func sub_4EF410(a1 C.int, a2 C.uchar) {
 	}
 	cs, freeCs := alloc.CString("XPTable")
 	defer freeCs()
-	AsObjectP(p1).Experience = float32(C.nox_xxx_gamedataGetFloatTable_419D70((*C.char)(unsafe.Pointer(cs)), C.int(v2)))
-	v7 := C.float(C.nox_xxx_gamedataGetFloatTable_419D70((*C.char)(unsafe.Pointer(cs)), C.int(v2)))
-	C.sub_56F8C0(C.int(AsPlayerP(v3).ProtUnitExperience), v7)
-	C.sub_4D81A0(a1)
+	AsObjectP(p1).Experience = float32(nox_xxx_gamedataGetFloatTable_419D70((*C.char)(unsafe.Pointer(cs)), int(v2)))
+	v7 := C.float(nox_xxx_gamedataGetFloatTable_419D70((*C.char)(unsafe.Pointer(cs)), int(v2)))
+	sub_56F8C0(C.int(AsPlayerP(v3).ProtUnitExperience), v7)
+	sub_4D81A0(a1)
 	v6 := C.int(AsPlayerP(v3).ProtPlayerLevel)
 	AsPlayerP(v3).Level = uint8(v2)
-	C.sub_56F820(v6, a2)
+	sub_56F820(v6, a2)
 	nox_xxx_plrReadVals_4EEDC0((*C.nox_object_t)(p1), 0)
 	if noxflags.HasGame(2048) && uint8(AsPlayerP(v3).PlayerClass()) == 0 {
 		pl3 := (*server.Player)(v3)
 		for v4 := C.int(1); v4 < 6; v4++ {
 			if pl3.SpellLvl[v4] != 0 {
-				C.nox_xxx_book_45DBE0(unsafe.Pointer(uintptr(3)), v4, v4-1)
+				nox_xxx_book_45DBE0(unsafe.Pointer(uintptr(3)), v4, v4-1)
 			}
 		}
 	}
 	if noxflags.HasGame(2048) {
-		C.sub_57AF30(a1, 0)
+		sub_57AF30(a1, 0)
 	}
 }

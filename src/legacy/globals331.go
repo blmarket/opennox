@@ -79,7 +79,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 		if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 			cs, freeCs := alloc.CString("MonUtil.c:idle")
 			defer freeCs()
-			C.nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+			nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
 		}
 		if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
 			nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
@@ -93,7 +93,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:guarding")
 				defer freeCs()
-				C.nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+				nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
 			}
 			if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
 				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
@@ -116,7 +116,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:escorting")
 				defer freeCs()
-				C.nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+				nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
 			}
 			if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
 				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
@@ -138,7 +138,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:Hunting")
 				defer freeCs()
-				C.nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+				nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
 			}
 			asMonsterUpdate(v3).Aggression = math.Float32frombits(1062501089)
 			asMonsterUpdate(v3).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v3).StatusFlags) &^ uint32(0x40))
@@ -202,7 +202,7 @@ func sub_533EB0(a1, a2 C.int) {
 	if velY/v9*float64(-(v11/v14))+float64(v13)*float64(-(v10/v14)) <= 0.69999999 {
 		return
 	}
-	if C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p1), 0) != 0 {
+	if nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p1), 0) != 0 {
 		if float64(v14) < float64(memmap.Float32(0x5D4594, 2487988)) {
 			*memmap.PtrUint32(0x5D4594, 2487956) = uint32(a1)
 			*memmap.PtrFloat32(0x5D4594, 2487988) = v14
@@ -310,7 +310,7 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 	a1a.field_C = C.float(AsObjectP(p1).NewPos.Y)
 
 	v13 := false
-	if C.nox_xxx_mapTraceRay_535250(a1a, a2a, a3a, 5) == 0 {
+	if nox_xxx_mapTraceRay_535250(a1a, a2a, a3a, 5) == 0 {
 		*memmap.PtrInt32(0x5D4594, 2488612) = int32(a3a.field_0)
 		*memmap.PtrInt32(0x5D4594, 2488616) = int32(a3a.field_4)
 		a1a.field_8 = a2a.field_0

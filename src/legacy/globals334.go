@@ -81,7 +81,7 @@ func nox_xxx_spellFlyUpdate_53B940(a1 C.int) {
 		v3 = s.Balance.Float("UnTargetedSpellLifetime")
 	}
 	if s.Frame()-AsObjectP(p1).Field32 > uint32(int32(float32(v3))) {
-		C.nox_xxx_netSendPointFx_522FF0(C.char(-106), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+		nox_xxx_netSendPointFx_522FF0(C.char(-106), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 		sub_4E71F0((*nox_object_t)(p1))
 		return
 	}
@@ -234,7 +234,7 @@ func sub_53C240(a1 *C.float, arg4 C.int) {
 			return
 		}
 	}
-	if C.nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p3), (*C.nox_object_t)(p1), 0) != 0 {
+	if nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p3), (*C.nox_object_t)(p1), 0) != 0 {
 		d := float64(400.0 - v11)
 		v14 := float32(d * d * d * 0.0000005)
 		v9 := float64(v14) / float64(nox_xxx_objectGetMass_4E4A70(C.int(uintptr(p1))))
@@ -291,7 +291,7 @@ func nox_xxx_updateObelisk_53C580(a1 C.int) C.int {
 										}
 										if nox_xxx_rechargeItem_53C520(C.int(asPlayerUpdate(v5).Field26), v8) != 0 {
 											plIdx := asPlayerUpdate(v5).Player.PlayerInd
-											C.nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(unsafe.Pointer(uintptr(asPlayerUpdate(v5).Field26))), C.char((*mapWeaponUse)(v11).Current), C.char((*mapWeaponUse)(v11).Limit))
+											nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(unsafe.Pointer(uintptr(asPlayerUpdate(v5).Field26))), C.char((*mapWeaponUse)(v11).Current), C.char((*mapWeaponUse)(v11).Limit))
 										}
 									}
 								}

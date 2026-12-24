@@ -89,7 +89,7 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 C.int, a2 *C.uint32_t) C.int {
 	v13.field_4 = C.float(AsObjectP(p1).PosVec.Y)
 	v13.field_8 = C.float(float32(v4*float64(memmap.Float32(0x587000, off))+float64(AsObjectP(p1).PosVec.X)) + AsObjectP(p1).VelVec.X)
 	v13.field_C = C.float(float32(v4*float64(memmap.Float32(0x587000, off+4))+float64(AsObjectP(p1).PosVec.Y)) + AsObjectP(p1).VelVec.Y)
-	if C.nox_xxx_mapTraceRay_535250(v13, nil, nil, 5) == 0 {
+	if nox_xxx_mapTraceRay_535250(v13, nil, nil, 5) == 0 {
 		v13.field_8 = v13.field_0
 		v13.field_C = v13.field_4
 	}
@@ -114,7 +114,7 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 C.int, a2 *C.uint32_t) C.int {
 		(*mapWeaponUse)(v2).Value = int32(uint32(100 * int32(v12) / v11))
 		if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 			plIdx := asPlayerUpdate(AsObjectP(p1).UpdateData).Player.PlayerInd
-			C.nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(p2), C.char(v12), C.char(v11))
+			nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(p2), C.char(v12), C.char(v11))
 		}
 	}
 	sd.LastUseFrame = s.Frame()
@@ -190,7 +190,7 @@ func nox_xxx_useWandCastSpell_53F4F0(a1 C.int, a2 *C.uint32_t) C.int {
 				(*mapWeaponUse)(v2).Value = int32(uint32(100 * int32(v10) / int32(v9)))
 				if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 					plIdx := asPlayerUpdate(AsObjectP(p1).UpdateData).Player.PlayerInd
-					C.nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(p2), C.char(v10), C.char(v9))
+					nox_xxx_netReportCharges_4D82B0(C.int(plIdx), (*C.nox_object_t)(p2), C.char(v10), C.char(v9))
 				}
 			}
 		}
@@ -273,7 +273,7 @@ func nox_xxx_castPixies_540440(a1, a2, a3, a4, a5, a6 C.int) C.int {
 			v17.field_4 = C.float(AsObjectP(p4).PosVec.Y)
 			v17.field_8 = C.float(v18*memmap.Float32(0x587000, off) + AsObjectP(p4).PosVec.X)
 			v17.field_C = C.float(v18*memmap.Float32(0x587000, off+4) + AsObjectP(p4).PosVec.Y)
-			if C.nox_xxx_mapTraceRay_535250(v17, nil, nil, 5) != 0 {
+			if nox_xxx_mapTraceRay_535250(v17, nil, nil, 5) != 0 {
 				if v13 := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs))); v13 != nil {
 					p13 := unsafe.Pointer(v13)
 					v14 := (*pixieUpdateData337)(AsObjectP(p13).UpdateData)
@@ -381,7 +381,7 @@ func nox_xxx_mobActionCast_5413B0(a1p *C.nox_object_t, a2 C.int) C.char {
 			v8.Obj = act.ArgObj(2)
 			nox_xxx_mobCastRandomRecoil_541490(C.int(uintptr(p1)), (*C.float)(unsafe.Pointer(v8.Obj)), (*C.float2)(unsafe.Pointer(&v8.Pos)))
 		}
-		b29 := C.nox_xxx_testUnitBuffs_4FF350(a1p, 29)
+		b29 := nox_xxx_testUnitBuffs_4FF350(a1p, 29)
 		if b29 == 0 {
 			return nox_xxx_mobCast_541300(C.int(act.ArgU32(0)), (*C.uint32_t)(p1), C.int(uintptr(v8p)))
 		}

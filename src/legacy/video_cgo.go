@@ -110,7 +110,7 @@ func nox_xxx_cursorResetDraggedItem_4776A0() { Nox_xxx_cursorResetDraggedItem_47
 //export sub_478000
 func sub_478000() int { return Sub_478000() }
 func Sub_4AEE30() {
-	C.sub_4AEE30()
+	sub_4AEE30()
 }
 func Nox_xxx_guiSpell_460650() int {
 	return int(nox_xxx_guiSpell_460650())
@@ -119,7 +119,7 @@ func Sub_4611A0() int {
 	return int(sub_4611A0())
 }
 func Sub_467CD0() {
-	C.sub_467CD0()
+	sub_467CD0()
 }
 func Nox_xxx_setSomeFunc_48A210(a1 unsafe.Pointer) {
 	nox_xxx_setSomeFunc_48A210(C.int(uintptr(a1)))

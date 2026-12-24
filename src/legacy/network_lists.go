@@ -37,5 +37,5 @@ func nox_netlist_addToMsgListSrv_40EF40(ind int, buf *C.uchar, sz int) C.bool {
 }
 
 func Nox_xxx_netImportant_4E5770(a1 byte, a2 int) {
-	C.nox_xxx_netImportant_4E5770(C.uchar(a1), C.int(a2))
+	nox_xxx_netImportant_4E5770(C.uchar(a1), C.int(a2))
 }

@@ -89,7 +89,7 @@ func sub_53E430(a1 *C.uint32_t, obj *C.nox_object_t, a3, a4 C.int) C.int {
 	if uint8(AsObjectP(po).ObjSubClass)&2 != 0 {
 		v10 := uint8(asPlayerUpdate(v8).State)
 		if v10 == 15 || v10 == 16 || v10 == 17 {
-			C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
+			nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 		}
 	}
 	return 1
@@ -314,7 +314,7 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
 
 //export nox_xxx_dropArmor_53EB70
 func nox_xxx_dropArmor_53EB70(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
-	if C.nox_xxx_dropDefault_4ED290((*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), (*C.nox_object_t)(unsafe.Pointer(a2)), (*C.float2)(unsafe.Pointer(a3))) != 1 {
+	if nox_xxx_dropDefault_4ED290((*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), (*C.nox_object_t)(unsafe.Pointer(a2)), (*C.float2)(unsafe.Pointer(a3))) != 1 {
 		return 0
 	}
 	sub_53EAE0(C.int(uintptr(unsafe.Pointer(a2))))

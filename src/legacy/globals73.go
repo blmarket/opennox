@@ -27,7 +27,7 @@ func sub_413900(a1 C.int) {
 
 //export sub_435700
 func sub_435700(a1 *C.wchar2_t, a2 C.int) *C.wchar2_t {
-	res := C.nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 811376)), a1)
+	res := nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 811376)), a1)
 	*memmap.PtrUint32(0x5D4594, 811060) = uint32(a2)
 	return res
 }

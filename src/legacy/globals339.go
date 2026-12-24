@@ -44,9 +44,9 @@ func sub_4E22A0(a1, a2, a3, a4 C.int, a5 C.float, a6 C.int) C.int {
 		return 0
 	}
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
-		C.nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
+		nox_xxx_playerSetState_4FA020((*C.nox_object_t)(p1), 13)
 	} else {
-		C.nox_xxx_monsterPopAction_50A160((*C.nox_object_t)(p1))
+		nox_xxx_monsterPopAction_50A160((*C.nox_object_t)(p1))
 	}
 	return 1
 }
@@ -73,9 +73,9 @@ func sub_4E23C0(a1, a2, a3, a4, a5 C.int) C.int {
 			a3a.field_0 = C.float(AsObjectP(p3).PrevPos.X)
 			a3a.field_4 = C.float(AsObjectP(p3).PrevPos.Y)
 		}
-		if C.nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), C.int(int16(uint16(AsObjectP(p1).Direction1))), a3a)&1 != 0 {
+		if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), C.int(int16(uint16(AsObjectP(p1).Direction1))), a3a)&1 != 0 {
 			v8 := asMonsterUpdate(AsObjectP(p1).UpdateData)
-			if C.nox_xxx_mobActionGet_50A020(a1) == 21 && uint32(v8.Field120_1) > uint32(v8.Field120_0>>1) {
+			if nox_xxx_mobActionGet_50A020(a1) == 21 && uint32(v8.Field120_1) > uint32(v8.Field120_0>>1) {
 				nox_xxx_aud_501960(878, (*C.nox_object_t)(p1), 0, 0)
 				return 1
 			}
@@ -130,19 +130,19 @@ func nox_xxx_damageMonsterGen_4E27D0(a1, a2, a3, a4, a5 C.int) C.int {
 			defer freeA1a()
 			a1a.field_0 = C.float(float32(float64(AsObjectP(p3).PosVec.X-AsObjectP(p1).PosVec.X) + 0.0099999998))
 			a1a.field_4 = C.float(float32(float64(AsObjectP(p3).PosVec.Y-AsObjectP(p1).PosVec.Y) + 0.0099999998))
-			C.nox_xxx_utilNormalizeVector_509F20(a1a)
+			nox_xxx_utilNormalizeVector_509F20(a1a)
 			a1a.field_0 = C.float(float32(float64(a1a.field_0)*22.0 + float64(AsObjectP(p1).PosVec.X)))
 			a1a.field_4 = C.float(float32(float64(a1a.field_4)*22.0 + float64(AsObjectP(p1).PosVec.Y)))
-			C.sub_523150(C.char(-16), 26, &a1a.field_0)
+			sub_523150(C.char(-16), 26, &a1a.field_0)
 		} else {
-			C.sub_523150(C.char(-16), 26, (*C.float)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)))
+			sub_523150(C.char(-16), 26, (*C.float)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)))
 		}
 		nox_xxx_aud_501960(1001, (*C.nox_object_t)(p1), 0, 0)
 	}
 	v7 := int32(uint16(nox_xxx_unitGetHP_4EE780((*C.nox_object_t)(p1))))
 	v17 := nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5)
 	if int32(uint16(nox_xxx_unitGetHP_4EE780((*C.nox_object_t)(p1)))) < v7 {
-		C.nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*mobGenUpdate339)(v5).Event48), intPtr(a2), p1, 23)
+		nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*mobGenUpdate339)(v5).Event48), intPtr(a2), p1, 23)
 	}
 	v8 := uint32(AsObjectP(p1).ObjFlags)
 	if v8&0x8000 == 0 && v8&0x20 == 0 {
@@ -183,7 +183,7 @@ func sub_4E3DD0() C.short {
 	v19 := float32((float64(sub_4E3CA0())-1.0)*float64(memmap.Float32(0x5D4594, 1563920)) + float64(memmap.Float32(0x5D4594, 1563908)))
 	sub_4E4080(C.float(v19))
 	v20 := float32((float64(sub_4E3CA0())-1.0)*float64(memmap.Float32(0x5D4594, 1563924)) + float64(memmap.Float32(0x5D4594, 1563916)))
-	C.sub_4E40C0(C.float(v20))
+	sub_4E40C0(C.float(v20))
 	v0p := nox_server_getFirstObject_4DA790()
 	v0 := uint32(uintptr(unsafe.Pointer(v0p)))
 	v1 := v0p
@@ -200,9 +200,9 @@ func sub_4E3DD0() C.short {
 				v0 = (v0 & 0xFFFF0000) | uint32(cur)
 				if cur != 0 && cur == v4 {
 					v5 := (*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd)))
-					v15 := float32(float64(C.sub_4E40F0()) * float64(v5.Max))
+					v15 := float32(float64(sub_4E40F0()) * float64(v5.Max))
 					v6 := uint16(nox_float2int16_abs(C.float(v15)))
-					v16 := float32(float64(C.sub_4E40F0()) * float64(v5.Cur))
+					v16 := float32(float64(sub_4E40F0()) * float64(v5.Cur))
 					v7 := uint16(nox_float2int16_abs(C.float(v16)))
 					if v7 == 0 {
 						v7 = 1
@@ -242,9 +242,9 @@ func sub_4E3DD0() C.short {
 						v0 = (v0 & 0xFFFF0000) | uint32(baseHP)
 						if int8(uint8(asMonsterUpdate(v9).StatusFlags)) >= 0 {
 							v22 := float64(baseHP)
-							v17 := float32(float64(C.sub_4E40F0()) * v22)
+							v17 := float32(float64(sub_4E40F0()) * v22)
 							v11 := uint16(nox_float2int16_abs(C.float(v17)))
-							v18 := float32(float64(C.sub_4E40F0()) * v22)
+							v18 := float32(float64(sub_4E40F0()) * v22)
 							v12 := uint16(nox_float2int16_abs(C.float(v18)))
 							if v12 == 0 {
 								v12 = 1
@@ -271,7 +271,7 @@ func sub_4E3DD0() C.short {
 
 //export sub_4E41B0
 func sub_4E41B0(a1 *C.char) C.int {
-	v1 := C.nox_fs_open_text(a1)
+	v1 := nox_fs_open_text(a1)
 	if v1 == nil {
 		return 0
 	}
@@ -285,8 +285,8 @@ func sub_4E41B0(a1 *C.char) C.int {
 	for {
 		for {
 			for {
-				if !bool(C.nox_fs_fgets(v1, buf, 1024)) {
-					C.nox_fs_close(v1)
+				if !bool(nox_fs_fgets(v1, buf, 1024)) {
+					nox_fs_close(v1)
 					return 1
 				}
 				if C.strtok(buf, (*C.char)(unsafe.Pointer(delim))) != nil {
@@ -297,12 +297,12 @@ func sub_4E41B0(a1 *C.char) C.int {
 				break
 			}
 			if sub_4E42C0(v1) == 0 {
-				C.nox_fs_close(v1)
+				nox_fs_close(v1)
 				return 0
 			}
 		}
 		if C.strcmp(buf, (*C.char)(unsafe.Pointer(allowed))) == 0 && sub_4E4390(v1) == 0 {
-			C.nox_fs_close(v1)
+			nox_fs_close(v1)
 			return 0
 		}
 	}
@@ -318,7 +318,7 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 	v4, freeV4 := alloc.New([26]C.wchar2_t{})
 	defer freeV4()
 	for {
-		if !bool(C.nox_fs_fgets(a1, buf, 1024)) {
+		if !bool(nox_fs_fgets(a1, buf, 1024)) {
 			return 1
 		}
 		v1 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))
@@ -326,7 +326,7 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 			return 1
 		}
 		g339_swprintf_S(&v4[0], v1)
-		if !bool(C.nox_fs_fgets(a1, buf, 1024)) {
+		if !bool(nox_fs_fgets(a1, buf, 1024)) {
 			return 1
 		}
 		v2 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))
@@ -348,7 +348,7 @@ func sub_4E4390(a1 *C.FILE) C.int {
 	defer freeDelim()
 	v3, freeV3 := alloc.New([26]C.wchar2_t{})
 	defer freeV3()
-	for bool(C.nox_fs_fgets(a1, buf, 1024)) {
+	for bool(nox_fs_fgets(a1, buf, 1024)) {
 		v1 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))
 		if v1 == nil {
 			break
@@ -361,7 +361,7 @@ func sub_4E4390(a1 *C.FILE) C.int {
 
 //export sub_4E43F0
 func sub_4E43F0(a1 *C.char) *C.FILE {
-	v2 := C.nox_fs_create_text(a1)
+	v2 := nox_fs_create_text(a1)
 	if v2 == nil {
 		return nil
 	}
@@ -375,7 +375,7 @@ func sub_4E43F0(a1 *C.char) *C.FILE {
 	defer freeZeroN()
 
 	g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtSN)), (*C.char)(memmap.PtrOff(0x587000, 202212)))
-	for i := sub_416900(); i != nil; i = C.sub_416910(i) {
+	for i := sub_416900(); i != nil; i = sub_416910(i) {
 		if i.until == 0 {
 			g339_fprintf_S(v2, (*C.char)(unsafe.Pointer(fmtWSN)), &i.name[0])
 			if i.serial[0] != 0 {
@@ -386,10 +386,10 @@ func sub_4E43F0(a1 *C.char) *C.FILE {
 		}
 	}
 	g339_fprintf_s(v2, (*C.char)(unsafe.Pointer(fmtNSN)), (*C.char)(memmap.PtrOff(0x587000, 202228)))
-	for j := C.sub_4168E0(); j != nil; j = C.sub_4168F0(j) {
+	for j := sub_4168E0(); j != nil; j = sub_4168F0(j) {
 		g339_fprintf_S(v2, (*C.char)(unsafe.Pointer(fmtWSN)), &j.name[0])
 	}
-	C.nox_fs_close(v2)
+	nox_fs_close(v2)
 	return (*C.FILE)(unsafe.Pointer(uintptr(1)))
 }
 
@@ -423,7 +423,7 @@ func nox_xxx_unitSetHP_4E4560(obj *nox_object_t, amount C.ushort) C.int {
 		if healthData != 0 {
 			hp := intPtr(C.int(healthData))
 			if uint8(AsObjectP(hp).ObjClass)&4 != 0 {
-				healthData = int32(C.nox_xxx_protect_56FBF0(C.int(asPlayerUpdate(AsObjectP(hp).UpdateData).Player.Prot4632), (*C.nox_object_t)(p)))
+				healthData = int32(nox_xxx_protect_56FBF0(C.int(asPlayerUpdate(AsObjectP(hp).UpdateData).Player.Prot4632), (*C.nox_object_t)(p)))
 			}
 		}
 	}
@@ -437,7 +437,7 @@ func nox_xxx_setUnitBuffFlags_4E48F0(a1, a2 C.int) *C.int {
 	v2 := uint8(AsObjectP(p1).ObjClass)
 	AsObjectP(p1).Buffs = uint32(a2)
 	if v2&4 != 0 {
-		C.nox_xxx_playerResetProtectionCRC_56F7D0(C.int(asPlayerUpdate(AsObjectP(p1).UpdateData).Player.ProtUnitBuffs), a2)
+		nox_xxx_playerResetProtectionCRC_56F7D0(C.int(asPlayerUpdate(AsObjectP(p1).UpdateData).Player.ProtUnitBuffs), a2)
 	}
 	if uint32(AsObjectP(p1).ObjClass)&0x20400004 != 0 {
 		for k := 0; k < 32; k++ {

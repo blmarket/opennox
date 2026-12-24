@@ -86,7 +86,7 @@ func sub_56F1C0() C.int {
 	v0 := C.int(C.time(nil))
 	sub_56FF00(v0)
 	C.dword_5d4594_2516352 = 0
-	C.dword_5d4594_2516348 = C.gameFrame()
+	C.dword_5d4594_2516348 = C.uint32_t(gameFrame())
 	C.dword_5d4594_2516344 = 0
 	*memmap.PtrUint16(0x587000, 311204) = 0
 	C.dword_5d4594_2516356 = 657757279
@@ -122,7 +122,7 @@ func nox_xxx_protectData_56F5C0() C.int {
 	if C.dword_5d4594_2516348 == 0 {
 		nullsub_31(1)
 	}
-	v0 := uint32(C.gameFrame())
+	v0 := uint32(gameFrame())
 	v1 := uint32(C.dword_5d4594_2516348)
 	v2 := uint32(nox_xxx_protect_56F240()) ^ v0
 	v3 := v2 ^ v1
@@ -263,15 +263,15 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 	var v5 int
 	var v11 uint8
 	sub_416580()
-	C.nox_wcscpy(v13, a1)
+	nox_wcscpy(v13, a1)
 	delimQuote := internWStr("\"\n\r")
 	delimSpace := internWStr(" \n\t\r")
 	var v7 *C.wchar2_t
 	if v13p[0] == 34 {
-		v7 = C.nox_wcstok(&v13p[1], delimQuote)
+		v7 = nox_wcstok(&v13p[1], delimQuote)
 		v5 = 1
 	} else {
-		v7 = C.nox_wcstok(v13, delimSpace)
+		v7 = nox_wcstok(v13, delimSpace)
 	}
 	if v7 != nil {
 		for {
@@ -279,16 +279,16 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 			v4++
 			v11 = v4
 			tokens[v8] = v7
-			n := uintptr(C.nox_wcslen(v7)) + 1
+			n := uintptr(nox_wcslen(v7)) + 1
 			if v5 != 0 {
 				n++
 			}
 			ws := unsafe.Slice((*uint16)(unsafe.Pointer(v7)), n+2)
 			if ws[n] == 34 {
-				v7 = C.nox_wcstok((*C.wchar2_t)(unsafe.Pointer(&ws[n+1])), delimQuote)
+				v7 = nox_wcstok((*C.wchar2_t)(unsafe.Pointer(&ws[n+1])), delimQuote)
 				v5 = 1
 			} else {
-				v7 = C.nox_wcstok(nil, delimSpace)
+				v7 = nox_wcstok(nil, delimSpace)
 				v5 = 0
 			}
 			if v7 == nil {
@@ -299,8 +299,8 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 			if sub_57A620(C.uchar(v4), &tokens[0], a2, a4) == 0 {
 				if a3 != 0 {
 					v10 := nativeAlloc[C.nox_wstring_list_item_t]()
-					C.nox_wcscpy(&v10.text[0], a1)
-					C.nox_common_list_append_4258E0((*C.nox_list_item_t)(intPtr(a3)), (*C.nox_list_item_t)(unsafe.Pointer(v10)))
+					nox_wcscpy(&v10.text[0], a1)
+					nox_common_list_append_4258E0((*C.nox_list_item_t)(intPtr(a3)), (*C.nox_list_item_t)(unsafe.Pointer(v10)))
 				}
 			}
 		}
@@ -339,13 +339,13 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 			return C.int(bool2int(uint32(a4) == uint32(C.dword_5d4594_2523764)))
 		}
 	}
-	if uint32(C.dword_5d4594_2523764)&uint32(a4) == 0 || C._nox_wcsicmp(v4[0], internWStr("set")) != 0 || uint8(a1) <= 1 {
+	if uint32(C.dword_5d4594_2523764)&uint32(a4) == 0 || _nox_wcsicmp(v4[0], internWStr("set")) != 0 || uint8(a1) <= 1 {
 		return 0
 	}
 	rules := (*server.Settings2)(intPtr(a3))
-	if C._nox_wcsicmp(v4[1], internWStr("spell")) != 0 {
-		if C._nox_wcsicmp(v4[1], internWStr("weapon")) != 0 {
-			if C._nox_wcsicmp(v4[1], internWStr("armor")) != 0 {
+	if _nox_wcsicmp(v4[1], internWStr("spell")) != 0 {
+		if _nox_wcsicmp(v4[1], internWStr("weapon")) != 0 {
+			if _nox_wcsicmp(v4[1], internWStr("armor")) != 0 {
 				return 0
 			}
 			if uint8(a1) != 4 {
@@ -364,7 +364,7 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 				return 0
 			}
 			var v15 uint32
-			if C._nox_wcsicmp(v4[3], internWStr("off")) != 0 {
+			if _nox_wcsicmp(v4[3], internWStr("off")) != 0 {
 				v15 = v14 | rules.Field48
 			} else {
 				v15 = ^v14 & rules.Field48
@@ -393,7 +393,7 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 				v10 >>= 8
 				idx++
 			}
-			if C._nox_wcsicmp(v4[3], internWStr("off")) != 0 {
+			if _nox_wcsicmp(v4[3], internWStr("off")) != 0 {
 				rules.Field44[idx] |= byte(v10)
 			} else {
 				rules.Field44[idx] &^= byte(v10)
@@ -415,7 +415,7 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 			return 0
 		}
 		if uint32(nox_xxx_spellFlags_424A70(v6))&0x7000000 != 0 {
-			if C._nox_wcsicmp(v4[3], internWStr("off")) == 0 {
+			if _nox_wcsicmp(v4[3], internWStr("off")) == 0 {
 				sub_453FA0(C.int(uintptr(unsafe.Pointer(&rules.Field24))), C.int(v6), 0)
 			}
 		}
@@ -437,7 +437,7 @@ func sub_57A950(a1 *C.char) C.int {
 	v2p[n-4] = 0
 	C.strncat(v2, internCStr("\\"), 256-4)
 	C.strcat(v2, a1)
-	return C.sub_4D0550(v2)
+	return sub_4D0550(v2)
 }
 
 //export sub_57AAA0

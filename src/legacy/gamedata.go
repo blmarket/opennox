@@ -20,5 +20,5 @@ func nox_xxx_gamedataGetFloatTable_419D70(k *C.char, i int) C.double {
 }
 
 func Nox_xxx_loadMonsterBin_517010() int {
-	return int(C.nox_xxx_loadMonsterBin_517010())
+	return int(nox_xxx_loadMonsterBin_517010())
 }

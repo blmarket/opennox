@@ -165,7 +165,7 @@ func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 
 //export sub_4285C0
 func sub_4285C0(a1 *C.short) *C.char {
-	res := C.nox_xxx_player_4E3CE0()
+	res := nox_xxx_player_4E3CE0()
 	*a1 = C.short(res)
 	cnt := int16(*a1)
 	if cnt <= 0 {
@@ -187,14 +187,14 @@ func sub_4285C0(a1 *C.short) *C.char {
 	r.BPTS = (*uint32)(C.calloc(n, 4))
 	r.Scores = (*uint32)(C.calloc(n, 4))
 	v20 := 0
-	v12 := C.nox_common_playerInfoGetFirst_416EA0()
+	v12 := nox_common_playerInfoGetFirst_416EA0()
 	result := (*C.char)(unsafe.Pointer(v12))
 	if v12 != nil {
 		for v12 != nil {
 			p12 := AsPlayerP(unsafe.Pointer(v12))
 			if p12.Field4792 != 0 {
 				C.strcpy(&names[v20][0], (*C.char)(unsafe.Pointer(&p12.Field2096Buf[0])))
-				v13 := C.nox_xxx_net_getIP_554200(C.int(p12.PlayerInd) + 1)
+				v13 := nox_xxx_net_getIP_554200(int(C.int(p12.PlayerInd) + 1))
 				unsafe.Slice(r.IP, n)[v20] = uint32(C.c296_htonl(C.uint32_t(v13)))
 				unsafe.Slice(r.Class, n)[v20] = byte(p12.Info().PlayerClass())
 				unsafe.Slice(r.CSTS, n)[v20] = p12.Field4688
@@ -204,10 +204,10 @@ func sub_4285C0(a1 *C.short) *C.char {
 				unsafe.Slice(r.GNDS, n)[v20] = p12.Field4668
 				unsafe.Slice(r.SECS, n)[v20] = p12.Field4672
 				unsafe.Slice(r.BPTS, n)[v20] = p12.Field4684
-				unsafe.Slice(r.Scores, n)[v20] = uint32(C.sub_4D6540(C.int(p12.PlayerInd)))
+				unsafe.Slice(r.Scores, n)[v20] = uint32(sub_4D6540(C.int(p12.PlayerInd)))
 				v20++
 			}
-			v12 = C.nox_common_playerInfoGetNext_416EE0(v12)
+			v12 = nox_common_playerInfoGetNext_416EE0(v12)
 		}
 		result = (*C.char)(intPtr(C.int(int16(*a1))))
 		C.dword_5d4594_741332 = C.uint32_t(int32(int16(*a1)))
@@ -219,12 +219,12 @@ func sub_4285C0(a1 *C.short) *C.char {
 
 //export sub_428810
 func sub_428810(a1 C.int, a2 C.int) C.int {
-	v2 := C.sub_42ADA0(a1, a2, C.short(memmap.Int16(0x5D4594, 741308)), (*C.uint)(memmap.PtrOff(0x5D4594, 741312)))
-	v3 := C.sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v2)), (*C.int)(memmap.PtrOff(0x5D4594, 741312)))
+	v2 := sub_42ADA0(a1, a2, C.short(memmap.Int16(0x5D4594, 741308)), (*C.uint)(memmap.PtrOff(0x5D4594, 741312)))
+	v3 := sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v2)), (*C.int)(memmap.PtrOff(0x5D4594, 741312)))
 	C.free(unsafe.Pointer(v2))
 	var v6 [72]C.char
 	a2v := a2
-	if C.sub_420360(&v6[0], (*C.uint16_t)(unsafe.Pointer(&a2v))) != 0 {
+	if sub_420360(&v6[0], (*C.uint16_t)(unsafe.Pointer(&a2v))) != 0 {
 		C.abort()
 	}
 	C.free(unsafe.Pointer(v3))
@@ -233,12 +233,12 @@ func sub_428810(a1 C.int, a2 C.int) C.int {
 
 //export sub_428890
 func sub_428890(a1 *C.short) C.int {
-	v1 := C.sub_42B810(a1, (*C.uint)(memmap.PtrOff(0x5D4594, 741300)))
-	v2 := C.sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v1)), (*C.int)(memmap.PtrOff(0x5D4594, 741300)))
+	v1 := sub_42B810(a1, (*C.uint)(memmap.PtrOff(0x5D4594, 741300)))
+	v2 := sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v1)), (*C.int)(memmap.PtrOff(0x5D4594, 741300)))
 	C.free(unsafe.Pointer(v1))
 	var v5 [72]C.char
 	a1v := a1
-	if C.sub_420360(&v5[0], (*C.uint16_t)(unsafe.Pointer(&a1v))) != 0 {
+	if sub_420360(&v5[0], (*C.uint16_t)(unsafe.Pointer(&a1v))) != 0 {
 		C.abort()
 	}
 	C.free(unsafe.Pointer(v2))
@@ -250,8 +250,8 @@ func sub_42A8B0(a1 *C.uint8_t, a2 *C.int) *C.uint16_t {
 	var v10 C.nox_packet_t
 	v2 := *a2
 	v3 := (*C.uint8_t)(C.calloc(C.size_t(v2), 2))
-	C.sub_42A970(a1, v3, a2)
-	v4 := C.sub_42AC50(v3, (*C.size_t)(unsafe.Pointer(a2)))
+	sub_42A970(a1, v3, a2)
+	v4 := sub_42AC50(v3, (*C.size_t)(unsafe.Pointer(a2)))
 	if v3 != nil {
 		C.free(unsafe.Pointer(v3))
 	}
@@ -260,15 +260,15 @@ func sub_42A8B0(a1 *C.uint8_t, a2 *C.int) *C.uint16_t {
 		v7 := nativeAlloc[C.nox_packet_field_t]()
 		var v8 *C.nox_packet_field_t
 		if v7 != nil {
-			v8 = C.sub_42C910(v7, (*C.char)(memmap.PtrOff(0x587000, 71480)), unsafe.Pointer(v4), C.ushort(v6))
+			v8 = sub_42C910(v7, (*C.char)(memmap.PtrOff(0x587000, 71480)), unsafe.Pointer(v4), C.ushort(v6))
 		}
-		C.sub_42C360(&v10, v8)
+		sub_42C360(&v10, v8)
 		C.free(unsafe.Pointer(v4))
-		v9 := C.sub_42C480(&v10, (*C.uint)(unsafe.Pointer(a2)))
-		C.sub_42C330(&v10)
+		v9 := sub_42C480(&v10, (*C.uint)(unsafe.Pointer(a2)))
+		sub_42C330(&v10)
 		return v9
 	}
-	C.sub_42C330(&v10)
+	sub_42C330(&v10)
 	return nil
 }
 

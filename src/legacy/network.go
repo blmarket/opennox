@@ -164,7 +164,7 @@ func Nox_server_makeServerInfoPacket_554040(src, dst []byte) int {
 	csrc, free := alloc.Make([]byte{}, len(src))
 	defer free()
 	copy(csrc, src)
-	return int(C.nox_server_makeServerInfoPacket_554040((*C.char)(unsafe.Pointer(&src[0])), C.int(len(src)), (*C.char)(unsafe.Pointer(&dst[0]))))
+	return int(nox_server_makeServerInfoPacket_554040((*C.char)(unsafe.Pointer(&src[0])), C.int(len(src)), (*C.char)(unsafe.Pointer(&dst[0]))))
 }
 
 func Sub_40A740() int {
@@ -184,7 +184,7 @@ func Sub_43C650() {
 }
 
 func Sub_41D6C0() {
-	C.sub_41D6C0()
+	sub_41D6C0()
 }
 
 func Sub_49C7A0() {
@@ -194,7 +194,7 @@ func Sub_467CA0() {
 	sub_467CA0()
 }
 func Sub_48D660() {
-	C.sub_48D660()
+	sub_48D660()
 }
 func Sub_40A220() int {
 	return int(sub_40A220())
@@ -221,7 +221,7 @@ func Nox_xxx_cliSetSettingsAcquired_4169D0(a1 int) {
 	nox_xxx_cliSetSettingsAcquired_4169D0(C.int(a1))
 }
 func Sub_457140(a1 int, a2 *uint16) {
-	C.sub_457140(C.int(a1), (*C.ushort)(unsafe.Pointer(a2)))
+	sub_457140(C.int(a1), (*C.ushort)(unsafe.Pointer(a2)))
 }
 func Sub_455920(a1 *uint16) {
 	sub_455920((*wchar2_t)(unsafe.Pointer(a1)))
@@ -230,25 +230,25 @@ func Sub_456DF0(a1 int) {
 	sub_456DF0(C.int(a1))
 }
 func Sub_455950(a1 *uint16) {
-	C.sub_455950((*C.ushort)(unsafe.Pointer(a1)))
+	sub_455950((*C.ushort)(unsafe.Pointer(a1)))
 }
 func Nox_xxx_netChangeTeamMb_419570(a1 *server.ObjectTeam, a2 uint32) {
-	C.nox_xxx_netChangeTeamMb_419570(a1.C(), C.int(a2))
+	nox_xxx_netChangeTeamMb_419570(a1.C(), C.int(a2))
 }
 func Sub_49BB80(a1 byte) {
 	sub_49BB80(C.char(a1))
 }
 func Nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 ntype.PlayerInd, a2 netmsg.Op, data []byte) int {
-	return int(C.nox_xxx_netOnPacketRecvCli_48EA70_switch(C.int(a1), C.int(a2), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data))))
+	return int(nox_xxx_netOnPacketRecvCli_48EA70_switch(C.int(a1), C.int(a2), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data))))
 }
 func Sub_4DDE10(a1 int, a2 *server.Player) {
 	sub_4DDE10(C.int(a1), (*nox_playerInfo)(a2.C()))
 }
 func Nox_xxx_netPlayerObjSend_518C30(a1 *server.Object, a2 *server.Object, a3 int, a4 int) int {
-	return int(C.nox_xxx_netPlayerObjSend_518C30(asObjectC(a1), asObjectC(a2), C.int(a3), C.int(a4)))
+	return int(nox_xxx_netPlayerObjSend_518C30(asObjectC(a1), asObjectC(a2), C.int(a3), C.int(a4)))
 }
 func Nox_xxx_gameServerReadyMB_4DD180(a1 int) {
-	C.nox_xxx_gameServerReadyMB_4DD180(C.int(a1))
+	nox_xxx_gameServerReadyMB_4DD180(C.int(a1))
 }
 func Nox_xxx_teamCompare2_419180(t *server.ObjectTeam, id server.TeamID) int {
 	return int(nox_xxx_teamCompare2_419180(unsafe.Pointer(t), C.uchar(id)))
@@ -257,16 +257,16 @@ func Sub_4D12A0(a1 int) int {
 	return int(sub_4D12A0(C.int(a1)))
 }
 func Sub_4D1210(a1 int) {
-	C.sub_4D1210(C.int(a1))
+	sub_4D1210(C.int(a1))
 }
 func Nox_net_importantACK_4E55A0(a1 int, a2 int) {
 	nox_net_importantACK_4E55A0(C.int(a1), C.int(a2))
 }
 func Sub_4196D0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int, a4 int) {
-	C.sub_4196D0(a1, a2, C.int(a3), C.int(a4))
+	sub_4196D0(a1, a2, C.int(a3), C.int(a4))
 }
 func Nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 ntype.PlayerInd, data []byte, a4 *server.Player, a5 *server.Object, a6 unsafe.Pointer) int {
-	return int(C.nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(C.int(a1), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data)), (*nox_playerInfo)(a4.C()), asObjectC(a5), a6))
+	return int(nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(C.int(a1), (*C.uchar)(unsafe.Pointer(&data[0])), C.int(len(data)), (*nox_playerInfo)(a4.C()), asObjectC(a5), a6))
 }
 func Nox_xxx_netReportAcquireCreature_4D91A0(pli int, obj *server.Object) {
 	nox_xxx_netReportAcquireCreature_4D91A0(C.int(pli), asObjectC(obj))

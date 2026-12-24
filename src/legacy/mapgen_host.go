@@ -214,10 +214,10 @@ func (legacyMapGenHost) Calloc(n, size uintptr) unsafe.Pointer {
 
 func (legacyMapGenHost) Free(p unsafe.Pointer) { C.free(p) }
 
-func (legacyMapGenHost) Ticks() uint64     { return uint64(C.nox_platform_get_ticks()) }
+func (legacyMapGenHost) Ticks() uint64     { return uint64(nox_platform_get_ticks()) }
 func (legacyMapGenHost) Rand() int         { return int(nox_platform_rand()) }
 func (legacyMapGenHost) Srand(seed uint32) { nox_platform_srand(C.uint(seed)) }
-func (legacyMapGenHost) DataRoot() string  { return GoString(C.nox_fs_root()) }
+func (legacyMapGenHost) DataRoot() string  { return GoString(nox_fs_root()) }
 func (legacyMapGenHost) SetGameFlag(f uint32) {
 	noxflags.SetGame(noxflags.GameFlag(f))
 }
@@ -229,19 +229,19 @@ func (legacyMapGenHost) HasGameFlag(f uint32) bool {
 }
 
 func (legacyMapGenHost) SwitchLevel(keepObjects bool) {
-	C.nox_xxx_mapSwitchLevel_4D12E0(C.int(bool2int(keepObjects)))
+	nox_xxx_mapSwitchLevel_4D12E0(int(bool2int(keepObjects)))
 }
-func (legacyMapGenHost) ResetMap()    { C.nox_xxx_mapReset_5028E0() }
-func (legacyMapGenHost) FreeMapTemp() { C.nox_xxx_free_503F40() }
+func (legacyMapGenHost) ResetMap()    { nox_xxx_mapReset_5028E0() }
+func (legacyMapGenHost) FreeMapTemp() { nox_xxx_free_503F40() }
 func (legacyMapGenHost) SaveMap(path string, compress bool) bool {
 	s, free := alloc.CString(path)
 	defer free()
-	return C.nox_xxx_mapSaveMap_51E010((*C.char)(unsafe.Pointer(s)), C.int(bool2int(compress))) != 0
+	return nox_xxx_mapSaveMap_51E010((*C.char)(unsafe.Pointer(s)), C.int(bool2int(compress))) != 0
 }
 func (legacyMapGenHost) LoadDebugTheme(key string) {
 	s, free := alloc.CString(key)
 	defer free()
-	C.sub_57C490_2((*C.char)(unsafe.Pointer(s)))
+	sub_57C490_2((*C.char)(unsafe.Pointer(s)))
 }
 func (legacyMapGenHost) MapInfo() *server.MapInfo {
 	return memmap.PtrT[server.MapInfo](0x973F18, 2408)
@@ -282,7 +282,7 @@ func (legacyMapGenHost) CryptOpen(path string, mode, key int) int {
 	return int(nox_xxx_cryptOpen_426910((*C.char)(unsafe.Pointer(s)), mode, key))
 }
 func (legacyMapGenHost) CryptClose()        { nox_xxx_cryptClose_4269F0() }
-func (legacyMapGenHost) CryptSetType(v int) { C.nox_xxx_cryptSetTypeMB_426A50(C.int(v)) }
+func (legacyMapGenHost) CryptSetType(v int) { nox_xxx_cryptSetTypeMB_426A50(int(v)) }
 func (legacyMapGenHost) CryptRead(dst unsafe.Pointer, n int) {
 	C.mg_crypt_fread((*C.uchar)(dst), C.size_t(n))
 }
@@ -292,19 +292,19 @@ func (legacyMapGenHost) CryptFileHandle() mapgen.FileHandle {
 func (legacyMapGenHost) FSOpen(path string) mapgen.FileHandle {
 	s, free := alloc.CString(path)
 	defer free()
-	return unsafe.Pointer(C.nox_fs_open((*C.char)(unsafe.Pointer(s))))
+	return unsafe.Pointer(nox_fs_open((*C.char)(unsafe.Pointer(s))))
 }
 func (legacyMapGenHost) FSOpenRW(path string) mapgen.FileHandle {
 	s, free := alloc.CString(path)
 	defer free()
-	return unsafe.Pointer(C.nox_fs_open_rw((*C.char)(unsafe.Pointer(s))))
+	return unsafe.Pointer(nox_fs_open_rw((*C.char)(unsafe.Pointer(s))))
 }
-func (legacyMapGenHost) FSClose(f mapgen.FileHandle) { C.nox_fs_close((*C.FILE)(f)) }
+func (legacyMapGenHost) FSClose(f mapgen.FileHandle) { nox_fs_close((*C.FILE)(f)) }
 func (legacyMapGenHost) FSRead(f mapgen.FileHandle, dst unsafe.Pointer, n int) int {
-	return int(C.nox_fs_fread((*C.FILE)(f), dst, C.int(n)))
+	return int(nox_fs_fread((*C.FILE)(f), dst, int(n)))
 }
 func (legacyMapGenHost) FSWrite(f mapgen.FileHandle, src unsafe.Pointer, n int) int {
-	return int(C.nox_fs_fwrite((*C.FILE)(f), src, C.int(n)))
+	return int(nox_fs_fwrite((*C.FILE)(f), src, int(n)))
 }
 func (legacyMapGenHost) FSSeekSet(f mapgen.FileHandle, off int64) int {
 	return int(C.mg_fseek_set((*C.FILE)(f), C.long(off)))
@@ -313,55 +313,55 @@ func (legacyMapGenHost) FSSeekCur(f mapgen.FileHandle, off int64) int {
 	return int(C.mg_fseek_cur((*C.FILE)(f), C.long(off)))
 }
 func (legacyMapGenHost) FSTell(f mapgen.FileHandle) int64 {
-	return int64(C.nox_fs_ftell((*C.FILE)(f)))
+	return int64(nox_fs_ftell((*C.FILE)(f)))
 }
 func (legacyMapGenHost) FSAccess(path string, mode int) int {
 	s, free := alloc.CString(path)
 	defer free()
-	return int(C.nox_fs_access((*C.char)(unsafe.Pointer(s)), C.int(mode)))
+	return int(nox_fs_access((*C.char)(unsafe.Pointer(s)), int(mode)))
 }
 func (legacyMapGenHost) FSRemove(path string) bool {
 	s, free := alloc.CString(path)
 	defer free()
-	return bool(C.nox_fs_remove((*C.char)(unsafe.Pointer(s))))
+	return bool(nox_fs_remove((*C.char)(unsafe.Pointer(s))))
 }
 func (legacyMapGenHost) FSMove(src, dst string) bool {
 	s1, f1 := alloc.CString(src)
 	defer f1()
 	s2, f2 := alloc.CString(dst)
 	defer f2()
-	return bool(C.nox_fs_move((*C.char)(unsafe.Pointer(s1)), (*C.char)(unsafe.Pointer(s2))))
+	return bool(nox_fs_move((*C.char)(unsafe.Pointer(s1)), (*C.char)(unsafe.Pointer(s2))))
 }
 func (legacyMapGenHost) FSCopy(src, dst string) bool {
 	s1, f1 := alloc.CString(src)
 	defer f1()
 	s2, f2 := alloc.CString(dst)
 	defer f2()
-	return bool(C.nox_fs_copy((*C.char)(unsafe.Pointer(s1)), (*C.char)(unsafe.Pointer(s2))))
+	return bool(nox_fs_copy((*C.char)(unsafe.Pointer(s1)), (*C.char)(unsafe.Pointer(s2))))
 }
 func (legacyMapGenHost) FSMkdir(path string) bool {
 	s, free := alloc.CString(path)
 	defer free()
-	return bool(C.nox_fs_mkdir((*C.char)(unsafe.Pointer(s))))
+	return bool(nox_fs_mkdir((*C.char)(unsafe.Pointer(s))))
 }
 func (legacyMapGenHost) EnsureMapPathBuffers() { EnsureMapPathBuffers() }
 
 func (legacyMapGenHost) SortMapCorners(corners *mapgen.MapCorners) {
-	C.sub_4D3C80((*C.uint32_t)(unsafe.Pointer(corners)))
+	sub_4D3C80((*C.uint32_t)(unsafe.Pointer(corners)))
 }
 func (legacyMapGenHost) ComputeMapBounds(corners *mapgen.MapCorners, out *mapgen.Int4) {
 	mapio.ComputeMapBounds((*mapio.MapCorners)(unsafe.Pointer(corners)), (*mapio.Int4)(unsafe.Pointer(out)))
 }
 func (legacyMapGenHost) MapSetWallSize(sz *mapgen.Int2) {
-	C.nox_xxx_mapWall_426A80((*C.int)(unsafe.Pointer(sz)))
+	nox_xxx_mapWall_426A80((*C.int)(unsafe.Pointer(sz)))
 }
 func (legacyMapGenHost) MapGetWallSize() *mapgen.Int2 {
-	return (*mapgen.Int2)(unsafe.Pointer(C.nox_xxx_mapGetWallSize_426A70()))
+	return (*mapgen.Int2)(unsafe.Pointer(nox_xxx_mapGetWallSize_426A70()))
 }
 func (legacyMapGenHost) MapReadSection(corners *mapgen.MapCorners, name string, errOut *uint32) int {
 	s, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_mapReadSection_426EA0(unsafe.Pointer(corners), (*C.char)(unsafe.Pointer(s)), (*C.uint32_t)(unsafe.Pointer(errOut))))
+	return int(nox_xxx_mapReadSection_426EA0(unsafe.Pointer(corners), (*C.char)(unsafe.Pointer(s)), (*C.uint32_t)(unsafe.Pointer(errOut))))
 }
 func (legacyMapGenHost) CallObjectXFer(obj *server.Object, bounds *mapgen.Int4) int {
 	return int(C.mg_call_xfer((*C.uint32_t)(unsafe.Pointer(obj)), (*C.int4)(unsafe.Pointer(bounds))))
@@ -382,22 +382,22 @@ func (legacyMapGenHost) PolygonInitMerge(dx, dy int32) int {
 	return legacyMapIO.MergePendingWaypoints(dx, dy)
 }
 func (legacyMapGenHost) WaypointInitMerge(dx, dy uint32) int {
-	return int(C.sub_504720(C.uint(dx), C.uint(dy)))
+	return int(sub_504720(uint32(dx), uint32(dy)))
 }
 func (legacyMapGenHost) ObjectInitMerge(dx, dy int32) int {
-	return int(C.sub_504910(C.int(dx), C.int(dy)))
+	return int(sub_504910(C.int(dx), C.int(dy)))
 }
 func (legacyMapGenHost) MergePrefabScript(instanceID uint32, dx, dy int32) {
-	C.sub_542BF0(C.int(instanceID), C.int(dx), C.int(dy))
+	sub_542BF0(C.int(instanceID), C.int(dx), C.int(dy))
 }
 func (legacyMapGenHost) RewriteScriptName(name string, instanceID uint32, dx, dy int32) string {
 	s, free := alloc.CString(name)
 	defer free()
-	C.sub_5435C0(C.int(uintptr(unsafe.Pointer(s))), C.int(instanceID), C.int(dx), C.int(dy))
+	sub_5435C0(C.int(uintptr(unsafe.Pointer(s))), C.int(instanceID), C.int(dx), C.int(dy))
 	return GoString((*C.char)(memmap.PtrOff(0x5D4594, 2489164)))
 }
 func (legacyMapGenHost) ScriptReadWriteIii(src, dst mapgen.FileHandle) {
-	C.nox_script_readWriteIii_541D80((*C.FILE)(src), (*C.FILE)(dst))
+	nox_script_readWriteIii_541D80((*C.FILE)(src), (*C.FILE)(dst))
 }
 func (legacyMapGenHost) ScriptReadWriteYyy(src, dst mapgen.FileHandle, mode int) {
 	nox_script_readWriteYyy_542380((*C.FILE)(src), (*C.FILE)(dst), C.int(mode))
@@ -414,22 +414,22 @@ func (legacyMapGenHost) ScriptMergeFiles(fileA, fileB, outFile string) {
 
 func (legacyMapGenHost) SwapServerObjects(next *server.Object) *server.Object {
 	if next == nil {
-		return asObjectS(C.nox_get_and_zero_server_objects_4DA3C0())
+		return asObjectS(nox_get_and_zero_server_objects_4DA3C0())
 	}
-	C.nox_set_server_objects_4DA3E0((*C.nox_object_t)(unsafe.Pointer(next)))
+	nox_set_server_objects_4DA3E0((*C.nox_object_t)(unsafe.Pointer(next)))
 	return nil
 }
 func (legacyMapGenHost) FirstObject() *server.Object {
-	return asObjectS(C.nox_server_getFirstObject_4DA790())
+	return asObjectS(nox_server_getFirstObject_4DA790())
 }
 func (legacyMapGenHost) NextObject(obj *server.Object) *server.Object {
-	return asObjectS(C.nox_server_getNextObject_4DA7A0((*C.nox_object_t)(unsafe.Pointer(obj))))
+	return asObjectS(nox_server_getNextObject_4DA7A0((*C.nox_object_t)(unsafe.Pointer(obj))))
 }
 func (legacyMapGenHost) FirstObjectUninited() *server.Object {
-	return asObjectS(C.nox_server_getFirstObjectUninited_4DA870())
+	return asObjectS(nox_server_getFirstObjectUninited_4DA870())
 }
 func (legacyMapGenHost) NextObjectUninited(obj *server.Object) *server.Object {
-	return asObjectS(C.nox_server_getNextObjectUninited_4DA880((*C.nox_object_t)(unsafe.Pointer(obj))))
+	return asObjectS(nox_server_getNextObjectUninited_4DA880((*C.nox_object_t)(unsafe.Pointer(obj))))
 }
 func (legacyMapGenHost) NewObjectByTypeID(name string) *server.Object {
 	s, free := alloc.CString(name)
@@ -474,7 +474,7 @@ func (legacyMapGenHost) IsExitXFer(typeName string) bool {
 func (legacyMapGenHost) SpellIDByName(name string) int {
 	s, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_spellNameToN_4243F0((*C.char)(unsafe.Pointer(s))))
+	return int(nox_xxx_spellNameToN_4243F0((*C.char)(unsafe.Pointer(s))))
 }
 func (legacyMapGenHost) ModifierIDByName(name string) int {
 	s, free := alloc.CString(name)
@@ -552,7 +552,7 @@ func (legacyMapGenHost) WaypointAt(x, y float32) *server.Waypoint {
 	return (*server.Waypoint)(unsafe.Pointer(sub_579AD0(x, y)))
 }
 func (legacyMapGenHost) WaypointLink(a, b *server.Waypoint, flags byte) int {
-	return int(C.sub_51D300(C.int(uintptr(unsafe.Pointer(a))), C.int(uintptr(unsafe.Pointer(b))), C.char(flags)))
+	return int(sub_51D300(C.int(uintptr(unsafe.Pointer(a))), C.int(uintptr(unsafe.Pointer(b))), C.char(flags)))
 }
 func (legacyMapGenHost) WaypointFirst() *server.Waypoint {
 	return (*server.Waypoint)(unsafe.Pointer(sub_579890()))

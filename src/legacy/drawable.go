@@ -227,11 +227,11 @@ func Sub_49C520(dr *client.Drawable) int {
 	return int(sub_49C520((*nox_drawable)(dr.C())))
 }
 func Sub_45A9B0(a1, a2 *client.Drawable) {
-	C.sub_45A9B0((*nox_drawable)(a1.C()), (*nox_drawable)(a2.C()))
+	sub_45A9B0((*nox_drawable)(a1.C()), (*nox_drawable)(a2.C()))
 }
 func Nox_xxx_unitSpriteCheckAlly_4951F0(id int) bool {
 	return nox_xxx_unitSpriteCheckAlly_4951F0(C.int(id)) != 0
 }
 func Nox_xxx_draw_44C650_free_kind(ptr unsafe.Pointer, kind int) {
-	C.nox_xxx_draw_44C650_free_kind(ptr, C.int(kind))
+	nox_xxx_draw_44C650_free_kind(ptr, C.int(kind))
 }

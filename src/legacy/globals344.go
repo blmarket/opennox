@@ -84,11 +84,11 @@ func sub_4ED0C0(a1p, object *nox_object_t) {
 		}
 		sub_53E430((*C.uint32_t)(p1), (*C.nox_object_t)(po), 0, v2)
 		nox_xxx_playerDequipWeapon_53A140((*C.uint32_t)(p1), (*C.nox_object_t)(po), 0, v2)
-		C.nox_xxx_netReportDrop_4D8B50(C.int(asPlayerUpdate(v4).Player.PlayerInd), (*C.nox_object_t)(po))
+		nox_xxx_netReportDrop_4D8B50(C.int(asPlayerUpdate(v4).Player.PlayerInd), (*C.nox_object_t)(po))
 		nox_xxx_protect_56FC50(C.int(asPlayerUpdate(v4).Player.Prot4632), object)
 	} else if v3&2 != 0 {
 		if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 && uint32(AsObjectP(po).ObjClass)&0x10000000 != 0 && noxflags.HasGame(32) {
-			C.nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*C.nox_object_t)(po), 0)
+			nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*C.nox_object_t)(po), 0)
 		}
 		sub_53E430((*C.uint32_t)(p1), (*C.nox_object_t)(po), 1, 1)
 		nox_xxx_playerDequipWeapon_53A140((*C.uint32_t)(p1), (*C.nox_object_t)(po), 1, 1)
@@ -104,7 +104,7 @@ func sub_4ED0C0(a1p, object *nox_object_t) {
 		AsObjectP(unsafe.Pointer(uintptr(next))).Field125 = AsObjectP(u32Ptr(uint32(uintptr(v5))))
 	}
 	AsObjectP(po).InvHolder = nil
-	C.nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(po))
+	nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(po))
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 		v8 := AsObjectP(p1).UpdateData
 		total := uint32(0)
@@ -129,7 +129,7 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	if uint32(uintptr(unsafe.Pointer(AsObjectP(p2).InvHolder))) != uint32(a1) {
 		return 0
 	}
-	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && C.nox_xxx_ItemIsDroppable_53EBF0(a2) != 0 && C.sub_53EC80(a2, 1) != 0 {
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && nox_xxx_ItemIsDroppable_53EBF0(a2) != 0 && sub_53EC80(a2, 1) != 0 {
 		if uint32(AsObjectP(p1).ObjFlags)&0x8020 == 0 {
 			cs, freeCs := alloc.CString("drop.c:CantDropThat")
 			nox_xxx_netPriMsgToPlayer_4DA2C0(a1p, (*C.char)(unsafe.Pointer(cs)), 0)
@@ -139,7 +139,7 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 		return 0
 	}
 	sub_4ED0C0(a1p, a2p)
-	C.nox_xxx_createAt_4DAA50((*C.nox_object_t)(p2), nil, a3.field_0, a3.field_4)
+	nox_xxx_createAt_4DAA50((*C.nox_object_t)(p2), nil, a3.field_0, a3.field_4)
 	if uint32(AsObjectP(p2).ObjClass)&0x1000000 != 0 && nox_xxx_weaponInventoryEquipFlags_415820(a2p) == 4 {
 		for v5 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v5 != 0; v5 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v5)).InvNextItem)) {
 			pv5 := unsafe.Pointer(v5)
@@ -153,16 +153,16 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	}
 	if uint32(AsObjectP(p2).ObjClass)&0x10000000 != 0 {
 		v7 := AsObjectP(p2).UpdateData
-		v8 := int32(C.sub_4ECBD0(a2))
+		v8 := int32(sub_4ECBD0(a2))
 		v14 := uint8(AsObjectP(p2).TeamVal.ID)
 		v13, freeV13 := alloc.New(teamNotice{})
 		v13.Unit.set(AsObjectP(p1).NetCode)
 		v13.Team.set(uint32(v8))
-		C.nox_xxx_netInformTextMsg2_4DA180(7, (*C.uint8_t)(unsafe.Pointer(v13)))
+		nox_xxx_netInformTextMsg2_4DA180(7, (*C.uint8_t)(unsafe.Pointer(v13)))
 		freeV13()
-		C.nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
+		nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
 		(*flagUpdate344)(v7).DropFrame = s.Frame()
-		C.sub_4E82C0(C.uchar(v14), 2, C.char(v8), 0)
+		sub_4E82C0(C.uchar(v14), 2, C.char(v8), 0)
 	}
 	if memmap.Uint32(0x5D4594, 1568252) == 0 {
 		cs, freeCs := alloc.CString("Glyph")
@@ -172,9 +172,9 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	if !noxflags.HasGame(2048) && !noxflags.HasGame(4096) &&
 		uint32(AsObjectP(p2).ObjFlags)&0x80000 == 0 && uint32(AsObjectP(p2).ObjClass)&0x10000000 == 0 &&
 		uint32(AsObjectP(p2).TypeInd) != memmap.Uint32(0x5D4594, 1568252) {
-		C.nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p2), C.int(10*s.TickRate()))
+		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p2), C.int(10*s.TickRate()))
 	}
-	C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(p2), 0.0)
+	nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(p2), 0.0)
 	if uint8(AsObjectP(p2).ObjClass)&0x40 != 0 {
 		nox_xxx_aud_501960(821, (*C.nox_object_t)(p2), 0, 0)
 	}
@@ -193,7 +193,7 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	}
 	v12 := uint32(AsObjectP(p2).TypeInd)
 	if v12 == memmap.Uint32(0x5D4594, 1568256) || v12 == memmap.Uint32(0x5D4594, 1568244) {
-		C.nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), 15)
+		nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), 15)
 	}
 	return 1
 }
@@ -213,7 +213,7 @@ func nox_GlyphDrop_4ED500(a1, a2 C.int, a3 *C.float2) C.int {
 	v5, freeV5 := alloc.New(C.float2{})
 	v5.field_0 = C.float(AsObjectP(p1).PosVec.X) - a3.field_0
 	v5.field_4 = C.float(AsObjectP(p1).PosVec.Y) - a3.field_4
-	v3 := uint16(C.nox_xxx_math_509ED0(v5))
+	v3 := uint16(nox_xxx_math_509ED0(v5))
 	freeV5()
 	AsObjectP(p2).Direction2 = server.Dir16(v3)
 	AsObjectP(p2).Direction1 = server.Dir16(v3)
@@ -232,7 +232,7 @@ func nox_xxx_dropTrap_4ED580(a1, a2 C.int, a3 *C.float2) C.int {
 	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), a3) == 0 {
 		return 0
 	}
-	C.nox_xxx_unitSetOwner_4EC290((*C.nox_object_t)(p1), (*C.nox_object_t)(p2))
+	nox_xxx_unitSetOwner_4EC290((*C.nox_object_t)(p1), (*C.nox_object_t)(p2))
 	return 1
 }
 
@@ -241,7 +241,7 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
 	s := GetServer().S()
-	if noxflags.HasGame(16) && bool(C.nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if noxflags.HasGame(16) && bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
 		v4 := s.Frame()
 		if uint8(AsObjectP(p2).TeamVal.ID) != 0 {
 			v10 := (*crownUpdate344)(AsObjectP(p2).UpdateData)
@@ -249,7 +249,7 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 			for v6 := nox_xxx_getFirstPlayerUnit_4DA7C0(); v6 != nil; v6 = nox_xxx_getNextPlayerUnit_4DA7F0(v6) {
 				pv6 := unsafe.Pointer(v6)
 				v7 := asPlayerUpdate(AsObjectP(pv6).UpdateData)
-				if C.nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(pv6).TeamVal), C.uchar(uint8(AsObjectP(p2).TeamVal.ID))) != 0 && v7.Field66 < v4 {
+				if nox_xxx_teamCompare2_419180(unsafe.Pointer(&AsObjectP(pv6).TeamVal), C.uchar(uint8(AsObjectP(p2).TeamVal.ID))) != 0 && v7.Field66 < v4 {
 					v4 = v7.Field66
 					v5 = pv6
 				}
@@ -262,18 +262,18 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), (*C.float2)(unsafe.Pointer(a3))) == 0 {
 		return 0
 	}
-	C.nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(p2))
-	C.nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), 30)
+	nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(p2))
+	nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), 30)
 	v11, freeV11 := alloc.New(teamNotice{})
 	v11.Unit.set(AsObjectP(p1).NetCode)
-	if C.nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
 		v11.Team.set(uint32(uint8(AsObjectP(p1).TeamVal.ID)))
 	} else {
 		v11.Team.set(0)
 	}
-	C.nox_xxx_netInformTextMsg2_4DA180(11, (*C.uint8_t)(unsafe.Pointer(v11)))
+	nox_xxx_netInformTextMsg2_4DA180(11, (*C.uint8_t)(unsafe.Pointer(v11)))
 	freeV11()
-	C.nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
+	nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
 	return 1
 }
 
@@ -288,8 +288,8 @@ func nox_xxx_dropTreasure_4ED710(a1, a2 C.int, a3 *C.int) C.int {
 		v3 := AsObjectP(p1).UpdateData
 		pl := unsafe.Pointer(asPlayerUpdate(v3).Player)
 		AsPlayerP(pl).Field2152 = AsPlayerP(pl).Field2152 - 1
-		AsPlayerP(pl).Field2156 = uint32(C.nox_xxx_scavengerTreasureMax_4D1600())
-		C.nox_xxx_scavengerHuntReport_4D8CD0(a1)
+		AsPlayerP(pl).Field2156 = uint32(nox_xxx_scavengerTreasureMax_4D1600())
+		nox_xxx_scavengerHuntReport_4D8CD0(a1)
 		nox_xxx_aud_501960(308, (*C.nox_object_t)(p1), 0, 0)
 	}
 	return 1
@@ -304,7 +304,7 @@ func nox_xxx_drop_4ED790(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	p2 := unsafe.Pointer(a2p)
 	if noxflags.HasGame(0x2000) && !noxflags.HasGame(4096) && uint32(AsObjectP(p2).ObjClass)&0x3001010 != 0 {
 		AsObjectP(p2).ObjFlags = object.Flags(uint32(AsObjectP(p2).ObjFlags) | 0x40)
-		C.nox_xxx_unit_511810((*C.nox_object_t)(p2))
+		nox_xxx_unit_511810((*C.nox_object_t)(p2))
 	}
 	if v4 := AsObjectP(p2).Drop.Ptr; v4 != nil {
 		return C.g344_call_drop(C.uintptr_t(uintptr(v4)), C.int(uintptr(p1)), (*C.uint32_t)(p2), a3)
@@ -332,7 +332,7 @@ func nox_xxx_drop_4ED810(a1, a2 C.int, a3 *C.float) C.int {
 		v11.field_8 = C.float(v6*75.0/float64(v13) + float64(v11.field_0))
 		v11.field_C = C.float(float64(v12)*75.0/float64(v13) + float64(v11.field_4))
 	}
-	if C.nox_xxx_mapTraceRay_535250(v11, nil, nil, 0) != 0 {
+	if nox_xxx_mapTraceRay_535250(v11, nil, nil, 0) != 0 {
 		if !noxflags.HasGame(16) {
 			return nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(p2), (*C.float2)(unsafe.Pointer(&v11.field_8)))
 		}
@@ -378,7 +378,7 @@ func sub_4ED970(a1 C.float, a2, a3 *C.float2) *C.float2 {
 		v11 = float32(v6)
 		v10.field_8 = C.float(math.Cos(v6)*float64(curR) + float64(a2.field_0))
 		v10.field_C = C.float(math.Sin(float64(v11))*float64(curR) + float64(a2.field_4))
-		if C.nox_xxx_mapTraceRay_535250(v10, nil, nil, 1) != 0 {
+		if nox_xxx_mapTraceRay_535250(v10, nil, nil, 1) != 0 {
 			a3.field_0 = v10.field_8
 			a3.field_4 = v10.field_C
 			return a3
@@ -395,7 +395,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *C.uint32_t) *C.uint32_t {
 	a1i := C.int(uintptr(p1))
 	v12 := float32(0.0)
 	for v3 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v3 != 0; v3 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v3)).InvNextItem)) {
-		if C.nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v3)) != 0 && float64(AsObjectP(unsafe.Pointer(v3)).Shape.Circle.R) > float64(v12) {
+		if nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v3)) != 0 && float64(AsObjectP(unsafe.Pointer(v3)).Shape.Circle.R) > float64(v12) {
 			v12 = AsObjectP(unsafe.Pointer(v3)).Shape.Circle.R
 		}
 	}
@@ -421,7 +421,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *C.uint32_t) *C.uint32_t {
 	for {
 		v19 := uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v23)).InvNextItem))
 		v8 := false
-		if C.nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v23)) == 0 {
+		if nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v23)) == 0 {
 			v8 = true
 		} else {
 			v17 := false
@@ -431,7 +431,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *C.uint32_t) *C.uint32_t {
 				v22.field_C = C.float(float64(AsObjectP(p1).PosVec.Y) - float64(v21)*float64(v13))
 				v22.field_8 = C.float(nox_common_randomFloat_416030(-3.0, 3.0)) + v22.field_8
 				v22.field_C = C.float(nox_common_randomFloat_416030(-3.0, 3.0)) + v22.field_C
-				if C.nox_xxx_mapTraceRay_535250(v22, nil, nil, 1) != 0 {
+				if nox_xxx_mapTraceRay_535250(v22, nil, nil, 1) != 0 {
 					nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(v23)), (*C.float2)(unsafe.Pointer(&v22.field_8)))
 					v8 = true
 					v16 = true
@@ -493,7 +493,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *C.uint32_t) *C.uint32_t {
 	}
 	for v10 := v23; v10 != 0; {
 		v11 := uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v10)).InvNextItem))
-		chk := C.nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v10))
+		chk := nox_xxx_unitDropCheckSome_4EDCD0(a1i, C.int(v10))
 		res = uintptr(chk)
 		if chk != 0 {
 			res = uintptr(nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(v10)), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))))
@@ -512,7 +512,7 @@ func sub_4EDDE0(a1 C.int, a2 *C.uint32_t, a3 *C.int) C.int {
 	}
 	nox_xxx_aud_501960(833, (*C.nox_object_t)(p2), 0, 0)
 	if !noxflags.HasGame(2048) && !noxflags.HasGame(4096) {
-		C.nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p2), C.int(25*GetServer().S().TickRate()))
+		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p2), C.int(25*GetServer().S().TickRate()))
 	}
 	return 1
 }
@@ -527,7 +527,7 @@ func nox_xxx_dropFood_4EDE50(a1, a2 C.int, a3 *C.int) C.int {
 	v3 := nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), (*C.float2)(unsafe.Pointer(a3)))
 	if v3 != 0 {
 		if !noxflags.HasGame(2048) {
-			C.nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p2), C.int(25*GetServer().S().TickRate()))
+			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p2), C.int(25*GetServer().S().TickRate()))
 		}
 		off := uintptr(205704)
 		if memmap.Uint16(0x587000, 205710) != 0 {

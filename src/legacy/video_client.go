@@ -6,5 +6,5 @@ package legacy
 import "C"
 
 func Nox_xxx_compassGenStrings_4A9C80() int {
-	return int(C.nox_xxx_compassGenStrings_4A9C80())
+	return int(nox_xxx_compassGenStrings_4A9C80())
 }

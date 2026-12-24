@@ -83,7 +83,7 @@ func floorColumn(x int32) []floorCell {
 func nox_xxx_tileDrawMB_481C20_A(vp *C.nox_draw_viewport_t, v3 C.int) {
 	var v4, j int32
 	if int32(v3) >= int32(C.dword_5d4594_3798820)+23 {
-		v71 := int32(C.nox_getBackbufWidth()) + int32(v3)
+		v71 := int32(nox_getBackbufWidth()) + int32(v3)
 		if v71 <= int32(C.dword_5d4594_3798800)+int32(C.dword_5d4594_3798820)-46 ||
 			int32(C.dword_5d4594_3798812)+int32(C.dword_5d4594_3798828)-1 >= 128 {
 			return
@@ -126,7 +126,7 @@ func nox_xxx_tileDrawMB_481C20_A(vp *C.nox_draw_viewport_t, v3 C.int) {
 		}
 	}
 	v76 := v4
-	C.sub_481410()
+	sub_481410()
 	v11 := int32(C.dword_5d4594_3798824)
 	startY := int32(C.dword_5d4594_3798832)
 	endY := startY + int32(C.dword_5d4594_3798816)
@@ -142,7 +142,7 @@ func nox_xxx_tileDrawMB_481C20_A(vp *C.nox_draw_viewport_t, v3 C.int) {
 			C.g315_call_tile_draw(&v68, v62, C.uint32_t(hi|uint32(v15)))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v15)) = 1
 			if e := v14.Second.Edges; e != nil {
-				C.nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
+				nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
 			}
 		}
 		if (v14.Flags & 1) != 0 {
@@ -153,7 +153,7 @@ func nox_xxx_tileDrawMB_481C20_A(vp *C.nox_draw_viewport_t, v3 C.int) {
 			C.g315_call_tile_draw(&v68, v63, C.uint32_t(hi|uint32(v16)))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v16)) = 1
 			if e := v14.First.Edges; e != nil {
-				C.nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
+				nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
 			}
 		}
 		v11 += 46
@@ -164,14 +164,14 @@ func nox_xxx_tileDrawMB_481C20_A(vp *C.nox_draw_viewport_t, v3 C.int) {
 func nox_xxx_tileDrawMB_481C20_B(vp *C.nox_draw_viewport_t, v78 C.int) {
 	var v19, v76 int32
 	if int32(v78) >= int32(C.dword_5d4594_3798824)+23 {
-		if int32(v78)+int32(C.nox_getBackbufHeight()) <= int32(C.dword_5d4594_3798824)+int32(C.dword_5d4594_3798808) {
+		if int32(v78)+int32(nox_getBackbufHeight()) <= int32(C.dword_5d4594_3798824)+int32(C.dword_5d4594_3798808) {
 			return
 		}
 		v22 := int32(C.dword_5d4594_3798832)
 		if v22+int32(C.dword_5d4594_3798816) >= 128 {
 			return
 		}
-		if int32(v78)+int32(C.nox_getBackbufHeight()) > int32(C.dword_5d4594_3798824)+int32(C.dword_5d4594_3798808)+46 {
+		if int32(v78)+int32(nox_getBackbufHeight()) > int32(C.dword_5d4594_3798824)+int32(C.dword_5d4594_3798808)+46 {
 			nox_xxx_tileDrawImpl_4826A0(vp)
 			return
 		}
@@ -202,7 +202,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *C.nox_draw_viewport_t, v78 C.int) {
 		}
 		v76 = v20
 	}
-	C.sub_481410()
+	sub_481410()
 	v26 := int32(C.dword_5d4594_3798820)
 	startX := int32(C.dword_5d4594_3798828)
 	endX := int32(C.dword_5d4594_3798812) + startX - 1
@@ -218,7 +218,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *C.nox_draw_viewport_t, v78 C.int) {
 			C.g315_call_tile_draw(&v68, v64, C.uint32_t(v31))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v31)) = 1
 			if e := v30.Second.Edges; e != nil {
-				C.nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
+				nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
 			}
 		}
 		if (v30.Flags & 1) != 0 {
@@ -229,7 +229,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *C.nox_draw_viewport_t, v78 C.int) {
 			C.g315_call_tile_draw(&v68, v65, C.uint32_t(v32))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v32)) = 1
 			if e := v30.First.Edges; e != nil {
-				C.nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
+				nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v68))), C.int(uintptr(unsafe.Pointer(e))))
 			}
 		}
 		v26 += 46
@@ -242,7 +242,7 @@ func nox_xxx_tileDrawImpl_4826A0(vp *C.nox_draw_viewport_t) C.int {
 	v2 := int32(vp.field_5 - vp.y1)
 	C.dword_5d4594_3798836 = 0
 	C.dword_5d4594_3798840 = 0
-	C.sub_481410()
+	sub_481410()
 	C.memset(memmap.PtrOff(0x85B3FC, 228), 0, 0x2C0)
 	C.memset(memmap.PtrOff(0x5D4594, 2523980), 0, 0x100)
 	v25 := (v1 - 11) / 46
@@ -289,7 +289,7 @@ func nox_xxx_tileDrawImpl_4826A0(vp *C.nox_draw_viewport_t) C.int {
 						C.g315_call_tile_draw(&v24, v18, C.uint32_t(hi|uint32(v14)))
 						*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v14)) = 1
 						if e := v13.Second.Edges; e != nil {
-							C.nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v24))), C.int(uintptr(unsafe.Pointer(e))))
+							nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v24))), C.int(uintptr(unsafe.Pointer(e))))
 						}
 					}
 					if (v13.Flags & 1) != 0 {
@@ -300,7 +300,7 @@ func nox_xxx_tileDrawImpl_4826A0(vp *C.nox_draw_viewport_t) C.int {
 						C.g315_call_tile_draw(&v24, v19, C.uint32_t(hi|uint32(v15)))
 						*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v15)) = 1
 						if e := v13.First.Edges; e != nil {
-							C.nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v24))), C.int(uintptr(unsafe.Pointer(e))))
+							nox_xxx_tileCallDrawEdges_481BF0(C.int(uintptr(unsafe.Pointer(&v24))), C.int(uintptr(unsafe.Pointer(e))))
 						}
 					}
 				}

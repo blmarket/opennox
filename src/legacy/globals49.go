@@ -69,7 +69,7 @@ func nox_server_doPlayersAutoRespawn_40A5F0() C.int {
 
 //export nox_xxx_sysopSetPass_40A610
 func nox_xxx_sysopSetPass_40A610(a1 *C.wchar2_t) *C.wchar2_t {
-	return C.nox_wcscpy(nox_xxx_sysopGetPass_40A630(), a1)
+	return nox_wcscpy(nox_xxx_sysopGetPass_40A630(), a1)
 }
 
 //export nox_xxx_sysopGetPass_40A630

@@ -185,7 +185,7 @@ func sub_506B00(a1, a2 C.int) *C.uint32_t {
 // namedPlayer is the first player of the name (of 1 at 2092), or nil.
 func namedPlayer(name *C.wchar2_t) unsafe.Pointer {
 	for p := nox_common_playerInfoGetFirst_416EA0(); p != nil; p = nox_common_playerInfoGetNext_416EE0(p) {
-		if (*C.nox_playerInfo)(unsafe.Pointer(p)).active == 1 && C.nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
+		if (*C.nox_playerInfo)(unsafe.Pointer(p)).active == 1 && nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&(*server.Player)(unsafe.Pointer(p)).NameFinal[0])), name) == 0 {
 			return unsafe.Pointer(p)
 		}
 	}

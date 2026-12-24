@@ -52,7 +52,7 @@ func (legacyXFerHost) Calloc(n, size uintptr) unsafe.Pointer {
 }
 
 func (legacyXFerHost) HasGameFlag(flag uint32) bool {
-	return bool(C.nox_common_gameFlags_check_40A5C0(C.uint(flag)))
+	return bool(nox_common_gameFlags_check_40A5C0(C.uint(flag)))
 }
 
 func (legacyXFerHost) GameFrame() uint32 {
@@ -60,25 +60,25 @@ func (legacyXFerHost) GameFrame() uint32 {
 }
 
 func (legacyXFerHost) IsSwitchToSolo() bool {
-	return C.nox_xxx_gameIsSwitchToSolo_4DB240() == 1
+	return nox_xxx_gameIsSwitchToSolo_4DB240() == 1
 }
 
 func (legacyXFerHost) IsNotMultiplayer() bool {
-	return C.nox_xxx_gameIsNotMultiplayer_4DB250() == 1
+	return nox_xxx_gameIsNotMultiplayer_4DB250() == 1
 }
 
 func (legacyXFerHost) Flag419EA0() bool {
-	return C.sub_419EA0() != 0
+	return sub_419EA0() != 0
 }
 
 func (legacyXFerHost) ObjectTypeIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) ObjectTypeName(obj *server.Object) string {
-	return GoString(C.nox_xxx_getUnitName_4E39D0(asObjectC(obj)))
+	return GoString(nox_xxx_getUnitName_4E39D0(asObjectC(obj)))
 }
 
 func (legacyXFerHost) ObjectTOCtoTypeID(tocID uint16) int {
@@ -86,21 +86,21 @@ func (legacyXFerHost) ObjectTOCtoTypeID(tocID uint16) int {
 }
 
 func (legacyXFerHost) NewObjectWithTypeInd(ind int) *server.Object {
-	return asObjectS(C.nox_xxx_newObjectWithTypeInd_4E3450(C.int(ind)))
+	return asObjectS(nox_xxx_newObjectWithTypeInd_4E3450(int(ind)))
 }
 
 func (legacyXFerHost) NewObjectByTypeID(name string) *server.Object {
 	cs, free := alloc.CString(name)
 	defer free()
-	return asObjectS(C.nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs))))
+	return asObjectS(nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) FreeObject(obj *server.Object) {
-	C.nox_xxx_objectFreeMem_4E38A0(asObjectC(obj))
+	nox_xxx_objectFreeMem_4E38A0(asObjectC(obj))
 }
 
 func (legacyXFerHost) CreateObjectAt(obj, parent *server.Object, x, y float32) {
-	C.nox_xxx_createAt_4DAA50(asObjectC(obj), asObjectC(parent), C.float(x), C.float(y))
+	nox_xxx_createAt_4DAA50(asObjectC(obj), asObjectC(parent), C.float(x), C.float(y))
 }
 
 func (legacyXFerHost) AddObjectToPendingList(obj *server.Object) {
@@ -108,15 +108,15 @@ func (legacyXFerHost) AddObjectToPendingList(obj *server.Object) {
 }
 
 func (legacyXFerHost) FirstObjectUninited() *server.Object {
-	return asObjectS(C.nox_server_getFirstObjectUninited_4DA870())
+	return asObjectS(nox_server_getFirstObjectUninited_4DA870())
 }
 
 func (legacyXFerHost) NextObjectUninited(obj *server.Object) *server.Object {
-	return asObjectS(C.nox_server_getNextObjectUninited_4DA880(asObjectC(obj)))
+	return asObjectS(nox_server_getNextObjectUninited_4DA880(asObjectC(obj)))
 }
 
 func (legacyXFerHost) ObjectByScriptID(id int) *server.Object {
-	return asObjectS(C.sub_4CFFE0(C.int(id)))
+	return asObjectS(sub_4CFFE0(int(id)))
 }
 
 func (legacyXFerHost) ObjectByNetCode(code int) *server.Object {
@@ -124,7 +124,7 @@ func (legacyXFerHost) ObjectByNetCode(code int) *server.Object {
 }
 
 func (legacyXFerHost) UnitDefDd10(typeInd int) int {
-	return int(C.nox_xxx_getUnitDefDd10_4E3BA0(C.int(typeInd)))
+	return int(nox_xxx_getUnitDefDd10_4E3BA0(int(typeInd)))
 }
 
 func (legacyXFerHost) UnitDefAllowPlace(typeInd int) bool {
@@ -148,13 +148,13 @@ func (legacyXFerHost) CallObjectXFer(obj *server.Object) int {
 }
 
 func (legacyXFerHost) SaveObject(obj *server.Object) int {
-	return int(C.nox_xxx_xfer_saveObj_51DF90(asObjectC(obj)))
+	return int(nox_xxx_xfer_saveObj_51DF90(asObjectC(obj)))
 }
 
 func (legacyXFerHost) XFerKindByTypeName(name string) xfer.Kind {
 	cs, free := alloc.CString(name)
 	defer free()
-	fn := C.nox_objectTypeGetXfer((*C.char)(unsafe.Pointer(cs)))
+	fn := nox_objectTypeGetXfer((*C.char)(unsafe.Pointer(cs)))
 	switch fn {
 	case C.nox_xxx_XFerElevator_4F53D0:
 		return xfer.KindElevator
@@ -195,7 +195,7 @@ func (legacyXFerHost) ShapeBoxCalc(shape *server.Shape) {
 }
 
 func (legacyXFerHost) WaypointByExtent(ext uint32) *server.Waypoint {
-	return asWaypoint(unsafe.Pointer(C.sub_579C60(C.uint(ext))))
+	return asWaypoint(unsafe.Pointer(sub_579C60(uint32(ext))))
 }
 
 func (legacyXFerHost) WaypointByIndex(idx uint32) *server.Waypoint {
@@ -227,11 +227,11 @@ func (legacyXFerHost) AddOwnedScriptRef(ownerID, ownedID int32) {
 }
 
 func (legacyXFerHost) UnitGetHP(obj *server.Object) uint16 {
-	return uint16(C.nox_xxx_unitGetHP_4EE780(asObjectC(obj)))
+	return uint16(nox_xxx_unitGetHP_4EE780(asObjectC(obj)))
 }
 
 func (legacyXFerHost) UnitSetHP(obj *server.Object, hp uint16) {
-	C.nox_xxx_unitSetHP_4E4560(asObjectC(obj), C.uint16_t(hp))
+	nox_xxx_unitSetHP_4E4560(asObjectC(obj), C.uint16_t(hp))
 }
 
 func (legacyXFerHost) InventoryFirst(obj *server.Object) *server.Object {
@@ -268,49 +268,49 @@ func (legacyXFerHost) ReadLegacyScript(cb *server.ScriptCallback) {
 func (legacyXFerHost) SpellIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_spellNameToN_4243F0((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_spellNameToN_4243F0((*C.char)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) SpellNameByID(id int) string {
-	return GoString(C.nox_xxx_spellNameByN_424870(C.int(id)))
+	return GoString(nox_xxx_spellNameByN_424870(int(id)))
 }
 
 func (legacyXFerHost) AbilityIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_abilityNameToN_424D80((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_abilityNameToN_424D80((*C.char)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) AbilityNameByID(id int) string {
-	return GoString(C.nox_xxx_abilityGetName_425250(C.int(id)))
+	return GoString(nox_xxx_abilityGetName_425250(int(id)))
 }
 
 func (legacyXFerHost) GuideIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_guide_427010((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_guide_427010((*C.char)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) GuideNameByID(id int) string {
-	return GoString(C.nox_xxx_guideNameByN_427230(C.int(id)))
+	return GoString(nox_xxx_guideNameByN_427230(C.int(id)))
 }
 
 func (legacyXFerHost) ModifierIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) ModifierDescByID(id int) uintptr {
-	return uintptr(unsafe.Pointer(C.nox_xxx_modifGetDescById_413330(C.int(id))))
+	return uintptr(unsafe.Pointer(nox_xxx_modifGetDescById_413330(int32(id))))
 }
 
 func (legacyXFerHost) SetItemModifiers(obj *server.Object, attrs *[5]uint32) {
-	C.nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*C.int)(unsafe.Pointer(&attrs[0])))
+	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*C.int)(unsafe.Pointer(&attrs[0])))
 }
 
 func (legacyXFerHost) WeaponDefaultDurability(typeInd int) (uint16, bool) {
-	p := C.nox_xxx_getProjectileClassById_413250(C.int(typeInd))
+	p := nox_xxx_getProjectileClassById_413250(int32(typeInd))
 	if p == nil {
 		return 0, false
 	}
@@ -318,7 +318,7 @@ func (legacyXFerHost) WeaponDefaultDurability(typeInd int) (uint16, bool) {
 }
 
 func (legacyXFerHost) ArmorDefaultDurability(typeInd int) (uint16, bool) {
-	p := C.nox_xxx_equipClothFindDefByTT_413270(C.int(typeInd))
+	p := nox_xxx_equipClothFindDefByTT_413270(int32(typeInd))
 	if p == nil {
 		return 0, false
 	}
@@ -327,7 +327,7 @@ func (legacyXFerHost) ArmorDefaultDurability(typeInd int) (uint16, bool) {
 
 func (legacyXFerHost) CopyLightFromDrawable(obj *server.Object, dst *[140]byte) {
 	var dr *nox_drawable
-	if bool(C.nox_common_gameFlags_check_40A5C0(6291456)) {
+	if bool(nox_common_gameFlags_check_40A5C0(6291456)) {
 		for cur := sub_45A060(); cur != nil; cur = nox_drawable_next_45A070(cur) {
 			if asDrawable(cur).NetCode32 == obj.Extent {
 				dr = cur
@@ -368,11 +368,11 @@ func (legacyXFerHost) ClampLegacyLight(buf *[140]byte) {
 }
 
 func (legacyXFerHost) ObeliskOnMinimap(extent uint32) bool {
-	dr := C.nox_xxx_netSpriteByCodeStatic_45A720(C.int(extent))
+	dr := nox_xxx_netSpriteByCodeStatic_45A720(int(extent))
 	if dr == nil {
 		return false
 	}
-	for cur := C.nox_xxx_cliFirstMinimapObj_459EB0(); cur != nil; cur = (*C.nox_drawable)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_cliNextMinimapObj_459EC0(C.int(uintptr(unsafe.Pointer(cur)))))))) {
+	for cur := nox_xxx_cliFirstMinimapObj_459EB0(); cur != nil; cur = (*C.nox_drawable)(unsafe.Pointer(uintptr(uint32(nox_xxx_cliNextMinimapObj_459EC0(C.int(uintptr(unsafe.Pointer(cur)))))))) {
 		if unsafe.Pointer(cur) == unsafe.Pointer(dr) {
 			return true
 		}

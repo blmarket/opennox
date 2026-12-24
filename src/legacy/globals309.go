@@ -32,8 +32,8 @@ import (
 
 //export sub_4D6540
 func sub_4D6540(a1 C.int) C.uint {
-	v1 := C.nox_xxx_player_4E3CE0()
-	v2 := C.nox_common_playerInfoFromNum_417090(a1)
+	v1 := nox_xxx_player_4E3CE0()
+	v2 := nox_common_playerInfoFromNum_417090(int(a1))
 	if v2 == nil {
 		return 0
 	}
@@ -48,7 +48,7 @@ func sub_4D6540(a1 C.int) C.uint {
 		var v5, v11, v14 uint32
 		v12 := uint32(1)
 		v13 := float32(1.0)
-		for i := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = C.nox_xxx_getNextPlayerUnit_4DA7F0(i) {
+		for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 			v7 := (*server.PlayerUpdateData)(asObjectS(i).UpdateData).Player
 			if v3.Field4792 != 0 {
 				v8 := uint32(sub_4D66E0(C.uint(v7.Field4668), C.uint(v7.Field4672), 0, C.uint(v7.Field4688)))
@@ -82,13 +82,13 @@ func sub_4D66E0(a1, a2, a3, a4 C.uint) C.int {
 
 //export sub_4D6770
 func sub_4D6770(a1 C.int) C.int {
-	v1 := C.nox_common_playerInfoFromNum_417090(a1)
+	v1 := nox_common_playerInfoFromNum_417090(int(a1))
 	pkt, free := alloc.New(scorePacket{})
 	defer free()
 	pkt.Op, pkt.Action = 0xf0, 12
-	pkt.Field2 = uint16(C.sub_4D7300())
+	pkt.Field2 = uint16(sub_4D7300())
 	v2 := 0
-	for v3 := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); v3 != nil; v3 = C.nox_xxx_getNextPlayerUnit_4DA7F0(v3) {
+	for v3 := nox_xxx_getFirstPlayerUnit_4DA7C0(); v3 != nil; v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3) {
 		p := asObjectS(v3)
 		pl := (*server.PlayerUpdateData)(p.UpdateData).Player
 		if pl.Field4792 == 1 && v2 < len(pkt.Players) {
@@ -104,20 +104,20 @@ func sub_4D6770(a1 C.int) C.int {
 			pkt.Field4 = uint16(AsPlayerP(unsafe.Pointer(v1)).Field4688)
 		}
 	}
-	return C.nox_xxx_netSendPacket1_4E5390(a1, C.int(uintptr(unsafe.Pointer(pkt))), 90, 0, 1)
+	return nox_xxx_netSendPacket1_4E5390(a1, C.int(uintptr(unsafe.Pointer(pkt))), 90, 0, 1)
 }
 
 //export sub_4D7150
 func sub_4D7150() C.int {
 	res := C.int(C.dword_5d4594_1556144)
-	if C.dword_5d4594_1556144 != 0 && int32(C.gameFrame()) > int32(C.dword_5d4594_1556144) {
-		for i := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = C.nox_xxx_getNextPlayerUnit_4DA7F0(i) {
+	if C.dword_5d4594_1556144 != 0 && int32(gameFrame()) > int32(C.dword_5d4594_1556144) {
+		for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 			v2 := (*server.PlayerUpdateData)(asObjectS(i).UpdateData)
 			v3 := v2.Player
 			if v3.Field3680&0x11 == 0x11 && v3.Field4792 == 1 && v2.Field78 == 0 && v2.Field79 == 0 {
-				C.sub_4DF3C0((*C.nox_playerInfo)(unsafe.Pointer(v3)))
-				C.nox_xxx_playerLeaveObserver_0_4E6AA0((*C.nox_playerInfo)(unsafe.Pointer(v3)))
-				C.nox_xxx_playerCameraUnlock_4E6040(i)
+				sub_4DF3C0((*C.nox_playerInfo)(unsafe.Pointer(v3)))
+				nox_xxx_playerLeaveObserver_0_4E6AA0((*C.nox_playerInfo)(unsafe.Pointer(v3)))
+				nox_xxx_playerCameraUnlock_4E6040(i)
 			}
 		}
 		return 0
@@ -137,12 +137,12 @@ func sub_4D7480(a1p *C.nox_object_t) {
 	}
 	gate := AsObjectP(unsafe.Pointer(uintptr(v1.Field79)))
 	pos := (*C.float2)(unsafe.Pointer(&(*exitDestination)(gate.CollideData).Pos))
-	C.nox_xxx_playerLeaveObserver_0_4E6AA0((*C.nox_playerInfo)(unsafe.Pointer(v1.Player)))
-	C.nox_xxx_playerCameraUnlock_4E6040(a1p)
+	nox_xxx_playerLeaveObserver_0_4E6AA0((*C.nox_playerInfo)(unsafe.Pointer(v1.Player)))
+	nox_xxx_playerCameraUnlock_4E6040(a1p)
 	v1.Field79 = 0
-	C.nox_xxx_unitMove_4E7010(a1p, pos)
-	C.nox_xxx_aud_501960(312, a1p, 2, C.int(a1.NetCode))
-	C.nox_xxx_netSendPointFx_522FF0(C.char(int8(129-256)), pos)
+	nox_xxx_unitMove_4E7010(a1p, pos)
+	nox_xxx_aud_501960(312, a1p, 2, int32(a1.NetCode))
+	nox_xxx_netSendPointFx_522FF0(C.char(int8(129-256)), pos)
 }
 
 //export sub_4D7520
@@ -153,23 +153,23 @@ func sub_4D7520(a1 C.int) C.char {
 		*p120 = uint32(a1)
 		return C.char(v1)
 	}
-	for i := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = C.nox_xxx_getNextPlayerUnit_4DA7F0(i) {
+	for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 		if playerInGate((*server.PlayerUpdateData)(asObjectS(i).UpdateData)) {
 			sub_4D7480(i)
 		}
 	}
-	v4 := C.nox_server_getFirstObject_4DA790()
+	v4 := nox_server_getFirstObject_4DA790()
 	if v4 == nil {
 		*p120 = uint32(a1)
 		return 0
 	}
 	var ret uint8
 	for v4 != nil {
-		v5 := C.nox_server_getNextObject_4DA7A0(v4)
+		v5 := nox_server_getNextObject_4DA7A0(v4)
 		p := asObjectS(v4)
 		ret = byte(p.ObjClass)
 		if (ret&0x20) != 0 && (byte(p.ObjSubClass)&2) != 0 {
-			ret = uint8(C.nox_xxx_objectSetOff_4E7600(v4))
+			ret = uint8(nox_xxx_objectSetOff_4E7600(v4))
 		}
 		v4 = v5
 	}
@@ -179,15 +179,15 @@ func sub_4D7520(a1 C.int) C.char {
 
 //export nox_server_checkWarpGate_4D7600
 func nox_server_checkWarpGate_4D7600() {
-	exp := int(C.nox_xxx_player_4E3CE0())
+	exp := int(nox_xxx_player_4E3CE0())
 	if exp == 0 {
 		return
 	}
-	if uint32(C.gameFrame())-*memmap.PtrUint32(0x5D4594, 1556108) < 30 {
+	if uint32(gameFrame())-*memmap.PtrUint32(0x5D4594, 1556108) < 30 {
 		return
 	}
 	inGate := 0
-	for unit := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = C.nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
+	for unit := nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
 		if playerInGate((*server.PlayerUpdateData)(asObjectS(unit).UpdateData)) {
 			inGate++
 		}
@@ -195,18 +195,18 @@ func nox_server_checkWarpGate_4D7600() {
 	if exp != inGate {
 		return
 	}
-	if !bool(C.nox_server_questMaybeWarp_4E8F60()) {
+	if !bool(nox_server_questMaybeWarp_4E8F60()) {
 		sSolo, freeSolo := alloc.CString("Gauntlet.c:WarpRestrictedSolo")
 		defer freeSolo()
 		sMulti, freeMulti := alloc.CString("Gauntlet.c:WarpRestrictedMulti")
 		defer freeMulti()
-		for unit := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = C.nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
+		for unit := nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
 			if playerInGate((*server.PlayerUpdateData)(asObjectS(unit).UpdateData)) {
 				sub_4D7480(unit)
 				if exp <= 1 {
-					C.nox_xxx_netPriMsgToPlayer_4DA2C0(unit, (*C.char)(unsafe.Pointer(sSolo)), 0)
+					nox_xxx_netPriMsgToPlayer_4DA2C0(unit, (*C.char)(unsafe.Pointer(sSolo)), 0)
 				} else {
-					C.nox_xxx_netPriMsgToPlayer_4DA2C0(unit, (*C.char)(unsafe.Pointer(sMulti)), 0)
+					nox_xxx_netPriMsgToPlayer_4DA2C0(unit, (*C.char)(unsafe.Pointer(sMulti)), 0)
 				}
 			}
 		}

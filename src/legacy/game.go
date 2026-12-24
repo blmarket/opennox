@@ -78,19 +78,19 @@ var (
 
 func init() {
 	gui.RegisterState(client.StateOptions, "Options", func() bool {
-		return C.nox_game_showOptions_4AA6B0() != 0
+		return nox_game_showOptions_4AA6B0() != 0
 	})
 	gui.RegisterState(client.StateClassSelect, "ClassSelect", func() bool {
-		return C.nox_game_showSelClass_4A4840() != 0
+		return nox_game_showSelClass_4A4840() != 0
 	})
 	gui.RegisterState(client.StateColorSelect, "ColorSelect", func() bool {
-		return C.nox_game_showSelColor_4A5D00() != 0
+		return nox_game_showSelColor_4A5D00() != 0
 	})
 	gui.RegisterState(client.StateServerList, "ServerList", func() bool {
-		return C.nox_game_showGameSel_4379F0() != 0
+		return nox_game_showGameSel_4379F0() != 0
 	})
 	gui.RegisterState(client.StateXxx, "StateXxx", func() bool {
-		return C.nox_game_showGameSel_4379F0() != 0
+		return nox_game_showGameSel_4379F0() != 0
 	})
 }
 
@@ -318,7 +318,7 @@ func Nox_xxx_sMakeScorch_537AF0(pos types.Pointf, a2 int) {
 	cpos, pfree := alloc.New(types.Pointf{})
 	defer pfree()
 	*cpos = pos
-	C.nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(cpos)), C.int(a2))
+	nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(cpos)), C.int(a2))
 }
 
 func Nox_xxx_getSomeMapName_4D0CF0() string {
@@ -346,7 +346,7 @@ func Nox_xxx_mapLoadOrSaveMB_4DCC70(v int) {
 	nox_xxx_mapLoadOrSaveMB_4DCC70(C.int(v))
 }
 func Sub_44E560() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_44E560())
+	return unsafe.Pointer(sub_44E560())
 }
 func Nox_xxx_serverOptionsGetServername_40A4C0() string {
 	return GoString(nox_xxx_serverOptionsGetServername_40A4C0())
@@ -358,10 +358,10 @@ func Nox_xxx_servGetPlrLimit_409FA0() int {
 	return int(nox_xxx_servGetPlrLimit_409FA0())
 }
 func Nox_client_xxx_switchChatMap_43B510() {
-	C.nox_client_xxx_switchChatMap_43B510()
+	nox_client_xxx_switchChatMap_43B510()
 }
 func Nox_client_guiXxx_43A9D0() {
-	C.nox_client_guiXxx_43A9D0()
+	nox_client_guiXxx_43A9D0()
 }
 func Sub_43B630() {
 	sub_43B630()
@@ -382,7 +382,7 @@ func Nox_xxx_allocArrayHealthChanges_49A5F0() int {
 	return int(nox_xxx_allocArrayHealthChanges_49A5F0())
 }
 func Nox_xxx_loadGuides_427070() int {
-	return int(C.nox_xxx_loadGuides_427070())
+	return int(nox_xxx_loadGuides_427070())
 }
 func Sub_494F00() int {
 	return int(sub_494F00())
@@ -397,13 +397,13 @@ func Sub_4958F0() {
 	sub_4958F0()
 }
 func Sub_460380() {
-	C.sub_460380()
+	sub_460380()
 }
 func Nox_xxx_cliPrepareGameplay1_460E60() int {
-	return int(C.nox_xxx_cliPrepareGameplay1_460E60())
+	return int(nox_xxx_cliPrepareGameplay1_460E60())
 }
 func Nox_xxx_cliPrepareGameplay2_4721D0() {
-	C.nox_xxx_cliPrepareGameplay2_4721D0()
+	nox_xxx_cliPrepareGameplay2_4721D0()
 }
 func Sub_4951C0() {
 	sub_4951C0()
@@ -418,25 +418,25 @@ func Sub_416650() int {
 	return int(sub_416650())
 }
 func Sub_46DCC0() {
-	C.sub_46DCC0()
+	sub_46DCC0()
 }
 func Sub_409B80() string {
 	return GoString(sub_409B80())
 }
 func Sub_4EDD70() {
-	C.sub_4EDD70()
+	sub_4EDD70()
 }
 func Sub_4573B0() {
 	sub_4573B0()
 }
 func Sub_4264D0() {
-	C.sub_4264D0()
+	sub_4264D0()
 }
 func Sub_416690() {
-	C.sub_416690()
+	sub_416690()
 }
 func Sub_426060() {
-	C.sub_426060()
+	sub_426060()
 }
 func Sub_455C30() int {
 	return int(sub_455C30())
@@ -445,76 +445,76 @@ func Sub_456070() int {
 	return int(sub_456070())
 }
 func Nox_xxx_guiHealthManaInit_4714E0() int {
-	return int(C.nox_xxx_guiHealthManaInit_4714E0())
+	return int(nox_xxx_guiHealthManaInit_4714E0())
 }
 func Nox_xxx_bookInit_45B9D0() int {
-	return int(C.nox_xxx_bookInit_45B9D0())
+	return int(nox_xxx_bookInit_45B9D0())
 }
 func Sub_476E20() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_476E20())
+	return unsafe.Pointer(sub_476E20())
 }
 func Sub_4BFAD0() int {
 	return int(sub_4BFAD0())
 }
 func Nox_xxx_wndCreateInventoryMB_465E00() uint32 {
-	return uint32(C.nox_xxx_wndCreateInventoryMB_465E00())
+	return uint32(nox_xxx_wndCreateInventoryMB_465E00())
 }
 func Nox_game_initOptionsInGame_4ADAD0() int {
-	return int(C.nox_game_initOptionsInGame_4ADAD0())
+	return int(nox_game_initOptionsInGame_4ADAD0())
 }
 func Sub_48D000_initGuiKick() int {
 	return int(sub_48D000_initGuiKick())
 }
 func Sub_4C3760() int {
-	return int(C.sub_4C3760())
+	return int(sub_4C3760())
 }
 func Sub_4C09D0() int {
-	return int(C.sub_4C09D0())
+	return int(sub_4C09D0())
 }
 func Sub_478110() int {
-	return int(C.sub_478110())
+	return int(sub_478110())
 }
 func Sub_49B3E0() int {
 	return int(sub_49B3E0())
 }
 func Sub_4BFC90() int {
-	return int(C.sub_4BFC90())
+	return int(sub_4BFC90())
 }
 func Nox_gui_itemAmount_init_4BFEF0() int {
 	return int(nox_gui_itemAmount_init_4BFEF0())
 }
 func Sub_4799A0() int {
-	return int(C.sub_4799A0())
+	return int(sub_4799A0())
 }
 func Sub_46A730() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_46A730())
+	return unsafe.Pointer(sub_46A730())
 }
 func Sub_4C3500() int {
 	return int(sub_4C3500())
 }
 func Nox_xxx_guiDrawRank_46E870() uint32 {
-	return uint32(C.nox_xxx_guiDrawRank_46E870())
+	return uint32(nox_xxx_guiDrawRank_46E870())
 }
 func Nox_xxx_guiMotdLoad_4465C0() uint32 {
 	return uint32(nox_xxx_guiMotdLoad_4465C0())
 }
 func Nox_xxx_guiSummonCreatureLoad_4C1D80() int {
-	return int(C.nox_xxx_guiSummonCreatureLoad_4C1D80())
+	return int(nox_xxx_guiSummonCreatureLoad_4C1D80())
 }
 func Sub_4AB260() int {
-	return int(C.sub_4AB260())
+	return int(sub_4AB260())
 }
 func Nox_xxx_guiChatIconLoad_445650() int {
-	return int(C.nox_xxx_guiChatIconLoad_445650())
+	return int(nox_xxx_guiChatIconLoad_445650())
 }
 func Sub_4C3390() int {
-	return int(C.sub_4C3390())
+	return int(sub_4C3390())
 }
 func Sub_48C980() int {
-	return int(C.sub_48C980())
+	return int(sub_48C980())
 }
 func Sub_4D22B0() {
-	C.sub_4D22B0()
+	sub_4D22B0()
 }
 func Sub_459870() unsafe.Pointer {
 	return unsafe.Pointer(sub_459870())
@@ -526,7 +526,7 @@ func Sub_40A250() {
 	sub_40A250()
 }
 func Sub_4D2160() {
-	C.sub_4D2160()
+	sub_4D2160()
 }
 func Nox_xxx_mapLoadRequired_4DCC80() int {
 	return int(nox_xxx_mapLoadRequired_4DCC80())
@@ -550,7 +550,7 @@ func Nox_xxx_closeP2PTradeWnd_4C12A0() {
 	nox_xxx_closeP2PTradeWnd_4C12A0()
 }
 func Sub_4BFD10() {
-	C.sub_4BFD10()
+	sub_4BFD10()
 }
 func Sub_49B490() {
 	sub_49B490()
@@ -583,13 +583,13 @@ func Sub_46A860() {
 	sub_46A860()
 }
 func Sub_467980() {
-	C.sub_467980()
+	sub_467980()
 }
 func Sub_460D50() {
 	sub_460D50()
 }
 func Nox_xxx_guiServerOptionsGetGametypeName_4573C0(a1 noxflags.GameFlag) string {
-	return GoWString(C.nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short(a1)))
+	return GoWString(nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short(a1)))
 }
 func Sub_40A180(a1 noxflags.GameFlag) int {
 	return int(sub_40A180(C.short(a1)))
@@ -601,24 +601,24 @@ func Sub_41D1A0(a1 int) {
 	sub_41D1A0(C.int(a1))
 }
 func Nox_xxx_netPlayerIncomingServ_4DDF60(a1 int) {
-	C.nox_xxx_netPlayerIncomingServ_4DDF60(C.int(a1))
+	nox_xxx_netPlayerIncomingServ_4DDF60(C.int(a1))
 }
 func Nox_xxx_plrLoad_41A480(a1 string) int {
 	str := CString(a1)
 	defer StrFree(str)
-	return int(C.nox_xxx_plrLoad_41A480(str))
+	return int(nox_xxx_plrLoad_41A480(str))
 }
 func Sub_465DE0(a1 int) {
-	C.sub_465DE0(C.int(a1))
+	sub_465DE0(C.int(a1))
 }
 func Sub_4E79B0(a1 int) {
 	sub_4E79B0(C.int(a1))
 }
 func Nox_xxx_playerMakeDefItems_4EF7D0(a1 *server.Object, a2 int, a3 int) {
-	C.nox_xxx_playerMakeDefItems_4EF7D0(C.int(uintptr(a1.CObj())), C.int(a2), C.int(a3))
+	nox_xxx_playerMakeDefItems_4EF7D0(C.int(uintptr(a1.CObj())), C.int(a2), C.int(a3))
 }
 func Sub_4181F0(a1 int) {
-	C.sub_4181F0(C.int(a1))
+	sub_4181F0(C.int(a1))
 }
 func Sub_4AB4A0(a1 int) {
 	sub_4AB4A0(C.int(a1))
@@ -630,7 +630,7 @@ func Sub_4721A0(a1 int) {
 	sub_4721A0(C.int(a1))
 }
 func Sub_460EA0(a1 int) {
-	C.sub_460EA0(C.int(a1))
+	sub_460EA0(C.int(a1))
 }
 func Nox_window_set_visible_unk5(a1 int) {
 	nox_window_set_visible_unk5(C.int(a1))
@@ -647,7 +647,7 @@ func Sub_455F10(a1 int) {
 func Nox_xxx_mapFindPlayerStart_4F7AB0(a2 *server.Object) types.Pointf {
 	cp, freeCp := alloc.New(C.float2{})
 	defer freeCp()
-	C.nox_xxx_mapFindPlayerStart_4F7AB0(cp, asObjectC(a2))
+	nox_xxx_mapFindPlayerStart_4F7AB0(cp, asObjectC(a2))
 	return types.Pointf{
 		X: float32(cp.field_0),
 		Y: float32(cp.field_4),
@@ -660,16 +660,16 @@ func Nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 	nox_xxx_mapSwitchLevel_4D12E0_tileFree()
 }
 func Sub_57A1E0(a1 *server.Settings2, a2 string, a3 unsafe.Pointer, a4 int, a5 noxflags.GameFlag) {
-	C.sub_57A1E0((*C.int)(unsafe.Pointer(a1)), internCStr(a2), (*C.int)(a3), C.char(a4), C.short(a5))
+	sub_57A1E0((*C.int)(unsafe.Pointer(a1)), internCStr(a2), (*C.int)(a3), C.char(a4), C.short(a5))
 }
 func Sub_57AAA0(a1 string, a2 *server.Settings2, a3 unsafe.Pointer) {
-	C.sub_57AAA0(internCStr(a1), (*C.char)(unsafe.Pointer(a2)), (*C.int)(a3))
+	sub_57AAA0(internCStr(a1), (*C.char)(unsafe.Pointer(a2)), (*C.int)(a3))
 }
 func Sub_4EF660(a1 *server.Object) {
 	sub_4EF660(asObjectC(a1))
 }
 func Sub_4DBA30(a1 bool) {
-	C.sub_4DBA30(C.int(bool2int(a1)))
+	sub_4DBA30(C.int(bool2int(a1)))
 }
 func Nox_xxx_isUnit_4E5B50(a1 *server.Object) int {
 	return int(nox_xxx_isUnit_4E5B50(asObjectC(a1)))

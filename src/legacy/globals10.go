@@ -270,7 +270,7 @@ func nox_xxx_scriptGetJournal_5005E0(a1 *C.char) *C.char {
 	}
 	q := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
 	for ; q != nil; q = q.next {
-		if C.nox_strcmpi(&q.name[0], (*C.char)(buf)) == 0 {
+		if nox_strcmpi(&q.name[0], (*C.char)(buf)) == 0 {
 			break
 		}
 	}
@@ -306,7 +306,7 @@ func sub_4D10F0(a1 *C.char) {
 	}
 	n := int32(C.dword_5d4594_1548476)
 	v1 := int32(0)
-	for C.nox_strcmpi((*C.char)(memmap.PtrOff(0x5D4594, uintptr(1525136+32*v1))), a1) != 0 {
+	for nox_strcmpi((*C.char)(memmap.PtrOff(0x5D4594, uintptr(1525136+32*v1))), a1) != 0 {
 		v1++
 		if v1 >= n {
 			return

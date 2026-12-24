@@ -122,5 +122,5 @@ func Nox_xxx_scriptPrepareFoundUnit_511D70(a1 *server.Object) {
 	nox_xxx_scriptPrepareFoundUnit_511D70(asObjectC(a1))
 }
 func Nox_script_readWriteWww_5417C0(a1 *binfile.File, a2 *binfile.File, a3 *binfile.File) {
-	C.nox_script_readWriteWww_5417C0(NewFileHandle(a1), NewFileHandle(a2), NewFileHandle(a3))
+	nox_script_readWriteWww_5417C0(NewFileHandle(a1), NewFileHandle(a2), NewFileHandle(a3))
 }

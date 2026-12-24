@@ -353,11 +353,11 @@ func sub_4EACA0(a1, a2 C.int) {
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		if int8(byte(AsObjectP(p2).ObjClass)) >= 0 {
-			C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
+			nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 			nox_xxx_aud_501960(147, (*nox_object_t)(p2), 0, 0)
 			point := setTeleportPoint(AsObjectP(p2), int32(v3.field_0), int32(v3.field_4))
 			nox_xxx_teleportToMB_4E7190((*C.uint8_t)(p2), (*C.float)(unsafe.Pointer(point)))
-			C.nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
+			nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 			nox_xxx_aud_501960(147, (*nox_object_t)(p2), 0, 0)
 		}
 	}
@@ -374,12 +374,12 @@ func nox_xxx_collideTeleportWake_4EAE30(a1, a2 C.int) {
 			if !nox_common_gameFlags_check_40A5C0(4096) || v3 == nil || uint8(v3.ObjClass)&4 != 0 {
 				if uint32(AsObjectP(p2).ObjClass)&0x3001016 != 0 {
 					if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 0) == 0 {
-						C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
+						nox_xxx_netSendPointFx_522FF0(C.char(138-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 					}
 					nox_xxx_aud_501960(147, (*nox_object_t)(p2), 0, 0)
 					nox_xxx_teleportToMB_4E7190((*C.uint8_t)(p2), v2)
 					if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 0) == 0 {
-						C.nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
+						nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)))
 					}
 					nox_xxx_aud_501960(147, (*nox_object_t)(p2), 0, 0)
 				}

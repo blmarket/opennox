@@ -49,7 +49,7 @@ func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *C.float) {
 			*memmap.PtrUint32(0x5D4594, 2488688) = uint32(s.Types.IndByID("MediumFlame"))
 		}
 		nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)), 100.0, 30.0, 30, 7, (*nox_object_t)(p1), nil)
-		C.nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(p1).PosVec), 100.0, 30.0, 60.0, (*C.nox_object_t)(p1), 0, 0)
+		nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(p1).PosVec), 100.0, 30.0, 60.0, (*C.nox_object_t)(p1), 0, 0)
 		v12, freeV12 := alloc.New(C.float4{})
 		defer freeV12()
 		v12.field_0 = C.float(AsObjectP(p1).PosVec.X)
@@ -61,7 +61,7 @@ func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *C.float) {
 			off := uintptr(194136 + 8*v8)
 			v12.field_8 = C.float(v13*memmap.Float32(0x587000, off) + AsObjectP(p1).PosVec.X)
 			v12.field_C = C.float(v13*memmap.Float32(0x587000, off+4) + AsObjectP(p1).PosVec.Y)
-			if C.nox_xxx_mapTraceRay_535250(v12, nil, nil, 1) != 0 {
+			if nox_xxx_mapTraceRay_535250(v12, nil, nil, 1) != 0 {
 				v10 := nox_xxx_newObjectWithTypeInd_4E3450(int(memmap.Uint32(0x5D4594, uintptr(2488684+4*v7))))
 				if v10 != nil {
 					nox_xxx_createAt_4DAA50(v10, nil, v12.field_8, v12.field_C)
@@ -253,7 +253,7 @@ func nox_xxx_updateGameBall_53DF40(a3 C.int) {
 				v11.field_4 = C.float(AsObjectP(v5).PosVec.Y)
 				v11.field_8 = C.float(v7*float64(memmap.Float32(0x587000, off)) + float64(AsObjectP(v5).PosVec.X))
 				v11.field_C = C.float(v7*float64(memmap.Float32(0x587000, off+4)) + float64(AsObjectP(v5).PosVec.Y))
-				if C.nox_xxx_mapTraceRay_535250(v11, nil, nil, 5) != 0 {
+				if nox_xxx_mapTraceRay_535250(v11, nil, nil, 5) != 0 {
 					nox_xxx_unitMove_4E7010((*nox_object_t)(p3), (*C.float2)(unsafe.Pointer(&v11.field_8)))
 				}
 			}

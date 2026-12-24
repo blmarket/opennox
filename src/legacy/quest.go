@@ -43,10 +43,10 @@ func Sub_4E3D50() {
 	sub_4E3D50()
 }
 func Sub_4E3DD0() {
-	C.sub_4E3DD0()
+	sub_4E3DD0()
 }
 func Sub_4F1F20() {
-	C.sub_4F1F20()
+	sub_4F1F20()
 }
 func Nox_xxx_getQuestMapFile_4D0F60() string {
 	return GoString(nox_xxx_getQuestMapFile_4D0F60())
@@ -61,13 +61,13 @@ func Sub_51A920(a1 int) {
 	sub_51A920(C.int(a1))
 }
 func Sub_51A1F0(a1 int) {
-	C.sub_51A1F0(C.int(a1))
+	sub_51A1F0(C.int(a1))
 }
 func Sub_4D10F0(a1 string) {
 	sub_4D10F0(internCStr(a1))
 }
 func Sub_4D7520(a1 int) {
-	C.sub_4D7520(C.int(a1))
+	sub_4D7520(C.int(a1))
 }
 func Sub_4D9CF0(a1 int) {
 	sub_4D9CF0(C.int(a1))
@@ -79,7 +79,7 @@ func Sub_4D9D20(a1 int, a2 *server.Object) {
 	sub_4D9D20(C.int(a1), asObjectC(a2))
 }
 func Nox_xxx_unitInitPlayer_4EFE80(a1 *server.Object) {
-	C.nox_xxx_unitInitPlayer_4EFE80(asObjectC(a1))
+	nox_xxx_unitInitPlayer_4EFE80(asObjectC(a1))
 }
 func Nox_xxx_playerRespawnItem_4EF750(a1 *server.Object, a2 string, a3 unsafe.Pointer, a4 int, a5 int) *server.Object {
 	return asObjectS(nox_xxx_playerRespawnItem_4EF750(asObjectC(a1), internCStr(a2), (*C.int)(a3), C.int(a4), C.int(a5)))
@@ -88,11 +88,11 @@ func Nox_xxx_modifSetItemAttrs_4E4990(a1 *server.Object, a2 unsafe.Pointer) {
 	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(a1), (*C.int)(a2))
 }
 func Sub_4184D0(a1 unsafe.Pointer) {
-	C.sub_4184D0((*nox_team_t)(a1))
+	sub_4184D0((*nox_team_t)(a1))
 }
 func Nox_xxx_createAtImpl_4191D0(a1 server.TeamID, a2 *server.ObjectTeam, a3 int, a4 int, a5 int) {
-	C.nox_xxx_createAtImpl_4191D0(C.uchar(a1), a2.C(), C.int(a3), C.int(a4), C.int(a5))
+	nox_xxx_createAtImpl_4191D0(C.uchar(a1), a2.C(), C.int(a3), C.int(a4), C.int(a5))
 }
 func Nox_xxx_cliPlrInfoLoadFromFile_41A2E0(a1 string, a2 ntype.PlayerInd) int {
-	return int(C.nox_xxx_cliPlrInfoLoadFromFile_41A2E0(internCStr(a1), C.int(a2)))
+	return int(nox_xxx_cliPlrInfoLoadFromFile_41A2E0(internCStr(a1), C.int(a2)))
 }

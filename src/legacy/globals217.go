@@ -64,7 +64,7 @@ func sub_4F2B60(a1 C.int) C.int {
 		v5 := (*server.ModifierInitData)(AsObjectP(p).InitData)
 		if v4&0x405 != 0 {
 			for _, m := range v5.Modifiers {
-				if m != nil && C.nox_strnicmp((*C.char)(unsafe.Pointer(m.NamePtr())), internCStr("UserColo"), 8) != 0 {
+				if m != nil && nox_strnicmp((*C.char)(unsafe.Pointer(m.NamePtr())), internCStr("UserColo"), 8) != 0 {
 					return 0
 				}
 			}

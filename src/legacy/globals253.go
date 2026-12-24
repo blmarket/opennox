@@ -96,7 +96,7 @@ func nox_xxx_draw_499E70(a1, a2, a3, a4, a5, a6, a7 C.int) C.int {
 		} else {
 			v11 = C.int(nox_common_randomIntMinMax_415FF0(0, 20, internCStr(file), 575))
 		}
-		C.nox_client_newScreenParticle_431540(a1, v8, v7, v11, v10, 1, v9, 0, 0, 1)
+		nox_client_newScreenParticle_431540(a1, v8, v7, v11, v10, 1, v9, 0, 0, 1)
 	}
 	return 0
 }

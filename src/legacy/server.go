@@ -162,19 +162,19 @@ func Nox_xxx_netInformTextMsg2_4DA180(a1 int, a2 unsafe.Pointer) {
 	nox_xxx_netInformTextMsg2_4DA180(C.int(a1), (*C.uchar)(a2))
 }
 func Nox_xxx_netReportUnitHeight_4D9020(a1 ntype.PlayerInd, a2 *server.Object) {
-	C.nox_xxx_netReportUnitHeight_4D9020(C.int(a1), asObjectC(a2))
+	nox_xxx_netReportUnitHeight_4D9020(C.int(a1), asObjectC(a2))
 }
 func Sub_511100(a1 int) {
-	C.sub_511100(C.int(a1))
+	sub_511100(C.int(a1))
 }
 func Nox_xxx_netUpdateRemotePlr_501CA0(a1 *server.Object) {
-	C.nox_xxx_netUpdateRemotePlr_501CA0(asObjectC(a1))
+	nox_xxx_netUpdateRemotePlr_501CA0(asObjectC(a1))
 }
 func Nox_xxx_netSendObjects2Plr_519410(a1 *server.Object, a2 *server.Object) {
-	C.nox_xxx_netSendObjects2Plr_519410(asObjectC(a1), asObjectC(a2))
+	nox_xxx_netSendObjects2Plr_519410(asObjectC(a1), asObjectC(a2))
 }
 func Sub_4D6770(a1 ntype.PlayerInd) {
-	C.sub_4D6770(C.int(a1))
+	sub_4D6770(C.int(a1))
 }
 func Sub_4D6880(a1 int, a2 int) {
 	sub_4D6880(C.int(a1), C.int(a2))
@@ -192,7 +192,7 @@ func Sub_519710(a1 unsafe.Pointer) int {
 	return int(sub_519710(a1))
 }
 func Nox_xxx_updateUnits_51B100_D() {
-	C.nox_xxx_updateUnits_51B100_D()
+	nox_xxx_updateUnits_51B100_D()
 }
 func Nox_xxx_decay_511750() {
 	nox_xxx_decay_511750()
@@ -204,7 +204,7 @@ func Nox_xxx_allocHitArray_5486D0() {
 	nox_xxx_allocHitArray_5486D0()
 }
 func Nox_xxx_updateObjectsVelocity_5118A0(a1 float32) {
-	C.nox_xxx_updateObjectsVelocity_5118A0(C.float(a1))
+	nox_xxx_updateObjectsVelocity_5118A0(C.float(a1))
 }
 func Sub_548B60() {
 	sub_548B60()
@@ -222,10 +222,10 @@ func Nox_xxx_updateUnitBuffs_4FF620(a1 *server.Object) {
 	nox_xxx_updateUnitBuffs_4FF620(asObjectC(a1))
 }
 func Nox_xxx_reconAttempt_41E390() {
-	C.nox_xxx_reconAttempt_41E390()
+	nox_xxx_reconAttempt_41E390()
 }
 func Sub_5096F0() {
-	C.sub_5096F0()
+	sub_5096F0()
 }
 func Sub_416720() {
 	sub_416720()
@@ -252,46 +252,46 @@ func Nox_xxx_netReportAllLatency_4D3050() {
 	nox_xxx_netReportAllLatency_4D3050()
 }
 func Sub_4183C0() {
-	C.sub_4183C0()
+	sub_4183C0()
 }
 func Sub_4D7150() {
-	C.sub_4D7150()
+	sub_4D7150()
 }
 func Sub_4D71F0() {
 	sub_4D71F0()
 }
 func Nox_server_checkWarpGate_4D7600() {
-	C.nox_server_checkWarpGate_4D7600()
+	nox_server_checkWarpGate_4D7600()
 }
 func Sub_4D7A80() {
 	sub_4D7A80()
 }
 func Sub_4EC720() {
-	C.sub_4EC720()
+	sub_4EC720()
 }
 func Sub_50D890() {
-	C.sub_50D890()
+	sub_50D890()
 }
 func Sub_4E4170() {
-	C.sub_4E4170()
+	sub_4E4170()
 }
 func Nox_xxx_voteUptate_506F30() {
-	C.nox_xxx_voteUptate_506F30()
+	nox_xxx_voteUptate_506F30()
 }
 func Nox_xxx_net_4263C0() {
-	C.nox_xxx_net_4263C0()
+	nox_xxx_net_4263C0()
 }
 func Sub_4E76C0() {
 	sub_4E76C0()
 }
 func Nox_xxx_protectData_56F5C0() {
-	C.nox_xxx_protectData_56F5C0()
+	nox_xxx_protectData_56F5C0()
 }
 func Sub_57B140() bool {
 	return bool(sub_57B140())
 }
 func Sub_57B0A0() {
-	C.sub_57B0A0()
+	sub_57B0A0()
 }
 func Sub_4DF120(a1 unsafe.Pointer) {
 	sub_4DF120(a1)
@@ -300,7 +300,7 @@ func Sub_4DF180(a1 unsafe.Pointer) {
 	sub_4DF180(a1)
 }
 func Nox_xxx_netUpdateObjectSpecial_527E50(a1 *server.Object, a2 *server.Object) {
-	C.nox_xxx_netUpdateObjectSpecial_527E50(asObjectC(a1), asObjectC(a2))
+	nox_xxx_netUpdateObjectSpecial_527E50(asObjectC(a1), asObjectC(a2))
 }
 func Sub_4D15C0() {
 	sub_4D15C0()
@@ -312,7 +312,7 @@ func Sub_41E4B0(a1 int) {
 	sub_41E4B0(C.int(a1))
 }
 func Sub_56F1C0() {
-	C.sub_56F1C0()
+	sub_56F1C0()
 }
 func Sub_4E4ED0() {
 	sub_4E4ED0()
@@ -342,7 +342,7 @@ func Nox_xxx_monsterList_517520() int {
 	return int(nox_xxx_monsterList_517520())
 }
 func Sub_416920() {
-	C.sub_416920()
+	sub_416920()
 }
 func Nox_xxx_allocPendingOwnsArray_516EE0() int {
 	return int(nox_xxx_allocPendingOwnsArray_516EE0())
@@ -369,7 +369,7 @@ func Nox_xxx_deleteShopInventories_50E300() {
 	nox_xxx_deleteShopInventories_50E300()
 }
 func Sub_416950() {
-	C.sub_416950()
+	sub_416950()
 }
 func Sub_56F3B0() {
 	sub_56F3B0()
@@ -384,7 +384,7 @@ func Sub_481410() {
 	sub_481410()
 }
 func Sub_4D0550(a1 string) {
-	C.sub_4D0550(internCStr(a1))
+	sub_4D0550(internCStr(a1))
 }
 func Sub_4165F0(a1 int, a2 int) {
 	sub_4165F0(C.int(a1), C.int(a2))
@@ -411,10 +411,10 @@ func Nox_xxx_mapFindCrown_4CFC30() {
 	nox_xxx_mapFindCrown_4CFC30()
 }
 func Nox_xxx_mapInfoSetCapflag_417EA0() int {
-	return int(C.nox_xxx_mapInfoSetCapflag_417EA0())
+	return int(nox_xxx_mapInfoSetCapflag_417EA0())
 }
 func Nox_xxx_mapInfoSetFlagball_417F30() int {
-	return int(C.nox_xxx_mapInfoSetFlagball_417F30())
+	return int(nox_xxx_mapInfoSetFlagball_417F30())
 }
 func Nox_xxx_mapInfoSetKotr_4180D0() int {
 	return int(nox_xxx_mapInfoSetKotr_4180D0())
@@ -462,7 +462,7 @@ func Sub_516F30() {
 	sub_516F30()
 }
 func Nox_xxx_playerBotCreate_4FA700(u *server.Object) {
-	C.nox_xxx_playerBotCreate_4FA700(asObjectC(u))
+	nox_xxx_playerBotCreate_4FA700(asObjectC(u))
 }
 func Sub_4F7950(u *server.Object) {
 	sub_4F7950(asObjectC(u))
@@ -474,7 +474,7 @@ func Nox_xxx_Fn_4FCAC0(a1 bool, a2 int) {
 	nox_xxx_Fn_4FCAC0(C.int(bool2int(a1)), C.int(a2))
 }
 func Nox_xxx_shopCancelSession_510DC0(a1 *server.TradeSession) {
-	C.nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(a1))
+	nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(a1))
 }
 func Sub_4FCEB0(a1 bool) {
 	sub_4FCEB0(C.int(bool2int(a1)))

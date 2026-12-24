@@ -45,7 +45,7 @@ func sub_42BFE0() { Sub_42BFE0() }
 //export sub_4E3AD0
 func sub_4E3AD0(ind int) int { return Sub_4E3AD0(ind) }
 func Sub_4F0640() {
-	C.sub_4F0640()
+	sub_4F0640()
 }
 func Sub_485CF0() {
 	nox_free_tile_defs()
@@ -110,14 +110,14 @@ func Nox_thing_read_audio_415660(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(C.nox_thing_read_audio_415660((*nox_memfile)(f.C()), (*C.char)(unsafe.Pointer(&buf[0]))))
+	return int(nox_thing_read_audio_415660((*nox_memfile)(f.C()), (*C.char)(unsafe.Pointer(&buf[0]))))
 }
 
 func Nox_thing_read_AVNT_452890(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(C.nox_thing_read_AVNT_452890((*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])))
+	return int(nox_thing_read_AVNT_452890((*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])))
 }
 
 func Nox_thing_read_FLOR_411540(f *binfile.MemFile, buf []byte) int {

@@ -87,14 +87,14 @@ func sub_418F20(t *nox_team_t, a2 int) {
 	GetServer().TeamRemove(asTeam(t), a2 != 0)
 }
 func Sub_459CD0() {
-	C.sub_459CD0()
+	sub_459CD0()
 }
 func Sub_456FA0() {
-	C.sub_456FA0()
+	sub_456FA0()
 }
 func Sub_418E40(t *server.Team, p *server.ObjectTeam) {
 	sub_418E40(t.C(), unsafe.Pointer(p))
 }
 func Sub_456EA0(name string) {
-	C.sub_456EA0(internWStr(name))
+	sub_456EA0(internWStr(name))
 }

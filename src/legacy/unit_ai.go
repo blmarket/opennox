@@ -196,7 +196,7 @@ func Nox_xxx_checkIsKillable_528190(a1 *server.Object) int {
 	return int(nox_xxx_checkIsKillable_528190(asObjectC(a1)))
 }
 func Nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 unsafe.Pointer, a2 int) *Nox_player_polygon_check_data {
-	return (*Nox_player_polygon_check_data)(unsafe.Pointer(C.nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(a1), C.int(a2))))
+	return (*Nox_player_polygon_check_data)(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(a1), C.int(a2))))
 }
 func Nox_xxx_mobAction_50A910(a1 *server.Object) {
 	nox_xxx_mobAction_50A910(asObjectC(a1))
@@ -211,16 +211,16 @@ func Nox_xxx_mobAction_5469B0(a1 *server.Object) {
 	nox_xxx_mobAction_5469B0(asObjectC(a1))
 }
 func Nox_xxx_unitUpdateSightMB_5281F0(a1 *server.Object) {
-	C.nox_xxx_unitUpdateSightMB_5281F0(asObjectC(a1))
+	nox_xxx_unitUpdateSightMB_5281F0(asObjectC(a1))
 }
 func Nox_xxx_monsterMainAIFn_547210(a1 *server.Object) {
-	C.nox_xxx_monsterMainAIFn_547210(asObjectC(a1))
+	nox_xxx_monsterMainAIFn_547210(asObjectC(a1))
 }
 func Nox_xxx_updateNPCAnimData_50A850(a1 *server.Object) {
 	nox_xxx_updateNPCAnimData_50A850(asObjectC(a1))
 }
 func Nox_xxx_monsterPolygonEnter_421FF0(a1 *server.Object) {
-	C.nox_xxx_monsterPolygonEnter_421FF0(asObjectC(a1))
+	nox_xxx_monsterPolygonEnter_421FF0(asObjectC(a1))
 }
 func Nox_xxx_monsterMimicCheckMorph_534950(a1 *server.Object) {
 	nox_xxx_monsterMimicCheckMorph_534950(asObjectC(a1))
@@ -232,5 +232,5 @@ func Nox_xxx_mobHealSomeone_5411A0(a1 *server.Object) {
 	nox_xxx_mobHealSomeone_5411A0(asObjectC(a1))
 }
 func Nox_xxx_mobActionCast_5413B0(a1 *server.Object, a2 int) {
-	C.nox_xxx_mobActionCast_5413B0(asObjectC(a1), C.int(a2))
+	nox_xxx_mobActionCast_5413B0(asObjectC(a1), C.int(a2))
 }

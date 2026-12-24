@@ -121,21 +121,21 @@ func nox_xxx_updateFist_53D400(a1 C.int) {
 	obj1 := AsObjectP(p1)
 	if obj1.ZVal <= 0.0 && int32(AsObjectP(p1).ObjFlags) >= 0 {
 		nox_xxx_aud_501960(48, (*nox_object_t)(p1), 0, 0)
-		C.nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 2)
+		nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 2)
 		v1 := float64(obj1.Shape.Circle.R + obj1.PosVec.X)
 		AsObjectP(p1).ObjFlags = object.Flags(uint32(obj1.ObjFlags) | 0x80000000)
 		var a2 C.float2
 		a2.field_4 = C.float(obj1.PosVec.Y)
 		a2.field_0 = C.float(v1)
-		C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), &a2)
+		nox_xxx_netSendPointFx_522FF0(C.char(138-256), &a2)
 		v2 := float64(obj1.PosVec.X - obj1.Shape.Circle.R)
 		a2.field_4 = C.float(obj1.PosVec.Y)
 		a2.field_0 = C.float(v2)
-		C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), &a2)
+		nox_xxx_netSendPointFx_522FF0(C.char(138-256), &a2)
 		v3 := float64(obj1.Shape.Circle.R + obj1.PosVec.Y)
 		a2.field_0 = C.float(obj1.PosVec.X)
 		a2.field_4 = C.float(v3)
-		C.nox_xxx_netSendPointFx_522FF0(C.char(138-256), &a2)
+		nox_xxx_netSendPointFx_522FF0(C.char(138-256), &a2)
 		nox_xxx_earthquakeSend_4D9110((*C.float)(unsafe.Pointer(&obj1.PosVec)), 30)
 	}
 	if obj1.ZVal >= 200.0 && int32(AsObjectP(p1).ObjFlags) < 0 {
@@ -197,7 +197,7 @@ func sub_53D8C0(a1, a2 C.int) {
 			ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(p1), uintptr(unsafe.Pointer(v5)), uintptr(p2), uintptr(v7), 5)
 			v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p2))
 			if nox_xxx_unitIsEnemyTo_5330C0(v6, (*nox_object_t)(p1)) != 0 {
-				C.nox_xxx_activatePoison_4EE7E0(a1, 1, 1)
+				nox_xxx_activatePoison_4EE7E0(a1, 1, 1)
 			}
 		}
 	}
@@ -237,7 +237,7 @@ func nox_xxx_toxicCloudPoison_53D9D0(a1, a2 C.int) {
 			ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(p1), uintptr(unsafe.Pointer(v5)), uintptr(p2), 0, 5)
 			v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p2))
 			if nox_xxx_unitIsEnemyTo_5330C0(v6, (*nox_object_t)(p1)) != 0 {
-				C.nox_xxx_activatePoison_4EE7E0(a1, 1, 1)
+				nox_xxx_activatePoison_4EE7E0(a1, 1, 1)
 			}
 		}
 	}
@@ -301,7 +301,7 @@ func nox_xxx_updateCrown_53E1D0(a1 C.int) {
 			}
 		}
 	} else {
-		C.sub_4F3400(C.int(uintptr(unsafe.Pointer(v2))), a1, 1)
+		sub_4F3400(C.int(uintptr(unsafe.Pointer(v2))), a1, 1)
 	}
 }
 
@@ -348,7 +348,7 @@ func sub_53F930(a1, a2 C.int) C.int {
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), internCStr("objcoll.c:AlreadyHaveGuide"), 0)
 		return 0
 	}
-	C.nox_xxx_awardBeastGuide_4FAE80_magic_plyrgide(a1, C.int(v3), 1)
+	nox_xxx_awardBeastGuide_4FAE80_magic_plyrgide(a1, C.int(v3), 1)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p2))
 	return 1
 }
@@ -380,7 +380,7 @@ func nox_xxx_useSpellReward_53F9E0(a1, a2 C.int) C.int {
 	if nox_common_gameFlags_check_40A5C0(6144) && AsPlayerP(v5).SpellLvl[sp] == 0 {
 		v3 = 1
 	}
-	if C.nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(p1), C.int(sp), 1, C.int(v3), 0) != 0 {
+	if nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(p1), C.int(sp), 1, C.int(v3), 0) != 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p2))
 	} else {
 		nox_xxx_aud_501960(925, (*nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
@@ -409,7 +409,7 @@ func nox_xxx_useAbilityReward_53FAE0(a1, a2 C.int) C.int {
 	if nox_common_gameFlags_check_40A5C0(6144) && AsPlayerP(pi).SpellLvl[ab] == 0 {
 		v3 = 1
 	}
-	if C.nox_xxx_abilityRewardServ_4FB9C0_ability(a1, C.int(ab), C.int(v3)) != 0 {
+	if nox_xxx_abilityRewardServ_4FB9C0_ability(a1, C.int(ab), C.int(v3)) != 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p2))
 	} else {
 		nox_xxx_aud_501960(925, (*nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
@@ -574,14 +574,14 @@ func nox_xxx_mobActionMoveTo_5443F0(a1 C.int) C.char {
 			sub_534780(a1)
 		}
 	}
-	if C.nox_xxx_creatureSetMovePath_50D5A0(a1) == 1 {
+	if nox_xxx_creatureSetMovePath_50D5A0(a1) == 1 {
 		v10 := uint8(asMonsterUpdate(v2).Field71)
 		v11 := v10 == 2 || v10 == 1 && gameFrame()-asMonsterUpdate(v2).Field135 < 5*gameFPS()
 		if v10 == 1 {
 			asMonsterUpdate(v2).Field135 = gameFrame()
 		}
 		if v10 == 0 && sub_547F10() == 0 && act4.Args[2] == 0 {
-			C.nox_xxx_mobCalcDir_533CC0(a1, (*C.float)(unsafe.Pointer(&act4.Args[0])))
+			nox_xxx_mobCalcDir_533CC0(a1, (*C.float)(unsafe.Pointer(&act4.Args[0])))
 			nox_xxx_monsterPopAction_50A160((*nox_object_t)(v1))
 		}
 		if v11 {
@@ -740,8 +740,8 @@ func nox_xxx_zombieBurnDelete_544CE0(a1 *C.uint32_t) {
 		nox_xxx_netFxShield_0_4D9200(C.int(AsPlayerP(pi).PlayerInd), C.int(uintptr(p1)))
 		nox_xxx_netUnmarkMinimapObj_417300(int(AsPlayerP(pi).PlayerInd), (*nox_object_t)(p1), 1)
 	}
-	C.nox_xxx_soloMonsterKillReward_4EE500_obj_health(C.int(uintptr(p1)))
-	C.nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 1)
+	nox_xxx_soloMonsterKillReward_4EE500_obj_health(C.int(uintptr(p1)))
+	nox_xxx_sMakeScorch_537AF0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 1)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 }
 
@@ -753,7 +753,7 @@ func nox_xxx_mobActionDead2_544EC0(a1 C.int) {
 	if nox_xxx_unitIsZombie_534A40(a1) != 0 {
 		v2 := uint32(asMonsterUpdate(v1).StatusFlags)
 		if v2&0x80000 != 0 {
-			C.nox_xxx_netSparkExplosionFx_5231B0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 100)
+			nox_xxx_netSparkExplosionFx_5231B0((*C.float)(unsafe.Pointer(&obj1.PosVec)), 100)
 			nox_xxx_zombieBurnDelete_544CE0((*C.uint32_t)(p1))
 		} else if gameFrame()-asMonsterUpdate(v1).Field137 > asMonsterUpdate(v1).Field123 && v2&0x100000 == 0 {
 			if asMonsterUpdate(v1).CurrentEnemy != nil {

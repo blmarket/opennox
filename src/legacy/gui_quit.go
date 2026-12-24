@@ -54,7 +54,7 @@ func Nox_xxx_guiServerOptionsHide_4597E0(v int) {
 }
 
 func Sub_445C40() {
-	C.sub_445C40()
+	sub_445C40()
 }
 
 func Set_nox_wnd_quitMenu_825760(win *gui.Window) {

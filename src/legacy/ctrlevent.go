@@ -73,7 +73,7 @@ func Nox_xxx_packetGetMarshall_476F40() uint32 {
 }
 
 func Nox_xxx_clientUpdateButtonRow_45E110(ind int) {
-	C.nox_xxx_clientUpdateButtonRow_45E110(C.int(ind))
+	nox_xxx_clientUpdateButtonRow_45E110(C.int(ind))
 }
 
 func Nox_client_trapSetSelect_4604B0(ind int) {
@@ -81,7 +81,7 @@ func Nox_client_trapSetSelect_4604B0(ind int) {
 }
 
 func Nox_client_orderCreature(a1, a2 int) {
-	C.nox_client_orderCreature(C.int(a1), C.int(a2))
+	nox_client_orderCreature(C.int(a1), C.int(a2))
 }
 
 func Get_nox_gui_itemAmount_dialog_1319228() *gui.Window {
@@ -89,7 +89,7 @@ func Get_nox_gui_itemAmount_dialog_1319228() *gui.Window {
 }
 
 func Sub_4C01C0(a1, a2 int, a3 unsafe.Pointer, a4 int) {
-	C.sub_4C01C0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4))
+	sub_4C01C0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4))
 }
 
 func Nox_client_chatStart_46A430(v int) {
@@ -97,11 +97,11 @@ func Nox_client_chatStart_46A430(v int) {
 }
 
 func Nox_client_toggleSpellbook_45AC70() {
-	C.nox_client_toggleSpellbook_45AC70()
+	nox_client_toggleSpellbook_45AC70()
 }
 
 func Nox_client_toggleInventory_467C60() {
-	C.nox_client_toggleInventory_467C60()
+	nox_client_toggleInventory_467C60()
 }
 
 func Nox_client_mapZoomIn_4724E0() {
@@ -113,7 +113,7 @@ func Nox_client_mapZoomOut_472500() {
 }
 
 func Nox_client_invAlterWeapon_4672C0() {
-	C.nox_client_invAlterWeapon_4672C0()
+	nox_client_invAlterWeapon_4672C0()
 }
 
 func Nox_client_quickHealthPotion_472220() {
@@ -129,23 +129,23 @@ func Nox_client_quickCurePoisonPotion_472260() {
 }
 
 func Nox_client_spellSetNext_4604F0() {
-	C.nox_client_spellSetNext_4604F0()
+	nox_client_spellSetNext_4604F0()
 }
 
 func Nox_client_spellSetPrev_460540() {
-	C.nox_client_spellSetPrev_460540()
+	nox_client_spellSetPrev_460540()
 }
 
 func Nox_client_spellSetSelect_460590() {
-	C.nox_client_spellSetSelect_460590()
+	nox_client_spellSetSelect_460590()
 }
 
 func Nox_client_buildTrap_45E040() {
-	C.nox_client_buildTrap_45E040()
+	nox_client_buildTrap_45E040()
 }
 
 func Nox_xxx_guiServerOptsLoad_457500() {
-	C.nox_xxx_guiServerOptsLoad_457500()
+	nox_xxx_guiServerOptsLoad_457500()
 }
 
 func Sub_460630() {

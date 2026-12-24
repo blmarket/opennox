@@ -164,7 +164,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 	case star == &bufS[int(v3)-2]:
 		for q := head(); q != nil; {
 			next := q.next
-			r := C.nox_strnicmp(&q.name[0], buf, C.int(v3-2))
+			r := nox_strnicmp(&q.name[0], buf, C.int(v3-2))
 			res = intPtr(r)
 			if r == 0 {
 				sub_500790(unsafe.Pointer(q))
@@ -189,7 +189,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 		v14 := int(uintptr(unsafe.Pointer(colon)) - uintptr(unsafe.Pointer(buf)))
 		for q := head(); q != nil; {
 			next := q.next
-			r := C.nox_strnicmp(&q.name[0], buf, C.int(v14+1))
+			r := nox_strnicmp(&q.name[0], buf, C.int(v14+1))
 			res = intPtr(r)
 			if r == 0 {
 				s := C.strstr(&q.name[v14+2], rest)

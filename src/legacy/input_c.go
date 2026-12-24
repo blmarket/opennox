@@ -161,7 +161,7 @@ func nox_input_scanCodeToAlpha_47F950(r C.ushort) C.ushort {
 }
 
 func NoxInputOnChar(c uint16) {
-	C.nox_xxx_onChar_488BD0(C.wchar2_t(c))
+	nox_xxx_onChar_488BD0(C.wchar2_t(c))
 }
 func Nox_xxx_clientIsObserver_4372E0() int {
 	return int(nox_xxx_clientIsObserver_4372E0())
@@ -185,7 +185,7 @@ func Sub_45D9B0() int {
 	return int(sub_45D9B0())
 }
 func Sub_45D870() {
-	C.sub_45D870()
+	sub_45D870()
 }
 func Nox_xxx_sprite_4C3220(a1 *client.Drawable) int {
 	return int(nox_xxx_sprite_4C3220((*nox_drawable)(a1.C())))
@@ -194,22 +194,22 @@ func Nox_xxx_wnd_46C2A0(a1 *gui.Window) int {
 	return int(nox_xxx_wnd_46C2A0((*nox_window)(a1.C())))
 }
 func Nox_xxx_clientAskInfoMb_4BF050(a1 *client.Drawable) string {
-	return GoWString(C.nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(a1.C())))
+	return GoWString(nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(a1.C())))
 }
 func Nox_xxx_cursorSetTooltip_4776B0(a1 string) {
 	if a1 == "" {
-		C.nox_xxx_cursorSetTooltip_4776B0(nil)
+		nox_xxx_cursorSetTooltip_4776B0(nil)
 		return
 	}
 	wstr, free := CWString(a1)
 	defer free()
-	C.nox_xxx_cursorSetTooltip_4776B0(wstr)
+	nox_xxx_cursorSetTooltip_4776B0(wstr)
 }
 func Sub_57B450(a1 *client.Drawable) int {
 	return int(sub_57B450((*nox_drawable)(a1.C())))
 }
 func Nox_xxx_clientPickup_46C140(a1 *client.Drawable) {
-	C.nox_xxx_clientPickup_46C140((*nox_drawable)(a1.C()))
+	nox_xxx_clientPickup_46C140((*nox_drawable)(a1.C()))
 }
 func Sub_46B630(a1 *gui.Window, a2 int, a3 int) *gui.Window {
 	return asWindow(sub_46B630((*nox_window)(a1.C()), C.int(a2), C.int(a3)))

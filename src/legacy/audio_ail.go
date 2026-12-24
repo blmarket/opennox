@@ -240,11 +240,11 @@ func Sub_43F0E0(v unsafe.Pointer) int {
 }
 
 func Sub_43EE00(v *AudioSample) {
-	C.sub_43EE00(unsafe.Pointer(v))
+	sub_43EE00(unsafe.Pointer(v))
 }
 
 func Sub_43EDB0(v ail.Sample) {
-	C.sub_43EDB0((C.HSAMPLE)(unsafe.Pointer(v)))
+	sub_43EDB0((C.HSAMPLE)(unsafe.Pointer(v)))
 }
 
 func Sub_413890() string {
@@ -326,11 +326,11 @@ func sub_4862E0(a1 unsafe.Pointer, a2 int32) int {
 }
 
 func Sub_451850(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	C.sub_451850(C.int(uintptr(a1)), a2)
+	sub_451850(C.int(uintptr(a1)), a2)
 }
 
 func Sub_486FA0(a1 int) {
-	C.sub_486FA0(C.int(a1))
+	sub_486FA0(C.int(a1))
 }
 
 type AudioFormat struct {
@@ -342,11 +342,11 @@ func Sub_487D00(a1 *AudioFormat) {
 }
 
 func Sub_487150(a1 int, a2 *AudioFormat) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_487150(C.int(a1), unsafe.Pointer(a2)))
+	return unsafe.Pointer(sub_487150(C.int(a1), unsafe.Pointer(a2)))
 }
 
 func Sub_487790(a1 unsafe.Pointer, a2 int) int {
-	return int(C.sub_487790(C.int(uintptr(a1)), C.int(a2)))
+	return int(sub_487790(C.int(uintptr(a1)), C.int(a2)))
 }
 
 //export sub_44D8F0

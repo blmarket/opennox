@@ -56,7 +56,7 @@ func nox_xxx_actionByName_534670(a1 *C.char) C.int {
 func sub_4D0C80(a1 *C.char) C.int {
 	// The index of the kind of map a1 (of the table of 6, of 8 bytes, at 191832), of any case, or
 	// -1.
-	return C.int(nameIndex(191832, 6, 8, a1, func(a, b *C.char) C.int { return C.nox_strcmpi(a, b) }))
+	return C.int(nameIndex(191832, 6, 8, a1, func(a, b *C.char) C.int { return nox_strcmpi(a, b) }))
 }
 
 //export nox_xxx_parseDamageTypeByName_4E0A00

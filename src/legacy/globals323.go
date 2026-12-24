@@ -90,8 +90,8 @@ func sub_45A9B0(a1p *C.nox_drawable, a2p *C.nox_drawable) {
 	p2 := asDrawable(a2p)
 	v3 := int32(0)
 	v16 := int32(0)
-	v17 := C.nox_xxx_draw_452270(C.int(p1.AudioLoop))
-	v18p := C.nox_draw_getViewport_437250()
+	v17 := nox_xxx_draw_452270(C.int(p1.AudioLoop))
+	v18p := nox_draw_getViewport_437250()
 	if v17 == nil || v18p == nil {
 		return
 	}
@@ -99,7 +99,7 @@ func sub_45A9B0(a1p *C.nox_drawable, a2p *C.nox_drawable) {
 	if (p1.ObjFlags&0x1000000) != 0 && (p1.Flags70Val&0xC) == 0 {
 		v7 := int32(p2.PosVec.X) - int32(p1.PosVec.X)
 		v8 := int32(p2.PosVec.Y) - int32(p1.PosVec.Y)
-		v10 := int32(C.sub_4522A0(C.int(uintptr(unsafe.Pointer(v17)))))
+		v10 := int32(sub_4522A0(C.int(uintptr(unsafe.Pointer(v17)))))
 		if v7 < v10 && v8 < v10 && v10 > 0 {
 			v11 := int32(int64(math.Sqrt(float64(v8*v8 + v7*v7 + 1))))
 			if v11 < v10 {
@@ -117,21 +117,21 @@ func sub_45A9B0(a1p *C.nox_drawable, a2p *C.nox_drawable) {
 		}
 	}
 	v13 := (*C.int)(unsafe.Pointer(&p1.Field_124))
-	v14 := C.sub_452EB0(v13)
+	v14 := sub_452EB0(v13)
 	if v3 != 0 {
 		if v14 != 0 {
-			C.sub_452FE0(v14, C.int(v16))
-			C.sub_452F50(v14, C.int(v3))
+			sub_452FE0(v14, C.int(v16))
+			sub_452F50(v14, C.int(v3))
 		} else {
 			v15 := nox_xxx_draw_452300((*C.uint32_t)(unsafe.Pointer(v17)))
 			if v15 != nil {
-				C.sub_452EE0(C.int(uintptr(unsafe.Pointer(v15))), C.int(v3))
-				C.sub_452F80(C.int(uintptr(unsafe.Pointer(v15))), C.int(v16))
-				C.sub_452E90((*C.uint32_t)(unsafe.Pointer(v13)), C.int(uintptr(unsafe.Pointer(v15))))
+				sub_452EE0(C.int(uintptr(unsafe.Pointer(v15))), C.int(v3))
+				sub_452F80(C.int(uintptr(unsafe.Pointer(v15))), C.int(v16))
+				sub_452E90((*C.uint32_t)(unsafe.Pointer(v13)), C.int(uintptr(unsafe.Pointer(v15))))
 			}
 		}
 	} else if v14 != 0 {
-		C.sub_4523D0(unsafe.Pointer(uintptr(uint32(v14))))
+		sub_4523D0(unsafe.Pointer(uintptr(uint32(v14))))
 	}
 }
 
@@ -141,25 +141,25 @@ func nox_xxx_guiSpellSortFn_45ABC0(a1 unsafe.Pointer, a2 unsafe.Pointer) C.int {
 	v2 := C.int(*(*uint32)(a2))
 	var v3, v4 *C.wchar2_t
 	if C.dword_5d4594_1046868 == 1 {
-		v3 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guiCreatureGetName_427240(v1)))))
-		v4 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_xxx_guiCreatureGetName_427240(v2)))))
+		v3 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(v1)))))
+		v4 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(v2)))))
 	} else if byte(bookPlayer().PlayerClass()) != 0 {
-		v3 = C.nox_xxx_spellTitle_424930(v1)
-		v4 = C.nox_xxx_spellTitle_424930(v2)
+		v3 = nox_xxx_spellTitle_424930(int(v1))
+		v4 = nox_xxx_spellTitle_424930(int(v2))
 	} else {
-		v3 = C.nox_xxx_abilityGetName_0_425260(v1)
-		v4 = C.nox_xxx_abilityGetName_0_425260(v2)
+		v3 = nox_xxx_abilityGetName_0_425260(int(v1))
+		v4 = nox_xxx_abilityGetName_0_425260(int(v2))
 	}
 	if v3 != nil && v4 != nil {
-		return C._nox_wcsicmp(v3, v4)
+		return _nox_wcsicmp(v3, v4)
 	}
 	return 0
 }
 
 //export nox_client_toggleSpellbook_45AC70
 func nox_client_toggleSpellbook_45AC70() {
-	if C.wndIsShown_nox_xxx_wndIsShown_46ACC0(C.nox_win_unk1) != 0 {
-		C.nox_xxx_bookShowMB_45AD70(0)
+	if wndIsShown_nox_xxx_wndIsShown_46ACC0(C.nox_win_unk1) != 0 {
+		nox_xxx_bookShowMB_45AD70(0)
 	} else {
 		nox_xxx_bookHideMB_45ACA0(0)
 	}
@@ -167,28 +167,28 @@ func nox_client_toggleSpellbook_45AC70() {
 
 //export nox_xxx_bookHideMB_45ACA0
 func nox_xxx_bookHideMB_45ACA0(a1 C.int) C.int {
-	if C.wndIsShown_nox_xxx_wndIsShown_46ACC0(C.nox_win_unk1) != 0 || C.dword_5d4594_1047520 == 1 {
+	if wndIsShown_nox_xxx_wndIsShown_46ACC0(C.nox_win_unk1) != 0 || C.dword_5d4594_1047520 == 1 {
 		return 0
 	}
 	C.dword_5d4594_1046864 = 0
-	C.set_dword_5d4594_3799468(1)
+	set_dword_5d4594_3799468(1)
 	if C.dword_5d4594_1046872 != 0 {
 		C.dword_5d4594_1046868 = 1
 	} else {
 		C.dword_5d4594_1046868 = 0
 	}
-	if C.nox_xxx_wndGetCaptureMain_46AE00() == C.nox_win_unk1 {
-		C.nox_xxx_wndClearCaptureMain_46ADE0(C.nox_win_unk1)
+	if nox_xxx_wndGetCaptureMain_46AE00() == C.nox_win_unk1 {
+		nox_xxx_wndClearCaptureMain_46ADE0(C.nox_win_unk1)
 	}
-	C.nox_window_set_hidden(C.nox_win_unk1, 1)
+	nox_window_set_hidden(C.nox_win_unk1, 1)
 	nox_xxx_clientPlaySoundSpecial_452D80(787, 100)
 	if a1 != 0 {
 		C.nox_xxx_aNox_cfg_0_587000_132132 = 1
 		C.dword_5d4594_1046936 = 0
-		C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
+		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
 	}
-	if C.nox_xxx_bookGetSpellDnDType_477670() == 1 {
-		C.nox_xxx_bookSpellDnDclear_477660()
+	if nox_xxx_bookGetSpellDnDType_477670() == 1 {
+		nox_xxx_bookSpellDnDclear_477660()
 	}
 	return 1
 }
@@ -196,15 +196,15 @@ func nox_xxx_bookHideMB_45ACA0(a1 C.int) C.int {
 //export nox_xxx_guiSpellSortList_45ADF0
 func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 	v1 := C.int(0)
-	C.dword_5d4594_1046656 = C.uint32_t(C.nox_xxx_guiFontHeightMB_43F320(nil) + 2)
+	C.dword_5d4594_1046656 = C.uint32_t(nox_xxx_guiFontHeightMB_43F320(nil) + 2)
 	*memmap.PtrUint32(0x5D4594, 1047508) = 0
 	C.dword_5d4594_1047512 = 0
 	v9 := 2*(141/uint32(C.dword_5d4594_1046656)) - 2
-	allAllowed := bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(C.nox_common_gameFlags_check_40A5C0(4096))
+	allAllowed := bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096))
 	if C.dword_5d4594_1046868 == 1 {
-		for i := C.nox_xxx_bookGetFirstCreMB_427300(); i != 0; i = C.nox_xxx_bookGetNextCre_427320(i) {
+		for i := nox_xxx_bookGetFirstCreMB_427300(); i != 0; i = nox_xxx_bookGetNextCre_427320(i) {
 			if allAllowed || bookPlayer().BeastScrollLvl[i] != 0 {
-				if C.nox_xxx_bookCreatureTest_4D70C0(i) != 0 {
+				if nox_xxx_bookCreatureTest_4D70C0(i) != 0 {
 					cnt := *memmap.PtrUint32(0x5D4594, 1047508)
 					v1 = 1
 					*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*cnt)) = uint32(i)
@@ -213,13 +213,13 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 			}
 		}
 	} else if a1 != 0 {
-		for j := C.nox_xxx_spellFirstValid_424AD0(); j != 0; j = C.nox_xxx_spellNextValid_424AF0(j) {
-			if j != 34 && C.nox_xxx_playerCheckSpellClass_57AEA0(a1, j) == 0 &&
+		for j := nox_xxx_spellFirstValid_424AD0(); j != 0; j = nox_xxx_spellNextValid_424AF0(j) {
+			if j != 34 && nox_xxx_playerCheckSpellClass_57AEA0(a1, C.int(j)) == 0 &&
 				(allAllowed || bookPlayer().SpellLvl[j] != 0) {
-				if bool(C.nox_xxx_spellHasFlags_424A50(j, 0x15000)) {
+				if bool(nox_xxx_spellHasFlags_424A50(j, 0x15000)) {
 					C.dword_5d4594_1047512++
 				}
-				if !bool(C.nox_xxx_spellHasFlags_424A50(j, 0x2000)) {
+				if !bool(nox_xxx_spellHasFlags_424A50(j, 0x2000)) {
 					cnt := *memmap.PtrUint32(0x5D4594, 1047508)
 					v1 = 1
 					*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*cnt)) = uint32(j)
@@ -228,7 +228,7 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 			}
 		}
 	} else {
-		for k := C.nox_xxx_bookFirstKnownAbil_425330(); k != 0; k = C.nox_xxx_bookNextKnownAbil_425350(k) {
+		for k := nox_xxx_bookFirstKnownAbil_425330(); k != 0; k = nox_xxx_bookNextKnownAbil_425350(k) {
 			if allAllowed || bookPlayer().SpellLvl[k] != 0 {
 				cnt := *memmap.PtrUint32(0x5D4594, 1047508)
 				v1 = 1
@@ -245,31 +245,31 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 
 //export nox_xxx_book_45B010
 func nox_xxx_book_45B010(a1 C.int) {
-	if C.nox_gui_xxx_check_446360() != 0 || C.sub_4AE3D0() != 0 {
+	if nox_gui_xxx_check_446360() != 0 || sub_4AE3D0() != 0 {
 		return
 	}
-	if a1 != 0 || C.nox_xxx_get_57AF20() == 0 {
+	if a1 != 0 || nox_xxx_get_57AF20() == 0 {
 		C.dword_5d4594_1046864 = 1
 		if C.dword_5d4594_1046872 != 0 {
 			C.dword_5d4594_1046868 = 1
 		} else {
 			C.dword_5d4594_1046868 = 0
 		}
-		C.nox_xxx_wndShowModalMB_46A8C0(C.nox_win_unk1)
+		nox_xxx_wndShowModalMB_46A8C0(C.nox_win_unk1)
 		nox_xxx_clientPlaySoundSpecial_452D80(786, 100)
 	}
 }
 
 func g323BookBlocked() bool {
 	p := uintptr(*memmap.PtrUint32(0x852978, 8))
-	return p != 0 && C.sub_478030() == 0 && C.sub_47A260() == 0 && (AsDrawableP(unsafe.Pointer(p)).ObjFlags&2) == 2
+	return p != 0 && sub_478030() == 0 && sub_47A260() == 0 && (AsDrawableP(unsafe.Pointer(p)).ObjFlags&2) == 2
 }
 
 func g323SetAnim(animGlobal C.uint32_t, fn uint32, mode C.uint32_t) {
 	sub := (*ImageRefAnim)(AsImageRefP(unsafe.Pointer(uintptr(animGlobal))).Field_24)
 	sub.OnEnd = unsafe.Pointer(uintptr(fn))
 	C.dword_5d4594_1046868 = mode
-	sub.Field_3 = uint32(C.nox_xxx_bookGet_430B40_get_mouse_prev_seq())
+	sub.Field_3 = uint32(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
 }
 
 //export nox_xxx_bookWndProc_45B070
@@ -287,7 +287,7 @@ func nox_xxx_bookWndProc_45B070(a1, a2 C.int) C.int {
 	if a2 != 5 {
 		return 0
 	}
-	C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046944))), 0)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046944))), 0)
 	fn := uint32(C.g323_fn_click_spell())
 	if C.dword_5d4594_1046872 != 0 {
 		fn = uint32(C.g323_fn_click_creature())
@@ -298,7 +298,7 @@ func nox_xxx_bookWndProc_45B070(a1, a2 C.int) C.int {
 		} else {
 			C.dword_5d4594_1046932 = 0
 			C.nox_xxx_aNox_cfg_0_587000_132132 = 0
-			C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 0)
+			nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 0)
 		}
 		g323SetAnim(C.dword_5d4594_1046924, fn, 2)
 		nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
@@ -328,20 +328,20 @@ func nox_xxx_book_45B210(a1, a2 C.int) C.int {
 	if a2 != 5 {
 		return 0
 	}
-	C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
 	if C.nox_xxx_aNox_cfg_0_587000_132132 == 0 {
 		if int32(C.dword_5d4594_1046932) < *memmap.PtrInt32(0x5D4594, 1047508)-int32(C.dword_5d4594_1047512) {
 			if int32(C.dword_5d4594_1046932) <= 0 {
 				C.nox_xxx_aNox_cfg_0_587000_132132 = 1
 				C.dword_5d4594_1046936 = C.uint32_t(*memmap.PtrUint32(0x5D4594, 1046940) - 1)
-				C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
+				nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
 			} else {
 				C.dword_5d4594_1046932--
 			}
 		} else {
 			C.nox_xxx_aNox_cfg_0_587000_132132 = 1
 			C.dword_5d4594_1046936 = 0
-			C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
+			nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
 		}
 	} else {
 		if C.dword_5d4594_1046936 == 0 {
@@ -390,10 +390,10 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *C.uint32_t, a2 C.uint) C.int {
 			C.dword_5d4594_1046936 = 0
 			nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 			g323SetAnim(C.dword_5d4594_1046928, uint32(C.g323_fn_click_spell()), 3)
-			C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
-			C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
-			C.nox_xxx_wndClearCaptureMain_46ADE0(C.nox_win_unk1)
-			C.nox_xxx_bookSpellDnDclear_477660()
+			nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
+			nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
+			nox_xxx_wndClearCaptureMain_46ADE0(C.nox_win_unk1)
+			nox_xxx_bookSpellDnDclear_477660()
 		}
 		return 1
 	}
@@ -424,10 +424,10 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *C.uint32_t, a2 C.uint) C.int {
 	} else {
 		g323SetAnim(C.dword_5d4594_1046928, uint32(C.g323_fn_click_creature()), 3)
 	}
-	C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
-	C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
-	C.nox_xxx_wndClearCaptureMain_46ADE0(C.nox_win_unk1)
-	C.nox_xxx_bookSpellDnDclear_477660()
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 1)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
+	nox_xxx_wndClearCaptureMain_46ADE0(C.nox_win_unk1)
+	nox_xxx_bookSpellDnDclear_477660()
 	return 1
 }
 
@@ -450,11 +450,11 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 		}
 		return 0
 	}
-	C.dword_5d4594_1046656 = C.uint32_t(C.nox_xxx_guiFontHeightMB_43F320(nil) + 2)
+	C.dword_5d4594_1046656 = C.uint32_t(nox_xxx_guiFontHeightMB_43F320(nil) + 2)
 	v5 := int32(141/uint32(C.dword_5d4594_1046656) - 1)
 	var v14, ay C.uint
 	w1 := (*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
-	C.nox_gui_getWindowOffs_46AA20(w1, &v14, &ay)
+	nox_gui_getWindowOffs_46AA20(w1, &v14, &ay)
 	switch a2 {
 	case 5:
 		p8 := uintptr(*memmap.PtrUint32(0x852978, 8))
@@ -477,7 +477,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 			v9 += v5
 		}
 		C.nox_xxx_aNox_cfg_0_587000_132136 = C.uint32_t(2*v5*int32(C.dword_5d4594_1046936) + v9)
-		C.nox_xxx_wndSetCaptureMain_46ADC0(w1)
+		nox_xxx_wndSetCaptureMain_46ADC0(w1)
 		v10 := uint32(C.nox_xxx_aNox_cfg_0_587000_132136)
 		if v10 >= *memmap.PtrUint32(0x5D4594, 1047508)-uint32(C.dword_5d4594_1047512) {
 			C.nox_xxx_aNox_cfg_0_587000_132136 = ^C.uint32_t(0)
@@ -486,7 +486,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 		v11 := byte(bookPlayer().PlayerClass())
 		if v11 == 0 && C.dword_5d4594_1046868 == 0 {
 			C.dword_5d4594_1047528 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*v10)))
-			C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047528), 1)
+			nox_xxx_bookSaveSpellForDragDrop_477640(int(C.dword_5d4594_1047528), 1)
 			nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 			return 1
 		}
@@ -495,13 +495,13 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 				return 1
 			}
 			C.dword_5d4594_1047528 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*v10)))
-			C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047528), 1)
+			nox_xxx_bookSaveSpellForDragDrop_477640(int(C.dword_5d4594_1047528), 1)
 			nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 			return 1
 		}
 		if bookPlayer().SpellLvl[134] == 0 {
-			if !bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) || bool(C.nox_common_gameFlags_check_40A5C0(4096)) {
-				C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
+			if !bool(nox_common_gameFlags_check_40A5C0(0x2000)) || bool(nox_common_gameFlags_check_40A5C0(4096)) {
+				nox_xxx_wndClearCaptureMain_46ADE0(w1)
 				nox_xxx_bookMoveToPage_45B930(C.int(C.nox_xxx_aNox_cfg_0_587000_132136))
 				C.dword_5d4594_1047528 = 0
 				C.nox_xxx_aNox_cfg_0_587000_132136 = ^C.uint32_t(0)
@@ -510,7 +510,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 			v10 = uint32(C.nox_xxx_aNox_cfg_0_587000_132136)
 		}
 		C.dword_5d4594_1047528 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*v10)) + 74)
-		C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047528), 1)
+		nox_xxx_bookSaveSpellForDragDrop_477640(int(C.dword_5d4594_1047528), 1)
 		nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 		return 1
 	case 6, 7:
@@ -524,15 +524,15 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 				dy = -dy
 			}
 			if dx >= 5 || dy >= 5 {
-				C.nox_xxx_bookSpellDrop_45DCA0(C.int(C.dword_5d4594_1047528), 0, C.int(v4), C.int(v3), nil)
+				nox_xxx_bookSpellDrop_45DCA0(C.int(C.dword_5d4594_1047528), 0, C.int(v4), C.int(v3), nil)
 			} else {
 				nox_xxx_bookMoveToPage_45B930(C.int(C.nox_xxx_aNox_cfg_0_587000_132136))
 			}
 		}
-		if C.nox_xxx_wndGetCaptureMain_46AE00() != nil {
-			C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
+		if nox_xxx_wndGetCaptureMain_46AE00() != nil {
+			nox_xxx_wndClearCaptureMain_46ADE0(w1)
 		}
-		C.nox_xxx_bookSpellDnDclear_477660()
+		nox_xxx_bookSpellDnDclear_477660()
 		return 1
 	case 8:
 		return 1
@@ -555,9 +555,9 @@ func nox_xxx_bookMoveToPage_45B930(a1 C.int) C.int {
 	}
 	g323SetAnim(C.dword_5d4594_1046924, fn, 2)
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
-	C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 0)
-	C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046944))), 0)
-	return C.nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046952))), 0)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046944))), 0)
+	return C.int(nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1046948))), 0))
 }
 
 //export nox_xxx_bookInit_45B9D0
@@ -565,7 +565,7 @@ func nox_xxx_bookInit_45B9D0() C.int {
 	C.dword_5d4594_1047516 = C.dword_8531A0_2576
 	loadImg := func(name string, off uintptr) bool {
 		s, freeS := alloc.CString(name)
-		res := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s)))
+		res := nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s)))
 		freeS()
 		*memmap.PtrUint32(0x5D4594, off) = uint32(uintptr(unsafe.Pointer(res)))
 		return res != nil
@@ -592,7 +592,7 @@ func nox_xxx_bookInit_45B9D0() C.int {
 		}
 	}
 	sFwd, freeFwd := alloc.CString("BookPageForward")
-	aFwd := C.nox_xxx_gLoadAnim_42FA20((*C.char)(unsafe.Pointer(sFwd)))
+	aFwd := nox_xxx_gLoadAnim_42FA20((*C.char)(unsafe.Pointer(sFwd)))
 	freeFwd()
 	C.dword_5d4594_1046924 = C.uint32_t(uintptr(unsafe.Pointer(aFwd)))
 	if aFwd == nil {
@@ -601,7 +601,7 @@ func nox_xxx_bookInit_45B9D0() C.int {
 	(*ImageRefAnim)(asImageRef(aFwd).Field_24).OnEnd = unsafe.Pointer(uintptr(C.g323_fn_click_spell()))
 
 	sBack, freeBack := alloc.CString("BookPageBackward")
-	aBack := C.nox_xxx_gLoadAnim_42FA20((*C.char)(unsafe.Pointer(sBack)))
+	aBack := nox_xxx_gLoadAnim_42FA20((*C.char)(unsafe.Pointer(sBack)))
 	freeBack()
 	C.dword_5d4594_1046928 = C.uint32_t(uintptr(unsafe.Pointer(aBack)))
 	if aBack == nil {
@@ -611,7 +611,7 @@ func nox_xxx_bookInit_45B9D0() C.int {
 
 	C.nox_win_unk1 = C.nox_window_new(nil, 1196, 5, C.nox_win_height-323, 285, 168, nil)
 	C.g323_set_book_funcs_main(C.nox_win_unk1)
-	C.nox_window_set_hidden(C.nox_win_unk1, 1)
+	nox_window_set_hidden(C.nox_win_unk1, 1)
 
 	v1 := C.nox_window_new(C.nox_win_unk1, 8, 257, 15, 27, 40, nil)
 	if v1 == nil {
@@ -631,27 +631,27 @@ func nox_xxx_bookInit_45B9D0() C.int {
 	C.dword_5d4594_1046944 = C.uint32_t(uintptr(unsafe.Pointer(w944)))
 	C.g323_set_book_funcs_prev(w944)
 	sAW, freeAW := alloc.CString("ArrowW")
-	v3 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(sAW)))
+	v3 := nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(sAW)))
 	freeAW()
-	C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1046944), C.int(uintptr(unsafe.Pointer(v3))))
+	nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1046944), C.int(uintptr(unsafe.Pointer(v3))))
 
 	w948 := C.nox_window_new(C.nox_win_unk1, 136, 233, 138, 20, 20, nil)
 	C.dword_5d4594_1046948 = C.uint32_t(uintptr(unsafe.Pointer(w948)))
 	C.g323_set_book_funcs_next(w948)
 	sAE, freeAE := alloc.CString("ArrowE")
-	v4 := C.nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(sAE)))
+	v4 := nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(sAE)))
 	freeAE()
-	C.nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1046948), C.int(uintptr(unsafe.Pointer(v4))))
+	nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1046948), C.int(uintptr(unsafe.Pointer(v4))))
 
 	w952 := C.nox_window_new(C.nox_win_unk1, 8, 63, 19, 30, 30, nil)
 	C.dword_5d4594_1046952 = C.uint32_t(uintptr(unsafe.Pointer(w952)))
 	C.g323_set_book_funcs_icon(w952)
-	C.nox_window_set_hidden(w952, 1)
+	nox_window_set_hidden(w952, 1)
 
 	w956 := C.nox_window_new(nil, 40, 0, 0, 30, 30, nil)
 	C.dword_5d4594_1046956 = C.uint32_t(uintptr(unsafe.Pointer(w956)))
 	C.g323_set_book_funcs_drag(w956)
-	C.nox_window_set_hidden(w956, 1)
+	nox_window_set_hidden(w956, 1)
 
 	C.dword_5d4594_1046868 = 0
 	C.dword_5d4594_1046872 = 0
@@ -670,7 +670,7 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 	if C.dword_5d4594_1046868 == 1 {
 		v5 := byte(bookPlayer().PlayerClass())
 		if v5 == 1 || v5 == 0 ||
-			(!bool(C.nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(C.nox_common_gameFlags_check_40A5C0(4096)) &&
+			(!bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096)) &&
 				bookPlayer().SpellLvl[134] == 0) {
 			return 0
 		}
@@ -678,21 +678,21 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 	w1 := (*C.nox_window)(unsafe.Pointer(a1))
 	switch a2 {
 	case 5:
-		if C.nox_xxx_wndGetCaptureMain_46AE00() != nil || C.dword_5d4594_1047540 != 0 {
+		if nox_xxx_wndGetCaptureMain_46AE00() != nil || C.dword_5d4594_1047540 != 0 {
 			return 1
 		}
 		v6 := byte(bookPlayer().PlayerClass())
 		if v6 == 0 && C.dword_5d4594_1046868 == 0 {
 			C.dword_5d4594_1047540 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*C.dword_5d4594_1046932)))
-			C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047540), 1)
-			C.nox_xxx_wndSetCaptureMain_46ADC0(w1)
+			nox_xxx_bookSaveSpellForDragDrop_477640(int(C.dword_5d4594_1047540), 1)
+			nox_xxx_wndSetCaptureMain_46ADC0(w1)
 			nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 			return 1
 		}
 		if v6 == 2 && C.dword_5d4594_1046868 == 1 {
 			C.dword_5d4594_1047540 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*C.dword_5d4594_1046932)) + 74)
-			C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047540), 1)
-			C.nox_xxx_wndSetCaptureMain_46ADC0(w1)
+			nox_xxx_bookSaveSpellForDragDrop_477640(int(C.dword_5d4594_1047540), 1)
+			nox_xxx_wndSetCaptureMain_46ADC0(w1)
 			nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 			return 1
 		}
@@ -700,9 +700,9 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 			return 1
 		}
 		C.dword_5d4594_1047540 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*C.dword_5d4594_1046932)))
-		if !bool(C.nox_xxx_spellHasFlags_424A50(C.int(C.dword_5d4594_1047540), 0x15000)) {
-			C.nox_xxx_bookSaveSpellForDragDrop_477640(C.int(C.dword_5d4594_1047540), 1)
-			C.nox_xxx_wndSetCaptureMain_46ADC0(w1)
+		if !bool(nox_xxx_spellHasFlags_424A50(int(C.dword_5d4594_1047540), 0x15000)) {
+			nox_xxx_bookSaveSpellForDragDrop_477640(int(C.dword_5d4594_1047540), 1)
+			nox_xxx_wndSetCaptureMain_46ADC0(w1)
 			nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 			return 1
 		}
@@ -712,54 +712,54 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 		if C.dword_5d4594_1047540 == 0 {
 			return 1
 		}
-		if !bool(C.nox_xxx_wndPointInWnd_46AAB0((*C.uint)(unsafe.Pointer(a1)), C.int(uint16(a3)), C.int(v4))) {
-			if C.nox_xxx_guiSpell_460650() != 0 {
-				C.nox_xxx_guiSpellTargetClickSet_45D9D0(C.int(C.dword_5d4594_1047540))
-			} else if C.sub_4611A0() != 0 {
-				C.sub_4611B0()
+		if !bool(nox_xxx_wndPointInWnd_46AAB0((*C.uint)(unsafe.Pointer(a1)), C.int(uint16(a3)), C.int(v4))) {
+			if nox_xxx_guiSpell_460650() != 0 {
+				nox_xxx_guiSpellTargetClickSet_45D9D0(C.int(C.dword_5d4594_1047540))
+			} else if sub_4611A0() != 0 {
+				sub_4611B0()
 			} else {
-				C.nox_xxx_bookSpellDrop_45DCA0(C.int(C.dword_5d4594_1047540), 0, C.int(uint16(a3)), C.int(v4), nil)
+				nox_xxx_bookSpellDrop_45DCA0(C.int(C.dword_5d4594_1047540), 0, C.int(uint16(a3)), C.int(v4), nil)
 			}
 			C.dword_5d4594_1047540 = 0
-			C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
-			C.nox_xxx_bookSpellDnDclear_477660()
+			nox_xxx_wndClearCaptureMain_46ADE0(w1)
+			nox_xxx_bookSpellDnDclear_477660()
 			return 1
 		}
 		if byte(bookPlayer().PlayerClass()) != 0 {
-			if C.nox_xxx_guiSpell_460650() != 0 {
-				C.nox_xxx_guiSpellSetCursor_45DF60(0, 0)
+			if nox_xxx_guiSpell_460650() != 0 {
+				nox_xxx_guiSpellSetCursor_45DF60(0, 0)
 				C.dword_5d4594_1047540 = 0
-				C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
-				C.nox_xxx_bookSpellDnDclear_477660()
+				nox_xxx_wndClearCaptureMain_46ADE0(w1)
+				nox_xxx_bookSpellDnDclear_477660()
 				return 1
 			}
-			if !bool(C.nox_xxx_spellHasFlags_424A50(C.int(C.dword_5d4594_1047540), 0x600)) {
-				C.nox_xxx_guiSpellSetCursor_45DF60(C.int(C.dword_5d4594_1047540), 0)
-				C.nox_xxx_bookSpellDnDclear_477660()
+			if !bool(nox_xxx_spellHasFlags_424A50(int(C.dword_5d4594_1047540), 0x600)) {
+				nox_xxx_guiSpellSetCursor_45DF60(C.int(C.dword_5d4594_1047540), 0)
+				nox_xxx_bookSpellDnDclear_477660()
 				return 1
 			}
-			if C.nox_xxx_guiSpellSetCursor_45DF60(C.int(C.dword_5d4594_1047540), 1) != 0 {
+			if nox_xxx_guiSpellSetCursor_45DF60(C.int(C.dword_5d4594_1047540), 1) != 0 {
 				C.dword_5d4594_1047540 = 0
-				C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
-				C.nox_xxx_bookSpellDnDclear_477660()
+				nox_xxx_wndClearCaptureMain_46ADE0(w1)
+				nox_xxx_bookSpellDnDclear_477660()
 				return 1
 			}
 		} else {
-			if C.sub_4611A0() != 0 {
-				C.sub_45DFC0(0)
+			if sub_4611A0() != 0 {
+				sub_45DFC0(0)
 				C.dword_5d4594_1047540 = 0
-				C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
-				C.nox_xxx_bookSpellDnDclear_477660()
+				nox_xxx_wndClearCaptureMain_46ADE0(w1)
+				nox_xxx_bookSpellDnDclear_477660()
 				return 1
 			}
-			if C.sub_45DFC0(C.int(C.dword_5d4594_1047540)) != 0 {
+			if sub_45DFC0(C.int(C.dword_5d4594_1047540)) != 0 {
 				C.dword_5d4594_1047540 = 0
-				C.nox_xxx_wndClearCaptureMain_46ADE0(w1)
-				C.nox_xxx_bookSpellDnDclear_477660()
+				nox_xxx_wndClearCaptureMain_46ADE0(w1)
+				nox_xxx_bookSpellDnDclear_477660()
 				return 1
 			}
 		}
-		C.nox_xxx_bookSpellDnDclear_477660()
+		nox_xxx_bookSpellDnDclear_477660()
 		return 1
 	case 8:
 		return 1

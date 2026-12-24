@@ -61,20 +61,20 @@ type u32Pair294 struct {
 //export sub_509C30
 func sub_509C30(pl *C.nox_playerInfo) {
 	if C.dword_5d4594_1599688 == 0 {
-		C.nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1599676)))
+		nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1599676)))
 		C.dword_5d4594_1599688 = 1
 	}
 	v1 := nativeAlloc[C.nox_playerName_list_item_t]()
 	v1.field_24 = pl.field_2068
 	C.strcpy(&v1.name[0], &pl.field_2096[0])
 	v1.playerClass = C.c294_playerClass(pl)
-	C.sub_4257F0((*C.int)(memmap.PtrOff(0x5D4594, 1599676)), (*C.uint32_t)(unsafe.Pointer(v1)))
+	sub_4257F0((*C.int)(memmap.PtrOff(0x5D4594, 1599676)), (*C.uint32_t)(unsafe.Pointer(v1)))
 }
 
 //export nox_xxx_math_509ED0
 func nox_xxx_math_509ED0(a1 *C.float2) C.int {
 	v2 := C.float((math.Atan2(float64(a1.field_4), float64(a1.field_0))+6.2831855)*40.743664 + 0.5)
-	result := int32(C.nox_float2int(v2))
+	result := int32(nox_float2int(v2))
 	if result < 0 {
 		result += int32((uint32(255-result) >> 8) << 8)
 	}
@@ -88,64 +88,64 @@ func nox_xxx_math_509ED0(a1 *C.float2) C.int {
 func nox_xxx_monsterCallDieFn_50A3D0(a1 *C.uint32_t) C.int {
 	p1 := unsafe.Pointer(a1)
 	v1 := AsObjectP(p1).UpdateData
-	if C.nox_common_gameFlags_check_40A5C0(4096) {
-		C.sub_50E1E0(C.int(uintptr(p1)))
+	if nox_common_gameFlags_check_40A5C0(4096) {
+		sub_50E1E0(C.int(uintptr(p1)))
 	}
-	for i := C.nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = C.nox_xxx_getNextPlayerUnit_4DA7F0(i) {
-		if unsafe.Pointer(C.nox_xxx_playerGetPossess_4DDF30(i)) == p1 {
-			C.nox_xxx_playerObserveClear_4DDEF0(i)
+	for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
+		if unsafe.Pointer(nox_xxx_playerGetPossess_4DDF30(i)) == p1 {
+			nox_xxx_playerObserveClear_4DDEF0(i)
 		}
 	}
-	C.nox_xxx_monsterClearActionStack_50A3A0((*C.nox_object_t)(p1))
+	nox_xxx_monsterClearActionStack_50A3A0((*C.nox_object_t)(p1))
 	nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), 31, internCStr("GAME4_1.c"), 117)
 	nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), 30, internCStr("GAME4_1.c"), 118)
-	result := C.nox_xxx_unitIsZombie_534A40(C.int(uintptr(p1)))
+	result := nox_xxx_unitIsZombie_534A40(C.int(uintptr(p1)))
 	if result == 0 {
 		AsObjectP(p1).ObjFlags = object.Flags(uint32(AsObjectP(p1).ObjFlags) &^ uint32(0x80))
-		C.nox_xxx_action_4DA9F0((*C.nox_object_t)(p1))
-		C.nox_xxx_unitClearBuffs_4FF580((*C.nox_object_t)(p1))
+		nox_xxx_action_4DA9F0((*C.nox_object_t)(p1))
+		nox_xxx_unitClearBuffs_4FF580((*C.nox_object_t)(p1))
 		doDecay := false
 		var v5 int
 		if int8(asMonsterUpdate(v1).StatusFlags) < 0 {
 			v5 = nox_common_randomInt_415FA0(10, 20)
 			doDecay = true
-		} else if C.nox_common_gameFlags_check_40A5C0(4096) {
+		} else if nox_common_gameFlags_check_40A5C0(4096) {
 			v5 = nox_common_randomInt_415FA0(5, 8)
 			doDecay = true
 		}
 		if doDecay {
-			C.nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p1), C.int(uint32(C.gameFPS())*uint32(v5)))
+			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p1), C.int(uint32(gameFPS())*uint32(v5)))
 		}
 		v6 := unsafe.Pointer(AsObjectP(p1).ObjOwner)
 		if v6 != nil && uint8(AsObjectP(v6).ObjClass)&4 != 0 {
 			v8 := AsObjectP(v6).UpdateData
 			AsObjectP(p1).ObjSubClass = object.SubClass(uint32(AsObjectP(p1).ObjSubClass) &^ uint32(0x80))
 			plInd := C.int(asPlayerUpdate(v8).Player.PlayerInd)
-			C.nox_xxx_netFxShield_0_4D9200(plInd, C.int(uintptr(p1)))
-			C.nox_xxx_netUnmarkMinimapObj_417300(plInd, (*C.nox_object_t)(p1), 1)
+			nox_xxx_netFxShield_0_4D9200(plInd, C.int(uintptr(p1)))
+			nox_xxx_netUnmarkMinimapObj_417300(int(plInd), (*C.nox_object_t)(p1), 1)
 		}
 		AsObjectP(p1).ObjSubClass = object.SubClass(uint32(AsObjectP(p1).ObjSubClass) &^ uint32(0x100))
-		C.nox_xxx_unitTransferSlaves_4EC4B0((*C.nox_object_t)(p1))
-		C.nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(p1))
+		nox_xxx_unitTransferSlaves_4EC4B0((*C.nox_object_t)(p1))
+		nox_xxx_unitClearOwner_4EC300((*C.nox_object_t)(p1))
 		if uint32(AsObjectP(p1).ObjSubClass)&0x2000 == 0 {
-			C.nox_xxx_dropAllItems_4EDA40(a1)
+			nox_xxx_dropAllItems_4EDA40(a1)
 		}
-		if !C.nox_common_gameFlags_check_40A5C0(2048) && asMonsterUpdate(v1).Field547 == 2 && asMonsterUpdate(v1).Field546 == 2 {
+		if !nox_common_gameFlags_check_40A5C0(2048) && asMonsterUpdate(v1).Field547 == 2 && asMonsterUpdate(v1).Field546 == 2 {
 			if unsafe.Pointer(AsObjectP(p1).Obj130) != nil {
-				v11 := unsafe.Pointer(C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(unsafe.Pointer(AsObjectP(p1).Obj130))))
+				v11 := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(unsafe.Pointer(AsObjectP(p1).Obj130))))
 				if uint8(AsObjectP(v11).ObjClass)&4 != 0 {
-					C.sub_4FC0B0((*C.nox_object_t)(v11), 1)
+					sub_4FC0B0((*C.nox_object_t)(v11), 1)
 				}
 			}
 		}
-		if C.nox_common_gameFlags_check_40A5C0(4096) {
+		if nox_common_gameFlags_check_40A5C0(4096) {
 			result = 1
 			v12 := unsafe.Pointer(AsObjectP(p1).Obj130)
 			if v12 != nil {
-				pRes := unsafe.Pointer(C.nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(v12)))
+				pRes := unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(v12)))
 				result = C.int(uintptr(pRes))
 				if uint8(AsObjectP(pRes).ObjClass)&4 != 0 {
-					result = C.sub_4D6170(result)
+					result = sub_4D6170(result)
 				}
 			}
 		} else {
@@ -163,7 +163,7 @@ func sub_50D2A0(a1, a2 C.int) C.int {
 	pair := (*u32Pair294)(p2)
 	mud.Field92 = pair.A
 	mud.Field93 = pair.B
-	result := C.sub_547F20(a1, (*C.float)(p2))
+	result := sub_547F20(a1, (*C.float)(p2))
 	mud.Field74 = uint32(result)
 	mud.Field91 = 0
 	return result
@@ -190,7 +190,7 @@ func sub_50D2E0(a1 C.int) C.int {
 			v4 = u32Ptr(monsterWaypoints(v1)[v3+1])
 		}
 		v8 := unsafe.Pointer(&(*C.nox_waypoint_t)(v4).pos)
-		C.nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), (*C.float2)(v8))
+		nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), (*C.float2)(v8))
 		if uint8(mud.Field71) == 0 {
 			v9 := int(int32(mud.Field2))
 			wpPos := (*u32Pair294)(v8)
@@ -232,7 +232,7 @@ func nox_xxx_creatureActuallyMove_50D3B0(a1 *C.float) C.int {
 			v5 := unsafe.Pointer(pt)
 			v23.field_8 = C.float(pt.X)
 			v23.field_C = C.float(pt.Y)
-			if C.nox_xxx_mapTraceRay_535250(&v23, nil, nil, C.char(int8(-124))) != 0 {
+			if nox_xxx_mapTraceRay_535250(&v23, nil, nil, C.char(int8(-124))) != 0 {
 				v6 := float64(v23.field_8) - float64(AsObjectP(p1).PosVec.X)
 				v7 := float64(v23.field_C) - float64(AsObjectP(p1).PosVec.Y)
 				v8 := v7*v7 + v6*v6
@@ -308,11 +308,11 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 	v14.field_8 = argPos.field_0
 	v14.field_C = argPos.field_4
 	v7 := C.char((uint32(AsObjectP(p1).ObjFlags) >> 12) & 4)
-	rayBlocked := C.nox_xxx_mapTraceRay_535250(&v14, nil, nil, v7) == 0
+	rayBlocked := nox_xxx_mapTraceRay_535250(&v14, nil, nil, v7) == 0
 	v9 := asMonsterUpdate(v1).Field2
 	if rayBlocked {
 		if v9 == 0 {
-			if asMonsterUpdate(v1).Field74 == 0 || (uint32(C.gameFrame())-asMonsterUpdate(v1).Field70 > 10 &&
+			if asMonsterUpdate(v1).Field74 == 0 || (uint32(gameFrame())-asMonsterUpdate(v1).Field70 > 10 &&
 				func() bool {
 					v12 := float64(math.Float32frombits(mud.Field92)) - float64(argPos.field_0)
 					v13 := float64(math.Float32frombits(mud.Field93)) - float64(argPos.field_4)
@@ -331,15 +331,15 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 			cs := C.CString(" ** Waypoint path failed, doing detailed path\n")
 			c294_ai_debug_printf(cs)
 			C.free(unsafe.Pointer(cs))
-			C.nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), argPos)
+			nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), argPos)
 		}
-	} else if v9 == 0 || (uint32(C.gameFrame())-asMonsterUpdate(v1).Field70 > 10 &&
+	} else if v9 == 0 || (uint32(gameFrame())-asMonsterUpdate(v1).Field70 > 10 &&
 		func() bool {
 			v10 := float64(asMonsterUpdate(v1).Field68.X) - float64(argPos.field_0)
 			v11 := float64(asMonsterUpdate(v1).Field68.Y) - float64(argPos.field_4)
 			return v11*v11+v10*v10 > 2500.0
 		}()) {
-		C.nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), argPos)
+		nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), argPos)
 	}
 	if asMonsterUpdate(v1).Field74 != 0 {
 		if sub_50D2E0(a1) != 0 {
@@ -359,12 +359,12 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 //export sub_50D960
 func sub_50D960() C.int {
 	cs := C.CString("MaxOnscreenMonsterCount")
-	v34 := C.float(C.nox_xxx_gamedataGetFloat_419D40(cs))
+	v34 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
 	C.free(unsafe.Pointer(cs))
-	v35 := int32(C.nox_float2int(v34))
+	v35 := int32(nox_float2int(v34))
 	v36 := 0
 	clear(unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 2386232)), 0x80))
-	v0 := unsafe.Pointer(C.nox_xxx_getFirstPlayerUnit_4DA7C0())
+	v0 := unsafe.Pointer(nox_xxx_getFirstPlayerUnit_4DA7C0())
 	if v0 != nil {
 		for v0 != nil {
 			v1 := AsObjectP(v0).UpdateData
@@ -381,15 +381,15 @@ func sub_50D960() C.int {
 				a2.field_C = C.float(h + float64(AsObjectP(v0).PosVec.Y) + 100.0)
 				for v3 := (*C.nox_spawn_t)(u32Ptr(uint32(C.dword_5d4594_2386212))); v3 != nil; v3 = v3.next {
 					objP := unsafe.Pointer(v3.obj)
-					if C.sub_428220((*C.float2)(unsafe.Pointer(&AsObjectP(objP).PosVec)), &a2) != 0 {
+					if sub_428220((*C.float2)(unsafe.Pointer(&AsObjectP(objP).PosVec)), &a2) != 0 {
 						v39.field_0 = C.float(AsObjectP(v0).PosVec.X)
 						v39.field_4 = C.float(AsObjectP(v0).PosVec.Y)
 						v39.field_8 = C.float(AsObjectP(objP).PosVec.X)
 						v39.field_C = C.float(AsObjectP(objP).PosVec.Y)
-						if C.nox_xxx_mapTraceRay_535250(&v39, nil, nil, 69) != 0 {
-							v5 := C.sub_50DE60(v3.obj)
+						if nox_xxx_mapTraceRay_535250(&v39, nil, nil, 69) != 0 {
+							v5 := sub_50DE60(v3.obj)
 							if v5 == nil {
-								v6 := (*C.nox_monster_list_t)(C.nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(C.nox_alloc_monsterList_2386220)))
+								v6 := (*C.nox_monster_list_t)(nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(C.nox_alloc_monsterList_2386220)))
 								v5 = v6
 								if v6 == nil {
 									break
@@ -408,12 +408,12 @@ func sub_50D960() C.int {
 							if int32(memmap.Uint32(0x5D4594, 2386232+4*v7)) > v35 {
 								v36 = 1
 							}
-							v5.dist[v7] = C.float(C.nox_xxx_calcDistance_4E6C00(v3.obj, (*C.nox_object_t)(v0)))
+							v5.dist[v7] = C.float(nox_xxx_calcDistance_4E6C00(v3.obj, (*C.nox_object_t)(v0)))
 						}
 					}
 				}
 			}
-			v0 = unsafe.Pointer(C.nox_xxx_getNextPlayerUnit_4DA7F0((*C.nox_object_t)(v0)))
+			v0 = unsafe.Pointer(nox_xxx_getNextPlayerUnit_4DA7F0((*C.nox_object_t)(v0)))
 		}
 		if v36 != 0 {
 			for i := (*C.nox_monster_list_t)(u32Ptr(uint32(C.dword_5d4594_2386224))); i != nil; i = i.next {
@@ -490,7 +490,7 @@ func sub_50D960() C.int {
 				for v26 != nil && v37 == 1 {
 					v27 := v26.next
 					if v26.players&(1<<uint(v23)) != 0 {
-						C.nox_xxx_delayedDeleteObject_4E5CC0(v26.obj)
+						nox_xxx_delayedDeleteObject_4E5CC0(v26.obj)
 						for v28 := 0; v28 < 32; v28++ {
 							if v26.players&(1<<uint(v28)) != 0 {
 								*memmap.PtrUint32(0x5D4594, uintptr(2386232+4*v28))--
@@ -504,7 +504,7 @@ func sub_50D960() C.int {
 						} else {
 							C.dword_5d4594_2386224 = C.uint32_t(uintptr(unsafe.Pointer(v26.next)))
 						}
-						C.nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_monsterList_2386220), unsafe.Pointer(v26))
+						nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_monsterList_2386220), unsafe.Pointer(v26))
 						C.dword_5d4594_2386228--
 						if int32(memmap.Uint32(0x5D4594, uintptr(2386232+4*v23))) <= v35 {
 							v37 = 0
@@ -515,16 +515,16 @@ func sub_50D960() C.int {
 			}
 		}
 	}
-	return C.sub_50DE10()
+	return sub_50DE10()
 }
 
 //export sub_50DE80
 func sub_50DE80(a1 C.int, a2 *C.float) C.int {
 	cs := C.CString("MaxOnscreenMonsterCount")
-	v7 := C.float(C.nox_xxx_gamedataGetFloat_419D40(cs))
+	v7 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
 	C.free(unsafe.Pointer(cs))
-	v2 := int32(C.nox_float2int(v7))
-	for v3 := unsafe.Pointer(C.nox_xxx_getFirstPlayerUnit_4DA7C0()); v3 != nil; v3 = unsafe.Pointer(C.nox_xxx_getNextPlayerUnit_4DA7F0((*C.nox_object_t)(v3))) {
+	v2 := int32(nox_float2int(v7))
+	for v3 := unsafe.Pointer(nox_xxx_getFirstPlayerUnit_4DA7C0()); v3 != nil; v3 = unsafe.Pointer(nox_xxx_getNextPlayerUnit_4DA7F0((*C.nox_object_t)(v3))) {
 		v4 := AsObjectP(v3).UpdateData
 		v5 := unsafe.Pointer(asPlayerUpdate(v4).Player)
 		if AsPlayerP(v5).Field4792 != 0 {
@@ -535,7 +535,7 @@ func sub_50DE80(a1 C.int, a2 *C.float) C.int {
 			a2a.field_4 = C.float(float64(AsObjectP(v3).PosVec.Y) - h - 100.0)
 			a2a.field_8 = C.float(w + float64(AsObjectP(v3).PosVec.X) + 100.0)
 			a2a.field_C = C.float(h + float64(AsObjectP(v3).PosVec.Y) + 100.0)
-			if C.sub_428220((*C.float2)(unsafe.Pointer(a2)), &a2a) != 0 {
+			if sub_428220((*C.float2)(unsafe.Pointer(a2)), &a2a) != 0 {
 				*memmap.PtrUint32(0x5D4594, 2386208) = 0
 				C.c294_getUnitsInRect_50DFB0(&a2a, v3)
 				if int32(memmap.Uint32(0x5D4594, 2386208)) >= v2 {
@@ -561,7 +561,7 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 			{2386512, "Emerald"},
 		} {
 			cs := C.CString(g.name)
-			*memmap.PtrUint32(0x5D4594, g.off) = uint32(C.nox_xxx_getNameId_4E3AA0(cs))
+			*memmap.PtrUint32(0x5D4594, g.off) = uint32(nox_xxx_getNameId_4E3AA0(cs))
 			C.free(unsafe.Pointer(cs))
 		}
 	}
@@ -578,15 +578,15 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 		v8 := uint32(AsObjectP(p3).ObjSubClass)
 		if v8&1 != 0 {
 			spellID := *(*uint8)(AsObjectP(p3).UseData.Ptr)
-			v31 = float32(float64(uint16(C.nox_xxx_spellPrice_424C40(C.int(spellID)))))
+			v31 = float32(float64(uint16(nox_xxx_spellPrice_424C40(int(spellID)))))
 		} else if v8&2 != 0 {
 			worth := nox_objectTypeGetWorth((*C.char)(AsObjectP(p3).UseData.Ptr))
 			if worth >= 0 {
 				v31 = float32(float64(worth))
 			}
-			if C.nox_common_gameFlags_check_40A5C0(4096) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				cs := C.CString("QuestGuideWorthMultiplier")
-				v31 = float32(float64(C.nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v31))
+				v31 = float32(float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v31))
 				C.free(unsafe.Pointer(cs))
 			}
 		}
@@ -598,9 +598,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 			if mod != nil {
 				v29f := float32(float64(mod.Price20))
 				var v13 float64
-				if C.nox_common_gameFlags_check_40A5C0(4096) {
+				if nox_common_gameFlags_check_40A5C0(4096) {
 					cs := C.CString("QuestModifierWorthMultiplier")
-					v13 = float64(C.nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v29f)
+					v13 = float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v29f)
 					C.free(unsafe.Pointer(cs))
 				} else {
 					v13 = float64(v29f)
@@ -615,15 +615,15 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 		v15 := (*mapAmmoUse)(AsObjectP(p3).UseData.Ptr)
 		if v15.Field2 == 0 && v15.Field0 != 0 {
 			var key string
-			if C.nox_common_gameFlags_check_40A5C0(4096) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				key = "DefaultAmmoAmountQuest"
 			} else {
 				key = "DefaultAmmoAmount"
 			}
 			cs := C.CString(key)
-			v16 := C.float(C.nox_xxx_gamedataGetFloat_419D40(cs))
+			v16 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
 			C.free(unsafe.Pointer(cs))
-			v17 := int32(C.nox_float2int(v16))
+			v17 := int32(nox_float2int(v16))
 			v18 := float64(v17)
 			v19 := int32(v15.Field1)
 			if v19 > v17 {
@@ -650,9 +650,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 	}
 	if v4 != nil && a1 == 0 {
 		var v22 float64
-		if C.nox_common_gameFlags_check_40A5C0(4096) {
+		if nox_common_gameFlags_check_40A5C0(4096) {
 			cs := C.CString("QuestSellMultiplier")
-			v22 = float64(C.nox_xxx_gamedataGetFloat_419D40(cs))
+			v22 = float64(nox_xxx_gamedataGetFloat_419D40(cs))
 			C.free(unsafe.Pointer(cs))
 		} else {
 			v22 = float64((*server.ShopkeeperInitData)(v4).Field1720)
@@ -663,7 +663,7 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 			v30 = float32(v22 * float64(v30))
 		}
 	}
-	if C.nox_common_gameFlags_check_40A5C0(4096) && a1 == 0 && uint32(AsObjectP(p3).ObjClass)&0x3001000 != 0 && (*mapItemUpdate)(AsObjectP(p3).UpdateData).Field4&1 != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) && a1 == 0 && uint32(AsObjectP(p3).ObjClass)&0x3001000 != 0 && (*mapItemUpdate)(AsObjectP(p3).UpdateData).Field4&1 != 0 {
 		v30 = 0.0
 		v31 = 1.0
 	} else if v31 < 1.0 {
@@ -674,14 +674,14 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 	}
 	if a1 == 2 {
 		cs := C.CString("RepairCoefficient")
-		v24 := float64(C.nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v30-v31)
+		v24 := float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v30-v31)
 		C.free(unsafe.Pointer(cs))
 		v31 = float32(v24)
 		if v24 < 1.0 {
 			v31 = 1.0
 		}
 	}
-	return C.nox_float2int(C.float(v31))
+	return nox_float2int(C.float(v31))
 }
 
 //export nox_xxx_loadShopItems_50E970
@@ -698,35 +698,35 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 			nox_xxx_addItemToShopSession_50EE00(a1, C.float(math.Float32frombits(uint32(uintptr(obj)))))
 		}
 	}
-	if C.nox_common_gameFlags_check_40A5C0(4096) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		cs := C.CString("ShopAnkhCutoffStage")
-		v40 := C.float(C.nox_xxx_gamedataGetFloat_419D40(cs))
+		v40 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
 		C.free(unsafe.Pointer(cs))
-		v4 := uint32(C.nox_float2int(v40))
-		if uint32(C.nox_game_getQuestStage_4E3CC0()) < v4 {
+		v4 := uint32(nox_float2int(v40))
+		if uint32(nox_game_getQuestStage_4E3CC0()) < v4 {
 			csA := C.CString("AnkhTradable")
-			addObj(unsafe.Pointer(C.nox_xxx_newObjectByTypeID_4E3810(csA)))
+			addObj(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csA)))
 			C.free(unsafe.Pointer(csA))
 		}
 		for off := uintptr(234816); memmap.Uint32(0x587000, off) != 0; off += 4 {
 			namePtr := (*C.char)(u32Ptr(memmap.Uint32(0x587000, off)))
-			addObj(unsafe.Pointer(C.nox_xxx_newObjectByTypeID_4E3810(namePtr)))
+			addObj(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(namePtr)))
 		}
 		csR := C.CString("RewardMarker")
-		v10 := unsafe.Pointer(C.nox_xxx_newObjectByTypeID_4E3810(csR))
+		v10 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csR))
 		C.free(unsafe.Pointer(csR))
 		if v10 != nil {
 			v12 := AsObjectP(v10).InitData
-			v14 := C.uint(C.nox_game_getQuestStage_4E3CC0() + 2)
+			v14 := C.uint(nox_game_getQuestStage_4E3CC0() + 2)
 			for _, mask := range []uint32{8, 8, 8, 8, 16, 16, 16, 16, 1, 1, 1, 1, 1, 1, 4, 4, 4} {
 				*(*uint32)(v12) = mask
-				addObj(unsafe.Pointer(C.nox_server_rewardgen_activateMarker_4F0720(C.int(uintptr(v10)), v14)))
+				addObj(unsafe.Pointer(nox_server_rewardgen_activateMarker_4F0720(C.int(uintptr(v10)), v14)))
 			}
 			if nox_common_randomInt_415FA0(0, 100) > 90 {
 				*(*uint32)(v12) = 2
-				addObj(unsafe.Pointer(C.nox_server_rewardgen_activateMarker_4F0720(C.int(uintptr(v10)), v14)))
+				addObj(unsafe.Pointer(nox_server_rewardgen_activateMarker_4F0720(C.int(uintptr(v10)), v14)))
 			}
-			C.nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(v10))
+			nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(v10))
 		}
 	} else {
 		v33 := AsObjectP(v2).InitData
@@ -751,11 +751,11 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 					it := &items[v42]
 					n := int(it.Count)
 					for v41 := 0; v41 < n; v41++ {
-						v35 := unsafe.Pointer(C.nox_xxx_newObjectWithTypeInd_4E3450(C.int(it.TypeInd)))
+						v35 := unsafe.Pointer(nox_xxx_newObjectWithTypeInd_4E3450(int(it.TypeInd)))
 						if v35 != nil {
 							if uint32(AsObjectP(v35).ObjClass)&0x13001000 != 0 {
 								attrs.Modifiers = it.Mods
-								C.nox_xxx_modifSetItemAttrs_4E4990((*C.nox_object_t)(v35), (*C.int)(unsafe.Pointer(attrs)))
+								nox_xxx_modifSetItemAttrs_4E4990((*C.nox_object_t)(v35), (*C.int)(unsafe.Pointer(attrs)))
 							}
 							xfer := uint32(uintptr(AsObjectP(v35).Xfer))
 							if xfer == fnSpell {
@@ -765,7 +765,7 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 								*(*uint8)(AsObjectP(v35).UseData.Ptr) = byte(it.Param)
 							}
 							if xfer == fnGuide {
-								C.strcpy((*C.char)(AsObjectP(v35).UseData.Ptr), C.nox_xxx_getUnitNameByThingType_4E3A80(C.int(it.Param)))
+								C.strcpy((*C.char)(AsObjectP(v35).UseData.Ptr), nox_xxx_getUnitNameByThingType_4E3A80(int(it.Param)))
 							}
 							addObj(v35)
 						}
@@ -778,13 +778,13 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 
 //export nox_xxx_addItemToShopSession_50EE00
 func nox_xxx_addItemToShopSession_50EE00(a1 *C.nox_trade_session_t, a2 C.float) *C.nox_trade_item_t {
-	v3 := (*C.nox_trade_item_t)(C.nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(C.nox_alloc_tradeItems_2386496)))
+	v3 := (*C.nox_trade_item_t)(nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(C.nox_alloc_tradeItems_2386496)))
 	if v3 != nil {
 		v3.item = (*C.nox_object_t)(u32Ptr(math.Float32bits(float32(a2))))
 		v3.cost = C.uint32_t(nox_xxx_shopGetItemCost_50E3D0(1, a1, a2))
-		v4 := uint32(C.sub_50EEC0(v3))
+		v4 := uint32(sub_50EEC0(v3))
 		if a1.shop_items != nil {
-			if v4 <= uint32(C.sub_50EEC0(a1.shop_items)) {
+			if v4 <= uint32(sub_50EEC0(a1.shop_items)) {
 				v3.prev = nil
 				v3.next = a1.shop_items
 				a1.shop_items.prev = v3
@@ -792,7 +792,7 @@ func nox_xxx_addItemToShopSession_50EE00(a1 *C.nox_trade_session_t, a2 C.float) 
 			} else {
 				v5 := a1.shop_items
 				for i := v5.next; i != nil; i = v5.next {
-					if v4 <= uint32(C.sub_50EEC0(i)) {
+					if v4 <= uint32(sub_50EEC0(i)) {
 						break
 					}
 					v5 = v5.next
@@ -816,18 +816,18 @@ func nox_xxx_addItemToShopSession_50EE00(a1 *C.nox_trade_session_t, a2 C.float) 
 //export sub_50F3A0
 func sub_50F3A0(a1 *C.nox_trade_session_t) {
 	for i := a1.offer1; i != nil; i = i.next {
-		C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(u32Ptr(uint32(a1.player1))), i.item, 1)
+		nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(u32Ptr(uint32(a1.player1))), i.item, 1)
 	}
-	C.nox_xxx_playerAddGold_4FA590(C.int(a1.player1), C.int(*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj1))).InitData)))
-	C.sub_50F450(C.int(a1.player1))
+	nox_xxx_playerAddGold_4FA590(C.int(a1.player1), C.int(*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj1))).InitData)))
+	sub_50F450(C.int(a1.player1))
 	for j := a1.offer2; j != nil; j = j.next {
-		C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(u32Ptr(uint32(a1.player2))), j.item, 1)
+		nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(u32Ptr(uint32(a1.player2))), j.item, 1)
 	}
-	C.nox_xxx_playerAddGold_4FA590(C.int(a1.player2), C.int(*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData)))
-	C.sub_50F450(C.int(a1.player2))
-	C.sub_50F490(a1, C.int(a1.player1))
-	C.sub_50F490(a1, C.int(a1.player2))
-	C.sub_510000(a1)
+	nox_xxx_playerAddGold_4FA590(C.int(a1.player2), C.int(*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData)))
+	sub_50F450(C.int(a1.player2))
+	sub_50F490(a1, C.int(a1.player1))
+	sub_50F490(a1, C.int(a1.player2))
+	sub_510000(a1)
 }
 
 //export nox_xxx_tradeAccept_50F5A0
@@ -839,21 +839,21 @@ func nox_xxx_tradeAccept_50F5A0(a1 *C.nox_trade_session_t, a2 C.int) {
 		a1.accept2 = 1
 	}
 	if uint8(AsObjectP(u32Ptr(uint32(v2))).ObjClass)&4 != 0 {
-		C.sub_50F720(C.int(v2), a1)
+		sub_50F720(C.int(v2), a1)
 	}
 	v3 := a1.player2
 	if uint8(AsObjectP(u32Ptr(uint32(v3))).ObjClass)&4 != 0 {
-		C.sub_50F720(C.int(v3), a1)
+		sub_50F720(C.int(v3), a1)
 	}
 	if a1.accept1 == 1 && a1.accept2 == 1 {
 		sub_50F790(a1, C.int(a1.player2), a1.offer1)
 		sub_50F790(a1, C.int(a1.player1), a1.offer2)
 		sub_50F7F0(C.int(a1.player2), C.int(a1.gold_obj1))
 		sub_50F7F0(C.int(a1.player1), C.int(a1.gold_obj2))
-		C.sub_50F6B0(a1.offer1)
+		sub_50F6B0(a1.offer1)
 		v7 := a1.offer2
 		a1.offer1 = nil
-		C.sub_50F6B0(v7)
+		sub_50F6B0(v7)
 		a1.offer2 = nil
 		*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj1))).InitData) = 0
 		*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData) = 0
@@ -862,9 +862,9 @@ func nox_xxx_tradeAccept_50F5A0(a1 *C.nox_trade_session_t, a2 C.int) {
 		if a1.is_shop == 1 {
 			v6 := a1.player1
 			if uint8(AsObjectP(u32Ptr(uint32(v6))).ObjClass)&4 != 0 {
-				C.sub_50F6E0(C.int(v6))
+				sub_50F6E0(C.int(v6))
 			} else {
-				C.sub_50F6E0(C.int(a1.player2))
+				sub_50F6E0(C.int(a1.player2))
 			}
 		} else {
 			sub_50F3A0(a1)
@@ -876,15 +876,15 @@ func nox_xxx_tradeAccept_50F5A0(a1 *C.nox_trade_session_t, a2 C.int) {
 func sub_50F790(a1 *C.nox_trade_session_t, a2 C.int, a3 *C.nox_trade_item_t) {
 	for i := a3; i != nil; i = i.next {
 		if uint8(AsObjectP(intPtr(a2)).ObjClass)&4 != 0 {
-			C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(intPtr(a2)), i.item, 1)
+			nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(intPtr(a2)), i.item, 1)
 		} else {
 			v4 := nox_xxx_addItemToShopSession_50EE00(a1, C.float(math.Float32frombits(uint32(uintptr(unsafe.Pointer(i.item))))))
 			if v4 != nil {
 				v5 := a1.player1
 				if uint8(AsObjectP(u32Ptr(uint32(v5))).ObjClass)&4 != 0 {
-					C.sub_50F2B0(C.int(v5), v4)
+					sub_50F2B0(C.int(v5), v4)
 				} else {
-					C.sub_50F2B0(C.int(a1.player2), v4)
+					sub_50F2B0(C.int(a1.player2), v4)
 				}
 			}
 		}
@@ -894,7 +894,7 @@ func sub_50F790(a1 *C.nox_trade_session_t, a2 C.int, a3 *C.nox_trade_item_t) {
 //export sub_50F7F0
 func sub_50F7F0(a1, a2 C.int) *C.uint32_t {
 	if uint8(AsObjectP(intPtr(a1)).ObjClass)&4 != 0 {
-		return (*C.uint32_t)(unsafe.Pointer(C.nox_xxx_playerAddGold_4FA590(a1, C.int(*(*uint32)(AsObjectP(intPtr(a2)).InitData)))))
+		return (*C.uint32_t)(unsafe.Pointer(nox_xxx_playerAddGold_4FA590(a1, C.int(*(*uint32)(AsObjectP(intPtr(a2)).InitData)))))
 	}
 	return (*C.uint32_t)(intPtr(a1))
 }
@@ -908,24 +908,24 @@ func sub_50FB90(a1 *C.nox_trade_session_t) *C.uint32_t {
 	}
 	v3 := AsObjectP(u32Ptr(uint32(a1.gold_obj1))).InitData
 	if isP1 != 0 {
-		C.nox_xxx_playerAddGold_4FA590(C.int(a1.player1), C.int(*(*int32)(v3)))
+		nox_xxx_playerAddGold_4FA590(C.int(a1.player1), C.int(*(*int32)(v3)))
 	}
 	*(*uint32)(v3) = 0
 	v4 := u32Ptr(uint32(a1.player2))
 	v5 := AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData
 	if uint8(AsObjectP(v4).ObjClass)&4 != 0 {
-		C.nox_xxx_playerAddGold_4FA590(C.int(a1.player2), C.int(*(*int32)(v5)))
+		nox_xxx_playerAddGold_4FA590(C.int(a1.player2), C.int(*(*int32)(v5)))
 	}
 	*(*uint32)(v5) = 0
-	a1.gold1 = C.uint32_t(C.sub_50FD20(a1, C.int(a1.player1)))
-	res := uint32(C.sub_50FD20(a1, C.int(a1.player2)))
+	a1.gold1 = C.uint32_t(sub_50FD20(a1, C.int(a1.player1)))
+	res := uint32(sub_50FD20(a1, C.int(a1.player2)))
 	a1.gold2 = C.uint32_t(res)
 	v8 := uint32(a1.gold1)
 	if res <= v8 {
 		if res < v8 {
 			v12 := v8 - res
 			if uint8(AsObjectP(u32Ptr(uint32(a1.player2))).ObjClass)&4 != 0 {
-				v13 := uint32(C.nox_xxx_playerGetGold_4FA6B0(C.int(a1.player2)))
+				v13 := uint32(nox_xxx_playerGetGold_4FA6B0(C.int(a1.player2)))
 				delta := v12
 				if v13 < v12 {
 					delta = v13
@@ -933,7 +933,7 @@ func sub_50FB90(a1 *C.nox_trade_session_t) *C.uint32_t {
 				a1.gold2 += C.uint32_t(delta)
 				g2 := AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData
 				*(*uint32)(g2) = *(*uint32)(g2) + delta
-				return (*C.uint32_t)(unsafe.Pointer(C.nox_xxx_playerSubGold_4FA5D0(C.int(a1.player2), C.uint(delta))))
+				return (*C.uint32_t)(unsafe.Pointer(nox_xxx_playerSubGold_4FA5D0(C.int(a1.player2), C.uint(delta))))
 			}
 			a1.gold2 = C.uint32_t(v8)
 			g2 := AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData
@@ -944,7 +944,7 @@ func sub_50FB90(a1 *C.nox_trade_session_t) *C.uint32_t {
 	}
 	v9 := res - v8
 	if uint8(AsObjectP(u32Ptr(uint32(a1.player1))).ObjClass)&4 != 0 {
-		v10 := uint32(C.nox_xxx_playerGetGold_4FA6B0(C.int(a1.player1)))
+		v10 := uint32(nox_xxx_playerGetGold_4FA6B0(C.int(a1.player1)))
 		delta := v9
 		if v10 < v9 {
 			delta = v10
@@ -952,7 +952,7 @@ func sub_50FB90(a1 *C.nox_trade_session_t) *C.uint32_t {
 		a1.gold1 += C.uint32_t(delta)
 		g1 := AsObjectP(u32Ptr(uint32(a1.gold_obj1))).InitData
 		*(*uint32)(g1) = *(*uint32)(g1) + delta
-		return (*C.uint32_t)(unsafe.Pointer(C.nox_xxx_playerSubGold_4FA5D0(C.int(a1.player1), C.uint(delta))))
+		return (*C.uint32_t)(unsafe.Pointer(nox_xxx_playerSubGold_4FA5D0(C.int(a1.player1), C.uint(delta))))
 	}
 	a1.gold1 = C.uint32_t(v9 + v8)
 	g1 := AsObjectP(u32Ptr(uint32(a1.gold_obj1))).InitData
@@ -962,19 +962,19 @@ func sub_50FB90(a1 *C.nox_trade_session_t) *C.uint32_t {
 
 //export nox_xxx_tradeP2PAddOfferMB_50FE20
 func nox_xxx_tradeP2PAddOfferMB_50FE20(a1 *C.nox_trade_session_t, a2 C.int) C.int {
-	v2 := C.sub_50FFE0(a1.offer1, a2)
+	v2 := sub_50FFE0(a1.offer1, a2)
 	var v3 uint32
 	if v2 != nil {
 		v3 = uint32(a1.player1)
 	} else {
-		v2 = C.sub_50FFE0(a1.offer2, a2)
+		v2 = sub_50FFE0(a1.offer2, a2)
 		if v2 == nil {
 			return 0
 		}
 		v3 = uint32(a1.player2)
 	}
 	if uint8(AsObjectP(u32Ptr(v3)).ObjClass)&4 != 0 {
-		C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(u32Ptr(v3)), v2.item, 1)
+		nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(u32Ptr(v3)), v2.item, 1)
 	} else {
 		v5 := nox_xxx_addItemToShopSession_50EE00(a1, C.float(math.Float32frombits(uint32(uintptr(unsafe.Pointer(v2.item))))))
 		if v5 != nil {
@@ -982,7 +982,7 @@ func nox_xxx_tradeP2PAddOfferMB_50FE20(a1 *C.nox_trade_session_t, a2 C.int) C.in
 			if uint8(AsObjectP(u32Ptr(v6)).ObjClass)&4 == 0 {
 				v6 = uint32(a1.player2)
 			}
-			C.sub_50F2B0(C.int(v6), v5)
+			sub_50F2B0(C.int(v6), v5)
 		}
 	}
 	if v2.next != nil {
@@ -1010,17 +1010,17 @@ func nox_xxx_tradeP2PAddOfferMB_50FE20(a1 *C.nox_trade_session_t, a2 C.int) C.in
 		a1.accept1 = 1
 	}
 	if uint8(AsObjectP(v9).ObjClass)&4 != 0 {
-		C.nox_xxx_tradeP2PUpdStuff_50FA00(C.int(a1.player1), a1)
-		C.sub_50FF90(C.int(a1.player1), C.int(uintptr(unsafe.Pointer(a1))), C.int(uintptr(unsafe.Pointer(v2.item))))
-		C.sub_50F720(C.int(a1.player1), a1)
+		nox_xxx_tradeP2PUpdStuff_50FA00(C.int(a1.player1), a1)
+		sub_50FF90(C.int(a1.player1), C.int(uintptr(unsafe.Pointer(a1))), C.int(uintptr(unsafe.Pointer(v2.item))))
+		sub_50F720(C.int(a1.player1), a1)
 	}
 	v10 := u32Ptr(uint32(a1.player2))
 	if uint8(AsObjectP(v10).ObjClass)&4 != 0 {
-		C.nox_xxx_tradeP2PUpdStuff_50FA00(C.int(a1.player2), a1)
-		C.sub_50FF90(C.int(a1.player2), C.int(uintptr(unsafe.Pointer(a1))), C.int(uintptr(unsafe.Pointer(v2.item))))
-		C.sub_50F720(C.int(a1.player2), a1)
+		nox_xxx_tradeP2PUpdStuff_50FA00(C.int(a1.player2), a1)
+		sub_50FF90(C.int(a1.player2), C.int(uintptr(unsafe.Pointer(a1))), C.int(uintptr(unsafe.Pointer(v2.item))))
+		sub_50F720(C.int(a1.player2), a1)
 	}
-	C.nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_tradeItems_2386496), unsafe.Pointer(v2))
+	nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_tradeItems_2386496), unsafe.Pointer(v2))
 	return 1
 }
 
@@ -1051,10 +1051,10 @@ func sub_5108D0(a1, a2, a3 C.int) *C.uint32_t {
 		v9 := AsObjectP(result).HealthData
 		if (v9 != nil && v9.Cur != v9.Max && v9.Max != 0) || v3 != 0 {
 			pkt.Cost = uint32(nox_xxx_shopGetItemCost_50E3D0(2, (*C.nox_trade_session_t)(intPtr(a2)), C.float(math.Float32frombits(uint32(uintptr(result))))))
-			res := C.nox_xxx_netSendPacket0_4E5420(C.int(asPlayerUpdate(v5).Player.PlayerInd), unsafe.Pointer(pkt), 8, 0, 1)
+			res := nox_xxx_netSendPacket0_4E5420(C.int(asPlayerUpdate(v5).Player.PlayerInd), unsafe.Pointer(pkt), 8, 0, 1)
 			return (*C.uint32_t)(intPtr(res))
 		}
-		C.nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 0, 0)
+		nox_xxx_aud_501960(925, (*C.nox_object_t)(p1), 0, 0)
 	}
 	return (*C.uint32_t)(result)
 }
@@ -1062,7 +1062,7 @@ func sub_5108D0(a1, a2, a3 C.int) *C.uint32_t {
 //export sub_510AE0
 func sub_510AE0(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 	p1 := unsafe.Pointer(a1)
-	result := u32Ptr(uint32(C.nox_xxx_playerGetGold_4FA6B0(C.int(uintptr(p1)))))
+	result := u32Ptr(uint32(nox_xxx_playerGetGold_4FA6B0(C.int(uintptr(p1)))))
 	v4 := unsafe.Pointer(AsObjectP(p1).InvFirstItem)
 	v5 := AsObjectP(p1).UpdateData
 	if v4 != nil {
@@ -1074,18 +1074,18 @@ func sub_510AE0(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 			}
 		}
 		v6 := nox_xxx_shopGetItemCost_50E3D0(2, (*C.nox_trade_session_t)(intPtr(a2)), C.float(math.Float32frombits(uint32(uintptr(v4)))))
-		C.nox_xxx_playerSubGold_4FA5D0(C.int(uintptr(p1)), C.uint(v6))
-		C.nox_xxx_unitSetHP_4E4560((*C.nox_object_t)(v4), C.uint16_t(AsObjectP(v4).HealthData.Max))
+		nox_xxx_playerSubGold_4FA5D0(C.int(uintptr(p1)), C.uint(v6))
+		nox_xxx_unitSetHP_4E4560((*C.nox_object_t)(v4), C.uint16_t(AsObjectP(v4).HealthData.Max))
 		plInd := C.int(asPlayerUpdate(v5).Player.PlayerInd)
-		C.nox_xxx_itemReportHealth_4D87A0(plInd, (*C.nox_object_t)(v4))
+		nox_xxx_itemReportHealth_4D87A0(plInd, (*C.nox_object_t)(v4))
 		if uint32(AsObjectP(v4).ObjClass)&0x1000 != 0 && uint32(AsObjectP(v4).ObjSubClass)&0x47F0000 != 0 {
 			v8 := AsObjectP(v4).UseData.Ptr
-			if C.nox_xxx_rechargeItem_53C520(C.int(uintptr(v4)), 100) != 0 {
-				C.nox_xxx_netReportCharges_4D82B0(plInd, (*C.nox_object_t)(v4), C.char((*mapWeaponUse)(v8).Current), C.char((*mapWeaponUse)(v8).Limit))
+			if nox_xxx_rechargeItem_53C520(C.int(uintptr(v4)), 100) != 0 {
+				nox_xxx_netReportCharges_4D82B0(plInd, (*C.nox_object_t)(v4), C.char((*mapWeaponUse)(v8).Current), C.char((*mapWeaponUse)(v8).Limit))
 			}
 		}
-		C.sub_4D8870(plInd, C.int(uintptr(p1)))
-		C.nox_xxx_aud_501960(803, (*C.nox_object_t)(p1), 2, C.int(AsObjectP(p1).NetCode))
+		sub_4D8870(plInd, C.int(uintptr(p1)))
+		nox_xxx_aud_501960(803, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 	}
 	return (*C.uint32_t)(result)
 }
@@ -1093,7 +1093,7 @@ func sub_510AE0(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 //export sub_510D10
 func sub_510D10(a1 *C.int, a2, a3 C.int, a4 C.uint) {
 	p1 := unsafe.Pointer(a1)
-	C.nox_xxx_playerGetGold_4FA6B0(C.int(uintptr(p1)))
+	nox_xxx_playerGetGold_4FA6B0(C.int(uintptr(p1)))
 	v5 := AsObjectP(p1).UpdateData
 	if a4 != 0 {
 		for v6 := C.uint(0); ; {
@@ -1107,14 +1107,14 @@ func sub_510D10(a1 *C.int, a2, a3 C.int, a4 C.uint) {
 					return
 				}
 			}
-			C.sub_4ED0C0((*C.nox_object_t)(p1), (*C.nox_object_t)(v7))
-			C.nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(v7))
+			sub_4ED0C0((*C.nox_object_t)(p1), (*C.nox_object_t)(v7))
+			nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(v7))
 			v8 := nox_xxx_shopGetItemCost_50E3D0(0, (*C.nox_trade_session_t)(intPtr(a2)), C.float(math.Float32frombits(uint32(uintptr(v7)))))
-			C.nox_xxx_playerAddGold_4FA590(C.int(uintptr(p1)), v8)
-			C.sub_4D8870(C.int(asPlayerUpdate(v5).Player.PlayerInd), C.int(uintptr(p1)))
+			nox_xxx_playerAddGold_4FA590(C.int(uintptr(p1)), v8)
+			sub_4D8870(C.int(asPlayerUpdate(v5).Player.PlayerInd), C.int(uintptr(p1)))
 			v6++
 			if v6 >= a4 {
-				C.nox_xxx_aud_501960(307, (*C.nox_object_t)(p1), 2, C.int(AsObjectP(p1).NetCode))
+				nox_xxx_aud_501960(307, (*C.nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 				return
 			}
 		}
@@ -1125,7 +1125,7 @@ func sub_510D10(a1 *C.int, a2, a3 C.int, a4 C.uint) {
 func nox_xxx_shopCancelSession_510DC0(a1p unsafe.Pointer) {
 	a1 := (*C.nox_trade_session_t)(a1p)
 	if a1.is_shop != 0 {
-		C.nox_xxx_shopExit_50F4C0(a1)
+		nox_xxx_shopExit_50F4C0(a1)
 	} else {
 		sub_50F3A0(a1)
 	}

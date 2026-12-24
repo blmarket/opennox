@@ -126,7 +126,7 @@ func nox_xxx_updateMonsterGenerator_54E930(a1 *C.uint32_t) C.char {
 							var a2 C.float2
 							v4 = uint32(nox_xxx_mobGeneratorPick_54EBA0(a1, &a2, v12))
 							if v4 == 1 {
-								res := C.nox_xxx_mobGeneratorSpawn_54F070(C.int(uintptr(p1)), C.int(uintptr(unsafe.Pointer(&a2))), v12)
+								res := nox_xxx_mobGeneratorSpawn_54F070(C.int(uintptr(p1)), C.int(uintptr(unsafe.Pointer(&a2))), v12)
 								v4 = uint32(uintptr(unsafe.Pointer(res))) & 0xFF
 								v2.LastFrame = gameFrame()
 							}
@@ -227,7 +227,7 @@ func nox_xxx_mgenSetCreaturePos_54ED50(a1 C.int, a2 *C.float2, a3, a4 C.int) C.i
 				a2.field_4 = v6
 				a1a.field_0 = C.float(AsObjectP(p3).PosVec.X - float32(a1a.field_0))
 				a1a.field_4 = C.float(AsObjectP(p3).PosVec.Y - float32(a1a.field_4))
-				v7 := uint16(C.nox_xxx_math_509ED0(&a1a))
+				v7 := uint16(nox_xxx_math_509ED0(&a1a))
 				obj4.Direction1 = server.Dir16(v7)
 				obj4.Direction2 = server.Dir16(v7)
 				return 1
@@ -240,7 +240,7 @@ func nox_xxx_mgenSetCreaturePos_54ED50(a1 C.int, a2 *C.float2, a3, a4 C.int) C.i
 		}
 		v10.field_0 = C.float(AsObjectP(p3).PosVec.X - obj1.PosVec.X)
 		v10.field_4 = C.float(AsObjectP(p3).PosVec.Y - obj1.PosVec.Y)
-		v7 := uint16(C.nox_xxx_math_509ED0((*C.float2)(unsafe.Pointer(&v10))))
+		v7 := uint16(nox_xxx_math_509ED0((*C.float2)(unsafe.Pointer(&v10))))
 		obj4.Direction1 = server.Dir16(v7)
 		obj4.Direction2 = server.Dir16(v7)
 		return 1
@@ -473,14 +473,14 @@ func sub_550580(a1 *C.int2, a2 *C.float) C.int {
 	a4.field_C = C.float(v16) + a1a.field_4
 	a2a.field_0 = C.float((v6 + v5) * 0.70710677)
 	a2a.field_4 = C.float((v6 - v5) * 0.70710677)
-	v9 := uint8(C.sub_550CB0(&a1a, &a2a))
+	v9 := uint8(sub_550CB0(&a1a, &a2a))
 	if v7.HasA != 0 {
 		if v9&v7.MaskA == 0 {
 			a5.field_0 = C.float(float64(a2a.field_0) + 16.263456)
 			v10 := float64(a2a.field_4) - 16.263456
 			a5.field_4 = C.float(v10)
 			a5.field_4 = C.float(v10 + float64(v7.OffA))
-			if C.sub_550A10(C.int(uintptr(p2)), &a1a, &a3, &a4, &a5, C.float(v7.LenA)) != 0 {
+			if sub_550A10(C.int(uintptr(p2)), &a1a, &a3, &a4, &a5, C.float(v7.LenA)) != 0 {
 				v2 = 1
 			}
 		}
@@ -488,7 +488,7 @@ func sub_550580(a1 *C.int2, a2 *C.float) C.int {
 	if v7.HasB != 0 && v9&v7.MaskB == 0 {
 		a5 = a2a
 		a5.field_0 = a2a.field_0 + C.float(v7.OffB)
-		if C.sub_550760(C.int(uintptr(p2)), &a1a, &a3, &a4, &a5, C.float(v7.LenB)) != 0 {
+		if sub_550760(C.int(uintptr(p2)), &a1a, &a3, &a4, &a5, C.float(v7.LenB)) != 0 {
 			v2 = 1
 		}
 	}
@@ -719,7 +719,7 @@ func sub_551250(a1 C.uint, a2 *C.float, a3 C.int) {
 				v29.field_0 = C.float(v10 / float64(v39))
 				v29.field_4 = v29.field_4 / C.float(v39)
 				var v33 C.float2
-				if C.sub_5516A0(&v37, &a3a, &v33, 1, 1) == 1 {
+				if sub_5516A0(&v37, &a3a, &v33, 1, 1) == 1 {
 					dy := float64(v33.field_4) - float64(v31)
 					dx := float64(v33.field_0) - float64(v30)
 					v13 := math.Sqrt(dy*dy + dx*dx)
@@ -793,7 +793,7 @@ func sub_551960(a1, a2, a3 *C.float4, a4 *C.float2) C.int {
 	if float64(a2.field_0) < float64(a3.field_0) || float64(a2.field_8) > float64(a3.field_8) ||
 		float64(a2.field_4) < float64(a3.field_4) || float64(a2.field_C) > float64(a3.field_C) {
 		var a3a [2]C.float2
-		v5 := int(C.sub_5516A0(a1, a3, &a3a[0], 2, 0)) - 1
+		v5 := int(sub_5516A0(a1, a3, &a3a[0], 2, 0)) - 1
 		if v5 != 0 {
 			if v5 == 1 {
 				a4.field_0 = C.float(float64(a3a[1].field_0+a3a[0].field_0) * 0.5)

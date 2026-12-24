@@ -16,7 +16,7 @@ func sub_418800(a1, a2 *C.wchar2_t, a3 C.int) {
 	if a1 == nil {
 		return
 	}
-	C.nox_wcsncpy(a1, a2, 20)
+	nox_wcsncpy(a1, a2, 20)
 	team := (*C.nox_team_t)(unsafe.Pointer(a1))
 	team.name[20] = 0
 	team.field_68 = C.uint32_t(a3)
@@ -30,7 +30,7 @@ func set_one_bitmask_flag_by_name_4239C0(name *C.char, bitmask *C.uint32_t, allo
 		if n == nil {
 			return 0
 		}
-		if C.nox_strcmpi(n, name) == 0 {
+		if nox_strcmpi(n, name) == 0 {
 			*bitmask |= C.uint32_t(1) << (uint32(i) & 31)
 			return 1
 		}

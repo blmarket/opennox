@@ -28,7 +28,7 @@ import (
 func nox_xxx_gameSetMapPath_409D70(a1 *C.char) *C.char {
 	// Sets the map path, and the map name (without the 4 bytes of its extension, at 0x85B3FC+36).
 	path := (*C.char)(memmap.PtrOff(0x5D4594, 2598188))
-	res := C.nox_strcmpi(path, a1)
+	res := nox_strcmpi(path, a1)
 	if res == 0 {
 		return nil
 	}

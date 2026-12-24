@@ -31,12 +31,12 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 	ud := (*server.PlayerUpdateData)(obj.UpdateData)
 	v19 := ud.Player.Info()
 	if a2 != 0 {
-		C.nox_xxx_removePoison_4EE9D0(obj3)
-		C.nox_xxx_unitHPsetOnMax_4EE6F0(a1)
+		nox_xxx_removePoison_4EE9D0(obj3)
+		nox_xxx_unitHPsetOnMax_4EE6F0(a1)
 		nox_xxx_playerManaRefresh_4EECF0(a1)
 	}
 	nox_xxx_playerCancelAbils_4FC180(obj3)
-	C.sub_4D7E50(obj3)
+	sub_4D7E50(obj3)
 	ud.Field78 = 0
 	ud.Field79 = 0
 	obj.Field541 = 0
@@ -63,7 +63,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 	ud.Field18 = hp32
 	obj.ObjFlags &= 0xFFEB3FE7
 	nox_xxx_playerSetState_4FA020(obj3, 13)
-	C.nox_xxx_unitClearBuffs_4FF580(obj3)
+	nox_xxx_unitClearBuffs_4FF580(obj3)
 	ud.Field47_0 = 0
 	ud.SpellCastStart = 0
 	ud.TrapSpells = [5]uint32{}
@@ -71,33 +71,33 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 	ud.HarpoonBolt = nil
 	ud.HarpoonTarg = nil
 	ud.Field67 = 0
-	C.sub_4F7950(obj3)
+	sub_4F7950(obj3)
 	obj.Obj130 = nil
 	if noxflags.HasGame(0x2000) {
-		C.sub_4DE4D0(C.char(ud.Player.PlayerInd))
+		sub_4DE4D0(C.char(ud.Player.PlayerInd))
 	}
 	pl := ud.Player
 	ret := uint8(uintptr(unsafe.Pointer(pl)))
 	if pl != nil && pl.Field4700 == 0 {
-		C.nox_xxx_netReportTotalHealth_4D85C0(C.int(pl.PlayerInd), (*C.uint32_t)(p3))
-		C.nox_xxx_netReportTotalMana_4D88C0(C.int(ud.Player.PlayerInd), a1)
+		nox_xxx_netReportTotalHealth_4D85C0(C.int(pl.PlayerInd), (*C.uint32_t)(p3))
+		nox_xxx_netReportTotalMana_4D88C0(C.int(ud.Player.PlayerInd), a1)
 		if a3 != 0 {
-			ret = uint8(C.nox_xxx_netSendPlayerRespawn_4EFC30(a1, 0))
+			ret = uint8(nox_xxx_netSendPlayerRespawn_4EFC30(a1, 0))
 		} else {
 			for item := obj.InvFirstItem; item != nil; {
 				next := item.InvNextItem
 				itemP := item.CObj()
-				if C.sub_53E2D0(C.int(uintptr(itemP))) != 0 || (item.ObjFlags&0x100) == 0 ||
-					((item.ObjClass&0x2000000) != 0 && (C.nox_xxx_unitArmorInventoryEquipFlags_415C70((*C.nox_object_t)(itemP))&0x808) != 0) {
-					C.nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(itemP))
+				if sub_53E2D0(C.int(uintptr(itemP))) != 0 || (item.ObjFlags&0x100) == 0 ||
+					((item.ObjClass&0x2000000) != 0 && (nox_xxx_unitArmorInventoryEquipFlags_415C70((*C.nox_object_t)(itemP))&0x808) != 0) {
+					nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(itemP))
 				}
 				item = next
 			}
-			C.nox_xxx_netSendPlayerRespawn_4EFC30(a1, 1)
+			nox_xxx_netSendPlayerRespawn_4EFC30(a1, 1)
 			csUC1, freeUC1 := alloc.CString("UserColor1")
-			v10 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csUC1)))
+			v10 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csUC1)))
 			freeUC1()
-			v11 := (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v10))
+			v11 := (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v10))
 			v18, freeV18 := alloc.New(server.ModifierInitData{})
 			defer freeV18()
 
@@ -105,63 +105,63 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 			if noxflags.HasGame(2560) || pl.PlayerClass() != 0 {
 				if (pl.ArmorEquip & 0x400) == 0 {
 					v18.Modifiers[0] = nil
-					v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(uint32(v11.Index()) + uint32(v19.Colors.Shirt1))))
-					v18.Modifiers[2] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(uint32(v11.Index()) + uint32(v19.Colors.Shirt2))))
+					v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shirt1))))
+					v18.Modifiers[2] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shirt2))))
 					v18.Modifiers[3] = nil
 					cs, freeCs := alloc.CString("StreetShirt")
-					C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
+					nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
 					freeCs()
 				}
 			}
 			if (ud.Player.ArmorEquip & 4) == 0 {
 				v18.Modifiers[0] = nil
-				v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(uint32(v11.Index()) + uint32(v19.Colors.Pants))))
+				v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Pants))))
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				cs, freeCs := alloc.CString("StreetPants")
-				C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
+				nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				freeCs()
 			}
 			if (ud.Player.ArmorEquip & 1) == 0 {
-				v18.Modifiers[0] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(uint32(v11.Index()) + uint32(v19.Colors.Shoes2))))
-				v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(C.int(uint32(v11.Index()) + uint32(v19.Colors.Shoes1))))
+				v18.Modifiers[0] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shoes2))))
+				v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shoes1))))
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				cs, freeCs := alloc.CString("StreetSneakers")
-				C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
+				nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				freeCs()
 			}
 			if noxflags.HasGame(2048) {
 				csAQ, freeAQ := alloc.CString("ArmorQuality1")
-				v13 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csAQ)))
+				v13 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csAQ)))
 				freeAQ()
-				v18.Modifiers[0] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v13))
+				v18.Modifiers[0] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v13))
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				if ud.Player.PlayerClass() != 0 {
 					v18.Modifiers[1] = nil
 				} else {
 					csM1, freeM1 := alloc.CString("Material1")
-					v14 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csM1)))
+					v14 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csM1)))
 					freeM1()
-					v18.Modifiers[1] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v14))
+					v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v14))
 				}
 				namePtr := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(206376+4*uint32(ud.Player.PlayerClass()))))
-				r := C.nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
+				r := nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				ret = uint8(uintptr(unsafe.Pointer(r)))
-			} else if noxflags.HasGame(4096) && C.sub_4CFE00() >= 0 {
+			} else if noxflags.HasGame(4096) && sub_4CFE00() >= 0 {
 				v18.Modifiers[0] = nil
 				v18.Modifiers[1] = nil
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				if ud.Player.PlayerClass() == 1 {
 					csR1, freeR1 := alloc.CString("Replenishment1")
-					v15 := C.nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
+					v15 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
 					freeR1()
-					v18.Modifiers[2] = (*server.ModifierEff)(C.nox_xxx_modifGetDescById_413330(v15))
+					v18.Modifiers[2] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v15))
 				}
 				namePtr := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(206388+4*uint32(ud.Player.PlayerClass()))))
-				r := C.nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
+				r := nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
 				ret = uint8(uintptr(unsafe.Pointer(r)))
 			} else {
 				cls := uint8(ud.Player.PlayerClass())
@@ -169,16 +169,16 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 				if cls != 0 {
 					if cls == 1 {
 						cs, freeCs := alloc.CString("WizardRobe")
-						r := C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), nil, 1, 0)
+						r := nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), nil, 1, 0)
 						freeCs()
 						ret = uint8(uintptr(unsafe.Pointer(r)))
 					}
 				} else {
 					cs1, freeCs1 := alloc.CString("Longsword")
-					C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs1)), nil, 1, 0)
+					nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs1)), nil, 1, 0)
 					freeCs1()
 					cs2, freeCs2 := alloc.CString("WoodenShield")
-					r := C.nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs2)), nil, 1, 0)
+					r := nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs2)), nil, 1, 0)
 					freeCs2()
 					ret = uint8(uintptr(unsafe.Pointer(r)))
 				}
@@ -197,8 +197,8 @@ func nox_xxx_unitInitPlayer_4EFE80(a1p *C.nox_object_t) C.char {
 	obj := AsObjectP(p1)
 	a1 := C.int(uintptr(p1))
 	ud := (*server.PlayerUpdateData)(obj.UpdateData)
-	v2 := C.nox_object_getGold_4FA6D0(a1p)
-	C.nox_xxx_playerSubGold_4FA5D0(a1, C.uint(v2))
+	v2 := nox_object_getGold_4FA6D0(a1p)
+	nox_xxx_playerSubGold_4FA5D0(a1, C.uint(v2))
 	sub_4EF140(a1)
 	pl := (*C.nox_playerInfo)(ud.Player.C())
 	nox_xxx_spellAwardAll1_4EFD80(pl)
@@ -207,7 +207,7 @@ func nox_xxx_unitInitPlayer_4EFE80(a1p *C.nox_object_t) C.char {
 	nox_xxx_spellAwardAll3_4EFE10((*C.nox_playerInfo)(ud.Player.C()))
 	if noxflags.HasGame(4096) {
 		cs, freeCs := alloc.CString("QuestGameStartingExtraLives")
-		v4 := float32(C.nox_xxx_gamedataGetFloat_419D40((*C.char)(unsafe.Pointer(cs))))
+		v4 := float32(nox_xxx_gamedataGetFloat_419D40((*C.char)(unsafe.Pointer(cs))))
 		freeCs()
 		ud.Field80 = uint32(nox_float2int(C.float(v4)))
 	}
@@ -229,19 +229,19 @@ func sub_4EFF10(a1 C.int) C.int {
 	v2 := ud.ManaMax
 	ud.ManaCur = v2
 	ud.ManaPrev = v2
-	C.nox_xxx_protectPlayerHPMana_56F870(C.int(ud.Player.ProtUnitManaCur), C.ushort(v2))
+	nox_xxx_protectPlayerHPMana_56F870(C.int(ud.Player.ProtUnitManaCur), C.ushort(v2))
 	ud.TrapSpells = [5]uint32{}
 	ud.TrapSpellsCnt &^= 0xFF
-	C.nox_xxx_unitHPsetOnMax_4EE6F0(a1)
+	nox_xxx_unitHPsetOnMax_4EE6F0(a1)
 	obj.Field541 = 0
 	obj.ObjFlags &= 0xFFEB3FE7
 	nox_xxx_playerSetState_4FA020(obj1, 13)
-	C.nox_xxx_unitClearBuffs_4FF580(obj1)
+	nox_xxx_unitClearBuffs_4FF580(obj1)
 	nox_xxx_playerCancelSpells_4FEAE0(obj1)
-	C.nox_xxx_removePoison_4EE9D0(obj1)
-	C.sub_4F7950(obj1)
-	C.nox_xxx_netReportTotalHealth_4D85C0(C.int(ud.Player.PlayerInd), (*C.uint32_t)(p1))
-	C.nox_xxx_netReportTotalMana_4D88C0(C.int(ud.Player.PlayerInd), a1)
+	nox_xxx_removePoison_4EE9D0(obj1)
+	sub_4F7950(obj1)
+	nox_xxx_netReportTotalHealth_4D85C0(C.int(ud.Player.PlayerInd), (*C.uint32_t)(p1))
+	nox_xxx_netReportTotalMana_4D88C0(C.int(ud.Player.PlayerInd), a1)
 	obj.Obj130 = nil
 	const magic = uint32(0xDEADFACE) // -559023410
 	ud.Player.Field3664 = magic
@@ -265,19 +265,19 @@ func nox_server_rewardgen_activateMarker_4F0720(a1 C.int, a2 C.uint) *C.uint32_t
 	}
 	switch int32(r.Field212) {
 	case 1:
-		if C.nox_common_randomInt_415FA0(0, 100) > 75 {
+		if nox_common_randomInt_415FA0(0, 100) > 75 {
 			return nil
 		}
 	case 2:
-		if C.nox_common_randomInt_415FA0(0, 100) > 50 {
+		if nox_common_randomInt_415FA0(0, 100) > 50 {
 			return nil
 		}
 	case 3:
-		if C.nox_common_randomInt_415FA0(0, 100) > 25 {
+		if nox_common_randomInt_415FA0(0, 100) > 25 {
 			return nil
 		}
 	case 4:
-		if C.nox_common_randomInt_415FA0(0, 100) > 5 {
+		if nox_common_randomInt_415FA0(0, 100) > 5 {
 			return nil
 		}
 	}
@@ -291,7 +291,7 @@ func nox_server_rewardgen_activateMarker_4F0720(a1 C.int, a2 C.uint) *C.uint32_t
 	if v6 == 0 {
 		return nil
 	}
-	v9 := uint32(C.nox_common_randomInt_415FA0(1, C.int(v6)))
+	v9 := uint32(nox_common_randomInt_415FA0(1, int(v6)))
 	v11 := uint32(0)
 	v14 := uint32(a2)
 	for i := uint(0); i < 8; i++ {
@@ -308,21 +308,21 @@ func nox_server_rewardgen_activateMarker_4F0720(a1 C.int, a2 C.uint) *C.uint32_t
 	case 1:
 		return nox_xxx_rewardSpellBook_4F09F0(a1, a2)
 	case 2:
-		return C.nox_xxx_rewardAbilityBook_4F0C70(a1)
+		return nox_xxx_rewardAbilityBook_4F0C70(a1)
 	case 4:
 		return nox_xxx_rewardFieldGuide_4F0D20(a1, a2)
 	case 8:
-		return (*C.uint32_t)(intPtr(C.nox_xxx_rewardMakeWeapon_4F14E0(a1, a2)))
+		return (*C.uint32_t)(intPtr(nox_xxx_rewardMakeWeapon_4F14E0(a1, a2)))
 	case 0x10:
-		return C.nox_xxx_rewardMakeArmor_4F0E80(a1, a2)
+		return nox_xxx_rewardMakeArmor_4F0E80(a1, a2)
 	case 0x20:
-		return C.nox_xxx_createGem_4F1D30(a1, a2)
+		return nox_xxx_createGem_4F1D30(a1, a2)
 	case 0x40:
-		return C.nox_xxx_rewardMakePotion_4F1C40(a1, a2)
+		return nox_xxx_rewardMakePotion_4F1C40(a1, a2)
 	case 0x80:
-		return C.nox_xxx_createGem2_4F1F00(a1, a2)
+		return nox_xxx_createGem2_4F1F00(a1, a2)
 	default:
-		return C.nox_xxx_createGem_4F1D30(a1, a2)
+		return nox_xxx_createGem_4F1D30(a1, a2)
 	}
 }
 
@@ -340,7 +340,7 @@ func nox_xxx_rewardSpellBook_4F09F0(a1 C.int, a2 C.uint) *C.uint32_t {
 		if v3 == 0 {
 			return nil
 		}
-		v5 := int32(C.nox_common_randomInt_415FA0(0, C.int(v3-1)))
+		v5 := int32(nox_common_randomInt_415FA0(0, int(v3-1)))
 		v6 := int32(0)
 		found := false
 		for v7 := int32(0); v7 < int32(len(r.Spells)); v7++ {
@@ -373,7 +373,7 @@ func nox_xxx_rewardSpellBook_4F09F0(a1 C.int, a2 C.uint) *C.uint32_t {
 		if v11 == 0 {
 			return nil
 		}
-		v14 := int32(C.nox_common_randomInt_415FA0(0, C.int(v11-1)))
+		v14 := int32(nox_common_randomInt_415FA0(0, int(v11-1)))
 		v15 := int32(0)
 		v16 := uintptr(0)
 		if memmap.Uint32(0x587000, 207108) == 0 {
@@ -398,9 +398,9 @@ func nox_xxx_rewardSpellBook_4F09F0(a1 C.int, a2 C.uint) *C.uint32_t {
 		return nil
 	}
 	var bookName string
-	if C.nox_xxx_playerCheckSpellClass_57AEA0(1, C.int(v9)) != 0 || C.nox_xxx_playerCheckSpellClass_57AEA0(2, C.int(v9)) != 0 {
-		if C.nox_xxx_playerCheckSpellClass_57AEA0(1, C.int(v9)) != 0 {
-			if C.nox_xxx_playerCheckSpellClass_57AEA0(2, C.int(v9)) != 0 {
+	if nox_xxx_playerCheckSpellClass_57AEA0(1, C.int(v9)) != 0 || nox_xxx_playerCheckSpellClass_57AEA0(2, C.int(v9)) != 0 {
+		if nox_xxx_playerCheckSpellClass_57AEA0(1, C.int(v9)) != 0 {
+			if nox_xxx_playerCheckSpellClass_57AEA0(2, C.int(v9)) != 0 {
 				return nil
 			}
 			bookName = "ConjurerSpellBook"
@@ -411,7 +411,7 @@ func nox_xxx_rewardSpellBook_4F09F0(a1 C.int, a2 C.uint) *C.uint32_t {
 		bookName = "CommonSpellBook"
 	}
 	cs, freeCs := alloc.CString(bookName)
-	result := C.nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs)))
+	result := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs)))
 	freeCs()
 	if result == nil {
 		return nil
@@ -449,7 +449,7 @@ func nox_server_rewardGen_pickRandomSlots_4F0B60(a1 C.uint) C.int {
 			v9[v3] = 50.0
 		}
 	}
-	v4 := int32(C.nox_common_randomInt_415FA0(0, 200))
+	v4 := int32(nox_common_randomInt_415FA0(0, 200))
 	v7 := float64(0.0)
 	for v5 := 0; v5 < 5; v5++ {
 		v7 += float64(v9[v5])
@@ -475,7 +475,7 @@ func nox_xxx_rewardFieldGuide_4F0D20(a1 C.int, a2 C.uint) *C.uint32_t {
 		if v3 == 0 {
 			return nil
 		}
-		v6 := int32(C.nox_common_randomInt_415FA0(0, C.int(v3-1)))
+		v6 := int32(nox_common_randomInt_415FA0(0, int(v3-1)))
 		v7 := int32(0)
 		found := false
 		for v8 := int32(0); v8 < int32(len(r.Guides)); v8++ {
@@ -508,7 +508,7 @@ func nox_xxx_rewardFieldGuide_4F0D20(a1 C.int, a2 C.uint) *C.uint32_t {
 		if v11 == 0 {
 			return nil
 		}
-		v14 := int32(C.nox_common_randomInt_415FA0(0, C.int(v11-1)))
+		v14 := int32(nox_common_randomInt_415FA0(0, int(v11-1)))
 		v15 := int32(0)
 		v16 := uintptr(0)
 		if memmap.Uint32(0x587000, 207796) == 0 {
@@ -533,11 +533,11 @@ func nox_xxx_rewardFieldGuide_4F0D20(a1 C.int, a2 C.uint) *C.uint32_t {
 		return nil
 	}
 	cs, freeCs := alloc.CString("FieldGuide")
-	result := C.nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs)))
+	result := nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs)))
 	freeCs()
 	if result != nil {
 		v20 := (*C.char)(AsObjectP(unsafe.Pointer(result)).UseData.Ptr)
-		v21 := C.nox_xxx_guideNameByN_427230(C.int(v9))
+		v21 := nox_xxx_guideNameByN_427230(C.int(v9))
 		C.strcpy(v20, v21)
 	}
 	return (*C.uint32_t)(unsafe.Pointer(result))

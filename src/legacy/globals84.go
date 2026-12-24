@@ -174,7 +174,7 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	}
 	p := unsafe.Pointer(a1)
 	tm := asTeamP(p)
-	n := uint8(C.nox_wcslen(a1))
+	n := uint8(nox_wcslen(a1))
 	size := 2*int(n) + 18
 	buf := C.calloc(1, C.size_t(size))
 	b := unsafe.Slice((*byte)(buf), size)

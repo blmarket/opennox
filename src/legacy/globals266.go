@@ -171,9 +171,9 @@ func nox_xxx_strikeMechGolem_549960(a1 C.float) C.int {
 func sub_549E00(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	pos := unsafe.Pointer(&AsObjectP(p1).PosVec)
-	C.nox_xxx_mapPushUnitsAround_52E040(pos, 150.0, 10.0, 150.0, (*C.nox_object_t)(p1), 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(pos, 150.0, 10.0, 150.0, (*C.nox_object_t)(p1), 0, 0)
 	nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(pos), 150.0, 10.0, 148, 7, (*nox_object_t)(p1), nil)
-	C.nox_xxx_netSparkExplosionFx_5231B0((*C.float)(pos), C.char(255-256))
+	nox_xxx_netSparkExplosionFx_5231B0((*C.float)(pos), C.char(255-256))
 	nox_xxx_aud_501960(42, (*nox_object_t)(p1), 0, 0)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 	return 1
@@ -182,14 +182,14 @@ func sub_549E00(a1 C.int) C.int {
 //export sub_549E70
 func sub_549E70(a1 C.int) C.int {
 	p1 := intPtr(a1)
-	C.nox_xxx_netSendPointFx_522FF0(C.char(129-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+	nox_xxx_netSendPointFx_522FF0(C.char(129-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 	return 1
 }
 
 //export sub_54A250
 func sub_54A250(a1 C.int) C.int {
 	p1 := intPtr(a1)
-	C.nox_xxx_netSendPointFx_522FF0(C.char(129-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+	nox_xxx_netSendPointFx_522FF0(C.char(129-256), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 	return 1
 }
 
@@ -211,7 +211,7 @@ func nox_xxx_findObjectAtCursor_54AF40(a1p *nox_object_t) *nox_object_t {
 
 //export nox_xxx_dieGameBall_54E620
 func nox_xxx_dieGameBall_54E620(a1 C.int) C.int {
-	return C.sub_417F50(a1)
+	return sub_417F50(a1)
 }
 
 //export sub_54E810
@@ -362,10 +362,10 @@ func sub_551A90(a1 *C.float2, a2 *C.float4) C.int {
 
 //export nox_xxx_protect_56F240
 func nox_xxx_protect_56F240() C.int {
-	return C.sub_56FF80(1, -1)
+	return sub_56FF80(1, -1)
 }
 
 //export nox_xxx_j_inventoryNameSignInit_467460
 func nox_xxx_j_inventoryNameSignInit_467460() C.int {
-	return C.nox_xxx_inventoryNameSignInit_4671E0()
+	return nox_xxx_inventoryNameSignInit_4671E0()
 }

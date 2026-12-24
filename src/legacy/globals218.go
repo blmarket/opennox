@@ -137,7 +137,7 @@ func sub_451BE0(a1 C.int) C.int {
 	}
 	v7 := unsafe.Pointer(&si.List[0])
 	sub_425770(v7)
-	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(v4), (*C.nox_list_item_t)(v7))
+	nox_common_list_append_4258E0((*C.nox_list_item_t)(v4), (*C.nox_list_item_t)(v7))
 	result := C.int(ev.Field56)
 	ev.Active++
 	v9 := C.int(ev.Active)
@@ -177,7 +177,7 @@ func sub_452510(a3 C.int) {
 		}
 		si.State = si.Field32
 	}
-	if C.sub_452580((*C.uint32_t)(p)) == 0 {
+	if sub_452580((*C.uint32_t)(p)) == 0 {
 		sub_4523D0(p)
 	}
 }

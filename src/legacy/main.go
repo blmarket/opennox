@@ -55,11 +55,11 @@ func Nox_xxx_initSinCosTables_414C90() {
 }
 
 func Nox_xxx_loadMapCycle_4D0A30() {
-	C.nox_xxx_loadMapCycle_4D0A30()
+	nox_xxx_loadMapCycle_4D0A30()
 }
 
 func Nox_xxx_mapSelectFirst_4D0E00() {
-	C.nox_xxx_mapSelectFirst_4D0E00()
+	nox_xxx_mapSelectFirst_4D0E00()
 }
 
 func Sub_4134D0() {
@@ -67,7 +67,7 @@ func Sub_4134D0() {
 }
 
 func Sub_413920() {
-	C.sub_413920()
+	sub_413920()
 }
 
 func Sub_431380() {
@@ -99,7 +99,7 @@ func Sub_451970() {
 }
 
 func Sub_431270() {
-	C.sub_431270()
+	sub_431270()
 }
 
 func Sub_4875F0() {

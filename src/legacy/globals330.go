@@ -42,14 +42,14 @@ func g330PushAction(a1 C.int, act int) unsafe.Pointer {
 func nox_xxx_TODOsomeCallingMeleeAttack_531B40(a1, a2 C.int) *C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v2 := uintptr(uint32(uintptr(AsObjectP(p1).UpdateData)))
-	if C.nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29) == 0 {
+	if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29) == 0 {
 		if r := nox_xxx_mobCastRelated2_540D90(a1, a2); r != 0 {
 			return (*C.int)(unsafe.Pointer(uintptr(uint32(r))))
 		}
 	}
 	if nox_xxx_monsterCanShoot_534280(a1) != 0 {
 		v4 := nox_xxx_monsterCanMelee_534220(a1)
-		if v4 != 0 && float64(C.nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))))) <
+		if v4 != 0 && float64(nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))))) <
 			float64(asMonsterUpdate(unsafe.Pointer(v2)).MonsterDef.MissileAttackRange212)*0.5 {
 			return nox_xxx_monsterAction_531C60(a1, a2)
 		}
@@ -117,7 +117,7 @@ func nox_xxx_mobActionFightStart_531E20(a1 C.uint32_t) C.int {
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(v1).ScriptChangeFocus), unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy), p1, 13)
 	asMonsterUpdate(v1).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v1).StatusFlags) | 0x100)
 	nox_xxx_frameCounterSetCopy_5281E0()
-	C.nox_xxx_unitUpdateSightMB_5281F0((*C.nox_object_t)(p1))
+	nox_xxx_unitUpdateSightMB_5281F0((*C.nox_object_t)(p1))
 	return sub_534750(C.int(a1))
 }
 
@@ -135,7 +135,7 @@ func nox_xxx_mobActionFight_531EC0(a1 C.int) C.char {
 	if enemy := uint32(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy))); enemy != 0 {
 		v2.Args[2] = uintptr(s.Frame())
 		if nox_xxx_checkIsKillable_528190((*C.nox_object_t)(unsafe.Pointer(uintptr(enemy)))) != 0 {
-			if C.nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29) == 0 {
+			if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29) == 0 {
 				if r := nox_xxx_monsterBuffSelf_540B90(a1); r != 0 {
 					return C.char(r)
 				}
@@ -212,7 +212,7 @@ func nox_xxx_mobActionMelee1_532130(a1 C.int) *C.int {
 	*memmap.PtrFloat32(0x5D4594, 2487952) = rad + 1.0
 	C.g330_units_in_rect_532390(v14, a1)
 	if C.dword_5d4594_2487948 != 0 &&
-		C.nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(C.dword_5d4594_2487948)))) == 0 &&
+		nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(C.dword_5d4594_2487948)))) == 0 &&
 		uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
 		if v6 := uintptr(asMonsterUpdate(v1).Field516); v6 != 0 && (uint32(AsObjectP(unsafe.Pointer(v6)).ObjSubClass)>>8)&0x40 != 0 {
 			v8 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
@@ -384,7 +384,7 @@ func nox_xxx_mobActionMissileAtt_532610(a1 C.int) C.char {
 			v19 := v16*memmap.Float32(0x587000, 194140+v11) + AsObjectP(p1).PosVec.Y
 			v24.field_8 = C.float(v17 + v20)
 			v24.field_C = C.float(v19 + v21)
-			if C.nox_xxx_mapTraceRay_535250(v24, nil, nil, 5) != 0 {
+			if nox_xxx_mapTraceRay_535250(v24, nil, nil, 5) != 0 {
 				nox_xxx_createAt_4DAA50(v6, (*nox_object_t)(p1), C.float(v17), C.float(v19))
 				AsObjectP(p6).VelVec.X = v20
 				AsObjectP(p6).VelVec.Y = v21

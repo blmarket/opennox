@@ -88,13 +88,13 @@ func Nox_xxx_monsterListFree_5174F0() {
 	nox_xxx_monsterListFree_5174F0()
 }
 func Nox_client_countSaveFiles_4DC550() int {
-	return int(C.nox_client_countSaveFiles_4DC550())
+	return int(nox_client_countSaveFiles_4DC550())
 }
 func Sub_4A7A60(a1 int) {
 	sub_4A7A60(C.int(a1))
 }
 func Nox_client_lockScreenBriefing_450160(a1 int, a2 int, a3 int) {
-	C.nox_client_lockScreenBriefing_450160(C.int(a1), C.int(a2), C.char(a3))
+	nox_client_lockScreenBriefing_450160(C.int(a1), C.int(a2), C.char(a3))
 }
 func Sub_43E8C0(a1 int) {
 	sub_43E8C0(C.int(a1))

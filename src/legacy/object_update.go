@@ -172,22 +172,22 @@ func Nox_call_objectType_parseUpdate_go(a1 unsafe.Pointer, a2 string, a3 unsafe.
 	return int(C.nox_call_objectType_parseUpdate_go((*[0]byte)(a1), cstr, a3))
 }
 func Nox_xxx_questCheckSecretArea_421C70(a1 *server.Object) {
-	C.nox_xxx_questCheckSecretArea_421C70(asObjectC(a1))
+	nox_xxx_questCheckSecretArea_421C70(asObjectC(a1))
 }
 func Nox_xxx_playerCanMove_4F9BC0(a1 *server.Object) int {
 	return int(nox_xxx_playerCanMove_4F9BC0(asObjectC(a1)))
 }
 func Sub_4F9AB0(a1 *server.Object) int {
-	return int(C.sub_4F9AB0(asObjectC(a1)))
+	return int(sub_4F9AB0(asObjectC(a1)))
 }
 func Nox_xxx_playerConfusedGetDirection_4F7A40(a1 *server.Object) server.Dir16 {
 	return server.Dir16(nox_xxx_playerConfusedGetDirection_4F7A40(asObjectC(a1)))
 }
 func Nox_xxx_playerAttack_538960(a1 *server.Object) int {
-	return int(C.nox_xxx_playerAttack_538960(asObjectC(a1)))
+	return int(nox_xxx_playerAttack_538960(asObjectC(a1)))
 }
 func Nox_xxx_playerRespawn_4F7EF0(a1 *server.Object) {
-	C.nox_xxx_playerRespawn_4F7EF0(asObjectC(a1))
+	nox_xxx_playerRespawn_4F7EF0(asObjectC(a1))
 }
 func Sub_4F9E10(a1 *server.Object) int {
 	return int(sub_4F9E10(asObjectC(a1)))
@@ -208,16 +208,16 @@ func Nox_xxx_checkWinkFlags_4F7DF0(a1 *server.Object) int {
 	return int(nox_xxx_checkWinkFlags_4F7DF0(asObjectC(a1)))
 }
 func Nox_xxx_playerInputAttack_4F9C70(a1 *server.Object) {
-	C.nox_xxx_playerInputAttack_4F9C70(asObjectC(a1))
+	nox_xxx_playerInputAttack_4F9C70(asObjectC(a1))
 }
 func Nox_xxx_playerSubStamina_4F7D30(a1 *server.Object, a2 int) int {
 	return int(nox_xxx_playerSubStamina_4F7D30(asObjectC(a1), C.int(a2)))
 }
 func Nox_xxx_playerDoSchedSpell_4FB0E0(a1 *server.Object, a2 *server.Object) {
-	C.nox_xxx_playerDoSchedSpell_4FB0E0(asObjectC(a1), asObjectC(a2))
+	nox_xxx_playerDoSchedSpell_4FB0E0(asObjectC(a1), asObjectC(a2))
 }
 func Nox_xxx_playerDoSchedSpellQueue_4FB1D0(a1 *server.Object, a2 *server.Object) {
-	C.nox_xxx_playerDoSchedSpellQueue_4FB1D0(asObjectC(a1), asObjectC(a2))
+	nox_xxx_playerDoSchedSpellQueue_4FB1D0(asObjectC(a1), asObjectC(a2))
 }
 func Sub_4E7540(a1 *server.Object, a2 *server.Object) {
 	sub_4E7540(asObjectC(a1), asObjectC(a2))
@@ -226,7 +226,7 @@ func Nox_xxx_playerCheckStrength_4F3180(a1 *server.Object, a2 *server.Object) bo
 	return bool(nox_xxx_playerCheckStrength_4F3180(asObjectC(a1), asObjectC(a2)))
 }
 func Nox_xxx_unitDamageClear_4EE5E0(a1 *server.Object, a2 int) {
-	C.nox_xxx_unitDamageClear_4EE5E0(asObjectC(a1), C.int(a2))
+	nox_xxx_unitDamageClear_4EE5E0(asObjectC(a1), C.int(a2))
 }
 func Nox_xxx_unitAdjustHP_4EE460(a1 *server.Object, a2 int) {
 	nox_xxx_unitAdjustHP_4EE460(asObjectC(a1), C.int(a2))
@@ -238,5 +238,5 @@ func Sub_4D79C0(a1 *server.Object) {
 	sub_4D79C0(asObjectC(a1))
 }
 func Sub_4D7480(a1 *server.Object) {
-	C.sub_4D7480(asObjectC(a1))
+	sub_4D7480(asObjectC(a1))
 }

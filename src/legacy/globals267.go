@@ -22,7 +22,7 @@ import (
 
 //export nox_xxx_dropAnkhTradable_4EE370
 func nox_xxx_dropAnkhTradable_4EE370(a1, a2 C.int, a3 *C.int) C.int {
-	return C.nox_xxx_dropDefault_4ED290((*C.nox_object_t)(intPtr(a1)), (*C.nox_object_t)(intPtr(a2)), (*C.float2)(unsafe.Pointer(a3)))
+	return nox_xxx_dropDefault_4ED290((*C.nox_object_t)(intPtr(a1)), (*C.nox_object_t)(intPtr(a2)), (*C.float2)(unsafe.Pointer(a3)))
 }
 
 //export nox_xxx_unitAdjustHP_4EE460
@@ -43,7 +43,7 @@ func nox_xxx_unitAdjustHP_4EE460(unitp *nox_object_t, dv C.int) {
 		if set > int32(max) {
 			val = max
 		}
-		C.nox_xxx_unitSetHP_4E4560(unitp, C.ushort(val))
+		nox_xxx_unitSetHP_4E4560(unitp, C.ushort(val))
 		if uint8(AsObjectP(unit).ObjClass)&2 != 0 {
 			nox_xxx_mobInformOwnerHP_4EE4C0(unitp)
 		}
@@ -56,7 +56,7 @@ func nox_xxx_unitHPsetOnMax_4EE6F0(unit C.int) {
 		p := intPtr(unit)
 		v1 := AsObjectP(p).HealthData
 		if v1 != nil {
-			C.nox_xxx_unitSetHP_4E4560((*nox_object_t)(p), C.ushort(v1.Max))
+			nox_xxx_unitSetHP_4E4560((*nox_object_t)(p), C.ushort(v1.Max))
 			hp := AsObjectP(p).HealthData
 			hp.Field2 = hp.Cur
 			if uint8(AsObjectP(p).ObjClass)&2 != 0 {
@@ -73,7 +73,7 @@ func nox_xxx_spellBuffOff_4FF5B0(a1p *nox_object_t, a2 C.int) C.int {
 	result := uint32(1) << uint(a2)
 	v3 := obj1.Buffs
 	if v3&result != 0 {
-		C.nox_xxx_setUnitBuffFlags_4E48F0(C.int(uintptr(p1)), C.int(v3&^result))
+		nox_xxx_setUnitBuffFlags_4E48F0(C.int(uintptr(p1)), C.int(v3&^result))
 		result = 0
 		obj1.BuffsDur[a2] = 0
 		obj1.BuffsPower[a2] = 0
@@ -106,10 +106,10 @@ func nox_xxx_updateUnitBuffs_4FF620(a1p *nox_object_t) {
 						} else if v1 == 16 {
 							obj1.Obj130 = nil
 							obj1.Field131 = 13
-							C.nox_xxx_unitDamageClear_4EE5E0(a1p, 9999999)
+							nox_xxx_unitDamageClear_4EE5E0(a1p, 9999999)
 							nox_xxx_aud_501960(779, a1p, 0, 0)
 							if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
-								C.nox_xxx_playerIncrementElimDeath_4D8D40(C.int(uintptr(p1)))
+								nox_xxx_playerIncrementElimDeath_4D8D40(C.int(uintptr(p1)))
 								nox_xxx_netReportLesson_4D8EF0(a1p)
 							}
 						}
@@ -282,7 +282,7 @@ func nox_xxx_updatePush_53B030(a1 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	ud := (*pushUpdateData)(obj1.UpdateData)
-	C.nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&obj1.PosVec), C.float(ud.Force), 0, C.float(ud.Radius), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&obj1.PosVec), C.float(ud.Force), 0, C.float(ud.Radius), nil, 0, 0)
 }
 
 //export nox_xxx_updateElevatorShaft_53B380
@@ -610,10 +610,10 @@ func nox_xxx_fnPentagramTeleport_53C060(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	if uint32(math.Float32frombits(uint32(obj1.ObjClass)))&0x420000 == 0 {
-		C.nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
+		nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
 		nox_xxx_aud_501960(147, (*nox_object_t)(p1), 0, 0)
 		nox_xxx_teleportToMB_4E7190((*C.uint8_t)(p1), (*C.float)(intPtr(a2)))
-		C.nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
+		nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
 		nox_xxx_aud_501960(147, (*nox_object_t)(p1), 0, 0)
 	}
 }

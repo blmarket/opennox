@@ -197,7 +197,7 @@ func sub_4A7B40(a1 *C.char) C.int {
 		if name == nil {
 			return 1
 		}
-		if C.nox_strcmpi(name, a1) == 0 {
+		if nox_strcmpi(name, a1) == 0 {
 			*memmap.PtrUint32(0x5D4594, 1308184) = memmap.Uint32(0x587000, off+4)
 			return 1
 		}

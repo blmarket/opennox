@@ -367,7 +367,7 @@ func Nox_xxx_monsterRemoveMonitors_4E7B60(a1 *server.Object, a2 *server.Object) 
 	nox_xxx_monsterRemoveMonitors_4E7B60(asObjectC(a1), asObjectC(a2))
 }
 func Sub_4ED0C0(a1 *server.Object, a2 *server.Object) {
-	C.sub_4ED0C0(asObjectC(a1), asObjectC(a2))
+	sub_4ED0C0(asObjectC(a1), asObjectC(a2))
 }
 func Nox_xxx_playerCancelSpells_4FEAE0(a1 *server.Object) {
 	nox_xxx_playerCancelSpells_4FEAE0(asObjectC(a1))
@@ -400,13 +400,13 @@ func Sub_511DE0(a1 *server.Object) {
 	sub_511DE0(asObjectC(a1))
 }
 func Sub_528990(a1 *server.Object) {
-	C.sub_528990(asObjectC(a1))
+	sub_528990(asObjectC(a1))
 }
 func Nox_xxx_unitNewAddShadow_4DA9A0(a1 *server.Object) {
 	nox_xxx_unitNewAddShadow_4DA9A0(asObjectC(a1))
 }
 func Nox_xxx_respawnAdd_4EC5E0(a1 *server.Object) {
-	C.nox_xxx_respawnAdd_4EC5E0(asObjectC(a1))
+	nox_xxx_respawnAdd_4EC5E0(asObjectC(a1))
 }
 func Sub_5117F0(a1 *server.Object) {
 	sub_5117F0(asObjectC(a1))
@@ -418,7 +418,7 @@ func Nox_xxx_unitPostCreateNotify_4E7F10(a1 *server.Object) {
 	nox_xxx_unitPostCreateNotify_4E7F10(asObjectC(a1))
 }
 func Nox_xxx_buffApplyTo_4FF380(a1 *server.Object, a2 server.EnchantID, dur int, power int) {
-	C.nox_xxx_buffApplyTo_4FF380(asObjectC(a1), C.int(a2), C.short(dur), C.char(power))
+	nox_xxx_buffApplyTo_4FF380(asObjectC(a1), C.int(a2), C.short(dur), C.char(power))
 }
 func Nox_xxx_spellBuffOff_4FF5B0(a1 *server.Object, a2 server.EnchantID) {
 	nox_xxx_spellBuffOff_4FF5B0(asObjectC(a1), C.int(a2))
@@ -436,10 +436,10 @@ func Nox_xxx_drop_4ED790(a1 *server.Object, a2 *server.Object, pos types.Pointf)
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	return int(C.nox_xxx_drop_4ED790(asObjectC(a1), asObjectC(a2), (*C.float2)(unsafe.Pointer(cpos))))
+	return int(nox_xxx_drop_4ED790(asObjectC(a1), asObjectC(a2), (*C.float2)(unsafe.Pointer(cpos))))
 }
 func Nox_xxx_dropAllItems_4EDA40(a1 *server.Object) {
-	C.nox_xxx_dropAllItems_4EDA40((*C.uint)(a1.CObj()))
+	nox_xxx_dropAllItems_4EDA40((*C.uint)(a1.CObj()))
 }
 
 func Get_nox_objectDropAudEvent_4EE2F0() unsafe.Pointer {
@@ -458,7 +458,7 @@ func Nox_object_getGold_4FA6D0(obj *server.Object) int {
 	return int(nox_object_getGold_4FA6D0(asObjectC(obj)))
 }
 func Nox_object_setGold_4FA620(obj *server.Object, v int) {
-	C.nox_object_setGold_4FA620(asObjectC(obj), C.int(v))
+	nox_object_setGold_4FA620(asObjectC(obj), C.int(v))
 }
 func Nox_xxx_script_forcedialog_548CD0(obj, obj2 *server.Object) {
 	nox_xxx_script_forcedialog_548CD0(asObjectC(obj), asObjectC(obj2))
@@ -492,19 +492,19 @@ func Nox_xxx_monsterGoPatrol_515680(obj *server.Object, p1, p2 types.Pointf, dis
 	p.P1 = p1
 	p.P2 = p2
 	p.Dist = dist
-	C.nox_xxx_monsterGoPatrol_515680(asObjectC(obj), unsafe.Pointer(p))
+	nox_xxx_monsterGoPatrol_515680(asObjectC(obj), unsafe.Pointer(p))
 }
 func Nox_xxx_monsterActionMelee_515A30(obj *server.Object, pos types.Pointf) {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = pos
-	C.nox_xxx_monsterActionMelee_515A30(asObjectC(obj), (*C.float2)(unsafe.Pointer(cp)))
+	nox_xxx_monsterActionMelee_515A30(asObjectC(obj), (*C.float2)(unsafe.Pointer(cp)))
 }
 func Nox_xxx_monsterMissileAttack_515B80(obj *server.Object, pos types.Pointf) {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = pos
-	C.nox_xxx_monsterMissileAttack_515B80(asObjectC(obj), (*C.float2)(unsafe.Pointer(cp)))
+	nox_xxx_monsterMissileAttack_515B80(asObjectC(obj), (*C.float2)(unsafe.Pointer(cp)))
 }
 
 func Sub_516090(obj *server.Object, df int) {
@@ -516,11 +516,11 @@ func Nox_xxx_monsterCanCast_534300(obj *server.Object) bool {
 }
 
 func Nox_xxx_playerTryEquip_4F2F70(obj, item *server.Object) bool {
-	return C.nox_xxx_playerTryEquip_4F2F70(asObjectC(obj), asObjectC(item)) != 0
+	return nox_xxx_playerTryEquip_4F2F70(asObjectC(obj), asObjectC(item)) != 0
 }
 
 func Nox_xxx_playerTryDequip_4F2FB0(obj, item *server.Object) bool {
-	return C.nox_xxx_playerTryDequip_4F2FB0(asObjectC(obj), asObjectC(item)) != 0
+	return nox_xxx_playerTryDequip_4F2FB0(asObjectC(obj), asObjectC(item)) != 0
 }
 
 func Nox_xxx_inventoryPutImpl_4F3070(obj, item *server.Object, a3 int) {
@@ -528,7 +528,7 @@ func Nox_xxx_inventoryPutImpl_4F3070(obj, item *server.Object, a3 int) {
 }
 
 func Nox_xxx_orderUnit_533900(owner, obj *server.Object, order uint32) {
-	C.nox_xxx_orderUnit_533900(asObjectC(owner), asObjectC(obj), C.int(order))
+	nox_xxx_orderUnit_533900(asObjectC(owner), asObjectC(obj), C.int(order))
 }
 
 func Sub_4E9A30(a1, a2 *server.Object) bool {
@@ -543,5 +543,5 @@ func Nox_xxx_mapPushUnitsAround_52E040(pos types.Pointf, a2 float32, a3 float32,
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	C.nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(cpos), C.float(a2), C.float(a3), C.float(a4), asObjectC(a5), C.int(a6), C.int(a7))
+	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(cpos), C.float(a2), C.float(a3), C.float(a4), asObjectC(a5), C.int(a6), C.int(a7))
 }

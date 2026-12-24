@@ -85,12 +85,12 @@ func nox_xxx_scriptPrepareFoundUnit_511D70(obj *nox_object_t) C.int {
 	list := (*C.uint32_t)(memmap.PtrOff(0x5D4594, 2386820))
 	if v := sub_511DC0(); v != 0 {
 		*(*uint32)(intPtr(v)) = a1
-		return C.sub_511CB0(list, v)
+		return sub_511CB0(list, v)
 	}
 	last := C.int(memmap.Uint32(0x5D4594, 2386824))
 	*(*uint32)(intPtr(last)) = a1
-	C.sub_511CE0(list, last)
-	return C.sub_511CB0(list, last)
+	sub_511CE0(list, last)
+	return sub_511CB0(list, last)
 }
 
 // playerNames are the names of players (of the list at 1599676).

@@ -428,7 +428,7 @@ func nox_xxx_collide_548740() {
 		if v1 > 6 || v1 == 0 {
 			ccall.CallIntInt3(AsObjectP(p1).Collide, int(u1), int(v1), int(uintptr(unsafe.Pointer(&i.normal))))
 			if i.obj2 != 0 {
-				C.nox_xxx_collide_4FDF90(C.int(u1), C.int(i.obj2))
+				nox_xxx_collide_4FDF90(C.int(u1), C.int(i.obj2))
 			}
 		}
 		v2 := uint32(i.obj2)
@@ -441,7 +441,7 @@ func nox_xxx_collide_548740() {
 			v3.field_0 = -i.normal.field_0
 			v3.field_4 = -i.normal.field_4
 			ccall.CallIntInt3(AsObjectP(p2).Collide, int(v2), int(u1), int(uintptr(unsafe.Pointer(&v3))))
-			C.nox_xxx_collide_4FDF90(C.int(v2), C.int(u1))
+			nox_xxx_collide_4FDF90(C.int(v2), C.int(u1))
 			if uint8(AsObjectP(p1).ObjFlags)&8 != 0 {
 				nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p2))
 			} else if uint8(AsObjectP(p2).ObjFlags)&8 != 0 {
@@ -666,7 +666,7 @@ func sub_549690(a1, a2 C.int) C.int {
 	if v2.MeleeAttackPoisonChange136 != 0 {
 		v3 := asMonsterUpdate(obj1.UpdateData).MonsterDef
 		if int32(nox_common_randomInt_415FA0(1, 100)) <= int32(v2.MeleeAttackPoisonChange136) {
-			if C.nox_xxx_activatePoison_4EE7E0(a2, C.int(v3.MeleeAttackPoisonStrength140), C.int(v3.MeleeAttackPoisonMax144)) != 0 {
+			if nox_xxx_activatePoison_4EE7E0(a2, C.int(v3.MeleeAttackPoisonStrength140), C.int(v3.MeleeAttackPoisonMax144)) != 0 {
 				return 1
 			}
 		}
@@ -793,7 +793,7 @@ func nox_xxx_strikeGhost_549A60(a1 C.float) C.int {
 		if float64(v12) > 0.0 {
 			nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(&obj1.PosVec)), (*nox_object_t)(v3), C.float(v12))
 		}
-		C.nox_xxx_buffApplyTo_4FF380((*C.nox_object_t)(v3), 5, C.short(2*uint16(gameFPS())), 3)
+		nox_xxx_buffApplyTo_4FF380((*C.nox_object_t)(v3), 5, C.short(2*uint16(gameFPS())), 3)
 		v8 := nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), 25, internCStr("GAME5.c"), 2183)
 		if v8 != nil {
 			(*server.AIStackItem)(v8).Args[0] = uintptr(math.Float32bits(AsObjectP(v3).PosVec.X))
@@ -858,9 +858,9 @@ func sub_549D80(a1 C.int) C.int {
 		v1 = 30
 	}
 	pos := unsafe.Pointer(&AsObjectP(p1).PosVec)
-	C.nox_xxx_mapPushUnitsAround_52E040(pos, 96.0, 10.0, 100.0, (*C.nox_object_t)(p1), 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(pos, 96.0, 10.0, 100.0, (*C.nox_object_t)(p1), 0, 0)
 	nox_xxx_mapDamageUnitsAround_4E25B0((*C.float)(pos), 96.0, 10.0, v1, 7, (*nox_object_t)(p1), nil)
-	C.nox_xxx_netSparkExplosionFx_5231B0((*C.float)(pos), C.char(-128))
+	nox_xxx_netSparkExplosionFx_5231B0((*C.float)(pos), C.char(-128))
 	nox_xxx_aud_501960(42, (*nox_object_t)(p1), 0, 0)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 	return 1

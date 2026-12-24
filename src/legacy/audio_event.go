@@ -49,5 +49,5 @@ func Sub_501C00(p types.Pointf, obj *server.Object) int {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = p
-	return int(C.sub_501C00((*C.float)(unsafe.Pointer(cp)), asObjectC(obj)))
+	return int(sub_501C00((*C.float)(unsafe.Pointer(cp)), asObjectC(obj)))
 }
