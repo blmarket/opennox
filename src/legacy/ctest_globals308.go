@@ -11,23 +11,23 @@ extern nox_list_item_t* nox_common_list_getNextSafe_4258A0(nox_list_item_t* a1);
 import "C"
 import "unsafe"
 
-func ctest308_get_1523024() uint32  { return uint32(C.dword_5d4594_1523024) }
-func ctest308_set_1523024(v uint32) { C.dword_5d4594_1523024 = C.uint32_t(v) }
+func ctest308_get_1523024() uint32  { return uint32(dword_5d4594_1523024) }
+func ctest308_set_1523024(v uint32) { dword_5d4594_1523024 = C.uint32_t(v) }
 
 func ctest308_maplist_ptr() unsafe.Pointer {
-	return unsafe.Pointer(&C.nox_common_maplist)
+	return unsafe.Pointer(&nox_common_maplist)
 }
 
 func ctest308_maplist_clear() {
-	C.nox_common_list_clear_425760(&C.nox_common_maplist)
+	nox_common_list_clear_425760(&nox_common_maplist)
 }
 
 func ctest308_maplist_first() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getFirstSafe_425890(&C.nox_common_maplist))
+	return unsafe.Pointer(nox_common_list_getFirstSafe_425890(&nox_common_maplist))
 }
 
 func ctest308_maplist_next(it unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(it)))
+	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(it)))
 }
 
 func ctest_nox_xxx_updDrawColorlight_4CE390(a1 *uint32, a2 uintptr) int32 {

@@ -38,7 +38,6 @@ func g330PushAction(a1 C.int, act int) unsafe.Pointer {
 	return nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), act, nil, 0)
 }
 
-//export nox_xxx_TODOsomeCallingMeleeAttack_531B40
 func nox_xxx_TODOsomeCallingMeleeAttack_531B40(a1, a2 C.int) *C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v2 := uintptr(uint32(uintptr(AsObjectP(p1).UpdateData)))
@@ -64,7 +63,6 @@ func nox_xxx_TODOsomeCallingMeleeAttack_531B40(a1, a2 C.int) *C.int {
 	return sub_531C10(a1, a2)
 }
 
-//export nox_xxx_monsterAction_531C60
 func nox_xxx_monsterAction_531C60(a1, a2 C.int) *C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
@@ -201,18 +199,18 @@ func nox_xxx_mobActionMelee1_532130(a1 C.int) *C.int {
 			asMonsterUpdate(v1).Field282_0 = 0
 		}
 	}
-	rad := math.Float32frombits(uint32(C.dword_587000_261388))
+	rad := math.Float32frombits(uint32(dword_587000_261388))
 	v14, freeV14 := alloc.New(C.float4{})
 	defer freeV14()
 	v14.field_0 = C.float(AsObjectP(p1).PosVec.X - rad)
 	v14.field_4 = C.float(AsObjectP(p1).PosVec.Y - rad)
 	v14.field_8 = C.float(rad + AsObjectP(p1).PosVec.X)
 	v14.field_C = C.float(rad + AsObjectP(p1).PosVec.Y)
-	C.dword_5d4594_2487948 = 0
+	dword_5d4594_2487948 = 0
 	*memmap.PtrFloat32(0x5D4594, 2487952) = rad + 1.0
 	C.g330_units_in_rect_532390(v14, a1)
-	if C.dword_5d4594_2487948 != 0 &&
-		nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(C.dword_5d4594_2487948)))) == 0 &&
+	if dword_5d4594_2487948 != 0 &&
+		nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(p1), (*C.nox_object_t)(unsafe.Pointer(uintptr(dword_5d4594_2487948)))) == 0 &&
 		uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
 		if v6 := uintptr(asMonsterUpdate(v1).Field516); v6 != 0 && (uint32(AsObjectP(unsafe.Pointer(v6)).ObjSubClass)>>8)&0x40 != 0 {
 			v8 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
@@ -226,7 +224,7 @@ func nox_xxx_mobActionMelee1_532130(a1 C.int) *C.int {
 			}
 			res := g330PushAction(a1, 24)
 			if res != nil {
-				fp := unsafe.Pointer(uintptr(C.dword_5d4594_2487948))
+				fp := unsafe.Pointer(uintptr(dword_5d4594_2487948))
 				(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(AsObjectP(fp).PosVec.X))
 				(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(AsObjectP(fp).PosVec.Y))
 				(*server.AIStackItem)(res).Args[2] = 0
@@ -265,7 +263,7 @@ func sub_532390(a1, a2 C.int) {
 		vx := float64(memmap.Float32(0x587000, off))
 		vy := float64(memmap.Float32(0x587000, off+4))
 		if float64(v8)/float64(v9)*vy+v7*vx > 0.5 {
-			C.dword_5d4594_2487948 = C.uint32_t(a1)
+			dword_5d4594_2487948 = C.uint32_t(a1)
 			*memmap.PtrFloat32(0x5D4594, 2487952) = v9
 		}
 	}

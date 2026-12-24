@@ -11,7 +11,7 @@ static uint32_t pushAddr367(void){return (uint32_t)push367;}
 import "C"
 import "unsafe"
 
-func glyph367() unsafe.Pointer { return unsafe.Pointer(&C.dword_5d4594_2487712) }
+func glyph367() unsafe.Pointer { return unsafe.Pointer(&dword_5d4594_2487712) }
 func dropAddr367() uint32      { return uint32(C.dropAddr367()) }
 func pushAddr367() uint32      { return uint32(C.pushAddr367()) }
 func push367(obj int32, args unsafe.Pointer) {

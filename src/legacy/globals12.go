@@ -31,58 +31,58 @@ import (
 
 //export sub_42EDC0
 func sub_42EDC0() {
-	if C.ptr_5D4594_754088 != nil {
-		C.free(unsafe.Pointer(C.ptr_5D4594_754088))
-		C.ptr_5D4594_754088 = nil
+	if ptr_5D4594_754088 != nil {
+		C.free(unsafe.Pointer(ptr_5D4594_754088))
+		ptr_5D4594_754088 = nil
 	}
-	if C.ptr_5D4594_754092 != nil {
-		C.free(unsafe.Pointer(C.ptr_5D4594_754092))
-		C.ptr_5D4594_754092 = nil
+	if ptr_5D4594_754092 != nil {
+		C.free(unsafe.Pointer(ptr_5D4594_754092))
+		ptr_5D4594_754092 = nil
 	}
 }
 
 //export sub_488BA0
 func sub_488BA0() C.int {
-	if C.dword_5d4594_1193348 != 0 {
-		C.free(intPtr(C.int(C.dword_5d4594_1193348)))
+	if dword_5d4594_1193348 != 0 {
+		C.free(intPtr(C.int(dword_5d4594_1193348)))
 	}
-	C.dword_5d4594_1193348 = 0
+	dword_5d4594_1193348 = 0
 	return 1
 }
 
 //export sub_488B60
 func sub_488B60() C.int {
-	C.dword_5d4594_1193348 = C.uint32_t(uintptr(unsafe.Pointer(nativeAlloc[uint32]())))
+	dword_5d4594_1193348 = C.uint32_t(uintptr(unsafe.Pointer(nativeAlloc[uint32]())))
 	return 1
 }
 
 //export sub_446490
 func sub_446490(a1 C.int) unsafe.Pointer {
-	res := C.dword_5d4594_826036
+	res := dword_5d4594_826036
 	if res != nil {
 		C.free(res)
 		res = intPtr(a1)
 	}
-	C.dword_5d4594_826036 = nil
+	dword_5d4594_826036 = nil
 	*memmap.PtrUint32(0x5D4594, 826040+4*uintptr(uint32(a1))) = 0
 	return res
 }
 
 //export sub_410730
 func sub_410730() *C.nox_wall_secret_t {
-	p := (*C.nox_wall_secret_t)(C.dword_5d4594_251560)
+	p := (*C.nox_wall_secret_t)(dword_5d4594_251560)
 	for p != nil {
 		next := p.next
 		C.free(unsafe.Pointer(p))
 		p = next
 	}
-	C.dword_5d4594_251560 = nil
+	dword_5d4594_251560 = nil
 	return p
 }
 
 //export sub_4107A0
 func sub_4107A0(lpMem unsafe.Pointer) *C.int {
-	res := (*C.int)(C.dword_5d4594_251560)
+	res := (*C.int)(dword_5d4594_251560)
 	if res == nil {
 		return nil
 	}
@@ -94,8 +94,8 @@ func sub_4107A0(lpMem unsafe.Pointer) *C.int {
 			return nil
 		}
 	}
-	if unsafe.Pointer(res) == C.dword_5d4594_251560 {
-		C.dword_5d4594_251560 = intPtr(nox_xxx_wallSecretNext_410790(res))
+	if unsafe.Pointer(res) == dword_5d4594_251560 {
+		dword_5d4594_251560 = intPtr(nox_xxx_wallSecretNext_410790(res))
 	} else {
 		*prev = nox_xxx_wallSecretNext_410790(res)
 	}
@@ -112,8 +112,8 @@ func sub_500790(lpMem unsafe.Pointer) {
 	if q.next != nil {
 		q.next.prev = q.prev
 	}
-	if lpMem == intPtr(C.int(C.dword_5d4594_1570272)) {
-		C.dword_5d4594_1570272 = C.uint32_t(uintptr(unsafe.Pointer(q.next)))
+	if lpMem == intPtr(C.int(dword_5d4594_1570272)) {
+		dword_5d4594_1570272 = C.uint32_t(uintptr(unsafe.Pointer(q.next)))
 	}
 	C.free(lpMem)
 }
@@ -132,12 +132,12 @@ func journalQuestSet(a1 *C.char, a2 C.int, typ C.uint32_t) *C.char {
 	q._type = typ
 	q.value = C.uint32_t(a2)
 	q.prev = nil
-	head := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
+	head := (*C.nox_journalQuest_t)(intPtr(C.int(dword_5d4594_1570272)))
 	q.next = head
 	if head != nil {
 		head.prev = q
 	}
-	C.dword_5d4594_1570272 = C.uint32_t(uintptr(unsafe.Pointer(q)))
+	dword_5d4594_1570272 = C.uint32_t(uintptr(unsafe.Pointer(q)))
 	return (*C.char)(unsafe.Pointer(head))
 }
 
@@ -154,7 +154,7 @@ func nox_xxx_journalQuestSetBool_5006B0(a1 *C.char, a2 C.int) *C.char {
 //export sub_485F30
 func sub_485F30() C.int {
 	// Frees the images (at 32) of the edges (of 60 bytes, at 0x85B3FC+28644).
-	for i := 0; i < int(int32(C.dword_5d4594_251572)); i++ {
+	for i := 0; i < int(int32(dword_5d4594_251572)); i++ {
 		e := &tileEdges()[i]
 		if e.Images != nil {
 			C.free(unsafe.Pointer(e.Images))

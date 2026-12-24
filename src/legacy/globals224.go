@@ -47,19 +47,19 @@ func nox_xxx_inventoryLoadImages_467050() *C.char {
 		{memmap.PtrUint32(0x5D4594, 1049964), "InventoryEquipRing"},
 		{memmap.PtrUint32(0x5D4594, 1049968), "InventoryQuickItemRing"},
 		{memmap.PtrUint32(0x5D4594, 1049972), "InventoryCloseButtonLit"},
-		{(*uint32)(&C.dword_5d4594_1049976), "InventoryJournalButtonLit"},
+		{(*uint32)(&dword_5d4594_1049976), "InventoryJournalButtonLit"},
 		{memmap.PtrUint32(0x5D4594, 1049980), "InventoryInventoryButton"},
 		{memmap.PtrUint32(0x5D4594, 1049984), "InventoryInventoryButtonLit"},
 		{memmap.PtrUint32(0x5D4594, 1049988), "InventoryDollButtonLit"},
-		{(*uint32)(&C.dword_5d4594_1049992), "InventoryStatsButton"},
-		{(*uint32)(&C.dword_5d4594_1049996), "InventoryStatsButtonLit"},
+		{(*uint32)(&dword_5d4594_1049992), "InventoryStatsButton"},
+		{(*uint32)(&dword_5d4594_1049996), "InventoryStatsButtonLit"},
 		{memmap.PtrUint32(0x5D4594, 1050000), "GUIFist"},
 		{memmap.PtrUint32(0x5D4594, 1050004), "SharedKeyMode"},
 	} {
 		*e.p = uint32(uintptr(unsafe.Pointer(Nox_xxx_gLoadImg(e.name).C())))
 	}
 	res := Nox_xxx_gLoadAnim("ExtraLives").C()
-	C.dword_5d4594_1050008 = C.uint32_t(uintptr(res))
+	dword_5d4594_1050008 = C.uint32_t(uintptr(res))
 	return (*C.char)(res)
 }
 
@@ -68,11 +68,11 @@ func nox_xxx_playGMCAPsmth_44E3E0() C.int {
 	// Ends the fade of the briefing (of the flag at 831248), and plays its dialog (at 831240, of
 	// the volume 100) of the flag of its dialog (at 831224), started (of the flag at 831244). Of
 	// the result of the play, or of the flag (of none).
-	res := C.int(C.dword_5d4594_831224)
+	res := C.int(dword_5d4594_831224)
 	*memmap.PtrUint32(0x5D4594, 831248) = 1
-	if C.dword_5d4594_831224 != 0 {
-		res = C.int(nox_xxx_playDialogFile_44D900((*byte)(unsafe.Pointer(uintptr(C.dword_5d4594_831240))), 100))
-		C.dword_5d4594_831244 = 1
+	if dword_5d4594_831224 != 0 {
+		res = C.int(nox_xxx_playDialogFile_44D900((*byte)(unsafe.Pointer(uintptr(dword_5d4594_831240))), 100))
+		dword_5d4594_831244 = 1
 	}
 	return res
 }

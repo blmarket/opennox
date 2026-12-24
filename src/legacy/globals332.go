@@ -36,25 +36,24 @@ type arrowCollideData332 struct {
 
 var _ = [1]struct{}{}[4-unsafe.Offsetof(arrowCollideData332{}.Owner)]
 
-//export nox_xxx_playerTraceAttack_538330
 func nox_xxx_playerTraceAttack_538330(a1, a2 C.int) C.int {
 	if a1 == 0 || a2 == 0 {
 		return 0
 	}
 	attack := (*attackData)(intPtr(a2))
 	v21 := int32(0)
-	C.dword_5d4594_2488656 = 0
-	C.dword_5d4594_2488660 = 0
+	dword_5d4594_2488656 = 0
+	dword_5d4594_2488660 = 0
 	v3 := uintptr(attack.Item)
 	if v3 != 0 && (uint32(AsObjectP(unsafe.Pointer(v3)).ObjSubClass)>>8)&0x40 != 0 {
 		sub_518040(C.int(uintptr(unsafe.Pointer(&attack.Position))), C.float(attack.Reach), C.int(uintptr(C.g332_fn_538510())), a2)
 		v21 = 25
 	} else {
-		C.dword_5d4594_2488660 = 0
-		C.dword_5d4594_2488652 = C.uint32_t(math.Float32bits(attack.Reach))
+		dword_5d4594_2488660 = 0
+		dword_5d4594_2488652 = C.uint32_t(math.Float32bits(attack.Reach))
 		sub_518040(a1+56, C.float(attack.Reach), C.int(uintptr(C.g332_fn_5386A0())), a1)
-		if C.dword_5d4594_2488660 != 0 {
-			sub_538510(C.int(C.dword_5d4594_2488660), a2)
+		if dword_5d4594_2488660 != 0 {
+			sub_538510(C.int(dword_5d4594_2488660), a2)
 		}
 	}
 	v23 := float32(v21)
@@ -74,12 +73,12 @@ func nox_xxx_playerTraceAttack_538330(a1, a2 C.int) C.int {
 	a3 := v23 + reach
 	dmg := int(int64(float64(attack.Damage) + 0.5))
 	nox_xxx_mapDamageToWalls_534FC0(a1a, unsafe.Pointer(&attack.Position), C.float(a3), dmg, int(attack.DamageType), unsafe.Pointer(v12))
-	if attack.Item != 0 && C.dword_5d4594_2488656 != 0 {
+	if attack.Item != 0 && dword_5d4594_2488656 != 0 {
 		v20 := int32(attack.DamageType)
 		v19 := float32(GetServer().S().Balance.Float("ItemDamagePercentage")) * attack.Damage
-		nox_xxx_playerDamageWeapon_4E1560(C.int(attack.Item), C.int(attack.Attacker), C.int(C.dword_5d4594_2488660), C.int(C.dword_5d4594_2488660), C.float(v19), C.int(v20))
+		nox_xxx_playerDamageWeapon_4E1560(C.int(attack.Item), C.int(attack.Attacker), C.int(dword_5d4594_2488660), C.int(dword_5d4594_2488660), C.float(v19), C.int(v20))
 	}
-	return C.int(C.dword_5d4594_2488656)
+	return C.int(dword_5d4594_2488656)
 }
 
 //export sub_538510
@@ -102,7 +101,7 @@ func sub_538510(a1, a2 C.int) {
 		return
 	}
 	if AsObjectP(p1).Material != 0x4000 {
-		C.dword_5d4594_2488656 = 1
+		dword_5d4594_2488656 = 1
 	}
 	v4 := uintptr(attack.Attacker)
 	v12, freeV12 := alloc.New(C.float4{})
@@ -164,7 +163,7 @@ func sub_5386A0(a3, a2 C.int) {
 	if nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p3), 1) == 0 {
 		return
 	}
-	curDist := math.Float32frombits(uint32(C.dword_5d4594_2488652))
+	curDist := math.Float32frombits(uint32(dword_5d4594_2488652))
 	if curDist <= 0.0 {
 		return
 	}
@@ -196,12 +195,12 @@ func sub_5386A0(a3, a2 C.int) {
 	if v5 < 0.0 {
 		v5 = 0.0
 	}
-	best := uintptr(C.dword_5d4594_2488660)
-	curDist = math.Float32frombits(uint32(C.dword_5d4594_2488652))
+	best := uintptr(dword_5d4594_2488660)
+	curDist = math.Float32frombits(uint32(dword_5d4594_2488652))
 	if (v5 < float64(curDist) || (best != 0 && uint8(AsObjectP(unsafe.Pointer(best)).ObjClass)&2 == 0 && uint8(AsObjectP(p3).ObjClass)&2 == 2)) &&
 		(best == 0 || uint8(AsObjectP(unsafe.Pointer(best)).ObjClass)&2 == 0) {
-		C.dword_5d4594_2488652 = C.uint32_t(math.Float32bits(float32(v5)))
-		C.dword_5d4594_2488660 = C.uint32_t(a3)
+		dword_5d4594_2488652 = C.uint32_t(math.Float32bits(float32(v5)))
+		dword_5d4594_2488660 = C.uint32_t(a3)
 	}
 }
 
@@ -219,7 +218,6 @@ func nox_xxx_warcryStunMonsters_539B90(a1, a2 C.int) C.short {
 	return C.short(a1)
 }
 
-//export nox_xxx_shootBowCrossbow1_539BD0
 func nox_xxx_shootBowCrossbow1_539BD0(a1, a2 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
@@ -284,7 +282,6 @@ func nox_xxx_shootBowCrossbow1_539BD0(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_shootBowCrossbow2_539D80
 func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 C.int, a4 *C.char) *C.uint32_t {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v4 := float64(AsObjectP(p1).Shape.Circle.R) + 4.0
@@ -354,7 +351,6 @@ func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 C.int, a4 *C.char) *C.uint32_t 
 	return (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(res))))
 }
 
-//export sub_539FB0
 func sub_539FB0(a1 *C.uint32_t) C.int {
 	p1 := unsafe.Pointer(a1)
 	for item := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); item != 0; item = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(item)).InvNextItem)) {
@@ -365,7 +361,6 @@ func sub_539FB0(a1 *C.uint32_t) C.int {
 	return 0
 }
 
-//export nox_xxx_playerTryReloadQuiver_539FF0
 func nox_xxx_playerTryReloadQuiver_539FF0(a1 *C.uint32_t) C.int {
 	p1 := unsafe.Pointer(a1)
 	for item := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); item != 0; item = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(item)).InvNextItem)) {

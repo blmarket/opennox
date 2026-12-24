@@ -42,4 +42,4 @@ func g331SMakeScorch(a1 unsafe.Pointer, a2 int32) {
 func g331CollideCbPtr() uint32 { return uint32(uintptr(C.g331_get_collide_cb())) }
 func g331ResetCol()            { C.g331_reset_col() }
 func g331GetColCalls() int32   { return int32(C.g331_get_col_calls()) }
-func g331GetWallHit() uint32   { return uint32(C.dword_5d4594_2488620) }
+func g331GetWallHit() uint32   { return uint32(dword_5d4594_2488620) }

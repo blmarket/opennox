@@ -9,7 +9,7 @@ import "C"
 import "unsafe"
 
 func g363Vars() []unsafe.Pointer {
-	return []unsafe.Pointer{unsafe.Pointer(&C.dword_5d4594_2487620), unsafe.Pointer(&C.dword_5d4594_2487624), unsafe.Pointer(&C.dword_5d4594_2487628), unsafe.Pointer(&C.dword_5d4594_2487632), unsafe.Pointer(&C.dword_5d4594_2487652), unsafe.Pointer(&C.dword_5d4594_2487656)}
+	return []unsafe.Pointer{unsafe.Pointer(&dword_5d4594_2487620), unsafe.Pointer(&dword_5d4594_2487624), unsafe.Pointer(&dword_5d4594_2487628), unsafe.Pointer(&dword_5d4594_2487632), unsafe.Pointer(&dword_5d4594_2487652), unsafe.Pointer(&dword_5d4594_2487656)}
 }
 func g363Start(p unsafe.Pointer) int {
 	return int(C.nox_xxx_mapGen_InPrefab1_525D20(C.int(uintptr(p))))

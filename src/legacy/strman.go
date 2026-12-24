@@ -31,7 +31,6 @@ func nox_strman_loadString_40F1D0(name *C.char, strOut **C.char, srcFile *C.char
 	return internWStr(s)
 }
 
-//export nox_strman_get_lang_code
 func nox_strman_get_lang_code() int {
 	return GetServer().S().Strings().Lang()
 }

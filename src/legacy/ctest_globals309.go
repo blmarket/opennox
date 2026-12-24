@@ -8,10 +8,10 @@ extern uint32_t dword_5d4594_1556144;
 import "C"
 import "unsafe"
 
-func ctest309_get_1550912() uint32  { return uint32(C.dword_5d4594_1550912) }
-func ctest309_set_1550912(v uint32) { C.dword_5d4594_1550912 = C.uint32_t(v) }
-func ctest309_get_1556144() uint32  { return uint32(C.dword_5d4594_1556144) }
-func ctest309_set_1556144(v uint32) { C.dword_5d4594_1556144 = C.uint32_t(v) }
+func ctest309_get_1550912() uint32  { return uint32(dword_5d4594_1550912) }
+func ctest309_set_1550912(v uint32) { dword_5d4594_1550912 = C.uint32_t(v) }
+func ctest309_get_1556144() uint32  { return uint32(dword_5d4594_1556144) }
+func ctest309_set_1556144(v uint32) { dword_5d4594_1556144 = C.uint32_t(v) }
 
 func ctest_nox_xxx_mapgen_Doors_4D4790() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_mapgen_Doors_4D4790())

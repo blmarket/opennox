@@ -31,11 +31,11 @@ func sub_4F2960(a1 C.int) C.int {
 	// 0x1000000, else at 32) and not in the flags of the entry (at 20 for weapons, else at 16).
 	p := intPtr(a1)
 	v16 := (*server.ModifierInitData)(AsObjectP(p).InitData)
-	if C.dword_5d4594_1568308 == 0 {
+	if dword_5d4594_1568308 == 0 {
 		desc := func(name string) uint32 {
 			return uint32(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(internCStr(name)))))
 		}
-		C.dword_5d4594_1568308 = C.uint32_t(desc("Replenishment1"))
+		dword_5d4594_1568308 = C.uint32_t(desc("Replenishment1"))
 		*memmap.PtrUint32(0x5D4594, 1568312) = desc("Replenishment2")
 		*memmap.PtrUint32(0x5D4594, 1568316) = desc("Replenishment3")
 		*memmap.PtrUint32(0x5D4594, 1568320) = desc("Replenishment4")
@@ -83,7 +83,7 @@ func sub_4F2960(a1 C.int) C.int {
 			}
 		}
 		w := uint32(uintptr(unsafe.Pointer(v7)))
-		repl := w == uint32(C.dword_5d4594_1568308) || w == memmap.Uint32(0x5D4594, 1568312) ||
+		repl := w == uint32(dword_5d4594_1568308) || w == memmap.Uint32(0x5D4594, 1568312) ||
 			w == memmap.Uint32(0x5D4594, 1568316) || w == memmap.Uint32(0x5D4594, 1568320)
 		if !repl {
 			if v9 == nil {

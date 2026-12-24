@@ -31,7 +31,7 @@ func sub_454640() C.int {
 	// servers (at 1045516): sets its height to 4 lines, and its width (at 8) to the widest of the
 	// names of the warriors, the wizards and the conjurers (of its font), plus 7, and its end x (at
 	// 24) to its offset x (at 16) plus the width. Returns the end x.
-	v1 := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045516), 10123))
+	v1 := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045516), 10123))
 	w := AsWindowP(v1)
 	setListLines4(v1)
 	file := internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\access.c")
@@ -63,7 +63,7 @@ func sub_4AD4B0() C.int {
 	// widest of the strings of the names of the types (at 173540 of 0x587000, of 4; of its font, of
 	// no less than 0), plus 7, but no less than the width of the child 10316, and its offset x (at
 	// 16) to its end x (at 24) less the width. Returns the width of the child 10316.
-	v1 := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1309812), 10317))
+	v1 := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1309812), 10317))
 	w := AsWindowP(v1)
 	setListLines4(v1)
 	v3 := C.int(0)
@@ -76,7 +76,7 @@ func sub_4AD4B0() C.int {
 			v3 = v9
 		}
 	}
-	result := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1309812), 10316).width
+	result := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1309812), 10316).width
 	v7 := v3 + 7
 	if v7 <= result {
 		v7 = result

@@ -36,18 +36,18 @@ import (
 
 //export nox_xxx_packetGetMarshall_476F40
 func nox_xxx_packetGetMarshall_476F40() C.uint {
-	if C.dword_5d4594_1096640 == nil {
+	if dword_5d4594_1096640 == nil {
 		return 0
 	}
-	return nox_xxx_netGetUnitCodeCli_578B00(C.int(uintptr(C.dword_5d4594_1096640)))
+	return nox_xxx_netGetUnitCodeCli_578B00(C.int(uintptr(dword_5d4594_1096640)))
 }
 
 //export sub_478030
-func sub_478030() C.int { return C.int(C.dword_5d4594_1098624) }
+func sub_478030() C.int { return C.int(dword_5d4594_1098624) }
 
 //export sub_478080
 func sub_478080(a1 C.int) C.int {
-	if C.dword_5d4594_1098624 == 0 {
+	if dword_5d4594_1098624 == 0 {
 		return 0
 	}
 	if v := sub_4780A0(a1); v != nil {
@@ -83,32 +83,32 @@ func sub_4780A0(a1 C.int) *C.char {
 }
 
 //export sub_479590
-func sub_479590() C.int { return C.int(C.dword_5d4594_1098628) }
+func sub_479590() C.int { return C.int(dword_5d4594_1098628) }
 
 //export sub_4795A0
 func sub_4795A0(a1 C.int) {
-	if C.dword_5d4594_1098628 == 4 && a1 != 4 {
+	if dword_5d4594_1098628 == 4 && a1 != 4 {
 		sub_467680()
 	}
-	C.dword_5d4594_1098628 = C.uint32_t(a1)
+	dword_5d4594_1098628 = C.uint32_t(a1)
 }
 
 //export sub_479810
-func sub_479810() { C.dword_5d4594_1098620 = 0 }
+func sub_479810() { dword_5d4594_1098620 = 0 }
 
 //export sub_479870
-func sub_479870() C.int { return C.int(bool2int(C.dword_5d4594_1098628 == 2)) }
+func sub_479870() C.int { return C.int(bool2int(dword_5d4594_1098628 == 2)) }
 
 //export sub_47A260
-func sub_47A260() C.int { return C.int(C.dword_5d4594_1123520) }
+func sub_47A260() C.int { return C.int(dword_5d4594_1123520) }
 
 //export sub_481410
-func sub_481410() { C.nox_xxx_waypointCounterMB_587000_154948 = 0xFFFFFFFF }
+func sub_481410() { nox_xxx_waypointCounterMB_587000_154948 = 0xFFFFFFFF }
 
 //export nox_xxx_tile_486060
 func nox_xxx_tile_486060() C.int {
-	C.dword_5d4594_1193188 = 1
-	res := 45 * uint32(C.dword_5d4594_3798804)
+	dword_5d4594_1193188 = 1
+	res := 45 * uint32(dword_5d4594_3798804)
 	*memmap.PtrUint32(0x973CE0, 376) = res + 46<<(memmap.Uint8(0x973F18, 7696)&31)
 	return C.int(res)
 }
@@ -118,7 +118,7 @@ func nox_xxx_tile_486060() C.int {
 
 //export sub_4870E0
 func sub_4870E0(a1 *C.int) *C.int {
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(C.dword_587000_155144))))
+	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(dword_587000_155144))))
 	*a1 = C.int(uintptr(unsafe.Pointer(res)))
 	return res
 }
@@ -131,14 +131,14 @@ type audioDriver5 struct {
 
 //export sub_4875B0
 func sub_4875B0(a1 *C.int) *C.int {
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriver5)(C.dword_587000_155144).Channels)))
+	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriver5)(dword_587000_155144).Channels)))
 	*a1 = C.int(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
 //export sub_4876A0
 func sub_4876A0(a1 **C.uint32_t) unsafe.Pointer {
-	d := C.dword_587000_155144
+	d := dword_587000_155144
 	drv := (*audioDriver5)(d)
 	drv.LockCnt++
 	nox_common_list_remove_425920(unsafe.Pointer(a1))
@@ -153,23 +153,23 @@ func sub_4876A0(a1 **C.uint32_t) unsafe.Pointer {
 
 //export sub_48D4A0
 func sub_48D4A0() C.int {
-	C.dword_5d4594_1197332 = 0
-	C.dword_5d4594_1197336 = 0
+	dword_5d4594_1197332 = 0
+	dword_5d4594_1197336 = 0
 	return 0
 }
 
 //export sub_48D740
 func sub_48D740() C.int {
 	nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)))
-	C.dword_5d4594_1197352 = 0
-	C.dword_5d4594_1197356 = 0
+	dword_5d4594_1197352 = 0
+	dword_5d4594_1197356 = 0
 	*memmap.PtrUint16(0x5D4594, 1197360) = 0
 	return 0
 }
 
 //export sub_495A80
 func sub_495A80(a1 C.int) C.int {
-	for f := (*C.nox_friend_list_t)(intPtr(C.int(C.dword_5d4594_1203864))); f != nil; f = f.next {
+	for f := (*C.nox_friend_list_t)(intPtr(C.int(dword_5d4594_1203864))); f != nil; f = f.next {
 		if C.int(f.net_code) == a1 {
 			return 1
 		}
@@ -178,25 +178,25 @@ func sub_495A80(a1 C.int) C.int {
 }
 
 //export sub_49C810
-func sub_49C810() C.int { return C.int(bool2int(C.dword_5d4594_1305680 != 0)) }
+func sub_49C810() C.int { return C.int(bool2int(dword_5d4594_1305680 != 0)) }
 
 //export sub_49CB40
-func sub_49CB40() C.int { return C.int(bool2int(C.dword_5d4594_1305684 != 0)) }
+func sub_49CB40() C.int { return C.int(bool2int(dword_5d4594_1305684 != 0)) }
 
 //export sub_49F6D0
 func sub_49F6D0(a1 C.int) C.int {
-	res := C.nox_draw_curDrawData_3799572.flag_0
-	C.nox_draw_curDrawData_3799572.flag_0 = a1
+	res := nox_draw_curDrawData_3799572.flag_0
+	nox_draw_curDrawData_3799572.flag_0 = a1
 	return res
 }
 
 //export nox_xxx_wndDraw_49F7F0
 func nox_xxx_wndDraw_49F7F0() {
 	// Saves the flag and the rectangles of the drawing data, once.
-	if C.dword_5d4594_1305748 != 0 {
+	if dword_5d4594_1305748 != 0 {
 		return
 	}
-	d := C.nox_draw_curDrawData_3799572
+	d := nox_draw_curDrawData_3799572
 	for _, v := range []struct {
 		off uintptr
 		val C.int
@@ -207,13 +207,13 @@ func nox_xxx_wndDraw_49F7F0() {
 	} {
 		*memmap.PtrUint32(0x5D4594, v.off) = uint32(v.val)
 	}
-	C.dword_5d4594_1305748 = 1
+	dword_5d4594_1305748 = 1
 }
 
 // Servers of WOL: a list at nox_gui_wol_servers_list, with names at 12, ids at 36 and ports at 109.
 
 //export sub_4A0020
-func sub_4A0020() *C.char { return (*C.char)(unsafe.Pointer(&C.nox_gui_wol_servers_list)) }
+func sub_4A0020() *C.char { return (*C.char)(unsafe.Pointer(&nox_gui_wol_servers_list)) }
 
 type wolServer5 struct {
 	_    [12]byte
@@ -227,7 +227,7 @@ type wolServer5 struct {
 //export sub_4A0410
 func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 	// Whether no server has the name a1 and the port a2.
-	for s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
+	for s := nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
 		srv := (*wolServer5)(unsafe.Pointer(s))
 		if cstrEq(unsafe.Pointer(a1), unsafe.Pointer(&srv.Name[0])) && int32(a2) == int32(binary.LittleEndian.Uint16(srv.Port[:])) {
 			return 0
@@ -238,7 +238,7 @@ func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 
 //export sub_4A0490
 func sub_4A0490(a1 C.int) *C.int {
-	for s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
+	for s := nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
 		if C.int((*wolServer5)(unsafe.Pointer(s)).ID) == a1 {
 			return (*C.int)(unsafe.Pointer(s))
 		}
@@ -248,7 +248,7 @@ func sub_4A0490(a1 C.int) *C.int {
 
 //export sub_4A04C0
 func sub_4A04C0(a1 C.int) *C.int {
-	s := nox_common_list_getFirstSafe_425890(&C.nox_gui_wol_servers_list)
+	s := nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list)
 	for i := C.int(0); s != nil && i != a1; i++ {
 		s = nox_common_list_getNextSafe_4258A0(s)
 	}

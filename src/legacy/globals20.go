@@ -40,13 +40,13 @@ func sub_53EC40() *C.char {
 	for i := 0; tbl[i].Name != nil; i++ {
 		tbl[i].TypeInd = uint32(nox_xxx_getNameId_4E3AA0(tbl[i].Name))
 	}
-	C.dword_5d4594_2488728 = 1
+	dword_5d4594_2488728 = 1
 	return nil
 }
 
 // droppableItem is the index of the droppable item of the type of the object a1, or -1.
 func droppableItem(a1 C.int) int {
-	if C.dword_5d4594_2488728 == 0 {
+	if dword_5d4594_2488728 == 0 {
 		sub_53EC40()
 	}
 	tbl := unsafe.Slice((*droppableItemRec)(memmap.PtrOff(0x587000, 279432)), 1<<16)
@@ -87,7 +87,7 @@ func sub_53EC80(a1, a2 C.int) C.int {
 //export nox_xxx_monsterList_517520
 func nox_xxx_monsterList_517520() C.int {
 	// Sets the indexes of the types of the monster definitions, or frees them for an unknown one.
-	for d := (*C.nox_monsterDef_t)(C.nox_monsterBin_head_2386924); d != nil; d = d.next {
+	for d := (*C.nox_monsterDef_t)(nox_monsterBin_head_2386924); d != nil; d = d.next {
 		v := nox_xxx_getNameId_4E3AA0(&d.name[0])
 		d.typeInd = C.uint32_t(v)
 		if v == 0 {
@@ -100,10 +100,10 @@ func nox_xxx_monsterList_517520() C.int {
 
 //export sub_4C2DD0
 func sub_4C2DD0(a1 C.int) C.int {
-	if C.dword_5d4594_1321208 == 0 {
-		C.dword_5d4594_1321208 = C.uint32_t(typeIndByName("CarnivorousPlant"))
+	if dword_5d4594_1321208 == 0 {
+		dword_5d4594_1321208 = C.uint32_t(typeIndByName("CarnivorousPlant"))
 	}
-	return C.int(bool2int((*summonSlotRec)(intPtr(a1)).Type != uint32(C.dword_5d4594_1321208)))
+	return C.int(bool2int((*summonSlotRec)(intPtr(a1)).Type != uint32(dword_5d4594_1321208)))
 }
 
 // summonSlot is the first of the 4 summon slots (of 32 bytes, at 1321052) from i that is used.
@@ -134,8 +134,8 @@ func sub_4C2D90(a1 C.int) *C.char {
 //export sub_4C2E00
 func sub_4C2E00() C.int {
 	// Whether one of the summons is not a carnivorous plant.
-	if C.dword_5d4594_1321208 == 0 {
-		C.dword_5d4594_1321208 = C.uint32_t(typeIndByName("CarnivorousPlant"))
+	if dword_5d4594_1321208 == 0 {
+		dword_5d4594_1321208 = C.uint32_t(typeIndByName("CarnivorousPlant"))
 	}
 	for p := sub_4C2D60(); p != nil; p = sub_4C2D90(C.int(uintptr(unsafe.Pointer(p)))) {
 		if sub_4C2DD0(C.int(uintptr(unsafe.Pointer(p)))) != 0 {
@@ -159,19 +159,19 @@ func nox_xxx_unitIsDangerous_547120(a1p, a2p *C.nox_object_t) C.short {
 	if flags&0x2000 != 0 {
 		res = sub_534020(C.int(uintptr(a2)))
 		if res == 0 {
-			C.dword_5d4594_2489460 = 0
+			dword_5d4594_2489460 = 0
 		}
 	} else {
 		typ := uint32(AsObjectP(a1).TypeInd)
 		if typ == *clouds || typ == memmap.Uint32(0x5D4594, 2489472) {
 			res = C.int(AsObjectP(a2).ObjSubClass)
 			if res&0x200 == 0 {
-				C.dword_5d4594_2489460 = 0
+				dword_5d4594_2489460 = 0
 			}
 		} else {
 			res = C.int(typ)
 			if flags&0x10000 != 0 {
-				C.dword_5d4594_2489460 = 0
+				dword_5d4594_2489460 = 0
 			}
 		}
 	}

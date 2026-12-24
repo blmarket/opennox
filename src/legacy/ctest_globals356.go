@@ -7,7 +7,7 @@ extern uint32_t dword_5d4594_1599644;
 import "C"
 import "unsafe"
 
-func g356State() (unsafe.Pointer, int) { return unsafe.Pointer(&C.dword_5d4594_1599644), 4 }
+func g356State() (unsafe.Pointer, int) { return unsafe.Pointer(&dword_5d4594_1599644), 4 }
 func g356Place(theme, room, item unsafe.Pointer) int {
 	return int(C.sub_521CB0(C.int(uintptr(theme)), (*C.nox_mapgen_room_t)(room), (*C.nox_mapgen_decorItem_t)(item), 0))
 }

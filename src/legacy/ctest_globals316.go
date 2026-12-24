@@ -66,12 +66,12 @@ func ctest_489FB0() int32 {
 }
 
 func ctest316_getFilterState() (uint32, uint32) {
-	return uint32(C.dword_5d4594_1193348), uint32(C.dword_5d4594_1193380)
+	return uint32(dword_5d4594_1193348), uint32(dword_5d4594_1193380)
 }
 
 func ctest316_setFilterState(v348, v380 uint32) {
-	C.dword_5d4594_1193348 = C.uint32_t(v348)
-	C.dword_5d4594_1193380 = C.uint32_t(v380)
+	dword_5d4594_1193348 = C.uint32_t(v348)
+	dword_5d4594_1193380 = C.uint32_t(v380)
 }
 
 const ctest316_clientVersCode = uint32(C.NOX_CLIENT_VERS_CODE)

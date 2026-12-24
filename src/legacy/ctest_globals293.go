@@ -51,42 +51,42 @@ func ctest_nox_wol_servers_addResult_4A0030(srv unsafe.Pointer) int32 {
 }
 
 func ctestvar293_curDrawData() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_draw_curDrawData_3799572), 4
+	return unsafe.Pointer(&nox_draw_curDrawData_3799572), 4
 }
 
 func ctestvar293_wolList() unsafe.Pointer {
-	return unsafe.Pointer(&C.nox_gui_wol_servers_list)
+	return unsafe.Pointer(&nox_gui_wol_servers_list)
 }
 
 func ctestvar293_wolSort() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_wol_servers_sorting_166704), 4
+	return unsafe.Pointer(&nox_wol_servers_sorting_166704), 4
 }
 
 func ctestvar293_1301776() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1301776), 4
+	return unsafe.Pointer(&dword_5d4594_1301776), 4
 }
 
 func ctestvar293_1305788() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1305788), 4
+	return unsafe.Pointer(&dword_5d4594_1305788), 4
 }
 
 func ctest293_listClear(l unsafe.Pointer) {
-	C.nox_common_list_clear_425760((*C.nox_list_item_t)(l))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(l))
 }
 
 func ctest293_listFirst(l unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(l)))
+	return unsafe.Pointer(nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(l)))
 }
 
 func ctest293_listNext(it unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(it)))
+	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(it)))
 }
 
 func ctest293_listFreeAll(l unsafe.Pointer) {
-	it := C.nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(l))
+	it := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(l))
 	for it != nil {
-		nx := C.nox_common_list_getNextSafe_4258A0(it)
-		C.nox_common_list_remove_425920(unsafe.Pointer(it))
+		nx := nox_common_list_getNextSafe_4258A0(it)
+		nox_common_list_remove_425920(unsafe.Pointer(it))
 		C.free(unsafe.Pointer(it))
 		it = nx
 	}

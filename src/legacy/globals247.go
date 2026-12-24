@@ -39,7 +39,7 @@ func sub_494F00() C.int {
 		return 0
 	}
 	res := nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("BlueSpark"))
-	C.dword_5d4594_1200776 = C.uint32_t(res)
+	dword_5d4594_1200776 = C.uint32_t(res)
 	if res == 0 {
 		return 0
 	}
@@ -61,8 +61,8 @@ func sub_494F00() C.int {
 			return 0
 		}
 	}
-	C.dword_5d4594_1200796 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
-	return C.int(bool2int(C.dword_5d4594_1200796 != 0))
+	dword_5d4594_1200796 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
+	return C.int(bool2int(dword_5d4594_1200796 != 0))
 }
 
 //export nox_xxx_loadReflSheild_499360
@@ -114,7 +114,7 @@ func nox_xxx_getShopPic_4790F0(a1 C.int) *C.char {
 	// The image of the picture of the shopkeeper of the type a1 (of the types of the shopkeepers,
 	// loaded once, of the flag at 1107040), of the default one for the other types, set to the
 	// window 3805 of the shop (at 60).
-	win := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1098576), 3805))
+	win := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1098576), 3805))
 	if memmap.Uint32(0x5D4594, 1107040) == 0 {
 		for _, s := range shopkeepers247 {
 			spriteTypeAt(s.off, internCStr(s.name))

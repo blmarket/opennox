@@ -13,11 +13,11 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_nox_server_resetQuestMinVotes_229988() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_server_resetQuestMinVotes_229988), int(unsafe.Sizeof(C.nox_server_resetQuestMinVotes_229988))
+	return unsafe.Pointer(&nox_server_resetQuestMinVotes_229988), int(unsafe.Sizeof(nox_server_resetQuestMinVotes_229988))
 }
 
 func ctestvar_nox_server_kickQuestPlayerMinVotes_229992() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_server_kickQuestPlayerMinVotes_229992), int(unsafe.Sizeof(C.nox_server_kickQuestPlayerMinVotes_229992))
+	return unsafe.Pointer(&nox_server_kickQuestPlayerMinVotes_229992), int(unsafe.Sizeof(nox_server_kickQuestPlayerMinVotes_229992))
 }
 
 func ctest_sub_5067B0(a1 unsafe.Pointer) {

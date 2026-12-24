@@ -22,7 +22,7 @@ import (
 
 // firstVote is the first vote (at dword_5d4594_1599656).
 func firstVote() *C.nox_vote_t {
-	return (*C.nox_vote_t)(intPtr(C.int(C.dword_5d4594_1599656)))
+	return (*C.nox_vote_t)(intPtr(C.int(dword_5d4594_1599656)))
 }
 
 // voterInfo is the player info of the unit, and its bit of the votes.
@@ -57,8 +57,8 @@ func sub_5067B0(a1 *C.nox_vote_t) {
 		}
 	}
 	sub_506810(a1)
-	alloc.AsClass(C.nox_alloc_vote_1599652).FreeObjectFirst(unsafe.Pointer(a1))
-	if C.dword_5d4594_1599656 == 0 {
+	alloc.AsClass(nox_alloc_vote_1599652).FreeObjectFirst(unsafe.Pointer(a1))
+	if dword_5d4594_1599656 == 0 {
 		sub_507190(255, 0)
 	}
 }
@@ -69,8 +69,8 @@ func sub_506A20(a1, a2 C.int) *C.nox_vote_t {
 	if a2 == 0 || AsObjectP(intPtr(a2)).ObjClass&4 == 0 {
 		return nil
 	}
-	first := C.dword_5d4594_1599656 == 0
-	v := (*C.nox_vote_t)(alloc.AsClass(C.nox_alloc_vote_1599652).NewObject())
+	first := dword_5d4594_1599656 == 0
+	v := (*C.nox_vote_t)(alloc.AsClass(nox_alloc_vote_1599652).NewObject())
 	if v == nil {
 		return nil
 	}
@@ -171,8 +171,8 @@ func addVote(kind, unit C.int, target uint32, bit uint32) unsafe.Pointer {
 //export sub_506B00
 func sub_506B00(a1, a2 C.int) *C.uint32_t {
 	// Adds the vote of the player unit a2 to the vote of the kind a1 (to reset the quest).
-	res := intPtr(C.int(C.nox_server_resetQuestMinVotes_229988))
-	if C.nox_server_resetQuestMinVotes_229988 == 0 || a2 == 0 {
+	res := intPtr(C.int(nox_server_resetQuestMinVotes_229988))
+	if nox_server_resetQuestMinVotes_229988 == 0 || a2 == 0 {
 		return (*C.uint32_t)(res)
 	}
 	pi, bit := voterInfo(intPtr(a2))
@@ -232,11 +232,11 @@ func sub_506E50(a1 C.int, a2 *C.wchar2_t) {
 func sub_506B80(a1, a2 C.int, a3 *C.wchar2_t) *C.uint32_t {
 	// Adds the vote of the player unit a2 to the vote of the kind a1 for the player of the name a3
 	// (to kick it).
-	if C.nox_server_kickQuestPlayerMinVotes_229992 == 0 {
+	if nox_server_kickQuestPlayerMinVotes_229992 == 0 {
 		return nil
 	}
 	if a3 == nil {
-		return (*C.uint32_t)(intPtr(C.int(C.nox_server_kickQuestPlayerMinVotes_229992)))
+		return (*C.uint32_t)(intPtr(C.int(nox_server_kickQuestPlayerMinVotes_229992)))
 	}
 	if a2 == 0 {
 		return nil

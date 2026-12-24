@@ -38,10 +38,10 @@ func nox_thing_read_FLOR_411540(f *nox_memfile, a2 *C.uint8_t) C.int {
 	// 0), its color (at 48, of 0x80000000 for -1, 0, -1), whether it is of the facades (the bit 1
 	// at 58), and its sizes, and skips its images (of their names read to a2, of the byte at 251576
 	// of 0x5D4594 at its first byte before each). Its result is 1, or 0 of 176 tiles.
-	if C.nox_tile_def_cnt >= 176 {
+	if nox_tile_def_cnt >= 176 {
 		return 0
 	}
-	p := &C.nox_tile_defs_arr[C.nox_tile_def_cnt]
+	p := &nox_tile_defs_arr[nox_tile_def_cnt]
 	nox_memfile_skip(f, 4)
 	sz := nox_memfile_read_u8(f)
 	var buf [256]C.char
@@ -85,7 +85,7 @@ func nox_thing_read_FLOR_411540(f *nox_memfile, a2 *C.uint8_t) C.int {
 			unsafe.Slice(a2, int(v33)+1)[v33] = 0
 		}
 	}
-	C.nox_tile_def_cnt++
+	nox_tile_def_cnt++
 	return 1
 }
 
@@ -101,12 +101,12 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 	var name [256]C.char
 	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
 	name[n] = 0
-	count := int(C.nox_tile_def_cnt)
-	if count <= 0 || count > len(C.nox_tile_defs_arr) {
+	count := int(nox_tile_def_cnt)
+	if count <= 0 || count > len(nox_tile_defs_arr) {
 		return 0
 	}
 	v7 := 0
-	for v7 < count && C.strcmp(&C.nox_tile_defs_arr[v7].name[0], &name[0]) != 0 {
+	for v7 < count && C.strcmp(&nox_tile_defs_arr[v7].name[0], &name[0]) != 0 {
 		v7++
 	}
 	if v7 == count {
@@ -122,7 +122,7 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 	typ := C.char(dims.A)
 	cnt := int(dims.A) * int(dims.B) * int(dims.C)
 	data := C.calloc(C.size_t(cnt), 4)
-	(*tileDefRaw254)(unsafe.Pointer(&C.nox_tile_defs_arr[v7])).Data32 = uint32(uintptr(data))
+	(*tileDefRaw254)(unsafe.Pointer(&nox_tile_defs_arr[v7])).Data32 = uint32(uintptr(data))
 	if data == nil && cnt != 0 {
 		return 0
 	}
@@ -154,7 +154,7 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 	var name [256]C.char
 	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
 	name[n] = 0
-	count := int(C.dword_5d4594_251572)
+	count := int(dword_5d4594_251572)
 	if count <= 0 || count > len(tileEdges()) {
 		return 0
 	}

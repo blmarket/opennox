@@ -48,7 +48,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export sub_4F9AB0
 func sub_4F9AB0(a1p *C.nox_object_t) C.int {
 	obj := asObjectS(a1p)
 	path := (*server.PlayerUpdateData)(obj.UpdateData)
@@ -80,7 +79,6 @@ func sub_4F9AB0(a1p *C.nox_object_t) C.int {
 	return 0
 }
 
-//export nox_xxx_playerInputAttack_4F9C70
 func nox_xxx_playerInputAttack_4F9C70(a1p *C.nox_object_t) {
 	if a1p == nil || nox_xxx_playerAimsAtEnemy_4F9DC0(C.int(uintptr(unsafe.Pointer(a1p)))) == 0 {
 		return
@@ -122,14 +120,12 @@ func nox_xxx_playerInputAttack_4F9C70(a1p *C.nox_object_t) {
 	}
 }
 
-//export nox_xxx_playerAddGold_4FA590
 func nox_xxx_playerAddGold_4FA590(a1 C.int, a2 C.int) *C.uint32_t {
 	pl := (*server.PlayerUpdateData)(AsObjectP(intPtr(a1)).UpdateData).Player
 	pl.GoldVal += uint32(a2)
 	return sub_56F920(C.int(pl.ProtPlayerGold), a2)
 }
 
-//export nox_xxx_playerSubGold_4FA5D0
 func nox_xxx_playerSubGold_4FA5D0(a1 C.int, a2 C.uint) *C.uint32_t {
 	pl := (*server.PlayerUpdateData)(AsObjectP(intPtr(a1)).UpdateData).Player
 	v4 := pl.GoldVal
@@ -141,7 +137,6 @@ func nox_xxx_playerSubGold_4FA5D0(a1 C.int, a2 C.uint) *C.uint32_t {
 	return sub_56F920(C.int(pl.ProtPlayerGold), C.int(-int32(a2)))
 }
 
-//export nox_object_setGold_4FA620
 func nox_object_setGold_4FA620(a1p *C.nox_object_t, a2 C.int) {
 	if a1p == nil {
 		return
@@ -175,7 +170,6 @@ func resetBotData(ud *server.PlayerUpdateData) *C.nox_object_Monster_data_t {
 	return (*C.nox_object_Monster_data_t)(unsafe.Pointer(ud.Bot))
 }
 
-//export nox_xxx_playerBotCreate_4FA700
 func nox_xxx_playerBotCreate_4FA700(a1p *C.nox_object_t) C.int {
 
 	obj := (*server.Object)(unsafe.Pointer(a1p))
@@ -317,7 +311,6 @@ func nox_xxx_updatePlayerMonsterBot_4FAB20(a1 *C.uint32_t) C.int {
 	return res
 }
 
-//export nox_xxx_respawnPlayerBot_4FAC70
 func nox_xxx_respawnPlayerBot_4FAC70(a1 C.int) C.int {
 	p := uintptr(uint32(a1))
 	a1p := (*C.nox_object_t)(unsafe.Pointer(p))
@@ -330,7 +323,7 @@ func nox_xxx_respawnPlayerBot_4FAC70(a1 C.int) C.int {
 		}
 		nox_xxx_playerBotCreate_4FA700(a1p)
 		nox_xxx_playerMakeDefItems_4EF7D0(a1, 1, 0)
-		if C.dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v2)).PlayerSkeletons58 != [4]byte{} {
+		if dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v2)).PlayerSkeletons58 != [4]byte{} {
 			nox_xxx_respawnPlayerImpl_53FBC0((*C.float)(unsafe.Pointer(&obj.PosVec)), C.int(int16(obj.Direction1)))
 		}
 		var v4 C.float2
@@ -344,7 +337,6 @@ func nox_xxx_respawnPlayerBot_4FAC70(a1 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_playerDoSchedSpell_4FB0E0
 func nox_xxx_playerDoSchedSpell_4FB0E0(a1p *C.nox_object_t, a2p *C.nox_object_t) C.int {
 	ud := (*server.PlayerUpdateData)(asObjectS(a1p).UpdateData)
 	cnt := byte(ud.TrapSpellsCnt)
@@ -369,7 +361,6 @@ func nox_xxx_playerDoSchedSpell_4FB0E0(a1p *C.nox_object_t, a2p *C.nox_object_t)
 	return 1
 }
 
-//export nox_xxx_playerDoSchedSpellQueue_4FB1D0
 func nox_xxx_playerDoSchedSpellQueue_4FB1D0(a1p *C.nox_object_t, a2p *C.nox_object_t) C.int {
 	ud := (*server.PlayerUpdateData)(asObjectS(a1p).UpdateData)
 	cnt := byte(ud.TrapSpellsCnt)
@@ -394,20 +385,19 @@ func nox_xxx_playerDoSchedSpellQueue_4FB1D0(a1p *C.nox_object_t, a2p *C.nox_obje
 	return 1
 }
 
-//export nox_xxx_spellCastByBook_4FCB80
 func nox_xxx_spellCastByBook_4FCB80() {
-	v0 := (*C.nox_magic_entity_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1569672)))
+	v0 := (*C.nox_magic_entity_t)(unsafe.Pointer(uintptr(dword_5d4594_1569672)))
 	unlinkAndFree := func(cur *C.nox_magic_entity_t) *C.nox_magic_entity_t {
 		nxt := cur.next
 		if nxt != nil {
 			nxt.prev = cur.prev
 		}
 		if cur.prev == nil {
-			C.dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(nxt)))
+			dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(nxt)))
 		} else {
 			cur.prev.next = nxt
 		}
-		nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668), unsafe.Pointer(cur))
+		nox_alloc_class_free_obj_first((*C.nox_alloc_class)(nox_alloc_magicEnt_1569668), unsafe.Pointer(cur))
 		return nxt
 	}
 	for v0 != nil {
@@ -443,7 +433,7 @@ func nox_xxx_spellCastByBook_4FCB80() {
 		if v7 != v24 {
 			v19 := sub_416640()
 			v20 := uint8(nox_xxx_spellPhonemes_424A20(int(v24), int(v0.phoneme_ind)))
-			if C.dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v19)).BroadcastGestures62 != [4]byte{} {
+			if dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v19)).BroadcastGestures62 != [4]byte{} {
 				sub_4FC960(C.int(v0.caster), C.char(v20))
 			}
 			v21 := nox_xxx_updateSpellRelated_424830(v0.phonemes, int(v20))
@@ -514,7 +504,6 @@ func nox_xxx_spellCastByBook_4FCB80() {
 	}
 }
 
-//export sub_4FCF90
 func sub_4FCF90(a1p *C.nox_object_t, a2 C.int, a3 C.int) C.int {
 	p := asObjectS(a1p)
 	if (p.ObjClass&4) == 0 || a2 == 0 {
@@ -539,7 +528,6 @@ func sub_4FCF90(a1p *C.nox_object_t, a2 C.int, a3 C.int) C.int {
 	return -1
 }
 
-//export sub_4FD030
 func sub_4FD030(a1 C.int, a2 C.short) C.ushort {
 	p := AsObjectP(intPtr(a1))
 	if (p.ObjClass & 4) != 0 {
@@ -548,7 +536,6 @@ func sub_4FD030(a1 C.int, a2 C.short) C.ushort {
 	return C.ushort(uint16(a1))
 }
 
-//export nox_xxx_checkPlrCantCastSpell_4FD150
 func nox_xxx_checkPlrCantCastSpell_4FD150(a1p *C.nox_object_t, a2 C.int, a3 C.int) C.int {
 	p := asObjectS(a1p)
 	nox_xxx_findParentChainPlayer_4EC580(a1p)
@@ -641,7 +628,6 @@ func nox_xxx_checkPlrCantCastSpell_4FD150(a1p *C.nox_object_t, a2 C.int, a3 C.in
 	}
 }
 
-//export nox_xxx_createSpellFly_4FDDA0
 func nox_xxx_createSpellFly_4FDDA0(a1p *C.nox_object_t, a2p *C.nox_object_t, a3 C.int) *C.uint32_t {
 	caster := asObjectS(a1p)
 	a2a := caster.Shape.Circle.R + 4.0
@@ -701,7 +687,6 @@ func nox_xxx_createSpellFly_4FDDA0(a1p *C.nox_object_t, a2p *C.nox_object_t, a3 
 	return (*C.uint32_t)(unsafe.Pointer(v12))
 }
 
-//export nox_xxx_collide_4FDF90
 func nox_xxx_collide_4FDF90(a1 C.int, a2 C.int) {
 	p1 := AsObjectP(intPtr(a1))
 	p2 := AsObjectP(intPtr(a2))
@@ -727,7 +712,6 @@ func nox_xxx_collide_4FDF90(a1 C.int, a2 C.int) {
 	}
 }
 
-//export nox_xxx_spellByBookInsert_4FE340
 func nox_xxx_spellByBookInsert_4FE340(a1 C.int, a2 *C.int, a3 C.int, a4 C.int, a5 C.int) C.int {
 	p := AsObjectP(intPtr(a1))
 	o := asObjectC(p)
@@ -827,7 +811,7 @@ func nox_xxx_spellByBookInsert_4FE340(a1 C.int, a2 *C.int, a3 C.int, a4 C.int, a
 	nox_xxx_playerSetState_4FA020(o, 2)
 	ud.Field47_0 = 1
 	ud.SpellCastStart = uint32(gameFrame())
-	v20 := (*C.nox_magic_entity_t)(nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668)))
+	v20 := (*C.nox_magic_entity_t)(nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(nox_alloc_magicEnt_1569668)))
 	if v20 == nil {
 		return 0
 	}
@@ -850,16 +834,15 @@ func nox_xxx_spellByBookInsert_4FE340(a1 C.int, a2 *C.int, a3 C.int, a4 C.int, a
 		}
 	}
 	v20.prev = nil
-	old := (*C.nox_magic_entity_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1569672)))
+	old := (*C.nox_magic_entity_t)(unsafe.Pointer(uintptr(dword_5d4594_1569672)))
 	v20.next = old
 	if old != nil {
 		old.prev = v20
 	}
-	C.dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(v20)))
+	dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(v20)))
 	return 1
 }
 
-//export nox_xxx_buffApplyTo_4FF380
 func nox_xxx_buffApplyTo_4FF380(unit *C.nox_object_t, buff C.int, dur C.short, power C.char) {
 	if *memmap.PtrUint32(0x5D4594, 1569740) == 0 {
 		s1, free1 := alloc.CString("Hecubah")
@@ -911,7 +894,6 @@ func nox_xxx_buffApplyTo_4FF380(unit *C.nox_object_t, buff C.int, dur C.short, p
 	}
 }
 
-//export nox_xxx_unitClearBuffs_4FF580
 func nox_xxx_unitClearBuffs_4FF580(unit *C.nox_object_t) {
 	nox_xxx_setUnitBuffFlags_4E48F0(C.int(uintptr(unsafe.Pointer(unit))), 0)
 	for i := 0; i < 32; i++ {
@@ -989,7 +971,6 @@ func nox_xxx_summonStart_500DA0(a1 C.int) C.int {
 	return 0
 }
 
-//export sub_500F40
 func sub_500F40(a1 C.int, a2 C.float) C.int {
 	if a1 == 0 {
 		return 0
@@ -1064,7 +1045,7 @@ func nox_xxx_charmCreature1_5011F0(a1 *C.int) C.int {
 	if (p4.ObjClass&2) != 0 && nox_xxx_creatureIsMonitored_500CC0(o4, v4) == 0 {
 		v5 := nox_xxx_creatureIsCharmableByTT_4272B0(C.int(p4.TypeInd))
 		p6 := spell.Caster16
-		if (p6.ObjClass&4) != 0 && C.nox_cheat_charmall == 0 {
+		if (p6.ObjClass&4) != 0 && nox_cheat_charmall == 0 {
 			if v5 == 0 {
 				s, freeS := alloc.CString("Summon.c:CreatureNotCharmable")
 				nox_xxx_netPriMsgToPlayer_4DA2C0(o4, (*C.char)(unsafe.Pointer(s)), 0)
@@ -1135,7 +1116,7 @@ func nox_xxx_charmCreatureFinish_5013E0(a1 *C.int) C.int {
 	if spell.Frame68-1 != uint32(gameFrame()) {
 		return 0
 	}
-	if C.nox_cheat_charmall == 0 {
+	if nox_cheat_charmall == 0 {
 		if (p1.ObjSubClass & 0x2000) != 0 {
 			s, freeS := alloc.CString("Summon.c:CreatureControlImpossible")
 			nox_xxx_netPriMsgToPlayer_4DA2C0(o4, (*C.char)(unsafe.Pointer(s)), 0)
@@ -1217,7 +1198,6 @@ func nox_xxx_charmCreature2_501690(a1 C.int) C.int {
 	return C.int(uintptr(unsafe.Pointer(res)))
 }
 
-//export nox_xxx_banishUnit_5017F0
 func nox_xxx_banishUnit_5017F0(unit C.int) {
 	if *memmap.PtrUint32(0x5D4594, 1570280) == 0 {
 		s, freeS := alloc.CString("Glyph")
@@ -1242,7 +1222,6 @@ func nox_xxx_banishUnit_5017F0(unit C.int) {
 	nox_xxx_delayedDeleteObject_4E5CC0(asObjectC(p))
 }
 
-//export sub_501C00
 func sub_501C00(a1 *C.float, a2p *C.nox_object_t) C.char {
 	var v2 uint8
 	if a2p != nil {
@@ -1277,7 +1256,6 @@ func sub_501C00(a1 *C.float, a2p *C.nox_object_t) C.char {
 	return C.char(v2)
 }
 
-//export nox_xxx_netUpdateRemotePlr_501CA0
 func nox_xxx_netUpdateRemotePlr_501CA0(a1p *C.nox_object_t) {
 	v2 := asObjectS(a1p).UpdateDataPlayer()
 	v3 := v2.Player

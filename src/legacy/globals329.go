@@ -306,22 +306,22 @@ func nox_xxx_plasmaShot_531600(a1 C.int) C.int {
 	if needSearch {
 		u16 := uintptr(unsafe.Pointer(asDurSpell(p).Caster16))
 		v3 := uintptr(unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u16)).UpdateData).CursorObj))
-		C.dword_5d4594_2487932 = 0
+		dword_5d4594_2487932 = 0
 		if v3 == 0 {
 			*memmap.PtrUint32(0x587000, 260404) = 1209810944
 			C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(u16)).PosVec)), 400.0, C.int(u16))
 		} else {
 			if nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(unsafe.Pointer(u16)), (*C.nox_object_t)(unsafe.Pointer(v3))) != 0 &&
 				float32(nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(unsafe.Pointer(u16)), (*C.nox_object_t)(unsafe.Pointer(v3)))) <= 400.0 {
-				C.dword_5d4594_2487932 = C.uint32_t(v3)
+				dword_5d4594_2487932 = C.uint32_t(v3)
 			}
-			if C.dword_5d4594_2487932 == 0 {
+			if dword_5d4594_2487932 == 0 {
 				*memmap.PtrUint32(0x587000, 260404) = 1209810944
 				u16p := uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16)))
 				C.g329_units_in_circle_plasma((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(u16p))).PosVec)), 400.0, C.int(u16p))
 			}
 		}
-		asDurSpell(p).Target48 = AsObjectP(unsafe.Pointer(uintptr(C.dword_5d4594_2487932)))
+		asDurSpell(p).Target48 = AsObjectP(unsafe.Pointer(uintptr(dword_5d4594_2487932)))
 		asDurSpell(p).Field76 = uintptr(0)
 	}
 
@@ -417,7 +417,7 @@ func sub_531920(a1, a2 C.int) {
 		v6 := v5*v5 + v4*v4
 		if v6 < float64(memmap.Float32(0x587000, 260404)) {
 			*memmap.PtrFloat32(0x587000, 260404) = float32(v6)
-			C.dword_5d4594_2487932 = C.uint32_t(a1)
+			dword_5d4594_2487932 = C.uint32_t(a1)
 		}
 	}
 }

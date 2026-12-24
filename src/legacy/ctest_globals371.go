@@ -13,6 +13,6 @@ func bolt371(p int32) int {
 }
 func stop371(p int32) int { return int(C.nox_xxx_spellEnergyBoltStop_52E820(C.int(p))) }
 func restore371() func() {
-	a, b := C.dword_5d4594_2487884, C.nox_xxx_energyBoltTarget_5d4594_2487880
-	return func() { C.dword_5d4594_2487884, C.nox_xxx_energyBoltTarget_5d4594_2487880 = a, b }
+	a, b := dword_5d4594_2487884, nox_xxx_energyBoltTarget_5d4594_2487880
+	return func() { dword_5d4594_2487884, nox_xxx_energyBoltTarget_5d4594_2487880 = a, b }
 }

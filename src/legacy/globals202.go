@@ -20,9 +20,9 @@ import (
 func sub_43DBA0() {
 	// Pops the level of the musics (at 816372, of none as unsigned): the depth of the stack of the
 	// level below it (at 816076) is the current one, and the music of its top is the next one.
-	if C.dword_5d4594_816372 != 0 {
-		C.dword_5d4594_816372--
-		C.dword_5d4594_816368 = C.uint32_t(memmap.Uint32(0x5D4594, uintptr(816076+4*uint32(C.dword_5d4594_816372))))
+	if dword_5d4594_816372 != 0 {
+		dword_5d4594_816372--
+		dword_5d4594_816368 = C.uint32_t(memmap.Uint32(0x5D4594, uintptr(816076+4*uint32(dword_5d4594_816372))))
 		sub_43DAD0()
 	}
 }

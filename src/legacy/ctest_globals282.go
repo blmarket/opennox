@@ -83,8 +83,8 @@ func ctest_nox_thing_glow_orb_move_draw(vp, dr unsafe.Pointer) int32 {
 }
 
 func ctestvar_nox_wnd_quitMenu_825760_282() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_wnd_quitMenu_825760))
+	return (*uint32)(unsafe.Pointer(&nox_wnd_quitMenu_825760))
 }
-func ctestvar_dword_5d4594_1045684_282() *uint32 { return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045684)) }
-func ctestvar_dword_5d4594_1045688_282() *uint32 { return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045688)) }
-func ctestvar_dword_5d4594_1045692_282() *uint32 { return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045692)) }
+func ctestvar_dword_5d4594_1045684_282() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1045684)) }
+func ctestvar_dword_5d4594_1045688_282() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1045688)) }
+func ctestvar_dword_5d4594_1045692_282() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1045692)) }

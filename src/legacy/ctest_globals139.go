@@ -25,11 +25,11 @@ func ctest_nox_client_quickCurePoisonPotion_472260() {
 }
 
 func ctest_sub_461970(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_461970(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_461970(C.int(a1), C.int(a2)))
 }
 
 func ctest_sub_461E60(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_461E60((***C.uint64_t)(a1)))
+	return unsafe.Pointer(sub_461E60((***C.uint64_t)(a1)))
 }
 
 func ctest_sub_4526F0(a1 int32) int32 {

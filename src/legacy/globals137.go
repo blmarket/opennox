@@ -22,7 +22,7 @@ import (
 //export sub_4AB4D0
 func sub_4AB4D0(a1 C.int) C.int {
 	// Shows the window of the menu (at 1309748) as modal and focused for a1, or hides it.
-	w := winAt(C.dword_5d4594_1309748)
+	w := winAt(dword_5d4594_1309748)
 	if a1 != 0 {
 		nox_video_stopAllFades_44E040()
 		nox_window_set_hidden(w, 0)
@@ -51,7 +51,7 @@ func sub_41DA70(a1 C.int, a2 C.short) C.int {
 	}
 	res := C.int(sub_41E300(11))
 	if res != 0 {
-		C.dword_5d4594_2660652 = 0
+		dword_5d4594_2660652 = 0
 	}
 	return res
 }
@@ -110,20 +110,20 @@ func sub_499450() C.int {
 func sub_4BFD40() {
 	// Hides the dialog of the amounts of items (of its item, deleted) for its flag (at 1319268), or
 	// shows it as modal.
-	d := (*nox_window)(C.nox_gui_itemAmount_dialog_1319228)
-	if C.dword_5d4594_1319268 == 1 {
+	d := (*nox_window)(nox_gui_itemAmount_dialog_1319228)
+	if dword_5d4594_1319268 == 1 {
 		nox_window_set_hidden(d, 1)
 		nox_xxx_wnd_46ABB0(d, 0)
 		nox_xxx_wnd_46C6E0(d)
-		if C.nox_gui_itemAmount_item_1319256 != nil {
-			nox_xxx_spriteDelete_45A4B0((*nox_drawable)(C.nox_gui_itemAmount_item_1319256))
+		if nox_gui_itemAmount_item_1319256 != nil {
+			nox_xxx_spriteDelete_45A4B0((*nox_drawable)(nox_gui_itemAmount_item_1319256))
 		}
-		C.nox_gui_itemAmount_item_1319256 = nil
-		C.dword_5d4594_1319268 = 0
+		nox_gui_itemAmount_item_1319256 = nil
+		dword_5d4594_1319268 = 0
 		return
 	}
 	nox_xxx_wnd_46ABB0(d, 1)
 	sub_46C690(d)
 	nox_xxx_wndShowModalMB_46A8C0(d)
-	C.dword_5d4594_1319268 = 1
+	dword_5d4594_1319268 = 1
 }

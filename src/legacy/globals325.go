@@ -32,12 +32,6 @@ extern uint32_t dword_5d4594_1049692;
 extern uint32_t dword_5d4594_1049696;
 extern void* nox_xxx_aClosewoodengat_587000_133480;
 
-static inline void g325_set_qb_proc(int win) {
-	nox_xxx_wndSetWindowProc_46B300(win, nox_xxx_quickbar_45F8D0);
-}
-static inline void g325_set_all_funcs(nox_window* w, int a6, int a7) {
-	nox_window_set_all_funcs(w, (int(*)(nox_window*, int, int, int))(uintptr_t)a6, (int(*)(nox_window*, nox_window_data*))(uintptr_t)a7, 0);
-}
 static inline int g325_fread(void* p, size_t n) {
 	return nox_xxx_fileReadWrite_426AC0_file3_fread((unsigned char*)p, n);
 }
@@ -76,9 +70,9 @@ func nox_xxx_quickBarWnd_45EF50(a1 C.int, a2 C.int, a3 C.uint) C.int {
 	slotPtr := &bar.Current[v4]
 	w1 := (*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
 	cleanup := func() C.int {
-		if *memmap.PtrUint32(0x5D4594, 1047928) == 0 && C.dword_5d4594_1047932 == 0 {
+		if *memmap.PtrUint32(0x5D4594, 1047928) == 0 && dword_5d4594_1047932 == 0 {
 			nox_xxx_wndClearCaptureMain_46ADE0(w1)
-			C.dword_5d4594_1049532 = 0
+			dword_5d4594_1049532 = 0
 		}
 		nox_xxx_bookSpellDnDclear_477660()
 		return 1
@@ -86,14 +80,14 @@ func nox_xxx_quickBarWnd_45EF50(a1 C.int, a2 C.int, a3 C.uint) C.int {
 	switch a2 {
 	case 5:
 		sp := slotPtr.Spell
-		if sp == 0 || *memmap.PtrUint32(0x5D4594, 1047928) != 0 || C.dword_5d4594_1047932 != 0 || nox_xxx_get_57AF20() != 0 ||
-			(byte(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).PlayerClass()) != 0 && !bool(nox_xxx_spellIsEnabled_424B70(int(sp)))) {
+		if sp == 0 || *memmap.PtrUint32(0x5D4594, 1047928) != 0 || dword_5d4594_1047932 != 0 || nox_xxx_get_57AF20() != 0 ||
+			(byte(AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass()) != 0 && !bool(nox_xxx_spellIsEnabled_424B70(int(sp)))) {
 			return 1
 		}
 		nox_xxx_wndSetCaptureMain_46ADC0(w1)
 		nox_xxx_bookSaveSpellForDragDrop_477640(int(sp), 2)
-		C.dword_5d4594_1049692 = C.uint32_t(v3)
-		C.dword_5d4594_1049696 = C.uint32_t(v3_51)
+		dword_5d4594_1049692 = C.uint32_t(v3)
+		dword_5d4594_1049696 = C.uint32_t(v3_51)
 		nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
 		return 1
 	case 6, 7:
@@ -104,11 +98,11 @@ func nox_xxx_quickBarWnd_45EF50(a1 C.int, a2 C.int, a3 C.uint) C.int {
 			return cleanup()
 		}
 		v10 := nox_xxx_spellBoxPointToWnd_45DE60(C.int(v3), C.int(v7), C.int(v15))
-		if C.dword_5d4594_1047932 != 0 {
+		if dword_5d4594_1047932 != 0 {
 			if v10 < 0 {
 				sub_4611B0()
 			}
-			C.dword_5d4594_1047932 = 0
+			dword_5d4594_1047932 = 0
 			return cleanup()
 		}
 		if *memmap.PtrUint32(0x5D4594, 1047928) != 0 {
@@ -116,9 +110,9 @@ func nox_xxx_quickBarWnd_45EF50(a1 C.int, a2 C.int, a3 C.uint) C.int {
 				nox_xxx_guiSpellTargetClickSet_45D9D0(C.int(*memmap.PtrInt32(0x5D4594, 1047556)))
 			}
 			*memmap.PtrUint32(0x5D4594, 1047928) = 0
-			if C.dword_5d4594_1047932 == 0 {
+			if dword_5d4594_1047932 == 0 {
 				nox_xxx_wndClearCaptureMain_46ADE0(w1)
-				C.dword_5d4594_1049532 = 0
+				dword_5d4594_1049532 = 0
 			}
 			nox_xxx_bookSpellDnDclear_477660()
 			return 1
@@ -135,7 +129,7 @@ func nox_xxx_quickBarWnd_45EF50(a1 C.int, a2 C.int, a3 C.uint) C.int {
 				pt.field_0 = C.int(v7)
 				pt.field_4 = C.int(v15)
 				v13 := nox_xxx_pointInRect_4281F0(&pt, (*C.int4)(memmap.PtrOff(0x587000, 133656)))
-				if v13 != 0 || (C.dword_5d4594_1049696 != 0 && uintptr(C.dword_5d4594_1049696) != v3_51) {
+				if v13 != 0 || (dword_5d4594_1049696 != 0 && uintptr(dword_5d4594_1049696) != v3_51) {
 					return cleanup()
 				}
 				slotPtr.Spell = 0
@@ -151,26 +145,26 @@ func nox_xxx_quickBarWnd_45EF50(a1 C.int, a2 C.int, a3 C.uint) C.int {
 				}
 			}
 		} else {
-			if C.dword_5d4594_1049692 != 0 &&
-				uintptr(C.dword_5d4594_1049692) == v3 &&
-				uintptr(C.dword_5d4594_1049692) == uintptr(C.nox_xxx_aClosewoodengat_587000_133480) &&
-				C.dword_5d4594_1049696 != 0 &&
-				uintptr(C.dword_5d4594_1049696) != v3_51 {
-				sub_45F390(C.int(C.dword_5d4594_1049696), C.int(v3_51), C.int(v4), v10)
+			if dword_5d4594_1049692 != 0 &&
+				uintptr(dword_5d4594_1049692) == v3 &&
+				uintptr(dword_5d4594_1049692) == uintptr(nox_xxx_aClosewoodengat_587000_133480) &&
+				dword_5d4594_1049696 != 0 &&
+				uintptr(dword_5d4594_1049696) != v3_51 {
+				sub_45F390(C.int(dword_5d4594_1049696), C.int(v3_51), C.int(v4), v10)
 				nox_xxx_clientPlaySoundSpecial_452D80(794, 100)
 				nox_xxx_updateSpellIcons_45DDF0(C.int(v3))
 				return cleanup()
 			}
 			if int32(v10) == v4 {
-				C.dword_5d4594_1049532 = C.uint32_t(a1)
-				if C.dword_8531A0_2576 == 0 || v3 == trapBox {
+				dword_5d4594_1049532 = C.uint32_t(a1)
+				if dword_8531A0_2576 == 0 || v3 == trapBox {
 					nox_xxx_wndClearCaptureMain_46ADE0(w1)
-					C.dword_5d4594_1049532 = 0
+					dword_5d4594_1049532 = 0
 					nox_xxx_bookSpellDnDclear_477660()
 					return 1
 				}
 				sp := C.int(slotPtr.Spell)
-				if byte(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).PlayerClass()) != 0 {
+				if byte(AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass()) != 0 {
 					if bool(nox_xxx_spellIsEnabled_424B70(int(sp))) {
 						nox_xxx_guiSpellSetCursor_45DF60(sp, C.char(slotPtr.Direction))
 						nox_xxx_clientStoreLastButton_45DAD0(C.int(v4))
@@ -246,7 +240,7 @@ func sub_45F5D0(a1 *C.uint32_t) C.int {
 	nox_client_wndGetPosition_46AA60((*C.nox_window)(unsafe.Pointer(a1)), &vx, &vy)
 	v2 := sub_42E8E0(int(v1+28), 1)
 	if v2 != nil {
-		nox_xxx_drawSetTextColor_434390(int(C.nox_color_white_2523948))
+		nox_xxx_drawSetTextColor_434390(int(nox_color_white_2523948))
 		nox_xxx_drawString_43F6E0(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1049684))), v2, int(vx), int(vy))
 	}
 	return 1
@@ -260,13 +254,13 @@ func nox_xxx_quickbarTrapUpDownProc_45F630(a1 C.int, a2 C.uint) C.int {
 		if a2 == 5 {
 			switch v2 {
 			case 0:
-				(*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049508))).draw_data.bg_image = nil
+				(*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))).draw_data.bg_image = nil
 				nox_client_spellSetPrev_460540()
 			case 1:
-				(*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049508))).draw_data.bg_image = nil
+				(*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))).draw_data.bg_image = nil
 				nox_client_spellSetNext_4604F0()
 			case 2:
-				(*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049508))).draw_data.bg_image = nil
+				(*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))).draw_data.bg_image = nil
 				sub_460920()
 			case 3:
 				nox_client_trapSetPrev_4603F0()
@@ -284,7 +278,7 @@ func nox_xxx_quickbarTrapUpDownProc_45F630(a1 C.int, a2 C.uint) C.int {
 
 //export nox_xxx_quickbarTrapButtonProc_45F7A0
 func nox_xxx_quickbarTrapButtonProc_45F7A0(a1 *C.uint32_t, a2 C.uint, a3 C.uint) C.int {
-	w504 := C.int(C.dword_5d4594_1049504)
+	w504 := C.int(dword_5d4594_1049504)
 	if a2 < 5 {
 		sub_46AE10(w504, 0)
 		return 0
@@ -302,17 +296,17 @@ func nox_xxx_quickbarTrapButtonProc_45F7A0(a1 *C.uint32_t, a2 C.uint, a3 C.uint)
 			nox_client_buildTrap_45E040()
 		}
 		nox_xxx_wndClearCaptureMain_46ADE0(w1)
-		C.dword_5d4594_1049532 = 0
+		dword_5d4594_1049532 = 0
 		*memmap.PtrUint32(0x5D4594, 1047928) = 0
 		return 1
 	}
 	sub_46AE10(w504, 1)
-	if C.dword_8531A0_2576 == 0 {
+	if dword_8531A0_2576 == 0 {
 		return 1
 	}
-	if byte(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).PlayerClass()) == 1 && sub_45F890() != 0 {
+	if byte(AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass()) == 1 && sub_45F890() != 0 {
 		nox_xxx_wndSetCaptureMain_46ADC0(w1)
-		C.dword_5d4594_1049532 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
+		dword_5d4594_1049532 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
 		*memmap.PtrUint32(0x5D4594, 1047928) = 1
 		return 1
 	}
@@ -326,23 +320,22 @@ func sub_45F8F0() C.int {
 	return 1
 }
 
-//export sub_45F900
 func sub_45F900() {
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	if pack == nil {
 		return
 	}
 	seq := uint32(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
-	if C.dword_5d4594_1049496 != 0 {
+	if dword_5d4594_1049496 != 0 {
 		if *memmap.PtrUint32(0x5D4594, 1049492) == seq {
 			return
 		}
-		C.dword_5d4594_1049496 = 0
+		dword_5d4594_1049496 = 0
 	} else {
 		if *memmap.PtrUint32(0x5D4594, 1049492) != seq {
 			return
 		}
-		C.dword_5d4594_1049496 = 1
+		dword_5d4594_1049496 = 1
 	}
 	for i := C.int(0); i < 5; i++ {
 		slot := &pack.Current[i]
@@ -374,17 +367,17 @@ func nox_xxx_quickbarTrapProc_45FB90(a1 C.int, a2 C.uint, a3, a4 C.int) C.int {
 
 //export nox_xxx_quickbarDrawFn_460000
 func nox_xxx_quickbarDrawFn_460000() C.int {
-	p504 := uintptr(C.dword_5d4594_1049504)
+	p504 := uintptr(dword_5d4594_1049504)
 	w504 := (*C.nox_window)(unsafe.Pointer(p504))
 	v0 := int32(w504.off_y)
-	v1 := v0 - int32(C.dword_5d4594_1049536)
+	v1 := v0 - int32(dword_5d4594_1049536)
 	if v1 > 0 {
 		nox_window_setPos_46A9B0(w504, int(int32(w504.off_x)), int(v0-1))
 	} else if v1 < 0 {
 		nox_window_setPos_46A9B0(w504, int(int32(w504.off_x)), int(v0+1))
-	} else if uint32(C.dword_5d4594_1049536) > uint32(C.nox_win_height) {
+	} else if uint32(dword_5d4594_1049536) > uint32(nox_win_height) {
 		sub_460070()
-		C.dword_5d4594_1049536 = C.uint32_t(C.nox_win_height - 74)
+		dword_5d4594_1049536 = C.uint32_t(nox_win_height - 74)
 	}
 	return 1
 }
@@ -392,19 +385,19 @@ func nox_xxx_quickbarDrawFn_460000() C.int {
 //export nox_xxx_quickBarInitWindow_4601F0
 func nox_xxx_quickBarInitWindow_4601F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.int {
 	p1 := (*quickBar)(intPtr(a1))
-	base := C.nox_window_new(nil, 1224, a2-10, a3-15, 199, 59, nil)
+	base := nox_window_new(nil, 1224, a2-10, a3-15, 199, 59, nil)
 	p1.Base = uint32(uintptr(unsafe.Pointer(base)))
 	s, freeS := alloc.CString("QuickBarBase")
 	v8 := nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s)))
 	freeS()
 	nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(base))), C.int(uintptr(unsafe.Pointer(v8))))
 	nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(base))), -61, -18)
-	C.g325_set_qb_proc(C.int(uintptr(unsafe.Pointer(base))))
+	nox_xxx_wndSetWindowProc_46B300(C.int(uintptr(unsafe.Pointer(base))), (*[0]byte)(C.nox_xxx_quickbar_45F8D0))
 	v9 := a5 + 10
 	for i := int32(0); i < int32(a4); i++ {
-		w := C.nox_window_new(base, 1032, v9, 15, 34, 34, nil)
+		w := nox_window_new(base, 1032, v9, 15, 34, 34, nil)
 		p1.Buttons[i] = uint32(uintptr(unsafe.Pointer(w)))
-		C.g325_set_all_funcs(w, a6, a7)
+		nox_window_set_all_funcs_go(w, unsafe.Pointer(uintptr(uint32(a6))), unsafe.Pointer(uintptr(uint32(a7))), nil)
 		w.field_92 = C.uint(a1)
 		v9 += C.int(*memmap.PtrUint32(0x587000, uintptr(133488+4*i)))
 	}
@@ -413,10 +406,9 @@ func nox_xxx_quickBarInitWindow_4601F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.int {
 	return C.int(res)
 }
 
-//export sub_4602F0
 func sub_4602F0() unsafe.Pointer {
 	nox_xxx_quickBarClose_4606B0()
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	for row := range pack.Rows {
 		for slot := range pack.Rows[row] {
 			pack.Rows[row][slot].set(0, 0)
@@ -434,13 +426,11 @@ func sub_4602F0() unsafe.Pointer {
 	return unsafe.Pointer(pack)
 }
 
-//export sub_460380
 func sub_460380() unsafe.Pointer {
 	clearAbilityLevels()
 	return sub_4602F0()
 }
 
-//export nox_client_trapSetNext_4603A0
 func nox_client_trapSetNext_4603A0() {
 	p := &trapBar().Selected
 	if *p == 2 {
@@ -452,7 +442,6 @@ func nox_client_trapSetNext_4603A0() {
 	nox_xxx_clientPlaySoundSpecial_452D80(798, 100)
 }
 
-//export nox_client_trapSetPrev_4603F0
 func nox_client_trapSetPrev_4603F0() {
 	p := &trapBar().Selected
 	if *p != 0 {
@@ -464,52 +453,49 @@ func nox_client_trapSetPrev_4603F0() {
 	nox_xxx_clientPlaySoundSpecial_452D80(798, 100)
 }
 
-//export nox_client_spellSetNext_4604F0
 func nox_client_spellSetNext_4604F0() C.int {
 	if *memmap.PtrUint32(0x5D4594, 1049476) != 0 {
 		return C.int(*memmap.PtrUint32(0x5D4594, 1049476))
 	}
-	if C.dword_5d4594_1049496 != 0 {
-		return C.int(C.dword_5d4594_1049496)
+	if dword_5d4594_1049496 != 0 {
+		return C.int(dword_5d4594_1049496)
 	}
 	res := nox_xxx_get_57AF20()
 	if res != 0 {
 		return res
 	}
 	nox_xxx_clientStoreLastButton_45DAD0(-1)
-	v1 := int32((*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Selected) + 1
+	v1 := int32((*quickBar)(nox_xxx_aClosewoodengat_587000_133480).Selected) + 1
 	if v1 > 4 {
 		v1 = 0
 	}
 	return nox_xxx_clientUpdateButtonRow_45E110(C.int(v1))
 }
 
-//export nox_client_spellSetPrev_460540
 func nox_client_spellSetPrev_460540() C.int {
 	if *memmap.PtrUint32(0x5D4594, 1049476) != 0 {
 		return C.int(*memmap.PtrUint32(0x5D4594, 1049476))
 	}
-	if C.dword_5d4594_1049496 != 0 {
-		return C.int(C.dword_5d4594_1049496)
+	if dword_5d4594_1049496 != 0 {
+		return C.int(dword_5d4594_1049496)
 	}
 	res := nox_xxx_get_57AF20()
 	if res != 0 {
 		return res
 	}
 	nox_xxx_clientStoreLastButton_45DAD0(-1)
-	v1 := int32((*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Selected) - 1
+	v1 := int32((*quickBar)(nox_xxx_aClosewoodengat_587000_133480).Selected) - 1
 	if v1 < 0 {
 		v1 = 4
 	}
 	return nox_xxx_clientUpdateButtonRow_45E110(C.int(v1))
 }
 
-//export nox_client_spellSetSelect_460590
 func nox_client_spellSetSelect_460590() {
-	if *memmap.PtrUint32(0x5D4594, 1049476) != 0 || C.dword_5d4594_1049496 != 0 {
+	if *memmap.PtrUint32(0x5D4594, 1049476) != 0 || dword_5d4594_1049496 != 0 {
 		return
 	}
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	var row uint8
 	if bool(nox_xxx_checkKeybTimeout_4160F0(7, C.uint(uint32(gameFPS())>>1))) {
 		*memmap.PtrUint32(0x5D4594, 1049712) = 0
@@ -529,12 +515,11 @@ func nox_client_spellSetSelect_460590() {
 	nox_xxx_updateSpellIcons_45DDF0(C.int(uintptr(unsafe.Pointer(pack))))
 }
 
-//export nox_xxx_quickBarClose_4606B0
 func nox_xxx_quickBarClose_4606B0() C.int {
 	if *memmap.PtrUint32(0x5D4594, 1049476) != 1 {
 		return 0
 	}
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	for row := 0; row < 4; row++ {
 		bar := &quickBars()[row]
 		for slot := 0; slot < 5; slot++ {
@@ -548,25 +533,24 @@ func nox_xxx_quickBarClose_4606B0() C.int {
 	row := *memmap.PtrUint8(0x5D4594, 1047908)
 	pack.selectRow(row)
 	nox_xxx_updateSpellIcons_45DDF0(C.int(uintptr(unsafe.Pointer(pack))))
-	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049512))), 0)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049512))), 0)
 	nox_xxx_clientPlaySoundSpecial_452D80(800, 100)
 	*memmap.PtrUint32(0x5D4594, 1049476) = 0
 	return 1
 }
 
-//export sub_460920
 func sub_460920() {
 	if *memmap.PtrUint32(0x5D4594, 1049476) != 0 {
 		nox_xxx_quickBarClose_4606B0()
 		return
 	}
-	if C.dword_5d4594_1049496 != 0 || nox_xxx_get_57AF20() != 0 {
+	if dword_5d4594_1049496 != 0 || nox_xxx_get_57AF20() != 0 {
 		return
 	}
-	if C.dword_5d4594_1049484 == 1 {
+	if dword_5d4594_1049484 == 1 {
 		sub_461010()
 	}
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	for row := 0; row < 4; row++ {
 		bar := &quickBars()[row]
 		for slot := 0; slot < 5; slot++ {
@@ -581,25 +565,24 @@ func sub_460920() {
 	*memmap.PtrUint32(0x5D4594, 1047912) = uint32(pack.Selected)
 	pack.selectRow(4)
 	nox_xxx_updateSpellIcons_45DDF0(C.int(uintptr(unsafe.Pointer(pack))))
-	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(C.dword_5d4594_1049512))), 1)
+	nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049512))), 1)
 	nox_xxx_clientPlaySoundSpecial_452D80(799, 100)
 	*memmap.PtrUint32(0x5D4594, 1049476) = 1
 }
 
-//export sub_460940
 func sub_460940(this unsafe.Pointer) C.int {
 	if nox_crypt_IsReadOnly() == 0 && sub_461450() == 1 {
 		sub_461400()
 		sub_461440(0)
 	}
 	var v2 uint8
-	if C.dword_8531A0_2576 != 0 {
-		v2 = byte(AsPlayerP(unsafe.Pointer(uintptr(C.dword_8531A0_2576))).PlayerClass())
+	if dword_8531A0_2576 != 0 {
+		v2 = byte(AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass())
 	} else {
 		v2 = byte((*server.PlayerInfo)(unsafe.Pointer(nox_xxx_getHostInfoPtr_431770())).PlayerClass())
 	}
 	C.g325_fread(unsafe.Pointer(&v2), 1)
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	if v2 == 0 {
 		res := sub_460A10(C.int(uintptr(unsafe.Pointer(pack))), 5, 5, 0)
 		if res == 0 {
@@ -620,28 +603,27 @@ func sub_460940(this unsafe.Pointer) C.int {
 	return res
 }
 
-//export sub_460B90
 func sub_460B90(a1 C.int) C.int {
-	pack := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	pack := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	setH := func(p uint32, h C.int) C.int {
 		return C.int(nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(p))), int(h)))
 	}
 	if a1 != 0 {
-		setH(uint32(C.dword_5d4594_1049500), 0)
-		setH(uint32(C.dword_5d4594_1049504), 0)
-		setH(uint32(C.dword_5d4594_1049520), 0)
-		setH(uint32(C.dword_5d4594_1049508), 0)
-		setH(uint32(C.dword_5d4594_1049512), 0)
+		setH(uint32(dword_5d4594_1049500), 0)
+		setH(uint32(dword_5d4594_1049504), 0)
+		setH(uint32(dword_5d4594_1049520), 0)
+		setH(uint32(dword_5d4594_1049508), 0)
+		setH(uint32(dword_5d4594_1049512), 0)
 		for i := range pack.Buttons {
 			setH(pack.Buttons[i], 0)
 			setH(pack.Icons[i], 0)
-			if C.dword_5d4594_1049484 != 0 {
+			if dword_5d4594_1049484 != 0 {
 				setH(trapBar().Buttons[i], 0)
 				setH(trapBar().Icons[i], 0)
-				setH(uint32(C.dword_5d4594_1049512), 1)
+				setH(uint32(dword_5d4594_1049512), 1)
 			}
 		}
-		if C.dword_5d4594_1049484 != 0 {
+		if dword_5d4594_1049484 != 0 {
 			setH(trapBar().Base, 0)
 		}
 		return setH(pack.Base, 0)
@@ -649,11 +631,11 @@ func sub_460B90(a1 C.int) C.int {
 	if *memmap.PtrUint32(0x5D4594, 1049476) != 0 {
 		sub_460920()
 	}
-	setH(uint32(C.dword_5d4594_1049500), 1)
-	setH(uint32(C.dword_5d4594_1049504), 1)
-	setH(uint32(C.dword_5d4594_1049520), 1)
-	setH(uint32(C.dword_5d4594_1049508), 1)
-	setH(uint32(C.dword_5d4594_1049512), 1)
+	setH(uint32(dword_5d4594_1049500), 1)
+	setH(uint32(dword_5d4594_1049504), 1)
+	setH(uint32(dword_5d4594_1049520), 1)
+	setH(uint32(dword_5d4594_1049508), 1)
+	setH(uint32(dword_5d4594_1049512), 1)
 	for j := range pack.Buttons {
 		setH(pack.Buttons[j], 1)
 		setH(pack.Icons[j], 1)

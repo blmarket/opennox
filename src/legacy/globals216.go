@@ -24,13 +24,13 @@ func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
 	// of the windows of the bars (of 7, but 2 and 3), and the values of the bars (of 64, of 24
 	// bytes, at 1093196 and 1094732) cleared. Its result is the end of the values (of no use to its
 	// caller).
-	C.dword_5d4594_1090284 = nox_color_rgb_4344A0(255, 0, 0)
-	C.dword_5d4594_1090280 = nox_color_rgb_4344A0(100, 0, 0)
+	dword_5d4594_1090284 = nox_color_rgb_4344A0(255, 0, 0)
+	dword_5d4594_1090280 = nox_color_rgb_4344A0(100, 0, 0)
 	*memmap.PtrUint32(0x5D4594, 1091964) = uint32(nox_color_rgb_4344A0(0, 255, 0))
 	*memmap.PtrUint32(0x5D4594, 1092992) = uint32(nox_color_rgb_4344A0(0, 100, 0))
-	arr := &C.nox_windows_arr_1093036
-	arr[0].color_1 = C.dword_5d4594_1090284
-	arr[0].color_2 = C.dword_5d4594_1090280
+	arr := &nox_windows_arr_1093036
+	arr[0].color_1 = dword_5d4594_1090284
+	arr[0].color_2 = dword_5d4594_1090280
 	for _, w := range []struct{ i, r1, b1, r2, b2 int }{
 		{1, 0, 255, 0, 100},
 		{4, 240, 240, 50, 50},

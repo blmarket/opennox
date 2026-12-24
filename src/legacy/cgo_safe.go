@@ -60,29 +60,24 @@ func mem_getPtrSize_go(base, off, size C.uint, ok *C.bool) unsafe.Pointer {
 	return memmap.PtrSizeOff(uintptr(base), uintptr(off), uintptr(size))
 }
 
-//export nox_malloc
 func nox_malloc(size C.uint) unsafe.Pointer {
 	p, _ := alloc.Malloc(uintptr(size))
 	return p
 }
 
-//export nox_realloc
 func nox_realloc(ptr unsafe.Pointer, size C.uint) unsafe.Pointer {
 	return alloc.Realloc(ptr, uintptr(size))
 }
 
-//export nox_calloc
 func nox_calloc(num, size C.uint) unsafe.Pointer {
 	p, _ := alloc.Calloc(int(num), uintptr(size))
 	return p
 }
 
-//export nox_free
 func nox_free(ptr unsafe.Pointer) {
 	alloc.Free(ptr)
 }
 
-//export nox_memset
 func nox_memset(ptr unsafe.Pointer, v C.int, size C.uint) unsafe.Pointer {
 	return alloc.Memset(ptr, byte(v), uintptr(size))
 }

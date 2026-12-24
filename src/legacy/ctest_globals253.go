@@ -19,19 +19,19 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_1098596() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1098596), int(unsafe.Sizeof(C.dword_5d4594_1098596))
+	return unsafe.Pointer(&dword_5d4594_1098596), int(unsafe.Sizeof(dword_5d4594_1098596))
 }
 
 func ctestvar_dword_5d4594_1098604() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1098604), int(unsafe.Sizeof(C.dword_5d4594_1098604))
+	return unsafe.Pointer(&dword_5d4594_1098604), int(unsafe.Sizeof(dword_5d4594_1098604))
 }
 
 func ctestvar_dword_5d4594_1313740() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1313740), int(unsafe.Sizeof(C.dword_5d4594_1313740))
+	return unsafe.Pointer(&dword_5d4594_1313740), int(unsafe.Sizeof(dword_5d4594_1313740))
 }
 
 func ctestvar_dword_5d4594_1316412() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1316412), int(unsafe.Sizeof(C.dword_5d4594_1316412))
+	return unsafe.Pointer(&dword_5d4594_1316412), int(unsafe.Sizeof(dword_5d4594_1316412))
 }
 
 func ctestfn_nox_client_screenParticleDraw_489700() unsafe.Pointer {

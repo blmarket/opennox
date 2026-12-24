@@ -17,16 +17,6 @@ static inline void g338_call_death_cb(void* fn, uint32_t* a1) {
 	((void (*)(uint32_t*))fn)(a1);
 }
 
-static inline uint32_t g338_get_3835348(void) { extern uint32_t dword_5d4594_3835348; return dword_5d4594_3835348; }
-static inline void g338_set_3835352(uint32_t v) { extern uint32_t dword_5d4594_3835352; dword_5d4594_3835352 = v; }
-static inline uint32_t g338_get_3835356(void) { extern uint32_t dword_5d4594_3835356; return dword_5d4594_3835356; }
-static inline uint32_t g338_get_3835360(void) { extern uint32_t dword_5d4594_3835360; return dword_5d4594_3835360; }
-static inline int32_t g338_get_2487248(void) { extern uint32_t dword_5d4594_2487248; return (int32_t)dword_5d4594_2487248; }
-static inline void g338_set_2487248(uint32_t v) { extern uint32_t dword_5d4594_2487248; dword_5d4594_2487248 = v; }
-static inline uintptr_t g338_get_2650668_row(int idx) {
-	extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
-	return (uintptr_t)ptr_5D4594_2650668[idx];
-}
 */
 import "C"
 import (
@@ -47,7 +37,6 @@ func g338RenameCb(v4 unsafe.Pointer, ev int, a1, a2, a3 C.int) {
 	}
 }
 
-//export sub_542BF0
 func sub_542BF0(a1, a2, a3 C.int) *C.char {
 	xTrig := uintptr(C.g338_xfer_trigger())
 	xMon := uintptr(C.g338_xfer_monster())
@@ -102,14 +91,12 @@ func sub_542BF0(a1, a2, a3 C.int) *C.char {
 	return nil
 }
 
-//export sub_5435C0
 func sub_5435C0(a1, a2, a3, a4 C.int) *C.char {
 	buf := memmap.PtrOff(0x5D4594, 2489164)
 	copy(unsafe.Slice((*byte)(buf), 32), "ERROR_NAME_TOO_LONG!\x00")
 	return (*C.char)(buf)
 }
 
-//export sub_543620
 func sub_543620(a1, a2 C.int) *C.char {
 	buf := memmap.PtrOff(0x5D4594, 2489164)
 	copy(unsafe.Slice((*byte)(buf), 32), "ERROR_NAME_TOO_LONG!\x00")
@@ -211,7 +198,6 @@ func nox_xxx_mobActionDead1_544D80(a1 *C.uint32_t) C.char {
 	return C.char(v5)
 }
 
-//export nox_xxx_createReleasedSoul_544E60
 func nox_xxx_createReleasedSoul_544E60(a1 C.int) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v1 := int(memmap.Uint32(0x5D4594, 2489456))

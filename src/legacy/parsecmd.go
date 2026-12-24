@@ -51,12 +51,12 @@ func CheatEquipAll(v bool) {
 }
 
 func CheatCharmAll(v bool) {
-	C.nox_cheat_charmall = C.int(bool2int(v))
+	nox_cheat_charmall = C.int(bool2int(v))
 }
 
 func WrapCommandC(cfnc func(C.int, C.int, **wchar2_t) C.int) console.CommandLegacyFunc {
 	return func(ctx context.Context, c *console.Console, tokInd int, tokens []string) bool {
-		C.nox_client_consoleIsServer_823684 = C.uint(bool2int(!console.IsClient(ctx)))
+		nox_client_consoleIsServer_823684 = C.uint(bool2int(!console.IsClient(ctx)))
 		ctokens, free := CWStrSlice(tokens)
 		defer free()
 		var ptr **wchar2_t

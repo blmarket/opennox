@@ -50,12 +50,12 @@ func sub_4CD400(a1 *C.uint32_t, a2 C.int) C.int {
 	// Spawns the orbs of the charms (of the type cached in dword_5d4594_1522968, when none is
 	// cached, of 0) of the drawable a2 on the viewport a1: from the source to the target, then
 	// back (of the type of the cache again), each of 1 chance of 2.
-	v2 := C.dword_5d4594_1522968
-	if C.dword_5d4594_1522968 == 0 {
+	v2 := dword_5d4594_1522968
+	if dword_5d4594_1522968 == 0 {
 		v2 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("CharmOrb")))
-		C.dword_5d4594_1522968 = v2
+		dword_5d4594_1522968 = v2
 	}
 	sub_4CD150(C.int(v2), a1, a2, 1)
-	sub_4CD150(C.int(C.dword_5d4594_1522968), a1, a2, 0)
+	sub_4CD150(C.int(dword_5d4594_1522968), a1, a2, 0)
 	return 1
 }

@@ -164,35 +164,35 @@ func g321GetAccessState() ([]byte, []byte) {
 }
 
 func g321SetAccessGlobals(root, w520, w528, w532, w536, w540, w556, w576, w580, w584, w588 uint32) {
-	C.dword_5d4594_1045516 = C.uint32_t(root)
-	C.dword_5d4594_1045520 = C.uint32_t(w520)
-	C.dword_5d4594_1045528 = C.uint32_t(w528)
-	C.dword_5d4594_1045532 = C.uint32_t(w532)
-	C.dword_5d4594_1045536 = C.uint32_t(w536)
-	C.dword_5d4594_1045540 = C.uint32_t(w540)
-	C.dword_5d4594_1045556 = C.uint32_t(w556)
-	C.dword_5d4594_1045576 = C.uint32_t(w576)
-	C.dword_5d4594_1045580 = C.uint32_t(w580)
-	C.dword_5d4594_1045584 = C.uint32_t(w584)
-	C.dword_5d4594_1045588 = C.uint32_t(w588)
+	dword_5d4594_1045516 = C.uint32_t(root)
+	dword_5d4594_1045520 = C.uint32_t(w520)
+	dword_5d4594_1045528 = C.uint32_t(w528)
+	dword_5d4594_1045532 = C.uint32_t(w532)
+	dword_5d4594_1045536 = C.uint32_t(w536)
+	dword_5d4594_1045540 = C.uint32_t(w540)
+	dword_5d4594_1045556 = C.uint32_t(w556)
+	dword_5d4594_1045576 = C.uint32_t(w576)
+	dword_5d4594_1045580 = C.uint32_t(w580)
+	dword_5d4594_1045584 = C.uint32_t(w584)
+	dword_5d4594_1045588 = C.uint32_t(w588)
 }
 
 func g321Get596() uint32 {
-	return uint32(C.dword_5d4594_1045596)
+	return uint32(dword_5d4594_1045596)
 }
 
 func g321SetAudioOff() {
-	C.dword_5d4594_1045432 = 0
+	dword_5d4594_1045432 = 0
 }
 
 func g321Set4533D0Globals(v460, v464, v468 uint32) {
-	C.dword_5d4594_1045460 = C.uint32_t(v460)
-	C.dword_5d4594_1045464 = C.uint32_t(v464)
-	C.dword_5d4594_1045468 = C.uint32_t(v468)
+	dword_5d4594_1045460 = C.uint32_t(v460)
+	dword_5d4594_1045464 = C.uint32_t(v464)
+	dword_5d4594_1045468 = C.uint32_t(v468)
 }
 
 func g321Set456500Globals(v684, v688, v692 uint32) {
-	C.dword_5d4594_1045684 = C.uint32_t(v684)
-	C.dword_5d4594_1045688 = C.uint32_t(v688)
-	C.dword_5d4594_1045692 = C.uint32_t(v692)
+	dword_5d4594_1045684 = C.uint32_t(v684)
+	dword_5d4594_1045688 = C.uint32_t(v688)
+	dword_5d4594_1045692 = C.uint32_t(v692)
 }

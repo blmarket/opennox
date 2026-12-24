@@ -67,23 +67,23 @@ func g319Sub5096F0() int32 {
 }
 
 func g319SetMapgenState(v480, v476, v396, v596 uint32, p540, p532, p556, p548 unsafe.Pointer) {
-	C.dword_5d4594_1599480 = C.uint32_t(v480)
-	C.dword_5d4594_1599476 = C.uint32_t(v476)
-	C.dword_5d4594_3835396 = C.uint32_t(v396)
-	C.dword_5d4594_1599596 = C.uint32_t(v596)
-	C.dword_5d4594_1599540 = p540
-	C.dword_5d4594_1599532 = p532
-	C.dword_5d4594_1599556 = p556
-	C.dword_5d4594_1599548 = p548
+	dword_5d4594_1599480 = C.uint32_t(v480)
+	dword_5d4594_1599476 = C.uint32_t(v476)
+	dword_5d4594_3835396 = C.uint32_t(v396)
+	dword_5d4594_1599596 = C.uint32_t(v596)
+	dword_5d4594_1599540 = p540
+	dword_5d4594_1599532 = p532
+	dword_5d4594_1599556 = p556
+	dword_5d4594_1599548 = p548
 }
 
 func g319GetTileListHead() unsafe.Pointer {
-	return C.dword_5d4594_1599556
+	return dword_5d4594_1599556
 }
 
 func g319Clear502B10Path() {
-	if C.dword_5d4594_1599588 != nil {
-		*(*byte)(C.dword_5d4594_1599588) = 0
+	if dword_5d4594_1599588 != nil {
+		*(*byte)(dword_5d4594_1599588) = 0
 	}
 }
 

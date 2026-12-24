@@ -40,15 +40,15 @@ func nox_xxx_clientEnumHover_476FA0() {
 	defer free()
 	*mpos = nox_client_getMousePos_4309F0()
 	sub_473970((*C.int2)(unsafe.Pointer(mpos)), (*C.int2)(unsafe.Pointer(mpos)))
-	C.dword_5d4594_1096640 = nil
-	C.nox_client_spriteUnderCursorXxx_1096644 = nil
+	dword_5d4594_1096640 = nil
+	nox_client_spriteUnderCursorXxx_1096644 = nil
 	*memmap.PtrUint32(0x5D4594, 1096628) = 0
 	var v2 C.int4
 	v2.field_0 = mpos.x - 96
 	v2.field_8 = mpos.x + 96
 	v2.field_C = mpos.y + 96
 	v2.field_4 = mpos.y - 96
-	C.dword_5d4594_1096636 = 0
+	dword_5d4594_1096636 = 0
 	nox_xxx_forEachSprite_49AB00(&v2, unsafe.Pointer(C.nox_xxx_clientOnCursorHover_477050), int(uintptr(unsafe.Pointer(mpos))))
 }
 
@@ -108,8 +108,8 @@ func sub_4795E0(a1, a2 C.int) C.int {
 	// or the flag, or 0 for no item.
 	var v2 unsafe.Pointer
 	mpos := nox_client_getMousePos_4309F0()
-	res := C.int(C.dword_5d4594_1098616)
-	if C.dword_5d4594_1098616 == 1 {
+	res := C.int(dword_5d4594_1098616)
+	if dword_5d4594_1098616 == 1 {
 		return res
 	}
 	res = sub_4676D0(a1)
@@ -125,6 +125,6 @@ func sub_4795E0(a1, a2 C.int) C.int {
 	v9 := C.int(AsDrawableP(v5).TypeIDVal)
 	str := nox_strman_loadString_40F1D0(internCStr("SellLabel"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIShop.c"), 1504)
 	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, unsafe.Pointer(C.sub_479690), unsafe.Pointer(C.sub_479680))
-	C.dword_5d4594_1098616 = 1
+	dword_5d4594_1098616 = 1
 	return res
 }

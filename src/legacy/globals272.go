@@ -59,9 +59,9 @@ func nox_xxx_updateMonsterGenerator_54E930(a1 *C.uint32_t) C.char {
 	v1 := uint32(nox_game_getQuestStage_4E3CC0())
 	v2 := (*monsterGeneratorUpdateData)(obj1.UpdateData)
 	v3 := int(nox_xxx_getQuestStage_51A930())
-	if C.dword_5d4594_2491716 == 0 {
+	if dword_5d4594_2491716 == 0 {
 		v14 := C.float(nox_xxx_gamedataGetFloat_419D40(internCStr("QuestHardcoreStage")))
-		C.dword_5d4594_2491716 = C.uint32_t(nox_float2int(v14))
+		dword_5d4594_2491716 = C.uint32_t(nox_float2int(v14))
 		v15 := C.float(nox_xxx_gamedataGetFloat_419D40(internCStr("QuestHardcoreSpawnRateIncrease")))
 		*memmap.PtrUint32(0x5D4594, 2491720) = uint32(nox_float2int(v15))
 		*memmap.PtrFloat32(0x5D4594, 2491744) = float32(nox_xxx_gamedataGetFloat_419D40(internCStr("QuestHardcoreSpawnCap")))
@@ -97,8 +97,8 @@ func nox_xxx_updateMonsterGenerator_54E930(a1 *C.uint32_t) C.char {
 				default:
 					v4 = uint32(uintptr(p1))
 				}
-				if int32(v1) >= int32(C.dword_5d4594_2491716) {
-					v6 := memmap.Uint32(0x5D4594, 2491720) * (v1 - uint32(C.dword_5d4594_2491716) + 1)
+				if int32(v1) >= int32(dword_5d4594_2491716) {
+					v6 := memmap.Uint32(0x5D4594, 2491720) * (v1 - uint32(dword_5d4594_2491716) + 1)
 					var v7 uint32
 					if v6 > v4 {
 						v7 = 0
@@ -139,7 +139,6 @@ func nox_xxx_updateMonsterGenerator_54E930(a1 *C.uint32_t) C.char {
 	return C.char(int8(v4))
 }
 
-//export nox_xxx_mobGeneratorPick_54EBA0
 func nox_xxx_mobGeneratorPick_54EBA0(a1 *C.uint32_t, a2 *C.float2, a4 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
@@ -191,7 +190,6 @@ func nox_xxx_mobGeneratorPick_54EBA0(a1 *C.uint32_t, a2 *C.float2, a4 C.int) C.i
 	return nox_xxx_mgenSetCreaturePos_54ED50(C.int(uintptr(p1)), a2, C.int(uintptr(unsafe.Pointer(v11.PlayerUnit))), a4)
 }
 
-//export nox_xxx_mgenSetCreaturePos_54ED50
 func nox_xxx_mgenSetCreaturePos_54ED50(a1 C.int, a2 *C.float2, a3, a4 C.int) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
@@ -355,7 +353,6 @@ func nox_xxx_unitUpdateMover_54F740(a1 C.int) {
 	}
 }
 
-//export sub_54FFC0
 func sub_54FFC0(a1 *C.int2, a2 C.int) C.int {
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
@@ -435,7 +432,6 @@ func sub_54FFC0(a1 *C.int2, a2 C.int) C.int {
 	return v16
 }
 
-//export sub_550580
 func sub_550580(a1 *C.int2, a2 *C.float) C.int {
 	p2 := unsafe.Pointer(a2)
 	obj2 := AsObjectP(p2)
@@ -495,7 +491,6 @@ func sub_550580(a1 *C.int2, a2 *C.float) C.int {
 	return v2
 }
 
-//export nox_xxx_collisionCheckCircleCircle_550D00
 func nox_xxx_collisionCheckCircleCircle_550D00(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
@@ -544,7 +539,7 @@ func nox_xxx_collisionCheckCircleCircle_550D00(a1, a2 C.int) {
 				} else {
 					v11 = float64(nox_xxx_objectGetMass_4E4A70(a1))
 				}
-				v12 := float64(math.Float32frombits(uint32(C.dword_587000_292488)) * v20)
+				v12 := float64(math.Float32frombits(uint32(dword_587000_292488)) * v20)
 				v21 := float32(-(v12 * float64(a1a.field_0)))
 				v24 := float32(-(v12 * float64(a1a.field_4)))
 				if byte(obj1.ObjClass)&6 == 0 || byte(obj2.ObjClass)&6 == 0 {
@@ -568,7 +563,6 @@ func nox_xxx_collisionCheckCircleCircle_550D00(a1, a2 C.int) {
 	}
 }
 
-//export sub_550F80
 func sub_550F80(a1 *C.float, a2 C.int) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
@@ -639,9 +633,9 @@ func sub_550F80(a1 *C.float, a2 C.int) {
 					}
 					v20 = 0.0
 				}
-				v12 := math.Float32frombits(uint32(C.dword_587000_292488))
+				v12 := math.Float32frombits(uint32(dword_587000_292488))
 				v13 := v11 * float64(v12)
-				v14 := math.Float32frombits(uint32(C.dword_587000_292488))
+				v14 := math.Float32frombits(uint32(dword_587000_292488))
 				v15 := float64(v20 * v14)
 				v19 = float32((v13 - v15) * 0.70710677)
 				v20 = float32((v15 + v13) * 0.70710677)
@@ -659,7 +653,6 @@ func sub_550F80(a1 *C.float, a2 C.int) {
 	}
 }
 
-//export sub_551250
 func sub_551250(a1 C.uint, a2 *C.float, a3 C.int) {
 	v3 := uint32(a1)
 	p1 := u32Ptr(v3)
@@ -735,9 +728,9 @@ func sub_551250(a1 C.uint, a2 *C.float, a3 C.int) {
 							if a3 == 1 {
 								v41 := -(float32(v29.field_4) * obj2.VelVec.Y) - float32(v29.field_0)*obj2.VelVec.X
 								v16 := float64(nox_xxx_objectGetMass_4E4A70(C.int(uintptr(p2))))
-								v17 := math.Float32frombits(uint32(C.dword_587000_292492))
+								v17 := math.Float32frombits(uint32(dword_587000_292492))
 								v18 := math.Sqrt(v16 * float64(v17) * 4.0)
-								v19 := math.Float32frombits(uint32(C.dword_587000_292492))
+								v19 := math.Float32frombits(uint32(dword_587000_292492))
 								v20 := v18*float64(v41)*0.25 + float64(v40*v19)
 								v28 := float32(v20 * float64(v29.field_4))
 								v27 := float32(v20 * float64(v29.field_0))
@@ -788,7 +781,6 @@ func sub_551250(a1 C.uint, a2 *C.float, a3 C.int) {
 	}
 }
 
-//export sub_551960
 func sub_551960(a1, a2, a3 *C.float4, a4 *C.float2) C.int {
 	if float64(a2.field_0) < float64(a3.field_0) || float64(a2.field_8) > float64(a3.field_8) ||
 		float64(a2.field_4) < float64(a3.field_4) || float64(a2.field_C) > float64(a3.field_C) {
@@ -820,7 +812,6 @@ func sub_551960(a1, a2, a3 *C.float4, a4 *C.float2) C.int {
 	return 1
 }
 
-//export sub_551AE0
 func sub_551AE0(a1, a2, a3 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
@@ -853,7 +844,6 @@ func sub_551AE0(a1, a2, a3 C.int) {
 	}
 }
 
-//export sub_551C40
 func sub_551C40(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)

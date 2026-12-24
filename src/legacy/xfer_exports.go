@@ -13,12 +13,10 @@ import (
 	"github.com/opennox/opennox/v1/server/xfer"
 )
 
-//export nox_xxx_xfer_4F3E30
 func nox_xxx_xfer_4F3E30(a1 C.ushort, a2p *C.nox_object_t, a3 C.int) C.int {
 	return C.int(legacyXFerCodec.ReadInventory(uint16(a1), asObjectS(a2p), int(a3)))
 }
 
-//export nox_xxx_servMapLoadPlaceObj_4F3F50
 func nox_xxx_servMapLoadPlaceObj_4F3F50(a1p *C.nox_object_t, a2 C.int, a3p unsafe.Pointer) C.int {
 	var off *xfer.Int2
 	if a3p != nil {
@@ -27,12 +25,10 @@ func nox_xxx_servMapLoadPlaceObj_4F3F50(a1p *C.nox_object_t, a2 C.int, a3p unsaf
 	return C.int(legacyXFerCodec.PlaceLoadedObject(asObjectS(a1p), AsObjectP(intPtr(a2)), off))
 }
 
-//export nox_xxx_readObjectOldVer_4F4170
 func nox_xxx_readObjectOldVer_4F4170(a1, a2, a3 C.int) C.int {
 	return C.int(legacyXFerCodec.ReadObjectOldVer(AsObjectP(intPtr(a1)), int32(a2), int32(a3)))
 }
 
-//export nox_xxx_mapReadWriteObjData_4F4530
 func nox_xxx_mapReadWriteObjData_4F4530(a1p *C.nox_object_t, a2 C.int) C.int {
 	return C.int(legacyXFerCodec.ReadWriteObjData(asObjectS(a1p), int32(a2)))
 }
@@ -83,7 +79,6 @@ func nox_xxx_XFerElevatorShaft_4F54A0(a1 C.int) C.int {
 	return C.int(legacyXFerCodec.XFerElevatorShaft(AsObjectP(intPtr(a1))))
 }
 
-//export sub_4F5540
 func sub_4F5540(a1 C.int) C.int {
 	return C.int(legacyXFerCodec.ReadLegacyScriptHandler((*server.ScriptCallback)(intPtr(a1))))
 }
@@ -173,7 +168,6 @@ func nox_xxx_XFerRewardMarker_4F74D0(a1 *C.int) C.int {
 	return C.int(legacyXFerCodec.XFerRewardMarker(AsObjectP(unsafe.Pointer(a1))))
 }
 
-//export nox_xxx_interesting_xfer_4D0010
 func nox_xxx_interesting_xfer_4D0010(a1 *C.uint32_t, a2 C.int) C.int {
 	return C.int(legacyXFerCodec.InterestingXFer((*xfer.Int2)(unsafe.Pointer(a1)), int32(a2)))
 }

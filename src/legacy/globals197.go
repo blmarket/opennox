@@ -66,7 +66,7 @@ func nox_script_readWriteJjj_5418C0(a1, a2, a3 *FILE) C.int {
 	var v7, v8 C.int
 	nox_fs_fread(a1, unsafe.Pointer(&v8), 4)
 	nox_fs_fread(a2, unsafe.Pointer(&v7), 4)
-	C.dword_5d4594_2489424 = C.uint(v8)
+	dword_5d4594_2489424 = C.uint(v8)
 	v9 := v8 + v7
 	nox_fs_fwrite(a3, unsafe.Pointer(&v9), 4)
 	for i := C.int(0); i < v8; i++ {

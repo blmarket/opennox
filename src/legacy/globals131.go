@@ -67,8 +67,8 @@ func sub_46DC00(a1 C.int, a2 C.uchar, a3 C.int) C.int {
 //export sub_4379C0
 func sub_4379C0() {
 	// Calls the window of the list of games with the event 16399, of the page (at 87408) of 1.
-	if C.dword_587000_87408 == 1 {
-		callField94(winAt(C.uint32_t(C.nox_wol_wnd_gameList_815012)), 16399, 0, 0)
+	if dword_587000_87408 == 1 {
+		callField94(winAt(C.uint32_t(nox_wol_wnd_gameList_815012)), 16399, 0, 0)
 	}
 }
 
@@ -82,11 +82,11 @@ func sub_455C10() C.int {
 //export sub_4705B0
 func sub_4705B0() {
 	// Shows the window (at 1090048) of the selections, of its mode (at 1090120) reset.
-	if p := C.dword_5d4594_1090048; p != nil {
+	if p := dword_5d4594_1090048; p != nil {
 		if wndIsShown_nox_xxx_wndIsShown_46ACC0(p) != 0 {
 			nox_window_set_hidden(p, 0)
 		}
-		C.dword_5d4594_1090120 = 0
+		dword_5d4594_1090120 = 0
 		sub_4703F0()
 	}
 }
@@ -95,7 +95,7 @@ func sub_4705B0() {
 func nox_xxx_cliToggleObsWindow_4357A0() C.int {
 	// Hides the window of the observers for the player of the client of the flag 1 at 3680, or
 	// shows it.
-	if pi := C.dword_8531A0_2576; pi != 0 && uint8(AsPlayerP(intPtr(C.int(pi))).Field3680)&1 != 0 {
+	if pi := dword_8531A0_2576; pi != 0 && uint8(AsPlayerP(intPtr(C.int(pi))).Field3680)&1 != 0 {
 		return nox_xxx_showObserverWindow_48CA70(0)
 	}
 	return nox_xxx_showObserverWindow_48CA70(1)
@@ -105,6 +105,6 @@ func nox_xxx_cliToggleObsWindow_4357A0() C.int {
 func sub_4C4260() {
 	// Shows the window (at 1321228) of the selections of characters as modal.
 	sub_4C3B70()
-	nox_xxx_wndShowModalMB_46A8C0(winAt(C.dword_5d4594_1321228))
+	nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1321228))
 	sub_413A00(1)
 }

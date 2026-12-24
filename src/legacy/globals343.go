@@ -107,7 +107,7 @@ func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 		nox_xxx_playerPreAttackEffects_538290(a2, C.int((*arrowCollideData343)(v22).Attacker), a1, C.int(uintptr(unsafe.Pointer(v21))))
 	}
 	v20 := C.int(v21.DamageType)
-	v18 := C.int(int64(float64(v21.Damage) + math.Float64frombits(uint64(C.qword_581450_9544))))
+	v18 := C.int(int64(float64(v21.Damage) + math.Float64frombits(uint64(qword_581450_9544))))
 	v13 := nox_xxx_findParentChainPlayer_4EC580((*C.nox_object_t)(p1))
 	v14 := int8(C.g343_call_i5(C.uintptr_t(uintptr(AsObjectP(p2).Damage)), a2, C.int(uintptr(unsafe.Pointer(v13))), a1, v18, v20))
 	if uint32(AsObjectP(p1).TypeInd) == memmap.Uint32(0x5D4594, 1568000) {
@@ -265,7 +265,7 @@ func nox_xxx_collideHomeBase_4EBB80(a1, a2 C.int) C.short {
 			}
 			if v5 != nil {
 				nox_xxx_netChangeTeamID_419090(C.int(uintptr(v5)), C.int(uint32(asTeamP(v5).Lessons)+1))
-				if C.dword_5d4594_2650652 != 0 {
+				if dword_5d4594_2650652 != 0 {
 					if v7 := *(*unsafe.Pointer)(v4); v7 != nil {
 						if v8 := AsObjectP(v7).UpdateData; v8 != nil {
 							sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v8).Player)))), 0)
@@ -375,26 +375,26 @@ func nox_xxx_collideAnkhQuest_4EBF40(a1, a2 C.int) {
 		}
 		if entry.Class == byte(pl.Info().PlayerClass()) && nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&entry.Name[0])), (*C.wchar2_t)(pl.Info().C())) == 0 && C.strcmp((*C.char)(unsafe.Pointer(&entry.Serial[0])), (*C.char)(unsafe.Pointer(&pl.SerialBuf[0]))) == 0 {
 			rememberAnkh(pl, uint32(a1))
-			if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
+			if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) <= 0x5DC {
 				return
 			}
 			cs, freeCs := alloc.CString("objcoll.c:ExtraLifeAlreadyAwarded")
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCs()
 			nox_xxx_aud_501960(925, (*C.nox_object_t)(p2), 0, 0)
-			C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+			qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 			return
 		}
 	}
 	if v19 {
-		if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
+		if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) <= 0x5DC {
 			return
 		}
 		cs, freeCs := alloc.CString("objcoll.c:ExtraLifeAlreadyAwarded")
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
 		freeCs()
 		nox_xxx_aud_501960(925, (*C.nox_object_t)(p2), 0, 0)
-		C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+		qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 		return
 	}
 	v17 := float32(s.Balance.Float("MaxExtraLives"))
@@ -417,12 +417,12 @@ func nox_xxx_collideAnkhQuest_4EBF40(a1, a2 C.int) {
 		entry.Class = byte(ud.Player.Info().PlayerClass())
 		C.strcpy((*C.char)(unsafe.Pointer(&entry.Serial[0])), (*C.char)(unsafe.Pointer(&ud.Player.SerialBuf[0])))
 		entry.Frame = s.Frame()
-	} else if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) > 0x5DC {
+	} else if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) > 0x5DC {
 		csMax, freeMax := alloc.CString("pickup.c:MaxTradableAnkhsReached")
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(csMax)), 0)
 		freeMax()
 		nox_xxx_aud_501960(925, (*C.nox_object_t)(p2), 0, 0)
-		C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+		qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 	}
 }
 

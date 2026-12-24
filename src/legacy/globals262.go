@@ -71,7 +71,7 @@ func nox_xxx_tileNFromPoint_411160(a1 *C.float2) C.int {
 	if i-1 <= 0 || i >= 127 || j-1 <= 0 || j >= 127 {
 		return -1
 	}
-	rows := unsafe.Slice(C.ptr_5D4594_2650668, 128)
+	rows := unsafe.Slice(ptr_5D4594_2650668, 128)
 	var result C.int
 	var v16 [2]C.int
 	if v4 <= v5 {
@@ -116,7 +116,7 @@ func nox_xxx_tileNFromPoint_411160(a1 *C.float2) C.int {
 func nox_xxx_mapTileAllowTeleport_411A90(a1 *C.float2) C.int {
 	if memmap.Int32(0x587000, 26520) == -1 {
 		for i := uint32(0); i < 176; i++ {
-			name := GoString((*C.char)(unsafe.Pointer(&C.nox_tile_defs_arr[i].name[0])))
+			name := GoString((*C.char)(unsafe.Pointer(&nox_tile_defs_arr[i].name[0])))
 			switch name {
 			case "WaterNoTeleport":
 				*memmap.PtrUint32(0x587000, 26516) = i
@@ -273,8 +273,8 @@ func sub_4E6CE0(a1, a2 *C.float2) C.int {
 	p2 := (*types.Pointf)(unsafe.Pointer(a2))
 	dx := p2.X - p1.X
 	dy := p2.Y - p1.Y
-	C.dword_5d4594_1565628 = C.uint32_t(math.Float32bits(dx))
-	C.dword_5d4594_1565632 = C.uint32_t(math.Float32bits(dy))
+	dword_5d4594_1565628 = C.uint32_t(math.Float32bits(dx))
+	dword_5d4594_1565632 = C.uint32_t(math.Float32bits(dy))
 	f652 := float32(float64(dx)*0.41304299 - float64(dy))
 	*memmap.PtrFloat32(0x5D4594, 1565652) = f652
 	v2 := float64(dx)*2.4210529 - float64(dy)
@@ -414,7 +414,7 @@ func sub_4EB250(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v2 := (*homingProjUpdateData)(obj1.UpdateData)
-	C.dword_5d4594_1567928 = 0
+	dword_5d4594_1567928 = 0
 	*memmap.PtrUint32(0x5D4594, 1567932) = v2.Ignore
 	*memmap.PtrUint32(0x5D4594, 1567840) = uint32(uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner)))
 	*memmap.PtrUint32(0x5D4594, 1567924) = uint32(a1)
@@ -427,14 +427,14 @@ func sub_4EB250(a1 C.int) C.int {
 	a1a.field_8 = C.float(x + 400.0)
 	a1a.field_C = C.float(y + 400.0)
 	nox_xxx_getUnitsInRect_517C10(&a1a, C.sub_4EB340, unsafe.Pointer(&obj1.PosVec))
-	result := C.int(C.dword_5d4594_1567928)
+	result := C.int(dword_5d4594_1567928)
 	if result != 0 {
 		v2.State = 2
 		pt := intPtr(result)
 		v4 := float64(AsObjectP(pt).PosVec.X - x)
 		v5 := float64(AsObjectP(pt).PosVec.Y - y)
 		v8 := float32(v5)
-		q := math.Float64frombits(uint64(C.qword_581450_10176))
+		q := math.Float64frombits(uint64(qword_581450_10176))
 		v6 := float32(math.Sqrt(v5*float64(v8)+v4*v4) + q)
 		spd := float64(obj1.SpeedCur)
 		obj1.VelVec.X = float32(v4 * spd / float64(v6))
@@ -459,7 +459,7 @@ func sub_4EB340(a1 *C.float, a2 C.int) {
 				v4 := v3*v3 + v2*v2
 				if v4 <= 160000.0 && v4 < float64(memmap.Float32(0x5D4594, 1567836)) {
 					*memmap.PtrFloat32(0x5D4594, 1567836) = float32(v4)
-					C.dword_5d4594_1567928 = C.uint32_t(uintptr(p1))
+					dword_5d4594_1567928 = C.uint32_t(uintptr(p1))
 				}
 			}
 		}
@@ -536,7 +536,7 @@ func sub_56FF00(a1 C.int) {
 	for v4 := 19; v4 != 0; v4-- {
 		nox_xxx_unkDoubleSmth_56FE30()
 	}
-	C.dword_5d4594_2516380 = 0
+	dword_5d4594_2516380 = 0
 	*memmap.PtrUint32(0x5D4594, 2516376) = 99
-	C.dword_5d4594_2516372 = 100
+	dword_5d4594_2516372 = 100
 }

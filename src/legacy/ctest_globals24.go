@@ -35,75 +35,75 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_1319060() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1319060), int(unsafe.Sizeof(C.dword_5d4594_1319060))
+	return unsafe.Pointer(&dword_5d4594_1319060), int(unsafe.Sizeof(dword_5d4594_1319060))
 }
 
 func ctestvar_dword_5d4594_1316972() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1316972), int(unsafe.Sizeof(C.dword_5d4594_1316972))
+	return unsafe.Pointer(&dword_5d4594_1316972), int(unsafe.Sizeof(dword_5d4594_1316972))
 }
 
 func ctestvar_dword_5d4594_1316708() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1316708), int(unsafe.Sizeof(C.dword_5d4594_1316708))
+	return unsafe.Pointer(&dword_5d4594_1316708), int(unsafe.Sizeof(dword_5d4594_1316708))
 }
 
 func ctestvar_dword_5d4594_1316712() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1316712), int(unsafe.Sizeof(C.dword_5d4594_1316712))
+	return unsafe.Pointer(&dword_5d4594_1316712), int(unsafe.Sizeof(dword_5d4594_1316712))
 }
 
 func ctestvar_dword_5d4594_1046504() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1046504), int(unsafe.Sizeof(C.dword_5d4594_1046504))
+	return unsafe.Pointer(&dword_5d4594_1046504), int(unsafe.Sizeof(dword_5d4594_1046504))
 }
 
 func ctestvar_dword_5d4594_1046516() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1046516), int(unsafe.Sizeof(C.dword_5d4594_1046516))
+	return unsafe.Pointer(&dword_5d4594_1046516), int(unsafe.Sizeof(dword_5d4594_1046516))
 }
 
 func ctestvar_dword_5d4594_1046520() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1046520), int(unsafe.Sizeof(C.dword_5d4594_1046520))
+	return unsafe.Pointer(&dword_5d4594_1046520), int(unsafe.Sizeof(dword_5d4594_1046520))
 }
 
 func ctestvar_dword_5d4594_1308088() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1308088), int(unsafe.Sizeof(C.dword_5d4594_1308088))
+	return unsafe.Pointer(&dword_5d4594_1308088), int(unsafe.Sizeof(dword_5d4594_1308088))
 }
 
 func ctestvar_dword_5d4594_1307792() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1307792), int(unsafe.Sizeof(C.dword_5d4594_1307792))
+	return unsafe.Pointer(&dword_5d4594_1307792), int(unsafe.Sizeof(dword_5d4594_1307792))
 }
 
 func ctestvar_dword_5d4594_1193384() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1193384), int(unsafe.Sizeof(C.dword_5d4594_1193384))
+	return unsafe.Pointer(&dword_5d4594_1193384), int(unsafe.Sizeof(dword_5d4594_1193384))
 }
 
 func ctestvar_dword_5d4594_1308084() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1308084), int(unsafe.Sizeof(C.dword_5d4594_1308084))
+	return unsafe.Pointer(&dword_5d4594_1308084), int(unsafe.Sizeof(dword_5d4594_1308084))
 }
 
 func ctestvar_nox_color_black_2650656() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_color_black_2650656), int(unsafe.Sizeof(C.nox_color_black_2650656))
+	return unsafe.Pointer(&nox_color_black_2650656), int(unsafe.Sizeof(nox_color_black_2650656))
 }
 
 func ctestvar_nox_color_orange_2614256() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_color_orange_2614256), int(unsafe.Sizeof(C.nox_color_orange_2614256))
+	return unsafe.Pointer(&nox_color_orange_2614256), int(unsafe.Sizeof(nox_color_orange_2614256))
 }
 
 func ctestvar_dword_5d4594_1049500() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049500), int(unsafe.Sizeof(C.dword_5d4594_1049500))
+	return unsafe.Pointer(&dword_5d4594_1049500), int(unsafe.Sizeof(dword_5d4594_1049500))
 }
 
 func ctestvar_dword_5d4594_1049504() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049504), int(unsafe.Sizeof(C.dword_5d4594_1049504))
+	return unsafe.Pointer(&dword_5d4594_1049504), int(unsafe.Sizeof(dword_5d4594_1049504))
 }
 
 func ctestvar_dword_5d4594_1049512() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049512), int(unsafe.Sizeof(C.dword_5d4594_1049512))
+	return unsafe.Pointer(&dword_5d4594_1049512), int(unsafe.Sizeof(dword_5d4594_1049512))
 }
 
 func ctestvar_dword_5d4594_1049516() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049516), int(unsafe.Sizeof(C.dword_5d4594_1049516))
+	return unsafe.Pointer(&dword_5d4594_1049516), int(unsafe.Sizeof(dword_5d4594_1049516))
 }
 
 func ctestvar_dword_5d4594_1049520() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049520), int(unsafe.Sizeof(C.dword_5d4594_1049520))
+	return unsafe.Pointer(&dword_5d4594_1049520), int(unsafe.Sizeof(dword_5d4594_1049520))
 }
 
 func ctest_sub_49B6B0() int32 {

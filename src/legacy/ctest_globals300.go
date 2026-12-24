@@ -52,10 +52,10 @@ func ctest_sub_4CD120(a1 int32, a2 unsafe.Pointer) int32 {
 }
 
 func ctestvar_dword_5d4594_1321800_300() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1321800), 4
+	return unsafe.Pointer(&dword_5d4594_1321800), 4
 }
 func ctestvar_dword_5d4594_1522632_300() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1522632), 4
+	return unsafe.Pointer(&dword_5d4594_1522632), 4
 }
 func ctest_nox_xxx_sprite_4CA540(vp, dr unsafe.Pointer) int32 {
 	return int32(nox_xxx_sprite_4CA540((*C.uint32_t)(vp), C.int(uintptr(dr))))

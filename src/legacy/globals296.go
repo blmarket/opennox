@@ -35,7 +35,6 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
-//export nox_shape_box_calc
 func nox_shape_box_calc(s *C.nox_shape) {
 	const mul float32 = 0.35354999
 	px := float32(s.box_w) * mul
@@ -119,11 +118,10 @@ type reportPlayer struct {
 	_              [3]byte
 }
 
-//export sub_4282F0
 func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 	r := (*gameReport)(intPtr(a1))
 	if r.Names != nil {
-		for _, name := range unsafe.Slice(r.Names, uint32(C.dword_5d4594_741332)) {
+		for _, name := range unsafe.Slice(r.Names, uint32(dword_5d4594_741332)) {
 			C.free(unsafe.Pointer(name))
 		}
 		C.free(unsafe.Pointer(r.Names))
@@ -159,17 +157,16 @@ func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 		result = u32Ptr(uint32(a3))
 	}
 	r.Count = int16(a3)
-	C.dword_5d4594_741332 = C.uint32_t(a3)
+	dword_5d4594_741332 = C.uint32_t(a3)
 	return result
 }
 
-//export sub_4285C0
 func sub_4285C0(a1 *C.short) *C.char {
 	res := nox_xxx_player_4E3CE0()
 	*a1 = C.short(res)
 	cnt := int16(*a1)
 	if cnt <= 0 {
-		C.dword_5d4594_741332 = C.uint32_t(int32(cnt))
+		dword_5d4594_741332 = C.uint32_t(int32(cnt))
 		return (*C.char)(intPtr(res))
 	}
 	r := (*scoreReport)(unsafe.Pointer(a1))
@@ -210,14 +207,13 @@ func sub_4285C0(a1 *C.short) *C.char {
 			v12 = nox_common_playerInfoGetNext_416EE0(v12)
 		}
 		result = (*C.char)(intPtr(C.int(int16(*a1))))
-		C.dword_5d4594_741332 = C.uint32_t(int32(int16(*a1)))
+		dword_5d4594_741332 = C.uint32_t(int32(int16(*a1)))
 	} else {
-		C.dword_5d4594_741332 = C.uint32_t(int32(int16(*a1)))
+		dword_5d4594_741332 = C.uint32_t(int32(int16(*a1)))
 	}
 	return result
 }
 
-//export sub_428810
 func sub_428810(a1 C.int, a2 C.int) C.int {
 	v2 := sub_42ADA0(a1, a2, C.short(memmap.Int16(0x5D4594, 741308)), (*C.uint)(memmap.PtrOff(0x5D4594, 741312)))
 	v3 := sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v2)), (*C.int)(memmap.PtrOff(0x5D4594, 741312)))
@@ -231,7 +227,6 @@ func sub_428810(a1 C.int, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_428890
 func sub_428890(a1 *C.short) C.int {
 	v1 := sub_42B810(a1, (*C.uint)(memmap.PtrOff(0x5D4594, 741300)))
 	v2 := sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v1)), (*C.int)(memmap.PtrOff(0x5D4594, 741300)))
@@ -245,7 +240,6 @@ func sub_428890(a1 *C.short) C.int {
 	return 1
 }
 
-//export sub_42A8B0
 func sub_42A8B0(a1 *C.uint8_t, a2 *C.int) *C.uint16_t {
 	var v10 C.nox_packet_t
 	v2 := *a2
@@ -272,7 +266,6 @@ func sub_42A8B0(a1 *C.uint8_t, a2 *C.int) *C.uint16_t {
 	return nil
 }
 
-//export sub_42AAA0
 func sub_42AAA0(a1 *C.int) C.double {
 	if int32(*a1) < 0 || memmap.Uint32(0x5D4594, 741656) == 0 {
 		*memmap.PtrUint32(0x5D4594, 741656) = 1
@@ -309,21 +302,21 @@ func sub_42AAA0(a1 *C.int) C.double {
 				v6++
 			}
 		}
-		C.dword_5d4594_741648 = 0
-		C.dword_5d4594_741652 = 31
+		dword_5d4594_741648 = 0
+		dword_5d4594_741652 = 31
 		*a1 = 1
 	}
-	C.dword_5d4594_741648++
-	v9 := int32(C.dword_5d4594_741648)
+	dword_5d4594_741648++
+	v9 := int32(dword_5d4594_741648)
 	if v9 == 56 {
 		v9 = 1
-		C.dword_5d4594_741648 = 1
+		dword_5d4594_741648 = 1
 	}
-	C.dword_5d4594_741652++
-	v10 := int32(C.dword_5d4594_741652)
+	dword_5d4594_741652++
+	v10 := int32(dword_5d4594_741652)
 	if v10 == 56 {
 		v10 = 1
-		C.dword_5d4594_741652 = 1
+		dword_5d4594_741652 = 1
 	}
 	v11 := int32(memmap.Uint32(0x5D4594, uintptr(741384+4*v9))) - int32(memmap.Uint32(0x5D4594, uintptr(741384+4*v10)))
 	if v11 < 0 {
@@ -333,7 +326,6 @@ func sub_42AAA0(a1 *C.int) C.double {
 	return C.double(float64(v11) * memmap.Float64(0x581450, 8368))
 }
 
-//export sub_42ABF0
 func sub_42ABF0(a1 C.int, a2 C.int, a3 C.int) {
 	if a3 > 0 {
 		a3 = -a3

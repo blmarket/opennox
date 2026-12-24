@@ -108,7 +108,6 @@ func init() {
 //export nox_xxx_updatePlayer_4F8100
 func nox_xxx_updatePlayer_4F8100(up *nox_object_t) { Nox_xxx_updatePlayer_4F8100(asObjectS(up)) }
 
-//export nox_xxx_objectApplyForce_52DF80
 func nox_xxx_objectApplyForce_52DF80(vec *C.float, obj *nox_object_t, force C.float) {
 	GetServer().ApplyForce(asObjectS(obj), AsPointf(unsafe.Pointer(vec)), float64(force))
 }
@@ -116,12 +115,10 @@ func nox_xxx_objectApplyForce_52DF80(vec *C.float, obj *nox_object_t, force C.fl
 //export nox_xxx_updatePixie_53CD20
 func nox_xxx_updatePixie_53CD20(cobj *nox_object_t) { Nox_xxx_updatePixie_53CD20(asObjectS(cobj)) }
 
-//export nox_xxx_enemyAggro_5335D0
 func nox_xxx_enemyAggro_5335D0(cobj *nox_object_t, r float32) *nox_object_t {
 	return asObjectC(GetServer().S().EnemyAggroYyy(asObjectS(cobj), r))
 }
 
-//export sub_5336D0
 func sub_5336D0(cobj *nox_object_t) C.double {
 	return C.double(GetServer().S().Sub5336D0(asObjectS(cobj)))
 }

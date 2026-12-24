@@ -22,20 +22,20 @@ import (
 func nox_xxx_cliAddHealthChange_49A650(a1 C.int, a2 C.short) *C.nox_health_change_t {
 	// Adds a change a2 of the health of the net code a1 (of the sequence of the input) to the head
 	// of the list of them (at 1301776). Its result is the old head of the list, or none.
-	v3 := (*C.nox_health_change_t)(alloc.AsClass(C.nox_alloc_healthChange_1301772).NewObject())
+	v3 := (*C.nox_health_change_t)(alloc.AsClass(nox_alloc_healthChange_1301772).NewObject())
 	if v3 == nil {
 		return nil
 	}
 	v3.net_code = C.uint32_t(a1)
 	v3.delta = C.int16_t(a2)
 	v3.frame = C.uint32_t(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
-	old := (*C.nox_health_change_t)(intPtr(C.int(C.dword_5d4594_1301776)))
+	old := (*C.nox_health_change_t)(intPtr(C.int(dword_5d4594_1301776)))
 	v3.next = old
 	v3.prev = nil
 	if old != nil {
 		old.prev = v3
 	}
-	C.dword_5d4594_1301776 = C.uint32_t(uintptr(unsafe.Pointer(v3)))
+	dword_5d4594_1301776 = C.uint32_t(uintptr(unsafe.Pointer(v3)))
 	return old
 }
 

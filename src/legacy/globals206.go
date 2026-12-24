@@ -56,8 +56,8 @@ func sub_452810(a1 C.int, a2 C.char) *C.int {
 	// 0x587000), its priority, its loops (at 128: -1 of the flag 1 of a2, or 0) and the volume of
 	// its timers (at 16, raw, of 0x4000).
 	var v2 *C.int
-	if C.dword_5d4594_1045428 != 0 {
-		v3 := sub_487810(C.int(C.dword_5d4594_1045428), 1)
+	if dword_5d4594_1045428 != 0 {
+		v3 := sub_487810(C.int(dword_5d4594_1045428), 1)
 		v2 = v3
 		if v3 != nil {
 			v := (*C.nox_audio_voice_t)(unsafe.Pointer(v3))
@@ -65,7 +65,7 @@ func sub_452810(a1 C.int, a2 C.char) *C.int {
 				return nil
 			}
 			sub_4BDA80(C.int(uintptr(unsafe.Pointer(v))))
-			v.field_116 = C.dword_587000_127004
+			v.field_116 = dword_587000_127004
 			v.field_120 = C.uint32_t(a1)
 			if a2&1 != 0 {
 				v.field_128 = 0xFFFFFFFF

@@ -315,7 +315,7 @@ func nox_xxx_recalculateArmorVal_53E300(a1 *C.uint32_t) C.int {
 			v4 = float32(float64(nox_xxx_itemApplyDefendEffect_415C00(C.int(uintptr(i)))) + float64(v4))
 		}
 	}
-	if float64(v4) > math.Float64frombits(uint64(C.qword_581450_9512)) {
+	if float64(v4) > math.Float64frombits(uint64(qword_581450_9512)) {
 		v4 = 1.0
 	}
 	result := uint32(obj1.ObjClass)
@@ -488,7 +488,7 @@ func nox_xxx_mobHealSomeone_5411A0(a3p *nox_object_t) C.int {
 		return 0
 	}
 	v6 := nox_common_gameFlags_check_40A5C0(4096)
-	C.dword_5d4594_2489160 = 0
+	dword_5d4594_2489160 = 0
 	v7 := 250.0
 	if v6 {
 		v7 = 640.0
@@ -499,10 +499,10 @@ func nox_xxx_mobHealSomeone_5411A0(a3p *nox_object_t) C.int {
 	a1.field_8 = C.float(v7 + float64(AsObjectP(p3).PosVec.X))
 	a1.field_C = C.float(v7 + float64(AsObjectP(p3).PosVec.Y))
 	nox_xxx_getUnitsInRect_517C10(&a1, unsafe.Pointer(C.nox_xxx_mobMayHealThis_5412A0), p3)
-	if C.dword_5d4594_2489160 == 0 {
+	if dword_5d4594_2489160 == 0 {
 		return 0
 	}
-	nox_xxx_monsterCast_540A30(a3p, 41, (*nox_object_t)(intPtr(C.int(C.dword_5d4594_2489160))))
+	nox_xxx_monsterCast_540A30(a3p, 41, (*nox_object_t)(intPtr(C.int(dword_5d4594_2489160))))
 	return 1
 }
 
@@ -514,7 +514,7 @@ func nox_xxx_mobMayHealThis_5412A0(a1 *C.float, a2 C.int) {
 		if hp := unsafe.Pointer(AsObjectP(p1).HealthData); hp != nil && uint32(AsObjectP(p1).ObjFlags)&0x8000 == 0 {
 			if nox_xxx_unitCanInteractWith_5370E0((*nox_object_t)(p2), (*nox_object_t)(p1), 0) != 0 {
 				if *(*uint16)(hp) < (*server.HealthData)(hp).Max>>1 {
-					C.dword_5d4594_2489160 = C.uint32_t(uintptr(p1))
+					dword_5d4594_2489160 = C.uint32_t(uintptr(p1))
 				}
 			}
 		}
@@ -523,17 +523,17 @@ func nox_xxx_mobMayHealThis_5412A0(a1 *C.float, a2 C.int) {
 
 //export nox_xxx_tileSubtile_544310
 func nox_xxx_tileSubtile_544310(a1 *C.float2) C.int {
-	C.dword_5d4594_3835352 = 1
+	dword_5d4594_3835352 = 1
 	v1 := float64(a1.field_0) + 11.5
 	var v8 [8]uint32
-	v8[1] = uint32(C.dword_5d4594_3835348)
+	v8[1] = uint32(dword_5d4594_3835348)
 	v8[0] = memmap.Uint32(0x973F18, 35912)
 	v8[2] = 0
 	v8[5] = 0
 	v8[3] = ^uint32(0)
 	v8[4] = ^uint32(0)
-	v8[6] = uint32(C.dword_5d4594_3835356)
-	v8[7] = uint32(C.dword_5d4594_3835360)
+	v8[6] = uint32(dword_5d4594_3835356)
+	v8[7] = uint32(dword_5d4594_3835360)
 	v2 := float64(a1.field_4) + 11.5
 	v3 := C.int(int64(v1 * 0.021739131))
 	v9 := float32(v2)
@@ -546,7 +546,7 @@ func nox_xxx_tileSubtile_544310(a1 *C.float2) C.int {
 	} else {
 		result = sub_51D9C0(v3, v4, v5, v6, C.int(uintptr(unsafe.Pointer(&v8[0]))))
 	}
-	C.dword_5d4594_3835352 = 0
+	dword_5d4594_3835352 = 0
 	return result
 }
 

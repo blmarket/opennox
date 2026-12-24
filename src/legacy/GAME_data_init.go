@@ -33,12 +33,12 @@ import (
 
 func InitBlobData() {
 	blobdata.Init(&blobdata.Ptrs{
-		Ptr_nox_xxx_aClosewoodengat_587000_133480: &C.nox_xxx_aClosewoodengat_587000_133480,
-		Ptr_dword_587000_155144:                   &C.dword_587000_155144,
-		Ptr_dword_587000_127004:                   &C.dword_587000_127004,
-		Ptr_dword_587000_93164:                    &C.dword_587000_93164,
-		Ptr_dword_587000_122852:                   &C.dword_587000_122852,
-		Ptr_dword_587000_81128:                    &C.dword_587000_81128,
+		Ptr_nox_xxx_aClosewoodengat_587000_133480: &nox_xxx_aClosewoodengat_587000_133480,
+		Ptr_dword_587000_155144:                   &dword_587000_155144,
+		Ptr_dword_587000_127004:                   &dword_587000_127004,
+		Ptr_dword_587000_93164:                    &dword_587000_93164,
+		Ptr_dword_587000_122852:                   &dword_587000_122852,
+		Ptr_dword_587000_81128:                    &dword_587000_81128,
 
 		Ptr_sub_4DFB50:                            unsafe.Pointer(C.sub_4DFB50),
 		Ptr_nox_xxx_effectSpeedEngage_4DFC30:      unsafe.Pointer(C.nox_xxx_effectSpeedEngage_4DFC30),

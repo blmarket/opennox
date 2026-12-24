@@ -21,8 +21,8 @@ import (
 //export sub_4137E0
 func sub_4137E0() {
 	// Ends the pause of the musics of the pause of the game (the flag at 251720), if any.
-	if C.dword_5d4594_251720 != 0 {
-		C.dword_5d4594_251720 = 0
+	if dword_5d4594_251720 != 0 {
+		dword_5d4594_251720 = 0
 		sub_43DBE0()
 	}
 }
@@ -32,12 +32,12 @@ func sub_43DAD0() {
 	// Pops the music (of 16 bytes) at the top of the current stack (of 6, at 815772, of the stacks
 	// of the levels at 816372) of its depth at 816368 (of none as unsigned, as in C) as the next
 	// music, and empties the stack.
-	if C.dword_5d4594_816368 != 0 {
-		C.dword_5d4594_816368--
-		off := 815772 + 16*(uint32(C.dword_5d4594_816368)+6*uint32(C.dword_5d4594_816372))
+	if dword_5d4594_816368 != 0 {
+		dword_5d4594_816368--
+		off := 815772 + 16*(uint32(dword_5d4594_816368)+6*uint32(dword_5d4594_816372))
 		sub_43D9E0(memmap.PtrOff(0x5D4594, uintptr(off)))
 	}
-	C.dword_5d4594_816368 = 0
+	dword_5d4594_816368 = 0
 }
 
 //export sub_43DB60
@@ -45,16 +45,16 @@ func sub_43DB60() C.int {
 	// Pushes the current music on the current stack, and pushes the level (at 816372, of 3 at most
 	// as a signed int) of the depth of the stack (stored at 816076 + 4 of the level, and emptied).
 	// The new level, or 3.
-	if int32(C.dword_5d4594_816372) < 3 {
+	if int32(dword_5d4594_816372) < 3 {
 		sub_43DA80()
-		v1 := uint32(C.dword_5d4594_816372)
-		v2 := uint32(C.dword_5d4594_816368)
-		C.dword_5d4594_816368 = 0
+		v1 := uint32(dword_5d4594_816372)
+		v2 := uint32(dword_5d4594_816368)
+		dword_5d4594_816368 = 0
 		*memmap.PtrUint32(0x5D4594, uintptr(816076+4*v1)) = v2
-		C.dword_5d4594_816372 = C.uint32_t(v1 + 1)
+		dword_5d4594_816372 = C.uint32_t(v1 + 1)
 		return C.int(v1 + 1)
 	}
-	C.dword_5d4594_816372 = 3
+	dword_5d4594_816372 = 3
 	return 3
 }
 

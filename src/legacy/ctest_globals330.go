@@ -58,7 +58,7 @@ func g330MeleeCbPtr() uint32      { return uint32(uintptr(C.g330_get_melee_cb())
 func g330SetMeleeRet(r int32)     { C.g330_set_melee_ret(C.int(r)) }
 func g330GetMeleeCalls() int32    { return int32(C.g330_get_melee_calls()) }
 func g330ResetMeleeCalls()        { C.g330_reset_melee_calls() }
-func g330SetRadius(r float32)     { C.dword_587000_261388 = C.uint32_t(math.Float32bits(r)) }
-func g330GetRadius() float32      { return math.Float32frombits(uint32(C.dword_587000_261388)) }
-func g330GetFound532390() uint32  { return uint32(C.dword_5d4594_2487948) }
-func g330SetFound532390(v uint32) { C.dword_5d4594_2487948 = C.uint32_t(v) }
+func g330SetRadius(r float32)     { dword_587000_261388 = C.uint32_t(math.Float32bits(r)) }
+func g330GetRadius() float32      { return math.Float32frombits(uint32(dword_587000_261388)) }
+func g330GetFound532390() uint32  { return uint32(dword_5d4594_2487948) }
+func g330SetFound532390(v uint32) { dword_5d4594_2487948 = C.uint32_t(v) }

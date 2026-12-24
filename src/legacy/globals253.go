@@ -34,15 +34,15 @@ func sub_478F80() C.int {
 	// its globals (of its flag at 1098628 to 1, the others to 0). Of 0.
 	sub_478F10()
 	sub_44D8F0()
-	nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1098576))
-	C.dword_5d4594_1098576 = 0
-	C.dword_5d4594_1098624 = 0
-	C.dword_5d4594_1098628 = 1
-	C.dword_5d4594_1098596 = 0
-	C.dword_5d4594_1098600 = 0
-	C.dword_5d4594_1098604 = 0
+	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1098576))
+	dword_5d4594_1098576 = 0
+	dword_5d4594_1098624 = 0
+	dword_5d4594_1098628 = 1
+	dword_5d4594_1098596 = 0
+	dword_5d4594_1098600 = 0
+	dword_5d4594_1098604 = 0
 	*memmap.PtrUint32(0x5D4594, 1098608) = 0
-	C.dword_5d4594_1098616 = 0
+	dword_5d4594_1098616 = 0
 	return 0
 }
 
@@ -55,7 +55,7 @@ func sub_4875F0() C.int {
 		_         [24]byte
 		LockCount uint32
 	}
-	d := (*audioState253)(C.dword_587000_155144)
+	d := (*audioState253)(dword_587000_155144)
 	d.LockCount++
 	var cur *C.int
 	v0 := sub_4875B0((*C.int)(unsafe.Pointer(&cur)))
@@ -64,7 +64,7 @@ func sub_4875F0() C.int {
 		sub_487680(unsafe.Pointer(v0))
 		v0 = v1
 	}
-	d = (*audioState253)(C.dword_587000_155144)
+	d = (*audioState253)(dword_587000_155144)
 	res := C.int(d.LockCount - 1)
 	d.LockCount = uint32(res)
 	if res < 0 {
@@ -109,8 +109,8 @@ func sub_4B7EE0(a1 C.short) {
 	// dword_5d4594_1313740) at its position (nox_xxx_makePointFxCli_499610), and deletes its
 	// sprite (at 432) and it.
 	cachedSpriteType(1313744, "SummonEffect")
-	if C.dword_5d4594_1313740 == 0 {
-		C.dword_5d4594_1313740 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("BlueSpark")))
+	if dword_5d4594_1313740 == 0 {
+		dword_5d4594_1313740 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("BlueSpark")))
 	}
 	dr := sub_45A060()
 	if dr == nil {
@@ -124,7 +124,7 @@ func sub_4B7EE0(a1 C.short) {
 	}
 	p := unsafe.Pointer(dr)
 	d := AsDrawableP(p)
-	nox_xxx_makePointFxCli_499610(C.int(C.dword_5d4594_1313740), 50, 1000, 30, C.int(d.PosVec.X), C.int(d.PosVec.Y))
+	nox_xxx_makePointFxCli_499610(C.int(dword_5d4594_1313740), 50, 1000, 30, C.int(d.PosVec.X), C.int(d.PosVec.Y))
 	nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(C.int(d.UnionEffect().Field_108))))
 	nox_xxx_spriteDeleteStatic_45A4E0_drawable(dr)
 }
@@ -142,14 +142,14 @@ func sub_4BA8B0(a1, a2, a3 *C.int) C.char {
 	v3 := int32(*a3)
 	vp := unsafe.Pointer(nox_draw_getViewport_437250())
 	cachedSpriteType(1316416, "CyanSpark")
-	v6 := 28 * (int32(C.dword_5d4594_1316412) + 30*v3)
-	v5 := C.dword_5d4594_1316412 + 1
+	v6 := 28 * (int32(dword_5d4594_1316412) + 30*v3)
+	v5 := dword_5d4594_1316412 + 1
 	*memmap.PtrUint32(0x5D4594, uintptr(1313884+v6)) = uint32(pt1.field_0)
 	*memmap.PtrUint32(0x5D4594, uintptr(1313888+v6)) = uint32(pt1.field_4)
 	*memmap.PtrUint32(0x5D4594, uintptr(1313912+v6)) = uint32(pt2.field_0)
 	*memmap.PtrUint32(0x5D4594, uintptr(1313916+v6)) = uint32(pt2.field_4)
 	res := C.char(gameFrame())
-	C.dword_5d4594_1316412 = v5
+	dword_5d4594_1316412 = v5
 	if gameFrame()&4 != 0 {
 		v := nox_common_randomIntMinMax_415FF0(0, 10, internCStr(file), 135)
 		res = C.char(v)

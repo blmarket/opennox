@@ -57,35 +57,35 @@ func ctest289Sub467750(a1 int, a2 int8) int {
 	return int(sub_467750(C.int(a1), C.char(a2)))
 }
 
-func ctest289SetPlayerPtr(p uint32)  { C.dword_8531A0_2576 = C.uint32_t(p) }
-func ctest289GetPlayerPtr() uint32   { return uint32(C.dword_8531A0_2576) }
-func ctest289SetQuestLevel(v uint32) { C.dword_5d4594_1049844 = C.uint32_t(v) }
+func ctest289SetPlayerPtr(p uint32)  { dword_8531A0_2576 = C.uint32_t(p) }
+func ctest289GetPlayerPtr() uint32   { return uint32(dword_8531A0_2576) }
+func ctest289SetQuestLevel(v uint32) { dword_5d4594_1049844 = C.uint32_t(v) }
 func ctest289SetInvWins(wMain, wID uint32) {
-	C.dword_5d4594_1062456 = C.uint32_t(wMain)
-	C.dword_5d4594_1062476 = C.uint32_t(wID)
+	dword_5d4594_1062456 = C.uint32_t(wMain)
+	dword_5d4594_1062476 = C.uint32_t(wID)
 }
 func ctest289SetInvState(altWep, altID, skipID, mode, idItem, idPrev uint32) {
-	C.dword_5d4594_1062480 = C.uint32_t(altWep)
-	C.dword_5d4594_1062484 = C.uint32_t(altID)
-	C.dword_5d4594_1062560 = C.uint32_t(skipID)
-	C.dword_5d4594_1049864 = C.uint32_t(mode)
-	C.dword_5d4594_1063116 = C.uint32_t(idItem)
-	C.dword_5d4594_1063120 = C.uint32_t(idPrev)
+	dword_5d4594_1062480 = C.uint32_t(altWep)
+	dword_5d4594_1062484 = C.uint32_t(altID)
+	dword_5d4594_1062560 = C.uint32_t(skipID)
+	dword_5d4594_1049864 = C.uint32_t(mode)
+	dword_5d4594_1063116 = C.uint32_t(idItem)
+	dword_5d4594_1063120 = C.uint32_t(idPrev)
 }
 func ctest289GetIDState() (uint32, uint32, uint32) {
-	return uint32(C.dword_5d4594_1063116), uint32(C.dword_5d4594_1063120), uint32(C.dword_5d4594_1049864)
+	return uint32(dword_5d4594_1063116), uint32(dword_5d4594_1063120), uint32(dword_5d4594_1049864)
 }
 func ctest289ClearGrid() {
-	for i := range C.nox_client_inventory_grid_1050020 {
-		C.nox_client_inventory_grid_1050020[i] = C.nox_inventory_cell_t{}
+	for i := range nox_client_inventory_grid_1050020 {
+		nox_client_inventory_grid_1050020[i] = C.nox_inventory_cell_t{}
 	}
-	for i := range C.array_5D4594_1049872 {
-		C.array_5D4594_1049872[i] = 0
+	for i := range array_5D4594_1049872 {
+		array_5D4594_1049872[i] = 0
 	}
-	C.dword_5d4594_1049796_inventory_click_column_index = 0
-	C.dword_5d4594_1049800_inventory_click_row_index = 0
-	C.dword_5d4594_1063636 = 0
+	dword_5d4594_1049796_inventory_click_column_index = 0
+	dword_5d4594_1049800_inventory_click_row_index = 0
+	dword_5d4594_1063636 = 0
 }
 func ctest289GridCellPtr(idx int) unsafe.Pointer {
-	return unsafe.Pointer(&C.nox_client_inventory_grid_1050020[idx])
+	return unsafe.Pointer(&nox_client_inventory_grid_1050020[idx])
 }

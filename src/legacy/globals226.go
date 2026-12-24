@@ -21,8 +21,8 @@ import (
 //export sub_431290
 func sub_431290() {
 	// Stops all the voices of the channel of the dialogs (at 805984), of one.
-	if C.dword_5d4594_805984 != nil {
-		sub_487970(C.int(uintptr(C.dword_5d4594_805984)), -1)
+	if dword_5d4594_805984 != nil {
+		sub_487970(C.int(uintptr(dword_5d4594_805984)), -1)
 	}
 }
 

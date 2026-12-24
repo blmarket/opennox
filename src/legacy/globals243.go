@@ -23,17 +23,17 @@ import (
 func nox_motd_4463E0(a1 C.int) C.int {
 	// Loads the message of the day (of motd.txt, of calloc: the one before is not freed) to
 	// dword_5d4594_826036, of its size and its zero at 826040+4*a1; or none, of a size of 0.
-	C.dword_5d4594_826036 = nil
+	dword_5d4594_826036 = nil
 	sz := memmap.PtrUint32(0x5D4594, uintptr(826040+4*int(a1)))
 	*sz = 0
 	v2 := nox_fs_open(internCStr("motd.txt"))
 	if v2 != nil {
 		*sz = uint32(nox_fs_fsize(v2))
 		v3 := C.calloc(C.size_t(*sz+1), 1)
-		C.dword_5d4594_826036 = v3
+		dword_5d4594_826036 = v3
 		if v3 != nil {
 			nox_binfile_fread_raw_40ADD0((*C.char)(v3), C.size_t(*sz), 1, v2)
-			v3 = C.dword_5d4594_826036
+			v3 = dword_5d4594_826036
 		}
 		unsafe.Slice((*uint8)(v3), *sz+1)[*sz] = 0
 		*sz++
@@ -62,9 +62,9 @@ func nox_xxx_parseSoundSetBin_424170(a1 *C.char) C.int {
 	}
 	for word(&v6) {
 		v3 := nativeAlloc[C.nox_monster_soundset_t]()
-		v3.next = (*C.nox_monster_soundset_t)(intPtr(C.int(C.dword_5d4594_588120)))
+		v3.next = (*C.nox_monster_soundset_t)(intPtr(C.int(dword_5d4594_588120)))
 		v3.field_80 = 0
-		C.dword_5d4594_588120 = C.uint32_t(uintptr(unsafe.Pointer(v3)))
+		dword_5d4594_588120 = C.uint32_t(uintptr(unsafe.Pointer(v3)))
 		v4 := (*C.char)(C.calloc(C.strlen(&v6[0])+1, 1))
 		v3.name = v4
 		C.strcpy(v4, &v6[0])

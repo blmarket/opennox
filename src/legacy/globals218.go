@@ -41,8 +41,8 @@ func sub_4523D0(a1p unsafe.Pointer) C.int {
 func sub_4521F0() C.int {
 	// Stops the sounds of the list (at 840612, of the sounds on: at 1045432), back to the free
 	// list (of the next one read before). The last result of sub_451FE0, or the flag.
-	result := C.int(C.dword_5d4594_1045432)
-	if C.dword_5d4594_1045432 != 0 {
+	result := C.int(dword_5d4594_1045432)
+	if dword_5d4594_1045432 != 0 {
 		head := memmap.PtrOff(0x5D4594, 840612)
 		if v1 := *(*unsafe.Pointer)(head); v1 != head {
 			for {
@@ -158,7 +158,7 @@ func sub_452510(a3 C.int) {
 	// the ticks of 32 bits), to its next state (at 32), again; of 4, it stops the sound.
 	p := intPtr(a3)
 	si := (*soundInstance)(p)
-	if C.dword_587000_126996 == 0 {
+	if dword_587000_126996 == 0 {
 		si.State = 4
 	}
 	for {

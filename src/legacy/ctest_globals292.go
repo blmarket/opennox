@@ -58,31 +58,31 @@ func ctest_sub_495430() int32 {
 }
 
 func ctestvar292_1197308() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1197308), 4
+	return unsafe.Pointer(&dword_5d4594_1197308), 4
 }
 
 func ctestvar292_1197352() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1197352), 4
+	return unsafe.Pointer(&dword_5d4594_1197352), 4
 }
 
 func ctestvar292_1197356() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1197356), 4
+	return unsafe.Pointer(&dword_5d4594_1197356), 4
 }
 
 func ctestvar292_1203832() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1203832), 4
+	return unsafe.Pointer(&dword_5d4594_1203832), 4
 }
 
 func ctestvar292_1203836() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1203836), 4
+	return unsafe.Pointer(&dword_5d4594_1203836), 4
 }
 
 func ctestvar292_1203840() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1203840), 4
+	return unsafe.Pointer(&dword_5d4594_1203840), 4
 }
 
 func ctestvar292_winSize() (*int32, *int32) {
-	return (*int32)(unsafe.Pointer(&C.nox_win_width)), (*int32)(unsafe.Pointer(&C.nox_win_height))
+	return (*int32)(unsafe.Pointer(&nox_win_width)), (*int32)(unsafe.Pointer(&nox_win_height))
 }
 func ctest_nox_xxx_createTextBubble_48D880(pkt, text unsafe.Pointer) {
 	nox_xxx_createTextBubble_48D880(pkt, (*C.wchar2_t)(text))
@@ -94,8 +94,8 @@ func ctest_sub_48D990(vp unsafe.Pointer) {
 	sub_48D990((*C.nox_draw_viewport_t)(vp))
 }
 func ctestvar292_allocChat() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_alloc_chat_1197364), 4
+	return unsafe.Pointer(&nox_alloc_chat_1197364), 4
 }
 func ctestvar292_chatTail() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1197372), 4
+	return unsafe.Pointer(&dword_5d4594_1197372), 4
 }

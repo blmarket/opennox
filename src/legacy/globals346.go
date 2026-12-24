@@ -23,7 +23,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_playerMakeDefItems_4EF7D0
 func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 	p3 := intPtr(a1)
 	obj := AsObjectP(p3)
@@ -214,7 +213,6 @@ func nox_xxx_unitInitPlayer_4EFE80(a1p *C.nox_object_t) C.char {
 	return nox_xxx_playerMakeDefItems_4EF7D0(a1, 1, 0)
 }
 
-//export sub_4EFF10
 func sub_4EFF10(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	obj := AsObjectP(p1)
@@ -249,7 +247,6 @@ func sub_4EFF10(a1 C.int) C.int {
 	return C.int(-559023410)
 }
 
-//export nox_server_rewardgen_activateMarker_4F0720
 func nox_server_rewardgen_activateMarker_4F0720(a1 C.int, a2 C.uint) *C.uint32_t {
 	obj := AsObjectP(intPtr(a1))
 	r := (*rewardMarkerInit)(obj.InitData)
@@ -326,7 +323,6 @@ func nox_server_rewardgen_activateMarker_4F0720(a1 C.int, a2 C.uint) *C.uint32_t
 	}
 }
 
-//export nox_xxx_rewardSpellBook_4F09F0
 func nox_xxx_rewardSpellBook_4F09F0(a1 C.int, a2 C.uint) *C.uint32_t {
 	r := (*rewardMarkerInit)(AsObjectP(intPtr(a1)).InitData)
 	var v9 int32
@@ -420,7 +416,6 @@ func nox_xxx_rewardSpellBook_4F09F0(a1 C.int, a2 C.uint) *C.uint32_t {
 	return (*C.uint32_t)(unsafe.Pointer(result))
 }
 
-//export nox_server_rewardGen_pickRandomSlots_4F0B60
 func nox_server_rewardGen_pickRandomSlots_4F0B60(a1 C.uint) C.int {
 	var v9 [5]float32
 	if uint32(a1) > 0xA {
@@ -461,7 +456,6 @@ func nox_server_rewardGen_pickRandomSlots_4F0B60(a1 C.uint) C.int {
 	return 1
 }
 
-//export nox_xxx_rewardFieldGuide_4F0D20
 func nox_xxx_rewardFieldGuide_4F0D20(a1 C.int, a2 C.uint) *C.uint32_t {
 	r := (*rewardMarkerInit)(AsObjectP(intPtr(a1)).InitData)
 	var v9 int32

@@ -6,7 +6,6 @@ package legacy
 import "C"
 import "unsafe"
 
-//export nox_xxx_netSendFxAllCli_523030
 func nox_xxx_netSendFxAllCli_523030(pos *C.float2, data unsafe.Pointer, size C.int) C.int {
 	for unit := nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
 		camera := unsafe.Pointer(unit)

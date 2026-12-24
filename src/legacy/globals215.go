@@ -50,7 +50,7 @@ func nox_thing_spider_spit_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
 	}
 	nox_client_drawLineFromPoints_49E4B0()
 	nox_client_drawRectFilledOpaque_49CE30(x1-1, y1-1, 4, 4)
-	nox_client_drawSetColor_434460(int(int32(C.nox_color_white_2523948)))
+	nox_client_drawSetColor_434460(int(int32(nox_color_white_2523948)))
 	nox_client_drawAddPoint_49F500(x1, y1)
 	nox_client_drawAddPoint_49F500(x2, y2)
 	nox_client_drawLineFromPoints_49E4B0()

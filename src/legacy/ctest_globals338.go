@@ -45,5 +45,5 @@ func g338CreateReleasedSoul(a1 unsafe.Pointer) {
 func g338DeathCbPtr() uint32    { return uint32(uintptr(C.g338_get_death_cb())) }
 func g338ResetDeath()           { C.g338_reset_death() }
 func g338GetDeathCalls() int32  { return int32(C.g338_get_death_calls()) }
-func g338Set3835356(v uint32)   { C.dword_5d4594_3835356 = C.uint32_t(v) }
-func g338Get3835356() uint32    { return uint32(C.dword_5d4594_3835356) }
+func g338Set3835356(v uint32)   { dword_5d4594_3835356 = C.uint32_t(v) }
+func g338Get3835356() uint32    { return uint32(dword_5d4594_3835356) }

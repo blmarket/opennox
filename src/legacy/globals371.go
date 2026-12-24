@@ -35,7 +35,6 @@ func boltFacing(src, dst unsafe.Pointer) bool {
 	return nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(src).PosVec)), C.int(int16(uint16(AsObjectP(src).Direction1))), (*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)))&1 != 0
 }
 
-//export nox_xxx_spellEnergyBoltSetTarget_52EC60
 func nox_xxx_spellEnergyBoltSetTarget_52EC60(target, source C.int) {
 	dst, src := intPtr(target), intPtr(source)
 	class := uint32(AsObjectP(dst).ObjClass)
@@ -50,9 +49,9 @@ func nox_xxx_spellEnergyBoltSetTarget_52EC60(target, source C.int) {
 	}
 	center := AsPointf(memmap.PtrOff(0x5D4594, 2487868))
 	dx, dy := float64(AsObjectP(dst).PosVec.X-center.X), float64(AsObjectP(dst).PosVec.Y-center.Y)
-	if dist := dx*dx + dy*dy; dist < float64(math.Float32frombits(uint32(C.dword_5d4594_2487884))) {
-		C.dword_5d4594_2487884 = C.uint32_t(math.Float32bits(float32(dist)))
-		C.nox_xxx_energyBoltTarget_5d4594_2487880 = C.uint32_t(target)
+	if dist := dx*dx + dy*dy; dist < float64(math.Float32frombits(uint32(dword_5d4594_2487884))) {
+		dword_5d4594_2487884 = C.uint32_t(math.Float32bits(float32(dist)))
+		nox_xxx_energyBoltTarget_5d4594_2487880 = C.uint32_t(target)
 	}
 }
 
@@ -61,13 +60,13 @@ func findBoltTarget(pos unsafe.Pointer, r float32, caster C.int, trap bool) unsa
 	*memmap.PtrFloat32(0x5D4594, 2487868) = center.X
 	*memmap.PtrFloat32(0x5D4594, 2487872) = center.Y
 	*memmap.PtrUint32(0x5D4594, 2487832) = uint32(bool2int(trap))
-	C.nox_xxx_energyBoltTarget_5d4594_2487880 = 0
-	C.dword_5d4594_2487884 = C.uint32_t(math.Float32bits(r * r))
+	nox_xxx_energyBoltTarget_5d4594_2487880 = 0
+	dword_5d4594_2487884 = C.uint32_t(math.Float32bits(r * r))
 	GetServer().S().Map.EachObjInCircle(center, r, func(it *server.Object) bool {
 		nox_xxx_spellEnergyBoltSetTarget_52EC60(C.int(uintptr(it.CObj())), caster)
 		return true
 	})
-	return u32Ptr(uint32(C.nox_xxx_energyBoltTarget_5d4594_2487880))
+	return u32Ptr(uint32(nox_xxx_energyBoltTarget_5d4594_2487880))
 }
 
 func boltDamage(dst unsafe.Pointer, owner C.int, damage C.int) {

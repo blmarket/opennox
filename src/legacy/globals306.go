@@ -50,7 +50,6 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-//export nox_xxx_guiEnchantment_41B9C0
 func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	a1 := AsObjectP(a1p)
 	ud := (*server.PlayerUpdateData)(a1.UpdateData)
@@ -201,7 +200,6 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 	return 1
 }
 
-//export sub_41BEC0
 func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	pl := (*server.PlayerUpdateData)(AsObjectP(a1p).UpdateData).Player
 	var flag uint8 = 1
@@ -258,7 +256,6 @@ func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	return 1
 }
 
-//export sub_41C080
 func sub_41C080(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := (*C.nox_object_t)(a1p)
 	pl := (*server.PlayerUpdateData)(AsObjectP(a1p).UpdateData).Player
@@ -344,7 +341,7 @@ func sub_41C280(a1 unsafe.Pointer) C.int {
 			}
 		}
 		if int16(v4) >= 3 {
-			v2 := nox_common_playerInfoGetByID_417040(int(C.nox_player_netCode_85319C))
+			v2 := nox_common_playerInfoGetByID_417040(int(nox_player_netCode_85319C))
 			if v2 != nil {
 				b = byte(asPlayerS(v2).SummonOrderAll)
 			} else {
@@ -442,7 +439,6 @@ func nox_xxx_parseFileInfoData_41C3B0(a1 C.int) C.int {
 	return 1
 }
 
-//export sub_41CAC0
 func sub_41CAC0(a1 *C.char, a2 unsafe.Pointer) {
 	// The native entry point requires a caller-sized destination.
 	readPlayerSections(a1, a2, math.MaxInt)
@@ -492,7 +488,6 @@ func readPlayerSections(a1 *C.char, dst unsafe.Pointer, capacity int) {
 	}
 }
 
-//export sub_41D670
 func sub_41D670(a1 *C.char) C.int {
 	var v3 C.uint16_t
 	var v4 [72]C.char
@@ -504,7 +499,6 @@ func sub_41D670(a1 *C.char) C.int {
 	return 0
 }
 
-//export sub_41D6C0
 func sub_41D6C0() C.int {
 	v0 := 1
 	var v9 C.uint16_t
@@ -594,21 +588,20 @@ func sub_41D6C0() C.int {
 	return C.int(v11)
 }
 
-//export nox_xxx_reconAttempt_41E390
 func nox_xxx_reconAttempt_41E390() C.int {
 	var result C.int
-	if uint32(gameFrame())-uint32(C.dword_5d4594_528264) <= uint32(3600*gameFPS()) {
-		result = C.int(C.dword_5d4594_528252)
-		if C.dword_5d4594_528252 != 0 {
-			result = C.int(C.dword_5d4594_528256)
-			if C.dword_5d4594_528256 == 0 {
+	if uint32(gameFrame())-uint32(dword_5d4594_528264) <= uint32(3600*gameFPS()) {
+		result = C.int(dword_5d4594_528252)
+		if dword_5d4594_528252 != 0 {
+			result = C.int(dword_5d4594_528256)
+			if dword_5d4594_528256 == 0 {
 				msg, freeMsg := alloc.CString("RECON: Attempting to re-login")
 				g306_netlog0((*C.char)(unsafe.Pointer(msg)))
 				freeMsg()
 				sub_40E090()
 				result = nox_xxx_officialStringCmp_41FDE0()
 				if result == 1 {
-					C.dword_5d4594_528256 = 1
+					dword_5d4594_528256 = 1
 				} else {
 					result = sub_41E470()
 				}
@@ -621,31 +614,29 @@ func nox_xxx_reconAttempt_41E390() C.int {
 	return result
 }
 
-//export nox_xxx_reconStart_41E400
 func nox_xxx_reconStart_41E400() {
-	if C.dword_5d4594_528252 != 1 && C.dword_5d4594_528256 != 1 {
-		if C.dword_5d4594_528260 == 0 {
-			if C.dword_5d4594_528264 == 0 {
+	if dword_5d4594_528252 != 1 && dword_5d4594_528256 != 1 {
+		if dword_5d4594_528260 == 0 {
+			if dword_5d4594_528264 == 0 {
 				fmtStr, freeFmt := alloc.CString("RECON: Starting reconnection process frame (%d)")
 				g306_netlog1((*C.char)(unsafe.Pointer(fmtStr)), C.int(gameFrame()))
 				freeFmt()
-				C.dword_5d4594_528252 = 1
-				C.dword_5d4594_528256 = 0
-				C.dword_5d4594_528264 = C.uint32_t(gameFrame())
-				C.dword_5d4594_528260 = C.uint32_t(gameFrame() + 120*gameFPS())
+				dword_5d4594_528252 = 1
+				dword_5d4594_528256 = 0
+				dword_5d4594_528264 = C.uint32_t(gameFrame())
+				dword_5d4594_528260 = C.uint32_t(gameFrame() + 120*gameFPS())
 			}
 		}
 	}
 }
 
-//export sub_41E470
 func sub_41E470() C.int {
 	fmtStr, freeFmt := alloc.CString("RECON: TryReconnectAgain called on frame (%d)")
 	g306_netlog1((*C.char)(unsafe.Pointer(fmtStr)), C.int(gameFrame()))
 	freeFmt()
-	C.dword_5d4594_528256 = 0
+	dword_5d4594_528256 = 0
 	result := C.int(gameFrame() + 120*gameFPS())
-	C.dword_5d4594_528260 = C.uint32_t(gameFrame() + 120*gameFPS())
+	dword_5d4594_528260 = C.uint32_t(gameFrame() + 120*gameFPS())
 	return result
 }
 
@@ -665,12 +656,11 @@ func g306ParseHostPort(src string, a1 *C.char, a2 *C.uint16_t) {
 	}
 }
 
-//export sub_420230
 func sub_420230(a1 *C.char, a2 *C.uint16_t) C.int {
 	if a1 == nil || a2 == nil {
 		return 0
 	}
-	v2 := (*directoryEntry)(unsafe.Pointer(uintptr(C.dword_5d4594_534808)))
+	v2 := (*directoryEntry)(unsafe.Pointer(uintptr(dword_5d4594_534808)))
 	if v2 == nil {
 		return 0
 	}
@@ -688,14 +678,13 @@ func sub_420230(a1 *C.char, a2 *C.uint16_t) C.int {
 	}
 }
 
-//export sub_420360
 func sub_420360(a1 *C.char, a2 *C.uint16_t) C.int {
 	if a1 == nil || a2 == nil {
 		return 0
 	}
 	*a1 = 0
 	*a2 = 0
-	v2 := (*directoryEntry)(unsafe.Pointer(uintptr(C.dword_5d4594_534808)))
+	v2 := (*directoryEntry)(unsafe.Pointer(uintptr(dword_5d4594_534808)))
 	if v2 == nil {
 		return 0
 	}

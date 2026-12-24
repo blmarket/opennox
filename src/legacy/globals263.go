@@ -403,7 +403,7 @@ func nox_xxx_unitInitGold_4F04B0(a1 C.int) C.int {
 			v4++
 		}
 		v9 := float64(float32(float64(v8) / float64(v4)))
-		d256 := math.Float64frombits(uint64(C.qword_581450_10256))
+		d256 := math.Float64frombits(uint64(qword_581450_10256))
 		d264 := *memmap.PtrFloat64(0x581450, 10264)
 		d248 := *memmap.PtrFloat64(0x581450, 10248)
 		v6 := int32(nox_common_randomInt_415FA0(int(int32(int64(v9*d256))), int(int32(int64(v9*d264))))) - int32(int64(v9*d248))

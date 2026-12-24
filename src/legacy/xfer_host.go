@@ -513,7 +513,7 @@ func (legacyXFerHost) DirectionToAngle(x, y uint32) int32 {
 }
 
 func (legacyXFerHost) IndexedDirection(dir int32) (x, y, ret int32) {
-	lim := int32(C.dword_587000_230092)
+	lim := int32(dword_587000_230092)
 	sign := func(v int32) int32 {
 		if v > lim {
 			return 1

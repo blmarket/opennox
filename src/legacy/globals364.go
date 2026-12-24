@@ -19,7 +19,6 @@ func sightDistanceSq(a, b unsafe.Pointer) float64 {
 	return dx*dx + dy*dy
 }
 
-//export nox_xxx_aiLostSight_528560
 func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
 	p := intPtr(unit)
 	d := AsObjectP(p).UpdateData

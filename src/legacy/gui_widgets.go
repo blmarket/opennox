@@ -22,32 +22,26 @@ var (
 	NewButtonOrCheckbox func(parent *gui.Window, status gui.StatusFlags, px, py, w, h int, draw *gui.WindowData) *gui.Window
 )
 
-//export nox_gui_newStaticText_489300
 func nox_gui_newStaticText_489300(par *nox_window, status C.int, px, py, w, h C.int, draw *C.nox_window_data, data *C.nox_staticText_data) *nox_window {
 	return (*nox_window)(GetClient().Cli().GUI.NewStaticTextRaw(asWindow(par), gui.StatusFlags(status), int(px), int(py), int(w), int(h), asWindowData(draw), (*gui.StaticTextData)(unsafe.Pointer(data))).C())
 }
 
-//export nox_xxx_wndStaticDrawNoImage_488D00
 func nox_xxx_wndStaticDrawNoImage_488D00(win *nox_window, draw *C.nox_window_data) int {
 	return gui.StaticTextDrawNoImage(asWindow(win), asWindowData(draw))
 }
 
-//export nox_gui_newButtonOrCheckbox_4A91A0
 func nox_gui_newButtonOrCheckbox_4A91A0(parent *nox_window, a2, a3, a4, a5, a6 C.int, draw *C.nox_window_data) *nox_window {
 	return (*nox_window)(NewButtonOrCheckbox(asWindow(parent), gui.StatusFlags(a2), int(a3), int(a4), int(a5), int(a6), asWindowData(draw)).C())
 }
 
-//export sub_4B5700
 func sub_4B5700(win *nox_window, bg, dis, en, sel, hl unsafe.Pointer) {
 	gui.ButtonSetImage(asWindow(win), noxrender.ImageHandle(bg), noxrender.ImageHandle(dis), noxrender.ImageHandle(en), noxrender.ImageHandle(sel), noxrender.ImageHandle(hl))
 }
 
-//export nox_xxx_wndButtonProc_4A7F50
 func nox_xxx_wndButtonProc_4A7F50(win *nox_window, a1, a2, a3 C.int) C.int {
 	return C.int(gui.EventRespInt(gui.ButtonProc2(asWindow(win), gui.AsWindowEvent(int(a1), uintptr(a2), uintptr(a3)))))
 }
 
-//export nox_xxx_wndButtonDrawNoImg_4A81D0
 func nox_xxx_wndButtonDrawNoImg_4A81D0(win *nox_window, draw *C.nox_window_data) int {
 	return gui.ButtonDrawNoImg(asWindow(win), asWindowData(draw))
 }

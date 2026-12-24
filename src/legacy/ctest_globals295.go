@@ -72,7 +72,7 @@ func ctest_sub_51D5E0(a1 *float32) unsafe.Pointer {
 }
 
 func ctestvar295_2386564() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_2386564), 4
+	return unsafe.Pointer(&dword_5d4594_2386564), 4
 }
 
 func ctest295_cbAddr() uint32   { return uint32(C.c295_cb_addr()) }

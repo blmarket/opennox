@@ -8,7 +8,7 @@ import "C"
 import "unsafe"
 
 func ctestvar_dword_5d4594_2491716() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_2491716), int(unsafe.Sizeof(C.dword_5d4594_2491716))
+	return unsafe.Pointer(&dword_5d4594_2491716), int(unsafe.Sizeof(dword_5d4594_2491716))
 }
 
 func ctest_nox_xxx_updateMonsterGenerator_54E930(a1 unsafe.Pointer) int8 {

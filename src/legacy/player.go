@@ -46,123 +46,99 @@ func AsPlayerP(p unsafe.Pointer) *server.Player {
 
 var _ = [1]struct{}{}[16-unsafe.Sizeof(server.ClassStats{})]
 
-//export get_nox_xxx_warriorMaxHealth_587000_312784
 func get_nox_xxx_warriorMaxHealth_587000_312784() C.float {
 	return C.float(GetServer().S().Players.Mult.Warrior.Health)
 }
 
-//export get_nox_xxx_wizardMaxHealth_587000_312816
 func get_nox_xxx_wizardMaxHealth_587000_312816() C.float {
 	return C.float(GetServer().S().Players.Mult.Wizard.Health)
 }
 
-//export get_nox_xxx_conjurerMaxHealth_587000_312800
 func get_nox_xxx_conjurerMaxHealth_587000_312800() C.float {
 	return C.float(GetServer().S().Players.Mult.Conjurer.Health)
 }
 
-//export get_nox_xxx_warriorMaxMana_587000_312788
 func get_nox_xxx_warriorMaxMana_587000_312788() C.float {
 	return C.float(GetServer().S().Players.Mult.Warrior.Mana)
 }
 
-//export get_nox_xxx_wizardMaximumMana_587000_312820
 func get_nox_xxx_wizardMaximumMana_587000_312820() C.float {
 	return C.float(GetServer().S().Players.Mult.Wizard.Mana)
 }
 
-//export get_nox_xxx_conjurerMaxMana_587000_312804
 func get_nox_xxx_conjurerMaxMana_587000_312804() C.float {
 	return C.float(GetServer().S().Players.Mult.Conjurer.Mana)
 }
 
-//export sub_57B350
 func sub_57B350() C.float4 {
 	return *(*C.float4)(unsafe.Pointer(GetServer().S().Players.BaseStats()))
 }
 
-//export nox_xxx_plrGetMaxVarsPtr_57B360
 func nox_xxx_plrGetMaxVarsPtr_57B360(cl int) C.float4 {
 	return *(*C.float4)(unsafe.Pointer(GetServer().S().Players.ClassStats(player.Class(cl))))
 }
 
-//export nox_xxx_playerSpell_4FB2A0_magic_plyrspel
 func nox_xxx_playerSpell_4FB2A0_magic_plyrspel(up *nox_object_t) {
 	GetServer().PlayerSpell(asObjectS(up))
 }
 
-//export nox_xxx_updateSpellRelated_424830
 func nox_xxx_updateSpellRelated_424830(p unsafe.Pointer, ph int) unsafe.Pointer {
 	return ((*server.PhonemeLeaf)(p)).Next(spell.Phoneme(ph)).C()
 }
 
-//export nox_common_playerInfoGetFirst_416EA0
 func nox_common_playerInfoGetFirst_416EA0() *nox_playerInfo {
 	return (*nox_playerInfo)(GetServer().S().Players.First().C())
 }
 
-//export nox_common_playerInfoGetNext_416EE0
 func nox_common_playerInfoGetNext_416EE0(it *nox_playerInfo) *nox_playerInfo {
 	return (*nox_playerInfo)(GetServer().S().Players.Next(asPlayerS(it)).C())
 }
 
-//export nox_common_playerInfoCount_416F40
 func nox_common_playerInfoCount_416F40() int {
 	return GetServer().S().Players.Count()
 }
 
-//export nox_common_playerInfoGetByID_417040
 func nox_common_playerInfoGetByID_417040(id int) *nox_playerInfo {
 	return (*nox_playerInfo)(GetServer().S().Players.ByID(id).C())
 }
 
-//export nox_common_playerInfoFromNum_417090
 func nox_common_playerInfoFromNum_417090(ind int) *nox_playerInfo {
 	return (*nox_playerInfo)(GetServer().S().Players.ByInd(ntype.PlayerInd(ind)).C())
 }
 
-//export nox_common_playerInfoFromNumRaw
 func nox_common_playerInfoFromNumRaw(ind int) *nox_playerInfo {
 	return (*nox_playerInfo)(GetServer().S().Players.ByIndRaw(ntype.PlayerInd(ind)).C())
 }
 
-//export nox_xxx_playerDisconnByPlrID_4DEB00
 func nox_xxx_playerDisconnByPlrID_4DEB00(id int) {
 	Nox_xxx_playerDisconnByPlrID_4DEB00(ntype.PlayerInd(id))
 }
 
-//export nox_xxx_playerCallDisconnect_4DEAB0
 func nox_xxx_playerCallDisconnect_4DEAB0(ind int, v C.char) *C.char {
 	Nox_xxx_playerCallDisconnect_4DEAB0(ntype.PlayerInd(ind), int8(v))
 	return nil
 }
 
-//export nox_xxx_playerCameraUnlock_4E6040
 func nox_xxx_playerCameraUnlock_4E6040(cplayer *nox_object_t) {
 	Nox_xxx_playerCameraUnlock_4E6040(asObjectS(cplayer))
 }
 
-//export nox_xxx_playerCameraFollow_4E6060
 func nox_xxx_playerCameraFollow_4E6060(cplayer, cunit *nox_object_t) {
 	Nox_xxx_playerCameraFollow_4E6060(asObjectS(cplayer), asObjectS(cunit))
 }
 
-//export nox_xxx_playerGetPossess_4DDF30
 func nox_xxx_playerGetPossess_4DDF30(cplayer *nox_object_t) *nox_object_t {
 	return asObjectC(Nox_xxx_playerGetPossess_4DDF30(asObjectS(cplayer)))
 }
 
-//export nox_xxx_playerGoObserver_4E6860
 func nox_xxx_playerGoObserver_4E6860(pl *nox_playerInfo, a2 int, a3 int) int {
 	return Nox_xxx_playerGoObserver_4E6860(asPlayerS(pl), a2, a3)
 }
 
-//export nox_xxx_playerObserveClear_4DDEF0
 func nox_xxx_playerObserveClear_4DDEF0(cplayer *nox_object_t) {
 	Nox_xxx_playerObserveClear_4DDEF0(asObjectS(cplayer))
 }
 
-//export nox_xxx_playerObserveMonster_4DDE80
 func nox_xxx_playerObserveMonster_4DDE80(cplayer, cunit *nox_object_t) {
 	Nox_xxx_playerObserveMonster_4DDE80(asObjectS(cplayer), asObjectS(cunit))
 }
@@ -181,11 +157,11 @@ func PrintToPlayers(text string) {
 }
 
 func ClientPlayerNetCode() int {
-	return int(C.nox_player_netCode_85319C)
+	return int(nox_player_netCode_85319C)
 }
 
 func ClientSetPlayerNetCode(id int) {
-	C.nox_player_netCode_85319C = C.uint(id)
+	nox_player_netCode_85319C = C.uint(id)
 }
 
 func Nox_xxx_playerForceDisconnect_4DE7C0(ind ntype.PlayerInd) {
@@ -241,7 +217,7 @@ func Nox_xxx_playerResetImportantCtr_4E4F40(v ntype.PlayerInd) {
 }
 
 func Get_dword_5d4594_1046492() int {
-	return int(C.dword_5d4594_1046492)
+	return int(dword_5d4594_1046492)
 }
 
 func Nox_xxx_playerInitColors_461460(pl *server.Player) {

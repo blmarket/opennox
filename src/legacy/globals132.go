@@ -20,7 +20,7 @@ import "github.com/opennox/opennox/v1/common/memmap"
 func sub_479820(a1 C.int, a2 C.short) C.int {
 	// Sends the trade a2 (0xC9, 26), and resets the trade (at 1098620).
 	res := sub_479840(a2)
-	C.dword_5d4594_1098620 = 0
+	dword_5d4594_1098620 = 0
 	return res
 }
 
@@ -28,7 +28,7 @@ func sub_479820(a1 C.int, a2 C.short) C.int {
 func sub_479690(a1 C.int, a2, a3 C.short, a4 C.int) C.int {
 	// Resets the sale (at 1098616), and sends the accept of a2 for a4 of 1, or the sale of a3 of
 	// a4 (as a byte) for others than 0.
-	C.dword_5d4594_1098616 = 0
+	dword_5d4594_1098616 = 0
 	switch a4 {
 	case 0:
 		return 0
@@ -51,11 +51,11 @@ func nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
 //export sub_4611B0
 func sub_4611B0() C.int {
 	// Sends the ability (at 1047936), if any, and resets it (and the one at 1047932).
-	res := C.int(C.dword_5d4594_1047936)
+	res := C.int(dword_5d4594_1047936)
 	if res != 0 {
 		res = nox_xxx_clientSendAbil_45DAF0(res)
-		C.dword_5d4594_1047936 = 0
-		C.dword_5d4594_1047932 = 0
+		dword_5d4594_1047936 = 0
+		dword_5d4594_1047932 = 0
 	}
 	return res
 }
@@ -80,8 +80,8 @@ func sub_470D20(a1, a2 C.int) C.int {
 	// Sets the fields 1 and 2 of the window 4 of the array to a1 and a2, and the timeout of the
 	// key 17 for them different.
 	res := a1
-	C.nox_windows_arr_1093036[4].field_1 = C.uint32_t(a1)
-	C.nox_windows_arr_1093036[4].field_2 = C.uint32_t(a2)
+	nox_windows_arr_1093036[4].field_1 = C.uint32_t(a1)
+	nox_windows_arr_1093036[4].field_2 = C.uint32_t(a2)
 	if a1 != a2 {
 		res = C.int(nox_xxx_setKeybTimeout_4160D0(17))
 	}

@@ -171,10 +171,10 @@ func nox_xxx_castMeteorShower_52D8A0(id, owner, caster, source, args, level C.in
 
 //export nox_xxx_castMeteor_52D9D0
 func nox_xxx_castMeteor_52D9D0(id, owner, caster, source, args, level C.int) C.int {
-	if C.dword_5d4594_2487804 == 0 {
-		C.dword_5d4594_2487804 = C.uint32_t(GetServer().S().Types.IndByID("Meteor"))
+	if dword_5d4594_2487804 == 0 {
+		dword_5d4594_2487804 = C.uint32_t(GetServer().S().Types.IndByID("Meteor"))
 	}
-	typ := uint32(C.dword_5d4594_2487804)
+	typ := uint32(dword_5d4594_2487804)
 	player := (*nox_object_t)(intPtr(caster))
 	if spellOwnsType(player, []uint32{typ}) {
 		nox_xxx_netPriMsgToPlayer_4DA2C0(player, internCStr("ExecSpel.c:TooManyMeteors"), 0)

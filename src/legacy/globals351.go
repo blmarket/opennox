@@ -110,15 +110,15 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 	}
 
 	if a2 != 0 {
-		if C.dword_5d4594_1563320 == 0 {
-			C.dword_5d4594_1563320 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("SmallFist")))
+		if dword_5d4594_1563320 == 0 {
+			dword_5d4594_1563320 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("SmallFist")))
 			*memmap.PtrUint32(0x5D4594, 1563324) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("MediumFist")))
 			*memmap.PtrUint32(0x5D4594, 1563328) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("LargeFist")))
 			*memmap.PtrUint32(0x5D4594, 1563332) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Meteor")))
 			*memmap.PtrUint32(0x5D4594, 1563336) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ToxicCloud")))
 			*memmap.PtrUint32(0x5D4594, 1563340) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("SmallToxicCloud")))
 		}
-		d0 := uint32(C.dword_5d4594_1563320)
+		d0 := uint32(dword_5d4594_1563320)
 		d1 := memmap.Uint32(0x5D4594, 1563324)
 		d2 := memmap.Uint32(0x5D4594, 1563328)
 		d3 := memmap.Uint32(0x5D4594, 1563332)
@@ -203,7 +203,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 						goto afterBlock
 					}
 				} else if state88 == 1 && nox_common_mapPlrActionToStateId_4FA2B0((*nox_object_t)(v5)) == 45 &&
-					(armorFlags&0x3000000) != 0 && (uint32(C.gameex_flags)&0x10) != 0 {
+					(armorFlags&0x3000000) != 0 && (uint32(gameex_flags)&0x10) != 0 {
 					doShieldBlock = true
 				}
 
@@ -211,7 +211,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 					canParry := false
 					if c1 {
 						v31 := ud.State
-						canParry = v31 == 13 || v31 == 18 || v31 == 19 || v31 == 20 || (v31 == 0 && (uint32(C.gameex_flags)&0x4) != 0)
+						canParry = v31 == 13 || v31 == 18 || v31 == 19 || v31 == 20 || (v31 == 0 && (uint32(gameex_flags)&0x4) != 0)
 					} else {
 						canParry = sub_534340(a1) != 0
 					}

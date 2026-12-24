@@ -145,7 +145,7 @@ func sub_57B190(a1, a2 C.ushort) C.int {
 	}
 	v3 := float64(a1)
 	v4 := float64(a2)
-	if v3 >= v4*math.Float64frombits(uint64(C.qword_581450_9544)) {
+	if v3 >= v4*math.Float64frombits(uint64(qword_581450_9544)) {
 		return 1
 	}
 	if v3 < v4*memmap.Float64(0x581450, 9608) {

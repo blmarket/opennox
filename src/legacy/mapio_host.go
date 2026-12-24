@@ -146,7 +146,7 @@ func (legacyMapIOHost) LegacyMapInfoDefaults() (byte, byte) {
 	return memmap.Uint8(0x5D4594, 741376), memmap.Uint8(0x5D4594, 741380)
 }
 func (legacyMapIOHost) MapIntroBufPtr() *unsafe.Pointer {
-	return (*unsafe.Pointer)(unsafe.Pointer(&C.dword_5d4594_1599616))
+	return (*unsafe.Pointer)(unsafe.Pointer(&dword_5d4594_1599616))
 }
 func (legacyMapIOHost) SaveMapSections() bool { return nox_xxx_mapWriteSectionsMB_426E20(nil) != 0 }
 func (legacyMapIOHost) MapSaveSetupWalls()    { nox_xxx_mapSetWallInGlobalDir0pr1_5004D0() }
@@ -226,24 +226,24 @@ func (legacyMapIOHost) WallSecretSeqPtr() *uint32     { return memmap.PtrUint32(
 func (legacyMapIOHost) WallBoundsMinMaxPtrs() (minX, minY, maxX, maxY *int32) {
 	return memmap.PtrInt32(0x5D4594, 741360),
 		memmap.PtrInt32(0x5D4594, 741368),
-		(*int32)(unsafe.Pointer(&C.dword_5d4594_741356)),
-		(*int32)(unsafe.Pointer(&C.dword_5d4594_741364))
+		(*int32)(unsafe.Pointer(&dword_5d4594_741356)),
+		(*int32)(unsafe.Pointer(&dword_5d4594_741364))
 }
 func (legacyMapIOHost) WallMagicTilePtr() *byte { return memmap.PtrUint8(0x5D4594, 741372) }
 func (legacyMapIOHost) WallSaveMinXYPtrs() (minX, minY *uint32) {
 	return memmap.PtrUint32(0x5D4594, 2487252), memmap.PtrUint32(0x5D4594, 2487256)
 }
 
-func (legacyMapIOHost) FloorGridCap() int { return int(C.ptr_5D4594_2650668_cap) }
+func (legacyMapIOHost) FloorGridCap() int { return int(ptr_5D4594_2650668_cap) }
 func (legacyMapIOHost) FloorCellAt(x, y int) *mapio.FloorCell {
 	return (*mapio.FloorCell)(unsafe.Pointer(&floorColumn(int32(x))[y]))
 }
 func (legacyMapIOHost) TileFreeListPtr() *unsafe.Pointer {
-	return (*unsafe.Pointer)(unsafe.Pointer(&C.dword_5d4594_588084))
+	return (*unsafe.Pointer)(unsafe.Pointer(&dword_5d4594_588084))
 }
-func (legacyMapIOHost) TileDefCount() int { return int(C.nox_tile_def_cnt) }
+func (legacyMapIOHost) TileDefCount() int { return int(nox_tile_def_cnt) }
 func (legacyMapIOHost) TileDefName(idx int) string {
-	return GoString(&C.nox_tile_defs_arr[idx].name[0])
+	return GoString(&nox_tile_defs_arr[idx].name[0])
 }
 func (legacyMapIOHost) TransparentFloorIdxPtr() *int32 {
 	return memmap.PtrInt32(0x587000, 229704)
@@ -274,19 +274,19 @@ func (legacyMapIOHost) TilePaintSubtileAt(x, y float32) {
 }
 
 func (legacyMapIOHost) PendingTilesHeadPtr() **mapio.PendingTileItem {
-	return (**mapio.PendingTileItem)(unsafe.Pointer(&C.dword_5d4594_1599556))
+	return (**mapio.PendingTileItem)(unsafe.Pointer(&dword_5d4594_1599556))
 }
 func (legacyMapIOHost) PendingTilesCountPtr() *uint32 { return memmap.PtrUint32(0x5D4594, 1599560) }
 func (legacyMapIOHost) PendingWallsHeadPtr() **mapio.DblLinkedList {
-	return (**mapio.DblLinkedList)(unsafe.Pointer(&C.dword_5d4594_1599532))
+	return (**mapio.DblLinkedList)(unsafe.Pointer(&dword_5d4594_1599532))
 }
 func (legacyMapIOHost) PendingWaypointsHeadPtr() **mapio.DblLinkedList {
-	return (**mapio.DblLinkedList)(unsafe.Pointer(&C.dword_5d4594_1599548))
+	return (**mapio.DblLinkedList)(unsafe.Pointer(&dword_5d4594_1599548))
 }
 func (legacyMapIOHost) PendingObjectsHeadPtr() **mapio.DblLinkedList {
-	return (**mapio.DblLinkedList)(unsafe.Pointer(&C.dword_5d4594_1599540))
+	return (**mapio.DblLinkedList)(unsafe.Pointer(&dword_5d4594_1599540))
 }
-func (legacyMapIOHost) WallMergeCombineEnabled() bool { return C.dword_5d4594_3835368 != 0 }
+func (legacyMapIOHost) WallMergeCombineEnabled() bool { return dword_5d4594_3835368 != 0 }
 func (legacyMapIOHost) AllocPendingWaypointNode() *server.Waypoint {
 	return asWaypoint(unsafe.Pointer(sub_579E70()))
 }
@@ -301,13 +301,13 @@ func (legacyMapIOHost) MapPolygons() *[256]mapio.MapPolygon {
 	return memmap.PtrT[[256]mapio.MapPolygon](0x5D4594, 552228)
 }
 func (legacyMapIOHost) PolygonNextAnglePtr() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_xxx_polygonNextAngle_587000_60356))
+	return (*uint32)(unsafe.Pointer(&nox_xxx_polygonNextAngle_587000_60356))
 }
 func (legacyMapIOHost) PolygonNextIdxPtr() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_xxx_polygonNextIdx_587000_60352))
+	return (*uint32)(unsafe.Pointer(&nox_xxx_polygonNextIdx_587000_60352))
 }
 func (legacyMapIOHost) PolygonRemapHeadPtr() **mapio.PolygonPointRemap {
-	return (**mapio.PolygonPointRemap)(unsafe.Pointer(&C.dword_5d4594_588068))
+	return (**mapio.PolygonPointRemap)(unsafe.Pointer(&dword_5d4594_588068))
 }
 func (legacyMapIOHost) PolygonDraftIndices() *[256]uint32 {
 	return memmap.PtrT[[256]uint32](0x5D4594, 534820)
@@ -504,7 +504,7 @@ func (legacyMapIOHost) QuestChoices() *[128]mapio.MapChoice {
 	return memmap.PtrT[[128]mapio.MapChoice](0x5D4594, 1525132)
 }
 func (legacyMapIOHost) QuestChoicesCountPtr() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1548476))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1548476))
 }
 func (legacyMapIOHost) QuestMapEntries() *[128]mapio.QuestMapEntry {
 	return memmap.PtrT[[128]mapio.QuestMapEntry](0x5D4594, 1525132)
@@ -513,7 +513,7 @@ func (legacyMapIOHost) QuestLastMapIndex() uint32 {
 	return memmap.Uint32(0x587000, 191880)
 }
 func (legacyMapIOHost) QuestMapCycleCounter() uint32 {
-	return uint32(C.dword_5d4594_1548480)
+	return uint32(dword_5d4594_1548480)
 }
 func (legacyMapIOHost) QuestMapSuffix() [5]byte {
 	return *memmap.PtrT[[5]byte](0x587000, 192000)

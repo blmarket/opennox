@@ -99,9 +99,9 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			v377.field_4 = C.int(binary.LittleEndian.Uint16(msg[7:]))
 			b0 := msg[0]
 			if b0 == 140 || b0 == 142 {
-				nox_xxx_makeLightningParticles_4999D0(C.int(C.dword_5d4594_1200776), &v379, &v377)
+				nox_xxx_makeLightningParticles_4999D0(C.int(dword_5d4594_1200776), &v379, &v377)
 			} else if b0 == 125 {
-				nox_xxx_drawEnergyBolt_499710(C.int(binary.LittleEndian.Uint16(msg[5:])), C.int(binary.LittleEndian.Uint16(msg[7:])), 10, C.int(C.dword_5d4594_1200776))
+				nox_xxx_drawEnergyBolt_499710(C.int(binary.LittleEndian.Uint16(msg[5:])), C.int(binary.LittleEndian.Uint16(msg[7:])), 10, C.int(dword_5d4594_1200776))
 			}
 		}
 		return 9, true
@@ -136,7 +136,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 	case 0x81: // MSG_FX_BLUE_SPARKS
 		msg := unsafe.Slice((*byte)(dp), 5)
 		if nox_client_isConnected_43C700() != 0 {
-			nox_xxx_makePointFxCli_499610(C.int(C.dword_5d4594_1200776), 50, 1000, 30, C.int(int16(binary.LittleEndian.Uint16(msg[1:]))), C.int(int16(binary.LittleEndian.Uint16(msg[3:]))))
+			nox_xxx_makePointFxCli_499610(C.int(dword_5d4594_1200776), 50, 1000, 30, C.int(int16(binary.LittleEndian.Uint16(msg[1:]))), C.int(int16(binary.LittleEndian.Uint16(msg[3:]))))
 		}
 		return 5, true
 
@@ -157,7 +157,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 	case 0x84: // MSG_FX_VIOLET_SPARKS
 		msg := unsafe.Slice((*byte)(dp), 5)
 		if nox_client_isConnected_43C700() != 0 {
-			nox_xxx_makePointFxCli_499610(C.int(C.dword_5d4594_1200796), 25, 500, 25, C.int(int16(binary.LittleEndian.Uint16(msg[1:]))), C.int(int16(binary.LittleEndian.Uint16(msg[3:]))))
+			nox_xxx_makePointFxCli_499610(C.int(dword_5d4594_1200796), 25, 500, 25, C.int(int16(binary.LittleEndian.Uint16(msg[1:]))), C.int(int16(binary.LittleEndian.Uint16(msg[3:]))))
 		}
 		return 5, true
 
@@ -294,7 +294,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				}
 				v230 := int32(binary.LittleEndian.Uint16(msg[5:])) - 4*v227/v229
 				v231 := int32(binary.LittleEndian.Uint16(msg[7:])) - 4*v228/v229
-				v362 := nox_xxx_spriteLoadAdd_45A360_drawable(int(C.dword_5d4594_1200796), int(v230), int(v231))
+				v362 := nox_xxx_spriteLoadAdd_45A360_drawable(int(dword_5d4594_1200796), int(v230), int(v231))
 				if v362 != nil {
 					vp := unsafe.Pointer(v362)
 					AsDrawableP(vp).UnionEffect().Field_108 = uint32(v230 << 12)
@@ -509,7 +509,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 
 	case 0xAF: // MSG_GAME_SETTINGS
 		msg := unsafe.Slice((*byte)(dp), 20)
-		C.dword_5d4594_1200768 = 0
+		dword_5d4594_1200768 = 0
 		v34 := binary.LittleEndian.Uint32(msg[1:])
 		if uint32(nox_xxx_get3512_40A350()) < v34 {
 			nox_xxx_set3512_40A340(C.int(v34))
@@ -526,7 +526,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				v35 := unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0))
 				s35 := (*server.Settings2)(v35)
 				if s35.Field56 != msg[19] || s35.Field54 != uint16(msg[18]) {
-					C.dword_5d4594_1200768 = 1
+					dword_5d4594_1200768 = 1
 				}
 				s35.Field54 = uint16(msg[18])
 				s35.Field56 = msg[19]
@@ -567,11 +567,11 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			s37 := (*server.Settings2)(v37)
 			C.strncpy((*C.char)(unsafe.Pointer(&s37.Field0[9])), (*C.char)(unsafe.Pointer(&msg[1])), 0xF)
 			if C.memcmp(memmap.PtrOff(0x5D4594, 1200732), unsafe.Pointer(&msg[17]), 0x14) != 0 {
-				C.dword_5d4594_1200768 = 1
+				dword_5d4594_1200768 = 1
 			}
 			if memmap.Uint32(0x5D4594, 1200752) != binary.LittleEndian.Uint32(msg[37:]) ||
 				memmap.Uint32(0x5D4594, 1200756) != binary.LittleEndian.Uint32(msg[41:]) {
-				C.dword_5d4594_1200768 = 1
+				dword_5d4594_1200768 = 1
 			}
 			alloc.Memcpy(unsafe.Pointer(&s37.Field24), unsafe.Pointer(&msg[17]), 0x14)
 			sub_4540E0(C.int(uintptr(unsafe.Pointer(&s37.Field24))))
@@ -584,7 +584,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				sub_40A1F0(0)
 			}
 			alloc.Memcpy(memmap.PtrOff(0x5D4594, 1200708), v37, 0x3A)
-			if nox_client_isConnected_43C700() != 0 && C.dword_5d4594_1200768 != 0 {
+			if nox_client_isConnected_43C700() != 0 && dword_5d4594_1200768 != 0 {
 				v38 := g304bLoadStr("OptionsChanged", 1429)
 				nox_xxx_printCentered_445490(v38)
 				nox_xxx_clientPlaySoundSpecial_452D80(310, 100)
@@ -607,16 +607,16 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					sub_4165F0(1, 0)
 				}
 				if bool(nox_common_gameFlags_check_40A5C0(128)) {
-					if C.dword_5d4594_1200832 != 0 {
-						v330 := intPtr(C.int(C.dword_8531A0_2576 + 4704))
+					if dword_5d4594_1200832 != 0 {
+						v330 := intPtr(C.int(dword_8531A0_2576 + 4704))
 						v41 := g304bLoadStr("NameChange", 1470)
 						v401, free401 := newMessageText()
 						defer free401()
 						g304b_swprintf1(&v401[0], v41, v330)
 						nox_xxx_printCentered_445490(&v401[0])
-						C.dword_5d4594_1200832 = 0
+						dword_5d4594_1200832 = 0
 					}
-					if C.nox_server_sanctuaryHelp_54276 != 0 {
+					if nox_server_sanctuaryHelp_54276 != 0 {
 						nox_xxx_cliShowHelpGui_49C560()
 					}
 				}
@@ -745,7 +745,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					AsDrawableP(vp).AnimInd = uint32(msg[11])
 				}
 			}
-			if uint32(binary.LittleEndian.Uint16(msg[1:])) == uint32(C.nox_player_netCode_85319C) && bool(sub_416120(8)) {
+			if uint32(binary.LittleEndian.Uint16(msg[1:])) == uint32(nox_player_netCode_85319C) && bool(sub_416120(8)) {
 				nox_xxx_cliUpdateCameraPos_435600(int(binary.LittleEndian.Uint16(msg[5:])), int(binary.LittleEndian.Uint16(msg[7:])))
 			}
 			return 12, true
@@ -779,13 +779,13 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					asTeamP(p272).ColorInd = server.TeamColor(msg[16])
 					sub_457230(&v386[0])
 					if (msg[14] & 1) != 0 {
-						v273 := nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
+						v273 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
 						if v273 != nil {
 							if bool(nox_common_gameFlags_check_40A5C0(1)) {
-								nox_xxx_createAtImpl_4191D0(C.uchar(uint8(asTeamP(p272).IDVal)), unsafe.Pointer(v273), 1, C.int(C.nox_player_netCode_85319C), 1)
+								nox_xxx_createAtImpl_4191D0(C.uchar(uint8(asTeamP(p272).IDVal)), unsafe.Pointer(v273), 1, C.int(nox_player_netCode_85319C), 1)
 								return C.int(2*int(msg[15]) + 18), true
 							}
-							sub_419900(C.int(uintptr(p272)), C.int(uintptr(unsafe.Pointer(v273))), C.short(C.nox_player_netCode_85319C))
+							sub_419900(C.int(uintptr(p272)), C.int(uintptr(unsafe.Pointer(v273))), C.short(nox_player_netCode_85319C))
 						}
 					}
 				}

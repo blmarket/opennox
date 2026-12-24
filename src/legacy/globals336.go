@@ -19,7 +19,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export sub_53E3A0
 func sub_53E3A0(a1 C.int, obj *C.nox_object_t) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	po := unsafe.Pointer(obj)
@@ -46,7 +45,6 @@ func sub_53E3A0(a1 C.int, obj *C.nox_object_t) C.int {
 	return 1
 }
 
-//export sub_53E430
 func sub_53E430(a1 *C.uint32_t, obj *C.nox_object_t, a3, a4 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
 	po := unsafe.Pointer(obj)
@@ -95,7 +93,6 @@ func sub_53E430(a1 *C.uint32_t, obj *C.nox_object_t, a3, a4 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_NPCEquipArmor_53E520
 func nox_xxx_NPCEquipArmor_53E520(a1 C.int, a2 *C.uint32_t) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(a2)
@@ -135,7 +132,6 @@ func nox_xxx_NPCEquipArmor_53E520(a1 C.int, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export sub_53E600
 func sub_53E600(a1 *C.uint32_t) {
 	if a1 == nil {
 		return
@@ -149,7 +145,6 @@ func sub_53E600(a1 *C.uint32_t) {
 	}
 }
 
-//export nox_xxx_playerEquipArmor_53E650
 func nox_xxx_playerEquipArmor_53E650(a1 *C.uint32_t, item *C.nox_object_t, a3, a4 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
 	pi := unsafe.Pointer(item)
@@ -221,8 +216,8 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
 	if memmap.Uint32(0x5D4594, 2488712) == 0 {
 		*memmap.PtrUint32(0x5D4594, 2488712) = uint32(s.Types.IndByID("StreetSneakers"))
 		*memmap.PtrUint32(0x5D4594, 2488716) = uint32(s.Types.IndByID("WizardRobe"))
-		C.dword_5d4594_2488720 = C.uint32_t(s.Types.IndByID("WoodenShield"))
-		C.dword_5d4594_2488724 = C.uint32_t(s.Types.IndByID("SteelShield"))
+		dword_5d4594_2488720 = C.uint32_t(s.Types.IndByID("WoodenShield"))
+		dword_5d4594_2488724 = C.uint32_t(s.Types.IndByID("SteelShield"))
 	}
 	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 && sub_4E7EC0(a1, (*C.nox_object_t)(p2)) != 0 {
 		cs, freeCs := alloc.CString("armor.c:CannotPickupDuplicateArmor")
@@ -249,8 +244,8 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 C.int) C.int {
 		v6 := AsObjectP(p1).UpdateData
 		sneakID := memmap.Uint32(0x5D4594, 2488712)
 		robeID := memmap.Uint32(0x5D4594, 2488716)
-		woodID := uint32(C.dword_5d4594_2488720)
-		steelID := uint32(C.dword_5d4594_2488724)
+		woodID := uint32(dword_5d4594_2488720)
+		steelID := uint32(dword_5d4594_2488724)
 		done := false
 		if v7 != nil {
 			v8 := uint32(AsObjectP(unsafe.Pointer(v7)).TypeInd)

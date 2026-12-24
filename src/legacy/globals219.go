@@ -44,8 +44,8 @@ func sub_46FAE0() {
 	var x, y C.uint
 	nox_client_wndGetPosition_46AA60((*C.nox_window)(win), &x, &y)
 	h := int32(int16((*gui.ScrollListBoxData)(AsWindowP(win).WidgetData).Line_height))
-	y += C.uint(uint32(C.dword_587000_145672)*uint32(h) + uint32(h/2))
-	nox_client_drawSetColor_434460(int(C.nox_color_yellow_2589772))
+	y += C.uint(uint32(dword_587000_145672)*uint32(h) + uint32(h/2))
+	nox_client_drawSetColor_434460(int(nox_color_yellow_2589772))
 	nox_xxx_drawPointMB_499B70(int(int32(x+1)), int(int32(y)), 3)
 }
 
@@ -53,7 +53,7 @@ func sub_46FAE0() {
 func sub_4BDF70(a1 *C.int) C.int {
 	// Sets the settings of the servers of a1 (by sub_4BDF90, of its result) if there is the window
 	// of the advanced servers (at 1316708); else 0.
-	if C.dword_5d4594_1316708 == 0 {
+	if dword_5d4594_1316708 == 0 {
 		return 0
 	}
 	return sub_4BDF90(a1)
@@ -64,6 +64,6 @@ func nox_xxx_tileCallDrawEdges_481BF0(a1, a2 C.int) {
 	// Calls the function of the draws of the edges (at func_587000_154944, read for each call) of
 	// a1 and each edge of the list from a2 (of their nexts at 16, read after each call).
 	for i := a2; i != 0; i = C.int(uintptr(unsafe.Pointer((*C.nox_tile_t)(intPtr(i)).next))) {
-		ccall.CallIntInt2(unsafe.Pointer(C.func_587000_154944), int(a1), int(i))
+		ccall.CallIntInt2(unsafe.Pointer(func_587000_154944), int(a1), int(i))
 	}
 }

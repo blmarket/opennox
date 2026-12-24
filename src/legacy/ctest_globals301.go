@@ -63,23 +63,23 @@ func ctest301_fn_fire() uint32    { return uint32(C.ctest301_fire_addr()) }
 func ctest301_fn_4E0380() uint32  { return uint32(C.ctest301_4E0380_addr()) }
 
 func ctestvar_dword_5d4594_1049484_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049484), 4
+	return unsafe.Pointer(&dword_5d4594_1049484), 4
 }
 func ctestvar_dword_5d4594_1049864_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049864), 4
+	return unsafe.Pointer(&dword_5d4594_1049864), 4
 }
 func ctestvar_dword_5d4594_1062480_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1062480), 4
+	return unsafe.Pointer(&dword_5d4594_1062480), 4
 }
 func ctestvar_dword_5d4594_1062508_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1062508), 4
+	return unsafe.Pointer(&dword_5d4594_1062508), 4
 }
 func ctestvar_dword_5d4594_1062512_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1062512), 4
+	return unsafe.Pointer(&dword_5d4594_1062512), 4
 }
 func ctestvar_nox_xxx_aClosewoodengat_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_xxx_aClosewoodengat_587000_133480), 4
+	return unsafe.Pointer(&nox_xxx_aClosewoodengat_587000_133480), 4
 }
 func ctestvar_invGrid_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_client_inventory_grid_1050020[0]), int(C.sizeof_nox_inventory_cell_t * C.NOX_INVENTORY_CELLS_MAX)
+	return unsafe.Pointer(&nox_client_inventory_grid_1050020[0]), int(C.sizeof_nox_inventory_cell_t * C.NOX_INVENTORY_CELLS_MAX)
 }

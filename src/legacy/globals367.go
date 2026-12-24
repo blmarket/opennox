@@ -132,10 +132,10 @@ func nox_xxx_castStun_52C2C0(id, owner, caster, source C.int, args *C.int, level
 }
 
 func glyphType367() uint32 {
-	if C.dword_5d4594_2487712 == 0 {
-		C.dword_5d4594_2487712 = C.uint32_t(GetServer().S().Types.IndByID("Glyph"))
+	if dword_5d4594_2487712 == 0 {
+		dword_5d4594_2487712 = C.uint32_t(GetServer().S().Types.IndByID("Glyph"))
 	}
-	return uint32(C.dword_5d4594_2487712)
+	return uint32(dword_5d4594_2487712)
 }
 
 //export nox_xxx_castBurn_52C3E0
@@ -246,7 +246,6 @@ type radialPush struct {
 	callback, context    C.int
 }
 
-//export nox_xxx_mapPushUnitsAround_52E040
 func nox_xxx_mapPushUnitsAround_52E040(pos unsafe.Pointer, radius, inner, power C.float, source *C.nox_object_t, callback, context C.int) {
 	center := (*types.Pointf)(pos)
 	push := radialPush{center, float32(max(radius, inner)), float32(inner), float32(power) * 10, source, callback, context}

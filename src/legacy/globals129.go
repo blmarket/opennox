@@ -19,7 +19,7 @@ import (
 
 // clientFree is whether the player of the client (if any) is of none of the flags 3 at 3680.
 func clientFree() bool {
-	pi := C.dword_8531A0_2576
+	pi := dword_8531A0_2576
 	return pi == 0 || uint8(AsPlayerP(intPtr(C.int(pi))).Field3680)&3 == 0
 }
 
@@ -76,7 +76,7 @@ func nox_xxx_clientSendSpell_45DB20(a1 *C.char, a2 C.int, a3 C.char) C.int {
 //export sub_479950
 func sub_479950() C.int {
 	// Sends the close (0xD0, 2) of the window (at 1123524), unless of it shown, and resets its mode.
-	if wndIsShown_nox_xxx_wndIsShown_46ACC0((*nox_window)(C.dword_5d4594_1123524)) == 1 {
+	if wndIsShown_nox_xxx_wndIsShown_46ACC0((*nox_window)(dword_5d4594_1123524)) == 1 {
 		return 0
 	}
 	*memmap.PtrUint8(0x5D4594, 1123516) = 0

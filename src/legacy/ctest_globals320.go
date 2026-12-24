@@ -88,32 +88,32 @@ func g320Sub452E10(a1, a2, a3 int32) {
 }
 
 func g320Set44E110Ptrs(font uint32, ptrs [12]uint32) {
-	C.dword_5d4594_832484 = C.uint32_t(font)
-	C.dword_5d4594_832496 = C.uint32_t(ptrs[0])
-	C.dword_5d4594_832492 = C.uint32_t(ptrs[1])
-	C.dword_5d4594_832500 = C.uint32_t(ptrs[2])
-	C.dword_5d4594_832504 = C.uint32_t(ptrs[3])
-	C.dword_5d4594_832508 = C.uint32_t(ptrs[4])
-	C.dword_5d4594_832512 = C.uint32_t(ptrs[5])
-	C.dword_5d4594_832516 = C.uint32_t(ptrs[6])
-	C.dword_5d4594_832520 = C.uint32_t(ptrs[7])
-	C.dword_5d4594_832524 = C.uint32_t(ptrs[8])
-	C.dword_5d4594_832528 = C.uint32_t(ptrs[9])
-	C.dword_5d4594_832532 = C.uint32_t(ptrs[10])
-	C.dword_5d4594_832536 = C.uint32_t(ptrs[11])
+	dword_5d4594_832484 = C.uint32_t(font)
+	dword_5d4594_832496 = C.uint32_t(ptrs[0])
+	dword_5d4594_832492 = C.uint32_t(ptrs[1])
+	dword_5d4594_832500 = C.uint32_t(ptrs[2])
+	dword_5d4594_832504 = C.uint32_t(ptrs[3])
+	dword_5d4594_832508 = C.uint32_t(ptrs[4])
+	dword_5d4594_832512 = C.uint32_t(ptrs[5])
+	dword_5d4594_832516 = C.uint32_t(ptrs[6])
+	dword_5d4594_832520 = C.uint32_t(ptrs[7])
+	dword_5d4594_832524 = C.uint32_t(ptrs[8])
+	dword_5d4594_832528 = C.uint32_t(ptrs[9])
+	dword_5d4594_832532 = C.uint32_t(ptrs[10])
+	dword_5d4594_832536 = C.uint32_t(ptrs[11])
 }
 
 func g320Set831220(v uint32) {
-	C.dword_5d4594_831220 = C.uint32_t(v)
+	dword_5d4594_831220 = C.uint32_t(v)
 }
 
 func g320SetAudioFlags(v432, v126996, v420, v424, v428, v436 uint32) {
-	C.dword_5d4594_1045432 = C.uint32_t(v432)
-	C.dword_587000_126996 = C.uint32_t(v126996)
-	C.dword_5d4594_1045420 = C.uint32_t(v420)
-	C.dword_5d4594_1045424 = C.uint32_t(v424)
-	C.dword_5d4594_1045428 = C.uint32_t(v428)
-	C.dword_5d4594_1045436 = C.uint32_t(v436)
+	dword_5d4594_1045432 = C.uint32_t(v432)
+	dword_587000_126996 = C.uint32_t(v126996)
+	dword_5d4594_1045420 = C.uint32_t(v420)
+	dword_5d4594_1045424 = C.uint32_t(v424)
+	dword_5d4594_1045428 = C.uint32_t(v428)
+	dword_5d4594_1045436 = C.uint32_t(v436)
 }
 
 func g320GetSndName(id int32) string {
@@ -129,5 +129,5 @@ func g320GetSoundEntry(id int32) unsafe.Pointer {
 }
 
 func g320InitCommonList(p unsafe.Pointer) {
-	C.nox_common_list_clear_425760((*C.nox_list_item_t)(p))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(p))
 }

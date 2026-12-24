@@ -405,23 +405,23 @@ func nox_xxx_collSysAddCollision_548630(a1 C.int, a2 C.uint, a3 *C.float2) {
 			return
 		}
 	}
-	v7 := (*C.nox_collide_hit_t)(nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(C.nox_alloc_hit_2491548)))
+	v7 := (*C.nox_collide_hit_t)(nox_alloc_class_new_obj_zero((*C.nox_alloc_class)(nox_alloc_hit_2491548)))
 	if v7 != nil {
 		v7.obj1 = C.uint32_t(u1)
 		v7.obj2 = C.uint32_t(u2)
 		v7.normal = *a3
 		v7.bucket = C.uint32_t(v4)
 		v7.next_bucket = (*C.nox_collide_hit_t)(u32Ptr(memmap.Uint32(0x5D4594, uintptr(2490520+4*v4))))
-		v8 := C.dword_5d4594_2491544
+		v8 := dword_5d4594_2491544
 		*memmap.PtrUint32(0x5D4594, uintptr(2490520+4*v4)) = uint32(uintptr(unsafe.Pointer(v7)))
 		v7.next = (*C.nox_collide_hit_t)(u32Ptr(uint32(v8)))
-		C.dword_5d4594_2491544 = C.uint32_t(uintptr(unsafe.Pointer(v7)))
+		dword_5d4594_2491544 = C.uint32_t(uintptr(unsafe.Pointer(v7)))
 	}
 }
 
 //export nox_xxx_collide_548740
 func nox_xxx_collide_548740() {
-	for i := (*C.nox_collide_hit_t)(u32Ptr(uint32(C.dword_5d4594_2491544))); i != nil; i = i.next {
+	for i := (*C.nox_collide_hit_t)(u32Ptr(uint32(dword_5d4594_2491544))); i != nil; i = i.next {
 		u1 := uint32(i.obj1)
 		p1 := u32Ptr(u1)
 		v1 := uint32(i.obj2)
@@ -453,7 +453,7 @@ func nox_xxx_collide_548740() {
 
 //export sub_548B60
 func sub_548B60() {
-	v0 := (*server.DoorUpdateData)(u32Ptr(uint32(C.dword_5d4594_2491552)))
+	v0 := (*server.DoorUpdateData)(u32Ptr(uint32(dword_5d4594_2491552)))
 	for v0 != nil {
 		f32 := v0.Velocity
 		v9 := float32(float64(f32+f32) + 0.5)
@@ -510,7 +510,7 @@ func sub_548B60() {
 		v0.Velocity = 0
 		v0 = v0.Next
 	}
-	C.dword_5d4594_2491552 = 0
+	dword_5d4594_2491552 = 0
 }
 
 func loadMonsterDefFnTable(a2 *C.char, tabOff uintptr) (unsafe.Pointer, bool) {

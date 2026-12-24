@@ -36,9 +36,9 @@ func nox_xxx_guiMotdLoad_4465C0() C.int {
 	// and the buttons are of the text as the window of their draw data (at 52), and in the widget
 	// data of the text (at 36, 28 and 32). Returns the window (at 826028).
 	v0 := nox_new_window_from_file(internCStr("motd.wnd"), unsafe.Pointer(C.sub_4466C0))
-	C.dword_5d4594_826028 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
+	dword_5d4594_826028 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
 	v1 := nox_xxx_wndGetChildByID_46B0C0(v0, 4203)
-	C.dword_5d4594_826032 = C.uint32_t(uintptr(unsafe.Pointer(v1)))
+	dword_5d4594_826032 = C.uint32_t(uintptr(unsafe.Pointer(v1)))
 	type motdWidgetData249 struct {
 		_       [28]byte
 		BtnUp   uint32 // 7, 28
@@ -48,19 +48,19 @@ func nox_xxx_guiMotdLoad_4465C0() C.int {
 	v2 := (*motdWidgetData249)(v1.widget_data)
 	v7 := nox_xxx_gLoadImg_42F970(internCStr("UISlider"))
 	v3 := nox_xxx_gLoadImg_42F970(internCStr("UISliderLit"))
-	v4 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_826028), 4204)
-	v5 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_826028), 4205)
-	v8 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_826028), 4206)
+	v4 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_826028), 4204)
+	v5 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_826028), 4205)
+	v8 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_826028), 4206)
 	v4.field_100.width = 16
 	v4.field_100.height = 10
 	sub_4B5700(v4, nil, nil, unsafe.Pointer(v7), unsafe.Pointer(v3), unsafe.Pointer(v3))
-	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v4))), C.int(C.dword_5d4594_826032))
-	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v5))), C.int(C.dword_5d4594_826032))
-	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v8))), C.int(C.dword_5d4594_826032))
+	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v4))), C.int(dword_5d4594_826032))
+	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v5))), C.int(dword_5d4594_826032))
+	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v8))), C.int(dword_5d4594_826032))
 	v2.Slider = uint32(uintptr(unsafe.Pointer(v4)))
 	v2.BtnUp = uint32(uintptr(unsafe.Pointer(v5)))
 	v2.BtnDown = uint32(uintptr(unsafe.Pointer(v8)))
-	return C.int(C.dword_5d4594_826028)
+	return C.int(dword_5d4594_826028)
 }
 
 //export sub_438C80
@@ -73,28 +73,28 @@ func sub_438C80(a1, a2 C.int) C.int {
 	// the world. Then it sets the cursor 9 for the mouse in the bounds of the games of the creates
 	// or joins (at 815048), else the cursor 0 of no dialog (of sub_44A4A0). Returns 1.
 	mpos := nox_client_getMousePos_4309F0()
-	if wndIsShown_nox_xxx_wndIsShown_46ACC0((*nox_window)(C.dword_5d4594_815000)) == 0 {
+	if wndIsShown_nox_xxx_wndIsShown_46ACC0((*nox_window)(dword_5d4594_815000)) == 0 {
 		var v2 [404]byte
-		copy(v2[:], unsafe.Slice((*byte)(C.dword_5d4594_815000), len(v2)))
+		copy(v2[:], unsafe.Slice((*byte)(dword_5d4594_815000), len(v2)))
 		p := unsafe.Pointer(&v2[0])
 		win := (*C.nox_window)(p)
 		win.off_x -= 32
 		win.off_y -= 32
 		win.width += 64
 		win.height += 64
-		if C.dword_5d4594_815044 == 0 && !nox_xxx_wndPointInWnd_46AAB0((*C.uint)(p), mpos.x, mpos.y) {
-			nox_window_set_hidden((*nox_window)(C.dword_5d4594_815000), 1)
-			callField94(winAt(C.nox_wol_wnd_gameList_815012), 16403, -1, 0)
-			C.dword_5d4594_815056 = 0
-			nox_xxx_wnd_46C6E0((*nox_window)(C.dword_5d4594_815000))
-			nox_xxx_windowFocus_46B500(C.nox_wol_wnd_world_814980)
+		if dword_5d4594_815044 == 0 && !nox_xxx_wndPointInWnd_46AAB0((*C.uint)(p), mpos.x, mpos.y) {
+			nox_window_set_hidden((*nox_window)(dword_5d4594_815000), 1)
+			callField94(winAt(nox_wol_wnd_gameList_815012), 16403, -1, 0)
+			dword_5d4594_815056 = 0
+			nox_xxx_wnd_46C6E0((*nox_window)(dword_5d4594_815000))
+			nox_xxx_windowFocus_46B500(nox_wol_wnd_world_814980)
 		}
 	}
 	if sub_4A28B0() != 0 && !nox_xxx_wndPointInWnd_46AAB0((*C.uint)(intPtr(C.int(memmap.Uint32(0x5D4594, 815036)))), mpos.x, mpos.y) {
 		sub_4A2890()
-		nox_xxx_windowFocus_46B500(C.nox_wol_wnd_world_814980)
+		nox_xxx_windowFocus_46B500(nox_wol_wnd_world_814980)
 	}
-	if C.nox_game_createOrJoin_815048 != 0 && sub_438DD0(C.uint(mpos.x), C.uint(mpos.y)) != 0 {
+	if nox_game_createOrJoin_815048 != 0 && sub_438DD0(C.uint(mpos.x), C.uint(mpos.y)) != 0 {
 		nox_client_setCursorType_477610(9)
 	} else if sub_44A4A0() == 0 {
 		nox_client_setCursorType_477610(0)
@@ -109,8 +109,8 @@ func sub_4ADA40() C.int {
 	// video (of the id 311 for the sizes to 69, 312 to 79, 313 to 89, else 314; of the first window)
 	// with the event 16392. Sets the width of the tabs to 15, and returns the one before.
 	sub_413A00(1)
-	nox_xxx_wndShowModalMB_46A8C0(winAt(C.dword_5d4594_1309820))
-	nox_xxx_wndShowModalMB_46A8C0(winAt(C.dword_5d4594_1309824))
+	nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1309820))
+	nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1309824))
 	nox_client_advVideoOptsLoad_4CB330()
 	v0 := nox_video_getCutSize_4766D0()
 	var id int
@@ -124,7 +124,7 @@ func sub_4ADA40() C.int {
 	default:
 		id = 314
 	}
-	if v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1309820), id); v1 != nil {
+	if v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1309820), id); v1 != nil {
 		callField94(v1, 16392, 0, 0)
 	}
 	return C.int(nox_draw_setTabWidth_43FE20(15))

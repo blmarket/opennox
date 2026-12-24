@@ -5,10 +5,6 @@ package legacy
 #include "GAME4.h"
 #include "GAME4_3.h"
 
-static inline uint32_t g337_get_2650652(void) {
-	extern uint32_t dword_5d4594_2650652;
-	return dword_5d4594_2650652;
-}
 
 static inline void* g337_fn_540B60(void) { return (void*)nox_xxx_unitIsMagicMissile_540B60; }
 */
@@ -121,7 +117,6 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 C.int, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export nox_xxx_wandShot_53F480
 func nox_xxx_wandShot_53F480(a1, a2 C.int, a3 *C.int, a4 *C.uint32_t) *C.uint32_t {
 	v5 := nox_xxx_newObjectWithTypeInd_4E3450(int(a2))
 	if v5 == nil {
@@ -218,7 +213,6 @@ func nox_xxx_useFireWand_53F670(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_respawnPlayerImpl_53FBC0
 func nox_xxx_respawnPlayerImpl_53FBC0(a1 *C.float, a2 C.int) *C.uint32_t {
 	if memmap.Uint32(0x5D4594, 2488736) == 0 {
 		nox_xxx_createCorpse_53FCA0()
@@ -235,7 +229,7 @@ func nox_xxx_respawnPlayerImpl_53FBC0(a1 *C.float, a2 C.int) *C.uint32_t {
 			break
 		}
 		p6 := unsafe.Pointer(v6)
-		if C.g337_get_2650652() != 0 && noxflags.HasGame(noxflags.GameFlag(0x2000)) {
+		if dword_5d4594_2650652 != 0 && noxflags.HasGame(noxflags.GameFlag(0x2000)) {
 			AsObjectP(p6).ObjFlags = object.Flags(uint32(AsObjectP(p6).ObjFlags) | 0x40)
 		}
 		off := uintptr(280376 + 88*v2 + 8*v3)
@@ -299,7 +293,6 @@ func nox_xxx_castPixies_540440(a1, a2, a3, a4, a5, a6 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_mobCastInversion_5408D0
 func nox_xxx_mobCastInversion_5408D0(a1 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	s := GetServer().S()
@@ -339,7 +332,6 @@ func nox_xxx_mobCastInversion_5408D0(a1 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_mobCast_541300
 func nox_xxx_mobCast_541300(a1 C.int, a2 *C.uint32_t, a3 C.int) C.char {
 	p2 := unsafe.Pointer(a2)
 	p3 := unsafe.Pointer(uintptr(uint32(a3)))
@@ -356,7 +348,6 @@ func nox_xxx_mobCast_541300(a1 C.int, a2 *C.uint32_t, a3 C.int) C.char {
 	return C.char(v4)
 }
 
-//export nox_xxx_mobActionCast_5413B0
 func nox_xxx_mobActionCast_5413B0(a1p *C.nox_object_t, a2 C.int) C.char {
 	p1 := unsafe.Pointer(a1p)
 	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)

@@ -52,7 +52,7 @@ func ctest_sub_453FA0_i32(a1, a2, a3 int32) int32 {
 }
 
 func ctestvar_dword_5d4594_2523764() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_2523764), int(unsafe.Sizeof(C.dword_5d4594_2523764))
+	return unsafe.Pointer(&dword_5d4594_2523764), int(unsafe.Sizeof(dword_5d4594_2523764))
 }
 
 func ctest_nox_server_makeServerInfoPacket_554040(inBuf unsafe.Pointer, inSz int32, out unsafe.Pointer) uint32 {

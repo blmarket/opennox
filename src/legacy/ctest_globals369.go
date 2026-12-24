@@ -13,7 +13,7 @@ static uint32_t quakeAddr369(void){return (uint32_t)quake369;}
 import "C"
 import "unsafe"
 
-func meteor369() unsafe.Pointer { return unsafe.Pointer(&C.dword_5d4594_2487804) }
+func meteor369() unsafe.Pointer { return unsafe.Pointer(&dword_5d4594_2487804) }
 func quakeAddr369() uint32      { return uint32(C.quakeAddr369()) }
 func damage369(target, src int32) int {
 	return int(C.nox_xxx_equakeDamage_52DEC0(C.int(target), C.int(src)))

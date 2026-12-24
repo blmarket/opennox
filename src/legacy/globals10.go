@@ -29,13 +29,13 @@ import (
 
 // invCell is the cell i of the inventory grid, by pointer: the C code reads a cell past it.
 func invCell(i int) *C.nox_inventory_cell_t {
-	return &unsafe.Slice(&C.nox_client_inventory_grid_1050020[0], i+1)[i]
+	return &unsafe.Slice(&nox_client_inventory_grid_1050020[0], i+1)[i]
 }
 
 //export sub_461360
 func sub_461360(a1 C.int) C.int {
 	// Removes the spell a1 from the rows of the spell bar, from the current one.
-	b := (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+	b := (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 	cur := int(b.Selected)
 	v2 := cur
 	var res int
@@ -44,7 +44,7 @@ func sub_461360(a1 C.int) C.int {
 		for v4 := 5; v4 > 0; v4-- {
 			if C.int(b.Rows[res/40][res%40/8].Spell) == a1 {
 				b.Rows[res/40][res%40/8].Spell = 0
-				b = (*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480)
+				b = (*quickBar)(nox_xxx_aClosewoodengat_587000_133480)
 			}
 			res += 8
 		}
@@ -61,8 +61,8 @@ func sub_461360(a1 C.int) C.int {
 
 //export sub_461600
 func sub_461600(a1 C.int) C.int {
-	for k := range C.array_5D4594_1049872 {
-		for d := intPtr(C.int(C.array_5D4594_1049872[k])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
+	for k := range array_5D4594_1049872 {
+		for d := intPtr(C.int(array_5D4594_1049872[k])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
 			if C.int(AsDrawableP(d).TypeIDVal) == a1 {
 				return C.int(uintptr(d))
 			}
@@ -73,8 +73,8 @@ func sub_461600(a1 C.int) C.int {
 
 //export sub_461930
 func sub_461930() C.int {
-	for k := range C.array_5D4594_1049872 {
-		for d := intPtr(C.int(C.array_5D4594_1049872[k])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
+	for k := range array_5D4594_1049872 {
+		for d := intPtr(C.int(array_5D4594_1049872[k])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
 			if uint32(AsDrawableP(d).ObjClass)&0x1001000 != 0 {
 				return 1
 			}
@@ -129,7 +129,7 @@ func sub_465990(a1 *C.uint32_t) C.int {
 			continue
 		}
 		if v2 == 6 {
-			for d := intPtr(C.int(C.array_5D4594_1049872[8])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
+			for d := intPtr(C.int(array_5D4594_1049872[8])); d != nil; d = unsafe.Pointer(AsDrawableP(d).NextPtr) {
 				if uint32(AsDrawableP(d).ObjClass)&0x2000000 != 0 && uint8(AsDrawableP(d).ObjSubClass)&2 != 0 {
 					return 8
 				}
@@ -139,7 +139,7 @@ func sub_465990(a1 *C.uint32_t) C.int {
 		if v2 != 0 {
 			return C.int(v2)
 		}
-		if C.array_5D4594_1049872[0] != 0 {
+		if array_5D4594_1049872[0] != 0 {
 			return 0
 		}
 	}
@@ -166,7 +166,7 @@ func sub_47D380(a1, a2 C.int) C.int {
 	if a1 > a2 {
 		v2, v3 = a2, a1
 	}
-	clip := &C.nox_draw_curDrawData_3799572.clip
+	clip := &nox_draw_curDrawData_3799572.clip
 	v4, v5 := clip.min_x, clip.max_x
 	if v2 >= v4 {
 		if v2 >= v5 {
@@ -188,7 +188,7 @@ func sub_47D380(a1, a2 C.int) C.int {
 	if v2 != v4 || v3 != v5 {
 		*memmap.PtrUint32(0x973F18, 52) = uint32(v2)
 		*memmap.PtrUint32(0x973F18, 12) = uint32(v3)
-		C.dword_5d4594_3799452 = 1
+		dword_5d4594_3799452 = 1
 	}
 	return 1
 }
@@ -209,16 +209,16 @@ func sub_47FCE0(a1 *C.uint32_t, a2 C.int) C.int {
 		D uint32
 	}
 	p := (*drawQuadSrc)(unsafe.Pointer(a1))
-	n := int32(C.dword_5d4594_3804684)
+	n := int32(dword_5d4594_3804684)
 	for v2 := int32(0); v2 < n; v2++ {
 		e := (*drawQuadKey)(memmap.PtrOff(0x973F18, uintptr(6088+16*v2)))
 		if e.A == p.A && e.B == p.B && e.C == p.C && e.D == p.D {
 			return 1
 		}
 	}
-	off := uintptr(uint32(16 * C.dword_5d4594_3804684))
+	off := uintptr(uint32(16 * dword_5d4594_3804684))
 	*(*drawQuadKey)(memmap.PtrOff(0x973F18, 6088+off)) = drawQuadKey{A: p.A, B: p.B, C: p.C, D: p.D}
-	C.dword_5d4594_3804684++
+	dword_5d4594_3804684++
 	return 1
 }
 
@@ -240,7 +240,7 @@ func sub_4798A0(a1 *C.uint32_t) C.int {
 	pt := (*C.int2)(unsafe.Pointer(a1))
 	// (The C code divides them as unsigned.)
 	v2 := int32((uint32(pt.field_0) - memmap.Uint32(0x5D4594, 1098380)) / 50)
-	v3 := int32((uint32(pt.field_4) - memmap.Uint32(0x5D4594, 1098384) + uint32(C.dword_5d4594_1107036)) / 50)
+	v3 := int32((uint32(pt.field_4) - memmap.Uint32(0x5D4594, 1098384) + uint32(dword_5d4594_1107036)) / 50)
 	if v2 >= 6 {
 		v2 = 5
 	}
@@ -268,7 +268,7 @@ func nox_xxx_scriptGetJournal_5005E0(a1 *C.char) *C.char {
 		binary.LittleEndian.PutUint16(unsafe.Slice((*byte)(buf), 132)[C.strlen((*C.char)(buf)):], memmap.Uint16(0x587000, 217952))
 		C.strcat((*C.char)(buf), a1)
 	}
-	q := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
+	q := (*C.nox_journalQuest_t)(intPtr(C.int(dword_5d4594_1570272)))
 	for ; q != nil; q = q.next {
 		if nox_strcmpi(&q.name[0], (*C.char)(buf)) == 0 {
 			break
@@ -301,10 +301,10 @@ func sub_4D10F0(a1 *C.char) {
 		Count uint32
 		Time  uint32
 	}
-	if a1 == nil || C.dword_5d4594_1548476 == 0 {
+	if a1 == nil || dword_5d4594_1548476 == 0 {
 		return
 	}
-	n := int32(C.dword_5d4594_1548476)
+	n := int32(dword_5d4594_1548476)
 	v1 := int32(0)
 	for nox_strcmpi((*C.char)(memmap.PtrOff(0x5D4594, uintptr(1525136+32*v1))), a1) != 0 {
 		v1++
@@ -312,7 +312,7 @@ func sub_4D10F0(a1 *C.char) {
 			return
 		}
 	}
-	v5 := uint32(C.dword_5d4594_1548480)
+	v5 := uint32(dword_5d4594_1548480)
 	*memmap.PtrUint32(0x587000, 191880) = uint32(v1)
 	e := (*namedUseEntry)(memmap.PtrOff(0x5D4594, uintptr(1525132+32*v1)))
 	e.Count++
@@ -324,5 +324,5 @@ func sub_4D10F0(a1 *C.char) {
 			o.Time = v5
 		}
 	}
-	C.dword_5d4594_1548480 = C.uint32_t(v5 + 1)
+	dword_5d4594_1548480 = C.uint32_t(v5 + 1)
 }

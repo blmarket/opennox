@@ -113,10 +113,10 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.short {
 //export sub_466F50
 func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 	// Draw of the item being identified in the window a1 with the draw data a2.
-	if C.dword_5d4594_1063116 == 0 {
+	if dword_5d4594_1063116 == 0 {
 		return 1
 	}
-	dr := intPtr(C.int(C.dword_5d4594_1063116))
+	dr := intPtr(C.int(dword_5d4594_1063116))
 	if fl := uint32(AsDrawableP(dr).ObjClass); fl&0x13001000 != 0 {
 		var cl unsafe.Pointer
 		if fl&0x11001000 != 0 {
@@ -163,27 +163,27 @@ func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 		off := 1307796 + 3*(uintptr(p.Col)+32*uintptr(p.Row))
 		return int(int32(nox_color_rgb_4344A0(int(memmap.Uint8(0x5D4594, off)), int(memmap.Uint8(0x5D4594, off+1)), int(memmap.Uint8(0x5D4594, off+2)))))
 	}
-	v4 := gridColor(C.dword_5d4594_1308096)
+	v4 := gridColor(dword_5d4594_1308096)
 	nox_draw_setMaterial_4341D0(6, v4)
-	nox_draw_setMaterial_4341D0(1, gridColor(C.dword_5d4594_1308100))
-	if (*toggleFlagWidget)(intPtr(C.int(C.dword_5d4594_1308144))).Flags&8 != 0 {
-		nox_draw_setMaterial_4341D0(2, gridColor(C.dword_5d4594_1308108))
+	nox_draw_setMaterial_4341D0(1, gridColor(dword_5d4594_1308100))
+	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308144))).Flags&8 != 0 {
+		nox_draw_setMaterial_4341D0(2, gridColor(dword_5d4594_1308108))
 	} else {
 		nox_draw_setMaterial_4341D0(2, v4)
 	}
 	nox_draw_setMaterial_4341D0(3, v4)
-	if (*toggleFlagWidget)(intPtr(C.int(C.dword_5d4594_1308148))).Flags&8 != 0 {
-		nox_draw_setMaterial_4341D0(4, gridColor(C.dword_5d4594_1308112))
+	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308148))).Flags&8 != 0 {
+		nox_draw_setMaterial_4341D0(4, gridColor(dword_5d4594_1308112))
 	} else {
 		nox_draw_setMaterial_4341D0(4, v4)
 	}
-	if (*toggleFlagWidget)(intPtr(C.int(C.dword_5d4594_1308140))).Flags&8 != 0 {
-		nox_draw_setMaterial_4341D0(5, gridColor(C.dword_5d4594_1308104))
+	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308140))).Flags&8 != 0 {
+		nox_draw_setMaterial_4341D0(5, gridColor(dword_5d4594_1308104))
 	} else {
 		nox_draw_setMaterial_4341D0(5, v4)
 	}
-	cls := uintptr((*charClassWidget)(intPtr(C.int(C.dword_5d4594_1307784))).Class)
-	if (*toggleFlagWidget)(intPtr(C.int(C.dword_5d4594_1308136))).Flags&8 != 0 {
+	cls := uintptr((*charClassWidget)(intPtr(C.int(dword_5d4594_1307784))).Class)
+	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308136))).Flags&8 != 0 {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 16+4*cls)), int(x), int(y))
 	} else {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 24+4*cls)), int(x), int(y))
@@ -196,19 +196,19 @@ func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 	for _, k := range []uintptr{0, 2, 10} {
 		switch k {
 		case 0:
-			cl := (*clothClass258)(C.dword_5d4594_1308164)
+			cl := (*clothClass258)(dword_5d4594_1308164)
 			setClothBase(cl)
-			nox_draw_setMaterial_4341D0(int(cl.ModMat[1]), gridColor(C.dword_5d4594_1308128))
-			nox_draw_setMaterial_4341D0(int(cl.ModMat[0]), gridColor(C.dword_5d4594_1308132))
+			nox_draw_setMaterial_4341D0(int(cl.ModMat[1]), gridColor(dword_5d4594_1308128))
+			nox_draw_setMaterial_4341D0(int(cl.ModMat[0]), gridColor(dword_5d4594_1308132))
 		case 2:
-			cl := (*clothClass258)(C.dword_5d4594_1308156)
+			cl := (*clothClass258)(dword_5d4594_1308156)
 			setClothBase(cl)
-			nox_draw_setMaterial_4341D0(int(cl.ModMat[1]), gridColor(C.dword_5d4594_1308116))
+			nox_draw_setMaterial_4341D0(int(cl.ModMat[1]), gridColor(dword_5d4594_1308116))
 		case 10:
-			cl := (*clothClass258)(C.dword_5d4594_1308160)
+			cl := (*clothClass258)(dword_5d4594_1308160)
 			setClothBase(cl)
-			nox_draw_setMaterial_4341D0(int(cl.ModMat[1]), gridColor(C.dword_5d4594_1308120))
-			nox_draw_setMaterial_4341D0(int(cl.ModMat[2]), gridColor(C.dword_5d4594_1308124))
+			nox_draw_setMaterial_4341D0(int(cl.ModMat[1]), gridColor(dword_5d4594_1308120))
+			nox_draw_setMaterial_4341D0(int(cl.ModMat[2]), gridColor(dword_5d4594_1308124))
 		}
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 32+104*cls+4*k)), int(x), int(y))
 	}

@@ -25,8 +25,8 @@ func sub_50E1E0(object C.int) {
 //export sub_50CAC0
 func sub_50CAC0(a1, a2 C.int) {
 	// Marks (at 1599708) whether a2 is an enemy to a1.
-	if C.dword_5d4594_1599708 != 1 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1))) != 0 {
-		C.dword_5d4594_1599708 = 1
+	if dword_5d4594_1599708 != 1 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1))) != 0 {
+		dword_5d4594_1599708 = 1
 	}
 }
 

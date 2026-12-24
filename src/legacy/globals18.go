@@ -35,11 +35,11 @@ func sub_56F2F0(a1 *C.nox_protection_t) C.int {
 	cnt := memmap.PtrUint16(0x587000, 311204)
 	if *cnt == 0 {
 		*cnt++
-		C.dword_5d4594_2516352 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
-		C.dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
+		dword_5d4594_2516352 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
+		dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
 		return 1
 	}
-	p := (*C.nox_protection_t)(intPtr(C.int(C.dword_5d4594_2516344)))
+	p := (*C.nox_protection_t)(intPtr(C.int(dword_5d4594_2516344)))
 	i := int16(nox_common_randomInt_415FA0(0, int(*cnt)-1))
 	for k := int16(0); p != nil; k++ {
 		if k == i {
@@ -48,7 +48,7 @@ func sub_56F2F0(a1 *C.nox_protection_t) C.int {
 		p = p.next
 	}
 	a1.prev = p.prev
-	if C.dword_5d4594_2516348 == 0 {
+	if dword_5d4594_2516348 == 0 {
 		nullsub_31(1)
 	}
 	a1.next = p
@@ -58,7 +58,7 @@ func sub_56F2F0(a1 *C.nox_protection_t) C.int {
 		*cnt++
 	} else {
 		*cnt++
-		C.dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
+		dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(a1)))
 	}
 	return 1
 }
@@ -73,18 +73,18 @@ func nox_xxx_protectionCreateStructForInt_56F280(a1, a2 C.int) C.int {
 	}
 	p.prev = nil
 	p.next = nil
-	p.key = C.uint32_t(a1) ^ C.dword_5d4594_2516348
-	C.dword_5d4594_2516328 ^= p.key
-	p.value = C.uint32_t(a2) ^ C.dword_5d4594_2516348
-	C.dword_5d4594_2516328 ^= p.value
+	p.key = C.uint32_t(a1) ^ dword_5d4594_2516348
+	dword_5d4594_2516328 ^= p.key
+	p.value = C.uint32_t(a2) ^ dword_5d4594_2516348
+	dword_5d4594_2516328 ^= p.value
 	return sub_56F2F0(p)
 }
 
 //export nox_xxx_protectionCreateInt_56F400
 func nox_xxx_protectionCreateInt_56F400(a1 C.int) C.int {
-	if nox_xxx_protectionCreateStructForInt_56F280(C.int(C.dword_5d4594_2516356), a1) != 0 {
-		res := C.int(C.dword_5d4594_2516356)
-		C.dword_5d4594_2516356++
+	if nox_xxx_protectionCreateStructForInt_56F280(C.int(dword_5d4594_2516356), a1) != 0 {
+		res := C.int(dword_5d4594_2516356)
+		dword_5d4594_2516356++
 		return res
 	}
 	nullsub_31(1)
@@ -95,8 +95,8 @@ func nox_xxx_protectionCreateInt_56F400(a1 C.int) C.int {
 func sub_56F250() C.int {
 	var res C.int
 	for i := 0; i < 7; i++ {
-		res = nox_xxx_protectionCreateStructForInt_56F280(C.int(C.dword_5d4594_2516356), 0)
-		C.dword_5d4594_2516356++
+		res = nox_xxx_protectionCreateStructForInt_56F280(C.int(dword_5d4594_2516356), 0)
+		dword_5d4594_2516356++
 	}
 	return res
 }
@@ -114,7 +114,7 @@ type importantRateRec struct {
 func sub_4E4E50(a1 C.int) C.int {
 	// Sets the times (at 4 and 8) of the rate a1 (of 12 bytes, at 1565124) of important messages.
 	rate := uint32(1)
-	if C.dword_5d4594_2650652 == 1 {
+	if dword_5d4594_2650652 == 1 {
 		rate = uint32(nox_xxx_rateGet_40A6C0())
 	}
 	p := (*importantRateRec)(memmap.PtrOff(0x5D4594, uintptr(1565124+12*a1)))
@@ -138,8 +138,8 @@ func sub_4E4DE0() C.int {
 	*memmap.PtrUint32(0x5D4594, 1565508) = 0
 	C.memset(memmap.PtrOff(0x5D4594, 1565524), 0, 0x40)
 	C.memset(memmap.PtrOff(0x5D4594, 1565124), 0, 384)
-	C.dword_5d4594_1565512 = 0
-	C.dword_5d4594_1565516 = 0
+	dword_5d4594_1565512 = 0
+	dword_5d4594_1565516 = 0
 	var res C.int
 	rates := memmap.PtrT[[32]importantRateRec](0x5D4594, 1565124)
 	for i := range rates {
@@ -166,7 +166,7 @@ func nox_xxx_unitSetDecayTime_511660(a1p *C.nox_object_t, a2 C.int) C.int {
 	tm := gameFrame() + uint32(a2)
 	obj.Field34 = gameFrame() + uint32(a2)
 	var prev *server.Object
-	next := AsObjectP(intPtr(C.int(C.dword_5d4594_2386576)))
+	next := AsObjectP(intPtr(C.int(dword_5d4594_2386576)))
 	for next != nil {
 		if tm < next.Field34 {
 			break
@@ -177,7 +177,7 @@ func nox_xxx_unitSetDecayTime_511660(a1p *C.nox_object_t, a2 C.int) C.int {
 	if prev != nil {
 		prev.Field117 = uint32(uintptr(unsafe.Pointer(a1p)))
 	} else {
-		C.dword_5d4594_2386576 = C.uint32_t(uintptr(unsafe.Pointer(a1p)))
+		dword_5d4594_2386576 = C.uint32_t(uintptr(unsafe.Pointer(a1p)))
 	}
 	obj.Field117 = uint32(uintptr(unsafe.Pointer(next)))
 	res := uint32(obj.ObjFlags) | 0x400000

@@ -15,15 +15,15 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_nox_client_spriteUnderCursorXxx_1096644() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_client_spriteUnderCursorXxx_1096644), int(unsafe.Sizeof(C.nox_client_spriteUnderCursorXxx_1096644))
+	return unsafe.Pointer(&nox_client_spriteUnderCursorXxx_1096644), int(unsafe.Sizeof(nox_client_spriteUnderCursorXxx_1096644))
 }
 
 func ctestvar_dword_5d4594_1096636() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1096636), int(unsafe.Sizeof(C.dword_5d4594_1096636))
+	return unsafe.Pointer(&dword_5d4594_1096636), int(unsafe.Sizeof(dword_5d4594_1096636))
 }
 
 func ctestvar_dword_5d4594_1319248() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1319248), int(unsafe.Sizeof(C.dword_5d4594_1319248))
+	return unsafe.Pointer(&dword_5d4594_1319248), int(unsafe.Sizeof(dword_5d4594_1319248))
 }
 
 func ctestfn_sub_479690() unsafe.Pointer {

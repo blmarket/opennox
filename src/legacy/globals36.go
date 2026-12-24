@@ -183,11 +183,11 @@ func sub_4DDE10(a1 C.int, a2p *nox_playerInfo) {
 	if u == nil {
 		return
 	}
-	if C.dword_5d4594_1563276 == 0 {
-		C.dword_5d4594_1563276 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_flag_4DDE10()))
+	if dword_5d4594_1563276 == 0 {
+		dword_5d4594_1563276 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_flag_4DDE10()))
 	}
 	for i := unsafe.Pointer(AsObjectP(u).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
-		if uint32(AsObjectP(i).ObjFlags)&0x100 != 0 || uint32(AsObjectP(i).TypeInd) == uint32(C.dword_5d4594_1563276) {
+		if uint32(AsObjectP(i).ObjFlags)&0x100 != 0 || uint32(AsObjectP(i).TypeInd) == uint32(dword_5d4594_1563276) {
 			sub_4D82F0(a1, (*C.uint32_t)(i))
 		}
 	}

@@ -43,9 +43,9 @@ func sub_474B40(dr *nox_drawable) C.int {
 	// the player (at 8 of 0x852978), or of the buff 21 of it. Looks up the player of the net code
 	// of a drawable of the class 4 (but the one of the player), for nothing.
 	a1 := unsafe.Pointer(dr)
-	if v1 := nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C)); v1 != nil {
+	if v1 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C)); v1 != nil {
 		if v2 := nox_xxx_objGetTeamByNetCode_418C80(C.int(AsDrawableP(a1).NetCode32)); v2 != nil {
-			if uint32(C.nox_player_netCode_85319C) == AsDrawableP(a1).NetCode32 ||
+			if uint32(nox_player_netCode_85319C) == AsDrawableP(a1).NetCode32 ||
 				nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(v1))), C.int(uintptr(unsafe.Pointer(v2)))) != 0 {
 				return 1
 			}
@@ -76,8 +76,8 @@ func sub_455F60() C.int {
 	// at 8, unsigned, and 91) and the bottom (of 120) of the mode of the video (of its maximum
 	// size), of its ends of its sizes; sets its flag as modal (at 1045640) and clears the byte at
 	// 1045644. Returns the show.
-	nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
-	if C.dword_5d4594_1045636 == 0 {
+	nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
+	if dword_5d4594_1045636 == 0 {
 		if result := sub_456070(); result == 0 {
 			return result
 		}
@@ -93,12 +93,12 @@ func sub_455F60() C.int {
 	if C.int(v2) > v5 {
 		v2 = int(v5)
 	}
-	C.dword_5d4594_1045640 = 1
-	win := unsafe.Pointer(winAt(C.dword_5d4594_1045636))
+	dword_5d4594_1045640 = 1
+	win := unsafe.Pointer(winAt(dword_5d4594_1045636))
 	AsWindowP(win).Off.X = int(uint32(v1) - uint32(AsWindowP(win).SizeVal.X)/3 - 91)
 	AsWindowP(win).EndPos.X = int(uint32(AsWindowP(win).SizeVal.X) + uint32(AsWindowP(win).Off.X))
 	AsWindowP(win).Off.Y = int(uint32(C.int(v2)) - 120)
 	AsWindowP(win).EndPos.Y = int(uint32(AsWindowP(win).SizeVal.Y) + uint32(AsWindowP(win).Off.Y))
 	*memmap.PtrUint8(0x5D4594, 1045644) = 0
-	return C.int(nox_xxx_wndShowModalMB_46A8C0(winAt(C.dword_5d4594_1045636)))
+	return C.int(nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1045636)))
 }

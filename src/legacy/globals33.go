@@ -36,7 +36,7 @@ func nox_xxx_player_4E3CE0() C.int {
 func sub_4D71F0() C.uint {
 	// Opens the doors of the quest, 9000 frames since dword_5d4594_1556136, for a unit of a player
 	// (of a value at 308) of 2 players or more.
-	since := uint32(C.dword_5d4594_1556136)
+	since := uint32(dword_5d4594_1556136)
 	if since == 0 || gameFrame()-since < 0x2328 {
 		return C.uint(since)
 	}
@@ -89,6 +89,6 @@ func sub_50E7A0(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 		pl = a1.player2
 	}
 	sub_50E820(C.int(pl), C.int(uintptr(unsafe.Pointer(v.item))))
-	alloc.AsClass(C.nox_alloc_tradeItems_2386496).FreeObjectFirst(unsafe.Pointer(v))
+	alloc.AsClass(nox_alloc_tradeItems_2386496).FreeObjectFirst(unsafe.Pointer(v))
 	return 1
 }

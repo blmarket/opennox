@@ -37,16 +37,16 @@ var (
 func initDialog() {
 	Dialogs = dialog.NewDialog(
 		"dialog",
-		(*uint32)(&C.dword_587000_122848),
-		(*uint32)(&C.dword_5d4594_830864), (*uint32)(&C.dword_5d4594_831084), (*uint32)(&C.dword_587000_122856), (*uint32)(&C.dword_5d4594_831076), (*ail.Driver)(unsafe.Pointer(&C.dword_5d4594_831092)),
+		(*uint32)(&dword_587000_122848),
+		(*uint32)(&dword_5d4594_830864), (*uint32)(&dword_5d4594_831084), (*uint32)(&dword_587000_122856), (*uint32)(&dword_5d4594_831076), (*ail.Driver)(unsafe.Pointer(&dword_5d4594_831092)),
 		memmap.PtrUint32(0x5D4594, 830860),
 		func() *strman.StringManager {
 			return GetServer().S().Strings()
 		},
 		memmap.PtrT[timer.TimerGroup](0x5D4594, 830876),
 		memmap.PtrT[timer.TimerGroup](0x5D4594, 830980),
-		(*timer.TimerGroup)(C.dword_587000_81128),
-		(*timer.TimerGroup)(C.dword_587000_122852),
+		(*timer.TimerGroup)(dword_587000_81128),
+		(*timer.TimerGroup)(dword_587000_122852),
 		Sub_413890,
 
 		func() ail.Driver {
@@ -60,12 +60,10 @@ func initDialog() {
 	)
 }
 
-//export sub_44D930
 func sub_44D930() int {
 	return bool2int(Dialogs.Sub_44D930())
 }
 
-//export nox_xxx_playDialogFile_44D900
 func nox_xxx_playDialogFile_44D900(a1p *byte, a2 int) int {
 	return Dialogs.PlayFile(alloc.GoString(a1p), a2)
 }

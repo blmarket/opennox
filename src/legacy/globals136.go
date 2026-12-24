@@ -58,12 +58,12 @@ func sub_4B94E0(dr *nox_drawable) C.int {
 func sub_43A920() C.int {
 	// Focuses the window of the world, and shows the selection of the characters unless of the
 	// flags.
-	nox_xxx_windowFocus_46B500(C.nox_wol_wnd_world_814980)
+	nox_xxx_windowFocus_46B500(nox_wol_wnd_world_814980)
 	if sub_43BE30() == 0 || memmap.Uint32(0x5D4594, 815084) == 0 {
 		sub_44A400()
 	}
 	res := sub_43AF90(0)
-	C.dword_5d4594_815044 = 0
+	dword_5d4594_815044 = 0
 	return res
 }
 

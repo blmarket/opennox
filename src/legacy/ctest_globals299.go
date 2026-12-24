@@ -64,23 +64,23 @@ func ctest_sub_4C4100(a1 uint32) int32 {
 }
 
 func ctestvar_dword_5d4594_1321040_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1321040), 4
+	return unsafe.Pointer(&dword_5d4594_1321040), 4
 }
 func ctestvar_dword_5d4594_1321204_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1321204), 4
+	return unsafe.Pointer(&dword_5d4594_1321204), 4
 }
 func ctestvar_dword_5d4594_1321252_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1321252), 4
+	return unsafe.Pointer(&dword_5d4594_1321252), 4
 }
 func ctestvar_dword_5d4594_1320964_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1320964), 4
+	return unsafe.Pointer(&dword_5d4594_1320964), 4
 }
 func ctestvar_dword_8531A0_2576_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_8531A0_2576), 4
+	return unsafe.Pointer(&dword_8531A0_2576), 4
 }
 func ctestvar_dword_5d4594_1321244_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1321244), 4
+	return unsafe.Pointer(&dword_5d4594_1321244), 4
 }
 func ctestvar_dword_5d4594_1321248_299() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1321248), 4
+	return unsafe.Pointer(&dword_5d4594_1321248), 4
 }

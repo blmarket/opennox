@@ -97,11 +97,11 @@ func ctest288CmdQualCable() int { return int(nox_cmd_set_qual_cable(0, 0, nil)) 
 func ctest288CmdQualT1() int    { return int(nox_cmd_set_qual_t1(0, 0, nil)) }
 func ctest288CmdQualLan() int   { return int(nox_cmd_set_qual_lan(0, 0, nil)) }
 func ctest288GetQualState() (uint32, uint32) {
-	return uint32(C.nox_server_connectionType_3596), uint32(C.dword_5d4594_2650652)
+	return uint32(nox_server_connectionType_3596), uint32(dword_5d4594_2650652)
 }
 func ctest288SetQualState(conn, d2650652 uint32) {
-	C.nox_server_connectionType_3596 = C.uint32_t(conn)
-	C.dword_5d4594_2650652 = C.uint(d2650652)
+	nox_server_connectionType_3596 = C.uint32_t(conn)
+	dword_5d4594_2650652 = C.uint(d2650652)
 }
 func ctest288CmdSetTime(ti, tc int, toks **uint16) int {
 	return int(nox_cmd_set_time(C.int(ti), C.int(tc), (**C.wchar2_t)(unsafe.Pointer(toks))))
@@ -111,7 +111,7 @@ func ctest288CmdSetLessons(ti, tc int, toks **uint16) int {
 }
 func ctest288CmdMenuOptions() int { return int(nox_cmd_menu_options(0, 0, nil)) }
 func ctest288SetConsoleIsServer(v uint32) {
-	C.nox_client_consoleIsServer_823684 = C.uint(v)
+	nox_client_consoleIsServer_823684 = C.uint(v)
 }
 
 func ctest288Sub4383A0() int { return int(sub_4383A0()) }
@@ -128,27 +128,27 @@ func ctest288NewServerLine(srv unsafe.Pointer) {
 }
 
 func ctest288SetNoxworldState(state, lan, region, createOrJoin uint32, q814956 uint64) {
-	C.dword_5d4594_814548 = C.uint(state)
-	C.dword_587000_87408 = C.uint32_t(lan)
-	C.dword_587000_87412 = C.int(region)
-	C.nox_game_createOrJoin_815048 = C.uint32_t(createOrJoin)
-	C.qword_5d4594_814956 = C.uint64_t(q814956)
+	dword_5d4594_814548 = C.uint(state)
+	dword_587000_87408 = C.uint32_t(lan)
+	dword_587000_87412 = C.int(region)
+	nox_game_createOrJoin_815048 = C.uint32_t(createOrJoin)
+	qword_5d4594_814956 = C.uint64_t(q814956)
 }
 func ctest288GetNoxworldState() (uint32, uint32) {
-	return uint32(C.dword_5d4594_814548), uint32(C.dword_587000_87408)
+	return uint32(dword_5d4594_814548), uint32(dword_587000_87408)
 }
 func ctest288SetNoxworldWindows(world, w984, w988, w992, w996, w5000, w5004, gl, c1, c2, c3, c4, c5 unsafe.Pointer) {
-	C.nox_wol_wnd_world_814980 = (*C.nox_window)(world)
-	C.dword_5d4594_814984 = w984
-	C.dword_5d4594_814988 = C.uint32_t(uintptr(w988))
-	C.dword_5d4594_814992 = C.uint32_t(uintptr(w992))
-	C.dword_5d4594_814996 = w996
-	C.dword_5d4594_815000 = w5000
-	C.dword_5d4594_815004 = (*C.nox_window)(w5004)
-	C.nox_wol_wnd_gameList_815012 = C.uint32_t(uintptr(gl))
-	C.dword_5d4594_815016 = C.uint32_t(uintptr(c1))
-	C.dword_5d4594_815020 = C.uint32_t(uintptr(c2))
-	C.dword_5d4594_815024 = C.uint32_t(uintptr(c3))
-	C.dword_5d4594_815028 = C.uint32_t(uintptr(c4))
-	C.dword_5d4594_815032 = C.uint32_t(uintptr(c5))
+	nox_wol_wnd_world_814980 = (*C.nox_window)(world)
+	dword_5d4594_814984 = w984
+	dword_5d4594_814988 = C.uint32_t(uintptr(w988))
+	dword_5d4594_814992 = C.uint32_t(uintptr(w992))
+	dword_5d4594_814996 = w996
+	dword_5d4594_815000 = w5000
+	dword_5d4594_815004 = (*C.nox_window)(w5004)
+	nox_wol_wnd_gameList_815012 = C.uint32_t(uintptr(gl))
+	dword_5d4594_815016 = C.uint32_t(uintptr(c1))
+	dword_5d4594_815020 = C.uint32_t(uintptr(c2))
+	dword_5d4594_815024 = C.uint32_t(uintptr(c3))
+	dword_5d4594_815028 = C.uint32_t(uintptr(c4))
+	dword_5d4594_815032 = C.uint32_t(uintptr(c5))
 }

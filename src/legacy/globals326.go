@@ -43,7 +43,6 @@ func g326MeleeHit(a1p *C.nox_object_t, attacker, weapon *server.Object, mod *ser
 	}
 }
 
-//export nox_xxx_playerAttack_538960
 func nox_xxx_playerAttack_538960(a1p *C.nox_object_t) C.int {
 	pA1 := unsafe.Pointer(a1p)
 	a1 := uintptr(pA1)

@@ -25,7 +25,7 @@ func ctest_sub_4675E0(a1 int32, a2 int16, a3 int16) int16 {
 }
 
 func ctest_sub_467930(a1 int32, a2 int32, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_467930(C.int(a1), C.int(a2), C.int(a3)))
+	return unsafe.Pointer(sub_467930(C.int(a1), C.int(a2), C.int(a3)))
 }
 
 func ctest_sub_41DA10(a1 int32) int32 {

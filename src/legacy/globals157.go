@@ -22,10 +22,10 @@ func nox_xxx_respawnAdd_4EC5E0(a1p *nox_object_t) *C.uint32_t {
 	// Adds a respawn of the object a1p (if allowed) to the head of the list of them (at 1568024):
 	// of its type, position, direction, modifiers (of the classes 0x13001000), and charges (of the
 	// weapons of the flags 0x82). Its result is the old head of the list, or none.
-	if C.nox_xxx_respawnAllow_587000_205200 == 0 {
+	if nox_xxx_respawnAllow_587000_205200 == 0 {
 		return nil
 	}
-	v2 := (*C.nox_respawn_t)(alloc.AsClass(C.nox_alloc_respawn_1568020).NewObject())
+	v2 := (*C.nox_respawn_t)(alloc.AsClass(nox_alloc_respawn_1568020).NewObject())
 	if v2 == nil {
 		return nil
 	}
@@ -44,12 +44,12 @@ func nox_xxx_respawnAdd_4EC5E0(a1p *nox_object_t) *C.uint32_t {
 		v2.field_49 = C.uint8_t(v4.Field0)
 	}
 	v2.prev = nil
-	old := (*C.nox_respawn_t)(intPtr(C.int(C.dword_5d4594_1568024)))
+	old := (*C.nox_respawn_t)(intPtr(C.int(dword_5d4594_1568024)))
 	v2.next = old
 	if old != nil {
 		old.prev = v2
 	}
-	C.dword_5d4594_1568024 = C.uint32_t(uintptr(unsafe.Pointer(v2)))
+	dword_5d4594_1568024 = C.uint32_t(uintptr(unsafe.Pointer(v2)))
 	return (*C.uint32_t)(unsafe.Pointer(old))
 }
 

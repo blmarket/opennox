@@ -25,7 +25,7 @@ type Nox_map_list_item struct {
 }
 
 func Get_nox_common_maplist() unsafe.Pointer {
-	return unsafe.Pointer(&C.nox_common_maplist)
+	return unsafe.Pointer(&nox_common_maplist)
 }
 
 func Nox_common_maplist_add_4D0760(p *Nox_map_list_item) {

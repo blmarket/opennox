@@ -41,7 +41,7 @@ func sub_478F10() *C.uint32_t {
 			AsDrawableP(p).LightFlags = 0
 		}
 	}
-	C.dword_5d4594_1107036 = 0
+	dword_5d4594_1107036 = 0
 	return (*C.uint32_t)(memmap.PtrOff(0x5D4594, 1100036))
 }
 
@@ -126,7 +126,7 @@ func sub_461F90(a1 C.int) C.int {
 	// weapons (of sub_470D70) for a stack (of the flag 0x1000 at 112), and the quivers (of the
 	// bit 2) and the fan chakrams (of the bit 128) of the weapons of its type (at 108). It is the
 	// drawable, or 0.
-	arr := &C.array_5D4594_1049872
+	arr := &array_5D4594_1049872
 	for i := range arr {
 		for v3 := intPtr(C.int(arr[i])); v3 != nil; v3 = unsafe.Pointer(AsDrawableP(v3).NextPtr) {
 			if AsDrawableP(v3).NetCode32 != uint32(a1) {

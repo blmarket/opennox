@@ -110,7 +110,7 @@ func sub_4ECF10(a1 C.int) C.int {
 func sub_516FC0() {
 	// Sets the pending owners (of the list at 2386920, of the script ids of the objects and their
 	// owners), and frees them.
-	for p := (*C.nox_pending_own_t)(intPtr(C.int(C.dword_5d4594_2386920))); p != nil; p = p.next {
+	for p := (*C.nox_pending_own_t)(intPtr(C.int(dword_5d4594_2386920))); p != nil; p = p.next {
 		obj := sub_4ECF10(p.obj_script_id)
 		owner := sub_4ECF10(p.owner_script_id)
 		if obj != 0 && owner != 0 {

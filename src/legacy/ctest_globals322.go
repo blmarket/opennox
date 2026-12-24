@@ -69,19 +69,19 @@ func g322NextMinimapObj(a1 unsafe.Pointer) int32 {
 }
 
 func g322SetPlayrlstWins(w684, w688, w692 uint32) {
-	C.dword_5d4594_1045684 = C.uint32_t(w684)
-	C.dword_5d4594_1045688 = C.uint32_t(w688)
-	C.dword_5d4594_1045692 = C.uint32_t(w692)
+	dword_5d4594_1045684 = C.uint32_t(w684)
+	dword_5d4594_1045688 = C.uint32_t(w688)
+	dword_5d4594_1045692 = C.uint32_t(w692)
 }
 
 func g322SetServOptWins(w492, w496 uint32, w512 unsafe.Pointer, w516, w520 uint32) {
-	C.dword_5d4594_1046492 = C.uint(w492)
-	C.dword_5d4594_1046496 = C.uint32_t(w496)
-	C.dword_5d4594_1046512 = (*C.nox_window)(w512)
-	C.dword_5d4594_1046516 = C.uint32_t(w516)
-	C.dword_5d4594_1046520 = C.uint32_t(w520)
+	dword_5d4594_1046492 = C.uint(w492)
+	dword_5d4594_1046496 = C.uint32_t(w496)
+	dword_5d4594_1046512 = (*C.nox_window)(w512)
+	dword_5d4594_1046516 = C.uint32_t(w516)
+	dword_5d4594_1046520 = C.uint32_t(w520)
 }
 
 func g322InitList(p unsafe.Pointer) {
-	C.nox_common_list_clear_425760((*C.nox_list_item_t)(p))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(p))
 }

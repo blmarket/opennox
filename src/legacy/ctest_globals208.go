@@ -18,15 +18,15 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_1049524() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1049524), int(unsafe.Sizeof(C.dword_5d4594_1049524))
+	return unsafe.Pointer(&dword_5d4594_1049524), int(unsafe.Sizeof(dword_5d4594_1049524))
 }
 
 func ctestvar_dword_5d4594_1062496() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1062496), int(unsafe.Sizeof(C.dword_5d4594_1062496))
+	return unsafe.Pointer(&dword_5d4594_1062496), int(unsafe.Sizeof(dword_5d4594_1062496))
 }
 
 func ctestvar_dword_5d4594_1062492() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1062492), int(unsafe.Sizeof(C.dword_5d4594_1062492))
+	return unsafe.Pointer(&dword_5d4594_1062492), int(unsafe.Sizeof(dword_5d4594_1062492))
 }
 
 func ctest_nox_xxx_drawShield_499810(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {

@@ -77,7 +77,7 @@ func nox_thing_glyph_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 			alpha = 0xFF
 		} else if bool(nox_client_drawable_testBuff_4356C0(plrDr, 21)) {
 			nox_xxx_draw_434600(1)
-			nox_draw_setColorMultAndIntensity_433E40(int(int32(C.dword_8531A0_2572)))
+			nox_draw_setColorMultAndIntensity_433E40(int(int32(dword_8531A0_2572)))
 			alpha = 0xFF
 		} else {
 			pPlr := unsafe.Pointer(plrDr)
@@ -128,12 +128,11 @@ func nox_thing_cond_animate_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	return 1
 }
 
-//export sub_42EBB0
 func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 	if a1 == 1 {
-		n := int(C.ptr_5D4594_754088_cnt)
-		arr := (*C.obj_5D4594_754088_t)(C.realloc(unsafe.Pointer(C.ptr_5D4594_754088), C.size_t(unsafe.Sizeof(C.obj_5D4594_754088_t{}))*C.size_t(n+1)))
-		C.ptr_5D4594_754088 = arr
+		n := int(ptr_5D4594_754088_cnt)
+		arr := (*C.obj_5D4594_754088_t)(C.realloc(unsafe.Pointer(ptr_5D4594_754088), C.size_t(unsafe.Sizeof(C.obj_5D4594_754088_t{}))*C.size_t(n+1)))
+		ptr_5D4594_754088 = arr
 		if arr == nil {
 			panic("sub_42EBB0: realloc failed")
 		}
@@ -141,11 +140,11 @@ func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 		el.fnc = (*[0]byte)(fnc)
 		el.field_4 = field_4
 		C.strcpy(&el.name[0], name)
-		C.ptr_5D4594_754088_cnt++
+		ptr_5D4594_754088_cnt++
 	} else if a1 == 2 {
-		n := int(C.ptr_5D4594_754092_cnt)
-		arr := (*C.obj_5D4594_754088_t)(C.realloc(unsafe.Pointer(C.ptr_5D4594_754092), C.size_t(unsafe.Sizeof(C.obj_5D4594_754088_t{}))*C.size_t(n+1)))
-		C.ptr_5D4594_754092 = arr
+		n := int(ptr_5D4594_754092_cnt)
+		arr := (*C.obj_5D4594_754088_t)(C.realloc(unsafe.Pointer(ptr_5D4594_754092), C.size_t(unsafe.Sizeof(C.obj_5D4594_754088_t{}))*C.size_t(n+1)))
+		ptr_5D4594_754092 = arr
 		if arr == nil {
 			panic("sub_42EBB0: realloc failed")
 		}
@@ -153,11 +152,10 @@ func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 		el.fnc = (*[0]byte)(fnc)
 		el.field_4 = field_4
 		C.strcpy(&el.name[0], name)
-		C.ptr_5D4594_754092_cnt++
+		ptr_5D4594_754092_cnt++
 	}
 }
 
-//export nox_xxx_netSendChat_528AC0
 func nox_xxx_netSendChat_528AC0(a1p *C.nox_object_t, a2 *C.wchar2_t, a3 C.wchar2_t) C.int {
 	pkt, free := alloc.New(chatPacket{})
 	defer free()
@@ -181,7 +179,6 @@ func nox_xxx_netSendChat_528AC0(a1p *C.nox_object_t, a2 *C.wchar2_t, a3 C.wchar2
 	return 0
 }
 
-//export sub_4952E0
 func sub_4952E0(a1 *C.uint16_t) C.int {
 	v11p, free11 := alloc.New([32]C.wchar2_t{})
 	defer free11()
@@ -392,7 +389,6 @@ func nox_client_screenParticleDraw_489700(a1p unsafe.Pointer, p *C.nox_screenPar
 	return 1
 }
 
-//export nox_xxx_mapGenClientText_4A9D00
 func nox_xxx_mapGenClientText_4A9D00(a1 *C.uchar) C.short {
 	pkt := unsafe.Slice((*byte)(unsafe.Pointer(a1)), 3)
 	v2 := uint32(binary.LittleEndian.Uint16(pkt[1:3]))
@@ -401,10 +397,10 @@ func nox_xxx_mapGenClientText_4A9D00(a1 *C.uchar) C.short {
 	}
 	*memmap.PtrUint32(0x5D4594, 1309668) = v2
 	nox_xxx_clientPlaySoundSpecial_452D80(897, 50)
-	sub_430B50(0, 0, C.nox_win_width-1, C.nox_win_height-1)
+	sub_430B50(0, 0, nox_win_width-1, nox_win_height-1)
 	nox_client_clearScreen_440900()
-	v3 := int(C.nox_win_height)/2 - 120
-	v4 := int(C.nox_win_width)/2 - 160
+	v3 := int(nox_win_height)/2 - 120
+	v4 := int(nox_win_width)/2 - 160
 	idx := memmap.Uint32(0x5D4594, 1309672)
 	img1 := (*nox_video_bag_image_t)(intPtr(C.int(memmap.Uint32(0x5D4594, uintptr(1309644+4*(idx%4))))))
 	img2 := (*nox_video_bag_image_t)(intPtr(C.int(memmap.Uint32(0x5D4594, uintptr(1309516+4*idx)))))
@@ -425,9 +421,9 @@ func nox_xxx_mapGenClientText_4A9D00(a1 *C.uchar) C.short {
 	strPtr := (*wchar2_t)(*memmap.PtrPtr(0x5D4594, 1309660))
 	var w C.int
 	nox_xxx_drawGetStringSize_43F840(nil, strPtr, &w, nil, 0)
-	v6 := int(C.nox_win_width) - int(w)
-	v7 := int(C.nox_win_height)/2 - (2*nox_xxx_guiFontHeightMB_43F320(nil) + 70)
-	nox_xxx_drawSetTextColor_434390(int(int32(C.nox_color_white_2523948)))
+	v6 := int(nox_win_width) - int(w)
+	v7 := int(nox_win_height)/2 - (2*nox_xxx_guiFontHeightMB_43F320(nil) + 70)
+	nox_xxx_drawSetTextColor_434390(int(int32(nox_color_white_2523948)))
 	nox_xxx_drawSetColor_4343E0(int(int32(memmap.Uint32(0x852978, 4))))
 	nox_draw_drawStringHL_43F730(nil, strPtr, v6/2, v7)
 	*memmap.PtrUint32(0x5D4594, 1309672)++
@@ -438,24 +434,22 @@ func nox_xxx_mapGenClientText_4A9D00(a1 *C.uchar) C.short {
 	return C.short(v2)
 }
 
-//export sub_56F980
 func sub_56F980(a1 C.int, a2 C.uchar) *C.uint32_t {
 	result := (*C.uint32_t)(intPtr(a1))
 	if int32(a1) >= 657757279 {
 		p := sub_56F590(a1)
 		result = (*C.uint32_t)(unsafe.Pointer(p))
 		if result != nil {
-			C.dword_5d4594_2516328 ^= p.value
-			v3 := C.dword_5d4594_2516348 ^ (C.uint32_t(uint8(a2)) + (C.dword_5d4594_2516348 ^ p.value))
+			dword_5d4594_2516328 ^= p.value
+			v3 := dword_5d4594_2516348 ^ (C.uint32_t(uint8(a2)) + (dword_5d4594_2516348 ^ p.value))
 			p.value = v3
-			C.dword_5d4594_2516328 ^= v3
+			dword_5d4594_2516328 ^= v3
 			result = (*C.uint32_t)(intPtr(nox_xxx_protectData_56F5C0()))
 		}
 	}
 	return result
 }
 
-//export sub_4EF2E0_exp_level
 func sub_4EF2E0_exp_level(a1 C.int) {
 	p1 := intPtr(a1)
 	v1 := unsafe.Pointer(asPlayerUpdate(AsObjectP(p1).UpdateData).Player)
@@ -475,7 +469,6 @@ func sub_4EF2E0_exp_level(a1 C.int) {
 	}
 }
 
-//export nox_xxx_plyrGiveExp_4EF3A0_exp_level
 func nox_xxx_plyrGiveExp_4EF3A0_exp_level(a1 C.int, a2 C.float) {
 	p1 := intPtr(a1)
 	v2 := AsObjectP(p1).UpdateData
@@ -488,7 +481,6 @@ func nox_xxx_plyrGiveExp_4EF3A0_exp_level(a1 C.int, a2 C.float) {
 	sub_4EF2E0_exp_level(a1)
 }
 
-//export nox_xxx_itemGetName_4E77E0_obj_util
 func nox_xxx_itemGetName_4E77E0_obj_util(a1 C.int) *C.wchar2_t {
 	p1 := intPtr(a1)
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1565660))
@@ -546,14 +538,12 @@ func nox_xxx_itemGetName_4E77E0_obj_util(a1 C.int) *C.wchar2_t {
 	return dst
 }
 
-//export nox_xxx_abilGetSuccess_4FB960_ability
 func nox_xxx_abilGetSuccess_4FB960_ability(a1 C.int) {
 	v1 := nox_strman_loadString_40F1D0((*C.char)(*memmap.PtrPtr(0x587000, uintptr(217092+4*int(a1)))), nil,
 		internCStr("C:\\NoxPost\\src\\Server\\Ability\\Ability.c"), 75)
 	nox_xxx_printCentered_445490(v1)
 }
 
-//export nox_xxx_abilityRewardServ_4FB9C0_ability
 func nox_xxx_abilityRewardServ_4FB9C0_ability(a1, a2, a3 C.int) C.int {
 	p1 := intPtr(a1)
 	if uint8(AsObjectP(p1).ObjClass)&4 == 0 {

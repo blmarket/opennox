@@ -40,11 +40,11 @@ func g353Sub51FEC0(wf unsafe.Pointer, kind int32, f unsafe.Pointer) int32 {
 }
 
 func g353GetTmplPtr() uint32 {
-	return uint32(C.dword_5d4594_2487524)
+	return uint32(dword_5d4594_2487524)
 }
 
 func g353SetTmplPtr(v uint32) {
-	C.dword_5d4594_2487524 = C.uint32_t(v)
+	dword_5d4594_2487524 = C.uint32_t(v)
 }
 
 func g353FreeItemSetList(head unsafe.Pointer) {

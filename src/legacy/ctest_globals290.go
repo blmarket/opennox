@@ -42,11 +42,11 @@ func ctest290Sub4181F0(a1 int)           { sub_4181F0(C.int(a1)) }
 func ctest290Sub418390() int             { return int(sub_418390()) }
 func ctest290Sub4183C0() int             { return int(sub_4183C0()) }
 func ctest290Sub4184D0(p unsafe.Pointer) { sub_4184D0((*C.nox_team_t)(p)) }
-func ctest290ListClear(p unsafe.Pointer) { C.nox_common_list_clear_425760((*C.nox_list_item_t)(p)) }
+func ctest290ListClear(p unsafe.Pointer) { nox_common_list_clear_425760((*C.nox_list_item_t)(p)) }
 
-func ctest290Set251744(v uint32) { C.dword_5d4594_251744 = C.uint32_t(v) }
-func ctest290Get251744() uint32  { return uint32(C.dword_5d4594_251744) }
-func ctest290Set371692(v uint32) { C.dword_5d4594_371692 = C.uint32_t(v) }
-func ctest290Get371692() uint32  { return uint32(C.dword_5d4594_371692) }
-func ctest290Get526276() uint32  { return uint32(C.dword_5d4594_526276) }
-func ctest290Set527656(v uint32) { C.dword_5d4594_527656 = C.uint32_t(v) }
+func ctest290Set251744(v uint32) { dword_5d4594_251744 = C.uint32_t(v) }
+func ctest290Get251744() uint32  { return uint32(dword_5d4594_251744) }
+func ctest290Set371692(v uint32) { dword_5d4594_371692 = C.uint32_t(v) }
+func ctest290Get371692() uint32  { return uint32(dword_5d4594_371692) }
+func ctest290Get526276() uint32  { return uint32(dword_5d4594_526276) }
+func ctest290Set527656(v uint32) { dword_5d4594_527656 = C.uint32_t(v) }

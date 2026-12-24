@@ -69,44 +69,44 @@ func ctest_tileStart_314(pt unsafe.Pointer, shift byte, pitch int) int {
 	return tileStart((*C.uint32_t)(pt), shift, pitch)
 }
 func ctest314_setClip(l, t, r, b uint32) (uint32, uint32, uint32, uint32) {
-	ol, ot, or, ob := uint32(C.dword_5d4594_3807140), uint32(C.dword_5d4594_3807136), uint32(C.dword_5d4594_3807116), uint32(C.dword_5d4594_3807152)
-	C.dword_5d4594_3807140 = C.uint32_t(l)
-	C.dword_5d4594_3807136 = C.uint32_t(t)
-	C.dword_5d4594_3807116 = C.uint32_t(r)
-	C.dword_5d4594_3807152 = C.uint32_t(b)
+	ol, ot, or, ob := uint32(dword_5d4594_3807140), uint32(dword_5d4594_3807136), uint32(dword_5d4594_3807116), uint32(dword_5d4594_3807152)
+	dword_5d4594_3807140 = C.uint32_t(l)
+	dword_5d4594_3807136 = C.uint32_t(t)
+	dword_5d4594_3807116 = C.uint32_t(r)
+	dword_5d4594_3807152 = C.uint32_t(b)
 	return ol, ot, or, ob
 }
 func ctest314_setTileView(x, y, w, h, ox, oy, pitch, wpCnt uint32, buf, end unsafe.Pointer) func() {
-	o820, o824, o800, o808 := C.dword_5d4594_3798820, C.dword_5d4594_3798824, C.dword_5d4594_3798800, C.dword_5d4594_3798808
-	o836, o840, o804, oWp := C.dword_5d4594_3798836, C.dword_5d4594_3798840, C.dword_5d4594_3798804, C.nox_xxx_waypointCounterMB_587000_154948
-	oPtr, oEnd := C.nox_video_tileBuf_ptr_3798796, C.nox_video_tileBuf_end_3798844
-	C.dword_5d4594_3798820 = C.uint32_t(x)
-	C.dword_5d4594_3798824 = C.uint32_t(y)
-	C.dword_5d4594_3798800 = C.uint32_t(w)
-	C.dword_5d4594_3798808 = C.uint32_t(h)
-	C.dword_5d4594_3798836 = C.uint32_t(ox)
-	C.dword_5d4594_3798840 = C.uint32_t(oy)
-	C.dword_5d4594_3798804 = C.uint32_t(pitch)
-	C.nox_xxx_waypointCounterMB_587000_154948 = C.uint32_t(wpCnt)
-	C.nox_video_tileBuf_ptr_3798796 = buf
-	C.nox_video_tileBuf_end_3798844 = end
+	o820, o824, o800, o808 := dword_5d4594_3798820, dword_5d4594_3798824, dword_5d4594_3798800, dword_5d4594_3798808
+	o836, o840, o804, oWp := dword_5d4594_3798836, dword_5d4594_3798840, dword_5d4594_3798804, nox_xxx_waypointCounterMB_587000_154948
+	oPtr, oEnd := nox_video_tileBuf_ptr_3798796, nox_video_tileBuf_end_3798844
+	dword_5d4594_3798820 = C.uint32_t(x)
+	dword_5d4594_3798824 = C.uint32_t(y)
+	dword_5d4594_3798800 = C.uint32_t(w)
+	dword_5d4594_3798808 = C.uint32_t(h)
+	dword_5d4594_3798836 = C.uint32_t(ox)
+	dword_5d4594_3798840 = C.uint32_t(oy)
+	dword_5d4594_3798804 = C.uint32_t(pitch)
+	nox_xxx_waypointCounterMB_587000_154948 = C.uint32_t(wpCnt)
+	nox_video_tileBuf_ptr_3798796 = buf
+	nox_video_tileBuf_end_3798844 = end
 	return func() {
-		C.dword_5d4594_3798820, C.dword_5d4594_3798824, C.dword_5d4594_3798800, C.dword_5d4594_3798808 = o820, o824, o800, o808
-		C.dword_5d4594_3798836, C.dword_5d4594_3798840, C.dword_5d4594_3798804, C.nox_xxx_waypointCounterMB_587000_154948 = o836, o840, o804, oWp
-		C.nox_video_tileBuf_ptr_3798796, C.nox_video_tileBuf_end_3798844 = oPtr, oEnd
+		dword_5d4594_3798820, dword_5d4594_3798824, dword_5d4594_3798800, dword_5d4594_3798808 = o820, o824, o800, o808
+		dword_5d4594_3798836, dword_5d4594_3798840, dword_5d4594_3798804, nox_xxx_waypointCounterMB_587000_154948 = o836, o840, o804, oWp
+		nox_video_tileBuf_ptr_3798796, nox_video_tileBuf_end_3798844 = oPtr, oEnd
 	}
 }
 
 func ctest314_getShopState() (uint32, uint32, uint32, uint32, uint32) {
-	return uint32(C.dword_5d4594_1098592), uint32(C.dword_5d4594_1107036),
-		uint32(C.dword_5d4594_1098624), uint32(C.dword_5d4594_1098628),
-		uint32(C.dword_5d4594_1098580)
+	return uint32(dword_5d4594_1098592), uint32(dword_5d4594_1107036),
+		uint32(dword_5d4594_1098624), uint32(dword_5d4594_1098628),
+		uint32(dword_5d4594_1098580)
 }
 
 func ctest314_setShopState(v592, v036, v624, v628, v580 uint32) {
-	C.dword_5d4594_1098592 = C.uint32_t(v592)
-	C.dword_5d4594_1107036 = C.uint32_t(v036)
-	C.dword_5d4594_1098624 = C.uint32_t(v624)
-	C.dword_5d4594_1098628 = C.uint32_t(v628)
-	C.dword_5d4594_1098580 = C.uint32_t(v580)
+	dword_5d4594_1098592 = C.uint32_t(v592)
+	dword_5d4594_1107036 = C.uint32_t(v036)
+	dword_5d4594_1098624 = C.uint32_t(v624)
+	dword_5d4594_1098628 = C.uint32_t(v628)
+	dword_5d4594_1098580 = C.uint32_t(v580)
 }

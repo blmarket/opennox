@@ -25,7 +25,6 @@ type mobGenUpdate339 struct {
 	Event48 uint32
 }
 
-//export sub_4E22A0
 func sub_4E22A0(a1, a2, a3, a4 C.int, a5 C.float, a6 C.int) C.int {
 	p1 := intPtr(a1)
 	var i uintptr
@@ -168,7 +167,6 @@ func nox_xxx_damageMonsterGen_4E27D0(a1, a2, a3, a4, a5 C.int) C.int {
 	return v17
 }
 
-//export sub_4E3DD0
 func sub_4E3DD0() C.short {
 	s := GetServer().S()
 	v21 := float32(s.Balance.Float("GeneratorMaxHealth"))
@@ -269,7 +267,6 @@ func sub_4E3DD0() C.short {
 	return C.short(int16(v0))
 }
 
-//export sub_4E41B0
 func sub_4E41B0(a1 *C.char) C.int {
 	v1 := nox_fs_open_text(a1)
 	if v1 == nil {
@@ -308,7 +305,6 @@ func sub_4E41B0(a1 *C.char) C.int {
 	}
 }
 
-//export sub_4E42C0
 func sub_4E42C0(a1 *C.FILE) C.int {
 	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1563936))
 	delim, freeDelim := alloc.CString("\r\t\n")
@@ -341,7 +337,6 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 	}
 }
 
-//export sub_4E4390
 func sub_4E4390(a1 *C.FILE) C.int {
 	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1563936))
 	delim, freeDelim := alloc.CString("\r\t\n")
@@ -359,7 +354,6 @@ func sub_4E4390(a1 *C.FILE) C.int {
 	return 1
 }
 
-//export sub_4E43F0
 func sub_4E43F0(a1 *C.char) *C.FILE {
 	v2 := nox_fs_create_text(a1)
 	if v2 == nil {
@@ -393,7 +387,6 @@ func sub_4E43F0(a1 *C.char) *C.FILE {
 	return (*C.FILE)(unsafe.Pointer(uintptr(1)))
 }
 
-//export nox_xxx_unitSetHP_4E4560
 func nox_xxx_unitSetHP_4E4560(obj *nox_object_t, amount C.ushort) C.int {
 	p := unsafe.Pointer(obj)
 	healthData := int32(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
@@ -430,7 +423,6 @@ func nox_xxx_unitSetHP_4E4560(obj *nox_object_t, amount C.ushort) C.int {
 	return C.int(healthData)
 }
 
-//export nox_xxx_setUnitBuffFlags_4E48F0
 func nox_xxx_setUnitBuffFlags_4E48F0(a1, a2 C.int) *C.int {
 	p1 := intPtr(a1)
 	nox_xxx_unitNeedSync_4E44F0((*C.nox_object_t)(p1))

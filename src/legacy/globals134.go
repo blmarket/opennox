@@ -56,11 +56,11 @@ func sub_419960(a1, a2 C.int, a3 C.short) C.char {
 func nox_client_invokeSpellSlot_45DA50(a1 C.int) {
 	// Sends the spell (or the ability, by the byte at 2251 of the player of the client) of the slot
 	// a1 (of 8 bytes, at 204 of the spell bar), unless of no player or of its animation.
-	pi := C.dword_8531A0_2576
+	pi := dword_8531A0_2576
 	if pi == 0 || nox_xxx_playerAnimCheck_4372B0() != 0 {
 		return
 	}
-	slot := &(*quickBar)(C.nox_xxx_aClosewoodengat_587000_133480).Current[a1]
+	slot := &(*quickBar)(nox_xxx_aClosewoodengat_587000_133480).Current[a1]
 	if AsPlayerP(intPtr(C.int(pi))).PlayerClass() != 0 {
 		nox_xxx_clientSendSpell_45DB20((*C.char)(unsafe.Pointer(slot)), 1, C.char(slot.Direction&1))
 	} else {
@@ -73,15 +73,15 @@ func nox_client_invokeSpellSlot_45DA50(a1 C.int) {
 func sub_45D500(a1 C.int) C.int {
 	// Shows the window of the spells (of the flag at 1046864) for a1, or hides it unless of the
 	// trade.
-	res := C.int(C.dword_5d4594_1046864)
+	res := C.int(dword_5d4594_1046864)
 	if a1 != 0 {
 		if res != 0 {
-			res = C.int(nox_window_set_hidden(C.nox_win_unk1, 0))
+			res = C.int(nox_window_set_hidden(nox_win_unk1, 0))
 		}
 	} else if res != 0 {
 		res = sub_47A260()
 		if res == 0 {
-			res = C.int(nox_window_set_hidden(C.nox_win_unk1, 1))
+			res = C.int(nox_window_set_hidden(nox_win_unk1, 1))
 		}
 	}
 	return res
@@ -156,17 +156,17 @@ func nox_xxx_cliUseCurePoison_4674E0(a1 C.int) {
 func nox_xxx_clientSetAltWeapon_461550(a1 C.int) C.int {
 	// Sets the cell a1 (if any) of the inventory as the one of the secondary weapon (at 1062480, of
 	// the value of the last at 1062484), and reports its item (of its value at 4).
-	if prev := C.dword_5d4594_1062480; prev != 0 {
-		C.dword_5d4594_1062484 = C.uint32_t((*shopGridSlot281)(intPtr(C.int(prev))).Count)
+	if prev := dword_5d4594_1062480; prev != 0 {
+		dword_5d4594_1062484 = C.uint32_t((*shopGridSlot281)(intPtr(C.int(prev))).Count)
 	} else {
-		C.dword_5d4594_1062484 = 0
+		dword_5d4594_1062484 = 0
 	}
-	C.dword_5d4594_1062480 = C.uint32_t(a1)
+	dword_5d4594_1062480 = C.uint32_t(a1)
 	sub_4619F0()
-	if C.dword_5d4594_1062480 == 0 {
+	if dword_5d4594_1062480 == 0 {
 		return nox_xxx_clientReportSecondaryWeapon_4BF010(0)
 	}
-	cell := (*shopGridSlot281)(intPtr(C.int(C.dword_5d4594_1062480)))
+	cell := (*shopGridSlot281)(intPtr(C.int(dword_5d4594_1062480)))
 	cell.Drawable.NetCode32 = (*shopGridSlot281)(intPtr(a1)).Count
 	cell.Cost = 1
 	return nox_xxx_clientReportSecondaryWeapon_4BF010(C.int(uintptr(unsafe.Pointer(cell.Drawable))))

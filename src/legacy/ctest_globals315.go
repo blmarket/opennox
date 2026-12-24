@@ -16,9 +16,9 @@ func ctest_484450(a1, a2 int32) int32 {
 }
 
 func ctest315_getPitch() uint32 {
-	return uint32(C.dword_5d4594_3798804)
+	return uint32(dword_5d4594_3798804)
 }
 
 func ctest315_setPitch(v uint32) {
-	C.dword_5d4594_3798804 = C.uint32_t(v)
+	dword_5d4594_3798804 = C.uint32_t(v)
 }

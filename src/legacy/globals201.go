@@ -55,7 +55,7 @@ func nox_client_drawRectLines_473510(a1, a2, a3, a4 C.int) C.int {
 // minimapPointRad is the radius of the points of the minimap (from the radius base) of its zoom at
 // 149232: of a zoom past 1200, of 1 more below 1750; else of 2 more.
 func minimapPointRad(base int) int {
-	if z := uint32(C.nox_xxx_minimap_587000_149232); z > 1200 {
+	if z := uint32(nox_xxx_minimap_587000_149232); z > 1200 {
 		if z < 1750 {
 			return base + 1
 		}

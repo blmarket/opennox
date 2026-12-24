@@ -22,7 +22,7 @@ func sub_4678D0() C.int {
 	// drawable of the lists of the inventory of the type of the first weapon of the player (at
 	// dword_8531A0_2576, of the bits 2 to 26 of its weapons at 4) with one. 0 of no player, of none
 	// or of no cell.
-	v0 := intPtr(C.int(C.dword_8531A0_2576))
+	v0 := intPtr(C.int(dword_8531A0_2576))
 	if v0 == nil {
 		return 0
 	}

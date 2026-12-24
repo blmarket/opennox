@@ -65,7 +65,6 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-//export sub_506870
 func sub_506870(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	result := C.char(a2)
 	if a2 != 0 && (AsObjectP(intPtr(a2)).ObjClass&4) != 0 {
@@ -83,7 +82,6 @@ func sub_506870(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	return result
 }
 
-//export sub_5068E0
 func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	v3 := C.int(*memmap.PtrUint8(0x587000, 229980))
 	cnt := *memmap.PtrUint32(0x587000, 229980)
@@ -122,7 +120,7 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 		v3 = nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&p2.TeamVal))), C.int(uintptr(unsafe.Pointer(&v5.PlayerUnit.TeamVal))))
 		return v3 != 0
 	}() {
-		v7 := (*C.nox_vote_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1599656)))
+		v7 := (*C.nox_vote_t)(unsafe.Pointer(uintptr(dword_5d4594_1599656)))
 		for v7 != nil && (v7.kind != C.uint32_t(a1) || uint32(v7.target) != v6) {
 			v7 = v7.next
 		}
@@ -147,7 +145,6 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	return C.char(v3)
 }
 
-//export sub_506F80
 func sub_506F80(a1 *C.nox_vote_t) {
 	v1 := AsObjectP(unsafe.Pointer(uintptr(a1.target)))
 	if (v1.ObjFlags & 0x20) != 0 {
@@ -163,7 +160,6 @@ func sub_506F80(a1 *C.nox_vote_t) {
 	}
 }
 
-//export sub_507090
 func sub_507090(a1 *C.nox_vote_t) {
 	nox_xxx_player_4E3CE0()
 	if uint32(a1.count) >= uint32(nox_xxx_player_4E3CE0()) {
@@ -180,7 +176,6 @@ func sub_507090(a1 *C.nox_vote_t) {
 	}
 }
 
-//export sub_507100
 func sub_507100(a1 *C.nox_vote_t) {
 	v1 := AsObjectP(unsafe.Pointer(uintptr(a1.target)))
 	if v1 == nil || (v1.ObjFlags&0x20) != 0 {
@@ -207,7 +202,6 @@ func sub_507100(a1 *C.nox_vote_t) {
 	sub_5067B0(a1)
 }
 
-//export sub_509120
 func sub_509120(a1 *C.uint32_t, a2 C.int, a3 *C.char) {
 	obj := AsObjectP(unsafe.Pointer(a1))
 	name, index := obj.ScriptHandler(int(a2), bool(nox_common_gameFlags_check_40A5C0(6291456)))
@@ -218,7 +212,6 @@ func sub_509120(a1 *C.uint32_t, a2 C.int, a3 *C.char) {
 	}
 }
 
-//export sub_5096F0
 func sub_5096F0() C.int {
 	result := sub_40A1A0()
 	if result == 0 {

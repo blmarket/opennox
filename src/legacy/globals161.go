@@ -32,11 +32,11 @@ func nox_xxx_doorAttachWall_410360(a1, a2, a3 C.int) *C.uint8_t {
 //export nox_client_getServerAddr_43B300
 func nox_client_getServerAddr_43B300() C.uint {
 	// The address (as of inet_addr) of the server (at 12 of 814624), if shown (at 815056), or none.
-	if C.dword_5d4594_815056 == 0 {
+	if dword_5d4594_815056 == 0 {
 		return 0
 	}
 	return C.uint(C.inet_addr(&(*struct {
 		_    [12]byte
 		Addr [1]C.char
-	})(C.dword_5d4594_814624).Addr[0]))
+	})(dword_5d4594_814624).Addr[0]))
 }

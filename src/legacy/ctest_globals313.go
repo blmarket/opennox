@@ -36,9 +36,9 @@ func ctest_4B5320(a1 int32, a2 uint32, a3 int32, a4 uint32) int32 {
 }
 
 func ctest313_getMotd() uint32 {
-	return uint32(C.nox_server_sendMotd_108752)
+	return uint32(nox_server_sendMotd_108752)
 }
 
 func ctest313_setMotd(v uint32) {
-	C.nox_server_sendMotd_108752 = C.uint32_t(v)
+	nox_server_sendMotd_108752 = C.uint32_t(v)
 }

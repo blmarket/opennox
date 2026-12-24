@@ -13,20 +13,20 @@ extern uint32_t nox_xxx_polygonNextIdx_587000_60352;
 import "C"
 import "unsafe"
 
-func ctest306_get_528252() uint32     { return uint32(C.dword_5d4594_528252) }
-func ctest306_set_528252(v uint32)    { C.dword_5d4594_528252 = C.uint32_t(v) }
-func ctest306_get_528256() uint32     { return uint32(C.dword_5d4594_528256) }
-func ctest306_set_528256(v uint32)    { C.dword_5d4594_528256 = C.uint32_t(v) }
-func ctest306_get_528260() uint32     { return uint32(C.dword_5d4594_528260) }
-func ctest306_set_528260(v uint32)    { C.dword_5d4594_528260 = C.uint32_t(v) }
-func ctest306_get_528264() uint32     { return uint32(C.dword_5d4594_528264) }
-func ctest306_set_528264(v uint32)    { C.dword_5d4594_528264 = C.uint32_t(v) }
-func ctest306_get_534808() uint32     { return uint32(C.dword_5d4594_534808) }
-func ctest306_set_534808(v uint32)    { C.dword_5d4594_534808 = C.uint32_t(v) }
-func ctest306_get_nextAngle() uint32  { return uint32(C.nox_xxx_polygonNextAngle_587000_60356) }
-func ctest306_set_nextAngle(v uint32) { C.nox_xxx_polygonNextAngle_587000_60356 = C.uint32_t(v) }
-func ctest306_get_nextIdx() uint32    { return uint32(C.nox_xxx_polygonNextIdx_587000_60352) }
-func ctest306_set_nextIdx(v uint32)   { C.nox_xxx_polygonNextIdx_587000_60352 = C.uint32_t(v) }
+func ctest306_get_528252() uint32     { return uint32(dword_5d4594_528252) }
+func ctest306_set_528252(v uint32)    { dword_5d4594_528252 = C.uint32_t(v) }
+func ctest306_get_528256() uint32     { return uint32(dword_5d4594_528256) }
+func ctest306_set_528256(v uint32)    { dword_5d4594_528256 = C.uint32_t(v) }
+func ctest306_get_528260() uint32     { return uint32(dword_5d4594_528260) }
+func ctest306_set_528260(v uint32)    { dword_5d4594_528260 = C.uint32_t(v) }
+func ctest306_get_528264() uint32     { return uint32(dword_5d4594_528264) }
+func ctest306_set_528264(v uint32)    { dword_5d4594_528264 = C.uint32_t(v) }
+func ctest306_get_534808() uint32     { return uint32(dword_5d4594_534808) }
+func ctest306_set_534808(v uint32)    { dword_5d4594_534808 = C.uint32_t(v) }
+func ctest306_get_nextAngle() uint32  { return uint32(nox_xxx_polygonNextAngle_587000_60356) }
+func ctest306_set_nextAngle(v uint32) { nox_xxx_polygonNextAngle_587000_60356 = C.uint32_t(v) }
+func ctest306_get_nextIdx() uint32    { return uint32(nox_xxx_polygonNextIdx_587000_60352) }
+func ctest306_set_nextIdx(v uint32)   { nox_xxx_polygonNextIdx_587000_60352 = C.uint32_t(v) }
 
 func ctest_nox_xxx_reconAttempt_41E390() int32 {
 	return int32(nox_xxx_reconAttempt_41E390())

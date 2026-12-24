@@ -20,19 +20,19 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_2487556() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_2487556), int(unsafe.Sizeof(C.dword_5d4594_2487556))
+	return unsafe.Pointer(&dword_5d4594_2487556), int(unsafe.Sizeof(dword_5d4594_2487556))
 }
 
 func ctestvar_dword_5d4594_1193360() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1193360), int(unsafe.Sizeof(C.dword_5d4594_1193360))
+	return unsafe.Pointer(&dword_5d4594_1193360), int(unsafe.Sizeof(dword_5d4594_1193360))
 }
 
 func ctestvar_nox_tile_def_cnt() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_tile_def_cnt), int(unsafe.Sizeof(C.nox_tile_def_cnt))
+	return unsafe.Pointer(&nox_tile_def_cnt), int(unsafe.Sizeof(nox_tile_def_cnt))
 }
 
 func ctestvar_dword_5d4594_1599688() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1599688), int(unsafe.Sizeof(C.dword_5d4594_1599688))
+	return unsafe.Pointer(&dword_5d4594_1599688), int(unsafe.Sizeof(dword_5d4594_1599688))
 }
 
 func ctest_nox_xxx_mapgenFreeBuffer_521400() {

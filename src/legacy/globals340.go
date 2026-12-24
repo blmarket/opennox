@@ -35,7 +35,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_netImportant_4E5770
 func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 	s := GetServer().S()
 	idx := uint32(a1)
@@ -50,7 +49,7 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 		return int32(nox_netlist_clientSendWrap_40ECA0(int(idx), int(a2), (*C.uchar)(buf), int(sz)))
 	}
 	if v3 == nil || !noxflags.HasGame(1) || uint8(AsPlayerP(v3).Field3680)&0x10 != 0 {
-		for v4 := (*C.nox_important_msg_t)(unsafe.Pointer(uintptr(C.dword_5d4594_1565516))); v4 != nil; {
+		for v4 := (*C.nox_important_msg_t)(unsafe.Pointer(uintptr(dword_5d4594_1565516))); v4 != nil; {
 			v17 := v4.prev
 			v5 := uintptr(v4.field_404)
 			if v5 != 0 && uint8(AsObjectP(unsafe.Pointer(v5)).ObjFlags)&0x20 != 0 {
@@ -73,7 +72,7 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 				}
 			}
 			v7 := uintptr(v4.field_404)
-			if (v7 != 0 && v2&AsObjectP(unsafe.Pointer(v7)).Field37 == 0) || (v4.field_180 != 0 && v2&uint32(C.dword_5d4594_2649712) == 0) {
+			if (v7 != 0 && v2&AsObjectP(unsafe.Pointer(v7)).Field37 == 0) || (v4.field_180 != 0 && v2&uint32(dword_5d4594_2649712) == 0) {
 				sub_4E54D0(C.int(v2), v4, C.int(idx))
 				return
 			}
@@ -141,7 +140,6 @@ func nox_xxx_netImportant_4E5770(a1 C.uchar, a2 C.int) {
 	}
 }
 
-//export nox_xxx_playerRemoveSpawnedStuff_4E5AD0
 func nox_xxx_playerRemoveSpawnedStuff_4E5AD0(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
 	a1 := C.int(uintptr(p1))
@@ -163,7 +161,6 @@ func nox_xxx_playerRemoveSpawnedStuff_4E5AD0(a1p *nox_object_t) {
 	}
 }
 
-//export sub_4E5F40
 func sub_4E5F40(a1 C.int) C.int {
 	if memmap.Uint32(0x5D4594, 1565600) == 0 {
 		cs, freeCs := alloc.CString("Glyph")
@@ -184,7 +181,6 @@ func sub_4E5F40(a1 C.int) C.int {
 	return C.int(uintptr(unsafe.Pointer(res)))
 }
 
-//export sub_4E5FC0
 func sub_4E5FC0(a1 C.int) {
 	p1 := intPtr(a1)
 	for v1 := uintptr(unsafe.Pointer(AsObjectP(p1).Field129)); v1 != 0; {
@@ -203,7 +199,6 @@ func sub_4E5FC0(a1 C.int) {
 	}
 }
 
-//export nox_xxx_playerLeaveObserver_0_4E6AA0
 func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *C.nox_playerInfo) {
 	if pl == nil {
 		return
@@ -241,7 +236,6 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *C.nox_playerInfo) {
 	}
 }
 
-//export nox_xxx_spawnSomeBarrel_4E7470
 func nox_xxx_spawnSomeBarrel_4E7470(a1, a2 C.int) {
 	v2 := C.GoString(nox_xxx_getUnitName_4E39D0((*C.nox_object_t)(intPtr(a1))))
 	off := uintptr(203080)
@@ -373,7 +367,7 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 		if AsObjectP(p2).Field34 <= s.Frame() {
 			AsObjectP(p2).ObjOwner = nil
 		} else if v4 != a3 {
-			if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
+			if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) <= 0x5DC {
 				return
 			}
 			if uint8(AsObjectP(p2).ObjSubClass)&4 != 0 {
@@ -387,7 +381,7 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 				nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p3), (*C.char)(unsafe.Pointer(cs)), 0)
 				freeCs()
 			}
-			C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+			qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 			return
 		}
 	}
@@ -396,7 +390,7 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 		return
 	}
 	if v6 == 5 {
-		if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
+		if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) <= 0x5DC {
 			return
 		}
 		if uint8(AsObjectP(p2).ObjSubClass)&4 != 0 {
@@ -410,12 +404,12 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p3), (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCs()
 		}
-		C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+		qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 		return
 	}
 	v8 := nox_xxx_doorGetSomeKey_4E8910((*nox_object_t)(p3), (*nox_object_t)(p2))
 	if v8 == nil {
-		if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) <= 0x5DC {
+		if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) <= 0x5DC {
 			return
 		}
 		if uint8(AsObjectP(p2).ObjSubClass)&4 != 0 {
@@ -429,7 +423,7 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 			sub_4FADD0(a3, (*C.char)(unsafe.Pointer(cs)), C.char((*server.DoorUpdateData)(v3).Lock))
 			freeCs()
 		}
-		C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+		qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 		return
 	}
 	v9 := int32(uint32((*server.DoorUpdateData)(v3).GridX))
@@ -477,7 +471,6 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 C.int) {
 	nox_xxx_delayedDeleteObject_4E5CC0(v8)
 }
 
-//export sub_4E8E60
 func sub_4E8E60() C.int {
 	s := GetServer().S()
 	v0 := int32(nox_float2int(C.float(float32(s.Balance.Float("QuestExitTimerStart")))))

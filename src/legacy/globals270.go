@@ -42,7 +42,6 @@ func sub_545300(a1 C.int) C.char {
 	return C.char(int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))))
 }
 
-//export sub_5481C0
 func sub_5481C0(a1 C.int) {
 	p1 := intPtr(a1)
 	AsObjectP(p1).Pos24.X = 0
@@ -116,7 +115,6 @@ func sub_548220(a1 *C.int, a2 *C.float) {
 	}
 }
 
-//export sub_5488B0
 func sub_5488B0(a1 *C.int, a2 *C.float, a3 C.int) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
@@ -155,9 +153,9 @@ func sub_5488B0(a1 *C.int, a2 *C.float, a3 C.int) {
 			v32 := obj2.Shape.Circle.R - v31
 			v24 := float32(-(float64(v27.field_4) * float64(obj2.VelVec.Y)) - float64(v27.field_0)*float64(obj2.VelVec.X))
 			v12 := float64(nox_xxx_objectGetMass_4E4A70(C.int(uintptr(p2))))
-			v13 := math.Float32frombits(uint32(C.dword_587000_292492))
+			v13 := math.Float32frombits(uint32(dword_587000_292492))
 			v14 := math.Sqrt(v12 * float64(v13) * 4.0)
-			v15 := math.Float32frombits(uint32(C.dword_587000_292492))
+			v15 := math.Float32frombits(uint32(dword_587000_292492))
 			v16 := v14*float64(v24)*0.25 + float64(v15)*float64(v32)
 			v22 := float32(v16 * float64(v27.field_4))
 			v21 := float32(v16 * float64(v27.field_0))
@@ -242,7 +240,6 @@ func sub_54A310(a1 C.int) C.int {
 	return 1
 }
 
-//export sub_54A390
 func sub_54A390(a1 C.int, a2, a3, a4, a5, a6 *C.char, a7 C.int) {
 	if nox_common_gameFlags_check_40A5C0(2048) {
 		v8 := nox_xxx_newObjectByTypeID_4E3810(a2)
@@ -318,7 +315,6 @@ func sub_54A890(a1 C.int) C.int {
 	return 1
 }
 
-//export sub_54AD50
 func sub_54AD50(a1, a2, a3 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
@@ -343,7 +339,7 @@ func sub_54AD50(a1, a2, a3 C.int) {
 			if a3 != 0 || byte(obj1.ObjClass)&6 == 0 || uint32(obj2.ObjFlags)&0x2000 == 0 {
 				if v5 != 0 {
 					a3c := float32(v6)
-					v12 := float64(math.Float32frombits(uint32(C.dword_587000_292488))) * float64(a3c)
+					v12 := float64(math.Float32frombits(uint32(dword_587000_292488))) * float64(a3c)
 					f4 := float32(a4.field_0)
 					v22 := float32(float64(a4.field_0) * v12)
 					a3a := float32(float64(a4.field_4) * v12)
@@ -380,7 +376,6 @@ func sub_54AD50(a1, a2, a3 C.int) {
 	}
 }
 
-//export nox_xxx_monsterAutoSpells_54C0C0
 func nox_xxx_monsterAutoSpells_54C0C0(a1p *nox_object_t) C.short {
 	p1 := unsafe.Pointer(a1p)
 	obj1 := AsObjectP(p1)
@@ -528,7 +523,6 @@ func sub_54C950(a1 C.int) *C.uint32_t {
 	return (*C.uint32_t)(result)
 }
 
-//export sub_54CBD0
 func sub_54CBD0(a1 C.int) {
 	p1 := intPtr(a1)
 	v1 := AsObjectP(p1).UpdateData
@@ -547,18 +541,17 @@ func sub_54CBD0(a1 C.int) {
 	sub_54CFB0(a1)
 }
 
-//export sub_54D080
 func sub_54D080(a1 C.int) {
 	var v1 uint8
 	var v17, v13, v15 int32
-	if C.dword_5d4594_2491676 == 0 {
-		C.dword_5d4594_2491676 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Diamond")))
+	if dword_5d4594_2491676 == 0 {
+		dword_5d4594_2491676 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Diamond")))
 		*memmap.PtrUint32(0x5D4594, 2491680) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Emerald")))
 		*memmap.PtrUint32(0x5D4594, 2491684) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Ruby")))
 	}
 	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
 		v4 := uint32(AsObjectP(intPtr(i)).TypeInd)
-		if v4 == uint32(C.dword_5d4594_2491676) {
+		if v4 == uint32(dword_5d4594_2491676) {
 			v17++
 		} else if v4 == memmap.Uint32(0x5D4594, 2491680) {
 			v13++
@@ -590,7 +583,7 @@ func sub_54D080(a1 C.int) {
 			v19 := nox_xxx_inventoryGetNext_4E7990(v8)
 			p8 := intPtr(v8)
 			v9 := uint32(AsObjectP(p8).TypeInd)
-			if v9 == uint32(C.dword_5d4594_2491676) {
+			if v9 == uint32(dword_5d4594_2491676) {
 				if v1&1 != 0 {
 					v10 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, C.float(math.Float32frombits(uint32(v8)))))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
@@ -750,7 +743,6 @@ func sub_54EF60(a1 *C.float, a2 C.int) {
 	}
 }
 
-//export sub_54EF90
 func sub_54EF90(a1 C.float, a2, a3, a4 C.int) C.int {
 	p2 := (*types.Pointf)(intPtr(a2))
 	p3 := (*types.Pointf)(intPtr(a3))
@@ -839,7 +831,6 @@ func nox_xxx_updateShootingTrap_54F9A0(a1 C.int) C.int {
 	return result
 }
 
-//export sub_54FBB0
 func sub_54FBB0(a1 C.int) {
 	p1 := intPtr(a1)
 	v1 := (*shootingTrapUpdateData)(AsObjectP(p1).UpdateData)
@@ -903,7 +894,6 @@ func nox_xxx_collideTrigger_54FCD0(a1, a2 C.int) {
 	}
 }
 
-//export nox_xxx_createSpark_54FD80
 func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float, a8 C.int) *C.float {
 	type sparkUpdateData struct {
 		Timer    uint32
@@ -964,7 +954,6 @@ func nox_xxx_createSpark_54FD80(a1, a2 C.float, a3, a4 C.int, a5, a6, a7 C.float
 	return (*C.float)(p8)
 }
 
-//export sub_54FEF0
 func sub_54FEF0(a2 C.int) {
 	obj2 := AsObjectP(intPtr(a2))
 	if uint32(obj2.ObjClass)&0x400000 == 0 {
@@ -985,7 +974,6 @@ func sub_54FEF0(a2 C.int) {
 	}
 }
 
-//export sub_550380
 func sub_550380(a1, a2 C.int, a3 *C.float2) C.int {
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
@@ -1010,7 +998,7 @@ func sub_550380(a1, a2 C.int, a3 *C.float2) C.int {
 		obj2.VelVec.X = float32(float64(v16)*float64(v13.field_0) + float64(obj2.VelVec.X))
 		obj2.VelVec.Y = float32(float64(v16)*float64(v13.field_4) + float64(obj2.VelVec.Y))
 	}
-	v9 := float64(obj2.Shape.Circle.R-v14) * float64(math.Float32frombits(uint32(C.dword_587000_292492)))
+	v9 := float64(obj2.Shape.Circle.R-v14) * float64(math.Float32frombits(uint32(dword_587000_292492)))
 	v12 := float32(v9 * float64(v13.field_4))
 	v11 := float32(v9 * float64(v13.field_0))
 	sub_548600((*nox_object_t)(p2), C.float(v11), C.float(v12))
@@ -1018,7 +1006,6 @@ func sub_550380(a1, a2 C.int, a3 *C.float2) C.int {
 	return 1
 }
 
-//export sub_5504B0
 func sub_5504B0(a2 C.int) {
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)

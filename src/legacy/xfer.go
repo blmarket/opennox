@@ -53,7 +53,6 @@ func init() {
 	server.RegisterObjectXfer("RewardMarkerXfer", C.nox_xxx_XFerRewardMarker_4F74D0)
 }
 
-//export nox_xxx_xfer_saveObj_51DF90
 func nox_xxx_xfer_saveObj_51DF90(a1 *nox_object_t) int {
 	return Nox_xxx_xfer_saveObj51DF90(cryptfile.Global(), asObjectS(a1))
 }
@@ -67,12 +66,10 @@ func nox_xxx_XFerDefault_4F49A0(a1p *nox_object_t, a2 unsafe.Pointer) int {
 	return 1
 }
 
-//export nox_xxx_XFer_ReadShopItem_52A840
 func nox_xxx_XFer_ReadShopItem_52A840(a1 unsafe.Pointer, a2 int) {
 	Nox_xxx_XFer_ReadShopItem_52A840(a1, a2)
 }
 
-//export nox_xxx_XFer_WriteShopItem_52A5F0
 func nox_xxx_XFer_WriteShopItem_52A5F0(a1 unsafe.Pointer) {
 	Nox_xxx_XFer_WriteShopItem_52A5F0(a1)
 }

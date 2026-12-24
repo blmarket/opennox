@@ -12,7 +12,7 @@ import "unsafe"
 // ctest wrappers for Batch 268 functions in GAME4_3.c.
 
 func ctestvar_dword_5d4594_2489160() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_2489160), int(unsafe.Sizeof(C.dword_5d4594_2489160))
+	return unsafe.Pointer(&dword_5d4594_2489160), int(unsafe.Sizeof(dword_5d4594_2489160))
 }
 
 func ctest268Fn549E70() uint32 {

@@ -86,21 +86,21 @@ func g325Sub460B90(a1 int32) int32 {
 }
 
 func g325SetGlobals(plr2576, winH, v484, v496, w500, w504, w508, w512, w520, v536 uint32, pack unsafe.Pointer) {
-	C.dword_8531A0_2576 = C.uint32_t(plr2576)
-	C.nox_win_height = C.int(winH)
-	C.dword_5d4594_1049484 = C.uint32_t(v484)
-	C.dword_5d4594_1049496 = C.uint32_t(v496)
-	C.dword_5d4594_1049500 = C.uint32_t(w500)
-	C.dword_5d4594_1049504 = C.uint32_t(w504)
-	C.dword_5d4594_1049508 = C.uint32_t(w508)
-	C.dword_5d4594_1049512 = C.uint32_t(w512)
-	C.dword_5d4594_1049520 = C.uint32_t(w520)
-	C.dword_5d4594_1049536 = C.uint32_t(v536)
-	C.nox_xxx_aClosewoodengat_587000_133480 = pack
-	C.dword_5d4594_1045432 = 0
-	C.dword_5d4594_1047932 = 0
+	dword_8531A0_2576 = C.uint32_t(plr2576)
+	nox_win_height = C.int(winH)
+	dword_5d4594_1049484 = C.uint32_t(v484)
+	dword_5d4594_1049496 = C.uint32_t(v496)
+	dword_5d4594_1049500 = C.uint32_t(w500)
+	dword_5d4594_1049504 = C.uint32_t(w504)
+	dword_5d4594_1049508 = C.uint32_t(w508)
+	dword_5d4594_1049512 = C.uint32_t(w512)
+	dword_5d4594_1049520 = C.uint32_t(w520)
+	dword_5d4594_1049536 = C.uint32_t(v536)
+	nox_xxx_aClosewoodengat_587000_133480 = pack
+	dword_5d4594_1045432 = 0
+	dword_5d4594_1047932 = 0
 }
 
 func g325Get536() uint32 {
-	return uint32(C.dword_5d4594_1049536)
+	return uint32(dword_5d4594_1049536)
 }

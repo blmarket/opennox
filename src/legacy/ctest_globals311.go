@@ -10,17 +10,17 @@ extern void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t
 import "C"
 import "unsafe"
 
-func ctest311_get_1307716() uint32  { return uint32(C.dword_5d4594_1307716) }
-func ctest311_set_1307716(v uint32) { C.dword_5d4594_1307716 = C.uint32_t(v) }
-func ctest311_get_1307720() uint32  { return uint32(C.dword_5d4594_1307720) }
-func ctest311_set_1307720(v uint32) { C.dword_5d4594_1307720 = C.uint32_t(v) }
+func ctest311_get_1307716() uint32  { return uint32(dword_5d4594_1307716) }
+func ctest311_set_1307716(v uint32) { dword_5d4594_1307716 = C.uint32_t(v) }
+func ctest311_get_1307720() uint32  { return uint32(dword_5d4594_1307720) }
+func ctest311_set_1307720(v uint32) { dword_5d4594_1307720 = C.uint32_t(v) }
 
 func ctest311_list_clear(l unsafe.Pointer) {
-	C.nox_common_list_clear_425760((*C.nox_list_item_t)(l))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(l))
 }
 
 func ctest311_list_append(l, cur unsafe.Pointer) {
-	C.nox_common_list_append_4258E0((*C.nox_list_item_t)(l), (*C.nox_list_item_t)(cur))
+	nox_common_list_append_4258E0((*C.nox_list_item_t)(l), (*C.nox_list_item_t)(cur))
 }
 
 func ctest_sub_4A2560(a1 *uint32, a2 uintptr) int32 {

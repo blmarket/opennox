@@ -28,17 +28,14 @@ type NoxScript interface {
 	ScriptCallback(b *server.ScriptCallback, caller, trigger *server.Object, eventCode server.ScriptEventType) unsafe.Pointer
 }
 
-//export nox_script_activatorResolveObjs_51B0C0
 func nox_script_activatorResolveObjs_51B0C0() {
 	GetServer().NoxScriptC().ActResolveObjs()
 }
 
-//export nox_xxx_netGetUnitCodeServ_578AC0
 func nox_xxx_netGetUnitCodeServ_578AC0(cobj *nox_object_t) C.uint {
 	return C.uint(GetServer().S().GetUnitNetCode(asObjectS(cobj)))
 }
 
-//export nox_server_scriptValToObjectPtr_511B60
 func nox_server_scriptValToObjectPtr_511B60(val int) *nox_object_t {
 	return asObjectC(GetServer().NoxScriptC().ScriptToObject(val))
 }
@@ -48,27 +45,22 @@ func nox_script_push(v int) {
 	GetServer().NoxScriptC().PushI32(int32(v))
 }
 
-//export nox_script_pop
 func nox_script_pop() int {
 	return int(GetServer().NoxScriptC().PopI32())
 }
 
-//export nox_script_pushf
 func nox_script_pushf(v C.float) {
 	GetServer().NoxScriptC().PushF32(float32(v))
 }
 
-//export nox_script_popf
 func nox_script_popf() C.float {
 	return C.float(GetServer().NoxScriptC().PopF32())
 }
 
-//export nox_script_indexByEvent
 func nox_script_indexByEvent(cname *C.char) int {
 	return GetServer().S().NoxScriptVM.ScriptIndexByName(GoString(cname))
 }
 
-//export nox_script_getString_512E40
 func nox_script_getString_512E40(i int) *C.char {
 	s, ok := GetServer().S().NoxScriptVM.LookupString(uint32(i))
 	if !ok {
@@ -77,33 +69,27 @@ func nox_script_getString_512E40(i int) *C.char {
 	return internCStr(s)
 }
 
-//export nox_setImaginaryCaster
 func nox_setImaginaryCaster() int { return Nox_setImaginaryCaster() }
 
-//export nox_script_readWriteZzz_541670
 func nox_script_readWriteZzz_541670(cpath, cpath2, cdst *C.char) int {
 	return Nox_script_readWriteZzz_541670((*byte)(unsafe.Pointer(cpath)), (*byte)(unsafe.Pointer(cpath2)), (*byte)(unsafe.Pointer(cdst)))
 }
 
-//export nox_xxx_scriptCallByEventBlock_502490
 func nox_xxx_scriptCallByEventBlock_502490(a1 unsafe.Pointer, a2, a3 unsafe.Pointer, eventCode int32) unsafe.Pointer {
 	return GetServer().NoxScriptC().ScriptCallback((*server.ScriptCallback)(a1), AsObjectP(a2), AsObjectP(a3), server.ScriptEventType(eventCode))
 }
 
-//export nox_script_callByIndex_507310
 func nox_script_callByIndex_507310(index int, a2 unsafe.Pointer, a3 unsafe.Pointer) {
 	if err := GetServer().S().NoxScriptVM.CallByIndex(index, AsObjectP(a2), AsObjectP(a3)); err != nil {
 		scriptLog.Println(err)
 	}
 }
 
-//export nox_script_callbackName
 func nox_script_callbackName(h int) *C.char {
 	s := GetServer().S().NoxScriptVM.ScriptNameByIndex(h)
 	return internCStr(s)
 }
 
-//export nox_script_objCallbackName_508CB0
 func nox_script_objCallbackName_508CB0(obj *nox_object_t, event int) *C.char {
 	s, ok := GetServer().S().NoxScriptVM.Nox_script_objCallbackName_508CB0(asObjectS(obj), event)
 	if !ok {

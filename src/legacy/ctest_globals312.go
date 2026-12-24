@@ -46,19 +46,19 @@ func ctest_4AB390(a1, a2 int32, a3 *C.int, a4 int32) int32 {
 }
 
 func ctest312_getAnim1307732() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_wnd_xxx_1307732)
+	return unsafe.Pointer(nox_wnd_xxx_1307732)
 }
 
 func ctest312_setAnim1307732(p unsafe.Pointer) {
-	C.nox_wnd_xxx_1307732 = (*C.nox_gui_animation)(p)
+	nox_wnd_xxx_1307732 = (*C.nox_gui_animation)(p)
 }
 
 func ctest312_getWndBits() uint32 {
-	return uint32(C.nox_xxx_normalWndBits_587000_172880)
+	return uint32(nox_xxx_normalWndBits_587000_172880)
 }
 
 func ctest312_setWndBits(v uint32) {
-	C.nox_xxx_normalWndBits_587000_172880 = C.uint32_t(v)
+	nox_xxx_normalWndBits_587000_172880 = C.uint32_t(v)
 }
 
 func ctest312_getFullScreen() int32 {

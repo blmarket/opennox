@@ -58,18 +58,18 @@ func g324UpdateButtonRow(a1 int32) int32 {
 }
 
 func g324SetGlobals(plr2576, w956, v520, v496 uint32, pack unsafe.Pointer) {
-	C.dword_8531A0_2576 = C.uint32_t(plr2576)
-	C.dword_5d4594_1046956 = C.uint32_t(w956)
-	C.dword_5d4594_1047520 = C.uint32_t(v520)
-	C.dword_5d4594_1049496 = C.uint32_t(v496)
-	C.nox_xxx_aClosewoodengat_587000_133480 = pack
-	C.dword_5d4594_1045432 = 0
+	dword_8531A0_2576 = C.uint32_t(plr2576)
+	dword_5d4594_1046956 = C.uint32_t(w956)
+	dword_5d4594_1047520 = C.uint32_t(v520)
+	dword_5d4594_1049496 = C.uint32_t(v496)
+	nox_xxx_aClosewoodengat_587000_133480 = pack
+	dword_5d4594_1045432 = 0
 }
 
 func g324GetAbilCursor() (uint32, uint32) {
-	return uint32(C.dword_5d4594_1047932), uint32(C.dword_5d4594_1047936)
+	return uint32(dword_5d4594_1047932), uint32(dword_5d4594_1047936)
 }
 
 func g324Get520() uint32 {
-	return uint32(C.dword_5d4594_1047520)
+	return uint32(dword_5d4594_1047520)
 }

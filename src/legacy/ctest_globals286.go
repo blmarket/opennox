@@ -118,43 +118,43 @@ func ctest286InitDummyDr(p unsafe.Pointer) { C.ctest286_init_dummy_dr(p) }
 func ctest286ResetDrawCalls()              { C.ctest286_reset_draw_calls() }
 func ctest286GetDrawCalls() int32          { return int32(C.ctest286_get_draw_calls()) }
 func ctest286SetBriefDrawables(dr uint32) {
-	C.dword_5d4594_832492 = C.uint32_t(dr)
-	C.dword_5d4594_832496 = C.uint32_t(dr)
-	C.dword_5d4594_832500 = C.uint32_t(dr)
-	C.dword_5d4594_832504 = C.uint32_t(dr)
-	C.dword_5d4594_832508 = C.uint32_t(dr)
-	C.dword_5d4594_832512 = C.uint32_t(dr)
-	C.dword_5d4594_832516 = C.uint32_t(dr)
-	C.dword_5d4594_832520 = C.uint32_t(dr)
-	C.dword_5d4594_832524 = C.uint32_t(dr)
-	C.dword_5d4594_832528 = C.uint32_t(dr)
-	C.dword_5d4594_832532 = C.uint32_t(dr)
-	C.dword_5d4594_832536 = C.uint32_t(dr)
+	dword_5d4594_832492 = C.uint32_t(dr)
+	dword_5d4594_832496 = C.uint32_t(dr)
+	dword_5d4594_832500 = C.uint32_t(dr)
+	dword_5d4594_832504 = C.uint32_t(dr)
+	dword_5d4594_832508 = C.uint32_t(dr)
+	dword_5d4594_832512 = C.uint32_t(dr)
+	dword_5d4594_832516 = C.uint32_t(dr)
+	dword_5d4594_832520 = C.uint32_t(dr)
+	dword_5d4594_832524 = C.uint32_t(dr)
+	dword_5d4594_832528 = C.uint32_t(dr)
+	dword_5d4594_832532 = C.uint32_t(dr)
+	dword_5d4594_832536 = C.uint32_t(dr)
 }
 func ctest286SetBriefState(d2576, d2956, d3008, d2476, d2484 uint32) {
-	C.dword_8531A0_2576 = C.uint32_t(d2576)
-	C.dword_587000_122956 = C.uint32_t(d2956)
-	C.nox_xxx_aSpellphoneme_3_587000_123008 = C.uint32_t(d3008)
-	C.dword_5d4594_832476 = C.uint32_t(d2476)
-	C.dword_5d4594_832484 = C.uint32_t(d2484)
+	dword_8531A0_2576 = C.uint32_t(d2576)
+	dword_587000_122956 = C.uint32_t(d2956)
+	nox_xxx_aSpellphoneme_3_587000_123008 = C.uint32_t(d3008)
+	dword_5d4594_832476 = C.uint32_t(d2476)
+	dword_5d4594_832484 = C.uint32_t(d2484)
 }
 func ctest286GetBriefFlags() (uint32, uint32, uint32) {
-	return uint32(C.dword_5d4594_832480), uint32(C.dword_587000_122956), uint32(C.nox_xxx_aSpellphoneme_3_587000_123008)
+	return uint32(dword_5d4594_832480), uint32(dword_587000_122956), uint32(nox_xxx_aSpellphoneme_3_587000_123008)
 }
 func ctest286GetQuickbarState() (uint32, uint32, uint32, uint32, uint32) {
-	return uint32(C.dword_5d4594_1047548), uint32(C.dword_5d4594_1047552),
-		uint32(C.dword_5d4594_1049536), uint32(C.dword_5d4594_1049504), uint32(C.dword_5d4594_1049500)
+	return uint32(dword_5d4594_1047548), uint32(dword_5d4594_1047552),
+		uint32(dword_5d4594_1049536), uint32(dword_5d4594_1049504), uint32(dword_5d4594_1049500)
 }
 func ctest286SetQuickbarPtr(p unsafe.Pointer) {
-	C.nox_xxx_aClosewoodengat_587000_133480 = p
+	nox_xxx_aClosewoodengat_587000_133480 = p
 }
 func ctest286GetQuickbarPtr() unsafe.Pointer {
-	return C.nox_xxx_aClosewoodengat_587000_133480
+	return nox_xxx_aClosewoodengat_587000_133480
 }
 func ctest286SetQuestStage(v int32) {
 	C.nox_gui_setQuestStage_450B00(C.int(v))
 }
 func ctest286ResetQuickbar() {
-	C.dword_5d4594_1049500 = 0
-	C.dword_5d4594_1049504 = 0
+	dword_5d4594_1049500 = 0
+	dword_5d4594_1049504 = 0
 }

@@ -112,7 +112,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					AsDrawableP(v29).AnimInd = uint32(msg[9])
 				}
 			}
-			if uint32(binary.LittleEndian.Uint16(msg[1:])) == uint32(C.nox_player_netCode_85319C) && bool(sub_416120(9)) {
+			if uint32(binary.LittleEndian.Uint16(msg[1:])) == uint32(nox_player_netCode_85319C) && bool(sub_416120(9)) {
 				nox_xxx_cliUpdateCameraPos_435600(int(binary.LittleEndian.Uint16(msg[5:])), int(binary.LittleEndian.Uint16(msg[7:])))
 			}
 		} else {
@@ -177,7 +177,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		AsDrawableP(v5p).Field_121 = 1
 		AsDrawableP(v5p).Field_120 = 1
 		AsDrawableP(v5p).Field_122 = 1
-		if C.nox_client_fadeObjects_80836 != 0 {
+		if nox_client_fadeObjects_80836 != 0 {
 			if uint32(uintptr(v5p)) != memmap.Uint32(0x852978, 8) {
 				nox_xxx_spriteTransparentDecay_49B950(v5, int(gameFPS()))
 			}
@@ -379,7 +379,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
 		}
-		if uint32(v97) == uint32(C.nox_player_netCode_85319C) {
+		if uint32(v97) == uint32(nox_player_netCode_85319C) {
 			nox_xxx_cliSetMana_470D10(C.int(binary.LittleEndian.Uint16(msg[3:])))
 		}
 		return 5, true
@@ -394,12 +394,12 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 	case 72: // MSG_REPORT_STATS
 		msg := unsafe.Slice((*byte)(dp), 14)
 		v100 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
-		v99 := C.dword_8531A0_2576
+		v99 := dword_8531A0_2576
 		if nox_client_isConnected_43C700() != 0 {
 			if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 				nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
 			}
-			if uint32(v100) == uint32(C.nox_player_netCode_85319C) {
+			if uint32(v100) == uint32(nox_player_netCode_85319C) {
 				if !bool(nox_common_gameFlags_check_40A5C0(1)) && v99 != 0 {
 					p99 := intPtr(C.int(v99))
 					pv := (*playerView304a)(p99)
@@ -578,7 +578,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if nox_client_isConnected_43C700() == 0 {
 			return 8, true
 		}
-		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(C.dword_5d4594_1200804) {
+		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(dword_5d4594_1200804) {
 			return 8, true
 		}
 		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
@@ -594,7 +594,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		}
 		v400, free400 := newMessageText()
 		defer free400()
-		v145 := nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
+		v145 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
 		var v147 C.int
 		if v145 != nil && nox_xxx_teamCompare2_419180(unsafe.Pointer(v145), C.uchar(msg[1])) != 0 {
 			v146 := g304aLoadStr("TeamWon", 3776)
@@ -617,7 +617,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if nox_client_isConnected_43C700() == 0 {
 			return 8, true
 		}
-		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(C.dword_5d4594_1200804) {
+		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(dword_5d4594_1200804) {
 			return 8, true
 		}
 		v393, free393 := newMessageText()
@@ -636,7 +636,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 			sub_470510()
 		}
-		v174 := nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
+		v174 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
 		v176 := C.int(0)
 		if v172 != nil {
 			v175 := g304aLoadStr("CTF_Victory", 4071)
@@ -665,7 +665,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if nox_client_isConnected_43C700() == 0 {
 			return 8, true
 		}
-		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(C.dword_5d4594_1200804) {
+		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(dword_5d4594_1200804) {
 			return 8, true
 		}
 		if msg[3] == 1 {
@@ -693,7 +693,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					if msg[3] == 0 {
 						sub_4947E0(C.int(uintptr(p154)))
 					}
-					if v153 != uint32(C.nox_player_netCode_85319C) {
+					if v153 != uint32(nox_player_netCode_85319C) {
 						v159 := g304aLoadStr("DM_Loss", 3899)
 						g304a_swprintf1(&v389[0], v159, unsafe.Pointer(&(*server.Player)(p154).NameFinal[0]))
 						v150 = 1
@@ -720,7 +720,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			} else {
 				v156 := g304aLoadStr("HL_Header", 3852)
 				g304a_swprintf0(&v389[0], v156)
-				if v153 == uint32(C.nox_player_netCode_85319C) {
+				if v153 == uint32(nox_player_netCode_85319C) {
 					v334 := g304aLoadStr("HL_You", 3855)
 					v157 := g304aLoadStr("HL_Victory", 3855)
 					g304a_swprintf1(&v392[0], v157, unsafe.Pointer(v334))
@@ -751,7 +751,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if nox_client_isConnected_43C700() == 0 {
 			return 8, true
 		}
-		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(C.dword_5d4594_1200804) {
+		if int32(binary.LittleEndian.Uint32(msg[4:])) <= int32(dword_5d4594_1200804) {
 			return 8, true
 		}
 		v394, free394 := newMessageText()
@@ -774,7 +774,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 			sub_470510()
 		}
-		v162 := nox_xxx_objGetTeamByNetCode_418C80(C.int(C.nox_player_netCode_85319C))
+		v162 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
 		var v164 C.int
 		if bool(nox_common_gameFlags_check_40A5C0(1024)) {
 			if v160 == nil {
@@ -1047,7 +1047,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
 			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
 		}
-		if uint32(v83) == uint32(C.nox_player_netCode_85319C) {
+		if uint32(v83) == uint32(nox_player_netCode_85319C) {
 			sub_467470(C.int(msg[7]), C.float(math.Float32frombits(binary.LittleEndian.Uint32(msg[3:]))))
 		}
 		return 8, true
@@ -1088,7 +1088,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			nox_xxx_netNeedTimestampStatus_4174F0(v119, C.int(binary.LittleEndian.Uint32(msg[3:])&0x423))
 		}
 		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) ||
-			uint32(binary.LittleEndian.Uint16(msg[1:])) != uint32(C.nox_player_netCode_85319C) {
+			uint32(binary.LittleEndian.Uint16(msg[1:])) != uint32(nox_player_netCode_85319C) {
 			return 7, true
 		}
 		nox_client_onClientStatusA(int(int8(uint8(AsPlayerP(p119).Field3680))))

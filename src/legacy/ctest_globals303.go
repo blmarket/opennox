@@ -39,8 +39,8 @@ func ctest_nox_xxx_drawAllMB_475810_draw_B(vp unsafe.Pointer) int32 {
 }
 
 func ctestvar_dword_8531A0_2576_303() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_8531A0_2576), 4
+	return unsafe.Pointer(&dword_8531A0_2576), 4
 }
 func ctestvar_nox_client_gui_flag_1556112_303() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_client_gui_flag_1556112), 4
+	return unsafe.Pointer(&nox_client_gui_flag_1556112), 4
 }

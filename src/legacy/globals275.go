@@ -95,7 +95,6 @@ func nox_things_static_random_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 	return obj.field_5c != nil
 }
 
-//export nox_thing_falling_sparks_draw_4B7740
 func nox_thing_falling_sparks_draw_4B7740(a1, a2 C.int, dr *C.nox_drawable) *C.uint32_t {
 	pDr := unsafe.Pointer(dr)
 	p2 := intPtr(a2)
@@ -152,7 +151,7 @@ func nox_thing_flag_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 			v5 := sub_4B94E0(dr)
 			v6 := (*wchar2_t)(unsafe.Pointer(sub_418A80(v5)))
 			if v6 != nil {
-				nox_xxx_drawSetTextColor_434390(int(int32(C.dword_8531A0_2572)))
+				nox_xxx_drawSetTextColor_434390(int(int32(dword_8531A0_2572)))
 				var w C.int
 				nox_xxx_drawGetStringSize_43F840(nil, v6, &w, nil, 0)
 				nox_xxx_drawString_43F6E0(nil, v6, int(int32(w)/-2+v3), int(v4))
@@ -179,7 +178,7 @@ func nox_thing_trigger_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	v11 := int(px + v2 + int32(nox_float2int(dr.shape.box_right_top)))
 	v5 := int(py + v3 + int32(nox_float2int(dr.shape.box_right_bottom)))
 
-	nox_client_drawSetColor_434460(int(int32(C.nox_color_black_2650656)))
+	nox_client_drawSetColor_434460(int(int32(nox_color_black_2650656)))
 	nox_client_drawEnableAlpha_434560(1)
 	nox_client_drawAddPoint_49F500(v4, v12)
 	nox_client_drawAddPoint_49F500(v11, v5)
@@ -197,7 +196,6 @@ func nox_thing_trigger_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	return 1
 }
 
-//export sub_409FB0_settings
 func sub_409FB0_settings(a1 C.short, a2 C.ushort) {
 	v2 := int32(sub_409A70(a1))
 	v3 := uint16(a2)
@@ -207,7 +205,7 @@ func sub_409FB0_settings(a1 C.short, a2 C.ushort) {
 			v3 = 999
 		}
 		*ptr = v3
-		C.nox_server_gameSettingsUpdated = 1
+		nox_server_gameSettingsUpdated = 1
 		if nox_client_isConnected_43C700() != 0 {
 			v4 := nox_strman_loadString_40F1D0(internCStr("parsecmd.c:lessonsset"), nil,
 				internCStr("C:\\NoxPost\\src\\Common\\System\\settings.c"), 389)
@@ -237,7 +235,6 @@ func nox_xxx_pickupGold_4F3A60_obj_pickup(a1, a2, a3 C.int) C.int {
 	return C.int(v6)
 }
 
-//export nox_xxx_clientPickup_46C140
 func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 	if memmap.Uint32(0x5D4594, 1064928) == 0 {
 		*memmap.PtrUint32(0x5D4594, 1064928) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Gold")))
@@ -264,35 +261,32 @@ func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 	}
 }
 
-//export sub_4BE2C0
 func sub_4BE2C0(a1 C.int) C.int {
 	binary.LittleEndian.PutUint32((*server.Settings)(sub_416640()).AudioThreshold[:], uint32(a1))
 	v1 := nox_strman_loadString_40F1D0(internCStr("AudCullDesc"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\advserv.c"), 71)
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1316716))
 	nox_go_swprintf_275_int(dst, v1, a1)
-	v2 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(intPtr(C.int(C.dword_5d4594_1316972))), 2120)
+	v2 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(intPtr(C.int(dword_5d4594_1316972))), 2120)
 	return C.int(nox_window_call_field_94_fnc(v2, 16385, int(uintptr(unsafe.Pointer(dst))), -1, internCStr("advserv.c"), 73))
 }
 
-//export sub_48C980
 func sub_48C980() C.int {
 	img := nox_xxx_gLoadImg_42F970(internCStr("ObserverIcon"))
 	*memmap.PtrUint32(0x5D4594, 1193716) = uint32(uintptr(unsafe.Pointer(img)))
-	w := nox_window_new_go(nil, 136, C.nox_win_width-50, C.nox_win_height/2-100, 50, 50, nil)
-	C.dword_5d4594_1193712 = C.uint32_t(uintptr(unsafe.Pointer(w)))
-	nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1193712), C.int(memmap.Uint32(0x5D4594, 1193716)))
+	w := nox_window_new_go(nil, 136, nox_win_width-50, nox_win_height/2-100, 50, 50, nil)
+	dword_5d4594_1193712 = C.uint32_t(uintptr(unsafe.Pointer(w)))
+	nox_xxx_wndSetIcon_46AE60(C.int(dword_5d4594_1193712), C.int(memmap.Uint32(0x5D4594, 1193716)))
 	nox_window_set_all_funcs_go(w, nil, unsafe.Pointer(C.sub_48C9F0), nil)
 	return 1
 }
 
-//export nox_xxx_guiChatIconLoad_445650
 func nox_xxx_guiChatIconLoad_445650() C.int {
 	img := nox_xxx_gLoadImg_42F970(internCStr("ChatIcon"))
 	*memmap.PtrUint32(0x5D4594, 825748) = uint32(uintptr(unsafe.Pointer(img)))
-	w := nox_window_new_go(nil, 136, C.nox_win_width-50, C.nox_win_height/2-50, 50, 50, nil)
-	C.dword_5d4594_825744 = C.uint32_t(uintptr(unsafe.Pointer(w)))
-	nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_825744), C.int(memmap.Uint32(0x5D4594, 825748)))
+	w := nox_window_new_go(nil, 136, nox_win_width-50, nox_win_height/2-50, 50, 50, nil)
+	dword_5d4594_825744 = C.uint32_t(uintptr(unsafe.Pointer(w)))
+	nox_xxx_wndSetIcon_46AE60(C.int(dword_5d4594_825744), C.int(memmap.Uint32(0x5D4594, 825748)))
 	nox_window_set_all_funcs_go(w, nil, unsafe.Pointer(C.nox_xxx_guiChatMode_4456E0), nil)
 	v0 := nox_strman_loadString_40F1D0(internCStr("chatmode"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\chaticon.c"), 73)
@@ -300,19 +294,18 @@ func nox_xxx_guiChatIconLoad_445650() C.int {
 	return 1
 }
 
-//export nox_xxx_printCentered_445490
 func nox_xxx_printCentered_445490(a1 *C.wchar2_t) {
 	if a1 == nil {
 		return
 	}
-	C.dword_5d4594_825736++
-	v1 := uint32(C.dword_5d4594_825736)
+	dword_5d4594_825736++
+	v1 := uint32(dword_5d4594_825736)
 	if v1 == 3 {
 		v1 = 0
-		C.dword_5d4594_825736 = 0
+		dword_5d4594_825736 = 0
 	}
 	nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, uintptr(823804+644*v1))), a1)
-	v2 := uintptr(644 * uint32(C.dword_5d4594_825736))
+	v2 := uintptr(644 * uint32(dword_5d4594_825736))
 	*memmap.PtrUint32(0x5D4594, 824440+v2) = uint32(gameFrame() + 4*gameFPS() + gameFPS())
 	*memmap.PtrUint8(0x5D4594, 824444+v2) = 0
 	v3 := nox_strman_loadString_40F1D0(internCStr("systemmsg"), nil,

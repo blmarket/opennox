@@ -99,13 +99,13 @@ func sub_4C0030(a1 C.int) C.int {
 	// for the flag 4 at 0 of the draw datas of the children of the dialog (at 1319228, of the ids
 	// 3603, 3602, 3604 and 3605), the images of its arrows lit (at 1319204 and 1319200) and of its
 	// buttons pressed (at 1319208 and 1319212, of those of no tag at 1319220 and 1319224).
-	nox_client_drawRectFilledAlpha_49CF10(0, 0, int(C.nox_win_width), int(C.nox_win_height))
+	nox_client_drawRectFilledAlpha_49CF10(0, 0, int(nox_win_width), int(nox_win_height))
 	var px, py C.uint
 	nox_gui_getWindowOffs_46AA20((*nox_window)(intPtr(a1)), &px, &py)
 	x, y := int(int32(px)), int(int32(py))
 	// tagged is the offset of an image, of the one of no tag for no flag of the tag.
 	tagged := func(off, noTag uintptr) uintptr {
-		if C.dword_5d4594_1319264 == 0 {
+		if dword_5d4594_1319264 == 0 {
 			return noTag
 		}
 		return off
@@ -115,13 +115,13 @@ func sub_4C0030(a1 C.int) C.int {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x5D4594, off)), x, y)
 	}
 	drawAt(tagged(1319196, 1319216))
-	item := C.nox_gui_itemAmount_item_1319256
-	AsObjectP(item).ObjSubClass = object.SubClass(uint32(px) + uint32(C.dword_587000_183456))
-	AsObjectP(item).ObjFlags = object.Flags(uint32(py) + uint32(C.dword_587000_183460))
+	item := nox_gui_itemAmount_item_1319256
+	AsObjectP(item).ObjSubClass = object.SubClass(uint32(px) + uint32(dword_587000_183456))
+	AsObjectP(item).ObjFlags = object.Flags(uint32(py) + uint32(dword_587000_183460))
 	ccall.CallVoidPtr2(AsDrawableP(item).DrawFuncPtr, memmap.PtrOff(0x5D4594, 1319108), item)
 	// pressed is the flag 4 of the draw data of the child of the id of the dialog.
 	pressed := func(id int) bool {
-		return nox_xxx_wndGetChildByID_46B0C0((*nox_window)(C.nox_gui_itemAmount_dialog_1319228), id).draw_data.field_0&4 != 0
+		return nox_xxx_wndGetChildByID_46B0C0((*nox_window)(nox_gui_itemAmount_dialog_1319228), id).draw_data.field_0&4 != 0
 	}
 	if pressed(3603) {
 		drawAt(1319204)

@@ -50,8 +50,8 @@ func ctest_nox_server_mapRWSecretWalls_4297C0(a1 unsafe.Pointer) int32 {
 }
 
 func ctestvar_dword_5d4594_741648() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_741648), 4
+	return unsafe.Pointer(&dword_5d4594_741648), 4
 }
 func ctestvar_dword_5d4594_741652() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_741652), 4
+	return unsafe.Pointer(&dword_5d4594_741652), 4
 }

@@ -53,7 +53,7 @@ func g348PickupAmmo(a1, item unsafe.Pointer, a3, a4 int32) int32 {
 	return int32(nox_xxx_pickupAmmo_4F3B00(C.int(uintptr(a1)), (*C.nox_object_t)(item), C.int(a3), C.int(a4)))
 }
 
-func g348GetDword1568280() uint32  { return uint32(C.dword_5d4594_1568280) }
-func g348SetDword1568280(v uint32) { C.dword_5d4594_1568280 = C.uint32_t(v) }
-func g348GetDword1568288() uint32  { return uint32(C.dword_5d4594_1568288) }
-func g348SetDword1568288(v uint32) { C.dword_5d4594_1568288 = C.uint32_t(v) }
+func g348GetDword1568280() uint32  { return uint32(dword_5d4594_1568280) }
+func g348SetDword1568280(v uint32) { dword_5d4594_1568280 = C.uint32_t(v) }
+func g348GetDword1568288() uint32  { return uint32(dword_5d4594_1568288) }
+func g348SetDword1568288(v uint32) { dword_5d4594_1568288 = C.uint32_t(v) }

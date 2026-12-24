@@ -18,5 +18,5 @@ func g351PlayerDamage(a1, a2, a3 unsafe.Pointer, a4, a5 int32) int32 {
 	))
 }
 
-func g351GetDword1563320() uint32  { return uint32(C.dword_5d4594_1563320) }
-func g351SetDword1563320(v uint32) { C.dword_5d4594_1563320 = C.uint32_t(v) }
+func g351GetDword1563320() uint32  { return uint32(dword_5d4594_1563320) }
+func g351SetDword1563320(v uint32) { dword_5d4594_1563320 = C.uint32_t(v) }

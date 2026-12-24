@@ -8,8 +8,8 @@ import "C"
 import "unsafe"
 
 func g340SwapImportantList(v uint32) uint32 {
-	old := uint32(C.dword_5d4594_1565516)
-	C.dword_5d4594_1565516 = C.uint32_t(v)
+	old := uint32(dword_5d4594_1565516)
+	dword_5d4594_1565516 = C.uint32_t(v)
 	return old
 }
 

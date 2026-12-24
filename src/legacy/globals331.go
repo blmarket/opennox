@@ -24,7 +24,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_orderUnit_533900
 func nox_xxx_orderUnit_533900(ownerp, creaturep *C.nox_object_t, orderType C.int) {
 	if ownerp == nil {
 		return
@@ -48,7 +47,6 @@ func nox_xxx_orderUnit_533900(ownerp, creaturep *C.nox_object_t, orderType C.int
 	}
 }
 
-//export nox_xxx_enactUnitOrder_5339A0
 func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 	pu := unsafe.Pointer(uintptr(uint32(unit)))
 	ps := unsafe.Pointer(uintptr(uint32(source)))
@@ -148,7 +146,6 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 	}
 }
 
-//export nox_xxx_mobCalcDir_533CC0
 func nox_xxx_mobCalcDir_533CC0(a1 C.int, a2 *C.float) {
 	if a1 == 0 {
 		return
@@ -210,7 +207,6 @@ func sub_533EB0(a1, a2 C.int) {
 	}
 }
 
-//export sub_537770
 func sub_537770(a1p *C.nox_object_t) {
 	a1 := uintptr(unsafe.Pointer(a1p))
 	p1 := unsafe.Pointer(a1)
@@ -223,7 +219,7 @@ func sub_537770(a1p *C.nox_object_t) {
 	if uint8(AsObjectP(p1).ObjFlags)&0x60 != 0 {
 		return
 	}
-	C.dword_5d4594_2488620 = 0
+	dword_5d4594_2488620 = 0
 	v3, freeV3 := alloc.New(C.int(0))
 	defer freeV3()
 	v4, freeV4 := alloc.New(C.float2{})
@@ -239,7 +235,7 @@ func sub_537770(a1p *C.nox_object_t) {
 		}
 	}
 	C.g331_call_collide(C.int(a1), C.int(hit), v4)
-	C.dword_5d4594_2488620 = 0
+	dword_5d4594_2488620 = 0
 	if hit != 0 {
 		v4.field_0 = -v4.field_0
 		v4.field_4 = -v4.field_4
@@ -247,7 +243,6 @@ func sub_537770(a1p *C.nox_object_t) {
 	}
 }
 
-//export nox_xxx_projectileTraceHit_537850
 func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	var v4 uint32
@@ -315,7 +310,7 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 		*memmap.PtrInt32(0x5D4594, 2488616) = int32(a3a.field_4)
 		a1a.field_8 = a2a.field_0
 		a1a.field_C = a2a.field_4
-		C.dword_5d4594_2488620 = 1
+		dword_5d4594_2488620 = 1
 		v13 = sub_57CDB0(a3a, &a1a.field_0, v31) != 0
 		AsObjectP(p1).NewPos.X = math.Float32frombits(math.Float32bits(AsObjectP(p1).PosVec.X))
 		AsObjectP(p1).NewPos.Y = math.Float32frombits(math.Float32bits(AsObjectP(p1).PosVec.Y))
@@ -353,7 +348,6 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 	return 0
 }
 
-//export nox_xxx_sMakeScorch_537AF0
 func nox_xxx_sMakeScorch_537AF0(a1 *C.float, a2 C.int) {
 	if memmap.Uint32(0x5D4594, 2488636) == 0 {
 		nox_xxx_scorchInit_537BD0()

@@ -15,7 +15,7 @@ import (
 
 // latencyPlayer is the player (at 1548700) of the reports of the latencies.
 func latencyPlayer() *nox_playerInfo {
-	return (*nox_playerInfo)(intPtr(C.int(C.dword_5d4594_1548700)))
+	return (*nox_playerInfo)(intPtr(C.int(dword_5d4594_1548700)))
 }
 
 // setLatencyPlayer sets the player of the reports of the latencies to p, or the first for none.
@@ -23,7 +23,7 @@ func setLatencyPlayer(p *nox_playerInfo) *nox_playerInfo {
 	if p == nil {
 		p = nox_common_playerInfoGetFirst_416EA0()
 	}
-	C.dword_5d4594_1548700 = C.uint32_t(uintptr(unsafe.Pointer(p)))
+	dword_5d4594_1548700 = C.uint32_t(uintptr(unsafe.Pointer(p)))
 	return p
 }
 

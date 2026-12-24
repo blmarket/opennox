@@ -28,11 +28,11 @@ func protectItem(a1 C.int, item *nox_object_t) C.int {
 		nullsub_31(1)
 		return a1
 	}
-	C.dword_5d4594_2516328 ^= p.value
+	dword_5d4594_2516328 ^= p.value
 	v5 := C.uint32_t(sub_56FB60(item)) ^ p.value
 	p.value = v5
-	res := v5 ^ C.dword_5d4594_2516328
-	C.dword_5d4594_2516328 ^= v5
+	res := v5 ^ dword_5d4594_2516328
+	dword_5d4594_2516328 ^= v5
 	return C.int(res)
 }
 

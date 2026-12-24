@@ -58,7 +58,7 @@ func nox_xxx___Getcvt_57B180() C.longlong {
 func sub_472080() C.int {
 	// Moves the field 1 of the window 4 of the array to its field 2 by 100 per second, of the
 	// repeats of the key 17.
-	w := &C.nox_windows_arr_1093036[4]
+	w := &nox_windows_arr_1093036[4]
 	res := C.int(w.field_1)
 	if w.field_1 != w.field_2 {
 		res = C.int(bool2int(bool(sub_416120(0x11))))
@@ -84,6 +84,6 @@ func sub_49BB80(a1 C.char) unsafe.Pointer {
 	*memmap.PtrUint8(0x5D4594, 1303512) = 0
 	*memmap.PtrUint32(0x5D4594, 1303516) = gameFrame()
 	res := nox_xxx_spellGetDefArrayPtr_424820()
-	C.dword_5d4594_1303508 = C.uint32_t(uintptr(res))
+	dword_5d4594_1303508 = C.uint32_t(uintptr(res))
 	return res
 }

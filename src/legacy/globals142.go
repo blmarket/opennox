@@ -21,23 +21,23 @@ import (
 func sub_48D340() C.int {
 	// Votes (or unvotes) by the window of the vote (at 1197320), of its flag (at 1197332), unless
 	// sent (at 1197336).
-	if callField94(winAt(C.dword_5d4594_1197320), 16404, 0, 0) != 0 {
-		C.dword_5d4594_1197332 = 0
-		if C.dword_5d4594_1197336 == 1 {
+	if callField94(winAt(dword_5d4594_1197320), 16404, 0, 0) != 0 {
+		dword_5d4594_1197332 = 0
+		if dword_5d4594_1197336 == 1 {
 			res := nox_xxx_clientVote_48D3E0()
-			C.dword_5d4594_1197336 = C.dword_5d4594_1197332
+			dword_5d4594_1197336 = dword_5d4594_1197332
 			return res
 		}
-		C.dword_5d4594_1197336 = 0
+		dword_5d4594_1197336 = 0
 		return 0
 	}
-	C.dword_5d4594_1197332 = 1
-	if C.dword_5d4594_1197336 == 0 {
+	dword_5d4594_1197332 = 1
+	if dword_5d4594_1197336 == 0 {
 		res := sub_48D3B0()
-		C.dword_5d4594_1197336 = C.dword_5d4594_1197332
+		dword_5d4594_1197336 = dword_5d4594_1197332
 		return res
 	}
-	C.dword_5d4594_1197336 = 1
+	dword_5d4594_1197336 = 1
 	return 1
 }
 

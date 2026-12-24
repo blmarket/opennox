@@ -30,7 +30,6 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-//export sub_4D6540
 func sub_4D6540(a1 C.int) C.uint {
 	v1 := nox_xxx_player_4E3CE0()
 	v2 := nox_common_playerInfoFromNum_417090(int(a1))
@@ -73,14 +72,12 @@ func sub_4D6540(a1 C.int) C.uint {
 	return C.uint(res)
 }
 
-//export sub_4D66E0
 func sub_4D66E0(a1, a2, a3, a4 C.uint) C.int {
 	p := float32(C.g309_pow_ld(a4, memmap.PtrOff(0x581450, 10088)))
 	v5 := float32(float64(p) * (float64(a1)*10.0 + float64(a2)*35.0 + float64(a3)*0.1))
 	return C.int(int32(v5))
 }
 
-//export sub_4D6770
 func sub_4D6770(a1 C.int) C.int {
 	v1 := nox_common_playerInfoFromNum_417090(int(a1))
 	pkt, free := alloc.New(scorePacket{})
@@ -107,10 +104,9 @@ func sub_4D6770(a1 C.int) C.int {
 	return nox_xxx_netSendPacket1_4E5390(a1, C.int(uintptr(unsafe.Pointer(pkt))), 90, 0, 1)
 }
 
-//export sub_4D7150
 func sub_4D7150() C.int {
-	res := C.int(C.dword_5d4594_1556144)
-	if C.dword_5d4594_1556144 != 0 && int32(gameFrame()) > int32(C.dword_5d4594_1556144) {
+	res := C.int(dword_5d4594_1556144)
+	if dword_5d4594_1556144 != 0 && int32(gameFrame()) > int32(dword_5d4594_1556144) {
 		for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 			v2 := (*server.PlayerUpdateData)(asObjectS(i).UpdateData)
 			v3 := v2.Player
@@ -125,7 +121,6 @@ func sub_4D7150() C.int {
 	return res
 }
 
-//export sub_4D7480
 func sub_4D7480(a1p *C.nox_object_t) {
 	a1 := asObjectS(a1p)
 	if a1 == nil || a1.ObjClass&4 == 0 {
@@ -145,7 +140,6 @@ func sub_4D7480(a1p *C.nox_object_t) {
 	nox_xxx_netSendPointFx_522FF0(C.char(int8(129-256)), pos)
 }
 
-//export sub_4D7520
 func sub_4D7520(a1 C.int) C.char {
 	p120 := memmap.PtrUint32(0x5D4594, 1556120)
 	v1 := uint8(*p120)
@@ -177,7 +171,6 @@ func sub_4D7520(a1 C.int) C.char {
 	return C.char(ret)
 }
 
-//export nox_server_checkWarpGate_4D7600
 func nox_server_checkWarpGate_4D7600() {
 	exp := int(nox_xxx_player_4E3CE0())
 	if exp == 0 {

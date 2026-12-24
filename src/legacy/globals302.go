@@ -114,7 +114,6 @@ func inventorySliderData(parent *gui.Window) (gui.WindowData, gui.SliderData) {
 		HlColorVal: 0x80000000, SelColorVal: 0x80000000}, gui.SliderData{Max: 850}
 }
 
-//export sub_466950
 func sub_466950(a1 C.int) C.int {
 	parent := (*gui.Window)(intPtr(a1))
 	imageAt := func(off uintptr) noxrender.ImageHandle { return *memmap.PtrT[noxrender.ImageHandle](0x5D4594, off) }
@@ -140,17 +139,17 @@ func sub_466950(a1 C.int) C.int {
 	defer freeSlider()
 	*data, *slider = inventorySliderData(parent)
 	v4 := nox_gui_newSlider_4B4EE0(a1, 1033, 524, 42, 16, 91, (*C.uint32_t)(data.C()), (*C.float)(unsafe.Pointer(slider)))
-	C.dword_5d4594_1062508 = C.uint32_t(uintptr(unsafe.Pointer(v4)))
+	dword_5d4594_1062508 = C.uint32_t(uintptr(unsafe.Pointer(v4)))
 	if v4 == nil {
 		return 0
 	}
-	C.nox_xxx_wndSetWindowProc_46B300(C.int(uintptr(unsafe.Pointer(v4))), (*[0]byte)(C.sub_466BF0))
-	child400 := (*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062508))).field_100
-	C.nox_xxx_wndSetWindowProc_46B300(C.int(uintptr(unsafe.Pointer(child400))), (*[0]byte)(C.sub_466BA0))
+	nox_xxx_wndSetWindowProc_46B300(C.int(uintptr(unsafe.Pointer(v4))), (*[0]byte)(C.sub_466BF0))
+	child400 := (*C.nox_window)(intPtr(C.int(dword_5d4594_1062508))).field_100
+	nox_xxx_wndSetWindowProc_46B300(C.int(uintptr(unsafe.Pointer(child400))), (*[0]byte)(C.sub_466BA0))
 	child400.width = 16
 	child400.height = 16
 	nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(child400))), 0, -15)
-	sub_4B5700((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062508))), nil, nil, intPtr(C.int(memmap.Int32(0x5D4594, 1049956))), intPtr(C.int(memmap.Int32(0x5D4594, 1049960))), intPtr(C.int(memmap.Int32(0x5D4594, 1049960))))
+	sub_4B5700((*C.nox_window)(intPtr(C.int(dword_5d4594_1062508))), nil, nil, intPtr(C.int(memmap.Int32(0x5D4594, 1049956))), intPtr(C.int(memmap.Int32(0x5D4594, 1049960))), intPtr(C.int(memmap.Int32(0x5D4594, 1049960))))
 	return 1
 }
 
@@ -170,24 +169,22 @@ func sub_466BF0(a1 C.int, a2 C.int, a3 C.uint, a4 C.int) C.int {
 	return nox_xxx_wndScrollBoxDraw_4B4BA0(a1, a2, a3, a4)
 }
 
-//export sub_466ED0
 func sub_466ED0(a1 C.int) C.int {
 	fname, freeFname := alloc.CString("identify.wnd")
 	defer freeFname()
 	result := nox_new_window_from_file((*C.char)(unsafe.Pointer(fname)), nil)
-	C.dword_5d4594_1062476 = C.uint32_t(uintptr(unsafe.Pointer(result)))
+	dword_5d4594_1062476 = C.uint32_t(uintptr(unsafe.Pointer(result)))
 	if result != nil {
 		sub_46AB20((*C.uint32_t)(unsafe.Pointer(result)), 200, 200)
-		sub_46B120((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062476))), (*C.nox_window)(intPtr(a1)))
-		nox_window_setPos_46A9B0((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062476))), 51, 15)
-		v2 := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062476))), 9155)
-		C.nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(v2))), (*[0]byte)(C.sub_466F50))
+		sub_46B120((*C.nox_window)(intPtr(C.int(dword_5d4594_1062476))), (*C.nox_window)(intPtr(a1)))
+		nox_window_setPos_46A9B0((*C.nox_window)(intPtr(C.int(dword_5d4594_1062476))), 51, 15)
+		v2 := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(intPtr(C.int(dword_5d4594_1062476))), 9155)
+		nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(v2))), (*[0]byte)(C.sub_466F50))
 		return 1
 	}
 	return 0
 }
 
-//export nox_client_invAlterWeapon_4672C0
 func nox_client_invAlterWeapon_4672C0() {
 	if memmap.Uint32(0x852978, 8) == 0 {
 		return
@@ -198,7 +195,7 @@ func nox_client_invAlterWeapon_4672C0() {
 	if sub_461160(1) != 0 {
 		return
 	}
-	v1 := C.dword_8531A0_2576
+	v1 := dword_8531A0_2576
 	if v1 == 0 {
 		return
 	}
@@ -209,7 +206,7 @@ func nox_client_invAlterWeapon_4672C0() {
 	if v2 == 1 {
 		nox_xxx_cursorSetDraggedItem_477690(nil)
 	}
-	v3 := C.dword_5d4594_1062480
+	v3 := dword_5d4594_1062480
 	if v3 != 0 {
 		p0 := *(*uint32)(intPtr(C.int(v3)))
 		if nox_xxx_ammoCheck_415880(int(AsDrawableP(intPtr(C.int(p0))).TypeIDVal)) == 2 {
@@ -218,12 +215,12 @@ func nox_client_invAlterWeapon_4672C0() {
 			if result == 0 {
 				return
 			}
-			C.dword_5d4594_1062492 = C.uint32_t(result)
+			dword_5d4594_1062492 = C.uint32_t(result)
 			nox_xxx_clientDequip_464B70(result)
 			nox_xxx_clientPlaySoundSpecial_452D80(895, 100)
 			return
 		}
-		v3 = C.dword_5d4594_1062480
+		v3 = dword_5d4594_1062480
 	}
 	for i := uint(1); i < 27; i++ {
 		mask := uint32(1) << i
@@ -231,33 +228,31 @@ func nox_client_invAlterWeapon_4672C0() {
 			v6 := sub_415840(int(mask))
 			result := sub_461600(C.int(v6))
 			if result != 0 {
-				C.dword_5d4594_1062492 = C.uint32_t(result)
+				dword_5d4594_1062492 = C.uint32_t(result)
 				nox_xxx_clientDequip_464B70(result)
 				nox_xxx_clientPlaySoundSpecial_452D80(895, 100)
 				return
 			}
-			v3 = C.dword_5d4594_1062480
+			v3 = dword_5d4594_1062480
 		}
 	}
 	if v3 != 0 {
 		cell := (*C.nox_inventory_cell_t)(intPtr(C.int(v3)))
 		AsDrawableP(unsafe.Pointer(cell.field_0)).NetCode32 = uint32(cell.field_4)
-		nox_xxx_clientEquip_4623B0(C.int(uintptr(unsafe.Pointer((*C.nox_inventory_cell_t)(intPtr(C.int(C.dword_5d4594_1062480))).field_0))))
+		nox_xxx_clientEquip_4623B0(C.int(uintptr(unsafe.Pointer((*C.nox_inventory_cell_t)(intPtr(C.int(dword_5d4594_1062480))).field_0))))
 		nox_xxx_clientPlaySoundSpecial_452D80(895, 100)
 	}
 }
 
-//export sub_467470
 func sub_467470(a1 C.int, a2 C.float) C.int {
 	idx := uint8(a1)
 	*memmap.PtrFloat32(0x5D4594, uintptr(1063100+4*int(idx))) = float32(a2)
 	return C.int(idx)
 }
 
-//export sub_467650
 func sub_467650() C.int {
 	sub_462740()
-	C.dword_5d4594_1049864 = 6
+	dword_5d4594_1049864 = 6
 	nox_client_setCursorType_477610(8)
 	result := sub_467C80()
 	if result == 0 {
@@ -266,12 +261,11 @@ func sub_467650() C.int {
 	return result
 }
 
-//export sub_467980
 func sub_467980() C.int {
 	rowCount := int(C.NOX_INVENTORY_ROW_COUNT)
 	for col := 0; col < rowCount; col++ {
 		for row := 0; row < 4; row++ {
-			cell := &C.nox_client_inventory_grid_1050020[col+row*rowCount]
+			cell := &nox_client_inventory_grid_1050020[col+row*rowCount]
 			if cell.field_0 != nil {
 				nox_xxx_spriteDelete_45A4B0(cell.field_0)
 				cell.field_0 = nil
@@ -282,39 +276,38 @@ func sub_467980() C.int {
 		}
 	}
 	sub_462740()
-	C.dword_5d4594_1049864 = 0
+	dword_5d4594_1049864 = 0
 	nox_xxx_clientSetAltWeapon_461550(0)
-	C.dword_5d4594_1062488 = 0
-	alloc.Memset(unsafe.Pointer(&C.array_5D4594_1049872[0]), 0, 0x24)
-	C.dword_5d4594_1062492 = 0
-	C.dword_5d4594_1062496 = 0
+	dword_5d4594_1062488 = 0
+	alloc.Memset(unsafe.Pointer(&array_5D4594_1049872[0]), 0, 0x24)
+	dword_5d4594_1062492 = 0
+	dword_5d4594_1062496 = 0
 	*memmap.PtrUint8(0x5D4594, 1062536) = 0
 	*memmap.PtrUint32(0x5D4594, 1062540) = 0
 	*memmap.PtrUint32(0x5D4594, 1062544) = 0
 	*memmap.PtrUint32(0x5D4594, 1062548) = 0
-	C.dword_5d4594_1062552 = 0
+	dword_5d4594_1062552 = 0
 	sub_472310()
 	neg225 := int32(-225)
-	C.dword_587000_136184 = C.uint32_t(neg225)
+	dword_587000_136184 = C.uint32_t(neg225)
 	*memmap.PtrUint8(0x5D4594, 1049868) = 0
 	*memmap.PtrUint8(0x5D4594, 1049869) = 0
-	C.dword_5d4594_1062516 = 0
-	C.dword_5d4594_1062520 = 0
-	C.dword_5d4594_1062512 = 0
-	C.g302_wnd_call_94(C.int(C.dword_5d4594_1062508), 16395, 0, 850)
-	sliderData := (*gui.SliderData)((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062508))).widget_data)
-	C.g302_wnd_call_94(C.int(C.dword_5d4594_1062508), 16394, C.int(sliderData.Max-uint32(C.dword_5d4594_1062512)), 0)
-	nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1062528), 0)
-	sub_46AEC0(C.int(C.dword_5d4594_1062528), C.int(C.dword_5d4594_1049976))
-	nox_xxx_wndSetID_46B080((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062528))), 9105)
+	dword_5d4594_1062516 = 0
+	dword_5d4594_1062520 = 0
+	dword_5d4594_1062512 = 0
+	C.g302_wnd_call_94(C.int(dword_5d4594_1062508), 16395, 0, 850)
+	sliderData := (*gui.SliderData)((*C.nox_window)(intPtr(C.int(dword_5d4594_1062508))).widget_data)
+	C.g302_wnd_call_94(C.int(dword_5d4594_1062508), 16394, C.int(sliderData.Max-uint32(dword_5d4594_1062512)), 0)
+	nox_xxx_wndSetIcon_46AE60(C.int(dword_5d4594_1062528), 0)
+	sub_46AEC0(C.int(dword_5d4594_1062528), C.int(dword_5d4594_1049976))
+	nox_xxx_wndSetID_46B080((*C.nox_window)(intPtr(C.int(dword_5d4594_1062528))), 9105)
 	*memmap.PtrUint8(0x5D4594, 1049870) = 0
-	nox_xxx_wndSetIcon_46AE60(C.int(C.dword_5d4594_1062524), C.int(C.dword_5d4594_1049992))
-	sub_46AEC0(C.int(C.dword_5d4594_1062524), C.int(C.dword_5d4594_1049996))
-	nox_xxx_wndSetID_46B080((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062524))), 9107)
-	return C.int(nox_window_set_hidden((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1062468))), 0))
+	nox_xxx_wndSetIcon_46AE60(C.int(dword_5d4594_1062524), C.int(dword_5d4594_1049992))
+	sub_46AEC0(C.int(dword_5d4594_1062524), C.int(dword_5d4594_1049996))
+	nox_xxx_wndSetID_46B080((*C.nox_window)(intPtr(C.int(dword_5d4594_1062524))), 9107)
+	return C.int(nox_window_set_hidden((*C.nox_window)(intPtr(C.int(dword_5d4594_1062468))), 0))
 }
 
-//export sub_467BB0
 func sub_467BB0() C.int {
 	result := C.int(nox_gui_xxx_check_446360())
 	if result != 0 {
@@ -341,14 +334,13 @@ func sub_467BB0() C.int {
 		*memmap.PtrUint8(0x5D4594, 1049868) = 1
 		nox_xxx_clientPlaySoundSpecial_452D80(789, 100)
 	}
-	result = C.int(C.dword_5d4594_1062516)
-	C.dword_5d4594_1062512 = C.dword_5d4594_1062516
+	result = C.int(dword_5d4594_1062516)
+	dword_5d4594_1062512 = dword_5d4594_1062516
 	return result
 }
 
-//export sub_467C10
 func sub_467C10() C.int {
-	if C.dword_5d4594_1049864 == 6 {
+	if dword_5d4594_1049864 == 6 {
 		return 1
 	}
 	if sub_467C80() == 0 {
@@ -356,14 +348,13 @@ func sub_467C10() C.int {
 	}
 	*memmap.PtrUint8(0x5D4594, 1049868) = 3
 	nox_xxx_clientPlaySoundSpecial_452D80(790, 100)
-	if C.dword_5d4594_1049864 == 5 {
+	if dword_5d4594_1049864 == 5 {
 		sub_462740()
 	}
 	sub_467CD0()
 	return 1
 }
 
-//export nox_client_toggleInventory_467C60
 func nox_client_toggleInventory_467C60() C.int {
 	if sub_467C80() != 0 {
 		return sub_467C10()
@@ -371,13 +362,12 @@ func nox_client_toggleInventory_467C60() C.int {
 	return sub_467BB0()
 }
 
-//export sub_467CD0
 func sub_467CD0() C.int {
 	v0 := C.int(0)
 	drag := memmap.Uint32(0x5D4594, 1049848)
 	if drag != 0 {
-		if C.dword_5d4594_1049856 == 0 &&
-			sub_4649B0(C.int(drag), C.int(C.dword_5d4594_1049796_inventory_click_column_index), C.int(C.dword_5d4594_1049800_inventory_click_row_index)) == 0 {
+		if dword_5d4594_1049856 == 0 &&
+			sub_4649B0(C.int(drag), C.int(dword_5d4594_1049796_inventory_click_column_index), C.int(dword_5d4594_1049800_inventory_click_row_index)) == 0 {
 			dragPtr := intPtr(C.int(memmap.Uint32(0x5D4594, 1049848)))
 			nox_xxx_spritePickup_461660(
 				C.int(AsDrawableP(dragPtr).NetCode32),
@@ -390,7 +380,7 @@ func sub_467CD0() C.int {
 				v2p := (**C.nox_inventory_cell_t)(unsafe.Pointer(v2))
 				(*v2p).field_132 = 0
 				for idx := 0; idx < 9; idx++ {
-					v4 := AsDrawableP(intPtr(C.int(C.array_5D4594_1049872[idx])))
+					v4 := AsDrawableP(intPtr(C.int(array_5D4594_1049872[idx])))
 					if v4 != nil {
 						found := true
 						for v4.NetCode32 != AsDrawableP(intPtr(C.int(memmap.Uint32(0x5D4594, 1049848)))).NetCode32 {
@@ -412,7 +402,7 @@ func sub_467CD0() C.int {
 			}
 		}
 		*memmap.PtrUint32(0x5D4594, 1049848) = 0
-		C.dword_5d4594_1049856 = 0
+		dword_5d4594_1049856 = 0
 		nox_xxx_cursorResetDraggedItem_4776A0()
 		v0 = 1
 	}
@@ -424,9 +414,8 @@ func sub_467CD0() C.int {
 	return v0
 }
 
-//export nox_xxx_cmdSayDo_46A4B0
 func nox_xxx_cmdSayDo_46A4B0(a1 *C.wchar2_t, a2 C.int) C.size_t {
-	v2 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(C.nox_player_netCode_85319C))
+	v2 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(nox_player_netCode_85319C))
 	space, freeSpace := alloc.New([2]C.wchar2_t{})
 	defer freeSpace()
 	space[0] = ' '
@@ -436,7 +425,7 @@ func nox_xxx_cmdSayDo_46A4B0(a1 *C.wchar2_t, a2 C.int) C.size_t {
 		v5 := &unsafe.Slice(a1, int(result)+1)[v3]
 		pkt, free := alloc.New(chatPacket{})
 		defer free()
-		pkt.init(uint16(C.nox_player_netCode_85319C), 0xffff, 0xffff, 0, byte(nox_wcslen(v5)+1), nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a1))) != 0)
+		pkt.init(uint16(nox_player_netCode_85319C), 0xffff, 0xffff, 0, byte(nox_wcslen(v5)+1), nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(a1))) != 0)
 		if a2 != 0 {
 			pkt.Flags |= 1
 		}
@@ -457,10 +446,10 @@ func nox_xxx_cmdSayDo_46A4B0(a1 *C.wchar2_t, a2 C.int) C.size_t {
 //export sub_46A5D0
 func sub_46A5D0(a1 *C.uint32_t, a2 C.int) C.int {
 	var v5, v6 C.int
-	nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1064856))))
-	nox_xxx_windowFocus_46B500((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1064860))))
-	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(intPtr(C.int(C.dword_5d4594_1064864))), &v5, nil, 0)
-	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(intPtr(C.int(C.dword_5d4594_1064864+512))), &v6, nil, 0)
+	nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(intPtr(C.int(dword_5d4594_1064856))))
+	nox_xxx_windowFocus_46B500((*C.nox_window)(intPtr(C.int(dword_5d4594_1064860))))
+	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(intPtr(C.int(dword_5d4594_1064864))), &v5, nil, 0)
+	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(intPtr(C.int(dword_5d4594_1064864+512))), &v6, nil, 0)
 	v5 += v6 + 10
 	v2 := v5
 	if v5 < 100 {
@@ -470,33 +459,32 @@ func sub_46A5D0(a1 *C.uint32_t, a2 C.int) C.int {
 		v2 = 320
 		v5 = v2
 	}
-	wChat := (*C.nox_window)(intPtr(C.int(C.dword_5d4594_1064856)))
+	wChat := (*C.nox_window)(intPtr(C.int(dword_5d4594_1064856)))
 	nox_window_setPos_46A9B0(
 		wChat,
-		int((C.nox_win_width-v2)/2),
+		int((nox_win_width-v2)/2),
 		int(wChat.off_y),
 	)
 	sub_46AB20(a1, v5, 20)
 	return nox_xxx_wndEditDrawNoImage_488160(C.int(uintptr(unsafe.Pointer(a1))), a2)
 }
 
-//export sub_46A730
 func sub_46A730() *C.uint32_t {
-	*memmap.PtrUint32(0x5D4594, 1064876) = uint32(int32(C.nox_win_width) / 2)
-	*memmap.PtrUint32(0x5D4594, 1064880) = uint32(2 * int32(C.nox_win_height) / 3)
+	*memmap.PtrUint32(0x5D4594, 1064876) = uint32(int32(nox_win_width) / 2)
+	*memmap.PtrUint32(0x5D4594, 1064880) = uint32(2 * int32(nox_win_height) / 3)
 	fname, freeFname := alloc.CString("GuiChat.wnd")
 	defer freeFname()
 	result := nox_new_window_from_file((*C.char)(unsafe.Pointer(fname)), C.sub_46A820)
-	C.dword_5d4594_1064856 = C.uint32_t(uintptr(unsafe.Pointer(result)))
+	dword_5d4594_1064856 = C.uint32_t(uintptr(unsafe.Pointer(result)))
 	if result != nil {
 		nox_window_setPos_46A9B0(result, int(memmap.Int32(0x5D4594, 1064876)), int(memmap.Int32(0x5D4594, 1064880)))
-		child := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1064856))), 9201)
-		C.dword_5d4594_1064860 = C.uint32_t(uintptr(unsafe.Pointer(child)))
+		child := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(intPtr(C.int(dword_5d4594_1064856))), 9201)
+		dword_5d4594_1064860 = C.uint32_t(uintptr(unsafe.Pointer(child)))
 		if child != nil {
-			C.nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(child))), (*[0]byte)(C.sub_46A5D0))
-			C.nox_xxx_wndSetWindowProc_46B300(C.int(C.dword_5d4594_1064860), (*[0]byte)(C.sub_46A7E0))
-			C.dword_5d4594_1064864 = C.uint32_t(uintptr((*C.nox_window)(intPtr(C.int(C.dword_5d4594_1064860))).widget_data))
-			return (*C.uint32_t)(intPtr(C.int(C.dword_5d4594_1064856)))
+			nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(child))), (*[0]byte)(C.sub_46A5D0))
+			nox_xxx_wndSetWindowProc_46B300(C.int(dword_5d4594_1064860), (*[0]byte)(C.sub_46A7E0))
+			dword_5d4594_1064864 = C.uint32_t(uintptr((*C.nox_window)(intPtr(C.int(dword_5d4594_1064860))).widget_data))
+			return (*C.uint32_t)(intPtr(C.int(dword_5d4594_1064856)))
 		}
 		return nil
 	}
@@ -517,17 +505,16 @@ func sub_46A7E0(a1 *C.uint32_t, a2 C.int, a3 C.int, a4 C.int) C.int {
 //export sub_46A820
 func sub_46A820(a1 C.int, a2 C.int, a3 C.int, a4 C.int) C.int {
 	if a2 == 16415 {
-		if uint16((*gui.EntryFieldData)(intPtr(C.int(C.dword_5d4594_1064864))).Field_1052) != 0 {
-			nox_xxx_cmdSayDo_46A4B0((*C.wchar2_t)(intPtr(C.int(C.dword_5d4594_1064864))), C.int(memmap.Int32(0x5D4594, 1064872)))
+		if uint16((*gui.EntryFieldData)(intPtr(C.int(dword_5d4594_1064864))).Field_1052) != 0 {
+			nox_xxx_cmdSayDo_46A4B0((*C.wchar2_t)(intPtr(C.int(dword_5d4594_1064864))), C.int(memmap.Int32(0x5D4594, 1064872)))
 		}
 		sub_46A6A0()
 	}
 	return 0
 }
 
-//export sub_46DCC0
 func sub_46DCC0() *C.char {
-	if C.dword_5d4594_1090120 == 5 {
+	if dword_5d4594_1090120 == 5 {
 		v23 := uint32(nox_common_playerInfoCount_416F40())
 		v43 := v23
 		*memmap.PtrUint8(0x5D4594, 1090117) = 0
@@ -734,7 +721,6 @@ func sub_46DCC0() *C.char {
 	return sub_46E4E0()
 }
 
-//export sub_46E170
 func sub_46E170(a1 *C.wchar2_t) *C.ushort {
 	if a1 == nil || memmap.Int32(0x5D4594, 1084036) == 0 {
 		return nil
@@ -760,7 +746,6 @@ func sub_46E170(a1 *C.wchar2_t) *C.ushort {
 	return v1
 }
 
-//export sub_46E4E0
 func sub_46E4E0() *C.char {
 	v0 := int32(0x7FFFFFFF)
 	v1 := uint32(nox_xxx_getTeamCounter_417DD0())
@@ -871,7 +856,6 @@ func sub_46E4E0() *C.char {
 	return (*C.char)(unsafe.Pointer(result))
 }
 
-//export sub_46FFD0
 func sub_46FFD0() C.uchar {
 	sub_46DB80()
 	sub_46F8F0(0, 0)
@@ -894,9 +878,9 @@ func sub_46FFD0() C.uchar {
 					v5 := sub_46FE60(C.int(row.TeamID))
 					v21 = uint8(sub_46FEB0(v5))
 				}
-				if row.NetID == uint32(C.nox_player_netCode_85319C) {
+				if row.NetID == uint32(nox_player_netCode_85319C) {
 					w32 := (*C.nox_window)(intPtr(C.int(memmap.Uint32(0x5D4594, 1090060)))).widget_data
-					C.dword_587000_145672 = C.uint32_t(int32(int16((*gui.ScrollListBoxData)(w32).Field_11_1)))
+					dword_587000_145672 = C.uint32_t(int32(int16((*gui.ScrollListBoxData)(w32).Field_11_1)))
 					*memmap.PtrUint32(0x5D4594, 1088996) = 0
 				}
 				v6 := v21
@@ -905,7 +889,7 @@ func sub_46FFD0() C.uchar {
 				v7 := row.NetID
 				v8 := int32(uint8(AsPlayerP(v4).Field2282))
 				v22 := uint8(4)
-				if v7 == uint32(C.nox_player_netCode_85319C) {
+				if v7 == uint32(nox_player_netCode_85319C) {
 					v9 := sub_470CD0()
 					v25 := float32(float64(v9))
 					v10 := sub_470CC0()
@@ -933,8 +917,8 @@ func sub_46FFD0() C.uchar {
 					x := int32(v19) + 5
 					lineH := int32(int16((*gui.ScrollListBoxData)(wScore.widget_data).Line_height))
 					y := int32(v18) + lineH/2 + lineH*int32(v1) - 1
-					nox_client_drawSetColor_434460(int(C.nox_color_white_2523948))
-					nox_video_drawCircleColored_4C3270(int(x), int(y), 2, int(C.nox_color_white_2523948))
+					nox_client_drawSetColor_434460(int(nox_color_white_2523948))
+					nox_video_drawCircleColored_4C3270(int(x), int(y), 2, int(nox_color_white_2523948))
 					nox_client_drawAddPoint_49F500(int(x+2), int(y))
 					nox_client_drawAddPoint_49F500(int(x+9), int(y))
 					nox_client_drawLineFromPoints_49E4B0()
@@ -957,8 +941,8 @@ func sub_46FFD0() C.uchar {
 					}
 					lineH := int32(int16((*gui.ScrollListBoxData)(wScore.widget_data).Line_height))
 					y := int32(v20) + lineH/2 + lineH*int32(v1) - 1
-					nox_client_drawSetColor_434460(int(C.nox_color_yellow_2589772))
-					nox_video_drawCircleColored_4C3270(int(x), int(y), 2, int(C.nox_color_yellow_2589772))
+					nox_client_drawSetColor_434460(int(nox_color_yellow_2589772))
+					nox_video_drawCircleColored_4C3270(int(x), int(y), 2, int(nox_color_yellow_2589772))
 					nox_client_drawAddPoint_49F500(int(x+2), int(y))
 					nox_client_drawAddPoint_49F500(int(x+9), int(y))
 					nox_client_drawLineFromPoints_49E4B0()
@@ -977,20 +961,19 @@ func sub_46FFD0() C.uchar {
 				break
 			}
 		}
-		C.dword_587000_145664 = 1
+		dword_587000_145664 = 1
 	} else {
-		C.dword_587000_145664 = 1
+		dword_587000_145664 = 1
 	}
 	return result
 }
 
-//export sub_470DE0
 func sub_470DE0() C.int {
-	result := C.int(C.nox_player_netCode_85319C)
+	result := C.int(nox_player_netCode_85319C)
 	if result != 0 {
-		v1 := int32(C.nox_windows_arr_1093036[0].field_1)
+		v1 := int32(nox_windows_arr_1093036[0].field_1)
 		if v1 >= 1 {
-			f2 := int32(C.nox_windows_arr_1093036[0].field_2)
+			f2 := int32(nox_windows_arr_1093036[0].field_2)
 			mul := int32(-858993458)
 			result = C.int(mul * f2)
 			v2 := (2 * f2) / 5
@@ -1024,18 +1007,17 @@ func sub_470E90(a1 C.int, a2 C.int) C.int {
 	}
 }
 
-//export nox_win_init_cur_weapon
 func nox_win_init_cur_weapon(a1 *C.nox_window, a2 C.int, a3 C.int, w C.int, h C.int) {
-	C.nox_windows_arr_1093036[4].win = C.nox_window_new(a1, 0x408, a2, a3, w, h, nil)
-	C.nox_window_set_all_funcs(C.nox_windows_arr_1093036[4].win, (*[0]byte)(C.sub_470E90), (*[0]byte)(C.sub_470F40_draw), C.sub_4710B0)
-	C.nox_windows_arr_1093036[4].win.widget_data = unsafe.Pointer(uintptr(4))
+	nox_windows_arr_1093036[4].win = nox_window_new(a1, 0x408, a2, a3, w, h, nil)
+	nox_window_set_all_funcs(nox_windows_arr_1093036[4].win, (*[0]byte)(C.sub_470E90), (*[0]byte)(C.sub_470F40_draw), C.sub_4710B0)
+	nox_windows_arr_1093036[4].win.widget_data = unsafe.Pointer(uintptr(4))
 }
 
 //export sub_470F40_draw
 func sub_470F40_draw(win *C.nox_window) C.int {
 	v18 := 1
 	idx := int(uintptr(win.widget_data))
-	v3 := &C.nox_windows_arr_1093036[idx]
+	v3 := &nox_windows_arr_1093036[idx]
 	var v14, v16 C.uint
 	nox_client_wndGetPosition_46AA60(win, &v14, &v16)
 	var w, h C.int
@@ -1065,8 +1047,8 @@ func sub_470F40_draw(win *C.nox_window) C.int {
 			if v8 < v9*memmap.Float64(0x581450, 9608) {
 				v3.color_2 = C.uint32_t(memmap.Uint32(0x85B3FC, 940))
 				v12 = 1
-			} else if v8 < v9*math.Float64frombits(uint64(C.qword_581450_9544)) {
-				v3.color_2 = C.nox_color_yellow_2589772
+			} else if v8 < v9*math.Float64frombits(uint64(qword_581450_9544)) {
+				v3.color_2 = nox_color_yellow_2589772
 				v12 = 1
 			} else {
 				v18 = 0

@@ -91,45 +91,45 @@ func ctest_nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 uintptr) {
 }
 
 func ctestvar_dword_8531A0_2576_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_8531A0_2576))
+	return (*uint32)(unsafe.Pointer(&dword_8531A0_2576))
 }
 
 func ctestvar_dword_8531A0_2572_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_8531A0_2572))
+	return (*uint32)(unsafe.Pointer(&dword_8531A0_2572))
 }
 
 func ctestvar_dword_5d4594_1197308_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1197308))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1197308))
 }
 
 func ctestvar_dword_5d4594_1197332_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1197332))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1197332))
 }
 
 func ctestvar_dword_5d4594_1197316_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1197316))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1197316))
 }
 
 func ctestvar_dword_5d4594_1197320_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1197320))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1197320))
 }
 
 func ctestvar_dword_5d4594_1197324_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1197324))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1197324))
 }
 
 func ctestvar_dword_5d4594_1197312_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1197312))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1197312))
 }
 
 func ctestvar_dword_5d4594_527660_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_527660))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_527660))
 }
 
 func ctestvar_nox_player_netCode_85319C_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_player_netCode_85319C))
+	return (*uint32)(unsafe.Pointer(&nox_player_netCode_85319C))
 }
 
 func ctestvar_dword_5d4594_2487580_279() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_2487580))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_2487580))
 }

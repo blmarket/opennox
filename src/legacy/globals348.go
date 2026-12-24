@@ -20,7 +20,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_rewardMakePotion_4F1C40
 func nox_xxx_rewardMakePotion_4F1C40(a1 C.int, a2 C.uint) *C.uint32_t {
 	v2 := uint32(nox_server_rewardGen_pickRandomSlots_4F0B60(a2))
 	if memmap.Uint32(0x587000, 208180) == 0 {
@@ -67,7 +66,6 @@ func nox_xxx_rewardMakePotion_4F1C40(a1 C.int, a2 C.uint) *C.uint32_t {
 	return nil
 }
 
-//export nox_xxx_createGem_4F1D30
 func nox_xxx_createGem_4F1D30(a1 C.int, a2 C.uint) *C.uint32_t {
 	v2 := uint32(nox_server_rewardGen_pickRandomSlots_4F0B60(a2))
 	if v2 < 4 || nox_common_randomInt_415FA0(1, 100) <= 90 {
@@ -106,18 +104,16 @@ func nox_xxx_createGem_4F1D30(a1 C.int, a2 C.uint) *C.uint32_t {
 	return (*C.uint32_t)(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(internCStr("RubyGem"))))
 }
 
-//export nox_xxx_createGem2_4F1F00
 func nox_xxx_createGem2_4F1F00(a1 C.int, a2 C.uint) *C.uint32_t {
 	return nox_xxx_createGem_4F1D30(a1, a2)
 }
 
-//export sub_4F2110
 func sub_4F2110() {
-	if C.dword_5d4594_1568280 == 0 {
-		C.dword_5d4594_1568280 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarker")))
+	if dword_5d4594_1568280 == 0 {
+		dword_5d4594_1568280 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarker")))
 		*memmap.PtrUint32(0x5D4594, 1568284) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarkerPlus")))
 	}
-	d0 := uint32(C.dword_5d4594_1568280)
+	d0 := uint32(dword_5d4594_1568280)
 	d1 := memmap.Uint32(0x5D4594, 1568284)
 	v0 := int32(0)
 	for i := nox_server_getFirstObject_4DA790(); i != nil; i = nox_server_getNextObject_4DA7A0(i) {
@@ -147,12 +143,11 @@ func sub_4F2110() {
 	}
 }
 
-//export sub_4F2210
 func sub_4F2210() C.int {
 	v1 := nox_game_getQuestStage_4E3CC0()
 	v2 := nox_xxx_player_4E3CE0()
-	if C.dword_5d4594_1568288 == 0 {
-		C.dword_5d4594_1568288 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarker")))
+	if dword_5d4594_1568288 == 0 {
+		dword_5d4594_1568288 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarker")))
 		*memmap.PtrUint32(0x5D4594, 1568292) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarkerPlus")))
 		*memmap.PtrUint32(0x5D4594, 1568296) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("RedPotion")))
 	}
@@ -169,7 +164,7 @@ func sub_4F2210() C.int {
 			v28 = 1.0
 		}
 	}
-	d0 := uint32(C.dword_5d4594_1568288)
+	d0 := uint32(dword_5d4594_1568288)
 	d1 := memmap.Uint32(0x5D4594, 1568292)
 	d2 := memmap.Uint32(0x5D4594, 1568296)
 
@@ -248,7 +243,6 @@ func sub_4F2210() C.int {
 	return 0
 }
 
-//export sub_4F2C30
 func sub_4F2C30(a1 C.int) C.int {
 	if memmap.Uint32(0x5D4594, 1568356) == 0 {
 		names := [13]string{
@@ -281,7 +275,6 @@ func sub_4F2C30(a1 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_playerTryEquip_4F2F70
 func nox_xxx_playerTryEquip_4F2F70(a1 *C.nox_object_t, item *C.nox_object_t) C.int {
 	if nox_xxx_playerEquipWeapon_53A420((*C.uint32_t)(unsafe.Pointer(a1)), item, 1, 1) != 0 ||
 		nox_xxx_playerEquipArmor_53E650((*C.uint32_t)(unsafe.Pointer(a1)), item, 1, 1) != 0 {
@@ -290,7 +283,6 @@ func nox_xxx_playerTryEquip_4F2F70(a1 *C.nox_object_t, item *C.nox_object_t) C.i
 	return 0
 }
 
-//export nox_xxx_playerTryDequip_4F2FB0
 func nox_xxx_playerTryDequip_4F2FB0(a1 *C.nox_object_t, object *C.nox_object_t) C.int {
 	if nox_xxx_playerDequipWeapon_53A140((*C.uint32_t)(unsafe.Pointer(a1)), object, 1, 1) != 0 ||
 		sub_53E430((*C.uint32_t)(unsafe.Pointer(a1)), object, 1, 1) != 0 {

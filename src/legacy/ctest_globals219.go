@@ -10,7 +10,7 @@ package legacy
 #include "GAME3_1.h"
 extern uint32_t dword_587000_145672;
 extern uint32_t nox_color_yellow_2589772;
-extern int (*func_587000_154944)(int, int);
+extern void ctest219_set_func_154944(void* fn);
 
 // Functions of the draws of the edges for the tests (of the ids 0 and 1): each logs its id and its
 // args (of the first 64 calls); then, of the bit 1 of the word at 0 of the edge a2, it sets the
@@ -32,7 +32,7 @@ static int ctest219_rec(int id, int a1, int a2) {
 		p[4] = p[5];
 	}
 	if (p[0] & 2) {
-		func_587000_154944 = id ? ctest219_cb0 : ctest219_cb1;
+		ctest219_set_func_154944(id ? (void*)ctest219_cb0 : (void*)ctest219_cb1);
 	}
 	return id;
 }
@@ -49,15 +49,20 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_587000_145672() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_587000_145672), int(unsafe.Sizeof(C.dword_587000_145672))
+	return unsafe.Pointer(&dword_587000_145672), int(unsafe.Sizeof(dword_587000_145672))
 }
 
 func ctestvar_nox_color_yellow_2589772() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_color_yellow_2589772), int(unsafe.Sizeof(C.nox_color_yellow_2589772))
+	return unsafe.Pointer(&nox_color_yellow_2589772), int(unsafe.Sizeof(nox_color_yellow_2589772))
+}
+
+//export ctest219_set_func_154944
+func ctest219_set_func_154944(fn unsafe.Pointer) {
+	func_587000_154944 = (*[0]byte)(fn)
 }
 
 func ctestvar_func_587000_154944() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.func_587000_154944), int(unsafe.Sizeof(C.func_587000_154944))
+	return unsafe.Pointer(&func_587000_154944), int(unsafe.Sizeof(func_587000_154944))
 }
 
 func ctest_sub_418A10() unsafe.Pointer {

@@ -37,44 +37,36 @@ func asViewport(p *nox_draw_viewport_t) *noxrender.Viewport {
 	return asViewportP(unsafe.Pointer(p))
 }
 
-//export get_nox_client_texturedFloors_154956
 func get_nox_client_texturedFloors_154956() C.bool {
 	return C.bool(Get_nox_client_texturedFloors_154956())
 }
 
-//export sub_4C42A0
 func sub_4C42A0(a1 *C.int2, a2 *C.int2, a3 *int, a4 *int) int32 {
 	return GetClient().Sub4C42A0(AsPoint(unsafe.Pointer(a1)), AsPoint(unsafe.Pointer(a2)), a3, a4)
 }
 
-//export sub_4C5630
 func sub_4C5630(a1 int, a2 int, a3 int) int {
 	return GetClient().Sub4C5630(a1, a2, a3)
 }
 
-//export nox_draw_getViewport_437250
 func nox_draw_getViewport_437250() *nox_draw_viewport_t {
 	return (*nox_draw_viewport_t)(GetClient().Viewport().C())
 }
 
-//export nox_xxx_getSomeCoods_435670
 func nox_xxx_getSomeCoods_435670(a1 *C.int2) {
 	p := GetClient().Viewport().World.Max
 	a1.field_0 = C.int(p.X)
 	a1.field_4 = C.int(p.Y)
 }
 
-//export nox_xxx_cliUpdateCameraPos_435600
 func nox_xxx_cliUpdateCameraPos_435600(x, y int) {
 	Nox_xxx_cliUpdateCameraPos_435600(x, y)
 }
 
-//export sub_437260
 func sub_437260() {
 	Sub_437260()
 }
 
-//export nox_draw_splitColor_435280
 func nox_draw_splitColor_435280(cl C.short, pr, pg, pb *C.uchar) {
 	c := noxrender.SplitColor(noxcolor.RGBA5551(cl))
 	*pr = C.uchar(c.R)
@@ -82,52 +74,42 @@ func nox_draw_splitColor_435280(cl C.short, pr, pg, pb *C.uchar) {
 	*pb = C.uchar(c.B)
 }
 
-//export nox_draw_setMaterial_4340A0
 func nox_draw_setMaterial_4340A0(ind, r, g, b int) {
 	GetClient().R2().Data().SetMaterialRGB(ind, r, g, b)
 }
 
-//export nox_draw_setMaterial_4341D0
 func nox_draw_setMaterial_4341D0(ind, cl int) {
 	GetClient().R2().Data().SetMaterial(ind, noxcolor.RGBA5551(cl))
 }
 
-//export sub_434080
 func sub_434080(a1 int) {
 	GetClient().R2().Data().SetField262(a1)
 }
 
-//export nox_xxx_drawSetTextColor_434390
 func nox_xxx_drawSetTextColor_434390(a1 int) {
 	GetClient().R2().Data().SetTextColor(noxcolor.RGBA5551(a1))
 }
 
-//export nox_xxx_drawSetColor_4343E0
 func nox_xxx_drawSetColor_4343E0(a1 int) {
 	GetClient().R2().Data().SetColor(noxcolor.RGBA5551(a1))
 }
 
-//export nox_client_drawSetColor_434460
 func nox_client_drawSetColor_434460(a1 int) {
 	GetClient().R2().Data().SetColor2(noxcolor.RGBA5551(a1))
 }
 
-//export nox_client_drawEnableAlpha_434560
 func nox_client_drawEnableAlpha_434560(a1 int) {
 	GetClient().R2().Data().SetAlphaEnabled(a1 != 0)
 }
 
-//export sub_4345F0
 func sub_4345F0(a1 int) {
 	GetClient().R2().Data().SetMultiply14(a1)
 }
 
-//export nox_xxx_draw_434600
 func nox_xxx_draw_434600(a1 int) {
 	GetClient().R2().Data().SetColorize17(a1)
 }
 
-//export sub_434990
 func sub_434990(r, g, b int) {
 	GetClient().R2().Data().SetLightColor(noxrender.RGB{
 		R: r,
@@ -136,7 +118,6 @@ func sub_434990(r, g, b int) {
 	})
 }
 
-//export sub_4349C0
 func sub_4349C0(a1 *C.uint) {
 	arr := unsafe.Slice(a1, 3)
 	GetClient().R2().Data().SetLightColor(noxrender.RGB{
@@ -146,58 +127,47 @@ func sub_4349C0(a1 *C.uint) {
 	})
 }
 
-//export sub_47D370
 func sub_47D370(a1 int) {
 	GetClient().R2().Set_dword_5d4594_3799484(a1)
 }
 
-//export sub_47D400
 func sub_47D400(a1 int, a2 C.char) {
 	GetClient().R2().SetInterlacing(a1 != 0, int(a2))
 }
 
-//export sub_49F7C0_def
 func sub_49F7C0_def() {
 	GetClient().R2().Sub_49F7C0_def_go()
 }
 
-//export nox_client_drawSetAlpha_434580
 func nox_client_drawSetAlpha_434580(a C.uchar) {
 	GetClient().R2().Data().SetAlpha(byte(a))
 }
 
-//export nox_draw_enableTextSmoothing_43F670
 func nox_draw_enableTextSmoothing_43F670(v int) {
 	GetClient().R2().SetTextSmooting(v != 0)
 }
 
-//export nox_client_drawResetPoints_49F5A0
 func nox_client_drawResetPoints_49F5A0() {
 	GetClient().R2().ClearPoints()
 }
 
-//export nox_client_drawAddPoint_49F500
 func nox_client_drawAddPoint_49F500(x, y int) {
 	GetClient().R2().AddPoint(image.Pt(x, y))
 }
 
-//export nox_xxx_rasterPointRel_49F570
 func nox_xxx_rasterPointRel_49F570(x, y int) {
 	GetClient().R2().AddPointRel(image.Pt(x, y))
 }
 
-//export nox_client_drawLineFromPoints_49E4B0
 func nox_client_drawLineFromPoints_49E4B0() int {
 	r := GetClient().R2()
 	return bool2int(r.DrawLineFromPoints(r.Data().Color2()))
 }
 
-//export sub_49E4F0
 func sub_49E4F0(a1 int) int {
 	return bool2int(GetClient().R2().DrawParticles49ED80(a1))
 }
 
-//export sub_480860
 func sub_480860(a1, a2 *C.ushort, w int, a4, a5 *C.int) {
 	dst := unsafe.Slice((*uint16)(unsafe.Pointer(a1)), w)
 	src := unsafe.Slice((*uint16)(unsafe.Pointer(a2)), w)
@@ -206,12 +176,10 @@ func sub_480860(a1, a2 *C.ushort, w int, a4, a5 *C.int) {
 	Sub_480860(dst, src, w, a4p, a5p)
 }
 
-//export nox_draw_setColorMultAndIntensityRGB_433CD0
 func nox_draw_setColorMultAndIntensityRGB_433CD0(r, g, b C.uchar) int {
 	return int(GetClient().R2().SetColorMultAndIntensityRGB(byte(r), byte(g), byte(b)))
 }
 
-//export nox_draw_set54RGB32_434040
 func nox_draw_set54RGB32_434040(cl int) {
 	c := noxrender.SplitColor(noxcolor.RGBA5551(cl))
 	GetClient().R2().Data().SetColorInt54(noxrender.RGB{
@@ -221,66 +189,55 @@ func nox_draw_set54RGB32_434040(cl int) {
 	})
 }
 
-//export nox_draw_setColorMultAndIntensity_433E40
 func nox_draw_setColorMultAndIntensity_433E40(cl int) int {
 	c := noxcolor.RGBA5551(cl).ColorNRGBA()
 	return int(GetClient().R2().SetColorMultAndIntensityRGB(c.R, c.G, c.B))
 }
 
-//export sub_437290
 func sub_437290() {
 	GetClient().R2().SetRectFullScreen()
 }
 
-//export nox_client_drawRectFilledOpaque_49CE30
 func nox_client_drawRectFilledOpaque_49CE30(a1, a2, a3, a4 int) {
 	r := GetClient().R2()
 	r.DrawRectFilledOpaque(a1, a2, a3, a4, r.Data().Color2())
 }
 
-//export nox_client_drawRectFilledAlpha_49CF10
 func nox_client_drawRectFilledAlpha_49CF10(a1, a2, a3, a4 int) {
 	GetClient().R2().DrawRectFilledAlpha(a1, a2, a3, a4)
 }
 
-//export nox_client_drawBorderLines_49CC70
 func nox_client_drawBorderLines_49CC70(a1, a2, a3, a4 int) {
 	r := GetClient().R2()
 	r.DrawBorder(a1, a2, a3, a4, r.Data().Color2())
 }
 
-//export nox_client_drawPixel_49EFA0
 func nox_client_drawPixel_49EFA0(a1, a2 int) {
 	r := GetClient().R2()
 	r.DrawPixel(image.Pt(a1, a2), r.Data().Color2())
 }
 
-//export nox_client_drawPoint_4B0BC0
 func nox_client_drawPoint_4B0BC0(a1, a2, a3 int) {
 	r := GetClient().R2()
 	r.DrawPointRad(image.Pt(a1, a2), a3, r.Data().Color2())
 }
 
-//export nox_xxx_drawPointMB_499B70
 func nox_xxx_drawPointMB_499B70(a1, a2, a3 int) {
 	r := GetClient().R2()
 	r.DrawPoint(image.Pt(a1, a2), a3, r.Data().Color2())
 }
 
-//export nox_xxx_guiFontHeightMB_43F320
 func nox_xxx_guiFontHeightMB_43F320(fnt unsafe.Pointer) int {
 	r := GetClient().R2()
 	return r.FontHeight(r.GetFonts().AsFont(fnt))
 }
 
-//export nox_draw_setTabWidth_43FE20
 func nox_draw_setTabWidth_43FE20(v int) int {
 	old := GetClient().R2().TabWidth()
 	GetClient().R2().SetTabWidth(v)
 	return old
 }
 
-//export nox_xxx_drawGetStringSize_43F840
 func nox_xxx_drawGetStringSize_43F840(font unsafe.Pointer, sp *wchar2_t, outW, outH *C.int, maxW int) int {
 	r := GetClient().R2()
 	sz := r.GetStringSizeWrapped(r.GetFonts().AsFont(font), GoWString(sp), maxW)
@@ -293,7 +250,6 @@ func nox_xxx_drawGetStringSize_43F840(font unsafe.Pointer, sp *wchar2_t, outW, o
 	return bool2int(sz != (image.Point{}))
 }
 
-//export nox_xxx_bookGetStringSize_43FA80
 func nox_xxx_bookGetStringSize_43FA80(font unsafe.Pointer, sp *wchar2_t, outW, outH *C.int, maxW int) int {
 	r := GetClient().R2()
 	sz := r.GetStringSizeWrappedStyle(r.GetFonts().AsFont(font), GoWString(sp), maxW)
@@ -306,74 +262,61 @@ func nox_xxx_bookGetStringSize_43FA80(font unsafe.Pointer, sp *wchar2_t, outW, o
 	return bool2int(sz != (image.Point{}))
 }
 
-//export nox_xxx_drawString_43F6E0
 func nox_xxx_drawString_43F6E0(font unsafe.Pointer, sp *wchar2_t, x, y int) int {
 	r := GetClient().R2()
 	return r.DrawString(r.GetFonts().AsFont(font), GoWString(sp), image.Point{X: x, Y: y})
 }
 
-//export nox_draw_drawStringHL_43F730
 func nox_draw_drawStringHL_43F730(font unsafe.Pointer, sp *wchar2_t, x, y int) int {
 	r := GetClient().R2()
 	return r.DrawStringHL(r.GetFonts().AsFont(font), GoWString(sp), image.Point{X: x, Y: y})
 }
 
-//export nox_xxx_drawStringWrap_43FAF0
 func nox_xxx_drawStringWrap_43FAF0(font unsafe.Pointer, sp *wchar2_t, x, y, maxW, maxH int) int {
 	r := GetClient().R2()
 	return r.DrawStringWrapped(r.GetFonts().AsFont(font), GoWString(sp), image.Rect(x, y, x+maxW, y+maxH))
 }
 
-//export nox_xxx_drawStringWrapHL_43FD00
 func nox_xxx_drawStringWrapHL_43FD00(font unsafe.Pointer, sp *wchar2_t, x, y, maxW, maxH int) int {
 	r := GetClient().R2()
 	return r.DrawStringWrappedHL(r.GetFonts().AsFont(font), GoWString(sp), image.Rect(x, y, x+maxW, y+maxH))
 }
 
-//export nox_xxx_bookDrawString_43FA80_43FD80
 func nox_xxx_bookDrawString_43FA80_43FD80(font unsafe.Pointer, s *wchar2_t, x, y, maxW, maxH int) int {
 	r := GetClient().R2()
 	return r.DrawStringWrappedStyle(r.GetFonts().AsFont(font), GoWString(s), image.Rect(x, y, x+maxW, y+maxH))
 }
 
-//export nox_xxx_drawStringStyle_43F7B0
 func nox_xxx_drawStringStyle_43F7B0(font unsafe.Pointer, sp *wchar2_t, x, y int) int {
 	r := GetClient().R2()
 	return r.DrawStringStyle(r.GetFonts().AsFont(font), GoWString(sp), image.Point{X: x, Y: y})
 }
 
-//export nox_video_drawAnimatedImageOrCursorAt_4BE6D0
 func nox_video_drawAnimatedImageOrCursorAt_4BE6D0(a1, a2, a3 int) {
 	GetClient().Nox_video_drawAnimatedImageOrCursorAt(AsImageRefP(unsafe.Pointer(uintptr(a1))), image.Point{X: a2, Y: a3})
 }
 
-//export sub_484C60
 func sub_484C60(a1 C.float) int {
 	return client.LightRadius(float32(a1))
 }
 
-//export sub_469920
 func sub_469920(p *C.nox_point) *C.char {
 	dst := GetClient().Sub469920(AsPoint(unsafe.Pointer(p)))
 	return (*C.char)(unsafe.Pointer(&dst[0]))
 }
 
-//export nox_video_drawCircleColored_4C3270
 func nox_video_drawCircleColored_4C3270(a1, a2, a3, a4 int) {
 	GetClient().R2().DrawCircle(a1, a2, a3, noxcolor.RGBA5551(a4))
 }
 
-//export nox_video_drawCircle_4B0B90
 func nox_video_drawCircle_4B0B90(a1, a2, a3 int) {
 	GetClient().R2().DrawCircle(a1, a2, a3, GetClient().R2().Data().Color2())
 }
 
-//export nox_client_drawImageAt_47D2C0
 func nox_client_drawImageAt_47D2C0(img *nox_video_bag_image_t, x, y int) {
 	GetClient().R2().DrawImageAt(asImage(img), image.Point{X: x, Y: y})
 }
 
-//export nox_draw_imageMeta_47D5C0
 func nox_draw_imageMeta_47D5C0(img *nox_video_bag_image_t, px, py, pw, ph *C.uint) int {
 	if img == nil {
 		return 0
@@ -403,7 +346,6 @@ func nox_draw_imageMeta_47D5C0(img *nox_video_bag_image_t, px, py, pw, ph *C.uin
 	return 1
 }
 
-//export nox_video_getImagePixdata_42FB30
 func nox_video_getImagePixdata_42FB30(img *nox_video_bag_image_t) unsafe.Pointer {
 	data := asImage(img).Pixdata()
 	if len(data) == 0 {
@@ -412,29 +354,24 @@ func nox_video_getImagePixdata_42FB30(img *nox_video_bag_image_t) unsafe.Pointer
 	return unsafe.Pointer(&data[0])
 }
 
-//export sub_4AE6F0
 func sub_4AE6F0(cx, cy, rad, ang, ccl int) {
 	GetClient().R2().DrawCircleSegment(cx, cy, rad, ang, noxcolor.RGBA5551(ccl))
 }
 
-//export sub_473970
 func sub_473970(a1, a2p *C.int2) {
 	a2 := Sub_473970(image.Pt(int(a1.field_0), int(a1.field_4)))
 	a2p.field_0 = C.int(a2.X)
 	a2p.field_4 = C.int(a2.Y)
 }
 
-//export nox_client_isConnected_43C700
 func nox_client_isConnected_43C700() int {
 	return bool2int(Nox_client_isConnected())
 }
 
-//export nox_video_stopAllFades_44E040
 func nox_video_stopAllFades_44E040() {
 	GetClient().Nox_video_stopAllFades44E040()
 }
 
-//export nox_video_inFadeTransition_44E0D0
 func nox_video_inFadeTransition_44E0D0() int {
 	return Nox_video_inFadeTransition_44E0D0()
 }
@@ -453,7 +390,6 @@ func nox_video_fadeOutScreen_44DB30(a1, a2 C.int, fnc unsafe.Pointer) {
 	})
 }
 
-//export sub_4B6720
 func sub_4B6720(a1 *C.int2, a2, a3 C.int, a4 C.char) {
 	GetClient().R2().DrawGlow(AsPoint(unsafe.Pointer(a1)), noxcolor.RGBA5551(a2), int(a3), int(a4))
 }

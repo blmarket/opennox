@@ -14,7 +14,7 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctest_sub_461120(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_461120(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_461120(C.int(a1), C.int(a2)))
 }
 
 func ctest_sub_46FE60(a1 int32) uint8 {

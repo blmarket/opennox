@@ -44,7 +44,7 @@ func sub_45F390(a1, a2, a3, a4 C.int) {
 	// Swaps the slot a3 of the slots a1 and the slot a4 of the slots a2, and sets the tooltip of
 	// the latter (of the spell bar).
 	swapSlots(intPtr(a2), int(a4), intPtr(a1), int(a3))
-	setSlotTooltip(C.nox_xxx_aClosewoodengat_587000_133480, int(a4), (*quickRow)(intPtr(a2))[a4].Spell)
+	setSlotTooltip(nox_xxx_aClosewoodengat_587000_133480, int(a4), (*quickRow)(intPtr(a2))[a4].Spell)
 }
 
 //export nox_xxx_officialStringCmp_41FDE0

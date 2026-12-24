@@ -80,7 +80,6 @@ func nox_xxx_spellBlink1_530380(a1 *C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_spellTeleportCreateWake_530560
 func nox_xxx_spellTeleportCreateWake_530560(a1 C.int, a2 *C.int, a3 *C.uint32_t) *C.uint32_t {
 	v3 := int(memmap.Uint32(0x5D4594, 2487916))
 	if v3 == 0 {

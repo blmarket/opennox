@@ -108,50 +108,50 @@ func ctest_script_push_280(v int32) {
 }
 
 func ctestvar_dword_5d4594_1313804_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1313804))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1313804))
 }
 func ctestvar_dword_5d4594_2386848_280() *int32 {
-	return (*int32)(unsafe.Pointer(&C.dword_5d4594_2386848))
+	return (*int32)(unsafe.Pointer(&dword_5d4594_2386848))
 }
 func ctestvar_dword_5d4594_2386852_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_2386852))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_2386852))
 }
 func ctestvar_dword_5d4594_1320964_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1320964))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1320964))
 }
 func ctestvar_dword_5d4594_1320940_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1320940))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1320940))
 }
 func ctestvar_dword_5d4594_1321236_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321236))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321236))
 }
 func ctestvar_dword_5d4594_1321240_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321240))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321240))
 }
 func ctestvar_dword_5d4594_1321244_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321244))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321244))
 }
 func ctestvar_dword_5d4594_1321248_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321248))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321248))
 }
 func ctestvar_dword_5d4594_1321228_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321228))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321228))
 }
 func ctestvar_dword_5d4594_1321232_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321232))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321232))
 }
 func ctestvar_dword_5d4594_1321252_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1321252))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1321252))
 }
 func ctestvar_dword_5d4594_1045484_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045484))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045484))
 }
 func ctestvar_dword_5d4594_1045480_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045480))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045480))
 }
 func ctestvar_dword_5d4594_1045508_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045508))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045508))
 }
 func ctestvar_dword_5d4594_2650652_280() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_2650652))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_2650652))
 }

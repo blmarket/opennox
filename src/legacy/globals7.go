@@ -45,16 +45,16 @@ import (
 
 //export sub_4C1BC0
 func sub_4C1BC0(a1 C.int) C.int {
-	if C.dword_5d4594_1320964 == 0 {
-		return C.int(C.dword_5d4594_1320964)
+	if dword_5d4594_1320964 == 0 {
+		return C.int(dword_5d4594_1320964)
 	}
 	type pkt4C1BC0 struct {
 		_     [2]byte
 		Flags uint8
 	}
 	b := (*pkt4C1BC0)(intPtr(a1)).Flags
-	C.dword_5d4594_1320944 = C.uint32_t(b & 1)
-	C.dword_5d4594_1320948 = C.uint32_t(b >> 1 & 1)
+	dword_5d4594_1320944 = C.uint32_t(b & 1)
+	dword_5d4594_1320948 = C.uint32_t(b >> 1 & 1)
 	return a1
 }
 
@@ -62,13 +62,13 @@ func sub_4C1BC0(a1 C.int) C.int {
 func sub_4C1CA0(a1 C.int) C.int {
 	// Sets the icons of the window dword_5d4594_1321040 for the mode a1.
 	*memmap.PtrUint32(0x587000, 184448) = uint32(a1)
-	w := C.int(C.dword_5d4594_1321040)
+	w := C.int(dword_5d4594_1321040)
 	var icon, hl C.int
 	switch a1 {
 	case 3:
 		icon, hl = C.int(memmap.Uint32(0x5D4594, 1321020)), C.int(memmap.Uint32(0x5D4594, 1321016))
 	case 4:
-		icon, hl = C.int(memmap.Uint32(0x5D4594, 1321028)), C.int(C.dword_5d4594_1321024)
+		icon, hl = C.int(memmap.Uint32(0x5D4594, 1321028)), C.int(dword_5d4594_1321024)
 	case 5:
 		icon, hl = C.int(memmap.Uint32(0x5D4594, 1321012)), C.int(memmap.Uint32(0x5D4594, 1321008))
 	default:
@@ -81,8 +81,8 @@ func sub_4C1CA0(a1 C.int) C.int {
 
 //export sub_4D0F30
 func sub_4D0F30() {
-	n := C.dword_5d4594_1548476
-	C.dword_5d4594_1548480 = 1000
+	n := dword_5d4594_1548476
+	dword_5d4594_1548480 = 1000
 	if n > 0 {
 		entries := unsafe.Slice((*struct {
 			A, B uint32
@@ -103,11 +103,11 @@ func nox_xxx_unitNewAddShadow_4DA9A0(a1 *C.nox_object_t) *C.uint32_t {
 	if f := uint32(AsObjectP(p).ObjFlags); f&0x410000 == 0 {
 		AsObjectP(p).Field118 = 0
 		AsObjectP(p).ObjFlags = object.Flags(f | 0x10000)
-		AsObjectP(p).Field117 = uint32(C.dword_5d4594_1556856)
-		if C.dword_5d4594_1556856 != 0 {
-			AsObjectP(intPtr(C.int(C.dword_5d4594_1556856))).Field118 = uint32(uintptr(p))
+		AsObjectP(p).Field117 = uint32(dword_5d4594_1556856)
+		if dword_5d4594_1556856 != 0 {
+			AsObjectP(intPtr(C.int(dword_5d4594_1556856))).Field118 = uint32(uintptr(p))
 		}
-		C.dword_5d4594_1556856 = C.uint32_t(uintptr(p))
+		dword_5d4594_1556856 = C.uint32_t(uintptr(p))
 	}
 	return (*C.uint32_t)(p)
 }
@@ -120,7 +120,7 @@ func nox_xxx_action_4DA9F0(a1 *C.nox_object_t) *C.uint32_t {
 		if prev := unsafe.Pointer(uintptr(AsObjectP(p).Field118)); prev != nil {
 			AsObjectP(prev).Field117 = AsObjectP(p).Field117
 		} else {
-			C.dword_5d4594_1556856 = C.uint32_t(AsObjectP(p).Field117)
+			dword_5d4594_1556856 = C.uint32_t(AsObjectP(p).Field117)
 		}
 		if next := unsafe.Pointer(uintptr(AsObjectP(p).Field117)); next != nil {
 			AsObjectP(next).Field118 = AsObjectP(p).Field118
@@ -136,7 +136,7 @@ func sub_506810(a1 *C.nox_vote_t) C.int {
 		a1.next.prev = a1.prev
 	}
 	if a1.prev == nil {
-		C.dword_5d4594_1599656 = C.uint32_t(uintptr(unsafe.Pointer(a1.next)))
+		dword_5d4594_1599656 = C.uint32_t(uintptr(unsafe.Pointer(a1.next)))
 		return C.int(uintptr(unsafe.Pointer(a1)))
 	}
 	a1.prev.next = a1.next
@@ -145,7 +145,7 @@ func sub_506810(a1 *C.nox_vote_t) C.int {
 
 //export sub_50DE60
 func sub_50DE60(a1 *C.nox_object_t) *C.nox_monster_list_t {
-	for m := (*C.nox_monster_list_t)(intPtr(C.int(C.dword_5d4594_2386224))); m != nil; m = m.next {
+	for m := (*C.nox_monster_list_t)(intPtr(C.int(dword_5d4594_2386224))); m != nil; m = m.next {
 		if m.obj == a1 {
 			return m
 		}
@@ -159,7 +159,7 @@ func sub_50E1B0(a1 *C.nox_spawn_t) C.int {
 		a1.next.prev = a1.prev
 	}
 	if a1.prev == nil {
-		C.dword_5d4594_2386212 = C.uint32_t(uintptr(unsafe.Pointer(a1.next)))
+		dword_5d4594_2386212 = C.uint32_t(uintptr(unsafe.Pointer(a1.next)))
 		return C.int(uintptr(unsafe.Pointer(a1)))
 	}
 	a1.prev.next = a1.next
@@ -191,7 +191,7 @@ func scriptObjList(off uintptr) *C.uint32_t {
 //export nox_xxx_script_511C50
 func nox_xxx_script_511C50(a1 C.int) *C.nox_object_t {
 	// The used object (not of the flag 0x20) with the script id a1, moved first.
-	if C.dword_587000_237036 != 0 {
+	if dword_587000_237036 != 0 {
 		sub_511D20()
 	}
 	v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820)))
@@ -221,19 +221,19 @@ func sub_511D20() C.int {
 	for i := range entries {
 		res = sub_511CB0(scriptObjList(2386620), C.int(uintptr(unsafe.Pointer(&entries[i]))))
 	}
-	C.dword_587000_237036 = 0
+	dword_587000_237036 = 0
 	return res
 }
 
 //export sub_511DE0
 func sub_511DE0(a1 *C.nox_object_t) C.int {
 	// Frees the entry of the object a1.
-	if C.dword_587000_237036 != 0 {
-		return C.int(C.dword_587000_237036)
+	if dword_587000_237036 != 0 {
+		return C.int(dword_587000_237036)
 	}
 	v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820)))
 	if v == nil {
-		return C.int(C.dword_587000_237036)
+		return C.int(dword_587000_237036)
 	}
 	for *(*unsafe.Pointer)(v) != unsafe.Pointer(a1) {
 		v = intPtr(C.int((*scriptObjNode7)(v).Next))
@@ -248,7 +248,7 @@ func sub_511DE0(a1 *C.nox_object_t) C.int {
 //export sub_511E20
 func sub_511E20() C.int {
 	// Frees all the used entries.
-	res := C.int(C.dword_587000_237036)
+	res := C.int(dword_587000_237036)
 	if res != 0 {
 		return res
 	}
@@ -263,7 +263,7 @@ func sub_511E20() C.int {
 
 //export nox_xxx_monsterDefByTT_517560
 func nox_xxx_monsterDefByTT_517560(a1 C.int) *C.nox_monsterDef_t {
-	for d := (*C.nox_monsterDef_t)(C.nox_monsterBin_head_2386924); d != nil; d = d.next {
+	for d := (*C.nox_monsterDef_t)(nox_monsterBin_head_2386924); d != nil; d = d.next {
 		if C.int(d.typeInd) == a1 {
 			return d
 		}
@@ -273,22 +273,22 @@ func nox_xxx_monsterDefByTT_517560(a1 C.int) *C.nox_monsterDef_t {
 
 //export nox_xxx_tileCheckImageVari_51D570
 func nox_xxx_tileCheckImageVari_51D570(a1 C.int) C.int {
-	d := &C.nox_tile_defs_arr[memmap.Uint32(0x973F18, 35912)]
+	d := &nox_tile_defs_arr[memmap.Uint32(0x973F18, 35912)]
 	if a1 <= C.int(d.field_52)*C.int(d.field_53)-1 {
-		C.dword_5d4594_3835348 = C.uint32_t(a1)
+		dword_5d4594_3835348 = C.uint32_t(a1)
 		return 1
 	}
-	C.dword_5d4594_3835348 = 0
+	dword_5d4594_3835348 = 0
 	return 0
 }
 
 //export sub_537700
 func sub_537700() *C.nox_object_t {
 	// Takes the first object of the list (by 460).
-	res := intPtr(C.int(C.dword_5d4594_2488604))
-	C.dword_5d4594_2488604 = C.uint32_t(AsObjectP(res).Field115)
-	if C.dword_5d4594_2488604 == 0 {
-		C.dword_5d4594_2488608 = 0
+	res := intPtr(C.int(dword_5d4594_2488604))
+	dword_5d4594_2488604 = C.uint32_t(AsObjectP(res).Field115)
+	if dword_5d4594_2488604 == 0 {
+		dword_5d4594_2488608 = 0
 	}
 	AsObjectP(res).Field115 = 0xFFFFFFFF
 	AsObjectP(res).Field116 &^= 1
@@ -301,7 +301,7 @@ func sub_543FB0(a1 *C.char) C.int {
 	if a1 == nil {
 		return -1
 	}
-	n := int32(C.dword_5d4594_251572)
+	n := int32(dword_5d4594_251572)
 	if n <= 0 {
 		return -1
 	}
@@ -320,8 +320,8 @@ func sub_543FB0(a1 *C.char) C.int {
 
 //export sub_56F590
 func sub_56F590(a1 C.int) *C.nox_protection_t {
-	for p := (*C.nox_protection_t)(intPtr(C.int(C.dword_5d4594_2516344))); p != nil; p = p.next {
-		if p.key == C.uint32_t(a1)^C.dword_5d4594_2516348 {
+	for p := (*C.nox_protection_t)(intPtr(C.int(dword_5d4594_2516344))); p != nil; p = p.next {
+		if p.key == C.uint32_t(a1)^dword_5d4594_2516348 {
 			return p
 		}
 	}
@@ -331,7 +331,7 @@ func sub_56F590(a1 C.int) *C.nox_protection_t {
 
 //export sub_56F6F0
 func sub_56F6F0(a1 C.int) *C.nox_protection_t {
-	p := (*C.nox_protection_t)(intPtr(C.int(C.dword_5d4594_2516344)))
+	p := (*C.nox_protection_t)(intPtr(C.int(dword_5d4594_2516344)))
 	for i := C.int(0); p != nil && i != a1; i++ {
 		p = p.next
 	}
@@ -350,7 +350,7 @@ func sub_56F720(a1, a2 *C.nox_protection_t) {
 	a1.key, a2.key = a2.key, a1.key
 	a1.value, a2.value = a2.value, a1.value
 	*memmap.PtrUint32(0x5D4594, 2516360)++
-	if C.dword_5d4594_2516348 == 0 {
+	if dword_5d4594_2516348 == 0 {
 		nullsub_31(1)
 	}
 }
@@ -361,7 +361,7 @@ func sub_56FB00(a1 *C.int, a2 C.uint, a3 C.int) C.int {
 	if a3 < 657757279 {
 		return 0
 	}
-	if p := sub_56F590(a3); p != nil && C.uint32_t(C.dword_5d4594_2516348)^C.uint32_t(nox_xxx_protectionStringCRCLen_56FAE0(a1, a2)) == p.value {
+	if p := sub_56F590(a3); p != nil && C.uint32_t(dword_5d4594_2516348)^C.uint32_t(nox_xxx_protectionStringCRCLen_56FAE0(a1, a2)) == p.value {
 		return 1
 	}
 	nullsub_31(1)

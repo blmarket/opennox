@@ -61,7 +61,7 @@ func sub_4E5450(a1 C.int, a2 *C.char, a3, a4, a5 C.int) C.int {
 	// sends it.
 	// (Of the op as a signed byte, and the data as unsigned: none of 0x80 and over are equal.)
 	op := int(*a2)
-	for m := (*C.nox_important_msg_t)(intPtr(C.int(C.dword_5d4594_1565512))); m != nil; {
+	for m := (*C.nox_important_msg_t)(intPtr(C.int(dword_5d4594_1565512))); m != nil; {
 		next := m.next
 		if op == int(m.data[0]) {
 			if a1 == 255 || a1&0x80 != 0 {

@@ -73,41 +73,32 @@ func ip2int(ip netip.Addr) uint32 {
 	return v
 }
 
-//export nox_xxx_networkLog_print
 func nox_xxx_networkLog_print(cstr *C.char) {
 	NetworkLogPrint(GoString(cstr))
 }
 
-//export nox_client_setServerConnectAddr_435720
 func nox_client_setServerConnectAddr_435720(addr *C.char) {
 	ClientSetServerHost(GoString(addr))
 }
 
-//export nox_client_joinGame_438A90
 func nox_client_joinGame_438A90() int { return Nox_client_joinGame_438A90() }
 
-//export sub_5550D0
 func sub_5550D0(addr int, port C.uint16_t, cdata *C.char) int {
 	buf := unsafe.Slice((*byte)(unsafe.Pointer(cdata)), 22)
 	n, err := SendXXX_5550D0(netip.AddrPortFrom(int2ip(uint32(addr)), uint16(port)), buf)
 	return convSendToServerErr(n, err)
 }
 
-//export sub_5545A0
 func sub_5545A0() C.short { return C.short(GetServer().S().ServerPort()) }
 
-//export sub_554230
 func sub_554230() *C.char { return internCStr(GetServer().S().GetOwnIP()) }
 
-//export nox_xxx_netStatsMultiplier_4D9C20
 func nox_xxx_netStatsMultiplier_4D9C20(a1p *nox_object_t) int {
 	return Nox_xxx_netStatsMultiplier_4D9C20(asObjectS(a1p))
 }
 
-//export sub_554240
 func sub_554240(a1 int) int { return Sub_554240(ntype.PlayerInd(a1)) }
 
-//export nox_xxx_net_getIP_554200
 func nox_xxx_net_getIP_554200(a1 int) uint32 {
 	if a1 < 0 || a1 >= 31 {
 		panic("unexpected index")
@@ -121,18 +112,14 @@ func nox_xxx_net_getIP_554200(a1 int) uint32 {
 	return ip2int(GetServer().S().GetExtIP(conn))
 }
 
-//export nox_xxx_netOnPacketRecvCli_48EA70
 func nox_xxx_netOnPacketRecvCli_48EA70(ind int, buf *byte, sz int) int {
 	return Nox_xxx_netOnPacketRecvCli_48EA70(ntype.PlayerInd(ind), buf, sz)
 }
 
-//export sub_43C6E0
 func sub_43C6E0() int { return Sub_43C6E0() }
 
-//export sub_43CF40
 func sub_43CF40() { Sub_43CF40() }
 
-//export sub_43CF70
 func sub_43CF70() { Sub_43CF70() }
 
 func ClientGetServerPort() int {
@@ -140,7 +127,7 @@ func ClientGetServerPort() int {
 }
 
 func Sub_43AF90(v int) {
-	C.dword_5d4594_814548 = C.uint(v)
+	dword_5d4594_814548 = C.uint(v)
 }
 
 func Nox_xxx_netSendPacket_4E5030(a1 int, buf []byte, a4, a5, a6 int) int {

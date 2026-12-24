@@ -25,7 +25,7 @@ import (
 //export nox_thing_read_EDGE_411850
 func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 	// Reads an edge (of 60 bytes, at 0x85B3FC+28644) of the up to 64.
-	if C.dword_5d4594_251572 >= 64 {
+	if dword_5d4594_251572 >= 64 {
 		return 0
 	}
 	nox_memfile_skip(f, 4)
@@ -33,7 +33,7 @@ func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 	var name [256]C.char
 	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
 	name[n] = 0
-	e := &tileEdges()[C.dword_5d4594_251572]
+	e := &tileEdges()[dword_5d4594_251572]
 	if int(n) >= len(e.Name) {
 		return 0
 	}
@@ -69,7 +69,7 @@ func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 	if nox_memfile_read_i32(f) != 0x454E4420 { // END
 		return 0
 	}
-	C.dword_5d4594_251572++
+	dword_5d4594_251572++
 	return 1
 }
 
@@ -82,7 +82,7 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 	if uint32(AsDrawableP(p).ObjClass)&0x2000000 != 0 {
 		v2 := uint32(AsDrawableP(p).ObjSubClass)
 		if v2&0x140 != 0 || v2&0x10 != 0 {
-			res = intPtr(C.int(C.array_5D4594_1049872[a2]))
+			res = intPtr(C.int(array_5D4594_1049872[a2]))
 			if res != nil {
 				for unsafe.Pointer(AsDrawableP(res).NextPtr) != nil {
 					res = unsafe.Pointer(AsDrawableP(res).NextPtr)
@@ -108,12 +108,12 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 		return (*C.uint32_t)(res)
 	}
 	(*drawableLinks11)(p).Prev = 0
-	(*drawableLinks11)(p).Next = uint32(C.array_5D4594_1049872[a2])
-	res = intPtr(C.int(C.array_5D4594_1049872[a2]))
+	(*drawableLinks11)(p).Next = uint32(array_5D4594_1049872[a2])
+	res = intPtr(C.int(array_5D4594_1049872[a2]))
 	if res != nil {
 		(*drawableLinks11)(res).Prev = uint32(uintptr(p))
 	}
-	C.array_5D4594_1049872[a2] = C.uint32_t(uintptr(p))
+	array_5D4594_1049872[a2] = C.uint32_t(uintptr(p))
 	return (*C.uint32_t)(res)
 }
 
@@ -129,7 +129,7 @@ func sub_467850(a1 C.int) C.int {
 func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
 	// Whether a tile in the viewport (of the grid at dword_5d4594_3798812, 3798816) is to redraw.
 	a := (*noxrender.Viewport)(unsafe.Pointer(vp))
-	gx, gy := int32(C.dword_5d4594_3798812), int32(C.dword_5d4594_3798816)
+	gx, gy := int32(dword_5d4594_3798812), int32(dword_5d4594_3798816)
 	// (The C code divides the first one as unsigned, and the second one as signed.)
 	v2 := int32((uint32(a.World.Min.X) - uint32(a.Screen.Min.X) - 11) / 46)
 	if v2 < 0 {
@@ -153,10 +153,10 @@ func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
 	for v11 := v3; v11 < v4; v11++ {
 		for v6 := v2; v6 < v12; v6++ {
 			c := &floorColumn(v6)[v11]
-			if c.Flags&1 != 0 && C.nox_tile_defs_arr[c.First.Tile].field_58&1 == 1 {
+			if c.Flags&1 != 0 && nox_tile_defs_arr[c.First.Tile].field_58&1 == 1 {
 				return 1
 			}
-			if c.Flags&2 != 0 && C.nox_tile_defs_arr[c.Second.Tile].field_58&1 == 1 {
+			if c.Flags&2 != 0 && nox_tile_defs_arr[c.Second.Tile].field_58&1 == 1 {
 				return 1
 			}
 		}

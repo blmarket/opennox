@@ -26,17 +26,14 @@ var (
 	Nox_client_quit_4460C0                   func()
 )
 
-//export nox_client_getIntroScreenDuration_44E3B0
 func nox_client_getIntroScreenDuration_44E3B0() int {
 	return Nox_client_getIntroScreenDuration_44E3B0()
 }
 
-//export nox_client_getBriefDuration
 func nox_client_getBriefDuration() int {
 	return Nox_client_getBriefDuration()
 }
 
-//export nox_game_SetCliDrawFunc
 func nox_game_SetCliDrawFunc(fnc unsafe.Pointer) {
 	if fnc == nil {
 		GetClient().SetDrawFunc(nil)
@@ -47,7 +44,6 @@ func nox_game_SetCliDrawFunc(fnc unsafe.Pointer) {
 	}
 }
 
-//export sub_43DE40
 func sub_43DE40(fnc unsafe.Pointer) int {
 	if fnc == nil {
 		GetServer().SetUpdateFunc2(nil)
@@ -59,17 +55,14 @@ func sub_43DE40(fnc unsafe.Pointer) int {
 	return 1
 }
 
-//export nox_game_exit_xxx2
 func nox_game_exit_xxx2() {
 	Nox_game_exit_xxx2()
 }
 
-//export sub_470510
 func sub_470510() {
 	Sub_470510()
 }
 
-//export sub_4703F0
 func sub_4703F0() {
 	Sub_4703F0()
 }
@@ -79,12 +72,10 @@ func nox_xxx_cliDrawConnectedLoop_43B360() int {
 	return Nox_xxx_cliDrawConnectedLoop_43B360()
 }
 
-//export nox_client_guiXxxDestroy_4A24A0
 func nox_client_guiXxxDestroy_4A24A0() int {
 	return Nox_client_guiXxxDestroy_4A24A0()
 }
 
-//export nox_client_quit_4460C0
 func nox_client_quit_4460C0() {
 	Nox_client_quit_4460C0()
 }

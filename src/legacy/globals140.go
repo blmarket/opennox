@@ -82,10 +82,10 @@ func sub_4571A0(a1, a2 C.int) C.int {
 	// Sets the color (at 516) of the entry of the option a1 of the players (of the child 10501 of
 	// their window, of its widget at 32, of the entries of 524 bytes at 24) to the one (of the table
 	// at 132) of the player a2 (of the list at 1045668), or 3. Its result is of the entries.
-	if C.dword_5d4594_1045684 == 0 {
+	if dword_5d4594_1045684 == 0 {
 		return 0
 	}
-	v3 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045684), 10501).widget_data
+	v3 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045684), 10501).widget_data
 	v4 := sub_456E40(a1, 0)
 	if v4 == -1 {
 		return v4

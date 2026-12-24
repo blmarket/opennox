@@ -52,14 +52,14 @@ func sub_4D7EA0() C.int {
 //export sub_409E70
 func sub_409E70(a1 C.int) C.int {
 	// Sets the settings of the game a1 (resetting the interesting units of the server for 0x2000).
-	res := a1 & C.int(C.dword_5d4594_3484)
+	res := a1 & C.int(dword_5d4594_3484)
 	if res != a1 {
-		C.dword_5d4594_3484 |= C.uint32_t(a1)
+		dword_5d4594_3484 |= C.uint32_t(a1)
 		res = C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(1))))
 		if res != 0 && a1&0x2000 != 0 {
 			res = sub_4D7EA0()
 		}
-		C.nox_server_gameSettingsUpdated = 1
+		nox_server_gameSettingsUpdated = 1
 	}
 	return res
 }
@@ -68,14 +68,14 @@ func sub_409E70(a1 C.int) C.int {
 func sub_409EF0(a1 C.int) C.int {
 	// Toggles the settings of the game a1 (resetting the interesting units of the server for a set
 	// 0x2000).
-	C.dword_5d4594_3484 ^= C.uint32_t(a1)
+	dword_5d4594_3484 ^= C.uint32_t(a1)
 	res := C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(1))))
 	if res != 0 && a1&0x2000 != 0 {
-		res = C.int(C.dword_5d4594_3484)
+		res = C.int(dword_5d4594_3484)
 		if res&0x2000 != 0 {
 			res = sub_4D7EA0()
 		}
 	}
-	C.nox_server_gameSettingsUpdated = 1
+	nox_server_gameSettingsUpdated = 1
 	return res
 }

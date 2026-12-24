@@ -17,11 +17,11 @@ func ctest_nox_xxx_playerAnimCheck_4372B0() int32 {
 }
 
 func ctest_sub_4610D0(a1 uint8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4610D0(C.uchar(a1)))
+	return unsafe.Pointer(sub_4610D0(C.uchar(a1)))
 }
 
 func ctest_sub_461090(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_461090(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_461090(C.int(a1), C.int(a2)))
 }
 
 func ctest_sub_461160(a1 int32) int32 {

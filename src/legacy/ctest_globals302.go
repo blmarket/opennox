@@ -39,8 +39,8 @@ func ctest_sub_470E90(a1, a2 int32) int32 {
 }
 
 func ctestvar_nox_player_netCode_302() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_player_netCode_85319C), 4
+	return unsafe.Pointer(&nox_player_netCode_85319C), 4
 }
 func ctestvar_nox_windows_arr_302() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_windows_arr_1093036[0]), int(C.sizeof_nox_window_yyy * 7)
+	return unsafe.Pointer(&nox_windows_arr_1093036[0]), int(C.sizeof_nox_window_yyy * 7)
 }

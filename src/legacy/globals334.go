@@ -103,7 +103,7 @@ func nox_xxx_spellFlyUpdate_53B940(a1 C.int) {
 			AsObjectP(p1).Field34 = s.Frame()
 		}
 	}
-	eps := math.Float64frombits(uint64(C.qword_581450_10176))
+	eps := math.Float64frombits(uint64(qword_581450_10176))
 	spd := float64(AsObjectP(p1).SpeedCur)
 	if v9 := uintptr(v2.Target); v9 != 0 {
 		v18 := AsObjectP(unsafe.Pointer(v9)).PosVec.X - AsObjectP(p1).PosVec.X
@@ -365,7 +365,6 @@ func nox_xxx_updateObelisk_53C580(a1 C.int) C.int {
 	return C.int(res)
 }
 
-//export nox_xxx_getRechargeRate_53C940
 func nox_xxx_getRechargeRate_53C940(a1 *C.uint32_t) C.int {
 	if a1 == nil {
 		return 0

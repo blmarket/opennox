@@ -53,7 +53,7 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 	if ms.Spawn != 0 {
 		return 1
 	}
-	v5 := (*C.nox_spawn_t)(alloc.AsClass(C.nox_alloc_spawn_2386216).NewObject())
+	v5 := (*C.nox_spawn_t)(alloc.AsClass(nox_alloc_spawn_2386216).NewObject())
 	if v5 == nil {
 		return 0
 	}
@@ -96,10 +96,10 @@ func sub_548360(a1, a2 C.int) C.int {
 	// of the flags 0x11 and 0x24000 (of no trigger), of the classes 0x80, 0x4000 or 0x8000 of
 	// both, nor of the flag 0x400 of a1 and the same team.
 	var v2 uint32
-	if C.dword_5d4594_2490508 != 0 {
+	if dword_5d4594_2490508 != 0 {
 		v2 = memmap.Uint32(0x5D4594, 2490516)
 	} else {
-		C.dword_5d4594_2490508 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Trigger")))
+		dword_5d4594_2490508 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Trigger")))
 		*memmap.PtrUint32(0x5D4594, 2490512) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("BlackPowder")))
 		v2 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("TelekinesisHand")))
 		*memmap.PtrUint32(0x5D4594, 2490516) = v2
@@ -148,7 +148,7 @@ func sub_548360(a1, a2 C.int) C.int {
 	}
 	v11 := uint32(AsObjectP(p1).ObjFlags)
 	if v13&8 != 0 && v8&8 != 0 || v12 != 0 && v8&8 != 0 || v14&0x80 != 0 && v13&8 != 0 ||
-		uint32(AsObjectP(p1).TypeInd) != uint32(C.dword_5d4594_2490508) && uint32(AsObjectP(p3).TypeInd) != uint32(C.dword_5d4594_2490508) &&
+		uint32(AsObjectP(p1).TypeInd) != uint32(dword_5d4594_2490508) && uint32(AsObjectP(p3).TypeInd) != uint32(dword_5d4594_2490508) &&
 			(v13&0x11 != 0 && v8&0x24000 != 0 || v8&0x11 != 0 && v11&0x24000 != 0) ||
 		v12 != 0 && v14&0x80 != 0 || v6&0x4000 != 0 && v14&0x4000 != 0 || v6&0x8000 != 0 && v14&0x8000 != 0 ||
 		v11&0x400 != 0 && nox_xxx_unitsHaveSameTeam_4EC520((*C.nox_object_t)(p1), (*C.nox_object_t)(p3)) != 0 {

@@ -20,9 +20,9 @@ func ctest_4F80C0(a1 int32, a3 *C.float2) int32 {
 }
 
 func ctest317_getPlayerStartID() uint32 {
-	return uint32(C.dword_5d4594_1568868)
+	return uint32(dword_5d4594_1568868)
 }
 
 func ctest317_setPlayerStartID(v uint32) {
-	C.dword_5d4594_1568868 = C.uint32_t(v)
+	dword_5d4594_1568868 = C.uint32_t(v)
 }

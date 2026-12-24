@@ -20,27 +20,27 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_nox_wol_server_result_cnt_815088() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_wol_server_result_cnt_815088), int(unsafe.Sizeof(C.nox_wol_server_result_cnt_815088))
+	return unsafe.Pointer(&nox_wol_server_result_cnt_815088), int(unsafe.Sizeof(nox_wol_server_result_cnt_815088))
 }
 
 func ctestvar_nox_wol_wnd_world_814980() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_wol_wnd_world_814980), int(unsafe.Sizeof(C.nox_wol_wnd_world_814980))
+	return unsafe.Pointer(&nox_wol_wnd_world_814980), int(unsafe.Sizeof(nox_wol_wnd_world_814980))
 }
 
 func ctestvar_dword_5d4594_1309812() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1309812), int(unsafe.Sizeof(C.dword_5d4594_1309812))
+	return unsafe.Pointer(&dword_5d4594_1309812), int(unsafe.Sizeof(dword_5d4594_1309812))
 }
 
 func ctestvar_nox_gui_itemAmount_dialog_1319228() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_gui_itemAmount_dialog_1319228), int(unsafe.Sizeof(C.nox_gui_itemAmount_dialog_1319228))
+	return unsafe.Pointer(&nox_gui_itemAmount_dialog_1319228), int(unsafe.Sizeof(nox_gui_itemAmount_dialog_1319228))
 }
 
 func ctestvar_dword_587000_183456() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_587000_183456), int(unsafe.Sizeof(C.dword_587000_183456))
+	return unsafe.Pointer(&dword_587000_183456), int(unsafe.Sizeof(dword_587000_183456))
 }
 
 func ctestvar_dword_587000_183460() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_587000_183460), int(unsafe.Sizeof(C.dword_587000_183460))
+	return unsafe.Pointer(&dword_587000_183460), int(unsafe.Sizeof(dword_587000_183460))
 }
 
 func ctest_sub_4375C0(a1 int32) {

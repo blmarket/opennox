@@ -23,15 +23,15 @@ func sub_451970() {
 	// (at 1045436), if any (reset after), and clears the flag of the sounds on (at 1045432).
 	sub_4521F0()
 	sub_452230()
-	if C.dword_5d4594_1045424 != 0 {
-		sub_4BD3C0((*C.nox_audio_sample_cache_t)(intPtr(C.int(C.dword_5d4594_1045424))))
-		C.dword_5d4594_1045424 = 0
+	if dword_5d4594_1045424 != 0 {
+		sub_4BD3C0((*C.nox_audio_sample_cache_t)(intPtr(C.int(dword_5d4594_1045424))))
+		dword_5d4594_1045424 = 0
 	}
-	if C.dword_5d4594_1045436 != 0 {
-		sub_4BD2D0(intPtr(C.int(C.dword_5d4594_1045436)))
-		C.dword_5d4594_1045436 = 0
+	if dword_5d4594_1045436 != 0 {
+		sub_4BD2D0(intPtr(C.int(dword_5d4594_1045436)))
+		dword_5d4594_1045436 = 0
 	}
-	C.dword_5d4594_1045432 = 0
+	dword_5d4594_1045432 = 0
 }
 
 //export sub_4BD340

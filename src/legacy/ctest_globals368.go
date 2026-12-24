@@ -7,7 +7,7 @@ extern uint32_t dword_5d4594_2487708;
 import "C"
 import "unsafe"
 
-func door368() unsafe.Pointer { return unsafe.Pointer(&C.dword_5d4594_2487708) }
+func door368() unsafe.Pointer { return unsafe.Pointer(&dword_5d4594_2487708) }
 func lock368(p int32) int     { return int(C.nox_xxx_castLock_52CE90(0, 0, C.int(p), C.int(p))) }
 func fireball368(p int32, level int) int {
 	return int(C.nox_xxx_castFireball_52C790(0, 0, C.int(p), C.int(p), 0, C.int(level)))

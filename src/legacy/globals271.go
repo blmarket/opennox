@@ -130,7 +130,6 @@ func nox_xxx_mobActionRoam_5457E0(a1 *C.int) C.char {
 	return nox_xxx_monsterMoveAudio_534030(u1)
 }
 
-//export nox_xxx_monsterRoamDeadEnd_545BB0
 func nox_xxx_monsterRoamDeadEnd_545BB0(a1, a2 C.int) C.int {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
@@ -158,7 +157,6 @@ func nox_xxx_monsterRoamDeadEnd_545BB0(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_monsterMainAIFn_547210
 func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
 	obj1 := AsObjectP(p1)
@@ -394,7 +392,6 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 	}
 }
 
-//export sub_547F20
 func sub_547F20(a1 C.int, a2 *C.float) C.int {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
@@ -407,7 +404,6 @@ func sub_547F20(a1 C.int, a2 *C.float) C.int {
 	return 0
 }
 
-//export sub_548100
 func sub_548100(a1 *C.int2, a2 C.int) {
 	type secretWallData struct {
 		_     [4]byte
@@ -536,7 +532,6 @@ func nox_xxx_createWeapon_54C710(a1 C.int) C.int {
 	return result
 }
 
-//export nox_xxx_playerHandleElimDeath_54D7A0
 func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
@@ -561,7 +556,7 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 			t8 := (*server.Team)(unsafe.Pointer(v8))
 			nox_xxx_netChangeTeamID_419090(C.int(uintptr(unsafe.Pointer(t8))), C.int(t8.Lessons+1))
 		}
-		if C.dword_5d4594_2650652 != 0 && v3 != nil {
+		if dword_5d4594_2650652 != 0 && v3 != nil {
 			sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))))
 		}
 		return
@@ -572,7 +567,7 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 				if v4 == v8 {
 					nox_xxx_playerSubLessons_4D8EC0(a2, 1)
 					nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
-					if C.dword_5d4594_2650652 != 0 && v3 != nil {
+					if dword_5d4594_2650652 != 0 && v3 != nil {
 						sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))))
 					}
 					goto label32
@@ -580,18 +575,18 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 			} else if v8 == nil {
 				nox_xxx_changeScore_4D8E90(a2, 1)
 				nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
-				if C.dword_5d4594_2650652 != 0 && v3 != nil && v9 != nil {
+				if dword_5d4594_2650652 != 0 && v3 != nil && v9 != nil {
 					sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))))
 				}
 				goto label32
 			}
 			nox_xxx_changeScore_4D8E90(a2, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
-			if C.dword_5d4594_2650652 != 0 && v3 != nil && v9 != nil {
+			if dword_5d4594_2650652 != 0 && v3 != nil && v9 != nil {
 				sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))))
 			}
 		}
-	} else if C.dword_5d4594_2650652 != 0 && v9 != nil {
+	} else if dword_5d4594_2650652 != 0 && v9 != nil {
 		sub_425CA0(C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))), C.int(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))))
 	}
 label32:

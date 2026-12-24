@@ -18,12 +18,10 @@ var (
 	Sub_445B40 func() int
 )
 
-//export nox_xxx____setargv_4_44B000
 func nox_xxx____setargv_4_44B000() {
-	C.dword_5d4594_830272 = 1
+	dword_5d4594_830272 = 1
 }
 
-//export sub_446380
 func sub_446380() { Sub_446380() }
 
 //export sub_445B40
@@ -58,7 +56,7 @@ func Sub_445C40() {
 }
 
 func Set_nox_wnd_quitMenu_825760(win *gui.Window) {
-	C.nox_wnd_quitMenu_825760 = (*nox_window)(win.C())
+	nox_wnd_quitMenu_825760 = (*nox_window)(win.C())
 }
 
 func Nox_xxx____setargv_4_44B000() {
@@ -66,11 +64,11 @@ func Nox_xxx____setargv_4_44B000() {
 }
 
 func Get_dword_5d4594_2650652() int {
-	return int(C.dword_5d4594_2650652)
+	return int(dword_5d4594_2650652)
 }
 
 func Set_dword_5d4594_2650652(v int) {
-	C.dword_5d4594_2650652 = C.uint(v)
+	dword_5d4594_2650652 = C.uint(v)
 }
 
 func Sub_41CEE0(p unsafe.Pointer, a2 int) {

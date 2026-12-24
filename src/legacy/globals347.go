@@ -85,7 +85,6 @@ func g347RandEnchTier(a2 uint32) uint32 {
 	return uint32(nox_common_randomInt_415FA0(int(lo), int(hi)))
 }
 
-//export nox_xxx_rewardMakeArmor_4F0E80
 func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 	v65 := 0
 	v64 := uint32(nox_server_rewardGen_pickRandomSlots_4F0B60(a2))
@@ -265,7 +264,6 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 	return (*C.uint32_t)(unsafe.Pointer(v14))
 }
 
-//export nox_xxx_rewardMakeWeapon_4F14E0
 func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 	v74 := 0
 	v72 := uint32(nox_server_rewardGen_pickRandomSlots_4F0B60(a2))

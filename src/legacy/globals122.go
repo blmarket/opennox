@@ -17,7 +17,7 @@ func nox_xxx_netSavePlayer_41CE00() C.int {
 	// Sends the save (0xC1) of the player of the client (of its net code) to the host.
 	var buf [3]byte
 	buf[0] = 0xC1
-	binary.LittleEndian.PutUint16(buf[1:], uint16(C.nox_player_netCode_85319C))
+	binary.LittleEndian.PutUint16(buf[1:], uint16(nox_player_netCode_85319C))
 	nox_xxx_netClientSend2_4E53C0(31, unsafe.Pointer(&buf[0]), 3, 0, 1)
 	return 1
 }

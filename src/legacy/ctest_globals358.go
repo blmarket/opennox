@@ -8,7 +8,7 @@ import "C"
 import "unsafe"
 
 func g358Globals() (cmTick, lastTick, sorted unsafe.Pointer) {
-	return unsafe.Pointer(&C.dword_5d4594_2487564), unsafe.Pointer(&C.dword_5d4594_2487568), unsafe.Pointer(&C.dword_5d4594_2487584)
+	return unsafe.Pointer(&dword_5d4594_2487564), unsafe.Pointer(&dword_5d4594_2487568), unsafe.Pointer(&dword_5d4594_2487584)
 }
 func g358Flags() { C.nox_xxx_mapGenSetFlags_5235F0(-100) }
 func g358Trim(r, b unsafe.Pointer) int {

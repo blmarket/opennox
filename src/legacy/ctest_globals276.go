@@ -16,15 +16,15 @@ import "C"
 import "unsafe"
 
 func ctest_focus_state() (p1 unsafe.Pointer, n1 int32, p2 unsafe.Pointer, n2 int32) {
-	return unsafe.Pointer(C.ptr_5D4594_754088), int32(C.ptr_5D4594_754088_cnt),
-		unsafe.Pointer(C.ptr_5D4594_754092), int32(C.ptr_5D4594_754092_cnt)
+	return unsafe.Pointer(ptr_5D4594_754088), int32(ptr_5D4594_754088_cnt),
+		unsafe.Pointer(ptr_5D4594_754092), int32(ptr_5D4594_754092_cnt)
 }
 
 func ctest_focus_restore(p1 unsafe.Pointer, n1 int32, p2 unsafe.Pointer, n2 int32) {
-	C.ptr_5D4594_754088 = (*C.obj_5D4594_754088_t)(p1)
-	C.ptr_5D4594_754088_cnt = C.int(n1)
-	C.ptr_5D4594_754092 = (*C.obj_5D4594_754088_t)(p2)
-	C.ptr_5D4594_754092_cnt = C.int(n2)
+	ptr_5D4594_754088 = (*C.obj_5D4594_754088_t)(p1)
+	ptr_5D4594_754088_cnt = C.int(n1)
+	ptr_5D4594_754092 = (*C.obj_5D4594_754088_t)(p2)
+	ptr_5D4594_754092_cnt = C.int(n2)
 }
 
 func ctest_nox_thing_weapon_draw(a1, dr unsafe.Pointer) int32 {

@@ -48,12 +48,12 @@ func sub_48E8E0(a1 C.int) {
 	if p.next != nil {
 		p.next.prev = p.prev
 	}
-	alloc.AsClass(C.nox_alloc_chat_1197364).FreeObjectFirst(unsafe.Pointer(p))
+	alloc.AsClass(nox_alloc_chat_1197364).FreeObjectFirst(unsafe.Pointer(p))
 }
 
 //export sub_495A20
 func sub_495A20(a1 C.int) {
-	p := (*C.nox_friend_list_t)(intPtr(C.int(C.dword_5d4594_1203864)))
+	p := (*C.nox_friend_list_t)(intPtr(C.int(dword_5d4594_1203864)))
 	if p == nil {
 		return
 	}
@@ -68,25 +68,25 @@ func sub_495A20(a1 C.int) {
 	if prev != nil {
 		prev.next = p.next
 	} else {
-		C.dword_5d4594_1203864 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
+		dword_5d4594_1203864 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
 	}
-	alloc.AsClass(C.nox_alloc_friendList_1203860).FreeObjectFirst(unsafe.Pointer(p))
+	alloc.AsClass(nox_alloc_friendList_1203860).FreeObjectFirst(unsafe.Pointer(p))
 }
 
 //export sub_4EC6A0
 func sub_4EC6A0(a1 C.int) {
 	// Removes the respawn of the object a1. (Like the C code, it reads the first respawn before
 	// its check for none.)
-	p := (*C.nox_respawn_t)(intPtr(C.int(C.dword_5d4594_1568024)))
+	p := (*C.nox_respawn_t)(intPtr(C.int(dword_5d4594_1568024)))
 	if p.obj == C.uint32_t(a1) {
-		C.dword_5d4594_1568024 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
+		dword_5d4594_1568024 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
 		if p.next != nil {
 			p.next.prev = nil
 		}
-		alloc.AsClass(C.nox_alloc_respawn_1568020).FreeObjectFirst(unsafe.Pointer(p))
+		alloc.AsClass(nox_alloc_respawn_1568020).FreeObjectFirst(unsafe.Pointer(p))
 		return
 	}
-	if C.dword_5d4594_1568024 == 0 {
+	if dword_5d4594_1568024 == 0 {
 		return
 	}
 	for p.obj != C.uint32_t(a1) {
@@ -101,7 +101,7 @@ func sub_4EC6A0(a1 C.int) {
 	if p.next != nil {
 		p.next.prev = p.prev
 	}
-	alloc.AsClass(C.nox_alloc_respawn_1568020).FreeObjectFirst(unsafe.Pointer(p))
+	alloc.AsClass(nox_alloc_respawn_1568020).FreeObjectFirst(unsafe.Pointer(p))
 }
 
 //export sub_467B00
@@ -111,7 +111,7 @@ func sub_467B00(a1, a2 C.int) C.int {
 	var cnt C.int
 	for x := C.int(0); x < C.NOX_INVENTORY_ROW_COUNT-1; x++ {
 		for i := C.int(0); i < 4; i++ {
-			cell := unsafe.Pointer(&C.nox_client_inventory_grid_1050020[int(x)+int(i)*C.NOX_INVENTORY_ROW_COUNT])
+			cell := unsafe.Pointer(&nox_client_inventory_grid_1050020[int(x)+int(i)*C.NOX_INVENTORY_ROW_COUNT])
 			n := sub_467810(i, x)
 			if n == 0 {
 				cnt++
@@ -137,7 +137,7 @@ func sub_409F40(a1 C.int) C.int {
 	if a1 == 0x2000 && nox_common_gameFlags_check_40A5C0(1056) {
 		return 1
 	}
-	return C.int(bool2int(uint32(a1)&uint32(C.dword_5d4594_3484) != 0))
+	return C.int(bool2int(uint32(a1)&uint32(dword_5d4594_3484) != 0))
 }
 
 //export sub_46FEE0
@@ -149,7 +149,7 @@ func sub_46FEE0() C.char {
 		return 0
 	}
 	i := 0
-	for memmap.Uint32(0x5D4594, 1084192+80*uintptr(i)) != uint32(C.nox_player_netCode_85319C) {
+	for memmap.Uint32(0x5D4594, 1084192+80*uintptr(i)) != uint32(nox_player_netCode_85319C) {
 		i++
 		if i >= n {
 			return 0

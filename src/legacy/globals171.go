@@ -32,21 +32,21 @@ func sub_43C650() C.int {
 	hi := uint64(memmap.Uint32(0x5D4594, 815760))
 	*memmap.PtrUint64(0x5D4594, 815756) = ((hi<<32 | uint64(v1)) + 1) % 60
 	*memmap.PtrUint64(0x5D4594, 815740) = v0
-	C.dword_5d4594_815748++
-	return C.int(C.dword_5d4594_815748)
+	dword_5d4594_815748++
+	return C.int(dword_5d4594_815748)
 }
 
 //export sub_43DA80
 func sub_43DA80() C.int {
 	// Pushes the current music (of 16 bytes) on the stack (of 6, at 815772, of the stacks of the
 	// levels at 816372) at its depth at 816368, of 6 at most (as a signed int). Whether pushed.
-	if int32(C.dword_5d4594_816368) < 6 {
-		off := 815772 + 16*(uint32(C.dword_5d4594_816368)+6*uint32(C.dword_5d4594_816372))
+	if int32(dword_5d4594_816368) < 6 {
+		off := 815772 + 16*(uint32(dword_5d4594_816368)+6*uint32(dword_5d4594_816372))
 		sub_43DD10(memmap.PtrOff(0x5D4594, uintptr(off)))
-		C.dword_5d4594_816368++
+		dword_5d4594_816368++
 		return 1
 	}
-	C.dword_5d4594_816368 = 6
+	dword_5d4594_816368 = 6
 	return 0
 }
 

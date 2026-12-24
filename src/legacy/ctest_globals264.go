@@ -33,15 +33,15 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_1599480() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1599480), int(unsafe.Sizeof(C.dword_5d4594_1599480))
+	return unsafe.Pointer(&dword_5d4594_1599480), int(unsafe.Sizeof(dword_5d4594_1599480))
 }
 
 func ctestvar_dword_5d4594_1599476() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1599476), int(unsafe.Sizeof(C.dword_5d4594_1599476))
+	return unsafe.Pointer(&dword_5d4594_1599476), int(unsafe.Sizeof(dword_5d4594_1599476))
 }
 
 func ctestvar_dword_5d4594_3835396() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_3835396), int(unsafe.Sizeof(C.dword_5d4594_3835396))
+	return unsafe.Pointer(&dword_5d4594_3835396), int(unsafe.Sizeof(dword_5d4594_3835396))
 }
 
 func ctest_nox_xxx_playerSetCustomWP_4F79A0(a1 int32, a2 int32, a3 int32) {

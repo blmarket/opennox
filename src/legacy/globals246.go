@@ -32,7 +32,7 @@ import (
 func sub_49F780(xLeft, a2 C.int) *C.int4 {
 	// Sets the clip of the draw data to its columns xLeft to a2 (of its clip, of its rows), of
 	// nox_client_copyRect_49F6F0: its result.
-	d := C.nox_draw_curDrawData_3799572
+	d := nox_draw_curDrawData_3799572
 	x := xLeft
 	if xLeft < d.clip.min_x {
 		x = d.clip.min_x
@@ -97,39 +97,39 @@ func sub_4CEED0(a1, a2 C.int) C.int {
 	} else {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(unsafe.Pointer(wd.BgImageHnd)), int(int32(x)), int(int32(y)))
 	}
-	v2 := int32(callField94(winAt(C.dword_5d4594_1523028), 16404, 0, 0))
-	v3 := flagAt(C.dword_5d4594_1523040)
+	v2 := int32(callField94(winAt(dword_5d4594_1523028), 16404, 0, 0))
+	v3 := flagAt(dword_5d4594_1523040)
 	if v2 < 0 {
 		if v3&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523040), 0)
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523040), 0)
 		}
-		if flagAt(C.dword_5d4594_1523044)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523044), 0)
+		if flagAt(dword_5d4594_1523044)&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523044), 0)
 		}
-		if flagAt(C.dword_5d4594_1523048)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523048), 0)
+		if flagAt(dword_5d4594_1523048)&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523048), 0)
 		}
 	} else {
 		if v3&8 == 0 {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523040), 1)
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523040), 1)
 		}
-		if flagAt(C.dword_5d4594_1523044)&8 == 0 && !nox_common_gameFlags_check_40A5C0(0xC000) {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523044), 1)
+		if flagAt(dword_5d4594_1523044)&8 == 0 && !nox_common_gameFlags_check_40A5C0(0xC000) {
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523044), 1)
 		}
-		if flagAt(C.dword_5d4594_1523048)&8 == 0 {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523048), 1)
+		if flagAt(dword_5d4594_1523048)&8 == 0 {
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523048), 1)
 		}
 	}
-	v4 := intPtr(C.int(callField94(winAt(C.dword_5d4594_1523032), 16413, 0, 0)))
+	v4 := intPtr(C.int(callField94(winAt(dword_5d4594_1523032), 16413, 0, 0)))
 	v5 := unsafe.Pointer(nox_xxx_wndGetFocus_46B4F0())
 	if v5 != nil && *(*uint32)(v5) == 10171 {
 		if v4 != nil && *(*uint16)(v4) != 0 {
-			if flagAt(C.dword_5d4594_1523036)&8 == 0 {
-				nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523036), 1)
+			if flagAt(dword_5d4594_1523036)&8 == 0 {
+				nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523036), 1)
 				return 1
 			}
-		} else if flagAt(C.dword_5d4594_1523036)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(C.dword_5d4594_1523036), 0)
+		} else if flagAt(dword_5d4594_1523036)&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523036), 0)
 		}
 	}
 	return 1
@@ -170,25 +170,25 @@ func nox_xxx_guiServerOptionsHide_4597E0(a1 C.int) *C.int {
 	// and its windows (of sub_4BE610 and sub_4AD820, and the ones at 1046532, 1045516, 1046528 and
 	// 1046536, reset). For a1, it frees the list at 1045956 (of its first item, freed, as its
 	// result) and sets the flag at 129656 of 0x587000; else its result is nil.
-	if C.dword_5d4594_1046492 != 0 {
+	if dword_5d4594_1046492 != 0 {
 		focus := nox_xxx_wndGetFocus_46B4F0()
-		if nox_window_is_child(winAt(C.dword_5d4594_1046492), focus) != 0 {
+		if nox_window_is_child(winAt(dword_5d4594_1046492), focus) != 0 {
 			nox_xxx_windowFocus_46B500(nil)
 		}
-		nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1046492))
-		C.dword_5d4594_1046492 = 0
+		nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1046492))
+		dword_5d4594_1046492 = 0
 		sub_456D60(0)
 		sub_4BE610()
-		C.dword_5d4594_1046532 = 0
+		dword_5d4594_1046532 = 0
 		sub_4557D0(0)
-		C.dword_5d4594_1046528 = 0
+		dword_5d4594_1046528 = 0
 		sub_4AD820()
-		C.dword_5d4594_1046536 = 0
+		dword_5d4594_1046536 = 0
 	}
 	if a1 == 0 {
 		return nil
 	}
 	res := sub_57ADF0((*C.int)(memmap.PtrOff(0x5D4594, 1045956)))
-	C.dword_587000_129656 = 1
+	dword_587000_129656 = 1
 	return res
 }

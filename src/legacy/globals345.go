@@ -30,7 +30,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_chest_4EDF00
 func nox_xxx_chest_4EDF00(a1, a2 C.int) {
 	if a1 == 0 || a2 == 0 {
 		return
@@ -172,7 +171,6 @@ func nox_xxx_chest_4EDF00(a1, a2 C.int) {
 	}
 }
 
-//export nox_xxx_unitDamageClear_4EE5E0
 func nox_xxx_unitDamageClear_4EE5E0(unitp *C.nox_object_t, damageAmount C.int) {
 	if unitp == nil {
 		return
@@ -223,7 +221,6 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *C.nox_object_t, damageAmount C.int) {
 	}
 }
 
-//export nox_xxx_activatePoison_4EE7E0
 func nox_xxx_activatePoison_4EE7E0(a1, a2, a3 C.int) C.int {
 	if a1 == 0 {
 		return 0
@@ -277,7 +274,6 @@ func nox_xxx_activatePoison_4EE7E0(a1, a2, a3 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_playerManaAdd_4EEB80
 func nox_xxx_playerManaAdd_4EEB80(unitp *C.nox_object_t, amount C.short) C.ushort {
 	p := unsafe.Pointer(unitp)
 	result := uint16(uintptr(p))
@@ -301,7 +297,6 @@ func nox_xxx_playerManaAdd_4EEB80(unitp *C.nox_object_t, amount C.short) C.ushor
 	return C.ushort(result)
 }
 
-//export nox_xxx_playerManaSub_4EEBF0
 func nox_xxx_playerManaSub_4EEBF0(unit, amount C.int) *C.uint32_t {
 	p := intPtr(unit)
 	result := (*C.uint32_t)(p)
@@ -327,7 +322,6 @@ func nox_xxx_playerManaSub_4EEBF0(unit, amount C.int) *C.uint32_t {
 	return result
 }
 
-//export nox_xxx_playerManaRefresh_4EECF0
 func nox_xxx_playerManaRefresh_4EECF0(unit C.int) *C.uint32_t {
 	p := intPtr(unit)
 	result := (*C.uint32_t)(p)
@@ -342,7 +336,6 @@ func nox_xxx_playerManaRefresh_4EECF0(unit C.int) *C.uint32_t {
 	return result
 }
 
-//export nox_xxx_abilGivePlayerAll_4EED40
 func nox_xxx_abilGivePlayerAll_4EED40(a1 C.int, a2 C.char, a3 C.int) {
 	if a1 == 0 || int8(a2) <= 0 {
 		return
@@ -366,7 +359,6 @@ func float4Arr(f C.float4) [4]float32 {
 	return [4]float32{float32(f.field_0), float32(f.field_4), float32(f.field_8), float32(f.field_C)}
 }
 
-//export nox_xxx_plrReadVals_4EEDC0
 func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	const maxLevel = 10
 	p2 := unsafe.Pointer(a1p)
@@ -446,7 +438,6 @@ func nox_xxx_plrReadVals_4EEDC0(a1p *C.nox_object_t, a2 C.int) C.int {
 	return result
 }
 
-//export sub_4EF140
 func sub_4EF140(a1 C.int) C.int {
 	const maxLevel = 10
 	p1 := intPtr(a1)
@@ -471,7 +462,6 @@ func sub_4EF140(a1 C.int) C.int {
 	return nox_xxx_plrReadVals_4EEDC0((*C.nox_object_t)(p1), 0)
 }
 
-//export sub_4EF410
 func sub_4EF410(a1 C.int, a2 C.uchar) {
 	const maxLevel = 10
 	p1 := intPtr(a1)

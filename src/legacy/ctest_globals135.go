@@ -17,7 +17,7 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_1303508() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1303508), int(unsafe.Sizeof(C.dword_5d4594_1303508))
+	return unsafe.Pointer(&dword_5d4594_1303508), int(unsafe.Sizeof(dword_5d4594_1303508))
 }
 
 func ctest_sub_40A230() int32 {

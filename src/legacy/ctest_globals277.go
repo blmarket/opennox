@@ -128,57 +128,57 @@ func ctest_277_dummy_draw_calls_reset() {
 }
 
 func ctestvar_dword_5d4594_1305680_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1305680))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1305680))
 }
 
 func ctestvar_dword_5d4594_1305684_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1305684))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1305684))
 }
 
 func ctestvar_dword_5d4594_1303452_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1303452))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1303452))
 }
 
 func ctestvar_dword_5d4594_1045460_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045460))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045460))
 }
 
 func ctestvar_dword_5d4594_1045464_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045464))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045464))
 }
 
 func ctestvar_dword_5d4594_1045468_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045468))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045468))
 }
 
 func ctestvar_dword_5d4594_1313740_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1313740))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1313740))
 }
 
 func ctestvar_dword_5d4594_1313816_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1313816))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1313816))
 }
 
 func ctestvar_dword_5d4594_2523776_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_2523776))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_2523776))
 }
 
 func ctestvar_dword_5d4594_2523780_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_2523780))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_2523780))
 }
 
 func ctestvar_dword_5d4594_2523804_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_2523804))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_2523804))
 }
 
 func ctestvar_dword_8531A0_2576_277() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_8531A0_2576))
+	return (*uint32)(unsafe.Pointer(&dword_8531A0_2576))
 }
 
 func ctestvar_nox_win_width_277() *int32 {
-	return (*int32)(unsafe.Pointer(&C.nox_win_width))
+	return (*int32)(unsafe.Pointer(&nox_win_width))
 }
 
 func ctestvar_nox_win_height_277() *int32 {
-	return (*int32)(unsafe.Pointer(&C.nox_win_height))
+	return (*int32)(unsafe.Pointer(&nox_win_height))
 }

@@ -122,10 +122,10 @@ func nox_xxx_client_57B400(a1 C.int) C.int {
 		v1 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Glyph")))
 		*memmap.PtrUint32(0x5D4594, 2523876) = v1
 	}
-	if C.dword_8531A0_2576 == 0 {
+	if dword_8531A0_2576 == 0 {
 		return 0
 	}
-	pl := intPtr(C.int(C.dword_8531A0_2576))
+	pl := intPtr(C.int(dword_8531A0_2576))
 	if AsDrawableP(intPtr(a1)).TypeIDVal != v1 || uint8(AsPlayerP(pl).PlayerClass()) == 1 {
 		return 1
 	}

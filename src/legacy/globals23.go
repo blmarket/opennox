@@ -64,73 +64,73 @@ func destroyWinIf(v *C.uint32_t) C.int {
 
 //export nox_xxx_quitDialogNo_445B30
 func nox_xxx_quitDialogNo_445B30() C.int {
-	return C.int(nox_xxx_wndSetCaptureMain_46ADC0(C.nox_wnd_quitMenu_825760))
+	return C.int(nox_xxx_wndSetCaptureMain_46ADC0(nox_wnd_quitMenu_825760))
 }
 
 //export sub_445770
 func sub_445770() C.int {
-	return destroyWin(&C.dword_5d4594_825744)
+	return destroyWin(&dword_5d4594_825744)
 }
 
 //export sub_49B490
 func sub_49B490() C.int {
-	return destroyWin(&C.dword_5d4594_1303452)
+	return destroyWin(&dword_5d4594_1303452)
 }
 
 //export sub_4C34A0
 func sub_4C34A0() C.int {
-	return destroyWin(&C.dword_5d4594_1321216)
+	return destroyWin(&dword_5d4594_1321216)
 }
 
 //export sub_4AE3B0
 func sub_4AE3B0() C.int {
-	return destroyWin(&C.dword_5d4594_1309820)
+	return destroyWin(&dword_5d4594_1309820)
 }
 
 //export sub_479D10
 func sub_479D10() C.int {
-	nox_xxx_windowDestroyMB_46C4E0((*nox_window)(C.dword_5d4594_1123524))
-	C.dword_5d4594_1123524 = nil
-	C.dword_5d4594_1123520 = 0
+	nox_xxx_windowDestroyMB_46C4E0((*nox_window)(dword_5d4594_1123524))
+	dword_5d4594_1123524 = nil
+	dword_5d4594_1123520 = 0
 	return 0
 }
 
 //export nox_xxx_closeP2PTradeWnd_4C12A0
 func nox_xxx_closeP2PTradeWnd_4C12A0() C.int {
-	destroyWin(&C.dword_5d4594_1320940)
-	C.dword_5d4594_1320964 = 0
+	destroyWin(&dword_5d4594_1320940)
+	dword_5d4594_1320964 = 0
 	return 0
 }
 
 //export sub_4A2890
 func sub_4A2890() C.int {
-	res := C.int(C.dword_5d4594_1307716)
+	res := C.int(dword_5d4594_1307716)
 	if res != 0 {
-		res = destroyWin(&C.dword_5d4594_1307716)
+		res = destroyWin(&dword_5d4594_1307716)
 	}
 	return res
 }
 
 //export sub_4AB470
 func sub_4AB470() C.int {
-	nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1309748))
-	nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1309756))
-	C.dword_5d4594_1309756 = 0
-	C.dword_5d4594_1309748 = 0
+	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1309748))
+	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1309756))
+	dword_5d4594_1309756 = 0
+	dword_5d4594_1309748 = 0
 	return 0
 }
 
 //export sub_455EE0
 func sub_455EE0() C.int {
-	res := destroyWinIf(&C.dword_5d4594_1045604)
+	res := destroyWinIf(&dword_5d4594_1045604)
 	*memmap.PtrUint32(0x5D4594, 1045608) = 0
 	return res
 }
 
 //export sub_456240
 func sub_456240() C.int {
-	res := destroyWinIf(&C.dword_5d4594_1045636)
-	C.dword_5d4594_1045640 = 0
+	res := destroyWinIf(&dword_5d4594_1045636)
+	dword_5d4594_1045640 = 0
 	return res
 }
 
@@ -138,21 +138,21 @@ func sub_456240() C.int {
 func sub_4557D0(a1 C.int) C.int {
 	res := a1
 	if a1 != 0 {
-		return destroyWinIf(&C.dword_5d4594_1045516)
+		return destroyWinIf(&dword_5d4594_1045516)
 	}
-	C.dword_5d4594_1045516 = 0
+	dword_5d4594_1045516 = 0
 	return res
 }
 
 //export sub_460660
 func sub_460660() C.int {
 	// Releases the capture of the window, and clears it with the two others, if any of them.
-	res := C.int(C.dword_5d4594_1049532)
-	if C.dword_5d4594_1049532 != 0 || memmap.Uint32(0x5D4594, 1047928) != 0 || C.dword_5d4594_1047932 != 0 {
-		nox_xxx_wndClearCaptureMain_46ADE0(winAt(C.dword_5d4594_1049532))
-		C.dword_5d4594_1049532 = 0
+	res := C.int(dword_5d4594_1049532)
+	if dword_5d4594_1049532 != 0 || memmap.Uint32(0x5D4594, 1047928) != 0 || dword_5d4594_1047932 != 0 {
+		nox_xxx_wndClearCaptureMain_46ADE0(winAt(dword_5d4594_1049532))
+		dword_5d4594_1049532 = 0
 		*memmap.PtrUint32(0x5D4594, 1047928) = 0
-		C.dword_5d4594_1047932 = 0
+		dword_5d4594_1047932 = 0
 		res = 1
 	}
 	return res
@@ -160,40 +160,40 @@ func sub_460660() C.int {
 
 //export sub_46A860
 func sub_46A860() C.int {
-	res := C.int(C.dword_5d4594_1064856)
+	res := C.int(dword_5d4594_1064856)
 	if res != 0 {
-		res = destroyWin(&C.dword_5d4594_1064856)
+		res = destroyWin(&dword_5d4594_1064856)
 	}
-	C.dword_5d4594_1064860 = 0
-	C.dword_5d4594_1064864 = 0
-	C.dword_5d4594_1064868 = 0
+	dword_5d4594_1064860 = 0
+	dword_5d4594_1064864 = 0
+	dword_5d4594_1064868 = 0
 	*memmap.PtrUint32(0x5D4594, 1064872) = 0
 	return res
 }
 
 //export sub_4C4220
 func sub_4C4220() C.int {
-	nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1321228))
-	nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1321232))
-	C.dword_5d4594_1321228 = 0
-	C.dword_5d4594_1321232 = 0
-	C.dword_5d4594_1321236 = nil
-	C.dword_5d4594_1321240 = nil
-	C.dword_5d4594_1321244 = nil
-	C.dword_5d4594_1321248 = nil
+	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1321228))
+	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1321232))
+	dword_5d4594_1321228 = 0
+	dword_5d4594_1321232 = 0
+	dword_5d4594_1321236 = nil
+	dword_5d4594_1321240 = nil
+	dword_5d4594_1321244 = nil
+	dword_5d4594_1321248 = nil
 	return 0
 }
 
 //export sub_48D450
 func sub_48D450() C.int {
 	// Destroys the window (out of the stack of windows and of the capture), and clears its values.
-	win := winAt(C.dword_5d4594_1197312)
+	win := winAt(dword_5d4594_1197312)
 	nox_xxx_wnd_46C6E0(win)
 	nox_xxx_wndClearCaptureMain_46ADE0(win)
 	nox_xxx_windowDestroyMB_46C4E0(win)
 	for _, v := range []*C.uint32_t{
-		&C.dword_5d4594_1197312, &C.dword_5d4594_1197316, &C.dword_5d4594_1197320, &C.dword_5d4594_1197324,
-		&C.dword_5d4594_1197328, &C.dword_5d4594_1197332, &C.dword_5d4594_1197336,
+		&dword_5d4594_1197312, &dword_5d4594_1197316, &dword_5d4594_1197320, &dword_5d4594_1197324,
+		&dword_5d4594_1197328, &dword_5d4594_1197332, &dword_5d4594_1197336,
 	} {
 		*v = 0
 	}

@@ -38,27 +38,27 @@ import (
 
 //export sub_49FF20
 func sub_49FF20() *C.uint32_t {
-	if C.dword_5d4594_1305788 == 0 {
+	if dword_5d4594_1305788 == 0 {
 		return nil
 	}
 	res := sub_421B10()
-	C.dword_5d4594_1305788 = 0
+	dword_5d4594_1305788 = 0
 	return res
 }
 
 //export sub_56F3B0
 func sub_56F3B0() *C.uint32_t {
-	p := (*C.nox_protection_t)(intPtr(C.int(C.dword_5d4594_2516344)))
+	p := (*C.nox_protection_t)(intPtr(C.int(dword_5d4594_2516344)))
 	for p != nil {
 		next := p.next
 		C.free(unsafe.Pointer(p))
 		p = next
 	}
-	C.dword_5d4594_2516328 = 0
+	dword_5d4594_2516328 = 0
 	*memmap.PtrUint16(0x587000, 311204) = 0
-	C.dword_5d4594_2516348 = 0
-	C.dword_5d4594_2516352 = 0
-	C.dword_5d4594_2516344 = 0
+	dword_5d4594_2516348 = 0
+	dword_5d4594_2516352 = 0
+	dword_5d4594_2516344 = 0
 	return (*C.uint32_t)(unsafe.Pointer(p))
 }
 
@@ -72,16 +72,16 @@ func sub_56F510(a1 C.int) C.int {
 	if p.prev != nil {
 		p.prev.next = p.next
 	} else {
-		C.dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
+		dword_5d4594_2516344 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
 	}
 	if p.next != nil {
 		p.next.prev = p.prev
 	} else {
-		C.dword_5d4594_2516352 = C.uint32_t(uintptr(unsafe.Pointer(p.prev)))
+		dword_5d4594_2516352 = C.uint32_t(uintptr(unsafe.Pointer(p.prev)))
 	}
-	C.dword_5d4594_2516328 ^= p.key
+	dword_5d4594_2516328 ^= p.key
 	*memmap.PtrUint16(0x587000, 311204)--
-	C.dword_5d4594_2516328 ^= p.value
+	dword_5d4594_2516328 ^= p.value
 	C.free(unsafe.Pointer(p))
 	return 1
 }
@@ -96,9 +96,9 @@ func sub_4289D0(a1 *unsafe.Pointer) unsafe.Pointer {
 	}
 	f := (*fontBufs14)(unsafe.Pointer(a1))
 	if arr := intPtr(C.int(f.Arr)); arr != nil {
-		for i := uint32(0); i < uint32(C.dword_5d4594_741332); i++ {
-			C.free(unsafe.Slice((*unsafe.Pointer)(arr), uint32(C.dword_5d4594_741332))[i])
-			unsafe.Slice((*uint32)(arr), uint32(C.dword_5d4594_741332))[i] = 0
+		for i := uint32(0); i < uint32(dword_5d4594_741332); i++ {
+			C.free(unsafe.Slice((*unsafe.Pointer)(arr), uint32(dword_5d4594_741332))[i])
+			unsafe.Slice((*uint32)(arr), uint32(dword_5d4594_741332))[i] = 0
 		}
 		C.free(arr)
 		f.Arr = 0
@@ -149,7 +149,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 		return res
 	}
 	head := func() *C.nox_journalQuest_t {
-		return (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272)))
+		return (*C.nox_journalQuest_t)(intPtr(C.int(dword_5d4594_1570272)))
 	}
 	v3 := uint32(C.strlen(buf)) + 1
 	bufS := unsafe.Slice(buf, int(v3))
@@ -216,7 +216,7 @@ func sub_41F4B0() C.int {
 		_    [16]byte
 		Next uint32
 	}
-	for p := intPtr(C.int(C.dword_5d4594_531648)); p != nil; {
+	for p := intPtr(C.int(dword_5d4594_531648)); p != nil; {
 		node := (*dialogListNode14)(p)
 		next := intPtr(C.int(node.Next))
 		if b := intPtr(C.int(node.Buf)); b != nil {
@@ -225,9 +225,9 @@ func sub_41F4B0() C.int {
 		C.free(p)
 		p = next
 	}
-	C.dword_5d4594_531648 = 0
-	C.dword_5d4594_531652 = 0
-	C.dword_5d4594_531656 = 0
+	dword_5d4594_531648 = 0
+	dword_5d4594_531652 = 0
+	dword_5d4594_531656 = 0
 	res := sub_41E2F0()
 	if res == 7 {
 		res = sub_41DA70(sub_41E2F0(), 11)
@@ -251,9 +251,9 @@ func sub_41EC30() C.int {
 		_    [36]byte
 		Next uint32
 	}
-	C.dword_5d4594_529332 = 0
-	C.dword_5d4594_529336 = 0
-	for p := (*dialogGroup14)(intPtr(C.int(C.dword_5d4594_529316))); p != nil; p = (*dialogGroup14)(intPtr(C.int(p.Next))) {
+	dword_5d4594_529332 = 0
+	dword_5d4594_529336 = 0
+	for p := (*dialogGroup14)(intPtr(C.int(dword_5d4594_529316))); p != nil; p = (*dialogGroup14)(intPtr(C.int(p.Next))) {
 		for it := intPtr(C.int(p.Head)); it != nil; {
 			item := (*dialogItem14)(it)
 			next := intPtr(C.int(item.Next))
@@ -271,6 +271,6 @@ func sub_41EC30() C.int {
 	if res == 7 {
 		res = sub_41DA70(sub_41E2F0(), 10)
 	}
-	C.dword_5d4594_529340 = 0
+	dword_5d4594_529340 = 0
 	return res
 }

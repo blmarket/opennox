@@ -42,7 +42,7 @@ func sub_4560D0(a1, a2 C.int) C.int {
 func sub_479CB0(a1, a2 C.int) C.int {
 	// The image of the draw data a2 (at 24) at the offset of the screen from its default size.
 	img := (*nox_video_bag_image_t)(unsafe.Pointer(asWindowDataP(intPtr(a2)).BgImageHnd))
-	nox_client_drawImageAt_47D2C0(img, int(C.nox_win_width-C.NOX_DEFAULT_WIDTH), int(C.nox_win_height-C.NOX_DEFAULT_HEIGHT))
+	nox_client_drawImageAt_47D2C0(img, int(nox_win_width-C.NOX_DEFAULT_WIDTH), int(nox_win_height-C.NOX_DEFAULT_HEIGHT))
 	return 1
 }
 

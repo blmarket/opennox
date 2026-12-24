@@ -7,8 +7,8 @@ extern uint32_t dword_5d4594_3835392, dword_5d4594_3835372;
 import "C"
 import "unsafe"
 
-func g359Sequence() (unsafe.Pointer, int)  { return unsafe.Pointer(&C.dword_5d4594_3835392), 4 }
-func g359Variation() (unsafe.Pointer, int) { return unsafe.Pointer(&C.dword_5d4594_3835372), 4 }
+func g359Sequence() (unsafe.Pointer, int)  { return unsafe.Pointer(&dword_5d4594_3835392), 4 }
+func g359Variation() (unsafe.Pointer, int) { return unsafe.Pointer(&dword_5d4594_3835372), 4 }
 func g359Wall(p unsafe.Pointer) int        { return int(C.sub_526E60((*C.float)(p))) }
 func g359Lookup(p, out unsafe.Pointer) int { return int(C.sub_526DD0((*C.float2)(p), (*C.int)(out))) }
 func g359Delete(p unsafe.Pointer) int      { return int(C.sub_527030((*C.float2)(p))) }

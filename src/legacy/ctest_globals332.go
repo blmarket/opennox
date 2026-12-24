@@ -56,10 +56,10 @@ func g332DmgStats() (int32, int32) {
 	return int32(C.g332_get_dmg_calls()), int32(C.g332_get_dmg_sum())
 }
 func g332SetTraceGlobals(dist float32, hit, tgt uint32) {
-	C.dword_5d4594_2488652 = C.uint32_t(math.Float32bits(dist))
-	C.dword_5d4594_2488656 = C.uint32_t(hit)
-	C.dword_5d4594_2488660 = C.uint32_t(tgt)
+	dword_5d4594_2488652 = C.uint32_t(math.Float32bits(dist))
+	dword_5d4594_2488656 = C.uint32_t(hit)
+	dword_5d4594_2488660 = C.uint32_t(tgt)
 }
 func g332GetTraceGlobals() (float32, uint32, uint32) {
-	return math.Float32frombits(uint32(C.dword_5d4594_2488652)), uint32(C.dword_5d4594_2488656), uint32(C.dword_5d4594_2488660)
+	return math.Float32frombits(uint32(dword_5d4594_2488652)), uint32(dword_5d4594_2488656), uint32(dword_5d4594_2488660)
 }

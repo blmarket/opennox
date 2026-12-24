@@ -17,11 +17,11 @@ func ctest_nox_xxx_netOnPacketRecvCli_48EA70_switch(a1, op int32, data unsafe.Po
 }
 
 func ctestvar_nox_client_fadeObjects_80836_304() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_client_fadeObjects_80836), int(unsafe.Sizeof(C.nox_client_fadeObjects_80836))
+	return unsafe.Pointer(&nox_client_fadeObjects_80836), int(unsafe.Sizeof(nox_client_fadeObjects_80836))
 }
 
 func ctestvar_dword_5d4594_1200804_304() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1200804), int(unsafe.Sizeof(C.dword_5d4594_1200804))
+	return unsafe.Pointer(&dword_5d4594_1200804), int(unsafe.Sizeof(dword_5d4594_1200804))
 }
 
 func ctest_nox_xxx_cliGamedataGet_416590_304(idx int32) unsafe.Pointer {
@@ -33,5 +33,5 @@ func ctestfn_nox_xxx_sprite_4CA540_304() unsafe.Pointer {
 }
 
 func ctestvar_dword_5d4594_251560_304() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_251560), int(unsafe.Sizeof(C.dword_5d4594_251560))
+	return unsafe.Pointer(&dword_5d4594_251560), int(unsafe.Sizeof(dword_5d4594_251560))
 }

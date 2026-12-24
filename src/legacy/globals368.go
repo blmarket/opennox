@@ -129,13 +129,13 @@ func nox_xxx_castLock_52CE90(id, owner, caster, source C.int) C.int {
 	obj := (*nox_object_t)(intPtr(caster))
 	center := asObjectS(obj).Pos()
 	extent := types.Ptf(150, 150)
-	C.dword_5d4594_2487708 = 0
+	dword_5d4594_2487708 = 0
 	*memmap.PtrUint32(0x5D4594, 2487704) = math.Float32bits(1e8)
 	GetServer().S().Map.EachObjInRect(types.Rectf{Min: center.Sub(extent), Max: center.Add(extent)}, func(it *server.Object) bool {
 		sub_52CF90(C.int(uintptr(it.CObj())), source)
 		return true
 	})
-	door := C.int(C.dword_5d4594_2487708)
+	door := C.int(dword_5d4594_2487708)
 	if door == 0 {
 		return 0
 	}
@@ -151,7 +151,6 @@ func nox_xxx_castLock_52CE90(id, owner, caster, source C.int) C.int {
 	return 1
 }
 
-//export sub_52CF90
 func sub_52CF90(unit, source C.int) {
 	p := intPtr(unit)
 	if uint8(AsObjectP(p).ObjClass)&0x80 == 0 {
@@ -166,7 +165,7 @@ func sub_52CF90(unit, source C.int) {
 	start := asObjectS((*nox_object_t)(intPtr(source))).Pos()
 	end := types.Ptf(AsObjectP(p).PosVec.X+float32(delta.field_0)*0.5, AsObjectP(p).PosVec.Y+float32(delta.field_4)*0.5)
 	if GetServer().S().MapTraceRayAt(start, end, nil, nil, 0) {
-		C.dword_5d4594_2487708 = C.uint32_t(unit)
+		dword_5d4594_2487708 = C.uint32_t(unit)
 		*best = dist
 	}
 }

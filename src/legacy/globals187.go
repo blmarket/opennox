@@ -32,11 +32,11 @@ func sub_454120() C.char {
 	// at 1045480) from its first one shown, and hides the ones of no titles. Sets their flag 4 (of
 	// their draw data, at 36) for the spells of the titles set in the flags of the spells (at
 	// 1045488), and clears it of the others. The low byte of the flags of the last one.
-	lst := (*gui.ScrollListBoxData)(winAt(C.dword_5d4594_1045480).widget_data)
+	lst := (*gui.ScrollListBoxData)(winAt(dword_5d4594_1045480).widget_data)
 	v1 := 524 * uint32(sub_4A4800(C.int(uintptr(unsafe.Pointer(lst)))))
 	var v6 uint32
 	for v0 := 1120; v0 <= 1133; v0++ {
-		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045484), v0)
+		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045484), v0)
 		v3 := 0
 		// (The title of none only at the end of the memory, as in C.)
 		if it := uint32(uintptr(unsafe.Pointer(lst.Items))) + v1; it != 0xFFFFFFFC {
@@ -71,15 +71,15 @@ func sub_453750() C.char {
 	// at 1045460, as a signed int), and hides the others. Sets the flag 4 (of their draw data, at
 	// 36) of the shown ones for the objects set (sub_453080), and clears it of the others. The low
 	// byte of the flags of the last one, or of the result of its hide.
-	v0 := int32(sub_4A4800(C.int(uintptr(winAt(C.dword_5d4594_1045464).widget_data))))
+	v0 := int32(sub_4A4800(C.int(uintptr(winAt(dword_5d4594_1045464).widget_data))))
 	var v4 uint32
 	for i := 1520; i <= 1533; i++ {
-		j := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045468), i)
+		j := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045468), i)
 		// (Of the indexes below 32: the C code shifts by them.)
 		for (1<<uint32(v0))&0x33 != 0 {
 			v0++
 		}
-		if v0 >= int32(memmap.Uint32(0x5D4594, uintptr(1045472+4*uint32(C.dword_5d4594_1045460)))) {
+		if v0 >= int32(memmap.Uint32(0x5D4594, uintptr(1045472+4*uint32(dword_5d4594_1045460)))) {
 			v4 = uint32(nox_window_set_hidden(j, 1))
 		} else {
 			nox_window_set_hidden(j, 0)
@@ -102,10 +102,10 @@ func sub_459560(a1 C.int) C.int {
 	// Moves the buttons of the modes (of the ids 10161 to 10163, of the window at 1046492) other
 	// than a1, then the one of a1, to the end of the children of the parent of the one of a1 (at
 	// 396), or of the windows of the top of none.
-	v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1046492), int(a1))
+	v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1046492), int(a1))
 	v2 := v1.parent
 	move := func(id int) {
-		w := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1046492), id)
+		w := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1046492), id)
 		sub_46B120(w, nil)
 		sub_46B120(w, v2)
 	}
@@ -149,20 +149,20 @@ func sub_46F8F0(a1, a2 C.int) *wchar2_t {
 	}
 	sub_46DC60(win(1090060), 9, load("player", 189))
 	sub_46DC60(win(1090068), 9, text(147188))
-	if C.dword_5d4594_1090120 == 1 {
+	if dword_5d4594_1090120 == 1 {
 		sub_46DC60(win(1090076), 9, load("LivesHeading", 193))
 	} else {
 		sub_46DC60(win(1090076), 9, load("class", 195))
 	}
 	switch {
-	case C.dword_5d4594_1090120 == 5:
+	case dword_5d4594_1090120 == 5:
 		sub_46DC60(win(1090084), 9, load("rank", 199))
-	case C.dword_5d4594_1090120 == 1:
+	case dword_5d4594_1090120 == 1:
 		sub_46DC60(win(1090084), 9, load("HealthHeading", 201))
 	default:
 		sub_46DC60(win(1090084), 9, load("score", 203))
 	}
-	if C.dword_5d4594_1090120 == 1 {
+	if dword_5d4594_1090120 == 1 {
 		return sub_46DC60(win(1090092), 9, load("class", 207))
 	}
 	return sub_46DC60(win(1090092), 9, load("ping", 209))
@@ -178,7 +178,7 @@ func sub_4BDF90(a1 *C.int) C.int {
 	sub_4535E0(&s[11])
 	sub_4535F0(s[12])
 	var result C.int
-	if fnc := *memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(C.dword_5d4594_1316704))); fnc != nil {
+	if fnc := *memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(dword_5d4594_1316704))); fnc != nil {
 		result = C.int(ccall.CallIntVoid(fnc))
 	}
 	return result

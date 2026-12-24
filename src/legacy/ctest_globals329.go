@@ -55,5 +55,5 @@ func g329ResetDmg()           { C.g329_reset_dmg() }
 func g329DmgStats() (int32, int32, int32) {
 	return int32(C.g329_get_dmg_calls()), int32(C.g329_get_dmg_sum()), int32(C.g329_get_dmg_last_type())
 }
-func g329SetPlasmaTgt(v uint32) { C.dword_5d4594_2487932 = C.uint32_t(v) }
-func g329GetPlasmaTgt() uint32  { return uint32(C.dword_5d4594_2487932) }
+func g329SetPlasmaTgt(v uint32) { dword_5d4594_2487932 = C.uint32_t(v) }
+func g329GetPlasmaTgt() uint32  { return uint32(dword_5d4594_2487932) }

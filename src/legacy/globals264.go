@@ -59,7 +59,7 @@ func nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3 C.int) {
 func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
 	v3 := unsafe.Pointer(a1p)
 	target := AsObjectP(v3)
-	for v2 := (*C.nox_magic_entity_t)(intPtr(C.int(C.dword_5d4594_1569672))); v2 != nil; {
+	for v2 := (*C.nox_magic_entity_t)(intPtr(C.int(dword_5d4594_1569672))); v2 != nil; {
 		v4 := intPtr(C.int(v2.caster))
 		v6 := float64(AsObjectP(v4).PosVec.X) - float64(target.PosVec.X)
 		v7 := float64(AsObjectP(v4).PosVec.Y) - float64(target.PosVec.Y)
@@ -84,10 +84,10 @@ func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
 			if v11 != nil {
 				v11.next = v2.next
 			} else {
-				C.dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(v2.next)))
+				dword_5d4594_1569672 = C.uint32_t(uintptr(unsafe.Pointer(v2.next)))
 			}
 			v12 := v2.next
-			nox_alloc_class_free_obj_first((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668), unsafe.Pointer(v2))
+			nox_alloc_class_free_obj_first((*C.nox_alloc_class)(nox_alloc_magicEnt_1569668), unsafe.Pointer(v2))
 			v2 = v12
 		} else {
 			v2 = v2.next
@@ -169,7 +169,7 @@ func sub_504910(a1, a2 C.int) C.int {
 		Obj  unsafe.Pointer
 		Next *prefabObjNode
 	}
-	v2 := (*prefabObjNode)(C.dword_5d4594_1599540)
+	v2 := (*prefabObjNode)(dword_5d4594_1599540)
 	if v2 != nil {
 		v4 := float32(float64(int32(a1)))
 		v5 := float32(float64(int32(a2)))
@@ -250,7 +250,7 @@ func nox_xxx_updateNPCAnimData_50A850(a1p *nox_object_t) C.char {
 
 //export sub_50D8D0
 func sub_50D8D0() {
-	for v0 := (*C.nox_spawn_t)(intPtr(C.int(C.dword_5d4594_2386212))); v0 != nil; {
+	for v0 := (*C.nox_spawn_t)(intPtr(C.int(dword_5d4594_2386212))); v0 != nil; {
 		v1 := v0.next
 		v2 := 1
 		for v3 := nox_xxx_getFirstPlayerUnit_4DA7C0(); v3 != nil; v3 = nox_xxx_getNextPlayerUnit_4DA7F0(v3) {

@@ -55,9 +55,9 @@ func nox_xxx_collideExit_4E9090(a1, a2, a3 C.int) {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
 	s := GetServer().S()
-	if C.dword_5d4594_1567960 == 0 {
+	if dword_5d4594_1567960 == 0 {
 		cs, freeCs := alloc.CString("Glyph")
-		C.dword_5d4594_1567960 = C.uint32_t(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		dword_5d4594_1567960 = C.uint32_t(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
 		freeCs()
 	}
 	if a2 == 0 || byte(AsObjectP(p2).ObjClass)&4 == 0 {
@@ -86,7 +86,7 @@ func nox_xxx_collideExit_4E9090(a1, a2, a3 C.int) {
 	}
 	if uint8(asPlayerUpdate(v5).Player.PlayerClass()) == 1 {
 		for it := AsObjectP(p2).Field129; it != nil; it = it.Field128 {
-			if uint32(it.TypeInd) == uint32(C.dword_5d4594_1567960) && it.InvHolder == nil {
+			if uint32(it.TypeInd) == uint32(dword_5d4594_1567960) && it.InvHolder == nil {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(unsafe.Pointer(it)))
 				v8 := uint8(asPlayerUpdate(v5).CurTraps)
 				if v8 != 0 {
@@ -209,7 +209,7 @@ func nox_xxx_spellFlyCollide_4E9500(a1, a2 C.int, a3 *C.float) {
 		} else if st88 == 1 && nox_common_mapPlrActionToStateId_4FA2B0((*C.nox_object_t)(p2)) == 45 {
 			v10 := uint8(asPlayerUpdate(v6).Player.ArmorEquip >> 24)
 			if v10 == 1 || v10 == 2 {
-				if C.gameex_flags&0x10 != 0 {
+				if gameex_flags&0x10 != 0 {
 					checkShield = true
 				} else {
 					skipSword = true
@@ -224,7 +224,7 @@ func nox_xxx_spellFlyCollide_4E9500(a1, a2 C.int, a3 *C.float) {
 				return
 			}
 		}
-		if !skipSword && (st88 == 13 || (st88 == 0 && C.gameex_flags&0x4 != 0)) {
+		if !skipSword && (st88 == 13 || (st88 == 0 && gameex_flags&0x4 != 0)) {
 			v7 := asPlayerUpdate(v6).Player.WeaponEquip
 			if v7&0x400 != 0 && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), C.int(int16(uint16(AsObjectP(p2).Direction1))), (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))&1 != 0 {
 				v8 := nox_common_randomInt_415FA0(18, 20)
@@ -407,12 +407,12 @@ func nox_xxx_collideChest_4E9C40(a1 *C.uint32_t, a2 C.int) {
 			}
 		}
 		if !found {
-			if uint64(nox_platform_get_ticks())-uint64(C.qword_5d4594_1567940) > 0x5DC {
+			if uint64(nox_platform_get_ticks())-uint64(qword_5d4594_1567940) > 0x5DC {
 				nox_xxx_aud_501960(1012, (*C.nox_object_t)(p1), 0, 0)
 				cs, freeCs := alloc.CString("objcoll.c:ChestLockedSilver")
 				nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
 				freeCs()
-				C.qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
+				qword_5d4594_1567940 = C.uint64_t(nox_platform_get_ticks())
 			}
 			return
 		}

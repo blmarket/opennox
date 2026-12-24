@@ -94,8 +94,8 @@ func nox_xxx_Fn_4FCAC0(a1, a2 C.int) C.int {
 	// units of the players from 188 to 216; then sets the imaginary caster, for a2. Its result is 0
 	// of a fail of the set, else 1.
 	sub_4FE8A0(int(a1))
-	nox_alloc_class_free_all((*C.nox_alloc_class)(C.nox_alloc_magicEnt_1569668))
-	C.dword_5d4594_1569672 = 0
+	nox_alloc_class_free_all((*C.nox_alloc_class)(nox_alloc_magicEnt_1569668))
+	dword_5d4594_1569672 = 0
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		pud := asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData)
 		pud.Field47_0 = 0
@@ -144,12 +144,12 @@ func nox_server_scriptMoveTo_5123C0(a1, a2 C.int) *C.int {
 		}
 		return (*C.int)(res)
 	}
-	if uint32(AsObjectP(p).TypeInd) == uint32(C.dword_5d4594_2386836) {
+	if uint32(AsObjectP(p).TypeInd) == uint32(dword_5d4594_2386836) {
 		return (*C.int)(intPtr(nox_xxx_moverGoTo_5124C0((*C.uint32_t)(p), (*C.uint32_t)(wp))))
 	}
 	for i := nox_server_getFirstObject_4DA790(); i != nil; i = nox_server_getNextObject_4DA7A0(i) {
 		ip := unsafe.Pointer(i)
-		if uint32(AsObjectP(ip).TypeInd) == uint32(C.dword_5d4594_2386836) && AsObjectP(ip).UpdateDataMover().Field_8 == AsObjectP(p).Extent {
+		if uint32(AsObjectP(ip).TypeInd) == uint32(dword_5d4594_2386836) && AsObjectP(ip).UpdateDataMover().Field_8 == AsObjectP(p).Extent {
 			nox_xxx_moverGoTo_5124C0((*C.uint32_t)(ip), (*C.uint32_t)(wp))
 		}
 	}

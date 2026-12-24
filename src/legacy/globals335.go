@@ -202,7 +202,7 @@ func nox_xxx_updateChakramInMotion_53DCC0(a1 C.int) {
 				v8 := float64((*chakramUpdateData)(v2).HomePos.X) - float64(AsObjectP(p1).PosVec.X)
 				v9 := float64((*chakramUpdateData)(v2).HomePos.Y) - float64(AsObjectP(p1).PosVec.Y)
 				v11 := float32(v9)
-				eps := math.Float64frombits(uint64(C.qword_581450_10176))
+				eps := math.Float64frombits(uint64(qword_581450_10176))
 				v10 := float32(math.Sqrt(v9*float64(v11)+v8*v8) + eps)
 				spd := float64(AsObjectP(p1).SpeedCur)
 				AsObjectP(p1).VelVec.X = float32(v8 * spd / float64(v10))

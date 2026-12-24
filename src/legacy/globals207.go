@@ -49,7 +49,7 @@ func sub_4730D0(a1 *C.int2, a2 C.uchar, a3 C.int) C.int {
 	// result a2) of the size a3 at the point a1, of the color at 956 of 0x85B3FC, of a zoom of the
 	// minimap (at 149232, unsigned) of 2000 at most. Else a pixel of the color, of the result 0.
 	cl := C.int(memmap.Uint32(0x85B3FC, 956))
-	if uint32(C.nox_xxx_minimap_587000_149232) > 2000 {
+	if uint32(nox_xxx_minimap_587000_149232) > 2000 {
 		nox_client_drawSetColor_434460(int(cl))
 		nox_client_drawPixel_49EFA0(int(a1.field_0), int(a1.field_4))
 		return 0

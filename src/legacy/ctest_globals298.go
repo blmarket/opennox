@@ -94,22 +94,22 @@ func ctest_sub_4C01C0(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
 }
 
 func ctestvar_dword_5d4594_1316408() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1316408), 4
+	return unsafe.Pointer(&dword_5d4594_1316408), 4
 }
 func ctestvar_dword_5d4594_1313880() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1313880), 4
+	return unsafe.Pointer(&dword_5d4594_1313880), 4
 }
 func ctestvar_dword_587000_180476() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_587000_180476), 4
+	return unsafe.Pointer(&dword_587000_180476), 4
 }
 func ctestvar_dword_587000_180480() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_587000_180480), 4
+	return unsafe.Pointer(&dword_587000_180480), 4
 }
 func ctestvar_dword_5d4594_1316972_298() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1316972), 4
+	return unsafe.Pointer(&dword_5d4594_1316972), 4
 }
 func ctestvar_dword_8531A0_2576_298() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_8531A0_2576), 4
+	return unsafe.Pointer(&dword_8531A0_2576), 4
 }
 func ctest_sub_4BE120(a1 unsafe.Pointer) int32 {
 	return int32(sub_4BE120(C.int(uintptr(a1))))

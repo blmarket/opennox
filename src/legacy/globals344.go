@@ -42,7 +42,6 @@ var (
 	_ = [1]struct{}{}[unsafe.Offsetof(flagUpdate344{}.DropFrame)-8]
 )
 
-//export sub_4ED050
 func sub_4ED050(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	if memmap.Uint32(0x5D4594, 1568248) == 0 {
@@ -61,7 +60,6 @@ func sub_4ED050(a1, a2 C.int) {
 	}
 }
 
-//export sub_4ED0C0
 func sub_4ED0C0(a1p, object *nox_object_t) {
 	if a1p == nil || object == nil {
 		return
@@ -295,7 +293,6 @@ func nox_xxx_dropTreasure_4ED710(a1, a2 C.int, a3 *C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_drop_4ED790
 func nox_xxx_drop_4ED790(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	if a2p == nil {
 		return 0
@@ -312,7 +309,6 @@ func nox_xxx_drop_4ED790(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	return nox_xxx_dropDefault_4ED290(a1p, a2p, a3)
 }
 
-//export nox_xxx_drop_4ED810
 func nox_xxx_drop_4ED810(a1, a2 C.int, a3 *C.float) C.int {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
@@ -355,7 +351,6 @@ func nox_xxx_drop_4ED810(a1, a2 C.int, a3 *C.float) C.int {
 	return 0
 }
 
-//export nox_xxx_invForceDropItem_4ED930
 func nox_xxx_invForceDropItem_4ED930(a1 C.int, a2 *C.uint32_t) C.int {
 	p1 := intPtr(a1)
 	v3, freeV3 := alloc.New(C.float2{})
@@ -364,7 +359,6 @@ func nox_xxx_invForceDropItem_4ED930(a1 C.int, a2 *C.uint32_t) C.int {
 	return nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(a2)), v3)
 }
 
-//export sub_4ED970
 func sub_4ED970(a1 C.float, a2, a3 *C.float2) *C.float2 {
 	v9 := float32(a1) * 0.015625
 	v10, freeV10 := alloc.New(C.float4{})
@@ -389,7 +383,6 @@ func sub_4ED970(a1 C.float, a2, a3 *C.float2) *C.float2 {
 	return a3
 }
 
-//export nox_xxx_dropAllItems_4EDA40
 func nox_xxx_dropAllItems_4EDA40(a1 *C.uint32_t) *C.uint32_t {
 	p1 := unsafe.Pointer(a1)
 	a1i := C.int(uintptr(p1))

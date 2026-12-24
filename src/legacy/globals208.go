@@ -74,11 +74,11 @@ func nox_xxx_quickbarTrapUpDownDraw_45F6F0(a1 *C.uint32_t) C.int {
 				_  [12]byte
 				Hl uint32
 			}
-			w := (*trapWinImages208)(intPtr(C.int(C.dword_5d4594_1049508)))
+			w := (*trapWinImages208)(intPtr(C.int(dword_5d4594_1049508)))
 			w.Bg = w.Hl
 		}
 	}
-	sub_46AE10(C.int(C.dword_5d4594_1049524), sub_45CFC0())
+	sub_46AE10(C.int(dword_5d4594_1049524), sub_45CFC0())
 	return 1
 }
 
@@ -94,7 +94,7 @@ func sub_465D50_draw(a1 C.int) C.int {
 		ccall.CallVoidPtr2(AsDrawableP(dr).DrawFuncPtr, memmap.PtrOff(0x5D4594, 1049732), dr)
 		return 1
 	}
-	if C.dword_5d4594_1062496 == 0 && C.dword_5d4594_1062492 == 0 {
+	if dword_5d4594_1062496 == 0 && dword_5d4594_1062492 == 0 {
 		img := (*nox_video_bag_image_t)(*memmap.PtrPtr(0x5D4594, 1050000))
 		nox_client_drawImageAt_47D2C0(img, int(x+21), int(y+50))
 	}

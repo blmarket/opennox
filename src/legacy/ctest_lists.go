@@ -26,15 +26,15 @@ func ctest_sub_416910(a1 unsafe.Pointer) unsafe.Pointer {
 }
 
 func ctest_nox_common_list_getFirstSafe_425890(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(a1)))
+	return unsafe.Pointer(nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(a1)))
 }
 
 func ctest_nox_common_list_getNextSafe_4258A0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(a1)))
+	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(a1)))
 }
 
 func ctest_nox_common_list_getNext_425940(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getNext_425940((*C.nox_list_item_t)(a1)))
+	return unsafe.Pointer(nox_common_list_getNext_425940((*C.nox_list_item_t)(a1)))
 }
 
 func ctest_sub_425A60(a1 unsafe.Pointer) unsafe.Pointer {

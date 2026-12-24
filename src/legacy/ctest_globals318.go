@@ -72,9 +72,9 @@ func ctest_501C00(a1 *C.float, a2 *C.nox_object_t) int8 {
 }
 
 func ctest318_getMagicHead() uint32 {
-	return uint32(C.dword_5d4594_1569672)
+	return uint32(dword_5d4594_1569672)
 }
 
 func ctest318_setMagicHead(v uint32) {
-	C.dword_5d4594_1569672 = C.uint32_t(v)
+	dword_5d4594_1569672 = C.uint32_t(v)
 }

@@ -68,5 +68,5 @@ func ctest_sub_510D10(a1 *int32, a2, a3 int32, a4 uint32) {
 }
 
 func ctestvar294_1599688() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1599688), 4
+	return unsafe.Pointer(&dword_5d4594_1599688), 4
 }

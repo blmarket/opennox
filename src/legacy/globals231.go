@@ -66,7 +66,7 @@ func sub_49FFA0(a1 C.int) *C.int {
 	// Frees the servers of WOL (of their list, cleared first if the flag at 1305808 is not set; the
 	// flag is set after), after the destroys of their windows (at 28) for a1. Its result is the
 	// first one (freed), if any.
-	list := &C.nox_gui_wol_servers_list
+	list := &nox_gui_wol_servers_list
 	if memmap.Uint32(0x5D4594, 1305808) == 0 {
 		nox_common_list_clear_425760(list)
 	}
@@ -93,11 +93,11 @@ func sub_456D60(a1 C.int) *C.int {
 	// Frees the options and the players of the options of the server (of the lists at 1045652 and
 	// 1045668), after the destroy of their window (at 1045684, reset after) for a1. Its result is
 	// the first player (freed), if any.
-	if a1 != 0 && C.dword_5d4594_1045684 != 0 {
-		nox_xxx_windowDestroyMB_46C4E0(winAt(C.dword_5d4594_1045684))
+	if a1 != 0 && dword_5d4594_1045684 != 0 {
+		nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1045684))
 	}
 	freeListItems((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)))
 	result := freeListItems((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))
-	C.dword_5d4594_1045684 = 0
+	dword_5d4594_1045684 = 0
 	return (*C.int)(unsafe.Pointer(result))
 }

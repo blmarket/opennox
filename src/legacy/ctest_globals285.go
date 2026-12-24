@@ -104,31 +104,31 @@ func ctest285FopenWB(p *C.char) unsafe.Pointer  { return unsafe.Pointer(C.ctest2
 func ctest285FopenRB(p *C.char) unsafe.Pointer  { return unsafe.Pointer(C.ctest285_fopen_rb(p)) }
 func ctest285Fclose(f unsafe.Pointer)           { C.ctest285_fclose((*C.FILE)(f)) }
 func ctest285SetScriptOffs(a, b, c uint32) {
-	C.dword_5d4594_2489420 = C.uint(a)
-	C.dword_5d4594_2489424 = C.uint(b)
-	C.dword_5d4594_2489428 = C.uint(c)
+	dword_5d4594_2489420 = C.uint(a)
+	dword_5d4594_2489424 = C.uint(b)
+	dword_5d4594_2489428 = C.uint(c)
 }
 func ctest285GetScriptOffs() (uint32, uint32, uint32) {
-	return uint32(C.dword_5d4594_2489420), uint32(C.dword_5d4594_2489424), uint32(C.dword_5d4594_2489428)
+	return uint32(dword_5d4594_2489420), uint32(dword_5d4594_2489424), uint32(dword_5d4594_2489428)
 }
 func ctest285GetRankState() (uint32, uint32, uint32, uint32, uint32, uint32, uint32) {
-	return uint32(uintptr(unsafe.Pointer(C.dword_5d4594_1090048))),
-		uint32(C.dword_5d4594_1090040),
-		uint32(C.dword_5d4594_1090044),
-		uint32(C.dword_587000_145664),
-		uint32(C.dword_587000_145668),
-		uint32(C.dword_5d4594_1090120),
-		uint32(C.dword_587000_145672)
+	return uint32(uintptr(unsafe.Pointer(dword_5d4594_1090048))),
+		uint32(dword_5d4594_1090040),
+		uint32(dword_5d4594_1090044),
+		uint32(dword_587000_145664),
+		uint32(dword_587000_145668),
+		uint32(dword_5d4594_1090120),
+		uint32(dword_587000_145672)
 }
 func ctest285SetRankGlobals(m120, f664, f668, nc, p2576 uint32) {
-	C.dword_5d4594_1090120 = C.uint32_t(m120)
-	C.dword_587000_145664 = C.uint32_t(f664)
-	C.dword_587000_145668 = C.uint32_t(f668)
-	C.nox_player_netCode_85319C = C.uint32_t(nc)
-	C.dword_8531A0_2576 = C.uint32_t(p2576)
+	dword_5d4594_1090120 = C.uint32_t(m120)
+	dword_587000_145664 = C.uint32_t(f664)
+	dword_587000_145668 = C.uint32_t(f668)
+	nox_player_netCode_85319C = C.uint32_t(nc)
+	dword_8531A0_2576 = C.uint32_t(p2576)
 }
 func ctest285SetTradeGlobals(g48, g52, g60 uint32) {
-	C.dword_5d4594_2386548 = C.uint32_t(g48)
-	C.dword_5d4594_2386552 = C.uint32_t(g52)
-	C.dword_5d4594_2386560 = C.uint32_t(g60)
+	dword_5d4594_2386548 = C.uint32_t(g48)
+	dword_5d4594_2386552 = C.uint32_t(g52)
+	dword_5d4594_2386560 = C.uint32_t(g60)
 }

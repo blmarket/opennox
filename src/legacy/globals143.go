@@ -51,8 +51,8 @@ func sub_476D70(a1 *C.uint32_t, a2 *C.int, a3 C.uint) C.short {
 func sub_4958F0() C.int {
 	// Resets the counts (at 1203840 and 1203836), the types of the missiles and the bows (at 1203844,
 	// if none), and the icon of the spell 15 (at 1203828).
-	C.dword_5d4594_1203840 = 0
-	C.dword_5d4594_1203836 = 0
+	dword_5d4594_1203840 = 0
+	dword_5d4594_1203836 = 0
 	for i, name := range []string{"ArcherBolt", "ArcherArrow", "Bow", "CrossBow"} {
 		if p := memmap.PtrUint32(0x5D4594, uintptr(1203844+4*i)); *p == 0 {
 			*p = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr(name)))
@@ -73,7 +73,7 @@ func sub_57B450(a1p *nox_drawable) C.int {
 		*memmap.PtrUint32(0x5D4594, 2523880) = v1
 	}
 	p := unsafe.Pointer(a1p)
-	pi := C.dword_8531A0_2576
+	pi := dword_8531A0_2576
 	if p == nil || memmap.Uint32(0x852978, 8) == 0 || pi == 0 || AsDrawableP(p).TypeIDVal == v1 && uint8(AsPlayerP(intPtr(C.int(pi))).PlayerClass()) != 1 {
 		return 0
 	}
@@ -88,16 +88,16 @@ func sub_57B450(a1p *nox_drawable) C.int {
 func sub_49C7A0() C.int {
 	// Closes the window of the sanctuaries (at 1305680), of its help (of the flag 4 of the child 4104,
 	// off). Its result is of the hide of the window at 1046492, for the flag 1 of the game.
-	if C.dword_5d4594_1305680 == 0 {
+	if dword_5d4594_1305680 == 0 {
 		return 0
 	}
-	w := winAt(C.dword_5d4594_1305680)
+	w := winAt(dword_5d4594_1305680)
 	child := nox_xxx_wndGetChildByID_46B0C0(w, 4104)
-	C.nox_server_sanctuaryHelp_54276 = C.uint32_t(^uint32(child.draw_data.field_0) >> 2 & 1)
+	nox_server_sanctuaryHelp_54276 = C.uint32_t(^uint32(child.draw_data.field_0) >> 2 & 1)
 	nox_xxx_wnd_46C6E0(w)
 	nox_xxx_wndClearCaptureMain_46ADE0(w)
 	nox_xxx_windowDestroyMB_46C4E0(w)
-	C.dword_5d4594_1305680 = 0
+	dword_5d4594_1305680 = 0
 	nox_xxx_windowFocus_46B500(nil)
 	if !nox_common_gameFlags_check_40A5C0(1) {
 		return 0

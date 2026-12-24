@@ -51,7 +51,7 @@ func sub_46ACE0(a1 *C.uint, a2, a3, a4 C.int) {
 //export sub_456050
 func sub_456050() C.int {
 	// Hides the window (at 1045636) of gui_fb.wnd, of its flag (at 1045640) reset.
-	C.dword_5d4594_1045640 = 0
+	dword_5d4594_1045640 = 0
 	return sub_455F10(0)
 }
 
@@ -59,8 +59,8 @@ func sub_456050() C.int {
 func sub_465CA0() C.int {
 	// Shows the window (at 1062476), sets the mode (at 1049864) to 5 and the cursor to 6, and
 	// captures the window (at 1062456).
-	nox_window_set_hidden((*nox_window)(intPtr(C.int(C.dword_5d4594_1062476))), 0)
-	C.dword_5d4594_1049864 = 5
+	nox_window_set_hidden((*nox_window)(intPtr(C.int(dword_5d4594_1062476))), 0)
+	dword_5d4594_1049864 = 5
 	nox_client_setCursorType_477610(6)
-	return C.int(nox_xxx_wndSetCaptureMain_46ADC0((*nox_window)(intPtr(C.int(C.dword_5d4594_1062456)))))
+	return C.int(nox_xxx_wndSetCaptureMain_46ADC0((*nox_window)(intPtr(C.int(dword_5d4594_1062456)))))
 }

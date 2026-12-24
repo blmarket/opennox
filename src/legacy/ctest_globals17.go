@@ -15,7 +15,7 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_nox_player_netCode_85319C() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_player_netCode_85319C), int(unsafe.Sizeof(C.nox_player_netCode_85319C))
+	return unsafe.Pointer(&nox_player_netCode_85319C), int(unsafe.Sizeof(nox_player_netCode_85319C))
 }
 
 func ctest_sub_48E8E0(a1 int32) {

@@ -25,7 +25,6 @@ type playerShieldSlot333 struct {
 
 var _ = [1]struct{}{}[2500-unsafe.Offsetof(playerShieldSlot333{}.Shield)]
 
-//export nox_xxx_equipWeaponNPC_53A030
 func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
@@ -59,7 +58,6 @@ func nox_xxx_equipWeaponNPC_53A030(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_53A0F0
 func sub_53A0F0(a1, a2, a3 C.int) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	for v3 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v3 != 0; v3 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v3)).InvNextItem)) {
@@ -70,7 +68,6 @@ func sub_53A0F0(a1, a2, a3 C.int) {
 	}
 }
 
-//export nox_xxx_playerDequipWeapon_53A140
 func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3, a4 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
 	pi := unsafe.Pointer(item)
@@ -116,7 +113,7 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 		asPlayerUpdate(v10).Field26 = 0
 	}
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(pi), C.int(uintptr(p1)))
-	if C.gameex_flags&2 != 0 {
+	if gameex_flags&2 != 0 {
 		sub_980523((*nox_object_t)(p1))
 		v16 := AsObjectP(p1).UpdateData
 		w108 := uintptr(asPlayerUpdate(v16).Field27)
@@ -133,7 +130,6 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *C.uint32_t, item *C.nox_object_t, a3,
 	return 1
 }
 
-//export nox_xxx_NPCEquipWeapon_53A2C0
 func nox_xxx_NPCEquipWeapon_53A2C0(a1 C.int, item *C.nox_object_t) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	pi := unsafe.Pointer(item)
@@ -179,7 +175,6 @@ func nox_xxx_NPCEquipWeapon_53A2C0(a1 C.int, item *C.nox_object_t) C.int {
 	return 1
 }
 
-//export sub_53A3D0
 func sub_53A3D0(a1 *C.uint32_t) {
 	if a1 == nil {
 		return
@@ -193,7 +188,6 @@ func sub_53A3D0(a1 *C.uint32_t) {
 	}
 }
 
-//export nox_xxx_playerEquipWeapon_53A420
 func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, a4 C.int) C.int {
 	p1 := unsafe.Pointer(a1)
 	pi := unsafe.Pointer(item)
@@ -285,7 +279,6 @@ func nox_xxx_playerEquipWeapon_53A420(a1 *C.uint32_t, item *C.nox_object_t, a3, 
 	return 1
 }
 
-//export sub_53A680
 func sub_53A680(a1 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	for item := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); item != 0; item = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(item)).InvNextItem)) {

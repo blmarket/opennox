@@ -49,7 +49,7 @@ func nox_xxx_gameSetMapPath_409D70(a1 *C.char) *C.char {
 		ret = C.strncpy(name, path, C.size_t(n))
 	}
 	unsafe.Slice((*uint8)(unsafe.Pointer(name)), int(n)+1)[n] = 0
-	C.nox_server_gameSettingsUpdated = 1
+	nox_server_gameSettingsUpdated = 1
 	return ret
 }
 
@@ -166,7 +166,7 @@ func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 		return res
 	}
 	AsObjectP(p).ObjFlags = object.Flags(uint32(res) & 0xFFBFFFFF)
-	res = C.int(C.dword_5d4594_2386576)
+	res = C.int(dword_5d4594_2386576)
 	if res == 0 {
 		return 0
 	}
@@ -182,20 +182,20 @@ func nox_xxx_decay_5116F0(item *C.nox_object_t) C.int {
 		res = C.int(AsObjectP(p).Field117)
 		AsObjectP(prev).Field117 = uint32(res)
 	} else {
-		C.dword_5d4594_2386576 = C.uint32_t(AsObjectP(p).Field117)
+		dword_5d4594_2386576 = C.uint32_t(AsObjectP(p).Field117)
 	}
 	return res
 }
 
 //export nox_xxx_decayDestroy_5117B0
 func nox_xxx_decayDestroy_5117B0() C.int {
-	res := C.int(C.dword_5d4594_2386576)
+	res := C.int(dword_5d4594_2386576)
 	for res != 0 {
 		next := C.int(AsObjectP(intPtr(res)).Field117)
 		nox_xxx_decay_5116F0((*C.nox_object_t)(intPtr(res)))
 		res = next
 	}
-	C.dword_5d4594_2386576 = 0
+	dword_5d4594_2386576 = 0
 	return res
 }
 
@@ -204,11 +204,11 @@ func sub_5375A0(a1 C.int) {
 	// Removes the object (of the flag 1 at 464) from the list (by 460).
 	p := intPtr(a1)
 	obj := AsObjectP(p)
-	if obj.Field116&1 == 0 || C.dword_5d4594_2488604 == 0 {
+	if obj.Field116&1 == 0 || dword_5d4594_2488604 == 0 {
 		return
 	}
 	var prev unsafe.Pointer
-	for v := intPtr(C.int(C.dword_5d4594_2488604)); v != p; {
+	for v := intPtr(C.int(dword_5d4594_2488604)); v != p; {
 		prev = v
 		v = intPtr(C.int(AsObjectP(v).Field115))
 		if v == nil {
@@ -218,10 +218,10 @@ func sub_5375A0(a1 C.int) {
 	if prev != nil {
 		AsObjectP(prev).Field115 = obj.Field115
 	} else {
-		C.dword_5d4594_2488604 = C.uint32_t(obj.Field115)
+		dword_5d4594_2488604 = C.uint32_t(obj.Field115)
 	}
-	if uint32(a1) == uint32(C.dword_5d4594_2488608) {
-		C.dword_5d4594_2488608 = C.uint32_t(uintptr(prev))
+	if uint32(a1) == uint32(dword_5d4594_2488608) {
+		dword_5d4594_2488608 = C.uint32_t(uintptr(prev))
 	}
 	obj.Field115 = 0xFFFFFFFF
 	obj.Field116 &^= 1
@@ -252,7 +252,7 @@ func nox_xxx_playerApplyProtectionCRC_56FD50(a1 C.int, a2 unsafe.Pointer, a3 C.i
 		for v5 := C.int(1); v5 < a3; v5++ {
 			v3 |= sub_56FCB0(v5, C.int(unsafe.Slice((*uint32)(a2), a3)[v5]))
 		}
-		if C.uint32_t(v3)^C.dword_5d4594_2516348 == p.value {
+		if C.uint32_t(v3)^dword_5d4594_2516348 == p.value {
 			return 1
 		}
 	}

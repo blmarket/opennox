@@ -23,8 +23,8 @@ func watchable(u *nox_object_t) bool {
 func sub_4E6150(a1p *nox_playerInfo) *nox_object_t {
 	// The next unit (of a player) to watch, after the one of the player (at 3628), or the game
 	// ball.
-	if C.dword_5d4594_1565616 == 0 {
-		C.dword_5d4594_1565616 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_gameball_4E6150()))
+	if dword_5d4594_1565616 == 0 {
+		dword_5d4594_1565616 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_gameball_4E6150()))
 	}
 	var u *nox_object_t
 	found := false

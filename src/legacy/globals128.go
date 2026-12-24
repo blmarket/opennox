@@ -44,7 +44,7 @@ func nox_xxx_clientCollideOrUse_42E810(a1p *nox_drawable) {
 //export sub_478040
 func sub_478040() C.int {
 	// Sends the close (0xC9, 18) of the shown window, and resets its mode.
-	if C.dword_5d4594_1098624 == 0 {
+	if dword_5d4594_1098624 == 0 {
 		return 0
 	}
 	clientList([]byte{0xC9, 0x12})

@@ -59,7 +59,7 @@ func ctest_sub_425520(a1 int32, a2 int8) int8 {
 }
 
 func ctest_nox_common_list_clear_425760(a1 unsafe.Pointer) {
-	C.nox_common_list_clear_425760((*C.nox_list_item_t)(a1))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(a1))
 }
 
 func ctest_sub_425770(a1 unsafe.Pointer) unsafe.Pointer {
@@ -75,7 +75,7 @@ func ctest_sub_425900(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
 }
 
 func ctest_nox_common_list_remove_425920(a1 unsafe.Pointer) {
-	C.nox_common_list_remove_425920(a1)
+	nox_common_list_remove_425920(a1)
 }
 
 func ctest_sub_425960(a1 int32) int32 {

@@ -201,7 +201,7 @@ func nox_xxx_findObjectAtCursor_54AF40(a1p *nox_object_t) *nox_object_t {
 	var a1a C.float2
 	a1a.field_0 = C.float(float32(float64(int32(uint32(AsPlayerP(v1).CursorVec.X)))))
 	v2 := float64(int32(uint32(AsPlayerP(v1).CursorVec.Y)))
-	C.dword_5d4594_2491592 = C.uint32_t(uintptr(p1))
+	dword_5d4594_2491592 = C.uint32_t(uintptr(p1))
 	a1a.field_4 = C.float(float32(v2))
 	*memmap.PtrUint32(0x5D4594, 2491596) = 0
 	*memmap.PtrUint32(0x5D4594, 2491600) = 0

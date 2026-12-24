@@ -65,7 +65,7 @@ func nox_xxx_unused_418840() C.int {
 				jp := unsafe.Pointer(j)
 				ud := (*server.PlayerUpdateData)(AsObjectP(jp).UpdateData)
 				v7 := ud.Player
-				if v7.NetCodeVal != uint32(C.nox_player_netCode_85319C) ||
+				if v7.NetCodeVal != uint32(nox_player_netCode_85319C) ||
 					!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 					v8 := v7.Field3680
 					if (v8&1) == 0 || (v8&0x20) != 0 {
@@ -83,7 +83,7 @@ func nox_xxx_unused_418840() C.int {
 		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(kp).TeamVal)))) == 0 {
 			ud := (*server.PlayerUpdateData)(AsObjectP(kp).UpdateData)
 			v11 := ud.Player
-			if (v11.NetCodeVal != uint32(C.nox_player_netCode_85319C) ||
+			if (v11.NetCodeVal != uint32(nox_player_netCode_85319C) ||
 				!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) &&
 				(v11.Field3680&1) == 0 {
 				nox_xxx_playerGoObserver_4E6860((*C.nox_playerInfo)(unsafe.Pointer(v11)), 0, 0)
@@ -94,7 +94,6 @@ func nox_xxx_unused_418840() C.int {
 	return 1
 }
 
-//export sub_418A40
 func sub_418A40(a1 *C.wchar2_t) *C.char {
 	v1 := nox_server_teamFirst_418B10()
 	for v1 != nil {
@@ -106,7 +105,6 @@ func sub_418A40(a1 *C.wchar2_t) *C.char {
 	return nil
 }
 
-//export nox_xxx_teamRenameMB_418CD0
 func nox_xxx_teamRenameMB_418CD0(a1 *C.wchar2_t, a2 *C.wchar2_t) {
 	if a1 == nil {
 		return
@@ -124,7 +122,6 @@ func nox_xxx_teamRenameMB_418CD0(a1 *C.wchar2_t, a2 *C.wchar2_t) {
 	nox_wcscpy(a1, a2)
 }
 
-//export sub_418D80
 func sub_418D80(a1 C.int) {
 	if a1 == 0 || sub_418BC0(a1) <= 0 {
 		return
@@ -148,7 +145,6 @@ func sub_418D80(a1 C.int) {
 	}
 }
 
-//export sub_4190F0
 func sub_4190F0(a1 *C.wchar2_t) C.int {
 	v1 := nox_server_teamFirst_418B10()
 	for v1 != nil {
@@ -160,7 +156,6 @@ func sub_4190F0(a1 *C.wchar2_t) C.int {
 	return 0
 }
 
-//export nox_xxx_netChangeTeamMb_419570
 func nox_xxx_netChangeTeamMb_419570(a1p unsafe.Pointer, a2 C.int) {
 	if a1p == nil {
 		return
@@ -196,7 +191,6 @@ func nox_xxx_netChangeTeamMb_419570(a1p unsafe.Pointer, a2 C.int) {
 	}
 }
 
-//export sub_4196D0
 func sub_4196D0(a1p unsafe.Pointer, a2p unsafe.Pointer, a3 C.int, a4 C.int) C.int {
 	if a1p == nil || a2p == nil || nox_xxx_teamCompare2_419180(a1p, C.uchar((*server.ObjectTeam)(a1p).ID)) == 0 {
 		return 0
@@ -215,13 +209,12 @@ func sub_4196D0(a1p unsafe.Pointer, a2p unsafe.Pointer, a3 C.int, a4 C.int) C.in
 	v5.field_48--
 	sub_418E40(v5p, a1p)
 	nox_xxx_createAtImpl_4191D0(C.uchar(uint8(asTeamP(a2p).IDVal)), a1p, 0, a3, a4)
-	if uint32(a3) == uint32(C.nox_player_netCode_85319C) {
+	if uint32(a3) == uint32(nox_player_netCode_85319C) {
 		sub_455E70(C.uchar(uint8(asTeamP(a2p).IDVal)))
 	}
 	return 1
 }
 
-//export nox_xxx_cliPlrInfoLoadFromFile_41A2E0
 func nox_xxx_cliPlrInfoLoadFromFile_41A2E0(path *C.char, pind C.int) C.int {
 	pl := nox_common_playerInfoFromNum_417090(int(pind))
 	if pl == nil {
@@ -306,7 +299,6 @@ func nox_xxx_cliPlrInfoLoadFromFile_41A2E0(path *C.char, pind C.int) C.int {
 	}
 }
 
-//export nox_xxx_plrLoad_41A480
 func nox_xxx_plrLoad_41A480(a1 *C.char) C.int {
 	path, freeV7 := alloc.New([1024]C.char{})
 	defer freeV7()
@@ -353,7 +345,6 @@ func nox_xxx_plrLoad_41A480(a1 *C.char) C.int {
 	return 1
 }
 
-//export sub_41A590
 func sub_41A590(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	if a2p == nil {
 		return 0
@@ -503,7 +494,6 @@ func sub_41A590(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	return 1
 }
 
-//export sub_41AA30
 func sub_41AA30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := a1p
 	v1i := C.int(uintptr(v1))
@@ -570,7 +560,6 @@ func sub_41AA30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	return 1
 }
 
-//export sub_41AC30
 func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := a1p
 	v1i := C.int(uintptr(v1))
@@ -810,7 +799,6 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	return 1
 }
 
-//export nox_xxx_guiFieldbook_41B420
 func nox_xxx_guiFieldbook_41B420(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := nox_common_playerInfoGetByID_417040(int(AsObjectP(a1p).NetCode))
 	if v1 == nil {
@@ -883,7 +871,6 @@ func nox_xxx_guiFieldbook_41B420(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	return 1
 }
 
-//export nox_xxx_guiSpellbook_41B660
 func nox_xxx_guiSpellbook_41B660(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v2 := nox_common_playerInfoGetByID_417040(int(AsObjectP(a1p).NetCode))
 	if v2 == nil {

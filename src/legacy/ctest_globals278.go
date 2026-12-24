@@ -109,93 +109,93 @@ func ctest_nox_thing_animate_draw(a1, dr unsafe.Pointer) int32 {
 }
 
 func ctestvar_dword_5d4594_1304328_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1304328))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1304328))
 }
 
 func ctestvar_dword_5d4594_1522620_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1522620))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1522620))
 }
 
 func ctestvar_dword_5d4594_1522624_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1522624))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1522624))
 }
 
 func ctestvar_dword_5d4594_1522628_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1522628))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1522628))
 }
 
 func ctestvar_dword_5d4594_1522632_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1522632))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1522632))
 }
 
 func ctestvar_dword_5d4594_1522612_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1522612))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1522612))
 }
 
 func ctestvar_dword_5d4594_1522604_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1522604))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1522604))
 }
 
 func ctestvar_dword_5d4594_1045596_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045596))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045596))
 }
 
 func ctestvar_dword_5d4594_1045556_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045556))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045556))
 }
 
 func ctestvar_dword_5d4594_1045520_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045520))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045520))
 }
 
 func ctestvar_dword_5d4594_1045552_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045552))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045552))
 }
 
 func ctestvar_dword_5d4594_1045584_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045584))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045584))
 }
 
 func ctestvar_dword_5d4594_1045588_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045588))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045588))
 }
 
 func ctestvar_dword_5d4594_1045532_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045532))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045532))
 }
 
 func ctestvar_dword_5d4594_1045528_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045528))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045528))
 }
 
 func ctestvar_dword_5d4594_1045516_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1045516))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1045516))
 }
 
 func ctestvar_nox_server_sendMotd_108752_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_server_sendMotd_108752))
+	return (*uint32)(unsafe.Pointer(&nox_server_sendMotd_108752))
 }
 
 func ctestvar_dword_5d4594_1309812_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1309812))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1309812))
 }
 
 func ctestvar_dword_5d4594_1307724_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1307724))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1307724))
 }
 
 func ctestvar_nox_wnd_xxx_1307732_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_wnd_xxx_1307732))
+	return (*uint32)(unsafe.Pointer(&nox_wnd_xxx_1307732))
 }
 
 func ctestvar_dword_5d4594_1307736_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_5d4594_1307736))
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1307736))
 }
 
 func ctestvar_dword_8531A0_2576_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.dword_8531A0_2576))
+	return (*uint32)(unsafe.Pointer(&dword_8531A0_2576))
 }
 
 func ctestvar_nox_color_white_2523948_278() *uint32 {
-	return (*uint32)(unsafe.Pointer(&C.nox_color_white_2523948))
+	return (*uint32)(unsafe.Pointer(&nox_color_white_2523948))
 }

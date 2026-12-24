@@ -21,15 +21,15 @@ func ctestvar_nox_cheat_allowall() (unsafe.Pointer, int) {
 }
 
 func ctestvar_nox_server_sanctuaryHelp_54276() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.nox_server_sanctuaryHelp_54276), int(unsafe.Sizeof(C.nox_server_sanctuaryHelp_54276))
+	return unsafe.Pointer(&nox_server_sanctuaryHelp_54276), int(unsafe.Sizeof(nox_server_sanctuaryHelp_54276))
 }
 
 func ctestvar_dword_5d4594_1203840() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1203840), int(unsafe.Sizeof(C.dword_5d4594_1203840))
+	return unsafe.Pointer(&dword_5d4594_1203840), int(unsafe.Sizeof(dword_5d4594_1203840))
 }
 
 func ctestvar_dword_5d4594_1203836() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_1203836), int(unsafe.Sizeof(C.dword_5d4594_1203836))
+	return unsafe.Pointer(&dword_5d4594_1203836), int(unsafe.Sizeof(dword_5d4594_1203836))
 }
 
 func ctest_sub_413890() unsafe.Pointer {

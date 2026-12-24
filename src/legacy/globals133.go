@@ -28,9 +28,9 @@ import (
 //export sub_455920
 func sub_455920(a1 *wchar2_t) C.int {
 	// Sets the text a1 (of 3) of the child 10200 of the window of the options (at 1045516).
-	res := C.int(C.dword_5d4594_1045516)
+	res := C.int(dword_5d4594_1045516)
 	if res != 0 {
-		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045516), 10200)
+		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045516), 10200)
 		res = C.int(callField94(v2, 16397, int(uintptr(unsafe.Pointer(a1))), 3))
 	}
 	return res
@@ -62,8 +62,8 @@ func sub_467CA0() C.int {
 	// of the inventory (at 1062508, if any) with the event 16394, of the value at 4 of its widget.
 	res := sub_467C80()
 	if res == 0 {
-		C.dword_5d4594_1062516 = 0
-		res = C.int(C.dword_5d4594_1062508)
+		dword_5d4594_1062516 = 0
+		res = C.int(dword_5d4594_1062508)
 		if res != 0 {
 			w := (*nox_window)(intPtr(res))
 			res = C.int(callField94(w, 16394, int((*invWidget133)(w.widget_data).Field4), 0))
@@ -76,11 +76,11 @@ func sub_467CA0() C.int {
 func sub_456DF0(a1 C.int) C.int {
 	// Removes the option a1 of the players (of the list at 1045652), and calls the child 10501 of its
 	// window (at 1045684) with the event 16398, of its index.
-	res := C.int(C.dword_5d4594_1045684)
+	res := C.int(dword_5d4594_1045684)
 	if res != 0 {
 		res = sub_456E40(a1, 1)
 		if res != -1 {
-			v3 := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045684), 10501)
+			v3 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045684), 10501)
 			res = C.int(callField94(v3, 16398, int(res), 0))
 		}
 	}
@@ -91,15 +91,15 @@ func sub_456DF0(a1 C.int) C.int {
 func sub_446780() C.int {
 	// Hides the window of the dialog (at 826028), unless hidden, with its flags 8 and the ones of
 	// the window at 826032 reset, and calls the latter with the event 16399.
-	if wndIsShown_nox_xxx_wndIsShown_46ACC0(winAt(C.dword_5d4594_826028)) != 0 {
+	if wndIsShown_nox_xxx_wndIsShown_46ACC0(winAt(dword_5d4594_826028)) != 0 {
 		return 0
 	}
 	nox_xxx_windowFocus_46B500(nil)
-	nox_window_set_hidden(winAt(C.dword_5d4594_826028), 1)
-	w1, w2 := winAt(C.dword_5d4594_826028), winAt(C.dword_5d4594_826032)
+	nox_window_set_hidden(winAt(dword_5d4594_826028), 1)
+	w1, w2 := winAt(dword_5d4594_826028), winAt(dword_5d4594_826032)
 	w1.flags &^= 8
 	w2.flags &^= 8
-	callField94(winAt(C.dword_5d4594_826032), 16399, 0, 0)
+	callField94(winAt(dword_5d4594_826032), 16399, 0, 0)
 	return 1
 }
 
@@ -107,19 +107,19 @@ func sub_446780() C.int {
 func sub_46A6A0() C.int {
 	// Hides the window of the chat (at 1064856), unless hidden, out of the focus (of the window at
 	// 1064860) and the stack, with its flags 8 and the ones of the window at 1064860 reset.
-	if wndIsShown_nox_xxx_wndIsShown_46ACC0(winAt(C.dword_5d4594_1064856)) != 0 {
+	if wndIsShown_nox_xxx_wndIsShown_46ACC0(winAt(dword_5d4594_1064856)) != 0 {
 		return 0
 	}
-	if uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetFocus_46B4F0()))) == uint32(C.dword_5d4594_1064860) {
+	if uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetFocus_46B4F0()))) == uint32(dword_5d4594_1064860) {
 		nox_xxx_windowFocus_46B500(nil)
 	}
-	nox_xxx_wnd_46C6E0(winAt(C.dword_5d4594_1064856))
-	nox_window_set_hidden(winAt(C.dword_5d4594_1064856), 1)
-	w1, w2 := winAt(C.dword_5d4594_1064856), winAt(C.dword_5d4594_1064860)
+	nox_xxx_wnd_46C6E0(winAt(dword_5d4594_1064856))
+	nox_window_set_hidden(winAt(dword_5d4594_1064856), 1)
+	w1, w2 := winAt(dword_5d4594_1064856), winAt(dword_5d4594_1064860)
 	w1.flags &^= 8
 	w2.flags &^= 8
 	set_dword_5d4594_3799468(1)
-	C.dword_5d4594_1064868 = 0
+	dword_5d4594_1064868 = 0
 	return 1
 }
 

@@ -63,22 +63,22 @@ func ctest287Sub459CD0() int {
 }
 
 func ctest287SetServRoot(root, mapList, w500, w504, w508, w516, w520, w524 uint32) {
-	C.dword_5d4594_1046492 = C.uint(root)
-	C.dword_5d4594_1046496 = C.uint32_t(mapList)
-	C.dword_5d4594_1046500 = C.uint32_t(w500)
-	C.dword_5d4594_1046504 = C.uint32_t(w504)
-	C.dword_5d4594_1046508 = C.uint32_t(w508)
-	C.dword_5d4594_1046516 = C.uint32_t(w516)
-	C.dword_5d4594_1046520 = C.uint32_t(w520)
-	C.dword_5d4594_1046524 = C.uint32_t(w524)
+	dword_5d4594_1046492 = C.uint(root)
+	dword_5d4594_1046496 = C.uint32_t(mapList)
+	dword_5d4594_1046500 = C.uint32_t(w500)
+	dword_5d4594_1046504 = C.uint32_t(w504)
+	dword_5d4594_1046508 = C.uint32_t(w508)
+	dword_5d4594_1046516 = C.uint32_t(w516)
+	dword_5d4594_1046520 = C.uint32_t(w520)
+	dword_5d4594_1046524 = C.uint32_t(w524)
 }
 
 func ctest287GetWhiteColor() uint32 {
-	return uint32(C.nox_color_white_2523948)
+	return uint32(nox_color_white_2523948)
 }
 
 func ctest287SetWhiteColor(v uint32) {
-	C.nox_color_white_2523948 = C.uint32_t(v)
+	nox_color_white_2523948 = C.uint32_t(v)
 }
 
 func ctest287Sub426060() {
@@ -86,12 +86,12 @@ func ctest287Sub426060() {
 }
 
 func ctest287Get426060State() (uint32, uint32) {
-	return uint32(C.dword_5d4594_608316), uint32(C.dword_5d4594_600116)
+	return uint32(dword_5d4594_608316), uint32(dword_5d4594_600116)
 }
 
 func ctest287Set426060State(v608316, v600116 uint32) {
-	C.dword_5d4594_608316 = C.uint32_t(v608316)
-	C.dword_5d4594_600116 = C.uint32_t(v600116)
+	dword_5d4594_608316 = C.uint32_t(v608316)
+	dword_5d4594_600116 = C.uint32_t(v600116)
 }
 
 func ctest287Sub4D2160() {
@@ -107,11 +107,11 @@ func ctest287Sub4DBA30(a1 int) {
 }
 
 func ctest287Set1563096(v uint32) {
-	C.dword_5d4594_1563096 = C.uint32_t(v)
+	dword_5d4594_1563096 = C.uint32_t(v)
 }
 
 func ctest287Get1563096() uint32 {
-	return uint32(C.dword_5d4594_1563096)
+	return uint32(dword_5d4594_1563096)
 }
 
 func ctest287Sub4E4170() {
@@ -123,8 +123,8 @@ func ctest287Sub4EC720() {
 }
 
 func ctest287SetRespawnList(head uint32, crown uint32) {
-	C.dword_5d4594_1568024 = C.uint32_t(head)
-	C.dword_5d4594_1568028 = C.uint32_t(crown)
+	dword_5d4594_1568024 = C.uint32_t(head)
+	dword_5d4594_1568028 = C.uint32_t(crown)
 }
 
 func ctest287Sub4EDD70() int {
@@ -136,11 +136,11 @@ func ctest287Sub4F1F20() {
 }
 
 func ctest287GetRewardMarkerID() uint32 {
-	return uint32(C.dword_5d4594_1568300)
+	return uint32(dword_5d4594_1568300)
 }
 
 func ctest287SetRewardMarkerID(v uint32) {
-	C.dword_5d4594_1568300 = C.uint32_t(v)
+	dword_5d4594_1568300 = C.uint32_t(v)
 }
 
 func ctest287VoteUpdate() {
@@ -148,7 +148,7 @@ func ctest287VoteUpdate() {
 }
 
 func ctest287SetVoteHead(v uint32) {
-	C.dword_5d4594_1599656 = C.uint32_t(v)
+	dword_5d4594_1599656 = C.uint32_t(v)
 }
 
 func ctest287Sub50D890() uint32 {
@@ -164,11 +164,11 @@ func ctest287UpdateUnitsD() {
 }
 
 func ctest287SetSecretWallHead(p unsafe.Pointer) {
-	C.dword_5d4594_251560 = p
+	dword_5d4594_251560 = p
 }
 
 func ctest287GetSecretWallHead() unsafe.Pointer {
-	return C.dword_5d4594_251560
+	return dword_5d4594_251560
 }
 
 func ctest287GetCliGamedata() unsafe.Pointer {

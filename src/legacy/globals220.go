@@ -54,8 +54,8 @@ func sub_476E90() C.int {
 			continue
 		}
 		img := *memmap.PtrPtr(0x5D4594, 1096564+4*i)
-		x := C.nox_win_width/2 + C.int(memmap.Int32(0x587000, 151208+8*i)) - 16
-		y := C.int(memmap.Int32(0x587000, 151212+8*i)) + C.nox_win_height/2 - 41
+		x := nox_win_width/2 + C.int(memmap.Int32(0x587000, 151208+8*i)) - 16
+		y := C.int(memmap.Int32(0x587000, 151212+8*i)) + nox_win_height/2 - 41
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
 		if gameFrame()-*fr > 3 {
 			*fr = 0

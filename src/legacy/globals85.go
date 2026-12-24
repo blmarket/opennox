@@ -57,15 +57,15 @@ func sub_426150() {
 	u8(599502, uint8(bool2int(byte(v2.Flags52>>8)&0xC0 != 0)))
 	switch v3 := v2.Flags52; {
 	case v3&0x100 != 0:
-		C.dword_5d4594_599496 = 0
+		dword_5d4594_599496 = 0
 	case v3&0x20 != 0:
-		C.dword_5d4594_599496 = 1
+		dword_5d4594_599496 = 1
 	case v3&0x40 != 0:
-		C.dword_5d4594_599496 = 2
+		dword_5d4594_599496 = 2
 	case v3&0x10 != 0:
-		C.dword_5d4594_599496 = 3
+		dword_5d4594_599496 = 3
 	case v3&0x400 != 0:
-		C.dword_5d4594_599496 = 4
+		dword_5d4594_599496 = 4
 	}
 	u8(599500, uint8(bool2int(byte(v2.Flags52>>8)&0x40 == 0)))
 	u32(599508, uint32(v2.F54))

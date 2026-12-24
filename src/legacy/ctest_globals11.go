@@ -16,11 +16,11 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestvar_dword_5d4594_3798812() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_3798812), int(unsafe.Sizeof(C.dword_5d4594_3798812))
+	return unsafe.Pointer(&dword_5d4594_3798812), int(unsafe.Sizeof(dword_5d4594_3798812))
 }
 
 func ctestvar_dword_5d4594_3798816() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&C.dword_5d4594_3798816), int(unsafe.Sizeof(C.dword_5d4594_3798816))
+	return unsafe.Pointer(&dword_5d4594_3798816), int(unsafe.Sizeof(dword_5d4594_3798816))
 }
 
 func ctest_sub_467850(a1 int32) int32 {
@@ -32,7 +32,7 @@ func ctest_sub_500750(a1 unsafe.Pointer) int32 {
 }
 
 func ctest_sub_4623E0(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4623E0((*C.uint32_t)(a1), C.int(a2)))
+	return unsafe.Pointer(sub_4623E0((*C.uint32_t)(a1), C.int(a2)))
 }
 
 func ctest_nox_xxx_tileCheckRedrawMB_482570(a1 unsafe.Pointer) int32 {

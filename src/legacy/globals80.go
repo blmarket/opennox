@@ -29,7 +29,7 @@ func nox_xxx_playerInitColors_461460(pl *nox_playerInfo) {
 	p.Colors.Mustache = rgb(c.Mustache)
 	p.Colors.Goatee = rgb(c.Goatee)
 	p.Colors.Beard = rgb(c.Beard)
-	p.Colors.UnkColor = uint32(C.nox_color_white_2523948)
+	p.Colors.UnkColor = uint32(nox_color_white_2523948)
 }
 
 //export sub_461520

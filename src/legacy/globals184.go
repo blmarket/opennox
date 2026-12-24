@@ -17,7 +17,7 @@ func sub_43CEB0() {
 	// Sets the average (of 8 bytes, at 91880 of 0x587000) of the ticks (of 8 bytes, of their sum
 	// of 64 bits) of the frames counted (at 815748, signed, of 60 at most) in the table at 815220,
 	// or 33 of 10 frames at most.
-	n := min(int32(C.dword_5d4594_815748), 60)
+	n := min(int32(dword_5d4594_815748), 60)
 	if n <= 10 {
 		*memmap.PtrUint32(0x587000, 91884) = 0
 		*memmap.PtrUint32(0x587000, 91880) = 33

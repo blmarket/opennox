@@ -50,10 +50,10 @@ func sub_4532E0() *C.uint32_t {
 	// to 15 lines (of the height of its font, plus 1) plus 2, and the offsets y of the children of
 	// the ids 1520 to 1533 of its window (at 1045468) to the lines, from below its offset y (at 20,
 	// plus 2). Returns the last child.
-	v0 := listLineHeight(C.dword_5d4594_1045464)
-	setListHeight(C.dword_5d4594_1045464, v0)
-	v2 := C.int(AsWindowP(intPtr(C.int(C.dword_5d4594_1045464))).Off.Y) + v0 + 2
-	return setListLines(&C.dword_5d4594_1045468, 1520, v2, v0)
+	v0 := listLineHeight(dword_5d4594_1045464)
+	setListHeight(dword_5d4594_1045464, v0)
+	v2 := C.int(AsWindowP(intPtr(C.int(dword_5d4594_1045464))).Off.Y) + v0 + 2
+	return setListLines(&dword_5d4594_1045468, 1520, v2, v0)
 }
 
 //export sub_453B00
@@ -62,11 +62,11 @@ func sub_453B00() *C.uint32_t {
 	// their heights to 15 lines (of the height of the font of the first, plus 1) plus 2, and the
 	// offsets y of the children of the ids 1120 to 1133 of their window (at 1045484) to the lines,
 	// from below the offset y of the first (at 20, plus 2). Returns the last child.
-	v0 := listLineHeight(C.dword_5d4594_1045480)
-	setListHeight(C.dword_5d4594_1045480, v0)
-	setListHeight(C.dword_5d4594_1045508, v0)
-	v2 := C.int(AsWindowP(intPtr(C.int(C.dword_5d4594_1045480))).Off.Y) + v0 + 2
-	return setListLines(&C.dword_5d4594_1045484, 1120, v2, v0)
+	v0 := listLineHeight(dword_5d4594_1045480)
+	setListHeight(dword_5d4594_1045480, v0)
+	setListHeight(dword_5d4594_1045508, v0)
+	v2 := C.int(AsWindowP(intPtr(C.int(dword_5d4594_1045480))).Off.Y) + v0 + 2
+	return setListLines(&dword_5d4594_1045484, 1120, v2, v0)
 }
 
 // drawServOptsList draws the window a1 of the lists of the options of the servers (of its draw data
@@ -105,11 +105,11 @@ func sub_4C3500() C.int {
 	// Loads the dialog of yes or no (at 1321224) and, if any, centers it (of a size of 320 by 240)
 	// on the screen; hides it. Returns it.
 	v0 := nox_new_window_from_file(internCStr("yesno.wnd"), nil)
-	C.dword_5d4594_1321224 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
+	dword_5d4594_1321224 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
 	if v0 != nil {
-		nox_window_setPos_46A9B0(v0, int((C.nox_win_width-320)/2), int((C.nox_win_height-240)/2))
-		v0 = winAt(C.dword_5d4594_1321224)
+		nox_window_setPos_46A9B0(v0, int((nox_win_width-320)/2), int((nox_win_height-240)/2))
+		v0 = winAt(dword_5d4594_1321224)
 	}
 	nox_window_set_hidden(v0, 1)
-	return C.int(C.dword_5d4594_1321224)
+	return C.int(dword_5d4594_1321224)
 }

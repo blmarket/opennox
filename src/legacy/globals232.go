@@ -183,7 +183,7 @@ func nox_client_copyRect_49F6F0(xLeft, yTop, a3, a4 C.int) *C.int4 {
 	// Sets the clip (at 4) of the draw data to the rectangle at xLeft and yTop of the size a3 and
 	// a4 in its rect3 (at 36, of their ends of the overflows), and its rect2 (at 20) to it of its
 	// ends less 1: 1 (of noxCopyRect), or nil for none.
-	d := C.nox_draw_curDrawData_3799572
+	d := nox_draw_curDrawData_3799572
 	rc := C.int4{field_0: xLeft, field_4: yTop, field_8: xLeft + a3, field_C: yTop + a4}
 	var src C.int4
 	if nox_xxx_utilRect_49F930(&src, &rc, (*C.int4)(unsafe.Pointer(&d.rect3))) == nil {

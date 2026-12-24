@@ -80,13 +80,13 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 	v7 := asDurSpell(pSrc).Level
 	asDurSpell(pSrc).Sub104 = asDurSpell(pSrc).Sub108
 	asDurSpell(pSrc).Sub108 = nil
-	C.nox_xxx_lightningTarget_5d4594_2487908 = 0
-	C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = 0
+	nox_xxx_lightningTarget_5d4594_2487908 = 0
+	nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = 0
 	owner := uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))
 	*memmap.PtrUint32(0x5D4594, 2487844) = 0
 	spellLevel := int32(memmap.Uint32(0x587000, uintptr(260380+4*v7)))
 	*memmap.PtrUint32(0x5D4594, 2487848) = 0
-	C.nox_xxx_lightningOwner_5d4594_2487900 = C.uint32_t(owner)
+	nox_xxx_lightningOwner_5d4594_2487900 = C.uint32_t(owner)
 	*memmap.PtrUint32(0x5D4594, 2487852) = 0
 	*memmap.PtrUint32(0x5D4594, 2487856) = 0
 	*memmap.PtrUint32(0x5D4594, 2487860) = 0
@@ -101,9 +101,9 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 			if nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(unsafe.Pointer(v10)), (*C.nox_object_t)(unsafe.Pointer(uintptr(v12)))) != 0 &&
 				float32(nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(unsafe.Pointer(asDurSpell(pSrc).Caster16)), (*C.nox_object_t)(unsafe.Pointer(uintptr(v12))))) <= lightningRange {
 				target = v12
-				C.nox_xxx_lightningTarget_5d4594_2487908 = C.uint32_t(v12)
+				nox_xxx_lightningTarget_5d4594_2487908 = C.uint32_t(v12)
 			} else {
-				target = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
+				target = uint32(nox_xxx_lightningTarget_5d4594_2487908)
 			}
 			if target != 0 {
 				needSearch = false
@@ -111,9 +111,9 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		}
 	}
 	if needSearch {
-		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
+		nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos)), C.float(lightningRange), C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))))
-		target = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
+		target = uint32(nox_xxx_lightningTarget_5d4594_2487908)
 		if target == 0 {
 			for i := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); i != 0; i = uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(i)).Next)) {
 				if t48 := uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(i)).Target48))); t48 != 0 {
@@ -130,57 +130,57 @@ func nox_xxx_onFrameLightning_52F8A0(a1 C.float) C.int {
 		}
 	}
 
-	idx := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
+	idx := uint32(nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
 	*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*idx)) = target
-	C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(idx + 1)
+	nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(idx + 1)
 
 	if spellLevel > 1 {
-		C.nox_xxx_lightningTarget_5d4594_2487908 = 0
-		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
+		nox_xxx_lightningTarget_5d4594_2487908 = 0
+		nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range1 := float32(float64(lightningRange) * 0.94999999)
 		t0 := memmap.Uint32(0x5D4594, 2487844)
 		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t0))).PosVec)), C.float(range1), C.int(t0))
-		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
-			v15 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
-			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v15)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
-			C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v15 + 1)
+		if nox_xxx_lightningTarget_5d4594_2487908 != 0 {
+			v15 := uint32(nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
+			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v15)) = uint32(nox_xxx_lightningTarget_5d4594_2487908)
+			nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v15 + 1)
 		}
 	}
 
 	if spellLevel > 2 {
-		C.nox_xxx_lightningTarget_5d4594_2487908 = 0
-		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
+		nox_xxx_lightningTarget_5d4594_2487908 = 0
+		nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range2 := float32(float64(lightningRange) * 0.89999998)
 		t0 := memmap.Uint32(0x5D4594, 2487844)
 		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t0))).PosVec)), C.float(range2), C.int(t0))
-		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
-			v16 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
-			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v16)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
-			C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v16 + 1)
+		if nox_xxx_lightningTarget_5d4594_2487908 != 0 {
+			v16 := uint32(nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
+			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v16)) = uint32(nox_xxx_lightningTarget_5d4594_2487908)
+			nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v16 + 1)
 		}
 	}
 
 	if t1 := memmap.Uint32(0x5D4594, 2487848); t1 != 0 && spellLevel > 3 {
-		C.nox_xxx_lightningTarget_5d4594_2487908 = 0
-		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
+		nox_xxx_lightningTarget_5d4594_2487908 = 0
+		nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range3 := float32(float64(lightningRange) * 0.85000002)
 		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t1))).PosVec)), C.float(range3), C.int(t1))
-		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
-			v17 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
-			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v17)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
-			C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v17 + 1)
+		if nox_xxx_lightningTarget_5d4594_2487908 != 0 {
+			v17 := uint32(nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
+			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v17)) = uint32(nox_xxx_lightningTarget_5d4594_2487908)
+			nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v17 + 1)
 		}
 	}
 
 	if t2 := memmap.Uint32(0x5D4594, 2487852); t2 != 0 && spellLevel > 4 {
-		C.nox_xxx_lightningTarget_5d4594_2487908 = 0
-		C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
+		nox_xxx_lightningTarget_5d4594_2487908 = 0
+		nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(lightningRange * lightningRange))
 		range4 := float32(float64(lightningRange) * 0.80000001)
 		C.g327_units_in_circle_can((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr(t2))).PosVec)), C.float(range4), C.int(t2))
-		if C.nox_xxx_lightningTarget_5d4594_2487908 != 0 {
-			v18 := uint32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
-			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v18)) = uint32(C.nox_xxx_lightningTarget_5d4594_2487908)
-			C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v18 + 1)
+		if nox_xxx_lightningTarget_5d4594_2487908 != 0 {
+			v18 := uint32(nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
+			*memmap.PtrUint32(0x5D4594, uintptr(2487844+4*v18)) = uint32(nox_xxx_lightningTarget_5d4594_2487908)
+			nox_xxx_lightningTargetArrayIndex_5d4594_2487904 = C.uint32_t(v18 + 1)
 		}
 	}
 
@@ -309,12 +309,12 @@ func nox_xxx_lightningCanAttackCheck_52FF10(target, source C.int) {
 	if uint32(AsObjectP(pt).ObjClass)&0x20006 == 0 {
 		return
 	}
-	owner := uint32(C.nox_xxx_lightningOwner_5d4594_2487900)
+	owner := uint32(nox_xxx_lightningOwner_5d4594_2487900)
 	if owner != 0 {
 		if nox_xxx_unitIsEnemyTo_5330C0((*C.nox_object_t)(unsafe.Pointer(uintptr(owner))), (*C.nox_object_t)(pt)) == 0 {
 			return
 		}
-		owner = uint32(C.nox_xxx_lightningOwner_5d4594_2487900)
+		owner = uint32(nox_xxx_lightningOwner_5d4594_2487900)
 	}
 	if uint8(AsObjectP(pt).ObjClass)&2 != 0 && uint32(AsObjectP(pt).ObjSubClass)&0x8000 != 0 {
 		return
@@ -322,7 +322,7 @@ func nox_xxx_lightningCanAttackCheck_52FF10(target, source C.int) {
 	if uint32(AsObjectP(pt).ObjFlags)&0x8020 != 0 || uint32(t) == uint32(src) || uint32(t) == owner {
 		return
 	}
-	cnt := int32(C.nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
+	cnt := int32(nox_xxx_lightningTargetArrayIndex_5d4594_2487904)
 	for i := int32(0); i < cnt; i++ {
 		if memmap.Uint32(0x5D4594, uintptr(2487844+4*i)) == uint32(t) {
 			return
@@ -332,10 +332,10 @@ func nox_xxx_lightningCanAttackCheck_52FF10(target, source C.int) {
 		dx := float64(AsObjectP(pt).PosVec.X) - float64(AsObjectP(ps).PosVec.X)
 		dy := float64(AsObjectP(pt).PosVec.Y) - float64(AsObjectP(ps).PosVec.Y)
 		dist := dy*dy + dx*dx
-		closest := math.Float32frombits(uint32(C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912))
+		closest := math.Float32frombits(uint32(nox_xxx_lightningClosestTargetDistance_5d4594_2487912))
 		if dist < float64(closest) {
-			C.nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(float32(dist)))
-			C.nox_xxx_lightningTarget_5d4594_2487908 = C.uint32_t(t)
+			nox_xxx_lightningClosestTargetDistance_5d4594_2487912 = C.uint32_t(math.Float32bits(float32(dist)))
+			nox_xxx_lightningTarget_5d4594_2487908 = C.uint32_t(t)
 		}
 	}
 }

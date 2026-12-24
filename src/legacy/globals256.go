@@ -54,9 +54,9 @@ func sub_4624D0(a1 C.int) C.int {
 	}
 	cell := *(**C.nox_inventory_cell_t)(v3)
 	cell.field_132 = 0
-	if C.dword_5d4594_1062492 != C.uint32_t(v2) {
-		if nox_xxx_ammoCheck_415880(int(AsDrawableP(p).TypeIDVal))&0xC != 0 && C.dword_5d4594_1062480 != 0 {
-			alt := (*C.nox_inventory_cell_t)(intPtr(C.int(C.dword_5d4594_1062480)))
+	if dword_5d4594_1062492 != C.uint32_t(v2) {
+		if nox_xxx_ammoCheck_415880(int(AsDrawableP(p).TypeIDVal))&0xC != 0 && dword_5d4594_1062480 != 0 {
+			alt := (*C.nox_inventory_cell_t)(intPtr(C.int(dword_5d4594_1062480)))
 			if nox_xxx_ammoCheck_415880(int(AsDrawableP(unsafe.Pointer(alt.field_0)).TypeIDVal)) == 2 {
 				alt.field_136 = 0
 				nox_xxx_clientSetAltWeapon_461550(0)
@@ -64,10 +64,10 @@ func sub_4624D0(a1 C.int) C.int {
 		}
 		return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 	}
-	C.dword_5d4594_1062492 = 0
-	if C.dword_5d4594_1062480 != 0 {
-		alt := (*C.nox_inventory_cell_t)(intPtr(C.int(C.dword_5d4594_1062480)))
-		C.dword_5d4594_1062496 = C.uint32_t(AsDrawableP(p).NetCode32)
+	dword_5d4594_1062492 = 0
+	if dword_5d4594_1062480 != 0 {
+		alt := (*C.nox_inventory_cell_t)(intPtr(C.int(dword_5d4594_1062480)))
+		dword_5d4594_1062496 = C.uint32_t(AsDrawableP(p).NetCode32)
 		w := unsafe.Pointer(alt.field_0)
 		AsDrawableP(w).NetCode32 = uint32(alt.field_4)
 		nox_xxx_clientEquip_4623B0(C.int(uintptr(w)))
@@ -84,26 +84,26 @@ func sub_4505E0() C.int {
 	if p, _ := ctestvar_dword_5d4594_831236(); *(*uint32)(p) != 0 {
 		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(intPtr(C.int(*(*uint32)(p)))))
 		*(*uint32)(p) = 0
-		C.nox_wnd_briefing_831232 = 0
+		nox_wnd_briefing_831232 = 0
 	}
-	C.dword_5d4594_831260 = 0
-	C.dword_5d4594_832484 = 0
+	dword_5d4594_831260 = 0
+	dword_5d4594_832484 = 0
 	for _, g := range []*C.uint32_t{
-		&C.dword_5d4594_832504, &C.dword_5d4594_832492, &C.dword_5d4594_832500,
-		&C.dword_5d4594_832496, &C.dword_5d4594_832508, &C.dword_5d4594_832512,
-		&C.dword_5d4594_832516, &C.dword_5d4594_832520, &C.dword_5d4594_832524,
-		&C.dword_5d4594_832528, &C.dword_5d4594_832532,
+		&dword_5d4594_832504, &dword_5d4594_832492, &dword_5d4594_832500,
+		&dword_5d4594_832496, &dword_5d4594_832508, &dword_5d4594_832512,
+		&dword_5d4594_832516, &dword_5d4594_832520, &dword_5d4594_832524,
+		&dword_5d4594_832528, &dword_5d4594_832532,
 	} {
 		if *g != 0 {
 			nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(C.int(*g))))
 		}
 		*g = 0
 	}
-	res := C.int(C.dword_5d4594_832536)
+	res := C.int(dword_5d4594_832536)
 	if res != 0 {
 		res = C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(res))))
 	}
-	C.dword_5d4594_832536 = 0
+	dword_5d4594_832536 = 0
 	return res
 }
 
@@ -134,8 +134,8 @@ func sub_466C40(a1 C.int) C.int {
 	var _ = [1]struct{}{}[unsafe.Sizeof(C.nox_window_data{})-unsafe.Sizeof(windowDataRaw256{})]
 	var buf windowDataRaw256
 	for _, b := range []btn{
-		{(*uint32)(&C.dword_5d4594_1062528), 0, uint32(C.dword_5d4594_1049976), 243, 170, 34, 34, 9105},
-		{(*uint32)(&C.dword_5d4594_1062524), uint32(C.dword_5d4594_1049992), uint32(C.dword_5d4594_1049996), 5, 186, 34, 34, 9107},
+		{(*uint32)(&dword_5d4594_1062528), 0, uint32(dword_5d4594_1049976), 243, 170, 34, 34, 9105},
+		{(*uint32)(&dword_5d4594_1062524), uint32(dword_5d4594_1049992), uint32(dword_5d4594_1049996), 5, 186, 34, 34, 9107},
 		{memmap.PtrUint32(0x5D4594, 1062532), 0, memmap.Uint32(0x5D4594, 1049972), 547, 2, 16, 16, 9111},
 	} {
 		buf = windowDataRaw256{
@@ -160,9 +160,9 @@ func sub_466C40(a1 C.int) C.int {
 //export sub_472310
 func sub_472310() *C.uchar {
 	// Update of the counts and of the drawable of the ammo of the meters of the client.
-	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(C.int(C.dword_5d4594_1096276)))
-	*memmap.PtrUint16(0x5D4594, 1090848) = uint16(sub_467850(C.int(C.dword_5d4594_1096272)))
-	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(C.int(C.dword_5d4594_1096276)))
+	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(C.int(dword_5d4594_1096276)))
+	*memmap.PtrUint16(0x5D4594, 1090848) = uint16(sub_467850(C.int(dword_5d4594_1096272)))
+	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(C.int(dword_5d4594_1096276)))
 	dr := memmap.PtrOff(0x5D4594, 1090316)
 	t0 := memmap.Uint32(0x5D4594, 1096268)
 	if c := uint16(sub_467850(C.int(t0))); c != 0 {
@@ -179,7 +179,7 @@ func sub_472310() *C.uchar {
 		*memmap.PtrUint32(0x5D4594, 1090308) = t0
 		return nil
 	}
-	t1 := uint32(C.dword_5d4594_1096284)
+	t1 := uint32(dword_5d4594_1096284)
 	if c := uint16(sub_467850(C.int(t1))); c != 0 {
 		*memmap.PtrUint16(0x5D4594, 1090312) = c
 		if th := nox_get_thing(int(int32(t1))); th != nil {
@@ -192,7 +192,7 @@ func sub_472310() *C.uchar {
 		*memmap.PtrUint32(0x5D4594, 1090308) = t1
 		return (*C.uchar)(intPtr(C.int(t1)))
 	}
-	t2 := uint32(C.dword_5d4594_1096280)
+	t2 := uint32(dword_5d4594_1096280)
 	c := uint16(sub_467850(C.int(t2)))
 	*memmap.PtrUint16(0x5D4594, 1090312) = c
 	if c != 0 {

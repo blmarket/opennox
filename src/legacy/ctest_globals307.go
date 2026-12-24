@@ -33,11 +33,11 @@ func ctest_nox_common_list_append_4258E0(list, cur unsafe.Pointer) {
 }
 
 func ctest_list_clear_307(list unsafe.Pointer) {
-	C.nox_common_list_clear_425760((*C.nox_list_item_t)(list))
+	nox_common_list_clear_425760((*C.nox_list_item_t)(list))
 }
 
 func ctest_list_next_307(it unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_common_list_getNext_425940((*C.nox_list_item_t)(it)))
+	return unsafe.Pointer(nox_common_list_getNext_425940((*C.nox_list_item_t)(it)))
 }
 
 func ctest_sub_425CA0(a1, a2 int32) uintptr {

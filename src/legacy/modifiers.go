@@ -116,27 +116,22 @@ func init() {
 	server.RegisterModifEngageEffect("RegenerationDisengage", C.sub_4E0170, nil)
 }
 
-//export nox_xxx_modifGetDescById_413330
 func nox_xxx_modifGetDescById_413330(a1 int32) unsafe.Pointer {
 	return GetServer().S().Modif.Nox_xxx_modifGetDescById413330(int(a1)).C()
 }
 
-//export nox_xxx_modifGetIdByName_413290
 func nox_xxx_modifGetIdByName_413290(name *C.char) int32 {
 	return int32(GetServer().S().Modif.Nox_xxx_modifGetIdByName413290(GoString(name)))
 }
 
-//export nox_xxx_getProjectileClassById_413250
 func nox_xxx_getProjectileClassById_413250(a1 int32) unsafe.Pointer {
 	return GetServer().S().Modif.Nox_xxx_getProjectileClassById413250(int(a1)).C()
 }
 
-//export nox_xxx_equipClothFindDefByTT_413270
 func nox_xxx_equipClothFindDefByTT_413270(a1 int32) unsafe.Pointer {
 	return GetServer().S().Modif.Nox_xxx_equipClothFindDefByTT413270(int(a1)).C()
 }
 
-//export sub_4A5E90_A
 func sub_4A5E90_A() { Sub_4A5E90_A() }
 
 //export nox_xxx_fireEffect_4E0550

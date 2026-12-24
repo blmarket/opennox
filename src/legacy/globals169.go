@@ -109,12 +109,12 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) C.char {
 	nullsub_30(C.uint32_t(uintptr(p)))
 	b := uint8(AsObjectP(p).Field116)
 	if b&1 == 0 {
-		if last := AsObjectP(intPtr(C.int(C.dword_5d4594_2488608))); last != nil {
+		if last := AsObjectP(intPtr(C.int(dword_5d4594_2488608))); last != nil {
 			last.Field115 = uint32(uintptr(p))
 		} else {
-			C.dword_5d4594_2488604 = C.uint32_t(uintptr(p))
+			dword_5d4594_2488604 = C.uint32_t(uintptr(p))
 		}
-		C.dword_5d4594_2488608 = C.uint32_t(uintptr(p))
+		dword_5d4594_2488608 = C.uint32_t(uintptr(p))
 		b |= 1
 		AsObjectP(p).Field115 = 0
 		AsObjectP(p).Field116 = AsObjectP(p).Field116&^0xff | uint32(b)

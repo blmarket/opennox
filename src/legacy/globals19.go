@@ -235,9 +235,9 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 			}
 		}
 		img = C.int(t.Image)
-		w := C.int(C.nox_tile_defs_arr[img].field_52)
+		w := C.int(nox_tile_defs_arr[img].field_52)
 		x := (dy + dx) % w
-		h := C.int(C.nox_tile_defs_arr[img].field_53)
+		h := C.int(nox_tile_defs_arr[img].field_53)
 		y := (dir + dy - dx) % h
 		if x < 0 {
 			x += w
@@ -246,14 +246,14 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 			y += h
 		}
 		if memmap.Uint32(0x973F18, 35916) == 1 {
-			vari = C.int(C.dword_5d4594_3835348)
+			vari = C.int(dword_5d4594_3835348)
 		} else {
 			vari = x + y*w
 		}
 	}
 	var imgPtr, varPtr *C.int
 	var flag C.uint8_t
-	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
+	rows := unsafe.Slice(ptr_5D4594_2650668, int(a1)+1)
 	cell := &unsafe.Slice(rows[a1], int(a2)+1)[a2]
 	switch a4 {
 	case 2:
@@ -263,7 +263,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 	default:
 		return 0
 	}
-	if C.dword_5d4594_3835352 == 1 {
+	if dword_5d4594_3835352 == 1 {
 		v1, v2 := C.int(255), C.int(0)
 		if t != nil {
 			v1, v2 = C.int(t.Field24), C.int(t.Field28)
@@ -296,7 +296,7 @@ func sub_543BC0(a1, a2, a3, a4, a5, a6 C.int) {
 	if a3&1 != 0 && a2 == 1 || a3&2 != 0 && a1 == 1 {
 		return
 	}
-	rows := unsafe.Slice(C.ptr_5D4594_2650668, int(a1)+1)
+	rows := unsafe.Slice(ptr_5D4594_2650668, int(a1)+1)
 	cell := &unsafe.Slice(rows[a1], int(a2)+1)[a2]
 	if a3&2 != 0 && a4 == cell.field_6 {
 		return

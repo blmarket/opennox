@@ -75,7 +75,7 @@ func sub_455D80(a1 C.uchar, a2 C.char) {
 	// child 8810 + a1 of the window of the flags, if any) by the state and the flag 0x20 of the
 	// window (of the flag of the team): at home, carried or away (and none for other states).
 	*memmap.PtrUint8(0x5D4594, 1045611+uintptr(a1)) = uint8(a2)
-	win := nox_xxx_wndGetChildByID_46B0C0(winAt(C.dword_5d4594_1045604), int(a1)+8810)
+	win := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045604), int(a1)+8810)
 	if win == nil {
 		return
 	}
@@ -120,7 +120,7 @@ func sub_456140(a1 C.uchar) {
 	// Sets the state (at 1045644) of the ball, and the image (at 24 of its data) and the tooltip of
 	// its window (at 1045636) by the state: at home, away, red or blue (and none for other states).
 	*memmap.PtrUint8(0x5D4594, 1045644) = uint8(a1)
-	v2 := unsafe.Pointer(&(*C.nox_window)(intPtr(C.int(C.dword_5d4594_1045636))).draw_data)
+	v2 := unsafe.Pointer(&(*C.nox_window)(intPtr(C.int(dword_5d4594_1045636))).draw_data)
 	var img, name string
 	var line int
 	switch a1 {
@@ -145,11 +145,11 @@ func sub_455C30() C.int {
 	// Inits the window of the flags of the CTF (at 1045604), once: loads it, sets the draws and the
 	// tooltips (at home) of its children of the ids 8811 to 8826, hides it, and loads the image of
 	// the borders of the flags (at 1045632).
-	if C.dword_5d4594_1045604 != 0 {
+	if dword_5d4594_1045604 != 0 {
 		return 1
 	}
 	result := nox_new_window_from_file(internCStr("GUI_CTF.wnd"), nil)
-	C.dword_5d4594_1045604 = C.uint32_t(uintptr(unsafe.Pointer(result)))
+	dword_5d4594_1045604 = C.uint32_t(uintptr(unsafe.Pointer(result)))
 	if result == nil {
 		return 0
 	}
@@ -162,7 +162,7 @@ func sub_455C30() C.int {
 		if v1 > 8826 {
 			break
 		}
-		result = winAt(C.dword_5d4594_1045604)
+		result = winAt(dword_5d4594_1045604)
 	}
 	sub_455A00(0)
 	*memmap.PtrUint32(0x5D4594, 1045632) = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr("FlagTeamBorder")))))
@@ -174,24 +174,24 @@ func nox_gui_itemAmount_init_4BFEF0() C.int {
 	// Inits the dialog of the amounts of items (at 1319228): loads it (of its functions, and its
 	// draw), finds its fields (3601 and 3607), hides it (and clears the flag 8 of its windows),
 	// and sets its rectangles (of the size of the screen) and loads its images.
-	C.dword_5d4594_1319264 = 0
+	dword_5d4594_1319264 = 0
 	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
-	*(*uintptr)(unsafe.Pointer(&C.nox_gui_itemAmount_dialog_1319228)) = uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("MultMove.wnd"), unsafe.Pointer(C.sub_4C01C0))))
-	if C.nox_gui_itemAmount_dialog_1319228 == nil {
+	*(*uintptr)(unsafe.Pointer(&nox_gui_itemAmount_dialog_1319228)) = uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("MultMove.wnd"), unsafe.Pointer(C.sub_4C01C0))))
+	if nox_gui_itemAmount_dialog_1319228 == nil {
 		return 0
 	}
-	dlg := func() *nox_window { return (*nox_window)(C.nox_gui_itemAmount_dialog_1319228) }
+	dlg := func() *nox_window { return (*nox_window)(nox_gui_itemAmount_dialog_1319228) }
 	nox_window_set_all_funcs_go(dlg(), unsafe.Pointer(C.sub_4BFDD0), unsafe.Pointer(C.sub_4C0030), nil)
-	C.dword_5d4594_1319232 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(dlg(), 3601))))
-	C.dword_5d4594_1319236 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(dlg(), 3607))))
+	dword_5d4594_1319232 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(dlg(), 3601))))
+	dword_5d4594_1319236 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(dlg(), 3607))))
 	nox_window_set_hidden(dlg(), 1)
 	nox_xxx_wnd_46ABB0(dlg(), 0)
 	*memmap.PtrUint32(0x5D4594, 1319108) = 0
 	*memmap.PtrUint32(0x5D4594, 1319112) = 0
-	*memmap.PtrUint32(0x5D4594, 1319116) = uint32(C.nox_win_width)
-	*memmap.PtrUint32(0x5D4594, 1319120) = uint32(C.nox_win_height)
-	*memmap.PtrUint32(0x5D4594, 1319140) = uint32(C.nox_win_width)
-	*memmap.PtrUint32(0x5D4594, 1319144) = uint32(C.nox_win_height)
+	*memmap.PtrUint32(0x5D4594, 1319116) = uint32(nox_win_width)
+	*memmap.PtrUint32(0x5D4594, 1319120) = uint32(nox_win_height)
+	*memmap.PtrUint32(0x5D4594, 1319140) = uint32(nox_win_width)
+	*memmap.PtrUint32(0x5D4594, 1319144) = uint32(nox_win_height)
 	*memmap.PtrUint32(0x5D4594, 1319124) = 0
 	*memmap.PtrUint32(0x5D4594, 1319128) = 0
 	for i, name := range []string{

@@ -29,7 +29,7 @@ func sub_500A60() C.int {
 		return 0
 	}
 	var i C.int
-	for v1 := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272))); v1 != nil; v1 = v1.next {
+	for v1 := (*C.nox_journalQuest_t)(intPtr(C.int(dword_5d4594_1570272))); v1 != nil; v1 = v1.next {
 		i++
 	}
 	if !nox_common_gameFlags_check_40A5C0(2048) {
@@ -38,7 +38,7 @@ func sub_500A60() C.int {
 		return 1
 	}
 	rw(unsafe.Pointer(&i), 4)
-	for j := (*C.nox_journalQuest_t)(intPtr(C.int(C.dword_5d4594_1570272))); j != nil; j = j.next {
+	for j := (*C.nox_journalQuest_t)(intPtr(C.int(dword_5d4594_1570272))); j != nil; j = j.next {
 		v6 := C.uchar(C.strlen(&j.name[0]))
 		rw(unsafe.Pointer(&v6), 1)
 		rw(unsafe.Pointer(&j.name[0]), C.size_t(v6))

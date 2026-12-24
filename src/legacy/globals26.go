@@ -37,7 +37,7 @@ func nextSeq(i int) C.uint16_t {
 func nox_xxx_netSendPacket_4E5030(a1 C.int, a2 unsafe.Pointer, a3 C.int, a4, a5 C.int, a6 C.char) C.int {
 	// Adds an important message of the data a2 (of a3 bytes) to the player a1 (255 for all, or with
 	// 0x80 for all but it), first in the list, with sequence numbers to them for a6.
-	mask := uint32(C.dword_5d4594_2649712)
+	mask := uint32(dword_5d4594_2649712)
 	if a1 != 255 && uint32(a1)&0x80 != 0 && mask&^(1<<(uint32(a1)&0x7F&31)) == 0 {
 		return 1
 	}
@@ -47,13 +47,13 @@ func nox_xxx_netSendPacket_4E5030(a1 C.int, a2 unsafe.Pointer, a3 C.int, a4, a5 
 	cls := (*unsafe.Pointer)(memmap.PtrOff(0x5D4594, 1565508))
 	if *cls == nil {
 		if nox_common_gameFlags_check_40A5C0(2048) {
-			C.dword_5d4594_1565520 = 512
+			dword_5d4594_1565520 = 512
 		} else if nox_common_gameFlags_check_40A5C0(1) {
-			C.dword_5d4594_1565520 = 3072
+			dword_5d4594_1565520 = 3072
 		} else {
-			C.dword_5d4594_1565520 = 256
+			dword_5d4594_1565520 = 256
 		}
-		size, cnt := int(unsafe.Sizeof(C.nox_important_msg_t{})), int(C.dword_5d4594_1565520)
+		size, cnt := int(unsafe.Sizeof(C.nox_important_msg_t{})), int(dword_5d4594_1565520)
 		if nox_common_gameFlags_check_40A5C0(2048) {
 			*cls = unsafe.Pointer(nox_new_alloc_class_dynamic(C.nox_go_str_important_4E5030(), size, cnt))
 		} else {
@@ -79,7 +79,7 @@ func nox_xxx_netSendPacket_4E5030(a1 C.int, a2 unsafe.Pointer, a3 C.int, a4, a5 
 	m.sent = 0
 	m.acked = 0
 	m.retries = 0
-	m.players = C.dword_5d4594_2649712
+	m.players = dword_5d4594_2649712
 	C.memset(unsafe.Pointer(&m.sent_frame[0]), 0, 0x80)
 	m.frame = C.uint32_t(gameFrame())
 	C.memset(unsafe.Pointer(&m.seq[0]), 0, 0x40)
@@ -107,14 +107,14 @@ func nox_xxx_netSendPacket_4E5030(a1 C.int, a2 unsafe.Pointer, a3 C.int, a4, a5 
 		}
 	}
 	m.prev = nil
-	m.next = (*C.nox_important_msg_t)(intPtr(C.int(C.dword_5d4594_1565512)))
+	m.next = (*C.nox_important_msg_t)(intPtr(C.int(dword_5d4594_1565512)))
 	if m.next != nil {
 		m.next.prev = m
-		C.dword_5d4594_1565512 = C.uint32_t(uintptr(unsafe.Pointer(m)))
+		dword_5d4594_1565512 = C.uint32_t(uintptr(unsafe.Pointer(m)))
 		return 1
 	}
-	C.dword_5d4594_1565516 = C.uint32_t(uintptr(unsafe.Pointer(m)))
-	C.dword_5d4594_1565512 = C.uint32_t(uintptr(unsafe.Pointer(m)))
+	dword_5d4594_1565516 = C.uint32_t(uintptr(unsafe.Pointer(m)))
+	dword_5d4594_1565512 = C.uint32_t(uintptr(unsafe.Pointer(m)))
 	return 1
 }
 
@@ -135,7 +135,7 @@ func nox_xxx_importantCheckRate_4E52B0() C.int {
 	best, most := -1, uint16(0)
 	var oldest *C.nox_important_msg_t
 	minFrame := uint32(999999999)
-	m := (*C.nox_important_msg_t)(intPtr(C.int(C.dword_5d4594_1565512)))
+	m := (*C.nox_important_msg_t)(intPtr(C.int(dword_5d4594_1565512)))
 	if m == nil {
 		return 0
 	}
@@ -168,7 +168,7 @@ func nox_xxx_importantCheckRate2_4E5670(a1 C.uchar) C.uint {
 	// not acked, kicking it when they are over it too long.
 	cnt := 0
 	nox_common_playerInfoFromNum_417090(int(a1))
-	for m := (*C.nox_important_msg_t)(intPtr(C.int(C.dword_5d4594_1565516))); m != nil; m = m.prev {
+	for m := (*C.nox_important_msg_t)(intPtr(C.int(dword_5d4594_1565516))); m != nil; m = m.prev {
 		if uint32(m.acked)&(1<<(uint32(a1)&31)) != 0 {
 			continue
 		}

@@ -91,67 +91,54 @@ var (
 	GetServer func() Server
 )
 
-//export nox_getHostPlayerUnit
 func nox_getHostPlayerUnit() *nox_object_t {
 	return asObjectC(GetServer().S().Players.HostUnit())
 }
 
-//export nox_xxx_servStartCountdown_40A2A0
 func nox_xxx_servStartCountdown_40A2A0(a1 int, a2 *C.char) {
 	GetServer().ServStartCountdown(a1, strman.ID(GoString(a2)))
 }
 
-//export sub_40A040_settings
 func sub_40A040_settings(a1 C.short, a2 C.uchar) {
 	GetServer().Sub40A040settings(int(a1), int(a2))
 }
 
-//export nox_server_SetLastObjectScriptID
 func nox_server_SetLastObjectScriptID(id C.uint) {
 	GetServer().S().Objs.SetLastObjectScriptID(server.ObjectScriptID(id))
 }
 
-//export nox_server_LastObjectScriptID
 func nox_server_LastObjectScriptID() C.uint {
 	return C.uint(GetServer().S().Objs.LastObjectScriptID())
 }
 
-//export nox_server_NextObjectScriptID
 func nox_server_NextObjectScriptID() C.uint {
 	return C.uint(GetServer().S().Objs.NextObjectScriptID())
 }
 
-//export nox_xxx_servGetPort_40A430
 func nox_xxx_servGetPort_40A430() int {
 	return GetServer().ServerPort()
 }
 
-//export sub_40A300
 func sub_40A300() int {
 	return bool2int(GetServer().GetFlag3592())
 }
 
-//export nox_xxx_mapLoad_4D2450
 func nox_xxx_mapLoad_4D2450(a1 *C.char) {
 	GetServer().SwitchMap(GoString(a1))
 }
 
-//export nox_mapToGameFlags_4CFF50
 func nox_mapToGameFlags_4CFF50(v int) int {
 	return int(Nox_mapToGameFlags(v))
 }
 
-//export sub_40A1A0
 func sub_40A1A0() int {
 	return Sub_40A1A0()
 }
 
-//export gameFPS
 func gameFPS() uint32 {
 	return GetServer().S().TickRate()
 }
 
-//export gameFrame
 func gameFrame() uint32 {
 	return GetServer().S().Frame()
 }
@@ -483,7 +470,7 @@ func Sub_4FCEB0(a1 bool) {
 var _ = [1]struct{}{}[60-unsafe.Sizeof(server.TileDef{})]
 
 func Get_nox_tile_defs_arr() []server.TileDef {
-	ptr := (*server.TileDef)(unsafe.Pointer(&C.nox_tile_defs_arr[0]))
-	sz := int(C.nox_tile_def_cnt)
-	return unsafe.Slice(ptr, len(C.nox_tile_defs_arr))[:sz]
+	ptr := (*server.TileDef)(unsafe.Pointer(&nox_tile_defs_arr[0]))
+	sz := int(nox_tile_def_cnt)
+	return unsafe.Slice(ptr, len(nox_tile_defs_arr))[:sz]
 }

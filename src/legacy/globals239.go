@@ -177,8 +177,8 @@ func nox_xxx_updDrawManabombCharge_4CCAC0(a1 C.int, a2 *C.uint32_t) C.int {
 	// are cached when the orbs have none. It returns 1.
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\ManaBomb.c"
 	rad := int32(nox_xxx_gamedataGetFloat_419D40(internCStr("ManaBombOutRadius")))
-	if C.dword_5d4594_1522956 == 0 {
-		C.dword_5d4594_1522956 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ManaBombOrb")))
+	if dword_5d4594_1522956 == 0 {
+		dword_5d4594_1522956 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ManaBombOrb")))
 		*memmap.PtrUint32(0x5D4594, 1522960) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
 	}
 	p := unsafe.Pointer(a2)
@@ -210,8 +210,8 @@ func nox_xxx_updDrawManabombCharge_4CCAC0(a1 C.int, a2 *C.uint32_t) C.int {
 		for v10 := gameFrame() % 51; v10 < 256; v10 += 51 {
 			pt[2] = pt[0] + C.short(rad/16)*C.short(memmap.Int16(0x587000, uintptr(192088+8*v10)))
 			pt[3] = pt[1] + C.short(rad/16)*C.short(memmap.Int16(0x587000, uintptr(192092+8*v10)))
-			sub_499520(C.int(C.dword_5d4594_1522956), &pt[0], C.short(v10), 0, 0)
-			sub_499520(C.int(C.dword_5d4594_1522956), &pt[0], C.short(v10), 1, 0)
+			sub_499520(C.int(dword_5d4594_1522956), &pt[0], C.short(v10), 0, 0)
+			sub_499520(C.int(dword_5d4594_1522956), &pt[0], C.short(v10), 1, 0)
 		}
 	}
 	return 1

@@ -131,7 +131,7 @@ func sub_4615C0() C.int {
 		v0 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Bow")))
 		*memmap.PtrUint32(0x5D4594, 1063640) = v0
 	}
-	arr := &C.array_5D4594_1049872
+	arr := &array_5D4594_1049872
 	if arr[8] == 0 {
 		return C.int(arr[7])
 	}

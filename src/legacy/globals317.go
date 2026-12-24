@@ -24,11 +24,10 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_mapFindPlayerStart_4F7AB0
 func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *C.float2, a2p *C.nox_object_t) {
-	if C.dword_5d4594_1568868 == 0 {
+	if dword_5d4594_1568868 == 0 {
 		s, freeS := alloc.CString("PlayerStart")
-		C.dword_5d4594_1568868 = C.uint32_t(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(s))))
+		dword_5d4594_1568868 = C.uint32_t(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(s))))
 		freeS()
 	}
 	if a2p == nil {
@@ -49,7 +48,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *C.float2, a2p *C.nox_object_t) {
 		return
 	}
 	for v6 != nil {
-		if uint32(asObjectS(v6).TypeInd) == uint32(C.dword_5d4594_1568868) {
+		if uint32(asObjectS(v6).TypeInd) == uint32(dword_5d4594_1568868) {
 			v5 = v6
 			if sub_4F7CE0(C.int(uintptr(unsafe.Pointer(v6))), v16) != 0 {
 				v4++
@@ -70,7 +69,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *C.float2, a2p *C.nox_object_t) {
 	var best *C.nox_object_t
 	v8 := true
 	for v9 := nox_server_getFirstObject_4DA790(); v9 != nil; v9 = nox_server_getNextObject_4DA7A0(v9) {
-		if uint32(asObjectS(v9).TypeInd) == uint32(C.dword_5d4594_1568868) && sub_4F7CE0(C.int(uintptr(unsafe.Pointer(v9))), v16) != 0 {
+		if uint32(asObjectS(v9).TypeInd) == uint32(dword_5d4594_1568868) && sub_4F7CE0(C.int(uintptr(unsafe.Pointer(v9))), v16) != 0 {
 			v15 := float32(10000000.0)
 			for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 				if i != a2p && nox_xxx_unitIsEnemyTo_5330C0(a2p, i) != 0 {
@@ -92,7 +91,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *C.float2, a2p *C.nox_object_t) {
 	if v8 || best == nil {
 		v14 := nox_common_randomInt_415FA0(0, int(v4-1))
 		for best = nox_server_getFirstObject_4DA790(); best != nil; best = nox_server_getNextObject_4DA7A0(best) {
-			if uint32(asObjectS(best).TypeInd) == uint32(C.dword_5d4594_1568868) && sub_4F7CE0(C.int(uintptr(unsafe.Pointer(best))), v16) != 0 {
+			if uint32(asObjectS(best).TypeInd) == uint32(dword_5d4594_1568868) && sub_4F7CE0(C.int(uintptr(unsafe.Pointer(best))), v16) != 0 {
 				if v14 == 0 {
 					break
 				}
@@ -103,7 +102,6 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *C.float2, a2p *C.nox_object_t) {
 	*a1 = *(*C.float2)(unsafe.Pointer(&asObjectS(best).PosVec))
 }
 
-//export nox_xxx_playerRespawn_4F7EF0
 func nox_xxx_playerRespawn_4F7EF0(a1p *C.nox_object_t) C.short {
 	v2 := sub_416640()
 	v1 := uintptr(unsafe.Pointer(v2))
@@ -132,7 +130,7 @@ func nox_xxx_playerRespawn_4F7EF0(a1p *C.nox_object_t) C.short {
 		nox_xxx_playerMakeDefItems_4EF7D0(C.int(uintptr(unsafe.Pointer(p))), 1, 0)
 		nox_xxx_aud_501960(148, a1p, 0, 0)
 	}
-	if C.dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v2)).PlayerSkeletons58 != [4]byte{} {
+	if dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v2)).PlayerSkeletons58 != [4]byte{} {
 		nox_xxx_respawnPlayerImpl_53FBC0((*C.float)(unsafe.Pointer(&p.PosVec)), C.int(int16(p.Direction1)))
 	}
 	var v9 C.float2
@@ -158,7 +156,6 @@ func nox_xxx_playerRespawn_4F7EF0(a1p *C.nox_object_t) C.short {
 	return 0
 }
 
-//export sub_4F80C0
 func sub_4F80C0(a1 C.int, a3 *C.float2) C.int {
 	src := (*C.float2)(unsafe.Pointer(&AsObjectP(intPtr(a1)).PosVec))
 	*a3 = *src

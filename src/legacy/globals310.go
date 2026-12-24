@@ -52,7 +52,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_playerIncrementElimDeath_4D8D40
 func nox_xxx_playerIncrementElimDeath_4D8D40(a1 C.int) {
 	obj := AsObjectP(intPtr(a1))
 	if obj.ObjClass&4 == 0 {
@@ -94,7 +93,6 @@ func nox_xxx_playerIncrementElimDeath_4D8D40(a1 C.int) {
 	}
 }
 
-//export nox_xxx_netReportUnitHeight_4D9020
 func nox_xxx_netReportUnitHeight_4D9020(a1 C.int, a2p *C.nox_object_t) C.int {
 	obj := asObjectS(a2p)
 	if (byte(obj.Field5) & 0x20) != 0 {
@@ -124,7 +122,6 @@ func nox_xxx_netReportUnitHeight_4D9020(a1 C.int, a2p *C.nox_object_t) C.int {
 	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*C.uchar)(unsafe.Pointer(pkt)), 4))
 }
 
-//export nox_xxx_playerReportAnything_4D9900
 func nox_xxx_playerReportAnything_4D9900(a1 C.int) {
 	obj := AsObjectP(intPtr(a1))
 	if obj == nil || obj.ObjClass&4 == 0 {
@@ -213,7 +210,6 @@ func nox_xxx_playerReportAnything_4D9900(a1 C.int) {
 	}
 }
 
-//export nox_client_countSaveFiles_4DC550
 func nox_client_countSaveFiles_4DC550() C.int {
 	v0 := C.int(0)
 	var pathName [1024]C.char
@@ -239,7 +235,6 @@ func nox_client_countSaveFiles_4DC550() C.int {
 	return v0
 }
 
-//export nox_client_countPlayerFiles02_4DC630
 func nox_client_countPlayerFiles02_4DC630() C.int {
 	v0 := C.int(0)
 	var findData WIN32_FIND_DATAA
@@ -277,7 +272,6 @@ func nox_client_countPlayerFiles02_4DC630() C.int {
 	return v0
 }
 
-//export nox_xxx_gameServerReadyMB_4DD180
 func nox_xxx_gameServerReadyMB_4DD180(a1 C.int) *C.char {
 	v2 := nox_common_playerInfoFromNum_417090(int(a1))
 	if v2 == nil {
@@ -309,7 +303,7 @@ func nox_xxx_gameServerReadyMB_4DD180(a1 C.int) *C.char {
 		nox_xxx_netGauntlet_4D9E70(a1)
 	}
 	if a1 == 31 && bool(nox_common_gameFlags_check_40A5C0(128)) {
-		if C.nox_server_sanctuaryHelp_54276 == 1 {
+		if nox_server_sanctuaryHelp_54276 == 1 {
 			nox_xxx_cliShowHelpGui_49C560()
 			u := asObjectC(pl.PlayerUnit)
 			return (*C.char)(unsafe.Pointer(uintptr(uint32(nox_xxx_netStatsMultiplier_4D9C20(u)))))
@@ -320,7 +314,6 @@ func nox_xxx_gameServerReadyMB_4DD180(a1 C.int) *C.char {
 	return (*C.char)(unsafe.Pointer(uintptr(uint32(nox_xxx_netStatsMultiplier_4D9C20(u)))))
 }
 
-//export nox_xxx_netPlayerIncomingServ_4DDF60
 func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	v2 := nox_common_playerInfoFromNum_417090(int(a1))
 	if v2 == nil {
@@ -341,7 +334,7 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	}
 	sub_57B920(unsafe.Pointer(&pl.NetData16))
 	v13 := pl.PlayerUnit
-	C.dword_5d4594_2649712 |= C.uint32_t(1) << uint32(a1)
+	dword_5d4594_2649712 |= C.uint32_t(1) << uint32(a1)
 	pos := v13.PosVec
 	nox_xxx_newPlayerSendAllPlayers_4DE300(a1)
 	pl.Field4700 = 0
@@ -350,7 +343,7 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	if !bool(nox_common_gameFlags_check_40A5C0(512)) {
 		pl.Pos3632Vec = pos
 	}
-	if C.nox_server_sendMotd_108752 != 0 && bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_server_sendMotd_108752 != 0 && bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096)) {
 		nox_xxx_playerSendMOTD_4DD140(int(a1))
 	}
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
@@ -398,7 +391,6 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	return C.int(v13.NetCode)
 }
 
-//export nox_xxx_playerForceDisconnect_4DE7C0
 func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 	plr := nox_common_playerInfoFromNum_417090(int(ind))
 	nox_script_event_playerLeave(plr)
@@ -468,7 +460,6 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 	}
 }
 
-//export sub_4DF020
 func sub_4DF020() *C.char {
 	settings, freeSettings := alloc.New(server.Settings2{})
 	defer freeSettings()
@@ -489,7 +480,6 @@ func sub_4DF020() *C.char {
 	return (*C.char)(unsafe.Pointer(res))
 }
 
-//export sub_4DF3C0
 func sub_4DF3C0(pl *C.nox_playerInfo) {
 	player := asPlayerS(pl)
 	unit := player.PlayerUnit
@@ -940,7 +930,6 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_gameballOnPlayerDamage_4E1230
 func nox_xxx_gameballOnPlayerDamage_4E1230(a1, a2, a3 C.int) {
 	p2 := AsObjectP(intPtr(a2))
 	if (p2.ObjClass&4) == 0 || a3 < 30 {
