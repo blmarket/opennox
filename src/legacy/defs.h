@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #define NOX_DEFAULT_WIDTH 640
 #define NOX_DEFAULT_HEIGHT 480
