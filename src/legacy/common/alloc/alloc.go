@@ -37,9 +37,11 @@ type number interface {
 		~uintptr
 }
 
-// New allocates zeroed C memory. Its argument supplies only the type.
-func New[T comparable](_ T) (*T, func()) {
-	return NewT[T]()
+// New allocates C memory initialized to v.
+func New[T comparable](v T) (*T, func()) {
+	ptr, free := NewT[T]()
+	*ptr = v
+	return ptr, free
 }
 
 // NewT is like New without passing a potentially large array by value.

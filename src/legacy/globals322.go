@@ -44,12 +44,6 @@ void sub_4537F0();
 static inline int g322_call_field_94(nox_window* win, int a2, uintptr_t a3, uintptr_t a4) {
 	return nox_window_call_field_94(win, a2, (int)a3, (int)a4);
 }
-static inline wchar2_t* g322_wcstok_tab(wchar2_t* s) {
-	return nox_wcstok(s, L"\t\n\r");
-}
-static inline wchar2_t* g322_wcstok_sp(wchar2_t* s) {
-	return nox_wcstok(s, L" \t\n\r");
-}
 */
 import "C"
 import (
@@ -58,6 +52,11 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
+)
+
+var (
+	g322DelimTab = [...]C.wchar2_t{'\t', '\n', '\r', 0}
+	g322DelimSp  = [...]C.wchar2_t{' ', '\t', '\n', '\r', 0}
 )
 
 func sub_456BB0(a1 C.int) {
@@ -104,7 +103,7 @@ func sub_456D00(a1 C.int, a2 *C.wchar2_t) *C.wchar2_t {
 	v2 := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045684))), 10502)
 	v3 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94(v2, 16406, C.uintptr_t(uint32(a1)), 0)))))
 	nox_wcscpy(&v6[0], v3)
-	v4 := C.g322_wcstok_tab(&v6[0])
+	v4 := nox_wcstok(&v6[0], &g322DelimTab[0])
 	return nox_wcscpy(a2, v4)
 }
 
@@ -132,7 +131,7 @@ func sub_456F10(a1 *C.wchar2_t, a2 C.int) C.int {
 	}
 	for {
 		nox_wcscpy(&v6[0], &v2.name[0])
-		v4 := C.g322_wcstok_sp(&v6[0])
+		v4 := nox_wcstok(&v6[0], &g322DelimSp[0])
 		if _nox_wcsicmp(v4, a1) == 0 {
 			break
 		}

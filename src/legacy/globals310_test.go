@@ -9,6 +9,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles310(t *testing.T) {
@@ -110,5 +111,39 @@ func TestSmallLegacyFiles310(t *testing.T) {
 	const want = "581c50cafe7e7fd55a32dfc19a97c6a01dfbf80a"
 	if got != want {
 		t.Fatalf("hash mismatch:\ngot:  %s\nwant: %s", got, want)
+	}
+}
+
+func TestDamageDefaultProcAppliesDamage(t *testing.T) {
+	s := newTestServer(t)
+	ts := &testServer{s: s}
+	oldGet := GetServer
+	GetServer = func() Server { return ts }
+	defer func() { GetServer = oldGet }()
+	resetTestServer(s)
+	s.SetTickRate(30)
+	s.SetFrame(100)
+	s.NetList.Init()
+	defer s.NetList.Free()
+	s.Objs.Init(16)
+	defer s.Objs.FreeObjects()
+
+	oldDmgSnd := Nox_xxx_soundDefaultDamageSound_532E20
+	Nox_xxx_soundDefaultDamageSound_532E20 = func(*server.Object, *server.Object) int { return 0 }
+	defer func() { Nox_xxx_soundDefaultDamageSound_532E20 = oldDmgSnd }()
+
+	obj, freeObj := alloc.Make([]byte{}, 772)
+	defer freeObj()
+	hd, freeHD := alloc.New(server.HealthData{Cur: 100, Max: 100})
+	defer freeHD()
+	p := AsObjectP(unsafe.Pointer(&obj[0]))
+	p.HealthData = hd
+
+	ret := ctest_nox_xxx_damageDefaultProc_4E0B30(uintptr(unsafe.Pointer(&obj[0])), 0, 0, 25, 0)
+	if ret != 1 {
+		t.Fatalf("damage proc returned %d, want 1", ret)
+	}
+	if hd.Cur != 75 {
+		t.Fatalf("HP after 25 damage = %d, want 75", hd.Cur)
 	}
 }

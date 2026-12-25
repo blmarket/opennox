@@ -68,15 +68,18 @@ func TestSmallLegacyFiles351(t *testing.T) {
 	gd.Global["ItemDamageFromBlockPercentage"] = balance.Float(0.25)
 	gd.Global[strings.ToLower("ItemDamageFromBlockPercentage")] = balance.Float(0.25)
 
+	oldSetState := Nox_xxx_playerSetState_4FA020
 	oldGetPoss := Nox_xxx_playerGetPossess_4DDF30
 	oldObsClr := Nox_xxx_playerObserveClear_4DDEF0
 	oldDefDmgSnd := Nox_xxx_soundDefaultDamageSound_532E20
 	oldPlrDmgSnd := Nox_xxx_soundPlayerDamageSound_5328B0
+	Nox_xxx_playerSetState_4FA020 = func(u *server.Object, st server.PlayerState) bool { return true }
 	Nox_xxx_playerGetPossess_4DDF30 = func(*server.Object) *server.Object { return nil }
 	Nox_xxx_playerObserveClear_4DDEF0 = func(*server.Object) {}
 	Nox_xxx_soundDefaultDamageSound_532E20 = func(a1, a2 *server.Object) int { return 0 }
 	Nox_xxx_soundPlayerDamageSound_5328B0 = func(a1, a2 *server.Object) int { return 0 }
 	defer func() {
+		Nox_xxx_playerSetState_4FA020 = oldSetState
 		Nox_xxx_playerGetPossess_4DDF30 = oldGetPoss
 		Nox_xxx_playerObserveClear_4DDEF0 = oldObsClr
 		Nox_xxx_soundDefaultDamageSound_532E20 = oldDefDmgSnd
@@ -244,7 +247,7 @@ func TestSmallLegacyFiles351(t *testing.T) {
 	}
 
 	got := fmt.Sprintf("%x", h.Sum(nil))
-	const want = "f694b46f45fa705f2797c57c7894133107fd708a"
+	const want = "662e1a91505f01109874f6c6d57cec0b74ffa3d3"
 	if got != want {
 		t.Fatalf("351 hash mismatch: got %s, want %s\ntrace: %s", got, want, strings.Join(trace, " "))
 	}

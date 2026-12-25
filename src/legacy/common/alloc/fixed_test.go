@@ -17,3 +17,18 @@ func TestNewTArray(t *testing.T) {
 		t.Fatal("array still tracked after release")
 	}
 }
+
+func TestNewInitializesValue(t *testing.T) {
+	p, free := New(int32(42))
+	defer free()
+	if *p != 42 {
+		t.Fatalf("got %d, want 42", *p)
+	}
+
+	type pair struct{ A, B int32 }
+	q, freeQ := New(pair{A: 7, B: -3})
+	defer freeQ()
+	if q.A != 7 || q.B != -3 {
+		t.Fatalf("got %+v, want {A:7 B:-3}", *q)
+	}
+}

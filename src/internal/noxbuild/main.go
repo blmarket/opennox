@@ -164,7 +164,6 @@ func goBuild(cmd string, bin string, opts *buildOpts) error {
 		envs = append(envs,
 			"GOARCH=386",
 			"CGO_ENABLED=1",
-			`CGO_CFLAGS_ALLOW=(-fshort-wchar)|(-fno-strict-aliasing)|(-fno-strict-overflow)`,
 		)
 		if isCross {
 			switch goos {

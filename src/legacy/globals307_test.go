@@ -146,7 +146,7 @@ func TestSmallLegacyFiles307(t *testing.T) {
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))
-	const want = "034f0c4efa623b65fcb8dc34e2b5e75e0b6f7607"
+	const want = "2b4a3c3d330a124e60eb049f489c921f54f85230"
 	if got != want {
 		t.Fatalf("hash mismatch:\ngot:  %s\nwant: %s", got, want)
 	}

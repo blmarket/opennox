@@ -1,7 +1,7 @@
 package legacy
 
 /*
-#cgo CFLAGS: -fshort-wchar -fno-strict-aliasing -fno-strict-overflow
+#cgo CFLAGS: -fno-strict-aliasing
 #cgo linux CFLAGS: -fstack-protector-strong
 
 #cgo CFLAGS: -Werror=return-type

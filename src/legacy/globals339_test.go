@@ -21,10 +21,17 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
+type testServer339 struct {
+	testServer
+	vm *testScript
+}
+
+func (s *testServer339) NoxScriptC() NoxScript { return s.vm }
+
 func TestSmallLegacyFiles339(t *testing.T) {
 	s := newTestServer(t)
 	h := sha1.New()
-	ts := &testServer{s: s}
+	ts := &testServer339{testServer: testServer{s: s}, vm: &testScript{}}
 	oldGet := GetServer
 	GetServer = func() Server { return ts }
 	defer func() { GetServer = oldGet }()

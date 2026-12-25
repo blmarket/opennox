@@ -4,7 +4,6 @@ if not exist "C:\TDM-GCC-32\" (
      echo "Error: TDM-GCC (i686) installation folder wasn't found."
      exit
 )
-set CGO_CFLAGS_ALLOW=.*
 set CGO_ENABLED=1
 set GOARCH=386
 set GOOS=windows
