@@ -39,16 +39,20 @@ CTEST187_CB(4)
 CTEST187_CB(5)
 static void* ctest187_cbs[6] = {ctest187_cb0, ctest187_cb1, ctest187_cb2, ctest187_cb3, ctest187_cb4, ctest187_cb5};
 static void* ctest187_cb(int i) { return ctest187_cbs[i]; }
-static void ctest187_reset() {
+static void ctest187_reset(void* watch) {
 	ctest187_n = 0;
-	ctest187_watch = (unsigned int*)getMemAt(0x5D4594, 1045452);
+	ctest187_watch = (unsigned int*)watch;
 }
 static void ctest187_set_ret(int i, int ret) { ctest187_rets[i] = ret; }
 static int ctest187_count() { return ctest187_n; }
 static unsigned int ctest187_get(int i, int j) { return ctest187_log[i][j]; }
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+)
 
 var _ unsafe.Pointer
 
@@ -99,7 +103,7 @@ func ctest187Cb(i int) unsafe.Pointer {
 
 // ctest187Reset empties the log of the functions of the tests.
 func ctest187Reset() {
-	C.ctest187_reset()
+	C.ctest187_reset(memmap.PtrOff(0x5D4594, 1045452))
 }
 
 // ctest187SetRet sets the result of the function of the tests of the id i.
