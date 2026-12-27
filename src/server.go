@@ -763,22 +763,20 @@ func (s *Server) nox_server_loadMapFile_4CF5F0(mname string, noCrypt bool) error
 	if strings.ToLower(mname) == "#return" {
 		mname = alloc.GoString((*byte)(memmap.PtrOff(0x5D4594, 1523080)))
 	} else if strings.HasPrefix(mname, "#") {
-		v3 := datapath.Data()
+		theme := generatedMapTheme(mname)
+		if theme == "" {
+			return errors.New("empty map theme")
+		}
 		mg := legacy.MapGen()
-		mg.Init(v3)
-		v13 := mname[1:]
-		if i := strings.IndexByte(mname, '.'); i > 0 {
-			v13 = v3[:i]
-		}
-		mg.SetTheme(v13)
-		v12 := fmt.Sprintf("$%s.map", v13)
-		s.nox_xxx_gameSetMapPath_409D70(v12)
-		if err := mg.Run(); err != nil {
-			s.nox_xxx_mapSwitchLevel_4D12E0(true)
-			return err
-		}
+		mg.Init(datapath.Data())
+		mg.SetTheme(theme)
+		mname = fmt.Sprintf("$%s.map", theme)
+		s.nox_xxx_gameSetMapPath_409D70(mname)
+		genErr := mg.Run()
 		mg.Close()
-		mname = v12
+		if genErr != nil {
+			return genErr
+		}
 	}
 	var fname string
 	if strings.ContainsAny(mname, "\\/") {

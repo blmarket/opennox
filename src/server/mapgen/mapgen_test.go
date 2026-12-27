@@ -13,6 +13,7 @@ import (
 
 // mockHost is a pure-Go test double requiring zero cgo or legacy globals.
 type mockHost struct {
+	objects    *server.Object
 	randSeq    []int
 	randIdx    int
 	seed       uint32
@@ -108,7 +109,6 @@ func (m *mockHost) RewriteScriptName(s string, _ uint32, _, _ int32) string     
 func (m *mockHost) ScriptReadWriteIii(FileHandle, FileHandle)                           {}
 func (m *mockHost) ScriptReadWriteYyy(FileHandle, FileHandle, int)                      {}
 func (m *mockHost) ScriptMergeFiles(string, string, string)                             {}
-func (m *mockHost) SwapServerObjects(*server.Object) *server.Object                     { return nil }
 func (m *mockHost) FirstObject() *server.Object                                         { return nil }
 func (m *mockHost) NextObject(*server.Object) *server.Object                            { return nil }
 func (m *mockHost) FirstObjectUninited() *server.Object                                 { return nil }
@@ -157,6 +157,12 @@ func (m *mockHost) PlayerClasses() []byte                                       
 func (m *mockHost) PollInput()                                                          {}
 func (m *mockHost) ReportProgress(pkt [3]byte)                                          { m.progress = append(m.progress, pkt) }
 func (m *mockHost) BroadcastString(string, []int)                                       {}
+
+func (m *mockHost) SwapServerObjects(next *server.Object) *server.Object {
+	old := m.objects
+	m.objects = next
+	return old
+}
 
 func TestFillMapInfoTyped(t *testing.T) {
 	h := &mockHost{}
@@ -257,5 +263,43 @@ func TestPrefabNameEntry(t *testing.T) {
 	}
 	if got := g.PrefabNameEntry(-1); got != &ents[0] {
 		t.Fatalf("PrefabNameEntry(-1) = %p, want %p", got, &ents[0])
+	}
+}
+
+func TestWidePlatformRandomValues(t *testing.T) {
+	// The first two platform draws for seed 1 on 386, followed by boundary cases.
+	h := &mockHost{randSeq: []int{134020434, 1597969999, 0x40008000, 0x7fffffff}}
+	g := New(h)
+	var room Room
+	room.Rect.X2, room.Rect.Y2 = 100, 100
+	var pt types.Pointf
+	if g.SampleRoom(&room, 1, &pt) == 0 || pt.X < 0 || pt.X > 100 || pt.Y < 0 || pt.Y > 100 {
+		t.Errorf("sample outside 100x100 room: %v", pt)
+	}
+	if got := g.RandInt(1, 100); got != 1 {
+		t.Errorf("15-bit zero draw returned %d, want 1", got)
+	}
+	if got := g.RandFloat(-1, 1); got < 0.9999 || got > 1 {
+		t.Errorf("maximum draw returned %v, want near 1", got)
+	}
+}
+
+func TestMissingThemeRestoresServer(t *testing.T) {
+	obj := new(server.Object)
+	h := &mockHost{objects: obj, flags: 1}
+	g := New(h)
+	g.SetTheme("missing")
+	// mockHost.BinfileOpen always fails.
+	if g.Run() == nil {
+		t.Fatal("expected missing theme to fail")
+	}
+	if h.switched != 2 {
+		t.Errorf("expected level setup and cleanup, got %d switches", h.switched)
+	}
+	if h.objects != obj || *g.s.SavedObjects != 0 || h.flags != 1 {
+		t.Fatalf("restored=%t saved=%x flags=%x", h.objects == obj, *g.s.SavedObjects, h.flags)
+	}
+	if g.StartAlt() != 0 || h.flags != 1 || h.objects != obj {
+		t.Fatal("alternate generation failed to restore server state")
 	}
 }

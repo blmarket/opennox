@@ -264,12 +264,13 @@ func mainloopConnectOrHost() (again bool, _ error) {
 	if noxflags.HasGame(noxflags.GameHost) && noxflags.HasGame(noxflags.GameFlag23) && noxflags.HasEngine(noxflags.EngineFlag1) {
 		mg := legacy.MapGen()
 		mg.Init(datapath.Data())
-		if err := mg.Run(); err != nil {
+		genErr := mg.Run()
+		mg.Close()
+		noxflags.UnsetGame(noxflags.GameFlag23)
+		if genErr != nil {
 			noxServer.nox_xxx_mapSwitchLevel_4D12E0(false)
 			return false, nil
 		}
-		mg.Close()
-		noxflags.UnsetGame(noxflags.GameFlag23)
 	}
 	err := CONNECT_OR_HOST()
 	return true, err

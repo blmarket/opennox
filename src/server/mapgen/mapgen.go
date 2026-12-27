@@ -481,8 +481,18 @@ func (g *Generator) Run() error {
 func (g *Generator) Start() int32 {
 	attempts := 100
 	g.host.SwitchLevel(true)
-	g.host.SetGameFlag(0x400000)
-	*g.s.SavedObjects = ptrU32(unsafe.Pointer(g.host.SwapServerObjects(nil)))
+	if !g.host.HasGameFlag(0x400000) {
+		g.host.SetGameFlag(0x400000)
+		defer g.host.UnsetGameFlag(0x400000)
+	}
+	saved := g.host.SwapServerObjects(nil)
+	*g.s.SavedObjects = ptrU32(unsafe.Pointer(saved))
+	defer func() {
+		// Clear the generated level before reattaching the original objects.
+		g.host.SwitchLevel(true)
+		g.host.SwapServerObjects(saved)
+		*g.s.SavedObjects = 0
+	}()
 	if mi := g.host.MapInfo(); mi != nil {
 		*mi = server.MapInfo{}
 	}
@@ -525,17 +535,16 @@ func (g *Generator) Start() int32 {
 	if !g.host.SaveMap(mapPath, true) {
 		return 0
 	}
-	g.host.SwitchLevel(true)
-	g.host.SwapServerObjects((*server.Object)(u32Ptr(*g.s.SavedObjects)))
-	*g.s.SavedObjects = 0
-	g.host.UnsetGameFlag(0x400000)
 	return 1
 }
 
 // StartAlt mirrors nox_xxx_mapGenStartAlt_4D5F30.
 func (g *Generator) StartAlt() int32 {
 	attempts := 100
-	g.host.SetGameFlag(0x400000)
+	if !g.host.HasGameFlag(0x400000) {
+		g.host.SetGameFlag(0x400000)
+		defer g.host.UnsetGameFlag(0x400000)
+	}
 	if mi := g.host.MapInfo(); mi != nil {
 		*mi = server.MapInfo{}
 	}
@@ -564,7 +573,6 @@ func (g *Generator) StartAlt() int32 {
 	if mi := g.host.MapInfo(); mi != nil {
 		g.FillMapInfo(mi)
 	}
-	g.host.UnsetGameFlag(0x400000)
 	return 1
 }
 

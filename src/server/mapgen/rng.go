@@ -11,9 +11,15 @@ func (g *Generator) SetRngSeed(seed uint32) {
 	g.host.Srand(seed)
 }
 
+// The legacy scaling formulas expect a 15-bit draw. Platform Rand can return
+// a full nonnegative Go int.
+func (g *Generator) rand15() int32 {
+	return int32(g.host.Rand() & 0x7fff)
+}
+
 // RandInt returns a uniform random integer in [lo, hi] matching nox_xxx_mapGenRandFunc_526AC0.
 func (g *Generator) RandInt(lo, hi int32) int32 {
-	res := int32(uint32(lo) + uint32((hi-lo+1)*int32(g.host.Rand()))/0x7FFF)
+	res := int32(uint32(lo) + uint32((hi-lo+1)*g.rand15())/0x7FFF)
 	if res > hi {
 		res = hi
 	}
@@ -45,7 +51,7 @@ func (g *Generator) RandTriangular(mid, spread int32) int32 {
 
 // RandFloat returns a random float in [lo, hi] matching sub_526BC0.
 func (g *Generator) RandFloat(lo, hi float32) float64 {
-	return float64(uint32(g.host.Rand()))*float64(hi-lo)*0.000030518509 + float64(lo)
+	return float64(g.rand15())*float64(hi-lo)*0.000030518509 + float64(lo)
 }
 
 // FixCoords converts rotated mapgen coordinates to clamped Nox world coordinates
