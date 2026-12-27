@@ -332,7 +332,7 @@ func (legacyMapIOHost) SetAmbientColor(rgb *[3]int32) {
 	sub_469B90(&v[0])
 }
 func (legacyMapIOHost) GetAmbientColor() *[3]uint32 {
-	return (*[3]uint32)(unsafe.Pointer(nox_xxx_getAmbientColor_469BB0()))
+	return ambientColorPtr()
 }
 func (legacyMapIOHost) SetClientLightColor(rgb *[3]uint32) {
 	v := [3]C.uint{C.uint(rgb[0]), C.uint(rgb[1]), C.uint(rgb[2])}

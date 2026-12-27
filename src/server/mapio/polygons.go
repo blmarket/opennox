@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -146,13 +147,12 @@ func (m *MapIO) FindNearestVertex(x, y, maxDistSq float32) *PolygonVertex {
 }
 
 // FreeAllVertices implements sub_421010.
-func (m *MapIO) FreeAllVertices() unsafe.Pointer {
+func (m *MapIO) FreeAllVertices() {
 	verts := m.h.PolygonVertices()
 	for i := 1; i < len(verts); i++ {
 		verts[i].Active = 0
 	}
 	*m.h.PolygonNextAnglePtr() = 1
-	return unsafe.Add(unsafe.Pointer(&verts[0]), uintptr(len(verts))*unsafe.Sizeof(PolygonVertex{})+12)
 }
 
 // GetVertex implements nox_xxx_polygonGetAngle_421030.
@@ -631,12 +631,5 @@ func ResetPlayerPolygon(pl *server.Player) {
 }
 
 func goStringPtr(p unsafe.Pointer) string {
-	if p == nil {
-		return ""
-	}
-	n := 0
-	for *(*byte)(unsafe.Add(p, n)) != 0 {
-		n++
-	}
-	return string(unsafe.Slice((*byte)(p), n))
+	return alloc.GoString((*byte)(p))
 }

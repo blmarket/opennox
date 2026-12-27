@@ -236,3 +236,26 @@ func TestStandaloneCatoiCatof(t *testing.T) {
 		t.Fatalf("unexpected catof results")
 	}
 }
+
+func TestPrefabNameEntry(t *testing.T) {
+	h := &mockHost{}
+	g := New(h)
+	ents, freeEnts := alloc.Make([]PrefabName{}, 4)
+	defer freeEnts()
+	ents[1].Flags = 0x11
+	ents[2].Flags = 0x22
+	ents[3].Flags = 0x33
+	// Base points to ents[1] so idx=-1 safely addresses ents[0] within the same C allocation.
+	*g.s.PrefabNamesPtr = uint32(uintptr(unsafe.Pointer(&ents[1])))
+	*g.s.PrefabNamesCount = 3
+
+	if got := g.PrefabNameEntry(0); got != &ents[1] || got.Flags != 0x11 {
+		t.Fatalf("PrefabNameEntry(0) = %p (flags=%#x), want %p", got, got.Flags, &ents[1])
+	}
+	if got := g.PrefabNameEntry(2); got != &ents[3] || got.Flags != 0x33 {
+		t.Fatalf("PrefabNameEntry(2) = %p (flags=%#x), want %p", got, got.Flags, &ents[3])
+	}
+	if got := g.PrefabNameEntry(-1); got != &ents[0] {
+		t.Fatalf("PrefabNameEntry(-1) = %p, want %p", got, &ents[0])
+	}
+}

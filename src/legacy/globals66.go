@@ -20,11 +20,13 @@ import (
 func sub_4F7CE0(a1, a2 C.int) C.int {
 	// Whether the object a1 is of the flag 0x1000000, and of the team a2 (of none, or of a1 of no
 	// team).
-	if AsObjectP(intPtr(a1)).ObjFlags&0x1000000 == 0 {
+	obj := AsObjectP(intPtr(a1))
+	if obj.ObjFlags&0x1000000 == 0 {
 		return 0
 	}
-	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(a1+48) == 0 ||
-		nox_xxx_teamCompare2_419180(intPtr(a1+48), C.uchar(a2)) != 0))
+	team := unsafe.Pointer(&obj.TeamVal)
+	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(C.int(uintptr(team))) == 0 ||
+		nox_xxx_teamCompare2_419180(team, C.uchar(a2)) != 0))
 }
 
 //export sub_41FA50

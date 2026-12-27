@@ -608,7 +608,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				}
 				if bool(nox_common_gameFlags_check_40A5C0(128)) {
 					if dword_5d4594_1200832 != 0 {
-						v330 := intPtr(C.int(dword_8531A0_2576 + 4704))
+						v330 := unsafe.Pointer(&AsPlayerP(u32Ptr(uint32(dword_8531A0_2576))).NameFinal[0])
 						v41 := g304bLoadStr("NameChange", 1470)
 						v401, free401 := newMessageText()
 						defer free401()
@@ -656,7 +656,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				v22 := unsafe.Pointer(v5)
 				nox_xxx_spriteSetActiveMB_45A990_drawable(C.int(uintptr(v22)))
 				v328 := float32(16 * int32(msg[3]) / 10)
-				nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(v22)+136), C.float(v328))
+				nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(v22).LightFlags))), C.float(v328))
 				nox_xxx_spriteSetFrameMB_45AB80(C.int(uintptr(unsafe.Pointer(v5))), C.int(8*int32(msg[3])/50))
 				if AsDrawableP(v22).AnimFrameSlave == 8 {
 					AsDrawableP(v22).AnimFrameSlave = 7
@@ -679,10 +679,10 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				v26 := unsafe.Pointer(v5)
 				if msg[3] != 0 {
 					AsDrawableP(v26).ObjClass = object.Class(uint32(AsDrawableP(v26).ObjClass) | 0x80000)
-					nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(v26)+136), C.float(41.958))
+					nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(v26).LightFlags))), C.float(41.958))
 				} else {
 					AsDrawableP(v26).ObjClass = object.Class(uint32(AsDrawableP(v26).ObjClass) & 0xFFF7FFFF)
-					nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(v26)+136), 0)
+					nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(v26).LightFlags))), 0)
 				}
 				nox_xxx_spriteSetFrameMB_45AB80(C.int(uintptr(unsafe.Pointer(v5))), C.int(msg[3]))
 				AsDrawableP(v26).Field_72 = uint32(gameFrame())

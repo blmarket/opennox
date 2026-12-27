@@ -238,3 +238,17 @@ func TestInterestingXFer(t *testing.T) {
 		t.Fatalf("exit pos = %v, want %v", exitData.Pos, wantPos)
 	}
 }
+
+func TestCStrLen(t *testing.T) {
+	if got := cStrLen(nil); got != 0 {
+		t.Fatalf("cStrLen(nil) = %d, want 0", got)
+	}
+	empty := []byte{0}
+	if got := cStrLen(unsafe.Pointer(&empty[0])); got != 0 {
+		t.Fatalf("cStrLen(empty) = %d, want 0", got)
+	}
+	str := []byte("opennox\x00tail")
+	if got := cStrLen(unsafe.Pointer(&str[0])); got != 7 {
+		t.Fatalf("cStrLen(str) = %d, want 7", got)
+	}
+}

@@ -1341,7 +1341,7 @@ func nox_xxx_inventoryNameSignInit_4671E0() C.int {
 		c289_sprintf_exp((*C.char)(unsafe.Pointer(&v5Buf[0])), clsName, result)
 		v4 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(&v5Buf[0])), nil, internCStr(guiinvFile289), 4763)
 		freeV5()
-		v3 := C.int(uintptr(dword_8531A0_2576) + 4704)
+		v3 := C.int(uintptr(unsafe.Pointer(&AsPlayerP(unsafe.Pointer(v1)).NameFinal[0])))
 		v2 := nox_strman_loadString_40F1D0(internCStr("ElaborateNameFormat"), nil, internCStr(guiinvFile289), 4761)
 		c289_swprintf2i(dst, v2, v3, C.int(uintptr(unsafe.Pointer(v4))))
 		result = C.int(nox_wcslen(dst))

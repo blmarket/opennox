@@ -9,6 +9,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server/mapio"
 )
 
@@ -52,7 +53,8 @@ func sub_420E80(a1 C.float, a2 C.float, a3 C.float) C.int {
 
 //export sub_421010
 func sub_421010() *C.char {
-	return (*C.char)(legacyMapIO.FreeAllVertices())
+	legacyMapIO.FreeAllVertices()
+	return (*C.char)(memmap.PtrOff(0x5D4594, 552240))
 }
 
 //export nox_xxx_polygonGetAngle_421030

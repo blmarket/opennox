@@ -84,6 +84,10 @@ type stubMapHost struct {
 	saveMinY      uint32
 	transFloorIdx int32
 	introBuf      unsafe.Pointer
+	questEntries  [128]QuestMapEntry
+	questCount    uint32
+	questLast     uint32
+	questCycle    uint32
 }
 
 func (s *stubMapHost) CryptFile() *cryptfile.CryptFile { return s.cf }
@@ -229,10 +233,10 @@ func (s *stubMapHost) MapTypeFlagsFromInfo() uint32                             
 func (s *stubMapHost) MapListEntries() []MapListEntry                                         { return nil }
 func (s *stubMapHost) MapListEntryFlags(ptr unsafe.Pointer) uint32                            { return 0 }
 func (s *stubMapHost) QuestChoices() *[128]MapChoice                                          { return nil }
-func (s *stubMapHost) QuestChoicesCountPtr() *uint32                                          { return nil }
-func (s *stubMapHost) QuestMapEntries() *[128]QuestMapEntry                                   { return nil }
-func (s *stubMapHost) QuestLastMapIndex() uint32                                              { return 0 }
-func (s *stubMapHost) QuestMapCycleCounter() uint32                                           { return 0 }
+func (s *stubMapHost) QuestChoicesCountPtr() *uint32                                          { return &s.questCount }
+func (s *stubMapHost) QuestMapEntries() *[128]QuestMapEntry                                   { return &s.questEntries }
+func (s *stubMapHost) QuestLastMapIndex() uint32                                              { return s.questLast }
+func (s *stubMapHost) QuestMapCycleCounter() uint32                                           { return s.questCycle }
 func (s *stubMapHost) QuestMapSuffix() [5]byte                                                { return [5]byte{} }
 func (s *stubMapHost) RandomInt(min, max int) int                                             { return min }
 
@@ -299,5 +303,37 @@ func TestTileSubtileRoundTrip(t *testing.T) {
 	m.TileFreeChain(&dst)
 	if dst.Next != nil {
 		t.Fatal("expected Next to be nil after TileFreeChain")
+	}
+}
+
+func TestFreeAllVerticesGoStringAndQuestMapFile(t *testing.T) {
+	h := &stubMapHost{nextAngle: 9}
+	h.verts[0].Active = 1
+	h.verts[1].Active = 1
+	h.verts[1023].Active = 1
+	m := New(h)
+
+	m.FreeAllVertices()
+	if h.nextAngle != 1 || h.verts[0].Active != 1 || h.verts[1].Active != 0 || h.verts[1023].Active != 0 {
+		t.Fatalf("FreeAllVertices mismatch: next=%d v0=%d v1=%d v1023=%d", h.nextAngle, h.verts[0].Active, h.verts[1].Active, h.verts[1023].Active)
+	}
+
+	raw := []byte("estate01\x00")
+	if got := goStringPtr(nil); got != "" {
+		t.Fatalf("goStringPtr(nil) = %q, want empty", got)
+	}
+	if got := goStringPtr(unsafe.Pointer(&raw[0])); got != "estate01" {
+		t.Fatalf("goStringPtr = %q, want estate01", got)
+	}
+
+	h.questCount = 2
+	h.questLast = 0
+	h.questCycle = 10
+	h.questEntries[0] = QuestMapEntry{ID: 1, Count: 2, Last: 9}
+	copyZeroSlice(h.questEntries[0].Name[:], "mapA")
+	h.questEntries[1] = QuestMapEntry{ID: 2, Count: 1, Last: 1}
+	copyZeroSlice(h.questEntries[1].Name[:], "mapB")
+	if got := m.GetQuestMapFile(); got != unsafe.Pointer(&h.questEntries[1].Name[0]) {
+		t.Fatalf("GetQuestMapFile() = %p, want %p", got, &h.questEntries[1].Name[0])
 	}
 }

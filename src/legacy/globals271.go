@@ -539,13 +539,13 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 C.int) {
 	var v3 unsafe.Pointer
 	var v4, v8 *nox_team_t
 	v9 := AsObjectP(p1).UpdateData
-	if nox_xxx_servObjectHasTeam_419130(a1+48) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
 		v8 = nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p1).TeamVal.ID)))
 	}
 	if p2 != nil {
 		v3 = obj2.UpdateData
-		if nox_xxx_servObjectHasTeam_419130(a2+48) != 0 {
-			v4 = nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p2).TeamVal.ID)))
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&obj2.TeamVal)))) != 0 {
+			v4 = nox_xxx_getTeamByID_418AB0(int(uint8(obj2.TeamVal.ID)))
 		}
 	}
 	if a2 == a1 {

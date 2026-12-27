@@ -35,7 +35,7 @@ func dmWinner(best int32, fewest bool, better func(v, best int32) bool) C.int {
 	}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		p := unsafe.Pointer(u)
-		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p)+48)) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
 			continue
 		}
 		pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
@@ -86,7 +86,7 @@ func nox_server_checkVictory_509A60() {
 			if uint8(AsPlayerP(pl).Field3680)&1 != 0 || AsPlayerP(pl).Field2140 >= limit {
 				continue
 			}
-			if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p)+48)) != 0 {
+			if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
 				t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p).TeamVal.ID))))
 				if team == nil {
 					team = t

@@ -595,7 +595,11 @@ func (g *Generator) FreePrefabNames() {
 
 // PrefabNameEntry returns the PrefabName at signed index idx (sub_526AA0).
 func (g *Generator) PrefabNameEntry(idx int32) *PrefabName {
-	return (*PrefabName)(unsafe.Add(u32Ptr(*g.s.PrefabNamesPtr), int(unsafe.Sizeof(PrefabName{}))*int(idx)))
+	base := u32Ptr(*g.s.PrefabNamesPtr)
+	if idx >= 0 {
+		return &unsafe.Slice((*PrefabName)(base), int(idx)+1)[idx]
+	}
+	return (*PrefabName)(unsafe.Add(base, int(unsafe.Sizeof(PrefabName{}))*int(idx))) //pointeraudit:ignore Native C ABI sub_526AA0 accepts negative indices without bounds.
 }
 
 // FindPrefabNameIndex finds exact prefab name match in PrefabNamesPtr (sub_5268F0).

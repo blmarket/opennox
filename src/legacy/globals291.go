@@ -900,20 +900,20 @@ func nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 C.int) {
 	var v5, v14, v15, v16 unsafe.Pointer
 	v17 := AsObjectP(p4).UpdateData
 	var v6 unsafe.Pointer
-	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p4)+48)) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p4).TeamVal)))) != 0 {
 		v14 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p4).TeamVal.ID))))
 	}
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		v6 = AsObjectP(p2).UpdateData
-		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p2)+48)) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p2).TeamVal)))) != 0 {
 			v5 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p2).TeamVal.ID))))
 		}
 	}
 	if a4 != 0 && a3 != 0 {
 		p3 := intPtr(a3)
 		v16 = AsObjectP(p3).UpdateData
-		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p3)+48)) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p3).TeamVal)))) != 0 {
 			v15 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p3).TeamVal.ID))))
 		}
 	}
@@ -1018,7 +1018,7 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	var v2, v3 unsafe.Pointer
 	v16 := AsObjectP(p1).UpdateData
-	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p1)+48)) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
 		v3 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p1).TeamVal.ID))))
 	}
 	if a2 == 0 {
@@ -1026,7 +1026,7 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 C.int) {
 	}
 	p2 := intPtr(a2)
 	v5 := AsObjectP(p2).UpdateData
-	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p2)+48)) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p2).TeamVal)))) != 0 {
 		v2 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p2).TeamVal.ID))))
 	}
 	if uint8(AsObjectP(p2).ObjClass)&4 == 0 {

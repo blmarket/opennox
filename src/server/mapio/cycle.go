@@ -101,8 +101,11 @@ func (m *MapIO) GetQuestMapFile() unsafe.Pointer {
 	n := int32(*m.h.QuestChoicesCountPtr())
 	entries := m.h.QuestMapEntries()
 	namePtr := func(i int) unsafe.Pointer {
+		if i >= 0 && i < len(entries) {
+			return unsafe.Pointer(&entries[i].Name[0])
+		}
 		// Original code computes base+32*i without bounds checks; callers/tests can pass i < 0 when n <= 0 or cnt == 0.
-		return unsafe.Add(unsafe.Pointer(&entries[0].Name[0]), int(32*int32(i)))
+		return unsafe.Add(unsafe.Pointer(&entries[0].Name[0]), int(int32(i))*int(unsafe.Sizeof(entries[0]))) //pointeraudit:ignore Native C ABI computes &entries[i].Name[0] with negative i when n < 0 or no map matches.
 	}
 	if n == 0 {
 		return nil
@@ -134,7 +137,7 @@ func (m *MapIO) GetQuestMapFile() unsafe.Pointer {
 		most++
 	}
 	last := m.h.QuestLastMapIndex()
-	lastID := (*QuestMapEntry)(unsafe.Add(unsafe.Pointer(&entries[0]), int(int32(32*last)))).ID
+	lastID := entries[last].ID
 	cycle := m.h.QuestMapCycleCounter()
 	ok := func(i int32) bool {
 		e := &entries[i]

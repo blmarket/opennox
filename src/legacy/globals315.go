@@ -39,8 +39,8 @@ import (
 
 func g315TileImg(tileIdx int, subIdx uint32) C.uint32_t {
 	d := &nox_tile_defs_arr[tileIdx]
-	p := (*C.uint32_t)(unsafe.Add(unsafe.Pointer(d.data_32), uintptr(subIdx+uint32(d.field_46))*unsafe.Sizeof(C.uint32_t(0))))
-	return *p
+	idx := int(subIdx) + int(d.field_46)
+	return unsafe.Slice((*C.uint32_t)(unsafe.Pointer(d.data_32)), idx+1)[idx]
 }
 
 //export nox_xxx_drawTexEdgesProbably_481900
@@ -73,8 +73,8 @@ func tileEdges() *[64]tileEdgeDef {
 }
 
 func floorColumn(x int32) []floorCell {
-	colPtr := *(*unsafe.Pointer)(unsafe.Add(unsafe.Pointer(ptr_5D4594_2650668), uintptr(x)*unsafe.Sizeof(uintptr(0))))
-	return unsafe.Slice((*floorCell)(colPtr), 128)
+	cols := unsafe.Slice(ptr_5D4594_2650668, int(ptr_5D4594_2650668_cap))
+	return unsafe.Slice((*floorCell)(unsafe.Pointer(cols[x])), int(ptr_5D4594_2650668_cap))
 }
 
 func nox_xxx_tileDrawMB_481C20_A(vp *C.nox_draw_viewport_t, v3 C.int) {

@@ -7,7 +7,7 @@ func (m *MapIO) TileAddNewSubtile(img, vari, f8, f12 uint32) *Tile {
 	headPtr := m.h.TileFreeListPtr()
 	res := (*Tile)(*headPtr)
 	if res == nil {
-		pool := (*[10]Tile)(m.h.Calloc(1, unsafe.Sizeof([10]Tile{})))
+		pool := unsafe.Slice((*Tile)(m.h.Calloc(10, unsafe.Sizeof(Tile{}))), 10)
 		*headPtr = unsafe.Pointer(&pool[0])
 		for i := 0; i < len(pool)-1; i++ {
 			pool[i].Next = &pool[i+1]

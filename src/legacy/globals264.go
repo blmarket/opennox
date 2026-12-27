@@ -63,7 +63,7 @@ func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 C.float) {
 		v4 := intPtr(C.int(v2.caster))
 		v6 := float64(AsObjectP(v4).PosVec.X) - float64(target.PosVec.X)
 		v7 := float64(AsObjectP(v4).PosVec.Y) - float64(target.PosVec.Y)
-		if (byte(AsObjectP(v4).ObjClass)&4 != 4 || nox_xxx_servCompareTeams_419150(C.int(uintptr(v3)+48), C.int(v2.caster)+48) == 0) &&
+		if (byte(AsObjectP(v4).ObjClass)&4 != 4 || nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&target.TeamVal))), C.int(uintptr(unsafe.Pointer(&AsObjectP(v4).TeamVal)))) == 0) &&
 			math.Sqrt(v7*v7+v6*v6)+0.1 < float64(a2) &&
 			nox_xxx_mapCheck_537110((*nox_object_t)(v3), (*nox_object_t)(intPtr(C.int(v2.caster)))) != 0 {
 			v8 := intPtr(C.int(v2.caster))

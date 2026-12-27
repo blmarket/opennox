@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -141,15 +142,7 @@ func GeneratorScript(data *server.ObjectEditData, index int) *byte {
 }
 
 func cStrLen(p unsafe.Pointer) int {
-	if p == nil {
-		return 0
-	}
-	b := (*byte)(p)
-	n := 0
-	for *(*byte)(unsafe.Add(unsafe.Pointer(b), n)) != 0 {
-		n++
-	}
-	return n
+	return alloc.Strlen(p)
 }
 
 func cStrLenSlice(buf []byte) int {

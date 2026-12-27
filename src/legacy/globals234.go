@@ -96,7 +96,7 @@ func sub_48C9F0(a1 *C.int) C.int {
 	y += int32(win.draw_data.img_py)
 	if dword_8531A0_2576 != 0 {
 		s := nox_strman_loadString_40F1D0(internCStr("observermode"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\guiobs.c"), 41)
-		nox_xxx_wndWddSetTooltip_46B000((*C.nox_window_data)(intPtr(C.int(dword_5d4594_1193712+36))), s)
+		nox_xxx_wndWddSetTooltip_46B000(&(*C.nox_window)(u32Ptr(uint32(dword_5d4594_1193712))).draw_data, s)
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(win.draw_data.bg_image), int(x), int(y))
 	}
 	return 1

@@ -175,4 +175,50 @@ func TestGlobals314ClipAndTileStartPointerBehavior(t *testing.T) {
 	stU32(pt, 0, 105) // x=105 -> col = 105 + 0 - 100 = 5
 	stU32(pt, 4, 103) // y=103 -> row = 103 + 0 - 100 = 3
 	require.Equal(t, 3*64+(5<<1), ctest_tileStart_314(pt, 1, 64))
+
+	// 4. globals314.go:807 nox_xxx_edgeDraw_480EF0 row drawing via nox_pixbuffer_rows_3798784 slice.
+	edgePix := make([]byte, 17+2*(2+4))
+	binary.LittleEndian.PutUint32(edgePix[0:4], 2)  // width
+	binary.LittleEndian.PutUint32(edgePix[4:8], 2)  // height
+	binary.LittleEndian.PutUint32(edgePix[8:12], 0) // offX
+	binary.LittleEndian.PutUint32(edgePix[12:16], 0)
+	// Two literal pixel runs (op=2, count=2, 2 uint16 pixels each).
+	copy(edgePix[17:], []byte{
+		2, 2, 0x11, 0x22, 0x33, 0x44,
+		2, 2, 0x55, 0x66, 0x77, 0x88,
+	})
+	*byHandlePtr = map[noxrender.ImageHandle]*noxrender.Image{h: noxrender.NewRawImage(3, edgePix)}
+
+	oldSub473970, oldPitch, oldSub480860 := Sub_473970, Nox_getBackbufferPitch, Sub_480860
+	defer func() {
+		Sub_473970, Nox_getBackbufferPitch, Sub_480860 = oldSub473970, oldPitch, oldSub480860
+	}()
+	Sub_473970 = func(pt image.Point) image.Point { return pt }
+	Nox_getBackbufferPitch = func() int { return 16 } // 8 uint16 pixels per row
+	Sub_480860 = func(dst, src []uint16, n int, start, step []uint32) { copy(dst[:n], src[:n]) }
+
+	oldHiRes := nox_client_highResFrontWalls_80820
+	nox_client_highResFrontWalls_80820 = 1
+	defer func() { nox_client_highResFrontWalls_80820 = oldHiRes }()
+
+	oldRows := nox_pixbuffer_rows_3798784
+	defer func() { nox_pixbuffer_rows_3798784 = oldRows }()
+
+	ctest314_setClip(0, 0, 8, 4)
+	// Nil row table returns safely without crashing.
+	Set_nox_pixbuffer_rows_3798784(nil)
+	require.Equal(t, uintptr(0), ctest_480EF0_full(fakeHandle, 2, 1, cFirst, cLast, 4, 0, 8))
+
+	// Valid row table writes both rows at (x=2..4, y=1..2).
+	fb, freeFB := alloc.Make([]uint16{}, 4*8)
+	defer freeFB()
+	rowPtrs, freeRowPtrs := alloc.Make([]unsafe.Pointer{}, 4)
+	defer freeRowPtrs()
+	for y := 0; y < 4; y++ {
+		rowPtrs[y] = unsafe.Pointer(&fb[y*8])
+	}
+	Set_nox_pixbuffer_rows_3798784(unsafe.Pointer(&rowPtrs[0]))
+	require.Equal(t, uintptr(0), ctest_480EF0_full(fakeHandle, 2, 1, cFirst, cLast, 4, 0, 8))
+	require.Equal(t, []uint16{0x2211, 0x4433}, fb[1*8+2:1*8+4])
+	require.Equal(t, []uint16{0x6655, 0x8877}, fb[2*8+2:2*8+4])
 }

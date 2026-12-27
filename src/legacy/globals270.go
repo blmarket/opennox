@@ -169,8 +169,8 @@ func sub_5488B0(a1 *C.int, a2 *C.float, a3 C.int) {
 			AsObjectP(p2).ObjFlags = object.Flags(uint32(obj2.ObjFlags) & 0xF7FFFFFF)
 		}
 		nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p1))
-		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(p1)+48)) == 0 || (*server.DoorUpdateData)(v4).Angle != (*server.DoorUpdateData)(v4).TargetAngle ||
-			nox_xxx_servCompareTeams_419150(C.int(uintptr(p1)+48), C.int(uintptr(p2)+48)) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&obj1.TeamVal)))) == 0 || (*server.DoorUpdateData)(v4).Angle != (*server.DoorUpdateData)(v4).TargetAngle ||
+			nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&obj1.TeamVal))), C.int(uintptr(unsafe.Pointer(&obj2.TeamVal)))) != 0 {
 			if a3 == 0 && (*server.DoorUpdateData)(v4).Lock == 0 {
 				v18 := unsafe.Pointer(obj1.ObjOwner)
 				if v18 == nil || v18 == p2 {

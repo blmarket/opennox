@@ -332,7 +332,7 @@ func nox_xxx_netP2PStartTrade_4C1320(a1 C.int) C.int {
 	nox_window_get_size(w, &v6, &v5)
 	nox_window_setPos_46A9B0(w, 198, 193)
 	v3 := nox_xxx_wndGetChildByID_46B0C0(w, 3702)
-	C.c299_call94(unsafe.Pointer(v3), 16385, C.int(v1+4704), 0)
+	C.c299_call94(unsafe.Pointer(v3), 16385, C.int(uintptr(unsafe.Pointer(&AsPlayerP(u32Ptr(uint32(v1))).NameFinal[0]))), 0)
 	v4 := nox_xxx_wndGetChildByID_46B0C0(w, 3703)
 	C.c299_call94(unsafe.Pointer(v4), 16385, C.int(uintptr(memmap.PtrOff(0x5D4594, 1319844))), 0)
 	sub_467BB0()

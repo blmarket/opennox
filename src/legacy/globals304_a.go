@@ -858,7 +858,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			return 7, true
 		}
 		v136 := nox_get_thing(int(AsDrawableP(v134).TypeIDVal))
-		nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(v134)+136), v136.light_intensity)
+		nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(v134).LightFlags))), v136.light_intensity)
 		return 7, true
 
 	case 91: // MSG_REPORT_ITEM_ENCHANTMENT
@@ -870,7 +870,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			if v130 == 1 && (uint8(sub_467430())&8) == 0 && dr != 0 &&
 				!bool(nox_client_drawable_testBuff_4356C0((*C.nox_drawable)(intPtr(C.int(dr))), 15)) {
 				v131 := nox_get_thing(int(AsDrawableP(intPtr(C.int(dr))).TypeIDVal))
-				nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(dr+136), v131.light_intensity)
+				nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(intPtr(C.int(dr))).LightFlags))), v131.light_intensity)
 			}
 		}
 		return 2, true
@@ -911,7 +911,7 @@ func cdecodePartA(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			v5 = nox_xxx_netSpriteByCodeDynamic_45A6F0(int(v85))
 		}
 		if v5 != nil {
-			nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(v5))+136), C.float(math.Float32frombits(binary.LittleEndian.Uint32(msg[3:]))))
+			nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(unsafe.Pointer(v5)).LightFlags))), C.float(math.Float32frombits(binary.LittleEndian.Uint32(msg[3:]))))
 		}
 		return 7, true
 

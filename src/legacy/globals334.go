@@ -255,7 +255,8 @@ func nox_xxx_updateObelisk_53C580(a1 C.int) C.int {
 		p3 := unsafe.Pointer(v3)
 		if uint32(AsObjectP(p3).ObjFlags)&0x8000 == 0 {
 			teamOK := true
-			if nox_xxx_servObjectHasTeam_419130(a1+48) != 0 && nox_xxx_servCompareTeams_419150(a1+48, C.int(uintptr(p3)+48)) == 0 {
+			if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 &&
+				nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal))), C.int(uintptr(unsafe.Pointer(&AsObjectP(p3).TeamVal)))) == 0 {
 				teamOK = false
 			}
 			if teamOK {

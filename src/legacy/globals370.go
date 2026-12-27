@@ -81,7 +81,8 @@ func sub_52E450(caster, target, amount C.int) C.int {
 	data := AsObjectP(dst).UpdateData
 	switch {
 	case class&0x400000 != 0 && uint8(AsObjectP(dst).ObjSubClass)&0x18 != 0:
-		if nox_xxx_servObjectHasTeam_419130(target+48) != 0 && nox_xxx_servCompareTeams_419150(target+48, caster+48) == 0 {
+		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal)))) != 0 &&
+			nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal))), C.int(uintptr(unsafe.Pointer(&AsObjectP(src).TeamVal)))) == 0 {
 			return 0
 		}
 		available := C.int(*(*int32)(data))

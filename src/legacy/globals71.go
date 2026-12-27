@@ -33,14 +33,14 @@ func nox_xxx_getSomeShopData_5103A0(a1 *C.nox_trade_session_t, a2 C.int) C.int {
 	if n == 0 {
 		return -1
 	}
-	for i := 0; ; i++ {
-		if sub_5103F0(a2, C.int(uintptr(shop)+uintptr(4+28*i))) != 0 {
+	sk := (*server.ShopkeeperInitData)(shop)
+	items := unsafe.Slice((*shopItemRec)(unsafe.Pointer(&sk.Field4)), n)
+	for i := range items {
+		if sub_5103F0(a2, C.int(uintptr(unsafe.Pointer(&items[i])))) != 0 {
 			return C.int(i)
 		}
-		if i+1 >= n {
-			return -1
-		}
 	}
+	return -1
 }
 
 //export sub_5103F0

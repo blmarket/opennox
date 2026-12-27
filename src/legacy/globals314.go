@@ -802,9 +802,13 @@ func nox_xxx_edgeDraw_480EF0(a1 C.int, a2 C.int, a3 C.int, a4 *C.int, a5 *C.int,
 	if col < 0 || col+int(v40) > pitch {
 		return nil
 	}
+	if nox_pixbuffer_rows_3798784 == nil || v17 < 0 {
+		return nil
+	}
+	rows := unsafe.Slice(nox_pixbuffer_rows_3798784, int(v17+v41))
 	var previous []uint16
 	for y := int32(0); y < v41; y++ {
-		rowPtr := *(*(*C.uint8_t))(unsafe.Add(unsafe.Pointer(nox_pixbuffer_rows_3798784), uintptr(v17+y)*unsafe.Sizeof((*C.uint8_t)(nil))))
+		rowPtr := rows[v17+y]
 		row := unsafe.Slice((*uint16)(unsafe.Pointer(rowPtr)), pitch)[col : col+int(v40)]
 		if nox_client_highResFrontWalls_80820 != 0 || (v45.field_4&1) == 0 {
 			n, ok := runs.drawEdgeRow(row, int(v43), int(v10), shade)

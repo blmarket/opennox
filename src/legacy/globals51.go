@@ -96,9 +96,13 @@ func sub_467C80() C.int {
 	return C.int(bool2int(v == 1 || v == 2))
 }
 
+func ambientColorPtr() *[3]uint32 {
+	return memmap.PtrT[[3]uint32](0x587000, 142296)
+}
+
 //export nox_xxx_getAmbientColor_469BB0
 func nox_xxx_getAmbientColor_469BB0() *C.char {
-	return (*C.char)(memmap.PtrOff(0x587000, 142296))
+	return (*C.char)(unsafe.Pointer(ambientColorPtr()))
 }
 
 //export sub_469FA0

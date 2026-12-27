@@ -208,9 +208,9 @@ func nox_xxx_unitsHaveSameTeam_4EC520(a1, a2 *C.nox_object_t) C.int {
 	if a1 == nil || a2 == nil {
 		return 0
 	}
-	for v2 := C.int(uintptr(unsafe.Pointer(a1))); v2 != 0; v2 = C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(intPtr(v2)).ObjOwner)))) {
-		for v3 := C.int(uintptr(unsafe.Pointer(a2))); v3 != 0; v3 = C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(intPtr(v3)).ObjOwner)))) {
-			if nox_xxx_servCompareTeams_419150(v2+48, v3+48) != 0 || v2 == v3 {
+	for v2 := AsObjectP(unsafe.Pointer(a1)); v2 != nil; v2 = v2.ObjOwner {
+		for v3 := AsObjectP(unsafe.Pointer(a2)); v3 != nil; v3 = v3.ObjOwner {
+			if nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&v2.TeamVal))), C.int(uintptr(unsafe.Pointer(&v3.TeamVal)))) != 0 || v2 == v3 {
 				return 1
 			}
 		}
