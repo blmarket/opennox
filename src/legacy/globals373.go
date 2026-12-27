@@ -65,7 +65,7 @@ func sub_52F2E0(raw C.float) C.int {
 	}
 	total := math.Float32frombits(uint32(asDurSpell(p).Field72)) + *memmap.PtrFloat32(0x587000, 260360+4*uintptr(asDurSpell(p).Level))
 	if uint8(AsObjectP(src).ObjClass)&4 != 0 {
-		switch uint8(AsPlayerP(unitPlayerInfo(src)).PlayerClass()) {
+		switch uint8(unitPlayerInfo(src).PlayerClass()) {
 		case 0:
 			total *= float32(get_nox_xxx_warriorMaxHealth_587000_312784())
 		case 1:
@@ -177,7 +177,7 @@ func nox_xxx_unitShieldReduceDamage_52F710(id C.int, damage *C.int, owner, sourc
 		nox_xxx_unitShield_52F690(id, *damage)
 		return
 	}
-	if uint8(AsObjectP(dst).ObjClass)&4 != 0 && uint8(AsPlayerP(unitPlayerInfo(dst)).PlayerClass()) == 0 && asPlayerUpdate(AsObjectP(dst).UpdateData).State == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), C.int(int16(uint16(AsObjectP(dst).Direction1))), (*C.float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
+	if uint8(AsObjectP(dst).ObjClass)&4 != 0 && uint8(unitPlayerInfo(dst).PlayerClass()) == 0 && asPlayerUpdate(AsObjectP(dst).UpdateData).State == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), C.int(int16(uint16(AsObjectP(dst).Direction1))), (*C.float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
 		*damage = 1
 	} else {
 		nox_xxx_unitSetHP_4E4560(unit, 2)

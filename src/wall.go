@@ -69,8 +69,8 @@ func (s *Server) getWallGroupByID(id string) *script.WallGroup {
 	return script.NewWallGroup(id, list...)
 }
 
-func nox_xxx_wallSecretGetFirstWall_410780() unsafe.Pointer {
-	return legacy.Get_dword_5d4594_251560()
+func nox_xxx_wallSecretGetFirstWall_410780() *server.SecretWallData {
+	return (*server.SecretWallData)(legacy.Get_dword_5d4594_251560())
 }
 
 func nox_xxx_wallSecretNext_410790(p unsafe.Pointer) unsafe.Pointer {
@@ -377,7 +377,7 @@ func (s *Server) Nox_xxx_wall_4DF1E0(a1 int) {
 }
 func sub_4DF2A0(a1 int8) {
 	v1 := int32(1) << a1
-	for it := (*server.SecretWallData)(nox_xxx_wallSecretGetFirstWall_410780()); it != nil; it = it.Next {
+	for it := nox_xxx_wallSecretGetFirstWall_410780(); it != nil; it = it.Next {
 		if it.Flags&8 != 0 {
 			it.Players |= v1
 		} else {

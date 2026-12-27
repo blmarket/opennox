@@ -49,7 +49,7 @@ func nox_xxx_spell_4F2E70(a1 C.int) C.int {
 	case 46, 47, 48, 49, 122, 123, 124, 125:
 		found = true
 	}
-	return C.int(bool2int(a1 >= 75 && a1 <= 114 || found))
+	return bool2Cint(a1 >= 75 && a1 <= 114 || found)
 }
 
 //export sub_495FC0
@@ -212,8 +212,8 @@ func sub_51A550() *C.char {
 		if name == nil {
 			break
 		}
-		*memmap.PtrUint32(0x587000, off+12) = uint32(nox_xxx_getNameId_4E3AA0(name))
-		*memmap.PtrUint32(0x587000, off+4) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off)))))
+		*memmap.PtrUint32(0x587000, off+12) = objectTypeIndByIDC(name)
+		*memmap.PtrUint32(0x587000, off+4) = objectTypeIndByIDC((*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, off))))
 	}
 	*memmap.PtrUint32(0x5D4594, 2388664) = 1
 	return nil

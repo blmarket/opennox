@@ -77,7 +77,8 @@ func sub_451F90(a1 C.int) C.int {
 
 //export sub_452190
 func sub_452190(a1 C.int) {
-	nox_common_list_remove_425920(intPtr(a1 + 112))
+	event := (*soundEvent)(intPtr(a1))
+	nox_common_list_remove_425920(unsafe.Pointer(&event.Link))
 }
 
 //export nox_xxx_updateSpellIcons_45DDF0
@@ -224,7 +225,7 @@ func nox_xxx_playerCanAttack_4F9C40(a1 *C.nox_object_t) C.int {
 	if nox_xxx_testUnitBuffs_4FF350(a1, 25) != 0 {
 		return 0
 	}
-	return C.int(bool2int(asPlayerUpdate(ud).State != 23))
+	return bool2Cint(asPlayerUpdate(ud).State != 23)
 }
 
 //export sub_50A040

@@ -33,7 +33,7 @@ func nox_xxx_clientEnumHover_476FA0() {
 	// 1096628) and the one under the cursor (and its depth) reset first. The type of the glyphs
 	// (at 1096632, for the callback) is found once.
 	if memmap.Uint32(0x5D4594, 1096632) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1096632) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Glyph")))
+		*memmap.PtrUint32(0x5D4594, 1096632) = objectTypeIndByIDC(internCStr("Glyph"))
 	}
 	// (The mouse is of C memory: the callback reads it by the address it passes as an int.)
 	mpos, free := alloc.New(C.nox_point{})

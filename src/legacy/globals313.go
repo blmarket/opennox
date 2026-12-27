@@ -873,24 +873,24 @@ func sub_4B63B0(a1 *C.int2, a2 *C.int2) C.int {
 }
 
 func sub_4B64C0() C.int {
-	*memmap.PtrUint32(0x5D4594, 1313524) = uint32(nox_color_rgb_4344A0(255, 255, 0))
-	*memmap.PtrUint32(0x5D4594, 1313528) = uint32(nox_color_rgb_4344A0(255, 100, 0))
+	*memmap.PtrUint32(0x5D4594, 1313524) = nox_color_rgb_4344A0(255, 255, 0)
+	*memmap.PtrUint32(0x5D4594, 1313528) = nox_color_rgb_4344A0(255, 100, 0)
 	dword_5d4594_1313532 = C.uint32_t(nox_color_rgb_4344A0(255, 255, 0))
 	dword_5d4594_1313536 = C.uint32_t(nox_color_rgb_4344A0(0, 0, 255))
 	dword_5d4594_1313540 = C.uint32_t(nox_color_rgb_4344A0(0, 200, 255))
-	*memmap.PtrUint32(0x5D4594, 1313544) = uint32(nox_color_rgb_4344A0(0, 200, 200))
-	*memmap.PtrUint32(0x5D4594, 1313548) = uint32(nox_color_rgb_4344A0(50, 255, 255))
-	*memmap.PtrUint32(0x5D4594, 1313552) = uint32(nox_color_rgb_4344A0(255, 0, 255))
-	*memmap.PtrUint32(0x5D4594, 1313556) = uint32(nox_color_rgb_4344A0(255, 200, 255))
-	*memmap.PtrUint32(0x5D4594, 1313560) = uint32(nox_color_rgb_4344A0(255, 200, 0))
+	*memmap.PtrUint32(0x5D4594, 1313544) = nox_color_rgb_4344A0(0, 200, 200)
+	*memmap.PtrUint32(0x5D4594, 1313548) = nox_color_rgb_4344A0(50, 255, 255)
+	*memmap.PtrUint32(0x5D4594, 1313552) = nox_color_rgb_4344A0(255, 0, 255)
+	*memmap.PtrUint32(0x5D4594, 1313556) = nox_color_rgb_4344A0(255, 200, 255)
+	*memmap.PtrUint32(0x5D4594, 1313560) = nox_color_rgb_4344A0(255, 200, 0)
 	dword_5d4594_1313564 = C.uint32_t(nox_color_rgb_4344A0(255, 255, 100))
-	*memmap.PtrUint32(0x5D4594, 1313568) = uint32(nox_color_rgb_4344A0(100, 255, 50))
-	*memmap.PtrUint32(0x5D4594, 1313572) = uint32(nox_color_rgb_4344A0(150, 255, 150))
-	*memmap.PtrUint32(0x5D4594, 1313576) = uint32(nox_color_rgb_4344A0(255, 255, 0))
-	*memmap.PtrUint32(0x5D4594, 1313580) = uint32(nox_color_rgb_4344A0(0, 220, 0))
-	*memmap.PtrUint32(0x5D4594, 1313584) = uint32(nox_color_rgb_4344A0(150, 255, 150))
-	*memmap.PtrUint32(0x5D4594, 1313588) = uint32(nox_color_rgb_4344A0(200, 200, 200))
-	*memmap.PtrUint32(0x5D4594, 1313592) = uint32(nox_color_rgb_4344A0(255, 255, 255))
+	*memmap.PtrUint32(0x5D4594, 1313568) = nox_color_rgb_4344A0(100, 255, 50)
+	*memmap.PtrUint32(0x5D4594, 1313572) = nox_color_rgb_4344A0(150, 255, 150)
+	*memmap.PtrUint32(0x5D4594, 1313576) = nox_color_rgb_4344A0(255, 255, 0)
+	*memmap.PtrUint32(0x5D4594, 1313580) = nox_color_rgb_4344A0(0, 220, 0)
+	*memmap.PtrUint32(0x5D4594, 1313584) = nox_color_rgb_4344A0(150, 255, 150)
+	*memmap.PtrUint32(0x5D4594, 1313588) = nox_color_rgb_4344A0(200, 200, 200)
+	*memmap.PtrUint32(0x5D4594, 1313592) = nox_color_rgb_4344A0(255, 255, 255)
 	v8 := uint8(0xFF)
 	v7 := uint8(0xFF)
 	v6 := uint8(0xFF)
@@ -907,7 +907,7 @@ func sub_4B64C0() C.int {
 		} else {
 			v6 = uint8(v3 / 3)
 		}
-		*memmap.PtrUint32(0x5D4594, 1313656-4*uintptr(v0)) = uint32(nox_color_rgb_4344A0(int(v8), int(v7), int(v6)))
+		*memmap.PtrUint32(0x5D4594, 1313656-4*uintptr(v0)) = nox_color_rgb_4344A0(int(v8), int(v7), int(v6))
 		v3 -= 255
 		v2 -= 155
 		v5 -= 200
@@ -963,7 +963,7 @@ func sub_4B6B80(a1 *C.int, dr *C.nox_drawable, a3 C.int) C.int {
 	if *memmap.PtrUint32(0x5D4594, 1313660) == 0 {
 		loadTT := func(name string, off uintptr) {
 			s, freeS := alloc.CString(name)
-			*memmap.PtrUint32(0x5D4594, off) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s))))
+			*memmap.PtrUint32(0x5D4594, off) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 			freeS()
 		}
 		loadTT("DrainManaOrb", 1313660)
@@ -1066,7 +1066,7 @@ func nox_xxx_netHandleSummonPacket_4B7C40(a1 C.short, a2 *C.ushort, a3 C.ushort,
 	effect.UnionEffect().Field_108 = uint32(uintptr(unsafe.Pointer(summon)))
 	effect.UnionEffect().Field_109 = v11
 	f := gameFrame()
-	effect.AnimStart = uint32(gameFrame())
+	effect.AnimStart = gameFrame()
 	return (*C.uint32_t)(unsafe.Pointer(uintptr(f)))
 }
 

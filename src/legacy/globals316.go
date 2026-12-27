@@ -42,11 +42,6 @@ static int g316_wnd_call94(int w, int a2, int a3, int a4) {
 }
 static int g316_iswdigit(wchar2_t c) { return iswdigit(c) ? 1 : 0; }
 static int g316_iswalnum(wchar2_t c) { return iswalnum(c) ? 1 : 0; }
-static void g316_call_voice_v32(int v12) {
-	void (**table)(int) = ((nox_audio_voice_t*)v12)->field_172;
-	void (*fn)(int) = table[8];
-	fn(v12);
-}
 static void g316_print_bad_wav(const char* s) {
 	printf("error: '%s' is bad - cannot read\n", s);
 }
@@ -61,6 +56,7 @@ import (
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -288,7 +284,7 @@ func sub_4873C0(a3 C.int) C.int {
 				}
 				if hit {
 					sub_4BD840(v12)
-					C.g316_call_voice_v32(C.int(uintptr(cur)))
+					ccall.CallVoidInt((*audioVoiceVtable)(v12.field_172).Update, int(uintptr(cur)))
 				}
 			}
 			cur = v13

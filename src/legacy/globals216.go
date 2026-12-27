@@ -24,10 +24,10 @@ func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
 	// of the windows of the bars (of 7, but 2 and 3), and the values of the bars (of 64, of 24
 	// bytes, at 1093196 and 1094732) cleared. Its result is the end of the values (of no use to its
 	// caller).
-	dword_5d4594_1090284 = nox_color_rgb_4344A0(255, 0, 0)
-	dword_5d4594_1090280 = nox_color_rgb_4344A0(100, 0, 0)
-	*memmap.PtrUint32(0x5D4594, 1091964) = uint32(nox_color_rgb_4344A0(0, 255, 0))
-	*memmap.PtrUint32(0x5D4594, 1092992) = uint32(nox_color_rgb_4344A0(0, 100, 0))
+	dword_5d4594_1090284 = C.uint32_t(nox_color_rgb_4344A0(255, 0, 0))
+	dword_5d4594_1090280 = C.uint32_t(nox_color_rgb_4344A0(100, 0, 0))
+	*memmap.PtrUint32(0x5D4594, 1091964) = nox_color_rgb_4344A0(0, 255, 0)
+	*memmap.PtrUint32(0x5D4594, 1092992) = nox_color_rgb_4344A0(0, 100, 0)
 	arr := &nox_windows_arr_1093036
 	arr[0].color_1 = dword_5d4594_1090284
 	arr[0].color_2 = dword_5d4594_1090280
@@ -37,8 +37,8 @@ func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
 		{5, 255, 255, 50, 50},
 		{6, 255, 255, 50, 50},
 	} {
-		arr[w.i].color_1 = nox_color_rgb_4344A0(w.r1, 0, w.b1)
-		arr[w.i].color_2 = nox_color_rgb_4344A0(w.r2, 0, w.b2)
+		arr[w.i].color_1 = C.uint32_t(nox_color_rgb_4344A0(w.r1, 0, w.b1))
+		arr[w.i].color_2 = C.uint32_t(nox_color_rgb_4344A0(w.r2, 0, w.b2))
 	}
 	for off := uintptr(1094732); off < 1096268; off += 24 {
 		*memmap.PtrUint32(0x5D4594, off-1536) = 0

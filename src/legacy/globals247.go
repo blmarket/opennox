@@ -62,7 +62,7 @@ func sub_494F00() C.int {
 		}
 	}
 	dword_5d4594_1200796 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
-	return C.int(bool2int(dword_5d4594_1200796 != 0))
+	return bool2Cint(dword_5d4594_1200796 != 0)
 }
 
 //export nox_xxx_loadReflSheild_499360

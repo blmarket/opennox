@@ -166,6 +166,9 @@ func Get_dword_5d4594_814624() unsafe.Pointer {
 func Get_dword_5d4594_251560() unsafe.Pointer {
 	return dword_5d4594_251560
 }
+func Set_dword_5d4594_251560(v unsafe.Pointer) {
+	dword_5d4594_251560 = v
+}
 func Get_dword_5d4594_2489460() int {
 	return int(dword_5d4594_2489460)
 }

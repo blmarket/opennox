@@ -114,7 +114,7 @@ func nox_xxx_clientIsObserver_4372E0() C.int {
 	if pl == nil || (*C.nox_playerInfo)(pl).active != 1 {
 		return 0
 	}
-	return C.int(bool2int(AsPlayerP(pl).Field3680&3 != 0))
+	return bool2Cint(AsPlayerP(pl).Field3680&3 != 0)
 }
 
 //export sub_437320
@@ -281,5 +281,5 @@ func nox_gui_xxx_check_446360() C.uint {
 //export sub_446950
 func sub_446950() C.int {
 	w := dword_5d4594_826028
-	return C.int(bool2int(w != 0 && nox_xxx_wndGetFlags_46ADA0(C.int(w))&0x10 == 0))
+	return bool2Cint(w != 0 && nox_xxx_wndGetFlags_46ADA0(C.int(w))&0x10 == 0)
 }

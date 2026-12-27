@@ -296,7 +296,7 @@ func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawabl
 		}
 	}
 
-	if uint8(AsDrawableP(a2).ObjClass)&4 == 0 && bool(nox_client_drawable_testBuff_4356C0(dr, 23)) && !bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if uint8(AsDrawableP(a2).ObjClass)&4 == 0 && bool(nox_client_drawable_testBuff_4356C0(dr, 23)) && !nox_common_gameFlags_check_40A5C0(2048) {
 		nox_xxx_draw_434600(1)
 		if gameFrame()&1 != 0 {
 			nox_draw_setColorMultAndIntensity_433E40(int(nox_color_white_2523948))

@@ -514,15 +514,15 @@ func nox_xxx_netDrawRays_49BDD0(a1 *C.uchar) C.int {
 	result := C.int(*memmap.PtrUint32(0x5D4594, 1304308))
 	if *memmap.PtrInt32(0x5D4594, 1304308) < 96 {
 		if *memmap.PtrUint32(0x5D4594, 1304316) == 0 {
-			*memmap.PtrUint32(0x5D4594, 1304316) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("DynamicLightning")))
-			*memmap.PtrUint32(0x5D4594, 1304320) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("DynamicChainLightning")))
-			*memmap.PtrUint32(0x5D4594, 1304324) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("DynamicEnergyBolt")))
-			*memmap.PtrUint32(0x5D4594, 1304348) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("GreenZap")))
+			*memmap.PtrUint32(0x5D4594, 1304316) = thingTypeIndByIDC(internCStr("DynamicLightning"))
+			*memmap.PtrUint32(0x5D4594, 1304320) = thingTypeIndByIDC(internCStr("DynamicChainLightning"))
+			*memmap.PtrUint32(0x5D4594, 1304324) = thingTypeIndByIDC(internCStr("DynamicEnergyBolt"))
+			*memmap.PtrUint32(0x5D4594, 1304348) = thingTypeIndByIDC(internCStr("GreenZap"))
 			dword_5d4594_1304328 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("OrbRay")))
-			*memmap.PtrUint32(0x5D4594, 1304332) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("PlasmaRay")))
-			*memmap.PtrUint32(0x5D4594, 1304336) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("DrainManaOrb")))
-			*memmap.PtrUint32(0x5D4594, 1304340) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("HealOrb")))
-			*memmap.PtrUint32(0x5D4594, 1304344) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("CharmOrb")))
+			*memmap.PtrUint32(0x5D4594, 1304332) = thingTypeIndByIDC(internCStr("PlasmaRay"))
+			*memmap.PtrUint32(0x5D4594, 1304336) = thingTypeIndByIDC(internCStr("DrainManaOrb"))
+			*memmap.PtrUint32(0x5D4594, 1304340) = thingTypeIndByIDC(internCStr("HealOrb"))
+			*memmap.PtrUint32(0x5D4594, 1304344) = thingTypeIndByIDC(internCStr("CharmOrb"))
 		}
 		packet := unsafe.Slice((*byte)(unsafe.Pointer(a1)), 9)
 		v3 := unsafe.Pointer(&packet[1])
@@ -598,7 +598,7 @@ func sub_454740() *C.int {
 	defer freeWide()
 	wide := &wideBuf[0]
 
-	v0 := (*server.Settings)(sub_416640())
+	v0 := getServerSettings()
 	w516 := (*nox_window)(intPtr(C.int(dword_5d4594_1045516)))
 	v1 := nox_xxx_wndGetChildByID_46B0C0(w516, 10136)
 	v2 := nox_xxx_sysopGetPass_40A630()

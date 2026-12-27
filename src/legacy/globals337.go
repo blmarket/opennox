@@ -66,7 +66,7 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 C.int, a2 *C.uint32_t) C.int {
 	}
 	sd := (*staffUseData337)(v2)
 	if sd.TypeID == 0 {
-		sd.TypeID = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&sd.Name[0]))))
+		sd.TypeID = objectTypeIndByIDC((*C.char)(unsafe.Pointer(&sd.Name[0])))
 	}
 	if (*mapWeaponUse)(v2).Limit != 0 && (*mapWeaponUse)(v2).Current == 0 {
 		nox_xxx_aud_501960(222, (*C.nox_object_t)(p1), 0, 0)
@@ -318,7 +318,7 @@ func nox_xxx_mobCastInversion_5408D0(a1 C.int) C.int {
 	var v9 [137]int
 	v8 := 0
 	for v2 := 1; v2 < 137; v2++ {
-		if monsterSpellFlags(v1)[v2-1]&0x8000000 != 0 && bool(nox_xxx_spellHasFlags_424A50(v2, 16)) {
+		if monsterSpellFlags(v1)[v2-1]&0x8000000 != 0 && nox_xxx_spellHasFlags_424A50(v2, 16) {
 			v9[v8] = v2
 			v8++
 		}

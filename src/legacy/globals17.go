@@ -137,7 +137,7 @@ func sub_409F40(a1 C.int) C.int {
 	if a1 == 0x2000 && nox_common_gameFlags_check_40A5C0(1056) {
 		return 1
 	}
-	return C.int(bool2int(uint32(a1)&uint32(dword_5d4594_3484) != 0))
+	return bool2Cint(uint32(a1)&uint32(dword_5d4594_3484) != 0)
 }
 
 //export sub_46FEE0
@@ -156,7 +156,7 @@ func sub_46FEE0() C.char {
 		}
 	}
 	score := memmap.Uint32(0x5D4594, 1084196+80*uintptr(i))
-	low := bool(nox_common_gameFlags_check_40A5C0(1024))
+	low := nox_common_gameFlags_check_40A5C0(1024)
 	rank := C.char(1)
 	for k := 0; k < n; k++ {
 		v := memmap.Uint32(0x5D4594, 1084196+80*uintptr(k))

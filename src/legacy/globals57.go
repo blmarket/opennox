@@ -51,7 +51,7 @@ func sub_54E6F0(a1, a2 C.int) C.int {
 	if sub_54E730(a2, a1) == 0 {
 		return 0
 	}
-	return C.int(bool2int(!sameTeam(a1, a2) || nox_xxx_GetGameplayFlags_417D90()&1 != 0))
+	return bool2Cint(!sameTeam(a1, a2) || nox_xxx_GetGameplayFlags_417D90()&1 != 0)
 }
 
 //export sub_417270
@@ -80,5 +80,5 @@ func sub_519710(a1 unsafe.Pointer) C.int {
 	if n == 0 {
 		return 0
 	}
-	return C.int(bool2int(n > 60 || gameFrame()-asPlayerUpdate(a1).Field67 > uint32(60/n)))
+	return bool2Cint(n > 60 || gameFrame()-asPlayerUpdate(a1).Field67 > uint32(60/n))
 }

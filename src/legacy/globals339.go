@@ -197,7 +197,7 @@ func sub_4E3DD0() C.short {
 				cur := hpPtr.Cur
 				v0 = (v0 & 0xFFFF0000) | uint32(cur)
 				if cur != 0 && cur == v4 {
-					v5 := (*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd)))
+					v5 := nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd))
 					v15 := float32(float64(sub_4E40F0()) * float64(v5.Max))
 					v6 := uint16(nox_float2int16_abs(C.float(v15)))
 					v16 := float32(float64(sub_4E40F0()) * float64(v5.Cur))
@@ -228,7 +228,7 @@ func sub_4E3DD0() C.short {
 					cur := hpPtr.Cur
 					v0 = (v0 & 0xFFFF0000) | uint32(cur)
 					if cur != 0 && cur == v8 {
-						v0a := (*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd)))
+						v0a := nox_xxx_objectTypeByIndHealthData(int(AsObjectP(p1).TypeInd))
 						v9 := AsObjectP(p1).UpdateData
 						v10 := asMonsterUpdate(v9).MonsterDef
 						var baseHP uint16

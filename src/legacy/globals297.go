@@ -432,7 +432,7 @@ func nox_client_screenParticlesDraw_431720(rdr *C.nox_draw_viewport_t) {
 func sub_437100() {
 	flag := nox_client_getRenderGUI()
 	if memmap.Uint32(0x5D4594, 811064) != uint32(flag) &&
-		!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+		!nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 		*memmap.PtrUint32(0x5D4594, 811064) = uint32(flag)
 		sub_4721A0(C.int(flag))
 		sub_460EA0(C.int(flag))
@@ -451,7 +451,7 @@ func sub_437100() {
 func sub_438330() C.int {
 	v0 := nox_wnd_xxx_815040.field_13
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_815040)
-	if !bool(nox_common_gameFlags_check_40A5C0(0x10000000)) {
+	if !nox_common_gameFlags_check_40A5C0(0x10000000) {
 		nox_client_guiXxx_43A9D0()
 	}
 	if v0 != nil {
@@ -665,8 +665,7 @@ func sub_43AA70() *C.char {
 	nox_game_createOrJoin_815048 = 0
 	dword_5d4594_815052 = 1
 	v0 := nox_xxx_cliGamedataGet_416590(0)
-	v1 := unsafe.Pointer(sub_416640())
-	s1 := (*server.Settings)(v1)
+	s1 := getServerSettings()
 	s2 := s1.Settings2()
 	C.memcpy(unsafe.Pointer(s2), unsafe.Pointer(v0), 0x3A)
 	s2.Field52 = uint16(nox_common_gameFlags_getVal_40A5B0())
@@ -688,7 +687,7 @@ func sub_43AA70() *C.char {
 	s1.MaxPlayers104 = uint8(nox_xxx_servGetPlrLimit_409FA0())
 	v3 := uint8(nox_common_playerInfoCount_416F40())
 	s1.CurPlayers103 = v3
-	if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 		s1.CurPlayers103 = v3 - 1
 		s1.MaxPlayers104 = s1.MaxPlayers104 - 1
 	}

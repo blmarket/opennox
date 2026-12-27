@@ -52,12 +52,12 @@ func sub_53E2D0(a1 C.int) C.int {
 	if uint32(AsObjectP(intPtr(a1)).ObjClass)&0x2000000 == 0 {
 		return 1
 	}
-	return C.int(bool2int(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(intPtr(a1)))&0xC0D == 0))
+	return bool2Cint(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(intPtr(a1)))&0xC0D == 0)
 }
 
 //export sub_550480
 func sub_550480(a1 C.int) C.int {
-	return C.int(bool2int(typeOf(a1) == typeID(2491788, C.nox_go_str_gameball_550480())))
+	return bool2Cint(typeOf(a1) == typeID(2491788, C.nox_go_str_gameball_550480()))
 }
 
 //export nox_xxx_playerCanTalkMB_57A160

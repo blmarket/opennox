@@ -128,7 +128,7 @@ func sub_4615C0() C.int {
 	// nexts at 368), or the one at 7.
 	v0 := memmap.Uint32(0x5D4594, 1063640)
 	if v0 == 0 {
-		v0 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Bow")))
+		v0 = thingTypeIndByIDC(internCStr("Bow"))
 		*memmap.PtrUint32(0x5D4594, 1063640) = v0
 	}
 	arr := &array_5D4594_1049872

@@ -211,7 +211,7 @@ func nox_xxx_guiServerAccessLoad_4541D0(a1 C.int) C.int {
 
 	sub_454740()
 	sub_454640()
-	if bool(nox_common_gameFlags_check_40A5C0(1)) {
+	if nox_common_gameFlags_check_40A5C0(1) {
 		nox_xxx_wndSetDrawFn_46B340(C.int(dword_5d4594_1045516), (*[0]byte)(C.sub_454A90))
 	}
 	nox_xxx_wndRetNULL_46A8A0()
@@ -219,7 +219,7 @@ func nox_xxx_guiServerAccessLoad_4541D0(a1 C.int) C.int {
 }
 
 func g321ApplyEditField(win *C.nox_window, id int32) C.int {
-	settings := (*server.Settings)(sub_416640())
+	settings := getServerSettings()
 	v45 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g321_call_field_94(win, 16413, 0, 0)))))
 	var v47 int32
 	if v45 == nil || *v45 == 0 {
@@ -301,7 +301,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 		nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
 		switch v7 {
 		case 10102:
-			v16 := &(*server.Settings)(sub_416640()).Flags100
+			v16 := &getServerSettings().Flags100
 			v17 := *v16 ^ 0x10
 			*v16 = v17
 			if (v17 & 0x10) != 0 {
@@ -320,7 +320,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			}
 			return 0
 		case 10103:
-			v21 := &(*server.Settings)(sub_416640()).Flags100
+			v21 := &getServerSettings().Flags100
 			flag := (*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045524)))).draw_data.field_0
 			nox_xxx_wnd_46ABB0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045556))), C.int((^flag>>2)&1))
 			*v21 ^= 0x20
@@ -349,11 +349,11 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			}
 			return 0
 		case 10124:
-			v25 := (*server.Settings)(sub_416640())
+			v25 := getServerSettings()
 			v25.Flags102 ^= 0x80
 			return 0
 		case 10125:
-			v8 := (*server.Settings)(sub_416640())
+			v8 := getServerSettings()
 			w576 := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045576)))
 			if ((*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045560)))).draw_data.field_0 & 4) != 0 {
 				nox_xxx_wnd_46ABB0(w576, 0)
@@ -368,7 +368,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			v8.Field101 = (v8.Field101 & 0xF0) | uint8(nox_wcstol(v9, nil, 10))
 			return 0
 		case 10127:
-			v10 := (*server.Settings)(sub_416640())
+			v10 := getServerSettings()
 			w580 := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045580)))
 			if ((*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045564)))).draw_data.field_0 & 4) != 0 {
 				nox_xxx_wnd_46ABB0(w580, 0)
@@ -383,7 +383,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			v10.Field101 = (v10.Field101 & 0xF) | uint8(nox_wcstol(v11, nil, 10))
 			return 0
 		case 10129:
-			settings := (*server.Settings)(sub_416640())
+			settings := getServerSettings()
 			w584 := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045584)))
 			if ((*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045568)))).draw_data.field_0 & 4) != 0 {
 				nox_xxx_wnd_46ABB0(w584, 0)
@@ -398,7 +398,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			binary.LittleEndian.PutUint16(settings.RestrictedPingMind105[:], uint16(nox_wcstol(v13, nil, 10)))
 			return 0
 		case 10131:
-			settings := (*server.Settings)(sub_416640())
+			settings := getServerSettings()
 			w588 := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045588)))
 			if ((*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045572)))).draw_data.field_0 & 4) != 0 {
 				nox_xxx_wnd_46ABB0(w588, 0)
@@ -420,7 +420,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 				if pl == nil || pl.Index() == 31 {
 					continue
 				}
-				if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+				if nox_common_gameFlags_check_40A5C0(4096) {
 					sub_4DCFB0((*C.nox_object_t)(unsafe.Pointer(pl.PlayerUnit)))
 				} else if v7 == 10191 {
 					nox_xxx_playerCallDisconnect_4DEAB0(int(pl.Index()), 4)
@@ -462,7 +462,7 @@ func nox_xxx_windowAccessProc_454BA0(a1 C.int, a2 C.int, a3 *C.int, a4 C.int) C.
 			}
 			return 0
 		}
-		(*server.Settings)(unsafe.Pointer(sub_416640())).Flags100 ^= 1 << uint(a4)
+		getServerSettings().Flags100 ^= 1 << uint(a4)
 		return 0
 	case 16415:
 		win := (*C.nox_window)(unsafe.Pointer(a3))
@@ -510,7 +510,7 @@ func sub_455800() *C.int {
 		defer freeV5()
 		nox_itow(v1, &wideBuf[0], 10)
 		C.g321_call_field_94((*C.nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1045592)))), 16414, C.uintptr_t(uintptr(unsafe.Pointer(&wideBuf[0]))), 0)
-		if bool(nox_common_gameFlags_check_40A5C0(1)) {
+		if nox_common_gameFlags_check_40A5C0(1) {
 			w528 := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045528)))
 			w532 := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045532)))
 			C.g321_call_field_94(w528, 16399, 0, 0)
@@ -634,7 +634,7 @@ func sub_456500() C.int {
 	}
 	for j := nox_common_playerInfoGetFirst_416EA0(); j != nil; j = nox_common_playerInfoGetNext_416EE0(j) {
 		jp := AsPlayerP(unsafe.Pointer(j))
-		if jp.Index() != 31 || !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+		if jp.Index() != 31 || !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 			nc := C.int(jp.NetCodeVal)
 			sub_457140(nc, (*C.wchar2_t)(unsafe.Pointer(&jp.NameFinal[0])))
 			v4 := nox_xxx_objGetTeamByNetCode_418C80(nc)
@@ -643,7 +643,7 @@ func sub_456500() C.int {
 			}
 		}
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		nox_xxx_wnd_46ABB0(v0, 0)
 		return nox_xxx_wnd_46ABB0(v1, 0)
 	}

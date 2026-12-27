@@ -164,7 +164,7 @@ func sub_4C1760(a1, a2 C.int) C.int {
 	if (*shopGridSlot281)(intPtr(a1)).Count == 0 {
 		return 0
 	}
-	return C.int(bool2int(tradeIndex(a1, a2) < 32))
+	return bool2Cint(tradeIndex(a1, a2) < 32)
 }
 
 //export sub_4C18E0

@@ -176,7 +176,7 @@ func nox_server_checkWarpGate_4D7600() {
 	if exp == 0 {
 		return
 	}
-	if uint32(gameFrame())-*memmap.PtrUint32(0x5D4594, 1556108) < 30 {
+	if gameFrame()-*memmap.PtrUint32(0x5D4594, 1556108) < 30 {
 		return
 	}
 	inGate := 0

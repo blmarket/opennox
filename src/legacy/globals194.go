@@ -107,7 +107,7 @@ func sub_436550() C.int {
 	} else {
 		v0 = gameFrame()
 		if gameFrame() != 2 {
-			return C.int(bool2int(gameFrame()-memmap.Uint32(0x5D4594, 811920) == 1))
+			return bool2Cint(gameFrame()-memmap.Uint32(0x5D4594, 811920) == 1)
 		}
 	}
 	*memmap.PtrUint32(0x5D4594, 811920) = v0

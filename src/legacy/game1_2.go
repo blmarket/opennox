@@ -202,7 +202,7 @@ func sub_43F0E0(a1 *C.uint32_t) C.int {
 		if a[3] == 2 {
 			return C.int(bool2int(a[4] == 2) + 2)
 		}
-		return C.int(bool2int(a[4] == 2))
+		return bool2Cint(a[4] == 2)
 	case 2:
 		if a[3] != 2 {
 			return 5

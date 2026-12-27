@@ -370,7 +370,7 @@ func nox_xxx_netSendPhantomPlrMb_5187E0(a1, a2 C.int) C.int {
 		v7 = d - 1
 	}
 	v10[9] = 16 * v7
-	return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 11))))
+	return bool2Cint(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 11)))
 }
 
 //export nox_xxx_netSendSimpleObj_5188A0
@@ -400,7 +400,7 @@ func nox_xxx_netSendSimpleObj_5188A0(a1, a2 C.int) C.int {
 	*(*uint16)(unsafe.Pointer(&v10[1])) = uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(p2)))
 	*(*uint16)(unsafe.Pointer(&v10[5])) = uint16(int16(int32(obj2.PosVec.X)))
 	*(*uint16)(unsafe.Pointer(&v10[7])) = uint16(int16(int32(obj2.PosVec.Y)))
-	return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 9))))
+	return bool2Cint(bool(nox_netlist_addToMsgListSrv_40EF40(int(a1), (*C.uchar)(unsafe.Pointer(&v10[0])), 9)))
 }
 
 //export sub_51B810

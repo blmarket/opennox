@@ -249,7 +249,7 @@ func nox_xxx_loadAdvancedWnd_4BDC10(a1 *C.int) C.int {
 
 func sub_4BDC70(a1 *C.int) C.int {
 	w := (*C.nox_window)(u32Ptr(uint32(dword_5d4594_1316708)))
-	if bool(nox_common_gameFlags_check_40A5C0(1)) {
+	if nox_common_gameFlags_check_40A5C0(1) {
 		v1 := nox_xxx_wndGetChildByID_46B0C0(w, 10167)
 		v1.draw_data.field_0 |= 4
 		dword_5d4594_1316704 = 0
@@ -391,7 +391,7 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 			sub_4BE2C0(a4)
 			nox_xxx_gameSetAudioFadeoutMb_501AC0(int(a4))
 		} else if a2 == 16415 {
-			v20 := (*server.Settings)(unsafe.Pointer(sub_416640()))
+			v20 := getServerSettings()
 			v21 := (*C.wchar2_t)(intPtr(C.c298_call94(unsafe.Pointer(a3), 16413, 0, 0)))
 			if v21 != nil && *v21 != 0 {
 				v22 := int32(nox_wcstol(v21, nil, 10))
@@ -410,7 +410,7 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 		if a2 == 16387 {
 			w := (*C.nox_window)(u32Ptr(uint32(dword_5d4594_1316972)))
 			v4 := nox_xxx_wndGetChildByID_46B0C0(w, int(a4))
-			v5 := (*server.Settings)(unsafe.Pointer(sub_416640()))
+			v5 := getServerSettings()
 			if v4 == nil {
 				return 0
 			}
@@ -436,13 +436,13 @@ func sub_4BE330(a1 C.int, a2 C.uint, a3 *C.int, a4 C.int) C.int {
 	w := (*C.nox_window)(u32Ptr(uint32(dword_5d4594_1316972)))
 	switch v9 {
 	case 2102:
-		v10 := (*server.Settings)(unsafe.Pointer(sub_416640()))
+		v10 := getServerSettings()
 		binary.LittleEndian.PutUint32(v10.PlayerSkeletons58[:], binary.LittleEndian.Uint32(v10.PlayerSkeletons58[:])^1)
 	case 2103:
-		v11 := (*server.Settings)(unsafe.Pointer(sub_416640()))
+		v11 := getServerSettings()
 		binary.LittleEndian.PutUint32(v11.BroadcastGestures62[:], binary.LittleEndian.Uint32(v11.BroadcastGestures62[:])^1)
 	case 2106, 2107, 2108, 2109:
-		v12 := (*server.Settings)(unsafe.Pointer(sub_416640()))
+		v12 := getServerSettings()
 		v13 := nox_xxx_wndGetChildByID_46B0C0(w, 2110)
 		en := C.int(0)
 		if v9 == 2109 {

@@ -98,7 +98,7 @@ func sub_5798A0(a1 C.int) C.int {
 
 //export sub_579EE0
 func sub_579EE0(a1 *C.nox_waypoint_t, a2 C.uchar) C.int {
-	return C.int(bool2int(uint8(a2)&asWaypoint(unsafe.Pointer(a1)).Flags2 != 0))
+	return bool2Cint(uint8(a2)&asWaypoint(unsafe.Pointer(a1)).Flags2 != 0)
 }
 
 //export sub_57B920

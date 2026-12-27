@@ -228,8 +228,8 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 						AsDrawableP(vp).UnionEffect().Field_109 = uint32(AsDrawableP(vp).PosVec.Y) << 12
 						AsDrawableP(vp).Field_74_4 = 0
 						AsDrawableP(vp).UnionEffect().Field_110 = 0
-						AsDrawableP(vp).UnionEffect().Field_112 = uint32(gameFrame()) + uint32(C.g304b_rand(30, 40, 5562))
-						AsDrawableP(vp).UnionEffect().Field_111 = uint32(gameFrame())
+						AsDrawableP(vp).UnionEffect().Field_112 = gameFrame() + uint32(C.g304b_rand(30, 40, 5562))
+						AsDrawableP(vp).UnionEffect().Field_111 = gameFrame()
 						AsDrawableP(vp).ZVal = 0
 						AsDrawableP(vp).VelZ = int8(uint8(C.g304b_rand(4, 10, 5568)))
 						nox_xxx_sprite_45A110_drawable(v256)
@@ -301,8 +301,8 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					AsDrawableP(vp).UnionEffect().Field_109 = uint32(v231 << 12)
 					AsDrawableP(vp).Field_74_4 = uint8(C.g304b_rand(0, 255, 5024))
 					AsDrawableP(vp).UnionEffect().Field_110 = uint32(C.g304b_rand(1, 1500, 5027))
-					AsDrawableP(vp).UnionEffect().Field_112 = uint32(gameFrame()) + uint32(C.g304b_rand(5, 20, 5030))
-					AsDrawableP(vp).UnionEffect().Field_111 = uint32(gameFrame())
+					AsDrawableP(vp).UnionEffect().Field_112 = gameFrame() + uint32(C.g304b_rand(5, 20, 5030))
+					AsDrawableP(vp).UnionEffect().Field_111 = gameFrame()
 					AsDrawableP(vp).ZVal = 22
 					AsDrawableP(vp).VelZ = int8(uint8(C.g304b_rand(-4, 4, 5037)))
 					nox_xxx_sprite_45A110_drawable(v362)
@@ -325,8 +325,8 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					AsDrawableP(vp).UnionEffect().Field_109 = uint32(AsDrawableP(vp).PosVec.Y) << 12
 					AsDrawableP(vp).Field_74_4 = uint8(C.g304b_rand(0, 255, 5338))
 					AsDrawableP(vp).UnionEffect().Field_110 = uint32(C.g304b_rand(1333, 4000, 5341))
-					AsDrawableP(vp).UnionEffect().Field_112 = uint32(gameFrame()) + uint32(C.g304b_rand(5, 20, 5344))
-					AsDrawableP(vp).UnionEffect().Field_111 = uint32(gameFrame())
+					AsDrawableP(vp).UnionEffect().Field_112 = gameFrame() + uint32(C.g304b_rand(5, 20, 5344))
+					AsDrawableP(vp).UnionEffect().Field_111 = gameFrame()
 					AsDrawableP(vp).ZVal = 20
 					AsDrawableP(vp).VelZ = int8(uint8(C.g304b_rand(-5, 5, 5351)))
 					nox_xxx_sprite_45A110_drawable(v240)
@@ -396,7 +396,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 			}
 			if v5 != nil {
 				fx := (*deltaZEffect304b)(unsafe.Pointer(&asDrawable(v5).Union))
-				fx.Frame = uint32(gameFrame())
+				fx.Frame = gameFrame()
 				fx.Field8 = float32(int8(msg[4]))
 				fx.Field4 = float32(msg[3])
 				fx.Field12 = float32(msg[5])
@@ -514,10 +514,10 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 		if uint32(nox_xxx_get3512_40A350()) < v34 {
 			nox_xxx_set3512_40A340(C.int(v34))
 			nox_common_gameFlags_check_40A5C0(1024)
-			v355 := bool(nox_common_gameFlags_check_40A5C0(32))
-			v360 := bool(nox_common_gameFlags_check_40A5C0(32))
-			v363 := bool(nox_common_gameFlags_check_40A5C0(4096))
-			if !bool(nox_common_gameFlags_check_40A5C0(1)) {
+			v355 := nox_common_gameFlags_check_40A5C0(32)
+			v360 := nox_common_gameFlags_check_40A5C0(32)
+			v363 := nox_common_gameFlags_check_40A5C0(4096)
+			if !nox_common_gameFlags_check_40A5C0(1) {
 				nox_common_gameFlags_unset_40A540(524272)
 				nox_xxx_setGameFlags_40A4D0(C.uint(binary.LittleEndian.Uint32(msg[9:])))
 				sub_409E40(C.int(binary.LittleEndian.Uint32(msg[13:])))
@@ -534,26 +534,26 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					s35.Field52 = binary.LittleEndian.Uint16(msg[9:])
 					C.strcpy((*C.char)(v35), nox_xxx_mapGetMapName_409B40())
 				}
-				if v355 || !bool(nox_common_gameFlags_check_40A5C0(32)) {
-					if !bool(nox_common_gameFlags_check_40A5C0(32)) {
+				if v355 || !nox_common_gameFlags_check_40A5C0(32) {
+					if !nox_common_gameFlags_check_40A5C0(32) {
 						sub_455C10()
 					}
 				} else {
 					sub_455A50(2)
 				}
-				if v360 || !bool(nox_common_gameFlags_check_40A5C0(64)) {
-					if !bool(nox_common_gameFlags_check_40A5C0(64)) {
+				if v360 || !nox_common_gameFlags_check_40A5C0(64) {
+					if !nox_common_gameFlags_check_40A5C0(64) {
 						sub_456050()
 					}
 				} else {
 					sub_455F60()
 				}
-				if v363 && !bool(nox_common_gameFlags_check_40A5C0(4096)) {
+				if v363 && !nox_common_gameFlags_check_40A5C0(4096) {
 					for j := nox_common_playerInfoGetFirst_416EA0(); j != nil; j = nox_common_playerInfoGetNext_416EE0(j) {
 						nox_xxx_cliPlayerRespawn_417680(C.int(uintptr(unsafe.Pointer(j))), -1)
 					}
 				}
-				if !bool(nox_common_gameFlags_check_40A5C0(0x20000)) && nox_xxx_gameGetPlayState_4356B0() == 3 {
+				if !nox_common_gameFlags_check_40A5C0(0x20000) && nox_xxx_gameGetPlayState_4356B0() == 3 {
 					nox_game_exit_xxx2()
 				}
 			}
@@ -562,7 +562,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 
 	case 0xB0: // MSG_GAME_SETTINGS_2
 		msg := unsafe.Slice((*byte)(dp), 49)
-		if !bool(nox_common_gameFlags_check_40A5C0(1)) {
+		if !nox_common_gameFlags_check_40A5C0(1) {
 			v37 := unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0))
 			s37 := (*server.Settings2)(v37)
 			C.strncpy((*C.char)(unsafe.Pointer(&s37.Field0[9])), (*C.char)(unsafe.Pointer(&msg[1])), 0xF)
@@ -606,7 +606,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				if msg[1] == 1 {
 					sub_4165F0(1, 0)
 				}
-				if bool(nox_common_gameFlags_check_40A5C0(128)) {
+				if nox_common_gameFlags_check_40A5C0(128) {
 					if dword_5d4594_1200832 != 0 {
 						v330 := unsafe.Pointer(&AsPlayerP(u32Ptr(uint32(dword_8531A0_2576))).NameFinal[0])
 						v41 := g304bLoadStr("NameChange", 1470)
@@ -685,7 +685,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					nox_xxx_spriteChangeIntensity_484D70_light_intensity(C.int(uintptr(unsafe.Pointer(&AsDrawableP(v26).LightFlags))), 0)
 				}
 				nox_xxx_spriteSetFrameMB_45AB80(C.int(uintptr(unsafe.Pointer(v5))), C.int(msg[3]))
-				AsDrawableP(v26).Field_72 = uint32(gameFrame())
+				AsDrawableP(v26).Field_72 = gameFrame()
 			}
 		}
 		return 4, true
@@ -701,7 +701,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 				dr.Field_117 = math.Float32bits(float32(float64(int8(msg[12])) * 0.0625))
 				dr.Field_118 = math.Float32bits(float32(float64(int8(msg[13])) * 0.0625))
 				dr.Field_119 = math.Float32bits(float32(float64(int8(msg[11])) * 0.0625))
-				dr.AnimStart = uint32(gameFrame())
+				dr.AnimStart = gameFrame()
 				dr.Field_81 = uint32(binary.LittleEndian.Uint16(msg[5:]))
 				dr.Field_115 = unsafe.Pointer(C.nox_xxx_sprite_4CA540)
 				dr.Field_82 = uint32(binary.LittleEndian.Uint16(msg[7:]))
@@ -726,14 +726,14 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 	case 0xC3: // MSG_PLAYER_OBJ
 		msg := unsafe.Slice((*byte)(dp), 12)
 		nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ADDITIONAL_NETWORK_TEST)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ADDITIONAL_NETWORK_TEST) {
 			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
 		}
 		if binary.LittleEndian.Uint16(msg[3:]) != 0 || binary.LittleEndian.Uint16(msg[1:]) != 0 {
 			v27 := nox_xxx_spriteCreate_48E970(int(binary.LittleEndian.Uint16(msg[3:])), uint16(binary.LittleEndian.Uint16(msg[1:])), int(binary.LittleEndian.Uint16(msg[5:])), int(binary.LittleEndian.Uint16(msg[7:])))
 			if v27 != nil {
 				vp := unsafe.Pointer(v27)
-				AsDrawableP(vp).Field_72 = uint32(gameFrame())
+				AsDrawableP(vp).Field_72 = gameFrame()
 				nox_xxx_spriteSetFrameMB_45AB80(C.int(uintptr(vp)), C.int(msg[10]))
 				v28 := (msg[9] >> 4) & 7
 				AsDrawableP(vp).AnimDir = v28
@@ -741,7 +741,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					AsDrawableP(vp).AnimDir = v28 + 1
 				}
 				if AsDrawableP(vp).AnimInd != uint32(msg[11]) {
-					AsDrawableP(vp).AnimStart = uint32(gameFrame())
+					AsDrawableP(vp).AnimStart = gameFrame()
 					AsDrawableP(vp).AnimInd = uint32(msg[11])
 				}
 			}
@@ -781,7 +781,7 @@ func cdecodePartB(a1, op C.int, data *C.uchar, sz C.int) (C.int, bool) {
 					if (msg[14] & 1) != 0 {
 						v273 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
 						if v273 != nil {
-							if bool(nox_common_gameFlags_check_40A5C0(1)) {
+							if nox_common_gameFlags_check_40A5C0(1) {
 								nox_xxx_createAtImpl_4191D0(C.uchar(uint8(asTeamP(p272).IDVal)), unsafe.Pointer(v273), 1, C.int(nox_player_netCode_85319C), 1)
 								return C.int(2*int(msg[15]) + 18), true
 							}

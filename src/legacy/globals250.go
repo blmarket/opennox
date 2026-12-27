@@ -121,7 +121,7 @@ func sub_41C780(a1 C.int) C.int {
 		return 0
 	}
 	if int16(v5) >= 11 {
-		v3 := uint8(bool2int(!bool(nox_common_gameFlags_check_40A5C0(0x2000))))
+		v3 := uint8(bool2int(!nox_common_gameFlags_check_40A5C0(0x2000)))
 		rw250(unsafe.Pointer(&v3), 1)
 		if v3 == 0 {
 			return 1
@@ -150,7 +150,7 @@ func sub_41C780(a1 C.int) C.int {
 		rw250(unsafe.Pointer(&v2[0]), 4)
 		rw250(unsafe.Pointer(&v2[1]), 4)
 	}
-	if nox_crypt_IsReadOnly() == 1 && !bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_crypt_IsReadOnly() == 1 && !nox_common_gameFlags_check_40A5C0(0x2000) {
 		sub_43D9E0(unsafe.Pointer(&v6))
 		sub_43DB30(v4)
 	}

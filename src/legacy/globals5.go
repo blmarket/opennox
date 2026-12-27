@@ -97,7 +97,7 @@ func sub_4795A0(a1 C.int) {
 func sub_479810() { dword_5d4594_1098620 = 0 }
 
 //export sub_479870
-func sub_479870() C.int { return C.int(bool2int(dword_5d4594_1098628 == 2)) }
+func sub_479870() C.int { return bool2Cint(dword_5d4594_1098628 == 2) }
 
 //export sub_47A260
 func sub_47A260() C.int { return C.int(dword_5d4594_1123520) }
@@ -178,10 +178,10 @@ func sub_495A80(a1 C.int) C.int {
 }
 
 //export sub_49C810
-func sub_49C810() C.int { return C.int(bool2int(dword_5d4594_1305680 != 0)) }
+func sub_49C810() C.int { return bool2Cint(dword_5d4594_1305680 != 0) }
 
 //export sub_49CB40
-func sub_49CB40() C.int { return C.int(bool2int(dword_5d4594_1305684 != 0)) }
+func sub_49CB40() C.int { return bool2Cint(dword_5d4594_1305684 != 0) }
 
 //export sub_49F6D0
 func sub_49F6D0(a1 C.int) C.int {

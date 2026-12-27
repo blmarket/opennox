@@ -51,16 +51,20 @@ func nox_xxx_cliSetSettingsAcquired_4169D0(a1 C.int) C.int {
 	return a1
 }
 
+func getServerSettings() *server.Settings {
+	return memmap.PtrT[server.Settings](0x5D4594, 371516)
+}
+
 //export sub_416640
 func sub_416640() unsafe.Pointer {
-	return memmap.PtrOff(0x5D4594, 371516)
+	return unsafe.Pointer(getServerSettings())
 }
 
 //export sub_4169F0
 func sub_4169F0() *C.char {
-	p := sub_416640()
-	(*server.Settings)(p).Flags100 &= 0xEF
-	return (*C.char)(p)
+	s := getServerSettings()
+	s.Flags100 &= 0xEF
+	return (*C.char)(unsafe.Pointer(s))
 }
 
 //export sub_409B50

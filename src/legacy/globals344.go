@@ -46,7 +46,7 @@ func sub_4ED050(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	if memmap.Uint32(0x5D4594, 1568248) == 0 {
 		cs, freeCs := alloc.CString("Crown")
-		*memmap.PtrUint32(0x5D4594, 1568248) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		*memmap.PtrUint32(0x5D4594, 1568248) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 	}
 	crownID := memmap.Uint32(0x5D4594, 1568248)
@@ -164,7 +164,7 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	}
 	if memmap.Uint32(0x5D4594, 1568252) == 0 {
 		cs, freeCs := alloc.CString("Glyph")
-		*memmap.PtrUint32(0x5D4594, 1568252) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		*memmap.PtrUint32(0x5D4594, 1568252) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 	}
 	if !noxflags.HasGame(2048) && !noxflags.HasGame(4096) &&
@@ -183,10 +183,10 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *C.float2) C.int {
 	}
 	if memmap.Uint32(0x5D4594, 1568256) == 0 {
 		cs1, freeCs1 := alloc.CString("Torch")
-		*memmap.PtrUint32(0x5D4594, 1568256) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs1))))
+		*memmap.PtrUint32(0x5D4594, 1568256) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs1)))
 		freeCs1()
 		cs2, freeCs2 := alloc.CString("Lantern")
-		*memmap.PtrUint32(0x5D4594, 1568244) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs2))))
+		*memmap.PtrUint32(0x5D4594, 1568244) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs2)))
 		freeCs2()
 	}
 	v12 := uint32(AsObjectP(p2).TypeInd)
@@ -239,7 +239,7 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 C.int, a3 *C.int) C.int {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
 	s := GetServer().S()
-	if noxflags.HasGame(16) && bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if noxflags.HasGame(16) && nox_xxx_CheckGameplayFlags_417DA0(4) {
 		v4 := s.Frame()
 		if uint8(AsObjectP(p2).TeamVal.ID) != 0 {
 			v10 := (*crownUpdate344)(AsObjectP(p2).UpdateData)
@@ -335,7 +335,7 @@ func nox_xxx_drop_4ED810(a1, a2 C.int, a3 *C.float) C.int {
 		v10 := memmap.Uint32(0x5D4594, 1568248)
 		if v10 == 0 {
 			cs, freeCs := alloc.CString("Crown")
-			v10 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+			v10 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 			freeCs()
 			*memmap.PtrUint32(0x5D4594, 1568248) = v10
 		}

@@ -360,7 +360,7 @@ func nox_script_readWriteWww_5417C0(a1, a2, a3 *C.FILE) C.size_t {
 func nox_xxx_createPlayerShopSession_50E8F0(a1, a2 C.int) *C.nox_trade_session_t {
 	v2 := false
 	var v4 *C.nox_trade_session_t
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		v3 := uintptr((*server.PlayerUpdateData)(objAt285(uint32(a1)).UpdateData).Player.PlayerInd)
 		v4 = (*C.nox_trade_session_t)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 2386364+4*v3))))
 		*memmap.PtrUint32(0x5D4594, 2386364+4*v3) = 0
@@ -537,7 +537,7 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 C.int) *C.nox_trade_session_t {
 		} else {
 			nox_xxx_servSendShopItems_50F280(C.int(v9.player2), v9)
 		}
-		if v9.is_shop != 0 && bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if v9.is_shop != 0 && nox_common_gameFlags_check_40A5C0(2048) {
 			v12 := C.int(v9.player1)
 			if !objAt285(uint32(v12)).Class().Has(object.ClassPlayer) {
 				v12 = C.int(v9.player2)
@@ -551,7 +551,7 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 C.int) *C.nox_trade_session_t {
 func nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 *C.nox_trade_session_t, a2 C.int, a3 C.float) C.int {
 	if *memmap.PtrUint32(0x5D4594, 2386516) == 0 {
 		cs, freeCS := alloc.CString("Gold")
-		*memmap.PtrUint32(0x5D4594, 2386516) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		*memmap.PtrUint32(0x5D4594, 2386516) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCS()
 	}
 	a3bits := C.int(math.Float32bits(float32(a3)))
@@ -655,7 +655,7 @@ func sub_5100C0_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int) {
 	if (uint32(v6obj.Class()) & 0x10) != 0 {
 		v9 := nox_xxx_inventoryCountObjects_4E7D30(v3, C.int(v6obj.TypeInd))
 		lim := C.int(3)
-		if bool(nox_common_gameFlags_check_40A5C0(6144)) {
+		if nox_common_gameFlags_check_40A5C0(6144) {
 			lim = 9
 		}
 		if v9 >= lim {
@@ -676,7 +676,7 @@ func sub_5100C0_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int) {
 			return
 		}
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && (uint32(v6obj.Class())&0x1000) != 0 && (uint32(v6obj.SubClass())&0x200000) != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) && (uint32(v6obj.Class())&0x1000) != 0 && (uint32(v6obj.SubClass())&0x200000) != 0 {
 		cs, freeCS := alloc.CString("ForceOfNatureStaffLimit")
 		v17 := float32(nox_xxx_gamedataGetFloat_419D40((*C.char)(unsafe.Pointer(cs))))
 		freeCS()
@@ -689,7 +689,7 @@ func sub_5100C0_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int) {
 		}
 	}
 	var v13obj *server.Object
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) &&
+	if nox_common_gameFlags_check_40A5C0(4096) &&
 		(sub_5105D0(C.int(v6)) != 0 || uint32(v6obj.TypeInd) == uint32(dword_5d4594_2386548)) {
 		v13obj = asObjectS(nox_xxx_newObjectWithTypeInd_4E3450(int(v6obj.TypeInd)))
 	} else {
@@ -748,7 +748,7 @@ func sub_510640_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int, a4 *C.float
 		if (uint32(v7obj.Class()) & 0x10) != 0 {
 			v9 := nox_xxx_inventoryCountObjects_4E7D30(v4, C.int(v7obj.TypeInd))
 			lim := C.int(3)
-			if bool(nox_common_gameFlags_check_40A5C0(6144)) {
+			if nox_common_gameFlags_check_40A5C0(6144) {
 				lim = 9
 			}
 			if v9 >= lim {
@@ -768,7 +768,7 @@ func sub_510640_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int, a4 *C.float
 				return (*C.float)(unsafe.Pointer(resItem))
 			}
 		}
-		if bool(nox_common_gameFlags_check_40A5C0(4096)) && (uint32(v7obj.Class())&0x1000) != 0 && (uint32(v7obj.SubClass())&0x200000) != 0 {
+		if nox_common_gameFlags_check_40A5C0(4096) && (uint32(v7obj.Class())&0x1000) != 0 && (uint32(v7obj.SubClass())&0x200000) != 0 {
 			cs, freeCS := alloc.CString("ForceOfNatureStaffLimit")
 			v17 := float32(nox_xxx_gamedataGetFloat_419D40((*C.char)(unsafe.Pointer(cs))))
 			freeCS()
@@ -781,7 +781,7 @@ func sub_510640_trade(a1 C.int, a2 *C.nox_trade_session_t, a3 C.int, a4 *C.float
 			}
 		}
 		var v12obj *server.Object
-		if bool(nox_common_gameFlags_check_40A5C0(4096)) &&
+		if nox_common_gameFlags_check_40A5C0(4096) &&
 			(sub_5105D0(C.int(v7)) != 0 || uint32(v7obj.TypeInd) == uint32(dword_5d4594_2386552)) {
 			v12obj = asObjectS(nox_xxx_newObjectWithTypeInd_4E3450(int(v7obj.TypeInd)))
 		} else {
@@ -813,7 +813,7 @@ func sub_5109C0_trade(a1 *C.int, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 	v3 := (*server.PlayerUpdateData)(a1obj.UpdateData)
 	if *memmap.PtrUint32(0x5D4594, 2386556) == 0 {
 		cs, freeCS := alloc.CString("Glyph")
-		*memmap.PtrUint32(0x5D4594, 2386556) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		*memmap.PtrUint32(0x5D4594, 2386556) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCS()
 	}
 	v4 := a1obj.InvFirstItem
@@ -1040,7 +1040,7 @@ func sub_46F080(a1, a2 C.int) C.int {
 	a1p := uintptr(uint32(a1))
 	a2p := uintptr(uint32(a2))
 	var v2team *server.Team
-	if !bool(nox_common_gameFlags_check_40A5C0(8)) && dword_587000_145668 != 6 {
+	if !nox_common_gameFlags_check_40A5C0(8) && dword_587000_145668 != 6 {
 		if int32(dword_587000_145668)-1 < 0 {
 			dword_5d4594_1090120 = 5
 		} else {
@@ -1058,7 +1058,7 @@ func sub_46F080(a1, a2 C.int) C.int {
 	nox_client_wndGetPosition_46AA60(win, &xLeft, &yTop)
 	v4 := (*server.Settings2)(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0)))
 	var v34 int32
-	if bool(nox_common_gameFlags_check_40A5C0(1)) {
+	if nox_common_gameFlags_check_40A5C0(1) {
 		v5 := C.short(nox_common_gameFlags_getVal_40A5B0())
 		v34 = int32(uint16(nox_xxx_servGamedataGet_40A020(v5)))
 	} else {
@@ -1071,9 +1071,9 @@ func sub_46F080(a1, a2 C.int) C.int {
 	} else {
 		nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(wdd.bg_image), int(xLeft), int(yTop))
 	}
-	if dword_587000_145664 != 0 || uint32(gameFrame()) > *memmap.PtrUint32(0x5D4594, 1090124)+uint32(gameFPS()) {
+	if dword_587000_145664 != 0 || gameFrame() > *memmap.PtrUint32(0x5D4594, 1090124)+gameFPS() {
 		set_dword_5d4594_3799468(1)
-		*memmap.PtrUint32(0x5D4594, 1090124) = uint32(gameFrame())
+		*memmap.PtrUint32(0x5D4594, 1090124) = gameFrame()
 		dword_587000_145672 = 0xFFFFFFFF
 		v33 := false
 		sub_46DB80()
@@ -1132,7 +1132,7 @@ func sub_46F080(a1, a2 C.int) C.int {
 					sub_46F8F0(1, C.int(v36))
 				}
 				v17 := uintptr(80 * uint32(v32))
-				if bool(nox_common_gameFlags_check_40A5C0(1024)) && v34 > 0 &&
+				if nox_common_gameFlags_check_40A5C0(1024) && v34 > 0 &&
 					*memmap.PtrInt32(0x5D4594, 1084196+v17) >= v34 {
 					v15 = true
 				}
@@ -1196,8 +1196,8 @@ func sub_46F080(a1, a2 C.int) C.int {
 			case 1:
 				v22 = loadStr285("Noxworld.c:Quest", `C:\NoxPost\src\client\Gui\guirank.c`, 1487)
 			}
-			if !bool(nox_common_gameFlags_check_40A5C0(1)) ||
-				!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+			if !nox_common_gameFlags_check_40A5C0(1) ||
+				!nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 				if dword_5d4594_1090120 == 1 {
 					v28 := nox_gui_getQuestStage_450B10()
 					v23 := loadStr285("Noxworld.c:Stage", `C:\NoxPost\src\client\Gui\guirank.c`, 1499)
@@ -1216,8 +1216,8 @@ func sub_46F080(a1, a2 C.int) C.int {
 				v25 = C.int(uint8(sub_46FF70(C.int(v2team.Lessons))))
 			}
 			v22 = loadStr285("Teams", `C:\NoxPost\src\client\Gui\guirank.c`, 1519)
-			if !bool(nox_common_gameFlags_check_40A5C0(1)) ||
-				!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+			if !nox_common_gameFlags_check_40A5C0(1) ||
+				!nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 				v30 := C.int(*memmap.PtrUint8(0x5D4594, 1090116))
 				v26 := loadStr285("yourteamrank", `C:\NoxPost\src\client\Gui\guirank.c`, 1525)
 				nox_go_swprintf_s_d_d_285((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1086692)), v26, v25, v30)
@@ -1274,9 +1274,9 @@ func sub_46FB50(a1 C.int, a2 *C.uint8_t) *C.wchar2_t {
 
 func sub_46FC50() C.char {
 	var v2 C.int
-	if sub_40A220() != 0 && (!bool(nox_common_gameFlags_check_40A5C0(1)) || sub_40A300() != 0 ||
+	if sub_40A220() != 0 && (!nox_common_gameFlags_check_40A5C0(1) || sub_40A300() != 0 ||
 		sub_40A180(C.short(nox_common_gameFlags_getVal_40A5B0())) != 0) {
-		ok := !bool(nox_common_gameFlags_check_40A5C0(1)) || sub_40A300() != 0
+		ok := !nox_common_gameFlags_check_40A5C0(1) || sub_40A300() != 0
 		if !ok {
 			v2 = C.int(sub_40A180(C.short(nox_common_gameFlags_getVal_40A5B0())))
 			ok = (uint8(v2) != 0)
@@ -1305,7 +1305,7 @@ func sub_46FC50() C.char {
 
 func sub_46FD80() C.int {
 	w := (*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1090112)))
-	if bool(nox_common_gameFlags_check_40A5C0(4224)) {
+	if nox_common_gameFlags_check_40A5C0(4224) {
 		result := wndIsShown_nox_xxx_wndIsShown_46ACC0(w)
 		if result == 0 {
 			result = nox_window_set_hidden(w, 1)
@@ -1316,7 +1316,7 @@ func sub_46FD80() C.int {
 		nox_window_set_hidden(w, 0)
 	}
 	var v2 int32
-	if bool(nox_common_gameFlags_check_40A5C0(1)) {
+	if nox_common_gameFlags_check_40A5C0(1) {
 		v1 := C.short(nox_common_gameFlags_getVal_40A5B0())
 		v2 = int32(uint16(nox_xxx_servGamedataGet_40A020(v1)))
 	} else {

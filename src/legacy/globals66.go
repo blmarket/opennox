@@ -25,8 +25,8 @@ func sub_4F7CE0(a1, a2 C.int) C.int {
 		return 0
 	}
 	team := unsafe.Pointer(&obj.TeamVal)
-	return C.int(bool2int(a2 == 0 || nox_xxx_servObjectHasTeam_419130(C.int(uintptr(team))) == 0 ||
-		nox_xxx_teamCompare2_419180(team, C.uchar(a2)) != 0))
+	return bool2Cint(a2 == 0 || nox_xxx_servObjectHasTeam_419130(C.int(uintptr(team))) == 0 ||
+		nox_xxx_teamCompare2_419180(team, C.uchar(a2)) != 0)
 }
 
 //export sub_41FA50
@@ -61,7 +61,7 @@ func nox_xxx_updateExpire_53DB00(a1 C.int) {
 func sub_40A740() C.int {
 	// Whether the game is of the flag 128, and its settings of the flag 0x80 at 53.
 	v0 := unsafe.Pointer(sub_4165B0())
-	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(128)) && (*server.Settings2)(v0).Field52&0x8000 != 0))
+	return bool2Cint(nox_common_gameFlags_check_40A5C0(128) && (*server.Settings2)(v0).Field52&0x8000 != 0)
 }
 
 //export sub_4259C0

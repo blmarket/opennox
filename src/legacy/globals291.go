@@ -121,7 +121,7 @@ func nox_xxx_mobActionGuard_546010(a1 C.int) *C.int {
 				pr := unsafe.Pointer(result)
 				(*server.AIStackItem)(pr).Args[0] = uintptr(math.Float32bits(AsObjectP(v4).PosVec.X))
 				(*server.AIStackItem)(pr).Args[1] = uintptr(math.Float32bits(AsObjectP(v4).PosVec.Y))
-				(*server.AIStackItem)(pr).Args[2] = uintptr(uint32(gameFrame()))
+				(*server.AIStackItem)(pr).Args[2] = uintptr(gameFrame())
 			}
 			return result
 		}
@@ -156,7 +156,7 @@ func nox_xxx_mobActionGuard_546010(a1 C.int) *C.int {
 					p11 := unsafe.Pointer(v11)
 					(*server.AIStackItem)(p11).Args[0] = uintptr(math.Float32bits(AsObjectP(v12).PosVec.X))
 					(*server.AIStackItem)(p11).Args[1] = uintptr(math.Float32bits(AsObjectP(v12).PosVec.Y))
-					(*server.AIStackItem)(p11).Args[2] = uintptr(uint32(gameFrame()))
+					(*server.AIStackItem)(p11).Args[2] = uintptr(gameFrame())
 				}
 			}
 		}
@@ -244,7 +244,7 @@ func nox_xxx_mobActionGuard_546010(a1 C.int) *C.int {
 		}
 	}
 	if nox_xxx_unitIsMimic_534840(a1) != 0 ||
-		uint32(gameFrame())-asMonsterUpdate(v1).Field137 <= uint32(gameFPS())>>1 ||
+		gameFrame()-asMonsterUpdate(v1).Field137 <= gameFPS()>>1 ||
 		(AsObjectP(p1).PosVec.X == AsObjectP(p1).PrevPos.X && AsObjectP(p1).PosVec.Y == AsObjectP(p1).PrevPos.Y) {
 		result = (*C.int)(intPtr(nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(p1), 29)))
 		if result == nil {
@@ -379,7 +379,7 @@ func sub_549FA0(a1 C.int) C.int {
 			} else {
 				v6 = nox_common_randomInt_415FA0(5, 10)
 			}
-			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v4), C.int(uint32(gameFPS())*uint32(v6)))
+			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v4), C.int(gameFPS()*uint32(v6)))
 			mod := memmap.Uint32(0x587000, 287344)
 			v3 = int((uint32(dword_5d4594_2491580) + 1) % mod)
 			dword_5d4594_2491580 = C.uint32_t(v3)
@@ -394,7 +394,7 @@ func nox_xxx_monsterDeadTroll_54A270(a1 C.int) C.int {
 	v1 := memmap.Uint32(0x5D4594, 2491584)
 	if v1 == 0 {
 		cs := C.CString("SmallToxicCloud")
-		v1 = uint32(nox_xxx_getNameId_4E3AA0(cs))
+		v1 = objectTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 		*memmap.PtrUint32(0x5D4594, 2491584) = v1
 	}
@@ -433,11 +433,11 @@ func sub_54A4C0(a1 C.int) {
 		var v6 int
 		if nox_common_gameFlags_check_40A5C0(2048) {
 			v5 := nox_common_randomInt_415FA0(10, 20)
-			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v2), C.int(uint32(gameFPS())*uint32(v5)))
+			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v2), C.int(gameFPS()*uint32(v5)))
 			v6 = int(nox_common_randomInt_415FA0(10, 20))
 		} else {
 			v7 := nox_common_randomInt_415FA0(2, 5)
-			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v2), C.int(uint32(gameFPS())*uint32(v7)))
+			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v2), C.int(gameFPS()*uint32(v7)))
 			v6 = int(nox_common_randomInt_415FA0(5, 10))
 		}
 		if v6 > 0 {
@@ -464,7 +464,7 @@ func sub_54A4C0(a1 C.int) {
 				} else {
 					v12 = nox_common_randomInt_415FA0(2, 5)
 				}
-				nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v9), C.int(uint32(gameFPS())*uint32(v12)))
+				nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v9), C.int(gameFPS()*uint32(v12)))
 				mod := memmap.Uint32(0x587000, 287348)
 				v8 = int((uint32(dword_5d4594_2491588) + 1) % mod)
 				dword_5d4594_2491588 = C.uint32_t(v8)
@@ -608,7 +608,7 @@ func sub_54A990(a1 *C.float2, a2 C.float, a3 C.int, a4 *C.float2) C.double {
 func nox_xxx_playerCursorScanFn_54AFB0(a1 C.int, a2 *C.float) {
 	if memmap.Uint32(0x5D4594, 2491604) == 0 {
 		cs := C.CString("Polyp")
-		*memmap.PtrUint32(0x5D4594, 2491604) = uint32(nox_xxx_getNameId_4E3AA0(cs))
+		*memmap.PtrUint32(0x5D4594, 2491604) = objectTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 	}
 	v2 := intPtr(a1)
@@ -709,7 +709,7 @@ func nox_xxx_diePolyp_54CB10(a1 C.int) {
 	v1 := memmap.Uint32(0x5D4594, 2491672)
 	if v1 == 0 {
 		cs := C.CString("ToxicCloud")
-		v1 = uint32(nox_xxx_getNameId_4E3AA0(cs))
+		v1 = objectTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 		*memmap.PtrUint32(0x5D4594, 2491672) = v1
 	}
@@ -734,7 +734,7 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 	v3 := AsObjectP(p1).UpdateData
 	if memmap.Uint32(0x5D4594, 2491688) == 0 {
 		cs := C.CString("AnkhTradable")
-		*memmap.PtrUint32(0x5D4594, 2491688) = uint32(nox_xxx_getNameId_4E3AA0(cs))
+		*memmap.PtrUint32(0x5D4594, 2491688) = objectTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 	}
 	if nox_common_gameFlags_check_40A5C0(2048) {
@@ -747,7 +747,7 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 	v4 := unsafe.Pointer(asPlayerUpdate(v3).Player)
 	var v22 unsafe.Pointer
 	var v6 C.int
-	if AsPlayerP(v4).Field3600 != 0 && uint32(gameFrame())-uint32((*C.nox_playerInfo)(v4).field_3608) < uint32(10*gameFPS()) {
+	if AsPlayerP(v4).Field3600 != 0 && gameFrame()-uint32((*C.nox_playerInfo)(v4).field_3608) < uint32(10*gameFPS()) {
 		v5 := unsafe.Pointer(nox_common_playerInfoFromNum_417090(int(AsPlayerP(v4).Field3604)))
 		v6 = C.int(uintptr(v5))
 		v22 = v5
@@ -870,7 +870,7 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 			result = sub_4D6130(v1)
 		} else {
 			v20 := unsafe.Pointer(asPlayerUpdate(v3).Player)
-			asPlayerUpdate(v3).Field137 = uint32(gameFrame())
+			asPlayerUpdate(v3).Field137 = gameFrame()
 			report.Op = 0xF0
 			report.Action = 2
 			report.Cause = uint16(AsPlayerP(v20).Field4688)
@@ -1129,7 +1129,7 @@ func nox_xxx_dieBarrel_54DFA0(a1 C.int) {
 	v1 := memmap.Uint32(0x5D4594, 2491696)
 	if v1 == 0 {
 		cs := C.CString("BarrelBreaking")
-		v1 = uint32(nox_xxx_getNameId_4E3AA0(cs))
+		v1 = objectTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 		*memmap.PtrUint32(0x5D4594, 2491696) = v1
 	}
@@ -1138,7 +1138,7 @@ func nox_xxx_dieBarrel_54DFA0(a1 C.int) {
 		nox_xxx_createAt_4DAA50((*C.nox_object_t)(v2), nil, C.float(AsObjectP(p1).PosVec.X), C.float(AsObjectP(p1).PosVec.Y))
 	}
 	nox_xxx_aud_501960(286, (*C.nox_object_t)(p1), 0, 0)
-	nox_xxx_spawnSomeBarrel_4E7470(a1, a1+56)
+	nox_xxx_spawnSomeBarrel_4E7470(a1, C.int(uintptr(unsafe.Pointer(&AsObjectP(p1).PosVec))))
 	nox_xxx_delayedDeleteObject_4E5CC0((*C.nox_object_t)(p1))
 }
 
@@ -1189,7 +1189,7 @@ func nox_xxx_dieBoulder_54E4B0(a1 C.int) {
 		v10 := C.float(nox_common_randomFloat_416030(5.0, 20.0))
 		nox_xxx_objectApplyForce_52DF80((*C.float)(unsafe.Pointer(v2)), (*C.nox_object_t)(v6), v10)
 		v8 := nox_common_randomInt_415FA0(45, 75)
-		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v6), C.int(uint32(gameFPS())*uint32(v8)))
+		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(v6), C.int(gameFPS()*uint32(v8)))
 		mod := memmap.Uint32(0x587000, 290340)
 		v5 = int((uint32(dword_5d4594_2491704) + 1) % mod)
 		v4++
@@ -1209,7 +1209,7 @@ func nox_xxx_mobGeneratorSpawn_54F070(a1, a2, a3 C.int) *C.uint32_t {
 	nox_xxx_getQuestStage_51A930()
 	if memmap.Uint32(0x5D4594, 2491712) == 0 {
 		cs := C.CString("Beholder")
-		*memmap.PtrUint32(0x5D4594, 2491712) = uint32(nox_xxx_getNameId_4E3AA0(cs))
+		*memmap.PtrUint32(0x5D4594, 2491712) = objectTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 	}
 	res := sub_50DE80(a1, (*C.float)(p2))
@@ -1229,7 +1229,7 @@ func nox_xxx_mobGeneratorSpawn_54F070(a1, a2, a3 C.int) *C.uint32_t {
 				hpData.Cur = uint16(nox_float2int(v15))
 				v16 = C.float(float64(sub_4E40F0()) * float64(int32(asMonsterDef(v7).HealthQuest72)))
 			} else {
-				v8 := (*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v5).TypeInd)))
+				v8 := nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v5).TypeInd))
 				v17 := C.float(float64(sub_4E40F0()) * float64(v8.Cur))
 				hpData.Cur = uint16(nox_float2int(v17))
 				v16 = C.float(float64(sub_4E40F0()) * float64(v8.Max))
@@ -1316,13 +1316,13 @@ func nox_xxx_createArrowTrapProjectile_54FA80(a1, a2 C.int) {
 		AsObjectP(v5).VelVec.Y = memmap.Float32(0x587000, uintptr(194140+d)) * AsObjectP(v5).SpeedCur
 		if memmap.Uint32(0x5D4594, 2491768) == 0 {
 			cs1 := C.CString("MercArcherArrow")
-			*memmap.PtrUint32(0x5D4594, 2491768) = uint32(nox_xxx_getNameId_4E3AA0(cs1))
+			*memmap.PtrUint32(0x5D4594, 2491768) = objectTypeIndByIDC(cs1)
 			C.free(unsafe.Pointer(cs1))
 			cs2 := C.CString("ArrowTrap1")
-			*memmap.PtrUint32(0x5D4594, 2491772) = uint32(nox_xxx_getNameId_4E3AA0(cs2))
+			*memmap.PtrUint32(0x5D4594, 2491772) = objectTypeIndByIDC(cs2)
 			C.free(unsafe.Pointer(cs2))
 			cs3 := C.CString("ArrowTrap2")
-			*memmap.PtrUint32(0x5D4594, 2491776) = uint32(nox_xxx_getNameId_4E3AA0(cs3))
+			*memmap.PtrUint32(0x5D4594, 2491776) = objectTypeIndByIDC(cs3)
 			C.free(unsafe.Pointer(cs3))
 		}
 		objType := uint32(AsObjectP(p1).TypeInd)

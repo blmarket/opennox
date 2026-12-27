@@ -23,19 +23,19 @@ func typeOf(a1 C.int) uint32 {
 
 //export nox_xxx_unitIsMimic_534840
 func nox_xxx_unitIsMimic_534840(a1 C.int) C.int {
-	return C.int(bool2int(typeOf(a1) == typeID(2488524, C.nox_go_str_mimic_534840())))
+	return bool2Cint(typeOf(a1) == typeID(2488524, C.nox_go_str_mimic_534840()))
 }
 
 //export nox_xxx_unitIsPlant_534A10
 func nox_xxx_unitIsPlant_534A10(a1 C.int) C.int {
-	return C.int(bool2int(typeOf(a1) == typeID(2488528, C.nox_go_str_plant_534A10())))
+	return bool2Cint(typeOf(a1) == typeID(2488528, C.nox_go_str_plant_534A10()))
 }
 
 //export nox_xxx_unitIsZombie_534A40
 func nox_xxx_unitIsZombie_534A40(a1 C.int) C.int {
 	if memmap.Uint32(0x5D4594, 2488532) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2488532) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_zombie_534A40()))
-		*memmap.PtrUint32(0x5D4594, 2488536) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_vilezombie_534A40()))
+		*memmap.PtrUint32(0x5D4594, 2488532) = objectTypeIndByIDC(C.nox_go_str_zombie_534A40())
+		*memmap.PtrUint32(0x5D4594, 2488536) = objectTypeIndByIDC(C.nox_go_str_vilezombie_534A40())
 	}
 	return typeIn(a1, 2488532, 2488536)
 }

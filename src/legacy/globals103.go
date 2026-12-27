@@ -29,8 +29,8 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 	obj := (*nox_object_t)(p)
 	d := (*server.TriggerUpdateData)(AsObjectP(p).UpdateData)
 	if memmap.Uint32(0x5D4594, 2488680) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2488680) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_trigger_53B1B0()))
-		*memmap.PtrUint32(0x5D4594, 2488676) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_plate_53B1B0()))
+		*memmap.PtrUint32(0x5D4594, 2488680) = objectTypeIndByIDC(C.nox_go_str_trigger_53B1B0())
+		*memmap.PtrUint32(0x5D4594, 2488676) = objectTypeIndByIDC(C.nox_go_str_plate_53B1B0())
 	}
 	delay := gameFPS()
 	if typ := uint32(AsObjectP(p).TypeInd); typ == memmap.Uint32(0x5D4594, 2488680) || typ == memmap.Uint32(0x5D4594, 2488676) {

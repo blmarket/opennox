@@ -21,7 +21,7 @@ func sub_50E210(a1p *nox_object_t) {
 	p := unsafe.Pointer(a1p)
 	ud := AsObjectP(p).UpdateData
 	if memmap.Uint32(0x5D4594, 2386360) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2386360) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_glyph_50E210()))
+		*memmap.PtrUint32(0x5D4594, 2386360) = objectTypeIndByIDC(C.nox_go_str_glyph_50E210())
 	}
 	if uint8(AsObjectP(p).ObjClass)&2 != 0 && uint32(AsObjectP(p).ObjSubClass)&0x2000 != 0 && asMonsterUpdate(ud).Field549 != 0 {
 		for it := nox_xxx_inventoryGetFirst_4E7980(C.int(uintptr(p))); it != 0; {

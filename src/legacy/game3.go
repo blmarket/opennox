@@ -65,7 +65,7 @@ func sub_48D4F0(a1, a2 C.ushort) C.int {
 		}
 		v2 = uint16(a1)
 	}
-	return C.int(bool2int(a2 < a1 && int32(a2) >= int32(a1)-int32(v2)))
+	return bool2Cint(a2 < a1 && int32(a2) >= int32(a1)-int32(v2))
 }
 
 //export sub_49E3C0
@@ -86,7 +86,7 @@ func sub_49E3C0(a1 *C.uint32_t, a2 C.int, a3 C.uint) {
 
 //export getPlayerClassFromObjPtr
 func getPlayerClassFromObjPtr(a1 C.int) C.char {
-	return C.char(int8(uint8(AsPlayerP(playerOf(intPtr(a1))).PlayerClass())))
+	return C.char(int8(uint8(unitPlayerInfo(intPtr(a1)).PlayerClass())))
 }
 
 //export getFlagValueFromFlagIndex

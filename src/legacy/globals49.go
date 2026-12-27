@@ -85,7 +85,7 @@ func sub_40A6B0() C.int {
 //export sub_40AA00
 func sub_40AA00() C.int {
 	// Whether 20 seconds passed since the frame at 3520.
-	return C.int(bool2int(20*gameFPS() < gameFrame()-memmap.Uint32(0x5D4594, 3520)))
+	return bool2Cint(20*gameFPS() < gameFrame()-memmap.Uint32(0x5D4594, 3520))
 }
 
 //export sub_40AA20
@@ -100,7 +100,7 @@ func sub_40AA40() C.int {
 
 //export nox_xxx_checkGameFlagPause_413A50
 func nox_xxx_checkGameFlagPause_413A50() C.int {
-	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(0x40000))))
+	return bool2Cint(nox_common_gameFlags_check_40A5C0(0x40000))
 }
 
 //export sub_416580

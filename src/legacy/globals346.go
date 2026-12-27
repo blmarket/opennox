@@ -96,7 +96,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 			csUC1, freeUC1 := alloc.CString("UserColor1")
 			v10 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csUC1)))
 			freeUC1()
-			v11 := (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v10))
+			v11 := modifGetDescById(v10)
 			v18, freeV18 := alloc.New(server.ModifierInitData{})
 			defer freeV18()
 
@@ -104,8 +104,8 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 			if noxflags.HasGame(2560) || pl.PlayerClass() != 0 {
 				if (pl.ArmorEquip & 0x400) == 0 {
 					v18.Modifiers[0] = nil
-					v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shirt1))))
-					v18.Modifiers[2] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shirt2))))
+					v18.Modifiers[1] = modifGetDescById(int32(uint32(v11.Index()) + uint32(v19.Colors.Shirt1)))
+					v18.Modifiers[2] = modifGetDescById(int32(uint32(v11.Index()) + uint32(v19.Colors.Shirt2)))
 					v18.Modifiers[3] = nil
 					cs, freeCs := alloc.CString("StreetShirt")
 					nox_xxx_playerRespawnItem_4EF750(obj3, (*C.char)(unsafe.Pointer(cs)), (*C.int)(unsafe.Pointer(v18)), 1, 0)
@@ -114,7 +114,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 			}
 			if (ud.Player.ArmorEquip & 4) == 0 {
 				v18.Modifiers[0] = nil
-				v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Pants))))
+				v18.Modifiers[1] = modifGetDescById(int32(uint32(v11.Index()) + uint32(v19.Colors.Pants)))
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				cs, freeCs := alloc.CString("StreetPants")
@@ -122,8 +122,8 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 				freeCs()
 			}
 			if (ud.Player.ArmorEquip & 1) == 0 {
-				v18.Modifiers[0] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shoes2))))
-				v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(int32(uint32(v11.Index()) + uint32(v19.Colors.Shoes1))))
+				v18.Modifiers[0] = modifGetDescById(int32(uint32(v11.Index()) + uint32(v19.Colors.Shoes2)))
+				v18.Modifiers[1] = modifGetDescById(int32(uint32(v11.Index()) + uint32(v19.Colors.Shoes1)))
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				cs, freeCs := alloc.CString("StreetSneakers")
@@ -134,7 +134,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 				csAQ, freeAQ := alloc.CString("ArmorQuality1")
 				v13 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csAQ)))
 				freeAQ()
-				v18.Modifiers[0] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v13))
+				v18.Modifiers[0] = modifGetDescById(v13)
 				v18.Modifiers[2] = nil
 				v18.Modifiers[3] = nil
 				if ud.Player.PlayerClass() != 0 {
@@ -143,7 +143,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 					csM1, freeM1 := alloc.CString("Material1")
 					v14 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csM1)))
 					freeM1()
-					v18.Modifiers[1] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v14))
+					v18.Modifiers[1] = modifGetDescById(v14)
 				}
 				namePtr := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(206376+4*uint32(ud.Player.PlayerClass()))))
 				r := nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
@@ -157,7 +157,7 @@ func nox_xxx_playerMakeDefItems_4EF7D0(a1, a2, a3 C.int) C.char {
 					csR1, freeR1 := alloc.CString("Replenishment1")
 					v15 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
 					freeR1()
-					v18.Modifiers[2] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v15))
+					v18.Modifiers[2] = modifGetDescById(v15)
 				}
 				namePtr := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(206388+4*uint32(ud.Player.PlayerClass()))))
 				r := nox_xxx_playerRespawnItem_4EF750(obj3, namePtr, (*C.int)(unsafe.Pointer(v18)), 1, 0)
@@ -253,7 +253,7 @@ func nox_server_rewardgen_activateMarker_4F0720(a1 C.int, a2 C.uint) *C.uint32_t
 	v2 := memmap.Uint32(0x5D4594, 1568276)
 	if v2 == 0 {
 		cs, freeCs := alloc.CString("RewardMarkerPlus")
-		v2 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		v2 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 		*memmap.PtrUint32(0x5D4594, 1568276) = v2
 	}

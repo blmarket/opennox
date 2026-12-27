@@ -113,7 +113,7 @@ func sub_536DA0(a1 *C.char, a2 *C.int) C.int {
 	w, _, _ := scanWord(a1)
 	v := findSoundWord(w)
 	*a2 = C.int(v)
-	return C.int(bool2int(v != 0))
+	return bool2Cint(v != 0)
 }
 
 //export sub_5364E0

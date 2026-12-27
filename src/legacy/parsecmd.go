@@ -51,7 +51,7 @@ func CheatEquipAll(v bool) {
 }
 
 func CheatCharmAll(v bool) {
-	nox_cheat_charmall = C.int(bool2int(v))
+	nox_cheat_charmall = bool2Cint(v)
 }
 
 func WrapCommandC(cfnc func(C.int, C.int, **wchar2_t) C.int) console.CommandLegacyFunc {

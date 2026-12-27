@@ -127,8 +127,8 @@ func nox_xxx_collideProjectileGeneric_4E87B0(a1, a2 C.int) {
 	p1 := intPtr(a1)
 	v2 := AsObjectP(p1).CollideData
 	if memmap.Uint32(0x5D4594, 1567948) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1567948) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ThrowingStone")))
-		*memmap.PtrUint32(0x5D4594, 1567952) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ImpShot")))
+		*memmap.PtrUint32(0x5D4594, 1567948) = objectTypeIndByIDC(internCStr("ThrowingStone"))
+		*memmap.PtrUint32(0x5D4594, 1567952) = objectTypeIndByIDC(internCStr("ImpShot"))
 	}
 	v3 := uint32(AsObjectP(p1).TypeInd)
 	var v5 int32
@@ -199,7 +199,7 @@ func nox_xxx_collideSulphurShot2_4E9D80(a1, a2 C.int, a3 *C.float) {
 			}
 		}
 	} else if a3 != nil {
-		nox_xxx_collideReflect_57B810(a3, a1+80)
+		nox_xxx_collideReflect_57B810(a3, C.int(uintptr(unsafe.Pointer(&obj1.VelVec))))
 		v10 := int(int32(*(*uint32)(v3)))
 		v8 := C.float(float64(obj1.NewPos.Y) * 0.043478262)
 		v9 := int(nox_float2int(v8))
@@ -218,7 +218,7 @@ func nox_xxx_collideDeathBallFragment_4E9FE0(a1, a2 C.int, a3 *C.float) {
 		v4 := C.int(uintptr(unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1)))))
 		C.callObjDamage263(AsObjectP(p2).Damage, a2, v4, a1, 20, 2)
 	} else if a3 != nil {
-		nox_xxx_collideReflect_57B810(a3, a1+80)
+		nox_xxx_collideReflect_57B810(a3, C.int(uintptr(unsafe.Pointer(&obj1.VelVec))))
 		nox_xxx_aud_501960(37, (*nox_object_t)(p1), 0, 0)
 		v6 := C.float(float64(obj1.NewPos.Y) * 0.043478262)
 		v7 := int(nox_float2int(v6))
@@ -339,7 +339,7 @@ func nox_xxx_collideTrapDoor_4EAB60(a1, a2 C.int) {
 		}
 	} else if v2.Field24 == 0 && (v3&4 == 0 || nox_common_playerIsAbilityActive_4FC250((*nox_object_t)(p2), 4) == 0) {
 		if d := v2.Field20; d != 0 {
-			v2.Field16 = uint32(gameFrame()) + uint32(d)
+			v2.Field16 = gameFrame() + uint32(d)
 		}
 		nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(v2), p2, p1, 20)
 		v2.Field24 = 1
@@ -454,7 +454,7 @@ func sub_4FEA70(a1 C.int, a2 *C.float2) C.int {
 	if v3 < 0.0 {
 		v3 = -v3
 	}
-	return C.int(bool2int(v5 >= 5.0 || v3 >= 5.0))
+	return bool2Cint(v5 >= 5.0 || v3 >= 5.0)
 }
 
 //export sub_57C790
@@ -550,5 +550,5 @@ func nox_xxx_mathPointOnTheLine_57C8A0(a1 *C.float4, a2, a3 *C.float2) C.int {
 		v17 = f4
 		v11 = fC
 	}
-	return C.int(bool2int(v8 <= float64(out0) && out0 <= v16 && v15 >= v17 && v15 <= v11))
+	return bool2Cint(v8 <= float64(out0) && out0 <= v16 && v15 >= v17 && v15 <= v11)
 }

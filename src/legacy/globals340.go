@@ -164,7 +164,7 @@ func nox_xxx_playerRemoveSpawnedStuff_4E5AD0(a1p *nox_object_t) {
 func sub_4E5F40(a1 C.int) C.int {
 	if memmap.Uint32(0x5D4594, 1565600) == 0 {
 		cs, freeCs := alloc.CString("Glyph")
-		*memmap.PtrUint32(0x5D4594, 1565600) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		*memmap.PtrUint32(0x5D4594, 1565600) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 	}
 	p1 := (*nox_object_t)(intPtr(a1))
@@ -216,7 +216,7 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *C.nox_playerInfo) {
 	AsObjectP(v1).Update = C.g340_fn_4F8100()
 	AsObjectP(v1).ObjFlags = object.Flags(uint32(AsObjectP(v1).ObjFlags) & 0xFFFFFFBF)
 	nox_xxx_monsterMarkUpdate_4E8020((*C.nox_object_t)(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))
-	if noxflags.HasGame(16) && bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if noxflags.HasGame(16) && nox_xxx_CheckGameplayFlags_417DA0(4) {
 		team := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(unsafe.Pointer(AsPlayerP(p).PlayerUnit)).TeamVal.ID))))
 		v3 := u32Ptr(asTeamP(team).Field76)
 		if v3 != nil && AsObjectP(v3).InvHolder == nil {

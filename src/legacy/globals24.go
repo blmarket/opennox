@@ -92,7 +92,7 @@ func sub_4BDF30() C.int {
 func sub_457F30(a1 C.int) C.int {
 	// Sets the flag 8 of some windows (and of their children) unless a1 is 1, and hides or shows
 	// others (by a1).
-	v1 := C.int(bool2int(a1 != 1))
+	v1 := bool2Cint(a1 != 1)
 	nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1046504), 10152), v1)
 	nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1046504), 10141), v1)
 	nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1046516), v1)
@@ -174,9 +174,9 @@ func sub_489DC0() {
 	root := winAt(dword_5d4594_1193384)
 	nox_window_set_hidden(root, 0)
 	v := nox_xxx_wndGetChildByID_46B0C0(root, 10028).draw_data.field_0&4 != 0
-	nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(root, 10031), C.int(bool2int(v)))
+	nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(root, 10031), bool2Cint(v))
 	v = nox_xxx_wndGetChildByID_46B0C0(root, 10015).draw_data.field_0&4 != 0
-	sub_46AD20((*C.uint)(unsafe.Pointer(root)), 10016, 10017, C.int(bool2int(v)))
+	sub_46AD20((*C.uint)(unsafe.Pointer(root)), 10016, 10017, bool2Cint(v))
 }
 
 //export sub_460D50

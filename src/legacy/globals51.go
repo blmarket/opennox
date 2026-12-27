@@ -93,7 +93,7 @@ func sub_467430() C.uchar {
 //export sub_467C80
 func sub_467C80() C.int {
 	v := memmap.Uint8(0x5D4594, 1049868)
-	return C.int(bool2int(v == 1 || v == 2))
+	return bool2Cint(v == 1 || v == 2)
 }
 
 func ambientColorPtr() *[3]uint32 {

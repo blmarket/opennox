@@ -111,7 +111,7 @@ func nox_xxx_monsterCallDieFn_50A3D0(a1 *C.uint32_t) C.int {
 			doDecay = true
 		}
 		if doDecay {
-			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p1), C.int(uint32(gameFPS())*uint32(v5)))
+			nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(p1), C.int(gameFPS()*uint32(v5)))
 		}
 		v6 := unsafe.Pointer(AsObjectP(p1).ObjOwner)
 		if v6 != nil && uint8(AsObjectP(v6).ObjClass)&4 != 0 {
@@ -305,7 +305,7 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 	v9 := asMonsterUpdate(v1).Field2
 	if rayBlocked {
 		if v9 == 0 {
-			if asMonsterUpdate(v1).Field74 == 0 || (uint32(gameFrame())-asMonsterUpdate(v1).Field70 > 10 &&
+			if asMonsterUpdate(v1).Field74 == 0 || (gameFrame()-asMonsterUpdate(v1).Field70 > 10 &&
 				func() bool {
 					v12 := float64(math.Float32frombits(mud.Field92)) - float64(argPos.field_0)
 					v13 := float64(math.Float32frombits(mud.Field93)) - float64(argPos.field_4)
@@ -326,7 +326,7 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 			C.free(unsafe.Pointer(cs))
 			nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), argPos)
 		}
-	} else if v9 == 0 || (uint32(gameFrame())-asMonsterUpdate(v1).Field70 > 10 &&
+	} else if v9 == 0 || (gameFrame()-asMonsterUpdate(v1).Field70 > 10 &&
 		func() bool {
 			v10 := float64(asMonsterUpdate(v1).Field68.X) - float64(argPos.field_0)
 			v11 := float64(asMonsterUpdate(v1).Field68.Y) - float64(argPos.field_4)
@@ -551,7 +551,7 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 			{2386512, "Emerald"},
 		} {
 			cs := C.CString(g.name)
-			*memmap.PtrUint32(0x5D4594, g.off) = uint32(nox_xxx_getNameId_4E3AA0(cs))
+			*memmap.PtrUint32(0x5D4594, g.off) = objectTypeIndByIDC(cs)
 			C.free(unsafe.Pointer(cs))
 		}
 	}

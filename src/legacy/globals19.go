@@ -55,7 +55,7 @@ func sub_411490(a1, a2 C.int) C.int {
 	}
 	v5 := v2 + 2*v3 - 4
 	if a2 < v5 {
-		return C.int(bool2int((uint8(v2)^uint8(a2))&1 != 0)) + 3
+		return bool2Cint((uint8(v2)^uint8(a2))&1 != 0) + 3
 	}
 	if a2 == v5 {
 		return 5
@@ -223,7 +223,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 		dx, dy := a1, a2
 		var dir C.int
 		if t.Relative == 0 {
-			dir = C.int(bool2int(a4 != 1))
+			dir = bool2Cint(a4 != 1)
 		} else {
 			dx -= C.int(t.X)
 			dy -= C.int(t.Y)

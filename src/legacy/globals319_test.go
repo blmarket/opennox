@@ -10,6 +10,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestSmallLegacyFiles319(t *testing.T) {
@@ -136,5 +137,15 @@ func TestSmallLegacyFiles319(t *testing.T) {
 	const want = "6631b66e54cd26dd1cc0e6b86bf2fc1acc0575c8"
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
+	}
+}
+
+func TestPrefabObjectXfer(t *testing.T) {
+	obj := newObject(t)
+	obj.set32(704, uint32(uintptr(testPrefabXferPtr())))
+	var bounds mapgen.Int4
+	got := (legacyMapGenHost{}).CallObjectXFer(AsObjectP(obj.ptr(0)), &bounds)
+	if got != -7 || bounds.X1 != obj.addr(0) {
+		t.Fatalf("xfer returned %d, object %x, want -7 and %x", got, bounds.X1, obj.addr(0))
 	}
 }

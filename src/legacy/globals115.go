@@ -16,7 +16,7 @@ func nox_xxx_destroyEveryChatMB_528D60() C.int {
 	// of the end of the list.
 	buf := [3]byte{0xCA, 0xAD, 0xDE}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ind := AsPlayerP(unitPlayerInfo(unsafe.Pointer(u))).PlayerInd
+		ind := unitPlayerInfo(unsafe.Pointer(u)).PlayerInd
 		nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*C.uchar)(unsafe.Pointer(&buf[0])), 3)
 	}
 	return 0
@@ -53,6 +53,6 @@ func nox_xxx_netPriMsgToPlayer_4DA2C0(a1p *nox_object_t, a2 *C.char, a3 C.char) 
 	buf[1] = 15
 	buf[2] = byte(a3)
 	copy(buf[3:], unsafe.Slice((*byte)(unsafe.Pointer(a2)), n+1))
-	ind := AsPlayerP(unitPlayerInfo(p)).PlayerInd
+	ind := unitPlayerInfo(p).PlayerInd
 	nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*C.uchar)(unsafe.Pointer(&buf[0])), n+4)
 }

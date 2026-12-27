@@ -46,7 +46,7 @@ func nox_xxx_servObjectHasTeam_419130(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(bool2int(uint8((*server.ObjectTeam)(intPtr(a1)).ID) != 0))
+	return bool2Cint(uint8((*server.ObjectTeam)(intPtr(a1)).ID) != 0)
 }
 
 //export nox_xxx_servCompareTeams_419150
@@ -55,7 +55,7 @@ func nox_xxx_servCompareTeams_419150(a1, a2 C.int) C.int {
 		return 0
 	}
 	v2 := uint8((*server.ObjectTeam)(intPtr(a1)).ID)
-	return C.int(bool2int(v2 != 0 && v2 == uint8((*server.ObjectTeam)(intPtr(a2)).ID)))
+	return bool2Cint(v2 != 0 && v2 == uint8((*server.ObjectTeam)(intPtr(a2)).ID))
 }
 
 //export nox_xxx_monsterGetSoundSet_424300

@@ -27,7 +27,7 @@ func nox_xxx_spellTurnUndeadDelete_531420(a1 C.int) C.int {
 func sub_4D79C0(a1p *nox_object_t) C.int {
 	// Resets the quest of the player of the unit, and its marks (at 324, 452, 484 and 516 of the
 	// data) of the units of the players.
-	ind := int(AsPlayerP(unitPlayerInfo(unsafe.Pointer(a1p))).PlayerInd)
+	ind := int(unitPlayerInfo(unsafe.Pointer(a1p)).PlayerInd)
 	sub_4D9D20(255, a1p)
 	sub_4D6000(a1p)
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {

@@ -54,7 +54,7 @@ func sub_4622E0(a1 C.int) C.int {
 
 //export sub_464B40
 func sub_464B40(a1, a2 C.int) C.int {
-	return C.int(bool2int(a1 >= 0 && a1 < 4 && a2 >= 0 && a2 < 21))
+	return bool2Cint(a1 >= 0 && a1 < 4 && a2 >= 0 && a2 < 21)
 }
 
 //export nox_xxx_XorEaxEaxSub_464BA0
@@ -62,7 +62,7 @@ func nox_xxx_XorEaxEaxSub_464BA0() C.int { return 0 }
 
 //export nox_xxx_inventoryWndProc_464BB0
 func nox_xxx_inventoryWndProc_464BB0(a1, a2 C.int) C.int {
-	return C.int(bool2int(a2 != 8 && a2 != 12 && a2 != 16))
+	return bool2Cint(a2 != 8 && a2 != 12 && a2 != 16)
 }
 
 //export nox_xxx_movEax1Sub_4661C0
@@ -161,7 +161,7 @@ func nox_xxx_wnd_46C2A0(a1 *C.nox_window) C.int {
 			return 1
 		}
 	}
-	return C.int(bool2int(a1 == nil))
+	return bool2Cint(a1 == nil)
 }
 
 //export sub_46F060
@@ -202,8 +202,8 @@ func nox_xxx_sprite_4756E0_drawable(dr *C.nox_drawable) C.int {
 		return 0
 	}
 	v3, v4 := p.ObjFlags, p.ObjClass
-	return C.int(bool2int(v3&0x1000 == 0 && v3&1 != 0 && isStaticDraw(draw) && v4&0x80800000 == 0 &&
-		(v3&0x48 != 0 || v4&0x400000 != 0) && v3&0x800 == 0))
+	return bool2Cint(v3&0x1000 == 0 && v3&1 != 0 && isStaticDraw(draw) && v4&0x80800000 == 0 &&
+		(v3&0x48 != 0 || v4&0x400000 != 0) && v3&0x800 == 0)
 }
 
 //export nox_xxx_sprite_475740_drawable
@@ -230,7 +230,7 @@ func nox_xxx_sprite_4757A0_drawable(dr *C.nox_drawable) C.int {
 		return 0
 	}
 	v := p.ObjFlags
-	return C.int(bool2int(v&0x1000 == 0 && v&0x4000 != 0 && v&0x40 != 0))
+	return bool2Cint(v&0x1000 == 0 && v&0x4000 != 0 && v&0x40 != 0)
 }
 
 //export sub_4757D0_drawable
@@ -240,5 +240,5 @@ func sub_4757D0_drawable(dr *C.nox_drawable) C.int {
 		return 0
 	}
 	v := p.ObjFlags
-	return C.int(bool2int(v&1 == 0 && (p.ObjClass&0x2000 == 0 || v&0x1000000 != 0) && v&0x1000 == 0))
+	return bool2Cint(v&1 == 0 && (p.ObjClass&0x2000 == 0 || v&0x1000000 != 0) && v&0x1000 == 0)
 }

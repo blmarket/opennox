@@ -47,7 +47,7 @@ func nox_xxx_collideDamageLoad_536E10(a1 *C.char, a2 C.int) C.int {
 	d.Amount = uint8(C.atoi(C.strtok(a1, space)))
 	v := nox_xxx_parseDamageTypeByName_4E0A00(C.strtok(nil, space))
 	d.Type = uint32(v)
-	return C.int(bool2int(v != 18))
+	return bool2Cint(v != 18)
 }
 
 //export sub_536E50

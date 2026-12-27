@@ -44,7 +44,7 @@ func poisonEnd(p unsafe.Pointer, fade bool) {
 	}
 	v3 := uint32(AsObjectP(p).ObjClass)
 	if v3&4 != 0 {
-		nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(unitPlayerInfo(p)), 1024)
+		nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(unitPlayerInfo(p).C()), 1024)
 		if fade {
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p), internCStr("Health.c:PoisonFade"), 0)
 		}

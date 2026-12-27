@@ -25,7 +25,7 @@ func sub_4F27A0(a1 C.int) C.int {
 	if sub_4F28C0(a1) == 0 {
 		return 0
 	}
-	return C.int(bool2int(sub_4F2960(a1) != 0))
+	return bool2Cint(sub_4F2960(a1) != 0)
 }
 
 //export sub_4F2B20
@@ -37,7 +37,7 @@ func sub_4F2B20(a1 C.int) C.int {
 	if sub_4F28C0(a1) == 0 {
 		return 0
 	}
-	return C.int(bool2int(sub_4F2960(a1) != 0))
+	return bool2Cint(sub_4F2960(a1) != 0)
 }
 
 //export sub_4F2B60
@@ -91,7 +91,7 @@ func sub_4F2590(a1 C.int) C.int {
 			{1568328, "Diamond"}, {1568332, "Emerald"}, {1568336, "Ruby"}, {1568340, "SulphorousFlareWand"},
 			{1568344, "StreetSneakers"}, {1568352, "StreetShirt"}, {1568348, "StreetPants"},
 		} {
-			*memmap.PtrUint32(0x5D4594, e.off) = uint32(nox_xxx_getNameId_4E3AA0(internCStr(e.name)))
+			*memmap.PtrUint32(0x5D4594, e.off) = objectTypeIndByIDC(internCStr(e.name))
 		}
 	}
 	obj := AsObjectP(intPtr(a1))
@@ -100,7 +100,7 @@ func sub_4F2590(a1 C.int) C.int {
 		return 0
 	}
 	if v1&0x10 != 0 {
-		return C.int(bool2int(uint32(obj.ObjSubClass)&0x1FF78 != 0))
+		return bool2Cint(uint32(obj.ObjSubClass)&0x1FF78 != 0)
 	}
 	if v1&0x100 != 0 {
 		return sub_4F2700(a1)

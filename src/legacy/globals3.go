@@ -97,7 +97,7 @@ func nox_xxx____setargv_9_453060() { dword_587000_126996 = 1 }
 func sub_453070() C.int { return C.int(dword_587000_126996) }
 
 //export sub_459DA0
-func sub_459DA0() C.int { return C.int(bool2int(dword_5d4594_1046492 != 0)) }
+func sub_459DA0() C.int { return bool2Cint(dword_5d4594_1046492 != 0) }
 
 //export nox_xxx_bookClickSpell_45B1F0
 func nox_xxx_bookClickSpell_45B1F0() C.int {

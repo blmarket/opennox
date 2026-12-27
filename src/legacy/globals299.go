@@ -324,7 +324,13 @@ func nox_xxx_netP2PStartTrade_4C1320(a1 C.int) C.int {
 	}
 	dword_5d4594_1320964 = 1
 	sub_4C1410()
-	nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319844)), (*C.wchar2_t)(intPtr(a1+2)))
+	// The 52-byte trade packet contains a two-byte header and a UTF-16 name.
+	type tradeStartPacket struct {
+		Header [2]byte
+		Name   [25]C.wchar2_t
+	}
+	packet := (*tradeStartPacket)(intPtr(a1))
+	nox_wcscpy((*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1319844)), &packet.Name[0])
 	w := (*C.nox_window)(u32Ptr(uint32(dword_5d4594_1320940)))
 	nox_xxx_wnd_46ABB0(w, 1)
 	nox_xxx_showP2PTradeWnd_4C12D0()

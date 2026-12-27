@@ -21,7 +21,7 @@ func nox_xxx_checkIsKillable_528190(a1 *C.nox_object_t) C.int {
 	if hp == nil {
 		return 0
 	}
-	return C.int(bool2int(*(*uint16)(hp) != 0 || (*server.HealthData)(hp).Max == 0))
+	return bool2Cint(*(*uint16)(hp) != 0 || (*server.HealthData)(hp).Max == 0)
 }
 
 //export sub_528950
@@ -92,5 +92,5 @@ func sub_52F650(a1 C.int) C.int {
 	if v == nil {
 		return 1
 	}
-	return C.int(bool2int(v.ObjFlags&0x8020 != 0))
+	return bool2Cint(v.ObjFlags&0x8020 != 0)
 }

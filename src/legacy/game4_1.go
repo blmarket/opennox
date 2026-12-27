@@ -23,7 +23,7 @@ func sub_509FF0(a1 C.int) C.int {
 
 //export nox_xxx_monsterActionIsCondition_50A010
 func nox_xxx_monsterActionIsCondition_50A010(a1 C.int) C.int {
-	return C.int(bool2int(a1 > 39))
+	return bool2Cint(a1 > 39)
 }
 
 //export nox_xxx_mobActionGet_50A020

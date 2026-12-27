@@ -41,7 +41,7 @@ func spellDestination(source, args C.int, falling bool) (types.Pointf, bool) {
 	p := intPtr(source)
 	dest := (*server.SpellAcceptArg)(intPtr(args)).Pos
 	flags := server.MapTraceFlags(9)
-	if falling && !bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if falling && !nox_common_gameFlags_check_40A5C0(2048) {
 		flags = 73
 	}
 	ok := GetServer().S().MapTraceRayAt(asObjectS((*nox_object_t)(p)).Pos(), dest, nil, nil, flags)
@@ -234,7 +234,7 @@ func sub_52DD50(id, owner, caster, source C.int, args unsafe.Pointer) C.int {
 	}
 	amount := float32(GetServer().S().Balance.Float("LesserHealAmount"))
 	if caster != 0 && uint8(AsObjectP(intPtr(caster)).ObjClass)&4 != 0 {
-		switch uint8(AsPlayerP(unitPlayerInfo(intPtr(caster))).PlayerClass()) {
+		switch uint8(unitPlayerInfo(intPtr(caster)).PlayerClass()) {
 		case 0:
 			amount *= float32(get_nox_xxx_warriorMaxHealth_587000_312784())
 		case 1:

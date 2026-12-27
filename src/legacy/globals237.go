@@ -39,7 +39,7 @@ func nox_xxx_drawHealthManaBar_471C00(a1 C.int) C.int {
 	bars := unsafe.Slice(&nox_windows_arr_1093036[0], 16)
 	bar := &bars[ind]
 	if nox_xxx_clientIsObserver_4372E0() != 0 || nox_gameDisableMapDraw_5d4594_2650672 != 0 ||
-		bool(nox_common_gameFlags_check_40A5C0(0x900000)) {
+		nox_common_gameFlags_check_40A5C0(0x900000) {
 		return 1
 	}
 	x := int32(nox_win_width/2 + 15)

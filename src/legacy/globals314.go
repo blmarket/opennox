@@ -165,7 +165,7 @@ func sub_476E20() *C.uint32_t {
 func nox_xxx_clientOnCursorHover_477050(arg0 C.int, a2 C.int) {
 	if *memmap.PtrUint32(0x5D4594, 1096648) == 0 {
 		s, freeS := alloc.CString("Polyp")
-		*memmap.PtrUint32(0x5D4594, 1096648) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s))))
+		*memmap.PtrUint32(0x5D4594, 1096648) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 		freeS()
 	}
 	v2 := AsDrawableP(intPtr(arg0))
@@ -610,7 +610,7 @@ func sub_479280() {
 }
 
 func sub_4799A0() C.int {
-	*memmap.PtrUint32(0x5D4594, 1107052) = uint32(nox_color_rgb_4344A0(240, 128, 64))
+	*memmap.PtrUint32(0x5D4594, 1107052) = nox_color_rgb_4344A0(240, 128, 64)
 	s1, free1 := alloc.CString("Dialog.wnd")
 	w := nox_new_window_from_file((*C.char)(unsafe.Pointer(s1)), C.g314_fn_479B00())
 	free1()

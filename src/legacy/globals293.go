@@ -352,7 +352,7 @@ func sub_495D00(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t) C.int {
 func nox_xxx_fxDrawTurnUndead_499880(a1 *C.short) *C.uint32_t {
 	if memmap.Uint32(0x5D4594, 1217508) == 0 {
 		cs := C.CString("UndeadKiller")
-		*memmap.PtrUint32(0x5D4594, 1217508) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(cs))
+		*memmap.PtrUint32(0x5D4594, 1217508) = thingTypeIndByIDC(cs)
 		C.free(unsafe.Pointer(cs))
 	}
 	pt := (*point16_293)(unsafe.Pointer(a1))
@@ -369,7 +369,7 @@ func nox_xxx_fxDrawTurnUndead_499880(a1 *C.short) *C.uint32_t {
 			dr.Field_117 = math.Float32bits(float32(float64(memmap.Float32(0x587000, 194136+v4)) * 4.0))
 			dr.Field_118 = math.Float32bits(float32(float64(memmap.Float32(0x587000, 194140+v4)) * 4.0))
 			dr.Field_119 = 0
-			dr.AnimStart = uint32(gameFrame())
+			dr.AnimStart = gameFrame()
 			dr.Field_81 = uint32(x)
 			dr.Field_82 = uint32(y)
 			dr.Field_115 = fn4CA540
@@ -425,7 +425,7 @@ func sub_499F60(a1, a2, a3 C.int, a4 C.short, a5, a6, a7, a8, a9 C.char, a10 C.i
 		}
 		for _, n := range names {
 			cs := C.CString(n.name)
-			*memmap.PtrUint32(0x5D4594, n.off) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(cs))
+			*memmap.PtrUint32(0x5D4594, n.off) = thingTypeIndByIDC(cs)
 			C.free(unsafe.Pointer(cs))
 		}
 	}
@@ -436,8 +436,8 @@ func sub_499F60(a1, a2, a3 C.int, a4 C.short, a5, a6, a7, a8, a9 C.char, a10 C.i
 		r := C.int(uint8(dr.LightColor.R)) | (C.int(uint16(a4)>>8) << 8)
 		g := C.int(uint8(dr.LightColor.G))
 		b := C.int(uint8(dr.LightColor.B))
-		dr.UnionEffect().Field_108 = uint32(nox_color_rgb_4344A0(int(r), int(g), int(b)))
-		var v14 C.uint32_t
+		dr.UnionEffect().Field_108 = nox_color_rgb_4344A0(int(r), int(g), int(b))
+		var v14 uint32
 		u1 := uint32(a1)
 		switch {
 		case u1 == memmap.Uint32(0x5D4594, 1217512):
@@ -457,7 +457,7 @@ func sub_499F60(a1, a2, a3 C.int, a4 C.short, a5, a6, a7, a8, a9 C.char, a10 C.i
 		default:
 			v14 = nox_color_rgb_4344A0(200, 200, 255)
 		}
-		AsDrawableP(v13).UnionEffect().Field_109 = uint32(v14)
+		AsDrawableP(v13).UnionEffect().Field_109 = v14
 		drawableEffectBytes(v13)[8] = byte(a5)
 		drawableEffectBytes(v13)[11] = byte(a6)
 		drawableEffectBytes(v13)[10] = byte(a6)
@@ -613,7 +613,7 @@ func sub_49BBC0() {
 			v0 := nox_xxx_spellGetPhoneme_4FE1C0(C.int(nox_player_netCode_85319C), C.char(v1))
 			nox_xxx_clientPlaySoundSpecial_452D80(v0, 100)
 			nox_client_setPhonemeFrame_476E00(C.int(memmap.Uint32(0x587000, uintptr(163576+4*int(v1)))))
-			*memmap.PtrUint32(0x5D4594, 1303516) = uint32(gameFrame()) + 3
+			*memmap.PtrUint32(0x5D4594, 1303516) = gameFrame() + 3
 			dword_5d4594_1303508 = C.uint32_t(uintptr(nox_xxx_updateSpellRelated_424830(u32Ptr(uint32(dword_5d4594_1303508)), int(v1))))
 			*memmap.PtrUint8(0x5D4594, 1303512)++
 		}
@@ -647,7 +647,7 @@ func nox_xxx_clientAddRayEffect_49C160(a1 C.int) *C.uint32_t {
 			}
 			for _, n := range names {
 				cs := C.CString(n.name)
-				*memmap.PtrUint32(0x5D4594, n.off) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(cs))
+				*memmap.PtrUint32(0x5D4594, n.off) = thingTypeIndByIDC(cs)
 				C.free(unsafe.Pointer(cs))
 			}
 		}

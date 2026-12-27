@@ -24,7 +24,7 @@ type drawableDrawFn211 struct {
 // (of 0).
 func cachedSpriteType(off uintptr, name string) {
 	if memmap.Uint32(0x5D4594, off) == 0 {
-		*memmap.PtrUint32(0x5D4594, off) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr(name)))
+		*memmap.PtrUint32(0x5D4594, off) = thingTypeIndByIDC(internCStr(name))
 	}
 }
 
@@ -110,7 +110,7 @@ func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
 	if uint32(v3*v3)+dy*dy > 200 {
 		v4 := memmap.Uint32(0x5D4594, 1523000)
 		if v4 == 0 {
-			v4 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("MagicTailLink")))
+			v4 = thingTypeIndByIDC(internCStr("MagicTailLink"))
 			*memmap.PtrUint32(0x5D4594, 1523000) = v4
 		}
 		v5 := nox_xxx_spriteLoadAdd_45A360_drawable(int(int32(v4)), int(int32(AsDrawableP(p).UnionEffect().Field_108)), int(int32(AsDrawableP(p).UnionEffect().Field_109)))
@@ -162,9 +162,9 @@ func nox_xxx_updDrawMagicMissile_4CD9E0(a1 C.int, a2 *C.uint32_t) C.int {
 	// decaying after a third of a second (of the frames).
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\mmislup.c"
 	if memmap.Uint32(0x5D4594, 1522984) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1522984) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Spark")))
-		*memmap.PtrUint32(0x5D4594, 1522988) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Puff")))
-		*memmap.PtrUint32(0x5D4594, 1522992) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("MagicMissileTailLink")))
+		*memmap.PtrUint32(0x5D4594, 1522984) = thingTypeIndByIDC(internCStr("Spark"))
+		*memmap.PtrUint32(0x5D4594, 1522988) = thingTypeIndByIDC(internCStr("Puff"))
+		*memmap.PtrUint32(0x5D4594, 1522992) = thingTypeIndByIDC(internCStr("MagicMissileTailLink"))
 	}
 	p := unsafe.Pointer(a2)
 	v3 := int32(uint32(AsDrawableP(p).PosVec.X) - AsDrawableP(p).Field_8)
@@ -218,9 +218,9 @@ func nox_xxx_updDrawVortexSource_4CC950(a1, a2 C.int) C.int {
 	// sight. It clears the z of the drawable a2 (at 104) instead of that of the orb.
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\VortexUp.c"
 	if memmap.Uint32(0x5D4594, 1522952) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1522952) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("WhiteVortexOrb")))
-		*memmap.PtrUint32(0x5D4594, 1522944) = uint32(nox_color_rgb_4344A0(200, 200, 200))
-		*memmap.PtrUint32(0x5D4594, 1522948) = uint32(nox_color_rgb_4344A0(255, 255, 255))
+		*memmap.PtrUint32(0x5D4594, 1522952) = thingTypeIndByIDC(internCStr("WhiteVortexOrb"))
+		*memmap.PtrUint32(0x5D4594, 1522944) = nox_color_rgb_4344A0(200, 200, 200)
+		*memmap.PtrUint32(0x5D4594, 1522948) = nox_color_rgb_4344A0(255, 255, 255)
 	}
 	v2 := memmap.Uint32(0x5D4594, 1522944)
 	v3 := memmap.Int32(0x5D4594, 1522952)

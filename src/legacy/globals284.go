@@ -125,7 +125,7 @@ func nox_client_xxx_switchChatMap_43B510() {
 		suffix := C.strlen((*C.char)(unsafe.Pointer(&v7[0])))
 		copy(v7[suffix:], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, 90856)), 4))
 		v7[suffix+4] = 0
-		if !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_REPLAY_READ)) {
+		if !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_REPLAY_READ) {
 			nox_xxx_gameSetMapPath_409D70((*C.char)(unsafe.Pointer(&v7[0])))
 		}
 		nox_common_gameFlags_unset_40A540(55280)
@@ -219,7 +219,7 @@ func nox_xxx_drawMessageLines_445530() C.int {
 	for {
 		v5 := uintptr(4 * 161 * i)
 		result = int32(gameFrame())
-		if *memmap.PtrUint32(0x5D4594, 824440+v5) < uint32(gameFrame()) {
+		if *memmap.PtrUint32(0x5D4594, 824440+v5) < gameFrame() {
 			break
 		}
 		nox_xxx_drawSetTextColor_434390(int(nox_color_black_2650656))
@@ -294,10 +294,10 @@ func nox_xxx_motd_4467F0() {
 	if nox_gui_xxx_check_446360() != 0 {
 		return
 	}
-	if nox_xxx_isQuest_4D6F50() != 0 && bool(nox_common_gameFlags_check_40A5C0(128)) {
+	if nox_xxx_isQuest_4D6F50() != 0 && nox_common_gameFlags_check_40A5C0(128) {
 		return
 	}
-	if !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+	if !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 		if (nox_xxx_wndGetFlags_46ADA0(C.int(dword_5d4594_826028)) & 0x10) != 0 {
 			if sub_44A4A0() == 0 && sub_49C810() == 0 && sub_49CB40() == 0 {
 				nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_826028))))
@@ -359,7 +359,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x72: // MSG_TRY_DROP
 		code := binary.LittleEndian.Uint16(b[1:])
 		v19 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		v7 := ud.Player
@@ -376,7 +376,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x73: // MSG_TRY_GET
 		code := binary.LittleEndian.Uint16(b[1:])
 		v22 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if nox_xxx_gameGet_4DB1B0() == 0 {
@@ -402,7 +402,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x74: // MSG_TRY_USE
 		code := binary.LittleEndian.Uint16(b[1:])
 		v26 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if nox_xxx_gameGet_4DB1B0() == 0 {
@@ -418,7 +418,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x75: // MSG_TRY_EQUIP
 		code := binary.LittleEndian.Uint16(b[1:])
 		v15 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if nox_xxx_gameGet_4DB1B0() == 0 {
@@ -433,7 +433,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x76: // MSG_TRY_DEQUIP
 		code := binary.LittleEndian.Uint16(b[1:])
 		v17 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if (ud.Player.Field3680 & 3) == 0 {
@@ -449,7 +449,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x78: // MSG_TRY_CREATURE_COMMAND
 		code := binary.LittleEndian.Uint16(b[1:])
 		v31 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if (ud.Player.Field3680 & 1) == 0 {
@@ -478,12 +478,12 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			freeCS()
 			v34 = false
 		}
-		if !bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if !nox_common_gameFlags_check_40A5C0(2048) {
 			if (obj.ObjFlags & 0x4000) != 0 {
 				v34 = false
 			}
 		}
-		if !bool(nox_common_gameFlags_check_40A5C0(128)) && v34 {
+		if !nox_common_gameFlags_check_40A5C0(128) && v34 {
 			var v37 int32
 			for k := uintptr(0); k < 5; k++ {
 				if binary.LittleEndian.Uint32(b[1+4*k:]) != 0 {
@@ -493,10 +493,10 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			firstSpell := C.int(int32(binary.LittleEndian.Uint32(b[1:])))
 			target := uintptr(unsafe.Pointer(ud.CursorObj))
 			canCast := v37 != 1 ||
-				!bool(nox_xxx_spellHasFlags_424A50(int(firstSpell), 32)) ||
+				!nox_xxx_spellHasFlags_424A50(int(firstSpell), 32) ||
 				target == 0 ||
 				nox_xxx_unitIsEnemyTo_5330C0(unitp, (*C.nox_object_t)(unsafe.Pointer(uintptr(target)))) != 0 ||
-				bool(nox_common_gameFlags_check_40A5C0(4096))
+				nox_common_gameFlags_check_40A5C0(4096)
 			if canCast && nox_xxx_spellByBookInsert_4FE340(C.int(unit), (*C.int)(unsafe.Pointer(&b[1])), C.int(v37), 3, C.int(b[21])) == 0 && v37 == 1 {
 				for k := uintptr(0); k < 5; k++ {
 					sp := int32(binary.LittleEndian.Uint32(b[1+4*k:]))
@@ -510,7 +510,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0x7B: // MSG_TRY_COLLIDE
 		code := binary.LittleEndian.Uint16(b[1:])
 		v28 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if (ud.Player.Field3680&3) == 0 && ud.Trade70 == nil && ud.DialogWith == nil {
@@ -531,7 +531,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0xE0: // MSG_REPORT_SECONDARY_WEAPON
 		code := binary.LittleEndian.Uint16(b[1:])
 		v58 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		if code != 0 {
@@ -544,7 +544,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 	case 0xE2: // MSG_INFO_BOOK_DATA
 		code := binary.LittleEndian.Uint16(b[1:])
 		v60 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-		if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(C.uint(code))
 		}
 		v61 := uintptr(uint32(nox_xxx_equipedItemByCode_4F7920(C.int(unit), v60)))
@@ -572,7 +572,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		switch b[1] {
 		case 0:
 			c1 := C.int(0)
-			if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				c1 = 3
 			}
 			sub_506870(c1, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(&b[2])))
@@ -582,7 +582,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 			return 52
 		case 2:
 			c2 := C.int(0)
-			if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				c2 = 3
 			}
 			sub_506C90(c2, C.int(unit), (*C.wchar2_t)(unsafe.Pointer(&b[2])))
@@ -609,7 +609,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		case 0x0F:
 			code := binary.LittleEndian.Uint16(b[2:])
 			v67 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-			if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+			if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 				nox_xxx_netTestHighBit_578B70(C.uint(code))
 			}
 			v68 := nox_xxx_equipedItemByCode_4F7920(C.int(unit), v67)
@@ -625,7 +625,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 C.int, data *C.uch
 		case 0x10:
 			code := binary.LittleEndian.Uint16(b[2:])
 			v70 := nox_xxx_packetDynamicUnitCode_578B40(C.int(code))
-			if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG)) {
+			if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 				nox_xxx_netTestHighBit_578B70(C.uint(code))
 			}
 			if v71 := uintptr(unsafe.Pointer(ud.Trade70)); v71 != 0 {
@@ -727,7 +727,7 @@ func nox_xxx_bookShowMB_45AD70(a1 C.int) {
 	if nox_xxx_guiCursor_477600() != 0 {
 		return
 	}
-	if nox_xxx_playerAnimCheck_4372B0() != 0 && bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_xxx_playerAnimCheck_4372B0() != 0 && nox_common_gameFlags_check_40A5C0(2048) {
 		return
 	}
 	if dword_8531A0_2576 == 0 ||
@@ -794,14 +794,14 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 				entry := *memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*v8))
 				var v11 *C.wchar2_t
 				if dword_5d4594_1046868 == 1 {
-					if v9 == 2 && !bool(nox_xxx_spellIsEnabled_424B70(int(entry+74))) {
+					if v9 == 2 && !nox_xxx_spellIsEnabled_424B70(int(entry+74)) {
 						nox_xxx_drawSetTextColor_434390(int(*memmap.PtrInt32(0x5D4594, 1046884)))
 					}
-					v10 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(C.int(entry))))))
+					v10 := guiCreatureGetName(int(entry))
 					nox_xxx_drawGetStringSize_43F840(nil, v10, &v65, nil, 128)
-					v11 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(C.int(entry))))))
+					v11 = guiCreatureGetName(int(entry))
 				} else if v9 != 0 {
-					if !bool(nox_xxx_spellIsEnabled_424B70(int(entry))) {
+					if !nox_xxx_spellIsEnabled_424B70(int(entry)) {
 						nox_xxx_drawSetTextColor_434390(int(*memmap.PtrInt32(0x5D4594, 1046884)))
 					}
 					v13 := nox_xxx_spellTitle_424930(int(entry))
@@ -854,18 +854,18 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		}
 		if bookPlayer().Info().PlayerClass() == 2 &&
 			(bookPlayer().SpellLvl[134] != 0 ||
-				(bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096)))) {
+				(nox_common_gameFlags_check_40A5C0(0x2000) && !nox_common_gameFlags_check_40A5C0(4096))) {
 			nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), &v70, nil, 0)
 			nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(unsafe.Pointer(&v71[0])), int((108-int32(v70))/2+int32(v66)+24), int(v14), 128, 0)
 		}
 		v23 := v14 + v3 + 2
-		v24 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*dword_5d4594_1046932))))))))
+		v24 := guiCreatureGetName(int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*dword_5d4594_1046932))))
 		nox_xxx_bookGetStringSize_43FA80(nil, v24, &v70, &v68, 108)
 		v25 := int32(v66) + 24
 		if int32(v68) <= v3 {
 			v25 = (108-int32(v70))/2 + int32(v66) + 24
 		}
-		v26 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(C.int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*dword_5d4594_1046932))))))))
+		v26 := guiCreatureGetName(int(*memmap.PtrUint32(0x5D4594, 1046960+uintptr(4*dword_5d4594_1046932))))
 		nox_xxx_bookDrawString_43FA80_43FD80(nil, v26, int(v25), int(v23), 128, 0)
 		v63 := v23 + v20 + int32(v68) + 2
 		v61 := (108-v18)/2 + int32(v66) + 24
@@ -923,7 +923,7 @@ func nox_xxx_bookDrawList_45BD40(a1 C.int) C.int {
 		if v44 != 0 {
 			nox_itow(C.int(v44), &wcsBuf[0], 10)
 			nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), &wcsBuf[0])
-		} else if bool(nox_xxx_spellHasFlags_424A50(int(curID), 0x800000)) {
+		} else if nox_xxx_spellHasFlags_424A50(int(curID), 0x800000) {
 			ws0, free0 := alloc.CString16("0")
 			nox_wcscat((*C.wchar2_t)(unsafe.Pointer(&v71[0])), (*C.wchar2_t)(unsafe.Pointer(ws0)))
 			free0()

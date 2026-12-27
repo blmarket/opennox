@@ -30,7 +30,7 @@ import (
 )
 
 func nox_server_makeServerInfoPacket_554040(inBuf *C.char, inSz C.int, out *C.char) C.uint {
-	v3 := (*server.Settings)(sub_416640())
+	v3 := getServerSettings()
 	game := (*server.Settings2)(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0)))
 	if sub_43AF30() == 0 || sub_4D6F30() != 0 {
 		return 0
@@ -118,7 +118,7 @@ func nox_xxx_protectData_56F5C0() C.int {
 	if dword_5d4594_2516348 == 0 {
 		nullsub_31(1)
 	}
-	v0 := uint32(gameFrame())
+	v0 := gameFrame()
 	v1 := uint32(dword_5d4594_2516348)
 	v2 := uint32(nox_xxx_protect_56F240()) ^ v0
 	v3 := v2 ^ v1
@@ -328,7 +328,7 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 	for v5 := uint8(0); v5 < 7; v5++ {
 		if C.strcmp((*C.char)(*memmap.PtrPtr(0x587000, uintptr(312208+8*int(v5)))), v16c) == 0 {
 			dword_5d4594_2523764 = C.uint32_t(memmap.Uint32(0x587000, uintptr(312212+8*int(v5))))
-			return C.int(bool2int(uint32(a4) == uint32(dword_5d4594_2523764)))
+			return bool2Cint(uint32(a4) == uint32(dword_5d4594_2523764))
 		}
 	}
 	if uint32(dword_5d4594_2523764)&uint32(a4) == 0 || _nox_wcsicmp(v4[0], internWStr("set")) != 0 || uint8(a1) <= 1 {
@@ -403,7 +403,7 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 				return 0
 			}
 		}
-		if !bool(nox_xxx_spellIsValid_424B50(v6)) {
+		if !nox_xxx_spellIsValid_424B50(v6) {
 			return 0
 		}
 		if uint32(nox_xxx_spellFlags_424A70(v6))&0x7000000 != 0 {
@@ -491,7 +491,7 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 	nox_fs_fputs(v4, v6)
 	nox_fs_fputs(v4, internCStr("\n"))
 	for v7 := 1; v7 <= 136; v7++ {
-		if bool(nox_xxx_spellIsValid_424B50(v7)) &&
+		if nox_xxx_spellIsValid_424B50(v7) &&
 			sub_454000(C.int(uintptr(unsafe.Pointer(&rules.Field24))), C.int(v7)) == 0 &&
 			uint32(nox_xxx_spellFlags_424A70(v7))&0x7000000 != 0 &&
 			(dword_5d4594_2650652 == 0 ||

@@ -38,7 +38,7 @@ func sub_53EC40() *C.char {
 	// Sets the indexes of the types of the droppable items (of 12 bytes, at 0x587000+279432).
 	tbl := unsafe.Slice((*droppableItemRec)(memmap.PtrOff(0x587000, 279432)), 1<<16)
 	for i := 0; tbl[i].Name != nil; i++ {
-		tbl[i].TypeInd = uint32(nox_xxx_getNameId_4E3AA0(tbl[i].Name))
+		tbl[i].TypeInd = objectTypeIndByIDC(tbl[i].Name)
 	}
 	dword_5d4594_2488728 = 1
 	return nil
@@ -69,7 +69,7 @@ func nox_xxx_ItemIsDroppable_53EBF0(a1 C.int) C.int {
 	if a1 == 0 {
 		return 0
 	}
-	return C.int(bool2int(droppableItem(a1) >= 0))
+	return bool2Cint(droppableItem(a1) >= 0)
 }
 
 //export sub_53EC80
@@ -81,7 +81,7 @@ func sub_53EC80(a1, a2 C.int) C.int {
 	if i < 0 {
 		return 0
 	}
-	return C.int(bool2int(uint32(a2)&memmap.Uint32(0x587000, 279440+12*uintptr(i)) != 0))
+	return bool2Cint(uint32(a2)&memmap.Uint32(0x587000, 279440+12*uintptr(i)) != 0)
 }
 
 //export nox_xxx_monsterList_517520
@@ -103,7 +103,7 @@ func sub_4C2DD0(a1 C.int) C.int {
 	if dword_5d4594_1321208 == 0 {
 		dword_5d4594_1321208 = C.uint32_t(typeIndByName("CarnivorousPlant"))
 	}
-	return C.int(bool2int((*summonSlotRec)(intPtr(a1)).Type != uint32(dword_5d4594_1321208)))
+	return bool2Cint((*summonSlotRec)(intPtr(a1)).Type != uint32(dword_5d4594_1321208))
 }
 
 // summonSlot is the first of the 4 summon slots (of 32 bytes, at 1321052) from i that is used.

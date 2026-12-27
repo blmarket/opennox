@@ -52,7 +52,7 @@ func (legacyXFerHost) Calloc(n, size uintptr) unsafe.Pointer {
 }
 
 func (legacyXFerHost) HasGameFlag(flag uint32) bool {
-	return bool(nox_common_gameFlags_check_40A5C0(C.uint(flag)))
+	return nox_common_gameFlags_check_40A5C0(C.uint(flag))
 }
 
 func (legacyXFerHost) GameFrame() uint32 {
@@ -327,7 +327,7 @@ func (legacyXFerHost) ArmorDefaultDurability(typeInd int) (uint16, bool) {
 
 func (legacyXFerHost) CopyLightFromDrawable(obj *server.Object, dst *[140]byte) {
 	var dr *nox_drawable
-	if bool(nox_common_gameFlags_check_40A5C0(6291456)) {
+	if nox_common_gameFlags_check_40A5C0(6291456) {
 		for cur := sub_45A060(); cur != nil; cur = nox_drawable_next_45A070(cur) {
 			if asDrawable(cur).NetCode32 == obj.Extent {
 				dr = cur

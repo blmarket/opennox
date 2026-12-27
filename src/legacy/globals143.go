@@ -55,7 +55,7 @@ func sub_4958F0() C.int {
 	dword_5d4594_1203836 = 0
 	for i, name := range []string{"ArcherBolt", "ArcherArrow", "Bow", "CrossBow"} {
 		if p := memmap.PtrUint32(0x5D4594, uintptr(1203844+4*i)); *p == 0 {
-			*p = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr(name)))
+			*p = thingTypeIndByIDC(internCStr(name))
 		}
 	}
 	res := nox_xxx_spellIcon_424A90(15)
@@ -69,7 +69,7 @@ func sub_57B450(a1p *nox_drawable) C.int {
 	// the class (at 2251) of the player of the client: not of a glyph but for 1.
 	v1 := memmap.Uint32(0x5D4594, 2523880)
 	if v1 == 0 {
-		v1 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Glyph")))
+		v1 = thingTypeIndByIDC(internCStr("Glyph"))
 		*memmap.PtrUint32(0x5D4594, 2523880) = v1
 	}
 	p := unsafe.Pointer(a1p)
@@ -81,7 +81,7 @@ func sub_57B450(a1p *nox_drawable) C.int {
 		return 1
 	}
 	v2 := uint8(1 << uint8(AsPlayerP(intPtr(C.int(pi))).PlayerClass()))
-	return C.int(bool2int(v2&sub_57B370(int32(uint32(AsDrawableP(p).ObjClass)), int32(uint32(AsDrawableP(p).ObjSubClass)), int32(AsDrawableP(p).TypeIDVal)) != 0))
+	return bool2Cint(v2&sub_57B370(int32(uint32(AsDrawableP(p).ObjClass)), int32(uint32(AsDrawableP(p).ObjSubClass)), int32(AsDrawableP(p).TypeIDVal)) != 0)
 }
 
 //export sub_49C7A0

@@ -147,7 +147,7 @@ func nox_xxx_collideExit_4E9090(a1, a2, a3 C.int) {
 			cs, freeCs := alloc.CString("objcoll.c:PlayerEntersWarp")
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p2), (*C.char)(unsafe.Pointer(cs)), 0)
 			freeCs()
-			v9 = C.int(bool2int(bool(nox_server_questMaybeWarp_4E8F60())))
+			v9 = bool2Cint(bool(nox_server_questMaybeWarp_4E8F60()))
 		}
 		nox_xxx_aud_501960(1003, (*C.nox_object_t)(p1), 0, 0)
 		if byte(AsObjectP(p1).ObjSubClass)&2 == 0 && v9 == 0 {

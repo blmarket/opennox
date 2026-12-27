@@ -66,7 +66,7 @@ func sub_4113A0(a1 *C.int, a2 C.int) C.int {
 	case 11:
 		res = ge || ge46
 	}
-	return C.int(bool2int(res))
+	return bool2Cint(res)
 }
 
 //export nox_xxx_modifNext_4133C0
@@ -127,7 +127,7 @@ func nox_thing_read_FLOR_414DB0(f *C.nox_memfile) C.int {
 	}
 	end := c.i32()
 	f.cur = (*C.char)(c.p)
-	return C.int(bool2int(end == 0x454E4420)) // END
+	return bool2Cint(end == 0x454E4420) // END
 }
 
 //export nox_thing_skip_spells_415100

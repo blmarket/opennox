@@ -61,7 +61,7 @@ func sub_472080() C.int {
 	w := &nox_windows_arr_1093036[4]
 	res := C.int(w.field_1)
 	if w.field_1 != w.field_2 {
-		res = C.int(bool2int(bool(sub_416120(0x11))))
+		res = bool2Cint(bool(sub_416120(0x11)))
 		if res != 0 {
 			d := uint32(0x64) / gameFPS()
 			res = C.int(d)

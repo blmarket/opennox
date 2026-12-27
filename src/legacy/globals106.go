@@ -42,5 +42,5 @@ func sub_4F2EF0(a1 C.int) C.int {
 			}
 		}
 	}
-	return C.int(bool2int(found))
+	return bool2Cint(found)
 }

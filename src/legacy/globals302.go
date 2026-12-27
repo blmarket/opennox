@@ -448,8 +448,9 @@ func sub_46A5D0(a1 *C.uint32_t, a2 C.int) C.int {
 	var v5, v6 C.int
 	nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(intPtr(C.int(dword_5d4594_1064856))))
 	nox_xxx_windowFocus_46B500((*C.nox_window)(intPtr(C.int(dword_5d4594_1064860))))
-	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(intPtr(C.int(dword_5d4594_1064864))), &v5, nil, 0)
-	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(intPtr(C.int(dword_5d4594_1064864+512))), &v6, nil, 0)
+	entry := (*gui.EntryFieldData)(intPtr(C.int(dword_5d4594_1064864)))
+	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(unsafe.Pointer(&entry.Text[0])), &v5, nil, 0)
+	nox_xxx_drawGetStringSize_43F840(nil, (*C.ushort)(unsafe.Pointer(&entry.Text[256])), &v6, nil, 0)
 	v5 += v6 + 10
 	v2 := v5
 	if v5 < 100 {
@@ -519,8 +520,8 @@ func sub_46DCC0() *C.char {
 		v43 := v23
 		*memmap.PtrUint8(0x5D4594, 1090117) = 0
 		*memmap.PtrUint8(0x5D4594, 1090118) = 0
-		if bool(nox_common_gameFlags_check_40A5C0(1)) &&
-			bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+		if nox_common_gameFlags_check_40A5C0(1) &&
+			nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 			v23--
 			v43 = v23
 		}
@@ -543,7 +544,7 @@ func sub_46DCC0() *C.char {
 				j := uint32(0xFFFFFFFF)
 				for ; v28 != nil; v28 = nox_common_playerInfoGetNext_416EE0(v28) {
 					vp := unsafe.Pointer(v28)
-					if (AsPlayerP(vp).PlayerInd != 31 || !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) &&
+					if (AsPlayerP(vp).PlayerInd != 31 || !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) &&
 						AsPlayerP(vp).Field2108 >= v26 && sub_46E1E0(C.int(AsPlayerP(vp).NetCodeVal)) == 0 && AsPlayerP(vp).Field2108 < j {
 						j = AsPlayerP(vp).Field2108
 						v27 = uint32(uintptr(vp))
@@ -608,7 +609,7 @@ func sub_46DCC0() *C.char {
 		return (*C.char)(unsafe.Pointer(result))
 	}
 
-	if bool(nox_common_gameFlags_check_40A5C0(1024)) {
+	if nox_common_gameFlags_check_40A5C0(1024) {
 		v1 := int32(-0x80000000)
 		v41 := uint32(nox_common_playerInfoCount_416F40())
 		v2 := uint32(nox_xxx_getTeamCounter_417DD0())
@@ -616,8 +617,8 @@ func sub_46DCC0() *C.char {
 		v42 := v2
 		*memmap.PtrUint8(0x5D4594, 1090117) = 0
 		*memmap.PtrUint8(0x5D4594, 1090118) = 0
-		if bool(nox_common_gameFlags_check_40A5C0(1)) &&
-			bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+		if nox_common_gameFlags_check_40A5C0(1) &&
+			nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 			v41--
 		}
 		if uint32(memmap.Uint8(0x5D4594, 1090116)) < v2 {
@@ -662,7 +663,7 @@ func sub_46DCC0() *C.char {
 				for ; v11 != nil; v11 = nox_common_playerInfoGetNext_416EE0(v11) {
 					vp := unsafe.Pointer(v11)
 					val := int32(AsPlayerP(vp).Field2140)
-					if (AsPlayerP(vp).PlayerInd != 31 || !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) &&
+					if (AsPlayerP(vp).PlayerInd != 31 || !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) &&
 						val >= v9 && sub_46E1E0(C.int(AsPlayerP(vp).NetCodeVal)) == 0 && val < m {
 						m = val
 						v10 = uint32(uintptr(vp))
@@ -754,8 +755,8 @@ func sub_46E4E0() *C.char {
 	*memmap.PtrUint8(0x5D4594, 1090116) = 0
 	*memmap.PtrUint8(0x5D4594, 1090117) = 0
 	*memmap.PtrUint8(0x5D4594, 1090118) = 0
-	if bool(nox_common_gameFlags_check_40A5C0(1)) &&
-		bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+	if nox_common_gameFlags_check_40A5C0(1) &&
+		nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 		v23--
 	}
 	if uint32(memmap.Uint8(0x5D4594, 1090116)) < v1 {
@@ -800,7 +801,7 @@ func sub_46E4E0() *C.char {
 			for ; v10 != nil; v10 = nox_common_playerInfoGetNext_416EE0(v10) {
 				vp := unsafe.Pointer(v10)
 				val := AsPlayerP(vp).Lessons
-				if (AsPlayerP(vp).PlayerInd != 31 || !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) &&
+				if (AsPlayerP(vp).PlayerInd != 31 || !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) &&
 					val <= v8 && sub_46E1E0(C.int(AsPlayerP(vp).NetCodeVal)) == 0 && val > k {
 					k = val
 					v9 = uint32(uintptr(vp))
@@ -979,7 +980,7 @@ func sub_470DE0() C.int {
 			v2 := (2 * f2) / 5
 			v3 := v2
 			if v1 < v2 {
-				fps := uint32(gameFPS())
+				fps := gameFPS()
 				*memmap.PtrUint32(0x5D4594, 1091960) = fps/3 + uint32(v1)*((3*fps)>>2)/uint32(v2)
 				if bool(nox_xxx_checkKeybTimeout_4160F0(4, C.uint(memmap.Uint32(0x5D4594, 1091960)-1))) {
 					result = 1

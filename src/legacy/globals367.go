@@ -120,7 +120,7 @@ func nox_xxx_castStun_52C2C0(id, owner, caster, source C.int, args *C.int, level
 	class := uint32(AsObjectP(p).ObjClass)
 	slow := class&2 != 0 && AsObjectP(p).Mass > 15
 	if class&4 != 0 {
-		slow = uint8(AsPlayerP(unitPlayerInfo(p)).PlayerClass()) == 0
+		slow = uint8(unitPlayerInfo(p).PlayerClass()) == 0
 	}
 	buff := C.int(5)
 	if slow {

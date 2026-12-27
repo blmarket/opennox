@@ -58,7 +58,7 @@ func nox_xxx_playerIncrementElimDeath_4D8D40(a1 C.int) {
 		return
 	}
 	obj.UpdateDataPlayer().Player.Field2140++
-	if !bool(nox_common_gameFlags_check_40A5C0(1024)) {
+	if !nox_common_gameFlags_check_40A5C0(1024) {
 		return
 	}
 	if sub_40AA00() != 0 && sub_40AA20() == 0 {
@@ -69,12 +69,12 @@ func nox_xxx_playerIncrementElimDeath_4D8D40(a1 C.int) {
 		}
 		sub_40AA30(1)
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(0x4000000)) || sub_40A300() != 0 || sub_40AA00() == 0 {
+	if nox_common_gameFlags_check_40A5C0(0x4000000) || sub_40A300() != 0 || sub_40AA00() == 0 {
 		return
 	}
 	sSD, freeSD := alloc.CString("SuddenDeathCountdown")
 	defer freeSD()
-	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if !nox_xxx_CheckGameplayFlags_417DA0(4) {
 		if int32(sub_40A770()) >= int32(sub_40AA40()) {
 			return
 		}
@@ -141,7 +141,7 @@ func nox_xxx_playerReportAnything_4D9900(a1 C.int) {
 		sub_4D8840(C.int(ud.Player.PlayerInd), a1)
 		ud.Player.Field2172 = byte(obj.Field110)
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		for i := 0; i < 32; i++ {
 			v7 := nox_common_playerInfoFromNum_417090(int(i))
 			if v7 != nil && asPlayerS(v7).PlayerUnit != nil &&
@@ -155,7 +155,7 @@ func nox_xxx_playerReportAnything_4D9900(a1 C.int) {
 			var v9 uint8
 			if *pSilv == 0 {
 				s, freeS := alloc.CString("SilverKey")
-				*pSilv = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(s))))
+				*pSilv = objectTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 				freeS()
 			}
 			if nox_common_playerInfoFromNum_417090(int(j)) != nil {
@@ -176,7 +176,7 @@ func nox_xxx_playerReportAnything_4D9900(a1 C.int) {
 			var v12 uint8
 			if *pGold == 0 {
 				s, freeS := alloc.CString("GoldKey")
-				*pGold = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(s))))
+				*pGold = objectTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 				freeS()
 			}
 			if nox_common_playerInfoFromNum_417090(int(k)) != nil {
@@ -279,7 +279,7 @@ func nox_xxx_gameServerReadyMB_4DD180(a1 C.int) *C.char {
 	}
 	pl := asPlayerS(v2)
 	nox_xxx_netNeedTimestampStatus_4174F0(v2, 16)
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(128)) {
+	if nox_common_gameFlags_check_40A5C0(0x2000) && !nox_common_gameFlags_check_40A5C0(128) {
 		v3 := pl.PlayerUnit
 		if v3 != nil {
 			obj := asObjectC(v3)
@@ -294,15 +294,15 @@ func nox_xxx_gameServerReadyMB_4DD180(a1 C.int) *C.char {
 	}
 	if (pl.Field3680 & 1) == 1 {
 		pl.Pos3632Vec = pl.PlayerUnit.PosVec
-		if bool(nox_common_gameFlags_check_40A5C0(512)) {
+		if nox_common_gameFlags_check_40A5C0(512) {
 			nox_xxx_playerLeaveObserver_0_4E6AA0(v2)
 		}
 	}
 	nox_xxx_wall_4DF1E0(int(a1))
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && sub_40A300() == 1 {
+	if nox_common_gameFlags_check_40A5C0(4096) && sub_40A300() == 1 {
 		nox_xxx_netGauntlet_4D9E70(a1)
 	}
-	if a1 == 31 && bool(nox_common_gameFlags_check_40A5C0(128)) {
+	if a1 == 31 && nox_common_gameFlags_check_40A5C0(128) {
 		if nox_server_sanctuaryHelp_54276 == 1 {
 			nox_xxx_cliShowHelpGui_49C560()
 			u := asObjectC(pl.PlayerUnit)
@@ -320,7 +320,7 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 		C.abort()
 	}
 	pl := asPlayerS(v2)
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		if a1 != 31 {
 			v3 := pl.PlayerUnit
 			if v3 != nil {
@@ -340,10 +340,10 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	pl.Field4700 = 0
 	C.g310_call_v2_u(v13.Init, C.int(uintptr(unsafe.Pointer(v13))), 0)
 	pl.Field3676 = 3
-	if !bool(nox_common_gameFlags_check_40A5C0(512)) {
+	if !nox_common_gameFlags_check_40A5C0(512) {
 		pl.Pos3632Vec = pos
 	}
-	if nox_server_sendMotd_108752 != 0 && bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_server_sendMotd_108752 != 0 && nox_common_gameFlags_check_40A5C0(0x2000) && !nox_common_gameFlags_check_40A5C0(4096) {
 		nox_xxx_playerSendMOTD_4DD140(int(a1))
 	}
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
@@ -355,7 +355,7 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 			nox_xxx_netMarkMinimapObject_417190(int(a1), ui, 1)
 			nox_xxx_netMarkMinimapObject_417190(int(pid), u2, 1)
 			nox_xxx_netSendSimpleObject2_4DF360(pid, u2)
-			if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				nox_xxx_netSendTeam_4D8670(pid, (*C.uint32_t)(unsafe.Pointer(u2)))
 				nox_xxx_netSendTeam_4D8670(a1, (*C.uint32_t)(unsafe.Pointer(ui)))
 			}
@@ -363,14 +363,14 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	}
 	nox_xxx_servMinimapRevealFlag_4DE380(a1)
 	sub_4DF2E0(a1)
-	if bool(nox_common_gameFlags_check_40A5C0(1024)) && sub_40AA70(v2) == 0 {
+	if nox_common_gameFlags_check_40A5C0(1024) && sub_40AA70(v2) == 0 {
 		nox_xxx_netNeedTimestampStatus_4174F0(v2, 256)
 	}
 	sub_4E8110(a1)
-	if bool(nox_common_gameFlags_check_40A5C0(64)) {
+	if nox_common_gameFlags_check_40A5C0(64) {
 		ball := (*ballStatus)(unsafe.Pointer(sub_4E8310()))
 		nox_xxx_netSendBallStatus_4D95F0(a1, C.char(ball.State), C.short(ball.Unit))
-	} else if bool(nox_common_gameFlags_check_40A5C0(32)) {
+	} else if nox_common_gameFlags_check_40A5C0(32) {
 		for j := nox_server_teamFirst_418B10(); j != nil; j = nox_server_teamNext_418B60(j) {
 			flag := (*flagStatus)(unsafe.Pointer(sub_4E8320(C.uchar(asTeamP(unsafe.Pointer(j)).IDVal))))
 			nox_xxx_netSendFlagStatus_4D95A0(a1, C.char(flag.Team), C.char(flag.State), C.char(flag.Field1), C.short(flag.Unit))
@@ -380,7 +380,7 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 C.int) C.int {
 	if sub_409F40(0x2000) != 0 {
 		nox_xxx_sendAllPlayerIDs_4DE270(C.int(uintptr(unsafe.Pointer(pl))))
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		for k := nox_xxx_getFirstPlayerUnit_4DA7C0(); k != nil; k = nox_xxx_getNextPlayerUnit_4DA7F0(k) {
 			if asObjectS(k).UpdateDataPlayer().Player.Field4792 == 1 {
 				sub_4D9D20(a1, k)
@@ -409,7 +409,7 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 	ud.Trade70 = nil
 	sub_510E20(C.int(plr.playerInd))
 	sub_4FF990(C.uint(1) << uint32(plr.playerInd))
-	if !bool(nox_common_gameFlags_check_40A5C0(2)) {
+	if !nox_common_gameFlags_check_40A5C0(2) {
 		plr.active = 0
 	}
 	for _, field := range playerProtectionFields(asPlayerS(plr)) {
@@ -426,7 +426,7 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 		clearPlayerReports(asObjectS(i).UpdateDataPlayer(), int(ind))
 	}
 	if nox_xxx_gamePlayIsAnyPlayers_40A8A0() != 0 {
-		if bool(nox_common_gameFlags_check_40A5C0(1024)) && nox_xxx_serverIsClosing_446180() == 0 && sub_40A770() == 1 {
+		if nox_common_gameFlags_check_40A5C0(1024) && nox_xxx_serverIsClosing_446180() == 0 && sub_40A770() == 1 {
 			sub_5095E0()
 		}
 	} else {
@@ -438,7 +438,7 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind C.int) {
 	sub_4E55F0(C.uchar(ind))
 	nox_xxx_playerResetImportantCtr_4E4F40(ind)
 	sub_4E4F30(ind)
-	if !bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if !nox_common_gameFlags_check_40A5C0(4096) {
 		return
 	}
 	if sub_4E9010() == 1 {
@@ -483,11 +483,11 @@ func sub_4DF020() *C.char {
 func sub_4DF3C0(pl *C.nox_playerInfo) {
 	player := asPlayerS(pl)
 	unit := player.PlayerUnit
-	v3 := unsafe.Pointer(sub_416640())
+	v3 := getServerSettings()
 	if unit == nil {
 		return
 	}
-	if sub_40A740() == 0 && !bool(nox_common_gameFlags_check_40A5C0(0x8000)) {
+	if sub_40A740() == 0 && !nox_common_gameFlags_check_40A5C0(0x8000) {
 		if uint8(nox_xxx_getTeamCounter_417DD0()) != 0 {
 			if v4 := sub_4189D0(); v4 != nil {
 				if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&unit.TeamVal)))) == 0 {
@@ -502,14 +502,14 @@ func sub_4DF3C0(pl *C.nox_playerInfo) {
 	}
 	v5 := unsafe.Pointer(nox_server_teamByXxx_418AE0(int(player.Field2068)))
 	if v5 == nil {
-		v8 := int((*server.Settings)(v3).Field52)
-		if (bool(nox_common_gameFlags_check_40A5C0(96)) || (bool(nox_common_gameFlags_check_40A5C0(16)) && bool(nox_xxx_CheckGameplayFlags_417DA0(4)))) && v8 > 2 {
+		v8 := int(v3.Field52)
+		if (nox_common_gameFlags_check_40A5C0(96) || (nox_common_gameFlags_check_40A5C0(16) && nox_xxx_CheckGameplayFlags_417DA0(4))) && v8 > 2 {
 			v8 = 2
 		}
 		if int(uint8(sub_417DE0())) >= v8 {
 			return
 		}
-		if bool(nox_common_gameFlags_check_40A5C0(96)) && int(uint8(sub_417DE0())) >= int(sub_417DC0()) {
+		if nox_common_gameFlags_check_40A5C0(96) && int(uint8(sub_417DE0())) >= int(sub_417DC0()) {
 			return
 		}
 		v5 = unsafe.Pointer(sub_418A10())
@@ -540,7 +540,7 @@ func nox_xxx_effectRegeneration_4E01D0(a1, a2 C.int) {
 	if holder.HealthData == nil {
 		return
 	}
-	if uint32(gameFrame())-holder.Frame134 < uint32(gameFPS()) || (holder.ObjFlags&0x8020) != 0 {
+	if gameFrame()-holder.Frame134 < gameFPS() || (holder.ObjFlags&0x8020) != 0 {
 		return
 	}
 	obj := asObjectC(holder)
@@ -552,8 +552,8 @@ func nox_xxx_effectRegeneration_4E01D0(a1, a2 C.int) {
 				v4 /= 3
 			}
 		}
-		denom := v4 * uint32(gameFPS()) / uint32(uint16(nox_xxx_unitGetMaxHP_4EE7A0(C.int(uintptr(unsafe.Pointer(holder))))))
-		if uint32(gameFrame())%denom == 0 {
+		denom := v4 * gameFPS() / uint32(uint16(nox_xxx_unitGetMaxHP_4EE7A0(C.int(uintptr(unsafe.Pointer(holder))))))
+		if gameFrame()%denom == 0 {
 			nox_xxx_unitAdjustHP_4EE460(obj, 1)
 		}
 	}
@@ -718,18 +718,18 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 C.int) C.int {
 		}
 		p1.Obj130 = AsObjectP(intPtr(v9))
 		p1.Field131 = uint32(a5)
-		p1.Frame134 = uint32(gameFrame())
+		p1.Frame134 = gameFrame()
 		return 1
 	}
 	p2 := AsObjectP(intPtr(a2))
 	o2 := asObjectC(p2)
 	p3 := AsObjectP(intPtr(a3))
 	o3 := asObjectC(p3)
-	if !bool(nox_xxx_CheckGameplayFlags_417DA0(1)) {
+	if !nox_xxx_CheckGameplayFlags_417DA0(1) {
 		if v11 := nox_xxx_findParentChainPlayer_4EC580(o2); v11 != nil {
 			v12 := asObjectS(v11)
 			if (v12.ObjClass&6) != 0 && nox_xxx_unitIsEnemyTo_5330C0(o1, v11) == 0 &&
-				(p1 != v12 || bool(nox_common_gameFlags_check_40A5C0(4096))) {
+				(p1 != v12 || nox_common_gameFlags_check_40A5C0(4096)) {
 				return 1
 			}
 		}
@@ -838,7 +838,7 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 C.int) C.int {
 		p1.Obj130 = AsObjectP(intPtr(a2))
 	}
 	p1.Field131 = uint32(a5)
-	p1.Frame134 = uint32(gameFrame())
+	p1.Frame134 = gameFrame()
 	if (p1.ObjClass & 2) != 0 {
 		v24 := p1.UpdateDataMonster()
 		v24.StatusFlags |= 0x200
@@ -897,7 +897,7 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 C.int) C.int {
 			nox_xxx_playerSetState_4FA020(o1, 30)
 		}
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(6144)) {
+	if nox_common_gameFlags_check_40A5C0(6144) {
 		sub_4FB050(a2, a1, (*C.int)(unsafe.Pointer(dmgPtr)))
 	}
 	if a2 != 0 {
@@ -939,7 +939,7 @@ func nox_xxx_gameballOnPlayerDamage_4E1230(a1, a2, a3 C.int) {
 	v3 := *pBall
 	if v3 == 0 {
 		s, freeS := alloc.CString("GameBall")
-		v3 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(s))))
+		v3 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 		freeS()
 		*pBall = v3
 	}

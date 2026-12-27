@@ -381,15 +381,15 @@ func nox_xxx_monsterAutoSpells_54C0C0(a1p *nox_object_t) C.short {
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
 	if memmap.Uint32(0x5D4594, 2491640) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2491624) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("UrchinShaman")))
-		*memmap.PtrUint32(0x5D4594, 2491628) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Wizard")))
-		*memmap.PtrUint32(0x5D4594, 2491632) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("WizardWhite")))
-		*memmap.PtrUint32(0x5D4594, 2491636) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Beholder")))
-		*memmap.PtrUint32(0x5D4594, 2491640) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Lich")))
-		*memmap.PtrUint32(0x5D4594, 2491644) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("LichLord")))
-		*memmap.PtrUint32(0x5D4594, 2491648) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Demon")))
-		*memmap.PtrUint32(0x5D4594, 2491652) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("WizardGreen")))
-		*memmap.PtrUint32(0x5D4594, 2491656) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("WillOWisp")))
+		*memmap.PtrUint32(0x5D4594, 2491624) = objectTypeIndByIDC(internCStr("UrchinShaman"))
+		*memmap.PtrUint32(0x5D4594, 2491628) = objectTypeIndByIDC(internCStr("Wizard"))
+		*memmap.PtrUint32(0x5D4594, 2491632) = objectTypeIndByIDC(internCStr("WizardWhite"))
+		*memmap.PtrUint32(0x5D4594, 2491636) = objectTypeIndByIDC(internCStr("Beholder"))
+		*memmap.PtrUint32(0x5D4594, 2491640) = objectTypeIndByIDC(internCStr("Lich"))
+		*memmap.PtrUint32(0x5D4594, 2491644) = objectTypeIndByIDC(internCStr("LichLord"))
+		*memmap.PtrUint32(0x5D4594, 2491648) = objectTypeIndByIDC(internCStr("Demon"))
+		*memmap.PtrUint32(0x5D4594, 2491652) = objectTypeIndByIDC(internCStr("WizardGreen"))
+		*memmap.PtrUint32(0x5D4594, 2491656) = objectTypeIndByIDC(internCStr("WillOWisp"))
 	}
 	v2 := uint32(obj1.TypeInd)
 	if v2 != memmap.Uint32(0x5D4594, 2491624) {
@@ -546,8 +546,8 @@ func sub_54D080(a1 C.int) {
 	var v17, v13, v15 int32
 	if dword_5d4594_2491676 == 0 {
 		dword_5d4594_2491676 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Diamond")))
-		*memmap.PtrUint32(0x5D4594, 2491680) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Emerald")))
-		*memmap.PtrUint32(0x5D4594, 2491684) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Ruby")))
+		*memmap.PtrUint32(0x5D4594, 2491680) = objectTypeIndByIDC(internCStr("Emerald"))
+		*memmap.PtrUint32(0x5D4594, 2491684) = objectTypeIndByIDC(internCStr("Ruby"))
 	}
 	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
 		v4 := uint32(AsObjectP(intPtr(i)).TypeInd)
@@ -805,8 +805,8 @@ func nox_xxx_updateShootingTrap_54F9A0(a1 C.int) C.int {
 		}
 		if v2.HasTarget == 1 && v2.FireTimer == 0 {
 			if memmap.Uint32(0x5D4594, 2491780) == 0 {
-				*memmap.PtrUint32(0x5D4594, 2491780) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap1")))
-				*memmap.PtrUint32(0x5D4594, 2491784) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArrowTrap2")))
+				*memmap.PtrUint32(0x5D4594, 2491780) = objectTypeIndByIDC(internCStr("ArrowTrap1"))
+				*memmap.PtrUint32(0x5D4594, 2491784) = objectTypeIndByIDC(internCStr("ArrowTrap2"))
 			}
 			nox_xxx_createArrowTrapProjectile_54FA80(a1, C.int(v2.Dir))
 			v4 := uint32(obj1.TypeInd)

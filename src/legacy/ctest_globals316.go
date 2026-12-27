@@ -5,6 +5,11 @@ package legacy
 
 extern uint32_t dword_5d4594_1193348;
 extern uint32_t dword_5d4594_1193380;
+static void test_voice_update(int voice) {
+	nox_audio_voice_t* v = (nox_audio_voice_t*)voice;
+	v->field_124 = v->field_16[0] == 0 ? 42 : 43;
+}
+static void* test_voice_update_ptr(void) { return test_voice_update; }
 */
 import "C"
 import "unsafe"
@@ -75,3 +80,5 @@ func ctest316_setFilterState(v348, v380 uint32) {
 }
 
 const ctest316_clientVersCode = uint32(C.NOX_CLIENT_VERS_CODE)
+
+func testVoiceUpdatePtr() unsafe.Pointer { return C.test_voice_update_ptr() }

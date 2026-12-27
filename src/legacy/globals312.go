@@ -871,8 +871,8 @@ func sub_4ABDA0(a1 C.int, a2 C.short, a3 C.short, a4 *C.uint32_t) C.int {
 	setMapAnimationFlags(d, v18)
 	d.NetCode32 = v15
 	d.TeamVal.ID = server.TeamID(v10)
-	if !bool(nox_common_gameFlags_check_40A5C0(1)) && d.TeamVal.ID != 0 &&
-		((d.ObjClass&0x10000000) == 0 || !bool(nox_common_gameFlags_check_40A5C0(128))) {
+	if !nox_common_gameFlags_check_40A5C0(1) && d.TeamVal.ID != 0 &&
+		((d.ObjClass&0x10000000) == 0 || !nox_common_gameFlags_check_40A5C0(128)) {
 		nox_xxx_createAtImpl_4191D0(C.uint8_t(d.TeamVal.ID), unsafe.Pointer(&d.TeamVal), 0, C.int(d.NetCode32), 0)
 	}
 	return C.int(uintptr(unsafe.Pointer(d)))
@@ -949,11 +949,11 @@ func nox_xxx_spriteLoadFromMap_4AC020(thingInd C.int, a2 C.short, a3 *C.uint32_t
 			*a3 += 4
 		}
 	}
-	if !bool(nox_common_gameFlags_check_40A5C0(1)) {
+	if !nox_common_gameFlags_check_40A5C0(1) {
 		v17 := *memmap.PtrUint32(0x5D4594, 1309788)
 		if v17 == 0 {
 			s, freeS := alloc.CString("FlagMarker")
-			v17 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s))))
+			v17 = thingTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 			freeS()
 			*memmap.PtrUint32(0x5D4594, 1309788) = v17
 		}
@@ -999,7 +999,7 @@ func nox_xxx_clientLoadSomeObject_4AC6E0(a1 C.ushort) C.int {
 	if *memmap.PtrUint32(0x5D4594, 1309792) == 0 {
 		loadTT := func(name string, off uintptr) {
 			s, freeS := alloc.CString(name)
-			*memmap.PtrUint32(0x5D4594, off) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s))))
+			*memmap.PtrUint32(0x5D4594, off) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 			freeS()
 		}
 		loadTT("ColorLight", 1309792)

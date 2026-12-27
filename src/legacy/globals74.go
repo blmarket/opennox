@@ -40,7 +40,7 @@ func sub_425A70(a1 C.int) *C.nox_player_team_t {
 
 //export sub_425AA0
 func sub_425AA0(a1 C.int) C.int {
-	return C.int(bool2int(sub_425A70(a1) != nil))
+	return bool2Cint(sub_425A70(a1) != nil)
 }
 
 //export nox_xxx_guide_427010
@@ -97,10 +97,10 @@ func nox_xxx_bookGetNextCre_427320(a1 C.int) C.int {
 // playerValue sets the value a2 at off (of 32 bytes of the players) of the player of the index
 // at 4648 of a1 (of none, -1), in a game of 0x2000 but not 4096.
 func playerValue(a1 unsafe.Pointer, a2 C.char, off int) C.int {
-	if !bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if !nox_common_gameFlags_check_40A5C0(0x2000) {
 		return 0
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		return 1
 	}
 	res := AsPlayerP(a1).Field4648

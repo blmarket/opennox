@@ -362,11 +362,11 @@ func sub_4EE2A0(a1 C.int) C.double {
 //export nox_xxx_calcBoltDamage_4EF1E0
 func nox_xxx_calcBoltDamage_4EF1E0(a1, a2 C.int) C.double {
 	if memmap.Uint32(0x5D4594, 1568264) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1568264) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ArcherBolt")))
+		*memmap.PtrUint32(0x5D4594, 1568264) = objectTypeIndByIDC(internCStr("ArcherBolt"))
 	}
 	mod := (*server.Modifier)(intPtr(a2))
 	delta := float64(int(a1)-int(mod.ReqStrength60)) * float64(mod.DamageCoeffOrArmor64)
-	if !bool(nox_common_gameFlags_check_40A5C0(2048)) || mod.TypeInd != memmap.Uint32(0x5D4594, 1568264) {
+	if !nox_common_gameFlags_check_40A5C0(2048) || mod.TypeInd != memmap.Uint32(0x5D4594, 1568264) {
 		return C.double(delta + float64(mod.DamageMin72))
 	}
 	return C.double(GetServer().S().Balance.Float("BoltSoloDamageMin") + delta)

@@ -111,7 +111,7 @@ func nox_xxx_createGem2_4F1F00(a1 C.int, a2 C.uint) *C.uint32_t {
 func sub_4F2110() {
 	if dword_5d4594_1568280 == 0 {
 		dword_5d4594_1568280 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarker")))
-		*memmap.PtrUint32(0x5D4594, 1568284) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarkerPlus")))
+		*memmap.PtrUint32(0x5D4594, 1568284) = objectTypeIndByIDC(internCStr("RewardMarkerPlus"))
 	}
 	d0 := uint32(dword_5d4594_1568280)
 	d1 := memmap.Uint32(0x5D4594, 1568284)
@@ -148,8 +148,8 @@ func sub_4F2210() C.int {
 	v2 := nox_xxx_player_4E3CE0()
 	if dword_5d4594_1568288 == 0 {
 		dword_5d4594_1568288 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarker")))
-		*memmap.PtrUint32(0x5D4594, 1568292) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("RewardMarkerPlus")))
-		*memmap.PtrUint32(0x5D4594, 1568296) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("RedPotion")))
+		*memmap.PtrUint32(0x5D4594, 1568292) = objectTypeIndByIDC(internCStr("RewardMarkerPlus"))
+		*memmap.PtrUint32(0x5D4594, 1568296) = objectTypeIndByIDC(internCStr("RedPotion"))
 	}
 	var v28 float32
 	if v1 == 1 {
@@ -252,7 +252,7 @@ func sub_4F2C30(a1 C.int) C.int {
 			"InfinitePainWand",
 		}
 		for i, name := range names {
-			*memmap.PtrUint32(0x5D4594, 1568356+uintptr(i*4)) = uint32(nox_xxx_getNameId_4E3AA0(internCStr(name)))
+			*memmap.PtrUint32(0x5D4594, 1568356+uintptr(i*4)) = objectTypeIndByIDC(internCStr(name))
 		}
 	}
 	if a1 == 0 {
@@ -330,7 +330,7 @@ func nox_xxx_pickupTreasure_4F3580(a1, a2, a3 C.int) C.int {
 		return 1
 	}
 	v3 := AsObjectP(p1).UpdateData
-	if !bool(nox_common_gameFlags_check_40A5C0(64)) {
+	if !nox_common_gameFlags_check_40A5C0(64) {
 		return 1
 	}
 	nox_xxx_aud_501960(307, (*C.nox_object_t)(p1), 0, 0)

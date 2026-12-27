@@ -455,16 +455,16 @@ func Sub_4F7950(u *server.Object) {
 	sub_4F7950(asObjectC(u))
 }
 func Sub_4E5BF0(a1 bool) {
-	sub_4E5BF0(C.int(bool2int(a1)))
+	sub_4E5BF0(bool2Cint(a1))
 }
 func Nox_xxx_Fn_4FCAC0(a1 bool, a2 int) {
-	nox_xxx_Fn_4FCAC0(C.int(bool2int(a1)), C.int(a2))
+	nox_xxx_Fn_4FCAC0(bool2Cint(a1), C.int(a2))
 }
 func Nox_xxx_shopCancelSession_510DC0(a1 *server.TradeSession) {
 	nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(a1))
 }
 func Sub_4FCEB0(a1 bool) {
-	sub_4FCEB0(C.int(bool2int(a1)))
+	sub_4FCEB0(bool2Cint(a1))
 }
 
 var _ = [1]struct{}{}[60-unsafe.Sizeof(server.TileDef{})]

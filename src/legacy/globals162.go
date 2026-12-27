@@ -55,7 +55,7 @@ func sub_4947E0(a1 C.int) *C.char {
 		if uint8(AsPlayerP(p).Field3680)&1 != 0 {
 			continue
 		}
-		flag := bool(nox_common_gameFlags_check_40A5C0(1024))
+		flag := nox_common_gameFlags_check_40A5C0(1024)
 		switch {
 		case uintptr(p) == uintptr(a1) && flag:
 			if AsPlayerP(p).Field2140 >= v2 {
@@ -91,5 +91,5 @@ func nox_xxx_game_4DCCB0() C.int {
 		nox_xxx_guiCursor_477600() != 0 || uint32(AsObjectP(v2).ObjFlags)&0x4000 != 0 {
 		return 0
 	}
-	return C.int(bool2int(sub_4DCC10((*nox_object_t)(v2)) != 0))
+	return bool2Cint(sub_4DCC10((*nox_object_t)(v2)) != 0)
 }

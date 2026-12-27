@@ -125,7 +125,7 @@ func nox_xxx_playerCanMove_4F9BC0(a1p *nox_object_t) C.int {
 	if nox_xxx_testUnitBuffs_4FF350(a1p, 25) != 0 || nox_xxx_testUnitBuffs_4FF350(a1p, 5) != 0 {
 		return 0
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && ud.Trade != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) && ud.Trade != 0 {
 		return 0
 	}
 	if ud.State == 1 {

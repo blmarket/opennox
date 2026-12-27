@@ -50,12 +50,7 @@ func nox_xxx_weaponGetStaminaByType_4F7E80(a1 C.int) C.int {
 func sub_4F9A80(a1 *C.nox_object_t) C.int {
 	ud := AsObjectP(unsafe.Pointer(a1)).UpdateData
 	player := asPlayerUpdate(ud)
-	return C.int(bool2int(unsafe.Slice(&player.Waypoints[0], int(player.WaypointIndex)+1)[player.WaypointIndex] != nil))
-}
-
-// playerOf is the player info of the unit.
-func playerOf(unit unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(asPlayerUpdate(AsObjectP(unit).UpdateData).Player)
+	return bool2Cint(unsafe.Slice(&player.Waypoints[0], int(player.WaypointIndex)+1)[player.WaypointIndex] != nil)
 }
 
 //export nox_xxx_unitGetStrength_4F9FD0
@@ -66,7 +61,7 @@ func nox_xxx_unitGetStrength_4F9FD0(a1 C.int) C.int {
 	}
 	flags := uint32(AsObjectP(p).ObjClass)
 	if flags&4 != 0 {
-		return C.int(AsPlayerP(playerOf(p)).Info().Field2239())
+		return C.int(unitPlayerInfo(p).Info().Field2239())
 	}
 	if flags&2 == 0 {
 		return 0
@@ -79,7 +74,7 @@ func nox_xxx_unitGetStrength_4F9FD0(a1 C.int) C.int {
 
 //export nox_xxx_playerGetGold_4FA6B0
 func nox_xxx_playerGetGold_4FA6B0(a1 C.int) C.int {
-	return C.int(AsPlayerP(playerOf(intPtr(a1))).GoldVal)
+	return C.int(unitPlayerInfo(intPtr(a1)).GoldVal)
 }
 
 //export nox_object_getGold_4FA6D0
@@ -88,7 +83,7 @@ func nox_object_getGold_4FA6D0(a1 *C.nox_object_t) C.int {
 	if p == nil || AsObjectP(p).ObjClass&4 == 0 {
 		return 0
 	}
-	return C.int(AsPlayerP(playerOf(p)).GoldVal)
+	return C.int(unitPlayerInfo(p).GoldVal)
 }
 
 // mobMorph turns the unit from the class flag from to the class flag to (keeping the high bits):
@@ -161,7 +156,7 @@ func nox_xxx_testUnitBuffs_4FF350(unit *C.nox_object_t, buff C.char) C.int {
 	if unit == nil || buff < 0 || buff >= 32 {
 		return 0
 	}
-	return C.int(bool2int((uint32(1)<<buff)&uint32(unit.buffs) != 0))
+	return bool2Cint((uint32(1)<<buff)&uint32(unit.buffs) != 0)
 }
 
 //export nox_xxx_unitGetBuffTimer_4FF550

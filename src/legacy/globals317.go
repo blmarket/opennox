@@ -103,7 +103,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *C.float2, a2p *C.nox_object_t) {
 }
 
 func nox_xxx_playerRespawn_4F7EF0(a1p *C.nox_object_t) C.short {
-	v2 := sub_416640()
+	v2 := getServerSettings()
 	v1 := uintptr(unsafe.Pointer(v2))
 	if a1p == nil {
 		return C.short(v1)
@@ -111,13 +111,13 @@ func nox_xxx_playerRespawn_4F7EF0(a1p *C.nox_object_t) C.short {
 	p := asObjectS(a1p)
 	v3 := (*server.PlayerUpdateData)(p.UpdateData)
 	v4 := v3.Player
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && v3.Field137 != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) && v3.Field137 != 0 {
 		return C.short(v3.Field137)
 	}
 	if v4 != nil {
 		v4.Field4700 = 0
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		nox_xxx_playerMakeDefItems_4EF7D0(C.int(uintptr(unsafe.Pointer(p))), 1, 1)
 		if idx := v3.Player.Index(); idx >= 0 && idx < len(v3.LastReported80) {
 			v3.LastReported80[idx] = 0xFA
@@ -130,26 +130,26 @@ func nox_xxx_playerRespawn_4F7EF0(a1p *C.nox_object_t) C.short {
 		nox_xxx_playerMakeDefItems_4EF7D0(C.int(uintptr(unsafe.Pointer(p))), 1, 0)
 		nox_xxx_aud_501960(148, a1p, 0, 0)
 	}
-	if dword_5d4594_2650652 == 0 || (*server.Settings)(unsafe.Pointer(v2)).PlayerSkeletons58 != [4]byte{} {
+	if dword_5d4594_2650652 == 0 || v2.PlayerSkeletons58 != [4]byte{} {
 		nox_xxx_respawnPlayerImpl_53FBC0((*C.float)(unsafe.Pointer(&p.PosVec)), C.int(int16(p.Direction1)))
 	}
 	var v9 C.float2
 	v9.field_0 = C.float(p.PosVec.X)
 	v9.field_4 = C.float(p.PosVec.Y)
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && v3.Field77 != nil {
+	if nox_common_gameFlags_check_40A5C0(4096) && v3.Field77 != nil {
 		sub_4F80C0(C.int(uintptr(v3.Field77)), &v9)
 	} else {
 		nox_xxx_mapFindPlayerStart_4F7AB0(&v9, a1p)
 	}
 	nox_xxx_unitMove_4E7010(a1p, &v9)
-	if bool(nox_common_gameFlags_check_40A5C0(16)) && bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if nox_common_gameFlags_check_40A5C0(16) && nox_xxx_CheckGameplayFlags_417DA0(4) {
 		unit := v4.PlayerUnit
 		team := (*server.Team)(unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(unit.TeamVal.ID))))
 		if team != nil && team.Field76 != 0 && AsObjectP(unsafe.Pointer(uintptr(team.Field76))).InvHolder == nil {
 			sub_4F3400(C.int(uintptr(unsafe.Pointer(unit))), C.int(team.Field76), 1)
 		}
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_common_gameFlags_check_40A5C0(0x2000) {
 		nox_xxx_buffApplyTo_4FF380(a1p, 23, C.short(5*uint16(gameFPS())), 5)
 		return 1
 	}

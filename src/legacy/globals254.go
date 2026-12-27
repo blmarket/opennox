@@ -54,7 +54,7 @@ func nox_thing_read_FLOR_411540(f *nox_memfile, a2 *C.uint8_t) C.int {
 	// (The C code passes words of the bytes and the ones of its stack after them: of their low
 	// bytes only.)
 	if v7 != 0xFF || v8 != 0 || v9 != 0xFF {
-		p.color_48 = nox_color_rgb_4344A0(int(v7), int(v8), int(v9))
+		p.color_48 = C.uint32_t(nox_color_rgb_4344A0(int(v7), int(v8), int(v9)))
 	} else {
 		p.color_48 = 0x80000000
 	}
@@ -201,7 +201,7 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 		}
 		images[i] = uint32(uintptr(unsafe.Pointer(nox_xxx_readImgMB_42FAA0(C.int(v17), typ, a2))))
 	}
-	return C.int(bool2int(*(*int32)(memfileAdvance(f, 4)) == 0x454E4420)) // "END "
+	return bool2Cint(*(*int32)(memfileAdvance(f, 4)) == 0x454E4420) // "END "
 }
 
 //export nox_things_cond_animate_draw_parse

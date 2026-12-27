@@ -20,10 +20,10 @@ func nox_xxx_servMinimapRevealFlag_4DE380(a1 C.int) C.int {
 	// Marks the objects of the server of the types GameBall and Crown (found once), of the flag 4
 	// at 16, on the minimap of the player a1. Its result is of the end of the list.
 	if memmap.Uint32(0x5D4594, 1563284) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1563284) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_gameball_4DE380()))
+		*memmap.PtrUint32(0x5D4594, 1563284) = objectTypeIndByIDC(C.nox_go_str_gameball_4DE380())
 	}
 	if memmap.Uint32(0x5D4594, 1563272) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1563272) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_crown_4DE380()))
+		*memmap.PtrUint32(0x5D4594, 1563272) = objectTypeIndByIDC(C.nox_go_str_crown_4DE380())
 	}
 	for obj := nox_server_getFirstObject_4DA790(); obj != nil; obj = nox_server_getNextObject_4DA7A0(obj) {
 		sobj := AsObjectP(unsafe.Pointer(obj))

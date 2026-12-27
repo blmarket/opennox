@@ -49,9 +49,6 @@ extern nox_waypoint_t* nox_xxx_waypointNewNotMap_579970(int a1, float a2, float 
 static int g319_fseek_cur(FILE* f, int off) {
 	return nox_fs_fseek_cur(f, off);
 }
-static int g319_call_xfer(uint32_t* v2, int4* v25) {
-	return ((int (*)(uint32_t*, int4*))v2[176])(v2, v25);
-}
 static size_t g319_fread(unsigned char* a1, size_t a2) {
 	return nox_xxx_fileReadWrite_426AC0_file3_fread(a1, a2);
 }
@@ -116,7 +113,7 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 	if v6 == 0 || uint32(a2) == v6 {
 		return C.char(v3)
 	}
-	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) || func() bool {
+	if !nox_xxx_CheckGameplayFlags_417DA0(4) || func() bool {
 		v3 = nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&p2.TeamVal))), C.int(uintptr(unsafe.Pointer(&v5.PlayerUnit.TeamVal))))
 		return v3 != 0
 	}() {
@@ -130,7 +127,7 @@ func sub_5068E0(a1 C.int, a2 C.int, a3 *C.wchar2_t) C.char {
 				return 0
 			}
 			v7.target = C.uint32_t(v6)
-			if bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+			if nox_xxx_CheckGameplayFlags_417DA0(4) {
 				v7.field_20 = 1
 			}
 		}
@@ -204,7 +201,7 @@ func sub_507100(a1 *C.nox_vote_t) {
 
 func sub_509120(a1 *C.uint32_t, a2 C.int, a3 *C.char) {
 	obj := AsObjectP(unsafe.Pointer(a1))
-	name, index := obj.ScriptHandler(int(a2), bool(nox_common_gameFlags_check_40A5C0(6291456)))
+	name, index := obj.ScriptHandler(int(a2), nox_common_gameFlags_check_40A5C0(6291456))
 	if name != nil {
 		alloc.StrCopyZeroP(name[:], (*byte)(unsafe.Pointer(a3)))
 	} else if index != nil {
@@ -217,7 +214,7 @@ func sub_5096F0() C.int {
 	if result == 0 {
 		return C.int(result)
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		v1 := sub_4E8E50()
 		nox_xxx_mapLoad_4D2450((*C.char)(unsafe.Pointer(v1)))
 		s, freeS := alloc.CString("chklimit.c:AutoExitToNextMap")
@@ -232,15 +229,15 @@ func sub_5096F0() C.int {
 		return sub_40A1F0(0)
 	}
 	if sub_40A300() == 0 {
-		if bool(nox_common_gameFlags_check_40A5C0(96)) {
+		if nox_common_gameFlags_check_40A5C0(96) {
 			sub_5099B0()
 			return sub_40A1F0(0)
 		}
-		if bool(nox_common_gameFlags_check_40A5C0(272)) {
+		if nox_common_gameFlags_check_40A5C0(272) {
 			sub_5098A0()
 			return sub_40A1F0(0)
 		}
-		if bool(nox_common_gameFlags_check_40A5C0(1024)) {
+		if nox_common_gameFlags_check_40A5C0(1024) {
 			sub_5095E0()
 		}
 		return sub_40A1F0(0)

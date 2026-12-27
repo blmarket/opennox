@@ -252,7 +252,7 @@ func nox_cmd_set_mnstrs(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 	if tokCnt == 4 {
 		t2 := tokAt288(tokens, 2)
-		if bool(nox_common_gameFlags_check_40A5C0(128)) {
+		if nox_common_gameFlags_check_40A5C0(128) {
 			v3 := nox_strman_loadString_40F1D0(internCStr("NotInChat"), nil, internCStr(parsecmdFile288), 3293)
 			c288_conPrintf1p(C.NOX_CONSOLE_RED, v3, unsafe.Pointer(t2))
 			return 1
@@ -268,10 +268,10 @@ func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 			t3 := tokAt288(tokens, 3)
 			if wcsIcmpLit288(t3, "on") {
 				v5 := unsafe.Pointer(sub_4165B0())
-				if (bool(nox_common_gameFlags_check_40A5C0(64)) || ((*server.Settings2)(v5).Field52&0x40) != 0) && v4 == 132 {
+				if (nox_common_gameFlags_check_40A5C0(64) || ((*server.Settings2)(v5).Field52&0x40) != 0) && v4 == 132 {
 					return 1
 				}
-				if bool(nox_xxx_spellIsEnabled_424B70(v4)) {
+				if nox_xxx_spellIsEnabled_424B70(v4) {
 					return 1
 				}
 				nox_xxx_spellEnable_424B90(v4)
@@ -281,7 +281,7 @@ func nox_cmd_set_spell(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 				return 1
 			}
 			if wcsIcmpLit288(t3, "off") {
-				if !bool(nox_xxx_spellIsEnabled_424B70(v4)) {
+				if !nox_xxx_spellIsEnabled_424B70(v4) {
 					return 1
 				}
 				nox_xxx_spellDisable_424BB0(v4)
@@ -313,7 +313,7 @@ func nox_cmd_ban(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 			sub_440A20_0(v8)
 			return 1
 		}
-		if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+		if nox_common_gameFlags_check_40A5C0(4096) {
 			sub_4DCFB0((*C.nox_object_t)(unsafe.Pointer(p6.PlayerUnit)))
 		} else {
 			nox_xxx_playerDisconnByPlrID_4DEB00(int(p6.Index()))
@@ -344,7 +344,7 @@ func nox_cmd_kick(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 		sub_440A20_0(v7)
 		return 1
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		sub_4DCFB0((*C.nox_object_t)(unsafe.Pointer(p5.PlayerUnit)))
 	} else {
 		nox_xxx_playerCallDisconnect_4DEAB0(int(p5.Index()), 4)
@@ -407,7 +407,7 @@ func nox_cmd_list_users(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 }
 
 func sub_57A0F0(a1 *C.wchar2_t) C.int {
-	if !bool(nox_common_gameFlags_check_40A5C0(2)) || a1 == nil {
+	if !nox_common_gameFlags_check_40A5C0(2) || a1 == nil {
 		return 0
 	}
 	v1 := nox_xxx_playerByName_4170D0(a1)
@@ -461,7 +461,7 @@ func nox_cmd_unmute(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 }
 
 func sub_57A080(a1 *C.wchar2_t) C.int {
-	if !bool(nox_common_gameFlags_check_40A5C0(2)) || a1 == nil {
+	if !nox_common_gameFlags_check_40A5C0(2) || a1 == nil {
 		return 0
 	}
 	v1 := nox_xxx_playerByName_4170D0(a1)
@@ -527,18 +527,18 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 	pPl := AsPlayerP(unsafe.Pointer(pl))
 	nox_console_playerWhoSent_823692 = pl
 	if a2 != 4 && a2 != 5 && a2 != 0 {
-		if bool(nox_common_gameFlags_check_40A5C0(49152)) {
+		if nox_common_gameFlags_check_40A5C0(49152) {
 			return 1
 		}
 	}
 	switch a2 {
 	case 0:
-		if bool(nox_common_gameFlags_check_40A5C0(8)) || bool(nox_common_gameFlags_check_40A5C0(4096)) ||
+		if nox_common_gameFlags_check_40A5C0(8) || nox_common_gameFlags_check_40A5C0(4096) ||
 			(pPl.Field3680&1) != 0 {
 			nox_console_playerWhoSent_823692 = nil
 			return 1
 		}
-		v5 := C.int(bool2int(memmap.Int16(0x5D4594, 818228) == -4083 && memmap.Int16(0x5D4594, 818230) == -3923 && memmap.Uint16(0x5D4594, 818232) == 0))
+		v5 := bool2Cint(memmap.Int16(0x5D4594, 818228) == -4083 && memmap.Int16(0x5D4594, 818230) == -3923 && memmap.Uint16(0x5D4594, 818232) == 0)
 		if nox_xxx_playerGoObserver_4E6860(pl, int(v5), 0) != 1 {
 			nox_console_playerWhoSent_823692 = nil
 			return 1
@@ -548,7 +548,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 			if v5 == 0 {
 				nox_xxx_netNeedTimestampStatus_4174F0(pl, 256)
 			}
-			if bool(nox_common_gameFlags_check_40A5C0(1024)) && sub_40A770() == 1 {
+			if nox_common_gameFlags_check_40A5C0(1024) && sub_40A770() == 1 {
 				sub_5095E0()
 			}
 		}
@@ -561,7 +561,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		return 1
 	case 1:
 		if sub_4D12A0(C.int(pl.playerInd)) == 0 && C.uint(pl.playerInd) != nox_player_netCode_85319C &&
-			!bool(nox_common_gameFlags_check_40A5C0(2048)) {
+			!nox_common_gameFlags_check_40A5C0(2048) {
 			nox_console_playerWhoSent_823692 = nil
 			return 1
 		}
@@ -587,7 +587,7 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		return 1
 	case 2:
 		if sub_4D12A0(C.int(pl.playerInd)) == 0 && C.uint(pl.playerInd) != nox_player_netCode_85319C &&
-			!bool(nox_common_gameFlags_check_40A5C0(2048)) {
+			!nox_common_gameFlags_check_40A5C0(2048) {
 			nox_console_playerWhoSent_823692 = nil
 			return 1
 		}
@@ -602,8 +602,8 @@ func nox_xxx_serverHandleClientConsole_443E90(pl *C.nox_playerInfo, a2 C.char, a
 		nox_console_playerWhoSent_823692 = nil
 		return 1
 	case 4:
-		if (pPl.Field3680&1) == 0 && !bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_REPLAY_READ)) {
-			if bool(nox_common_gameFlags_check_40A5C0(1)) {
+		if (pPl.Field3680&1) == 0 && !nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_REPLAY_READ) {
+			if nox_common_gameFlags_check_40A5C0(1) {
 				v16 := nox_strman_loadString_40F1D0(internCStr("notinobserver"), nil, internCStr(parsecmdFile288), 4392)
 				c288_conPrintf0(C.NOX_CONSOLE_RED, v16)
 			}
@@ -709,7 +709,7 @@ func nox_cmd_list_maps(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
 }
 
 func nox_cmd_cheat_level(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
-	if !bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if !nox_common_gameFlags_check_40A5C0(0x2000) {
 		if tokCnt < 3 {
 			return 0
 		}
@@ -809,7 +809,7 @@ func nox_cmd_set_lessons(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int 
 }
 
 func nox_cmd_menu_options(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int {
-	if !bool(nox_common_gameFlags_check_40A5C0(8)) && bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if !nox_common_gameFlags_check_40A5C0(8) && nox_common_gameFlags_check_40A5C0(0x2000) {
 		nox_xxx_guiServerOptsLoad_457500()
 	}
 	return 1
@@ -828,7 +828,7 @@ func nox_cmd_menu_vidopt(tokInd C.int, tokCnt C.int, tokens **C.wchar2_t) C.int 
 func nox_game_showGameSel_4379F0() C.int {
 	nox_xxx_setQuest_4D6F60(0)
 	sub_4D6F80(0)
-	if !bool(nox_common_gameFlags_check_40A5C0(0x2000000)) && sub_4D6F30() == 0 {
+	if !nox_common_gameFlags_check_40A5C0(0x2000000) && sub_4D6F30() == 0 {
 		nox_game_createOrJoin_815048 = 0
 		dword_587000_87412 = -1
 	}
@@ -853,7 +853,7 @@ func nox_game_showGameSel_4379F0() C.int {
 		if nox_game_createOrJoin_815048 != 0 {
 			sub_4375C0(0)
 		}
-		sub_46ACE0((*C.uint)(unsafe.Pointer(nox_wol_wnd_world_814980)), 10047, 10051, C.int(bool2int(dword_587000_87408 == 0)))
+		sub_46ACE0((*C.uint)(unsafe.Pointer(nox_wol_wnd_world_814980)), 10047, 10051, bool2Cint(dword_587000_87408 == 0))
 		if sub_4D6FA0() == 2 {
 			v25 := nox_xxx_wndGetChildByID_46B0C0(nox_wol_wnd_world_814980, 10010)
 			nox_window_call_field_94_fnc(nox_wol_wnd_world_814980, 16391, int(uintptr(unsafe.Pointer(v25))), 0, nil, 0)
@@ -904,7 +904,7 @@ func nox_game_showGameSel_4379F0() C.int {
 	dword_5d4594_815032 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(world, 10042))))
 
 	v2 := nox_xxx_wndGetChildByID_46B0C0(world, 10002)
-	if bool(nox_common_gameFlags_check_40A5C0(0x1000000)) {
+	if nox_common_gameFlags_check_40A5C0(0x1000000) {
 		nox_xxx_wnd_46ABB0(v2, 0)
 	}
 	v3 := nox_xxx_wndGetChildByID_46B0C0(world, 10003)
@@ -1129,7 +1129,7 @@ func nox_client_gui_serverInfoBlockCheckExp_439370(a1 *C.int2, a2 C.int) {
 	nox_client_gui_serverInfoBlock_4394D0(a2)
 	dword_5d4594_815056 = 1
 	*memmap.PtrUint16(0x5D4594, 814604) = uint16(entry.Port())
-	if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 		nox_xxx_wnd_46ABB0((*C.nox_window)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 815008)))), 0)
 	}
 }
@@ -1231,7 +1231,7 @@ func nox_client_gui_serverInfoBlock_4394D0(a1 C.int) {
 		} else {
 			v16 *= 2
 		}
-		if bool(nox_xxx_spellIsValid_424B50(int(v17))) &&
+		if nox_xxx_spellIsValid_424B50(int(v17)) &&
 			(v16&entry.spellMask(int(v34))) == 0 &&
 			(nox_xxx_spellFlags_424A70(int(v17))&0x7000000) != 0 {
 			v15 = true
@@ -1366,7 +1366,7 @@ func nox_xxx_windowMultiplayerSub_439E70(a1 C.int, a2 C.uint, a3 *C.int, a4 C.in
 			dword_587000_87412 = C.int(v5 - 10054)
 			sub_43A810()
 			nox_client_refreshServerList_4378B0()
-			if bool(nox_common_gameFlags_check_40A5C0(0x2000000)) {
+			if nox_common_gameFlags_check_40A5C0(0x2000000) {
 				v24 := (*C.nox_point)(unsafe.Pointer(sub_4A7EF0()))
 				sub_439D90(C.uint(uint32(v24.x)+216), C.uint(uint32(v24.y)+27))
 			} else {
@@ -1419,7 +1419,7 @@ func nox_xxx_windowMultiplayerSub_439E70(a1 C.int, a2 C.uint, a3 *C.int, a4 C.in
 		return 0
 	}
 	if v5 == 10002 {
-		if bool(nox_common_gameFlags_check_40A5C0(0x1000000)) {
+		if nox_common_gameFlags_check_40A5C0(0x1000000) {
 			return 0
 		}
 		nox_game_createOrJoin_815048 = 1
@@ -1430,7 +1430,7 @@ func nox_xxx_windowMultiplayerSub_439E70(a1 C.int, a2 C.uint, a3 *C.int, a4 C.in
 		if wndIsShown_nox_xxx_wndIsShown_46ACC0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_814992)))) == 0 {
 			sub_489870()
 		}
-		if bool(nox_common_gameFlags_check_40A5C0(0x2000000)) || sub_4D6F30() != 0 {
+		if nox_common_gameFlags_check_40A5C0(0x2000000) || sub_4D6F30() != 0 {
 			return 0
 		}
 		dword_587000_87412 = 0

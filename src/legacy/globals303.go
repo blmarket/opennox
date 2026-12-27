@@ -417,7 +417,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 						}
 						skip = true
 					}
-					if !skip && (bool(nox_common_gameFlags_check_40A5C0(0x10000)) || asWallP(v11).Field12 != 0) {
+					if !skip && (nox_common_gameFlags_check_40A5C0(0x10000) || asWallP(v11).Field12 != 0) {
 						v26 := int32(nox_xxx_minimap_587000_149232)
 						var v76 C.int2
 						v76.field_0 = C.int(100 * (v14 - v8) / v26)
@@ -442,7 +442,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 		v80 += 23
 	}
 
-	if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_SHOW_AI)) {
+	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_SHOW_AI) {
 		v29 := int32(sub_50CB00())
 		v30 := sub_50CB10()
 		if v29 >= 2 {
@@ -476,10 +476,10 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 	v73 := 0
 	if memmap.Uint32(0x5D4594, 1096304) == 0 {
 		s1, f1 := alloc.CString("Crown")
-		*memmap.PtrUint32(0x5D4594, 1096304) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s1))))
+		*memmap.PtrUint32(0x5D4594, 1096304) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(s1)))
 		f1()
 		s2, f2 := alloc.CString("GameBall")
-		*memmap.PtrUint32(0x5D4594, 1096308) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s2))))
+		*memmap.PtrUint32(0x5D4594, 1096308) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(s2)))
 		f2()
 	}
 	v39 := nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))
@@ -566,7 +566,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 C.int, a2 C.int) C.int {
 				nox_xxx_minimapDrawPoint_473570(xLeft.field_0, xLeft.field_4)
 				continue
 			}
-			if !bool(nox_common_gameFlags_check_40A5C0(32)) {
+			if !nox_common_gameFlags_check_40A5C0(32) {
 				if uint32(uintptr(kp)) == memmap.Uint32(0x852978, 8) {
 					sub_4735C0(xLeft.field_0, xLeft.field_4)
 				} else {
@@ -945,7 +945,7 @@ func nox_xxx_drawWalls_473C10(vp *C.nox_draw_viewport_t, data unsafe.Pointer) {
 }
 
 func nox_xxx_drawAllMB_475810_draw_B(vp *C.nox_draw_viewport_t) C.int {
-	if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_FLOOR_RENDERING)) {
+	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_FLOOR_RENDERING) {
 		return 0
 	}
 	var v38 C.float2

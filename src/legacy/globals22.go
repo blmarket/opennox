@@ -62,12 +62,12 @@ func sub_4C3460(a1 C.int) C.int {
 
 //export sub_4C4280
 func sub_4C4280() C.int {
-	return C.int(bool2int(wndIsShown_nox_xxx_wndIsShown_46ACC0(winAt(dword_5d4594_1321228)) == 0))
+	return bool2Cint(wndIsShown_nox_xxx_wndIsShown_46ACC0(winAt(dword_5d4594_1321228)) == 0)
 }
 
 //export sub_470580
 func sub_470580() C.int {
-	return C.int(bool2int(dword_5d4594_1090120 != 0 && wndIsShown_nox_xxx_wndIsShown_46ACC0(dword_5d4594_1090048) != 1))
+	return bool2Cint(dword_5d4594_1090120 != 0 && wndIsShown_nox_xxx_wndIsShown_46ACC0(dword_5d4594_1090048) != 1)
 }
 
 //export sub_470D70

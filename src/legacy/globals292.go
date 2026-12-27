@@ -269,9 +269,9 @@ func nox_xxx_createTextBubble_48D880(a1p unsafe.Pointer, a2 *C.wchar2_t) {
 		if v5 >= 8 {
 			v5 = 8
 		}
-		v6 = uint32(gameFPS()) * uint32(v5+2)
+		v6 = gameFPS() * uint32(v5+2)
 	}
-	v2.frame = C.uint32_t(uint32(gameFrame()) + v6)
+	v2.frame = C.uint32_t(gameFrame() + v6)
 	if v3 {
 		if memmap.Uint32(0x5D4594, 1197368) != 0 {
 			tail := (*C.nox_chat_bubble_t)(u32Ptr(uint32(dword_5d4594_1197372)))
@@ -776,9 +776,9 @@ func nox_xxx_netCliProcUpdateStream_494A60(a1 *C.uchar, a2 C.int, a3 *C.uint32_t
 		sprite := nox_xxx_spriteCreate_48E970(int(typ), uint16(unit), int(pt.X), int(pt.Y))
 		if sprite != nil {
 			d := AsDrawableP(unsafe.Pointer(sprite))
-			d.Field_72 = uint32(gameFrame())
+			d.Field_72 = gameFrame()
 			d.AnimDir = updateDirection(flags)
-			updateAnimation(d, anim, uint32(gameFrame()))
+			updateAnimation(d, anim, gameFrame())
 			nox_xxx_spriteSetFrameMB_45AB80(C.int(uintptr(unsafe.Pointer(sprite))), C.int(frame))
 		}
 	}
@@ -830,7 +830,7 @@ func nox_xxx_netCliUpdateStream2_494C30(a1 *C.uchar, a2 C.int, a3 *C.int) *C.uch
 		return (*C.uchar)(u32Ptr(uint32(-r.used)))
 	}
 	d := AsDrawableP(unsafe.Pointer(sprite))
-	d.Field_72 = uint32(gameFrame())
+	d.Field_72 = gameFrame()
 	if d.ObjClass&0x200000 != 0 {
 		b := r.next()
 		d.AnimDir = updateDirection(b)
@@ -841,7 +841,7 @@ func nox_xxx_netCliUpdateStream2_494C30(a1 *C.uchar, a2 C.int, a3 *C.int) *C.uch
 		if d.ObjClass&4 != 0 {
 			anim = r.next()
 		}
-		updateAnimation(d, anim, uint32(gameFrame()))
+		updateAnimation(d, anim, gameFrame())
 	} else {
 		nox_xxx_sprite_49AA00_drawable((*C.nox_drawable)(unsafe.Pointer(sprite)))
 	}
@@ -872,7 +872,7 @@ func sub_495210(a1 C.int) C.int {
 	*memmap.PtrUint32(0x5D4594, 1201436+v3) = uint32(rep.Victim)
 	*memmap.PtrUint32(0x5D4594, 1201440+v3) = uint32(rep.Cause)
 	*memmap.PtrUint32(0x5D4594, 1201444+v3) = uint32(rep.Kind)
-	*memmap.PtrUint32(0x5D4594, 1201448+v3) = uint32(gameFrame())
+	*memmap.PtrUint32(0x5D4594, 1201448+v3) = gameFrame()
 	dword_5d4594_1203836 = C.uint32_t((v1 + 1) % 100)
 	return sub_4952E0((*C.uint16_t)(p1))
 }
@@ -890,7 +890,7 @@ func sub_495430() C.int {
 		if int32(dword_5d4594_1203832) > limit {
 			break
 		}
-		if uint32(gameFrame())-memmap.Uint32(0x5D4594, uintptr(1201448+24*v0)) <= 0x5A {
+		if gameFrame()-memmap.Uint32(0x5D4594, uintptr(1201448+24*v0)) <= 0x5A {
 			sub_495500((*C.int)(memmap.PtrOff(0x5D4594, uintptr(1201428+24*v1))))
 			v0 = int32(dword_5d4594_1203840)
 			dword_5d4594_1203832++

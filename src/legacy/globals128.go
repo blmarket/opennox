@@ -117,7 +117,7 @@ func nox_xxx_netInformTextMsg2_4DA180(a1 C.int, a2 *C.uchar) C.int {
 		return a1
 	}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ind := AsPlayerP(unitPlayerInfo(unsafe.Pointer(u))).PlayerInd
+		ind := unitPlayerInfo(unsafe.Pointer(u)).PlayerInd
 		nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*C.uchar)(b), n)
 	}
 	return 0

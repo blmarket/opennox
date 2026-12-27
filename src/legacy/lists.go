@@ -110,9 +110,9 @@ func sub_427C80(a1, a2 *C.int4) C.int {
 	}
 	num = dx1*ey - dy1*ex
 	if den <= 0 {
-		return C.int(bool2int(num <= 0 && num >= den))
+		return bool2Cint(num <= 0 && num >= den)
 	}
-	return C.int(bool2int(num >= 0 && num <= den))
+	return bool2Cint(num >= 0 && num <= den)
 }
 
 //export sub_42C360
@@ -218,7 +218,8 @@ func sub_487810(a1, a2 C.int) *C.int {
 
 //export sub_487C80
 func sub_487C80(a1 C.int) C.int {
-	return C.int(uintptr(unsafe.Pointer(nox_common_list_getNext_425940((*C.nox_list_item_t)(intPtr(a1 + 8))))))
+	sample := (*sampleBufHdr)(intPtr(a1))
+	return C.int(uintptr(unsafe.Pointer(nox_common_list_getNext_425940(&sample.Chunks))))
 }
 
 //export nox_xxx_utilRect_49F930

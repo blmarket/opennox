@@ -76,7 +76,7 @@ func sub_52E450(caster, target, amount C.int) C.int {
 	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= asPlayerUpdate(AsObjectP(src).UpdateData).ManaMax {
 		return 0
 	}
-	quest := bool(nox_common_gameFlags_check_40A5C0(4096))
+	quest := nox_common_gameFlags_check_40A5C0(4096)
 	class := uint32(AsObjectP(dst).ObjClass)
 	data := AsObjectP(dst).UpdateData
 	switch {
@@ -106,7 +106,7 @@ func sub_52E450(caster, target, amount C.int) C.int {
 	}
 	if quest && player {
 		mult := &GetServer().S().Players.Mult
-		switch uint8(AsPlayerP(unitPlayerInfo(src)).PlayerClass()) {
+		switch uint8(unitPlayerInfo(src).PlayerClass()) {
 		case 0:
 			amount = nox_float2int(C.float(float64(amount) * float64(mult.Warrior.Mana)))
 		case 1:
@@ -133,7 +133,7 @@ func sub_52E660(candidate, caster C.int) {
 			return
 		}
 	} else if class&0x400000 == 0 || uint8(AsObjectP(p).ObjSubClass)&0x18 == 0 {
-		if class&4 == 0 || caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || nox_xxx_unitsHaveSameTeam_4EC520(obj, src) != 0 || uint8(AsPlayerP(unitPlayerInfo(p)).Field3680)&1 != 0 {
+		if class&4 == 0 || caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || nox_xxx_unitsHaveSameTeam_4EC520(obj, src) != 0 || uint8(unitPlayerInfo(p).Field3680)&1 != 0 {
 			return
 		}
 		// Players compete at half their squared distance to the caster.

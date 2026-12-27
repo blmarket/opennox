@@ -112,7 +112,7 @@ func nox_thing_cond_animate_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	var v10 int32
 	switch v6 {
 	case 2:
-		v10 = int32((uint32(gameFrame()) + uint32(dr.field_32)) / uint32(v5+1))
+		v10 = int32((gameFrame() + uint32(dr.field_32)) / uint32(v5+1))
 		if v10 >= v4 {
 			v10 %= v4
 		}
@@ -306,7 +306,7 @@ func arrowDrawCommon(a1 *C.int, dr *C.nox_drawable, cacheOff uintptr, tailName s
 	pCache := memmap.PtrUint32(0x5D4594, cacheOff)
 	v2 := *pCache
 	if v2 == 0 {
-		v2 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr(tailName)))
+		v2 = thingTypeIndByIDC(internCStr(tailName))
 		*pCache = v2
 	}
 	pDr := unsafe.Pointer(dr)
@@ -322,7 +322,7 @@ func arrowDrawCommon(a1 *C.int, dr *C.nox_drawable, cacheOff uintptr, tailName s
 		nox_xxx_sprite_45A110_drawable(v4)
 		AsDrawableP(pDr).Field_81 = uint32(x)
 		AsDrawableP(pDr).Field_82 = uint32(y)
-		nox_xxx_spriteTransparentDecay_49B950(v4, int(uint32(gameFPS())/3))
+		nox_xxx_spriteTransparentDecay_49B950(v4, int(gameFPS()/3))
 	}
 	return nox_thing_slave_draw(a1, dr)
 }

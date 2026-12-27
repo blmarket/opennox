@@ -25,7 +25,7 @@ func sub_4D0DE0(a1 C.int) C.int {
 
 //export sub_4D0D70
 func sub_4D0D70() C.int {
-	return C.int(bool2int(memmap.Uint32(0x5D4594, 1548484) != 0 || noxflags.HasEngine(noxflags.EngineNoRendering)))
+	return bool2Cint(memmap.Uint32(0x5D4594, 1548484) != 0 || noxflags.HasEngine(noxflags.EngineNoRendering))
 }
 
 //export nox_xxx_mapWall_426A80
@@ -91,7 +91,7 @@ func sub_48C690(a1, a2, a3, a4 C.int) C.uint {
 
 //export nox_xxx_unitSpriteCheckAlly_4951F0
 func nox_xxx_unitSpriteCheckAlly_4951F0(a1 C.int) C.int {
-	return C.int(bool2int(sub_495020(a1) != nil))
+	return bool2Cint(sub_495020(a1) != nil)
 }
 
 //export sub_4C31D0
@@ -108,17 +108,17 @@ func sub_4C31D0(a1 C.int) *C.char {
 
 //export nox_xxx_sprite_4C3220
 func nox_xxx_sprite_4C3220(a1 *nox_drawable) C.int {
-	return C.int(bool2int(sub_4C31D0(C.int(AsDrawableP(unsafe.Pointer(a1)).NetCode32)) != nil))
+	return bool2Cint(sub_4C31D0(C.int(AsDrawableP(unsafe.Pointer(a1)).NetCode32)) != nil)
 }
 
 //export sub_4C3260
 func sub_4C3260() C.int {
-	return C.int(bool2int(sub_4C2D60() != nil))
+	return bool2Cint(sub_4C2D60() != nil)
 }
 
 //export sub_431370
 func sub_431370() C.int {
-	return C.int(bool2int(sub_488B60() != 0))
+	return bool2Cint(sub_488B60() != 0)
 }
 
 //export sub_4138E0

@@ -122,8 +122,8 @@ func nox_xxx_guiSpellSortFn_45ABC0(a1 unsafe.Pointer, a2 unsafe.Pointer) C.int {
 	v2 := C.int(*(*uint32)(a2))
 	var v3, v4 *C.wchar2_t
 	if dword_5d4594_1046868 == 1 {
-		v3 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(v1)))))
-		v4 = (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(v2)))))
+		v3 = guiCreatureGetName(int(v1))
+		v4 = guiCreatureGetName(int(v2))
 	} else if byte(bookPlayer().PlayerClass()) != 0 {
 		v3 = nox_xxx_spellTitle_424930(int(v1))
 		v4 = nox_xxx_spellTitle_424930(int(v2))
@@ -178,7 +178,7 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 	*memmap.PtrUint32(0x5D4594, 1047508) = 0
 	dword_5d4594_1047512 = 0
 	v9 := 2*(141/uint32(dword_5d4594_1046656)) - 2
-	allAllowed := bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096))
+	allAllowed := nox_common_gameFlags_check_40A5C0(0x2000) && !nox_common_gameFlags_check_40A5C0(4096)
 	if dword_5d4594_1046868 == 1 {
 		for i := nox_xxx_bookGetFirstCreMB_427300(); i != 0; i = nox_xxx_bookGetNextCre_427320(i) {
 			if allAllowed || bookPlayer().BeastScrollLvl[i] != 0 {
@@ -194,10 +194,10 @@ func nox_xxx_guiSpellSortList_45ADF0(a1 C.int) C.int {
 		for j := nox_xxx_spellFirstValid_424AD0(); j != 0; j = nox_xxx_spellNextValid_424AF0(j) {
 			if j != 34 && nox_xxx_playerCheckSpellClass_57AEA0(a1, C.int(j)) == 0 &&
 				(allAllowed || bookPlayer().SpellLvl[j] != 0) {
-				if bool(nox_xxx_spellHasFlags_424A50(j, 0x15000)) {
+				if nox_xxx_spellHasFlags_424A50(j, 0x15000) {
 					dword_5d4594_1047512++
 				}
-				if !bool(nox_xxx_spellHasFlags_424A50(j, 0x2000)) {
+				if !nox_xxx_spellHasFlags_424A50(j, 0x2000) {
 					cnt := *memmap.PtrUint32(0x5D4594, 1047508)
 					v1 = 1
 					*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*cnt)) = uint32(j)
@@ -477,7 +477,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 C.int, a2 C.uint, a3 C.uint) C.int {
 			return 1
 		}
 		if bookPlayer().SpellLvl[134] == 0 {
-			if !bool(nox_common_gameFlags_check_40A5C0(0x2000)) || bool(nox_common_gameFlags_check_40A5C0(4096)) {
+			if !nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096) {
 				nox_xxx_wndClearCaptureMain_46ADE0(w1)
 				nox_xxx_bookMoveToPage_45B930(C.int(nox_xxx_aNox_cfg_0_587000_132136))
 				dword_5d4594_1047528 = 0
@@ -645,7 +645,7 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 	if dword_5d4594_1046868 == 1 {
 		v5 := byte(bookPlayer().PlayerClass())
 		if v5 == 1 || v5 == 0 ||
-			(!bool(nox_common_gameFlags_check_40A5C0(0x2000)) && !bool(nox_common_gameFlags_check_40A5C0(4096)) &&
+			(!nox_common_gameFlags_check_40A5C0(0x2000) && !nox_common_gameFlags_check_40A5C0(4096) &&
 				bookPlayer().SpellLvl[134] == 0) {
 			return 0
 		}
@@ -675,7 +675,7 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 			return 1
 		}
 		dword_5d4594_1047540 = C.uint32_t(*memmap.PtrUint32(0x5D4594, uintptr(1046960+4*dword_5d4594_1046932)))
-		if !bool(nox_xxx_spellHasFlags_424A50(int(dword_5d4594_1047540), 0x15000)) {
+		if !nox_xxx_spellHasFlags_424A50(int(dword_5d4594_1047540), 0x15000) {
 			nox_xxx_bookSaveSpellForDragDrop_477640(int(dword_5d4594_1047540), 1)
 			nox_xxx_wndSetCaptureMain_46ADC0(w1)
 			nox_xxx_clientPlaySoundSpecial_452D80(793, 100)
@@ -708,7 +708,7 @@ func nox_xxx_bookWndFn_45CC10(a1 *C.uint32_t, a2 C.int, a3 C.uint) C.int {
 				nox_xxx_bookSpellDnDclear_477660()
 				return 1
 			}
-			if !bool(nox_xxx_spellHasFlags_424A50(int(dword_5d4594_1047540), 0x600)) {
+			if !nox_xxx_spellHasFlags_424A50(int(dword_5d4594_1047540), 0x600) {
 				nox_xxx_guiSpellSetCursor_45DF60(C.int(dword_5d4594_1047540), 0)
 				nox_xxx_bookSpellDnDclear_477660()
 				return 1

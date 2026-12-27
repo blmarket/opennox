@@ -92,8 +92,8 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) C.char {
 	v2 := uint32(AsObjectP(p).ObjClass)
 	ok := v2&0x400000 == 0 && uint8(AsObjectP(p).ObjFlags)&8 == 0
 	if !ok {
-		v3 := uint32(nox_xxx_getNameId_4E3AA0(internCStr("Spike")))
-		v1 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("PeriodicSpike")))
+		v3 := objectTypeIndByIDC(internCStr("Spike"))
+		v1 = objectTypeIndByIDC(internCStr("PeriodicSpike"))
 		v2 = uint32(AsObjectP(p).ObjClass)
 		v4 := AsObjectP(p).Collide
 		v5 := uint32(AsObjectP(p).TypeInd)

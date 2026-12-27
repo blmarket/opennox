@@ -70,10 +70,6 @@ extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
 extern void* nox_objectTypeGetXfer(char* id);
 extern void sub_57C490_2(char* a1);
 
-static int mg_call_xfer(uint32_t* obj, int4* bounds) {
-	int (*fn)(uint32_t*, int4*) = (int (*)(uint32_t*, int4*))(*(void**)((char*)obj + 688));
-	return fn(obj, bounds);
-}
 static size_t mg_crypt_fread(unsigned char* p, size_t sz) {
 	return nox_xxx_fileReadWrite_426AC0_file3_fread_impl(p, sz, "mapgen_host.go", 0);
 }
@@ -91,6 +87,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/opennox/opennox/v1/server/mapio"
@@ -236,7 +233,7 @@ func (legacyMapGenHost) FreeMapTemp() { nox_xxx_free_503F40() }
 func (legacyMapGenHost) SaveMap(path string, compress bool) bool {
 	s, free := alloc.CString(path)
 	defer free()
-	return nox_xxx_mapSaveMap_51E010((*C.char)(unsafe.Pointer(s)), C.int(bool2int(compress))) != 0
+	return nox_xxx_mapSaveMap_51E010((*C.char)(unsafe.Pointer(s)), bool2Cint(compress)) != 0
 }
 func (legacyMapGenHost) LoadDebugTheme(key string) {
 	s, free := alloc.CString(key)
@@ -364,7 +361,7 @@ func (legacyMapGenHost) MapReadSection(corners *mapgen.MapCorners, name string, 
 	return int(nox_xxx_mapReadSection_426EA0(unsafe.Pointer(corners), (*C.char)(unsafe.Pointer(s)), (*C.uint32_t)(unsafe.Pointer(errOut))))
 }
 func (legacyMapGenHost) CallObjectXFer(obj *server.Object, bounds *mapgen.Int4) int {
-	return int(C.mg_call_xfer((*C.uint32_t)(unsafe.Pointer(obj)), (*C.int4)(unsafe.Pointer(bounds))))
+	return ccall.CallIntPtr2(obj.Xfer, obj.CObj(), unsafe.Pointer(bounds))
 }
 func (legacyMapGenHost) PlaceLoadedObject(obj *server.Object, flags int, bounds *mapgen.Int4) {
 	legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(C.int(flags))), (*xfer.Int2)(unsafe.Pointer(bounds)))

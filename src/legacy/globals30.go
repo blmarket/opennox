@@ -114,7 +114,7 @@ func nox_xxx_netAbilityReport_4D8060(a1, a2, a3 C.int) C.int {
 	if !ok {
 		return a1
 	}
-	val := uint8(AsPlayerP(unitPlayerInfo(intPtr(a1))).SpellLvl[a2])
+	val := uint8(unitPlayerInfo(intPtr(a1)).SpellLvl[a2])
 	return netSend(pl, []byte{0xCD, byte(a2), flagged(val, a3)}, 1, true)
 }
 
@@ -133,6 +133,6 @@ func nox_xxx_netSendSpellAward_4D7F90(a1, a2 C.int, a3 C.char, a4 C.int) C.int {
 	if !ok {
 		return a1
 	}
-	val := uint8(AsPlayerP(unitPlayerInfo(intPtr(a1))).SpellLvl[a2])
+	val := uint8(unitPlayerInfo(intPtr(a1)).SpellLvl[a2])
 	return netSend(pl, []byte{111, byte(a2), val, flagged(byte(a3), a4)}, 1, true)
 }

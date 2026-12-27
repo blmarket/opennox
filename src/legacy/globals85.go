@@ -21,7 +21,7 @@ import (
 func sub_426150() {
 	// Copies the settings (at 371516, and of the game at 371380) to the ones of the server options
 	// (at 599480), in a game of 0x2000 but not 4096.
-	if !bool(nox_common_gameFlags_check_40A5C0(0x2000)) || bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if !nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096) {
 		return
 	}
 	type serverInfoRec struct {

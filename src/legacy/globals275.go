@@ -33,7 +33,6 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/server"
 )
 
 //export nox_thing_base_draw
@@ -119,7 +118,7 @@ func nox_thing_levelup_draw(a1 C.int, dr *C.nox_drawable) C.int {
 	p := memmap.PtrUint32(0x5D4594, 1313708)
 	v2 := *p
 	if v2 == 0 {
-		v2 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("RainOrbWhite")))
+		v2 = thingTypeIndByIDC(internCStr("RainOrbWhite"))
 		*p = v2
 	}
 	nox_thing_falling_sparks_draw_4B7740(C.int(v2), a1, dr)
@@ -131,7 +130,7 @@ func nox_thing_oblivion_up_draw(a1 C.int, dr *C.nox_drawable) C.int {
 	p := memmap.PtrUint32(0x5D4594, 1313712)
 	v2 := *p
 	if v2 == 0 {
-		v2 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("RainOrbBlue")))
+		v2 = thingTypeIndByIDC(internCStr("RainOrbBlue"))
 		*p = v2
 	}
 	nox_thing_falling_sparks_draw_4B7740(C.int(v2), a1, dr)
@@ -237,9 +236,9 @@ func nox_xxx_pickupGold_4F3A60_obj_pickup(a1, a2, a3 C.int) C.int {
 
 func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 	if memmap.Uint32(0x5D4594, 1064928) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1064928) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Gold")))
-		*memmap.PtrUint32(0x5D4594, 1064932) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("QuestGoldPile")))
-		*memmap.PtrUint32(0x5D4594, 1064936) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("QuestGoldChest")))
+		*memmap.PtrUint32(0x5D4594, 1064928) = thingTypeIndByIDC(internCStr("Gold"))
+		*memmap.PtrUint32(0x5D4594, 1064932) = thingTypeIndByIDC(internCStr("QuestGoldPile"))
+		*memmap.PtrUint32(0x5D4594, 1064936) = thingTypeIndByIDC(internCStr("QuestGoldChest"))
 	}
 	if a1p != nil {
 		p1 := unsafe.Pointer(a1p)
@@ -262,7 +261,7 @@ func nox_xxx_clientPickup_46C140(a1p *C.nox_drawable) {
 }
 
 func sub_4BE2C0(a1 C.int) C.int {
-	binary.LittleEndian.PutUint32((*server.Settings)(sub_416640()).AudioThreshold[:], uint32(a1))
+	binary.LittleEndian.PutUint32(getServerSettings().AudioThreshold[:], uint32(a1))
 	v1 := nox_strman_loadString_40F1D0(internCStr("AudCullDesc"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\ServOpts\\advserv.c"), 71)
 	dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1316716))

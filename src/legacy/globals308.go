@@ -74,7 +74,7 @@ func nox_xxx_updDrawColorlight_4CE390(a1 *C.uint32_t, a2 C.int) C.int {
 		if v3 >= v4-100 && v3 <= vp.Size.X+v4+100 {
 			v5 := vp.World.Min.Y
 			v6 := d.PosVec.Y
-			if v6 >= v5-100 && v6 <= vp.Size.Y+v5+100 && !bool(nox_common_gameFlags_check_40A5C0(0x200000)) {
+			if v6 >= v5-100 && v6 <= vp.Size.Y+v5+100 && !nox_common_gameFlags_check_40A5C0(0x200000) {
 				nox_xxx_colorLightAlterB0ArrayColor_4CE440(a2)
 				nox_xxx_colorLightAlterIntensity_4CE610(a2)
 				nox_xxx_colorLightAlterRadius_4CE760(a2)
@@ -505,7 +505,7 @@ func sub_4D0670(a1 *C.char) C.int {
 			v5 := sub_57AE30(&v7[0])
 			if v5 != 0 {
 				v1 = v5
-			} else if bool(nox_common_gameFlags_check_40A5C0(C.uint(v1))) {
+			} else if nox_common_gameFlags_check_40A5C0(C.uint(v1)) {
 				nox_server_parseCmdText_443C80(&v8[0], 1)
 			}
 		}

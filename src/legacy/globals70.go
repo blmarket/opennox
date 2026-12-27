@@ -82,7 +82,7 @@ func sub_4259F0() *C.int {
 // playerCounted is whether the player info pi counts: not of the observer (in a game of the flag
 // 1, when not rendering).
 func playerCounted(pi unsafe.Pointer) bool {
-	return !bool(nox_common_gameFlags_check_40A5C0(1)) || !noxflags.HasEngine(noxflags.EngineNoRendering) || AsPlayerP(pi).PlayerInd != 31
+	return !nox_common_gameFlags_check_40A5C0(1) || !noxflags.HasEngine(noxflags.EngineNoRendering) || AsPlayerP(pi).PlayerInd != 31
 }
 
 //export sub_4E4100
@@ -99,7 +99,7 @@ func sub_4E4100() C.int {
 			n++
 		}
 	}
-	return C.int(bool2int(n < 6))
+	return bool2Cint(n < 6)
 }
 
 //export sub_4E9010
@@ -117,7 +117,7 @@ func sub_4E9010() C.int {
 			}
 		}
 	}
-	return C.int(bool2int(n != 0))
+	return bool2Cint(n != 0)
 }
 
 //export sub_417B80

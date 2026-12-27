@@ -14,6 +14,11 @@ extern void* dword_5d4594_1599556;
 extern void* dword_5d4594_1599548;
 extern void* dword_5d4594_1599588;
 extern void* dword_5d4594_1599592;
+static int test_prefab_xfer(void* obj, void* bounds) {
+	*(void**)bounds = obj;
+	return -7;
+}
+static void* test_prefab_xfer_ptr(void) { return test_prefab_xfer; }
 */
 import "C"
 import "unsafe"
@@ -98,3 +103,5 @@ func g319UnsetGameFlags(flags uint32) {
 func g319CFree(p unsafe.Pointer) {
 	C.free(p)
 }
+
+func testPrefabXferPtr() unsafe.Pointer { return C.test_prefab_xfer_ptr() }

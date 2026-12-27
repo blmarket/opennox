@@ -11,7 +11,7 @@ import "unsafe"
 
 //export nox_xxx_wndProc_44E6E0
 func nox_xxx_wndProc_44E6E0(a1, a2, a3, a4 C.int) C.int {
-	return C.int(bool2int(a2 == 23))
+	return bool2Cint(a2 == 23)
 }
 
 //export sub_44E8D0
@@ -123,13 +123,13 @@ func sub_453FA0(a1, a2, a3 C.int) C.int {
 
 //export sub_454000
 func sub_454000(a1, a2 C.int) C.int {
-	return C.int(bool2int(*bitArrayWord(a1, a2)&bitArrayMask(a2) != 0))
+	return bool2Cint(*bitArrayWord(a1, a2)&bitArrayMask(a2) != 0)
 }
 
 //export sub_459DB0
 func sub_459DB0(dr *C.nox_drawable) C.int {
 	p := unsafe.Pointer(dr)
-	return C.int(bool2int(uint32(AsDrawableP(p).ObjClass)&0x400000 != 0 && uint8(AsDrawableP(p).ObjSubClass)&8 != 0))
+	return bool2Cint(uint32(AsDrawableP(p).ObjClass)&0x400000 != 0 && uint8(AsDrawableP(p).ObjSubClass)&8 != 0)
 }
 
 //export sub_45A010
@@ -180,5 +180,5 @@ func sub_45F500(a1, a2 C.int) C.int {
 
 //export nox_xxx_quickbar_45F8D0
 func nox_xxx_quickbar_45F8D0(a1, a2, a3, a4 C.int) C.int {
-	return C.int(bool2int(a2 != 8 && a2 != 12 && a2 != 16))
+	return bool2Cint(a2 != 8 && a2 != 12 && a2 != 16)
 }

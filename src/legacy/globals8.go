@@ -100,12 +100,12 @@ func sub_453660(a1 C.int) C.int {
 			}
 		}
 	}
-	return C.int(bool2int(uint8(v1)&memmap.Uint8(0x5D4594, 1045451+v2) != 0))
+	return bool2Cint(uint8(v1)&memmap.Uint8(0x5D4594, 1045451+v2) != 0)
 }
 
 //export sub_453690
 func sub_453690(a1 C.int) C.int {
-	return C.int(bool2int(uint32(a1)&memmap.Uint32(0x5D4594, 1045456) != 0))
+	return bool2Cint(uint32(a1)&memmap.Uint32(0x5D4594, 1045456) != 0)
 }
 
 //export sub_45D550

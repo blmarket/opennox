@@ -20,7 +20,7 @@ func nox_xxx_spellGetPower_4FE7B0(a1 C.int, a2p *nox_object_t) C.int {
 	// monster, else 3.
 	v2 := memmap.Uint32(0x5D4594, 1569720)
 	if v2 == 0 {
-		v2 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ImaginaryCaster")))
+		v2 = objectTypeIndByIDC(internCStr("ImaginaryCaster"))
 		*memmap.PtrUint32(0x5D4594, 1569720) = v2
 	}
 	p := unsafe.Pointer(a2p)
@@ -36,7 +36,7 @@ func nox_xxx_spellGetPower_4FE7B0(a1 C.int, a2p *nox_object_t) C.int {
 	}
 	v4 := uint32(AsObjectP(p).ObjClass)
 	if v4&4 != 0 {
-		return C.int(AsPlayerP(playerOf(p)).SpellLvl[int(a1)])
+		return C.int(unitPlayerInfo(p).SpellLvl[int(a1)])
 	}
 	if v4&2 == 0 {
 		return 3

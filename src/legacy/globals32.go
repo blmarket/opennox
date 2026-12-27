@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the units of players, and of important messages that replace others, ported to
@@ -35,16 +36,16 @@ func nox_xxx_getNextPlayerUnit_4DA7F0(obj *nox_object_t) *nox_object_t {
 	if p == nil || AsObjectP(p).ObjClass&4 == 0 {
 		return nil
 	}
-	pi := (*nox_playerInfo)(unitPlayerInfo(p))
+	pi := (*nox_playerInfo)(unitPlayerInfo(p).C())
 	return playerUnitFrom(nox_common_playerInfoGetNext_416EE0(pi))
 }
 
 //export sub_516570
 func sub_516570() C.int {
 	// Ends the chapter, for the observer (or the last player of a unit).
-	var pi unsafe.Pointer
+	var pi *server.Player
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if pi = unitPlayerInfo(unsafe.Pointer(u)); AsPlayerP(pi).PlayerInd == 31 {
+		if pi = unitPlayerInfo(unsafe.Pointer(u)); pi.PlayerInd == 31 {
 			break
 		}
 	}
@@ -52,7 +53,7 @@ func sub_516570() C.int {
 	if pi == nil {
 		return 0
 	}
-	return nox_xxx_netSendChapterEnd_4D9560(C.int(AsPlayerP(pi).PlayerInd), C.char(memmap.Uint8(0x5D4594, 2386828)), C.int(memmap.Int32(0x5D4594, 2386832)))
+	return nox_xxx_netSendChapterEnd_4D9560(C.int(pi.PlayerInd), C.char(memmap.Uint8(0x5D4594, 2386828)), C.int(memmap.Int32(0x5D4594, 2386832)))
 }
 
 //export sub_4E5450

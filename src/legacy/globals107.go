@@ -42,14 +42,14 @@ func nox_xxx_gameCaptureMagic_4FDC10(a1 C.int, a2p *nox_object_t) C.int {
 	// type GameBall of 64 and Crown (of its team) of 16, and 1 for the others. The types are found
 	// once; of no unit, 0.
 	if memmap.Uint32(0x5D4594, 1569712) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1569712) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_gameball_4FDC10()))
-		*memmap.PtrUint32(0x5D4594, 1569716) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_crown_4FDC10()))
+		*memmap.PtrUint32(0x5D4594, 1569712) = objectTypeIndByIDC(C.nox_go_str_gameball_4FDC10())
+		*memmap.PtrUint32(0x5D4594, 1569716) = objectTypeIndByIDC(C.nox_go_str_crown_4FDC10())
 	}
 	p := unsafe.Pointer(a2p)
 	if p == nil {
 		return 0
 	}
-	if !bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x80000)) || uint8(AsObjectP(p).ObjClass)&4 == 0 {
+	if !nox_xxx_spellHasFlags_424A50(int(a1), 0x80000) || uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return 1
 	}
 	if nox_common_gameFlags_check_40A5C0(32) {

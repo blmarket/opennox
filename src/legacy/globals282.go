@@ -80,7 +80,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 	case 9001:
 		sub_445C40()
 		sub_413A00(1)
-		if !bool(nox_common_gameFlags_check_40A5C0(2048)) || nox_xxx_playerAnimCheck_4372B0() != 0 {
+		if !nox_common_gameFlags_check_40A5C0(2048) || nox_xxx_playerAnimCheck_4372B0() != 0 {
 			sub_445B40()
 		} else {
 			v23 := loadStr282("GUIQuit.c:ReallyLoadMessage", `C:\NoxPost\src\client\Gui\guiquit.c`, 199)
@@ -93,7 +93,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 		v18 := uint32(AsDrawableP(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x852978, 8)))).ObjFlags)
 		if (v18 & 0x8000) == 0 {
 			sub_445C40()
-			if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+			if nox_common_gameFlags_check_40A5C0(2048) {
 				k, freeK := alloc.CString("AUTOSAVE")
 				nox_setSaveFileName_4DB130((*C.char)(unsafe.Pointer(k)))
 				freeK()
@@ -108,7 +108,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 		return 0
 	case 9003:
 		sub_445C40()
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			nox_savegame_sub_46D580()
 		} else {
 			nox_xxx_netSavePlayer_41CE00()
@@ -135,7 +135,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 		clearFlag()
 		return 0
 	case 9007:
-		if bool(nox_common_gameFlags_check_40A5C0(1)) {
+		if nox_common_gameFlags_check_40A5C0(1) {
 			v8 := nox_common_playerInfoGetByID_417040(int(nox_player_netCode_85319C))
 			nox_xxx_serverHandleClientConsole_443E90(v8, 0, nil)
 		} else {
@@ -151,7 +151,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *C.uint32_t, a2 C.int, a3 *C.int, a4 C.i
 		return 0
 	case 9009:
 		sub_445C40()
-		if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+		if nox_common_gameFlags_check_40A5C0(4096) {
 			sub_48CB10(4)
 		} else {
 			sub_48CB10(0)
@@ -169,7 +169,7 @@ func sub_445C40() {
 	qmp := uintptr(unsafe.Pointer(qm))
 	if (nox_xxx_wndGetFlags_46ADA0(C.int(qmp)) & 0x10) != 0 {
 		host := *memmap.PtrUint32(0x852978, 8)
-		if host != 0 && bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if host != 0 && nox_common_gameFlags_check_40A5C0(2048) {
 			st := AsDrawableP(unsafe.Pointer(uintptr(host))).AnimInd
 			if st == 2 || st == 1 || st == 51 {
 				return
@@ -185,7 +185,7 @@ func sub_445C40() {
 		nox_xxx_wndShowModalMB_46A8C0(qm)
 		qm.flags |= 8
 		nox_xxx_wndSetCaptureMain_46ADC0(qm)
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			v20 := loadStr282("SoloSaveLabel", `C:\NoxPost\src\client\Gui\guiquit.c`, 396)
 			v1 := nox_xxx_wndGetChildByID_46B0C0(qm, 9003)
 			sub_46AEE0(C.int(uintptr(unsafe.Pointer(v1))), C.int(uintptr(unsafe.Pointer(v20))))
@@ -213,7 +213,7 @@ func sub_445C40() {
 			if v13 != nil {
 				nox_window_set_hidden(v13, 0)
 				sub_46AEE0(C.int(uintptr(unsafe.Pointer(v13))), C.int(uintptr(memmap.PtrOff(0x5D4594, 825772))))
-				if bool(nox_common_gameFlags_check_40A5C0(49152)) || nox_xxx_getTeamCounter_417DD0() == 0 {
+				if nox_common_gameFlags_check_40A5C0(49152) || nox_xxx_getTeamCounter_417DD0() == 0 {
 					nox_xxx_wnd_46ABB0(v13, 0)
 				} else {
 					nox_xxx_wnd_46ABB0(v13, 1)
@@ -222,11 +222,11 @@ func sub_445C40() {
 				nox_window_setPos_46A9B0(v14, int(v13.off_x), int(v13.off_y+45))
 			}
 			sub_46AB20((*C.uint)(unsafe.Pointer(qm)), 220, 330)
-			if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(qm, 9007), 0)
 				nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(qm, 9003), 0)
 			}
-			if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+			if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 				nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(qm, 9007), 0)
 				nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(qm, 9005), 0)
 				nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(qm, 9003), 0)
@@ -294,7 +294,7 @@ func nox_xxx_guiServerPlayersLoad_456270(a1 C.int) C.int {
 
 	sub_456500()
 	v9 := nox_xxx_wndGetChildByID_46B0C0(w, 10504)
-	if bool(nox_common_gameFlags_check_40A5C0(128)) {
+	if nox_common_gameFlags_check_40A5C0(128) {
 		v10 := loadStr282("Title1", `C:\NoxPost\src\client\Gui\ServOpts\playrlst.c`, 631)
 		C.nox_go_window_call_94_282(C.int(uintptr(unsafe.Pointer(v9))), 16385, C.int(uintptr(unsafe.Pointer(v10))), -1)
 	}
@@ -316,20 +316,20 @@ func sub_4567C0(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 			if C.nox_go_window_call_94_282(C.int(uintptr(unsafe.Pointer(a3))), 16404, 0, 0) < 0 {
 				nox_xxx_wnd_46ABB0(w88, 0)
 				nox_xxx_wnd_46ABB0(w92, 0)
-			} else if bool(nox_common_gameFlags_check_40A5C0(0x8000)) || int8(v3.Field52>>8) < 0 {
+			} else if nox_common_gameFlags_check_40A5C0(0x8000) || int8(v3.Field52>>8) < 0 {
 				nox_xxx_wnd_46ABB0(w88, 0)
 				nox_xxx_wnd_46ABB0(w92, 0)
 			} else {
-				if bool(nox_common_gameFlags_check_40A5C0(1)) {
+				if nox_common_gameFlags_check_40A5C0(1) {
 					nox_xxx_wnd_46ABB0(w92, 1)
 				}
-				if bool(nox_common_gameFlags_check_40A5C0(128)) || *memmap.PtrUint32(0x5D4594, 1045696) == 0 {
+				if nox_common_gameFlags_check_40A5C0(128) || *memmap.PtrUint32(0x5D4594, 1045696) == 0 {
 					nox_xxx_wnd_46ABB0(w88, 1)
 				} else {
 					nox_xxx_wnd_46ABB0(w88, 0)
 				}
 			}
-			if bool(nox_common_gameFlags_check_40A5C0(1)) && bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+			if nox_common_gameFlags_check_40A5C0(1) && nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 				nox_xxx_wnd_46ABB0(w88, 0)
 			}
 		}
@@ -420,7 +420,7 @@ func sub_457010(a1 C.int, a2 *C.wchar2_t) C.int {
 	v9, freeV9 := alloc.New([56]C.wchar2_t{})
 	defer freeV9()
 	nox_wcscpy(&v9[0], a2)
-	if bool(nox_common_gameFlags_check_40A5C0(96)) || (v2.Field52&0x60) != 0 {
+	if nox_common_gameFlags_check_40A5C0(96) || (v2.Field52&0x60) != 0 {
 		v6 := byte(asTeamP(unsafe.Pointer(uintptr(uint32(a1)))).IDVal)
 		if v6 < 3 {
 			var v8 *C.wchar2_t
@@ -459,7 +459,7 @@ func sub_457230(a1 *C.wchar2_t) *C.char {
 	v8, freeV8 := alloc.New([56]C.wchar2_t{})
 	defer freeV8()
 	nox_wcscpy(&v8[0], a1)
-	if bool(nox_common_gameFlags_check_40A5C0(96)) || (v1.Field52&0x60) != 0 {
+	if nox_common_gameFlags_check_40A5C0(96) || (v1.Field52&0x60) != 0 {
 		v5 := byte(v4t.IDVal)
 		if v5 < 3 {
 			var v7 *C.wchar2_t
@@ -541,9 +541,9 @@ func nox_xxx_clientAskInfoMb_4BF050(a1p *C.nox_drawable) *C.wchar2_t {
 				if lang == 3 || lang == 5 {
 					nox_wcscat(out, loadStr282("LoreScroll", `C:\NoxPost\src\client\Gui\ToolTip.c`, 313))
 					nox_wcscat(out, wSpaceC)
-					nox_wcscat(out, (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(C.int(v24)))))))
+					nox_wcscat(out, guiCreatureGetName(int(v24)))
 				} else {
-					nox_go_swprintf_s_space_282(out, (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_guiCreatureGetName_427240(C.int(v24)))))))
+					nox_go_swprintf_s_space_282(out, guiCreatureGetName(int(v24)))
 					nox_wcscat(out, loadStr282("LoreScroll", `C:\NoxPost\src\client\Gui\ToolTip.c`, 320))
 				}
 			}
@@ -803,7 +803,7 @@ func nox_thing_blue_rain_spark_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 		v3 := *memmap.PtrUint32(0x5D4594, 1313688)
 		if v3 == 0 {
 			k, freeK := alloc.CString("WhiteSpark")
-			v3 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k))))
+			v3 = thingTypeIndByIDC((*C.char)(unsafe.Pointer(k)))
 			freeK()
 			*memmap.PtrUint32(0x5D4594, 1313688) = v3
 		}
@@ -816,8 +816,8 @@ func nox_thing_blue_rain_spark_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 				u.Field_109 = uint32(d.PosVec.Y) << 12
 				v4.Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, nil, 605))
 				u.Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1, 1611, nil, 608))
-				u.Field_112 = uint32(gameFrame()) + uint32(nox_common_randomIntMinMax_415FF0(10, 96, nil, 611))
-				u.Field_111 = uint32(gameFrame())
+				u.Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(10, 96, nil, 611))
+				u.Field_111 = gameFrame()
 			}
 			v4.ZVal = uint16(nox_common_randomIntMinMax_415FF0(5, 15, nil, 618))
 			v4.ZVal2 = 0
@@ -840,7 +840,7 @@ func nox_thing_rain_orb_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 		dword_5d4594_1313692 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k1))))
 		free1()
 		k2, free2 := alloc.CString("RainOrbBlue")
-		*memmap.PtrUint32(0x5D4594, 1313696) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k2))))
+		*memmap.PtrUint32(0x5D4594, 1313696) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(k2)))
 		free2()
 	}
 	v3 := int16(d.ZVal)
@@ -869,10 +869,10 @@ func nox_thing_rain_orb_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	}
 	if *memmap.PtrUint32(0x5D4594, 1313700) == 0 {
 		k1, free1 := alloc.CString("WhiteMoveOrb")
-		*memmap.PtrUint32(0x5D4594, 1313700) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k1))))
+		*memmap.PtrUint32(0x5D4594, 1313700) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(k1)))
 		free1()
 		k2, free2 := alloc.CString("BlueMoveOrb")
-		*memmap.PtrUint32(0x5D4594, 1313704) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(k2))))
+		*memmap.PtrUint32(0x5D4594, 1313704) = thingTypeIndByIDC((*C.char)(unsafe.Pointer(k2)))
 		free2()
 	}
 	v4 := int32(d.PosVec.X)

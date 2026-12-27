@@ -34,7 +34,7 @@ import (
 // for the C code that calls them.
 
 //export sub_460D40
-func sub_460D40() C.int { return C.int(bool2int(dword_5d4594_1049508 != 0)) }
+func sub_460D40() C.int { return bool2Cint(dword_5d4594_1049508 != 0) }
 
 //export sub_4611A0
 func sub_4611A0() C.int { return C.int(dword_5d4594_1047932) }
@@ -114,7 +114,7 @@ func sub_46A4A0() C.int { return C.int(dword_5d4594_1064868) }
 
 //export sub_4706A0
 func sub_4706A0() C.int {
-	return C.int(bool2int(dword_5d4594_1090048 != nil && dword_5d4594_1090120 != 0))
+	return bool2Cint(dword_5d4594_1090048 != nil && dword_5d4594_1090120 != 0)
 }
 
 //export nox_xxx_playerGet_470A90

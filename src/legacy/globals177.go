@@ -110,7 +110,7 @@ func nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4 C.int) C.int {
 		return 0
 	}
 	mods := (*server.ModifierInitData)(AsObjectP(intPtr(a3)).InitData)
-	if !bool(nox_xxx_CheckGameplayFlags_417DA0(1)) && a2 != 0 && uint8(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 &&
+	if !nox_xxx_CheckGameplayFlags_417DA0(1) && a2 != 0 && uint8(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 &&
 		nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1))) == 0 {
 		return 0
 	}

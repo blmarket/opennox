@@ -67,7 +67,7 @@ func nox_gui_getWindowOffs_46AA20(win *C.nox_window, px, py *C.uint) C.int {
 func sub_479680() { dword_5d4594_1098616 = 0 }
 
 //export sub_4A28B0
-func sub_4A28B0() C.int { return C.int(bool2int(dword_5d4594_1307716 != 0)) }
+func sub_4A28B0() C.int { return bool2Cint(dword_5d4594_1307716 != 0) }
 
 //export sub_4A28C0
 func sub_4A28C0(a1 C.int) C.int {
@@ -175,7 +175,7 @@ func nox_xxx_voteAddMB_506AD0(a1 *C.nox_vote_t) C.int {
 }
 
 //export sub_5071C0
-func sub_5071C0() C.int { return C.int(bool2int(dword_5d4594_1599656 != 0)) }
+func sub_5071C0() C.int { return bool2Cint(dword_5d4594_1599656 != 0) }
 
 //export sub_50E110
 func sub_50E110(a1 *C.nox_spawn_t) C.int {

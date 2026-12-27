@@ -50,18 +50,11 @@ func sub_4BD2D0(lpMem unsafe.Pointer) {
 	C.free(lpMem)
 }
 
-type audioVoiceVtable188 struct {
-	_    [8]byte
-	Free unsafe.Pointer // 2, 8
-}
-
-var _ = [1]struct{}{}[8-unsafe.Offsetof(audioVoiceVtable188{}.Free)]
-
 //export sub_4BD7A0
 func sub_4BD7A0(lpMem *C.nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr((*audioVoiceVtable188)(lpMem.field_172).Free, p)
+	ccall.CallVoidPtr((*audioVoiceVtable)(lpMem.field_172).Free, p)
 	C.free(p)
 }
 

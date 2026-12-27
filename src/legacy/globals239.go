@@ -179,7 +179,7 @@ func nox_xxx_updDrawManabombCharge_4CCAC0(a1 C.int, a2 *C.uint32_t) C.int {
 	rad := int32(nox_xxx_gamedataGetFloat_419D40(internCStr("ManaBombOutRadius")))
 	if dword_5d4594_1522956 == 0 {
 		dword_5d4594_1522956 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ManaBombOrb")))
-		*memmap.PtrUint32(0x5D4594, 1522960) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
+		*memmap.PtrUint32(0x5D4594, 1522960) = thingTypeIndByIDC(internCStr("VioletSpark"))
 	}
 	p := unsafe.Pointer(a2)
 	for i := 20; i != 0; i-- {

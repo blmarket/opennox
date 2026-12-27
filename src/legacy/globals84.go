@@ -182,7 +182,7 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	binary.LittleEndian.PutUint32(b[2:], uint32(uint8(tm.IDVal)))
 	binary.LittleEndian.PutUint32(b[6:], uint32(tm.Ind60()))
 	binary.LittleEndian.PutUint32(b[10:], uint32(tm.Lessons))
-	b[14] = uint8(bool2int(bool(nox_common_gameFlags_check_40A5C0(512))))
+	b[14] = uint8(bool2int(nox_common_gameFlags_check_40A5C0(512)))
 	b[15] = n
 	b[16] = uint8(tm.ColorInd)
 	b[17] = uint8(tm.Field68)

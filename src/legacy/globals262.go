@@ -132,13 +132,11 @@ func nox_xxx_mapTileAllowTeleport_411A90(a1 *C.float2) C.int {
 		}
 	}
 	v3 := uint32(nox_xxx_tileNFromPoint_411160(a1))
-	return C.int(bool2int(
-		v3 == memmap.Uint32(0x587000, 26516) ||
+	return bool2Cint(v3 == memmap.Uint32(0x587000, 26516) ||
 			v3 == memmap.Uint32(0x587000, 26520) ||
 			v3 == memmap.Uint32(0x587000, 26524) ||
 			v3 == memmap.Uint32(0x587000, 26528) ||
-			v3 == memmap.Uint32(0x587000, 26532),
-	))
+			v3 == memmap.Uint32(0x587000, 26532))
 }
 
 //export nox_xxx_initSinCosTables_414C90

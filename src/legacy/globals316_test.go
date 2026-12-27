@@ -9,6 +9,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/legacy/timer"
 )
 
 func TestSmallLegacyFiles316(t *testing.T) {
@@ -193,5 +194,26 @@ func TestSmallLegacyFiles316(t *testing.T) {
 	const want = "81936c3350bc7bbbae6c0df25751aeea80291ce4"
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
+	}
+}
+
+func TestVoiceUpdateCallback(t *testing.T) {
+	oldTicks, oldTimerTicks := PlatformTicks, timer.PlatformTicks
+	t.Cleanup(func() { PlatformTicks, timer.PlatformTicks = oldTicks, oldTimerTicks })
+	PlatformTicks = func() uint64 { return 1 }
+	timer.PlatformTicks = PlatformTicks
+
+	channel, voice, table := newCmem(t, 320), newCmem(t, 312), newCmem(t, 40)
+	channel.setPtr(200, voice)
+	voice.setPtr(0, channel[200:])
+	voice.set32(16, 2) // timer updated, cleared by sub_4BD840 before the callback
+	voice.set32(124, 1)
+	voice.setPtr(132, channel)
+	voice.setPtr(172, table)
+	voice.setPtr(288, newCmem(t, 4))
+	table.set32(32, uint32(uintptr(testVoiceUpdatePtr())))
+	ctest_4873C0(channel.addr(0))
+	if got := voice.u32(124); got != 42 {
+		t.Fatalf("voice update marker = %d, want 42", got)
 	}
 }

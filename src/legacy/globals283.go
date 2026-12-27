@@ -198,7 +198,7 @@ func sub_4A68C0() *C.wchar2_t {
 }
 
 func sub_4A75C0() C.int {
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		k, freeK := alloc.CString("WORKING")
 		nox_savegame_rm_4DBE10((*C.char)(unsafe.Pointer(k)), 0)
 		freeK()
@@ -246,7 +246,7 @@ func sub_4A75C0() C.int {
 		copy(info.PathBuf[C.strlen(pathPtr):], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, off)), n))
 	}
 	appendPath(171764, 7)
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		appendPath(171772, 8)
 		appendPath(171780, 2)
 	}
@@ -255,7 +255,7 @@ func sub_4A75C0() C.int {
 	v24, freeV24 := alloc.New([32]byte{})
 	defer freeV24()
 	i := C.int(0)
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		k, freeK := alloc.CString("Player.plr")
 		C.strcpy((*C.char)(unsafe.Pointer(&v24[0])), (*C.char)(unsafe.Pointer(k)))
 		freeK()
@@ -274,7 +274,7 @@ func sub_4A75C0() C.int {
 		return 0
 	}
 	C.strcat(pathPtr, (*C.char)(unsafe.Pointer(&v24[0])))
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		var mp string
 		switch player.PlayerClassVal {
 		case 0:
@@ -522,7 +522,7 @@ func sub_4710B0() C.int {
 			v3 := *memmap.PtrUint32(0x5D4594, 1096292)
 			if v3 == 0 {
 				k, freeK := alloc.CString("Quiver")
-				v3 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(k))))
+				v3 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(k)))
 				freeK()
 				*memmap.PtrUint32(0x5D4594, 1096292) = v3
 			}
@@ -573,7 +573,7 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	getTT := func(name string) uint32 {
 		s, freeS := alloc.CString(name)
 		defer freeS()
-		return uint32(nox_xxx_getTTByNameSpriteMB_44CFC0((*C.char)(unsafe.Pointer(s))))
+		return thingTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
 	}
 	sm, freeSm := alloc.CString("small")
 	dword_5d4594_1096288 = C.uint32_t(uintptr(nox_xxx_guiFontPtrByName_43F360((*C.char)(unsafe.Pointer(sm)))))
@@ -689,7 +689,7 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	}
 	sub_472280()
 	nox_xxx_guiHealthManaColorInit_470B00()
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		dword_5d4594_1096252 = 1
 	} else {
 		dword_5d4594_1096252 = 0
@@ -784,9 +784,9 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
 					*memmap.PtrUint32(0x5D4594, off+8) = 1
 					c := C.int(uint8(nox_common_randomIntMinMax_415FF0(0, 64, nil, 688)))
 					if v18 != 0 {
-						*memmap.PtrUint32(0x5D4594, off+12) = uint32(nox_color_rgb_4344A0(int(c), int(c), 255))
+						*memmap.PtrUint32(0x5D4594, off+12) = nox_color_rgb_4344A0(int(c), int(c), 255)
 					} else {
-						*memmap.PtrUint32(0x5D4594, off+12) = uint32(nox_color_rgb_4344A0(255, int(c), int(c)))
+						*memmap.PtrUint32(0x5D4594, off+12) = nox_color_rgb_4344A0(255, int(c), int(c))
 					}
 				}
 			}

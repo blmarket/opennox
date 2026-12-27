@@ -78,9 +78,9 @@ func typeIn(a1 C.int, offs ...uintptr) C.int {
 func sub_5105D0(a1 C.int) C.int {
 	// Whether the item is a gem.
 	if memmap.Uint32(0x5D4594, 2386536) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2386536) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_diamond_510540()))
-		*memmap.PtrUint32(0x5D4594, 2386544) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_emerald_510540()))
-		*memmap.PtrUint32(0x5D4594, 2386540) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_ruby_510540()))
+		*memmap.PtrUint32(0x5D4594, 2386536) = objectTypeIndByIDC(C.nox_go_str_diamond_510540())
+		*memmap.PtrUint32(0x5D4594, 2386544) = objectTypeIndByIDC(C.nox_go_str_emerald_510540())
+		*memmap.PtrUint32(0x5D4594, 2386540) = objectTypeIndByIDC(C.nox_go_str_ruby_510540())
 	}
 	return typeIn(a1, 2386536, 2386540, 2386544)
 }
@@ -92,10 +92,10 @@ func sub_510540(a1 C.int) C.int {
 		return 1
 	}
 	if memmap.Uint32(0x5D4594, 2386520) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2386520) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_diamond_510540()))
-		*memmap.PtrUint32(0x5D4594, 2386528) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_emerald_510540()))
-		*memmap.PtrUint32(0x5D4594, 2386524) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_ruby_510540()))
-		*memmap.PtrUint32(0x5D4594, 2386532) = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_ankh_510540()))
+		*memmap.PtrUint32(0x5D4594, 2386520) = objectTypeIndByIDC(C.nox_go_str_diamond_510540())
+		*memmap.PtrUint32(0x5D4594, 2386528) = objectTypeIndByIDC(C.nox_go_str_emerald_510540())
+		*memmap.PtrUint32(0x5D4594, 2386524) = objectTypeIndByIDC(C.nox_go_str_ruby_510540())
+		*memmap.PtrUint32(0x5D4594, 2386532) = objectTypeIndByIDC(C.nox_go_str_ankh_510540())
 	}
 	return 1 - typeIn(a1, 2386520, 2386524, 2386528, 2386532)
 }

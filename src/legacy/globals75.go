@@ -38,7 +38,7 @@ func sub_41B3E0(a1 C.int) C.int {
 	if obj.ObjClass&0x40 == 0x40 {
 		return 0
 	}
-	return C.int(bool2int(uint32(obj.TypeInd) != id))
+	return bool2Cint(uint32(obj.TypeInd) != id)
 }
 
 // listFree removes the items of the list, and frees them; it is the first item.

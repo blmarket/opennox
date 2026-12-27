@@ -218,8 +218,8 @@ func nox_thing_magic_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	vp := asViewportP(unsafe.Pointer(a1))
 	d := asDrawable(dr)
 	if dword_5d4594_1313804 == 0 {
-		*memmap.PtrUint32(0x5D4594, 1313808) = uint32(nox_color_rgb_4344A0(0, 200, 255))
-		*memmap.PtrUint32(0x5D4594, 1313812) = uint32(nox_color_rgb_4344A0(255, 255, 50))
+		*memmap.PtrUint32(0x5D4594, 1313808) = nox_color_rgb_4344A0(0, 200, 255)
+		*memmap.PtrUint32(0x5D4594, 1313812) = nox_color_rgb_4344A0(255, 255, 50)
 		dword_5d4594_1313804 = 1
 	}
 	v2 := int32(vp.Screen.Min.X)
@@ -246,8 +246,8 @@ func nox_thing_magic_missle_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	vp := asViewportP(unsafe.Pointer(a1))
 	d := asDrawable(dr)
 	if dword_5d4594_1313804 == 0 {
-		*memmap.PtrUint32(0x5D4594, 1313808) = uint32(nox_color_rgb_4344A0(0, 200, 255))
-		*memmap.PtrUint32(0x5D4594, 1313812) = uint32(nox_color_rgb_4344A0(255, 255, 50))
+		*memmap.PtrUint32(0x5D4594, 1313808) = nox_color_rgb_4344A0(0, 200, 255)
+		*memmap.PtrUint32(0x5D4594, 1313812) = nox_color_rgb_4344A0(255, 255, 50)
 		dword_5d4594_1313804 = 1
 	}
 	v2 := int32(vp.Screen.Min.X)
@@ -280,7 +280,7 @@ func nox_thing_magic_missle_tail_link_draw(a1 *C.uint32_t, dr *C.nox_drawable) C
 	v5 := int32(d.Deadline) - int32(gameFrame())
 	v11 := int32(vp.Screen.Min.X) - int32(vp.World.Min.X) + int32(u.Field_108)
 	if v5 > 0 {
-		v13 := int32(uint32(gameFPS()) / 3)
+		v13 := int32(gameFPS() / 3)
 		v6 := (v5 << 6) / v13
 		if v6 >= 64 {
 			v6 = 63
@@ -311,7 +311,7 @@ func nox_thing_magic_tail_link_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 	v5 := int32(d.Deadline) - int32(gameFrame())
 	v14 := int32(vp.Screen.Min.Y) - int32(int16(d.ZVal2)) - int32(int16(d.ZVal)) - int32(vp.World.Min.Y) + int32(u.Field_109)
 	if v5 > 0 {
-		fps := uint32(gameFPS())
+		fps := gameFPS()
 		v7 := int32(uint32(v5<<6) / fps)
 		if v7 >= 64 {
 			v7 = 63
@@ -340,7 +340,7 @@ func nox_xxx_playerCanCarryItem_513B00(a1p, a2p *C.nox_object_t) {
 	a2 := uintptr(unsafe.Pointer(a2p))
 	if *memmap.PtrUint32(0x5D4594, 2386856) == 0 {
 		k, freeK := alloc.CString("Glyph")
-		*memmap.PtrUint32(0x5D4594, 2386856) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(k))))
+		*memmap.PtrUint32(0x5D4594, 2386856) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(k)))
 		freeK()
 	}
 	a1obj := asObjectS(a1p)
@@ -752,7 +752,7 @@ func nox_xxx_guiSpelllistLoad_453850(a1 C.int) C.int {
 	wbuf, freeWbuf := alloc.New([64]C.wchar2_t{})
 	defer freeWbuf()
 	for i := C.int(1); i < 137; i++ {
-		if !bool(nox_xxx_spellIsValid_424B50(int(i))) {
+		if !nox_xxx_spellIsValid_424B50(int(i)) {
 			continue
 		}
 		flags := uint32(nox_xxx_spellFlags_424A70(int(i)))
@@ -795,7 +795,7 @@ func nox_xxx_guiSpelllistLoad_453850(a1 C.int) C.int {
 	C.nox_go_window_call_94_280(C.int(dword_5d4594_1045508), 16409, v10, 0)
 	sub_454040((*C.uint32_t)(memmap.PtrOff(0x5D4594, 1045488)))
 	sub_454120()
-	if !bool(nox_common_gameFlags_check_40A5C0(1)) || bool(nox_common_gameFlags_check_40A5C0(49152)) {
+	if !nox_common_gameFlags_check_40A5C0(1) || nox_common_gameFlags_check_40A5C0(49152) {
 		sub_46AD20((*C.uint)(unsafe.Pointer(w)), 1115, 1133, 0)
 	}
 	return C.int(dword_5d4594_1045484)
@@ -835,7 +835,7 @@ func sub_453C00(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 					v8 := int32(nox_xxx_spellByTitle_424960((*C.wchar2_t)(unsafe.Pointer(&rows[v6].Text[0]))))
 					if v8 != 0 {
 						if v4 == 1115 {
-							if (!bool(nox_common_gameFlags_check_40A5C0(64)) && (v20.Field52&0x40) == 0) || v8 != 132 {
+							if (!nox_common_gameFlags_check_40A5C0(64) && (v20.Field52&0x40) == 0) || v8 != 132 {
 								sub_453FA0(C.int(uintptr(memmap.PtrOff(0x5D4594, 1045488))), C.int(v8), 1)
 							}
 						} else {
@@ -883,7 +883,7 @@ func sub_453C00(a1, a2 C.int, a3 *C.int, a4 C.int) C.int {
 		a3w := (*C.nox_window)(unsafe.Pointer(a3))
 		if allowed {
 			v15 := (*server.Settings2)(unsafe.Pointer(sub_4165B0()))
-			if (bool(nox_common_gameFlags_check_40A5C0(64)) || (v15.Field52&0x40) != 0) && v13 == 132 {
+			if (nox_common_gameFlags_check_40A5C0(64) || (v15.Field52&0x40) != 0) && v13 == 132 {
 				a3w.draw_data.field_0 ^= 4
 				k1, free1 := alloc.CString("plyrspel.c:Illegal")
 				v18 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k1)), nil, nil, 226)

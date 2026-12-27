@@ -638,7 +638,7 @@ func Sub_4EF660(a1 *server.Object) {
 	sub_4EF660(asObjectC(a1))
 }
 func Sub_4DBA30(a1 bool) {
-	sub_4DBA30(C.int(bool2int(a1)))
+	sub_4DBA30(bool2Cint(a1))
 }
 func Nox_xxx_isUnit_4E5B50(a1 *server.Object) int {
 	return int(nox_xxx_isUnit_4E5B50(asObjectC(a1)))

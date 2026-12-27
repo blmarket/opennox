@@ -62,7 +62,7 @@ func nox_xxx_gamePlayIsAnyPlayers_40A8A0() C.int {
 	// Whether more than one player (of a unit, not eliminated, of the flags 1 and 0x20 at 3680),
 	// or team (of such players), is playing.
 	n := 0
-	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if !nox_xxx_CheckGameplayFlags_417DA0(4) {
 		for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
 			p := unsafe.Pointer(pi)
 			if AsPlayerP(p).PlayerUnit != nil {
@@ -71,7 +71,7 @@ func nox_xxx_gamePlayIsAnyPlayers_40A8A0() C.int {
 				}
 			}
 		}
-		return C.int(bool2int(n > 1))
+		return bool2Cint(n > 1)
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
 		id := C.uchar(uint8(asTeamP(unsafe.Pointer(t)).IDVal))
@@ -85,7 +85,7 @@ func nox_xxx_gamePlayIsAnyPlayers_40A8A0() C.int {
 			}
 		}
 	}
-	return C.int(bool2int(n > 1))
+	return bool2Cint(n > 1)
 }
 
 //export nox_xxx_teamAssignFlags_418640

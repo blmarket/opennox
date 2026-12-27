@@ -115,12 +115,12 @@ func sub_4D76F0() C.int {
 //export nox_xxx_bookCreatureTest_4D70C0
 func nox_xxx_bookCreatureTest_4D70C0(a1 C.int) C.int {
 	// Whether the book of the creature a1 is allowed: all of them, for 4096.
-	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(4096)) || a1 != 37 && a1 != 38 && a1 != 40 && a1 != 39))
+	return bool2Cint(nox_common_gameFlags_check_40A5C0(4096) || a1 != 37 && a1 != 38 && a1 != 40 && a1 != 39)
 }
 
 //export sub_4D7100
 func sub_4D7100(a1 C.int) C.int {
-	return C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(4096)) || a1 != 111 && a1 != 112 && a1 != 114 && a1 != 113))
+	return bool2Cint(nox_common_gameFlags_check_40A5C0(4096) || a1 != 111 && a1 != 112 && a1 != 114 && a1 != 113)
 }
 
 //export nox_game_getQuestStage_4E3CC0
@@ -152,5 +152,5 @@ func sub_4E8E50() *C.uchar {
 func sub_4E6BD0(a1 C.int) C.int {
 	// Whether the object has a value at 556, of a frame (at 536) of now or the last one.
 	p := intPtr(a1)
-	return C.int(bool2int(AsObjectP(p).HealthData != nil && gameFrame()-AsObjectP(p).Frame134 <= 1))
+	return bool2Cint(AsObjectP(p).HealthData != nil && gameFrame()-AsObjectP(p).Frame134 <= 1)
 }

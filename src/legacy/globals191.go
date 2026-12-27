@@ -19,7 +19,7 @@ func nox_xxx_mapInfoSetKotr_4180D0() C.int {
 	// marked on the minimaps of all the players; of no flag 4, it deletes the crowns of teams, and
 	// marks the others. Whether any crown.
 	if memmap.Uint32(0x5D4594, 527652) == 0 {
-		*memmap.PtrUint32(0x5D4594, 527652) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Crown")))
+		*memmap.PtrUint32(0x5D4594, 527652) = objectTypeIndByIDC(internCStr("Crown"))
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; {
 		next := nox_server_getNextObject_4DA7A0(o)
@@ -39,7 +39,7 @@ func nox_xxx_mapInfoSetKotr_4180D0() C.int {
 			found = true
 			(*mapItemUpdate)(AsObjectP(p).UpdateData).Field4 = 0
 			team := uint8(AsObjectP(p).TeamVal.ID)
-			if (team != 0) != bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+			if (team != 0) != nox_xxx_CheckGameplayFlags_417DA0(4) {
 				nox_xxx_delayedDeleteObject_4E5CC0(o)
 				sub_4EC6A0(C.int(uintptr(p)))
 			} else if team == 0 {
@@ -51,7 +51,7 @@ func nox_xxx_mapInfoSetKotr_4180D0() C.int {
 		}
 		o = next
 	}
-	return C.int(bool2int(found))
+	return bool2Cint(found)
 }
 
 //export nox_xxx_toggleAllTeamFlags_418690

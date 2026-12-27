@@ -60,11 +60,6 @@
 
 void nox_exit(int exitCode);
 
-static void memset32(uint32_t* x, uint32_t y, size_t z) {
-	while (z--)
-		*x++ = y;
-}
-
 static float COERCE_FLOAT(uint32_t x) { return *(float*)&x; }
 
 /* 293 */

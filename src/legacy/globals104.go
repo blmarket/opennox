@@ -33,7 +33,7 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *C.int) *C.int {
 	}
 	id := memmap.Uint32(0x5D4594, 1564960)
 	if id == 0 {
-		id = uint32(nox_xxx_getNameId_4E3AA0(C.nox_go_str_teambase_4E4990()))
+		id = objectTypeIndByIDC(C.nox_go_str_teambase_4E4990())
 		*memmap.PtrUint32(0x5D4594, 1564960) = id
 	}
 	if uint32(AsObjectP(p).ObjClass)&0x13001000 == 0 && uint32(AsObjectP(p).TypeInd) != id {

@@ -119,8 +119,8 @@ func nox_thing_undead_killer_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 	p1 := unsafe.Pointer(a1)
 	p2 := unsafe.Pointer(dr)
 	if *memmap.PtrUint32(0x5D4594, 1313728) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1313736) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("WhiteOrb")))
-		*memmap.PtrUint32(0x5D4594, 1313732) = uint32(nox_color_rgb_4344A0(100, 100, 255))
+		*memmap.PtrUint32(0x5D4594, 1313736) = thingTypeIndByIDC(internCStr("WhiteOrb"))
+		*memmap.PtrUint32(0x5D4594, 1313732) = nox_color_rgb_4344A0(100, 100, 255)
 		*memmap.PtrUint32(0x5D4594, 1313728) = 1
 	}
 	if gameFrame()-AsDrawableP(p2).AnimStart <= 0x46 {
@@ -178,7 +178,7 @@ func nox_xxx_loadGuides_427070() C.int {
 		if C.strcmp(v2.name, internCStr("Bomber")) == 0 {
 			g.TypeID = 0
 		} else {
-			g.TypeID = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(namePtr))
+			g.TypeID = thingTypeIndByIDC(namePtr)
 		}
 		nox_go_sprintf_277_s(v13, internCStr("creature_desc:%s"), namePtr)
 		v3 := nox_strman_loadString_40F1D0(v13, nil, internCStr("C:\\NoxPost\\src\\common\\Magic\\ComGuide.c"), 65)
@@ -217,7 +217,7 @@ func nox_xxx_loadGuides_427070() C.int {
 
 func sub_4CCEA0(a1 *C.uint32_t, a2 C.int) {
 	if *memmap.PtrUint32(0x5D4594, 1522964) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1522964) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Spark")))
+		*memmap.PtrUint32(0x5D4594, 1522964) = thingTypeIndByIDC(internCStr("Spark"))
 	}
 	v2 := unsafe.Pointer(a1)
 	v3 := int32(uint32(AsDrawableP(v2).PosVec.Y)) - int32(AsDrawableP(v2).Field_9)
@@ -401,8 +401,8 @@ func nox_thing_harpoon_rope_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 		v8 := int32(binary.LittleEndian.Uint16(drawableEffectBytes(p2)[11:])) - v5
 		a2a.field_0 = C.int(v3 + v7)
 		a2a.field_4 = C.int(v8 + v6 - 20)
-		*memmap.PtrUint32(0x5D4594, 1312492) = uint32(nox_color_rgb_4344A0(144, 104, 64))
-		*memmap.PtrUint32(0x5D4594, 1312496) = uint32(nox_color_rgb_4344A0(24, 16, 0))
+		*memmap.PtrUint32(0x5D4594, 1312492) = nox_color_rgb_4344A0(144, 104, 64)
+		*memmap.PtrUint32(0x5D4594, 1312496) = nox_color_rgb_4344A0(24, 16, 0)
 		sub_4B63B0(a1a, a2a)
 		return 1
 	}
@@ -433,8 +433,8 @@ func nox_thing_harpoon_rope_draw(a1 *C.int, dr *C.nox_drawable) C.int {
 		a1a.field_0 += C.int(*memmap.PtrInt32(0x587000, 175864+8*dir))
 		a1a.field_4 += C.int(*memmap.PtrInt32(0x587000, 175868+8*dir))
 		a2a.field_4 -= 8
-		*memmap.PtrUint32(0x5D4594, 1312492) = uint32(nox_color_rgb_4344A0(144, 104, 64))
-		*memmap.PtrUint32(0x5D4594, 1312496) = uint32(nox_color_rgb_4344A0(24, 16, 0))
+		*memmap.PtrUint32(0x5D4594, 1312492) = nox_color_rgb_4344A0(144, 104, 64)
+		*memmap.PtrUint32(0x5D4594, 1312496) = nox_color_rgb_4344A0(24, 16, 0)
 		sub_4B63B0(a1a, a2a)
 	}
 	return 1

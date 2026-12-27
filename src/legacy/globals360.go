@@ -10,17 +10,17 @@ func nox_xxx_netSendFxAllCli_523030(pos *C.float2, data unsafe.Pointer, size C.i
 	for unit := nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
 		camera := unsafe.Pointer(unit)
 		pl := unitPlayerInfo(camera)
-		if uint8(AsPlayerP(pl).Field3680)&3 != 0 {
-			if watched := unsafe.Pointer(AsPlayerP(pl).CameraFollowObj); watched != nil {
+		if uint8(pl.Field3680)&3 != 0 {
+			if watched := unsafe.Pointer(pl.CameraFollowObj); watched != nil {
 				camera = watched
 			}
 		}
 		x, y := float64(AsObjectP(camera).PosVec.X), float64(AsObjectP(camera).PosVec.Y)
-		dx, dy := float64(AsPlayerP(pl).Field10)+50, float64(AsPlayerP(pl).Field12)+50
+		dx, dy := float64(pl.Field10)+50, float64(pl.Field12)+50
 		// The original stores three edges as floats and compares the right
 		// edge in double precision. Points directly on an edge are excluded.
 		if pos.field_0 > C.float(x-dx) && float64(pos.field_0) < x+dx && pos.field_4 > C.float(y-dy) && pos.field_4 < C.float(y+dy) {
-			nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pl).PlayerInd), 1, (*C.uchar)(data), int(size))
+			nox_netlist_addToMsgListCli_40EBC0(int(pl.PlayerInd), 1, (*C.uchar)(data), int(size))
 		}
 	}
 	return 0

@@ -116,8 +116,12 @@ func init() {
 	server.RegisterModifEngageEffect("RegenerationDisengage", C.sub_4E0170, nil)
 }
 
+func modifGetDescById(a1 int32) *server.ModifierEff {
+	return GetServer().S().Modif.Nox_xxx_modifGetDescById413330(int(a1))
+}
+
 func nox_xxx_modifGetDescById_413330(a1 int32) unsafe.Pointer {
-	return GetServer().S().Modif.Nox_xxx_modifGetDescById413330(int(a1)).C()
+	return modifGetDescById(a1).C()
 }
 
 func nox_xxx_modifGetIdByName_413290(name *C.char) int32 {

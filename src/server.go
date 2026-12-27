@@ -479,7 +479,7 @@ func (s *Server) updateRemotePlayers() error {
 }
 
 func (s *Server) nox_xxx_secretWallCheckUnits_517F00(rect types.Rectf, fnc func(it unsafe.Pointer)) {
-	for it := (*server.SecretWallData)(nox_xxx_wallSecretGetFirstWall_410780()); it != nil; it = it.Next {
+	for it := nox_xxx_wallSecretGetFirstWall_410780(); it != nil; it = it.Next {
 		x := float64(it.X * common.GridStep)
 		y := float64(it.Y * common.GridStep)
 		if x > float64(rect.Min.X) && x < float64(rect.Max.X) &&

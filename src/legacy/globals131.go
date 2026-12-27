@@ -40,14 +40,14 @@ func sub_44D040(i C.int) C.int {
 func sub_44D060(a1 C.int) C.int {
 	// Whether the type a1 of things is of the class 0x400000 (at 32), and of the subclasses 0x18 (at 36).
 	t := nox_get_thing(int(a1))
-	return C.int(bool2int(t != nil && uint32(t.pri_class)&0x400000 != 0 && uint8(t.sub_class)&0x18 != 0))
+	return bool2Cint(t != nil && uint32(t.pri_class)&0x400000 != 0 && uint8(t.sub_class)&0x18 != 0)
 }
 
 //export sub_44D090
 func sub_44D090(a1 C.int) C.int {
 	// Whether the type a1 of things is of the classes 0x20400000 (at 32).
 	t := nox_get_thing(int(a1))
-	return C.int(bool2int(t != nil && uint32(t.pri_class)&0x20400000 != 0))
+	return bool2Cint(t != nil && uint32(t.pri_class)&0x20400000 != 0)
 }
 
 //export sub_46AEE0

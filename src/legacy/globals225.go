@@ -88,6 +88,6 @@ func sub_48E480(a1, a2 *C.nox_chat_bubble_t) C.int {
 	v4 := v2 + v3 + uint32(a1.width)
 	v5 := int32(v2 + uint32(a1.y) + uint32(a1.height))
 	v8 := uint32(a2.y)
-	return C.int(bool2int(v3-v2 < v2+uint32(a2.x)+uint32(a2.width) && v4 > uint32(a2.x)-v2 &&
-		v7 < v2+v8+uint32(a2.height) && v5 > int32(v8-v2)))
+	return bool2Cint(v3-v2 < v2+uint32(a2.x)+uint32(a2.width) && v4 > uint32(a2.x)-v2 &&
+		v7 < v2+v8+uint32(a2.height) && v5 > int32(v8-v2))
 }

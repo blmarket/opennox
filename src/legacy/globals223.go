@@ -78,7 +78,7 @@ func nox_xxx_prepareLightningEffects_4BAB30() C.int {
 		{1316504, 40, 225, 40},
 		{1316480, 150, 220, 150},
 	} {
-		*memmap.PtrUint32(0x5D4594, c.off) = uint32(nox_color_rgb_4344A0(c.r, c.g, c.b))
+		*memmap.PtrUint32(0x5D4594, c.off) = nox_color_rgb_4344A0(c.r, c.g, c.b)
 	}
 	var res int
 	for i, name := range []string{"BlueSpark", "YellowSpark", "GreenSpark"} {
@@ -119,7 +119,7 @@ func nox_xxx_client_57B400(a1 C.int) C.int {
 	// 1.
 	v1 := memmap.Uint32(0x5D4594, 2523876)
 	if v1 == 0 {
-		v1 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("Glyph")))
+		v1 = thingTypeIndByIDC(internCStr("Glyph"))
 		*memmap.PtrUint32(0x5D4594, 2523876) = v1
 	}
 	if dword_8531A0_2576 == 0 {

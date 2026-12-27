@@ -45,7 +45,7 @@ func sub_40A770() C.int {
 		return uint8(AsPlayerP(pi).Field3680)&1 == 0 && (AsPlayerP(pi).PlayerInd != 31 || !noxflags.HasEngine(noxflags.EngineNoRendering))
 	}
 	n := 0
-	if !bool(nox_xxx_CheckGameplayFlags_417DA0(4)) {
+	if !nox_xxx_CheckGameplayFlags_417DA0(4) {
 		for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
 			if alive(unsafe.Pointer(pi)) {
 				n++

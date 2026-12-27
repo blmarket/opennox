@@ -22,7 +22,7 @@ func nox_xxx_playerInitColors_461460(pl *nox_playerInfo) {
 	p := AsPlayerP(unsafe.Pointer(pl))
 	c := &p.Info().Colors
 	rgb := func(col types.RGB) uint32 {
-		return uint32(nox_color_rgb_4344A0(int(col.R), int(col.G), int(col.B)))
+		return nox_color_rgb_4344A0(int(col.R), int(col.G), int(col.B))
 	}
 	p.Colors.Hair = rgb(c.Hair)
 	p.Colors.Skin = rgb(c.Skin)
@@ -43,17 +43,17 @@ func sub_461520() *C.char {
 
 //export nox_xxx_bookSetColor_45AC40
 func nox_xxx_bookSetColor_45AC40() C.int {
-	*memmap.PtrUint32(0x5D4594, 1046880) = uint32(nox_color_rgb_4344A0(15, 15, 15))
+	*memmap.PtrUint32(0x5D4594, 1046880) = nox_color_rgb_4344A0(15, 15, 15)
 	res := nox_color_rgb_4344A0(115, 100, 100)
-	*memmap.PtrUint32(0x5D4594, 1046884) = uint32(res)
+	*memmap.PtrUint32(0x5D4594, 1046884) = res
 	return C.int(res)
 }
 
 //export nox_xxx_colorInit_4C4FD0
 func nox_xxx_colorInit_4C4FD0() C.int {
-	*memmap.PtrUint32(0x5D4594, 1321536) = uint32(nox_color_rgb_4344A0(255, 200, 255))
-	*memmap.PtrUint32(0x5D4594, 1321796) = uint32(nox_color_rgb_4344A0(255, 0, 255))
+	*memmap.PtrUint32(0x5D4594, 1321536) = nox_color_rgb_4344A0(255, 200, 255)
+	*memmap.PtrUint32(0x5D4594, 1321796) = nox_color_rgb_4344A0(255, 0, 255)
 	res := nox_color_rgb_4344A0(100, 40, 100)
-	*memmap.PtrUint32(0x5D4594, 1321532) = uint32(res)
+	*memmap.PtrUint32(0x5D4594, 1321532) = res
 	return C.int(res)
 }

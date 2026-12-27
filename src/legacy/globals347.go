@@ -328,7 +328,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 			csR1, freeR1 := alloc.CString("Replenishment1")
 			v16 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
 			freeR1()
-			v76.Modifiers[2] = (*server.ModifierEff)(nox_xxx_modifGetDescById_413330(v16))
+			v76.Modifiers[2] = modifGetDescById(v16)
 			v76.Modifiers[3] = nil
 			v76.Field16 = 0
 			nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(v76)))

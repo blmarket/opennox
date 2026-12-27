@@ -38,5 +38,5 @@ func sub_507000(a1 *C.nox_vote_t) C.int {
 			n++
 		}
 	}
-	return C.int(bool2int(uint32(a1.count) >= n-1 && a1.count >= 2))
+	return bool2Cint(uint32(a1.count) >= n-1 && a1.count >= 2)
 }

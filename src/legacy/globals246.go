@@ -144,21 +144,21 @@ func sub_4B5CD0() C.int {
 	// is the last color.
 	for i := 0; i < 64; i++ {
 		v := int(uint8(int8(-i) / 63))
-		*memmap.PtrUint32(0x5D4594, uintptr(1312500+4*i)) = uint32(nox_color_rgb_4344A0(v/3, 3*v/5, v))
+		*memmap.PtrUint32(0x5D4594, uintptr(1312500+4*i)) = nox_color_rgb_4344A0(v/3, 3*v/5, v)
 	}
 	for i := 0; i < 32; i++ {
 		v := 255 * i / 32
-		*memmap.PtrUint32(0x5D4594, uintptr(1312756+4*i)) = uint32(nox_color_rgb_4344A0(v, v, 0))
-		*memmap.PtrUint32(0x5D4594, uintptr(1312884+4*i)) = uint32(nox_color_rgb_4344A0(255, 255-v, 0))
+		*memmap.PtrUint32(0x5D4594, uintptr(1312756+4*i)) = nox_color_rgb_4344A0(v, v, 0)
+		*memmap.PtrUint32(0x5D4594, uintptr(1312884+4*i)) = nox_color_rgb_4344A0(255, 255-v, 0)
 	}
 	for i := 0; i < 64; i++ {
 		v := 255 * i / 63
-		*memmap.PtrUint32(0x5D4594, uintptr(1313012+4*i)) = uint32(nox_color_rgb_4344A0(v, v, v))
+		*memmap.PtrUint32(0x5D4594, uintptr(1313012+4*i)) = nox_color_rgb_4344A0(v, v, v)
 	}
-	var res C.uint32_t
+	var res uint32
 	for i := 0; i < 64; i++ {
 		res = nox_color_rgb_4344A0(255*i/63, 50, 50)
-		*memmap.PtrUint32(0x5D4594, uintptr(1313268+4*i)) = uint32(res)
+		*memmap.PtrUint32(0x5D4594, uintptr(1313268+4*i)) = res
 	}
 	return C.int(res)
 }

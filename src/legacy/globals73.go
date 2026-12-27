@@ -46,7 +46,7 @@ func sub_551BF0() {
 		C.nox_go_str_smallfist_551BF0(), C.nox_go_str_mediumfist_551BF0(),
 		C.nox_go_str_largefist_551BF0(), C.nox_go_str_meteor_551BF0(),
 	} {
-		*memmap.PtrUint32(0x5D4594, uintptr(2491792+4*i)) = uint32(nox_xxx_getNameId_4E3AA0(name))
+		*memmap.PtrUint32(0x5D4594, uintptr(2491792+4*i)) = objectTypeIndByIDC(name)
 	}
 	*memmap.PtrUint32(0x5D4594, 2491808) = 1
 }

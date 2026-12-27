@@ -85,7 +85,7 @@ func nox_xxx_collideArrow_4EB490(a1, a2 C.int) {
 	nox_xxx_unitGetStrength_4F9FD0(C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p1).ObjOwner)))))
 	if memmap.Uint32(0x5D4594, 1568000) == 0 {
 		cs, freeCs := alloc.CString("ArcherBolt")
-		*memmap.PtrUint32(0x5D4594, 1568000) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		*memmap.PtrUint32(0x5D4594, 1568000) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 	}
 	if uint32(AsObjectP(p2).ObjFlags)&0x8000 != 0 {
@@ -241,10 +241,10 @@ func nox_xxx_collideHomeBase_4EBB80(a1, a2 C.int) C.short {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
 	cs1, freeCs1 := alloc.CString("GameBall")
-	v2 := uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs1))))
+	v2 := objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs1)))
 	freeCs1()
 	cs2, freeCs2 := alloc.CString("GameBallStart")
-	v3 := uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs2))))
+	v3 := objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs2)))
 	freeCs2()
 	v14 := v3
 	if a2 != 0 {

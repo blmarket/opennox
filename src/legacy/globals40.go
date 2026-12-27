@@ -78,9 +78,9 @@ func sub_4E7540(a1, a2 *nox_object_t) {
 		return
 	}
 	pi := unitPlayerInfo(p2)
-	AsPlayerP(pi).Field3604 = uint32(AsPlayerP(unitPlayerInfo(p1)).PlayerInd)
-	(*playerField3608_40)(pi).Field3608 = gameFrame()
-	AsPlayerP(pi).Field3600 = 1
+	pi.Field3604 = uint32(unitPlayerInfo(p1).PlayerInd)
+	(*playerField3608_40)(pi.C()).Field3608 = gameFrame()
+	pi.Field3600 = 1
 }
 
 //export sub_4EB9B0
@@ -116,7 +116,7 @@ func tableHas(off uintptr, a1 C.int) bool {
 
 //export sub_4F2530
 func sub_4F2530(a1 C.int) C.int {
-	return C.int(bool2int(tableHas(207796, a1) && a1 != 0))
+	return bool2Cint(tableHas(207796, a1) && a1 != 0)
 }
 
 //export sub_4F24E0
@@ -124,7 +124,7 @@ func sub_4F24E0(a1 C.int) C.int {
 	if !tableHas(207108, a1) {
 		return 0
 	}
-	return C.int(bool2int(a1 != 0 && a1 != 34 && a1 != 27 && a1 != 9 && a1 != 41))
+	return bool2Cint(a1 != 0 && a1 != 34 && a1 != 27 && a1 != 9 && a1 != 41)
 }
 
 //export sub_4ECC00

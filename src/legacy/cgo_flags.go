@@ -28,16 +28,16 @@ func nox_common_gameFlags_getVal_40A5B0() C.uint {
 	return C.uint(noxflags.GetGame())
 }
 
-func nox_common_gameFlags_check_40A5C0(f C.uint) C.bool {
-	return C.bool(noxflags.HasGame(noxflags.GameFlag(f)))
+func nox_common_gameFlags_check_40A5C0(f C.uint) bool {
+	return noxflags.HasGame(noxflags.GameFlag(f))
 }
 
 func nox_xxx_GetGameplayFlags_417D90() int {
 	return int(noxflags.GetGamePlay())
 }
 
-func nox_xxx_CheckGameplayFlags_417DA0(v int) C.bool {
-	return C.bool(noxflags.HasGamePlay(noxflags.GameplayFlag(v)))
+func nox_xxx_CheckGameplayFlags_417DA0(v int) bool {
+	return noxflags.HasGamePlay(noxflags.GameplayFlag(v))
 }
 
 func nox_xxx_SetGameplayFlag_417D50(v int) {

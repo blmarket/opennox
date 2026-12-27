@@ -64,7 +64,7 @@ func nox_xxx_monstersAllBelongToHost_4DB6A0() {
 	}
 	loc := memmap.PtrUint32(0x5D4594, 1563124)
 	if *loc == 0 {
-		*loc = uint32(nox_xxx_getNameId_4E3AA0(internCStr("SaveGameLocation")))
+		*loc = objectTypeIndByIDC(internCStr("SaveGameLocation"))
 	}
 	v2 := nox_server_getFirstObject_4DA790()
 	for ; v2 != nil; v2 = nox_server_getNextObject_4DA7A0(v2) {

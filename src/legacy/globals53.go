@@ -34,7 +34,7 @@ func sub_51A950() C.int {
 func nox_xxx_mobGetMoveAttemptTime_534810(a1 *nox_object_t) C.int {
 	// Whether the monster moved (of the frame at 508 of its data) for less than 3 seconds.
 	ud := AsObjectP(unsafe.Pointer(a1)).UpdateData
-	return C.int(bool2int(gameFrame()-asMonsterUpdate(ud).Field127 < 3*gameFPS()))
+	return bool2Cint(gameFrame()-asMonsterUpdate(ud).Field127 < 3*gameFPS())
 }
 
 //export nox_xxx_mapLoadRequired_4DCC80

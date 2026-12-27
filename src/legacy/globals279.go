@@ -98,8 +98,8 @@ func nox_xxx_makeLightningParticles_4999D0(a1 C.int, a2, a3 *C.int2) C.int {
 					u.Field_109 = uint32(v10 << 12)
 					d.Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, nil, 458))
 					u.Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1, 3000, nil, 461))
-					u.Field_112 = uint32(gameFrame()) + uint32(nox_common_randomIntMinMax_415FF0(5, 20, nil, 464))
-					u.Field_111 = uint32(gameFrame())
+					u.Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(5, 20, nil, 464))
+					u.Field_111 = gameFrame()
 				}
 				d.ZVal = uint16(nox_common_randomIntMinMax_415FF0(15, 30, nil, 471))
 				d.VelZ = int8(nox_common_randomIntMinMax_415FF0(-4, 4, nil, 472))
@@ -129,8 +129,8 @@ func sub_49A150(a1 *C.int2, a2 C.int, a3 C.uchar) C.int {
 					u.Field_109 = uint32(d.PosVec.Y) << 12
 					d.Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, nil, 822))
 					u.Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1, int(v3), nil, 825))
-					u.Field_112 = uint32(gameFrame()) + uint32(nox_common_randomIntMinMax_415FF0(int(v5), 96, nil, 828))
-					u.Field_111 = uint32(gameFrame())
+					u.Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(int(v5), 96, nil, 828))
+					u.Field_111 = gameFrame()
 				}
 				d.ZVal = uint16(nox_common_randomIntMinMax_415FF0(5, 15, nil, 834))
 				d.ZVal2 = 0
@@ -174,14 +174,14 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 	v7 := obj.UpdateDataPlayer()
 	pInfo := v7.Player
 	curLvl := pInfo.SpellLvl[v6]
-	if (bool(nox_common_gameFlags_check_40A5C0(6144)) && curLvl == 3) || curLvl == 5 {
+	if (nox_common_gameFlags_check_40A5C0(6144) && curLvl == 3) || curLvl == 5 {
 		k, freeK := alloc.CString("MaxSpellLevel")
 		v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 351)
 		freeK()
 		nox_go_netSendLineMessage_279(C.int(a1), v8)
 		return 0
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		switch v6 {
 		case 19, 34, 45, 46, 47, 48, 49, 117, 118, 119, 120, 121, 122, 123, 124, 125, 134:
 			if pInfo.SpellLvl[v6] != 0 {
@@ -198,7 +198,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		lvl = 5
 	}
 	pInfo.SpellLvl[v6] = lvl
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		pInfo = v7.Player
 		if pInfo.SpellLvl[v6] > 3 {
 			pInfo.SpellLvl[v6] = 3
@@ -211,16 +211,16 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 	nox_xxx_playerAwardSpellProtectionCRC_56FCE0(C.int(pInfo.Prot4636), a2, C.int(pInfo.SpellLvl[v6]))
 
 	var v20 C.int
-	if bool(nox_xxx_spellHasFlags_424A50(int(a2), 4096)) {
+	if nox_xxx_spellHasFlags_424A50(int(a2), 4096) {
 		v20 = 0x2000
-	} else if bool(nox_xxx_spellHasFlags_424A50(int(a2), 0x4000)) {
+	} else if nox_xxx_spellHasFlags_424A50(int(a2), 0x4000) {
 		v20 = 0x8000
-	} else if bool(nox_xxx_spellHasFlags_424A50(int(a2), 0x10000)) {
+	} else if nox_xxx_spellHasFlags_424A50(int(a2), 0x10000) {
 		v20 = 0x20000
 	}
 	if v20 != 0 {
 		for v11 := C.int(1); v11 < 137; v11++ {
-			if bool(nox_xxx_spellHasFlags_424A50(int(v11), int(v20))) && bool(nox_xxx_spellIsValid_424B50(int(v11))) {
+			if nox_xxx_spellHasFlags_424A50(int(v11), int(v20)) && nox_xxx_spellIsValid_424B50(int(v11)) {
 				pInfo = v7.Player
 				var nv uint32
 				if a5 != 0 {
@@ -232,7 +232,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 					nv = 5
 				}
 				pInfo.SpellLvl[v11] = nv
-				if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+				if nox_common_gameFlags_check_40A5C0(4096) {
 					pInfo = v7.Player
 					if pInfo.SpellLvl[v6] > 3 {
 						pInfo.SpellLvl[v6] = 3
@@ -246,10 +246,10 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 	if a3 != 0 {
 		v15 := true
 		nox_xxx_aud_501960(226, a1p, 0, 0)
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) && (v6 == 34 || bool(nox_xxx_spellHasFlags_424A50(int(a2), 86016))) {
+		if nox_common_gameFlags_check_40A5C0(2048) && (v6 == 34 || nox_xxx_spellHasFlags_424A50(int(a2), 86016)) {
 			v15 = false
 		}
-		if !bool(nox_common_gameFlags_check_40A5C0(4096)) || v7.Player.Field4792 != 0 {
+		if !nox_common_gameFlags_check_40A5C0(4096) || v7.Player.Field4792 != 0 {
 			if v15 {
 				nox_xxx_netSendRewardNotify_4FAD50(C.int(a1), 0, C.int(a1), C.char(a2))
 				if sub_419E60(a1p) == 0 {
@@ -263,7 +263,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 			}
 		}
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) && a3 == 1 && a4 == 1 {
+	if nox_common_gameFlags_check_40A5C0(2048) && a3 == 1 && a4 == 1 {
 		if v7.Trade70 != nil {
 			nox_xxx_shopExit_50F4C0((*C.nox_trade_session_t)(unsafe.Pointer(v7.Trade70)))
 		}
@@ -667,16 +667,16 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 	}
 	v24, freeV24 := alloc.New([128]C.wchar2_t{})
 	defer freeV24()
-	if bool(nox_common_gameFlags_check_40A5C0(1)) {
-		if bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_common_gameFlags_check_40A5C0(1) {
+		if nox_common_gameFlags_check_40A5C0(0x2000) {
 			v7 := asObjectS(nox_server_getObjectFromNetCode_4ECCB0(a4))
 			v8 := nox_common_playerInfoGetByID_417040(int(a4))
 			if v8 != nil {
-				if bool(nox_common_gameFlags_check_40A5C0(0x8000)) {
+				if nox_common_gameFlags_check_40A5C0(0x8000) {
 					sub_425ED0(C.int(uintptr(unsafe.Pointer(v8))), 1)
 				}
 				if v7 != nil && v7.Class().Has(object.ClassPlayer) {
-					if a5 == 1 && !bool(nox_xxx_CheckGameplayFlags_417DA0(2)) && bool(nox_common_gameFlags_check_40A5C0(128)) {
+					if a5 == 1 && !nox_xxx_CheckGameplayFlags_417DA0(2) && nox_common_gameFlags_check_40A5C0(128) {
 						v21, freeV21 := alloc.New(C.float2{})
 						sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(&AsObjectP(v6.Field_72).PosVec)), v21)
 						nox_xxx_unitMove_4E7010(asObjectC(v7), v21)
@@ -684,7 +684,7 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 					}
 					v9 := asPlayerS(nox_common_playerInfoGetByID_417040(int(a4)))
 					if v9 != nil {
-						if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+						if nox_common_gameFlags_check_40A5C0(4096) {
 							k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
 							v10 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1848)
 							freeK()
@@ -714,7 +714,7 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 		if v14 != nil && (uint32(v14.ObjClass)&4) != 0 {
 			v15 := asPlayerS(nox_common_playerInfoGetByID_417040(int(a4)))
 			if v15 != nil {
-				if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+				if nox_common_gameFlags_check_40A5C0(4096) {
 					k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
 					v16 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1889)
 					freeK()

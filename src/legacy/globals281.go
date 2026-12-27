@@ -153,7 +153,7 @@ func sub_4F0640() C.int {
 		if s := unsafe.Slice((*byte)(unsafe.Pointer(v0)), 2); s[0] == 35 {
 			v3 = (*C.char)(unsafe.Pointer(&s[1]))
 		}
-		*memmap.PtrUint32(0x587000, off+4) = uint32(nox_xxx_getNameId_4E3AA0(v3))
+		*memmap.PtrUint32(0x587000, off+4) = objectTypeIndByIDC(v3)
 	}
 	resolveModifs := func(base uintptr) {
 		for off := base; ; off += 24 {
@@ -576,9 +576,9 @@ func sub_4C2CE0() C.int {
 
 func sub_4BA230(a1, a2, a3, a4, a5 C.int) C.int {
 	if *memmap.PtrUint32(0x5D4594, 1316404) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1313828) = uint32(nox_color_rgb_4344A0(40, 180, 255))
-		*memmap.PtrUint32(0x5D4594, 1313832) = uint32(nox_color_rgb_4344A0(255, 255, 255))
-		*memmap.PtrUint32(0x5D4594, 1313836) = uint32(nox_color_rgb_4344A0(40, 180, 255))
+		*memmap.PtrUint32(0x5D4594, 1313828) = nox_color_rgb_4344A0(40, 180, 255)
+		*memmap.PtrUint32(0x5D4594, 1313832) = nox_color_rgb_4344A0(255, 255, 255)
+		*memmap.PtrUint32(0x5D4594, 1313836) = nox_color_rgb_4344A0(40, 180, 255)
 		*memmap.PtrUint32(0x5D4594, 1313844) = 8
 		*memmap.PtrUint32(0x5D4594, 1313852) = 8
 		*memmap.PtrUint32(0x5D4594, 1313856) = 0

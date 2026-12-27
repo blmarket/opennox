@@ -114,7 +114,7 @@ func sub_4214D0() {
 }
 
 func nox_xxx_polygon_421660(a1 *C.int, a2 C.int) C.int {
-	return C.int(bool2int(legacyMapIO.PointInPolygon((*mapio.Int2)(unsafe.Pointer(a1)), (*mapio.MapPolygon)(intPtr(a2)))))
+	return bool2Cint(legacyMapIO.PointInPolygon((*mapio.Int2)(unsafe.Pointer(a1)), (*mapio.MapPolygon)(intPtr(a2))))
 }
 
 func nox_xxx_polygonGetIdxA_421790(a1 *C.int2, a2 C.int) C.int {
@@ -126,7 +126,7 @@ func nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 *C.int2, a2 C.int) *C.nox_player
 }
 
 func sub_421880(a1 C.int, a2 C.int, a3 C.float) C.int {
-	return C.int(bool2int(legacyMapIO.PointNearPolygon((*mapio.Int2)(intPtr(a1)), (*mapio.MapPolygon)(intPtr(a2)), float32(a3))))
+	return bool2Cint(legacyMapIO.PointNearPolygon((*mapio.Int2)(intPtr(a1)), (*mapio.MapPolygon)(intPtr(a2)), float32(a3)))
 }
 
 func sub_421990(a1 *C.int2, a2 C.float, a3 C.int) *C.int {
@@ -140,7 +140,7 @@ func sub_421B10() *C.uint32_t {
 
 //export sub_421B40
 func sub_421B40(a1 *C.uint32_t) C.int {
-	return C.int(bool2int(legacyMapIO.DraftHasVertex(uint32(*a1))))
+	return bool2Cint(legacyMapIO.DraftHasVertex(uint32(*a1)))
 }
 
 func nox_xxx_polygonDrawColor_421B80() {
@@ -204,7 +204,7 @@ func nox_xxx_tile_422C10(a1 C.int, a2 C.int) C.int {
 }
 
 func nox_xxx_wallMath_427F30(a1 *C.int2, a2 *C.int) C.int {
-	return C.int(bool2int(mapio.PointInDiamond((*mapio.Int2)(unsafe.Pointer(a1)), unsafe.Pointer(a2))))
+	return bool2Cint(mapio.PointInDiamond((*mapio.Int2)(unsafe.Pointer(a1)), unsafe.Pointer(a2)))
 }
 
 //export sub_428170
@@ -214,11 +214,11 @@ func sub_428170(a1 unsafe.Pointer, a2 *C.int4) C.int {
 
 //export nox_xxx_pointInRect_4281F0
 func nox_xxx_pointInRect_4281F0(a1 *C.int2, a2 *C.int4) C.int {
-	return C.int(bool2int(mapio.PointInRect((*mapio.Int2)(unsafe.Pointer(a1)), (*mapio.Int4)(unsafe.Pointer(a2)))))
+	return bool2Cint(mapio.PointInRect((*mapio.Int2)(unsafe.Pointer(a1)), (*mapio.Int4)(unsafe.Pointer(a2))))
 }
 
 func sub_428220(a1 *C.float2, a2 *C.float4) C.int {
-	return C.int(bool2int(mapio.PointInRectF((*mapio.Float2)(unsafe.Pointer(a1)), (*mapio.Float4)(unsafe.Pointer(a2)))))
+	return bool2Cint(mapio.PointInRectF((*mapio.Float2)(unsafe.Pointer(a1)), (*mapio.Float4)(unsafe.Pointer(a2))))
 }
 
 func nox_server_mapRWObjectTOC_428B30() C.int {

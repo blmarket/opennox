@@ -143,7 +143,7 @@ func sub_4161E0() C.int {
 	v12 := uint32(sub_453710())
 	v0 := int(nox_common_playerInfoCount_416F40())
 	v1 := int(nox_xxx_servGetPlrLimit_409FA0())
-	if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
+	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
 		v0--
 		v1--
 	}
@@ -208,7 +208,7 @@ func sub_4161E0() C.int {
 		dword_5d4594_371692 = 1
 		*memmap.PtrT[server.Settings3](0x5D4594, 371380+24) = *spells
 	}
-	if !bool(nox_common_gameFlags_check_40A5C0(1)) {
+	if !nox_common_gameFlags_check_40A5C0(1) {
 		return C.int(dword_5d4594_371692)
 	}
 	if memmap.Uint32(0x5D4594, 371380+48) != v12 {
@@ -299,15 +299,15 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 	if pl == nil {
 		return
 	}
-	resetPlayerEquipment(pl, bool(nox_common_gameFlags_check_40A5C0(1)))
+	resetPlayerEquipment(pl, nox_common_gameFlags_check_40A5C0(1))
 	v9 := nox_xxx_modifGetIdByName_413290(internCStr("UserColor1"))
-	v10 := unsafe.Pointer(nox_xxx_modifGetDescById_413330(v9))
+	v10 := modifGetDescById(v9)
 	if v10 == nil {
 		return
 	}
-	baseColorID := uint32((*server.ModifierEff)(v10).Index())
+	baseColorID := uint32(v10.Index())
 	modIndex := func(id C.int) byte {
-		return byte((*server.ModifierEff)(unsafe.Pointer(nox_xxx_modifGetDescById_413330(int32(id)))).Index())
+		return byte(modifGetDescById(int32(id)).Index())
 	}
 	colorIndex := func(color byte) byte { return modIndex(C.int(baseColorID + uint32(color))) }
 
@@ -317,7 +317,7 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 
 	netCode := C.int(pl.NetCodeVal)
 
-	if byte(pl.Info().PlayerClass()) != 0 || bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if byte(pl.Info().PlayerClass()) != 0 || nox_common_gameFlags_check_40A5C0(2048) {
 		mb[0] = 0xFF
 		mb[1] = colorIndex(colors.Shirt1)
 		mb[2] = colorIndex(colors.Shirt2)
@@ -343,13 +343,13 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 	pClass := byte(pl.Info().PlayerClass())
 	*mb = [4]byte{255, 255, 255, 255}
 	if pClass == 1 {
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			if (a2 & 8) != 0 {
 				v16 := nox_xxx_modifGetIdByName_413290(internCStr("ArmorQuality1"))
 				mb[0] = modIndex(C.int(v16))
 				nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x8000, C.int(uintptr(unsafe.Pointer(mb))))
 			}
-		} else if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+		} else if nox_common_gameFlags_check_40A5C0(4096) {
 			*mb = [4]byte{255, 255, 255, 255}
 			v17 := nox_xxx_modifGetIdByName_413290(internCStr("Replenishment1"))
 			mb[2] = modIndex(C.int(v17))
@@ -359,7 +359,7 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 		}
 	}
 	if pClass == 0 {
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			if (a2 & 0x20) != 0 {
 				v18 := nox_xxx_modifGetIdByName_413290(internCStr("ArmorQuality1"))
 				_ = nox_xxx_modifGetDescById_413330(v18)
@@ -367,7 +367,7 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 				mb[0] = modIndex(C.int(v19))
 				nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 256, C.int(uintptr(unsafe.Pointer(mb))))
 			}
-		} else if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+		} else if nox_common_gameFlags_check_40A5C0(4096) {
 			*mb = [4]byte{255, 255, 255, 255}
 			nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 256, C.int(uintptr(unsafe.Pointer(mb))))
 		} else {
@@ -380,13 +380,13 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 		}
 	}
 	if pClass == 2 {
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			if (a2 & 8) != 0 {
 				v22 := nox_xxx_modifGetIdByName_413290(internCStr("ArmorQuality1"))
 				mb[0] = modIndex(C.int(v22))
 				nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 0x8000, C.int(uintptr(unsafe.Pointer(mb))))
 			}
-		} else if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+		} else if nox_common_gameFlags_check_40A5C0(4096) {
 			*mb = [4]byte{255, 255, 255, 255}
 			nox_xxx_clientEquipWeaponArmor_417AA0(80, netCode, 4, C.int(uintptr(unsafe.Pointer(mb))))
 		}
@@ -394,7 +394,7 @@ func nox_xxx_cliPlayerRespawn_417680(a1 C.int, a2 C.char) {
 }
 
 func nox_xxx_mapInfoSetCapflag_417EA0() C.int {
-	v1 := C.int(bool2int(bool(sub_417EC0())))
+	v1 := bool2Cint(bool(sub_417EC0()))
 	if v1 != 0 {
 		sub_455A50(2)
 	}
@@ -408,7 +408,7 @@ func sub_417EC0() C.bool {
 			dword_5d4594_526276++
 		}
 	}
-	if int32(dword_5d4594_526276) > 0 && !bool(nox_common_gameFlags_check_40A5C0(0x8000)) {
+	if int32(dword_5d4594_526276) > 0 && !nox_common_gameFlags_check_40A5C0(0x8000) {
 		sub_4181F0(0)
 	}
 	return C.bool(int32(dword_5d4594_526276) > 0)
@@ -496,7 +496,7 @@ func sub_4181F0(a1 C.int) {
 		p4 := AsPlayerP(unsafe.Pointer(v4))
 		v5 := p4.PlayerUnit
 		if v5 != nil && (p4.NetCodeVal != uint32(nox_player_netCode_85319C) ||
-			!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) {
+			!nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 			v6 := p4.Field3680
 			if ((v6&1) == 0 || (v6&0x20) != 0) && nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&v5.TeamVal)))) == 0 {
 				v22[v1] = v5
@@ -550,7 +550,7 @@ func sub_4183C0() C.int {
 			v3 := v2.Player
 			v4 := v3.Field3680
 			if (v3.NetCodeVal != uint32(nox_player_netCode_85319C) ||
-				!bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING))) &&
+				!nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) &&
 				((v4&1) == 0 || (v4&0x20) != 0) {
 				ok = true
 			}
@@ -593,7 +593,7 @@ func sub_4184D0(a1p *C.nox_team_t) {
 	a1 := (*C.wchar2_t)(p1)
 	sub_457230(a1)
 	name := unsafe.Slice((*uint16)(p1), uint8(nox_wcslen(a1)))
-	packet := teamCreatePacket((*server.Team)(p1), name, bool(nox_common_gameFlags_check_40A5C0(512)))
+	packet := teamCreatePacket((*server.Team)(p1), name, nox_common_gameFlags_check_40A5C0(512))
 	buf, free := alloc.Malloc(uintptr(len(packet)))
 	defer free()
 	copy(unsafe.Slice((*byte)(buf), len(packet)), packet)

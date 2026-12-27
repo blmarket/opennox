@@ -133,8 +133,8 @@ func nox_xxx_spellPhonemes_424A20(ind, ind2 int) C.char {
 	return C.char(GetServer().S().Spells.Phoneme(spell.ID(ind), ind2))
 }
 
-func nox_xxx_spellHasFlags_424A50(ind, flags int) C.bool {
-	return C.bool(GetServer().S().Spells.HasFlags(spell.ID(ind), things.SpellFlags(flags)))
+func nox_xxx_spellHasFlags_424A50(ind, flags int) bool {
+	return GetServer().S().Spells.HasFlags(spell.ID(ind), things.SpellFlags(flags))
 }
 
 func nox_xxx_spellFlags_424A70(ind int) C.uint {
@@ -153,12 +153,12 @@ func nox_xxx_spellNextValid_424AF0(ind int) int {
 	return int(GetServer().S().Spells.NextValid(spell.ID(ind)))
 }
 
-func nox_xxx_spellIsValid_424B50(ind int) C.bool {
-	return C.bool(GetServer().S().Spells.DefByInd(spell.ID(ind)).IsValid())
+func nox_xxx_spellIsValid_424B50(ind int) bool {
+	return GetServer().S().Spells.DefByInd(spell.ID(ind)).IsValid()
 }
 
-func nox_xxx_spellIsEnabled_424B70(ind int) C.bool {
-	return C.bool(GetServer().S().Spells.DefByInd(spell.ID(ind)).IsEnabled())
+func nox_xxx_spellIsEnabled_424B70(ind int) bool {
+	return GetServer().S().Spells.DefByInd(spell.ID(ind)).IsEnabled()
 }
 
 func nox_xxx_spellEnable_424B90(ind int) C.bool {

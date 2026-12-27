@@ -22,7 +22,7 @@ func nox_xxx_rateUpdate_40A6D0(a1 C.int) C.int {
 	old := memmap.Uint32(0x587000, 4728)
 	res := C.int(old)
 	if uint32(a1) != old {
-		res = C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(0x20000))))
+		res = bool2Cint(nox_common_gameFlags_check_40A5C0(0x20000))
 		if res == 1 {
 			res = nox_xxx_netNotifyRate_4D7F10(159)
 		}
@@ -54,7 +54,7 @@ func nox_xxx_netNeedTimestampStatus_4174F0(a1p *nox_playerInfo, a2 C.int) C.int 
 	// the game, of the flags 0x423. Its result is of the flag or the report.
 	p := unsafe.Pointer(a1p)
 	AsPlayerP(p).Field3680 = AsPlayerP(p).Field3680 | uint32(a2)
-	res := C.int(bool2int(bool(nox_common_gameFlags_check_40A5C0(1))))
+	res := bool2Cint(nox_common_gameFlags_check_40A5C0(1))
 	if res != 0 && a2&0x423 != 0 {
 		res = nox_xxx_netReportPlayerStatus_417630(a1p)
 	}

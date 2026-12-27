@@ -100,7 +100,7 @@ func sub_4134D0() C.int {
 }
 
 //export sub_4139B0
-func sub_4139B0() C.int { return C.int(bool2int(dword_5d4594_251744 != 0)) }
+func sub_4139B0() C.int { return bool2Cint(dword_5d4594_251744 != 0) }
 
 //export sub_4164F0
 func sub_4164F0() { dword_5d4594_371692 = 0 }

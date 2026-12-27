@@ -74,7 +74,7 @@ func nox_thing_read_EDGE_414E70(f *nox_memfile, a2 unsafe.Pointer) C.int {
 	}
 	end := c.i32()
 	c.done(f)
-	return C.int(bool2int(end == 0x454E4420)) // END
+	return bool2Cint(end == 0x454E4420) // END
 }
 
 //export nox_thing_read_WALL_414F60
@@ -120,7 +120,7 @@ func nox_thing_read_WALL_414F60(f *nox_memfile, a2 unsafe.Pointer) C.int {
 	c = memfileCursor(f)
 	end := c.i32()
 	c.done(f)
-	return C.int(bool2int(end == 0x454E4420)) // END
+	return bool2Cint(end == 0x454E4420) // END
 }
 
 //export nox_thing_skip_AVNT_452B00

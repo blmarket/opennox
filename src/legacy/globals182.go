@@ -65,9 +65,9 @@ func sub_4540E0(a1 C.int) C.int {
 	var result C.int
 	for v1 := 1; v1 < 137; v1++ {
 		if sub_454000(a1, C.int(v1)) != 0 {
-			result = C.int(bool2int(bool(nox_xxx_spellEnable_424B90(v1))))
+			result = bool2Cint(bool(nox_xxx_spellEnable_424B90(v1)))
 		} else {
-			result = C.int(bool2int(bool(nox_xxx_spellDisable_424BB0(v1))))
+			result = bool2Cint(bool(nox_xxx_spellDisable_424BB0(v1)))
 		}
 	}
 	return result

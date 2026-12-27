@@ -35,7 +35,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 		return 1
 	}
 	v9 := a2
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		if unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a2)))) == v5 &&
 			(uint32(target.ObjClass)&4) != 0 && a5 != 15 {
 			return 0
@@ -112,11 +112,11 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 	if a2 != 0 {
 		if dword_5d4594_1563320 == 0 {
 			dword_5d4594_1563320 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("SmallFist")))
-			*memmap.PtrUint32(0x5D4594, 1563324) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("MediumFist")))
-			*memmap.PtrUint32(0x5D4594, 1563328) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("LargeFist")))
-			*memmap.PtrUint32(0x5D4594, 1563332) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Meteor")))
-			*memmap.PtrUint32(0x5D4594, 1563336) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("ToxicCloud")))
-			*memmap.PtrUint32(0x5D4594, 1563340) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("SmallToxicCloud")))
+			*memmap.PtrUint32(0x5D4594, 1563324) = objectTypeIndByIDC(internCStr("MediumFist"))
+			*memmap.PtrUint32(0x5D4594, 1563328) = objectTypeIndByIDC(internCStr("LargeFist"))
+			*memmap.PtrUint32(0x5D4594, 1563332) = objectTypeIndByIDC(internCStr("Meteor"))
+			*memmap.PtrUint32(0x5D4594, 1563336) = objectTypeIndByIDC(internCStr("ToxicCloud"))
+			*memmap.PtrUint32(0x5D4594, 1563340) = objectTypeIndByIDC(internCStr("SmallToxicCloud"))
 		}
 		d0 := uint32(dword_5d4594_1563320)
 		d1 := memmap.Uint32(0x5D4594, 1563324)
@@ -299,11 +299,11 @@ afterBlock:
 	if a4 > 0 && dmg == 0 {
 		dmg = 1
 	}
-	if bool(nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_GODMODE)) && (uint32(target.ObjClass)&4) != 0 {
+	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_GODMODE) && (uint32(target.ObjClass)&4) != 0 {
 		return 1
 	}
 	v45 := C.int(dmg)
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if nox_common_gameFlags_check_40A5C0(4096) {
 		v44 := dmg
 		v52 := C.float(float64(sub_4E40B0()) * float64(dmg))
 		v45 = C.int(nox_float2int(v52))

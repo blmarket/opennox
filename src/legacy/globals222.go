@@ -71,8 +71,8 @@ func sub_4CE200(a1, a2, a3, a4 C.int) C.int {
 	// decaying after 10 to 32 frames, into the list 5 and the list of the destroys out of sight.
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\cloud.c"
 	if memmap.Uint32(0x5D4594, 1523016) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1523016) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("GreenPuff")))
-		*memmap.PtrUint32(0x5D4594, 1523020) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("GreenSmoke")))
+		*memmap.PtrUint32(0x5D4594, 1523016) = thingTypeIndByIDC(internCStr("GreenPuff"))
+		*memmap.PtrUint32(0x5D4594, 1523020) = thingTypeIndByIDC(internCStr("GreenSmoke"))
 	}
 	if a3 <= 0 {
 		return a3

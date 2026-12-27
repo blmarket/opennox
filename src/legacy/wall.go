@@ -64,7 +64,7 @@ func sub_57B500(x, y int, flags C.char) C.char {
 }
 
 func sub_4D72C0() C.int {
-	return C.int(bool2int(GetServer().S().Doors.Sub_4D72C0()))
+	return bool2Cint(GetServer().S().Doors.Sub_4D72C0())
 }
 
 func sub_4D72B0(v C.int) {

@@ -36,8 +36,8 @@ func sub_544940(a1 C.int) C.int { return sub_534780(a1) }
 
 //export nox_xxx_monsterCanCast2_5455B0
 func nox_xxx_monsterCanCast2_5455B0(a1 C.int) C.int {
-	return C.int(bool2int(uint8(asMonsterUpdate(AsObjectP(intPtr(a1)).UpdateData).StatusFlags)&0x20 != 0 &&
-		nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(intPtr(a1)), 29) != 0))
+	return bool2Cint(uint8(asMonsterUpdate(AsObjectP(intPtr(a1)).UpdateData).StatusFlags)&0x20 != 0 &&
+		nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(intPtr(a1)), 29) != 0)
 }
 
 //export sub_5456B0
@@ -73,7 +73,7 @@ func sub_546420(a1 C.int) C.int { return sub_534780(a1) }
 //export sub_547EE0
 func sub_547EE0(a1 C.int, a2 C.uchar) C.int {
 	wp := (*C.nox_waypoint_t)(intPtr(a1))
-	return C.int(bool2int(wp != nil && wp.flags&1 != 0 && sub_579EE0(wp, a2) != 0))
+	return bool2Cint(wp != nil && wp.flags&1 != 0 && sub_579EE0(wp, a2) != 0)
 }
 
 //export nox_xxx_createFnObelisk_54CA10

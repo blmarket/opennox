@@ -54,12 +54,12 @@ func nox_xxx_newObjectWithTypeInd_4E3450(ind int) *nox_object_t {
 	return asObjectC(s.Objs.NewObject(s.Types.ByInd(ind)))
 }
 
-func nox_xxx_objectTypeByIndHealthData(ind int) unsafe.Pointer {
+func nox_xxx_objectTypeByIndHealthData(ind int) *server.HealthData {
 	t := GetServer().S().Types.ByInd(ind)
 	if t == nil {
 		return nil
 	}
-	return t.Health().C()
+	return t.Health()
 }
 
 func sub_4E4C50(cobj *nox_object_t) int {
@@ -121,6 +121,10 @@ func nox_xxx_newObjectByTypeID_4E3810(cstr *C.char) *nox_object_t {
 
 func nox_xxx_getNameId_4E3AA0(cstr *C.char) int {
 	return GetServer().S().Types.IndByID(GoString(cstr))
+}
+
+func objectTypeIndByIDC(cstr *C.char) uint32 {
+	return uint32(nox_xxx_getNameId_4E3AA0(cstr))
 }
 
 func sub_415A30(a1 *C.char) int {

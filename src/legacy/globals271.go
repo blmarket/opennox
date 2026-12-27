@@ -461,9 +461,9 @@ func nox_xxx_createWeapon_54C710(a1 C.int) C.int {
 	v2 := AsObjectP(p1).InitData
 	v3 := nox_xxx_getProjectileClassById_413250(int32(AsObjectP(p1).TypeInd))
 	if memmap.Uint32(0x5D4594, 2491660) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2491660) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("OblivionHeart")))
-		*memmap.PtrUint32(0x5D4594, 2491664) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("OblivionWierdling")))
-		*memmap.PtrUint32(0x5D4594, 2491668) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("OblivionOrb")))
+		*memmap.PtrUint32(0x5D4594, 2491660) = objectTypeIndByIDC(internCStr("OblivionHeart"))
+		*memmap.PtrUint32(0x5D4594, 2491664) = objectTypeIndByIDC(internCStr("OblivionWierdling"))
+		*memmap.PtrUint32(0x5D4594, 2491668) = objectTypeIndByIDC(internCStr("OblivionOrb"))
 	}
 	if v3 != nil {
 		if v4 := unsafe.Pointer(AsObjectP(p1).HealthData); v4 != nil {

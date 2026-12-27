@@ -59,16 +59,16 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 	if int16(v18) > 5 {
 		return 0
 	}
-	if nox_crypt_IsReadOnly() == 1 && bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_crypt_IsReadOnly() == 1 && nox_common_gameFlags_check_40A5C0(2048) {
 		nox_xxx_spellCastByPlayer_4FEEF0()
 		sub_4FE8A0(0)
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_common_gameFlags_check_40A5C0(0x2000) {
 		v16 = 0
 	}
 	C.g306_fread(unsafe.Pointer(&v16), 1)
 	if v16 != 0 {
-		if !bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if !nox_common_gameFlags_check_40A5C0(2048) {
 			return 0
 		}
 		if nox_crypt_IsReadOnly() != 0 {
@@ -98,7 +98,7 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int
 				v9 := uint16(v17)
 				if v9 == 0 {
 					v9 = uint16(gameFPS())
-					v17 = uint32(gameFPS())
+					v17 = gameFPS()
 				}
 				if v6 >= 0 && v6 < len(a1.BuffsDur) {
 					a1.BuffsDur[v6] = v9
@@ -208,14 +208,14 @@ func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	if int16(v10) > 1 {
 		return 0
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_common_gameFlags_check_40A5C0(0x2000) {
 		flag = 0
 	}
 	C.g306_fread(unsafe.Pointer(&flag), 1)
 	if flag == 0 {
 		return 1
 	}
-	if !bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if !nox_common_gameFlags_check_40A5C0(2048) {
 		return 0
 	}
 	var v8 uint32
@@ -259,7 +259,7 @@ func sub_41BEC0(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 func sub_41C080(a1p unsafe.Pointer, a2p unsafe.Pointer) C.int {
 	v1 := (*C.nox_object_t)(a1p)
 	pl := (*server.PlayerUpdateData)(AsObjectP(a1p).UpdateData).Player
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_common_gameFlags_check_40A5C0(0x2000) {
 		return 1
 	}
 	var ver uint32 = 5
@@ -349,7 +349,7 @@ func sub_41C280(a1 unsafe.Pointer) C.int {
 			}
 			C.g306_fread(unsafe.Pointer(&b), 1)
 			if nox_crypt_IsReadOnly() == 1 {
-				if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+				if nox_common_gameFlags_check_40A5C0(2048) {
 					pid := asPlayerS(v2).PlayerInd
 					nox_xxx_orderUnitLocal_500C70(C.int(pid), C.int(b))
 				}
@@ -368,9 +368,9 @@ func nox_xxx_parseFileInfoData_41C3B0(a1 C.int) C.int {
 		return 0
 	}
 	p10980 := memmap.PtrUint32(0x85B3FC, 10980)
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+	if nox_common_gameFlags_check_40A5C0(0x2000) {
 		*p10980 &^= 1
-		if bool(nox_common_gameFlags_check_40A5C0(4096)) || nox_xxx_isQuest_4D6F50() != 0 || sub_4D6F70() != 0 {
+		if nox_common_gameFlags_check_40A5C0(4096) || nox_xxx_isQuest_4D6F50() != 0 || sub_4D6F70() != 0 {
 			*p10980 |= 4
 		} else {
 			*p10980 |= 2
@@ -590,7 +590,7 @@ func sub_41D6C0() C.int {
 
 func nox_xxx_reconAttempt_41E390() C.int {
 	var result C.int
-	if uint32(gameFrame())-uint32(dword_5d4594_528264) <= uint32(3600*gameFPS()) {
+	if gameFrame()-uint32(dword_5d4594_528264) <= uint32(3600*gameFPS()) {
 		result = C.int(dword_5d4594_528252)
 		if dword_5d4594_528252 != 0 {
 			result = C.int(dword_5d4594_528256)
@@ -690,12 +690,12 @@ func sub_420360(a1 *C.char, a2 *C.uint16_t) C.int {
 	}
 	for {
 		if strings.EqualFold(alloc.GoString(&v2.Kind[0]), "GAM") {
-			if bool(nox_common_gameFlags_check_40A5C0(4096)) {
+			if nox_common_gameFlags_check_40A5C0(4096) {
 				if strings.EqualFold(alloc.GoString(&v2.Name[0]), "Quest gameres server") {
 					g306ParseHostPort(alloc.GoString(&v2.Address[0]), a1, a2)
 				}
 			} else {
-				if !bool(nox_common_gameFlags_check_40A5C0(0x2000)) {
+				if !nox_common_gameFlags_check_40A5C0(0x2000) {
 					return 0
 				}
 				if strings.EqualFold(alloc.GoString(&v2.Name[0]), "Gameres server") {

@@ -33,24 +33,20 @@ func sub_454120() C.char {
 	// their draw data, at 36) for the spells of the titles set in the flags of the spells (at
 	// 1045488), and clears it of the others. The low byte of the flags of the last one.
 	lst := (*gui.ScrollListBoxData)(winAt(dword_5d4594_1045480).widget_data)
-	v1 := 524 * uint32(sub_4A4800(C.int(uintptr(unsafe.Pointer(lst)))))
+	first := int(sub_4A4800(C.int(uintptr(unsafe.Pointer(lst)))))
+	const firstButton, lastButton = 1120, 1133
+	items := unsafe.Slice(lst.Items, first+(lastButton-firstButton+1))[first:]
 	var v6 uint32
-	for v0 := 1120; v0 <= 1133; v0++ {
-		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045484), v0)
+	for i := range items {
+		v2 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045484), firstButton+i)
 		v3 := 0
-		// (The title of none only at the end of the memory, as in C.)
-		if it := uint32(uintptr(unsafe.Pointer(lst.Items))) + v1; it != 0xFFFFFFFC {
-			item := (*gui.ScrollListBoxItem)(intPtr(C.int(it)))
-			if item.Text[0] != 0 {
-				v3 = nox_xxx_spellByTitle_424960((*wchar2_t)(unsafe.Pointer(&item.Text[0])))
-				nox_window_set_hidden(v2, 0)
-			} else {
-				nox_window_set_hidden(v2, 1)
-			}
+		item := &items[i]
+		if item.Text[0] != 0 {
+			v3 = nox_xxx_spellByTitle_424960((*wchar2_t)(unsafe.Pointer(&item.Text[0])))
+			nox_window_set_hidden(v2, 0)
 		} else {
 			nox_window_set_hidden(v2, 1)
 		}
-		v1 += 524
 		set := v3 != 0 && sub_454000(C.int(uintptr(memmap.PtrOff(0x5D4594, 1045488))), C.int(v3)) != 0
 		v6 = uint32(v2.draw_data.field_0)
 		if set {

@@ -308,13 +308,13 @@ type spellEffectArg struct {
 
 //export nox_xxx_inversionEffect_4E03D0
 func nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
-	*a6 = C.int(bool2int((*spellEffectArg)(intPtr(a1)).Charges >= 1))
+	*a6 = bool2Cint((*spellEffectArg)(intPtr(a1)).Charges >= 1)
 	return *a6
 }
 
 //export nox_xxx_gripEffect_4E0480
 func nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
-	*a6 = C.int(bool2int((*spellEffectArg)(intPtr(a1)).Charges < 1))
+	*a6 = bool2Cint((*spellEffectArg)(intPtr(a1)).Charges < 1)
 	return *a6
 }
 
@@ -326,7 +326,7 @@ func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
 		if v2&4 != 0 {
 			return 1
 		}
-		return C.int(bool2int(v2&2 != 0 && byte(obj1.ObjSubClass)&0x10 != 0))
+		return bool2Cint(v2&2 != 0 && byte(obj1.ObjSubClass)&0x10 != 0)
 	}
 	obj2 := AsObjectP(unsafe.Pointer(a2))
 	v4 := uint32(obj2.ObjClass)
@@ -354,7 +354,7 @@ func sub_4E1470(a1 C.int) C.int {
 		return 0
 	}
 	obj := AsObjectP(p)
-	return C.int(bool2int(uint32(obj.ObjClass)&0x1000000 != 0 && uint32(obj.ObjSubClass)&0x4000 != 0))
+	return bool2Cint(uint32(obj.ObjClass)&0x1000000 != 0 && uint32(obj.ObjSubClass)&0x4000 != 0)
 }
 
 //export sub_4E14A0

@@ -20,7 +20,7 @@ import (
 func typeID(off uintptr, name *C.char) uint32 {
 	p := memmap.PtrUint32(0x5D4594, off)
 	if *p == 0 {
-		*p = uint32(nox_xxx_getNameId_4E3AA0(name))
+		*p = objectTypeIndByIDC(name)
 	}
 	return *p
 }
@@ -34,7 +34,7 @@ func sub_4E79B0(a1 C.int) C.int {
 //export nox_xxx_isUnit_4E5B50
 func nox_xxx_isUnit_4E5B50(a1p *nox_object_t) C.int {
 	obj := AsObjectP(unsafe.Pointer(a1p))
-	if bool(nox_common_gameFlags_check_40A5C0(0x2000)) || obj.ObjClass&2 == 0 || obj.ObjSubClass&0x100 == 0 {
+	if nox_common_gameFlags_check_40A5C0(0x2000) || obj.ObjClass&2 == 0 || obj.ObjSubClass&0x100 == 0 {
 		return 0
 	}
 	return 1
@@ -78,7 +78,7 @@ func sub_4E5B80(a1p *nox_object_t) C.int {
 	// Whether the object is a pixie of a player (for 2048).
 	id := typeID(1565592, C.nox_go_str_pixie_4E5B80())
 	obj := AsObjectP(unsafe.Pointer(a1p))
-	if obj == nil || obj.ObjClass&1 == 0 || !bool(nox_common_gameFlags_check_40A5C0(2048)) || uint32(obj.TypeInd) != id {
+	if obj == nil || obj.ObjClass&1 == 0 || !nox_common_gameFlags_check_40A5C0(2048) || uint32(obj.TypeInd) != id {
 		return 0
 	}
 	if pl := AsObjectP(unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580(a1p))); pl != nil && pl.ObjClass&4 != 0 {

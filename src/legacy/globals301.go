@@ -137,7 +137,7 @@ func nox_xxx_netAbilityRewardCli_4611E0(a1 C.int, a2 C.int, a3 *C.char) {
 		for i := 1; i < len(abilityButtons()); i++ {
 			button := &abilityButtons()[i]
 			if button.ID == uint32(a1) && button.Level != uint32(a2) {
-				if bool(nox_common_gameFlags_check_40A5C0(2)) && dword_8531A0_2576 != 0 {
+				if nox_common_gameFlags_check_40A5C0(2) && dword_8531A0_2576 != 0 {
 					AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).SpellLvl[a1] = uint32(a2)
 				}
 				button.Level = uint32(a2)
@@ -359,7 +359,7 @@ func nox_xxx_inventoryDrawAllMB_463430(a1 C.int) C.int {
 		}
 	}
 	var v17 [16]C.wchar2_t
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && dword_5d4594_1050008 != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) && dword_5d4594_1050008 != 0 {
 		v4 += 5
 		v3 += 6
 		anim := (*ImageRefAnim)(AsImageRefP(u32Ptr(uint32(dword_5d4594_1050008))).Field_24)
@@ -374,7 +374,7 @@ func nox_xxx_inventoryDrawAllMB_463430(a1 C.int) C.int {
 		*memmap.PtrUint32(0x5D4594, 1049820) = uint32(v3 + 30)
 		*memmap.PtrUint32(0x5D4594, 1049824) = uint32(v4 + 20)
 	}
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) && sub_4BFD30() != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) && sub_4BFD30() != 0 {
 		v9 := v4 + 5
 		v10 := v3 + 66
 		nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(u32Ptr(memmap.Uint32(0x5D4594, 1050004))), int(v10-64), int(v9-58))

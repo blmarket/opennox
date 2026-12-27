@@ -26,13 +26,13 @@ func unitCode(p unsafe.Pointer) uint16 {
 }
 
 // unitPlayerInfo is the player info of the player unit (by its update data).
-func unitPlayerInfo(unit unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(asPlayerUpdate(AsObjectP(unit).UpdateData).Player)
+func unitPlayerInfo(unit unsafe.Pointer) *server.Player {
+	return asPlayerUpdate(AsObjectP(unit).UpdateData).Player
 }
 
 // unitPlayer is the index of the player of the player unit.
 func unitPlayer(unit unsafe.Pointer) C.int {
-	return C.int(AsPlayerP(unitPlayerInfo(unit)).PlayerInd)
+	return C.int(unitPlayerInfo(unit).PlayerInd)
 }
 
 // pkt is a packet of the bytes, then the values (of 16 or 32 bits, by their types).
@@ -186,7 +186,7 @@ func sub_4D8870(a1, a2 C.int) C.int {
 	if AsObjectP(p).ObjClass&4 == 0 {
 		return a2
 	}
-	return netSend(a1, pkt([]byte{74}, AsPlayerP(unitPlayerInfo(p)).GoldVal), 1, false)
+	return netSend(a1, pkt([]byte{74}, unitPlayerInfo(p).GoldVal), 1, false)
 }
 
 //export nox_xxx_servSendStats_4D8990
@@ -264,5 +264,5 @@ func nox_xxx_scavengerHuntReport_4D8CD0(a1 C.int) C.int {
 func nox_xxx_netReportLesson_4D8EF0(a1p *nox_object_t) C.int {
 	p := unsafe.Pointer(a1p)
 	pi := unitPlayerInfo(p)
-	return netSend(255, pkt([]byte{78}, uint16(AsObjectP(p).NetCode), uint32(AsPlayerP(pi).Lessons), AsPlayerP(pi).Field2140), 1, true)
+	return netSend(255, pkt([]byte{78}, uint16(AsObjectP(p).NetCode), uint32(pi.Lessons), pi.Field2140), 1, true)
 }

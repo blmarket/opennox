@@ -138,8 +138,8 @@ func minimapMonster(p *nox_object_t) C.int {
 		if p == nil {
 			return 0
 		}
-		if AsObjectP(unsafe.Pointer(p)).ObjClass&2 != 0 {
-			return C.int(uintptr(unsafe.Pointer(p))) + 56
+		if obj := AsObjectP(unsafe.Pointer(p)); obj.ObjClass&2 != 0 {
+			return C.int(uintptr(unsafe.Pointer(&obj.PosVec)))
 		}
 		p = nox_server_getNextObject_4DA7A0(p)
 	}

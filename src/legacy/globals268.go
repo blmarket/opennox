@@ -461,7 +461,7 @@ func nox_xxx_createCorpse_53FCA0() {
 			n := copy(buf[:31], pref)
 			n += copy(buf[n:31], suf)
 			buf[n] = 0
-			*memmap.PtrUint32(0x5D4594, uintptr(2488740+4*j+44*i)) = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(&buf[0]))))
+			*memmap.PtrUint32(0x5D4594, uintptr(2488740+4*j+44*i)) = objectTypeIndByIDC((*C.char)(unsafe.Pointer(&buf[0])))
 		}
 	}
 	*memmap.PtrUint32(0x5D4594, 2488736) = 1

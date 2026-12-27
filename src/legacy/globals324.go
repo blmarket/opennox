@@ -61,16 +61,16 @@ func nox_xxx_netSpellRewardCli_45CFE0(a1, a2, a3, a4 C.int) {
 	}
 	v4.SpellLvl[a1] = uint32(a2)
 	var flag C.int
-	if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x1000)) {
+	if nox_xxx_spellHasFlags_424A50(int(a1), 0x1000) {
 		flag = 0x2000
-	} else if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x4000)) {
+	} else if nox_xxx_spellHasFlags_424A50(int(a1), 0x4000) {
 		flag = 0x8000
-	} else if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x10000)) {
+	} else if nox_xxx_spellHasFlags_424A50(int(a1), 0x10000) {
 		flag = 0x20000
 	}
 	if flag != 0 {
 		for v6 := C.int(1); v6 < 137; v6++ {
-			if bool(nox_xxx_spellHasFlags_424A50(int(v6), int(flag))) && bool(nox_xxx_spellIsValid_424B50(int(v6))) {
+			if nox_xxx_spellHasFlags_424A50(int(v6), int(flag)) && nox_xxx_spellIsValid_424B50(int(v6)) {
 				v4.SpellLvl[v6] = uint32(a2)
 			}
 		}
@@ -203,17 +203,17 @@ func sub_45D320(a1 C.int) C.int {
 	v1.SpellLvl[a1] = 0
 	sub_461360(a1)
 	var v3 C.int
-	if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x1000)) {
+	if nox_xxx_spellHasFlags_424A50(int(a1), 0x1000) {
 		v3 = 0x2000
-	} else if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x4000)) {
+	} else if nox_xxx_spellHasFlags_424A50(int(a1), 0x4000) {
 		v3 = 0x8000
-	} else if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x10000)) {
+	} else if nox_xxx_spellHasFlags_424A50(int(a1), 0x10000) {
 		v3 = 0x20000
 	} else {
 		return nox_xxx_guiSpellSortList_45ADF0(C.int(v1.PlayerClass()))
 	}
 	for v4 := C.int(1); v4 < 137; v4++ {
-		if bool(nox_xxx_spellHasFlags_424A50(int(v4), int(v3))) && bool(nox_xxx_spellIsValid_424B50(int(v4))) {
+		if nox_xxx_spellHasFlags_424A50(int(v4), int(v3)) && nox_xxx_spellIsValid_424B50(int(v4)) {
 			v1.SpellLvl[v4] = 0
 			sub_461360(v4)
 		}
@@ -259,7 +259,7 @@ func nox_xxx_bookFillAll_45D570(a1, a2 C.int) {
 	}
 	nox_xxx_quickBarClose_4606B0()
 	*memmap.PtrUint32(0x5D4594, 1046612) = uint32(nox_xxx_buttonsGetSelectedRow_45E180())
-	if a1 == 2 && bool(nox_xxx_spellHasFlags_424A50(int(a2), 0x15000)) {
+	if a1 == 2 && nox_xxx_spellHasFlags_424A50(int(a2), 0x15000) {
 		return
 	}
 	if nox_xxx_buttonHaveSpellInBarMB_4612D0(a2) == 1 {
@@ -322,11 +322,11 @@ func nox_xxx_bookFillAll_45D570(a1, a2 C.int) {
 	obj_5d4594_1046620.field_4 = C.float(float64(obj_5d4594_1046620.field_4) * v3)
 	nox_window_set_hidden(w956, 0)
 	nox_xxx_wndShowModalMB_46A8C0(w956)
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		sub_57AF30(0, a1)
 	}
 	dword_5d4594_1046648 = C.uint32_t(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
-	if !bool(nox_common_gameFlags_check_40A5C0(2048)) || nox_gui_xxx_check_446360() == 1 || nox_xxx_gameGet_4DB1B0() == 1 {
+	if !nox_common_gameFlags_check_40A5C0(2048) || nox_gui_xxx_check_446360() == 1 || nox_xxx_gameGet_4DB1B0() == 1 {
 		sub_45D870()
 	}
 }
@@ -354,7 +354,7 @@ func sub_45D810() {
 		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046956))), 1)
 		dword_5d4594_1046648 = 0
 		nox_xxx_clientUpdateButtonRow_45E110(C.int(*memmap.PtrInt32(0x5D4594, 1046612)))
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			sub_57B0A0()
 			sub_413A00(0)
 		}
@@ -366,7 +366,7 @@ func nox_xxx_book_45DBE0(a1 unsafe.Pointer, a2, a3 C.int) unsafe.Pointer {
 	nox_xxx_spellKeyPackSetSpell_45DC40(C.int(uintptr(pack)), a2, a3)
 	if uintptr(a1) == 2 {
 		arr := (*quickBar)(pack).Current
-		if a2 != 0 && bool(nox_xxx_spellHasFlags_424A50(int(a2), 0x600)) {
+		if a2 != 0 && nox_xxx_spellHasFlags_424A50(int(a2), 0x600) {
 			arr[a3].Direction = 1
 			return unsafe.Pointer(uintptr(1))
 		}
@@ -413,7 +413,7 @@ func nox_xxx_bookSpellDrop_45DCA0(a1 C.int, a2 C.char, a3, a4 C.int, a5 *C.int) 
 			if nox_xxx_spellPutInBox_45DEB0(v7, a1, a3, a4) != 0 && v9 >= 0 && v9 < 5 {
 				dst := &bar.Current[v9].Direction
 				if nox_xxx_bookGetSpellDnDType_477670() == 1 {
-					if bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x600)) {
+					if nox_xxx_spellHasFlags_424A50(int(a1), 0x600) {
 						*dst = 1
 					} else {
 						*dst = 0
@@ -437,7 +437,7 @@ func nox_xxx_guiSpellSetCursor_45DF60(a1 C.int, a2 C.char) C.int {
 		return 0
 	}
 	nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
-	if (uint8(a2)&1) == 0 || bool(nox_xxx_spellHasFlags_424A50(int(a1), 0x2000)) {
+	if (uint8(a2)&1) == 0 || nox_xxx_spellHasFlags_424A50(int(a1), 0x2000) {
 		*memmap.PtrUint32(0x5D4594, 1047556) = uint32(a1)
 		*memmap.PtrUint32(0x5D4594, 1047928) = 1
 		return 0

@@ -44,20 +44,20 @@ func newAllocClass(name string, size uintptr, cnt int) unsafe.Pointer {
 //export nox_xxx_allocClassListFriends_495980
 func nox_xxx_allocClassListFriends_495980() C.int {
 	nox_alloc_friendList_1203860 = newAllocClass("FriendListClass", C.sizeof_nox_friend_list_t, 128)
-	return C.int(bool2int(nox_alloc_friendList_1203860 != nil))
+	return bool2Cint(nox_alloc_friendList_1203860 != nil)
 }
 
 //export nox_xxx_allocItemRespawnArray_4ECA60
 func nox_xxx_allocItemRespawnArray_4ECA60() C.int {
 	nox_alloc_respawn_1568020 = newAllocClass("Respawn", C.sizeof_nox_respawn_t, 384)
-	return C.int(bool2int(nox_alloc_respawn_1568020 != nil))
+	return bool2Cint(nox_alloc_respawn_1568020 != nil)
 }
 
 //export nox_xxx_allocPendingOwnsArray_516EE0
 func nox_xxx_allocPendingOwnsArray_516EE0() C.int {
 	dword_5d4594_2386920 = 0
 	nox_alloc_pendingOwn_2386916 = newAllocClass("PendingOwn", C.sizeof_nox_pending_own_t, 512)
-	return C.int(bool2int(nox_alloc_pendingOwn_2386916 != nil))
+	return bool2Cint(nox_alloc_pendingOwn_2386916 != nil)
 }
 
 //export nox_xxx_allocVoteArray_5066D0

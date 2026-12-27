@@ -139,7 +139,7 @@ func sub_4EA400(a1, a2 C.int) {
 		v3 := memmap.Uint32(0x5D4594, 1567996)
 		if v3 == 0 {
 			cs, freeCs := alloc.CString("GameBall")
-			v3 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+			v3 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 			freeCs()
 			*memmap.PtrUint32(0x5D4594, 1567996) = v3
 		}
@@ -251,7 +251,7 @@ func sub_4EA7A0(a1 C.int) C.int {
 			res = C.int(nox_xxx_getEnchantSpell_424920(int(i)))
 			if res != 0 {
 				v3 := nox_xxx_getEnchantSpell_424920(int(i))
-				res = C.int(bool2int(bool(nox_xxx_spellHasFlags_424A50(int(v3), 0x80000))))
+				res = bool2Cint(nox_xxx_spellHasFlags_424A50(int(v3), 0x80000))
 				if res != 0 {
 					nox_xxx_spellBuffOff_4FF5B0((*C.nox_object_t)(p1), C.int(i))
 					res = 0
@@ -268,7 +268,7 @@ func sub_4EA800(a1, a2 C.int) C.short {
 	v2 := uint32(memmap.Uint16(0x5D4594, 1567992))
 	if memmap.Uint32(0x5D4594, 1567992) == 0 {
 		cs, freeCs := alloc.CString("GameBall")
-		v2 = uint32(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+		v2 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(cs)))
 		freeCs()
 		*memmap.PtrUint32(0x5D4594, 1567992) = v2
 	}

@@ -22,12 +22,16 @@ import (
 func nox_xxx_draw_44C780(a1 C.int) unsafe.Pointer {
 	// Frees the images (if any) of the table at a1: its pointers at 0 to 12 and at 20 to 32 (not
 	// at 16). Its result is the last one (at 32, freed).
-	type drawImageTable struct {
-		Head [4]unsafe.Pointer
-		_    unsafe.Pointer
-		Tail [4]unsafe.Pointer
-	}
-	t := (*drawImageTable)(intPtr(a1))
+	return freeDrawImages((*drawImageTable)(intPtr(a1)))
+}
+
+type drawImageTable struct {
+	Head [4]unsafe.Pointer
+	_    unsafe.Pointer
+	Tail [4]unsafe.Pointer
+}
+
+func freeDrawImages(t *drawImageTable) unsafe.Pointer {
 	var result unsafe.Pointer
 	for _, p := range t.Head {
 		result = p

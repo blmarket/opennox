@@ -61,7 +61,7 @@ func sub_461160(a1 C.int) C.int {
 	// Whether the ability a1 is of the bit a1 of its flags (at 12).
 	for off := uintptr(1047788); off < 1047908; off += 24 {
 		if memmap.Uint32(0x5D4594, off) == uint32(a1) {
-			return C.int(bool2int(uint32(1)<<(uint32(a1)&31)&memmap.Uint32(0x5D4594, off+12) != 0))
+			return bool2Cint(uint32(1)<<(uint32(a1)&31)&memmap.Uint32(0x5D4594, off+12) != 0)
 		}
 	}
 	return 0

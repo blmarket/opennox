@@ -175,7 +175,7 @@ func sub_536550(a1 *C.char, a2 *C.uint32_t) C.int {
 //export sub_57A9F0
 func sub_57A9F0(a1, a2 *C.char) C.int {
 	// Removes the file a2 of the map a1 (of maps\a1\a2), of nox_fs_remove: 1, or 0 for none.
-	return C.int(bool2int(ifs.Remove("maps\\"+GoString(a1)+"\\"+GoString(a2)) == nil))
+	return bool2Cint(ifs.Remove("maps\\"+GoString(a1)+"\\"+GoString(a2)) == nil)
 }
 
 //export nox_client_copyRect_49F6F0

@@ -159,7 +159,7 @@ func nox_xxx_itemDestroyed_4E1650(a1 C.int, a2 *C.uint32_t, a3, a4 C.ushort) C.i
 	p := unsafe.Pointer(a2)
 	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
 	if res != 0 {
-		if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if nox_common_gameFlags_check_40A5C0(2048) {
 			return nox_xxx_itemReportHealth_4D87A0(a1, (*nox_object_t)(p))
 		}
 		maxHP := C.ushort(AsObjectP(p).HealthData.Max)

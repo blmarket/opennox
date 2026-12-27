@@ -118,19 +118,19 @@ func sub_534120(a1 C.int, a2 *C.float2) C.int {
 	dir := int(int16(AsObjectP(p1).Direction1))
 	val := float64(*memmap.PtrFloat32(0x587000, uintptr(194140+8*dir)))*float64(a2.field_4) +
 		float64(*memmap.PtrFloat32(0x587000, uintptr(194136+8*dir)))*float64(a2.field_0)
-	return C.int(bool2int(val > 0.89999998))
+	return bool2Cint(val > 0.89999998)
 }
 
 //export nox_xxx_monsterIsMoveing_534320
 func nox_xxx_monsterIsMoveing_534320(a1 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	return C.int(bool2int(float64(AsObjectP(p1).SpeedBase) >= 0.0099999998))
+	return bool2Cint(float64(AsObjectP(p1).SpeedBase) >= 0.0099999998)
 }
 
 //export nox_xxx_monsterCanAttackAtWill_534390
 func nox_xxx_monsterCanAttackAtWill_534390(a1 *nox_object_t) C.int {
 	p1 := unsafe.Pointer(a1)
-	return C.int(bool2int(float64((*server.MonsterUpdateData)(AsObjectP(p1).UpdateData).Aggression) > 0.66000003))
+	return bool2Cint(float64((*server.MonsterUpdateData)(AsObjectP(p1).UpdateData).Aggression) > 0.66000003)
 }
 
 //export sub_5343C0
@@ -138,7 +138,7 @@ func sub_5343C0(a1 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v1 := AsObjectP(p1).UpdateData
 	val := float64((*server.MonsterUpdateData)(v1).Aggression)
-	return C.int(bool2int(val < 0.66000003 && val > 0.33000001))
+	return bool2Cint(val < 0.66000003 && val > 0.33000001)
 }
 
 //export sub_534400
@@ -146,7 +146,7 @@ func sub_534400(a1 C.int) C.int {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v1 := AsObjectP(p1).UpdateData
 	val := float64((*server.MonsterUpdateData)(v1).Aggression)
-	return C.int(bool2int(val < 0.33000001 && val > 0.079999998))
+	return bool2Cint(val < 0.33000001 && val > 0.079999998)
 }
 
 //export nox_xxx_mobCastRandomRecoil_541490

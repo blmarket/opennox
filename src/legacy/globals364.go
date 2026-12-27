@@ -197,7 +197,7 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *C.nox_object_t) {
 		}
 	}
 	if asMonsterUpdate(d).Field301 == gameFrame() {
-		if uint32(asMonsterUpdate(d).StatusFlags)&0x400 != 0 || bool(nox_common_gameFlags_check_40A5C0(0x2000)) || asMonsterUpdate(d).CurrentEnemy != nil {
+		if uint32(asMonsterUpdate(d).StatusFlags)&0x400 != 0 || nox_common_gameFlags_check_40A5C0(0x2000) || asMonsterUpdate(d).CurrentEnemy != nil {
 			asMonsterUpdate(d).Field302 = gameFrame() + uint32(nox_common_randomInt_415FA0(5, 10))
 		} else {
 			delay := 5 * gameFPS()

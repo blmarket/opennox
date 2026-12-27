@@ -52,18 +52,19 @@ func sub_4BD690(a1 C.int) C.int {
 		sub_487D60(C.int(uintptr(unsafe.Pointer(i))))
 		sub_4BD300((*C.uint32_t)(se.Cache.field_4), C.int(uintptr(unsafe.Pointer(i))))
 	}
-	nullsub_9(C.uint32_t(a1 + 24))
 	return sub_4BD300((*C.uint32_t)(se.Cache.field_8), a1)
+}
+
+type sampleBufHdr struct {
+	Data   uint32
+	Size   uint32
+	Chunks C.nox_list_item_t
 }
 
 //export sub_4BDB90
 func sub_4BDB90(a1 *C.nox_audio_voice_t, a2 *C.uint32_t) {
 	type voiceBufNode struct {
 		_    [12]byte
-		Data uint32
-		Size uint32
-	}
-	type sampleBufHdr struct {
 		Data uint32
 		Size uint32
 	}

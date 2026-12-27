@@ -370,7 +370,7 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 
 	pItem := uintptr(dword_5d4594_1063116)
 	item := AsDrawableP(unsafe.Pointer(pItem))
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		if item.Field_73_2 != 0 {
 			var v71, v68 C.float
 			sub_4633B0(C.int(pItem), &v71, &v68)
@@ -433,8 +433,8 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 		v69 := float32(1.0)
 		pPlr := v23
 		if memmap.Uint32(0x5D4594, 1063644) == 0 {
-			*memmap.PtrUint32(0x5D4594, 1063644) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ArcherArrow")))
-			*memmap.PtrUint32(0x5D4594, 1063648) = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ArcherBolt")))
+			*memmap.PtrUint32(0x5D4594, 1063644) = thingTypeIndByIDC(internCStr("ArcherArrow"))
+			*memmap.PtrUint32(0x5D4594, 1063648) = thingTypeIndByIDC(internCStr("ArcherBolt"))
 			v23 = uintptr(dword_8531A0_2576)
 			v15 = AsDrawableP(unsafe.Pointer(uintptr(dword_5d4594_1063116)))
 		}
@@ -463,7 +463,7 @@ func sub_4627F0(a1 *C.uint32_t) C.int {
 		v29 := (*server.Modifier)(unsafe.Pointer(v26)).TypeInd
 		v70 := float32(v28*float64(v69) + float64(v71) + float64(v72))
 		var v30 float64
-		if v29 == memmap.Uint32(0x5D4594, 1063648) && bool(nox_common_gameFlags_check_40A5C0(2048)) {
+		if v29 == memmap.Uint32(0x5D4594, 1063648) && nox_common_gameFlags_check_40A5C0(2048) {
 			v30 = float64(nox_xxx_gamedataGetFloat_419D40((*C.char)(memmap.PtrOff(0x587000, 137632))))
 		} else {
 			v30 = float64((*server.Modifier)(unsafe.Pointer(v26)).DamageMin72)
@@ -616,7 +616,7 @@ func nox_client_makePlayerStatsDlg_463880(a1 *C.int) {
 	c289_swprintf1i(v77, v12, v52)
 	nox_xxx_drawStringWrap_43FAF0(nil, v77, int(v10), int(v11), 200, 0)
 	v13 := v11 + v1 + 1
-	if bool(nox_common_gameFlags_check_40A5C0(2048)) {
+	if nox_common_gameFlags_check_40A5C0(2048) {
 		v53 := C.int(int64(nox_xxx_gamedataGetFloatTable_419D70(internCStr("XPTable"), int(int(int8(pl.Level))+1))))
 		v41 := C.int(memmap.Uint32(0x5D4594, 1062544))
 		v14 := nox_strman_loadString_40F1D0(internCStr("StatsEXP"), nil, internCStr(guiinvFile289), 1886)
@@ -1278,7 +1278,7 @@ func nox_xxx_inventroryOnHovewerSub_4667E0(a1 C.int, a2 C.int, a3 C.uint) C.int 
 		nox_xxx_cursorSetTooltip_4776B0(v10)
 		return 1
 	}
-	if !bool(nox_common_gameFlags_check_40A5C0(4096)) {
+	if !nox_common_gameFlags_check_40A5C0(4096) {
 		nox_xxx_cursorSetTooltip_4776B0(nil)
 		return 1
 	}
@@ -1322,7 +1322,7 @@ func nox_xxx_inventoryNameSignInit_4671E0() C.int {
 	nox_wcscpy(dst, (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1063676)))
 	var result C.int
 	var v1 uintptr
-	if bool(nox_common_gameFlags_check_40A5C0(4096)) || nox_xxx_isQuest_4D6F50() != 0 || sub_4D6F70() != 0 {
+	if nox_common_gameFlags_check_40A5C0(4096) || nox_xxx_isQuest_4D6F50() != 0 || sub_4D6F70() != 0 {
 		result = C.int(dword_5d4594_1049844)
 		if result > C.NOX_PLAYER_MAX_LEVEL {
 			result = C.NOX_PLAYER_MAX_LEVEL

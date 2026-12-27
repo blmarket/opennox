@@ -100,8 +100,8 @@ func sub_548360(a1, a2 C.int) C.int {
 		v2 = memmap.Uint32(0x5D4594, 2490516)
 	} else {
 		dword_5d4594_2490508 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Trigger")))
-		*memmap.PtrUint32(0x5D4594, 2490512) = uint32(nox_xxx_getNameId_4E3AA0(internCStr("BlackPowder")))
-		v2 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("TelekinesisHand")))
+		*memmap.PtrUint32(0x5D4594, 2490512) = objectTypeIndByIDC(internCStr("BlackPowder"))
+		v2 = objectTypeIndByIDC(internCStr("TelekinesisHand"))
 		*memmap.PtrUint32(0x5D4594, 2490516) = v2
 	}
 	p1, p3 := intPtr(a1), intPtr(a2)

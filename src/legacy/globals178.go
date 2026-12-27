@@ -49,7 +49,7 @@ func sub_454040(a1 *C.uint32_t) C.int {
 		} else {
 			v1 *= 2
 		}
-		result = C.int(bool2int(bool(nox_xxx_spellIsValid_424B50(v2))))
+		result = bool2Cint(nox_xxx_spellIsValid_424B50(v2))
 		if result == 0 {
 			continue
 		}
@@ -57,7 +57,7 @@ func sub_454040(a1 *C.uint32_t) C.int {
 		if result&0x7000000 == 0 {
 			continue
 		}
-		result = C.int(bool2int(bool(nox_xxx_spellIsEnabled_424B70(v2))))
+		result = bool2Cint(nox_xxx_spellIsEnabled_424B70(v2))
 		if result == 0 {
 			result = C.int(uintptr(unsafe.Pointer(&m[v4])))
 			m[v4] &= ^v1

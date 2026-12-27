@@ -73,14 +73,22 @@ func sub_4BE810(a1, a2, a3 C.int, a4 C.char) C.char {
 	return a4
 }
 
+func guiCreatureNameAddr(a1 int) uint32 {
+	if a1 > 0 && a1 < 41 && memmap.Uint32(0x5D4594, uintptr(740080+28*a1)) != 0 {
+		return memmap.Uint32(0x5D4594, uintptr(740076+28*a1))
+	}
+	return 0
+}
+
+func guiCreatureGetName(a1 int) *wchar2_t {
+	return (*wchar2_t)(u32Ptr(guiCreatureNameAddr(a1)))
+}
+
 //export nox_xxx_guiCreatureGetName_427240
 func nox_xxx_guiCreatureGetName_427240(a1 C.int) C.int {
 	// The name of the guide (of 28 bytes, at 740076) of the creature a1, of 1 to 40 (if it has one
 	// at 4).
-	if a1 > 0 && a1 < 41 && memmap.Uint32(0x5D4594, uintptr(740080+28*a1)) != 0 {
-		return C.int(memmap.Uint32(0x5D4594, uintptr(740076+28*a1)))
-	}
-	return 0
+	return C.int(guiCreatureNameAddr(int(a1)))
 }
 
 //export nox_xxx_bookGetCreatureImg_427400

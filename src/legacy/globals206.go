@@ -87,14 +87,18 @@ func sub_4BDA60(lpMem unsafe.Pointer) {
 }
 
 type audioVoiceVtable struct {
-	_       unsafe.Pointer
-	Init    unsafe.Pointer
-	_       unsafe.Pointer
-	Start   unsafe.Pointer
-	Stop    unsafe.Pointer
-	_       [4]unsafe.Pointer
-	OnEnd   unsafe.Pointer
+	_      unsafe.Pointer
+	Init   unsafe.Pointer
+	Free   unsafe.Pointer
+	Start  unsafe.Pointer
+	Stop   unsafe.Pointer
+	_      [3]unsafe.Pointer
+	Update unsafe.Pointer
+	OnEnd  unsafe.Pointer
 }
+
+var _ = [1]struct{}{}[8-unsafe.Offsetof(audioVoiceVtable{}.Free)]
+var _ = [1]struct{}{}[32-unsafe.Offsetof(audioVoiceVtable{}.Update)]
 
 //export sub_4BD720
 func sub_4BD720(a1 *C.nox_audio_channel_t) *C.nox_audio_voice_t {

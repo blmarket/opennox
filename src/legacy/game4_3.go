@@ -52,9 +52,9 @@ func nox_xxx_monsterCanShoot_534280(a1 C.int) C.int {
 	p := intPtr(a1)
 	ud := AsObjectP(p).UpdateData
 	if uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
-		return C.int(bool2int(asMonsterUpdate(ud).Field514&0x47F00FE != 0))
+		return bool2Cint(asMonsterUpdate(ud).Field514&0x47F00FE != 0)
 	}
-	return C.int(bool2int(asMonsterUpdate(ud).MonsterDef.MissileName148[0] != 0))
+	return bool2Cint(asMonsterUpdate(ud).MonsterDef.MissileName148[0] != 0)
 }
 
 //export nox_xxx_monsterHasShield_5342C0
@@ -62,7 +62,7 @@ func nox_xxx_monsterHasShield_5342C0(a1 C.int) C.int {
 	p := intPtr(a1)
 	ud := AsObjectP(p).UpdateData
 	if uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
-		return C.int(bool2int(asMonsterUpdate(ud).Field515&0x3000000 != 0))
+		return bool2Cint(asMonsterUpdate(ud).Field515&0x3000000 != 0)
 	}
 	return C.int((uint32(asMonsterUpdate(ud).StatusFlags) >> 2) & 1)
 }
@@ -93,7 +93,7 @@ func sub_534710(a1 C.int) C.int {
 	if uint8(asMonsterUpdate(AsObjectP(intPtr(a1)).UpdateData).StatusFlags)&0x40 != 0 {
 		return 1
 	}
-	return C.int(bool2int(monsterAction(a1) == 4))
+	return bool2Cint(monsterAction(a1) == 4)
 }
 
 //export sub_534750
@@ -131,12 +131,12 @@ func sub_5347C0(a1 C.int) C.int {
 		return 0
 	}
 	mx := (*server.HealthData)(h).Max
-	return C.int(bool2int(*(*uint16)(h) < mx && mx != 0))
+	return bool2Cint(*(*uint16)(h) < mx && mx != 0)
 }
 
 //export nox_xxx_isNotPoisoned_5347F0
 func nox_xxx_isNotPoisoned_5347F0(a1 C.int) C.int {
-	return C.int(bool2int(AsObjectP(intPtr(a1)).Poison540 != 0))
+	return bool2Cint(AsObjectP(intPtr(a1)).Poison540 != 0)
 }
 
 //export sub_537580
@@ -198,12 +198,12 @@ func nox_xxx_armorHaveSameSubclass_53E7B0(a1, a2 C.int) *C.uint32_t {
 //export sub_5408A0
 func sub_5408A0(a1 C.int) C.int {
 	v := monsterAction(a1)
-	return C.int(bool2int(v >= 18 && v <= 20))
+	return bool2Cint(v >= 18 && v <= 20)
 }
 
 //export sub_540D20
 func sub_540D20(a1 C.int) C.int {
-	return C.int(bool2int(a1 >= 75 && a1 <= 114))
+	return bool2Cint(a1 >= 75 && a1 <= 114)
 }
 
 //export sub_544F70

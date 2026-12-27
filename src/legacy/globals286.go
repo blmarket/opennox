@@ -295,7 +295,7 @@ func sub_44E8E0(a1, a2 C.int) C.int {
 	nox_xxx_drawSetTextColor_434390(int(nox_color_orange_2614256))
 	nox_xxx_drawString_43F6E0(font, (*C.wchar2_t)(unsafe.Pointer(&v57[0])), int(v30), int(v31))
 
-	gf := uint32(gameFrame())
+	gf := gameFrame()
 	result := C.int(gf / 0x1E)
 	if (gf % 0x1E) != 0 {
 		if dword_587000_122956 != 1 {
@@ -339,7 +339,7 @@ func sub_44F0F0(a1, a2 C.int) C.int {
 		nox_xxx_drawGetStringSize_43F840(font, subPtr, &v10, &v11, 0)
 		nox_xxx_drawString_43F6E0(font, subPtr, int(v2-int32(v10)/2), int(v3+2*(80-int32(v11))+80-int32(v11)))
 	}
-	gf := uint32(gameFrame())
+	gf := gameFrame()
 	result := C.int(gf / 0x1E)
 	if (gf % 0x1E) != 0 {
 		if nox_xxx_aSpellphoneme_3_587000_123008 != 1 {
@@ -522,7 +522,7 @@ func sub_44F300(a1, a2 C.int) C.int {
 	drawPair("GeneralPrint:QuestSplash10a", 1055, "GeneralPrint:QuestSplash10b", 1056, 395)
 	drawPair("GeneralPrint:QuestSplash11a", 1070, "GeneralPrint:QuestSplash11b", 1071, 420)
 
-	gf := uint32(gameFrame())
+	gf := gameFrame()
 	result := C.int(gf / 0x1E)
 	if (gf % 0x1E) != 0 {
 		if *memmap.PtrUint32(0x587000, 123012) != 1 {
@@ -774,7 +774,7 @@ func nox_xxx_quickBarCreate_45E190() C.int {
 		nox_xxx_wndSetWindowProc_46B300(C.int(dword_5d4594_1049504), (*[0]byte)(C.nox_xxx_quickbar_45F8D0))
 	}
 	noTrap := (dword_8531A0_2576 == 0 || AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).SpellLvl[34] == 0) &&
-		(!bool(nox_common_gameFlags_check_40A5C0(0x2000)) || bool(nox_common_gameFlags_check_40A5C0(4096)) ||
+		(!nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096) ||
 			nox_xxx_isQuest_4D6F50() != 0 || sub_4D6F70() != 0)
 	if plCls == 1 {
 		if noTrap {
@@ -1044,8 +1044,8 @@ func nox_xxx_quickBarDrawFn_45FBD0(yTop C.int) C.int {
 	if v8 != 0 {
 		var v9 *C.nox_video_bag_image_t
 		v19 := false
-		if uint32(gameFrame()) <= 10 || uint32(v2) != *memmap.PtrUint32(0x587000, 133484) ||
-			uint32(gameFrame())-*memmap.PtrUint32(0x5D4594, 1049540) >= 10 {
+		if gameFrame() <= 10 || uint32(v2) != *memmap.PtrUint32(0x587000, 133484) ||
+			gameFrame()-*memmap.PtrUint32(0x5D4594, 1049540) >= 10 {
 			v9 = nox_xxx_spellGetAbilityIcon_425310(int(v8), 0)
 		} else {
 			v9 = nox_xxx_spellGetAbilityIcon_425310(int(v8), 1)
@@ -1069,9 +1069,9 @@ func nox_xxx_quickBarDrawFn_45FBD0(yTop C.int) C.int {
 			abilityButtons()[v8].Field8 == 0 ||
 			nox_xxx_playerAnimCheck_4372B0() != 0 {
 			v14 := uint32(nox_xxx_abilityCooldown_4252D0(int(v8)))
-			fps := uint32(gameFPS())
+			fps := gameFPS()
 			if fps != 0 && v14/fps != 0 && !v19 {
-				h := int32(34) - int32((uint32(gameFrame())-abilityButtons()[v8].Frame)/(v14/fps))
+				h := int32(34) - int32((gameFrame()-abilityButtons()[v8].Frame)/(v14/fps))
 				nox_client_drawRectFilledAlpha_49CF10(int(xLeft), int(yT), 34, int(h))
 			}
 		}
@@ -1100,8 +1100,8 @@ func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 	spID := int32(v4[v2].Spell)
 	if spID != 0 {
 		var v9 unsafe.Pointer
-		if uint32(gameFrame()) <= 10 || uint32(v2) != *memmap.PtrUint32(0x587000, 133484) ||
-			uint32(gameFrame())-*memmap.PtrUint32(0x5D4594, 1049540) >= 10 {
+		if gameFrame() <= 10 || uint32(v2) != *memmap.PtrUint32(0x587000, 133484) ||
+			gameFrame()-*memmap.PtrUint32(0x5D4594, 1049540) >= 10 {
 			v9 = nox_xxx_spellIcon_424A90(int(spID))
 		} else {
 			v9 = nox_xxx_spellIconHighlight_424AB0(int(spID))
@@ -1129,7 +1129,7 @@ func nox_xxx_quickBarWarriorDraw_45FDE0(yTop C.int) C.int {
 				}
 			}
 		}
-		if !bool(nox_xxx_spellIsEnabled_424B70(int(spID))) ||
+		if !nox_xxx_spellIsEnabled_424B70(int(spID)) ||
 			nox_xxx_playerAnimCheck_4372B0() != 0 ||
 			bool(nox_client_drawable_testBuff_4356C0((*C.nox_drawable)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x852978, 8)))), 29)) {
 			nox_client_drawRectFilledAlpha_49CF10(int(xLeft), int(yT), 30, 30)

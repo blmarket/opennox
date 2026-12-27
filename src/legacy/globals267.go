@@ -167,7 +167,7 @@ func nox_xxx_monsterMimicCheckMorph_534950(a1p *nox_object_t) {
 			pushAction(p1, 34, "nox_xxx_monsterMimicCheckMorph_534950")
 			nox_xxx_aud_501960(460, a1p, 0, 0)
 		}
-	} else if uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 == 0 && uint32(gameFrame()-asMonsterUpdate(v1).Field137) > uint32(gameFPS()) {
+	} else if uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 == 0 && uint32(gameFrame()-asMonsterUpdate(v1).Field137) > gameFPS() {
 		pushAction(p1, 61, "nox_xxx_monsterMimicCheckMorph_534950")
 		pushAction(p1, 33, "nox_xxx_monsterMimicCheckMorph_534950")
 		nox_xxx_aud_501960(460, a1p, 0, 0)
@@ -340,7 +340,7 @@ func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
 	v1 := obj1.UpdateData
 	switch (*server.ElevatorUpdateData)(v1).Field_3 {
 	case 0:
-		if uint32(obj1.ObjFlags)&0x1000000 != 0 && uint32(gameFrame()-AsObjectP(p1).Field34) > uint32(gameFPS()) {
+		if uint32(obj1.ObjFlags)&0x1000000 != 0 && uint32(gameFrame()-AsObjectP(p1).Field34) > gameFPS() {
 			(*server.ElevatorUpdateData)(v1).Field_3 = 3
 			nox_xxx_elevatorAud_53B490(C.int(uintptr(p1)), 1)
 		}
@@ -360,7 +360,7 @@ func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
 			AsObjectP(p1).ObjFlags = object.Flags(uint32(obj1.ObjFlags) | 0x10)
 		}
 	case 2:
-		if uint32(obj1.ObjFlags)&0x1000000 != 0 && uint32(gameFrame()-AsObjectP(p1).Field34) > uint32(gameFPS()) {
+		if uint32(obj1.ObjFlags)&0x1000000 != 0 && uint32(gameFrame()-AsObjectP(p1).Field34) > gameFPS() {
 			(*server.ElevatorUpdateData)(v1).Field_3 = 1
 			nox_xxx_elevatorAud_53B490(C.int(uintptr(p1)), 0)
 		}

@@ -123,7 +123,7 @@ func (legacyMapIOHost) FSEOF(f mapio.FileHandle) bool {
 }
 
 func (legacyMapIOHost) HasGameFlag(flag uint32) bool {
-	return bool(nox_common_gameFlags_check_40A5C0(C.uint(flag)))
+	return nox_common_gameFlags_check_40A5C0(C.uint(flag))
 }
 func (legacyMapIOHost) GameFlags() uint32   { return uint32(nox_common_gameFlags_getVal_40A5B0()) }
 func (legacyMapIOHost) MapWallFlags() int32 { return int32(nox_xxx_wallGet_426A30()) }

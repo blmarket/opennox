@@ -157,9 +157,9 @@ func sub_4E7DE0(a1 C.int, item *C.nox_object_t) C.int {
 	}
 	u1, u2 := p.UseData.Ptr, item.use_data
 	if p.ObjSubClass&3 == 2 {
-		return C.int(bool2int(cStrcmp((*C.char)(u1), (*C.char)(u2)) == 0))
+		return bool2Cint(cStrcmp((*C.char)(u1), (*C.char)(u2)) == 0)
 	}
-	return C.int(bool2int(*(*byte)(u1) == *(*byte)(u2)))
+	return bool2Cint(*(*byte)(u1) == *(*byte)(u2))
 }
 
 //export nox_xxx_collidePentagram_4EAB20
@@ -254,7 +254,7 @@ func sub_4ECE10(a1 *C.uint32_t, a2 C.int) C.int {
 //export nox_xxx_unitDropCheckSome_4EDCD0
 func nox_xxx_unitDropCheckSome_4EDCD0(a1, a2 C.int) C.int {
 	v := AsObjectP(intPtr(a2)).ObjFlags
-	return C.int(bool2int(v&0x20 != 0 || AsObjectP(intPtr(a1)).ObjClass&6 == 0 || v&0x10000000 == 0))
+	return bool2Cint(v&0x20 != 0 || AsObjectP(intPtr(a1)).ObjClass&6 == 0 || v&0x10000000 == 0)
 }
 
 //export nox_xxx_playerHP_4EE730
@@ -357,5 +357,5 @@ func nox_xxx_unitBoulderInit_4F0420(a1 *C.uint32_t) *C.uint32_t {
 
 //export sub_4F2570
 func sub_4F2570(a1 C.int) C.int {
-	return C.int(bool2int(a1 > 0 && a1 < 6))
+	return bool2Cint(a1 > 0 && a1 < 6)
 }

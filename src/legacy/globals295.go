@@ -166,7 +166,7 @@ func nox_xxx_updateObjectsVelocity_5118A0(step C.float) C.int {
 		}
 		for _, n := range names {
 			cs := C.CString(n.name)
-			*memmap.PtrUint32(0x5D4594, n.off) = uint32(nox_xxx_getNameId_4E3AA0(cs))
+			*memmap.PtrUint32(0x5D4594, n.off) = objectTypeIndByIDC(cs)
 			C.free(unsafe.Pointer(cs))
 		}
 	}
@@ -508,7 +508,7 @@ func nox_xxx_netSendComplexObject_518960(a1 C.int, a2 *C.uint32_t, a3 C.int) C.i
 		v5 := unsafe.Pointer(AsObjectP(p4).HealthData)
 		if v5 != nil {
 			v6 := AsObjectP(p4).UpdateData
-			if uint32(gameFrame())-AsObjectP(p4).Frame134 > 2 {
+			if gameFrame()-AsObjectP(p4).Frame134 > 2 {
 				v7 := *(*int16)(v5)
 				v8 := int16(asMonsterUpdate(v6).HealthGraph103[v3])
 				if v7 != v8 {
@@ -542,7 +542,7 @@ func nox_xxx_netSendComplexObject_518960(a1 C.int, a2 *C.uint32_t, a3 C.int) C.i
 		d--
 	}
 	v18.Animation |= 16 * d
-	return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(v3), (*C.uchar)(p18), 11))))
+	return bool2Cint(bool(nox_netlist_addToMsgListSrv_40EF40(int(v3), (*C.uchar)(p18), 11)))
 }
 
 func nox_xxx_netSpriteUpdate_518AE0(a1, a2 C.int, a3 *C.uint32_t) C.int {
@@ -606,7 +606,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	v7 := int(asPlayerUpdate(v23).Player.PlayerInd)
 	if a4 != 0 {
 		v8 := AsObjectP(p2).HealthData
-		if v8 != nil && uint32(gameFrame())-AsObjectP(p2).Frame134 > 2 {
+		if v8 != nil && gameFrame()-AsObjectP(p2).Frame134 > 2 {
 			v9 := int16(v8.Cur)
 			healthGraph := unsafe.Slice((*uint16)(unsafe.Pointer(&asPlayerUpdate(v6).Field3)), 32)
 			v10 := int16(healthGraph[v7])
@@ -619,7 +619,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	if p1 == p2 {
 		nox_xxx_playerReportAnything_4D9900(C.int(uintptr(p1)))
 	}
-	asPlayerUpdate(v23).Player.Briefings[11+int(asPlayerUpdate(v6).Player.PlayerInd)] = uint32(gameFrame())
+	asPlayerUpdate(v23).Player.Briefings[11+int(asPlayerUpdate(v6).Player.PlayerInd)] = gameFrame()
 	v22, free22 := alloc.New(playerUpdatePacket{})
 	defer free22()
 	p22 := unsafe.Pointer(v22)
@@ -648,7 +648,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	if asPlayerUpdate(v6).State != 30 && asPlayerUpdate(v6).Field41 != 0 {
 		var frMax, frDiv C.int
 		nox_xxx_animPlayerGetFrameRange_4F9F90(52, &frMax, &frDiv)
-		diff := uint32(gameFrame()) - asPlayerUpdate(v6).Field41
+		diff := gameFrame() - asPlayerUpdate(v6).Field41
 		v18 := int32(diff / (uint32(frDiv) + 1))
 		if v18 >= int32(frMax) || diff >= 4 {
 			asPlayerUpdate(v6).Field41 = 0
@@ -666,7 +666,7 @@ func nox_xxx_netPlayerObjSend_518C30(a1p, a2p *C.nox_object_t, a3, a4 C.int) C.i
 	v22.Animation |= 16 * d
 	plInd := C.int(asPlayerUpdate(v23).Player.PlayerInd)
 	if a3 != 0 {
-		return C.int(bool2int(bool(nox_netlist_addToMsgListSrv_40EF40(int(plInd), (*C.uchar)(p22), 12))))
+		return bool2Cint(bool(nox_netlist_addToMsgListSrv_40EF40(int(plInd), (*C.uchar)(p22), 12)))
 	}
 	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(plInd), 1, (*C.uchar)(p22), 12))
 }
@@ -777,7 +777,7 @@ func nox_xxx_spawnHecubahQuest_51A5A0(a1 *C.int) {
 		if def := asMonsterUpdate(v2).MonsterDef; def != nil {
 			v4 = int32(def.HealthQuest72)
 		} else {
-			v4 = int32((*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd))).Max)
+			v4 = int32(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd)).Max)
 		}
 		if v16 < 1.0 {
 			v16 = 1.0
@@ -836,7 +836,7 @@ func nox_xxx_spawnNecroQuest_51A7A0(a1 *C.int) {
 		if def := asMonsterUpdate(v2).MonsterDef; def != nil {
 			v4 = int32(def.HealthQuest72)
 		} else {
-			v4 = int32((*server.HealthData)(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd))).Max)
+			v4 = int32(nox_xxx_objectTypeByIndHealthData(int(AsObjectP(v1).TypeInd)).Max)
 		}
 		if v10 < 1.0 {
 			v10 = 1.0

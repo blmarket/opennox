@@ -37,6 +37,10 @@ func nox_xxx_getTTByNameSpriteMB_44CFC0(cstr *C.char) int {
 	return GetClient().Cli().Things.IndByID(id)
 }
 
+func thingTypeIndByIDC(cstr *C.char) uint32 {
+	return uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(cstr))
+}
+
 func sub_44D330(cstr *C.char) *nox_thing {
 	id := GoString(cstr)
 	return (*C.nox_thing)(GetClient().Cli().Things.TypeByID(id).C())

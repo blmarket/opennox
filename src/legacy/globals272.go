@@ -232,7 +232,7 @@ func nox_xxx_mgenSetCreaturePos_54ED50(a1 C.int, a2 *C.float2, a3, a4 C.int) C.i
 			}
 		}
 	}
-	if sub_54EF90(45.0, a1+56, C.int(uintptr(unsafe.Pointer(a2))), a4) == 1 {
+	if sub_54EF90(45.0, C.int(uintptr(unsafe.Pointer(&obj1.PosVec))), C.int(uintptr(unsafe.Pointer(a2))), a4) == 1 {
 		if a3 == 0 {
 			return 1
 		}
@@ -381,16 +381,13 @@ func sub_54FFC0(a1 *C.int2, a2 C.int) C.int {
 		if memmap.Uint8(0x587000, uintptr(292496+v4))&4 != 0 && sub_57B500(int(a1.field_0)+1, int(a1.field_4)+1, v13) == -1 {
 			a5 = 1
 		}
-		var v9 C.int
 		if v4 == 7 || v4 == 10 {
 			a5 = 1
-			v9 = sub_550280(C.int(uintptr(unsafe.Pointer(&a1a))), C.float(table_313272[v4].f4), C.float(table_313272[v4].f8), a4, a5, a2+64, C.int(uintptr(unsafe.Pointer(&a7))))
 		} else if v4 == 8 || v4 == 9 {
 			a4 = 1
-			v9 = sub_550280(C.int(uintptr(unsafe.Pointer(&a1a))), C.float(table_313272[v4].f4), C.float(table_313272[v4].f8), 1, a5, a2+64, C.int(uintptr(unsafe.Pointer(&a7))))
-		} else {
-			v9 = sub_550280(C.int(uintptr(unsafe.Pointer(&a1a))), C.float(table_313272[v4].f4), C.float(table_313272[v4].f8), a4, a5, a2+64, C.int(uintptr(unsafe.Pointer(&a7))))
 		}
+		v9 := sub_550280(C.int(uintptr(unsafe.Pointer(&a1a))), C.float(table_313272[v4].f4), C.float(table_313272[v4].f8),
+			a4, a5, C.int(uintptr(unsafe.Pointer(&obj2.NewPos))), C.int(uintptr(unsafe.Pointer(&a7))))
 		if v9 != 0 {
 			if byte(obj2.ObjClass)&4 != 0 {
 				if v10 := obj2.UpdateData; v10 != nil {
