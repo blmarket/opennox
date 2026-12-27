@@ -8,6 +8,9 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
+// ctestFillers are repeating byte patterns used to prefill 32-bit fields.
+var ctestFillers = []uintptr{0xEEEEEEEE, 0xAAAAAAAA}
+
 // cmem is a block of C memory for the unit tests of C functions.
 type cmem []byte
 
