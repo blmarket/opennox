@@ -102,10 +102,9 @@ func sub_4619F0() *C.char {
 //export sub_461EF0
 func sub_461EF0(a1 C.int) *C.char {
 	// Sets the cell (at 0x5D4594+1049788) and the index in its stack (at 1049792) of the item a1.
-	// The C code goes to the row 21 (a cell past the grid for the last column).
-	for row := 0; row <= C.NOX_INVENTORY_ROW_COUNT; row++ {
+	for row := 0; row < C.NOX_INVENTORY_ROW_COUNT; row++ {
 		for col := 0; col < C.NOX_INVENTORY_COL_COUNT; col++ {
-			p := invCell(row + C.NOX_INVENTORY_ROW_COUNT*col)
+			p := &nox_client_inventory_grid_1050020[row+C.NOX_INVENTORY_ROW_COUNT*col]
 			n := int(p.field_140)
 			for k := 0; k < n; k++ {
 				if C.int(unsafe.Slice((*uint32)(unsafe.Pointer(p)), n+1)[k+1]) == a1 {

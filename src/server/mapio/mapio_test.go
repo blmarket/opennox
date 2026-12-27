@@ -88,6 +88,9 @@ type stubMapHost struct {
 	questCount    uint32
 	questLast     uint32
 	questCycle    uint32
+	cycleCounts   [6]uint32
+	cycleIndices  [6]uint32
+	cycleEntries  [6][25][128]byte
 }
 
 func (s *stubMapHost) CryptFile() *cryptfile.CryptFile { return s.cf }
@@ -220,9 +223,11 @@ func (s *stubMapHost) NextWaypoint(wp *server.Waypoint) *server.Waypoint        
 func (s *stubMapHost) NewWaypoint(ind int32, x, y float32) *server.Waypoint                   { return nil }
 func (s *stubMapHost) DefaultWaypointNameByte() byte                                          { return 0 }
 func (s *stubMapHost) MapCyclePathBuf() []byte                                                { return nil }
-func (s *stubMapHost) MapCycleCounts() *[6]uint32                                             { return nil }
-func (s *stubMapHost) MapCycleIndices() *[6]uint32                                            { return nil }
-func (s *stubMapHost) MapCycleEntryBuf(kind, idx int) []byte                                  { return nil }
+func (s *stubMapHost) MapCycleCounts() *[6]uint32 { return &s.cycleCounts }
+func (s *stubMapHost) MapCycleIndices() *[6]uint32 { return &s.cycleIndices }
+func (s *stubMapHost) MapCycleEntryBuf(kind, idx int) []byte {
+	return s.cycleEntries[kind][idx][:]
+}
 func (s *stubMapHost) MapCycleFallbackFlagPtr() *uint32                                       { return nil }
 func (s *stubMapHost) TrimMapCycleLine(buf []byte)                                            {}
 func (s *stubMapHost) MapCycleKindFromHeader(line string) int                                 { return -1 }
@@ -335,5 +340,38 @@ func TestFreeAllVerticesGoStringAndQuestMapFile(t *testing.T) {
 	copyZeroSlice(h.questEntries[1].Name[:], "mapB")
 	if got := m.GetQuestMapFile(); got != unsafe.Pointer(&h.questEntries[1].Name[0]) {
 		t.Fatalf("GetQuestMapFile() = %p, want %p", got, &h.questEntries[1].Name[0])
+	}
+}
+
+func TestGetNextCycleMapNameBounds(t *testing.T) {
+	h := &stubMapHost{}
+	m := New(h)
+
+	if got := m.GetNextCycleMapName(); got != nil {
+		t.Fatalf("expected nil when count is 0, got %p", got)
+	}
+
+	h.cycleCounts[0] = 2
+	copyZeroSlice(h.cycleEntries[0][0][:], "map0")
+	copyZeroSlice(h.cycleEntries[0][1][:], "map1")
+
+	// Normal wrap-around.
+	if got := goStringPtr(m.GetNextCycleMapName()); got != "map0" || h.cycleIndices[0] != 1 {
+		t.Fatalf("step 0: got %q idx=%d, want map0 idx=1", got, h.cycleIndices[0])
+	}
+	if got := goStringPtr(m.GetNextCycleMapName()); got != "map1" || h.cycleIndices[0] != 0 {
+		t.Fatalf("step 1: got %q idx=%d, want map1 idx=0", got, h.cycleIndices[0])
+	}
+
+	// cur == n must reset to 0 instead of reading entry n.
+	h.cycleIndices[0] = 2
+	if got := goStringPtr(m.GetNextCycleMapName()); got != "map0" || h.cycleIndices[0] != 1 {
+		t.Fatalf("cur==n: got %q idx=%d, want map0 idx=1", got, h.cycleIndices[0])
+	}
+
+	// Negative signed index (e.g. 0xFFFFFFFF) must reset to 0.
+	h.cycleIndices[0] = ^uint32(0)
+	if got := goStringPtr(m.GetNextCycleMapName()); got != "map0" || h.cycleIndices[0] != 1 {
+		t.Fatalf("cur<0: got %q idx=%d, want map0 idx=1", got, h.cycleIndices[0])
 	}
 }

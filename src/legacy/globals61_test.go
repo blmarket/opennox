@@ -92,5 +92,6 @@ func TestMapNamesResets(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "5eab4437a9e18edccbd2f175a148e2fbcab975d6", hashResults(res...))
+	// Expected hash reflects GetNextCycleMapName resetting invalid indices (cur < 0 || cur >= n) to 0.
+	require.Equal(t, "b147951fd1ea00eced90248b2ae31483a5d66f1f", hashResults(res...))
 }

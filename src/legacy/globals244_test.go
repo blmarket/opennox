@@ -137,8 +137,6 @@ func TestHoverTradeSellDialogs(t *testing.T) {
 	// functions, its type, its net code, its count and its last value, and its texts), the size of
 	// the screen, and the offsets of the dialog.
 	inv := cvar(ctestvar_nox_client_inventory_grid_1050020()).restored(t)
-	// (The search of the items reads a cell past the grid.)
-	past := cmemAt(unsafe.Add(inv.ptr(0), len(inv)), 148).restored(t)
 	cur := cmemmap(0x5D4594, 1049788, 8).restored(t)
 	dragged := cmemmap(0x5D4594, 1049848, 4).restored(t)
 	sellOn := cvar(ctestvar_dword_5d4594_1098616()).restored(t)
@@ -342,9 +340,6 @@ func TestHoverTradeSellDialogs(t *testing.T) {
 			// item (of its net code at 128), or none.
 			for i := range inv {
 				inv[i] = 0
-			}
-			for i := range past {
-				past[i] = 0
 			}
 			for i := range cur {
 				cur[i] = 0

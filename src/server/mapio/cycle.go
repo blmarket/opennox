@@ -62,12 +62,12 @@ func (m *MapIO) GetNextCycleMapName() unsafe.Pointer {
 	kind := m.h.MapCycleKindFromGameFlags(m.h.GameFlags())
 	counts := m.h.MapCycleCounts()
 	n := int32(counts[kind])
-	if n == 0 {
+	if n <= 0 {
 		return nil
 	}
 	indices := m.h.MapCycleIndices()
 	cur := int32(indices[kind])
-	if cur > n {
+	if cur < 0 || cur >= n {
 		indices[kind] = 0
 		cur = 0
 	}
