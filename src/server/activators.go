@@ -5,118 +5,56 @@ import (
 	"fmt"
 
 	"github.com/opennox/opennox/v1/internal/cryptfile"
+	"github.com/opennox/opennox/v1/internal/timers"
 )
 
-type serverActivators struct {
-	lastID uint32
-	head   *activator
-}
+type ActivatorArgs = timers.Args[*Object]
 
-type activator struct {
-	frame     uint32
-	id        uint32
+type pendingActivatorObjs struct {
 	triggerID uint32
 	callerID  uint32
-	arg       ActivatorArgs
-	next      *activator
-	prev      *activator
 }
 
-type ActivatorArgs struct {
-	Callback int    // identifier of a callback function
-	Arg      uint32 // optional argument to the callback
-	Trigger  *Object
-	Caller   *Object
-}
-
-func (s *serverActivators) nextID() uint32 {
-	s.lastID++
-	id := s.lastID
-	if s.lastID > 32000 {
-		id = 1
-		s.lastID = 1
-	}
-	return id
-}
-
-func (s *serverActivators) append(act *activator) {
-	var last *activator
-	for it := s.head; it != nil; it = it.next {
-		last = it
-	}
-	if last != nil {
-		last.next = act
-		act.prev = last
-	} else {
-		s.head = act
-		act.prev = nil
-	}
-}
-
-func (s *serverActivators) doneAndNext(act *activator) *activator {
-	next := act.next
-	if next != nil {
-		next.prev = act.prev
-	}
-	if prev := act.prev; prev != nil {
-		prev.next = next
-	}
-
-	if act == s.head {
-		s.head = next
-	}
-	*act = activator{}
-	return next
+type serverActivators struct {
+	q       timers.Queue[*Object]
+	pending map[uint32]pendingActivatorObjs
 }
 
 func (s *serverActivators) Cancel(id uint32) bool {
-	for it := s.head; it != nil; it = it.next {
-		if it.id == id {
-			s.doneAndNext(it)
-			return true
-		}
-	}
-	return false
+	delete(s.pending, id)
+	return s.q.Cancel(id)
 }
 
 func (s *serverActivators) CancelAll() {
-	s.head = nil
+	s.pending = nil
+	s.q.CancelAll()
 }
 
 func (s *serverActivators) ClearOnObject(obj *Object) {
-	for it := s.head; it != nil; {
-		if it.arg.Trigger == obj {
-			it = s.doneAndNext(it)
-		} else {
-			if it.arg.Caller == obj {
-				it.arg.Caller = nil
-			}
-			it = it.next
-		}
-	}
+	s.q.ClearObject(obj)
 }
 
 func (s *serverActivators) ResolveObjs(resolve func(id int) *Object) {
-	for it := s.head; it != nil; it = it.next {
-		if it.triggerID != 0 {
-			it.arg.Trigger = resolve(int(it.triggerID))
-			it.triggerID = 0
-		}
-		if it.callerID != 0 {
-			it.arg.Caller = resolve(int(it.callerID))
-			it.callerID = 0
-		}
+	if len(s.pending) == 0 {
+		return
 	}
+	s.q.Each(func(id uint32, _ uint32, args *ActivatorArgs) {
+		p, ok := s.pending[id]
+		if !ok {
+			return
+		}
+		if p.triggerID != 0 {
+			args.Trigger = resolve(int(p.triggerID))
+		}
+		if p.callerID != 0 {
+			args.Caller = resolve(int(p.callerID))
+		}
+	})
+	s.pending = nil
 }
 
 func (s *serverActivators) newTimer(deadline uint32, callback int, arg uint32) uint32 {
-	act := &activator{
-		id:    s.nextID(),
-		frame: deadline,
-		arg:   ActivatorArgs{Callback: callback, Arg: arg},
-	}
-	s.append(act)
-	return act.id
+	return s.q.Schedule(deadline, ActivatorArgs{Callback: callback, Arg: arg})
 }
 
 func (s *serverActivators) save(curFrame uint32, cf *cryptfile.CryptFile) error {
@@ -126,32 +64,28 @@ func (s *serverActivators) save(curFrame uint32, cf *cryptfile.CryptFile) error 
 	binary.LittleEndian.PutUint32(buf[:], curFrame)
 	cf.ReadWrite(buf[:4])
 
-	cnt := 0
-	for it := s.head; it != nil; it = it.next {
-		cnt++
-	}
-	binary.LittleEndian.PutUint32(buf[:], uint32(cnt))
+	binary.LittleEndian.PutUint32(buf[:], uint32(s.q.Len()))
 	cf.ReadWrite(buf[:4])
-	for it := s.head; it != nil; it = it.next {
-		binary.LittleEndian.PutUint32(buf[:], it.frame)
+	s.q.Each(func(_ uint32, frame uint32, args *ActivatorArgs) {
+		binary.LittleEndian.PutUint32(buf[:], frame)
 		cf.ReadWrite(buf[:4])
-		binary.LittleEndian.PutUint32(buf[:], uint32(it.arg.Callback))
+		binary.LittleEndian.PutUint32(buf[:], uint32(args.Callback))
 		cf.ReadWrite(buf[:4])
-		binary.LittleEndian.PutUint32(buf[:], it.arg.Arg)
+		binary.LittleEndian.PutUint32(buf[:], args.Arg)
 		cf.ReadWrite(buf[:4])
 		oid := 0
-		if it.arg.Trigger != nil {
-			oid = it.arg.Trigger.ScriptIDVal
+		if args.Trigger != nil {
+			oid = args.Trigger.ScriptIDVal
 		}
 		binary.LittleEndian.PutUint32(buf[:], uint32(oid))
 		cf.ReadWrite(buf[:4])
 		oid = 0
-		if it.arg.Caller != nil {
-			oid = it.arg.Caller.ScriptIDVal
+		if args.Caller != nil {
+			oid = args.Caller.ScriptIDVal
 		}
 		binary.LittleEndian.PutUint32(buf[:], uint32(oid))
 		cf.ReadWrite(buf[:4])
-	}
+	})
 	return nil
 }
 
@@ -178,30 +112,25 @@ func (s *serverActivators) load(curFrame uint32, cf *cryptfile.CryptFile) error 
 		cf.ReadWrite(buf[:4])
 		caller := binary.LittleEndian.Uint32(buf[:])
 
-		act := &activator{
-			id:    s.nextID(),
-			frame: curFrame + (frame - saveFrame),
-			arg: ActivatorArgs{
-				Callback: int(callback), Arg: arg,
-			},
-			// These are loaded later when ResolveObjs is called.
-			triggerID: trigger, callerID: caller,
+		id := s.q.Schedule(curFrame+(frame-saveFrame), ActivatorArgs{
+			Callback: int(callback),
+			Arg:      arg,
+		})
+		if trigger != 0 || caller != 0 {
+			if s.pending == nil {
+				s.pending = make(map[uint32]pendingActivatorObjs)
+			}
+			s.pending[id] = pendingActivatorObjs{
+				triggerID: trigger,
+				callerID:  caller,
+			}
 		}
-		s.append(act)
 	}
 	return nil
 }
 
 func (s *serverActivators) EachTriggered(curFrame uint32, fnc func(it ActivatorArgs)) {
-	for it := s.head; it != nil; {
-		if it.frame > curFrame {
-			it = it.next
-		} else {
-			args := it.arg
-			it = s.doneAndNext(it)
-			fnc(args)
-		}
-	}
+	s.q.EachTriggered(curFrame, fnc)
 }
 
 func (s *Server) NewTimer(df int, callback int, arg uint32) uint32 {

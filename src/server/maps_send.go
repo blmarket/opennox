@@ -1,12 +1,10 @@
 package server
 
 import (
-	"encoding/binary"
 	"errors"
 	"fmt"
 	"io"
 	"strings"
-	"time"
 
 	"github.com/opennox/libs/common"
 	"github.com/opennox/libs/console"
@@ -16,11 +14,11 @@ import (
 	"github.com/opennox/libs/platform"
 
 	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/internal/mapsend"
 )
 
 const (
-	mapSendPacketSize = 512
-	mapSendMaxQueue   = 2
+	mapSendMaxQueue = 2
 )
 
 type serverMapSend struct {
@@ -38,15 +36,8 @@ func (s *serverMapSend) init(srv *Server) {
 }
 
 type playerMapSend struct {
-	PlayerInd ntype.PlayerInd // 0, 0
-	Active    bool            // 0, 2
-	OwnBuffer bool            // 1, 4
-	Data      []byte          // 2, 8
-	DataSize  int             // 3, 12
-	Sequence  uint32          // 4, 16
-	SentSize  int             // 6, 24
-	Field32   uint32          // 8, 32
-	Start     time.Duration   // 10, 40
+	PlayerInd ntype.PlayerInd
+	mapsend.Transfer
 }
 
 func (s *serverMapSend) Active() int {
@@ -57,10 +48,8 @@ func (p *playerMapSend) Clear(pli ntype.PlayerInd) {
 	if p == nil {
 		return
 	}
-	*p = playerMapSend{
-		PlayerInd: pli,
-		Sequence:  1,
-	}
+	p.PlayerInd = pli
+	p.Transfer.Reset()
 }
 
 func (s *serverMapSend) CountQueued(pli ntype.PlayerInd) int {
@@ -90,10 +79,8 @@ func (s *serverMapSend) abort(p *playerMapSend, errCode byte) {
 	if p == nil {
 		return
 	}
-	var buf [2]byte
-	buf[0] = byte(netmsg.MSG_MAP_SEND_ABORT)
-	buf[1] = byte(errCode)
-	s.s.NetStr.ConnByPlayerInd(p.PlayerInd).SendReliable(buf[:2])
+	buf := mapsend.EncodeAbort(errCode)
+	s.s.NetStr.ConnByPlayerInd(p.PlayerInd).SendReliable(buf[:])
 	if s.activeCnt != 0 {
 		s.activeCnt--
 	}
@@ -105,50 +92,24 @@ func (s *serverMapSend) SendMore(p *playerMapSend) {
 	if p == nil {
 		return
 	}
-	if p.SentSize == 0 {
+	conn := s.s.NetStr.ConnByPlayerInd(p.PlayerInd)
+	startPkt, chunkPkt, done := p.NextStep(s.mapName, s.currentData)
+	if startPkt != nil {
 		if pl := s.s.Players.ByInd(p.PlayerInd); pl != nil {
 			format := s.s.Strings().GetStringInFile("Downloadingmap", "mapsend.c")
 			format = strings.ReplaceAll(format, "%S", "%s")
 			s.s.Print(console.ColorRed, fmt.Sprintf(format, s.mapName, pl.Name()))
 		}
-		var buf [88]byte
-		buf[0] = byte(netmsg.MSG_MAP_SEND_START)
-		binary.LittleEndian.PutUint32(buf[4:], uint32(p.DataSize))
-		copy(buf[8:], s.mapName)
-		s.s.NetStr.ConnByPlayerInd(p.PlayerInd).SendReliable(buf[:88])
+		conn.SendReliable(startPkt)
 	}
-	psz := mapSendPacketSize
-	packet := make([]byte, 6+psz)
-	if dsz := p.DataSize - p.SentSize; psz >= dsz {
-		psz = dsz
-	}
-	packet[0] = byte(netmsg.MSG_MAP_SEND_PACKET)
-	binary.LittleEndian.PutUint16(packet[2:], uint16(p.Sequence))
-	binary.LittleEndian.PutUint16(packet[4:], uint16(psz))
-	var src []byte
-	if p.OwnBuffer {
-		src = p.Data[p.SentSize:]
-	} else {
-		src = s.currentData[p.SentSize:]
-	}
-	copy(packet[6:], src[:psz])
-	s.s.NetStr.ConnByPlayerInd(p.PlayerInd).SendReliable(packet[:6+psz])
-	p.Sequence++
-	p.SentSize += psz
-	if p.SentSize < p.DataSize {
-		p.Active = true
+	conn.SendReliable(chunkPkt)
+	if !done {
 		return
 	}
-	var speed int
-	sec := (platform.Ticks() - p.Start).Seconds()
-	if sec != 0 {
-		speed = int(float64(p.DataSize) / sec)
-	} else {
-		speed = p.DataSize
-	}
+	sent, packets, speed, sec := p.Stats(platform.Ticks())
 	if pl := s.s.Players.ByInd(p.PlayerInd); pl != nil {
 		format := s.s.Strings().GetStringInFile("downloaddone", "mapsend.c")
-		s.s.Print(console.ColorRed, fmt.Sprintf(format, p.SentSize, p.Sequence-1, speed, int(sec), pl.Name()))
+		s.s.Print(console.ColorRed, fmt.Sprintf(format, sent, packets, speed, sec, pl.Name()))
 	}
 	if s.activeCnt != 0 {
 		s.activeCnt--
@@ -179,15 +140,9 @@ func (s *serverMapSend) EndReceive(pli ntype.PlayerInd) {
 func (s *serverMapSend) StartSendShared(pli ntype.PlayerInd) {
 	s.activeCnt++
 	p := &s.players[pli]
-	if p.Active {
+	if p.StartShared(len(s.currentData), platform.Ticks()) {
 		str := s.s.Strings().GetStringInFile("Sending", "mapsend.c")
 		s.s.Print(console.ColorRed, str)
-	} else {
-		p.Active = true
-		p.DataSize = len(s.currentData)
-		p.Sequence = 1
-		p.SentSize = 0
-		p.Start = platform.Ticks()
 	}
 }
 
@@ -198,11 +153,7 @@ func (s *serverMapSend) ForceCopy() {
 			s.abort(it, 1)
 			continue
 		}
-		data := make([]byte, len(s.currentData))
-		copy(data, s.currentData)
-		it.Data = data
-		it.OwnBuffer = true
-		it.DataSize = len(data)
+		it.CopyFrom(s.currentData)
 		str := s.s.Strings().GetStringInFile("ForceCopy", "mapsend.c")
 		s.s.Print(console.ColorRed, str)
 	}
