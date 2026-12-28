@@ -1,13 +1,11 @@
 package noxrender
 
 import (
-	"bytes"
 	"crypto/md5"
+	"encoding/binary"
 	"encoding/hex"
 	"image"
-	"image/draw"
 	"image/png"
-	"io"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -24,41 +22,38 @@ var particleCases = []struct {
 	{
 		name: "white",
 		opt:  particleOpt{rad: 10, blur: 0, intens: 0xff, color: RGB{0xff, 0xff, 0xff}},
-		exp:  "5544713bba8332639a513e39cfab38e5",
+		exp:  "75a43a027168faf16e83d0bdd3ac1cb5",
 	},
 	{
 		name: "green",
 		opt:  particleOpt{rad: 10, blur: 0, intens: 0xff, color: RGB{140, 220, 80}},
-		exp:  "1b05032774d7e7844c344a7407d110b0",
+		exp:  "f74b324e7d0d9765c1dfad8edb93f36e",
 	},
 	{
 		name: "white3",
 		opt:  particleOpt{rad: 10, blur: 3, intens: 0xff, color: RGB{0xff, 0xff, 0xff}},
-		exp:  "85837dd6dea7046a543483146f4d8378",
+		exp:  "bec9e6e92ea1144a923efd9e95696d68",
 	},
 	{
 		name: "green3",
 		opt:  particleOpt{rad: 10, blur: 3, intens: 0xff, color: RGB{140, 220, 80}},
-		exp:  "ddc81813a16118c94748af5b238dcea0",
+		exp:  "d5c3d671e204b902aa87a6a1c6ed2e5b",
 	},
 	{
 		name: "white32",
 		opt:  particleOpt{rad: 10, blur: 32, intens: 0x80, color: RGB{0xff, 0xff, 0xff}},
-		exp:  "67112c5925f52475b777284ae29f754b",
+		exp:  "beae093eff48cd27886df4fe1aa47d33",
 	},
 	{
 		name: "green32",
 		opt:  particleOpt{rad: 10, blur: 32, intens: 0x80, color: RGB{140, 220, 80}},
-		exp:  "d3edce3ebc525291df9b7a610c9bfd38",
+		exp:  "6b6a38d5f01360304d510fa1f74e1053",
 	},
 }
 
 func TestDrawParticle(t *testing.T) {
 	debug := os.Getenv("NOX_RENDER_DEBUG") == "true"
-	var (
-		h   = md5.New()
-		buf bytes.Buffer
-	)
+	h := md5.New()
 	const outDir = ".testOut"
 	if debug {
 		err := os.MkdirAll(outDir, 0755)
@@ -83,39 +78,29 @@ func TestDrawParticle(t *testing.T) {
 
 			r.DrawImage16(img, pos)
 
-			h.Reset()
-			buf.Reset()
-
-			var w io.Writer = h
 			if debug {
 				fname := filepath.Join(outDir, "part_"+c.name+".png")
 				out, err := os.Create(fname)
 				require.NoError(t, err)
 				defer out.Close()
-				w = io.MultiWriter(w, out)
+				err = png.Encode(out, pix)
+				require.NoError(t, err)
 			}
-			err := png.Encode(w, pix)
+
+			h.Reset()
+			err := binary.Write(h, binary.LittleEndian, int32(pix.Rect.Dx()))
+			require.NoError(t, err)
+			err = binary.Write(h, binary.LittleEndian, int32(pix.Rect.Dy()))
+			require.NoError(t, err)
+			err = binary.Write(h, binary.LittleEndian, pix.Pix)
 			require.NoError(t, err)
 
 			got := hex.EncodeToString(h.Sum(nil))
-			skip := false
 			if c.exp == "" {
-				skip = true
 				t.Logf("%q", got)
-			} else {
-				require.Equal(t, c.exp, got)
-			}
-			if debug {
-				rgba := image.NewNRGBA(pix.Rect)
-				draw.Draw(rgba, pix.Rect, pix, image.Pt(0, 0), draw.Src)
-				h.Reset()
-				h.Write(rgba.Pix)
-				rgbaHex := hex.EncodeToString(h.Sum(nil))
-				t.Logf("RGBA32: %q", rgbaHex)
-			}
-			if skip {
 				t.SkipNow()
 			}
+			require.Equal(t, c.exp, got)
 		})
 	}
 }
