@@ -1,29 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t dword_5d4594_1098624;
-extern uint32_t dword_5d4594_1098628;
-extern uint32_t dword_5d4594_1098620;
-extern uint32_t dword_5d4594_1123520;
-extern uint32_t nox_xxx_waypointCounterMB_587000_154948;
-extern void* dword_587000_155144;
-extern uint32_t dword_5d4594_1193188;
-extern uint32_t dword_5d4594_3798804;
-extern void* dword_5d4594_1096640;
-extern uint32_t dword_5d4594_1305680;
-extern uint32_t dword_5d4594_1305684;
-extern nox_list_item_t nox_gui_wol_servers_list;
-extern nox_render_data_t* nox_draw_curDrawData_3799572;
-extern uint32_t dword_5d4594_1197332;
-extern uint32_t dword_5d4594_1197336;
-extern uint32_t dword_5d4594_1197352;
-extern uint32_t dword_5d4594_1197356;
-extern uint32_t dword_5d4594_1305748;
-extern uint32_t dword_5d4594_1203864;
-extern uint32_t dword_5d4594_1049864;
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -34,30 +10,26 @@ import (
 // Functions of GAME2_2.c and GAME2_3.c that use globals, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export nox_xxx_packetGetMarshall_476F40
-func nox_xxx_packetGetMarshall_476F40() C.uint {
+func nox_xxx_packetGetMarshall_476F40() uint32 {
 	if dword_5d4594_1096640 == nil {
 		return 0
 	}
-	return nox_xxx_netGetUnitCodeCli_578B00(C.int(uintptr(dword_5d4594_1096640)))
+	return nox_xxx_netGetUnitCodeCli_578B00(int32(uintptr(dword_5d4594_1096640)))
 }
 
-//export sub_478030
-func sub_478030() C.int { return C.int(dword_5d4594_1098624) }
+func sub_478030() int32 { return int32(dword_5d4594_1098624) }
 
-//export sub_478080
-func sub_478080(a1 C.int) C.int {
+func sub_478080(a1 int32) int32 {
 	if dword_5d4594_1098624 == 0 {
 		return 0
 	}
 	if v := sub_4780A0(a1); v != nil {
-		return C.int(*(*uint32)(unsafe.Pointer(v)))
+		return int32(*(*uint32)(unsafe.Pointer(v)))
 	}
 	return 0
 }
 
-//export sub_4780A0
-func sub_4780A0(a1 C.int) *C.char {
+func sub_4780A0(a1 int32) *int8 {
 	// The first entry with a1 in its 32 ints (at 8), of the entries in use (at 4) of the 6 rows of
 	// 10 entries (of 140 bytes) at 0x5D4594+1098636.
 	type entry4780A0 struct {
@@ -72,8 +44,8 @@ func sub_4780A0(a1 C.int) *C.char {
 			e := &grid[v3][v1]
 			if e.Used != 0 {
 				for v5 := 0; v5 < 32; v5++ {
-					if C.int(e.IDs[v5]) == a1 {
-						return (*C.char)(unsafe.Pointer(e))
+					if int32(e.IDs[v5]) == a1 {
+						return (*int8)(unsafe.Pointer(e))
 					}
 				}
 			}
@@ -82,62 +54,52 @@ func sub_4780A0(a1 C.int) *C.char {
 	return nil
 }
 
-//export sub_479590
-func sub_479590() C.int { return C.int(dword_5d4594_1098628) }
+func sub_479590() int32 { return int32(dword_5d4594_1098628) }
 
-//export sub_4795A0
-func sub_4795A0(a1 C.int) {
+func sub_4795A0(a1 int32) {
 	if dword_5d4594_1098628 == 4 && a1 != 4 {
 		sub_467680()
 	}
-	dword_5d4594_1098628 = C.uint32_t(a1)
+	dword_5d4594_1098628 = uint32(a1)
 }
 
-//export sub_479810
 func sub_479810() { dword_5d4594_1098620 = 0 }
 
-//export sub_479870
-func sub_479870() C.int { return bool2Cint(dword_5d4594_1098628 == 2) }
+func sub_479870() int32 { return bool2Cint(dword_5d4594_1098628 == 2) }
 
-//export sub_47A260
-func sub_47A260() C.int { return C.int(dword_5d4594_1123520) }
+func sub_47A260() int32 { return int32(dword_5d4594_1123520) }
 
-//export sub_481410
 func sub_481410() { nox_xxx_waypointCounterMB_587000_154948 = 0xFFFFFFFF }
 
-//export nox_xxx_tile_486060
-func nox_xxx_tile_486060() C.int {
+func nox_xxx_tile_486060() int32 {
 	dword_5d4594_1193188 = 1
 	res := 45 * uint32(dword_5d4594_3798804)
 	*memmap.PtrUint32(0x973CE0, 376) = res + 46<<(memmap.Uint8(0x973F18, 7696)&31)
-	return C.int(res)
+	return int32(res)
 }
 
 // Audio channels: the driver at dword_587000_155144 has lists of drivers (at 0) and of channels
 // (at 12), and a lock count (at 24).
 
-//export sub_4870E0
-func sub_4870E0(a1 *C.int) *C.int {
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(dword_587000_155144))))
-	*a1 = C.int(uintptr(unsafe.Pointer(res)))
+func sub_4870E0(a1 *int32) *int32 {
+	res := (*int32)(unsafe.Pointer(nox_common_list_getFirstSafe_425890((*nox_list_item_t)(dword_587000_155144))))
+	*a1 = int32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
 type audioDriver5 struct {
-	Drivers  C.nox_list_item_t
-	Channels C.nox_list_item_t
+	Drivers  nox_list_item_t
+	Channels nox_list_item_t
 	LockCnt  uint32
 }
 
-//export sub_4875B0
-func sub_4875B0(a1 *C.int) *C.int {
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriver5)(dword_587000_155144).Channels)))
-	*a1 = C.int(uintptr(unsafe.Pointer(res)))
+func sub_4875B0(a1 *int32) *int32 {
+	res := (*int32)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(&(*audioDriver5)(dword_587000_155144).Channels)))
+	*a1 = int32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
-//export sub_4876A0
-func sub_4876A0(a1 **C.uint32_t) C.uintptr_t {
+func sub_4876A0(a1 **uint32) uint32 {
 	d := dword_587000_155144
 	drv := (*audioDriver5)(d)
 	drv.LockCnt++
@@ -146,51 +108,44 @@ func sub_4876A0(a1 **C.uint32_t) C.uintptr_t {
 	drv.LockCnt = res
 	if int32(res) < 0 {
 		drv.LockCnt = 0
-		return C.uintptr_t(uintptr(d))
+		return uint32(uintptr(d))
 	}
-	return C.uintptr_t(res)
+	return uint32(res)
 }
 
-//export sub_48D4A0
-func sub_48D4A0() C.int {
+func sub_48D4A0() int32 {
 	dword_5d4594_1197332 = 0
 	dword_5d4594_1197336 = 0
 	return 0
 }
 
-//export sub_48D740
-func sub_48D740() C.int {
-	nox_common_list_clear_425760((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)))
+func sub_48D740() int32 {
+	nox_common_list_clear_425760((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)))
 	dword_5d4594_1197352 = 0
 	dword_5d4594_1197356 = 0
 	*memmap.PtrUint16(0x5D4594, 1197360) = 0
 	return 0
 }
 
-//export sub_495A80
-func sub_495A80(a1 C.int) C.int {
-	for f := (*C.nox_friend_list_t)(intPtr(C.int(dword_5d4594_1203864))); f != nil; f = f.next {
-		if C.int(f.net_code) == a1 {
+func sub_495A80(a1 int32) int32 {
+	for f := (*nox_friend_list_t)(intPtr(int32(dword_5d4594_1203864))); f != nil; f = f.next {
+		if int32(f.net_code) == a1 {
 			return 1
 		}
 	}
 	return 0
 }
 
-//export sub_49C810
-func sub_49C810() C.int { return bool2Cint(dword_5d4594_1305680 != 0) }
+func sub_49C810() int32 { return bool2Cint(dword_5d4594_1305680 != 0) }
 
-//export sub_49CB40
-func sub_49CB40() C.int { return bool2Cint(dword_5d4594_1305684 != 0) }
+func sub_49CB40() int32 { return bool2Cint(dword_5d4594_1305684 != 0) }
 
-//export sub_49F6D0
-func sub_49F6D0(a1 C.int) C.int {
+func sub_49F6D0(a1 int32) int32 {
 	res := nox_draw_curDrawData_3799572.flag_0
 	nox_draw_curDrawData_3799572.flag_0 = a1
 	return res
 }
 
-//export nox_xxx_wndDraw_49F7F0
 func nox_xxx_wndDraw_49F7F0() {
 	// Saves the flag and the rectangles of the drawing data, once.
 	if dword_5d4594_1305748 != 0 {
@@ -199,7 +154,7 @@ func nox_xxx_wndDraw_49F7F0() {
 	d := nox_draw_curDrawData_3799572
 	for _, v := range []struct {
 		off uintptr
-		val C.int
+		val int32
 	}{
 		{1305772, d.flag_0},
 		{1305756, d.clip.min_x}, {1305760, d.clip.min_y}, {1305764, d.clip.max_x}, {1305768, d.clip.max_y},
@@ -212,8 +167,7 @@ func nox_xxx_wndDraw_49F7F0() {
 
 // Servers of WOL: a list at nox_gui_wol_servers_list, with names at 12, ids at 36 and ports at 109.
 
-//export sub_4A0020
-func sub_4A0020() *C.char { return (*C.char)(unsafe.Pointer(&nox_gui_wol_servers_list)) }
+func sub_4A0020() *int8 { return (*int8)(unsafe.Pointer(&nox_gui_wol_servers_list)) }
 
 type wolServer5 struct {
 	_    [12]byte
@@ -224,8 +178,7 @@ type wolServer5 struct {
 	Port [2]byte
 }
 
-//export sub_4A0410
-func sub_4A0410(a1 *C.char, a2 C.short) C.int {
+func sub_4A0410(a1 *int8, a2 int16) int32 {
 	// Whether no server has the name a1 and the port a2.
 	for s := nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
 		srv := (*wolServer5)(unsafe.Pointer(s))
@@ -236,21 +189,19 @@ func sub_4A0410(a1 *C.char, a2 C.short) C.int {
 	return 1
 }
 
-//export sub_4A0490
-func sub_4A0490(a1 C.int) *C.int {
+func sub_4A0490(a1 int32) *int32 {
 	for s := nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list); s != nil; s = nox_common_list_getNextSafe_4258A0(s) {
-		if C.int((*wolServer5)(unsafe.Pointer(s)).ID) == a1 {
-			return (*C.int)(unsafe.Pointer(s))
+		if int32((*wolServer5)(unsafe.Pointer(s)).ID) == a1 {
+			return (*int32)(unsafe.Pointer(s))
 		}
 	}
 	return nil
 }
 
-//export sub_4A04C0
-func sub_4A04C0(a1 C.int) *C.int {
+func sub_4A04C0(a1 int32) *int32 {
 	s := nox_common_list_getFirstSafe_425890(&nox_gui_wol_servers_list)
-	for i := C.int(0); s != nil && i != a1; i++ {
+	for i := int32(0); s != nil && i != a1; i++ {
 		s = nox_common_list_getNextSafe_4258A0(s)
 	}
-	return (*C.int)(unsafe.Pointer(s))
+	return (*int32)(unsafe.Pointer(s))
 }

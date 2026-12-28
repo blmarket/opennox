@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_collideMimic_4E83D0(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_collideMimic_4E83D0(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_collideMimic_4E83D0(a1, a2))
 }

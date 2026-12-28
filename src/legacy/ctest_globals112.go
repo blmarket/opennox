@@ -2,22 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME4.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_playerCancelSpells_4FEAE0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_playerCancelSpells_4FEAE0((*C.nox_object_t)(a1)))
+	return nox_xxx_playerCancelSpells_4FEAE0((*nox_object_t)(a1))
 }
 
 func ctest_sub_4FCEB0(a1 int32) int32 {
-	return int32(C.sub_4FCEB0(C.int(a1)))
+	return sub_4FCEB0(a1)
 }
 
 func ctest_sub_4FEB60(a1 int32, a2 int32) {
-	C.sub_4FEB60(C.int(a1), C.int(a2))
+	sub_4FEB60(a1, a2)
 }

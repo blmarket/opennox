@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-extern uint32_t dword_5d4594_1197320;
-extern uint32_t dword_5d4594_1197332;
-extern uint32_t dword_5d4594_1197336;
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -17,8 +9,7 @@ import (
 // the names of tables, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export sub_48D340
-func sub_48D340() C.int {
+func sub_48D340() int32 {
 	// Votes (or unvotes) by the window of the vote (at 1197320), of its flag (at 1197332), unless
 	// sent (at 1197336).
 	if callField94(winAt(dword_5d4594_1197320), 16404, 0, 0) != 0 {
@@ -41,8 +32,7 @@ func sub_48D340() C.int {
 	return 1
 }
 
-//export nox_xxx_netTimerStatus_4D8F50
-func nox_xxx_netTimerStatus_4D8F50(a1, a2 C.int) C.int {
+func nox_xxx_netTimerStatus_4D8F50(a1, a2 int32) int32 {
 	// Sends the status (0xD3) of the timer a2, of the time left of the timeout and the frame, to the
 	// player a1.
 	var b [13]byte
@@ -60,15 +50,14 @@ type sortedNameTable142 struct {
 
 var _ = [1]struct{}{}[4-unsafe.Offsetof(sortedNameTable142{}.Count)]
 
-//export sub_486A10
-func sub_486A10(a1 C.int, a2 unsafe.Pointer) C.uint {
+func sub_486A10(a1 int32, a2 unsafe.Pointer) uint32 {
 	// The index of the name a2 (of any case) in the table a1 (of entries of 36 bytes at 0, sorted,
 	// and their count at 4), or -1.
 	tbl := (*sortedNameTable142)(intPtr(a1))
-	base := intPtr(C.int(tbl.Base))
-	v2 := C.bsearch(a2, base, C.size_t(tbl.Count), 0x24, (*[0]byte)(unsafe.Pointer(C.nox_strcmpi)))
+	base := intPtr(int32(tbl.Base))
+	v2 := cBsearch(a2, base, uint32(tbl.Count), 0x24, func(x, y unsafe.Pointer) int32 { return nox_strcmpi((*int8)(x), (*int8)(y)) })
 	if v2 == nil {
 		return 0xFFFFFFFF
 	}
-	return C.uint((uintptr(v2) - uintptr(base)) / 0x24)
+	return uint32((uintptr(v2) - uintptr(base)) / 0x24)
 }

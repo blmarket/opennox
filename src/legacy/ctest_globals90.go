@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME4_3.h"
-#include "GAME4.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_monsterPlayHurtSound_532800(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_monsterPlayHurtSound_532800((*C.nox_object_t)(a1)))
+	return nox_xxx_monsterPlayHurtSound_532800((*nox_object_t)(a1))
 }
 
 func ctest_nox_xxx_summonCancel_5011C0(a1 int32) {
-	C.nox_xxx_summonCancel_5011C0(C.int(a1))
+	nox_xxx_summonCancel_5011C0(a1)
 }

@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"github.com/opennox/libs/log"
 )

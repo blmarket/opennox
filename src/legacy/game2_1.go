@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "client__draw__staticdraw.h"
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -16,8 +12,7 @@ import (
 // Functions of GAME2_1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export sub_4622E0
-func sub_4622E0(a1 C.int) C.int {
+func sub_4622E0(a1 int32) int32 {
 	p := (*client.Drawable)(intPtr(a1))
 	v1, b := p.ObjClass, p.ObjSubClass
 	if v1&0x1000000 != 0 && b&2 != 0 {
@@ -52,30 +47,23 @@ func sub_4622E0(a1 C.int) C.int {
 	return 9
 }
 
-//export sub_464B40
-func sub_464B40(a1, a2 C.int) C.int {
+func sub_464B40(a1, a2 int32) int32 {
 	return bool2Cint(a1 >= 0 && a1 < 4 && a2 >= 0 && a2 < 21)
 }
 
-//export nox_xxx_XorEaxEaxSub_464BA0
-func nox_xxx_XorEaxEaxSub_464BA0() C.int { return 0 }
+func nox_xxx_XorEaxEaxSub_464BA0() int32 { return 0 }
 
-//export nox_xxx_inventoryWndProc_464BB0
-func nox_xxx_inventoryWndProc_464BB0(a1, a2 C.int) C.int {
+func nox_xxx_inventoryWndProc_464BB0(a1, a2 int32) int32 {
 	return bool2Cint(a2 != 8 && a2 != 12 && a2 != 16)
 }
 
-//export nox_xxx_movEax1Sub_4661C0
-func nox_xxx_movEax1Sub_4661C0() C.int { return 1 }
+func nox_xxx_movEax1Sub_4661C0() int32 { return 1 }
 
-//export nox_xxx_wndRetNULL_46A8A0
-func nox_xxx_wndRetNULL_46A8A0() C.int { return 0 }
+func nox_xxx_wndRetNULL_46A8A0() int32 { return 0 }
 
-//export nox_xxx_wndRetNULL_0_46A8B0
-func nox_xxx_wndRetNULL_0_46A8B0() C.int { return 0 }
+func nox_xxx_wndRetNULL_0_46A8B0() int32 { return 0 }
 
-//export sub_46AE10
-func sub_46AE10(a1, a2 C.int) C.int {
+func sub_46AE10(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return 0
 	}
@@ -83,8 +71,7 @@ func sub_46AE10(a1, a2 C.int) C.int {
 	return a1
 }
 
-//export nox_xxx_wndSetOffsetMB_46AE40
-func nox_xxx_wndSetOffsetMB_46AE40(a1, a2, a3 C.int) C.int {
+func nox_xxx_wndSetOffsetMB_46AE40(a1, a2, a3 int32) int32 {
 	if a1 == 0 {
 		return 0
 	}
@@ -92,8 +79,7 @@ func nox_xxx_wndSetOffsetMB_46AE40(a1, a2, a3 C.int) C.int {
 	return a1
 }
 
-//export nox_xxx_wndSetIcon_46AE60
-func nox_xxx_wndSetIcon_46AE60(a1, a2 C.int) C.int {
+func nox_xxx_wndSetIcon_46AE60(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
@@ -101,8 +87,7 @@ func nox_xxx_wndSetIcon_46AE60(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_wndSetIconLit_46AEA0
-func nox_xxx_wndSetIconLit_46AEA0(a1, a2 C.int) C.int {
+func nox_xxx_wndSetIconLit_46AEA0(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
@@ -110,8 +95,7 @@ func nox_xxx_wndSetIconLit_46AEA0(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export sub_46AEC0
-func sub_46AEC0(a1, a2 C.int) C.int {
+func sub_46AEC0(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
@@ -119,7 +103,6 @@ func sub_46AEC0(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export sub_46AF40
 func sub_46AF40(a1 unsafe.Pointer) unsafe.Pointer {
 	if a1 == nil {
 		return nil
@@ -127,8 +110,7 @@ func sub_46AF40(a1 unsafe.Pointer) unsafe.Pointer {
 	return (*gui.Window)(a1).DrawData().FontPtr
 }
 
-//export sub_46B630
-func sub_46B630(a1 *C.nox_window, a2, a3 C.int) *C.nox_window {
+func sub_46B630(a1 *nox_window, a2, a3 int32) *nox_window {
 	// The deepest visible window under the point.
 	res := (*gui.Window)(unsafe.Pointer(a1))
 	for res != nil {
@@ -150,11 +132,10 @@ func sub_46B630(a1 *C.nox_window, a2, a3 C.int) *C.nox_window {
 		}
 		res = found
 	}
-	return (*C.nox_window)(unsafe.Pointer(res))
+	return (*nox_window)(unsafe.Pointer(res))
 }
 
-//export nox_xxx_wnd_46C2A0
-func nox_xxx_wnd_46C2A0(a1 *C.nox_window) C.int {
+func nox_xxx_wnd_46C2A0(a1 *nox_window) int32 {
 	// Whether the window or one of its parents is hidden.
 	for p := (*gui.Window)(unsafe.Pointer(a1)); p != nil; p = p.Parent() {
 		if p.Flags&gui.StatusHidden != 0 {
@@ -164,23 +145,19 @@ func nox_xxx_wnd_46C2A0(a1 *C.nox_window) C.int {
 	return bool2Cint(a1 == nil)
 }
 
-//export sub_46F060
-func sub_46F060() C.int { return 0 }
+func sub_46F060() int32 { return 0 }
 
-//export nox_xxx_Proc_46F070
-func nox_xxx_Proc_46F070() C.int { return 0 }
+func nox_xxx_Proc_46F070() int32 { return 0 }
 
-//export sub_4739E0
-func sub_4739E0(a1 *C.uint32_t, a2 *C.int2, a3 *C.int2) C.int {
+func sub_4739E0(a1 *uint32, a2 *int2, a3 *int2) int32 {
 	vp := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 6)
-	a3.field_0 = C.int(uint32(a2.field_0) + vp[0] - vp[4])
+	a3.field_0 = int32(uint32(a2.field_0) + vp[0] - vp[4])
 	res := a2.field_4
-	a3.field_4 = C.int(uint32(res) + vp[1] - vp[5])
+	a3.field_4 = int32(uint32(res) + vp[1] - vp[5])
 	return res
 }
 
-//export sub_473A10
-func sub_473A10(a1 *C.uint32_t, a2 *C.int2, a3 *C.uint32_t) C.int {
+func sub_473A10(a1 *uint32, a2 *int2, a3 *uint32) int32 {
 	vp := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 6)
 	out := unsafe.Slice((*uint32)(unsafe.Pointer(a3)), 2)
 	out[0] = uint32(a2.field_0) + vp[4] - vp[0]
@@ -191,11 +168,10 @@ func sub_473A10(a1 *C.uint32_t, a2 *C.int2, a3 *C.uint32_t) C.int {
 
 // isStaticDraw is whether the draw function is of a static sprite.
 func isStaticDraw(fnc unsafe.Pointer) bool {
-	return fnc == C.nox_thing_static_draw || fnc == C.nox_thing_static_random_draw
+	return fnc == cptr_nox_thing_static_draw || fnc == cptr_nox_thing_static_random_draw
 }
 
-//export nox_xxx_sprite_4756E0_drawable
-func nox_xxx_sprite_4756E0_drawable(dr *C.nox_drawable) C.int {
+func nox_xxx_sprite_4756E0_drawable(dr *nox_drawable) int32 {
 	p := (*client.Drawable)(unsafe.Pointer(dr))
 	draw := p.DrawFuncPtr
 	if draw == nil {
@@ -206,8 +182,7 @@ func nox_xxx_sprite_4756E0_drawable(dr *C.nox_drawable) C.int {
 		(v3&0x48 != 0 || v4&0x400000 != 0) && v3&0x800 == 0)
 }
 
-//export nox_xxx_sprite_475740_drawable
-func nox_xxx_sprite_475740_drawable(dr *C.nox_drawable) C.int {
+func nox_xxx_sprite_475740_drawable(dr *nox_drawable) int32 {
 	p := (*client.Drawable)(unsafe.Pointer(dr))
 	draw := p.DrawFuncPtr
 	if draw == nil {
@@ -223,8 +198,7 @@ func nox_xxx_sprite_475740_drawable(dr *C.nox_drawable) C.int {
 	return 1
 }
 
-//export nox_xxx_sprite_4757A0_drawable
-func nox_xxx_sprite_4757A0_drawable(dr *C.nox_drawable) C.int {
+func nox_xxx_sprite_4757A0_drawable(dr *nox_drawable) int32 {
 	p := (*client.Drawable)(unsafe.Pointer(dr))
 	if p.DrawFuncPtr == nil {
 		return 0
@@ -233,8 +207,7 @@ func nox_xxx_sprite_4757A0_drawable(dr *C.nox_drawable) C.int {
 	return bool2Cint(v&0x1000 == 0 && v&0x4000 != 0 && v&0x40 != 0)
 }
 
-//export sub_4757D0_drawable
-func sub_4757D0_drawable(dr *C.nox_drawable) C.int {
+func sub_4757D0_drawable(dr *nox_drawable) int32 {
 	p := (*client.Drawable)(unsafe.Pointer(dr))
 	if p.DrawFuncPtr == nil {
 		return 0

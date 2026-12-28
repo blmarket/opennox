@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-*/
-import "C"
-
 import (
 	"github.com/opennox/libs/types"
 	"math"
@@ -15,16 +9,14 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_script_GetQuestFloat_514C60
-func nox_script_GetQuestFloat_514C60() C.int {
+func nox_script_GetQuestFloat_514C60() int32 {
 	v0 := nox_script_pop()
 	v2 := float32(sub_500770(nox_script_getString_512E40(v0)))
 	nox_script_push(int(int32(math.Float32bits(v2))))
 	return 0
 }
 
-//export nox_xxx_netClientPredictLinear_523530
-func nox_xxx_netClientPredictLinear_523530(a1 C.int) C.int {
+func nox_xxx_netClientPredictLinear_523530(a1 int32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	obj1 := AsObjectP(p1)
 	var v14 [14]byte
@@ -40,13 +32,12 @@ func nox_xxx_netClientPredictLinear_523530(a1 C.int) C.int {
 	for it := nox_xxx_getFirstPlayerUnit_4DA7C0(); it != nil; it = nox_xxx_getNextPlayerUnit_4DA7F0(it) {
 		pit := unsafe.Pointer(it)
 		ind := int((*server.PlayerUpdateData)(AsObjectP(pit).UpdateData).Player.PlayerInd)
-		nox_netlist_addToMsgListCli_40EBC0(ind, 1, (*C.uchar)(unsafe.Pointer(&v14[0])), 14)
+		nox_netlist_addToMsgListCli_40EBC0(ind, 1, (*uint8)(unsafe.Pointer(&v14[0])), 14)
 	}
 	return 0
 }
 
-//export nox_xxx_sendSummonStartFX_5236F0
-func nox_xxx_sendSummonStartFX_5236F0(a1 C.short, a2 *C.float, a3 C.char, a4, a5 C.short) C.int {
+func nox_xxx_sendSummonStartFX_5236F0(a1 int16, a2 *float32, a3 int8, a4, a5 int16) int32 {
 	p2 := unsafe.Pointer(a2)
 	var v9 [12]byte
 	v9[0] = 126
@@ -59,46 +50,42 @@ func nox_xxx_sendSummonStartFX_5236F0(a1 C.short, a2 *C.float, a3 C.char, a4, a5
 	return nox_xxx_netSendPacket0_4E5420(255, unsafe.Pointer(&v9[0]), 12, 0, 1)
 }
 
-//export sub_52BEB0
-func sub_52BEB0(a1, a2, a3, a4 C.int) C.int {
+func sub_52BEB0(a1, a2, a3, a4 int32) int32 {
 	p4 := unsafe.Pointer(uintptr(uint32(a4)))
 	v6 := float32(GetServer().S().Balance.Float("InversionRange"))
-	nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Pointer(&AsObjectP(p4).PosVec)), v6, unsafe.Pointer(C.nox_xxx_changeOwner_52BE40), (*nox_object_t)(unsafe.Pointer(uintptr(uint32(a3)))))
+	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p4).PosVec)), v6, cptr_nox_xxx_changeOwner_52BE40, (*nox_object_t)(unsafe.Pointer(uintptr(uint32(a3)))))
 	v4 := nox_xxx_spellGetAud44_424800(int(a1), 0)
 	nox_xxx_aud_501960(int32(v4), (*nox_object_t)(p4), 0, 0)
 	return 1
 }
 
-//export sub_52D060
-func sub_52D060(a1, a2 C.int) {
+func sub_52D060(a1, a2 int32) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	door := (*server.DoorUpdateData)(AsObjectP(p1).UpdateData)
-	var v5 C.float4
-	v5.field_0 = C.float(float64(23*door.GridX) - 34.0)
-	v5.field_4 = C.float(float64(23*door.GridY) - 34.0)
-	v5.field_8 = C.float(float64(23*door.GridX) + 34.0)
+	var v5 float4
+	v5.field_0 = float32(float64(23*door.GridX) - 34.0)
+	v5.field_4 = float32(float64(23*door.GridY) - 34.0)
+	v5.field_8 = float32(float64(23*door.GridX) + 34.0)
 	v3 := door.GridY
 	*memmap.PtrUint32(0x5D4594, 2487716) = uint32(a2)
-	v5.field_C = C.float(float64(23*v3) + 34.0)
-	nox_xxx_getUnitsInRect_517C10(&v5, unsafe.Pointer(C.sub_52CE60), nil)
+	v5.field_C = float32(float64(23*v3) + 34.0)
+	nox_xxx_getUnitsInRect_517C10(&v5, cptr_sub_52CE60, nil)
 	*memmap.PtrUint32(0x5D4594, 2487716) = 0
 }
 
-//export sub_52E610
-func sub_52E610(a1 *C.int, a2 C.int) C.int {
+func sub_52E610(a1 *int32, a2 int32) int32 {
 	p1 := unsafe.Pointer(a1)
-	pt := (*C.int2)(p1)
+	pt := (*int2)(p1)
 	*memmap.PtrUint32(0x5D4594, 2487828) = 0
 	*memmap.PtrUint32(0x5D4594, 2487876) = 1287568416
 	*memmap.PtrUint32(0x5D4594, 2487836) = uint32(pt.field_0)
 	*memmap.PtrUint32(0x5D4594, 2487840) = uint32(pt.field_4)
-	v3 := C.float(GetServer().S().Balance.Float("ManaDrainRange"))
-	nox_xxx_unitsGetInCircle_517F90((*C.float2)(p1), v3, unsafe.Pointer(C.sub_52E660), unsafe.Pointer(uintptr(uint32(a2))))
-	return C.int(int32(*memmap.PtrUint32(0x5D4594, 2487828)))
+	v3 := float32(GetServer().S().Balance.Float("ManaDrainRange"))
+	nox_xxx_unitsGetInCircle_517F90((*float2)(p1), v3, cptr_sub_52E660, unsafe.Pointer(uintptr(uint32(a2))))
+	return int32(int32(*memmap.PtrUint32(0x5D4594, 2487828)))
 }
 
-//export nox_xxx_projAddVelocitySmth_533080
-func nox_xxx_projAddVelocitySmth_533080(a1, a2 C.int, a3 C.float, a4 C.int) C.int {
+func nox_xxx_projAddVelocitySmth_533080(a1, a2 int32, a3 float32, a4 int32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	obj1 := AsObjectP(p1)
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
@@ -112,8 +99,7 @@ func nox_xxx_projAddVelocitySmth_533080(a1, a2 C.int, a3 C.float, a4 C.int) C.in
 	return a2
 }
 
-//export sub_534120
-func sub_534120(a1 C.int, a2 *C.float2) C.int {
+func sub_534120(a1 int32, a2 *float2) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	dir := int(int16(AsObjectP(p1).Direction1))
 	val := float64(*memmap.PtrFloat32(0x587000, uintptr(194140+8*dir)))*float64(a2.field_4) +
@@ -121,61 +107,54 @@ func sub_534120(a1 C.int, a2 *C.float2) C.int {
 	return bool2Cint(val > 0.89999998)
 }
 
-//export nox_xxx_monsterIsMoveing_534320
-func nox_xxx_monsterIsMoveing_534320(a1 C.int) C.int {
+func nox_xxx_monsterIsMoveing_534320(a1 int32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	return bool2Cint(float64(AsObjectP(p1).SpeedBase) >= 0.0099999998)
 }
 
-//export nox_xxx_monsterCanAttackAtWill_534390
-func nox_xxx_monsterCanAttackAtWill_534390(a1 *nox_object_t) C.int {
+func nox_xxx_monsterCanAttackAtWill_534390(a1 *nox_object_t) int32 {
 	p1 := unsafe.Pointer(a1)
 	return bool2Cint(float64((*server.MonsterUpdateData)(AsObjectP(p1).UpdateData).Aggression) > 0.66000003)
 }
 
-//export sub_5343C0
-func sub_5343C0(a1 C.int) C.int {
+func sub_5343C0(a1 int32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v1 := AsObjectP(p1).UpdateData
 	val := float64((*server.MonsterUpdateData)(v1).Aggression)
 	return bool2Cint(val < 0.66000003 && val > 0.33000001)
 }
 
-//export sub_534400
-func sub_534400(a1 C.int) C.int {
+func sub_534400(a1 int32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v1 := AsObjectP(p1).UpdateData
 	val := float64((*server.MonsterUpdateData)(v1).Aggression)
 	return bool2Cint(val < 0.33000001 && val > 0.079999998)
 }
 
-//export nox_xxx_mobCastRandomRecoil_541490
-func nox_xxx_mobCastRandomRecoil_541490(a1 C.int, a2 *C.float, a3 *C.float2) {
+func nox_xxx_mobCastRandomRecoil_541490(a1 int32, a2 *float32, a3 *float2) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(a2)
 	obj2 := AsObjectP(p2)
 	v5 := float32(1.0 - float64((*server.MonsterUpdateData)(AsObjectP(p1).UpdateData).Field330))
-	*a3 = *(*C.float2)(unsafe.Pointer(&obj2.PosVec))
+	*a3 = *(*float2)(unsafe.Pointer(&obj2.PosVec))
 	v4 := float32(float64(v5) + 1.0)
-	v3 := float64(nox_common_randomFloat_416030(C.float(v5), C.float(v4)))
-	a3.field_0 = C.float(float64(a3.field_0) - v3*float64(obj2.VelVec.X)*6.0)
-	a3.field_4 = C.float(float64(a3.field_4) - v3*float64(obj2.VelVec.Y)*6.0)
+	v3 := float64(nox_common_randomFloat_416030(float32(v5), float32(v4)))
+	a3.field_0 = float32(float64(a3.field_0) - v3*float64(obj2.VelVec.X)*6.0)
+	a3.field_4 = float32(float64(a3.field_4) - v3*float64(obj2.VelVec.Y)*6.0)
 	v6 := float32(float64(v5)*0.80000001 + 0.2)
-	a3.field_0 = C.float(float64(nox_common_randomFloat_416030(-60.0, 60.0))*float64(v6) + float64(a3.field_0))
-	a3.field_4 = C.float(float64(nox_common_randomFloat_416030(-60.0, 60.0))*float64(v6) + float64(a3.field_4))
+	a3.field_0 = float32(float64(nox_common_randomFloat_416030(-60.0, 60.0))*float64(v6) + float64(a3.field_0))
+	a3.field_4 = float32(float64(nox_common_randomFloat_416030(-60.0, 60.0))*float64(v6) + float64(a3.field_4))
 }
 
-//export sub_544AE0
-func sub_544AE0(a1 C.int, a2 C.float) C.int {
+func sub_544AE0(a1 int32, a2 float32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	*memmap.PtrUint32(0x5D4594, 2489440) = 0
 	*memmap.PtrUint32(0x5D4594, 2489448) = 1259902592
-	nox_xxx_unitsGetInCircle_517F90((*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), a2, unsafe.Pointer(C.sub_544B20), p1)
-	return C.int(int32(*memmap.PtrUint32(0x5D4594, 2489440)))
+	nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), a2, cptr_sub_544B20, p1)
+	return int32(int32(*memmap.PtrUint32(0x5D4594, 2489440)))
 }
 
-//export sub_544B20
-func sub_544B20(a1, a2 C.int) {
+func sub_544B20(a1, a2 int32) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	obj1 := AsObjectP(p1)
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))

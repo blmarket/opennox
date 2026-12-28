@@ -2,14 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_3.h"
-#include "GAME2_2.h"
-#include "client__draw__partrain.h"
-extern uint32_t dword_5d4594_1200776;
-extern uint32_t dword_5d4594_1200796;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -23,17 +15,17 @@ func ctestvar_dword_5d4594_1200796() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_494F00() int32 {
-	return int32(C.sub_494F00())
+	return sub_494F00()
 }
 
 func ctest_nox_xxx_loadReflSheild_499360() int32 {
-	return int32(C.nox_xxx_loadReflSheild_499360())
+	return nox_xxx_loadReflSheild_499360()
 }
 
 func ctest_nox_xxx_getShopPic_4790F0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getShopPic_4790F0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_getShopPic_4790F0(a1))
 }
 
 func ctest_nox_thing_blue_rain_draw(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_thing_blue_rain_draw(C.int(a1), (*C.nox_drawable)(a2)))
+	return nox_thing_blue_rain_draw(a1, (*nox_drawable)(a2))
 }

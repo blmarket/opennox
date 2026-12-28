@@ -2,16 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_2.h"
-#include "GAME2.h"
-#include "GAME5_2.h"
-#include "GAME2_1.h"
-void* sub_49BB80(char a1);
-extern uint32_t dword_5d4594_1303508;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -21,33 +11,33 @@ func ctestvar_dword_5d4594_1303508() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_40A230() int32 {
-	return int32(C.sub_40A230())
+	return sub_40A230()
 }
 
 func ctest_sub_40A310(a1 int32) int64 {
-	return int64(C.sub_40A310(C.int(a1)))
+	return sub_40A310(a1)
 }
 
 func ctest_nox_xxx_initTime_435570() int64 {
-	return int64(C.nox_xxx_initTime_435570())
+	return nox_xxx_initTime_435570()
 }
 
 func ctest_sub_452690(a1 int32, a2 int64, a3 int32) int64 {
-	return int64(C.sub_452690(C.int(a1), C.longlong(a2), C.int(a3)))
+	return sub_452690(a1, a2, a3)
 }
 
 func ctest_nox_xxx___Getcvt_57B180() int64 {
-	return int64(C.nox_xxx___Getcvt_57B180())
+	return nox_xxx___Getcvt_57B180()
 }
 
 func ctest_sub_472080() int32 {
-	return int32(C.sub_472080())
+	return sub_472080()
 }
 
 func ctest_nox_client_setMousePos_430B10(a1 int32, a2 int32) {
-	C.nox_client_setMousePos_430B10(C.int(a1), C.int(a2))
+	nox_client_setMousePos_430B10(a1, a2)
 }
 
 func ctest_sub_49BB80(a1 int8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_49BB80(C.char(a1)))
+	return sub_49BB80(a1)
 }

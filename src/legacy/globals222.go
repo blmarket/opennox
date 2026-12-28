@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-int sub_4CE340(int a1, int a2);
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -16,15 +11,14 @@ import (
 // clouds, and of the orbs of the heals, the drains of the mana and the charms (of the sprites they
 // spawn), ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_updDrawAddRndSpark_4CDFA0
-func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
+func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 int32, a2 *uint32) *uint32 {
 	// Spawns sparks of the death balls (of the type cached at 1523008), of the count a2 (of a
 	// pointer: of none for 0 or below, returned then), at the position of the drawable a1, of
 	// their positions (at 432, of 12 bits of fraction), random directions (at 299), speeds (at
 	// 440), times of the end (at 448, from the frame at 444), a z of 22 (at 104) and random
 	// heights (at 296). It returns the last sprite loaded (or none).
 	if dr, ok := updDrawAddRndSparks(a1, int32(uintptr(unsafe.Pointer(a2)))); ok {
-		return (*C.uint32_t)(unsafe.Pointer(dr))
+		return (*uint32)(unsafe.Pointer(dr))
 	}
 	return a2
 }
@@ -32,7 +26,7 @@ func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
 // updDrawAddRndSparks is nox_xxx_updDrawAddRndSpark_4CDFA0 of the count n of an int (for the Go
 // callers of small counts: the Go runtime rejects pointers of small ints in the frames of its
 // stacks), of the last sprite loaded, or false for no sparks (of 0 or below).
-func updDrawAddRndSparks(a1 C.int, n int32) (*nox_drawable, bool) {
+func updDrawAddRndSparks(a1 int32, n int32) (*nox_drawable, bool) {
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c"
 	cachedSpriteType(1523008, "DeathBallSpark")
 	if n <= 0 {
@@ -61,8 +55,7 @@ func updDrawAddRndSparks(a1 C.int, n int32) (*nox_drawable, bool) {
 	return dr, true
 }
 
-//export sub_4CE200
-func sub_4CE200(a1, a2, a3, a4 C.int) C.int {
+func sub_4CE200(a1, a2, a3, a4 int32) int32 {
 	// Spawns a3 puffs (of none for 0 or below, returned then; else it returns 0) at random
 	// distances of a4 at most of the drawable a2 in random directions (of the table of the
 	// circles at 192088 of 0x587000, of 16 per unit, of the signed divisions): green smokes (of
@@ -96,7 +89,7 @@ func sub_4CE200(a1, a2, a3, a4 C.int) C.int {
 				_        [460]byte
 				UpdateFn uint32
 			}
-			(*drawableCloudUpd222)(q).UpdateFn = uint32(uintptr(unsafe.Pointer(C.sub_4CE340)))
+			(*drawableCloudUpd222)(q).UpdateFn = uint32(uintptr(cptr_sub_4CE340))
 			nox_xxx_spriteTransparentDecay_49B950(dr, nox_common_randomIntMinMax_415FF0(10, 32, internCStr(file), 61))
 			nox_xxx_spriteToList_49BC80_drawable(dr)
 			nox_xxx_spriteToSightDestroyList_49BAB0_drawable(dr)
@@ -109,10 +102,10 @@ func sub_4CE200(a1, a2, a3, a4 C.int) C.int {
 
 // netSpriteByCode is the drawable of the net code (of the static ones for its bit 15).
 func netSpriteByCode(code uint32) *nox_drawable {
-	if nox_xxx_netTestHighBit_578B70(C.uint(code)) != 0 {
-		return nox_xxx_netSpriteByCodeStatic_45A720(int(nox_xxx_netClearHighBit_578B30(C.short(code))))
+	if nox_xxx_netTestHighBit_578B70(uint32(code)) != 0 {
+		return nox_xxx_netSpriteByCodeStatic_45A720(int(nox_xxx_netClearHighBit_578B30(int16(code))))
 	}
-	return nox_xxx_netSpriteByCodeDynamic_45A6F0(int(nox_xxx_netClearHighBit_578B30(C.short(code))))
+	return nox_xxx_netSpriteByCodeDynamic_45A6F0(int(nox_xxx_netClearHighBit_578B30(int16(code))))
 }
 
 // upOrbEnds is the target (x, y) (of random offsets of 20 at most, of the lines ln of the file)
@@ -182,8 +175,7 @@ func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned 
 	drawableEffectBytes(q)[12] = uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), ln2))
 }
 
-//export sub_4CD450
-func sub_4CD450(a1 *C.uint32_t, a2 C.int) C.int {
+func sub_4CD450(a1 *uint32, a2 int32) int32 {
 	// Spawns a heal orb (of the type cached at 1522972) of the drawable a2 of 1 chance of 2, on
 	// the viewport a1 (of the unsigned compares to its size).
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\healup.c"
@@ -197,8 +189,7 @@ func sub_4CD450(a1 *C.uint32_t, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4CD690
-func sub_4CD690(a1 *C.uint32_t, a2 C.int) C.int {
+func sub_4CD690(a1 *uint32, a2 int32) int32 {
 	// Spawns a drain mana orb (of the type cached at 1522976) of the drawable a2 of 1 chance of
 	// 2, on the viewport a1 (of the signed compares to its size).
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\drainup.c"
@@ -212,8 +203,7 @@ func sub_4CD690(a1 *C.uint32_t, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4CD150
-func sub_4CD150(a1 C.int, a2 *C.uint32_t, a3, a4 C.int) {
+func sub_4CD150(a1 int32, a2 *uint32, a3, a4 int32) {
 	// Spawns an orb of the type a1 of the drawable a3 of 1 chance of 2, on the viewport a2 (of
 	// the unsigned compares to its size), from the source to the target of a3 for a4, else
 	// back.

@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"math"
 
@@ -10,8 +9,7 @@ import (
 // Functions of the collides of mimics (of the actions of their attacks of enemies, and their script
 // callbacks), ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_collideMimic_4E83D0
-func nox_xxx_collideMimic_4E83D0(a1, a2 C.int) *C.uchar {
+func nox_xxx_collideMimic_4E83D0(a1, a2 int32) *uint8 {
 	// Pushes the attack (43, of the frame) and the chase (15, of the position and the frame) of the
 	// enemy a2 (of the classes 6, but of the flag 0x8000 at 16) by the mimic a1, unless of its
 	// chase scheduled, and calls its script callback of the collides.

@@ -1,19 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern void* nox_gui_itemAmount_item_1319256;
-extern void* nox_gui_itemAmount_dialog_1319228;
-extern uint32_t dword_5d4594_1319264;
-extern uint32_t dword_587000_183456;
-extern uint32_t dword_587000_183460;
-extern int nox_win_width;
-extern int nox_win_height;
-int sub_4B4860(int a1, int a2, int a3, int a4);
-int sub_4B51E0(int a1, int a2);
-int sub_4B52C0(int a1, int a2);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -27,8 +13,7 @@ import (
 // and of images), and of the draw of the dialog of the amounts of items, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export sub_4B51A0
-func sub_4B51A0(a1 C.int) C.int {
+func sub_4B51A0(a1 int32) int32 {
 	// Sets the functions of the horizontal slider a1 (of any, of 0 for none): its proc, its draw
 	// (of images for its flag 0x80 at 4, of its low byte as signed; of no images otherwise) and no
 	// tooltip.
@@ -36,15 +21,14 @@ func sub_4B51A0(a1 C.int) C.int {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := unsafe.Pointer(C.sub_4B51E0)
+	draw := cptr_sub_4B51E0
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = unsafe.Pointer(C.sub_4B52C0)
+		draw = cptr_sub_4B52C0
 	}
-	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), unsafe.Pointer(C.sub_4B4860), draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_sub_4B4860, draw, nil))
 }
 
-//export sub_4B51E0
-func sub_4B51E0(a1, a2 C.int) C.int {
+func sub_4B51E0(a1, a2 int32) int32 {
 	// Draws the horizontal slider a1 of the draw data a2 with no images: its border (of the
 	// highlight color at 36) for the flag 8 at 4 of the window and the flag 2 at 0 of the draw
 	// data, its background inside it (of the background color at 20, of the disabled one at 44 for
@@ -74,8 +58,7 @@ func sub_4B51E0(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4B52C0
-func sub_4B52C0(a1, a2 C.int) C.int {
+func sub_4B52C0(a1, a2 int32) int32 {
 	// Draws the horizontal slider a1 of the draw data a2 with images: its background image (at 24,
 	// of the disabled one at 48 for no flag 8 at 4 of the window), of any, at its position.
 	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
@@ -90,8 +73,7 @@ func sub_4B52C0(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4C0030
-func sub_4C0030(a1 C.int) C.int {
+func sub_4C0030(a1 int32) int32 {
 	// Draws the dialog of the amounts of items (at the offsets of the window a1, of 0 for none): a
 	// rectangle of alpha over the screen, its base image (at 1319196, of the one of no tag at
 	// 1319216 for no flag of the tag at 1319264), its item (at 1319256, at the offsets plus those
@@ -100,7 +82,7 @@ func sub_4C0030(a1 C.int) C.int {
 	// 3603, 3602, 3604 and 3605), the images of its arrows lit (at 1319204 and 1319200) and of its
 	// buttons pressed (at 1319208 and 1319212, of those of no tag at 1319220 and 1319224).
 	nox_client_drawRectFilledAlpha_49CF10(0, 0, int(nox_win_width), int(nox_win_height))
-	var px, py C.uint
+	var px, py uint32
 	nox_gui_getWindowOffs_46AA20((*nox_window)(intPtr(a1)), &px, &py)
 	x, y := int(int32(px)), int(int32(py))
 	// tagged is the offset of an image, of the one of no tag for no flag of the tag.

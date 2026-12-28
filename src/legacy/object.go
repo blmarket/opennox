@@ -1,17 +1,5 @@
 package legacy
 
-/*
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-void nox_xxx_updateHarpoon_54F380(nox_object_t* a1);
-int nox_objectDropAudEvent_4EE2F0(nox_object_t* a1, nox_object_t* a2, float2* a3);
-void nox_xxx_monsterActionMelee_515A30(nox_object_t* a1, float2* a2);
-void nox_xxx_monsterMissileAttack_515B80(nox_object_t* a1p, float2* a2);
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -40,8 +28,6 @@ var _ = [1]struct{}{}[28-unsafe.Sizeof(server.MissileUpdateData{})]
 var _ = [1]struct{}{}[20-unsafe.Sizeof(server.ElevatorUpdateData{})]
 
 var _ = [1]struct{}{}[36-unsafe.Sizeof(server.MoverUpdateData{})]
-
-type nox_object_t = C.nox_object_t
 
 func asObjectC(p *server.Object) *nox_object_t {
 	return (*nox_object_t)(p.CObj())
@@ -117,7 +103,7 @@ func nox_xxx_getNextUpdatableObject_4DA8B0(obj *nox_object_t) *nox_object_t {
 	return obj.updatable_next
 }
 
-func sub_548600(a1 *nox_object_t, a2, a3 C.float) {
+func sub_548600(a1 *nox_object_t, a2, a3 float32) {
 	asObjectS(a1).Sub548600(types.Pointf{X: float32(a2), Y: float32(a3)})
 }
 
@@ -170,21 +156,21 @@ func nox_npc_set_328(id, val int) {
 }
 
 func AsPointf(p unsafe.Pointer) types.Pointf {
-	cp := (*C.float2)(p)
+	cp := (*float2)(p)
 	return types.Pointf{
 		X: float32(cp.field_0),
 		Y: float32(cp.field_4),
 	}
 }
 func AsPoint(p unsafe.Pointer) image.Point {
-	cp := (*C.nox_point)(p)
+	cp := (*nox_point)(p)
 	return image.Point{
 		X: int(cp.x),
 		Y: int(cp.y),
 	}
 }
 
-func nox_xxx_createAt_4DAA50(cobj *nox_object_t, cowner *nox_object_t, x C.float, y C.float) {
+func nox_xxx_createAt_4DAA50(cobj *nox_object_t, cowner *nox_object_t, x float32, y float32) {
 	var owner server.Obj
 	if cowner != nil {
 		owner = asObjectS(cowner)
@@ -216,7 +202,6 @@ func nox_set_server_objects_4DA3E0(list *nox_object_t) {
 	GetServer().S().Objs.SetObjects(asObjectS(list))
 }
 
-//export nox_xxx_unitMonsterInit_4F0040
 func nox_xxx_unitMonsterInit_4F0040(obj *nox_object_t) {
 	Nox_xxx_unitMonsterInit_4F0040(asObjectS(obj))
 }
@@ -225,11 +210,11 @@ func nox_xxx_setNPCColor_4E4A90(obj *nox_object_t, a2 byte, p unsafe.Pointer) {
 	asObjectS(obj).Nox_xxx_setNPCColor_4E4A90(a2, (*server.Color3)(p))
 }
 
-func nox_xxx_checkSummonedCreaturesLimit_500D70(obj *nox_object_t, ind int) C.bool {
-	return C.bool(Nox_xxx_checkSummonedCreaturesLimit_500D70(asObjectS(obj), ind))
+func nox_xxx_checkSummonedCreaturesLimit_500D70(obj *nox_object_t, ind int) bool {
+	return bool(Nox_xxx_checkSummonedCreaturesLimit_500D70(asObjectS(obj), ind))
 }
 
-func nox_xxx_unitDoSummonAt_5016C0(typID int, cpos *float32, owner *nox_object_t, dir C.uchar) *nox_object_t {
+func nox_xxx_unitDoSummonAt_5016C0(typID int, cpos *float32, owner *nox_object_t, dir uint8) *nox_object_t {
 	pos := unsafe.Slice(cpos, 2)
 	return asObjectC(Nox_xxx_unitDoSummonAt_5016C0(typID, types.Ptf(pos[0], pos[1]), asObjectS(owner), server.Dir16(dir)))
 }
@@ -242,17 +227,14 @@ func sub_4E71F0(a1 *nox_object_t) {
 	Sub_4E71F0(asObjectS(a1))
 }
 
-//export nox_bomberDead_54A150
 func nox_bomberDead_54A150(a1 *nox_object_t) int {
 	return Nox_bomberDead_54A150(asObjectS(a1))
 }
 
-//export nox_xxx_dieGlyph_54DF30
 func nox_xxx_dieGlyph_54DF30(a1 *nox_object_t) {
 	Nox_xxx_dieGlyph_54DF30(asObjectS(a1))
 }
 
-//export nox_xxx_collideGlyph_4E9A00
 func nox_xxx_collideGlyph_4E9A00(a1, a2 *nox_object_t) {
 	Nox_xxx_collideGlyph_4E9A00(asObjectS(a1), asObjectS(a2))
 }
@@ -297,11 +279,11 @@ func sub_415840(a1 int) int {
 	return int(GetServer().S().Weapons.Sub_415840(uint32(a1)))
 }
 
-func sub_4159B0(a1 int) *C.char {
+func sub_4159B0(a1 int) *int8 {
 	return internCStr(GetServer().S().Weapons.Sub_4159B0(uint32(a1)))
 }
 
-func sub_415E40(a1 int) *C.char {
+func sub_415E40(a1 int) *int8 {
 	return internCStr(GetServer().S().Armor.Sub_415E40(uint32(a1)))
 }
 
@@ -310,7 +292,7 @@ func sub_415B60(obj *nox_object_t) *wchar2_t {
 }
 
 func Nox_server_getObjectFromNetCode_4ECCB0(a1 int) *server.Object {
-	return asObjectS(nox_server_getObjectFromNetCode_4ECCB0(C.int(a1)))
+	return asObjectS(nox_server_getObjectFromNetCode_4ECCB0(int32(a1)))
 }
 func Nox_xxx_monsterRemoveMonitors_4E7B60(a1 *server.Object, a2 *server.Object) {
 	nox_xxx_monsterRemoveMonitors_4E7B60(asObjectC(a1), asObjectC(a2))
@@ -367,13 +349,13 @@ func Nox_xxx_unitPostCreateNotify_4E7F10(a1 *server.Object) {
 	nox_xxx_unitPostCreateNotify_4E7F10(asObjectC(a1))
 }
 func Nox_xxx_buffApplyTo_4FF380(a1 *server.Object, a2 server.EnchantID, dur int, power int) {
-	nox_xxx_buffApplyTo_4FF380(asObjectC(a1), C.int(a2), C.short(dur), C.char(power))
+	nox_xxx_buffApplyTo_4FF380(asObjectC(a1), int32(a2), int16(dur), int8(power))
 }
 func Nox_xxx_spellBuffOff_4FF5B0(a1 *server.Object, a2 server.EnchantID) {
-	nox_xxx_spellBuffOff_4FF5B0(asObjectC(a1), C.int(a2))
+	nox_xxx_spellBuffOff_4FF5B0(asObjectC(a1), int32(a2))
 }
 func Nox_xxx_unitRaise_4E46F0(a1 *server.Object, a2 float32) {
-	nox_xxx_unitRaise_4E46F0(asObjectC(a1), C.float(a2))
+	nox_xxx_unitRaise_4E46F0(asObjectC(a1), float32(a2))
 }
 func Nox_xxx_objectSetOff_4E7600(a1 *server.Object) {
 	nox_xxx_objectSetOff_4E7600(asObjectC(a1))
@@ -385,29 +367,29 @@ func Nox_xxx_drop_4ED790(a1 *server.Object, a2 *server.Object, pos types.Pointf)
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	return int(nox_xxx_drop_4ED790(asObjectC(a1), asObjectC(a2), (*C.float2)(unsafe.Pointer(cpos))))
+	return int(nox_xxx_drop_4ED790(asObjectC(a1), asObjectC(a2), (*float2)(unsafe.Pointer(cpos))))
 }
 func Nox_xxx_dropAllItems_4EDA40(a1 *server.Object) {
-	nox_xxx_dropAllItems_4EDA40((*C.uint)(a1.CObj()))
+	nox_xxx_dropAllItems_4EDA40((*uint32)(a1.CObj()))
 }
 
 func Get_nox_objectDropAudEvent_4EE2F0() unsafe.Pointer {
-	return C.nox_objectDropAudEvent_4EE2F0
+	return cptr_nox_objectDropAudEvent_4EE2F0
 }
 func Get_nox_xxx_XFerDefault_4F49A0() unsafe.Pointer {
-	return C.nox_xxx_XFerDefault_4F49A0
+	return cptr_nox_xxx_XFerDefault_4F49A0
 }
 func Get_nox_xxx_updateHarpoon_54F380() unsafe.Pointer {
-	return C.nox_xxx_updateHarpoon_54F380
+	return cptr_nox_xxx_updateHarpoon_54F380
 }
 func Get_nox_xxx_updatePixie_53CD20() unsafe.Pointer {
-	return C.nox_xxx_updatePixie_53CD20
+	return cptr_nox_xxx_updatePixie_53CD20
 }
 func Nox_object_getGold_4FA6D0(obj *server.Object) int {
 	return int(nox_object_getGold_4FA6D0(asObjectC(obj)))
 }
 func Nox_object_setGold_4FA620(obj *server.Object, v int) {
-	nox_object_setGold_4FA620(asObjectC(obj), C.int(v))
+	nox_object_setGold_4FA620(asObjectC(obj), int32(v))
 }
 func Nox_xxx_script_forcedialog_548CD0(obj, obj2 *server.Object) {
 	nox_xxx_script_forcedialog_548CD0(asObjectC(obj), asObjectC(obj2))
@@ -416,7 +398,7 @@ func Sub_4E39F0_obj_db(obj *server.Object) string {
 	return GoWString(sub_4E39F0_obj_db(asObjectC(obj)))
 }
 func Nox_xxx_scriptDialog_548D30(obj *server.Object, a2 byte) {
-	nox_xxx_scriptDialog_548D30(asObjectC(obj), C.char(a2))
+	nox_xxx_scriptDialog_548D30(asObjectC(obj), int8(a2))
 }
 func Nox_xxx_mobSetFightTarg_515D30(obj, targ *server.Object) {
 	nox_xxx_mobSetFightTarg_515D30(asObjectC(obj), asObjectC(targ))
@@ -447,17 +429,17 @@ func Nox_xxx_monsterActionMelee_515A30(obj *server.Object, pos types.Pointf) {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = pos
-	nox_xxx_monsterActionMelee_515A30(asObjectC(obj), (*C.float2)(unsafe.Pointer(cp)))
+	nox_xxx_monsterActionMelee_515A30(asObjectC(obj), (*float2)(unsafe.Pointer(cp)))
 }
 func Nox_xxx_monsterMissileAttack_515B80(obj *server.Object, pos types.Pointf) {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = pos
-	nox_xxx_monsterMissileAttack_515B80(asObjectC(obj), (*C.float2)(unsafe.Pointer(cp)))
+	nox_xxx_monsterMissileAttack_515B80(asObjectC(obj), (*float2)(unsafe.Pointer(cp)))
 }
 
 func Sub_516090(obj *server.Object, df int) {
-	sub_516090(asObjectC(obj), C.uint32_t(df))
+	sub_516090(asObjectC(obj), uint32(df))
 }
 
 func Nox_xxx_monsterCanCast_534300(obj *server.Object) bool {
@@ -473,11 +455,11 @@ func Nox_xxx_playerTryDequip_4F2FB0(obj, item *server.Object) bool {
 }
 
 func Nox_xxx_inventoryPutImpl_4F3070(obj, item *server.Object, a3 int) {
-	nox_xxx_inventoryPutImpl_4F3070(asObjectC(obj), asObjectC(item), C.int(a3))
+	nox_xxx_inventoryPutImpl_4F3070(asObjectC(obj), asObjectC(item), int32(a3))
 }
 
 func Nox_xxx_orderUnit_533900(owner, obj *server.Object, order uint32) {
-	nox_xxx_orderUnit_533900(asObjectC(owner), asObjectC(obj), C.int(order))
+	nox_xxx_orderUnit_533900(asObjectC(owner), asObjectC(obj), int32(order))
 }
 
 func Sub_4E9A30(a1, a2 *server.Object) bool {
@@ -492,5 +474,5 @@ func Nox_xxx_mapPushUnitsAround_52E040(pos types.Pointf, a2 float32, a3 float32,
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(cpos), C.float(a2), C.float(a3), C.float(a4), asObjectC(a5), C.int(a6), C.int(a7))
+	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(cpos), float32(a2), float32(a3), float32(a4), asObjectC(a5), int32(a6), int32(a7))
 }

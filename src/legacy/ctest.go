@@ -1,124 +1,111 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "GAME1.h"
-#include "client__draw__staticdraw.h"
-
-// A callback for the tests: it records its arguments.
-static int ctest_cb_a, ctest_cb_b;
-static int ctest_cb(int a, int b) {
-	ctest_cb_a = a;
-	ctest_cb_b = b;
-	return 0;
-}
-static void* ctest_cb_ptr() { return ctest_cb; }
-static int ctest_cb_get(int i) {
-	int v = i ? ctest_cb_b : ctest_cb_a;
-	if (i) {
-		ctest_cb_b = 0;
-	} else {
-		ctest_cb_a = 0;
-	}
-	return v;
-}
-// A callback of 6 arguments for the tests: it logs them (with the two ints at a6), and changes the
-// first int at a6.
-static int ctest_cb6_log[64 * 7], ctest_cb6_n;
-static void ctest_cb6(int a1, int a2, int a3, int a4, int a5, int* a6) {
-	if (ctest_cb6_n < 64) {
-		int* p = &ctest_cb6_log[7 * ctest_cb6_n];
-		p[0] = a1;
-		p[1] = a2;
-		p[2] = a3;
-		p[3] = a4;
-		p[4] = a5;
-		p[5] = a6[0];
-		p[6] = a6[1];
-	}
-	ctest_cb6_n++;
-	a6[0] = a6[0] * 3 + a6[1] + ctest_cb6_n;
-}
-static void* ctest_cb6_ptr() { return ctest_cb6; }
-static int ctest_cb6_get(int i) { return ctest_cb6_log[i]; }
-static int ctest_cb6_reset() {
-	int n = ctest_cb6_n;
-	ctest_cb6_n = 0;
-	return n;
-}
-*/
-import "C"
 import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
 
-// Calls of C functions for the unit tests, which cannot use cgo. They call the functions by their
-// C names, so the tests check the C code, and then the Go code that replaces it under the same names.
+// A callback for the tests: it records its arguments.
+var (
+	ctest_cb_a int32
+	ctest_cb_b int32
+	ctest_cb_p = ccall.Register("ctest_cb", func(a *ccall.Args) ccall.Ret {
+		ctest_cb_a = a.Int32(0)
+		ctest_cb_b = a.Int32(1)
+		return ccall.RetInt32(0)
+	})
+)
+
+// A callback of 6 arguments for the tests: it logs them (with the two ints at a6), and changes the
+// first int at a6.
+var (
+	ctest_cb6_log [64][7]int32
+	ctest_cb6_n   int
+	ctest_cb6_p   = ccall.Register("ctest_cb6", func(a *ccall.Args) ccall.Ret {
+		a6 := unsafe.Slice((*int32)(a.Ptr(5)), 2)
+		if ctest_cb6_n < 64 {
+			ctest_cb6_log[ctest_cb6_n] = [7]int32{
+				a.Int32(0),
+				a.Int32(1),
+				a.Int32(2),
+				a.Int32(3),
+				a.Int32(4),
+				a6[0],
+				a6[1],
+			}
+		}
+		ctest_cb6_n++
+		a6[0] = a6[0]*3 + a6[1] + int32(ctest_cb6_n)
+		return ccall.RetVoid()
+	})
+)
+
+// Calls of legacy functions for the unit tests.
 
 func ctestCliCanTalkMB(s *uint16) int {
-	return int(C.nox_xxx_cliCanTalkMB_4100F0((*C.short)(unsafe.Pointer(s))))
+	return int(nox_xxx_cliCanTalkMB_4100F0((*int16)(unsafe.Pointer(s))))
 }
 
 func ctestWallSecretNext(p *int32) int32 {
-	return int32(C.nox_xxx_wallSecretNext_410790((*C.int)(unsafe.Pointer(p))))
+	return nox_xxx_wallSecretNext_410790(p)
 }
 
 func ctestSub4113A0(a *[2]int32, a2 int32) int {
-	return int(C.sub_4113A0((*C.int)(unsafe.Pointer(&a[0])), C.int(a2)))
+	return int(sub_4113A0(&a[0], a2))
 }
 
 func ctestModifNext(p unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_modifNext_4133C0((*C.obj_412ae0_t)(p)))
+	return unsafe.Pointer(nox_xxx_modifNext_4133C0((*obj_412ae0_t)(p)))
 }
 
 // ctestMemfile calls a thing section reader on data, and returns its result and the
 // offset it stopped at.
-func ctestMemfile(fnc func(f *C.nox_memfile) C.int, data []byte) (int, int) {
-	var f C.nox_memfile
+func ctestMemfile(fnc func(f *nox_memfile) int32, data []byte) (int, int) {
+	var f nox_memfile
 	if len(data) > 0 {
-		f.data = (*C.char)(unsafe.Pointer(&data[0]))
+		f.data = (*int8)(unsafe.Pointer(&data[0]))
 	}
-	f.size = C.int(len(data))
+	f.size = int32(len(data))
 	f.cur = 0
-	f.end = C.int32_t(len(data))
+	f.end = int32(len(data))
 	res := int(fnc(&f))
 	return res, int(f.cur)
 }
 
 func ctestThingReadFLOR(data []byte) (int, int) {
-	return ctestMemfile(func(f *C.nox_memfile) C.int { return C.nox_thing_read_FLOR_414DB0(f) }, data)
+	return ctestMemfile(nox_thing_read_FLOR_414DB0, data)
 }
 
 func ctestThingSkipSpells(data []byte) (int, int) {
-	return ctestMemfile(func(f *C.nox_memfile) C.int { return C.nox_thing_skip_spells_415100(f) }, data)
+	return ctestMemfile(nox_thing_skip_spells_415100, data)
 }
 
 func ctestThingReadImage(data []byte) (int, int) {
-	return ctestMemfile(func(f *C.nox_memfile) C.int { return C.nox_thing_read_image_415240(f) }, data)
+	return ctestMemfile(nox_thing_read_image_415240, data)
 }
 
 func ctestThingReadAbility(data []byte) (int, int) {
-	return ctestMemfile(func(f *C.nox_memfile) C.int { return C.nox_thing_read_ability_415320(f) }, data)
+	return ctestMemfile(nox_thing_read_ability_415320, data)
 }
 
-type ctestObj412ae0 = C.obj_412ae0_t
+type ctestObj412ae0 = obj_412ae0_t
 
 // ctestMemfileAt makes a memfile of data (or nil) at the offset off.
-func ctestMemfileAt(data []byte, off int) *C.nox_memfile {
-	f := alloc.AllocPinnedT[C.nox_memfile]()
+func ctestMemfileAt(data []byte, off int) *nox_memfile {
+	f := alloc.AllocPinnedT[nox_memfile]()
 	if len(data) > 0 {
-		f.data = (*C.char)(unsafe.Pointer(&data[0]))
-		f.size = C.int(len(data))
-		f.cur = C.int32_t(off)
-		f.end = C.int32_t(len(data))
+		f.data = (*int8)(unsafe.Pointer(&data[0]))
+		f.size = int32(len(data))
+		f.cur = int32(off)
+		f.end = int32(len(data))
 	}
 	return f
 }
 
 // ctestMemfileDone frees f and returns its offset.
-func ctestMemfileDone(f *C.nox_memfile) int {
+func ctestMemfileDone(f *nox_memfile) int {
 	off := int(f.cur)
 	alloc.FreePinned(unsafe.Pointer(f))
 	return off
@@ -130,78 +117,78 @@ func ctestMemfileReadInts(data []byte, off int) ([6]int64, [6]int) {
 	var v [6]int64
 	var o [6]int
 	f := ctestMemfileAt(data, off)
-	v[0] = int64(C.nox_memfile_read_i8(f))
+	v[0] = int64(nox_memfile_read_i8(f))
 	o[0] = int(f.cur)
-	v[1] = int64(C.nox_memfile_read_u8(f))
+	v[1] = int64(nox_memfile_read_u8(f))
 	o[1] = int(f.cur)
-	v[2] = int64(C.nox_memfile_read_i16(f))
+	v[2] = int64(nox_memfile_read_i16(f))
 	o[2] = int(f.cur)
-	v[3] = int64(C.nox_memfile_read_u16(f))
+	v[3] = int64(nox_memfile_read_u16(f))
 	o[3] = int(f.cur)
-	v[4] = int64(C.nox_memfile_read_i32(f))
+	v[4] = int64(nox_memfile_read_i32(f))
 	o[4] = int(f.cur)
-	v[5] = int64(C.nox_memfile_read_u32(f))
+	v[5] = int64(nox_memfile_read_u32(f))
 	o[5] = ctestMemfileDone(f)
 	return v, o
 }
 
 func ctestMemfileSkip(data []byte, off, n int) int {
 	f := ctestMemfileAt(data, off)
-	C.nox_memfile_skip(f, C.int(n))
+	nox_memfile_skip(f, int32(n))
 	return ctestMemfileDone(f)
 }
 
-// ctestMemfileRead reads cnt items of sz bytes at off into dst (in C memory), and returns the
+// ctestMemfileRead reads cnt items of sz bytes at off into dst, and returns the
 // result and the offset after.
 func ctestMemfileRead(dst []byte, sz uint32, cnt int32, data []byte, off int) (int, int) {
 	f := ctestMemfileAt(data, off)
-	r := int(C.nox_memfile_read(unsafe.Pointer(&dst[0]), C.uint(sz), C.int(cnt), f))
+	r := int(nox_memfile_read(unsafe.Pointer(&dst[0]), sz, cnt, f))
 	return r, ctestMemfileDone(f)
 }
 
 func ctestMemfileRead64Align(dst []byte, sz, cnt int32, data []byte, off int) (int, int) {
 	f := ctestMemfileAt(data, off)
-	r := int(C.nox_memfile_read64align_40AD60((*C.char)(unsafe.Pointer(&dst[0])), C.int(sz), C.int(cnt), f))
+	r := int(nox_memfile_read64align_40AD60((*int8)(unsafe.Pointer(&dst[0])), sz, cnt, f))
 	return r, ctestMemfileDone(f)
 }
 
-// ctestCallback is a C function that records its two int arguments, and ctestCallbackArgs returns
-// and resets them.
+// ctestCallback is a callback function that records its two int arguments, and ctestCallbackArgs
+// returns and resets them.
 func ctestCallback() unsafe.Pointer {
-	return C.ctest_cb_ptr()
+	return ctest_cb_p
 }
 
 func ctestCallbackArgs() (int32, int32) {
-	return int32(C.ctest_cb_get(0)), int32(C.ctest_cb_get(1))
+	a, b := ctest_cb_a, ctest_cb_b
+	ctest_cb_a, ctest_cb_b = 0, 0
+	return a, b
 }
 
-// ctestCallback6 is a C function of 6 arguments that logs them (with the two ints at its last
-// one), and changes the first int at its last one. ctestCallback6Log returns and resets the log.
+// ctestCallback6 is a callback function of 6 arguments that logs them (with the two ints at its
+// last one), and changes the first int at its last one. ctestCallback6Log returns and resets the
+// log.
 func ctestCallback6() unsafe.Pointer {
-	return C.ctest_cb6_ptr()
+	return ctest_cb6_p
 }
 
 func ctestCallback6Log() [][7]int32 {
-	n := int(C.ctest_cb6_reset())
+	n := ctest_cb6_n
+	ctest_cb6_n = 0
 	res := make([][7]int32, min(n, 64))
-	for i := range res {
-		for j := range res[i] {
-			res[i][j] = int32(C.ctest_cb6_get(C.int(7*i + j)))
-		}
-	}
+	copy(res, ctest_cb6_log[:len(res)])
 	return res
 }
 
 // Offsets of fields of nox_object_t.
 var (
-	ctestObjectSize       = int(unsafe.Sizeof(C.nox_object_t{}))
-	ctestObjectNetCode    = int(unsafe.Offsetof(C.nox_object_t{}.net_code))
-	ctestObjectTypInd     = int(unsafe.Offsetof(C.nox_object_t{}.typ_ind))
-	ctestObjectInitData   = int(unsafe.Offsetof(C.nox_object_t{}.init_data))
-	ctestObjectHealthData = int(unsafe.Offsetof(C.nox_object_t{}.health_data))
-	ctestObjectUseData    = int(unsafe.Offsetof(C.nox_object_t{}.use_data))
-	ctestObjectNext       = int(unsafe.Offsetof(C.nox_object_t{}.object_next))
-	ctestObjectPrev       = int(unsafe.Offsetof(C.nox_object_t{}.object_prev))
+	ctestObjectSize       = int(unsafe.Sizeof(nox_object_t{}))
+	ctestObjectNetCode    = int(unsafe.Offsetof(nox_object_t{}.net_code))
+	ctestObjectTypInd     = int(unsafe.Offsetof(nox_object_t{}.typ_ind))
+	ctestObjectInitData   = int(unsafe.Offsetof(nox_object_t{}.init_data))
+	ctestObjectHealthData = int(unsafe.Offsetof(nox_object_t{}.health_data))
+	ctestObjectUseData    = int(unsafe.Offsetof(nox_object_t{}.use_data))
+	ctestObjectNext       = int(unsafe.Offsetof(nox_object_t{}.object_next))
+	ctestObjectPrev       = int(unsafe.Offsetof(nox_object_t{}.object_prev))
 )
 
 // ctestCalloc allocates n zeroed pinned Go bytes for legacy code to free, and ctestFree releases them.
@@ -213,18 +200,18 @@ func ctestFree(p unsafe.Pointer) {
 	alloc.FreePinned(p)
 }
 
-// Sizes of C structs.
+// Sizes of legacy structs.
 var (
-	ctestWindowSize   = int(unsafe.Sizeof(C.nox_window{}))
-	ctestDrawableSize = int(unsafe.Sizeof(C.nox_drawable{}))
-	ctestPlayerSize   = int(unsafe.Sizeof(C.nox_playerInfo{}))
-	ctestRoomSize     = int(unsafe.Sizeof(C.nox_mapgen_room_t{}))
-	ctestDecorSize    = int(unsafe.Sizeof(C.nox_mapgen_decor_t{}))
-	ctestWndDataSize  = int(unsafe.Sizeof(C.nox_window_data{}))
-	ctestTeamMembers  = int(unsafe.Offsetof(C.nox_player_team_t{}.members))
+	ctestWindowSize   = int(unsafe.Sizeof(nox_window{}))
+	ctestDrawableSize = int(unsafe.Sizeof(nox_drawable{}))
+	ctestPlayerSize   = int(unsafe.Sizeof(nox_playerInfo{}))
+	ctestRoomSize     = int(unsafe.Sizeof(nox_mapgen_room_t{}))
+	ctestDecorSize    = int(unsafe.Sizeof(nox_mapgen_decor_t{}))
+	ctestWndDataSize  = int(unsafe.Sizeof(nox_window_data{}))
+	ctestTeamMembers  = int(unsafe.Offsetof(nox_player_team_t{}.members))
 )
 
 // ctestStaticDraws are the draw functions of static sprites.
 func ctestStaticDraws() (unsafe.Pointer, unsafe.Pointer) {
-	return C.nox_thing_static_draw, C.nox_thing_static_random_draw
+	return cptr_nox_thing_static_draw, cptr_nox_thing_static_random_draw
 }

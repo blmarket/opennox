@@ -1,10 +1,5 @@
 package legacy
 
-/*
-void nox_xxx_consoleEsc_49B7A0();
-unsigned int nox_gui_xxx_check_446360();
-*/
-import "C"
 import "github.com/opennox/libs/console"
 
 var (
@@ -15,13 +10,13 @@ var (
 
 func nox_gui_console_flagXxx_451410() int { return Nox_gui_console_flagXxx_451410() }
 
-func nox_gui_console_Print_450B90(cl C.uchar, cstr *wchar2_t) int {
+func nox_gui_console_Print_450B90(cl uint8, cstr *wchar2_t) int {
 	// since legacy code still calls it, we redirect into global printer instead of GUI printer
 	GetConsole().Print(console.Color(cl), GoWString(cstr))
 	return 1
 }
 
-func nox_gui_console_PrintOrError_450C30(cl C.uchar, cstr *wchar2_t) {
+func nox_gui_console_PrintOrError_450C30(cl uint8, cstr *wchar2_t) {
 	GetConsole().PrintOrError(console.Color(cl), GoWString(cstr))
 }
 

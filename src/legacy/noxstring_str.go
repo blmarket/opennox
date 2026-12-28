@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stddef.h>
-#include "nox_wchar.h"
-*/
-import "C"
-
 import (
 	"strconv"
 	"unsafe"
@@ -14,23 +8,21 @@ import (
 // String functions of noxstring.c, ported to Go. They keep their C names and signatures, for the
 // code that calls them.
 
-func wcsAt(s *C.wchar2_t, i uintptr) *C.wchar2_t {
-	return (*C.wchar2_t)(unsafe.Add(unsafe.Pointer(s), i*unsafe.Sizeof(C.wchar2_t(0)))) //pointeraudit:ignore NUL-terminated C wide string has no known length.
+func wcsAt(s *uint16, i uintptr) *uint16 {
+	return (*uint16)(unsafe.Add(unsafe.Pointer(s), i*unsafe.Sizeof(uint16(0)))) //pointeraudit:ignore NUL-terminated C wide string has no known length.
 }
 
-//export nox_itow
-func nox_itow(val C.int, s *C.wchar2_t, radix C.int) *C.wchar2_t {
+func nox_itow(val int32, s *uint16, radix int32) *uint16 {
 	str := strconv.FormatInt(int64(val), int(radix))
 	i := uintptr(0)
 	for ; i < uintptr(len(str)); i++ {
-		*wcsAt(s, i) = C.wchar2_t(str[i])
+		*wcsAt(s, i) = uint16(str[i])
 	}
 	*wcsAt(s, i) = 0
 	return s
 }
 
-//export nox_wcscat
-func nox_wcscat(dest, src *C.wchar2_t) *C.wchar2_t {
+func nox_wcscat(dest, src *uint16) *uint16 {
 	if src == nil {
 		return dest
 	}
@@ -43,8 +35,7 @@ func nox_wcscat(dest, src *C.wchar2_t) *C.wchar2_t {
 	return dest
 }
 
-//export nox_wcschr
-func nox_wcschr(s *C.wchar2_t, wc C.wchar2_t) *C.wchar2_t {
+func nox_wcschr(s *uint16, wc uint16) *uint16 {
 	for i := uintptr(0); *wcsAt(s, i) != 0; i++ {
 		if *wcsAt(s, i) == wc {
 			return wcsAt(s, i)
@@ -53,8 +44,7 @@ func nox_wcschr(s *C.wchar2_t, wc C.wchar2_t) *C.wchar2_t {
 	return nil
 }
 
-//export nox_wcscmp
-func nox_wcscmp(s1, s2 *C.wchar2_t) C.int {
+func nox_wcscmp(s1, s2 *uint16) int32 {
 	if s1 == s2 {
 		return 0
 	}
@@ -68,11 +58,10 @@ func nox_wcscmp(s1, s2 *C.wchar2_t) C.int {
 	for *wcsAt(s1, i) != 0 && *wcsAt(s1, i) == *wcsAt(s2, i) {
 		i++
 	}
-	return C.int(*wcsAt(s1, i)) - C.int(*wcsAt(s2, i))
+	return int32(*wcsAt(s1, i)) - int32(*wcsAt(s2, i))
 }
 
-//export nox_wcscpy
-func nox_wcscpy(dest, src *C.wchar2_t) *C.wchar2_t {
+func nox_wcscpy(dest, src *uint16) *uint16 {
 	i := uintptr(0)
 	for ; *wcsAt(src, i) != 0; i++ {
 		*wcsAt(dest, i) = *wcsAt(src, i)
@@ -81,17 +70,15 @@ func nox_wcscpy(dest, src *C.wchar2_t) *C.wchar2_t {
 	return dest
 }
 
-//export nox_wcslen
-func nox_wcslen(s *C.wchar2_t) C.size_t {
+func nox_wcslen(s *uint16) uint32 {
 	i := uintptr(0)
 	for *wcsAt(s, i) != 0 {
 		i++
 	}
-	return C.size_t(i)
+	return uint32(i)
 }
 
-//export nox_wcsncpy
-func nox_wcsncpy(dest, src *C.wchar2_t, n C.size_t) *C.wchar2_t {
+func nox_wcsncpy(dest, src *uint16, n uint32) *uint16 {
 	i := uintptr(0)
 	for ; i < uintptr(n) && *wcsAt(src, i) != 0; i++ {
 		*wcsAt(dest, i) = *wcsAt(src, i)
@@ -102,22 +89,20 @@ func nox_wcsncpy(dest, src *C.wchar2_t, n C.size_t) *C.wchar2_t {
 	return dest
 }
 
-//export nox_wcsspn
-func nox_wcsspn(s, accept *C.wchar2_t) C.size_t {
+func nox_wcsspn(s, accept *uint16) uint32 {
 	i := uintptr(0)
 	for ; *wcsAt(s, i) != 0; i++ {
 		if nox_wcschr(accept, *wcsAt(s, i)) == nil {
 			break
 		}
 	}
-	return C.size_t(i)
+	return uint32(i)
 }
 
 // nox_wcstok_next is the rest of the string of nox_wcstok.
-var nox_wcstok_next *C.wchar2_t
+var nox_wcstok_next *uint16
 
-//export nox_wcstok
-func nox_wcstok(str, delim *C.wchar2_t) *C.wchar2_t {
+func nox_wcstok(str, delim *uint16) *uint16 {
 	if str == nil {
 		str = nox_wcstok_next
 	}
@@ -146,15 +131,14 @@ func nox_wcstok(str, delim *C.wchar2_t) *C.wchar2_t {
 }
 
 // noxTowlower is towlower of the C locale (of glibc), which changes only A-Z.
-func noxTowlower(c C.wchar2_t) C.int {
+func noxTowlower(c uint16) int32 {
 	if c >= 'A' && c <= 'Z' {
-		return C.int(c) + ('a' - 'A')
+		return int32(c) + ('a' - 'A')
 	}
-	return C.int(c)
+	return int32(c)
 }
 
-//export _nox_wcsicmp
-func _nox_wcsicmp(string1, string2 *C.wchar2_t) C.int {
+func _nox_wcsicmp(string1, string2 *uint16) int32 {
 	i := uintptr(0)
 	for *wcsAt(string1, i) != 0 && noxTowlower(*wcsAt(string1, i)) == noxTowlower(*wcsAt(string2, i)) {
 		i++
@@ -171,12 +155,11 @@ func noxTolower(c byte) int {
 }
 
 // noxCmpSign clamps the result of a comparison to -1..1.
-func noxCmpSign(v int) C.int {
-	return C.int(max(-1, min(1, v)))
+func noxCmpSign(v int) int32 {
+	return int32(max(-1, min(1, v)))
 }
 
-//export nox_strcmpi
-func nox_strcmpi(l, r *C.char) C.int {
+func nox_strcmpi(l, r *int8) int32 {
 	lp, rp := unsafe.Pointer(l), unsafe.Pointer(r)
 	for i := 0; ; i++ {
 		a, b := cByteAt(lp, i), cByteAt(rp, i)
@@ -186,8 +169,7 @@ func nox_strcmpi(l, r *C.char) C.int {
 	}
 }
 
-//export nox_strnicmp
-func nox_strnicmp(l, r *C.char, sz C.int) C.int {
+func nox_strnicmp(l, r *int8, sz int32) int32 {
 	n := int(sz)
 	if n == 0 {
 		return 0
@@ -203,8 +185,7 @@ func nox_strnicmp(l, r *C.char, sz C.int) C.int {
 	}
 }
 
-//export nox_wcstol
-func nox_wcstol(nptr *C.wchar2_t, endptr **C.wchar2_t, base C.int) C.long {
+func nox_wcstol(nptr *uint16, endptr **uint16, base int32) int32 {
 	// The chars (of the chars above 0x7F as 0x7F), for strtol.
 	n := int(nox_wcslen(nptr))
 	s := make([]byte, n)
@@ -219,7 +200,7 @@ func nox_wcstol(nptr *C.wchar2_t, endptr **C.wchar2_t, base C.int) C.long {
 	if endptr != nil {
 		*endptr = wcsAt(nptr, uintptr(end))
 	}
-	return C.long(v)
+	return int32(v)
 }
 
 // noxStrtol is strtol (of 32-bit long) of glibc: it returns the value and the offset of its end.

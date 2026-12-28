@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <string.h>
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,19 +11,17 @@ import (
 // (for 0x2000), ported to Go. They keep their C names and signatures, for the C code that calls
 // them.
 
-//export sub_418A80
-func sub_418A80(a1 C.int) *C.char {
+func sub_418A80(a1 int32) *int8 {
 	// The team of the color a1 (at 56), or nil.
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
-		if C.int(asTeamP(unsafe.Pointer(t)).ColorInd) == a1 {
-			return (*C.char)(unsafe.Pointer(t))
+		if int32(asTeamP(unsafe.Pointer(t)).ColorInd) == a1 {
+			return (*int8)(unsafe.Pointer(t))
 		}
 	}
 	return nil
 }
 
-//export sub_425A70
-func sub_425A70(a1 C.int) *C.nox_player_team_t {
+func sub_425A70(a1 int32) *nox_player_team_t {
 	// The team of players of the id a1, or nil.
 	for t := sub_425A50(); t != nil; t = sub_425A60(t) {
 		if t.id == a1 {
@@ -38,46 +31,41 @@ func sub_425A70(a1 C.int) *C.nox_player_team_t {
 	return nil
 }
 
-//export sub_425AA0
-func sub_425AA0(a1 C.int) C.int {
+func sub_425AA0(a1 int32) int32 {
 	return bool2Cint(sub_425A70(a1) != nil)
 }
 
-//export nox_xxx_guide_427010
-func nox_xxx_guide_427010(a1 *C.char) C.int {
+func nox_xxx_guide_427010(a1 *int8) int32 {
 	// The index of the guide of the name a1 (of the 41 at 70500), or 0.
 	for i := 0; i < 41; i++ {
-		if C.strcmp((*C.char)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, uintptr(70500+4*i)))), a1) == 0 {
-			return C.int(i)
+		if cStrcmp((*int8)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, uintptr(70500+4*i)))), a1) == 0 {
+			return int32(i)
 		}
 	}
 	return 0
 }
 
-//export nox_xxx_creatureIsCharmableByTT_4272B0
-func nox_xxx_creatureIsCharmableByTT_4272B0(a1 C.int) C.int {
+func nox_xxx_creatureIsCharmableByTT_4272B0(a1 int32) int32 {
 	// The index (from 1) of the creature of the type a1 (of the 40, of 28 bytes, at 740108), or 0.
 	for i := 0; i < 40; i++ {
 		if v := memmap.Uint32(0x5D4594, uintptr(740108+28*i)); v != 0 && v == uint32(a1) {
-			return C.int(i + 1)
+			return int32(i + 1)
 		}
 	}
 	return 0
 }
 
-//export nox_xxx_bookGetFirstCreMB_427300
-func nox_xxx_bookGetFirstCreMB_427300() C.int {
+func nox_xxx_bookGetFirstCreMB_427300() int32 {
 	// The index (from 1) of the first creature of a type, or 0.
 	for i := 0; i < 40; i++ {
 		if memmap.Uint32(0x5D4594, uintptr(740108+28*i)) != 0 {
-			return C.int(i + 1)
+			return int32(i + 1)
 		}
 	}
 	return 0
 }
 
-//export nox_xxx_bookGetNextCre_427320
-func nox_xxx_bookGetNextCre_427320(a1 C.int) C.int {
+func nox_xxx_bookGetNextCre_427320(a1 int32) int32 {
 	// The index of the creature of a type next to a1, or 0.
 	res := a1 + 1
 	if res >= 41 {
@@ -96,7 +84,7 @@ func nox_xxx_bookGetNextCre_427320(a1 C.int) C.int {
 
 // playerValue sets the value a2 at off (of 32 bytes of the players) of the player of the index
 // at 4648 of a1 (of none, -1), in a game of 0x2000 but not 4096.
-func playerValue(a1 unsafe.Pointer, a2 C.char, off int) C.int {
+func playerValue(a1 unsafe.Pointer, a2 int8, off int) int32 {
 	if !nox_common_gameFlags_check_40A5C0(0x2000) {
 		return 0
 	}
@@ -109,15 +97,13 @@ func playerValue(a1 unsafe.Pointer, a2 C.char, off int) C.int {
 	}
 	res *= 32
 	*memmap.PtrUint8(0x5D4594, uintptr(int32(off)+res)) = uint8(a2)
-	return C.int(res)
+	return int32(res)
 }
 
-//export sub_425E90
-func sub_425E90(a1 unsafe.Pointer, a2 C.char) C.int {
+func sub_425E90(a1 unsafe.Pointer, a2 int8) int32 {
 	return playerValue(a1, a2, 600145)
 }
 
-//export sub_425ED0
-func sub_425ED0(a1 C.int, a2 C.char) C.int {
+func sub_425ED0(a1 int32, a2 int8) int32 {
 	return playerValue(intPtr(a1), a2, 600152)
 }

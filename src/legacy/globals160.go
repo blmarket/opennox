@@ -1,16 +1,11 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import "unsafe"
 
 // Functions of the sorts of the pixels, the allowed armors, and the fits of the summons, ported to
 // Go. They keep their C names and signatures, for the C code that calls them.
 
-//export sub_48C580
-func sub_48C580(a1 *C.pixel8888, num C.int) {
+func sub_48C580(a1 *pixel8888, num int32) {
 	// Sorts the num pixels a1 (as words), by a selection of the least of the rest for each.
 	pix := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), max(int(num), 0))
 	for k := 0; k < len(pix); k++ {
@@ -24,8 +19,7 @@ func sub_48C580(a1 *C.pixel8888, num C.int) {
 	}
 }
 
-//export sub_453710
-func sub_453710() C.int {
+func sub_453710() int32 {
 	// The bits of the 26 armors, but of the types not allowed.
 	v0 := int32(-1)
 	for v1 := int32(1); v1 != 1<<26; v1 *= 2 {
@@ -33,18 +27,17 @@ func sub_453710() C.int {
 			v0 &^= v1
 		}
 	}
-	return C.int(v0)
+	return int32(v0)
 }
 
-//export sub_4C2F70
-func sub_4C2F70() *C.char {
+func sub_4C2F70() *int8 {
 	// Clears the grid of the summons, and fits the summons in it, of the sizes 1, 2 and 4 (at 20).
 	// Its result is of none.
 	sub_4C2BF0()
 	for _, size := range []uint8{1, 2, 4} {
-		for j := sub_4C2D60(); j != nil; j = sub_4C2D90(C.int(uintptr(unsafe.Pointer(j)))) {
+		for j := sub_4C2D60(); j != nil; j = sub_4C2D90(int32(uintptr(unsafe.Pointer(j)))) {
 			if (*summonSlotRec)(unsafe.Pointer(j)).Size == size {
-				sub_4C2FD0(C.int(uintptr(unsafe.Pointer(j))))
+				sub_4C2FD0(int32(uintptr(unsafe.Pointer(j))))
 			}
 		}
 	}

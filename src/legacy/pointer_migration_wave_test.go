@@ -237,50 +237,50 @@ func TestCStringScanHelpersAndCanTalk(t *testing.T) {
 	wbuf, freeW := alloc.Make([]uint16{}, 8)
 	defer freeW()
 	wbuf[0], wbuf[1], wbuf[2] = 'H', 0xFF, 0
-	if got := nox_xxx_cliCanTalkMB_4100F0((*_Ctype_short)(unsafe.Pointer(&wbuf[0]))); got != 1 {
+	if got := nox_xxx_cliCanTalkMB_4100F0((*int16)(unsafe.Pointer(&wbuf[0]))); got != 1 {
 		t.Fatalf("cliCanTalk(latin1) = %d want 1", got)
 	}
 	wbuf[1] = 0x100
-	if got := nox_xxx_cliCanTalkMB_4100F0((*_Ctype_short)(unsafe.Pointer(&wbuf[0]))); got != 0 {
+	if got := nox_xxx_cliCanTalkMB_4100F0((*int16)(unsafe.Pointer(&wbuf[0]))); got != 0 {
 		t.Fatalf("cliCanTalk(non-latin1) = %d want 0", got)
 	}
 	wbuf[0] = 0
-	if got := nox_xxx_cliCanTalkMB_4100F0((*_Ctype_short)(unsafe.Pointer(&wbuf[0]))); got != 1 {
+	if got := nox_xxx_cliCanTalkMB_4100F0((*int16)(unsafe.Pointer(&wbuf[0]))); got != 1 {
 		t.Fatalf("cliCanTalk(empty) = %d want 1", got)
 	}
 }
 
 func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 	// Test sub_5227B0 point-in-room-object bounding box check.
-	room, freeRoom := alloc.New(_Ctype_nox_mapgen_room_t{})
+	room, freeRoom := alloc.New(nox_mapgen_room_t{})
 	defer freeRoom()
-	obj1, freeObj1 := alloc.New(_Ctype_nox_mapgen_roomObj_t{})
+	obj1, freeObj1 := alloc.New(nox_mapgen_roomObj_t{})
 	defer freeObj1()
-	obj2, freeObj2 := alloc.New(_Ctype_nox_mapgen_roomObj_t{})
+	obj2, freeObj2 := alloc.New(nox_mapgen_roomObj_t{})
 	defer freeObj2()
 
-	obj1.min = _Ctype_float2{field_0: 10, field_4: 20}
-	obj1.max = _Ctype_float2{field_0: 30, field_4: 40}
-	obj2.min = _Ctype_float2{field_0: 100, field_4: 200}
-	obj2.max = _Ctype_float2{field_0: 110, field_4: 210}
+	obj1.min = float2{field_0: 10, field_4: 20}
+	obj1.max = float2{field_0: 30, field_4: 40}
+	obj2.min = float2{field_0: 100, field_4: 200}
+	obj2.max = float2{field_0: 110, field_4: 210}
 	obj1.next = obj2
 	room.objs = obj1
 
-	pt, freePt := alloc.New(_Ctype_float2{})
+	pt, freePt := alloc.New(float2{})
 	defer freePt()
 
 	// Inside first object
-	*pt = _Ctype_float2{field_0: 20, field_4: 30}
+	*pt = float2{field_0: 20, field_4: 30}
 	if sub_5227B0(room, &pt.field_0) != 1 {
 		t.Fatalf("sub_5227B0 inside obj1 = 0 want 1")
 	}
 	// On boundary of second object
-	*pt = _Ctype_float2{field_0: 100, field_4: 210}
+	*pt = float2{field_0: 100, field_4: 210}
 	if sub_5227B0(room, &pt.field_0) != 1 {
 		t.Fatalf("sub_5227B0 on obj2 edge = 0 want 1")
 	}
 	// Outside both objects
-	*pt = _Ctype_float2{field_0: 50, field_4: 50}
+	*pt = float2{field_0: 50, field_4: 50}
 	if sub_5227B0(room, &pt.field_0) != 0 {
 		t.Fatalf("sub_5227B0 outside = 1 want 0")
 	}
@@ -291,7 +291,7 @@ func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 	room.rect.field_8 = 20
 	room.rect.field_C = 20
 	room.objs = nil
-	out, freeOut := alloc.New(_Ctype_float2{})
+	out, freeOut := alloc.New(float2{})
 	defer freeOut()
 	if got := MapGen().SampleRoom((*mapgen.Room)(unsafe.Pointer(room)), 0, (*types.Pointf)(unsafe.Pointer(out))); got != 1 {
 		t.Fatalf("SampleRoom(unblocked) = %d want 1", got)
@@ -300,8 +300,8 @@ func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 		t.Fatalf("SampleRoom(scale=0) = (%v, %v) want (10, 10)", out.field_0, out.field_4)
 	}
 	// Cover center (10, 10) so all 10 samples collide.
-	obj1.min = _Ctype_float2{field_0: 5, field_4: 5}
-	obj1.max = _Ctype_float2{field_0: 15, field_4: 15}
+	obj1.min = float2{field_0: 5, field_4: 5}
+	obj1.max = float2{field_0: 15, field_4: 15}
 	obj1.next = nil
 	room.objs = obj1
 	if got := MapGen().SampleRoom((*mapgen.Room)(unsafe.Pointer(room)), 0, (*types.Pointf)(unsafe.Pointer(out))); got != 0 {
@@ -314,7 +314,7 @@ func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 	ts.MidRoomSize = 10
 	ts.RoomVariance = 2
 	ts.UseDoors = 1
-	r := nox_xxx_mapGenPrepareRoom_521990(_Ctype_int(uintptr(unsafe.Pointer(ts))))
+	r := nox_xxx_mapGenPrepareRoom_521990(int32(uintptr(unsafe.Pointer(ts))))
 	if r == nil {
 		t.Fatalf("nox_xxx_mapGenPrepareRoom_521990 returned nil")
 	}

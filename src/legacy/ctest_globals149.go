@@ -2,24 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME5.h"
-#include "GAME5_2.h"
-void nox_xxx_scriptDialog_548D30(nox_object_t* a1p, char a2);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_packetDynamicUnitCode_578B40(a1 int32) int32 {
-	return int32(C.nox_xxx_packetDynamicUnitCode_578B40(C.int(a1)))
+	return nox_xxx_packetDynamicUnitCode_578B40(a1)
 }
 
 func ctest_nox_xxx_script_forcedialog_548CD0(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	C.nox_xxx_script_forcedialog_548CD0((*C.nox_object_t)(a1), (*C.nox_object_t)(a2))
+	nox_xxx_script_forcedialog_548CD0((*nox_object_t)(a1), (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_scriptDialog_548D30(a1 unsafe.Pointer, a2 int8) {
-	C.nox_xxx_scriptDialog_548D30((*C.nox_object_t)(a1), C.char(a2))
+	nox_xxx_scriptDialog_548D30((*nox_object_t)(a1), a2)
 }

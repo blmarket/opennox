@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -13,8 +9,7 @@ import (
 // Functions of the powers of the spells, the weapons allowed, and the secondary weapons of the
 // players, ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_spellGetPower_4FE7B0
-func nox_xxx_spellGetPower_4FE7B0(a1 C.int, a2p *nox_object_t) C.int {
+func nox_xxx_spellGetPower_4FE7B0(a1 int32, a2p *nox_object_t) int32 {
 	// The power of the spell a1 of the caster a2p: 1 of the imaginary one (of its type at 1569720),
 	// 3 of the flags 1392, of the player (at 3696) of a player, of the monster (at 2040) of a
 	// monster, else 3.
@@ -36,16 +31,15 @@ func nox_xxx_spellGetPower_4FE7B0(a1 C.int, a2p *nox_object_t) C.int {
 	}
 	v4 := uint32(AsObjectP(p).ObjClass)
 	if v4&4 != 0 {
-		return C.int(unitPlayerInfo(p).SpellLvl[int(a1)])
+		return int32(unitPlayerInfo(p).SpellLvl[int(a1)])
 	}
 	if v4&2 == 0 {
 		return 3
 	}
-	return C.int(asMonsterUpdate(AsObjectP(p).UpdateData).Field510)
+	return int32(asMonsterUpdate(AsObjectP(p).UpdateData).Field510)
 }
 
-//export sub_4536B0
-func sub_4536B0(a1 *C.uint32_t) C.int {
+func sub_4536B0(a1 *uint32) int32 {
 	// Clears the bits (of 27, from all) of a1 of the weapons (of their bits) of types not allowed.
 	// It is the last value of the C code.
 	v1 := uint8(1)
@@ -69,11 +63,10 @@ func sub_4536B0(a1 *C.uint32_t) C.int {
 			v1 *= 2
 		}
 	}
-	return C.int(result)
+	return int32(result)
 }
 
-//export sub_53AB90
-func sub_53AB90(a1, a2 C.int) {
+func sub_53AB90(a1, a2 int32) {
 	// Sets the secondary weapon a2 (at 108 of the data) of the player a1, of none sent (to the
 	// player) of a weapon its class cannot use or it is not strong enough for.
 	p := intPtr(a1)
@@ -85,7 +78,7 @@ func sub_53AB90(a1, a2 C.int) {
 		item := (*nox_object_t)(intPtr(a2))
 		if nox_xxx_playerClassCanUseItem_57B3D0(item, int8(uint8(asPlayerUpdate(v2).Player.PlayerClass()))) == 0 ||
 			!bool(nox_xxx_playerCheckStrength_4F3180((*nox_object_t)(p), item)) {
-			nox_xxx_netSendSecondaryWeapon_4D9670(C.int(asPlayerUpdate(v2).Player.PlayerInd), nil, 1)
+			nox_xxx_netSendSecondaryWeapon_4D9670(int32(asPlayerUpdate(v2).Player.PlayerInd), nil, 1)
 		}
 	}
 	asPlayerUpdate(v2).Field27 = uint32(a2)

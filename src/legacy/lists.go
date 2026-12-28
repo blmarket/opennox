@@ -1,17 +1,12 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import "unsafe"
 
 // Functions of lists, rectangles and windows (of GAME1.c, GAME1_1.c, GAME1_2.c, GAME2_1.c,
 // GAME2_2.c, GAME2_3.c, GAME3_2.c, MixPatch.c and client__gui__window.c), ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export nox_common_list_getNext_425940
-func nox_common_list_getNext_425940(list *C.nox_list_item_t) *C.nox_list_item_t {
+func nox_common_list_getNext_425940(list *nox_list_item_t) *nox_list_item_t {
 	// The next item, or nil at the end (an item that is its own field_2: the head of a list).
 	it := list.field_0
 	if it != nil && it == it.field_2 {
@@ -20,57 +15,48 @@ func nox_common_list_getNext_425940(list *C.nox_list_item_t) *C.nox_list_item_t 
 	return it
 }
 
-//export nox_common_list_getNextSafe_4258A0
-func nox_common_list_getNextSafe_4258A0(list *C.nox_list_item_t) *C.nox_list_item_t {
+func nox_common_list_getNextSafe_4258A0(list *nox_list_item_t) *nox_list_item_t {
 	if list == nil {
 		return nil
 	}
 	return nox_common_list_getNext_425940(list)
 }
 
-//export nox_common_list_getFirstSafe_425890
-func nox_common_list_getFirstSafe_425890(list *C.nox_list_item_t) *C.nox_list_item_t {
+func nox_common_list_getFirstSafe_425890(list *nox_list_item_t) *nox_list_item_t {
 	return nox_common_list_getNextSafe_4258A0(list)
 }
 
 // listNext is nox_common_list_getNextSafe_4258A0 of any item.
 func listNext(p unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0((*C.nox_list_item_t)(p)))
+	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0((*nox_list_item_t)(p)))
 }
 
-//export sub_4168F0
-func sub_4168F0(a1 *C.nox_allowed_user_t) *C.nox_allowed_user_t {
-	return (*C.nox_allowed_user_t)(listNext(unsafe.Pointer(a1)))
+func sub_4168F0(a1 *nox_allowed_user_t) *nox_allowed_user_t {
+	return (*nox_allowed_user_t)(listNext(unsafe.Pointer(a1)))
 }
 
-//export sub_416910
-func sub_416910(a1 *C.nox_banned_user_t) *C.nox_banned_user_t {
-	return (*C.nox_banned_user_t)(listNext(unsafe.Pointer(a1)))
+func sub_416910(a1 *nox_banned_user_t) *nox_banned_user_t {
+	return (*nox_banned_user_t)(listNext(unsafe.Pointer(a1)))
 }
 
-//export sub_425A60
-func sub_425A60(a1 *C.nox_player_team_t) *C.nox_player_team_t {
-	return (*C.nox_player_team_t)(listNext(unsafe.Pointer(a1)))
+func sub_425A60(a1 *nox_player_team_t) *nox_player_team_t {
+	return (*nox_player_team_t)(listNext(unsafe.Pointer(a1)))
 }
 
-//export sub_425BC0
-func sub_425BC0(a1 *C.nox_player_team_t) *C.nox_player_team_member_t {
-	return (*C.nox_player_team_member_t)(unsafe.Pointer(
-		nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(&a1.members)))))
+func sub_425BC0(a1 *nox_player_team_t) *nox_player_team_member_t {
+	return (*nox_player_team_member_t)(unsafe.Pointer(
+		nox_common_list_getFirstSafe_425890((*nox_list_item_t)(unsafe.Pointer(&a1.members)))))
 }
 
-//export sub_425BE0
-func sub_425BE0(a1 *C.nox_player_team_member_t) *C.nox_player_team_member_t {
-	return (*C.nox_player_team_member_t)(listNext(unsafe.Pointer(a1)))
+func sub_425BE0(a1 *nox_player_team_member_t) *nox_player_team_member_t {
+	return (*nox_player_team_member_t)(listNext(unsafe.Pointer(a1)))
 }
 
-//export nox_common_maplist_next_4D09C0
-func nox_common_maplist_next_4D09C0(list *C.nox_map_list_item) *C.nox_map_list_item {
-	return (*C.nox_map_list_item)(listNext(unsafe.Pointer(list)))
+func nox_common_maplist_next_4D09C0(list *nox_map_list_item) *nox_map_list_item {
+	return (*nox_map_list_item)(listNext(unsafe.Pointer(list)))
 }
 
-//export sub_427C80
-func sub_427C80(a1, a2 *C.int4) C.int {
+func sub_427C80(a1, a2 *int4) int32 {
 	// Whether the segments intersect, with the 32-bit wraps of C.
 	x1, y1, x2, y2 := int32(a1.field_0), int32(a1.field_4), int32(a1.field_8), int32(a1.field_C)
 	x3, y3, x4, y4 := int32(a2.field_0), int32(a2.field_4), int32(a2.field_8), int32(a2.field_C)
@@ -115,15 +101,13 @@ func sub_427C80(a1, a2 *C.int4) C.int {
 	return bool2Cint(num >= 0 && num <= den)
 }
 
-//export sub_42C360
-func sub_42C360(this *C.nox_packet_t, a2 *C.nox_packet_field_t) *C.nox_packet_field_t {
+func sub_42C360(this *nox_packet_t, a2 *nox_packet_field_t) *nox_packet_field_t {
 	a2.next = this.head
 	this.head = a2
 	return a2
 }
 
-//export nox_gui_windowCopyDrawData_46AF80
-func nox_gui_windowCopyDrawData_46AF80(win *C.nox_window, p unsafe.Pointer) C.int {
+func nox_gui_windowCopyDrawData_46AF80(win *nox_window, p unsafe.Pointer) int32 {
 	if win == nil {
 		return -2
 	}
@@ -135,52 +119,46 @@ func nox_gui_windowCopyDrawData_46AF80(win *C.nox_window, p unsafe.Pointer) C.in
 	return 0
 }
 
-//export sub_486E90
-func sub_486E90(a1 *C.nox_audio_voice_t) C.int {
+func sub_486E90(a1 *nox_audio_voice_t) int32 {
 	ch := a1.field_132
 	nox_common_list_remove_425920(unsafe.Pointer(a1))
 	ch.field_192--
 	ch.field_212++
 	nox_common_list_remove_425920(unsafe.Pointer(a1))
 	res := int32(ch.field_212 - 1)
-	ch.field_212 = C.uint32_t(res)
+	ch.field_212 = uint32(res)
 	if res < 0 {
 		ch.field_212 = 0
 	}
-	return C.int(res)
+	return int32(res)
 }
 
 // listCursorNext moves the cursor *a1 to its next item, if any, and returns it.
-func listCursorNext(a1 **C.int) *C.int {
+func listCursorNext(a1 **int32) *int32 {
 	if *a1 != nil {
-		*a1 = (*C.int)(listNext(unsafe.Pointer(*a1)))
+		*a1 = (*int32)(listNext(unsafe.Pointer(*a1)))
 	}
 	return *a1
 }
 
-//export sub_487100
-func sub_487100(a1 **C.int) *C.int { return listCursorNext(a1) }
+func sub_487100(a1 **int32) *int32 { return listCursorNext(a1) }
 
-//export sub_4875D0
-func sub_4875D0(a1 **C.int) *C.int { return listCursorNext(a1) }
+func sub_4875D0(a1 **int32) *int32 { return listCursorNext(a1) }
 
-//export sub_4877F0
-func sub_4877F0(a1 **C.int) *C.int { return listCursorNext(a1) }
+func sub_4877F0(a1 **int32) *int32 { return listCursorNext(a1) }
 
 // channelVoices is the list of voices of the channel.
-func channelVoices(a1 C.int) *C.nox_list_item_t {
-	return (*C.nox_list_item_t)(unsafe.Pointer(&(*C.nox_audio_channel_t)(intPtr(a1)).field_200))
+func channelVoices(a1 int32) *nox_list_item_t {
+	return (*nox_list_item_t)(unsafe.Pointer(&(*nox_audio_channel_t)(intPtr(a1)).field_200))
 }
 
-//export sub_4877D0
-func sub_4877D0(a1 C.int, a2 *C.int) *C.int {
-	res := (*C.int)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))))
-	*a2 = C.int(uintptr(unsafe.Pointer(res)))
+func sub_4877D0(a1 int32, a2 *int32) *int32 {
+	res := (*int32)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))))
+	*a2 = int32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
-//export sub_487810
-func sub_487810(a1, a2 C.int) *C.int {
+func sub_487810(a1, a2 int32) *int32 {
 	// A voice of the channel for a2: a free one, else the one of the lowest priority, the
 	// oldest one of them.
 	if a2 == -1 {
@@ -189,13 +167,13 @@ func sub_487810(a1, a2 C.int) *C.int {
 	lowAge, lowPrio, oldPrio := uint32(0xFFFFFFFF), int32(127), int32(127)
 	var low, old unsafe.Pointer
 	for v := unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))); v != nil; v = listNext(v) {
-		voice := (*C.nox_audio_voice_t)(v)
-		if C.int(voice.field_12) != a2 {
+		voice := (*nox_audio_voice_t)(v)
+		if int32(voice.field_12) != a2 {
 			continue
 		}
 		flags := uint32(voice.field_124)
 		if flags&0x15 == 0 {
-			return (*C.int)(v)
+			return (*int32)(v)
 		}
 		prio := int32(voice.field_120)
 		if flags&1 != 0 {
@@ -211,19 +189,17 @@ func sub_487810(a1, a2 C.int) *C.int {
 		}
 	}
 	if old == nil || oldPrio > lowPrio {
-		return (*C.int)(low)
+		return (*int32)(low)
 	}
-	return (*C.int)(old)
+	return (*int32)(old)
 }
 
-//export sub_487C80
-func sub_487C80(a1 C.int) C.int {
+func sub_487C80(a1 int32) int32 {
 	sample := (*sampleBufHdr)(intPtr(a1))
-	return C.int(uintptr(unsafe.Pointer(nox_common_list_getNext_425940(&sample.Chunks))))
+	return int32(uintptr(unsafe.Pointer(nox_common_list_getNext_425940(&sample.Chunks))))
 }
 
-//export nox_xxx_utilRect_49F930
-func nox_xxx_utilRect_49F930(a1, a2, a3 *C.int4) *C.int4 {
+func nox_xxx_utilRect_49F930(a1, a2, a3 *int4) *int4 {
 	// The intersection of a2 and a3 to a1, or nil for none.
 	x0, x1 := max(a2.field_0, a3.field_0), min(a2.field_8, a3.field_8)
 	if x0 >= x1 {
@@ -237,8 +213,7 @@ func nox_xxx_utilRect_49F930(a1, a2, a3 *C.int4) *C.int4 {
 	return a1
 }
 
-//export sub_9805EB
-func sub_9805EB(unit *C.nox_object_t) *C.nox_object_t {
+func sub_9805EB(unit *nox_object_t) *nox_object_t {
 	if unit == nil {
 		return nil
 	}
@@ -250,8 +225,7 @@ func sub_9805EB(unit *C.nox_object_t) *C.nox_object_t {
 	return nil
 }
 
-//export nox_window_is_child
-func nox_window_is_child(a1, a2 *C.nox_window) C.int {
+func nox_window_is_child(a1, a2 *nox_window) int32 {
 	if a1 == nil || a2 == nil {
 		return 0
 	}

@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t dword_8531A0_2576;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,22 +11,21 @@ import (
 // overlaps of the chat bubbles, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-//export sub_4678D0
-func sub_4678D0() C.int {
+func sub_4678D0() int32 {
 	// The word (at 0, its item) of the cell of the inventory of the item (at 128) of the first
 	// drawable of the lists of the inventory of the type of the first weapon of the player (at
 	// dword_8531A0_2576, of the bits 2 to 26 of its weapons at 4) with one. 0 of no player, of none
 	// or of no cell.
-	v0 := intPtr(C.int(dword_8531A0_2576))
+	v0 := intPtr(int32(dword_8531A0_2576))
 	if v0 == nil {
 		return 0
 	}
-	var v3 C.int
+	var v3 int32
 	for v1 := 1; ; {
 		if 1<<v1 != 2 {
 			if uint32(1<<v1)&AsPlayerP(v0).WeaponEquip != 0 {
 				v2 := sub_415840(1 << v1)
-				v3 = sub_461600(C.int(v2))
+				v3 = sub_461600(int32(v2))
 				if v3 != 0 {
 					break
 				}
@@ -41,15 +35,14 @@ func sub_4678D0() C.int {
 			return 0
 		}
 	}
-	v5 := sub_461EF0(C.int(AsDrawableP(intPtr(v3)).NetCode32))
+	v5 := sub_461EF0(int32(AsDrawableP(intPtr(v3)).NetCode32))
 	if v5 == nil {
 		return 0
 	}
-	return C.int(*(*uint32)(*(*unsafe.Pointer)(unsafe.Pointer(v5))))
+	return int32(*(*uint32)(*(*unsafe.Pointer)(unsafe.Pointer(v5))))
 }
 
-//export sub_46E080
-func sub_46E080(a1 C.int) C.int {
+func sub_46E080(a1 int32) int32 {
 	// The mark of the team of the player a1 (of its code at 2060): of the flag 32 of the game, 2 and
 	// 3 for the codes at 1090128 and 1090130 (of 16 bits); else of the flag 64, 4 for the code at
 	// 1090132; else of the flag 16, 1 for the buff 30 of its drawable. 0 of none.
@@ -76,8 +69,7 @@ func sub_46E080(a1 C.int) C.int {
 	return 0
 }
 
-//export sub_48E480
-func sub_48E480(a1, a2 *C.nox_chat_bubble_t) C.int {
+func sub_48E480(a1, a2 *nox_chat_bubble_t) int32 {
 	// Whether the bubbles a1 and a2 overlap, of their rectangles (at 648 to 676) widened by the
 	// height of the font (of none, signed) on each side. The C code compares unsigned the left of
 	// a1 with the right of a2, the right of a1 with the left of a2, and the top of a1 with the

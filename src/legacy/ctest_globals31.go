@@ -2,51 +2,46 @@
 
 package legacy
 
-/*
-#include "GAME4_1.h"
-#include "server__system__trade.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_50E820(a1 int32, a2 int32) int32 {
-	return int32(C.sub_50E820(C.int(a1), C.int(a2)))
+	return sub_50E820(a1, a2)
 }
 
 func ctest_sub_50F2B0(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_50F2B0(C.int(a1), (*C.nox_trade_item_t)(a2)))
+	return sub_50F2B0(a1, (*nox_trade_item_t)(a2))
 }
 
 func ctest_sub_50F450(a1 int32) int32 {
-	return int32(C.sub_50F450(C.int(a1)))
+	return sub_50F450(a1)
 }
 
 func ctest_nox_xxx_sendEndTradeMsg_50F560(a1 int32) int32 {
-	return int32(C.nox_xxx_sendEndTradeMsg_50F560(C.int(a1)))
+	return nox_xxx_sendEndTradeMsg_50F560(a1)
 }
 
 func ctest_sub_50F6E0(a1 int32) int32 {
-	return int32(C.sub_50F6E0(C.int(a1)))
+	return sub_50F6E0(a1)
 }
 
 func ctest_sub_50F720(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_50F720(C.int(a1), (*C.nox_trade_session_t)(a2)))
+	return sub_50F720(a1, (*nox_trade_session_t)(a2))
 }
 
 func ctest_nox_xxx_tradeP2PUpdStuff_50FA00(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_tradeP2PUpdStuff_50FA00(C.int(a1), (*C.nox_trade_session_t)(a2)))
+	return nox_xxx_tradeP2PUpdStuff_50FA00(a1, (*nox_trade_session_t)(a2))
 }
 
 func ctest_sub_50FF90(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.sub_50FF90(C.int(a1), C.int(a2), C.int(a3)))
+	return sub_50FF90(a1, a2, a3)
 }
 
 func ctest_sub_50FAE0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
-	return int32(C.sub_50FAE0(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5)))
+	return sub_50FAE0(a1, a2, a3, a4, a5)
 }
 
 func ctest_sub_5104F0(a1 int32, a2 int16) int32 {
-	return int32(C.sub_5104F0(C.int(a1), C.short(a2)))
+	return sub_5104F0(a1, a2)
 }

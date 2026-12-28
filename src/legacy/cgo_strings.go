@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "nox_wchar.h"
-*/
-import "C"
 import (
 	"bytes"
 	"unicode/utf16"
@@ -13,8 +8,6 @@ import (
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
-type wchar2_t = C.wchar2_t
-
 func StrFree[T comparable](s *T) {
 	if s == nil {
 		return
@@ -22,12 +15,12 @@ func StrFree[T comparable](s *T) {
 	alloc.Free(s)
 }
 
-func cStr(s string) (*C.char, func()) {
+func cStr(s string) (*int8, func()) {
 	p, free := alloc.CString(s)
-	return (*C.char)(unsafe.Pointer(p)), free
+	return (*int8)(unsafe.Pointer(p)), free
 }
 
-func cStrtok(s *C.char, delim string, state **byte) *C.char {
+func cStrtok(s *int8, delim string, state **byte) *int8 {
 	var cur *byte
 	if s != nil {
 		cur = (*byte)(unsafe.Pointer(s))
@@ -62,11 +55,11 @@ func cStrtok(s *C.char, delim string, state **byte) *C.char {
 		*cur = 0
 		*state = (*byte)(unsafe.Add(unsafe.Pointer(cur), 1))
 	}
-	return (*C.char)(unsafe.Pointer(tok))
+	return (*int8)(unsafe.Pointer(tok))
 }
 
-func CStringArray(arr []string) []*C.char {
-	out := make([]*C.char, 0, len(arr)+1)
+func CStringArray(arr []string) []*int8 {
+	out := make([]*int8, 0, len(arr)+1)
 	for _, arg := range arr {
 		out = append(out, CString(arg))
 	}
@@ -82,18 +75,18 @@ func StrLenBytes(s []byte) int {
 	return i
 }
 
-func StrCopy(dst *C.char, max int, src string) int {
+func StrCopy(dst *int8, max int, src string) int {
 	d := unsafe.Slice((*byte)(unsafe.Pointer(dst)), max)
 	return StrCopyBytes(d, src)
 }
 
-func StrNCopy(dst *C.char, max int, src string) int {
+func StrNCopy(dst *int8, max int, src string) int {
 	d := unsafe.Slice((*byte)(unsafe.Pointer(dst)), max)
 	return StrNCopyBytes(d, src)
 }
 
 func StrCopyP(dst unsafe.Pointer, max int, src string) int {
-	return StrCopy((*C.char)(dst), max, src)
+	return StrCopy((*int8)(dst), max, src)
 }
 
 func StrCopyBytes(dst []byte, src string) int {
@@ -151,15 +144,15 @@ func WStrCopySlice(dst []uint16, src string) int {
 	return n
 }
 
-func GoString(s *C.char) string {
-	return C.GoString(s)
+func GoString(s *int8) string {
+	return cGoString(s)
 }
 
 func GoStringP(s unsafe.Pointer) string {
-	return GoString((*C.char)(s))
+	return GoString((*int8)(s))
 }
 
-func GoStringN(s *C.char, n int) string {
+func GoStringN(s *int8, n int) string {
 	return GoStringNP(unsafe.Pointer(s), n)
 }
 
@@ -176,9 +169,9 @@ func GoStringS(s []byte) string {
 	return string(s[:StrLenBytes(s)])
 }
 
-func CString(s string) *C.char {
+func CString(s string) *int8 {
 	p, _ := alloc.CString(s)
-	return (*C.char)(unsafe.Pointer(p))
+	return (*int8)(unsafe.Pointer(p))
 }
 
 func CBytes(s []byte) unsafe.Pointer {
@@ -246,12 +239,12 @@ func CWStringCopyTo(dst *wchar2_t, dstSz int, src string) {
 	str[n] = 0
 }
 
-func GoWStrSlice(arr **C.wchar2_t) []string {
+func GoWStrSlice(arr **uint16) []string {
 	n := alloc.ZeroTermLen(arr)
 	return GoWStrSliceN(arr, n)
 }
 
-func GoWStrSliceN(arr **C.wchar2_t, n int) []string {
+func GoWStrSliceN(arr **uint16, n int) []string {
 	if n == 0 {
 		return nil
 	}

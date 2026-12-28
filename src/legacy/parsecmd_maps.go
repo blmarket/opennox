@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-*/
-import "C"
-
 func Nox_xxx_wndGuiTeamCreate_4185B0() {
 	nox_xxx_wndGuiTeamCreate_4185B0()
 }

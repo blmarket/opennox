@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "common/fs/nox_fs.h"
-*/
-import "C"
 import "unsafe"
 
 // ctest376SendLine calls nox_xxx_netSendLineMessage_4D9EB0 of the unit, format and arguments.
@@ -18,7 +14,7 @@ func ctest376PrintToAll(a1 int8, format unsafe.Pointer, args ...any) int32 {
 
 // ctest376Sub46DC30 calls sub_46DC30 of the window, a2, format and arguments.
 func ctest376Sub46DC30(win unsafe.Pointer, a2 uint8, format unsafe.Pointer, args ...any) int32 {
-	return int32(sub_46DC30(C.int(uintptr(win)), C.uchar(a2), format, args...))
+	return int32(sub_46DC30(int32(uintptr(win)), uint8(a2), format, args...))
 }
 
 // ctest376AiDebug calls nox_ai_debug_printf_5341A0 of the format and arguments.
@@ -39,12 +35,12 @@ func ctest376LogBuf() cmemBytes {
 // ctest376Fprintf creates the text file of the path, calls nox_fs_fprintf on it of each of the calls
 // (of a format and arguments), and closes it. It returns the results of the calls.
 func ctest376Fprintf(path unsafe.Pointer, calls ...[]any) []int32 {
-	f := C.nox_fs_create_text((*C.char)(path))
+	f := nox_fs_create_text((*int8)(path))
 	var res []int32
 	for _, c := range calls {
 		res = append(res, int32(nox_fs_fprintf((*FILE)(unsafe.Pointer(f)), c[0], c[1:]...)))
 	}
-	C.nox_fs_close(f)
+	nox_fs_close(f)
 	return res
 }
 

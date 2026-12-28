@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -32,12 +27,11 @@ func journalRemove(pi *server.Player, e *server.PlayerJournal) {
 	alloc.FreePinned(unsafe.Pointer(e))
 }
 
-//export nox_xxx_journalEntryRemove_427590
-func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *C.char) C.int {
+func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *int8) int32 {
 	// Removes the entry of the name a2 of the journal of the player.
 	pi := AsPlayerP(unsafe.Pointer(a1p))
 	e := pi.Journal
-	for e != nil && C.strcmp((*C.char)(unsafe.Pointer(&e.EntryBuf[0])), a2) != 0 {
+	for e != nil && cStrcmp((*int8)(unsafe.Pointer(&e.EntryBuf[0])), a2) != 0 {
 		e = e.Next
 	}
 	if e == nil {
@@ -47,8 +41,7 @@ func nox_xxx_journalEntryRemove_427590(a1p *nox_playerInfo, a2 *C.char) C.int {
 	return 1
 }
 
-//export sub_4277B0
-func sub_4277B0(a1p *nox_object_t, a2 C.ushort) C.int {
+func sub_4277B0(a1p *nox_object_t, a2 uint16) int32 {
 	// Removes the entries of the flags a2 (at 72) of the journal of the player of the unit a1.
 	pi := asPlayerUpdate(AsObjectP(unsafe.Pointer(a1p)).UpdateData).Player
 	for e := pi.Journal; e != nil; {
@@ -61,7 +54,6 @@ func sub_4277B0(a1p *nox_object_t, a2 C.ushort) C.int {
 	return 0
 }
 
-//export sub_4259F0
 func sub_4259F0() {
 	// Frees the teams (of the list at 599460), and their members.
 	for t := sub_425A50(); t != nil; {
@@ -84,8 +76,7 @@ func playerCounted(pi unsafe.Pointer) bool {
 	return !nox_common_gameFlags_check_40A5C0(1) || !noxflags.HasEngine(noxflags.EngineNoRendering) || AsPlayerP(pi).PlayerInd != 31
 }
 
-//export sub_4E4100
-func sub_4E4100() C.int {
+func sub_4E4100() int32 {
 	// Whether less than 6 players (of units) are of a value at 4792.
 	u := nox_xxx_getFirstPlayerUnit_4DA7C0()
 	if u == nil {
@@ -101,8 +92,7 @@ func sub_4E4100() C.int {
 	return bool2Cint(n < 6)
 }
 
-//export sub_4E9010
-func sub_4E9010() C.int {
+func sub_4E9010() int32 {
 	// Whether the players (of units) of a value at 4792, of one at least, are all of a value at
 	// 312 (of their data).
 	n := 0
@@ -119,8 +109,7 @@ func sub_4E9010() C.int {
 	return bool2Cint(n != 0)
 }
 
-//export sub_417B80
-func sub_417B80(a1 C.char, a2, a3 C.int) *C.char {
+func sub_417B80(a1 int8, a2, a3 int32) *int8 {
 	// Unsets the weapon (for a1 of 'T', of the 27 at 2324) or the armor (of the 26 at 2972) a3 of
 	// the player of the id a2, and of its flags (at 4 and 0).
 	pi := unsafe.Pointer(nox_common_playerInfoGetByID_417040(int(a2)))
@@ -139,11 +128,10 @@ func sub_417B80(a1 C.char, a2, a3 C.int) *C.char {
 			break
 		}
 	}
-	return (*C.char)(pi)
+	return (*int8)(pi)
 }
 
-//export sub_530270
-func sub_530270(a1 C.int) C.int {
+func sub_530270(a1 int32) int32 {
 	// Reports the target (at 48) of the trap a1 to the player of its owner (at 16), and unmarks
 	// it of its minimap, unless a player.
 	sp := asDurSpell(intPtr(a1))
@@ -152,14 +140,14 @@ func sub_530270(a1 C.int) C.int {
 		return 0
 	}
 	if uint8(owner.ObjClass)&4 == 0 {
-		return C.int(uintptr(unsafe.Pointer(owner)))
+		return int32(uintptr(unsafe.Pointer(owner)))
 	}
 	ud := asPlayerUpdate(owner.UpdateData)
 	tg := sp.Target48
 	if tg == nil {
 		return 0
 	}
-	ind := C.int(ud.Player.PlayerInd)
+	ind := int32(ud.Player.PlayerInd)
 	if uint8(tg.ObjClass)&4 == 0 {
 		nox_xxx_netUnmarkMinimapObj_417300(int(ind), (*nox_object_t)(unsafe.Pointer(tg)), 1)
 	}

@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "client__gui__servopts__access.h"
-#include "client__gui__servopts__general.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_454640() int32 {
-	return int32(C.sub_454640())
+	return sub_454640()
 }
 
 func ctest_sub_4AD4B0() int32 {
-	return int32(C.sub_4AD4B0())
+	return sub_4AD4B0()
 }

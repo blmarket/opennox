@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_getRespawnWeaponFlags_4EF580() int8 {
-	return int8(C.nox_xxx_getRespawnWeaponFlags_4EF580())
+	return nox_xxx_getRespawnWeaponFlags_4EF580()
 }

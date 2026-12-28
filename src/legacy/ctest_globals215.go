@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "client__draw__spiderspitdraw.h"
-#include "client__draw__glowdraw.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_thing_spider_spit_draw(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_thing_spider_spit_draw((*C.uint32_t)(a1), (*C.nox_drawable)(a2)))
+	return nox_thing_spider_spit_draw((*uint32)(a1), (*nox_drawable)(a2))
 }
 
 func ctest_nox_thing_particle_draw(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_thing_particle_draw(C.int(a1), (*C.nox_drawable)(a2)))
+	return nox_thing_particle_draw(a1, (*nox_drawable)(a2))
 }

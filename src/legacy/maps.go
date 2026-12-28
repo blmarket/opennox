@@ -1,14 +1,5 @@
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME3.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_2.h"
-*/
-import "C"
 import (
 	"fmt"
 	"unsafe"
@@ -32,7 +23,7 @@ var (
 	Nox_xxx_mapWriteSectionsMB_426E20 func(a1 unsafe.Pointer) int
 )
 
-func nox_common_checkMapFile_4CFE10(name *C.char) int {
+func nox_common_checkMapFile_4CFE10(name *int8) int {
 	if err := Nox_common_checkMapFile(GoString(name)); err != nil {
 		gameLog.Println("check map file:", err)
 		return 0
@@ -40,7 +31,7 @@ func nox_common_checkMapFile_4CFE10(name *C.char) int {
 	return 1
 }
 
-func nox_xxx_mapReadSection_426EA0(a1 unsafe.Pointer, cname *C.char, cerr *C.uint) int {
+func nox_xxx_mapReadSection_426EA0(a1 unsafe.Pointer, cname *int8, cerr *uint32) int {
 	panic("TODO")
 }
 
@@ -48,7 +39,7 @@ func nox_xxx_mapWriteSectionsMB_426E20(a1 unsafe.Pointer) int {
 	return Nox_xxx_mapWriteSectionsMB_426E20(a1)
 }
 
-func nox_xxx_nxzCompressFile_57BDD0(a1, a2 *C.char) int {
+func nox_xxx_nxzCompressFile_57BDD0(a1, a2 *int8) int {
 	if err := cnxz.CompressFile(GoString(a1), GoString(a2)); err != nil {
 		mapLog.Println(err)
 		return 0
@@ -142,7 +133,7 @@ func Nox_server_mapRWObjectTOC_428B30(_ *cryptfile.CryptFile, a1 unsafe.Pointer)
 }
 
 func Nox_xxx_servMapLoadPlaceObj_4F3F50(obj *server.Object, a2 int, a3 unsafe.Pointer) int {
-	return legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(C.int(a2))), (*xfer.Int2)(a3))
+	return legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(int32(a2))), (*xfer.Int2)(a3))
 }
 
 func Nox_xxx_prepareLightningEffects_4BAB30() {
@@ -186,7 +177,7 @@ func Sub_461450() int {
 }
 
 func Nox_xxx_cliShowHideTubes_470AA0(v int) {
-	nox_xxx_cliShowHideTubes_470AA0(C.int(v))
+	nox_xxx_cliShowHideTubes_470AA0(int32(v))
 }
 
 func Sub_51DED0() int {
@@ -194,18 +185,18 @@ func Sub_51DED0() int {
 }
 
 func Sub_428170(a1, a2 unsafe.Pointer) {
-	sub_428170(a1, (*C.int4)(a2))
+	sub_428170(a1, (*int4)(a2))
 }
 
 func Nox_xxx_tileNFromPoint_411160(p types.Pointf) int {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = p
-	return int(nox_xxx_tileNFromPoint_411160((*C.float2)(unsafe.Pointer(cp))))
+	return int(nox_xxx_tileNFromPoint_411160((*float2)(unsafe.Pointer(cp))))
 }
 
 func Nox_xxx_unitSetDecayTime_511660(obj *server.Object, a2 int) {
-	nox_xxx_unitSetDecayTime_511660(asObjectC(obj), C.int(a2))
+	nox_xxx_unitSetDecayTime_511660(asObjectC(obj), int32(a2))
 }
 
 func Nox_xxx_tileFreeTileOne_4221E0(p unsafe.Pointer) {
@@ -213,9 +204,9 @@ func Nox_xxx_tileFreeTileOne_4221E0(p unsafe.Pointer) {
 }
 
 func Get_nox_client_mapSpecialRWObjectData_4AC610() unsafe.Pointer {
-	return C.nox_client_mapSpecialRWObjectData_4AC610
+	return cptr_nox_client_mapSpecialRWObjectData_4AC610
 }
 
 func Sub_4DE410(pli ntype.PlayerInd) {
-	sub_4DE410(C.int(pli))
+	sub_4DE410(int32(pli))
 }

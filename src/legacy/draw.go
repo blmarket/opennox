@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME5_2.h"
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -27,8 +21,6 @@ var (
 	Nox_video_inFadeTransition_44E0D0    func() int
 )
 
-type nox_draw_viewport_t = C.nox_draw_viewport_t
-
 func asViewportP(p unsafe.Pointer) *noxrender.Viewport {
 	return (*noxrender.Viewport)(p)
 }
@@ -37,11 +29,11 @@ func asViewport(p *nox_draw_viewport_t) *noxrender.Viewport {
 	return asViewportP(unsafe.Pointer(p))
 }
 
-func get_nox_client_texturedFloors_154956() C.bool {
-	return C.bool(Get_nox_client_texturedFloors_154956())
+func get_nox_client_texturedFloors_154956() bool {
+	return bool(Get_nox_client_texturedFloors_154956())
 }
 
-func sub_4C42A0(a1 *C.int2, a2 *C.int2, a3 *int, a4 *int) int32 {
+func sub_4C42A0(a1 *int2, a2 *int2, a3 *int, a4 *int) int32 {
 	return GetClient().Sub4C42A0(AsPoint(unsafe.Pointer(a1)), AsPoint(unsafe.Pointer(a2)), a3, a4)
 }
 
@@ -53,10 +45,10 @@ func nox_draw_getViewport_437250() *nox_draw_viewport_t {
 	return (*nox_draw_viewport_t)(GetClient().Viewport().C())
 }
 
-func nox_xxx_getSomeCoods_435670(a1 *C.int2) {
+func nox_xxx_getSomeCoods_435670(a1 *int2) {
 	p := GetClient().Viewport().World.Max
-	a1.field_0 = C.int(p.X)
-	a1.field_4 = C.int(p.Y)
+	a1.field_0 = int32(p.X)
+	a1.field_4 = int32(p.Y)
 }
 
 func nox_xxx_cliUpdateCameraPos_435600(x, y int) {
@@ -67,11 +59,11 @@ func sub_437260() {
 	Sub_437260()
 }
 
-func nox_draw_splitColor_435280(cl C.short, pr, pg, pb *C.uchar) {
+func nox_draw_splitColor_435280(cl int16, pr, pg, pb *uint8) {
 	c := noxrender.SplitColor(noxcolor.RGBA5551(cl))
-	*pr = C.uchar(c.R)
-	*pg = C.uchar(c.G)
-	*pb = C.uchar(c.B)
+	*pr = uint8(c.R)
+	*pg = uint8(c.G)
+	*pb = uint8(c.B)
 }
 
 func nox_draw_setMaterial_4340A0(ind, r, g, b int) {
@@ -118,7 +110,7 @@ func sub_434990(r, g, b int) {
 	})
 }
 
-func sub_4349C0(a1 *C.uint) {
+func sub_4349C0(a1 *uint32) {
 	arr := unsafe.Slice(a1, 3)
 	GetClient().R2().Data().SetLightColor(noxrender.RGB{
 		R: int(arr[0]),
@@ -131,7 +123,7 @@ func sub_47D370(a1 int) {
 	GetClient().R2().Set_dword_5d4594_3799484(a1)
 }
 
-func sub_47D400(a1 int, a2 C.char) {
+func sub_47D400(a1 int, a2 int8) {
 	GetClient().R2().SetInterlacing(a1 != 0, int(a2))
 }
 
@@ -139,7 +131,7 @@ func sub_49F7C0_def() {
 	GetClient().R2().Sub_49F7C0_def_go()
 }
 
-func nox_client_drawSetAlpha_434580(a C.uchar) {
+func nox_client_drawSetAlpha_434580(a uint8) {
 	GetClient().R2().Data().SetAlpha(byte(a))
 }
 
@@ -168,7 +160,7 @@ func sub_49E4F0(a1 int) int {
 	return bool2int(GetClient().R2().DrawParticles49ED80(a1))
 }
 
-func sub_480860(a1, a2 *C.ushort, w int, a4, a5 *C.int) {
+func sub_480860(a1, a2 *uint16, w int, a4, a5 *int32) {
 	dst := unsafe.Slice((*uint16)(unsafe.Pointer(a1)), w)
 	src := unsafe.Slice((*uint16)(unsafe.Pointer(a2)), w)
 	a4p := unsafe.Slice((*uint32)(unsafe.Pointer(a4)), 3)
@@ -176,7 +168,7 @@ func sub_480860(a1, a2 *C.ushort, w int, a4, a5 *C.int) {
 	Sub_480860(dst, src, w, a4p, a5p)
 }
 
-func nox_draw_setColorMultAndIntensityRGB_433CD0(r, g, b C.uchar) int {
+func nox_draw_setColorMultAndIntensityRGB_433CD0(r, g, b uint8) int {
 	return int(GetClient().R2().SetColorMultAndIntensityRGB(byte(r), byte(g), byte(b)))
 }
 
@@ -238,26 +230,26 @@ func nox_draw_setTabWidth_43FE20(v int) int {
 	return old
 }
 
-func nox_xxx_drawGetStringSize_43F840(font unsafe.Pointer, sp *wchar2_t, outW, outH *C.int, maxW int) int {
+func nox_xxx_drawGetStringSize_43F840(font unsafe.Pointer, sp *wchar2_t, outW, outH *int32, maxW int) int {
 	r := GetClient().R2()
 	sz := r.GetStringSizeWrapped(r.GetFonts().AsFont(font), GoWString(sp), maxW)
 	if outW != nil {
-		*outW = C.int(sz.X)
+		*outW = int32(sz.X)
 	}
 	if outH != nil {
-		*outH = C.int(sz.Y)
+		*outH = int32(sz.Y)
 	}
 	return bool2int(sz != (image.Point{}))
 }
 
-func nox_xxx_bookGetStringSize_43FA80(font unsafe.Pointer, sp *wchar2_t, outW, outH *C.int, maxW int) int {
+func nox_xxx_bookGetStringSize_43FA80(font unsafe.Pointer, sp *wchar2_t, outW, outH *int32, maxW int) int {
 	r := GetClient().R2()
 	sz := r.GetStringSizeWrappedStyle(r.GetFonts().AsFont(font), GoWString(sp), maxW)
 	if outW != nil {
-		*outW = C.int(sz.X)
+		*outW = int32(sz.X)
 	}
 	if outH != nil {
-		*outH = C.int(sz.Y)
+		*outH = int32(sz.Y)
 	}
 	return bool2int(sz != (image.Point{}))
 }
@@ -296,13 +288,13 @@ func nox_video_drawAnimatedImageOrCursorAt_4BE6D0(a1, a2, a3 int) {
 	GetClient().Nox_video_drawAnimatedImageOrCursorAt(AsImageRefP(unsafe.Pointer(uintptr(a1))), image.Point{X: a2, Y: a3})
 }
 
-func sub_484C60(a1 C.float) int {
+func sub_484C60(a1 float32) int {
 	return client.LightRadius(float32(a1))
 }
 
-func sub_469920(p *C.nox_point) *C.char {
+func sub_469920(p *nox_point) *int8 {
 	dst := GetClient().Sub469920(AsPoint(unsafe.Pointer(p)))
-	return (*C.char)(unsafe.Pointer(&dst[0]))
+	return (*int8)(unsafe.Pointer(&dst[0]))
 }
 
 func nox_video_drawCircleColored_4C3270(a1, a2, a3, a4 int) {
@@ -317,7 +309,7 @@ func nox_client_drawImageAt_47D2C0(img *nox_video_bag_image_t, x, y int) {
 	GetClient().R2().DrawImageAt(asImage(img), image.Point{X: x, Y: y})
 }
 
-func nox_draw_imageMeta_47D5C0(img *nox_video_bag_image_t, px, py, pw, ph *C.uint) int {
+func nox_draw_imageMeta_47D5C0(img *nox_video_bag_image_t, px, py, pw, ph *uint32) int {
 	if img == nil {
 		return 0
 	}
@@ -332,16 +324,16 @@ func nox_draw_imageMeta_47D5C0(img *nox_video_bag_image_t, px, py, pw, ph *C.uin
 		return 0
 	}
 	if px != nil {
-		*px += C.uint(off.X)
+		*px += uint32(off.X)
 	}
 	if py != nil {
-		*py += C.uint(off.Y)
+		*py += uint32(off.Y)
 	}
 	if pw != nil {
-		*pw = C.uint(sz.X)
+		*pw = uint32(sz.X)
 	}
 	if ph != nil {
-		*ph = C.uint(sz.Y)
+		*ph = uint32(sz.Y)
 	}
 	return 1
 }
@@ -358,10 +350,10 @@ func sub_4AE6F0(cx, cy, rad, ang, ccl int) {
 	GetClient().R2().DrawCircleSegment(cx, cy, rad, ang, noxcolor.RGBA5551(ccl))
 }
 
-func sub_473970(a1, a2p *C.int2) {
+func sub_473970(a1, a2p *int2) {
 	a2 := Sub_473970(image.Pt(int(a1.field_0), int(a1.field_4)))
-	a2p.field_0 = C.int(a2.X)
-	a2p.field_4 = C.int(a2.Y)
+	a2p.field_0 = int32(a2.X)
+	a2p.field_4 = int32(a2.Y)
 }
 
 func nox_client_isConnected_43C700() int {
@@ -376,33 +368,31 @@ func nox_video_inFadeTransition_44E0D0() int {
 	return Nox_video_inFadeTransition_44E0D0()
 }
 
-//export nox_video_fadeInScreen_44DAB0
-func nox_video_fadeInScreen_44DAB0(a1, a2 C.int, fnc unsafe.Pointer) {
+func nox_video_fadeInScreen_44DAB0(a1, a2 int32, fnc unsafe.Pointer) {
 	GetClient().R2().FadeInScreen(int(a1), a2 != 0, func() {
 		ccall.CallVoidVoid(fnc)
 	})
 }
 
-//export nox_video_fadeOutScreen_44DB30
-func nox_video_fadeOutScreen_44DB30(a1, a2 C.int, fnc unsafe.Pointer) {
+func nox_video_fadeOutScreen_44DB30(a1, a2 int32, fnc unsafe.Pointer) {
 	GetClient().R2().FadeOutScreen(int(a1), a2 != 0, func() {
 		ccall.CallVoidVoid(fnc)
 	})
 }
 
-func sub_4B6720(a1 *C.int2, a2, a3 C.int, a4 C.char) {
+func sub_4B6720(a1 *int2, a2, a3 int32, a4 int8) {
 	GetClient().R2().DrawGlow(AsPoint(unsafe.Pointer(a1)), noxcolor.RGBA5551(a2), int(a3), int(a4))
 }
 
-func toRect(cr *C.nox_rect) image.Rectangle {
+func toRect(cr *nox_rect) image.Rectangle {
 	return image.Rect(int(cr.min_x), int(cr.min_y), int(cr.max_x), int(cr.max_y))
 }
 
-func setRect(cr *C.nox_rect, r image.Rectangle) {
-	cr.min_x = C.int(r.Min.X)
-	cr.min_y = C.int(r.Min.Y)
-	cr.max_x = C.int(r.Max.X)
-	cr.max_y = C.int(r.Max.Y)
+func setRect(cr *nox_rect, r image.Rectangle) {
+	cr.min_x = int32(r.Min.X)
+	cr.min_y = int32(r.Min.Y)
+	cr.max_x = int32(r.Max.X)
+	cr.max_y = int32(r.Max.Y)
 }
 
 func Sub_437180() {
@@ -418,26 +408,26 @@ func Nox_xxx_drawShinySpot_4C4F40(vp *noxrender.Viewport, dr *client.Drawable) {
 }
 
 func Sub_499F60(p int, pos image.Point, a4 int, a5, a6, a7, a8, a9 int, a10 int) {
-	sub_499F60(C.int(p), C.int(pos.X), C.int(pos.Y), C.short(a4), C.char(a5), C.char(a6), C.char(a7), C.char(a8), C.char(a9), C.int(a10))
+	sub_499F60(int32(p), int32(pos.X), int32(pos.Y), int16(a4), int8(a5), int8(a6), int8(a7), int8(a8), int8(a9), int32(a10))
 }
 
 func Get_sub_480250() unsafe.Pointer {
-	return C.sub_480250
+	return cptr_sub_480250
 }
 func Get_sub_480220() unsafe.Pointer {
-	return C.sub_480220
+	return cptr_sub_480220
 }
 func Get_nox_xxx_tileDraw_4815E0() unsafe.Pointer {
-	return C.nox_xxx_tileDraw_4815E0
+	return cptr_nox_xxx_tileDraw_4815E0
 }
 func Get_nox_xxx_drawTexEdgesProbably_481900() unsafe.Pointer {
-	return C.nox_xxx_drawTexEdgesProbably_481900
+	return cptr_nox_xxx_drawTexEdgesProbably_481900
 }
 func Get_sub_481770() unsafe.Pointer {
-	return C.sub_481770
+	return cptr_sub_481770
 }
 func Get_nullsub_8() unsafe.Pointer {
-	return C.nullsub_8
+	return cptr_nullsub_8
 }
 func Sub_435120(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	sub_435120(a1, a2)
@@ -446,19 +436,19 @@ func Sub_435040() {
 	sub_435040()
 }
 func Sub_435150(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	sub_435150((*C.uint8_t)(a1), (*C.char)(a2))
+	sub_435150((*uint8)(a1), (*int8)(a2))
 }
 func Nox_xxx_wndDraw_49F7F0() {
 	nox_xxx_wndDraw_49F7F0()
 }
 func Sub_49F780(a1 int, a2 int) {
-	sub_49F780(C.int(a1), C.int(a2))
+	sub_49F780(int32(a1), int32(a2))
 }
 func Sub_49F860() {
 	sub_49F860()
 }
 func Nox_xxx_drawEnergyBolt_499710(a1 int, a2 int, a3 int, a4 int) {
-	nox_xxx_drawEnergyBolt_499710(C.int(a1), C.int(a2), C.short(a3), C.int(a4))
+	nox_xxx_drawEnergyBolt_499710(int32(a1), int32(a2), int16(a3), int32(a4))
 }
 func Nox_xxx_drawShield_499810(vp *noxrender.Viewport, dr *client.Drawable) {
 	nox_xxx_drawShield_499810((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(dr.C()))

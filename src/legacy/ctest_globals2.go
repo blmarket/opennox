@@ -2,38 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-extern uint32_t dword_5d4594_805820;
-extern uint32_t nox_xxx_useAudio_587000_80772;
-extern uint32_t dword_5d4594_815052;
-extern uint32_t nox_game_createOrJoin_815048;
-extern unsigned int dword_5d4594_814548;
-extern uint32_t dword_5d4594_815044;
-extern uint32_t dword_5d4594_816368;
-extern uint32_t dword_587000_93156;
-extern uint32_t dword_5d4594_816376;
-extern uint32_t nox_client_connError_814552;
-extern uint32_t dword_5d4594_811904;
-extern uint32_t dword_5d4594_3807140;
-extern uint32_t dword_5d4594_3807136;
-extern uint32_t dword_5d4594_3807116;
-extern uint32_t dword_5d4594_3807152;
-extern uint32_t dword_5d4594_815056;
-extern void* dword_5d4594_814624;
-extern uint32_t dword_5d4594_816372;
-extern uint32_t dword_8531A0_2576;
-extern int dword_587000_87412;
-extern uint32_t dword_587000_87408;
-extern uint32_t dword_5d4594_741356;
-extern uint32_t dword_5d4594_741364;
-extern nox_screenParticle* nox_screenParticles_head;
-extern nox_screenParticle* dword_5d4594_806052;
-extern uint32_t dword_5d4594_826028;
-extern nox_window* nox_wnd_quitMenu_825760;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -147,113 +115,113 @@ func ctestvar_nox_wnd_quitMenu_825760() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_client_mousePriKey_430AF0() int32 {
-	return int32(C.nox_client_mousePriKey_430AF0())
+	return nox_client_mousePriKey_430AF0()
 }
 
 func ctest_nox_xxx_cursor_430B00() int32 {
-	return int32(C.nox_xxx_cursor_430B00())
+	return nox_xxx_cursor_430B00()
 }
 
 func ctest_sub_43AF30() int32 {
-	return int32(C.sub_43AF30())
+	return sub_43AF30()
 }
 
 func ctest_sub_43AF40() int32 {
-	return int32(C.sub_43AF40())
+	return sub_43AF40()
 }
 
 func ctest_sub_43AF80() int32 {
-	return int32(C.sub_43AF80())
+	return sub_43AF80()
 }
 
 func ctest_nox_client_getServerPort_43B320() int32 {
-	return int32(C.nox_client_getServerPort_43B320())
+	return nox_client_getServerPort_43B320()
 }
 
 func ctest_nox_client_setConnError_43AFA0(a1 int32) {
-	C.nox_client_setConnError_43AFA0(C.int(a1))
+	nox_client_setConnError_43AFA0(a1)
 }
 
 func ctest_sub_435F60() int32 {
-	return int32(C.sub_435F60())
+	return sub_435F60()
 }
 
 func ctest_sub_43AF90(a1 int32) int32 {
-	return int32(C.sub_43AF90(C.int(a1)))
+	return sub_43AF90(a1)
 }
 
 func ctest_sub_430B50(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
-	return int32(C.sub_430B50(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return sub_430B50(a1, a2, a3, a4)
 }
 
 func ctest_nox_client_addScreenParticle_431680(a1 unsafe.Pointer) {
-	C.nox_client_addScreenParticle_431680((*C.nox_screenParticle)(a1))
+	nox_client_addScreenParticle_431680((*nox_screenParticle)(a1))
 }
 
 func ctest_nox_xxx_clientIsObserver_4372E0() int32 {
-	return int32(C.nox_xxx_clientIsObserver_4372E0())
+	return nox_xxx_clientIsObserver_4372E0()
 }
 
 func ctest_sub_438DD0(a1 uint32, a2 uint32) int32 {
-	return int32(C.sub_438DD0(C.uint(a1), C.uint(a2)))
+	return sub_438DD0(a1, a2)
 }
 
 func ctest_sub_43B340() int32 {
-	return int32(C.sub_43B340())
+	return sub_43B340()
 }
 
 func ctest_sub_4316C0(a1 unsafe.Pointer) {
-	C.sub_4316C0((*C.nox_screenParticle)(a1))
+	sub_4316C0((*nox_screenParticle)(a1))
 }
 
 func ctest_sub_42A0F0(a1 int32) int32 {
-	return int32(C.sub_42A0F0(C.int(a1)))
+	return sub_42A0F0(a1)
 }
 
 func ctest_sub_430AA0(a1 int32) int32 {
-	return int32(C.sub_430AA0(C.int(a1)))
+	return sub_430AA0(a1)
 }
 
 func ctest_sub_439450(a1 int32, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_439450(C.int(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return unsafe.Pointer(sub_439450(a1, a2, (*uint32)(a3)))
 }
 
 func ctest_sub_437320(a1 int32) int32 {
-	return int32(C.sub_437320(C.int(a1)))
+	return sub_437320(a1)
 }
 
 func ctest_sub_43B6D0() int32 {
-	return int32(C.sub_43B6D0())
+	return sub_43B6D0()
 }
 
 func ctest_sub_43DB20() int32 {
-	return int32(C.sub_43DB20())
+	return sub_43DB20()
 }
 
 func ctest_sub_43DB40(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_43DB40(C.int(a1)))
+	return unsafe.Pointer(sub_43DB40(a1))
 }
 
 func ctest_sub_43DC00() {
-	C.sub_43DC00()
+	sub_43DC00()
 }
 
 func ctest_sub_43DC30() int32 {
-	return int32(C.sub_43DC30())
+	return sub_43DC30()
 }
 
 func ctest_sub_446950() int32 {
-	return int32(C.sub_446950())
+	return sub_446950()
 }
 
 func ctest_sub_43DB30(a1 int32) int32 {
-	return int32(C.sub_43DB30(C.int(a1)))
+	return sub_43DB30(a1)
 }
 
 func ctest_sub_43DC10() int32 {
-	return int32(C.sub_43DC10())
+	return sub_43DC10()
 }
 
 func ctest_nox_gui_xxx_check_446360() uint32 {
-	return uint32(C.nox_gui_xxx_check_446360())
+	return nox_gui_xxx_check_446360()
 }

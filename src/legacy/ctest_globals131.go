@@ -2,14 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME1_2.h"
-#include "GAME3_1.h"
-extern uint32_t nox_wol_wnd_gameList_815012;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -19,41 +11,41 @@ func ctestvar_nox_wol_wnd_gameList_815012() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_44D040(a1 int32) int32 {
-	return int32(C.sub_44D040(C.int(a1)))
+	return sub_44D040(a1)
 }
 
 func ctest_sub_44D060(a1 int32) int32 {
-	return int32(C.sub_44D060(C.int(a1)))
+	return sub_44D060(a1)
 }
 
 func ctest_sub_44D090(a1 int32) int32 {
-	return int32(C.sub_44D090(C.int(a1)))
+	return sub_44D090(a1)
 }
 
 func ctest_sub_46AEE0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_46AEE0(C.int(a1), C.int(a2)))
+	return sub_46AEE0(a1, a2)
 }
 
 func ctest_sub_46DC00(a1 int32, a2 uint8, a3 int32) int32 {
-	return int32(C.sub_46DC00(C.int(a1), C.uchar(a2), C.int(a3)))
+	return sub_46DC00(a1, a2, a3)
 }
 
 func ctest_sub_4379C0() {
-	C.sub_4379C0()
+	sub_4379C0()
 }
 
 func ctest_sub_455C10() int32 {
-	return int32(C.sub_455C10())
+	return sub_455C10()
 }
 
 func ctest_sub_4705B0() {
-	C.sub_4705B0()
+	sub_4705B0()
 }
 
 func ctest_nox_xxx_cliToggleObsWindow_4357A0() int32 {
-	return int32(C.nox_xxx_cliToggleObsWindow_4357A0())
+	return nox_xxx_cliToggleObsWindow_4357A0()
 }
 
 func ctest_sub_4C4260() {
-	C.sub_4C4260()
+	sub_4C4260()
 }

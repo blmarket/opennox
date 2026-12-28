@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include "GAME3_1.h"
-#include "client__shell__inputcfg__inputcfg.h"
-extern void* dword_5d4594_1309720;
-extern nox_gui_animation* nox_wnd_xxx_1309740;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -29,16 +22,13 @@ func nox_video_setMenuOptions(cwin *nox_window) { Nox_video_setMenuOptions(asWin
 
 func nox_gui_menu_proc_ext(id int) int { return Nox_gui_menu_proc_ext(id) }
 
-func sub_4A19F0(name *C.char) { Sub_4A19F0(strman.ID(GoString(name))) }
+func sub_4A19F0(name *int8) { Sub_4A19F0(strman.ID(GoString(name))) }
 
-//export sub_4AAA10
 func sub_4AAA10() int { return Sub_4AAA10() }
 
-//export sub_4C3A90
-func sub_4C3A90(a1, a2 int, a3 *C.int, a4 int) int { return Sub_4C3A90(a1, a2, unsafe.Pointer(a3), a4) }
+func sub_4C3A90(a1, a2 int, a3 *int32, a4 int) int { return Sub_4C3A90(a1, a2, unsafe.Pointer(a3), a4) }
 
-//export sub_4CBE70
-func sub_4CBE70(a1, a2 int, a3 *C.int, a4 int) int { return Sub_4CBE70(a1, a2, unsafe.Pointer(a3), a4) }
+func sub_4CBE70(a1, a2 int, a3 *int32, a4 int) int { return Sub_4CBE70(a1, a2, unsafe.Pointer(a3), a4) }
 
 func sub_4A1A40(a1 int) {
 	Sub_4A1A40(a1)
@@ -49,11 +39,11 @@ func Sub_4CBD30() {
 }
 
 func Sub_430AA0(v int) {
-	sub_430AA0(C.int(v))
+	sub_430AA0(int32(v))
 }
 
 func Sub_4C35B0(v int) {
-	sub_4C35B0(C.int(v))
+	sub_4C35B0(int32(v))
 }
 
 func Get_nox_wnd_xxx_1309740() *gui.Anim {

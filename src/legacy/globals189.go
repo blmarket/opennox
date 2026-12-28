@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -30,8 +29,7 @@ var (
 	_ = [1]struct{}{}[96-unsafe.Offsetof(weaponUse189{}.Field96)]
 )
 
-//export sub_4F27E0
-func sub_4F27E0(a1 C.int) C.int {
+func sub_4F27E0(a1 int32) int32 {
 	// Whether the modifier (at 0 of the data at 692) of the item a1 is allowed for it: of its entry
 	// (of 24 bytes at 210704 for weapons, of the class 0x1000000, else at 210848, of the pointers
 	// at 4, until none at 8 of the next), of the equipped flags of the item in the flags of the
@@ -77,7 +75,7 @@ func sub_4F27E0(a1 C.int) C.int {
 
 // equipModifiers sets the 4 modifiers (at 4) of the entry e of the equips, of the ids of the bytes
 // at a4, and returns the last one.
-func equipModifiers(e unsafe.Pointer, a4 C.int) *C.char {
+func equipModifiers(e unsafe.Pointer, a4 int32) *int8 {
 	var res unsafe.Pointer
 	entry := (*server.EquipmentData)(e)
 	ids := unsafe.Slice((*byte)(intPtr(a4)), 4)
@@ -85,11 +83,10 @@ func equipModifiers(e unsafe.Pointer, a4 C.int) *C.char {
 		res = nox_xxx_modifGetDescById_413330(int32(id))
 		entry.Field4[i] = res
 	}
-	return (*C.char)(res)
+	return (*int8)(res)
 }
 
-//export nox_xxx_clientEquipWeaponArmor_417AA0
-func nox_xxx_clientEquipWeaponArmor_417AA0(a1 C.char, a2, a3, a4 C.int) *C.char {
+func nox_xxx_clientEquipWeaponArmor_417AA0(a1 int8, a2, a3, a4 int32) *int8 {
 	// Equips the weapon (of a1 80 or 81) or the armor (else) of the flag a3 to the player of the
 	// id a2: adds the flag to its flags (at 4 for weapons, else at 0), then sets its first free
 	// entry (of no flag at 0: of 27 at 2324 for weapons, else 26 at 2972) to the flag and the
@@ -112,11 +109,10 @@ func nox_xxx_clientEquipWeaponArmor_417AA0(a1 C.char, a2, a3, a4 C.int) *C.char 
 			return equipModifiers(unsafe.Pointer(&items[i]), a4)
 		}
 	}
-	return (*C.char)(pl)
+	return (*int8)(pl)
 }
 
-//export nox_xxx_clientEquip_49A3D0
-func nox_xxx_clientEquip_49A3D0(a1 C.char, a2, a3, a4 C.int) *C.char {
+func nox_xxx_clientEquip_49A3D0(a1 int8, a2, a3, a4 int32) *int8 {
 	// Equips the weapon (of a1 80 or 81) or the armor (else) of the flag a3 to the NPC of the id
 	// a2: sets its first free entry (of no flag at 0: of 27 at 32 for weapons, else 26 at 680) to
 	// the flag and the modifiers, after the flag added to its flags (at 1304 for weapons, else at
@@ -138,11 +134,10 @@ func nox_xxx_clientEquip_49A3D0(a1 C.char, a2, a3, a4 C.int) *C.char {
 			return equipModifiers(unsafe.Pointer(&items[i]), a4)
 		}
 	}
-	return (*C.char)(npc)
+	return (*int8)(npc)
 }
 
-//export nox_xxx_mobActionToAnimation_533790
-func nox_xxx_mobActionToAnimation_533790(a1 C.int) C.int {
+func nox_xxx_mobActionToAnimation_533790(a1 int32) int32 {
 	// The animation of the action of the top (the signed byte at 544, of the stack of 24 bytes at
 	// 552) of the monster a1 (8 of none): of the flag 0x4000 (at 1440) of the attacks; of the
 	// animation 8, 0 for the mimics of the flag 0x40000 and 14 for the plants of no word at 1196;
@@ -181,22 +176,21 @@ func nox_xxx_mobActionToAnimation_533790(a1 C.int) C.int {
 		if uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 != 0 {
 			return 0
 		}
-		return C.int(v3)
+		return int32(v3)
 	}
 	if nox_xxx_unitIsPlant_534A10(a1) != 0 && v3 == 8 {
 		if uint32(uintptr(unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy))) == 0 {
 			return 14
 		}
-		return C.int(v3)
+		return int32(v3)
 	}
 	if nox_xxx_unitIsZombie_534A40(a1) == 0 || v3 != 9 || uint32(asMonsterUpdate(v1).StatusFlags)&0x80000 == 0 {
-		return C.int(v3)
+		return int32(v3)
 	}
 	return 15
 }
 
-//export nox_common_mapPlrActionToStateId_4FA2B0
-func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
+func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) int32 {
 	// The state of the action (at 88 of the data at 748) of the player unit a1. Of the actions 1,
 	// 14 and 22: 46 of the ability 2 active (of its value), 45 of the ability 1, else of the flags
 	// of the weapons (at 4 of the player at 276): 29 or 31 (of the bit 2 of the byte at 96 of the
@@ -216,15 +210,15 @@ func nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) C.int {
 		pl := asPlayerUpdate(v1).Player
 		v3 := pl.WeaponEquip
 		if v3&0x47F0000 != 0 {
-			useData := AsObjectP(intPtr(C.int(asPlayerUpdate(v1).Field26))).UseData.Ptr
-			return C.int(^(*weaponUse189)(useData).Field96&2 | 0x1D)
+			useData := AsObjectP(intPtr(int32(asPlayerUpdate(v1).Field26))).UseData.Ptr
+			return int32(^(*weaponUse189)(useData).Field96&2 | 0x1D)
 		}
 		if v3 == 0 || v3 == 1 {
 			if b := uint8(pl.Field8); b != 0 {
-				return C.int(b)
+				return int32(b)
 			}
 		}
-		return sub_4FA280(C.int(v3))
+		return sub_4FA280(int32(v3))
 	case 2, 0xA:
 		return 21
 	case 3:

@@ -1,66 +1,50 @@
 package legacy
 
-/*
-#include "GAME3_2.h"
-
-extern uint32_t dword_5d4594_1049484;
-extern uint32_t dword_5d4594_1049864;
-extern uint32_t dword_5d4594_1062480;
-extern uint32_t dword_5d4594_1062508;
-extern uint32_t dword_5d4594_1062512;
-extern void* nox_xxx_aClosewoodengat_587000_133480;
-extern nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX];
-
-static uint32_t ctest301_lightng_addr() { return (uint32_t)(uintptr_t)nox_xxx_lightngEffect_4E06F0; }
-static uint32_t ctest301_fire_addr() { return (uint32_t)(uintptr_t)nox_xxx_fireEffect_4E0550; }
-static uint32_t ctest301_4E0380_addr() { return (uint32_t)(uintptr_t)sub_4E0380; }
-*/
-import "C"
 import "unsafe"
 
 func ctest_sub_461010() {
 	sub_461010()
 }
 func ctest_nox_xxx_netAbilityRewardCli_4611E0(a1, a2 int32, a3 unsafe.Pointer) {
-	nox_xxx_netAbilityRewardCli_4611E0(C.int(a1), C.int(a2), (*C.char)(a3))
+	nox_xxx_netAbilityRewardCli_4611E0(a1, a2, (*int8)(a3))
 }
 func ctest_nox_xxx_buttonFindFirstEmptySlot_461250() int32 {
-	return int32(nox_xxx_buttonFindFirstEmptySlot_461250())
+	return nox_xxx_buttonFindFirstEmptySlot_461250()
 }
 func ctest_sub_461B50() unsafe.Pointer {
 	return unsafe.Pointer(sub_461B50())
 }
 func ctest_sub_4626C0(a1 int32) float64 {
-	return float64(sub_4626C0(C.int(a1)))
+	return sub_4626C0(a1)
 }
 func ctest_sub_462700(a1 int32) float64 {
-	return float64(sub_462700(C.int(a1)))
+	return sub_462700(a1)
 }
 func ctest_sub_4633B0(a1 int32, a2, a3 unsafe.Pointer) int32 {
-	return int32(sub_4633B0(C.int(a1), (*C.float)(a2), (*C.float)(a3)))
+	return sub_4633B0(a1, (*float32)(a2), (*float32)(a3))
 }
 func ctest_sub_464770(a1, a2 int32, a3 uint32) int32 {
-	return int32(sub_464770(C.int(a1), C.int(a2), C.uint(a3)))
+	return sub_464770(a1, a2, a3)
 }
 func ctest_nox_xxx_clientTradeMB_4657E0(a1 unsafe.Pointer) int8 {
-	return int8(nox_xxx_clientTradeMB_4657E0((*C.uint32_t)(a1)))
+	return nox_xxx_clientTradeMB_4657E0((*uint32)(a1))
 }
 func ctest_sub_4658A0(a1 int32, a2 unsafe.Pointer) {
-	sub_4658A0(C.int(a1), (*C.int2)(a2))
+	sub_4658A0(a1, (*int2)(a2))
 }
 func ctest_sub_465CD0(a1 unsafe.Pointer, a2, a3, a4 int32) {
-	sub_465CD0((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_465CD0((*uint32)(a1), a2, a3, a4)
 }
 func ctest_sub_466220(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return int32(sub_466220(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4)))
+	return sub_466220(a1, a2, (*int32)(a3), a4)
 }
 func ctest_sub_466550(a1 int32, a2 uint32) int32 {
-	return int32(sub_466550(C.int(a1), C.uint(a2)))
+	return sub_466550(a1, a2)
 }
 
-func ctest301_fn_lightng() uint32 { return uint32(C.ctest301_lightng_addr()) }
-func ctest301_fn_fire() uint32    { return uint32(C.ctest301_fire_addr()) }
-func ctest301_fn_4E0380() uint32  { return uint32(C.ctest301_4E0380_addr()) }
+func ctest301_fn_lightng() uint32 { return uint32(uintptr(cptr_nox_xxx_lightngEffect_4E06F0)) }
+func ctest301_fn_fire() uint32    { return uint32(uintptr(cptr_nox_xxx_fireEffect_4E0550)) }
+func ctest301_fn_4E0380() uint32  { return uint32(uintptr(cptr_sub_4E0380)) }
 
 func ctestvar_dword_5d4594_1049484_301() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1049484), 4
@@ -81,5 +65,5 @@ func ctestvar_nox_xxx_aClosewoodengat_301() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&nox_xxx_aClosewoodengat_587000_133480), 4
 }
 func ctestvar_invGrid_301() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&nox_client_inventory_grid_1050020[0]), int(C.sizeof_nox_inventory_cell_t * C.NOX_INVENTORY_CELLS_MAX)
+	return unsafe.Pointer(&nox_client_inventory_grid_1050020[0]), int(sizeof_nox_inventory_cell_t * NOX_INVENTORY_CELLS_MAX)
 }

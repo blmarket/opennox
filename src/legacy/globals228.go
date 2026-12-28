@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include <string.h>
-#include <stdio.h>
-extern void* dword_5d4594_1599588;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -27,7 +20,7 @@ func cIsSpace(c uint16) bool {
 // slashes, of the last byte of a comment skipped as the first one of the next) skipped by skip,
 // restarting the word. Of the new lines read counted at 2487520 (of the lines of the mapgen) if
 // lines. 1, or 0 of a last error set after a read.
-func readWord(a1 *C.FILE, a2 *C.uint8_t, skip func(*C.FILE), lines bool) C.int {
+func readWord(a1 *FILE, a2 *uint8, skip func(*FILE), lines bool) int32 {
 	out := unsafe.Slice((*uint8)(unsafe.Pointer(a2)), 4096)
 	pos := 0
 	v3 := uint32(0)
@@ -36,7 +29,7 @@ func readWord(a1 *C.FILE, a2 *C.uint8_t, skip func(*C.FILE), lines bool) C.int {
 	v4 := true
 	for {
 		v5 := v3
-		nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&charType)), 1, 1, a1)
+		nox_binfile_fread_408E40((*int8)(unsafe.Pointer(&charType)), 1, 1, a1)
 		if nox_binfile_lastErr_409370(a1) == -1 {
 			return 0
 		}
@@ -65,17 +58,15 @@ func readWord(a1 *C.FILE, a2 *C.uint8_t, skip func(*C.FILE), lines bool) C.int {
 	return 1
 }
 
-//export nox_xxx_readStr_517090
-func nox_xxx_readStr_517090(a1 *C.FILE, a2 *C.uint8_t) C.int {
+func nox_xxx_readStr_517090(a1 *FILE, a2 *uint8) int32 {
 	// Reads a word of the file of the monsters a1 to a2 (of the comments skipped to the ends of
 	// their lines): 1, or 0 of a last error set.
-	return readWord(a1, a2, func(f *C.FILE) { sub_517140(f) }, false)
+	return readWord(a1, a2, func(f *FILE) { sub_517140(f) }, false)
 }
 
-//export nox_xxx_parseString_409470
-func nox_xxx_parseString_409470(a1 *C.FILE, a2 *C.uint8_t) C.int {
+func nox_xxx_parseString_409470(a1 *FILE, a2 *uint8) int32 {
 	// Reads a word of the binfile a1 to a2 (of the comments skipped by its skip of a line): 1, or
 	// 0 of a last error set.
-	return readWord(a1, a2, func(f *C.FILE) { nox_binfile_skipLine_409520(f) }, false)
+	return readWord(a1, a2, func(f *FILE) { nox_binfile_skipLine_409520(f) }, false)
 }
 

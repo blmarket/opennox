@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1200776;
-extern uint32_t dword_5d4594_1200796;
-extern uint32_t dword_5d4594_1098576;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -22,14 +15,13 @@ import (
 // for the C code (and the table of the draws) that calls them.
 
 // spriteTypeAt sets the type of sprites of the name at off of 0x5D4594, as its result.
-func spriteTypeAt(off uintptr, name *C.char) int {
+func spriteTypeAt(off uintptr, name *int8) int {
 	v := nox_xxx_getTTByNameSpriteMB_44CFC0(name)
 	*memmap.PtrUint32(0x5D4594, off) = uint32(v)
 	return v
 }
 
-//export sub_494F00
-func sub_494F00() C.int {
+func sub_494F00() int32 {
 	// The types of the sparks (at 1200772 to 1200792, but the blue ones in dword_5d4594_1200776,
 	// and of the puffs at 1200792), of the 5 names of the table at 161216 of 0x587000 (at
 	// 1200812), and of the violet sparks (in dword_5d4594_1200796): 1 of all of them found, else
@@ -39,7 +31,7 @@ func sub_494F00() C.int {
 		return 0
 	}
 	res := nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("BlueSpark"))
-	dword_5d4594_1200776 = C.uint32_t(res)
+	dword_5d4594_1200776 = uint32(res)
 	if res == 0 {
 		return 0
 	}
@@ -57,16 +49,15 @@ func sub_494F00() C.int {
 		}
 	}
 	for off := uintptr(0); off < 20; off += 4 {
-		if spriteTypeAt(1200812+off, (*C.char)(*memmap.PtrPtr(0x587000, 161216+off))) == 0 {
+		if spriteTypeAt(1200812+off, (*int8)(*memmap.PtrPtr(0x587000, 161216+off))) == 0 {
 			return 0
 		}
 	}
-	dword_5d4594_1200796 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
+	dword_5d4594_1200796 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("VioletSpark")))
 	return bool2Cint(dword_5d4594_1200796 != 0)
 }
 
-//export nox_xxx_loadReflSheild_499360
-func nox_xxx_loadReflSheild_499360() C.int {
+func nox_xxx_loadReflSheild_499360() int32 {
 	// The new drawables of the reflective shields (of the 8 directions, at 1217468 to 1217500,
 	// but the middle one at 1217484, of none), of the flag 0x1000000 at 120 each: 1 (of the word
 	// at 1217504 reset), or 0 of the first one of none (of the flags of the ones before it only).
@@ -83,7 +74,7 @@ func nox_xxx_loadReflSheild_499360() C.int {
 		if off == 1217484 {
 			continue
 		}
-		dr := intPtr(C.int(memmap.Uint32(0x5D4594, off)))
+		dr := intPtr(int32(memmap.Uint32(0x5D4594, off)))
 		if dr == nil {
 			return 0
 		}
@@ -109,8 +100,7 @@ var shopkeepers247 = []struct {
 	{1097292, "ShopkeeperYellow", "ShopKeeperBrownPic"},
 }
 
-//export nox_xxx_getShopPic_4790F0
-func nox_xxx_getShopPic_4790F0(a1 C.int) *C.char {
+func nox_xxx_getShopPic_4790F0(a1 int32) *int8 {
 	// The image of the picture of the shopkeeper of the type a1 (of the types of the shopkeepers,
 	// loaded once, of the flag at 1107040), of the default one for the other types, set to the
 	// window 3805 of the shop (at 60).
@@ -132,13 +122,12 @@ func nox_xxx_getShopPic_4790F0(a1 C.int) *C.char {
 		_     [60]byte
 		BgImg uint32
 	}
-	res := (*C.char)(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr(pic))))
+	res := (*int8)(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr(pic))))
 	(*shopPicWin247)(win).BgImg = uint32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
-//export nox_thing_blue_rain_draw
-func nox_thing_blue_rain_draw(a1 C.int, dr *nox_drawable) C.int {
+func nox_thing_blue_rain_draw(a1 int32, dr *nox_drawable) int32 {
 	// Spawns 2 sparks of the blue rain (of the type cached at 1313716) at 10 at most of the
 	// position of the drawable dr, of their positions (at 432, of 12 bits of fraction), of no
 	// direction (at 299) nor speed (at 440), of a time of the end (at 448, from the frame at

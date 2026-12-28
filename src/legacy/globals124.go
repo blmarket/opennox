@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-*/
-import "C"
 import "unsafe"
 
 // Functions of the frees of the subs of the duration spells (of their lists at 104 and 108, and the
@@ -17,8 +13,7 @@ type durSpellUseData124 struct {
 
 var _ = [1]struct{}{}[96-unsafe.Offsetof(durSpellUseData124{}.Flags)]
 
-//export sub_530100
-func sub_530100(a1 *C.uint32_t) C.char {
+func sub_530100(a1 *uint32) int8 {
 	// Frees the subs of the duration spell a1 (of the lists at 108 and 104, of the nexts at 116),
 	// and clears the flag 4 of the data (at 96 of the one at 736) of its object at 72. Its result is
 	// the low byte of the flags, or 0.
@@ -35,11 +30,11 @@ func sub_530100(a1 *C.uint32_t) C.char {
 		it = next
 	}
 	sp.Sub104 = nil
-	if o := intPtr(C.int(sp.Field72)); o != nil {
+	if o := intPtr(int32(sp.Field72)); o != nil {
 		d := (*durSpellUseData124)(AsObjectP(o).UseData.Ptr)
 		v := d.Flags &^ 4
 		d.Flags = v
-		return C.char(v)
+		return int8(v)
 	}
 	return 0
 }

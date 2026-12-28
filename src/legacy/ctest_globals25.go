@@ -2,19 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-#include "GAME2_1.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-extern uint32_t nox_wol_server_result_cnt_815088;
-extern nox_window* nox_wol_wnd_world_814980;
-extern uint32_t dword_5d4594_1309812;
-extern void* nox_gui_itemAmount_dialog_1319228;
-extern uint32_t dword_587000_183456;
-extern uint32_t dword_587000_183460;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -44,25 +31,25 @@ func ctestvar_dword_587000_183460() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_4375C0(a1 int32) {
-	C.sub_4375C0(C.int(a1))
+	sub_4375C0(a1)
 }
 
 func ctest_sub_4AD820() int32 {
-	return int32(C.sub_4AD820())
+	return sub_4AD820()
 }
 
 func ctest_sub_4A7580(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4A7580(C.int(a1), C.int(a2)))
+	return sub_4A7580(a1, a2)
 }
 
 func ctest_sub_4BFBF0() int32 {
-	return int32(C.sub_4BFBF0())
+	return sub_4BFBF0()
 }
 
 func ctest_sub_4C0560(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4C0560(C.int(a1), C.int(a2)))
+	return sub_4C0560(a1, a2)
 }
 
 func ctest_nox_client_chatStart_46A430(a1 int32) {
-	C.nox_client_chatStart_46A430(C.int(a1))
+	nox_client_chatStart_46A430(a1)
 }

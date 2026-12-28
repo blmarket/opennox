@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1563276;
-static char* nox_go_str_flag_4DDE10() { return "Flag"; }
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -41,8 +35,7 @@ func holderCode(item unsafe.Pointer) uint16 {
 	return code
 }
 
-//export sub_4D82F0
-func sub_4D82F0(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
+func sub_4D82F0(a1 int32, a2 *uint32) *uint32 {
 	// Reports the item (a weapon or armor) of its holder, with its modifiers (if any).
 	p := unsafe.Pointer(a2)
 	var op, opMods byte
@@ -63,11 +56,10 @@ func sub_4D82F0(a1 C.int, a2 *C.uint32_t) *C.uint32_t {
 		b[0] = opMods
 		b = append(b, mods...)
 	}
-	return (*C.uint32_t)(intPtr(netSend(a1, b, 0, true)))
+	return (*uint32)(intPtr(netSend(a1, b, 0, true)))
 }
 
-//export nox_xxx_netReportEquip_4D8540
-func nox_xxx_netReportEquip_4D8540(a1 C.int, a2 *C.uint32_t, a3 C.int) *C.uint32_t {
+func nox_xxx_netReportEquip_4D8540(a1 int32, a2 *uint32, a3 int32) *uint32 {
 	netSend(a1, pkt([]byte{96}, unitCode(unsafe.Pointer(a2))), 0, true)
 	if a3 == 0 {
 		return nil
@@ -75,8 +67,7 @@ func nox_xxx_netReportEquip_4D8540(a1 C.int, a2 *C.uint32_t, a3 C.int) *C.uint32
 	return sub_4D82F0(255, a2)
 }
 
-//export nox_xxx_netReportDequip_4D84C0
-func nox_xxx_netReportDequip_4D84C0(a1 C.int, object *nox_object_t) C.int {
+func nox_xxx_netReportDequip_4D84C0(a1 int32, object *nox_object_t) int32 {
 	p := unsafe.Pointer(object)
 	var op byte
 	var eq uint32
@@ -88,32 +79,30 @@ func nox_xxx_netReportDequip_4D84C0(a1 C.int, object *nox_object_t) C.int {
 		op = 83
 		eq = uint32(nox_xxx_unitArmorInventoryEquipFlags_415C70(object))
 	default:
-		return C.int(uintptr(p))
+		return int32(uintptr(p))
 	}
 	return netSend(a1, pkt([]byte{op}, uint16(AsObjectP(unsafe.Pointer(AsObjectP(p).InvHolder)).NetCode), eq), 0, true)
 }
 
-//export nox_xxx_netReportAcquireCreature_4D91A0
-func nox_xxx_netReportAcquireCreature_4D91A0(a1 C.int, a2p *nox_object_t) C.int {
+func nox_xxx_netReportAcquireCreature_4D91A0(a1 int32, a2p *nox_object_t) int32 {
 	p := unsafe.Pointer(a2p)
 	b := pkt([]byte{108}, unitCode(p), AsObjectP(p).TypeInd)
 	if nox_common_gameFlags_check_40A5C0(0x8000000) {
 		b[4] |= 0x80
 	}
 	netSend(a1, b, 1, true)
-	return nox_xxx_netReportTotalHealth_4D85C0(a1, (*C.uint32_t)(p))
+	return nox_xxx_netReportTotalHealth_4D85C0(a1, (*uint32)(p))
 }
 
-//export nox_xxx_netMonitorCreature_4D9250
-func nox_xxx_netMonitorCreature_4D9250(a1, a2 C.int) C.int {
+func nox_xxx_netMonitorCreature_4D9250(a1, a2 int32) int32 {
 	p := intPtr(a2)
 	netSend(a1, pkt([]byte{0xDB}, unitCode(p), AsObjectP(p).TypeInd), 1, true)
-	return nox_xxx_netReportTotalHealth_4D85C0(a1, (*C.uint32_t)(p))
+	return nox_xxx_netReportTotalHealth_4D85C0(a1, (*uint32)(p))
 }
 
 // manaMsg replaces the important messages of the op of the mana of the unit a2 (of the values at
 // the current and optional maximum mana fields), for a unit of a player that reports it (at 2251).
-func manaMsg(a1, a2 C.int, op byte, total bool) C.int {
+func manaMsg(a1, a2 int32, op byte, total bool) int32 {
 	p := intPtr(a2)
 	ud := AsObjectP(p).UpdateData
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 || ud != nil && uint8(asPlayerUpdate(ud).Player.PlayerClass()) == 0 {
@@ -124,21 +113,18 @@ func manaMsg(a1, a2 C.int, op byte, total bool) C.int {
 	if total {
 		b = pkt(b, asPlayerUpdate(ud).ManaMax)
 	}
-	return sub_4E5450(a1, (*C.char)(unsafe.Pointer(&b[0])), C.int(len(b)), 0, 1)
+	return sub_4E5450(a1, (*int8)(unsafe.Pointer(&b[0])), int32(len(b)), 0, 1)
 }
 
-//export nox_xxx_netReportMana_4D8930
-func nox_xxx_netReportMana_4D8930(a1, a2 C.int) C.int {
+func nox_xxx_netReportMana_4D8930(a1, a2 int32) int32 {
 	return manaMsg(a1, a2, 69, false)
 }
 
-//export nox_xxx_netReportTotalMana_4D88C0
-func nox_xxx_netReportTotalMana_4D88C0(a1, a2 C.int) C.int {
+func nox_xxx_netReportTotalMana_4D88C0(a1, a2 int32) int32 {
 	return manaMsg(a1, a2, 0xDE, true)
 }
 
-//export nox_xxx_netReportPickup_4D8A60
-func nox_xxx_netReportPickup_4D8A60(a1 C.int, item *nox_object_t) C.int {
+func nox_xxx_netReportPickup_4D8A60(a1 int32, item *nox_object_t) int32 {
 	p := unsafe.Pointer(item)
 	if uint32(AsObjectP(p).ObjClass)&0x13001000 != 0 {
 		return nox_xxx_netReportModifiablePickup_4D8AD0(a1, item)
@@ -147,16 +133,14 @@ func nox_xxx_netReportPickup_4D8A60(a1 C.int, item *nox_object_t) C.int {
 	return nox_xxx_itemReportHealth_4D87A0(a1, item)
 }
 
-//export nox_xxx_netReportModifiablePickup_4D8AD0
-func nox_xxx_netReportModifiablePickup_4D8AD0(a1 C.int, item *nox_object_t) C.int {
+func nox_xxx_netReportModifiablePickup_4D8AD0(a1 int32, item *nox_object_t) int32 {
 	p := unsafe.Pointer(item)
 	mods, _ := itemMods(p)
 	netSend(a1, append(pkt([]byte{76}, unitCode(p), AsObjectP(p).TypeInd), mods...), 0, true)
 	return nox_xxx_itemReportHealth_4D87A0(a1, item)
 }
 
-//export nox_xxx_netSendPlrHealthToTeam_4D86E0
-func nox_xxx_netSendPlrHealthToTeam_4D86E0(a1 C.int) *C.char {
+func nox_xxx_netSendPlrHealthToTeam_4D86E0(a1 int32) *int8 {
 	// Reports the health of the unit of the player a1 to it (and to its team, for 4096).
 	pi := nox_common_playerInfoFromNum_417090(int(a1))
 	if pi == nil {
@@ -167,28 +151,27 @@ func nox_xxx_netSendPlrHealthToTeam_4D86E0(a1 C.int) *C.char {
 		return nil
 	}
 	if AsObjectP(u).HealthData == nil {
-		return (*C.char)(u)
+		return (*int8)(u)
 	}
 	netSend(a1, pkt([]byte{67}, *(*uint16)(unsafe.Pointer(AsObjectP(u).HealthData))), 1, true)
 	if !nox_common_gameFlags_check_40A5C0(4096) {
 		return nil
 	}
-	return (*C.char)(intPtr(nox_xxx_netSendTeam_4D8670(a1|0x80, (*C.uint32_t)(u))))
+	return (*int8)(intPtr(nox_xxx_netSendTeam_4D8670(a1|0x80, (*uint32)(u))))
 }
 
-//export sub_4DDE10
-func sub_4DDE10(a1 C.int, a2p *nox_playerInfo) {
+func sub_4DDE10(a1 int32, a2p *nox_playerInfo) {
 	// Reports the items of the unit of the player (of the flag 0x100, or flags) to the player a1.
 	u := unsafe.Pointer(AsPlayerP(unsafe.Pointer(a2p)).PlayerUnit)
 	if u == nil {
 		return
 	}
 	if dword_5d4594_1563276 == 0 {
-		dword_5d4594_1563276 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_flag_4DDE10()))
+		dword_5d4594_1563276 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Flag")))
 	}
 	for i := unsafe.Pointer(AsObjectP(u).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
 		if uint32(AsObjectP(i).ObjFlags)&0x100 != 0 || uint32(AsObjectP(i).TypeInd) == uint32(dword_5d4594_1563276) {
-			sub_4D82F0(a1, (*C.uint32_t)(i))
+			sub_4D82F0(a1, (*uint32)(i))
 		}
 	}
 }

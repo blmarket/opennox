@@ -2,33 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "client__gui__gui_ctf.h"
-#include "GAME3_1.h"
-void sub_456140(unsigned char a1);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_454040(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_454040((*C.uint32_t)(a1)))
+	return sub_454040((*uint32)(a1))
 }
 
 func ctest_sub_455D80(a1 uint8, a2 int8) {
-	C.sub_455D80(C.uchar(a1), C.char(a2))
+	sub_455D80(a1, a2)
 }
 
 func ctest_sub_456140(a1 uint8) {
-	C.sub_456140(C.uchar(a1))
+	sub_456140(a1)
 }
 
 func ctest_sub_455C30() int32 {
-	return int32(C.sub_455C30())
+	return sub_455C30()
 }
 
 func ctest_nox_gui_itemAmount_init_4BFEF0() int32 {
-	return int32(C.nox_gui_itemAmount_init_4BFEF0())
+	return nox_gui_itemAmount_init_4BFEF0()
 }

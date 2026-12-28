@@ -2,61 +2,54 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME5.h"
-#include "GAME3_3.h"
-#include "GAME4_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4DFB50(a1 int32, a2 int32) {
-	C.sub_4DFB50(C.int(a1), C.int(a2))
+	sub_4DFB50(a1, a2)
 }
 
 func ctest_sub_4DFD10(a1 int32, a2 int32) {
-	C.sub_4DFD10(C.int(a1), C.int(a2))
+	sub_4DFD10(a1, a2)
 }
 
 func ctest_nox_xxx_buff_4DFD80(a1 int32, a2 int32) {
-	C.nox_xxx_buff_4DFD80(C.int(a1), C.int(a2))
+	nox_xxx_buff_4DFD80(a1, a2)
 }
 
 func ctest_nox_xxx_checkPoisonProtectEnch_4DFDE0(a1 int32, a2 int32) {
-	C.nox_xxx_checkPoisonProtectEnch_4DFDE0(C.int(a1), C.int(a2))
+	nox_xxx_checkPoisonProtectEnch_4DFDE0(a1, a2)
 }
 
 func ctest_sub_4E0140(a1 int32, a2 int32) {
-	C.sub_4E0140(C.int(a1), C.int(a2))
+	sub_4E0140(a1, a2)
 }
 
 func ctest_nox_xxx_diePotion_54CBB0(a1 int32) {
-	C.nox_xxx_diePotion_54CBB0(C.int(a1))
+	nox_xxx_diePotion_54CBB0(a1)
 }
 
 func ctest_nox_xxx_dieImpEgg_54CAE0(a1 int32) int32 {
-	return int32(C.nox_xxx_dieImpEgg_54CAE0(C.int(a1)))
+	return nox_xxx_dieImpEgg_54CAE0(a1)
 }
 
 func ctest_sub_4EAAA0(a1 int32) {
-	C.sub_4EAAA0(C.int(a1))
+	sub_4EAAA0(a1)
 }
 
 func ctest_sub_4EAAD0(a1 int32, a2 int32) {
-	C.sub_4EAAD0(C.int(a1), C.int(a2))
+	sub_4EAAD0(a1, a2)
 }
 
 func ctest_sub_4F3DD0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4F3DD0(C.int(a1), C.int(a2)))
+	return sub_4F3DD0(a1, a2)
 }
 
 func ctest_sub_53A6C0(a1 int32, a2 unsafe.Pointer) {
-	C.sub_53A6C0(C.int(a1), (*C.nox_object_t)(a2))
+	sub_53A6C0(a1, (*nox_object_t)(a2))
 }
 
 func ctest_sub_53AAB0(a1 int32) {
-	C.sub_53AAB0(C.int(a1))
+	sub_53AAB0(a1)
 }

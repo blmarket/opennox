@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME5_2.h"
-void nox_server_gotoHome(nox_object_t* obj);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -25,29 +17,29 @@ func nox_xxx_unitIsUnitTT_4E7C80(a1 *nox_object_t, a2 int) int {
 	return Nox_xxx_unitIsUnitTT_4E7C80(asObjectS(a1), a2)
 }
 
-func nox_xxx_unitMove_4E7010(a1 *nox_object_t, pos *C.float2) {
+func nox_xxx_unitMove_4E7010(a1 *nox_object_t, pos *float2) {
 	Nox_xxx_unitMove_4E7010(asObjectS(a1), AsPointf(unsafe.Pointer(pos)))
 }
 func Nox_xxx_unitSetHP_4E4560(a1 *server.Object, a2 uint16) {
-	nox_xxx_unitSetHP_4E4560(asObjectC(a1), C.ushort(a2))
+	nox_xxx_unitSetHP_4E4560(asObjectC(a1), uint16(a2))
 }
 func Nox_xxx_mobInformOwnerHP_4EE4C0(a1 *server.Object) {
 	nox_xxx_mobInformOwnerHP_4EE4C0(asObjectC(a1))
 }
 func Nox_xxx_protectMana_56F9E0(a1 int, a2 int16) {
-	nox_xxx_protectMana_56F9E0(C.int(a1), C.short(a2))
+	nox_xxx_protectMana_56F9E0(int32(a1), int16(a2))
 }
 func Nox_xxx_monsterWalkTo_514110(a1 *server.Object, a2 float32, a3 float32) {
-	nox_xxx_monsterWalkTo_514110(asObjectC(a1), C.float(a2), C.float(a3))
+	nox_xxx_monsterWalkTo_514110(asObjectC(a1), float32(a2), float32(a3))
 }
 func Nox_xxx_monsterLookAt_5125A0(a1 *server.Object, a2 int) {
-	nox_xxx_monsterLookAt_5125A0(asObjectC(a1), C.int(a2))
+	nox_xxx_monsterLookAt_5125A0(asObjectC(a1), int32(a2))
 }
 func Nox_xxx_unitFreeze_4E79C0(a1 *server.Object, a2 int) {
-	nox_xxx_unitFreeze_4E79C0(asObjectC(a1), C.int(a2))
+	nox_xxx_unitFreeze_4E79C0(asObjectC(a1), int32(a2))
 }
 func Nox_xxx_unitUnFreeze_4E7A60(a1 *server.Object, a2 int) {
-	nox_xxx_unitUnFreeze_4E7A60(asObjectC(a1), C.int(a2))
+	nox_xxx_unitUnFreeze_4E7A60(asObjectC(a1), int32(a2))
 }
 func Nox_xxx_scriptMonsterRoam_512930(a1 *server.Object) {
 	nox_xxx_scriptMonsterRoam_512930(asObjectC(a1))
@@ -65,8 +57,8 @@ func Nox_xxx_unitHunt_5157A0(a1 *server.Object) {
 	nox_xxx_unitHunt_5157A0(asObjectC(a1))
 }
 func Nox_xxx_playerSubGold_4FA5D0(a1 *server.Object, a2 int) {
-	nox_xxx_playerSubGold_4FA5D0(C.int(uintptr(a1.CObj())), C.uint(a2))
+	nox_xxx_playerSubGold_4FA5D0(int32(uintptr(a1.CObj())), uint32(a2))
 }
 func Nox_xxx_playerAddGold_4FA590(a1 *server.Object, a2 int) {
-	nox_xxx_playerAddGold_4FA590(C.int(uintptr(a1.CObj())), C.int(a2))
+	nox_xxx_playerAddGold_4FA590(int32(uintptr(a1.CObj())), int32(a2))
 }

@@ -2,29 +2,22 @@
 
 package legacy
 
-/*
-#include "server__script__script.h"
-#include "GAME2.h"
-#include "GAME4_2.h"
-#include "GAME1_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_xferReadScriptHandler_4F5580(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_xferReadScriptHandler_4F5580(C.int(a1), (*C.char)(a2)))
+	return nox_xxx_xferReadScriptHandler_4F5580(a1, (*int8)(a2))
 }
 
 func ctest_sub_460A10(a1 int32, a2 int32, a3 int32, a4 int8) int32 {
-	return int32(C.sub_460A10(C.int(a1), C.int(a2), C.int(a3), C.char(a4)))
+	return sub_460A10(a1, a2, a3, a4)
 }
 
 func ctest_sub_52A440(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.sub_52A440(C.int(a1), C.int(a2), C.int(a3)))
+	return sub_52A440(a1, a2, a3)
 }
 
 func ctest_nox_xxx_tileReadOne_422A40(a1 int32, a2 unsafe.Pointer) uint8 {
-	return uint8(C.nox_xxx_tileReadOne_422A40(C.int(a1), (*C.uint8_t)(a2)))
+	return nox_xxx_tileReadOne_422A40(a1, (*uint8)(a2))
 }

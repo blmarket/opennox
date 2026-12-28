@@ -2,29 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_3.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-extern void* nox_alloc_respawn_1568020;
-extern uint32_t dword_5d4594_1568024;
-extern uint32_t nox_xxx_respawnAllow_587000_205200;
-extern void* nox_alloc_pendingOwn_2386916;
-extern uint32_t dword_5d4594_2386920;
-extern void* nox_alloc_spawn_2386216;
-extern void* nox_alloc_monsterList_2386220;
-extern uint32_t dword_5d4594_2386228;
-extern void* nox_alloc_chat_1197364;
-extern void* nox_alloc_friendList_1203860;
-extern void* nox_alloc_vote_1599652;
-extern void* nox_alloc_healthChange_1301772;
-extern uint32_t dword_5d4594_1301776;
-extern uint32_t dword_5d4594_1301780;
-extern void* nox_alloc_pixelSpan_1301844;
-extern uint32_t dword_5d4594_1301848;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -94,85 +71,85 @@ func ctestvar_dword_5d4594_1301848() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_allocClassListFriends_495980() int32 {
-	return int32(C.nox_xxx_allocClassListFriends_495980())
+	return nox_xxx_allocClassListFriends_495980()
 }
 
 func ctest_nox_xxx_allocItemRespawnArray_4ECA60() int32 {
-	return int32(C.nox_xxx_allocItemRespawnArray_4ECA60())
+	return nox_xxx_allocItemRespawnArray_4ECA60()
 }
 
 func ctest_nox_xxx_allocPendingOwnsArray_516EE0() int32 {
-	return int32(C.nox_xxx_allocPendingOwnsArray_516EE0())
+	return nox_xxx_allocPendingOwnsArray_516EE0()
 }
 
 func ctest_nox_xxx_allocVoteArray_5066D0() int32 {
-	return int32(C.nox_xxx_allocVoteArray_5066D0())
+	return nox_xxx_allocVoteArray_5066D0()
 }
 
 func ctest_nox_xxx_allocMonsterRelatedArrays_50D780() int32 {
-	return int32(C.nox_xxx_allocMonsterRelatedArrays_50D780())
+	return nox_xxx_allocMonsterRelatedArrays_50D780()
 }
 
 func ctest_sub_4ECA90() {
-	C.sub_4ECA90()
+	sub_4ECA90()
 }
 
 func ctest_sub_48D800() int32 {
-	return int32(C.sub_48D800())
+	return sub_48D800()
 }
 
 func ctest_sub_4959D0() int32 {
-	return int32(C.sub_4959D0())
+	return sub_4959D0()
 }
 
 func ctest_sub_506720() int32 {
-	return int32(C.sub_506720())
+	return sub_506720()
 }
 
 func ctest_sub_50D820() {
-	C.sub_50D820()
+	sub_50D820()
 }
 
 func ctest_sub_516F10() int32 {
-	return int32(C.sub_516F10())
+	return sub_516F10()
 }
 
 func ctest_sub_49A8C0() int32 {
-	return int32(C.sub_49A8C0())
+	return sub_49A8C0()
 }
 
 func ctest_sub_49AEA0() int32 {
-	return int32(C.sub_49AEA0())
+	return sub_49AEA0()
 }
 
 func ctest_sub_48E940() {
-	C.sub_48E940()
+	sub_48E940()
 }
 
 func ctest_sub_4959B0() {
-	C.sub_4959B0()
+	sub_4959B0()
 }
 
 func ctest_sub_49A630() {
-	C.sub_49A630()
+	sub_49A630()
 }
 
 func ctest_sub_516F30() {
-	C.sub_516F30()
+	sub_516F30()
 }
 
 func ctest_sub_4EC5B0() {
-	C.sub_4EC5B0()
+	sub_4EC5B0()
 }
 
 func ctest_sub_50D7E0() {
-	C.sub_50D7E0()
+	sub_50D7E0()
 }
 
 func ctest_nox_xxx_cliAddObjFriend_4959F0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_cliAddObjFriend_4959F0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_cliAddObjFriend_4959F0(a1))
 }
 
 func ctest_sub_516F90(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_516F90(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_516F90(a1, a2))
 }

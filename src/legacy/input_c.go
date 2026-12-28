@@ -1,16 +1,5 @@
 package legacy
 
-/*
-#include <wctype.h>
-#include "GAME2_2.h"
-#include "input_common.h"
-#include "client__gui__tooltip.h"
-#include "client__gui__gamewin__gamewin.h"
-
-void sub_45D870();
-static bool iswalpha_go(wchar2_t r) { return iswalpha(r); }
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -39,20 +28,20 @@ func nox_xxx_setKeybTimeout_4160D0(key int) int {
 	return key
 }
 
-func nox_xxx_checkKeybTimeout_4160F0(key C.uchar, dt C.uint) C.bool {
-	return C.bool(InputKeyCheckTimeoutLegacy(byte(key), uint32(dt)))
+func nox_xxx_checkKeybTimeout_4160F0(key uint8, dt uint32) bool {
+	return bool(InputKeyCheckTimeoutLegacy(byte(key), uint32(dt)))
 }
 
-func sub_416120(key C.uchar) C.bool { return C.bool(Sub_416120(byte(key))) }
+func sub_416120(key uint8) bool { return bool(Sub_416120(byte(key))) }
 
 func sub_416170(key int) int { return Sub_416170(key) }
 
 func sub_416150(key, ts int) int { return Sub_416150(key, ts) }
 
-func nox_client_getMousePos_4309F0() (out C.nox_point) {
+func nox_client_getMousePos_4309F0() (out nox_point) {
 	mpos := GetClient().GetMousePos()
-	out.x = C.int(mpos.X)
-	out.y = C.int(mpos.Y)
+	out.x = int32(mpos.X)
+	out.y = int32(mpos.Y)
 	return
 }
 
@@ -60,7 +49,7 @@ func nox_xxx_bookGet_430B40_get_mouse_prev_seq() int {
 	return int(GetClient().GetInputSeq())
 }
 
-func nox_client_changeMousePos_430A00(x, y int, isAbs C.bool) {
+func nox_client_changeMousePos_430A00(x, y int, isAbs bool) {
 	GetClient().ChangeMousePos(image.Pt(x, y), bool(isAbs))
 }
 
@@ -74,7 +63,7 @@ func nox_input_pollEvents_4453A0() int {
 	return 0
 }
 
-func nox_input_setSensitivity(v C.float) {
+func nox_input_setSensitivity(v float32) {
 	GetClient().SetSensitivity(float32(v))
 }
 
@@ -95,7 +84,7 @@ func nox_input_freeStringBuffer_57011C(p *wchar2_t) {
 	StrFree(p)
 }
 
-func nox_xxx_keybind_nameByTitle_42E960(title *wchar2_t) *C.char {
+func nox_xxx_keybind_nameByTitle_42E960(title *wchar2_t) *int8 {
 	k := Nox_xxx_keybind_nameByTitle_42E960(GoWString(title))
 	if k == 0 {
 		return nil
@@ -103,7 +92,7 @@ func nox_xxx_keybind_nameByTitle_42E960(title *wchar2_t) *C.char {
 	return internCStr(k.String())
 }
 
-func nox_xxx_keybind_titleByKey_42EA00(key C.uint) *wchar2_t {
+func nox_xxx_keybind_titleByKey_42EA00(key uint32) *wchar2_t {
 	k := keybind.Key(key)
 	if !k.IsValid() {
 		return internWStr("")
@@ -111,7 +100,7 @@ func nox_xxx_keybind_titleByKey_42EA00(key C.uint) *wchar2_t {
 	return internWStr(k.Title(GetClient().Strings()))
 }
 
-func nox_xxx_keybind_titleByKeyZero_42EA00(key C.uint) *wchar2_t {
+func nox_xxx_keybind_titleByKeyZero_42EA00(key uint32) *wchar2_t {
 	k := keybind.Key(key)
 	if !k.IsValid() {
 		return nil
@@ -119,7 +108,7 @@ func nox_xxx_keybind_titleByKeyZero_42EA00(key C.uint) *wchar2_t {
 	return internWStr(k.Title(GetClient().Strings()))
 }
 
-func nox_xxx_bindevent_bindNameByTitle_42EA40(title *wchar2_t) *C.char {
+func nox_xxx_bindevent_bindNameByTitle_42EA40(title *wchar2_t) *int8 {
 	b := Nox_xxx_bindevent_bindNameByTitle_42EA40(GoWString(title))
 	if b == nil {
 		return nil
@@ -131,15 +120,14 @@ func sub_4C3B70() { Sub_4C3B70() }
 
 func sub_4CBBF0() { Sub_4CBBF0() }
 
-//export nox_input_reset_430140
 func nox_input_reset_430140(a1 int) { Nox_input_reset_430140(a1) }
 
-func nox_input_scanCodeToAlpha_47F950(r C.ushort) C.ushort {
-	return C.ushort(GetClient().Cli().Inp.KeyToWChar(keybind.Key(r)))
+func nox_input_scanCodeToAlpha_47F950(r uint16) uint16 {
+	return uint16(GetClient().Cli().Inp.KeyToWChar(keybind.Key(r)))
 }
 
 func NoxInputOnChar(c uint16) {
-	nox_xxx_onChar_488BD0(C.wchar2_t(c))
+	nox_xxx_onChar_488BD0(uint16(c))
 }
 func Nox_xxx_clientIsObserver_4372E0() int {
 	return int(nox_xxx_clientIsObserver_4372E0())
@@ -190,9 +178,9 @@ func Nox_xxx_clientPickup_46C140(a1 *client.Drawable) {
 	nox_xxx_clientPickup_46C140((*nox_drawable)(a1.C()))
 }
 func Sub_46B630(a1 *gui.Window, a2 int, a3 int) *gui.Window {
-	return asWindow(sub_46B630((*nox_window)(a1.C()), C.int(a2), C.int(a3)))
+	return asWindow(sub_46B630((*nox_window)(a1.C()), int32(a2), int32(a3)))
 }
 
 func Get_nox_input_reset_430140() unsafe.Pointer {
-	return C.nox_input_reset_430140
+	return cptr_nox_input_reset_430140
 }

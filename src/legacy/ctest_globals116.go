@@ -2,32 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME4.h"
-#include "GAME3_2.h"
-#include "server__script__builtin.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_cancelAllSpells_4FEE90(a1 unsafe.Pointer) {
-	C.nox_xxx_cancelAllSpells_4FEE90((*C.nox_object_t)(a1))
+	nox_xxx_cancelAllSpells_4FEE90((*nox_object_t)(a1))
 }
 
 func ctest_sub_4FF2D0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4FF2D0(C.int(a1), C.int(a2)))
+	return sub_4FF2D0(a1, a2)
 }
 
 func ctest_nox_xxx_netInformTextMsg_4DA0F0(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netInformTextMsg_4DA0F0(C.int(a1), C.int(a2), (*C.int)(a3)))
+	return nox_xxx_netInformTextMsg_4DA0F0(a1, a2, (*int32)(a3))
 }
 
 func ctest_nox_script_BecomePet_5167D0() int32 {
-	return int32(C.nox_script_BecomePet_5167D0())
+	return nox_script_BecomePet_5167D0()
 }
 
 func ctest_nox_script_JournalEdit_5155A0() int32 {
-	return int32(C.nox_script_JournalEdit_5155A0())
+	return nox_script_JournalEdit_5155A0()
 }

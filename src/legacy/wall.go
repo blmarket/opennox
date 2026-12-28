@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_1.h"
-extern void* dword_5d4594_251560;
-extern uint32_t dword_5d4594_1599656;
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -59,15 +53,15 @@ func nox_xxx_wallForeachFn_410640(cfnc unsafe.Pointer, data unsafe.Pointer) {
 	})
 }
 
-func sub_57B500(x, y int, flags C.char) C.char {
-	return C.char(GetServer().S().Sub_57B500(image.Pt(x, y), byte(int8(flags))))
+func sub_57B500(x, y int, flags int8) int8 {
+	return int8(GetServer().S().Sub_57B500(image.Pt(x, y), byte(int8(flags))))
 }
 
-func sub_4D72C0() C.int {
+func sub_4D72C0() int32 {
 	return bool2Cint(GetServer().S().Doors.Sub_4D72C0())
 }
 
-func sub_4D72B0(v C.int) {
+func sub_4D72B0(v int32) {
 	GetServer().S().Doors.Sub_4D72B0(v != 0)
 }
 
@@ -79,10 +73,10 @@ func nox_xxx_getWallSprite_46A3B0(ind int, a2 int, a3 int, a4 int) unsafe.Pointe
 	return GetServer().S().Walls.DefByInd(ind).Sprite(a2, a3, a4)
 }
 
-func nox_xxx_getWallDrawOffset_46A3F0(ind int, a2 int, a3 int, a4 int, px, py *C.int) {
+func nox_xxx_getWallDrawOffset_46A3F0(ind int, a2 int, a3 int, a4 int, px, py *int32) {
 	v := GetServer().S().Walls.DefByInd(ind).DrawOffset(a2, a3, a4)
-	*px = C.int(v.X)
-	*py = C.int(v.Y)
+	*px = int32(v.X)
+	*py = int32(v.Y)
 }
 
 func nox_xxx_mapWallMaxVariation_410DD0(ind int, a2 int, a3 int) byte {
@@ -97,19 +91,19 @@ func nox_xxx_mapWallGetHpByTile_410E20(ind int) byte {
 	return GetServer().S().Walls.DefByInd(ind).Health41
 }
 
-func nox_xxx_wallFindOpenSound_410EE0(ind int) *C.char {
+func nox_xxx_wallFindOpenSound_410EE0(ind int) *int8 {
 	return internCStr(GetServer().S().Walls.DefByInd(ind).OpenSound())
 }
 
-func nox_xxx_wallFindCloseSound_410F20(ind int) *C.char {
+func nox_xxx_wallFindCloseSound_410F20(ind int) *int8 {
 	return internCStr(GetServer().S().Walls.DefByInd(ind).CloseSound())
 }
 
-func nox_xxx_wallTileByName_410D60(name *C.char) int {
+func nox_xxx_wallTileByName_410D60(name *int8) int {
 	return GetServer().S().Walls.DefIndByName(GoString(name))
 }
 
-func sub_526CA0(a1 *C.char) int {
+func sub_526CA0(a1 *int8) int {
 	return Sub_526CA0(GoString(a1))
 }
 
@@ -121,7 +115,7 @@ func nox_xxx_map_5004F0() {
 	Nox_xxx_map_5004F0()
 }
 
-func sub_4FF990(a1 C.uint) {
+func sub_4FF990(a1 uint32) {
 	Sub_4FF990(uint32(a1))
 }
 
@@ -129,9 +123,9 @@ func sub_5000B0(a1 *nox_object_t) int {
 	return Sub_5000B0(asObjectS(a1))
 }
 
-func nox_xxx_mapDamageToWalls_534FC0(a1 *C.int4, a2 unsafe.Pointer, a3 C.float, a4, a5 int, a6 unsafe.Pointer) C.bool {
+func nox_xxx_mapDamageToWalls_534FC0(a1 *int4, a2 unsafe.Pointer, a3 float32, a4, a5 int, a6 unsafe.Pointer) bool {
 	rect := image.Rect(int(a1.field_0), int(a1.field_4), int(a1.field_8), int(a1.field_C))
-	return C.bool(GetServer().Nox_xxx_mapDamageToWalls_534FC0(rect, *(*types.Pointf)(a2), float32(a3), a4, object.DamageType(a5), AsObjectP(a6)))
+	return bool(GetServer().Nox_xxx_mapDamageToWalls_534FC0(rect, *(*types.Pointf)(a2), float32(a3), a4, object.DamageType(a5), AsObjectP(a6)))
 }
 
 func nox_xxx_damageToMap_534BC0(a1, a2, a3, a4 int, a5 *nox_object_t) int {
@@ -154,9 +148,9 @@ func Nox_xxx_math_509ED0(pos types.Pointf) int {
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	return int(nox_xxx_math_509ED0((*C.float2)(unsafe.Pointer(cpos))))
+	return int(nox_xxx_math_509ED0((*float2)(unsafe.Pointer(cpos))))
 }
 
 func Nox_xxx_math_509EA0(a1 int) int {
-	return int(nox_xxx_math_509EA0(C.int(a1)))
+	return int(nox_xxx_math_509EA0(int32(a1)))
 }

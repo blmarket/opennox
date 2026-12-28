@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stddef.h>
-#include <stdio.h>
-*/
-import "C"
 import (
 	"os"
 	"unsafe"
@@ -12,7 +7,7 @@ import (
 	"github.com/opennox/opennox/v1/internal/binfile"
 )
 
-func nox_binfile_open_408CC0(cpath *C.char, cmode int) *C.FILE {
+func nox_binfile_open_408CC0(cpath *int8, cmode int) *FILE {
 	file, err := binfile.BinfileOpen(GoString(cpath), binfile.Mode(cmode))
 	if os.IsNotExist(err) {
 		return nil
@@ -23,19 +18,19 @@ func nox_binfile_open_408CC0(cpath *C.char, cmode int) *C.FILE {
 	return NewFileHandle(file.File)
 }
 
-func nox_binfile_close_408D90(cfile *C.FILE) int {
+func nox_binfile_close_408D90(cfile *FILE) int {
 	file := fileByHandle(cfile)
 	file.Close()
 	return 1
 }
 
-func nox_binfile_ftell_426A50(cfile *C.FILE) int {
+func nox_binfile_ftell_426A50(cfile *FILE) int {
 	file := fileByHandle(cfile)
 	off := file.Bin.Written()
 	return int(off)
 }
 
-func nox_binfile_lastErr_409370(cfile *C.FILE) int {
+func nox_binfile_lastErr_409370(cfile *FILE) int {
 	file := fileByHandle(cfile)
 	if file.Err != nil {
 		return -1
@@ -43,7 +38,7 @@ func nox_binfile_lastErr_409370(cfile *C.FILE) int {
 	return 0
 }
 
-func nox_binfile_cryptSet_408D40(cfile *C.FILE, ckey int) int {
+func nox_binfile_cryptSet_408D40(cfile *FILE, ckey int) int {
 	file := fileByHandle(cfile)
 	bin := file.Bin
 	err := bin.SetKey(ckey)
@@ -54,7 +49,7 @@ func nox_binfile_cryptSet_408D40(cfile *C.FILE, ckey int) int {
 	return 1
 }
 
-func nox_binfile_fread_408E40(cbuf *C.char, sz, cnt int, cfile *C.FILE) int {
+func nox_binfile_fread_408E40(cbuf *int8, sz, cnt int, cfile *FILE) int {
 	if sz*cnt == 0 {
 		return 0
 	}
@@ -68,7 +63,7 @@ func nox_binfile_fread_408E40(cbuf *C.char, sz, cnt int, cfile *C.FILE) int {
 	return n / sz
 }
 
-func nox_binfile_fread_raw_40ADD0(cbuf *C.char, sz, cnt C.size_t, cfile *C.FILE) int {
+func nox_binfile_fread_raw_40ADD0(cbuf *int8, sz, cnt uint32, cfile *FILE) int {
 	if sz*cnt == 0 {
 		return 0
 	}
@@ -79,7 +74,7 @@ func nox_binfile_fread_raw_40ADD0(cbuf *C.char, sz, cnt C.size_t, cfile *C.FILE)
 	return n
 }
 
-func nox_binfile_fread_align_408FE0(cbuf *C.char, sz, cnt int, cfile *C.FILE) int {
+func nox_binfile_fread_align_408FE0(cbuf *int8, sz, cnt int, cfile *FILE) int {
 	if sz*cnt == 0 {
 		return 0
 	}
@@ -96,7 +91,7 @@ func nox_binfile_fread_align_408FE0(cbuf *C.char, sz, cnt int, cfile *C.FILE) in
 	return n / sz
 }
 
-func nox_binfile_skipLine_409520(cfile *C.FILE) int {
+func nox_binfile_skipLine_409520(cfile *FILE) int {
 	file := fileByHandle(cfile)
 	if err := file.Bin.SkipLine(); err != nil {
 		binfile.Log.Println(err)
@@ -105,7 +100,7 @@ func nox_binfile_skipLine_409520(cfile *C.FILE) int {
 	return 0
 }
 
-func nox_binfile_fseek_409050(cfile *C.FILE, coff, cwhence int) int {
+func nox_binfile_fseek_409050(cfile *FILE, coff, cwhence int) int {
 	file := fileByHandle(cfile)
 	err := file.Bin.FileSeek(int64(coff), convWhence(cwhence))
 	if err != nil {

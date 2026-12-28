@@ -1,36 +1,23 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include "defs.h"
-int nox_xxx_wndRadioButtonProc_4A84E0(uint32_t* a1, int a2, int a3, int a4);
-int nox_xxx_wndRadioButtonDrawNoImg_4A8820(int a1, int a2);
-int nox_xxx_wndRadioButtonDraw_4A8A20(int a1, int a2);
-int nox_xxx_wndScrollBoxDraw_4B4BA0(int a1, int a2, unsigned int a3, int a4);
-int nox_xxx_wndScrollBoxDraw_4B5540(int a1, int a2);
-int nox_xxx_wndScrollBoxDraw_4B5620(uint32_t* a1, int a2);
-*/
-import "C"
 import "unsafe"
 
 // Functions of the sets of the functions of the radio buttons and the scroll boxes, and of their
 // draws (of no images, and of images for the radio buttons), ported to Go. They keep their C names
 // and signatures, for the C code that calls them.
 
-//export nox_xxx_wndRadioButtonSetAllFn_4A87E0
-func nox_xxx_wndRadioButtonSetAllFn_4A87E0(a1 C.int) C.int {
+func nox_xxx_wndRadioButtonSetAllFn_4A87E0(a1 int32) int32 {
 	// Sets the functions of the radio button a1: its proc, its draw (of images for its flag 0x80 at
 	// 4, of its low byte as signed; of no images otherwise) and no tooltip.
 	win := intPtr(a1)
-	draw := unsafe.Pointer(C.nox_xxx_wndRadioButtonDrawNoImg_4A8820)
+	draw := cptr_nox_xxx_wndRadioButtonDrawNoImg_4A8820
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = unsafe.Pointer(C.nox_xxx_wndRadioButtonDraw_4A8A20)
+		draw = cptr_nox_xxx_wndRadioButtonDraw_4A8A20
 	}
-	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), unsafe.Pointer(C.nox_xxx_wndRadioButtonProc_4A84E0), draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_nox_xxx_wndRadioButtonProc_4A84E0, draw, nil))
 }
 
-//export nox_xxx_wndScrollBoxSetAllFn_4B5500
-func nox_xxx_wndScrollBoxSetAllFn_4B5500(a1 C.int) C.int {
+func nox_xxx_wndScrollBoxSetAllFn_4B5500(a1 int32) int32 {
 	// Sets the functions of the scroll box a1 (of any, of 0 for none): its proc, its draw (of
 	// images for its flag 0x80 at 4, of its low byte as signed; of no images otherwise) and no
 	// tooltip.
@@ -38,15 +25,14 @@ func nox_xxx_wndScrollBoxSetAllFn_4B5500(a1 C.int) C.int {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := unsafe.Pointer(C.nox_xxx_wndScrollBoxDraw_4B5540)
+	draw := cptr_nox_xxx_wndScrollBoxDraw_4B5540
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = unsafe.Pointer(C.nox_xxx_wndScrollBoxDraw_4B5620)
+		draw = cptr_nox_xxx_wndScrollBoxDraw_4B5620
 	}
-	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), unsafe.Pointer(C.nox_xxx_wndScrollBoxDraw_4B4BA0), draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_nox_xxx_wndScrollBoxDraw_4B4BA0, draw, nil))
 }
 
-//export nox_xxx_wndRadioButtonDrawNoImg_4A8820
-func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 C.int) C.int {
+func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 int32) int32 {
 	// Draws the radio button a1 of the draw data a2 with no images: its box (of 10 by 10, at 4 of
 	// the left and 5 above the middle of the window, of its height at 12 halved as unsigned), of
 	// its background color (at 20, of the disabled one at 44 for no flag 8 at 4 of the window) and
@@ -85,12 +71,12 @@ func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 C.int) C.int {
 	if uint32(AsWindowP(win).Flags)&0x2000 == 0x2000 {
 		nox_draw_enableTextSmoothing_43F670(1)
 	}
-	text := &(*C.nox_window_data)(d).text[0]
+	text := &(*nox_window_data)(d).text[0]
 	if *(*uint32)(AsWindowP(win).WidgetData) != 0 {
 		h := int32(uint32(AsWindowP(win).SizeVal.Y))
 		x += int32(uint32(AsWindowP(win).SizeVal.X) / 2)
 		y += h / 2
-		var sw C.int
+		var sw int32
 		nox_xxx_drawGetStringSize_43F840(asWindowDataP(d).FontPtr, text, &sw, nil, 0)
 		if asWindowDataP(d).TextColorVal != 0x80000000 {
 			nox_xxx_drawSetTextColor_434390(int(int32(asWindowDataP(d).TextColorVal)))
@@ -106,8 +92,7 @@ func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_wndRadioButtonDraw_4A8A20
-func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 C.int) C.int {
+func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 int32) int32 {
 	// Draws the radio button a1 of the draw data a2 with images (at the position of the window
 	// plus the point of the images at 60, of any): its background image (at 24, of the disabled one
 	// at 48 for no flag 8 at 4 of the window), then the selected image (at 56) for the flag 4 at 0
@@ -143,12 +128,12 @@ func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 C.int) C.int {
 	if uint32(AsWindowP(win).Flags)&0x2000 == 0x2000 {
 		nox_draw_enableTextSmoothing_43F670(1)
 	}
-	text := &(*C.nox_window_data)(d).text[0]
+	text := &(*nox_window_data)(d).text[0]
 	if *(*uint32)(AsWindowP(win).WidgetData) != 0 {
 		w := int32(uint32(AsWindowP(win).SizeVal.X))
 		y += int32(uint32(AsWindowP(win).SizeVal.Y) / 2)
 		x += w / 2
-		var sw C.int
+		var sw int32
 		nox_xxx_drawGetStringSize_43F840(asWindowDataP(d).FontPtr, text, &sw, nil, 0)
 		if asWindowDataP(d).TextColorVal != 0x80000000 {
 			nox_xxx_drawSetTextColor_434390(int(int32(asWindowDataP(d).TextColorVal)))
@@ -170,8 +155,7 @@ func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_wndScrollBoxDraw_4B5540
-func nox_xxx_wndScrollBoxDraw_4B5540(a1, a2 C.int) C.int {
+func nox_xxx_wndScrollBoxDraw_4B5540(a1, a2 int32) int32 {
 	// Draws the scroll box a1 of the draw data a2 with no images: its border (of the highlight
 	// color at 36) for the flag 8 at 4 of the window and the flag 2 at 0 of the draw data, its
 	// background inside it (of the background color at 20, of the disabled one at 44 for no flag

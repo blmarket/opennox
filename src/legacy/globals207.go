@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t nox_xxx_minimap_587000_149232;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,46 +11,43 @@ import (
 
 // drawLines draws the lines between the points (each from the previous one), of the result of the
 // last one.
-func drawLines(pts ...[2]C.int) C.int {
+func drawLines(pts ...[2]int32) int32 {
 	var res int
 	for i := 1; i < len(pts); i++ {
 		nox_client_drawAddPoint_49F500(int(pts[i-1][0]), int(pts[i-1][1]))
 		nox_client_drawAddPoint_49F500(int(pts[i][0]), int(pts[i][1]))
 		res = nox_client_drawLineFromPoints_49E4B0()
 	}
-	return C.int(res)
+	return int32(res)
 }
 
-//export sub_4733B0
-func sub_4733B0(a1 *C.uint32_t) C.int {
+func sub_4733B0(a1 *uint32) int32 {
 	// The lines of the shape of a hook at the point a1.
-	p := (*C.int2)(unsafe.Pointer(a1))
+	p := (*int2)(unsafe.Pointer(a1))
 	x, y := p.field_0, p.field_4
-	return drawLines([2]C.int{x - 2, y + 4}, [2]C.int{x - 2, y - 4}, [2]C.int{x + 2, y - 4}, [2]C.int{x + 2, y}, [2]C.int{x - 2, y})
+	return drawLines([2]int32{x - 2, y + 4}, [2]int32{x - 2, y - 4}, [2]int32{x + 2, y - 4}, [2]int32{x + 2, y}, [2]int32{x - 2, y})
 }
 
-//export sub_473420
-func sub_473420(a1 *C.uint32_t) C.int {
+func sub_473420(a1 *uint32) int32 {
 	// The lines of the shape of a crown at the point a1.
-	p := (*C.int2)(unsafe.Pointer(a1))
+	p := (*int2)(unsafe.Pointer(a1))
 	x, y := p.field_0, p.field_4
-	return drawLines([2]C.int{x - 4, y + 6}, [2]C.int{x - 6, y - 6}, [2]C.int{x - 2, y}, [2]C.int{x, y - 6},
-		[2]C.int{x + 2, y}, [2]C.int{x + 6, y - 6}, [2]C.int{x + 4, y + 6}, [2]C.int{x - 4, y + 6})
+	return drawLines([2]int32{x - 4, y + 6}, [2]int32{x - 6, y - 6}, [2]int32{x - 2, y}, [2]int32{x, y - 6},
+		[2]int32{x + 2, y}, [2]int32{x + 6, y - 6}, [2]int32{x + 4, y + 6}, [2]int32{x - 4, y + 6})
 }
 
-//export sub_4730D0
-func sub_4730D0(a1 *C.int2, a2 C.uchar, a3 C.int) C.int {
+func sub_4730D0(a1 *int2, a2 uint8, a3 int32) int32 {
 	// The lines of the shape of the kind a2 (of 0 to 10, of 1 or 2 lines; else none, of the
 	// result a2) of the size a3 at the point a1, of the color at 956 of 0x85B3FC, of a zoom of the
 	// minimap (at 149232, unsigned) of 2000 at most. Else a pixel of the color, of the result 0.
-	cl := C.int(memmap.Uint32(0x85B3FC, 956))
+	cl := int32(memmap.Uint32(0x85B3FC, 956))
 	if uint32(nox_xxx_minimap_587000_149232) > 2000 {
 		nox_client_drawSetColor_434460(int(cl))
 		nox_client_drawPixel_49EFA0(int(a1.field_0), int(a1.field_4))
 		return 0
 	}
 	x, y, s, h := a1.field_0, a1.field_4, a3, a3/2
-	line := func(x1, y1, x2, y2 C.int) C.int {
+	line := func(x1, y1, x2, y2 int32) int32 {
 		return sub_473380(x1, y1, x2, y2, cl)
 	}
 	switch a2 {
@@ -91,16 +83,15 @@ func sub_4730D0(a1 *C.int2, a2 C.uchar, a3 C.int) C.int {
 		line(x, y, x+h, y+h)
 		return line(x, y+s, x+h, y+h)
 	}
-	return C.int(a2)
+	return int32(a2)
 }
 
-//export nox_xxx_spriteDrawCircleMB_4C32A0
-func nox_xxx_spriteDrawCircleMB_4C32A0(a1, a2, a3, a4 C.int) C.int {
+func nox_xxx_spriteDrawCircleMB_4C32A0(a1, a2, a3, a4 int32) int32 {
 	// A circle (of the alpha enabled) of the color a4 at the point (a1, a2), of 16 lines between
 	// the points of the table at 192088 of 0x587000 (of pairs of words of 128 bytes, of 16 per unit
 	// of the radius a3, unsigned).
-	pt := func(off uintptr) (C.int, C.int) {
-		return C.int((uint32(a3) * memmap.Uint32(0x587000, off)) >> 4), C.int((uint32(a3) * memmap.Uint32(0x587000, off+4)) >> 4)
+	pt := func(off uintptr) (int32, int32) {
+		return int32((uint32(a3) * memmap.Uint32(0x587000, off)) >> 4), int32((uint32(a3) * memmap.Uint32(0x587000, off+4)) >> 4)
 	}
 	x0, y0 := pt(192088)
 	nox_client_drawSetColor_434460(int(a4))

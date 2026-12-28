@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -10,8 +9,7 @@ import (
 // Functions that set the targets of spells and the traps of the GUI of the client, and count the
 // teams, ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_guiSpellTargetClickSet_45D9D0
-func nox_xxx_guiSpellTargetClickSet_45D9D0(a1 C.int) C.int {
+func nox_xxx_guiSpellTargetClickSet_45D9D0(a1 int32) int32 {
 	// Sets the spell a1 to target (at 1047916), unless there is one.
 	if memmap.Uint32(0x5D4594, 1047916) != 0 {
 		return 0
@@ -24,8 +22,7 @@ func nox_xxx_guiSpellTargetClickSet_45D9D0(a1 C.int) C.int {
 	return 1
 }
 
-//export nox_client_trapSetSelect_4604B0
-func nox_client_trapSetSelect_4604B0(a1 C.int) C.int {
+func nox_client_trapSetSelect_4604B0(a1 int32) int32 {
 	// Selects the trap a1 (of 3, of 40 bytes, at 1047940).
 	if a1 < 0 || a1 >= 3 {
 		return a1
@@ -35,10 +32,9 @@ func nox_client_trapSetSelect_4604B0(a1 C.int) C.int {
 	return 5 * a1
 }
 
-//export sub_417DE0
-func sub_417DE0() C.char {
+func sub_417DE0() int8 {
 	// The count of the teams of a value at 60.
-	var n C.char
+	var n int8
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
 		if asTeamP(unsafe.Pointer(t)).Ind60() != 0 {
 			n++

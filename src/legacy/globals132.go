@@ -1,14 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t dword_5d4594_1098620;
-extern uint32_t dword_5d4594_1098616;
-extern uint32_t dword_5d4594_1047936;
-extern uint32_t dword_5d4594_1047932;
-extern nox_window_yyy nox_windows_arr_1093036[7];
-*/
-import "C"
 import "github.com/opennox/opennox/v1/common/memmap"
 
 // Functions of the messages of the trades, spells and abilities of the client, the marks of the
@@ -16,16 +7,14 @@ import "github.com/opennox/opennox/v1/common/memmap"
 // shows and hides of the windows of the characters, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export sub_479820
-func sub_479820(a1 C.int, a2 C.short) C.int {
+func sub_479820(a1 int32, a2 int16) int32 {
 	// Sends the trade a2 (0xC9, 26), and resets the trade (at 1098620).
 	res := sub_479840(a2)
 	dword_5d4594_1098620 = 0
 	return res
 }
 
-//export sub_479690
-func sub_479690(a1 C.int, a2, a3 C.short, a4 C.int) C.int {
+func sub_479690(a1 int32, a2, a3 int16, a4 int32) int32 {
 	// Resets the sale (at 1098616), and sends the accept of a2 for a4 of 1, or the sale of a3 of
 	// a4 (as a byte) for others than 0.
 	dword_5d4594_1098616 = 0
@@ -35,23 +24,21 @@ func sub_479690(a1 C.int, a2, a3 C.short, a4 C.int) C.int {
 	case 1:
 		return nox_client_tradeXxxSellAccept_4796D0(a2)
 	}
-	return sub_479700(a3, C.char(a4))
+	return sub_479700(a3, int8(a4))
 }
 
-//export nox_xxx_guiSpellTargetClickCheckSend_45DBB0
 func nox_xxx_guiSpellTargetClickCheckSend_45DBB0() {
 	// Sends the spell (at 1047916, of the byte at 1047924) of the target of the click, if any, and
 	// resets it.
 	if memmap.Uint32(0x5D4594, 1047916) != 0 {
-		nox_xxx_clientSendSpell_45DB20((*C.char)(memmap.PtrOff(0x5D4594, 1047916)), 1, C.char(memmap.Uint8(0x5D4594, 1047924)))
+		nox_xxx_clientSendSpell_45DB20((*int8)(memmap.PtrOff(0x5D4594, 1047916)), 1, int8(memmap.Uint8(0x5D4594, 1047924)))
 		*memmap.PtrUint32(0x5D4594, 1047916) = 0
 	}
 }
 
-//export sub_4611B0
-func sub_4611B0() C.int {
+func sub_4611B0() int32 {
 	// Sends the ability (at 1047936), if any, and resets it (and the one at 1047932).
-	res := C.int(dword_5d4594_1047936)
+	res := int32(dword_5d4594_1047936)
 	if res != 0 {
 		res = nox_xxx_clientSendAbil_45DAF0(res)
 		dword_5d4594_1047936 = 0
@@ -60,7 +47,6 @@ func sub_4611B0() C.int {
 	return res
 }
 
-//export sub_460630
 func sub_460630() {
 	// Marks the sequence of the inputs (at 1049492), unless of the flag at 1049476.
 	if memmap.Uint32(0x5D4594, 1049476) == 0 {
@@ -68,28 +54,25 @@ func sub_460630() {
 	}
 }
 
-//export sub_431380
 func sub_431380() {
 	// Frees the buffers (at 1193348 and 1193360) of the maps.
 	sub_488BA0()
 	sub_4896E0()
 }
 
-//export sub_470D20
-func sub_470D20(a1, a2 C.int) C.int {
+func sub_470D20(a1, a2 int32) int32 {
 	// Sets the fields 1 and 2 of the window 4 of the array to a1 and a2, and the timeout of the
 	// key 17 for them different.
 	res := a1
-	nox_windows_arr_1093036[4].field_1 = C.uint32_t(a1)
-	nox_windows_arr_1093036[4].field_2 = C.uint32_t(a2)
+	nox_windows_arr_1093036[4].field_1 = uint32(a1)
+	nox_windows_arr_1093036[4].field_2 = uint32(a2)
 	if a1 != a2 {
-		res = C.int(nox_xxx_setKeybTimeout_4160D0(17))
+		res = int32(nox_xxx_setKeybTimeout_4160D0(17))
 	}
 	return res
 }
 
-//export sub_48D4B0
-func sub_48D4B0(a1 C.int) C.int {
+func sub_48D4B0(a1 int32) int32 {
 	// Sets the mode (at 1197304) to a1, and shows the window of the characters for 1, or hides it.
 	*memmap.PtrUint32(0x5D4594, 1197304) = uint32(a1)
 	if a1 == 1 {

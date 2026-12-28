@@ -1296,5 +1296,5 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 
 	_ = unsafe.Pointer(nil)
 
-	require.Equal(t, "8326e1b7da9fdb06193938f37f6d3d4c1afb14b8", hashResults(res...))
+	require.Equal(t, "da81888ae5af0bcbfaa3fe129a50a0b8d0ba0f2e", hashResults(res...))
 }

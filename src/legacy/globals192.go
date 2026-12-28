@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -10,8 +9,7 @@ import (
 // Functions of the checks of the joins of the players, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export sub_40AA70
-func sub_40AA70(pl *nox_playerInfo) C.int {
+func sub_40AA70(pl *nox_playerInfo) int32 {
 	// Whether the player pl (or none) can join. Of the flag 4096, of fewer than 6 playing. Of the
 	// flag 0x100 at 3680, not unless of the flag at 3508. Of the teams (of sub_40A740, or the flag
 	// 0x8000): not of no team (at 2068), and of a team of no active team (of its value at 60), not

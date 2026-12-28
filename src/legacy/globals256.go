@@ -1,45 +1,12 @@
 package legacy
 
-/*
-#include "defs.h"
-int sub_466E20(uint32_t* a1);
-extern uint32_t nox_wnd_briefing_831232;
-extern uint32_t dword_5d4594_831260;
-extern uint32_t dword_5d4594_832484;
-extern uint32_t dword_5d4594_832492;
-extern uint32_t dword_5d4594_832496;
-extern uint32_t dword_5d4594_832500;
-extern uint32_t dword_5d4594_832504;
-extern uint32_t dword_5d4594_832508;
-extern uint32_t dword_5d4594_832512;
-extern uint32_t dword_5d4594_832516;
-extern uint32_t dword_5d4594_832520;
-extern uint32_t dword_5d4594_832524;
-extern uint32_t dword_5d4594_832528;
-extern uint32_t dword_5d4594_832532;
-extern uint32_t dword_5d4594_832536;
-extern uint32_t dword_5d4594_1049976;
-extern uint32_t dword_5d4594_1049992;
-extern uint32_t dword_5d4594_1049996;
-extern uint32_t dword_5d4594_1062480;
-extern uint32_t dword_5d4594_1062492;
-extern uint32_t dword_5d4594_1062496;
-extern uint32_t dword_5d4594_1062528;
-extern uint32_t dword_5d4594_1062524;
-extern uint32_t dword_5d4594_1096276;
-extern uint32_t dword_5d4594_1096272;
-extern uint32_t dword_5d4594_1096284;
-extern uint32_t dword_5d4594_1096280;
-*/
-import "C"
 import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
-//export sub_4624D0
-func sub_4624D0(a1 C.int) C.int {
+func sub_4624D0(a1 int32) int32 {
 	// Removal of the item a1 from the inventory of the client (and deletion of its sprite; and if
 	// it is the equipped weapon or its ammo, unequipping of the weapon or switching to the
 	// secondary weapon).
@@ -50,73 +17,71 @@ func sub_4624D0(a1 C.int) C.int {
 	p := intPtr(v2)
 	v3 := unsafe.Pointer(sub_461EF0(a1))
 	if v3 == nil {
-		return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
+		return int32(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 	}
-	cell := *(**C.nox_inventory_cell_t)(v3)
+	cell := *(**nox_inventory_cell_t)(v3)
 	cell.field_132 = 0
-	if dword_5d4594_1062492 != C.uint32_t(v2) {
+	if dword_5d4594_1062492 != uint32(v2) {
 		if nox_xxx_ammoCheck_415880(int(AsDrawableP(p).TypeIDVal))&0xC != 0 && dword_5d4594_1062480 != 0 {
-			alt := (*C.nox_inventory_cell_t)(intPtr(C.int(dword_5d4594_1062480)))
+			alt := (*nox_inventory_cell_t)(intPtr(int32(dword_5d4594_1062480)))
 			if nox_xxx_ammoCheck_415880(int(AsDrawableP(unsafe.Pointer(alt.field_0)).TypeIDVal)) == 2 {
 				alt.field_136 = 0
 				nox_xxx_clientSetAltWeapon_461550(0)
 			}
 		}
-		return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
+		return int32(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 	}
 	dword_5d4594_1062492 = 0
 	if dword_5d4594_1062480 != 0 {
-		alt := (*C.nox_inventory_cell_t)(intPtr(C.int(dword_5d4594_1062480)))
-		dword_5d4594_1062496 = C.uint32_t(AsDrawableP(p).NetCode32)
+		alt := (*nox_inventory_cell_t)(intPtr(int32(dword_5d4594_1062480)))
+		dword_5d4594_1062496 = uint32(AsDrawableP(p).NetCode32)
 		w := unsafe.Pointer(alt.field_0)
 		AsDrawableP(w).NetCode32 = uint32(alt.field_4)
-		nox_xxx_clientEquip_4623B0(C.int(uintptr(w)))
+		nox_xxx_clientEquip_4623B0(int32(uintptr(w)))
 	} else {
-		nox_xxx_clientSetAltWeapon_461550(C.int(uintptr(unsafe.Pointer(cell))))
+		nox_xxx_clientSetAltWeapon_461550(int32(uintptr(unsafe.Pointer(cell))))
 		cell.field_136 = 1
 	}
-	return C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
+	return int32(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(p)))
 }
 
-//export sub_4505E0
-func sub_4505E0() C.int {
+func sub_4505E0() int32 {
 	// Destruction of the window of the briefing and deletion of its sprites.
 	if p, _ := ctestvar_dword_5d4594_831236(); *(*uint32)(p) != 0 {
-		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(intPtr(C.int(*(*uint32)(p)))))
+		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(intPtr(int32(*(*uint32)(p)))))
 		*(*uint32)(p) = 0
 		nox_wnd_briefing_831232 = 0
 	}
 	dword_5d4594_831260 = 0
 	dword_5d4594_832484 = 0
-	for _, g := range []*C.uint32_t{
+	for _, g := range []*uint32{
 		&dword_5d4594_832504, &dword_5d4594_832492, &dword_5d4594_832500,
 		&dword_5d4594_832496, &dword_5d4594_832508, &dword_5d4594_832512,
 		&dword_5d4594_832516, &dword_5d4594_832520, &dword_5d4594_832524,
 		&dword_5d4594_832528, &dword_5d4594_832532,
 	} {
 		if *g != 0 {
-			nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(C.int(*g))))
+			nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(int32(*g))))
 		}
 		*g = 0
 	}
-	res := C.int(dword_5d4594_832536)
+	res := int32(dword_5d4594_832536)
 	if res != 0 {
-		res = C.int(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(res))))
+		res = int32(nox_xxx_spriteDelete_45A4B0((*nox_drawable)(intPtr(res))))
 	}
 	dword_5d4594_832536 = 0
 	return res
 }
 
-//export sub_466C40
-func sub_466C40(a1 C.int) C.int {
+func sub_466C40(a1 int32) int32 {
 	// Creation of the 3 buttons of the inventory (journal, stats and close) in the window a1.
 	type btn struct {
 		dst        *uint32
 		img, lit   uint32
-		x, y, w, h C.int
+		x, y, w, h int32
 		id         int
 	}
-	// Pointer-free overlay of C.nox_window_data (332 bytes) so synthetic test handles and
+	// Pointer-free overlay of nox_window_data (332 bytes) so synthetic test handles and
 	// scribbled stack buffers never expose non-pointer integers to Go's 32-bit GC.
 	type windowDataRaw256 struct {
 		_        [8]byte
@@ -131,7 +96,7 @@ func sub_466C40(a1 C.int) C.int {
 		ImgPY    int32
 		_        [264]byte
 	}
-	var _ = [1]struct{}{}[unsafe.Sizeof(C.nox_window_data{})-unsafe.Sizeof(windowDataRaw256{})]
+	var _ = [1]struct{}{}[unsafe.Sizeof(nox_window_data{})-unsafe.Sizeof(windowDataRaw256{})]
 	var buf windowDataRaw256
 	for _, b := range []btn{
 		{(*uint32)(&dword_5d4594_1062528), 0, uint32(dword_5d4594_1049976), 243, 170, 34, 34, 9105},
@@ -146,26 +111,25 @@ func sub_466C40(a1 C.int) C.int {
 			ImgPX:    int32(-b.x),
 			ImgPY:    int32(-b.y),
 		}
-		w := nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(intPtr(a1)), 1161, b.x, b.y, b.w, b.h, (*C.nox_window_data)(unsafe.Pointer(&buf)))
+		w := nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(intPtr(a1)), 1161, b.x, b.y, b.w, b.h, (*nox_window_data)(unsafe.Pointer(&buf)))
 		*b.dst = uint32(uintptr(unsafe.Pointer(w)))
 		if w == nil {
 			return 0
 		}
 		nox_xxx_wndSetID_46B080(w, b.id)
-		nox_gui_winSetFunc96_46B070(w, unsafe.Pointer(C.sub_466E20))
+		nox_gui_winSetFunc96_46B070(w, cptr_sub_466E20)
 	}
 	return 1
 }
 
-//export sub_472310
-func sub_472310() *C.uchar {
+func sub_472310() *uint8 {
 	// Update of the counts and of the drawable of the ammo of the meters of the client.
-	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(C.int(dword_5d4594_1096276)))
-	*memmap.PtrUint16(0x5D4594, 1090848) = uint16(sub_467850(C.int(dword_5d4594_1096272)))
-	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(C.int(dword_5d4594_1096276)))
+	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(int32(dword_5d4594_1096276)))
+	*memmap.PtrUint16(0x5D4594, 1090848) = uint16(sub_467850(int32(dword_5d4594_1096272)))
+	*memmap.PtrUint16(0x5D4594, 1091384) = uint16(sub_467850(int32(dword_5d4594_1096276)))
 	dr := memmap.PtrOff(0x5D4594, 1090316)
 	t0 := memmap.Uint32(0x5D4594, 1096268)
-	if c := uint16(sub_467850(C.int(t0))); c != 0 {
+	if c := uint16(sub_467850(int32(t0))); c != 0 {
 		*memmap.PtrUint16(0x5D4594, 1090312) = c
 		if th := nox_get_thing(int(int32(t0))); th != nil {
 			nox_drawable_link_thing((*nox_drawable)(dr), int(th.field_1c))
@@ -173,14 +137,14 @@ func sub_472310() *C.uchar {
 			*memmap.PtrUint32(0x5D4594, 1090308) = t0
 			res := *memmap.PtrUint32(0x5D4594, 1090436) | 0x40000000
 			*memmap.PtrUint32(0x5D4594, 1090436) = res
-			return (*C.uchar)(intPtr(C.int(res)))
+			return (*uint8)(intPtr(int32(res)))
 		}
 		*memmap.PtrUint32(0x5D4594, 1090296) = 0
 		*memmap.PtrUint32(0x5D4594, 1090308) = t0
 		return nil
 	}
 	t1 := uint32(dword_5d4594_1096284)
-	if c := uint16(sub_467850(C.int(t1))); c != 0 {
+	if c := uint16(sub_467850(int32(t1))); c != 0 {
 		*memmap.PtrUint16(0x5D4594, 1090312) = c
 		if th := nox_get_thing(int(int32(t1))); th != nil {
 			nox_drawable_link_thing((*nox_drawable)(dr), int(th.field_1c))
@@ -190,10 +154,10 @@ func sub_472310() *C.uchar {
 			*memmap.PtrUint32(0x5D4594, 1090296) = 0
 		}
 		*memmap.PtrUint32(0x5D4594, 1090308) = t1
-		return (*C.uchar)(intPtr(C.int(t1)))
+		return (*uint8)(intPtr(int32(t1)))
 	}
 	t2 := uint32(dword_5d4594_1096280)
-	c := uint16(sub_467850(C.int(t2)))
+	c := uint16(sub_467850(int32(t2)))
 	*memmap.PtrUint16(0x5D4594, 1090312) = c
 	if c != 0 {
 		if th := nox_get_thing(int(int32(t2))); th != nil {
@@ -202,7 +166,7 @@ func sub_472310() *C.uchar {
 			*memmap.PtrUint32(0x5D4594, 1090308) = t2
 			res := *memmap.PtrUint32(0x5D4594, 1090436) | 0x40000000
 			*memmap.PtrUint32(0x5D4594, 1090436) = res
-			return (*C.uchar)(intPtr(C.int(res)))
+			return (*uint8)(intPtr(int32(res)))
 		}
 		*memmap.PtrUint32(0x5D4594, 1090296) = 0
 		*memmap.PtrUint32(0x5D4594, 1090308) = t2
@@ -213,44 +177,43 @@ func sub_472310() *C.uchar {
 	return nil
 }
 
-//export sub_48E6A0
-func sub_48E6A0(a1 C.char, a2, a3 *C.nox_chat_bubble_t, a4, a5 *C.int) *C.int {
+func sub_48E6A0(a1 int8, a2, a3 *nox_chat_bubble_t, a4, a5 *int32) *int32 {
 	// Coordinates a4, a5 of the chat bubble a2 next to the chat bubble a3 in the direction a1.
-	gap := C.int(2 * nox_xxx_guiFontHeightMB_43F320(nil))
+	gap := int32(2 * nox_xxx_guiFontHeightMB_43F320(nil))
 	switch uint8(a1) {
 	case 1:
-		*a4 = C.int(a3.x) - C.int(a2.width) - gap
-		*a5 = C.int(a3.y) - C.int(a2.height) - gap
-		return (*C.int)(intPtr(gap))
+		*a4 = int32(a3.x) - int32(a2.width) - gap
+		*a5 = int32(a3.y) - int32(a2.height) - gap
+		return (*int32)(intPtr(gap))
 	case 2:
-		*a4 = gap + C.int(a3.x) + C.int(a3.width)
-		*a5 = C.int(a3.y) - C.int(a2.height) - gap
+		*a4 = gap + int32(a3.x) + int32(a3.width)
+		*a5 = int32(a3.y) - int32(a2.height) - gap
 		return a5
 	case 4:
-		*a4 = C.int(a3.x) - C.int(a2.width) - gap
-		*a5 = gap + C.int(a3.y) + C.int(a3.height)
+		*a4 = int32(a3.x) - int32(a2.width) - gap
+		*a5 = gap + int32(a3.y) + int32(a3.height)
 		return a5
 	case 8:
-		*a4 = gap + C.int(a3.x) + C.int(a3.width)
-		*a5 = gap + C.int(a3.y) + C.int(a3.height)
+		*a4 = gap + int32(a3.x) + int32(a3.width)
+		*a5 = gap + int32(a3.y) + int32(a3.height)
 		return a5
 	case 0x10:
-		*a4 = C.int(a2.x)
-		*a5 = C.int(a3.y) - C.int(a2.height) - gap
+		*a4 = int32(a2.x)
+		*a5 = int32(a3.y) - int32(a2.height) - gap
 		return a5
 	case 0x20:
-		*a4 = C.int(a2.x)
-		*a5 = gap + C.int(a3.y) + C.int(a3.height)
+		*a4 = int32(a2.x)
+		*a5 = gap + int32(a3.y) + int32(a3.height)
 		return a5
 	case 0x40:
-		*a4 = C.int(a3.x) - C.int(a2.width) - gap
-		*a5 = C.int(a2.y)
+		*a4 = int32(a3.x) - int32(a2.width) - gap
+		*a5 = int32(a2.y)
 		return a4
 	case 0x80:
-		*a4 = gap + C.int(a3.x) + C.int(a3.width)
-		*a5 = C.int(a2.y)
+		*a4 = gap + int32(a3.x) + int32(a3.width)
+		*a5 = int32(a2.y)
 		return a5
 	default:
-		return (*C.int)(intPtr(gap))
+		return (*int32)(intPtr(gap))
 	}
 }

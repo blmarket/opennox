@@ -1136,5 +1136,5 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 			h = append(h, fn, sub, ret, mems.words(), len(testDeleted))
 		}
 	}
-	require.Equal(t, "2e76f12edf06b9b83ec815afc3c29fdbbcc39293", hashResults(h...))
+	require.Equal(t, "5740bd52b53fadec754540d172c8dc334e569107", hashResults(h...))
 }

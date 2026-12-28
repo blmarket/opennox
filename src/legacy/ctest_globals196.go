@@ -2,11 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-extern uint32_t dword_5d4594_1568308;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -16,21 +11,21 @@ func ctestvar_dword_5d4594_1568308() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_4F2960(a1 int32) int32 {
-	return int32(C.sub_4F2960(C.int(a1)))
+	return sub_4F2960(a1)
 }
 
 func ctest_nox_xxx_setSomePoisonData_4EEA90(a1 int32, a2 int32) {
-	C.nox_xxx_setSomePoisonData_4EEA90(C.int(a1), C.int(a2))
+	nox_xxx_setSomePoisonData_4EEA90(a1, a2)
 }
 
 func ctest_nox_xxx_inventoryPutImpl_4F3070(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int32) {
-	C.nox_xxx_inventoryPutImpl_4F3070((*C.nox_object_t)(a1), (*C.nox_object_t)(a2), C.int(a3))
+	nox_xxx_inventoryPutImpl_4F3070((*nox_object_t)(a1), (*nox_object_t)(a2), a3)
 }
 
 func ctest_nox_xxx_rewardAbilityBook_4F0C70(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_rewardAbilityBook_4F0C70(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_rewardAbilityBook_4F0C70(a1))
 }
 
 func ctest_nox_xxx_playerRespawnItem_4EF750(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 int32, a5 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_playerRespawnItem_4EF750((*C.nox_object_t)(a1), (*C.char)(a2), (*C.int)(a3), C.int(a4), C.int(a5)))
+	return unsafe.Pointer(nox_xxx_playerRespawnItem_4EF750((*nox_object_t)(a1), (*int8)(a2), (*int32)(a3), a4, a5))
 }

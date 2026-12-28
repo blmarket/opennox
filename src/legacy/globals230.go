@@ -1,15 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include "client__gui__window.h"
-int nox_xxx_wndEditProc_487D70(nox_window* a1, int a2, int a3, int a4);
-int nox_xxx_wndEditDrawNoImage_488160(int a1, int a2);
-int nox_xxx_wndEditDrawWithImage_488870(int a1, int a2);
-int sub_4CAFF0(uint32_t* a1, uint32_t* a2);
-int sub_4CB1A0(uint32_t* a1, int a2);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -21,8 +11,7 @@ import (
 // creation of the buttons of the scroll boxes, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export nox_xxx_wndEdit_488830
-func nox_xxx_wndEdit_488830(a1 C.int) C.int {
+func nox_xxx_wndEdit_488830(a1 int32) int32 {
 	// Sets the functions of the entry field a1 (of any, of 0 for none): its proc, its draw (of
 	// images for its flag 0x80 at 4, of its low byte as signed; of no images otherwise) and no
 	// tooltip.
@@ -30,15 +19,14 @@ func nox_xxx_wndEdit_488830(a1 C.int) C.int {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := unsafe.Pointer(C.nox_xxx_wndEditDrawNoImage_488160)
+	draw := cptr_nox_xxx_wndEditDrawNoImage_488160
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = unsafe.Pointer(C.nox_xxx_wndEditDrawWithImage_488870)
+		draw = cptr_nox_xxx_wndEditDrawWithImage_488870
 	}
-	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), unsafe.Pointer(C.nox_xxx_wndEditProc_487D70), draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_nox_xxx_wndEditProc_487D70, draw, nil))
 }
 
-//export sub_4CAFB0
-func sub_4CAFB0(a1 C.int) C.int {
+func sub_4CAFB0(a1 int32) int32 {
 	// Sets the functions of the progress bar a1 (of any, of 0 for none): no proc, its draw (of
 	// images for its flag 0x80 at 4, of its low byte as signed; of no images otherwise) and no
 	// tooltip.
@@ -46,15 +34,14 @@ func sub_4CAFB0(a1 C.int) C.int {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := unsafe.Pointer(C.sub_4CAFF0)
+	draw := cptr_sub_4CAFF0
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = unsafe.Pointer(C.sub_4CB1A0)
+		draw = cptr_sub_4CB1A0
 	}
-	return C.int(nox_window_set_all_funcs_go((*nox_window)(win), nil, draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), nil, draw, nil))
 }
 
-//export nox_xxx_wndScrollBoxButtonCreate_4B5640
-func nox_xxx_wndScrollBoxButtonCreate_4B5640(a1, a2, a3 C.int) C.int {
+func nox_xxx_wndScrollBoxButtonCreate_4B5640(a1, a2, a3 int32) int32 {
 	// Creates the button of the scroll box a1 (of its flags a2, of the flag 0x10 of the hidden
 	// windows cleared and the flags 4 and 8 of the draggable and enabled ones set, and of its draw
 	// data a3), as a child at its origin: of a draw data (zeroed) of the window a1 at 16, of the
@@ -101,9 +88,9 @@ func nox_xxx_wndScrollBoxButtonCreate_4B5640(a1, a2, a3 C.int) C.int {
 	}
 	var btn *nox_window
 	if uint8(asWindowDataP(src).Style)&0x10 != 0 {
-		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, 10, C.int(uint32(AsWindowP(win).SizeVal.Y)), (*C.nox_window_data)(d))
+		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, 10, int32(uint32(AsWindowP(win).SizeVal.Y)), (*nox_window_data)(d))
 	} else {
-		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, C.int(uint32(AsWindowP(win).SizeVal.X)), 10, (*C.nox_window_data)(d))
+		btn = nox_gui_newButtonOrCheckbox_4A91A0((*nox_window)(win), status, 0, 0, int32(uint32(AsWindowP(win).SizeVal.X)), 10, (*nox_window_data)(d))
 	}
-	return C.int(uintptr(unsafe.Pointer(btn)))
+	return int32(uintptr(unsafe.Pointer(btn)))
 }

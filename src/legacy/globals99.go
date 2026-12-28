@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -16,8 +15,7 @@ import (
 // lowByte is v of the low byte b.
 func lowByte(v uint32, b uint8) uint32 { return v&^0xFF | uint32(b) }
 
-//export nox_xxx_unitUnFreeze_4E7A60
-func nox_xxx_unitUnFreeze_4E7A60(obj *nox_object_t, a2 C.int) C.char {
+func nox_xxx_unitUnFreeze_4E7A60(obj *nox_object_t, a2 int32) int8 {
 	// Unfreezes the unit (of the bit 2 at 16): a player, unless of the freeze of the players (at
 	// 1567712) for a2 of 0, of its report and its frozen slaves (of 0x80 at 1440 of their data),
 	// and a monster, of the pop of its action, unless dead. Its result is the last value of the C
@@ -25,16 +23,16 @@ func nox_xxx_unitUnFreeze_4E7A60(obj *nox_object_t, a2 C.int) C.char {
 	p := unsafe.Pointer(obj)
 	v := uint32(AsObjectP(p).ObjFlags)
 	if v&2 == 0 {
-		return C.char(v)
+		return int8(v)
 	}
 	if uint8(AsObjectP(p).ObjClass)&4 != 0 {
 		v = lowByte(v, memmap.Uint8(0x5D4594, 1567712))
 		if memmap.Uint32(0x5D4594, 1567712) != 0 && a2 == 0 {
-			return C.char(v)
+			return int8(v)
 		}
 		*memmap.PtrUint32(0x5D4594, 1567712) = 0
 		AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) & 0xFFFFFFFD)
-		v = lowByte(v, uint8(nox_xxx_netReportPlrStatus_4D8270(C.int(uintptr(p)))))
+		v = lowByte(v, uint8(nox_xxx_netReportPlrStatus_4D8270(int32(uintptr(p)))))
 		for i := unsafe.Pointer(AsObjectP(p).Field129); i != nil; i = unsafe.Pointer(AsObjectP(i).Field128) {
 			if uint8(AsObjectP(i).ObjClass)&2 == 0 {
 				continue
@@ -55,5 +53,5 @@ func nox_xxx_unitUnFreeze_4E7A60(obj *nox_object_t, a2 C.int) C.char {
 			v = lowByte(v, uint8(nox_xxx_monsterPopAction_50A160(obj)))
 		}
 	}
-	return C.char(v)
+	return int8(v)
 }

@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_2.h"
-*/
-import "C"
-
 import (
 	"math"
 	"unsafe"
@@ -14,8 +9,7 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_firewalkTick_52ED40
-func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
+func nox_xxx_firewalkTick_52ED40(raw *float32) int32 {
 	p := unsafe.Pointer(raw)
 	dst := unsafe.Pointer(asDurSpell(p).Target48)
 	if dst == nil || uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 {
@@ -52,9 +46,9 @@ func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 		index := nox_common_randomInt_415FA0(0, maxSize)
 		id := memmap.Uint32(0x5D4594, base+uintptr(index*4))
 		if flame := nox_xxx_newObjectWithTypeInd_4E3450(int(id)); flame != nil {
-			nox_xxx_createAt_4DAA50(flame, nil, C.float(at.X), C.float(at.Y))
-			nox_xxx_audCreate_501A30(46, (*C.float2)(unsafe.Pointer(&at)), 0, 0)
-			nox_xxx_unitSetDecayTime_511660(flame, C.int(25*gameFPS()))
+			nox_xxx_createAt_4DAA50(flame, nil, float32(at.X), float32(at.Y))
+			nox_xxx_audCreate_501A30(46, (*float2)(unsafe.Pointer(&at)), 0, 0)
+			nox_xxx_unitSetDecayTime_511660(flame, int32(25*gameFPS()))
 		}
 		// The original trail only interpolates diagonal steps.
 		if d := at.Sub(*prev); d.X != 0 && d.Y != 0 {
@@ -66,8 +60,7 @@ func nox_xxx_firewalkTick_52ED40(raw *C.float) C.int {
 	return 0
 }
 
-//export sub_52EF30
-func sub_52EF30(id C.int) C.int {
+func sub_52EF30(id int32) int32 {
 	type staffFlagsUse372 struct {
 		_     [96]byte
 		Flags uint8
@@ -84,7 +77,7 @@ func sub_52EF30(id C.int) C.int {
 	asDurSpell(p).Field72 = int32(uint32(asDurSpell(p).Field72)&0xffff0000 | uint32(uint16(AsObjectP(src).Direction1)))
 	pos := AsObjectP(src).PosVec
 	if charge := GetServer().S().NewObjectByTypeID("ForceOfNatureCharge"); charge != nil {
-		nox_xxx_createAt_4DAA50(asObjectC(charge), nil, C.float(pos.X), C.float(pos.Y))
+		nox_xxx_createAt_4DAA50(asObjectC(charge), nil, float32(pos.X), float32(pos.Y))
 		asDurSpell(p).Field76 = uintptr(uint32(uintptr(charge.CObj())))
 	}
 	return 0
@@ -104,8 +97,7 @@ func deathBallOffset(src unsafe.Pointer) float64 {
 	}
 }
 
-//export sub_52EFD0
-func sub_52EFD0(id C.int) C.int {
+func sub_52EFD0(id int32) int32 {
 	p := intPtr(id)
 	src := unsafe.Pointer(asDurSpell(p).Caster16)
 	caster := (*nox_object_t)(src)
@@ -139,7 +131,7 @@ func sub_52EFD0(id C.int) C.int {
 		if !s.MapTraceRayAt(start, end, nil, nil, 5) {
 			end = start
 		}
-		nox_xxx_createAt_4DAA50(asObjectC(ball), caster, C.float(end.X), C.float(end.Y))
+		nox_xxx_createAt_4DAA50(asObjectC(ball), caster, float32(end.X), float32(end.Y))
 		b := ball.CObj()
 		if trap == 1 {
 			AsObjectP(b).VelVec.X = 0

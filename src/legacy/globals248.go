@@ -1,15 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include <stddef.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdio.h>
-extern uint32_t dword_5d4594_2487672;
-extern uint32_t dword_5d4594_2487676;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -24,8 +14,7 @@ import (
 // nox_binfile_fseek_409050.
 const seekCur = 1
 
-//export nox_xxx_monsterShieldBlockStart_532070
-func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
+func nox_xxx_monsterShieldBlockStart_532070(a1 int32) int8 {
 	// The update of the block of the shield of the monster a1, of the action of the top of its
 	// stack (of the signed index at 544 of its data): of the end of the block at 4 of the action,
 	// set to half a second (of the rate) past the frame for a missile its shield blocks. Past the
@@ -39,18 +28,17 @@ func nox_xxx_monsterShieldBlockStart_532070(a1 C.int) C.char {
 	}
 	v2 := uint32(v1.Args[0])
 	if gameFrame() <= v2 {
-		return C.char(v2)
+		return int8(v2)
 	}
 	nox_xxx_monsterPopAction_50A160((*nox_object_t)(p))
 	res := uint8(AsObjectP(p).ObjSubClass)
 	if res&0x10 == 0 {
 		res = uint8(uintptr(pushAction(p, 22, "nox_xxx_monsterShieldBlockStart_532070")))
 	}
-	return C.char(res)
+	return int8(res)
 }
 
-//export nox_xxx_mapgenMakeScript_502790
-func nox_xxx_mapgenMakeScript_502790(a1 *C.FILE, a2 *C.char) C.int {
+func nox_xxx_mapgenMakeScript_502790(a1 *FILE, a2 *int8) int32 {
 	// Skips a script of the generation of the maps in the file a1: its name (of its length first,
 	// of 1024 bytes at most), its 4 bytes (read to a2), its count of the functions (the result),
 	// and the functions: of their indexes (of the table of 268 bytes at 218640 of their counts
@@ -63,12 +51,12 @@ func nox_xxx_mapgenMakeScript_502790(a1 *C.FILE, a2 *C.char) C.int {
 		v6, v9 uint8
 		v10    [1024]byte
 	)
-	nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&v8)), 4, 1, a1)
-	nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&v10[0])), 1, int(v8), a1)
+	nox_binfile_fread_408E40((*int8)(unsafe.Pointer(&v8)), 4, 1, a1)
+	nox_binfile_fread_408E40((*int8)(unsafe.Pointer(&v10[0])), 1, int(v8), a1)
 	nox_binfile_fread_408E40(a2, 4, 1, a1)
-	nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&v7)), 4, 1, a1)
+	nox_binfile_fread_408E40((*int8)(unsafe.Pointer(&v7)), 4, 1, a1)
 	for i := int32(0); i < v7; i++ {
-		nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&v6)), 1, 1, a1)
+		nox_binfile_fread_408E40((*int8)(unsafe.Pointer(&v6)), 1, 1, a1)
 		nox_binfile_fseek_409050(a1, 1, seekCur)
 		v5 := 268 * uintptr(v6)
 		for v4 := uintptr(0); v4 < uintptr(memmap.Uint8(0x587000, 218640+v5)); v4++ {
@@ -78,11 +66,11 @@ func nox_xxx_mapgenMakeScript_502790(a1 *C.FILE, a2 *C.char) C.int {
 			case 1:
 				nox_binfile_fseek_409050(a1, 8, seekCur)
 			case 2, 7:
-				nox_binfile_fread_408E40((*C.char)(unsafe.Pointer(&v9)), 1, 1, a1)
+				nox_binfile_fread_408E40((*int8)(unsafe.Pointer(&v9)), 1, 1, a1)
 				nox_binfile_fseek_409050(a1, int(v9), seekCur)
 			}
 		}
 	}
-	return C.int(v7)
+	return int32(v7)
 }
 

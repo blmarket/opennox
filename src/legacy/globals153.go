@@ -1,13 +1,11 @@
 package legacy
 
-import "C"
 import "unsafe"
 
 // Functions of the updates of the objects for the new players, ported to Go. They keep their C
 // names and signatures, for the C code that calls them.
 
-//export sub_4DE410
-func sub_4DE410(a1 C.int) {
+func sub_4DE410(a1 int32) {
 	// Sets the bit of the player a1 of the objects (at 152), clears it (at 148) of the objects of
 	// no class 0x20400000, and sets their fields of the player (at 560) to the changes of them (as
 	// of sub_4E4C90, of the bits 0x10000 and up), and of their low 12 bits.

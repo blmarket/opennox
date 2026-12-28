@@ -2,44 +2,38 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME4_3.h"
-#include "GAME4.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctestfn_nox_xxx_castSpellByUser_4FDD20() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_castSpellByUser_4FDD20)
+	return cptr_nox_xxx_castSpellByUser_4FDD20
 }
 
 func ctestfn_nox_xxx_effectDamageMultiplier_4E04C0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_effectDamageMultiplier_4E04C0)
+	return cptr_nox_xxx_effectDamageMultiplier_4E04C0
 }
 
 func ctestfn_nox_xxx_effectProjectileSpeed_4E09B0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_effectProjectileSpeed_4E09B0)
+	return cptr_nox_xxx_effectProjectileSpeed_4E09B0
 }
 
 func ctestfn_nox_xxx_recoilEffect_4E0640() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_recoilEffect_4E0640)
+	return cptr_nox_xxx_recoilEffect_4E0640
 }
 
 func ctest_nox_xxx_itemApplyAttackEffect_538840(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.nox_xxx_itemApplyAttackEffect_538840(C.int(a1), C.int(a2), C.int(a3)))
+	return nox_xxx_itemApplyAttackEffect_538840(a1, a2, a3)
 }
 
 func ctest_nox_xxx_itemApplyPreDamageEffect_4E13B0(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
-	return int32(C.nox_xxx_itemApplyPreDamageEffect_4E13B0(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return nox_xxx_itemApplyPreDamageEffect_4E13B0(a1, a2, a3, a4)
 }
 
 func ctest_nox_xxx_shootApplyEffects_539F40(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.nox_xxx_shootApplyEffects_539F40(C.int(a1), C.int(a2), C.int(a3)))
+	return nox_xxx_shootApplyEffects_539F40(a1, a2, a3)
 }
 
 func ctest_nox_xxx_useRead_53F7C0(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_useRead_53F7C0(C.int(a1), C.int(a2)))
+	return nox_xxx_useRead_53F7C0(a1, a2)
 }

@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -12,13 +11,11 @@ import (
 // checks of the modifiers of the items, ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
-//export nox_ai_action_pop_532100
-func nox_ai_action_pop_532100(a1 C.int) C.char {
-	return C.char(nox_xxx_monsterPopAction_50A160((*nox_object_t)(intPtr(a1))))
+func nox_ai_action_pop_532100(a1 int32) int8 {
+	return int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(intPtr(a1))))
 }
 
-//export sub_4E8110
-func sub_4E8110(a1 C.int) *C.char {
+func sub_4E8110(a1 int32) *int8 {
 	// Clears the bits of the player a1 (at 140 and 144) of the objects, and sets them of the
 	// monsters and players (of the class 6) hostile mimics to its unit (at 2056). (The bit at 144
 	// is cleared before its tests: the C code then never clears it.) Its result is of none.
@@ -57,8 +54,7 @@ var (
 	_ = [1]struct{}{}[20-unsafe.Offsetof(modAllowEntry151{}.DisallowWeapons)]
 )
 
-//export sub_4F28C0
-func sub_4F28C0(a1 C.int) C.int {
+func sub_4F28C0(a1 int32) int32 {
 	// Whether the modifier (at 4 of the data at 692) of the item a1 is allowed for it: of its entry
 	// (of 24 bytes at 210992, of the pointers at 4, until none at 8 of the next), of the equipped
 	// flags of the item in the flags of the modifier (at 28 for weapons, of the class 0x1000000,

@@ -2,35 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME2.h"
-#include "GAME2_3.h"
-#include "client__gui__guiinv.h"
-extern uint32_t dword_5d4594_831236;
-extern uint32_t nox_wnd_briefing_831232;
-extern uint32_t dword_5d4594_831260;
-extern uint32_t dword_5d4594_832484;
-extern uint32_t dword_5d4594_832492;
-extern uint32_t dword_5d4594_832496;
-extern uint32_t dword_5d4594_832500;
-extern uint32_t dword_5d4594_832504;
-extern uint32_t dword_5d4594_832508;
-extern uint32_t dword_5d4594_832512;
-extern uint32_t dword_5d4594_832516;
-extern uint32_t dword_5d4594_832520;
-extern uint32_t dword_5d4594_832524;
-extern uint32_t dword_5d4594_832528;
-extern uint32_t dword_5d4594_832532;
-extern uint32_t dword_5d4594_832536;
-extern uint32_t dword_5d4594_1062528;
-extern uint32_t dword_5d4594_1062524;
-extern uint32_t dword_5d4594_1096276;
-extern uint32_t dword_5d4594_1096272;
-extern uint32_t dword_5d4594_1096284;
-extern uint32_t dword_5d4594_1096280;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -124,25 +95,25 @@ func ctestvar_dword_5d4594_1096280() (unsafe.Pointer, int) {
 }
 
 func ctestfn_sub_466E20() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_466E20)
+	return cptr_sub_466E20
 }
 
 func ctest_sub_4624D0(a1 int32) int32 {
-	return int32(C.sub_4624D0(C.int(a1)))
+	return sub_4624D0(a1)
 }
 
 func ctest_sub_4505E0() int32 {
-	return int32(C.sub_4505E0())
+	return sub_4505E0()
 }
 
 func ctest_sub_466C40(a1 int32) int32 {
-	return int32(C.sub_466C40(C.int(a1)))
+	return sub_466C40(a1)
 }
 
 func ctest_sub_472310() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_472310())
+	return unsafe.Pointer(sub_472310())
 }
 
 func ctest_sub_48E6A0(a1 int8, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 unsafe.Pointer, a5 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_48E6A0(C.char(a1), (*C.nox_chat_bubble_t)(a2), (*C.nox_chat_bubble_t)(a3), (*C.int)(a4), (*C.int)(a5)))
+	return unsafe.Pointer(sub_48E6A0(a1, (*nox_chat_bubble_t)(a2), (*nox_chat_bubble_t)(a3), (*int32)(a4), (*int32)(a5)))
 }

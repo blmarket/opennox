@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -11,13 +7,12 @@ import (
 	"github.com/opennox/libs/object"
 )
 
-//export nox_xxx_monsterOnSpawnSpellcaster_529BC0
-func nox_xxx_monsterOnSpawnSpellcaster_529BC0(unit C.int) {
+func nox_xxx_monsterOnSpawnSpellcaster_529BC0(unit int32) {
 	if unit == 0 {
 		return
 	}
 	p := intPtr(unit)
-	def := unsafe.Pointer(nox_xxx_monsterDefByTT_517560(C.int(AsObjectP(p).TypeInd)))
+	def := unsafe.Pointer(nox_xxx_monsterDefByTT_517560(int32(AsObjectP(p).TypeInd)))
 	if def == nil {
 		return
 	}

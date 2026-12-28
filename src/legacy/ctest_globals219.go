@@ -3,50 +3,52 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME3_1.h"
-extern uint32_t dword_587000_145672;
-extern uint32_t nox_color_yellow_2589772;
-extern void ctest219_set_func_154944(void* fn);
+import (
+	"fmt"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
+
+var _ unsafe.Pointer
 
 // Functions of the draws of the edges for the tests (of the ids 0 and 1): each logs its id and its
 // args (of the first 64 calls); then, of the bit 1 of the word at 0 of the edge a2, it sets the
 // next of the edge (at 16) to its word at 20, and of the bit 2, it sets func_587000_154944 to the
 // other function. They return their ids.
-static unsigned int ctest219_log[64][3];
-static int ctest219_n;
-static int ctest219_cb0(int a1, int a2);
-static int ctest219_cb1(int a1, int a2);
-static int ctest219_rec(int id, int a1, int a2) {
-	if (ctest219_n < 64) {
-		ctest219_log[ctest219_n][0] = id;
-		ctest219_log[ctest219_n][1] = a1;
-		ctest219_log[ctest219_n][2] = a2;
-	}
-	ctest219_n++;
-	unsigned int* p = (unsigned int*)a2;
-	if (p[0] & 1) {
-		p[4] = p[5];
-	}
-	if (p[0] & 2) {
-		ctest219_set_func_154944(id ? (void*)ctest219_cb0 : (void*)ctest219_cb1);
-	}
-	return id;
-}
-static int ctest219_cb0(int a1, int a2) { return ctest219_rec(0, a1, a2); }
-static int ctest219_cb1(int a1, int a2) { return ctest219_rec(1, a1, a2); }
-static void* ctest219_cb(int i) { return i ? ctest219_cb1 : ctest219_cb0; }
-static void ctest219_reset() { ctest219_n = 0; }
-static int ctest219_count() { return ctest219_n; }
-static unsigned int ctest219_get(int i, int j) { return ctest219_log[i][j]; }
-*/
-import "C"
-import "unsafe"
+var (
+	ctest219_log [64][3]uint32
+	ctest219_n   int
+	ctest219_cbs [2]unsafe.Pointer
+)
 
-var _ unsafe.Pointer
+func ctest219_rec(id int, a1 uint32, a2 unsafe.Pointer) int32 {
+	if ctest219_n < 64 {
+		ctest219_log[ctest219_n] = [3]uint32{uint32(id), a1, uint32(uintptr(a2))}
+	}
+	ctest219_n++
+	p := unsafe.Slice((*uint32)(a2), 6)
+	if p[0]&1 != 0 {
+		p[4] = p[5]
+	}
+	if p[0]&2 != 0 {
+		if id != 0 {
+			ctest219_set_func_154944(ctest219_cbs[0])
+		} else {
+			ctest219_set_func_154944(ctest219_cbs[1])
+		}
+	}
+	return int32(id)
+}
+
+func init() {
+	for i := range ctest219_cbs {
+		id := i
+		ctest219_cbs[i] = ccall.Register(fmt.Sprintf("ctest219_cb%d", id), func(a *ccall.Args) ccall.Ret {
+			return ccall.RetInt32(ctest219_rec(id, a.Uint32(0), a.Ptr(1)))
+		})
+	}
+}
 
 func ctestvar_dword_587000_145672() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_587000_145672), int(unsafe.Sizeof(dword_587000_145672))
@@ -56,7 +58,6 @@ func ctestvar_nox_color_yellow_2589772() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&nox_color_yellow_2589772), int(unsafe.Sizeof(nox_color_yellow_2589772))
 }
 
-//export ctest219_set_func_154944
 func ctest219_set_func_154944(fn unsafe.Pointer) {
 	func_587000_154944 = (*[0]byte)(fn)
 }
@@ -66,36 +67,35 @@ func ctestvar_func_587000_154944() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_418A10() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_418A10())
+	return unsafe.Pointer(sub_418A10())
 }
 
 func ctest_sub_46FAE0() {
-	C.sub_46FAE0()
+	sub_46FAE0()
 }
 
 func ctest_nox_xxx_tileCallDrawEdges_481BF0(a1 int32, a2 int32) {
-	C.nox_xxx_tileCallDrawEdges_481BF0(C.int(a1), C.int(a2))
+	nox_xxx_tileCallDrawEdges_481BF0(a1, a2)
 }
 
 func ctest_sub_4BDF70(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4BDF70((*C.int)(a1)))
+	return sub_4BDF70((*int32)(a1))
 }
 
 // ctest219Cb is the function of the draws of the edges for the tests of the id i (0 or 1).
 func ctest219Cb(i int) unsafe.Pointer {
-	return C.ctest219_cb(C.int(i))
+	if i != 0 {
+		return ctest219_cbs[1]
+	}
+	return ctest219_cbs[0]
 }
 
 // ctest219Log returns the log of the calls of the functions of the tests (of the first 64: their
 // ids and their args) and their count, and empties it.
 func ctest219Log() ([][3]uint32, int) {
-	n := int(C.ctest219_count())
+	n := ctest219_n
+	ctest219_n = 0
 	res := make([][3]uint32, min(n, 64))
-	for i := range res {
-		for j := range res[i] {
-			res[i][j] = uint32(C.ctest219_get(C.int(i), C.int(j)))
-		}
-	}
-	C.ctest219_reset()
+	copy(res, ctest219_log[:len(res)])
 	return res, n
 }

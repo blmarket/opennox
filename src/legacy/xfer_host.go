@@ -1,28 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME2.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5_2.h"
-#include "common__crypt.h"
-
-extern uint32_t dword_587000_230092;
-extern void* nox_objectTypeGetXfer(char* id);
-extern int nox_xxx_spellNameToN_4243F0(char* id);
-extern char* nox_xxx_spellNameByN_424870(int ind);
-
-static int xfer_call_obj(void* fn, void* obj) {
-	return ((int (*)(void*, uint32_t))fn)(obj, 0);
-}
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -52,7 +29,7 @@ func (legacyXFerHost) Calloc(n, size uintptr) unsafe.Pointer {
 }
 
 func (legacyXFerHost) HasGameFlag(flag uint32) bool {
-	return nox_common_gameFlags_check_40A5C0(C.uint(flag))
+	return nox_common_gameFlags_check_40A5C0(uint32(flag))
 }
 
 func (legacyXFerHost) GameFrame() uint32 {
@@ -74,7 +51,7 @@ func (legacyXFerHost) Flag419EA0() bool {
 func (legacyXFerHost) ObjectTypeIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_getNameId_4E3AA0((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) ObjectTypeName(obj *server.Object) string {
@@ -82,7 +59,7 @@ func (legacyXFerHost) ObjectTypeName(obj *server.Object) string {
 }
 
 func (legacyXFerHost) ObjectTOCtoTypeID(tocID uint16) int {
-	return int(nox_xxx_objectTOCgetTT_42C2B0(C.ushort(tocID)))
+	return int(nox_xxx_objectTOCgetTT_42C2B0(uint16(tocID)))
 }
 
 func (legacyXFerHost) NewObjectWithTypeInd(ind int) *server.Object {
@@ -92,7 +69,7 @@ func (legacyXFerHost) NewObjectWithTypeInd(ind int) *server.Object {
 func (legacyXFerHost) NewObjectByTypeID(name string) *server.Object {
 	cs, free := alloc.CString(name)
 	defer free()
-	return asObjectS(nox_xxx_newObjectByTypeID_4E3810((*C.char)(unsafe.Pointer(cs))))
+	return asObjectS(nox_xxx_newObjectByTypeID_4E3810((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) FreeObject(obj *server.Object) {
@@ -100,11 +77,11 @@ func (legacyXFerHost) FreeObject(obj *server.Object) {
 }
 
 func (legacyXFerHost) CreateObjectAt(obj, parent *server.Object, x, y float32) {
-	nox_xxx_createAt_4DAA50(asObjectC(obj), asObjectC(parent), C.float(x), C.float(y))
+	nox_xxx_createAt_4DAA50(asObjectC(obj), asObjectC(parent), float32(x), float32(y))
 }
 
 func (legacyXFerHost) AddObjectToPendingList(obj *server.Object) {
-	nox_xxx_unitAddToList_5048A0(C.int(uintptr(unsafe.Pointer(obj))))
+	nox_xxx_unitAddToList_5048A0(int32(uintptr(unsafe.Pointer(obj))))
 }
 
 func (legacyXFerHost) FirstObjectUninited() *server.Object {
@@ -120,7 +97,7 @@ func (legacyXFerHost) ObjectByScriptID(id int) *server.Object {
 }
 
 func (legacyXFerHost) ObjectByNetCode(code int) *server.Object {
-	return asObjectS(nox_server_getObjectFromNetCode_4ECCB0(C.int(code)))
+	return asObjectS(nox_server_getObjectFromNetCode_4ECCB0(int32(code)))
 }
 
 func (legacyXFerHost) UnitDefDd10(typeInd int) int {
@@ -144,7 +121,7 @@ func (legacyXFerHost) NextObjectScriptID() int {
 }
 
 func (legacyXFerHost) CallObjectXFer(obj *server.Object) int {
-	return int(C.xfer_call_obj(obj.Xfer, unsafe.Pointer(obj)))
+	return int(xfer_call_obj(obj.Xfer, unsafe.Pointer(obj)))
 }
 
 func (legacyXFerHost) SaveObject(obj *server.Object) int {
@@ -154,21 +131,21 @@ func (legacyXFerHost) SaveObject(obj *server.Object) int {
 func (legacyXFerHost) XFerKindByTypeName(name string) xfer.Kind {
 	cs, free := alloc.CString(name)
 	defer free()
-	fn := nox_objectTypeGetXfer((*C.char)(unsafe.Pointer(cs)))
+	fn := nox_objectTypeGetXfer((*int8)(unsafe.Pointer(cs)))
 	switch fn {
-	case C.nox_xxx_XFerElevator_4F53D0:
+	case cptr_nox_xxx_XFerElevator_4F53D0:
 		return xfer.KindElevator
-	case C.nox_xxx_XFerElevatorShaft_4F54A0:
+	case cptr_nox_xxx_XFerElevatorShaft_4F54A0:
 		return xfer.KindElevatorShaft
-	case C.nox_xxx_XFerTransporter_4F5300:
+	case cptr_nox_xxx_XFerTransporter_4F5300:
 		return xfer.KindTransporter
-	case C.nox_xxx_XFerHole_4F51D0:
+	case cptr_nox_xxx_XFerHole_4F51D0:
 		return xfer.KindHole
-	case C.nox_xxx_XFerExit_4F4B90:
+	case cptr_nox_xxx_XFerExit_4F4B90:
 		return xfer.KindExit
-	case C.nox_xxx_XFerMover_4F5730:
+	case cptr_nox_xxx_XFerMover_4F5730:
 		return xfer.KindMover
-	case C.nox_xxx_XFerGlyph_4F5890:
+	case cptr_nox_xxx_XFerGlyph_4F5890:
 		return xfer.KindGlyph
 	default:
 		return xfer.KindOther
@@ -176,7 +153,7 @@ func (legacyXFerHost) XFerKindByTypeName(name string) xfer.Kind {
 }
 
 func (legacyXFerHost) MapWallSize() xfer.Int2 {
-	w := (*C.int2)(unsafe.Pointer(nox_xxx_mapGetWallSize_426A70()))
+	w := (*int2)(unsafe.Pointer(nox_xxx_mapGetWallSize_426A70()))
 	return xfer.Int2{X: int32(w.field_0), Y: int32(w.field_4)}
 }
 
@@ -187,11 +164,11 @@ func (legacyXFerHost) DoorOffset(angle int32) (x, y int32) {
 }
 
 func (legacyXFerHost) DoorAttachWall(obj *server.Object, gx, gy int32) {
-	nox_xxx_doorAttachWall_410360(C.int(uintptr(unsafe.Pointer(obj))), C.int(gx), C.int(gy))
+	nox_xxx_doorAttachWall_410360(int32(uintptr(unsafe.Pointer(obj))), int32(gx), int32(gy))
 }
 
 func (legacyXFerHost) ShapeBoxCalc(shape *server.Shape) {
-	nox_shape_box_calc((*C.nox_shape)(unsafe.Pointer(shape)))
+	nox_shape_box_calc((*nox_shape)(unsafe.Pointer(shape)))
 }
 
 func (legacyXFerHost) WaypointByExtent(ext uint32) *server.Waypoint {
@@ -219,11 +196,11 @@ func (legacyXFerHost) UnitSetXStatus(obj *server.Object, mask uint32) {
 }
 
 func (legacyXFerHost) MarkObjAnimFrame(obj *server.Object, frame uint32) {
-	nox_xxx_servMarkObjAnimFrame_4E4880(C.int(uintptr(unsafe.Pointer(obj))), C.int(frame))
+	nox_xxx_servMarkObjAnimFrame_4E4880(int32(uintptr(unsafe.Pointer(obj))), int32(frame))
 }
 
 func (legacyXFerHost) AddOwnedScriptRef(ownerID, ownedID int32) {
-	sub_516F90(C.int(ownerID), C.int(ownedID))
+	sub_516F90(int32(ownerID), int32(ownedID))
 }
 
 func (legacyXFerHost) UnitGetHP(obj *server.Object) uint16 {
@@ -231,25 +208,25 @@ func (legacyXFerHost) UnitGetHP(obj *server.Object) uint16 {
 }
 
 func (legacyXFerHost) UnitSetHP(obj *server.Object, hp uint16) {
-	nox_xxx_unitSetHP_4E4560(asObjectC(obj), C.uint16_t(hp))
+	nox_xxx_unitSetHP_4E4560(asObjectC(obj), uint16(hp))
 }
 
 func (legacyXFerHost) InventoryFirst(obj *server.Object) *server.Object {
-	return AsObjectP(intPtr(nox_xxx_inventoryGetFirst_4E7980(C.int(uintptr(unsafe.Pointer(obj))))))
+	return AsObjectP(intPtr(nox_xxx_inventoryGetFirst_4E7980(int32(uintptr(unsafe.Pointer(obj))))))
 }
 
 func (legacyXFerHost) InventoryNext(item *server.Object) *server.Object {
-	return AsObjectP(intPtr(nox_xxx_inventoryGetNext_4E7990(C.int(uintptr(unsafe.Pointer(item))))))
+	return AsObjectP(intPtr(nox_xxx_inventoryGetNext_4E7990(int32(uintptr(unsafe.Pointer(item))))))
 }
 
 func (legacyXFerHost) InventoryPut(holder, item *server.Object, flags int) {
-	nox_xxx_inventoryPutImpl_4F3070(asObjectC(holder), asObjectC(item), C.int(flags))
+	nox_xxx_inventoryPutImpl_4F3070(asObjectC(holder), asObjectC(item), int32(flags))
 }
 
 func (legacyXFerHost) ScriptIndexByEvent(name string) int32 {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int32(nox_script_indexByEvent((*C.char)(unsafe.Pointer(cs))))
+	return int32(nox_script_indexByEvent((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) ScriptCallbackName(idx int) (string, bool) {
@@ -262,13 +239,13 @@ func (legacyXFerHost) ScriptCallbackName(idx int) (string, bool) {
 
 func (legacyXFerHost) ReadLegacyScript(cb *server.ScriptCallback) {
 	f := nox_xxx_mapgenGetSomeFile_426A60()
-	nox_xxx_mapgenMakeScript_502790(f, (*C.char)(unsafe.Pointer(cb)))
+	nox_xxx_mapgenMakeScript_502790(f, (*int8)(unsafe.Pointer(cb)))
 }
 
 func (legacyXFerHost) SpellIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_spellNameToN_4243F0((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_spellNameToN_4243F0((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) SpellNameByID(id int) string {
@@ -278,7 +255,7 @@ func (legacyXFerHost) SpellNameByID(id int) string {
 func (legacyXFerHost) AbilityIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_abilityNameToN_424D80((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_abilityNameToN_424D80((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) AbilityNameByID(id int) string {
@@ -288,17 +265,17 @@ func (legacyXFerHost) AbilityNameByID(id int) string {
 func (legacyXFerHost) GuideIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_guide_427010((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_guide_427010((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) GuideNameByID(id int) string {
-	return GoString(nox_xxx_guideNameByN_427230(C.int(id)))
+	return GoString(nox_xxx_guideNameByN_427230(int32(id)))
 }
 
 func (legacyXFerHost) ModifierIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_modifGetIdByName_413290((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) ModifierDescByID(id int) uintptr {
@@ -306,7 +283,7 @@ func (legacyXFerHost) ModifierDescByID(id int) uintptr {
 }
 
 func (legacyXFerHost) SetItemModifiers(obj *server.Object, attrs *[5]uint32) {
-	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*C.int)(unsafe.Pointer(&attrs[0])))
+	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*int32)(unsafe.Pointer(&attrs[0])))
 }
 
 func (legacyXFerHost) WeaponDefaultDurability(typeInd int) (uint16, bool) {
@@ -341,7 +318,7 @@ func (legacyXFerHost) CopyLightFromDrawable(obj *server.Object, dst *[140]byte) 
 			dr = nox_xxx_netSpriteByCodeDynamic_45A6F0(int(obj.NetCode))
 		}
 		if dr == nil {
-			C.abort()
+			cAbort()
 		}
 	}
 	if dr != nil {
@@ -362,7 +339,7 @@ func (legacyXFerHost) ClampLegacyLight(buf *[140]byte) {
 	raw := unsafe.Slice((*byte)(unsafe.Pointer(&light.LightFlags)), len(buf))
 	copy(raw, buf[:])
 	if light.LightIntensity > 63 || float64(int32(light.LightIntensityU16))*memmap.Float64(0x581450, 9752) > memmap.Float64(0x581450, 9744) {
-		sub_484CE0(C.int(uintptr(unsafe.Pointer(&light.LightFlags))), 63.0)
+		sub_484CE0(int32(uintptr(unsafe.Pointer(&light.LightFlags))), 63.0)
 	}
 	copy(buf[:], raw)
 }
@@ -372,7 +349,7 @@ func (legacyXFerHost) ObeliskOnMinimap(extent uint32) bool {
 	if dr == nil {
 		return false
 	}
-	for cur := nox_xxx_cliFirstMinimapObj_459EB0(); cur != nil; cur = (*C.nox_drawable)(unsafe.Pointer(uintptr(uint32(nox_xxx_cliNextMinimapObj_459EC0(C.int(uintptr(unsafe.Pointer(cur)))))))) {
+	for cur := nox_xxx_cliFirstMinimapObj_459EB0(); cur != nil; cur = (*nox_drawable)(unsafe.Pointer(uintptr(uint32(nox_xxx_cliNextMinimapObj_459EC0(int32(uintptr(unsafe.Pointer(cur)))))))) {
 		if unsafe.Pointer(cur) == unsafe.Pointer(dr) {
 			return true
 		}
@@ -381,15 +358,15 @@ func (legacyXFerHost) ObeliskOnMinimap(extent uint32) bool {
 }
 
 func (legacyXFerHost) MonsterDefByTypeInd(typeInd int) *server.MonsterDef {
-	return asMonsterDef(unsafe.Pointer(nox_xxx_monsterDefByTT_517560(C.int(typeInd))))
+	return asMonsterDef(unsafe.Pointer(nox_xxx_monsterDefByTT_517560(int32(typeInd))))
 }
 
 func (legacyXFerHost) MonsterOnSpawnSpellcaster(obj *server.Object) {
-	nox_xxx_monsterOnSpawnSpellcaster_529BC0(C.int(uintptr(unsafe.Pointer(obj))))
+	nox_xxx_monsterOnSpawnSpellcaster_529BC0(int32(uintptr(unsafe.Pointer(obj))))
 }
 
 func (legacyXFerHost) MonsterIsZombie(obj *server.Object) bool {
-	return nox_xxx_unitIsZombie_534A40(C.int(uintptr(unsafe.Pointer(obj)))) != 0
+	return nox_xxx_unitIsZombie_534A40(int32(uintptr(unsafe.Pointer(obj)))) != 0
 }
 
 func (legacyXFerHost) SetNPCColor(obj *server.Object, slot byte, rgb unsafe.Pointer) {
@@ -397,23 +374,23 @@ func (legacyXFerHost) SetNPCColor(obj *server.Object, slot byte, rgb unsafe.Poin
 }
 
 func (legacyXFerHost) ReadNPCVoiceSet(obj *server.Object) {
-	nox_xxx_readNPCVoiceSet_52AD10(C.int(uintptr(unsafe.Pointer(obj))))
+	nox_xxx_readNPCVoiceSet_52AD10(int32(uintptr(unsafe.Pointer(obj))))
 }
 
 func (legacyXFerHost) NPCEquipWeapon(npc, item *server.Object) {
-	nox_xxx_NPCEquipWeapon_53A2C0(C.int(uintptr(unsafe.Pointer(npc))), asObjectC(item))
+	nox_xxx_NPCEquipWeapon_53A2C0(int32(uintptr(unsafe.Pointer(npc))), asObjectC(item))
 }
 
 func (legacyXFerHost) NPCEquipArmor(npc, item *server.Object) {
-	nox_xxx_NPCEquipArmor_53E520(C.int(uintptr(unsafe.Pointer(npc))), (*C.uint32_t)(unsafe.Pointer(item)))
+	nox_xxx_NPCEquipArmor_53E520(int32(uintptr(unsafe.Pointer(npc))), (*uint32)(unsafe.Pointer(item)))
 }
 
 func (legacyXFerHost) NPCFinishLoad(npc *server.Object) {
-	sub_52BA70(C.int(uintptr(unsafe.Pointer(npc))))
+	sub_52BA70(int32(uintptr(unsafe.Pointer(npc))))
 }
 
 func (legacyXFerHost) SetPoisonData(obj *server.Object, power int) {
-	nox_xxx_setSomePoisonData_4EEA90(C.int(uintptr(unsafe.Pointer(obj))), C.int(power))
+	nox_xxx_setSomePoisonData_4EEA90(int32(uintptr(unsafe.Pointer(obj))), int32(power))
 }
 
 func (legacyXFerHost) ReadShopItem(item unsafe.Pointer, version int) {
@@ -427,21 +404,21 @@ func (legacyXFerHost) WriteShopItem(item unsafe.Pointer) {
 func (legacyXFerHost) AIActionIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_actionNByNameMB_5345F0((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_actionNByNameMB_5345F0((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) AIActionNameByID(id int) string {
-	return GoString(sub_5345B0(C.int(id)))
+	return GoString(sub_5345B0(int32(id)))
 }
 
 func (legacyXFerHost) StackActionIDByName(name string) int {
 	cs, free := alloc.CString(name)
 	defer free()
-	return int(nox_xxx_actionByName_534670((*C.char)(unsafe.Pointer(cs))))
+	return int(nox_xxx_actionByName_534670((*int8)(unsafe.Pointer(cs))))
 }
 
 func (legacyXFerHost) StackActionNameByID(id int) string {
-	return GoString(sub_534650(C.int(id)))
+	return GoString(sub_534650(int32(id)))
 }
 
 func (legacyXFerHost) StackActionArgCount(actID int) uint8 {
@@ -453,11 +430,11 @@ func (legacyXFerHost) StackActionArgKind(actID, argIdx int) uint32 {
 }
 
 func (legacyXFerHost) AssignIfGreater(val *int32, delta int32) {
-	nox_xxx_AssignIfGreater_52A420((*C.int)(unsafe.Pointer(val)), C.int(delta))
+	nox_xxx_AssignIfGreater_52A420((*int32)(unsafe.Pointer(val)), int32(delta))
 }
 
 func (legacyXFerHost) CountMonsterBuffs(obj *server.Object) uint8 {
-	return uint8(sub_424CB0(C.int(uintptr(unsafe.Pointer(obj)))))
+	return uint8(sub_424CB0(int32(uintptr(unsafe.Pointer(obj)))))
 }
 
 func (legacyXFerHost) FirstBuffID() int {
@@ -465,19 +442,19 @@ func (legacyXFerHost) FirstBuffID() int {
 }
 
 func (legacyXFerHost) NextBuffID(id int) int {
-	return int(sub_424D20(C.int(id)))
+	return int(sub_424D20(int32(id)))
 }
 
 func (legacyXFerHost) TestUnitBuff(obj *server.Object, id int) bool {
-	return nox_xxx_testUnitBuffs_4FF350(asObjectC(obj), C.char(id)) != 0
+	return nox_xxx_testUnitBuffs_4FF350(asObjectC(obj), int8(id)) != 0
 }
 
 func (legacyXFerHost) BuffPower(obj *server.Object, id int) uint8 {
-	return uint8(nox_xxx_buffGetPower_4FF570(asObjectC(obj), C.int(id)))
+	return uint8(nox_xxx_buffGetPower_4FF570(asObjectC(obj), int32(id)))
 }
 
 func (legacyXFerHost) BuffTimer(obj *server.Object, id int) uint32 {
-	return uint32(nox_xxx_unitGetBuffTimer_4FF550(asObjectC(obj), C.int(id)))
+	return uint32(nox_xxx_unitGetBuffTimer_4FF550(asObjectC(obj), int32(id)))
 }
 
 func (legacyXFerHost) ApplyEnchantSpell(obj *server.Object, enc server.EnchantID, level int) {
@@ -487,7 +464,7 @@ func (legacyXFerHost) ApplyEnchantSpell(obj *server.Object, enc server.EnchantID
 }
 
 func (legacyXFerHost) ShieldDurSpell(obj *server.Object) *server.DurSpell {
-	p := sub_4FF2D0(51, C.int(uintptr(unsafe.Pointer(obj))))
+	p := sub_4FF2D0(51, int32(uintptr(unsafe.Pointer(obj))))
 	if p == 0 {
 		return nil
 	}

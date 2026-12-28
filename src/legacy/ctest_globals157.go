@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-void nox_xxx_monstersAllBelongToHost_4DB6A0();
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_respawnAdd_4EC5E0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_respawnAdd_4EC5E0((*C.nox_object_t)(a1)))
+	return unsafe.Pointer(nox_xxx_respawnAdd_4EC5E0((*nox_object_t)(a1)))
 }
 
 func ctest_nox_xxx_monstersAllBelongToHost_4DB6A0() {
-	C.nox_xxx_monstersAllBelongToHost_4DB6A0()
+	nox_xxx_monstersAllBelongToHost_4DB6A0()
 }

@@ -2,31 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME4_3.h"
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctestfn_nox_xxx_unitNeedSync_4E44F0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_unitNeedSync_4E44F0)
+	return cptr_nox_xxx_unitNeedSync_4E44F0
 }
 
 func ctest_nox_xxx_updateLifetime_53B8F0(a1 int32) {
-	C.nox_xxx_updateLifetime_53B8F0(C.int(a1))
+	nox_xxx_updateLifetime_53B8F0(a1)
 }
 
 func ctest_nox_xxx_collideDie_4E99B0(a1 int32, a2 int32) {
-	C.nox_xxx_collideDie_4E99B0(C.int(a1), C.int(a2))
+	nox_xxx_collideDie_4E99B0(a1, a2)
 }
 
 func ctest_nox_xxx_updateSpark_53ADC0(a1 int32) {
-	C.nox_xxx_updateSpark_53ADC0(C.int(a1))
+	nox_xxx_updateSpark_53ADC0(a1)
 }
 
 func ctest_nox_xxx_updateBreakAndRemove_53DC30(a1 unsafe.Pointer) {
-	C.nox_xxx_updateBreakAndRemove_53DC30((*C.uint32_t)(a1))
+	nox_xxx_updateBreakAndRemove_53DC30((*uint32)(a1))
 }

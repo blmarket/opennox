@@ -4,6 +4,7 @@ import (
 	"crypto/sha1"
 	"encoding/binary"
 	"encoding/hex"
+	"math"
 	"testing"
 	"unsafe"
 
@@ -24,7 +25,7 @@ func TestSmallLegacyFiles309(t *testing.T) {
 	s.SetTickRate(30)
 	s.SetFrame(50)
 
-	// 1. sub_4D66E0 (quest score formula with 80-bit long double exponent)
+	// 1. sub_4D66E0 (quest score formula with 64-bit double exponent at 0x581450+10088)
 	writeI32(ctest_sub_4D66E0(10, 5, 100, 1))
 	writeI32(ctest_sub_4D66E0(25, 12, 500, 3))
 	writeI32(ctest_sub_4D66E0(100, 50, 2000, 7))
@@ -97,5 +98,28 @@ func TestSmallLegacyFiles309(t *testing.T) {
 	const want = "6f5f70009b89008a8639cebf32b51ec430b31c00"
 	if got != want {
 		t.Fatalf("hash mismatch:\ngot:  %s\nwant: %s", got, want)
+	}
+}
+
+func TestQuestScoreFormula(t *testing.T) {
+	// Nox .rdata at 0x581450+10088 stores float64(float32(1.9)) = 0x3ffe666660000000.
+	ptr := memmap.PtrFloat64(0x581450, 10088)
+	orig := *ptr
+	*ptr = math.Float64frombits(0x3ffe666660000000)
+	defer func() { *ptr = orig }()
+
+	cases := []struct {
+		a1, a2, a3, stage uint32
+		want              int32
+	}{
+		{10, 5, 100, 1, 285},
+		{25, 12, 500, 3, 5805},
+		{100, 50, 2000, 7, 118989},
+		{0, 0, 0, 1, 0},
+	}
+	for _, tc := range cases {
+		if got := sub_4D66E0(tc.a1, tc.a2, tc.a3, tc.stage); got != tc.want {
+			t.Fatalf("sub_4D66E0(%d,%d,%d,%d) = %d, want %d", tc.a1, tc.a2, tc.a3, tc.stage, got, tc.want)
+		}
 	}
 }

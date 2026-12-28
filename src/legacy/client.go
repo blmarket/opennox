@@ -1,15 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-void sub_4519C0();
-int sub_495430();
-void sub_44D3A0();
-void sub_45D810();
-void sub_479280();
-void nox_xxx_createTextBubble_48D880(void* a1, wchar2_t* a2);
-*/
-import "C"
 import (
 	"image"
 	"image/color"
@@ -25,7 +15,7 @@ import (
 )
 
 // Nox_chat_bubble is an element of the "Chat" alloc class (see nox_xxx_createTextBubble_48D880).
-type Nox_chat_bubble = C.nox_chat_bubble_t
+type Nox_chat_bubble = nox_chat_bubble_t
 
 var _ = [1]struct{}{}[692-unsafe.Sizeof(Nox_chat_bubble{})]
 

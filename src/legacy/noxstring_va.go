@@ -1,7 +1,5 @@
 package legacy
 
-import "C"
-
 import (
 	"fmt"
 	"math"
@@ -61,32 +59,32 @@ func noxLineMsg(flags byte, text []uint16) []byte {
 
 // nox_xxx_netSendLineMessage_4D9EB0 sends the line of text (of the format and args) to the player
 // of the unit a1. It returns a1 if it is not a unit of a player.
-func nox_xxx_netSendLineMessage_4D9EB0(a1 unsafe.Pointer, format any, args ...any) C.int {
+func nox_xxx_netSendLineMessage_4D9EB0(a1 unsafe.Pointer, format any, args ...any) int32 {
 	if a1 == nil || uint8(AsObjectP(a1).ObjClass)&4 == 0 {
-		return C.int(uintptr(a1))
+		return int32(uintptr(a1))
 	}
 	msg := noxLineMsg(0, noxFormat(true, noxFmtReader(true, format), args))
 	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(a1).UpdateData).Player)
-	return C.int(nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pi).PlayerInd), 1, (*C.uchar)(unsafe.Pointer(&msg[0])), len(msg)))
+	return int32(nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pi).PlayerInd), 1, (*uint8)(unsafe.Pointer(&msg[0])), len(msg)))
 }
 
 // nox_xxx_printToAll_4D9FD0 sends the line of text (of the format and args, and of the flags a1)
 // to all the players of units.
-func nox_xxx_printToAll_4D9FD0(a1 int8, format any, args ...any) C.int {
+func nox_xxx_printToAll_4D9FD0(a1 int8, format any, args ...any) int32 {
 	msg := noxLineMsg(byte(a1), noxFormat(true, noxFmtReader(true, format), args))
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Player)
-		nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pi).PlayerInd), 1, (*C.uchar)(unsafe.Pointer(&msg[0])), len(msg))
+		nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(pi).PlayerInd), 1, (*uint8)(unsafe.Pointer(&msg[0])), len(msg))
 	}
 	return 0
 }
 
 // sub_46DC30 sets the text (of the format and args, into the buffer at 1089000) of the window a1
 // (by sub_46DC00).
-func sub_46DC30(a1 C.int, a2 C.uchar, format any, args ...any) C.int {
+func sub_46DC30(a1 int32, a2 uint8, format any, args ...any) int32 {
 	buf := memmap.PtrOff(0x5D4594, 1089000)
 	noxSwprintf(buf, format, args...)
-	return sub_46DC00(a1, a2, C.int(uintptr(buf)))
+	return sub_46DC00(a1, a2, int32(uintptr(buf)))
 }
 
 // nox_ai_debug_printf_5341A0 logs the text (of the format and args, into the buffer at 2487996) of
@@ -97,7 +95,7 @@ func nox_ai_debug_printf_5341A0(format any, args ...any) {
 	}
 	buf := memmap.PtrOff(0x5D4594, 2487996)
 	noxSprintf(buf, format, args...)
-	nox_ai_debug_print((*C.char)(buf))
+	nox_ai_debug_print((*int8)(buf))
 }
 
 // nox_log_buf is the buffer of nox_xxx_networkLog_printf_413D30.
@@ -112,7 +110,7 @@ func nox_xxx_networkLog_printf_413D30(format any, args ...any) {
 		nox_log_buf[i] = byte(out[i])
 	}
 	nox_log_buf[n] = 0
-	nox_xxx_networkLog_print((*C.char)(unsafe.Pointer(&nox_log_buf[0])))
+	nox_xxx_networkLog_print((*int8)(unsafe.Pointer(&nox_log_buf[0])))
 }
 
 // nox_gui_console_printBuf is the buffer of nox_gui_console_Printf_450C00.
@@ -120,11 +118,11 @@ var nox_gui_console_printBuf [512]uint16
 
 // nox_gui_console_Printf_450C00 prints the text (of the format and args, into
 // nox_gui_console_printBuf) to the console. The text is cut to the buffer.
-func nox_gui_console_Printf_450C00(cl C.uchar, format any, args ...any) C.int {
+func nox_gui_console_Printf_450C00(cl uint8, format any, args ...any) int32 {
 	out := noxFormat(true, noxFmtReader(true, format), args)
 	n := copy(nox_gui_console_printBuf[:len(nox_gui_console_printBuf)-1], out)
 	nox_gui_console_printBuf[n] = 0
-	return C.int(nox_gui_console_Print_450B90(cl, (*wchar2_t)(unsafe.Pointer(&nox_gui_console_printBuf[0]))))
+	return int32(nox_gui_console_Print_450B90(cl, (*wchar2_t)(unsafe.Pointer(&nox_gui_console_printBuf[0]))))
 }
 
 // fileField formats one conversion from the legacy vsnprintf call. Keep
@@ -319,5 +317,5 @@ func nox_fs_fprintf(f *FILE, format any, args ...any) int {
 		str = str[:2047]
 	}
 	buf := append([]byte(str), 0)
-	return nox_fs_fputs(f, (*C.char)(unsafe.Pointer(&buf[0])))
+	return nox_fs_fputs(f, (*int8)(unsafe.Pointer(&buf[0])))
 }

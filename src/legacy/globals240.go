@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-int sub_4873C0(int a3);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,19 +10,17 @@ import (
 // the channels of their list with their frees, and of the frees of all the drivers of the audio,
 // ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export sub_487680
 func sub_487680(lpMem unsafe.Pointer) {
 	// Removes the channel from its list (of the lock count of the audio, sub_4876A0), then frees it
 	// (sub_4872C0).
-	sub_4876A0((**C.uint32_t)(lpMem))
-	sub_4872C0((*C.nox_audio_channel_t)(lpMem))
+	sub_4876A0((**uint32)(lpMem))
+	sub_4872C0((*nox_audio_channel_t)(lpMem))
 }
 
-//export sub_4870A0
 func sub_4870A0() {
 	// Frees all the drivers of the audio (sub_487070), taking the next driver before each free.
-	var cur *C.int
-	v1 := sub_4870E0((*C.int)(unsafe.Pointer(&cur)))
+	var cur *int32
+	v1 := sub_4870E0((*int32)(unsafe.Pointer(&cur)))
 	for v1 != nil {
 		v2 := sub_487100(&cur)
 		sub_487070(unsafe.Pointer(v1))
@@ -36,8 +28,7 @@ func sub_4870A0() {
 	}
 }
 
-//export sub_4871C0
-func sub_4871C0(a1 *C.nox_audio_driver_t, a2 C.int, a3 unsafe.Pointer) *C.nox_audio_channel_t {
+func sub_4871C0(a1 *nox_audio_driver_t, a2 int32, a3 unsafe.Pointer) *nox_audio_channel_t {
 	// Allocates the channel a2 of the driver a1, of the definition of the driver (at 12, read
 	// before the slot of the channel is set): of its links empty, its driver (at 20) and its index
 	// (at 24), counted by the driver (at 16) and set to its slot (at 24, of the index signed), the
@@ -58,20 +49,20 @@ func sub_4871C0(a1 *C.nox_audio_driver_t, a2 C.int, a3 unsafe.Pointer) *C.nox_au
 		VoiceVtable uint32 // 64, 256
 	}
 	def := (*audioDriverDef240)(a1.field_12)
-	v4 := nativeAlloc[C.nox_audio_channel_t]()
+	v4 := nativeAlloc[nox_audio_channel_t]()
 	p := unsafe.Pointer(v4)
 	sub_425770(p)
-	v4.field_24 = C.uint32_t(a2)
+	v4.field_24 = uint32(a2)
 	v4.field_20 = a1
 	a1.field_16++
 
 	*audioChannelSlot(a1, int(a2)) = v4
 	(*audioChanVtable240)(p).VoiceVtable = def.VoiceVtable
 	ch := (*AudioChannel)(p)
-	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(&ch.field_200)))
+	nox_common_list_clear_425760((*nox_list_item_t)(unsafe.Pointer(&ch.field_200)))
 	sub_4864A0(unsafe.Pointer(&ch.field_88))
 	v4.field_224 = 33
-	v4.field_216 = (*[0]byte)(C.sub_4873C0)
+	v4.field_216 = (*[0]byte)(cptr_sub_4873C0)
 	if a3 != nil {
 		sub_487590(v4, a3)
 	}

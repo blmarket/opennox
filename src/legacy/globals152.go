@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -11,7 +10,6 @@ import (
 // Functions of the roams, the follows and the fights of the monsters, ported to Go. They keep their
 // C names and signatures, for the C code that calls them.
 
-//export nox_xxx_scriptMonsterRoam_512930
 func nox_xxx_scriptMonsterRoam_512930(obj *nox_object_t) {
 	// Makes the monster obj (of no hunt, of 0x8000 at 16) roam: of the wait of 10 (32), and the roam
 	// (10) of its place (at 1332 of its data).
@@ -31,7 +29,6 @@ func nox_xxx_scriptMonsterRoam_512930(obj *nox_object_t) {
 	}
 }
 
-//export nox_xxx_unitSetFollow_5158C0
 func nox_xxx_unitSetFollow_5158C0(obj1, obj2 *nox_object_t) {
 	// Makes the monster obj1 (of no hunt, of 0x8000 at 16) follow (3) obj2, of its position.
 	a1, a2 := unsafe.Pointer(obj1), unsafe.Pointer(obj2)
@@ -46,7 +43,6 @@ func nox_xxx_unitSetFollow_5158C0(obj1, obj2 *nox_object_t) {
 	}
 }
 
-//export nox_xxx_mobSetFightTarg_515D30
 func nox_xxx_mobSetFightTarg_515D30(a1p, a2p *nox_object_t) {
 	// Makes the monster a1p (of no hunt, of 0x8000 at 16) fight a2p (at 1216 of its data): of the
 	// wait of 15 (32), and the move (15) to its position, of the frame. (The C code reads the data

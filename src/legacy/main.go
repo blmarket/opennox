@@ -1,18 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_2.h"
-#include "GAME3_2.h"
-
-extern unsigned int dword_5d4594_2650652;
-extern void* dword_587000_81128;
-extern unsigned int dword_587000_93156;
-
-extern nox_gui_animation* nox_wnd_xxx_1309740;
-*/
-import "C"
-
 var (
 	Nox_exit                                              func(exitCode int)
 	Nox_xxx_gameGetScreenBoundaries_43BEB0_get_video_mode func(w, h, d *int)
@@ -25,7 +12,6 @@ func nox_xxx_gameGetScreenBoundaries_43BEB0_get_video_mode(w, h, d *int) {
 	Nox_xxx_gameGetScreenBoundaries_43BEB0_get_video_mode(w, h, d)
 }
 
-//export sub_4AA9C0
 func sub_4AA9C0() int { return Sub_4AA9C0() }
 
 func Nox_xxx_loadLook_415D50() {
@@ -113,7 +99,7 @@ func Sub_431290() {
 }
 
 func Nox_xxx_servSetPlrLimit_409F80(v int) {
-	nox_xxx_servSetPlrLimit_409F80(C.int(v))
+	nox_xxx_servSetPlrLimit_409F80(int32(v))
 }
 
 func Nox_xxx_guiChatShowHide_445730(v bool) {

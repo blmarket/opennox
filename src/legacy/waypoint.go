@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,8 +12,6 @@ var (
 	_ = [1]struct{}{}[516-unsafe.Sizeof(server.Waypoint{})]
 	_ = [1]struct{}{}[516-unsafe.Sizeof(nox_waypoint_t{})]
 )
-
-type nox_waypoint_t = C.nox_waypoint_t
 
 func asWaypointS(p *nox_waypoint_t) *server.Waypoint {
 	return (*server.Waypoint)(unsafe.Pointer(p))
@@ -39,7 +33,7 @@ func sub_579890() *nox_waypoint_t {
 	return asWaypointC(GetServer().S().WPs.Sub_579890())
 }
 
-func nox_xxx_waypoint_579F00(out *C.float2, obj *nox_object_t) int {
+func nox_xxx_waypoint_579F00(out *float2, obj *nox_object_t) int {
 	return GetServer().S().Nox_xxx_waypoint_579F00((*types.Pointf)(unsafe.Pointer(out)), asObjectS(obj))
 }
 

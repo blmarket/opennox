@@ -1,44 +1,25 @@
 package legacy
 
-/*
-#include <stdint.h>
-
-extern uint32_t dword_8531A0_2576;
-extern int nox_win_height;
-extern uint32_t dword_5d4594_1045432;
-extern uint32_t dword_5d4594_1047932;
-extern uint32_t dword_5d4594_1049484;
-extern uint32_t dword_5d4594_1049496;
-extern uint32_t dword_5d4594_1049500;
-extern uint32_t dword_5d4594_1049504;
-extern uint32_t dword_5d4594_1049508;
-extern uint32_t dword_5d4594_1049512;
-extern uint32_t dword_5d4594_1049520;
-extern uint32_t dword_5d4594_1049532;
-extern uint32_t dword_5d4594_1049536;
-extern void* nox_xxx_aClosewoodengat_587000_133480;
-*/
-import "C"
 import "unsafe"
 
 func g325QuickBarWnd(a1, a2 int32, a3 uint32) int32 {
-	return int32(nox_xxx_quickBarWnd_45EF50(C.int(a1), C.int(a2), C.uint(a3)))
+	return int32(nox_xxx_quickBarWnd_45EF50(int32(a1), int32(a2), uint32(a3)))
 }
 
 func g325QuickbarButtonBookWnd(a1 int32, a2 uint32) int32 {
-	return int32(nox_xxx_quickbarButtonBookWnd_45F450(C.int(a1), C.uint(a2)))
+	return int32(nox_xxx_quickbarButtonBookWnd_45F450(int32(a1), uint32(a2)))
 }
 
 func g325Sub45F520(a1 int32, a2 uint32) int32 {
-	return int32(sub_45F520(C.int(a1), C.uint(a2)))
+	return int32(sub_45F520(int32(a1), uint32(a2)))
 }
 
 func g325TrapUpDownProc(a1 int32, a2 uint32) int32 {
-	return int32(nox_xxx_quickbarTrapUpDownProc_45F630(C.int(a1), C.uint(a2)))
+	return int32(nox_xxx_quickbarTrapUpDownProc_45F630(int32(a1), uint32(a2)))
 }
 
 func g325TrapButtonProc(a1 unsafe.Pointer, a2, a3 uint32) int32 {
-	return int32(nox_xxx_quickbarTrapButtonProc_45F7A0((*C.uint32_t)(a1), C.uint(a2), C.uint(a3)))
+	return int32(nox_xxx_quickbarTrapButtonProc_45F7A0((*uint32)(a1), uint32(a2), uint32(a3)))
 }
 
 func g325Sub45F8F0() int32 {
@@ -46,7 +27,7 @@ func g325Sub45F8F0() int32 {
 }
 
 func g325TrapProc(a1 int32, a2 uint32, a3, a4 int32) int32 {
-	return int32(nox_xxx_quickbarTrapProc_45FB90(C.int(a1), C.uint(a2), C.int(a3), C.int(a4)))
+	return int32(nox_xxx_quickbarTrapProc_45FB90(int32(a1), uint32(a2), int32(a3), int32(a4)))
 }
 
 func g325QuickbarDrawFn() int32 {
@@ -82,20 +63,20 @@ func g325Sub460920() {
 }
 
 func g325Sub460B90(a1 int32) int32 {
-	return int32(sub_460B90(C.int(a1)))
+	return int32(sub_460B90(int32(a1)))
 }
 
 func g325SetGlobals(plr2576, winH, v484, v496, w500, w504, w508, w512, w520, v536 uint32, pack unsafe.Pointer) {
-	dword_8531A0_2576 = C.uint32_t(plr2576)
-	nox_win_height = C.int(winH)
-	dword_5d4594_1049484 = C.uint32_t(v484)
-	dword_5d4594_1049496 = C.uint32_t(v496)
-	dword_5d4594_1049500 = C.uint32_t(w500)
-	dword_5d4594_1049504 = C.uint32_t(w504)
-	dword_5d4594_1049508 = C.uint32_t(w508)
-	dword_5d4594_1049512 = C.uint32_t(w512)
-	dword_5d4594_1049520 = C.uint32_t(w520)
-	dword_5d4594_1049536 = C.uint32_t(v536)
+	dword_8531A0_2576 = uint32(plr2576)
+	nox_win_height = int32(winH)
+	dword_5d4594_1049484 = uint32(v484)
+	dword_5d4594_1049496 = uint32(v496)
+	dword_5d4594_1049500 = uint32(w500)
+	dword_5d4594_1049504 = uint32(w504)
+	dword_5d4594_1049508 = uint32(w508)
+	dword_5d4594_1049512 = uint32(w512)
+	dword_5d4594_1049520 = uint32(w520)
+	dword_5d4594_1049536 = uint32(v536)
 	nox_xxx_aClosewoodengat_587000_133480 = pack
 	dword_5d4594_1045432 = 0
 	dword_5d4594_1047932 = 0

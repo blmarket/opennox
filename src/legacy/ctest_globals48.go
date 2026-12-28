@@ -2,34 +2,30 @@
 
 package legacy
 
-/*
-#include "GAME4_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_52CE60(a1 int32) {
-	C.sub_52CE60(C.int(a1))
+	sub_52CE60(a1)
 }
 
 func ctest_nox_xxx_frameCounterSetCopyToNextFrame_5281D0() int32 {
-	return int32(C.nox_xxx_frameCounterSetCopyToNextFrame_5281D0())
+	return nox_xxx_frameCounterSetCopyToNextFrame_5281D0()
 }
 
 func ctest_nox_xxx_frameCounterSetCopy_5281E0() int32 {
-	return int32(C.nox_xxx_frameCounterSetCopy_5281E0())
+	return nox_xxx_frameCounterSetCopy_5281E0()
 }
 
 func ctest_nox_xxx_mapCountWallsMB_51DEA0(a1 int32) int32 {
-	return int32(C.nox_xxx_mapCountWallsMB_51DEA0(C.int(a1)))
+	return nox_xxx_mapCountWallsMB_51DEA0(a1)
 }
 
 func ctest_sub_526D50(a1 int32) int32 {
-	return int32(C.sub_526D50(C.int(a1)))
+	return sub_526D50(a1)
 }
 
 func ctest_sub_5239B0(a1 int32) int32 {
-	return int32(C.sub_5239B0(C.int(a1)))
+	return sub_5239B0(a1)
 }

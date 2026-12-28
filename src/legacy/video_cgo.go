@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME3.h"
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -37,12 +31,8 @@ var (
 	Sub_478000                              func() int
 )
 
-type nox_render_data_t = C.nox_render_data_t
-
-//export nox_video_getCutSize_4766D0
 func nox_video_getCutSize_4766D0() int { return Nox_video_getCutSize_4766D0() }
 
-//export nox_video_setCutSize_4766A0
 func nox_video_setCutSize_4766A0(v int) { Nox_video_setCutSize_4766A0(v) }
 
 func nox_video_setGammaSlider(v int) { Nox_video_setGammaSlider(v) }
@@ -55,18 +45,16 @@ func nox_getBackbufWidth() int { return Nox_getBackbufWidth() }
 
 func nox_getBackbufHeight() int { return Nox_getBackbufHeight() }
 
-//export nox_video_getFullScreen
 func nox_video_getFullScreen() int { return Nox_video_getFullScreen() }
 
-//export nox_video_setFullScreen
 func nox_video_setFullScreen(v int) { Nox_video_setFullScreen(v) }
 
 func sub_430C30_set_video_max(w, h int) { Sub_430C30_set_video_max(w, h) }
 
-func nox_xxx_screenGetSize_430C50_get_video_max(pw, ph *C.int) {
+func nox_xxx_screenGetSize_430C50_get_video_max(pw, ph *int32) {
 	sz := VideoGetMaxSize()
-	*pw = C.int(sz.X)
-	*ph = C.int(sz.Y)
+	*pw = int32(sz.X)
+	*ph = int32(sz.Y)
 }
 
 func nox_video_callCopyBackBuffer_4AD170() { Nox_video_callCopyBackBuffer_4AD170() }
@@ -75,7 +63,7 @@ func nox_getBackbufferPitch() int { return Nox_getBackbufferPitch() }
 
 func nox_client_clearScreen_440900() { Nox_client_clearScreen_440900() }
 
-func nox_draw_setCutSize_476700(cutPerc C.int, a2 int) { Nox_draw_setCutSize_476700(int(cutPerc), a2) }
+func nox_draw_setCutSize_476700(cutPerc int32, a2 int) { Nox_draw_setCutSize_476700(int(cutPerc), a2) }
 
 func nox_xxx_bookSaveSpellForDragDrop_477640(a1, a2 int) {
 	Nox_xxx_bookSaveSpellForDragDrop_477640(a1, a2)
@@ -105,18 +93,18 @@ func Sub_467CD0() {
 	sub_467CD0()
 }
 func Nox_xxx_setSomeFunc_48A210(a1 unsafe.Pointer) {
-	nox_xxx_setSomeFunc_48A210(C.int(uintptr(a1)))
+	nox_xxx_setSomeFunc_48A210(int32(uintptr(a1)))
 }
 func Sub_49F6D0(a1 int) int {
-	return int(sub_49F6D0(C.int(a1)))
+	return int(sub_49F6D0(int32(a1)))
 }
 func Sub_430B50(a1 int, a2 int, a3 int, a4 int) {
-	sub_430B50(C.int(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_430B50(int32(a1), int32(a2), int32(a3), int32(a4))
 }
 func Sub_495A80(a1 uint32) int {
-	return int(sub_495A80(C.int(a1)))
+	return int(sub_495A80(int32(a1)))
 }
 
 func Get_sub_47FCE0() unsafe.Pointer {
-	return C.sub_47FCE0
+	return cptr_sub_47FCE0
 }

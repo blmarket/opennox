@@ -72,7 +72,7 @@ func buildTarget(target string) error {
 		return fmt.Errorf("unsupported target: %q", target)
 	case BinServer, "server":
 		return goBuild("opennox", BinServer, &buildOpts{
-			CGO: true, Tags: []string{"server"},
+			CGO: false, Tags: []string{"server"},
 		})
 	case BinOpenNox, "client":
 		return goBuild("opennox", BinOpenNox, &buildOpts{
@@ -159,10 +159,10 @@ func goBuild(cmd string, bin string, opts *buildOpts) error {
 	}
 	envs = append(envs,
 		"GOOS="+goos,
+		"GOARCH=386",
 	)
 	if opts.CGO {
 		envs = append(envs,
-			"GOARCH=386",
 			"CGO_ENABLED=1",
 		)
 		if isCross {

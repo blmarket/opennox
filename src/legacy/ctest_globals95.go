@@ -2,31 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-#include "GAME3_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctestfn_sub_4DFDB0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4DFDB0)
+	return cptr_sub_4DFDB0
 }
 
 func ctestfn_sub_4DFE10() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4DFE10)
+	return cptr_sub_4DFE10
 }
 
 func ctestfn_nox_xxx_modifFireProtection_4DFD40() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_modifFireProtection_4DFD40)
+	return cptr_nox_xxx_modifFireProtection_4DFD40
 }
 
 func ctest_nox_xxx_itemApplyEngageEffect_4F2FF0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_itemApplyEngageEffect_4F2FF0((*C.nox_object_t)(a1), C.int(a2)))
+	return nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(a1), a2)
 }
 
 func ctest_nox_xxx_itemApplyDisengageEffect_4F3030(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_itemApplyDisengageEffect_4F3030((*C.nox_object_t)(a1), C.int(a2)))
+	return nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(a1), a2)
 }

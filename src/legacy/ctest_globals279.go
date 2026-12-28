@@ -1,41 +1,25 @@
 package legacy
 
-/*
-#include "defs.h"
-
-extern uint32_t dword_8531A0_2576;
-extern uint32_t dword_8531A0_2572;
-extern uint32_t dword_5d4594_1197308;
-extern uint32_t dword_5d4594_1197332;
-extern uint32_t dword_5d4594_1197316;
-extern uint32_t dword_5d4594_1197320;
-extern uint32_t dword_5d4594_1197324;
-extern uint32_t dword_5d4594_1197312;
-extern uint32_t dword_5d4594_527660;
-extern unsigned int nox_player_netCode_85319C;
-extern uint32_t dword_5d4594_2487580;
-*/
-import "C"
 import "unsafe"
 
 func ctest_sub_499950(a1 int32, a2, a3 unsafe.Pointer, a4 uint16, a5 int8) int32 {
-	return int32(sub_499950(C.int(a1), (*C.int2)(a2), (*C.int2)(a3), C.ushort(a4), C.char(a5)))
+	return int32(sub_499950(int32(a1), (*int2)(a2), (*int2)(a3), uint16(a4), int8(a5)))
 }
 
 func ctest_nox_xxx_makeLightningParticles_4999D0(a1 int32, a2, a3 unsafe.Pointer) int32 {
-	return int32(nox_xxx_makeLightningParticles_4999D0(C.int(a1), (*C.int2)(a2), (*C.int2)(a3)))
+	return int32(nox_xxx_makeLightningParticles_4999D0(int32(a1), (*int2)(a2), (*int2)(a3)))
 }
 
 func ctest_sub_49A150(a1 unsafe.Pointer, a2 int32, a3 uint8) int32 {
-	return int32(sub_49A150((*C.int2)(a1), C.int(a2), C.uchar(a3)))
+	return int32(sub_49A150((*int2)(a1), int32(a2), uint8(a3)))
 }
 
 func ctest_nox_xxx_abilGetError_4FB0B0_magic_plyrspel(a1 int32) {
-	nox_xxx_abilGetError_4FB0B0_magic_plyrspel(C.int(a1))
+	nox_xxx_abilGetError_4FB0B0_magic_plyrspel(int32(a1))
 }
 
 func ctest_nox_xxx_spellGrantToPlayer_4FB550(a1 unsafe.Pointer, a2, a3, a4, a5 int32) int32 {
-	return int32(nox_xxx_spellGrantToPlayer_4FB550((*C.nox_object_t)(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5)))
+	return int32(nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(a1), int32(a2), int32(a3), int32(a4), int32(a5)))
 }
 
 func ctest_nox_xxx_cliBuildJournalString_469BC0() {
@@ -43,43 +27,43 @@ func ctest_nox_xxx_cliBuildJournalString_469BC0() {
 }
 
 func ctest_nox_xxx_guiDrawJournal_469D40(x, y, a3 int32) {
-	nox_xxx_guiDrawJournal_469D40(C.int(x), C.int(y), C.int(a3))
+	nox_xxx_guiDrawJournal_469D40(int32(x), int32(y), int32(a3))
 }
 
 func ctest_sub_451CF0(a1 unsafe.Pointer) int32 {
-	return int32(sub_451CF0((*C.uint32_t)(a1)))
+	return int32(sub_451CF0((*uint32)(a1)))
 }
 
 func ctest_sub_451DC0(a1 uintptr) int32 {
-	return int32(sub_451DC0(C.int(a1)))
+	return int32(sub_451DC0(int32(a1)))
 }
 
 func ctest_sub_452580(a1 unsafe.Pointer) int32 {
-	return int32(sub_452580((*C.uint32_t)(a1)))
+	return int32(sub_452580((*uint32)(a1)))
 }
 
 func ctest_sub_452770(a1 unsafe.Pointer) int32 {
-	return int32(sub_452770((*C.uint32_t)(a1)))
+	return int32(sub_452770((*uint32)(a1)))
 }
 
 func ctest_sub_48CB10(a1 int32) uintptr {
-	return uintptr(unsafe.Pointer(sub_48CB10(C.int(a1))))
+	return uintptr(unsafe.Pointer(sub_48CB10(int32(a1))))
 }
 
 func ctest_nox_xxx_createAtImpl_4191D0(a1 uint8, a2 unsafe.Pointer, a3, a4, a5 int32) {
-	nox_xxx_createAtImpl_4191D0(C.uchar(a1), a2, C.int(a3), C.int(a4), C.int(a5))
+	nox_xxx_createAtImpl_4191D0(uint8(a1), a2, int32(a3), int32(a4), int32(a5))
 }
 
 func ctest_nox_gui_newScrollListBox_4A4310(a1 unsafe.Pointer, a2, a3, a4, a5, a6 int32, a7 uintptr, opts unsafe.Pointer) uintptr {
-	return uintptr(unsafe.Pointer(nox_gui_newScrollListBox_4A4310((*C.nox_window)(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), C.int(a6), C.int(a7), (*C.nox_scrollListBox_data)(opts))))
+	return uintptr(unsafe.Pointer(nox_gui_newScrollListBox_4A4310((*nox_window)(a1), int32(a2), int32(a3), int32(a4), int32(a5), int32(a6), int32(a7), (*nox_scrollListBox_data)(opts))))
 }
 
 func ctest_nox_xxx_mapgen_522AD0(a1 unsafe.Pointer, a2 uintptr) uintptr {
-	return uintptr(unsafe.Pointer(nox_xxx_mapgen_522AD0((*C.float)(a1), C.int(a2))))
+	return uintptr(unsafe.Pointer(nox_xxx_mapgen_522AD0((*float32)(a1), int32(a2))))
 }
 
 func ctest_nox_xxx_mapGenMakeExit_522A40(a1 uintptr) int32 {
-	return int32(nox_xxx_mapGenMakeExit_522A40(C.int(a1)))
+	return int32(nox_xxx_mapGenMakeExit_522A40(int32(a1)))
 }
 
 func ctest_sub_5259D0() float64 {
@@ -87,7 +71,7 @@ func ctest_sub_5259D0() float64 {
 }
 
 func ctest_nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 uintptr) {
-	nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(C.int(a1))
+	nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(int32(a1))
 }
 
 func ctestvar_dword_8531A0_2576_279() *uint32 {

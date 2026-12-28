@@ -1,15 +1,9 @@
 package legacy
 
-/*
-#include "GAME4_2.h"
-*/
-import "C"
-import "math"
-
 func drain370(p int32) int {
-	return int(C.nox_xxx_spellDrainMana_52E210(C.float(math.Float32frombits(uint32(p)))))
+	return int(nox_xxx_spellDrainMana_52E210(intPtr(p)))
 }
 func transfer370(a, b int32, amount int) int {
-	return int(C.sub_52E450(C.int(a), C.int(b), C.int(amount)))
+	return int(sub_52E450(int32(a), int32(b), int32(amount)))
 }
-func select370(a, b int32) { C.sub_52E660(C.int(a), C.int(b)) }
+func select370(a, b int32) { sub_52E660(int32(a), int32(b)) }

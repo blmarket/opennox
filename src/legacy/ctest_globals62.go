@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_guiSpellTargetClickSet_45D9D0(a1 int32) int32 {
-	return int32(C.nox_xxx_guiSpellTargetClickSet_45D9D0(C.int(a1)))
+	return nox_xxx_guiSpellTargetClickSet_45D9D0(a1)
 }
 
 func ctest_nox_client_trapSetSelect_4604B0(a1 int32) int32 {
-	return int32(C.nox_client_trapSetSelect_4604B0(C.int(a1)))
+	return nox_client_trapSetSelect_4604B0(a1)
 }
 
 func ctest_sub_417DE0() int8 {
-	return int8(C.sub_417DE0())
+	return sub_417DE0()
 }

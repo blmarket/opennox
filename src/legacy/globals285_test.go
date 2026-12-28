@@ -133,8 +133,8 @@ func TestSmallLegacyFiles285(t *testing.T) {
 			ctest285SetScriptOffs(10, 20, 30)
 			cIn, freeIn := alloc.CString(inPath)
 			cOut, freeOut := alloc.CString(outPath)
-			f1 := ctest285FopenRB((*_Ctype_char)(unsafe.Pointer(cIn)))
-			f2 := ctest285FopenWB((*_Ctype_char)(unsafe.Pointer(cOut)))
+			f1 := ctest285FopenRB((*int8)(unsafe.Pointer(cIn)))
+			f2 := ctest285FopenWB((*int8)(unsafe.Pointer(cOut)))
 			r := ctest_nox_script_readWriteYyy_542380(f1, f2, a3)
 			ctest285Fclose(f1)
 			ctest285Fclose(f2)
@@ -210,9 +210,9 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		c1, f1s := alloc.CString(s1Path)
 		c2, f2s := alloc.CString(s2Path)
 		c3, f3s := alloc.CString(s3Path)
-		fp1 := ctest285FopenRB((*_Ctype_char)(unsafe.Pointer(c1)))
-		fp2 := ctest285FopenRB((*_Ctype_char)(unsafe.Pointer(c2)))
-		fp3 := ctest285FopenWB((*_Ctype_char)(unsafe.Pointer(c3)))
+		fp1 := ctest285FopenRB((*int8)(unsafe.Pointer(c1)))
+		fp2 := ctest285FopenRB((*int8)(unsafe.Pointer(c2)))
+		fp3 := ctest285FopenWB((*int8)(unsafe.Pointer(c3)))
 		rw := ctest_nox_script_readWriteWww_5417C0(fp1, fp2, fp3)
 		ctest285Fclose(fp1)
 		ctest285Fclose(fp2)
@@ -285,9 +285,9 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		n3Mem.set32(8, uint32(uintptr(n4)))
 		sessMem.set32(24, uint32(uintptr(n1))) // offer1
 		sessMem.set32(28, uint32(uintptr(n1))) // offer2
-		rBadPl := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x3333, math.Float32frombits(uint32(uintptr(itemE))))
-		rFull1 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x1111, math.Float32frombits(uint32(uintptr(itemE))))
-		rFull2 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x2222, math.Float32frombits(uint32(uintptr(itemE))))
+		rBadPl := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x3333, itemE)
+		rFull1 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x1111, itemE)
+		rFull2 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x2222, itemE)
 		add("trade_AddOffer2", rBadPl, rFull1, rFull2)
 
 		// sub_5100C0_trade & sub_510640_trade with empty shop_items

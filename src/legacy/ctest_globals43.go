@@ -2,38 +2,34 @@
 
 package legacy
 
-/*
-#include "GAME4_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_tileCheckImage_51D540(a1 int32) int32 {
-	return int32(C.nox_xxx_tileCheckImage_51D540(C.int(a1)))
+	return nox_xxx_tileCheckImage_51D540(a1)
 }
 
 func ctest_nox_xxx_tile_51D5C0(a1 int32) int32 {
-	return int32(C.nox_xxx_tile_51D5C0(C.int(a1)))
+	return nox_xxx_tile_51D5C0(a1)
 }
 
 func ctest_sub_50EEC0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_50EEC0((*C.nox_trade_item_t)(a1)))
+	return sub_50EEC0((*nox_trade_item_t)(a1))
 }
 
 func ctest_sub_511DC0() int32 {
-	return int32(C.sub_511DC0())
+	return sub_511DC0()
 }
 
 func ctest_nox_xxx_scriptPrepareFoundUnit_511D70(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_scriptPrepareFoundUnit_511D70((*C.nox_object_t)(a1)))
+	return nox_xxx_scriptPrepareFoundUnit_511D70((*nox_object_t)(a1))
 }
 
 func ctest_sub_509CF0(a1 unsafe.Pointer, a2 int8, a3 int32) int32 {
-	return int32(C.sub_509CF0((*C.char)(a1), C.char(a2), C.int(a3)))
+	return sub_509CF0((*int8)(a1), a2, a3)
 }
 
 func ctest_sub_509D80(a1 int32) int32 {
-	return int32(C.sub_509D80(C.int(a1)))
+	return sub_509D80(a1)
 }

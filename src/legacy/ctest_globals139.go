@@ -2,44 +2,38 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME2.h"
-bool sub_57B140();
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_client_quickHealthPotion_472220() {
-	C.nox_client_quickHealthPotion_472220()
+	nox_client_quickHealthPotion_472220()
 }
 
 func ctest_nox_client_quickManaPotion_472240() {
-	C.nox_client_quickManaPotion_472240()
+	nox_client_quickManaPotion_472240()
 }
 
 func ctest_nox_client_quickCurePoisonPotion_472260() {
-	C.nox_client_quickCurePoisonPotion_472260()
+	nox_client_quickCurePoisonPotion_472260()
 }
 
 func ctest_sub_461970(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_461970(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_461970(int32(a1), int32(a2)))
 }
 
 func ctest_sub_461E60(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_461E60((***C.uint64_t)(a1)))
+	return unsafe.Pointer(sub_461E60((***uint64)(a1)))
 }
 
 func ctest_sub_4526F0(a1 int32) int32 {
-	return int32(C.sub_4526F0(C.int(a1)))
+	return sub_4526F0(a1)
 }
 
 func ctest_sub_57B140() bool {
-	return bool(C.sub_57B140())
+	return sub_57B140()
 }
 
 func ctest_sub_4615C0() int32 {
-	return int32(C.sub_4615C0())
+	return sub_4615C0()
 }

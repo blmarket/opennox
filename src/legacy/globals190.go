@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -10,8 +9,7 @@ import (
 // Functions of the objects of the script names, and the arguments of the actions of the monsters,
 // ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_getObjectByScrName_4DA4F0
-func nox_xxx_getObjectByScrName_4DA4F0(a1 *C.char) *nox_object_t {
+func nox_xxx_getObjectByScrName_4DA4F0(a1 *int8) *nox_object_t {
 	// The first object (or item of its inventory) of the name a1, of the objects then the new
 	// ones: of the whole names for names of a colon, else of the names past their colon.
 	find := sub_4DA660
@@ -19,20 +17,19 @@ func nox_xxx_getObjectByScrName_4DA4F0(a1 *C.char) *nox_object_t {
 		find = sub_4DA5C0
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; o = nox_server_getNextObject_4DA7A0(o) {
-		if r := find(C.int(uintptr(unsafe.Pointer(o))), a1); r != 0 {
+		if r := find(int32(uintptr(unsafe.Pointer(o))), a1); r != 0 {
 			return (*nox_object_t)(intPtr(r))
 		}
 	}
 	for o := nox_server_getFirstObjectUninited_4DA870(); o != nil; o = nox_server_getNextObjectUninited_4DA880(o) {
-		if r := find(C.int(uintptr(unsafe.Pointer(o))), a1); r != 0 {
+		if r := find(int32(uintptr(unsafe.Pointer(o))), a1); r != 0 {
 			return (*nox_object_t)(intPtr(r))
 		}
 	}
 	return nil
 }
 
-//export sub_52BAF0
-func sub_52BAF0(a1 C.int) C.int {
+func sub_52BAF0(a1 int32) int32 {
 	// Resolves the arguments (of 8 bytes, at 4 of the actions of 24 bytes at 552) of the actions
 	// of the stack of the monster (of its data at 748), up to its top at 544 (signed, of none of a
 	// negative one): of their kinds of the table of the actions at 255604 of 0x587000 (of 16
@@ -50,7 +47,7 @@ func sub_52BAF0(a1 C.int) C.int {
 			switch memmap.Uint32(0x587000, uintptr(255608+4*(uint32(k)+4*id))) {
 			case 1:
 				if v != 0 {
-					v = uint32(sub_4ECF10(C.int(v)))
+					v = uint32(sub_4ECF10(int32(v)))
 				}
 			case 2:
 				if v != 0 {
@@ -61,5 +58,5 @@ func sub_52BAF0(a1 C.int) C.int {
 			words[argOff] = v
 		}
 	}
-	return C.int(uintptr(ud))
+	return int32(uintptr(ud))
 }

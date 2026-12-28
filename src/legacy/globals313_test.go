@@ -39,7 +39,7 @@ func TestSmallLegacyFiles313(t *testing.T) {
 		defer ctest313_setMotd(oldMotd)
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 		add32(uint32(ctest_4AD5D0(0, 0, wPtr, 0)))
 		winBuf[0] = 10302
 		add32(uint32(ctest_4AD5D0(0, 16391, wPtr, 0)))
@@ -56,7 +56,7 @@ func TestSmallLegacyFiles313(t *testing.T) {
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
 		winBuf[0] = 999
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 		add32(uint32(ctest_4ADF30(0, 0, wPtr, 0)))
 		add32(uint32(ctest_4ADF30(0, 16389, wPtr, 0)))
 		add32(uint32(ctest_4ADF30(0, 16391, wPtr, 0)))

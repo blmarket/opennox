@@ -2,58 +2,54 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_ruleSetNoRespawn_40A5E0(a1 int32) int32 {
-	return int32(C.nox_xxx_ruleSetNoRespawn_40A5E0(C.int(a1)))
+	return nox_xxx_ruleSetNoRespawn_40A5E0(a1)
 }
 
 func ctest_sub_40A6A0(a1 int32) int32 {
-	return int32(C.sub_40A6A0(C.int(a1)))
+	return sub_40A6A0(a1)
 }
 
 func ctest_sub_40AA30(a1 int32) int32 {
-	return int32(C.sub_40AA30(C.int(a1)))
+	return sub_40AA30(a1)
 }
 
 func ctest_sub_40AA60(a1 int32) int32 {
-	return int32(C.sub_40AA60(C.int(a1)))
+	return sub_40AA60(a1)
 }
 
 func ctest_sub_4165F0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4165F0(C.int(a1), C.int(a2)))
+	return sub_4165F0(a1, a2)
 }
 
 func ctest_nox_xxx_cliSetSettingsAcquired_4169D0(a1 int32) int32 {
-	return int32(C.nox_xxx_cliSetSettingsAcquired_4169D0(C.int(a1)))
+	return nox_xxx_cliSetSettingsAcquired_4169D0(a1)
 }
 
 func ctest_sub_4169F0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4169F0())
+	return unsafe.Pointer(sub_4169F0())
 }
 
 func ctest_sub_416640() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_416640())
+	return sub_416640()
 }
 
 func ctest_sub_409B50(a1 unsafe.Pointer) uint32 {
-	return uint32(C.sub_409B50((*C.char)(a1)))
+	return sub_409B50((*int8)(a1))
 }
 
 func ctest_sub_40A3C0(a1 uint32) uint32 {
-	return uint32(C.sub_40A3C0(C.uint(a1)))
+	return sub_40A3C0(a1)
 }
 
 func ctest_sub_409A70(a1 int16) int32 {
-	return int32(C.sub_409A70(C.short(a1)))
+	return sub_409A70(a1)
 }
 
 func ctest_sub_40A710(a1 int32) int32 {
-	return int32(C.sub_40A710(C.int(a1)))
+	return sub_40A710(a1)
 }

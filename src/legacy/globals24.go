@@ -1,34 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include "client__gui__window.h"
-extern uint32_t dword_5d4594_1303452;
-extern uint32_t dword_5d4594_1319060;
-extern uint32_t dword_5d4594_1316972;
-extern uint32_t dword_5d4594_1316708;
-extern uint32_t dword_5d4594_1316712;
-extern uint32_t dword_5d4594_1046504;
-extern uint32_t dword_5d4594_1046516;
-extern uint32_t dword_5d4594_1046520;
-extern unsigned int dword_5d4594_1046492;
-extern uint32_t dword_5d4594_1308088;
-extern uint32_t dword_5d4594_1307792;
-extern nox_window* nox_wnd_quitMenu_825760;
-extern uint32_t nox_color_black_2650656;
-extern uint32_t nox_color_orange_2614256;
-extern uint32_t dword_5d4594_1193384;
-extern uint32_t dword_5d4594_1308084;
-extern uint32_t dword_5d4594_1049500;
-extern uint32_t dword_5d4594_1049504;
-extern uint32_t dword_5d4594_1049508;
-extern uint32_t dword_5d4594_1049512;
-extern uint32_t dword_5d4594_1049516;
-extern uint32_t dword_5d4594_1049520;
-extern uint32_t dword_5d4594_1049532;
-extern uint32_t dword_5d4594_1047932;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -39,57 +10,52 @@ import (
 // windows (by their ids), ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export sub_49B6B0
-func sub_49B6B0() C.int {
+func sub_49B6B0() int32 {
 	win := winAt(dword_5d4594_1303452)
 	nox_window_set_hidden(win, 1)
 	nox_xxx_wnd_46ABB0(win, 0)
-	return C.int(nox_xxx_windowFocus_46B500(nil))
+	return int32(nox_xxx_windowFocus_46B500(nil))
 }
 
-//export sub_4BFC70
-func sub_4BFC70() C.int {
-	res := C.int(dword_5d4594_1319060)
+func sub_4BFC70() int32 {
+	res := int32(dword_5d4594_1319060)
 	if res != 0 {
 		nox_window_set_hidden(winAt(dword_5d4594_1319060), 1)
-		res = C.int(nox_xxx_windowFocus_46B500(nil))
+		res = int32(nox_xxx_windowFocus_46B500(nil))
 	}
 	return res
 }
 
 // destroyFocused destroys the window of the global v (out of the stack of windows), clears it, and
 // clears the focus.
-func destroyFocused(v *C.uint32_t) C.int {
+func destroyFocused(v *uint32) int32 {
 	nox_xxx_wnd_46C6E0(winAt(*v))
 	nox_xxx_windowDestroyMB_46C4E0(winAt(*v))
 	*v = 0
-	return C.int(nox_xxx_windowFocus_46B500(nil))
+	return int32(nox_xxx_windowFocus_46B500(nil))
 }
 
-//export sub_4BE610
-func sub_4BE610() C.int {
-	res := C.int(dword_5d4594_1316972)
+func sub_4BE610() int32 {
+	res := int32(dword_5d4594_1316972)
 	if res != 0 {
 		res = destroyFocused(&dword_5d4594_1316972)
 	}
 	return res
 }
 
-//export sub_4BDF30
-func sub_4BDF30() C.int {
-	res := C.int(dword_5d4594_1316708)
+func sub_4BDF30() int32 {
+	res := int32(dword_5d4594_1316708)
 	if res != 0 {
 		nox_xxx_wnd_46C6E0(winAt(dword_5d4594_1316708))
 		nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1316708))
 		dword_5d4594_1316708 = 0
 		dword_5d4594_1316712 = 0
-		res = C.int(nox_xxx_windowFocus_46B500(nil))
+		res = int32(nox_xxx_windowFocus_46B500(nil))
 	}
 	return res
 }
 
-//export sub_457F30
-func sub_457F30(a1 C.int) C.int {
+func sub_457F30(a1 int32) int32 {
 	// Sets the flag 8 of some windows (and of their children) unless a1 is 1, and hides or shows
 	// others (by a1).
 	v1 := bool2Cint(a1 != 1)
@@ -97,14 +63,14 @@ func sub_457F30(a1 C.int) C.int {
 	nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1046504), 10141), v1)
 	nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1046516), v1)
 	nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1046520), v1)
-	root := winAt(C.uint32_t(dword_5d4594_1046492))
+	root := winAt(uint32(dword_5d4594_1046492))
 	if a1 == 1 {
 		v4 := nox_xxx_wndGetChildByID_46B0C0(root, 10122)
 		if wndIsShown_nox_xxx_wndIsShown_46ACC0(v4) == 0 {
 			nox_window_set_hidden(v4, 1)
 		}
 	}
-	return C.int(nox_window_set_hidden(nox_xxx_wndGetChildByID_46B0C0(root, 10183), int(a1)))
+	return int32(nox_window_set_hidden(nox_xxx_wndGetChildByID_46B0C0(root, 10183), int(a1)))
 }
 
 type windowWidgetInt24 struct {
@@ -112,13 +78,12 @@ type windowWidgetInt24 struct {
 	WidgetData uint32
 }
 
-//export sub_4A72D0
-func sub_4A72D0(a1 C.ushort) *C.uint32_t {
+func sub_4A72D0(a1 uint16) *uint32 {
 	// Hides the window (out of the stack of windows), and sets the value (at 32) of its child of the
 	// id at dword_5d4594_1307792, for a1 (to 32).
 	win := winAt(dword_5d4594_1308088)
 	nox_xxx_wnd_46C6E0(win)
-	res := intPtr(C.int(nox_window_set_hidden(win, 1)))
+	res := intPtr(int32(nox_window_set_hidden(win, 1)))
 	if a1 < 0x20 {
 		c := nox_xxx_wndGetChildByID_46B0C0(win, int(int32(dword_5d4594_1307792)))
 		res = unsafe.Pointer(c)
@@ -126,11 +91,10 @@ func sub_4A72D0(a1 C.ushort) *C.uint32_t {
 			(*windowWidgetInt24)(res).WidgetData = uint32(memmap.Uint16(0x5D4594, 1307788)) | uint32(a1)<<16
 		}
 	}
-	return (*C.uint32_t)(res)
+	return (*uint32)(res)
 }
 
-//export sub_445FF0
-func sub_445FF0() *C.uint32_t {
+func sub_445FF0() *uint32 {
 	// Sets the colors of the quit menu, and of its children 9001 to 9006.
 	quit := nox_wnd_quitMenu_825760
 	if quit != nil {
@@ -143,11 +107,10 @@ func sub_445FF0() *C.uint32_t {
 			res.draw_data.text_color = nox_color_orange_2614256
 		}
 	}
-	return (*C.uint32_t)(unsafe.Pointer(res))
+	return (*uint32)(unsafe.Pointer(res))
 }
 
-//export sub_4A7530
-func sub_4A7530(a1 C.ushort) *C.uint32_t {
+func sub_4A7530(a1 uint16) *uint32 {
 	// Sets the values (at 32) of the children 761 to 792 of the window, to a1 and their numbers.
 	*memmap.PtrUint32(0x5D4594, 1307788) = uint32(a1)
 	var res *nox_window
@@ -157,18 +120,16 @@ func sub_4A7530(a1 C.ushort) *C.uint32_t {
 			(*windowWidgetInt24)(unsafe.Pointer(res)).WidgetData = uint32(a1) | uint32(uint16(i-761))<<16
 		}
 	}
-	return (*C.uint32_t)(unsafe.Pointer(res))
+	return (*uint32)(unsafe.Pointer(res))
 }
 
-//export sub_46AD20
-func sub_46AD20(a1 *C.uint, a2, a3, a4 C.int) {
+func sub_46AD20(a1 *uint32, a2, a3, a4 int32) {
 	// Sets or clears the flag 8 of the children a2 to a3 of the window (and of their children).
 	for i := a2; i <= a3; i++ {
 		nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0((*nox_window)(unsafe.Pointer(a1)), int(i)), a4)
 	}
 }
 
-//export sub_489DC0
 func sub_489DC0() {
 	// Shows the window, and sets the flag 8 of some of its children by the ones of others.
 	root := winAt(dword_5d4594_1193384)
@@ -176,18 +137,17 @@ func sub_489DC0() {
 	v := nox_xxx_wndGetChildByID_46B0C0(root, 10028).draw_data.field_0&4 != 0
 	nox_xxx_wnd_46ABB0(nox_xxx_wndGetChildByID_46B0C0(root, 10031), bool2Cint(v))
 	v = nox_xxx_wndGetChildByID_46B0C0(root, 10015).draw_data.field_0&4 != 0
-	sub_46AD20((*C.uint)(unsafe.Pointer(root)), 10016, 10017, bool2Cint(v))
+	sub_46AD20((*uint32)(unsafe.Pointer(root)), 10016, 10017, bool2Cint(v))
 }
 
-//export sub_460D50
-func sub_460D50() C.int {
+func sub_460D50() int32 {
 	// Destroys the windows of the quick bar, and clears them.
-	destroy := func(p *uint32) C.int {
-		res := C.int(nox_xxx_windowDestroyMB_46C4E0(winAt(C.uint32_t(*p))))
+	destroy := func(p *uint32) int32 {
+		res := int32(nox_xxx_windowDestroyMB_46C4E0(winAt(uint32(*p))))
 		*p = 0
 		return res
 	}
-	for _, v := range []*C.uint32_t{
+	for _, v := range []*uint32{
 		&dword_5d4594_1049500, &dword_5d4594_1049504, &dword_5d4594_1049520,
 		&dword_5d4594_1049508, &dword_5d4594_1049512, &dword_5d4594_1049516,
 	} {
@@ -201,7 +161,7 @@ func sub_460D50() C.int {
 		}
 	}
 	destroy(memmap.PtrUint32(0x5D4594, 1048148))
-	var res C.int
+	var res int32
 	for off := uintptr(1048152); off < 1048164; off += 4 {
 		res = destroy(memmap.PtrUint32(0x5D4594, off))
 	}
@@ -211,8 +171,7 @@ func sub_460D50() C.int {
 	return res
 }
 
-//export sub_4A61E0
-func sub_4A61E0(a1 *C.uint32_t, a2 C.int, a3 *C.uchar) *C.uchar {
+func sub_4A61E0(a1 *uint32, a2 int32, a3 *uint8) *uint8 {
 	// Finds the color a3 in the 32 colors of a2, and (for a2 = 1) sets the flags of the children of
 	// the window by the id of a1, by it; sets the value of a1 (at 32) to a2 and its number (9 for
 	// none, for a2 = 1).
@@ -242,5 +201,5 @@ func sub_4A61E0(a1 *C.uint32_t, a2 C.int, a3 *C.uchar) *C.uchar {
 		v3 = 9
 	}
 	(*windowWidgetInt24)(unsafe.Pointer(a1)).WidgetData = uint32(uint16(a2)) | uint32(uint16(v3))<<16
-	return (*C.uchar)(res)
+	return (*uint8)(res)
 }

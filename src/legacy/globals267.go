@@ -1,14 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -20,13 +11,11 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_xxx_dropAnkhTradable_4EE370
-func nox_xxx_dropAnkhTradable_4EE370(a1, a2 C.int, a3 *C.int) C.int {
-	return nox_xxx_dropDefault_4ED290((*C.nox_object_t)(intPtr(a1)), (*C.nox_object_t)(intPtr(a2)), (*C.float2)(unsafe.Pointer(a3)))
+func nox_xxx_dropAnkhTradable_4EE370(a1, a2 int32, a3 *int32) int32 {
+	return nox_xxx_dropDefault_4ED290((*nox_object_t)(intPtr(a1)), (*nox_object_t)(intPtr(a2)), (*float2)(unsafe.Pointer(a3)))
 }
 
-//export nox_xxx_unitAdjustHP_4EE460
-func nox_xxx_unitAdjustHP_4EE460(unitp *nox_object_t, dv C.int) {
+func nox_xxx_unitAdjustHP_4EE460(unitp *nox_object_t, dv int32) {
 	if nox_common_gameFlags_check_40A5C0(0x4000000) {
 		return
 	}
@@ -43,20 +32,19 @@ func nox_xxx_unitAdjustHP_4EE460(unitp *nox_object_t, dv C.int) {
 		if set > int32(max) {
 			val = max
 		}
-		nox_xxx_unitSetHP_4E4560(unitp, C.ushort(val))
+		nox_xxx_unitSetHP_4E4560(unitp, uint16(val))
 		if uint8(AsObjectP(unit).ObjClass)&2 != 0 {
 			nox_xxx_mobInformOwnerHP_4EE4C0(unitp)
 		}
 	}
 }
 
-//export nox_xxx_unitHPsetOnMax_4EE6F0
-func nox_xxx_unitHPsetOnMax_4EE6F0(unit C.int) {
+func nox_xxx_unitHPsetOnMax_4EE6F0(unit int32) {
 	if unit != 0 {
 		p := intPtr(unit)
 		v1 := AsObjectP(p).HealthData
 		if v1 != nil {
-			nox_xxx_unitSetHP_4E4560((*nox_object_t)(p), C.ushort(v1.Max))
+			nox_xxx_unitSetHP_4E4560((*nox_object_t)(p), uint16(v1.Max))
 			hp := AsObjectP(p).HealthData
 			hp.Field2 = hp.Cur
 			if uint8(AsObjectP(p).ObjClass)&2 != 0 {
@@ -66,14 +54,13 @@ func nox_xxx_unitHPsetOnMax_4EE6F0(unit C.int) {
 	}
 }
 
-//export nox_xxx_spellBuffOff_4FF5B0
-func nox_xxx_spellBuffOff_4FF5B0(a1p *nox_object_t, a2 C.int) C.int {
+func nox_xxx_spellBuffOff_4FF5B0(a1p *nox_object_t, a2 int32) int32 {
 	p1 := unsafe.Pointer(a1p)
 	obj1 := AsObjectP(p1)
 	result := uint32(1) << uint(a2)
 	v3 := obj1.Buffs
 	if v3&result != 0 {
-		nox_xxx_setUnitBuffFlags_4E48F0(C.int(uintptr(p1)), C.int(v3&^result))
+		nox_xxx_setUnitBuffFlags_4E48F0(int32(uintptr(p1)), int32(v3&^result))
 		result = 0
 		obj1.BuffsDur[a2] = 0
 		obj1.BuffsPower[a2] = 0
@@ -83,10 +70,9 @@ func nox_xxx_spellBuffOff_4FF5B0(a1p *nox_object_t, a2 C.int) C.int {
 			nox_xxx_aud_501960(int32(v5), a1p, 0, 0)
 		}
 	}
-	return C.int(int32(result))
+	return int32(int32(result))
 }
 
-//export nox_xxx_updateUnitBuffs_4FF620
 func nox_xxx_updateUnitBuffs_4FF620(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
 	obj1 := AsObjectP(p1)
@@ -109,11 +95,11 @@ func nox_xxx_updateUnitBuffs_4FF620(a1p *nox_object_t) {
 							nox_xxx_unitDamageClear_4EE5E0(a1p, 9999999)
 							nox_xxx_aud_501960(779, a1p, 0, 0)
 							if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
-								nox_xxx_playerIncrementElimDeath_4D8D40(C.int(uintptr(p1)))
+								nox_xxx_playerIncrementElimDeath_4D8D40(int32(uintptr(p1)))
 								nox_xxx_netReportLesson_4D8EF0(a1p)
 							}
 						}
-						nox_xxx_spellBuffOff_4FF5B0(a1p, C.int(v1))
+						nox_xxx_spellBuffOff_4FF5B0(a1p, int32(v1))
 						AsObjectP(p1).BuffsPower[v1] = 0
 					}
 				}
@@ -125,15 +111,13 @@ func nox_xxx_updateUnitBuffs_4FF620(a1p *nox_object_t) {
 	}
 }
 
-//export sub_5341D0
-func sub_5341D0(a1 C.int) C.int {
+func sub_5341D0(a1 int32) int32 {
 	p1 := (*nox_object_t)(intPtr(a1))
 	nox_xxx_spellBuffOff_4FF5B0(p1, 0)
 	return nox_xxx_spellBuffOff_4FF5B0(p1, 23)
 }
 
-//export nox_xxx_monsterCanMelee_534220
-func nox_xxx_monsterCanMelee_534220(a1 C.int) C.int {
+func nox_xxx_monsterCanMelee_534220(a1 int32) int32 {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
@@ -149,7 +133,6 @@ func nox_xxx_monsterCanMelee_534220(a1 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_monsterMimicCheckMorph_534950
 func nox_xxx_monsterMimicCheckMorph_534950(a1p *nox_object_t) {
 	p1 := unsafe.Pointer(a1p)
 	obj1 := AsObjectP(p1)
@@ -174,8 +157,7 @@ func nox_xxx_monsterMimicCheckMorph_534950(a1p *nox_object_t) {
 	}
 }
 
-//export nox_xxx_mobRaiseZombie_534AB0
-func nox_xxx_mobRaiseZombie_534AB0(a1 C.int) C.uint {
+func nox_xxx_mobRaiseZombie_534AB0(a1 int32) uint32 {
 	result := uint32(nox_xxx_unitIsZombie_534A40(a1))
 	if result != 0 {
 		result = uint32(nox_xxx_mobActionGet_50A020(a1))
@@ -190,12 +172,12 @@ func nox_xxx_mobRaiseZombie_534AB0(a1 C.int) C.uint {
 			AsObjectP(p1).ObjFlags = object.Flags(result)
 		}
 	}
-	return C.uint(result)
+	return uint32(result)
 }
 
 type staffUseData267 struct {
 	Field0  uint32
-	Name    [80]C.char
+	Name    [80]int8
 	Field84 uint32
 	Sound   uint32
 	Spell   uint32
@@ -203,52 +185,50 @@ type staffUseData267 struct {
 	Delay   uint32
 }
 
-//export sub_5361B0
-func sub_5361B0(a1 *C.char, a2 C.int) *C.char {
+func sub_5361B0(a1 *int8, a2 int32) *int8 {
 	p2 := intPtr(a2)
 	staff := (*staffUseData267)(p2)
 	staff.Field0 = 1
 	var st *byte
 	result := cStrtok(a1, " ", &st)
 	if result != nil {
-		v3 := uint8(C.atoi(result))
+		v3 := uint8(cAtoi(result))
 		(*mapWeaponUse)(p2).Limit = v3
 		(*mapWeaponUse)(p2).Current = v3
 		(*mapWeaponUse)(p2).Value = int32(100)
 		result = cStrtok(nil, " ", &st)
 		if result != nil {
 			v4 := float64(gameFPS())
-			staff.Delay = uint32(int64(v4 / float64(C.atof(result))))
+			staff.Delay = uint32(int64(v4 / float64(cAtof(result))))
 			result = cStrtok(nil, " ", &st)
 			if result != nil {
 				staff.Spell = uint32(nox_xxx_spellNameToN_4243F0(result))
-				result = (*C.char)(unsafe.Pointer(uintptr(1)))
+				result = (*int8)(unsafe.Pointer(uintptr(1)))
 			}
 		}
 	}
 	return result
 }
 
-//export sub_536260
-func sub_536260(a1 *C.char, a2 C.int) *C.char {
+func sub_536260(a1 *int8, a2 int32) *int8 {
 	p2 := intPtr(a2)
 	staff := (*staffUseData267)(p2)
 	staff.Field0 = 0
 	var st *byte
 	result := cStrtok(a1, " ", &st)
 	if result != nil {
-		v3 := uint8(C.atoi(result))
+		v3 := uint8(cAtoi(result))
 		(*mapWeaponUse)(p2).Limit = v3
 		(*mapWeaponUse)(p2).Current = v3
 		(*mapWeaponUse)(p2).Value = int32(100)
 		result = cStrtok(nil, " ", &st)
 		if result != nil {
-			C.strcpy(&staff.Name[0], result)
+			cStrcpy(&staff.Name[0], result)
 			staff.Field84 = 0
 			result = cStrtok(nil, " ", &st)
 			if result != nil {
 				v7 := float64(gameFPS())
-				v8 := float64(C.atof(result))
+				v8 := float64(cAtof(result))
 				if v8 == 0.0 {
 					staff.Delay = 0
 				} else {
@@ -262,20 +242,18 @@ func sub_536260(a1 *C.char, a2 C.int) *C.char {
 				if v6 != nil {
 					staff.Sound = uint32(nox_xxx_utilFindSound_40AF50(v6))
 				}
-				result = (*C.char)(unsafe.Pointer(uintptr(1)))
+				result = (*int8)(unsafe.Pointer(uintptr(1)))
 			}
 		}
 	}
 	return result
 }
 
-//export nox_xxx_traceRay_5374B0
-func nox_xxx_traceRay_5374B0(a1 *C.float4) C.int {
-	return C.int(nox_xxx_mapTraceRay_535250(a1, nil, nil, 9))
+func nox_xxx_traceRay_5374B0(a1 *float4) int32 {
+	return int32(nox_xxx_mapTraceRay_535250(a1, nil, nil, 9))
 }
 
-//export nox_xxx_updatePush_53B030
-func nox_xxx_updatePush_53B030(a1 C.int) {
+func nox_xxx_updatePush_53B030(a1 int32) {
 	type pushUpdateData struct {
 		Force  float32
 		_      uint32
@@ -284,11 +262,10 @@ func nox_xxx_updatePush_53B030(a1 C.int) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	ud := (*pushUpdateData)(obj1.UpdateData)
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&obj1.PosVec), C.float(ud.Force), 0, C.float(ud.Radius), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&obj1.PosVec), float32(ud.Force), 0, float32(ud.Radius), nil, 0, 0)
 }
 
-//export nox_xxx_updateElevatorShaft_53B380
-func nox_xxx_updateElevatorShaft_53B380(a1 C.int) C.char {
+func nox_xxx_updateElevatorShaft_53B380(a1 int32) int8 {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v1 := (*server.ElevatorUpdateData)(obj1.UpdateData)
@@ -299,7 +276,7 @@ func nox_xxx_updateElevatorShaft_53B380(a1 C.int) C.char {
 		st := byte(v3.Field_3)
 		if st == 1 {
 			if v3.Field_4 <= 32 {
-				nox_xxx_unitsGetInCircle_517F90((*C.float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, unsafe.Pointer(C.nox_xxx_fnElevatorShaft_53B410), p1)
+				nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, cptr_nox_xxx_fnElevatorShaft_53B410, p1)
 			}
 			if byte(v1.Field_3) != byte(v3.Field_3) {
 				nox_xxx_elevatorAud_53B490(a1, 0)
@@ -308,35 +285,33 @@ func nox_xxx_updateElevatorShaft_53B380(a1 C.int) C.char {
 			nox_xxx_elevatorAud_53B490(a1, 1)
 			b := v3.Field_3
 			v1.Field_3 = b
-			return C.char(b)
+			return int8(b)
 		}
 		b := v3.Field_3
 		v1.Field_3 = b
-		return C.char(b)
+		return int8(b)
 	}
 	return 0
 }
 
-//export nox_xxx_fnElevatorShaft_53B410
-func nox_xxx_fnElevatorShaft_53B410(a1, a2 C.int) {
+func nox_xxx_fnElevatorShaft_53B410(a1, a2 int32) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
-	if nox_xxx_map_57B850((*C.float2)(unsafe.Pointer(&obj2.PosVec)), (*C.float)(unsafe.Pointer(&obj2.Shape)), (*C.float2)(unsafe.Pointer(&obj1.PosVec))) != 0 {
+	if nox_xxx_map_57B850((*float2)(unsafe.Pointer(&obj2.PosVec)), (*float32)(unsafe.Pointer(&obj2.Shape)), (*float2)(unsafe.Pointer(&obj1.PosVec))) != 0 {
 		v2 := (*server.ElevatorUpdateData)(obj2.UpdateData)
 		v3 := (*server.ElevatorUpdateData)(v2.Target.UpdateData)
 		v4 := float32(float64(obj1.ZVal) + 64.0 - float64(int32(v3.Field_4)))
-		if float64(sub_419A10(C.float(v4))) < 10.0 {
-			nox_xxx_unitMove_4E7010((*nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&v2.Target.PosVec)))
+		if float64(sub_419A10(float32(v4))) < 10.0 {
+			nox_xxx_unitMove_4E7010((*nox_object_t)(p1), (*float2)(unsafe.Pointer(&v2.Target.PosVec)))
 			v5 := float32(int32(v3.Field_4))
-			nox_xxx_unitRaise_4E46F0((*nox_object_t)(p1), C.float(v5))
+			nox_xxx_unitRaise_4E46F0((*nox_object_t)(p1), float32(v5))
 		}
 	}
 }
 
-//export nox_xxx_updateElevator_53B5D0
-func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
+func nox_xxx_updateElevator_53B5D0(a1 *uint32) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
@@ -344,7 +319,7 @@ func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
 	case 0:
 		if uint32(obj1.ObjFlags)&0x1000000 != 0 && uint32(gameFrame()-AsObjectP(p1).Field34) > gameFPS() {
 			(*server.ElevatorUpdateData)(v1).Field_3 = 3
-			nox_xxx_elevatorAud_53B490(C.int(uintptr(p1)), 1)
+			nox_xxx_elevatorAud_53B490(int32(uintptr(p1)), 1)
 		}
 	case 1:
 		v2 := int32((*server.ElevatorUpdateData)(v1).Field_4)
@@ -364,7 +339,7 @@ func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
 	case 2:
 		if uint32(obj1.ObjFlags)&0x1000000 != 0 && uint32(gameFrame()-AsObjectP(p1).Field34) > gameFPS() {
 			(*server.ElevatorUpdateData)(v1).Field_3 = 1
-			nox_xxx_elevatorAud_53B490(C.int(uintptr(p1)), 0)
+			nox_xxx_elevatorAud_53B490(int32(uintptr(p1)), 0)
 		}
 	case 3:
 		(*server.ElevatorUpdateData)(v1).Field_4 = (*server.ElevatorUpdateData)(v1).Field_4 + 2
@@ -376,7 +351,7 @@ func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
 			AsObjectP(p1).ObjFlags = object.Flags(uint32(obj1.ObjFlags) &^ 0x10)
 		}
 		if float64(int32((*server.ElevatorUpdateData)(v1).Field_4)) >= 32.0 {
-			nox_xxx_unitsGetInCircle_517F90((*C.float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, unsafe.Pointer(C.nox_xxx_elevatorFn_53B750), p1)
+			nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, cptr_nox_xxx_elevatorFn_53B750, p1)
 		}
 		if (*server.ElevatorUpdateData)(v1).Field_4 >= 64 {
 			(*server.ElevatorUpdateData)(v1).Field_4 = 64
@@ -386,18 +361,17 @@ func nox_xxx_updateElevator_53B5D0(a1 *C.uint32_t) {
 	}
 }
 
-//export nox_xxx_elevatorFn_53B750
-func nox_xxx_elevatorFn_53B750(a1, a2 C.int) {
+func nox_xxx_elevatorFn_53B750(a1, a2 int32) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
-	if nox_xxx_map_57B850((*C.float2)(unsafe.Pointer(&obj2.PosVec)), (*C.float)(unsafe.Pointer(&obj2.Shape)), (*C.float2)(unsafe.Pointer(&obj1.PosVec))) != 0 {
+	if nox_xxx_map_57B850((*float2)(unsafe.Pointer(&obj2.PosVec)), (*float32)(unsafe.Pointer(&obj2.Shape)), (*float2)(unsafe.Pointer(&obj1.PosVec))) != 0 {
 		v2 := (*server.ElevatorUpdateData)(obj2.UpdateData)
 		v3 := v2.Target
 		if v3 != nil {
 			v6 := float32(float64(obj1.ZVal) - float64(int32(v2.Field_4)))
-			if float64(sub_419A10(C.float(v6))) < 10.0 {
+			if float64(sub_419A10(float32(v6))) < 10.0 {
 				v4 := uint32(obj1.Shape.Kind)
 				if v4 == 3 {
 					if float64(v3.Shape.Box.W) < float64(obj1.Shape.Box.W) || float64(v3.Shape.Box.H) < float64(obj1.Shape.Box.H) {
@@ -413,16 +387,15 @@ func nox_xxx_elevatorFn_53B750(a1, a2 C.int) {
 						return
 					}
 				}
-				nox_xxx_unitMove_4E7010((*nox_object_t)(p1), (*C.float2)(unsafe.Pointer(&v3.PosVec)))
+				nox_xxx_unitMove_4E7010((*nox_object_t)(p1), (*float2)(unsafe.Pointer(&v3.PosVec)))
 				v7 := float32(int32(v2.Field_4 - 64))
-				nox_xxx_unitRaise_4E46F0((*nox_object_t)(p1), C.float(v7))
+				nox_xxx_unitRaise_4E46F0((*nox_object_t)(p1), float32(v7))
 			}
 		}
 	}
 }
 
-//export nox_xxx_updatePhantomPlayer_53B860
-func nox_xxx_updatePhantomPlayer_53B860(a1 C.int) {
+func nox_xxx_updatePhantomPlayer_53B860(a1 int32) {
 	type phantomUpdateData struct {
 		Owner *server.Object
 		X, Y  float32
@@ -447,8 +420,7 @@ func nox_xxx_updatePhantomPlayer_53B860(a1 C.int) {
 	}
 }
 
-//export sub_53BD10
-func sub_53BD10(a1, a2 C.int) {
+func sub_53BD10(a1, a2 int32) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	p2 := intPtr(a2)
@@ -467,8 +439,7 @@ func sub_53BD10(a1, a2 C.int) {
 	}
 }
 
-//export nox_xxx_updateMagicMissile_53BDA0
-func nox_xxx_updateMagicMissile_53BDA0(a1 C.int) C.int {
+func nox_xxx_updateMagicMissile_53BDA0(a1 int32) int32 {
 	type magicMissileUpdateData struct {
 		Owner  *server.Object
 		Target *server.Object
@@ -478,7 +449,7 @@ func nox_xxx_updateMagicMissile_53BDA0(a1 C.int) C.int {
 	v1 := (*magicMissileUpdateData)(obj1.UpdateData)
 	v2 := v1.Owner
 	if uint8(v2.ObjFlags)&0x20 != 0 || gameFrame()-obj1.Field32 > 3*gameFPS() {
-		return C.int(ccall.CallIntInt3(obj1.Collide, int(a1), 0, 0))
+		return int32(ccall.CallIntInt3(obj1.Collide, int(a1), 0, 0))
 	}
 	if v3 := v1.Target; v3 != nil {
 		v4 := uint32(v3.ObjFlags)
@@ -522,11 +493,10 @@ func nox_xxx_updateMagicMissile_53BDA0(a1 C.int) C.int {
 	v10 := float64(*memmap.PtrFloat32(0x587000, 194140+off)) * float64(obj1.SpeedCur)
 	AsObjectP(p1).Float28 = math.Float32frombits(1061997773)
 	obj1.ForceVec.Y = float32(v10)
-	return C.int(result)
+	return int32(result)
 }
 
-//export nox_xxx_updateTeleportPentagram_53BEF0
-func nox_xxx_updateTeleportPentagram_53BEF0(a1 C.int) C.int {
+func nox_xxx_updateTeleportPentagram_53BEF0(a1 int32) int32 {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
@@ -561,7 +531,7 @@ func nox_xxx_updateTeleportPentagram_53BEF0(a1 C.int) C.int {
 				(*pentagramState)(v1).Frame = 0
 				(*pentagramState)(v1).State = 0
 				(*pentagramState)(v1).Target = 0
-				return C.int(result)
+				return int32(result)
 			}
 		} else {
 			result = int32((*pentagramState)(v1).Delay)
@@ -569,19 +539,19 @@ func nox_xxx_updateTeleportPentagram_53BEF0(a1 C.int) C.int {
 				if uint8(result) == 4 {
 					(*pentagramState)(v1).State = 0
 					(*pentagramState)(v1).Target = 0
-					return C.int(result)
+					return int32(result)
 				}
 			} else if (*pentagramState)(v1).Frame == 8 {
 				result = int32((*pentagramState)(v1).Field12)
 				if result != 0 {
-					var a1a C.float4
-					a1a.field_0 = C.float(float32(float64(obj1.PosVec.X) - float64(obj1.Shape.Circle.R)))
-					a1a.field_4 = C.float(float32(float64(obj1.PosVec.Y) - float64(obj1.Shape.Circle.R)))
-					a1a.field_8 = C.float(float32(float64(obj1.PosVec.X) + float64(obj1.Shape.Circle.R)))
-					a1a.field_C = C.float(float32(float64(obj1.PosVec.Y) + float64(obj1.Shape.Circle.R)))
-					nox_xxx_getUnitsInRect_517C10(&a1a, unsafe.Pointer(C.nox_xxx_fnPentagramTeleport_53C060), unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr((*pentagramState)(v1).Field12))).PosVec))
+					var a1a float4
+					a1a.field_0 = float32(float32(float64(obj1.PosVec.X) - float64(obj1.Shape.Circle.R)))
+					a1a.field_4 = float32(float32(float64(obj1.PosVec.Y) - float64(obj1.Shape.Circle.R)))
+					a1a.field_8 = float32(float32(float64(obj1.PosVec.X) + float64(obj1.Shape.Circle.R)))
+					a1a.field_C = float32(float32(float64(obj1.PosVec.Y) + float64(obj1.Shape.Circle.R)))
+					nox_xxx_getUnitsInRect_517C10(&a1a, cptr_nox_xxx_fnPentagramTeleport_53C060, unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr((*pentagramState)(v1).Field12))).PosVec))
 					(*pentagramState)(v1).Target = 0
-					return C.int(result)
+					return int32(result)
 				}
 			}
 		}
@@ -604,36 +574,34 @@ func nox_xxx_updateTeleportPentagram_53BEF0(a1 C.int) C.int {
 		}
 	}
 	(*pentagramState)(v1).Target = 0
-	return C.int(result)
+	return int32(result)
 }
 
-//export nox_xxx_fnPentagramTeleport_53C060
-func nox_xxx_fnPentagramTeleport_53C060(a1 *C.float, a2 C.int) {
+func nox_xxx_fnPentagramTeleport_53C060(a1 *float32, a2 int32) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
-	if uint32(math.Float32frombits(uint32(obj1.ObjClass)))&0x420000 == 0 {
-		nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
+	if uint32(obj1.ObjClass)&0x420000 == 0 {
+		nox_xxx_netSendPointFx_522FF0(int8(137-256), (*float2)(unsafe.Pointer(&obj1.PosVec)))
 		nox_xxx_aud_501960(147, (*nox_object_t)(p1), 0, 0)
-		nox_xxx_teleportToMB_4E7190((*C.uint8_t)(p1), (*C.float)(intPtr(a2)))
-		nox_xxx_netSendPointFx_522FF0(C.char(137-256), (*C.float2)(unsafe.Pointer(&obj1.PosVec)))
+		nox_xxx_teleportToMB_4E7190((*uint8)(p1), (*float32)(intPtr(a2)))
+		nox_xxx_netSendPointFx_522FF0(int8(137-256), (*float2)(unsafe.Pointer(&obj1.PosVec)))
 		nox_xxx_aud_501960(147, (*nox_object_t)(p1), 0, 0)
 	}
 }
 
-//export nox_xxx_updateInvisiblePentagram_53C0C0
-func nox_xxx_updateInvisiblePentagram_53C0C0(a1 C.int) C.int {
+func nox_xxx_updateInvisiblePentagram_53C0C0(a1 int32) int32 {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v2 := (*pentagramState)(obj1.UpdateData)
 	if v2.Target != 0 {
 		if v3 := unsafe.Pointer(uintptr(v2.Field12)); v3 != nil {
 			if uint32(obj1.ObjFlags)&0x1000000 != 0 {
-				var a1a C.float4
-				a1a.field_0 = C.float(float32(float64(obj1.PosVec.X) - float64(obj1.Shape.Circle.R)))
-				a1a.field_4 = C.float(float32(float64(obj1.PosVec.Y) - float64(obj1.Shape.Circle.R)))
-				a1a.field_8 = C.float(float32(float64(obj1.Shape.Circle.R) + float64(obj1.PosVec.X)))
-				a1a.field_C = C.float(float32(float64(obj1.PosVec.Y) + float64(obj1.Shape.Circle.R)))
-				nox_xxx_getUnitsInRect_517C10(&a1a, unsafe.Pointer(C.sub_53C140), unsafe.Pointer(&AsObjectP(v3).PosVec))
+				var a1a float4
+				a1a.field_0 = float32(float32(float64(obj1.PosVec.X) - float64(obj1.Shape.Circle.R)))
+				a1a.field_4 = float32(float32(float64(obj1.PosVec.Y) - float64(obj1.Shape.Circle.R)))
+				a1a.field_8 = float32(float32(float64(obj1.Shape.Circle.R) + float64(obj1.PosVec.X)))
+				a1a.field_C = float32(float32(float64(obj1.PosVec.Y) + float64(obj1.Shape.Circle.R)))
+				nox_xxx_getUnitsInRect_517C10(&a1a, cptr_sub_53C140, unsafe.Pointer(&AsObjectP(v3).PosVec))
 			}
 		}
 	}
@@ -641,48 +609,46 @@ func nox_xxx_updateInvisiblePentagram_53C0C0(a1 C.int) C.int {
 	return a1
 }
 
-//export sub_53C140
-func sub_53C140(a1 *C.float, a2 C.int) {
+func sub_53C140(a1 *float32, a2 int32) {
 	p1 := unsafe.Pointer(a1)
-	if uint32(math.Float32frombits(uint32(AsObjectP(p1).ObjClass)))&0x420000 == 0 {
-		nox_xxx_teleportToMB_4E7190((*C.uint8_t)(p1), (*C.float)(intPtr(a2)))
+	if uint32(AsObjectP(p1).ObjClass)&0x420000 == 0 {
+		nox_xxx_teleportToMB_4E7190((*uint8)(p1), (*float32)(intPtr(a2)))
 	}
 }
 
-//export nox_xxx_updateBlow_53C160
-func nox_xxx_updateBlow_53C160(a3 C.int) {
+func nox_xxx_updateBlow_53C160(a3 int32) {
 	p3 := intPtr(a3)
 	if uint32(AsObjectP(p3).ObjFlags)&0x1000000 != 0 {
-		var a2 C.int2
-		nox_xxx_xferIndexedDirection_509E20(C.int(AsObjectP(p3).Direction1), &a2)
-		var a1 C.float4
+		var a2 int2
+		nox_xxx_xferIndexedDirection_509E20(int32(AsObjectP(p3).Direction1), &a2)
+		var a1 float4
 		x := AsObjectP(p3).PosVec.X
 		y := AsObjectP(p3).PosVec.Y
 		if a2.field_0 >= 0 {
 			if a2.field_4 < 0 {
-				a1.field_0 = C.float(x)
-				a1.field_4 = C.float(float32(float64(y) - 400.0))
-				a1.field_8 = C.float(float32(float64(x) + 400.0))
-				a1.field_C = C.float(y)
-				nox_xxx_getUnitsInRectAdv_517ED0(&a1, unsafe.Pointer(C.sub_53C240), p3)
+				a1.field_0 = float32(x)
+				a1.field_4 = float32(float32(float64(y) - 400.0))
+				a1.field_8 = float32(float32(float64(x) + 400.0))
+				a1.field_C = float32(y)
+				nox_xxx_getUnitsInRectAdv_517ED0(&a1, cptr_sub_53C240, p3)
 				return
 			}
-			a1.field_0 = C.float(x)
-			a1.field_4 = C.float(y)
-			a1.field_8 = C.float(float32(float64(x) + 400.0))
+			a1.field_0 = float32(x)
+			a1.field_4 = float32(y)
+			a1.field_8 = float32(float32(float64(x) + 400.0))
 		} else {
-			a1.field_0 = C.float(float32(float64(x) - 400.0))
+			a1.field_0 = float32(float32(float64(x) - 400.0))
 			if a2.field_4 < 0 {
-				a1.field_4 = C.float(float32(float64(y) - 400.0))
-				a1.field_8 = C.float(x)
-				a1.field_C = C.float(y)
-				nox_xxx_getUnitsInRectAdv_517ED0(&a1, unsafe.Pointer(C.sub_53C240), p3)
+				a1.field_4 = float32(float32(float64(y) - 400.0))
+				a1.field_8 = float32(x)
+				a1.field_C = float32(y)
+				nox_xxx_getUnitsInRectAdv_517ED0(&a1, cptr_sub_53C240, p3)
 				return
 			}
-			a1.field_4 = C.float(y)
-			a1.field_8 = C.float(x)
+			a1.field_4 = float32(y)
+			a1.field_8 = float32(x)
 		}
-		a1.field_C = C.float(float32(float64(y) + 400.0))
-		nox_xxx_getUnitsInRectAdv_517ED0(&a1, unsafe.Pointer(C.sub_53C240), p3)
+		a1.field_C = float32(float32(float64(y) + 400.0))
+		nox_xxx_getUnitsInRectAdv_517ED0(&a1, cptr_sub_53C240, p3)
 	}
 }

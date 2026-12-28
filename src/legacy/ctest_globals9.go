@@ -2,22 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME1.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2.h"
-#include "GAME3.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5_2.h"
-#include "GAME5.h"
-extern uint32_t dword_5d4594_2386576;
-extern uint32_t dword_587000_230092;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -31,69 +15,69 @@ func ctestvar_dword_587000_230092() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_410550(a1 int16) int32 {
-	return int32(C.sub_410550(C.short(a1)))
+	return sub_410550(a1)
 }
 
 func ctest_sub_41B3B0() int32 {
-	return int32(C.sub_41B3B0())
+	return sub_41B3B0()
 }
 
 func ctest_sub_41F800(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_41F800((*C.char)(a1)))
+	return sub_41F800((*int8)(a1))
 }
 
 func ctest_nox_xxx_spellBoxPointToWnd_45DE60(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.nox_xxx_spellBoxPointToWnd_45DE60(C.int(a1), C.int(a2), C.int(a3)))
+	return nox_xxx_spellBoxPointToWnd_45DE60(a1, a2, a3)
 }
 
 func ctest_sub_463370(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return int32(C.sub_463370((*C.uint32_t)(a1), (*C.nox_point)(a2), (*C.uint32_t)(a3)))
+	return sub_463370((*uint32)(a1), (*nox_point)(a2), (*uint32)(a3))
 }
 
 func ctest_sub_479BE0(a1 unsafe.Pointer, a2 int32, a3 uint32, a4 int32) int32 {
-	return int32(C.sub_479BE0((*C.uint32_t)(a1), C.int(a2), C.uint(a3), C.int(a4)))
+	return sub_479BE0((*uint32)(a1), a2, a3, a4)
 }
 
 func ctest_sub_487360(a1 int32, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_487360(C.int(a1), (**C.int)(a2), (*C.int)(a3)))
+	return unsafe.Pointer(sub_487360(a1, (**int32)(a2), (*int32)(a3)))
 }
 
 func ctest_nox_xxx_wndScrollBoxDraw_4B5620(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_wndScrollBoxDraw_4B5620((*C.uint32_t)(a1), C.int(a2)))
+	return nox_xxx_wndScrollBoxDraw_4B5620((*uint32)(a1), a2)
 }
 
 func ctest_sub_521290(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_521290((*C.int2)(a1)))
+	return unsafe.Pointer(sub_521290((*int2)(a1)))
 }
 
 func ctest_sub_548860(a1 int32, a2 int16) {
-	C.sub_548860(C.int(a1), C.short(a2))
+	sub_548860(a1, a2)
 }
 
 func ctest_nox_xxx_wndPointInWnd_46AAB0(a1 unsafe.Pointer, a2 int32, a3 int32) bool {
-	return bool(C.nox_xxx_wndPointInWnd_46AAB0((*C.uint)(a1), C.int(a2), C.int(a3)))
+	return nox_xxx_wndPointInWnd_46AAB0((*uint32)(a1), a2, a3)
 }
 
 func ctest_nox_xxx_decayDestroy_5117B0() int32 {
-	return int32(C.nox_xxx_decayDestroy_5117B0())
+	return nox_xxx_decayDestroy_5117B0()
 }
 
 func ctest_nox_xxx_decay_5116F0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_decay_5116F0((*C.nox_object_t)(a1)))
+	return nox_xxx_decay_5116F0((*nox_object_t)(a1))
 }
 
 func ctest_nox_xxx_gameSetMapPath_409D70(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_gameSetMapPath_409D70((*C.char)(a1)))
+	return unsafe.Pointer(nox_xxx_gameSetMapPath_409D70((*int8)(a1)))
 }
 
 func ctest_nox_xxx_xferIndexedDirection_509E20(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_xferIndexedDirection_509E20(C.int(a1), (*C.int2)(a2)))
+	return nox_xxx_xferIndexedDirection_509E20(a1, (*int2)(a2))
 }
 
 func ctest_nox_xxx_playerApplyProtectionCRC_56FD50(a1 int32, a2 unsafe.Pointer, a3 int32) int32 {
-	return int32(C.nox_xxx_playerApplyProtectionCRC_56FD50(C.int(a1), a2, C.int(a3)))
+	return nox_xxx_playerApplyProtectionCRC_56FD50(a1, a2, a3)
 }
 
 func ctest_sub_5375A0(a1 int32) {
-	C.sub_5375A0(C.int(a1))
+	sub_5375A0(a1)
 }

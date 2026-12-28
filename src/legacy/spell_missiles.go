@@ -1,3 +1,2 @@
 package legacy
 
-import "C"

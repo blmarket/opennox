@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME3_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_netSavePlayer_41CE00() int32 {
-	return int32(C.nox_xxx_netSavePlayer_41CE00())
+	return nox_xxx_netSavePlayer_41CE00()
 }
 
 func ctest_nox_xxx_netPrintLineToAll_4DA390(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netPrintLineToAll_4DA390((*C.char)(a1)))
+	return nox_xxx_netPrintLineToAll_4DA390((*int8)(a1))
 }

@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME4_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_528030(a1 int32) int16 {
-	return int16(C.sub_528030(C.int(a1)))
+	return sub_528030(a1)
 }

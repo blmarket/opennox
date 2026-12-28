@@ -1,38 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME3_2.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME5_2.h"
-
-extern unsigned int dword_5d4594_2650652;
-extern unsigned int dword_5d4594_2649712;
-extern unsigned int dword_5d4594_1548524;
-extern uint32_t dword_5d4594_1563096;
-extern uint32_t dword_5d4594_528252;
-extern uint32_t dword_5d4594_528260;
-extern uint32_t dword_5d4594_2488604;
-
-extern uint32_t nox_tile_def_cnt;
-extern nox_tileDef_t nox_tile_defs_arr[176];
-
-void nox_xxx_netlist_4DEB50();
-void nox_xxx_updateUnits_51B100();
-void nox_xxx_voteUptate_506F30();
-void sub_4E4170();
-void sub_4EC720();
-unsigned int sub_50D890();
-void nox_xxx_gameTick_4D2580_server_D();
-int nox_xxx_netUpdateObjectSpecial_527E50(nox_object_t* a1p, nox_object_t* a2p);
-void sub_4139C0();
-int sub_4DCF20();
-
-void nox_xxx_updateUnits_51B100_D();
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -95,24 +62,24 @@ func nox_getHostPlayerUnit() *nox_object_t {
 	return asObjectC(GetServer().S().Players.HostUnit())
 }
 
-func nox_xxx_servStartCountdown_40A2A0(a1 int, a2 *C.char) {
+func nox_xxx_servStartCountdown_40A2A0(a1 int, a2 *int8) {
 	GetServer().ServStartCountdown(a1, strman.ID(GoString(a2)))
 }
 
-func sub_40A040_settings(a1 C.short, a2 C.uchar) {
+func sub_40A040_settings(a1 int16, a2 uint8) {
 	GetServer().Sub40A040settings(int(a1), int(a2))
 }
 
-func nox_server_SetLastObjectScriptID(id C.uint) {
+func nox_server_SetLastObjectScriptID(id uint32) {
 	GetServer().S().Objs.SetLastObjectScriptID(server.ObjectScriptID(id))
 }
 
-func nox_server_LastObjectScriptID() C.uint {
-	return C.uint(GetServer().S().Objs.LastObjectScriptID())
+func nox_server_LastObjectScriptID() uint32 {
+	return uint32(GetServer().S().Objs.LastObjectScriptID())
 }
 
-func nox_server_NextObjectScriptID() C.uint {
-	return C.uint(GetServer().S().Objs.NextObjectScriptID())
+func nox_server_NextObjectScriptID() uint32 {
+	return uint32(GetServer().S().Objs.NextObjectScriptID())
 }
 
 func nox_xxx_servGetPort_40A430() int {
@@ -123,7 +90,7 @@ func sub_40A300() int {
 	return bool2int(GetServer().GetFlag3592())
 }
 
-func nox_xxx_mapLoad_4D2450(a1 *C.char) {
+func nox_xxx_mapLoad_4D2450(a1 *int8) {
 	GetServer().SwitchMap(GoString(a1))
 }
 
@@ -143,16 +110,16 @@ func gameFrame() uint32 {
 	return GetServer().S().Frame()
 }
 func Sub_409A70(a1 int) int {
-	return int(sub_409A70(C.short(a1)))
+	return int(sub_409A70(int16(a1)))
 }
 func Nox_xxx_netInformTextMsg2_4DA180(a1 int, a2 unsafe.Pointer) {
-	nox_xxx_netInformTextMsg2_4DA180(C.int(a1), (*C.uchar)(a2))
+	nox_xxx_netInformTextMsg2_4DA180(int32(a1), (*uint8)(a2))
 }
 func Nox_xxx_netReportUnitHeight_4D9020(a1 ntype.PlayerInd, a2 *server.Object) {
-	nox_xxx_netReportUnitHeight_4D9020(C.int(a1), asObjectC(a2))
+	nox_xxx_netReportUnitHeight_4D9020(int32(a1), asObjectC(a2))
 }
 func Sub_511100(a1 int) {
-	sub_511100(C.int(a1))
+	sub_511100(int32(a1))
 }
 func Nox_xxx_netUpdateRemotePlr_501CA0(a1 *server.Object) {
 	nox_xxx_netUpdateRemotePlr_501CA0(asObjectC(a1))
@@ -161,19 +128,19 @@ func Nox_xxx_netSendObjects2Plr_519410(a1 *server.Object, a2 *server.Object) {
 	nox_xxx_netSendObjects2Plr_519410(asObjectC(a1), asObjectC(a2))
 }
 func Sub_4D6770(a1 ntype.PlayerInd) {
-	sub_4D6770(C.int(a1))
+	sub_4D6770(int32(a1))
 }
 func Sub_4D6880(a1 int, a2 int) {
-	sub_4D6880(C.int(a1), C.int(a2))
+	sub_4D6880(int32(a1), int32(a2))
 }
 func Sub_4D60B0() {
 	sub_4D60B0()
 }
 func Sub_4CFDF0(a1 int) {
-	sub_4CFDF0(C.int(a1))
+	sub_4CFDF0(int32(a1))
 }
 func Nox_xxx_playerMapTracksObj_4173D0(a1 int, a2 *server.Object) int {
-	return int(nox_xxx_playerMapTracksObj_4173D0(C.int(a1), asObjectC(a2)))
+	return int(nox_xxx_playerMapTracksObj_4173D0(int32(a1), asObjectC(a2)))
 }
 func Sub_519710(a1 unsafe.Pointer) int {
 	return int(sub_519710(a1))
@@ -191,7 +158,7 @@ func Nox_xxx_allocHitArray_5486D0() {
 	nox_xxx_allocHitArray_5486D0()
 }
 func Nox_xxx_updateObjectsVelocity_5118A0(a1 float32) {
-	nox_xxx_updateObjectsVelocity_5118A0(C.float(a1))
+	nox_xxx_updateObjectsVelocity_5118A0(float32(a1))
 }
 func Sub_548B60() {
 	sub_548B60()
@@ -203,7 +170,7 @@ func Nox_xxx_collide_548740() {
 	nox_xxx_collide_548740()
 }
 func Nox_xxx_updatePoison_4EE8F0(a1 *server.Object, a2 int) {
-	nox_xxx_updatePoison_4EE8F0(asObjectC(a1), C.int(a2))
+	nox_xxx_updatePoison_4EE8F0(asObjectC(a1), int32(a2))
 }
 func Nox_xxx_updateUnitBuffs_4FF620(a1 *server.Object) {
 	nox_xxx_updateUnitBuffs_4FF620(asObjectC(a1))
@@ -233,7 +200,7 @@ func Sub_40A6B0() int {
 	return int(sub_40A6B0())
 }
 func Sub_40A6A0(a1 int) {
-	sub_40A6A0(C.int(a1))
+	sub_40A6A0(int32(a1))
 }
 func Nox_xxx_netReportAllLatency_4D3050() {
 	nox_xxx_netReportAllLatency_4D3050()
@@ -296,7 +263,7 @@ func Sub_4D7B40() {
 	sub_4D7B40()
 }
 func Sub_41E4B0(a1 int) {
-	sub_41E4B0(C.int(a1))
+	sub_41E4B0(int32(a1))
 }
 func Sub_56F1C0() {
 	sub_56F1C0()
@@ -305,7 +272,7 @@ func Sub_4E4ED0() {
 	sub_4E4ED0()
 }
 func Nox_motd_4463E0(a1 int) {
-	nox_motd_4463E0(C.int(a1))
+	nox_motd_4463E0(int32(a1))
 }
 func Sub_4259C0() {
 	sub_4259C0()
@@ -374,7 +341,7 @@ func Sub_4D0550(a1 string) {
 	sub_4D0550(internCStr(a1))
 }
 func Sub_4165F0(a1 int, a2 int) {
-	sub_4165F0(C.int(a1), C.int(a2))
+	sub_4165F0(int32(a1), int32(a2))
 }
 func Sub_4D7430() int {
 	return int(sub_4D7430())
@@ -383,10 +350,10 @@ func Sub_4D76F0() int {
 	return int(sub_4D76F0())
 }
 func Sub_4D76E0(a1 int) {
-	sub_4D76E0(C.int(a1))
+	sub_4D76E0(int32(a1))
 }
 func Nox_xxx_ruleSetNoRespawn_40A5E0(a1 int) {
-	nox_xxx_ruleSetNoRespawn_40A5E0(C.int(a1))
+	nox_xxx_ruleSetNoRespawn_40A5E0(int32(a1))
 }
 func Sub_455C10() {
 	sub_455C10()
@@ -410,7 +377,7 @@ func Nox_xxx_teamAssignFlags_418640() {
 	nox_xxx_teamAssignFlags_418640()
 }
 func Nox_xxx_toggleAllTeamFlags_418690(a1 int) {
-	nox_xxx_toggleAllTeamFlags_418690(C.int(a1))
+	nox_xxx_toggleAllTeamFlags_418690(int32(a1))
 }
 func Sub_410730() {
 	sub_410730()
@@ -458,7 +425,7 @@ func Sub_4E5BF0(a1 bool) {
 	sub_4E5BF0(bool2Cint(a1))
 }
 func Nox_xxx_Fn_4FCAC0(a1 bool, a2 int) {
-	nox_xxx_Fn_4FCAC0(bool2Cint(a1), C.int(a2))
+	nox_xxx_Fn_4FCAC0(bool2Cint(a1), int32(a2))
 }
 func Nox_xxx_shopCancelSession_510DC0(a1 *server.TradeSession) {
 	nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(a1))

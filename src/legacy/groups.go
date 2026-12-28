@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_3835312;
-*/
-import "C"
 import (
 	"unsafe"
 )
@@ -17,7 +12,7 @@ func nox_server_scriptGetGroup_57C0A0(a1 int) unsafe.Pointer {
 	return GetServer().S().MapGroups.GroupByInd(a1).C()
 }
 
-func sub_504600(name *C.char, ind uint32, typ uint8) {
+func sub_504600(name *int8, ind uint32, typ uint8) {
 	GetServer().S().MapGroups.Sub504600(GoString(name), ind, typ)
 }
 
@@ -45,7 +40,7 @@ func sub_579C60(id uint32) *nox_waypoint_t {
 	return asWaypointC(GetServer().S().WPs.PendingByIndTmp(id))
 }
 
-func nox_server_mapLoadAddGroup_57C0C0(name *C.char, ind uint32, typ byte) int32 {
+func nox_server_mapLoadAddGroup_57C0C0(name *int8, ind uint32, typ byte) int32 {
 	return GetServer().S().MapGroups.MapLoadAddGroup57C0C0(GoString(name), ind, typ)
 }
 

@@ -2,15 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3_1.h"
-
-// The usable size of the memory that malloc allocated at p (of the size that the C code asked for),
-// added to the generated wrappers.
-size_t malloc_usable_size(void* p);
-static unsigned int ctest188_usable(void* p) { return malloc_usable_size(p); }
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -20,25 +11,25 @@ import (
 var _ unsafe.Pointer
 
 func ctest_sub_4BD280(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4BD280(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_4BD280(a1, a2))
 }
 
 func ctest_sub_4BD2D0(a1 unsafe.Pointer) {
-	C.sub_4BD2D0(a1)
+	sub_4BD2D0(a1)
 }
 
 func ctest_sub_4BD7A0(a1 unsafe.Pointer) {
-	C.sub_4BD7A0((*C.nox_audio_voice_t)(a1))
+	sub_4BD7A0((*nox_audio_voice_t)(a1))
 }
 
 func ctest_sub_4BD840(a1 unsafe.Pointer) {
-	C.sub_4BD840((*C.nox_audio_voice_t)(a1))
+	sub_4BD840((*nox_audio_voice_t)(a1))
 }
 
-// ctest188Usable is the logical size for Go-owned blocks or usable libc size for native fixtures.
+// ctest188Usable is the logical size for Go-owned blocks.
 func ctest188Usable(p unsafe.Pointer) uint32 {
 	if sz, ok := alloc.PinnedSize(p); ok {
 		return uint32(sz)
 	}
-	return uint32(C.ctest188_usable(p))
+	return 0
 }

@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_2.h"
-*/
-import "C"
-
 import (
 	"math"
 	"unsafe"
@@ -12,11 +7,8 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
-//export nox_xxx_spellDrainMana_52E210
-func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
-	// The duration callback passes its pointer in the bits of the float argument.
-	p := u32Ptr(math.Float32bits(float32(raw)))
-	caster := C.int(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16))))
+func nox_xxx_spellDrainMana_52E210(p unsafe.Pointer) int32 {
+	caster := int32(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16))))
 	unit := intPtr(caster)
 	trap := asDurSpell(p).Flag20 != 0
 	if caster == 0 && !trap || nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(unit), 8) != 0 {
@@ -28,7 +20,7 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 		if caster != 0 {
 			center = unsafe.Pointer(&AsObjectP(unit).PosVec)
 		}
-		if target := sub_52E610((*C.int)(center), caster); target != 0 {
+		if target := sub_52E610((*int32)(center), caster); target != 0 {
 			nox_xxx_playerManaSub_4EEBF0(target, 50)
 		}
 		return 1
@@ -36,13 +28,13 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	if uint8(AsObjectP(unit).ObjClass)&4 != 0 && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= uint16(nox_xxx_playerGetMaxMana_4EECB0(caster)) {
 		return 1
 	}
-	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70(caster, (*C.float2)(unsafe.Pointer(start))) != 0 {
+	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70(caster, (*float2)(unsafe.Pointer(start))) != 0 {
 		return 1
 	}
 	if sub_4E6BD0(caster) != 0 || math.Abs(float64(start.X-AsObjectP(unit).PosVec.X)) >= 5 || math.Abs(float64(start.Y-AsObjectP(unit).PosVec.Y)) >= 5 {
 		return 1
 	}
-	target := sub_52E610((*C.int)(unsafe.Pointer(&AsObjectP(unit).PosVec)), caster)
+	target := sub_52E610((*int32)(unsafe.Pointer(&AsObjectP(unit).PosVec)), caster)
 	asDurSpell(p).Target48 = AsObjectP(intPtr(target))
 	previous := unsafe.Pointer(uintptr(asDurSpell(p).Field36))
 	if target == 0 {
@@ -53,13 +45,13 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	}
 	rate := GetServer().S().Balance.FloatInd("ManaDrainCoeff", int(asDurSpell(p).Level)-1)
 	total := float32(rate + float64(math.Float32frombits(uint32(asDurSpell(p).Field72))))
-	amount := nox_float2int(C.float(total))
+	amount := nox_float2int(float32(total))
 	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	if intPtr(target) != previous {
 		if previous != nil {
 			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(previous))
 		}
-		nox_xxx_netStartDurationRaySpell_4FF130(C.int(uintptr(p)))
+		nox_xxx_netStartDurationRaySpell_4FF130(int32(uintptr(p)))
 	}
 	if sub_52E450(caster, target, amount) != 0 && gameFrame()%(gameFPS()>>1) == 0 {
 		nox_xxx_aud_501960(230, (*nox_object_t)(unit), 0, 0)
@@ -69,8 +61,7 @@ func nox_xxx_spellDrainMana_52E210(raw C.float) C.int {
 	return 0
 }
 
-//export sub_52E450
-func sub_52E450(caster, target, amount C.int) C.int {
+func sub_52E450(caster, target, amount int32) int32 {
 	src, dst := intPtr(caster), intPtr(target)
 	player := uint8(AsObjectP(src).ObjClass)&4 != 0
 	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= asPlayerUpdate(AsObjectP(src).UpdateData).ManaMax {
@@ -81,11 +72,11 @@ func sub_52E450(caster, target, amount C.int) C.int {
 	data := AsObjectP(dst).UpdateData
 	switch {
 	case class&0x400000 != 0 && uint8(AsObjectP(dst).ObjSubClass)&0x18 != 0:
-		if nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal)))) != 0 &&
-			nox_xxx_servCompareTeams_419150(C.int(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal))), C.int(uintptr(unsafe.Pointer(&AsObjectP(src).TeamVal)))) == 0 {
+		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal)))) != 0 &&
+			nox_xxx_servCompareTeams_419150(int32(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal))), int32(uintptr(unsafe.Pointer(&AsObjectP(src).TeamVal)))) == 0 {
 			return 0
 		}
-		available := C.int(*(*int32)(data))
+		available := int32(*(*int32)(data))
 		amount = min(amount, available)
 		if !quest {
 			*(*uint32)(data) = uint32(available - amount)
@@ -98,7 +89,7 @@ func sub_52E450(caster, target, amount C.int) C.int {
 			amount = 1
 		}
 	case class&4 != 0:
-		amount = min(amount, C.int(asPlayerUpdate(data).ManaCur))
+		amount = min(amount, int32(asPlayerUpdate(data).ManaCur))
 		nox_xxx_playerManaSub_4EEBF0(target, amount)
 	}
 	if amount <= 0 {
@@ -108,19 +99,18 @@ func sub_52E450(caster, target, amount C.int) C.int {
 		mult := &GetServer().S().Players.Mult
 		switch uint8(unitPlayerInfo(src).PlayerClass()) {
 		case 0:
-			amount = nox_float2int(C.float(float64(amount) * float64(mult.Warrior.Mana)))
+			amount = nox_float2int(float32(float64(amount) * float64(mult.Warrior.Mana)))
 		case 1:
-			amount = nox_float2int(C.float(float64(amount) * float64(mult.Wizard.Mana)))
+			amount = nox_float2int(float32(float64(amount) * float64(mult.Wizard.Mana)))
 		case 2:
-			amount = nox_float2int(C.float(float64(amount) * float64(mult.Conjurer.Mana)))
+			amount = nox_float2int(float32(float64(amount) * float64(mult.Conjurer.Mana)))
 		}
 	}
-	nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(src), C.short(amount))
+	nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(src), int16(amount))
 	return 1
 }
 
-//export sub_52E660
-func sub_52E660(candidate, caster C.int) {
+func sub_52E660(candidate, caster int32) {
 	p := intPtr(candidate)
 	if candidate == caster || sub_52E7C0(candidate) == 0 || uint32(AsObjectP(p).ObjFlags)&0x8020 != 0 {
 		return

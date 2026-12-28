@@ -1,14 +1,5 @@
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
-
-static void nox_call_objectType_new_go(void (*fnc)(nox_object_t*), nox_object_t* arg1) { fnc(arg1); }
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -20,31 +11,31 @@ var (
 )
 
 func init() {
-	server.DefaultDamage = C.nox_xxx_damageDefaultProc_4E0B30
-	server.DefaultDamageSound = C.nox_xxx_soundDefaultDamageSound_532E20
-	server.DefaultXfer = C.nox_xxx_XFerDefault_4F49A0
+	server.DefaultDamage = cptr_nox_xxx_damageDefaultProc_4E0B30
+	server.DefaultDamageSound = cptr_nox_xxx_soundDefaultDamageSound_532E20
+	server.DefaultXfer = cptr_nox_xxx_XFerDefault_4F49A0
 
-	server.RegisterObjectCreate("MonsterCreate", C.nox_xxx_monsterCreateFn_54C480)
-	server.RegisterObjectCreate("ArmorCreate", C.sub_54C950)
-	server.RegisterObjectCreate("WeaponCreate", C.nox_xxx_createWeapon_54C710)
-	server.RegisterObjectCreate("ObeliskCreate", C.nox_xxx_createFnObelisk_54CA10)
-	server.RegisterObjectCreate("AnimCreate", C.nox_xxx_createFnAnim_54CA50)
-	server.RegisterObjectCreate("TriggerCreate", C.nox_xxx_createTrigger_54CA60)
-	server.RegisterObjectCreate("MonsterGeneratorCreate", C.nox_xxx_createMonsterGen_54CA90)
-	server.RegisterObjectCreate("RewardMarkerCreate", C.nox_xxx_createRewardMarker_54CAC0)
+	server.RegisterObjectCreate("MonsterCreate", cptr_nox_xxx_monsterCreateFn_54C480)
+	server.RegisterObjectCreate("ArmorCreate", cptr_sub_54C950)
+	server.RegisterObjectCreate("WeaponCreate", cptr_nox_xxx_createWeapon_54C710)
+	server.RegisterObjectCreate("ObeliskCreate", cptr_nox_xxx_createFnObelisk_54CA10)
+	server.RegisterObjectCreate("AnimCreate", cptr_nox_xxx_createFnAnim_54CA50)
+	server.RegisterObjectCreate("TriggerCreate", cptr_nox_xxx_createTrigger_54CA60)
+	server.RegisterObjectCreate("MonsterGeneratorCreate", cptr_nox_xxx_createMonsterGen_54CA90)
+	server.RegisterObjectCreate("RewardMarkerCreate", cptr_nox_xxx_createRewardMarker_54CAC0)
 
-	server.RegisterObjectInit("MonsterInit", C.nox_xxx_unitMonsterInit_4F0040, 0)
-	server.RegisterObjectInit("PlayerInit", C.nox_xxx_unitInitPlayer_4EFE80, 0)
-	server.RegisterObjectInit("SparkInit", C.nox_xxx_unitSparkInit_4F0390, 0)
-	server.RegisterObjectInit("FrogInit", C.nox_xxx_initFrog_4F03B0, 0)
-	server.RegisterObjectInit("ChestInit", C.nox_xxx_initChest_4F0400, 0)
-	server.RegisterObjectInit("BoulderInit", C.nox_xxx_unitBoulderInit_4F0420, 0)
-	server.RegisterObjectInit("BreakInit", C.nox_xxx_breakInit_4F0570, 0)
-	server.RegisterObjectInit("MonsterGeneratorInit", C.nox_xxx_unitInitGenerator_4F0590, 0)
-	server.RegisterObjectInit("ShopkeeperInit", C.nox_xxx_unitMonsterInit_4F0040, unsafe.Sizeof(server.ShopkeeperInitData{}))
-	server.RegisterObjectInit("SkullInit", C.sub_4F0450, 8)
-	server.RegisterObjectInit("DirectionInit", C.sub_4F0490, 8)
-	server.RegisterObjectInit("GoldInit", C.nox_xxx_unitInitGold_4F04B0, unsafe.Sizeof(server.GoldInitData{}))
+	server.RegisterObjectInit("MonsterInit", cptr_nox_xxx_unitMonsterInit_4F0040, 0)
+	server.RegisterObjectInit("PlayerInit", cptr_nox_xxx_unitInitPlayer_4EFE80, 0)
+	server.RegisterObjectInit("SparkInit", cptr_nox_xxx_unitSparkInit_4F0390, 0)
+	server.RegisterObjectInit("FrogInit", cptr_nox_xxx_initFrog_4F03B0, 0)
+	server.RegisterObjectInit("ChestInit", cptr_nox_xxx_initChest_4F0400, 0)
+	server.RegisterObjectInit("BoulderInit", cptr_nox_xxx_unitBoulderInit_4F0420, 0)
+	server.RegisterObjectInit("BreakInit", cptr_nox_xxx_breakInit_4F0570, 0)
+	server.RegisterObjectInit("MonsterGeneratorInit", cptr_nox_xxx_unitInitGenerator_4F0590, 0)
+	server.RegisterObjectInit("ShopkeeperInit", cptr_nox_xxx_unitMonsterInit_4F0040, unsafe.Sizeof(server.ShopkeeperInitData{}))
+	server.RegisterObjectInit("SkullInit", cptr_sub_4F0450, 8)
+	server.RegisterObjectInit("DirectionInit", cptr_sub_4F0490, 8)
+	server.RegisterObjectInit("GoldInit", cptr_nox_xxx_unitInitGold_4F04B0, unsafe.Sizeof(server.GoldInitData{}))
 }
 
 func nox_xxx_unitDefGetCount_4E3AC0() int { return GetServer().S().Types.Count() }
@@ -74,7 +65,7 @@ func sub_4E4C50(cobj *nox_object_t) int {
 	return int(typ.InitDataSize)
 }
 
-func sub_4F40A0(a1 *nox_object_t) C.char { return C.char(GetServer().S().Sub_4F40A0(asObjectS(a1))) }
+func sub_4F40A0(a1 *nox_object_t) int8 { return int8(GetServer().S().Sub_4F40A0(asObjectS(a1))) }
 
 func sub_4E4C90(a1 *nox_object_t, a2 uint) int { return bool2int(asObjectS(a1).Sub_4E4C90(a2)) }
 
@@ -82,20 +73,20 @@ func nox_xxx_getUnitDefDd10_4E3BA0(ind int) int {
 	return bool2int(GetServer().S().Types.ByInd(ind).Allowed())
 }
 
-func nox_xxx_getUnitName_4E39D0(cobj *nox_object_t) *C.char {
+func nox_xxx_getUnitName_4E39D0(cobj *nox_object_t) *int8 {
 	return internCStr(GetServer().S().Types.ByInd(int(asObjectS(cobj).TypeInd)).ID())
 }
 
 func sub_4E3B80(ind int) int { return bool2int(Sub_4E3B80(ind)) }
 
-func nox_xxx_getUnitNameByThingType_4E3A80(ind int) *C.char {
+func nox_xxx_getUnitNameByThingType_4E3A80(ind int) *int8 {
 	if ind == 0 {
 		return nil
 	}
 	return internCStr(GetServer().S().Types.ByInd(ind).ID())
 }
 
-func nox_objectTypeGetXfer(cstr *C.char) unsafe.Pointer {
+func nox_objectTypeGetXfer(cstr *int8) unsafe.Pointer {
 	t := GetServer().S().Types.ByID(GoString(cstr))
 	if t == nil {
 		return nil
@@ -103,7 +94,7 @@ func nox_objectTypeGetXfer(cstr *C.char) unsafe.Pointer {
 	return t.Xfer
 }
 
-func nox_objectTypeGetWorth(cstr *C.char) int {
+func nox_objectTypeGetWorth(cstr *int8) int {
 	t := GetServer().S().Types.ByID(GoString(cstr))
 	if t == nil {
 		return -1
@@ -111,7 +102,7 @@ func nox_objectTypeGetWorth(cstr *C.char) int {
 	return t.Worth
 }
 
-func nox_xxx_newObjectByTypeID_4E3810(cstr *C.char) *nox_object_t {
+func nox_xxx_newObjectByTypeID_4E3810(cstr *int8) *nox_object_t {
 	obj := GetServer().S().NewObjectByTypeID(GoString(cstr))
 	if obj == nil {
 		return nil
@@ -119,15 +110,15 @@ func nox_xxx_newObjectByTypeID_4E3810(cstr *C.char) *nox_object_t {
 	return asObjectC(obj)
 }
 
-func nox_xxx_getNameId_4E3AA0(cstr *C.char) int {
+func nox_xxx_getNameId_4E3AA0(cstr *int8) int {
 	return GetServer().S().Types.IndByID(GoString(cstr))
 }
 
-func objectTypeIndByIDC(cstr *C.char) uint32 {
+func objectTypeIndByIDC(cstr *int8) uint32 {
 	return uint32(nox_xxx_getNameId_4E3AA0(cstr))
 }
 
-func sub_415A30(a1 *C.char) int {
+func sub_415A30(a1 *int8) int {
 	t := GetServer().S().Sub415A30(GoString(a1))
 	if t == nil {
 		return -1
@@ -135,7 +126,7 @@ func sub_415A30(a1 *C.char) int {
 	return t.Ind()
 }
 
-func sub_415EC0(a1 *C.char) int {
+func sub_415EC0(a1 *int8) int {
 	t := GetServer().S().Sub415EC0(GoString(a1))
 	if t == nil {
 		return -1
@@ -144,11 +135,11 @@ func sub_415EC0(a1 *C.char) int {
 }
 
 func Get_nox_xxx_XFerInvLight_4F5AA0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_XFerInvLight_4F5AA0)
+	return cptr_nox_xxx_XFerInvLight_4F5AA0
 }
 func Get_nox_xxx_unitInitGold_4F04B0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_unitInitGold_4F04B0)
+	return cptr_nox_xxx_unitInitGold_4F04B0
 }
 func Nox_call_objectType_new_go(a1 unsafe.Pointer, a2 *server.Object) {
-	C.nox_call_objectType_new_go((*[0]byte)(a1), asObjectC(a2))
+	nox_call_objectType_new_go((*[0]byte)(a1), asObjectC(a2))
 }

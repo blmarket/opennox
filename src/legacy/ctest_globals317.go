@@ -1,22 +1,15 @@
 package legacy
 
-/*
-#include "GAME3.h"
-
-extern uint32_t dword_5d4594_1568868;
-*/
-import "C"
-
-func ctest_4F7AB0(a1 *C.float2, a2 *C.nox_object_t) {
+func ctest_4F7AB0(a1 *float2, a2 *nox_object_t) {
 	nox_xxx_mapFindPlayerStart_4F7AB0(a1, a2)
 }
 
-func ctest_4F7EF0(a1 *C.nox_object_t) int16 {
+func ctest_4F7EF0(a1 *nox_object_t) int16 {
 	return int16(nox_xxx_playerRespawn_4F7EF0(a1))
 }
 
-func ctest_4F80C0(a1 int32, a3 *C.float2) int32 {
-	return int32(sub_4F80C0(C.int(a1), a3))
+func ctest_4F80C0(a1 int32, a3 *float2) int32 {
+	return int32(sub_4F80C0(int32(a1), a3))
 }
 
 func ctest317_getPlayerStartID() uint32 {
@@ -24,5 +17,5 @@ func ctest317_getPlayerStartID() uint32 {
 }
 
 func ctest317_setPlayerStartID(v uint32) {
-	dword_5d4594_1568868 = C.uint32_t(v)
+	dword_5d4594_1568868 = uint32(v)
 }

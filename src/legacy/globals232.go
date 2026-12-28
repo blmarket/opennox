@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-extern nox_render_data_t* nox_draw_curDrawData_3799572;
-void sub_533EB0(int a1, int a2);
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -45,7 +38,7 @@ func isScanDigit(c int, hex bool) bool {
 // none past a part of it), and of the digits (of hex ones past 0x), a dot, and an exponent (e, or
 // p of hex, of a sign) of digits, of none of no digits (of the digits of the exponent past it);
 // it converts them by strtof.
-func scanFloat(s unsafe.Pointer) (C.float, unsafe.Pointer, bool) {
+func scanFloat(s unsafe.Pointer) (float32, unsafe.Pointer, bool) {
 	src := unsafe.Slice((*byte)(s), cstrlen(s)+1)
 	i := 0
 	for isScanSpace(int(src[i])) {
@@ -144,16 +137,15 @@ func scanFloat(s unsafe.Pointer) (C.float, unsafe.Pointer, bool) {
 	}
 	p := CString(string(buf))
 	defer StrFree(p)
-	var end *C.char
-	v := C.strtof(p, &end)
+	var end *int8
+	v := cStrtof(p, &end)
 	if end == p {
 		return 0, nil, false
 	}
 	return v, unsafe.Pointer(&src[i]), true
 }
 
-//export sub_536550
-func sub_536550(a1 *C.char, a2 *C.uint32_t) C.int {
+func sub_536550(a1 *int8, a2 *uint32) int32 {
 	// Scans the 2 floats of the data a1 of the update of a push (as "%f %f") to 0 and 8 of a2, but
 	// the second past a first not scanned, and copies the word at 0 to 4.
 	type pushUpdateData232 struct {
@@ -172,36 +164,33 @@ func sub_536550(a1 *C.char, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export sub_57A9F0
-func sub_57A9F0(a1, a2 *C.char) C.int {
+func sub_57A9F0(a1, a2 *int8) int32 {
 	// Removes the file a2 of the map a1 (of maps\a1\a2), of nox_fs_remove: 1, or 0 for none.
 	return bool2Cint(ifs.Remove("maps\\"+GoString(a1)+"\\"+GoString(a2)) == nil)
 }
 
-//export nox_client_copyRect_49F6F0
-func nox_client_copyRect_49F6F0(xLeft, yTop, a3, a4 C.int) *C.int4 {
+func nox_client_copyRect_49F6F0(xLeft, yTop, a3, a4 int32) *int4 {
 	// Sets the clip (at 4) of the draw data to the rectangle at xLeft and yTop of the size a3 and
 	// a4 in its rect3 (at 36, of their ends of the overflows), and its rect2 (at 20) to it of its
 	// ends less 1: 1 (of noxCopyRect), or nil for none.
 	d := nox_draw_curDrawData_3799572
-	rc := C.int4{field_0: xLeft, field_4: yTop, field_8: xLeft + a3, field_C: yTop + a4}
-	var src C.int4
-	if nox_xxx_utilRect_49F930(&src, &rc, (*C.int4)(unsafe.Pointer(&d.rect3))) == nil {
+	rc := int4{field_0: xLeft, field_4: yTop, field_8: xLeft + a3, field_C: yTop + a4}
+	var src int4
+	if nox_xxx_utilRect_49F930(&src, &rc, (*int4)(unsafe.Pointer(&d.rect3))) == nil {
 		return nil
 	}
-	*(*C.int4)(unsafe.Pointer(&d.clip)) = src
+	*(*int4)(unsafe.Pointer(&d.clip)) = src
 	src.field_8--
 	src.field_C--
-	*(*C.int4)(unsafe.Pointer(&d.rect2)) = src
-	return (*C.int4)(unsafe.Pointer(uintptr(1)))
+	*(*int4)(unsafe.Pointer(&d.rect2)) = src
+	return (*int4)(unsafe.Pointer(uintptr(1)))
 }
 
-//export nox_xxx_monsterTestBlockShield_533E70
-func nox_xxx_monsterTestBlockShield_533E70(a1 *nox_object_t) C.int {
+func nox_xxx_monsterTestBlockShield_533E70(a1 *nox_object_t) int32 {
 	// The missile (at 2487956) of the circle of 100 of the monster a1 that its shield blocks, of
 	// sub_533EB0: of the nearest (of its distance at 2487988, of 1e9 at most), or 0.
 	*memmap.PtrUint32(0x5D4594, 2487956) = 0
 	*memmap.PtrUint32(0x5D4594, 2487988) = 1315859240 // 1e9
-	nox_xxx_getMissilesInCircle_518170((*C.float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(a1)).PosVec)), 100.0, unsafe.Pointer(C.sub_533EB0), a1)
-	return C.int(memmap.Uint32(0x5D4594, 2487956))
+	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(a1)).PosVec)), 100.0, cptr_sub_533EB0, a1)
+	return int32(memmap.Uint32(0x5D4594, 2487956))
 }

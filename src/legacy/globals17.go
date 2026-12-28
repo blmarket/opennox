@@ -1,17 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern unsigned int nox_player_netCode_85319C;
-extern nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX];
-extern uint32_t dword_5d4594_1203864;
-extern uint32_t dword_5d4594_1568024;
-extern uint32_t dword_5d4594_3484;
-extern void* nox_alloc_chat_1197364;
-extern void* nox_alloc_friendList_1203860;
-extern void* nox_alloc_respawn_1568020;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -23,20 +11,18 @@ import (
 // rank the player, and check flags, ported to Go. They keep their C names and signatures, for the
 // C code that calls them.
 
-//export nox_xxx_netCode2ChatBubble_48D850
-func nox_xxx_netCode2ChatBubble_48D850(a1 C.int) C.int {
-	p := (*C.nox_chat_bubble_t)(intPtr(C.int(memmap.Uint32(0x5D4594, 1197368))))
+func nox_xxx_netCode2ChatBubble_48D850(a1 int32) int32 {
+	p := (*nox_chat_bubble_t)(intPtr(int32(memmap.Uint32(0x5D4594, 1197368))))
 	for ; p != nil; p = p.next {
-		if p.net_code == C.uint32_t(a1) {
-			return C.int(uintptr(unsafe.Pointer(p)))
+		if p.net_code == uint32(a1) {
+			return int32(uintptr(unsafe.Pointer(p)))
 		}
 	}
 	return 0
 }
 
-//export sub_48E8E0
-func sub_48E8E0(a1 C.int) {
-	p := (*C.nox_chat_bubble_t)(intPtr(nox_xxx_netCode2ChatBubble_48D850(a1)))
+func sub_48E8E0(a1 int32) {
+	p := (*nox_chat_bubble_t)(intPtr(nox_xxx_netCode2ChatBubble_48D850(a1)))
 	if p == nil {
 		return
 	}
@@ -51,14 +37,13 @@ func sub_48E8E0(a1 C.int) {
 	alloc.AsClass(nox_alloc_chat_1197364).FreeObjectFirst(unsafe.Pointer(p))
 }
 
-//export sub_495A20
-func sub_495A20(a1 C.int) {
-	p := (*C.nox_friend_list_t)(intPtr(C.int(dword_5d4594_1203864)))
+func sub_495A20(a1 int32) {
+	p := (*nox_friend_list_t)(intPtr(int32(dword_5d4594_1203864)))
 	if p == nil {
 		return
 	}
-	var prev *C.nox_friend_list_t
-	for p.net_code != C.uint32_t(a1) {
+	var prev *nox_friend_list_t
+	for p.net_code != uint32(a1) {
 		prev = p
 		p = p.next
 		if p == nil {
@@ -68,18 +53,17 @@ func sub_495A20(a1 C.int) {
 	if prev != nil {
 		prev.next = p.next
 	} else {
-		dword_5d4594_1203864 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
+		dword_5d4594_1203864 = uint32(uintptr(unsafe.Pointer(p.next)))
 	}
 	alloc.AsClass(nox_alloc_friendList_1203860).FreeObjectFirst(unsafe.Pointer(p))
 }
 
-//export sub_4EC6A0
-func sub_4EC6A0(a1 C.int) {
+func sub_4EC6A0(a1 int32) {
 	// Removes the respawn of the object a1. (Like the C code, it reads the first respawn before
 	// its check for none.)
-	p := (*C.nox_respawn_t)(intPtr(C.int(dword_5d4594_1568024)))
-	if p.obj == C.uint32_t(a1) {
-		dword_5d4594_1568024 = C.uint32_t(uintptr(unsafe.Pointer(p.next)))
+	p := (*nox_respawn_t)(intPtr(int32(dword_5d4594_1568024)))
+	if p.obj == uint32(a1) {
+		dword_5d4594_1568024 = uint32(uintptr(unsafe.Pointer(p.next)))
 		if p.next != nil {
 			p.next.prev = nil
 		}
@@ -89,7 +73,7 @@ func sub_4EC6A0(a1 C.int) {
 	if dword_5d4594_1568024 == 0 {
 		return
 	}
-	for p.obj != C.uint32_t(a1) {
+	for p.obj != uint32(a1) {
 		p = p.next
 		if p == nil {
 			return
@@ -104,19 +88,18 @@ func sub_4EC6A0(a1 C.int) {
 	alloc.AsClass(nox_alloc_respawn_1568020).FreeObjectFirst(unsafe.Pointer(p))
 }
 
-//export sub_467B00
-func sub_467B00(a1, a2 C.int) C.int {
+func sub_467B00(a1, a2 int32) int32 {
 	// Counts the free inventory slots of the first 20 columns, and the stacks of the type a1 with
 	// room for a2 more.
-	var cnt C.int
-	for x := C.int(0); x < C.NOX_INVENTORY_ROW_COUNT-1; x++ {
-		for i := C.int(0); i < 4; i++ {
-			cell := unsafe.Pointer(&nox_client_inventory_grid_1050020[int(x)+int(i)*C.NOX_INVENTORY_ROW_COUNT])
+	var cnt int32
+	for x := int32(0); x < NOX_INVENTORY_ROW_COUNT-1; x++ {
+		for i := int32(0); i < 4; i++ {
+			cell := unsafe.Pointer(&nox_client_inventory_grid_1050020[int(x)+int(i)*NOX_INVENTORY_ROW_COUNT])
 			n := sub_467810(i, x)
 			if n == 0 {
 				cnt++
-			} else if d := *(*unsafe.Pointer)(cell); C.int(AsDrawableP(d).TypeIDVal) == a1 {
-				max := C.int(31)
+			} else if d := *(*unsafe.Pointer)(cell); int32(AsDrawableP(d).TypeIDVal) == a1 {
+				max := int32(31)
 				if uint8(AsDrawableP(d).ObjClass)&0x10 != 0 {
 					max = 3
 					if nox_common_gameFlags_check_40A5C0(6144) {
@@ -132,16 +115,14 @@ func sub_467B00(a1, a2 C.int) C.int {
 	return cnt
 }
 
-//export sub_409F40
-func sub_409F40(a1 C.int) C.int {
+func sub_409F40(a1 int32) int32 {
 	if a1 == 0x2000 && nox_common_gameFlags_check_40A5C0(1056) {
 		return 1
 	}
 	return bool2Cint(uint32(a1)&uint32(dword_5d4594_3484) != 0)
 }
 
-//export sub_46FEE0
-func sub_46FEE0() C.char {
+func sub_46FEE0() int8 {
 	// The rank of the player among the players (of 80 bytes, at 1084192) by their scores: by the
 	// lower ones with the flag 1024, else by the higher ones.
 	n := int(memmap.Uint8(0x5D4594, 1090117))
@@ -157,7 +138,7 @@ func sub_46FEE0() C.char {
 	}
 	score := memmap.Uint32(0x5D4594, 1084196+80*uintptr(i))
 	low := nox_common_gameFlags_check_40A5C0(1024)
-	rank := C.char(1)
+	rank := int8(1)
 	for k := 0; k < n; k++ {
 		v := memmap.Uint32(0x5D4594, 1084196+80*uintptr(k))
 		if low && v < score || !low && v > score {

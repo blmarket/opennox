@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"bytes"
 	"strings"
@@ -16,8 +12,7 @@ import (
 // Functions of GAME1_2.c, client__gui__window.c and GAME1_3.c, ported to Go. They keep their C
 // names and signatures, for the C code that calls them.
 
-//export sub_42A970
-func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
+func sub_42A970(a1, a2 *uint8, a3 *int32) int32 {
 	// Compresses *a3 bytes of a1 to a2 with runs: an escape (the first byte not used, or the least
 	// used), and then the runs of more than 3 as (escape, length, byte), and the others as their
 	// bytes (with the escape twice). The length of a run is in a byte, as in C, and a byte is
@@ -78,14 +73,13 @@ func sub_42A970(a1, a2 *C.uint8_t, a3 *C.int) C.int {
 			break
 		}
 	}
-	*a3 = C.int(res)
-	return C.int(res)
+	*a3 = int32(res)
+	return int32(res)
 }
 
 type paletteRGBGame12 struct{ R, G, B byte }
 type paletteRGBXGame12 struct{ R, G, B, X byte }
 
-//export sub_435120
 func sub_435120(a1, a2 unsafe.Pointer) {
 	// RGB to RGBX (with 4) of 256 colors.
 	dst := unsafe.Slice((*paletteRGBXGame12)(a1), 256)
@@ -95,8 +89,7 @@ func sub_435120(a1, a2 unsafe.Pointer) {
 	}
 }
 
-//export sub_435150
-func sub_435150(a1 *C.uint8_t, a2 *C.char) {
+func sub_435150(a1 *uint8, a2 *int8) {
 	// RGBX to RGB of 256 colors.
 	dst := unsafe.Slice((*paletteRGBGame12)(unsafe.Pointer(a1)), 256)
 	src := unsafe.Slice((*paletteRGBXGame12)(unsafe.Pointer(a2)), 256)
@@ -105,13 +98,12 @@ func sub_435150(a1 *C.uint8_t, a2 *C.char) {
 	}
 }
 
-//export nox_client_drawable_testBuff_4356C0
-func nox_client_drawable_testBuff_4356C0(dr *C.nox_drawable, a2 C.char) C.bool {
+func nox_client_drawable_testBuff_4356C0(dr *nox_drawable, a2 int8) bool {
 	if dr == nil {
 		return false
 	}
 	// The C code shifts by a2, which x86 takes modulo 32.
-	return C.bool((uint32(1)<<(uint32(a2)&31))&AsDrawableP(unsafe.Pointer(dr)).Buffs != 0)
+	return bool((uint32(1)<<(uint32(a2)&31))&AsDrawableP(unsafe.Pointer(dr)).Buffs != 0)
 }
 
 // cstrstr is strstr of C, for a Go string to find.
@@ -124,8 +116,7 @@ func cstrstr(s unsafe.Pointer, sub string) unsafe.Pointer {
 	return nil
 }
 
-//export sub_439CC0
-func sub_439CC0(a1 C.int, a2 *C.char) *C.char {
+func sub_439CC0(a1 int32, a2 *int8) *int8 {
 	// The name of the player of a game name: up to "'s_game". As in C, with no checks that it is
 	// there.
 	s := unsafe.Pointer(&(*struct {
@@ -140,8 +131,7 @@ func sub_439CC0(a1 C.int, a2 *C.char) *C.char {
 	return a2
 }
 
-//export nox_window_get_size
-func nox_window_get_size(win *C.nox_window, outW, outH *C.int) C.int {
+func nox_window_get_size(win *nox_window, outW, outH *int32) int32 {
 	if win == nil {
 		*outW = 0
 		*outH = 0
@@ -152,36 +142,32 @@ func nox_window_get_size(win *C.nox_window, outW, outH *C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_wnd_46AD60
-func nox_xxx_wnd_46AD60(a1, a2 C.int) C.int {
+func nox_xxx_wnd_46AD60(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
 	res := uint32(AsWindowP(intPtr(a1)).Flags)
 	AsWindowP(intPtr(a1)).Flags = gui.StatusFlags(uint32(a2) | res)
-	return C.int(res)
+	return int32(res)
 }
 
-//export nox_xxx_wndClearFlag_46AD80
-func nox_xxx_wndClearFlag_46AD80(a1, a2 C.int) C.int {
+func nox_xxx_wndClearFlag_46AD80(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
 	res := uint32(AsWindowP(intPtr(a1)).Flags)
 	AsWindowP(intPtr(a1)).Flags = gui.StatusFlags(res &^ uint32(a2))
-	return C.int(res)
+	return int32(res)
 }
 
-//export nox_xxx_wndGetFlags_46ADA0
-func nox_xxx_wndGetFlags_46ADA0(a1 C.int) C.int {
+func nox_xxx_wndGetFlags_46ADA0(a1 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
-	return C.int(uint32(AsWindowP(intPtr(a1)).Flags))
+	return int32(uint32(AsWindowP(intPtr(a1)).Flags))
 }
 
-//export nox_xxx_wnd_46B280
-func nox_xxx_wnd_46B280(a1, a2 C.int) C.int {
+func nox_xxx_wnd_46B280(a1, a2 int32) int32 {
 	if a1 == 0 {
 		return -2
 	}
@@ -194,13 +180,12 @@ func nox_xxx_wnd_46B280(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export sub_43F0E0
-func sub_43F0E0(a1 *C.uint32_t) C.int {
+func sub_43F0E0(a1 *uint32) int32 {
 	a := unsafe.Slice((*uint32)(unsafe.Pointer(a1)), 5)
 	switch a[1] {
 	case 0:
 		if a[3] == 2 {
-			return C.int(bool2int(a[4] == 2) + 2)
+			return int32(bool2int(a[4] == 2) + 2)
 		}
 		return bool2Cint(a[4] == 2)
 	case 2:
@@ -212,8 +197,7 @@ func sub_43F0E0(a1 *C.uint32_t) C.int {
 	return 0
 }
 
-//export sub_4466F0
-func sub_4466F0(a1 *C.char, a2 *C.uint8_t) *C.char {
+func sub_4466F0(a1 *int8, a2 *uint8) *int8 {
 	// Copies the line at a1 to a2, and returns the next one, or nil at the end.
 	srcPtr := (*byte)(unsafe.Pointer(a1))
 	n := alloc.StrLen(srcPtr)
@@ -232,13 +216,13 @@ func sub_4466F0(a1 *C.char, a2 *C.uint8_t) *C.char {
 	dst[i] = 0
 	switch c {
 	case '\n':
-		return (*C.char)(unsafe.Pointer(&src[i+1]))
+		return (*int8)(unsafe.Pointer(&src[i+1]))
 	case '\r':
 		next := i + 1
 		if src[next] == '\n' {
 			next++
 		}
-		return (*C.char)(unsafe.Pointer(&src[next]))
+		return (*int8)(unsafe.Pointer(&src[next]))
 	default:
 		return nil
 	}

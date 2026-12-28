@@ -2,18 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_mapInfoSetKotr_4180D0() int32 {
-	return int32(C.nox_xxx_mapInfoSetKotr_4180D0())
+	return nox_xxx_mapInfoSetKotr_4180D0()
 }
 
 func ctest_nox_xxx_toggleAllTeamFlags_418690(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_toggleAllTeamFlags_418690(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_toggleAllTeamFlags_418690(a1))
 }

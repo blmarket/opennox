@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "client__audio__audevent.h"
-char* nox_xxx_getRandomName_4358A0();
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_451E80(a1 int32) int32 {
-	return int32(C.sub_451E80(C.int(a1)))
+	return sub_451E80(a1)
 }
 
 func ctest_nox_xxx_getRandomName_4358A0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getRandomName_4358A0())
+	return unsafe.Pointer(nox_xxx_getRandomName_4358A0())
 }

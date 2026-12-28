@@ -1,19 +1,5 @@
 package legacy
 
-/*
-extern unsigned int nox_client_translucentFrontWalls_805844;
-extern unsigned int nox_client_highResFrontWalls_80820;
-extern unsigned int nox_client_highResFloors_154952;
-extern unsigned int nox_client_fadeObjects_80836;
-extern unsigned int nox_client_renderBubbles_80844;
-extern unsigned int dword_5d4594_1193156;
-extern unsigned int dword_5d4594_1301812;
-extern unsigned int dword_5d4594_1301816;
-extern unsigned int dword_5d4594_1301808;
-extern unsigned int dword_5d4594_1301796;
-int nox_xxx_tileSetDrawFn_481420();
-*/
-import "C"
 import "unsafe"
 
 func nox_client_advVideoOpts_New_4CB590(par *nox_window) int {
@@ -33,7 +19,7 @@ func Sub_49B3C0() {
 }
 
 func Set_dword_5d4594_1193156(v int) {
-	dword_5d4594_1193156 = C.uint(v)
+	dword_5d4594_1193156 = uint32(v)
 }
 
 func Get_nox_client_fadeObjects_80836_ptr() *uint32 {

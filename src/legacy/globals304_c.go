@@ -1,45 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3_1.h"
-#include "GAME3_3.h"
-#include "GAME5_2.h"
-#include "client__draw__fx.h"
-#include "client__gui__gui_ctf.h"
-#include "client__gui__guibrief.h"
-#include "client__gui__guiggovr.h"
-#include "client__gui__guiinv.h"
-#include "client__gui__guijourn.h"
-#include "client__gui__guimsg.h"
-#include "client__gui__guishop.h"
-#include "client__gui__guitrade.h"
-#include "client__shell__noxworld.h"
-#include "common__magic__speltree.h"
-#include "common__strman.h"
-
-extern uint32_t dword_8531A0_2576;
-extern uint32_t nox_client_gui_flag_1556112;
-extern unsigned int nox_player_netCode_85319C;
-
-void sub_456140(unsigned char a1);
-void sub_41CC00(char* s);
-void nox_npc_set_328(int id, int a2);
-
-static wchar2_t* g304c_loadstr(const char* id, int line) {
-	return nox_strman_loadString_40F1D0((char*)id, 0, "C:\\NoxPost\\src\\Client\\Network\\cdecode.c", line);
-}
-static int g304c_get_tt(const char* name) {
-	return nox_xxx_getTTByNameSpriteMB_44CFC0((char*)name);
-}
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -68,19 +28,19 @@ var (
 	_ = [1]struct{}{}[4825-unsafe.Offsetof(playerView304c{}.Field4825)]
 )
 
-func g304cLoadStr(id string, line C.int) *C.wchar2_t {
+func g304cLoadStr(id string, line int32) *uint16 {
 	cs, freeCs := alloc.CString(id)
 	defer freeCs()
-	return C.g304c_loadstr((*C.char)(unsafe.Pointer(cs)), line)
+	return g304c_loadstr((*int8)(unsafe.Pointer(cs)), line)
 }
 
 func g304cGetTT(name string) uint32 {
 	cs, freeCs := alloc.CString(name)
 	defer freeCs()
-	return uint32(C.g304c_get_tt((*C.char)(unsafe.Pointer(cs))))
+	return uint32(g304c_get_tt((*int8)(unsafe.Pointer(cs))))
 }
 
-func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar, sz C.int) C.int {
+func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, sz int32) int32 {
 	if res, ok := cdecodePartA(a1, op, data, sz); ok {
 		return res
 	}
@@ -112,22 +72,22 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 2
 		case 3:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_4C1BC0(C.int(uintptr(dp)))
+				sub_4C1BC0(int32(uintptr(dp)))
 			}
 			return 3
 		case 4:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_tradeClientAddItem_4C1790(C.int(uintptr(dp)))
+				nox_xxx_tradeClientAddItem_4C1790(int32(uintptr(dp)))
 			}
 			return 15
 		case 5:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_4C15D0(C.int(uintptr(dp)))
+				sub_4C15D0(int32(uintptr(dp)))
 			}
 			return 4
 		case 6:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_4C1B50(C.int(uintptr(dp)))
+				sub_4C1B50(int32(uintptr(dp)))
 			}
 			return 14
 		case 7:
@@ -138,38 +98,38 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		case 8:
 			if nox_client_isConnected_43C700() != 0 {
 				pkt := unsafe.Slice((*byte)(dp), 18)
-				sub_479300(C.int(binary.LittleEndian.Uint16(msg[2:])), C.int(binary.LittleEndian.Uint16(msg[4:])), C.int(binary.LittleEndian.Uint32(msg[6:])), C.short(binary.LittleEndian.Uint32(msg[10:])), C.int(uintptr(unsafe.Pointer(&pkt[14]))))
+				sub_479300(int32(binary.LittleEndian.Uint16(msg[2:])), int32(binary.LittleEndian.Uint16(msg[4:])), int32(binary.LittleEndian.Uint32(msg[6:])), int16(binary.LittleEndian.Uint32(msg[10:])), int32(uintptr(unsafe.Pointer(&pkt[14]))))
 			}
 			return 18
 		case 9:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_479480(C.int(binary.LittleEndian.Uint16(msg[2:])))
+				sub_479480(int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 4
 		case 0xC:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_netP2PStartTrade_4C1320(C.int(uintptr(dp)))
+				nox_xxx_netP2PStartTrade_4C1320(int32(uintptr(dp)))
 			}
 			return 52
 		case 0xD:
 			if nox_client_isConnected_43C700() != 0 {
 				pkt := unsafe.Slice((*byte)(dp), 86)
-				nox_xxx_cliStartShopDlg_478FD0((*C.wchar2_t)(unsafe.Pointer(&pkt[4])), (*C.char)(unsafe.Pointer(&pkt[54])), C.int(binary.LittleEndian.Uint16(msg[2:])))
+				nox_xxx_cliStartShopDlg_478FD0((*uint16)(unsafe.Pointer(&pkt[4])), (*int8)(unsafe.Pointer(&pkt[54])), int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 86
 		case 0x1B:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_479520(C.int(binary.LittleEndian.Uint16(msg[2:])))
+				sub_479520(int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 4
 		case 0x1D:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_4795E0(C.int(binary.LittleEndian.Uint16(msg[2:])), C.int(binary.LittleEndian.Uint32(msg[4:])))
+				sub_4795E0(int32(binary.LittleEndian.Uint16(msg[2:])), int32(binary.LittleEndian.Uint32(msg[4:])))
 			}
 			return 8
 		case 0x1F:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_479740(C.int(binary.LittleEndian.Uint16(msg[2:])), C.uint(binary.LittleEndian.Uint32(msg[4:])))
+				sub_479740(int32(binary.LittleEndian.Uint16(msg[2:])), uint32(binary.LittleEndian.Uint32(msg[4:])))
 			}
 			return 8
 		default:
@@ -182,7 +142,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if int16(binary.LittleEndian.Uint16(msg[1:])) == -8531 {
 				sub_48E940()
 			} else {
-				sub_48E8E0(C.int(binary.LittleEndian.Uint16(msg[1:])))
+				sub_48E8E0(int32(binary.LittleEndian.Uint16(msg[1:])))
 			}
 		}
 		return 3
@@ -196,9 +156,9 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 	case 0xCC: // MSG_SEQ_IMPORTANT
 		msg := unsafe.Slice((*byte)(dp), 4)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_48D5A0(C.int(uintptr(dp)))
+			sub_48D5A0(int32(uintptr(dp)))
 		}
-		return C.int(msg[3]) + 4
+		return int32(msg[3]) + 4
 
 	case 0xCD: // MSG_REPORT_ABILITY_AWARD
 		msg := unsafe.Slice((*byte)(dp), 3)
@@ -208,43 +168,43 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if v87 < 0 {
 				v86 = 1
 			}
-			nox_xxx_netAbilityRewardCli_4611E0(C.int(msg[1]), C.int(msg[2]&0x7F), (*C.char)(unsafe.Pointer(v86)))
+			nox_xxx_netAbilityRewardCli_4611E0(int32(msg[1]), int32(msg[2]&0x7F), (*int8)(unsafe.Pointer(v86)))
 		}
 		return 3
 
 	case 0xCE: // MSG_REPORT_ABILITY_STATE
 		msg := unsafe.Slice((*byte)(dp), 3)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_461090(C.int(msg[1]), C.int(msg[2]))
+			sub_461090(int32(msg[1]), int32(msg[2]))
 		}
 		return 3
 
 	case 0xCF: // MSG_REPORT_ACTIVE_ABILITIES
 		msg := unsafe.Slice((*byte)(dp), 3)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_461120(C.int(msg[1]), C.int(msg[2]))
+			sub_461120(int32(msg[1]), int32(msg[2]))
 		}
 		return 3
 
 	case 0xD1: // MSG_REPORT_GUIDE_AWARD
 		msg := unsafe.Slice((*byte)(dp), 3)
 		if nox_client_isConnected_43C700() != 0 {
-			nox_xxx_netGuideRewardCli_45D140(C.int(msg[1]), C.int(msg[2]&0x7F))
+			nox_xxx_netGuideRewardCli_45D140(int32(msg[1]), int32(msg[2]&0x7F))
 		}
 		return 3
 
 	case 0xD2: // MSG_INTERESTING_ID
 		msg := unsafe.Slice((*byte)(dp), 7)
-		v282 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		v282 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 		if nox_client_isConnected_43C700() == 0 {
 			return 7
 		}
-		var v5 *C.nox_drawable
-		if nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
-			v283 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		var v5 *nox_drawable
+		if nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
+			v283 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 			v5 = nox_xxx_netSpriteByCodeStatic_45A720(int(v283))
 		} else {
-			v284 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+			v284 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 			v5 = nox_xxx_netSpriteByCodeDynamic_45A6F0(int(v284))
 		}
 		if msg[5] == 1 {
@@ -272,7 +232,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		}
 		if binary.LittleEndian.Uint32(msg[1:]) != 0 {
 			sub_40A1F0(1)
-			sub_40A310(C.int(binary.LittleEndian.Uint32(msg[5:])))
+			sub_40A310(int32(binary.LittleEndian.Uint32(msg[5:])))
 		} else {
 			sub_40A1F0(0)
 		}
@@ -285,7 +245,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		case 1:
 			if nox_client_isConnected_43C700() != 0 {
 				if v296 != 0 {
-					nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&msg[2])), C.short(binary.LittleEndian.Uint16(msg[66:])))
+					nox_xxx_journalEntryAdd_427490((*nox_playerInfo)(intPtr(int32(v296))), (*int8)(unsafe.Pointer(&msg[2])), int16(binary.LittleEndian.Uint16(msg[66:])))
 				}
 				nox_xxx_cliBuildJournalString_469BC0()
 			}
@@ -293,14 +253,14 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 		case 2:
 			if nox_client_isConnected_43C700() != 0 {
 				if v296 != 0 {
-					nox_xxx_journalEntryRemove_427590((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&msg[2])))
+					nox_xxx_journalEntryRemove_427590((*nox_playerInfo)(intPtr(int32(v296))), (*int8)(unsafe.Pointer(&msg[2])))
 				}
 				nox_xxx_cliBuildJournalString_469BC0()
 			}
 			return 68
 		case 3:
 			if nox_client_isConnected_43C700() != 0 && v296 != 0 {
-				nox_xxx_journalUpdateEntry_4276B0((*C.nox_playerInfo)(intPtr(C.int(v296))), (*C.char)(unsafe.Pointer(&msg[2])), C.short(binary.LittleEndian.Uint16(msg[66:])))
+				nox_xxx_journalUpdateEntry_4276B0((*nox_playerInfo)(intPtr(int32(v296))), (*int8)(unsafe.Pointer(&msg[2])), int16(binary.LittleEndian.Uint16(msg[66:])))
 			}
 			return 68
 		}
@@ -309,7 +269,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 	case 0xD6: // MSG_CHAPTER_END
 		msg := unsafe.Slice((*byte)(dp), 3)
 		if nox_client_isConnected_43C700() != 0 {
-			nox_client_lockScreenBriefing_450160(C.int(msg[1]), C.int(msg[2]), 0)
+			nox_client_lockScreenBriefing_450160(int32(msg[1]), int32(msg[2]), 0)
 		}
 		return 3
 
@@ -324,25 +284,25 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 	case 0xD8: // MSG_REPORT_FLAG_STATUS
 		msg := unsafe.Slice((*byte)(dp), 6)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_455D80(C.uchar(msg[2]), C.char(msg[1]))
-			sub_4705F0(C.char(msg[1]), C.char(msg[3]), C.short(binary.LittleEndian.Uint16(msg[4:])))
+			sub_455D80(uint8(msg[2]), int8(msg[1]))
+			sub_4705F0(int8(msg[1]), int8(msg[3]), int16(binary.LittleEndian.Uint16(msg[4:])))
 		}
 		return 6
 
 	case 0xD9: // MSG_REPORT_BALL_STATUS
 		msg := unsafe.Slice((*byte)(dp), 4)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_456140(C.uchar(msg[1]))
-			sub_470650(C.char(msg[1]), C.short(binary.LittleEndian.Uint16(msg[2:])))
+			sub_456140(uint8(msg[1]))
+			sub_470650(int8(msg[1]), int16(binary.LittleEndian.Uint16(msg[2:])))
 		}
 		return 4
 
 	case 0xDA: // MSG_REPORT_OBJECT_POISON
 		msg := unsafe.Slice((*byte)(dp), 4)
-		v138 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		v138 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 		if nox_client_isConnected_43C700() != 0 {
-			if nox_xxx_unitSpriteCheckAlly_4951F0(C.int(v138)) != 0 {
-				sub_4950F0(C.int(v138), C.char(msg[3]))
+			if nox_xxx_unitSpriteCheckAlly_4951F0(int32(v138)) != 0 {
+				sub_4950F0(int32(v138), int8(msg[3]))
 			}
 			nox_npc_set_328(int(v138), int(msg[3]))
 		}
@@ -350,10 +310,10 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 
 	case 0xDB: // MSG_REPORT_MONITOR_CREATURE
 		msg := unsafe.Slice((*byte)(dp), 5)
-		v194 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		v194 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 		if nox_client_isConnected_43C700() != 0 {
-			var v195 *C.nox_drawable
-			if nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
+			var v195 *nox_drawable
+			if nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
 				v195 = nox_xxx_netSpriteByCodeStatic_45A720(int(v194))
 			} else {
 				v195 = nox_xxx_netSpriteByCodeDynamic_45A6F0(int(v194))
@@ -364,19 +324,19 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if v195 != nil {
 				sub_459DD0(v195, 1)
 			}
-			sub_495060(C.int(v194), 0, 0)
+			sub_495060(int32(v194), 0, 0)
 		}
 		return 5
 
 	case 0xDC: // MSG_REPORT_UNMONITOR_CREATURE
 		msg := unsafe.Slice((*byte)(dp), 3)
-		v197 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		v197 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 		if nox_client_isConnected_43C700() == 0 {
 			return 3
 		}
-		sub_4950C0(C.int(binary.LittleEndian.Uint16(msg[1:])))
-		var v5 *C.nox_drawable
-		if nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
+		sub_4950C0(int32(binary.LittleEndian.Uint16(msg[1:])))
+		var v5 *nox_drawable
+		if nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
 			v5 = nox_xxx_netSpriteByCodeStatic_45A720(int(v197))
 		} else {
 			v5 = nox_xxx_netSpriteByCodeDynamic_45A6F0(int(v197))
@@ -388,70 +348,70 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 
 	case 0xDD: // MSG_REPORT_TOTAL_HEALTH
 		msg := unsafe.Slice((*byte)(dp), 7)
-		v91 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		v91 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 		if nox_client_isConnected_43C700() == 0 {
 			return 7
 		}
-		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
-			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
+		if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
+			nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:])))
 		}
 		if uint32(v91) == uint32(nox_player_netCode_85319C) {
-			nox_xxx_cliSetTotalHealth_470C80(C.int(binary.LittleEndian.Uint16(msg[3:])), C.int(binary.LittleEndian.Uint16(msg[5:])))
-		} else if nox_xxx_unitSpriteCheckAlly_4951F0(C.int(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
-			sub_495120(C.int(binary.LittleEndian.Uint16(msg[1:])), C.short(binary.LittleEndian.Uint16(msg[3:])), C.short(binary.LittleEndian.Uint16(msg[5:])))
+			nox_xxx_cliSetTotalHealth_470C80(int32(binary.LittleEndian.Uint16(msg[3:])), int32(binary.LittleEndian.Uint16(msg[5:])))
+		} else if nox_xxx_unitSpriteCheckAlly_4951F0(int32(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
+			sub_495120(int32(binary.LittleEndian.Uint16(msg[1:])), int16(binary.LittleEndian.Uint16(msg[3:])), int16(binary.LittleEndian.Uint16(msg[5:])))
 		}
 		return 7
 
 	case 0xDE: // MSG_REPORT_TOTAL_MANA
 		msg := unsafe.Slice((*byte)(dp), 7)
-		v95 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
+		v95 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
 		if nox_client_isConnected_43C700() == 0 {
 			return 7
 		}
-		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
-			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
+		if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
+			nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:])))
 		}
 		if uint32(v95) == uint32(nox_player_netCode_85319C) {
-			nox_xxx_cliSetManaAndMax_470CE0(C.int(binary.LittleEndian.Uint16(msg[3:])), C.int(binary.LittleEndian.Uint16(msg[5:])))
+			nox_xxx_cliSetManaAndMax_470CE0(int32(binary.LittleEndian.Uint16(msg[3:])), int32(binary.LittleEndian.Uint16(msg[5:])))
 		}
 		return 7
 
 	case 0xDF: // MSG_REPORT_SPELL_STAT
 		msg := unsafe.Slice((*byte)(dp), 6)
-		sub_460EB0(C.int(binary.LittleEndian.Uint32(msg[1:])), C.char(msg[5]))
+		sub_460EB0(int32(binary.LittleEndian.Uint32(msg[1:])), int8(msg[5]))
 		return 6
 
 	case 0xE0: // MSG_REPORT_SECONDARY_WEAPON
 		msg := unsafe.Slice((*byte)(dp), 4)
-		v292 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
-		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
-			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
+		v292 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
+		if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
+			nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:])))
 		}
 		if binary.LittleEndian.Uint16(msg[1:]) != 0 {
-			sub_467750(C.int(v292), C.char(msg[3]))
+			sub_467750(int32(v292), int8(msg[3]))
 		} else {
-			sub_467750(0, C.char(msg[3]))
+			sub_467750(0, int8(msg[3]))
 		}
 		return 4
 
 	case 0xE1: // MSG_REPORT_LAST_QUIVER
 		msg := unsafe.Slice((*byte)(dp), 3)
-		v293 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
-		sub_467740(C.int(v293))
+		v293 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
+		sub_467740(int32(v293))
 		return 3
 
 	case 0xE2: // MSG_INFO_BOOK_DATA
 		msg := unsafe.Slice((*byte)(dp), 4)
-		v295 := nox_xxx_netClearHighBit_578B30(C.short(binary.LittleEndian.Uint16(msg[1:])))
-		if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
-			nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:])))
+		v295 := nox_xxx_netClearHighBit_578B30(int16(binary.LittleEndian.Uint16(msg[1:])))
+		if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
+			nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:])))
 		}
-		v5 := intPtr(sub_478080(C.int(v295)))
+		v5 := intPtr(sub_478080(int32(v295)))
 		if v5 == nil {
-			v5 = intPtr(sub_4676D0(C.int(v295)))
+			v5 = intPtr(sub_4676D0(int32(v295)))
 		}
 		if v5 == nil {
-			if nox_xxx_netTestHighBit_578B70(C.uint(binary.LittleEndian.Uint16(msg[1:]))) == 0 {
+			if nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:]))) == 0 {
 				v5 = unsafe.Pointer(nox_xxx_netSpriteByCodeDynamic_45A6F0(int(v295)))
 			} else {
 				v5 = unsafe.Pointer(nox_xxx_netSpriteByCodeStatic_45A720(int(v295)))
@@ -513,7 +473,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			if (msg[8] & 1) != 0 {
 				v5 := nox_common_playerInfoGetByID_417040(int(binary.LittleEndian.Uint16(msg[1:])))
 				if v5 != nil {
-					nox_xxx_cliPlayerRespawn_417680(C.int(uintptr(unsafe.Pointer(v5))), C.char(msg[7]))
+					nox_xxx_cliPlayerRespawn_417680(int32(uintptr(unsafe.Pointer(v5))), int8(msg[7]))
 				}
 			}
 		}
@@ -529,21 +489,21 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 	case 0xEB: // MSG_RESET_ABILITIES
 		msg := unsafe.Slice((*byte)(dp), 2)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_4610D0(C.uchar(msg[1]))
+			sub_4610D0(uint8(msg[1]))
 		}
 		return 2
 
 	case 0xED: // MSG_REPORT_CREATURE_CMD
 		msg := unsafe.Slice((*byte)(dp), 2)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_4C1CA0(C.int(msg[1]))
+			sub_4C1CA0(int32(msg[1]))
 		}
 		return 2
 
 	case 0xEE: // MSG_VOTE
 		msg := unsafe.Slice((*byte)(dp), 3)
 		if msg[1] == 6 {
-			sub_48D4B0(C.int(msg[2]))
+			sub_48D4B0(int32(msg[2]))
 			return 3
 		} else if msg[1] == 7 {
 			sub_48D4A0()
@@ -559,8 +519,8 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				if nox_common_gameFlags_check_40A5C0(1) {
 					sub_460380()
 					nox_xxx_cliPrepareGameplay1_460E60()
-					sub_41CC00((*C.char)(memmap.PtrOff(0x85B3FC, 10984)))
-					nox_xxx_plrLoad_41A480((*C.char)(memmap.PtrOff(0x85B3FC, 10984)))
+					sub_41CC00((*int8)(memmap.PtrOff(0x85B3FC, 10984)))
+					nox_xxx_plrLoad_41A480((*int8)(memmap.PtrOff(0x85B3FC, 10984)))
 				}
 				nox_xxx_cliShowHideTubes_470AA0(1)
 				sub_48D4A0()
@@ -579,7 +539,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 4
 		case 2:
 			if nox_client_isConnected_43C700() == 1 {
-				sub_49B4B0((*C.ushort)(dp))
+				sub_49B4B0((*uint16)(dp))
 			}
 			return 14
 		case 4:
@@ -589,7 +549,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 					(*playerView304c)(unsafe.Pointer(v300)).Field4816 = msg[2]
 				}
 				if uint32(binary.LittleEndian.Uint16(msg[3:])) == uint32(nox_player_netCode_85319C) {
-					sub_463420(C.int(msg[2]))
+					sub_463420(int32(msg[2]))
 				}
 			}
 			return 5
@@ -601,19 +561,19 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 16
 		case 0xC:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_clientQuestWinScreen_450770(C.int(uintptr(dp)))
+				nox_xxx_clientQuestWinScreen_450770(int32(uintptr(dp)))
 			}
 			nox_client_gui_flag_1556112 = 0
 			return 90
 		case 0xD:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_client_showQuestBriefing2_450980(C.int(uintptr(dp)), C.int(msg[4]&1))
+				nox_client_showQuestBriefing2_450980(int32(uintptr(dp)), int32(msg[4]&1))
 			}
 			nox_client_gui_flag_1556112 = 0
 			return 69
 		case 0xE:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_client_showQuestBriefing_450A30(C.int(uintptr(dp)), 1)
+				nox_client_showQuestBriefing_450A30(int32(uintptr(dp)), 1)
 			}
 			nox_client_gui_flag_1556112 = 0
 			return 69
@@ -641,17 +601,17 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 12
 		case 0x11:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_45D320(C.int(binary.LittleEndian.Uint16(msg[2:])))
+				sub_45D320(int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 4
 		case 0x12:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_clientQuestDisableAbility_45D4A0(C.int(binary.LittleEndian.Uint16(msg[2:])))
+				nox_xxx_clientQuestDisableAbility_45D4A0(int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 4
 		case 0x13:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_45D400(C.int(binary.LittleEndian.Uint16(msg[2:])))
+				sub_45D400(int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 4
 		case 0x14:
@@ -685,7 +645,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 			return 5
 		case 0x18:
 			if nox_client_isConnected_43C700() == 1 {
-				sub_4BFBB0((*C.uint32_t)(unsafe.Pointer(uintptr(msg[2]))))
+				sub_4BFBB0((*uint32)(unsafe.Pointer(uintptr(msg[2]))))
 			}
 			return 3
 		case 0x19:
@@ -698,25 +658,25 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 				nox_xxx_sprite_45A110_drawable(v302)
 			}
 			if nox_client_isConnected_43C700() != 0 {
-				var v380 C.int2
-				v380.field_0 = C.int(int16(binary.LittleEndian.Uint16(msg[2:])))
-				v380.field_4 = C.int(int16(binary.LittleEndian.Uint16(msg[4:])))
-				sub_49A150(&v380, C.int(memmap.Int32(0x5D4594, 1200908)), C.uchar(msg[6]))
+				var v380 int2
+				v380.field_0 = int32(int16(binary.LittleEndian.Uint16(msg[2:])))
+				v380.field_4 = int32(int16(binary.LittleEndian.Uint16(msg[4:])))
+				sub_49A150(&v380, int32(memmap.Int32(0x5D4594, 1200908)), uint8(msg[6]))
 			}
 			return 7
 		case 0x1A:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_makePointFxCli_499610(C.int(memmap.Int32(0x5D4594, 1200788)), 25, 500, 25, C.int(int16(binary.LittleEndian.Uint16(msg[2:]))), C.int(int16(binary.LittleEndian.Uint16(msg[4:]))))
+				nox_xxx_makePointFxCli_499610(int32(memmap.Int32(0x5D4594, 1200788)), 25, 500, 25, int32(int16(binary.LittleEndian.Uint16(msg[2:]))), int32(int16(binary.LittleEndian.Uint16(msg[4:]))))
 			}
 			return 6
 		case 0x1C:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_41D1A0(C.int(msg[2]))
+				sub_41D1A0(int32(msg[2]))
 			}
 			return 3
 		case 0x1D:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_465DE0(C.int(binary.LittleEndian.Uint16(msg[2:])))
+				sub_465DE0(int32(binary.LittleEndian.Uint16(msg[2:])))
 			}
 			return 4
 		case 0x1E:
@@ -782,8 +742,8 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 					memmap.PtrOff(0x587000, 161068),
 					memmap.PtrOff(0x587000, 161112),
 				}
-				v354 := C.g304c_loadstr((*C.char)(v383[msg[51]]), 8217)
-				v312 := C.g304c_loadstr((*C.char)(unsafe.Pointer(&msg[2])), 8216)
+				v354 := g304c_loadstr((*int8)(v383[msg[51]]), 8217)
+				v312 := g304c_loadstr((*int8)(unsafe.Pointer(&msg[2])), 8216)
 				v402, free402 := newMessageText()
 				defer free402()
 				g304c_swprintf1(&v402[0], v312, unsafe.Pointer(v354))
@@ -798,10 +758,10 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 C.int, op C.int, data *C.uchar,
 	}
 }
 
-func g304c_swprintf1(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) C.int {
-	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
+func g304c_swprintf1(dst *uint16, fmt *uint16, a1 unsafe.Pointer) int32 {
+	return int32(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1))
 }
 
-func g304c_swprintf2(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) C.int {
-	return C.int(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2))
+func g304c_swprintf2(dst *uint16, fmt *uint16, a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
+	return int32(noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2))
 }

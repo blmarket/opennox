@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include "common__system__team.h"
-#include "GAME2.h"
-#include "client__gui__servopts__guiserv.h"
-extern unsigned int nox_player_netCode_85319C;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -14,8 +7,6 @@ import (
 
 	"github.com/opennox/opennox/v1/server"
 )
-
-type nox_team_t = C.nox_team_t
 
 func asTeam(p *nox_team_t) *server.Team {
 	if p == nil {
@@ -51,17 +42,17 @@ func nox_server_teamTitle_418C20(a1 int) *wchar2_t {
 	return internWStr(GetServer().S().Teams.TeamTitle(server.TeamColor(a1)))
 }
 
-func nox_xxx_teamCreate_4186D0(a1 C.char) *nox_team_t {
+func nox_xxx_teamCreate_4186D0(a1 int8) *nox_team_t {
 	return (*nox_team_t)(GetServer().S().Teams.Create(server.TeamID(a1)).C())
 }
 
-func nox_xxx_materialGetTeamColor_418D50(t *nox_team_t) C.uint {
+func nox_xxx_materialGetTeamColor_418D50(t *nox_team_t) uint32 {
 	c := GetServer().S().Teams.GetTeamColor(asTeam(t))
-	return C.uint(noxcolor.ToRGBA5551Color(c).Color32())
+	return uint32(noxcolor.ToRGBA5551Color(c).Color32())
 }
 
-func nox_xxx_getTeamCounter_417DD0() C.uchar {
-	return C.uchar(GetServer().S().Teams.Count())
+func nox_xxx_getTeamCounter_417DD0() uint8 {
+	return uint8(GetServer().S().Teams.Count())
 }
 
 func nox_server_teamsResetYyy_417D00() int {

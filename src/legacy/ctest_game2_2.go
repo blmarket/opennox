@@ -2,88 +2,82 @@
 
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "GAME5_2.h"
-#include "common__object__modifier.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4794D0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4794D0(C.int(a1), C.int(a2)))
+	return sub_4794D0(a1, a2)
 }
 
 func ctest_sub_479D00() int32 {
-	return int32(C.sub_479D00())
+	return sub_479D00()
 }
 
 func ctest_sub_480220(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_480220((*C.uint8_t)(a1), (*C.uint8_t)(a2)))
+	return unsafe.Pointer(sub_480220((*uint8)(a1), (*uint8)(a2)))
 }
 
 func ctest_sub_480250(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_480250((*C.uint8_t)(a1), (*C.uint16_t)(a2)))
+	return unsafe.Pointer(sub_480250((*uint8)(a1), (*uint16)(a2)))
 }
 
 func ctest_nox_xxx_spriteChangeLightColor_484BE0(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return unsafe.Pointer(nox_xxx_spriteChangeLightColor_484BE0((*uint32)(a1), a2, a3, a4))
 }
 
 func ctest_sub_486640(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_486640(a1, C.int(a2)))
+	return sub_486640(a1, a2)
 }
 
 func ctest_sub_4866D0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_4866D0((*C.uint32_t)(a1), C.int(a2)))
+	return sub_4866D0((*uint32)(a1), a2)
 }
 
 func ctest_sub_487590(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_487590((*C.nox_audio_channel_t)(a1), a2))
+	return sub_487590((*nox_audio_channel_t)(a1), a2)
 }
 
 func ctest_sub_487D00(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_487D00((*C.uint32_t)(a1)))
+	return sub_487D00((*uint32)(a1))
 }
 
 func ctest_sub_487D60(a1 int32) int32 {
-	return int32(C.sub_487D60(C.int(a1)))
+	return sub_487D60(a1)
 }
 
 func ctest_nullsub_22() {
-	C.nullsub_22()
+	nullsub_22()
 }
 
 func ctest_nullsub_36() {
-	C.nullsub_36()
+	nullsub_36()
 }
 
 func ctest_nullsub_38() {
-	C.nullsub_38()
+	nullsub_38()
 }
 
 func ctest_nullsub_39() {
-	C.nullsub_39()
+	nullsub_39()
 }
 
 func ctest_nullsub_40() {
-	C.nullsub_40()
+	nullsub_40()
 }
 
 func ctest_nullsub_41() {
-	C.nullsub_41()
+	nullsub_41()
 }
 
 func ctest_nullsub_42() {
-	C.nullsub_42()
+	nullsub_42()
 }
 
 func ctest_nullsub_43() {
-	C.nullsub_43()
+	nullsub_43()
 }
 
 func ctest_nullsub_44() {
-	C.nullsub_44()
+	nullsub_44()
 }

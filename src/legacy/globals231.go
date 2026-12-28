@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-extern nox_list_item_t nox_gui_wol_servers_list;
-extern uint32_t dword_5d4594_1045684;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -19,8 +12,7 @@ import (
 // WOL and of the options and the players of the options of the server, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_draw_44C780
-func nox_xxx_draw_44C780(a1 C.int) {
+func nox_xxx_draw_44C780(a1 int32) {
 	// Frees the images (if any) of the table at a1: its pointers at 0 to 12 and at 20 to 32 (not
 	// at 16).
 	freeDrawImages((*drawImageTable)(intPtr(a1)))
@@ -45,13 +37,12 @@ func freeDrawImages(t *drawImageTable) {
 	}
 }
 
-//export sub_4BD3C0
-func sub_4BD3C0(lpMem *C.nox_audio_sample_cache_t) {
+func sub_4BD3C0(lpMem *nox_audio_sample_cache_t) {
 	// Frees the cache: its sample entries (of its list, to the free lists of their caches), its
 	// free lists (at 4 and 8, if any), and itself.
-	list := (*C.nox_list_item_t)(unsafe.Pointer(&lpMem.list))
+	list := (*nox_list_item_t)(unsafe.Pointer(&lpMem.list))
 	for i := nox_common_list_getNext_425940(list); i != nil; i = nox_common_list_getNext_425940(list) {
-		sub_4BD690(C.int(uintptr(unsafe.Pointer(i))))
+		sub_4BD690(int32(uintptr(unsafe.Pointer(i))))
 	}
 	if lpMem.field_4 != nil {
 		sub_4BD2D0(lpMem.field_4)
@@ -62,8 +53,7 @@ func sub_4BD3C0(lpMem *C.nox_audio_sample_cache_t) {
 	alloc.FreePinned(unsafe.Pointer(lpMem))
 }
 
-//export sub_49FFA0
-func sub_49FFA0(a1 C.int) {
+func sub_49FFA0(a1 int32) {
 	// Frees the servers of WOL (of their list, cleared first if the flag at 1305808 is not set; the
 	// flag is set after), after the destroys of their windows (at 28) for a1.
 	list := &nox_gui_wol_servers_list
@@ -78,7 +68,7 @@ func sub_49FFA0(a1 C.int) {
 				_   [28]byte
 				Win uint32
 			}
-			nox_xxx_windowDestroyMB_46C4E0(winAt(C.uint32_t((*wolServerEntry)(v2).Win)))
+			nox_xxx_windowDestroyMB_46C4E0(winAt(uint32((*wolServerEntry)(v2).Win)))
 		}
 		alloc.FreePinned(v2)
 		v2 = v3
@@ -86,14 +76,13 @@ func sub_49FFA0(a1 C.int) {
 	*memmap.PtrUint32(0x5D4594, 1305808) = 1
 }
 
-//export sub_456D60
-func sub_456D60(a1 C.int) {
+func sub_456D60(a1 int32) {
 	// Frees the options and the players of the options of the server (of the lists at 1045652 and
 	// 1045668), after the destroy of their window (at 1045684, reset after) for a1.
 	if a1 != 0 && dword_5d4594_1045684 != 0 {
 		nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1045684))
 	}
-	freeListItems((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)))
-	freeListItems((*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))
+	freeListItems((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)))
+	freeListItems((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))
 	dword_5d4594_1045684 = 0
 }

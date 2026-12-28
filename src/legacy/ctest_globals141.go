@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME1_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_clientSwapQuickbarKeys_45F300(a1 int32, a2 int32, a3 int32) {
-	C.nox_xxx_clientSwapQuickbarKeys_45F300(C.int(a1), C.int(a2), C.int(a3))
+	nox_xxx_clientSwapQuickbarKeys_45F300(a1, a2, a3)
 }
 
 func ctest_sub_45F390(a1 int32, a2 int32, a3 int32, a4 int32) {
-	C.sub_45F390(C.int(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_45F390(a1, a2, a3, a4)
 }
 
 func ctest_nox_xxx_officialStringCmp_41FDE0() int32 {
-	return int32(C.nox_xxx_officialStringCmp_41FDE0())
+	return nox_xxx_officialStringCmp_41FDE0()
 }

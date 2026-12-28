@@ -1,20 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-#include "defs.h"
-extern void* nox_alloc_tradeSession_2386492;
-extern void* nox_alloc_tradeItems_2386496;
-extern uint32_t dword_5d4594_2386500;
-extern uint32_t dword_5d4594_2386576;
-extern void* dword_5d4594_1599540;
-extern uint32_t dword_5d4594_1599696;
-extern uint32_t dword_5d4594_1565616;
-static char* nox_go_str_gold_50E870() { return "Gold"; }
-static char* nox_go_str_gameball_4E6230() { return "GameBall"; }
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -26,10 +11,9 @@ import (
 // objects, and find monsters and game balls of the objects of the server, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export sub_50E360
-func sub_50E360() C.int {
+func sub_50E360() int32 {
 	// Frees the objects of the items of the shops, and all the trade sessions and items.
-	for s := (*C.nox_trade_session_t)(intPtr(C.int(dword_5d4594_2386500))); s != nil; s = s.next {
+	for s := (*nox_trade_session_t)(intPtr(int32(dword_5d4594_2386500))); s != nil; s = s.next {
 		if s.is_shop != 0 {
 			for it := s.shop_items; it != nil; it = it.next {
 				nox_xxx_objectFreeMem_4E38A0(it.item)
@@ -39,15 +23,14 @@ func sub_50E360() C.int {
 	}
 	alloc.AsClass(nox_alloc_tradeSession_2386492).FreeAllObjects()
 	alloc.AsClass(nox_alloc_tradeItems_2386496).FreeAllObjects()
-	C.memset(memmap.PtrOff(0x5D4594, 2386364), 0, 0x80)
+	cMemset(memmap.PtrOff(0x5D4594, 2386364), 0, 0x80)
 	dword_5d4594_2386500 = 0
 	return 0
 }
 
-//export nox_xxx_createShopStruct_50E870
-func nox_xxx_createShopStruct_50E870() *C.nox_trade_session_t {
+func nox_xxx_createShopStruct_50E870() *nox_trade_session_t {
 	// A new trade session (with two gold objects), first in the list.
-	s := (*C.nox_trade_session_t)(alloc.AsClass(nox_alloc_tradeSession_2386492).NewObject())
+	s := (*nox_trade_session_t)(alloc.AsClass(nox_alloc_tradeSession_2386492).NewObject())
 	if s == nil {
 		return nil
 	}
@@ -60,19 +43,18 @@ func nox_xxx_createShopStruct_50E870() *C.nox_trade_session_t {
 	s.gold1 = 0
 	s.gold2 = 0
 	s.shop_items = nil
-	s.gold_obj1 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(C.nox_go_str_gold_50E870()))))
-	s.gold_obj2 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(C.nox_go_str_gold_50E870()))))
+	s.gold_obj1 = uint32(uintptr(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(internCStr("Gold")))))
+	s.gold_obj2 = uint32(uintptr(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(internCStr("Gold")))))
 	s.prev = nil
-	s.next = (*C.nox_trade_session_t)(intPtr(C.int(dword_5d4594_2386500)))
+	s.next = (*nox_trade_session_t)(intPtr(int32(dword_5d4594_2386500)))
 	if s.next != nil {
 		s.next.prev = s
 	}
-	dword_5d4594_2386500 = C.uint32_t(uintptr(unsafe.Pointer(s)))
+	dword_5d4594_2386500 = uint32(uintptr(unsafe.Pointer(s)))
 	return s
 }
 
-//export sub_510000
-func sub_510000(a1 *C.nox_trade_session_t) {
+func sub_510000(a1 *nox_trade_session_t) {
 	// Frees the trade session, its shop items (with their objects), gold objects and offers.
 	for it := a1.shop_items; it != nil; {
 		next := it.next
@@ -80,8 +62,8 @@ func sub_510000(a1 *C.nox_trade_session_t) {
 		alloc.AsClass(nox_alloc_tradeItems_2386496).FreeObjectFirst(unsafe.Pointer(it))
 		it = next
 	}
-	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(intPtr(C.int(a1.gold_obj1))))
-	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(intPtr(C.int(a1.gold_obj2))))
+	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(intPtr(int32(a1.gold_obj1))))
+	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(intPtr(int32(a1.gold_obj2))))
 	sub_50F6B0(a1.offer1)
 	sub_50F6B0(a1.offer2)
 	if a1.next != nil {
@@ -91,24 +73,23 @@ func sub_510000(a1 *C.nox_trade_session_t) {
 		a1.prev.next = a1.next
 	}
 	if uint32(uintptr(unsafe.Pointer(a1))) == uint32(dword_5d4594_2386500) {
-		dword_5d4594_2386500 = C.uint32_t(uintptr(unsafe.Pointer(a1.next)))
+		dword_5d4594_2386500 = uint32(uintptr(unsafe.Pointer(a1.next)))
 	}
 	alloc.AsClass(nox_alloc_tradeSession_2386492).FreeObjectFirst(unsafe.Pointer(a1))
 }
 
-//export nox_xxx_decay_511750
 func nox_xxx_decay_511750() {
 	// Removes the objects of the list of decays (by 468) to decay now (at 136, or with 492), and
 	// deletes the ones of their times.
-	for p := intPtr(C.int(dword_5d4594_2386576)); p != nil; {
+	for p := intPtr(int32(dword_5d4594_2386576)); p != nil; {
 		next := unsafe.Pointer(uintptr(AsObjectP(p).Field117))
 		if AsObjectP(p).InvHolder != nil {
-			nox_xxx_decay_5116F0((*C.nox_object_t)(p))
+			nox_xxx_decay_5116F0((*nox_object_t)(p))
 		} else {
 			if AsObjectP(p).Field34 > gameFrame() {
 				return
 			}
-			nox_xxx_decay_5116F0((*C.nox_object_t)(p))
+			nox_xxx_decay_5116F0((*nox_object_t)(p))
 			AsObjectP(p).Field5 |= 0x80
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 		}
@@ -116,15 +97,14 @@ func nox_xxx_decay_511750() {
 	}
 }
 
-//export sub_4E6230
-func sub_4E6230() C.int {
+func sub_4E6230() int32 {
 	// The first object of the server that is a game ball.
 	if dword_5d4594_1565616 == 0 {
-		dword_5d4594_1565616 = C.uint32_t(nox_xxx_getNameId_4E3AA0(C.nox_go_str_gameball_4E6230()))
+		dword_5d4594_1565616 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("GameBall")))
 	}
 	for p := nox_server_getFirstObject_4DA790(); p != nil; p = nox_server_getNextObject_4DA7A0(p) {
 		if uint32(AsObjectP(unsafe.Pointer(p)).TypeInd) == uint32(dword_5d4594_1565616) {
-			return C.int(uintptr(unsafe.Pointer(p)))
+			return int32(uintptr(unsafe.Pointer(p)))
 		}
 	}
 	return 0
@@ -132,25 +112,23 @@ func sub_4E6230() C.int {
 
 // minimapMonster is the first monster of the objects of the server from p (as dword_5d4594_1599696),
 // as its position (at 56), or 0.
-func minimapMonster(p *nox_object_t) C.int {
+func minimapMonster(p *nox_object_t) int32 {
 	for {
-		dword_5d4594_1599696 = C.uint32_t(uintptr(unsafe.Pointer(p)))
+		dword_5d4594_1599696 = uint32(uintptr(unsafe.Pointer(p)))
 		if p == nil {
 			return 0
 		}
 		if obj := AsObjectP(unsafe.Pointer(p)); obj.ObjClass&2 != 0 {
-			return C.int(uintptr(unsafe.Pointer(&obj.PosVec)))
+			return int32(uintptr(unsafe.Pointer(&obj.PosVec)))
 		}
 		p = nox_server_getNextObject_4DA7A0(p)
 	}
 }
 
-//export nox_xxx_minimapFirstMonster_50AAE0
-func nox_xxx_minimapFirstMonster_50AAE0() C.int {
+func nox_xxx_minimapFirstMonster_50AAE0() int32 {
 	return minimapMonster(nox_server_getFirstObject_4DA790())
 }
 
-//export nox_xxx_minimapNextMonster_50AB10
-func nox_xxx_minimapNextMonster_50AB10() C.int {
-	return minimapMonster(nox_server_getNextObject_4DA7A0((*nox_object_t)(intPtr(C.int(dword_5d4594_1599696)))))
+func nox_xxx_minimapNextMonster_50AB10() int32 {
+	return minimapMonster(nox_server_getNextObject_4DA7A0((*nox_object_t)(intPtr(int32(dword_5d4594_1599696)))))
 }

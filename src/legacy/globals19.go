@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t dword_5d4594_3835348;
-extern uint32_t dword_5d4594_3835352;
-extern nox_tileDef_t nox_tile_defs_arr[176];
-extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -18,7 +10,7 @@ import (
 // generator, ported to Go. They keep their C names and signatures, for the C code that calls them.
 
 // edgeSize is the size (in tiles, at 52 and 53) of the edge a1 (of 60 bytes, at 0x85B3FC+28644).
-func edgeSize(a1 C.int) (C.int, C.int) {
+func edgeSize(a1 int32) (int32, int32) {
 	if a1 < 0 {
 		// Legacy maps can contain signed edge IDs. The two dimension bytes
 		// then alias a word in the sine table immediately before the edges.
@@ -28,17 +20,16 @@ func edgeSize(a1 C.int) (C.int, C.int) {
 			return 0, 0
 		}
 		dims := sine[word]
-		return C.int(byte(dims)), C.int(byte(dims >> 8))
+		return int32(byte(dims)), int32(byte(dims >> 8))
 	}
 	if int(a1) >= len(tileEdges()) {
 		return 0, 0
 	}
 	e := &tileEdges()[a1]
-	return C.int(e.Width), C.int(e.Height)
+	return int32(e.Width), int32(e.Height)
 }
 
-//export sub_411490
-func sub_411490(a1, a2 C.int) C.int {
+func sub_411490(a1, a2 int32) int32 {
 	// The kind of the variation a2 of the edge a1.
 	v2, v3 := edgeSize(a1)
 	if v2 == 3 && v3 == 3 {
@@ -69,8 +60,7 @@ func sub_411490(a1, a2 C.int) C.int {
 	return 6
 }
 
-//export nox_xxx_mapGenEdge_543EB0
-func nox_xxx_mapGenEdge_543EB0(a1, a2 C.int) C.int {
+func nox_xxx_mapGenEdge_543EB0(a1, a2 int32) int32 {
 	// A variation (at random) of the kind a2 of the edge a1.
 	v2, v3 := edgeSize(a1)
 	if v2 == 3 && v3 == v2 {
@@ -80,17 +70,17 @@ func nox_xxx_mapGenEdge_543EB0(a1, a2 C.int) C.int {
 	case 0:
 		return 0
 	case 1:
-		return C.int(nox_common_randomInt_415FA0(1, int(v2-2)))
+		return int32(nox_common_randomInt_415FA0(1, int(v2-2)))
 	case 2:
 		return v2 - 1
 	case 3:
-		return v2 + 2*C.int(nox_common_randomInt_415FA0(0, int(v3-3)))
+		return v2 + 2*int32(nox_common_randomInt_415FA0(0, int(v3-3)))
 	case 4:
-		return v2 + 2*C.int(nox_common_randomInt_415FA0(0, int(v3-3))) + 1
+		return v2 + 2*int32(nox_common_randomInt_415FA0(0, int(v3-3))) + 1
 	case 5:
 		return v2 + 2*v3 - 4
 	case 6:
-		return C.int(nox_common_randomInt_415FA0(1, int(v2-2))) + v2 + 2*v3 - 4
+		return int32(nox_common_randomInt_415FA0(1, int(v2-2))) + v2 + 2*v3 - 4
 	case 7:
 		return 2*(v2+v3) - 5
 	}
@@ -105,29 +95,27 @@ type subtileNode struct {
 	Next    *subtileNode
 }
 
-//export sub_543E60
-func sub_543E60(a1, a2 C.int) C.int {
+func sub_543E60(a1, a2 int32) int32 {
 	// Sets the variation of the subtile a1 to one of the edge in the direction a2 (of the table at
 	// 0x587000+282736), unless there is none.
 	p := (*subtileNode)(intPtr(a1))
-	i := a2 + 12*sub_411490(C.int(p.Edge), C.int(p.EdgeVar))
+	i := a2 + 12*sub_411490(int32(p.Edge), int32(p.EdgeVar))
 	e := memmap.Uint32(0x587000, uintptr(282736+4*int(i)))
 	if e == 255 {
 		return 0
 	}
-	if v := nox_xxx_mapGenEdge_543EB0(C.int(p.Edge), C.int(e)); uint32(v) != p.EdgeVar {
+	if v := nox_xxx_mapGenEdge_543EB0(int32(p.Edge), int32(e)); uint32(v) != p.EdgeVar {
 		p.EdgeVar = uint32(v)
 	}
 	return 1
 }
 
-//export nox_xxx_tile_543C50
-func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
+func nox_xxx_tile_543C50(a1 *uint32, a2, a3, a4, a5, a6 int32) int32 {
 	// Updates the subtiles (by 16) of the tile a1 with the subtile (a2, a3, a4, a5): removes the
 	// last one for none (255), else adds it, or with a6 sets the variations of the ones of the same
 	// edge and merges them.
 	a := (*subtileNode)(unsafe.Pointer(a1))
-	newSubtile := func(v C.int) *subtileNode {
+	newSubtile := func(v int32) *subtileNode {
 		return (*subtileNode)(unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a2, a3, a4, v)))
 	}
 	if a2 == 255 || a4 == 255 {
@@ -145,13 +133,13 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 		return 1
 	}
 	same := func(p *subtileNode) bool {
-		return C.int(p.Tile) == a2 && C.int(p.Var) == a3 && C.int(p.Edge) == a4
+		return int32(p.Tile) == a2 && int32(p.Var) == a3 && int32(p.Edge) == a4
 	}
 	if a6 == 0 {
 		p := a
 		for p.Next != nil {
 			p = p.Next
-			if same(p) && C.int(p.EdgeVar) == a5 {
+			if same(p) && int32(p.EdgeVar) == a5 {
 				return 0
 			}
 		}
@@ -166,7 +154,7 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 	p := a
 	for {
 		p = p.Next
-		if same(p) && sub_543E60(C.int(uintptr(unsafe.Pointer(p))), a5) != 0 {
+		if same(p) && sub_543E60(int32(uintptr(unsafe.Pointer(p))), a5) != 0 {
 			found = true
 		}
 		if p.Next == nil {
@@ -185,7 +173,7 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 			if same(t) {
 				for j := t; j.Next != nil; {
 					s := j.Next
-					if same(s) && sub_543E60(C.int(uintptr(unsafe.Pointer(t))), sub_411490(C.int(s.Edge), C.int(s.EdgeVar))) != 0 {
+					if same(s) && sub_543E60(int32(uintptr(unsafe.Pointer(t))), sub_411490(int32(s.Edge), int32(s.EdgeVar))) != 0 {
 						removed = true
 						j.Next = s.Next
 						nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(s))
@@ -205,39 +193,38 @@ func nox_xxx_tile_543C50(a1 *C.uint32_t, a2, a3, a4, a5, a6 C.int) C.int {
 	return 1
 }
 
-//export sub_51DA70
-func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
+func sub_51DA70(a1, a2, a3, a4, a5 int32) int32 {
 	// Sets the tile (a4 = 1) or the edge (a4 = 2) of the cell (a1, a2) of the grid to the one of a3
 	// (none for 0), with its variation by its place (from the one at 12 and 16 of a3).
 	t := (*tilePlacement)(intPtr(a3))
-	var img, vari C.int
+	var img, vari int32
 	switch {
 	case t == nil:
 		img, vari = 255, 0
 	case t.Relative != 0 && t.Side == 0:
-		img, vari = C.int(t.Image), 0
+		img, vari = int32(t.Image), 0
 		t.X = uint32(a1)
 		t.Y = uint32(a2)
 		t.Side = uint8(a4)
 	default:
 		dx, dy := a1, a2
-		var dir C.int
+		var dir int32
 		if t.Relative == 0 {
 			dir = bool2Cint(a4 != 1)
 		} else {
-			dx -= C.int(t.X)
-			dy -= C.int(t.Y)
-			if d := t.Side; C.int(d) != a4 {
+			dx -= int32(t.X)
+			dy -= int32(t.Y)
+			if d := t.Side; int32(d) != a4 {
 				dir = -1
 				if d == 1 {
 					dir = 1
 				}
 			}
 		}
-		img = C.int(t.Image)
-		w := C.int(nox_tile_defs_arr[img].field_52)
+		img = int32(t.Image)
+		w := int32(nox_tile_defs_arr[img].field_52)
 		x := (dy + dx) % w
-		h := C.int(nox_tile_defs_arr[img].field_53)
+		h := int32(nox_tile_defs_arr[img].field_53)
 		y := (dir + dy - dx) % h
 		if x < 0 {
 			x += w
@@ -246,13 +233,13 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 			y += h
 		}
 		if memmap.Uint32(0x973F18, 35916) == 1 {
-			vari = C.int(dword_5d4594_3835348)
+			vari = int32(dword_5d4594_3835348)
 		} else {
 			vari = x + y*w
 		}
 	}
-	var imgPtr, varPtr *C.int
-	var flag C.uint8_t
+	var imgPtr, varPtr *int32
+	var flag uint8
 	rows := unsafe.Slice(ptr_5D4594_2650668, int(a1)+1)
 	cell := &unsafe.Slice(rows[a1], int(a2)+1)[a2]
 	switch a4 {
@@ -264,11 +251,11 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 		return 0
 	}
 	if dword_5d4594_3835352 == 1 {
-		v1, v2 := C.int(255), C.int(0)
+		v1, v2 := int32(255), int32(0)
 		if t != nil {
-			v1, v2 = C.int(t.Field24), C.int(t.Field28)
+			v1, v2 = int32(t.Field24), int32(t.Field28)
 		}
-		return nox_xxx_tile_543C50((*C.uint32_t)(unsafe.Pointer(imgPtr)), img, vari, v1, v2, a5)
+		return nox_xxx_tile_543C50((*uint32)(unsafe.Pointer(imgPtr)), img, vari, v1, v2, a5)
 	}
 	if *imgPtr == img && *varPtr == vari {
 		return 0
@@ -276,7 +263,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 	*imgPtr = img
 	*varPtr = vari
 	if img == 255 {
-		nox_xxx_tileFreeTile_422200(C.int(uintptr(unsafe.Pointer(imgPtr))))
+		nox_xxx_tileFreeTile_422200(int32(uintptr(unsafe.Pointer(imgPtr))))
 	}
 	if t != nil {
 		cell.field_0 |= flag
@@ -286,8 +273,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 C.int) C.int {
 	return 1
 }
 
-//export sub_543BC0
-func sub_543BC0(a1, a2, a3, a4, a5, a6 C.int) {
+func sub_543BC0(a1, a2, a3, a4, a5, a6 int32) {
 	// Sets the tile or the edge (by the flags a3) of the cell (a1, a2) to a5 (with a6 at 28), unless
 	// it is at the border, or it has the tile or the edge a4.
 	if a1 <= 0 || a1 >= 127 || a2 <= 0 || a2 >= 127 {

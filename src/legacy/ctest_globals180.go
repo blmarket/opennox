@@ -3,84 +3,75 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-#include "GAME4_1.h"
+import (
+	"unsafe"
 
-// A callback of 5 ints for the tests (as the functions of the damages, at 716 of the objects): it
-// logs them, and adds a value to the int at an address (if set), as a damage changing the state.
-static int ctest180_cb5_log[64 * 5], ctest180_cb5_n;
-static int* ctest180_cb5_poke;
-static int ctest180_cb5_pokev;
-static void ctest180_cb5(int a1, int a2, int a3, int a4, int a5) {
-	if (ctest180_cb5_n < 64) {
-		int* p = &ctest180_cb5_log[5 * ctest180_cb5_n];
-		p[0] = a1;
-		p[1] = a2;
-		p[2] = a3;
-		p[3] = a4;
-		p[4] = a5;
-	}
-	ctest180_cb5_n++;
-	if (ctest180_cb5_poke) {
-		*ctest180_cb5_poke += ctest180_cb5_pokev;
-	}
-}
-static void* ctest180_cb5_ptr() { return ctest180_cb5; }
-static int ctest180_cb5_get(int i) { return ctest180_cb5_log[i]; }
-static int ctest180_cb5_reset() {
-	int n = ctest180_cb5_n;
-	ctest180_cb5_n = 0;
-	return n;
-}
-static void ctest180_cb5_set_poke(void* p, int v) {
-	ctest180_cb5_poke = p;
-	ctest180_cb5_pokev = v;
-}
-*/
-import "C"
-import "unsafe"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
 
 var _ unsafe.Pointer
 
+// A callback of 5 ints for the tests (as the functions of the damages, at 716 of the objects): it
+// logs them, and adds a value to the int at an address (if set), as a damage changing the state.
+var (
+	ctest180_cb5_log   [64][5]int32
+	ctest180_cb5_n     int
+	ctest180_cb5_poke  *int32
+	ctest180_cb5_pokev int32
+	ctest180_cb5_p     = ccall.Register("ctest180_cb5", func(a *ccall.Args) ccall.Ret {
+		if ctest180_cb5_n < 64 {
+			ctest180_cb5_log[ctest180_cb5_n] = [5]int32{
+				a.Int32(0),
+				a.Int32(1),
+				a.Int32(2),
+				a.Int32(3),
+				a.Int32(4),
+			}
+		}
+		ctest180_cb5_n++
+		if ctest180_cb5_poke != nil {
+			*ctest180_cb5_poke += ctest180_cb5_pokev
+		}
+		return ccall.RetVoid()
+	})
+)
+
 func ctest_nox_xxx_collideDamage_4E9430(a1 int32, a2 int32) {
-	C.nox_xxx_collideDamage_4E9430(C.int(a1), C.int(a2))
+	nox_xxx_collideDamage_4E9430(a1, a2)
 }
 
 func ctest_nox_xxx_collideUndeadKiller_4EBD40(a1 int32, a2 int32, a3 int32) {
-	C.nox_xxx_collideUndeadKiller_4EBD40(C.int(a1), C.int(a2), C.int(a3))
+	nox_xxx_collideUndeadKiller_4EBD40(a1, a2, a3)
 }
 
 func ctest_nox_xxx_collideMonsterArrow_4EB800(a1 int32, a2 int32) {
-	C.nox_xxx_collideMonsterArrow_4EB800(C.int(a1), C.int(a2))
+	nox_xxx_collideMonsterArrow_4EB800(a1, a2)
 }
 
 func ctest_nox_xxx_objectSetOn_4E75B0(a1 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_objectSetOn_4E75B0((*C.nox_object_t)(a1)))
+	return nox_xxx_objectSetOn_4E75B0((*nox_object_t)(a1))
 }
 
 func ctest_sub_5117F0(a1 unsafe.Pointer) int8 {
-	return int8(C.sub_5117F0((*C.nox_object_t)(a1)))
+	return sub_5117F0((*nox_object_t)(a1))
 }
 
-// ctest180Callback5 is a C function of 5 ints that logs them, and adds the value of
+// ctest180Callback5 is a callback function of 5 ints that logs them, and adds the value of
 // ctest180Callback5Poke to the int at its address (if set). ctest180Callback5Log returns and resets
 // the log.
 func ctest180Callback5() unsafe.Pointer {
-	return C.ctest180_cb5_ptr()
+	return ctest180_cb5_p
 }
 
 func ctest180Callback5Log() [][5]int32 {
-	n := int(C.ctest180_cb5_reset())
+	n := ctest180_cb5_n
+	ctest180_cb5_n = 0
 	res := make([][5]int32, min(n, 64))
-	for i := range res {
-		for j := range res[i] {
-			res[i][j] = int32(C.ctest180_cb5_get(C.int(5*i + j)))
-		}
-	}
+	copy(res, ctest180_cb5_log[:len(res)])
 	return res
 }
 
 func ctest180Callback5Poke(p unsafe.Pointer, v int32) {
-	C.ctest180_cb5_set_poke(p, C.int(v))
+	ctest180_cb5_poke = (*int32)(p)
+	ctest180_cb5_pokev = v
 }

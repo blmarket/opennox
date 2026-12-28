@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import "github.com/opennox/opennox/v1/client/gui"
 
 func nox_client_setCursorType_477610(v int) int {

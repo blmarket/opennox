@@ -1,18 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern nox_window_yyy nox_windows_arr_1093036[7];
-extern uint32_t dword_5d4594_1096264;
-extern unsigned int nox_gameDisableMapDraw_5d4594_2650672;
-extern uint32_t nox_color_violet_2598268;
-extern uint32_t nox_color_black_2650656;
-extern int nox_win_width;
-extern int nox_win_height;
-extern void* nox_alloc_healthChange_1301772;
-extern uint32_t dword_5d4594_1301780;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -23,8 +10,7 @@ import (
 // of the health, and of the images of the summons, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export nox_xxx_drawHealthManaBar_471C00
-func nox_xxx_drawHealthManaBar_471C00(a1 C.int) C.int {
+func nox_xxx_drawHealthManaBar_471C00(a1 int32) int32 {
 	// Draws the bar of the window a1 (of the index of its bar at 32, signed: of the health for 0),
 	// but for an observer, no draws of the map or the game flags 0x900000: its background (black,
 	// of 2 by 48, right of the middle of the screen, of 15 for the health and 21 otherwise, and 48
@@ -64,20 +50,18 @@ func nox_xxx_drawHealthManaBar_471C00(a1 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_allocArrayHealthChanges_49A5F0
-func nox_xxx_allocArrayHealthChanges_49A5F0() C.int {
+func nox_xxx_allocArrayHealthChanges_49A5F0() int32 {
 	// Makes the class of the changes of the health (of 32), and finds the font of the numbers of
 	// them. Its result is 1, or 0 for no class (of none: the classes are never nil).
-	nox_alloc_healthChange_1301772 = newAllocClass("HealthChange", C.sizeof_nox_health_change_t, 32)
+	nox_alloc_healthChange_1301772 = newAllocClass("HealthChange", sizeof_nox_health_change_t, 32)
 	if nox_alloc_healthChange_1301772 == nil {
 		return 0
 	}
-	dword_5d4594_1301780 = C.uint32_t(uintptr(nox_xxx_guiFontPtrByName_43F360(internCStr("numbers"))))
+	dword_5d4594_1301780 = uint32(uintptr(nox_xxx_guiFontPtrByName_43F360(internCStr("numbers"))))
 	return 1
 }
 
-//export nox_xxx_guiDrawSummon_4C2440
-func nox_xxx_guiDrawSummon_4C2440(a1 C.int) C.int {
+func nox_xxx_guiDrawSummon_4C2440(a1 int32) int32 {
 	// The image of the creature of the guide of the name of the type of things a1, or 0 for no
 	// type.
 	name := nox_get_thing_name(int(a1))

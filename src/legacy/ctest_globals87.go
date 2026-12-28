@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4A3090(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4A3090((*C.short)(a1), C.int(a2)))
+	return unsafe.Pointer(sub_4A3090((*int16)(a1), a2))
 }

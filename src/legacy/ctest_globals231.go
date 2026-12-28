@@ -2,34 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME4_2.h"
-#include "GAME3_1.h"
-#include "GAME2_3.h"
-#include "GAME2.h"
-void nox_xxx_draw_44C780(int a1);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_mapGenFreeStr_51F1F0(a1 unsafe.Pointer) {
-	C.nox_xxx_mapGenFreeStr_51F1F0((*C.nox_mapgen_itemSet_t)(a1))
+	nox_xxx_mapGenFreeStr_51F1F0((*nox_mapgen_itemSet_t)(a1))
 }
 
 func ctest_sub_4BD3C0(a1 unsafe.Pointer) {
-	C.sub_4BD3C0((*C.nox_audio_sample_cache_t)(a1))
+	sub_4BD3C0((*nox_audio_sample_cache_t)(a1))
 }
 
 func ctest_nox_xxx_draw_44C780(a1 int32) {
-	C.nox_xxx_draw_44C780(C.int(a1))
+	nox_xxx_draw_44C780(a1)
 }
 
 func ctest_sub_49FFA0(a1 int32) {
-	C.sub_49FFA0(C.int(a1))
+	sub_49FFA0(a1)
 }
 
 func ctest_sub_456D60(a1 int32) {
-	C.sub_456D60(C.int(a1))
+	sub_456D60(a1)
 }

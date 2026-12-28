@@ -1,22 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "client__gui__window.h"
-
-static int nox_window_call_draw_func_go(int (*fnc)(nox_window*, nox_window_data*), nox_window* win, nox_window_data* data) {
-	return fnc(win, data);
-}
-static int nox_window_call_func_go(int (*fnc)(nox_window*, int, int, int), nox_window* win, int a2, int a3, int a4) {
-	return fnc(win, a2, a3, a4);
-}
-static void nox_window_call_tooltip_func(nox_window* win, nox_window_data* data, int a3) {
-	if (!win || !win->tooltip_func)
-		return;
-	win->tooltip_func(win, data, a3);
-}
-*/
-import "C"
 import (
 	"image"
 	"log/slog"
@@ -28,14 +11,12 @@ import (
 	"github.com/opennox/opennox/v1/client/gui"
 )
 
-type nox_window = C.nox_window
-
 func AsWindowP(win unsafe.Pointer) *gui.Window {
 	w := (*gui.Window)(win)
 	if false && cgoSafe && w.ID() == DeadWord {
 		slog.Error("memory corruption detected")
 		debug.PrintStack()
-		C.abort()
+		cAbort()
 	}
 	return w
 }
@@ -52,11 +33,11 @@ func set_dword_5d4594_3799468(v int) {
 	GetClient().Cli().GUI.ValYYY = v
 }
 
-func nox_window_new_go(par *nox_window, flags, a3, a4, w, h C.int, fnc unsafe.Pointer) *nox_window {
+func nox_window_new_go(par *nox_window, flags, a3, a4, w, h int32, fnc unsafe.Pointer) *nox_window {
 	return (*nox_window)(GetClient().Cli().GUI.NewWindowRaw(asWindow(par), gui.StatusFlags(flags), int(a3), int(a4), int(w), int(h), gui.WrapFuncC(fnc)).C())
 }
 
-func nox_window_new(par *nox_window, flags, a3, a4, w, h C.int, fnc *[0]byte) *nox_window {
+func nox_window_new(par *nox_window, flags, a3, a4, w, h int32, fnc *[0]byte) *nox_window {
 	return nox_window_new_go(par, flags, a3, a4, w, h, unsafe.Pointer(fnc))
 }
 
@@ -86,8 +67,8 @@ func nox_window_set_all_funcs_go(p *nox_window, a2 unsafe.Pointer, draw unsafe.P
 	return 0
 }
 
-func nox_window_set_all_funcs(p *nox_window, a2 *[0]byte, draw *[0]byte, tooltip unsafe.Pointer) C.int {
-	return C.int(nox_window_set_all_funcs_go(p, unsafe.Pointer(a2), unsafe.Pointer(draw), tooltip))
+func nox_window_set_all_funcs(p *nox_window, a2 *[0]byte, draw *[0]byte, tooltip unsafe.Pointer) int32 {
+	return int32(nox_window_set_all_funcs_go(p, unsafe.Pointer(a2), unsafe.Pointer(draw), tooltip))
 }
 
 func nox_xxx_wndSetWindowProc_46B300_go(win *nox_window, fnc unsafe.Pointer) int {
@@ -98,8 +79,8 @@ func nox_xxx_wndSetWindowProc_46B300_go(win *nox_window, fnc unsafe.Pointer) int
 	return 0
 }
 
-func nox_xxx_wndSetWindowProc_46B300(win C.int, fnc *[0]byte) C.int {
-	return C.int(nox_xxx_wndSetWindowProc_46B300_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
+func nox_xxx_wndSetWindowProc_46B300(win int32, fnc *[0]byte) int32 {
+	return int32(nox_xxx_wndSetWindowProc_46B300_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
 }
 
 func nox_xxx_wndSetProc_46B2C0_go(win *nox_window, fnc unsafe.Pointer) int {
@@ -110,8 +91,8 @@ func nox_xxx_wndSetProc_46B2C0_go(win *nox_window, fnc unsafe.Pointer) int {
 	return 0
 }
 
-func nox_xxx_wndSetProc_46B2C0(win C.int, fnc *[0]byte) C.int {
-	return C.int(nox_xxx_wndSetProc_46B2C0_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
+func nox_xxx_wndSetProc_46B2C0(win int32, fnc *[0]byte) int32 {
+	return int32(nox_xxx_wndSetProc_46B2C0_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
 }
 
 func nox_xxx_wndSetDrawFn_46B340_go(win *nox_window, fnc unsafe.Pointer) int {
@@ -122,8 +103,8 @@ func nox_xxx_wndSetDrawFn_46B340_go(win *nox_window, fnc unsafe.Pointer) int {
 	return 0
 }
 
-func nox_xxx_wndSetDrawFn_46B340(win C.int, fnc *[0]byte) C.int {
-	return C.int(nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
+func nox_xxx_wndSetDrawFn_46B340(win int32, fnc *[0]byte) int32 {
+	return int32(nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
 }
 
 func nox_gui_winSetFunc96_46B070(win *nox_window, fnc unsafe.Pointer) {
@@ -139,8 +120,7 @@ func nox_xxx_wndSetRectColor2MB_46AFE0(win *nox_window, a2 int) int {
 	return 0
 }
 
-//export nox_window_call_field_94_fnc
-func nox_window_call_field_94_fnc(p *nox_window, a2, a3, a4 int, file *C.char, line int) int {
+func nox_window_call_field_94_fnc(p *nox_window, a2, a3, a4 int, file *int8, line int) int {
 	if p == nil {
 		return 0
 	}
@@ -154,7 +134,6 @@ func nox_window_call_field_94_fnc(p *nox_window, a2, a3, a4 int, file *C.char, l
 	return int(r.EventRespC())
 }
 
-//export nox_window_call_field_93
 func nox_window_call_field_93(p *nox_window, a2, a3, a4 int) int {
 	if p == nil {
 		return 0
@@ -223,5 +202,5 @@ func sub_46C690(p *nox_window) int {
 }
 
 func Nox_xxx_wnd_46ABB0(p *gui.Window, v int) int {
-	return int(nox_xxx_wnd_46ABB0((*nox_window)(p.C()), C.int(v)))
+	return int(nox_xxx_wnd_46ABB0((*nox_window)(p.C()), int32(v)))
 }

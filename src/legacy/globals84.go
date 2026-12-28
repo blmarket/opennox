@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stddef.h>
-#include "nox_wchar.h"
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -35,8 +30,7 @@ func summonCell(row, col int32) uintptr {
 	return uintptr(int32(1321180) + 4*(row+2*col))
 }
 
-//export sub_4C30C0
-func sub_4C30C0(a1 *C.int, a2 C.int) C.int {
+func sub_4C30C0(a1 *int32, a2 int32) int32 {
 	// Whether the cells (of the size a2) at the cell a1 (of a column and a row) are free; the C
 	// code checks the first column of them, for every row.
 	cols, rows := summonSize(int32(a2))
@@ -70,8 +64,7 @@ func sub_4C30C0(a1 *C.int, a2 C.int) C.int {
 	}
 }
 
-//export sub_4C3030
-func sub_4C3030(a1 *C.int, a2, a3 C.int) C.int {
+func sub_4C3030(a1 *int32, a2, a3 int32) int32 {
 	// Sets the cells (of the size a2) at the cell a1 to a3.
 	cols, rows := summonSize(int32(a2))
 	p := unsafe.Slice(a1, 2)
@@ -96,33 +89,31 @@ func sub_4C3030(a1 *C.int, a2, a3 C.int) C.int {
 			}
 		}
 	}
-	return C.int(res)
+	return int32(res)
 }
 
-//export sub_4C2FD0
-func sub_4C2FD0(a1 C.int) C.int {
+func sub_4C2FD0(a1 int32) int32 {
 	// Fits the summon a1 (of a size at 20) in the first of the 4 cells (of 8 bytes, at 184456) of
 	// it, and sets them to it (at 12); or the size.
 	rec := (*summonSlotRec)(intPtr(a1))
-	cell := (*C.int)(unsafe.Pointer(&rec.X))
+	cell := (*int32)(unsafe.Pointer(&rec.X))
 	for i := 0; ; {
 		size := rec.Size
 		rec.X = int32(memmap.Uint32(0x587000, uintptr(184456+8*i)))
 		rec.Y = int32(memmap.Uint32(0x587000, uintptr(184460+8*i)))
-		if sub_4C30C0(cell, C.int(size)) != 0 {
+		if sub_4C30C0(cell, int32(size)) != 0 {
 			break
 		}
 		res := rec.Size
 		i += int(res)
 		if i >= 4 {
-			return C.int(res)
+			return int32(res)
 		}
 	}
-	return sub_4C3030(cell, C.int(rec.Size), a1)
+	return sub_4C3030(cell, int32(rec.Size), a1)
 }
 
-//export sub_4705F0
-func sub_4705F0(a1, a2 C.char, a3 C.short) C.char {
+func sub_4705F0(a1, a2 int8, a3 int16) int8 {
 	// Sets the modes of the teams (at 1090128 for a2 of 1, at 1090130 for 2): 0 for a1 of 0 and 2,
 	// a3 for 1.
 	var off uintptr
@@ -140,14 +131,13 @@ func sub_4705F0(a1, a2 C.char, a3 C.short) C.char {
 	case 1:
 		*memmap.PtrUint16(0x5D4594, off) = uint16(a3)
 		if a2 == 1 {
-			return C.char(a3)
+			return int8(a3)
 		}
 	}
 	return a1
 }
 
-//export sub_49C520
-func sub_49C520(a1p *nox_drawable) C.int {
+func sub_49C520(a1p *nox_drawable) int32 {
 	// Whether the drawable is of the 96 at 1303924, or of the ones (of their count at 1304308) at
 	// 1303540.
 	a1 := uint32(uintptr(unsafe.Pointer(a1p)))
@@ -164,8 +154,7 @@ func sub_49C520(a1p *nox_drawable) C.int {
 	return 0
 }
 
-//export sub_4197C0
-func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
+func sub_4197C0(a1 *uint16, a2 int32) {
 	// Sends the team a1 (of its name, and fields at 52) to the player a2.
 	if a1 == nil {
 		return
@@ -184,5 +173,5 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	b[16] = uint8(tm.ColorInd)
 	b[17] = uint8(tm.Field68)
 	copy(b[18:], unsafe.Slice((*byte)(p), 2*int(n)))
-	nox_xxx_netSendPacket_4E5030(a2, unsafe.Pointer(&b[0]), C.int(size), 0, 1, 1)
+	nox_xxx_netSendPacket_4E5030(a2, unsafe.Pointer(&b[0]), int32(size), 0, 1, 1)
 }

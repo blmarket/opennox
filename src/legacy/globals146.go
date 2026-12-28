@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-*/
-import "C"
 import "unsafe"
 
 // Functions of the scans of the data of the updates, the collides and the deaths of the types of
@@ -12,14 +7,14 @@ import "unsafe"
 // them. (They scan as sscanf of "%d" and "%s".)
 
 // scanInt scans a number of p (as "%d"), of the rest of p, or not.
-func scanInt(p *C.char) (C.int, *C.char, bool) {
-	var end *C.char
-	v := C.strtol(p, &end, 10)
-	return C.int(v), end, end != p
+func scanInt(p *int8) (int32, *int8, bool) {
+	var end *int8
+	v := cStrtol(p, &end, 10)
+	return int32(v), end, end != p
 }
 
 // scanWord scans a word of p (as "%s", of a terminating zero), of the rest of p, or not.
-func scanWord(p *C.char) ([]byte, *C.char, bool) {
+func scanWord(p *int8) ([]byte, *int8, bool) {
 	isSpace := func(c byte) bool { return c == ' ' || c >= '\t' && c <= '\r' }
 	src := unsafe.Slice((*byte)(unsafe.Pointer(p)), cstrlen(unsafe.Pointer(p))+1)
 	i := 0
@@ -32,16 +27,15 @@ func scanWord(p *C.char) ([]byte, *C.char, bool) {
 	}
 	w := make([]byte, i-start+1)
 	copy(w, src[start:i])
-	return w, (*C.char)(unsafe.Pointer(&src[i])), i != start
+	return w, (*int8)(unsafe.Pointer(&src[i])), i != start
 }
 
 // findSoundWord is the sound of the word w (of a terminating zero).
 func findSoundWord(w []byte) int {
-	return nox_xxx_utilFindSound_40AF50((*C.char)(unsafe.Pointer(&w[0])))
+	return nox_xxx_utilFindSound_40AF50((*int8)(unsafe.Pointer(&w[0])))
 }
 
-//export sub_536580
-func sub_536580(a1 *C.char, a2 C.int) C.int {
+func sub_536580(a1 *int8, a2 int32) int32 {
 	// Scans the 3 numbers (at 0, 4 and 8) of a1, but those past one not scanned.
 	type intTriple struct {
 		V [3]uint32
@@ -59,8 +53,7 @@ func sub_536580(a1 *C.char, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_536600
-func sub_536600(a1 *C.char, a2 C.int) C.int {
+func sub_536600(a1 *int8, a2 int32) int32 {
 	// Scans the number of a1, if any.
 	if v, _, ok := scanInt(a1); ok {
 		*(*uint32)(intPtr(a2)) = uint32(v)
@@ -68,8 +61,7 @@ func sub_536600(a1 *C.char, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_536D80
-func sub_536D80(a1 *C.char, a2 C.int) C.int {
+func sub_536D80(a1 *int8, a2 int32) int32 {
 	// Scans the number of a1, if any.
 	if v, _, ok := scanInt(a1); ok {
 		*(*uint32)(intPtr(a2)) = uint32(v)
@@ -77,19 +69,17 @@ func sub_536D80(a1 *C.char, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_536DE0
-func sub_536DE0(a1 *C.char, a2 *C.uint8_t) C.int {
+func sub_536DE0(a1 *int8, a2 *uint8) int32 {
 	// Scans the number of a1 (of its low byte), or of the address of a1 (as the C code).
 	if v, _, ok := scanInt(a1); ok {
-		*a2 = C.uint8_t(v)
+		*a2 = uint8(v)
 	} else {
-		*a2 = C.uint8_t(uintptr(unsafe.Pointer(a1)))
+		*a2 = uint8(uintptr(unsafe.Pointer(a1)))
 	}
 	return 1
 }
 
-//export sub_536B40
-func sub_536B40(a1 *C.char, a2 C.int) C.int {
+func sub_536B40(a1 *int8, a2 int32) int32 {
 	// Scans the name (at 0) and the sound (at 128) of the words of a1. (The C code needs two words:
 	// else of an uninitialized sound.)
 	type nameSound struct {
@@ -106,18 +96,16 @@ func sub_536B40(a1 *C.char, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_536DA0
-func sub_536DA0(a1 *C.char, a2 *C.int) C.int {
+func sub_536DA0(a1 *int8, a2 *int32) int32 {
 	// Scans the sound of the word of a1. Whether of a sound. (The C code needs a word: else of an
 	// uninitialized name.)
 	w, _, _ := scanWord(a1)
 	v := findSoundWord(w)
-	*a2 = C.int(v)
+	*a2 = int32(v)
 	return bool2Cint(v != 0)
 }
 
-//export sub_5364E0
-func sub_5364E0(a1 *C.char, a2 C.int) C.int {
+func sub_5364E0(a1 *int8, a2 int32) int32 {
 	// Scans the word of a1 (to 16), and clears the 12. (The C code needs a word: else of an
 	// uninitialized name.)
 	type wordData struct {

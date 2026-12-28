@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdbool.h>
-*/
-import "C"
-
 import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/server"
@@ -14,21 +9,19 @@ var (
 	Nox_xxx_moveUpdateSpecial_517970 func(obj *server.Object)
 )
 
-//export nox_xxx_setGameFlags_40A4D0
-func nox_xxx_setGameFlags_40A4D0(f C.uint) {
+func nox_xxx_setGameFlags_40A4D0(f uint32) {
 	noxflags.SetGame(noxflags.GameFlag(f))
 }
 
-//export nox_common_gameFlags_unset_40A540
-func nox_common_gameFlags_unset_40A540(f C.uint) {
+func nox_common_gameFlags_unset_40A540(f uint32) {
 	noxflags.UnsetGame(noxflags.GameFlag(f))
 }
 
-func nox_common_gameFlags_getVal_40A5B0() C.uint {
-	return C.uint(noxflags.GetGame())
+func nox_common_gameFlags_getVal_40A5B0() uint32 {
+	return uint32(noxflags.GetGame())
 }
 
-func nox_common_gameFlags_check_40A5C0(f C.uint) bool {
+func nox_common_gameFlags_check_40A5C0(f uint32) bool {
 	return noxflags.HasGame(noxflags.GameFlag(f))
 }
 

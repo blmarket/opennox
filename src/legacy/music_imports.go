@@ -1,20 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-
-extern uint32_t dword_5d4594_816356;
-extern uint32_t dword_5d4594_816368;
-extern uint32_t dword_5d4594_816340;
-extern uint32_t dword_5d4594_816372;
-extern uint32_t dword_5d4594_816376;
-extern uint32_t dword_5d4594_816348;
-extern uint32_t dword_587000_93156;
-extern uint32_t dword_587000_93160;
-extern void* dword_587000_81128;
-*/
-import "C"
-
 import (
 	"unsafe"
 

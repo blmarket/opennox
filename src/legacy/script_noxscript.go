@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include <stddef.h>
-#include <stdio.h>
-#include "GAME4_1.h" // for nox_xxx_scriptPrepareFoundUnit_511D70 and nox_xxx_script_511C50
-int nox_xxx_gameIsSwitchToSolo_4DB240();
-size_t nox_script_readWriteWww_5417C0(FILE* a1, FILE* a2, FILE* a3);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -32,15 +24,14 @@ func nox_script_activatorResolveObjs_51B0C0() {
 	GetServer().NoxScriptC().ActResolveObjs()
 }
 
-func nox_xxx_netGetUnitCodeServ_578AC0(cobj *nox_object_t) C.uint {
-	return C.uint(GetServer().S().GetUnitNetCode(asObjectS(cobj)))
+func nox_xxx_netGetUnitCodeServ_578AC0(cobj *nox_object_t) uint32 {
+	return uint32(GetServer().S().GetUnitNetCode(asObjectS(cobj)))
 }
 
 func nox_server_scriptValToObjectPtr_511B60(val int) *nox_object_t {
 	return asObjectC(GetServer().NoxScriptC().ScriptToObject(val))
 }
 
-//export nox_script_push
 func nox_script_push(v int) {
 	GetServer().NoxScriptC().PushI32(int32(v))
 }
@@ -49,19 +40,19 @@ func nox_script_pop() int {
 	return int(GetServer().NoxScriptC().PopI32())
 }
 
-func nox_script_pushf(v C.float) {
+func nox_script_pushf(v float32) {
 	GetServer().NoxScriptC().PushF32(float32(v))
 }
 
-func nox_script_popf() C.float {
-	return C.float(GetServer().NoxScriptC().PopF32())
+func nox_script_popf() float32 {
+	return float32(GetServer().NoxScriptC().PopF32())
 }
 
-func nox_script_indexByEvent(cname *C.char) int {
+func nox_script_indexByEvent(cname *int8) int {
 	return GetServer().S().NoxScriptVM.ScriptIndexByName(GoString(cname))
 }
 
-func nox_script_getString_512E40(i int) *C.char {
+func nox_script_getString_512E40(i int) *int8 {
 	s, ok := GetServer().S().NoxScriptVM.LookupString(uint32(i))
 	if !ok {
 		return nil
@@ -71,7 +62,7 @@ func nox_script_getString_512E40(i int) *C.char {
 
 func nox_setImaginaryCaster() int { return Nox_setImaginaryCaster() }
 
-func nox_script_readWriteZzz_541670(cpath, cpath2, cdst *C.char) int {
+func nox_script_readWriteZzz_541670(cpath, cpath2, cdst *int8) int {
 	return Nox_script_readWriteZzz_541670((*byte)(unsafe.Pointer(cpath)), (*byte)(unsafe.Pointer(cpath2)), (*byte)(unsafe.Pointer(cdst)))
 }
 
@@ -85,12 +76,12 @@ func nox_script_callByIndex_507310(index int, a2 unsafe.Pointer, a3 unsafe.Point
 	}
 }
 
-func nox_script_callbackName(h int) *C.char {
+func nox_script_callbackName(h int) *int8 {
 	s := GetServer().S().NoxScriptVM.ScriptNameByIndex(h)
 	return internCStr(s)
 }
 
-func nox_script_objCallbackName_508CB0(obj *nox_object_t, event int) *C.char {
+func nox_script_objCallbackName_508CB0(obj *nox_object_t, event int) *int8 {
 	s, ok := GetServer().S().NoxScriptVM.Nox_script_objCallbackName_508CB0(asObjectS(obj), event)
 	if !ok {
 		return nil
@@ -102,7 +93,7 @@ func Sub_516570() {
 	sub_516570()
 }
 func Nox_xxx_script_511C50(a1 int) *server.Object {
-	return asObjectS(nox_xxx_script_511C50(C.int(a1)))
+	return asObjectS(nox_xxx_script_511C50(int32(a1)))
 }
 func Nox_xxx_scriptPrepareFoundUnit_511D70(a1 *server.Object) {
 	nox_xxx_scriptPrepareFoundUnit_511D70(asObjectC(a1))

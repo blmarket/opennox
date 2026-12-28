@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_456070() int32 {
-	return int32(C.sub_456070())
+	return sub_456070()
 }
 
 func ctest_sub_49B3E0() int32 {
-	return int32(C.sub_49B3E0())
+	return sub_49B3E0()
 }
 
 func ctest_sub_48D000_initGuiKick() int32 {
-	return int32(C.sub_48D000_initGuiKick())
+	return sub_48D000_initGuiKick()
 }

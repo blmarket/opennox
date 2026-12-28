@@ -2,38 +2,34 @@
 
 package legacy
 
-/*
-#include "GAME4_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_536580(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_536580((*C.char)(a1), C.int(a2)))
+	return sub_536580((*int8)(a1), a2)
 }
 
 func ctest_sub_536600(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_536600((*C.char)(a1), C.int(a2)))
+	return sub_536600((*int8)(a1), a2)
 }
 
 func ctest_sub_536D80(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_536D80((*C.char)(a1), C.int(a2)))
+	return sub_536D80((*int8)(a1), a2)
 }
 
 func ctest_sub_536DE0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_536DE0((*C.char)(a1), (*C.uint8_t)(a2)))
+	return sub_536DE0((*int8)(a1), (*uint8)(a2))
 }
 
 func ctest_sub_536B40(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_536B40((*C.char)(a1), C.int(a2)))
+	return sub_536B40((*int8)(a1), a2)
 }
 
 func ctest_sub_536DA0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_536DA0((*C.char)(a1), (*C.int)(a2)))
+	return sub_536DA0((*int8)(a1), (*int32)(a2))
 }
 
 func ctest_sub_5364E0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_5364E0((*C.char)(a1), C.int(a2)))
+	return sub_5364E0((*int8)(a1), a2)
 }

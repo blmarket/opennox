@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import "github.com/opennox/opennox/v1/common/memmap"
 
 // Functions of frames, counts of walls, values of the generator of maps, and timers of objects,
@@ -11,8 +10,7 @@ type objOwner48 struct {
 	Owner uint32
 }
 
-//export sub_52CE60
-func sub_52CE60(a1 C.int) {
+func sub_52CE60(a1 int32) {
 	// Sets the owner (of 2487716) and the timer (of 60 seconds) of the object, of the bit 0x80.
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&0x80 == 0 {
@@ -22,15 +20,13 @@ func sub_52CE60(a1 C.int) {
 	AsObjectP(p).Field34 = gameFrame() + 60*gameFPS()
 }
 
-//export nox_xxx_frameCounterSetCopyToNextFrame_5281D0
-func nox_xxx_frameCounterSetCopyToNextFrame_5281D0() C.int {
+func nox_xxx_frameCounterSetCopyToNextFrame_5281D0() int32 {
 	*memmap.PtrUint32(0x5D4594, 2487684) = gameFrame() + 1
-	return C.int(gameFrame() + 1)
+	return int32(gameFrame() + 1)
 }
 
-//export nox_xxx_frameCounterSetCopy_5281E0
-func nox_xxx_frameCounterSetCopy_5281E0() C.int {
+func nox_xxx_frameCounterSetCopy_5281E0() int32 {
 	*memmap.PtrUint32(0x5D4594, 2487684) = gameFrame()
-	return C.int(gameFrame())
+	return int32(gameFrame())
 }
 

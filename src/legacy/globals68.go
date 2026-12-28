@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,8 +11,7 @@ import (
 // users (allowed and banned) of lists, and follow the players by cameras, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export sub_52F1D0
-func sub_52F1D0(a1 C.int) C.int {
+func sub_52F1D0(a1 int32) int32 {
 	// Deletes the glyph (at 76) of the trap a1, and unsets the flag 4 of the weapon (of the class
 	// 0x200000, at 104 of its data) of its owner (at 16, of a player).
 	type trapSpell struct {
@@ -42,25 +36,24 @@ func sub_52F1D0(a1 C.int) C.int {
 	if res == 0 {
 		return 0
 	}
-	owner := AsObjectP(intPtr(C.int(res)))
+	owner := AsObjectP(intPtr(int32(res)))
 	if uint8(owner.ObjClass)&4 == 0 {
-		return C.int(res)
+		return int32(res)
 	}
 	res = (*playerWep)(owner.UpdateData).Weapon
 	if res == 0 {
 		return 0
 	}
-	w := AsObjectP(intPtr(C.int(res)))
+	w := AsObjectP(intPtr(int32(res)))
 	if uint32(w.ObjSubClass)&0x200000 == 0 {
-		return C.int(res)
+		return int32(res)
 	}
 	wd := (*weaponUseFlags)(w.UseData.Ptr)
 	wd.Flags &^= 4
-	return C.int(uintptr(unsafe.Pointer(wd)))
+	return int32(uintptr(unsafe.Pointer(wd)))
 }
 
-//export nox_xxx_playerConfusedGetDirection_4F7A40
-func nox_xxx_playerConfusedGetDirection_4F7A40(a1p *nox_object_t) C.int {
+func nox_xxx_playerConfusedGetDirection_4F7A40(a1p *nox_object_t) int32 {
 	// The direction (of 0 to 255) of the player a1, swaying (of the power of its confusion) over
 	// 40 frames.
 	obj := AsObjectP(unsafe.Pointer(a1p))
@@ -77,11 +70,10 @@ func nox_xxx_playerConfusedGetDirection_4F7A40(a1p *nox_object_t) C.int {
 	if v4 >= 256 {
 		v4 += -256 * int32(uint32(v4)>>8)
 	}
-	return C.int(v4)
+	return int32(v4)
 }
 
-//export nox_xxx_playerMapTracksObj_4173D0
-func nox_xxx_playerMapTracksObj_4173D0(a1 C.int, a2p *nox_object_t) C.int {
+func nox_xxx_playerMapTracksObj_4173D0(a1 int32, a2p *nox_object_t) int32 {
 	// Whether the player a1 tracks the object a2 (in its list at 4580, of objects at 4 and nexts
 	// at 8).
 	type trackNode struct {
@@ -110,8 +102,7 @@ func nox_xxx_playerMapTracksObj_4173D0(a1 C.int, a2p *nox_object_t) C.int {
 	return 1
 }
 
-//export nox_xxx_playerCanMove_4F9BC0
-func nox_xxx_playerCanMove_4F9BC0(a1p *nox_object_t) C.int {
+func nox_xxx_playerCanMove_4F9BC0(a1p *nox_object_t) int32 {
 	// Whether the player a1 can move: not of the buffs 25 and 5, not of a value at 280 (in a game
 	// of the flag 4096), and not of a weapon (at 104, of the class 0x1000000 and the flag 8) in
 	// the state 1 (at 88).
@@ -138,8 +129,7 @@ func nox_xxx_playerCanMove_4F9BC0(a1p *nox_object_t) C.int {
 	return 1
 }
 
-//export nox_xxx_playerSubStamina_4F7D30
-func nox_xxx_playerSubStamina_4F7D30(a1p *nox_object_t, a2 C.int) C.int {
+func nox_xxx_playerSubStamina_4F7D30(a1p *nox_object_t, a2 int32) int32 {
 	// Subtracts a2 of the stamina (at 91 of the data of players, reporting it, and at 1128 of
 	// monsters), if there is enough.
 	type monsterStamina struct {
@@ -150,9 +140,9 @@ func nox_xxx_playerSubStamina_4F7D30(a1p *nox_object_t, a2 C.int) C.int {
 	cls := uint32(AsObjectP(p).ObjClass)
 	ud := AsObjectP(p).UpdateData
 	if cls&4 != 0 {
-		if C.int(asPlayerUpdate(ud).Field22_3) >= a2 {
+		if int32(asPlayerUpdate(ud).Field22_3) >= a2 {
 			asPlayerUpdate(ud).Field22_3 = asPlayerUpdate(ud).Field22_3 - uint8(a2)
-			nox_xxx_netReportStamina_4D8800(C.int(asPlayerUpdate(ud).Player.PlayerInd), C.int(uintptr(p)))
+			nox_xxx_netReportStamina_4D8800(int32(asPlayerUpdate(ud).Player.PlayerInd), int32(uintptr(p)))
 			return 1
 		}
 		return 0
@@ -161,15 +151,14 @@ func nox_xxx_playerSubStamina_4F7D30(a1p *nox_object_t, a2 C.int) C.int {
 		return 1
 	}
 	ms := (*monsterStamina)(ud)
-	if C.int(ms.Stamina) >= a2 {
+	if int32(ms.Stamina) >= a2 {
 		ms.Stamina -= uint8(a2)
 		return 1
 	}
 	return 0
 }
 
-//export sub_416820
-func sub_416820(a1 C.int) {
+func sub_416820(a1 int32) {
 	// Removes the banned user a1 (of the list at 371500), and frees it.
 	p := sub_416900()
 	if p == nil {
@@ -185,8 +174,7 @@ func sub_416820(a1 C.int) {
 	alloc.FreePinned(unsafe.Pointer(p))
 }
 
-//export sub_416860
-func sub_416860(a1 C.int) C.int {
+func sub_416860(a1 int32) int32 {
 	// Removes the allowed user a1 (of the list at 371364), and frees it.
 	p := sub_4168E0()
 	if p == nil {
@@ -203,8 +191,7 @@ func sub_416860(a1 C.int) C.int {
 	return 1
 }
 
-//export sub_4F9E10
-func sub_4F9E10(a1p *nox_object_t) C.int {
+func sub_4F9E10(a1p *nox_object_t) int32 {
 	// Makes the camera of the object a1 follow the player of its owner (at 520), unless it is of
 	// the flag 0x20, or a monster, or an eliminated player.
 	p := unsafe.Pointer(a1p)

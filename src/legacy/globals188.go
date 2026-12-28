@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,8 +11,7 @@ import (
 // and the mixes of the timers of the voices, ported to Go. They keep their C names and signatures,
 // for the C code that calls them.
 
-//export sub_4BD280
-func sub_4BD280(a1, a2 C.int) *C.uint32_t {
+func sub_4BD280(a1, a2 int32) *uint32 {
 	// Allocates (zeroed) a free list of a1 entries of a2+4 bytes after its head (of 4 bytes): the
 	// head and each entry point to the next entry (at their first 4 bytes), the last to none. Of
 	// none if the allocation fails (of the size of 32 bits).
@@ -42,25 +36,22 @@ func sub_4BD280(a1, a2 C.int) *C.uint32_t {
 		}
 		*(*uint32)(unsafe.Pointer(&buf[off])) = 0
 	}
-	return (*C.uint32_t)(result)
+	return (*uint32)(result)
 }
 
-//export sub_4BD2D0
 func sub_4BD2D0(lpMem unsafe.Pointer) {
 	// Frees the free list.
 	alloc.FreePinned(lpMem)
 }
 
-//export sub_4BD7A0
-func sub_4BD7A0(lpMem *C.nox_audio_voice_t) {
+func sub_4BD7A0(lpMem *nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
 	ccall.CallVoidPtr((*audioVoiceVtable)(lpMem.field_172).Free, p)
 	alloc.FreePinned(p)
 }
 
-//export sub_4BD840
-func sub_4BD840(a3 *C.nox_audio_voice_t) {
+func sub_4BD840(a3 *nox_audio_voice_t) {
 	// Mixes the timers of the voice (at 176, reset): of its timers at 16 (their flags of the
 	// updates cleared), at 112 (of none, cleared too) and at 116 (of none), and of the timers of
 	// its channel (at 132): at 88, and at 184 (of none).

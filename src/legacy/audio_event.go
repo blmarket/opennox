@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <defs.h>
-char sub_501C00(float* a1, nox_object_t* a2);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -23,7 +18,7 @@ func nox_xxx_aud_501960(a1 int32, a2p *nox_object_t, a3 int, a4 int32) {
 	GetServer().S().Audio.EventObj(sound.ID(a1), asObjectS(a2p), a3, uint32(a4))
 }
 
-func nox_xxx_audCreate_501A30(a1 int32, cpos *C.float2, a3 int, a4 int32) {
+func nox_xxx_audCreate_501A30(a1 int32, cpos *float2, a3 int, a4 int32) {
 	GetServer().S().Audio.EventPos(sound.ID(a1), *(*types.Pointf)(unsafe.Pointer(cpos)), a3, uint32(a4))
 }
 
@@ -31,12 +26,11 @@ func nox_xxx_netUpdateRemotePlr_501CA0_B(a1p *nox_object_t, v2 unsafe.Pointer, v
 	GetServer().NetUpdateRemotePlrAudioEvents(asObjectS(a1p), v2, v18)
 }
 
-func nox_xxx_utilFindSound_40AF50(name *C.char) int {
+func nox_xxx_utilFindSound_40AF50(name *int8) int {
 	return int(sound.ByName(GoString(name)))
 }
 
-//export nox_xxx_getSndName_40AF80
-func nox_xxx_getSndName_40AF80(id int) *C.char {
+func nox_xxx_getSndName_40AF80(id int) *int8 {
 	return internCStr(sound.ID(id).String())
 }
 
@@ -44,5 +38,5 @@ func Sub_501C00(p types.Pointf, obj *server.Object) int {
 	cp, free := alloc.New(types.Pointf{})
 	defer free()
 	*cp = p
-	return int(sub_501C00((*C.float)(unsafe.Pointer(cp)), asObjectC(obj)))
+	return int(sub_501C00((*float32)(unsafe.Pointer(cp)), asObjectC(obj)))
 }

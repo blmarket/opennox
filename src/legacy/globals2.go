@@ -1,36 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t dword_5d4594_805820;
-extern uint32_t nox_xxx_useAudio_587000_80772;
-extern uint32_t dword_5d4594_815052;
-extern uint32_t nox_game_createOrJoin_815048;
-extern unsigned int dword_5d4594_814548;
-extern uint32_t dword_5d4594_815044;
-extern uint32_t dword_5d4594_816368;
-extern uint32_t dword_587000_93156;
-extern uint32_t dword_5d4594_816376;
-extern uint32_t nox_client_connError_814552;
-extern uint32_t dword_5d4594_811904;
-extern uint32_t dword_5d4594_3807140;
-extern uint32_t dword_5d4594_3807136;
-extern uint32_t dword_5d4594_3807116;
-extern uint32_t dword_5d4594_3807152;
-extern uint32_t dword_5d4594_815056;
-extern void* dword_5d4594_814624;
-extern uint32_t dword_5d4594_816372;
-extern uint32_t dword_8531A0_2576;
-extern int dword_587000_87412;
-extern uint32_t dword_587000_87408;
-extern uint32_t dword_5d4594_741356;
-extern uint32_t dword_5d4594_741364;
-extern nox_screenParticle* nox_screenParticles_head;
-extern nox_screenParticle* dword_5d4594_806052;
-extern uint32_t dword_5d4594_826028;
-extern nox_window* nox_wnd_quitMenu_825760;
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -41,8 +10,7 @@ import (
 // Functions of GAME1_2.c and GAME1_3.c that use globals, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export sub_430AA0
-func sub_430AA0(a1 C.int) C.int {
+func sub_430AA0(a1 int32) int32 {
 	switch a1 {
 	case 1:
 		dword_5d4594_805820 = 1
@@ -58,23 +26,19 @@ func sub_430AA0(a1 C.int) C.int {
 	return a1 - 2
 }
 
-//export nox_client_mousePriKey_430AF0
-func nox_client_mousePriKey_430AF0() C.int { return C.int(dword_5d4594_805820) }
+func nox_client_mousePriKey_430AF0() int32 { return int32(dword_5d4594_805820) }
 
-//export nox_xxx_cursor_430B00
-func nox_xxx_cursor_430B00() C.int { return C.int(nox_xxx_useAudio_587000_80772) }
+func nox_xxx_cursor_430B00() int32 { return int32(nox_xxx_useAudio_587000_80772) }
 
-//export sub_430B50
-func sub_430B50(a1, a2, a3, a4 C.int) C.int {
-	dword_5d4594_3807140 = C.uint32_t(a1)
-	dword_5d4594_3807136 = C.uint32_t(a2)
-	dword_5d4594_3807116 = C.uint32_t(a3)
-	dword_5d4594_3807152 = C.uint32_t(a4)
+func sub_430B50(a1, a2, a3, a4 int32) int32 {
+	dword_5d4594_3807140 = uint32(a1)
+	dword_5d4594_3807136 = uint32(a2)
+	dword_5d4594_3807116 = uint32(a3)
+	dword_5d4594_3807152 = uint32(a4)
 	return a4
 }
 
-//export nox_client_addScreenParticle_431680
-func nox_client_addScreenParticle_431680(p *C.nox_screenParticle) {
+func nox_client_addScreenParticle_431680(p *nox_screenParticle) {
 	// Inserts p first in the list (at nox_screenParticles_head, with the last at dword_5d4594_806052).
 	p.field_44 = nox_screenParticles_head
 	p.field_48 = nil
@@ -86,8 +50,7 @@ func nox_client_addScreenParticle_431680(p *C.nox_screenParticle) {
 	nox_screenParticles_head = p
 }
 
-//export sub_4316C0
-func sub_4316C0(p *C.nox_screenParticle) {
+func sub_4316C0(p *nox_screenParticle) {
 	// Removes p from the list.
 	if p == dword_5d4594_806052 {
 		dword_5d4594_806052 = p.field_48
@@ -102,23 +65,20 @@ func sub_4316C0(p *C.nox_screenParticle) {
 	}
 }
 
-//export sub_435F60
-func sub_435F60() C.int {
+func sub_435F60() int32 {
 	dword_5d4594_811904 = 1 - dword_5d4594_811904
-	return C.int(dword_5d4594_811904)
+	return int32(dword_5d4594_811904)
 }
 
-//export nox_xxx_clientIsObserver_4372E0
-func nox_xxx_clientIsObserver_4372E0() C.int {
-	pl := intPtr(C.int(dword_8531A0_2576))
-	if pl == nil || (*C.nox_playerInfo)(pl).active != 1 {
+func nox_xxx_clientIsObserver_4372E0() int32 {
+	pl := intPtr(int32(dword_8531A0_2576))
+	if pl == nil || (*nox_playerInfo)(pl).active != 1 {
 		return 0
 	}
 	return bool2Cint(AsPlayerP(pl).Field3680&3 != 0)
 }
 
-//export sub_437320
-func sub_437320(a1 C.int) C.int {
+func sub_437320(a1 int32) int32 {
 	// Sets the colors of the drawing data (at 28) of the window a1 for its value at 96, from the
 	// limits at 0x587000+87484.
 	type wndColorEntry2 struct {
@@ -157,11 +117,10 @@ func sub_437320(a1 C.int) C.int {
 		res = memmap.Uint32(0x5D4594, 814556+off)
 	}
 	d.DisImage = res
-	return C.int(res)
+	return int32(res)
 }
 
-//export sub_438DD0
-func sub_438DD0(a1, a2 C.uint) C.int {
+func sub_438DD0(a1, a2 uint32) int32 {
 	if dword_587000_87412 == -1 {
 		if a1 > 0xD8 && a1 < 0x258 && a2 > 0x1B && a2 < 0x1C3 {
 			return 1
@@ -172,8 +131,7 @@ func sub_438DD0(a1, a2 C.uint) C.int {
 	return 0
 }
 
-//export sub_439450
-func sub_439450(a1, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
+func sub_439450(a1, a2 int32, a3 *uint32) *uint32 {
 	// The position of a popup at (a1, a2), in the bounds of the menu.
 	s := unsafe.Slice((*uint32)(unsafe.Pointer(a3)), 2)
 	s[0] = uint32(a1 - 65)
@@ -197,37 +155,30 @@ func sub_439450(a1, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 	return a3
 }
 
-//export sub_43AF30
-func sub_43AF30() C.int { return C.int(dword_5d4594_815052) }
+func sub_43AF30() int32 { return int32(dword_5d4594_815052) }
 
-//export sub_43AF40
-func sub_43AF40() C.int { return C.int(nox_game_createOrJoin_815048) }
+func sub_43AF40() int32 { return int32(nox_game_createOrJoin_815048) }
 
-//export sub_43AF80
-func sub_43AF80() C.int { return C.int(dword_5d4594_814548) }
+func sub_43AF80() int32 { return int32(dword_5d4594_814548) }
 
-//export sub_43AF90
-func sub_43AF90(a1 C.int) C.int {
-	dword_5d4594_814548 = C.uint(a1)
+func sub_43AF90(a1 int32) int32 {
+	dword_5d4594_814548 = uint32(a1)
 	return a1
 }
 
-//export nox_client_setConnError_43AFA0
-func nox_client_setConnError_43AFA0(a1 C.int) {
-	nox_client_connError_814552 = C.uint32_t(a1)
+func nox_client_setConnError_43AFA0(a1 int32) {
+	nox_client_connError_814552 = uint32(a1)
 	sub_43AF90(2)
 }
 
-//export nox_client_getServerPort_43B320
-func nox_client_getServerPort_43B320() C.int {
+func nox_client_getServerPort_43B320() int32 {
 	if dword_5d4594_815056 == 0 {
 		return 0
 	}
-	return C.int(memmap.Uint32(0x5D4594, 814604))
+	return int32(memmap.Uint32(0x5D4594, 814604))
 }
 
-//export sub_43B340
-func sub_43B340() C.int {
+func sub_43B340() int32 {
 	if dword_5d4594_815056 == 0 {
 		return 0
 	}
@@ -235,51 +186,42 @@ func sub_43B340() C.int {
 		_    [163]byte
 		Port [2]byte
 	}
-	return C.int(binary.LittleEndian.Uint16((*serverInfo2)(dword_5d4594_814624).Port[:]))
+	return int32(binary.LittleEndian.Uint16((*serverInfo2)(dword_5d4594_814624).Port[:]))
 }
 
-//export sub_43B6D0
-func sub_43B6D0() C.int { return C.int(dword_5d4594_815044) }
+func sub_43B6D0() int32 { return int32(dword_5d4594_815044) }
 
-//export sub_43DB20
-func sub_43DB20() C.int { return C.int(dword_5d4594_816368) }
+func sub_43DB20() int32 { return int32(dword_5d4594_816368) }
 
-//export sub_43DB30
-func sub_43DB30(a1 C.int) C.int {
-	dword_5d4594_816368 = C.uint32_t(a1)
+func sub_43DB30(a1 int32) int32 {
+	dword_5d4594_816368 = uint32(a1)
 	return a1
 }
 
-//export sub_43DB40
-func sub_43DB40(a1 C.int) *C.char {
-	return (*C.char)(memmap.PtrOff(0x5D4594, uintptr(uint32(815772+16*(int32(a1)+6*int32(dword_5d4594_816372))))))
+func sub_43DB40(a1 int32) *int8 {
+	return (*int8)(memmap.PtrOff(0x5D4594, uintptr(uint32(815772+16*(int32(a1)+6*int32(dword_5d4594_816372))))))
 }
 
-//export sub_43DC00
 func sub_43DC00() { dword_587000_93156 = 0 }
 
-//export sub_43DC10
-func sub_43DC10() C.int {
+func sub_43DC10() int32 {
 	if dword_5d4594_816376 != 0 {
 		dword_587000_93156 = 1
 	}
-	return C.int(dword_5d4594_816376)
+	return int32(dword_5d4594_816376)
 }
 
-//export sub_43DC30
-func sub_43DC30() C.int { return C.int(dword_587000_93156) }
+func sub_43DC30() int32 { return int32(dword_587000_93156) }
 
-//export nox_gui_xxx_check_446360
-func nox_gui_xxx_check_446360() C.uint {
+func nox_gui_xxx_check_446360() uint32 {
 	// Whether the quit menu is shown (not of the flag 0x10).
 	if nox_wnd_quitMenu_825760 == nil {
 		return 0
 	}
-	return C.uint(^uint32(nox_xxx_wndGetFlags_46ADA0(C.int(uintptr(unsafe.Pointer(nox_wnd_quitMenu_825760))))) >> 4 & 1)
+	return uint32(^uint32(nox_xxx_wndGetFlags_46ADA0(int32(uintptr(unsafe.Pointer(nox_wnd_quitMenu_825760))))) >> 4 & 1)
 }
 
-//export sub_446950
-func sub_446950() C.int {
+func sub_446950() int32 {
 	w := dword_5d4594_826028
-	return bool2Cint(w != 0 && nox_xxx_wndGetFlags_46ADA0(C.int(w))&0x10 == 0)
+	return bool2Cint(w != 0 && nox_xxx_wndGetFlags_46ADA0(int32(w))&0x10 == 0)
 }

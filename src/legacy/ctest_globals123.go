@@ -2,24 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "server__system__trade.h"
-#include "GAME1_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_attribContinualReplen_4E02C0(a1 int32, a2 unsafe.Pointer) {
-	C.nox_xxx_attribContinualReplen_4E02C0(C.int(a1), (*C.uint32_t)(a2))
+	nox_xxx_attribContinualReplen_4E02C0(a1, (*uint32)(a2))
 }
 
 func ctest_sub_510320(a1 int32, a2 unsafe.Pointer) {
-	C.sub_510320(C.int(a1), (*C.nox_trade_session_t)(a2))
+	sub_510320(a1, (*nox_trade_session_t)(a2))
 }
 
 func ctest_nox_xxx_journalEntryAdd_427490(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int16) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_journalEntryAdd_427490((*C.nox_playerInfo)(a1), (*C.char)(a2), C.short(a3)))
+	return unsafe.Pointer(nox_xxx_journalEntryAdd_427490((*nox_playerInfo)(a1), (*int8)(a2), a3))
 }

@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_doorAttachWall_410360(a1 int32, a2 int32, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_doorAttachWall_410360(C.int(a1), C.int(a2), C.int(a3)))
+	return unsafe.Pointer(nox_xxx_doorAttachWall_410360(a1, a2, a3))
 }
 
 func ctest_nox_client_getServerAddr_43B300() uint32 {
-	return uint32(C.nox_client_getServerAddr_43B300())
+	return nox_client_getServerAddr_43B300()
 }

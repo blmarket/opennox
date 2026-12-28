@@ -2,14 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME2_1.h"
-#include "GAME2_3.h"
-#include "GAME3_3.h"
-extern unsigned int nox_player_netCode_85319C;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -19,29 +11,29 @@ func ctestvar_nox_player_netCode_85319C() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_48E8E0(a1 int32) {
-	C.sub_48E8E0(C.int(a1))
+	sub_48E8E0(a1)
 }
 
 func ctest_nox_xxx_netCode2ChatBubble_48D850(a1 int32) int32 {
-	return int32(C.nox_xxx_netCode2ChatBubble_48D850(C.int(a1)))
+	return nox_xxx_netCode2ChatBubble_48D850(a1)
 }
 
 func ctest_sub_495A20(a1 int32) {
-	C.sub_495A20(C.int(a1))
+	sub_495A20(a1)
 }
 
 func ctest_sub_4EC6A0(a1 int32) {
-	C.sub_4EC6A0(C.int(a1))
+	sub_4EC6A0(a1)
 }
 
 func ctest_sub_467B00(a1 int32, a2 int32) int32 {
-	return int32(C.sub_467B00(C.int(a1), C.int(a2)))
+	return sub_467B00(a1, a2)
 }
 
 func ctest_sub_409F40(a1 int32) int32 {
-	return int32(C.sub_409F40(C.int(a1)))
+	return sub_409F40(a1)
 }
 
 func ctest_sub_46FEE0() int8 {
-	return int8(C.sub_46FEE0())
+	return sub_46FEE0()
 }

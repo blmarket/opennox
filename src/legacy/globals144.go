@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1548700;
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -15,7 +10,7 @@ import (
 
 // latencyPlayer is the player (at 1548700) of the reports of the latencies.
 func latencyPlayer() *nox_playerInfo {
-	return (*nox_playerInfo)(intPtr(C.int(dword_5d4594_1548700)))
+	return (*nox_playerInfo)(intPtr(int32(dword_5d4594_1548700)))
 }
 
 // setLatencyPlayer sets the player of the reports of the latencies to p, or the first for none.
@@ -23,12 +18,11 @@ func setLatencyPlayer(p *nox_playerInfo) *nox_playerInfo {
 	if p == nil {
 		p = nox_common_playerInfoGetFirst_416EA0()
 	}
-	dword_5d4594_1548700 = C.uint32_t(uintptr(unsafe.Pointer(p)))
+	dword_5d4594_1548700 = uint32(uintptr(unsafe.Pointer(p)))
 	return p
 }
 
-//export nox_xxx_netReportAllLatency_4D3050
-func nox_xxx_netReportAllLatency_4D3050() *C.char {
+func nox_xxx_netReportAllLatency_4D3050() *int8 {
 	// Reports (0xD7) the latency of the next player (of the last at 1548700, but the host 31, of a
 	// ping, of 32 at most) to all the players. Its result is of none.
 	var res *nox_playerInfo
@@ -52,7 +46,7 @@ func nox_xxx_netReportAllLatency_4D3050() *C.char {
 	binary.LittleEndian.PutUint16(b[1:], uint16(AsPlayerP(unsafe.Pointer(res)).NetCodeVal))
 	binary.LittleEndian.PutUint16(b[3:], uint16(sub_554240(int(AsPlayerP(unsafe.Pointer(res)).PlayerInd))))
 	for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
-		nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(unsafe.Pointer(i)).PlayerInd), 1, (*C.uchar)(unsafe.Pointer(&b[0])), 5)
+		nox_netlist_addToMsgListCli_40EBC0(int(AsPlayerP(unsafe.Pointer(i)).PlayerInd), 1, (*uint8)(unsafe.Pointer(&b[0])), 5)
 	}
 	return nil
 }

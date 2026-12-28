@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-#include "GAME3_2.h"
-#include "client__gui__guimsg.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -67,7 +59,6 @@ func sub_4703F0() {
 	Sub_4703F0()
 }
 
-//export nox_xxx_cliDrawConnectedLoop_43B360
 func nox_xxx_cliDrawConnectedLoop_43B360() int {
 	return Nox_xxx_cliDrawConnectedLoop_43B360()
 }
@@ -170,19 +161,19 @@ func Sub_4D39F0(a1 string) {
 	sub_4D39F0(internCStr(a1))
 }
 func Sub_48D4B0(a1 int) {
-	sub_48D4B0(C.int(a1))
+	sub_48D4B0(int32(a1))
 }
 func Nox_xxx_set3512_40A340(a1 int) {
-	nox_xxx_set3512_40A340(C.int(a1))
+	nox_xxx_set3512_40A340(int32(a1))
 }
 func Sub_459D50(a1 int) {
-	sub_459D50(C.int(a1))
+	sub_459D50(int32(a1))
 }
 func Nox_xxx_gameSetMapPath_409D70(a1 string) {
 	nox_xxx_gameSetMapPath_409D70(internCStr(a1))
 }
 func Nox_xxx_gui_43E1A0(a1 int) {
-	nox_xxx_gui_43E1A0(C.int(a1))
+	nox_xxx_gui_43E1A0(int32(a1))
 }
 func Nox_xxx_printCentered_445490(str string) {
 	wstr, free := CWString(str)
@@ -190,7 +181,7 @@ func Nox_xxx_printCentered_445490(str string) {
 	nox_xxx_printCentered_445490(wstr)
 }
 func Nox_xxx_mapValidateMB_4CF470(a1 string, a2 uint32) int {
-	return int(nox_xxx_mapValidateMB_4CF470(internCStr(a1), C.int(a2)))
+	return int(nox_xxx_mapValidateMB_4CF470(internCStr(a1), int32(a2)))
 }
 func Nox_xxx_copyServerIPAndPort_431790(a1 string) {
 	nox_xxx_copyServerIPAndPort_431790(internCStr(a1))

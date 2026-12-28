@@ -1,28 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1063116;
-extern uint32_t dword_5d4594_1307784;
-extern uint32_t dword_5d4594_1308096;
-extern uint32_t dword_5d4594_1308100;
-extern uint32_t dword_5d4594_1308104;
-extern uint32_t dword_5d4594_1308108;
-extern uint32_t dword_5d4594_1308112;
-extern uint32_t dword_5d4594_1308116;
-extern uint32_t dword_5d4594_1308120;
-extern uint32_t dword_5d4594_1308124;
-extern uint32_t dword_5d4594_1308128;
-extern uint32_t dword_5d4594_1308132;
-extern uint32_t dword_5d4594_1308136;
-extern uint32_t dword_5d4594_1308140;
-extern uint32_t dword_5d4594_1308144;
-extern uint32_t dword_5d4594_1308148;
-extern void* dword_5d4594_1308156;
-extern void* dword_5d4594_1308160;
-extern void* dword_5d4594_1308164;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -61,8 +38,7 @@ func setClassAndThingMaterials(cl, ths unsafe.Pointer) unsafe.Pointer {
 	return last
 }
 
-//export sub_4B8E10
-func sub_4B8E10(a1 *C.uint32_t, a2 *C.char) *C.uint32_t {
+func sub_4B8E10(a1 *uint32, a2 *int8) *uint32 {
 	// Materials of the weapon of the bit a2 in the table a1 (of 27 entries of 6 words).
 	type equipRow258 struct {
 		Bit  unsafe.Pointer
@@ -73,18 +49,17 @@ func sub_4B8E10(a1 *C.uint32_t, a2 *C.char) *C.uint32_t {
 	for rows[v3].Bit != unsafe.Pointer(a2) {
 		v3++
 		if v3 >= 27 {
-			return (*C.uint32_t)(unsafe.Pointer(&rows[v3]))
+			return (*uint32)(unsafe.Pointer(&rows[v3]))
 		}
 	}
 	cl := nox_xxx_getProjectileClassById_413250(int32(sub_415840(int(uintptr(unsafe.Pointer(a2))))))
 	if cl == nil {
 		return nil
 	}
-	return (*C.uint32_t)(setClassAndThingMaterials(cl, unsafe.Pointer(&rows[v3].Mods[0])))
+	return (*uint32)(setClassAndThingMaterials(cl, unsafe.Pointer(&rows[v3].Mods[0])))
 }
 
-//export sub_4BF9F0
-func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.short {
+func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 int32) int16 {
 	// Draw of the item of the type a2 of the inventory at (a3, a4), using the image of the quiver
 	// if a7 != 0 or the image a6 of the table a5.
 	v7 := sub_461600(a2)
@@ -105,18 +80,17 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 C.int) C.short {
 		} else {
 			img = unsafe.Slice((*uint32)(intPtr(a5)), int(a6)+1)[a6]
 		}
-		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(C.int(img))), int(a3), int(a4))
+		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(intPtr(int32(img))), int(a3), int(a4))
 	}
-	return C.short(v7)
+	return int16(v7)
 }
 
-//export sub_466F50
-func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
+func sub_466F50(a1 *uint32, a2 *int32) int32 {
 	// Draw of the item being identified in the window a1 with the draw data a2.
 	if dword_5d4594_1063116 == 0 {
 		return 1
 	}
-	dr := intPtr(C.int(dword_5d4594_1063116))
+	dr := intPtr(int32(dword_5d4594_1063116))
 	if fl := uint32(AsDrawableP(dr).ObjClass); fl&0x13001000 != 0 {
 		var cl unsafe.Pointer
 		if fl&0x11001000 != 0 {
@@ -141,8 +115,7 @@ func sub_466F50(a1 *C.uint32_t, a2 *C.int) C.int {
 	return 1
 }
 
-//export sub_4A6DC0
-func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
+func sub_4A6DC0(a1 *uint32, a2 int32) int32 {
 	// Draw of the character preview and of its clothes in the color selection window a1.
 	type colorGridWidget struct {
 		_   [32]byte
@@ -158,32 +131,32 @@ func sub_4A6DC0(a1 *C.uint32_t, a2 C.int) C.int {
 		Class uint8
 	}
 	x, y := winPos(unsafe.Pointer(a1))
-	gridColor := func(w C.uint32_t) int {
-		p := (*colorGridWidget)(intPtr(C.int(w)))
+	gridColor := func(w uint32) int {
+		p := (*colorGridWidget)(intPtr(int32(w)))
 		off := 1307796 + 3*(uintptr(p.Col)+32*uintptr(p.Row))
 		return int(int32(nox_color_rgb_4344A0(int(memmap.Uint8(0x5D4594, off)), int(memmap.Uint8(0x5D4594, off+1)), int(memmap.Uint8(0x5D4594, off+2)))))
 	}
 	v4 := gridColor(dword_5d4594_1308096)
 	nox_draw_setMaterial_4341D0(6, v4)
 	nox_draw_setMaterial_4341D0(1, gridColor(dword_5d4594_1308100))
-	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308144))).Flags&8 != 0 {
+	if (*toggleFlagWidget)(intPtr(int32(dword_5d4594_1308144))).Flags&8 != 0 {
 		nox_draw_setMaterial_4341D0(2, gridColor(dword_5d4594_1308108))
 	} else {
 		nox_draw_setMaterial_4341D0(2, v4)
 	}
 	nox_draw_setMaterial_4341D0(3, v4)
-	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308148))).Flags&8 != 0 {
+	if (*toggleFlagWidget)(intPtr(int32(dword_5d4594_1308148))).Flags&8 != 0 {
 		nox_draw_setMaterial_4341D0(4, gridColor(dword_5d4594_1308112))
 	} else {
 		nox_draw_setMaterial_4341D0(4, v4)
 	}
-	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308140))).Flags&8 != 0 {
+	if (*toggleFlagWidget)(intPtr(int32(dword_5d4594_1308140))).Flags&8 != 0 {
 		nox_draw_setMaterial_4341D0(5, gridColor(dword_5d4594_1308104))
 	} else {
 		nox_draw_setMaterial_4341D0(5, v4)
 	}
-	cls := uintptr((*charClassWidget)(intPtr(C.int(dword_5d4594_1307784))).Class)
-	if (*toggleFlagWidget)(intPtr(C.int(dword_5d4594_1308136))).Flags&8 != 0 {
+	cls := uintptr((*charClassWidget)(intPtr(int32(dword_5d4594_1307784))).Class)
+	if (*toggleFlagWidget)(intPtr(int32(dword_5d4594_1308136))).Flags&8 != 0 {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 16+4*cls)), int(x), int(y))
 	} else {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(*memmap.PtrPtr(0x973A20, 24+4*cls)), int(x), int(y))

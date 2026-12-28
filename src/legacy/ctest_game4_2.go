@@ -2,66 +2,62 @@
 
 package legacy
 
-/*
-#include "GAME4_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_521900(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int32) int32 {
-	return int32(C.sub_521900((*C.nox_mapgen_room_t)(a1), (*C.nox_mapgen_room_t)(a2), C.int(a3)))
+	return sub_521900((*nox_mapgen_room_t)(a1), (*nox_mapgen_room_t)(a2), a3)
 }
 
 func ctest_sub_521AA0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_521AA0((*C.nox_mapgen_room_t)(a1), C.int(a2)))
+	return sub_521AA0((*nox_mapgen_room_t)(a1), a2)
 }
 
 func ctest_sub_522300(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_522300(C.int(a1), (*C.uint32_t)(a2)))
+	return unsafe.Pointer(sub_522300(a1, (*uint32)(a2)))
 }
 
 func ctest_nox_xxx_mapGenCheckRoomType_5238F0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mapGenCheckRoomType_5238F0((*C.nox_mapgen_room_t)(a1)))
+	return nox_xxx_mapGenCheckRoomType_5238F0((*nox_mapgen_room_t)(a1))
 }
 
 func ctest_sub_523920(a1 int32) int32 {
-	return int32(C.sub_523920(C.int(a1)))
+	return sub_523920(a1)
 }
 
 func ctest_sub_523970(a1 int32) int32 {
-	return int32(C.sub_523970(C.int(a1)))
+	return sub_523970(a1)
 }
 
 func ctest_nox_xxx_mapGenDecorChkConstaint_5241C0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mapGenDecorChkConstaint_5241C0((*C.nox_mapgen_decor_t)(a1), (*C.nox_mapgen_room_t)(a2)))
+	return nox_xxx_mapGenDecorChkConstaint_5241C0((*nox_mapgen_decor_t)(a1), (*nox_mapgen_room_t)(a2))
 }
 
 func ctest_nox_xxx_mapGenChkDecorFillsRoom_5241F0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mapGenChkDecorFillsRoom_5241F0((*C.nox_mapgen_decor_t)(a1), (*C.nox_mapgen_room_t)(a2)))
+	return nox_xxx_mapGenChkDecorFillsRoom_5241F0((*nox_mapgen_decor_t)(a1), (*nox_mapgen_room_t)(a2))
 }
 
 func ctest_nox_xxx_checkIsKillable_528190(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_checkIsKillable_528190((*C.nox_object_t)(a1)))
+	return nox_xxx_checkIsKillable_528190((*nox_object_t)(a1))
 }
 
 func ctest_sub_528950(a1 int32, a2 int32) int32 {
-	return int32(C.sub_528950(C.int(a1), C.int(a2)))
+	return sub_528950(a1, a2)
 }
 
 func ctest_nox_xxx_AssignIfGreater_52A420(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_AssignIfGreater_52A420((*C.int)(a1), C.int(a2)))
+	return nox_xxx_AssignIfGreater_52A420((*int32)(a1), a2)
 }
 
 func ctest_sub_52BA70(a1 int32) int32 {
-	return int32(C.sub_52BA70(C.int(a1)))
+	return sub_52BA70(a1)
 }
 
 func ctest_nox_xxx_isObjectMovable_52E020(a1 int32) uint32 {
-	return uint32(C.nox_xxx_isObjectMovable_52E020(C.int(a1)))
+	return nox_xxx_isObjectMovable_52E020(a1)
 }
 
 func ctest_sub_52F650(a1 int32) int32 {
-	return int32(C.sub_52F650(C.int(a1)))
+	return sub_52F650(a1)
 }

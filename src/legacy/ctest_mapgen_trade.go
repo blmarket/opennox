@@ -2,61 +2,54 @@
 
 package legacy
 
-/*
-#include "GAME3_1.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "server__system__trade.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4BD600(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4BD600((*C.nox_audio_sample_cache_t)(a1)))
+	return sub_4BD600((*nox_audio_sample_cache_t)(a1))
 }
 
 func ctest_sub_4BD690(a1 int32) int32 {
-	return int32(C.sub_4BD690(C.int(a1)))
+	return sub_4BD690(a1)
 }
 
 func ctest_sub_4BDB90(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	C.sub_4BDB90((*C.nox_audio_voice_t)(a1), (*C.uint32_t)(a2))
+	sub_4BDB90((*nox_audio_voice_t)(a1), (*uint32)(a2))
 }
 
 func ctest_sub_50F490(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_50F490((*C.nox_trade_session_t)(a1), C.int(a2)))
+	return sub_50F490((*nox_trade_session_t)(a1), a2)
 }
 
 func ctest_sub_50FD20(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_50FD20((*C.nox_trade_session_t)(a1), C.int(a2)))
+	return sub_50FD20((*nox_trade_session_t)(a1), a2)
 }
 
 func ctest_sub_50FFE0(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_50FFE0((*C.nox_trade_item_t)(a1), C.int(a2)))
+	return unsafe.Pointer(sub_50FFE0((*nox_trade_item_t)(a1), a2))
 }
 
 func ctest_sub_510DE0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_510DE0(C.int(a1), C.int(a2)))
+	return sub_510DE0(a1, a2)
 }
 
 func ctest_nox_xxx_mapgenCheckSettings_520AD0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mapgenCheckSettings_520AD0((*C.int)(a1)))
+	return nox_xxx_mapgenCheckSettings_520AD0((*int32)(a1))
 }
 
 func ctest_sub_521720(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_521720((*C.nox_mapgen_room_t)(a1)))
+	return unsafe.Pointer(sub_521720((*nox_mapgen_room_t)(a1)))
 }
 
 func ctest_sub_5218B0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_5218B0((*C.nox_mapgen_room_t)(a1), C.int(a2)))
+	return sub_5218B0((*nox_mapgen_room_t)(a1), a2)
 }
 
 func ctest_nox_xxx_mapGenDecorChkLimit_524220(a1 unsafe.Pointer, a2 unsafe.Pointer) int8 {
-	return int8(C.nox_xxx_mapGenDecorChkLimit_524220((*C.int)(a1), (*C.nox_mapgen_decor_t)(a2)))
+	return nox_xxx_mapGenDecorChkLimit_524220((*int32)(a1), (*nox_mapgen_decor_t)(a2))
 }
 
 func ctest_nox_xxx_tradeSetPlayer_50F370(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_tradeSetPlayer_50F370((*C.nox_trade_session_t)(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_tradeSetPlayer_50F370((*nox_trade_session_t)(a1), a2))
 }

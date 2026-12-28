@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -14,11 +13,11 @@ import (
 
 // applyEffects calls the engage or disengage functions of the 2 modifiers (at 8 of the init data at
 // 692) of the item with a2. Its result is of the last modifier (or none), or of its function.
-func applyEffects(item unsafe.Pointer, a2 C.int, disengage bool) C.int {
+func applyEffects(item unsafe.Pointer, a2 int32, disengage bool) int32 {
 	data := (*server.ModifierInitData)(AsObjectP(item).InitData)
-	var res C.int
+	var res int32
 	for _, m := range data.Modifiers[2:4] {
-		res = C.int(uintptr(unsafe.Pointer(m)))
+		res = int32(uintptr(unsafe.Pointer(m)))
 		if m == nil {
 			continue
 		}
@@ -27,18 +26,16 @@ func applyEffects(item unsafe.Pointer, a2 C.int, disengage bool) C.int {
 			fn = m.Disengage116
 		}
 		if fn != nil {
-			res = C.int(ccall.CallIntInt3(fn, int(uintptr(unsafe.Pointer(m))), int(a2), int(uintptr(item))))
+			res = int32(ccall.CallIntInt3(fn, int(uintptr(unsafe.Pointer(m))), int(a2), int(uintptr(item))))
 		}
 	}
 	return res
 }
 
-//export nox_xxx_itemApplyEngageEffect_4F2FF0
-func nox_xxx_itemApplyEngageEffect_4F2FF0(item *nox_object_t, a2 C.int) C.int {
+func nox_xxx_itemApplyEngageEffect_4F2FF0(item *nox_object_t, a2 int32) int32 {
 	return applyEffects(unsafe.Pointer(item), a2, false)
 }
 
-//export nox_xxx_itemApplyDisengageEffect_4F3030
-func nox_xxx_itemApplyDisengageEffect_4F3030(object *nox_object_t, a2 C.int) C.int {
+func nox_xxx_itemApplyDisengageEffect_4F3030(object *nox_object_t, a2 int32) int32 {
 	return applyEffects(unsafe.Pointer(object), a2, true)
 }

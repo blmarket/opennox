@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdbool.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -14,8 +10,7 @@ import (
 // players (not eliminated) or teams of such players, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export nox_server_questMaybeWarp_4E8F60
-func nox_server_questMaybeWarp_4E8F60() C.bool {
+func nox_server_questMaybeWarp_4E8F60() bool {
 	// Whether the players (of units, of a value at 4792, one at least) are all ready (at 316 of
 	// their data), and one is of the next stage (at 4696), or the default.
 	to := uint32(nox_server_questNextStageThreshold_4D74F0(int(uint32(nox_game_getQuestStage_4E3CC0()))))
@@ -34,11 +29,10 @@ func nox_server_questMaybeWarp_4E8F60() C.bool {
 			}
 		}
 	}
-	return C.bool(n != 0 && allow)
+	return bool(n != 0 && allow)
 }
 
-//export sub_40A770
-func sub_40A770() C.int {
+func sub_40A770() int32 {
 	// The count of the players not eliminated (of the flag 1 at 3680, and the observer when
 	// rendering), or of the teams (of any such players).
 	alive := func(pi unsafe.Pointer) bool {
@@ -51,7 +45,7 @@ func sub_40A770() C.int {
 				n++
 			}
 		}
-		return C.int(n)
+		return int32(n)
 	}
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
 		for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
@@ -61,5 +55,5 @@ func sub_40A770() C.int {
 			}
 		}
 	}
-	return C.int(n)
+	return int32(n)
 }

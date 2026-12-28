@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -14,8 +13,7 @@ import (
 // waypoints of the roams of the monsters, ported to Go. They keep their C names and signatures,
 // for the C code (and the updates of the objects) that calls them.
 
-//export nox_xxx_unitNPCActionToAnim_533D00
-func nox_xxx_unitNPCActionToAnim_533D00(a1 C.int) *C.uchar {
+func nox_xxx_unitNPCActionToAnim_533D00(a1 int32) *uint8 {
 	// The animation of the action of the top (the signed byte at 544, of the stack of 24 bytes at
 	// 552) of the monster a1. Of the NPCs (of the flag 0x10 at 12): the animation at 2487964 (of
 	// 16 bytes, all zeroed, of the low bytes of the first and the last frames at 2487973 and
@@ -30,18 +28,18 @@ func nox_xxx_unitNPCActionToAnim_533D00(a1 C.int) *C.uchar {
 	if uint8(AsObjectP(p).ObjSubClass)&0x10 == 0 {
 		if t := asMonsterUpdate(ud).Field119; t != nil {
 			idx := uint32(nox_xxx_mobActionToAnimation_533790(a1))
-			return (*C.uchar)(unsafe.Pointer(&unsafe.Slice(&t[0], idx+1)[idx]))
+			return (*uint8)(unsafe.Pointer(&unsafe.Slice(&t[0], idx+1)[idx]))
 		}
 		return nil
 	}
-	var first, last C.int
+	var first, last int32
 	switch currentMonsterAction(ud).Action {
 	case 16, 17:
-		var v4 C.int
+		var v4 int32
 		if w := asMonsterUpdate(ud).Field514 & 0xFFFFFFFC; w != 0 {
-			v4 = sub_4FA280(C.int(w))
+			v4 = sub_4FA280(int32(w))
 		} else {
-			v4 = C.int(uint8(asMonsterUpdate(ud).Field517))
+			v4 = int32(uint8(asMonsterUpdate(ud).Field517))
 		}
 		nox_xxx_animPlayerGetFrameRange_4F9F90(int(v4), &first, &last)
 	case 18, 19, 20:
@@ -65,11 +63,10 @@ func nox_xxx_unitNPCActionToAnim_533D00(a1 C.int) *C.uchar {
 	*memmap.PtrUint32(0x5D4594, 2487976) = 0
 	*memmap.PtrUint8(0x5D4594, 2487973) = uint8(first)
 	*memmap.PtrUint8(0x5D4594, 2487974) = uint8(last)
-	return (*C.uchar)(memmap.PtrOff(0x5D4594, 2487964))
+	return (*uint8)(memmap.PtrOff(0x5D4594, 2487964))
 }
 
-//export nox_xxx_updateDoor_53AC50
-func nox_xxx_updateDoor_53AC50(a1 C.int) C.char {
+func nox_xxx_updateDoor_53AC50(a1 int32) int8 {
 	// Updates the door a1, of its data (of its states at 4, 8 and 12: the closed one, the current
 	// one and the target one; and of the frame of the start of its move at 44). Of the closed door
 	// opening: of its sound of the open (of its subclass at 12: 245 or 241 of the flag 4, of the
@@ -140,11 +137,10 @@ func nox_xxx_updateDoor_53AC50(a1 C.int) C.char {
 			return nox_xxx_unitHasCollideOrUpdateFn_537610(obj)
 		}
 	}
-	return C.char(v6)
+	return int8(v6)
 }
 
-//export nox_xxx_mobAction_50A910
-func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
+func nox_xxx_mobAction_50A910(a1p *nox_object_t) int32 {
 	// Updates the targets of the actions of the stack of the monster a1p (of 24 bytes at 552, from
 	// the top, the signed byte at 544, to the bottom; none of a top below 0, which is the result,
 	// else 0). It first clears the object at 1216 of the flags 0x8020 (at 16). Of each action: its
@@ -156,16 +152,16 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 	// cleared; of 0xF, of the enemy at 1196; and of 0x11, of the target seen.
 	a1 := unsafe.Pointer(a1p)
 	ud := AsObjectP(a1).UpdateData
-	if v2 := asMonsterUpdate(ud).Field304; v2 != 0 && uint32(AsObjectP(intPtr(C.int(v2))).ObjFlags)&0x8020 != 0 {
+	if v2 := asMonsterUpdate(ud).Field304; v2 != 0 && uint32(AsObjectP(intPtr(int32(v2))).ObjFlags)&0x8020 != 0 {
 		asMonsterUpdate(ud).Field304 = 0
 	}
-	top := C.int(int8(uint8(asMonsterUpdate(ud).AIStackInd)))
+	top := int32(int8(uint8(asMonsterUpdate(ud).AIStackInd)))
 	if top < 0 {
 		return top
 	}
 	pos := func(act *server.AIStackItem, t uint32) {
-		act.Args[0] = uintptr(math.Float32bits(AsObjectP(intPtr(C.int(t))).PosVec.X))
-		act.Args[1] = uintptr(math.Float32bits(AsObjectP(intPtr(C.int(t))).PosVec.Y))
+		act.Args[0] = uintptr(math.Float32bits(AsObjectP(intPtr(int32(t))).PosVec.X))
+		act.Args[1] = uintptr(math.Float32bits(AsObjectP(intPtr(int32(t))).PosVec.Y))
 	}
 	type actionArg259 struct {
 		Val, Pad uint32
@@ -181,7 +177,7 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 			args := unsafe.Slice((*actionArg259)(unsafe.Pointer(&act.Args[0])), int(n))
 			for v5 := uint32(0); ; {
 				if memmap.Uint32(0x587000, uintptr(230392+4*(v5+4*act.Action))) == 1 && args[v5].Val != 0 {
-					sub_509FF0(C.int(uintptr(unsafe.Pointer(&args[v5].Val))))
+					sub_509FF0(int32(uintptr(unsafe.Pointer(&args[v5].Val))))
 				}
 				v5++
 				if int32(v5) >= memmap.Int32(0x587000, uintptr(230388+16*act.Action)) {
@@ -196,7 +192,7 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 			}
 		case 7, 8:
 			if t := uint32(act.Args[2]); t != 0 {
-				if nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(C.int(t))), 0) != 0 ||
+				if nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(int32(t))), 0) != 0 ||
 					nox_xxx_checkMobAction_50A0D0(a1p, 3) != 0 {
 					pos(act, uint32(act.Args[2]))
 				} else {
@@ -208,7 +204,7 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 				pos(act, t)
 			}
 		case 0x11:
-			if t := uint32(act.Args[2]); t != 0 && nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(C.int(t))), 0) != 0 {
+			if t := uint32(act.Args[2]); t != 0 && nox_xxx_unitCanInteractWith_5370E0(a1p, (*nox_object_t)(intPtr(int32(t))), 0) != 0 {
 				pos(act, uint32(act.Args[2]))
 			}
 		}
@@ -218,8 +214,8 @@ func nox_xxx_mobAction_50A910(a1p *nox_object_t) C.int {
 
 // phoneme4FE1C0 is the phoneme of the gesture a2 (0 to 3 and 5 to 8, else 0): of 186 to 193, or of
 // 194 to 201 for the second set.
-func phoneme4FE1C0(a2 C.char, second bool) C.int {
-	var v C.int
+func phoneme4FE1C0(a2 int8, second bool) int32 {
+	var v int32
 	switch a2 {
 	case 0:
 		v = 193
@@ -246,8 +242,7 @@ func phoneme4FE1C0(a2 C.char, second bool) C.int {
 	return v
 }
 
-//export nox_xxx_spellGetPhoneme_4FE1C0
-func nox_xxx_spellGetPhoneme_4FE1C0(a1 C.int, a2 C.char) C.int {
+func nox_xxx_spellGetPhoneme_4FE1C0(a1 int32, a2 int8) int32 {
 	// The phoneme of the gesture a2 of the caster of the net code a1: of the first set, of a
 	// caster of no flag 4 of its class (of its object on the host, of the byte at 8 objects past it,
 	// of the pointer arithmetic of the C code; else of its drawable, at 112); else of its player
@@ -270,8 +265,7 @@ func nox_xxx_spellGetPhoneme_4FE1C0(a1 C.int, a2 C.char) C.int {
 	return phoneme4FE1C0(a2, AsPlayerP(pl).Info().IsFemale())
 }
 
-//export sub_545C60
-func sub_545C60(a1, a2 C.int, a3 C.uchar) C.int {
+func sub_545C60(a1, a2 int32, a3 uint8) int32 {
 	// The next waypoint of the roam of the monster (of its data a1: of the ring of its 16 last
 	// waypoints at 300, and its index at 364) from the waypoint a2 (of its links at 92, of 8 bytes,
 	// and their count at 476, of 32 at most): a random one (nox_common_randomInt_415FA0) of its
@@ -279,10 +273,10 @@ func sub_545C60(a1, a2 C.int, a3 C.uchar) C.int {
 	// (of the 16 slots from the next one, wrapping at 16) linked to a2 and of the flags a3; else 0.
 	p, wp := intPtr(a1), intPtr(a2)
 	if asWaypoint(wp).PointsCnt != 0 {
-		var cands [32]C.int
+		var cands [32]int32
 		n := 0
 		for i := 0; i < int(asWaypoint(wp).PointsCnt); i++ {
-			v6 := C.int(uint32(uintptr(unsafe.Pointer(asWaypoint(wp).Points[i].Waypoint))))
+			v6 := int32(uint32(uintptr(unsafe.Pointer(asWaypoint(wp).Points[i].Waypoint))))
 			if sub_547EE0(v6, a3) == 0 {
 				continue
 			}
@@ -316,8 +310,8 @@ func sub_545C60(a1, a2 C.int, a3 C.uchar) C.int {
 		for v13 < v14 && v12 != uint32(uintptr(unsafe.Pointer(asWaypoint(wp).Points[int(v13)].Waypoint))) {
 			v13++
 		}
-		if v13 != v14 && sub_547EE0(C.int(v12), a3) != 0 {
-			return C.int(v12)
+		if v13 != v14 && sub_547EE0(int32(v12), a3) != 0 {
+			return int32(v12)
 		}
 	}
 	return 0

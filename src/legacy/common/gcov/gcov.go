@@ -1,24 +1,9 @@
-//go:build gcov
-
-// Package gcov writes the gcov counters of the C code of a coverage build (built with the gcov tag
-// and CGO_CFLAGS=--coverage). Go exits without running the C exit handlers, so the counters are
-// only written when Dump or Flush is called.
+// Package gcov previously flushed gcov counters for C code coverage builds.
+// All legacy C sources have been migrated to Go, so Dump and Flush are no-ops.
 package gcov
 
-/*
-extern void __gcov_dump(void);
-extern void __gcov_reset(void);
-*/
-import "C"
+// Dump is a no-op now that no C sources remain.
+func Dump() {}
 
-// Dump writes the gcov counters of the C code to their .gcda files.
-func Dump() {
-	C.__gcov_dump()
-}
-
-// Flush adds the gcov counters of the C code to their .gcda files and resets them, so that the
-// counts so far are kept if the process crashes.
-func Flush() {
-	C.__gcov_dump()
-	C.__gcov_reset()
-}
+// Flush is a no-op now that no C sources remain.
+func Flush() {}

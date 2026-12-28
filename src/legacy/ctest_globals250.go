@@ -2,90 +2,83 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME3_2.h"
-#include "common__crypt.h"
+import (
+	"fmt"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
+
+var _ unsafe.Pointer
 
 // Callbacks of the sections of the files of the players for the tests (of the ids 0 to 4), added
 // to the generated wrappers: each logs its id and its argument (of the first 16 calls), reads or
 // writes the ctest250_len[id] bytes at ctest250_buf[id] of the crypt file (of none for 0), and
 // returns ctest250_rets[id].
-static int ctest250_log[16][2];
-static int ctest250_n, ctest250_rets[5];
-static unsigned int ctest250_len[5];
-static unsigned char* ctest250_buf[5];
-static int ctest250_rec(int id, int a) {
-	if (ctest250_n < 16) {
-		ctest250_log[ctest250_n][0] = id;
-		ctest250_log[ctest250_n][1] = a;
-	}
-	ctest250_n++;
-	if (ctest250_len[id]) {
-		nox_xxx_fileReadWrite_426AC0_file3_fread(ctest250_buf[id], ctest250_len[id]);
-	}
-	return ctest250_rets[id];
-}
-#define CTEST250_CB(i) \
-	static int ctest250_cb##i(int a) { return ctest250_rec(i, a); }
-CTEST250_CB(0)
-CTEST250_CB(1)
-CTEST250_CB(2)
-CTEST250_CB(3)
-CTEST250_CB(4)
-static void* ctest250_cbs[5] = {ctest250_cb0, ctest250_cb1, ctest250_cb2, ctest250_cb3, ctest250_cb4};
-static void* ctest250_cb(int i) { return ctest250_cbs[i]; }
-static void ctest250_set(int i, int ret, void* buf, unsigned int len) {
-	ctest250_rets[i] = ret;
-	ctest250_buf[i] = buf;
-	ctest250_len[i] = len;
-}
-static int ctest250_count() {
-	int n = ctest250_n;
-	ctest250_n = 0;
-	return n;
-}
-static int ctest250_get(int i, int j) { return ctest250_log[i][j]; }
-*/
-import "C"
-import "unsafe"
+var (
+	ctest250_log  [16][2]int32
+	ctest250_n    int
+	ctest250_rets [5]int32
+	ctest250_len  [5]uint32
+	ctest250_buf  [5]*uint8
+	ctest250_cbs  [5]unsafe.Pointer
+)
 
-var _ unsafe.Pointer
+func ctest250_rec(id int, a int32) int32 {
+	if ctest250_n < 16 {
+		ctest250_log[ctest250_n] = [2]int32{int32(id), a}
+	}
+	ctest250_n++
+	if ctest250_len[id] != 0 {
+		nox_xxx_fileReadWrite_426AC0_file3_fread_impl(ctest250_buf[id], ctest250_len[id], internCStr("ctest_globals250.go"), 0)
+	}
+	return ctest250_rets[id]
+}
+
+func init() {
+	for i := range ctest250_cbs {
+		id := i
+		ctest250_cbs[i] = ccall.Register(fmt.Sprintf("ctest250_cb%d", id), func(a *ccall.Args) ccall.Ret {
+			return ccall.RetInt32(ctest250_rec(id, a.Int32(0)))
+		})
+	}
+}
 
 func ctest_sub_41CEE0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_41CEE0(a1, C.int(a2)))
+	return sub_41CEE0(a1, a2)
 }
 
 func ctest_nox_xxx_mapValidateMB_4CF470(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_mapValidateMB_4CF470((*C.char)(a1), C.int(a2)))
+	return nox_xxx_mapValidateMB_4CF470((*int8)(a1), a2)
 }
 
 func ctest_sub_41A000(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_41A000((*C.char)(a1), (*C.nox_savegame_xxx)(a2)))
+	return sub_41A000((*int8)(a1), (*nox_savegame_xxx)(a2))
 }
 
 func ctest_sub_41C780(a1 int32) int32 {
-	return int32(C.sub_41C780(C.int(a1)))
+	return sub_41C780(a1)
 }
 
-// ctest250Callback is the C callback of the id i (0 to 4), which logs its calls (its id and its
+// ctest250Callback is the callback of the id i (0 to 4), which logs its calls (its id and its
 // argument), reads or writes its bytes of the crypt file, and returns its value.
 func ctest250Callback(i int) unsafe.Pointer {
-	return C.ctest250_cb(C.int(i))
+	return ctest250_cbs[i]
 }
 
 // ctest250Set sets the value of the callback of the id i, and its n bytes at buf (of none for 0).
 func ctest250Set(i int, ret int32, buf unsafe.Pointer, n uint32) {
-	C.ctest250_set(C.int(i), C.int(ret), buf, C.uint(n))
+	ctest250_rets[i] = ret
+	ctest250_buf[i] = (*uint8)(buf)
+	ctest250_len[i] = n
 }
 
 // ctest250Log is the count of calls of the callbacks, and the log of the first 16 of them (of
 // their ids and their arguments); it resets the count.
 func ctest250Log() (int, [][2]int32) {
-	n := int(C.ctest250_count())
+	n := ctest250_n
+	ctest250_n = 0
 	log := make([][2]int32, min(n, 16))
-	for i := range log {
-		log[i] = [2]int32{int32(C.ctest250_get(C.int(i), 0)), int32(C.ctest250_get(C.int(i), 1))}
-	}
+	copy(log, ctest250_log[:len(log)])
 	return n, log
 }

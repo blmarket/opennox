@@ -1,18 +1,5 @@
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME2.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-extern unsigned int dword_5d4594_1046492;
-extern unsigned int dword_5d4594_2650652;
-extern unsigned int nox_player_netCode_85319C;
-void nox_xxx_WideScreenDo_515240(bool enable);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -34,8 +21,6 @@ var (
 	Nox_xxx_playerObserveMonster_4DDE80 func(cplayer, cunit *server.Object)
 )
 
-type nox_playerInfo = C.nox_playerInfo
-
 func asPlayerS(p *nox_playerInfo) *server.Player {
 	return (*server.Player)(unsafe.Pointer(p))
 }
@@ -46,36 +31,36 @@ func AsPlayerP(p unsafe.Pointer) *server.Player {
 
 var _ = [1]struct{}{}[16-unsafe.Sizeof(server.ClassStats{})]
 
-func get_nox_xxx_warriorMaxHealth_587000_312784() C.float {
-	return C.float(GetServer().S().Players.Mult.Warrior.Health)
+func get_nox_xxx_warriorMaxHealth_587000_312784() float32 {
+	return float32(GetServer().S().Players.Mult.Warrior.Health)
 }
 
-func get_nox_xxx_wizardMaxHealth_587000_312816() C.float {
-	return C.float(GetServer().S().Players.Mult.Wizard.Health)
+func get_nox_xxx_wizardMaxHealth_587000_312816() float32 {
+	return float32(GetServer().S().Players.Mult.Wizard.Health)
 }
 
-func get_nox_xxx_conjurerMaxHealth_587000_312800() C.float {
-	return C.float(GetServer().S().Players.Mult.Conjurer.Health)
+func get_nox_xxx_conjurerMaxHealth_587000_312800() float32 {
+	return float32(GetServer().S().Players.Mult.Conjurer.Health)
 }
 
-func get_nox_xxx_warriorMaxMana_587000_312788() C.float {
-	return C.float(GetServer().S().Players.Mult.Warrior.Mana)
+func get_nox_xxx_warriorMaxMana_587000_312788() float32 {
+	return float32(GetServer().S().Players.Mult.Warrior.Mana)
 }
 
-func get_nox_xxx_wizardMaximumMana_587000_312820() C.float {
-	return C.float(GetServer().S().Players.Mult.Wizard.Mana)
+func get_nox_xxx_wizardMaximumMana_587000_312820() float32 {
+	return float32(GetServer().S().Players.Mult.Wizard.Mana)
 }
 
-func get_nox_xxx_conjurerMaxMana_587000_312804() C.float {
-	return C.float(GetServer().S().Players.Mult.Conjurer.Mana)
+func get_nox_xxx_conjurerMaxMana_587000_312804() float32 {
+	return float32(GetServer().S().Players.Mult.Conjurer.Mana)
 }
 
-func sub_57B350() C.float4 {
-	return *(*C.float4)(unsafe.Pointer(GetServer().S().Players.BaseStats()))
+func sub_57B350() float4 {
+	return *(*float4)(unsafe.Pointer(GetServer().S().Players.BaseStats()))
 }
 
-func nox_xxx_plrGetMaxVarsPtr_57B360(cl int) C.float4 {
-	return *(*C.float4)(unsafe.Pointer(GetServer().S().Players.ClassStats(player.Class(cl))))
+func nox_xxx_plrGetMaxVarsPtr_57B360(cl int) float4 {
+	return *(*float4)(unsafe.Pointer(GetServer().S().Players.ClassStats(player.Class(cl))))
 }
 
 func nox_xxx_playerSpell_4FB2A0_magic_plyrspel(up *nox_object_t) {
@@ -114,7 +99,7 @@ func nox_xxx_playerDisconnByPlrID_4DEB00(id int) {
 	Nox_xxx_playerDisconnByPlrID_4DEB00(ntype.PlayerInd(id))
 }
 
-func nox_xxx_playerCallDisconnect_4DEAB0(ind int, v C.char) *C.char {
+func nox_xxx_playerCallDisconnect_4DEAB0(ind int, v int8) *int8 {
 	Nox_xxx_playerCallDisconnect_4DEAB0(ntype.PlayerInd(ind), int8(v))
 	return nil
 }
@@ -147,7 +132,7 @@ func Nox_xxx_scavengerTreasureMax_4D1600() uint32 {
 }
 
 func Nox_xxx_netMsgFadeBeginPlayer(ind int, dir int, a3 int) {
-	nox_xxx_netMsgFadeBeginPlayer(C.int(ind), C.int(dir), C.int(a3))
+	nox_xxx_netMsgFadeBeginPlayer(int32(ind), int32(dir), int32(a3))
 }
 
 func PrintToPlayers(text string) {
@@ -161,35 +146,35 @@ func ClientPlayerNetCode() int {
 }
 
 func ClientSetPlayerNetCode(id int) {
-	nox_player_netCode_85319C = C.uint(id)
+	nox_player_netCode_85319C = uint32(id)
 }
 
 func Nox_xxx_playerForceDisconnect_4DE7C0(ind ntype.PlayerInd) {
-	nox_xxx_playerForceDisconnect_4DE7C0(C.int(ind))
+	nox_xxx_playerForceDisconnect_4DE7C0(int32(ind))
 }
 
 func Get_nox_xxx_updatePlayerMonsterBot_4FAB20() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_updatePlayerMonsterBot_4FAB20)
+	return cptr_nox_xxx_updatePlayerMonsterBot_4FAB20
 }
 
 func Nox_xxx_netNeedTimestampStatus_4174F0(pl *server.Player, v int) {
-	nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(pl.C()), C.int(v))
+	nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(pl.C()), int32(v))
 }
 
 func Sub_40A1F0(v int) {
-	sub_40A1F0(C.int(v))
+	sub_40A1F0(int32(v))
 }
 
 func Nox_game_sendQuestStage_4D6960(v ntype.PlayerInd) {
-	nox_game_sendQuestStage_4D6960(C.int(v))
+	nox_game_sendQuestStage_4D6960(int32(v))
 }
 
 func Nox_xxx_playerForceSendLessons_416E50(v int) {
-	nox_xxx_playerForceSendLessons_416E50(C.int(v))
+	nox_xxx_playerForceSendLessons_416E50(int32(v))
 }
 
 func Get_nox_xxx_updatePlayerObserver_4E62F0() unsafe.Pointer {
-	return C.nox_xxx_updatePlayerObserver_4E62F0
+	return cptr_nox_xxx_updatePlayerObserver_4E62F0
 }
 
 func Nox_xxx_playerRemoveSpawnedStuff_4E5AD0(u *server.Object) {
@@ -205,15 +190,15 @@ func Sub_4E6150(p *server.Player) *server.Object {
 }
 
 func Get_nox_xxx_updatePlayer_4F8100() unsafe.Pointer {
-	return C.nox_xxx_updatePlayer_4F8100
+	return cptr_nox_xxx_updatePlayer_4F8100
 }
 
 func Nox_xxx_playerUnsetStatus_417530(p *server.Player, a2 int) {
-	nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(p.C()), C.int(a2))
+	nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(p.C()), int32(a2))
 }
 
 func Nox_xxx_playerResetImportantCtr_4E4F40(v ntype.PlayerInd) {
-	nox_xxx_playerResetImportantCtr_4E4F40(C.int(v))
+	nox_xxx_playerResetImportantCtr_4E4F40(int32(v))
 }
 
 func Get_dword_5d4594_1046492() int {
@@ -225,15 +210,15 @@ func Nox_xxx_playerInitColors_461460(pl *server.Player) {
 }
 
 func Sub_425B30(a1 unsafe.Pointer, a2 ntype.PlayerInd) {
-	sub_425B30((*C.nox_player_team_t)(a1), C.int(a2))
+	sub_425B30((*nox_player_team_t)(a1), int32(a2))
 }
 
 func Sub_425A70(a1 int) unsafe.Pointer {
-	return unsafe.Pointer(sub_425A70(C.int(a1)))
+	return unsafe.Pointer(sub_425A70(int32(a1)))
 }
 
 func Sub_425AD0(a1 int, a2 *uint16) unsafe.Pointer {
-	return unsafe.Pointer(sub_425AD0(C.int(a1), (*C.ushort)(unsafe.Pointer(a2))))
+	return unsafe.Pointer(sub_425AD0(int32(a1), (*uint16)(unsafe.Pointer(a2))))
 }
 
 func Sub_41D670(a1 string) {
@@ -265,7 +250,7 @@ func Nox_xxx_playerLeaveObserver_0_4E6AA0(p *server.Player) {
 }
 
 func Nox_xxx_netGuiGameSettings_4DD9B0(a1 int, a2 *server.Settings2, a3 int) {
-	nox_xxx_netGuiGameSettings_4DD9B0(C.char(a1), unsafe.Pointer(a2), C.int(a3))
+	nox_xxx_netGuiGameSettings_4DD9B0(int8(a1), unsafe.Pointer(a2), int32(a3))
 }
 
 func Sub_459AA0(a1 *server.Settings2) {
@@ -273,15 +258,15 @@ func Sub_459AA0(a1 *server.Settings2) {
 }
 
 func Nox_xxx_netNotifyRate_4D7F10(v ntype.PlayerInd) {
-	nox_xxx_netNotifyRate_4D7F10(C.int(v))
+	nox_xxx_netNotifyRate_4D7F10(int32(v))
 }
 
 func Nox_xxx_plrReadVals_4EEDC0(obj *server.Object, a2 int) {
-	nox_xxx_plrReadVals_4EEDC0(asObjectC(obj), C.int(a2))
+	nox_xxx_plrReadVals_4EEDC0(asObjectC(obj), int32(a2))
 }
 
 func Nox_xxx_playerManaAdd_4EEB80(obj *server.Object, v int) {
-	nox_xxx_playerManaAdd_4EEB80(asObjectC(obj), C.short(v))
+	nox_xxx_playerManaAdd_4EEB80(asObjectC(obj), int16(v))
 }
 
 func Nox_xxx_removePoison_4EE9D0(obj *server.Object) {
@@ -289,23 +274,23 @@ func Nox_xxx_removePoison_4EE9D0(obj *server.Object) {
 }
 
 func Sub_4FD0E0(obj *server.Object, sp spell.ID) int {
-	return int(sub_4FD0E0(asObjectC(obj), C.int(sp)))
+	return int(sub_4FD0E0(asObjectC(obj), int32(sp)))
 }
 
 func Nox_xxx_checkPlrCantCastSpell_4FD150(obj *server.Object, sp spell.ID, a3 int) int {
-	return int(nox_xxx_checkPlrCantCastSpell_4FD150(asObjectC(obj), C.int(sp), C.int(a3)))
+	return int(nox_xxx_checkPlrCantCastSpell_4FD150(asObjectC(obj), int32(sp), int32(a3)))
 }
 
 func Sub_4FCF90(obj *server.Object, sp spell.ID, a3 int) int {
-	return int(sub_4FCF90(asObjectC(obj), C.int(sp), C.int(a3)))
+	return int(sub_4FCF90(asObjectC(obj), int32(sp), int32(a3)))
 }
 
 func Sub_4D79A0(pli ntype.PlayerInd) {
-	sub_4D79A0(C.char(pli))
+	sub_4D79A0(int8(pli))
 }
 
 func Sub_4E80C0(pli ntype.PlayerInd) {
-	sub_4E80C0(C.char(pli))
+	sub_4E80C0(int8(pli))
 }
 
 func Nox_xxx_player_4E3CE0() int {
@@ -313,13 +298,13 @@ func Nox_xxx_player_4E3CE0() int {
 }
 
 func Sub_425E90(pl *server.Player, a2 int8) {
-	sub_425E90(pl.C(), C.char(a2))
+	sub_425E90(pl.C(), int8(a2))
 }
 
 func Sub_4E55F0(pli ntype.PlayerInd) {
-	sub_4E55F0(C.uchar(pli))
+	sub_4E55F0(uint8(pli))
 }
 
-func nox_xxx_printToAll_4D9FD0_go(a1 C.int, str *C.wchar2_t) {
+func nox_xxx_printToAll_4D9FD0_go(a1 int32, str *uint16) {
 	nox_xxx_printToAll_4D9FD0(int8(a1), str)
 }

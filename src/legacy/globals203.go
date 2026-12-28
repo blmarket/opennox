@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "client__gui__guicon.h"
-*/
-import "C"
 import "unsafe"
 
 // Functions of the commands of the console of the sets of the sysop password, the allows of the
@@ -11,12 +7,11 @@ import "unsafe"
 // names and signatures, for the command table that calls them.
 
 // consolePrintf203 prints the format fmt (of no arguments) to the console in the color cl.
-func consolePrintf203(cl C.uchar, fmt *wchar2_t) C.int {
+func consolePrintf203(cl uint8, fmt *wchar2_t) int32 {
 	return nox_gui_console_Printf_450C00(cl, fmt)
 }
 
-//export nox_cmd_set_sysop
-func nox_cmd_set_sysop(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
+func nox_cmd_set_sysop(tokInd, tokCnt int32, tokens **wchar2_t) int32 {
 	// Sets the sysop password to the token tokInd (of 3 tokens), and prints the message of it.
 	if tokCnt != 3 {
 		return 0
@@ -29,30 +24,27 @@ func nox_cmd_set_sysop(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
 	}
 	nox_xxx_sysopSetPass_40A610(token)
 	s := nox_strman_loadString_40F1D0(internCStr("sysoppasswordset"), nil, internCStr("C:\\NoxPost\\src\\Client\\System\\parsecmd.c"), 1352)
-	consolePrintf203(C.NOX_CONSOLE_RED, s)
+	consolePrintf203(NOX_CONSOLE_RED, s)
 	return 1
 }
 
-//export nox_cmd_allow_user
-func nox_cmd_allow_user(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
+func nox_cmd_allow_user(tokInd, tokCnt int32, tokens **wchar2_t) int32 {
 	// Prints the message of the command not implemented.
 	s := nox_strman_loadString_40F1D0(internCStr("notyetimplemented"), nil, internCStr("C:\\NoxPost\\src\\Client\\System\\parsecmd.c"), 3698)
-	consolePrintf203(C.NOX_CONSOLE_RED, s)
+	consolePrintf203(NOX_CONSOLE_RED, s)
 	return 1
 }
 
-//export nox_cmd_allow_ip
-func nox_cmd_allow_ip(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
+func nox_cmd_allow_ip(tokInd, tokCnt int32, tokens **wchar2_t) int32 {
 	// Prints the message of the command not implemented.
 	s := nox_strman_loadString_40F1D0(internCStr("notyetimplemented"), nil, internCStr("C:\\NoxPost\\src\\Client\\System\\parsecmd.c"), 3704)
-	consolePrintf203(C.NOX_CONSOLE_RED, s)
+	consolePrintf203(NOX_CONSOLE_RED, s)
 	return 1
 }
 
-//export nox_cmd_set_spellpts
-func nox_cmd_set_spellpts(tokInd, tokCnt C.int, tokens **wchar2_t) C.int {
+func nox_cmd_set_spellpts(tokInd, tokCnt int32, tokens **wchar2_t) int32 {
 	// Prints the message of the command not implemented.
 	s := nox_strman_loadString_40F1D0(internCStr("notyetimplemented"), nil, internCStr("C:\\NoxPost\\src\\Client\\System\\parsecmd.c"), 3830)
-	consolePrintf203(C.NOX_CONSOLE_RED, s)
+	consolePrintf203(NOX_CONSOLE_RED, s)
 	return 1
 }

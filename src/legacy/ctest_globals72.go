@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_server_questMaybeWarp_4E8F60() bool {
-	return bool(C.nox_server_questMaybeWarp_4E8F60())
+	return nox_server_questMaybeWarp_4E8F60()
 }
 
 func ctest_sub_40A770() int32 {
-	return int32(C.sub_40A770())
+	return sub_40A770()
 }

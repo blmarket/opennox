@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,33 +12,30 @@ import (
 
 const guirankFile = "C:\\NoxPost\\src\\client\\Gui\\guirank.c"
 
-//export sub_46DC60
-func sub_46DC60(a1 C.int, a2 C.uchar, a3 C.int) *wchar2_t {
+func sub_46DC60(a1 int32, a2 uint8, a3 int32) *wchar2_t {
 	// Sets the text a3 (of the error, of none) of the window a1, of a2.
 	if a3 != 0 {
 		return (*wchar2_t)(intPtr(sub_46DC00(a1, a2, a3)))
 	}
 	res := nox_strman_loadString_40F1D0(internCStr("InternalError"), nil, internCStr(guirankFile), 1050)
 	if res != nil {
-		res = (*wchar2_t)(intPtr(sub_46DC00(a1, a2, C.int(uintptr(unsafe.Pointer(res))))))
+		res = (*wchar2_t)(intPtr(sub_46DC00(a1, a2, int32(uintptr(unsafe.Pointer(res))))))
 	}
 	return res
 }
 
-//export sub_46F030
 func sub_46F030() *wchar2_t {
 	// Loads the 3 texts (at 1084056) of the ranks, of their names (at 145676).
 	var res *wchar2_t
 	for i := uintptr(0); i < 12; i += 4 {
-		res = nox_strman_loadString_40F1D0((*C.char)(intPtr(C.int(memmap.Uint32(0x587000, 145676+i)))), nil,
+		res = nox_strman_loadString_40F1D0((*int8)(intPtr(int32(memmap.Uint32(0x587000, 145676+i)))), nil,
 			internCStr(guirankFile), 167)
 		*memmap.PtrUint32(0x5D4594, 1084056+i) = uint32(uintptr(unsafe.Pointer(res)))
 	}
 	return res
 }
 
-//export nox_gui_wol_gameModeString_43BCB0
-func nox_gui_wol_gameModeString_43BCB0(a1 C.short) *wchar2_t {
+func nox_gui_wol_gameModeString_43BCB0(a1 int16) *wchar2_t {
 	// The name of the mode of the game of the flags a1.
 	load := func(name string, line int) *wchar2_t {
 		return nox_strman_loadString_40F1D0(internCStr(name), nil, internCStr("C:\\NoxPost\\src\\client\\shell\\noxworld.c"), line)
@@ -64,13 +57,12 @@ func nox_gui_wol_gameModeString_43BCB0(a1 C.short) *wchar2_t {
 	return load("Chat", 3559)
 }
 
-//export sub_413480
-func sub_413480(a1 C.char) *wchar2_t {
+func sub_413480(a1 int8) *wchar2_t {
 	// The name of the modifier (of the 6 of 20 bytes at 27332) of the key a1 (of its sign: of no
 	// keys of the high bit), or none.
 	for v1 := uintptr(0); v1 < 6; v1++ {
 		if int(a1) == int(memmap.Uint8(0x587000, 27332+20*v1)) {
-			return nox_strman_loadString_40F1D0((*C.char)(intPtr(C.int(memmap.Uint32(0x587000, 27344+20*v1)))), nil,
+			return nox_strman_loadString_40F1D0((*int8)(intPtr(int32(memmap.Uint32(0x587000, 27344+20*v1)))), nil,
 				internCStr("C:\\NoxPost\\src\\common\\Object\\Modifier.c"), 2087)
 		}
 	}

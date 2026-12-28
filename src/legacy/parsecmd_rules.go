@@ -1,16 +1,10 @@
 package legacy
 
-/*
-#include "GAME1.h"
-int sub_4AD840();
-*/
-import "C"
-
 func Sub_4AD840() {
 	sub_4AD840()
 }
 func Sub_409E70(a1 int) {
-	sub_409E70(C.int(a1))
+	sub_409E70(int32(a1))
 }
 func Sub_415960(a1 string) uint32 {
 	return uint32(sub_415960(internWStr(a1)))

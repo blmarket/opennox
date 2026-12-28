@@ -1,16 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_831224;
-extern uint32_t dword_5d4594_831240;
-extern uint32_t dword_5d4594_831244;
-extern uint32_t dword_5d4594_1049976;
-extern uint32_t dword_5d4594_1049992;
-extern uint32_t dword_5d4594_1049996;
-extern uint32_t dword_5d4594_1050008;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -21,8 +10,7 @@ import (
 // briefings at the ends of their fades, and the plays of the samples of the dialogs of the
 // options, ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_inventoryLoadImages_467050
-func nox_xxx_inventoryLoadImages_467050() *C.char {
+func nox_xxx_inventoryLoadImages_467050() *int8 {
 	// Loads the images of the inventory (at 1049908 to 1050004 of their words, of the globals at
 	// 1049976, 1049992 and 1049996), in order, and the animation of the extra lives (at
 	// 1050008), returned.
@@ -59,25 +47,23 @@ func nox_xxx_inventoryLoadImages_467050() *C.char {
 		*e.p = uint32(uintptr(unsafe.Pointer(Nox_xxx_gLoadImg(e.name).C())))
 	}
 	res := Nox_xxx_gLoadAnim("ExtraLives").C()
-	dword_5d4594_1050008 = C.uint32_t(uintptr(res))
-	return (*C.char)(res)
+	dword_5d4594_1050008 = uint32(uintptr(res))
+	return (*int8)(res)
 }
 
-//export nox_xxx_playGMCAPsmth_44E3E0
-func nox_xxx_playGMCAPsmth_44E3E0() C.int {
+func nox_xxx_playGMCAPsmth_44E3E0() int32 {
 	// Ends the fade of the briefing (of the flag at 831248), and plays its dialog (at 831240, of
 	// the volume 100) of the flag of its dialog (at 831224), started (of the flag at 831244). Of
 	// the result of the play, or of the flag (of none).
-	res := C.int(dword_5d4594_831224)
+	res := int32(dword_5d4594_831224)
 	*memmap.PtrUint32(0x5D4594, 831248) = 1
 	if dword_5d4594_831224 != 0 {
-		res = C.int(nox_xxx_playDialogFile_44D900((*byte)(unsafe.Pointer(uintptr(dword_5d4594_831240))), 100))
+		res = int32(nox_xxx_playDialogFile_44D900((*byte)(unsafe.Pointer(uintptr(dword_5d4594_831240))), 100))
 		dword_5d4594_831244 = 1
 	}
 	return res
 }
 
-//export sub_4AA650
 func sub_4AA650() {
 	// Plays the next sample of the dialogs of the options (of the volume 100), of no dialog
 	// playing: the dialog of the string of the next name (of the 3 at 172892 of 0x587000, of the
@@ -86,8 +72,8 @@ func sub_4AA650() {
 		p := memmap.PtrUint32(0x5D4594, 1309744)
 		i := *p
 		*p = i + 1
-		v2 := (*C.char)(*memmap.PtrPtr(0x587000, uintptr(172892+4*i)))
-		var v3 *C.char
+		v2 := (*int8)(*memmap.PtrPtr(0x587000, uintptr(172892+4*i)))
+		var v3 *int8
 		nox_strman_loadString_40F1D0(v2, &v3, internCStr("C:\\NoxPost\\src\\client\\shell\\Options.c"), 131)
 		*p %= 3
 		if v3 != nil {

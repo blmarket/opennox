@@ -2,13 +2,6 @@
 
 package legacy
 
-/*
-#include "client__shell__noxworld.h"
-extern void* dword_5d4594_815000;
-extern uint32_t dword_5d4594_815096;
-extern uint32_t dword_5d4594_815100;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -26,17 +19,17 @@ func ctestvar_dword_5d4594_815100() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_43B630() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_43B630())
+	return unsafe.Pointer(sub_43B630())
 }
 
 func ctest_sub_43B6E0() {
-	C.sub_43B6E0()
+	sub_43B6E0()
 }
 
 func ctest_sub_43B750() {
-	C.sub_43B750()
+	sub_43B750()
 }
 
 func ctest_sub_438BD0() int32 {
-	return int32(C.sub_438BD0())
+	return sub_438BD0()
 }

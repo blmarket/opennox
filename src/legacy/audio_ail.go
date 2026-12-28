@@ -1,34 +1,5 @@
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "client/audio/ail/compat_mss.h"
-
-void sub_43E910(int a1);
-void sub_43E8E0(int a1);
-void sub_43EDB0(HSAMPLE a1);
-int sub_43EE00(void* a1);
-int sub_43F060(uint32_t* a1);
-int sub_43F0E0(uint32_t* a1);
-char* sub_413890();
-int sub_486640(void* a1, int a2);
-
-extern void* dword_587000_127004;
-extern uint32_t dword_5d4594_816376;
-extern uint32_t dword_5d4594_831084;
-extern uint32_t dword_5d4594_831092;
-
-void sub_43DC00();
-void sub_44D960();
-void sub_453050();
-int sub_451850(int a2, void* a3);
-extern void* dword_587000_122852;
-extern void* dword_587000_81128;
-extern void* dword_587000_93164;
-extern void* dword_5d4594_805984;
-extern void* dword_587000_155144;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -66,48 +37,43 @@ type AudioSample struct {
 	Flag7  uint32         // 7, 28
 }
 
-//export sub_43E8E0
 func sub_43E8E0(a1 int) {}
 
-//export sub_43E910
 func sub_43E910(a1 int) {}
 
-//export sub_43F050
 func sub_43F050() int {
 	return 0
 }
 
-//export sub_43F0D0
 func sub_43F0D0() int {
 	return 0
 }
 
-//export sub_43F030
 func sub_43F030(a1 int) int {
 	panic("abort")
 }
 
-func AIL_set_stream_volume(s C.HSTREAM, volume C.int32_t) {
+func AIL_set_stream_volume(s HSTREAM, volume int32) {
 	ail.Stream(unsafe.Pointer(s)).SetVolume(int(volume))
 }
 
-func AIL_stream_position(s C.HSTREAM) C.int32_t {
-	return C.int32_t(ail.Stream(unsafe.Pointer(s)).Position())
+func AIL_stream_position(s HSTREAM) int32 {
+	return int32(ail.Stream(unsafe.Pointer(s)).Position())
 }
 
-func AIL_stream_status(s C.HSTREAM) C.int32_t {
-	return C.int32_t(ail.Stream(unsafe.Pointer(s)).Status())
+func AIL_stream_status(s HSTREAM) int32 {
+	return int32(ail.Stream(unsafe.Pointer(s)).Status())
 }
 
-func AIL_load_sample_buffer(s C.HSAMPLE, num C.uint32_t, buf unsafe.Pointer, sz C.uint32_t) {
+func AIL_load_sample_buffer(s HSAMPLE, num uint32, buf unsafe.Pointer, sz uint32) {
 	ail.Sample(unsafe.Pointer(s)).LoadBuffer(uint32(num), unsafe.Slice((*byte)(buf), int(sz)))
 }
 
-func AIL_sample_buffer_ready(s C.HSAMPLE) C.int32_t {
-	return C.int32_t(ail.Sample(unsafe.Pointer(s)).BufferReady())
+func AIL_sample_buffer_ready(s HSAMPLE) int32 {
+	return int32(ail.Sample(unsafe.Pointer(s)).BufferReady())
 }
 
-func AIL_sample_user_data(s C.HSAMPLE) unsafe.Pointer {
+func AIL_sample_user_data(s HSAMPLE) unsafe.Pointer {
 	v := ail.Sample(unsafe.Pointer(s)).UserData()
 	if v == nil {
 		return nil
@@ -115,34 +81,28 @@ func AIL_sample_user_data(s C.HSAMPLE) unsafe.Pointer {
 	return unsafe.Pointer(v.(*AudioSample))
 }
 
-//export sub_43F010
 func sub_43F010(a1 unsafe.Pointer) int {
 	p := (*AudioVoice)(a1).Sample()
 	p.Smp.Stop()
 	return 0
 }
 
-//export sub_43EA20
 func sub_43EA20(a1 unsafe.Pointer) int {
 	return Sub_43EA20(a1)
 }
 
-//export sub_43E9F0
 func sub_43E9F0() {
 	Sub_43E9F0()
 }
 
-//export sub_43E940
 func sub_43E940(a1 unsafe.Pointer) int {
 	return Sub_43E940(a1)
 }
 
-//export sub_43EFD0
 func sub_43EFD0(a1 unsafe.Pointer) int {
 	return Sub_43EFD0(a1)
 }
 
-//export sub_43EC10
 func sub_43EC10() int {
 	return Sub_43EC10()
 }
@@ -151,8 +111,7 @@ func sub_43F130() int {
 	return int(Sub_43F130())
 }
 
-//export sub_43ED00
-func sub_43ED00(a1p *C.uint32_t) int {
+func sub_43ED00(a1p *uint32) int {
 	return Sub_43ED00(unsafe.Pointer(a1p))
 }
 
@@ -168,21 +127,18 @@ func sub_44D7E0(a1 int) int {
 	return Sub_44D7E0(a1)
 }
 
-func sub_44D660(a1 *C.char) int {
+func sub_44D660(a1 *int8) int {
 	return bool2int(Sub_44D660(GoString(a1)))
 }
 
-//export sub_43F060
-func sub_43F060(a1p *C.uint32_t) int {
+func sub_43F060(a1p *uint32) int {
 	return Sub_43F060(unsafe.Pointer(a1p))
 }
 
-//export sub_43EC30
 func sub_43EC30(a1p unsafe.Pointer) int {
 	return Sub_43EC30(unsafe.Pointer(a1p))
 }
 
-//export sub_43ECB0
 func sub_43ECB0(a1p unsafe.Pointer) int {
 	return Sub_43ECB0(unsafe.Pointer(a1p))
 }
@@ -205,15 +161,15 @@ func sub_486520(a2 unsafe.Pointer) int {
 }
 
 func Sub_42EBB0(a1 int, a2 unsafe.Pointer, a3 int, a4 string) {
-	sub_42EBB0(C.uint(a1), a2, C.int(a3), internCStr(a4))
+	sub_42EBB0(uint32(a1), a2, int32(a3), internCStr(a4))
 }
 
 func Get_sub_43E910() unsafe.Pointer {
-	return C.sub_43E910
+	return cptr_sub_43E910
 }
 
 func Get_sub_43E8E0() unsafe.Pointer {
-	return C.sub_43E8E0
+	return cptr_sub_43E8E0
 }
 
 func Get_dword_587000_127004() unsafe.Pointer {
@@ -221,7 +177,7 @@ func Get_dword_587000_127004() unsafe.Pointer {
 }
 
 func Sub_43F0E0(v unsafe.Pointer) int {
-	return int(sub_43F0E0((*C.uint32_t)(v)))
+	return int(sub_43F0E0((*uint32)(v)))
 }
 
 func Sub_43EE00(v *AudioSample) {
@@ -229,7 +185,7 @@ func Sub_43EE00(v *AudioSample) {
 }
 
 func Sub_43EDB0(v ail.Sample) {
-	sub_43EDB0((C.HSAMPLE)(unsafe.Pointer(v)))
+	sub_43EDB0((HSAMPLE)(unsafe.Pointer(v)))
 }
 
 func Sub_413890() string {
@@ -257,7 +213,7 @@ func Get_dword_5d4594_816376() ail.Driver {
 }
 
 func Set_dword_5d4594_816376(drv ail.Driver) {
-	dword_5d4594_816376 = C.uint(drv)
+	dword_5d4594_816376 = uint32(drv)
 }
 
 func sub_486320(a1 unsafe.Pointer, a2 int) unsafe.Pointer {
@@ -275,7 +231,7 @@ func sub_4863B0(p unsafe.Pointer) int {
 }
 
 func Sub_486640(a1 unsafe.Pointer, a2 int) int {
-	return int(sub_486640(a1, C.int(a2)))
+	return int(sub_486640(a1, int32(a2)))
 }
 
 func Get_dword_5d4594_805984() unsafe.Pointer {
@@ -305,11 +261,11 @@ func sub_4862E0(a1 unsafe.Pointer, a2 int32) int {
 }
 
 func Sub_451850(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	sub_451850(C.int(uintptr(a1)), a2)
+	sub_451850(int32(uintptr(a1)), a2)
 }
 
 func Sub_486FA0(a1 int) {
-	sub_486FA0(C.int(a1))
+	sub_486FA0(int32(a1))
 }
 
 type AudioFormat struct {
@@ -317,15 +273,15 @@ type AudioFormat struct {
 }
 
 func Sub_487D00(a1 *AudioFormat) {
-	sub_487D00((*C.uint32_t)(unsafe.Pointer(a1)))
+	sub_487D00((*uint32)(unsafe.Pointer(a1)))
 }
 
 func Sub_487150(a1 int, a2 *AudioFormat) unsafe.Pointer {
-	return unsafe.Pointer(sub_487150(C.int(a1), unsafe.Pointer(a2)))
+	return unsafe.Pointer(sub_487150(int32(a1), unsafe.Pointer(a2)))
 }
 
 func Sub_487790(a1 unsafe.Pointer, a2 int) int {
-	return int(sub_487790(C.int(uintptr(a1)), C.int(a2)))
+	return int(sub_487790(int32(uintptr(a1)), int32(a2)))
 }
 
 func sub_44D8F0() { Dialogs.Sub_44D8F0() }
@@ -335,7 +291,7 @@ func sub_44D5C0(a1 int, a2 int) {
 }
 
 func (v *AudioVoice) consume(n int) {
-	v.field_296 += C.uint32_t(n)
-	v.field_300 -= C.uint32_t(n)
-	v.field_304 -= C.uint32_t(n)
+	v.field_296 += uint32(n)
+	v.field_300 -= uint32(n)
+	v.field_304 -= uint32(n)
 }

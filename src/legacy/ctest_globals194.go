@@ -2,34 +2,26 @@
 
 package legacy
 
-/*
-#include "server__script__builtin.h"
-#include "GAME1_1.h"
-#include "GAME5.h"
-#include "GAME1_2.h"
-int nox_script_SetRoamFlagGroup_515CB0();
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_moverGoTo_5124C0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_moverGoTo_5124C0((*C.uint32_t)(a1), (*C.uint32_t)(a2)))
+	return nox_xxx_moverGoTo_5124C0((*uint32)(a1), (*uint32)(a2))
 }
 
 func ctest_nox_script_SetRoamFlagGroup_515CB0() int32 {
-	return int32(C.nox_script_SetRoamFlagGroup_515CB0())
+	return nox_script_SetRoamFlagGroup_515CB0()
 }
 
 func ctest_sub_4198A0(a1 int32, a2 int32, a3 int32) {
-	C.sub_4198A0(C.int(a1), C.int(a2), C.int(a3))
+	sub_4198A0(a1, a2, a3)
 }
 
 func ctest_nox_xxx_monsterGetObjEscortName_546600(a1 int32) int32 {
-	return int32(C.nox_xxx_monsterGetObjEscortName_546600(C.int(a1)))
+	return nox_xxx_monsterGetObjEscortName_546600(a1)
 }
 
 func ctest_sub_436550() int32 {
-	return int32(C.sub_436550())
+	return sub_436550()
 }

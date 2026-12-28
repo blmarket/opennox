@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t nox_color_white_2523948;
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -16,8 +11,7 @@ import (
 // Functions of the draws of the spits of the spiders and of the particles, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export nox_thing_spider_spit_draw
-func nox_thing_spider_spit_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
+func nox_thing_spider_spit_draw(a1 *uint32, dr *nox_drawable) int32 {
 	// The spit from the point of dr (at 12, of its height at 104, signed) to its point at 32, in
 	// the viewport a1: of 2 lines (of their sides of the larger distance) and a square of the color
 	// at 956 of 0x85B3FC, then of a line and a square of the white color.
@@ -58,8 +52,7 @@ func nox_thing_spider_spit_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
 	return 1
 }
 
-//export nox_thing_particle_draw
-func nox_thing_particle_draw(a1 C.int, dr *nox_drawable) C.int {
+func nox_thing_particle_draw(a1 int32, dr *nox_drawable) int32 {
 	// The point of the drawable dr (at 12) of its particle (at 432: of its point at 80, of 16 bits
 	// of fractions), and the update of the particle (by its function at 124, of any).
 	type particle215 struct {

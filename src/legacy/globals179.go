@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stddef.h>
-#include <stdlib.h>
-#include <string.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -23,12 +17,11 @@ type textBufRec179 struct {
 
 var _ = [1]struct{}{}[636-unsafe.Offsetof(textBufRec179{}.Text)]
 
-//export sub_428540
-func sub_428540(a1 C.int, a2 *C.char, a3 C.int) C.uint {
+func sub_428540(a1 int32, a2 *int8, a3 int32) uint32 {
 	// Copies the a3 characters (of 16 bits) of a2 to a new text (at 636 of a1, freeing the old
 	// one), and sets the count (at 741308) to a3. It is the count of the bytes copied.
 	rec := (*textBufRec179)(intPtr(a1))
-	if old := intPtr(C.int(rec.Text)); old != nil {
+	if old := intPtr(int32(rec.Text)); old != nil {
 		alloc.FreePinned(old)
 		rec.Text = 0
 	}
@@ -40,11 +33,10 @@ func sub_428540(a1 C.int, a2 *C.char, a3 C.int) C.uint {
 		result = n
 	}
 	*memmap.PtrUint32(0x5D4594, 741308) = uint32(a3)
-	return C.uint(result)
+	return uint32(result)
 }
 
-//export sub_56FB60
-func sub_56FB60(item *nox_object_t) C.int {
+func sub_56FB60(item *nox_object_t) int32 {
 	// The checksum of the item: of its net code, health, type, init data (of the size of its
 	// type) and name (of the words of their bytes), or 0 of none.
 	if item == nil {
@@ -55,12 +47,12 @@ func sub_56FB60(item *nox_object_t) C.int {
 	v4 := uint32(sub_4E4C10(item)) ^ v3
 	v5 := nox_object_getInitData_4E4C30(item)
 	if v6 := sub_4E4C50(item); v5 != 0 && v6 > 0 {
-		v4 ^= uint32(nox_xxx_protectionStringCRC_56FAC0((*C.int)(intPtr(v5)), C.uint(v6)))
+		v4 ^= uint32(nox_xxx_protectionStringCRC_56FAC0((*int32)(intPtr(v5)), uint32(v6)))
 	}
 	if v7 := sub_4E4C80(item); v7 != 0 {
-		if n := C.strlen((*C.char)(intPtr(v7))); n != 0 {
-			v4 ^= uint32(nox_xxx_protectionStringCRC_56FAC0((*C.int)(intPtr(v7)), C.uint(n)))
+		if n := cStrlen((*int8)(intPtr(v7))); n != 0 {
+			v4 ^= uint32(nox_xxx_protectionStringCRC_56FAC0((*int32)(intPtr(v7)), uint32(n)))
 		}
 	}
-	return C.int(v4)
+	return int32(v4)
 }

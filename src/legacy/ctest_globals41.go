@@ -2,52 +2,46 @@
 
 package legacy
 
-/*
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "server__system__trade.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_orderUnitLocal_500C70(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_orderUnitLocal_500C70(C.int(a1), C.int(a2)))
+	return nox_xxx_orderUnitLocal_500C70(a1, a2)
 }
 
 func ctest_sub_4F7DB0(a1 int32, a2 int8) {
-	C.sub_4F7DB0(C.int(a1), C.char(a2))
+	sub_4F7DB0(a1, a2)
 }
 
 func ctest_sub_500CA0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_500CA0(C.int(a1), C.int(a2)))
+	return sub_500CA0(a1, a2)
 }
 
 func ctest_sub_4FA280(a1 int32) int32 {
-	return int32(C.sub_4FA280(C.int(a1)))
+	return sub_4FA280(a1)
 }
 
 func ctest_nox_xxx_servSendShopItems_50F280(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_servSendShopItems_50F280(C.int(a1), (*C.nox_trade_session_t)(a2)))
+	return nox_xxx_servSendShopItems_50F280(a1, (*nox_trade_session_t)(a2))
 }
 
 func ctest_sub_5105D0(a1 int32) int32 {
-	return int32(C.sub_5105D0(C.int(a1)))
+	return sub_5105D0(a1)
 }
 
 func ctest_sub_510540(a1 int32) int32 {
-	return int32(C.sub_510540(C.int(a1)))
+	return sub_510540(a1)
 }
 
 func ctest_sub_51A940(a1 int32) int32 {
-	return int32(C.sub_51A940(C.int(a1)))
+	return sub_51A940(a1)
 }
 
 func ctest_sub_51D100(a1 int32) int32 {
-	return int32(C.sub_51D100(C.int(a1)))
+	return sub_51D100(a1)
 }
 
 func ctest_sub_51D0F0(a1 int8) int32 {
-	return int32(C.sub_51D0F0(C.char(a1)))
+	return sub_51D0F0(a1)
 }

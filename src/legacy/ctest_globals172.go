@@ -2,22 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3.h"
-#include "GAME3_1.h"
-#include "GAME1_2.h"
-extern nox_gui_animation* nox_wnd_xxx_1307732;
-extern uint32_t dword_5d4594_1307736;
-extern nox_gui_animation* nox_wnd_xxx_1309740;
-extern void* dword_5d4594_1309720;
-extern nox_gui_animation* nox_wnd_xxx_1522608;
-extern uint32_t dword_5d4594_1522604;
-extern uint32_t dword_5d4594_1522612;
-extern nox_gui_animation* nox_wnd_xxx_1308092;
-extern uint32_t dword_5d4594_1319232;
-extern uint32_t dword_5d4594_1319236;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -63,25 +47,25 @@ func ctestvar_dword_5d4594_1319236() (unsafe.Pointer, int) {
 }
 
 func ctestfn_nox_xxx_cliDrawConnectedLoop_43B360() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_cliDrawConnectedLoop_43B360)
+	return cptr_nox_xxx_cliDrawConnectedLoop_43B360
 }
 
 func ctest_sub_4A49A0() int32 {
-	return int32(C.sub_4A49A0())
+	return sub_4A49A0()
 }
 
 func ctest_sub_4AB0C0() int32 {
-	return int32(C.sub_4AB0C0())
+	return sub_4AB0C0()
 }
 
 func ctest_sub_4CBBB0() int32 {
-	return int32(C.sub_4CBBB0())
+	return sub_4CBBB0()
 }
 
 func ctest_sub_4A6C90() int32 {
-	return int32(C.sub_4A6C90())
+	return sub_4A6C90()
 }
 
 func ctest_nox_gui_itemAmount_free_4C03E0() {
-	C.nox_gui_itemAmount_free_4C03E0()
+	nox_gui_itemAmount_free_4C03E0()
 }

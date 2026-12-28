@@ -2,13 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-extern uint32_t dword_5d4594_1062476;
-extern uint32_t dword_5d4594_1062456;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -22,29 +15,29 @@ func ctestvar_dword_5d4594_1062456() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_452F50(a1 int32, a2 int32) int32 {
-	return int32(C.sub_452F50(C.int(a1), C.int(a2)))
+	return sub_452F50(a1, a2)
 }
 
 func ctest_sub_452F80(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_452F80(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_452F80(a1, a2))
 }
 
 func ctest_sub_452FE0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_452FE0(C.int(a1), C.int(a2)))
+	return sub_452FE0(a1, a2)
 }
 
 func ctest_sub_452EE0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_452EE0(C.int(a1), C.int(a2)))
+	return sub_452EE0(a1, a2)
 }
 
 func ctest_sub_46ACE0(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32) {
-	C.sub_46ACE0((*C.uint)(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_46ACE0((*uint32)(a1), a2, a3, a4)
 }
 
 func ctest_sub_456050() int32 {
-	return int32(C.sub_456050())
+	return sub_456050()
 }
 
 func ctest_sub_465CA0() int32 {
-	return int32(C.sub_465CA0())
+	return sub_465CA0()
 }

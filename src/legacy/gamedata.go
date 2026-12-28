@@ -1,19 +1,14 @@
 package legacy
 
-/*
-int nox_xxx_loadMonsterBin_517010();
-*/
-import "C"
-
-func nox_xxx_gamedataGetFloat_419D40(k *C.char) C.double {
+func nox_xxx_gamedataGetFloat_419D40(k *int8) float64 {
 	key := GoString(k)
-	val := C.double(GetServer().S().Balance.Float(key))
+	val := float64(GetServer().S().Balance.Float(key))
 	return val
 }
 
-func nox_xxx_gamedataGetFloatTable_419D70(k *C.char, i int) C.double {
+func nox_xxx_gamedataGetFloatTable_419D70(k *int8, i int) float64 {
 	key := GoString(k)
-	val := C.double(GetServer().S().Balance.FloatInd(key, i))
+	val := float64(GetServer().S().Balance.FloatInd(key, i))
 	return val
 }
 

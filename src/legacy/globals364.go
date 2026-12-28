@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_3.h"
-*/
-import "C"
 import (
 	"encoding/binary"
 	"math"
@@ -19,12 +15,12 @@ func sightDistanceSq(a, b unsafe.Pointer) float64 {
 	return dx*dx + dy*dy
 }
 
-func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
+func nox_xxx_aiLostSight_528560(unit, index int32) int32 {
 	p := intPtr(unit)
 	d := AsObjectP(p).UpdateData
 	ud := asMonsterUpdate(d)
 	target := u32Ptr(ud.ObjectRefs[index])
-	lostSightDebug364(C.uint32_t(gameFrame()), nox_xxx_getUnitName_4E39D0((*nox_object_t)(target)), C.int(AsObjectP(target).NetCode))
+	lostSightDebug364(uint32(gameFrame()), nox_xxx_getUnitName_4E39D0((*nox_object_t)(target)), int32(AsObjectP(target).NetCode))
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&ud.ScriptLostEnemy), target, p, 15)
 	if cur := unsafe.Pointer(asMonsterUpdate(d).CurrentEnemy); cur == u32Ptr(ud.ObjectRefs[index]) {
 		asMonsterUpdate(d).CurrentEnemy = nil
@@ -33,15 +29,14 @@ func nox_xxx_aiLostSight_528560(unit, index C.int) C.int {
 	n := asMonsterUpdate(d).Field282_1 - 1
 	asMonsterUpdate(d).Field282_1 = n
 	if int(index) >= int(n) {
-		return C.int(n)
+		return int32(n)
 	}
 	copy(ud.ObjectRefs[index:n], ud.ObjectRefs[index+1:n+1])
 	// The legacy caller receives the address just past the compacted list.
-	return C.int(uintptr(unsafe.Pointer(&ud.ObjectRefs[n])))
+	return int32(uintptr(unsafe.Pointer(&ud.ObjectRefs[n])))
 }
 
-//export sub_528610
-func sub_528610(unit C.int) {
+func sub_528610(unit int32) {
 	p := intPtr(unit)
 	d := AsObjectP(p).UpdateData
 	asMonsterUpdate(d).CurrentEnemy = nil
@@ -61,8 +56,7 @@ func sub_528610(unit C.int) {
 	}
 }
 
-//export nox_xxx_monsterUpdateSeenEnemies_5286D0
-func nox_xxx_monsterUpdateSeenEnemies_5286D0(candidate, unit C.int) {
+func nox_xxx_monsterUpdateSeenEnemies_5286D0(candidate, unit int32) {
 	p, t := intPtr(unit), intPtr(candidate)
 	if unit == candidate || uint8(AsObjectP(t).ObjClass)&6 == 0 || uint32(AsObjectP(t).ObjFlags)&0x8020 != 0 {
 		return
@@ -85,18 +79,17 @@ func nox_xxx_monsterUpdateSeenEnemies_5286D0(candidate, unit C.int) {
 	}
 }
 
-//export nox_xxx_monsterVisionSeeEnemy_5287B0
-func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate C.int) {
+func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate int32) {
 	p, t := intPtr(unit), intPtr(candidate)
 	d := AsObjectP(p).UpdateData
 	if asMonsterUpdate(d).Field282_1 == 16 {
-		var far C.int
+		var far int32
 		var maxDist float32
 		for i := 0; i < 16; i++ {
 			other := unsafe.Pointer(uintptr(asMonsterUpdate(d).ObjectRefs[i]))
 			if dist := sightDistanceSq(p, other); dist > float64(maxDist) {
 				maxDist = float32(dist)
-				far = C.int(uintptr(other))
+				far = int32(uintptr(other))
 			}
 		}
 		if float64(maxDist) <= sightDistanceSq(p, t) {
@@ -118,11 +111,10 @@ func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate C.int) {
 	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(d).ScriptEnemySighted), t, p, 14)
 }
 
-//export sub_528910
-func sub_528910(unit, target C.int) C.int {
+func sub_528910(unit, target int32) int32 {
 	d := AsObjectP(intPtr(unit)).UpdateData
-	n := C.int(asMonsterUpdate(d).Field282_1)
-	for i := C.int(0); i < n; i++ {
+	n := int32(asMonsterUpdate(d).Field282_1)
+	for i := int32(0); i < n; i++ {
 		if asMonsterUpdate(d).ObjectRefs[int(i)] == uint32(target) {
 			return nox_xxx_aiLostSight_528560(unit, i)
 		}
@@ -130,23 +122,21 @@ func sub_528910(unit, target C.int) C.int {
 	return n
 }
 
-//export sub_528990
-func sub_528990(target *C.nox_object_t) C.int {
+func sub_528990(target *nox_object_t) int32 {
 	for obj := nox_xxx_getFirstUpdatableObject_4DA8A0(); obj != nil; obj = nox_xxx_getNextUpdatableObject_4DA8B0(obj) {
 		p := unsafe.Pointer(obj)
 		if uint8(AsObjectP(p).ObjClass)&2 != 0 && uint8(AsObjectP(p).ObjFlags)&0x20 == 0 {
-			unit := C.int(uintptr(p))
-			sub_528910(unit, C.int(uintptr(unsafe.Pointer(target))))
+			unit := int32(uintptr(p))
+			sub_528910(unit, int32(uintptr(unsafe.Pointer(target))))
 			sub_528610(unit)
 		}
 	}
 	return 0
 }
 
-//export nox_xxx_unitUpdateSightMB_5281F0
-func nox_xxx_unitUpdateSightMB_5281F0(obj *C.nox_object_t) {
+func nox_xxx_unitUpdateSightMB_5281F0(obj *nox_object_t) {
 	p := unsafe.Pointer(obj)
-	unit := C.int(uintptr(p))
+	unit := int32(uintptr(p))
 	d := AsObjectP(p).UpdateData
 	if uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 && nox_xxx_unitIsZombie_534A40(unit) == 0 {
 		return
@@ -168,7 +158,7 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *C.nox_object_t) {
 		if uint32(AsObjectP(t).ObjFlags)&0x8020 != 0 || nox_xxx_unitCanSee_536FB0(obj, other, 0) == 0 ||
 			sightDistanceSq(p, t) > float64(float32(limit*limit)) || sightMovementSq(p) > 1000 ||
 			checkLOS && nox_xxx_unitCanInteractWith_5370E0(obj, other, 0) == 0 {
-			nox_xxx_aiLostSight_528560(unit, C.int(i))
+			nox_xxx_aiLostSight_528560(unit, int32(i))
 			changed = true
 			continue
 		}
@@ -179,7 +169,7 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *C.nox_object_t) {
 	}
 	if (asMonsterUpdate(d).CurrentEnemy == nil || gameFrame()-asMonsterUpdate(d).Field301 > 2*gameFPS()) && (asMonsterUpdate(d).Field302 <= gameFrame() || gameFrame() == memmap.Uint32(0x5D4594, 2487684)) {
 		GetServer().S().Map.EachObjInCircle(asObjectS(obj).Pos(), radius, func(it *server.Object) bool {
-			nox_xxx_monsterUpdateSeenEnemies_5286D0(C.int(uintptr(it.CObj())), unit)
+			nox_xxx_monsterUpdateSeenEnemies_5286D0(int32(uintptr(it.CObj())), unit)
 			return true
 		})
 		asMonsterUpdate(d).Field301 = gameFrame()
@@ -221,8 +211,7 @@ func sightMovementSq(p unsafe.Pointer) float64 {
 	return dx*dx + dy*dy
 }
 
-//export nox_xxx_monsterCmdSend_528BD0
-func nox_xxx_monsterCmdSend_528BD0(unit, source C.int, command *C.char, arg C.short) C.int {
+func nox_xxx_monsterCmdSend_528BD0(unit, source int32, command *int8, arg int16) int32 {
 	p := intPtr(unit)
 	text := GoString(command)
 	// The wire length includes the terminator and is truncated to one byte.
@@ -234,8 +223,8 @@ func nox_xxx_monsterCmdSend_528BD0(unit, source C.int, command *C.char, arg C.sh
 	binary.LittleEndian.PutUint16(packet[6:], uint16(int64(AsObjectP(p).PosVec.Y)))
 	binary.LittleEndian.PutUint16(packet[9:], uint16(arg))
 	copy(packet[11:], text)
-	send := func(player unsafe.Pointer) C.int {
-		return C.int(nox_netlist_addToMsgListCli_40EBC0(int(unitPlayer(player)), 1, (*C.uchar)(&packet[0]), len(packet)))
+	send := func(player unsafe.Pointer) int32 {
+		return int32(nox_netlist_addToMsgListCli_40EBC0(int(unitPlayer(player)), 1, (*uint8)(&packet[0]), len(packet)))
 	}
 	if source != 0 {
 		if uint8(AsObjectP(intPtr(source)).ObjClass)&4 == 0 {
@@ -249,6 +238,6 @@ func nox_xxx_monsterCmdSend_528BD0(unit, source C.int, command *C.char, arg C.sh
 	return 0
 }
 
-func lostSightDebug364(frame C.uint32_t, name *C.char, id C.int) {
+func lostSightDebug364(frame uint32, name *int8, id int32) {
 	nox_ai_debug_printf_5341A0("%d: Lost sight of %s(#%d)\n", frame, name, id)
 }

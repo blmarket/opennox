@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -15,8 +11,6 @@ var (
 	Nox_xxx_gLoadImg  func(name string) *noxrender.Image
 	Nox_xxx_gLoadAnim func(name string) *ImageRef
 )
-
-type nox_video_bag_image_t = C.nox_video_bag_image_t
 
 func asImageH(p *nox_video_bag_image_t) noxrender.ImageHandle {
 	return noxrender.ImageHandle(unsafe.Pointer(p))
@@ -52,7 +46,6 @@ func asImageRef(p *nox_things_imageRef_t) *ImageRef {
 	return AsImageRefP(unsafe.Pointer(p))
 }
 
-type nox_things_imageRef_t = C.nox_things_imageRef_t
 type ImageRef struct {
 	NameBuf    [32]byte       // 0, 0
 	Name2Buf   [64]byte       // 8, 32
@@ -104,14 +97,14 @@ func nox_video_bag_image_type(img *nox_video_bag_image_t) int {
 	return asImage(img).Type()
 }
 
-func nox_xxx_readImgMB_42FAA0(known_idx C.int, typ C.char, cname2 *C.char) *nox_video_bag_image_t {
+func nox_xxx_readImgMB_42FAA0(known_idx int32, typ int8, cname2 *int8) *nox_video_bag_image_t {
 	return (*nox_video_bag_image_t)(GetClient().R2().GetBag().ImageRef(int(known_idx), byte(typ), GoString(cname2)).C())
 }
 
-func nox_xxx_gLoadImg_42F970(name *C.char) *nox_video_bag_image_t {
+func nox_xxx_gLoadImg_42F970(name *int8) *nox_video_bag_image_t {
 	return (*nox_video_bag_image_t)(Nox_xxx_gLoadImg(GoString(name)).C())
 }
 
-func nox_xxx_gLoadAnim_42FA20(name *C.char) *nox_things_imageRef_t {
+func nox_xxx_gLoadAnim_42FA20(name *int8) *nox_things_imageRef_t {
 	return (*nox_things_imageRef_t)(Nox_xxx_gLoadAnim(GoString(name)).C())
 }

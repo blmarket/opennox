@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-static void nox_call_defendEffect_go(void (*fnc)(int, uint32_t*, int, int, int, int2*), int a1, uint32_t* a2, int a3, int a4, int a5, int2* a6) { fnc(a1, a2, a3, a4, a5, a6); }
-*/
-import "C"
 import (
 	"bytes"
 	"encoding/binary"
@@ -26,13 +21,12 @@ func cstrchr(s unsafe.Pointer, c byte) unsafe.Pointer {
 }
 
 // cstrEq is whether the C strings are equal.
-func cstrEq(a, b unsafe.Pointer) bool { return cStrcmp((*C.char)(a), (*C.char)(b)) == 0 }
+func cstrEq(a, b unsafe.Pointer) bool { return cStrcmp((*int8)(a), (*int8)(b)) == 0 }
 
 // cstrlen is strlen of C.
 func cstrlen(s unsafe.Pointer) int { return alloc.StrLen((*byte)(s)) }
 
-//export sub_4CE340
-func sub_4CE340(a1, a2 C.int) C.int {
+func sub_4CE340(a1, a2 int32) int32 {
 	type accRec struct {
 		_     [104]byte
 		Sum   uint16
@@ -44,8 +38,7 @@ func sub_4CE340(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4D0CC0
-func sub_4D0CC0(a1 *C.char) {
+func sub_4D0CC0(a1 *int8) {
 	// Cuts the line at the end of line.
 	if a1 == nil {
 		return
@@ -59,8 +52,7 @@ func sub_4D0CC0(a1 *C.char) {
 	}
 }
 
-//export sub_4D3C80
-func sub_4D3C80(a1 *C.uint32_t) *C.uint32_t {
+func sub_4D3C80(a1 *uint32) *uint32 {
 	// Sorts the 4 points by their extremes. As in C, a comparison of a field (uint32_t) with a
 	// local (int) is unsigned, and of two locals is signed.
 	a := (*mapCorners)(unsafe.Pointer(a1))
@@ -117,8 +109,7 @@ func sub_4D3C80(a1 *C.uint32_t) *C.uint32_t {
 	return a1
 }
 
-//export sub_4D3FF0
-func sub_4D3FF0(a1 C.int) C.int {
+func sub_4D3FF0(a1 int32) int32 {
 	switch a1 {
 	case 0:
 		return 3
@@ -141,7 +132,7 @@ func sub_4D3FF0(a1 C.int) C.int {
 }
 
 // Each quest event increments its counters and marks them for reporting.
-func playerStat(a1 C.int, flag uint32) C.int {
+func playerStat(a1 int32, flag uint32) int32 {
 	obj := AsObjectP(intPtr(a1))
 	if obj.ObjFlags&0x20 != 0 {
 		return a1
@@ -159,14 +150,13 @@ func playerStat(a1 C.int, flag uint32) C.int {
 		pl.Field4676++
 	}
 	pl.Field4692 |= flag
-	return C.int(uintptr(unsafe.Pointer(pl)))
+	return int32(uintptr(unsafe.Pointer(pl)))
 }
 
-//export sub_4D60E0
-func sub_4D60E0(a1 C.int) *C.uint32_t {
+func sub_4D60E0(a1 int32) *uint32 {
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjFlags)&0x20 == 0x20 {
-		return (*C.uint32_t)(p)
+		return (*uint32)(p)
 	}
 	ud := AsObjectP(p).UpdateData
 	pl := asPlayerUpdate(ud).Player
@@ -174,64 +164,57 @@ func sub_4D60E0(a1 C.int) *C.uint32_t {
 		pl.Field4652++
 		pl.Field4692 |= 1
 	}
-	return (*C.uint32_t)(unsafe.Pointer(pl))
+	return (*uint32)(unsafe.Pointer(pl))
 }
 
-//export sub_4D6130
-func sub_4D6130(a1 C.int) C.int {
+func sub_4D6130(a1 int32) int32 {
 	if a1 == 0 {
 		return 0
 	}
 	return playerStat(a1, 2)
 }
 
-//export sub_4D6170
-func sub_4D6170(a1 C.int) C.int {
+func sub_4D6170(a1 int32) int32 {
 	if a1 == 0 {
 		return 0
 	}
 	return playerStat(a1, 4)
 }
 
-//export sub_4D61B0
-func sub_4D61B0(a1 C.int) {
+func sub_4D61B0(a1 int32) {
 	if a1 != 0 {
 		playerStat(a1, 8)
 	}
 }
 
-//export sub_4D61F0
-func sub_4D61F0(a1 C.int) C.int {
+func sub_4D61F0(a1 int32) int32 {
 	if a1 == 0 {
 		return 0
 	}
 	return playerStat(a1, 0x10)
 }
 
-//export nox_xxx_changeScore_4D8E90
-func nox_xxx_changeScore_4D8E90(a1, a2 C.int) C.int {
+func nox_xxx_changeScore_4D8E90(a1, a2 int32) int32 {
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return a1
 	}
 	pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
 	AsPlayerP(pl).Lessons = int32(uint32(AsPlayerP(pl).Lessons) + uint32(a2))
-	return C.int(uintptr(pl))
+	return int32(uintptr(pl))
 }
 
-//export nox_xxx_playerSubLessons_4D8EC0
-func nox_xxx_playerSubLessons_4D8EC0(a1, a2 C.int) C.int {
+func nox_xxx_playerSubLessons_4D8EC0(a1, a2 int32) int32 {
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return a1
 	}
 	pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
 	AsPlayerP(pl).Lessons = int32(uint32(AsPlayerP(pl).Lessons) - uint32(a2))
-	return C.int(uintptr(pl))
+	return int32(uintptr(pl))
 }
 
-//export sub_4DA5C0
-func sub_4DA5C0(a1 C.int, a2 *C.char) C.int {
+func sub_4DA5C0(a1 int32, a2 *int8) int32 {
 	// The object or the first of its inventory with the name.
 	p := intPtr(a1)
 	if name := AsObjectP(p).IDPtr; name != nil && cstrEq(name, unsafe.Pointer(a2)) {
@@ -239,7 +222,7 @@ func sub_4DA5C0(a1 C.int, a2 *C.char) C.int {
 	}
 	for it := unsafe.Pointer(AsObjectP(p).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		if name := AsObjectP(it).IDPtr; name != nil && cstrEq(name, unsafe.Pointer(a2)) {
-			return C.int(uintptr(it))
+			return int32(uintptr(it))
 		}
 	}
 	return 0
@@ -253,8 +236,7 @@ func nameAfterColon(name unsafe.Pointer) unsafe.Pointer {
 	return name
 }
 
-//export sub_4DA660
-func sub_4DA660(a1 C.int, a2 *C.char) C.int {
+func sub_4DA660(a1 int32, a2 *int8) int32 {
 	// As sub_4DA5C0, with the names past their colon.
 	p := intPtr(a1)
 	if name := AsObjectP(p).IDPtr; name != nil && cstrEq(nameAfterColon(name), unsafe.Pointer(a2)) {
@@ -262,14 +244,13 @@ func sub_4DA660(a1 C.int, a2 *C.char) C.int {
 	}
 	for it := unsafe.Pointer(AsObjectP(p).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		if name := AsObjectP(it).IDPtr; name != nil && cstrEq(nameAfterColon(name), unsafe.Pointer(a2)) {
-			return C.int(uintptr(it))
+			return int32(uintptr(it))
 		}
 	}
 	return 0
 }
 
-//export nox_xxx_netNewPlayerMakePacket_4DDA90
-func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *C.uchar, pl *C.nox_playerInfo) {
+func nox_xxx_netNewPlayerMakePacket_4DDA90(buf *uint8, pl *nox_playerInfo) {
 	type newPlayerPacket struct {
 		Opcode    byte
 		NetCode   [2]byte
@@ -306,20 +287,17 @@ type spellEffectArg struct {
 	Charges uint32
 }
 
-//export nox_xxx_inversionEffect_4E03D0
-func nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
+func nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5 int32, a6 *int32) int32 {
 	*a6 = bool2Cint((*spellEffectArg)(intPtr(a1)).Charges >= 1)
 	return *a6
 }
 
-//export nox_xxx_gripEffect_4E0480
-func nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5 C.int, a6 *C.int) C.int {
+func nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5 int32, a6 *int32) int32 {
 	*a6 = bool2Cint((*spellEffectArg)(intPtr(a1)).Charges < 1)
 	return *a6
 }
 
-//export sub_4E1400
-func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
+func sub_4E1400(a1 int32, a2 *uint32) int32 {
 	if a2 == nil {
 		obj1 := AsObjectP(intPtr(a1))
 		v2 := uint32(obj1.ObjClass)
@@ -344,11 +322,10 @@ func sub_4E1400(a1 C.int, a2 *C.uint32_t) C.int {
 	} else if v4&0x1000000 != 0 && uint32(obj2.ObjSubClass)&0x47F00FE == 0 {
 		return 1
 	}
-	return C.int((uint8(v4) >> 1) & 1)
+	return int32((uint8(v4) >> 1) & 1)
 }
 
-//export sub_4E1470
-func sub_4E1470(a1 C.int) C.int {
+func sub_4E1470(a1 int32) int32 {
 	p := intPtr(a1)
 	if p == nil {
 		return 0
@@ -357,11 +334,9 @@ func sub_4E1470(a1 C.int) C.int {
 	return bool2Cint(uint32(obj.ObjClass)&0x1000000 != 0 && uint32(obj.ObjSubClass)&0x4000 != 0)
 }
 
-//export sub_4E14A0
-func sub_4E14A0() C.int { return 0 }
+func sub_4E14A0() int32 { return 0 }
 
-//export nox_xxx_itemApplyDefendEffect2_4E1320
-func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 C.int, a4 *C.int, a5 C.int) C.int {
+func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 int32, a4 *int32, a5 int32) int32 {
 	// Calls the defend effects of the 2 modifiers (at 8 of the init data) of the items with the
 	// flag 0x100 of the unit a1, which change the damage at a4.
 	type itemModInit struct {
@@ -374,7 +349,7 @@ func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 C.int, a4 *C.int, a5 C.int
 	}
 	res := a1
 	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
-		res = C.int(uint32(AsObjectP(it).ObjFlags))
+		res = int32(uint32(AsObjectP(it).ObjFlags))
 		if res&0x100 == 0 {
 			continue
 		}
@@ -385,8 +360,8 @@ func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 C.int, a4 *C.int, a5 C.int
 				continue
 			}
 			if fnc := (*modDefendEff)(m).DefendFn; fnc != nil {
-				v := C.int2{field_0: *a4, field_4: a5}
-				C.nox_call_defendEffect_go((*[0]byte)(fnc), C.int(uintptr(m)), (*C.uint32_t)(it), a1, a3, a2, &v)
+				v := int2{field_0: *a4, field_4: a5}
+				nox_call_defendEffect_go((*[0]byte)(fnc), int32(uintptr(m)), (*uint32)(it), a1, a3, a2, &v)
 				*a4 = v.field_0
 			}
 		}

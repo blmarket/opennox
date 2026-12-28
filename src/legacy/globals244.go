@@ -1,18 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint32_t dword_5d4594_1096636;
-extern void* dword_5d4594_1096640;
-extern void* nox_client_spriteUnderCursorXxx_1096644;
-extern uint32_t dword_5d4594_1098616;
-void nox_xxx_clientOnCursorHover_477050(int arg0, int a2);
-int nox_gui_itemAmountDialog_4C0430(wchar2_t* title, int x, int y, int a4, int a5, void* a6, int a7, int a8,
-									void* accept, void* cancel);
-int sub_479690(int a1, short a2, short a3, int a4);
-void sub_479680();
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -26,7 +13,6 @@ import (
 // of the trades, and the dialogs of the amounts of the sells of the items, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_clientEnumHover_476FA0
 func nox_xxx_clientEnumHover_476FA0() {
 	// Finds the drawables under the cursor (of nox_xxx_clientOnCursorHover_477050 for the
 	// drawables in 96 around the mouse in the world), of the hovered one (and its depth at
@@ -36,24 +22,23 @@ func nox_xxx_clientEnumHover_476FA0() {
 		*memmap.PtrUint32(0x5D4594, 1096632) = objectTypeIndByIDC(internCStr("Glyph"))
 	}
 	// (The mouse is of C memory: the callback reads it by the address it passes as an int.)
-	mpos, free := alloc.New(C.nox_point{})
+	mpos, free := alloc.New(nox_point{})
 	defer free()
 	*mpos = nox_client_getMousePos_4309F0()
-	sub_473970((*C.int2)(unsafe.Pointer(mpos)), (*C.int2)(unsafe.Pointer(mpos)))
+	sub_473970((*int2)(unsafe.Pointer(mpos)), (*int2)(unsafe.Pointer(mpos)))
 	dword_5d4594_1096640 = nil
 	nox_client_spriteUnderCursorXxx_1096644 = nil
 	*memmap.PtrUint32(0x5D4594, 1096628) = 0
-	var v2 C.int4
+	var v2 int4
 	v2.field_0 = mpos.x - 96
 	v2.field_8 = mpos.x + 96
 	v2.field_C = mpos.y + 96
 	v2.field_4 = mpos.y - 96
 	dword_5d4594_1096636 = 0
-	nox_xxx_forEachSprite_49AB00(&v2, unsafe.Pointer(C.nox_xxx_clientOnCursorHover_477050), int(uintptr(unsafe.Pointer(mpos))))
+	nox_xxx_forEachSprite_49AB00(&v2, cptr_nox_xxx_clientOnCursorHover_477050, int(uintptr(unsafe.Pointer(mpos))))
 }
 
-//export sub_479300
-func sub_479300(a1, a2, a3 C.int, a4 C.short, a5 C.int) *C.uint32_t {
+func sub_479300(a1, a2, a3 int32, a4 int16, a5 int32) *uint32 {
 	// Adds the item a2 (of the value a3, at 136) to the entry of the trade of the type a1 (or to a
 	// free one): of a new drawable of the type for an entry of none (of the flag 0x40000000 at
 	// 120, the position a4 at 292 and 294, and for the classes 0x13001000 the descs of the
@@ -97,18 +82,17 @@ func sub_479300(a1, a2, a3 C.int, a4 C.short, a5 C.int) *C.uint32_t {
 	res := entry.Count + 1
 	entry.Cost = uint32(a3)
 	entry.Count = res
-	return (*C.uint32_t)(unsafe.Pointer(uintptr(res))) //pointeraudit:ignore The C return type carries the new item count.
+	return (*uint32)(unsafe.Pointer(uintptr(res))) //pointeraudit:ignore The C return type carries the new item count.
 }
 
-//export sub_4795E0
-func sub_4795E0(a1, a2 C.int) C.int {
+func sub_4795E0(a1, a2 int32) int32 {
 	// Opens the dialog of the amount of the sell of the item a1 (of the price a2) at the mouse,
 	// unless the sell is open (of its flag at 1098616): of the type of the item (at 108), its
 	// count, and its things (at 432) for the classes 0x13001000. Its result is that of the dialog,
 	// or the flag, or 0 for no item.
 	var v2 unsafe.Pointer
 	mpos := nox_client_getMousePos_4309F0()
-	res := C.int(dword_5d4594_1098616)
+	res := int32(dword_5d4594_1098616)
 	if dword_5d4594_1098616 == 1 {
 		return res
 	}
@@ -122,9 +106,9 @@ func sub_4795E0(a1, a2 C.int) C.int {
 	}
 	sub_4C05F0(1, a2)
 	v10 := sub_467700(a1)
-	v9 := C.int(AsDrawableP(v5).TypeIDVal)
+	v9 := int32(AsDrawableP(v5).TypeIDVal)
 	str := nox_strman_loadString_40F1D0(internCStr("SellLabel"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIShop.c"), 1504)
-	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, unsafe.Pointer(C.sub_479690), unsafe.Pointer(C.sub_479680))
+	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, cptr_sub_479690, cptr_sub_479680)
 	dword_5d4594_1098616 = 1
 	return res
 }

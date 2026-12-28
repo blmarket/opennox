@@ -1,33 +1,9 @@
 package legacy
 
-/*
-#include "GAME1.h"
-
-extern unsigned int dword_5d4594_1046492;
-extern uint32_t dword_5d4594_1046496;
-extern uint32_t dword_5d4594_1046500;
-extern uint32_t dword_5d4594_1046504;
-extern uint32_t dword_5d4594_1046508;
-extern nox_window* dword_5d4594_1046512;
-extern uint32_t dword_5d4594_1046516;
-extern uint32_t dword_5d4594_1046520;
-extern uint32_t dword_5d4594_1046524;
-extern uint32_t nox_color_white_2523948;
-
-extern uint32_t dword_5d4594_600116;
-extern uint32_t dword_5d4594_608316;
-extern uint32_t dword_5d4594_1563096;
-extern uint32_t dword_5d4594_1568024;
-extern uint32_t dword_5d4594_1568028;
-extern uint32_t dword_5d4594_1568300;
-extern uint32_t dword_5d4594_1599656;
-extern void* dword_5d4594_251560;
-*/
-import "C"
 import "unsafe"
 
 func ctest287GetGametypeName(mode int16) *uint16 {
-	return (*uint16)(unsafe.Pointer(nox_xxx_guiServerOptionsGetGametypeName_4573C0(C.short(mode))))
+	return (*uint16)(unsafe.Pointer(nox_xxx_guiServerOptionsGetGametypeName_4573C0(int16(mode))))
 }
 
 func ctest287Sub459C10() int {
@@ -35,11 +11,11 @@ func ctest287Sub459C10() int {
 }
 
 func ctest287Options457AA0(a1 int, a2 *uint8) int {
-	return int(nox_xxx_options_457AA0(C.int(a1), (*C.uint8_t)(unsafe.Pointer(a2))))
+	return int(nox_xxx_options_457AA0(int32(a1), (*uint8)(unsafe.Pointer(a2))))
 }
 
 func ctest287Options457B00(a1 int, a2 *uint8) int {
-	return int(nox_xxx_options_457B00(C.int(a1), (*C.uint8_t)(unsafe.Pointer(a2))))
+	return int(nox_xxx_options_457B00(int32(a1), (*uint8)(unsafe.Pointer(a2))))
 }
 
 func ctest287Sub457FE0() int {
@@ -47,15 +23,15 @@ func ctest287Sub457FE0() int {
 }
 
 func ctest287Sub4580E0(a1 int) int {
-	return int(sub_4580E0(C.int(a1)))
+	return int(sub_4580E0(int32(a1)))
 }
 
 func ctest287UpdateMapList(mode int, cur *byte, a3 bool) {
-	nox_client_guiserv_updateMapList_458230(C.int(mode), (*C.char)(unsafe.Pointer(cur)), C.bool(a3))
+	nox_client_guiserv_updateMapList_458230(int32(mode), (*int8)(unsafe.Pointer(cur)), bool(a3))
 }
 
 func ctest287ProcPre(a1 int, a2 uint32, a3 int, a4 int) int {
-	return int(nox_xxx_guiServerOptionsProcPre_4585D0(C.int(a1), C.uint(a2), C.int(a3), C.int(a4)))
+	return int(nox_xxx_guiServerOptionsProcPre_4585D0(int32(a1), uint32(a2), int32(a3), int32(a4)))
 }
 
 func ctest287Sub459CD0() int {
@@ -63,14 +39,14 @@ func ctest287Sub459CD0() int {
 }
 
 func ctest287SetServRoot(root, mapList, w500, w504, w508, w516, w520, w524 uint32) {
-	dword_5d4594_1046492 = C.uint(root)
-	dword_5d4594_1046496 = C.uint32_t(mapList)
-	dword_5d4594_1046500 = C.uint32_t(w500)
-	dword_5d4594_1046504 = C.uint32_t(w504)
-	dword_5d4594_1046508 = C.uint32_t(w508)
-	dword_5d4594_1046516 = C.uint32_t(w516)
-	dword_5d4594_1046520 = C.uint32_t(w520)
-	dword_5d4594_1046524 = C.uint32_t(w524)
+	dword_5d4594_1046492 = uint32(root)
+	dword_5d4594_1046496 = uint32(mapList)
+	dword_5d4594_1046500 = uint32(w500)
+	dword_5d4594_1046504 = uint32(w504)
+	dword_5d4594_1046508 = uint32(w508)
+	dword_5d4594_1046516 = uint32(w516)
+	dword_5d4594_1046520 = uint32(w520)
+	dword_5d4594_1046524 = uint32(w524)
 }
 
 func ctest287GetWhiteColor() uint32 {
@@ -78,7 +54,7 @@ func ctest287GetWhiteColor() uint32 {
 }
 
 func ctest287SetWhiteColor(v uint32) {
-	nox_color_white_2523948 = C.uint32_t(v)
+	nox_color_white_2523948 = uint32(v)
 }
 
 func ctest287Sub426060() {
@@ -90,8 +66,8 @@ func ctest287Get426060State() (uint32, uint32) {
 }
 
 func ctest287Set426060State(v608316, v600116 uint32) {
-	dword_5d4594_608316 = C.uint32_t(v608316)
-	dword_5d4594_600116 = C.uint32_t(v600116)
+	dword_5d4594_608316 = uint32(v608316)
+	dword_5d4594_600116 = uint32(v600116)
 }
 
 func ctest287Sub4D2160() {
@@ -103,11 +79,11 @@ func ctest287Sub4D22B0() {
 }
 
 func ctest287Sub4DBA30(a1 int) {
-	sub_4DBA30(C.int(a1))
+	sub_4DBA30(int32(a1))
 }
 
 func ctest287Set1563096(v uint32) {
-	dword_5d4594_1563096 = C.uint32_t(v)
+	dword_5d4594_1563096 = uint32(v)
 }
 
 func ctest287Get1563096() uint32 {
@@ -123,8 +99,8 @@ func ctest287Sub4EC720() {
 }
 
 func ctest287SetRespawnList(head uint32, crown uint32) {
-	dword_5d4594_1568024 = C.uint32_t(head)
-	dword_5d4594_1568028 = C.uint32_t(crown)
+	dword_5d4594_1568024 = uint32(head)
+	dword_5d4594_1568028 = uint32(crown)
 }
 
 func ctest287Sub4EDD70() int {
@@ -140,7 +116,7 @@ func ctest287GetRewardMarkerID() uint32 {
 }
 
 func ctest287SetRewardMarkerID(v uint32) {
-	dword_5d4594_1568300 = C.uint32_t(v)
+	dword_5d4594_1568300 = uint32(v)
 }
 
 func ctest287VoteUpdate() {
@@ -148,7 +124,7 @@ func ctest287VoteUpdate() {
 }
 
 func ctest287SetVoteHead(v uint32) {
-	dword_5d4594_1599656 = C.uint32_t(v)
+	dword_5d4594_1599656 = uint32(v)
 }
 
 func ctest287Sub50D890() uint32 {
@@ -156,7 +132,7 @@ func ctest287Sub50D890() uint32 {
 }
 
 func ctest287Sub51A1F0(a1 int) {
-	sub_51A1F0(C.int(a1))
+	sub_51A1F0(int32(a1))
 }
 
 func ctest287UpdateUnitsD() {
@@ -172,5 +148,5 @@ func ctest287GetSecretWallHead() unsafe.Pointer {
 }
 
 func ctest287GetCliGamedata() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4165B0())
+	return unsafe.Pointer(sub_4165B0())
 }

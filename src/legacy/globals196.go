@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1568308;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -20,8 +15,7 @@ import (
 // of the items of the players, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-//export sub_4F2960
-func sub_4F2960(a1 C.int) C.int {
+func sub_4F2960(a1 int32) int32 {
 	// Whether the modifiers 2 and 3 (at 8 and 12 of the data at 692) of the item a1 are allowed for
 	// it, of the flags of their slots (at 36: 1 for the first, 2 for the second): the replenishments
 	// (of the descs found once, at 1568308 and 1568312 to 1568320) for a type of the table of the
@@ -35,7 +29,7 @@ func sub_4F2960(a1 C.int) C.int {
 		desc := func(name string) uint32 {
 			return uint32(uintptr(nox_xxx_modifGetDescById_413330(nox_xxx_modifGetIdByName_413290(internCStr(name)))))
 		}
-		dword_5d4594_1568308 = C.uint32_t(desc("Replenishment1"))
+		dword_5d4594_1568308 = uint32(desc("Replenishment1"))
 		*memmap.PtrUint32(0x5D4594, 1568312) = desc("Replenishment2")
 		*memmap.PtrUint32(0x5D4594, 1568316) = desc("Replenishment3")
 		*memmap.PtrUint32(0x5D4594, 1568320) = desc("Replenishment4")
@@ -120,8 +114,7 @@ func sub_4F2960(a1 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_setSomePoisonData_4EEA90
-func nox_xxx_setSomePoisonData_4EEA90(a1, a2 C.int) {
+func nox_xxx_setSomePoisonData_4EEA90(a1, a2 int32) {
 	// Sets the poison (at 540) of the unit a1 to a2 (of its byte), and its time (at 542) to 1000,
 	// or 0 of none: of a new one (of a2 above 0 and none before), sets the frame at 16 of its
 	// health data (at 556); for a player, sets (or unsets) its status 1024; for a monster, reports
@@ -155,7 +148,7 @@ func nox_xxx_setSomePoisonData_4EEA90(a1, a2 C.int) {
 			v6 = unsafe.Pointer(AsObjectP(p).ObjOwner)
 		}
 		if v6 != nil {
-			nox_xxx_netReportObjectPoison_4D7F40(C.int(uintptr(v6)), (*C.uint32_t)(p), C.char(bool2int(a2 != 0)))
+			nox_xxx_netReportObjectPoison_4D7F40(int32(uintptr(v6)), (*uint32)(p), int8(bool2int(a2 != 0)))
 		}
 	}
 	if a2 != 0 {
@@ -165,8 +158,7 @@ func nox_xxx_setSomePoisonData_4EEA90(a1, a2 C.int) {
 	}
 }
 
-//export nox_xxx_inventoryPutImpl_4F3070
-func nox_xxx_inventoryPutImpl_4F3070(a1p, item *nox_object_t, a3 C.int) {
+func nox_xxx_inventoryPutImpl_4F3070(a1p, item *nox_object_t, a3 int32) {
 	// Puts the item first into the inventory (at 504, of the links at 496 and 500) of the holder
 	// a1p (at 492 of the item), owned by it: unless either is none or destroyed (of the flag 0x20
 	// at 16). For a player, reports the pickup (of a3) to it, sets the protection (at 4632 of its
@@ -188,9 +180,9 @@ func nox_xxx_inventoryPutImpl_4F3070(a1p, item *nox_object_t, a3 C.int) {
 	if uint8(AsObjectP(a1).ObjClass)&4 != 0 {
 		v5 := unsafe.Pointer(asPlayerUpdate(AsObjectP(a1).UpdateData).Player)
 		if a3 != 0 {
-			nox_xxx_netReportPickup_4D8A60(C.int(AsPlayerP(v5).PlayerInd), item)
+			nox_xxx_netReportPickup_4D8A60(int32(AsPlayerP(v5).PlayerInd), item)
 		}
-		nox_xxx_protect_56FBF0(C.int(AsPlayerP(v5).Prot4632), item)
+		nox_xxx_protect_56FBF0(int32(AsPlayerP(v5).Prot4632), item)
 		v3 := int32(0)
 		for i := unsafe.Pointer(AsObjectP(a1).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
 			v3 += int32(AsObjectP(i).Weight)
@@ -202,8 +194,7 @@ func nox_xxx_inventoryPutImpl_4F3070(a1p, item *nox_object_t, a3 C.int) {
 	}
 }
 
-//export nox_xxx_rewardAbilityBook_4F0C70
-func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
+func nox_xxx_rewardAbilityBook_4F0C70(a1 int32) *uint32 {
 	// A new ability book (of the ability at 0 of its data at 736) of the marker a1: of a random
 	// ability (1 to 5), or of the flag 2 at 4 of its data at 692, of a random one of the allowed
 	// abilities (of the bytes of 1 at 145 to 150, of their indexes). It is none of the ability 0,
@@ -244,11 +235,10 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 C.int) *C.uint32_t {
 	if res != nil {
 		*(*uint8)(AsObjectP(unsafe.Pointer(res)).UseData.Ptr) = uint8(v8)
 	}
-	return (*C.uint32_t)(unsafe.Pointer(res))
+	return (*uint32)(unsafe.Pointer(res))
 }
 
-//export nox_xxx_playerRespawnItem_4EF750
-func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *C.char, a3 *C.int, a4, a5 C.int) *nox_object_t {
+func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *int8, a3 *int32, a4, a5 int32) *nox_object_t {
 	// A new item of the type a2 for the player a1p: inited (of its init at 688, with 0), of the
 	// modifiers a3 (if any), placed into the inventory of a1p (with a4 and a5), of no flag 0x80000
 	// (at 16), and for the weapons, the armors and the wands (of the classes 0x3001000), of the

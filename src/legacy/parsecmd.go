@@ -1,43 +1,5 @@
 package legacy
 
-/*
-#include "nox_wchar.h"
-
-extern unsigned int nox_client_consoleIsServer_823684;
-extern int nox_cheat_charmall;
-
-int nox_cmd_set_cycle(int, int, wchar2_t**);
-int nox_cmd_set_weapons(int, int, wchar2_t**);
-int nox_cmd_set_staffs(int, int, wchar2_t**);
-int nox_cmd_set_name(int, int, wchar2_t**);
-int nox_cmd_set_mnstrs(int, int, wchar2_t**);
-int nox_cmd_set_spell(int, int, wchar2_t**);
-int nox_cmd_ban(int, int, wchar2_t**);
-int nox_cmd_kick(int, int, wchar2_t**);
-int nox_cmd_set_players(int, int, wchar2_t**);
-int nox_cmd_list_users(int, int, wchar2_t**);
-int nox_cmd_unmute(int, int, wchar2_t**);
-int nox_cmd_mute(int, int, wchar2_t**);
-int nox_cmd_offonly1(int, int, wchar2_t**);
-int nox_cmd_offonly2(int, int, wchar2_t**);
-int nox_cmd_show_info(int, int, wchar2_t**);
-int nox_cmd_show_mem(int, int, wchar2_t**);
-int nox_cmd_show_motd(int, int, wchar2_t**);
-int nox_cmd_list_maps(int, int, wchar2_t**);
-int nox_cmd_cheat_level(int, int, wchar2_t**);
-int nox_cmd_cheat_gold(int, int, wchar2_t**);
-int nox_cmd_window(int, int, wchar2_t**);
-int nox_cmd_set_qual_modem(int, int, wchar2_t**);
-int nox_cmd_set_qual_isdn(int, int, wchar2_t**);
-int nox_cmd_set_qual_cable(int, int, wchar2_t**);
-int nox_cmd_set_qual_t1(int, int, wchar2_t**);
-int nox_cmd_set_qual_lan(int, int, wchar2_t**);
-int nox_cmd_set_time(int, int, wchar2_t**);
-int nox_cmd_set_lessons(int, int, wchar2_t**);
-int nox_cmd_menu_options(int, int, wchar2_t**);
-int nox_cmd_menu_vidopt(int, int, wchar2_t**);
-*/
-import "C"
 import (
 	"context"
 
@@ -54,133 +16,133 @@ func CheatCharmAll(v bool) {
 	nox_cheat_charmall = bool2Cint(v)
 }
 
-func WrapCommandC(cfnc func(C.int, C.int, **wchar2_t) C.int) console.CommandLegacyFunc {
+func WrapCommandC(cfnc func(int32, int32, **wchar2_t) int32) console.CommandLegacyFunc {
 	return func(ctx context.Context, c *console.Console, tokInd int, tokens []string) bool {
-		nox_client_consoleIsServer_823684 = C.uint(bool2int(!console.IsClient(ctx)))
+		nox_client_consoleIsServer_823684 = uint32(bool2int(!console.IsClient(ctx)))
 		ctokens, free := CWStrSlice(tokens)
 		defer free()
 		var ptr **wchar2_t
 		if len(ctokens) > 0 {
 			ptr = &ctokens[0]
 		}
-		return cfnc(C.int(tokInd), C.int(len(tokens)), ptr) != 0
+		return cfnc(int32(tokInd), int32(len(tokens)), ptr) != 0
 	}
 }
 
-func Nox_cmd_set_sysop(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_sysop(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_sysop(i, n, arr)
 }
-func Nox_cmd_set_cycle(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_cycle(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_cycle(i, n, arr)
 }
-func Nox_cmd_set_weapons(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_weapons(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_weapons(i, n, arr)
 }
-func Nox_cmd_set_staffs(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_staffs(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_staffs(i, n, arr)
 }
-func Nox_cmd_set_name(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_name(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_name(i, n, arr)
 }
-func Nox_cmd_set_mnstrs(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_mnstrs(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_mnstrs(i, n, arr)
 }
-func Nox_cmd_set_spell(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_spell(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_spell(i, n, arr)
 }
-func Nox_cmd_ban(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_ban(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_ban(i, n, arr)
 }
-func Nox_cmd_allow_user(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_allow_user(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_allow_user(i, n, arr)
 }
-func Nox_cmd_allow_ip(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_allow_ip(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_allow_ip(i, n, arr)
 }
-func Nox_cmd_kick(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_kick(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_kick(i, n, arr)
 }
-func Nox_cmd_set_players(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_players(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_players(i, n, arr)
 }
-func Nox_cmd_set_spellpts(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_spellpts(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_spellpts(i, n, arr)
 }
-func Nox_cmd_list_users(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_list_users(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_list_users(i, n, arr)
 }
-func Nox_cmd_unmute(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_unmute(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_unmute(i, n, arr)
 }
-func Nox_cmd_mute(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_mute(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_mute(i, n, arr)
 }
-func Nox_cmd_offonly1(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_offonly1(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_offonly1(i, n, arr)
 }
-func Nox_cmd_offonly2(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_offonly2(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_offonly2(i, n, arr)
 }
-func Nox_cmd_set_net_debug(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_net_debug(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_net_debug(i, n, arr)
 }
-func Nox_cmd_unset_net_debug(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_unset_net_debug(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_unset_net_debug(i, n, arr)
 }
-func Nox_cmd_show_info(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_show_info(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_show_info(i, n, arr)
 }
-func Nox_cmd_show_mem(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_show_mem(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_show_mem(i, n, arr)
 }
-func Nox_cmd_show_rank(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_show_rank(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_show_rank(i, n, arr)
 }
-func Nox_cmd_show_motd(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_show_motd(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_show_motd(i, n, arr)
 }
-func Nox_cmd_show_seq(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_show_seq(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_show_seq(i, n, arr)
 }
-func Nox_cmd_list_maps(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_list_maps(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_list_maps(i, n, arr)
 }
-func Nox_cmd_cheat_ability(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_cheat_ability(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_cheat_ability(i, n, arr)
 }
-func Nox_cmd_cheat_level(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_cheat_level(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_cheat_level(i, n, arr)
 }
-func Nox_cmd_window(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_window(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_window(i, n, arr)
 }
-func Nox_cmd_set_qual_modem(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_qual_modem(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_qual_modem(i, n, arr)
 }
-func Nox_cmd_set_qual_isdn(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_qual_isdn(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_qual_isdn(i, n, arr)
 }
-func Nox_cmd_set_qual_cable(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_qual_cable(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_qual_cable(i, n, arr)
 }
-func Nox_cmd_set_qual_t1(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_qual_t1(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_qual_t1(i, n, arr)
 }
-func Nox_cmd_set_qual_lan(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_qual_lan(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_qual_lan(i, n, arr)
 }
-func Nox_cmd_set_time(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_time(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_time(i, n, arr)
 }
-func Nox_cmd_set_lessons(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_set_lessons(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_set_lessons(i, n, arr)
 }
-func Nox_cmd_menu_options(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_menu_options(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_menu_options(i, n, arr)
 }
-func Nox_cmd_menu_vidopt(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_menu_vidopt(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_menu_vidopt(i, n, arr)
 }
-func Nox_cmd_reenter(i C.int, n C.int, arr **wchar2_t) C.int {
+func Nox_cmd_reenter(i int32, n int32, arr **wchar2_t) int32 {
 	return nox_cmd_reenter(i, n, arr)
 }

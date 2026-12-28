@@ -2,24 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME5_2.h"
-#include "MixPatch.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_417CF0() int32 {
-	return int32(C.sub_417CF0())
+	return sub_417CF0()
 }
 
 func ctest_nox_xxx_j_allocHitArray_511840() {
-	C.nox_xxx_j_allocHitArray_511840()
+	nox_xxx_j_allocHitArray_511840()
 }
 
 func ctest_sub_980523(a1 unsafe.Pointer) {
-	C.sub_980523((*C.nox_object_t)(a1))
+	sub_980523((*nox_object_t)(a1))
 }

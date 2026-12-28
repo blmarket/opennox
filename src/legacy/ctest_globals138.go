@@ -2,34 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-int nox_script_SetRoamFlag_515C40(int a1);
-int nox_script_builtin_516790(void* this);
-int nox_script_builtin_516850(void* this);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_script_builtin_516790(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_script_builtin_516790(a1))
+	return nox_script_builtin_516790(a1)
 }
 
 func ctest_nox_script_builtin_516850(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_script_builtin_516850(a1))
+	return nox_script_builtin_516850(a1)
 }
 
 func ctest_nox_script_SetRoamFlag_515C40(a1 int32) int32 {
-	return int32(C.nox_script_SetRoamFlag_515C40(C.int(a1)))
+	return nox_script_SetRoamFlag_515C40(a1)
 }
 
 func ctest_sub_411350(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int32) int32 {
-	return int32(C.sub_411350((*C.int)(a1), (*C.int)(a2), C.int(a3)))
+	return sub_411350((*int32)(a1), (*int32)(a2), a3)
 }
 
 func ctest_sub_41D650() int32 {
-	return int32(C.sub_41D650())
+	return sub_41D650()
 }

@@ -1,17 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include "client__gui__window.h"
-extern uint32_t dword_587000_87408;
-extern uint32_t nox_wol_wnd_gameList_815012;
-extern uint32_t dword_5d4594_1090120;
-extern nox_window* dword_5d4594_1090048;
-extern uint32_t dword_8531A0_2576;
-extern uint32_t dword_5d4594_1193712;
-extern uint32_t dword_5d4594_1321228;
-*/
-import "C"
 import (
 	"github.com/opennox/opennox/v1/common/memmap"
 )
@@ -26,60 +14,52 @@ func callField94(p *nox_window, a2, a3, a4 int) int {
 	return nox_window_call_field_94_fnc(p, a2, a3, a4, nil, 0)
 }
 
-//export sub_44D040
-func sub_44D040(i C.int) C.int {
+func sub_44D040(i int32) int32 {
 	// Whether the type i of things is of the class 0x400000 (at 32).
 	t := nox_get_thing(int(i))
 	if t == nil {
 		return 0
 	}
-	return C.int(uint32(t.pri_class) >> 22 & 1)
+	return int32(uint32(t.pri_class) >> 22 & 1)
 }
 
-//export sub_44D060
-func sub_44D060(a1 C.int) C.int {
+func sub_44D060(a1 int32) int32 {
 	// Whether the type a1 of things is of the class 0x400000 (at 32), and of the subclasses 0x18 (at 36).
 	t := nox_get_thing(int(a1))
 	return bool2Cint(t != nil && uint32(t.pri_class)&0x400000 != 0 && uint8(t.sub_class)&0x18 != 0)
 }
 
-//export sub_44D090
-func sub_44D090(a1 C.int) C.int {
+func sub_44D090(a1 int32) int32 {
 	// Whether the type a1 of things is of the classes 0x20400000 (at 32).
 	t := nox_get_thing(int(a1))
 	return bool2Cint(t != nil && uint32(t.pri_class)&0x20400000 != 0)
 }
 
-//export sub_46AEE0
-func sub_46AEE0(a1, a2 C.int) C.int {
+func sub_46AEE0(a1, a2 int32) int32 {
 	// Sets the text a2 of the window a1.
 	callField94((*nox_window)(intPtr(a1)), 16385, int(a2), 0)
 	return 0
 }
 
-//export sub_46DC00
-func sub_46DC00(a1 C.int, a2 C.uchar, a3 C.int) C.int {
+func sub_46DC00(a1 int32, a2 uint8, a3 int32) int32 {
 	// Calls the window a1 with the event 16397, of a3 and a2.
 	callField94((*nox_window)(intPtr(a1)), 16397, int(a3), int(a2))
 	return 1
 }
 
-//export sub_4379C0
 func sub_4379C0() {
 	// Calls the window of the list of games with the event 16399, of the page (at 87408) of 1.
 	if dword_587000_87408 == 1 {
-		callField94(winAt(C.uint32_t(nox_wol_wnd_gameList_815012)), 16399, 0, 0)
+		callField94(winAt(uint32(nox_wol_wnd_gameList_815012)), 16399, 0, 0)
 	}
 }
 
-//export sub_455C10
-func sub_455C10() C.int {
+func sub_455C10() int32 {
 	// Hides the window (at 1045604) of the flags, of its flag (at 1045608) reset.
 	*memmap.PtrUint32(0x5D4594, 1045608) = 0
 	return sub_455A00(0)
 }
 
-//export sub_4705B0
 func sub_4705B0() {
 	// Shows the window (at 1090048) of the selections, of its mode (at 1090120) reset.
 	if p := dword_5d4594_1090048; p != nil {
@@ -91,17 +71,15 @@ func sub_4705B0() {
 	}
 }
 
-//export nox_xxx_cliToggleObsWindow_4357A0
-func nox_xxx_cliToggleObsWindow_4357A0() C.int {
+func nox_xxx_cliToggleObsWindow_4357A0() int32 {
 	// Hides the window of the observers for the player of the client of the flag 1 at 3680, or
 	// shows it.
-	if pi := dword_8531A0_2576; pi != 0 && uint8(AsPlayerP(intPtr(C.int(pi))).Field3680)&1 != 0 {
+	if pi := dword_8531A0_2576; pi != 0 && uint8(AsPlayerP(intPtr(int32(pi))).Field3680)&1 != 0 {
 		return nox_xxx_showObserverWindow_48CA70(0)
 	}
 	return nox_xxx_showObserverWindow_48CA70(1)
 }
 
-//export sub_4C4260
 func sub_4C4260() {
 	// Shows the window (at 1321228) of the selections of characters as modal.
 	sub_4C3B70()

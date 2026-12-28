@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import "unsafe"
 
 // Functions that take spells and guides (at random, of tables of them) from players, and send them,
@@ -24,15 +23,14 @@ func takeRandom(pi unsafe.Pointer, values []uint32, typ uint16, ok func(i int) b
 		if j == k {
 			values[i] = 0
 			buf := [2]uint16{typ, uint16(i)}
-			nox_xxx_netSendPacket0_4E5420(C.int(AsPlayerP(pi).PlayerInd), unsafe.Pointer(&buf[0]), 4, 0, 1)
+			nox_xxx_netSendPacket0_4E5420(int32(AsPlayerP(pi).PlayerInd), unsafe.Pointer(&buf[0]), 4, 0, 1)
 			return
 		}
 		j++
 	}
 }
 
-//export sub_54CE00
-func sub_54CE00(a1 C.int) {
+func sub_54CE00(a1 int32) {
 	// Takes a random spell (at 3696, of the table at 207108) from the player (of the class 1 or 2)
 	// of the unit a1.
 	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)
@@ -40,12 +38,11 @@ func sub_54CE00(a1 C.int) {
 		return
 	}
 	takeRandom(pi, AsPlayerP(pi).SpellLvl[:], 4592, func(i int) bool {
-		return AsPlayerP(pi).SpellLvl[i] != 0 && sub_4F24E0(C.int(i)) != 0
+		return AsPlayerP(pi).SpellLvl[i] != 0 && sub_4F24E0(int32(i)) != 0
 	})
 }
 
-//export sub_54CEE0
-func sub_54CEE0(a1 C.int) {
+func sub_54CEE0(a1 int32) {
 	// Takes a random guide (at 4244, of the table at 207796) from the player (of the class 2) of the
 	// unit a1.
 	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)
@@ -53,6 +50,6 @@ func sub_54CEE0(a1 C.int) {
 		return
 	}
 	takeRandom(pi, AsPlayerP(pi).BeastScrollLvl[:], 5104, func(i int) bool {
-		return AsPlayerP(pi).BeastScrollLvl[i] == 1 && sub_4F2530(C.int(i)) != 0
+		return AsPlayerP(pi).BeastScrollLvl[i] == 1 && sub_4F2530(int32(i)) != 0
 	})
 }

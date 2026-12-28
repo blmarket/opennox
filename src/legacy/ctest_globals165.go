@@ -2,29 +2,22 @@
 
 package legacy
 
-/*
-#include "GAME3.h"
-#include "common__object__armrlook.h"
-#include "common__object__weaplook.h"
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4A7C60(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4A7C60((*C.char)(a1)))
+	return sub_4A7C60((*int8)(a1))
 }
 
 func ctest_nox_xxx_loadLook_415D50() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_loadLook_415D50())
+	return unsafe.Pointer(nox_xxx_loadLook_415D50())
 }
 
 func ctest_nox_xxx_loadModifyers_4158C0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_loadModifyers_4158C0())
+	return unsafe.Pointer(nox_xxx_loadModifyers_4158C0())
 }
 
 func ctest_nox_xxx_playerCheckStrength_4F3180(a1 unsafe.Pointer, a2 unsafe.Pointer) bool {
-	return bool(C.nox_xxx_playerCheckStrength_4F3180((*C.nox_object_t)(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_playerCheckStrength_4F3180((*nox_object_t)(a1), (*nox_object_t)(a2))
 }

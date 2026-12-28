@@ -1,20 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern int nox_drawable_count;
-extern void* dword_5d4594_1096640;
-extern void* nox_client_spriteUnderCursorXxx_1096644;
-void sub_45A9B0(nox_drawable* a1, nox_drawable* a2);
-void nox_xxx_draw_44C650_free_kind(void* lpMem, int kind);
-static int go_nox_drawable_call_draw_func(nox_draw_viewport_t* vp, nox_drawable* dr) {
-	return dr->draw_func(vp, dr);
-}
-static void go_nox_drawable_call_sprite_func(void(* fnc)(nox_drawable*, int), nox_drawable* dr, int arg) {
-	fnc(dr, arg);
-}
-*/
-import "C"
 import (
 	"image"
 	"unsafe"
@@ -32,23 +17,21 @@ func AsDrawableP(p unsafe.Pointer) *client.Drawable {
 	return (*client.Drawable)(p)
 }
 
-type nox_drawable = C.nox_drawable
-
 func nox_xxx_sprite_49AA00_drawable(d *nox_drawable) {
 	GetClient().Cli().Objs.AddIndex2D(asDrawable(d))
 }
 
-func nox_xxx_forEachSprite_49AB00(a1 *C.int4, cfnc unsafe.Pointer, data int) {
+func nox_xxx_forEachSprite_49AB00(a1 *int4, cfnc unsafe.Pointer, data int) {
 	if cfnc == nil {
 		return
 	}
 	rect := image.Rect(int(a1.field_0), int(a1.field_4), int(a1.field_8), int(a1.field_C))
 	GetClient().Cli().Objs.EachInRect(rect, func(dr *client.Drawable) {
-		C.go_nox_drawable_call_sprite_func((*[0]byte)(cfnc), (*nox_drawable)(dr.C()), C.int(data))
+		go_nox_drawable_call_sprite_func((*[0]byte)(cfnc), (*nox_drawable)(dr.C()), int32(data))
 	})
 }
 
-func nox_drawable_find_49ABF0(pt *C.nox_point, r int) *nox_drawable {
+func nox_drawable_find_49ABF0(pt *nox_point, r int) *nox_drawable {
 	return (*nox_drawable)(GetClient().Nox_drawable_find(image.Point{X: int(pt.x), Y: int(pt.y)}, r).C())
 }
 
@@ -132,7 +115,7 @@ func sub_4992B0(a, b int) int {
 	return GetClient().Cli().Sight.Sub_4992B0(a, b)
 }
 
-func sub_498C20(a, b *C.nox_point, a3 int32) int32 {
+func sub_498C20(a, b *nox_point, a3 int32) int32 {
 	p1, p2 := (*ntype.Point32)(unsafe.Pointer(a)), (*ntype.Point32)(unsafe.Pointer(b))
 	var v1, v2 *image.Point
 	if p1 != nil {
@@ -146,9 +129,9 @@ func sub_498C20(a, b *C.nox_point, a3 int32) int32 {
 	return GetClient().Cli().Sight.Sub_498C20(v1, v2, a3)
 }
 
-func sub_499290(a1 int) C.nox_point {
+func sub_499290(a1 int) nox_point {
 	p := GetClient().Cli().Sight.Sub_499290(a1)
-	return C.nox_point{x: C.int(p.X), y: C.int(p.Y)}
+	return nox_point{x: int32(p.X), y: int32(p.Y)}
 }
 
 func nox_xxx_updateSpritePosition_49AA90(dr *nox_drawable, x, y int) {
@@ -164,7 +147,7 @@ func nox_xxx_spriteLoadError_4356E0() {
 }
 
 func CallDrawFunc(s *client.Drawable, vp *noxrender.Viewport) int {
-	return int(C.go_nox_drawable_call_draw_func((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(s.C())))
+	return int(go_nox_drawable_call_draw_func((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(s.C())))
 }
 
 func Nox_xxx_spriteGetMB_476F80() *client.Drawable {
@@ -202,8 +185,8 @@ func Sub_45A9B0(a1, a2 *client.Drawable) {
 	sub_45A9B0((*nox_drawable)(a1.C()), (*nox_drawable)(a2.C()))
 }
 func Nox_xxx_unitSpriteCheckAlly_4951F0(id int) bool {
-	return nox_xxx_unitSpriteCheckAlly_4951F0(C.int(id)) != 0
+	return nox_xxx_unitSpriteCheckAlly_4951F0(int32(id)) != 0
 }
 func Nox_xxx_draw_44C650_free_kind(ptr unsafe.Pointer, kind int) {
-	nox_xxx_draw_44C650_free_kind(ptr, C.int(kind))
+	nox_xxx_draw_44C650_free_kind(ptr, int32(kind))
 }

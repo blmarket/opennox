@@ -2,15 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-#include "GAME2_2.h"
-#include "GAME2.h"
-#include "GAME3_2.h"
-#include "GAME4.h"
-extern uint32_t dword_5d4594_1548700;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -20,29 +11,29 @@ func ctestvar_dword_5d4594_1548700() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_clientTrade_42E850(a1 unsafe.Pointer) {
-	C.nox_xxx_clientTrade_42E850((*C.nox_drawable)(a1))
+	nox_xxx_clientTrade_42E850((*nox_drawable)(a1))
 }
 
 func ctest_nox_xxx_clientTalk_42E7B0(a1 unsafe.Pointer) {
-	C.nox_xxx_clientTalk_42E7B0((*C.nox_drawable)(a1))
+	nox_xxx_clientTalk_42E7B0((*nox_drawable)(a1))
 }
 
 func ctest_nox_xxx_clientSendAbil_45DAF0(a1 int32) int32 {
-	return int32(C.nox_xxx_clientSendAbil_45DAF0(C.int(a1)))
+	return nox_xxx_clientSendAbil_45DAF0(a1)
 }
 
 func ctest_nox_xxx_clientSendSpell_45DB20(a1 unsafe.Pointer, a2 int32, a3 int8) int32 {
-	return int32(C.nox_xxx_clientSendSpell_45DB20((*C.char)(a1), C.int(a2), C.char(a3)))
+	return nox_xxx_clientSendSpell_45DB20((*int8)(a1), a2, a3)
 }
 
 func ctest_sub_479950() int32 {
-	return int32(C.sub_479950())
+	return sub_479950()
 }
 
 func ctest_nox_xxx_netReportAllLatency_4D3050() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netReportAllLatency_4D3050())
+	return unsafe.Pointer(nox_xxx_netReportAllLatency_4D3050())
 }
 
 func ctest_nox_xxx_netStartDurationRaySpell_4FF130(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netStartDurationRaySpell_4FF130(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_netStartDurationRaySpell_4FF130(a1))
 }

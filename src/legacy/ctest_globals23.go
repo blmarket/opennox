@@ -2,33 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-extern uint32_t dword_5d4594_1303452;
-extern void* dword_5d4594_1123524;
-extern uint32_t dword_5d4594_1309748;
-extern uint32_t dword_5d4594_1045516;
-extern uint32_t dword_5d4594_1049532;
-extern uint32_t dword_5d4594_1064856;
-extern uint32_t dword_5d4594_1064860;
-extern uint32_t dword_5d4594_1064864;
-extern uint32_t dword_5d4594_1321232;
-extern nox_window* dword_5d4594_1321236;
-extern nox_window* dword_5d4594_1321240;
-extern nox_window* dword_5d4594_1321244;
-extern nox_window* dword_5d4594_1321248;
-extern uint32_t dword_5d4594_1197316;
-extern uint32_t dword_5d4594_1197320;
-extern uint32_t dword_5d4594_1197324;
-extern uint32_t dword_5d4594_1197328;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -102,65 +75,65 @@ func ctestvar_dword_5d4594_1197328() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_quitDialogNo_445B30() int32 {
-	return int32(C.nox_xxx_quitDialogNo_445B30())
+	return nox_xxx_quitDialogNo_445B30()
 }
 
 func ctest_sub_445770() int32 {
-	return int32(C.sub_445770())
+	return sub_445770()
 }
 
 func ctest_sub_49B490() int32 {
-	return int32(C.sub_49B490())
+	return sub_49B490()
 }
 
 func ctest_sub_4C34A0() int32 {
-	return int32(C.sub_4C34A0())
+	return sub_4C34A0()
 }
 
 func ctest_sub_4AE3B0() int32 {
-	return int32(C.sub_4AE3B0())
+	return sub_4AE3B0()
 }
 
 func ctest_sub_479D10() int32 {
-	return int32(C.sub_479D10())
+	return sub_479D10()
 }
 
 func ctest_nox_xxx_closeP2PTradeWnd_4C12A0() int32 {
-	return int32(C.nox_xxx_closeP2PTradeWnd_4C12A0())
+	return nox_xxx_closeP2PTradeWnd_4C12A0()
 }
 
 func ctest_sub_4A2890() int32 {
-	return int32(C.sub_4A2890())
+	return sub_4A2890()
 }
 
 func ctest_sub_4AB470() int32 {
-	return int32(C.sub_4AB470())
+	return sub_4AB470()
 }
 
 func ctest_sub_455EE0() int32 {
-	return int32(C.sub_455EE0())
+	return sub_455EE0()
 }
 
 func ctest_sub_456240() int32 {
-	return int32(C.sub_456240())
+	return sub_456240()
 }
 
 func ctest_sub_4557D0(a1 int32) int32 {
-	return int32(C.sub_4557D0(C.int(a1)))
+	return sub_4557D0(a1)
 }
 
 func ctest_sub_460660() int32 {
-	return int32(C.sub_460660())
+	return sub_460660()
 }
 
 func ctest_sub_46A860() int32 {
-	return int32(C.sub_46A860())
+	return sub_46A860()
 }
 
 func ctest_sub_4C4220() int32 {
-	return int32(C.sub_4C4220())
+	return sub_4C4220()
 }
 
 func ctest_sub_48D450() int32 {
-	return int32(C.sub_48D450())
+	return sub_48D450()
 }

@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -13,8 +9,7 @@ import (
 // Functions of GAME1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export nox_xxx_cliCanTalkMB_4100F0
-func nox_xxx_cliCanTalkMB_4100F0(a1 *C.short) C.int {
+func nox_xxx_cliCanTalkMB_4100F0(a1 *int16) int32 {
 	// Whether the wide string has no character above 0xFF.
 	p := (*uint16)(unsafe.Pointer(a1))
 	for _, c := range unsafe.Slice(p, alloc.StrLen(p)) {
@@ -25,16 +20,14 @@ func nox_xxx_cliCanTalkMB_4100F0(a1 *C.short) C.int {
 	return 1
 }
 
-//export nox_xxx_wallSecretNext_410790
-func nox_xxx_wallSecretNext_410790(a1 *C.int) C.int {
+func nox_xxx_wallSecretNext_410790(a1 *int32) int32 {
 	if a1 == nil {
 		return 0
 	}
 	return *a1
 }
 
-//export sub_4113A0
-func sub_4113A0(a1 *C.int, a2 C.int) C.int {
+func sub_4113A0(a1 *int32, a2 int32) int32 {
 	p := unsafe.Slice(a1, 2)
 	x, y := int32(p[0]), int32(p[1])
 	ge, le := x >= y, x <= y
@@ -69,8 +62,7 @@ func sub_4113A0(a1 *C.int, a2 C.int) C.int {
 	return bool2Cint(res)
 }
 
-//export nox_xxx_modifNext_4133C0
-func nox_xxx_modifNext_4133C0(a1 *C.obj_412ae0_t) *C.obj_412ae0_t {
+func nox_xxx_modifNext_4133C0(a1 *obj_412ae0_t) *obj_412ae0_t {
 	return a1.field_34
 }
 
@@ -80,7 +72,7 @@ type thingCursor struct {
 	off  int
 }
 
-func newThingCursor(f *C.nox_memfile) thingCursor {
+func newThingCursor(f *nox_memfile) thingCursor {
 	var data []byte
 	if f.data != nil && f.end > 0 {
 		data = unsafe.Slice((*byte)(unsafe.Pointer(f.data)), int(f.end))
@@ -130,8 +122,7 @@ func (c *thingCursor) image() {
 	}
 }
 
-//export nox_thing_read_FLOR_414DB0
-func nox_thing_read_FLOR_414DB0(f *C.nox_memfile) C.int {
+func nox_thing_read_FLOR_414DB0(f *nox_memfile) int32 {
 	c := newThingCursor(f)
 	c.skip(4)
 	c.str(12)
@@ -145,12 +136,11 @@ func nox_thing_read_FLOR_414DB0(f *C.nox_memfile) C.int {
 		c.image()
 	}
 	end := c.i32()
-	f.cur = C.int32_t(c.off)
+	f.cur = int32(c.off)
 	return bool2Cint(end == 0x454E4420) // END
 }
 
-//export nox_thing_skip_spells_415100
-func nox_thing_skip_spells_415100(f *C.nox_memfile) C.int {
+func nox_thing_skip_spells_415100(f *nox_memfile) int32 {
 	c := newThingCursor(f)
 	for n := c.i32(); n > 0; n-- {
 		c.str(3)
@@ -164,12 +154,11 @@ func nox_thing_skip_spells_415100(f *C.nox_memfile) C.int {
 		c.str(0)
 		c.str(0)
 	}
-	f.cur = C.int32_t(c.off)
+	f.cur = int32(c.off)
 	return 1
 }
 
-//export nox_thing_read_image_415240
-func nox_thing_read_image_415240(f *C.nox_memfile) C.int {
+func nox_thing_read_image_415240(f *nox_memfile) int32 {
 	c := newThingCursor(f)
 	for n := c.i32(); n > 0; n-- {
 		c.str(0)
@@ -185,12 +174,11 @@ func nox_thing_read_image_415240(f *C.nox_memfile) C.int {
 			c.image()
 		}
 	}
-	f.cur = C.int32_t(c.off)
+	f.cur = int32(c.off)
 	return 1
 }
 
-//export nox_thing_read_ability_415320
-func nox_thing_read_ability_415320(f *C.nox_memfile) C.int {
+func nox_thing_read_ability_415320(f *nox_memfile) int32 {
 	c := newThingCursor(f)
 	for n := c.i32(); n > 0; n-- {
 		c.str(1)
@@ -203,6 +191,6 @@ func nox_thing_read_ability_415320(f *C.nox_memfile) C.int {
 		c.str(0)
 		c.str(0)
 	}
-	f.cur = C.int32_t(c.off)
+	f.cur = int32(c.off)
 	return 1
 }

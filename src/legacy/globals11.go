@@ -1,16 +1,5 @@
 package legacy
 
-/*
-#include <string.h>
-#include "defs.h"
-extern uint32_t array_5D4594_1049872[9];
-extern uint32_t dword_5d4594_3798812;
-extern uint32_t dword_5d4594_3798816;
-extern nox_tileDef_t nox_tile_defs_arr[176];
-extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
-extern uint32_t dword_5d4594_251572;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -22,16 +11,15 @@ import (
 // and the EDGE section of thing.bin), ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
-//export nox_thing_read_EDGE_411850
-func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
+func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *uint8) int32 {
 	// Reads an edge (of 60 bytes, at 0x85B3FC+28644) of the up to 64.
 	if dword_5d4594_251572 >= 64 {
 		return 0
 	}
 	nox_memfile_skip(f, 4)
 	n := nox_memfile_read_u8(f)
-	var name [256]C.char
-	nox_memfile_read(unsafe.Pointer(&name[0]), 1, C.int(n), f)
+	var name [256]int8
+	nox_memfile_read(unsafe.Pointer(&name[0]), 1, int32(n), f)
 	name[n] = 0
 	e := &tileEdges()[dword_5d4594_251572]
 	if int(n) >= len(e.Name) {
@@ -58,11 +46,11 @@ func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 	e.Images = nil
 	for k := 2 * int32(v28) * (int32(v17) + int32(v19)); k > 0; k-- {
 		v23 := nox_memfile_read_i32(f)
-		*a2 = C.uint8_t(memmap.Uint8(0x5D4594, 251580))
+		*a2 = uint8(memmap.Uint8(0x5D4594, 251580))
 		if v23 == -1 {
 			nox_memfile_skip(f, 1)
 			m := nox_memfile_read_u8(f)
-			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(m), f)
+			nox_memfile_read(unsafe.Pointer(a2), 1, int32(m), f)
 			unsafe.Slice(a2, int(m)+1)[m] = 0
 		}
 	}
@@ -73,8 +61,7 @@ func nox_thing_read_EDGE_411850(f *nox_memfile, a2 *C.uint8_t) C.int {
 	return 1
 }
 
-//export sub_4623E0
-func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
+func sub_4623E0(a1 *uint32, a2 int32) *uint32 {
 	// Adds the drawable a1 to the list a2 (by 368 and 372) of array_5D4594_1049872: after the
 	// last one of a stack (of the flags 0x2000000 at 112, and 0x10 or 0x140 at 116), else first.
 	p := unsafe.Pointer(a1)
@@ -82,7 +69,7 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 	if uint32(AsDrawableP(p).ObjClass)&0x2000000 != 0 {
 		v2 := uint32(AsDrawableP(p).ObjSubClass)
 		if v2&0x140 != 0 || v2&0x10 != 0 {
-			res = intPtr(C.int(array_5D4594_1049872[a2]))
+			res = intPtr(int32(array_5D4594_1049872[a2]))
 			if res != nil {
 				for unsafe.Pointer(AsDrawableP(res).NextPtr) != nil {
 					res = unsafe.Pointer(AsDrawableP(res).NextPtr)
@@ -105,28 +92,26 @@ func sub_4623E0(a1 *C.uint32_t, a2 C.int) *C.uint32_t {
 		(*drawableLinks11)(p).Next = (*drawableLinks11)(res).Next
 		(*drawableLinks11)(res).Next = uint32(uintptr(p))
 		(*drawableLinks11)(p).Prev = uint32(uintptr(res))
-		return (*C.uint32_t)(res)
+		return (*uint32)(res)
 	}
 	(*drawableLinks11)(p).Prev = 0
 	(*drawableLinks11)(p).Next = uint32(array_5D4594_1049872[a2])
-	res = intPtr(C.int(array_5D4594_1049872[a2]))
+	res = intPtr(int32(array_5D4594_1049872[a2]))
 	if res != nil {
 		(*drawableLinks11)(res).Prev = uint32(uintptr(p))
 	}
-	array_5D4594_1049872[a2] = C.uint32_t(uintptr(p))
-	return (*C.uint32_t)(res)
+	array_5D4594_1049872[a2] = uint32(uintptr(p))
+	return (*uint32)(res)
 }
 
-//export sub_467850
-func sub_467850(a1 C.int) C.int {
+func sub_467850(a1 int32) int32 {
 	if v := nox_xxx_cliInventoryFirstItemByTT_467520(a1); v != nil {
-		return C.int((*C.nox_inventory_cell_t)(unsafe.Pointer(v)).field_140)
+		return int32((*nox_inventory_cell_t)(unsafe.Pointer(v)).field_140)
 	}
 	return 0
 }
 
-//export nox_xxx_tileCheckRedrawMB_482570
-func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
+func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) int32 {
 	// Whether a tile in the viewport (of the grid at dword_5d4594_3798812, 3798816) is to redraw.
 	a := (*noxrender.Viewport)(unsafe.Pointer(vp))
 	gx, gy := int32(dword_5d4594_3798812), int32(dword_5d4594_3798816)
@@ -164,10 +149,9 @@ func nox_xxx_tileCheckRedrawMB_482570(vp *nox_draw_viewport_t) C.int {
 	return 0
 }
 
-//export sub_500750
-func sub_500750(a1 *C.char) C.int {
+func sub_500750(a1 *int8) int32 {
 	if q := nox_xxx_scriptGetJournal_5005E0(a1); q != nil {
-		return C.int((*C.nox_journalQuest_t)(unsafe.Pointer(q)).value)
+		return int32((*nox_journalQuest_t)(unsafe.Pointer(q)).value)
 	}
 	return 0
 }

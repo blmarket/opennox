@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "client__draw__glowdraw.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -28,8 +24,7 @@ func cachedSpriteType(off uintptr, name string) {
 	}
 }
 
-//export nox_xxx_updDrawTeleportWake_4CD8D0
-func nox_xxx_updDrawTeleportWake_4CD8D0(a1, a2 C.int) C.int {
+func nox_xxx_updDrawTeleportWake_4CD8D0(a1, a2 int32) int32 {
 	// Spawns a blue spark (of the type cached at 1522980) at 5 at most of the position of the
 	// drawable a2, of its position (at 432, of 12 bits of fraction) and random direction (at 299),
 	// speed (at 440), time of the end (at 448, from the frame at 444) and height (at 296), of no
@@ -55,8 +50,7 @@ func nox_xxx_updDrawTeleportWake_4CD8D0(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export nox_xxx_updDrawSparkleTrail_4CDBF0
-func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 C.int, a2 *C.uint32_t) C.int {
+func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 int32, a2 *uint32) int32 {
 	// Spawns 5 blue sparks (of the type cached at 1522996) along the move of the drawable a2 (from
 	// its previous position at 32, of the signed divisions by 5, of random offsets of 3 at most),
 	// of the draw of the pixie dust, of an orange light, of their positions (at 432, of 12 bits of
@@ -73,8 +67,8 @@ func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 C.int, a2 *C.uint32_t) C.int {
 		v4 := int32(AsDrawableP(p).Field_9) + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 29)) + v8/5
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522996)), int(v3), int(v4)); dr != nil {
 			q := unsafe.Pointer(dr)
-			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(unsafe.Pointer(C.nox_thing_pixie_dust_draw)))
-			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 255, 200, 75)
+			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(cptr_nox_thing_pixie_dust_draw))
+			nox_xxx_spriteChangeLightColor_484BE0((*uint32)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 255, 200, 75)
 			AsDrawableP(q).UnionEffect().Field_108 = uint32(v3 << 12)
 			AsDrawableP(q).UnionEffect().Field_109 = uint32(v4 << 12)
 			AsDrawableP(q).Field_74_4 = 0
@@ -92,8 +86,7 @@ func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 C.int, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export nox_xxx_updDrawMagic_4CDD80
-func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
+func nox_xxx_updDrawMagic_4CDD80(a1 int32, a2 *uint32) {
 	// Spawns a link of the tail of the magic (of the type cached at 1523000) from the end of the
 	// tail of the drawable a2 (at 432) to its position, which becomes the end of the tail, when
 	// they are apart of more than 200 (of the unsigned square of the distance), decaying after a
@@ -131,8 +124,8 @@ func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
 		v9 := int32(nox_common_randomIntMinMax_415FF0(-8, 8, internCStr(file), 68))
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523004)), int(v8), int(int32(AsDrawableP(p).Field_9)+v6/4+v9)); dr != nil {
 			q := unsafe.Pointer(dr)
-			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(unsafe.Pointer(C.nox_thing_magic_sparkle_draw)))
-			nox_xxx_spriteChangeLightColor_484BE0((*C.uint32_t)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 128, 128, 255)
+			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(cptr_nox_thing_magic_sparkle_draw))
+			nox_xxx_spriteChangeLightColor_484BE0((*uint32)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 128, 128, 255)
 			AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X) << 12
 			AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y) << 12
 			AsDrawableP(q).Field_74_4 = 0
@@ -149,8 +142,7 @@ func nox_xxx_updDrawMagic_4CDD80(a1 C.int, a2 *C.uint32_t) {
 	}
 }
 
-//export nox_xxx_updDrawMagicMissile_4CD9E0
-func nox_xxx_updDrawMagicMissile_4CD9E0(a1 C.int, a2 *C.uint32_t) C.int {
+func nox_xxx_updDrawMagicMissile_4CD9E0(a1 int32, a2 *uint32) int32 {
 	// Spawns sparks (of the type cached at 1522984, of the count at 190108 of 0x587000: of none for
 	// 0, of one for a negative count) at random points of the move of the drawable a2 (from its
 	// previous position at 32, of the signed divisions by 100 of random percents), of their
@@ -208,8 +200,7 @@ func nox_xxx_updDrawMagicMissile_4CD9E0(a1 C.int, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export nox_xxx_updDrawVortexSource_4CC950
-func nox_xxx_updDrawVortexSource_4CC950(a1, a2 C.int) C.int {
+func nox_xxx_updDrawVortexSource_4CC950(a1, a2 int32) int32 {
 	// Spawns a white orb of the vortex (of the type cached at 1522952, and its colors at 1522944
 	// and 1522948) at 50 of the drawable a2 in a random direction (of the table of the circles at
 	// 192088 of 0x587000, of 16 per unit, of the signed divisions), of the direction (at 448), a

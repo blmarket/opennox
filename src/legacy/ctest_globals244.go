@@ -2,14 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "client__gui__guishop.h"
-extern void* nox_client_spriteUnderCursorXxx_1096644;
-extern uint32_t dword_5d4594_1096636;
-extern uint32_t dword_5d4594_1319248;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -27,21 +19,21 @@ func ctestvar_dword_5d4594_1319248() (unsafe.Pointer, int) {
 }
 
 func ctestfn_sub_479690() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_479690)
+	return cptr_sub_479690
 }
 
 func ctestfn_sub_479680() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_479680)
+	return cptr_sub_479680
 }
 
 func ctest_nox_xxx_clientEnumHover_476FA0() {
-	C.nox_xxx_clientEnumHover_476FA0()
+	nox_xxx_clientEnumHover_476FA0()
 }
 
 func ctest_sub_479300(a1 int32, a2 int32, a3 int32, a4 int16, a5 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_479300(C.int(a1), C.int(a2), C.int(a3), C.short(a4), C.int(a5)))
+	return unsafe.Pointer(sub_479300(a1, a2, a3, a4, a5))
 }
 
 func ctest_sub_4795E0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4795E0(C.int(a1), C.int(a2)))
+	return sub_4795E0(a1, a2)
 }

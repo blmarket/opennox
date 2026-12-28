@@ -2,14 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME5_2.h"
-extern uint64_t qword_581450_9544;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -19,81 +11,81 @@ func ctestvar_qword_581450_9544() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_419A10(a1 float32) float64 {
-	return float64(C.sub_419A10(C.float(a1)))
+	return sub_419A10(a1)
 }
 
 func ctest_sub_419A30(a1 float32) uint32 {
-	return uint32(C.sub_419A30(C.float(a1)))
+	return sub_419A30(a1)
 }
 
 func ctest_nox_float2int(a1 float32) int32 {
-	return int32(C.nox_float2int(C.float(a1)))
+	return nox_float2int(a1)
 }
 
 func ctest_nox_float2int16(a1 float32) int16 {
-	return int16(C.nox_float2int16(C.float(a1)))
+	return nox_float2int16(a1)
 }
 
 func ctest_nox_float2int16_abs(a1 float32) int16 {
-	return int16(C.nox_float2int16_abs(C.float(a1)))
+	return nox_float2int16_abs(a1)
 }
 
 func ctest_nox_double2float(a1 float64) float32 {
-	return float32(C.nox_double2float(C.double(a1)))
+	return nox_double2float(a1)
 }
 
 func ctest_nox_double2int(a1 float64) int32 {
-	return int32(C.nox_double2int(C.double(a1)))
+	return nox_double2int(a1)
 }
 
 func ctest_sub_4E3CA0() float64 {
-	return float64(C.sub_4E3CA0())
+	return sub_4E3CA0()
 }
 
 func ctest_sub_4E3CB0(a1 float32) int32 {
-	return int32(C.sub_4E3CB0(C.float(a1)))
+	return sub_4E3CB0(a1)
 }
 
 func ctest_sub_4E3D50() int32 {
-	return int32(C.sub_4E3D50())
+	return sub_4E3D50()
 }
 
 func ctest_sub_4E4080(a1 float32) {
-	C.sub_4E4080(C.float(a1))
+	sub_4E4080(a1)
 }
 
 func ctest_sub_4E40B0() float64 {
-	return float64(C.sub_4E40B0())
+	return sub_4E40B0()
 }
 
 func ctest_sub_4E40C0(a1 float32) {
-	C.sub_4E40C0(C.float(a1))
+	sub_4E40C0(a1)
 }
 
 func ctest_sub_4E40F0() float64 {
-	return float64(C.sub_4E40F0())
+	return sub_4E40F0()
 }
 
 func ctest_nox_xxx_unitRaise_4E46F0(a1 unsafe.Pointer, a2 float32) {
-	C.nox_xxx_unitRaise_4E46F0((*C.nox_object_t)(a1), C.float(a2))
+	nox_xxx_unitRaise_4E46F0((*nox_object_t)(a1), a2)
 }
 
 func ctest_nox_xxx_objectGetMass_4E4A70(a1 int32) float64 {
-	return float64(C.nox_xxx_objectGetMass_4E4A70(C.int(a1)))
+	return nox_xxx_objectGetMass_4E4A70(a1)
 }
 
 func ctest_sub_57B190(a1 uint16, a2 uint16) int32 {
-	return int32(C.sub_57B190(C.ushort(a1), C.ushort(a2)))
+	return sub_57B190(a1, a2)
 }
 
 func ctest_nox_xxx_itemDestroyed_4E1650(a1 int32, a2 unsafe.Pointer, a3 uint16, a4 uint16) int32 {
-	return int32(C.nox_xxx_itemDestroyed_4E1650(C.int(a1), (*C.uint32_t)(a2), C.ushort(a3), C.ushort(a4)))
+	return nox_xxx_itemDestroyed_4E1650(a1, (*uint32)(a2), a3, a4)
 }
 
 func ctest_nox_xxx_collideReflect_57B810(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_collideReflect_57B810((*C.float)(a1), C.int(a2)))
+	return nox_xxx_collideReflect_57B810((*float32)(a1), a2)
 }
 
 func ctest_nox_xxx_map_57B850(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_map_57B850((*C.float2)(a1), (*C.float)(a2), (*C.float2)(a3)))
+	return nox_xxx_map_57B850((*float2)(a1), (*float32)(a2), (*float2)(a3))
 }

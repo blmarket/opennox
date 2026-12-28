@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,8 +10,7 @@ import (
 // adds of the entries of journals, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-//export nox_xxx_attribContinualReplen_4E02C0
-func nox_xxx_attribContinualReplen_4E02C0(a1 C.int, a2 *C.uint32_t) {
+func nox_xxx_attribContinualReplen_4E02C0(a1 int32, a2 *uint32) {
 	// Adds a charge (at 108 of its data at 736, up to the one at 109) to the item a2 (of the class
 	// 0x1000), every period of the modifier a1 (at 108), and reports it to the player of its
 	// holder (at 492).
@@ -43,20 +36,19 @@ func nox_xxx_attribContinualReplen_4E02C0(a1 C.int, a2 *C.uint32_t) {
 	}
 	if h := unsafe.Pointer(AsObjectP(p).InvHolder); h != nil && uint8(AsObjectP(h).ObjClass)&4 != 0 {
 		ind := asPlayerUpdate(AsObjectP(h).UpdateData).Player.PlayerInd
-		nox_xxx_netReportCharges_4D82B0(C.int(ind), (*nox_object_t)(p), C.char(v), C.char(max))
+		nox_xxx_netReportCharges_4D82B0(int32(ind), (*nox_object_t)(p), int8(v), int8(max))
 	}
 }
 
-//export sub_510320
-func sub_510320(a1 C.int, a2 *C.nox_trade_session_t) {
+func sub_510320(a1 int32, a2 *nox_trade_session_t) {
 	// Removes one of the item a1 from the shop (at 692) of the trader of the trade a2 (of its count
 	// at 4 of the entries of 28 bytes at 4), and the entry of none left (of the count at 0).
 	if a1 == 0 || a2 == nil {
 		return
 	}
-	pl := intPtr(C.int(a2.player1))
+	pl := intPtr(int32(a2.player1))
 	if uint8(AsObjectP(pl).ObjClass)&4 != 0 {
-		pl = intPtr(C.int(a2.player2))
+		pl = intPtr(int32(a2.player2))
 	}
 	shop := AsObjectP(pl).InitData
 	i := int(nox_xxx_getSomeShopData_5103A0(a2, a1))
@@ -81,17 +73,16 @@ func sub_510320(a1 C.int, a2 *C.nox_trade_session_t) {
 	sk.Count--
 }
 
-//export nox_xxx_journalEntryAdd_427490
-func nox_xxx_journalEntryAdd_427490(a1p *nox_playerInfo, a2 *C.char, a3 C.short) *C.nox_playerInfo_journal {
+func nox_xxx_journalEntryAdd_427490(a1p *nox_playerInfo, a2 *int8, a3 int16) *nox_playerInfo_journal {
 	// Adds the entry a2 (of up to 63 bytes, of the flags a3) first in the journal (at 3644) of the
 	// player a1. Its result is the entry, or nil.
-	q := nativeAlloc[C.nox_playerInfo_journal]()
+	q := nativeAlloc[nox_playerInfo_journal]()
 	if q == nil {
 		return nil
 	}
-	C.strncpy(&q.entry[0], a2, 63)
+	cStrncpy(&q.entry[0], a2, 63)
 	q.entry[63] = 0
-	q.field_3 = C.uint16_t(a3)
+	q.field_3 = uint16(a3)
 	q.prev = nil
 	q.next = a1p.field_3644
 	if next := a1p.field_3644; next != nil {

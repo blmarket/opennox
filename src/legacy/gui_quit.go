@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include "client__gui__guiquit.h"
-extern nox_window* nox_wnd_quitMenu_825760;
-extern unsigned int dword_5d4594_2650652;
-extern uint32_t dword_5d4594_830272;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -24,7 +17,6 @@ func nox_xxx____setargv_4_44B000() {
 
 func sub_446380() { Sub_446380() }
 
-//export sub_445B40
 func sub_445B40() int { return Sub_445B40() }
 
 func Sub_4D70B0() {
@@ -44,11 +36,11 @@ func Sub_41EC30() {
 }
 
 func Sub_446490(v int) {
-	sub_446490(C.int(v))
+	sub_446490(int32(v))
 }
 
 func Nox_xxx_guiServerOptionsHide_4597E0(v int) {
-	nox_xxx_guiServerOptionsHide_4597E0(C.int(v))
+	nox_xxx_guiServerOptionsHide_4597E0(int32(v))
 }
 
 func Sub_445C40() {
@@ -68,13 +60,13 @@ func Get_dword_5d4594_2650652() int {
 }
 
 func Set_dword_5d4594_2650652(v int) {
-	dword_5d4594_2650652 = C.uint(v)
+	dword_5d4594_2650652 = uint32(v)
 }
 
 func Sub_41CEE0(p unsafe.Pointer, a2 int) {
-	sub_41CEE0(p, C.int(a2))
+	sub_41CEE0(p, int32(a2))
 }
 
 func Get_nox_xxx_menuGameOnButton_445840() unsafe.Pointer {
-	return C.nox_xxx_menuGameOnButton_445840
+	return cptr_nox_xxx_menuGameOnButton_445840
 }

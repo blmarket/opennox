@@ -2,21 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-extern uint32_t dword_587000_122848;
-extern uint32_t dword_5d4594_831092;
-extern uint32_t dword_587000_126996;
-extern unsigned int dword_5d4594_1046492;
-extern uint32_t dword_5d4594_1047520;
-extern uint32_t dword_5d4594_1046868;
-extern uint32_t dword_5d4594_1046872;
-extern nox_window* nox_win_unk1;
-extern void* nox_xxx_aClosewoodengat_587000_133480;
-extern uint32_t dword_5d4594_1045432;
-extern uint32_t dword_5d4594_1045436;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -66,65 +51,65 @@ func ctestvar_dword_5d4594_1045436() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_44D960() {
-	C.sub_44D960()
+	sub_44D960()
 }
 
 func ctest_sub_44D990() int32 {
-	return int32(C.sub_44D990())
+	return sub_44D990()
 }
 
 func ctest_sub_453050() {
-	C.sub_453050()
+	sub_453050()
 }
 
 func ctest_nox_xxx____setargv_9_453060() {
-	C.nox_xxx____setargv_9_453060()
+	nox_xxx____setargv_9_453060()
 }
 
 func ctest_sub_453070() int32 {
-	return int32(C.sub_453070())
+	return sub_453070()
 }
 
 func ctest_sub_459DA0() int32 {
-	return int32(C.sub_459DA0())
+	return sub_459DA0()
 }
 
 func ctest_sub_45CFC0() int32 {
-	return int32(C.sub_45CFC0())
+	return sub_45CFC0()
 }
 
 func ctest_sub_45D9B0() int32 {
-	return int32(C.sub_45D9B0())
+	return sub_45D9B0()
 }
 
 func ctest_nox_xxx_buttonsGetSelectedRow_45E180() int32 {
-	return int32(C.nox_xxx_buttonsGetSelectedRow_45E180())
+	return nox_xxx_buttonsGetSelectedRow_45E180()
 }
 
 func ctest_sub_451FE0(a1 int32) int32 {
-	return int32(C.sub_451FE0(C.int(a1)))
+	return sub_451FE0(a1)
 }
 
 func ctest_nox_xxx_bookClickSpell_45B1F0() int32 {
-	return int32(C.nox_xxx_bookClickSpell_45B1F0())
+	return nox_xxx_bookClickSpell_45B1F0()
 }
 
 func ctest_nox_xxx_bookClickCreature_45B200() int32 {
-	return int32(C.nox_xxx_bookClickCreature_45B200())
+	return nox_xxx_bookClickCreature_45B200()
 }
 
 func ctest_sub_44D970() int32 {
-	return int32(C.sub_44D970())
+	return sub_44D970()
 }
 
 func ctest_nox_xxx_draw_452270(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_draw_452270(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_draw_452270(a1))
 }
 
 func ctest_sub_4522A0(a1 int32) int32 {
-	return int32(C.sub_4522A0(C.int(a1)))
+	return sub_4522A0(a1)
 }
 
 func ctest_sub_452230() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_452230())
+	return unsafe.Pointer(sub_452230())
 }

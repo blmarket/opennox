@@ -32,7 +32,7 @@ func TestSmallLegacyFiles314(t *testing.T) {
 		for i, r := range "Hello Tooltip!" {
 			shortBuf[i] = uint16(r)
 		}
-		ctest_4776B0((*_Ctype_wchar2_t)(unsafe.Pointer(&shortBuf[0])))
+		ctest_4776B0((*uint16)(unsafe.Pointer(&shortBuf[0])))
 		for i := uintptr(0); i < 16; i++ {
 			add32(uint32(*memmap.PtrUint16(0x5D4594, 1096676+2*i)))
 		}
@@ -42,7 +42,7 @@ func TestSmallLegacyFiles314(t *testing.T) {
 		for i := 0; i < 280; i++ {
 			longBuf[i] = uint16('A' + (i % 26))
 		}
-		ctest_4776B0((*_Ctype_wchar2_t)(unsafe.Pointer(&longBuf[0])))
+		ctest_4776B0((*uint16)(unsafe.Pointer(&longBuf[0])))
 		for i := uintptr(0); i < 256; i++ {
 			add32(uint32(*memmap.PtrUint16(0x5D4594, 1096676+2*i)))
 		}
@@ -58,7 +58,7 @@ func TestSmallLegacyFiles314(t *testing.T) {
 		defer freeWin()
 		sliderBuf, freeSlider := alloc.Make([]uint32{}, 128)
 		defer freeSlider()
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 
 		ctest314_setShopState(200, 75, 0, 0, uint32(uintptr(unsafe.Pointer(&sliderBuf[0]))))
 		add32(uint32(ctest_478480(0, 0, wPtr, 0)))
@@ -96,7 +96,7 @@ func TestSmallLegacyFiles314(t *testing.T) {
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
 		winBuf[0] = 999
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 		add32(uint32(ctest_479B00(0, 0, wPtr, 0)))
 		add32(uint32(ctest_479B00(0, 16391, wPtr, 0)))
 	}

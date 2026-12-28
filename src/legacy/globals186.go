@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-int nox_xxx_gripEffect_4E0480(int a1, int a2, int a3, int a4, int a5, int* a6);
-int nox_xxx_inversionEffect_4E03D0(int a1, int a2, int a3, int a4, int a5, int* a6);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -19,20 +13,18 @@ import (
 // lives of the quests, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export sub_51B860
-func sub_51B860(a1 C.int) C.char {
+func sub_51B860(a1 int32) int8 {
 	// Adds the unit a1 (of the rect around a moving wall) to the list of the collides or updates.
 	return nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(intPtr(a1)))
 }
 
-//export OnLibraryNotice_420
-func OnLibraryNotice_420(arg1, arg2, arg3, arg4 C.uint32_t) {
+func OnLibraryNotice_420(arg1, arg2, arg3, arg4 uint32) {
 	// Places the item arg2 into the inventory of the unit arg1, but of the items of 17 at the byte
 	// 10 (of their class), of the low bytes of their types 0x6A (of the classes of the players
 	// other than 1), or 0x6B and 0x6D (of the classes other than 0): of those, it sends the message
 	// of the fails of the equips of the classes (at 215732) to the player, and plays the sound 925.
-	u, it := intPtr(C.int(arg1)), intPtr(C.int(arg2))
-	cl := uint8(getPlayerClassFromObjPtr(C.int(arg1)))
+	u, it := intPtr(int32(arg1)), intPtr(int32(arg2))
+	cl := uint8(getPlayerClassFromObjPtr(int32(arg1)))
 	place := func() {
 		nox_xxx_inventoryServPlace_4F36F0((*nox_object_t)(u), (*nox_object_t)(it), 1, 1)
 	}
@@ -49,12 +41,11 @@ func OnLibraryNotice_420(arg1, arg2, arg3, arg4 C.uint32_t) {
 		place()
 		return
 	}
-	nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(u), (*C.char)(memmap.PtrOff(0x587000, 215732)), 0)
+	nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(u), (*int8)(memmap.PtrOff(0x587000, 215732)), 0)
 	nox_xxx_aud_501960(925, (*nox_object_t)(u), 2, int32(AsObjectP(u).NetCode))
 }
 
-//export nox_xxx_unusedCheckGripEffect_4E03F0
-func nox_xxx_unusedCheckGripEffect_4E03F0(a1, a2, a3, a4 C.int) C.int {
+func nox_xxx_unusedCheckGripEffect_4E03F0(a1, a2, a3, a4 int32) int32 {
 	// Whether the holder a3 (of the classes 0x3001000) has a grip effect that holds (of its
 	// modifiers 2 and 3 at 692, of a value at 96), by the others.
 	p := intPtr(a3)
@@ -64,8 +55,8 @@ func nox_xxx_unusedCheckGripEffect_4E03F0(a1, a2, a3, a4 C.int) C.int {
 	v5 := a4
 	mods := (*server.ModifierInitData)(AsObjectP(p).InitData)
 	for _, m := range mods.Modifiers[2:4] {
-		if m != nil && m.DefendCollide88.Fnc == unsafe.Pointer(C.nox_xxx_gripEffect_4E0480) {
-			nox_xxx_gripEffect_4E0480(C.int(uintptr(unsafe.Pointer(m))), a3, a2, v5, a1, &a4)
+		if m != nil && m.DefendCollide88.Fnc == cptr_nox_xxx_gripEffect_4E0480 {
+			nox_xxx_gripEffect_4E0480(int32(uintptr(unsafe.Pointer(m))), a3, a2, v5, a1, &a4)
 			if a4 == 0 {
 				return 1
 			}
@@ -74,8 +65,7 @@ func nox_xxx_unusedCheckGripEffect_4E03F0(a1, a2, a3, a4 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_checkInversionEffect_4FA4F0
-func nox_xxx_checkInversionEffect_4FA4F0(a1, a2 C.int) C.int {
+func nox_xxx_checkInversionEffect_4FA4F0(a1, a2 int32) int32 {
 	// Whether an item of the inventory of the unit a1, equipped (of 0x100 at 16) of the classes
 	// 0x13001000, has an inversion effect that holds (of its modifiers 2 and 3 at 692, of a value
 	// at 96), against a2 (of the player of the chain of its owners).
@@ -85,10 +75,10 @@ func nox_xxx_checkInversionEffect_4FA4F0(a1, a2 C.int) C.int {
 		}
 		mods := (*server.ModifierInitData)(AsObjectP(it).InitData)
 		for _, m := range mods.Modifiers[2:4] {
-			var v10 C.int
-			if m != nil && m.DefendCollide88.Fnc == unsafe.Pointer(C.nox_xxx_inversionEffect_4E03D0) {
+			var v10 int32
+			if m != nil && m.DefendCollide88.Fnc == cptr_nox_xxx_inversionEffect_4E03D0 {
 				v8 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a2)))
-				nox_xxx_inversionEffect_4E03D0(C.int(uintptr(unsafe.Pointer(m))), C.int(uintptr(it)), a1, a2, C.int(uintptr(unsafe.Pointer(v8))), &v10)
+				nox_xxx_inversionEffect_4E03D0(int32(uintptr(unsafe.Pointer(m))), int32(uintptr(it)), a1, a2, int32(uintptr(unsafe.Pointer(v8))), &v10)
 				if v10 == 1 {
 					return 1
 				}
@@ -98,8 +88,7 @@ func nox_xxx_checkInversionEffect_4FA4F0(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export sub_54CC40
-func sub_54CC40(a1 C.int) {
+func sub_54CC40(a1 int32) {
 	// Deletes the first item equipped (of 0x100 at 16) of the classes 0x1001000 of the inventory of
 	// the unit a1, of no subclass 2 (of the byte at 12): of no subclass 0x10000, nor the subclasses
 	// 0x104 of no modifiers (of the 4 at 692), if an item of those classes, not equipped, can be

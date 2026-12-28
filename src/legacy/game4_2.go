@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -15,8 +11,7 @@ import (
 // Functions of GAME4_2.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export nox_xxx_checkIsKillable_528190
-func nox_xxx_checkIsKillable_528190(a1 *C.nox_object_t) C.int {
+func nox_xxx_checkIsKillable_528190(a1 *nox_object_t) int32 {
 	hp := unsafe.Pointer(AsObjectP(unsafe.Pointer(a1)).HealthData)
 	if hp == nil {
 		return 0
@@ -24,8 +19,7 @@ func nox_xxx_checkIsKillable_528190(a1 *C.nox_object_t) C.int {
 	return bool2Cint(*(*uint16)(hp) != 0 || (*server.HealthData)(hp).Max == 0)
 }
 
-//export sub_528950
-func sub_528950(a1, a2 C.int) C.int {
+func sub_528950(a1, a2 int32) int32 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	// Native membership checks use the count byte even when it extends
 	// past the 16 normal slots into the following words of the update block.
@@ -39,15 +33,13 @@ func sub_528950(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_AssignIfGreater_52A420
-func nox_xxx_AssignIfGreater_52A420(a1 *C.int, a2 C.int) C.int {
-	res := C.int(uint32(a2) + uint32(*a1))
+func nox_xxx_AssignIfGreater_52A420(a1 *int32, a2 int32) int32 {
+	res := int32(uint32(a2) + uint32(*a1))
 	*a1 = max(res, 1)
 	return res
 }
 
-//export sub_52BA70
-func sub_52BA70(a1 C.int) C.int {
+func sub_52BA70(a1 int32) int32 {
 	// Clears the flag 0x100 of the items of the inventory of a kind (0x1001000 or 0x2000000),
 	// after one of the other kind.
 	if a1 == 0 {
@@ -77,17 +69,15 @@ func sub_52BA70(a1 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_isObjectMovable_52E020
-func nox_xxx_isObjectMovable_52E020(a1 C.int) C.uint {
+func nox_xxx_isObjectMovable_52E020(a1 int32) uint32 {
 	p := intPtr(a1)
 	if uint32(AsObjectP(p).ObjFlags)&0x8068 != 0 {
 		return 0
 	}
-	return C.uint((^uint32(AsObjectP(p).ObjClass) >> 22) & 1)
+	return uint32((^uint32(AsObjectP(p).ObjClass) >> 22) & 1)
 }
 
-//export sub_52F650
-func sub_52F650(a1 C.int) C.int {
+func sub_52F650(a1 int32) int32 {
 	v := asDurSpell(intPtr(a1)).Target48
 	if v == nil {
 		return 1

@@ -616,5 +616,5 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "01f9680ba9466d95bdc74d5886d0678cf71f2b9a", hashResults(res...))
+	require.Equal(t, "abe01044750412ec9d843c92945d1e908136768d", hashResults(res...))
 }

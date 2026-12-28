@@ -2,159 +2,143 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME5_2.h"
-int nox_objectCollideDefault(int a1, int a2, float* a3);
-void sub_57C790(float4* a1, float2* a2, float2* a3, float a4);
-extern uint64_t qword_581450_10256;
+import (
+	"unsafe"
 
-static int ctest263_cb5_log[16][5];
-static int ctest263_cb5_n;
-static int ctest263_cb5_ret;
-static int ctest263_cb5(int a1, int a2, int a3, int a4, int a5) {
-	if (ctest263_cb5_n < 16) {
-		ctest263_cb5_log[ctest263_cb5_n][0] = a1;
-		ctest263_cb5_log[ctest263_cb5_n][1] = a2;
-		ctest263_cb5_log[ctest263_cb5_n][2] = a3;
-		ctest263_cb5_log[ctest263_cb5_n][3] = a4;
-		ctest263_cb5_log[ctest263_cb5_n][4] = a5;
-	}
-	ctest263_cb5_n++;
-	return ctest263_cb5_ret;
-}
-static void* ctest263_cb5_ptr() { return ctest263_cb5; }
-static void ctest263_cb5_set_ret(int r) { ctest263_cb5_ret = r; }
-static int ctest263_cb5_reset() {
-	int n = ctest263_cb5_n;
-	ctest263_cb5_n = 0;
-	return n;
-}
-static int ctest263_cb5_get(int i, int j) { return ctest263_cb5_log[i][j]; }
-*/
-import "C"
-import "unsafe"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
 
 var _ unsafe.Pointer
+
+var (
+	ctest263_cb5_log [16][5]int32
+	ctest263_cb5_n   int
+	ctest263_cb5_ret int32
+	ctest263_cb5_ptr = ccall.Register("ctest263_cb5", func(a *ccall.Args) ccall.Ret {
+		if ctest263_cb5_n < 16 {
+			ctest263_cb5_log[ctest263_cb5_n][0] = a.Int32(0)
+			ctest263_cb5_log[ctest263_cb5_n][1] = a.Int32(1)
+			ctest263_cb5_log[ctest263_cb5_n][2] = a.Int32(2)
+			ctest263_cb5_log[ctest263_cb5_n][3] = a.Int32(3)
+			ctest263_cb5_log[ctest263_cb5_n][4] = a.Int32(4)
+		}
+		ctest263_cb5_n++
+		return ccall.RetInt32(ctest263_cb5_ret)
+	})
+)
 
 func ctestvar_qword_581450_10256() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&qword_581450_10256), int(unsafe.Sizeof(qword_581450_10256))
 }
 
 func ctestfn_sub_4DFD10() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4DFD10)
+	return cptr_sub_4DFD10
 }
 
 func ctestfn_nox_xxx_buff_4DFD80() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_buff_4DFD80)
+	return cptr_nox_xxx_buff_4DFD80
 }
 
 func ctestfn_nox_xxx_checkPoisonProtectEnch_4DFDE0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_checkPoisonProtectEnch_4DFDE0)
+	return cptr_nox_xxx_checkPoisonProtectEnch_4DFDE0
 }
 
 func ctestfn_nox_xxx_collideSulphurShot_4E9E50() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_collideSulphurShot_4E9E50)
+	return cptr_nox_xxx_collideSulphurShot_4E9E50
 }
 
 func ctest_nox_xxx_checkFireProtect_4DFE40(a1 unsafe.Pointer) float64 {
-	return float64(C.nox_xxx_checkFireProtect_4DFE40((*C.uint32_t)(a1)))
+	return nox_xxx_checkFireProtect_4DFE40((*uint32)(a1))
 }
 
 func ctest_nox_xxx_checkElectrProtect_4DFF40(a1 unsafe.Pointer) float64 {
-	return float64(C.nox_xxx_checkElectrProtect_4DFF40((*C.uint32_t)(a1)))
+	return nox_xxx_checkElectrProtect_4DFF40((*uint32)(a1))
 }
 
 func ctest_nox_xxx_getPoisonDmg_4E0040(a1 unsafe.Pointer) float64 {
-	return float64(C.nox_xxx_getPoisonDmg_4E0040((*C.uint32_t)(a1)))
+	return nox_xxx_getPoisonDmg_4E0040((*uint32)(a1))
 }
 
 func ctest_nox_xxx_unitFreeze_4E79C0(a1 unsafe.Pointer, a2 int32) int8 {
-	return int8(C.nox_xxx_unitFreeze_4E79C0((*C.nox_object_t)(a1), C.int(a2)))
+	return nox_xxx_unitFreeze_4E79C0((*nox_object_t)(a1), a2)
 }
 
 func ctest_nox_objectCollideDefault(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_objectCollideDefault(C.int(a1), C.int(a2), (*C.float)(a3)))
+	return nox_objectCollideDefault(a1, a2, (*float32)(a3))
 }
 
 func ctest_nox_xxx_collideProjectileGeneric_4E87B0(a1 int32, a2 int32) {
-	C.nox_xxx_collideProjectileGeneric_4E87B0(C.int(a1), C.int(a2))
+	nox_xxx_collideProjectileGeneric_4E87B0(a1, a2)
 }
 
 func ctest_nox_xxx_collideProjectileSpark_4E8880(a1 int32, a2 int32) {
-	C.nox_xxx_collideProjectileSpark_4E8880(C.int(a1), C.int(a2))
+	nox_xxx_collideProjectileSpark_4E8880(a1, a2)
 }
 
 func ctest_nox_xxx_collideSulphurShot2_4E9D80(a1 int32, a2 int32, a3 unsafe.Pointer) {
-	C.nox_xxx_collideSulphurShot2_4E9D80(C.int(a1), C.int(a2), (*C.float)(a3))
+	nox_xxx_collideSulphurShot2_4E9D80(a1, a2, (*float32)(a3))
 }
 
 func ctest_nox_xxx_collideTrapDoor_4EAB60(a1 int32, a2 int32) {
-	C.nox_xxx_collideTrapDoor_4EAB60(C.int(a1), C.int(a2))
+	nox_xxx_collideTrapDoor_4EAB60(a1, a2)
 }
 
 func ctest_nox_xxx_collideDeathBallFragment_4E9FE0(a1 int32, a2 int32, a3 unsafe.Pointer) {
-	C.nox_xxx_collideDeathBallFragment_4E9FE0(C.int(a1), C.int(a2), (*C.float)(a3))
+	nox_xxx_collideDeathBallFragment_4E9FE0(a1, a2, (*float32)(a3))
 }
 
 func ctest_nox_xxx_collideWallReflectSpark_4EA200(a1 int32, a2 int32, a3 unsafe.Pointer) {
-	C.nox_xxx_collideWallReflectSpark_4EA200(C.int(a1), C.int(a2), (*C.float2)(a3))
+	nox_xxx_collideWallReflectSpark_4EA200(a1, a2, (*float2)(a3))
 }
 
 func ctest_nox_xxx_collideSpark_4EA300(a1 int32, a2 int32, a3 unsafe.Pointer) {
-	C.nox_xxx_collideSpark_4EA300(C.int(a1), C.int(a2), (*C.float)(a3))
+	nox_xxx_collideSpark_4EA300(a1, a2, (*float32)(a3))
 }
 
 func ctest_sub_4EACA0(a1 int32, a2 int32) {
-	C.sub_4EACA0(C.int(a1), C.int(a2))
+	sub_4EACA0(a1, a2)
 }
 
 func ctest_nox_xxx_collideTeleportWake_4EAE30(a1 int32, a2 int32) {
-	C.nox_xxx_collideTeleportWake_4EAE30(C.int(a1), C.int(a2))
+	nox_xxx_collideTeleportWake_4EAE30(a1, a2)
 }
 
 func ctest_nox_xxx_unitInitGold_4F04B0(a1 int32) int32 {
-	return int32(C.nox_xxx_unitInitGold_4F04B0(C.int(a1)))
+	return nox_xxx_unitInitGold_4F04B0(a1)
 }
 
 func ctest_sub_4FB050(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.sub_4FB050(C.int(a1), C.int(a2), (*C.int)(a3)))
+	return sub_4FB050(a1, a2, (*int32)(a3))
 }
 
 func ctest_sub_4FC960(a1 int32, a2 int8) int32 {
-	return int32(C.sub_4FC960(C.int(a1), C.char(a2)))
+	return sub_4FC960(a1, a2)
 }
 
 func ctest_sub_4FEA70(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_4FEA70(C.int(a1), (*C.float2)(a2)))
+	return sub_4FEA70(a1, (*float2)(a2))
 }
 
 func ctest_sub_57C790(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 float32) {
-	C.sub_57C790((*C.float4)(a1), (*C.float2)(a2), (*C.float2)(a3), C.float(a4))
+	sub_57C790((*float4)(a1), (*float2)(a2), (*float2)(a3), a4)
 }
 
 func ctest_nox_xxx_mathPointOnTheLine_57C8A0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mathPointOnTheLine_57C8A0((*C.float4)(a1), (*C.float2)(a2), (*C.float2)(a3)))
+	return nox_xxx_mathPointOnTheLine_57C8A0((*float4)(a1), (*float2)(a2), (*float2)(a3))
 }
 
 func ctest263Callback5() unsafe.Pointer {
-	return C.ctest263_cb5_ptr()
+	return ctest263_cb5_ptr
 }
 
 func ctest263Callback5SetRet(r int32) {
-	C.ctest263_cb5_set_ret(C.int(r))
+	ctest263_cb5_ret = r
 }
 
 func ctest263Callback5Log() [][5]int32 {
-	n := int(C.ctest263_cb5_reset())
+	n := ctest263_cb5_n
+	ctest263_cb5_n = 0
 	res := make([][5]int32, min(n, 16))
-	for i := range res {
-		for j := range res[i] {
-			res[i][j] = int32(C.ctest263_cb5_get(C.int(i), C.int(j)))
-		}
-	}
+	copy(res, ctest263_cb5_log[:len(res)])
 	return res
 }
-

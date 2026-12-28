@@ -2,11 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-extern uint32_t dword_5d4594_1563276;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -16,45 +11,45 @@ func ctestvar_dword_5d4594_1563276() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_4D82F0(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4D82F0(C.int(a1), (*C.uint32_t)(a2)))
+	return unsafe.Pointer(sub_4D82F0(a1, (*uint32)(a2)))
 }
 
 func ctest_nox_xxx_netReportEquip_4D8540(a1 int32, a2 unsafe.Pointer, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netReportEquip_4D8540(C.int(a1), (*C.uint32_t)(a2), C.int(a3)))
+	return unsafe.Pointer(nox_xxx_netReportEquip_4D8540(a1, (*uint32)(a2), a3))
 }
 
 func ctest_nox_xxx_netReportDequip_4D84C0(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netReportDequip_4D84C0(C.int(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_netReportDequip_4D84C0(a1, (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_netReportAcquireCreature_4D91A0(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netReportAcquireCreature_4D91A0(C.int(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_netReportAcquireCreature_4D91A0(a1, (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_netMonitorCreature_4D9250(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_netMonitorCreature_4D9250(C.int(a1), C.int(a2)))
+	return nox_xxx_netMonitorCreature_4D9250(a1, a2)
 }
 
 func ctest_nox_xxx_netReportMana_4D8930(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_netReportMana_4D8930(C.int(a1), C.int(a2)))
+	return nox_xxx_netReportMana_4D8930(a1, a2)
 }
 
 func ctest_nox_xxx_netReportTotalMana_4D88C0(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_netReportTotalMana_4D88C0(C.int(a1), C.int(a2)))
+	return nox_xxx_netReportTotalMana_4D88C0(a1, a2)
 }
 
 func ctest_nox_xxx_netReportPickup_4D8A60(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netReportPickup_4D8A60(C.int(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_netReportPickup_4D8A60(a1, (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_netReportModifiablePickup_4D8AD0(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netReportModifiablePickup_4D8AD0(C.int(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_netReportModifiablePickup_4D8AD0(a1, (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_netSendPlrHealthToTeam_4D86E0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netSendPlrHealthToTeam_4D86E0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_netSendPlrHealthToTeam_4D86E0(a1))
 }
 
 func ctest_sub_4DDE10(a1 int32, a2 unsafe.Pointer) {
-	C.sub_4DDE10(C.int(a1), (*C.nox_playerInfo)(a2))
+	sub_4DDE10(a1, (*nox_playerInfo)(a2))
 }

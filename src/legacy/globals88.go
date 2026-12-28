@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -12,46 +11,39 @@ import (
 // names and signatures, for the C code that calls them.
 
 // engageSound marks the effect (at 440) of the object a2, and plays its sound.
-func engageSound(a2 C.int, flag uint8, snd int32) {
+func engageSound(a2 int32, flag uint8, snd int32) {
 	p := intPtr(a2)
 	AsObjectP(p).Field110 |= uint32(flag)
 	nox_xxx_aud_501960(snd, (*nox_object_t)(p), 0, 0)
 }
 
-//export sub_4DFB50
-func sub_4DFB50(a1, a2 C.int) { engageSound(a2, 8, 75) }
+func sub_4DFB50(a1, a2 int32) { engageSound(a2, 8, 75) }
 
-//export sub_4DFD10
-func sub_4DFD10(a1, a2 C.int) { engageSound(a2, 1, 102) }
+func sub_4DFD10(a1, a2 int32) { engageSound(a2, 1, 102) }
 
-//export nox_xxx_buff_4DFD80
-func nox_xxx_buff_4DFD80(a1, a2 C.int) { engageSound(a2, 4, 106) }
+func nox_xxx_buff_4DFD80(a1, a2 int32) { engageSound(a2, 4, 106) }
 
-//export nox_xxx_checkPoisonProtectEnch_4DFDE0
-func nox_xxx_checkPoisonProtectEnch_4DFDE0(a1, a2 C.int) { engageSound(a2, 2, 110) }
+func nox_xxx_checkPoisonProtectEnch_4DFDE0(a1, a2 int32) { engageSound(a2, 2, 110) }
 
-//export sub_4E0140
-func sub_4E0140(a1, a2 C.int) { engageSound(a2, 0x20, 123) }
+func sub_4E0140(a1, a2 int32) { engageSound(a2, 0x20, 123) }
 
-//export nox_xxx_diePotion_54CBB0
-func nox_xxx_diePotion_54CBB0(a1 C.int) {
+func nox_xxx_diePotion_54CBB0(a1 int32) {
 	nox_xxx_aud_501960(753, (*nox_object_t)(intPtr(a1)), 0, 0)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
 }
 
-//export nox_xxx_dieImpEgg_54CAE0
-func nox_xxx_dieImpEgg_54CAE0(a1 C.int) C.int {
+func nox_xxx_dieImpEgg_54CAE0(a1 int32) int32 {
 	// Plays the sound of the death, and marks the egg (at 16).
 	p := intPtr(a1)
 	nox_xxx_aud_501960(764, (*nox_object_t)(p), 0, 0)
 	v := uint32(AsObjectP(p).ObjFlags) | 0x40
 	AsObjectP(p).ObjFlags = object.Flags(v)
-	return C.int(v)
+	return int32(v)
 }
 
 // hitSound plays the sound of the hits of the object a1, if its last one (at 136) is older than
 // the frames.
-func hitSound(a1 C.int, frames uint32, snd func() int32) {
+func hitSound(a1 int32, frames uint32, snd func() int32) {
 	p := intPtr(a1)
 	if gameFrame() > AsObjectP(p).Field34+frames {
 		AsObjectP(p).Field34 = gameFrame()
@@ -59,21 +51,18 @@ func hitSound(a1 C.int, frames uint32, snd func() int32) {
 	}
 }
 
-//export sub_4EAAA0
-func sub_4EAAA0(a1 C.int) {
+func sub_4EAAA0(a1 int32) {
 	hitSound(a1, 3, func() int32 { return 281 })
 }
 
-//export sub_4EAAD0
-func sub_4EAAD0(a1, a2 C.int) {
+func sub_4EAAD0(a1, a2 int32) {
 	// Of the object a2 of the class 4, and the sound of the table at 700.
 	if a2 != 0 && AsObjectP(intPtr(a2)).ObjClass&4 != 0 {
 		hitSound(a1, 30, func() int32 { return int32(*(*uint32)(AsObjectP(intPtr(a1)).CollideData)) })
 	}
 }
 
-//export sub_4F3DD0
-func sub_4F3DD0(a1, a2 C.int) C.int {
+func sub_4F3DD0(a1, a2 int32) int32 {
 	// Picks up the ankh a2 (by the player a1, of a count at 320 of its data).
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
@@ -87,7 +76,7 @@ func sub_4F3DD0(a1, a2 C.int) C.int {
 
 // materialSound plays the sound (of the 3) of the class (at 8) or material (at 24) of the item p,
 // for the object a1.
-func materialSound(a1 C.int, p *nox_object_t, sounds [3]int32) {
+func materialSound(a1 int32, p *nox_object_t, sounds [3]int32) {
 	obj := AsObjectP(unsafe.Pointer(p))
 	if obj.ObjClass&0x1000 != 0 {
 		nox_xxx_aud_501960(sounds[0], (*nox_object_t)(intPtr(a1)), 0, 0)
@@ -98,15 +87,13 @@ func materialSound(a1 C.int, p *nox_object_t, sounds [3]int32) {
 	}
 }
 
-//export sub_53A6C0
-func sub_53A6C0(a1 C.int, item *nox_object_t) {
+func sub_53A6C0(a1 int32, item *nox_object_t) {
 	if a1 != 0 && item != nil {
 		materialSound(a1, item, [3]int32{830, 842, 844})
 	}
 }
 
-//export sub_53AAB0
-func sub_53AAB0(a1 C.int) {
+func sub_53AAB0(a1 int32) {
 	if a1 != 0 {
 		materialSound(a1, (*nox_object_t)(intPtr(a1)), [3]int32{831, 843, 845})
 	}

@@ -2,26 +2,22 @@
 
 package legacy
 
-/*
-#include "server__system__server.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_500510(a1 unsafe.Pointer) {
-	C.sub_500510((*C.char)(a1))
+	sub_500510((*int8)(a1))
 }
 
 func ctest_sub_51A920(a1 int32) int32 {
-	return int32(C.sub_51A920(C.int(a1)))
+	return sub_51A920(a1)
 }
 
 func ctest_nox_xxx_getSomeMapName_4D0CF0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getSomeMapName_4D0CF0())
+	return unsafe.Pointer(nox_xxx_getSomeMapName_4D0CF0())
 }
 
 func ctest_sub_4EF660(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4EF660((*C.nox_object_t)(a1)))
+	return sub_4EF660((*nox_object_t)(a1))
 }

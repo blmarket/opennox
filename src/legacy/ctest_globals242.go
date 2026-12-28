@@ -2,21 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "client__gui__guishop.h"
-extern uint32_t dword_5d4594_1045688;
-extern uint32_t dword_5d4594_1045692;
-extern uint32_t dword_5d4594_1045540;
-extern uint32_t dword_5d4594_1045544;
-extern uint32_t dword_5d4594_1045548;
-extern uint32_t dword_5d4594_1045596;
-extern uint32_t dword_5d4594_1098576;
-extern uint32_t dword_5d4594_1098456;
-extern uint32_t dword_5d4594_1098600;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -58,17 +43,17 @@ func ctestvar_dword_5d4594_1098600() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_478BC0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_478BC0((*C.int)(a1)))
+	return unsafe.Pointer(sub_478BC0((*int32)(a1)))
 }
 
 func ctest_nox_xxx_inventoryDrawProc_466580(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_inventoryDrawProc_466580((*C.uint32_t)(a1)))
+	return nox_xxx_inventoryDrawProc_466580((*uint32)(a1))
 }
 
 func ctest_sub_456640(a1 int32, a2 int32) int32 {
-	return int32(C.sub_456640(C.int(a1), C.int(a2)))
+	return sub_456640(a1, a2)
 }
 
 func ctest_sub_454A90(a1 int32, a2 int32) int32 {
-	return int32(C.sub_454A90(C.int(a1), C.int(a2)))
+	return sub_454A90(a1, a2)
 }

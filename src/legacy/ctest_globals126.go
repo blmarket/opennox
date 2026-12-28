@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME4_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_shopExit_50F4C0(a1 unsafe.Pointer) {
-	C.nox_xxx_shopExit_50F4C0((*C.nox_trade_session_t)(a1))
+	nox_xxx_shopExit_50F4C0((*nox_trade_session_t)(a1))
 }

@@ -2,23 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME1_3.h"
-int sub_467CA0();
-int sub_456DF0(int a1);
-int nox_cmd_set_net_debug(int tokInd, int tokCnt, wchar2_t** tokens);
-int nox_cmd_unset_net_debug(int tokInd, int tokCnt, wchar2_t** tokens);
-int nox_cmd_show_rank(int tokInd, int tokCnt, wchar2_t** tokens);
-int nox_cmd_show_seq(int tokInd, int tokCnt, wchar2_t** tokens);
-int nox_cmd_reenter(int tokInd, int tokCnt, wchar2_t** tokens);
-extern uint32_t dword_5d4594_1062516;
-extern uint32_t dword_5d4594_1062508;
-extern uint32_t dword_5d4594_1045684;
-extern uint32_t dword_5d4594_826032;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -40,45 +23,45 @@ func ctestvar_dword_5d4594_826032() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_455920(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_455920((*C.wchar2_t)(a1)))
+	return sub_455920((*wchar2_t)(a1))
 }
 
 func ctest_sub_46DB80() int32 {
-	return int32(C.sub_46DB80())
+	return sub_46DB80()
 }
 
 func ctest_sub_467CA0() int32 {
-	return int32(C.sub_467CA0())
+	return sub_467CA0()
 }
 
 func ctest_sub_456DF0(a1 int32) int32 {
-	return int32(C.sub_456DF0(C.int(a1)))
+	return sub_456DF0(a1)
 }
 
 func ctest_sub_446780() int32 {
-	return int32(C.sub_446780())
+	return sub_446780()
 }
 
 func ctest_sub_46A6A0() int32 {
-	return int32(C.sub_46A6A0())
+	return sub_46A6A0()
 }
 
 func ctest_nox_cmd_set_net_debug(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_cmd_set_net_debug(C.int(a1), C.int(a2), (**C.wchar2_t)(a3)))
+	return nox_cmd_set_net_debug(a1, a2, (**wchar2_t)(a3))
 }
 
 func ctest_nox_cmd_unset_net_debug(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_cmd_unset_net_debug(C.int(a1), C.int(a2), (**C.wchar2_t)(a3)))
+	return nox_cmd_unset_net_debug(a1, a2, (**wchar2_t)(a3))
 }
 
 func ctest_nox_cmd_show_rank(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_cmd_show_rank(C.int(a1), C.int(a2), (**C.wchar2_t)(a3)))
+	return nox_cmd_show_rank(a1, a2, (**wchar2_t)(a3))
 }
 
 func ctest_nox_cmd_reenter(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_cmd_reenter(C.int(a1), C.int(a2), (**C.wchar2_t)(a3)))
+	return nox_cmd_reenter(a1, a2, (**wchar2_t)(a3))
 }
 
 func ctest_nox_cmd_show_seq(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_cmd_show_seq(C.int(a1), C.int(a2), (**C.wchar2_t)(a3)))
+	return nox_cmd_show_seq(a1, a2, (**wchar2_t)(a3))
 }

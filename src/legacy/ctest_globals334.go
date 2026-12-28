@@ -1,30 +1,23 @@
 package legacy
 
-/*
-#include <stdint.h>
-
-extern void nullsub_36();
-static void* g334_get_nullsub36(void) { return (void*)nullsub_36; }
-*/
-import "C"
 import "unsafe"
 
 func g334UpdateProjTrail(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_updateProjTrail_53AEC0(C.int(uintptr(a1))))
+	return unsafe.Pointer(nox_xxx_updateProjTrail_53AEC0(int32(uintptr(a1))))
 }
 func g334SpellFlyUpdate(a1 unsafe.Pointer) {
-	nox_xxx_spellFlyUpdate_53B940(C.int(uintptr(a1)))
+	nox_xxx_spellFlyUpdate_53B940(int32(uintptr(a1)))
 }
 func g334UpdateAntiSpellProj(a1 unsafe.Pointer) {
-	nox_xxx_updateAntiSpellProj_53BB00(C.int(uintptr(a1)))
+	nox_xxx_updateAntiSpellProj_53BB00(int32(uintptr(a1)))
 }
 func g334Sub53C240(a1, arg4 unsafe.Pointer) {
-	sub_53C240((*C.float)(a1), C.int(uintptr(arg4)))
+	sub_53C240((*float32)(a1), int32(uintptr(arg4)))
 }
 func g334UpdateObelisk(a1 unsafe.Pointer) int32 {
-	return int32(nox_xxx_updateObelisk_53C580(C.int(uintptr(a1))))
+	return nox_xxx_updateObelisk_53C580(int32(uintptr(a1)))
 }
 func g334GetRechargeRate(a1 unsafe.Pointer) int32 {
-	return int32(nox_xxx_getRechargeRate_53C940((*C.uint32_t)(a1)))
+	return nox_xxx_getRechargeRate_53C940((*uint32)(a1))
 }
-func g334Nullsub36Ptr() uint32 { return uint32(uintptr(C.g334_get_nullsub36())) }
+func g334Nullsub36Ptr() uint32 { return uint32(uintptr(cptr_nullsub_36)) }

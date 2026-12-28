@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-#include "GAME4_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_ai_action_pop_532100(a1 int32) int8 {
-	return int8(C.nox_ai_action_pop_532100(C.int(a1)))
+	return nox_ai_action_pop_532100(a1)
 }
 
 func ctest_sub_4E8110(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4E8110(C.int(a1)))
+	return unsafe.Pointer(sub_4E8110(a1))
 }
 
 func ctest_sub_4F28C0(a1 int32) int32 {
-	return int32(C.sub_4F28C0(C.int(a1)))
+	return sub_4F28C0(a1)
 }

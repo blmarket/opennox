@@ -66,7 +66,7 @@ func TestAudioChannelSlotAndInt2IPPointerBehavior(t *testing.T) {
 	// Allocate a buffer large enough to hold a driver plus extra trailing slots safely.
 	mem, freeMem := alloc.Calloc(1, 512)
 	defer freeMem()
-	drv := (*_Ctype_nox_audio_driver_t)(mem)
+	drv := (*nox_audio_driver_t)(mem)
 	base := uintptr(unsafe.Pointer(&drv.channels[0]))
 	stride := unsafe.Sizeof(drv.channels[0])
 

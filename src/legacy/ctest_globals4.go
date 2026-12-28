@@ -2,28 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-extern uint32_t dword_5d4594_1047932;
-extern uint32_t dword_5d4594_1062552;
-extern uint32_t dword_5d4594_1049864;
-extern uint32_t dword_5d4594_1062488;
-extern uint32_t dword_5d4594_1064868;
-extern uint32_t dword_5d4594_1096252;
-extern uint32_t dword_5d4594_1049508;
-extern nox_window* dword_5d4594_1062452;
-extern nox_window* dword_5d4594_1090048;
-extern uint32_t dword_5d4594_1090120;
-extern uint32_t nox_xxx_minimap_587000_149232;
-extern uint32_t dword_5d4594_1062480;
-extern nox_inventory_cell_t nox_client_inventory_grid_1050020[NOX_INVENTORY_CELLS_MAX];
-extern nox_window_yyy nox_windows_arr_1093036[7];
-extern uint32_t dword_5d4594_1096260;
-extern uint32_t dword_5d4594_1096264;
-extern uint32_t dword_5d4594_1090280;
-extern uint32_t dword_5d4594_1090284;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -101,109 +79,109 @@ func ctestvar_dword_5d4594_1090284() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_460D40() int32 {
-	return int32(C.sub_460D40())
+	return sub_460D40()
 }
 
 func ctest_sub_4611A0() int32 {
-	return int32(C.sub_4611A0())
+	return sub_4611A0()
 }
 
 func ctest_sub_4674A0() int32 {
-	return int32(C.sub_4674A0())
+	return sub_4674A0()
 }
 
 func ctest_sub_4675B0() int32 {
-	return int32(C.sub_4675B0())
+	return sub_4675B0()
 }
 
 func ctest_nox_xxx_wndGetHandle_4676A0() uintptr {
-	return uintptr(C.nox_xxx_wndGetHandle_4676A0())
+	return uintptr(nox_xxx_wndGetHandle_4676A0())
 }
 
 func ctest_sub_4678C0() int32 {
-	return int32(C.sub_4678C0())
+	return sub_4678C0()
 }
 
 func ctest_sub_46A4A0() int32 {
-	return int32(C.sub_46A4A0())
+	return sub_46A4A0()
 }
 
 func ctest_sub_4706A0() int32 {
-	return int32(C.sub_4706A0())
+	return sub_4706A0()
 }
 
 func ctest_nox_xxx_playerGet_470A90() int32 {
-	return int32(C.nox_xxx_playerGet_470A90())
+	return nox_xxx_playerGet_470A90()
 }
 
 func ctest_sub_470CC0() int32 {
-	return int32(C.sub_470CC0())
+	return sub_470CC0()
 }
 
 func ctest_sub_470CD0() int32 {
-	return int32(C.sub_470CD0())
+	return sub_470CD0()
 }
 
 func ctest_nox_xxx_cliGetMana_470DD0() int32 {
-	return int32(C.nox_xxx_cliGetMana_470DD0())
+	return nox_xxx_cliGetMana_470DD0()
 }
 
 func ctest_sub_467740(a1 int32) int32 {
-	return int32(C.sub_467740(C.int(a1)))
+	return sub_467740(a1)
 }
 
 func ctest_sub_467680() {
-	C.sub_467680()
+	sub_467680()
 }
 
 func ctest_sub_467810(a1 int32, a2 int32) int32 {
-	return int32(C.sub_467810(C.int(a1), C.int(a2)))
+	return sub_467810(a1, a2)
 }
 
 func ctest_sub_467870(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_467870(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_467870(int32(a1), int32(a2)))
 }
 
 func ctest_sub_4678B0() int32 {
-	return int32(C.sub_4678B0())
+	return sub_4678B0()
 }
 
 func ctest_nox_client_mapZoomIn_4724E0() {
-	C.nox_client_mapZoomIn_4724E0()
+	nox_client_mapZoomIn_4724E0()
 }
 
 func ctest_nox_client_mapZoomOut_472500() {
-	C.nox_client_mapZoomOut_472500()
+	nox_client_mapZoomOut_472500()
 }
 
 func ctest_sub_467490(a1 int32) int32 {
-	return int32(C.sub_467490(C.int(a1)))
+	return sub_467490(a1)
 }
 
 func ctest_sub_470CB0(a1 int32) int32 {
-	return int32(C.sub_470CB0(C.int(a1)))
+	return sub_470CB0(a1)
 }
 
 func ctest_nox_xxx_cliSetMana_470D10(a1 int32) int32 {
-	return int32(C.nox_xxx_cliSetMana_470D10(C.int(a1)))
+	return nox_xxx_cliSetMana_470D10(a1)
 }
 
 func ctest_nox_xxx_cliSetMinimapZoom_472520(a1 int32) int32 {
-	return int32(C.nox_xxx_cliSetMinimapZoom_472520(C.int(a1)))
+	return nox_xxx_cliSetMinimapZoom_472520(a1)
 }
 
 func ctest_sub_467590() int32 {
-	return int32(C.sub_467590())
+	return sub_467590()
 }
 
 func ctest_nox_xxx_cliSetTotalHealth_470C80(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_cliSetTotalHealth_470C80(C.int(a1), C.int(a2)))
+	return nox_xxx_cliSetTotalHealth_470C80(a1, a2)
 }
 
 func ctest_nox_xxx_cliSetManaAndMax_470CE0(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_cliSetManaAndMax_470CE0(C.int(a1), C.int(a2)))
+	return nox_xxx_cliSetManaAndMax_470CE0(a1, a2)
 }
 
 func ctest_sub_470C40(a1 int32) int32 {
-	return int32(C.sub_470C40(C.int(a1)))
+	return sub_470C40(a1)
 }

@@ -2,19 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME2_2.h"
-#include "GAME3_2.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "server__mapgen__generate__populate.h"
-extern uint32_t dword_5d4594_2487556;
-extern uint32_t dword_5d4594_1193360;
-extern uint32_t nox_tile_def_cnt;
-extern uint32_t dword_5d4594_1599688;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -36,53 +23,53 @@ func ctestvar_dword_5d4594_1599688() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_mapgenFreeBuffer_521400() {
-	C.nox_xxx_mapgenFreeBuffer_521400()
+	nox_xxx_mapgenFreeBuffer_521400()
 }
 
 func ctest_sub_526A90() {
-	C.sub_526A90()
+	sub_526A90()
 }
 
 func ctest_nox_xxx_mapgenAllocBuffer_5213E0() int32 {
-	return int32(C.nox_xxx_mapgenAllocBuffer_5213E0())
+	return nox_xxx_mapgenAllocBuffer_5213E0()
 }
 
 func ctest_sub_4896E0() int32 {
-	return int32(C.sub_4896E0())
+	return sub_4896E0()
 }
 
 func ctest_nox_xxx_tileFree_410FC0_free() {
-	C.nox_xxx_tileFree_410FC0_free()
+	nox_xxx_tileFree_410FC0_free()
 }
 
 func ctest_nox_xxx_tileAlloc_410F60_init() int32 {
-	return int32(C.nox_xxx_tileAlloc_410F60_init())
+	return nox_xxx_tileAlloc_410F60_init()
 }
 
 func ctest_sub_520F80() {
-	C.sub_520F80()
+	sub_520F80()
 }
 
 func ctest_nox_free_tile_defs() int32 {
-	return int32(C.nox_free_tile_defs())
+	return nox_free_tile_defs()
 }
 
 func ctest_nox_xxx_monsterListFree_5174F0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_monsterListFree_5174F0())
+	return unsafe.Pointer(nox_xxx_monsterListFree_5174F0())
 }
 
 func ctest_nox_common_maplist_free_4D0970() {
-	C.nox_common_maplist_free_4D0970()
+	nox_common_maplist_free_4D0970()
 }
 
 func ctest_nox_xxx_mapGenFreeTopRoom_521A40() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_mapGenFreeTopRoom_521A40())
+	return unsafe.Pointer(nox_xxx_mapGenFreeTopRoom_521A40())
 }
 
 func ctest_sub_521A10(a1 unsafe.Pointer) {
-	C.sub_521A10((*C.nox_mapgen_room_t)(a1))
+	sub_521A10((*nox_mapgen_room_t)(a1))
 }
 
 func ctest_sub_509CB0() {
-	C.sub_509CB0()
+	sub_509CB0()
 }

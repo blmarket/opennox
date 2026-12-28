@@ -1,134 +1,98 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-#include "common/fs/nox_fs.h"
+import (
+	"unsafe"
 
-int nox_script_readWriteYyy_542380(FILE* f1, FILE* f2, int a3);
-int nox_script_readWriteVvv_541E40(FILE* a1, FILE* a2, FILE* a3);
-int nox_script_readWriteXxx_541A50(FILE* f1, FILE* f2, FILE* f3);
-size_t nox_script_readWriteWww_5417C0(FILE* a1, FILE* a2, FILE* a3);
-
-nox_trade_session_t* nox_xxx_createPlayerShopSession_50E8F0(int a1, int a2);
-int sub_50F0F0(int a1, nox_trade_session_t* a2);
-int sub_50F1A0(int a1, nox_trade_session_t* a2);
-int sub_50FD60(nox_trade_item_t* a1, int a2);
-
-extern unsigned int dword_5d4594_2489420;
-extern unsigned int dword_5d4594_2489424;
-extern unsigned int dword_5d4594_2489428;
-
-extern uint32_t dword_5d4594_2386552;
-extern uint32_t dword_5d4594_2386548;
-extern uint32_t dword_5d4594_2386560;
-
-extern uint32_t dword_8531A0_2576;
-extern uint32_t dword_8531A0_2572;
-extern uint32_t dword_587000_145672;
-extern uint32_t dword_5d4594_1090108;
-extern uint32_t dword_5d4594_1090112;
-extern uint32_t dword_587000_145668;
-extern uint32_t dword_5d4594_1090040;
-extern uint32_t dword_587000_145664;
-extern uint32_t dword_5d4594_1090044;
-extern nox_window* dword_5d4594_1090100;
-extern unsigned int nox_player_netCode_85319C;
-extern uint32_t dword_5d4594_1090120;
-extern nox_window* dword_5d4594_1090048;
-
-static void* ctest_malloc_285(int n) { return calloc(1, (size_t)n); }
-static void ctest_free_285(void* p) { free(p); }
-static FILE* ctest285_fopen_wb(const char* p) { return nox_fs_open_rw(p); }
-static FILE* ctest285_fopen_rb(const char* p) { return nox_fs_open(p); }
-static void ctest285_fclose(FILE* f) { if (f) nox_fs_close(f); }
-*/
-import "C"
-import "unsafe"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // server__script__file.c
 func ctest_nox_script_readWriteYyy_542380(f1, f2 unsafe.Pointer, a3 int32) int32 {
-	return int32(nox_script_readWriteYyy_542380((*C.FILE)(f1), (*C.FILE)(f2), C.int(a3)))
+	return nox_script_readWriteYyy_542380((*FILE)(f1), (*FILE)(f2), a3)
 }
 func ctest_nox_script_readWriteWww_5417C0(a1, a2, a3 unsafe.Pointer) uint32 {
-	return uint32(nox_script_readWriteWww_5417C0((*C.FILE)(a1), (*C.FILE)(a2), (*C.FILE)(a3)))
+	return nox_script_readWriteWww_5417C0((*FILE)(a1), (*FILE)(a2), (*FILE)(a3))
 }
-func ctest_sub_543110(path *C.char, a2 unsafe.Pointer) int32 {
-	return int32(sub_543110(path, (*C.int)(a2)))
+func ctest_sub_543110(path *int8, a2 unsafe.Pointer) int32 {
+	return sub_543110(path, (*int32)(a2))
 }
 
 // server__system__trade.c
 func ctest_sub_50FD60(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(sub_50FD60((*C.nox_trade_item_t)(a1), C.int(a2)))
+	return sub_50FD60((*nox_trade_item_t)(a1), a2)
 }
 func ctest_nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_servShopStart_50EF10_trade(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_servShopStart_50EF10_trade(a1, a2))
 }
-func ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 unsafe.Pointer, a2 int32, a3 float32) int32 {
-	return int32(nox_xxx_tradeP2PAddOffer2_50F820_trade((*C.nox_trade_session_t)(a1), C.int(a2), C.float(a3)))
+func ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) int32 {
+	return nox_xxx_tradeP2PAddOffer2_50F820_trade((*nox_trade_session_t)(a1), a2, a3)
 }
 func ctest_sub_5100C0_trade(a1 int32, a2 unsafe.Pointer, a3 int32) {
-	sub_5100C0_trade(C.int(a1), (*C.nox_trade_session_t)(a2), C.int(a3))
+	sub_5100C0_trade(a1, (*nox_trade_session_t)(a2), a3)
 }
 func ctest_sub_510640_trade(a1 int32, a2 unsafe.Pointer, a3 int32, a4 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_510640_trade(C.int(a1), (*C.nox_trade_session_t)(a2), C.int(a3), (*C.float)(a4)))
+	return unsafe.Pointer(sub_510640_trade(a1, (*nox_trade_session_t)(a2), a3, (*float32)(a4)))
 }
 func ctest_sub_5109C0_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_5109C0_trade((*C.int)(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return unsafe.Pointer(sub_5109C0_trade((*int32)(a1), a2, (*uint32)(a3)))
 }
 func ctest_sub_510BE0_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_510BE0_trade((*C.int)(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return unsafe.Pointer(sub_510BE0_trade((*int32)(a1), a2, (*uint32)(a3)))
 }
 
 // client__gui__guirank.c
 func ctest_nox_xxx_guiDrawRank_46E870() int32 {
-	return int32(nox_xxx_guiDrawRank_46E870())
+	return nox_xxx_guiDrawRank_46E870()
 }
 func ctest_sub_46F080(a1, a2 int32) int32 {
-	return int32(sub_46F080(C.int(a1), C.int(a2)))
+	return sub_46F080(a1, a2)
 }
 func ctest_sub_46FB50(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_46FB50(C.int(a1), (*C.uint8_t)(a2)))
+	return unsafe.Pointer(sub_46FB50(a1, (*uint8)(a2)))
 }
 func ctest_sub_46FC50() int8 {
-	return int8(sub_46FC50())
+	return sub_46FC50()
 }
 func ctest_sub_46FD80() int32 {
-	return int32(sub_46FD80())
+	return sub_46FD80()
 }
 
 // Helpers
-func ctest285Malloc(n int) unsafe.Pointer       { return C.ctest_malloc_285(C.int(n)) }
-func ctest285Free(p unsafe.Pointer)             { C.ctest_free_285(p) }
-func ctest285FopenWB(p *C.char) unsafe.Pointer  { return unsafe.Pointer(C.ctest285_fopen_wb(p)) }
-func ctest285FopenRB(p *C.char) unsafe.Pointer  { return unsafe.Pointer(C.ctest285_fopen_rb(p)) }
-func ctest285Fclose(f unsafe.Pointer)           { C.ctest285_fclose((*C.FILE)(f)) }
+func ctest285Malloc(n int) unsafe.Pointer    { return alloc.AllocPinned(1, uintptr(n)) }
+func ctest285Free(p unsafe.Pointer)          { alloc.FreePinned(p) }
+func ctest285FopenWB(p *int8) unsafe.Pointer { return unsafe.Pointer(nox_fs_open_rw(p)) }
+func ctest285FopenRB(p *int8) unsafe.Pointer { return unsafe.Pointer(nox_fs_open(p)) }
+func ctest285Fclose(f unsafe.Pointer) {
+	if f != nil {
+		nox_fs_close((*FILE)(f))
+	}
+}
 func ctest285SetScriptOffs(a, b, c uint32) {
-	dword_5d4594_2489420 = C.uint(a)
-	dword_5d4594_2489424 = C.uint(b)
-	dword_5d4594_2489428 = C.uint(c)
+	dword_5d4594_2489420 = a
+	dword_5d4594_2489424 = b
+	dword_5d4594_2489428 = c
 }
 func ctest285GetScriptOffs() (uint32, uint32, uint32) {
-	return uint32(dword_5d4594_2489420), uint32(dword_5d4594_2489424), uint32(dword_5d4594_2489428)
+	return dword_5d4594_2489420, dword_5d4594_2489424, dword_5d4594_2489428
 }
 func ctest285GetRankState() (uint32, uint32, uint32, uint32, uint32, uint32, uint32) {
 	return uint32(uintptr(unsafe.Pointer(dword_5d4594_1090048))),
-		uint32(dword_5d4594_1090040),
-		uint32(dword_5d4594_1090044),
-		uint32(dword_587000_145664),
-		uint32(dword_587000_145668),
-		uint32(dword_5d4594_1090120),
-		uint32(dword_587000_145672)
+		dword_5d4594_1090040,
+		dword_5d4594_1090044,
+		dword_587000_145664,
+		dword_587000_145668,
+		dword_5d4594_1090120,
+		dword_587000_145672
 }
 func ctest285SetRankGlobals(m120, f664, f668, nc, p2576 uint32) {
-	dword_5d4594_1090120 = C.uint32_t(m120)
-	dword_587000_145664 = C.uint32_t(f664)
-	dword_587000_145668 = C.uint32_t(f668)
-	nox_player_netCode_85319C = C.uint32_t(nc)
-	dword_8531A0_2576 = C.uint32_t(p2576)
+	dword_5d4594_1090120 = m120
+	dword_587000_145664 = f664
+	dword_587000_145668 = f668
+	nox_player_netCode_85319C = nc
+	dword_8531A0_2576 = p2576
 }
 func ctest285SetTradeGlobals(g48, g52, g60 uint32) {
-	dword_5d4594_2386548 = C.uint32_t(g48)
-	dword_5d4594_2386552 = C.uint32_t(g52)
-	dword_5d4594_2386560 = C.uint32_t(g60)
+	dword_5d4594_2386548 = g48
+	dword_5d4594_2386552 = g52
+	dword_5d4594_2386560 = g60
 }

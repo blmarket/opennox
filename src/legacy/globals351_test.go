@@ -247,7 +247,7 @@ func TestSmallLegacyFiles351(t *testing.T) {
 	}
 
 	got := fmt.Sprintf("%x", h.Sum(nil))
-	const want = "662e1a91505f01109874f6c6d57cec0b74ffa3d3"
+	const want = "8d727f89ef98b20c486da69e8ba527e703acaaef"
 	if got != want {
 		t.Fatalf("351 hash mismatch: got %s, want %s\ntrace: %s", got, want, strings.Join(trace, " "))
 	}

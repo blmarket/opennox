@@ -2,17 +2,6 @@
 
 package legacy
 
-/*
-#include <stdio.h>
-int nox_script_readInt_542B70(FILE* f);
-double nox_script_readFloat_542B90(FILE* f);
-int nox_script_writeFloat_542BD0(float v, FILE* f);
-int nox_script_writeInt_542BB0(int v, FILE* f);
-int nox_script_readWriteJjj_5418C0(FILE* a1, FILE* a2, FILE* a3);
-int nox_script_readWriteIii_541D80(FILE* a1, FILE* a2);
-extern unsigned int dword_5d4594_2489424;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -22,25 +11,25 @@ func ctestvar_dword_5d4594_2489424() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_script_readInt_542B70(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_script_readInt_542B70((*C.FILE)(a1)))
+	return nox_script_readInt_542B70((*FILE)(a1))
 }
 
 func ctest_nox_script_writeInt_542BB0(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_script_writeInt_542BB0(C.int(a1), (*C.FILE)(a2)))
+	return nox_script_writeInt_542BB0(a1, (*FILE)(a2))
 }
 
 func ctest_nox_script_readFloat_542B90(a1 unsafe.Pointer) float64 {
-	return float64(C.nox_script_readFloat_542B90((*C.FILE)(a1)))
+	return nox_script_readFloat_542B90((*FILE)(a1))
 }
 
 func ctest_nox_script_writeFloat_542BD0(a1 float32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_script_writeFloat_542BD0(C.float(a1), (*C.FILE)(a2)))
+	return nox_script_writeFloat_542BD0(a1, (*FILE)(a2))
 }
 
 func ctest_nox_script_readWriteIii_541D80(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_script_readWriteIii_541D80((*C.FILE)(a1), (*C.FILE)(a2)))
+	return nox_script_readWriteIii_541D80((*FILE)(a1), (*FILE)(a2))
 }
 
 func ctest_nox_script_readWriteJjj_5418C0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_script_readWriteJjj_5418C0((*C.FILE)(a1), (*C.FILE)(a2), (*C.FILE)(a3)))
+	return nox_script_readWriteJjj_5418C0((*FILE)(a1), (*FILE)(a2), (*FILE)(a3))
 }

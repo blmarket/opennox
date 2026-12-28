@@ -2,18 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_servMarkObjAnimFrame_4E4880(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_servMarkObjAnimFrame_4E4880(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_servMarkObjAnimFrame_4E4880(a1, a2))
 }
 
 func ctest_nox_xxx_unitSetOnOff_4E4670(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_unitSetOnOff_4E4670(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_unitSetOnOff_4E4670(a1, a2))
 }

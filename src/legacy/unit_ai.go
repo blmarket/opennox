@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
-extern unsigned int dword_5d4594_2489460;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -32,33 +24,33 @@ func init() {
 	for typ, a := range map[ai.ActionType]struct {
 		Start, Update, End, Cancel unsafe.Pointer
 	}{
-		ai.ACTION_ESCORT:            {Update: C.nox_xxx_mobActionEscort_546430, End: C.sub_546410, Cancel: C.sub_546420},
-		ai.ACTION_GUARD:             {Update: C.nox_xxx_mobActionGuard_546010},
-		ai.ACTION_HUNT:              {Update: C.nox_xxx_mobActionHunt_5449D0},
-		ai.ACTION_RETREAT:           {Update: C.nox_xxx_mobActionRetreat_545440},
-		ai.ACTION_MOVE_TO:           {Update: C.nox_xxx_mobActionMoveTo_5443F0},
-		ai.ACTION_FAR_MOVE_TO:       {Update: C.nox_xxx_mobActionMoveToFar_5445C0},
-		ai.ACTION_DODGE:             {Update: C.nox_xxx_mobActionDodge_544640},
-		ai.ACTION_ROAM:              {Start: C.sub_545790, Update: C.nox_xxx_mobActionRoam_5457E0, Cancel: C.sub_5457C0},
-		ai.ACTION_PICKUP_OBJECT:     {Update: C.nox_xxx_mobActionPickupObject_544B90},
-		ai.ACTION_RETREAT_TO_MASTER: {Start: C.sub_5456B0, Update: C.sub_5456D0, End: C.sub_5456C0},
-		ai.ACTION_FIGHT:             {Start: C.nox_xxx_mobActionFightStart_531E20, Update: C.nox_xxx_mobActionFight_531EC0, End: C.sub_531E90},
-		ai.ACTION_MELEE_ATTACK:      {Start: C.nox_xxx_mobActionMelee1_532130, Update: C.nox_xxx_mobActionMeleeAtt_532440, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_MISSILE_ATTACK:    {Start: C.sub_532540, Update: C.nox_xxx_mobActionMissileAtt_532610, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_BLOCK_ATTACK:      {Update: C.nox_xxx_monsterShieldBlockStart_532070, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_BLOCK_FINISH:      {Update: C.nox_xxx_monsterShieldBlockStop_5320E0, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_WEAPON_BLOCK:      {Update: C.sub_532110, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_FLEE:              {Start: C.sub_544740, Update: C.nox_xxx_mobActionFlee_544760, End: C.sub_544750},
-		ai.ACTION_FACE_LOCATION:     {Update: C.sub_545210, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_FACE_OBJECT:       {Update: C.sub_545300, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_FACE_ANGLE:        {Update: C.sub_545340, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_SET_ANGLE:         {Update: C.sub_5453E0, Cancel: C.nox_ai_action_pop_532100},
-		ai.ACTION_RANDOM_WALK:       {Update: C.nox_xxx_mobActionRandomWalk_545020},
-		ai.ACTION_DYING:             {Start: C.nox_xxx_mobGenericDeath_544C40, Update: C.sub_544D60, End: C.nox_xxx_zombieBurnDeleteCheck_544CA0},
-		ai.ACTION_DEAD:              {Start: C.nox_xxx_mobActionDead1_544D80, Update: C.nox_xxx_mobActionDead2_544EC0},
-		ai.ACTION_GET_UP:            {Update: C.nox_xxx_mobActionGetUp_534A90},
-		ai.ACTION_CONFUSED:          {Update: C.nox_xxx_mobActionConfuse_545140},
-		ai.ACTION_MOVE_TO_HOME:      {Start: C.nox_xxx_mobActionReturnToHome_544920, Update: C.sub_544950, End: C.sub_544930, Cancel: C.sub_544940},
+		ai.ACTION_ESCORT:            {Update: cptr_nox_xxx_mobActionEscort_546430, End: cptr_sub_546410, Cancel: cptr_sub_546420},
+		ai.ACTION_GUARD:             {Update: cptr_nox_xxx_mobActionGuard_546010},
+		ai.ACTION_HUNT:              {Update: cptr_nox_xxx_mobActionHunt_5449D0},
+		ai.ACTION_RETREAT:           {Update: cptr_nox_xxx_mobActionRetreat_545440},
+		ai.ACTION_MOVE_TO:           {Update: cptr_nox_xxx_mobActionMoveTo_5443F0},
+		ai.ACTION_FAR_MOVE_TO:       {Update: cptr_nox_xxx_mobActionMoveToFar_5445C0},
+		ai.ACTION_DODGE:             {Update: cptr_nox_xxx_mobActionDodge_544640},
+		ai.ACTION_ROAM:              {Start: cptr_sub_545790, Update: cptr_nox_xxx_mobActionRoam_5457E0, Cancel: cptr_sub_5457C0},
+		ai.ACTION_PICKUP_OBJECT:     {Update: cptr_nox_xxx_mobActionPickupObject_544B90},
+		ai.ACTION_RETREAT_TO_MASTER: {Start: cptr_sub_5456B0, Update: cptr_sub_5456D0, End: cptr_sub_5456C0},
+		ai.ACTION_FIGHT:             {Start: cptr_nox_xxx_mobActionFightStart_531E20, Update: cptr_nox_xxx_mobActionFight_531EC0, End: cptr_sub_531E90},
+		ai.ACTION_MELEE_ATTACK:      {Start: cptr_nox_xxx_mobActionMelee1_532130, Update: cptr_nox_xxx_mobActionMeleeAtt_532440, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_MISSILE_ATTACK:    {Start: cptr_sub_532540, Update: cptr_nox_xxx_mobActionMissileAtt_532610, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_BLOCK_ATTACK:      {Update: cptr_nox_xxx_monsterShieldBlockStart_532070, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_BLOCK_FINISH:      {Update: cptr_nox_xxx_monsterShieldBlockStop_5320E0, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_WEAPON_BLOCK:      {Update: cptr_sub_532110, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_FLEE:              {Start: cptr_sub_544740, Update: cptr_nox_xxx_mobActionFlee_544760, End: cptr_sub_544750},
+		ai.ACTION_FACE_LOCATION:     {Update: cptr_sub_545210, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_FACE_OBJECT:       {Update: cptr_sub_545300, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_FACE_ANGLE:        {Update: cptr_sub_545340, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_SET_ANGLE:         {Update: cptr_sub_5453E0, Cancel: cptr_nox_ai_action_pop_532100},
+		ai.ACTION_RANDOM_WALK:       {Update: cptr_nox_xxx_mobActionRandomWalk_545020},
+		ai.ACTION_DYING:             {Start: cptr_nox_xxx_mobGenericDeath_544C40, Update: cptr_sub_544D60, End: cptr_nox_xxx_zombieBurnDeleteCheck_544CA0},
+		ai.ACTION_DEAD:              {Start: cptr_nox_xxx_mobActionDead1_544D80, Update: cptr_nox_xxx_mobActionDead2_544EC0},
+		ai.ACTION_GET_UP:            {Update: cptr_nox_xxx_mobActionGetUp_534A90},
+		ai.ACTION_CONFUSED:          {Update: cptr_nox_xxx_mobActionConfuse_545140},
+		ai.ACTION_MOVE_TO_HOME:      {Start: cptr_nox_xxx_mobActionReturnToHome_544920, Update: cptr_sub_544950, End: cptr_sub_544930, Cancel: cptr_sub_544940},
 	} {
 		server.RegisterAIAction(cgoAIAction{typ: typ, start: a.Start, update: a.Update, end: a.End, cancel: a.Cancel})
 	}
@@ -97,7 +89,7 @@ func (a cgoAIAction) Cancel(u *server.Object) {
 	}
 }
 
-func nox_ai_debug_print(str *C.char) {
+func nox_ai_debug_print(str *int8) {
 	if noxflags.HasEngine(noxflags.EngineShowAI) {
 		ai.Log.Printf("%s", GoString(str))
 	}
@@ -111,11 +103,10 @@ func nox_xxx_monsterPopAction_50A160(a1 *nox_object_t) int {
 	return asObjectS(a1).MonsterPopAction()
 }
 
-func nox_xxx_monsterPushAction_50A260_impl(u *nox_object_t, act int, file *C.char, line int) unsafe.Pointer {
+func nox_xxx_monsterPushAction_50A260_impl(u *nox_object_t, act int, file *int8, line int) unsafe.Pointer {
 	return asObjectS(u).MonsterPushActionImpl(ai.ActionType(act), GoString(file), line).C()
 }
 
-//export nox_xxx_unitUpdateMonster_50A5C0
 func nox_xxx_unitUpdateMonster_50A5C0(a1 *nox_object_t) {
 	Nox_xxx_unitUpdateMonster_50A5C0(asObjectS(a1))
 }
@@ -128,19 +119,19 @@ func nox_xxx_checkMobAction_50A0D0(a1 *nox_object_t, a2 int) int {
 	return bool2int(asObjectS(a1).UpdateDataMonster().HasAction(ai.ActionType(a2)))
 }
 
-func nox_xxx_generateRetreatPath_50CA00(ptr unsafe.Pointer, sz int, obj *nox_object_t, p *C.float2) int {
+func nox_xxx_generateRetreatPath_50CA00(ptr unsafe.Pointer, sz int, obj *nox_object_t, p *float2) int {
 	return GetServer().Nox_xxx_generateRetreatPath_50CA00(unsafe.Slice((*types.Pointf)(ptr), sz), asObjectS(obj), (*types.Pointf)(unsafe.Pointer(p)))
 }
 
-func nox_xxx_creatureSetDetailedPath_50D220(obj *nox_object_t, p *C.float2) {
+func nox_xxx_creatureSetDetailedPath_50D220(obj *nox_object_t, p *float2) {
 	GetServer().Nox_xxx_creatureSetDetailedPath_50D220(asObjectS(obj), (*types.Pointf)(unsafe.Pointer(p)))
 }
 
-func sub_50B810(obj *nox_object_t, p *C.float2) int {
+func sub_50B810(obj *nox_object_t, p *float2) int {
 	return bool2int(GetServer().Sub_50B810(asObjectS(obj), (*types.Pointf)(unsafe.Pointer(p))))
 }
 
-func sub_50CB20(obj *nox_object_t, p *C.float2) *nox_waypoint_t {
+func sub_50CB20(obj *nox_object_t, p *float2) *nox_waypoint_t {
 	return asWaypointC(GetServer().Sub_50CB20(asObjectS(obj), (*types.Pointf)(unsafe.Pointer(p))))
 }
 
@@ -166,10 +157,10 @@ func sub_50CB10() unsafe.Pointer {
 }
 
 func Nox_xxx_mobSearchEdible_544A00(a1 *server.Object, a2 float32) int {
-	return int(nox_xxx_mobSearchEdible_544A00(asObjectC(a1), C.float(a2)))
+	return int(nox_xxx_mobSearchEdible_544A00(asObjectC(a1), float32(a2)))
 }
 func Nox_xxx_weaponGetStaminaByType_4F7E80(a1 int) int {
-	return int(nox_xxx_weaponGetStaminaByType_4F7E80(C.int(a1)))
+	return int(nox_xxx_weaponGetStaminaByType_4F7E80(int32(a1)))
 }
 func Nox_xxx_mobGetMoveAttemptTime_534810(a1 *server.Object) int {
 	return int(nox_xxx_mobGetMoveAttemptTime_534810(asObjectC(a1)))
@@ -181,7 +172,7 @@ func Nox_xxx_checkIsKillable_528190(a1 *server.Object) int {
 	return int(nox_xxx_checkIsKillable_528190(asObjectC(a1)))
 }
 func Nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 unsafe.Pointer, a2 int) *Nox_player_polygon_check_data {
-	return (*Nox_player_polygon_check_data)(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0((*C.int2)(a1), C.int(a2))))
+	return (*Nox_player_polygon_check_data)(unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0((*int2)(a1), int32(a2))))
 }
 func Nox_xxx_mobAction_50A910(a1 *server.Object) {
 	nox_xxx_mobAction_50A910(asObjectC(a1))
@@ -217,5 +208,5 @@ func Nox_xxx_mobHealSomeone_5411A0(a1 *server.Object) {
 	nox_xxx_mobHealSomeone_5411A0(asObjectC(a1))
 }
 func Nox_xxx_mobActionCast_5413B0(a1 *server.Object, a2 int) {
-	nox_xxx_mobActionCast_5413B0(asObjectC(a1), C.int(a2))
+	nox_xxx_mobActionCast_5413B0(asObjectC(a1), int32(a2))
 }

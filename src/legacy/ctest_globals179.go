@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-int sub_56FB60(nox_object_t* item);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_428540(a1 int32, a2 unsafe.Pointer, a3 int32) uint32 {
-	return uint32(C.sub_428540(C.int(a1), (*C.char)(a2), C.int(a3)))
+	return sub_428540(a1, (*int8)(a2), a3)
 }
 
 func ctest_sub_56FB60(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_56FB60((*C.nox_object_t)(a1)))
+	return sub_56FB60((*nox_object_t)(a1))
 }

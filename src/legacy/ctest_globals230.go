@@ -2,24 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "GAME3_1.h"
-#include "GAME3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_wndEdit_488830(a1 int32) int32 {
-	return int32(C.nox_xxx_wndEdit_488830(C.int(a1)))
+	return nox_xxx_wndEdit_488830(a1)
 }
 
 func ctest_sub_4CAFB0(a1 int32) int32 {
-	return int32(C.sub_4CAFB0(C.int(a1)))
+	return sub_4CAFB0(a1)
 }
 
 func ctest_nox_xxx_wndScrollBoxButtonCreate_4B5640(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.nox_xxx_wndScrollBoxButtonCreate_4B5640(C.int(a1), C.int(a2), C.int(a3)))
+	return nox_xxx_wndScrollBoxButtonCreate_4B5640(a1, a2, a3)
 }

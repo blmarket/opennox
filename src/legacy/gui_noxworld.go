@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -76,8 +71,8 @@ func (s *Nox_gui_server_ent_t) armorMask() uint32 {
 	return binary.LittleEndian.Uint32(s.Field_39_3[:])
 }
 
-func (s *Nox_gui_server_ent_t) C() *C.nox_gui_server_ent_t {
-	return (*C.nox_gui_server_ent_t)(unsafe.Pointer(s))
+func (s *Nox_gui_server_ent_t) C() *nox_gui_server_ent_t {
+	return (*nox_gui_server_ent_t)(unsafe.Pointer(s))
 }
 
 func (s *Nox_gui_server_ent_t) Players() int {
@@ -203,7 +198,7 @@ func sub_4373A0() { Sub_4373A0() }
 func Sub_4A0410(addr string, port int) bool {
 	cstr := CString(addr)
 	defer StrFree(cstr)
-	v := sub_4A0410(cstr, C.short(port))
+	v := sub_4A0410(cstr, int16(port))
 	return v != 0
 }
 
@@ -223,10 +218,10 @@ func Sub_4A0360() {
 	sub_4A0360()
 }
 func Sub_49FFA0(a1 int) {
-	sub_49FFA0(C.int(a1))
+	sub_49FFA0(int32(a1))
 }
 func Sub_437860(a1 int, a2 int) int {
-	return int(sub_437860(C.int(a1), C.int(a2)))
+	return int(sub_437860(int32(a1), int32(a2)))
 }
 func Nox_xxx_checkSomeFlagsOnJoin_4899C0(a1 *Nox_gui_server_ent_t) int {
 	return int(nox_xxx_checkSomeFlagsOnJoin_4899C0(a1.C()))
@@ -235,5 +230,5 @@ func Nox_wol_servers_addResult_4A0030(a1 *Nox_gui_server_ent_t) {
 	nox_wol_servers_addResult_4A0030(a1.C())
 }
 func Sub_4375C0(a1 int) {
-	sub_4375C0(C.int(a1))
+	sub_4375C0(int32(a1))
 }

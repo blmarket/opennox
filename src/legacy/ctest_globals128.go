@@ -2,41 +2,34 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME2_1.h"
-#include "GAME1_2.h"
-#include "GAME2_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4D90E0(a1 int32, a2 int8) int32 {
-	return int32(C.sub_4D90E0(C.int(a1), C.char(a2)))
+	return sub_4D90E0(a1, a2)
 }
 
 func ctest_nox_xxx_clientUse_465C70(a1 int32) {
-	C.nox_xxx_clientUse_465C70(C.int(a1))
+	nox_xxx_clientUse_465C70(a1)
 }
 
 func ctest_nox_xxx_clientCollideOrUse_42E810(a1 unsafe.Pointer) {
-	C.nox_xxx_clientCollideOrUse_42E810((*C.nox_drawable)(a1))
+	nox_xxx_clientCollideOrUse_42E810((*nox_drawable)(a1))
 }
 
 func ctest_sub_478040() int32 {
-	return int32(C.sub_478040())
+	return sub_478040()
 }
 
 func ctest_nox_xxx_clientDrop_465BE0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_clientDrop_465BE0((*C.int2)(a1)))
+	return nox_xxx_clientDrop_465BE0((*int2)(a1))
 }
 
 func ctest_nox_xxx_netSendReportNPC_4D93A0(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netSendReportNPC_4D93A0(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_netSendReportNPC_4D93A0(a1, a2))
 }
 
 func ctest_nox_xxx_netInformTextMsg2_4DA180(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netInformTextMsg2_4DA180(C.int(a1), (*C.uint8_t)(a2)))
+	return nox_xxx_netInformTextMsg2_4DA180(a1, (*uint8)(a2))
 }

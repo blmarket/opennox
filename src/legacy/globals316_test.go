@@ -76,8 +76,8 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		n1[4] = 100
 		n2[4] = 250
 		p := int32(uintptr(unsafe.Pointer(&hdr[0])))
-		add32(uint32(ctest_487C50(p, (*_Ctype_uint32_t)(unsafe.Pointer(&n1[0])))))
-		add32(uint32(ctest_487C50(p, (*_Ctype_uint32_t)(unsafe.Pointer(&n2[0])))))
+		add32(uint32(ctest_487C50(p, (*uint32)(unsafe.Pointer(&n1[0])))))
+		add32(uint32(ctest_487C50(p, (*uint32)(unsafe.Pointer(&n2[0])))))
 		add32(hdr[1])
 		addBool(n1[5] == uint32(p) && n2[5] == uint32(p) && hdr[2] != listHead)
 	}
@@ -91,7 +91,7 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		winBuf[8] = uint32(uintptr(unsafe.Pointer(&edBuf[0])))
 		winBuf[11] = 0x100
 		p := int32(uintptr(unsafe.Pointer(&winBuf[0])))
-		wp := (*_Ctype_nox_window)(unsafe.Pointer(&winBuf[0]))
+		wp := (*nox_window)(unsafe.Pointer(&winBuf[0]))
 
 		txt, freeTxt := alloc.Make([]uint16{}, 16)
 		defer freeTxt()
@@ -99,7 +99,7 @@ func TestSmallLegacyFiles316(t *testing.T) {
 			txt[i] = uint16(r)
 		}
 		// 16414 set text
-		add32(uint32(ctest_488710(p, 16414, (*_Ctype_wchar2_t)(unsafe.Pointer(&txt[0])), 0)))
+		add32(uint32(ctest_488710(p, 16414, (*uint16)(unsafe.Pointer(&txt[0])), 0)))
 		// 16413 get data ptr
 		addBool(ctest_488710(p, 16413, nil, 0) == int32(uintptr(unsafe.Pointer(&edBuf[0]))))
 		add32(uint32(ctest_488710(p, 99, nil, 0)))
@@ -144,7 +144,7 @@ func TestSmallLegacyFiles316(t *testing.T) {
 
 		srvBuf, freeSrv := alloc.Make([]byte{}, 256)
 		defer freeSrv()
-		srv := (*_Ctype_nox_gui_server_ent_t)(unsafe.Pointer(&srvBuf[0]))
+		srv := (*nox_gui_server_ent_t)(unsafe.Pointer(&srvBuf[0]))
 
 		// Mode 0 -> always 1
 		*memmap.PtrUint32(0x5D4594, 1193372) = 0
@@ -184,7 +184,7 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
 		winBuf[0] = 999
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 		add32(uint32(ctest_489E70(0, 23, wPtr, 0)))
 		add32(uint32(ctest_489E70(0, 99, wPtr, 0)))
 		add32(uint32(ctest_489E70(0, 16391, wPtr, 0)))

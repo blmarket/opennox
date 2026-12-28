@@ -2,82 +2,70 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-#include "GAME1_1.h"
-#include "GAME2.h"
-#include "GAME2_3.h"
-#include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME4_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_43BDB0() int32 {
-	return int32(C.sub_43BDB0())
+	return sub_43BDB0()
 }
 
 func ctest_sub_4D0DE0(a1 int32) int32 {
-	return int32(C.sub_4D0DE0(C.int(a1)))
+	return sub_4D0DE0(a1)
 }
 
 func ctest_sub_523960(a1 int32) int32 {
-	return int32(C.sub_523960(C.int(a1)))
+	return sub_523960(a1)
 }
 
 func ctest_sub_4D0D70() int32 {
-	return int32(C.sub_4D0D70())
+	return sub_4D0D70()
 }
 
 func ctest_nox_xxx_mapWall_426A80(a1 unsafe.Pointer) {
-	C.nox_xxx_mapWall_426A80((*C.int)(a1))
+	nox_xxx_mapWall_426A80((*int32)(a1))
 }
 
 func ctest_nox_xxx_clientStoreLastButton_45DAD0(a1 int32) {
-	C.nox_xxx_clientStoreLastButton_45DAD0(C.int(a1))
+	nox_xxx_clientStoreLastButton_45DAD0(a1)
 }
 
 func ctest_sub_48C730(a1 uint32) uint32 {
-	return uint32(C.sub_48C730(C.uint(a1)))
+	return sub_48C730(a1)
 }
 
 func ctest_sub_48C6B0(a1 int32, a2 int32) uint32 {
-	return uint32(C.sub_48C6B0(C.int(a1), C.int(a2)))
+	return sub_48C6B0(a1, a2)
 }
 
 func ctest_sub_48C690(a1 int32, a2 int32, a3 int32, a4 int32) uint32 {
-	return uint32(C.sub_48C690(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return sub_48C690(a1, a2, a3, a4)
 }
 
 func ctest_nox_xxx_unitSpriteCheckAlly_4951F0(a1 int32) int32 {
-	return int32(C.nox_xxx_unitSpriteCheckAlly_4951F0(C.int(a1)))
+	return nox_xxx_unitSpriteCheckAlly_4951F0(a1)
 }
 
 func ctest_sub_4C31D0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4C31D0(C.int(a1)))
+	return unsafe.Pointer(sub_4C31D0(a1))
 }
 
 func ctest_nox_xxx_sprite_4C3220(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_sprite_4C3220((*C.nox_drawable)(a1)))
+	return nox_xxx_sprite_4C3220((*nox_drawable)(a1))
 }
 
 func ctest_sub_4C3260() int32 {
-	return int32(C.sub_4C3260())
+	return sub_4C3260()
 }
 
 func ctest_sub_431370() int32 {
-	return int32(C.sub_431370())
+	return sub_431370()
 }
 
 func ctest_sub_4138E0(a1 int32) {
-	C.sub_4138E0(C.int(a1))
+	sub_4138E0(a1)
 }
 
 func ctest_sub_445BA0() {
-	C.sub_445BA0()
+	sub_445BA0()
 }

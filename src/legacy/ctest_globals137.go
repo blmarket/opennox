@@ -2,17 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3.h"
-#include "GAME1_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3_1.h"
-extern uint32_t dword_5d4594_1319268;
-extern void* nox_gui_itemAmount_item_1319256;
-extern uint32_t dword_5d4594_2660652;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -30,21 +19,21 @@ func ctestvar_dword_5d4594_2660652() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_4AB4D0(a1 int32) int32 {
-	return int32(C.sub_4AB4D0(C.int(a1)))
+	return sub_4AB4D0(a1)
 }
 
 func ctest_sub_41DA70(a1 int32, a2 int16) int32 {
-	return int32(C.sub_41DA70(C.int(a1), C.short(a2)))
+	return sub_41DA70(a1, a2)
 }
 
 func ctest_sub_479480(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_479480(C.int(a1)))
+	return unsafe.Pointer(sub_479480(a1))
 }
 
 func ctest_sub_499450() int32 {
-	return int32(C.sub_499450())
+	return sub_499450()
 }
 
 func ctest_sub_4BFD40() {
-	C.sub_4BFD40()
+	sub_4BFD40()
 }

@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-*/
-import "C"
 import (
 	"encoding/binary"
 	"math/bits"
@@ -16,8 +11,7 @@ import (
 // Functions of the buffers of the packets, ported to Go. They keep their C names and signatures,
 // for the C code that calls them.
 
-//export sub_42C480
-func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
+func sub_42C480(this *nox_packet_t, a2 *uint32) *uint16 {
 	// The buffer (of calloc, of its size at a2) of the packet this: its size and id (of 16 bits, in
 	// the order of the net), then its fields (their ids, types and sizes in the order of the net,
 	// and their data, padded to 4 bytes), of the fields put back in the order of the host.
@@ -26,7 +20,7 @@ func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
 		v := size + 8
 		size = uint32(f.size) + v + (-((uint32(uint8(f.size)) + uint32(uint8(v))) & 3) & 3)
 	}
-	*a2 = C.uint(size)
+	*a2 = uint32(size)
 	buf := alloc.AllocPinned(1, uintptr(size))
 	dst := unsafe.Slice((*byte)(buf), size)
 	binary.BigEndian.PutUint16(dst[0:], uint16(size))
@@ -40,5 +34,5 @@ func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
 		off += 8 + n + (-(n & 3) & 3)
 		sub_42CCE0(f)
 	}
-	return (*C.uint16_t)(buf)
+	return (*uint16)(buf)
 }

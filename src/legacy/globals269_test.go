@@ -783,23 +783,23 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 				}
 				s.Map.AddObjectToIndex(o2)
 			}
-			a1f := math.Float32frombits(uint32(u1.addr(0)))
+			a1p := u1.ptr(0)
 			var v int32
 			switch k {
 			case 18:
-				v = ctest_nox_xxx_strikeMonsterDefault_549380(a1f)
+				v = ctest_nox_xxx_strikeMonsterDefault_549380(a1p)
 			case 20:
-				v = ctest_nox_xxx_strikeScorpion_5495B0(a1f)
+				v = ctest_nox_xxx_strikeScorpion_5495B0(a1p)
 			case 22:
-				v = ctest_nox_xxx_strikeVileZombie_549700(a1f)
+				v = ctest_nox_xxx_strikeVileZombie_549700(a1p)
 			case 24:
-				v = ctest_nox_xxx_strikeWasp_549980(a1f)
+				v = ctest_nox_xxx_strikeWasp_549980(a1p)
 			case 25:
-				v = ctest_nox_xxx_strikeGhost_549A60(a1f)
+				v = ctest_nox_xxx_strikeGhost_549A60(a1p)
 			case 26:
-				v = ctest_nox_xxx_strikeSpider_549BC0(a1f)
+				v = ctest_nox_xxx_strikeSpider_549BC0(a1p)
 			case 27:
-				v = ctest_nox_xxx_strikeSpittingSpider_549CA0(a1f)
+				v = ctest_nox_xxx_strikeSpittingSpider_549CA0(a1p)
 			}
 			ret = []any{v, len(ctest180Callback5Log()), ud1[544]}
 		case 19: // sub_54A950
@@ -840,27 +840,27 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 			def1.set32(112, math.Float32bits(50))
 			def1.set32(116, 10)
 			def1.set32(124, 1)
-			a2f := math.Float32frombits(uint32(u2.addr(0)))
+			a2p := u2.ptr(0)
 			switch sub {
 			case 0: // a2 == a1
-				ctest_nox_xxx_monsterAttackAreaDamage_549860(u2.addr(0), a2f)
+				ctest_nox_xxx_monsterAttackAreaDamage_549860(u2.addr(0), a2p)
 			case 1: // testTwoPointsAndDirection & 1 == 0
 				clear(dirTab)
-				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2f)
+				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2p)
 			case 2: // calcDistance > def[112]
 				u1.set32(56, math.Float32bits(300))
-				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2f)
+				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2p)
 			case 3: // mapTraceRay == 0
 				u1.set32(56, math.Float32bits(-90))
 				u2.set32(56, math.Float32bits(-100))
-				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2f)
+				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2p)
 			case 4: // mapTraceRay == 1, !(a1[8] & 6), v9 == 0
 				def1.set32(120, 0)
-				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2f)
+				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2p)
 			case 5: // mapTraceRay == 1, (a1[8] & 6) != 0, v9 > 0
 				u1.set32(8, 2)
 				def1.set32(120, math.Float32bits(10))
-				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2f)
+				ctest_nox_xxx_monsterAttackAreaDamage_549860(u1.addr(0), a2p)
 			}
 			ret = []any{memmap.Uint32(0x5D4594, 2491576), len(ctest180Callback5Log())}
 		case 28: // sub_549D80

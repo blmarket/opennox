@@ -1,12 +1,9 @@
 package legacy
 
-import "C"
-
 // Functions of the flags of the weapons and armor of respawns (of the types allowed), ported to
 // Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_getRespawnWeaponFlags_4EF580
-func nox_xxx_getRespawnWeaponFlags_4EF580() C.char {
+func nox_xxx_getRespawnWeaponFlags_4EF580() int8 {
 	// The flags of the types allowed of the armor and weapons of the bits (of their tables), in
 	// their order.
 	var res uint8
@@ -24,5 +21,5 @@ func nox_xxx_getRespawnWeaponFlags_4EF580() C.char {
 			res |= 1 << i
 		}
 	}
-	return C.char(res)
+	return int8(res)
 }

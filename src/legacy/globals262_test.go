@@ -326,7 +326,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			} else {
 				u1.setPtr(504, it1)
 			}
-			ctest_nox_xxx_playerDamageItems_4E2180(int32(u1.addr(0)), int32(u2.addr(0)), int32(u3.addr(0)), int32(r.IntN(20)), fval)
+			ctest_nox_xxx_playerDamageItems_4E2180(int32(u1.addr(0)), int32(u2.addr(0)), int32(u3.addr(0)), int32(r.IntN(20)), int32(math.Float32bits(fval)))
 			ret = []any{itData1.u32(0), itData2.u32(0), cbLogs()}
 		case 7:
 			f201108.set32(0, math.Float32bits(0.75))
@@ -533,5 +533,5 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 		}
 		res = append(res, k, ret)
 	}
-	require.Equal(t, "0ae2bb857c461821d3891ad06dfc4f4ccbe2ee82", hashResults(res...))
+	require.Equal(t, "e8db17027df56c0eec4969c6d5e0267acb87b2c8", hashResults(res...))
 }

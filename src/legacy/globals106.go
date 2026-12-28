@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -10,14 +9,13 @@ import (
 // Functions of the tables of the kinds of objects (of 12 bytes, and of lists of ids), ported to
 // Go. They keep their C names and signatures, for the C code that calls them.
 
-//export sub_4F2EF0
-func sub_4F2EF0(a1 C.int) C.int {
+func sub_4F2EF0(a1 int32) int32 {
 	// Whether the id a1 is in the table at 0x587000+207796 (of 12 bytes, to the id 0) of a flag
 	// at 4, or in a list (of a word and ids, to 0) of the table of lists at 207032 (to nil) of the
 	// word.
 	found := false
 	for off := uintptr(207796); memmap.Uint32(0x587000, off) != 0; off += 12 {
-		if C.int(memmap.Uint32(0x587000, off)) == a1 && memmap.Uint32(0x587000, off+4) != 0 {
+		if int32(memmap.Uint32(0x587000, off)) == a1 && memmap.Uint32(0x587000, off+4) != 0 {
 			found = true
 			break
 		}
@@ -33,7 +31,7 @@ func sub_4F2EF0(a1 C.int) C.int {
 		}
 		for i := 1; ; i++ {
 			v := unsafe.Slice((*uint32)(p), int(i)+1)[i]
-			if C.int(v) == a1 {
+			if int32(v) == a1 {
 				found = true
 				break
 			}

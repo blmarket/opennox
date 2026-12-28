@@ -39,7 +39,7 @@ func TestSmallLegacyFiles312(t *testing.T) {
 			for i, r := range tc {
 				buf[i] = uint16(r)
 			}
-			ret := ctest_4A6B50((*_Ctype_wchar2_t)(unsafe.Pointer(&buf[0])))
+			ret := ctest_4A6B50((*uint16)(unsafe.Pointer(&buf[0])))
 			add32(uint32(ret))
 			for i := 0; i < 32; i++ {
 				add32(uint32(buf[i]))
@@ -65,7 +65,7 @@ func TestSmallLegacyFiles312(t *testing.T) {
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
 		winBuf[0] = 999 // ID
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 		add32(uint32(ctest_4A7330(0, 0, wPtr, 0)))
 		add32(uint32(ctest_4A7330(0, 16389, wPtr, 0)))
 		add32(uint32(ctest_4A7330(0, 16391, wPtr, 0)))
@@ -96,7 +96,7 @@ func TestSmallLegacyFiles312(t *testing.T) {
 		w3[9] = 4   // checked
 		w1[11] = 0x100
 
-		p1 := (*_Ctype_uint32_t)(unsafe.Pointer(&w1[0]))
+		p1 := (*uint32)(unsafe.Pointer(&w1[0]))
 		add32(uint32(ctest_4A84E0(p1, 5, 0, 0)))
 		add32(uint32(ctest_4A84E0(p1, 6, 0, 0)))
 		add32(w1[9])
@@ -151,7 +151,7 @@ func TestSmallLegacyFiles312(t *testing.T) {
 			txt[i] = uint16(r)
 		}
 		p1 := int32(uintptr(unsafe.Pointer(&w1[0])))
-		add32(uint32(ctest_4A93C0(p1, 16385, (*_Ctype_wchar2_t)(unsafe.Pointer(&txt[0])), 0)))
+		add32(uint32(ctest_4A93C0(p1, 16385, (*uint16)(unsafe.Pointer(&txt[0])), 0)))
 		add32(w1[27]) // offset 108
 		add32(uint32(ctest_4A93C0(p1, 16392, nil, 0)))
 		add32(w1[9])
@@ -165,7 +165,7 @@ func TestSmallLegacyFiles312(t *testing.T) {
 	{
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 
 		add32(uint32(ctest_4AABE0(0, 0, wPtr, 0)))
 		add32(uint32(ctest_4AABE0(0, 16389, wPtr, 0)))
@@ -180,7 +180,7 @@ func TestSmallLegacyFiles312(t *testing.T) {
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
 		winBuf[0] = 999
-		wPtr := (*_Ctype_int)(unsafe.Pointer(&winBuf[0]))
+		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 		add32(uint32(ctest_4AB390(0, 23, wPtr, 0)))
 		add32(uint32(ctest_4AB390(0, 99, wPtr, 0)))
 		add32(uint32(ctest_4AB390(0, 16391, wPtr, 0)))

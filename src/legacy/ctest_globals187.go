@@ -3,58 +3,44 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME3_1.h"
-#include "client__gui__guirank.h"
-extern uint32_t dword_5d4594_1316704;
-extern uint32_t dword_5d4594_1045480;
-extern uint32_t dword_5d4594_1045484;
-extern uint32_t dword_5d4594_1045464;
-extern uint32_t dword_5d4594_1045468;
+import (
+	"fmt"
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
+
+var _ unsafe.Pointer
 
 // Functions of no args for the tests (of the ids 0 to 5), as the functions of the table of the
 // settings (at 180016 of 0x587000): each logs its id and the 14 words at 1045452 of 0x5D4594 (the
 // settings, of the first 4 calls), and returns ctest187_rets[id].
-static unsigned int ctest187_log[4][15];
-static int ctest187_n, ctest187_rets[6];
-static unsigned int* ctest187_watch;
-static int ctest187_rec(int id) {
-	if (ctest187_n < 4) {
-		ctest187_log[ctest187_n][0] = id;
-		for (int i = 0; i < 14; i++) {
-			ctest187_log[ctest187_n][1 + i] = ctest187_watch[i];
-		}
-	}
-	ctest187_n++;
-	return ctest187_rets[id];
-}
-#define CTEST187_CB(i) \
-	static int ctest187_cb##i(void) { return ctest187_rec(i); }
-CTEST187_CB(0)
-CTEST187_CB(1)
-CTEST187_CB(2)
-CTEST187_CB(3)
-CTEST187_CB(4)
-CTEST187_CB(5)
-static void* ctest187_cbs[6] = {ctest187_cb0, ctest187_cb1, ctest187_cb2, ctest187_cb3, ctest187_cb4, ctest187_cb5};
-static void* ctest187_cb(int i) { return ctest187_cbs[i]; }
-static void ctest187_reset(void* watch) {
-	ctest187_n = 0;
-	ctest187_watch = (unsigned int*)watch;
-}
-static void ctest187_set_ret(int i, int ret) { ctest187_rets[i] = ret; }
-static int ctest187_count() { return ctest187_n; }
-static unsigned int ctest187_get(int i, int j) { return ctest187_log[i][j]; }
-*/
-import "C"
-import (
-	"unsafe"
-
-	"github.com/opennox/opennox/v1/common/memmap"
+var (
+	ctest187_log   [4][15]uint32
+	ctest187_n     int
+	ctest187_rets  [6]int32
+	ctest187_watch *uint32
+	ctest187_cbs   [6]unsafe.Pointer
 )
 
-var _ unsafe.Pointer
+func ctest187_rec(id int) int32 {
+	if ctest187_n < 4 {
+		ctest187_log[ctest187_n][0] = uint32(id)
+		copy(ctest187_log[ctest187_n][1:], unsafe.Slice(ctest187_watch, 14))
+	}
+	ctest187_n++
+	return ctest187_rets[id]
+}
+
+func init() {
+	for i := range ctest187_cbs {
+		id := i
+		ctest187_cbs[i] = ccall.Register(fmt.Sprintf("ctest187_cb%d", id), func(a *ccall.Args) ccall.Ret {
+			return ccall.RetInt32(ctest187_rec(id))
+		})
+	}
+}
 
 func ctestvar_dword_5d4594_1316704() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1316704), int(unsafe.Sizeof(dword_5d4594_1316704))
@@ -77,48 +63,49 @@ func ctestvar_dword_5d4594_1045468() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_454120() int8 {
-	return int8(C.sub_454120())
+	return sub_454120()
 }
 
 func ctest_sub_453750() int8 {
-	return int8(C.sub_453750())
+	return sub_453750()
 }
 
 func ctest_sub_459560(a1 int32) int32 {
-	return int32(C.sub_459560(C.int(a1)))
+	return sub_459560(a1)
 }
 
 func ctest_sub_46F8F0(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_46F8F0(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_46F8F0(a1, a2))
 }
 
 func ctest_sub_4BDF90(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4BDF90((*C.int)(a1)))
+	return sub_4BDF90((*int32)(a1))
 }
 
 // ctest187Cb is the function of the tests of the id i (0 to 5), for the table of the settings.
 func ctest187Cb(i int) unsafe.Pointer {
-	return C.ctest187_cb(C.int(i))
+	return ctest187_cbs[i]
 }
 
 // ctest187Reset empties the log of the functions of the tests.
 func ctest187Reset() {
-	C.ctest187_reset(memmap.PtrOff(0x5D4594, 1045452))
+	ctest187_n = 0
+	ctest187_watch = (*uint32)(memmap.PtrOff(0x5D4594, 1045452))
 }
 
 // ctest187SetRet sets the result of the function of the tests of the id i.
 func ctest187SetRet(i int, v int32) {
-	C.ctest187_set_ret(C.int(i), C.int(v))
+	ctest187_rets[i] = v
 }
 
 // ctest187Log is the log of the calls of the functions of the tests (of the first 4: their ids
 // and the 14 words of the settings), and their count.
 func ctest187Log() []any {
-	n := int(C.ctest187_count())
+	n := ctest187_n
 	res := []any{n}
 	for i := 0; i < n && i < 4; i++ {
 		for j := 0; j < 15; j++ {
-			res = append(res, uint32(C.ctest187_get(C.int(i), C.int(j))))
+			res = append(res, ctest187_log[i][j])
 		}
 	}
 	return res

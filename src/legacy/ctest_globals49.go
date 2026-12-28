@@ -2,118 +2,114 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_server_currentMapGetFilename_409B30() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_server_currentMapGetFilename_409B30())
+	return unsafe.Pointer(nox_server_currentMapGetFilename_409B30())
 }
 
 func ctest_nox_xxx_mapGetMapName_409B40() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_mapGetMapName_409B40())
+	return unsafe.Pointer(nox_xxx_mapGetMapName_409B40())
 }
 
 func ctest_sub_409B80() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_409B80())
+	return unsafe.Pointer(sub_409B80())
 }
 
 func ctest_nox_xxx_servGetPlrLimit_409FA0() int32 {
-	return int32(C.nox_xxx_servGetPlrLimit_409FA0())
+	return nox_xxx_servGetPlrLimit_409FA0()
 }
 
 func ctest_nox_xxx_servGamedataGet_40A020(a1 int16) int16 {
-	return int16(C.nox_xxx_servGamedataGet_40A020(C.short(a1)))
+	return nox_xxx_servGamedataGet_40A020(a1)
 }
 
 func ctest_sub_40A180(a1 int16) uint8 {
-	return uint8(C.sub_40A180(C.short(a1)))
+	return sub_40A180(a1)
 }
 
 func ctest_sub_40A220() int32 {
-	return int32(C.sub_40A220())
+	return sub_40A220()
 }
 
 func ctest_nox_xxx_set3512_40A340(a1 int32) {
-	C.nox_xxx_set3512_40A340(C.int(a1))
+	nox_xxx_set3512_40A340(a1)
 }
 
 func ctest_nox_xxx_get3512_40A350() int32 {
-	return int32(C.nox_xxx_get3512_40A350())
+	return nox_xxx_get3512_40A350()
 }
 
 func ctest_nox_xxx_serverOptionsGetServername_40A4C0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_serverOptionsGetServername_40A4C0())
+	return unsafe.Pointer(nox_xxx_serverOptionsGetServername_40A4C0())
 }
 
 func ctest_nox_xxx_sysopSetPass_40A610(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_sysopSetPass_40A610((*C.wchar2_t)(a1)))
+	return unsafe.Pointer(nox_xxx_sysopSetPass_40A610((*uint16)(a1)))
 }
 
 func ctest_nox_xxx_sysopGetPass_40A630() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_sysopGetPass_40A630())
+	return unsafe.Pointer(nox_xxx_sysopGetPass_40A630())
 }
 
 func ctest_sub_40A6B0() int32 {
-	return int32(C.sub_40A6B0())
+	return sub_40A6B0()
 }
 
 func ctest_sub_40AA00() int32 {
-	return int32(C.sub_40AA00())
+	return sub_40AA00()
 }
 
 func ctest_sub_40AA20() int32 {
-	return int32(C.sub_40AA20())
+	return sub_40AA20()
 }
 
 func ctest_sub_40AA40() int32 {
-	return int32(C.sub_40AA40())
+	return sub_40AA40()
 }
 
 func ctest_nox_xxx_checkGameFlagPause_413A50() int32 {
-	return int32(C.nox_xxx_checkGameFlagPause_413A50())
+	return nox_xxx_checkGameFlagPause_413A50()
 }
 
 func ctest_sub_416580() int32 {
-	return int32(C.sub_416580())
+	return sub_416580()
 }
 
 func ctest_nox_xxx_cliGamedataGet_416590(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_cliGamedataGet_416590(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_cliGamedataGet_416590(a1))
 }
 
 func ctest_sub_4165B0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4165B0())
+	return unsafe.Pointer(sub_4165B0())
 }
 
 func ctest_sub_416630() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_416630())
+	return unsafe.Pointer(sub_416630())
 }
 
 func ctest_sub_416650() int32 {
-	return int32(C.sub_416650())
+	return sub_416650()
 }
 
 func ctest_sub_4169C0() int32 {
-	return int32(C.sub_4169C0())
+	return sub_4169C0()
 }
 
 func ctest_nox_server_doPlayersAutoRespawn_40A5F0() int32 {
-	return int32(C.nox_server_doPlayersAutoRespawn_40A5F0())
+	return nox_server_doPlayersAutoRespawn_40A5F0()
 }
 
 func ctest_sub_4168E0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4168E0())
+	return unsafe.Pointer(sub_4168E0())
 }
 
 func ctest_sub_416900() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_416900())
+	return unsafe.Pointer(sub_416900())
 }
 
 func ctest_sub_4165D0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4165D0(C.int(a1)))
+	return unsafe.Pointer(sub_4165D0(a1))
 }

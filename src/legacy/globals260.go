@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern uint64_t qword_581450_9544;
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -20,16 +15,14 @@ import (
 // durability of items, and of the reflections and bounds of collisions, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-//export sub_419A10
-func sub_419A10(a1 C.float) C.double {
+func sub_419A10(a1 float32) float64 {
 	// Stores a1 at 527672, clears the sign bit through the pointer at 55744, and returns the float.
 	*memmap.PtrFloat32(0x5D4594, 527672) = float32(a1)
 	*(*uint32)(*memmap.PtrPtr(0x587000, 55744)) &= 0x7FFFFFFF
-	return C.double(*memmap.PtrFloat32(0x5D4594, 527672))
+	return float64(*memmap.PtrFloat32(0x5D4594, 527672))
 }
 
-//export sub_419A30
-func sub_419A30(a1 C.float) C.uint {
+func sub_419A30(a1 float32) uint32 {
 	// Converts a non-negative float to an unsigned integer via the 2^23 magic bias at 527676.
 	if a1 < 0 {
 		return 0
@@ -38,47 +31,39 @@ func sub_419A30(a1 C.float) C.uint {
 	*memmap.PtrFloat32(0x5D4594, 527676) = float32(float64(a1) + 8388608.0)
 	res := 0x7FFFFF & memmap.Uint32(0x5D4594, 527676)
 	*memmap.PtrUint32(0x5D4594, 527680) = res
-	return C.uint(res)
+	return uint32(res)
 }
 
-//export nox_float2int
-func nox_float2int(a1 C.float) C.int {
-	return C.int(int32(a1))
+func nox_float2int(a1 float32) int32 {
+	return int32(int32(a1))
 }
 
-//export nox_float2int16
-func nox_float2int16(a1 C.float) C.short {
-	return C.short(int16(int32(a1)))
+func nox_float2int16(a1 float32) int16 {
+	return int16(int16(int32(a1)))
 }
 
-//export nox_float2int16_abs
-func nox_float2int16_abs(a1 C.float) C.short {
-	return C.short(int16(int32(math.Abs(float64(a1)))))
+func nox_float2int16_abs(a1 float32) int16 {
+	return int16(int16(int32(math.Abs(float64(a1)))))
 }
 
-//export nox_double2float
-func nox_double2float(a1 C.double) C.float {
-	return C.float(float32(a1))
+func nox_double2float(a1 float64) float32 {
+	return float32(float32(a1))
 }
 
-//export nox_double2int
-func nox_double2int(a1 C.double) C.int {
-	return C.int(int32(a1))
+func nox_double2int(a1 float64) int32 {
+	return int32(int32(a1))
 }
 
-//export sub_4E3CA0
-func sub_4E3CA0() C.double {
-	return C.double(memmap.Float32(0x587000, 202024))
+func sub_4E3CA0() float64 {
+	return float64(memmap.Float32(0x587000, 202024))
 }
 
-//export sub_4E3CB0
-func sub_4E3CB0(a1 C.float) C.int {
+func sub_4E3CB0(a1 float32) int32 {
 	*memmap.PtrFloat32(0x587000, 202024) = float32(a1)
-	return C.int(int32(math.Float32bits(float32(a1))))
+	return int32(int32(math.Float32bits(float32(a1))))
 }
 
-//export sub_4E3D50
-func sub_4E3D50() C.int {
+func sub_4E3D50() int32 {
 	// Updates the quest difficulty multiplier at 202024 from the quest stage and player count.
 	if memmap.Uint32(0x5D4594, 1563928) == 0 {
 		*memmap.PtrFloat32(0x5D4594, 1563912) = float32(GetServer().S().Balance.Float("PlayerDifficultyDelta"))
@@ -87,11 +72,10 @@ func sub_4E3D50() C.int {
 	v0 := int(nox_xxx_player_4E3CE0())
 	stage := uint32(nox_game_getQuestStage_4E3CC0())
 	v2 := float32(float64(stage) * (float64(v0-1)*float64(memmap.Float32(0x5D4594, 1563912)) + 1.0))
-	return sub_4E3CB0(C.float(v2))
+	return sub_4E3CB0(float32(v2))
 }
 
-//export sub_4E4080
-func sub_4E4080(a1 C.float) {
+func sub_4E4080(a1 float32) {
 	cap := GetServer().S().Balance.Float("PlayerDamageCap")
 	if float64(a1) <= cap {
 		*memmap.PtrFloat32(0x587000, 202032) = float32(a1)
@@ -100,13 +84,11 @@ func sub_4E4080(a1 C.float) {
 	}
 }
 
-//export sub_4E40B0
-func sub_4E40B0() C.double {
-	return C.double(memmap.Float32(0x587000, 202032))
+func sub_4E40B0() float64 {
+	return float64(memmap.Float32(0x587000, 202032))
 }
 
-//export sub_4E40C0
-func sub_4E40C0(a1 C.float) {
+func sub_4E40C0(a1 float32) {
 	cap := GetServer().S().Balance.Float("SystemHealthCap")
 	if float64(a1) <= cap {
 		*memmap.PtrFloat32(0x587000, 202036) = float32(a1)
@@ -115,13 +97,11 @@ func sub_4E40C0(a1 C.float) {
 	}
 }
 
-//export sub_4E40F0
-func sub_4E40F0() C.double {
-	return C.double(memmap.Float32(0x587000, 202036))
+func sub_4E40F0() float64 {
+	return float64(memmap.Float32(0x587000, 202036))
 }
 
-//export nox_xxx_unitRaise_4E46F0
-func nox_xxx_unitRaise_4E46F0(obj *nox_object_t, a2 C.float) {
+func nox_xxx_unitRaise_4E46F0(obj *nox_object_t, a2 float32) {
 	sobj := AsObjectP(unsafe.Pointer(obj))
 	if sobj.ZVal != float32(a2) {
 		nox_xxx_unitNeedSync_4E44F0(obj)
@@ -130,13 +110,11 @@ func nox_xxx_unitRaise_4E46F0(obj *nox_object_t, a2 C.float) {
 	}
 }
 
-//export nox_xxx_objectGetMass_4E4A70
-func nox_xxx_objectGetMass_4E4A70(a1 C.int) C.double {
-	return C.double(AsObjectP(intPtr(a1)).Mass)
+func nox_xxx_objectGetMass_4E4A70(a1 int32) float64 {
+	return float64(AsObjectP(intPtr(a1)).Mass)
 }
 
-//export sub_57B190
-func sub_57B190(a1, a2 C.ushort) C.int {
+func sub_57B190(a1, a2 uint16) int32 {
 	if a2 == 0 {
 		return 4
 	}
@@ -154,15 +132,14 @@ func sub_57B190(a1, a2 C.ushort) C.int {
 	return 2
 }
 
-//export nox_xxx_itemDestroyed_4E1650
-func nox_xxx_itemDestroyed_4E1650(a1 C.int, a2 *C.uint32_t, a3, a4 C.ushort) C.int {
+func nox_xxx_itemDestroyed_4E1650(a1 int32, a2 *uint32, a3, a4 uint16) int32 {
 	p := unsafe.Pointer(a2)
-	res := C.int(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
+	res := int32(uint32(uintptr(unsafe.Pointer(AsObjectP(p).HealthData))))
 	if res != 0 {
 		if nox_common_gameFlags_check_40A5C0(2048) {
 			return nox_xxx_itemReportHealth_4D87A0(a1, (*nox_object_t)(p))
 		}
-		maxHP := C.ushort(AsObjectP(p).HealthData.Max)
+		maxHP := uint16(AsObjectP(p).HealthData.Max)
 		v5 := sub_57B190(a3, maxHP)
 		res = sub_57B190(a4, maxHP)
 		if v5 != res {
@@ -172,8 +149,7 @@ func nox_xxx_itemDestroyed_4E1650(a1 C.int, a2 *C.uint32_t, a3, a4 C.ushort) C.i
 	return res
 }
 
-//export nox_xxx_collideReflect_57B810
-func nox_xxx_collideReflect_57B810(a1 *C.float, a2 C.int) C.int {
+func nox_xxx_collideReflect_57B810(a1 *float32, a2 int32) int32 {
 	p1 := (*types.Pointf)(unsafe.Pointer(a1))
 	p2 := (*types.Pointf)(intPtr(a2))
 	v3 := p2.X
@@ -188,8 +164,7 @@ func nox_xxx_collideReflect_57B810(a1 *C.float, a2 C.int) C.int {
 	return a2
 }
 
-//export nox_xxx_map_57B850
-func nox_xxx_map_57B850(a1 *C.float2, a2 *C.float, a3 *C.float2) C.int {
+func nox_xxx_map_57B850(a1 *float2, a2 *float32, a3 *float2) int32 {
 	p1 := (*types.Pointf)(unsafe.Pointer(a1))
 	sh := (*server.Shape)(unsafe.Pointer(a2))
 	p3 := (*types.Pointf)(unsafe.Pointer(a3))

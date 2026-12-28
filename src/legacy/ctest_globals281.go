@@ -1,29 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-
-extern uint32_t dword_5d4594_1098576;
-extern uint32_t dword_5d4594_1098580;
-extern uint32_t dword_5d4594_1098592;
-extern uint32_t dword_5d4594_1098596;
-extern uint32_t dword_5d4594_1098604;
-extern uint32_t dword_5d4594_1098620;
-extern uint32_t dword_5d4594_1098624;
-extern uint32_t dword_5d4594_1098628;
-extern uint32_t dword_5d4594_1107036;
-extern uint32_t dword_5d4594_1098456;
-extern uint32_t dword_5d4594_1321032;
-extern uint32_t dword_5d4594_1321036;
-extern uint32_t dword_5d4594_1321040;
-extern uint32_t dword_5d4594_1321044;
-extern uint32_t dword_5d4594_1321204;
-extern uint32_t dword_5d4594_1321208;
-extern uint32_t nox_xxx_screenWidth_587000_184452;
-extern uint32_t dword_5d4594_1316408;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -33,15 +9,15 @@ import (
 func ctest_malloc_281(n int) unsafe.Pointer { return alloc.AllocPinned(1, uintptr(n)) }
 
 func ctest_nox_parse_thing_light_dir(obj, f, attr unsafe.Pointer) bool {
-	return bool(nox_parse_thing_light_dir((*C.nox_thing)(obj), (*C.nox_memfile)(f), (*C.char)(attr)))
+	return bool(nox_parse_thing_light_dir((*nox_thing)(obj), (*nox_memfile)(f), (*int8)(attr)))
 }
 
 func ctest_nox_parse_thing_light_penumbra(obj, f, attr unsafe.Pointer) bool {
-	return bool(nox_parse_thing_light_penumbra((*C.nox_thing)(obj), (*C.nox_memfile)(f), (*C.char)(attr)))
+	return bool(nox_parse_thing_light_penumbra((*nox_thing)(obj), (*nox_memfile)(f), (*int8)(attr)))
 }
 
 func ctest_nox_parse_thing_client_update(obj, f, attr unsafe.Pointer) bool {
-	return bool(nox_parse_thing_client_update((*C.nox_thing)(obj), (*C.nox_memfile)(f), (*C.char)(attr)))
+	return bool(nox_parse_thing_client_update((*nox_thing)(obj), (*nox_memfile)(f), (*int8)(attr)))
 }
 
 func ctest_sub_4F0640() int32 {
@@ -49,35 +25,35 @@ func ctest_sub_4F0640() int32 {
 }
 
 func ctest_nox_xxx_draw_44C650_free_kind(p unsafe.Pointer, kind int32) {
-	nox_xxx_draw_44C650_free_kind(p, C.int(kind))
+	nox_xxx_draw_44C650_free_kind(p, int32(kind))
 }
 
 func ctest_sub_478730(a1 unsafe.Pointer) {
-	sub_478730((*C.int)(a1))
+	sub_478730((*int32)(a1))
 }
 
 func ctest_nox_client_tradeXxxBuyAccept_478880(a1 int32, a2 int16) {
-	nox_client_tradeXxxBuyAccept_478880(C.int(a1), C.short(a2))
+	nox_client_tradeXxxBuyAccept_478880(int32(a1), int16(a2))
 }
 
 func ctest_sub_4788F0(a1, a2 int32) {
-	sub_4788F0(C.int(a1), C.int(a2))
+	sub_4788F0(int32(a1), int32(a2))
 }
 
 func ctest_sub_478B10(a1 unsafe.Pointer) uintptr {
-	return uintptr(unsafe.Pointer(sub_478B10((*C.int2)(a1))))
+	return uintptr(unsafe.Pointer(sub_478B10((*int2)(a1))))
 }
 
 func ctest_nox_xxx_cliStartShopDlg_478FD0(a1, a2 unsafe.Pointer, a3 int32) int32 {
-	return int32(nox_xxx_cliStartShopDlg_478FD0((*C.wchar2_t)(a1), (*C.char)(a2), C.int(a3)))
+	return int32(nox_xxx_cliStartShopDlg_478FD0((*uint16)(a1), (*int8)(a2), int32(a3)))
 }
 
 func ctest_sub_479520(a1 int32) {
-	sub_479520(C.int(a1))
+	sub_479520(int32(a1))
 }
 
 func ctest_sub_479740(a1 int32, a2 uint32) {
-	sub_479740(C.int(a1), C.uint(a2))
+	sub_479740(int32(a1), uint32(a2))
 }
 
 func ctest_nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
@@ -85,11 +61,11 @@ func ctest_nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 }
 
 func ctest_nox_xxx_wndSummonCreateList_4C2560(a1 unsafe.Pointer) {
-	nox_xxx_wndSummonCreateList_4C2560((*C.int2)(a1))
+	nox_xxx_wndSummonCreateList_4C2560((*int2)(a1))
 }
 
 func ctest_sub_4C27F0(a1 unsafe.Pointer) int32 {
-	return int32(sub_4C27F0((*C.uint32_t)(a1)))
+	return int32(sub_4C27F0((*uint32)(a1)))
 }
 
 func ctest_sub_4C2CE0() int32 {
@@ -97,11 +73,11 @@ func ctest_sub_4C2CE0() int32 {
 }
 
 func ctest_sub_4BA230(a1, a2, a3, a4, a5 int32) int32 {
-	return int32(sub_4BA230(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5)))
+	return int32(sub_4BA230(int32(a1), int32(a2), int32(a3), int32(a4), int32(a5)))
 }
 
 func ctest_nox_thing_plasma_draw(vp, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_plasma_draw((*C.int)(vp), (*C.nox_drawable)(dr)))
+	return int32(nox_thing_plasma_draw((*int32)(vp), (*nox_drawable)(dr)))
 }
 
 func ctestvar_dword_5d4594_1098576_281() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1098576)) }

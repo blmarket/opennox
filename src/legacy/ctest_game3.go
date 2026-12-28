@@ -2,56 +2,46 @@
 
 package legacy
 
-/*
-#include "GAME3.h"
-#include "GAME2_3.h"
-#include "GameEx.h"
-#include "GAME1.h"
-#include "client__draw__magicdrw.h"
-#include "client__draw__parse__parse.h"
-#include "server__system__server.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4A2830(a1 int32, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4A2830(C.int(a1), C.int(a2), (*C.uint32_t)(a3)))
+	return unsafe.Pointer(sub_4A2830(a1, a2, (*uint32)(a3)))
 }
 
 func ctest_sub_4A4800(a1 int32) int32 {
-	return int32(C.sub_4A4800(C.int(a1)))
+	return sub_4A4800(a1)
 }
 
 func ctest_sub_48D4F0(a1 uint16, a2 uint16) int32 {
-	return int32(C.sub_48D4F0(C.ushort(a1), C.ushort(a2)))
+	return sub_48D4F0(a1, a2)
 }
 
 func ctest_sub_49E3C0(a1 unsafe.Pointer, a2 int32, a3 uint32) {
-	C.sub_49E3C0((*C.uint32_t)(a1), C.int(a2), C.uint(a3))
+	sub_49E3C0((*uint32)(a1), a2, a3)
 }
 
 func ctest_getPlayerClassFromObjPtr(a1 int32) int8 {
-	return int8(C.getPlayerClassFromObjPtr(C.int(a1)))
+	return getPlayerClassFromObjPtr(a1)
 }
 
 func ctest_getFlagValueFromFlagIndex(a1 int32) int32 {
-	return int32(C.getFlagValueFromFlagIndex(C.int(a1)))
+	return getFlagValueFromFlagIndex(a1)
 }
 
 func ctest_sub_413F60(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_413F60(a1, a2))
+	return sub_413F60(a1, a2)
 }
 
 func ctest_nox_thing_drain_mana_draw() int32 {
-	return int32(C.nox_thing_drain_mana_draw())
+	return nox_thing_drain_mana_draw()
 }
 
 func ctest_get_animation_kind_id_44B4C0(a1 unsafe.Pointer) int32 {
-	return int32(C.get_animation_kind_id_44B4C0((*C.char)(a1)))
+	return get_animation_kind_id_44B4C0((*int8)(a1))
 }
 
 func ctest_nullsub_25(a1 uint32) {
-	C.nullsub_25(C.uint32_t(a1))
+	nullsub_25(a1)
 }

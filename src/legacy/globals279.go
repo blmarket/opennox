@@ -1,50 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME5_2.h"
-#include "client__audio__audevent.h"
-#include "common__magic__speltree.h"
-#include "server__magic__plyrspel.h"
-#include "server__mapgen__generate__populate.h"
-
-extern uint32_t nox_color_white_2523948;
-extern uint32_t nox_color_yellow_2589772;
-extern uint32_t nox_color_black_2650656;
-extern uint32_t nox_color_orange_2614256;
-extern uint32_t dword_8531A0_2576;
-extern uint32_t dword_8531A0_2572;
-extern uint32_t dword_5d4594_1197308;
-extern uint32_t dword_5d4594_1197332;
-extern uint32_t dword_5d4594_1197316;
-extern uint32_t dword_5d4594_1197320;
-extern uint32_t dword_5d4594_1197324;
-extern uint32_t dword_5d4594_1197312;
-extern uint32_t dword_5d4594_527660;
-extern unsigned int nox_player_netCode_85319C;
-extern uint32_t dword_5d4594_2487580;
-
-static int nox_go_window_call_94_279(int w, int a1, int a2, int a3) {
-	return nox_window_call_field_94(w, a1, a2, a3);
-}
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -60,7 +15,7 @@ import (
 // 1. client__draw__fx.c
 // ============================================================================
 
-func sub_499950(a1 C.int, a2, a3 *C.int2, a4 C.ushort, a5 C.char) C.int {
+func sub_499950(a1 int32, a2, a3 *int2, a4 uint16, a5 int8) int32 {
 	res := nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(a2.field_0), int(a2.field_4))
 	if res != nil {
 		d := asDrawable(res)
@@ -74,10 +29,10 @@ func sub_499950(a1 C.int, a2, a3 *C.int2, a4 C.ushort, a5 C.char) C.int {
 		u.Field_110 = (u.Field_110 & 0xff000000) | (rad << 16) | uint32(uint16(a4))
 		nox_xxx_sprite_45A110_drawable(res)
 	}
-	return C.int(uintptr(unsafe.Pointer(res)))
+	return int32(uintptr(unsafe.Pointer(res)))
 }
 
-func nox_xxx_makeLightningParticles_4999D0(a1 C.int, a2, a3 *C.int2) C.int {
+func nox_xxx_makeLightningParticles_4999D0(a1 int32, a2, a3 *int2) int32 {
 	v4 := int32(a3.field_0) - int32(a2.field_0)
 	v5 := int32(a3.field_4) - int32(a2.field_4)
 	v6 := int64(math.Sqrt(float64(v4*v4 + v5*v5)))
@@ -109,10 +64,10 @@ func nox_xxx_makeLightningParticles_4999D0(a1 C.int, a2, a3 *C.int2) C.int {
 			v17 += ret
 		}
 	}
-	return C.int(ret)
+	return int32(ret)
 }
 
-func sub_49A150(a1 *C.int2, a2 C.int, a3 C.uchar) C.int {
+func sub_49A150(a1 *int2, a2 int32, a3 uint8) int32 {
 	ua3 := int32(uint8(a3))
 	v3 := 2400*ua3/255 + 200
 	result := 84215050 * ua3
@@ -144,20 +99,20 @@ func sub_49A150(a1 *C.int2, a2 C.int, a3 C.uchar) C.int {
 			}
 		}
 	}
-	return C.int(result)
+	return int32(result)
 }
 
 // ============================================================================
 // 2. server__magic__plyrspel.c
 // ============================================================================
 
-func nox_xxx_abilGetError_4FB0B0_magic_plyrspel(a1 C.int) {
-	keyPtr := *(*(*C.char))(memmap.PtrOff(0x587000, 216380+4*uintptr(int32(a1))))
+func nox_xxx_abilGetError_4FB0B0_magic_plyrspel(a1 int32) {
+	keyPtr := *(*(*int8))(memmap.PtrOff(0x587000, 216380+4*uintptr(int32(a1))))
 	v1 := nox_strman_loadString_40F1D0(keyPtr, nil, nil, 86)
 	nox_xxx_printCentered_445490(v1)
 }
 
-func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int) C.int {
+func nox_xxx_spellGrantToPlayer_4FB550(a1p *nox_object_t, a2, a3, a4, a5 int32) int32 {
 	obj := asObjectS(a1p)
 	a1 := uintptr(unsafe.Pointer(a1p))
 	if !obj.Class().Has(object.ClassPlayer) {
@@ -166,9 +121,9 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 	v6 := int32(a2)
 	if v6 <= 0 || v6 >= 137 {
 		k, freeK := alloc.CString("AwardSpellError")
-		v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 339)
+		v8 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 339)
 		freeK()
-		nox_go_netSendLineMessage_279(C.int(a1), v8)
+		nox_go_netSendLineMessage_279(int32(a1), v8)
 		return 0
 	}
 	v7 := obj.UpdateDataPlayer()
@@ -176,9 +131,9 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 	curLvl := pInfo.SpellLvl[v6]
 	if (nox_common_gameFlags_check_40A5C0(6144) && curLvl == 3) || curLvl == 5 {
 		k, freeK := alloc.CString("MaxSpellLevel")
-		v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 351)
+		v8 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 351)
 		freeK()
-		nox_go_netSendLineMessage_279(C.int(a1), v8)
+		nox_go_netSendLineMessage_279(int32(a1), v8)
 		return 0
 	}
 	if nox_common_gameFlags_check_40A5C0(4096) {
@@ -186,9 +141,9 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		case 19, 34, 45, 46, 47, 48, 49, 117, 118, 119, 120, 121, 122, 123, 124, 125, 134:
 			if pInfo.SpellLvl[v6] != 0 {
 				k, freeK := alloc.CString("MaxSpellLevel")
-				v8 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 386)
+				v8 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 386)
 				freeK()
-				nox_go_netSendLineMessage_279(C.int(a1), v8)
+				nox_go_netSendLineMessage_279(int32(a1), v8)
 				return 0
 			}
 		}
@@ -208,9 +163,9 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		v7.Player.SpellLvl[v6] = uint32(a5)
 	}
 	pInfo = v7.Player
-	nox_xxx_playerAwardSpellProtectionCRC_56FCE0(C.int(pInfo.Prot4636), a2, C.int(pInfo.SpellLvl[v6]))
+	nox_xxx_playerAwardSpellProtectionCRC_56FCE0(int32(pInfo.Prot4636), a2, int32(pInfo.SpellLvl[v6]))
 
-	var v20 C.int
+	var v20 int32
 	if nox_xxx_spellHasFlags_424A50(int(a2), 4096) {
 		v20 = 0x2000
 	} else if nox_xxx_spellHasFlags_424A50(int(a2), 0x4000) {
@@ -219,7 +174,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		v20 = 0x20000
 	}
 	if v20 != 0 {
-		for v11 := C.int(1); v11 < 137; v11++ {
+		for v11 := int32(1); v11 < 137; v11++ {
 			if nox_xxx_spellHasFlags_424A50(int(v11), int(v20)) && nox_xxx_spellIsValid_424B50(int(v11)) {
 				pInfo = v7.Player
 				var nv uint32
@@ -239,7 +194,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 					}
 				}
 				pInfo = v7.Player
-				nox_xxx_playerAwardSpellProtectionCRC_56FCE0(C.int(pInfo.Prot4636), a2, C.int(pInfo.SpellLvl[v11]))
+				nox_xxx_playerAwardSpellProtectionCRC_56FCE0(int32(pInfo.Prot4636), a2, int32(pInfo.SpellLvl[v11]))
 			}
 		}
 	}
@@ -251,12 +206,12 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 		}
 		if !nox_common_gameFlags_check_40A5C0(4096) || v7.Player.Field4792 != 0 {
 			if v15 {
-				nox_xxx_netSendRewardNotify_4FAD50(C.int(a1), 0, C.int(a1), C.char(a2))
+				nox_xxx_netSendRewardNotify_4FAD50(int32(a1), 0, int32(a1), int8(a2))
 				if sub_419E60(a1p) == 0 {
 					for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
 						v17 := asPlayerS(i).PlayerUnit
 						if v17 != obj && v17 != nil {
-							nox_xxx_netSendRewardNotify_4FAD50(C.int(uintptr(unsafe.Pointer(v17))), 0, C.int(a1), C.char(a2))
+							nox_xxx_netSendRewardNotify_4FAD50(int32(uintptr(unsafe.Pointer(v17))), 0, int32(a1), int8(a2))
 						}
 					}
 				}
@@ -265,10 +220,10 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *C.nox_object_t, a2, a3, a4, a5 C.int
 	}
 	if nox_common_gameFlags_check_40A5C0(2048) && a3 == 1 && a4 == 1 {
 		if v7.Trade70 != nil {
-			nox_xxx_shopExit_50F4C0((*C.nox_trade_session_t)(unsafe.Pointer(v7.Trade70)))
+			nox_xxx_shopExit_50F4C0((*nox_trade_session_t)(unsafe.Pointer(v7.Trade70)))
 		}
 	}
-	nox_xxx_netSendSpellAward_4D7F90(C.int(a1), a2, C.char(a3), a4)
+	nox_xxx_netSendSpellAward_4D7F90(int32(a1), a2, int8(a3), a4)
 	return 1
 }
 
@@ -283,11 +238,11 @@ func nox_xxx_cliBuildJournalString_469BC0() {
 	}
 	v1 := int32(nox_xxx_guiFontHeightMB_43F320(nil))
 	v2 := v0.Journal
-	v12Ptr, freeV12 := alloc.New(C.int(0))
+	v12Ptr, freeV12 := alloc.New(int32(0))
 	defer freeV12()
 	i := -v1
 	for v2 != nil {
-		key := "Journal:" + GoString((*C.char)(unsafe.Pointer(&v2.EntryBuf[0])))
+		key := "Journal:" + GoString((*int8)(unsafe.Pointer(&v2.EntryBuf[0])))
 		if len(key) > 75 {
 			key = key[:75]
 		}
@@ -295,23 +250,23 @@ func nox_xxx_cliBuildJournalString_469BC0() {
 		switch v2.Field3 {
 		case 2:
 			k, freeK := alloc.CString("Journal:QuestLabel")
-			prefix = GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 56))
+			prefix = GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 56))
 			freeK()
 		case 4:
 			k, freeK := alloc.CString("Journal:CompletedLabel")
-			prefix = GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 60))
+			prefix = GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 60))
 			freeK()
 		case 8:
 			k, freeK := alloc.CString("Journal:HintLabel")
-			prefix = GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 64))
+			prefix = GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 64))
 			freeK()
 		}
 		kc, freeKC := alloc.CString(key)
-		body := GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(kc)), nil, nil, 74))
+		body := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(kc)), nil, nil, 74))
 		freeKC()
 		full := prefix + " " + body
 		wfull, freeW := alloc.CString16(full)
-		nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(wfull)), nil, v12Ptr, 240)
+		nox_xxx_drawGetStringSize_43F840(nil, (*uint16)(unsafe.Pointer(wfull)), nil, v12Ptr, 240)
 		freeW()
 		i += v1 + int32(*v12Ptr)
 		v2 = v2.Next
@@ -323,7 +278,7 @@ func nox_xxx_cliBuildJournalString_469BC0() {
 	}
 }
 
-func nox_xxx_guiDrawJournal_469D40(xLeft, yTop, a3 C.int) {
+func nox_xxx_guiDrawJournal_469D40(xLeft, yTop, a3 int32) {
 	v3 := AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576)))
 	v4 := int32(yTop) - int32(a3)
 	if v3 == nil {
@@ -339,10 +294,10 @@ func nox_xxx_guiDrawJournal_469D40(xLeft, yTop, a3 C.int) {
 		v5 = next
 	}
 	v14 := int32(nox_xxx_guiFontHeightMB_43F320(nil))
-	v15Ptr, freeV15 := alloc.New(C.int(0))
+	v15Ptr, freeV15 := alloc.New(int32(0))
 	defer freeV15()
 	for v5 != nil {
-		key := "Journal:" + GoString((*C.char)(unsafe.Pointer(&v5.EntryBuf[0])))
+		key := "Journal:" + GoString((*int8)(unsafe.Pointer(&v5.EntryBuf[0])))
 		var v8 uint32
 		var prefix string
 		switch v5.Field3 {
@@ -351,31 +306,31 @@ func nox_xxx_guiDrawJournal_469D40(xLeft, yTop, a3 C.int) {
 		case 2:
 			v8 = *memmap.PtrUint32(0x85B3FC, 940)
 			k, freeK := alloc.CString("Journal:QuestLabel")
-			prefix = GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 135))
+			prefix = GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 135))
 			freeK()
 		case 4:
 			v8 = *memmap.PtrUint32(0x85B3FC, 956)
 			k, freeK := alloc.CString("Journal:CompletedLabel")
-			prefix = GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 140))
+			prefix = GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 140))
 			freeK()
 		case 8:
 			v8 = uint32(nox_color_yellow_2589772)
 			k, freeK := alloc.CString("Journal:HintLabel")
-			prefix = GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 145))
+			prefix = GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 145))
 			freeK()
 		default:
 			v8 = uint32(dword_8531A0_2572)
 		}
 		kc, freeKC := alloc.CString(key)
-		body := GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(kc)), nil, nil, 155))
+		body := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(kc)), nil, nil, 155))
 		freeKC()
 		full := prefix + " " + body
 		wfull, freeW := alloc.CString16(full)
-		nox_xxx_drawGetStringSize_43F840(nil, (*C.wchar2_t)(unsafe.Pointer(wfull)), nil, v15Ptr, 240)
+		nox_xxx_drawGetStringSize_43F840(nil, (*uint16)(unsafe.Pointer(wfull)), nil, v15Ptr, 240)
 		v13 := int32(*v15Ptr) + v4
 		if v13 > int32(yTop) {
 			nox_xxx_drawSetTextColor_434390(int(v8))
-			nox_xxx_drawStringWrap_43FAF0(nil, (*C.wchar2_t)(unsafe.Pointer(wfull)), int(xLeft+10), int(v4), 240, 0)
+			nox_xxx_drawStringWrap_43FAF0(nil, (*uint16)(unsafe.Pointer(wfull)), int(xLeft+10), int(v4), 240, 0)
 		}
 		freeW()
 		v4 = v13 + v14
@@ -390,7 +345,7 @@ func nox_xxx_guiDrawJournal_469D40(xLeft, yTop, a3 C.int) {
 // 4. client__audio__audevent.c
 // ============================================================================
 
-func sub_451CF0(a1 *C.uint32_t) C.int {
+func sub_451CF0(a1 *uint32) int32 {
 	inst := (*soundInstance)(unsafe.Pointer(a1))
 	v1 := inst.Event
 	result := int32(inst.Remaining)
@@ -409,7 +364,7 @@ func sub_451CF0(a1 *C.uint32_t) C.int {
 		}
 		v9 := int32(inst.Index)
 		inst.Remaining--
-		return sub_4BD710(C.int(uintptr(inst.Samples[v9])))
+		return sub_4BD710(int32(uintptr(inst.Samples[v9])))
 	} else if (v3 & 1) != 0 {
 		if v1.Field60 != 0 {
 			v4 := int32(inst.LoopCount) + 1
@@ -420,17 +375,17 @@ func sub_451CF0(a1 *C.uint32_t) C.int {
 		}
 		return sub_451CA0(a1)
 	}
-	return C.int(result)
+	return int32(result)
 }
 
-func sub_451DC0(a1 C.int) C.int {
+func sub_451DC0(a1 int32) int32 {
 	inst := (*soundInstance)(unsafe.Pointer(uintptr(uint32(a1))))
 	v1 := inst.Event
 	result := int32(inst.Count)
 	v3 := uint32(v1.Mode)
 	if result != 0 {
 		if v1.Field68 < 0x21 {
-			return C.int(result)
+			return int32(result)
 		}
 		sub_451F90(a1)
 	}
@@ -441,18 +396,18 @@ func sub_451DC0(a1 C.int) C.int {
 		}
 		res := int32(v1.Count)
 		for i := int32(0); i < res; i++ {
-			sub_451F30(a1, C.int(i))
+			sub_451F30(a1, int32(i))
 			res = int32(v1.Count)
 		}
-		return C.int(res)
+		return int32(res)
 	} else if (v3 & 2) != 0 {
-		v6 := C.int(nox_common_randomIntMinMax_415FF0(0, int(int32(v1.Count)-1), nil, 536))
+		v6 := int32(nox_common_randomIntMinMax_415FF0(0, int(int32(v1.Count)-1), nil, 536))
 		return sub_451F30(a1, v6)
 	}
 	return sub_451F30(a1, 0)
 }
 
-func sub_452580(a1 *C.uint32_t) C.int {
+func sub_452580(a1 *uint32) int32 {
 	inst := (*soundInstance)(unsafe.Pointer(a1))
 	v1 := inst.Event
 	if v1.Count == 0 {
@@ -460,22 +415,22 @@ func sub_452580(a1 *C.uint32_t) C.int {
 	}
 	v3 := inst.Priority
 	inst.LoopCount = 0
-	r := (*C.nox_audio_voice_t)(unsafe.Pointer(sub_452810(C.int(v1.Priority+v3), 0)))
+	r := (*nox_audio_voice_t)(unsafe.Pointer(sub_452810(int32(v1.Priority+v3), 0)))
 	inst.Voice = unsafe.Pointer(r)
 	if r != nil {
-		v4 := C.int(nox_common_randomIntMinMax_415FF0(int(v1.Field76), int(v1.Field80), nil, 1482))
+		v4 := int32(nox_common_randomIntMinMax_415FF0(int(v1.Field76), int(v1.Field80), nil, 1482))
 		sub_486320(unsafe.Pointer(&r.field_16[8]), int(v4+100))
-		sub_4BDB20(C.int(uintptr(unsafe.Pointer(r))))
-		r.field_152 = C.uint32_t(uintptr(unsafe.Pointer(inst)))
-		r.field_140 = unsafe.Pointer(C.sub_452770)
-		r.field_144 = unsafe.Pointer(C.sub_4526F0)
-		r.field_148 = unsafe.Pointer(C.sub_4526D0)
+		sub_4BDB20(int32(uintptr(unsafe.Pointer(r))))
+		r.field_152 = uint32(uintptr(unsafe.Pointer(inst)))
+		r.field_140 = cptr_sub_452770
+		r.field_144 = cptr_sub_4526F0
+		r.field_148 = cptr_sub_4526D0
 		inst.State = 1
 		r.field_112 = unsafe.Pointer(&inst.Timers)
 		if (v1.Mode & 8) != 0 {
 			v5 := int32(nox_common_randomIntMinMax_415FF0(int(int32(v1.Field68)), int(int32(v1.Field72)), nil, 1497))
 			if v5 > 33 {
-				sub_452690(C.int(uintptr(unsafe.Pointer(inst))), C.longlong(v5), 1)
+				sub_452690(int32(uintptr(unsafe.Pointer(inst))), int64(v5), 1)
 			}
 		}
 		return 1
@@ -483,14 +438,13 @@ func sub_452580(a1 *C.uint32_t) C.int {
 	return 0
 }
 
-//export sub_452770
-func sub_452770(a1 *C.uint32_t) C.int {
-	voice := (*C.nox_audio_voice_t)(unsafe.Pointer(a1))
+func sub_452770(a1 *uint32) int32 {
+	voice := (*nox_audio_voice_t)(unsafe.Pointer(a1))
 	inst := (*soundInstance)(unsafe.Pointer(uintptr(voice.field_152)))
-	v1 := (*C.uint32_t)(unsafe.Pointer(inst))
+	v1 := (*uint32)(unsafe.Pointer(inst))
 	v2 := sub_451CF0(v1)
 	if inst.Event.Field72 < 0x21 {
-		sub_4BDB90(voice, (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(v2)))))
+		sub_4BDB90(voice, (*uint32)(unsafe.Pointer(uintptr(uint32(v2)))))
 		return 0
 	}
 	sub_4BDB90(voice, nil)
@@ -498,7 +452,7 @@ func sub_452770(a1 *C.uint32_t) C.int {
 	if (v4.Mode&8) == 0 || v2 != 0 || inst.Field568 != 0 {
 		v5 := uint32(nox_common_randomIntMinMax_415FF0(int(int32(v4.Field68)), int(int32(v4.Field72)), nil, 706))
 		if v5 < 0x21 {
-			sub_4BDB90(voice, (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(v2)))))
+			sub_4BDB90(voice, (*uint32)(unsafe.Pointer(uintptr(uint32(v2)))))
 			return 0
 		}
 		inst.Delay = v5
@@ -511,86 +465,86 @@ func sub_452770(a1 *C.uint32_t) C.int {
 // 5. client__gui__guivote.c
 // ============================================================================
 
-func sub_48CB10(a1 C.int) *C.uint32_t {
-	v25 := C.int(0)
-	C.nox_go_window_call_94_279(C.int(dword_5d4594_1197316), 16399, 0, 0)
-	C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16399, 0, 0)
-	dword_5d4594_1197308 = C.uint32_t(a1)
+func sub_48CB10(a1 int32) *uint32 {
+	v25 := int32(0)
+	nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16399, 0, 0)
+	nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16399, 0, 0)
+	dword_5d4594_1197308 = uint32(a1)
 	switch a1 {
 	case 4:
 		if dword_8531A0_2576 != 0 && AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).Field4792 == 0 {
 			k1, free1 := alloc.CString("GUIVote.c:NotAllowedVote")
-			v24 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k1)), nil, nil, 452)
+			v24 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 452)
 			free1()
 			k2, free2 := alloc.CString("guiquit.c:Vote")
-			v2 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k2)), nil, nil, 451)
+			v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 451)
 			free2()
-			return (*C.uint32_t)(nox_xxx_dialogMsgBoxCreate_449A10(nil, v2, v24, 33, nil, nil))
+			return (*uint32)(nox_xxx_dialogMsgBoxCreate_449A10(nil, v2, v24, 33, nil, nil))
 		}
-		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197316))), 1)
-		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197320))), 0)
-		v3 := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))), 4301)
+		nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197316))), 1)
+		nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197320))), 0)
+		v3 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))), 4301)
 		k, freeK := alloc.CString("SelectVoteTopic")
-		v4 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 465)
+		v4 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 465)
 		freeK()
-		sub_46AEE0(C.int(uintptr(unsafe.Pointer(v3))), C.int(uintptr(unsafe.Pointer(v4))))
+		sub_46AEE0(int32(uintptr(unsafe.Pointer(v3))), int32(uintptr(unsafe.Pointer(v4))))
 
 		k1, free1 := alloc.CString("VoteTopicLabel")
-		s1 := GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k1)), nil, nil, 468))
+		s1 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 468))
 		free1()
 		k2, free2 := alloc.CString("VoteResetServer")
-		s2 := GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k2)), nil, nil, 470))
+		s2 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 470))
 		free2()
 		w1, freeW1 := alloc.CString16(s1 + " " + s2)
-		C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16397, C.int(uintptr(unsafe.Pointer(w1))), 4)
+		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(w1))), 4)
 		freeW1()
 
 		k3, free3 := alloc.CString("VoteTopicLabel")
-		s3 := GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k3)), nil, nil, 474))
+		s3 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k3)), nil, nil, 474))
 		free3()
 		k4, free4 := alloc.CString("VoteKickPlayer")
-		s4 := GoWString(nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k4)), nil, nil, 476))
+		s4 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k4)), nil, nil, 476))
 		free4()
 		w2, freeW2 := alloc.CString16(s3 + " " + s4)
-		C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16397, C.int(uintptr(unsafe.Pointer(w2))), 4)
+		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(w2))), 4)
 		freeW2()
 
-		return (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
+		return (*uint32)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
 	case 2:
-		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197316))), 1)
-		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197320))), 0)
-		v9 := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))), 4301)
+		nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197316))), 1)
+		nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197320))), 0)
+		v9 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))), 4301)
 		k1, free1 := alloc.CString("Vote:ResetQuest")
-		v10 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k1)), nil, nil, 491)
+		v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 491)
 		free1()
-		sub_46AEE0(C.int(uintptr(unsafe.Pointer(v9))), C.int(uintptr(unsafe.Pointer(v10))))
+		sub_46AEE0(int32(uintptr(unsafe.Pointer(v9))), int32(uintptr(unsafe.Pointer(v10))))
 
 		k2, free2 := alloc.CString("WindowDir:Yes")
-		v11 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k2)), nil, nil, 495)
+		v11 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 495)
 		free2()
-		C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16397, C.int(uintptr(unsafe.Pointer(v11))), 4)
+		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(v11))), 4)
 
 		k3, free3 := alloc.CString("WindowDir:No")
-		v12 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k3)), nil, nil, 498)
+		v12 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k3)), nil, nil, 498)
 		free3()
-		C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16397, C.int(uintptr(unsafe.Pointer(v12))), 4)
+		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(v12))), 4)
 
 		if dword_5d4594_1197332 == 1 {
-			C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16403, 0, 0)
+			nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16403, 0, 0)
 		} else {
-			C.nox_go_window_call_94_279(C.int(dword_5d4594_1197320), 16403, 1, 0)
+			nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16403, 1, 0)
 		}
-		return (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
+		return (*uint32)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
 	case 0, 1, 3:
-		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197316))), 0)
-		nox_window_set_hidden((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197320))), 1)
-		v13 := nox_xxx_wndGetChildByID_46B0C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))), 4301)
+		nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197316))), 0)
+		nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197320))), 1)
+		v13 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))), 4301)
 		k, freeK := alloc.CString("VoteKickPlayer")
-		v14 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 520)
+		v14 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 520)
 		freeK()
-		sub_46AEE0(C.int(uintptr(unsafe.Pointer(v13))), C.int(uintptr(unsafe.Pointer(v14))))
+		sub_46AEE0(int32(uintptr(unsafe.Pointer(v13))), int32(uintptr(unsafe.Pointer(v14))))
 		if nox_xxx_getTeamCounter_417DD0() != 0 {
-			v15 := (*server.ObjectTeam)(unsafe.Pointer(nox_xxx_objGetTeamByNetCode_418C80(C.int(nox_player_netCode_85319C))))
+			v15 := (*server.ObjectTeam)(unsafe.Pointer(nox_xxx_objGetTeamByNetCode_418C80(int32(nox_player_netCode_85319C))))
 			v16 := asTeam(nox_xxx_getTeamByID_418AB0(int(v15.ID)))
 			if v16 != nil {
 				teamID := byte(v16.IDVal)
@@ -599,14 +553,14 @@ func sub_48CB10(a1 C.int) *C.uint32_t {
 					ip := uintptr(unsafe.Pointer(i))
 					if ip != uintptr(dword_8531A0_2576) {
 						pl := asPlayerS(i)
-						v18 := nox_xxx_objGetTeamByNetCode_418C80(C.int(pl.NetCodeVal))
-						if v18 != nil && nox_xxx_teamCompare2_419180(unsafe.Pointer(v18), C.uchar(teamID)) != 0 {
+						v18 := nox_xxx_objGetTeamByNetCode_418C80(int32(pl.NetCodeVal))
+						if v18 != nil && nox_xxx_teamCompare2_419180(unsafe.Pointer(v18), uint8(teamID)) != 0 {
 							col := *memmap.PtrUint32(0x587000, 156400+8*uintptr(teamID%10))
-							name := (*C.wchar2_t)(unsafe.Pointer(&pl.NameFinal[0]))
-							C.nox_go_window_call_94_279(C.int(dword_5d4594_1197316), 16397, C.int(uintptr(unsafe.Pointer(name))), C.int(col))
+							name := (*uint16)(unsafe.Pointer(&pl.NameFinal[0]))
+							nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16397, int32(uintptr(unsafe.Pointer(name))), int32(col))
 							for v19 := int32(0); v19 < int32(dword_5d4594_1197324); v19++ {
-								if nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&voters[v19][0])), name) == 0 {
-									C.nox_go_window_call_94_279(C.int(dword_5d4594_1197316), 16405, v25, 0)
+								if nox_wcscmp((*uint16)(unsafe.Pointer(&voters[v19][0])), name) == 0 {
+									nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16405, v25, 0)
 								}
 							}
 							v25++
@@ -619,30 +573,30 @@ func sub_48CB10(a1 C.int) *C.uint32_t {
 			for j := nox_common_playerInfoGetFirst_416EA0(); j != nil; j = nox_common_playerInfoGetNext_416EE0(j) {
 				jp := uintptr(unsafe.Pointer(j))
 				if jp != uintptr(dword_8531A0_2576) {
-					name := (*C.wchar2_t)(unsafe.Pointer(&asPlayerS(j).NameFinal[0]))
-					C.nox_go_window_call_94_279(C.int(dword_5d4594_1197316), 16397, C.int(uintptr(unsafe.Pointer(name))), 4)
+					name := (*uint16)(unsafe.Pointer(&asPlayerS(j).NameFinal[0]))
+					nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16397, int32(uintptr(unsafe.Pointer(name))), 4)
 					for v22 := int32(0); v22 < int32(dword_5d4594_1197324); v22++ {
-						if nox_wcscmp((*C.wchar2_t)(unsafe.Pointer(&voters[v22][0])), name) == 0 {
-							C.nox_go_window_call_94_279(C.int(dword_5d4594_1197316), 16405, v25, 0)
+						if nox_wcscmp((*uint16)(unsafe.Pointer(&voters[v22][0])), name) == 0 {
+							nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16405, v25, 0)
 						}
 					}
 					v25++
 				}
 			}
 		}
-		return (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
+		return (*uint32)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
 	}
-	return (*C.uint32_t)(unsafe.Pointer(uintptr(uint32(a1))))
+	return (*uint32)(unsafe.Pointer(uintptr(uint32(a1))))
 }
 
 // ============================================================================
 // 6. common__system__team.c
 // ============================================================================
 
-func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.int) {
+func nox_xxx_createAtImpl_4191D0(a1 uint8, a2p unsafe.Pointer, a3, a4, a5 int32) {
 	if dword_5d4594_527660 == 0 {
 		k, freeK := alloc.CString("GameBall")
-		dword_5d4594_527660 = C.uint32_t(nox_xxx_getNameId_4E3AA0((*C.char)(unsafe.Pointer(k))))
+		dword_5d4594_527660 = uint32(nox_xxx_getNameId_4E3AA0((*int8)(unsafe.Pointer(k))))
 		freeK()
 	}
 	a2t := (*server.ObjectTeam)(a2p)
@@ -655,7 +609,7 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 			return
 		}
 	} else {
-		v6c = nox_xxx_teamCreate_4186D0(C.char(a1))
+		v6c = nox_xxx_teamCreate_4186D0(int8(a1))
 	}
 	v6 := asTeam(v6c)
 	teamID := v6.IDVal
@@ -663,9 +617,9 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 	a2t.Field0 = v6.Field44
 	v6.Field44 = uint32(uintptr(a2p))
 	if uint32(a4) == uint32(nox_player_netCode_85319C) {
-		sub_455E70(C.uchar(teamID))
+		sub_455E70(uint8(teamID))
 	}
-	v24, freeV24 := alloc.New([128]C.wchar2_t{})
+	v24, freeV24 := alloc.New([128]uint16{})
 	defer freeV24()
 	if nox_common_gameFlags_check_40A5C0(1) {
 		if nox_common_gameFlags_check_40A5C0(0x2000) {
@@ -673,12 +627,12 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 			v8 := nox_common_playerInfoGetByID_417040(int(a4))
 			if v8 != nil {
 				if nox_common_gameFlags_check_40A5C0(0x8000) {
-					sub_425ED0(C.int(uintptr(unsafe.Pointer(v8))), 1)
+					sub_425ED0(int32(uintptr(unsafe.Pointer(v8))), 1)
 				}
 				if v7 != nil && v7.Class().Has(object.ClassPlayer) {
 					if a5 == 1 && !nox_xxx_CheckGameplayFlags_417DA0(2) && nox_common_gameFlags_check_40A5C0(128) {
-						v21, freeV21 := alloc.New(C.float2{})
-						sub_4ED970(50.0, (*C.float2)(unsafe.Pointer(&AsObjectP(v6.Field_72).PosVec)), v21)
+						v21, freeV21 := alloc.New(float2{})
+						sub_4ED970(50.0, (*float2)(unsafe.Pointer(&AsObjectP(v6.Field_72).PosVec)), v21)
 						nox_xxx_unitMove_4E7010(asObjectC(v7), v21)
 						freeV21()
 					}
@@ -686,12 +640,12 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 					if v9 != nil {
 						if nox_common_gameFlags_check_40A5C0(4096) {
 							k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
-							v10 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1848)
+							v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1848)
 							freeK()
 							nox_go_swprintf_1_279(&v24[0], v10, unsafe.Pointer(&v9.NameFinal[0]))
 						} else {
 							k, freeK := alloc.CString("NewMember")
-							v11 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1850)
+							v11 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1850)
 							freeK()
 							nox_go_swprintf_2_279(&v24[0], v11, unsafe.Pointer(&v9.NameFinal[0]), unsafe.Pointer(v6c))
 						}
@@ -704,8 +658,8 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 				v13 := uint32(v6.IDVal)
 				pkt, freePkt := alloc.New(teamMemberPacket{})
 				*pkt = teamMemberPacket{teamCommand: makeTeamCommand(1, v13), Member: uint16(a4), TypeID: v12}
-				sub_4571A0(a4, C.int(v13))
-				nox_xxx_netSendPacket1_4E5390(159, C.int(uintptr(unsafe.Pointer(pkt))), C.int(unsafe.Sizeof(*pkt)), 0, 1)
+				sub_4571A0(a4, int32(v13))
+				nox_xxx_netSendPacket1_4E5390(159, int32(uintptr(unsafe.Pointer(pkt))), int32(unsafe.Sizeof(*pkt)), 0, 1)
 				freePkt()
 			}
 		}
@@ -716,12 +670,12 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 			if v15 != nil {
 				if nox_common_gameFlags_check_40A5C0(4096) {
 					k, freeK := alloc.CString("GeneralPrint:PlayerJoinQuest")
-					v16 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1889)
+					v16 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1889)
 					freeK()
 					nox_go_swprintf_1_279(&v24[0], v16, unsafe.Pointer(&v15.NameFinal[0]))
 				} else {
 					k, freeK := alloc.CString("NewMember")
-					v17 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1891)
+					v17 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1891)
 					freeK()
 					nox_go_swprintf_2_279(&v24[0], v17, unsafe.Pointer(&v15.NameFinal[0]), unsafe.Pointer(v6c))
 				}
@@ -741,8 +695,8 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 		}
 	}
 	pIdx := (*server.PlayerUpdateData)(v18.UpdateData).Player.PlayerInd
-	sub_4D97E0(C.int(pIdx))
-	sub_4E8110(C.int(pIdx))
+	sub_4D97E0(int32(pIdx))
+	sub_4E8110(int32(pIdx))
 	nox_xxx_monsterMarkUpdate_4E8020(asObjectC(v18))
 	for i := v18.Field129; i != nil; i = i.Field128 {
 		if (uint32(i.ObjClass) & 6) != 0 {
@@ -755,13 +709,13 @@ func nox_xxx_createAtImpl_4191D0(a1 C.uchar, a2p unsafe.Pointer, a3, a4, a5 C.in
 // 7. client__gui__gadgets__listbox.c
 // ============================================================================
 
-func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C.int, opts *C.nox_scrollListBox_data) *C.nox_window {
-	draw := (*C.nox_window_data)(intPtr(a7))
+func nox_gui_newScrollListBox_4A4310(a1p *nox_window, a2, a3, a4, a5, a6, a7 int32, opts *nox_scrollListBox_data) *nox_window {
+	draw := (*nox_window_data)(intPtr(a7))
 	a8p := uintptr(unsafe.Pointer(opts))
 	v21 := false
 	fh := int32(nox_xxx_guiFontHeightMB_43F320(draw.font))
 	if int32(opts.line_height) < fh {
-		opts.line_height = C.uint16_t(nox_xxx_guiFontHeightMB_43F320(draw.font))
+		opts.line_height = uint16(nox_xxx_guiFontHeightMB_43F320(draw.font))
 	}
 	if draw.text[0] != 0 {
 		v21 = true
@@ -769,8 +723,8 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 	if (draw.style & 0x20) == 0 {
 		return nil
 	}
-	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(C.nox_xxx_wndListboxProcPre_4A30D0))
-	nox_xxx_wndListboxInit_4A3C00(C.int(uintptr(unsafe.Pointer(v8))), C.int(a8p))
+	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndListboxProcPre_4A30D0))
+	nox_xxx_wndListboxInit_4A3C00(int32(uintptr(unsafe.Pointer(v8))), int32(a8p))
 	if v8 == nil {
 		return nil
 	}
@@ -779,36 +733,36 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 		draw.win = v8
 	}
 	nox_gui_windowCopyDrawData_46AF80(v8, unsafe.Pointer(draw))
-	v9 := alloc.AllocPinned(uintptr(uint32(opts.count)), C.sizeof_nox_scrollListBox_item)
-	opts.items = (*C.nox_scrollListBox_item)(v9)
+	v9 := alloc.AllocPinned(uintptr(uint32(opts.count)), sizeof_nox_scrollListBox_item)
+	opts.items = (*nox_scrollListBox_item)(v9)
 	if v9 == nil {
 		return nil
 	}
 	v10 := int32(a6)
-	opts.field_13_0 = C.uint16_t(a6)
+	opts.field_13_0 = uint16(a6)
 	if v21 {
-		opts.field_13_0 -= C.uint16_t(nox_xxx_guiFontHeightMB_43F320(draw.font))
+		opts.field_13_0 -= uint16(nox_xxx_guiFontHeightMB_43F320(draw.font))
 	}
 	v11 := opts.field_4
 	opts.field_13_1 = 0
-	opts.field_12 = (*C.uint32_t)(intPtr(-1))
+	opts.field_12 = (*uint32)(intPtr(-1))
 	opts.field_11_1 = 0
 	opts.field_11_0 = 0
 	opts.field_10 = 0
 	if v11 != 0 {
 		v12 := alloc.AllocPinned(uintptr(uint32(opts.count)), 4)
-		opts.field_12 = (*C.uint32_t)(v12)
+		opts.field_12 = (*uint32)(v12)
 		if v12 == nil {
 			alloc.FreePinned(unsafe.Pointer(opts.items))
 			return nil
 		}
-		C.memset(v12, 0xFF, C.size_t(4*int32(opts.count)))
+		cMemset(v12, 0xFF, uint32(4*int32(opts.count)))
 		v10 = int32(a6)
 	}
 	if opts.field_3 != 0 {
 		slider, freeSlider := alloc.New(gui.SliderData{})
 		defer freeSlider()
-		control, freeControl := alloc.New(C.nox_window_data{})
+		control, freeControl := alloc.New(nox_window_data{})
 		defer freeControl()
 		v26 := uint32(a2) & 0xFFFFEFEF
 		v15 := int32(nox_xxx_guiFontHeightMB_43F320(draw.font))
@@ -817,17 +771,17 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 			v22 = v15 + 1
 			v10 = v10 - v15 - 1
 		}
-		*control = C.nox_window_data{}
+		*control = nox_window_data{}
 		var v23 int32
 		if int8(v8.flags) >= 0 {
-			control.bg_color = C.uint32_t(nox_color_black_2650656)
-			control.dis_color = C.uint32_t(nox_color_black_2650656)
-			control.en_color = C.uint32_t(nox_color_orange_2614256)
-			control.hl_color = C.uint32_t(nox_color_white_2523948)
-			control.sel_color = C.uint32_t(nox_color_yellow_2589772)
-			control.text_color = C.uint32_t(nox_color_orange_2614256)
+			control.bg_color = uint32(nox_color_black_2650656)
+			control.dis_color = uint32(nox_color_black_2650656)
+			control.en_color = uint32(nox_color_orange_2614256)
+			control.hl_color = uint32(nox_color_white_2523948)
+			control.sel_color = uint32(nox_color_yellow_2589772)
+			control.text_color = uint32(nox_color_orange_2614256)
 			k, freeK := alloc.CString("WindowDir:Up")
-			v16 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1483)
+			v16 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1483)
 			freeK()
 			nox_wcscpy(&control.text[0], v16)
 			v23 = 10
@@ -835,7 +789,7 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 			loadImg := func(name string) unsafe.Pointer {
 				k, freeK := alloc.CString(name)
 				defer freeK()
-				return unsafe.Pointer(nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))
+				return unsafe.Pointer(nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(k))))
 			}
 			control.bg_image = loadImg("DefaultLBUpButton")
 			control.hl_image = loadImg("DefaultLBUpButtonLit")
@@ -844,28 +798,28 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 			control.en_image = nil
 			v23 = 13
 		}
-		v17 := C.int(v26 | 9)
+		v17 := int32(v26 | 9)
 		control.win = v8
 		control.style = 1
-		opts.field_7 = unsafe.Pointer(nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, C.int(v22), 10, C.int(v23), control))
+		opts.field_7 = unsafe.Pointer(nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, int32(v22), 10, int32(v23), control))
 
-		*control = C.nox_window_data{}
+		*control = nox_window_data{}
 		if int8(v8.flags) >= 0 {
-			control.bg_color = C.uint32_t(nox_color_black_2650656)
-			control.dis_color = C.uint32_t(nox_color_black_2650656)
-			control.en_color = C.uint32_t(nox_color_orange_2614256)
-			control.hl_color = C.uint32_t(nox_color_white_2523948)
-			control.sel_color = C.uint32_t(nox_color_yellow_2589772)
-			control.text_color = C.uint32_t(nox_color_orange_2614256)
+			control.bg_color = uint32(nox_color_black_2650656)
+			control.dis_color = uint32(nox_color_black_2650656)
+			control.en_color = uint32(nox_color_orange_2614256)
+			control.hl_color = uint32(nox_color_white_2523948)
+			control.sel_color = uint32(nox_color_yellow_2589772)
+			control.text_color = uint32(nox_color_orange_2614256)
 			k, freeK := alloc.CString("WindowDir:Down")
-			v18 := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, nil, 1519)
+			v18 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1519)
 			freeK()
 			nox_wcscpy(&control.text[0], v18)
 		} else {
 			loadImg := func(name string) unsafe.Pointer {
 				k, freeK := alloc.CString(name)
 				defer freeK()
-				return unsafe.Pointer(nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))
+				return unsafe.Pointer(nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(k))))
 			}
 			control.bg_image = loadImg("DefaultLBDownButton")
 			control.hl_image = loadImg("DefaultLBDownButtonLit")
@@ -875,22 +829,22 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 		}
 		control.style = 1
 		control.win = v8
-		opts.field_8 = unsafe.Pointer(nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, C.int(v22+v10-v23), 10, C.int(v23), control))
+		opts.field_8 = unsafe.Pointer(nox_gui_newButtonOrCheckbox_4A91A0(v8, v17, a5-10, int32(v22+v10-v23), 10, int32(v23), control))
 
-		*control = C.nox_window_data{}
+		*control = nox_window_data{}
 		var v19 int32
 		if int8(v8.flags) >= 0 {
-			control.bg_color = C.uint32_t(nox_color_black_2650656)
-			control.dis_color = C.uint32_t(nox_color_black_2650656)
-			control.hl_color = C.uint32_t(nox_color_black_2650656)
-			control.en_color = C.uint32_t(nox_color_orange_2614256)
-			control.sel_color = C.uint32_t(nox_color_orange_2614256)
+			control.bg_color = uint32(nox_color_black_2650656)
+			control.dis_color = uint32(nox_color_black_2650656)
+			control.hl_color = uint32(nox_color_black_2650656)
+			control.en_color = uint32(nox_color_orange_2614256)
+			control.sel_color = uint32(nox_color_orange_2614256)
 			v19 = 10
 		} else {
 			loadImg := func(name string) unsafe.Pointer {
 				k, freeK := alloc.CString(name)
 				defer freeK()
-				return unsafe.Pointer(nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(k))))
+				return unsafe.Pointer(nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(k))))
 			}
 			control.bg_image = loadImg("DefaultSliderThumb")
 			control.hl_image = loadImg("DefaultSliderThumbLit")
@@ -901,9 +855,9 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 		}
 		control.style = 8
 		control.win = v8
-		opts.field_9 = unsafe.Pointer(nox_gui_newSlider_4B4EE0(C.int(v8p), v17, a5-C.int(v19), C.int(v22+v23), C.int(v19), C.int(v10-2*v23), (*C.uint32_t)(unsafe.Pointer(control)), (*C.float)(unsafe.Pointer(slider))))
+		opts.field_9 = unsafe.Pointer(nox_gui_newSlider_4B4EE0(int32(v8p), v17, a5-int32(v19), int32(v22+v23), int32(v19), int32(v10-2*v23), (*uint32)(unsafe.Pointer(control)), (*float32)(unsafe.Pointer(slider))))
 	}
-	data := nativeAlloc[C.nox_scrollListBox_data]()
+	data := nativeAlloc[nox_scrollListBox_data]()
 	*data = *opts
 	v8.widget_data = unsafe.Pointer(data)
 	return v8
@@ -913,18 +867,18 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 // 8. server__mapgen__generate__populate.c
 // ============================================================================
 
-func nox_go_swprintf_1_279(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) {
+func nox_go_swprintf_1_279(dst *uint16, fmt *uint16, a1 unsafe.Pointer) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
 }
 
-func nox_go_swprintf_2_279(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) {
+func nox_go_swprintf_2_279(dst *uint16, fmt *uint16, a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2)
 }
 
-func nox_go_netSendLineMessage_279(a1 C.int, msg *C.wchar2_t) {
+func nox_go_netSendLineMessage_279(a1 int32, msg *uint16) {
 	nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(a1)), msg)
 }
 
-func nox_go_printToAll_279(a1 C.int, msg *C.wchar2_t) {
+func nox_go_printToAll_279(a1 int32, msg *uint16) {
 	nox_xxx_printToAll_4D9FD0(int8(a1), msg)
 }

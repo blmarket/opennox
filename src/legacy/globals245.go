@@ -1,14 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-#include "defs.h"
-extern uint32_t dword_5d4594_1045424;
-extern uint32_t dword_5d4594_1045432;
-extern uint32_t dword_5d4594_1045436;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -20,7 +11,6 @@ import (
 // the records of the drawables, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-//export sub_451970
 func sub_451970() {
 	// Frees the sounds: stops the sounds of the list (back to their free list), frees the ones of
 	// the flag 1 (sub_452230), then the sample cache of the sounds (at 1045424) and their free list
@@ -28,29 +18,28 @@ func sub_451970() {
 	sub_4521F0()
 	sub_452230()
 	if dword_5d4594_1045424 != 0 {
-		sub_4BD3C0((*C.nox_audio_sample_cache_t)(intPtr(C.int(dword_5d4594_1045424))))
+		sub_4BD3C0((*nox_audio_sample_cache_t)(intPtr(int32(dword_5d4594_1045424))))
 		dword_5d4594_1045424 = 0
 	}
 	if dword_5d4594_1045436 != 0 {
-		sub_4BD2D0(intPtr(C.int(dword_5d4594_1045436)))
+		sub_4BD2D0(intPtr(int32(dword_5d4594_1045436)))
 		dword_5d4594_1045436 = 0
 	}
 	dword_5d4594_1045432 = 0
 }
 
-//export sub_4BD340
-func sub_4BD340(a1, a2, a3, a4 C.int) *C.nox_audio_sample_cache_t {
+func sub_4BD340(a1, a2, a3, a4 int32) *nox_audio_sample_cache_t {
 	// A new (zeroed) sample cache of a1 (at 0) and of the size a4 (at 24), of its free lists of the
 	// data chunks of a4+24 bytes (at 4, of a2 divided by them, signed) and of a3 sample entries of
 	// 84 bytes (at 8), and of its list (at 12) cleared. Of none (freed) if either of its free lists
 	// fails.
 	// (As words: the value a1 at 0 is of no pointer.)
-	cache := nativeAlloc[C.nox_audio_sample_cache_t]()
+	cache := nativeAlloc[nox_audio_sample_cache_t]()
 	cache.field_0 = intPtr(a1)
-	cache.field_24 = C.uint32_t(a4)
+	cache.field_24 = uint32(a4)
 	cache.field_4 = unsafe.Pointer(sub_4BD280(a2/(a4+24), a4+24))
 	cache.field_8 = unsafe.Pointer(sub_4BD280(a3, 84))
-	nox_common_list_clear_425760((*C.nox_list_item_t)(unsafe.Pointer(&cache.list)))
+	nox_common_list_clear_425760((*nox_list_item_t)(unsafe.Pointer(&cache.list)))
 	if cache.field_4 != nil && cache.field_8 != nil {
 		return cache
 	}
@@ -58,8 +47,7 @@ func sub_4BD340(a1, a2, a3, a4 C.int) *C.nox_audio_sample_cache_t {
 	return nil
 }
 
-//export sub_44C7B0
-func sub_44C7B0(a1 C.int) {
+func sub_44C7B0(a1 int32) {
 	// Frees the images of the 55 rows (of 66 words) at 52 of the record a1: of their words 0 to
 	// 53, their tables of the images at 4 (nox_xxx_draw_44C780), and themselves, if any.
 	type drawItem struct {

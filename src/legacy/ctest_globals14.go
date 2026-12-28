@@ -2,24 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME2_3.h"
-#include "GAME4.h"
-#include "GAME4_2.h"
-#include "GAME5_2.h"
-extern uint32_t dword_5d4594_1305788;
-extern uint32_t dword_5d4594_2516352;
-extern uint32_t dword_5d4594_741332;
-extern uint32_t dword_5d4594_531652;
-extern uint32_t dword_5d4594_531656;
-extern uint32_t dword_5d4594_529316;
-extern uint32_t dword_5d4594_529332;
-extern uint32_t dword_5d4594_529336;
-extern uint32_t dword_5d4594_529340;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -61,45 +43,45 @@ func ctestvar_dword_5d4594_529340() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_49FF20() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_49FF20())
+	return unsafe.Pointer(sub_49FF20())
 }
 
 func ctest_sub_421B10() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_421B10())
+	return unsafe.Pointer(sub_421B10())
 }
 
 func ctest_sub_56F3B0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_56F3B0())
+	return unsafe.Pointer(sub_56F3B0())
 }
 
 func ctest_sub_56F510(a1 int32) int32 {
-	return int32(C.sub_56F510(C.int(a1)))
+	return sub_56F510(a1)
 }
 
 func ctest_nox_xxx_tileListAddNewSubtile_422160(a1 int32, a2 int32, a3 int32, a4 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_tileListAddNewSubtile_422160(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4))
 }
 
 func ctest_sub_520EA0(a1 int32) int32 {
-	return int32(C.sub_520EA0(C.int(a1)))
+	return sub_520EA0(a1)
 }
 
 func ctest_sub_4289D0(a1 unsafe.Pointer) {
-	C.sub_4289D0((*unsafe.Pointer)(a1))
+	sub_4289D0((*unsafe.Pointer)(a1))
 }
 
 func ctest_sub_5007E0(a1 unsafe.Pointer) {
-	C.sub_5007E0((*C.char)(a1))
+	sub_5007E0((*int8)(a1))
 }
 
 func ctest_sub_5009B0(a1 unsafe.Pointer) uint32 {
-	return uint32(C.sub_5009B0((*C.char)(a1)))
+	return sub_5009B0((*int8)(a1))
 }
 
 func ctest_sub_41F4B0() int32 {
-	return int32(C.sub_41F4B0())
+	return sub_41F4B0()
 }
 
 func ctest_sub_41EC30() int32 {
-	return int32(C.sub_41EC30())
+	return sub_41EC30()
 }

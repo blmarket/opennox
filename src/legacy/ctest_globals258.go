@@ -2,31 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3.h"
-#include "GAME3_1.h"
-#include "GAME2_1.h"
-extern uint32_t dword_5d4594_1063116;
-extern uint32_t dword_5d4594_1307784;
-extern uint32_t dword_5d4594_1308096;
-extern uint32_t dword_5d4594_1308100;
-extern uint32_t dword_5d4594_1308104;
-extern uint32_t dword_5d4594_1308108;
-extern uint32_t dword_5d4594_1308112;
-extern uint32_t dword_5d4594_1308116;
-extern uint32_t dword_5d4594_1308120;
-extern uint32_t dword_5d4594_1308124;
-extern uint32_t dword_5d4594_1308128;
-extern uint32_t dword_5d4594_1308132;
-extern uint32_t dword_5d4594_1308136;
-extern uint32_t dword_5d4594_1308140;
-extern uint32_t dword_5d4594_1308144;
-extern uint32_t dword_5d4594_1308148;
-extern void* dword_5d4594_1308156;
-extern void* dword_5d4594_1308160;
-extern void* dword_5d4594_1308164;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -108,17 +83,17 @@ func ctestvar_dword_5d4594_1308164() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_4B8E10(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4B8E10((*C.uint32_t)(a1), (*C.char)(a2)))
+	return unsafe.Pointer(sub_4B8E10((*uint32)(a1), (*int8)(a2)))
 }
 
 func ctest_sub_4BF9F0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32, a7 int32) int16 {
-	return int16(C.sub_4BF9F0(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), C.int(a6), C.int(a7)))
+	return sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7)
 }
 
 func ctest_sub_466F50(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_466F50((*C.uint32_t)(a1), (*C.int)(a2)))
+	return sub_466F50((*uint32)(a1), (*int32)(a2))
 }
 
 func ctest_sub_4A6DC0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_4A6DC0((*C.uint32_t)(a1), C.int(a2)))
+	return sub_4A6DC0((*uint32)(a1), a2)
 }

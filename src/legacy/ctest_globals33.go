@@ -2,24 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "server__system__trade.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_player_4E3CE0() int32 {
-	return int32(C.nox_xxx_player_4E3CE0())
+	return nox_xxx_player_4E3CE0()
 }
 
 func ctest_sub_4D71F0() uint32 {
-	return uint32(C.sub_4D71F0())
+	return sub_4D71F0()
 }
 
 func ctest_sub_50E7A0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_50E7A0((*C.nox_trade_session_t)(a1), C.int(a2)))
+	return sub_50E7A0((*nox_trade_session_t)(a1), a2)
 }

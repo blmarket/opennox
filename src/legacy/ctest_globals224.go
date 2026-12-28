@@ -2,19 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME2.h"
-void sub_4AA650();
-extern uint32_t dword_5d4594_831224;
-extern uint32_t dword_5d4594_831240;
-extern uint32_t dword_5d4594_831244;
-extern uint32_t dword_5d4594_1049976;
-extern uint32_t dword_5d4594_1049992;
-extern uint32_t dword_5d4594_1049996;
-extern uint32_t dword_5d4594_1050008;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -48,13 +35,13 @@ func ctestvar_dword_5d4594_1050008() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_inventoryLoadImages_467050() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_inventoryLoadImages_467050())
+	return unsafe.Pointer(nox_xxx_inventoryLoadImages_467050())
 }
 
 func ctest_nox_xxx_playGMCAPsmth_44E3E0() int32 {
-	return int32(C.nox_xxx_playGMCAPsmth_44E3E0())
+	return nox_xxx_playGMCAPsmth_44E3E0()
 }
 
 func ctest_sub_4AA650() {
-	C.sub_4AA650()
+	sub_4AA650()
 }

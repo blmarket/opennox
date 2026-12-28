@@ -160,7 +160,7 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		defer freeItemUpd()
 		item.UpdateData = unsafe.Pointer(itemUpd)
 
-		itemArg := math.Float32frombits(uint32(uintptr(unsafe.Pointer(item))))
+		itemArg := unsafe.Pointer(item)
 		_ = ctest_nox_xxx_shopGetItemCost_50E3D0(1, sess, itemArg)
 		// Non-ammo (Field2 == 1): base=100 + mod=40 -> 140, scaled by hp (0.5) & 1.5 buy multiplier -> 105.
 		ammo.Field2 = 1

@@ -2,23 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-#include "GAME2_3.h"
-#include "GAME3_3.h"
-#include "GAME4_1.h"
-#include "GAME5.h"
-extern void* nox_alloc_screenParticles_806044;
-extern void* nox_alloc_tradeItems_2386496;
-extern void* nox_alloc_tradeSession_2386492;
-extern uint32_t dword_5d4594_2386500;
-extern void* nox_alloc_hit_2491548;
-extern uint32_t dword_5d4594_2491544;
-extern uint32_t dword_5d4594_1565512;
-extern uint32_t dword_5d4594_1565516;
-extern uint32_t dword_5d4594_2649712;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -60,53 +43,53 @@ func ctestvar_dword_5d4594_2649712() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_431700(a1 unsafe.Pointer) {
-	C.sub_431700((*C.uint64_t)(a1))
+	sub_431700((*uint64)(a1))
 }
 
 func ctest_sub_50F6B0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_50F6B0((*C.nox_trade_item_t)(a1)))
+	return sub_50F6B0((*nox_trade_item_t)(a1))
 }
 
 func ctest_sub_49A880(a1 unsafe.Pointer) {
-	C.sub_49A880((*C.nox_health_change_t)(a1))
+	sub_49A880((*nox_health_change_t)(a1))
 }
 
 func ctest_sub_4E4FC0(a1 unsafe.Pointer) {
-	C.sub_4E4FC0((*C.nox_important_msg_t)(a1))
+	sub_4E4FC0((*nox_important_msg_t)(a1))
 }
 
 func ctest_sub_4E4F80() int32 {
-	return int32(C.sub_4E4F80())
+	return sub_4E4F80()
 }
 
 func ctest_sub_4E54D0(a1 int32, a2 unsafe.Pointer, a3 int32) {
-	C.sub_4E54D0(C.int(a1), (*C.nox_important_msg_t)(a2), C.int(a3))
+	sub_4E54D0(a1, (*nox_important_msg_t)(a2), a3)
 }
 
 func ctest_sub_4E55F0(a1 uint8) int32 {
-	return int32(C.sub_4E55F0(C.uchar(a1)))
+	return sub_4E55F0(a1)
 }
 
 func ctest_nox_net_importantACK_4E55A0(a1 int32, a2 int32) int32 {
-	return int32(C.nox_net_importantACK_4E55A0(C.int(a1), C.int(a2)))
+	return nox_net_importantACK_4E55A0(a1, a2)
 }
 
 func ctest_nox_xxx_deleteShopInventories_50E300() int32 {
-	return int32(C.nox_xxx_deleteShopInventories_50E300())
+	return nox_xxx_deleteShopInventories_50E300()
 }
 
 func ctest_nox_xxx_registerShopClasses_50E2A0() int32 {
-	return int32(C.nox_xxx_registerShopClasses_50E2A0())
+	return nox_xxx_registerShopClasses_50E2A0()
 }
 
 func ctest_nox_xxx_allocHitArray_5486D0() {
-	C.nox_xxx_allocHitArray_5486D0()
+	nox_xxx_allocHitArray_5486D0()
 }
 
 func ctest_sub_50DE10() int32 {
-	return int32(C.sub_50DE10())
+	return sub_50DE10()
 }
 
 func ctest_sub_50E140(a1 int32) {
-	C.sub_50E140(C.int(a1))
+	sub_50E140(a1)
 }

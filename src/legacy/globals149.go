@@ -1,13 +1,11 @@
 package legacy
 
-import "C"
 import "unsafe"
 
 // Functions of the codes of the dynamic units of the packets, and the dialogs of the scripts,
 // ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export nox_xxx_packetDynamicUnitCode_578B40
-func nox_xxx_packetDynamicUnitCode_578B40(a1 C.int) C.int {
+func nox_xxx_packetDynamicUnitCode_578B40(a1 int32) int32 {
 	// The code (at 36) of the unit of the extent a1 (of the flag 0x8000, off), or none, else a1.
 	if a1&0x8000 == 0 {
 		return a1
@@ -16,10 +14,9 @@ func nox_xxx_packetDynamicUnitCode_578B40(a1 C.int) C.int {
 	if p == nil {
 		return 0
 	}
-	return C.int(AsObjectP(p).NetCode)
+	return int32(AsObjectP(p).NetCode)
 }
 
-//export nox_xxx_script_forcedialog_548CD0
 func nox_xxx_script_forcedialog_548CD0(a1p, a2p *nox_object_t) {
 	// Calls the script of the start of the dialog (at 2096 of the data) of the monster a2p (of the
 	// flag 0x10 at 20), of the player a1p (of no flags 0x8020), if of a script of its end (at 2100).
@@ -36,8 +33,7 @@ func nox_xxx_script_forcedialog_548CD0(a1p, a2p *nox_object_t) {
 	}
 }
 
-//export nox_xxx_scriptDialog_548D30
-func nox_xxx_scriptDialog_548D30(a1p *nox_object_t, a2 C.char) {
+func nox_xxx_scriptDialog_548D30(a1p *nox_object_t, a2 int8) {
 	// Unfreezes the unit a1p, and ends its dialog with its partner (at 284 of its data): of the
 	// close (1232) to its player, and the answer a2 (at 2105 of the data of the partner, for the
 	// kind 1 at 2104, else none), of the call of the script of its end (at 2100).
@@ -53,7 +49,7 @@ func nox_xxx_scriptDialog_548D30(a1p *nox_object_t, a2 C.char) {
 		return
 	}
 	b := [2]byte{0xD0, 0x04}
-	nox_xxx_netSendPacket0_4E5420(C.int(ud.Player.PlayerInd), unsafe.Pointer(&b[0]), 2, 0, 1)
+	nox_xxx_netSendPacket0_4E5420(int32(ud.Player.PlayerInd), unsafe.Pointer(&b[0]), 2, 0, 1)
 	ud.DialogWith = nil
 	if pd.DialogFlags == 1 {
 		pd.DialogResult = byte(a2)

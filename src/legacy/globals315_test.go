@@ -69,7 +69,7 @@ func TestGlobals315TileImgAndFloorColumn(t *testing.T) {
 	for i := range imgs {
 		imgs[i] = uint32(0x1000 + i)
 	}
-	nox_tile_defs_arr[3].data_32 = (**_Ctype_nox_video_bag_image_t)(unsafe.Pointer(&imgs[0]))
+	nox_tile_defs_arr[3].data_32 = (**nox_video_bag_image_t)(unsafe.Pointer(&imgs[0]))
 	nox_tile_defs_arr[3].field_46 = 2
 	if got := uint32(g315TileImg(3, 4)); got != 0x1006 {
 		t.Fatalf("g315TileImg(3, 4) = %#x, want 0x1006", got)
@@ -78,14 +78,14 @@ func TestGlobals315TileImgAndFloorColumn(t *testing.T) {
 	// 2. floorColumn indexes ptr_5D4594_2650668[x] and returns 128 cells.
 	grid := cvar(ctestvar_ptr_5D4594_2650668()).restored(t)
 	_ = grid
-	cols, freeCols := alloc.Make([]*_Ctype_obj_5D4594_2650668_t{}, 128)
+	cols, freeCols := alloc.Make([]*obj_5D4594_2650668_t{}, 128)
 	defer freeCols()
 	colCells, freeCells := alloc.Make([]floorCell{}, 128)
 	defer freeCells()
 	colCells[7].Flags = 3
 	colCells[7].First.Tile = 9
 	colCells[7].Second.Image = 11
-	cols[5] = (*_Ctype_obj_5D4594_2650668_t)(unsafe.Pointer(&colCells[0]))
+	cols[5] = (*obj_5D4594_2650668_t)(unsafe.Pointer(&colCells[0]))
 	ptr_5D4594_2650668 = &cols[0]
 
 	gotCol := floorColumn(5)

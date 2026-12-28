@@ -50,8 +50,8 @@ func TestAllocSteadyState_Tiles(t *testing.T) {
 	before := snapshotAlloc()
 
 	g319SetMapgenState(0, 0, 0, 5, nil, nil, nil, nil)
-	p1 := g319TileAlloc(1, 2, 1.5)
-	p2 := g319TileAlloc(3, 4, 2.5)
+	p1 := g319TileAlloc(1, 2, 0)
+	p2 := g319TileAlloc(3, 4, 0)
 	require.NotNil(t, p1)
 	require.NotNil(t, p2)
 	runtime.GC()

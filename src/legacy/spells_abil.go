@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -50,7 +49,7 @@ func sub_4FC440(a1 *nox_object_t, a2 int) {
 	GetServer().S().Abils.Sub4FC440(asObjectS(a1), server.Ability(a2))
 }
 
-func nox_xxx_abilityGetName_425250(a1 int) *C.char {
+func nox_xxx_abilityGetName_425250(a1 int) *int8 {
 	return internCStr(server.Ability(a1).String())
 }
 
@@ -88,6 +87,6 @@ func nox_xxx_bookNextKnownAbil_425350(a1 int) int { return Nox_xxx_bookNextKnown
 
 func sub_425450(a1 int) int { return Sub_425450(a1) }
 
-func nox_xxx_netAbilRepotState_4D8100(a1 *nox_object_t, a2, a3 C.char) {
+func nox_xxx_netAbilRepotState_4D8100(a1 *nox_object_t, a2, a3 int8) {
 	Nox_xxx_netAbilRepotState_4D8100(asObjectS(a1), server.Ability(a2), byte(a3))
 }

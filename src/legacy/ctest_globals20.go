@@ -2,19 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-#include "GAME5.h"
-extern uint32_t dword_5d4594_2488728;
-extern uint32_t dword_5d4594_3835388;
-extern uint32_t dword_5d4594_1321208;
-extern uint32_t dword_5d4594_2489460;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -36,45 +23,45 @@ func ctestvar_dword_5d4594_2489460() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_53EC40() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_53EC40())
+	return unsafe.Pointer(sub_53EC40())
 }
 
 func ctest_nox_xxx_ItemIsDroppable_53EBF0(a1 int32) int32 {
-	return int32(C.nox_xxx_ItemIsDroppable_53EBF0(C.int(a1)))
+	return nox_xxx_ItemIsDroppable_53EBF0(a1)
 }
 
 func ctest_sub_53EC80(a1 int32, a2 int32) int32 {
-	return int32(C.sub_53EC80(C.int(a1), C.int(a2)))
+	return sub_53EC80(a1, a2)
 }
 
 func ctest_nox_xxx_mapGenGetObjID_527940(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mapGenGetObjID_527940((*C.char)(a1)))
+	return nox_xxx_mapGenGetObjID_527940((*int8)(a1))
 }
 
 func ctest_nox_xxx_monsterList_517520() int32 {
-	return int32(C.nox_xxx_monsterList_517520())
+	return nox_xxx_monsterList_517520()
 }
 
 func ctest_sub_4C2DD0(a1 int32) int32 {
-	return int32(C.sub_4C2DD0(C.int(a1)))
+	return sub_4C2DD0(a1)
 }
 
 func ctest_sub_4C2E00() int32 {
-	return int32(C.sub_4C2E00())
+	return sub_4C2E00()
 }
 
 func ctest_sub_4C2D60() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4C2D60())
+	return unsafe.Pointer(sub_4C2D60())
 }
 
 func ctest_sub_4C2D90(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4C2D90(C.int(a1)))
+	return unsafe.Pointer(sub_4C2D90(a1))
 }
 
 func ctest_nox_xxx_unitIsDangerous_547120(a1 unsafe.Pointer, a2 unsafe.Pointer) int16 {
-	return int16(C.nox_xxx_unitIsDangerous_547120((*C.nox_object_t)(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_unitIsDangerous_547120((*nox_object_t)(a1), (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_getQuestMapFile_4D0F60() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getQuestMapFile_4D0F60())
+	return unsafe.Pointer(nox_xxx_getQuestMapFile_4D0F60())
 }

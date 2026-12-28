@@ -2,14 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-#include "GAME4_1.h"
-#include "GAME5_2.h"
-extern uint32_t dword_5d4594_2516356;
-extern unsigned int dword_5d4594_2650652;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -23,29 +15,29 @@ func ctestvar_dword_5d4594_2650652() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_protectionCreateInt_56F400(a1 int32) int32 {
-	return int32(C.nox_xxx_protectionCreateInt_56F400(C.int(a1)))
+	return nox_xxx_protectionCreateInt_56F400(a1)
 }
 
 func ctest_sub_56F250() int32 {
-	return int32(C.sub_56F250())
+	return sub_56F250()
 }
 
 func ctest_nox_xxx_protectionCreateStructForInt_56F280(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_protectionCreateStructForInt_56F280(C.int(a1), C.int(a2)))
+	return nox_xxx_protectionCreateStructForInt_56F280(a1, a2)
 }
 
 func ctest_sub_56F2F0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_56F2F0((*C.nox_protection_t)(a1)))
+	return sub_56F2F0((*nox_protection_t)(a1))
 }
 
 func ctest_sub_4E4E50(a1 int32) int32 {
-	return int32(C.sub_4E4E50(C.int(a1)))
+	return sub_4E4E50(a1)
 }
 
 func ctest_sub_4E4DE0() int32 {
-	return int32(C.sub_4E4DE0())
+	return sub_4E4DE0()
 }
 
 func ctest_nox_xxx_unitSetDecayTime_511660(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(a1), C.int(a2)))
+	return nox_xxx_unitSetDecayTime_511660((*nox_object_t)(a1), a2)
 }

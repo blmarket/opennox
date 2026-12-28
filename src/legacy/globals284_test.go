@@ -143,7 +143,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		defer freeAddr()
 		dst := ctest284Malloc(64)
 		defer ctest284Free(dst)
-		n := ctest_nox_sprintAddrPort_43BC80((*_Ctype_char)(unsafe.Pointer(addr)), 18590, (*_Ctype_char)(dst))
+		n := ctest_nox_sprintAddrPort_43BC80((*int8)(unsafe.Pointer(addr)), 18590, (*int8)(dst))
 		add("sprintAddrPort", n, alloc.GoString((*byte)(dst)))
 	}
 	// sub_43BC10
@@ -160,7 +160,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		ctest_sub_4417E0(wbuf, nil)
 		s1, freeS1 := alloc.CString("player1")
 		defer freeS1()
-		ctest_sub_4417E0(wbuf, (*_Ctype_char)(unsafe.Pointer(s1)))
+		ctest_sub_4417E0(wbuf, (*int8)(unsafe.Pointer(s1)))
 		add("sub_4417E0", alloc.GoString16((*uint16)(wbuf)))
 	}
 	// nox_xxx_gui_43E1A0

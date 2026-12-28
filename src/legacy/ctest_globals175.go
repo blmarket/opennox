@@ -2,30 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_42BCE0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_42BCE0((*C.nox_packet_t)(a1), (*C.char)(a2), C.char(a3)))
+	return unsafe.Pointer(sub_42BCE0((*nox_packet_t)(a1), (*int8)(a2), a3))
 }
 
 func ctest_sub_42BD50(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_42BD50((*C.nox_packet_t)(a1), (*C.char)(a2), C.char(a3)))
+	return unsafe.Pointer(sub_42BD50((*nox_packet_t)(a1), (*int8)(a2), a3))
 }
 
 func ctest_sub_42BDC0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_42BDC0((*C.nox_packet_t)(a1), (*C.char)(a2), C.char(a3)))
+	return unsafe.Pointer(sub_42BDC0((*nox_packet_t)(a1), (*int8)(a2), a3))
 }
 
 func ctest_sub_42BE30(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_42BE30((*C.nox_packet_t)(a1), (*C.char)(a2), (*C.char)(a3)))
+	return unsafe.Pointer(sub_42BE30((*nox_packet_t)(a1), (*int8)(a2), (*int8)(a3)))
 }
 
 func ctest_sub_42BEA0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 uint16) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_42BEA0((*C.nox_packet_t)(a1), (*C.char)(a2), a3, C.ushort(a4)))
+	return unsafe.Pointer(sub_42BEA0((*nox_packet_t)(a1), (*int8)(a2), a3, a4))
 }

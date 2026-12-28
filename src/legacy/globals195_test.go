@@ -174,9 +174,15 @@ func TestMonsterCastChoices(t *testing.T) {
 			ret = ctest_nox_xxx_mobCastRelated2_540D90(obj.addr(0), a2.addr(0))
 		}
 		// (The data, of the pushes of the actions of the casts, of the target at their arguments.)
+		// Only normalize pointers before the random spell-flags table at offset 1492, so random
+		// 32-bit flag words cannot collide with 32-bit Go heap addresses in mems.
 		var words []uint32
 		for off := 0; off+4 <= len(ud); off += 4 {
-			words = append(words, ref(ud.u32(off)))
+			w := ud.u32(off)
+			if off < 1492 {
+				w = ref(w)
+			}
+			words = append(words, w)
 		}
 		res = append(res, fn, ret, s.Rand.Logic.Index(), s.AI.StackChanged, calls, words)
 	}

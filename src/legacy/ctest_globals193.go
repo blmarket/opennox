@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_server_getObjectFromNetCode_4ECCB0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_server_getObjectFromNetCode_4ECCB0(C.int(a1)))
+	return unsafe.Pointer(nox_server_getObjectFromNetCode_4ECCB0(a1))
 }

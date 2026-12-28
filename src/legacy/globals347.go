@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME3_3.h"
-
-int nox_common_randomInt_415FA0(int a1, int a2);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -85,7 +78,7 @@ func g347RandEnchTier(a2 uint32) uint32 {
 	return uint32(nox_common_randomInt_415FA0(int(lo), int(hi)))
 }
 
-func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
+func nox_xxx_rewardMakeArmor_4F0E80(a1 int32, a2 uint32) *uint32 {
 	v65 := 0
 	v64 := uint32(nox_server_rewardGen_pickRandomSlots_4F0B60(a2))
 	if memmap.Uint32(0x587000, 208180) == 0 {
@@ -145,10 +138,10 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 	case 16:
 		v15 = int32(nox_common_randomInt_415FA0(2, 4))
 	default:
-		return (*C.uint32_t)(unsafe.Pointer(v14))
+		return (*uint32)(unsafe.Pointer(v14))
 	}
 	if v15 == 0 {
-		return (*C.uint32_t)(unsafe.Pointer(v14))
+		return (*uint32)(unsafe.Pointer(v14))
 	}
 
 	v67, freeV67 := alloc.New(server.ModifierInitData{})
@@ -221,7 +214,7 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 		}
 	}
 	if v17 == 0 {
-		return (*C.uint32_t)(unsafe.Pointer(v14))
+		return (*uint32)(unsafe.Pointer(v14))
 	}
 
 	if (v17 & 1) != 0 {
@@ -260,11 +253,11 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 C.int, a2 C.uint) *C.uint32_t {
 			}
 		}
 	}
-	nox_xxx_modifSetItemAttrs_4E4990(v14, (*C.int)(unsafe.Pointer(v67)))
-	return (*C.uint32_t)(unsafe.Pointer(v14))
+	nox_xxx_modifSetItemAttrs_4E4990(v14, (*int32)(unsafe.Pointer(v67)))
+	return (*uint32)(unsafe.Pointer(v14))
 }
 
-func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
+func nox_xxx_rewardMakeWeapon_4F14E0(a1 int32, a2 uint32) int32 {
 	v74 := 0
 	v72 := uint32(nox_server_rewardGen_pickRandomSlots_4F0B60(a2))
 	if memmap.Uint32(0x587000, 208180) == 0 {
@@ -315,7 +308,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 		return 0
 	}
 	p14 := unsafe.Pointer(v13)
-	v14 := C.int(uintptr(p14))
+	v14 := int32(uintptr(p14))
 
 	v76, freeV76 := alloc.New(server.ModifierInitData{})
 	defer freeV76()
@@ -326,12 +319,12 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 			v76.Modifiers[0] = nil
 			v76.Modifiers[1] = nil
 			csR1, freeR1 := alloc.CString("Replenishment1")
-			v16 := nox_xxx_modifGetIdByName_413290((*C.char)(unsafe.Pointer(csR1)))
+			v16 := nox_xxx_modifGetIdByName_413290((*int8)(unsafe.Pointer(csR1)))
 			freeR1()
 			v76.Modifiers[2] = modifGetDescById(v16)
 			v76.Modifiers[3] = nil
 			v76.Field16 = 0
-			nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(v76)))
+			nox_xxx_modifSetItemAttrs_4E4990(v13, (*int32)(unsafe.Pointer(v76)))
 		}
 		return v14
 	}
@@ -457,6 +450,6 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 C.int, a2 C.uint) C.int {
 			}
 		}
 	}
-	nox_xxx_modifSetItemAttrs_4E4990(v13, (*C.int)(unsafe.Pointer(v76)))
+	nox_xxx_modifSetItemAttrs_4E4990(v13, (*int32)(unsafe.Pointer(v76)))
 	return v14
 }

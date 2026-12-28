@@ -2,47 +2,38 @@
 
 package legacy
 
-/*
-#include "client__drawable__update__dball.h"
-#include "client__drawable__update__cloud.h"
-#include "client__drawable__update__healup.h"
-#include "client__drawable__update__drainup.h"
-#include "client__drawable__update__charmup.h"
-#include "GAME3_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctestfn_sub_4CE340() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4CE340)
+	return cptr_sub_4CE340
 }
 
 func ctest_nox_xxx_updDrawAddRndSpark_4CDFA0(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_updDrawAddRndSpark_4CDFA0(C.int(a1), (*C.uint32_t)(a2)))
+	return unsafe.Pointer(nox_xxx_updDrawAddRndSpark_4CDFA0(a1, (*uint32)(a2)))
 }
 
 func ctest_sub_4CE200(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
-	return int32(C.sub_4CE200(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return sub_4CE200(a1, a2, a3, a4)
 }
 
 func ctest_sub_4CD450(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_4CD450((*C.uint32_t)(a1), C.int(a2)))
+	return sub_4CD450((*uint32)(a1), a2)
 }
 
 func ctest_sub_4CD690(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_4CD690((*C.uint32_t)(a1), C.int(a2)))
+	return sub_4CD690((*uint32)(a1), a2)
 }
 
 func ctest_sub_4CD150(a1 int32, a2 unsafe.Pointer, a3 int32, a4 int32) {
-	C.sub_4CD150(C.int(a1), (*C.uint32_t)(a2), C.int(a3), C.int(a4))
+	sub_4CD150(a1, (*uint32)(a2), a3, a4)
 }
 
 func ctest_nox_xxx_updDrawDBall_4CDF80(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_updDrawDBall_4CDF80(C.int(a1), C.int(a2)))
+	return nox_xxx_updDrawDBall_4CDF80(a1, a2)
 }
 
 func ctest_sub_4CE0A0(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4CE0A0(C.int(a1), C.int(a2)))
+	return sub_4CE0A0(a1, a2)
 }

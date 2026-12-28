@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include <string.h>
-extern uint32_t dword_5d4594_599496;
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -17,7 +11,6 @@ import (
 // server options, ported to Go. They keep their C names and signatures, for the C code that calls
 // them.
 
-//export sub_426150
 func sub_426150() {
 	// Copies the settings (at 371516, and of the game at 371380) to the ones of the server options
 	// (at 599480), in a game of 0x2000 but not 4096.
@@ -78,12 +71,12 @@ func sub_426150() {
 	u8(599536, v1.F102)
 	u8(599537, v1.F100&0x30)
 	u8(599501, uint8(sub_417DE0()))
-	C.strncpy((*C.char)(memmap.PtrOff(0x5D4594, 599828)), (*C.char)(unsafe.Pointer(&v2.MapName[0])), 15)
+	cStrncpy((*int8)(memmap.PtrOff(0x5D4594, 599828)), (*int8)(unsafe.Pointer(&v2.MapName[0])), 15)
 	u8(599843, 0)
-	C.memcpy(memmap.PtrOff(0x5D4594, 599540), unsafe.Pointer(&v2.Data24[0]), 100)
+	cMemcpy(memmap.PtrOff(0x5D4594, 599540), unsafe.Pointer(&v2.Data24[0]), 100)
 	u32(599564, v2.F48)
 	u32(599560, v2.F44)
-	C.strncpy((*C.char)(memmap.PtrOff(0x5D4594, 599572)), (*C.char)(unsafe.Pointer(&v2.Name[0])), 8)
+	cStrncpy((*int8)(memmap.PtrOff(0x5D4594, 599572)), (*int8)(unsafe.Pointer(&v2.Name[0])), 8)
 	u8(599580, 0)
 	for _, off := range []uintptr{600112, 600084, 600088, 600092, 600096} {
 		u32(off, 0)

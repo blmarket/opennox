@@ -1,10 +1,5 @@
 package legacy
 
-/*
-static char* nox_go_str_gameball_4FDC10() { return "GameBall"; }
-static char* nox_go_str_crown_4FDC10() { return "Crown"; }
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -15,8 +10,7 @@ import (
 // flag 0x80000, by the flags of games), ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
-//export nox_xxx_playerCheckSpellClass_57AEA0
-func nox_xxx_playerCheckSpellClass_57AEA0(a1, a2 C.int) C.int {
+func nox_xxx_playerCheckSpellClass_57AEA0(a1, a2 int32) int32 {
 	// Checks the spell a2 for the class a1 (1 or 2, of the flags 0x2000000 and 0x4000000; or of
 	// all of them, of 0x1000000): 0 when allowed, 9 when not (and for the other classes).
 	flags := uint32(nox_xxx_spellFlags_424A70(int(a2)))
@@ -35,15 +29,14 @@ func nox_xxx_playerCheckSpellClass_57AEA0(a1, a2 C.int) C.int {
 	return 9
 }
 
-//export nox_xxx_gameCaptureMagic_4FDC10
-func nox_xxx_gameCaptureMagic_4FDC10(a1 C.int, a2p *nox_object_t) C.int {
+func nox_xxx_gameCaptureMagic_4FDC10(a1 int32, a2p *nox_object_t) int32 {
 	// Checks the spell a1 of the unit a2, of the flag 0x80000 (for the players, of the class 4) by
 	// the flags of games: 0 for the flag (at 4 of its player) of 32, and for its slaves of the
 	// type GameBall of 64 and Crown (of its team) of 16, and 1 for the others. The types are found
 	// once; of no unit, 0.
 	if memmap.Uint32(0x5D4594, 1569712) == 0 {
-		*memmap.PtrUint32(0x5D4594, 1569712) = objectTypeIndByIDC(C.nox_go_str_gameball_4FDC10())
-		*memmap.PtrUint32(0x5D4594, 1569716) = objectTypeIndByIDC(C.nox_go_str_crown_4FDC10())
+		*memmap.PtrUint32(0x5D4594, 1569712) = objectTypeIndByIDC(internCStr("GameBall"))
+		*memmap.PtrUint32(0x5D4594, 1569716) = objectTypeIndByIDC(internCStr("Crown"))
 	}
 	p := unsafe.Pointer(a2p)
 	if p == nil {
@@ -64,7 +57,7 @@ func nox_xxx_gameCaptureMagic_4FDC10(a1 C.int, a2p *nox_object_t) C.int {
 		}
 	} else if nox_common_gameFlags_check_40A5C0(16) {
 		for v := AsObjectP(p).Field129; v != nil; v = v.Field128 {
-			if uint32(v.TypeInd) == memmap.Uint32(0x5D4594, 1569716) && nox_xxx_servObjectHasTeam_419130(C.int(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
+			if uint32(v.TypeInd) == memmap.Uint32(0x5D4594, 1569716) && nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
 				return 0
 			}
 		}

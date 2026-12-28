@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -29,8 +25,7 @@ func deleteDead(p unsafe.Pointer) {
 	}
 }
 
-//export nox_xxx_updateLifetime_53B8F0
-func nox_xxx_updateLifetime_53B8F0(unit C.int) {
+func nox_xxx_updateLifetime_53B8F0(unit int32) {
 	// Deletes the object past its lifetime (at 0 of its data), from its frame at 128.
 	p := intPtr(unit)
 	if gameFrame()-AsObjectP(p).Field32 > *(*uint32)(AsObjectP(p).UpdateData) {
@@ -38,10 +33,9 @@ func nox_xxx_updateLifetime_53B8F0(unit C.int) {
 	}
 }
 
-//export nox_xxx_collideDie_4E99B0
-func nox_xxx_collideDie_4E99B0(unit, a2 C.int) {
+func nox_xxx_collideDie_4E99B0(unit, a2 int32) {
 	// Deletes the object of a collide with a2 (of the classes 2 or 4), unless of the same team.
-	if a2 == 0 || nox_xxx_unitsHaveSameTeam_4EC520((*C.nox_object_t)(intPtr(unit)), (*C.nox_object_t)(intPtr(a2))) != 0 {
+	if a2 == 0 || nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(intPtr(unit)), (*nox_object_t)(intPtr(a2))) != 0 {
 		return
 	}
 	if uint8(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 {
@@ -56,8 +50,7 @@ type sparkUpdate92 struct {
 	Kind  uint32
 }
 
-//export nox_xxx_updateSpark_53ADC0
-func nox_xxx_updateSpark_53ADC0(a1 C.int) {
+func nox_xxx_updateSpark_53ADC0(a1 int32) {
 	// Counts down the frames of the spark (at 4 of its data), and deletes it at their end. Its
 	// value at 112 is 1.0 of the kind 4 (at 12), or else 0.95.
 	p := intPtr(a1)
@@ -75,8 +68,7 @@ func nox_xxx_updateSpark_53ADC0(a1 C.int) {
 	}
 }
 
-//export nox_xxx_updateBreakAndRemove_53DC30
-func nox_xxx_updateBreakAndRemove_53DC30(a1 *C.uint32_t) {
+func nox_xxx_updateBreakAndRemove_53DC30(a1 *uint32) {
 	// Steps the object through its statuses (at 20) of 2, 4 and 8: of 2 when dead (of 0x8000 at
 	// 16), to 4 for 2 seconds (to the frame at 136), and to 8, then deletes it.
 	p := unsafe.Pointer(a1)

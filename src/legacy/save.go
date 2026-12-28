@@ -1,17 +1,5 @@
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME2.h"
-#include "GAME4_2.h"
-extern uint32_t dword_5d4594_1049844;
-extern uint32_t dword_5d4594_1563096;
-void nox_xxx_monstersAllBelongToHost_4DB6A0();
-void nox_xxx_unitsNewAddToList_4DAC00();
-int sub_41C280(void* a1);
-int nox_xxx_parseFileInfoData_41C3B0(int a1);
-*/
-import "C"
 import (
 	"errors"
 	"unsafe"
@@ -34,11 +22,11 @@ var (
 	Nox_setSaveFileName_4DB130           func(s string)
 )
 
-func nox_setSaveFileName_4DB130(s *C.char) {
+func nox_setSaveFileName_4DB130(s *int8) {
 	Nox_setSaveFileName_4DB130(GoString(s))
 }
 
-func nox_savegame_rm_4DBE10(cname *C.char, rmDir int) {
+func nox_savegame_rm_4DBE10(cname *int8, rmDir int) {
 	if cname == nil {
 		return
 	}
@@ -73,7 +61,7 @@ func Nox_xxx_monstersAllBelongToHost_4DB6A0() {
 	nox_xxx_monstersAllBelongToHost_4DB6A0()
 }
 func Nox_xxx_mapSaveMap_51E010(a1 string, a2 int) bool {
-	return nox_xxx_mapSaveMap_51E010(internCStr(a1), C.int(a2)) != 0
+	return nox_xxx_mapSaveMap_51E010(internCStr(a1), int32(a2)) != 0
 }
 
 func Sub_41A590(cf *cryptfile.CryptFile, u *server.Object, pinfo *server.PlayerInfo) error {

@@ -2,20 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-#include "GAME2_2.h"
-#include "GAME4.h"
-extern obj_5D4594_754088_t* ptr_5D4594_754088;
-extern obj_5D4594_754088_t* ptr_5D4594_754092;
-extern uint32_t dword_5d4594_1193348;
-extern uint32_t dword_5d4594_1599616;
-extern void* dword_5d4594_826036;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -41,69 +27,69 @@ func ctestvar_dword_5d4594_826036() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_42EDC0() {
-	C.sub_42EDC0()
+	sub_42EDC0()
 }
 
 func ctest_sub_488BA0() int32 {
-	return int32(C.sub_488BA0())
+	return sub_488BA0()
 }
 
 func ctest_sub_488B60() int32 {
-	return int32(C.sub_488B60())
+	return sub_488B60()
 }
 
 func ctest_sub_505060() {
-	C.sub_505060()
+	sub_505060()
 }
 
 func ctest_sub_446490(a1 int32) {
-	C.sub_446490(C.int(a1))
+	sub_446490(a1)
 }
 
 func ctest_sub_420C40(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_420C40(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_420C40(a1, a2))
 }
 
 func ctest_sub_420C70() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_420C70())
+	return unsafe.Pointer(sub_420C70())
 }
 
 func ctest_nox_xxx_polygonSetAngle_420D40(a1 int32, a2 int32, a3 uint32, a4 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_polygonSetAngle_420D40(C.int(a1), C.int(a2), C.uint(a3), C.int(a4)))
+	return unsafe.Pointer(nox_xxx_polygonSetAngle_420D40(a1, a2, a3, a4))
 }
 
 func ctest_sub_421430() {
-	C.sub_421430()
+	sub_421430()
 }
 
 func ctest_sub_410730() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_410730())
+	return unsafe.Pointer(sub_410730())
 }
 
 func ctest_sub_4107A0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4107A0(a1))
+	return sub_4107A0(a1)
 }
 
 func ctest_sub_500790(a1 unsafe.Pointer) {
-	C.sub_500790(a1)
+	sub_500790(a1)
 }
 
 func ctest_sub_504290(a1 int8, a2 int8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_504290(C.char(a1), C.char(a2)))
+	return unsafe.Pointer(sub_504290(a1, a2))
 }
 
 func ctest_nox_xxx_unitAddToList_5048A0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_unitAddToList_5048A0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_unitAddToList_5048A0(a1))
 }
 
 func ctest_nox_xxx_journalQuestSet_500540(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_journalQuestSet_500540((*C.char)(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_journalQuestSet_500540((*int8)(a1), a2))
 }
 
 func ctest_nox_xxx_journalQuestSetBool_5006B0(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_journalQuestSetBool_5006B0((*C.char)(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_journalQuestSetBool_5006B0((*int8)(a1), a2))
 }
 
 func ctest_sub_485F30() int32 {
-	return int32(C.sub_485F30())
+	return sub_485F30()
 }

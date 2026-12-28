@@ -4,7 +4,6 @@ import (
 	"crypto/sha1"
 	"encoding/binary"
 	"encoding/hex"
-	"math"
 	"testing"
 	"unsafe"
 
@@ -32,10 +31,10 @@ func TestSmallLegacyFiles319(t *testing.T) {
 	writeU32(uint32(g319MapgenSaveMap(-1)))
 	writeU32(uint32(g319MapgenSaveMap(5)))
 
-	// 3. nox_xxx_tileAllocTileInCoordList_5040A0 (LOBYTE(a3)==1 vs 0)
+	// 3. nox_xxx_tileAllocTileInCoordList_5040A0 (slot==1 vs 0)
 	*memmap.PtrUint32(0x5D4594, 1599560) = 0
-	p1 := g319TileAlloc(3, 4, math.Float32frombits(0x00000001))
-	p2 := g319TileAlloc(5, 6, math.Float32frombits(0x00000000))
+	p1 := g319TileAlloc(3, 4, 1)
+	p2 := g319TileAlloc(5, 6, 0)
 	if p1 == nil || p2 == nil {
 		t.Fatalf("tileAlloc returned nil")
 	}

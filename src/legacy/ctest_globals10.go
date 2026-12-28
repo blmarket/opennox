@@ -2,20 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-#include "GAME4.h"
-#include "server__system__server.h"
-extern uint32_t array_5D4594_1049872[9];
-extern uint32_t dword_5d4594_1107036;
-extern uint32_t dword_5d4594_3804684;
-extern uint32_t dword_5d4594_1570272;
-extern uint32_t dword_5d4594_3799452;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -41,15 +27,15 @@ func ctestvar_dword_5d4594_3799452() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_math_509EA0(a1 int32) int32 {
-	return int32(C.nox_xxx_math_509EA0(C.int(a1)))
+	return nox_xxx_math_509EA0(a1)
 }
 
 func ctest_nox_xxx_unit_511810(a1 unsafe.Pointer) {
-	C.nox_xxx_unit_511810((*C.nox_object_t)(a1))
+	nox_xxx_unit_511810((*nox_object_t)(a1))
 }
 
 func ctest_sub_461600(a1 int32) int32 {
-	return int32(sub_461600(C.int(a1)))
+	return int32(sub_461600(int32(a1)))
 }
 
 func ctest_sub_461930() int32 {
@@ -61,41 +47,41 @@ func ctest_sub_4619F0() unsafe.Pointer {
 }
 
 func ctest_sub_461EF0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_461EF0(C.int(a1)))
+	return unsafe.Pointer(sub_461EF0(int32(a1)))
 }
 
 func ctest_sub_461360(a1 int32) int32 {
-	return int32(sub_461360(C.int(a1)))
+	return int32(sub_461360(int32(a1)))
 }
 
 func ctest_nox_xxx_cliInventoryFirstItemByTT_467520(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_cliInventoryFirstItemByTT_467520(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_cliInventoryFirstItemByTT_467520(int32(a1)))
 }
 
 func ctest_sub_4798A0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4798A0((*C.uint32_t)(a1)))
+	return sub_4798A0((*uint32)(a1))
 }
 
 func ctest_sub_47FCE0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.sub_47FCE0((*C.uint32_t)(a1), C.int(a2)))
+	return sub_47FCE0((*uint32)(a1), a2)
 }
 
 func ctest_sub_51DD50(a1 int32, a2 int32, a3 int32, a4 int32) {
-	C.sub_51DD50(C.int(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_51DD50(a1, a2, a3, a4)
 }
 
 func ctest_nox_xxx_scriptGetJournal_5005E0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_scriptGetJournal_5005E0((*C.char)(a1)))
+	return unsafe.Pointer(nox_xxx_scriptGetJournal_5005E0((*int8)(a1)))
 }
 
 func ctest_sub_47D380(a1 int32, a2 int32) int32 {
-	return int32(C.sub_47D380(C.int(a1), C.int(a2)))
+	return sub_47D380(a1, a2)
 }
 
 func ctest_sub_4D10F0(a1 unsafe.Pointer) {
-	C.sub_4D10F0((*C.char)(a1))
+	sub_4D10F0((*int8)(a1))
 }
 
 func ctest_sub_465990(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_465990((*C.uint32_t)(a1)))
+	return sub_465990((*uint32)(a1))
 }

@@ -1,22 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1045636;
-extern uint32_t dword_5d4594_1303452;
-extern uint32_t dword_5d4594_1197312;
-extern uint32_t dword_5d4594_1197316;
-extern uint32_t dword_5d4594_1197320;
-extern uint32_t dword_5d4594_1197324;
-extern uint32_t dword_5d4594_1197328;
-extern uint32_t dword_5d4594_1197332;
-extern uint32_t dword_5d4594_1197336;
-extern int nox_win_width;
-int sub_4560D0(int a1, int a2);
-int sub_49B420(int a1, int a2, int* a3, int a4);
-int nox_xxx_guiKick_48D0A0(int a1, int a2, int* a3, int a4);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -27,14 +10,13 @@ import (
 // the window of the kicks, ported to Go. They keep their C names and signatures, for the C code
 // that calls them.
 
-//export sub_456070
-func sub_456070() C.int {
+func sub_456070() int32 {
 	// Inits the window of the ball (at 1045636), once: loads it, sets its draw (and no proc nor
 	// tooltip; before the check of no window), hides it, and loads the image of the borders of the
 	// selected ones (at 1045648). Returns 1, or 0 of no window.
 	if dword_5d4594_1045636 == 0 {
-		dword_5d4594_1045636 = C.uint32_t(uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("gui_fb.wnd"), nil))))
-		nox_window_set_all_funcs_go(winAt(dword_5d4594_1045636), nil, unsafe.Pointer(C.sub_4560D0), nil)
+		dword_5d4594_1045636 = uint32(uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("gui_fb.wnd"), nil))))
+		nox_window_set_all_funcs_go(winAt(dword_5d4594_1045636), nil, cptr_sub_4560D0, nil)
 		if dword_5d4594_1045636 == 0 {
 			return 0
 		}
@@ -44,12 +26,11 @@ func sub_456070() C.int {
 	return 1
 }
 
-//export sub_49B3E0
-func sub_49B3E0() C.int {
+func sub_49B3E0() int32 {
 	// Inits the window of the end of the games (at 1303452): loads it (of its proc), hides it, and
 	// clears the flag 8 of it and of its children. Returns 1, or 0 of no window.
-	result := nox_new_window_from_file(internCStr("GGOver.wnd"), unsafe.Pointer(C.sub_49B420))
-	dword_5d4594_1303452 = C.uint32_t(uintptr(unsafe.Pointer(result)))
+	result := nox_new_window_from_file(internCStr("GGOver.wnd"), cptr_sub_49B420)
+	dword_5d4594_1303452 = uint32(uintptr(unsafe.Pointer(result)))
 	if result == nil {
 		return 0
 	}
@@ -58,21 +39,20 @@ func sub_49B3E0() C.int {
 	return 1
 }
 
-//export sub_48D000_initGuiKick
-func sub_48D000_initGuiKick() C.int {
+func sub_48D000_initGuiKick() int32 {
 	// Inits the window of the kicks (at 1197312): loads it (of its proc), finds its lists (the
 	// children 4320, at 1197316, and 4321, at 1197320), centers it on the width of the screen (of
 	// its width at 8, signed; at its offset y at 20), hides it, and clears the counts of the lists
 	// (at 1197324 to 1197336). Returns 1, or 0 of no window.
-	v0 := nox_new_window_from_file(internCStr("GuiKick.wnd"), unsafe.Pointer(C.nox_xxx_guiKick_48D0A0))
-	dword_5d4594_1197312 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
+	v0 := nox_new_window_from_file(internCStr("GuiKick.wnd"), cptr_nox_xxx_guiKick_48D0A0)
+	dword_5d4594_1197312 = uint32(uintptr(unsafe.Pointer(v0)))
 	if v0 == nil {
 		return 0
 	}
-	dword_5d4594_1197316 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(v0, 4320))))
-	dword_5d4594_1197320 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1197312), 4321))))
+	dword_5d4594_1197316 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(v0, 4320))))
+	dword_5d4594_1197320 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1197312), 4321))))
 	win := unsafe.Pointer(winAt(dword_5d4594_1197312))
-	nox_window_setPos_46A9B0(winAt(dword_5d4594_1197312), int((nox_win_width-C.int(uint32(AsWindowP(win).SizeVal.X)))/2), int(int32(uint32(AsWindowP(win).Off.Y))))
+	nox_window_setPos_46A9B0(winAt(dword_5d4594_1197312), int((nox_win_width-int32(uint32(AsWindowP(win).SizeVal.X)))/2), int(int32(uint32(AsWindowP(win).Off.Y))))
 	nox_window_set_hidden(winAt(dword_5d4594_1197312), 1)
 	dword_5d4594_1197324 = 0
 	dword_5d4594_1197328 = 0

@@ -1,22 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-#include "GAME3_2.h"
-
-extern uint32_t dword_5d4594_2516328;
-extern uint32_t dword_5d4594_2516344;
-extern uint32_t dword_5d4594_2516348;
-extern uint32_t dword_5d4594_2516352;
-extern uint32_t dword_5d4594_2516356;
-extern uint32_t dword_5d4594_2523764;
-extern unsigned int dword_5d4594_2650652;
-
-void nox_common_list_append_4258E0(nox_list_item_t* list, nox_list_item_t* cur);
-*/
-import "C"
 import (
 	"encoding/binary"
 	"math"
@@ -29,7 +12,7 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_server_makeServerInfoPacket_554040(inBuf *C.char, inSz C.int, out *C.char) C.uint {
+func nox_server_makeServerInfoPacket_554040(inBuf *int8, inSz int32, out *int8) uint32 {
 	v3 := getServerSettings()
 	game := (*server.Settings2)(unsafe.Pointer(nox_xxx_cliGamedataGet_416590(0)))
 	if sub_43AF30() == 0 || sub_4D6F30() != 0 {
@@ -74,21 +57,21 @@ func nox_server_makeServerInfoPacket_554040(inBuf *C.char, inSz C.int, out *C.ch
 	binary.LittleEndian.PutUint32(buf[40:], v3.Field44)
 	copy(buf[44:48], unsafe.Slice((*byte)(unsafe.Pointer(inBuf)), 12)[8:12])
 	copy(buf[48:68], unsafe.Slice((*byte)(unsafe.Pointer(&game.Field24)), 20))
-	outBytes := unsafe.Slice((*byte)(unsafe.Pointer(out)), 72+int(C.strlen(srvName))+1)
+	outBytes := unsafe.Slice((*byte)(unsafe.Pointer(out)), 72+int(cStrlen(srvName))+1)
 	copy(outBytes[:72], buf[:])
-	C.strcpy((*C.char)(unsafe.Pointer(&outBytes[72])), srvName)
-	return C.uint(72 + C.strlen(srvName) + 1)
+	cStrcpy((*int8)(unsafe.Pointer(&outBytes[72])), srvName)
+	return uint32(72 + cStrlen(srvName) + 1)
 }
 
-func sub_56F1C0() C.int {
-	v0 := C.int(C.time(nil))
+func sub_56F1C0() int32 {
+	v0 := int32(cTime(nil))
 	sub_56FF00(v0)
 	dword_5d4594_2516352 = 0
-	dword_5d4594_2516348 = C.uint32_t(gameFrame())
+	dword_5d4594_2516348 = uint32(gameFrame())
 	dword_5d4594_2516344 = 0
 	*memmap.PtrUint16(0x587000, 311204) = 0
 	dword_5d4594_2516356 = 657757279
-	dword_5d4594_2516348 ^= C.uint32_t(nox_xxx_protect_56F240())
+	dword_5d4594_2516348 ^= uint32(nox_xxx_protect_56F240())
 	dword_5d4594_2516328 = ^dword_5d4594_2516348
 	*memmap.PtrUint32(0x5D4594, 2516340) = uint32(nox_xxx_protectionCreateInt_56F400(0))
 	sub_56F250()
@@ -97,24 +80,24 @@ func sub_56F1C0() C.int {
 	return result
 }
 
-func nox_xxx_protectionCreateStructForFloat_56F480(a1 C.int, val C.float) C.int {
+func nox_xxx_protectionCreateStructForFloat_56F480(a1 int32, val float32) int32 {
 	a2 := math.Float32bits(float32(val))
-	v2 := nativeAlloc[C.nox_protection_t]()
+	v2 := nativeAlloc[nox_protection_t]()
 	if v2 == nil {
 		return 0
 	}
 	v2.prev = nil
 	v2.next = nil
-	v3 := C.uint32_t(a1) ^ dword_5d4594_2516348
+	v3 := uint32(a1) ^ dword_5d4594_2516348
 	v2.key = v3
 	dword_5d4594_2516328 ^= v3
-	v4 := C.uint32_t(a2) ^ dword_5d4594_2516348
+	v4 := uint32(a2) ^ dword_5d4594_2516348
 	v2.value = v4
 	dword_5d4594_2516328 ^= v4
 	return sub_56F2F0(v2)
 }
 
-func nox_xxx_protectData_56F5C0() C.int {
+func nox_xxx_protectData_56F5C0() int32 {
 	if dword_5d4594_2516348 == 0 {
 		nullsub_31(1)
 	}
@@ -122,24 +105,24 @@ func nox_xxx_protectData_56F5C0() C.int {
 	v1 := uint32(dword_5d4594_2516348)
 	v2 := uint32(nox_xxx_protect_56F240()) ^ v0
 	v3 := v2 ^ v1
-	dword_5d4594_2516328 = C.uint32_t(^v2)
+	dword_5d4594_2516328 = uint32(^v2)
 	cntPtr := memmap.PtrUint16(0x587000, 311204)
 	v4 := uint32(*cntPtr)
 	for i := int32(0); i < int32(*cntPtr>>2); i++ {
 		v6 := nox_common_randomInt_415FA0(0, int(v4>>1))
 		v7 := nox_common_randomInt_415FA0(int(*cntPtr>>1)+1, int(*cntPtr)-1)
 		if v6 != v7 {
-			v14 := sub_56F6F0(C.int(v7))
-			v8 := sub_56F6F0(C.int(v6))
+			v14 := sub_56F6F0(int32(v7))
+			v8 := sub_56F6F0(int32(v6))
 			sub_56F720(v8, v14)
 		}
 		v4 = uint32(*cntPtr)
 	}
-	v9 := (*C.nox_protection_t)(intPtr(C.int(dword_5d4594_2516344)))
+	v9 := (*nox_protection_t)(intPtr(int32(dword_5d4594_2516344)))
 	dword_5d4594_2516348 = 0
 	for v9 != nil {
-		v10 := C.uint32_t(v3) ^ v9.key
-		v11 := C.uint32_t(v3) ^ v9.value
+		v10 := uint32(v3) ^ v9.key
+		v11 := uint32(v3) ^ v9.value
 		v9.key = v10
 		v9.value = v11
 		dword_5d4594_2516328 ^= v10
@@ -149,60 +132,60 @@ func nox_xxx_protectData_56F5C0() C.int {
 	result := v2 ^ uint32(dword_5d4594_2516348)
 	v12 := v2 == uint32(dword_5d4594_2516348)
 	*memmap.PtrUint32(0x5D4594, 2516364)++
-	dword_5d4594_2516348 ^= C.uint32_t(v2)
+	dword_5d4594_2516348 ^= uint32(v2)
 	if v12 {
 		nullsub_31(1)
 	}
-	return C.int(result)
+	return int32(result)
 }
 
-func sub_57A1E0(a1 *C.int, a2 *C.char, a3 *C.int, a4 C.char, a5 C.short) C.char {
+func sub_57A1E0(a1 *int32, a2 *int8, a3 *int32, a4 int8, a5 int16) int8 {
 	v5 := a3
-	v6 := C.int(int32(int16(a5)) & 0x17F0)
+	v6 := int32(int32(int16(a5)) & 0x17F0)
 	if a3 != nil {
 		sub_57ADF0(a3)
 	}
 	rules := (*server.Settings2)(unsafe.Pointer(a1))
 	resetRuleMasks(rules)
 	if int8(a4)&3 != 0 {
-		v14p, free14 := alloc.New([256]C.char{})
+		v14p, free14 := alloc.New([256]int8{})
 		defer free14()
-		v15p, free15 := alloc.New([256]C.char{})
+		v15p, free15 := alloc.New([256]int8{})
 		defer free15()
 		v14 := &v14p[0]
 		v15 := &v15p[0]
 		v15p[0] = 0
-		C.strcpy(v14, internCStr("maps\\"))
-		C.strncat(v14, (*C.char)(unsafe.Pointer(&rules.Field0[0])), 8)
-		C.strcat(v14, internCStr("\\"))
-		var v10 C.int
+		cStrcpy(v14, internCStr("maps\\"))
+		cStrncat(v14, (*int8)(unsafe.Pointer(&rules.Field0[0])), 8)
+		cStrcat(v14, internCStr("\\"))
+		var v10 int32
 		if int8(a4)&2 != 0 {
-			C.strcpy(v15, v14)
+			cStrcpy(v15, v14)
 			if a2 != nil {
-				C.strcat(v15, a2)
+				cStrcat(v15, a2)
 			} else {
-				C.strcat(v15, internCStr("user.rul"))
+				cStrcat(v15, internCStr("user.rul"))
 			}
-			v10 = sub_57A3F0(v15, C.int(uintptr(unsafe.Pointer(rules))), C.int(uintptr(unsafe.Pointer(a3))), v6)
+			v10 = sub_57A3F0(v15, int32(uintptr(unsafe.Pointer(rules))), int32(uintptr(unsafe.Pointer(a3))), v6)
 			v5 = a3
 		}
 		if int8(a4)&1 != 0 && v10 == 0 {
-			C.strncat(v14, (*C.char)(unsafe.Pointer(&rules.Field0[0])), 8)
-			C.strncat(v14, internCStr(".rul"), 255)
-			sub_57A3F0(v14, C.int(uintptr(unsafe.Pointer(rules))), C.int(uintptr(unsafe.Pointer(v5))), v6)
+			cStrncat(v14, (*int8)(unsafe.Pointer(&rules.Field0[0])), 8)
+			cStrncat(v14, internCStr(".rul"), 255)
+			sub_57A3F0(v14, int32(uintptr(unsafe.Pointer(rules))), int32(uintptr(unsafe.Pointer(v5))), v6)
 		}
 	}
 	if dword_5d4594_2650652 != 0 && int8(a4)&4 != 0 {
-		sub_57A3F0(internCStr("internet.rul"), C.int(uintptr(unsafe.Pointer(rules))), C.int(uintptr(unsafe.Pointer(v5))), v6)
+		sub_57A3F0(internCStr("internet.rul"), int32(uintptr(unsafe.Pointer(rules))), int32(uintptr(unsafe.Pointer(v5))), v6)
 	}
-	result := C.char(a5)
+	result := int8(a5)
 	if int16(a5)&0x40 != 0 {
-		result = C.char(sub_453FA0(C.int(uintptr(unsafe.Pointer(&rules.Field24))), 132, 0))
+		result = int8(sub_453FA0(int32(uintptr(unsafe.Pointer(&rules.Field24))), 132, 0))
 	}
 	return result
 }
 
-func sub_57A3F0(a1 *C.char, a2, a3, a4 C.int) C.int {
+func sub_57A3F0(a1 *int8, a2, a3, a4 int32) int32 {
 	dword_5d4594_2523764 = 6128
 	v5 := nox_fs_open_text(a1)
 	if v5 == nil {
@@ -210,14 +193,14 @@ func sub_57A3F0(a1 *C.char, a2, a3, a4 C.int) C.int {
 	}
 	v8p, free8 := alloc.New([256]byte{})
 	defer free8()
-	v9p, free9 := alloc.New([256]C.wchar2_t{})
+	v9p, free9 := alloc.New([256]uint16{})
 	defer free9()
 	v8 := v8p[:]
 	v9 := v9p[:]
 	if !bool(nox_fs_feof(v5)) {
 		for {
 			clear(v8)
-			nox_fs_fgets(v5, (*C.char)(unsafe.Pointer(&v8p[0])), 256)
+			nox_fs_fgets(v5, (*int8)(unsafe.Pointer(&v8p[0])), 256)
 			for i := 0; i < 256; i++ {
 				if v8[i] == '\n' {
 					v8[i] = 0
@@ -230,7 +213,7 @@ func sub_57A3F0(a1 *C.char, a2, a3, a4 C.int) C.int {
 			if v8[0] != 0 {
 				i := 0
 				for ; i < 255 && v8[i] != 0; i++ {
-					v9[i] = C.wchar2_t(v8[i])
+					v9[i] = uint16(v8[i])
 				}
 				v9[i] = 0
 				sub_57A4D0(&v9p[0], a2, a3, a4)
@@ -244,10 +227,10 @@ func sub_57A3F0(a1 *C.char, a2, a3, a4 C.int) C.int {
 	return 1
 }
 
-func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
-	tokens, free12 := alloc.New([32]*C.wchar2_t{})
+func sub_57A4D0(a1 *uint16, a2, a3, a4 int32) {
+	tokens, free12 := alloc.New([32]*uint16{})
 	defer free12()
-	v13p, free13 := alloc.New([256]C.wchar2_t{})
+	v13p, free13 := alloc.New([256]uint16{})
 	defer free13()
 
 	v13 := &v13p[0]
@@ -259,7 +242,7 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 	nox_wcscpy(v13, a1)
 	delimQuote := internWStr("\"\n\r")
 	delimSpace := internWStr(" \n\t\r")
-	var v7 *C.wchar2_t
+	var v7 *uint16
 	if v13p[0] == 34 {
 		v7 = nox_wcstok(&v13p[1], delimQuote)
 		v5 = 1
@@ -278,7 +261,7 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 			}
 			ws := unsafe.Slice((*uint16)(unsafe.Pointer(v7)), n+2)
 			if ws[n] == 34 {
-				v7 = nox_wcstok((*C.wchar2_t)(unsafe.Pointer(&ws[n+1])), delimQuote)
+				v7 = nox_wcstok((*uint16)(unsafe.Pointer(&ws[n+1])), delimQuote)
 				v5 = 1
 			} else {
 				v7 = nox_wcstok(nil, delimSpace)
@@ -289,18 +272,18 @@ func sub_57A4D0(a1 *C.wchar2_t, a2, a3, a4 C.int) {
 			}
 		}
 		if v4 != 0 {
-			if sub_57A620(C.uchar(v4), &tokens[0], a2, a4) == 0 {
+			if sub_57A620(uint8(v4), &tokens[0], a2, a4) == 0 {
 				if a3 != 0 {
-					v10 := nativeAlloc[C.nox_wstring_list_item_t]()
+					v10 := nativeAlloc[nox_wstring_list_item_t]()
 					nox_wcscpy(&v10.text[0], a1)
-					nox_common_list_append_4258E0((*C.nox_list_item_t)(intPtr(a3)), (*C.nox_list_item_t)(unsafe.Pointer(v10)))
+					nox_common_list_append_4258E0((*nox_list_item_t)(intPtr(a3)), (*nox_list_item_t)(unsafe.Pointer(v10)))
 				}
 			}
 		}
 	}
 }
 
-func wstrToNarrowBuf(dst []byte, w *C.wchar2_t) {
+func wstrToNarrowBuf(dst []byte, w *uint16) {
 	if w == nil {
 		dst[0] = 0
 		return
@@ -317,17 +300,17 @@ func wstrToNarrowBuf(dst []byte, w *C.wchar2_t) {
 	dst[i] = 0
 }
 
-func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
+func sub_57A620(a1 uint8, a2 **uint16, a3, a4 int32) int32 {
 	v4 := unsafe.Slice(a2, int(uint8(a1)))
 	v16p, free16 := alloc.New([100]byte{})
 	defer free16()
 	v16 := v16p[:]
-	v16c := (*C.char)(unsafe.Pointer(&v16p[0]))
+	v16c := (*int8)(unsafe.Pointer(&v16p[0]))
 
 	wstrToNarrowBuf(v16, v4[0])
 	for v5 := uint8(0); v5 < 7; v5++ {
-		if C.strcmp((*C.char)(*memmap.PtrPtr(0x587000, uintptr(312208+8*int(v5)))), v16c) == 0 {
-			dword_5d4594_2523764 = C.uint32_t(memmap.Uint32(0x587000, uintptr(312212+8*int(v5))))
+		if cStrcmp((*int8)(*memmap.PtrPtr(0x587000, uintptr(312208+8*int(v5)))), v16c) == 0 {
+			dword_5d4594_2523764 = uint32(memmap.Uint32(0x587000, uintptr(312212+8*int(v5))))
 			return bool2Cint(uint32(a4) == uint32(dword_5d4594_2523764))
 		}
 	}
@@ -408,7 +391,7 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 		}
 		if uint32(nox_xxx_spellFlags_424A70(v6))&0x7000000 != 0 {
 			if _nox_wcsicmp(v4[3], internWStr("off")) == 0 {
-				sub_453FA0(C.int(uintptr(unsafe.Pointer(&rules.Field24))), C.int(v6), 0)
+				sub_453FA0(int32(uintptr(unsafe.Pointer(&rules.Field24))), int32(v6), 0)
 			}
 		}
 	}
@@ -418,32 +401,32 @@ func sub_57A620(a1 C.uchar, a2 **C.wchar2_t, a3, a4 C.int) C.int {
 	return 0
 }
 
-func sub_57A950(a1 *C.char) C.int {
-	v2p, free2 := alloc.New([256]C.char{})
+func sub_57A950(a1 *int8) int32 {
+	v2p, free2 := alloc.New([256]int8{})
 	defer free2()
 	v2 := &v2p[0]
-	C.strcpy(v2, internCStr("maps\\"))
-	C.strncat(v2, a1, 256-6)
-	n := C.strlen(v2)
+	cStrcpy(v2, internCStr("maps\\"))
+	cStrncat(v2, a1, 256-6)
+	n := cStrlen(v2)
 	v2p[n-4] = 0
-	C.strncat(v2, internCStr("\\"), 256-4)
-	C.strcat(v2, a1)
+	cStrncat(v2, internCStr("\\"), 256-4)
+	cStrcat(v2, a1)
 	return sub_4D0550(v2)
 }
 
-func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
+func sub_57AAA0(a1 *int8, a2 *int8, a3 *int32) int8 {
 	rules := (*server.Settings2)(unsafe.Pointer(a2))
 	v3 := int8(rules.Field52)
 	if v3 < 0 {
-		return C.char(v3)
+		return int8(v3)
 	}
-	fnP, freeFn := alloc.New([256]C.char{})
+	fnP, freeFn := alloc.New([256]int8{})
 	defer freeFn()
 	fn := &fnP[0]
-	C.strcpy(fn, internCStr("maps\\"))
-	C.strncat(fn, a2, 8)
-	C.strncat(fn, internCStr("\\"), 10)
-	C.strcat(fn, a1)
+	cStrcpy(fn, internCStr("maps\\"))
+	cStrncat(fn, a2, 8)
+	cStrncat(fn, internCStr("\\"), 10)
+	cStrcat(fn, a1)
 	v4 := nox_fs_create_text(fn)
 	if v4 == nil {
 		return 0
@@ -455,7 +438,7 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 	v23p, free23 := alloc.New([256]byte{})
 	defer free23()
 	v23 := v23p[:]
-	v23c := (*C.char)(unsafe.Pointer(&v23p[0]))
+	v23c := (*int8)(unsafe.Pointer(&v23p[0]))
 	writeStr := func(s string) {
 		copy(v23, s)
 		if len(s) < len(v23) {
@@ -467,15 +450,15 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 	}
 
 	if dword_5d4594_2650652 != 0 {
-		C.strcpy((*C.char)(unsafe.Pointer(&v21p.Field0[0])), a2)
-		C.strcpy((*C.char)(unsafe.Pointer(&v19p.Field0[0])), a2)
-		mode := C.short(rules.Field52)
-		sub_57A1E0((*C.int)(unsafe.Pointer(v21p)), nil, nil, 4, mode)
-		sub_57A1E0((*C.int)(unsafe.Pointer(v19p)), nil, nil, 3, mode)
+		cStrcpy((*int8)(unsafe.Pointer(&v21p.Field0[0])), a2)
+		cStrcpy((*int8)(unsafe.Pointer(&v19p.Field0[0])), a2)
+		mode := int16(rules.Field52)
+		sub_57A1E0((*int32)(unsafe.Pointer(v21p)), nil, nil, 4, mode)
+		sub_57A1E0((*int32)(unsafe.Pointer(v19p)), nil, nil, 3, mode)
 	}
 	if a3 != nil {
-		for it := nox_common_list_getFirstSafe_425890((*C.nox_list_item_t)(unsafe.Pointer(a3))); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
-			wstrToNarrowBuf(v23, &(*C.nox_wstring_list_item_t)(unsafe.Pointer(it)).text[0])
+		for it := nox_common_list_getFirstSafe_425890((*nox_list_item_t)(unsafe.Pointer(a3))); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
+			wstrToNarrowBuf(v23, &(*nox_wstring_list_item_t)(unsafe.Pointer(it)).text[0])
 			n := strings.IndexByte(string(v23), 0)
 			if n < 0 {
 				n = len(v23) - 2
@@ -487,16 +470,16 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 			nox_fs_fputs(v4, v23c)
 		}
 	}
-	v6 := sub_57A1B0(C.short(rules.Field52))
+	v6 := sub_57A1B0(int16(rules.Field52))
 	nox_fs_fputs(v4, v6)
 	nox_fs_fputs(v4, internCStr("\n"))
 	for v7 := 1; v7 <= 136; v7++ {
 		if nox_xxx_spellIsValid_424B50(v7) &&
-			sub_454000(C.int(uintptr(unsafe.Pointer(&rules.Field24))), C.int(v7)) == 0 &&
+			sub_454000(int32(uintptr(unsafe.Pointer(&rules.Field24))), int32(v7)) == 0 &&
 			uint32(nox_xxx_spellFlags_424A70(v7))&0x7000000 != 0 &&
 			(dword_5d4594_2650652 == 0 ||
-				sub_454000(C.int(uintptr(unsafe.Pointer(&v21p.Field24))), C.int(v7)) != 0 ||
-				sub_454000(C.int(uintptr(unsafe.Pointer(&v19p.Field24))), C.int(v7)) == 0) {
+				sub_454000(int32(uintptr(unsafe.Pointer(&v21p.Field24))), int32(v7)) != 0 ||
+				sub_454000(int32(uintptr(unsafe.Pointer(&v19p.Field24))), int32(v7)) == 0) {
 			v9 := GoString(nox_xxx_spellNameByN_424870(v7))
 			writeStr("set spell \"" + v9 + "\" off\n")
 		}
@@ -521,9 +504,9 @@ func sub_57AAA0(a1 *C.char, a2 *C.char, a3 *C.int) C.char {
 	return 0
 }
 
-func sub_57CDB0(a1 *C.int2, a2 *C.float, a3 *C.float2) C.int {
-	const diag = C.float(0.70709997)
-	pts := unsafe.Slice((*C.float2)(unsafe.Pointer(a2)), 2)
+func sub_57CDB0(a1 *int2, a2 *float32, a3 *float2) int32 {
+	const diag = float32(0.70709997)
+	pts := unsafe.Slice((*float2)(unsafe.Pointer(a2)), 2)
 	v9 := int8(sub_57F2A0(&pts[0], a1.field_0, a1.field_4))
 	v4 := int8(sub_57F1D0(&pts[1]))
 	switch int8(sub_57B500(int(a1.field_0), int(a1.field_4), 64)) {

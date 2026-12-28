@@ -127,7 +127,7 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		putUTF16Z(wsrc, 0, "Hero")
 		cdst := newCmem(t, 32)
 		rOem := ctest_nox_CharToOemW(wsrc.ptr(0), cdst.ptr(0))
-		oemOut := GoString((*_Ctype_char)(cdst.ptr(0)))
+		oemOut := GoString((*int8)(cdst.ptr(0)))
 
 		// Sentinel -2 returns 0
 		sentinel := unsafe.Pointer(^uintptr(1))

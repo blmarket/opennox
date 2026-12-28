@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME2.h"
-extern uint32_t nox_tile_def_cnt;
-extern uint32_t dword_5d4594_251572;
-int sub_4F0640();
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -26,13 +18,13 @@ var (
 
 func sub_42BFB0() { Sub_42BFB0() }
 
-func nox_xxx_objectTOCgetTT_42C2B0(a1 C.ushort) int { return Nox_xxx_objectTOCgetTT(uint16(a1)) }
+func nox_xxx_objectTOCgetTT_42C2B0(a1 uint16) int { return Nox_xxx_objectTOCgetTT(uint16(a1)) }
 
-func sub_42C310(a1 C.int, a2 C.ushort) { Sub_42C310(int(a1), uint16(a2)) }
+func sub_42C310(a1 int32, a2 uint16) { Sub_42C310(int(a1), uint16(a2)) }
 
-func sub_42C2E0(a1 int) C.ushort { return C.ushort(Sub_42C2E0(a1)) }
+func sub_42C2E0(a1 int) uint16 { return uint16(Sub_42C2E0(a1)) }
 
-func sub_42C300() C.ushort { return C.ushort(Sub_42C300()) }
+func sub_42C300() uint16 { return uint16(Sub_42C300()) }
 
 func sub_42BFE0() { Sub_42BFE0() }
 
@@ -71,14 +63,14 @@ func Nox_thing_read_floor_485B30(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(nox_thing_read_floor_485B30((*nox_memfile)(f.C()), (*C.char)(unsafe.Pointer(&buf[0]))))
+	return int(nox_thing_read_floor_485B30((*nox_memfile)(f.C()), (*int8)(unsafe.Pointer(&buf[0]))))
 }
 
 func Nox_thing_read_edge_485D40(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(nox_thing_read_edge_485D40((*nox_memfile)(f.C()), (*C.char)(unsafe.Pointer(&buf[0]))))
+	return int(nox_thing_read_edge_485D40((*nox_memfile)(f.C()), (*int8)(unsafe.Pointer(&buf[0]))))
 }
 
 func Nox_thing_read_WALL_414F60(f *binfile.MemFile, buf []byte) int {
@@ -103,7 +95,7 @@ func Nox_thing_read_audio_415660(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(nox_thing_read_audio_415660((*nox_memfile)(f.C()), (*C.char)(unsafe.Pointer(&buf[0]))))
+	return int(nox_thing_read_audio_415660((*nox_memfile)(f.C()), (*int8)(unsafe.Pointer(&buf[0]))))
 }
 
 func Nox_thing_read_AVNT_452890(f *binfile.MemFile, buf []byte) int {
@@ -117,14 +109,14 @@ func Nox_thing_read_FLOR_411540(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(nox_thing_read_FLOR_411540((*nox_memfile)(f.C()), (*C.uint8_t)(unsafe.Pointer(&buf[0]))))
+	return int(nox_thing_read_FLOR_411540((*nox_memfile)(f.C()), (*uint8)(unsafe.Pointer(&buf[0]))))
 }
 
 func Nox_thing_read_EDGE_411850(f *binfile.MemFile, buf []byte) int {
 	if cap(buf) < 256*1024 {
 		panic(cap(buf))
 	}
-	return int(nox_thing_read_EDGE_411850((*nox_memfile)(f.C()), (*C.uint8_t)(unsafe.Pointer(&buf[0]))))
+	return int(nox_thing_read_EDGE_411850((*nox_memfile)(f.C()), (*uint8)(unsafe.Pointer(&buf[0]))))
 }
 
 func LoadAllBinFileSectionsResetCounters() {

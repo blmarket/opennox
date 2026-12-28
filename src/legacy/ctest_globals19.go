@@ -2,13 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-extern uint32_t dword_5d4594_3835352;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -18,25 +11,25 @@ func ctestvar_dword_5d4594_3835352() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_411490(a1 int32, a2 int32) int32 {
-	return int32(C.sub_411490(C.int(a1), C.int(a2)))
+	return sub_411490(a1, a2)
 }
 
 func ctest_nox_xxx_mapGenEdge_543EB0(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_mapGenEdge_543EB0(C.int(a1), C.int(a2)))
+	return nox_xxx_mapGenEdge_543EB0(a1, a2)
 }
 
 func ctest_sub_543E60(a1 int32, a2 int32) int32 {
-	return int32(C.sub_543E60(C.int(a1), C.int(a2)))
+	return sub_543E60(a1, a2)
 }
 
 func ctest_nox_xxx_tile_543C50(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32) int32 {
-	return int32(C.nox_xxx_tile_543C50((*C.uint32_t)(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), C.int(a6)))
+	return nox_xxx_tile_543C50((*uint32)(a1), a2, a3, a4, a5, a6)
 }
 
 func ctest_sub_51DA70(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
-	return int32(C.sub_51DA70(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5)))
+	return sub_51DA70(a1, a2, a3, a4, a5)
 }
 
 func ctest_sub_543BC0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32) {
-	C.sub_543BC0(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), C.int(a6))
+	sub_543BC0(a1, a2, a3, a4, a5, a6)
 }

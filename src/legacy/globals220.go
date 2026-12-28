@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern int nox_win_width;
-extern int nox_win_height;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -17,8 +11,7 @@ import (
 // the screen, and of the windows of the colors of the selection of the colors, ported to Go. They
 // keep their C names and signatures, for the C code that calls them.
 
-//export sub_455CD0
-func sub_455CD0(a1 *C.uint8_t, a2 *C.uint32_t) C.int {
+func sub_455CD0(a1 *uint8, a2 *uint32) int32 {
 	// The image of the draw data a2 (of any) at the position of the window a1 of a flag of the CTF,
 	// of the state of the flag (of the bytes at 1045612, by the low byte of the id of the window
 	// less 107): of 1, at 32, of 2, at 48, else at 24; and of the flag 0x20 of the window (at 4),
@@ -44,8 +37,7 @@ func sub_455CD0(a1 *C.uint8_t, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export sub_476E90
-func sub_476E90() C.int {
+func sub_476E90() int32 {
 	// The images at the center of the screen (of 8, at 1096564, of their points at 151208 of
 	// 0x587000) of a frame (at 1096596), of the frame cleared after 3 frames of the game.
 	for i := uintptr(0); i < 8; i++ {
@@ -54,8 +46,8 @@ func sub_476E90() C.int {
 			continue
 		}
 		img := *memmap.PtrPtr(0x5D4594, 1096564+4*i)
-		x := nox_win_width/2 + C.int(memmap.Int32(0x587000, 151208+8*i)) - 16
-		y := C.int(memmap.Int32(0x587000, 151212+8*i)) + nox_win_height/2 - 41
+		x := nox_win_width/2 + int32(memmap.Int32(0x587000, 151208+8*i)) - 16
+		y := int32(memmap.Int32(0x587000, 151212+8*i)) + nox_win_height/2 - 41
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
 		if gameFrame()-*fr > 3 {
 			*fr = 0
@@ -64,8 +56,7 @@ func sub_476E90() C.int {
 	return 1
 }
 
-//export sub_4A6D20
-func sub_4A6D20(a1, a2 C.int) C.int {
+func sub_4A6D20(a1, a2 int32) int32 {
 	// A rectangle at the position of the window a1, of its ends (at 24) less its offsets (at 16),
 	// of the color of the selection (of 3 bytes at 1307796, of rows of 32) of its row (at 32) and
 	// its column (at 34).

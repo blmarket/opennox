@@ -1,13 +1,11 @@
 package legacy
 
-import "C"
 import "unsafe"
 
 // Functions of the objects of the net codes, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export nox_server_getObjectFromNetCode_4ECCB0
-func nox_server_getObjectFromNetCode_4ECCB0(a1 C.int) *nox_object_t {
+func nox_server_getObjectFromNetCode_4ECCB0(a1 int32) *nox_object_t {
 	// The object of the net code a1 (at 36, not of the flag 0x20 at 16): of the cache, else of the
 	// objects (and their inventories) and the new objects, added to the cache, else of the units of
 	// the players (at 2056), or none.
@@ -18,7 +16,7 @@ func nox_server_getObjectFromNetCode_4ECCB0(a1 C.int) *nox_object_t {
 		return uint8(AsObjectP(p).ObjFlags)&0x20 == 0 && AsObjectP(p).NetCode == uint32(a1)
 	}
 	cached := func(p unsafe.Pointer) *nox_object_t {
-		nox_server_netCodeCache_addObj_4ECEA0(C.int(uintptr(p)))
+		nox_server_netCodeCache_addObj_4ECEA0(int32(uintptr(p)))
 		return (*nox_object_t)(p)
 	}
 	for o := nox_server_getFirstObject_4DA790(); o != nil; o = nox_server_getNextObject_4DA7A0(o) {

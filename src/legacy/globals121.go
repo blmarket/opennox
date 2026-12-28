@@ -1,14 +1,12 @@
 package legacy
 
-import "C"
 import "unsafe"
 
 // Functions of the notifies of the creates of units (of the bits of the players they are not
 // hostile to, of mimics), ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export nox_xxx_unitPostCreateNotify_4E7F10
-func nox_xxx_unitPostCreateNotify_4E7F10(a1p *nox_object_t) *C.char {
+func nox_xxx_unitPostCreateNotify_4E7F10(a1p *nox_object_t) *int8 {
 	// Sets the bits (at 140 and 144) of the players (of their indices at 2064) of the units (at
 	// 2056) that the unit a1 is not hostile to. Its result is of the end of the list.
 	obj := AsObjectP(unsafe.Pointer(a1p))

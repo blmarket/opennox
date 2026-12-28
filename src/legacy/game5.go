@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -13,23 +9,20 @@ import (
 // Functions of GAME5.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export sub_545790
-func sub_545790(a1 C.int) C.longlong {
+func sub_545790(a1 int32) int64 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	monsterWaypoints(ud)[0] = 0
 	asMonsterUpdate(ud).Field91 = 0
-	return C.longlong(uint32(uintptr(ud)))
+	return int64(uint32(uintptr(ud)))
 }
 
-//export sub_5457C0
-func sub_5457C0(a1 C.int) C.int {
+func sub_5457C0(a1 int32) int32 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	currentMonsterAction(ud).Args[0] = uintptr(0)
-	return C.int(uintptr(ud))
+	return int32(uintptr(ud))
 }
 
-//export sub_545B00
-func sub_545B00(a1, a2 C.int) {
+func sub_545B00(a1, a2 int32) {
 	// Puts a2 in the next of the 16 entries at 300, and clears the others with it.
 	p := intPtr(a1)
 	ud := asMonsterUpdate(p)
@@ -47,8 +40,7 @@ func sub_545B00(a1, a2 C.int) {
 	}
 }
 
-//export sub_5485B0
-func sub_5485B0(a1, a2 C.int) C.int {
+func sub_5485B0(a1, a2 int32) int32 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	code := AsObjectP(intPtr(a2)).NetCode
 	n := int(asMonsterUpdate(ud).Field543_0)
@@ -62,18 +54,15 @@ func sub_5485B0(a1, a2 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_strikeBomber_549BB0
-func nox_xxx_strikeBomber_549BB0() C.int { return 1 }
+func nox_xxx_strikeBomber_549BB0() int32 { return 1 }
 
-//export nox_xxx_createTrigger_54CA60
-func nox_xxx_createTrigger_54CA60(a1 C.int) *C.uint8_t {
+func nox_xxx_createTrigger_54CA60(a1 int32) *uint8 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	(*server.TriggerUpdateData)(ud).Colors = [6]byte{90, 90, 90, 10, 10, 10}
-	return (*C.uint8_t)(ud)
+	return (*uint8)(ud)
 }
 
-//export nox_xxx_createMonsterGen_54CA90
-func nox_xxx_createMonsterGen_54CA90(a1 C.int) *C.uint32_t {
+func nox_xxx_createMonsterGen_54CA90(a1 int32) *uint32 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	mg := (*monsterGeneratorUpdateData)(ud)
 	mg.Flags = 2
@@ -81,14 +70,13 @@ func nox_xxx_createMonsterGen_54CA90(a1 C.int) *C.uint32_t {
 	mg.Monsters[3][3] = -1
 	mg.Monsters[4][3] = -1
 	mg.Monsters[4][1] = -1
-	return (*C.uint32_t)(ud)
+	return (*uint32)(ud)
 }
 
-//export nox_xxx_createRewardMarker_54CAC0
-func nox_xxx_createRewardMarker_54CAC0(a1 C.int) *C.uint32_t {
+func nox_xxx_createRewardMarker_54CAC0(a1 int32) *uint32 {
 	init := AsObjectP(intPtr(a1)).InitData
 	rm := (*rewardMarkerInit)(init)
 	rm.Field0 = 255
 	rm.Field212 = 0
-	return (*C.uint32_t)(init)
+	return (*uint32)(init)
 }

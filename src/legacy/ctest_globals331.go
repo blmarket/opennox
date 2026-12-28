@@ -1,45 +1,41 @@
 package legacy
 
-/*
-#include "defs.h"
+import (
+	"unsafe"
 
-extern uint32_t dword_5d4594_2488620;
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
 
-static int g331_col_calls = 0;
-static void g331_collide_cb(int a1, int a2, float2* a3) {
-	(void)a1; (void)a2; (void)a3;
-	g331_col_calls++;
-}
-static void* g331_get_collide_cb(void) { return (void*)g331_collide_cb; }
-static void g331_reset_col(void) { g331_col_calls = 0; }
-static int g331_get_col_calls(void) { return g331_col_calls; }
-*/
-import "C"
-import "unsafe"
+var g331ColCalls int32
+
+var g331CollideCb = ccall.Register("g331_collide_cb", func(a *ccall.Args) ccall.Ret {
+	g331ColCalls++
+	return ccall.RetVoid()
+})
 
 func g331OrderUnit(owner, creature unsafe.Pointer, orderType int32) {
-	nox_xxx_orderUnit_533900((*C.nox_object_t)(owner), (*C.nox_object_t)(creature), C.int(orderType))
+	nox_xxx_orderUnit_533900((*nox_object_t)(owner), (*nox_object_t)(creature), orderType)
 }
 func g331EnactUnitOrder(src, unit unsafe.Pointer, orderId int32) {
-	nox_xxx_enactUnitOrder_5339A0(C.int(uintptr(src)), C.int(uintptr(unit)), C.int(orderId))
+	nox_xxx_enactUnitOrder_5339A0(int32(uintptr(src)), int32(uintptr(unit)), orderId)
 }
 func g331MobCalcDir(a1, a2 unsafe.Pointer) {
-	nox_xxx_mobCalcDir_533CC0(C.int(uintptr(a1)), (*C.float)(a2))
+	nox_xxx_mobCalcDir_533CC0(int32(uintptr(a1)), (*float32)(a2))
 }
 func g331Sub533EB0(a1, a2 unsafe.Pointer) {
-	sub_533EB0(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	sub_533EB0(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 func g331Sub537770(a1 unsafe.Pointer) {
-	sub_537770((*C.nox_object_t)(a1))
+	sub_537770((*nox_object_t)(a1))
 }
 func g331ProjectileTraceHit(a1, a2, a3 unsafe.Pointer) int8 {
-	return int8(nox_xxx_projectileTraceHit_537850(C.int(uintptr(a1)), (*C.int)(a2), (*C.float2)(a3)))
+	return nox_xxx_projectileTraceHit_537850(int32(uintptr(a1)), (*int32)(a2), (*float2)(a3))
 }
 func g331SMakeScorch(a1 unsafe.Pointer, a2 int32) {
-	nox_xxx_sMakeScorch_537AF0((*C.float)(a1), C.int(a2))
+	nox_xxx_sMakeScorch_537AF0((*float32)(a1), a2)
 }
 
-func g331CollideCbPtr() uint32 { return uint32(uintptr(C.g331_get_collide_cb())) }
-func g331ResetCol()            { C.g331_reset_col() }
-func g331GetColCalls() int32   { return int32(C.g331_get_col_calls()) }
-func g331GetWallHit() uint32   { return uint32(dword_5d4594_2488620) }
+func g331CollideCbPtr() uint32 { return uint32(uintptr(g331CollideCb)) }
+func g331ResetCol()            { g331ColCalls = 0 }
+func g331GetColCalls() int32   { return g331ColCalls }
+func g331GetWallHit() uint32   { return dword_5d4594_2488620 }

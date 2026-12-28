@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -16,15 +12,15 @@ var (
 
 var _ = [1]struct{}{}[68-unsafe.Sizeof(gui.Anim{})]
 
-func asGUIAnim(p *C.nox_gui_animation) *gui.Anim {
+func asGUIAnim(p *nox_gui_animation) *gui.Anim {
 	return (*gui.Anim)(unsafe.Pointer(p))
 }
 
-func nox_gui_freeAnimation_43C570(a *C.nox_gui_animation) {
+func nox_gui_freeAnimation_43C570(a *nox_gui_animation) {
 	asGUIAnim(a).Free()
 }
 
-func nox_gui_makeAnimation_43C5B0(win *nox_window, x1, y1, x2, y2, in_dx, in_dy, out_dx, out_dy int) *C.nox_gui_animation {
+func nox_gui_makeAnimation_43C5B0(win *nox_window, x1, y1, x2, y2, in_dx, in_dy, out_dx, out_dy int) *nox_gui_animation {
 	a := Nox_gui_makeAnimation_43C5B0(asWindow(win), x1, y1, x2, y2, in_dx, in_dy, out_dx, out_dy)
-	return (*C.nox_gui_animation)(unsafe.Pointer(a))
+	return (*nox_gui_animation)(unsafe.Pointer(a))
 }

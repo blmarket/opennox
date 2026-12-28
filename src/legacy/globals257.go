@@ -1,13 +1,5 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-extern uint32_t dword_5d4594_2490508;
-extern void* nox_alloc_spawn_2386216;
-int nox_xxx_collidePentagram_4EAB20(int a1);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -20,8 +12,7 @@ import (
 // of the generators of the monsters (of their glyphs), and the checks of the collides of the
 // units, ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-//export sub_50E030
-func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
+func sub_50E030(a1 int32, a2 *uint32) int32 {
 	// Adds a spawn of the monster a2 to the generator a1, unless it has one (at 2196 of its data
 	// at 748): a new spawn (of the class nox_alloc_spawn_2386216; of none, the result is 0) of
 	// the monster, at the head of the list of them (sub_50E110), counted at 86 of the data of the
@@ -53,7 +44,7 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 	if ms.Spawn != 0 {
 		return 1
 	}
-	v5 := (*C.nox_spawn_t)(alloc.AsClass(nox_alloc_spawn_2386216).NewObject())
+	v5 := (*nox_spawn_t)(alloc.AsClass(nox_alloc_spawn_2386216).NewObject())
 	if v5 == nil {
 		return 0
 	}
@@ -84,8 +75,7 @@ func sub_50E030(a1 C.int, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export sub_548360
-func sub_548360(a1, a2 C.int) C.int {
+func sub_548360(a1, a2 int32) int32 {
 	// Whether the units a1 and a2 collide (of the ids of the types of the triggers, the black
 	// powders and the telekinesis hands, found once, at dword_5d4594_2490508, 2490512 and
 	// 2490516): not of a pentagram (of its collide at 696) and a hand, of the class 0x80 and the
@@ -99,13 +89,13 @@ func sub_548360(a1, a2 C.int) C.int {
 	if dword_5d4594_2490508 != 0 {
 		v2 = memmap.Uint32(0x5D4594, 2490516)
 	} else {
-		dword_5d4594_2490508 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("Trigger")))
+		dword_5d4594_2490508 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("Trigger")))
 		*memmap.PtrUint32(0x5D4594, 2490512) = objectTypeIndByIDC(internCStr("BlackPowder"))
 		v2 = objectTypeIndByIDC(internCStr("TelekinesisHand"))
 		*memmap.PtrUint32(0x5D4594, 2490516) = v2
 	}
 	p1, p3 := intPtr(a1), intPtr(a2)
-	pent := uint32(uintptr(unsafe.Pointer(C.nox_xxx_collidePentagram_4EAB20)))
+	pent := uint32(uintptr(cptr_nox_xxx_collidePentagram_4EAB20))
 	v4 := uint32(uintptr(AsObjectP(p1).Collide))
 	if v4 == pent && uint32(AsObjectP(p3).TypeInd) == v2 {
 		return 0
@@ -151,7 +141,7 @@ func sub_548360(a1, a2 C.int) C.int {
 		uint32(AsObjectP(p1).TypeInd) != uint32(dword_5d4594_2490508) && uint32(AsObjectP(p3).TypeInd) != uint32(dword_5d4594_2490508) &&
 			(v13&0x11 != 0 && v8&0x24000 != 0 || v8&0x11 != 0 && v11&0x24000 != 0) ||
 		v12 != 0 && v14&0x80 != 0 || v6&0x4000 != 0 && v14&0x4000 != 0 || v6&0x8000 != 0 && v14&0x8000 != 0 ||
-		v11&0x400 != 0 && nox_xxx_unitsHaveSameTeam_4EC520((*C.nox_object_t)(p1), (*C.nox_object_t)(p3)) != 0 {
+		v11&0x400 != 0 && nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(p1), (*nox_object_t)(p3)) != 0 {
 		return 0
 	}
 	return 1

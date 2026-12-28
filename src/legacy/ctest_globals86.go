@@ -2,18 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME5.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_54CE00(a1 int32) {
-	C.sub_54CE00(C.int(a1))
+	sub_54CE00(a1)
 }
 
 func ctest_sub_54CEE0(a1 int32) {
-	C.sub_54CEE0(C.int(a1))
+	sub_54CEE0(a1)
 }

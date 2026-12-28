@@ -2,27 +2,22 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME3_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_guiHealthManaColorInit_470B00() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_guiHealthManaColorInit_470B00())
+	return unsafe.Pointer(nox_xxx_guiHealthManaColorInit_470B00())
 }
 
 func ctest_sub_4B9650(a1 int32) uint32 {
-	return uint32(C.sub_4B9650(C.int(a1)))
+	return sub_4B9650(a1)
 }
 
 func ctest_sub_4B95D0(a1 unsafe.Pointer) uint32 {
-	return uint32(C.sub_4B95D0((*C.nox_drawable)(a1)))
+	return sub_4B95D0((*nox_drawable)(a1))
 }
 
 func ctest_sub_4B96F0(a1 unsafe.Pointer) uint32 {
-	return uint32(C.sub_4B96F0((*C.nox_drawable)(a1)))
+	return sub_4B96F0((*nox_drawable)(a1))
 }

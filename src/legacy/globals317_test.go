@@ -22,7 +22,7 @@ func TestSmallLegacyFiles317(t *testing.T) {
 		defer ctest317_setPlayerStartID(oldID)
 		ctest317_setPlayerStartID(123)
 
-		var pos _Ctype_float2
+		var pos float2
 		pos.field_0 = 11.0
 		pos.field_4 = 22.0
 		ctest_4F7AB0(&pos, nil)

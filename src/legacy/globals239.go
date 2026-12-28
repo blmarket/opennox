@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_5d4594_1522956;
-int sub_4CA720(int a1, int a2);
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -18,14 +12,13 @@ import (
 // mana bombs, ported to Go. They keep their C names and signatures, for the C code that calls
 // them.
 
-//export sub_499490
-func sub_499490(a1 C.int, a2 *C.uint16_t, a3, a4 C.int, a5, a6 C.char) {
+func sub_499490(a1 int32, a2 *uint16, a3, a4 int32, a5, a6 int8) {
 	// Spawns an orb of the type a1 at the point at 4 of a2 (of unsigned words) moved of (a3, a4),
 	// of the point at 0 of a2 (at 432 and 434), of a5 (at 443), of a random byte of 3 to 10 (at
 	// 444), and of a6 (at 445 and 446).
 	const file = "C:\\NoxPost\\src\\client\\Draw\\Fx.c"
 	p := (*orbEndpoints)(unsafe.Pointer(a2))
-	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(a3+C.int(p.X)), int(a4+C.int(p.Y)))
+	dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(a3+int32(p.X)), int(a4+int32(p.Y)))
 	if dr == nil {
 		return
 	}
@@ -39,8 +32,7 @@ func sub_499490(a1 C.int, a2 *C.uint16_t, a3, a4 C.int, a5, a6 C.char) {
 	nox_xxx_sprite_45A110_drawable(dr)
 }
 
-//export sub_499520
-func sub_499520(a1 C.int, a2 *C.short, a3 C.short, a4, a5 C.char) {
+func sub_499520(a1 int32, a2 *int16, a3 int16, a4, a5 int8) {
 	// Spawns an arc of the type a1 at the point at 4 of a2 (of signed words), of the point at 0 of
 	// a2 (at 432 and 434), of its own point (at 436 and 438), of a3 (of its low byte at 442, and
 	// at 508), of the distance between the points (at 440: of the squares of 32 bits that wrap,
@@ -79,13 +71,12 @@ func sub_499520(a1 C.int, a2 *C.short, a3 C.short, a4, a5 C.char) {
 		Angle508     uint16 // 127, 508
 	}
 	arc := (*drawableArc239)(q)
-	arc.ClientUpdate = uint32(uintptr(unsafe.Pointer(C.sub_4CA720)))
+	arc.ClientUpdate = uint32(uintptr(cptr_sub_4CA720))
 	arc.Angle508 = uint16(a3)
 	nox_xxx_sprite_45A110_drawable(dr)
 }
 
-//export nox_xxx_makePointFxCli_499610
-func nox_xxx_makePointFxCli_499610(a1, a2, a3, a4, a5, a6 C.int) C.int {
+func nox_xxx_makePointFxCli_499610(a1, a2, a3, a4, a5, a6 int32) int32 {
 	// Spawns a2 sparks (of none for 0 or below, returned then; else it returns 0) of the type a1
 	// at (a5, a6), of their positions (at 432, of 12 bits of fraction), random directions (at
 	// 299), speeds of 1 to a3 (at 440), times of the end of a4 to 64 frames (at 448, from the
@@ -113,8 +104,7 @@ func nox_xxx_makePointFxCli_499610(a1, a2, a3, a4, a5, a6 C.int) C.int {
 	}
 }
 
-//export nox_xxx_drawEnergyBolt_499710
-func nox_xxx_drawEnergyBolt_499710(a1, a2 C.int, a3 C.short, a4 C.int) C.int {
+func nox_xxx_drawEnergyBolt_499710(a1, a2 int32, a3 int16, a4 int32) int32 {
 	// Spawns 2 sparks of the type a4 at (a1, a2), of their positions (at 432, of 12 bits of
 	// fraction), random directions (at 299), speeds (at 440), times of the end (at 448, from the
 	// frame at 444), z of a3 and more (at 104), and heights (at 296). It returns 0.
@@ -136,8 +126,7 @@ func nox_xxx_drawEnergyBolt_499710(a1, a2 C.int, a3 C.short, a4 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_updDrawDBallCharge_4CE0C0
-func nox_xxx_updDrawDBallCharge_4CE0C0(a1, a2 C.int) C.int {
+func nox_xxx_updDrawDBallCharge_4CE0C0(a1, a2 int32) int32 {
 	// Of 10 tries (each of 50 chances of 101), spawns charm orbs (of the type cached at 1523012)
 	// at random directions (of the table of the circles at 192088 of 0x587000, of its low words)
 	// of 2 to 8 units of the position of the drawable a2 (of words), targeted to it, moved of
@@ -155,17 +144,16 @@ func nox_xxx_updDrawDBallCharge_4CE0C0(a1, a2 C.int) C.int {
 		pt[2] = uint16(AsDrawableP(p).PosVec.X) + v5*memmap.Uint16(0x587000, 192088+8*v4)
 		pt[3] = v6
 		if nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 112) < 50 {
-			v10 := C.char(nox_common_randomIntMinMax_415FF0(6, 10, internCStr(file), 116))
-			v9 := C.int(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), 115))
-			v7 := C.int(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), 114))
-			sub_499490(C.int(memmap.Int32(0x5D4594, 1523012)), (*C.uint16_t)(unsafe.Pointer(&pt[0])), v7, v9, v10, 0)
+			v10 := int8(nox_common_randomIntMinMax_415FF0(6, 10, internCStr(file), 116))
+			v9 := int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), 115))
+			v7 := int32(nox_common_randomIntMinMax_415FF0(-20, 20, internCStr(file), 114))
+			sub_499490(int32(memmap.Int32(0x5D4594, 1523012)), (*uint16)(unsafe.Pointer(&pt[0])), v7, v9, v10, 0)
 		}
 	}
 	return 1
 }
 
-//export nox_xxx_updDrawManabombCharge_4CCAC0
-func nox_xxx_updDrawManabombCharge_4CCAC0(a1 C.int, a2 *C.uint32_t) C.int {
+func nox_xxx_updDrawManabombCharge_4CCAC0(a1 int32, a2 *uint32) int32 {
 	// Spawns 20 violet sparks (of the type cached at 1522960) at random directions (of the table
 	// of the circles at 192088 of 0x587000, of 16 per unit, of the signed divisions) of a quarter
 	// of the outer radius of the mana bombs (truncated) to it of the position of the drawable a2,
@@ -178,7 +166,7 @@ func nox_xxx_updDrawManabombCharge_4CCAC0(a1 C.int, a2 *C.uint32_t) C.int {
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\ManaBomb.c"
 	rad := int32(nox_xxx_gamedataGetFloat_419D40(internCStr("ManaBombOutRadius")))
 	if dword_5d4594_1522956 == 0 {
-		dword_5d4594_1522956 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ManaBombOrb")))
+		dword_5d4594_1522956 = uint32(nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr("ManaBombOrb")))
 		*memmap.PtrUint32(0x5D4594, 1522960) = thingTypeIndByIDC(internCStr("VioletSpark"))
 	}
 	p := unsafe.Pointer(a2)
@@ -204,14 +192,14 @@ func nox_xxx_updDrawManabombCharge_4CCAC0(a1 C.int, a2 *C.uint32_t) C.int {
 		}
 	}
 	if gameFrame()&1 != 0 && gameFrame()-AsDrawableP(p).Field_80 < 10 {
-		var pt [4]C.short
-		pt[0] = C.short(uint16(AsDrawableP(p).PosVec.X))
-		pt[1] = C.short(uint16(AsDrawableP(p).PosVec.Y))
+		var pt [4]int16
+		pt[0] = int16(uint16(AsDrawableP(p).PosVec.X))
+		pt[1] = int16(uint16(AsDrawableP(p).PosVec.Y))
 		for v10 := gameFrame() % 51; v10 < 256; v10 += 51 {
-			pt[2] = pt[0] + C.short(rad/16)*C.short(memmap.Int16(0x587000, uintptr(192088+8*v10)))
-			pt[3] = pt[1] + C.short(rad/16)*C.short(memmap.Int16(0x587000, uintptr(192092+8*v10)))
-			sub_499520(C.int(dword_5d4594_1522956), &pt[0], C.short(v10), 0, 0)
-			sub_499520(C.int(dword_5d4594_1522956), &pt[0], C.short(v10), 1, 0)
+			pt[2] = pt[0] + int16(rad/16)*int16(memmap.Int16(0x587000, uintptr(192088+8*v10)))
+			pt[3] = pt[1] + int16(rad/16)*int16(memmap.Int16(0x587000, uintptr(192092+8*v10)))
+			sub_499520(int32(dword_5d4594_1522956), &pt[0], int16(v10), 0, 0)
+			sub_499520(int32(dword_5d4594_1522956), &pt[0], int16(v10), 1, 0)
 		}
 	}
 	return 1

@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_unitUnFreeze_4E7A60(a1 unsafe.Pointer, a2 int32) int8 {
-	return int8(C.nox_xxx_unitUnFreeze_4E7A60((*C.nox_object_t)(a1), C.int(a2)))
+	return nox_xxx_unitUnFreeze_4E7A60((*nox_object_t)(a1), a2)
 }

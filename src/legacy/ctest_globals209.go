@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME2_3.h"
-#include "GAME3_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_spriteDeleteSomeList_49C4B0() {
-	C.nox_xxx_spriteDeleteSomeList_49C4B0()
+	nox_xxx_spriteDeleteSomeList_49C4B0()
 }
 
 func ctest_nox_xxx_clientRemoveRayEffect_49C450(a1 int32) {
-	C.nox_xxx_clientRemoveRayEffect_49C450(C.int(a1))
+	nox_xxx_clientRemoveRayEffect_49C450(a1)
 }
 
 func ctest_nox_xxx_drawShinySpot_4C4F40(a1 unsafe.Pointer, a2 unsafe.Pointer) int16 {
-	return int16(C.nox_xxx_drawShinySpot_4C4F40((*C.nox_draw_viewport_t)(a1), (*C.nox_drawable)(a2)))
+	return nox_xxx_drawShinySpot_4C4F40((*nox_draw_viewport_t)(a1), (*nox_drawable)(a2))
 }

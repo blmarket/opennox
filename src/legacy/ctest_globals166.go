@@ -2,29 +2,22 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME4_2.h"
-#include "GAME5_2.h"
-int sub_527D50(int a1, char* a2);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctestfn_nullsub_22() unsafe.Pointer {
-	return unsafe.Pointer(C.nullsub_22)
+	return cptr_nullsub_22
 }
 
 func ctest_nox_xxx_itemCheckReadinessEffect_4E0960(a1 int32) int32 {
-	return int32(C.nox_xxx_itemCheckReadinessEffect_4E0960(C.int(a1)))
+	return nox_xxx_itemCheckReadinessEffect_4E0960(a1)
 }
 
 func ctest_nox_xxx_mapGenFinishSpellbook_527DB0(a1 int32, a2 int8) int32 {
-	return int32(C.nox_xxx_mapGenFinishSpellbook_527DB0(C.int(a1), C.char(a2)))
+	return nox_xxx_mapGenFinishSpellbook_527DB0(a1, a2)
 }
 
 func ctest_sub_527D50(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_527D50(C.int(a1), (*C.char)(a2)))
+	return sub_527D50(a1, (*int8)(a2))
 }

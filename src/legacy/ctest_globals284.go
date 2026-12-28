@@ -1,123 +1,69 @@
 package legacy
 
-/*
-#include <stdlib.h>
-#include "defs.h"
-#include "client/audio/ail/compat_mss.h"
+import (
+	"unsafe"
 
-void sub_43EDB0(HSAMPLE a1);
-int nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(int a1, unsigned char* data, int dsz, nox_playerInfo* v8p, nox_object_t* unitp, void* v10p);
-int nox_xxx_drawLightningStep_4BB070(int a1, int a2);
-int nox_xxx_lightningProc2_4BAE60(int2* a1, int2* a2, int a3, short* a4, int a5, int a6, int a7);
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
 
-extern uint32_t dword_5d4594_816412;
-extern uint32_t dword_5d4594_825736;
-extern uint32_t dword_5d4594_826028;
-extern uint32_t dword_5d4594_826032;
-extern nox_window* nox_wnd_quitMenu_825760;
-extern uint32_t nox_color_white_2523948;
-extern uint32_t nox_color_black_2650656;
-extern int nox_win_width;
-extern int nox_win_height;
-
-extern uint32_t dword_5d4594_1046852;
-extern uint32_t dword_5d4594_1046652;
-extern uint32_t dword_5d4594_1047524;
-extern uint32_t dword_5d4594_1046944;
-extern uint32_t dword_5d4594_1046648;
-extern uint32_t dword_5d4594_1046640;
-extern uint32_t dword_8531A0_2576;
-extern float2 obj_5d4594_1046620;
-extern uint32_t dword_5d4594_1046932;
-extern uint32_t dword_5d4594_1046948;
-extern uint32_t dword_5d4594_1046636;
-extern uint32_t dword_5d4594_1046928;
-extern uint32_t dword_5d4594_1047512;
-extern uint32_t dword_5d4594_1046656;
-extern uint32_t dword_5d4594_1046924;
-extern uint32_t dword_5d4594_1047520;
-extern uint32_t nox_xxx_aNox_cfg_0_587000_132132;
-extern uint32_t dword_5d4594_1046936;
-extern uint32_t dword_5d4594_1046872;
-extern uint32_t dword_5d4594_1047516;
-extern uint32_t dword_5d4594_1046868;
-
-extern uint32_t dword_5d4594_1316452;
-extern uint32_t dword_5d4594_1316448;
-extern uint32_t dword_5d4594_1316456;
-extern uint32_t nox_xxx_lightningSteps_587000_178216;
-extern uint32_t dword_5d4594_1316484;
-extern uint32_t dword_5d4594_1316472;
-extern uint32_t dword_5d4594_1316436;
-extern uint32_t dword_5d4594_1316476;
-extern uint32_t dword_5d4594_1316492;
-
-static int ctest284_motd_calls = 0;
-static uint32_t ctest284_motd_hash = 0;
-static int ctest284_motd_proc(int w, int msg, int a3, int a4) {
-	ctest284_motd_calls++;
-	ctest284_motd_hash = ctest284_motd_hash * 33 + (uint32_t)msg + (uint32_t)a4;
-	if (msg == 16397 && a3) {
-		uint16_t* s = (uint16_t*)(uintptr_t)a3;
-		for (int i = 0; s[i] && i < 64; i++) {
-			ctest284_motd_hash = ctest284_motd_hash * 33 + s[i];
+var (
+	ctest284_motd_calls int32
+	ctest284_motd_hash  uint32
+	ctest284_motd_proc  = ccall.Register("ctest284_motd_proc", func(a *ccall.Args) ccall.Ret {
+		msg := a.Int32(1)
+		a3 := a.Ptr(2)
+		a4 := a.Uint32(3)
+		ctest284_motd_calls++
+		ctest284_motd_hash = ctest284_motd_hash*33 + uint32(msg) + a4
+		if msg == 16397 && a3 != nil {
+			s := unsafe.Slice((*uint16)(a3), 64)
+			for i := 0; i < 64 && s[i] != 0; i++ {
+				ctest284_motd_hash = ctest284_motd_hash*33 + uint32(s[i])
+			}
 		}
-	}
-	return 1;
-}
-static void ctest284_set_wnd_proc94(void* w) {
-	*(void**)((char*)w + 148) = (void*)ctest284_motd_proc;
-}
-static void ctest284_reset_motd(void) {
-	ctest284_motd_calls = 0;
-	ctest284_motd_hash = 0;
-}
-static int ctest284_get_motd_calls(void) { return ctest284_motd_calls; }
-static uint32_t ctest284_get_motd_hash(void) { return ctest284_motd_hash; }
+		return ccall.RetInt32(1)
+	})
 
-static int ctest284_collide_calls = 0;
-static void ctest284_collide_fn(int a, int b, uint32_t c) {
-	ctest284_collide_calls += 1 + (a != 0) + (b != 0) + (int)c;
-}
-static void ctest284_set_collide_fn(void* obj) {
-	*(void**)((char*)obj + 696) = (void*)ctest284_collide_fn;
-}
-static int ctest284_get_collide_calls(void) { return ctest284_collide_calls; }
-
-static void* ctest_malloc_284(int n) {
-	return calloc(1, (size_t)n);
-}
-static void ctest_free_284(void* p) {
-	free(p);
-}
-*/
-import "C"
-import "unsafe"
+	ctest284_collide_calls int32
+	ctest284_collide_fn    = ccall.Register("ctest284_collide_fn", func(a *ccall.Args) ccall.Ret {
+		add := int32(1)
+		if a.Int32(0) != 0 {
+			add++
+		}
+		if a.Int32(1) != 0 {
+			add++
+		}
+		add += int32(a.Uint32(2))
+		ctest284_collide_calls += add
+		return ccall.RetVoid()
+	})
+)
 
 // GAME1_3.c wrappers
 func ctest_nox_client_xxx_switchChatMap_43B510() {
 	nox_client_xxx_switchChatMap_43B510()
 }
 func ctest_sub_43BC10(a1 unsafe.Pointer, a2 uint8) unsafe.Pointer {
-	return unsafe.Pointer(sub_43BC10((*C.wchar2_t)(a1), C.uchar(a2)))
+	return unsafe.Pointer(sub_43BC10((*uint16)(a1), a2))
 }
-func ctest_nox_sprintAddrPort_43BC80(addr *C.char, port uint16, dst *C.char) int32 {
-	return int32(nox_sprintAddrPort_43BC80(addr, C.ushort(port), dst))
+func ctest_nox_sprintAddrPort_43BC80(addr *int8, port uint16, dst *int8) int32 {
+	return nox_sprintAddrPort_43BC80(addr, port, dst)
 }
 func ctest_nox_xxx_gui_43E1A0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_gui_43E1A0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_gui_43E1A0(a1))
 }
 func ctest_sub_43EDB0(a1 unsafe.Pointer) {
-	sub_43EDB0(C.HSAMPLE(a1))
+	sub_43EDB0(HSAMPLE(a1))
 }
 func ctest_sub_43EE00(a1 unsafe.Pointer) int32 {
-	return int32(sub_43EE00(a1))
+	return sub_43EE00(a1)
 }
-func ctest_sub_4417E0(a1 unsafe.Pointer, a2 *C.char) {
-	sub_4417E0((*C.wchar2_t)(a1), a2)
+func ctest_sub_4417E0(a1 unsafe.Pointer, a2 *int8) {
+	sub_4417E0((*uint16)(a1), a2)
 }
 func ctest_nox_xxx_drawMessageLines_445530() int32 {
-	return int32(nox_xxx_drawMessageLines_445530())
+	return nox_xxx_drawMessageLines_445530()
 }
 func ctest_nox_xxx_quitDialogYes_445B20() {
 	nox_xxx_quitDialogYes_445B20()
@@ -126,10 +72,10 @@ func ctest_sub_445C20() {
 	sub_445C20()
 }
 func ctest_sub_4466C0(a1, a2, a3, a4 int32) int32 {
-	return int32(sub_4466C0(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return sub_4466C0(a1, a2, a3, a4)
 }
 func ctest_nox_xxx_motdAddSomeTextMB_446730(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_motdAddSomeTextMB_446730((*C.uint8_t)(a1)))
+	return unsafe.Pointer(nox_xxx_motdAddSomeTextMB_446730((*uint8)(a1)))
 }
 func ctest_nox_xxx_motd_4467F0() {
 	nox_xxx_motd_4467F0()
@@ -137,23 +83,23 @@ func ctest_nox_xxx_motd_4467F0() {
 
 // server__network__sdecode.c wrapper
 func ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data unsafe.Pointer, dsz int32, v8p, unitp, v10p unsafe.Pointer) int32 {
-	return int32(nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(
-		C.int(a1), (*C.uchar)(data), C.int(dsz), (*C.nox_playerInfo)(v8p), (*C.nox_object_t)(unitp), v10p,
-	))
+	return nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(
+		a1, (*uint8)(data), dsz, (*nox_playerInfo)(v8p), (*nox_object_t)(unitp), v10p,
+	)
 }
 
 // client__gui__guibook.c wrappers
 func ctest_nox_xxx_bookShowMB_45AD70(a1 int32) {
-	nox_xxx_bookShowMB_45AD70(C.int(a1))
+	nox_xxx_bookShowMB_45AD70(a1)
 }
 func ctest_nox_xxx_bookDrawList_45BD40(a1 int32) int32 {
-	return int32(nox_xxx_bookDrawList_45BD40(C.int(a1)))
+	return nox_xxx_bookDrawList_45BD40(a1)
 }
 func ctest_nox_xxx_book_45CF00(a1 unsafe.Pointer) int32 {
-	return int32(nox_xxx_book_45CF00((*C.uint32_t)(a1)))
+	return nox_xxx_book_45CF00((*uint32)(a1))
 }
 func ctest_nox_xxx_bookDrawFn_45C7D0(a1 unsafe.Pointer) int32 {
-	return int32(nox_xxx_bookDrawFn_45C7D0((*C.uint32_t)(a1)))
+	return nox_xxx_bookDrawFn_45C7D0((*uint32)(a1))
 }
 func ctest_sub_45D870() {
 	sub_45D870()
@@ -161,93 +107,100 @@ func ctest_sub_45D870() {
 
 // client__draw__lightning.c wrappers
 func ctest_nox_xxx_drawLightningStep_4BB070(a1, a2 int32) int32 {
-	return int32(nox_xxx_drawLightningStep_4BB070(C.int(a1), C.int(a2)))
+	return nox_xxx_drawLightningStep_4BB070(a1, a2)
 }
 func ctest_nox_xxx_lightningProc2_4BAE60(a1, a2 unsafe.Pointer, a3 int32, a4 unsafe.Pointer, a5, a6, a7 int32) int32 {
-	return int32(nox_xxx_lightningProc2_4BAE60((*C.int2)(a1), (*C.int2)(a2), C.int(a3), (*C.short)(a4), C.int(a5), C.int(a6), C.int(a7)))
+	return nox_xxx_lightningProc2_4BAE60((*int2)(a1), (*int2)(a2), a3, (*int16)(a4), a5, a6, a7)
 }
 func ctest_nox_thing_lightning_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_lightning_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return nox_thing_lightning_draw((*int32)(a1), (*nox_drawable)(dr))
 }
 func ctest_nox_thing_chain_lightning_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_chain_lightning_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return nox_thing_chain_lightning_bolt_draw((*int32)(a1), (*nox_drawable)(dr))
 }
 func ctest_nox_thing_energy_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_energy_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return nox_thing_energy_bolt_draw((*int32)(a1), (*nox_drawable)(dr))
 }
 func ctest_nox_thing_green_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_green_bolt_draw((*C.int)(a1), (*C.nox_drawable)(dr)))
+	return nox_thing_green_bolt_draw((*int32)(a1), (*nox_drawable)(dr))
 }
 
 // Helpers
-func ctest284Malloc(n int) unsafe.Pointer        { return C.ctest_malloc_284(C.int(n)) }
-func ctest284Free(p unsafe.Pointer)              { C.ctest_free_284(p) }
-func ctest284SetWndProc94(w unsafe.Pointer)      { C.ctest284_set_wnd_proc94(w) }
-func ctest284ResetMotd()                         { C.ctest284_reset_motd() }
-func ctest284GetMotdCalls() int32                { return int32(C.ctest284_get_motd_calls()) }
-func ctest284GetMotdHash() uint32                { return uint32(C.ctest284_get_motd_hash()) }
-func ctest284SetCollideFn(obj unsafe.Pointer)    { C.ctest284_set_collide_fn(obj) }
-func ctest284GetCollideCalls() int32             { return int32(C.ctest284_get_collide_calls()) }
-func ctest284GetDword816412() uint32             { return uint32(dword_5d4594_816412) }
-func ctest284SetDword816412(v uint32)            { dword_5d4594_816412 = C.uint32_t(v) }
-func ctest284GetDword825736() uint32             { return uint32(dword_5d4594_825736) }
-func ctest284SetDword825736(v uint32)            { dword_5d4594_825736 = C.uint32_t(v) }
-func ctest284GetDword826028() uint32             { return uint32(dword_5d4594_826028) }
-func ctest284SetDword826028(v uint32)            { dword_5d4594_826028 = C.uint32_t(v) }
-func ctest284GetDword826032() uint32             { return uint32(dword_5d4594_826032) }
-func ctest284SetDword826032(v uint32)            { dword_5d4594_826032 = C.uint32_t(v) }
-func ctest284GetQuitMenu() unsafe.Pointer        { return unsafe.Pointer(nox_wnd_quitMenu_825760) }
-func ctest284SetQuitMenu(p unsafe.Pointer)       { nox_wnd_quitMenu_825760 = (*C.nox_window)(p) }
-func ctest284GetWinSize() (int32, int32)         { return int32(nox_win_width), int32(nox_win_height) }
-func ctest284SetWinSize(w, h int32)              { nox_win_width = C.int(w); nox_win_height = C.int(h) }
-func ctest284SetColors(w, b uint32)              { nox_color_white_2523948 = C.uint32_t(w); nox_color_black_2650656 = C.uint32_t(b) }
-func ctest284GetDword8531A0_2576() uint32        { return uint32(dword_8531A0_2576) }
-func ctest284SetDword8531A0_2576(v uint32)       { dword_8531A0_2576 = C.uint32_t(v) }
+func ctest284Malloc(n int) unsafe.Pointer { return alloc.AllocPinned(1, uintptr(n)) }
+func ctest284Free(p unsafe.Pointer)       { alloc.FreePinned(p) }
+func ctest284SetWndProc94(w unsafe.Pointer) {
+	*(*unsafe.Pointer)(unsafe.Add(w, 148)) = ctest284_motd_proc
+}
+func ctest284ResetMotd() {
+	ctest284_motd_calls = 0
+	ctest284_motd_hash = 0
+}
+func ctest284GetMotdCalls() int32 { return ctest284_motd_calls }
+func ctest284GetMotdHash() uint32 { return ctest284_motd_hash }
+func ctest284SetCollideFn(obj unsafe.Pointer) {
+	*(*unsafe.Pointer)(unsafe.Add(obj, 696)) = ctest284_collide_fn
+}
+func ctest284GetCollideCalls() int32       { return ctest284_collide_calls }
+func ctest284GetDword816412() uint32       { return dword_5d4594_816412 }
+func ctest284SetDword816412(v uint32)      { dword_5d4594_816412 = v }
+func ctest284GetDword825736() uint32       { return dword_5d4594_825736 }
+func ctest284SetDword825736(v uint32)      { dword_5d4594_825736 = v }
+func ctest284GetDword826028() uint32       { return dword_5d4594_826028 }
+func ctest284SetDword826028(v uint32)      { dword_5d4594_826028 = v }
+func ctest284GetDword826032() uint32       { return dword_5d4594_826032 }
+func ctest284SetDword826032(v uint32)      { dword_5d4594_826032 = v }
+func ctest284GetQuitMenu() unsafe.Pointer  { return unsafe.Pointer(nox_wnd_quitMenu_825760) }
+func ctest284SetQuitMenu(p unsafe.Pointer) { nox_wnd_quitMenu_825760 = (*nox_window)(p) }
+func ctest284GetWinSize() (int32, int32)   { return nox_win_width, nox_win_height }
+func ctest284SetWinSize(w, h int32)        { nox_win_width = w; nox_win_height = h }
+func ctest284SetColors(w, b uint32)        { nox_color_white_2523948 = w; nox_color_black_2650656 = b }
+func ctest284GetDword8531A0_2576() uint32  { return dword_8531A0_2576 }
+func ctest284SetDword8531A0_2576(v uint32) { dword_8531A0_2576 = v }
 func ctest284SetBookGlobals(
 	cfg, mode, page, idx, w944, w948, w924, w928, b872, b7512, b7516, b7520, b7524, b6652, b6648, b6852 uint32,
 	f6636, f6640, v0, v4 float32,
 ) {
-	nox_xxx_aNox_cfg_0_587000_132132 = C.uint32_t(cfg)
-	dword_5d4594_1046868 = C.uint32_t(mode)
-	dword_5d4594_1046936 = C.uint32_t(page)
-	dword_5d4594_1046932 = C.uint32_t(idx)
-	dword_5d4594_1046944 = C.uint32_t(w944)
-	dword_5d4594_1046948 = C.uint32_t(w948)
-	dword_5d4594_1046924 = C.uint32_t(w924)
-	dword_5d4594_1046928 = C.uint32_t(w928)
-	dword_5d4594_1046872 = C.uint32_t(b872)
-	dword_5d4594_1047512 = C.uint32_t(b7512)
-	dword_5d4594_1047516 = C.uint32_t(b7516)
-	dword_5d4594_1047520 = C.uint32_t(b7520)
-	dword_5d4594_1047524 = C.uint32_t(b7524)
-	dword_5d4594_1046652 = C.uint32_t(b6652)
-	dword_5d4594_1046648 = C.uint32_t(b6648)
-	dword_5d4594_1046852 = C.uint32_t(b6852)
+	nox_xxx_aNox_cfg_0_587000_132132 = cfg
+	dword_5d4594_1046868 = mode
+	dword_5d4594_1046936 = page
+	dword_5d4594_1046932 = idx
+	dword_5d4594_1046944 = w944
+	dword_5d4594_1046948 = w948
+	dword_5d4594_1046924 = w924
+	dword_5d4594_1046928 = w928
+	dword_5d4594_1046872 = b872
+	dword_5d4594_1047512 = b7512
+	dword_5d4594_1047516 = b7516
+	dword_5d4594_1047520 = b7520
+	dword_5d4594_1047524 = b7524
+	dword_5d4594_1046652 = b6652
+	dword_5d4594_1046648 = b6648
+	dword_5d4594_1046852 = b6852
 	*(*float32)(unsafe.Pointer(&dword_5d4594_1046636)) = f6636
 	*(*float32)(unsafe.Pointer(&dword_5d4594_1046640)) = f6640
-	obj_5d4594_1046620.field_0 = C.float(v0)
-	obj_5d4594_1046620.field_4 = C.float(v4)
+	obj_5d4594_1046620.field_0 = v0
+	obj_5d4594_1046620.field_4 = v4
 }
 func ctest284GetBookState() (uint32, uint32, float32, float32, float32, float32) {
-	return uint32(dword_5d4594_1046656), uint32(dword_5d4594_1046648),
+	return dword_5d4594_1046656, dword_5d4594_1046648,
 		*(*float32)(unsafe.Pointer(&dword_5d4594_1046636)),
 		*(*float32)(unsafe.Pointer(&dword_5d4594_1046640)),
-		float32(obj_5d4594_1046620.field_0),
-		float32(obj_5d4594_1046620.field_4)
+		obj_5d4594_1046620.field_0,
+		obj_5d4594_1046620.field_4
 }
 func ctest284SetLightningGlobals(steps, d448, d476, d492, d452, d456, d436, d472, d484 uint32) {
-	nox_xxx_lightningSteps_587000_178216 = C.uint32_t(steps)
-	dword_5d4594_1316448 = C.uint32_t(d448)
-	dword_5d4594_1316476 = C.uint32_t(d476)
-	dword_5d4594_1316492 = C.uint32_t(d492)
-	dword_5d4594_1316452 = C.uint32_t(d452)
-	dword_5d4594_1316456 = C.uint32_t(d456)
-	dword_5d4594_1316436 = C.uint32_t(d436)
-	dword_5d4594_1316472 = C.uint32_t(d472)
-	dword_5d4594_1316484 = C.uint32_t(d484)
+	nox_xxx_lightningSteps_587000_178216 = steps
+	dword_5d4594_1316448 = d448
+	dword_5d4594_1316476 = d476
+	dword_5d4594_1316492 = d492
+	dword_5d4594_1316452 = d452
+	dword_5d4594_1316456 = d456
+	dword_5d4594_1316436 = d436
+	dword_5d4594_1316472 = d472
+	dword_5d4594_1316484 = d484
 }
 func ctest284GetLightningState() (uint32, uint32, uint32, uint32, uint32) {
-	return uint32(dword_5d4594_1316448), uint32(dword_5d4594_1316476),
-		uint32(dword_5d4594_1316492), uint32(dword_5d4594_1316472),
-		uint32(dword_5d4594_1316436)
+	return dword_5d4594_1316448, dword_5d4594_1316476,
+		dword_5d4594_1316492, dword_5d4594_1316472,
+		dword_5d4594_1316436
 }

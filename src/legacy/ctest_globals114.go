@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_netMarkMinimapForAll_4174B0(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netMarkMinimapForAll_4174B0(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_netMarkMinimapForAll_4174B0(a1, a2))
 }
 
 func ctest_nox_xxx_netUnmarkMinimapSpec_417470(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_netUnmarkMinimapSpec_417470(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(nox_xxx_netUnmarkMinimapSpec_417470(a1, a2))
 }
 
 func ctest_nox_xxx_unitBecomePet_4E7B00(a1 int32, a2 int32) {
-	C.nox_xxx_unitBecomePet_4E7B00(C.int(a1), C.int(a2))
+	nox_xxx_unitBecomePet_4E7B00(a1, a2)
 }

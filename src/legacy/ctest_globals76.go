@@ -2,24 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME4_3.h"
-#include "GAME5.h"
-#include "GAME5_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_scorchInit_537BD0() int32 {
-	return int32(C.nox_xxx_scorchInit_537BD0())
+	return nox_xxx_scorchInit_537BD0()
 }
 
 func ctest_sub_56F4F0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_56F4F0((*C.int)(a1)))
+	return sub_56F4F0((*int32)(a1))
 }
 
 func ctest_nox_xxx_createFnAnim_54CA50(a1 int32) {
-	C.nox_xxx_createFnAnim_54CA50(C.int(a1))
+	nox_xxx_createFnAnim_54CA50(a1)
 }

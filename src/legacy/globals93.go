@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -18,7 +14,7 @@ import (
 // the bit 0x8000 at 16, marked of 0x40 for mark), to 4 for 2 seconds (to the frame at 136), and to
 // 8, then removes it from the updatable objects. Its result is the last value of the C code, of
 // the statuses, the flags or the frame (of no use to the updates).
-func updateStatuses(a1 *C.uint32_t, mark bool) *C.int {
+func updateStatuses(a1 *uint32, mark bool) *int32 {
 	p := unsafe.Pointer(a1)
 	obj := (*nox_object_t)(p)
 	res := uintptr(AsObjectP(p).Field5)
@@ -46,21 +42,18 @@ func updateStatuses(a1 *C.uint32_t, mark bool) *C.int {
 	case st&8 != 0:
 		nox_xxx_unitRemoveFromUpdatable_4DA920(obj)
 	}
-	return (*C.int)(intPtr(C.int(res)))
+	return (*int32)(intPtr(int32(res)))
 }
 
-//export nox_xxx_updateBreak_53DB30
-func nox_xxx_updateBreak_53DB30(a1 *C.uint32_t) *C.int { return updateStatuses(a1, true) }
+func nox_xxx_updateBreak_53DB30(a1 *uint32) *int32 { return updateStatuses(a1, true) }
 
-//export nox_xxx_updateOpen_53DBB0
-func nox_xxx_updateOpen_53DBB0(a1 *C.uint32_t) *C.int { return updateStatuses(a1, false) }
+func nox_xxx_updateOpen_53DBB0(a1 *uint32) *int32 { return updateStatuses(a1, false) }
 
-//export sub_540CE0
-func sub_540CE0(a1, a2 C.int) C.int {
+func sub_540CE0(a1, a2 int32) int32 {
 	// Whether the unit a1 has the buff of the enchantment of the spell a2 (of the first one), or 0.
 	for i := 0; i < 32; i++ {
 		if nox_xxx_getEnchantSpell_424920(i) == int(a2) {
-			return nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(intPtr(a1)), C.char(i))
+			return nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(intPtr(a1)), int8(i))
 		}
 	}
 	return 0

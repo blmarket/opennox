@@ -2,18 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "client__draw__fx.h"
-#include "GAME3.h"
-#include "client__draw__plasma.h"
-#include "client__draw__partscrn.h"
-extern uint32_t dword_5d4594_1098596;
-extern uint32_t dword_5d4594_1098604;
-extern uint32_t dword_5d4594_1313740;
-extern uint32_t dword_5d4594_1316412;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -35,25 +23,25 @@ func ctestvar_dword_5d4594_1316412() (unsafe.Pointer, int) {
 }
 
 func ctestfn_nox_client_screenParticleDraw_489700() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_client_screenParticleDraw_489700)
+	return cptr_nox_client_screenParticleDraw_489700
 }
 
 func ctest_sub_478F80() int32 {
-	return int32(C.sub_478F80())
+	return sub_478F80()
 }
 
 func ctest_sub_4875F0() int32 {
-	return int32(C.sub_4875F0())
+	return sub_4875F0()
 }
 
 func ctest_nox_xxx_draw_499E70(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32, a7 int32) int32 {
-	return int32(C.nox_xxx_draw_499E70(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), C.int(a6), C.int(a7)))
+	return nox_xxx_draw_499E70(a1, a2, a3, a4, a5, a6, a7)
 }
 
 func ctest_sub_4B7EE0(a1 int16) {
-	C.sub_4B7EE0(C.short(a1))
+	sub_4B7EE0(a1)
 }
 
 func ctest_sub_4BA8B0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int8 {
-	return int8(C.sub_4BA8B0((*C.int)(a1), (*C.int)(a2), (*C.int)(a3)))
+	return sub_4BA8B0((*int32)(a1), (*int32)(a2), (*int32)(a3))
 }

@@ -2,26 +2,22 @@
 
 package legacy
 
-/*
-#include "server__script__builtin.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_script_IsTalking_5166A0() int32 {
-	return int32(C.nox_script_IsTalking_5166A0())
+	return nox_script_IsTalking_5166A0()
 }
 
 func ctest_nox_script_PlayerIsTrading_5166E0() int32 {
-	return int32(C.nox_script_PlayerIsTrading_5166E0())
+	return nox_script_PlayerIsTrading_5166E0()
 }
 
 func ctest_nox_script_MakeEnemy_516760() int32 {
-	return int32(C.nox_script_MakeEnemy_516760())
+	return nox_script_MakeEnemy_516760()
 }
 
 func ctest_nox_script_MakeFriendly_516720() int32 {
-	return int32(C.nox_script_MakeFriendly_516720())
+	return nox_script_MakeFriendly_516720()
 }

@@ -2,14 +2,10 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4133D0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4133D0((*C.nox_object_t)(a1)))
+	return sub_4133D0((*nox_object_t)(a1))
 }

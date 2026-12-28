@@ -2,29 +2,22 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-void sub_43DBA0();
-void nox_xxx_sprite_49C4F0();
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_43DBA0() {
-	C.sub_43DBA0()
+	sub_43DBA0()
 }
 
 func ctest_sub_450AD0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_450AD0((*C.char)(a1)))
+	return unsafe.Pointer(sub_450AD0((*int8)(a1)))
 }
 
 func ctest_sub_473930() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_473930())
+	return unsafe.Pointer(sub_473930())
 }
 
 func ctest_nox_xxx_sprite_49C4F0() {
-	C.nox_xxx_sprite_49C4F0()
+	nox_xxx_sprite_49C4F0()
 }

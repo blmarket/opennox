@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern nox_window_yyy nox_windows_arr_1093036[7];
-extern uint32_t dword_5d4594_1090280;
-extern uint32_t dword_5d4594_1090284;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -18,14 +11,13 @@ import (
 // projectiles and of the clothes, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-//export nox_xxx_guiHealthManaColorInit_470B00
-func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
+func nox_xxx_guiHealthManaColorInit_470B00() *uint8 {
 	// The colors of the bars of the health (at 1090284 and 1090280, and at 1091964 and 1092992),
 	// of the windows of the bars (of 7, but 2 and 3), and the values of the bars (of 64, of 24
 	// bytes, at 1093196 and 1094732) cleared. Its result is the end of the values (of no use to its
 	// caller).
-	dword_5d4594_1090284 = C.uint32_t(nox_color_rgb_4344A0(255, 0, 0))
-	dword_5d4594_1090280 = C.uint32_t(nox_color_rgb_4344A0(100, 0, 0))
+	dword_5d4594_1090284 = uint32(nox_color_rgb_4344A0(255, 0, 0))
+	dword_5d4594_1090280 = uint32(nox_color_rgb_4344A0(100, 0, 0))
 	*memmap.PtrUint32(0x5D4594, 1091964) = nox_color_rgb_4344A0(0, 255, 0)
 	*memmap.PtrUint32(0x5D4594, 1092992) = nox_color_rgb_4344A0(0, 100, 0)
 	arr := &nox_windows_arr_1093036
@@ -37,14 +29,14 @@ func nox_xxx_guiHealthManaColorInit_470B00() *C.uchar {
 		{5, 255, 255, 50, 50},
 		{6, 255, 255, 50, 50},
 	} {
-		arr[w.i].color_1 = C.uint32_t(nox_color_rgb_4344A0(w.r1, 0, w.b1))
-		arr[w.i].color_2 = C.uint32_t(nox_color_rgb_4344A0(w.r2, 0, w.b2))
+		arr[w.i].color_1 = uint32(nox_color_rgb_4344A0(w.r1, 0, w.b1))
+		arr[w.i].color_2 = uint32(nox_color_rgb_4344A0(w.r2, 0, w.b2))
 	}
 	for off := uintptr(1094732); off < 1096268; off += 24 {
 		*memmap.PtrUint32(0x5D4594, off-1536) = 0
 		*memmap.PtrUint32(0x5D4594, off) = 0
 	}
-	return (*C.uchar)(memmap.PtrOff(0x5D4594, 1096268))
+	return (*uint8)(memmap.PtrOff(0x5D4594, 1096268))
 }
 
 // setClassMaterials sets the materials 1 to 6 of the colors of the class c (of 3 bytes each, at
@@ -63,7 +55,7 @@ func setClassMaterials(c unsafe.Pointer) uint32 {
 // setDrawableMaterials sets the materials of the class c of the drawable dr (from c), and the
 // materials (at 36 of c, of 4) of the colors of the things of dr (at 432, at 24 of each, or none).
 // Its result is the numeric low-byte-modified word of the last thing, or 0.
-func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) C.uint32_t {
+func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) uint32 {
 	if c == nil {
 		return 0
 	}
@@ -80,24 +72,21 @@ func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) C.uint32_t {
 			v = lowByte(v, col.R)
 		}
 	}
-	return C.uint32_t(v)
+	return uint32(v)
 }
 
-//export sub_4B9650
-func sub_4B9650(a1 C.int) C.uint32_t {
+func sub_4B9650(a1 int32) uint32 {
 	c := nox_xxx_getProjectileClassById_413250(int32(a1))
 	if c == nil {
 		return 0
 	}
-	return C.uint32_t(setClassMaterials(c))
+	return uint32(setClassMaterials(c))
 }
 
-//export sub_4B95D0
-func sub_4B95D0(dr *nox_drawable) C.uint32_t {
+func sub_4B95D0(dr *nox_drawable) uint32 {
 	return setDrawableMaterials(dr, nox_xxx_getProjectileClassById_413250(int32(AsDrawableP(unsafe.Pointer(dr)).TypeIDVal)))
 }
 
-//export sub_4B96F0
-func sub_4B96F0(dr *nox_drawable) C.uint32_t {
+func sub_4B96F0(dr *nox_drawable) uint32 {
 	return setDrawableMaterials(dr, nox_xxx_equipClothFindDefByTT_413270(int32(AsDrawableP(unsafe.Pointer(dr)).TypeIDVal)))
 }

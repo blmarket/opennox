@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -13,17 +12,16 @@ var (
 	Nox_xxx_monsterCreateFn_54C480 func(u *server.Object)
 )
 
-func nox_xxx_monsterCast_540A30(cu *nox_object_t, spellInd C.int, a3p *nox_object_t) {
+func nox_xxx_monsterCast_540A30(cu *nox_object_t, spellInd int32, a3p *nox_object_t) {
 	asObjectS(cu).MonsterCast(spell.ID(spellInd), asObjectS(a3p))
 }
 
-//export nox_xxx_monsterCreateFn_54C480
 func nox_xxx_monsterCreateFn_54C480(u *nox_object_t) {
 	Nox_xxx_monsterCreateFn_54C480(asObjectS(u))
 }
 
 func Nox_xxx_monsterDefByTT_517560(typ int) *server.MonsterDef {
-	return (*server.MonsterDef)(unsafe.Pointer(nox_xxx_monsterDefByTT_517560(C.int(typ))))
+	return (*server.MonsterDef)(unsafe.Pointer(nox_xxx_monsterDefByTT_517560(int32(typ))))
 }
 
 func Nox_xxx_monsterAutoSpells_54C0C0(u *server.Object) {

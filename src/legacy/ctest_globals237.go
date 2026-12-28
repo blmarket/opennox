@@ -2,13 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME2_3.h"
-#include "GAME3_1.h"
-extern uint32_t nox_color_violet_2598268;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -18,13 +11,13 @@ func ctestvar_nox_color_violet_2598268() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_drawHealthManaBar_471C00(a1 int32) int32 {
-	return int32(C.nox_xxx_drawHealthManaBar_471C00(C.int(a1)))
+	return nox_xxx_drawHealthManaBar_471C00(a1)
 }
 
 func ctest_nox_xxx_allocArrayHealthChanges_49A5F0() int32 {
-	return int32(C.nox_xxx_allocArrayHealthChanges_49A5F0())
+	return nox_xxx_allocArrayHealthChanges_49A5F0()
 }
 
 func ctest_nox_xxx_guiDrawSummon_4C2440(a1 int32) int32 {
-	return int32(C.nox_xxx_guiDrawSummon_4C2440(C.int(a1)))
+	return nox_xxx_guiDrawSummon_4C2440(a1)
 }

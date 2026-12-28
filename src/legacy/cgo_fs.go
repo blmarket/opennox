@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdbool.h>
-#include <stdio.h>
-*/
-import "C"
 import (
 	"errors"
 	"io"
@@ -24,45 +19,43 @@ var files struct {
 	byHandle map[unsafe.Pointer]*binfile.File
 }
 
-type FILE = C.FILE
-
-func nox_fs_root() *C.char {
+func nox_fs_root() *int8 {
 	return internCStr(datapath.Data())
 }
 
-func nox_fs_normalize(path *C.char) *C.char {
+func nox_fs_normalize(path *int8) *int8 {
 	out := ifs.Normalize(GoString(path))
 	return CString(out)
 }
 
-func nox_fs_remove(path *C.char) C.bool {
+func nox_fs_remove(path *int8) bool {
 	return ifs.Remove(GoString(path)) == nil
 }
 
-func nox_fs_mkdir(path *C.char) C.bool {
+func nox_fs_mkdir(path *int8) bool {
 	return ifs.Mkdir(GoString(path)) == nil
 }
 
-func nox_fs_set_workdir(path *C.char) C.bool {
+func nox_fs_set_workdir(path *int8) bool {
 	return ifs.Chdir(GoString(path)) == nil
 }
 
-func nox_fs_copy(src, dst *C.char) C.bool {
+func nox_fs_copy(src, dst *int8) bool {
 	return ifs.Copy(GoString(src), GoString(dst)) == nil
 }
 
-func nox_fs_move(src, dst *C.char) C.bool {
+func nox_fs_move(src, dst *int8) bool {
 	return ifs.Rename(GoString(src), GoString(dst)) == nil
 }
 
 func convWhence(mode int) int {
 	var whence int
-	switch C.int(mode) {
-	case C.SEEK_SET:
+	switch int32(mode) {
+	case SEEK_SET:
 		whence = io.SeekStart
-	case C.SEEK_CUR:
+	case SEEK_CUR:
 		whence = io.SeekCurrent
-	case C.SEEK_END:
+	case SEEK_END:
 		whence = io.SeekEnd
 	default:
 		panic("unsupported seek mode")
@@ -70,8 +63,7 @@ func convWhence(mode int) int {
 	return whence
 }
 
-//export nox_fs_fseek
-func nox_fs_fseek(f *FILE, off C.long, mode int) int {
+func nox_fs_fseek(f *FILE, off int32, mode int) int {
 	fp := fileByHandle(f)
 	_, err := fp.Seek(int64(off), convWhence(mode))
 	if err != nil {
@@ -80,24 +72,24 @@ func nox_fs_fseek(f *FILE, off C.long, mode int) int {
 	return 0
 }
 
-func nox_fs_ftell(f *FILE) C.long {
+func nox_fs_ftell(f *FILE) int32 {
 	fp := fileByHandle(f)
 	off, err := fp.Seek(0, io.SeekCurrent)
 	if err != nil {
 		e := int64(-1)
-		return C.long(e)
+		return int32(e)
 	}
-	return C.long(off)
+	return int32(off)
 }
 
-func nox_fs_fsize(f *FILE) C.long {
+func nox_fs_fsize(f *FILE) int32 {
 	fp := fileByHandle(f)
 	size, err := fp.Size()
 	if err != nil {
 		e := int64(-1)
-		return C.long(e)
+		return int32(e)
 	}
-	return C.long(size)
+	return int32(size)
 }
 
 func nox_fs_fread(f *FILE, dst unsafe.Pointer, sz int) int {
@@ -112,17 +104,17 @@ func nox_fs_fwrite(f *FILE, dst unsafe.Pointer, sz int) int {
 	return n
 }
 
-func nox_fs_fgets(f *FILE, dst *C.char, sz int) C.bool {
+func nox_fs_fgets(f *FILE, dst *int8, sz int) bool {
 	fp := fileByHandle(f)
 	out, err := fp.ReadString()
 	if err != nil && !errors.Is(err, io.EOF) {
 		return false
 	}
 	StrCopy(dst, sz, string(out))
-	return C.bool(!errors.Is(err, io.EOF))
+	return bool(!errors.Is(err, io.EOF))
 }
 
-func nox_fs_fputs(f *FILE, str *C.char) int {
+func nox_fs_fputs(f *FILE, str *int8) int {
 	fp := fileByHandle(f)
 	n, err := fp.WriteString(GoString(str))
 	if err != nil {
@@ -131,7 +123,7 @@ func nox_fs_fputs(f *FILE, str *C.char) int {
 	return n
 }
 
-func nox_fs_feof(f *FILE) C.bool {
+func nox_fs_feof(f *FILE) bool {
 	fp := fileByHandle(f)
 	return fp.Err == io.EOF
 }
@@ -145,7 +137,6 @@ func fileByHandle(f *FILE) *binfile.File {
 	return fp
 }
 
-//export nox_fs_close
 func nox_fs_close(f *FILE) {
 	if f == nil {
 		return
@@ -179,7 +170,7 @@ func NewFileHandle(f *binfile.File) *FILE {
 	return (*FILE)(f.Handle)
 }
 
-func nox_fs_access(path *C.char, mode int) int {
+func nox_fs_access(path *int8, mode int) int {
 	_, err := ifs.Stat(GoString(path))
 	if os.IsNotExist(err) {
 		return -1
@@ -189,8 +180,7 @@ func nox_fs_access(path *C.char, mode int) int {
 	return 0
 }
 
-//export nox_fs_open
-func nox_fs_open(path *C.char) *FILE {
+func nox_fs_open(path *int8) *FILE {
 	f, err := ifs.Open(GoString(path))
 	if err != nil {
 		return nil
@@ -198,7 +188,7 @@ func nox_fs_open(path *C.char) *FILE {
 	return NewFileHandle(binfile.NewFile(f))
 }
 
-func nox_fs_open_text(path *C.char) *FILE {
+func nox_fs_open_text(path *int8) *FILE {
 	f, err := ifs.Open(GoString(path))
 	if err != nil {
 		return nil
@@ -206,7 +196,7 @@ func nox_fs_open_text(path *C.char) *FILE {
 	return NewFileHandle(binfile.NewTextFile(f))
 }
 
-func nox_fs_create(path *C.char) *FILE {
+func nox_fs_create(path *int8) *FILE {
 	f, err := ifs.Create(GoString(path))
 	if err != nil {
 		return nil
@@ -214,8 +204,7 @@ func nox_fs_create(path *C.char) *FILE {
 	return NewFileHandle(binfile.NewFile(f))
 }
 
-//export nox_fs_create_text
-func nox_fs_create_text(path *C.char) *FILE {
+func nox_fs_create_text(path *int8) *FILE {
 	f, err := ifs.Create(GoString(path))
 	if err != nil {
 		return nil
@@ -223,8 +212,7 @@ func nox_fs_create_text(path *C.char) *FILE {
 	return NewFileHandle(binfile.NewTextFile(f))
 }
 
-//export nox_fs_open_rw
-func nox_fs_open_rw(path *C.char) *FILE {
+func nox_fs_open_rw(path *int8) *FILE {
 	f, err := ifs.OpenFile(GoString(path), os.O_RDWR)
 	if err != nil {
 		return nil

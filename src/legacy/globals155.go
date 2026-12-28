@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -29,8 +28,7 @@ func absInt(v int) int {
 	return v
 }
 
-//export sub_528030
-func sub_528030(a1 C.int) C.short {
+func sub_528030(a1 int32) int16 {
 	// Reports the health (of its last at 10 of the data, and its frame at 2176 of the player) and
 	// the mana (at 4, of its last at 6, the max at 8, and the frame at 2180) of the player unit a1,
 	// of changes of a tenth of the max, or after a quarter of second. Its result is the low half of
@@ -39,7 +37,7 @@ func sub_528030(a1 C.int) C.short {
 	ud := AsObjectP(p).UpdateData
 	hp := unsafe.Pointer(AsObjectP(p).HealthData)
 	pl := unsafe.Pointer(asPlayerUpdate(ud).Player)
-	ind := C.int(AsPlayerP(pl).PlayerInd)
+	ind := int32(AsPlayerP(pl).PlayerInd)
 	frame, fps := gameFrame(), gameFPS()
 	if asPlayerUpdate(ud).Field2_1 != *(*uint16)(hp) {
 		if absInt(int(*(*uint16)(hp))-int(asPlayerUpdate(ud).Field2_1)) >= int((*server.HealthData)(hp).Max)/10 || frame-(*playerReportFrames155)(pl).HealthFrame > uint32(int32(fps)>>2) {
@@ -52,13 +50,13 @@ func sub_528030(a1 C.int) C.short {
 	// never equal.)
 	res := int16(asPlayerUpdate(ud).ManaCur)
 	if int(asPlayerUpdate(ud).ManaPrev) == int(res) {
-		return C.short(res)
+		return int16(res)
 	}
 	if absInt(int(asPlayerUpdate(ud).ManaCur)-int(asPlayerUpdate(ud).ManaPrev)) >= int(asPlayerUpdate(ud).ManaMax)/10 || frame-(*playerReportFrames155)(unsafe.Pointer(asPlayerUpdate(ud).Player)).ManaFrame > fps>>2 {
 		nox_xxx_netReportMana_4D8930(ind, a1)
 		asPlayerUpdate(ud).ManaPrev = asPlayerUpdate(ud).ManaCur
 		(*playerReportFrames155)(unsafe.Pointer(asPlayerUpdate(ud).Player)).ManaFrame = gameFrame()
-		return C.short(uint16(gameFrame()))
+		return int16(uint16(gameFrame()))
 	}
 	return 0
 }

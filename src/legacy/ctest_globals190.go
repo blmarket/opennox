@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME4_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_getObjectByScrName_4DA4F0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getObjectByScrName_4DA4F0((*C.char)(a1)))
+	return unsafe.Pointer(nox_xxx_getObjectByScrName_4DA4F0((*int8)(a1)))
 }
 
 func ctest_sub_52BAF0(a1 int32) int32 {
-	return int32(C.sub_52BAF0(C.int(a1)))
+	return sub_52BAF0(a1)
 }

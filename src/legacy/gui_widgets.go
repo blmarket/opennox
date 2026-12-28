@@ -1,12 +1,5 @@
 package legacy
 
-/*
-#include "GAME2_2.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-#include "client__gui__gadgets__listbox.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -22,15 +15,15 @@ var (
 	NewButtonOrCheckbox func(parent *gui.Window, status gui.StatusFlags, px, py, w, h int, draw *gui.WindowData) *gui.Window
 )
 
-func nox_gui_newStaticText_489300(par *nox_window, status C.int, px, py, w, h C.int, draw *C.nox_window_data, data *C.nox_staticText_data) *nox_window {
+func nox_gui_newStaticText_489300(par *nox_window, status int32, px, py, w, h int32, draw *nox_window_data, data *nox_staticText_data) *nox_window {
 	return (*nox_window)(GetClient().Cli().GUI.NewStaticTextRaw(asWindow(par), gui.StatusFlags(status), int(px), int(py), int(w), int(h), asWindowData(draw), (*gui.StaticTextData)(unsafe.Pointer(data))).C())
 }
 
-func nox_xxx_wndStaticDrawNoImage_488D00(win *nox_window, draw *C.nox_window_data) int {
+func nox_xxx_wndStaticDrawNoImage_488D00(win *nox_window, draw *nox_window_data) int {
 	return gui.StaticTextDrawNoImage(asWindow(win), asWindowData(draw))
 }
 
-func nox_gui_newButtonOrCheckbox_4A91A0(parent *nox_window, a2, a3, a4, a5, a6 C.int, draw *C.nox_window_data) *nox_window {
+func nox_gui_newButtonOrCheckbox_4A91A0(parent *nox_window, a2, a3, a4, a5, a6 int32, draw *nox_window_data) *nox_window {
 	return (*nox_window)(NewButtonOrCheckbox(asWindow(parent), gui.StatusFlags(a2), int(a3), int(a4), int(a5), int(a6), asWindowData(draw)).C())
 }
 
@@ -38,34 +31,38 @@ func sub_4B5700(win *nox_window, bg, dis, en, sel, hl unsafe.Pointer) {
 	gui.ButtonSetImage(asWindow(win), noxrender.ImageHandle(bg), noxrender.ImageHandle(dis), noxrender.ImageHandle(en), noxrender.ImageHandle(sel), noxrender.ImageHandle(hl))
 }
 
-func nox_xxx_wndButtonProc_4A7F50(win *nox_window, a1, a2, a3 C.int) C.int {
-	return C.int(gui.EventRespInt(gui.ButtonProc2(asWindow(win), gui.AsWindowEvent(int(a1), uintptr(a2), uintptr(a3)))))
+func nox_xxx_wndButtonProc_4A7F50(win *nox_window, a1, a2, a3 int32) int32 {
+	return int32(gui.EventRespInt(gui.ButtonProc2(asWindow(win), gui.AsWindowEvent(int(a1), uintptr(a2), uintptr(a3)))))
 }
 
-func nox_xxx_wndButtonDrawNoImg_4A81D0(win *nox_window, draw *C.nox_window_data) int {
+func nox_xxx_wndButtonDrawNoImg_4A81D0(win *nox_window, draw *nox_window_data) int {
 	return gui.ButtonDrawNoImg(asWindow(win), asWindowData(draw))
 }
 
 func Nox_gui_newScrollListBox_4A4310(par *gui.Window, status gui.StatusFlags, px, py, w, h int, draw *gui.WindowData, tdata *gui.ScrollListBoxData) *gui.Window {
-	return asWindow((*nox_window)(nox_gui_newScrollListBox_4A4310((*nox_window)(par.C()), C.int(status), C.int(px), C.int(py), C.int(w), C.int(h), C.int(uintptr(draw.C())), (*C.nox_scrollListBox_data)(unsafe.Pointer(tdata)))))
+	return asWindow((*nox_window)(nox_gui_newScrollListBox_4A4310((*nox_window)(par.C()), int32(status), int32(px), int32(py), int32(w), int32(h), int32(uintptr(draw.C())), (*nox_scrollListBox_data)(unsafe.Pointer(tdata)))))
 }
 
 func Nox_gui_newEntryField_488500(par *gui.Window, status gui.StatusFlags, px, py, w, h int, draw *gui.WindowData, tdata *gui.EntryFieldData) *gui.Window {
-	return asWindow((*nox_window)(nox_gui_newEntryField_488500((*nox_window)(par.C()), C.int(status), C.int(px), C.int(py), C.int(w), C.int(h), C.int(uintptr(draw.C())), (*C.nox_entryField_data)(unsafe.Pointer(tdata)))))
+	return asWindow((*nox_window)(nox_gui_newEntryField_488500((*nox_window)(par.C()), int32(status), int32(px), int32(py), int32(w), int32(h), int32(uintptr(draw.C())), (*nox_entryField_data)(unsafe.Pointer(tdata)))))
 }
 
 func Nox_gui_newSlider_4B4EE0(par *gui.Window, status gui.StatusFlags, px, py, w, h int, draw *gui.WindowData, tdata *gui.SliderData) *gui.Window {
-	return asWindow((*nox_window)(nox_gui_newSlider_4B4EE0(C.int(uintptr(par.C())), C.int(status), C.int(px), C.int(py), C.int(w), C.int(h), (*C.uint)(draw.C()), (*C.float)(unsafe.Pointer(tdata)))))
+	return asWindow((*nox_window)(nox_gui_newSlider_4B4EE0(int32(uintptr(par.C())), int32(status), int32(px), int32(py), int32(w), int32(h), (*uint32)(draw.C()), (*float32)(unsafe.Pointer(tdata)))))
 }
 
 func Nox_gui_newProgressBar_4CAF10(par *gui.Window, status gui.StatusFlags, px, py, w, h int, draw *gui.WindowData) *gui.Window {
-	return asWindow((*nox_window)(nox_gui_newProgressBar_4CAF10(C.int(uintptr(par.C())), C.int(status), C.int(px), C.int(py), C.int(w), C.int(h), (*C.uint)(draw.C()))))
+	return asWindow((*nox_window)(nox_gui_newProgressBar_4CAF10(int32(uintptr(par.C())), int32(status), int32(px), int32(py), int32(w), int32(h), (*uint32)(draw.C()))))
 }
 
 func Nox_xxx_wndRadioButtonSetAllFn_4A87E0(win *gui.Window) {
-	nox_xxx_wndRadioButtonSetAllFn_4A87E0(C.int(uintptr(win.C())))
+	nox_xxx_wndRadioButtonSetAllFn_4A87E0(int32(uintptr(win.C())))
 }
 
 var (
-	Nox_xxx_wndRadioButtonProcPre_4A93C0 = gui.WrapFuncC(C.nox_xxx_wndRadioButtonProcPre_4A93C0)
+	Nox_xxx_wndRadioButtonProcPre_4A93C0 gui.WindowFunc
 )
+
+func init() {
+	Nox_xxx_wndRadioButtonProcPre_4A93C0 = gui.WrapFuncC(cptr_nox_xxx_wndRadioButtonProcPre_4A93C0)
+}

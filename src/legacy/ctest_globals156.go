@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-void nox_script_StartupScreen_516600_A();
-int nox_script_BecomeEnemy_516810();
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_script_BecomeEnemy_516810() int32 {
-	return int32(C.nox_script_BecomeEnemy_516810())
+	return nox_script_BecomeEnemy_516810()
 }
 
 func ctest_nox_script_StartupScreen_516600_A() {
-	C.nox_script_StartupScreen_516600_A()
+	nox_script_StartupScreen_516600_A()
 }

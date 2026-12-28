@@ -1,82 +1,5 @@
 package legacy
 
-/*
-#include <string.h>
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "client__gui__gamewin__gamewin.h"
-#include "client__gui__guimeter.h"
-#include "client__shell__optsback.h"
-#include "client__video__draw_common.h"
-#include "common/fs/nox_fs.h"
-#include "common__magic__speltree.h"
-#include "server__ability__ability.h"
-
-int get_dword_5d4594_3799468();
-
-extern uint32_t dword_5d4594_1308136;
-extern uint32_t dword_5d4594_1308104;
-extern uint32_t dword_5d4594_1308096;
-extern uint32_t dword_5d4594_1308112;
-extern uint32_t dword_5d4594_1308148;
-extern uint32_t dword_587000_171388;
-extern uint32_t dword_5d4594_1308140;
-extern uint32_t dword_5d4594_1308144;
-extern uint32_t dword_5d4594_1308152;
-extern uint32_t dword_5d4594_1308116;
-extern uint32_t dword_5d4594_1308100;
-extern uint32_t dword_5d4594_1308132;
-extern uint32_t dword_5d4594_1308108;
-extern uint32_t dword_5d4594_1308120;
-extern uint32_t dword_5d4594_1308128;
-extern uint32_t dword_5d4594_1308124;
-extern nox_gui_animation* nox_wnd_xxx_1308092;
-extern uint32_t dword_5d4594_1308088;
-extern uint32_t dword_5d4594_1308084;
-extern uint32_t dword_5d4594_1307784;
-
-extern uint32_t dword_8531A0_2576;
-extern uint32_t dword_5d4594_1090828;
-extern uint32_t dword_5d4594_1096272;
-extern uint32_t dword_5d4594_1090292;
-extern uint32_t dword_5d4594_1091364;
-extern uint32_t dword_5d4594_1096276;
-extern uint32_t dword_5d4594_1096264;
-extern uint32_t dword_5d4594_1096256;
-extern uint32_t dword_5d4594_1096280;
-extern uint32_t dword_5d4594_1096260;
-extern uint32_t dword_5d4594_1096284;
-extern uint32_t dword_5d4594_1096288;
-extern uint32_t dword_5d4594_1096252;
-extern uint32_t nox_client_renderBubbles_80844;
-extern uint32_t dword_5d4594_1090276;
-extern int nox_win_width;
-extern int nox_win_height;
-extern nox_window_yyy nox_windows_arr_1093036[7];
-extern uint32_t nox_color_black_2650656;
-
-static int nox_go_window_call_94_283(int w, int a1, int a2, int a3) {
-	return nox_window_call_field_94(w, a1, a2, a3);
-}
-static nox_window* nox_go_new_wnd_283(const char* name, void* fn) {
-	return nox_new_window_from_file((char*)name, fn);
-}
-static void nox_go_set_anim_283(nox_gui_animation* a, void* f12, void* fout) {
-	a->field_12 = f12;
-	a->fnc_done_out = fout;
-}
-*/
-import "C"
 import (
 	"encoding/binary"
 	"unsafe"
@@ -88,18 +11,18 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func wnd283(addr uint32) *C.nox_window {
-	return (*C.nox_window)(unsafe.Pointer(uintptr(addr)))
+func wnd283(addr uint32) *nox_window {
+	return (*nox_window)(unsafe.Pointer(uintptr(addr)))
 }
 
 func hostPlayerInfo283() *server.PlayerInfo {
 	return (*server.PlayerInfo)(unsafe.Pointer(uintptr(dword_5d4594_1307784)))
 }
 
-func loadStr283(key, file string, line int) *C.wchar2_t {
+func loadStr283(key, file string, line int) *uint16 {
 	k, freeK := alloc.CString(key)
 	f, freeF := alloc.CString(file)
-	s := nox_strman_loadString_40F1D0((*C.char)(unsafe.Pointer(k)), nil, (*C.char)(unsafe.Pointer(f)), line)
+	s := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, (*int8)(unsafe.Pointer(f)), line)
 	freeK()
 	freeF()
 	return s
@@ -109,49 +32,48 @@ func loadStr283(key, file string, line int) *C.wchar2_t {
 // 1. client__shell__selcolor.c
 // ============================================================================
 
-//export nox_game_showSelColor_4A5D00
-func nox_game_showSelColor_4A5D00() C.int {
+func nox_game_showSelColor_4A5D00() int32 {
 	nox_game_addStateCode_43BDD0(700)
 	v0 := (*server.PlayerInfo)(unsafe.Pointer(nox_xxx_getHostInfoPtr_431770()))
-	dword_5d4594_1307784 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
+	dword_5d4594_1307784 = uint32(uintptr(unsafe.Pointer(v0)))
 	v0.SetIsFemale(0)
 	fn, freeFn := alloc.CString("SelColor.wnd")
-	w := C.nox_go_new_wnd_283((*C.char)(unsafe.Pointer(fn)), C.sub_4A7330)
+	w := nox_go_new_wnd_283((*int8)(unsafe.Pointer(fn)), cptr_sub_4A7330)
 	freeFn()
-	dword_5d4594_1308084 = C.uint32_t(uintptr(unsafe.Pointer(w)))
+	dword_5d4594_1308084 = uint32(uintptr(unsafe.Pointer(w)))
 	if w == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300(C.int(dword_5d4594_1308084), (*[0]byte)(C.sub_4A18E0))
+	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_1308084), (*[0]byte)(cptr_sub_4A18E0))
 	anim := nox_gui_makeAnimation_43C5B0(w, 0, 0, 0, -440, 0, 20, 0, -40)
 	nox_wnd_xxx_1308092 = anim
 	if anim == nil {
 		return 0
 	}
 	anim.field_0 = 700
-	C.nox_go_set_anim_283(anim, C.sub_4A6890, C.sub_4A6C90)
+	nox_go_set_anim_283(anim, cptr_sub_4A6890, cptr_sub_4A6C90)
 	sub_4A5E90()
-	for i := C.int(720); i <= 729; i++ {
+	for i := int32(720); i <= 729; i++ {
 		v3 := nox_xxx_wndGetChildByID_46B0C0(w, int(i))
-		nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(v3))), (*[0]byte)(C.sub_4A6D20))
+		nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v3))), (*[0]byte)(cptr_sub_4A6D20))
 	}
-	for j := C.int(761); j <= 792; j++ {
+	for j := int32(761); j <= 792; j++ {
 		v5 := nox_xxx_wndGetChildByID_46B0C0(w, int(j))
-		nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(v5))), (*[0]byte)(C.sub_4A6D20))
+		nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v5))), (*[0]byte)(cptr_sub_4A6D20))
 	}
 	if dword_587000_171388 != 0 {
 		v6 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 1138)
-		C.nox_go_window_call_94_283(C.int(dword_5d4594_1308152), 16414, C.int(uintptr(unsafe.Pointer(v6))), 0)
+		nox_go_window_call_94_283(int32(dword_5d4594_1308152), 16414, int32(uintptr(unsafe.Pointer(v6))), 0)
 	}
 	nox_xxx_wndRetNULL_46A8A0()
 	w88 := nox_xxx_wndGetChildByID_46B0C0(w, 760)
-	dword_5d4594_1308088 = C.uint32_t(uintptr(unsafe.Pointer(w88)))
-	nox_xxx_wndSetProc_46B2C0(C.int(dword_5d4594_1308088), (*[0]byte)(C.sub_4A7330))
-	nox_xxx_wndSetWindowProc_46B300(C.int(dword_5d4594_1308088), (*[0]byte)(C.sub_4A7270))
+	dword_5d4594_1308088 = uint32(uintptr(unsafe.Pointer(w88)))
+	nox_xxx_wndSetProc_46B2C0(int32(dword_5d4594_1308088), (*[0]byte)(cptr_sub_4A7330))
+	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_1308088), (*[0]byte)(cptr_sub_4A7270))
 	sub_46B120(w88, nil)
 	sub_4BFAD0()
 	v7 := nox_xxx_wndGetChildByID_46B0C0(w, 740)
-	nox_xxx_wndSetDrawFn_46B340(C.int(uintptr(unsafe.Pointer(v7))), (*[0]byte)(C.sub_4A6DC0))
+	nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v7))), (*[0]byte)(cptr_sub_4A6DC0))
 	return 1
 }
 
@@ -161,14 +83,14 @@ func selColorRGB283(wnd uint32) (uint16, uint8) {
 	return *memmap.PtrUint16(0x5D4594, 1307796+3*idx), *memmap.PtrUint8(0x5D4594, 1307798+3*idx)
 }
 
-func sub_4A68C0() *C.wchar2_t {
-	v0 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_283(C.int(dword_5d4594_1308152), 16413, 0, 0)))))
+func sub_4A68C0() *uint16 {
+	v0 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_283(int32(dword_5d4594_1308152), 16413, 0, 0)))))
 	if *(*uint16)(unsafe.Pointer(v0)) == 0 {
 		v1 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 225)
 		nox_wcscpy(v0, v1)
 	}
 	info := hostPlayerInfo283()
-	name := (*C.wchar2_t)(info.C())
+	name := (*uint16)(info.C())
 	nox_wcscpy(name, v0)
 	if sub_4A6B50(name) == 0 {
 		v2 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 232)
@@ -197,18 +119,18 @@ func sub_4A68C0() *C.wchar2_t {
 	return name
 }
 
-func sub_4A75C0() C.int {
+func sub_4A75C0() int32 {
 	if nox_common_gameFlags_check_40A5C0(2048) {
 		k, freeK := alloc.CString("WORKING")
-		nox_savegame_rm_4DBE10((*C.char)(unsafe.Pointer(k)), 0)
+		nox_savegame_rm_4DBE10((*int8)(unsafe.Pointer(k)), 0)
 		freeK()
 	}
 	// The packed C serializer consumes 1278 bytes, excluding Go's tail padding.
 	info, freeInfo := alloc.New(server.SaveGameInfo{})
 	defer freeInfo()
 	player := &info.Player
-	name := (*C.wchar2_t)(unsafe.Pointer(&player.NameBuf[0]))
-	v0 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.nox_go_window_call_94_283(C.int(dword_5d4594_1308152), 16413, 0, 0)))))
+	name := (*uint16)(unsafe.Pointer(&player.NameBuf[0]))
+	v0 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_283(int32(dword_5d4594_1308152), 16413, 0, 0)))))
 	if *(*uint16)(unsafe.Pointer(v0)) == 0 {
 		v1 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 605)
 		nox_wcscpy(v0, v1)
@@ -240,10 +162,10 @@ func sub_4A75C0() C.int {
 	player.Shoes1Color = uint8(uintptr(wnd283(uint32(dword_5d4594_1308128)).widget_data) >> 16)
 	player.Shoes2Color = uint8(uintptr(wnd283(uint32(dword_5d4594_1308132)).widget_data) >> 16)
 
-	pathPtr := (*C.char)(unsafe.Pointer(&info.PathBuf[0]))
-	C.strcpy(pathPtr, nox_fs_root())
+	pathPtr := (*int8)(unsafe.Pointer(&info.PathBuf[0]))
+	cStrcpy(pathPtr, nox_fs_root())
 	appendPath := func(off uintptr, n int) {
-		copy(info.PathBuf[C.strlen(pathPtr):], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, off)), n))
+		copy(info.PathBuf[cStrlen(pathPtr):], unsafe.Slice((*byte)(memmap.PtrOff(0x587000, off)), n))
 	}
 	appendPath(171764, 7)
 	if nox_common_gameFlags_check_40A5C0(2048) {
@@ -254,15 +176,15 @@ func sub_4A75C0() C.int {
 	nox_fs_set_workdir(pathPtr)
 	v24, freeV24 := alloc.New([32]byte{})
 	defer freeV24()
-	i := C.int(0)
+	i := int32(0)
 	if nox_common_gameFlags_check_40A5C0(2048) {
 		k, freeK := alloc.CString("Player.plr")
-		C.strcpy((*C.char)(unsafe.Pointer(&v24[0])), (*C.char)(unsafe.Pointer(k)))
+		cStrcpy((*int8)(unsafe.Pointer(&v24[0])), (*int8)(unsafe.Pointer(k)))
 		freeK()
 	} else {
 		for i = 0; i < 100; i++ {
-			nox_go_sprintf_plr_283((*C.char)(unsafe.Pointer(&v24[0])), unsafe.Pointer(name), i)
-			f := nox_fs_open((*C.char)(unsafe.Pointer(&v24[0])))
+			nox_go_sprintf_plr_283((*int8)(unsafe.Pointer(&v24[0])), unsafe.Pointer(name), i)
+			f := nox_fs_open((*int8)(unsafe.Pointer(&v24[0])))
 			if f == nil {
 				break
 			}
@@ -273,7 +195,7 @@ func sub_4A75C0() C.int {
 	if i > 99 {
 		return 0
 	}
-	C.strcat(pathPtr, (*C.char)(unsafe.Pointer(&v24[0])))
+	cStrcat(pathPtr, (*int8)(unsafe.Pointer(&v24[0])))
 	if nox_common_gameFlags_check_40A5C0(2048) {
 		var mp string
 		switch player.PlayerClassVal {
@@ -286,7 +208,7 @@ func sub_4A75C0() C.int {
 		}
 		if mp != "" {
 			k, freeK := alloc.CString(mp)
-			nox_xxx_gameSetMapPath_409D70((*C.char)(unsafe.Pointer(k)))
+			nox_xxx_gameSetMapPath_409D70((*int8)(unsafe.Pointer(k)))
 			freeK()
 		}
 	}
@@ -297,17 +219,17 @@ func sub_4A75C0() C.int {
 // 2. client__network__inform.c
 // ============================================================================
 
-func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
+func nox_client_handlePacketInform_4C9BF0(a1 int32) int32 {
 	pkt := unsafe.Slice((*byte)(unsafe.Pointer(uintptr(uint32(a1)))), 12)
-	u32 := func(off int) C.int { return C.int(binary.LittleEndian.Uint32(pkt[off:])) }
-	plName := func(pl *C.nox_playerInfo) unsafe.Pointer { return unsafe.Pointer(&asPlayerS(pl).NameFinal[0]) }
+	u32 := func(off int) int32 { return int32(binary.LittleEndian.Uint32(pkt[off:])) }
+	plName := func(pl *nox_playerInfo) unsafe.Pointer { return unsafe.Pointer(&asPlayerS(pl).NameFinal[0]) }
 	const fn = `C:\NoxPost\src\client\Network\inform.c`
 	v62, free62 := alloc.New([256]uint16{})
 	defer free62()
 	v63, free63 := alloc.New([256]uint16{})
 	defer free63()
-	w62 := (*C.wchar2_t)(unsafe.Pointer(&v62[0]))
-	w63 := (*C.wchar2_t)(unsafe.Pointer(&v63[0]))
+	w62 := (*uint16)(unsafe.Pointer(&v62[0]))
+	w63 := (*uint16)(unsafe.Pointer(&v63[0]))
 
 	switch pkt[1] {
 	case 0:
@@ -443,19 +365,19 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 		sub_495210(a1)
 		return 11
 	case 15:
-		text := (*C.char)(unsafe.Pointer(&pkt[3]))
-		v42 := C.int(C.strlen(text)) + 1
+		text := (*int8)(unsafe.Pointer(&pkt[3]))
+		v42 := int32(cStrlen(text)) + 1
 		if nox_xxx_gameGetPlayState_4356B0() != 3 {
 			return v42 + 3
 		}
 		f, freeF := alloc.CString(fn)
 		if pkt[2] != 0 {
-			v47 := nox_strman_loadString_40F1D0(text, nil, (*C.char)(unsafe.Pointer(f)), 397)
+			v47 := nox_strman_loadString_40F1D0(text, nil, (*int8)(unsafe.Pointer(f)), 397)
 			v43 := loadStr283("use.c:SignSays", fn, 396)
 			nox_go_swprintf_1_283(w63, v43, unsafe.Pointer(v47))
 			nox_xxx_printCentered_445490(w63)
 		} else {
-			v44 := nox_strman_loadString_40F1D0(text, nil, (*C.char)(unsafe.Pointer(f)), 402)
+			v44 := nox_strman_loadString_40F1D0(text, nil, (*int8)(unsafe.Pointer(f)), 402)
 			nox_xxx_printCentered_445490(v44)
 		}
 		freeF()
@@ -511,27 +433,26 @@ func nox_client_handlePacketInform_4C9BF0(a1 C.int) C.int {
 // 3. client__gui__guimeter.c
 // ============================================================================
 
-//export sub_4710B0
-func sub_4710B0() C.int {
+func sub_4710B0() int32 {
 	v0 := uintptr(uint32(sub_4615C0()))
 	if v0 != 0 {
-		v2 := nox_xxx_clientAskInfoMb_4BF050((*C.nox_drawable)(unsafe.Pointer(v0)))
-		dst := (*C.wchar2_t)(memmap.PtrOff(0x5D4594, 1091968))
+		v2 := nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(unsafe.Pointer(v0)))
+		dst := (*uint16)(memmap.PtrOff(0x5D4594, 1091968))
 		nox_wcscpy(dst, v2)
 		if (uint16(AsDrawableP(unsafe.Pointer(v0)).ObjSubClass) & 0xC) != 0 {
 			v3 := *memmap.PtrUint32(0x5D4594, 1096292)
 			if v3 == 0 {
 				k, freeK := alloc.CString("Quiver")
-				v3 = objectTypeIndByIDC((*C.char)(unsafe.Pointer(k)))
+				v3 = objectTypeIndByIDC((*int8)(unsafe.Pointer(k)))
 				freeK()
 				*memmap.PtrUint32(0x5D4594, 1096292) = v3
 			}
-			v4 := uintptr(uint32(sub_461600(C.int(v3))))
+			v4 := uintptr(uint32(sub_461600(int32(v3))))
 			if v4 != 0 {
 				nl, freeNl := alloc.CString16("\n")
-				nox_wcscat(dst, (*C.wchar2_t)(unsafe.Pointer(nl)))
+				nox_wcscat(dst, (*uint16)(unsafe.Pointer(nl)))
 				freeNl()
-				v5 := nox_xxx_clientAskInfoMb_4BF050((*C.nox_drawable)(unsafe.Pointer(v4)))
+				v5 := nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(unsafe.Pointer(v4)))
 				nox_wcscat(dst, v5)
 			}
 		}
@@ -543,24 +464,24 @@ func sub_4710B0() C.int {
 	return 1
 }
 
-func sub_471160(a1, a2, a3, a4, a5 C.int) C.int {
-	p := (*C.nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
+func sub_471160(a1, a2, a3, a4, a5 int32) int32 {
+	p := (*nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
 	w5 := nox_window_new(p, 1032, a2, a3, a4, a5, nil)
 	w6 := nox_window_new(p, 1032, a2-17, a3-15, 15, 15, nil)
 	nox_windows_arr_1093036[5].win = w5
 	nox_windows_arr_1093036[6].win = w6
-	nox_window_set_all_funcs(w5, nil, (*[0]byte)(C.sub_471250), nil)
+	nox_window_set_all_funcs(w5, nil, (*[0]byte)(cptr_sub_471250), nil)
 	v5 := loadStr283("ToolTipCharges", `C:\NoxPost\src\Client\Gui\guimeter.c`, 921)
 	nox_xxx_wndWddSetTooltip_46B000(&w5.draw_data, v5)
-	nox_window_set_all_funcs(w6, nil, (*[0]byte)(C.sub_471450), nil)
+	nox_window_set_all_funcs(w6, nil, (*[0]byte)(cptr_sub_471450), nil)
 	v6 := loadStr283("ToolTipCharges", `C:\NoxPost\src\Client\Gui\guimeter.c`, 925)
 	nox_xxx_wndWddSetTooltip_46B000(&w6.draw_data, v6)
 	w5.widget_data = unsafe.Pointer(uintptr(5))
 	w6.widget_data = unsafe.Pointer(uintptr(6))
-	return C.int(uintptr(unsafe.Pointer(w5)))
+	return int32(uintptr(unsafe.Pointer(w5)))
 }
 
-func nox_xxx_guiHealthManaInit_4714E0() C.int {
+func nox_xxx_guiHealthManaInit_4714E0() int32 {
 	if dword_8531A0_2576 == 0 {
 		return 0
 	}
@@ -568,15 +489,15 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	loadImg := func(name string) uint32 {
 		s, freeS := alloc.CString(name)
 		defer freeS()
-		return uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(s))))))
+		return uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(s))))))
 	}
 	getTT := func(name string) uint32 {
 		s, freeS := alloc.CString(name)
 		defer freeS()
-		return thingTypeIndByIDC((*C.char)(unsafe.Pointer(s)))
+		return thingTypeIndByIDC((*int8)(unsafe.Pointer(s)))
 	}
 	sm, freeSm := alloc.CString("small")
-	dword_5d4594_1096288 = C.uint32_t(uintptr(nox_xxx_guiFontPtrByName_43F360((*C.char)(unsafe.Pointer(sm)))))
+	dword_5d4594_1096288 = uint32(uintptr(nox_xxx_guiFontPtrByName_43F360((*int8)(unsafe.Pointer(sm)))))
 	freeSm()
 	dword_5d4594_1096264 = 0
 	dword_5d4594_1096256 = 0
@@ -591,29 +512,29 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	*memmap.PtrUint32(0x5D4594, 1091928) = 0
 	v15, free15 := alloc.New([32]byte{})
 	for v2i := 0; v2i < 10; v2i++ {
-		nox_go_sprintf_hm_283((*C.char)(unsafe.Pointer(&v15[0])), C.int(v2i+1))
-		*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v2i)) = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970((*C.char)(unsafe.Pointer(&v15[0]))))))
+		nox_go_sprintf_hm_283((*int8)(unsafe.Pointer(&v15[0])), int32(v2i+1))
+		*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v2i)) = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(&v15[0]))))))
 	}
 	free15()
 	if *memmap.PtrUint32(0x5D4594, 1096268) == 0 {
 		*memmap.PtrUint32(0x5D4594, 1096268) = getTT("RedPotion")
-		dword_5d4594_1096272 = C.uint32_t(getTT("BluePotion"))
-		dword_5d4594_1096276 = C.uint32_t(getTT("CurePoisonPotion"))
-		dword_5d4594_1096280 = C.uint32_t(getTT("RedApple"))
-		dword_5d4594_1096284 = C.uint32_t(getTT("Meat"))
+		dword_5d4594_1096272 = uint32(getTT("BluePotion"))
+		dword_5d4594_1096276 = uint32(getTT("CurePoisonPotion"))
+		dword_5d4594_1096280 = uint32(getTT("RedApple"))
+		dword_5d4594_1096284 = uint32(getTT("Meat"))
 	}
 	wRoot := nox_window_new(nil, 136, nox_win_width-91, nox_win_height-201, 91, 201, nil)
-	dword_5d4594_1090276 = C.uint32_t(uintptr(unsafe.Pointer(wRoot)))
-	nox_xxx_wndSetIcon_46AE60(C.int(dword_5d4594_1090276), C.int(*memmap.PtrUint32(0x5D4594, 1092996)))
+	dword_5d4594_1090276 = uint32(uintptr(unsafe.Pointer(wRoot)))
+	nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1090276), int32(*memmap.PtrUint32(0x5D4594, 1092996)))
 
 	wPoison := nox_window_new(wRoot, 8, 6, 166, 28, 30, nil)
-	dword_5d4594_1091364 = C.uint32_t(uintptr(unsafe.Pointer(wPoison)))
-	nox_window_set_all_funcs(wPoison, (*[0]byte)(C.nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(C.nox_xxx_guiBottleSlotDrawFn_471A80), nil)
+	dword_5d4594_1091364 = uint32(uintptr(unsafe.Pointer(wPoison)))
+	nox_window_set_all_funcs(wPoison, (*[0]byte)(cptr_nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(cptr_nox_xxx_guiBottleSlotDrawFn_471A80), nil)
 	nox_xxx_wndWddSetTooltip_46B000(&wPoison.draw_data, loadStr283("CurePoisonSlotTT", fn, 1029))
 	wPoison.widget_data = unsafe.Pointer(uintptr(2))
 	*memmap.PtrUint16(0x5D4594, 1091384) = 0
 	if t4 := nox_get_thing(int(dword_5d4594_1096276)); t4 != nil {
-		nox_drawable_link_thing((*C.nox_drawable)(memmap.PtrOff(0x5D4594, 1091388)), int(t4.field_1c))
+		nox_drawable_link_thing((*nox_drawable)(memmap.PtrOff(0x5D4594, 1091388)), int(t4.field_1c))
 		*memmap.PtrUint32(0x5D4594, 1091368) = uint32(uintptr(memmap.PtrOff(0x5D4594, 1091388)))
 		*memmap.PtrUint32(0x5D4594, 1091508) |= 0x40000000
 	} else {
@@ -622,8 +543,8 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	*memmap.PtrUint32(0x5D4594, 1091380) = uint32(dword_5d4594_1096276)
 
 	wHealth := nox_window_new(wRoot, 8, 34, 166, 28, 30, nil)
-	dword_5d4594_1090292 = C.uint32_t(uintptr(unsafe.Pointer(wHealth)))
-	nox_window_set_all_funcs(wHealth, (*[0]byte)(C.nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(C.nox_xxx_guiBottleSlotDrawFn_471A80), nil)
+	dword_5d4594_1090292 = uint32(uintptr(unsafe.Pointer(wHealth)))
+	nox_window_set_all_funcs(wHealth, (*[0]byte)(cptr_nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(cptr_nox_xxx_guiBottleSlotDrawFn_471A80), nil)
 	nox_xxx_wndWddSetTooltip_46B000(&wHealth.draw_data, loadStr283("HealthSlotTT", fn, 1060))
 	wHealth.widget_data = nil
 	*memmap.PtrUint16(0x5D4594, 1090312) = 0
@@ -632,13 +553,13 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 
 	if AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass() != 0 {
 		wMana := nox_window_new(wRoot, 8, 62, 166, 28, 30, nil)
-		dword_5d4594_1090828 = C.uint32_t(uintptr(unsafe.Pointer(wMana)))
-		nox_window_set_all_funcs(wMana, (*[0]byte)(C.nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(C.nox_xxx_guiBottleSlotDrawFn_471A80), nil)
+		dword_5d4594_1090828 = uint32(uintptr(unsafe.Pointer(wMana)))
+		nox_window_set_all_funcs(wMana, (*[0]byte)(cptr_nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(cptr_nox_xxx_guiBottleSlotDrawFn_471A80), nil)
 		nox_xxx_wndWddSetTooltip_46B000(&wMana.draw_data, loadStr283("ManaSlotTT", fn, 1083))
 		wMana.widget_data = unsafe.Pointer(uintptr(1))
 		*memmap.PtrUint16(0x5D4594, 1090848) = 0
 		if t7 := nox_get_thing(int(dword_5d4594_1096272)); t7 != nil {
-			nox_drawable_link_thing((*C.nox_drawable)(memmap.PtrOff(0x5D4594, 1090852)), int(t7.field_1c))
+			nox_drawable_link_thing((*nox_drawable)(memmap.PtrOff(0x5D4594, 1090852)), int(t7.field_1c))
 			*memmap.PtrUint32(0x5D4594, 1090832) = uint32(uintptr(memmap.PtrOff(0x5D4594, 1090852)))
 			*memmap.PtrUint32(0x5D4594, 1090972) |= 0x40000000
 		} else {
@@ -647,44 +568,44 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 		*memmap.PtrUint32(0x5D4594, 1090844) = uint32(dword_5d4594_1096272)
 		*memmap.PtrUint32(0x5D4594, 1091900) = loadImg("PoisonTube")
 		v8 := nox_window_new(wRoot, 136, 0, 0, 91, 159, nil)
-		nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(v8))), C.int(loadImg("HealthManaTubes")))
+		nox_xxx_wndSetIcon_46AE60(int32(uintptr(unsafe.Pointer(v8))), int32(loadImg("HealthManaTubes")))
 
 		w1 := nox_window_new(v8, 8, 60, 34, 25, 125, nil)
 		nox_windows_arr_1093036[1].win = w1
-		nox_window_set_all_funcs(w1, (*[0]byte)(C.nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(C.nox_xxx_guiHealthManaTubeDraw_471D10), nil)
+		nox_window_set_all_funcs(w1, (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeDraw_471D10), nil)
 		nox_xxx_wndWddSetTooltip_46B000(&w1.draw_data, loadStr283("ToolTipMana", fn, 1122))
 		w1.widget_data = unsafe.Pointer(uintptr(1))
 
 		w0 := nox_window_new(v8, 8, 34, 34, 25, 125, nil)
 		nox_windows_arr_1093036[0].win = w0
-		nox_window_set_all_funcs(w0, (*[0]byte)(C.nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(C.nox_xxx_guiHealthManaTubeDraw_471D10), nil)
+		nox_window_set_all_funcs(w0, (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeDraw_471D10), nil)
 		nox_xxx_wndWddSetTooltip_46B000(&w0.draw_data, loadStr283("ToolTipHealth", fn, 1135))
 		w0.widget_data = nil
 
 		w2 := nox_window_new(nil, 8, 0, 0, 0, 0, nil)
 		nox_windows_arr_1093036[2].win = w2
-		nox_window_set_all_funcs(w2, nil, (*[0]byte)(C.nox_xxx_drawHealthManaBar_471C00), nil)
+		nox_window_set_all_funcs(w2, nil, (*[0]byte)(cptr_nox_xxx_drawHealthManaBar_471C00), nil)
 		w2.widget_data = nil
 
 		w3 := nox_window_new(nil, 8, 0, 0, 0, 0, nil)
 		nox_windows_arr_1093036[3].win = w3
-		nox_window_set_all_funcs(w3, nil, (*[0]byte)(C.nox_xxx_drawHealthManaBar_471C00), nil)
+		nox_window_set_all_funcs(w3, nil, (*[0]byte)(cptr_nox_xxx_drawHealthManaBar_471C00), nil)
 		w3.widget_data = unsafe.Pointer(uintptr(1))
 		*memmap.PtrUint32(0x5D4594, 1093176) = 1
 	} else {
 		*memmap.PtrUint32(0x5D4594, 1091900) = loadImg("WarriorPoisonTube")
 		v12 := nox_window_new(wRoot, 136, 0, 0, 91, 159, nil)
-		nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(v12))), C.int(loadImg("WarriorHealthTube")))
+		nox_xxx_wndSetIcon_46AE60(int32(uintptr(unsafe.Pointer(v12))), int32(loadImg("WarriorHealthTube")))
 
 		w0 := nox_window_new(v12, 8, 34, 34, 25, 125, nil)
 		nox_windows_arr_1093036[0].win = w0
-		nox_window_set_all_funcs(w0, (*[0]byte)(C.nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(C.nox_xxx_guiHealthManaTubeDraw_471D10), nil)
+		nox_window_set_all_funcs(w0, (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeDraw_471D10), nil)
 		nox_xxx_wndWddSetTooltip_46B000(&w0.draw_data, loadStr283("ToolTipHealth", fn, 1173))
 		w0.widget_data = nil
 
 		w2 := nox_window_new(nil, 24, 0, 0, 0, 0, nil)
 		nox_windows_arr_1093036[2].win = w2
-		nox_window_set_all_funcs(w2, nil, (*[0]byte)(C.nox_xxx_drawHealthManaBar_471C00), nil)
+		nox_window_set_all_funcs(w2, nil, (*[0]byte)(cptr_nox_xxx_drawHealthManaBar_471C00), nil)
 		w2.widget_data = nil
 	}
 	sub_472280()
@@ -699,18 +620,17 @@ func nox_xxx_guiHealthManaInit_4714E0() C.int {
 	return 1
 }
 
-//export nox_xxx_guiHealthManaTubeDraw_471D10
-func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
+func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg int32) int32 {
 	v1 := wnd283(uint32(xLeftArg))
 	v18 := int32(uintptr(v1.widget_data))
 	v3 := &nox_windows_arr_1093036[v18]
-	xPtr, freeX := alloc.New(C.uint(0))
+	xPtr, freeX := alloc.New(uint32(0))
 	defer freeX()
-	yPtr, freeY := alloc.New(C.uint(0))
+	yPtr, freeY := alloc.New(uint32(0))
 	defer freeY()
 	if v18 == 0 && dword_5d4594_1096264 != 0 {
 		nox_client_wndGetPosition_46AA60(wnd283(uint32(dword_5d4594_1090276)), xPtr, yPtr)
-		nox_client_drawImageAt_47D2C0((*C.nox_video_bag_image_t)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1091900)))), int(*xPtr), int(*yPtr))
+		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1091900)))), int(*xPtr), int(*yPtr))
 	}
 	nox_client_wndGetPosition_46AA60(v1, xPtr, yPtr)
 	xLeft := int32(*xPtr) + 5
@@ -750,7 +670,7 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
 					if sz <= 2 {
 						nox_client_drawRectFilledOpaque_49CE30(int(bx), int(yTop+v8), int(sz), int(sz))
 					} else {
-						sub_4720C0(C.int(bx), C.int(yTop+v8))
+						sub_4720C0(int32(bx), int32(yTop+v8))
 					}
 					*memmap.PtrUint32(0x5D4594, off-4) = uint32(int32(*memmap.PtrUint32(0x5D4594, off-4)) - int32(*memmap.PtrUint32(0x5D4594, off+4)))
 				} else {
@@ -782,7 +702,7 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
 					*memmap.PtrUint32(0x5D4594, off-4) = uint32(16 * (125 - sz))
 					*memmap.PtrUint32(0x5D4594, off+4) = uint32(nox_common_randomIntMinMax_415FF0(4, 48, nil, 684))
 					*memmap.PtrUint32(0x5D4594, off+8) = 1
-					c := C.int(uint8(nox_common_randomIntMinMax_415FF0(0, 64, nil, 688)))
+					c := int32(uint8(nox_common_randomIntMinMax_415FF0(0, 64, nil, 688)))
 					if v18 != 0 {
 						*memmap.PtrUint32(0x5D4594, off+12) = nox_color_rgb_4344A0(int(c), int(c), 255)
 					} else {
@@ -798,7 +718,7 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
 			v16 = uint32(int32(dword_5d4594_1096256) >> 3)
 		} else {
 			v15 := int32(dword_5d4594_1096260) + int32(dword_5d4594_1096256)
-			dword_5d4594_1096256 = C.uint32_t(v15)
+			dword_5d4594_1096256 = uint32(v15)
 			dword_5d4594_1096260--
 			v16 = uint32(v15 >> 3)
 			if int32(v16) >= 10 {
@@ -806,29 +726,29 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg C.int) C.int {
 				dword_5d4594_1096256 = 0
 			}
 		}
-		nox_xxx_wndSetIcon_46AE60(C.int(dword_5d4594_1090276), C.int(*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v16))))
+		nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1090276), int32(*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v16))))
 	}
 	sub_472080()
 	return 1
 }
 
-func nox_go_sprintf_plr_283(dst *C.char, name unsafe.Pointer, idx C.int) {
+func nox_go_sprintf_plr_283(dst *int8, name unsafe.Pointer, idx int32) {
 	noxSprintfG(unsafe.Pointer(dst), "%.6s%2.2d.plr", name, idx)
 }
 
-func nox_go_sprintf_hm_283(dst *C.char, idx C.int) {
+func nox_go_sprintf_hm_283(dst *int8, idx int32) {
 	noxSprintfG(unsafe.Pointer(dst), "HealthMana%d", idx)
 }
 
-func nox_go_swprintf_1_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer) {
+func nox_go_swprintf_1_283(dst *uint16, fmt *uint16, a1 unsafe.Pointer) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
 }
 
-func nox_go_swprintf_2_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 unsafe.Pointer, a2 unsafe.Pointer) {
+func nox_go_swprintf_2_283(dst *uint16, fmt *uint16, a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1, a2)
 }
 
-func nox_go_swprintf_int_283(dst *C.wchar2_t, fmt *C.wchar2_t, a1 C.int) {
+func nox_go_swprintf_int_283(dst *uint16, fmt *uint16, a1 int32) {
 	noxSwprintf(unsafe.Pointer(dst), unsafe.Pointer(fmt), a1)
 }
 

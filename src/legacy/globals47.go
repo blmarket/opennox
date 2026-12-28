@@ -1,12 +1,5 @@
 package legacy
 
-/*
-static char* nox_go_str_mimic_534840() { return "Mimic"; }
-static char* nox_go_str_plant_534A10() { return "CarnivorousPlant"; }
-static char* nox_go_str_zombie_534A40() { return "Zombie"; }
-static char* nox_go_str_vilezombie_534A40() { return "VileZombie"; }
-*/
-import "C"
 import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
@@ -17,31 +10,27 @@ import (
 // that calls them.
 
 // typeOf is the type (at 4) of the object a1.
-func typeOf(a1 C.int) uint32 {
+func typeOf(a1 int32) uint32 {
 	return uint32(AsObjectP(intPtr(a1)).TypeInd)
 }
 
-//export nox_xxx_unitIsMimic_534840
-func nox_xxx_unitIsMimic_534840(a1 C.int) C.int {
-	return bool2Cint(typeOf(a1) == typeID(2488524, C.nox_go_str_mimic_534840()))
+func nox_xxx_unitIsMimic_534840(a1 int32) int32 {
+	return bool2Cint(typeOf(a1) == typeID(2488524, internCStr("Mimic")))
 }
 
-//export nox_xxx_unitIsPlant_534A10
-func nox_xxx_unitIsPlant_534A10(a1 C.int) C.int {
-	return bool2Cint(typeOf(a1) == typeID(2488528, C.nox_go_str_plant_534A10()))
+func nox_xxx_unitIsPlant_534A10(a1 int32) int32 {
+	return bool2Cint(typeOf(a1) == typeID(2488528, internCStr("CarnivorousPlant")))
 }
 
-//export nox_xxx_unitIsZombie_534A40
-func nox_xxx_unitIsZombie_534A40(a1 C.int) C.int {
+func nox_xxx_unitIsZombie_534A40(a1 int32) int32 {
 	if memmap.Uint32(0x5D4594, 2488532) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2488532) = objectTypeIndByIDC(C.nox_go_str_zombie_534A40())
-		*memmap.PtrUint32(0x5D4594, 2488536) = objectTypeIndByIDC(C.nox_go_str_vilezombie_534A40())
+		*memmap.PtrUint32(0x5D4594, 2488532) = objectTypeIndByIDC(internCStr("Zombie"))
+		*memmap.PtrUint32(0x5D4594, 2488536) = objectTypeIndByIDC(internCStr("VileZombie"))
 	}
 	return typeIn(a1, 2488532, 2488536)
 }
 
-//export nox_xxx_unitIsMagicMissile_540B60
-func nox_xxx_unitIsMagicMissile_540B60(a1, a2 C.int) C.int {
+func nox_xxx_unitIsMagicMissile_540B60(a1, a2 int32) int32 {
 	// Marks (at 2489156) the magic missile (of the bit 1 at 8, 2 at 12) of the owner a2.
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&1 == 0 || uint8(AsObjectP(p).ObjSubClass)&2 == 0 {
@@ -53,20 +42,18 @@ func nox_xxx_unitIsMagicMissile_540B60(a1, a2 C.int) C.int {
 	return a2
 }
 
-//export sub_534650
-func sub_534650(a1 C.int) *C.char {
+func sub_534650(a1 int32) *int8 {
 	// The name of the action a1 (of the table at 261768, of 72), or nil.
 	if a1 < 0 || a1 >= 72 {
 		return nil
 	}
-	return (*C.char)(*memmap.PtrPtr(0x587000, uintptr(261768+4*a1)))
+	return (*int8)(*memmap.PtrPtr(0x587000, uintptr(261768+4*a1)))
 }
 
-//export sub_532880
-func sub_532880(a1 C.int) C.int {
+func sub_532880(a1 int32) int32 {
 	ud := AsObjectP(intPtr(a1)).UpdateData
 	if asMonsterUpdate(ud).Field130 == 0 {
 		asMonsterUpdate(ud).Field130 = gameFrame()
 	}
-	return C.int(uintptr(ud))
+	return int32(uintptr(ud))
 }

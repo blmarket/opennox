@@ -2,40 +2,34 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME1_1.h"
-#include "GAME1_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4676D0(a1 int32) int32 {
-	return int32(C.sub_4676D0(C.int(a1)))
+	return sub_4676D0(a1)
 }
 
 func ctest_sub_467700(a1 int32) int32 {
-	return int32(C.sub_467700(C.int(a1)))
+	return sub_467700(a1)
 }
 
 func ctest_sub_4675E0(a1 int32, a2 int16, a3 int16) int16 {
-	return int16(C.sub_4675E0(C.int(a1), C.short(a2), C.short(a3)))
+	return sub_4675E0(a1, a2, a3)
 }
 
 func ctest_sub_467930(a1 int32, a2 int32, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_467930(C.int(a1), C.int(a2), C.int(a3)))
+	return unsafe.Pointer(sub_467930(int32(a1), int32(a2), int32(a3)))
 }
 
 func ctest_sub_41DA10(a1 int32) int32 {
-	return int32(C.sub_41DA10(C.int(a1)))
+	return sub_41DA10(a1)
 }
 
 func ctest_sub_470650(a1 int8, a2 int16) int8 {
-	return int8(C.sub_470650(C.char(a1), C.short(a2)))
+	return sub_470650(a1, a2)
 }
 
 func ctest_sub_42C770(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_42C770((*C.nox_packet_field_t)(a1)))
+	return sub_42C770((*nox_packet_field_t)(a1))
 }

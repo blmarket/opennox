@@ -4,7 +4,6 @@ import (
 	"crypto/sha1"
 	"encoding/hex"
 	"fmt"
-	"math"
 	"testing"
 	"unsafe"
 
@@ -152,16 +151,15 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		stF32(shopData, 1720, 0.4) // sell mult
 
 		// nox_trade_session_t: player1=+0, player2=+4, is_shop=+... let's test nil session first
-		itemF := math.Float32frombits(uint32(uintptr(item)))
-		cBuyNil := ctest_nox_xxx_shopGetItemCost_50E3D0(1, nil, itemF)
-		cSellNil := ctest_nox_xxx_shopGetItemCost_50E3D0(0, nil, itemF)
-		cRepNil := ctest_nox_xxx_shopGetItemCost_50E3D0(2, nil, itemF)
+		cBuyNil := ctest_nox_xxx_shopGetItemCost_50E3D0(1, nil, item)
+		cSellNil := ctest_nox_xxx_shopGetItemCost_50E3D0(0, nil, item)
+		cRepNil := ctest_nox_xxx_shopGetItemCost_50E3D0(2, nil, item)
 		logf("50E3D0 nil: buy=%d sell=%d rep=%d", cBuyNil, cSellNil, cRepNil)
 
 		// Gem (type 701 = Diamond) with full HP
 		stU16(item, 4, 701)
 		stU16(hp, 0, 100)
-		cGem := ctest_nox_xxx_shopGetItemCost_50E3D0(0, sess, itemF)
+		cGem := ctest_nox_xxx_shopGetItemCost_50E3D0(0, sess, item)
 		logf("50E3D0 gem=%d", cGem)
 	}
 

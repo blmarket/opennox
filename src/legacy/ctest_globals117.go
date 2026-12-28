@@ -2,19 +2,14 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_servMinimapRevealFlag_4DE380(a1 int32) int32 {
-	return int32(C.nox_xxx_servMinimapRevealFlag_4DE380(C.int(a1)))
+	return nox_xxx_servMinimapRevealFlag_4DE380(a1)
 }
 
 func ctest_sub_4E9A30(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_4E9A30((*C.nox_object_t)(a1), (*C.nox_object_t)(a2)))
+	return sub_4E9A30((*nox_object_t)(a1), (*nox_object_t)(a2))
 }

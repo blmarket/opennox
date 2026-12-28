@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -17,7 +13,7 @@ import (
 // drawArrowTail draws the tail of the arrow dr in the viewport vp (from its point at 12, of its
 // heights at 104 and 106, to its point of the tail at 432) until the end of the tail (at 356), of
 // the colors of the table at off (of 64, of a third of a second each).
-func drawArrowTail(vp *C.uint32_t, dr *nox_drawable, off uintptr) {
+func drawArrowTail(vp *uint32, dr *nox_drawable, off uintptr) {
 	v, p := unsafe.Pointer(vp), unsafe.Pointer(dr)
 	y0 := uint32(AsDrawableP(p).PosVec.Y)
 	x1 := uint32(AsDrawableP(p).PosVec.X) + uint32(asViewportP(v).Screen.Min.X) - uint32(asViewportP(v).World.Min.X)
@@ -39,20 +35,17 @@ func drawArrowTail(vp *C.uint32_t, dr *nox_drawable, off uintptr) {
 	}
 }
 
-//export nox_thing_arrow_tail_link_draw
-func nox_thing_arrow_tail_link_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
+func nox_thing_arrow_tail_link_draw(a1 *uint32, dr *nox_drawable) int32 {
 	drawArrowTail(a1, dr, 1313012)
 	return 1
 }
 
-//export nox_thing_weak_arrow_tail_link_draw
-func nox_thing_weak_arrow_tail_link_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
+func nox_thing_weak_arrow_tail_link_draw(a1 *uint32, dr *nox_drawable) int32 {
 	drawArrowTail(a1, dr, 1313268)
 	return 1
 }
 
-//export nox_thing_player_waypoint_draw
-func nox_thing_player_waypoint_draw(a1 C.int, dr *nox_drawable) C.int {
+func nox_thing_player_waypoint_draw(a1 int32, dr *nox_drawable) int32 {
 	// A circle (of a radius of 10) and a star (of 5 lines between the points of the table of the
 	// circles at 192088 of 0x587000, of 10 sixteenths, each of 102 of 256 after the previous one,
 	// from twice the frame of the game) of the color at 940 of 0x85B3FC, at the point of dr in the
@@ -60,7 +53,7 @@ func nox_thing_player_waypoint_draw(a1 C.int, dr *nox_drawable) C.int {
 	v, p := intPtr(a1), unsafe.Pointer(dr)
 	cl := memmap.Int32(0x85B3FC, 940)
 	x, y := int32(uint32(AsDrawableP(p).PosVec.X)-uint32(asViewportP(v).World.Min.X)), int32(uint32(AsDrawableP(p).PosVec.Y)-uint32(asViewportP(v).World.Min.Y))
-	nox_xxx_spriteDrawCircleMB_4C32A0(C.int(x), C.int(y), 10, C.int(cl))
+	nox_xxx_spriteDrawCircleMB_4C32A0(int32(x), int32(y), 10, int32(cl))
 	k := uint32(uint8(2 * uint8(gameFrame())))
 	nox_client_drawEnableAlpha_434560(1)
 	nox_client_drawSetColor_434460(int(cl))
@@ -80,8 +73,7 @@ func nox_thing_player_waypoint_draw(a1 C.int, dr *nox_drawable) C.int {
 	return 1
 }
 
-//export nox_thing_black_powder_draw
-func nox_thing_black_powder_draw(a1 *C.uint32_t, dr *nox_drawable) C.int {
+func nox_thing_black_powder_draw(a1 *uint32, dr *nox_drawable) int32 {
 	// The grains of the powder (of 4 squares of the color at 956 of 0x85B3FC) at the point of dr in
 	// the viewport a1.
 	v, p := unsafe.Pointer(a1), unsafe.Pointer(dr)

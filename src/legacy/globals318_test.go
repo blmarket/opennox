@@ -31,14 +31,14 @@ func TestSmallLegacyFiles318(t *testing.T) {
 
 		binary.LittleEndian.PutUint32(obj[748:752], uint32(uintptr(unsafe.Pointer(&ud[0]))))
 		// No waypoint -> 0
-		add32(uint32(ctest_4F9AB0((*_Ctype_nox_object_t)(unsafe.Pointer(&obj[0])))))
+		add32(uint32(ctest_4F9AB0((*nox_object_t)(unsafe.Pointer(&obj[0])))))
 
 		// Far waypoint -> updates direction + velocity, returns 1
 		binary.LittleEndian.PutUint32(ud[168:172], uint32(uintptr(unsafe.Pointer(&wp[0]))))
 		binary.LittleEndian.PutUint32(wp[56:60], math.Float32bits(100.0))
 		binary.LittleEndian.PutUint32(wp[60:64], math.Float32bits(50.0))
 		binary.LittleEndian.PutUint32(obj[544:548], math.Float32bits(2.5))
-		add32(uint32(ctest_4F9AB0((*_Ctype_nox_object_t)(unsafe.Pointer(&obj[0])))))
+		add32(uint32(ctest_4F9AB0((*nox_object_t)(unsafe.Pointer(&obj[0])))))
 		h.Write(obj[88:96])
 		h.Write(obj[126:128])
 	}
@@ -56,7 +56,7 @@ func TestSmallLegacyFiles318(t *testing.T) {
 		defer freePI()
 		binary.LittleEndian.PutUint32(obj[748:752], uint32(uintptr(unsafe.Pointer(&ud[0]))))
 		binary.LittleEndian.PutUint32(ud[276:280], uint32(uintptr(unsafe.Pointer(&pi[0]))))
-		op := (*_Ctype_nox_object_t)(unsafe.Pointer(&obj[0]))
+		op := (*nox_object_t)(unsafe.Pointer(&obj[0]))
 
 		ctest_4FA620(op, 100) // non-player
 		add32(uint32(ctest_4FB0E0(op, nil)))
@@ -78,7 +78,7 @@ func TestSmallLegacyFiles318(t *testing.T) {
 		defer freePI()
 		binary.LittleEndian.PutUint32(obj[748:752], uint32(uintptr(unsafe.Pointer(&ud[0]))))
 		binary.LittleEndian.PutUint32(ud[276:280], uint32(uintptr(unsafe.Pointer(&pi[0]))))
-		op := (*_Ctype_nox_object_t)(unsafe.Pointer(&obj[0]))
+		op := (*nox_object_t)(unsafe.Pointer(&obj[0]))
 		p := int32(uintptr(unsafe.Pointer(&obj[0])))
 
 		add32(uint32(ctest_4FCF90(op, 5, 1)))
@@ -93,7 +93,7 @@ func TestSmallLegacyFiles318(t *testing.T) {
 
 		spells, freeSp := alloc.Make([]int32{}, 5)
 		defer freeSp()
-		spPtr := (*_Ctype_int)(unsafe.Pointer(&spells[0]))
+		spPtr := (*int32)(unsafe.Pointer(&spells[0]))
 		// Dead flag
 		binary.LittleEndian.PutUint32(obj[16:20], 0x20)
 		add32(uint32(ctest_4FE340(p, spPtr, 1, 1, 0)))
@@ -133,9 +133,9 @@ func TestSmallLegacyFiles318(t *testing.T) {
 		defer freeBuf()
 		p := int32(uintptr(unsafe.Pointer(&buf[0])))
 		add32(uint32(ctest_500DA0(p)))
-		add32(uint32(ctest_500F40(0, 1.0)))
-		add32(uint32(ctest_500F40(p, 1.0)))
-		add32(uint32(ctest_500F40(p, 0.0)))
+		add32(uint32(ctest_500F40(0, unsafe.Pointer(&buf[0]))))
+		add32(uint32(ctest_500F40(p, unsafe.Pointer(&buf[0]))))
+		add32(uint32(ctest_500F40(p, nil)))
 		add32(uint32(ctest_501690(p)))
 
 		oldGlyph := *memmap.PtrUint32(0x5D4594, 1570280)
@@ -154,8 +154,8 @@ func TestSmallLegacyFiles318(t *testing.T) {
 		binary.LittleEndian.PutUint32(obj[748:752], uint32(uintptr(unsafe.Pointer(&ud[0]))))
 		binary.LittleEndian.PutUint32(ud[276:280], uint32(uintptr(unsafe.Pointer(&pi[0]))))
 		pi[3668] = 42
-		var pt [2]_Ctype_float
-		add32(uint32(uint8(ctest_501C00(&pt[0], (*_Ctype_nox_object_t)(unsafe.Pointer(&obj[0]))))))
+		var pt [2]float32
+		add32(uint32(uint8(ctest_501C00(&pt[0], (*nox_object_t)(unsafe.Pointer(&obj[0]))))))
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))

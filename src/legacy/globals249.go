@@ -1,21 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-#include "client__gui__window.h"
-extern uint32_t dword_5d4594_826028;
-extern uint32_t dword_5d4594_826032;
-extern void* dword_5d4594_815000;
-extern uint32_t dword_5d4594_815044;
-extern uint32_t nox_wol_wnd_gameList_815012;
-extern uint32_t dword_5d4594_815056;
-extern nox_window* nox_wol_wnd_world_814980;
-extern uint32_t nox_game_createOrJoin_815048;
-extern uint32_t dword_5d4594_1309820;
-extern uint32_t dword_5d4594_1309824;
-int sub_4466C0(int a1, int a2, int a3, int a4);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -27,18 +11,17 @@ import (
 // windows of the options of the video, ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
-//export nox_xxx_guiMotdLoad_4465C0
-func nox_xxx_guiMotdLoad_4465C0() C.int {
+func nox_xxx_guiMotdLoad_4465C0() int32 {
 	// Loads the window of the messages of the day (at 826028, of the proc sub_4466C0) and finds its
 	// window of the text (of the id 4203, at 826032), its slider (4204) and its buttons of the
 	// scrolls (4205 and 4206): the thumb of the slider (its child at 400) is of the size 16 by 10,
 	// and of the images of the sliders (lit for the selected and the highlighted ones); the slider
 	// and the buttons are of the text as the window of their draw data (at 52), and in the widget
 	// data of the text (at 36, 28 and 32). Returns the window (at 826028).
-	v0 := nox_new_window_from_file(internCStr("motd.wnd"), unsafe.Pointer(C.sub_4466C0))
-	dword_5d4594_826028 = C.uint32_t(uintptr(unsafe.Pointer(v0)))
+	v0 := nox_new_window_from_file(internCStr("motd.wnd"), cptr_sub_4466C0)
+	dword_5d4594_826028 = uint32(uintptr(unsafe.Pointer(v0)))
 	v1 := nox_xxx_wndGetChildByID_46B0C0(v0, 4203)
-	dword_5d4594_826032 = C.uint32_t(uintptr(unsafe.Pointer(v1)))
+	dword_5d4594_826032 = uint32(uintptr(unsafe.Pointer(v1)))
 	type motdWidgetData249 struct {
 		_       [28]byte
 		BtnUp   uint32 // 7, 28
@@ -54,17 +37,16 @@ func nox_xxx_guiMotdLoad_4465C0() C.int {
 	v4.field_100.width = 16
 	v4.field_100.height = 10
 	sub_4B5700(v4, nil, nil, unsafe.Pointer(v7), unsafe.Pointer(v3), unsafe.Pointer(v3))
-	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v4))), C.int(dword_5d4594_826032))
-	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v5))), C.int(dword_5d4594_826032))
-	nox_xxx_wnd_46B280(C.int(uintptr(unsafe.Pointer(v8))), C.int(dword_5d4594_826032))
+	nox_xxx_wnd_46B280(int32(uintptr(unsafe.Pointer(v4))), int32(dword_5d4594_826032))
+	nox_xxx_wnd_46B280(int32(uintptr(unsafe.Pointer(v5))), int32(dword_5d4594_826032))
+	nox_xxx_wnd_46B280(int32(uintptr(unsafe.Pointer(v8))), int32(dword_5d4594_826032))
 	v2.Slider = uint32(uintptr(unsafe.Pointer(v4)))
 	v2.BtnUp = uint32(uintptr(unsafe.Pointer(v5)))
 	v2.BtnDown = uint32(uintptr(unsafe.Pointer(v8)))
-	return C.int(dword_5d4594_826028)
+	return int32(dword_5d4594_826028)
 }
 
-//export sub_438C80
-func sub_438C80(a1, a2 C.int) C.int {
+func sub_438C80(a1, a2 int32) int32 {
 	// The draw of the window of the games of the Nox world (of no draws): for the mouse out of the
 	// shown popup at 815000 (of a copy of it, grown of 32 on every side) and no flag at 815044, it
 	// hides the popup, calls the list of the games (at 815012) with the event 16403 (of -1), clears
@@ -77,12 +59,12 @@ func sub_438C80(a1, a2 C.int) C.int {
 		var v2 [404]byte
 		copy(v2[:], unsafe.Slice((*byte)(dword_5d4594_815000), len(v2)))
 		p := unsafe.Pointer(&v2[0])
-		win := (*C.nox_window)(p)
+		win := (*nox_window)(p)
 		win.off_x -= 32
 		win.off_y -= 32
 		win.width += 64
 		win.height += 64
-		if dword_5d4594_815044 == 0 && !nox_xxx_wndPointInWnd_46AAB0((*C.uint)(p), mpos.x, mpos.y) {
+		if dword_5d4594_815044 == 0 && !nox_xxx_wndPointInWnd_46AAB0((*uint32)(p), mpos.x, mpos.y) {
 			nox_window_set_hidden((*nox_window)(dword_5d4594_815000), 1)
 			callField94(winAt(nox_wol_wnd_gameList_815012), 16403, -1, 0)
 			dword_5d4594_815056 = 0
@@ -90,11 +72,11 @@ func sub_438C80(a1, a2 C.int) C.int {
 			nox_xxx_windowFocus_46B500(nox_wol_wnd_world_814980)
 		}
 	}
-	if sub_4A28B0() != 0 && !nox_xxx_wndPointInWnd_46AAB0((*C.uint)(intPtr(C.int(memmap.Uint32(0x5D4594, 815036)))), mpos.x, mpos.y) {
+	if sub_4A28B0() != 0 && !nox_xxx_wndPointInWnd_46AAB0((*uint32)(intPtr(int32(memmap.Uint32(0x5D4594, 815036)))), mpos.x, mpos.y) {
 		sub_4A2890()
 		nox_xxx_windowFocus_46B500(nox_wol_wnd_world_814980)
 	}
-	if nox_game_createOrJoin_815048 != 0 && sub_438DD0(C.uint(mpos.x), C.uint(mpos.y)) != 0 {
+	if nox_game_createOrJoin_815048 != 0 && sub_438DD0(uint32(mpos.x), uint32(mpos.y)) != 0 {
 		nox_client_setCursorType_477610(9)
 	} else if sub_44A4A0() == 0 {
 		nox_client_setCursorType_477610(0)
@@ -102,8 +84,7 @@ func sub_438C80(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4ADA40
-func sub_4ADA40() C.int {
+func sub_4ADA40() int32 {
 	// Shows the windows of the options of the video (at 1309820 and 1309824) as modal, paused (of
 	// sub_413A00(1)), of the advanced options loaded, and calls the button of the cut size of the
 	// video (of the id 311 for the sizes to 69, 312 to 79, 313 to 89, else 314; of the first window)
@@ -127,5 +108,5 @@ func sub_4ADA40() C.int {
 	if v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1309820), id); v1 != nil {
 		callField94(v1, 16392, 0, 0)
 	}
-	return C.int(nox_draw_setTabWidth_43FE20(15))
+	return int32(nox_draw_setTabWidth_43FE20(15))
 }

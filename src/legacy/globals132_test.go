@@ -101,7 +101,11 @@ func TestClientTradesSpellsKeys(t *testing.T) {
 			if r.IntN(2) == 0 {
 				a2 = int32(r.Uint32())
 			}
-			ret = []any{ctest_sub_470D20(a1, a2), arr[80:100].clone(), keys}
+			r6 := ctest_sub_470D20(a1, a2)
+			var snap [20]byte
+			copy(snap[:], arr[80:100])
+			arr.set32(80, 0)
+			ret = []any{r6, append([]byte(nil), snap[:]...), keys}
 		default:
 			chars.set32(0, 0)
 			if r.IntN(4) != 0 {

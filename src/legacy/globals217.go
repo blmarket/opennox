@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -15,8 +11,7 @@ import (
 // the flare wands and the colors of the street clothes, and of the items allowed, ported to Go.
 // They keep their C names and signatures, for the C code that calls them.
 
-//export sub_4F27A0
-func sub_4F27A0(a1 C.int) C.int {
+func sub_4F27A0(a1 int32) int32 {
 	// Whether the modifiers of the weapon a1 are allowed for it: the first (at 0 of its data at
 	// 692), the second (at 4), and the third and the fourth (at 8 and 12).
 	if sub_4F27E0(a1) == 0 {
@@ -28,8 +23,7 @@ func sub_4F27A0(a1 C.int) C.int {
 	return bool2Cint(sub_4F2960(a1) != 0)
 }
 
-//export sub_4F2B20
-func sub_4F2B20(a1 C.int) C.int {
+func sub_4F2B20(a1 int32) int32 {
 	// Whether the modifiers of the armor a1 are allowed for it: of the same checks as the weapons.
 	if sub_4F27E0(a1) == 0 {
 		return 0
@@ -40,8 +34,7 @@ func sub_4F2B20(a1 C.int) C.int {
 	return bool2Cint(sub_4F2960(a1) != 0)
 }
 
-//export sub_4F2B60
-func sub_4F2B60(a1 C.int) C.int {
+func sub_4F2B60(a1 int32) int32 {
 	// Whether the modifiers (at 0 to 12 of the data at 692) of the flare wand or the street clothes
 	// a1 are allowed: for a weapon (of the class 0x1000000) of the equipped flag 0x10000, only the
 	// first replenishment (its desc found once, at 1568324) as the third; for an armor (of the
@@ -64,7 +57,7 @@ func sub_4F2B60(a1 C.int) C.int {
 		v5 := (*server.ModifierInitData)(AsObjectP(p).InitData)
 		if v4&0x405 != 0 {
 			for _, m := range v5.Modifiers {
-				if m != nil && nox_strnicmp((*C.char)(unsafe.Pointer(m.NamePtr())), internCStr("UserColo"), 8) != 0 {
+				if m != nil && nox_strnicmp((*int8)(unsafe.Pointer(m.NamePtr())), internCStr("UserColo"), 8) != 0 {
 					return 0
 				}
 			}
@@ -73,8 +66,7 @@ func sub_4F2B60(a1 C.int) C.int {
 	return 1
 }
 
-//export sub_4F2590
-func sub_4F2590(a1 C.int) C.int {
+func sub_4F2590(a1 int32) int32 {
 	// Whether the item a1 is allowed (for the items of the saved players): of the ids of the types
 	// of the gems, the flare wands and the street clothes found once (at 1568328 to 1568352). Not
 	// the keys (of the class 0x40); for the foods (of the class 0x10), of the subclasses 0x1FF78;

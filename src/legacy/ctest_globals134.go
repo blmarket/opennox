@@ -2,15 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME3_1.h"
-extern uint32_t dword_5d4594_1046864;
-extern uint32_t dword_5d4594_1062484;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -24,37 +15,37 @@ func ctestvar_dword_5d4594_1062484() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_419900(a1 int32, a2 int32, a3 int16) int8 {
-	return int8(C.sub_419900(C.int(a1), C.int(a2), C.short(a3)))
+	return sub_419900(a1, a2, a3)
 }
 
 func ctest_sub_419960(a1 int32, a2 int32, a3 int16) int8 {
-	return int8(C.sub_419960(C.int(a1), C.int(a2), C.short(a3)))
+	return sub_419960(a1, a2, a3)
 }
 
 func ctest_nox_client_invokeSpellSlot_45DA50(a1 int32) {
-	C.nox_client_invokeSpellSlot_45DA50(C.int(a1))
+	nox_client_invokeSpellSlot_45DA50(a1)
 }
 
 func ctest_sub_45D500(a1 int32) int32 {
-	return int32(C.sub_45D500(C.int(a1)))
+	return sub_45D500(a1)
 }
 
 func ctest_sub_451920(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_451920((*C.uint32_t)(a1)))
+	return sub_451920((*uint32)(a1))
 }
 
 func ctest_sub_46AF00(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_46AF00(a1))
+	return unsafe.Pointer(sub_46AF00(a1))
 }
 
 func ctest_sub_4C2EF0(a1 int32) int32 {
-	return int32(C.sub_4C2EF0(C.int(a1)))
+	return sub_4C2EF0(a1)
 }
 
 func ctest_nox_xxx_cliUseCurePoison_4674E0(a1 int32) {
-	C.nox_xxx_cliUseCurePoison_4674E0(C.int(a1))
+	nox_xxx_cliUseCurePoison_4674E0(a1)
 }
 
 func ctest_nox_xxx_clientSetAltWeapon_461550(a1 int32) int32 {
-	return int32(C.nox_xxx_clientSetAltWeapon_461550(C.int(a1)))
+	return nox_xxx_clientSetAltWeapon_461550(a1)
 }

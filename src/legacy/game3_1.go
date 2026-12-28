@@ -1,16 +1,11 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import "unsafe"
 
 // Functions of GAME3_1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-//export sub_4BC720
-func sub_4BC720(a1 C.int) C.int {
+func sub_4BC720(a1 int32) int32 {
 	type monsterGenType struct {
 		_ [27]byte
 		A uint8
@@ -26,34 +21,30 @@ func sub_4BC720(a1 C.int) C.int {
 	r := (*monsterGenRec)(intPtr(a1))
 	typ := r.Type
 	r.Value = uint32(typ.A) * (uint32(typ.B) + 1)
-	return C.int(uintptr(unsafe.Pointer(typ)))
+	return int32(uintptr(unsafe.Pointer(typ)))
 }
 
-//export nox_xxx_updDrawMonsterGen_4BC920
-func nox_xxx_updDrawMonsterGen_4BC920() C.int { return 1 }
+func nox_xxx_updDrawMonsterGen_4BC920() int32 { return 1 }
 
-//export sub_4BD2E0
-func sub_4BD2E0(a1 **C.uint32_t) *C.uint32_t {
+func sub_4BD2E0(a1 **uint32) *uint32 {
 	// Takes the first chunk of the free list; the data is after the link.
 	res := *a1
 	if res != nil {
-		*a1 = (*C.uint32_t)(*(*unsafe.Pointer)(unsafe.Pointer(res)))
+		*a1 = (*uint32)(*(*unsafe.Pointer)(unsafe.Pointer(res)))
 		res = &unsafe.Slice(res, 2)[1]
 	}
 	return res
 }
 
-//export sub_4BD300
-func sub_4BD300(a1 *C.uint32_t, a2 C.int) C.int {
+func sub_4BD300(a1 *uint32, a2 int32) int32 {
 	// Puts the chunk with the data at a2 back into the free list.
 	res := a2 - 4
 	*(*uint32)(intPtr(res)) = uint32(*a1)
-	*a1 = C.uint32_t(res)
+	*a1 = uint32(res)
 	return res
 }
 
-//export sub_4BD420
-func sub_4BD420(a1 *C.nox_audio_sample_cache_t, a2 C.int) *C.uint32_t {
+func sub_4BD420(a1 *nox_audio_sample_cache_t, a2 int32) *uint32 {
 	type audioCacheEntry struct {
 		_      [16]byte
 		ID     uint32
@@ -63,7 +54,7 @@ func sub_4BD420(a1 *C.nox_audio_sample_cache_t, a2 C.int) *C.uint32_t {
 	for it := *(*unsafe.Pointer)(list); it != list; it = *(*unsafe.Pointer)(it) {
 		e := (*audioCacheEntry)(it)
 		if e.ID == uint32(a2) && e.Active != 0 {
-			return (*C.uint32_t)(it)
+			return (*uint32)(it)
 		}
 	}
 	return nil
@@ -74,47 +65,40 @@ type refCountRec struct {
 	Count int32
 }
 
-//export sub_4BD650
-func sub_4BD650(a1 C.int) C.int {
+func sub_4BD650(a1 int32) int32 {
 	(*refCountRec)(intPtr(a1)).Count++
 	return a1
 }
 
-//export sub_4BD660
-func sub_4BD660(a1 C.int) C.int {
+func sub_4BD660(a1 int32) int32 {
 	r := (*refCountRec)(intPtr(a1))
 	res := r.Count - 1
 	r.Count = res
 	if res < 0 {
 		r.Count = 0
 	}
-	return C.int(res)
+	return int32(res)
 }
 
-//export sub_4BD680
-func sub_4BD680(a1 C.int) C.int {
-	return C.int((*refCountRec)(intPtr(a1)).Count)
+func sub_4BD680(a1 int32) int32 {
+	return int32((*refCountRec)(intPtr(a1)).Count)
 }
 
-//export sub_4BD710
-func sub_4BD710(a1 C.int) C.int {
+func sub_4BD710(a1 int32) int32 {
 	return a1 + 24
 }
 
-//export sub_4BDB20
-func sub_4BDB20(a1 C.int) C.int {
-	(*C.nox_audio_voice_t)(intPtr(a1)).field_124 |= 0x10
+func sub_4BDB20(a1 int32) int32 {
+	(*nox_audio_voice_t)(intPtr(a1)).field_124 |= 0x10
 	return a1
 }
 
-//export sub_4BDB30
-func sub_4BDB30(a1 C.int) C.int {
-	(*C.nox_audio_voice_t)(intPtr(a1)).field_124 &^= 0x10
+func sub_4BDB30(a1 int32) int32 {
+	(*nox_audio_voice_t)(intPtr(a1)).field_124 &^= 0x10
 	return a1
 }
 
-//export sub_4BDC00
-func sub_4BDC00(a1 C.int) C.int {
+func sub_4BDC00(a1 int32) int32 {
 	type voiceRangeRec struct {
 		_    uint32
 		A, B uint32
@@ -125,14 +109,12 @@ func sub_4BDC00(a1 C.int) C.int {
 	return a1
 }
 
-//export sub_4BDDA0
-func sub_4BDDA0() C.int { return 1 }
+func sub_4BDDA0() int32 { return 1 }
 
-//export sub_4BE320
-func sub_4BE320() C.int { return 1 }
+func sub_4BE320() int32 { return 1 }
 
 // tradeIndex is the index of a2 in the 32 items at a1+8, or 32.
-func tradeIndex(a1, a2 C.int) int {
+func tradeIndex(a1, a2 int32) int {
 	entry := (*shopGridSlot281)(intPtr(a1))
 	for i := 0; i < 32; i++ {
 		if entry.Items[i] == uint32(a2) {
@@ -142,33 +124,30 @@ func tradeIndex(a1, a2 C.int) int {
 	return 32
 }
 
-//export sub_4C1710
-func sub_4C1710(a1, a2 C.int) C.int {
+func sub_4C1710(a1, a2 int32) int32 {
 	entry := (*shopGridSlot281)(intPtr(a1))
 	i := tradeIndex(a1, a2)
 	if i == 32 {
 		return 32
 	}
-	res := C.int(i)
+	res := int32(i)
 	// Removes the item: moves the ones after it down. It returns the last one moved.
 	for ; i < 31; i++ {
-		res = C.int(entry.Items[i+1])
+		res = int32(entry.Items[i+1])
 		entry.Items[i] = uint32(res)
 	}
 	entry.Items[31] = 0
 	return res
 }
 
-//export sub_4C1760
-func sub_4C1760(a1, a2 C.int) C.int {
+func sub_4C1760(a1, a2 int32) int32 {
 	if (*shopGridSlot281)(intPtr(a1)).Count == 0 {
 		return 0
 	}
 	return bool2Cint(tradeIndex(a1, a2) < 32)
 }
 
-//export sub_4C18E0
-func sub_4C18E0(a1 C.int, a2 *C.uint32_t) C.int {
+func sub_4C18E0(a1 int32, a2 *uint32) int32 {
 	type shopItemSlot struct {
 		Draw   unsafe.Pointer
 		Active uint32
@@ -184,17 +163,13 @@ func sub_4C18E0(a1 C.int, a2 *C.uint32_t) C.int {
 	return 1
 }
 
-//export sub_4C24A0
-func sub_4C24A0() C.int { return 1 }
+func sub_4C24A0() int32 { return 1 }
 
-//export sub_4C2BD0
-func sub_4C2BD0() C.int { return 0 }
+func sub_4C2BD0() int32 { return 0 }
 
-//export sub_4C2BE0
-func sub_4C2BE0() C.int { return 1 }
+func sub_4C2BE0() int32 { return 1 }
 
-//export sub_4C3210
-func sub_4C3210(a1 C.int) C.int {
+func sub_4C3210(a1 int32) int32 {
 	type slotClearRec struct {
 		_      [8]byte
 		Field8 uint32
@@ -203,8 +178,7 @@ func sub_4C3210(a1 C.int) C.int {
 	return a1
 }
 
-//export sub_4CAF80
-func sub_4CAF80(a1, a2, a3, a4 C.int) C.int {
+func sub_4CAF80(a1, a2, a3, a4 int32) int32 {
 	type sliderRec struct {
 		_     [32]byte
 		Value uint32
@@ -215,5 +189,4 @@ func sub_4CAF80(a1, a2, a3, a4 C.int) C.int {
 	return 0
 }
 
-//export nox_xxx_updDrawUndeadKiller_4CCCF0
-func nox_xxx_updDrawUndeadKiller_4CCCF0() C.int { return 1 }
+func nox_xxx_updDrawUndeadKiller_4CCCF0() int32 { return 1 }

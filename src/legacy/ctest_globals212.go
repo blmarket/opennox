@@ -2,30 +2,26 @@
 
 package legacy
 
-/*
-#include "GAME2_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_487030(a1 unsafe.Pointer) {
-	C.sub_487030((*C.nox_audio_driver_t)(a1))
+	sub_487030((*nox_audio_driver_t)(a1))
 }
 
 func ctest_sub_486E00(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_486E00(C.int(a1)))
+	return unsafe.Pointer(sub_486E00(a1))
 }
 
 func ctest_sub_486DB0(a1 int32, a2 unsafe.Pointer, a3 int32) int32 {
-	return int32(C.sub_486DB0(C.int(a1), (*C.char)(a2), C.int(a3)))
+	return sub_486DB0(a1, (*int8)(a2), a3)
 }
 
 func ctest_sub_487910(a1 int32, a2 int32) int32 {
-	return int32(C.sub_487910(C.int(a1), C.int(a2)))
+	return sub_487910(a1, a2)
 }
 
 func ctest_sub_487970(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_487970(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_487970(a1, a2))
 }

@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -11,14 +10,14 @@ import (
 // They keep their C names and signatures, for the C code that calls them.
 
 // wrapScriptGo is the builtin of the function (as wrapScriptC, of a C one).
-func wrapScriptGo(fnc func() C.int) noxscript.Builtin {
+func wrapScriptGo(fnc func() int32) noxscript.Builtin {
 	return func(_ noxscript.VM) int {
 		return int(fnc())
 	}
 }
 
 // pushPlayerFlag pushes whether the unit of the player of the index 31 is talking or trading.
-func pushPlayerFlag(talking bool) C.int {
+func pushPlayerFlag(talking bool) int32 {
 	pi := unsafe.Pointer(nox_common_playerInfoFromNum_417090(31))
 	v := 0
 	if pi != nil {
@@ -31,18 +30,15 @@ func pushPlayerFlag(talking bool) C.int {
 	return 0
 }
 
-//export nox_script_IsTalking_5166A0
-func nox_script_IsTalking_5166A0() C.int {
+func nox_script_IsTalking_5166A0() int32 {
 	return pushPlayerFlag(true)
 }
 
-//export nox_script_PlayerIsTrading_5166E0
-func nox_script_PlayerIsTrading_5166E0() C.int {
+func nox_script_PlayerIsTrading_5166E0() int32 {
 	return pushPlayerFlag(false)
 }
 
-//export nox_script_MakeFriendly_516720
-func nox_script_MakeFriendly_516720() C.int {
+func nox_script_MakeFriendly_516720() int32 {
 	// Makes the object friendly (of the bit 0x100 at 12), of the owner of the unit of the player
 	// of the index 31.
 	pi := unsafe.Pointer(nox_common_playerInfoFromNum_417090(31))
@@ -58,8 +54,7 @@ func nox_script_MakeFriendly_516720() C.int {
 	return 0
 }
 
-//export nox_script_MakeEnemy_516760
-func nox_script_MakeEnemy_516760() C.int {
+func nox_script_MakeEnemy_516760() int32 {
 	// Makes the object an enemy (of no bit 0x100 at 12), of no owner.
 	obj := nox_server_scriptValToObjectPtr_511B60(nox_script_pop())
 	if obj == nil {

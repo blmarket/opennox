@@ -1,14 +1,12 @@
 package legacy
 
-import "C"
 import "github.com/opennox/opennox/v1/legacy/common/ccall"
 
 // Functions that set the tiles of the corners of the grids of the map generator (by their sides),
 // and use objects by their functions of uses, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-//export sub_51D9C0
-func sub_51D9C0(a1, a2, a3, a4, a5 C.int) C.int {
+func sub_51D9C0(a1, a2, a3, a4, a5 int32) int32 {
 	// Sets the tile a5 of the corner of the cell (a1, a2) of the grid (inside its borders), of the
 	// sides a3 and a4 (by 46): the edge of the cell, or the tile of the cell left or up of it.
 	if a1-1 <= 0 || a1 >= 127 || a2-1 <= 0 || a2 >= 127 {
@@ -27,8 +25,7 @@ func sub_51D9C0(a1, a2, a3, a4, a5 C.int) C.int {
 	}
 }
 
-//export nox_xxx_useByNetCode_53F8E0
-func nox_xxx_useByNetCode_53F8E0(a1, a2 C.int) C.int {
+func nox_xxx_useByNetCode_53F8E0(a1, a2 int32) int32 {
 	// Uses the object a2 by a1, by its function of uses (at 732), unless of the checks of a1: 1 of
 	// none.
 	if a2 == 0 {
@@ -42,5 +39,5 @@ func nox_xxx_useByNetCode_53F8E0(a1, a2 C.int) C.int {
 	if res != 1 {
 		res = ccall.CallIntInt2(fn, int(a1), int(a2))
 	}
-	return C.int(res)
+	return int32(res)
 }

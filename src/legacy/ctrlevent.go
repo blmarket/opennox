@@ -1,18 +1,5 @@
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME3_1.h"
-#include "client__gui__guispell.h"
-#include "client__gui__servopts__guiserv.h"
-
-extern void* nox_gui_itemAmount_dialog_1319228;
-
-int nox_ctrlevent_add_ticks_42E630();
-void nox_client_orderCreature(int creature, int command);
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -44,7 +31,7 @@ func sub_42CD90() {
 	GetClient().GetCtrlEvent().Reset()
 }
 
-func nox_client_parseConfigHotkeysLine_42CF50(a1 *C.char) int {
+func nox_client_parseConfigHotkeysLine_42CF50(a1 *int8) int {
 	return Nox_client_parseConfigHotkeysLine_42CF50(GoString(a1))
 }
 
@@ -69,15 +56,15 @@ func Nox_xxx_packetGetMarshall_476F40() uint32 {
 }
 
 func Nox_xxx_clientUpdateButtonRow_45E110(ind int) {
-	nox_xxx_clientUpdateButtonRow_45E110(C.int(ind))
+	nox_xxx_clientUpdateButtonRow_45E110(int32(ind))
 }
 
 func Nox_client_trapSetSelect_4604B0(ind int) {
-	nox_client_trapSetSelect_4604B0(C.int(ind))
+	nox_client_trapSetSelect_4604B0(int32(ind))
 }
 
 func Nox_client_orderCreature(a1, a2 int) {
-	nox_client_orderCreature(C.int(a1), C.int(a2))
+	nox_client_orderCreature(int32(a1), int32(a2))
 }
 
 func Get_nox_gui_itemAmount_dialog_1319228() *gui.Window {
@@ -85,11 +72,11 @@ func Get_nox_gui_itemAmount_dialog_1319228() *gui.Window {
 }
 
 func Sub_4C01C0(a1, a2 int, a3 unsafe.Pointer, a4 int) {
-	sub_4C01C0(C.int(a1), C.int(a2), (*C.int)(a3), C.int(a4))
+	sub_4C01C0(int32(a1), int32(a2), (*int32)(a3), int32(a4))
 }
 
 func Nox_client_chatStart_46A430(v int) {
-	nox_client_chatStart_46A430(C.int(v))
+	nox_client_chatStart_46A430(int32(v))
 }
 
 func Nox_client_toggleSpellbook_45AC70() {
@@ -160,8 +147,8 @@ func Nox_client_mousePriKey_430AF0() int {
 	return int(nox_client_mousePriKey_430AF0())
 }
 func Sub_42EB90(a1 int) {
-	sub_42EB90(C.int(a1))
+	sub_42EB90(int32(a1))
 }
 func Nox_client_invokeSpellSlot_45DA50(a1 int) {
-	nox_client_invokeSpellSlot_45DA50(C.int(a1))
+	nox_client_invokeSpellSlot_45DA50(int32(a1))
 }

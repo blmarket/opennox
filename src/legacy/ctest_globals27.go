@@ -2,12 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME4.h"
-extern uint32_t nox_server_resetQuestMinVotes_229988;
-extern uint32_t nox_server_kickQuestPlayerMinVotes_229992;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -21,41 +15,41 @@ func ctestvar_nox_server_kickQuestPlayerMinVotes_229992() (unsafe.Pointer, int) 
 }
 
 func ctest_sub_5067B0(a1 unsafe.Pointer) {
-	C.sub_5067B0((*C.nox_vote_t)(a1))
+	sub_5067B0((*nox_vote_t)(a1))
 }
 
 func ctest_sub_506A20(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_506A20(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_506A20(a1, a2))
 }
 
 func ctest_sub_506740(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_506740((*C.nox_object_t)(a1)))
+	return sub_506740((*nox_object_t)(a1))
 }
 
 func ctest_sub_506DE0(a1 int32) {
-	C.sub_506DE0(C.int(a1))
+	sub_506DE0(a1)
 }
 
 func ctest_sub_506B00(a1 int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_506B00(C.int(a1), C.int(a2)))
+	return unsafe.Pointer(sub_506B00(a1, a2))
 }
 
 func ctest_sub_506D00(a1 int32, a2 unsafe.Pointer) {
-	C.sub_506D00(C.int(a1), (*C.wchar2_t)(a2))
+	sub_506D00(a1, (*uint16)(a2))
 }
 
 func ctest_sub_506E50(a1 int32, a2 unsafe.Pointer) {
-	C.sub_506E50(C.int(a1), (*C.wchar2_t)(a2))
+	sub_506E50(a1, (*uint16)(a2))
 }
 
 func ctest_sub_506B80(a1 int32, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_506B80(C.int(a1), C.int(a2), (*C.wchar2_t)(a3)))
+	return unsafe.Pointer(sub_506B80(a1, a2, (*uint16)(a3)))
 }
 
 func ctest_nox_xxx_netSendVote_506840(a1 int32) int32 {
-	return int32(C.nox_xxx_netSendVote_506840(C.int(a1)))
+	return nox_xxx_netSendVote_506840(a1)
 }
 
 func ctest_sub_507190(a1 int32, a2 int8) int32 {
-	return int32(C.sub_507190(C.int(a1), C.char(a2)))
+	return sub_507190(a1, a2)
 }

@@ -1,17 +1,5 @@
 package legacy
 
-/*
-#include "GAME4_2.h"
-#include "GAME4_3.h"
-
-extern uint32_t dword_5d4594_2488620;
-
-static inline void g331_call_collide(int a1, int a2, float2* a3) {
-	void (*fn)(int, int, float2*) = (void (*)(int, int, float2*))((nox_object_t*)(uintptr_t)a1)->func_collide;
-	fn(a1, a2, a3);
-}
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -24,30 +12,30 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_xxx_orderUnit_533900(ownerp, creaturep *C.nox_object_t, orderType C.int) {
+func nox_xxx_orderUnit_533900(ownerp, creaturep *nox_object_t, orderType int32) {
 	if ownerp == nil {
 		return
 	}
 	owner := uintptr(unsafe.Pointer(ownerp))
 	if creaturep != nil {
-		nox_xxx_enactUnitOrder_5339A0(C.int(owner), C.int(uintptr(unsafe.Pointer(creaturep))), orderType)
+		nox_xxx_enactUnitOrder_5339A0(int32(owner), int32(uintptr(unsafe.Pointer(creaturep))), orderType)
 		return
 	}
 	if uint8(AsObjectP(unsafe.Pointer(owner)).ObjClass)&4 != 0 && (orderType == 4 || orderType == 3 || orderType == 5) {
 		ud := AsObjectP(unsafe.Pointer(owner)).UpdateData
 		pl := unsafe.Pointer(asPlayerUpdate(ud).Player)
-		nox_xxx_orderUnitLocal_500C70(C.int(AsPlayerP(pl).PlayerInd), orderType)
+		nox_xxx_orderUnitLocal_500C70(int32(AsPlayerP(pl).PlayerInd), orderType)
 	}
 	for i := uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(owner)).Field129)); i != 0; i = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(i)).Field128)) {
 		if uint8(AsObjectP(unsafe.Pointer(i)).ObjClass)&2 != 0 {
 			if uint8(asMonsterUpdate(AsObjectP(unsafe.Pointer(i)).UpdateData).StatusFlags)&0x80 != 0 {
-				nox_xxx_enactUnitOrder_5339A0(C.int(owner), C.int(i), orderType)
+				nox_xxx_enactUnitOrder_5339A0(int32(owner), int32(i), orderType)
 			}
 		}
 	}
 }
 
-func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
+func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 	pu := unsafe.Pointer(uintptr(uint32(unit)))
 	ps := unsafe.Pointer(uintptr(uint32(source)))
 	v3 := AsObjectP(pu).UpdateData
@@ -58,7 +46,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 		return
 	}
 	if asMonsterUpdate(v3).MonsterDef == nil {
-		v5 := nox_xxx_monsterDefByTT_517560(C.int(AsObjectP(pu).TypeInd))
+		v5 := nox_xxx_monsterDefByTT_517560(int32(AsObjectP(pu).TypeInd))
 		asMonsterUpdate(v3).MonsterDef = asMonsterDef(unsafe.Pointer(v5))
 		if v5 == nil {
 			return
@@ -77,10 +65,10 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 		if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 			cs, freeCs := alloc.CString("MonUtil.c:idle")
 			defer freeCs()
-			nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+			nox_xxx_monsterCmdSend_528BD0(unit, source, (*int8)(unsafe.Pointer(cs)), 0)
 		}
-		if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
-			nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
+		if sfx := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(pu)); sfx != nil {
+			nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*nox_object_t)(pu), 0, 0)
 		}
 		asMonsterUpdate(v3).Aggression = math.Float32frombits(1056964608)
 		asMonsterUpdate(v3).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v3).StatusFlags) &^ uint32(0x40))
@@ -91,10 +79,10 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:guarding")
 				defer freeCs()
-				nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+				nox_xxx_monsterCmdSend_528BD0(unit, source, (*int8)(unsafe.Pointer(cs)), 0)
 			}
-			if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
-				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
+			if sfx := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(pu)); sfx != nil {
+				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*nox_object_t)(pu), 0, 0)
 			}
 			asMonsterUpdate(v3).Aggression = math.Float32frombits(1056964608)
 			if nox_xxx_monsterCanShoot_534280(unit) != 0 {
@@ -114,10 +102,10 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:escorting")
 				defer freeCs()
-				nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+				nox_xxx_monsterCmdSend_528BD0(unit, source, (*int8)(unsafe.Pointer(cs)), 0)
 			}
-			if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
-				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
+			if sfx := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(pu)); sfx != nil {
+				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*nox_object_t)(pu), 0, 0)
 			}
 			asMonsterUpdate(v11).Aggression = math.Float32frombits(1062501089)
 			asMonsterUpdate(v11).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v11).StatusFlags) &^ uint32(0x40))
@@ -130,13 +118,13 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 		}
 	case 5:
 		if nox_xxx_monsterIsMoveing_534320(unit) != 0 {
-			if sfx := nox_xxx_monsterGetSoundSet_424300((*C.nox_object_t)(pu)); sfx != nil {
-				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*C.nox_object_t)(pu), 0, 0)
+			if sfx := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(pu)); sfx != nil {
+				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*nox_object_t)(pu), 0, 0)
 			}
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:Hunting")
 				defer freeCs()
-				nox_xxx_monsterCmdSend_528BD0(unit, source, (*C.char)(unsafe.Pointer(cs)), 0)
+				nox_xxx_monsterCmdSend_528BD0(unit, source, (*int8)(unsafe.Pointer(cs)), 0)
 			}
 			asMonsterUpdate(v3).Aggression = math.Float32frombits(1062501089)
 			asMonsterUpdate(v3).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v3).StatusFlags) &^ uint32(0x40))
@@ -146,32 +134,31 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId C.int) {
 	}
 }
 
-func nox_xxx_mobCalcDir_533CC0(a1 C.int, a2 *C.float) {
+func nox_xxx_mobCalcDir_533CC0(a1 int32, a2 *float32) {
 	if a1 == 0 {
 		return
 	}
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	p2 := (*C.float2)(unsafe.Pointer(a2))
-	v2, freeV2 := alloc.New(C.float2{})
+	p2 := (*float2)(unsafe.Pointer(a2))
+	v2, freeV2 := alloc.New(float2{})
 	defer freeV2()
-	v2.field_0 = C.float(float32(p2.field_0) - AsObjectP(p1).PosVec.X)
-	v2.field_4 = C.float(float32(p2.field_4) - AsObjectP(p1).PosVec.Y)
+	v2.field_0 = float32(float32(p2.field_0) - AsObjectP(p1).PosVec.X)
+	v2.field_4 = float32(float32(p2.field_4) - AsObjectP(p1).PosVec.Y)
 	AsObjectP(p1).Direction2 = server.Dir16(uint16(nox_xxx_math_509ED0(v2)))
 }
 
-//export sub_533EB0
-func sub_533EB0(a1, a2 C.int) {
+func sub_533EB0(a1, a2 int32) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
-	a3, freeA3 := alloc.New(C.float2{})
+	a3, freeA3 := alloc.New(float2{})
 	defer freeA3()
-	a3.field_0 = C.float(AsObjectP(p1).PrevPos.X)
-	a3.field_4 = C.float(AsObjectP(p1).PrevPos.Y)
+	a3.field_0 = float32(AsObjectP(p1).PrevPos.X)
+	a3.field_4 = float32(AsObjectP(p1).PrevPos.Y)
 	if sub_54E6F0(a2, a1) == 0 {
 		return
 	}
 	dir := int32(int16(uint16(AsObjectP(p2).Direction1)))
-	if nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), C.int(dir), a3)&1 == 0 {
+	if nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), int32(dir), a3)&1 == 0 {
 		return
 	}
 	off := uintptr(194136 + 8*dir)
@@ -199,7 +186,7 @@ func sub_533EB0(a1, a2 C.int) {
 	if velY/v9*float64(-(v11/v14))+float64(v13)*float64(-(v10/v14)) <= 0.69999999 {
 		return
 	}
-	if nox_xxx_unitCanInteractWith_5370E0((*C.nox_object_t)(p2), (*C.nox_object_t)(p1), 0) != 0 {
+	if nox_xxx_unitCanInteractWith_5370E0((*nox_object_t)(p2), (*nox_object_t)(p1), 0) != 0 {
 		if float64(v14) < float64(memmap.Float32(0x5D4594, 2487988)) {
 			*memmap.PtrUint32(0x5D4594, 2487956) = uint32(a1)
 			*memmap.PtrFloat32(0x5D4594, 2487988) = v14
@@ -207,7 +194,7 @@ func sub_533EB0(a1, a2 C.int) {
 	}
 }
 
-func sub_537770(a1p *C.nox_object_t) {
+func sub_537770(a1p *nox_object_t) {
 	a1 := uintptr(unsafe.Pointer(a1p))
 	p1 := unsafe.Pointer(a1)
 	s := GetServer().S()
@@ -220,11 +207,11 @@ func sub_537770(a1p *C.nox_object_t) {
 		return
 	}
 	dword_5d4594_2488620 = 0
-	v3, freeV3 := alloc.New(C.int(0))
+	v3, freeV3 := alloc.New(int32(0))
 	defer freeV3()
-	v4, freeV4 := alloc.New(C.float2{})
+	v4, freeV4 := alloc.New(float2{})
 	defer freeV4()
-	if uint8(nox_xxx_projectileTraceHit_537850(C.int(a1), v3, v4)) == 0 {
+	if uint8(nox_xxx_projectileTraceHit_537850(int32(a1), v3, v4)) == 0 {
 		return
 	}
 	hit := uint32(*v3)
@@ -234,16 +221,16 @@ func sub_537770(a1p *C.nox_object_t) {
 			return
 		}
 	}
-	C.g331_call_collide(C.int(a1), C.int(hit), v4)
+	g331_call_collide(int32(a1), int32(hit), v4)
 	dword_5d4594_2488620 = 0
 	if hit != 0 {
 		v4.field_0 = -v4.field_0
 		v4.field_4 = -v4.field_4
-		C.g331_call_collide(C.int(hit), C.int(a1), v4)
+		g331_call_collide(int32(hit), int32(a1), v4)
 	}
 }
 
-func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char {
+func nox_xxx_projectileTraceHit_537850(a1 int32, a2 *int32, a3 *float2) int8 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	var v4 uint32
 	var v27x, v27y float32
@@ -252,17 +239,17 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 	dy := AsObjectP(p1).NewPos.Y - AsObjectP(p1).PosVec.Y
 	v6 := float64(dy)*float64(dy) + float64(dx)*float64(dx)
 
-	v28, freeV28 := alloc.New(C.float2{})
+	v28, freeV28 := alloc.New(float2{})
 	defer freeV28()
-	v29, freeV29 := alloc.New(C.float2{})
+	v29, freeV29 := alloc.New(float2{})
 	defer freeV29()
 
 	if v6 <= 36.0 {
-		v29.field_0 = C.float(AsObjectP(p1).PosVec.X)
-		v29.field_4 = C.float(AsObjectP(p1).PosVec.Y)
-		v28.field_0 = C.float(AsObjectP(p1).NewPos.X)
-		v28.field_4 = C.float(AsObjectP(p1).NewPos.Y)
-		if v9 := uint32(sub_54E810(a1, v28, C.int(uintptr(unsafe.Pointer(v29))))); v9 != 0 {
+		v29.field_0 = float32(AsObjectP(p1).PosVec.X)
+		v29.field_4 = float32(AsObjectP(p1).PosVec.Y)
+		v28.field_0 = float32(AsObjectP(p1).NewPos.X)
+		v28.field_4 = float32(AsObjectP(p1).NewPos.Y)
+		if v9 := uint32(sub_54E810(a1, v28, int32(uintptr(unsafe.Pointer(v29))))); v9 != 0 {
 			v4 = v9
 			v27x = float32(v29.field_0) - AsObjectP(unsafe.Pointer(uintptr(v9))).PosVec.X
 			v27y = float32(v29.field_4) - AsObjectP(unsafe.Pointer(uintptr(v9))).PosVec.Y
@@ -270,16 +257,16 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 	} else {
 		v15 := int(math.Sqrt(v6*0.027777778)) + 1
 		v17 := float64(v15)
-		v29.field_0 = C.float(AsObjectP(p1).PosVec.X)
-		v29.field_4 = C.float(AsObjectP(p1).PosVec.Y)
+		v29.field_0 = float32(AsObjectP(p1).PosVec.X)
+		v29.field_4 = float32(AsObjectP(p1).PosVec.Y)
 		v28.field_0 = v29.field_0
 		v28.field_4 = v29.field_4
 		stepX := float32(float64(dx) / v17)
 		stepY := float32(float64(dy) / v17)
 		for v18 := 0; v18 < v15; v18++ {
-			v28.field_0 = C.float(float32(v28.field_0) + stepX)
-			v28.field_4 = C.float(float32(v28.field_4) + stepY)
-			if v9 := uint32(sub_54E810(a1, v28, C.int(uintptr(unsafe.Pointer(v29))))); v9 != 0 {
+			v28.field_0 = float32(float32(v28.field_0) + stepX)
+			v28.field_4 = float32(float32(v28.field_4) + stepY)
+			if v9 := uint32(sub_54E810(a1, v28, int32(uintptr(unsafe.Pointer(v29))))); v9 != 0 {
 				v4 = v9
 				v27x = float32(v29.field_0) - AsObjectP(unsafe.Pointer(uintptr(v9))).PosVec.X
 				v27y = float32(v29.field_4) - AsObjectP(unsafe.Pointer(uintptr(v9))).PosVec.Y
@@ -290,19 +277,19 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 		}
 	}
 
-	a1a, freeA1a := alloc.New(C.float4{})
+	a1a, freeA1a := alloc.New(float4{})
 	defer freeA1a()
-	a2a, freeA2a := alloc.New(C.float2{})
+	a2a, freeA2a := alloc.New(float2{})
 	defer freeA2a()
-	a3a, freeA3a := alloc.New(C.int2{})
+	a3a, freeA3a := alloc.New(int2{})
 	defer freeA3a()
-	v31, freeV31 := alloc.New(C.float2{})
+	v31, freeV31 := alloc.New(float2{})
 	defer freeV31()
 
-	a1a.field_0 = C.float(AsObjectP(p1).PosVec.X)
-	a1a.field_4 = C.float(AsObjectP(p1).PosVec.Y)
-	a1a.field_8 = C.float(AsObjectP(p1).NewPos.X)
-	a1a.field_C = C.float(AsObjectP(p1).NewPos.Y)
+	a1a.field_0 = float32(AsObjectP(p1).PosVec.X)
+	a1a.field_4 = float32(AsObjectP(p1).PosVec.Y)
+	a1a.field_8 = float32(AsObjectP(p1).NewPos.X)
+	a1a.field_C = float32(AsObjectP(p1).NewPos.Y)
 
 	v13 := false
 	if nox_xxx_mapTraceRay_535250(a1a, a2a, a3a, 5) == 0 {
@@ -318,9 +305,9 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 
 	if v4 != 0 {
 		if !v13 {
-			a3.field_0 = C.float(v27x)
-			a3.field_4 = C.float(v27y)
-			*a2 = C.int(v4)
+			a3.field_0 = float32(v27x)
+			a3.field_4 = float32(v27y)
+			*a2 = int32(v4)
 			return 1
 		}
 		v19 := float64(AsObjectP(p1).PosVec.X) - float64(AsObjectP(unsafe.Pointer(uintptr(v4))).PosVec.X)
@@ -329,9 +316,9 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 		v22 := float64(AsObjectP(p1).PosVec.X) - float64(a2a.field_0)
 		v23 := float64(AsObjectP(p1).PosVec.Y) - float64(a2a.field_4)
 		if v21 < v23*v23+v22*v22 {
-			a3.field_0 = C.float(v27x)
-			a3.field_4 = C.float(v27y)
-			*a2 = C.int(v4)
+			a3.field_0 = float32(v27x)
+			a3.field_4 = float32(v27y)
+			*a2 = int32(v4)
 			return 1
 		}
 		a3.field_0 = v31.field_0
@@ -348,7 +335,7 @@ func nox_xxx_projectileTraceHit_537850(a1 C.int, a2 *C.int, a3 *C.float2) C.char
 	return 0
 }
 
-func nox_xxx_sMakeScorch_537AF0(a1 *C.float, a2 C.int) {
+func nox_xxx_sMakeScorch_537AF0(a1 *float32, a2 int32) {
 	if memmap.Uint32(0x5D4594, 2488636) == 0 {
 		nox_xxx_scorchInit_537BD0()
 	}
@@ -365,7 +352,7 @@ func nox_xxx_sMakeScorch_537AF0(a1 *C.float, a2 C.int) {
 	}
 	v3 := nox_xxx_newObjectWithTypeInd_4E3450(tid)
 	if v3 != nil {
-		p1 := (*C.float2)(unsafe.Pointer(a1))
+		p1 := (*float2)(unsafe.Pointer(a1))
 		nox_xxx_createAt_4DAA50(v3, nil, p1.field_0, p1.field_4)
 		var v4 int
 		if noxflags.HasGame(noxflags.GameFlag(4096)) {
@@ -373,6 +360,6 @@ func nox_xxx_sMakeScorch_537AF0(a1 *C.float, a2 C.int) {
 		} else {
 			v4 = nox_common_randomInt_415FA0(10, 20)
 		}
-		nox_xxx_unitSetDecayTime_511660((*C.nox_object_t)(unsafe.Pointer(v3)), C.int(int(GetServer().S().TickRate())*v4))
+		nox_xxx_unitSetDecayTime_511660((*nox_object_t)(unsafe.Pointer(v3)), int32(int(GetServer().S().TickRate())*v4))
 	}
 }

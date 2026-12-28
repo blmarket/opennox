@@ -2,28 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-extern uint32_t dword_5d4594_825744;
-extern uint32_t dword_5d4594_1193712;
-extern uint32_t dword_5d4594_1321216;
-extern uint32_t dword_5d4594_1321228;
-extern nox_window* nox_win_unk5;
-extern uint32_t dword_5d4594_1090276;
-extern uint32_t dword_5d4594_1197312;
-extern uint32_t dword_5d4594_1320940;
-extern uint32_t dword_5d4594_1045604;
-extern uint32_t dword_5d4594_1045640;
-extern uint32_t dword_5d4594_1045636;
-extern uint32_t dword_5d4594_1309756;
-extern uint32_t dword_5d4594_1309820;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -81,73 +59,73 @@ func ctestvar_dword_5d4594_1309820() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_guiChatShowHide_445730(a1 int32) int32 {
-	return int32(C.nox_xxx_guiChatShowHide_445730(C.int(a1)))
+	return nox_xxx_guiChatShowHide_445730(a1)
 }
 
 func ctest_nox_xxx_showObserverWindow_48CA70(a1 int32) int32 {
-	return int32(C.nox_xxx_showObserverWindow_48CA70(C.int(a1)))
+	return nox_xxx_showObserverWindow_48CA70(a1)
 }
 
 func ctest_sub_4C3460(a1 int32) int32 {
-	return int32(C.sub_4C3460(C.int(a1)))
+	return sub_4C3460(a1)
 }
 
 func ctest_sub_4C4280() int32 {
-	return int32(C.sub_4C4280())
+	return sub_4C4280()
 }
 
 func ctest_sub_470580() int32 {
-	return int32(C.sub_470580())
+	return sub_470580()
 }
 
 func ctest_sub_470D70() {
-	C.sub_470D70()
+	sub_470D70()
 }
 
 func ctest_nox_window_set_visible_unk5(a1 int32) {
-	C.nox_window_set_visible_unk5(C.int(a1))
+	nox_window_set_visible_unk5(a1)
 }
 
 func ctest_sub_4721A0(a1 int32) int32 {
-	return int32(C.sub_4721A0(C.int(a1)))
+	return sub_4721A0(a1)
 }
 
 func ctest_sub_48CAD0() int32 {
-	return int32(C.sub_48CAD0())
+	return sub_48CAD0()
 }
 
 func ctest_sub_459D80(a1 int32) int32 {
-	return int32(C.sub_459D80(C.int(a1)))
+	return sub_459D80(a1)
 }
 
 func ctest_nox_xxx_showP2PTradeWnd_4C12D0() int32 {
-	return int32(C.nox_xxx_showP2PTradeWnd_4C12D0())
+	return nox_xxx_showP2PTradeWnd_4C12D0()
 }
 
 func ctest_sub_455A00(a1 int32) int32 {
-	return int32(C.sub_455A00(C.int(a1)))
+	return sub_455A00(a1)
 }
 
 func ctest_sub_455F10(a1 int32) int32 {
-	return int32(C.sub_455F10(C.int(a1)))
+	return sub_455F10(a1)
 }
 
 func ctest_sub_4AB4A0(a1 int32) int32 {
-	return int32(C.sub_4AB4A0(C.int(a1)))
+	return sub_4AB4A0(a1)
 }
 
 func ctest_sub_4AE3D0() int32 {
-	return int32(C.sub_4AE3D0())
+	return sub_4AE3D0()
 }
 
 func ctest_sub_455E70(a1 uint8) int32 {
-	return int32(C.sub_455E70(C.uchar(a1)))
+	return sub_455E70(a1)
 }
 
 func ctest_nox_xxx_cliShowHideTubes_470AA0(a1 int32) {
-	C.nox_xxx_cliShowHideTubes_470AA0(C.int(a1))
+	nox_xxx_cliShowHideTubes_470AA0(a1)
 }
 
 func ctest_sub_470D90(a1 int32, a2 int32) int32 {
-	return int32(C.sub_470D90(C.int(a1), C.int(a2)))
+	return sub_470D90(a1, a2)
 }

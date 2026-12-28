@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import "github.com/opennox/opennox/v1/server"
 
 var (
@@ -13,10 +12,8 @@ func nox_xxx_harpoonBreakForPlr_537520(u *nox_object_t) {
 	Nox_xxx_harpoonBreakForPlr_537520(asObjectS(u))
 }
 
-//export nox_xxx_collideHarpoon_4EB6A0
 func nox_xxx_collideHarpoon_4EB6A0(a1c *nox_object_t, a2c *nox_object_t) {
 	Nox_xxx_collideHarpoon_4EB6A0(asObjectS(a1c), asObjectS(a2c))
 }
 
-//export nox_xxx_updateHarpoon_54F380
 func nox_xxx_updateHarpoon_54F380(a1c *nox_object_t) { Nox_xxx_updateHarpoon_54F380(asObjectS(a1c)) }

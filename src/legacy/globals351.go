@@ -1,17 +1,5 @@
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME4_2.h"
-
-extern uint32_t dword_5d4594_1563320;
-extern unsigned int gameex_flags;
-
-int nox_common_randomInt_415FA0(int a1, int a2);
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -20,17 +8,16 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-//export nox_server_handler_PlayerDamage_4E17B0
-func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
+func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 int32) int32 {
 	v5 := intPtr(a1)
 	target := AsObjectP(v5)
 	v6 := uint32(target.ObjFlags)
 	if (v6&2) != 0 || (v6&0x8000) != 0 {
 		return 0
 	}
-	if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(v5), 23) != 0 {
+	if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v5), 23) != 0 {
 		if (gameFrame() & 3) == 0 {
-			nox_xxx_aud_501960(71, (*C.nox_object_t)(v5), 0, 0)
+			nox_xxx_aud_501960(71, (*nox_object_t)(v5), 0, 0)
 		}
 		return 1
 	}
@@ -79,10 +66,10 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 	if (uint32(target.ObjClass)&4) != 0 && nox_xxx_playerGetPossess_4DDF30((*nox_object_t)(v5)) != nil {
 		nox_xxx_playerObserveClear_4DDEF0((*nox_object_t)(v5))
 	}
-	if nox_xxx_testUnitBuffs_4FF350((*C.nox_object_t)(v5), 27) != 0 && v9obj != nil {
+	if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v5), 27) != 0 && v9obj != nil {
 		if (uint32(v9obj.ObjClass) & 1) != 0 {
-			v16 := (*C.float2)(unsafe.Pointer(&target.PosVec))
-			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, C.int(int16(target.Direction1)), (*C.float2)(unsafe.Pointer(&v9obj.PosVec))) & 1) != 0 {
+			v16 := (*float2)(unsafe.Pointer(&target.PosVec))
+			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, int32(int16(target.Direction1)), (*float2)(unsafe.Pointer(&v9obj.PosVec))) & 1) != 0 {
 				nox_xxx_projectileReflect_4E0A70(v9, a1)
 				if (uint32(v9obj.ObjSubClass) & 0x40) == 0 {
 					nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v9p))
@@ -92,18 +79,18 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 					nox_xxx_changeOwner_52BE40((*nox_object_t)(v9p), (*nox_object_t)(v5))
 				}
 				if a5 == 16 {
-					nox_xxx_netSendPointFx_522FF0(C.char(132-256), v16)
+					nox_xxx_netSendPointFx_522FF0(int8(132-256), v16)
 				}
-				nox_xxx_aud_501960(122, (*C.nox_object_t)(v5), 0, 0)
+				nox_xxx_aud_501960(122, (*nox_object_t)(v5), 0, 0)
 				return 0
 			}
 		} else if a5 == 16 || a5 == 17 {
-			v16 := (*C.float2)(unsafe.Pointer(&target.PosVec))
-			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, C.int(int16(target.Direction1)), (*C.float2)(unsafe.Pointer(&v9obj.PosVec))) & 1) != 0 {
+			v16 := (*float2)(unsafe.Pointer(&target.PosVec))
+			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, int32(int16(target.Direction1)), (*float2)(unsafe.Pointer(&v9obj.PosVec))) & 1) != 0 {
 				if a5 == 16 {
-					nox_xxx_netSendPointFx_522FF0(C.char(132-256), v16)
+					nox_xxx_netSendPointFx_522FF0(int8(132-256), v16)
 				}
-				nox_xxx_aud_501960(122, (*C.nox_object_t)(v5), 0, 0)
+				nox_xxx_aud_501960(122, (*nox_object_t)(v5), 0, 0)
 				return 0
 			}
 		}
@@ -111,7 +98,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 
 	if a2 != 0 {
 		if dword_5d4594_1563320 == 0 {
-			dword_5d4594_1563320 = C.uint32_t(nox_xxx_getNameId_4E3AA0(internCStr("SmallFist")))
+			dword_5d4594_1563320 = uint32(nox_xxx_getNameId_4E3AA0(internCStr("SmallFist")))
 			*memmap.PtrUint32(0x5D4594, 1563324) = objectTypeIndByIDC(internCStr("MediumFist"))
 			*memmap.PtrUint32(0x5D4594, 1563328) = objectTypeIndByIDC(internCStr("LargeFist"))
 			*memmap.PtrUint32(0x5D4594, 1563332) = objectTypeIndByIDC(internCStr("Meteor"))
@@ -125,11 +112,11 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 		d4 := memmap.Uint32(0x5D4594, 1563336)
 		d5 := memmap.Uint32(0x5D4594, 1563340)
 
-		var a3a C.float2
+		var a3a float2
 		var v21 bool
 		if a3 != 0 {
 			obj3 := AsObjectP(intPtr(a3))
-			a3a = *(*C.float2)(unsafe.Pointer(&obj3.PrevPos))
+			a3a = *(*float2)(unsafe.Pointer(&obj3.PrevPos))
 			v20 := uint32(obj3.TypeInd)
 			v21 = v20 != d0 && v20 != d1 && v20 != d2 && v20 != d3 && v20 != d4 && v20 != d5
 			if a2 != a3 {
@@ -144,7 +131,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 			}
 		} else {
 			obj2 := AsObjectP(intPtr(a2))
-			a3a = *(*C.float2)(unsafe.Pointer(&obj2.PrevPos))
+			a3a = *(*float2)(unsafe.Pointer(&obj2.PrevPos))
 			v23 := uint32(obj2.TypeInd)
 			v21 = v23 != d0 && v23 != d1 && v23 != d2 && v23 != d3
 			if a5 == 10 || a5 == 2 {
@@ -160,7 +147,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 		}
 
 		if a5 != 15 && v21 &&
-			(nox_server_testTwoPointsAndDirection_4E6E50((*C.float2)(unsafe.Pointer(&target.PosVec)), C.int(int16(target.Direction1)), &a3a)&1) != 0 {
+			(nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&target.PosVec)), int32(int16(target.Direction1)), &a3a)&1) != 0 {
 			c1 := (uint32(target.ObjClass) & 4) != 0
 			var state88 byte
 			if c1 {
@@ -189,7 +176,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 									nox_xxx_unitSetOwner_4EC290((*nox_object_t)(v5), (*nox_object_t)(v9p))
 								}
 							}
-							nox_xxx_aud_501960(890, (*C.nox_object_t)(v5), 0, 0)
+							nox_xxx_aud_501960(890, (*nox_object_t)(v5), 0, 0)
 							if c1 {
 								v29 := int(nox_common_randomInt_415FA0(18, 20))
 								nox_xxx_playerSetState_4FA020((*nox_object_t)(v5), v29)
@@ -197,7 +184,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 								nox_xxx_monsterAction_50A360(a1, 23)
 							}
 							v30 := float64(nox_xxx_gamedataGetFloat_419D40(internCStr("ItemDamageFromBlockPercentage")))
-							sub_4E22A0(a1, a2, a3, 1024, C.float(v30*float64(a4)), a5)
+							sub_4E22A0(a1, a2, a3, 1024, float32(v30*float64(a4)), a5)
 							return 0
 						}
 						goto afterBlock
@@ -216,21 +203,21 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 						canParry = sub_534340(a1) != 0
 					}
 					if canParry {
-						nox_xxx_aud_501960(894, (*C.nox_object_t)(v5), 0, 0)
+						nox_xxx_aud_501960(894, (*nox_object_t)(v5), 0, 0)
 						if c1 {
 							nox_xxx_playerSetState_4FA020((*nox_object_t)(v5), 21)
 						} else {
 							nox_xxx_monsterAction_50A360(a1, 23)
 						}
 						v32 := float64(nox_xxx_gamedataGetFloat_419D40(internCStr("ItemDamageFromBlockPercentage")))
-						sub_4E22A0(a1, a2, a3, 134184960, C.float(v32*float64(a4)), a5)
+						sub_4E22A0(a1, a2, a3, 134184960, float32(v32*float64(a4)), a5)
 						return 0
 					}
 				}
 			}
 
 			if doShieldBlock && a5 != 9 && a5 != 17 {
-				nox_xxx_aud_501960(878, (*C.nox_object_t)(v5), 0, 0)
+				nox_xxx_aud_501960(878, (*nox_object_t)(v5), 0, 0)
 				if (uint32(v9obj.ObjClass)&1) != 0 && (uint32(v9obj.ObjSubClass)&0x70) == 0 {
 					nox_xxx_projectileReflect_4E0A70(v9, a1)
 					if (uint32(v9obj.ObjClass)&1) != 0 && (uint32(v9obj.ObjSubClass)&2) == 0 {
@@ -239,7 +226,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 					}
 				}
 				v26 := float64(nox_xxx_gamedataGetFloat_419D40(internCStr("ItemDamageFromBlockPercentage")))
-				sub_4E2330(a1, a2, a3, 2, C.float(v26*float64(a4)), a5)
+				sub_4E2330(a1, a2, a3, 2, float32(v26*float64(a4)), a5)
 				return 0
 			}
 		}
@@ -247,51 +234,43 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 C.int) C.int {
 
 afterBlock:
 	var dmg int32
-	setLastDmg := func(asFloat bool) {
+	setLastDmg := func(dmgType uint32) {
 		cls := uint32(target.ObjClass)
 		if (cls & 4) != 0 {
 			if ud.Field76 == 0 {
 				ud.Field76 = 2
-				if asFloat {
-					ud.Field75 = math.Float32bits(float32(a5))
-				} else {
-					ud.Field75 = 2
-				}
+				ud.Field75 = dmgType
 			}
 		} else if (cls&2) != 0 && md.Field547 == 0 {
 			md.Field547 = 2
-			if asFloat {
-				md.Field546 = math.Float32bits(float32(a5))
-			} else {
-				md.Field546 = 2
-			}
+			md.Field546 = dmgType
 		}
 	}
 
 	switch a5 {
 	case 0, 3, 7, 8, 10, 11:
-		v51 := C.float((1.0 - float64(v53)) * float64(a4))
-		nox_xxx_playerDecrementHPMana_4E20F0(a1, C.int(uintptr(unsafe.Pointer(&dmg))), v51)
-		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-C.int(dmg), C.float(a5))
-		setLastDmg(true)
+		v51 := float32((1.0 - float64(v53)) * float64(a4))
+		nox_xxx_playerDecrementHPMana_4E20F0(a1, int32(uintptr(unsafe.Pointer(&dmg))), v51)
+		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-int32(dmg), a5)
+		setLastDmg(uint32(a5))
 	case 1, 12:
 		dmg = int32(a4)
-		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, C.float(a5))
-		setLastDmg(true)
+		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5)
+		setLastDmg(uint32(a5))
 	case 2:
-		v50 := C.float((1.0 - float64(v53)*0.5) * float64(a4))
-		nox_xxx_playerDecrementHPMana_4E20F0(a1, C.int(uintptr(unsafe.Pointer(&dmg))), v50)
-		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-C.int(dmg), C.float(math.Float32frombits(2)))
-		setLastDmg(false)
+		v50 := float32((1.0 - float64(v53)*0.5) * float64(a4))
+		nox_xxx_playerDecrementHPMana_4E20F0(a1, int32(uintptr(unsafe.Pointer(&dmg))), v50)
+		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-int32(dmg), 2)
+		setLastDmg(2)
 	case 4, 5, 6, 14, 15, 16:
 		dmg = int32(a4)
-		setLastDmg(true)
+		setLastDmg(uint32(a5))
 	case 9, 17:
 		v35 := float64(sub_4E2220(a1))
-		v49 := C.float(v35 * float64(a4))
-		nox_xxx_playerDecrementHPMana_4E20F0(a1, C.int(uintptr(unsafe.Pointer(&dmg))), v49)
-		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, C.float(a5))
-		setLastDmg(true)
+		v49 := float32(v35 * float64(a4))
+		nox_xxx_playerDecrementHPMana_4E20F0(a1, int32(uintptr(unsafe.Pointer(&dmg))), v49)
+		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5)
+		setLastDmg(uint32(a5))
 	default:
 		dmg = int32(a4)
 	}
@@ -299,14 +278,14 @@ afterBlock:
 	if a4 > 0 && dmg == 0 {
 		dmg = 1
 	}
-	if nox_common_getEngineFlag(C.NOX_ENGINE_FLAG_GODMODE) && (uint32(target.ObjClass)&4) != 0 {
+	if nox_common_getEngineFlag(NOX_ENGINE_FLAG_GODMODE) && (uint32(target.ObjClass)&4) != 0 {
 		return 1
 	}
-	v45 := C.int(dmg)
+	v45 := int32(dmg)
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		v44 := dmg
-		v52 := C.float(float64(sub_4E40B0()) * float64(dmg))
-		v45 = C.int(nox_float2int(v52))
+		v52 := float32(float64(sub_4E40B0()) * float64(dmg))
+		v45 = int32(nox_float2int(v52))
 		if v44 > 0 && v45 < 1 {
 			v45 = 1
 		}

@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -17,14 +16,13 @@ type bottleSlotWin158 struct {
 
 var _ = [1]struct{}{}[32-unsafe.Offsetof(bottleSlotWin158{}.Slot)]
 
-//export nox_xxx_guiBottleSlotProc_471B90
-func nox_xxx_guiBottleSlotProc_471B90(a1, a2 C.int) C.int {
+func nox_xxx_guiBottleSlotProc_471B90(a1, a2 int32) int32 {
 	// The function of the window of the slot of a bottle (of its id at 32): of the use (5) of the
 	// bottle of the slot (of 536 bytes at 1090308), if any.
 	switch a2 {
 	case 5:
 		if v := memmap.Uint32(0x5D4594, 1090308+536*uintptr((*bottleSlotWin158)(intPtr(a1)).Slot)); v != 0 {
-			nox_xxx_cliUseCurePoison_4674E0(C.int(v))
+			nox_xxx_cliUseCurePoison_4674E0(int32(v))
 		}
 		return 1
 	case 8, 12, 16:
@@ -33,8 +31,7 @@ func nox_xxx_guiBottleSlotProc_471B90(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_4AB340
-func sub_4AB340(a1, a2, a3, a4 C.int) C.int {
+func sub_4AB340(a1, a2, a3, a4 int32) int32 {
 	// The function of a window: of the press (57) of the event 21, of the click (5) at the mouse.
 	if a2 != 21 {
 		return 0
@@ -49,8 +46,7 @@ func sub_4AB340(a1, a2, a3, a4 C.int) C.int {
 	return 0
 }
 
-//export sub_46AB20
-func sub_46AB20(a1 *C.uint, a2, a3 C.int) C.int {
+func sub_46AB20(a1 *uint32, a2, a3 int32) int32 {
 	// Sets the size of the window a1 (at 8 and 12, and its end at 24 and 28, of its position at 16
 	// and 20), of its event (16388).
 	if a1 == nil {

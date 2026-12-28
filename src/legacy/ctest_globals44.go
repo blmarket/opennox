@@ -2,39 +2,34 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_rateUpdate_40A6D0(a1 int32) int32 {
-	return int32(C.nox_xxx_rateUpdate_40A6D0(C.int(a1)))
+	return nox_xxx_rateUpdate_40A6D0(a1)
 }
 
 func ctest_nox_xxx_netNeedTimestampStatus_4174F0(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_netNeedTimestampStatus_4174F0((*C.nox_playerInfo)(a1), C.int(a2)))
+	return nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(a1), a2)
 }
 
 func ctest_nox_xxx_playerForceSendLessons_416E50(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_playerForceSendLessons_416E50(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_playerForceSendLessons_416E50(a1))
 }
 
 func ctest_nox_xxx_sendAllClientStatus_4175C0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_sendAllClientStatus_4175C0(C.int(a1)))
+	return unsafe.Pointer(nox_xxx_sendAllClientStatus_4175C0(a1))
 }
 
 func ctest_nox_xxx_countObserverPlayers_425BF0() int32 {
-	return int32(C.nox_xxx_countObserverPlayers_425BF0())
+	return nox_xxx_countObserverPlayers_425BF0()
 }
 
 func ctest_nox_xxx_comJournalEntryUpdate_427720(a1 int32, a2 unsafe.Pointer, a3 int16) int32 {
-	return int32(C.nox_xxx_comJournalEntryUpdate_427720(C.int(a1), (*C.char)(a2), C.short(a3)))
+	return nox_xxx_comJournalEntryUpdate_427720(a1, (*int8)(a2), a3)
 }
 
 func ctest_nox_xxx_comUpdateEntryAll_427770(a1 unsafe.Pointer, a2 int16) int32 {
-	return int32(C.nox_xxx_comUpdateEntryAll_427770((*C.char)(a1), C.short(a2)))
+	return nox_xxx_comUpdateEntryAll_427770((*int8)(a1), a2)
 }

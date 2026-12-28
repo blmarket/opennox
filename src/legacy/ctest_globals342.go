@@ -1,56 +1,53 @@
 package legacy
 
-/*
-#include <stdint.h>
+import (
+	"unsafe"
 
-static int g342_dmg_calls = 0;
-static int g342_dmg_last = 0;
-static int g342_dmg_type = 0;
-static int g342_dmg_cb(int a, int b, int c, int d, int e) {
-	g342_dmg_calls++;
-	g342_dmg_last = d;
-	g342_dmg_type = e;
-	return 1;
-}
-static uintptr_t g342_dmg_cb_ptr(void) { return (uintptr_t)g342_dmg_cb; }
-static int g342_get_dmg_calls(void) { return g342_dmg_calls; }
-static int g342_get_dmg_last(void) { return g342_dmg_last; }
-static int g342_get_dmg_type(void) { return g342_dmg_type; }
-static void g342_reset_dmg(void) { g342_dmg_calls = 0; g342_dmg_last = 0; g342_dmg_type = 0; }
-*/
-import "C"
-import "unsafe"
+	"github.com/opennox/opennox/v1/legacy/common/ccall"
+)
 
-func g342DmgCbPtr() uint32 { return uint32(C.g342_dmg_cb_ptr()) }
-func g342DmgCalls() int32  { return int32(C.g342_get_dmg_calls()) }
-func g342DmgLast() int32   { return int32(C.g342_get_dmg_last()) }
-func g342DmgType() int32   { return int32(C.g342_get_dmg_type()) }
-func g342ResetDmg()        { C.g342_reset_dmg() }
+var (
+	g342DmgCallsVal int32
+	g342DmgLastVal  int32
+	g342DmgTypeVal  int32
+	g342DmgCb       = ccall.Register("g342_dmg_cb", func(a *ccall.Args) ccall.Ret {
+		g342DmgCallsVal++
+		g342DmgLastVal = a.Int32(3)
+		g342DmgTypeVal = a.Int32(4)
+		return ccall.RetInt32(1)
+	})
+)
+
+func g342DmgCbPtr() uint32 { return uint32(uintptr(g342DmgCb)) }
+func g342DmgCalls() int32  { return g342DmgCallsVal }
+func g342DmgLast() int32   { return g342DmgLastVal }
+func g342DmgType() int32   { return g342DmgTypeVal }
+func g342ResetDmg()        { g342DmgCallsVal = 0; g342DmgLastVal = 0; g342DmgTypeVal = 0 }
 
 func g342CollidePixie(a1, a2, a3 unsafe.Pointer) {
-	nox_xxx_collidePixie_4EA080(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
+	nox_xxx_collidePixie_4EA080(int32(uintptr(a1)), int32(uintptr(a2)), (*float32)(a3))
 }
 func g342CollideWebbing(a1, a2 unsafe.Pointer) {
-	nox_xxx_collideWebbing_4EA380(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_collideWebbing_4EA380(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 func g342Sub4EA400(a1, a2 unsafe.Pointer) {
-	sub_4EA400(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	sub_4EA400(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 func g342PickupFlagCtf(a1, a2 unsafe.Pointer) {
-	nox_xxx_pickupFlagCtf_4EA490(C.int(uintptr(a1)), C.int(uintptr(a2)))
+	nox_xxx_pickupFlagCtf_4EA490(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 func g342Sub4EA7A0(a1 unsafe.Pointer) int32 {
-	return int32(sub_4EA7A0(C.int(uintptr(a1))))
+	return sub_4EA7A0(int32(uintptr(a1)))
 }
 func g342Sub4EA800(a1, a2 unsafe.Pointer) int16 {
-	return int16(sub_4EA800(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return sub_4EA800(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 func g342CollideSpellPedestal(a1, a2 unsafe.Pointer) int32 {
-	return int32(nox_xxx_collideSpellPedestal_4EAD20(C.int(uintptr(a1)), C.int(uintptr(a2))))
+	return nox_xxx_collideSpellPedestal_4EAD20(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 func g342CollideChakram(a1, a2, a3 unsafe.Pointer) {
-	nox_xxx_collideChakram_4EAF00(C.int(uintptr(a1)), C.int(uintptr(a2)), (*C.float)(a3))
+	nox_xxx_collideChakram_4EAF00(int32(uintptr(a1)), int32(uintptr(a2)), (*float32)(a3))
 }
 func g342Sub4EB3E0(a1 unsafe.Pointer) {
-	sub_4EB3E0(C.int(uintptr(a1)))
+	sub_4EB3E0(int32(uintptr(a1)))
 }

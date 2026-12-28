@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -15,8 +11,7 @@ import (
 // client__draw__parse__parse.c and server__system__server.c, ported to Go. They keep their C names
 // and signatures, for the C code that calls them.
 
-//export sub_4A2830
-func sub_4A2830(a1, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
+func sub_4A2830(a1, a2 int32, a3 *uint32) *uint32 {
 	// A position of a window of 200x200 on the screen. a3[1] is compared unsigned, as in C.
 	a := unsafe.Slice((*uint32)(unsafe.Pointer(a3)), 2)
 	x, y := int32(a1)-100, int32(a2)-20
@@ -36,8 +31,7 @@ func sub_4A2830(a1, a2 C.int, a3 *C.uint32_t) *C.uint32_t {
 	return a3
 }
 
-//export sub_4A4800
-func sub_4A4800(a1 C.int) C.int {
+func sub_4A4800(a1 int32) int32 {
 	// The index of the first item (of 524 bytes) after the first one with a value above the
 	// one at 54, or 0. The first value is compared unsigned, as in C.
 	list := (*gui.ScrollListBoxData)(intPtr(a1))
@@ -49,14 +43,13 @@ func sub_4A4800(a1 C.int) C.int {
 	items := unsafe.Slice(list.Items, max(1, n+1))
 	for res := int32(1); res <= n; res++ {
 		if int32(items[res].Field_0) > v {
-			return C.int(res)
+			return int32(res)
 		}
 	}
 	return 0
 }
 
-//export sub_48D4F0
-func sub_48D4F0(a1, a2 C.ushort) C.int {
+func sub_48D4F0(a1, a2 uint16) int32 {
 	// Whether a2 is before a1 by up to 10000, with the 16-bit wrap.
 	v2 := uint16(10000)
 	if int32(a1)-10000 < 0 {
@@ -68,8 +61,7 @@ func sub_48D4F0(a1, a2 C.ushort) C.int {
 	return bool2Cint(a2 < a1 && int32(a2) >= int32(a1)-int32(v2))
 }
 
-//export sub_49E3C0
-func sub_49E3C0(a1 *C.uint32_t, a2 C.int, a3 C.uint) {
+func sub_49E3C0(a1 *uint32, a2 int32, a3 uint32) {
 	if int32(a3) <= 0 {
 		return
 	}
@@ -84,13 +76,11 @@ func sub_49E3C0(a1 *C.uint32_t, a2 C.int, a3 C.uint) {
 	}
 }
 
-//export getPlayerClassFromObjPtr
-func getPlayerClassFromObjPtr(a1 C.int) C.char {
-	return C.char(int8(uint8(unitPlayerInfo(intPtr(a1)).PlayerClass())))
+func getPlayerClassFromObjPtr(a1 int32) int8 {
+	return int8(int8(uint8(unitPlayerInfo(intPtr(a1)).PlayerClass())))
 }
 
-//export getFlagValueFromFlagIndex
-func getFlagValueFromFlagIndex(a1 C.int) C.int {
+func getFlagValueFromFlagIndex(a1 int32) int32 {
 	// 2 to the power a1, with 32-bit wraps; for a1 below 0, 1 divided by it (which fails as in C
 	// for 0).
 	base, e := int32(2), uint32(a1)
@@ -109,30 +99,27 @@ func getFlagValueFromFlagIndex(a1 C.int) C.int {
 		base *= base
 	}
 	if a1 >= 0 {
-		return C.int(res)
+		return int32(res)
 	}
-	return C.int(1 / res)
+	return int32(1 / res)
 }
 
-//export sub_413F60
-func sub_413F60(a1, a2 unsafe.Pointer) C.int {
+func sub_413F60(a1, a2 unsafe.Pointer) int32 {
 	// Compares for qsort, by the field at 80.
 	type sortKey80Game3 struct {
 		_   [80]byte
 		Key uint32
 	}
-	return C.int((*sortKey80Game3)(a1).Key - (*sortKey80Game3)(a2).Key)
+	return int32((*sortKey80Game3)(a1).Key - (*sortKey80Game3)(a2).Key)
 }
 
-//export nox_thing_drain_mana_draw
-func nox_thing_drain_mana_draw() C.int { return 1 }
+func nox_thing_drain_mana_draw() int32 { return 1 }
 
-//export get_animation_kind_id_44B4C0
-func get_animation_kind_id_44B4C0(a1 *C.char) C.int {
+func get_animation_kind_id_44B4C0(a1 *int8) int32 {
 	s := unsafe.Pointer(a1)
 	for i, name := range []string{"OneShot", "OneShotRemove", "Loop", "LoopAndFade", "Random", "Slave"} {
 		if cstrEqStr(s, name) {
-			return C.int(i)
+			return int32(i)
 		}
 	}
 	return 0
@@ -141,5 +128,4 @@ func get_animation_kind_id_44B4C0(a1 *C.char) C.int {
 // cstrEqStr is whether the C string is s.
 func cstrEqStr(p unsafe.Pointer, s string) bool { return alloc.GoString((*byte)(p)) == s }
 
-//export nullsub_25
-func nullsub_25(a1 C.uint32_t) {}
+func nullsub_25(a1 uint32) {}

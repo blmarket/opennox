@@ -135,7 +135,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			u1.set32(176, math.Float32bits(10.0))
 			def1.set32(112, math.Float32bits(20.0))
 			g2491556.set32(0, 99)
-			v := ctest_nox_xxx_strikeOgre_549220(math.Float32frombits(uint32(u1.addr(0))))
+			v := ctest_nox_xxx_strikeOgre_549220(u1.ptr(0))
 			ret = []any{v, g2491556.u32(0)}
 		case 6:
 			u1.set32(56, math.Float32bits(float32(r.IntN(100))))
@@ -152,7 +152,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			def1.set32(112, math.Float32bits(24.0))
 			g2491556.set32(4, 99)
 			g2491556.set32(20, 99)
-			v := ctest_nox_xxx_strikeStoneGolem_5497E0(math.Float32frombits(uint32(u1.addr(0))))
+			v := ctest_nox_xxx_strikeStoneGolem_5497E0(u1.ptr(0))
 			ret = []any{v, g2491556.u32(4), g2491556.u32(20), snd.take(mems)}
 		case 8:
 			u1.set32(56, math.Float32bits(float32(r.IntN(100))))
@@ -160,7 +160,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			u1.set32(176, math.Float32bits(14.0))
 			def1.set32(112, math.Float32bits(28.0))
 			g2491556.set32(20, 77)
-			v := ctest_nox_xxx_sendEquakeAfterGolem_549800(math.Float32frombits(uint32(u1.addr(0))))
+			v := ctest_nox_xxx_sendEquakeAfterGolem_549800(u1.ptr(0))
 			ret = []any{v, g2491556.u32(20), snd.take(mems)}
 		case 9:
 			u1.set32(56, math.Float32bits(float32(r.IntN(100))))
@@ -169,7 +169,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			def1.set32(112, math.Float32bits(32.0))
 			g2491556.set32(4, 0)
 			g2491556.set32(20, 88)
-			v := ctest_nox_xxx_strikeMechGolem_549960(math.Float32frombits(uint32(u1.addr(0))))
+			v := ctest_nox_xxx_strikeMechGolem_549960(u1.ptr(0))
 			ret = []any{v, g2491556.u32(4), g2491556.u32(20), snd.take(mems)}
 		case 10:
 			u1.set32(56, math.Float32bits(float32(r.IntN(200)+50)))

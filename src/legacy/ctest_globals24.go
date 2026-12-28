@@ -2,34 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_3.h"
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-#include "GAME3_1.h"
-extern uint32_t dword_5d4594_1319060;
-extern uint32_t dword_5d4594_1316972;
-extern uint32_t dword_5d4594_1316708;
-extern uint32_t dword_5d4594_1316712;
-extern uint32_t dword_5d4594_1046504;
-extern uint32_t dword_5d4594_1046516;
-extern uint32_t dword_5d4594_1046520;
-extern uint32_t dword_5d4594_1308088;
-extern uint32_t dword_5d4594_1307792;
-extern uint32_t dword_5d4594_1193384;
-extern uint32_t dword_5d4594_1308084;
-extern uint32_t nox_color_black_2650656;
-extern uint32_t nox_color_orange_2614256;
-extern uint32_t dword_5d4594_1049500;
-extern uint32_t dword_5d4594_1049504;
-extern uint32_t dword_5d4594_1049512;
-extern uint32_t dword_5d4594_1049516;
-extern uint32_t dword_5d4594_1049520;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -107,49 +79,49 @@ func ctestvar_dword_5d4594_1049520() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_49B6B0() int32 {
-	return int32(C.sub_49B6B0())
+	return sub_49B6B0()
 }
 
 func ctest_sub_4BFC70() int32 {
-	return int32(C.sub_4BFC70())
+	return sub_4BFC70()
 }
 
 func ctest_sub_4BE610() int32 {
-	return int32(C.sub_4BE610())
+	return sub_4BE610()
 }
 
 func ctest_sub_4BDF30() int32 {
-	return int32(C.sub_4BDF30())
+	return sub_4BDF30()
 }
 
 func ctest_sub_457F30(a1 int32) int32 {
-	return int32(C.sub_457F30(C.int(a1)))
+	return sub_457F30(a1)
 }
 
 func ctest_sub_4A72D0(a1 uint16) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4A72D0(C.ushort(a1)))
+	return unsafe.Pointer(sub_4A72D0(a1))
 }
 
 func ctest_sub_445FF0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_445FF0())
+	return unsafe.Pointer(sub_445FF0())
 }
 
 func ctest_sub_4A7530(a1 uint16) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4A7530(C.ushort(a1)))
+	return unsafe.Pointer(sub_4A7530(a1))
 }
 
 func ctest_sub_489DC0() {
-	C.sub_489DC0()
+	sub_489DC0()
 }
 
 func ctest_sub_46AD20(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32) {
-	C.sub_46AD20((*C.uint)(a1), C.int(a2), C.int(a3), C.int(a4))
+	sub_46AD20((*uint32)(a1), a2, a3, a4)
 }
 
 func ctest_sub_460D50() int32 {
-	return int32(C.sub_460D50())
+	return sub_460D50()
 }
 
 func ctest_sub_4A61E0(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4A61E0((*C.uint32_t)(a1), C.int(a2), (*C.uchar)(a3)))
+	return unsafe.Pointer(sub_4A61E0((*uint32)(a1), a2, (*uint8)(a3)))
 }

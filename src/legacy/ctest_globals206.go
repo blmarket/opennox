@@ -2,13 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME3_1.h"
-extern uint32_t dword_5d4594_1045428;
-extern void* dword_587000_127004;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -22,21 +15,21 @@ func ctestvar_dword_587000_127004() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_452410(a1 int32) int32 {
-	return int32(C.sub_452410(C.int(a1)))
+	return sub_452410(a1)
 }
 
 func ctest_sub_452810(a1 int32, a2 int8) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_452810(C.int(a1), C.char(a2)))
+	return unsafe.Pointer(sub_452810(a1, a2))
 }
 
 func ctest_sub_4BDA60(a1 unsafe.Pointer) {
-	C.sub_4BDA60(a1)
+	sub_4BDA60(a1)
 }
 
 func ctest_sub_4BD720(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4BD720((*C.nox_audio_channel_t)(a1)))
+	return unsafe.Pointer(sub_4BD720((*nox_audio_channel_t)(a1)))
 }
 
 func ctest_sub_4BDB40(a1 int32) int32 {
-	return int32(C.sub_4BDB40(C.int(a1)))
+	return sub_4BDB40(a1)
 }

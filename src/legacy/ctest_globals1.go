@@ -2,35 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-extern uint32_t dword_5d4594_3484;
-extern int nox_server_gameSettingsUpdated;
-extern uint32_t dword_5d4594_10984;
-extern uint32_t dword_5d4594_371692;
-extern uint32_t dword_5d4594_526276;
-extern unsigned int dword_5d4594_527988;
-extern uint32_t dword_5d4594_251744;
-extern uint32_t dword_5d4594_251708;
-extern uint32_t dword_5d4594_251712;
-extern uint32_t dword_5d4594_251716;
-extern uint32_t dword_5d4594_251720;
-extern uint32_t dword_5d4594_528252;
-extern uint32_t dword_5d4594_528256;
-extern uint32_t dword_5d4594_528260;
-extern uint32_t dword_5d4594_528264;
-extern void* dword_5d4594_251560;
-extern uint32_t dword_5d4594_588084;
-extern uint32_t dword_587000_66116;
-extern uint32_t dword_587000_60044;
-extern uint32_t nox_xxx_polygonNextAngle_587000_60356;
-extern uint32_t nox_xxx_polygonNextIdx_587000_60352;
-extern uint32_t dword_5d4594_588068;
-extern uint32_t dword_5d4594_531648;
-extern uint32_t dword_5d4594_588120;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -132,125 +103,125 @@ func ctestvar_dword_5d4594_588120() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_getServerSubFlags_409E60() int32 {
-	return int32(C.nox_xxx_getServerSubFlags_409E60())
+	return nox_xxx_getServerSubFlags_409E60()
 }
 
 func ctest_nox_server_gameSettingsUpdated_40A670() {
-	C.nox_server_gameSettingsUpdated_40A670()
+	nox_server_gameSettingsUpdated_40A670()
 }
 
 func ctest_nox_server_gameDoSwitchMap_40A680() int32 {
-	return int32(C.nox_server_gameDoSwitchMap_40A680())
+	return nox_server_gameDoSwitchMap_40A680()
 }
 
 func ctest_nox_server_gameUnsetMapLoad_40A690() {
-	C.nox_server_gameUnsetMapLoad_40A690()
+	nox_server_gameUnsetMapLoad_40A690()
 }
 
 func ctest_sub_40E090() {
-	C.sub_40E090()
+	sub_40E090()
 }
 
 func ctest_nox_xxx_wallSecretGetFirstWall_410780() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_wallSecretGetFirstWall_410780())
+	return nox_xxx_wallSecretGetFirstWall_410780()
 }
 
 func ctest_sub_4139B0() int32 {
-	return int32(C.sub_4139B0())
+	return sub_4139B0()
 }
 
 func ctest_sub_4164F0() {
-	C.sub_4164F0()
+	sub_4164F0()
 }
 
 func ctest_sub_417DC0() int32 {
-	return int32(C.sub_417DC0())
+	return sub_417DC0()
 }
 
 func ctest_sub_4134D0() int32 {
-	return int32(C.sub_4134D0())
+	return sub_4134D0()
 }
 
 func ctest_nox_xxx_wallSecretBlock_410760(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_wallSecretBlock_410760((*C.nox_wall_secret_t)(a1)))
+	return unsafe.Pointer(nox_xxx_wallSecretBlock_410760((*nox_wall_secret_t)(a1)))
 }
 
 func ctest_sub_409E40(a1 int32) int32 {
-	return int32(C.sub_409E40(C.int(a1)))
+	return sub_409E40(a1)
 }
 
 func ctest_nox_xxx_servSetPlrLimit_409F80(a1 int32) int32 {
-	return int32(C.nox_xxx_servSetPlrLimit_409F80(C.int(a1)))
+	return nox_xxx_servSetPlrLimit_409F80(a1)
 }
 
 func ctest_sub_409EC0(a1 int32) int32 {
-	return int32(C.sub_409EC0(C.int(a1)))
+	return sub_409EC0(a1)
 }
 
 func ctest_sub_41E2F0() int32 {
-	return int32(C.sub_41E2F0())
+	return sub_41E2F0()
 }
 
 func ctest_nox_xxx_tileFreeTileOne_4221E0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_tileFreeTileOne_4221E0(a1))
+	return nox_xxx_tileFreeTileOne_4221E0(a1)
 }
 
 func ctest_sub_41E370() int32 {
-	return int32(C.sub_41E370())
+	return sub_41E370()
 }
 
 func ctest_sub_424D00() int32 {
-	return int32(C.sub_424D00())
+	return sub_424D00()
 }
 
 func ctest_sub_41FBE0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_41FBE0((*C.uint32_t)(a1), (*C.uint32_t)(a2)))
+	return sub_41FBE0((*uint32)(a1), (*uint32)(a2))
 }
 
 func ctest_sub_421010() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_421010())
+	return unsafe.Pointer(sub_421010())
 }
 
 func ctest_sub_41F790(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_41F790((*C.char)(a1)))
+	return unsafe.Pointer(sub_41F790((*int8)(a1)))
 }
 
 func ctest_nox_xxx_polygon_420CA0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_polygon_420CA0())
+	return unsafe.Pointer(nox_xxx_polygon_420CA0())
 }
 
 func ctest_nox_xxx_polygon_420CD0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_polygon_420CD0((*C.uint32_t)(a1)))
+	return unsafe.Pointer(nox_xxx_polygon_420CD0((*uint32)(a1)))
 }
 
 func ctest_sub_420D10() int32 {
-	return int32(C.sub_420D10())
+	return sub_420D10()
 }
 
 func ctest_nox_xxx_polygonGetNext_4210A0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_polygonGetNext_4210A0())
+	return unsafe.Pointer(nox_xxx_polygonGetNext_4210A0())
 }
 
 func ctest_sub_4210E0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4210E0(C.int(a1)))
+	return unsafe.Pointer(sub_4210E0(a1))
 }
 
 func ctest_sub_421130() int32 {
-	return int32(C.sub_421130())
+	return sub_421130()
 }
 
 func ctest_sub_424D20(a1 int32) int32 {
-	return int32(C.sub_424D20(C.int(a1)))
+	return sub_424D20(a1)
 }
 
 func ctest_nox_xxx_getDefaultSoundSet_424350(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getDefaultSoundSet_424350((*C.char)(a1)))
+	return unsafe.Pointer(nox_xxx_getDefaultSoundSet_424350((*int8)(a1)))
 }
 
 func ctest_sub_424CB0(a1 int32) int8 {
-	return int8(C.sub_424CB0(C.int(a1)))
+	return sub_424CB0(a1)
 }
 
 func ctest_sub_421040(a1 int32) {
-	C.sub_421040(C.int(a1))
+	sub_421040(a1)
 }

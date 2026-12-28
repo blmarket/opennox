@@ -2,96 +2,90 @@
 
 package legacy
 
-/*
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-void nox_xxx_effectSpeedDisengage_4DFCA0(int a1, int a2);
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctestfn_sub_4E0370() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4E0370)
+	return cptr_sub_4E0370
 }
 
 func ctest_nox_xxx_mapGenFixCoords_4D3D90(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_mapGenFixCoords_4D3D90((*C.float2)(a1), (*C.float2)(a2)))
+	return nox_xxx_mapGenFixCoords_4D3D90((*float2)(a1), (*float2)(a2))
 }
 
 func ctest_sub_4D3E30(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return int32(C.sub_4D3E30((*C.float2)(a1), (*C.float2)(a2)))
+	return sub_4D3E30((*float2)(a1), (*float2)(a2))
 }
 
 func ctest_sub_4D81A0(a1 int32) {
-	C.sub_4D81A0(C.int(a1))
+	sub_4D81A0(a1)
 }
 
 func ctest_nox_xxx_earthquakeSend_4D9110(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(C.nox_xxx_earthquakeSend_4D9110((*C.float)(a1), C.int(a2)))
+	return nox_xxx_earthquakeSend_4D9110((*float32)(a1), a2)
 }
 
 func ctest_nox_xxx_netSendSimpleObject2_4DF360(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_netSendSimpleObject2_4DF360(C.int(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_netSendSimpleObject2_4DF360(a1, (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_effectSpeedEngage_4DFC30(a1 int32, a2 int32) {
-	C.nox_xxx_effectSpeedEngage_4DFC30(C.int(a1), C.int(a2))
+	nox_xxx_effectSpeedEngage_4DFC30(a1, a2)
 }
 
 func ctest_nox_xxx_effectSpeedDisengage_4DFCA0(a1 int32, a2 int32) {
-	C.nox_xxx_effectSpeedDisengage_4DFCA0(C.int(a1), C.int(a2))
+	nox_xxx_effectSpeedDisengage_4DFCA0(a1, a2)
 }
 
 func ctest_sub_4E0370(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4E0370(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), (*C.float)(a6)))
+	return unsafe.Pointer(sub_4E0370(a1, a2, a3, a4, a5, (*float32)(a6)))
 }
 
 func ctest_sub_4E0380(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4E0380(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5), (*C.float)(a6)))
+	return unsafe.Pointer(sub_4E0380(a1, a2, a3, a4, a5, (*float32)(a6)))
 }
 
 func ctest_nox_xxx_effectDamageMultiplier_4E04C0(a1 int32, a2 int32, a3 int32, a4 int32, a5 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_effectDamageMultiplier_4E04C0(C.int(a1), C.int(a2), C.int(a3), C.int(a4), (*C.float)(a5)))
+	return unsafe.Pointer(nox_xxx_effectDamageMultiplier_4E04C0(a1, a2, a3, a4, (*float32)(a5)))
 }
 
 func ctest_nox_xxx_recoilEffect_4E0640(a1 int32, a2 int32, a3 int32, a4 int32) {
-	C.nox_xxx_recoilEffect_4E0640(C.int(a1), C.int(a2), C.int(a3), C.int(a4))
+	nox_xxx_recoilEffect_4E0640(a1, a2, a3, a4)
 }
 
 func ctest_nox_xxx_effectProjectileSpeed_4E09B0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
-	return int32(C.nox_xxx_effectProjectileSpeed_4E09B0(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.int(a5)))
+	return nox_xxx_effectProjectileSpeed_4E09B0(a1, a2, a3, a4, a5)
 }
 
 func ctest_nox_xxx_projectileReflect_4E0A70(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_projectileReflect_4E0A70(C.int(a1), C.int(a2)))
+	return nox_xxx_projectileReflect_4E0A70(a1, a2)
 }
 
 func ctest_nox_xxx_playerDamageWeapon_4E1560(a1 int32, a2 int32, a3 int32, a4 int32, a5 float32, a6 int32) {
-	C.nox_xxx_playerDamageWeapon_4E1560(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.float(a5), C.int(a6))
+	nox_xxx_playerDamageWeapon_4E1560(a1, a2, a3, a4, a5, a6)
 }
 
 func ctest_nox_xxx_equipDamage_4E16D0(a1 int32, a2 int32, a3 int32, a4 int32, a5 float32, a6 int32) {
-	C.nox_xxx_equipDamage_4E16D0(C.int(a1), C.int(a2), C.int(a3), C.int(a4), C.float(a5), C.int(a6))
+	nox_xxx_equipDamage_4E16D0(a1, a2, a3, a4, a5, a6)
 }
 
 func ctest_nox_xxx_playerDecrementHPMana_4E20F0(a1 int32, a2 int32, a3 float32) {
-	C.nox_xxx_playerDecrementHPMana_4E20F0(C.int(a1), C.int(a2), C.float(a3))
+	nox_xxx_playerDecrementHPMana_4E20F0(a1, a2, a3)
 }
 
 func ctest_nox_xxx_calcDistance_4E6C00(a1 unsafe.Pointer, a2 unsafe.Pointer) float64 {
-	return float64(C.nox_xxx_calcDistance_4E6C00((*C.nox_object_t)(a1), (*C.nox_object_t)(a2)))
+	return nox_xxx_calcDistance_4E6C00((*nox_object_t)(a1), (*nox_object_t)(a2))
 }
 
 func ctest_nox_xxx_objectUnkUpdateCoords_4E7290(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_objectUnkUpdateCoords_4E7290((*C.nox_object_t)(a1)))
+	return nox_xxx_objectUnkUpdateCoords_4E7290((*nox_object_t)(a1))
 }
 
 func ctest_sub_4EE2A0(a1 int32) float64 {
-	return float64(C.sub_4EE2A0(C.int(a1)))
+	return sub_4EE2A0(a1)
 }
 
 func ctest_nox_xxx_calcBoltDamage_4EF1E0(a1 int32, a2 int32) float64 {
-	return float64(C.nox_xxx_calcBoltDamage_4EF1E0(C.int(a1), C.int(a2)))
+	return nox_xxx_calcBoltDamage_4EF1E0(a1, a2)
 }

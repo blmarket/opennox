@@ -2,26 +2,22 @@
 
 package legacy
 
-/*
-#include "GAME4_3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_monsterCastOffensive_540F20(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_monsterCastOffensive_540F20(C.int(a1), C.int(a2)))
+	return nox_xxx_monsterCastOffensive_540F20(a1, a2)
 }
 
 func ctest_nox_xxx_monsterBuffSelf_540B90(a1 int32) int32 {
-	return int32(C.nox_xxx_monsterBuffSelf_540B90(C.int(a1)))
+	return nox_xxx_monsterBuffSelf_540B90(a1)
 }
 
 func ctest_nox_xxx_mobCastRelated_541050(a1 int32) int32 {
-	return int32(C.nox_xxx_mobCastRelated_541050(C.int(a1)))
+	return nox_xxx_mobCastRelated_541050(a1)
 }
 
 func ctest_nox_xxx_mobCastRelated2_540D90(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_mobCastRelated2_540D90(C.int(a1), C.int(a2)))
+	return nox_xxx_mobCastRelated2_540D90(a1, a2)
 }

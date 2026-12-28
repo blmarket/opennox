@@ -2,114 +2,106 @@
 
 package legacy
 
-/*
-#include "GAME2.h"
-#include "GAME2_1.h"
-#include "GAME2_2.h"
-#include "GAME2_3.h"
-#include "GAME3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_450750() uint8 {
-	return uint8(C.sub_450750())
+	return sub_450750()
 }
 
 func ctest_nox_gui_setQuestStage_450B00(a1 int32) {
-	C.nox_gui_setQuestStage_450B00(C.int(a1))
+	nox_gui_setQuestStage_450B00(a1)
 }
 
 func ctest_nox_gui_getQuestStage_450B10() int32 {
-	return int32(C.nox_gui_getQuestStage_450B10())
+	return nox_gui_getQuestStage_450B10()
 }
 
 func ctest_sub_453600() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_453600())
+	return unsafe.Pointer(sub_453600())
 }
 
 func ctest_sub_453610() int32 {
-	return int32(C.sub_453610())
+	return sub_453610()
 }
 
 func ctest_sub_453F70(a1 unsafe.Pointer) {
-	C.sub_453F70(a1)
+	sub_453F70(a1)
 }
 
 func ctest_sub_453F90() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_453F90())
+	return unsafe.Pointer(sub_453F90())
 }
 
 func ctest_sub_457120(a1 int32) uint8 {
-	return uint8(C.sub_457120(C.int(a1)))
+	return sub_457120(a1)
 }
 
 func ctest_sub_4573B0() {
-	C.sub_4573B0()
+	sub_4573B0()
 }
 
 func ctest_sub_459870() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_459870())
+	return unsafe.Pointer(sub_459870())
 }
 
 func ctest_sub_459D60() int32 {
-	return int32(C.sub_459D60())
+	return sub_459D60()
 }
 
 func ctest_sub_4604E0() int32 {
-	return int32(C.sub_4604E0())
+	return sub_4604E0()
 }
 
 func ctest_nox_xxx_guiSpell_460650() int32 {
-	return int32(C.nox_xxx_guiSpell_460650())
+	return nox_xxx_guiSpell_460650()
 }
 
 func ctest_sub_461450() int32 {
-	return int32(C.sub_461450())
+	return sub_461450()
 }
 
 func ctest_sub_467430() uint8 {
-	return uint8(C.sub_467430())
+	return sub_467430()
 }
 
 func ctest_sub_467C80() int32 {
-	return int32(C.sub_467C80())
+	return sub_467C80()
 }
 
 func ctest_nox_xxx_getAmbientColor_469BB0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_getAmbientColor_469BB0())
+	return unsafe.Pointer(nox_xxx_getAmbientColor_469BB0())
 }
 
 func ctest_sub_469FA0() int32 {
-	return int32(C.sub_469FA0())
+	return sub_469FA0()
 }
 
 func ctest_nox_xxx____setargv_11_473920() {
-	C.nox_xxx____setargv_11_473920()
+	nox_xxx____setargv_11_473920()
 }
 
 func ctest_sub_46FEB0(a1 uint8) uint8 {
-	return uint8(C.sub_46FEB0(C.uchar(a1)))
+	return sub_46FEB0(a1)
 }
 
 func ctest_nox_xxx_guiCursor_477600() int32 {
-	return int32(C.nox_xxx_guiCursor_477600())
+	return nox_xxx_guiCursor_477600()
 }
 
 func ctest_sub_479880(a1 unsafe.Pointer) bool {
-	return bool(C.sub_479880((*C.uint32_t)(a1)))
+	return sub_479880((*uint32)(a1))
 }
 
 func ctest_sub_47DBC0() uint8 {
-	return uint8(C.sub_47DBC0())
+	return sub_47DBC0()
 }
 
 func ctest_sub_49BBB0() {
-	C.sub_49BBB0()
+	sub_49BBB0()
 }
 
 func ctest_sub_4A7EF0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4A7EF0())
+	return unsafe.Pointer(sub_4A7EF0())
 }

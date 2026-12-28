@@ -2,43 +2,34 @@
 
 package legacy
 
-/*
-#include "GAME1.h"
-#include "GAME1_1.h"
-#include "GAME3_2.h"
-#include "GAME3_3.h"
-#include "GAME4.h"
-#include "GAME5_2.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_sub_4FB000(a1 int32, a2 int32) int32 {
-	return int32(C.sub_4FB000(C.int(a1), C.int(a2)))
+	return sub_4FB000(a1, a2)
 }
 
 func ctest_sub_41B3E0(a1 int32) int32 {
-	return int32(C.sub_41B3E0(C.int(a1)))
+	return sub_41B3E0(a1)
 }
 
 func ctest_sub_4D11D0() {
-	C.sub_4D11D0()
+	sub_4D11D0()
 }
 
 func ctest_sub_57ADF0(a1 unsafe.Pointer) {
-	C.sub_57ADF0((*C.int)(a1))
+	sub_57ADF0((*int32)(a1))
 }
 
 func ctest_sub_4159F0(a1 int32) int32 {
-	return int32(C.sub_4159F0(C.int(a1)))
+	return sub_4159F0(a1)
 }
 
 func ctest_sub_415E80(a1 int32) int32 {
-	return int32(C.sub_415E80(C.int(a1)))
+	return sub_415E80(a1)
 }
 
 func ctest_nox_xxx_initFrog_4F03B0(a1 int32) int32 {
-	return int32(C.nox_xxx_initFrog_4F03B0(C.int(a1)))
+	return nox_xxx_initFrog_4F03B0(a1)
 }

@@ -2,13 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME4.h"
-#include "GAME4_1.h"
-#include "GAME4_2.h"
-extern FILE* nox_file_8;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -18,21 +11,21 @@ func ctestvar_nox_file_8() (unsafe.Pointer, int) {
 }
 
 func ctest_sub_502DA0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_502DA0((*C.char)(a1)))
+	return unsafe.Pointer(sub_502DA0((*int8)(a1)))
 }
 
 func ctest_sub_502DF0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_502DF0())
+	return unsafe.Pointer(sub_502DF0())
 }
 
 func ctest_sub_502E10(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_502E10(C.int(a1)))
+	return unsafe.Pointer(sub_502E10(a1))
 }
 
 func ctest_sub_517140(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_517140((*C.FILE)(a1)))
+	return sub_517140((*FILE)(a1))
 }
 
 func ctest_sub_51E630(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_51E630((*C.FILE)(a1)))
+	return sub_51E630((*FILE)(a1))
 }

@@ -1,10 +1,5 @@
 package legacy
 
-/*
-static char* nox_go_str_trigger_53B1B0() { return "Trigger"; }
-static char* nox_go_str_plate_53B1B0() { return "PressurePlate"; }
-*/
-import "C"
 import (
 	"math"
 	"unsafe"
@@ -17,8 +12,7 @@ import (
 // pushes of the attacks of monsters, ported to Go. They keep their C names and signatures, for the
 // C code that calls them.
 
-//export nox_xxx_updateTrigger_53B1B0
-func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
+func nox_xxx_updateTrigger_53B1B0(a1 int32) int8 {
 	// Steps the trigger, when on (of 0x1000000 at 16), of its data at 748: of its state at 8 of 0
 	// to 1 when held (of the bit 1 at 0; of the sound at 36, the frame 1, and the callback at 20),
 	// and of 1 back when not held, past its delay (of a second, but of the types Trigger and
@@ -29,8 +23,8 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 	obj := (*nox_object_t)(p)
 	d := (*server.TriggerUpdateData)(AsObjectP(p).UpdateData)
 	if memmap.Uint32(0x5D4594, 2488680) == 0 {
-		*memmap.PtrUint32(0x5D4594, 2488680) = objectTypeIndByIDC(C.nox_go_str_trigger_53B1B0())
-		*memmap.PtrUint32(0x5D4594, 2488676) = objectTypeIndByIDC(C.nox_go_str_plate_53B1B0())
+		*memmap.PtrUint32(0x5D4594, 2488680) = objectTypeIndByIDC(internCStr("Trigger"))
+		*memmap.PtrUint32(0x5D4594, 2488676) = objectTypeIndByIDC(internCStr("PressurePlate"))
 	}
 	delay := gameFPS()
 	if typ := uint32(AsObjectP(p).TypeInd); typ == memmap.Uint32(0x5D4594, 2488680) || typ == memmap.Uint32(0x5D4594, 2488676) {
@@ -39,7 +33,7 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 	if uint32(AsObjectP(p).ObjFlags)&0x1000000 == 0 {
 		v := d.Field0 &^ 9
 		d.Field0 = v
-		return C.char(v)
+		return int8(v)
 	}
 	if uint8(d.Field0)&8 == 0 {
 		d.Field8 = 0
@@ -51,7 +45,7 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 		if uint8(d.Field0)&1 != 0 {
 			nox_xxx_aud_501960(int32(d.PressSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Second), intPtr(C.int(d.Field4)), p, 8)
+			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Second), intPtr(int32(d.Field4)), p, 8)
 			d.Field8 = 1
 			AsObjectP(p).Field34 = delay + gameFrame()
 		}
@@ -75,11 +69,10 @@ func nox_xxx_updateTrigger_53B1B0(a1 C.int) C.char {
 	}
 	v = v&^1 | 8
 	d.Field0 = v
-	return C.char(v)
+	return int8(v)
 }
 
-//export sub_531D50
-func sub_531D50(a1, a2 C.int) *C.int {
+func sub_531D50(a1, a2 int32) *int32 {
 	// Pushes the attack of the object a2 by the monster a1 (of 60, 45, the attack 17, and 26), and
 	// unless of its flag 0x40 (at 1440 of its data) or action 4, its chase (of 47, 49 of its info
 	// at 212, 40, and the move (7) to its position).
@@ -102,7 +95,7 @@ func sub_531D50(a1, a2 C.int) *C.int {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
 	if res := sub_534710(a1); res != 0 {
-		return (*C.int)(intPtr(res))
+		return (*int32)(intPtr(res))
 	}
 	if v := pushAction(p, 47, from); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
@@ -118,5 +111,5 @@ func sub_531D50(a1, a2 C.int) *C.int {
 		(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(AsObjectP(t).PosVec.Y))
 		(*server.AIStackItem)(res).Args[2] = uintptr(uint32(a2))
 	}
-	return (*C.int)(res)
+	return (*int32)(res)
 }

@@ -2,23 +2,18 @@
 
 package legacy
 
-/*
-#include "GAME2_1.h"
-#include "GAME3.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_guiBottleSlotProc_471B90(a1 int32, a2 int32) int32 {
-	return int32(C.nox_xxx_guiBottleSlotProc_471B90(C.int(a1), C.int(a2)))
+	return nox_xxx_guiBottleSlotProc_471B90(a1, a2)
 }
 
 func ctest_sub_4AB340(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
-	return int32(C.sub_4AB340(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
+	return sub_4AB340(a1, a2, a3, a4)
 }
 
 func ctest_sub_46AB20(a1 unsafe.Pointer, a2 int32, a3 int32) int32 {
-	return int32(C.sub_46AB20((*C.uint)(a1), C.int(a2), C.int(a3)))
+	return sub_46AB20((*uint32)(a1), a2, a3)
 }

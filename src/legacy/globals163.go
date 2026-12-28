@@ -1,6 +1,5 @@
 package legacy
 
-import "C"
 import (
 	"unsafe"
 
@@ -13,18 +12,17 @@ import (
 
 // playerDrawable is the drawable of the player (at 8 of 0x852978), or none.
 func playerDrawable() unsafe.Pointer {
-	return intPtr(C.int(memmap.Uint32(0x852978, 8)))
+	return intPtr(int32(memmap.Uint32(0x852978, 8)))
 }
 
-//export sub_476080
-func sub_476080(a1 *C.uchar) C.int {
+func sub_476080(a1 *uint8) int32 {
 	// The side (of the y of the cells of 23) of the wall a1 (of its kind at 0, and its place at 5
 	// and 6) to the player: of the bottom (of 22 more) for the player behind the diagonal.
 	w := asWallP(unsafe.Pointer(a1))
 	y := 23 * int32(w.Y6)
 	pd := playerDrawable()
 	if pd == nil {
-		return C.int(y + 11)
+		return int32(y + 11)
 	}
 	var v1, v2 int32
 	switch w.Dir0 {
@@ -33,7 +31,7 @@ func sub_476080(a1 *C.uchar) C.int {
 	case 1, 4, 0xC:
 		v1, v2 = 23, 23*int32(w.X5)
 	default:
-		return C.int(y + 11)
+		return int32(y + 11)
 	}
 	pdr := AsDrawableP(pd)
 	v4 := int32(pdr.PosVec.X) - v2
@@ -44,11 +42,10 @@ func sub_476080(a1 *C.uchar) C.int {
 	if v5 < 0 {
 		y += 22
 	}
-	return C.int(y)
+	return int32(y)
 }
 
-//export sub_4761B0
-func sub_4761B0(a1p *nox_drawable) C.int {
+func sub_4761B0(a1p *nox_drawable) int32 {
 	// The side (of the y) of the drawable a1p (of its direction at 299, of its offsets at 196184)
 	// to the player: of the offset for the player on its side.
 	d := AsDrawableP(unsafe.Pointer(a1p))
@@ -58,7 +55,7 @@ func sub_4761B0(a1p *nox_drawable) C.int {
 	res := int32(d.PosVec.Y)
 	pd := playerDrawable()
 	if pd == nil {
-		return C.int(res + dy/2)
+		return int32(res + dy/2)
 	}
 	pdr := AsDrawableP(pd)
 	px, py := int32(pdr.PosVec.X), int32(pdr.PosVec.Y)
@@ -74,32 +71,30 @@ func sub_4761B0(a1p *nox_drawable) C.int {
 	} else if v4 > res {
 		res += dy
 	}
-	return C.int(res)
+	return int32(res)
 }
 
 // gridOfType is the first entry (of 140 bytes) of the grid of 2 by 2 at off of a sprite (at 0) of
 // the type a1 (at 108, of no flags 0x13001000 at 112), else the first free one, or none.
-func gridOfType(off uintptr, a1 C.int) *C.char {
+func gridOfType(off uintptr, a1 int32) *int8 {
 	for v1 := uintptr(0); v1 < 2; v1++ {
 		for v3 := uintptr(0); v3 < 2; v3++ {
-			d := intPtr(C.int(memmap.Uint32(0x5D4594, off+140*v1+280*v3)))
+			d := intPtr(int32(memmap.Uint32(0x5D4594, off+140*v1+280*v3)))
 			if d != nil && AsDrawableP(d).TypeIDVal == uint32(a1) && uint32(AsDrawableP(d).ObjClass)&0x13001000 == 0 {
-				return (*C.char)(memmap.PtrOff(0x5D4594, off+140*(v1+2*v3)))
+				return (*int8)(memmap.PtrOff(0x5D4594, off+140*(v1+2*v3)))
 			}
 		}
 	}
 	for v6 := uintptr(0); v6 < 2; v6++ {
 		for v8 := uintptr(0); v8 < 2; v8++ {
 			if memmap.Uint32(0x5D4594, off+140*v6+280*v8) == 0 {
-				return (*C.char)(memmap.PtrOff(0x5D4594, off+140*(v6+2*v8)))
+				return (*int8)(memmap.PtrOff(0x5D4594, off+140*(v6+2*v8)))
 			}
 		}
 	}
 	return nil
 }
 
-//export sub_4C1910
-func sub_4C1910(a1 C.int) *C.char { return gridOfType(1319284, a1) }
+func sub_4C1910(a1 int32) *int8 { return gridOfType(1319284, a1) }
 
-//export sub_4C19C0
-func sub_4C19C0(a1 C.int) *C.char { return gridOfType(1320308, a1) }
+func sub_4C19C0(a1 int32) *int8 { return gridOfType(1320308, a1) }

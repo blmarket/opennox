@@ -1,11 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-extern int nox_win_width;
-extern int nox_win_height;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -17,13 +11,12 @@ import (
 
 // winPos is the position of the window p (of the offsets of its parents).
 func winPos(p unsafe.Pointer) (int32, int32) {
-	var x, y C.uint
-	nox_client_wndGetPosition_46AA60((*C.nox_window)(p), &x, &y)
+	var x, y uint32
+	nox_client_wndGetPosition_46AA60((*nox_window)(p), &x, &y)
 	return int32(x), int32(y)
 }
 
-//export sub_4560D0
-func sub_4560D0(a1, a2 C.int) C.int {
+func sub_4560D0(a1, a2 int32) int32 {
 	// The image of the draw data a2 (at 24, of any) at the position of the window a1, and of its
 	// flag 0x20 (at 4), the image of the selected ones (at 1045648, of any) around it.
 	win := intPtr(a1)
@@ -38,16 +31,14 @@ func sub_4560D0(a1, a2 C.int) C.int {
 	return 1
 }
 
-//export sub_479CB0
-func sub_479CB0(a1, a2 C.int) C.int {
+func sub_479CB0(a1, a2 int32) int32 {
 	// The image of the draw data a2 (at 24) at the offset of the screen from its default size.
 	img := (*nox_video_bag_image_t)(unsafe.Pointer(asWindowDataP(intPtr(a2)).BgImageHnd))
-	nox_client_drawImageAt_47D2C0(img, int(nox_win_width-C.NOX_DEFAULT_WIDTH), int(nox_win_height-C.NOX_DEFAULT_HEIGHT))
+	nox_client_drawImageAt_47D2C0(img, int(nox_win_width-NOX_DEFAULT_WIDTH), int(nox_win_height-NOX_DEFAULT_HEIGHT))
 	return 1
 }
 
-//export sub_4A49D0
-func sub_4A49D0(a1, a2 C.int) C.int {
+func sub_4A49D0(a1, a2 int32) int32 {
 	// Of a window a1 of an id (at 0) other than the one at 1307740, a rectangle at its position, of
 	// its ends (at 24) less its offsets (at 16).
 	win := intPtr(a1)
@@ -68,20 +59,17 @@ func drawWinImage(p unsafe.Pointer) {
 	nox_client_drawImageAt_47D2C0(img, int(x+int32(dd.ImgPtVal.X)), int(y+int32(dd.ImgPtVal.Y)))
 }
 
-//export sub_4AB420
-func sub_4AB420(a1 *C.int) C.int {
+func sub_4AB420(a1 *int32) int32 {
 	drawWinImage(unsafe.Pointer(a1))
 	return 1
 }
 
-//export sub_4C3410
-func sub_4C3410(a1 *C.int) C.int {
+func sub_4C3410(a1 *int32) int32 {
 	drawWinImage(unsafe.Pointer(a1))
 	return 1
 }
 
-//export sub_4ADEF0
-func sub_4ADEF0(a1 *C.uint32_t, a2 C.int) C.int {
+func sub_4ADEF0(a1 *uint32, a2 int32) int32 {
 	// A rectangle at the position of the window a1, of its size (at 8).
 	p := unsafe.Pointer(a1)
 	x, y := winPos(p)

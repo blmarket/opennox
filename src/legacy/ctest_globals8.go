@@ -2,30 +2,6 @@
 
 package legacy
 
-/*
-#include "GAME1_1.h"
-#include "GAME1_3.h"
-#include "GAME1.h"
-#include "GAME2_1.h"
-#include "GAME2_3.h"
-#include "GAME2.h"
-#include "GAME3_3.h"
-#include "GAME4_1.h"
-#include "GAME4_3.h"
-#include "GAME4.h"
-#include "GAME5_2.h"
-#include "GAME3_2.h"
-extern uint32_t dword_5d4594_1046952;
-extern uint32_t nox_server_needInitNetCodeCache;
-extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
-extern uint32_t dword_5d4594_1045460;
-extern int nox_win_width;
-extern int nox_win_height;
-extern uint32_t nox_wol_servers_sorting_166704;
-extern uint32_t dword_5d4594_825736;
-extern uint32_t dword_5d4594_2516328;
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
@@ -67,101 +43,101 @@ func ctestvar_dword_5d4594_2516328() (unsafe.Pointer, int) {
 }
 
 func ctest_nox_xxx_buttonSetImgMB_461320(a1 int32, a2 unsafe.Pointer) {
-	C.nox_xxx_buttonSetImgMB_461320(C.int(a1), (*C.uint32_t)(a2))
+	nox_xxx_buttonSetImgMB_461320(a1, (*uint32)(a2))
 }
 
 func ctest_sub_45D550(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_45D550((*C.uint32_t)(a1)))
+	return unsafe.Pointer(sub_45D550((*uint32)(a1)))
 }
 
 func ctest_sub_453080(a1 int8) int32 {
-	return int32(C.sub_453080(C.char(a1)))
+	return sub_453080(a1)
 }
 
 func ctest_nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
-	C.nox_xxx_mapSwitchLevel_4D12E0_tileFree()
+	nox_xxx_mapSwitchLevel_4D12E0_tileFree()
 }
 
 func ctest_nox_client_wndGetPosition_46AA60(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return int32(C.nox_client_wndGetPosition_46AA60((*C.nox_window)(a1), (*C.uint)(a2), (*C.uint)(a3)))
+	return nox_client_wndGetPosition_46AA60((*nox_window)(a1), (*uint32)(a2), (*uint32)(a3))
 }
 
 func ctest_sub_445450() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_445450())
+	return unsafe.Pointer(sub_445450())
 }
 
 func ctest_sub_4612A0() int32 {
-	return int32(C.sub_4612A0())
+	return sub_4612A0()
 }
 
 func ctest_sub_544020(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_544020((*C.char)(a1)))
+	return sub_544020((*int8)(a1))
 }
 
 func ctest_sub_5029A0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_5029A0((*C.char)(a1)))
+	return sub_5029A0((*int8)(a1))
 }
 
 func ctest_nox_server_netCodeCache_initArray_4ECE50() int32 {
-	return int32(C.nox_server_netCodeCache_initArray_4ECE50())
+	return nox_server_netCodeCache_initArray_4ECE50()
 }
 
 func ctest_sub_461400() int32 {
-	return int32(C.sub_461400())
+	return sub_461400()
 }
 
 func ctest_sub_48E530(a1 int32, a2 int32) int32 {
-	return int32(C.sub_48E530(C.int(a1), C.int(a2)))
+	return sub_48E530(a1, a2)
 }
 
 func ctest_nox_wol_servers_sortBtnHandler_4A0290(a1 int32) {
-	C.nox_wol_servers_sortBtnHandler_4A0290(C.int(a1))
+	nox_wol_servers_sortBtnHandler_4A0290(a1)
 }
 
 func ctest_nox_server_netCodeCache_addObj_4ECEA0(a1 int32) int32 {
-	return int32(C.nox_server_netCodeCache_addObj_4ECEA0(C.int(a1)))
+	return nox_server_netCodeCache_addObj_4ECEA0(a1)
 }
 
 func ctest_sub_4ECFE0() int32 {
-	return int32(C.sub_4ECFE0())
+	return sub_4ECFE0()
 }
 
 func ctest_nox_xxx_tileGetDefByName_51D4D0(a1 unsafe.Pointer) int32 {
-	return int32(C.nox_xxx_tileGetDefByName_51D4D0((*C.char)(a1)))
+	return nox_xxx_tileGetDefByName_51D4D0((*int8)(a1))
 }
 
 func ctest_nox_xxx_gameSetServername_40A440(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_gameSetServername_40A440((*C.char)(a1)))
+	return unsafe.Pointer(nox_xxx_gameSetServername_40A440((*int8)(a1)))
 }
 
 func ctest_nox_server_netCodeCache_lookupObj_4ECD90(a1 int32) int32 {
-	return int32(C.nox_server_netCodeCache_lookupObj_4ECD90(C.int(a1)))
+	return nox_server_netCodeCache_lookupObj_4ECD90(a1)
 }
 
 func ctest_nox_xxx_playerAwardSpellProtectionCRC_56FCE0(a1 int32, a2 int32, a3 int32) int32 {
-	return int32(C.nox_xxx_playerAwardSpellProtectionCRC_56FCE0(C.int(a1), C.int(a2), C.int(a3)))
+	return nox_xxx_playerAwardSpellProtectionCRC_56FCE0(a1, a2, a3)
 }
 
 func ctest_sub_49F860() int32 {
-	return int32(C.sub_49F860())
+	return sub_49F860()
 }
 
 func ctest_sub_4ECFA0(a1 unsafe.Pointer) int32 {
-	return int32(C.sub_4ECFA0((*C.nox_object_t)(a1)))
+	return sub_4ECFA0((*nox_object_t)(a1))
 }
 
 func ctest_nox_xxx_buttonHaveSpellInBarMB_4612D0(a1 int32) int32 {
-	return int32(C.nox_xxx_buttonHaveSpellInBarMB_4612D0(C.int(a1)))
+	return nox_xxx_buttonHaveSpellInBarMB_4612D0(a1)
 }
 
 func ctest_sub_453660(a1 int32) int32 {
-	return int32(C.sub_453660(C.int(a1)))
+	return sub_453660(a1)
 }
 
 func ctest_sub_453690(a1 int32) int32 {
-	return int32(C.sub_453690(C.int(a1)))
+	return sub_453690(a1)
 }
 
 func ctest_nox_xxx_tileFreeTile_422200(a1 int32) int32 {
-	return int32(C.nox_xxx_tileFreeTile_422200(C.int(a1)))
+	return nox_xxx_tileFreeTile_422200(a1)
 }

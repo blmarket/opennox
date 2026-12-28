@@ -1,14 +1,10 @@
 package legacy
 
-/*
-*/
-import "C"
-
 var (
 	Sub_57C490_2 func(key string)
 )
 
-func sub_57C490_2(a1 *C.char) {
+func sub_57C490_2(a1 *int8) {
 	Sub_57C490_2(GoString(a1))
 }
 

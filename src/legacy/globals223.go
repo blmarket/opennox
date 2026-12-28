@@ -1,10 +1,5 @@
 package legacy
 
-/*
-#include <stdint.h>
-extern uint32_t dword_8531A0_2576;
-*/
-import "C"
 import (
 	"unsafe"
 
@@ -18,11 +13,10 @@ import (
 
 // loadImgAt loads the image of the name at off of 0x587000 (of any).
 func loadImgAt(off uintptr) uint32 {
-	return uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970((*C.char)(*memmap.PtrPtr(0x587000, off))))))
+	return uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970((*int8)(*memmap.PtrPtr(0x587000, off))))))
 }
 
-//export sub_413420
-func sub_413420(a1 C.char) C.int {
+func sub_413420(a1 int8) int32 {
 	// The image of the key a1 in the table of the keys of the classes (of 6, of 20 bytes at 27332
 	// of 0x587000: of their keys at 0, names at 4 and images at 8, loaded once, of the flag at
 	// 251624), or 0. The keys are unsigned bytes, compared to a1 signed (as the C code does).
@@ -33,15 +27,14 @@ func sub_413420(a1 C.char) C.int {
 		*memmap.PtrUint32(0x5D4594, 251624) = 1
 	}
 	for i := uintptr(0); i < 6; i++ {
-		if C.int(memmap.Uint8(0x587000, 27332+20*i)) == C.int(a1) {
-			return C.int(memmap.Int32(0x587000, 27340+20*i))
+		if int32(memmap.Uint8(0x587000, 27332+20*i)) == int32(a1) {
+			return int32(memmap.Int32(0x587000, 27340+20*i))
 		}
 	}
 	return 0
 }
 
-//export nox_xxx_spriteShieldLoad_4B7F90
-func nox_xxx_spriteShieldLoad_4B7F90() C.int {
+func nox_xxx_spriteShieldLoad_4B7F90() int32 {
 	// The types of the spherical shields (of the 8 directions, at 1313748 to 1313780, but the
 	// middle one at 1313764, of none), loaded (of the flag at 1313784).
 	var res int
@@ -54,11 +47,10 @@ func nox_xxx_spriteShieldLoad_4B7F90() C.int {
 	}
 	*memmap.PtrUint32(0x5D4594, 1313764) = 0
 	*memmap.PtrUint32(0x5D4594, 1313784) = 1
-	return C.int(res)
+	return int32(res)
 }
 
-//export nox_xxx_prepareLightningEffects_4BAB30
-func nox_xxx_prepareLightningEffects_4BAB30() C.int {
+func nox_xxx_prepareLightningEffects_4BAB30() int32 {
 	// The colors of the lightnings, and the types of their sparks (blue, yellow and green, at
 	// 1316520).
 	for _, c := range []struct {
@@ -85,18 +77,17 @@ func nox_xxx_prepareLightningEffects_4BAB30() C.int {
 		res = nox_xxx_getTTByNameSpriteMB_44CFC0(internCStr(name))
 		*memmap.PtrUint32(0x5D4594, 1316520+4*uintptr(i)) = uint32(res)
 	}
-	return C.int(res)
+	return int32(res)
 }
 
-//export sub_4BFAD0
-func sub_4BFAD0() C.int {
+func sub_4BFAD0() int32 {
 	// The images of the selection of the colors (of their names in the tables at 180960 of
 	// 0x587000, at 16 of 0x973A20: of 2 sets, of their 26 and 27 images each, at 32 and 256), and
 	// the image of the top of the cloak (at 1319052).
 	var v0, v1 uintptr
 	for i := uintptr(0); i < 8; i += 4 {
 		v3 := loadImgAt(180960 + i)
-		v4 := (*C.char)(*memmap.PtrPtr(0x587000, 180968+i))
+		v4 := (*int8)(*memmap.PtrPtr(0x587000, 180968+i))
 		*memmap.PtrUint32(0x973A20, 16+i) = v3
 		*memmap.PtrUint32(0x973A20, 24+i) = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(v4))))
 		for k := 0; k < 26; k++ {
@@ -112,8 +103,7 @@ func sub_4BFAD0() C.int {
 	return 1
 }
 
-//export nox_xxx_client_57B400
-func nox_xxx_client_57B400(a1 C.int) C.int {
+func nox_xxx_client_57B400(a1 int32) int32 {
 	// Whether the drawable a1 can be hovered, of a player (at dword_8531A0_2576): of a type (at
 	// 108) other than the glyphs (found once, at 2523876), or of the byte at 2251 of the player of
 	// 1.
@@ -125,7 +115,7 @@ func nox_xxx_client_57B400(a1 C.int) C.int {
 	if dword_8531A0_2576 == 0 {
 		return 0
 	}
-	pl := intPtr(C.int(dword_8531A0_2576))
+	pl := intPtr(int32(dword_8531A0_2576))
 	if AsDrawableP(intPtr(a1)).TypeIDVal != v1 || uint8(AsPlayerP(pl).PlayerClass()) == 1 {
 		return 1
 	}

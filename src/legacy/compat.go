@@ -1,9 +1,5 @@
 package legacy
 
-/*
-#include "defs.h"
-*/
-import "C"
 import (
 	"strconv"
 	"time"
@@ -13,7 +9,7 @@ import (
 	"github.com/opennox/libs/platform"
 )
 
-func nox_itoa(val C.int, s *C.char, radix int) *C.char {
+func nox_itoa(val int32, s *int8, radix int) *int8 {
 	str := strconv.FormatInt(int64(val), radix)
 	buf := unsafe.Slice((*byte)(unsafe.Pointer(s)), len(str)+1)
 	i := copy(buf, str)
@@ -21,18 +17,17 @@ func nox_itoa(val C.int, s *C.char, radix int) *C.char {
 	return s
 }
 
-//export noxGetLocalTime
-func noxGetLocalTime(p *C.noxSYSTEMTIME) {
+func noxGetLocalTime(p *noxSYSTEMTIME) {
 	tm := time.Now()
 	if env.IsE2E() {
 		tm = time.Date(2022, 1, 1, 0, 0, 0, 0, time.UTC).Add(platform.Ticks())
 	}
-	p.wYear = C.ushort(tm.Year())
-	p.wMonth = C.ushort(tm.Month())
-	p.wDayOfWeek = C.ushort(tm.Weekday())
-	p.wDay = C.ushort(tm.Day())
-	p.wHour = C.ushort(tm.Hour())
-	p.wMinute = C.ushort(tm.Minute())
-	p.wSecond = C.ushort(tm.Second())
-	p.wMilliseconds = C.ushort(tm.Nanosecond() / 1e6)
+	p.wYear = uint16(tm.Year())
+	p.wMonth = uint16(tm.Month())
+	p.wDayOfWeek = uint16(tm.Weekday())
+	p.wDay = uint16(tm.Day())
+	p.wHour = uint16(tm.Hour())
+	p.wMinute = uint16(tm.Minute())
+	p.wSecond = uint16(tm.Second())
+	p.wMilliseconds = uint16(tm.Nanosecond() / 1e6)
 }

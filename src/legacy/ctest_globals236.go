@@ -2,27 +2,22 @@
 
 package legacy
 
-/*
-#include "GAME1_2.h"
-#include "GAME4.h"
-*/
-import "C"
 import "unsafe"
 
 var _ unsafe.Pointer
 
 func ctest_nox_server_mapRWMapInfo_42A6E0() int32 {
-	return int32(C.nox_server_mapRWMapInfo_42A6E0())
+	return nox_server_mapRWMapInfo_42A6E0()
 }
 
 func ctest_nox_server_mapRWAmbientData_429200() int32 {
-	return int32(C.nox_server_mapRWAmbientData_429200())
+	return nox_server_mapRWAmbientData_429200()
 }
 
 func ctest_sub_500A60() int32 {
-	return int32(C.sub_500A60())
+	return sub_500A60()
 }
 
 func ctest_sub_500B70() int32 {
-	return int32(C.sub_500B70())
+	return sub_500B70()
 }
