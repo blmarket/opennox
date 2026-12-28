@@ -21,6 +21,7 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
@@ -362,22 +363,18 @@ func (c *Client) nox_xxx_netOnPacketRecvCli48EA70_switch(ind ntype.PlayerInd, op
 		}
 		typ := data[1]
 		switch typ {
-		case 3:
-			if len(data) < 135 {
+		case gamenet.DialogOpen:
+			d, ok := gamenet.DecodeDialog(data)
+			if !ok {
 				return -1
 			}
 			if nox_client_isConnected() {
-				str := strman.ID(alloc.GoStringS(data[2:34]))
-				title := alloc.GoString16B(data[34:98])
-				snd := sound.ID(binary.LittleEndian.Uint32(data[98:]))
-				pic := alloc.GoStringS(data[102:134])
-				flags := server.DialogFlags(data[134])
-				guiOpenNPCDialogID(title, snd, str, pic, flags)
+				guiOpenNPCDialogID(d.Speaker, sound.ID(d.Sound), strman.ID(d.Text), d.Portrait, server.DialogFlags(d.Flags))
 				if pl := getCurPlayer(); pl != nil {
 					legacy.Nox_xxx_netNeedTimestampStatus_4174F0(pl, 512)
 				}
 			}
-			return 135
+			return gamenet.DialogSize
 		case 4:
 			if nox_client_isConnected() {
 				guiCloseNPCDialog()

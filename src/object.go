@@ -21,6 +21,7 @@ import (
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/common/unit/ai"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
@@ -1350,11 +1351,14 @@ func nox_xxx_startShopDialog_548DE0(player, npc *server.Object, snd sound.ID, st
 	pud := player.UpdateDataPlayer()
 	pud.DialogWith = npc
 
-	msg, free := alloc.New(dialogPacket{})
-	defer free()
-	msg.init(string(str), legacy.Sub_4E39F0_obj_db(npc), uint32(snd), tud.DialogPortrait(), tud.DialogFlags)
-	pl := player.ControllingPlayer()
-	s.NetSendPacketXxx0(pl.Index(), msg.bytes(), 0, 1)
+	msg := gamenet.Dialog{
+		Text:     string(str),
+		Speaker:  legacy.Sub_4E39F0_obj_db(npc),
+		Sound:    uint32(snd),
+		Portrait: tud.DialogPortrait(),
+		Flags:    tud.DialogFlags,
+	}
+	msg.Send(s.NetSendPacketXxx0, player.ControllingPlayer().Index())
 	legacy.Nox_xxx_unitFreeze_4E79C0(player, 0)
 }
 

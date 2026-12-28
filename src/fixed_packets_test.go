@@ -3,53 +3,13 @@ package opennox
 import (
 	"bytes"
 	"image"
-	"strings"
 	"testing"
 	"unsafe"
-
-	"github.com/opennox/libs/noxnet/netmsg"
 
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
-
-func TestDialogPacket(t *testing.T) {
-	var p dialogPacket
-	p.init("abc", "Ω", 0x12345678, "", 7)
-	want := [135]byte{byte(netmsg.MSG_DIALOG), 3, 'a', 'b', 'c', 34: 0xa9, 3, 98: 0x78, 0x56, 0x34, 0x12, 134: 7}
-	copy(want[102:], "ShopKeeperPic")
-	if !bytes.Equal(p.bytes(), want[:]) {
-		t.Fatalf("dialog bytes %x", p.bytes())
-	}
-	p.init(strings.Repeat("x", 40), strings.Repeat("y", 40), 1, "npc", 2)
-	b := p.bytes()
-	if b[33] != 'x' || b[94] != 'y' || b[96] != 0 || b[97] != 0 || b[98] != 1 || string(b[102:106]) != "npc\x00" {
-		t.Fatalf("dialog truncation %x", b)
-	}
-}
-
-func TestJoinPacket(t *testing.T) {
-	p := joinPacket{Op: 14, Class: 1, Field55: 2, NoSolo: 1}
-	p.Name[49], p.Serial[23], p.Version[0], p.Field84[0], p.Field88[9] = 3, 4, 5, 6, 7
-	want := [100]byte{2: 14, 53: 3, 54: 1, 55: 2, 79: 4, 80: 5, 84: 6, 97: 7, 98: 1}
-	if !bytes.Equal(p.bytes(), want[:]) {
-		t.Fatalf("join bytes %x", p.bytes())
-	}
-}
-
-func TestExtensionPacket(t *testing.T) {
-	var p extensionPacket
-	p.init(9, 0x11223344)
-	if !bytes.Equal(p.bytes(), []byte{0x3a, 0xf1, 9, 0, 0x44, 0x33, 0x22, 0x11}) {
-		t.Fatalf("extension %x", p.bytes())
-	}
-	p.init(0, 1)
-	p.Direction = 0x11
-	if !bytes.Equal(p.bytes(), []byte{0x3a, 0xf1, 0, 0, 1, 0, 0, 0, 0x11}) {
-		t.Fatalf("direction %x", p.bytes())
-	}
-}
 
 func TestServerFilter(t *testing.T) {
 	var f serverFilter

@@ -20,6 +20,7 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/serial"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/internal/netlist"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/legacy"
@@ -105,22 +106,19 @@ func nox_client_joinGame_438A90() int {
 }
 
 func nox_client_joinGame() error {
-	endianess := binary.LittleEndian
-	msg, freeBuf := alloc.New(joinPacket{})
-	defer freeBuf()
-	if serialNumber, ok := serial.Serial(); ok {
-		copy(msg.Serial[:], serialNumber)
-	}
+	serialNumber, _ := serial.Serial()
 	save := clientCurSave()
 	ci := &save.Player
-	msg.Op = 14
-	alloc.StrCopy16B(msg.Name[:], ci.Name())
-	msg.Class = byte(ci.PlayerClass())
-	msg.Field55 = save.Field1276
-	endianess.PutUint32(msg.Version[:], uint32(NOX_CLIENT_VERS_CODE))
-	endianess.PutUint32(msg.Field84[:], uint32(legacy.Get_dword_5d4594_2660032()))
-	copy(msg.Field88[:], alloc.GoString((*byte)(memmap.PtrOff(0x85B3FC, 10344))))
-	msg.NoSolo = byte(bool2int(!nox_xxx_checkHasSoloMaps()))
+	req := gamenet.Join{
+		Name:    ci.Name(),
+		Class:   byte(ci.PlayerClass()),
+		Field55: save.Field1276,
+		Serial:  serialNumber,
+		Version: uint32(NOX_CLIENT_VERS_CODE),
+		Team:    uint32(legacy.Get_dword_5d4594_2660032()),
+		Field88: alloc.GoString((*byte)(memmap.PtrOff(0x85B3FC, 10344))),
+		NoSolo:  !nox_xxx_checkHasSoloMaps(),
+	}
 
 	legacy.Sub_43AF90(3)
 	legacy.Set_qword_5d4594_814956(platformTicks() + 20000)
@@ -128,8 +126,7 @@ func nox_client_joinGame() error {
 	addr := legacy.Nox_client_getServerAddr_43B300()
 	port := legacy.ClientGetServerPort()
 	netstr.Log.Printf("join server: %s:%d", addr.String(), port)
-	_, err := sendToServer(netip.AddrPortFrom(addr, uint16(port)), msg.bytes())
-	return err
+	return req.Send(sendToServer, netip.AddrPortFrom(addr, uint16(port)))
 }
 
 func sendServerPassword(addr netip.AddrPort, data []byte) (int, error) {

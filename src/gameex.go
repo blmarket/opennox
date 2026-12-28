@@ -2,7 +2,6 @@ package opennox
 
 import (
 	"bufio"
-	"encoding/binary"
 	"image"
 	"net"
 	"net/netip"
@@ -22,6 +21,7 @@ import (
 	"github.com/opennox/opennox/v1/client/gui"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
@@ -153,64 +153,51 @@ func gameexReadConfig(path string) error {
 	return sc.Err()
 }
 
-func MixRecvFromReplacer(pc net.PacketConn, buf1 []byte, from netip.AddrPort) {
-	op := binary.LittleEndian.Uint16(buf1[2:])
-	buf1 = buf1[4:]
-	switch op {
-	case 0: // warrior weapon scroll
+func MixRecvFromReplacer(pc net.PacketConn, buf []byte, from netip.AddrPort) {
+	msg, ok := gamenet.DecodeExtension(buf)
+	if !ok {
+		return
+	}
+	reply := gamenet.SendRaw(func(data []byte) int {
+		n, _ := netstr.WriteTo(pc, data, from)
+		return n
+	})
+	switch msg.Op {
+	case gamenet.WeaponRoll:
 		if (legacy.Get_gameex_flags()>>3)&1 != 0 {
-			ti := binary.LittleEndian.Uint32(buf1)
-			buf1 = buf1[4:]
-			v10 := noxServer.getObjectFromNetCode(int(ti))
-			v9 := buf1[0]
-			buf1 = buf1[1:]
-			v36 := (uint32(v9)>>4)&1 != 0
-			if v36 {
-				v9 &= 0xEF
-			}
-			if v10.ControllingPlayer().PlayerClass() == player.Warrior || v36 {
-				if legacy.Mix_MouseKeyboardWeaponRoll(v10, int8(v9)) != 0 {
-					var buf [4]byte
-					binary.LittleEndian.PutUint16(buf[0:], 0xF13A)
-					binary.LittleEndian.PutUint16(buf[2:], 2)
-					netstr.WriteTo(pc, buf[:4], from)
+			obj := noxServer.getObjectFromNetCode(int(msg.Player))
+			if obj.ControllingPlayer().PlayerClass() == player.Warrior || msg.Keyboard {
+				if legacy.Mix_MouseKeyboardWeaponRoll(obj, int8(msg.Direction)) != 0 {
+					reply.WeaponSound()
 				}
 			}
 		}
-	case 2: // clientPlaySoundSpecial
+	case gamenet.WeaponSound:
 		clientPlaySoundSpecial(sound.SoundNextWeapon, 100)
-	case 4:
-		if noxflags.HasGame(noxflags.GameHost) {
-			if (legacy.Get_gameex_flags()>>5)&1 != 0 {
-				data := buf1[:alloc.StrLenS(buf1)]
-				v43, free := alloc.Make([]byte{}, 2+len(data)+1)
-				defer free()
-				copy(v43[2:], data)
-				if legacy.PlayerInfoStructParser_0(unsafe.Pointer(&v43[0])) != 0 {
-					var buf [22]byte
-					binary.LittleEndian.PutUint16(buf[0:], 0xF13A)
-					binary.LittleEndian.PutUint16(buf[2:], 6)
-					alloc.StrCopy(buf[4:22], noxServer.getServerName())
-					netstr.WriteTo(pc, buf[:22], from)
-				}
+	case gamenet.PlayerInfo:
+		if noxflags.HasGame(noxflags.GameHost) && (legacy.Get_gameex_flags()>>5)&1 != 0 {
+			data, free := alloc.Make([]byte{}, 2+len(msg.Text)+1)
+			defer free()
+			copy(data[2:], msg.Text)
+			if legacy.PlayerInfoStructParser_0(unsafe.Pointer(&data[0])) != 0 {
+				reply.ServerName(noxServer.getServerName())
 			}
 		}
-	case 5:
+	case gamenet.Notification:
 		if (legacy.Get_gameex_flags()>>5)&1 != 0 {
-			nox_xxx_printCentered_445490(alloc.GoStringS(buf1))
+			nox_xxx_printCentered_445490(msg.Text)
 			clientPlaySoundSpecial(sound.SoundManaClick, 100)
 		}
-	case 7:
-		nox_xxx_printCentered_445490(alloc.GoStringS(buf1))
+	case gamenet.Message:
+		nox_xxx_printCentered_445490(msg.Text)
 		clientPlaySoundSpecial(sound.SoundManaClick, 100)
-	case 8:
+	case gamenet.PlayerInfoUpdate:
 		if noxflags.HasGame(noxflags.GameHost) && ((legacy.Get_gameex_flags()>>5)&1 != 0) {
-			data := buf1[:alloc.StrLenS(buf1)]
-			v43, free := alloc.Make([]byte{}, 2+len(data)+1)
+			v43, free := alloc.Make([]byte{}, 2+len(msg.Text)+1)
 			defer free()
 			v39, free39 := alloc.New(int32(0))
 			defer free39()
-			copy(v43[2:], data)
+			copy(v43[2:], msg.Text)
 			if legacy.PlayerInfoStructParser_1(unsafe.Pointer(&v43[0]), v39) != 0 {
 				// TODO: decipher it
 
@@ -233,11 +220,9 @@ func MixRecvFromReplacer(pc net.PacketConn, buf1 []byte, from netip.AddrPort) {
 				//}
 			}
 		}
-	case 9:
+	case gamenet.DropTrap:
 		if (legacy.Get_gameex_flags()>>3)&1 != 0 {
-			ti := binary.LittleEndian.Uint32(buf1)
-			v35 := noxServer.getObjectFromNetCode(int(ti))
-			legacy.PlayerDropATrap(v35)
+			legacy.PlayerDropATrap(noxServer.getObjectFromNetCode(int(msg.Player)))
 		}
 	}
 }
@@ -263,10 +248,7 @@ func gameexDropTrap() {
 			// TODO: this currently relies on extension packets, which should not be required for this
 			//       it can be done the "natural way": find the trap in the client-side data structures
 			//       and ask server to drop that item, as the client does when doing the same manually
-			msg, free := alloc.New(extensionPacket{})
-			defer free()
-			msg.init(9, uint32(legacy.ClientPlayerNetCode()))
-			c.Conn.SendSelfRaw(msg.bytes())
+			gamenet.SendRaw(c.Conn.SendSelfRaw).DropTrap(uint32(legacy.ClientPlayerNetCode()))
 		}
 	}
 }
@@ -292,11 +274,7 @@ func call_OnLibraryNotice_265(arg3 int) {
 			}
 		}
 	} else {
-		var packet extensionPacket
-		msg := &packet
-		msg.init(0, uint32(legacy.ClientPlayerNetCode()))
-		msg.Direction = byte(a2a)
-		c.Conn.SendSelfRaw(msg.bytes())
+		gamenet.SendRaw(c.Conn.SendSelfRaw).WeaponRoll(uint32(legacy.ClientPlayerNetCode()), byte(a2a), false)
 	}
 }
 
@@ -314,11 +292,7 @@ func gameexOnKeyboardPress(kcode keybind.Key) {
 					clientPlaySoundSpecial(sound.SoundNextWeapon, 100)
 				}
 			} else {
-				msg, free := alloc.New(extensionPacket{})
-				defer free()
-				msg.init(0, uint32(legacy.ClientPlayerNetCode()))
-				msg.Direction = v8 | 0x10
-				c.Conn.SendSelfRaw(msg.bytes())
+				gamenet.SendRaw(c.Conn.SendSelfRaw).WeaponRoll(uint32(legacy.ClientPlayerNetCode()), v8, true)
 			}
 		}
 	}
