@@ -152,8 +152,8 @@ func TestSmallLegacyFiles320(t *testing.T) {
 		mf, freeMf := alloc.Make([]uint32{}, 8)
 		mf[0] = uint32(uintptr(unsafe.Pointer(&buf[0])))
 		mf[1] = uint32(len(data))
-		mf[2] = uint32(uintptr(unsafe.Pointer(&buf[0])))
-		mf[3] = uint32(uintptr(unsafe.Pointer(&buf[0]))) + uint32(len(data))
+		mf[2] = 0
+		mf[3] = uint32(len(data))
 		return unsafe.Pointer(&mf[0]), func() {
 			freeMf()
 			freeBuf()

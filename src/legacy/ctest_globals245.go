@@ -5,7 +5,7 @@ package legacy
 /*
 #include "GAME2.h"
 #include "GAME3_1.h"
-void* sub_44C7B0(int a1);
+void sub_44C7B0(int a1);
 extern uint32_t dword_5d4594_1045424;
 */
 import "C"
@@ -25,6 +25,6 @@ func ctest_sub_4BD340(a1 int32, a2 int32, a3 int32, a4 int32) unsafe.Pointer {
 	return unsafe.Pointer(C.sub_4BD340(C.int(a1), C.int(a2), C.int(a3), C.int(a4)))
 }
 
-func ctest_sub_44C7B0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_44C7B0(C.int(a1)))
+func ctest_sub_44C7B0(a1 int32) {
+	C.sub_44C7B0(C.int(a1))
 }

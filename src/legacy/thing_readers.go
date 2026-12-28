@@ -1,5 +1,8 @@
 package legacy
 
+/*
+#include <stdint.h>
+*/
 import "C"
 import (
 	"unsafe"
@@ -13,11 +16,11 @@ import (
 
 // memfileCursor is a thingCursor at the position of f; done puts f at its position.
 func memfileCursor(f *nox_memfile) thingCursor {
-	return thingCursor{p: unsafe.Pointer(f.cur)}
+	return newThingCursor(f)
 }
 
 func (c *thingCursor) done(f *nox_memfile) {
-	f.cur = (*C.char)(c.p)
+	f.cur = C.int32_t(c.off)
 }
 
 // readStr reads a string with its length in a byte to dst, with a 0 after it.

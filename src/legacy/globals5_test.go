@@ -146,7 +146,7 @@ func TestAudioChannelLists(t *testing.T) {
 		drv.set32(24, n)
 		ctest_sub_425900(drv.ptr(12), b.ptr(0))
 		p := ctest_sub_4876A0(b.ptr(0))
-		res = append(res, testMems{drv}.ref(uint32(uintptr(p))), drv.u32(24), uint32(b.addr(0)) == b.u32(0))
+		res = append(res, testMems{drv}.ref(uint32(p)), drv.u32(24), uint32(b.addr(0)) == b.u32(0))
 	}
 	require.Equal(t, "e9e7d2f019750351f2bbcf19936594c760375e28", hashResults(res...))
 }

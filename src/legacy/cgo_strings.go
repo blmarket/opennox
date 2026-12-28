@@ -16,7 +16,53 @@ import (
 type wchar2_t = C.wchar2_t
 
 func StrFree[T comparable](s *T) {
-	C.free(unsafe.Pointer(s))
+	if s == nil {
+		return
+	}
+	alloc.Free(s)
+}
+
+func cStr(s string) (*C.char, func()) {
+	p, free := alloc.CString(s)
+	return (*C.char)(unsafe.Pointer(p)), free
+}
+
+func cStrtok(s *C.char, delim string, state **byte) *C.char {
+	var cur *byte
+	if s != nil {
+		cur = (*byte)(unsafe.Pointer(s))
+	} else {
+		cur = *state
+	}
+	if cur == nil {
+		return nil
+	}
+	inDelim := func(b byte) bool {
+		for i := 0; i < len(delim); i++ {
+			if b == delim[i] {
+				return true
+			}
+		}
+		return false
+	}
+	for *cur != 0 && inDelim(*cur) {
+		cur = (*byte)(unsafe.Add(unsafe.Pointer(cur), 1))
+	}
+	if *cur == 0 {
+		*state = nil
+		return nil
+	}
+	tok := cur
+	for *cur != 0 && !inDelim(*cur) {
+		cur = (*byte)(unsafe.Add(unsafe.Pointer(cur), 1))
+	}
+	if *cur == 0 {
+		*state = nil
+	} else {
+		*cur = 0
+		*state = (*byte)(unsafe.Add(unsafe.Pointer(cur), 1))
+	}
+	return (*C.char)(unsafe.Pointer(tok))
 }
 
 func CStringArray(arr []string) []*C.char {
@@ -131,11 +177,17 @@ func GoStringS(s []byte) string {
 }
 
 func CString(s string) *C.char {
-	return C.CString(s)
+	p, _ := alloc.CString(s)
+	return (*C.char)(unsafe.Pointer(p))
 }
 
 func CBytes(s []byte) unsafe.Pointer {
-	return C.CBytes(s)
+	if len(s) == 0 {
+		p, _ := alloc.Calloc(1, 1)
+		return p
+	}
+	b, _ := alloc.CloneSlice(s)
+	return unsafe.Pointer(&b[0])
 }
 
 func GoWStringP(s unsafe.Pointer) string {
@@ -213,12 +265,13 @@ func GoWStrSliceN(arr **C.wchar2_t, n int) []string {
 func CWStrSlice(arr []string) ([]*wchar2_t, func()) {
 	out, freeList := alloc.Make([]*wchar2_t{}, len(arr)+1)
 	out = out[:len(out)-1]
+	frees := make([]func(), len(arr))
 	for i, s := range arr {
-		out[i], _ = CWString(s)
+		out[i], frees[i] = CWString(s)
 	}
 	return out, func() {
-		for _, p := range out {
-			StrFree(p)
+		for _, fn := range frees {
+			fn()
 		}
 		freeList()
 	}

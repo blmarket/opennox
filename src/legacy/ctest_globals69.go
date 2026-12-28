@@ -40,8 +40,8 @@ func ctest_sub_518770() int32 {
 	return int32(C.sub_518770())
 }
 
-func ctest_sub_425B60(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_425B60((*C.nox_player_team_t)(a1), C.int(a2)))
+func ctest_sub_425B60(a1 unsafe.Pointer, a2 int32) {
+	C.sub_425B60((*C.nox_player_team_t)(a1), C.int(a2))
 }
 
 func ctest_sub_4A7BC0(a1 unsafe.Pointer) int32 {

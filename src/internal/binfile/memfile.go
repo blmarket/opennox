@@ -26,23 +26,27 @@ func LoadMemFile(path string, key int) (*MemFile, error) {
 	if err != nil {
 		return nil, err
 	}
-	return NewMemFile(unsafe.Pointer(&data[0]), int(sz)), nil
+	var ptr unsafe.Pointer
+	if len(data) > 0 {
+		ptr = unsafe.Pointer(&data[0])
+	}
+	return NewMemFile(ptr, int(sz)), nil
 }
 
 func NewMemFile(data unsafe.Pointer, sz int) *MemFile {
 	nf, _ := alloc.New(MemFile{})
 	nf.size = int32(sz)
 	nf.data = data
-	nf.cur = nf.data
-	nf.end = unsafe.Add(data, sz) //pointeraudit:ignore C stores the one-past-end address separately from the file size.
+	nf.cur = 0
+	nf.end = int32(sz)
 	return nf
 }
 
 type MemFile struct {
 	data unsafe.Pointer
 	size int32
-	cur  unsafe.Pointer
-	end  unsafe.Pointer
+	cur  int32
+	end  int32
 }
 
 func (f *MemFile) C() unsafe.Pointer {
@@ -54,33 +58,28 @@ func (f *MemFile) Free() {
 		alloc.FreePtr(f.data)
 	}
 	f.data = nil
-	f.cur = nil
-	f.end = nil
+	f.cur = 0
+	f.end = 0
 	f.size = 0
 	alloc.FreePtr(f.C())
 }
 
 func (f *MemFile) RawData() []byte {
-	if f.data == nil {
+	if f.data == nil || f.size <= 0 {
 		return nil
 	}
 	return unsafe.Slice((*byte)(f.data), int(f.size))
 }
 
 func (f *MemFile) Data() []byte {
-	if f.data == nil {
+	if f.data == nil || f.cur < 0 || f.end <= f.cur {
 		return nil
 	}
-	sp, ep := uintptr(f.cur), uintptr(f.end)
-	if sp == 0 || ep == 0 || sp >= ep {
-		return nil
-	}
-	return unsafe.Slice((*byte)(f.cur), int(ep-sp))
+	return unsafe.Slice((*byte)(f.data), int(f.end))[f.cur:f.end]
 }
 
 func (f *MemFile) offset() int {
-	sp, ep := uintptr(f.data), uintptr(f.cur)
-	return int(ep - sp)
+	return int(f.cur)
 }
 
 func (f *MemFile) Seek(offset int64, whence int) (int64, error) {
@@ -88,20 +87,20 @@ func (f *MemFile) Seek(offset int64, whence int) (int64, error) {
 	case io.SeekStart:
 		// nop
 	case io.SeekCurrent:
-		offset += int64(f.offset())
+		offset += int64(f.cur)
 	case io.SeekEnd:
 		offset = int64(f.size) + offset
 	default:
 		panic(whence)
 	}
 	if offset < 0 {
-		f.cur = f.data
+		f.cur = 0
 		return 0, nil
 	} else if offset >= int64(f.size) {
 		f.cur = f.end
 		return int64(f.size), nil
 	}
-	f.cur = unsafe.Pointer(&f.RawData()[offset])
+	f.cur = int32(offset)
 	return offset, nil
 }
 
@@ -109,14 +108,13 @@ func (f *MemFile) Skip(n int) {
 	if f.data == nil {
 		return
 	}
-	sp, ep := f.cur, f.end
-	if sp == nil || ep == nil {
-		return
-	}
-	if uintptr(sp)+uintptr(n) >= uintptr(ep) {
+	next := int64(f.cur) + int64(n)
+	if next >= int64(f.end) {
 		f.cur = f.end
+	} else if next < 0 {
+		f.cur = 0
 	} else {
-		f.cur = unsafe.Pointer(&f.RawData()[f.offset()+n])
+		f.cur = int32(next)
 	}
 }
 

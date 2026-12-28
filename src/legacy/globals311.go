@@ -718,11 +718,11 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *C.nox_window, ev C.uint, a3 C.uint32_
 	}
 	if ev == 2 {
 		if sd != nil {
-			C.free(unsafe.Pointer(sd.Items))
+			alloc.FreePinned(unsafe.Pointer(sd.Items))
 			if sd.Multi != 0 {
-				C.free(unsafe.Pointer(uintptr(uint32(sd.Selection))))
+				alloc.FreePinned(unsafe.Pointer(uintptr(uint32(sd.Selection))))
 			}
-			C.free(unsafe.Pointer(sd))
+			alloc.FreePinned(unsafe.Pointer(sd))
 		}
 		asWindow(win).WidgetData = nil
 		return 0

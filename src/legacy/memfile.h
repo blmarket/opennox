@@ -4,10 +4,10 @@
 #include <stdint.h>
 
 typedef struct {
-	char* data; // 0, 0x0, 0
-	int size;   // 1, 0x4, 4
-	char* cur;  // 2, 0x8, 8
-	char* end;  // 3, 0xC, 12
+	char* data;  // 0, 0x0, 0
+	int size;    // 1, 0x4, 4
+	int32_t cur; // 2, 0x8, 8 (byte offset from data)
+	int32_t end; // 3, 0xC, 12 (logical byte length from data)
 } nox_memfile;
 
 int8_t nox_memfile_read_i8(nox_memfile* f);

@@ -97,7 +97,7 @@ func TestQuestStagesCrowns(t *testing.T) {
 				head.setPtr(4, items[len(items)-1])
 			}
 			all := append(testMems{head}, items...)
-			ret = all.ref(uint32(uintptr(ctest_sub_4D1250(int32(r.IntN(5))))))
+			ret = ctest_sub_4D1250(int32(r.IntN(5))) != 0
 			var order []any
 			for p, k := head.u32(0), 0; p != uint32(head.addr(0)) && k < 8; k++ {
 				order = append(order, all.ref(p))
@@ -135,5 +135,5 @@ func TestQuestStagesCrowns(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "a0cf29a83ea055847ab10658474b88e27a4f5a98", hashResults(res...))
+	require.Equal(t, "18df77bd95f5531e73197eb410c0bcd25461be25", hashResults(res...))
 }

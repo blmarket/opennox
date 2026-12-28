@@ -86,7 +86,7 @@ int sub_57A620(unsigned char a1, wchar2_t** a2, int a3, int a4);
 int sub_57A950(char* a1);
 int sub_57A9F0(char* a1, char* a2);
 char sub_57AAA0(char* a1, char* a2, int* a3);
-int* sub_57ADF0(int* a1);
+void sub_57ADF0(int* a1);
 int sub_57AE30(char* a1);
 int nox_xxx_playerCheckSpellClass_57AEA0(int a1, int a2);
 int nox_xxx_get_57AF20();

@@ -78,23 +78,21 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func sub_42AC50(a1 *C.uint8_t, a2 *C.size_t) *C.uint8_t {
-	sz := *a2
-	v3 := C.calloc(1, sz)
-	v5 := (*C.uint8_t)(C.calloc(1, sz+5))
+func sub_42AC50(input []byte, a2 *C.size_t) []byte {
+	sz := len(input)
 	if int32(sz) < 15 {
 		*a2 = ^C.size_t(1) // (size_t)-2
-		C.free(v3)
-		C.free(unsafe.Pointer(v5))
 		return nil
 	}
+	mask := make([]byte, sz)
+	output := make([]byte, sz+5)
 	v7 := int32(C.time(nil))
 	v8 := v7
 	if v7 > 0 {
 		v8 = -v7
 	}
 	v22 := C.c297_htonl(C.uint32_t(v8))
-	sub_42ABF0(C.int(uintptr(v3)), C.int(sz), C.int(v8))
+	sub_42ABF0(mask, C.int(v8))
 	v10 := int32(C.time(nil))
 	v19 := C.int(v10)
 	if v10 > 0 {
@@ -108,9 +106,6 @@ func sub_42AC50(a1 *C.uint8_t, a2 *C.size_t) *C.uint8_t {
 	}
 	v11 := uint8(int64(float64(sub_42AAA0(&v19))*float64(v23))) + 10
 	v13 := int32(0)
-	input := unsafe.Slice((*byte)(unsafe.Pointer(a1)), sz)
-	mask := unsafe.Slice((*byte)(v3), sz)
-	output := unsafe.Slice((*byte)(unsafe.Pointer(v5)), sz+5)
 	if int32(sz) > 0 {
 		v21 := int32(v11)
 		for v12 := int32(0); v12 < int32(sz); v12++ {
@@ -126,18 +121,24 @@ func sub_42AC50(a1 *C.uint8_t, a2 *C.size_t) *C.uint8_t {
 			v13++
 		}
 	}
-	*a2 += 5
-	C.free(v3)
-	return v5
+	*a2 = C.size_t(len(output))
+	return output
+}
+
+func packetTag4(tag string) [5]C.char {
+	var buf [5]C.char
+	for i := 0; i < len(tag) && i < 4; i++ {
+		buf[i] = C.char(tag[i])
+	}
+	return buf
 }
 
 func c297Push42C8B0(pkt *C.nox_packet_t, tag string, val int32) {
 	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
-		cs := C.CString(tag)
-		res = sub_42C8B0(f, cs, C.char(val))
-		C.free(unsafe.Pointer(cs))
+		cs := packetTag4(tag)
+		res = sub_42C8B0(f, &cs[0], C.char(val))
 	}
 	sub_42C360(pkt, res)
 }
@@ -146,9 +147,8 @@ func c297Push42C7F0(pkt *C.nox_packet_t, tag string, val uint8) {
 	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
-		cs := C.CString(tag)
-		res = sub_42C7F0(f, cs, C.char(val))
-		C.free(unsafe.Pointer(cs))
+		cs := packetTag4(tag)
+		res = sub_42C7F0(f, &cs[0], C.char(val))
 	}
 	sub_42C360(pkt, res)
 }
@@ -157,9 +157,8 @@ func c297Push42C8E0(pkt *C.nox_packet_t, tag string, val *C.char) {
 	f := nativeAlloc[C.nox_packet_field_t]()
 	var res *C.nox_packet_field_t
 	if f != nil {
-		cs := C.CString(tag)
-		res = sub_42C8E0(f, cs, val)
-		C.free(unsafe.Pointer(cs))
+		cs := packetTag4(tag)
+		res = sub_42C8E0(f, &cs[0], val)
 	}
 	sub_42C360(pkt, res)
 }
@@ -174,15 +173,13 @@ func c297Push42C820Mem(pkt *C.nox_packet_t, tagPtr unsafe.Pointer, val int16) {
 }
 
 func c297Call42BDC0(pkt *C.nox_packet_t, tag string, val uint32) {
-	cs := C.CString(tag)
-	sub_42BDC0(pkt, cs, C.char(val))
-	C.free(unsafe.Pointer(cs))
+	cs := packetTag4(tag)
+	sub_42BDC0(pkt, &cs[0], C.char(val))
 }
 
 func c297Call42BCE0(pkt *C.nox_packet_t, tag string, val uint8) {
-	cs := C.CString(tag)
-	sub_42BCE0(pkt, cs, C.char(val))
-	C.free(unsafe.Pointer(cs))
+	cs := packetTag4(tag)
+	sub_42BCE0(pkt, &cs[0], C.char(val))
 }
 
 func sub_42ADA0(a1 C.int, a2 C.int, a3 C.short, a4 *C.uint) *C.uint16_t {
@@ -658,9 +655,9 @@ func nox_client_guiXxx_43A9D0() C.int {
 
 func sub_43AA70() *C.char {
 	if dword_5d4594_528252 != 0 && dword_5d4594_528256 != 0 {
-		cs := C.CString("RECON: Posting server to WOL")
+		cs, free_cs := cStr("RECON: Posting server to WOL")
 		c297_netlog(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 	}
 	nox_game_createOrJoin_815048 = 0
 	dword_5d4594_815052 = 1
@@ -697,9 +694,9 @@ func sub_43AA70() *C.char {
 	s1.Flags102 = server.ServerFlags2((v5 & 0x80) | v4)
 	s1.Field44 = memmap.Uint32(0x5D4594, 814916)
 	binary.LittleEndian.PutUint16(s1.Port109[:], uint16(nox_xxx_servGetPort_40A430()))
-	lh := C.CString("localhost")
+	lh, free_lh := cStr("localhost")
 	nox_client_setServerConnectAddr_435720(lh)
-	C.free(unsafe.Pointer(lh))
+	free_lh()
 	result := nox_xxx_cliGamedataGet_416590(1)
 	rs2 := (*server.Settings2)(unsafe.Pointer(result))
 	rs2.Field52 = (rs2.Field52 & 0xE90F) | 0x0100

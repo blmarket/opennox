@@ -48,7 +48,11 @@ static int ctest_cb6_reset() {
 }
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // Calls of C functions for the unit tests, which cannot use cgo. They call the functions by their
 // C names, so the tests check the C code, and then the Go code that replaces it under the same names.
@@ -69,16 +73,18 @@ func ctestModifNext(p unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(C.nox_xxx_modifNext_4133C0((*C.obj_412ae0_t)(p)))
 }
 
-// ctestMemfile calls a thing section reader on data (in C memory), and returns its result and the
+// ctestMemfile calls a thing section reader on data, and returns its result and the
 // offset it stopped at.
 func ctestMemfile(fnc func(f *C.nox_memfile) C.int, data []byte) (int, int) {
 	var f C.nox_memfile
-	f.data = (*C.char)(unsafe.Pointer(&data[0]))
+	if len(data) > 0 {
+		f.data = (*C.char)(unsafe.Pointer(&data[0]))
+	}
 	f.size = C.int(len(data))
-	f.cur = f.data
-	f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data))) //pointeraudit:ignore The C test file stores a one-past-end pointer.
+	f.cur = 0
+	f.end = C.int32_t(len(data))
 	res := int(fnc(&f))
-	return res, int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	return res, int(f.cur)
 }
 
 func ctestThingReadFLOR(data []byte) (int, int) {
@@ -99,22 +105,22 @@ func ctestThingReadAbility(data []byte) (int, int) {
 
 type ctestObj412ae0 = C.obj_412ae0_t
 
-// ctestMemfileAt makes a memfile of data (in C memory, or nil) at the offset off.
+// ctestMemfileAt makes a memfile of data (or nil) at the offset off.
 func ctestMemfileAt(data []byte, off int) *C.nox_memfile {
-	f := (*C.nox_memfile)(C.calloc(1, C.sizeof_nox_memfile))
-	if data != nil {
+	f := alloc.AllocPinnedT[C.nox_memfile]()
+	if len(data) > 0 {
 		f.data = (*C.char)(unsafe.Pointer(&data[0]))
 		f.size = C.int(len(data))
-		f.cur = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), off))       //pointeraudit:ignore Native test fixtures can position the cursor at or beyond the logical end.
-		f.end = (*C.char)(unsafe.Add(unsafe.Pointer(&data[0]), len(data))) //pointeraudit:ignore The C test file stores a one-past-end pointer.
+		f.cur = C.int32_t(off)
+		f.end = C.int32_t(len(data))
 	}
 	return f
 }
 
 // ctestMemfileDone frees f and returns its offset.
 func ctestMemfileDone(f *C.nox_memfile) int {
-	off := int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
-	C.free(unsafe.Pointer(f))
+	off := int(f.cur)
+	alloc.FreePinned(unsafe.Pointer(f))
 	return off
 }
 
@@ -125,15 +131,15 @@ func ctestMemfileReadInts(data []byte, off int) ([6]int64, [6]int) {
 	var o [6]int
 	f := ctestMemfileAt(data, off)
 	v[0] = int64(C.nox_memfile_read_i8(f))
-	o[0] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	o[0] = int(f.cur)
 	v[1] = int64(C.nox_memfile_read_u8(f))
-	o[1] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	o[1] = int(f.cur)
 	v[2] = int64(C.nox_memfile_read_i16(f))
-	o[2] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	o[2] = int(f.cur)
 	v[3] = int64(C.nox_memfile_read_u16(f))
-	o[3] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	o[3] = int(f.cur)
 	v[4] = int64(C.nox_memfile_read_i32(f))
-	o[4] = int(uintptr(unsafe.Pointer(f.cur)) - uintptr(unsafe.Pointer(f.data)))
+	o[4] = int(f.cur)
 	v[5] = int64(C.nox_memfile_read_u32(f))
 	o[5] = ctestMemfileDone(f)
 	return v, o
@@ -198,14 +204,13 @@ var (
 	ctestObjectPrev       = int(unsafe.Offsetof(C.nox_object_t{}.object_prev))
 )
 
-// ctestCalloc allocates n zeroed bytes of C memory, for the C code to free, and ctestFree frees C
-// memory that the C code allocated.
+// ctestCalloc allocates n zeroed pinned Go bytes for legacy code to free, and ctestFree releases them.
 func ctestCalloc(n int) unsafe.Pointer {
-	return C.calloc(1, C.size_t(n))
+	return alloc.AllocPinned(1, uintptr(n))
 }
 
 func ctestFree(p unsafe.Pointer) {
-	C.free(p)
+	alloc.FreePinned(p)
 }
 
 // Sizes of C structs.

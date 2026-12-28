@@ -74,23 +74,38 @@ func nox_xxx_modifNext_4133C0(a1 *C.obj_412ae0_t) *C.obj_412ae0_t {
 	return a1.field_34
 }
 
-// thingCursor reads a section of thing.bin, as the C code does: with no bounds checks.
+// thingCursor reads a section of thing.bin using a bounded byte offset into the file buffer.
 type thingCursor struct {
-	p unsafe.Pointer
+	data []byte
+	off  int
+}
+
+func newThingCursor(f *C.nox_memfile) thingCursor {
+	var data []byte
+	if f.data != nil && f.end > 0 {
+		data = unsafe.Slice((*byte)(unsafe.Pointer(f.data)), int(f.end))
+	}
+	return thingCursor{data: data, off: int(f.cur)}
 }
 
 func (c *thingCursor) u8() byte {
-	return *(*byte)(c.p)
+	if c.off < 0 || c.off >= len(c.data) {
+		return 0
+	}
+	return c.data[c.off]
 }
 
 func (c *thingCursor) skip(n int) {
-	c.p = unsafe.Add(c.p, n) //pointeraudit:ignore The thing.bin cursor accepts signed skips and has no length field.
+	c.off += n
 }
 
 func (c *thingCursor) i32() int32 {
-	v := *(*int32)(c.p)
-	c.skip(4)
-	return v
+	off := c.off
+	c.off += 4
+	if off < 0 || off+4 > len(c.data) {
+		return 0
+	}
+	return int32(uint32(c.data[off]) | uint32(c.data[off+1])<<8 | uint32(c.data[off+2])<<16 | uint32(c.data[off+3])<<24)
 }
 
 // str skips a string with its length in a byte, and n more bytes.
@@ -100,7 +115,11 @@ func (c *thingCursor) str(n int) {
 
 // str16 skips a string with its (signed) length in 16 bits.
 func (c *thingCursor) str16() {
-	c.skip(int(*(*int16)(c.p)) + 2)
+	var v int16
+	if c.off >= 0 && c.off+2 <= len(c.data) {
+		v = int16(uint16(c.data[c.off]) | uint16(c.data[c.off+1])<<8)
+	}
+	c.skip(int(v) + 2)
 }
 
 // image skips a reference to an image: an index, or -1, a byte and a name.
@@ -113,7 +132,7 @@ func (c *thingCursor) image() {
 
 //export nox_thing_read_FLOR_414DB0
 func nox_thing_read_FLOR_414DB0(f *C.nox_memfile) C.int {
-	c := thingCursor{p: unsafe.Pointer(f.cur)}
+	c := newThingCursor(f)
 	c.skip(4)
 	c.str(12)
 	n := int32(c.u8())
@@ -126,13 +145,13 @@ func nox_thing_read_FLOR_414DB0(f *C.nox_memfile) C.int {
 		c.image()
 	}
 	end := c.i32()
-	f.cur = (*C.char)(c.p)
+	f.cur = C.int32_t(c.off)
 	return bool2Cint(end == 0x454E4420) // END
 }
 
 //export nox_thing_skip_spells_415100
 func nox_thing_skip_spells_415100(f *C.nox_memfile) C.int {
-	c := thingCursor{p: unsafe.Pointer(f.cur)}
+	c := newThingCursor(f)
 	for n := c.i32(); n > 0; n-- {
 		c.str(3)
 		c.str(0)
@@ -145,13 +164,13 @@ func nox_thing_skip_spells_415100(f *C.nox_memfile) C.int {
 		c.str(0)
 		c.str(0)
 	}
-	f.cur = (*C.char)(c.p)
+	f.cur = C.int32_t(c.off)
 	return 1
 }
 
 //export nox_thing_read_image_415240
 func nox_thing_read_image_415240(f *C.nox_memfile) C.int {
-	c := thingCursor{p: unsafe.Pointer(f.cur)}
+	c := newThingCursor(f)
 	for n := c.i32(); n > 0; n-- {
 		c.str(0)
 		kind := c.u8()
@@ -166,13 +185,13 @@ func nox_thing_read_image_415240(f *C.nox_memfile) C.int {
 			c.image()
 		}
 	}
-	f.cur = (*C.char)(c.p)
+	f.cur = C.int32_t(c.off)
 	return 1
 }
 
 //export nox_thing_read_ability_415320
 func nox_thing_read_ability_415320(f *C.nox_memfile) C.int {
-	c := thingCursor{p: unsafe.Pointer(f.cur)}
+	c := newThingCursor(f)
 	for n := c.i32(); n > 0; n-- {
 		c.str(1)
 		c.image()
@@ -184,6 +203,6 @@ func nox_thing_read_ability_415320(f *C.nox_memfile) C.int {
 		c.str(0)
 		c.str(0)
 	}
-	f.cur = (*C.char)(c.p)
+	f.cur = C.int32_t(c.off)
 	return 1
 }

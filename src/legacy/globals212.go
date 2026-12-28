@@ -8,6 +8,7 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
 
@@ -77,7 +78,7 @@ func sub_487030(lpMem *C.nox_audio_driver_t) {
 	ccall.CallVoidPtr((*audioDriverDef212)(lpMem.field_12).Destroy, p)
 	def := (*audioDriverDef212)(lpMem.field_12)
 	def.Flags &^= 1
-	C.free(p)
+	alloc.FreePinned(p)
 }
 
 //export sub_487910

@@ -122,9 +122,8 @@ func nox_parse_thing_light_penumbra(obj *C.nox_thing, f *C.nox_memfile, attr_val
 
 //export nox_parse_thing_client_update
 func nox_parse_thing_client_update(obj *C.nox_thing, f *C.nox_memfile, attr_value *C.char) C.bool {
-	delim, freeDelim := alloc.CString(" \t\n\r")
-	v3 := C.strtok(attr_value, (*C.char)(unsafe.Pointer(delim)))
-	freeDelim()
+	var st *byte
+	v3 := cStrtok(attr_value, " \t\n\r", &st)
 	v5 := uintptr(0)
 	for {
 		v4 := *(*(*C.char))(memmap.PtrOff(0x587000, 175072+8*v5))
@@ -178,35 +177,35 @@ func nox_xxx_draw_44C650_free_kind(lpMem unsafe.Pointer, kind C.int) {
 	case 2, 3:
 		ptrs := unsafe.Slice((*unsafe.Pointer)(lpMem), 2)
 		if ptrs[1] != nil {
-			C.free(ptrs[1])
+			alloc.FreePinned(ptrs[1])
 		}
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	case 4:
 		ptrs := unsafe.Slice((*unsafe.Pointer)(lpMem), 6)
 		for _, ptr := range ptrs[1:] {
 			if ptr != nil {
-				C.free(ptr)
+				alloc.FreePinned(ptr)
 			}
 		}
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	case 5:
 		nox_xxx_draw_44C780(C.int(p + 4))
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	case 6:
 		sub_44C7B0(C.int(p))
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	case 7:
 		for i := uintptr(0); i < 16; i++ {
 			nox_xxx_draw_44C780(C.int(p + 8 + i*48))
 		}
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	case 8:
 		for i := uintptr(0); i < 3; i++ {
 			nox_xxx_draw_44C780(C.int(p + 8 + i*48))
 		}
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	default:
-		C.free(lpMem)
+		alloc.FreePinned(lpMem)
 	}
 }
 

@@ -7,7 +7,7 @@ package legacy
 #include "GAME3_1.h"
 #include "GAME2_3.h"
 #include "GAME2.h"
-void* nox_xxx_draw_44C780(int a1);
+void nox_xxx_draw_44C780(int a1);
 */
 import "C"
 import "unsafe"
@@ -22,14 +22,14 @@ func ctest_sub_4BD3C0(a1 unsafe.Pointer) {
 	C.sub_4BD3C0((*C.nox_audio_sample_cache_t)(a1))
 }
 
-func ctest_nox_xxx_draw_44C780(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_draw_44C780(C.int(a1)))
+func ctest_nox_xxx_draw_44C780(a1 int32) {
+	C.nox_xxx_draw_44C780(C.int(a1))
 }
 
-func ctest_sub_49FFA0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_49FFA0(C.int(a1)))
+func ctest_sub_49FFA0(a1 int32) {
+	C.sub_49FFA0(C.int(a1))
 }
 
-func ctest_sub_456D60(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_456D60(C.int(a1)))
+func ctest_sub_456D60(a1 int32) {
+	C.sub_456D60(C.int(a1))
 }

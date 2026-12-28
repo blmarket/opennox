@@ -27,7 +27,7 @@ func ctest290Sub416770(a1 int, a2 *uint16, a3 *byte) unsafe.Pointer {
 func ctest290Sub4168A0(a1 *uint16) unsafe.Pointer {
 	return unsafe.Pointer(sub_4168A0((*C.wchar2_t)(unsafe.Pointer(a1))))
 }
-func ctest290Sub416950() unsafe.Pointer { return unsafe.Pointer(sub_416950()) }
+func ctest290Sub416950() { sub_416950() }
 func ctest290PlayerByName(s *uint16) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_playerByName_4170D0((*C.wchar2_t)(unsafe.Pointer(s))))
 }

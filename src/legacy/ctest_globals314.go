@@ -19,7 +19,6 @@ extern uint32_t dword_5d4594_3798840;
 extern uint32_t dword_5d4594_3798836;
 extern uint32_t nox_xxx_waypointCounterMB_587000_154948;
 extern void* nox_video_tileBuf_ptr_3798796;
-extern void* nox_video_tileBuf_end_3798844;
 extern uint32_t dword_5d4594_3807116;
 extern uint32_t dword_5d4594_3807152;
 extern uint32_t dword_5d4594_3807140;
@@ -89,7 +88,7 @@ func ctest314_setTileView(x, y, w, h, ox, oy, pitch, wpCnt uint32, buf, end unsa
 	dword_5d4594_3798804 = C.uint32_t(pitch)
 	nox_xxx_waypointCounterMB_587000_154948 = C.uint32_t(wpCnt)
 	nox_video_tileBuf_ptr_3798796 = buf
-	nox_video_tileBuf_end_3798844 = end
+	nox_video_tileBuf_end_3798844 = uintptr(end)
 	return func() {
 		dword_5d4594_3798820, dword_5d4594_3798824, dword_5d4594_3798800, dword_5d4594_3798808 = o820, o824, o800, o808
 		dword_5d4594_3798836, dword_5d4594_3798840, dword_5d4594_3798804, nox_xxx_waypointCounterMB_587000_154948 = o836, o840, o804, oWp

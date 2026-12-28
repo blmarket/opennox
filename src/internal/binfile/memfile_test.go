@@ -53,8 +53,8 @@ func TestMemFilePointerBoundsAndReads(t *testing.T) {
 	if !bytes.Equal(mf.Data(), raw.Bytes()) {
 		t.Fatal("initial Data mismatch")
 	}
-	if got := uintptr(mf.end) - uintptr(mf.data); int(got) != raw.Len() {
-		t.Fatalf("end-data=%d want %d", got, raw.Len())
+	if got := int(mf.end); got != raw.Len() {
+		t.Fatalf("end=%d want %d", got, raw.Len())
 	}
 
 	if got := mf.ReadU8(); got != 0xAB {
@@ -104,8 +104,8 @@ func TestMemFileSeekAndSkipBoundaries(t *testing.T) {
 	mf := newTestMemFile(t, payload)
 
 	pos, err := mf.Seek(-5, io.SeekStart)
-	if err != nil || pos != 0 || mf.cur != mf.data {
-		t.Fatalf("negative SeekStart: pos=%d err=%v", pos, err)
+	if err != nil || pos != 0 || mf.cur != 0 {
+		t.Fatalf("negative SeekStart: pos=%d err=%v cur=%d", pos, err, mf.cur)
 	}
 
 	pos, err = mf.Seek(3, io.SeekStart)

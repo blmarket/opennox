@@ -268,8 +268,7 @@ func (m *MapIO) NewPolygon() *MapPolygon {
 }
 
 // ResetPolygons implements sub_421430.
-func (m *MapIO) ResetPolygons() unsafe.Pointer {
-	var res unsafe.Pointer
+func (m *MapIO) ResetPolygons() {
 	owned := *m.h.PolygonOwnedFlagPtr() != 0
 	polys := m.h.MapPolygons()
 	for i := 1; i < len(polys); i++ {
@@ -280,10 +279,9 @@ func (m *MapIO) ResetPolygons() unsafe.Pointer {
 			}
 			p.Scripts = nil
 		}
-		res = unsafe.Pointer(p.Indices)
-		if res != nil {
+		if p.Indices != nil {
 			if owned {
-				m.h.Free(res)
+				m.h.Free(unsafe.Pointer(p.Indices))
 			}
 			p.Indices = nil
 		}
@@ -294,7 +292,6 @@ func (m *MapIO) ResetPolygons() unsafe.Pointer {
 		p.Active = 0
 	}
 	*m.h.PolygonNextIdxPtr() = 1
-	return res
 }
 
 // GetPolygonByIdx implements nox_xxx_polygonGetByIdx_4214A0.

@@ -246,8 +246,8 @@ func ctest_nox_xxx_mapGenGetTopRoom_521710() unsafe.Pointer {
 	return unsafe.Pointer(C.nox_xxx_mapGenGetTopRoom_521710())
 }
 
-func ctest_sub_526AA0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_526AA0(C.int(a1)))
+func ctest_sub_526AA0(a1 int32) uintptr {
+	return uintptr(C.sub_526AA0(C.int(a1)))
 }
 
 func ctest_sub_537740() int32 {

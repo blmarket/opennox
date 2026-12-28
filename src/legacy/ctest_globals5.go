@@ -158,8 +158,8 @@ func ctest_sub_4780A0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(C.sub_4780A0(C.int(a1)))
 }
 
-func ctest_sub_4876A0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4876A0((**C.uint32_t)(a1)))
+func ctest_sub_4876A0(a1 unsafe.Pointer) uintptr {
+	return uintptr(C.sub_4876A0((**C.uint32_t)(a1)))
 }
 
 func ctest_sub_49C810() int32 {

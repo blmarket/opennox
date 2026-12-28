@@ -180,7 +180,7 @@ func sub_48D5A0(a1 C.int) *C.uint32_t {
 		res = intPtr(sub_48D560(C.ushort(seq)))
 		if res == nil {
 			n := int(p1.Size)
-			v2 := C.calloc(C.size_t(n+32), 1)
+			v2 := alloc.AllocPinned(uintptr(n+32), 1)
 			if v2 == nil {
 				return nil
 			}
@@ -228,7 +228,7 @@ func sub_48D660() C.int {
 		nox_xxx_netOnPacketRecvCli_48EA70(31, (*byte)(unsafe.Pointer((*C.uchar)(unsafe.Pointer(&(*queuedPacket)(v1).Payload[0])))), int((*queuedPacket)(v1).Size))
 		*memmap.PtrUint16(0x5D4594, 1197360)++
 		nox_common_list_remove_425920(v1)
-		C.free(v1)
+		alloc.FreePinned(v1)
 		v1 = v2
 	}
 	dword_5d4594_1197356 = C.uint32_t(uintptr(v1))

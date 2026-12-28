@@ -21,7 +21,11 @@ static int test_prefab_xfer(void* obj, void* bounds) {
 static void* test_prefab_xfer_ptr(void) { return test_prefab_xfer; }
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 func g319Sub502B10() int32 {
 	return int32(sub_502B10())
@@ -101,7 +105,7 @@ func g319UnsetGameFlags(flags uint32) {
 }
 
 func g319CFree(p unsafe.Pointer) {
-	C.free(p)
+	alloc.FreePinned(p)
 }
 
 func testPrefabXferPtr() unsafe.Pointer { return C.test_prefab_xfer_ptr() }

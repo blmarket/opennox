@@ -95,7 +95,7 @@ int nox_xxx_serverIsClosing_446180();
 unsigned int nox_gui_xxx_check_446360();
 void sub_446380();
 int nox_motd_4463E0(int a1);
-void* sub_446490(int a1);
+void sub_446490(int a1);
 int nox_xxx_guiMotdLoad_4465C0();
 int sub_4466C0(int a1, int a2, int a3, int a4);
 char* sub_4466F0(char* a1, uint8_t* a2);

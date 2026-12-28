@@ -725,7 +725,7 @@ var func_587000_154944 = (*[0]byte)(C.nox_xxx_drawTexEdgesProbably_481900)
 var nox_client_spriteUnderCursorXxx_1096644 unsafe.Pointer
 var nox_client_highResFloors_154952 C.uint32_t = 1
 var nox_video_tileBuf_ptr_3798796 unsafe.Pointer
-var nox_video_tileBuf_end_3798844 unsafe.Pointer
+var nox_video_tileBuf_end_3798844 uintptr
 var nox_file_8 *C.FILE
 var nox_cheat_charmall C.int
 var dword_5d4594_1599480 C.uint32_t

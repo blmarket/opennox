@@ -5,6 +5,8 @@ import (
 	"unsafe"
 
 	"github.com/stretchr/testify/require"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Unit tests of C functions that allocate and free (with the C heap) buffers, lists of polygon
@@ -23,10 +25,10 @@ func TestFreeBuffers(t *testing.T) {
 		p1.setPtr(0, nil)
 		p2.setPtr(0, nil)
 		if k&1 != 0 {
-			p1.setPtr(0, newOwned(16))
+			p1.setPtr(0, unsafe.Slice((*byte)(alloc.AllocPinned(1, 16)), 16))
 		}
 		if k&2 != 0 {
-			p2.setPtr(0, newOwned(16))
+			p2.setPtr(0, unsafe.Slice((*byte)(alloc.AllocPinned(1, 16)), 16))
 		}
 		ctest_sub_42EDC0()
 		res = append(res, p1.u32(0), p2.u32(0))
@@ -42,8 +44,8 @@ func TestFreeBuffers(t *testing.T) {
 			m = newOwned(8)
 		}
 		b4.setPtr(0, m)
-		r := ctest_sub_505060()
-		res = append(res, m != nil && uint32(uintptr(r)) == uint32(m.addr(0)), r == nil, b4.u32(0))
+		ctest_sub_505060()
+		res = append(res, m != nil, b4.u32(0))
 
 		b5.setPtr(0, nil)
 		if k&1 != 0 {
@@ -52,7 +54,8 @@ func TestFreeBuffers(t *testing.T) {
 		for i := range arr {
 			arr[i] = 0xEE
 		}
-		res = append(res, uint32(uintptr(ctest_sub_446490(int32(k)))), b5.u32(0), arr.clone())
+		ctest_sub_446490(int32(k))
+		res = append(res, b5.u32(0), arr.clone())
 	}
 	b3.set32(0, 0x1234)
 	require.Equal(t, int32(1), ctest_sub_488B60())
@@ -61,7 +64,7 @@ func TestFreeBuffers(t *testing.T) {
 	p := unsafe.Pointer(uintptr(b3.u32(0)))
 	require.Equal(t, uint32(0), cmemAt(p, 4).u32(0))
 	ctestFree(p)
-	require.Equal(t, "836ebaa7926173a8cc74a24311c57d52567d704c", hashResults(res...))
+	require.Equal(t, "1c2c27eb48d726dd2aea88d97ebcf566c8bf2cb0", hashResults(res...))
 }
 
 // polygonPoints are the points (ind, file_ind) of the list at dword_5d4594_588068.
@@ -123,7 +126,6 @@ func TestPolygonsReset(t *testing.T) {
 			owns.set32(0, uint32(1+r.IntN(5)))
 		}
 		next.set32(0, 77)
-		var last uint32
 		for i := 0; i < 255; i++ {
 			for _, off := range []int{0, 108} {
 				var v uint32
@@ -135,22 +137,17 @@ func TestPolygonsReset(t *testing.T) {
 						v = 0x100 + uint32(i)
 					}
 				case 2:
-					// (The values of the first page cannot be Go pointers, which the Go code
-					// cannot return to C.)
 					if !own {
 						v = 1 + uint32(r.IntN(0xFFE))
 					}
 				}
 				polys.set32(140*i+off, v)
-				if i == 254 && off == 108 {
-					last = v
-				}
 			}
 		}
-		p := uint32(uintptr(ctest_sub_421430()))
-		res = append(res, p == last, p == 0, polys.clone(), owns.u32(0), next.u32(0))
+		ctest_sub_421430()
+		res = append(res, polys.clone(), owns.u32(0), next.u32(0))
 	}
-	require.Equal(t, "b93f7841387718606abc04375a2aa5fad846acde", hashResults(res...))
+	require.Equal(t, "7bf963b6fee6e2e9c50039db3b3174d5fbcb8497", hashResults(res...))
 }
 
 // wallSecrets are the indexes in s (of the live ones) of the list at dword_5d4594_251560 (-1 for
@@ -197,7 +194,7 @@ func TestWallSecretsFree(t *testing.T) {
 		for k := 0; k < r.IntN(5); k++ {
 			if n == 0 || r.IntN(4) == 0 {
 				other := newCmem(t, 32)
-				res = append(res, uint32(uintptr(ctest_sub_4107A0(other.ptr(0)))))
+				res = append(res, uint32(ctest_sub_4107A0(other.ptr(0))))
 				continue
 			}
 			i := r.IntN(n)
@@ -205,8 +202,7 @@ func TestWallSecretsFree(t *testing.T) {
 				continue
 			}
 			live[i] = false
-			p := ctest_sub_4107A0(s[i].ptr(0))
-			res = append(res, uint32(uintptr(p)) == uint32(s[i].addr(0)))
+			res = append(res, ctest_sub_4107A0(s[i].ptr(0)) != 0)
 		}
 		res = append(res, wallSecrets(head, s, live))
 		res = append(res, ctest_sub_410730() == nil, head.u32(0))

@@ -134,7 +134,7 @@ int sub_49F860();
 int4* nox_xxx_utilRect_49F930(int4* a1, int4* a2, int4* a3);
 void sub_49FDB0(int a1);
 uint32_t* sub_49FF20();
-int* sub_49FFA0(int a1);
+void sub_49FFA0(int a1);
 char* sub_4A0020();
 int nox_wol_servers_addResult_4A0030(nox_gui_server_ent_t* srv);
 void nox_wol_servers_sortBtnHandler_4A0290(int id);

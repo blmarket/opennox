@@ -91,9 +91,9 @@ type regionPoly293 struct {
 
 func sub_495500(a1 *C.int) *C.int {
 	e := (*deathFeedEntry293)(unsafe.Pointer(a1))
-	csLarge := C.CString("large")
+	csLarge, free_csLarge := cStr("large")
 	v1 := nox_xxx_guiFontPtrByName_43F360(csLarge)
-	C.free(unsafe.Pointer(csLarge))
+	free_csLarge()
 	v2 := e.Killer
 	v3 := 0
 	v28, free28 := alloc.New([32]C.wchar2_t{})
@@ -351,9 +351,9 @@ func sub_495D00(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t) C.int {
 
 func nox_xxx_fxDrawTurnUndead_499880(a1 *C.short) *C.uint32_t {
 	if memmap.Uint32(0x5D4594, 1217508) == 0 {
-		cs := C.CString("UndeadKiller")
+		cs, free_cs := cStr("UndeadKiller")
 		*memmap.PtrUint32(0x5D4594, 1217508) = thingTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 	}
 	pt := (*point16_293)(unsafe.Pointer(a1))
 	x := int32(pt.X)
@@ -424,9 +424,9 @@ func sub_499F60(a1, a2, a3 C.int, a4 C.short, a5, a6, a7, a8, a9 C.char, a10 C.i
 			{1217540, "YellowBubbleParticle"},
 		}
 		for _, n := range names {
-			cs := C.CString(n.name)
+			cs, free_cs := cStr(n.name)
 			*memmap.PtrUint32(0x5D4594, n.off) = thingTypeIndByIDC(cs)
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 		}
 	}
 	v13 := unsafe.Pointer(nox_xxx_spriteLoadAdd_45A360_drawable(int(a1), int(a2), int(a3)))
@@ -646,9 +646,9 @@ func nox_xxx_clientAddRayEffect_49C160(a1 C.int) *C.uint32_t {
 				{1304396, "HarpoonRope"},
 			}
 			for _, n := range names {
-				cs := C.CString(n.name)
+				cs, free_cs := cStr(n.name)
 				*memmap.PtrUint32(0x5D4594, n.off) = thingTypeIndByIDC(cs)
-				C.free(unsafe.Pointer(cs))
+				free_cs()
 			}
 		}
 		pkt := (*rayEffectPacket293)(p1)

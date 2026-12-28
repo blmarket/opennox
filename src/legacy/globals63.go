@@ -11,6 +11,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -56,17 +57,17 @@ func sub_4D6880(a1, a2 C.int) C.int {
 }
 
 //export sub_4D1250
-func sub_4D1250(a1 C.int) *C.int {
+func sub_4D1250(a1 C.int) C.int {
 	// Removes (and frees) the item of the player a1 of the list at 1548492, if any.
 	l := (*C.nox_list_item_t)(memmap.PtrOff(0x5D4594, 1548492))
 	for it := nox_common_list_getFirstSafe_425890(l); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
 		if C.int((*playerListItem63)(unsafe.Pointer(it)).Player.PlayerInd) == a1 {
 			nox_common_list_remove_425920(unsafe.Pointer(it))
-			C.free(unsafe.Pointer(it))
-			return (*C.int)(unsafe.Pointer(it))
+			alloc.FreePinned(unsafe.Pointer(it))
+			return 1
 		}
 	}
-	return nil
+	return 0
 }
 
 //export nox_xxx_mapFindCrown_4CFC30

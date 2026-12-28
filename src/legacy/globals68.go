@@ -7,6 +7,8 @@ package legacy
 import "C"
 import (
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions that delete the glyphs of traps, get the directions of confused players, find the
@@ -180,25 +182,25 @@ func sub_416820(a1 C.int) {
 		}
 	}
 	nox_common_list_remove_425920(unsafe.Pointer(p))
-	C.free(unsafe.Pointer(p))
+	alloc.FreePinned(unsafe.Pointer(p))
 }
 
 //export sub_416860
-func sub_416860(a1 C.int) *C.nox_allowed_user_t {
+func sub_416860(a1 C.int) C.int {
 	// Removes the allowed user a1 (of the list at 371364), and frees it.
 	p := sub_4168E0()
 	if p == nil {
-		return nil
+		return 0
 	}
 	for i := a1; i != 0; i-- {
 		p = sub_4168F0(p)
 		if p == nil {
-			return nil
+			return 0
 		}
 	}
 	nox_common_list_remove_425920(unsafe.Pointer(p))
-	C.free(unsafe.Pointer(p))
-	return p
+	alloc.FreePinned(unsafe.Pointer(p))
+	return 1
 }
 
 //export sub_4F9E10

@@ -10,7 +10,11 @@ extern uint32_t dword_5d4594_1301776;
 extern uint32_t dword_5d4594_1305788;
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 func ctest_sub_495BB0(dr, vp unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_495BB0((*C.nox_drawable)(dr), (*C.nox_draw_viewport_t)(vp)))
@@ -87,7 +91,7 @@ func ctest293_listFreeAll(l unsafe.Pointer) {
 	for it != nil {
 		nx := nox_common_list_getNextSafe_4258A0(it)
 		nox_common_list_remove_425920(unsafe.Pointer(it))
-		C.free(unsafe.Pointer(it))
+		alloc.FreePinned(unsafe.Pointer(it))
 		it = nx
 	}
 }

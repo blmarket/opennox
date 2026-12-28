@@ -181,7 +181,7 @@ func TestThingDrawParsesImages(t *testing.T) {
 				f = ctestMemfileAt(nil, 0)
 			case end == 0:
 				f = ctestMemfileAt(fbuf[:1], 0)
-				f.end = f.data
+				f.end = 0
 			default:
 				f = ctestMemfileAt(fbuf[:end], 0)
 			}

@@ -852,8 +852,8 @@ func sub_526950() *C.char { return (*C.char)(MapGen().BuildPrefabNames()) }
 func sub_526A90() { MapGen().FreePrefabNames() }
 
 //export sub_526AA0
-func sub_526AA0(a1 C.int) *C.nox_mapgen_prefabName_t {
-	return (*C.nox_mapgen_prefabName_t)(unsafe.Pointer(MapGen().PrefabNameEntry(int32(a1))))
+func sub_526AA0(a1 C.int) C.uintptr_t {
+	return C.uintptr_t(MapGen().PrefabNameAddr(int32(a1)))
 }
 
 //export nox_xxx_mapGenSetRngSeed_526AB0

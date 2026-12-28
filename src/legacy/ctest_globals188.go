@@ -11,7 +11,11 @@ size_t malloc_usable_size(void* p);
 static unsigned int ctest188_usable(void* p) { return malloc_usable_size(p); }
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 var _ unsafe.Pointer
 
@@ -31,8 +35,10 @@ func ctest_sub_4BD840(a1 unsafe.Pointer) {
 	C.sub_4BD840((*C.nox_audio_voice_t)(a1))
 }
 
-// ctest188Usable is the usable size of the memory that malloc allocated at p, of the size that was
-// asked for.
+// ctest188Usable is the logical size for Go-owned blocks or usable libc size for native fixtures.
 func ctest188Usable(p unsafe.Pointer) uint32 {
+	if sz, ok := alloc.PinnedSize(p); ok {
+		return uint32(sz)
+	}
 	return uint32(C.ctest188_usable(p))
 }

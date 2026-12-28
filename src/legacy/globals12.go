@@ -23,6 +23,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions that allocate and free (with the C heap) buffers, lists of polygon points, wall
@@ -32,11 +33,11 @@ import (
 //export sub_42EDC0
 func sub_42EDC0() {
 	if ptr_5D4594_754088 != nil {
-		C.free(unsafe.Pointer(ptr_5D4594_754088))
+		alloc.FreePinned(unsafe.Pointer(ptr_5D4594_754088))
 		ptr_5D4594_754088 = nil
 	}
 	if ptr_5D4594_754092 != nil {
-		C.free(unsafe.Pointer(ptr_5D4594_754092))
+		alloc.FreePinned(unsafe.Pointer(ptr_5D4594_754092))
 		ptr_5D4594_754092 = nil
 	}
 }
@@ -44,7 +45,7 @@ func sub_42EDC0() {
 //export sub_488BA0
 func sub_488BA0() C.int {
 	if dword_5d4594_1193348 != 0 {
-		C.free(intPtr(C.int(dword_5d4594_1193348)))
+		alloc.FreePinned(intPtr(C.int(dword_5d4594_1193348)))
 	}
 	dword_5d4594_1193348 = 0
 	return 1
@@ -57,15 +58,13 @@ func sub_488B60() C.int {
 }
 
 //export sub_446490
-func sub_446490(a1 C.int) unsafe.Pointer {
+func sub_446490(a1 C.int) {
 	res := dword_5d4594_826036
 	if res != nil {
-		C.free(res)
-		res = intPtr(a1)
+		alloc.FreePinned(res)
 	}
 	dword_5d4594_826036 = nil
 	*memmap.PtrUint32(0x5D4594, 826040+4*uintptr(uint32(a1))) = 0
-	return res
 }
 
 //export sub_410730
@@ -73,7 +72,7 @@ func sub_410730() *C.nox_wall_secret_t {
 	p := (*C.nox_wall_secret_t)(dword_5d4594_251560)
 	for p != nil {
 		next := p.next
-		C.free(unsafe.Pointer(p))
+		alloc.FreePinned(unsafe.Pointer(p))
 		p = next
 	}
 	dword_5d4594_251560 = nil
@@ -81,17 +80,17 @@ func sub_410730() *C.nox_wall_secret_t {
 }
 
 //export sub_4107A0
-func sub_4107A0(lpMem unsafe.Pointer) *C.int {
+func sub_4107A0(lpMem unsafe.Pointer) C.int {
 	res := (*C.int)(dword_5d4594_251560)
 	if res == nil {
-		return nil
+		return 0
 	}
 	var prev *C.int
 	for unsafe.Pointer(res) != lpMem {
 		prev = res
 		res = (*C.int)(intPtr(nox_xxx_wallSecretNext_410790(res)))
 		if res == nil {
-			return nil
+			return 0
 		}
 	}
 	if unsafe.Pointer(res) == dword_5d4594_251560 {
@@ -99,8 +98,8 @@ func sub_4107A0(lpMem unsafe.Pointer) *C.int {
 	} else {
 		*prev = nox_xxx_wallSecretNext_410790(res)
 	}
-	C.free(lpMem)
-	return res
+	alloc.FreePinned(lpMem)
+	return 1
 }
 
 //export sub_500790
@@ -115,7 +114,7 @@ func sub_500790(lpMem unsafe.Pointer) {
 	if lpMem == intPtr(C.int(dword_5d4594_1570272)) {
 		dword_5d4594_1570272 = C.uint32_t(uintptr(unsafe.Pointer(q.next)))
 	}
-	C.free(lpMem)
+	alloc.FreePinned(lpMem)
 }
 
 // journalQuestSet sets the value of the quest a1 (of the type typ when it adds it).
@@ -157,7 +156,7 @@ func sub_485F30() C.int {
 	for i := 0; i < int(int32(dword_5d4594_251572)); i++ {
 		e := &tileEdges()[i]
 		if e.Images != nil {
-			C.free(unsafe.Pointer(e.Images))
+			alloc.FreePinned(unsafe.Pointer(e.Images))
 			e.Images = nil
 		}
 	}

@@ -17,11 +17,6 @@ import (
 // the checks of the strengths of the players, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-var (
-	pairSep1 = internCStr(",\t\r\n")
-	pairSep2 = internCStr(" \t\r\n")
-)
-
 //export sub_4A7C60
 func sub_4A7C60(a1 *C.char) C.int {
 	// Parses the pair (at 1308732 and 1308736) of the words of a1. Whether both are nonzero.
@@ -30,10 +25,11 @@ func sub_4A7C60(a1 *C.char) C.int {
 	}
 	*memmap.PtrUint32(0x5D4594, 1308736) = 0
 	*memmap.PtrUint32(0x5D4594, 1308732) = 0
-	if v := C.strtok(a1, pairSep1); v != nil {
+	var st *byte
+	if v := cStrtok(a1, ",\t\r\n", &st); v != nil {
 		*memmap.PtrUint32(0x5D4594, 1308732) = uint32(C.atoi(v))
 	}
-	if v := C.strtok(nil, pairSep2); v != nil {
+	if v := cStrtok(nil, " \t\r\n", &st); v != nil {
 		*memmap.PtrUint32(0x5D4594, 1308736) = uint32(C.atoi(v))
 	}
 	if memmap.Uint32(0x5D4594, 1308732) != 0 && memmap.Uint32(0x5D4594, 1308736) != 0 {

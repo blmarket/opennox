@@ -535,7 +535,7 @@ func Set_dword_5d4594_3798840(v int) {
 func Set_nox_video_tileBuf_ptr_3798796(v unsafe.Pointer) {
 	nox_video_tileBuf_ptr_3798796 = v
 }
-func Set_nox_video_tileBuf_end_3798844(v unsafe.Pointer) {
+func Set_nox_video_tileBuf_end_3798844(v uintptr) {
 	nox_video_tileBuf_end_3798844 = v
 }
 func Set_func_587000_154940(v unsafe.Pointer) {

@@ -48,7 +48,7 @@ func (legacyXFerHost) CryptFile() *cryptfile.CryptFile {
 }
 
 func (legacyXFerHost) Calloc(n, size uintptr) unsafe.Pointer {
-	return C.calloc(C.size_t(n), C.size_t(size))
+	return alloc.AllocPinned(n, size)
 }
 
 func (legacyXFerHost) HasGameFlag(flag uint32) bool {

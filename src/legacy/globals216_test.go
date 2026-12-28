@@ -93,8 +93,8 @@ func TestHealthManaColorsMaterials(t *testing.T) {
 			}
 			return 0
 		}
-		result := func(v unsafe.Pointer, exp uint32) any {
-			return []any{v == nil, uint32(uintptr(v)) & 0xFF, (uint32(uintptr(v))^exp)>>8 == 0}
+		result := func(v uint32, exp uint32) any {
+			return []any{v == 0, v & 0xFF, (v^exp)>>8 == 0}
 		}
 		last := func(head *server.Modifier) uint32 {
 			if find(head) == 0 {

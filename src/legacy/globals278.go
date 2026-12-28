@@ -1003,9 +1003,9 @@ func nox_things_animate_state_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 	defer func() {
 		if data != nil {
 			for _, state := range data.States {
-				C.free(unsafe.Pointer(state.Frames[0]))
+				alloc.FreePinned(unsafe.Pointer(state.Frames[0]))
 			}
-			C.free(unsafe.Pointer(data))
+			alloc.FreePinned(unsafe.Pointer(data))
 		}
 	}()
 	for {
@@ -1031,7 +1031,7 @@ func nox_things_animate_state_draw_parse(obj *C.nox_thing, f *C.nox_memfile, att
 			offsetIdx = 2
 		}
 		state := &data.States[offsetIdx]
-		C.free(unsafe.Pointer(state.Frames[0]))
+		alloc.FreePinned(unsafe.Pointer(state.Frames[0]))
 		state.Frames[0] = nil
 		v9 := C.int(uintptr(unsafe.Pointer(state)))
 		if nox_xxx_loadVectorAnimated_44B8B0(v9, f) == 0 {

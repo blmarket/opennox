@@ -129,10 +129,13 @@ func TestSmallLegacyFiles290(t *testing.T) {
 	mf := newCmem(t, 32)
 	data := newCmem(t, 16)
 	*(*int32)(data.ptr(0)) = 0
-	*(*uint32)(mf.ptr(8)) = uint32(uintptr(data.ptr(0)))
+	mf.setPtr(0, data)
+	mf.set32(4, 16)
+	mf.set32(8, 0)
+	mf.set32(12, 16)
 	rec("readAudio0=%d adv=%d",
 		ctest290ThingReadAudio(mf.ptr(0), nil),
-		*(*uint32)(mf.ptr(8))-uint32(uintptr(data.ptr(0))))
+		*(*uint32)(mf.ptr(8)))
 
 	// 4. sub_415960 & sub_415DA0
 	wNone, freeNone := alloc.CString16("NoSuchItem")

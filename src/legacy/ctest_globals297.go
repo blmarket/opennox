@@ -12,10 +12,22 @@ extern uint32_t dword_5d4594_815028;
 extern uint32_t dword_5d4594_815032;
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
 
-func ctest_sub_42AC50(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_42AC50((*C.uint8_t)(a1), (*C.size_t)(a2)))
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+func ctest_sub_42AC50(a1 unsafe.Pointer, a2 unsafe.Pointer) []byte {
+	sz := (*C.size_t)(a2)
+	var in []byte
+	if int32(*sz) > 0 && a1 != nil {
+		in = unsafe.Slice((*byte)(a1), *sz)
+	}
+	return sub_42AC50(in, sz)
+}
+func ctest_sub_42A8B0(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_42A8B0((*C.uint8_t)(a1), (*C.int)(a2)))
 }
 func ctest_sub_42ADA0(a1, a2 int32, a3 int16, a4 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_42ADA0(C.int(a1), C.int(a2), C.short(a3), (*C.uint)(a4)))
@@ -42,7 +54,7 @@ func ctest_sub_439D00(a1 unsafe.Pointer, a2 int32, a3 uint32, a4 int32) int32 {
 	return int32(sub_439D00((*C.int)(a1), C.int(a2), C.uint(a3), C.int(a4)))
 }
 func ctest_free297(p unsafe.Pointer) {
-	C.free(p)
+	alloc.FreePinned(p)
 }
 func ctest_sub_43AA70() unsafe.Pointer {
 	return unsafe.Pointer(sub_43AA70())

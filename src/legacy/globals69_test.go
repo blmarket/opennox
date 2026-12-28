@@ -187,7 +187,8 @@ func TestActionsLinksPingsNames(t *testing.T) {
 				m.setPtr(8, mh)
 				mems = append(mems, m)
 			}
-			ret = []any{ctest_sub_425B60(team.ptr(0), int32(r.IntN(4))) == mh.ptr(0)}
+			ctest_sub_425B60(team.ptr(0), int32(r.IntN(4)))
+			ret = []any{true}
 			// (The team removed of its list, and freed, or not.)
 			removed := parent.u32(0) == uint32(parent.addr(0))
 			var left []any

@@ -500,7 +500,7 @@ func (c *Client) nox_xxx_tileInitBuf_430DB0(width, height int) {
 	sz := c.tiles.dword_5d4594_3798804 * (2 * common.GridStep) * c.tiles.dword_5d4594_3798816
 	c.tiles.noxTileBuf, c.tiles.noxTileBufFree = alloc.Make([]uint16{}, sz/2)
 	legacy.Set_nox_video_tileBuf_ptr_3798796(unsafe.Pointer(&c.tiles.noxTileBuf[0]))
-	legacy.Set_nox_video_tileBuf_end_3798844(unsafe.Add(unsafe.Pointer(&c.tiles.noxTileBuf[0]), sz)) //pointeraudit:ignore C requires the one-past-end address of the tile buffer.
+	legacy.Set_nox_video_tileBuf_end_3798844(uintptr(unsafe.Pointer(&c.tiles.noxTileBuf[0])) + uintptr(sz))
 
 	if c.tiles.lightsOutBuf == nil {
 		c.tiles.lightsOutBuf = newTileLights()
@@ -508,6 +508,8 @@ func (c *Client) nox_xxx_tileInitBuf_430DB0(width, height int) {
 }
 
 func (c *Client) nox_video_freeFloorBuffer_430EC0() {
+	legacy.Set_nox_video_tileBuf_ptr_3798796(nil)
+	legacy.Set_nox_video_tileBuf_end_3798844(0)
 	if c.tiles.noxTileBuf != nil {
 		c.tiles.noxTileBufFree()
 		c.tiles.noxTileBuf = nil

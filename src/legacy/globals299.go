@@ -789,9 +789,9 @@ func nox_xxx_cliSummonOnDieOrBanish_4C3140(a1 C.int, a2 unsafe.Pointer) {
 }
 
 func sub_4C3390() C.int {
-	cs := C.CString("VoteInProgress")
+	cs, free_cs := cStr("VoteInProgress")
 	img := nox_xxx_gLoadImg_42F970(cs)
-	C.free(unsafe.Pointer(cs))
+	free_cs()
 	*memmap.PtrUint32(0x5D4594, 1321220) = uint32(uintptr(unsafe.Pointer(img)))
 	w := nox_window_new(nil, 136, nox_win_width-50, nox_win_height/2-100, 50, 50, nil)
 	dword_5d4594_1321216 = C.uint32_t(uintptr(unsafe.Pointer(w)))
@@ -811,9 +811,9 @@ func sub_4C35B0(a1 C.int) C.int {
 		nox_window_set_hidden(w, 1)
 	} else {
 		sub_4C3620()
-		cs := C.CString("nox.cfg")
+		cs, free_cs := cStr("nox.cfg")
 		nox_common_writecfgfile(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		nox_window_set_hidden(w, 1)
 		sub_472280()
 		sub_4ADA40()

@@ -19,7 +19,6 @@ extern uint32_t dword_5d4594_3798824;
 extern uint32_t dword_5d4594_3798808;
 extern uint32_t nox_xxx_waypointCounterMB_587000_154948;
 extern void* nox_video_tileBuf_ptr_3798796;
-extern void* nox_video_tileBuf_end_3798844;
 extern uint32_t dword_5d4594_3798804;
 extern uint32_t dword_5d4594_3798840;
 extern uint32_t dword_5d4594_3798836;
@@ -143,7 +142,7 @@ func sub_476AE0(vp *C.nox_draw_viewport_t, dr *C.nox_drawable) unsafe.Pointer {
 
 func currentTilePixels() tilePixels {
 	base := nox_video_tileBuf_ptr_3798796
-	size := uintptr(nox_video_tileBuf_end_3798844) - uintptr(base)
+	size := nox_video_tileBuf_end_3798844 - uintptr(base)
 	return unsafe.Slice((*byte)(base), size)
 }
 

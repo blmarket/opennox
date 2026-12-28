@@ -16,13 +16,17 @@ extern unsigned int dword_5d4594_2650652;
 int sub_57CDB0(int2* a1, float* a2, float2* a3);
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 func ctest_prot_freeList(headPtr uint32) {
 	p := (*C.nox_protection_t)(intPtr(C.int(headPtr)))
 	for p != nil {
 		nxt := p.next
-		C.free(unsafe.Pointer(p))
+		alloc.FreePinned(unsafe.Pointer(p))
 		p = nxt
 	}
 }

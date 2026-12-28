@@ -80,6 +80,6 @@ func ctest_sub_4B5CD0() int32 {
 	return int32(C.sub_4B5CD0())
 }
 
-func ctest_nox_xxx_guiServerOptionsHide_4597E0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_guiServerOptionsHide_4597E0(C.int(a1)))
+func ctest_nox_xxx_guiServerOptionsHide_4597E0(a1 int32) {
+	C.nox_xxx_guiServerOptionsHide_4597E0(C.int(a1))
 }

@@ -9,7 +9,11 @@ extern uint32_t dword_5d4594_1045432;
 extern uint32_t dword_5d4594_1045436;
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // Functions of the frees of the sounds (of their stops, of their sample cache and of their free
 // list), of the news of the audio sample caches, and of the frees of the tables of the images of
@@ -55,12 +59,9 @@ func sub_4BD340(a1, a2, a3, a4 C.int) *C.nox_audio_sample_cache_t {
 }
 
 //export sub_44C7B0
-func sub_44C7B0(a1 C.int) unsafe.Pointer {
+func sub_44C7B0(a1 C.int) {
 	// Frees the images of the 55 rows (of 66 words) at 52 of the record a1: of their words 0 to
-	// 53, their tables of the images at 4 (nox_xxx_draw_44C780), and themselves, if any. Its
-	// result is the last one (of the word 53 of the last row, freed), or none.
-	// (Of the words 0, 1 to 26 and 27 to 53 of the rows, in their order: the C code keeps the last
-	// one of the words 27 to 53, the last one of all.)
+	// 53, their tables of the images at 4 (nox_xxx_draw_44C780), and themselves, if any.
 	type drawItem struct {
 		_      uint32
 		Images drawImageTable
@@ -73,16 +74,14 @@ func sub_44C7B0(a1 C.int) unsafe.Pointer {
 		_    [52]byte
 		Rows [55]row245
 	}
-	var result *drawItem
 	tbl := (*table245)(intPtr(a1))
 	for v2 := range tbl.Rows {
 		for i := range tbl.Rows[v2].Items {
-			result = tbl.Rows[v2].Items[i]
-			if result != nil {
-				freeDrawImages(&result.Images)
-				C.free(unsafe.Pointer(result))
+			item := tbl.Rows[v2].Items[i]
+			if item != nil {
+				freeDrawImages(&item.Images)
+				alloc.FreePinned(unsafe.Pointer(item))
 			}
 		}
 	}
-	return unsafe.Pointer(result)
 }

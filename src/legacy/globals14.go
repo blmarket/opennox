@@ -30,6 +30,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions that free polygons, protections, buffers of fonts and lists of dialogs, allocate
@@ -51,7 +52,7 @@ func sub_56F3B0() *C.uint32_t {
 	p := (*C.nox_protection_t)(intPtr(C.int(dword_5d4594_2516344)))
 	for p != nil {
 		next := p.next
-		C.free(unsafe.Pointer(p))
+		alloc.FreePinned(unsafe.Pointer(p))
 		p = next
 	}
 	dword_5d4594_2516328 = 0
@@ -82,39 +83,33 @@ func sub_56F510(a1 C.int) C.int {
 	dword_5d4594_2516328 ^= p.key
 	*memmap.PtrUint16(0x587000, 311204)--
 	dword_5d4594_2516328 ^= p.value
-	C.free(unsafe.Pointer(p))
+	alloc.FreePinned(unsafe.Pointer(p))
 	return 1
 }
 
 //export sub_4289D0
-func sub_4289D0(a1 *unsafe.Pointer) unsafe.Pointer {
-	// Frees the buffers (at 134 to 144) of a font.
-	type fontBufs14 struct {
+func sub_4289D0(a1 *unsafe.Pointer) {
+	// Frees the score report columns (at 134 to 144).
+	type scoreReportBufs14 struct {
 		_    [134 * 4]byte
 		Arr  uint32
 		Bufs [10]uint32
 	}
-	f := (*fontBufs14)(unsafe.Pointer(a1))
+	f := (*scoreReportBufs14)(unsafe.Pointer(a1))
 	if arr := intPtr(C.int(f.Arr)); arr != nil {
 		for i := uint32(0); i < uint32(dword_5d4594_741332); i++ {
-			C.free(unsafe.Slice((*unsafe.Pointer)(arr), uint32(dword_5d4594_741332))[i])
+			alloc.FreePinned(unsafe.Slice((*unsafe.Pointer)(arr), uint32(dword_5d4594_741332))[i])
 			unsafe.Slice((*uint32)(arr), uint32(dword_5d4594_741332))[i] = 0
 		}
-		C.free(arr)
+		alloc.FreePinned(arr)
 		f.Arr = 0
 	}
-	for _, i := range []int{0, 9, 1, 2, 3, 4, 5, 6, 7} {
+	for _, i := range []int{0, 9, 1, 2, 3, 4, 5, 6, 7, 8} {
 		if p := intPtr(C.int(f.Bufs[i])); p != nil {
-			C.free(p)
+			alloc.FreePinned(p)
 			f.Bufs[i] = 0
 		}
 	}
-	res := intPtr(C.int(f.Bufs[8]))
-	if res != nil {
-		C.free(res)
-		f.Bufs[8] = 0
-	}
-	return res
 }
 
 //export sub_5009B0
@@ -135,7 +130,7 @@ func sub_5009B0(a1 *C.char) C.uint {
 }
 
 //export sub_5007E0
-func sub_5007E0(a1 *C.char) *C.char {
+func sub_5007E0(a1 *C.char) {
 	// Deletes the journal quests of the name a1, which may have a '*': "*:*" for all of them, and
 	// one at the end, at the start, or after the ':' to match the rest of the name.
 	sub_5009B0(a1)
@@ -146,14 +141,13 @@ func sub_5007E0(a1 *C.char) *C.char {
 		if res != nil {
 			sub_500790(unsafe.Pointer(res))
 		}
-		return res
+		return
 	}
 	head := func() *C.nox_journalQuest_t {
 		return (*C.nox_journalQuest_t)(intPtr(C.int(dword_5d4594_1570272)))
 	}
 	v3 := uint32(C.strlen(buf)) + 1
 	bufS := unsafe.Slice(buf, int(v3))
-	var res unsafe.Pointer
 	switch {
 	case C.GoString(buf) == "*:*":
 		for q := head(); q != nil; {
@@ -164,9 +158,7 @@ func sub_5007E0(a1 *C.char) *C.char {
 	case star == &bufS[int(v3)-2]:
 		for q := head(); q != nil; {
 			next := q.next
-			r := nox_strnicmp(&q.name[0], buf, C.int(v3-2))
-			res = intPtr(r)
-			if r == 0 {
+			if nox_strnicmp(&q.name[0], buf, C.int(v3-2)) == 0 {
 				sub_500790(unsafe.Pointer(q))
 			}
 			q = next
@@ -174,7 +166,6 @@ func sub_5007E0(a1 *C.char) *C.char {
 	case star == buf:
 		for q := head(); q != nil; {
 			next := q.next
-			res = nil
 			if s := C.strstr(&q.name[0], &bufS[1]); s != nil {
 				if v3-2 == uint32(C.strlen(s)) {
 					sub_500790(unsafe.Pointer(q))
@@ -189,14 +180,9 @@ func sub_5007E0(a1 *C.char) *C.char {
 		v14 := int(uintptr(unsafe.Pointer(colon)) - uintptr(unsafe.Pointer(buf)))
 		for q := head(); q != nil; {
 			next := q.next
-			r := nox_strnicmp(&q.name[0], buf, C.int(v14+1))
-			res = intPtr(r)
-			if r == 0 {
-				s := C.strstr(&q.name[v14+2], rest)
-				res = unsafe.Pointer(s)
-				if s != nil {
+			if nox_strnicmp(&q.name[0], buf, C.int(v14+1)) == 0 {
+				if s := C.strstr(&q.name[v14+2], rest); s != nil {
 					v16 := uint32(C.strlen(s)) + 1
-					res = intPtr(C.int(v13 - 1))
 					if v13-1 == v16-1 {
 						sub_500790(unsafe.Pointer(q))
 					}
@@ -205,7 +191,6 @@ func sub_5007E0(a1 *C.char) *C.char {
 			q = next
 		}
 	}
-	return (*C.char)(res)
 }
 
 //export sub_41F4B0
@@ -220,9 +205,9 @@ func sub_41F4B0() C.int {
 		node := (*dialogListNode14)(p)
 		next := intPtr(C.int(node.Next))
 		if b := intPtr(C.int(node.Buf)); b != nil {
-			C.free(b)
+			alloc.FreePinned(b)
 		}
-		C.free(p)
+		alloc.FreePinned(p)
 		p = next
 	}
 	dword_5d4594_531648 = 0
@@ -258,9 +243,9 @@ func sub_41EC30() C.int {
 			item := (*dialogItem14)(it)
 			next := intPtr(C.int(item.Next))
 			if b := intPtr(C.int(item.Buf)); b != nil {
-				C.free(b)
+				alloc.FreePinned(b)
 			}
-			C.free(it)
+			alloc.FreePinned(it)
 			it = next
 		}
 		p.Head = 0

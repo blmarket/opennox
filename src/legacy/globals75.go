@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -41,16 +42,14 @@ func sub_41B3E0(a1 C.int) C.int {
 	return bool2Cint(uint32(obj.TypeInd) != id)
 }
 
-// listFree removes the items of the list, and frees them; it is the first item.
-func listFree(list unsafe.Pointer) unsafe.Pointer {
-	first := listNext(list)
-	for it := first; it != nil; {
+// listFree removes the items of the list, and frees them.
+func listFree(list unsafe.Pointer) {
+	for it := listNext(list); it != nil; {
 		next := listNext(it)
 		nox_common_list_remove_425920(it)
-		C.free(it)
+		alloc.FreePinned(it)
 		it = next
 	}
-	return first
 }
 
 //export sub_4D11D0
@@ -59,8 +58,8 @@ func sub_4D11D0() {
 }
 
 //export sub_57ADF0
-func sub_57ADF0(a1 *C.int) *C.int {
-	return (*C.int)(listFree(unsafe.Pointer(a1)))
+func sub_57ADF0(a1 *C.int) {
+	listFree(unsafe.Pointer(a1))
 }
 
 // keyValue is the value (at 0) of the key a1 (at 8) of the table (of 12 bytes, ending in none) at

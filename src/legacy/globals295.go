@@ -165,9 +165,9 @@ func nox_xxx_updateObjectsVelocity_5118A0(step C.float) C.int {
 			{2386616, "LargeBlueFlameCleanse"},
 		}
 		for _, n := range names {
-			cs := C.CString(n.name)
+			cs, free_cs := cStr(n.name)
 			*memmap.PtrUint32(0x5D4594, n.off) = objectTypeIndByIDC(cs)
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 		}
 	}
 	for i := sub_537740(); i != 0; i = sub_537750(i) {
@@ -331,9 +331,9 @@ func sub_516D00(a1p *C.nox_object_t) C.uint {
 
 func nox_xxx_loadMonsterBin_517010() C.int {
 	nox_monsterBin_head_2386924 = nil
-	cs := C.CString("monster.bin")
+	cs, free_cs := cStr("monster.bin")
 	v1 := nox_binfile_open_408CC0(cs, 0)
-	C.free(unsafe.Pointer(cs))
+	free_cs()
 	if v1 == nil {
 		return 0
 	}
@@ -358,14 +358,14 @@ func nox_xxx_servParseMonsterDef_517170(a1 *C.FILE, a2 *C.char) C.int {
 	v10, free10 := alloc.New([256]C.char{})
 	defer free10()
 	p10u := (*C.uint8_t)(unsafe.Pointer(&v10[0]))
-	csEnd := C.CString("END")
-	defer C.free(unsafe.Pointer(csEnd))
-	csArena := C.CString("ARENA")
-	defer C.free(unsafe.Pointer(csArena))
-	csSolo := C.CString("SOLO")
-	defer C.free(unsafe.Pointer(csSolo))
-	csNull := C.CString("NULL")
-	defer C.free(unsafe.Pointer(csNull))
+	csEnd, free_csEnd := cStr("END")
+	defer free_csEnd()
+	csArena, free_csArena := cStr("ARENA")
+	defer free_csArena()
+	csSolo, free_csSolo := cStr("SOLO")
+	defer free_csSolo()
+	csNull, free_csNull := cStr("NULL")
+	defer free_csNull()
 
 	for {
 		if nox_xxx_readStr_517090(a1, p10u) == 0 || nox_strcmpi(csEnd, &v10[0]) == 0 {
@@ -399,7 +399,7 @@ func nox_xxx_servParseMonsterDef_517170(a1 *C.FILE, a2 *C.char) C.int {
 			v4Off += 12
 		}
 		if memmap.Uint32(0x587000, v4Off) == 0 {
-			C.free(p3)
+			alloc.FreePinned(p3)
 			return 0
 		}
 		v6 := unsafe.Pointer(&unsafe.Slice((*byte)(p3), unsafe.Sizeof(*v3))[memmap.Uint32(0x587000, v4Off+8)])
@@ -767,9 +767,9 @@ func nox_xxx_netSendObjects2Plr_519410(a1p, a2p *C.nox_object_t) C.char {
 
 func nox_xxx_spawnHecubahQuest_51A5A0(a1 *C.int) {
 	p1 := unsafe.Pointer(a1)
-	csH := C.CString("Hecubah")
+	csH, free_csH := cStr("Hecubah")
 	v1 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csH))
-	C.free(unsafe.Pointer(csH))
+	free_csH()
 	v16 := float32(sub_4E40F0())
 	if v1 != nil {
 		v2 := AsObjectP(v1).UpdateData
@@ -802,15 +802,15 @@ func nox_xxx_spawnHecubahQuest_51A5A0(a1 *C.int) {
 		asMonsterUpdate(v2).Field444 = 0x20000000
 		asMonsterUpdate(v2).Field388 = 0x40000000
 		asMonsterUpdate(v2).Field415 = 0x40000000
-		csS := C.CString("HecubahQuestSkill")
+		csS, free_csS := cStr("HecubahQuestSkill")
 		nox_xxx_gamedataGetFloat_419D40(csS)
-		C.free(unsafe.Pointer(csS))
+		free_csS()
 		asMonsterUpdate(v2).Field330 = math.Float32frombits(1062836634)
 		pos := (*C.float2)(p1)
 		nox_xxx_createAt_4DAA50((*C.nox_object_t)(v1), nil, pos.field_0, pos.field_4)
-		csR := C.CString("RewardMarker")
+		csR, free_csR := cStr("RewardMarker")
 		v7 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csR))
-		C.free(unsafe.Pointer(csR))
+		free_csR()
 		if v7 != nil {
 			for k := 0; k < 4; k++ {
 				st := nox_game_getQuestStage_4E3CC0()
@@ -826,9 +826,9 @@ func nox_xxx_spawnHecubahQuest_51A5A0(a1 *C.int) {
 
 func nox_xxx_spawnNecroQuest_51A7A0(a1 *C.int) {
 	p1 := unsafe.Pointer(a1)
-	csN := C.CString("Necromancer")
+	csN, free_csN := cStr("Necromancer")
 	v1 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csN))
-	C.free(unsafe.Pointer(csN))
+	free_csN()
 	v10 := float32(sub_4E40F0())
 	if v1 != nil {
 		v2 := AsObjectP(v1).UpdateData
@@ -862,9 +862,9 @@ func nox_xxx_spawnNecroQuest_51A7A0(a1 *C.int) {
 		asMonsterUpdate(v2).Field415 = 0x40000000
 		pos := (*C.float2)(p1)
 		nox_xxx_createAt_4DAA50((*C.nox_object_t)(v1), nil, pos.field_0, pos.field_4)
-		csR := C.CString("RewardMarker")
+		csR, free_csR := cStr("RewardMarker")
 		v7 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csR))
-		C.free(unsafe.Pointer(csR))
+		free_csR()
 		if v7 != nil {
 			st := nox_game_getQuestStage_4E3CC0()
 			rew := unsafe.Pointer(nox_server_rewardgen_activateMarker_4F0720(C.int(uintptr(v7)), C.uint(st+2)))

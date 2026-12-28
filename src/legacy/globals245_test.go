@@ -337,17 +337,10 @@ func TestSoundsFreesCachesDrawRecords(t *testing.T) {
 					pick(i)
 				}
 			}
-			p := ctest_sub_44C7B0(d.addr(0))
-			// The slot of the image of the result (freed), -1 for none.
-			slot := -2
-			if p == nil {
-				slot = -1
-			} else if i, ok := ptrs[uint32(uintptr(p))]; ok {
-				slot = i
-			}
-			ret = []any{slot, len(ptrs)}
+			ctest_sub_44C7B0(d.addr(0))
+			ret = []any{len(ptrs)}
 		}
 		res = append(res, ret)
 	}
-	require.Equal(t, "5883954c4478310adfc464cb9479831343b20c90", hashResults(res...))
+	require.Equal(t, "ab30358c0c6b468e24916914256ec71046b971b6", hashResults(res...))
 }

@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
 
@@ -83,7 +84,7 @@ func sub_4872C0(lpMem *C.nox_audio_channel_t) {
 	if v2 < 0 {
 		lpMem.field_20.field_16 = 0
 	}
-	C.free(unsafe.Pointer(lpMem))
+	alloc.FreePinned(unsafe.Pointer(lpMem))
 }
 
 //export sub_452490

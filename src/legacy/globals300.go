@@ -77,9 +77,9 @@ func nox_xxx_drawObject_4C4770_draw(vp *C.nox_draw_viewport_t, dr *C.nox_drawabl
 	v53 := int32(0)
 	v54 := int32(0)
 	if dword_5d4594_1321520 == 0 {
-		cs := C.CString("Ghost")
+		cs, free_cs := cStr("Ghost")
 		dword_5d4594_1321520 = C.uint32_t(nox_xxx_getTTByNameSpriteMB_44CFC0(cs))
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 	}
 	if uint8(AsDrawableP(a2).ObjClass)&4 != 0 {
 		netCode := AsDrawableP(a2).NetCode32
@@ -581,9 +581,9 @@ func sub_4CB880() C.int {
 //export sub_4CBB70
 func sub_4CBB70() C.int {
 	sub_4CBD30()
-	cs := C.CString("nox.cfg")
+	cs, free_cs := cStr("nox.cfg")
 	nox_common_writecfgfile(cs)
-	C.free(unsafe.Pointer(cs))
+	free_cs()
 	nox_wnd_xxx_1522608.state = C.NOX_GUI_ANIM_OUT
 	sub_43BE40(2)
 	nox_xxx_clientPlaySoundSpecial_452D80(923, 100)

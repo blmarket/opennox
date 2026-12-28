@@ -595,7 +595,7 @@ func nox_xxx_wndEditProcPre_488710(a1 C.int, a2 C.uint, a3 *C.wchar2_t, a4 C.int
 	}
 	if a2 == 2 {
 		nox_xxx_windowDestroyMB_46C4E0(v3.field_1048)
-		C.free(unsafe.Pointer(v3))
+		alloc.FreePinned(unsafe.Pointer(v3))
 		return 0
 	}
 	if a2 != 23 {

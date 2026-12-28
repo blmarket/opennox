@@ -8,6 +8,7 @@ import "C"
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/legacy/common/ccall"
 )
 
@@ -22,7 +23,7 @@ func sub_4BD280(a1, a2 C.int) *C.uint32_t {
 	// none if the allocation fails (of the size of 32 bits).
 	v2 := int(a2 + 4)
 	sz := uint32(int(a1)*v2 + 4)
-	result := C.calloc(1, C.size_t(sz))
+	result := alloc.AllocPinned(1, uintptr(sz))
 	if result != nil {
 		buf := unsafe.Slice((*byte)(result), sz)
 		off := 4
@@ -47,7 +48,7 @@ func sub_4BD280(a1, a2 C.int) *C.uint32_t {
 //export sub_4BD2D0
 func sub_4BD2D0(lpMem unsafe.Pointer) {
 	// Frees the free list.
-	C.free(lpMem)
+	alloc.FreePinned(lpMem)
 }
 
 //export sub_4BD7A0
@@ -55,7 +56,7 @@ func sub_4BD7A0(lpMem *C.nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
 	ccall.CallVoidPtr((*audioVoiceVtable)(lpMem.field_172).Free, p)
-	C.free(p)
+	alloc.FreePinned(p)
 }
 
 //export sub_4BD840

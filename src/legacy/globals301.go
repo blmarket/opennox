@@ -710,9 +710,9 @@ func sub_465DE0(a1 C.int) C.int {
 func nox_xxx_wndCreateInventoryMB_465E00() C.int {
 	nox_xxx_inventoryLoadImages_467050()
 	nox_xxx_inventoryNameSignInit_4671E0()
-	csSmall := C.CString("small")
+	csSmall, free_csSmall := cStr("small")
 	dword_5d4594_1063636 = C.uint32_t(uintptr(unsafe.Pointer(nox_xxx_guiFontPtrByName_43F360(csSmall))))
-	C.free(unsafe.Pointer(csSmall))
+	free_csSmall()
 	*memmap.PtrUint32(0x5D4594, 1049732) = 0
 	*memmap.PtrUint32(0x5D4594, 1049736) = 0
 	*memmap.PtrUint32(0x5D4594, 1049740) = uint32(nox_win_width)
@@ -750,13 +750,13 @@ func nox_xxx_wndCreateInventoryMB_465E00() C.int {
 		return 0
 	}
 	nox_window_set_all_funcs(nox_win_unk5, (*[0]byte)(C.nox_xxx_inventoryWndProc_464BB0), (*[0]byte)(C.nox_xxx_inventoryDrawProc_466580), nil)
-	csCW := C.CString("CurrentWeapon")
+	csCW, free_csCW := cStr("CurrentWeapon")
 	v3 := nox_xxx_gLoadImg_42F970(csCW)
-	C.free(unsafe.Pointer(csCW))
+	free_csCW()
 	nox_xxx_wndSetIcon_46AE60(C.int(uintptr(unsafe.Pointer(nox_win_unk5))), C.int(uintptr(unsafe.Pointer(v3))))
-	csCWL := C.CString("CurrentWeaponLit")
+	csCWL, free_csCWL := cStr("CurrentWeaponLit")
 	v4 := nox_xxx_gLoadImg_42F970(csCWL)
-	C.free(unsafe.Pointer(csCWL))
+	free_csCWL()
 	nox_xxx_wndSetIconLit_46AEA0(C.int(uintptr(unsafe.Pointer(nox_win_unk5))), C.int(uintptr(unsafe.Pointer(v4))))
 	nox_xxx_wndSetOffsetMB_46AE40(C.int(uintptr(unsafe.Pointer(nox_win_unk5))), -1, 0)
 	nox_win_init_cur_weapon(nox_win_unk5, 24, 51, 53, 53)
@@ -767,9 +767,9 @@ func nox_xxx_wndCreateInventoryMB_465E00() C.int {
 	C.memset(unsafe.Pointer(&nox_client_inventory_grid_1050020[0]), 0, C.sizeof_nox_inventory_cell_t*C.NOX_INVENTORY_CELLS_MAX)
 
 	lookupTT := func(name string) C.int {
-		cs := C.CString(name)
+		cs, free_cs := cStr(name)
 		r := nox_xxx_getTTByNameSpriteMB_44CFC0(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		return C.int(r)
 	}
 	if dword_5d4594_1062560 == 0 {

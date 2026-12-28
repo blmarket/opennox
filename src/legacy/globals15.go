@@ -152,7 +152,7 @@ func sub_49AEA0() C.int {
 		nox_alloc_pixelSpan_1301844 = nil
 	}
 	if dword_5d4594_1301848 != 0 {
-		C.free(intPtr(C.int(dword_5d4594_1301848)))
+		alloc.FreePinned(intPtr(C.int(dword_5d4594_1301848)))
 		dword_5d4594_1301848 = 0
 	}
 	return 1

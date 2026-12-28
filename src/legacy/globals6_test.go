@@ -151,7 +151,7 @@ func TestGame3To5Arrays(t *testing.T) {
 		}
 	}
 	for _, a := range []int32{-1, 0, 1, 5} {
-		require.Equal(t, uint32(64*a), uint32(uintptr(ctest_sub_526AA0(a)))-uint32(m.addr(0)))
+		require.Equal(t, uint32(64*a), uint32(ctest_sub_526AA0(a))-uint32(m.addr(0)))
 	}
 	require.Equal(t, "2a10111f937b71de80551462e54187a39f1d5738", hashResults(res...))
 }

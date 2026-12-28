@@ -266,14 +266,13 @@ func (m *MapIO) RWMapInfo() int {
 }
 
 // FreeMapIntro implements sub_505060.
-func (m *MapIO) FreeMapIntro() unsafe.Pointer {
+func (m *MapIO) FreeMapIntro() {
 	ptr := m.h.MapIntroBufPtr()
 	res := *ptr
 	if res != nil {
 		m.h.Free(res)
 		*ptr = nil
 	}
-	return res
 }
 
 // RWMapIntro implements nox_server_mapRWMapIntro_505080.

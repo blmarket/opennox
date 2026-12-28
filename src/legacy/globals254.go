@@ -13,6 +13,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 type tileDefRaw254 struct {
@@ -112,27 +113,25 @@ func nox_thing_read_floor_485B30(f *nox_memfile, a2 *C.char) C.int {
 	if v7 == count {
 		return 0
 	}
-	type floorDims254 struct {
-		A, B, C uint8
-	}
 	memfileAdvance(f, 12)
-	dims := (*floorDims254)(memfileAdvance(f, 4))
+	var dims [4]byte
+	memfileReadPadded(f, dims[:])
 	// (The type of the indexes is the first size, or the one of the image of -1 before: the bags
 	// do not read it.)
-	typ := C.char(dims.A)
-	cnt := int(dims.A) * int(dims.B) * int(dims.C)
-	data := C.calloc(C.size_t(cnt), 4)
+	typ := C.char(dims[0])
+	cnt := int(dims[0]) * int(dims[1]) * int(dims[2])
+	data := alloc.AllocPinned(uintptr(cnt), 4)
 	(*tileDefRaw254)(unsafe.Pointer(&nox_tile_defs_arr[v7])).Data32 = uint32(uintptr(data))
 	if data == nil && cnt != 0 {
 		return 0
 	}
 	images := unsafe.Slice((*uint32)(data), cnt)
 	for i := 0; i < cnt; i++ {
-		v13 := *(*int32)(memfileAdvance(f, 4))
+		v13 := int32(nox_memfile_read_i32(f))
 		*a2 = C.char(memmap.Uint8(0x5D4594, 1193192))
 		if v13 == -1 {
-			typ = *(*C.char)(memfileAdvance(f, 1))
-			v23 := *(*uint8)(memfileAdvance(f, 1))
+			typ = C.char(nox_memfile_read_u8(f))
+			v23 := uint8(nox_memfile_read_u8(f))
 			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v23), f)
 			endCStr(a2, int(v23))
 		}
@@ -165,22 +164,16 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 	if v7 == count {
 		return 0
 	}
-	type edgeHeader254 struct {
-		Count uint8
-		_     uint8
-		Flag  uint8
-		DimA  uint8
-		DimB  uint8
-	}
 	memfileAdvance(f, 9)
-	hdr := (*edgeHeader254)(memfileAdvance(f, 3))
-	v25 := uint32(hdr.Count)
-	if hdr.Flag == 1 {
+	v25 := uint32(nox_memfile_read_u8(f))
+	memfileAdvance(f, 1)
+	if nox_memfile_read_u8(f) == 1 {
 		return 0
 	}
-	memfileAdvance(f, 2)
-	v14 := int32(2 * v25 * uint32(int32(hdr.DimA)+int32(hdr.DimB)))
-	result := C.calloc(C.size_t(v14), 5)
+	dimA := int32(nox_memfile_read_u8(f))
+	dimB := int32(nox_memfile_read_u8(f))
+	v14 := int32(2 * v25 * uint32(dimA+dimB))
+	result := alloc.AllocPinned(uintptr(uint32(v14)), 5)
 
 	tileEdges()[v7].Images = (*uint32)(result)
 	if result == nil {
@@ -191,17 +184,17 @@ func nox_thing_read_edge_485D40(f *nox_memfile, a2 *C.char) C.int {
 	images := unsafe.Slice((*uint32)(result), v14)
 	typ := C.char(v25)
 	for i := int32(0); i < v14; i++ {
-		v17 := *(*int32)(memfileAdvance(f, 4))
+		v17 := int32(nox_memfile_read_i32(f))
 		*a2 = C.char(memmap.Uint8(0x5D4594, 1193196))
 		if v17 == -1 {
-			typ = *(*C.char)(memfileAdvance(f, 1))
-			v27 := *(*uint8)(memfileAdvance(f, 1))
+			typ = C.char(nox_memfile_read_u8(f))
+			v27 := uint8(nox_memfile_read_u8(f))
 			nox_memfile_read(unsafe.Pointer(a2), 1, C.int(v27), f)
 			endCStr(a2, int(v27))
 		}
 		images[i] = uint32(uintptr(unsafe.Pointer(nox_xxx_readImgMB_42FAA0(C.int(v17), typ, a2))))
 	}
-	return bool2Cint(*(*int32)(memfileAdvance(f, 4)) == 0x454E4420) // "END "
+	return bool2Cint(int32(nox_memfile_read_i32(f)) == 0x454E4420) // "END "
 }
 
 //export nox_things_cond_animate_draw_parse
@@ -222,12 +215,12 @@ func nox_things_cond_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_val
 		nox_memfile_read(unsafe.Pointer(attr_value), 1, C.int(v26), f)
 		endCStr(attr_value, int(v26))
 		p.kind[i] = C.uint32_t(get_animation_kind_id_44B4C0(attr_value))
-		p.images[i] = (**C.nox_video_bag_image_t)(C.calloc(C.size_t(p.count[i]), C.size_t(unsafe.Sizeof(*p.images[i]))))
+		p.images[i] = (**C.nox_video_bag_image_t)(alloc.AllocPinned(uintptr(p.count[i]), unsafe.Sizeof(*p.images[i])))
 		if p.images[i] == nil {
 			for _, images := range p.images[:i] {
-				C.free(unsafe.Pointer(images)) //pointeraudit:ignore This is the allocation returned by calloc, selected from an array of pointers.
+				alloc.FreePinned(unsafe.Pointer(images))
 			}
-			C.free(unsafe.Pointer(p))
+			alloc.FreePinned(unsafe.Pointer(p))
 			return false
 		}
 		images := unsafe.Slice(p.images[i], p.count[i])
@@ -243,8 +236,7 @@ func nox_things_cond_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_val
 			images[v28] = nox_xxx_readImgMB_42FAA0(C.int(v16), typ, attr_value)
 		}
 	}
-	obj.field_5c = unsafe.Pointer(p)
-	obj.draw_func = (*[0]byte)(C.nox_thing_cond_animate_draw)
+	setNativeThingDraw(obj, unsafe.Pointer(C.nox_thing_cond_animate_draw), unsafe.Pointer(p))
 	obj.field_60 = 0
 	return true
 }
@@ -271,7 +263,7 @@ func nox_xxx_loadVectorAnimated_44BC50(a1 C.int, f *nox_memfile) C.int {
 		if dir == 4 {
 			continue
 		}
-		p := C.calloc(C.size_t(anim.Cnt40), 4)
+		p := alloc.AllocPinned(uintptr(anim.Cnt40), 4)
 		anim.Frames[dir] = uint32(uintptr(p))
 		if p == nil {
 			return 0

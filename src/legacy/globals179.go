@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of the copies of the texts of the strings, and the checksums of the items, ported to
@@ -28,10 +29,10 @@ func sub_428540(a1 C.int, a2 *C.char, a3 C.int) C.uint {
 	// one), and sets the count (at 741308) to a3. It is the count of the bytes copied.
 	rec := (*textBufRec179)(intPtr(a1))
 	if old := intPtr(C.int(rec.Text)); old != nil {
-		C.free(old)
+		alloc.FreePinned(old)
 		rec.Text = 0
 	}
-	buf := C.calloc(C.size_t(a3), 2)
+	buf := alloc.AllocPinned(uintptr(uint32(a3)), 2)
 	rec.Text = uint32(uintptr(buf))
 	var result uint32
 	if n := uint32(2 * a3); n != 0 {

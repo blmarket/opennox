@@ -208,17 +208,18 @@ func sub_5361B0(a1 *C.char, a2 C.int) *C.char {
 	p2 := intPtr(a2)
 	staff := (*staffUseData267)(p2)
 	staff.Field0 = 1
-	result := C.strtok(a1, space)
+	var st *byte
+	result := cStrtok(a1, " ", &st)
 	if result != nil {
 		v3 := uint8(C.atoi(result))
 		(*mapWeaponUse)(p2).Limit = v3
 		(*mapWeaponUse)(p2).Current = v3
 		(*mapWeaponUse)(p2).Value = int32(100)
-		result = C.strtok(nil, space)
+		result = cStrtok(nil, " ", &st)
 		if result != nil {
 			v4 := float64(gameFPS())
 			staff.Delay = uint32(int64(v4 / float64(C.atof(result))))
-			result = C.strtok(nil, space)
+			result = cStrtok(nil, " ", &st)
 			if result != nil {
 				staff.Spell = uint32(nox_xxx_spellNameToN_4243F0(result))
 				result = (*C.char)(unsafe.Pointer(uintptr(1)))
@@ -233,17 +234,18 @@ func sub_536260(a1 *C.char, a2 C.int) *C.char {
 	p2 := intPtr(a2)
 	staff := (*staffUseData267)(p2)
 	staff.Field0 = 0
-	result := C.strtok(a1, space)
+	var st *byte
+	result := cStrtok(a1, " ", &st)
 	if result != nil {
 		v3 := uint8(C.atoi(result))
 		(*mapWeaponUse)(p2).Limit = v3
 		(*mapWeaponUse)(p2).Current = v3
 		(*mapWeaponUse)(p2).Value = int32(100)
-		result = C.strtok(nil, space)
+		result = cStrtok(nil, " ", &st)
 		if result != nil {
 			C.strcpy(&staff.Name[0], result)
 			staff.Field84 = 0
-			result = C.strtok(nil, space)
+			result = cStrtok(nil, " ", &st)
 			if result != nil {
 				v7 := float64(gameFPS())
 				v8 := float64(C.atof(result))
@@ -252,11 +254,11 @@ func sub_536260(a1 *C.char, a2 C.int) *C.char {
 				} else {
 					staff.Delay = uint32(int64(v7 / v8))
 				}
-				v4 := C.strtok(nil, space)
+				v4 := cStrtok(nil, " ", &st)
 				if v4 != nil && GoString(v4) == "MULTI_SHOT" {
 					staff.Flags |= 1
 				}
-				v6 := C.strtok(nil, space)
+				v6 := cStrtok(nil, " ", &st)
 				if v6 != nil {
 					staff.Sound = uint32(nox_xxx_utilFindSound_40AF50(v6))
 				}

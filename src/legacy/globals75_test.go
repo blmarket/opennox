@@ -104,7 +104,7 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 			if h.addr(0) == head.addr(0) {
 				ctest_sub_4D11D0()
 			} else {
-				ret = all.ref(uint32(uintptr(ctest_sub_57ADF0(h.ptr(0)))))
+				ctest_sub_57ADF0(h.ptr(0))
 			}
 			res = append(res, all.ref(h.u32(0)), all.ref(h.u32(4)))
 			copy(head, make([]byte, 12))
@@ -125,5 +125,5 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 		}
 		res = append(res, ret, glyph.clone())
 	}
-	require.Equal(t, "4ff38e840febaac539d8f6c5fe41c7b5ef5d3121", hashResults(res...))
+	require.Equal(t, "fc020f0ab769f6f0379e031202ed1ffc92038aa9", hashResults(res...))
 }

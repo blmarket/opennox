@@ -392,11 +392,13 @@ func TestSmallLegacyFiles275(t *testing.T) {
 	// -------------------------------------------------------------------------
 	{
 		// Empty memfile with count=0 -> returns false or allocates empty struct
-		mf := newCmem(t, 32)
+		// Layout per legacy/memfile.h: data (0), size (4), cur (8), end (12).
+		mf := newCmem(t, 16)
 		data := newCmem(t, 16)
 		mf.setPtr(0, data)
-		mf.setPtr(4, data)
-		mf.set32(8, uint32(data.addr(0)+16))
+		mf.set32(4, 16)
+		mf.set32(8, 0)
+		mf.set32(12, 16)
 		obj := newCmem(t, 128)
 		attr := newCmem(t, 8)
 		copy(attr, "0\x00")

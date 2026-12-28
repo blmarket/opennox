@@ -6,7 +6,11 @@ package legacy
 #include "defs.h"
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
 
 // Functions that set the fields of packets (of bytes, words, dwords, strings and data), and free
 // their lists, ported to Go. They keep their C names and signatures, for the C code that calls
@@ -25,7 +29,7 @@ func setField(this *C.nox_packet_field_t, a2 *C.char, typ C.uint16_t, p unsafe.P
 	C.strncpy(&this.id[0], a2, 4)
 	this.data_type = typ
 	this.size = n
-	data := C.calloc(1, C.size_t(n))
+	data := alloc.AllocPinned(1, uintptr(n))
 	// (The pointers as words: the stores of Go pointers see the old values, which can be of none.)
 	raw := (*packetFieldRaw82)(unsafe.Pointer(this))
 	raw.Data = uint32(uintptr(data))
@@ -107,7 +111,7 @@ func sub_42C330(this *C.nox_packet_t) {
 	for it := this.head; it != nil; {
 		next := it.next
 		sub_42CC50(it)
-		C.free(unsafe.Pointer(it))
+		alloc.FreePinned(unsafe.Pointer(it))
 		it = next
 	}
 }

@@ -1,6 +1,8 @@
 package legacy
 
 import (
+	"encoding/binary"
+	"runtime"
 	"testing"
 	"unsafe"
 
@@ -114,4 +116,52 @@ func TestGridsModesTablesTeams(t *testing.T) {
 		res = append(res, ret, grid.clone(), modes.clone(), net.sent(), net.seqs.clone())
 	}
 	require.Equal(t, "2f6616876901ee481a4cbdaa2f8687ed681609cd", hashResults(res...))
+}
+
+func TestTeamPacketGoSliceLimitAndOwnership(t *testing.T) {
+	s := newTestServer(t)
+	t.Cleanup(s.Players.ResetAll)
+	net := newTestNet(t)
+
+	resetTestServer(s)
+	net.reset(t, newTestRand(1))
+	net.cls.set32(0, uint32(uintptr(newTestClass(t, 416, 64))))
+	setGameFlags(t, noxflags.GameFlag(512))
+
+	// Name of 66 UTF-16 chars => 2*66 + 18 = 150 bytes (exact limit, accepted).
+	team := newCmem(t, 256)
+	for i := 0; i < 66; i++ {
+		team.set16(2*i, uint16('A'+(i%26)))
+	}
+	team.set16(2*66, 0)
+	// Team struct fields sit past the 52-byte name in normal teams, but sub_4197C0 reads
+	// asTeamP(p) directly while measuring wcslen from p.
+	ctest_sub_4197C0(team.ptr(0), 1)
+	sentBefore := net.sent()
+	require.Len(t, sentBefore, 9)
+	pktData := sentBefore[2].([]byte)
+	require.Len(t, pktData, 150)
+	require.Equal(t, uint16(196), binary.LittleEndian.Uint16(pktData[0:2]))
+	require.Equal(t, byte(1), pktData[14])
+	require.Equal(t, byte(66), pktData[15])
+
+	// Mutate the source team buffer and force GC; queued packet must keep its copy.
+	expected := append([]byte(nil), pktData...)
+	for i := range team {
+		team[i] = 0x55
+	}
+	runtime.GC()
+	sentAfter := net.sent()
+	require.Len(t, sentAfter, 9)
+	require.Equal(t, expected, sentAfter[2].([]byte))
+
+	// Name of 67 UTF-16 chars => 2*67 + 18 = 152 bytes (> 150 limit, rejected).
+	net.reset(t, newTestRand(2))
+	net.cls.set32(0, uint32(uintptr(newTestClass(t, 416, 64))))
+	for i := 0; i < 67; i++ {
+		team.set16(2*i, uint16('a'+(i%26)))
+	}
+	team.set16(2*67, 0)
+	ctest_sub_4197C0(team.ptr(0), 1)
+	require.Empty(t, net.sent())
 }

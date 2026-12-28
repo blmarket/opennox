@@ -100,8 +100,8 @@ func sub_421230() *C.uchar {
 }
 
 //export sub_421430
-func sub_421430() unsafe.Pointer {
-	return legacyMapIO.ResetPolygons()
+func sub_421430() {
+	legacyMapIO.ResetPolygons()
 }
 
 //export nox_xxx_polygonGetByIdx_4214A0
@@ -368,8 +368,8 @@ func nox_xxx_unitAddToList_5048A0(a1 C.int) *C.uint32_t {
 }
 
 //export sub_505060
-func sub_505060() unsafe.Pointer {
-	return legacyMapIO.FreeMapIntro()
+func sub_505060() {
+	legacyMapIO.FreeMapIntro()
 }
 
 func nox_server_mapRWMapIntro_505080() C.int {

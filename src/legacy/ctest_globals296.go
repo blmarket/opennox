@@ -37,7 +37,11 @@ func ctest_sub_42AAA0(a1 unsafe.Pointer) float64 {
 	return float64(sub_42AAA0((*C.int)(a1)))
 }
 func ctest_sub_42ABF0(a1, a2, a3 int32) {
-	sub_42ABF0(C.int(a1), C.int(a2), C.int(a3))
+	var dst []byte
+	if a2 > 0 {
+		dst = unsafe.Slice((*byte)(intPtr(C.int(a1))), a2)
+	}
+	sub_42ABF0(dst, C.int(a3))
 }
 func ctest_nox_server_mapRWWindowWalls_4292C0(a1 unsafe.Pointer) int32 {
 	return int32(nox_server_mapRWWindowWalls_4292C0((*C.uint32_t)(a1)))

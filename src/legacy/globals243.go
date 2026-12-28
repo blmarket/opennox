@@ -12,6 +12,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of the loads of the messages of the day (of motd.txt), of the loads of the sound sets
@@ -29,7 +30,7 @@ func nox_motd_4463E0(a1 C.int) C.int {
 	v2 := nox_fs_open(internCStr("motd.txt"))
 	if v2 != nil {
 		*sz = uint32(nox_fs_fsize(v2))
-		v3 := C.calloc(C.size_t(*sz+1), 1)
+		v3 := alloc.AllocPinned(uintptr(*sz+1), 1)
 		dword_5d4594_826036 = v3
 		if v3 != nil {
 			nox_binfile_fread_raw_40ADD0((*C.char)(v3), C.size_t(*sz), 1, v2)
@@ -65,7 +66,7 @@ func nox_xxx_parseSoundSetBin_424170(a1 *C.char) C.int {
 		v3.next = (*C.nox_monster_soundset_t)(intPtr(C.int(dword_5d4594_588120)))
 		v3.field_80 = 0
 		dword_5d4594_588120 = C.uint32_t(uintptr(unsafe.Pointer(v3)))
-		v4 := (*C.char)(C.calloc(C.strlen(&v6[0])+1, 1))
+		v4 := (*C.char)(alloc.AllocPinned(uintptr(C.strlen(&v6[0])+1), 1))
 		v3.name = v4
 		C.strcpy(v4, &v6[0])
 		for word(&v6) && C.strcmp(&v6[0], internCStr("END")) != 0 && word(&v7) {

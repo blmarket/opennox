@@ -27,8 +27,8 @@ func ctest_sub_4D11D0() {
 	C.sub_4D11D0()
 }
 
-func ctest_sub_57ADF0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_57ADF0((*C.int)(a1)))
+func ctest_sub_57ADF0(a1 unsafe.Pointer) {
+	C.sub_57ADF0((*C.int)(a1))
 }
 
 func ctest_sub_4159F0(a1 int32) int32 {

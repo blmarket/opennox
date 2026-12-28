@@ -180,6 +180,8 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		ctest_sub_42EBB0(3, 333, nm2.ptr(0)) // ignored
 		ap1, an1, ap2, an2 := ctest_focus_state()
 		res = append(res, "focus", ap1 != nil, an1, ap2 != nil, an2)
+		alloc.FreePinned(ap1)
+		alloc.FreePinned(ap2)
 	}
 
 	// 5. cscrfunc.c: nox_xxx_netSendChat_528AC0

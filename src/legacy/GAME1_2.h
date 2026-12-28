@@ -14,7 +14,7 @@ unsigned int sub_428540(int a1, char* a2, int a3);
 char* sub_4285C0(short* a1);
 int sub_428810(int a1, int a2);
 int sub_428890(short* a1);
-void* sub_4289D0(void** a1);
+void sub_4289D0(void** a1);
 int nox_server_mapRWObjectTOC_428B30();
 int nox_server_mapRWPolygons_428CD0(int a1);
 int nox_server_mapRWAmbientData_429200();

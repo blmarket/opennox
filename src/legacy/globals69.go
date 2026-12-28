@@ -15,6 +15,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions that find the names of actions and the kinds of spells (in tables), link the effects
@@ -132,24 +133,22 @@ func sub_518770() C.int {
 }
 
 //export sub_425B60
-func sub_425B60(lpMem *C.nox_player_team_t, a2 C.int) *C.char {
+func sub_425B60(lpMem *C.nox_player_team_t, a2 C.int) {
 	// Removes the member of the player a2 of the team, and frees it, and the team, if of no more
 	// members.
 	for m := sub_425BC0(lpMem); m != nil; m = sub_425BE0(m) {
 		if m.player_ind == a2 {
 			nox_common_list_remove_425920(unsafe.Pointer(m))
-			C.free(unsafe.Pointer(m))
+			alloc.FreePinned(unsafe.Pointer(m))
 			break
 		}
 	}
 	p := unsafe.Pointer(lpMem)
 	head := &lpMem.members
-	res := (*C.char)(unsafe.Pointer(head))
 	if lpMem.members.field_1 == head {
 		nox_common_list_remove_425920(p)
-		C.free(p)
+		alloc.FreePinned(p)
 	}
-	return res
 }
 
 // copyStr copies the string a1 (of its end) to off.

@@ -26,6 +26,7 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -48,9 +49,12 @@ func sub_542BF0(a1, a2, a3 C.int) *C.char {
 		if uint32(AsObjectP(v4).ObjFlags)&0x80000000 != 0 {
 			if nm := uintptr(uint32(uintptr(AsObjectP(v4).IDPtr))); nm != 0 {
 				v5 := sub_543620(C.int(nm), a1)
-				v6 := C.realloc(unsafe.Pointer(nm), C.strlen(v5)+1)
-				*(*uint32)(v4) = uint32(uintptr(v6))
-				C.strcpy((*C.char)(v6), v5)
+				newLen := uintptr(C.strlen(v5)) + 1
+				v6 := alloc.ReallocPinned(unsafe.Pointer(nm), newLen)
+				if v6 != nil {
+					*(*uint32)(v4) = uint32(uintptr(v6))
+					C.strcpy((*C.char)(v6), v5)
+				}
 			}
 			g338RenameCb(v4, 14, a1, a2, a3)
 			v10 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(v4))

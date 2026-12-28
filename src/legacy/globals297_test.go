@@ -1,9 +1,11 @@
 package legacy
 
 import (
+	"bytes"
 	"crypto/sha1"
 	"encoding/hex"
 	"fmt"
+	"runtime"
 	"testing"
 	"unsafe"
 
@@ -191,5 +193,70 @@ func TestSmallLegacyFiles297(t *testing.T) {
 	const want = "cb37e6e23d7967bddc550cdea0bcfae1b260f234"
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
+	}
+}
+
+func TestReportScratchAndEncodeGoSlices(t *testing.T) {
+	memRNG := cvar(memmap.PtrOff(0x5D4594, 741384), 280).restored(t)
+	g741648 := cvar(ctestvar_dword_5d4594_741648()).restored(t)
+	g741652 := cvar(ctestvar_dword_5d4594_741652()).restored(t)
+	_ = memRNG
+	_ = g741648
+	_ = g741652
+
+	// Empty input through sub_42A8B0: reserves escape byte, compresses to 1 byte (< 15), returns nil and sets *a2 = -2.
+	{
+		szPtr, freeSz := alloc.Malloc(4)
+		defer freeSz()
+		stU32(szPtr, 0, 0)
+		if pkt := ctest_sub_42A8B0(nil, szPtr); pkt != nil {
+			ctest_free297(pkt)
+			t.Fatalf("expected nil for empty input")
+		}
+		if got := ldI32(szPtr, 0); got != -2 {
+			t.Fatalf("expected -2 for empty input, got %d", got)
+		}
+	}
+
+	// Short input (< 15 bytes after compression): nil and -2.
+	{
+		in, freeIn := alloc.Calloc(1, 14)
+		defer freeIn()
+		szPtr, freeSz := alloc.Malloc(4)
+		defer freeSz()
+		stU32(szPtr, 0, 10)
+		if pkt := ctest_sub_42A8B0(in, szPtr); pkt != nil {
+			ctest_free297(pkt)
+			t.Fatalf("expected nil for short input")
+		}
+		if got := ldI32(szPtr, 0); got != -2 {
+			t.Fatalf("expected -2 for short input, got %d", got)
+		}
+	}
+
+	// Escape-heavy input (every distinct byte 0..255 present, repeated twice => forces escape doubling)
+	// and larger payload (> 241 bytes), verifying sub_42A8B0 produces a valid serialized packet
+	// independent of Go slice lifetime after GC.
+	for _, size := range []int{32, 260, 1024} {
+		in, freeIn := alloc.Calloc(1, uintptr(size))
+		inSlice := unsafe.Slice((*byte)(in), size)
+		for i := range inSlice {
+			inSlice[i] = byte(i % 256)
+		}
+		szPtr, freeSz := alloc.Malloc(4)
+		stU32(szPtr, 0, uint32(size))
+		pkt := ctest_sub_42A8B0(in, szPtr)
+		outLen := ldI32(szPtr, 0)
+		freeIn()
+		freeSz()
+		if pkt == nil || outLen <= 0 {
+			t.Fatalf("size=%d: expected non-nil packet with positive length, got pkt=%v len=%d", size, pkt, outLen)
+		}
+		snap := append([]byte(nil), unsafe.Slice((*byte)(pkt), outLen)...)
+		runtime.GC()
+		if !bytes.Equal(snap, unsafe.Slice((*byte)(pkt), outLen)) {
+			t.Fatalf("size=%d: packet bytes changed across GC", size)
+		}
+		ctest_free297(pkt)
 	}
 }

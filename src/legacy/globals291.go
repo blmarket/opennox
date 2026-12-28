@@ -291,9 +291,9 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t, 
 						}
 					}
 					if exceeded {
-						cs := C.CString("BuildWaypointPath: Node list exceeded internal buffer.\n")
+						cs, free_cs := cStr("BuildWaypointPath: Node list exceeded internal buffer.\n")
 						c291_ai_debug_printf(cs)
-						C.free(unsafe.Pointer(cs))
+						free_cs()
 					}
 					v10 := 0
 					if v8 > 0 {
@@ -312,9 +312,9 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *C.uint32_t, a2 C.int, a3 *C.uint32_t, 
 						}
 					}
 					if v10 != v8 {
-						cs := C.CString("BuildWaypointPath: Node list too long.\n")
+						cs, free_cs := cStr("BuildWaypointPath: Node list too long.\n")
 						c291_ai_debug_printf(cs)
-						C.free(unsafe.Pointer(cs))
+						free_cs()
 						*memmap.PtrUint32(0x5D4594, 2490500) = 1
 					}
 					return C.int(v10)
@@ -393,9 +393,9 @@ func nox_xxx_monsterDeadTroll_54A270(a1 C.int) C.int {
 	p1 := intPtr(a1)
 	v1 := memmap.Uint32(0x5D4594, 2491584)
 	if v1 == 0 {
-		cs := C.CString("SmallToxicCloud")
+		cs, free_cs := cStr("SmallToxicCloud")
 		v1 = objectTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		*memmap.PtrUint32(0x5D4594, 2491584) = v1
 	}
 	v2 := unsafe.Pointer(nox_xxx_newObjectWithTypeInd_4E3450(int(v1)))
@@ -403,9 +403,9 @@ func nox_xxx_monsterDeadTroll_54A270(a1 C.int) C.int {
 		v3 := AsObjectP(v2).UpdateData
 		nox_xxx_createAt_4DAA50((*C.nox_object_t)(v2), (*C.nox_object_t)(p1), C.float(AsObjectP(p1).PosVec.X), C.float(AsObjectP(p1).PosVec.Y))
 		nox_xxx_aud_501960(644, (*C.nox_object_t)(p1), 0, 0)
-		cs := C.CString("SmallToxicCloudLifetime")
+		cs, free_cs := cStr("SmallToxicCloudLifetime")
 		v5 := C.float(float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(int32(gameFPS())))
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		*(*uint32)(v3) = uint32(nox_float2int(v5))
 	}
 	return 1
@@ -416,9 +416,9 @@ func sub_54A4C0(a1 C.int) {
 	nox_xxx_aud_501960(356, (*C.nox_object_t)(p1), 0, 0)
 	v1 := (*C.float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))
 	nox_xxx_netSendPointFx_522FF0(C.char(int8(-118)), v1)
-	cs := C.CString("Skull")
+	cs, free_cs := cStr("Skull")
 	v2 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(cs))
-	C.free(unsafe.Pointer(cs))
+	free_cs()
 	if v2 != nil {
 		var a3 C.float2
 		sub_4ED970(20.0, v1, &a3)
@@ -607,9 +607,9 @@ func sub_54A990(a1 *C.float2, a2 C.float, a3 C.int, a4 *C.float2) C.double {
 //export nox_xxx_playerCursorScanFn_54AFB0
 func nox_xxx_playerCursorScanFn_54AFB0(a1 C.int, a2 *C.float) {
 	if memmap.Uint32(0x5D4594, 2491604) == 0 {
-		cs := C.CString("Polyp")
+		cs, free_cs := cStr("Polyp")
 		*memmap.PtrUint32(0x5D4594, 2491604) = objectTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 	}
 	v2 := intPtr(a1)
 	p2 := unsafe.Pointer(a2)
@@ -708,18 +708,18 @@ func nox_xxx_diePolyp_54CB10(a1 C.int) {
 	p1 := intPtr(a1)
 	v1 := memmap.Uint32(0x5D4594, 2491672)
 	if v1 == 0 {
-		cs := C.CString("ToxicCloud")
+		cs, free_cs := cStr("ToxicCloud")
 		v1 = objectTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		*memmap.PtrUint32(0x5D4594, 2491672) = v1
 	}
 	v2 := unsafe.Pointer(nox_xxx_newObjectWithTypeInd_4E3450(int(v1)))
 	if v2 != nil {
 		v3 := AsObjectP(v2).UpdateData
 		nox_xxx_createAt_4DAA50((*C.nox_object_t)(v2), nil, C.float(AsObjectP(p1).PosVec.X), C.float(AsObjectP(p1).PosVec.Y))
-		cs := C.CString("ToxicCloudLifetime")
+		cs, free_cs := cStr("ToxicCloudLifetime")
 		v4 := C.float(float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(int32(gameFPS())))
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		*(*uint32)(v3) = uint32(nox_float2int(v4))
 	}
 	nox_xxx_aud_501960(284, (*C.nox_object_t)(p1), 0, 0)
@@ -733,9 +733,9 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 	var v2 C.int
 	v3 := AsObjectP(p1).UpdateData
 	if memmap.Uint32(0x5D4594, 2491688) == 0 {
-		cs := C.CString("AnkhTradable")
+		cs, free_cs := cStr("AnkhTradable")
 		*memmap.PtrUint32(0x5D4594, 2491688) = objectTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 	}
 	if nox_common_gameFlags_check_40A5C0(2048) {
 		sub_4DB170(0, nil, 0)
@@ -882,9 +882,9 @@ func nox_xxx_diePlayer_54D2B0(a1 C.int) C.int {
 			nox_xxx_netSendPacket0_4E5420(C.int(AsPlayerP(v20).PlayerInd), unsafe.Pointer(report), 14, 0, 1)
 			sub_4D6000((*C.nox_object_t)(p1))
 			sub_54CBD0(v1)
-			cs := C.CString("QuestGameStartingExtraLives")
+			cs, free_cs := cStr("QuestGameStartingExtraLives")
 			v21 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 			asPlayerUpdate(v3).Field80 = uint32(nox_float2int(v21))
 			resPtr := unsafe.Pointer(asPlayerUpdate(v3).Player)
 			result = C.int(uintptr(resPtr))
@@ -1060,9 +1060,9 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 C.int) {
 				} else {
 					key = "KotRPawnKillsKingPoints"
 				}
-				cs := C.CString(key)
+				cs, free_cs := cStr(key)
 				v15 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-				C.free(unsafe.Pointer(cs))
+				free_cs()
 				v11 := nox_float2int(v15)
 				nox_xxx_changeScore_4D8E90(a2, v11)
 				nox_xxx_netReportLesson_4D8EF0((*C.nox_object_t)(p2))
@@ -1084,9 +1084,9 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 C.int) {
 			} else {
 				key = "KotRKingKillsPawnPoints"
 			}
-			cs := C.CString(key)
+			cs, free_cs := cStr(key)
 			v12 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 			v7 := nox_float2int(v12)
 			nox_xxx_changeScore_4D8E90(a2, v7)
 			nox_xxx_netChangeTeamID_419090(C.int(uintptr(v2)), v7+C.int((*server.Team)(v2).Lessons))
@@ -1103,9 +1103,9 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 C.int) {
 			nox_xxx_netReportLesson_4D8EF0((*C.nox_object_t)(p1))
 			return
 		}
-		cs := C.CString("KotRPawnKillsKingPoints")
+		cs, free_cs := cStr("KotRPawnKillsKingPoints")
 		v13 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		v8 := nox_float2int(v13)
 		nox_xxx_changeScore_4D8E90(a2, v8)
 		nox_xxx_netChangeTeamID_419090(C.int(uintptr(v2)), v8+C.int((*server.Team)(v2).Lessons))
@@ -1128,9 +1128,9 @@ func nox_xxx_dieBarrel_54DFA0(a1 C.int) {
 	p1 := intPtr(a1)
 	v1 := memmap.Uint32(0x5D4594, 2491696)
 	if v1 == 0 {
-		cs := C.CString("BarrelBreaking")
+		cs, free_cs := cStr("BarrelBreaking")
 		v1 = objectTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		*memmap.PtrUint32(0x5D4594, 2491696) = v1
 	}
 	v2 := unsafe.Pointer(nox_xxx_newObjectWithTypeInd_4E3450(int(v1)))
@@ -1208,9 +1208,9 @@ func nox_xxx_mobGeneratorSpawn_54F070(a1, a2, a3 C.int) *C.uint32_t {
 	v20 := AsObjectP(p1).UpdateData
 	nox_xxx_getQuestStage_51A930()
 	if memmap.Uint32(0x5D4594, 2491712) == 0 {
-		cs := C.CString("Beholder")
+		cs, free_cs := cStr("Beholder")
 		*memmap.PtrUint32(0x5D4594, 2491712) = objectTypeIndByIDC(cs)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 	}
 	res := sub_50DE80(a1, (*C.float)(p2))
 	result := (*C.uint32_t)(intPtr(res))
@@ -1315,22 +1315,22 @@ func nox_xxx_createArrowTrapProjectile_54FA80(a1, a2 C.int) {
 		AsObjectP(v5).VelVec.X = memmap.Float32(0x587000, uintptr(194136+d)) * AsObjectP(v5).SpeedCur
 		AsObjectP(v5).VelVec.Y = memmap.Float32(0x587000, uintptr(194140+d)) * AsObjectP(v5).SpeedCur
 		if memmap.Uint32(0x5D4594, 2491768) == 0 {
-			cs1 := C.CString("MercArcherArrow")
+			cs1, free_cs1 := cStr("MercArcherArrow")
 			*memmap.PtrUint32(0x5D4594, 2491768) = objectTypeIndByIDC(cs1)
-			C.free(unsafe.Pointer(cs1))
-			cs2 := C.CString("ArrowTrap1")
+			free_cs1()
+			cs2, free_cs2 := cStr("ArrowTrap1")
 			*memmap.PtrUint32(0x5D4594, 2491772) = objectTypeIndByIDC(cs2)
-			C.free(unsafe.Pointer(cs2))
-			cs3 := C.CString("ArrowTrap2")
+			free_cs2()
+			cs3, free_cs3 := cStr("ArrowTrap2")
 			*memmap.PtrUint32(0x5D4594, 2491776) = objectTypeIndByIDC(cs3)
-			C.free(unsafe.Pointer(cs3))
+			free_cs3()
 		}
 		objType := uint32(AsObjectP(p1).TypeInd)
 		if objType == memmap.Uint32(0x5D4594, 2491772) || objType == memmap.Uint32(0x5D4594, 2491776) {
 			v7 := (*arrowCollideData291)(AsObjectP(v5).CollideData)
-			cs := C.CString("ArrowTrapDamage")
+			cs, free_cs := cStr("ArrowTrapDamage")
 			v9 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 			dmg := uint32(nox_float2int(v9))
 			v7.Dmg1 = dmg
 			v7.Dmg2 = dmg

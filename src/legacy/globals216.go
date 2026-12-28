@@ -62,10 +62,10 @@ func setClassMaterials(c unsafe.Pointer) uint32 {
 
 // setDrawableMaterials sets the materials of the class c of the drawable dr (from c), and the
 // materials (at 36 of c, of 4) of the colors of the things of dr (at 432, at 24 of each, or none).
-// Its result is the last thing of its low byte of its red, or 0 (as the C code leaves it).
-func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) *C.uint32_t {
+// Its result is the numeric low-byte-modified word of the last thing, or 0.
+func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) C.uint32_t {
 	if c == nil {
-		return nil
+		return 0
 	}
 	setClassMaterials(c)
 	mod := (*server.Modifier)(c)
@@ -80,24 +80,24 @@ func setDrawableMaterials(dr *nox_drawable, c unsafe.Pointer) *C.uint32_t {
 			v = lowByte(v, col.R)
 		}
 	}
-	return (*C.uint32_t)(unsafe.Pointer(uintptr(v)))
+	return C.uint32_t(v)
 }
 
 //export sub_4B9650
-func sub_4B9650(a1 C.int) *C.uint32_t {
+func sub_4B9650(a1 C.int) C.uint32_t {
 	c := nox_xxx_getProjectileClassById_413250(int32(a1))
 	if c == nil {
-		return nil
+		return 0
 	}
-	return (*C.uint32_t)(unsafe.Pointer(uintptr(setClassMaterials(c))))
+	return C.uint32_t(setClassMaterials(c))
 }
 
 //export sub_4B95D0
-func sub_4B95D0(dr *nox_drawable) *C.uint32_t {
+func sub_4B95D0(dr *nox_drawable) C.uint32_t {
 	return setDrawableMaterials(dr, nox_xxx_getProjectileClassById_413250(int32(AsDrawableP(unsafe.Pointer(dr)).TypeIDVal)))
 }
 
 //export sub_4B96F0
-func sub_4B96F0(dr *nox_drawable) *C.uint32_t {
+func sub_4B96F0(dr *nox_drawable) C.uint32_t {
 	return setDrawableMaterials(dr, nox_xxx_equipClothFindDefByTT_413270(int32(AsDrawableP(unsafe.Pointer(dr)).TypeIDVal)))
 }

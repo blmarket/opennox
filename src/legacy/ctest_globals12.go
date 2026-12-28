@@ -52,12 +52,12 @@ func ctest_sub_488B60() int32 {
 	return int32(C.sub_488B60())
 }
 
-func ctest_sub_505060() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_505060())
+func ctest_sub_505060() {
+	C.sub_505060()
 }
 
-func ctest_sub_446490(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_446490(C.int(a1)))
+func ctest_sub_446490(a1 int32) {
+	C.sub_446490(C.int(a1))
 }
 
 func ctest_sub_420C40(a1 int32, a2 int32) unsafe.Pointer {
@@ -72,16 +72,16 @@ func ctest_nox_xxx_polygonSetAngle_420D40(a1 int32, a2 int32, a3 uint32, a4 int3
 	return unsafe.Pointer(C.nox_xxx_polygonSetAngle_420D40(C.int(a1), C.int(a2), C.uint(a3), C.int(a4)))
 }
 
-func ctest_sub_421430() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_421430())
+func ctest_sub_421430() {
+	C.sub_421430()
 }
 
 func ctest_sub_410730() unsafe.Pointer {
 	return unsafe.Pointer(C.sub_410730())
 }
 
-func ctest_sub_4107A0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4107A0(a1))
+func ctest_sub_4107A0(a1 unsafe.Pointer) int32 {
+	return int32(C.sub_4107A0(a1))
 }
 
 func ctest_sub_500790(a1 unsafe.Pointer) {

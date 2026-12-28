@@ -51,7 +51,7 @@ char* nox_xxx_getQuestMapFile_4D0F60();
 void sub_4D11A0();
 void sub_4D11D0();
 void sub_4D1210(int a1);
-int* sub_4D1250(int a1);
+int sub_4D1250(int a1);
 int sub_4D12A0(int a1);
 void nox_xxx_mapSwitchLevel_4D12E0(int a1);
 void sub_4D15C0();

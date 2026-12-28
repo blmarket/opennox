@@ -83,6 +83,6 @@ func ctest_sub_521A10(a1 unsafe.Pointer) {
 	C.sub_521A10((*C.nox_mapgen_room_t)(a1))
 }
 
-func ctest_sub_509CB0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_509CB0())
+func ctest_sub_509CB0() {
+	C.sub_509CB0()
 }

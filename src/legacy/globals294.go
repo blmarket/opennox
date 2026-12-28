@@ -321,9 +321,9 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 				}
 				return 0
 			}
-			cs := C.CString(" ** Waypoint path failed, doing detailed path\n")
+			cs, free_cs := cStr(" ** Waypoint path failed, doing detailed path\n")
 			c294_ai_debug_printf(cs)
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 			nox_xxx_creatureSetDetailedPath_50D220((*C.nox_object_t)(p1), argPos)
 		}
 	} else if v9 == 0 || (gameFrame()-asMonsterUpdate(v1).Field70 > 10 &&
@@ -350,9 +350,9 @@ func nox_xxx_creatureSetMovePath_50D5A0(a1 C.int) C.int {
 }
 
 func sub_50D960() C.int {
-	cs := C.CString("MaxOnscreenMonsterCount")
+	cs, free_cs := cStr("MaxOnscreenMonsterCount")
 	v34 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-	C.free(unsafe.Pointer(cs))
+	free_cs()
 	v35 := int32(nox_float2int(v34))
 	v36 := 0
 	clear(unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 2386232)), 0x80))
@@ -511,9 +511,9 @@ func sub_50D960() C.int {
 }
 
 func sub_50DE80(a1 C.int, a2 *C.float) C.int {
-	cs := C.CString("MaxOnscreenMonsterCount")
+	cs, free_cs := cStr("MaxOnscreenMonsterCount")
 	v7 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-	C.free(unsafe.Pointer(cs))
+	free_cs()
 	v2 := int32(nox_float2int(v7))
 	for v3 := unsafe.Pointer(nox_xxx_getFirstPlayerUnit_4DA7C0()); v3 != nil; v3 = unsafe.Pointer(nox_xxx_getNextPlayerUnit_4DA7F0((*C.nox_object_t)(v3))) {
 		v4 := AsObjectP(v3).UpdateData
@@ -550,9 +550,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 			{2386508, "Ruby"},
 			{2386512, "Emerald"},
 		} {
-			cs := C.CString(g.name)
+			cs, free_cs := cStr(g.name)
 			*memmap.PtrUint32(0x5D4594, g.off) = objectTypeIndByIDC(cs)
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 		}
 	}
 	var v4 unsafe.Pointer
@@ -575,9 +575,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 				v31 = float32(float64(worth))
 			}
 			if nox_common_gameFlags_check_40A5C0(4096) {
-				cs := C.CString("QuestGuideWorthMultiplier")
+				cs, free_cs := cStr("QuestGuideWorthMultiplier")
 				v31 = float32(float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v31))
-				C.free(unsafe.Pointer(cs))
+				free_cs()
 			}
 		}
 	}
@@ -589,9 +589,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 				v29f := float32(float64(mod.Price20))
 				var v13 float64
 				if nox_common_gameFlags_check_40A5C0(4096) {
-					cs := C.CString("QuestModifierWorthMultiplier")
+					cs, free_cs := cStr("QuestModifierWorthMultiplier")
 					v13 = float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v29f)
-					C.free(unsafe.Pointer(cs))
+					free_cs()
 				} else {
 					v13 = float64(v29f)
 				}
@@ -610,9 +610,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 			} else {
 				key = "DefaultAmmoAmount"
 			}
-			cs := C.CString(key)
+			cs, free_cs := cStr(key)
 			v16 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 			v17 := int32(nox_float2int(v16))
 			v18 := float64(v17)
 			v19 := int32(v15.Field1)
@@ -641,9 +641,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 	if v4 != nil && a1 == 0 {
 		var v22 float64
 		if nox_common_gameFlags_check_40A5C0(4096) {
-			cs := C.CString("QuestSellMultiplier")
+			cs, free_cs := cStr("QuestSellMultiplier")
 			v22 = float64(nox_xxx_gamedataGetFloat_419D40(cs))
-			C.free(unsafe.Pointer(cs))
+			free_cs()
 		} else {
 			v22 = float64((*server.ShopkeeperInitData)(v4).Field1720)
 		}
@@ -663,9 +663,9 @@ func nox_xxx_shopGetItemCost_50E3D0(a1 C.int, a2 *C.nox_trade_session_t, a3 C.fl
 		v30 = 1.0
 	}
 	if a1 == 2 {
-		cs := C.CString("RepairCoefficient")
+		cs, free_cs := cStr("RepairCoefficient")
 		v24 := float64(nox_xxx_gamedataGetFloat_419D40(cs)) * float64(v30-v31)
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		v31 = float32(v24)
 		if v24 < 1.0 {
 			v31 = 1.0
@@ -688,22 +688,22 @@ func nox_xxx_loadShopItems_50E970(a1 *C.nox_trade_session_t) {
 		}
 	}
 	if nox_common_gameFlags_check_40A5C0(4096) {
-		cs := C.CString("ShopAnkhCutoffStage")
+		cs, free_cs := cStr("ShopAnkhCutoffStage")
 		v40 := C.float(nox_xxx_gamedataGetFloat_419D40(cs))
-		C.free(unsafe.Pointer(cs))
+		free_cs()
 		v4 := uint32(nox_float2int(v40))
 		if uint32(nox_game_getQuestStage_4E3CC0()) < v4 {
-			csA := C.CString("AnkhTradable")
+			csA, free_csA := cStr("AnkhTradable")
 			addObj(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csA)))
-			C.free(unsafe.Pointer(csA))
+			free_csA()
 		}
 		for off := uintptr(234816); memmap.Uint32(0x587000, off) != 0; off += 4 {
 			namePtr := (*C.char)(u32Ptr(memmap.Uint32(0x587000, off)))
 			addObj(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(namePtr)))
 		}
-		csR := C.CString("RewardMarker")
+		csR, free_csR := cStr("RewardMarker")
 		v10 := unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(csR))
-		C.free(unsafe.Pointer(csR))
+		free_csR()
 		if v10 != nil {
 			v12 := AsObjectP(v10).InitData
 			v14 := C.uint(nox_game_getQuestStage_4E3CC0() + 2)

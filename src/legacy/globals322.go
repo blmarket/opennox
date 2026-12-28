@@ -143,7 +143,7 @@ func sub_456F10(a1 *C.wchar2_t, a2 C.int) C.int {
 	}
 	if a2 != 0 {
 		nox_common_list_remove_425920(unsafe.Pointer(v2))
-		C.free(unsafe.Pointer(v2))
+		alloc.FreePinned(unsafe.Pointer(v2))
 	}
 	return v3
 }
@@ -156,7 +156,7 @@ func sub_456FA0() C.int {
 	for v1 != nil {
 		v2 := nox_common_list_getNextSafe_4258A0(v1)
 		nox_common_list_remove_425920(unsafe.Pointer(v1))
-		C.free(unsafe.Pointer(v1))
+		alloc.FreePinned(unsafe.Pointer(v1))
 		v1 = v2
 	}
 	nox_xxx_wnd_46ABB0((*C.nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045688))), 0)
@@ -376,7 +376,8 @@ func sub_459150() C.char {
 			nox_xxx_mapLoad_4D2450(&v19[0])
 			sub_416690()
 			sub_4165D0(1)
-			return C.char(uintptr(unsafe.Pointer(nox_xxx_guiServerOptionsHide_4597E0(0))))
+			nox_xxx_guiServerOptionsHide_4597E0(0)
+		return 0
 		}
 		nox_xxx_spellEnableAll_424BD0()
 		sub_4537F0()
@@ -391,7 +392,8 @@ func sub_459150() C.char {
 		v16 := sub_459870()
 		v14 := nox_xxx_cliGamedataGet_416590(0)
 		sub_57A1E0((*C.int)(unsafe.Pointer(v14)), (*C.char)(unsafe.Pointer(sRul)), (*C.int)(unsafe.Pointer(v16)), 3, C.short(v18))
-		return C.char(uintptr(unsafe.Pointer(nox_xxx_guiServerOptionsHide_4597E0(0))))
+		nox_xxx_guiServerOptionsHide_4597E0(0)
+		return 0
 	}
 	return C.char(v5b)
 }
@@ -516,9 +518,8 @@ func sub_459AA0(a1p unsafe.Pointer) *C.char {
 	if res >= 0 {
 		v5 := (*C.wchar2_t)(unsafe.Pointer(uintptr(uint32(C.g322_call_field_94(w496, 16406, C.uintptr_t(uint32(res)), 0)))))
 		g322_sprintf_S(&v7[0], v5)
-		sep, freeSep := alloc.CString("\t")
-		tok := C.strtok(&v7[0], (*C.char)(unsafe.Pointer(sep)))
-		freeSep()
+		var st *byte
+		tok := cStrtok(&v7[0], "\t", &st)
 		if tok != nil {
 			C.strcpy((*C.char)(unsafe.Pointer(&settings.Field0[0])), tok)
 			return nil

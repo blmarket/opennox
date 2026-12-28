@@ -149,20 +149,12 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 			for _, off := range []int{-4, 16, 36, 40} {
 				d.set32(4+off, []uint32{bad, bad, 0}[r.IntN(3)])
 			}
-			p := ctest_nox_xxx_draw_44C780(d.addr(4))
-			// The slot of the pointer of the result (freed), -1 for none.
-			slot := -2
-			if p == nil {
-				slot = -1
-			}
+			ctest_nox_xxx_draw_44C780(d.addr(4))
 			var set []bool
-			for k, b := range blocks {
+			for _, b := range blocks {
 				set = append(set, b != nil)
-				if b != nil && b.ptr(0) == p {
-					slot = k
-				}
 			}
-			ret = []any{slot, set}
+			ret = []any{set}
 		case 2:
 			// The cache (of memory the C code frees), of its free lists of the chunks (at 4) and of
 			// the entries (at 8) of memory the C code frees, or none, and another cache (of the
@@ -267,9 +259,9 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 				}
 			}
 			a1 := []int32{0, 1, 1, -1, r.Int32()}[r.IntN(5)]
-			p := ctest_sub_49FFA0(a1)
+			ctest_sub_49FFA0(a1)
 			mems := append(testMems{servers}, items...)
-			ret = []any{a1, flag, mems.ref(uint32(uintptr(p))), mems.ref(servers.u32(0)), mems.ref(servers.u32(4)), mems.ref(servers.u32(8)), serversInit.u32(0)}
+			ret = []any{a1, flag, mems.ref(servers.u32(0)), mems.ref(servers.u32(4)), mems.ref(servers.u32(8)), serversInit.u32(0)}
 			if flag != 0 {
 				ret = append(ret.([]any), left(servers, items, mems, 28))
 			} else {
@@ -300,14 +292,14 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 				}
 			}
 			a1 := []int32{0, 1, 1, -1, r.Int32()}[r.IntN(5)]
-			p := ctest_sub_456D60(a1)
+			ctest_sub_456D60(a1)
 			mems := append(append(testMems{opts, players}, lists[0]...), lists[1]...)
-			ret = []any{a1, mems.ref(uint32(uintptr(p))), tg.ref(optsWin.u32(0))}
+			ret = []any{a1, tg.ref(optsWin.u32(0))}
 			for h, head := range []cmem{opts, players} {
 				ret = append(ret.([]any), mems.ref(head.u32(0)), mems.ref(head.u32(4)), mems.ref(head.u32(8)), left(head, lists[h], mems, -1))
 			}
 		}
 		res = append(res, ret, tg.state())
 	}
-	require.Equal(t, "016d4cd7131f968df9f8958a3f9c58d7a0c60d04", hashResults(res...))
+	require.Equal(t, "dd1d4d8f997409838009e6c3fbfb73b9c859a837", hashResults(res...))
 }

@@ -137,7 +137,7 @@ func sub_4875B0(a1 *C.int) *C.int {
 }
 
 //export sub_4876A0
-func sub_4876A0(a1 **C.uint32_t) unsafe.Pointer {
+func sub_4876A0(a1 **C.uint32_t) C.uintptr_t {
 	d := dword_587000_155144
 	drv := (*audioDriver5)(d)
 	drv.LockCnt++
@@ -146,9 +146,9 @@ func sub_4876A0(a1 **C.uint32_t) unsafe.Pointer {
 	drv.LockCnt = res
 	if int32(res) < 0 {
 		drv.LockCnt = 0
-		return d
+		return C.uintptr_t(uintptr(d))
 	}
-	return intPtr(C.int(res))
+	return C.uintptr_t(res)
 }
 
 //export sub_48D4A0

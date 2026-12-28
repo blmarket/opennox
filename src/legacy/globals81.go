@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of the items of the inventory (in its grid, or dragged), the tables of pointers and
@@ -136,7 +137,7 @@ func sub_470650(a1 C.char, a2 C.short) C.char {
 //export sub_42C770
 func sub_42C770(this *C.nox_packet_field_t) C.int {
 	// Frees the data of the field, and resets it (of the id at 741688).
-	C.free(this.data)
+	alloc.FreePinned(this.data)
 	C.strcpy((*C.char)(unsafe.Pointer(this)), (*C.char)(memmap.PtrOff(0x5D4594, 741688)))
 	this.data_type = 0
 	this.size = 0

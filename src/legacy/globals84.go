@@ -2,8 +2,6 @@ package legacy
 
 /*
 #include <stddef.h>
-#include <stdlib.h>
-#include <string.h>
 #include "nox_wchar.h"
 */
 import "C"
@@ -176,8 +174,7 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	tm := asTeamP(p)
 	n := uint8(nox_wcslen(a1))
 	size := 2*int(n) + 18
-	buf := C.calloc(1, C.size_t(size))
-	b := unsafe.Slice((*byte)(buf), size)
+	b := make([]byte, size)
 	binary.LittleEndian.PutUint16(b[0:], 196)
 	binary.LittleEndian.PutUint32(b[2:], uint32(uint8(tm.IDVal)))
 	binary.LittleEndian.PutUint32(b[6:], uint32(tm.Ind60()))
@@ -187,6 +184,5 @@ func sub_4197C0(a1 *C.wchar2_t, a2 C.int) {
 	b[16] = uint8(tm.ColorInd)
 	b[17] = uint8(tm.Field68)
 	copy(b[18:], unsafe.Slice((*byte)(p), 2*int(n)))
-	nox_xxx_netSendPacket1_4E5390(a2, C.int(uintptr(buf)), C.int(size), 0, 1)
-	C.free(buf)
+	nox_xxx_netSendPacket_4E5030(a2, unsafe.Pointer(&b[0]), C.int(size), 0, 1, 1)
 }

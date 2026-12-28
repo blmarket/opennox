@@ -273,8 +273,6 @@ func sub_4E41B0(a1 *C.char) C.int {
 		return 0
 	}
 	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1563936))
-	delim, freeDelim := alloc.CString("\r\t\n")
-	defer freeDelim()
 	banned, freeBanned := alloc.CString("[Banned Users]")
 	defer freeBanned()
 	allowed, freeAllowed := alloc.CString("[Allowed Users]")
@@ -286,7 +284,8 @@ func sub_4E41B0(a1 *C.char) C.int {
 					nox_fs_close(v1)
 					return 1
 				}
-				if C.strtok(buf, (*C.char)(unsafe.Pointer(delim))) != nil {
+				var st *byte
+				if cStrtok(buf, "\r\t\n", &st) != nil {
 					break
 				}
 			}
@@ -307,8 +306,6 @@ func sub_4E41B0(a1 *C.char) C.int {
 
 func sub_4E42C0(a1 *C.FILE) C.int {
 	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1563936))
-	delim, freeDelim := alloc.CString("\r\t\n")
-	defer freeDelim()
 	zeroStr, freeZero := alloc.CString("0")
 	defer freeZero()
 	v4, freeV4 := alloc.New([26]C.wchar2_t{})
@@ -317,7 +314,8 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 		if !bool(nox_fs_fgets(a1, buf, 1024)) {
 			return 1
 		}
-		v1 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))
+		var st *byte
+		v1 := cStrtok(buf, "\r\t\n", &st)
 		if v1 == nil {
 			return 1
 		}
@@ -325,7 +323,7 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 		if !bool(nox_fs_fgets(a1, buf, 1024)) {
 			return 1
 		}
-		v2 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))
+		v2 := cStrtok(buf, "\r\t\n", &st)
 		if v2 == nil {
 			return 0
 		}
@@ -339,12 +337,11 @@ func sub_4E42C0(a1 *C.FILE) C.int {
 
 func sub_4E4390(a1 *C.FILE) C.int {
 	buf := (*C.char)(memmap.PtrOff(0x5D4594, 1563936))
-	delim, freeDelim := alloc.CString("\r\t\n")
-	defer freeDelim()
 	v3, freeV3 := alloc.New([26]C.wchar2_t{})
 	defer freeV3()
 	for bool(nox_fs_fgets(a1, buf, 1024)) {
-		v1 := C.strtok(buf, (*C.char)(unsafe.Pointer(delim)))
+		var st *byte
+		v1 := cStrtok(buf, "\r\t\n", &st)
 		if v1 == nil {
 			break
 		}

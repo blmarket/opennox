@@ -264,22 +264,20 @@ func sub_416920() C.int {
 	return sub_4E41B0((*C.char)(memmap.PtrOff(0x587000, 54280)))
 }
 
-func sub_416950() *C.nox_banned_user_t {
+func sub_416950() {
 	sub_4E43F0(internCStr("ban.txt"))
 	for v0 := sub_4168E0(); v0 != nil; {
 		v1 := sub_4168F0(v0)
 		nox_common_list_remove_425920(unsafe.Pointer(v0))
-		C.free(unsafe.Pointer(v0))
+		alloc.FreePinned(unsafe.Pointer(v0))
 		v0 = v1
 	}
-	result := sub_416900()
-	for v3 := result; v3 != nil; {
+	for v3 := sub_416900(); v3 != nil; {
 		v4 := sub_416910(v3)
 		nox_common_list_remove_425920(unsafe.Pointer(v3))
-		C.free(unsafe.Pointer(v3))
+		alloc.FreePinned(unsafe.Pointer(v3))
 		v3 = v4
 	}
-	return result
 }
 
 func nox_xxx_playerByName_4170D0(a1 *C.wchar2_t) *C.char {

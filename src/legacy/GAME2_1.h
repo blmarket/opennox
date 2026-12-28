@@ -101,7 +101,7 @@ int sub_4675B0();
 short sub_4675E0(int a1, short a2, short a3);
 int sub_467650();
 void sub_467680();
-nox_window* nox_xxx_wndGetHandle_4676A0();
+uintptr_t nox_xxx_wndGetHandle_4676A0();
 int sub_4676D0(int a1);
 int sub_467700(int a1);
 int sub_467740(int a1);

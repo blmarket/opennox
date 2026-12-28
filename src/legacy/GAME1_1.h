@@ -5,7 +5,7 @@
 #include "defs.h"
 #include "common__system__team.h"
 
-void* sub_421430();
+void sub_421430();
 void sub_418800(wchar2_t* a1, wchar2_t* a2, int a3);
 int sub_418830(int a1, int a2);
 char* sub_4189D0();
@@ -166,7 +166,7 @@ void nox_common_list_remove_425920(void* a1);
 nox_list_item_t* nox_common_list_getNext_425940(nox_list_item_t* list);
 int sub_425960(int a1);
 void sub_4259C0();
-int* sub_4259F0();
+void sub_4259F0();
 nox_player_team_t* sub_425A50();
 nox_player_team_t* sub_425A60(nox_player_team_t* a1);
 int sub_427C80(int4* a1, int4* a2);
@@ -174,7 +174,7 @@ nox_player_team_t* sub_425A70(int a1);
 int sub_425AA0(int a1);
 nox_player_team_t* sub_425AD0(int a1, wchar2_t* a2);
 void sub_425B30(nox_player_team_t* a1, int a2);
-char* sub_425B60(nox_player_team_t* lpMem, int a2);
+void sub_425B60(nox_player_team_t* lpMem, int a2);
 nox_player_team_member_t* sub_425BC0(nox_player_team_t* a1);
 nox_player_team_member_t* sub_425BE0(nox_player_team_member_t* a1);
 int nox_xxx_countObserverPlayers_425BF0();

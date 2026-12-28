@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of tables of the client: the flags of the abilities, the indexes of the found items,
@@ -108,7 +109,7 @@ func sub_456E40(a1, a2 C.int) C.int {
 		if uint32((*C.nox_playrlst_item_t)(p).field_60) == uint32(a1) {
 			if a2 != 0 {
 				nox_common_list_remove_425920(p)
-				C.free(p)
+				alloc.FreePinned(p)
 			}
 			return i
 		}

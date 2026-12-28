@@ -162,8 +162,8 @@ func TestJournalsTeamsCounts(t *testing.T) {
 				ts = append(ts, tm)
 			}
 			list(teams, ts)
-			ret = exactRef(ts, uint32(uintptr(ctest_sub_4259F0())))
-			ret = []any{ret, exactRef(testMems{teams}, teams.u32(0)), exactRef(testMems{teams}, teams.u32(4))}
+			ctest_sub_4259F0()
+			ret = []any{exactRef(testMems{teams}, teams.u32(0)), exactRef(testMems{teams}, teams.u32(4))}
 			copy(teams, make([]byte, 12))
 		case 3:
 			// (Of all the players active and ready, of their indices, more often: the players
@@ -277,5 +277,5 @@ func TestJournalsTeamsCounts(t *testing.T) {
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
-	require.Equal(t, "dc2c692d16d67bf6df412db2be777fb2bb6378a9", hashResults(res...))
+	require.Equal(t, "7b2f4a9cad0ab78ee29f149ef1152b3bb2e51a33", hashResults(res...))
 }

@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -28,7 +29,7 @@ func journalRemove(pi *server.Player, e *server.PlayerJournal) {
 	if e == pi.Journal {
 		pi.Journal = e.Next
 	}
-	C.free(unsafe.Pointer(e))
+	alloc.FreePinned(unsafe.Pointer(e))
 }
 
 //export nox_xxx_journalEntryRemove_427590
@@ -61,22 +62,20 @@ func sub_4277B0(a1p *nox_object_t, a2 C.ushort) C.int {
 }
 
 //export sub_4259F0
-func sub_4259F0() *C.int {
+func sub_4259F0() {
 	// Frees the teams (of the list at 599460), and their members.
-	first := sub_425A50()
-	for t := first; t != nil; {
+	for t := sub_425A50(); t != nil; {
 		next := sub_425A60(t)
 		for m := sub_425BC0(t); m != nil; {
 			mn := sub_425BE0(m)
 			nox_common_list_remove_425920(unsafe.Pointer(m))
-			C.free(unsafe.Pointer(m))
+			alloc.FreePinned(unsafe.Pointer(m))
 			m = mn
 		}
 		nox_common_list_remove_425920(unsafe.Pointer(t))
-		C.free(unsafe.Pointer(t))
+		alloc.FreePinned(unsafe.Pointer(t))
 		t = next
 	}
-	return (*C.int)(unsafe.Pointer(first))
 }
 
 // playerCounted is whether the player info pi counts: not of the observer (in a game of the flag

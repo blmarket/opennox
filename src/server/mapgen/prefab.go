@@ -593,6 +593,12 @@ func (g *Generator) FreePrefabNames() {
 	g.host.Free(u32Ptr(*g.s.PrefabNamesPtr))
 }
 
+// PrefabNameAddr returns the raw numeric address of PrefabName at signed index idx (sub_526AA0).
+// Computing the address as uintptr avoids forming an out-of-bounds Go pointer for negative indices.
+func (g *Generator) PrefabNameAddr(idx int32) uintptr {
+	return uintptr(*g.s.PrefabNamesPtr) + uintptr(int32(unsafe.Sizeof(PrefabName{}))*idx)
+}
+
 // PrefabNameEntry returns the PrefabName at signed index idx (sub_526AA0).
 func (g *Generator) PrefabNameEntry(idx int32) *PrefabName {
 	base := u32Ptr(*g.s.PrefabNamesPtr)

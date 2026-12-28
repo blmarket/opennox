@@ -17,7 +17,6 @@ extern uint32_t dword_5d4594_3798832;
 extern uint32_t dword_5d4594_3798836;
 extern uint32_t dword_5d4594_3798840;
 extern void* nox_video_tileBuf_ptr_3798796;
-extern void* nox_video_tileBuf_end_3798844;
 extern nox_tileDef_t nox_tile_defs_arr[176];
 extern obj_5D4594_2650668_t** ptr_5D4594_2650668;
 extern void (*func_587000_154940)(int2*, uint32_t, uint32_t);

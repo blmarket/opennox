@@ -182,7 +182,7 @@ func TestStaminaMovesUsers(t *testing.T) {
 			}
 			k := int32(r.IntN(5))
 			if head.addr(0) == lists[0].addr(0) {
-				ret = ctest_sub_416860(k) == nil
+				ret = ctest_sub_416860(k) == 0
 			} else {
 				ctest_sub_416820(k)
 			}

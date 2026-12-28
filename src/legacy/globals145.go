@@ -22,10 +22,11 @@ var space = internCStr(" ")
 func sub_5365B0(a1 *C.char, a2 C.int) C.int {
 	// Parses the sounds (at 36 and 40) of the words of a1.
 	d := (*server.TriggerUpdateData)(intPtr(a2))
-	if v := C.strtok(a1, space); v != nil {
+	var st *byte
+	if v := cStrtok(a1, " ", &st); v != nil {
 		d.PressSound = uint32(nox_xxx_utilFindSound_40AF50(v))
 	}
-	if v := C.strtok(nil, space); v != nil {
+	if v := cStrtok(nil, " ", &st); v != nil {
 		d.ReleaseSound = uint32(nox_xxx_utilFindSound_40AF50(v))
 	}
 	return 1
@@ -44,8 +45,9 @@ func nox_xxx_collideDamageLoad_536E10(a1 *C.char, a2 C.int) C.int {
 	// Parses the amount (at 0) and the type of the damage (at 4) of the words of a1. Whether of a
 	// type.
 	d := (*collideDamage145)(intPtr(a2))
-	d.Amount = uint8(C.atoi(C.strtok(a1, space)))
-	v := nox_xxx_parseDamageTypeByName_4E0A00(C.strtok(nil, space))
+	var st *byte
+	d.Amount = uint8(C.atoi(cStrtok(a1, " ", &st)))
+	v := nox_xxx_parseDamageTypeByName_4E0A00(cStrtok(nil, " ", &st))
 	d.Type = uint32(v)
 	return bool2Cint(v != 18)
 }
@@ -53,7 +55,8 @@ func nox_xxx_collideDamageLoad_536E10(a1 *C.char, a2 C.int) C.int {
 //export sub_536E50
 func sub_536E50(a1 *C.char, a2 *C.uint8_t) C.int {
 	// Parses the number of the word of a1.
-	*a2 = C.uint8_t(C.atoi(C.strtok(a1, space)))
+	var st *byte
+	*a2 = C.uint8_t(C.atoi(cStrtok(a1, " ", &st)))
 	return 1
 }
 
@@ -61,7 +64,8 @@ func sub_536E50(a1 *C.char, a2 *C.uint8_t) C.int {
 func sub_536E80(a1 *C.char, a2 *C.int) C.int {
 	// Parses the numbers (both of the first word, as the C code) of a1.
 	s := unsafe.Slice(a2, 2)
-	s[0] = C.atoi(C.strtok(a1, space))
-	s[1] = C.atoi(C.strtok(a1, space))
+	var st *byte
+	s[0] = C.atoi(cStrtok(a1, " ", &st))
+	s[1] = C.atoi(cStrtok(a1, " ", &st))
 	return 1
 }

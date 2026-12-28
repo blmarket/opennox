@@ -35,7 +35,7 @@ func TestGame21Getters(t *testing.T) {
 		g1049508.set32(0, v)
 		require.Equal(t, bool2int32(v != 0), ctest_sub_460D40())
 		g1062452.set32(0, v)
-		require.Equal(t, uintptr(v), uintptr(ctest_nox_xxx_wndGetHandle_4676A0()))
+		require.Equal(t, uintptr(v), ctest_nox_xxx_wndGetHandle_4676A0())
 		for _, v2 := range []uint32{0, 1, 0xFFFFFFFF} {
 			g1090048.set32(0, v)
 			g1090120.set32(0, v2)

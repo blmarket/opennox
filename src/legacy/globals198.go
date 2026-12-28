@@ -9,6 +9,8 @@ import (
 	"encoding/binary"
 	"math/bits"
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of the buffers of the packets, ported to Go. They keep their C names and signatures,
@@ -25,7 +27,7 @@ func sub_42C480(this *C.nox_packet_t, a2 *C.uint) *C.uint16_t {
 		size = uint32(f.size) + v + (-((uint32(uint8(f.size)) + uint32(uint8(v))) & 3) & 3)
 	}
 	*a2 = C.uint(size)
-	buf := C.calloc(1, C.size_t(size))
+	buf := alloc.AllocPinned(1, uintptr(size))
 	dst := unsafe.Slice((*byte)(buf), size)
 	binary.BigEndian.PutUint16(dst[0:], uint16(size))
 	binary.BigEndian.PutUint16(dst[2:], uint16(this.id))

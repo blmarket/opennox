@@ -245,14 +245,12 @@ func TestFontBuffersFree(t *testing.T) {
 			}
 			m := newOwned(8)
 			a1.setPtr(4*i, m)
-			if i == 143 {
-				last = m
-			}
+			_ = last
 		}
-		p := uint32(uintptr(ctest_sub_4289D0(a1.ptr(0))))
-		res = append(res, last != nil && p == uint32(last.addr(0)), p == 0, a1.clone(), cnt.u32(0))
+		ctest_sub_4289D0(a1.ptr(0))
+		res = append(res, a1.clone(), cnt.u32(0))
 	}
-	require.Equal(t, "b765acc49cf7345e79aa314c2e9728a48d6f10e2", hashResults(res...))
+	require.Equal(t, "143a29e3993afcb3430379b7fd2e58b136e54f9f", hashResults(res...))
 }
 
 func TestJournalQuestsDelete(t *testing.T) {
@@ -287,12 +285,8 @@ func TestJournalQuestsDelete(t *testing.T) {
 			}
 		}
 		before := q.list(head)
-		p := uint32(uintptr(ctest_sub_5007E0(newCstr(t, pat).ptr(0))))
-		var ret any = p
-		if _, ok := q.ids[p]; ok {
-			ret = q.id(p)
-		}
-		res = append(res, pat, before, ret, q.list(head), buf.clone())
+		ctest_sub_5007E0(newCstr(t, pat).ptr(0))
+		res = append(res, pat, before, q.list(head), buf.clone())
 		for head.u32(0) != 0 {
 			ctest_sub_500790(unsafe.Pointer(uintptr(head.u32(0))))
 		}
@@ -305,7 +299,7 @@ func TestJournalQuestsDelete(t *testing.T) {
 		}
 		res = append(res, ctest_sub_5009B0(newCstr(t, a).ptr(0)), buf.clone())
 	}
-	require.Equal(t, "993721bbb1683730de47cd8015547ee6f43a2f4b", hashResults(res...))
+	require.Equal(t, "e1587cd488216b8c6fe2252ba4586435c6fce513", hashResults(res...))
 }
 
 func TestDialogListsFree(t *testing.T) {

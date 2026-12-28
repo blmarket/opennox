@@ -161,7 +161,7 @@ int nox_xxx_mapGen_InPrefab2_5266F0(int a1);
 int nox_xxx_mapGenPlacePrefabs_526830(int a1);
 int sub_5268F0(char* a1);
 char* sub_526950();
-nox_mapgen_prefabName_t* sub_526AA0(int a1);
+uintptr_t sub_526AA0(int a1);
 void nox_xxx_mapGenSetRngSeed_526AB0(unsigned int a1);
 signed int nox_xxx_mapGenRandFunc_526AC0(int a1, signed int a2);
 int nox_xxx_mapGenRandFunc2_526B00(int a1, signed int a2);

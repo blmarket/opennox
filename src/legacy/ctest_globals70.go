@@ -21,8 +21,8 @@ func ctest_sub_4277B0(a1 unsafe.Pointer, a2 uint16) int32 {
 	return int32(C.sub_4277B0((*C.nox_object_t)(a1), C.ushort(a2)))
 }
 
-func ctest_sub_4259F0() unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4259F0())
+func ctest_sub_4259F0() {
+	C.sub_4259F0()
 }
 
 func ctest_sub_4E4100() int32 {

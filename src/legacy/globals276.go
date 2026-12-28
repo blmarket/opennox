@@ -131,11 +131,11 @@ func nox_thing_cond_animate_draw(a1 *C.uint32_t, dr *C.nox_drawable) C.int {
 func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 	if a1 == 1 {
 		n := int(ptr_5D4594_754088_cnt)
-		arr := (*C.obj_5D4594_754088_t)(C.realloc(unsafe.Pointer(ptr_5D4594_754088), C.size_t(unsafe.Sizeof(C.obj_5D4594_754088_t{}))*C.size_t(n+1)))
-		ptr_5D4594_754088 = arr
+		arr := (*C.obj_5D4594_754088_t)(alloc.ReallocPinned(unsafe.Pointer(ptr_5D4594_754088), unsafe.Sizeof(C.obj_5D4594_754088_t{})*uintptr(n+1)))
 		if arr == nil {
 			panic("sub_42EBB0: realloc failed")
 		}
+		ptr_5D4594_754088 = arr
 		el := &unsafe.Slice(arr, n+1)[n]
 		el.fnc = (*[0]byte)(fnc)
 		el.field_4 = field_4
@@ -143,11 +143,11 @@ func sub_42EBB0(a1 C.uint, fnc unsafe.Pointer, field_4 C.int, name *C.char) {
 		ptr_5D4594_754088_cnt++
 	} else if a1 == 2 {
 		n := int(ptr_5D4594_754092_cnt)
-		arr := (*C.obj_5D4594_754088_t)(C.realloc(unsafe.Pointer(ptr_5D4594_754092), C.size_t(unsafe.Sizeof(C.obj_5D4594_754088_t{}))*C.size_t(n+1)))
-		ptr_5D4594_754092 = arr
+		arr := (*C.obj_5D4594_754088_t)(alloc.ReallocPinned(unsafe.Pointer(ptr_5D4594_754092), unsafe.Sizeof(C.obj_5D4594_754088_t{})*uintptr(n+1)))
 		if arr == nil {
 			panic("sub_42EBB0: realloc failed")
 		}
+		ptr_5D4594_754092 = arr
 		el := &unsafe.Slice(arr, n+1)[n]
 		el.fnc = (*[0]byte)(fnc)
 		el.field_4 = field_4

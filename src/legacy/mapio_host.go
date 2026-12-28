@@ -66,9 +66,9 @@ func MapIO() *mapio.MapIO {
 func (legacyMapIOHost) CryptFile() *cryptfile.CryptFile { return cryptfile.Global() }
 func (legacyMapIOHost) XFer() *xfer.Codec               { return legacyXFerCodec }
 func (legacyMapIOHost) Calloc(n, size uintptr) unsafe.Pointer {
-	return C.calloc(C.size_t(n), C.size_t(size))
+	return alloc.AllocPinned(n, size)
 }
-func (legacyMapIOHost) Free(p unsafe.Pointer) { C.free(p) }
+func (legacyMapIOHost) Free(p unsafe.Pointer) { alloc.FreePinned(p) }
 
 func (legacyMapIOHost) CryptOpen(path string, mode, key int) int {
 	cs, free := alloc.CString(path)

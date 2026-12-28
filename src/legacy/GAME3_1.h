@@ -5,9 +5,9 @@
 
 int sub_4B9470(char** a1);
 int sub_4B94E0(nox_drawable* dr);
-uint32_t* sub_4B95D0(nox_drawable* dr);
-uint32_t* sub_4B9650(int a1);
-uint32_t* sub_4B96F0(nox_drawable* dr);
+uint32_t sub_4B95D0(nox_drawable* dr);
+uint32_t sub_4B9650(int a1);
+uint32_t sub_4B96F0(nox_drawable* dr);
 void sub_4BA670(int a1, int a2, int a3, int a4, int a5);
 int nox_xxx_prepareLightningEffects_4BAB30();
 int sub_4BC720(int a1);

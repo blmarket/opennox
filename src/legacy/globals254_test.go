@@ -233,7 +233,7 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 				f = ctestMemfileAt(nil, 0)
 			case end == 0:
 				f = ctestMemfileAt(fbuf[:1], 0)
-				f.end = f.data
+				f.end = 0
 			default:
 				f = ctestMemfileAt(fbuf[:end], 0)
 			}
@@ -244,7 +244,11 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 		// in some, and of words of their indexes at 32 (of the images: not pointers).
 		setDefs := func(m cmem, n int) {
 			for i := range m[:60*n] {
-				m[i] = uint8(r.Uint32())
+				b := uint8(r.Uint32())
+				if off := i % 60; off >= 32 && off < 36 {
+					continue
+				}
+				m[i] = b
 			}
 			for i := 0; i < n; i++ {
 				if r.IntN(4) != 0 {

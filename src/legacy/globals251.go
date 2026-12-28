@@ -12,6 +12,7 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 // Functions of the parses of the pretty images of the things, of their static and animated
@@ -90,7 +91,7 @@ func sub_44BE90(a1 C.int, f *nox_memfile) C.int {
 	// each). Its result is 1, or 0 of no images allocated (of the negative counts), of 0 at 4.
 	ani := (*client.AnimationVector)(intPtr(a1))
 	// This native frame slot can also contain uninitialized bytes.
-	*(*uintptr)(unsafe.Pointer(&ani.Frames[0])) = uintptr(C.calloc(C.size_t(int16(ani.Cnt40)), C.size_t(unsafe.Sizeof(*ani.Frames[0]))))
+	*(*uintptr)(unsafe.Pointer(&ani.Frames[0])) = uintptr(alloc.AllocPinned(uintptr(uint32(int32(int16(ani.Cnt40)))), unsafe.Sizeof(*ani.Frames[0])))
 	if ani.Frames[0] == nil {
 		return 0
 	}
@@ -124,7 +125,7 @@ func nox_xxx_spriteLoadStaticRandomData_44C000(attr_value *C.char, f *nox_memfil
 	v4.size = 12
 	v15 := nox_memfile_read_u8(f)
 	v4.count = v15
-	result := C.calloc(C.size_t(v15), 4)
+	result := alloc.AllocPinned(uintptr(v15), 4)
 	v4.images = (**nox_video_bag_image_t)(result)
 	if result == nil {
 		return nil
@@ -165,7 +166,7 @@ func nox_things_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *C
 	nox_memfile_read(unsafe.Pointer(attr_value), 1, C.int(v20), f)
 	endCStr(attr_value, int(v20))
 	v5.kind = C.uint32_t(get_animation_kind_id_44B4C0(attr_value))
-	result := C.calloc(C.size_t(v5.count), 4)
+	result := alloc.AllocPinned(uintptr(v5.count), 4)
 	v5.images = (**nox_video_bag_image_t)(result)
 	if result == nil {
 		return false

@@ -755,7 +755,7 @@ func sub_4B5010(a1 C.int, a2 C.uint, a3 C.int, a4 C.int) C.int {
 		return 0
 	}
 	if a2 == 2 {
-		C.free(unsafe.Pointer(v5))
+		alloc.FreePinned(unsafe.Pointer(v5))
 		return 0
 	}
 	if a2 != 23 {
@@ -801,7 +801,7 @@ func nox_xxx_wndScrollBoxProc_4B5320(a1 C.int, a2 C.uint, a3 C.int, a4 C.uint) C
 		C.g313_wnd_call94(C.int(uintptr(unsafe.Pointer(win.draw_data.win))), 16396, a1, C.int(v5.value))
 		return 0
 	case 2:
-		C.free(unsafe.Pointer(v5))
+		alloc.FreePinned(unsafe.Pointer(v5))
 		return 0
 	case 0x17:
 		if a3 != 0 {

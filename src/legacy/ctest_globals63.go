@@ -19,8 +19,8 @@ func ctest_sub_4D6880(a1 int32, a2 int32) int32 {
 	return int32(C.sub_4D6880(C.int(a1), C.int(a2)))
 }
 
-func ctest_sub_4D1250(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4D1250(C.int(a1)))
+func ctest_sub_4D1250(a1 int32) int32 {
+	return int32(C.sub_4D1250(C.int(a1)))
 }
 
 func ctest_nox_xxx_mapFindCrown_4CFC30() {

@@ -24,9 +24,13 @@ extern uint32_t nox_xxx_screenWidth_587000_184452;
 extern uint32_t dword_5d4594_1316408;
 */
 import "C"
-import "unsafe"
+import (
+	"unsafe"
 
-func ctest_malloc_281(n int) unsafe.Pointer { return C.calloc(1, C.size_t(n)) }
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
+)
+
+func ctest_malloc_281(n int) unsafe.Pointer { return alloc.AllocPinned(1, uintptr(n)) }
 
 func ctest_nox_parse_thing_light_dir(obj, f, attr unsafe.Pointer) bool {
 	return bool(nox_parse_thing_light_dir((*C.nox_thing)(obj), (*C.nox_memfile)(f), (*C.char)(attr)))

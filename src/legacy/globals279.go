@@ -779,12 +779,11 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 		draw.win = v8
 	}
 	nox_gui_windowCopyDrawData_46AF80(v8, unsafe.Pointer(draw))
-	v9 := C.calloc(C.size_t(opts.count), C.sizeof_nox_scrollListBox_item)
+	v9 := alloc.AllocPinned(uintptr(uint32(opts.count)), C.sizeof_nox_scrollListBox_item)
 	opts.items = (*C.nox_scrollListBox_item)(v9)
 	if v9 == nil {
 		return nil
 	}
-	C.memset(v9, 0, C.size_t(524*int32(opts.count)))
 	v10 := int32(a6)
 	opts.field_13_0 = C.uint16_t(a6)
 	if v21 {
@@ -797,10 +796,10 @@ func nox_gui_newScrollListBox_4A4310(a1p *C.nox_window, a2, a3, a4, a5, a6, a7 C
 	opts.field_11_0 = 0
 	opts.field_10 = 0
 	if v11 != 0 {
-		v12 := C.calloc(C.size_t(opts.count), 4)
+		v12 := alloc.AllocPinned(uintptr(uint32(opts.count)), 4)
 		opts.field_12 = (*C.uint32_t)(v12)
 		if v12 == nil {
-			C.free(unsafe.Pointer(opts.items))
+			alloc.FreePinned(unsafe.Pointer(opts.items))
 			return nil
 		}
 		C.memset(v12, 0xFF, C.size_t(4*int32(opts.count)))

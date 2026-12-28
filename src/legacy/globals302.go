@@ -407,7 +407,7 @@ func sub_467CD0() C.int {
 		v0 = 1
 	}
 	v5 := nox_xxx_wndGetCaptureMain_46AE00()
-	if nox_window_is_child(nox_xxx_wndGetHandle_4676A0(), v5) == 1 {
+	if nox_window_is_child((*C.nox_window)(unsafe.Pointer(uintptr(nox_xxx_wndGetHandle_4676A0()))), v5) == 1 {
 		v6 := nox_xxx_wndGetCaptureMain_46AE00()
 		nox_xxx_wndClearCaptureMain_46ADE0(v6)
 	}

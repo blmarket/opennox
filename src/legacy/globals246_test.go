@@ -366,9 +366,9 @@ func TestClipColumnsBarsRulesColorsOptsHide(t *testing.T) {
 			flag.set32(0, []uint32{0, 0, 2, 0xFFFFFFFF, rnd.Uint32()}[rnd.IntN(5)])
 			a1 := []int32{0, 0, 1, -1, rnd.Int32()}[rnd.IntN(5)]
 			calls = calls[:0]
-			p := ctest_nox_xxx_guiServerOptionsHide_4597E0(a1)
+			ctest_nox_xxx_guiServerOptionsHide_4597E0(a1)
 			mems := append(append(append(testMems{heads[0], heads[1], heads[2]}, lists[0]...), lists[1]...), lists[2]...)
-			out := []any{a1, mems.ref(uint32(uintptr(p))), tg.ref(optsWin.u32(0)), flag.u32(0)}
+			out := []any{a1, tg.ref(optsWin.u32(0)), flag.u32(0)}
 			for _, m := range others {
 				out = append(out, tg.ref(m.u32(0)))
 			}
@@ -380,5 +380,5 @@ func TestClipColumnsBarsRulesColorsOptsHide(t *testing.T) {
 		}
 		res = append(res, ret, append([]any(nil), calls...), tg.state(), rd[:52].clone(), copied.clone(), saved.u32(0))
 	}
-	require.Equal(t, "810e5375fadf4c32641259f9b915436670208f9d", hashResults(res...))
+	require.Equal(t, "f4861e9e6a6d7b38222e56fd3019dd9cb660b0c1", hashResults(res...))
 }

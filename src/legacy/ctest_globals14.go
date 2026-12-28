@@ -84,12 +84,12 @@ func ctest_sub_520EA0(a1 int32) int32 {
 	return int32(C.sub_520EA0(C.int(a1)))
 }
 
-func ctest_sub_4289D0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_4289D0((*unsafe.Pointer)(a1)))
+func ctest_sub_4289D0(a1 unsafe.Pointer) {
+	C.sub_4289D0((*unsafe.Pointer)(a1))
 }
 
-func ctest_sub_5007E0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(C.sub_5007E0((*C.char)(a1)))
+func ctest_sub_5007E0(a1 unsafe.Pointer) {
+	C.sub_5007E0((*C.char)(a1))
 }
 
 func ctest_sub_5009B0(a1 unsafe.Pointer) uint32 {

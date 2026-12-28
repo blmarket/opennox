@@ -178,16 +178,11 @@ func TestWallListFree(t *testing.T) {
 		listOfOwned(head, n)
 		a := uint32(head.addr(0))
 		flag.set32(0, 0)
-		require.Nil(t, ctest_sub_509CB0())
+		ctest_sub_509CB0()
 		items := testListItems(head)
 		require.Equal(t, n, len(items))
 		flag.set32(0, 7)
-		p := uint32(uintptr(ctest_sub_509CB0()))
-		if n == 0 {
-			require.Zero(t, p)
-		} else {
-			require.Equal(t, items[0], p)
-		}
+		ctest_sub_509CB0()
 		require.Equal(t, []uint32{a, a, a}, []uint32{head.u32(0), head.u32(4), head.u32(8)})
 		require.Equal(t, uint32(7), flag.u32(0))
 	}

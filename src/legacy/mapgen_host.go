@@ -206,10 +206,10 @@ func MapGen() *mapgen.Generator {
 type legacyMapGenHost struct{}
 
 func (legacyMapGenHost) Calloc(n, size uintptr) unsafe.Pointer {
-	return C.calloc(C.size_t(n), C.size_t(size))
+	return alloc.AllocPinned(n, size)
 }
 
-func (legacyMapGenHost) Free(p unsafe.Pointer) { C.free(p) }
+func (legacyMapGenHost) Free(p unsafe.Pointer) { alloc.FreePinned(p) }
 
 func (legacyMapGenHost) Ticks() uint64     { return uint64(nox_platform_get_ticks()) }
 func (legacyMapGenHost) Rand() int         { return int(nox_platform_rand()) }

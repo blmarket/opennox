@@ -225,6 +225,7 @@ func (al *Class) Free() {
 	al.static.Clear()
 	al.dynamic.Clear()
 	al.active.Clear()
+	al.byPtr = nil
 }
 
 func (al *Class) freeAllStatic() {

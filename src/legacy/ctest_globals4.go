@@ -116,8 +116,8 @@ func ctest_sub_4675B0() int32 {
 	return int32(C.sub_4675B0())
 }
 
-func ctest_nox_xxx_wndGetHandle_4676A0() unsafe.Pointer {
-	return unsafe.Pointer(C.nox_xxx_wndGetHandle_4676A0())
+func ctest_nox_xxx_wndGetHandle_4676A0() uintptr {
+	return uintptr(C.nox_xxx_wndGetHandle_4676A0())
 }
 
 func ctest_sub_4678C0() int32 {

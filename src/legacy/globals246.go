@@ -164,12 +164,11 @@ func sub_4B5CD0() C.int {
 }
 
 //export nox_xxx_guiServerOptionsHide_4597E0
-func nox_xxx_guiServerOptionsHide_4597E0(a1 C.int) *C.int {
+func nox_xxx_guiServerOptionsHide_4597E0(a1 C.int) {
 	// Hides the window of the options of the servers (at 1046492, if any): it clears the focus of
 	// a child of it, destroys it (reset after), frees its options and its players (of sub_456D60),
 	// and its windows (of sub_4BE610 and sub_4AD820, and the ones at 1046532, 1045516, 1046528 and
-	// 1046536, reset). For a1, it frees the list at 1045956 (of its first item, freed, as its
-	// result) and sets the flag at 129656 of 0x587000; else its result is nil.
+	// 1046536, reset). For a1, it frees the list at 1045956 and sets the flag at 129656 of 0x587000.
 	if dword_5d4594_1046492 != 0 {
 		focus := nox_xxx_wndGetFocus_46B4F0()
 		if nox_window_is_child(winAt(dword_5d4594_1046492), focus) != 0 {
@@ -186,9 +185,8 @@ func nox_xxx_guiServerOptionsHide_4597E0(a1 C.int) *C.int {
 		dword_5d4594_1046536 = 0
 	}
 	if a1 == 0 {
-		return nil
+		return
 	}
-	res := sub_57ADF0((*C.int)(memmap.PtrOff(0x5D4594, 1045956)))
+	sub_57ADF0((*C.int)(memmap.PtrOff(0x5D4594, 1045956)))
 	dword_587000_129656 = 1
-	return res
 }

@@ -30,9 +30,11 @@ static uint32_t c296_htonl(uint32_t v) {
 */
 import "C"
 import (
+	"math"
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
 func nox_shape_box_calc(s *C.nox_shape) {
@@ -60,7 +62,7 @@ func nox_shape_box_calc(s *C.nox_shape) {
 type reportName [10]C.char
 
 func newReportNames(count C.size_t) []*reportName {
-	names := unsafe.Slice((**reportName)(C.calloc(count, C.size_t(unsafe.Sizeof((*reportName)(nil))))), count)
+	names := unsafe.Slice((**reportName)(alloc.AllocPinned(uintptr(count), unsafe.Sizeof((*reportName)(nil)))), count)
 	for i := range names {
 		names[i] = nativeAlloc[reportName]()
 	}
@@ -122,24 +124,24 @@ func sub_4282F0(a1 C.int, a2 C.int, a3 C.size_t) unsafe.Pointer {
 	r := (*gameReport)(intPtr(a1))
 	if r.Names != nil {
 		for _, name := range unsafe.Slice(r.Names, uint32(dword_5d4594_741332)) {
-			C.free(unsafe.Pointer(name))
+			alloc.FreePinned(unsafe.Pointer(name))
 		}
-		C.free(unsafe.Pointer(r.Names))
+		alloc.FreePinned(unsafe.Pointer(r.Names))
 	}
-	C.free(unsafe.Pointer(r.IP))
-	C.free(unsafe.Pointer(r.Connection))
-	C.free(unsafe.Pointer(r.Class))
-	C.free(unsafe.Pointer(r.CMP))
-	C.free(unsafe.Pointer(r.Durations))
-	C.free(unsafe.Pointer(r.PAR))
+	alloc.FreePinned(unsafe.Pointer(r.IP))
+	alloc.FreePinned(unsafe.Pointer(r.Connection))
+	alloc.FreePinned(unsafe.Pointer(r.Class))
+	alloc.FreePinned(unsafe.Pointer(r.CMP))
+	alloc.FreePinned(unsafe.Pointer(r.Durations))
+	alloc.FreePinned(unsafe.Pointer(r.PAR))
 	names := newReportNames(a3)
 	r.Names = unsafe.SliceData(names)
-	r.IP = (*uint32)(C.calloc(a3, 4))
-	r.Connection = (*uint32)(C.calloc(a3, 4))
-	r.Class = (*byte)(C.calloc(a3, 1))
-	r.CMP = (*byte)(C.calloc(a3, 1))
-	r.Durations = (*uint32)(C.calloc(a3, 4))
-	r.PAR = (*byte)(C.calloc(a3, 1))
+	r.IP = (*uint32)(alloc.AllocPinned(uintptr(a3), 4))
+	r.Connection = (*uint32)(alloc.AllocPinned(uintptr(a3), 4))
+	r.Class = (*byte)(alloc.AllocPinned(uintptr(a3), 1))
+	r.CMP = (*byte)(alloc.AllocPinned(uintptr(a3), 1))
+	r.Durations = (*uint32)(alloc.AllocPinned(uintptr(a3), 4))
+	r.PAR = (*byte)(alloc.AllocPinned(uintptr(a3), 1))
 	result := unsafe.Pointer(r.PAR)
 	if a3 != 0 {
 		players := unsafe.Slice((*reportPlayer)(intPtr(a2)), a3)
@@ -173,16 +175,16 @@ func sub_4285C0(a1 *C.short) *C.char {
 	n := C.size_t(cnt)
 	names := newReportNames(n)
 	r.Names = unsafe.SliceData(names)
-	r.IP = (*uint32)(C.calloc(n, 4))
-	r.Class = (*byte)(C.calloc(n, 1))
-	r.CSTS = (*uint32)(C.calloc(n, 4))
-	r.HSTS = (*uint32)(C.calloc(n, 4))
-	r.MKLS = (*uint32)(C.calloc(n, 4))
-	r.ANKS = (*uint32)(C.calloc(n, 4))
-	r.GNDS = (*uint32)(C.calloc(n, 4))
-	r.SECS = (*uint32)(C.calloc(n, 4))
-	r.BPTS = (*uint32)(C.calloc(n, 4))
-	r.Scores = (*uint32)(C.calloc(n, 4))
+	r.IP = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.Class = (*byte)(alloc.AllocPinned(uintptr(n), 1))
+	r.CSTS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.HSTS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.MKLS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.ANKS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.GNDS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.SECS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.BPTS = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
+	r.Scores = (*uint32)(alloc.AllocPinned(uintptr(n), 4))
 	v20 := 0
 	v12 := nox_common_playerInfoGetFirst_416EA0()
 	result := (*C.char)(unsafe.Pointer(v12))
@@ -217,47 +219,57 @@ func sub_4285C0(a1 *C.short) *C.char {
 func sub_428810(a1 C.int, a2 C.int) C.int {
 	v2 := sub_42ADA0(a1, a2, C.short(memmap.Int16(0x5D4594, 741308)), (*C.uint)(memmap.PtrOff(0x5D4594, 741312)))
 	v3 := sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v2)), (*C.int)(memmap.PtrOff(0x5D4594, 741312)))
-	C.free(unsafe.Pointer(v2))
+	alloc.FreePinned(unsafe.Pointer(v2))
 	var v6 [72]C.char
 	a2v := a2
 	if sub_420360(&v6[0], (*C.uint16_t)(unsafe.Pointer(&a2v))) != 0 {
 		C.abort()
 	}
-	C.free(unsafe.Pointer(v3))
+	alloc.FreePinned(unsafe.Pointer(v3))
 	return 1
 }
 
 func sub_428890(a1 *C.short) C.int {
 	v1 := sub_42B810(a1, (*C.uint)(memmap.PtrOff(0x5D4594, 741300)))
 	v2 := sub_42A8B0((*C.uint8_t)(unsafe.Pointer(v1)), (*C.int)(memmap.PtrOff(0x5D4594, 741300)))
-	C.free(unsafe.Pointer(v1))
+	alloc.FreePinned(unsafe.Pointer(v1))
 	var v5 [72]C.char
 	a1v := a1
 	if sub_420360(&v5[0], (*C.uint16_t)(unsafe.Pointer(&a1v))) != 0 {
 		C.abort()
 	}
-	C.free(unsafe.Pointer(v2))
+	alloc.FreePinned(unsafe.Pointer(v2))
 	return 1
 }
 
 func sub_42A8B0(a1 *C.uint8_t, a2 *C.int) *C.uint16_t {
 	var v10 C.nox_packet_t
-	v2 := *a2
-	v3 := (*C.uint8_t)(C.calloc(C.size_t(v2), 2))
-	sub_42A970(a1, v3, a2)
-	v4 := sub_42AC50(v3, (*C.size_t)(unsafe.Pointer(a2)))
-	if v3 != nil {
-		C.free(unsafe.Pointer(v3))
+	v2 := int(*a2)
+	if v2 < 0 {
+		v2 = 0
 	}
-	if v4 != nil {
+	if v2 > (math.MaxInt32-1)/2 {
+		sub_42C330(&v10)
+		return nil
+	}
+	scratch := make([]byte, 2*v2+1)
+	sub_42A970(a1, (*C.uint8_t)(&scratch[0]), a2)
+	compLen := int(*a2)
+	if compLen < 0 {
+		compLen = 0
+	}
+	if compLen > len(scratch) {
+		compLen = len(scratch)
+	}
+	v4 := sub_42AC50(scratch[:compLen], (*C.size_t)(unsafe.Pointer(a2)))
+	if len(v4) > 0 {
 		v6 := *a2
 		v7 := nativeAlloc[C.nox_packet_field_t]()
 		var v8 *C.nox_packet_field_t
 		if v7 != nil {
-			v8 = sub_42C910(v7, (*C.char)(memmap.PtrOff(0x587000, 71480)), unsafe.Pointer(v4), C.ushort(v6))
+			v8 = sub_42C910(v7, (*C.char)(memmap.PtrOff(0x587000, 71480)), unsafe.Pointer(&v4[0]), C.ushort(v6))
 		}
 		sub_42C360(&v10, v8)
-		C.free(unsafe.Pointer(v4))
 		v9 := sub_42C480(&v10, (*C.uint)(unsafe.Pointer(a2)))
 		sub_42C330(&v10)
 		return v9
@@ -326,18 +338,17 @@ func sub_42AAA0(a1 *C.int) C.double {
 	return C.double(float64(v11) * memmap.Float64(0x581450, 8368))
 }
 
-func sub_42ABF0(a1 C.int, a2 C.int, a3 C.int) {
+func sub_42ABF0(dst []byte, a3 C.int) {
 	if a3 > 0 {
 		a3 = -a3
 	}
 	v3 := sub_42AAA0(&a3)
-	dst := intPtr(a1)
-	for i := int32(0); i < int32(a2); i++ {
+	for i := range dst {
 		v5 := int32(float64(v3) * 255.0)
 		if v5 < 0 {
 			v5 = -v5
 		}
-		unsafe.Slice((*uint8)(dst), a2)[i] = uint8(v5)
+		dst[i] = uint8(v5)
 		v3 = sub_42AAA0(&a3)
 	}
 }

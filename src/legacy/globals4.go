@@ -68,7 +68,9 @@ func sub_467680() {
 }
 
 //export nox_xxx_wndGetHandle_4676A0
-func nox_xxx_wndGetHandle_4676A0() *C.nox_window { return dword_5d4594_1062452 }
+func nox_xxx_wndGetHandle_4676A0() C.uintptr_t {
+	return C.uintptr_t(uintptr(unsafe.Pointer(dword_5d4594_1062452)))
+}
 
 //export sub_467740
 func sub_467740(a1 C.int) C.int {
