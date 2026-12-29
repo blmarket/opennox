@@ -76,9 +76,8 @@ func nox_object_getGold_4FA6D0(a1 *nox_object_t) int32 {
 	return int32(unitPlayerInfo(p).GoldVal)
 }
 
-// mobMorph turns the unit from the class flag from to the class flag to (keeping the high bits):
-// its update data becomes the one at off of it, and its subclass sub.
-//
+// nox_xxx_mobMorphFromPlayer_4FAAC0 morphs a player unit into a monster unit (class flag 4 -> 2),
+// switching its UpdateData to PlayerUpdateData.Bot and setting subclass 16.
 func nox_xxx_mobMorphFromPlayer_4FAAC0(a1 *uint32) int8 {
 	obj := (*server.Object)(unsafe.Pointer(a1))
 	if obj.ObjClass&4 != 0 {

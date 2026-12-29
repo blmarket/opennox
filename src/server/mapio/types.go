@@ -88,7 +88,7 @@ type PolygonVertex struct {
 	Active uint32
 }
 
-// PolygonScripts matches C nox_polygon_scripts_t (256 bytes: two 128-byte script handler names).
+// PolygonScripts holds enter/exit script handler names for a polygon (256 bytes: two 128-byte names).
 type PolygonScripts struct {
 	Enter [128]byte
 	Exit  [128]byte
@@ -156,14 +156,14 @@ func (p *MapPolygon) UpdateBounds(vertices []PolygonVertex) {
 	}
 }
 
-// DblLinkedList matches C nox_dblLinkedList.
+// DblLinkedList is an intrusive doubly-linked list node.
 type DblLinkedList struct {
 	Value unsafe.Pointer
 	Next  *DblLinkedList
 	Prev  *DblLinkedList
 }
 
-// PendingTileItem matches C nox_mapgen_tile_item_t.
+// PendingTileItem is a queued tile placement entry in a doubly-linked list.
 type PendingTileItem struct {
 	Tile    *Tile
 	X       float32

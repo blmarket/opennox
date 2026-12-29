@@ -11,12 +11,12 @@ const (
 	nxzStep     = 64  // bytes looked at for a match before literals are written
 )
 
-// compressor is the compressor state (nxz_compress_t), kept between the parts of a stream.
+// compressor holds the compressor state, kept between the parts of a stream.
 type compressor struct {
 	s *nxzCompress
 }
 
-// newCompressor is nxz_compress_new.
+// newCompressor allocates and initializes a compressor state.
 func newCompressor() compressor {
 	s, _ := alloc.New(nxzCompress{})
 	s.window, _ = alloc.New(nxzHistory{})
@@ -43,7 +43,7 @@ func (t *nxzEncTable) free() {
 	alloc.Free(t.counts)
 }
 
-// free is nxz_compress_free.
+// free releases the compressor state and its internal buffers.
 func (c compressor) free() {
 	if c.s == nil {
 		return
@@ -171,7 +171,7 @@ func abs(v int32) int32 {
 	return v
 }
 
-// encoder writes the codes of the symbols of one call of compress (v135 of nxz_compress).
+// encoder writes the codes of the symbols for one compress call.
 type encoder struct {
 	t      *nxzEncTable
 	out    unsafe.Pointer

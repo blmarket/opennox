@@ -37,7 +37,7 @@ func TestWireCompatibility(t *testing.T) {
 	r := NewRegistry()
 	r.Register(&testSetLabel{})
 
-	// Wire fixture matching legacy xferCBOR:
+	// Wire fixture matching the legacy CBOR encoding:
 	// [ ["Obj.SetLabel", {1: 42, 2: "Hero", 3: [255, 128, 0, 255]}] ]
 	// Encoded using canonical CBOR array-of-2-element-arrays format.
 	wantHex := "81826c4f626a2e5365744c6162656ca301182a02644865726f038418ff18800018ff"

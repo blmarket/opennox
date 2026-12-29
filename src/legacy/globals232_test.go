@@ -236,7 +236,7 @@ func TestUpdateParseMapRemoveCopyRectShield(t *testing.T) {
 			x, y = d.u32(36), d.u32(40)
 			w, h = d.u32(44)-x, d.u32(48)-y
 		}
-		// (Its result is nil or 1, of the result of noxCopyRect: of an int at once.)
+		// (Its result is nil or uintptr(1).)
 		ret2 := uintptr(ctest_nox_client_copyRect_49F6F0(int32(x), int32(y), int32(w), int32(h)))
 		res = append(res, "6F0", x, y, w, h, ret2, d.clone())
 		// The tests of the missiles of the blocks of the shields: of a monster (of its position, its

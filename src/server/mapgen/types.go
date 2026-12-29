@@ -48,7 +48,7 @@ type ItemSet struct {
 	Next    *ItemSet
 }
 
-// ContainsEntry mirrors nox_mapgen_containsEntry_t (64 bytes).
+// ContainsEntry mirrors c_struct_nox_mapgen_containsEntry_t (64 bytes).
 type ContainsEntry struct {
 	Kind uint32
 	Name [60]byte
@@ -132,7 +132,7 @@ type Decor struct {
 	Next            *Decor
 }
 
-// PrefabExit mirrors nox_mapgen_prefabExit_t (16 bytes).
+// PrefabExit mirrors c_struct_nox_mapgen_prefabExit_t (16 bytes).
 type PrefabExit struct {
 	X       int32
 	Y       int32
@@ -155,7 +155,7 @@ type Prefab struct {
 	Next      *Prefab
 }
 
-// PrefabName mirrors nox_mapgen_prefabName_t (64 bytes).
+// PrefabName holds a prefab name and flags (64 bytes).
 type PrefabName struct {
 	Name  [60]byte
 	Flags uint32
@@ -211,7 +211,7 @@ type GridCell struct {
 	Room    *Room
 }
 
-// PrefabIndex mirrors nox_mapgen_prefabIndex_t (76 bytes).
+// PrefabIndex is a prefab table entry with dimensions and file offset (76 bytes).
 type PrefabIndex struct {
 	Name       [64]byte
 	Width      float32
@@ -301,7 +301,7 @@ type TilePlacement struct {
 	Field28   uint32
 }
 
-// DblLinkedList mirrors nox_dblLinkedList (12 bytes on 386).
+// DblLinkedList is an intrusive doubly-linked list node (12 bytes on 386).
 type DblLinkedList struct {
 	Value unsafe.Pointer
 	Next  unsafe.Pointer

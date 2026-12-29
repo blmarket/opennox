@@ -38,7 +38,7 @@ func TestSmallLegacyFiles319(t *testing.T) {
 	if p1 == nil || p2 == nil {
 		t.Fatalf("tileAlloc returned nil")
 	}
-	// struct nox_mapgen_tile_item_t:
+	// mapio.PendingTileItem layout:
 	// 0: nox_tile_t* tile, 4: float x, 8: float y, 12: uint8 field_12, 16: next, 20: prev
 	writeU32(*(*uint32)(unsafe.Add(p1, 4)))
 	writeU32(*(*uint32)(unsafe.Add(p1, 8)))

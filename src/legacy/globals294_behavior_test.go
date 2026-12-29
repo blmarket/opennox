@@ -126,9 +126,9 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 
 		sess, freeSess := alloc.Calloc(1, 64)
 		defer freeSess()
-		stU32(sess, 8, uint32(uintptr(unsafe.Pointer(buyer))))       // player1
-		stU32(sess, 12, uint32(uintptr(unsafe.Pointer(shopkeeper)))) // player2
-		stU32(sess, 16, 1)                                           // is_shop = 1
+		stU32(sess, 8, uint32(uintptr(unsafe.Pointer(buyer))))       // Player1
+		stU32(sess, 12, uint32(uintptr(unsafe.Pointer(shopkeeper)))) // Player2
+		stU32(sess, 16, 1)                                           // IsShop = 1
 
 		item, freeItem := alloc.New(server.Object{})
 		defer freeItem()

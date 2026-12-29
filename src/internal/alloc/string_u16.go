@@ -61,7 +61,7 @@ func GoString16(p *uint16) string {
 	return string(utf16.Decode(arr))
 }
 
-// GoString16S is similar to GoWString16, but accepts a slice and finds a null terminator there.
+// GoString16S is similar to GoString16, but accepts a slice and finds a null terminator there.
 func GoString16S(p []uint16) string {
 	if len(p) == 0 {
 		return ""

@@ -21,14 +21,14 @@ type uint32Vec3 struct {
 	v3 uint32
 }
 
-// nxzEncTable is the Huffman encoder tables (sub_57DF00), nxz_enc_table_t.
+// nxzEncTable holds the Huffman encoder tables (sub_57DF00).
 type nxzEncTable struct {
 	counts    *nxzCounts // 0, 0; uint16_t[274] symbol counts (sub57DD90)
 	countdown uint32     // 1, 4
 	table     *nxzCodes  // 2, 8; copy of nxz_table_6
 }
 
-// nxzCompress is the compressor state (nxz_compress_new), nxz_compress_t.
+// nxzCompress holds the compressor state.
 type nxzCompress struct {
 	window *nxzHistory // 0, 0; 0x10000 bytes
 	pos    uint32      // 1, 4
@@ -36,20 +36,20 @@ type nxzCompress struct {
 	hash   *nxzHashes  // 5, 20; 0x10000 bytes, uint16_t entries
 }
 
-// nxzDecLen is nxz_dec_len_t.
+// nxzDecLen describes a Huffman decode group's bit length and base symbol offset.
 type nxzDecLen struct {
 	bits uint32 // 0, 0
 	base uint32 // 1, 4
 }
 
-// nxzDecTable is the Huffman decoder tables (sub57E8A0), nxz_dec_table_t.
+// nxzDecTable holds the Huffman decoder tables (sub57E8A0).
 type nxzDecTable struct {
 	counts *nxzCounts        // 0, 0; uint16_t[274] symbol counts (sub57DD90)
 	lens   [16]nxzDecLen     // 1, 4; copy of nxz_table_4
 	table  *nxzSymbolsByCode // 33, 132; copy of nxz_table_3
 }
 
-// nxzDecompress is the decompressor state (nxz_decompress_new), nxz_decompress_t.
+// nxzDecompress holds the decompressor state.
 type nxzDecompress struct {
 	window  *nxzHistory // 0, 0; 0x10000 bytes
 	pos     uint32      // 1, 4

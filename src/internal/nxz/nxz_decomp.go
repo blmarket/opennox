@@ -7,12 +7,12 @@ import (
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
-// decompressor is the decompressor state (nxz_decompress_t), kept between the parts of a stream.
+// decompressor holds the decompressor state, kept between the parts of a stream.
 type decompressor struct {
 	s *nxzDecompress
 }
 
-// newDecompressor is nxz_decompress_new.
+// newDecompressor allocates and initializes a decompressor state.
 func newDecompressor() decompressor {
 	s, _ := alloc.New(nxzDecompress{})
 	s.window, _ = alloc.New(nxzHistory{})
@@ -27,7 +27,7 @@ func newDecompressor() decompressor {
 	return decompressor{s: s}
 }
 
-// free is nxz_decompress_free.
+// free releases the decompressor state and its internal buffers.
 func (d decompressor) free() {
 	if d.s == nil {
 		return
@@ -59,7 +59,7 @@ func (d decompressor) bits(n int32, src unsafe.Pointer, si *int32, end int32) in
 	return int32(v)
 }
 
-// decompress is nxz_decompress: it decompresses src into dst, where *dleft and *sleft are the sizes
+// decompress decompresses src into dst, where *dleft and *sleft are the sizes
 // of dst and src. It returns false when it stops at the end of src or dst; it then leaves *dleft and
 // *sleft as they are, even if it wrote or read some of them. When it reaches the end of a block, it
 // returns true and subtracts the sizes it wrote and read from *dleft and *sleft.

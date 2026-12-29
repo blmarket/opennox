@@ -568,7 +568,7 @@ func (obj *ObjectExt) defaults() {
 	obj.HealthRegenPerFrame = -1 // disable
 }
 
-// ObjectEditData is Object.Field189, allocated with GameFlag22 or GameFlag23; mirrors nox_object_editData_t.
+// ObjectEditData is Object.Field189, allocated with GameFlag22 or GameFlag23; mirrors c_struct_nox_object_editData_t.
 type ObjectEditData struct {
 	Handlers [19][128]byte // 0, 0; script handler names, by event
 	Light    [140]byte     // 608, 2432; copy of the light data read with the object

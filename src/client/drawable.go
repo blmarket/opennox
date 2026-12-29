@@ -604,7 +604,7 @@ type Drawable struct {
 	AnimDir             byte           // 74, 297
 	Weight              byte           // 74, 298
 	Field_74_4          byte           // 74, 299
-	DrawFuncPtr         unsafe.Pointer // 75, 300, (*DrawFuncPtr)(uint32_t*, nox_drawable*) same as CObjectType->draw_func
+	DrawFuncPtr         unsafe.Pointer // 75, 300, (*DrawFuncPtr)(uint32_t*, nox_drawable*) same as ObjectType.DrawFunc
 	DrawData            unsafe.Pointer // 76, 304
 	AnimFrameSlave      uint32         // 77, 308
 	Field_78            uint32         // 78, 312

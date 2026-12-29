@@ -259,7 +259,7 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		rFull2 := addOffer(trade.Player2)
 		add("trade_AddOffer2", rBadPl, rFull1, rFull2)
 
-		// sub_5100C0_trade & sub_510640_trade with empty shop_items
+		// sub_5100C0_trade & sub_510640_trade with empty ShopItems
 		u1 := s.Objs.NewObject(&server.ObjectType{})
 		u1UDMem := newCmem(t, 1024)
 		u1UD := u1UDMem.ptr(0)

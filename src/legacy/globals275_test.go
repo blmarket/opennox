@@ -181,7 +181,7 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		dr.set32(120, 0)  // flags30
 		dr.set32(308, 0)  // field_77
 
-		// static_draw_t: { void* img }
+		// nox_thing_static_draw_t: { void* img }
 		staticData := newCmem(t, 8)
 		staticData.set32(0, 0) // img == nil
 		dr.setPtr(304, staticData) // field_76
@@ -195,7 +195,7 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		dr.set32(112, 0)
 		res = append(res, "static_vis", ctest_nox_thing_static_draw(vp.ptr(0), dr.ptr(0)))
 
-		// static_random_draw_t: { uint32 count; void** images; }
+		// nox_thing_static_random_draw_t: { uint32 count; void** images; }
 		imgArr := newCmem(t, 8)
 		imgArr.set32(0, 0)
 		randData := newCmem(t, 8)
@@ -214,7 +214,7 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		res = append(res, "armor_draw", ctest_nox_thing_armor_draw(vp.ptr(0), dr.ptr(0)))
 		res = append(res, "base_draw", ctest_nox_thing_base_draw(vp.ptr(0), dr.ptr(0)))
 
-		// animate_draw_t: { uint32 cnt; uint32 rate; uint32 kind; void** images; }
+		// nox_thing_animate_draw_t: { uint32 cnt; uint32 rate; uint32 kind; void** images; }
 		animData := newCmem(t, 32)
 		animData.set32(0, 1)
 		animData.set32(4, 1)
