@@ -743,9 +743,9 @@ func sub_4C35B0(a1 int32) int32 {
 		nox_window_set_hidden(w, 1)
 	} else {
 		sub_4C3620()
-		cs, free_cs := cStr("nox.cfg")
-		nox_common_writecfgfile(cs)
-		free_cs()
+		if c := GetClient(); c != nil {
+			c.Cli().SaveConfig("nox.cfg")
+		}
 		nox_window_set_hidden(w, 1)
 		sub_472280()
 		sub_4ADA40()

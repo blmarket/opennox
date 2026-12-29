@@ -8,6 +8,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -512,49 +513,41 @@ func nox_xxx_netSpriteUpdate_518AE0(a1, a2 int32, a3 *uint32) int32 {
 	p3 := unsafe.Pointer(a3)
 	v4 := uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(p3)))
 	v5 := uint32(AsObjectP(p3).ObjClass)
-	buf, freeBuf := alloc.New(spriteStatePacket{})
+	buf, freeBuf := alloc.New([4]byte{})
 	defer freeBuf()
 	pBuf := unsafe.Pointer(buf)
-	buf.Unit.set(v4)
 	if v5&0x400000 != 0 && uint32(AsObjectP(p3).ObjSubClass)&0x18 != 0 {
-		buf.Op = 0xB3 // -77
-		buf.State = *(*uint8)(AsObjectP(p3).UpdateData)
+		*buf = gamenet.EncodeSpriteState(0xB3, v4, *(*uint8)(AsObjectP(p3).UpdateData))
 		return nox_xxx_netSendPacket1_4E5390(a2, int32(uintptr(pBuf)), 4, 0, 1)
 	}
 	v7 := uint32(AsObjectP(p3).TypeInd)
 	if v7 == memmap.Uint32(0x5D4594, 2386972) {
-		buf.Op = 57
-		buf.State = (*pentagramState)(AsObjectP(p3).UpdateData).Frame
+		*buf = gamenet.EncodeSpriteState(57, v4, (*pentagramState)(AsObjectP(p3).UpdateData).Frame)
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a2), 1, (*uint8)(pBuf), 4))
 	}
 	if v7 == memmap.Uint32(0x5D4594, 2386980) {
-		buf.Op = 57
-		buf.State = ^(byte(uint32(AsObjectP(p3).ObjFlags) >> 24)) & 1
+		*buf = gamenet.EncodeSpriteState(57, v4, ^(byte(uint32(AsObjectP(p3).ObjFlags) >> 24)) & 1)
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a2), 1, (*uint8)(pBuf), 4))
 	}
 	if v7 == memmap.Uint32(0x5D4594, 2386976) {
-		buf.Op = 0xB4 // -76
-		buf.State = *(*uint8)(AsObjectP(p3).UpdateData) & 1
+		*buf = gamenet.EncodeSpriteState(0xB4, v4, *(*uint8)(AsObjectP(p3).UpdateData) & 1)
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a2), 1, (*uint8)(pBuf), 4))
 	}
 	if v5&0x4000 != 0 {
-		buf.Op = 57
-		buf.State = uint8(AsObjectP(p3).UpdateDataElevator().Field_4) >> 2
+		*buf = gamenet.EncodeSpriteState(57, v4, uint8(AsObjectP(p3).UpdateDataElevator().Field_4)>>2)
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a2), 1, (*uint8)(pBuf), 4))
 	}
 	if v5&0x8000 != 0 {
 		v12 := AsObjectP(p3).UpdateDataElevator()
-		buf.Op = 57
+		var state byte
 		if v12 != nil && v12.Target != nil {
-			buf.State = uint8(v12.Target.UpdateDataElevator().Field_4) >> 2
-		} else {
-			buf.State = 0
+			state = uint8(v12.Target.UpdateDataElevator().Field_4) >> 2
 		}
+		*buf = gamenet.EncodeSpriteState(57, v4, state)
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a2), 1, (*uint8)(pBuf), 4))
 	}
 	if v5&0x80 != 0 {
-		buf.Op = 0xB2 // -78
-		buf.State = uint8((*server.DoorUpdateData)(AsObjectP(p3).UpdateData).Angle)
+		*buf = gamenet.EncodeSpriteState(0xB2, v4, uint8((*server.DoorUpdateData)(AsObjectP(p3).UpdateData).Angle))
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a2), 1, (*uint8)(pBuf), 4))
 	}
 	nox_xxx_netUpdateObjectSpecial_527E50((*nox_object_t)(intPtr(a1)), (*nox_object_t)(p3))

@@ -183,7 +183,7 @@ func sub_478730(a1 *int32) {
 	v14 := int32(dr.TypeIDVal)
 	v13 := int32(slot.Items[slot.Count-1])
 	k, freeK := alloc.CString("BuyLabel")
-	v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 328)
+	v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 328)
 	freeK()
 	nox_go_item_amount_dlg_281(v10, int32(ax), int32(ay), v13, v14, v9, int32(v8), 0, cptr_sub_478850, nil)
 }
@@ -197,7 +197,7 @@ func nox_client_tradeXxxBuyAccept_478880(a1 int32, a2 int16) {
 	} else {
 		nox_xxx_clientPlaySoundSpecial_452D80(925, 100)
 		k, freeK := alloc.CString("pickup.c:CarryingTooMuch")
-		v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 207)
+		v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 207)
 		freeK()
 		nox_xxx_printCentered_445490(v2)
 	}
@@ -212,7 +212,7 @@ func sub_4788F0(a1, a2 int32) {
 	} else {
 		nox_xxx_clientPlaySoundSpecial_452D80(925, 100)
 		k, freeK := alloc.CString("pickup.c:CarryingTooMuch")
-		v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 233)
+		v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 233)
 		freeK()
 		nox_xxx_printCentered_445490(v2)
 	}
@@ -234,7 +234,7 @@ func sub_478B10(a1 *int2) *uint16 {
 	res := (*uint16)(unsafe.Pointer(uintptr(dword_5d4594_1098596)))
 	if res == nil {
 		k, freeK := alloc.CString("SellInstructions")
-		res = nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 597)
+		res = nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 597)
 		freeK()
 		dword_5d4594_1098596 = uint32(uintptr(unsafe.Pointer(res)))
 	}
@@ -264,7 +264,7 @@ func nox_xxx_cliStartShopDlg_478FD0(a1 *uint16, a2 *int8, a3 int32) int32 {
 	}
 	sub_46AEE0(int32(uintptr(unsafe.Pointer(v3))), int32(uintptr(unsafe.Pointer(dst))))
 	if cStrlen(a2) != 0 {
-		s := nox_strman_loadString_40F1D0(a2, (**int8)(memmap.PtrOff(0x5D4594, 1098608)), nil, 1128)
+		s := nox_strman_loadString_40F1D0(a2, (**int8)(memmap.PtrOff(0x5D4594, 1098608)), internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1128)
 		dword_5d4594_1098604 = uint32(uintptr(unsafe.Pointer(s)))
 	} else {
 		dword_5d4594_1098604 = 0
@@ -280,12 +280,12 @@ func nox_xxx_cliStartShopDlg_478FD0(a1 *uint16, a2 *int8, a3 int32) int32 {
 
 func sub_479520(a1 int32) {
 	k1, free1 := alloc.CString("NotEnoughGold")
-	v1 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 1346)
+	v1 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1346)
 	free1()
 	dst := (*uint16)(memmap.PtrOff(0x5D4594, 1097352))
 	nox_go_swprintf_int_281(dst, v1, a1)
 	k2, free2 := alloc.CString("ShopInformationTitle")
-	v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 1350)
+	v2 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1350)
 	free2()
 	nox_xxx_dialogMsgBoxCreate_449A10((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1098576))), v2, dst, 33, nil, nil)
 	nox_xxx_clientPlaySoundSpecial_452D80(925, 100)
@@ -312,7 +312,7 @@ func sub_479740(a1 int32, a2 uint32) {
 	} else {
 		v9 := int32(v4.TypeIDVal)
 		k, freeK := alloc.CString("RepairLabel")
-		v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1580)
+		v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1580)
 		freeK()
 		nox_go_item_amount_dlg_281(v6, mpos.x, mpos.y, a1, v9, v2, 1, 0, cptr_sub_479820, cptr_sub_479810)
 		dword_5d4594_1098620 = 1
@@ -341,7 +341,7 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 	dword_5d4594_1321036 = uint32(uintptr(unsafe.Pointer(w36)))
 	nox_window_set_all_funcs(w36, (*[0]byte)(cptr_nox_xxx_wndSummonProc_4C2B10), (*[0]byte)(cptr_nox_xxx_guiDrawSummonBox_4C1FE0), cptr_sub_4C2C20)
 	k, freeK := alloc.CString("ToolTipSummon")
-	v0 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 818)
+	v0 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\Client\Gui\guisumn.c`), 818)
 	freeK()
 	nox_xxx_wndWddSetTooltip_46B000(&w36.draw_data, v0)
 	*memmap.PtrUint32(0x5D4594, 1320996) = loadImg("CreatureCageBottom")
@@ -440,7 +440,7 @@ func sub_4C27F0(a1 *uint32) int32 {
 		return 1
 	}
 	keyPtr := *(*(*int8))(memmap.PtrOff(0x587000, 184344+4*uintptr(idx)))
-	v2 := nox_strman_loadString_40F1D0(keyPtr, nil, nil, 446)
+	v2 := nox_strman_loadString_40F1D0(keyPtr, nil, internCStr(`C:\NoxPost\src\Client\Gui\guisumn.c`), 446)
 	v11, free11 := alloc.New(uint32(0))
 	defer free11()
 	v10, free10 := alloc.New(uint32(0))
@@ -495,7 +495,7 @@ func sub_4C2CE0() int32 {
 		return 1
 	}
 	k, freeK := alloc.CString(key)
-	v := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, line)
+	v := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\Client\Gui\guisumn.c`), line)
 	freeK()
 	nox_xxx_cursorSetTooltip_4776B0(v)
 	return 1

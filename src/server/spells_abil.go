@@ -119,7 +119,7 @@ func (a *serverAbilities) Sub4FC440(u *Object, abil Ability) {
 }
 
 func (a *serverAbilities) GetCooldown(a1 unsafe.Pointer, abil Ability) int {
-	pl := a.s.Players.ByID(int((*Object)(a1).Extent))
+	pl := a.s.Players.ByID(int((*Object)(a1).NetCode))
 	if pl == nil {
 		return 0
 	}
@@ -131,7 +131,7 @@ func (a *serverAbilities) GetCooldown(a1 unsafe.Pointer, abil Ability) int {
 }
 
 func (a *serverAbilities) SetCooldown(a1 unsafe.Pointer, abil Ability, cd int) {
-	pl := a.s.Players.ByID(int((*Object)(a1).Extent))
+	pl := a.s.Players.ByID(int((*Object)(a1).NetCode))
 	if pl == nil {
 		return
 	}

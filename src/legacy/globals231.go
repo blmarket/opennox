@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -42,7 +43,7 @@ func sub_4BD3C0(lpMem *nox_audio_sample_cache_t) {
 	// free lists (at 4 and 8, if any), and itself.
 	list := (*nox_list_item_t)(unsafe.Pointer(&lpMem.list))
 	for i := nox_common_list_getNext_425940(list); i != nil; i = nox_common_list_getNext_425940(list) {
-		sub_4BD690(int32(uintptr(unsafe.Pointer(i))))
+		(*audio.SampleEntry)(unsafe.Pointer(i)).Free()
 	}
 	if lpMem.field_4 != nil {
 		sub_4BD2D0(lpMem.field_4)

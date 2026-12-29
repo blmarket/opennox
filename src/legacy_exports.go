@@ -13,7 +13,6 @@ import (
 )
 
 func init() {
-	legacy.WriteConfigLegacy = nox_common_writecfgfile
 	legacy.Sub_57C490_2 = sub_57C490_2
 	legacy.Nox_thing_debug_draw = nox_thing_debug_draw
 	legacy.Sub_4E8290 = sub_4E8290

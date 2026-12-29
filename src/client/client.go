@@ -75,6 +75,7 @@ type Client struct {
 	GUI        *gui.GUI
 	vp         *noxrender.Viewport
 	DrawFunc   func() bool
+	saveConfig func(name string)
 	Cursor     gui.Cursor
 	CursorPrev gui.Cursor
 	state      gui.State
@@ -94,6 +95,18 @@ type Client struct {
 		DrawCnt       int
 		ShowSight     bool
 		showSightData [][]image.Point
+	}
+}
+
+// SetSaveConfig sets the application action used to persist a named legacy config file.
+func (c *Client) SetSaveConfig(fn func(name string)) {
+	c.saveConfig = fn
+}
+
+// SaveConfig persists the named legacy config file via the application-configured action.
+func (c *Client) SaveConfig(name string) {
+	if c != nil && c.saveConfig != nil {
+		c.saveConfig(name)
 	}
 }
 

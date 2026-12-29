@@ -87,6 +87,15 @@ func EncodeAlias(alias byte, unit, typ uint16, expires uint32) [10]byte {
 	return b
 }
 
+// EncodeSpriteState encodes a 4-byte sprite state packet (opcode, unit code, state byte).
+func EncodeSpriteState(op byte, unit uint16, state byte) [4]byte {
+	var b [4]byte
+	b[0] = op
+	binary.LittleEndian.PutUint16(b[1:3], unit)
+	b[3] = state
+	return b
+}
+
 // DecodeDialog reads the first open-dialog message in a packet stream.
 func DecodeDialog(b []byte) (Dialog, bool) {
 	if len(b) < DialogSize || b[0] != byte(netmsg.MSG_DIALOG) || b[1] != DialogOpen {

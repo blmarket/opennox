@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/ccall"
@@ -99,7 +100,7 @@ func sub_452490(a1 *uint32) int32 {
 		return 0
 	}
 	v3 := s.Sample
-	sub_4BDB90(v1, v3)
+	(*audio.Voice)(unsafe.Pointer(v1)).SetSample((*audio.SampleBufHeader)(unsafe.Pointer(v3)))
 	s.State = 3
 	s.Flags |= 2
 	s.Sample = nil

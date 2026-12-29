@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
@@ -76,9 +77,9 @@ func sub_4BD940(a1 int32) int32 {
 		if int32(loop) != -1 {
 			v.field_128 = loop - 1
 		}
-		sub_4BDB90(v, v.field_288)
+		(*audio.Voice)(unsafe.Pointer(v)).SetSample((*audio.SampleBufHeader)(unsafe.Pointer(v.field_288)))
 	} else {
-		sub_4BDB90(v, nil)
+		(*audio.Voice)(unsafe.Pointer(v)).SetSample(nil)
 	}
 	if v1 := v.field_140; v1 != nil {
 		ccall.CallVoidInt(v1, int(a1))

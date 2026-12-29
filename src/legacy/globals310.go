@@ -7,6 +7,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -63,20 +64,20 @@ func nox_xxx_netReportUnitHeight_4D9020(a1 int32, a2p *nox_object_t) int32 {
 		v15.Field5 = uint8(int64(math.Float32frombits(obj.Field29)))
 		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*uint8)(unsafe.Pointer(v15)), 6))
 	}
-	pkt, freePkt := alloc.New(spriteStatePacket{})
+	pkt, freePkt := alloc.New([4]byte{})
 	defer freePkt()
 	z := obj.ZVal
 	code := uint16(nox_xxx_netGetUnitCodeServ_578AC0(a2p))
+	var op byte
 	var v11 float64
 	if z < 0.0 {
-		pkt.Op = 95
+		op = 95
 		v11 = -float64(z)
 	} else {
-		pkt.Op = 94
+		op = 94
 		v11 = float64(z)
 	}
-	pkt.Unit.set(code)
-	pkt.State = uint8(int64(v11))
+	*pkt = gamenet.EncodeSpriteState(op, code, uint8(int64(v11)))
 	return int32(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*uint8)(unsafe.Pointer(pkt)), 4))
 }
 

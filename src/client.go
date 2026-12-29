@@ -32,6 +32,7 @@ const (
 
 func NewClient(log *slog.Logger, pr console.Printer, srv *Server) (*Client, error) {
 	cl := client.NewClient(log, pr, srv.Server)
+	cl.SetSaveConfig(nox_common_writecfgfile)
 	c := &Client{
 		Client: cl,
 		srv:    srv,

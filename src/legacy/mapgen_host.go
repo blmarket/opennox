@@ -502,7 +502,7 @@ func (legacyMapGenHost) BroadcastString(key string, lines []int) {
 	k, free := alloc.CString(key)
 	defer free()
 	for _, ln := range lines {
-		v := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, ln)
+		v := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\Server\MapGen\Generate\populate.c`), ln)
 		nox_go_printToAll_279(0, v)
 	}
 }

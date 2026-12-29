@@ -30,12 +30,6 @@ type playerNameRequest struct {
 	Name       [25]uint16
 }
 
-type spriteStatePacket struct {
-	Op    byte
-	Unit  wireUint16
-	State byte
-}
-
 type objectUpdatePacket struct {
 	Op                 byte
 	Unit, TypeID, X, Y wireUint16

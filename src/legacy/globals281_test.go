@@ -1,6 +1,9 @@
 package legacy
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 	"unsafe"
 
@@ -259,4 +262,55 @@ func TestSmallLegacyFiles281(t *testing.T) {
 	got := hashResults(res...)
 	t.Logf("hash=%s", got)
 	require.Equal(t, "215d2b70258bed680102482c0f7a89b356816f16", got)
+}
+
+func TestShopSellInstructionsLookup(t *testing.T) {
+	s := newTestServer(t)
+	smPath := filepath.Join(t.TempDir(), "strings.json")
+	b, err := json.Marshal(map[string]any{
+		"entries": []strman.Entry{
+			{
+				ID:   "guishop.c:SellInstructions",
+				Vals: []strman.Variant{{Str: "Click an item in your inventory to sell it."}},
+			},
+		},
+	})
+	require.NoError(t, err)
+	require.NoError(t, os.WriteFile(smPath, b, 0o644))
+	require.NoError(t, s.Strings().ReadJSON(smPath))
+	tg := newTestGUI(t)
+	var calls []any
+	r201 := &testRender201{calls: &calls, data: new(noxrender.RenderData), bag: &noxrender.RenderSprites{}}
+	cl := client.NewClient(nil, nil, s)
+	cl.GUI = tg.g
+	rc := &testClient275{
+		testClient: &testClient{c: cl},
+		r:          &testRender275{testRender201: r201},
+		sm:         s.Strings(),
+		calls:      &calls,
+	}
+	oldClient := GetClient
+	GetClient = func() Client { return rc }
+	t.Cleanup(func() { GetClient = oldClient })
+
+	old576, old596, old456 := dword_5d4594_1098576, dword_5d4594_1098596, dword_5d4594_1098456
+	t.Cleanup(func() {
+		dword_5d4594_1098576 = old576
+		dword_5d4594_1098596 = old596
+		dword_5d4594_1098456 = old456
+	})
+
+	shopWin := tg.g.NewWindowRaw(nil, 0, 0, 0, 200, 200, nil)
+	ch3806 := tg.g.NewWindowRaw(shopWin, 0, 10, 10, 100, 50, nil)
+	ch3806.SetID(3806)
+	dword_5d4594_1098576 = uint32(uintptr(shopWin.C()))
+	dword_5d4594_1098596 = 0
+	dword_5d4594_1098456 = 0
+
+	pt := newCmem(t, 8)
+	_ = sub_478B10((*int2)(pt.ptr(0)))
+
+	require.NotZero(t, dword_5d4594_1098596)
+	got := GoWString((*uint16)(unsafe.Pointer(uintptr(dword_5d4594_1098596))))
+	require.Equal(t, "Click an item in your inventory to sell it.", got)
 }

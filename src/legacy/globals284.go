@@ -460,7 +460,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		}
 		v61 := uintptr(uint32(nox_xxx_equipedItemByCode_4F7920(int32(unit), v60)))
 		if v61 == 0 {
-			v61 = uintptr(uint32(sub_510DE0(int32(unit), v60)))
+			v61 = uintptr(unsafe.Pointer(AsObjectP(u32Ptr(uint32(unit))).FindShopTradeItem(uint32(v60))))
 		}
 		if v61 == 0 {
 			v61 = uintptr(unsafe.Pointer(nox_server_getObjectFromNetCode_4ECCB0(v60)))

@@ -18,6 +18,28 @@ func TestEncodeAlias(t *testing.T) {
 	}
 }
 
+func TestEncodeSpriteState(t *testing.T) {
+	cases := []struct {
+		name  string
+		op    byte
+		unit  uint16
+		state byte
+		want  [4]byte
+	}{
+		{name: "golden", op: 57, unit: 0xfedc, state: 1, want: [4]byte{0x39, 0xdc, 0xfe, 0x01}},
+		{name: "zero", op: 0, unit: 0, state: 0, want: [4]byte{0x00, 0x00, 0x00, 0x00}},
+		{name: "max", op: 0xff, unit: 0xffff, state: 0xff, want: [4]byte{0xff, 0xff, 0xff, 0xff}},
+		{name: "door", op: 0xb2, unit: 0x1234, state: 0x77, want: [4]byte{0xb2, 0x34, 0x12, 0x77}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := EncodeSpriteState(tc.op, tc.unit, tc.state); got != tc.want {
+				t.Fatalf("sprite state bytes %x, want %x", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestDialogPacket(t *testing.T) {
 	var b []byte
 	queue := func(player int, data []byte, a, c int) int {

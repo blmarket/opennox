@@ -5,6 +5,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -104,7 +105,7 @@ func sub_4BD470(a1 *nox_audio_sample_cache_t, a2 int32) *uint32 {
 	}
 	v5 := sub_4BD2E0((**uint32)(unsafe.Pointer(a1.field_8)))
 	if v5 == nil {
-		sub_4BD600(a1)
+		(*audio.SampleCache)(unsafe.Pointer(a1)).EvictUnused()
 		v5 = sub_4BD2E0((**uint32)(unsafe.Pointer(a1.field_8)))
 		if v5 == nil {
 			sub_486E00(int32(uintptr(unsafe.Pointer(a1.field_0))))
@@ -136,7 +137,7 @@ func sub_4BD470(a1 *nox_audio_sample_cache_t, a2 int32) *uint32 {
 		v8 := unsafe.Pointer(sub_4BD2E0((**uint32)(unsafe.Pointer(a1.field_4))))
 		if v8 == nil {
 			found := false
-			for sub_4BD600(a1) != 0 {
+			for (*audio.SampleCache)(unsafe.Pointer(a1)).EvictUnused() {
 				v8 = unsafe.Pointer(sub_4BD2E0((**uint32)(unsafe.Pointer(a1.field_4))))
 				if v8 != nil {
 					found = true
@@ -144,7 +145,7 @@ func sub_4BD470(a1 *nox_audio_sample_cache_t, a2 int32) *uint32 {
 				}
 			}
 			if !found {
-				sub_4BD690(int32(uintptr(p5)))
+				(*audio.SampleEntry)(p5).Free()
 				return nil
 			}
 		}
@@ -153,7 +154,7 @@ func sub_4BD470(a1 *nox_audio_sample_cache_t, a2 int32) *uint32 {
 		sub_487C50(int32(uintptr(unsafe.Pointer(&n5.Field6[0]))), (*uint32)(v8))
 		v9 := int32(sub_486DB0(int32(uintptr(unsafe.Pointer(a1.field_0))), (*int8)(unsafe.Pointer(&b8.Data[0])), int32(v7)))
 		if v9 != v7 {
-			sub_4BD690(int32(uintptr(p5)))
+			(*audio.SampleEntry)(p5).Free()
 			return nil
 		}
 		v10 -= v9

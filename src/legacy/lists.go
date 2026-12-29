@@ -1,6 +1,10 @@
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/client/audio"
+)
 
 // Functions of lists, rectangles and windows (of GAME1.c, GAME1_1.c, GAME1_2.c, GAME2_1.c,
 // GAME2_2.c, GAME2_3.c, GAME3_2.c, MixPatch.c and client__gui__window.c), ported to Go. They keep
@@ -195,8 +199,7 @@ func sub_487810(a1, a2 int32) *int32 {
 }
 
 func sub_487C80(a1 int32) int32 {
-	sample := (*sampleBufHdr)(intPtr(a1))
-	return int32(uintptr(unsafe.Pointer(nox_common_list_getNext_425940(&sample.Chunks))))
+	return int32(uintptr(unsafe.Pointer((*audio.SampleBufHeader)(intPtr(a1)).FirstChunk())))
 }
 
 func nox_xxx_utilRect_49F930(a1, a2, a3 *int4) *int4 {

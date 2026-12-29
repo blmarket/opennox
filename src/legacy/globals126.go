@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the exits of shops (of the sessions of their players, their end messages, and the
@@ -14,8 +15,9 @@ func nox_xxx_shopExit_50F4C0(a1 *nox_trade_session_t) {
 	// Ends the trade a1: of the sessions of its players, the unfreeze and the end message of the
 	// first of them of a player (or the second), and the session kept for its player (at 2386364)
 	// for the flag 4096 of the game, or freed.
-	sub_50F490(a1, int32(a1.player1))
-	sub_50F490(a1, int32(a1.player2))
+	ts := (*server.TradeSession)(unsafe.Pointer(a1))
+	ts.DetachPlayer(AsObjectP(u32Ptr(a1.player1)))
+	ts.DetachPlayer(AsObjectP(u32Ptr(a1.player2)))
 	if uint8(AsObjectP(intPtr(int32(a1.player1))).ObjClass)&4 != 0 {
 		nox_xxx_unitUnFreeze_4E7A60((*nox_object_t)(intPtr(int32(a1.player1))), 0)
 	} else {

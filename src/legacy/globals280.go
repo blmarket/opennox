@@ -408,7 +408,7 @@ func sub_4C09D0() int32 {
 
 	setTip := func(w *nox_window, key string, line int) {
 		k, freeK := alloc.CString(key)
-		s := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, line)
+		s := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUITrade.c`), line)
 		freeK()
 		nox_xxx_wndWddSetTooltip_46B000(&w.draw_data, s)
 	}
@@ -438,7 +438,7 @@ func sub_4C09D0() int32 {
 		}
 	}
 	k, freeK := alloc.CString("TotalValueLabel")
-	v21 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 749)
+	v21 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUITrade.c`), 749)
 	freeK()
 	nox_wcscpy((*uint16)(memmap.PtrOff(0x5D4594, 1319972)), v21)
 	*memmap.PtrUint32(0x5D4594, 1320188) = 0
@@ -495,7 +495,7 @@ func sub_4C15D0(a1 int32) int32 {
 		}
 		if !found {
 			k, freeK := alloc.CString("TradeGUIItemNotFound")
-			v11 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 1141)
+			v11 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUITrade.c`), 1141)
 			freeK()
 			nox_xxx_printCentered_445490(v11)
 		}
@@ -541,11 +541,11 @@ func sub_4C3620() *int8 {
 		}
 	}
 	k1, free1 := alloc.CString("bindevent:ToggleQuitMenu")
-	v8 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 191)
+	v8 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, internCStr(`C:\NoxPost\src\client\Gui\GuiInput.c`), 191)
 	free1()
 	v9 := nox_xxx_bindevent_bindNameByTitle_42EA40(v8)
 	k2, free2 := alloc.CString("keybind:Esc")
-	v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 192)
+	v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, internCStr(`C:\NoxPost\src\client\Gui\GuiInput.c`), 192)
 	free2()
 	res := nox_xxx_keybind_nameByTitle_42E960(v10)
 	if res != nil {
@@ -637,7 +637,7 @@ func sub_4C3CD0(a1 int32, a2 uint32, a3, a4 int32) int32 {
 				dword_5d4594_1321252 = uint32(a3)
 				v9 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_280(w40, 16406, int32(sel), 0)))))
 				k, freeK := alloc.CString("InputCfg.wnd:PressKey")
-				v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 436)
+				v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GuiInput.c`), 436)
 				freeK()
 				nox_go_swprintf_presskey_280((*uint16)(memmap.PtrOff(0x5D4594, 1321256)), v6, v9)
 				w32 := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1321232)))
@@ -698,7 +698,7 @@ func nox_xxx_guiSpelllistLoad_453850(a1 int32) int32 {
 		}
 		if (flags&0x1000000) != 0 || ((flags&0x2000000) != 0 && (flags&0x4000000) != 0) {
 			k, freeK := alloc.CString("Common")
-			v7 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 307)
+			v7 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 307)
 			freeK()
 			nox_wcscpy(&wbuf[0], v7)
 		} else {
@@ -708,13 +708,13 @@ func nox_xxx_guiSpelllistLoad_453850(a1 int32) int32 {
 			wbuf[0] = 0
 			if (flags & 0x2000000) != 0 {
 				k, freeK := alloc.CString("SpellWizard")
-				v5 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 314)
+				v5 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 314)
 				freeK()
 				nox_wcscat(&wbuf[0], v5)
 			}
 			if (flags & 0x4000000) != 0 {
 				k, freeK := alloc.CString("SpellConjurer")
-				v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, nil, 318)
+				v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 318)
 				freeK()
 				nox_wcscat(&wbuf[0], v6)
 			}
@@ -822,10 +822,10 @@ func sub_453C00(a1, a2 int32, a3 *int32, a4 int32) int32 {
 			if (nox_common_gameFlags_check_40A5C0(64) || (v15.Field52&0x40) != 0) && v13 == 132 {
 				a3w.draw_data.field_0 ^= 4
 				k1, free1 := alloc.CString("plyrspel.c:Illegal")
-				v18 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 226)
+				v18 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 226)
 				free1()
 				k2, free2 := alloc.CString("Notice")
-				v16 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 225)
+				v16 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 225)
 				free2()
 				nox_xxx_dialogMsgBoxCreate_449A10(wRoot, v16, v18, 33, nil, nil)
 				sub_44A360(1)
@@ -842,10 +842,10 @@ func sub_453C00(a1, a2 int32, a3 *int32, a4 int32) int32 {
 		} else {
 			a3w.draw_data.field_0 ^= 4
 			k1, free1 := alloc.CString("NotInternet")
-			v17 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, nil, 211)
+			v17 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 211)
 			free1()
 			k2, free2 := alloc.CString("Notice")
-			v14 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, nil, 210)
+			v14 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, internCStr(`C:\NoxPost\src\client\Gui\ServOpts\spelllst.c`), 210)
 			free2()
 			nox_xxx_dialogMsgBoxCreate_449A10(wRoot, v14, v17, 33, nil, nil)
 			sub_44A360(1)

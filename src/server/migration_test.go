@@ -75,8 +75,8 @@ func TestObjectDoorLock(t *testing.T) {
 	}
 }
 
-func TestAbilitiesCooldownByExtent(t *testing.T) {
-	u := &Object{Extent: 42}
+func TestAbilitiesCooldownByNetCode(t *testing.T) {
+	u := &Object{NetCode: 42, Extent: 100}
 	s := &Server{}
 	s.Players.list = []Player{{Active: 1, NetCodeVal: 42, PlayerUnit: u}}
 	a := serverAbilities{
@@ -89,7 +89,7 @@ func TestAbilitiesCooldownByExtent(t *testing.T) {
 	if got := a.GetCooldown(unsafe.Pointer(u), AbilityBerserk); got != 17 {
 		t.Fatalf("GetCooldown() = %d, want 17", got)
 	}
-	if got := a.GetCooldown(unsafe.Pointer(&Object{Extent: 99}), AbilityBerserk); got != 0 {
+	if got := a.GetCooldown(unsafe.Pointer(&Object{NetCode: 99, Extent: 42}), AbilityBerserk); got != 0 {
 		t.Fatalf("GetCooldown(other) = %d, want 0", got)
 	}
 }

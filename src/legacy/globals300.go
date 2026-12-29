@@ -531,9 +531,9 @@ func sub_4CB880() int32 {
 
 func sub_4CBB70() int32 {
 	sub_4CBD30()
-	cs, free_cs := cStr("nox.cfg")
-	nox_common_writecfgfile(cs)
-	free_cs()
+	if c := GetClient(); c != nil {
+		c.Cli().SaveConfig("nox.cfg")
+	}
 	nox_wnd_xxx_1522608.state = NOX_GUI_ANIM_OUT
 	sub_43BE40(2)
 	nox_xxx_clientPlaySoundSpecial_452D80(923, 100)

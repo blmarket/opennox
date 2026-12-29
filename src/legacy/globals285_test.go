@@ -362,3 +362,77 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
 	}
 }
+
+func TestShopSellMatchesItemByNetCode(t *testing.T) {
+	s := newTestServer(t)
+	s.SetUpdateFunc2(nil)
+	s.SetTickRate(30)
+	s.SetFrame(200)
+	newServerObjs(t, s, 16)
+	_ = newTestNet(t)
+	_ = newTestNetList(t, s)
+	sounds := traceSounds(t, s)
+
+	oldGameFlags := noxflags.GetGame()
+	t.Cleanup(func() {
+		noxflags.ResetGame()
+		noxflags.SetGame(oldGameFlags)
+		s.Objs.List = nil
+		s.Objs.Pending = nil
+		s.Objs.UpdatableList = nil
+		s.Players.ResetAll()
+	})
+	noxflags.ResetGame()
+
+	plUnit := s.Objs.NewObject(&server.ObjectType{})
+	plUnit.NetCode = 11
+	plUnit.Extent = 0
+	plUnit.ObjClass = 4 // ClassPlayer
+	plUD, freePlUD := alloc.New(server.PlayerUpdateData{})
+	defer freePlUD()
+	pl, freePl := alloc.New(server.Player{})
+	defer freePl()
+	pl.PlayerInd = 1
+	pl.GoldVal = 100
+	pl.PlayerUnit = plUnit
+	plUD.Player = pl
+	plUnit.UpdateData = unsafe.Pointer(plUD)
+
+	item := s.Objs.NewObject(&server.ObjectType{})
+	item.NetCode = 42
+	item.Extent = 0 // dynamically spawned items in Quest mode have Extent != NetCode
+	item.TypeInd = 5
+	item.Worth = 250
+	item.InvHolder = plUnit
+	plUnit.InvFirstItem = item
+
+	sess, freeSess := alloc.New(nox_trade_session_t{})
+	defer freeSess()
+
+	oldGlyph1 := *memmap.PtrUint32(0x5D4594, 2386556)
+	oldGlyph2 := dword_5d4594_2386560
+	t.Cleanup(func() {
+		*memmap.PtrUint32(0x5D4594, 2386556) = oldGlyph1
+		dword_5d4594_2386560 = oldGlyph2
+	})
+	*memmap.PtrUint32(0x5D4594, 2386556) = 999
+	dword_5d4594_2386560 = 999
+
+	// Query sell price: should find item by NetCode (42), not Extent (0), and send response packet.
+	resQuery := sub_5109C0_trade((*int32)(plUnit.CObj()), int32(uintptr(unsafe.Pointer(sess))), (*uint32)(unsafe.Pointer(uintptr(42))))
+	if resQuery == (*uint32)(unsafe.Pointer(uintptr(42))) {
+		t.Fatalf("sub_5109C0_trade failed to match inventory item by NetCode")
+	}
+
+	// Accept sale: should find item by NetCode (42), remove it from inventory, add gold, and play sell sound (307).
+	_ = sub_510BE0_trade((*int32)(plUnit.CObj()), int32(uintptr(unsafe.Pointer(sess))), (*uint32)(unsafe.Pointer(uintptr(42))))
+	if plUnit.InvFirstItem != nil {
+		t.Fatalf("expected item to be removed from player inventory after sale")
+	}
+	if pl.GoldVal <= 100 {
+		t.Fatalf("expected player gold to increase after sale, got %d", pl.GoldVal)
+	}
+	if len(sounds.evs) == 0 || sounds.evs[len(sounds.evs)-1].id != 307 {
+		t.Fatalf("expected sell sound 307, got %+v", sounds.evs)
+	}
+}

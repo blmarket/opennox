@@ -768,8 +768,9 @@ func sub_50F3A0(a1 *nox_trade_session_t) {
 	}
 	nox_xxx_playerAddGold_4FA590(int32(a1.player2), int32(*(*uint32)(AsObjectP(u32Ptr(uint32(a1.gold_obj2))).InitData)))
 	sub_50F450(int32(a1.player2))
-	sub_50F490(a1, int32(a1.player1))
-	sub_50F490(a1, int32(a1.player2))
+	ts := (*server.TradeSession)(unsafe.Pointer(a1))
+	ts.DetachPlayer(AsObjectP(u32Ptr(a1.player1)))
+	ts.DetachPlayer(AsObjectP(u32Ptr(a1.player2)))
 	sub_510000(a1)
 }
 
@@ -856,8 +857,9 @@ func sub_50FB90(a1 *nox_trade_session_t) *uint32 {
 		nox_xxx_playerAddGold_4FA590(int32(a1.player2), int32(*(*int32)(v5)))
 	}
 	*(*uint32)(v5) = 0
-	a1.gold1 = uint32(sub_50FD20(a1, int32(a1.player1)))
-	res := uint32(sub_50FD20(a1, int32(a1.player2)))
+	ts := (*server.TradeSession)(unsafe.Pointer(a1))
+	a1.gold1 = ts.OfferTotal(AsObjectP(u32Ptr(a1.player1)))
+	res := ts.OfferTotal(AsObjectP(u32Ptr(a1.player2)))
 	a1.gold2 = uint32(res)
 	v8 := uint32(a1.gold1)
 	if res <= v8 {
@@ -900,12 +902,12 @@ func sub_50FB90(a1 *nox_trade_session_t) *uint32 {
 }
 
 func nox_xxx_tradeP2PAddOfferMB_50FE20(a1 *nox_trade_session_t, a2 int32) int32 {
-	v2 := sub_50FFE0(a1.offer1, a2)
+	v2 := (*nox_trade_item_t)(unsafe.Pointer((*server.TradeItem)(unsafe.Pointer(a1.offer1)).FindByNetCode(uint32(a2))))
 	var v3 uint32
 	if v2 != nil {
 		v3 = uint32(a1.player1)
 	} else {
-		v2 = sub_50FFE0(a1.offer2, a2)
+		v2 = (*nox_trade_item_t)(unsafe.Pointer((*server.TradeItem)(unsafe.Pointer(a1.offer2)).FindByNetCode(uint32(a2))))
 		if v2 == nil {
 			return 0
 		}
