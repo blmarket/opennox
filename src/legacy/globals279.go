@@ -221,7 +221,7 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *nox_object_t, a2, a3, a4, a5 int32) 
 	}
 	if nox_common_gameFlags_check_40A5C0(2048) && a3 == 1 && a4 == 1 {
 		if v7.Trade70 != nil {
-			nox_xxx_shopExit_50F4C0((*nox_trade_session_t)(unsafe.Pointer(v7.Trade70)))
+			nox_xxx_shopExit_50F4C0(v7.Trade70)
 		}
 	}
 	nox_xxx_netSendSpellAward_4D7F90(int32(a1), a2, int8(a3), a4)

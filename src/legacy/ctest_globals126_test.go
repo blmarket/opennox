@@ -2,10 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 var _ unsafe.Pointer
 
 func ctest_nox_xxx_shopExit_50F4C0(a1 unsafe.Pointer) {
-	nox_xxx_shopExit_50F4C0((*nox_trade_session_t)(a1))
+	nox_xxx_shopExit_50F4C0((*server.TradeSession)(a1))
 }

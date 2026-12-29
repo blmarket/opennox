@@ -295,7 +295,7 @@ func nox_xxx_playerCanCarryItem_513B00(a1p, a2p *nox_object_t) {
 				if (uint32(v4.ObjClass) & 0x10) == 0 {
 					if (uint32(v4.ObjFlags)&0x100) == 0 && uint32(v4.TypeInd) != *memmap.PtrUint32(0x5D4594, 2386856) &&
 						nox_xxx_ItemIsDroppable_53EBF0(int32(uintptr(unsafe.Pointer(v4)))) == 0 {
-						v6 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, unsafe.Pointer(v4)))
+						v6 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, v4))
 						if v6 < v3 {
 							v3 = v6
 							v2 = v4

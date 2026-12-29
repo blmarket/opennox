@@ -92,19 +92,20 @@ func TestIgnoredTradeAndDropAllPointerBehavior(t *testing.T) {
 		item.ObjClass = object.ClassFood
 		item.Worth = 20
 
-		shopNode, freeNode := alloc.Calloc(1, 32)
+		shopNode, freeNode := alloc.New(server.TradeItem{
+			Item: item,
+		})
 		defer freeNode()
-		stU32(shopNode, 0, uint32(uintptr(unsafe.Pointer(item))))
 
-		sess, freeSess := alloc.Calloc(1, 64)
+		sess, freeSess := alloc.New(server.TradeSession{
+			Player1:   buyer,
+			Player2:   shopkeeper,
+			IsShop:    1,
+			ShopItems: shopNode,
+		})
 		defer freeSess()
-		// nox_trade_session_t: player1 @8, player2 @12, is_shop @16, shop_items @20
-		stU32(sess, 8, uint32(uintptr(unsafe.Pointer(buyer))))
-		stU32(sess, 12, uint32(uintptr(unsafe.Pointer(shopkeeper))))
-		stU32(sess, 16, 1)
-		stU32(sess, 20, uint32(uintptr(shopNode)))
 
-		res := ctest_sub_510640_trade(int32(uintptr(unsafe.Pointer(buyer))), sess, 77, unsafe.Pointer(uintptr(1)))
+		res := unsafe.Pointer(sub_510640_trade(buyer, sess, 77, (*float32)(unsafe.Pointer(uintptr(1)))))
 		require.Equal(t, unsafe.Pointer(uintptr(1)), res)
 		require.Less(t, pl.GoldVal, uint32(200))
 	}

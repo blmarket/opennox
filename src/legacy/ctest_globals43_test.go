@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 var _ unsafe.Pointer
 
@@ -15,7 +19,7 @@ func ctest_nox_xxx_tile_51D5C0(a1 int32) int32 {
 }
 
 func ctest_sub_50EEC0(a1 unsafe.Pointer) int32 {
-	return sub_50EEC0((*nox_trade_item_t)(a1))
+	return sub_50EEC0((*server.TradeItem)(a1))
 }
 
 func ctest_sub_511DC0() int32 {

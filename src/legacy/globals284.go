@@ -513,8 +513,8 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 	case 0xC9: // MSG_TRADE
 		switch b[1] {
 		case 0x0E:
-			if t := uintptr(unsafe.Pointer(ud.Trade70)); t != 0 {
-				sub_50F3A0((*nox_trade_session_t)(unsafe.Pointer(uintptr(t))))
+			if ud.Trade70 != nil {
+				sub_50F3A0(ud.Trade70)
 			}
 			return 2
 		case 0x0F:
@@ -525,9 +525,10 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 			}
 			v68 := nox_xxx_equipedItemByCode_4F7920(int32(unit), v67)
 			if v68 != 0 {
-				if v69 := uintptr(unsafe.Pointer(ud.Trade70)); v69 != 0 {
-					if nox_xxx_tradeP2PAddOffer2_50F820_trade((*nox_trade_session_t)(unsafe.Pointer(uintptr(v69))), int32(unit), unsafe.Pointer(uintptr(uint32(v68)))) == 1 {
-						sub_4ED0C0(unitp, (*nox_object_t)(unsafe.Pointer(uintptr(uint32(v68)))))
+				if ud.Trade70 != nil {
+					item := AsObjectP(u32Ptr(uint32(v68)))
+					if nox_xxx_tradeP2PAddOffer2_50F820_trade(ud.Trade70, obj, item) == 1 {
+						sub_4ED0C0(unitp, asObjectC(item))
 					}
 				}
 			}
@@ -538,62 +539,62 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 			if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 				nox_xxx_netTestHighBit_578B70(uint32(code))
 			}
-			if v71 := uintptr(unsafe.Pointer(ud.Trade70)); v71 != 0 {
-				nox_xxx_tradeP2PAddOfferMB_50FE20((*nox_trade_session_t)(unsafe.Pointer(uintptr(v71))), v70)
+			if ud.Trade70 != nil {
+				nox_xxx_tradeP2PAddOfferMB_50FE20(ud.Trade70, v70)
 			}
 			return 4
 		case 0x11:
-			if v66 := uintptr(unsafe.Pointer(ud.Trade70)); v66 != 0 {
-				nox_xxx_tradeAccept_50F5A0((*nox_trade_session_t)(unsafe.Pointer(uintptr(v66))), int32(unit))
+			if ud.Trade70 != nil {
+				nox_xxx_tradeAccept_50F5A0(ud.Trade70, obj)
 			}
 			return 2
 		case 0x12:
-			if t := uintptr(unsafe.Pointer(ud.Trade70)); t != 0 {
-				nox_xxx_shopExit_50F4C0((*nox_trade_session_t)(unsafe.Pointer(uintptr(t))))
+			if ud.Trade70 != nil {
+				nox_xxx_shopExit_50F4C0(ud.Trade70)
 			}
 			return 2
 		case 0x15:
 			if nox_xxx_gameGet_4DB1B0() == 0 && (ud.Player.Field3680&3) == 0 {
 				v64 := nox_xxx_packetDynamicUnitCode_578B40(int32(binary.LittleEndian.Uint16(b[2:])))
-				v65 := nox_server_getObjectFromNetCode_4ECCB0(v64)
-				if v65 != nil && (AsObjectP(unsafe.Pointer(v65)).ObjSubClass&8) != 0 {
-					nox_xxx_servShopStart_50EF10_trade(int32(unit), int32(uintptr(unsafe.Pointer(v65))))
+				v65 := asObjectS(nox_server_getObjectFromNetCode_4ECCB0(v64))
+				if v65 != nil && (v65.ObjSubClass&8) != 0 {
+					nox_xxx_servShopStart_50EF10_trade(obj, v65)
 				}
 			}
 			return 4
 		case 0x16:
-			if v72 := uintptr(unsafe.Pointer(ud.Trade70)); v72 != 0 {
-				sub_5100C0_trade(int32(unit), (*nox_trade_session_t)(unsafe.Pointer(uintptr(v72))), int32(binary.LittleEndian.Uint16(b[2:])))
+			if ud.Trade70 != nil {
+				sub_5100C0_trade(obj, ud.Trade70, int32(binary.LittleEndian.Uint16(b[2:])))
 			}
 			return 4
 		case 0x17:
-			if v73 := uintptr(unsafe.Pointer(ud.Trade70)); v73 != 0 {
-				sub_510640_trade(int32(unit), (*nox_trade_session_t)(unsafe.Pointer(uintptr(v73))), int32(binary.LittleEndian.Uint16(b[2:])), (*float32)(unsafe.Pointer(uintptr(b[4]))))
+			if ud.Trade70 != nil {
+				sub_510640_trade(obj, ud.Trade70, int32(binary.LittleEndian.Uint16(b[2:])), (*float32)(unsafe.Pointer(uintptr(b[4]))))
 			}
 			return 5
 		case 0x18:
-			if v74 := uintptr(unsafe.Pointer(ud.Trade70)); v74 != 0 {
-				sub_510BE0_trade((*int32)(unsafe.Pointer(unitp)), int32(v74), (*uint32)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
+			if ud.Trade70 != nil {
+				sub_510BE0_trade(obj, ud.Trade70, (*uint32)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
 			}
 			return 4
 		case 0x19:
-			if v76 := uintptr(unsafe.Pointer(ud.Trade70)); v76 != 0 {
-				sub_510D10((*int32)(unsafe.Pointer(unitp)), int32(v76), int32(binary.LittleEndian.Uint16(b[2:])), uint32(b[4]))
+			if ud.Trade70 != nil {
+				sub_510D10(obj, ud.Trade70, int32(binary.LittleEndian.Uint16(b[2:])), uint32(b[4]))
 			}
 			return 5
 		case 0x1A:
-			if v75 := uintptr(unsafe.Pointer(ud.Trade70)); v75 != 0 {
-				sub_510AE0((*int32)(unsafe.Pointer(unitp)), int32(v75), (*uint32)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
+			if ud.Trade70 != nil {
+				sub_510AE0(obj, ud.Trade70, (*uint32)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
 			}
 			return 4
 		case 0x1C:
-			if v77 := uintptr(unsafe.Pointer(ud.Trade70)); v77 != 0 {
-				sub_5109C0_trade((*int32)(unsafe.Pointer(unitp)), int32(v77), (*uint32)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
+			if ud.Trade70 != nil {
+				sub_5109C0_trade(obj, ud.Trade70, (*uint32)(unsafe.Pointer(uintptr(binary.LittleEndian.Uint16(b[2:])))))
 			}
 			return 4
 		case 0x1E:
-			if v78 := uintptr(unsafe.Pointer(ud.Trade70)); v78 != 0 {
-				sub_5108D0(int32(unit), int32(v78), int32(binary.LittleEndian.Uint16(b[2:])))
+			if ud.Trade70 != nil {
+				sub_5108D0(obj, ud.Trade70, int32(binary.LittleEndian.Uint16(b[2:])))
 			}
 			return 4
 		default:

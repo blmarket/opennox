@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that free objects of allocation classes (important messages, screen particles, trade
@@ -94,9 +95,9 @@ func sub_431700(a1 *uint64) {
 	alloc.AsClass(nox_alloc_screenParticles_806044).FreeObjectFirst(unsafe.Pointer(a1))
 }
 
-func sub_50F6B0(a1 *nox_trade_item_t) int32 {
+func sub_50F6B0(a1 *server.TradeItem) int32 {
 	for p := a1; p != nil; {
-		next := p.next
+		next := p.Next
 		alloc.AsClass(nox_alloc_tradeItems_2386496).FreeObjectFirst(unsafe.Pointer(p))
 		p = next
 	}
@@ -130,11 +131,11 @@ func nox_xxx_deleteShopInventories_50E300() int32 {
 }
 
 func nox_xxx_registerShopClasses_50E2A0() int32 {
-	nox_alloc_tradeSession_2386492 = newAllocClass("TradeSessions", sizeof_nox_trade_session_t, 64)
+	nox_alloc_tradeSession_2386492 = newAllocClass("TradeSessions", unsafe.Sizeof(server.TradeSession{}), 64)
 	if nox_alloc_tradeSession_2386492 == nil {
 		return 0
 	}
-	nox_alloc_tradeItems_2386496 = newAllocClass("TradeItems", sizeof_nox_trade_item_t, 500)
+	nox_alloc_tradeItems_2386496 = newAllocClass("TradeItems", unsafe.Sizeof(server.TradeItem{}), 500)
 	if nox_alloc_tradeItems_2386496 == nil {
 		nox_xxx_deleteShopInventories_50E300()
 		return 0

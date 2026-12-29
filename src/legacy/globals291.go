@@ -827,7 +827,7 @@ func nox_xxx_diePlayer_54D2B0(a1 int32) int32 {
 	nox_xxx_playerCancelSpells_4FEAE0((*nox_object_t)(p1))
 	nox_xxx_unitClearBuffs_4FF580((*nox_object_t)(p1))
 	if asPlayerUpdate(v3).Trade70 != nil {
-		nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(asPlayerUpdate(v3).Trade70))
+		nox_xxx_shopCancelSession_510DC0(asPlayerUpdate(v3).Trade70)
 	}
 	asPlayerUpdate(v3).Trade70 = nil
 	var result int32

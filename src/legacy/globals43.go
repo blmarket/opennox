@@ -38,15 +38,15 @@ type foundUnitNode43 struct {
 	Next uint32
 }
 
-func sub_50EEC0(a1 *nox_trade_item_t) int32 {
+func sub_50EEC0(a1 *server.TradeItem) int32 {
 	// The cost of the item, and (at 24) the kind of the item (of the table, of flags and masks,
 	// at 10308 of 0x581450), or 0.
-	item := unsafe.Pointer(a1.item)
+	item := a1.Item
 	fl := uint32(0x1001000)
 	kind := uint32(255)
 	tbl := unsafe.Slice((*tradeKind43)(memmap.PtrOff(0x581450, 10308)), 1<<16)
 	for i := 0; ; i++ {
-		if uint32(AsObjectP(item).ObjClass)&fl != 0 && (tbl[i].SubClass == 0 || tbl[i].SubClass&uint32(AsObjectP(item).ObjSubClass) != 0) {
+		if uint32(item.ObjClass)&fl != 0 && (tbl[i].SubClass == 0 || tbl[i].SubClass&uint32(item.ObjSubClass) != 0) {
 			break
 		}
 		fl = tbl[i].Class
@@ -55,7 +55,7 @@ func sub_50EEC0(a1 *nox_trade_item_t) int32 {
 			break
 		}
 	}
-	return int32(uint32(a1.cost) | kind<<24)
+	return int32(a1.Cost | kind<<24)
 }
 
 func sub_511DC0() int32 {

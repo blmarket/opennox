@@ -7,7 +7,7 @@ import (
 	"github.com/opennox/libs/object"
 )
 
-// TradeSession mirrors nox_trade_session_t ("TradeSessions" alloc class).
+// TradeSession represents an active player-to-player or shop trade session ("TradeSessions" alloc class).
 type TradeSession struct {
 	Field0     uint32        // 0, 0
 	StartFrame uint32        // 1, 4
@@ -27,7 +27,7 @@ type TradeSession struct {
 	Prev       *TradeSession // 15, 60
 }
 
-// TradeItem mirrors nox_trade_item_t ("TradeItems" alloc class).
+// TradeItem is a linked-list entry for an item offered or listed in a TradeSession ("TradeItems" alloc class).
 type TradeItem struct {
 	Item *Object    // 0, 0
 	Cost uint32     // 1, 4

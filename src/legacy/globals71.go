@@ -13,14 +13,14 @@ import (
 
 type shopItemRec = xfer.ShopItemRec
 
-func nox_xxx_getSomeShopData_5103A0(a1 *nox_trade_session_t, a2 int32) int32 {
+func nox_xxx_getSomeShopData_5103A0(a1 *server.TradeSession, a2 *server.Object) int32 {
 	// The index of the item a2 in the shop (of 28 bytes, at 692 of its player, the first at 8 or
 	// the second at 12), or -1.
-	pl := intPtr(int32(a1.player1))
-	if uint8(AsObjectP(pl).ObjClass)&4 != 0 {
-		pl = intPtr(int32(a1.player2))
+	pl := a1.Player1
+	if uint8(pl.ObjClass)&4 != 0 {
+		pl = a1.Player2
 	}
-	shop := AsObjectP(pl).InitData
+	shop := pl.InitData
 	n := int(*(*uint8)(shop))
 	if n == 0 {
 		return -1
@@ -28,21 +28,19 @@ func nox_xxx_getSomeShopData_5103A0(a1 *nox_trade_session_t, a2 int32) int32 {
 	sk := (*server.ShopkeeperInitData)(shop)
 	items := unsafe.Slice((*shopItemRec)(unsafe.Pointer(&sk.Field4)), n)
 	for i := range items {
-		if sub_5103F0(a2, int32(uintptr(unsafe.Pointer(&items[i])))) != 0 {
+		if sub_5103F0(a2, &items[i]) != 0 {
 			return int32(i)
 		}
 	}
 	return -1
 }
 
-func sub_5103F0(a1, a2 int32) int32 {
-	// Whether the item a1 is of the item a2 of a shop: of its type, modifiers (at 12) and kind
+func sub_5103F0(o *server.Object, e *shopItemRec) int32 {
+	// Whether the item o is of the item e of a shop: of its type, modifiers (at 12) and kind
 	// (at 8, of a value or name).
-	if a1 == 0 || a2 == 0 {
+	if o == nil || e == nil {
 		return 0
 	}
-	o := AsObjectP(intPtr(a1))
-	e := (*shopItemRec)(intPtr(a2))
 	if uint32(o.TypeInd) != e.TypeInd {
 		return 0
 	}

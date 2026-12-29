@@ -49,8 +49,6 @@ const (
 	sizeof_nox_savegame_xxx       = uintptr(1278)
 	sizeof_nox_scrollListBox_item = unsafe.Sizeof(nox_scrollListBox_item{})
 	sizeof_nox_spawn_t            = unsafe.Sizeof(nox_spawn_t{})
-	sizeof_nox_trade_item_t       = unsafe.Sizeof(nox_trade_item_t{})
-	sizeof_nox_trade_session_t    = unsafe.Sizeof(nox_trade_session_t{})
 	sizeof_nox_vote_t             = unsafe.Sizeof(nox_vote_t{})
 	sizeof_nox_window_yyy         = unsafe.Sizeof(nox_window_yyy{})
 	sizeof_obj_5D4594_2650668_t   = unsafe.Sizeof(obj_5D4594_2650668_t{})
@@ -227,10 +225,6 @@ type nox_things_imageRef_t = c_struct_nox_things_imageRef_t
 type nox_tileDef_t = cstruct_86
 
 type nox_tile_t = c_struct_nox_tile_t
-
-type nox_trade_item_t = c_struct_nox_trade_item_t
-
-type nox_trade_session_t = c_struct_nox_trade_session_t
 
 type nox_video_bag_image_t = c_struct_nox_video_bag_image_t
 
@@ -1996,32 +1990,6 @@ type c_struct_nox_tile_t struct {
 	field_8   uint32
 	field_12  uint32
 	next      *c_struct_nox_tile_t
-}
-
-type c_struct_nox_trade_item_t struct {
-	item *c_struct_nox_object_t
-	cost uint32
-	next *c_struct_nox_trade_item_t
-	prev *c_struct_nox_trade_item_t
-}
-
-type c_struct_nox_trade_session_t struct {
-	field_0     uint32
-	start_frame uint32
-	player1     uint32
-	player2     uint32
-	is_shop     uint32
-	shop_items  *c_struct_nox_trade_item_t
-	accept1     uint32
-	accept2     uint32
-	offer1      *c_struct_nox_trade_item_t
-	offer2      *c_struct_nox_trade_item_t
-	gold1       uint32
-	gold2       uint32
-	gold_obj1   uint32
-	gold_obj2   uint32
-	next        *c_struct_nox_trade_session_t
-	prev        *c_struct_nox_trade_session_t
 }
 
 type c_struct_nox_video_bag_image_t struct{ _ [0]byte }

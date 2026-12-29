@@ -27,7 +27,7 @@ func nox_xxx_unitIsZombie_534A40(a1 int32) int32 {
 		*memmap.PtrUint32(0x5D4594, 2488532) = objectTypeIndByIDC(internCStr("Zombie"))
 		*memmap.PtrUint32(0x5D4594, 2488536) = objectTypeIndByIDC(internCStr("VileZombie"))
 	}
-	return typeIn(a1, 2488532, 2488536)
+	return typeIn(AsObjectP(intPtr(a1)), 2488532, 2488536)
 }
 
 func nox_xxx_unitIsMagicMissile_540B60(a1, a2 int32) int32 {

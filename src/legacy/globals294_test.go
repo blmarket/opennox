@@ -150,7 +150,7 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		stF32(shopData, 1716, 1.5) // buy mult
 		stF32(shopData, 1720, 0.4) // sell mult
 
-		// nox_trade_session_t: player1=+0, player2=+4, is_shop=+... let's test nil session first
+		// Test nil TradeSession first
 		cBuyNil := ctest_nox_xxx_shopGetItemCost_50E3D0(1, nil, item)
 		cSellNil := ctest_nox_xxx_shopGetItemCost_50E3D0(0, nil, item)
 		cRepNil := ctest_nox_xxx_shopGetItemCost_50E3D0(2, nil, item)

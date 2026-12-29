@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of orders of creatures, stamina, the items of shops (and gems), and tables and values
@@ -42,17 +43,17 @@ func sub_4FA280(a1 int32) int32 {
 	return 0
 }
 
-func nox_xxx_servSendShopItems_50F280(a1 int32, a2 *nox_trade_session_t) int32 {
+func nox_xxx_servSendShopItems_50F280(a1 *server.Object, a2 *server.TradeSession) int32 {
 	res := int32(uintptr(unsafe.Pointer(a2)))
-	for i := a2.shop_items; i != nil; i = i.next {
+	for i := a2.ShopItems; i != nil; i = i.Next {
 		res = sub_50F2B0(a1, i)
 	}
 	return res
 }
 
 // typeIn is whether the type (at 4) of the object a1 is one of the ids (at the offs of 0x5D4594).
-func typeIn(a1 int32, offs ...uintptr) int32 {
-	typ := uint32(AsObjectP(intPtr(a1)).TypeInd)
+func typeIn(a1 *server.Object, offs ...uintptr) int32 {
+	typ := uint32(a1.TypeInd)
 	for _, off := range offs {
 		if typ == memmap.Uint32(0x5D4594, off) {
 			return 1
@@ -61,7 +62,7 @@ func typeIn(a1 int32, offs ...uintptr) int32 {
 	return 0
 }
 
-func sub_5105D0(a1 int32) int32 {
+func sub_5105D0(a1 *server.Object) int32 {
 	// Whether the item is a gem.
 	if memmap.Uint32(0x5D4594, 2386536) == 0 {
 		*memmap.PtrUint32(0x5D4594, 2386536) = objectTypeIndByIDC(internCStr("Diamond"))
@@ -71,7 +72,7 @@ func sub_5105D0(a1 int32) int32 {
 	return typeIn(a1, 2386536, 2386540, 2386544)
 }
 
-func sub_510540(a1 int32) int32 {
+func sub_510540(a1 *server.Object) int32 {
 	// Whether the item is not a gem or ankh (for 4096).
 	if !nox_common_gameFlags_check_40A5C0(4096) {
 		return 1

@@ -817,7 +817,7 @@ func sub_4D22B0() {
 		if unit != nil {
 			ud := (*server.PlayerUpdateData)(unit.UpdateData)
 			if s280 := ud.Trade70; s280 != nil {
-				nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(s280))
+				nox_xxx_shopCancelSession_510DC0(s280)
 			}
 			ud.Trade70 = nil
 			nox_xxx_playerResetControlBuffer_51AC30(int(pl.PlayerInd))

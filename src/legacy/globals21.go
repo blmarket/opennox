@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that free trade sessions (with their objects), remove units of the list of units, decay
@@ -13,12 +14,12 @@ import (
 
 func sub_50E360() int32 {
 	// Frees the objects of the items of the shops, and all the trade sessions and items.
-	for s := (*nox_trade_session_t)(intPtr(int32(dword_5d4594_2386500))); s != nil; s = s.next {
-		if s.is_shop != 0 {
-			for it := s.shop_items; it != nil; it = it.next {
-				nox_xxx_objectFreeMem_4E38A0(it.item)
+	for s := (*server.TradeSession)(intPtr(int32(dword_5d4594_2386500))); s != nil; s = s.Next {
+		if s.IsShop != 0 {
+			for it := s.ShopItems; it != nil; it = it.Next {
+				nox_xxx_objectFreeMem_4E38A0(asObjectC(it.Item))
 			}
-			s.shop_items = nil
+			s.ShopItems = nil
 		}
 	}
 	alloc.AsClass(nox_alloc_tradeSession_2386492).FreeAllObjects()
@@ -28,52 +29,52 @@ func sub_50E360() int32 {
 	return 0
 }
 
-func nox_xxx_createShopStruct_50E870() *nox_trade_session_t {
+func nox_xxx_createShopStruct_50E870() *server.TradeSession {
 	// A new trade session (with two gold objects), first in the list.
-	s := (*nox_trade_session_t)(alloc.AsClass(nox_alloc_tradeSession_2386492).NewObject())
+	s := (*server.TradeSession)(alloc.AsClass(nox_alloc_tradeSession_2386492).NewObject())
 	if s == nil {
 		return nil
 	}
-	s.player1 = 0
-	s.player2 = 0
-	s.accept1 = 0
-	s.accept2 = 0
-	s.offer1 = nil
-	s.offer2 = nil
-	s.gold1 = 0
-	s.gold2 = 0
-	s.shop_items = nil
-	s.gold_obj1 = uint32(uintptr(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(internCStr("Gold")))))
-	s.gold_obj2 = uint32(uintptr(unsafe.Pointer(nox_xxx_newObjectByTypeID_4E3810(internCStr("Gold")))))
-	s.prev = nil
-	s.next = (*nox_trade_session_t)(intPtr(int32(dword_5d4594_2386500)))
-	if s.next != nil {
-		s.next.prev = s
+	s.Player1 = nil
+	s.Player2 = nil
+	s.Accept1 = 0
+	s.Accept2 = 0
+	s.Offer1 = nil
+	s.Offer2 = nil
+	s.Gold1 = 0
+	s.Gold2 = 0
+	s.ShopItems = nil
+	s.GoldObj1 = asObjectS(nox_xxx_newObjectByTypeID_4E3810(internCStr("Gold")))
+	s.GoldObj2 = asObjectS(nox_xxx_newObjectByTypeID_4E3810(internCStr("Gold")))
+	s.Prev = nil
+	s.Next = (*server.TradeSession)(intPtr(int32(dword_5d4594_2386500)))
+	if s.Next != nil {
+		s.Next.Prev = s
 	}
 	dword_5d4594_2386500 = uint32(uintptr(unsafe.Pointer(s)))
 	return s
 }
 
-func sub_510000(a1 *nox_trade_session_t) {
+func sub_510000(a1 *server.TradeSession) {
 	// Frees the trade session, its shop items (with their objects), gold objects and offers.
-	for it := a1.shop_items; it != nil; {
-		next := it.next
-		nox_xxx_objectFreeMem_4E38A0(it.item)
+	for it := a1.ShopItems; it != nil; {
+		next := it.Next
+		nox_xxx_objectFreeMem_4E38A0(asObjectC(it.Item))
 		alloc.AsClass(nox_alloc_tradeItems_2386496).FreeObjectFirst(unsafe.Pointer(it))
 		it = next
 	}
-	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(intPtr(int32(a1.gold_obj1))))
-	nox_xxx_objectFreeMem_4E38A0((*nox_object_t)(intPtr(int32(a1.gold_obj2))))
-	sub_50F6B0(a1.offer1)
-	sub_50F6B0(a1.offer2)
-	if a1.next != nil {
-		a1.next.prev = a1.prev
+	nox_xxx_objectFreeMem_4E38A0(asObjectC(a1.GoldObj1))
+	nox_xxx_objectFreeMem_4E38A0(asObjectC(a1.GoldObj2))
+	sub_50F6B0(a1.Offer1)
+	sub_50F6B0(a1.Offer2)
+	if a1.Next != nil {
+		a1.Next.Prev = a1.Prev
 	}
-	if a1.prev != nil {
-		a1.prev.next = a1.next
+	if a1.Prev != nil {
+		a1.Prev.Next = a1.Next
 	}
 	if uint32(uintptr(unsafe.Pointer(a1))) == uint32(dword_5d4594_2386500) {
-		dword_5d4594_2386500 = uint32(uintptr(unsafe.Pointer(a1.next)))
+		dword_5d4594_2386500 = uint32(uintptr(unsafe.Pointer(a1.Next)))
 	}
 	alloc.AsClass(nox_alloc_tradeSession_2386492).FreeObjectFirst(unsafe.Pointer(a1))
 }

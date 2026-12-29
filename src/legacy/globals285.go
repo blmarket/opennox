@@ -11,10 +11,6 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func objAt285(addr uint32) *server.Object {
-	return AsObjectP(unsafe.Pointer(uintptr(addr)))
-}
-
 func listBoxLineCount285(winAddr uint32) int32 {
 	w := (*nox_window)(unsafe.Pointer(uintptr(winAddr)))
 	return int32(int16((*gui.ScrollListBoxData)(w.widget_data).Field_11_1))
@@ -292,12 +288,12 @@ func nox_script_readWriteWww_5417C0(a1, a2, a3 *FILE) uint32 {
 // server__system__trade.c
 // ============================================================
 
-func nox_xxx_createPlayerShopSession_50E8F0(a1, a2 int32) *nox_trade_session_t {
+func nox_xxx_createPlayerShopSession_50E8F0(a1, a2 *server.Object) *server.TradeSession {
 	v2 := false
-	var v4 *nox_trade_session_t
+	var v4 *server.TradeSession
 	if nox_common_gameFlags_check_40A5C0(4096) {
-		v3 := uintptr((*server.PlayerUpdateData)(objAt285(uint32(a1)).UpdateData).Player.PlayerInd)
-		v4 = (*nox_trade_session_t)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 2386364+4*v3))))
+		v3 := uintptr((*server.PlayerUpdateData)(a1.UpdateData).Player.PlayerInd)
+		v4 = (*server.TradeSession)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 2386364+4*v3))))
 		*memmap.PtrUint32(0x5D4594, 2386364+4*v3) = 0
 		if v4 != nil {
 			v2 = true
@@ -309,26 +305,26 @@ func nox_xxx_createPlayerShopSession_50E8F0(a1, a2 int32) *nox_trade_session_t {
 			return nil
 		}
 	}
-	v4.player1 = uint32(a1)
-	v4.player2 = uint32(a2)
-	v4.is_shop = 1
+	v4.Player1 = a1
+	v4.Player2 = a2
+	v4.IsShop = 1
 	if !v2 {
 		nox_xxx_loadShopItems_50E970(v4)
 	}
 	return v4
 }
 
-func sub_50F0F0(a1 int32, a2 *nox_trade_session_t) int32 {
+func sub_50F0F0(a2 *server.TradeSession) int32 {
 	pkt, freeV6 := alloc.New(tradePlayerPacket{})
 	defer freeV6()
 	pkt.Op, pkt.Action = 0xc9, 13
-	v2 := objAt285(uint32(a2.player1))
+	v2 := a2.Player1
 	var v3 *server.Object
 	if v2.Class().Has(object.ClassPlayer) {
-		v3 = objAt285(uint32(a2.player1))
-		v2 = objAt285(uint32(a2.player2))
+		v3 = a2.Player1
+		v2 = a2.Player2
 	} else {
-		v3 = objAt285(uint32(a2.player2))
+		v3 = a2.Player2
 	}
 	v4 := sub_4E39F0_obj_db(asObjectC(v2))
 	nox_wcsncpy((*uint16)(unsafe.Pointer(&pkt.Name[0])), v4, 0x18)
@@ -339,23 +335,22 @@ func sub_50F0F0(a1 int32, a2 *nox_trade_session_t) int32 {
 	return nox_xxx_netSendPacket1_4E5390(int32(plIdx), int32(uintptr(unsafe.Pointer(pkt))), int32(unsafe.Sizeof(*pkt)), 0, 1)
 }
 
-func sub_50F1A0(a1 int32, a2 *nox_trade_session_t) int32 {
+func sub_50F1A0(a1 *server.Object, a2 *server.TradeSession) int32 {
 	pkt, freeV8 := alloc.New(tradeNamePacket{})
 	defer freeV8()
 	pkt.Op, pkt.Action = 0xc9, 12
-	v2 := int32(a2.player1)
-	plIdx := int32((*server.PlayerUpdateData)(objAt285(uint32(a1)).UpdateData).Player.PlayerInd)
+	v2 := a2.Player1
+	plIdx := int32((*server.PlayerUpdateData)(a1.UpdateData).Player.PlayerInd)
 	var v6 *uint16
 	if a1 != v2 {
-		v2obj := objAt285(uint32(v2))
-		if v2obj.Class().Has(object.ClassPlayer) {
-			name := (*uint16)(unsafe.Pointer(&v2obj.UpdateDataPlayer().Player.NameFinal[0]))
+		if v2.Class().Has(object.ClassPlayer) {
+			name := (*uint16)(unsafe.Pointer(&v2.UpdateDataPlayer().Player.NameFinal[0]))
 			nox_wcscpy((*uint16)(unsafe.Pointer(&pkt.Name[0])), name)
 			return nox_xxx_netSendPacket1_4E5390(plIdx, int32(uintptr(unsafe.Pointer(pkt))), int32(unsafe.Sizeof(*pkt)), 0, 1)
 		}
-		v6 = sub_4E39F0_obj_db((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a2.player2)))))
+		v6 = sub_4E39F0_obj_db(asObjectC(a2.Player2))
 	} else {
-		v4obj := objAt285(uint32(a2.player2))
+		v4obj := a2.Player2
 		if v4obj.Class().Has(object.ClassPlayer) {
 			name := (*uint16)(unsafe.Pointer(&v4obj.UpdateDataPlayer().Player.NameFinal[0]))
 			nox_wcscpy((*uint16)(unsafe.Pointer(&pkt.Name[0])), name)
@@ -368,23 +363,21 @@ func sub_50F1A0(a1 int32, a2 *nox_trade_session_t) int32 {
 	return nox_xxx_netSendPacket1_4E5390(plIdx, int32(uintptr(unsafe.Pointer(pkt))), int32(unsafe.Sizeof(*pkt)), 0, 1)
 }
 
-func nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) *nox_trade_session_t {
-	a1obj := objAt285(uint32(a1))
-	a2obj := objAt285(uint32(a2))
-	v2 := a1obj.Class().Has(object.ClassPlayer)
+func nox_xxx_servShopStart_50EF10_trade(a1, a2 *server.Object) *server.TradeSession {
+	v2 := a1.Class().Has(object.ClassPlayer)
 	if v2 {
-		v3 := (*nox_trade_session_t)(unsafe.Pointer(a1obj.UpdateDataPlayer().Trade70))
+		v3 := a1.UpdateDataPlayer().Trade70
 		if v3 != nil {
-			if int32(v3.player2) != a2 {
+			if v3.Player2 != a2 {
 				v4 := loadStr285("StarterAlreadyTrading", `C:\NoxPost\src\Server\System\Trade.c`, 1836)
-				nox_go_netSendLineMsg_285(a1, v4)
+				nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v4)
 			}
 			return nil
 		}
 	}
-	v6 := a2obj.Class().Has(object.ClassPlayer)
+	v6 := a2.Class().Has(object.ClassPlayer)
 	if v6 {
-		v7 := a2obj.UpdateDataPlayer()
+		v7 := a2.UpdateDataPlayer()
 		if v7.Trade70 != nil {
 			if v2 {
 				v14, freeV14 := alloc.New([128]uint16{})
@@ -392,161 +385,158 @@ func nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) *nox_trade_session_t {
 				v13 := uintptr(unsafe.Pointer(&v7.Player.NameFinal[0]))
 				v8 := loadStr285("OtherAlreadyTrading", `C:\NoxPost\src\Server\System\Trade.c`, 1878)
 				nox_go_swprintf_fmt_ptr_285((*uint16)(unsafe.Pointer(&v14[0])), v8, uint32(v13))
-				nox_go_netSendLineMsg_285(a1, (*uint16)(unsafe.Pointer(&v14[0])))
+				nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), (*uint16)(unsafe.Pointer(&v14[0])))
 			}
 			return nil
 		}
 	}
-	var v9 *nox_trade_session_t
+	var v9 *server.TradeSession
 	if v2 && !v6 {
 		v9 = nox_xxx_createPlayerShopSession_50E8F0(a1, a2)
 	} else if !v2 && v6 {
 		v9 = nox_xxx_createPlayerShopSession_50E8F0(a2, a1)
 	} else {
 		v9 = nox_xxx_createShopStruct_50E870()
-		v9.player1 = uint32(a1)
-		v9.player2 = uint32(a2)
+		v9.Player1 = a1
+		v9.Player2 = a2
 	}
 	if v9 == nil {
 		return nil
 	}
-	v9.start_frame = uint32(gameFrame())
-	ts := (*server.TradeSession)(unsafe.Pointer(v9))
-	ts.AttachPlayer(a1obj)
-	ts.AttachPlayer(a2obj)
-	v10 := a1obj.Class().Has(object.ClassPlayer)
-	if v9.is_shop != 0 {
+	v9.StartFrame = uint32(gameFrame())
+	v9.AttachPlayer(a1)
+	v9.AttachPlayer(a2)
+	v10 := a1.Class().Has(object.ClassPlayer)
+	if v9.IsShop != 0 {
 		if v10 {
-			sub_50F0F0(a1, v9)
+			sub_50F0F0(v9)
 		}
-		if a2obj.Class().Has(object.ClassPlayer) {
-			sub_50F0F0(a2, v9)
+		if a2.Class().Has(object.ClassPlayer) {
+			sub_50F0F0(v9)
 		}
 	} else {
 		if v10 {
 			sub_50F1A0(a1, v9)
 		}
-		if a2obj.Class().Has(object.ClassPlayer) {
+		if a2.Class().Has(object.ClassPlayer) {
 			sub_50F1A0(a2, v9)
 		}
 	}
-	if v9.is_shop != 0 {
-		v11 := int32(v9.player1)
-		if objAt285(uint32(v11)).Class().Has(object.ClassPlayer) {
+	if v9.IsShop != 0 {
+		v11 := v9.Player1
+		if v11.Class().Has(object.ClassPlayer) {
 			nox_xxx_servSendShopItems_50F280(v11, v9)
 		} else {
-			nox_xxx_servSendShopItems_50F280(int32(v9.player2), v9)
+			nox_xxx_servSendShopItems_50F280(v9.Player2, v9)
 		}
-		if v9.is_shop != 0 && nox_common_gameFlags_check_40A5C0(2048) {
-			v12 := int32(v9.player1)
-			if !objAt285(uint32(v12)).Class().Has(object.ClassPlayer) {
-				v12 = int32(v9.player2)
+		if v9.IsShop != 0 && nox_common_gameFlags_check_40A5C0(2048) {
+			v12 := v9.Player1
+			if !v12.Class().Has(object.ClassPlayer) {
+				v12 = v9.Player2
 			}
-			nox_xxx_unitFreeze_4E79C0((*nox_object_t)(unsafe.Pointer(uintptr(uint32(v12)))), 0)
+			nox_xxx_unitFreeze_4E79C0(asObjectC(v12), 0)
 		}
 	}
 	return v9
 }
 
-func nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 *nox_trade_session_t, a2 int32, p3 unsafe.Pointer) int32 {
+func nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 *server.TradeSession, a2, p3 *server.Object) int32 {
 	if *memmap.PtrUint32(0x5D4594, 2386516) == 0 {
 		cs, freeCS := alloc.CString("Gold")
 		*memmap.PtrUint32(0x5D4594, 2386516) = objectTypeIndByIDC((*int8)(unsafe.Pointer(cs)))
 		freeCS()
 	}
-	offer := a1.offer1
-	if int32(a1.player1) != a2 {
-		if int32(a1.player2) != a2 {
+	offer := a1.Offer1
+	if a1.Player1 != a2 {
+		if a1.Player2 != a2 {
 			return 0
 		}
-		offer = a1.offer2
+		offer = a1.Offer2
 	}
-	if !(*server.TradeItem)(unsafe.Pointer(offer)).CanAddOffer(AsObjectP(p3)) {
+	if !offer.CanAddOffer(p3) {
 		return 0
 	}
-	v6 := (*nox_trade_item_t)(nox_alloc_class_new_obj_zero((*nox_alloc_class)(nox_alloc_tradeItems_2386496)))
+	v6 := (*server.TradeItem)(nox_alloc_class_new_obj_zero((*nox_alloc_class)(nox_alloc_tradeItems_2386496)))
 	if v6 != nil {
-		v6.item = (*nox_object_t)(p3)
-		v6.next = nil
-		v6.prev = nil
-		v6.cost = uint32(nox_xxx_shopGetItemCost_50E3D0(1, a1, p3))
-		if int32(a1.player1) == a2 {
-			v6.next = a1.offer1
-			if a1.offer1 != nil {
-				a1.offer1.prev = v6
+		v6.Item = p3
+		v6.Next = nil
+		v6.Prev = nil
+		v6.Cost = uint32(nox_xxx_shopGetItemCost_50E3D0(1, a1, p3))
+		if a1.Player1 == a2 {
+			v6.Next = a1.Offer1
+			if a1.Offer1 != nil {
+				a1.Offer1.Prev = v6
 			}
-			a1.offer1 = v6
+			a1.Offer1 = v6
 		} else {
-			v6.next = a1.offer2
-			if a1.offer2 != nil {
-				a1.offer2.prev = v6
+			v6.Next = a1.Offer2
+			if a1.Offer2 != nil {
+				a1.Offer2.Prev = v6
 			}
-			a1.offer2 = v6
+			a1.Offer2 = v6
 		}
 		sub_50FB90(a1)
-		v11 := int32(a1.player1)
-		a1.accept1 = 0
-		a1.accept2 = 0
-		if objAt285(uint32(v11)).Class().Has(object.ClassPlayer) {
-			if !objAt285(uint32(a1.player2)).Class().Has(object.ClassPlayer) && int32(a1.gold2) <= int32(a1.gold1) {
-				a1.accept2 = 1
+		v11 := a1.Player1
+		a1.Accept1 = 0
+		a1.Accept2 = 0
+		if v11.Class().Has(object.ClassPlayer) {
+			if !a1.Player2.Class().Has(object.ClassPlayer) && int32(a1.Gold2) <= int32(a1.Gold1) {
+				a1.Accept2 = 1
 			}
-		} else if int32(a1.gold1) <= int32(a1.gold2) {
-			a1.accept1 = 1
+		} else if int32(a1.Gold1) <= int32(a1.Gold2) {
+			a1.Accept1 = 1
 		}
-		if objAt285(uint32(v11)).Class().Has(object.ClassPlayer) {
+		if v11.Class().Has(object.ClassPlayer) {
 			nox_xxx_tradeP2PUpdStuff_50FA00(v11, a1)
-			sub_50FAE0(int32(a1.player1), a2, int32(uintptr(unsafe.Pointer(a1))), int32(uintptr(unsafe.Pointer(v6.item))), int32(v6.cost))
-			sub_50F720(int32(a1.player1), a1)
+			sub_50FAE0(a1.Player1, a2, v6.Item, int32(v6.Cost))
+			sub_50F720(a1.Player1, a1)
 		}
-		v12 := int32(a1.player2)
-		if objAt285(uint32(v12)).Class().Has(object.ClassPlayer) {
+		v12 := a1.Player2
+		if v12.Class().Has(object.ClassPlayer) {
 			nox_xxx_tradeP2PUpdStuff_50FA00(v12, a1)
-			sub_50FAE0(int32(a1.player2), a2, int32(uintptr(unsafe.Pointer(a1))), int32(uintptr(unsafe.Pointer(v6.item))), int32(v6.cost))
-			sub_50F720(int32(a1.player2), a1)
+			sub_50FAE0(a1.Player2, a2, v6.Item, int32(v6.Cost))
+			sub_50F720(a1.Player2, a1)
 		}
 		return 1
 	}
-	if objAt285(uint32(a1.player1)).Class().Has(object.ClassPlayer) {
+	if a1.Player1.Class().Has(object.ClassPlayer) {
 		v7 := loadStr285("TradeMaxObjectsReached", `C:\NoxPost\src\Server\System\Trade.c`, 2487)
-		nox_go_netSendLineMsg_285(int32(a1.player1), v7)
+		nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1.Player1), v7)
 	}
-	if !objAt285(uint32(a1.player2)).Class().Has(object.ClassPlayer) {
+	if !a1.Player2.Class().Has(object.ClassPlayer) {
 		return 0
 	}
 	v8 := loadStr285("TradeMaxObjectsReached", `C:\NoxPost\src\Server\System\Trade.c`, 2490)
-	nox_go_netSendLineMsg_285(int32(a1.player2), v8)
+	nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1.Player2), v8)
 	return 0
 }
 
-func sub_5100C0_trade(a1 int32, a2 *nox_trade_session_t, a3 int32) {
-	v3 := a1
-	v3obj := objAt285(uint32(a1))
-	v18 := (*server.PlayerUpdateData)(v3obj.UpdateData)
-	v4 := uint32(nox_xxx_playerGetGold_4FA6B0(a1))
+func sub_5100C0_trade(a1 *server.Object, a2 *server.TradeSession, a3 int32) {
+	v3 := int32(uintptr(unsafe.Pointer(a1)))
+	v18 := (*server.PlayerUpdateData)(a1.UpdateData)
+	v4 := uint32(nox_xxx_playerGetGold_4FA6B0(v3))
 	if dword_5d4594_2386548 == 0 {
 		cs, freeCS := alloc.CString("AnkhTradable")
 		dword_5d4594_2386548 = uint32(nox_xxx_getNameId_4E3AA0((*int8)(unsafe.Pointer(cs))))
 		freeCS()
 	}
-	result := a2.shop_items
+	result := a2.ShopItems
 	if result == nil {
 		return
 	}
-	for result.item == nil || int32(asObjectS(result.item).NetCode) != int32(a3) {
-		result = result.next
+	for result.Item == nil || int32(result.Item.NetCode) != int32(a3) {
+		result = result.Next
 		if result == nil {
 			return
 		}
 	}
-	v6obj := asObjectS(result.item)
-	v6 := uintptr(unsafe.Pointer(result.item))
-	if v6 == 0 {
+	v6obj := result.Item
+	if v6obj == nil {
 		return
 	}
-	v8 := uint32(nox_xxx_shopGetItemCost_50E3D0(1, a2, unsafe.Pointer(result.item)))
+	v8 := uint32(nox_xxx_shopGetItemCost_50E3D0(1, a2, v6obj))
 	if v8 > v4 {
-		sub_5104F0(v3, int16(v8-v4))
+		sub_5104F0(a1, int16(v8-v4))
 		return
 	}
 	if (uint32(v6obj.Class()) & 0x10) != 0 {
@@ -557,7 +547,7 @@ func sub_5100C0_trade(a1 int32, a2 *nox_trade_session_t, a3 int32) {
 		}
 		if v9 >= lim {
 			v10 := loadStr285("pickup.c:MaxSameItem", `C:\NoxPost\src\Server\System\Trade.c`, 2943)
-			nox_go_netSendLineMsg_285(v3, v10)
+			nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v10)
 			return
 		}
 	}
@@ -567,9 +557,9 @@ func sub_5100C0_trade(a1 int32, a2 *nox_trade_session_t, a3 int32) {
 		freeCS()
 		if int32(v18.Field80) >= int32(v16) {
 			msg, freeMsg := alloc.CString("pickup.c:MaxTradableAnkhsReached")
-			nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(v3obj), (*int8)(unsafe.Pointer(msg)), 0)
+			nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(a1), (*int8)(unsafe.Pointer(msg)), 0)
 			freeMsg()
-			nox_xxx_aud_501960(925, asObjectC(v3obj), 0, 0)
+			nox_xxx_aud_501960(925, asObjectC(a1), 0, 0)
 			return
 		}
 	}
@@ -579,39 +569,38 @@ func sub_5100C0_trade(a1 int32, a2 *nox_trade_session_t, a3 int32) {
 		freeCS()
 		if int32(nox_xxx_inventoryCountObjects_4E7D30(v3, int32(v6obj.TypeInd))) >= int32(v17) {
 			msg, freeMsg := alloc.CString("pickup.c:MaxSameItem")
-			nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(v3obj), (*int8)(unsafe.Pointer(msg)), 0)
+			nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(a1), (*int8)(unsafe.Pointer(msg)), 0)
 			freeMsg()
-			nox_xxx_aud_501960(925, asObjectC(v3obj), 0, 0)
+			nox_xxx_aud_501960(925, asObjectC(a1), 0, 0)
 			return
 		}
 	}
 	var v13obj *server.Object
 	if nox_common_gameFlags_check_40A5C0(4096) &&
-		(sub_5105D0(int32(v6)) != 0 || uint32(v6obj.TypeInd) == uint32(dword_5d4594_2386548)) {
+		(sub_5105D0(v6obj) != 0 || uint32(v6obj.TypeInd) == uint32(dword_5d4594_2386548)) {
 		v13obj = asObjectS(nox_xxx_newObjectWithTypeInd_4E3450(int(v6obj.TypeInd)))
 	} else {
 		v13obj = v6obj
 	}
 	v14 := uintptr(v13obj.Pickup.Ptr)
 	if (uint32(v13obj.Class())&0x110) != 0 || v14 == 0 {
-		nox_xxx_inventoryPutImpl_4F3070(asObjectC(v3obj), asObjectC(v13obj), 1)
-		nox_xxx_aud_501960(307, asObjectC(v3obj), 2, int32(v3obj.NetCode))
+		nox_xxx_inventoryPutImpl_4F3070(asObjectC(a1), asObjectC(v13obj), 1)
+		nox_xxx_aud_501960(307, asObjectC(a1), 2, int32(a1.NetCode))
 	} else {
 		nox_go_call_pickup_285(uint32(v14), v3, (*uint32)(unsafe.Pointer(v13obj)), 1, 1)
 	}
-	sub_510320(int32(v6), a2)
-	if sub_510540(int32(v6)) != 0 {
-		sub_50E7A0(a2, int32(v6))
+	sub_510320(v6obj, a2)
+	if sub_510540(v6obj) != 0 {
+		sub_50E7A0(a2, v6obj)
 	}
 	nox_xxx_playerSubGold_4FA5D0(v3, uint32(v8))
 	sub_4D8870(int32(v18.Player.PlayerInd), v3)
 }
 
-func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) *float32 {
-	v4 := a1
-	v4obj := objAt285(uint32(a1))
-	v20 := (*server.PlayerUpdateData)(v4obj.UpdateData)
-	v19 := uint32(nox_xxx_playerGetGold_4FA6B0(a1))
+func sub_510640_trade(a1 *server.Object, a2 *server.TradeSession, a3 int32, a4 *float32) *float32 {
+	v4 := int32(uintptr(unsafe.Pointer(a1)))
+	v20 := (*server.PlayerUpdateData)(a1.UpdateData)
+	v19 := uint32(nox_xxx_playerGetGold_4FA6B0(v4))
 	if dword_5d4594_2386552 == 0 {
 		cs, freeCS := alloc.CString("AnkhTradable")
 		dword_5d4594_2386552 = uint32(nox_xxx_getNameId_4E3AA0((*int8)(unsafe.Pointer(cs))))
@@ -623,24 +612,23 @@ func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) 
 		return (*float32)(result)
 	}
 	for v18 := uint32(0); ; {
-		resItem := a2.shop_items
+		resItem := a2.ShopItems
 		if resItem == nil {
 			return nil
 		}
-		for int32(asObjectS(resItem.item).TypeInd) != int32(a3) {
-			resItem = resItem.next
+		for int32(resItem.Item.TypeInd) != int32(a3) {
+			resItem = resItem.Next
 			if resItem == nil {
 				return nil
 			}
 		}
-		v7obj := asObjectS(resItem.item)
-		v7 := uintptr(unsafe.Pointer(resItem.item))
-		if v7 == 0 {
+		v7obj := resItem.Item
+		if v7obj == nil {
 			return (*float32)(unsafe.Pointer(resItem))
 		}
-		v8 := uint32(nox_xxx_shopGetItemCost_50E3D0(1, a2, unsafe.Pointer(resItem.item)))
+		v8 := uint32(nox_xxx_shopGetItemCost_50E3D0(1, a2, v7obj))
 		if v8 > v19 {
-			return (*float32)(unsafe.Pointer(uintptr(uint32(sub_5104F0(v4, int16(v8-v19))))))
+			return (*float32)(unsafe.Pointer(uintptr(uint32(sub_5104F0(a1, int16(v8-v19))))))
 		}
 		if (uint32(v7obj.Class()) & 0x10) != 0 {
 			v9 := nox_xxx_inventoryCountObjects_4E7D30(v4, int32(v7obj.TypeInd))
@@ -650,7 +638,7 @@ func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) 
 			}
 			if v9 >= lim {
 				v14 := loadStr285("pickup.c:MaxSameItem", `C:\NoxPost\src\Server\System\Trade.c`, 3108)
-				return (*float32)(unsafe.Pointer(uintptr(uint32(nox_go_netSendLineMsg_285(v4, v14)))))
+				return (*float32)(unsafe.Pointer(uintptr(uint32(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v14)))))
 			}
 		}
 		if uint32(v7obj.TypeInd) == uint32(dword_5d4594_2386552) {
@@ -659,9 +647,9 @@ func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) 
 			freeCS()
 			if int32(v20.Field80) >= int32(v16) {
 				msg, freeMsg := alloc.CString("pickup.c:MaxTradableAnkhsReached")
-				nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(v4obj), (*int8)(unsafe.Pointer(msg)), 0)
+				nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(a1), (*int8)(unsafe.Pointer(msg)), 0)
 				freeMsg()
-				nox_xxx_aud_501960(925, asObjectC(v4obj), 0, 0)
+				nox_xxx_aud_501960(925, asObjectC(a1), 0, 0)
 				return (*float32)(unsafe.Pointer(resItem))
 			}
 		}
@@ -671,15 +659,15 @@ func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) 
 			freeCS()
 			if int32(nox_xxx_inventoryCountObjects_4E7D30(v4, int32(v7obj.TypeInd))) >= int32(v17) {
 				msg, freeMsg := alloc.CString("pickup.c:MaxSameItem")
-				nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(v4obj), (*int8)(unsafe.Pointer(msg)), 0)
+				nox_xxx_netPriMsgToPlayer_4DA2C0(asObjectC(a1), (*int8)(unsafe.Pointer(msg)), 0)
 				freeMsg()
-				nox_xxx_aud_501960(925, asObjectC(v4obj), 0, 0)
+				nox_xxx_aud_501960(925, asObjectC(a1), 0, 0)
 				return (*float32)(unsafe.Pointer(resItem))
 			}
 		}
 		var v12obj *server.Object
 		if nox_common_gameFlags_check_40A5C0(4096) &&
-			(sub_5105D0(int32(v7)) != 0 || uint32(v7obj.TypeInd) == uint32(dword_5d4594_2386552)) {
+			(sub_5105D0(v7obj) != 0 || uint32(v7obj.TypeInd) == uint32(dword_5d4594_2386552)) {
 			v12obj = asObjectS(nox_xxx_newObjectWithTypeInd_4E3450(int(v7obj.TypeInd)))
 		} else {
 			v12obj = v7obj
@@ -688,11 +676,11 @@ func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) 
 		if v13 != 0 {
 			nox_go_call_pickup_285(uint32(v13), v4, (*uint32)(unsafe.Pointer(v12obj)), 1, 1)
 		} else {
-			nox_xxx_inventoryPutImpl_4F3070(asObjectC(v4obj), asObjectC(v12obj), 1)
+			nox_xxx_inventoryPutImpl_4F3070(asObjectC(a1), asObjectC(v12obj), 1)
 		}
-		sub_510320(int32(v7), a2)
-		if sub_510540(int32(v7)) != 0 {
-			sub_50E7A0(a2, int32(v7))
+		sub_510320(v7obj, a2)
+		if sub_510540(v7obj) != 0 {
+			sub_50E7A0(a2, v7obj)
 		}
 		nox_xxx_playerSubGold_4FA5D0(v4, uint32(v8))
 		sub_4D8870(int32(v20.Player.PlayerInd), v4)
@@ -704,16 +692,14 @@ func sub_510640_trade(a1 int32, a2 *nox_trade_session_t, a3 int32, a4 *float32) 
 	}
 }
 
-func sub_5109C0_trade(a1 *int32, a2 int32, a3 *uint32) *uint32 {
-	a1obj := AsObjectP(unsafe.Pointer(a1))
-	a1p := uintptr(unsafe.Pointer(a1))
-	v3 := (*server.PlayerUpdateData)(a1obj.UpdateData)
+func sub_5109C0_trade(a1 *server.Object, a2 *server.TradeSession, a3 *uint32) *uint32 {
+	v3 := (*server.PlayerUpdateData)(a1.UpdateData)
 	if *memmap.PtrUint32(0x5D4594, 2386556) == 0 {
 		cs, freeCS := alloc.CString("Glyph")
 		*memmap.PtrUint32(0x5D4594, 2386556) = objectTypeIndByIDC((*int8)(unsafe.Pointer(cs)))
 		freeCS()
 	}
-	v4 := a1obj.InvFirstItem
+	v4 := a1.InvFirstItem
 	result := a3
 	if v4 == nil {
 		return result
@@ -726,17 +712,17 @@ func sub_5109C0_trade(a1 *int32, a2 int32, a3 *uint32) *uint32 {
 	}
 	if nox_xxx_ItemIsDroppable_53EBF0(int32(uintptr(unsafe.Pointer(v4)))) == 1 {
 		v6 := loadStr285("CantSellQuestItem", `C:\NoxPost\src\Server\System\Trade.c`, 3298)
-		nox_go_netSendLineMsg_285(int32(a1p), v6)
-		nox_xxx_aud_501960(925, asObjectC(a1obj), 2, int32(a1obj.NetCode))
+		nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v6)
+		nox_xxx_aud_501960(925, asObjectC(a1), 2, int32(a1.NetCode))
 	} else if uint32(v4.TypeInd) == *memmap.PtrUint32(0x5D4594, 2386556) {
 		v7 := loadStr285("CantSellItem", `C:\NoxPost\src\Server\System\Trade.c`, 3308)
-		nox_go_netSendLineMsg_285(int32(a1p), v7)
-		nox_xxx_aud_501960(925, asObjectC(a1obj), 2, int32(a1obj.NetCode))
+		nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v7)
+		nox_xxx_aud_501960(925, asObjectC(a1), 2, int32(a1.NetCode))
 	} else {
 		pkt, freePacket := alloc.New(tradeCostPacket{})
 		defer freePacket()
 		pkt.tradeRequest = tradeRequest{Op: 0xc9, Action: 29, Item: uint16(uintptr(unsafe.Pointer(a3)))}
-		cost := nox_xxx_shopGetItemCost_50E3D0(0, (*nox_trade_session_t)(unsafe.Pointer(uintptr(uint32(a2)))), unsafe.Pointer(v4))
+		cost := nox_xxx_shopGetItemCost_50E3D0(0, a2, v4)
 		pkt.Cost = uint32(cost)
 		r := nox_xxx_netSendPacket0_4E5420(int32(v3.Player.PlayerInd), unsafe.Pointer(pkt), 8, 0, 1)
 		result = (*uint32)(unsafe.Pointer(uintptr(uint32(r))))
@@ -744,12 +730,11 @@ func sub_5109C0_trade(a1 *int32, a2 int32, a3 *uint32) *uint32 {
 	return result
 }
 
-func sub_510BE0_trade(a1 *int32, a2 int32, a3 *uint32) *uint32 {
-	a1obj := AsObjectP(unsafe.Pointer(a1))
+func sub_510BE0_trade(a1 *server.Object, a2 *server.TradeSession, a3 *uint32) *uint32 {
 	a1p := uintptr(unsafe.Pointer(a1))
 	nox_xxx_playerGetGold_4FA6B0(int32(a1p))
 	result := (*uint32)(unsafe.Pointer(uintptr(dword_5d4594_2386560)))
-	v4 := (*server.PlayerUpdateData)(a1obj.UpdateData)
+	v4 := (*server.PlayerUpdateData)(a1.UpdateData)
 	if dword_5d4594_2386560 == 0 {
 		cs, freeCS := alloc.CString("Glyph")
 		r := nox_xxx_getNameId_4E3AA0((*int8)(unsafe.Pointer(cs)))
@@ -757,7 +742,7 @@ func sub_510BE0_trade(a1 *int32, a2 int32, a3 *uint32) *uint32 {
 		dword_5d4594_2386560 = uint32(r)
 		result = (*uint32)(unsafe.Pointer(uintptr(uint32(r))))
 	}
-	v5 := a1obj.InvFirstItem
+	v5 := a1.InvFirstItem
 	if v5 == nil {
 		return result
 	}
@@ -770,19 +755,19 @@ func sub_510BE0_trade(a1 *int32, a2 int32, a3 *uint32) *uint32 {
 	}
 	if nox_xxx_ItemIsDroppable_53EBF0(int32(uintptr(unsafe.Pointer(v5)))) == 1 {
 		v6 := loadStr285("CantSellQuestItem", `C:\NoxPost\src\Server\System\Trade.c`, 3413)
-		nox_go_netSendLineMsg_285(int32(a1p), v6)
-		nox_xxx_aud_501960(925, asObjectC(a1obj), 2, int32(a1obj.NetCode))
+		nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v6)
+		nox_xxx_aud_501960(925, asObjectC(a1), 2, int32(a1.NetCode))
 	} else if uint32(v5.TypeInd) == uint32(dword_5d4594_2386560) {
 		v7 := loadStr285("CantSellItem", `C:\NoxPost\src\Server\System\Trade.c`, 3423)
-		nox_go_netSendLineMsg_285(int32(a1p), v7)
-		nox_xxx_aud_501960(925, asObjectC(a1obj), 2, int32(a1obj.NetCode))
+		nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(a1), v7)
+		nox_xxx_aud_501960(925, asObjectC(a1), 2, int32(a1.NetCode))
 	} else {
-		sub_4ED0C0(asObjectC(a1obj), asObjectC(v5))
+		sub_4ED0C0(asObjectC(a1), asObjectC(v5))
 		nox_xxx_delayedDeleteObject_4E5CC0(asObjectC(v5))
-		v8 := nox_xxx_shopGetItemCost_50E3D0(0, (*nox_trade_session_t)(unsafe.Pointer(uintptr(uint32(a2)))), unsafe.Pointer(v5))
+		v8 := nox_xxx_shopGetItemCost_50E3D0(0, a2, v5)
 		nox_xxx_playerAddGold_4FA590(int32(a1p), v8)
 		sub_4D8870(int32(v4.Player.PlayerInd), int32(a1p))
-		nox_xxx_aud_501960(307, asObjectC(a1obj), 2, int32(a1obj.NetCode))
+		nox_xxx_aud_501960(307, asObjectC(a1), 2, int32(a1.NetCode))
 	}
 	return result
 }
@@ -1245,10 +1230,6 @@ func nox_go_swprintf_s_d_285(dst *uint16, s *uint16, a int32) {
 
 func nox_go_swprintf_s_d_d_285(dst *uint16, s *uint16, a int32, b int32) {
 	noxSwprintfG(unsafe.Pointer(dst), "%s %d / %d", s, a, b)
-}
-
-func nox_go_netSendLineMsg_285(pl int32, msg *uint16) int32 {
-	return int32(nox_xxx_netSendLineMessage_4D9EB0(unsafe.Pointer(uintptr(pl)), msg))
 }
 
 func nox_go_sub_46DC30_0_285(a1 int32, a2 uint8, a3 *uint16) {

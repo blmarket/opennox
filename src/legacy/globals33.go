@@ -5,6 +5,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the units of players (to count them, and open the doors of the quest), and of the
@@ -57,29 +58,29 @@ func sub_4D71F0() uint32 {
 	return uint32(sub_4D7280(255, int8(sub_4D72C0())))
 }
 
-func sub_50E7A0(a1 *nox_trade_session_t, a2 int32) int32 {
+func sub_50E7A0(a1 *server.TradeSession, a2 *server.Object) int32 {
 	// Removes the item a2 from the shop, reporting it to its player, and frees it.
-	v := a1.shop_items
-	for v != nil && int32(uintptr(unsafe.Pointer(v.item))) != a2 {
-		v = v.next
+	v := a1.ShopItems
+	for v != nil && v.Item != a2 {
+		v = v.Next
 	}
 	if v == nil {
 		return 0
 	}
-	if v.next != nil {
-		v.next.prev = v.prev
+	if v.Next != nil {
+		v.Next.Prev = v.Prev
 	}
-	if v.prev != nil {
-		v.prev.next = v.next
+	if v.Prev != nil {
+		v.Prev.Next = v.Next
 	}
-	if v == a1.shop_items {
-		a1.shop_items = v.next
+	if v == a1.ShopItems {
+		a1.ShopItems = v.Next
 	}
-	pl := a1.player1
-	if AsObjectP(intPtr(int32(pl))).ObjClass&4 == 0 {
-		pl = a1.player2
+	pl := a1.Player1
+	if pl.ObjClass&4 == 0 {
+		pl = a1.Player2
 	}
-	sub_50E820(int32(pl), int32(uintptr(unsafe.Pointer(v.item))))
+	sub_50E820(pl, v.Item)
 	alloc.AsClass(nox_alloc_tradeItems_2386496).FreeObjectFirst(unsafe.Pointer(v))
 	return 1
 }

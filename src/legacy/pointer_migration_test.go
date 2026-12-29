@@ -189,11 +189,11 @@ func TestModifierHelpers(t *testing.T) {
 	if !has || !bytes.Equal(got, []byte{7, 0xFF, 42, 0xFF}) {
 		t.Fatalf("itemMods=(%x, %v) want [07 ff 2a ff], true", got, has)
 	}
-	if tb := tradeMods(unsafe.Pointer(&item)); !bytes.Equal(tb, []byte{7, 0xFF, 42, 0xFF}) {
+	if tb := tradeMods(&item); !bytes.Equal(tb, []byte{7, 0xFF, 42, 0xFF}) {
 		t.Fatalf("tradeMods=%x want 07ff2aff", tb)
 	}
 	item.ObjClass = 0
-	if tb := tradeMods(unsafe.Pointer(&item)); !bytes.Equal(tb, []byte{0xFF, 0xFF, 0xFF, 0xFF}) {
+	if tb := tradeMods(&item); !bytes.Equal(tb, []byte{0xFF, 0xFF, 0xFF, 0xFF}) {
 		t.Fatalf("non-modifiable tradeMods=%x", tb)
 	}
 

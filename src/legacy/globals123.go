@@ -40,17 +40,17 @@ func nox_xxx_attribContinualReplen_4E02C0(a1 int32, a2 *uint32) {
 	}
 }
 
-func sub_510320(a1 int32, a2 *nox_trade_session_t) {
+func sub_510320(a1 *server.Object, a2 *server.TradeSession) {
 	// Removes one of the item a1 from the shop (at 692) of the trader of the trade a2 (of its count
 	// at 4 of the entries of 28 bytes at 4), and the entry of none left (of the count at 0).
-	if a1 == 0 || a2 == nil {
+	if a1 == nil || a2 == nil {
 		return
 	}
-	pl := intPtr(int32(a2.player1))
-	if uint8(AsObjectP(pl).ObjClass)&4 != 0 {
-		pl = intPtr(int32(a2.player2))
+	pl := a2.Player1
+	if uint8(pl.ObjClass)&4 != 0 {
+		pl = a2.Player2
 	}
-	shop := AsObjectP(pl).InitData
+	shop := pl.InitData
 	i := int(nox_xxx_getSomeShopData_5103A0(a2, a1))
 	if i == -1 {
 		return

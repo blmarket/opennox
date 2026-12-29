@@ -17,26 +17,6 @@ func ctest_sub_543110(path *int8, a2 unsafe.Pointer) int32 {
 	return sub_543110(path, (*int32)(a2))
 }
 
-// server__system__trade.c
-func ctest_nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_servShopStart_50EF10_trade(a1, a2))
-}
-func ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) int32 {
-	return nox_xxx_tradeP2PAddOffer2_50F820_trade((*nox_trade_session_t)(a1), a2, a3)
-}
-func ctest_sub_5100C0_trade(a1 int32, a2 unsafe.Pointer, a3 int32) {
-	sub_5100C0_trade(a1, (*nox_trade_session_t)(a2), a3)
-}
-func ctest_sub_510640_trade(a1 int32, a2 unsafe.Pointer, a3 int32, a4 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_510640_trade(a1, (*nox_trade_session_t)(a2), a3, (*float32)(a4)))
-}
-func ctest_sub_5109C0_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_5109C0_trade((*int32)(a1), a2, (*uint32)(a3)))
-}
-func ctest_sub_510BE0_trade(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_510BE0_trade((*int32)(a1), a2, (*uint32)(a3)))
-}
-
 // client__gui__guirank.c
 func ctest_nox_xxx_guiDrawRank_46E870() int32 {
 	return nox_xxx_guiDrawRank_46E870()

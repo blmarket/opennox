@@ -251,9 +251,8 @@ func TestSmallLegacyFiles285(t *testing.T) {
 			Offer1: &offer[0], Offer2: &offer[0],
 		})
 		defer freeTrade()
-		sess := unsafe.Pointer(trade)
 		addOffer := func(player *server.Object) int32 {
-			return ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, int32(uintptr(player.CObj())), items[4].CObj())
+			return nox_xxx_tradeP2PAddOffer2_50F820_trade(trade, player, &items[4])
 		}
 		rBadPl := addOffer(&items[0])
 		rFull1 := addOffer(trade.Player1)
@@ -271,16 +270,16 @@ func TestSmallLegacyFiles285(t *testing.T) {
 		u1.UpdateData = u1UD
 		ctest285SetTradeGlobals(77, 77, 77)
 		*memmap.PtrUint32(0x5D4594, 2386556) = 77
-		ctest_sub_5100C0_trade(int32(uintptr(u1.CObj())), sess, 999)
-		r640 := ctest_sub_510640_trade(int32(uintptr(u1.CObj())), sess, 999, unsafe.Pointer(uintptr(1)))
-		r9C0 := ctest_sub_5109C0_trade(u1.CObj(), int32(uintptr(sess)), unsafe.Pointer(uintptr(999)))
-		rBE0 := ctest_sub_510BE0_trade(u1.CObj(), int32(uintptr(sess)), unsafe.Pointer(uintptr(999)))
-		add("trade_empty", r640 == nil, r9C0 == unsafe.Pointer(uintptr(999)), rBE0 == unsafe.Pointer(uintptr(77)))
+		sub_5100C0_trade(u1, trade, 999)
+		r640 := sub_510640_trade(u1, trade, 999, (*float32)(unsafe.Pointer(uintptr(1))))
+		r9C0 := sub_5109C0_trade(u1, trade, (*uint32)(unsafe.Pointer(uintptr(999))))
+		rBE0 := sub_510BE0_trade(u1, trade, (*uint32)(unsafe.Pointer(uintptr(999))))
+		add("trade_empty", r640 == nil, unsafe.Pointer(r9C0) == unsafe.Pointer(uintptr(999)), unsafe.Pointer(rBE0) == unsafe.Pointer(uintptr(77)))
 
 		// nox_xxx_servShopStart_50EF10_trade (StarterAlreadyTrading -> returns nil)
 		u1.ObjClass = 4 // player flag
-		u1UDMem.set32(280, uint32(uintptr(sess)))
-		rStart := ctest_nox_xxx_servShopStart_50EF10_trade(int32(uintptr(u1.CObj())), 0x2222)
+		u1UDMem.set32(280, uint32(uintptr(unsafe.Pointer(trade))))
+		rStart := nox_xxx_servShopStart_50EF10_trade(u1, &players[0])
 		add("trade_start_already", rStart == nil)
 	}
 
@@ -376,7 +375,7 @@ func TestShopSellMatchesItemByNetCode(t *testing.T) {
 	item.InvHolder = plUnit
 	plUnit.InvFirstItem = item
 
-	sess, freeSess := alloc.New(nox_trade_session_t{})
+	sess, freeSess := alloc.New(server.TradeSession{})
 	defer freeSess()
 
 	oldGlyph1 := *memmap.PtrUint32(0x5D4594, 2386556)
@@ -389,13 +388,13 @@ func TestShopSellMatchesItemByNetCode(t *testing.T) {
 	dword_5d4594_2386560 = 999
 
 	// Query sell price: should find item by NetCode (42), not Extent (0), and send response packet.
-	resQuery := sub_5109C0_trade((*int32)(plUnit.CObj()), int32(uintptr(unsafe.Pointer(sess))), (*uint32)(unsafe.Pointer(uintptr(42))))
+	resQuery := sub_5109C0_trade(plUnit, sess, (*uint32)(unsafe.Pointer(uintptr(42))))
 	if resQuery == (*uint32)(unsafe.Pointer(uintptr(42))) {
 		t.Fatalf("sub_5109C0_trade failed to match inventory item by NetCode")
 	}
 
 	// Accept sale: should find item by NetCode (42), remove it from inventory, add gold, and play sell sound (307).
-	_ = sub_510BE0_trade((*int32)(plUnit.CObj()), int32(uintptr(unsafe.Pointer(sess))), (*uint32)(unsafe.Pointer(uintptr(42))))
+	_ = sub_510BE0_trade(plUnit, sess, (*uint32)(unsafe.Pointer(uintptr(42))))
 	if plUnit.InvFirstItem != nil {
 		t.Fatalf("expected item to be removed from player inventory after sale")
 	}

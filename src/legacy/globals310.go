@@ -359,7 +359,7 @@ func nox_xxx_playerForceDisconnect_4DE7C0(ind int32) {
 	}
 	ud := asPlayerS(plr).PlayerUnit.UpdateDataPlayer()
 	if ud.Trade70 != nil {
-		nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(ud.Trade70))
+		nox_xxx_shopCancelSession_510DC0(ud.Trade70)
 	}
 	ud.Trade70 = nil
 	sub_510E20(int32(plr.playerInd))

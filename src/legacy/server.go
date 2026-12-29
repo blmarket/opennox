@@ -428,7 +428,7 @@ func Nox_xxx_Fn_4FCAC0(a1 bool, a2 int) {
 	nox_xxx_Fn_4FCAC0(bool2Cint(a1), int32(a2))
 }
 func Nox_xxx_shopCancelSession_510DC0(a1 *server.TradeSession) {
-	nox_xxx_shopCancelSession_510DC0(unsafe.Pointer(a1))
+	nox_xxx_shopCancelSession_510DC0(a1)
 }
 func Sub_4FCEB0(a1 bool) {
 	sub_4FCEB0(bool2Cint(a1))

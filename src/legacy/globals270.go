@@ -561,10 +561,11 @@ func sub_54D080(a1 int32) {
 		for {
 			v19 := nox_xxx_inventoryGetNext_4E7990(v8)
 			p8 := intPtr(v8)
-			v9 := uint32(AsObjectP(p8).TypeInd)
+			o8 := AsObjectP(p8)
+			v9 := uint32(o8.TypeInd)
 			if v9 == uint32(dword_5d4594_2491676) {
 				if v1&1 != 0 {
-					v10 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, p8))
+					v10 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, o8))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
 					nox_xxx_playerAddGold_4FA590(a1, int32(v10/2))
 					v1 &^= 1
@@ -574,7 +575,7 @@ func sub_54D080(a1 int32) {
 				}
 			} else if v9 == memmap.Uint32(0x5D4594, 2491680) {
 				if v1&2 != 0 {
-					v11 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, p8))
+					v11 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, o8))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
 					nox_xxx_playerAddGold_4FA590(a1, int32(v11/2))
 					v1 &^= 2
@@ -584,7 +585,7 @@ func sub_54D080(a1 int32) {
 				}
 			} else if v9 == memmap.Uint32(0x5D4594, 2491684) {
 				if v1&4 != 0 {
-					v12 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, p8))
+					v12 := int32(nox_xxx_shopGetItemCost_50E3D0(1, nil, o8))
 					nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p8))
 					nox_xxx_playerAddGold_4FA590(a1, int32(v12/2))
 					v1 &^= 4
