@@ -3,7 +3,7 @@ package opennox
 import (
 	"github.com/opennox/libs/strman"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 var (

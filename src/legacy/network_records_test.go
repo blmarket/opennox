@@ -14,9 +14,6 @@ func TestNetworkRecords(t *testing.T) {
 	req := playerNameRequest{Op: 0xee, Action: 2, Name: [25]uint16{0x442}}
 	require.EqualValues(t, 52, unsafe.Sizeof(req))
 	require.Equal(t, [52]byte{238, 2, 0x42, 4}, *(*[52]byte)(unsafe.Pointer(&req)))
-	alias := makeAliasPacket(7, 0x1234, 0x5678, 0x89abcdef)
-	require.EqualValues(t, 10, unsafe.Sizeof(alias))
-	require.Equal(t, [10]byte{0xa5, 7, 0x34, 0x12, 0x78, 0x56, 0xef, 0xcd, 0xab, 0x89}, *(*[10]byte)(unsafe.Pointer(&alias)))
 	state := spriteStatePacket{Op: 57, State: 1}
 	state.Unit.set(0xfedc)
 	require.EqualValues(t, 4, unsafe.Sizeof(state))

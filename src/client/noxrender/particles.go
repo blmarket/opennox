@@ -8,7 +8,7 @@ import (
 
 	noxcolor "github.com/opennox/libs/color"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 type renderParticles struct {

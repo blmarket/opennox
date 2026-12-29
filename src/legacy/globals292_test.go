@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"crypto/sha1"
+	"encoding/binary"
 	"encoding/hex"
 	"fmt"
 	"testing"
@@ -10,10 +11,14 @@ import (
 	"github.com/opennox/libs/console"
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/libs/strman"
+	"github.com/stretchr/testify/require"
+
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/gamenet"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles292(t *testing.T) {
@@ -234,4 +239,71 @@ func TestSmallLegacyFiles292(t *testing.T) {
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
 	}
+}
+
+func TestReadUpdateAlias(t *testing.T) {
+	s := newTestServer(t)
+	nl := newTestNetList(t, s)
+	entries := memmap.PtrT[[255]server.PlayerNetData](0x5D4594, 1198020)
+	saved := *entries
+	t.Cleanup(func() { *entries = saved })
+	clear(entries[:])
+
+	encodeIDs := func(unit, typ uint16) [4]byte {
+		var b [4]byte
+		binary.LittleEndian.PutUint16(b[0:2], unit)
+		binary.LittleEndian.PutUint16(b[2:4], typ)
+		return b
+	}
+
+	// 1. Hit: alias != 0xff returns cached entry without reading stream or enqueueing.
+	entries[5] = server.PlayerNetData{Field0: 0x1111, Field2: 0x2222, Frame4: 999}
+	raw := [4]byte{0xaa, 0xbb, 0xcc, 0xdd}
+	r := clientUpdate{data: &raw[0]}
+	unit, typ := readUpdateAlias(&r, 5, 31, 260)
+	require.Equal(t, uint16(0x1111), unit)
+	require.Equal(t, uint16(0x2222), typ)
+	require.Equal(t, 0, r.used)
+	require.Empty(t, nl.take())
+
+	// 2. Miss: alias == 0xff allocates slot starting at low byte of unit, mutates cache, enqueues 10-byte packet.
+	s.SetFrame(200)
+	raw = encodeIDs(0x1207, 0x5678)
+	r = clientUpdate{data: &raw[0]}
+	unit, typ = readUpdateAlias(&r, 0xff, 31, 260)
+	require.Equal(t, uint16(0x1207), unit)
+	require.Equal(t, uint16(0x5678), typ)
+	require.Equal(t, 4, r.used)
+	require.Equal(t, server.PlayerNetData{Field0: 0x1207, Field2: 0x5678, Frame4: 260}, entries[7])
+	wantPkt := gamenet.EncodeAlias(7, 0x1207, 0x5678, 260)
+	require.Equal(t, []any{31, 0, append([]byte(nil), wantPkt[:]...)}, nl.take())
+
+	// 3. Expiry boundary: Frame4 == gameFrame() is NOT expired (skipped); Frame4 == gameFrame()-1 IS expired (reused).
+	s.SetFrame(260)
+	entries[10] = server.PlayerNetData{Field0: 0x0001, Field2: 0x0002, Frame4: 260}
+	entries[11] = server.PlayerNetData{Field0: 0x0003, Field2: 0x0004, Frame4: 259}
+	raw = encodeIDs(0x030a, 0x040b)
+	r = clientUpdate{data: &raw[0]}
+	unit, typ = readUpdateAlias(&r, 0xff, 31, 320)
+	require.Equal(t, uint16(0x030a), unit)
+	require.Equal(t, uint16(0x040b), typ)
+	// Slot 10 preserved (Frame4 == frame), slot 11 replaced (Frame4 < frame).
+	require.Equal(t, server.PlayerNetData{Field0: 0x0001, Field2: 0x0002, Frame4: 260}, entries[10])
+	require.Equal(t, server.PlayerNetData{Field0: 0x030a, Field2: 0x040b, Frame4: 320}, entries[11])
+	wantPkt = gamenet.EncodeAlias(11, 0x030a, 0x040b, 320)
+	require.Equal(t, []any{31, 0, append([]byte(nil), wantPkt[:]...)}, nl.take())
+
+	// 4. Exhausted table (slot 0xff): all slots 1..254 active with Frame4 >= gameFrame() and distinct IDs.
+	s.SetFrame(500)
+	for i := 1; i < 255; i++ {
+		entries[i] = server.PlayerNetData{Field0: uint16(0x4000 + i), Field2: 0x0001, Frame4: 500}
+	}
+	snapshot := *entries
+	raw = encodeIDs(0x9901, 0x8802)
+	r = clientUpdate{data: &raw[0]}
+	unit, typ = readUpdateAlias(&r, 0xff, 31, 560)
+	require.Equal(t, uint16(0x9901), unit)
+	require.Equal(t, uint16(0x8802), typ)
+	require.Equal(t, snapshot, *entries)
+	require.Empty(t, nl.take())
 }

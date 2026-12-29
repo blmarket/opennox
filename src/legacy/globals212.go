@@ -3,8 +3,8 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the streams of the audio (the reads of their files and the closes of their files

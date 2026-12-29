@@ -14,9 +14,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/dialog"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/client/audio/dialog"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the loads of the images of the inventory, the plays of the
@@ -68,7 +68,7 @@ func TestInventoryImagesBriefingOptionsDialogs(t *testing.T) {
 	var (
 		enabled, state, flag, fallback, inited, w830860 uint32
 		drv                                             ail.Driver
-		tgs                                             [4]timer.TimerGroup
+		tgs                                             [4]interp.TimerGroup
 	)
 	newDialog := func() *dialog.Dialog {
 		return dialog.NewDialog("dialog", &enabled, &state, &flag, &fallback, &inited, &drv, &w830860,

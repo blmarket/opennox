@@ -5,7 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 // Functions that find the names of actions and the kinds of spells (in tables), link the effects

@@ -11,9 +11,9 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/dialog"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/client/audio/dialog"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the closes of the shop, the frees of all the channels of the audio,
@@ -89,7 +89,7 @@ func TestShopCloseChannelFreesFxDraws(t *testing.T) {
 	var (
 		enabled, state, flag, fallback, inited, w830860 uint32
 		drv                                             ail.Driver
-		tgs                                             [4]timer.TimerGroup
+		tgs                                             [4]interp.TimerGroup
 	)
 	sm := strman.New()
 	oldDialogs := Dialogs

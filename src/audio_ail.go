@@ -13,10 +13,10 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 var (
@@ -87,7 +87,7 @@ func sub_43E940(a1 unsafe.Pointer) int {
 	audioTimer93944 = ail.RegisterTimer(func(u uint32) {
 		sub_486EF0()
 		legacy.MusicModule.Sub_43D2D0()
-		(*timer.TimerGroup)(legacy.Get_dword_587000_127004()).ClearUpdated()
+		(*interp.TimerGroup)(legacy.Get_dword_587000_127004()).ClearUpdated()
 	})
 	if audioTimer93944 == math.MaxUint32 {
 		return -2147221504 // 0x80040000
@@ -227,10 +227,10 @@ func nox_audio_initall(a3 int) int {
 			dword_5d4594_805980 = sub_4866F0("audio", "audio")
 		}
 	}
-	(*timer.TimerGroup)(memmap.PtrOff(0x5D4594, 805884)).Init()
-	(*timer.TimerGroup)(legacy.Get_dword_587000_93164()).Init()
-	(*timer.TimerGroup)(legacy.Get_dword_587000_122852()).Init()
-	(*timer.TimerGroup)(legacy.Get_dword_587000_127004()).Init()
+	(*interp.TimerGroup)(memmap.PtrOff(0x5D4594, 805884)).Init()
+	(*interp.TimerGroup)(legacy.Get_dword_587000_93164()).Init()
+	(*interp.TimerGroup)(legacy.Get_dword_587000_122852()).Init()
+	(*interp.TimerGroup)(legacy.Get_dword_587000_127004()).Init()
 	legacy.Dialogs.Nox_xxx_WorkerHurt_44D810()
 	legacy.MusicModule.Init()
 	legacy.Sub_451850(legacy.Get_dword_5d4594_805984(), unsafe.Pointer(dword_5d4594_805980))
@@ -238,17 +238,17 @@ func nox_audio_initall(a3 int) int {
 	if v1 == 0 {
 		legacy.Sub_43DC00()
 	}
-	(*timer.Timer)(legacy.Get_dword_587000_93164()).SetRaw(uint32(v1))
+	(*interp.Timer)(legacy.Get_dword_587000_93164()).SetRaw(uint32(v1))
 	v2 := configGetVolume(VolumeDialog)
 	if v2 == 0 {
 		legacy.Sub_44D960()
 	}
-	(*timer.Timer)(legacy.Get_dword_587000_122852()).SetRaw(uint32(v2))
+	(*interp.Timer)(legacy.Get_dword_587000_122852()).SetRaw(uint32(v2))
 	v3 := configGetVolume(VolumeFX)
 	if v3 == 0 {
 		legacy.Sub_453050()
 	}
-	(*timer.Timer)(legacy.Get_dword_587000_127004()).SetRaw(uint32(v3))
+	(*interp.Timer)(legacy.Get_dword_587000_127004()).SetRaw(uint32(v3))
 	return 1
 }
 

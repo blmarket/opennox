@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Pure-Go implementations of legacy C preamble helper shims.

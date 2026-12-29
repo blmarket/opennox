@@ -9,7 +9,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the pops of the levels of the musics, the loads of the image of the
@@ -66,9 +66,9 @@ func TestMusicLevelPopLoadsSprites(t *testing.T) {
 	t.Cleanup(func() { GetClient, Nox_xxx_gLoadImg, Nox_xxx_gLoadAnim = oldClient, oldImg, oldAnim })
 	// The modules of the musics (new ones, of each seed), not made for the tests, and the ticks of
 	// their timers.
-	oldMusic, oldTicks := MusicModule, timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return 0 }
-	t.Cleanup(func() { MusicModule, timer.PlatformTicks = oldMusic, oldTicks })
+	oldMusic, oldTicks := MusicModule, interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return 0 }
+	t.Cleanup(func() { MusicModule, interp.PlatformTicks = oldMusic, oldTicks })
 	// The stacks of the musics (of 4 of 6 of 16 bytes) at 815772, the depths of the levels (of 4
 	// bytes) at 816076, and the memory around them; the depth of the current stack and the level,
 	// and the flags of the module (inited, of no driver).

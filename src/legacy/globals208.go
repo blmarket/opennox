@@ -5,7 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the draws of the shields, of the strings of shadows, of the traps of the quickbar,

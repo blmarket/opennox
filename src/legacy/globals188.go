@@ -3,8 +3,8 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the free lists of the audio (their allocations and frees), the frees of the voices,

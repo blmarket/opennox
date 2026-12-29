@@ -235,7 +235,7 @@ func (r *Refactorer) preProcessFile(path string) error {
 
 var knownLibs = map[string][2]string{
 	"image":    {"", "image"},
-	"alloc":    {"", "github.com/opennox/opennox/v1/legacy/common/alloc"},
+	"alloc":    {"", "github.com/opennox/opennox/v1/internal/alloc"},
 	"memmap":   {"", "github.com/opennox/opennox/v1/common/memmap"},
 	"noxflags": {"noxflags", "github.com/opennox/opennox/v1/common/flags"},
 }

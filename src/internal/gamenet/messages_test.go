@@ -10,6 +10,14 @@ import (
 	"github.com/opennox/libs/noxnet/netmsg"
 )
 
+func TestEncodeAlias(t *testing.T) {
+	got := EncodeAlias(7, 0x1234, 0x5678, 0x89abcdef)
+	want := [10]byte{0xa5, 7, 0x34, 0x12, 0x78, 0x56, 0xef, 0xcd, 0xab, 0x89}
+	if got != want {
+		t.Fatalf("alias bytes %x, want %x", got, want)
+	}
+}
+
 func TestDialogPacket(t *testing.T) {
 	var b []byte
 	queue := func(player int, data []byte, a, c int) int {

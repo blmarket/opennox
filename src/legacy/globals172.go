@@ -3,7 +3,7 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the ends of the animations of the menus (of the classes, the options, the inputs

@@ -4,7 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the collides of the pickups, the updates and the removes of the poisons, and the

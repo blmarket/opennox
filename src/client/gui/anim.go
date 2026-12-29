@@ -4,8 +4,8 @@ import (
 	"image"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 var (

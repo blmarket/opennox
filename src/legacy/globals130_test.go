@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/client/gui"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the timers of the volumes and pans of sounds, the hides of the
@@ -21,9 +21,9 @@ func TestSoundTimersWindows(t *testing.T) {
 	tg := newTestGUI(t)
 	tg.asClient(t)
 	var ticks uint64
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return ticks }
-	t.Cleanup(func() { timer.PlatformTicks = oldTicks })
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return ticks }
+	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 	modal := cvar(ctestvar_dword_5d4594_1045636()).restored(t)
 	ok := cvar(ctestvar_dword_5d4594_1045640()).restored(t)
 	inv := cvar(ctestvar_dword_5d4594_1062476()).restored(t)

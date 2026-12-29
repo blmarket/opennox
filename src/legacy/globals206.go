@@ -3,7 +3,7 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the voices of the audio: the releases of the voices of the sounds, the takes of the

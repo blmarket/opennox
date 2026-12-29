@@ -1,7 +1,6 @@
 package legacy
 
 import (
-	"reflect"
 	"testing"
 	"unsafe"
 
@@ -15,11 +14,28 @@ import (
 
 // setTestScriptStrings sets the strings of the script of the server, until the end of the test.
 func setTestScriptStrings(t testing.TB, s *server.Server, strs ...string) {
-	f := reflect.ValueOf(&s.NoxScriptVM).Elem().FieldByName("vm").FieldByName("strings")
-	v := reflect.NewAt(f.Type(), unsafe.Pointer(f.UnsafeAddr())).Elem()
-	old := v.Interface()
-	t.Cleanup(func() { v.Set(reflect.ValueOf(old)) })
-	v.Set(reflect.ValueOf(append([]string(nil), strs...)))
+	t.Helper()
+	s.NoxScriptVM.Reset()
+	for _, str := range strs {
+		s.NoxScriptVM.NewString(str)
+	}
+	t.Cleanup(s.NoxScriptVM.Reset)
+}
+
+func TestSetTestScriptStrings(t *testing.T) {
+	s := newTestServer(t)
+	t.Run("lookup_duplicates_cleanup", func(t *testing.T) {
+		setTestScriptStrings(t, s, "alpha", "beta", "alpha")
+		for i, want := range []string{"alpha", "beta", "alpha"} {
+			got, ok := s.NoxScriptVM.LookupString(uint32(i))
+			require.True(t, ok)
+			require.Equal(t, want, got)
+		}
+		_, ok := s.NoxScriptVM.LookupString(3)
+		require.False(t, ok)
+	})
+	_, ok := s.NoxScriptVM.LookupString(0)
+	require.False(t, ok)
 }
 
 func TestScriptQuests(t *testing.T) {

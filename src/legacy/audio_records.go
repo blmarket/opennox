@@ -1,7 +1,7 @@
 package legacy
 
 import (
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 	"unsafe"
 )
 
@@ -36,7 +36,7 @@ type audioLists struct {
 	Drivers, Channels [3]unsafe.Pointer
 	Depth             int32
 	_                 uint32
-	Timers            timer.TimerGroup
+	Timers            interp.TimerGroup
 }
 type audioQueue struct {
 	_    uint32
@@ -56,8 +56,8 @@ type AudioChannel nativeAudioChannel
 func (v *AudioVoice) Sample() *AudioSample     { return (*AudioSample)(v.field_272) }
 func (v *AudioVoice) SetSample(s *AudioSample) { v.field_272 = unsafe.Pointer(s) }
 func (v *AudioVoice) OnEnd() unsafe.Pointer    { return v.field_284 }
-func (v *AudioVoice) Timers() *timer.TimerGroup {
-	return (*timer.TimerGroup)(unsafe.Pointer(&v.field_176))
+func (v *AudioVoice) Timers() *interp.TimerGroup {
+	return (*interp.TimerGroup)(unsafe.Pointer(&v.field_176))
 }
 
 type voiceSource struct {
@@ -73,8 +73,8 @@ func (v *AudioVoice) Format() *AudioFormat {
 	return (*AudioChannel)(v.field_132).Format()
 }
 func (c *AudioChannel) Format() *AudioFormat { return (*AudioFormat)(unsafe.Pointer(&c.field_60)) }
-func (c *AudioChannel) Timers() *timer.TimerGroup {
-	return (*timer.TimerGroup)(unsafe.Pointer(&c.field_88))
+func (c *AudioChannel) Timers() *interp.TimerGroup {
+	return (*interp.TimerGroup)(unsafe.Pointer(&c.field_88))
 }
 func (c *AudioChannel) InitVoices() { c.field_196 = 24 }
 func (l *audioLists) UpdateChannels(call func(unsafe.Pointer, unsafe.Pointer)) {

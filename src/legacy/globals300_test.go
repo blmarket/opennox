@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func TestSmallLegacyFiles300(t *testing.T) {

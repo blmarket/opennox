@@ -6,8 +6,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -32,7 +32,7 @@ func TestColorSelectorWidget(t *testing.T) {
 	if info.PlayerClass() != 66 || unsafe.Pointer(&c.Hair) != unsafe.Pointer(&b[68]) || unsafe.Pointer(&c.Skin) != unsafe.Pointer(&b[71]) || unsafe.Pointer(&c.Mustache) != unsafe.Pointer(&b[74]) || unsafe.Pointer(&c.Goatee) != unsafe.Pointer(&b[77]) || unsafe.Pointer(&c.Beard) != unsafe.Pointer(&b[80]) || [5]byte{c.Pants, c.Shirt1, c.Shirt2, c.Shoes1, c.Shoes2} != [5]byte{83, 84, 85, 86, 87} {
 		t.Fatal("selector color layout")
 	}
-	var vol timer.Timer
+	var vol interp.Timer
 	if unsafe.Offsetof(vol.Current) != 4 {
 		t.Fatal("volume timer offset")
 	}

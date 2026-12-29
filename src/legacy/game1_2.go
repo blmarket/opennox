@@ -6,7 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/gui"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 // Functions of GAME1_2.c, client__gui__window.c and GAME1_3.c, ported to Go. They keep their C

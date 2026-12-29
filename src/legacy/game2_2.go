@@ -3,7 +3,7 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Functions of GAME2_2.c, and the empty effects of common__object__modifier.c, ported to Go. They
@@ -67,7 +67,7 @@ func nox_xxx_spriteChangeLightColor_484BE0(a1 *uint32, a2, a3, a4 int32) *uint32
 
 func sub_486640(a1 unsafe.Pointer, a2 int32) int32 {
 	// Unsigned, as in C (int * unsigned).
-	return int32(uint32(a2) * ((*timer.TimerGroup)(a1).Timers[1].Current >> 16) / 100)
+	return int32(uint32(a2) * ((*interp.TimerGroup)(a1).Timers[1].Current >> 16) / 100)
 }
 
 func sub_4866D0(a1 *uint32, a2 int32) int32 {

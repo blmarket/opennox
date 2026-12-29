@@ -4,9 +4,9 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/music"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/client/audio/music"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 var (
@@ -21,8 +21,8 @@ func initMusic() {
 		dword_587000_93156       *uint32            = (*uint32)(&dword_587000_93156)
 		dword_587000_93160       *uint32            = (*uint32)(&dword_587000_93160)
 		dword_5d4594_816340      *uint32            = (*uint32)(&dword_5d4594_816340)
-		counter_5d4594_816244    *timer.TimerGroup  = memmap.PtrT[timer.TimerGroup](0x5d4594, 816244)
-		ptr_counter_587000_81128 **timer.TimerGroup = (**timer.TimerGroup)(unsafe.Pointer(&dword_587000_81128))
+		counter_5d4594_816244    *interp.TimerGroup  = memmap.PtrT[interp.TimerGroup](0x5d4594, 816244)
+		ptr_counter_587000_81128 **interp.TimerGroup = (**interp.TimerGroup)(unsafe.Pointer(&dword_587000_81128))
 		dword_5d4594_816348      *uint32            = (*uint32)(&dword_5d4594_816348)
 	)
 	MusicModule = music.NewModule(

@@ -8,8 +8,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func TestSmallLegacyFiles316(t *testing.T) {
@@ -198,10 +198,10 @@ func TestSmallLegacyFiles316(t *testing.T) {
 }
 
 func TestVoiceUpdateCallback(t *testing.T) {
-	oldTicks, oldTimerTicks := PlatformTicks, timer.PlatformTicks
-	t.Cleanup(func() { PlatformTicks, timer.PlatformTicks = oldTicks, oldTimerTicks })
+	oldTicks, oldTimerTicks := PlatformTicks, interp.PlatformTicks
+	t.Cleanup(func() { PlatformTicks, interp.PlatformTicks = oldTicks, oldTimerTicks })
 	PlatformTicks = func() uint64 { return 1 }
-	timer.PlatformTicks = PlatformTicks
+	interp.PlatformTicks = PlatformTicks
 
 	channel, voice, table := newCmem(t, 320), newCmem(t, 312), newCmem(t, 40)
 	channel.setPtr(200, voice)

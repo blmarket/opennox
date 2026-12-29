@@ -19,7 +19,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
-	"github.com/opennox/opennox/v1/legacy/music"
+	"github.com/opennox/opennox/v1/client/audio/music"
 )
 
 // Unit tests of C functions of the writes of the files of the players (of the sections of their

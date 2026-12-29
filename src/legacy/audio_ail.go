@@ -3,8 +3,8 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 var (
@@ -144,19 +144,19 @@ func sub_43ECB0(a1p unsafe.Pointer) int {
 }
 
 func sub_486620(v unsafe.Pointer) {
-	(*timer.TimerGroup)(v).ClearUpdated()
+	(*interp.TimerGroup)(v).ClearUpdated()
 }
 
 func sub_486570(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	(*timer.TimerGroup)(a1).Mix((*timer.TimerGroup)(a2))
+	(*interp.TimerGroup)(a1).Mix((*interp.TimerGroup)(a2))
 }
 
 func sub_486550(a1 unsafe.Pointer) int {
-	return bool2int((*timer.TimerGroup)(a1).IsUpdated())
+	return bool2int((*interp.TimerGroup)(a1).IsUpdated())
 }
 
 func sub_486520(a2 unsafe.Pointer) int {
-	(*timer.TimerGroup)(a2).Update()
+	(*interp.TimerGroup)(a2).Update()
 	return 0
 }
 
@@ -217,17 +217,17 @@ func Set_dword_5d4594_816376(drv ail.Driver) {
 }
 
 func sub_486320(a1 unsafe.Pointer, a2 int) unsafe.Pointer {
-	(*timer.Timer)(a1).SetRaw(uint32(a2))
+	(*interp.Timer)(a1).SetRaw(uint32(a2))
 	return nil
 }
 
 func sub_486350(p unsafe.Pointer, a2 int) int {
-	(*timer.Timer)(p).SetInterp(uint32(a2))
+	(*interp.Timer)(p).SetInterp(uint32(a2))
 	return 0
 }
 
 func sub_4863B0(p unsafe.Pointer) int {
-	return bool2int((*timer.Timer)(p).Update())
+	return bool2int((*interp.Timer)(p).Update())
 }
 
 func Sub_486640(a1 unsafe.Pointer, a2 int) int {
@@ -247,17 +247,17 @@ func Set_dword_587000_81128(v unsafe.Pointer) {
 }
 
 func sub_4864A0(a3 unsafe.Pointer) unsafe.Pointer {
-	(*timer.TimerGroup)(a3).Init()
+	(*interp.TimerGroup)(a3).Init()
 	return nil
 }
 
 func sub_486380(a1 unsafe.Pointer, a2 uint32, a3 int32, a4 uint32) int {
-	(*timer.Timer)(a1).SetParams(a2, a4)
+	(*interp.Timer)(a1).SetParams(a2, a4)
 	return 0
 }
 
 func sub_4862E0(a1 unsafe.Pointer, a2 int32) int {
-	return bool2int((*timer.Timer)(a1).Init(a2))
+	return bool2int((*interp.Timer)(a1).Init(a2))
 }
 
 func Sub_451850(a1 unsafe.Pointer, a2 unsafe.Pointer) {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client/gui"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the messages of the teams of the client, the slots of the spells,
@@ -49,9 +49,9 @@ func TestTeamsSpellSlotsInventory(t *testing.T) {
 	alt := cvar(ctestvar_dword_5d4594_1062480()).restored(t)
 	altPrev := cvar(ctestvar_dword_5d4594_1062484()).restored(t)
 	var ticks uint64
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return ticks }
-	t.Cleanup(func() { timer.PlatformTicks = oldTicks })
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return ticks }
+	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 	var resp uintptr
 	var calls []any
 	// fnc94 records the events of the windows, and gives resp (of none for 0).

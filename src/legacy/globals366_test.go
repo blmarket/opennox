@@ -8,7 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/cryptfile"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/xfer"
 	"github.com/stretchr/testify/require"

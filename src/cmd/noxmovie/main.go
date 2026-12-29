@@ -11,8 +11,8 @@ import (
 	"github.com/opennox/libs/client/seat/sdl"
 
 	"github.com/opennox/opennox/v1/client/noxmovie"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/common/alloc/handles"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
 var (

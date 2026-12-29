@@ -5,7 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func nox_xxx_quickBarWnd_45EF50(a1 int32, a2 int32, a3 uint32) int32 {

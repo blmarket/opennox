@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the drivers of the audio (their allocations, and their removals of
@@ -21,9 +21,9 @@ func voiceTimer(off int) bool {
 
 func TestAudioDriversChannelsSoundStarts(t *testing.T) {
 	var ticks uint64
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return ticks }
-	t.Cleanup(func() { timer.PlatformTicks = oldTicks })
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return ticks }
+	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 	// The channel of the voices of the dialogs (at 805984), and the flag of the drivers (at
 	// 1193332).
 	dlgChannel := cvar(ctestvar_dword_5d4594_805984()).restored(t)

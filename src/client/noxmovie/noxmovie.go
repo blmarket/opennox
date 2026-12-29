@@ -14,7 +14,7 @@ import (
 	"github.com/opennox/libs/noximage"
 
 	"github.com/opennox/opennox/v1/client/render"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
+	"github.com/opennox/opennox/v1/client/audio/ail"
 
 	"github.com/opennox/vqa-decode/movies"
 	"github.com/timshannon/go-openal/openal"

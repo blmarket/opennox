@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the allocations of the channels of the audio (of their drivers),
@@ -14,9 +14,9 @@ import (
 
 func TestAudioChannelAllocsRemovalsDriverFrees(t *testing.T) {
 	var ticks uint64
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return ticks }
-	t.Cleanup(func() { timer.PlatformTicks = oldTicks })
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return ticks }
+	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 	// The audio (at dword_587000_155144: of its lists of the drivers at 0 and of the channels at
 	// 12, and its lock count at 24), and the flag of the drivers (at 1193332).
 	audio := cvar(ctestvar_dword_587000_155144()).restored(t)

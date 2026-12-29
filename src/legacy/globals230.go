@@ -4,7 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/gui"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 // Functions of the sets of the functions of the entry fields and of the progress bars, and of the

@@ -1,9 +1,9 @@
 package opennox
 
 import (
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func init() {
-	timer.PlatformTicks = platformTicks
+	interp.PlatformTicks = platformTicks
 }

@@ -1,7 +1,7 @@
 package legacy
 
 import (
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 	"unsafe"
 )
 
@@ -9,7 +9,7 @@ type soundEvent struct {
 	Enabled                 uint32
 	Mode, Field8            int32
 	_                       uint32
-	Volume                  timer.Timer
+	Volume                  interp.Timer
 	Priority                int32
 	Active                  uint32
 	Field56, Field60        int32
@@ -45,7 +45,7 @@ type soundInstance struct {
 	Count, Index          uint32
 	Voice                 unsafe.Pointer
 	_                     uint32
-	Timers                timer.TimerGroup
+	Timers                interp.TimerGroup
 	ID        uint32
 	Delay     uint32
 	Ticks     uint64 // 288

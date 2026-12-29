@@ -76,6 +76,17 @@ func (d Dialog) Send(queue func(int, []byte, int, int) int, player int) int {
 	return queue(player, b[:], 0, 1)
 }
 
+// EncodeAlias encodes a MSG_NEW_ALIAS packet.
+func EncodeAlias(alias byte, unit, typ uint16, expires uint32) [10]byte {
+	var b [10]byte
+	b[0] = byte(netmsg.MSG_NEW_ALIAS)
+	b[1] = alias
+	binary.LittleEndian.PutUint16(b[2:4], unit)
+	binary.LittleEndian.PutUint16(b[4:6], typ)
+	binary.LittleEndian.PutUint32(b[6:10], expires)
+	return b
+}
+
 // DecodeDialog reads the first open-dialog message in a packet stream.
 func DecodeDialog(b []byte) (Dialog, bool) {
 	if len(b) < DialogSize || b[0] != byte(netmsg.MSG_DIALOG) || b[1] != DialogOpen {

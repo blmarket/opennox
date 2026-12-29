@@ -8,7 +8,7 @@ import (
 	"github.com/opennox/libs/platform"
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 

@@ -8,7 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func set_bitmask_flags_from_plus_separated_names_423930(input *int8, bitmask *uint32, allowed_names **int8) {

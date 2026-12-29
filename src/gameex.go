@@ -24,7 +24,7 @@ import (
 	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 var modifyWndPntr *gui.Window

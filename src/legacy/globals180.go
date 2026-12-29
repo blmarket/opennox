@@ -5,7 +5,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the collides of the damages, the undead killers and the monster arrows, the sets on

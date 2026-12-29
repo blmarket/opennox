@@ -16,8 +16,8 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -704,19 +704,19 @@ func writeConfigLegacyMain(sect *cfg.Section) {
 
 	v := 0
 	if legacy.Sub_453070() == 1 {
-		v = int((*timer.Timer)(unsafe.Pointer(legacy.Get_dword_587000_127004())).Current >> 16)
+		v = int((*interp.Timer)(unsafe.Pointer(legacy.Get_dword_587000_127004())).Current >> 16)
 	}
 	sect.Set("FXVolume", strconv.Itoa(v))
 
 	v = 0
 	if legacy.Sub_44D990() == 1 {
-		v = int((*timer.Timer)(unsafe.Pointer(legacy.Get_dword_587000_122852())).Current >> 16)
+		v = int((*interp.Timer)(unsafe.Pointer(legacy.Get_dword_587000_122852())).Current >> 16)
 	}
 	sect.Set("DialogVolume", strconv.Itoa(v))
 
 	v = 0
 	if legacy.Sub_43DC30() == 1 {
-		v = int((*timer.Timer)(unsafe.Pointer(legacy.Get_dword_587000_93164())).Current >> 16)
+		v = int((*interp.Timer)(unsafe.Pointer(legacy.Get_dword_587000_93164())).Current >> 16)
 	}
 	sect.Set("MusicVolume", strconv.Itoa(v))
 

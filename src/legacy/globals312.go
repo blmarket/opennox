@@ -6,8 +6,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -411,7 +411,7 @@ func nox_game_showOptions_4AA6B0() int32 {
 		freeSn()
 		sub_4B5700(v, nil, nil, unsafe.Pointer(imgNorm), unsafe.Pointer(imgLit2), unsafe.Pointer(imgLit1))
 		g312_wnd_call94(int32(uintptr(unsafe.Pointer(v))), 16395, 0, 0x4000)
-		vol := (*timer.Timer)(volPtr).Current >> 16
+		vol := (*interp.Timer)(volPtr).Current >> 16
 		g312_wnd_call94(int32(uintptr(unsafe.Pointer(v))), 16394, int32(vol), 0)
 	}
 	setCheck := func(dst *uint32, id int32, on int32) {
@@ -493,7 +493,7 @@ func sub_4AABE0(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 					sub_43DC00()
 				} else {
 					sub_43DC10()
-					vol := (*timer.Timer)(dword_587000_93164).Current >> 16
+					vol := (*interp.Timer)(dword_587000_93164).Current >> 16
 					sub_486320(dword_587000_93164, int(vol))
 				}
 			} else {

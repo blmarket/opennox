@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the voices of the audio: their resets, their callbacks of the next
@@ -14,9 +14,9 @@ import (
 
 func TestAudioVoicesCallbacks(t *testing.T) {
 	var ticks uint64
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return ticks }
-	t.Cleanup(func() { timer.PlatformTicks = oldTicks })
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return ticks }
+	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 	// The timers of the group of the voices (at 1193340).
 	group := cmemmap(0x5D4594, 1193340, 4).restored(t)
 	t.Cleanup(func() { ctest183Reset([20]int32{}, 0, 0) })

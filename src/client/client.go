@@ -17,7 +17,7 @@ import (
 	"github.com/opennox/opennox/v1/client/render"
 	"github.com/opennox/opennox/v1/common/gsync"
 	"github.com/opennox/opennox/v1/internal/netstr"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 

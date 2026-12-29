@@ -5,7 +5,7 @@ import (
 	"io"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func LoadMemFile(path string, key int) (*MemFile, error) {

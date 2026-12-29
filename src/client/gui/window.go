@@ -6,7 +6,7 @@ import (
 
 	noxcolor "github.com/opennox/libs/color"
 
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 const deadWord = 0xacacacac

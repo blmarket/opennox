@@ -8,15 +8,19 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/stretchr/testify/require"
+
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func TestSmallLegacyFiles320(t *testing.T) {
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return 1000 }
-	defer func() { timer.PlatformTicks = oldTicks }()
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return 1000 }
+	defer func() { interp.PlatformTicks = oldTicks }()
 	h := sha1.New()
 	writeU32 := func(v uint32) {
 		var b [4]byte
@@ -250,4 +254,77 @@ func TestSmallLegacyFiles320(t *testing.T) {
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
 	}
+}
+
+func TestBriefingWindowOpenTeardownReopen(t *testing.T) {
+	_ = newTestServer(t)
+	tg := newTestGUI(t)
+	tg.asClient(t)
+
+	oldBriefPtr := *ptr831236()
+	oldBriefSub := nox_wnd_briefing_831232
+	oldBriefFlag := dword_5d4594_831260
+	oldBriefFont := dword_5d4594_832484
+	oldW, oldH := nox_win_width, nox_win_height
+	t.Cleanup(func() {
+		*ptr831236() = oldBriefPtr
+		nox_wnd_briefing_831232 = oldBriefSub
+		dword_5d4594_831260 = oldBriefFlag
+		dword_5d4594_832484 = oldBriefFont
+		nox_win_width, nox_win_height = oldW, oldH
+	})
+	_ = cmemmap(0x5D4594, 831284, 8).restored(t)
+
+	*ptr831236() = 0
+	nox_wnd_briefing_831232 = 0
+	nox_win_width, nox_win_height = 800, 600
+
+	oldLoadImg := Nox_xxx_gLoadImg
+	Nox_xxx_gLoadImg = func(name string) *noxrender.Image { return nil }
+	t.Cleanup(func() { Nox_xxx_gLoadImg = oldLoadImg })
+
+	oldFromFile := Nox_new_window_from_file
+	var openedFiles []string
+	Nox_new_window_from_file = func(name string, fnc gui.WindowFunc) *gui.Window {
+		openedFiles = append(openedFiles, name)
+		tg.add(nil, 1000, 0)
+		w := tg.wins[len(tg.wins)-1]
+		tg.add(w, 1010, 0)
+		return w
+	}
+	t.Cleanup(func() { Nox_new_window_from_file = oldFromFile })
+
+	// Null handling before open.
+	require.Nil(t, Get_dword_5d4594_831236())
+	require.Equal(t, int32(0), sub_4505E0())
+	require.Nil(t, Get_dword_5d4594_831236())
+
+	// Open briefing window.
+	first := sub_44E560()
+	require.NotNil(t, first)
+	require.Equal(t, []string{"Briefing.wnd"}, openedFiles)
+	w1 := Get_dword_5d4594_831236()
+	require.NotNil(t, w1)
+	require.Equal(t, unsafe.Pointer(first), w1.C())
+	require.NotZero(t, nox_wnd_briefing_831232)
+
+	// Teardown clears both window slots and getter returns nil.
+	sub_4505E0()
+	require.Nil(t, Get_dword_5d4594_831236())
+	require.Zero(t, *ptr831236())
+	require.Zero(t, nox_wnd_briefing_831232)
+
+	// Repeated teardown on nil is safe.
+	require.Equal(t, int32(0), sub_4505E0())
+
+	// Reopen creates a fresh briefing window.
+	second := sub_44E560()
+	require.NotNil(t, second)
+	require.Equal(t, []string{"Briefing.wnd", "Briefing.wnd"}, openedFiles)
+	w2 := Get_dword_5d4594_831236()
+	require.NotNil(t, w2)
+	require.Equal(t, unsafe.Pointer(second), w2.C())
+
+	sub_4505E0()
+	require.Nil(t, Get_dword_5d4594_831236())
 }

@@ -7,7 +7,7 @@ import (
 
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/things"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )

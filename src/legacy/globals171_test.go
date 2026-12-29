@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/legacy/music"
+	"github.com/opennox/opennox/v1/client/audio/music"
 )
 
 // Unit tests of C functions of the ticks of the frames, the pushes of the musics, and the sorts of

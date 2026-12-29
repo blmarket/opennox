@@ -11,7 +11,7 @@ import (
 	"github.com/opennox/libs/strman"
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func TestSmallLegacyFiles293(t *testing.T) {

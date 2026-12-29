@@ -47,9 +47,9 @@ func sub_4624D0(a1 int32) int32 {
 
 func sub_4505E0() int32 {
 	// Destruction of the window of the briefing and deletion of its sprites.
-	if p, _ := ctestvar_dword_5d4594_831236(); *(*uint32)(p) != 0 {
-		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(intPtr(int32(*(*uint32)(p)))))
-		*(*uint32)(p) = 0
+	if w := Get_dword_5d4594_831236(); w != nil {
+		nox_xxx_windowDestroyMB_46C4E0((*nox_window)(w.C()))
+		*ptr831236() = 0
 		nox_wnd_briefing_831232 = 0
 	}
 	dword_5d4594_831260 = 0

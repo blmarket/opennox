@@ -22,8 +22,8 @@ import (
 	"github.com/opennox/libs/noximage/pcx"
 	"github.com/opennox/libs/things"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/common/alloc/handles"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
 var (

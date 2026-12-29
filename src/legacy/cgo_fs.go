@@ -11,7 +11,7 @@ import (
 	"github.com/opennox/libs/ifs"
 
 	"github.com/opennox/opennox/v1/internal/binfile"
-	"github.com/opennox/opennox/v1/legacy/common/alloc/handles"
+	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
 var files struct {

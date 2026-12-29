@@ -5,7 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func sub_44E110() *uint32 {
@@ -41,8 +41,7 @@ func sub_44E110() *uint32 {
 }
 
 func ptr831236() *uint32 {
-	p, _ := ctestvar_dword_5d4594_831236()
-	return (*uint32)(p)
+	return &dword_5d4594_831236
 }
 
 func sub_44E560() *uint32 {

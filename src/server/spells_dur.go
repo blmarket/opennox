@@ -8,7 +8,7 @@ import (
 	"github.com/opennox/libs/things"
 	"github.com/opennox/libs/types"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 type DurSpell struct {

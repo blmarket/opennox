@@ -6,7 +6,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/gamenet"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -762,10 +763,8 @@ func readUpdateAlias(r *clientUpdate, alias byte, player, expiry int32) (uint16,
 	slot := byte(nox_xxx_cliGenerateAlias_57B9A0(int32(uintptr(unsafe.Pointer(entries))), int32(unit), int32(typ), uint32(gameFrame())))
 	if slot != 0xff {
 		sub_57BA10(int32(uintptr(unsafe.Pointer(&entries[slot]))), int16(unit), int16(typ), expiry)
-		pkt, free := alloc.New(aliasPacket{})
-		defer free()
-		*pkt = makeAliasPacket(slot, unit, typ, uint32(expiry))
-		nox_netlist_addToMsgListCli_40EBC0(int(player), 0, (*uint8)(unsafe.Pointer(pkt)), 10)
+		pkt := gamenet.EncodeAlias(slot, unit, typ, uint32(expiry))
+		nox_netlist_addToMsgListCli_40EBC0(int(player), 0, &pkt[0], len(pkt))
 	}
 	return unit, typ
 }

@@ -6,7 +6,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
-	"github.com/opennox/opennox/v1/legacy/common/ccall"
+	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions that delete objects of their updates and collides (of their lifetimes, sparks, breaks

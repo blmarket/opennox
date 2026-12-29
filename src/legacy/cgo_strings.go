@@ -5,7 +5,7 @@ import (
 	"unicode/utf16"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func StrFree[T comparable](s *T) {

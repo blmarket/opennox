@@ -6,7 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 // Unit tests of C functions of the free lists of the audio (their allocations and frees), the
@@ -15,9 +15,9 @@ import (
 
 func TestAudioFreeListsVoicesMixes(t *testing.T) {
 	var ticks uint64
-	oldTicks := timer.PlatformTicks
-	timer.PlatformTicks = func() uint64 { return ticks }
-	t.Cleanup(func() { timer.PlatformTicks = oldTicks })
+	oldTicks := interp.PlatformTicks
+	interp.PlatformTicks = func() uint64 { return ticks }
+	t.Cleanup(func() { interp.PlatformTicks = oldTicks })
 	t.Cleanup(func() { ctest183Reset([20]int32{}, 0, 0) })
 	// The callbacks of the voices (of the tests of the batch 183), and their ids.
 	funcs := make(map[uint32]uint32)

@@ -30,18 +30,6 @@ type playerNameRequest struct {
 	Name       [25]uint16
 }
 
-type aliasPacket struct {
-	Op, Alias    byte
-	Unit, TypeID uint16
-	Expiry       [4]byte
-}
-
-func makeAliasPacket(alias byte, unit, typ uint16, expires uint32) aliasPacket {
-	p := aliasPacket{Op: 0xa5, Alias: alias, Unit: unit, TypeID: typ}
-	binary.LittleEndian.PutUint32(p.Expiry[:], expires)
-	return p
-}
-
 type spriteStatePacket struct {
 	Op    byte
 	Unit  wireUint16

@@ -9,7 +9,7 @@ import (
 	"github.com/opennox/libs/client/keybind"
 
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
 func init() {

@@ -6,10 +6,10 @@ import (
 	"github.com/opennox/libs/strman"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy/client/audio/ail"
-	"github.com/opennox/opennox/v1/legacy/common/alloc"
-	"github.com/opennox/opennox/v1/legacy/dialog"
-	"github.com/opennox/opennox/v1/legacy/timer"
+	"github.com/opennox/opennox/v1/client/audio/ail"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/client/audio/dialog"
+	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func Set_dword_5d4594_831080(v uint32) {
@@ -29,10 +29,10 @@ func initDialog() {
 		func() *strman.StringManager {
 			return GetServer().S().Strings()
 		},
-		memmap.PtrT[timer.TimerGroup](0x5D4594, 830876),
-		memmap.PtrT[timer.TimerGroup](0x5D4594, 830980),
-		(*timer.TimerGroup)(dword_587000_81128),
-		(*timer.TimerGroup)(dword_587000_122852),
+		memmap.PtrT[interp.TimerGroup](0x5D4594, 830876),
+		memmap.PtrT[interp.TimerGroup](0x5D4594, 830980),
+		(*interp.TimerGroup)(dword_587000_81128),
+		(*interp.TimerGroup)(dword_587000_122852),
 		Sub_413890,
 
 		func() ail.Driver {

@@ -1,6 +1,6 @@
 package legacy
 
-import "github.com/opennox/opennox/v1/legacy/common/ccall"
+import "github.com/opennox/opennox/v1/internal/ccall"
 
 // Functions that set the tiles of the corners of the grids of the map generator (by their sides),
 // and use objects by their functions of uses, ported to Go. They keep their C names and
