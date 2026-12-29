@@ -340,10 +340,7 @@ func (g *GUI) FreeDestroyed() {
 }
 
 func (g *GUI) destroyWindow(win *Window) {
-	if win == nil {
-		return
-	}
-	if win.GetFlags().Has(StatusDestroyed) {
+	if win.isNilOrDead() {
 		return
 	}
 	win.Flags |= StatusDestroyed
@@ -352,7 +349,12 @@ func (g *GUI) destroyWindow(win *Window) {
 		g.captured = nil
 	}
 	if g.focused == win {
-		g.Focus(nil)
+		g.focused = nil
+		// Entry fields release text input on focus loss. Keep the destruction
+		// guard in place in case the handler calls Destroy again.
+		if win.DrawData().Style.IsEntryField() && win.WidgetData != nil {
+			win.dispatch94(WindowFocus(false))
+		}
 	}
 	if g.stack != nil && win == g.stack.Win {
 		g.stackPop(g.stack.Win)

@@ -642,7 +642,15 @@ func nox_xxx_onChar_488BD0(a1 uint16) {
 	if dword_5d4594_1193348 == 0 || dword_5d4594_1193352 == 0 {
 		return
 	}
-	v2 := (*nox_entryField_data)((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1193352))).widget_data)
+	// A queued text event can outlive the entry and its window address can be reused.
+	win := GetClient().Cli().GUI.Focused()
+	if win == nil || uint32(uintptr(win.C())) != dword_5d4594_1193352 {
+		return
+	}
+	if !win.DrawData().Style.IsEntryField() || win.WidgetData == nil {
+		return
+	}
+	v2 := (*nox_entryField_data)(win.WidgetData)
 	lang := nox_strman_get_lang_code()
 	if (lang != 6 && lang != 8) || v2.field_1036 != 0 || v2.field_1032 != 0 || v2.field_1028 != 0 {
 		return
