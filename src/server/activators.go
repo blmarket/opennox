@@ -1,9 +1,6 @@
 package server
 
 import (
-	"encoding/binary"
-	"fmt"
-
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/timers"
 )
@@ -58,71 +55,43 @@ func (s *serverActivators) newTimer(deadline uint32, callback int, arg uint32) u
 }
 
 func (s *serverActivators) save(curFrame uint32, cf *cryptfile.CryptFile) error {
-	var buf [4]byte
-	binary.LittleEndian.PutUint16(buf[:], 1)
-	cf.ReadWrite(buf[:2])
-	binary.LittleEndian.PutUint32(buf[:], curFrame)
-	cf.ReadWrite(buf[:4])
-
-	binary.LittleEndian.PutUint32(buf[:], uint32(s.q.Len()))
-	cf.ReadWrite(buf[:4])
+	records := make([]timers.Record, 0, s.q.Len())
 	s.q.Each(func(_ uint32, frame uint32, args *ActivatorArgs) {
-		binary.LittleEndian.PutUint32(buf[:], frame)
-		cf.ReadWrite(buf[:4])
-		binary.LittleEndian.PutUint32(buf[:], uint32(args.Callback))
-		cf.ReadWrite(buf[:4])
-		binary.LittleEndian.PutUint32(buf[:], args.Arg)
-		cf.ReadWrite(buf[:4])
-		oid := 0
+		var triggerID, callerID uint32
 		if args.Trigger != nil {
-			oid = args.Trigger.ScriptIDVal
+			triggerID = uint32(args.Trigger.ScriptIDVal)
 		}
-		binary.LittleEndian.PutUint32(buf[:], uint32(oid))
-		cf.ReadWrite(buf[:4])
-		oid = 0
 		if args.Caller != nil {
-			oid = args.Caller.ScriptIDVal
+			callerID = uint32(args.Caller.ScriptIDVal)
 		}
-		binary.LittleEndian.PutUint32(buf[:], uint32(oid))
-		cf.ReadWrite(buf[:4])
+		records = append(records, timers.Record{
+			Frame:     frame,
+			Callback:  uint32(args.Callback),
+			Arg:       args.Arg,
+			TriggerID: triggerID,
+			CallerID:  callerID,
+		})
 	})
-	return nil
+	return timers.Encode(cf, curFrame, records)
 }
 
 func (s *serverActivators) load(curFrame uint32, cf *cryptfile.CryptFile) error {
-	var buf [4]byte
-	cf.ReadWrite(buf[:2])
-	vers := binary.LittleEndian.Uint16(buf[:])
-	if vers > 1 || vers <= 0 {
-		return fmt.Errorf("unsupported activators version: %v", vers)
+	saveFrame, records, err := timers.Decode(cf)
+	if err != nil {
+		return err
 	}
-	cf.ReadWrite(buf[:4])
-	saveFrame := binary.LittleEndian.Uint32(buf[:])
-	cf.ReadWrite(buf[:4])
-	cnt := int(binary.LittleEndian.Uint32(buf[:]))
-	for i := 0; i < cnt; i++ {
-		cf.ReadWrite(buf[:4])
-		frame := binary.LittleEndian.Uint32(buf[:])
-		cf.ReadWrite(buf[:4])
-		callback := binary.LittleEndian.Uint32(buf[:])
-		cf.ReadWrite(buf[:4])
-		arg := binary.LittleEndian.Uint32(buf[:])
-		cf.ReadWrite(buf[:4])
-		trigger := binary.LittleEndian.Uint32(buf[:])
-		cf.ReadWrite(buf[:4])
-		caller := binary.LittleEndian.Uint32(buf[:])
-
-		id := s.q.Schedule(curFrame+(frame-saveFrame), ActivatorArgs{
-			Callback: int(callback),
-			Arg:      arg,
+	for _, r := range records {
+		id := s.q.Schedule(r.RebaseFrame(saveFrame, curFrame), ActivatorArgs{
+			Callback: int(r.Callback),
+			Arg:      r.Arg,
 		})
-		if trigger != 0 || caller != 0 {
+		if r.TriggerID != 0 || r.CallerID != 0 {
 			if s.pending == nil {
 				s.pending = make(map[uint32]pendingActivatorObjs)
 			}
 			s.pending[id] = pendingActivatorObjs{
-				triggerID: trigger,
-				callerID:  caller,
+				triggerID: r.TriggerID,
+				callerID:  r.CallerID,
 			}
 		}
 	}

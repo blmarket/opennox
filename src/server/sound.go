@@ -3,23 +3,12 @@ package server
 import (
 	"github.com/opennox/libs/object"
 
-	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/server/hitsound"
 )
 
 func (s *Server) Sub_532EC0(who *Object, mat uint16) {
-	switch mat {
-	case 0x8:
-		s.Audio.EventObj(sound.SoundHitWoodBreakable, who, 0, 0)
-	case 0x10:
-		s.Audio.EventObj(sound.SoundHitMetalBreakable, who, 0, 0)
-	case 0x20:
-		s.Audio.EventObj(sound.SoundHitStoneBreakable, who, 0, 0)
-	case 0x40:
-		s.Audio.EventObj(sound.SoundHitEarthBreakable, who, 0, 0)
-	case 0x400:
-		s.Audio.EventObj(sound.SoundHitEarthBreakable, who, 0, 0)
-	case 0x1000:
-		s.Audio.EventObj(sound.SoundHitMagicBreakable, who, 0, 0)
+	if id, ok := hitsound.Breakable(mat); ok {
+		s.Audio.EventObj(id, who, 0, 0)
 	}
 }
 func (s *Server) Sub_533010(mat uint16, who *Object) int {
@@ -29,134 +18,8 @@ func (s *Server) Sub_533010(mat uint16, who *Object) int {
 	return 1
 }
 func (s *Server) Sub_532930(obj *Object, a2 uint16, a3 uint16) {
-	if int32(a2) <= 32 {
-		if int32(a2) == 32 {
-			if int32(a3) > 16 {
-				if int32(a3) == 32 {
-					s.Audio.EventObj(848, obj, 0, 0)
-				} else if int32(a3) == 0x2000 {
-					s.Audio.EventObj(868, obj, 0, 0)
-				}
-			} else if int32(a3) == 16 {
-				s.Audio.EventObj(858, obj, 0, 0)
-			} else {
-				switch a3 {
-				case 1, 2, 4:
-					s.Audio.EventObj(863, obj, 0, 0)
-				case 8:
-					s.Audio.EventObj(853, obj, 0, 0)
-				default:
-					return
-				}
-			}
-		} else {
-			switch a2 {
-			case 1, 2, 4:
-				if int32(a3) > 16 {
-					if int32(a3) == 32 {
-						s.Audio.EventObj(852, obj, 0, 0)
-					} else if int32(a3) == 0x2000 {
-						s.Audio.EventObj(872, obj, 0, 0)
-					}
-				} else if int32(a3) == 16 {
-					s.Audio.EventObj(862, obj, 0, 0)
-				} else {
-					switch a3 {
-					case 1, 2, 4:
-						s.Audio.EventObj(867, obj, 0, 0)
-					case 8:
-						s.Audio.EventObj(857, obj, 0, 0)
-					default:
-						return
-					}
-				}
-			case 8:
-				if int32(a3) > 16 {
-					if int32(a3) == 32 {
-						s.Audio.EventObj(850, obj, 0, 0)
-					} else if int32(a3) == 0x2000 {
-						s.Audio.EventObj(870, obj, 0, 0)
-					}
-				} else if int32(a3) == 16 {
-					s.Audio.EventObj(860, obj, 0, 0)
-				} else {
-					switch a3 {
-					case 1, 2, 4:
-						s.Audio.EventObj(865, obj, 0, 0)
-					case 8:
-						s.Audio.EventObj(855, obj, 0, 0)
-					default:
-						return
-					}
-				}
-			case 0x10:
-				if int32(a3) > 16 {
-					if int32(a3) == 32 {
-						s.Audio.EventObj(851, obj, 0, 0)
-					} else if int32(a3) == 0x2000 {
-						s.Audio.EventObj(871, obj, 0, 0)
-					}
-				} else if int32(a3) == 16 {
-					s.Audio.EventObj(861, obj, 0, 0)
-				} else {
-					switch a3 {
-					case 1, 2, 4:
-						s.Audio.EventObj(866, obj, 0, 0)
-					case 8:
-						s.Audio.EventObj(856, obj, 0, 0)
-					default:
-						return
-					}
-				}
-			default:
-				return
-			}
-		}
-		return
-	}
-	if int32(a2) != 64 && int32(a2) != 1024 {
-		if int32(a2) != 0x2000 {
-			return
-		}
-		if int32(a3) > 16 {
-			if int32(a3) == 32 {
-				s.Audio.EventObj(868, obj, 0, 0)
-				return
-			}
-			if int32(a3) != 0x2000 {
-				return
-			}
-		} else if int32(a3) != 16 {
-			switch a3 {
-			case 1, 2, 4:
-				s.Audio.EventObj(872, obj, 0, 0)
-			case 8:
-				s.Audio.EventObj(870, obj, 0, 0)
-			default:
-				return
-			}
-			return
-		}
-		s.Audio.EventObj(871, obj, 0, 0)
-		return
-	}
-	if int32(a3) > 16 {
-		if int32(a3) == 32 {
-			s.Audio.EventObj(849, obj, 0, 0)
-		} else if int32(a3) == 0x2000 {
-			s.Audio.EventObj(869, obj, 0, 0)
-		}
-	} else if int32(a3) == 16 {
-		s.Audio.EventObj(859, obj, 0, 0)
-	} else {
-		switch a3 {
-		case 1, 2, 4:
-			s.Audio.EventObj(864, obj, 0, 0)
-		case 8:
-			s.Audio.EventObj(854, obj, 0, 0)
-		default:
-			return
-		}
+	if id, ok := hitsound.Impact(a2, a3); ok {
+		s.Audio.EventObj(id, obj, 0, 0)
 	}
 }
 func (s *Server) Sub_532FE0(mat uint16, who *Object) int {

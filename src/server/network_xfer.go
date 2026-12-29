@@ -2,15 +2,14 @@ package server
 
 import (
 	"image/color"
-	"reflect"
 
-	"github.com/fxamacker/cbor/v2"
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/noxnet/netxfer"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/internal/netstr"
+	"github.com/opennox/opennox/v1/internal/xfercodec"
 	"github.com/opennox/opennox/v1/server/netlib"
 )
 
@@ -34,7 +33,7 @@ const (
 )
 
 var (
-	netXferCBORTypes = make(map[string]reflect.Type)
+	netXferCBOR xfercodec.Registry
 )
 
 type XferConn struct {
@@ -52,16 +51,7 @@ func (c XferConn) SendUnreliable(m netmsg.Message) error {
 }
 
 func RegisterNetXferExt(obj NetXferExt) {
-	typ := obj.CBORType()
-	if _, ok := netXferCBORTypes[typ]; ok {
-		panic("already registered")
-	}
-	rt := reflect.TypeOf(obj)
-	if rt.Kind() != reflect.Pointer {
-		panic("must be a pointer")
-	}
-	rt = rt.Elem()
-	netXferCBORTypes[typ] = rt
+	netXferCBOR.Register(obj)
 }
 
 func (s *Server) NetXferSendHost(data netxfer.Data, onDone netxfer.DoneFunc, onAbort netxfer.AbortFunc) bool {
@@ -91,29 +81,13 @@ func (s *Server) netXferSend(pli ntype.PlayerInd, data netxfer.Data, remote bool
 	return ok
 }
 
-type NetXferExt interface {
-	CBORType() string
-}
-
-type xferCBOR struct {
-	_    struct{} `cbor:",toarray"`
-	Type string
-	Data cbor.RawMessage
-}
+type NetXferExt = xfercodec.Message
 
 func (s *Server) NetXferSendExt(pli ntype.PlayerInd, arr ...NetXferExt) bool {
 	if len(arr) == 0 {
 		return true
 	}
-	batch := make([]xferCBOR, 0, len(arr))
-	for _, m := range arr {
-		inner, err := cbor.Marshal(m)
-		if err != nil {
-			panic(err)
-		}
-		batch = append(batch, xferCBOR{Type: m.CBORType(), Data: inner})
-	}
-	data, err := cbor.Marshal(batch)
+	data, err := netXferCBOR.Encode(arr)
 	if err != nil {
 		panic(err)
 	}
@@ -137,22 +111,11 @@ func (s *Server) NetXferHandle(ind ntype.PlayerInd, data netxfer.Data) bool {
 }
 
 func (s *Server) netXferHandleCBOR(ind ntype.PlayerInd, data []byte) {
-	var arr []xferCBOR
-	if err := cbor.Unmarshal(data, &arr); err != nil {
+	msgs, err := netXferCBOR.Decode(data)
+	if err != nil {
 		s.Log.Error("cannot decode CBOR xfer", "err", err)
-		return
 	}
-	for _, m := range arr {
-		rt, ok := netXferCBORTypes[m.Type]
-		if !ok {
-			s.Log.Error("unsupported CBOR xfer", "type", m.Type)
-			continue
-		}
-		obj := reflect.New(rt).Interface().(NetXferExt)
-		if err := cbor.Unmarshal(m.Data, obj); err != nil {
-			s.Log.Error("cannot decode CBOR xfer", "type", m.Type, "err", err)
-			continue
-		}
+	for _, obj := range msgs {
 		s.handleCBORXfer(ind, obj)
 	}
 }

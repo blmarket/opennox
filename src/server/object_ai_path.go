@@ -8,9 +8,10 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/unit/ai"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
+	"github.com/opennox/opennox/v1/server/pathgrid"
 )
 
-const aiMapIndexSize = WallGridSize
+const aiMapIndexSize = pathgrid.GridSize
 const dword_587000_234176 = 11.5
 
 type AIVisitNode struct {
@@ -23,27 +24,21 @@ type AIVisitNode struct {
 	Field14 uint16       // 3, 14
 }
 
-type AIMapIndexFlags uint16
+type AIMapIndexFlags = pathgrid.Flags
 
 const (
-	AIIndexElevator      = AIMapIndexFlags(0x4)
-	AIIndexElevatorShaft = AIMapIndexFlags(0x8)
-	AIIndexHole          = AIMapIndexFlags(0x10)
-	AIIndexTransporter   = AIMapIndexFlags(0x20)
+	AIIndexElevator      = pathgrid.FlagElevator
+	AIIndexElevatorShaft = pathgrid.FlagElevatorShaft
+	AIIndexHole          = pathgrid.FlagHole
+	AIIndexTransporter   = pathgrid.FlagTransporter
 )
 
-type AIMapIndexNode struct {
-	Index0    uint32
-	IndexGen4 uint32
-	Flags8    AIMapIndexFlags
-	Field10   uint16
-}
+type AIMapIndexNode = pathgrid.Cell
 
 type serverAIPaths struct {
 	s            *Server
-	mapIndex     [aiMapIndexSize][aiMapIndexSize]AIMapIndexNode
+	grid         pathgrid.Grid
 	MapIndexLast uint32
-	mapIndexGen  uint32
 
 	allocVisit alloc.ClassT[AIVisitNode]
 	points     []types.Pointf
@@ -67,8 +62,7 @@ func (s *serverAIPaths) NewVisitNode() *AIVisitNode {
 
 func (s *serverAIPaths) ResetIndex() {
 	s.MapIndexLast = 0
-	s.mapIndexGen = 0
-	s.mapIndex = [aiMapIndexSize][aiMapIndexSize]AIMapIndexNode{}
+	s.grid.Reset()
 }
 
 func (s *serverAIPaths) PathFindStatus() int {
@@ -76,27 +70,15 @@ func (s *serverAIPaths) PathFindStatus() int {
 }
 
 func (s *serverAIPaths) MapIndex(x, y int) *AIMapIndexNode {
-	if x < 0 || x >= aiMapIndexSize || y < 0 || y >= aiMapIndexSize {
-		return nil
-	}
-	return &s.mapIndex[y][x]
+	return s.grid.At(x, y)
 }
 
 func (s *serverAIPaths) MapIndexFlags(x, y int) AIMapIndexFlags {
-	p := s.MapIndex(x, y)
-	if p == nil {
-		return 0
-	}
-	return p.Flags8
+	return s.grid.Flags(x, y)
 }
 
 func (s *serverAIPaths) CheckIndexFlags(obj *Object, x, y int) bool {
-	p := s.MapIndex(x, y)
-	if obj.Flags().Has(object.FlagAirborne) {
-		return p.Flags8&0x10 != 0
-	} else {
-		return p.Flags8&0x1 != 0
-	}
+	return s.grid.IsBlockedStatic(x, y, obj.Flags().Has(object.FlagAirborne))
 }
 
 func (s *serverAIPaths) ResetPoints() {
@@ -177,20 +159,10 @@ func (s *serverAIPaths) Free() {
 }
 
 func (s *serverAIPaths) sub50B8E0(obj *Object, x, y int) uint32 {
-	p := s.MapIndex(x, y)
-	if p.IndexGen4 != s.mapIndexGen {
-		return 0
-	}
-	if obj.ObjFlags&0x4000 != 0 {
-		return uint32((p.Flags8 >> 9) & 1)
-	}
-	if p.Flags8&0x100 != 0 {
+	if s.grid.IsBlockedDynamic(x, y, obj.ObjFlags&0x4000 != 0, (obj.ObjSubClass>>10)&1 != 0) {
 		return 1
 	}
-	if (obj.ObjSubClass>>10)&1 != 0 || (p.Flags8&0x400) == 0 {
-		return 0
-	}
-	return 1
+	return 0
 }
 
 func (s *serverAIPaths) Nox_xxx_pathfind_preCheckWalls2_50B8A0(obj *Object, x, y int) bool {
@@ -212,7 +184,7 @@ func (s *serverAIPaths) IndexObjects() {
 		return
 	}
 	s.lastFrame = s.s.Frame()
-	s.mapIndexGen++
+	s.grid.NextGen()
 	for it := s.s.Objs.List; it != nil; it = it.Next() {
 		s.IndexObject(it)
 	}
@@ -241,33 +213,21 @@ func (s *serverAIPaths) indexObject(obj *Object, offsets *[9]types.Pointf) {
 		}
 		obj.Nox_xxx_objectUnkUpdateCoords_4E7290()
 	}
-	x0, y0 := int(obj.CollideP1.X/23), int(obj.CollideP1.Y/23)
-	x1, y1 := int(obj.CollideP2.X/23), int(obj.CollideP2.Y/23)
-	for y := y0; y <= y1; y++ {
-		for x := x0; x <= x1; x++ {
-			// The original cursor advanced 3072 bytes (one full row) per X sample.
-			cell := s.MapIndex(x0, y+(x-x0))
-			if cell == nil {
-				continue
-			}
-			for _, offset := range offsets {
-				pt := types.Pointf{X: float32(x*23) + offset.X, Y: float32(y*23) + offset.Y}
-				if !obj.Sub547DB0(&pt) {
-					continue
-				}
-				cell.IndexGen4 = s.mapIndexGen
-				if obj.ObjClass&8 != 0 || obj.ObjFlags&2 != 0 {
-					cell.Flags8 |= 0x100
-					if obj.ObjFlags&0x10 == 0 {
-						cell.Flags8 |= 0x200
-					}
-				} else if obj.ObjClass&0x2000 != 0 {
-					cell.Flags8 |= 0x400
-				}
-				break
-			}
+	var flags pathgrid.Flags
+	if obj.ObjClass&8 != 0 || obj.ObjFlags&2 != 0 {
+		flags |= pathgrid.FlagDynamicGround
+		if obj.ObjFlags&0x10 == 0 {
+			flags |= pathgrid.FlagDynamicAirborne
 		}
+	} else if obj.ObjClass&0x2000 != 0 {
+		flags |= pathgrid.FlagDynamicMonster
 	}
+	s.grid.MarkDynamicObstacle(
+		pathgrid.Bounds{Min: obj.CollideP1, Max: obj.CollideP2},
+		offsets[:],
+		flags,
+		func(pt types.Pointf) bool { return obj.Sub547DB0(&pt) },
+	)
 }
 
 func (s *serverAIPaths) sub50AEA0(node *AIVisitNode, outPos *types.Pointf, outNetCode *uint32) bool {
@@ -422,128 +382,39 @@ func (s *serverAIPaths) HasNoEnemiesAround(obj *Object, x, y int) bool {
 }
 
 func (s *serverAIPaths) Sub50AFA0() {
-	var (
-		v1  int32
-		v2  int32
-		v3  int32
-		v4  int32
-		v5  int32
-		v6  int32
-		v7  int32
-		v8  int32
-		v9  int32
-		v10 int32
-		v11 float64
-		v12 int32
-		v13 int32
-		v14 int32
-		v15 int32
-
-		v23 float32
-		v24 float32
-		v25 float32
-		v26 float32
-		v27 float32
-		v28 float32
-		v29 float32
-		v30 float32
-		v31 float32
-		v32 float32
-		v33 float32
-		v34 float32
-		v38 int32
-		v39 int32
-		v40 int32
-		v41 float32
-		v42 float32
-		a2  types.Pointf
-		v44 int32
-	)
 	s.ResetIndex()
+	offsets := memmap.PtrT[[9]types.Pointf](0x587000, 234104)
 	for it := s.s.Objs.List; it != nil; it = it.Next() {
 		s.IndexObject(it)
-		v1 = int32(it.ObjClass)
-		if (v1 & 0x80) == 0 {
-			if v1&0x800 != 0 {
-				v23 = float32(float64(it.PosVec.X) / 23)
-				v2 = int32(v23)
-				v24 = float32(float64(it.PosVec.Y) / 23)
-				v3 = int32(v24)
-				s.MapIndex(int(v2), int(v3)).Flags8 |= 0x10
-			} else if v1&0x400 != 0 {
-				v25 = float32(float64(it.PosVec.X) / 23)
-				v4 = int32(v25)
-				v26 = float32(float64(it.PosVec.Y) / 23)
-				v5 = int32(v26)
-				s.MapIndex(int(v4), int(v5)).Flags8 |= 0x20
-			} else if v1&0x4000 != 0 {
-				v27 = float32(float64(it.PosVec.X) / 23)
-				v6 = int32(v27)
-				v28 = float32(float64(it.PosVec.Y) / 23)
-				v7 = int32(v28)
-				s.MapIndex(int(v6), int(v7)).Flags8 |= 0x4
-			} else if (v1 & 0x8000) == 0 {
-				if (int32(it.ObjFlags) & 0x49) == 0 {
-					if uint32(v1)&0x400000 != 0 {
-						v31 = float32(float64(it.CollideP1.X) / 23)
-						v10 = int32(v31)
-						v11 = float64(it.CollideP1.Y) / 23
-						v12 = v10
-						v44 = v10
-						v32 = float32(v11)
-						v13 = int32(v32)
-						v33 = float32(float64(it.CollideP2.X) / 23)
-						v39 = int32(v33)
-						v34 = float32(float64(it.CollideP2.Y) / 23)
-						v14 = int32(v34)
-						v15 = v13
-						v40 = v14
-						for j := v13; v15 <= v14; j = v15 {
-							v38 = v12
-							if v12 <= v39 {
-								for {
-									v16p := s.MapIndex(int(v12), int(v15))
-									for _, offset := range memmap.PtrT[[9]types.Pointf](0x587000, 234104) {
-										v41 = float32(float64(v38) * 23.0)
-										a2.X = v41 + offset.X
-										v42 = float32(float64(j) * 23.0)
-										a2.Y = v42 + offset.Y
-										if it.Sub547DB0(&a2) {
-											v16p.Flags8 |= 1
-											if (int32(it.ObjFlags) & 0x10) == 0 {
-												v16p.Flags8 |= 2
-											}
-											break
-										}
-									}
-									v12++
-									v38 = v12
-									if v12 > v39 {
-										break
-									}
-								}
-								v15 = j
-								v14 = v40
-								v12 = v44
-							}
-							v15++
-						}
-					}
-				}
-			} else {
-				v29 = float32(float64(it.PosVec.X) / 23)
-				v8 = int32(v29)
-				v30 = float32(float64(it.PosVec.Y) / 23)
-				v9 = int32(v30)
-				s.MapIndex(int(v8), int(v9)).Flags8 |= 0x8
+		cls := int32(it.ObjClass)
+		if (cls & 0x80) != 0 {
+			continue
+		}
+		switch {
+		case cls&0x800 != 0:
+			s.grid.MarkPoint(it.PosVec, pathgrid.FlagHole)
+		case cls&0x400 != 0:
+			s.grid.MarkPoint(it.PosVec, pathgrid.FlagTransporter)
+		case cls&0x4000 != 0:
+			s.grid.MarkPoint(it.PosVec, pathgrid.FlagElevator)
+		case cls&0x8000 != 0:
+			s.grid.MarkPoint(it.PosVec, pathgrid.FlagElevatorShaft)
+		case (int32(it.ObjFlags)&0x49) == 0 && uint32(cls)&0x400000 != 0:
+			flags := pathgrid.FlagStaticBlocked
+			if (int32(it.ObjFlags) & 0x10) == 0 {
+				flags |= pathgrid.FlagStaticGround
 			}
+			s.grid.MarkObstacle(
+				pathgrid.Bounds{Min: it.CollideP1, Max: it.CollideP2},
+				offsets[:],
+				flags,
+				func(pt types.Pointf) bool { return it.Sub547DB0(&pt) },
+			)
 		}
 	}
 	for k := s.s.WPs.First(); k != nil; k = k.WpNext {
 		if k.HasFlag2Mask(0x80) {
-			v21 := int32(float64(k.PosVec.X) / 23)
-			v22 := int32(float64(k.PosVec.Y) / 23)
-			s.MapIndex(int(v21), int(v22)).Flags8 |= 0x40
+			s.grid.MarkPoint(k.PosVec, pathgrid.FlagWaypoint)
 		}
 	}
 }

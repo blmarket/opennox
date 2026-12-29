@@ -17,6 +17,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
+	"github.com/opennox/opennox/v1/internal/scriptstack"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
 )
 
@@ -63,9 +64,9 @@ type noxScriptCallback struct {
 type NoxScriptVM struct {
 	s  *Server
 	vm struct {
-		strings   []string
+		strings   scriptstack.Strings
 		funcs     []ScriptFunc
-		stack     []uint32
+		stack     scriptstack.Stack
 		dpos      image.Point // pos delta added when calling builtins
 		nameSuff  string      // name suffix added when calling builtins
 		caller    *Object
@@ -90,10 +91,7 @@ func (s *NoxScriptVM) Init(srv *Server) {
 }
 
 func (s *NoxScriptVM) Reset() {
-	for i := range s.vm.strings {
-		s.vm.strings[i] = ""
-	}
-	s.vm.strings = s.vm.strings[:0]
+	s.vm.strings.Reset()
 	s.vm.funcs = nil
 }
 
@@ -282,105 +280,67 @@ func (s *NoxScriptVM) Trigger() *Object {
 }
 
 func (s *NoxScriptVM) resetStack() {
-	s.vm.stack = s.vm.stack[:0]
+	s.vm.stack.Reset()
 }
 
 func (s *NoxScriptVM) saveStack() int {
-	return len(s.vm.stack)
+	return s.vm.stack.Len()
 }
 
 func (s *NoxScriptVM) adjustStack(prev, sz int) {
-	if n := len(s.vm.stack); n != prev+sz {
-		if sz != 0 {
-			if n != 0 {
-				v := s.PopU32()
-				s.vm.stack = s.vm.stack[:prev]
-				s.PushU32(v)
-			} else {
-				s.vm.stack = s.vm.stack[:prev]
-				s.PushU32(0)
-			}
-		} else {
-			s.vm.stack = s.vm.stack[:prev]
-		}
-	}
+	s.vm.stack.Adjust(prev, sz)
 }
 
 func (s *NoxScriptVM) stackAt(i int) uint32 {
-	if i < 0 || i >= len(s.vm.stack) {
-		return 0
-	}
-	return s.vm.stack[i]
+	return s.vm.stack.At(i)
 }
 
 func (s *NoxScriptVM) PushU32(v uint32) {
-	s.vm.stack = append(s.vm.stack, v)
+	s.vm.stack.Push(v)
 }
 
 func (s *NoxScriptVM) PushI32(v int32) {
-	s.vm.stack = append(s.vm.stack, uint32(v))
+	s.vm.stack.PushI32(v)
 }
 
 func (s *NoxScriptVM) PushF32(v float32) {
-	s.vm.stack = append(s.vm.stack, math.Float32bits(v))
+	s.vm.stack.PushF32(v)
 }
 
 func (s *NoxScriptVM) PushBool(v bool) {
-	if v {
-		s.vm.stack = append(s.vm.stack, 1)
-	} else {
-		s.vm.stack = append(s.vm.stack, 0)
-	}
+	s.vm.stack.PushBool(v)
 }
 
 func (s *NoxScriptVM) NewString(str string) uint32 {
-	i := len(s.vm.strings)
-	s.vm.strings = append(s.vm.strings, str)
-	return uint32(i)
+	return s.vm.strings.Add(str)
 }
 
 func (s *NoxScriptVM) PushString(str string) {
-	s.vm.stack = append(s.vm.stack, s.NewString(str))
+	s.vm.stack.Push(s.NewString(str))
 }
 
 func (s *NoxScriptVM) PopI32() int32 {
-	n := len(s.vm.stack)
-	if n == 0 {
-		return 0
-	}
-	v := s.vm.stack[n-1]
-	s.vm.stack = s.vm.stack[:n-1]
-	return int32(v)
+	return s.vm.stack.PopI32()
 }
 
 func (s *NoxScriptVM) PopU32() uint32 {
-	n := len(s.vm.stack)
-	if n == 0 {
-		return 0
-	}
-	v := s.vm.stack[n-1]
-	s.vm.stack = s.vm.stack[:n-1]
-	return v
+	return s.vm.stack.Pop()
 }
 
 func (s *NoxScriptVM) PopF32() float32 {
-	return math.Float32frombits(s.PopU32())
+	return s.vm.stack.PopF32()
 }
 
 func (s *NoxScriptVM) PopBool() bool {
-	return s.PopU32() != 0
+	return s.vm.stack.PopBool()
 }
 
 func (s *NoxScriptVM) LookupString(i uint32) (string, bool) {
-	if i < 0 || i >= uint32(len(s.vm.strings)) {
-		return "", false
-	}
-	return s.vm.strings[i], true
+	return s.vm.strings.Lookup(i)
 }
 
 func (s *NoxScriptVM) GetString(i uint32) string {
-	v, _ := s.LookupString(i)
-	return v
+	return s.vm.strings.Get(i)
 }
 
 func (s *NoxScriptVM) PopString() string {
@@ -388,15 +348,11 @@ func (s *NoxScriptVM) PopString() string {
 }
 
 func (s *NoxScriptVM) PopPoint() image.Point {
-	y := s.PopI32()
-	x := s.PopI32()
-	return image.Point{X: int(x), Y: int(y)}
+	return s.vm.stack.PopPoint()
 }
 
 func (s *NoxScriptVM) PopPointf() types.Pointf {
-	y := s.PopF32()
-	x := s.PopF32()
-	return types.Pointf{X: x, Y: y}
+	return s.vm.stack.PopPointf()
 }
 
 func (s *NoxScriptVM) PushHandleNS(obj ns4.Handle) {
@@ -1292,7 +1248,7 @@ func (s *NoxScriptVM) ReadScript(r io.Reader) error {
 	if err != nil {
 		return err
 	}
-	s.vm.strings = scr.Strings
+	s.vm.strings.Set(scr.Strings)
 	s.vm.funcs = nil
 	if len(scr.Funcs) != 0 {
 		s.vm.funcs = make([]ScriptFunc, 0, len(scr.Funcs))

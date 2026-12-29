@@ -12,6 +12,7 @@ import (
 	"github.com/opennox/libs/wall"
 
 	"github.com/opennox/opennox/v1/client/noxrender"
+	"github.com/opennox/opennox/v1/client/sightgeom"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/legacy/common/alloc"
@@ -818,179 +819,16 @@ func (c *clientSight) Sub_498C20(a1p *image.Point, a2p *image.Point, a3 int32) i
 	if a3 == 0 {
 		return 0
 	}
-	var (
-		v27 float32
-		v29 float32
-		v31 int
-		a1a image.Point
-	)
-	a1 := *a1p
-	v3 := a1
-	a2 := *a2p
-	v4 := a2
-	c.dword_5d4594_1217452 = 0
-	v5 := sub_4990D0(a1, a2)
-	v6 := v5
-	v37 := v5
-	if v5 == 0 {
-		return 0
-	}
-	if v5 != 4 && v5 != 8 {
-		v29 = float32(float64(a2.Y-v3.Y) / float64(a2.X-v3.X))
-		v27 = float32(float64(v3.X) * float64(v29))
-		v31 = v3.Y - int(v27)
-	}
-	v7 := c.sightPointsCnt
-	if c.sightPointsCnt > 0 {
-		for v32 := 0; ; {
-			a2a := c.sightPointsArr[v32]
-			var a3a image.Point
-			if v32 == v7-1 {
-				a3a = c.sightPointsArr[0]
-			} else {
-				a3a = c.sightPointsArr[v32+1]
-			}
-			v38 := sub_4990D0(a2a, a3a)
-			if v38 != 0 && (v6&1 == 0 || a2a.X <= v3.X || a2a.X <= v4.X || a3a.X <= v3.X || a3a.X <= v4.X) && (v37&2 == 0 || a2a.X >= v3.X || a2a.X >= v4.X || a3a.X >= v3.X) {
-				if v37&4 == 0 || a2a.Y <= v3.Y || a2a.Y <= a2.Y || a3a.Y <= v3.Y || a3a.Y <= a2.Y {
-					if v37&8 == 0 || a2a.Y >= v3.Y || a2a.Y >= a2.Y || a3a.Y >= v3.Y || a3a.Y >= a2.Y {
-						if a2a.X == a3a.X {
-							if v37 == 4 || v37 == 8 {
-								goto LABEL_65
-							}
-							if v37 != 1 && v37 != 2 {
-								a1a.X = a2a.X
-								v26 := float32(float64(a2a.X) * float64(v29))
-								a1a.Y = v31 + int(v26)
-								if sub_499160(a1a, a2a, a3a) && sub_499160(a1a, v3, a2) {
-									c.sub_499130(a1a)
-								}
-								goto LABEL_65
-							}
-							a1a.Y = v3.X
-							a1a.X = a2a.X
-							if sub_499160(a1a, a2a, a3a) && sub_499160(a1a, v3, a2) {
-								c.sub_499130(a1a)
-								goto LABEL_65
-							}
-						} else {
-							v28 := float32(float64(a3a.Y-a2a.Y) / float64(a3a.X-a2a.X))
-							v21 := float32(float64(a2a.X) * float64(v28))
-							v15 := int(v21)
-							v16 := a2a.Y - v15
-							if v37 == 4 || v37 == 8 {
-								if v38 == 1 || v38 == 2 {
-									a1a.X = v3.X
-									a1a.Y = a2a.X
-									if sub_499160(a1a, a2a, a3a) && sub_499160(a1a, v3, a2) {
-										c.sub_499130(a1a)
-									}
-								} else {
-									a1a.X = v3.X
-									v22 := float32(float64(a1a.X) * float64(v28))
-									a1a.Y = v16 + int(v22)
-									if sub_499160(a1a, a2a, a3a) && sub_499160(a1a, v3, a2) {
-										c.sub_499130(a1a)
-									}
-								}
-							}
-							if v37 == 1 || v37 == 2 {
-								if v38 == 1 || v38 == 2 {
-									goto LABEL_65
-								}
-								v25 := float32(float64(v31-v16) / float64(v28))
-								v17 := int(v25)
-								v18 := v3.Y
-								a1a.X = v17
-								a1a.Y = v18
-								if sub_499160(a1a, a2a, a3a) && sub_499160(a1a, v3, a2) {
-									c.sub_499130(a1a)
-								}
-								goto LABEL_65
-							}
-							if v29 != v28 {
-								v39 := float32(float64(v31 - v16))
-								v30 := v28 - v29
-								v23 := v39 / v30
-								a1a.X = int(v23)
-								v24 := v39 * v28 / v30
-								a1a.Y = v16 + int(v24)
-								if sub_499160(a1a, a2a, a3a) && sub_499160(a1a, v3, a2) {
-									c.sub_499130(a1a)
-									goto LABEL_65
-								}
-							}
-						}
-					}
-				}
-			}
-		LABEL_65:
-			v7 = c.sightPointsCnt
-			v32++
-			if v32 >= c.sightPointsCnt {
-				break
-			}
-			v6 = v37
-			v4 = a2
-		}
-	}
-	c.sub_4991E0(v3)
-	return int32(c.dword_5d4594_1217452)
+	out := sightgeom.Intersections(c.sightPointsArr[:c.sightPointsCnt], *a1p, *a2p, c.arr_5d4594_1212068[:0])
+	c.dword_5d4594_1217452 = len(out)
+	return int32(len(out))
 }
 
 func (c *clientSight) Sub_4992B0(a1 int, a2 int) int {
-	result := 0
-	v7 := 0
-	v8 := 0
-	if c.sightPointsCnt <= 0 {
-		return 0
+	if sightgeom.Contains(c.sightPointsArr[:c.sightPointsCnt], image.Pt(a1, a2)) {
+		return 1
 	}
-	v3 := (c.sightPointsCnt - 1) * 8
-	for v8 < c.sightPointsCnt {
-		v4 := c.sightPointsArr[v3/8].X
-		v5 := c.sightPointsArr[v3/8].Y
-		v6 := c.sightPointsArr[v8].Y
-		if v6 > a2 {
-			if v5 > a2 {
-				v3 = func() int {
-					p := &v8
-					x := *p
-					*p++
-					return x
-				}() * 8
-				continue
-			}
-		} else if a2 < v5 {
-			goto LABEL_8
-		}
-		if a2 >= v6 {
-			v3 = func() int {
-				p := &v8
-				x := *p
-				*p++
-				return x
-			}() * 8
-			continue
-		}
-	LABEL_8:
-		if a1 >= c.sightPointsArr[v8].X+(a2-v6)*(v4-c.sightPointsArr[v8].X)/(v5-v6) {
-			result = v7
-		} else {
-			if v7 == 0 {
-				v7 = 1
-			} else {
-				v7 = 0
-			}
-			result = v7
-		}
-		v3 = func() int {
-			p := &v8
-			x := *p
-			*p++
-			return x
-		}() * 8
-	}
-	return result
+	return 0
 }
 
 func (c *clientSight) sightArrInsertAt(ss *SightObject, i int) {
@@ -1490,133 +1328,8 @@ func sub_4CAA90(pos ntype.Point32, rect types.Rectf, dpx, dpy int32) (out types.
 	}
 	return out
 }
-func (c *clientSight) sub_499130(a1 image.Point) {
-	if c.dword_5d4594_1217452 >= len(c.arr_5d4594_1212068) {
-		return
-	}
-	c.arr_5d4594_1212068[c.dword_5d4594_1217452] = a1
-	c.dword_5d4594_1217452++
-}
 func (c *clientSight) Sub_499290(a1 int) image.Point {
 	return c.arr_5d4594_1212068[a1]
-}
-func (c *clientSight) sub_4991E0(a1 image.Point) {
-	v1 := c.dword_5d4594_1217452
-	if c.dword_5d4594_1217452 <= 0 {
-		return
-	}
-	v2 := a1
-	v3 := 1
-	v12 := 1
-	for {
-		v4 := &c.arr_5d4594_1212068[v3-1]
-		v5 := v4.Y - v2.Y
-		v6 := (v4.X-v2.X)*(v4.X-v2.X) + v5*v5
-		if v3 < v1 {
-			for i := 0; i < v1-v3; i++ {
-				v7 := &c.arr_5d4594_1212068[v3+i]
-				v8 := v7.Y - v2.Y
-				v9 := (v7.X-v2.X)*(v7.X-v2.X) + v8*v8
-				if v9 < v6 {
-					v10 := v4.Y
-					v6 = v9
-					v11 := v4.X
-					v4.X = v7.X
-					v4.Y = v7.Y
-					v7.X = v11
-					v7.Y = v10
-				}
-			}
-			v1 = c.dword_5d4594_1217452
-			v3 = v12
-		}
-		v3++
-		v12 = v3
-		if v3-1 >= v1 {
-			break
-		}
-	}
-}
-func sub_4990D0(a1, a2 image.Point) int8 {
-	if a1.X <= a2.X {
-		if a1.X >= a2.X {
-			v7 := a1.Y
-			v8 := a2.Y
-			if v7 <= v8 {
-				if v7 >= v8 {
-					return 0
-				} else {
-					return 8
-				}
-			} else {
-				return 4
-			}
-		} else {
-			v5 := a1.Y
-			v6 := a2.Y
-			if v5 <= v6 {
-				if v5 < v6 {
-					return 10
-				}
-			} else {
-				return 6
-			}
-			return 2
-		}
-	} else {
-		v2 := a1.Y
-		v3 := a2.Y
-		if v2 <= v3 {
-			if v2 < v3 {
-				return 9
-			}
-		} else {
-			return 5
-		}
-		return 1
-	}
-}
-func sub_499160(a1, a2, a3 image.Point) bool {
-	var (
-		v3 int
-		v4 int
-		v5 int
-		v6 int
-		v7 int
-	)
-	v3 = a3.X
-	if a3.X > a2.X {
-		v4 = a3.Y
-		if v4 > a2.Y {
-			v3 = a3.X
-			v6 = a2.X
-			v4 = a2.Y
-			v5 = a3.Y
-		} else {
-			v6 = a2.X
-			v5 = a2.Y
-		}
-	} else {
-		v4 = a2.Y
-		if a3.Y > v4 {
-			v6 = a3.X
-			v3 = a2.X
-			v5 = a3.Y
-		} else {
-			v5 = a2.Y
-			v6 = a3.X
-			v4 = a3.Y
-			v3 = a2.X
-		}
-	}
-	if !(a1.X >= v6 && a1.X <= v3) {
-		return false
-	}
-	v7 = a1.Y
-	if v7 >= v4 && v7 <= v5 {
-		return true
-	}
-	return false
 }
 func (c *clientSight) newFromDrawableBoxSub(a1, a2 sightAngle, kind sightObjKind, a4 int32, dr *Drawable) {
 	ss := c.newStruct()

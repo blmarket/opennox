@@ -10,7 +10,7 @@ import (
 func TestPathIndexStride(t *testing.T) {
 	var offsets [9]types.Pointf
 	var paths serverAIPaths
-	paths.mapIndexGen = 22
+	paths.grid.SetGen(22)
 	obj := Object{ObjClass: 8, CollideP1: types.Pointf{X: 23, Y: 46}, CollideP2: types.Pointf{X: 46, Y: 46}}
 	obj.Shape.Kind = 2
 	obj.Shape.Circle.R2 = 10000
