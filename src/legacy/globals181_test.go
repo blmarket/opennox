@@ -146,6 +146,20 @@ func TestItemProtectsChecksPolygons(t *testing.T) {
 				name[i] = uint8('a' + r.IntN(26))
 			}
 			name[n] = 0
+			// Zero the Scripts pointer slot of the polygon that NewPolygon will overwrite
+			// so its Go write barrier does not shade random bytes.
+			targetIdx := next.u32(0)
+			if targetIdx > 1 {
+				for i := uint32(1); i < targetIdx && i < 40; i++ {
+					if slots.u32(140*int(i)+84) == 0 {
+						targetIdx = i
+						break
+					}
+				}
+			}
+			if targetIdx < 40 {
+				slots.set32(140*int(targetIdx), 0)
+			}
 			p := ctest_sub_421230()
 			off := int32(uintptr(p)) - base
 			// (Of the names of the scripts, of 256 bytes, the test frees.)

@@ -56,7 +56,8 @@ func sub_4871C0(a1 *nox_audio_driver_t, a2 int32, a3 unsafe.Pointer) *nox_audio_
 	v4.field_20 = a1
 	a1.field_16++
 
-	*audioChannelSlot(a1, int(a2)) = v4
+	// (As a word: signed index can point outside channels[] into non-pointer fields.)
+	*(*uintptr)(unsafe.Pointer(audioChannelSlot(a1, int(a2)))) = uintptr(unsafe.Pointer(v4))
 	(*audioChanVtable240)(p).VoiceVtable = def.VoiceVtable
 	ch := (*AudioChannel)(p)
 	nox_common_list_clear_425760((*nox_list_item_t)(unsafe.Pointer(&ch.field_200)))

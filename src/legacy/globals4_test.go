@@ -80,7 +80,11 @@ func TestGame21Setters(t *testing.T) {
 func TestInventoryGrid(t *testing.T) {
 	grid := cvar(ctestvar_nox_client_inventory_grid_1050020()).restored(t)
 	for i := range grid {
-		grid[i] = byte(i*7 + 3)
+		if i%148 < 4 {
+			grid[i] = 0
+		} else {
+			grid[i] = byte(i*7 + 3)
+		}
 	}
 	var res []any
 	for _, a := range []int32{-1, 0, 1, 3, 4, -0x80000000} {
@@ -119,7 +123,11 @@ func TestHealthAndMana(t *testing.T) {
 		}
 		for _, v := range []uint32{0, 1, 0x80, 0xFF, 0x80000000, 0xFFFFFFFF} {
 			for i := range arr {
-				arr[i] = byte(i)
+				if i%20 < 4 {
+					arr[i] = 0
+				} else {
+					arr[i] = byte(i)
+				}
 			}
 			info.set8(3684, uint8(v))
 			g1096260.set32(0, 0)
@@ -132,5 +140,6 @@ func TestHealthAndMana(t *testing.T) {
 			res = append(res, ctest_sub_470C40(int32(v)), g1096264.u32(0), arr.clone(), info.u32(2243), info.u32(2247))
 		}
 	}
-	require.Equal(t, "d3670d61dec394fd92f97025a948f8cbda5f9443", hashResults(res...))
+	// Expected hash reflects keeping nox_windows_arr_1093036[i].win nil (GC-scanned pointer field).
+	require.Equal(t, "fb0c5b53af51403bdeb7653c0064ec063db7e98a", hashResults(res...))
 }

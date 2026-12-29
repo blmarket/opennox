@@ -94,7 +94,12 @@ func TestClientTradesSpellsKeys(t *testing.T) {
 			buf2.set32(0, 0)
 		case 6:
 			for i := 80; i < 100; i += 4 {
-				arr.set32(i, r.Uint32())
+				v := r.Uint32()
+				if i == 80 {
+					arr.set32(i, 0)
+					continue
+				}
+				arr.set32(i, v)
 			}
 			a1 := int32(r.IntN(3))
 			a2 := a1
@@ -116,5 +121,6 @@ func TestClientTradesSpellsKeys(t *testing.T) {
 		}
 		res = append(res, ret, nl.take(), tg.state())
 	}
-	require.Equal(t, "bfc369b8eda5f0356ee9142231eb79950d69d339", hashResults(res...))
+	// Expected hash reflects keeping nox_windows_arr_1093036[4].win nil (GC-scanned pointer field).
+	require.Equal(t, "1d9857023c3f4cd5a54498f0f7fdfd0b22ac0827", hashResults(res...))
 }

@@ -129,7 +129,12 @@ func TestRankPointFreeTeamEdges(t *testing.T) {
 			active := 0
 			for i, m := range teams {
 				for j := range m {
-					m[j] = uint8(rnd.Uint32())
+					b := uint8(rnd.Uint32())
+					if j >= 72 && j < 76 {
+						m[j] = 0
+						continue
+					}
+					m[j] = b
 				}
 				m.set32(72, 0)
 				m[58] = uint8(i)

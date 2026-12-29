@@ -84,6 +84,10 @@ func TestMapNamesResets(t *testing.T) {
 				items[i].set32(496, unit.u32(504))
 				unit.setPtr(504, items[i])
 			}
+			// Zero Go pointer fields that sub_4EF660 clears via typed writes (Field29 at 116..131, Field77 at 308..311)
+			// so Go write barriers do not shade random bytes.
+			clear(ud[116:132])
+			clear(ud[308:312])
 			v := ctest_sub_4EF660(unit.ptr(0))
 			ret = []any{v == pi.addr(0), ud.clone()[:276], ud.clone()[280:], pi.clone(), unit.u32(520)}
 		}

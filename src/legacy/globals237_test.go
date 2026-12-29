@@ -103,7 +103,12 @@ func TestHealthBarsSummonsAlloc(t *testing.T) {
 		switch rnd.IntN(4) {
 		case 0, 1:
 			for i := range arr {
-				arr[i] = uint8(rnd.Uint32())
+				v := uint8(rnd.Uint32())
+				if i%20 < 4 {
+					arr[i] = 0
+					continue
+				}
+				arr[i] = v
 			}
 			ind := []int{0, 0, 1, 1, 2, 3, 6, rnd.IntN(7)}[rnd.IntN(8)]
 			win.set32(32, uint32(ind))
@@ -167,5 +172,6 @@ func TestHealthBarsSummonsAlloc(t *testing.T) {
 		}
 		res = append(res, ret, calls, *r.data)
 	}
-	require.Equal(t, "08653e2c937b429cc5189f33218ee180191950d3", hashResults(res...))
+	// Expected hash reflects keeping nox_windows_arr_1093036[i].win nil (GC-scanned pointer field).
+	require.Equal(t, "9c237250402593b644453bfcb3e729d83d1b8e1a", hashResults(res...))
 }

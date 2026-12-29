@@ -226,7 +226,8 @@ func TestSpellMasksCtfBallsAmountInit(t *testing.T) {
 			for _, v := range amountVals {
 				v.set32(0, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
 			}
-			dialog.set32(0, r.Uint32())
+			_ = r.Uint32()
+			dialog.set32(0, 0)
 			width.set32(0, uint32(r.IntN(2000)))
 			height.set32(0, uint32(r.IntN(2000)))
 			it := newCmem(t, 304)

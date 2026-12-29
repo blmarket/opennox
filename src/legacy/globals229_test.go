@@ -145,7 +145,12 @@ func TestTeamsByNetCodesSends(t *testing.T) {
 			setGameFlags(t, noxflags.GameFlag([]uint32{1, 1, 0x201, 0x200, 0, r.Uint32()}[r.IntN(6)]))
 			for i, m := range teams {
 				for j := range m {
-					m[j] = uint8(r.Uint32())
+					b := uint8(r.Uint32())
+					if j >= 72 && j < 76 {
+						m[j] = 0
+						continue
+					}
+					m[j] = b
 				}
 				n := r.IntN(22)
 				for k := 0; k < 22; k++ {

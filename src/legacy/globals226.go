@@ -67,7 +67,8 @@ func sub_4872C0(lpMem *nox_audio_channel_t) {
 	sub_487910(int32(uintptr(unsafe.Pointer(lpMem))), -1)
 	ccall.CallVoidPtr((*audioDriverVtable)(lpMem.field_20.field_12).Free, unsafe.Pointer(lpMem))
 
-	*audioChannelSlot(lpMem.field_20, int(int32(lpMem.field_24))) = nil
+	// (As a word: signed index can point outside channels[] into non-pointer fields.)
+	*(*uintptr)(unsafe.Pointer(audioChannelSlot(lpMem.field_20, int(int32(lpMem.field_24))))) = 0
 	v1 := lpMem.field_20
 	v2 := int32(v1.field_16 - 1)
 	v1.field_16 = uint32(v2)

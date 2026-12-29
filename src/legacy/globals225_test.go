@@ -160,7 +160,8 @@ func TestClientWallsWeaponsTeamsBubbles(t *testing.T) {
 					continue
 				}
 				cell := grid[148*c:]
-				cell.set32(0, r.Uint32())
+				// Keep non-dereferenced sentinel < minLegalPointer (4096) so GC root scanning ignores field_0.
+				cell.set32(0, r.Uint32()&0xFFF)
 				n := r.IntN(4)
 				cell.set8(140, uint8(n))
 				for k := 0; k < n; k++ {
@@ -246,5 +247,6 @@ func TestClientWallsWeaponsTeamsBubbles(t *testing.T) {
 		}
 		res = append(res, ret, calls)
 	}
-	require.Equal(t, "32366edf335714d96d1cfed3386319942d127448", hashResults(res...))
+	// Expected hash reflects masking inventory grid field_0 sentinel to < 4096 (GC-scanned pointer field).
+	require.Equal(t, "f3ab5000437b88c4f26168e556c6c94943861080", hashResults(res...))
 }

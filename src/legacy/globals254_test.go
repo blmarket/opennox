@@ -301,7 +301,12 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 			if ind < 176 {
 				lo, hi = max(0, 60*(int(ind)-1)), min(len(defs), 60*(int(ind)+2))
 				for i := lo; i < hi; i++ {
-					defs[i] = uint8(r.Uint32())
+					b := uint8(r.Uint32())
+					if off := i % 60; off >= 32 && off < 36 {
+						defs[i] = 0
+						continue
+					}
+					defs[i] = b
 				}
 			}
 			before := defs.clone()
@@ -478,5 +483,6 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 		}
 		res = append(res, []uint8{mmTile[0], mmCond[0], mmVec[0], mmFloor[0], mmEdge[0]})
 	}
-	require.Equal(t, "62fe3c67536ab1096842d699ee2eada73b78d111", hashResults(res...))
+	// Expected hash reflects keeping nox_tile_defs_arr[i].data_32 nil (GC-scanned pointer field).
+	require.Equal(t, "805e16b8c390934a7538e1132a6e6c00a15e2fc7", hashResults(res...))
 }

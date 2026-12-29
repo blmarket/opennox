@@ -107,7 +107,12 @@ func TestHealthManaColorsMaterials(t *testing.T) {
 		case 0:
 			for _, m := range []cmem{red, darkRed, green, darkGreen, arr, vals} {
 				for i := range m {
-					m[i] = uint8(rnd.Uint32())
+					v := uint8(rnd.Uint32())
+					if &m[0] == &arr[0] && i%20 < 4 {
+						m[i] = 0
+						continue
+					}
+					m[i] = v
 				}
 			}
 			v := ctest_nox_xxx_guiHealthManaColorInit_470B00()
@@ -121,5 +126,6 @@ func TestHealthManaColorsMaterials(t *testing.T) {
 		}
 		res = append(res, ret, *r.data)
 	}
-	require.Equal(t, "1598abc3afc4fb1c558c42ff58e8600e9497a7d3", hashResults(res...))
+	// Expected hash reflects keeping nox_windows_arr_1093036[i].win nil (GC-scanned pointer field).
+	require.Equal(t, "1fa9e0a2dbf686e650273b10dc6ac14bc5a02af4", hashResults(res...))
 }

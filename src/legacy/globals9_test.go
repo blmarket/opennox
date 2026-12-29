@@ -84,12 +84,20 @@ func TestSecretWallByID(t *testing.T) {
 func TestInventoryAndNames(t *testing.T) {
 	grid := cvar(ctestvar_nox_client_inventory_grid_1050020()).restored(t)
 	for i := range grid {
-		grid[i] = byte(i * 7)
+		if i%148 < 4 {
+			grid[i] = 0
+		} else {
+			grid[i] = byte(i * 7)
+		}
 	}
 	var res []any
 	res = append(res, ctest_sub_41B3B0())
 	for i := range grid {
-		grid[i] = 0xFF
+		if i%148 < 4 {
+			grid[i] = 0
+		} else {
+			grid[i] = 0xFF
+		}
 	}
 	res = append(res, ctest_sub_41B3B0())
 

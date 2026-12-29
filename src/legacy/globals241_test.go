@@ -179,7 +179,12 @@ func TestTeamCountsSeenDrawablesBallWindow(t *testing.T) {
 		// the units and the drawables, and others).
 		for i, m := range teams {
 			for j := range m {
-				m[j] = uint8(r.Uint32())
+				b := uint8(r.Uint32())
+				if j >= 72 && j < 76 {
+					m[j] = 0
+					continue
+				}
+				m[j] = b
 			}
 			n := r.IntN(22)
 			for k := 0; k < 22; k++ {
