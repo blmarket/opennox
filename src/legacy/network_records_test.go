@@ -56,11 +56,8 @@ func TestFixedPacketRecords(t *testing.T) {
 	score.Players[5].Value.set(0x87654321)
 	require.EqualValues(t, 90, unsafe.Sizeof(score))
 	require.Equal(t, [90]byte{240, 12, 52, 18, 1, 76: 1, 78: 2, 80: 3, 82: 4, 84: 5, 86: 0x21, 0x43, 0x65, 0x87}, *(*[90]byte)(unsafe.Pointer(&score)))
-	height := unitHeightPacket{Op: 159, Z: 1, Velocity: 2, Field5: 3}
-	height.Unit.set(0x1234)
-	require.EqualValues(t, 6, unsafe.Sizeof(height))
-	require.Equal(t, [6]byte{159, 52, 18, 1, 2, 3}, *(*[6]byte)(unsafe.Pointer(&height)))
-	unit := unitPacket{Op: 46, Unit: height.Unit}
+	unit := unitPacket{Op: 46}
+	unit.Unit.set(0x1234)
 	require.EqualValues(t, 3, unsafe.Sizeof(unit))
 	require.Equal(t, [3]byte{46, 52, 18}, *(*[3]byte)(unsafe.Pointer(&unit)))
 	for _, i := range []byte{1, 2} {

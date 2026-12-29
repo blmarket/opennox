@@ -142,3 +142,22 @@ func TestTradeOfferTotalAndLookup(t *testing.T) {
 	s.DetachPlayer(p1)
 	require.Nil(t, p1.FindShopTradeItem(11))
 }
+
+func TestTradeCanAddOffer(t *testing.T) {
+	var offer *TradeItem
+	candidate := &Object{TypeInd: 5}
+	require.True(t, offer.CanAddOffer(candidate))
+	for _, id := range []uint16{1, 2, 2, 3} {
+		offer = &TradeItem{Item: &Object{TypeInd: id}, Next: offer}
+	}
+	require.True(t, offer.CanAddOffer(candidate))
+	offer = &TradeItem{Item: &Object{TypeInd: 4}, Next: offer}
+	require.False(t, offer.CanAddOffer(candidate))
+	candidate.TypeInd = 2
+	require.True(t, offer.CanAddOffer(candidate))
+	for _, class := range []object.Class{object.ClassWand, object.ClassArmor, object.ClassWeapon, object.ClassFlag} {
+		candidate.ObjClass = class
+		require.False(t, offer.CanAddOffer(candidate), class)
+		require.True(t, offer.Next.CanAddOffer(candidate), class)
+	}
+}

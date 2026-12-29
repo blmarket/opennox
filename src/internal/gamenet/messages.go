@@ -96,6 +96,13 @@ func EncodeSpriteState(op byte, unit uint16, state byte) [4]byte {
 	return b
 }
 
+// EncodeUnitHeight encodes the extended height update for a unit.
+func EncodeUnitHeight(unit uint16, z, velocity, field5 byte) [6]byte {
+	b := [6]byte{byte(netmsg.MSG_FX_DELTAZ_SPELL_START), 0, 0, z, velocity, field5}
+	binary.LittleEndian.PutUint16(b[1:3], unit)
+	return b
+}
+
 // DecodeDialog reads the first open-dialog message in a packet stream.
 func DecodeDialog(b []byte) (Dialog, bool) {
 	if len(b) < DialogSize || b[0] != byte(netmsg.MSG_DIALOG) || b[1] != DialogOpen {

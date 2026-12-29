@@ -4,6 +4,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -79,7 +80,7 @@ func nox_client_wndQuestBriefProc_44E630(a1, a2, a3, a4 int32) int32 {
 		if dword_5d4594_831220 != 0 {
 			if dword_5d4594_831220 == 255 {
 				nox_gameDisableMapDraw_5d4594_2650672 = 0
-				v2 := nox_client_getIntroScreenDuration_44E3B0()
+				v2 := client.IntroScreenDuration()
 				g320_fade_in_44E320(int32(v2))
 				nox_gameDisableMapDraw_5d4594_2650672 = 1
 			}
@@ -118,7 +119,7 @@ func sub_44E6F0(a1 *uint32, xLeft int32) int32 {
 	if int64(math.Float32frombits(uint32(dword_5d4594_831276))) <= int64(*memmap.PtrInt32(0x5D4594, 831280)) &&
 		dword_5d4594_831244 == 1 &&
 		sub_44D930() == 0 &&
-		(uint64(nox_platform_get_ticks())-*memmap.PtrUint64(0x5D4594, 831292)) > uint64(int64(nox_client_getBriefDuration())) &&
+		(uint64(nox_platform_get_ticks())-*memmap.PtrUint64(0x5D4594, 831292)) > uint64(client.BriefingDurationMS()) &&
 		(*memmap.PtrUint32(0x5D4594, 832488) == 1 || (*memmap.PtrUint8(0x5D4594, 832472)&5) == 0) {
 		if (*memmap.PtrUint8(0x5D4594, 832472)&2) != 0 && dword_5d4594_832480 != 0 {
 			nox_xxx_clientPlaySoundSpecial_452D80(582, 100)
@@ -126,7 +127,7 @@ func sub_44E6F0(a1 *uint32, xLeft int32) int32 {
 		sub_450580()
 		if dword_5d4594_831220 != 0 {
 			nox_gameDisableMapDraw_5d4594_2650672 = 0
-			v3 := nox_client_getIntroScreenDuration_44E3B0()
+			v3 := client.IntroScreenDuration()
 			g320_fade_in_44E320(int32(v3))
 			nox_gameDisableMapDraw_5d4594_2650672 = 1
 		} else if dword_5d4594_831256 == 0 {
@@ -263,7 +264,7 @@ func nox_client_lockScreenBriefing_450160(a1 int32, a2 int32, a3 int8) int32 {
 	sub_43DD70(int(v6), 50)
 	*memmap.PtrUint64(0x5D4594, 831292) = uint64(nox_platform_get_ticks())
 	*memmap.PtrUint32(0x5D4594, 831248) = 0
-	v12 := nox_client_getIntroScreenDuration_44E3B0()
+	v12 := client.IntroScreenDuration()
 	g320_fade_out_gmcap(int32(v12))
 	result := int32(dword_5d4594_831224)
 	if dword_5d4594_831224 != 0 {

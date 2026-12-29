@@ -147,3 +147,10 @@ func TestInvalidExtension(t *testing.T) {
 		}
 	}
 }
+
+func TestEncodeUnitHeight(t *testing.T) {
+	want := [6]byte{0x9f, 0x34, 0x12, 1, 2, 3}
+	if got := EncodeUnitHeight(0x1234, 1, 2, 3); got != want {
+		t.Fatalf("got % x, want % x", got, want)
+	}
+}

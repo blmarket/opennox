@@ -17,8 +17,6 @@ func init() {
 	legacy.Nox_thing_debug_draw = nox_thing_debug_draw
 	legacy.Sub_4E8290 = sub_4E8290
 	legacy.Nox_client_parseConfigHotkeysLine_42CF50 = nox_client_parseConfigHotkeysLine_42CF50
-	legacy.Nox_client_getIntroScreenDuration_44E3B0 = nox_client_getIntroScreenDuration_44E3B0
-	legacy.Nox_client_getBriefDuration = nox_client_getBriefDuration
 	legacy.Nox_game_exit_xxx2 = nox_game_exit_xxx2
 	legacy.Sub_470510 = sub_470510
 	legacy.Sub_4703F0 = sub_4703F0

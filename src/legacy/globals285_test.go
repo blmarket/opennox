@@ -230,64 +230,34 @@ func TestSmallLegacyFiles285(t *testing.T) {
 
 	// ---- 2. server__system__trade.c ----
 	{
-		// sub_50FD60: offer slot limit logic (max 4 distinct types)
-		itemAMem := newCmem(t, 64)
-		itemA := itemAMem.ptr(0)
-		itemBMem := newCmem(t, 64)
-		itemB := itemBMem.ptr(0)
-		itemCMem := newCmem(t, 64)
-		itemC := itemCMem.ptr(0)
-		itemDMem := newCmem(t, 64)
-		itemD := itemDMem.ptr(0)
-		itemEMem := newCmem(t, 64)
-		itemE := itemEMem.ptr(0)
-
-		itemAMem.set16(4, 10)
-		itemBMem.set16(4, 20)
-		itemCMem.set16(4, 30)
-		itemDMem.set16(4, 40)
-		itemEMem.set16(4, 50)
-
-		// Build 4-node linked list of nox_trade_item_t (item at 0, cost at 4, next at 8, prev at 12)
-		n1Mem := newCmem(t, 32)
-		n1 := n1Mem.ptr(0)
-		n2Mem := newCmem(t, 32)
-		n2 := n2Mem.ptr(0)
-		n3Mem := newCmem(t, 32)
-		n3 := n3Mem.ptr(0)
-		n4 := ctest285Malloc(32)
-
-		defer ctest285Free(n4)
-		*(*uint32)(n1) = uint32(uintptr(itemA))
-		n1Mem.set32(8, uint32(uintptr(n2)))
-		*(*uint32)(n2) = uint32(uintptr(itemB))
-		n2Mem.set32(8, uint32(uintptr(n3)))
-		*(*uint32)(n3) = uint32(uintptr(itemC))
-		n3Mem.set32(8, uint32(uintptr(n4)))
-		*(*uint32)(n4) = uint32(uintptr(itemD))
-
-		rEmpty := ctest_sub_50FD60(nil, int32(uintptr(itemE)))
-		rFullNew := ctest_sub_50FD60(n1, int32(uintptr(itemE)))
-		rFullMatch := ctest_sub_50FD60(n1, int32(uintptr(itemB)))
-		itemBMem.set32(8, 0x1000) // non-stackable flag
-		rFullNoStack := ctest_sub_50FD60(n1, int32(uintptr(itemB)))
-		n3Mem.set32(8, 0) // 3 items only
-		r3New := ctest_sub_50FD60(n1, int32(uintptr(itemE)))
-		add("trade_50FD60", rEmpty, rFullNew, rFullMatch, rFullNoStack, r3New)
-
-		// nox_xxx_tradeP2PAddOffer2_50F820_trade (player mismatch & full offer rejection)
 		*memmap.PtrUint32(0x5D4594, 2386516) = 99
-		sessMem := newCmem(t, 128)
-		sess := sessMem.ptr(0)
-
-		sessMem.set32(0, 0x1111) // player1
-		sessMem.set32(4, 0x2222) // player2
-		n3Mem.set32(8, uint32(uintptr(n4)))
-		sessMem.set32(24, uint32(uintptr(n1))) // offer1
-		sessMem.set32(28, uint32(uintptr(n1))) // offer2
-		rBadPl := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x3333, itemE)
-		rFull1 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x1111, itemE)
-		rFull2 := ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, 0x2222, itemE)
+		players, freePlayers := alloc.New([2]server.Object{})
+		defer freePlayers()
+		items, freeItems := alloc.New([5]server.Object{})
+		defer freeItems()
+		offer, freeOffer := alloc.New([4]server.TradeItem{})
+		defer freeOffer()
+		for i := range items {
+			items[i].TypeInd = uint16(i + 1)
+		}
+		for i := range offer {
+			offer[i].Item = &items[i]
+			if i > 0 {
+				offer[i-1].Next = &offer[i]
+			}
+		}
+		trade, freeTrade := alloc.New(server.TradeSession{
+			Player1: &players[0], Player2: &players[1],
+			Offer1: &offer[0], Offer2: &offer[0],
+		})
+		defer freeTrade()
+		sess := unsafe.Pointer(trade)
+		addOffer := func(player *server.Object) int32 {
+			return ctest_nox_xxx_tradeP2PAddOffer2_50F820_trade(sess, int32(uintptr(player.CObj())), items[4].CObj())
+		}
+		rBadPl := addOffer(&items[0])
+		rFull1 := addOffer(trade.Player1)
+		rFull2 := addOffer(trade.Player2)
 		add("trade_AddOffer2", rBadPl, rFull1, rFull2)
 
 		// sub_5100C0_trade & sub_510640_trade with empty shop_items
@@ -357,7 +327,7 @@ func TestSmallLegacyFiles285(t *testing.T) {
 
 	got := hex.EncodeToString(h.Sum(nil))
 	t.Logf("hash=%s", got)
-	const want = "0ee8bbd84d11d5b182cc281aa1a5f440c0c48321"
+	const want = "8065337857e494f3a37c0a7006c356f87ddd4398"
 	if got != want {
 		t.Fatalf("hash mismatch: got %s, want %s", got, want)
 	}

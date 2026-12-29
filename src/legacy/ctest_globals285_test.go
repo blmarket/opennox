@@ -18,9 +18,6 @@ func ctest_sub_543110(path *int8, a2 unsafe.Pointer) int32 {
 }
 
 // server__system__trade.c
-func ctest_sub_50FD60(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_50FD60((*nox_trade_item_t)(a1), a2)
-}
 func ctest_nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_servShopStart_50EF10_trade(a1, a2))
 }

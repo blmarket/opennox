@@ -987,7 +987,7 @@ func nox_savegame_sub_46CBD0() {
 func sub_4505B0() {
 	sub_450580()
 	legacy.Set_nox_gameDisableMapDraw_5d4594_2650672(0)
-	v0 := int(nox_client_getIntroScreenDuration_44E3B0())
+	v0 := client.IntroScreenDuration()
 	noxClient.r.FadeInScreen(v0, true, sub_44E320)
 	legacy.Set_nox_gameDisableMapDraw_5d4594_2650672(1)
 }

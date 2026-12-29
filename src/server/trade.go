@@ -1,6 +1,7 @@
 package server
 
 import (
+	"slices"
 	"unsafe"
 
 	"github.com/opennox/libs/object"
@@ -69,6 +70,26 @@ func (s *TradeSession) OfferTotal(player *Object) uint32 {
 		res += it.Cost
 	}
 	return res
+}
+
+// CanAddOffer reports whether the offer has room for obj or can stack it
+// with an existing item of the same type.
+func (it *TradeItem) CanAddOffer(obj *Object) bool {
+	var types [4]uint16
+	n := 0
+	for ; it != nil; it = it.Next {
+		id := it.Item.TypeInd
+		if id == 0 || slices.Contains(types[:n], id) {
+			continue
+		}
+		types[n] = id
+		n++
+		if n == len(types) {
+			const nonStackable = object.ClassWand | object.ClassWeapon | object.ClassArmor | object.ClassFlag
+			return slices.Contains(types[:], obj.TypeInd) && !obj.Class().HasAny(nonStackable)
+		}
+	}
+	return true
 }
 
 // FindByNetCode returns the first trade item in the linked list whose underlying object has netCode.

@@ -368,42 +368,6 @@ func sub_50F1A0(a1 int32, a2 *nox_trade_session_t) int32 {
 	return nox_xxx_netSendPacket1_4E5390(plIdx, int32(uintptr(unsafe.Pointer(pkt))), int32(unsafe.Sizeof(*pkt)), 0, 1)
 }
 
-func sub_50FD60(a1 *nox_trade_item_t, a2 int32) int32 {
-	var v12 [4]int32
-	var v13 [4]int32
-	v3 := uint32(0)
-	for v2 := a1; v2 != nil; v2 = v2.next {
-		v5 := int32(asObjectS(v2.item).TypeInd)
-		found := false
-		for v4 := uint32(0); v4 < 4; v4++ {
-			if v13[v4] == v5 {
-				v12[v4]++
-				found = true
-				break
-			}
-		}
-		if !found {
-			v13[v3] = v5
-			v12[v3]++
-			v3++
-		}
-	}
-	if v3 == 0 {
-		return 1
-	}
-	a2obj := objAt285(uint32(a2))
-	v9 := int32(a2obj.TypeInd)
-	for v8 := uint32(0); v8 < v3; v8++ {
-		if v13[v8] == v9 && (uint32(a2obj.Class())&0x13001000) == 0 {
-			return 1
-		}
-	}
-	if v3 < 4 {
-		return 1
-	}
-	return 0
-}
-
 func nox_xxx_servShopStart_50EF10_trade(a1, a2 int32) *nox_trade_session_t {
 	a1obj := objAt285(uint32(a1))
 	a2obj := objAt285(uint32(a2))
@@ -490,18 +454,15 @@ func nox_xxx_tradeP2PAddOffer2_50F820_trade(a1 *nox_trade_session_t, a2 int32, p
 		*memmap.PtrUint32(0x5D4594, 2386516) = objectTypeIndByIDC((*int8)(unsafe.Pointer(cs)))
 		freeCS()
 	}
-	a3bits := int32(uintptr(p3))
-	if int32(a1.player1) == a2 {
-		if sub_50FD60(a1.offer1, a3bits) == 0 {
-			return 0
-		}
-	} else {
+	offer := a1.offer1
+	if int32(a1.player1) != a2 {
 		if int32(a1.player2) != a2 {
 			return 0
 		}
-		if sub_50FD60(a1.offer2, a3bits) == 0 {
-			return 0
-		}
+		offer = a1.offer2
+	}
+	if !(*server.TradeItem)(unsafe.Pointer(offer)).CanAddOffer(AsObjectP(p3)) {
+		return 0
 	}
 	v6 := (*nox_trade_item_t)(nox_alloc_class_new_obj_zero((*nox_alloc_class)(nox_alloc_tradeItems_2386496)))
 	if v6 != nil {

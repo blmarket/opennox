@@ -55,14 +55,10 @@ func nox_xxx_playerIncrementElimDeath_4D8D40(a1 int32) {
 func nox_xxx_netReportUnitHeight_4D9020(a1 int32, a2p *nox_object_t) int32 {
 	obj := asObjectS(a2p)
 	if (byte(obj.Field5) & 0x20) != 0 {
-		v15, freeV15 := alloc.New(unitHeightPacket{})
-		defer freeV15()
-		v15.Op = 0x9F // -97
-		v15.Unit.set(uint16(obj.NetCode))
-		v15.Z = uint8(int64(obj.ZVal))
-		v15.Velocity = uint8(int64(obj.Field27))
-		v15.Field5 = uint8(int64(math.Float32frombits(obj.Field29)))
-		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*uint8)(unsafe.Pointer(v15)), 6))
+		pkt, freePkt := alloc.New(gamenet.EncodeUnitHeight(uint16(obj.NetCode),
+			byte(int64(obj.ZVal)), byte(int64(obj.Field27)), byte(int64(math.Float32frombits(obj.Field29)))))
+		defer freePkt()
+		return int32(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, &pkt[0], len(pkt)))
 	}
 	pkt, freePkt := alloc.New([4]byte{})
 	defer freePkt()

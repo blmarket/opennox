@@ -56,12 +56,6 @@ type scorePacket struct {
 	Players        [6]scoreEntry
 }
 
-type unitHeightPacket struct {
-	Op                  byte
-	Unit                wireUint16
-	Z, Velocity, Field5 byte
-}
-
 type unitPacket struct {
 	Op   byte
 	Unit wireUint16

@@ -8,23 +8,13 @@ import (
 )
 
 var (
-	Nox_client_getIntroScreenDuration_44E3B0 func() int
-	Nox_client_getBriefDuration              func() int
-	Nox_game_exit_xxx2                       func()
-	Sub_470510                               func()
-	Sub_4703F0                               func()
-	Nox_xxx_cliDrawConnectedLoop_43B360      func() int
-	Nox_client_guiXxxDestroy_4A24A0          func() int
-	Nox_client_quit_4460C0                   func()
+	Nox_game_exit_xxx2                  func()
+	Sub_470510                          func()
+	Sub_4703F0                          func()
+	Nox_xxx_cliDrawConnectedLoop_43B360 func() int
+	Nox_client_guiXxxDestroy_4A24A0     func() int
+	Nox_client_quit_4460C0              func()
 )
-
-func nox_client_getIntroScreenDuration_44E3B0() int {
-	return Nox_client_getIntroScreenDuration_44E3B0()
-}
-
-func nox_client_getBriefDuration() int {
-	return Nox_client_getBriefDuration()
-}
 
 func nox_game_SetCliDrawFunc(fnc unsafe.Pointer) {
 	if fnc == nil {

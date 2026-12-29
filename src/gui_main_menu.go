@@ -132,7 +132,7 @@ func sub_44E320() {
 		legacy.Nox_client_lockScreenBriefing_450160(254, 1, 2)
 		return
 	}
-	v0 := int(nox_client_getIntroScreenDuration_44E3B0())
+	v0 := client.IntroScreenDuration()
 	c.r.FadeOutScreen(v0, true, func() {
 		sub_450580()
 		legacy.Set_dword_5d4594_831260(0)

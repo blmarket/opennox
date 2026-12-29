@@ -12,7 +12,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/datapath"
-	"github.com/opennox/libs/env"
 	"github.com/opennox/libs/log"
 
 	"github.com/opennox/opennox/v1/client/gui"
@@ -38,22 +37,6 @@ var (
 	useFrameLimit           = true
 	mainloopHook            func()
 )
-
-func nox_client_getIntroScreenDuration_44E3B0() int {
-	if isE2EFast() {
-		return 10
-	}
-	return 25
-}
-
-func nox_client_getBriefDuration() int {
-	if isE2EFast() {
-		return 10
-	} else if env.IsDevMode() {
-		return 3000
-	}
-	return 15000
-}
 
 func nox_xxx_setContinueMenuOrHost_43DDD0(v int) {
 	if debugMainloop {

@@ -5,12 +5,13 @@ import (
 
 	"github.com/opennox/libs/env"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/sound"
 )
 
 func init() {
-	if env.IsDevMode() || isE2EFast() {
+	if env.IsDevMode() || client.IsE2EFast() {
 		gui.AnimSpeed = 5
 	}
 }

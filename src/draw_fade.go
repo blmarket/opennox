@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/libs/env"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/legacy"
 )
@@ -45,7 +46,7 @@ func nox_xxx_cliPlayMapIntro_44E0B0(menu int) {
 }
 
 func getFadeDuration() int {
-	if isE2EFast() {
+	if client.IsE2EFast() {
 		return 10
 	} else if env.IsDevMode() {
 		return 5
