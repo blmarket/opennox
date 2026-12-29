@@ -688,6 +688,13 @@ func nox_xxx_windowSelCharProc_4A5710(a1 *gui.Window, e gui.WindowEvent) gui.Win
 		winCharList.Func94(ev2)
 		winCharListNames.Func94(ev2)
 		winCharListStyle.Func94(ev2)
+		// Wheel input scrolls the source by a whole row. Selecting the same
+		// partially visible row in the other column may leave it one row behind.
+		if e.Win == winCharListNames || e.Win == winCharListStyle {
+			top := (*gui.ScrollListBoxData)(e.Win.WidgetData).Field_13_1
+			(*gui.ScrollListBoxData)(winCharListNames.WidgetData).Field_13_1 = top
+			(*gui.ScrollListBoxData)(winCharListStyle.WidgetData).Field_13_1 = top
+		}
 		return nil
 	case *WindowEvent0x4007:
 		switch e.Win.ID() {
