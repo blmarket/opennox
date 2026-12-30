@@ -529,8 +529,6 @@ func g338_xfer_mongen() uint32       { return uint32(uintptr(cptr_nox_xxx_XFerMo
 func g338_call_death_cb(fn unsafe.Pointer, a1 *uint32) {
 	ccall.CallVoidPtr(fn, unsafe.Pointer(a1))
 }
-func g340_fn_4FAB20() uint32         { return uint32(uintptr(cptr_nox_xxx_updatePlayerMonsterBot_4FAB20)) }
-func g340_fn_4F8100() unsafe.Pointer { return cptr_nox_xxx_updatePlayer_4F8100 }
 func g340_fn_4E8340() unsafe.Pointer { return cptr_nox_xxx_fnFindCloseDoors_4E8340 }
 func g340_call_v5(fn uint32, a, b, c, d, e int32) {
 	ccall.CallVoidInt5(intPtr(int32(fn)), int(a), int(b), int(c), int(d), int(e))

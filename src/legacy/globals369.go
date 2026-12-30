@@ -141,7 +141,7 @@ func launchCleanseFlame(source, flame *nox_object_t) {
 	AsObjectP(p).Field34 = gameFrame() + uint32(nox_common_randomInt_415FA0(3*fps, 6*fps))
 	AsObjectP(p).Pos39.X = start.X
 	AsObjectP(p).Pos39.Y = start.Y
-	AsObjectP(p).Update = cptr_nox_xxx_updateFlameCleanse_53D510
+	AsObjectP(p).Update = updateFuncFlameCleanse
 	nox_xxx_unitAddToUpdatable_4DA8D0(flame)
 	AsObjectP(p).Float28 = 0
 	AsObjectP(p).ObjClass = object.Class(uint32(AsObjectP(p).ObjClass) | 0x40000000)

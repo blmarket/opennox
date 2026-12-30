@@ -253,7 +253,7 @@ func nox_xxx_updatePlayerMonsterBot_4FAB20(a1 *uint32) int32 {
 	if ud.Bot == nil {
 		nox_xxx_playerBotCreate_4FA700((*nox_object_t)(unsafe.Pointer(a1)))
 		if ud.Bot == nil {
-			obj.Update = unsafe.Pointer(cptr_nox_xxx_updatePlayer_4F8100)
+			obj.Update = updateFuncPlayer
 			return 0
 		}
 	}

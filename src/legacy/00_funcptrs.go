@@ -161,7 +161,6 @@ var (
 	cptr_nox_xxx_XFerTransporter_4F5300                unsafe.Pointer
 	cptr_nox_xxx_XFerWeapon_4F64A0                     unsafe.Pointer
 	cptr_nox_xxx_XorEaxEaxSub_464BA0                   unsafe.Pointer
-	cptr_nox_xxx___mkgmtime_538280                     unsafe.Pointer
 	cptr_nox_xxx_attribContinualReplen_4E02C0          unsafe.Pointer
 	cptr_nox_xxx_blueFREffect_4E05F0                   unsafe.Pointer
 	cptr_nox_xxx_bookChildWndProcMB_45B360             unsafe.Pointer
@@ -324,7 +323,6 @@ var (
 	cptr_nox_xxx_manaBombBoom_5310C0                   unsafe.Pointer
 	cptr_nox_xxx_manaBomb_530F90                       unsafe.Pointer
 	cptr_nox_xxx_menuGameOnButton_445840               unsafe.Pointer
-	cptr_nox_xxx_meteorExplode_53D6E0                  unsafe.Pointer
 	cptr_nox_xxx_mobActionConfuse_545140               unsafe.Pointer
 	cptr_nox_xxx_mobActionDead1_544D80                 unsafe.Pointer
 	cptr_nox_xxx_mobActionDead2_544EC0                 unsafe.Pointer
@@ -406,7 +404,6 @@ var (
 	cptr_nox_xxx_spellEnergyBoltStop_52E820            unsafe.Pointer
 	cptr_nox_xxx_spellEnergyBoltTick_52E850            unsafe.Pointer
 	cptr_nox_xxx_spellFlyCollide_4E9500                unsafe.Pointer
-	cptr_nox_xxx_spellFlyUpdate_53B940                 unsafe.Pointer
 	cptr_nox_xxx_spellTagCreature_530160               unsafe.Pointer
 	cptr_nox_xxx_spellTurnUndeadCreate_531310          unsafe.Pointer
 	cptr_nox_xxx_spellTurnUndeadDelete_531420          unsafe.Pointer
@@ -444,8 +441,6 @@ var (
 	cptr_nox_xxx_unitNeedSync_4E44F0                   unsafe.Pointer
 	cptr_nox_xxx_unitSparkInit_4F0390                  unsafe.Pointer
 	cptr_nox_xxx_unitTriggerXfer_4F4E50                unsafe.Pointer
-	cptr_nox_xxx_unitUpdateMonster_50A5C0              unsafe.Pointer
-	cptr_nox_xxx_unitUpdateMover_54F740                unsafe.Pointer
 	cptr_nox_xxx_unitsHaveSameTeam_4EC520              unsafe.Pointer
 	cptr_nox_xxx_updDrawCloud_4CE1D0                   unsafe.Pointer
 	cptr_nox_xxx_updDrawColorlight_4CE390              unsafe.Pointer
@@ -460,57 +455,6 @@ var (
 	cptr_nox_xxx_updDrawTeleportWake_4CD8D0            unsafe.Pointer
 	cptr_nox_xxx_updDrawUndeadKiller_4CCCF0            unsafe.Pointer
 	cptr_nox_xxx_updDrawVortexSource_4CC950            unsafe.Pointer
-	cptr_nox_xxx_updateAntiSpellProj_53BB00            unsafe.Pointer
-	cptr_nox_xxx_updateArachnaphobia_53DA60            unsafe.Pointer
-	cptr_nox_xxx_updateBlackPowderBarrel_53C9A0        unsafe.Pointer
-	cptr_nox_xxx_updateBlackPowderBurn_53CCB0          unsafe.Pointer
-	cptr_nox_xxx_updateBlow_53C160                     unsafe.Pointer
-	cptr_nox_xxx_updateBreakAndRemove_53DC30           unsafe.Pointer
-	cptr_nox_xxx_updateBreak_53DB30                    unsafe.Pointer
-	cptr_nox_xxx_updateChakramInMotion_53DCC0          unsafe.Pointer
-	cptr_nox_xxx_updateCrown_53E1D0                    unsafe.Pointer
-	cptr_nox_xxx_updateDeathBallFragment_53D220        unsafe.Pointer
-	cptr_nox_xxx_updateDeathBall_53D080                unsafe.Pointer
-	cptr_nox_xxx_updateDoor_53AC50                     unsafe.Pointer
-	cptr_nox_xxx_updateElevatorShaft_53B380            unsafe.Pointer
-	cptr_nox_xxx_updateElevator_53B5D0                 unsafe.Pointer
-	cptr_nox_xxx_updateExpire_53DB00                   unsafe.Pointer
-	cptr_nox_xxx_updateFist_53D400                     unsafe.Pointer
-	cptr_nox_xxx_updateFlag_53DDF0                     unsafe.Pointer
-	cptr_nox_xxx_updateFlameCleanse_53D510             unsafe.Pointer
-	cptr_nox_xxx_updateGameBall_53DF40                 unsafe.Pointer
-	cptr_nox_xxx_updateHarpoon_54F380                  unsafe.Pointer
-	cptr_nox_xxx_updateInvisiblePentagram_53C0C0       unsafe.Pointer
-	cptr_nox_xxx_updateLifetime_53B8F0                 unsafe.Pointer
-	cptr_nox_xxx_updateMagicMissile_53BDA0             unsafe.Pointer
-	cptr_nox_xxx_updateMeteorShower_53D5A0             unsafe.Pointer
-	cptr_nox_xxx_updateMonsterGenerator_54E930         unsafe.Pointer
-	cptr_nox_xxx_updateMoonglow_53D270                 unsafe.Pointer
-	cptr_nox_xxx_updateObelisk_53C580                  unsafe.Pointer
-	cptr_nox_xxx_updateOneSecondDie_53CB60             unsafe.Pointer
-	cptr_nox_xxx_updateOpen_53DBB0                     unsafe.Pointer
-	cptr_nox_xxx_updatePhantomPlayer_53B860            unsafe.Pointer
-	cptr_nox_xxx_updatePixie_53CD20                    unsafe.Pointer
-	cptr_nox_xxx_updatePlayerMonsterBot_4FAB20         unsafe.Pointer
-	cptr_nox_xxx_updatePlayerObserver_4E62F0           unsafe.Pointer
-	cptr_nox_xxx_updatePlayer_4F8100                   unsafe.Pointer
-	cptr_nox_xxx_updateProjTrail_53AEC0                unsafe.Pointer
-	cptr_nox_xxx_updateProjectile_53AC10               unsafe.Pointer
-	cptr_nox_xxx_updatePush_53B030                     unsafe.Pointer
-	cptr_nox_xxx_updateSelfDestruct_53CC90             unsafe.Pointer
-	cptr_nox_xxx_updateSentryGlobe_510E60              unsafe.Pointer
-	cptr_nox_xxx_updateShootingTrap_54F9A0             unsafe.Pointer
-	cptr_nox_xxx_updateSmallToxicCloud_53D960          unsafe.Pointer
-	cptr_nox_xxx_updateSpark_53ADC0                    unsafe.Pointer
-	cptr_nox_xxx_updateSwitch_53B320                   unsafe.Pointer
-	cptr_nox_xxx_updateTelekinesis_53D330              unsafe.Pointer
-	cptr_nox_xxx_updateTeleportPentagram_53BEF0        unsafe.Pointer
-	cptr_nox_xxx_updateToggle_53B060                   unsafe.Pointer
-	cptr_nox_xxx_updateToxicCloud_53D850               unsafe.Pointer
-	cptr_nox_xxx_updateTrapDoor_53DE80                 unsafe.Pointer
-	cptr_nox_xxx_updateTrigger_53B1B0                  unsafe.Pointer
-	cptr_nox_xxx_updateUndeadKiller_53E190             unsafe.Pointer
-	cptr_nox_xxx_updateWaterBarrel_53CB90              unsafe.Pointer
 	cptr_nox_xxx_useAbilityReward_53FAE0               unsafe.Pointer
 	cptr_nox_xxx_useCast_53ED90                        unsafe.Pointer
 	cptr_nox_xxx_useCiderConfuse_53EF00                unsafe.Pointer
@@ -846,7 +790,6 @@ var (
 	cptr_sub_538510                                    unsafe.Pointer
 	cptr_sub_5386A0                                    unsafe.Pointer
 	cptr_sub_53A720                                    unsafe.Pointer
-	cptr_sub_53B300                                    unsafe.Pointer
 	cptr_sub_53BD10                                    unsafe.Pointer
 	cptr_sub_53C140                                    unsafe.Pointer
 	cptr_sub_53C240                                    unsafe.Pointer
@@ -1324,10 +1267,6 @@ func init() {
 	})
 	cptr_nox_xxx_XorEaxEaxSub_464BA0 = ccall.Register("nox_xxx_XorEaxEaxSub_464BA0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_XorEaxEaxSub_464BA0())
-	})
-	cptr_nox_xxx___mkgmtime_538280 = ccall.Register("nox_xxx___mkgmtime_538280", func(a *ccall.Args) ccall.Ret {
-		nox_xxx___mkgmtime_538280((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_attribContinualReplen_4E02C0 = ccall.Register("nox_xxx_attribContinualReplen_4E02C0", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_attribContinualReplen_4E02C0((*server.ModifierEff)(a.Ptr(0)), (*uint32)(a.Ptr(1)))
@@ -1882,10 +1821,6 @@ func init() {
 	cptr_nox_xxx_menuGameOnButton_445840 = ccall.Register("nox_xxx_menuGameOnButton_445840", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_menuGameOnButton_445840((*nox_window)(a.Ptr(0)), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
-	cptr_nox_xxx_meteorExplode_53D6E0 = ccall.Register("nox_xxx_meteorExplode_53D6E0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_meteorExplode_53D6E0(a.Int32(0))
-		return ccall.RetVoid()
-	})
 	cptr_nox_xxx_mobActionConfuse_545140 = ccall.Register("nox_xxx_mobActionConfuse_545140", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt8(nox_xxx_mobActionConfuse_545140(a.Int32(0)))
 	})
@@ -2142,10 +2077,6 @@ func init() {
 		nox_xxx_spellFlyCollide_4E9500(a.Int32(0), a.Int32(1), (*float32)(a.Ptr(2)))
 		return ccall.RetVoid()
 	})
-	cptr_nox_xxx_spellFlyUpdate_53B940 = ccall.Register("nox_xxx_spellFlyUpdate_53B940", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_spellFlyUpdate_53B940(a.Int32(0))
-		return ccall.RetVoid()
-	})
 	cptr_nox_xxx_spellTagCreature_530160 = ccall.Register("nox_xxx_spellTagCreature_530160", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_spellTagCreature_530160((*server.DurSpell)(a.Ptr(0))))
 	})
@@ -2266,14 +2197,6 @@ func init() {
 	cptr_nox_xxx_unitTriggerXfer_4F4E50 = ccall.Register("nox_xxx_unitTriggerXfer_4F4E50", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_unitTriggerXfer_4F4E50((*server.Object)(a.Ptr(0))))
 	})
-	cptr_nox_xxx_unitUpdateMonster_50A5C0 = ccall.Register("nox_xxx_unitUpdateMonster_50A5C0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_unitUpdateMonster_50A5C0((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_unitUpdateMover_54F740 = ccall.Register("nox_xxx_unitUpdateMover_54F740", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_unitUpdateMover_54F740(a.Int32(0))
-		return ccall.RetVoid()
-	})
 	cptr_nox_xxx_unitsHaveSameTeam_4EC520 = ccall.Register("nox_xxx_unitsHaveSameTeam_4EC520", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1))))
 	})
@@ -2316,192 +2239,6 @@ func init() {
 	})
 	cptr_nox_xxx_updDrawVortexSource_4CC950 = ccall.Register("nox_xxx_updDrawVortexSource_4CC950", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_updDrawVortexSource_4CC950(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
-	})
-	cptr_nox_xxx_updateAntiSpellProj_53BB00 = ccall.Register("nox_xxx_updateAntiSpellProj_53BB00", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateAntiSpellProj_53BB00(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateArachnaphobia_53DA60 = ccall.Register("nox_xxx_updateArachnaphobia_53DA60", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateArachnaphobia_53DA60((*int32)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateBlackPowderBarrel_53C9A0 = ccall.Register("nox_xxx_updateBlackPowderBarrel_53C9A0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateBlackPowderBarrel_53C9A0((*float32)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateBlackPowderBurn_53CCB0 = ccall.Register("nox_xxx_updateBlackPowderBurn_53CCB0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateBlackPowderBurn_53CCB0(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateBlow_53C160 = ccall.Register("nox_xxx_updateBlow_53C160", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateBlow_53C160(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateBreakAndRemove_53DC30 = ccall.Register("nox_xxx_updateBreakAndRemove_53DC30", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateBreakAndRemove_53DC30((*uint32)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateBreak_53DB30 = ccall.Register("nox_xxx_updateBreak_53DB30", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_updateBreak_53DB30((*uint32)(a.Ptr(0)))))
-	})
-	cptr_nox_xxx_updateChakramInMotion_53DCC0 = ccall.Register("nox_xxx_updateChakramInMotion_53DCC0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateChakramInMotion_53DCC0(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateCrown_53E1D0 = ccall.Register("nox_xxx_updateCrown_53E1D0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateCrown_53E1D0(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateDeathBallFragment_53D220 = ccall.Register("nox_xxx_updateDeathBallFragment_53D220", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateDeathBallFragment_53D220(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateDeathBall_53D080 = ccall.Register("nox_xxx_updateDeathBall_53D080", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateDeathBall_53D080((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateDoor_53AC50 = ccall.Register("nox_xxx_updateDoor_53AC50", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_updateDoor_53AC50(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateElevatorShaft_53B380 = ccall.Register("nox_xxx_updateElevatorShaft_53B380", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_updateElevatorShaft_53B380(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateElevator_53B5D0 = ccall.Register("nox_xxx_updateElevator_53B5D0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateElevator_53B5D0((*uint32)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateExpire_53DB00 = ccall.Register("nox_xxx_updateExpire_53DB00", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateExpire_53DB00(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateFist_53D400 = ccall.Register("nox_xxx_updateFist_53D400", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateFist_53D400(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateFlag_53DDF0 = ccall.Register("nox_xxx_updateFlag_53DDF0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateFlag_53DDF0(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateFlameCleanse_53D510 = ccall.Register("nox_xxx_updateFlameCleanse_53D510", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateFlameCleanse_53D510(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateGameBall_53DF40 = ccall.Register("nox_xxx_updateGameBall_53DF40", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateGameBall_53DF40(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateHarpoon_54F380 = ccall.Register("nox_xxx_updateHarpoon_54F380", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateHarpoon_54F380((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateInvisiblePentagram_53C0C0 = ccall.Register("nox_xxx_updateInvisiblePentagram_53C0C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateInvisiblePentagram_53C0C0(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateLifetime_53B8F0 = ccall.Register("nox_xxx_updateLifetime_53B8F0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateLifetime_53B8F0(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateMagicMissile_53BDA0 = ccall.Register("nox_xxx_updateMagicMissile_53BDA0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateMagicMissile_53BDA0(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateMeteorShower_53D5A0 = ccall.Register("nox_xxx_updateMeteorShower_53D5A0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateMeteorShower_53D5A0((*float32)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateMonsterGenerator_54E930 = ccall.Register("nox_xxx_updateMonsterGenerator_54E930", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_updateMonsterGenerator_54E930((*uint32)(a.Ptr(0))))
-	})
-	cptr_nox_xxx_updateMoonglow_53D270 = ccall.Register("nox_xxx_updateMoonglow_53D270", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateMoonglow_53D270(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateObelisk_53C580 = ccall.Register("nox_xxx_updateObelisk_53C580", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateObelisk_53C580(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateOneSecondDie_53CB60 = ccall.Register("nox_xxx_updateOneSecondDie_53CB60", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateOneSecondDie_53CB60(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateOpen_53DBB0 = ccall.Register("nox_xxx_updateOpen_53DBB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_updateOpen_53DBB0((*uint32)(a.Ptr(0)))))
-	})
-	cptr_nox_xxx_updatePhantomPlayer_53B860 = ccall.Register("nox_xxx_updatePhantomPlayer_53B860", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updatePhantomPlayer_53B860(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updatePixie_53CD20 = ccall.Register("nox_xxx_updatePixie_53CD20", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updatePixie_53CD20((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updatePlayerMonsterBot_4FAB20 = ccall.Register("nox_xxx_updatePlayerMonsterBot_4FAB20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updatePlayerMonsterBot_4FAB20((*uint32)(a.Ptr(0))))
-	})
-	cptr_nox_xxx_updatePlayerObserver_4E62F0 = ccall.Register("nox_xxx_updatePlayerObserver_4E62F0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updatePlayerObserver_4E62F0((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updatePlayer_4F8100 = ccall.Register("nox_xxx_updatePlayer_4F8100", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updatePlayer_4F8100((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateProjTrail_53AEC0 = ccall.Register("nox_xxx_updateProjTrail_53AEC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_updateProjTrail_53AEC0(a.Int32(0))))
-	})
-	cptr_nox_xxx_updateProjectile_53AC10 = ccall.Register("nox_xxx_updateProjectile_53AC10", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateProjectile_53AC10((*nox_object_t)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updatePush_53B030 = ccall.Register("nox_xxx_updatePush_53B030", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updatePush_53B030((*server.Object)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateSelfDestruct_53CC90 = ccall.Register("nox_xxx_updateSelfDestruct_53CC90", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateSelfDestruct_53CC90(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateSentryGlobe_510E60 = ccall.Register("nox_xxx_updateSentryGlobe_510E60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateSentryGlobe_510E60(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateShootingTrap_54F9A0 = ccall.Register("nox_xxx_updateShootingTrap_54F9A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateShootingTrap_54F9A0(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateSmallToxicCloud_53D960 = ccall.Register("nox_xxx_updateSmallToxicCloud_53D960", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateSmallToxicCloud_53D960(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateSpark_53ADC0 = ccall.Register("nox_xxx_updateSpark_53ADC0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateSpark_53ADC0(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateSwitch_53B320 = ccall.Register("nox_xxx_updateSwitch_53B320", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_updateSwitch_53B320((*uint32)(a.Ptr(0))))
-	})
-	cptr_nox_xxx_updateTelekinesis_53D330 = ccall.Register("nox_xxx_updateTelekinesis_53D330", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateTelekinesis_53D330(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateTeleportPentagram_53BEF0 = ccall.Register("nox_xxx_updateTeleportPentagram_53BEF0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updateTeleportPentagram_53BEF0(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateToggle_53B060 = ccall.Register("nox_xxx_updateToggle_53B060", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_updateToggle_53B060((*uint32)(a.Ptr(0))))
-	})
-	cptr_nox_xxx_updateToxicCloud_53D850 = ccall.Register("nox_xxx_updateToxicCloud_53D850", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateToxicCloud_53D850(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateTrapDoor_53DE80 = ccall.Register("nox_xxx_updateTrapDoor_53DE80", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_updateTrapDoor_53DE80((*uint32)(a.Ptr(0)))))
-	})
-	cptr_nox_xxx_updateTrigger_53B1B0 = ccall.Register("nox_xxx_updateTrigger_53B1B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_updateTrigger_53B1B0(a.Int32(0)))
-	})
-	cptr_nox_xxx_updateUndeadKiller_53E190 = ccall.Register("nox_xxx_updateUndeadKiller_53E190", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateUndeadKiller_53E190(a.Int32(0))
-		return ccall.RetVoid()
-	})
-	cptr_nox_xxx_updateWaterBarrel_53CB90 = ccall.Register("nox_xxx_updateWaterBarrel_53CB90", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updateWaterBarrel_53CB90(a.Int32(0))
-		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_useAbilityReward_53FAE0 = ccall.Register("nox_xxx_useAbilityReward_53FAE0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_useAbilityReward_53FAE0(a.Int32(0), a.Int32(1)))
@@ -3554,9 +3291,6 @@ func init() {
 	})
 	cptr_sub_53A720 = ccall.Register("sub_53A720", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_53A720(a.Int32(0), (*nox_object_t)(a.Ptr(1)), a.Int32(2), a.Int32(3)))
-	})
-	cptr_sub_53B300 = ccall.Register("sub_53B300", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(sub_53B300((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_53BD10 = ccall.Register("sub_53BD10", func(a *ccall.Args) ccall.Ret {
 		sub_53BD10(a.Int32(0), a.Int32(1))

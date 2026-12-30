@@ -8,6 +8,7 @@ import (
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 var (
@@ -21,7 +22,7 @@ var (
 			return nil
 		},
 	}
-	updateFuncs       = make(map[string]objectDefFunc)
+	updateFuncs       = make(map[string]objectUpdateDef)
 	updateParseFuncs  = make(map[string]ObjectParseFunc)
 	collideFuncs      = make(map[string]objectDefFunc)
 	collideParseFuncs = make(map[string]ObjectParseFunc)
@@ -89,6 +90,20 @@ func init() {
 
 type ObjectParseFunc func(objt *ObjectType, args []string) error
 
+type UpdateFunc = funcptr.Callback[func(*Object)]
+
+func NewUpdate(name string, fn func(*Object)) *UpdateFunc {
+	if fn == nil {
+		panic("nil update callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type objectUpdateDef struct {
+	Func     *UpdateFunc
+	DataSize uintptr
+}
+
 type objectDefFunc struct {
 	Func     unsafe.Pointer
 	DataSize uintptr
@@ -108,11 +123,11 @@ func RegisterObjectInit(name string, fnc unsafe.Pointer, sz uintptr) {
 	initFuncs[name] = objectDefFunc{Func: fnc, DataSize: sz}
 }
 
-func RegisterObjectUpdate(name string, fnc unsafe.Pointer, sz uintptr) {
+func RegisterObjectUpdate(name string, fnc *UpdateFunc, sz uintptr) {
 	if _, ok := updateFuncs[name]; ok {
 		panic("already registered")
 	}
-	updateFuncs[name] = objectDefFunc{Func: fnc, DataSize: sz}
+	updateFuncs[name] = objectUpdateDef{Func: fnc, DataSize: sz}
 }
 
 func RegisterObjectUpdateParse(name string, fnc ObjectParseFunc) {

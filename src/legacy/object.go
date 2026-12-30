@@ -379,11 +379,11 @@ func Get_nox_objectDropAudEvent_4EE2F0() unsafe.Pointer {
 func Get_nox_xxx_XFerDefault_4F49A0() unsafe.Pointer {
 	return cptr_nox_xxx_XFerDefault_4F49A0
 }
-func Get_nox_xxx_updateHarpoon_54F380() unsafe.Pointer {
-	return cptr_nox_xxx_updateHarpoon_54F380
+func Get_nox_xxx_updateHarpoon_54F380() *server.UpdateFunc {
+	return updateFuncHarpoon
 }
-func Get_nox_xxx_updatePixie_53CD20() unsafe.Pointer {
-	return cptr_nox_xxx_updatePixie_53CD20
+func Get_nox_xxx_updatePixie_53CD20() *server.UpdateFunc {
+	return updateFuncPixie
 }
 func Nox_object_getGold_4FA6D0(obj *server.Object) int {
 	return int(nox_object_getGold_4FA6D0(asObjectC(obj)))

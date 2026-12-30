@@ -72,7 +72,7 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) int8 {
 	// 0x2008, the paths of the AI are of the objects again. Its result is the low byte of the last
 	// value of the C code.
 	p := unsafe.Pointer(a1p)
-	v1 := uint32(uintptr(AsObjectP(p).Update))
+	v1 := uint32(uintptr(unsafe.Pointer(AsObjectP(p).Update)))
 	if v1 == 0 {
 		if v1 = uint32(uintptr(AsObjectP(p).Collide)); v1 == 0 || uint8(AsObjectP(p).ObjFlags)&0x40 != 0 {
 			return int8(uint8(v1))

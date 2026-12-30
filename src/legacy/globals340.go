@@ -186,12 +186,12 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *nox_playerInfo) {
 	if v1 == nil {
 		return
 	}
-	if uintptr(uint32(uintptr(AsObjectP(v1).Update))) == uintptr(g340_fn_4FAB20()) {
+	if AsObjectP(v1).Update == updateFuncPlayerMonsterBot {
 		return
 	}
 	nox_xxx_playerUnsetStatus_417530(pl, 289)
 	nox_xxx_spellBuffOff_4FF5B0((*nox_object_t)(v1), 0)
-	AsObjectP(v1).Update = g340_fn_4F8100()
+	AsObjectP(v1).Update = updateFuncPlayer
 	AsObjectP(v1).ObjFlags = object.Flags(uint32(AsObjectP(v1).ObjFlags) & 0xFFFFFFBF)
 	nox_xxx_monsterMarkUpdate_4E8020((*nox_object_t)(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))
 	if noxflags.HasGame(16) && nox_xxx_CheckGameplayFlags_417DA0(4) {

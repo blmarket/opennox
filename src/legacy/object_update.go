@@ -22,62 +22,182 @@ var (
 var _ = [1]struct{}{}[2200-unsafe.Sizeof(server.MonsterUpdateData{})]
 var _ = [1]struct{}{}[556-unsafe.Sizeof(server.PlayerUpdateData{})]
 
+// Canonical permanent descriptors for all server.Object.Update callbacks.
+// Each callback is allocated once; identity is the descriptor pointer address.
+var (
+	updateFuncPlayer             = server.NewUpdate("nox_xxx_updatePlayer_4F8100", updatePlayerAdapter)
+	updateFuncProjectile         = server.NewUpdate("nox_xxx_updateProjectile_53AC10", updateProjectileAdapter)
+	updateFuncSpellFly           = server.NewUpdate("nox_xxx_spellFlyUpdate_53B940", updateSpellFlyAdapter)
+	updateFuncAntiSpellProj      = server.NewUpdate("nox_xxx_updateAntiSpellProj_53BB00", updateAntiSpellProjAdapter)
+	updateFuncDoor               = server.NewUpdate("nox_xxx_updateDoor_53AC50", updateDoorAdapter)
+	updateFuncSpark              = server.NewUpdate("nox_xxx_updateSpark_53ADC0", updateSparkAdapter)
+	updateFuncProjTrail          = server.NewUpdate("nox_xxx_updateProjTrail_53AEC0", updateProjTrailAdapter)
+	updateFuncPush               = server.NewUpdate("nox_xxx_updatePush_53B030", nox_xxx_updatePush_53B030)
+	updateFuncTrigger            = server.NewUpdate("nox_xxx_updateTrigger_53B1B0", updateTriggerAdapter)
+	updateFuncToggle             = server.NewUpdate("nox_xxx_updateToggle_53B060", updateToggleAdapter)
+	updateFuncMonster            = server.NewUpdate("nox_xxx_unitUpdateMonster_50A5C0", updateMonsterAdapter)
+	updateFuncLoopAndDamage      = server.NewUpdate("sub_53B300", updateLoopAndDamageAdapter)
+	updateFuncElevator           = server.NewUpdate("nox_xxx_updateElevator_53B5D0", updateElevatorAdapter)
+	updateFuncElevatorShaft      = server.NewUpdate("nox_xxx_updateElevatorShaft_53B380", updateElevatorShaftAdapter)
+	updateFuncPhantomPlayer      = server.NewUpdate("nox_xxx_updatePhantomPlayer_53B860", updatePhantomPlayerAdapter)
+	updateFuncObelisk            = server.NewUpdate("nox_xxx_updateObelisk_53C580", updateObeliskAdapter)
+	updateFuncLifetime           = server.NewUpdate("nox_xxx_updateLifetime_53B8F0", updateLifetimeAdapter)
+	updateFuncMagicMissile       = server.NewUpdate("nox_xxx_updateMagicMissile_53BDA0", updateMagicMissileAdapter)
+	updateFuncPixie              = server.NewUpdate("nox_xxx_updatePixie_53CD20", updatePixieAdapter)
+	updateFuncShootingTrap       = server.NewUpdate("nox_xxx_updateShootingTrap_54F9A0", updateShootingTrapAdapter)
+	updateFuncTeleportPentagram  = server.NewUpdate("nox_xxx_updateTeleportPentagram_53BEF0", updateTeleportPentagramAdapter)
+	updateFuncInvisiblePentagram = server.NewUpdate("nox_xxx_updateInvisiblePentagram_53C0C0", updateInvisiblePentagramAdapter)
+	updateFuncSwitch             = server.NewUpdate("nox_xxx_updateSwitch_53B320", updateSwitchAdapter)
+	updateFuncBlow               = server.NewUpdate("nox_xxx_updateBlow_53C160", updateBlowAdapter)
+	updateFuncMover              = server.NewUpdate("nox_xxx_unitUpdateMover_54F740", updateMoverAdapter)
+	updateFuncBlackPowderBarrel  = server.NewUpdate("nox_xxx_updateBlackPowderBarrel_53C9A0", updateBlackPowderBarrelAdapter)
+	updateFuncOneSecondDie       = server.NewUpdate("nox_xxx_updateOneSecondDie_53CB60", updateOneSecondDieAdapter)
+	updateFuncWaterBarrel        = server.NewUpdate("nox_xxx_updateWaterBarrel_53CB90", updateWaterBarrelAdapter)
+	updateFuncSelfDestruct       = server.NewUpdate("nox_xxx_updateSelfDestruct_53CC90", updateSelfDestructAdapter)
+	updateFuncBlackPowderBurn    = server.NewUpdate("nox_xxx_updateBlackPowderBurn_53CCB0", updateBlackPowderBurnAdapter)
+	updateFuncDeathBall          = server.NewUpdate("nox_xxx_updateDeathBall_53D080", updateDeathBallAdapter)
+	updateFuncDeathBallFragment  = server.NewUpdate("nox_xxx_updateDeathBallFragment_53D220", updateDeathBallFragmentAdapter)
+	updateFuncMoonglow           = server.NewUpdate("nox_xxx_updateMoonglow_53D270", updateMoonglowAdapter)
+	updateFuncSentryGlobe        = server.NewUpdate("nox_xxx_updateSentryGlobe_510E60", updateSentryGlobeAdapter)
+	updateFuncTelekinesis        = server.NewUpdate("nox_xxx_updateTelekinesis_53D330", updateTelekinesisAdapter)
+	updateFuncFist               = server.NewUpdate("nox_xxx_updateFist_53D400", updateFistAdapter)
+	updateFuncMeteorShower       = server.NewUpdate("nox_xxx_updateMeteorShower_53D5A0", updateMeteorShowerAdapter)
+	updateFuncMeteorExplode      = server.NewUpdate("nox_xxx_meteorExplode_53D6E0", updateMeteorExplodeAdapter)
+	updateFuncToxicCloud         = server.NewUpdate("nox_xxx_updateToxicCloud_53D850", updateToxicCloudAdapter)
+	updateFuncSmallToxicCloud    = server.NewUpdate("nox_xxx_updateSmallToxicCloud_53D960", updateSmallToxicCloudAdapter)
+	updateFuncArachnaphobia      = server.NewUpdate("nox_xxx_updateArachnaphobia_53DA60", updateArachnaphobiaAdapter)
+	updateFuncExpire             = server.NewUpdate("nox_xxx_updateExpire_53DB00", updateExpireAdapter)
+	updateFuncBreak              = server.NewUpdate("nox_xxx_updateBreak_53DB30", updateBreakAdapter)
+	updateFuncOpen               = server.NewUpdate("nox_xxx_updateOpen_53DBB0", updateOpenAdapter)
+	updateFuncBreakAndRemove     = server.NewUpdate("nox_xxx_updateBreakAndRemove_53DC30", updateBreakAndRemoveAdapter)
+	updateFuncChakramInMotion    = server.NewUpdate("nox_xxx_updateChakramInMotion_53DCC0", updateChakramInMotionAdapter)
+	updateFuncFlag               = server.NewUpdate("nox_xxx_updateFlag_53DDF0", updateFlagAdapter)
+	updateFuncTrapDoor           = server.NewUpdate("nox_xxx_updateTrapDoor_53DE80", updateTrapDoorAdapter)
+	updateFuncGameBall           = server.NewUpdate("nox_xxx_updateGameBall_53DF40", updateGameBallAdapter)
+	updateFuncCrown              = server.NewUpdate("nox_xxx_updateCrown_53E1D0", updateCrownAdapter)
+	updateFuncUndeadKiller       = server.NewUpdate("nox_xxx_updateUndeadKiller_53E190", updateUndeadKillerAdapter)
+	updateFuncHarpoon            = server.NewUpdate("nox_xxx_updateHarpoon_54F380", updateHarpoonAdapter)
+	updateFuncMonsterGenerator   = server.NewUpdate("nox_xxx_updateMonsterGenerator_54E930", updateMonsterGeneratorAdapter)
+	// Runtime-only Object.Update callbacks.
+	updateFuncPlayerObserver     = server.NewUpdate("nox_xxx_updatePlayerObserver_4E62F0", updatePlayerObserverAdapter)
+	updateFuncPlayerMonsterBot   = server.NewUpdate("nox_xxx_updatePlayerMonsterBot_4FAB20", updatePlayerMonsterBotAdapter)
+	updateFuncFlameCleanse       = server.NewUpdate("nox_xxx_updateFlameCleanse_53D510", updateFlameCleanseAdapter)
+	updateFuncMkgmtime           = server.NewUpdate("nox_xxx___mkgmtime_538280", updateMkgmtimeAdapter)
+)
+
+func updatePlayerAdapter(obj *server.Object)             { Nox_xxx_updatePlayer_4F8100(obj) }
+func updateProjectileAdapter(obj *server.Object)         { Nox_xxx_updateProjectile_53AC10(obj) }
+func updateSpellFlyAdapter(obj *server.Object)           { nox_xxx_spellFlyUpdate_53B940(int32(uintptr(obj.CObj()))) }
+func updateAntiSpellProjAdapter(obj *server.Object)      { nox_xxx_updateAntiSpellProj_53BB00(int32(uintptr(obj.CObj()))) }
+func updateDoorAdapter(obj *server.Object)               { _ = nox_xxx_updateDoor_53AC50(int32(uintptr(obj.CObj()))) }
+func updateSparkAdapter(obj *server.Object)              { nox_xxx_updateSpark_53ADC0(int32(uintptr(obj.CObj()))) }
+func updateProjTrailAdapter(obj *server.Object)          { _ = nox_xxx_updateProjTrail_53AEC0(int32(uintptr(obj.CObj()))) }
+func updateTriggerAdapter(obj *server.Object)            { _ = nox_xxx_updateTrigger_53B1B0(int32(uintptr(obj.CObj()))) }
+func updateToggleAdapter(obj *server.Object)             { _ = nox_xxx_updateToggle_53B060((*uint32)(obj.CObj())) }
+func updateMonsterAdapter(obj *server.Object)            { nox_xxx_unitUpdateMonster_50A5C0(asObjectC(obj)) }
+func updateLoopAndDamageAdapter(obj *server.Object)      { _ = sub_53B300(obj) }
+func updateElevatorAdapter(obj *server.Object)           { nox_xxx_updateElevator_53B5D0((*uint32)(obj.CObj())) }
+func updateElevatorShaftAdapter(obj *server.Object)      { _ = nox_xxx_updateElevatorShaft_53B380(int32(uintptr(obj.CObj()))) }
+func updatePhantomPlayerAdapter(obj *server.Object)      { nox_xxx_updatePhantomPlayer_53B860(int32(uintptr(obj.CObj()))) }
+func updateObeliskAdapter(obj *server.Object)            { _ = nox_xxx_updateObelisk_53C580(int32(uintptr(obj.CObj()))) }
+func updateLifetimeAdapter(obj *server.Object)           { nox_xxx_updateLifetime_53B8F0(int32(uintptr(obj.CObj()))) }
+func updateMagicMissileAdapter(obj *server.Object)       { _ = nox_xxx_updateMagicMissile_53BDA0(int32(uintptr(obj.CObj()))) }
+func updatePixieAdapter(obj *server.Object)              { Nox_xxx_updatePixie_53CD20(obj) }
+func updateShootingTrapAdapter(obj *server.Object)       { _ = nox_xxx_updateShootingTrap_54F9A0(int32(uintptr(obj.CObj()))) }
+func updateTeleportPentagramAdapter(obj *server.Object)  { _ = nox_xxx_updateTeleportPentagram_53BEF0(int32(uintptr(obj.CObj()))) }
+func updateInvisiblePentagramAdapter(obj *server.Object) { _ = nox_xxx_updateInvisiblePentagram_53C0C0(int32(uintptr(obj.CObj()))) }
+func updateSwitchAdapter(obj *server.Object)             { _ = nox_xxx_updateSwitch_53B320((*uint32)(obj.CObj())) }
+func updateBlowAdapter(obj *server.Object)               { nox_xxx_updateBlow_53C160(int32(uintptr(obj.CObj()))) }
+func updateMoverAdapter(obj *server.Object)              { nox_xxx_unitUpdateMover_54F740(int32(uintptr(obj.CObj()))) }
+func updateBlackPowderBarrelAdapter(obj *server.Object)  { nox_xxx_updateBlackPowderBarrel_53C9A0((*float32)(obj.CObj())) }
+func updateOneSecondDieAdapter(obj *server.Object)       { nox_xxx_updateOneSecondDie_53CB60(int32(uintptr(obj.CObj()))) }
+func updateWaterBarrelAdapter(obj *server.Object)        { nox_xxx_updateWaterBarrel_53CB90(int32(uintptr(obj.CObj()))) }
+func updateSelfDestructAdapter(obj *server.Object)       { nox_xxx_updateSelfDestruct_53CC90(int32(uintptr(obj.CObj()))) }
+func updateBlackPowderBurnAdapter(obj *server.Object)    { nox_xxx_updateBlackPowderBurn_53CCB0(int32(uintptr(obj.CObj()))) }
+func updateDeathBallAdapter(obj *server.Object)          { Nox_xxx_updateDeathBall_53D080(obj) }
+func updateDeathBallFragmentAdapter(obj *server.Object)  { nox_xxx_updateDeathBallFragment_53D220(int32(uintptr(obj.CObj()))) }
+func updateMoonglowAdapter(obj *server.Object)           { nox_xxx_updateMoonglow_53D270(int32(uintptr(obj.CObj()))) }
+func updateSentryGlobeAdapter(obj *server.Object)        { _ = nox_xxx_updateSentryGlobe_510E60(int32(uintptr(obj.CObj()))) }
+func updateTelekinesisAdapter(obj *server.Object)        { nox_xxx_updateTelekinesis_53D330(int32(uintptr(obj.CObj()))) }
+func updateFistAdapter(obj *server.Object)               { nox_xxx_updateFist_53D400(int32(uintptr(obj.CObj()))) }
+func updateMeteorShowerAdapter(obj *server.Object)       { nox_xxx_updateMeteorShower_53D5A0((*float32)(obj.CObj())) }
+func updateMeteorExplodeAdapter(obj *server.Object)      { nox_xxx_meteorExplode_53D6E0(int32(uintptr(obj.CObj()))) }
+func updateToxicCloudAdapter(obj *server.Object)         { nox_xxx_updateToxicCloud_53D850(int32(uintptr(obj.CObj()))) }
+func updateSmallToxicCloudAdapter(obj *server.Object)    { nox_xxx_updateSmallToxicCloud_53D960(int32(uintptr(obj.CObj()))) }
+func updateArachnaphobiaAdapter(obj *server.Object)      { nox_xxx_updateArachnaphobia_53DA60((*int32)(obj.CObj())) }
+func updateExpireAdapter(obj *server.Object)             { nox_xxx_updateExpire_53DB00(int32(uintptr(obj.CObj()))) }
+func updateBreakAdapter(obj *server.Object)              { _ = nox_xxx_updateBreak_53DB30((*uint32)(obj.CObj())) }
+func updateOpenAdapter(obj *server.Object)               { _ = nox_xxx_updateOpen_53DBB0((*uint32)(obj.CObj())) }
+func updateBreakAndRemoveAdapter(obj *server.Object)     { nox_xxx_updateBreakAndRemove_53DC30((*uint32)(obj.CObj())) }
+func updateChakramInMotionAdapter(obj *server.Object)    { nox_xxx_updateChakramInMotion_53DCC0(int32(uintptr(obj.CObj()))) }
+func updateFlagAdapter(obj *server.Object)               { _ = nox_xxx_updateFlag_53DDF0(int32(uintptr(obj.CObj()))) }
+func updateTrapDoorAdapter(obj *server.Object)           { _ = nox_xxx_updateTrapDoor_53DE80((*uint32)(obj.CObj())) }
+func updateGameBallAdapter(obj *server.Object)           { nox_xxx_updateGameBall_53DF40(int32(uintptr(obj.CObj()))) }
+func updateCrownAdapter(obj *server.Object)              { nox_xxx_updateCrown_53E1D0(int32(uintptr(obj.CObj()))) }
+func updateUndeadKillerAdapter(obj *server.Object)       { nox_xxx_updateUndeadKiller_53E190(int32(uintptr(obj.CObj()))) }
+func updateHarpoonAdapter(obj *server.Object)            { Nox_xxx_updateHarpoon_54F380(obj) }
+func updateMonsterGeneratorAdapter(obj *server.Object)   { _ = nox_xxx_updateMonsterGenerator_54E930((*uint32)(obj.CObj())) }
+func updatePlayerObserverAdapter(obj *server.Object)     { Nox_xxx_updatePlayerObserver_4E62F0(obj) }
+func updatePlayerMonsterBotAdapter(obj *server.Object)   { _ = nox_xxx_updatePlayerMonsterBot_4FAB20((*uint32)(obj.CObj())) }
+func updateFlameCleanseAdapter(obj *server.Object)       { nox_xxx_updateFlameCleanse_53D510(int32(uintptr(obj.CObj()))) }
+func updateMkgmtimeAdapter(obj *server.Object)           { Nox_xxx___mkgmtime_538280(obj) }
+
 func init() {
 	_ = nox_xxx_updatePlayer_4F8100
-	server.RegisterObjectUpdate("PlayerUpdate", cptr_nox_xxx_updatePlayer_4F8100, unsafe.Sizeof(server.PlayerUpdateData{}))
+	server.RegisterObjectUpdate("PlayerUpdate", updateFuncPlayer, unsafe.Sizeof(server.PlayerUpdateData{}))
 	_ = nox_xxx_updateProjectile_53AC10
-	server.RegisterObjectUpdate("ProjectileUpdate", cptr_nox_xxx_updateProjectile_53AC10, 0)
-	server.RegisterObjectUpdate("SpellProjectileUpdate", cptr_nox_xxx_spellFlyUpdate_53B940, unsafe.Sizeof(server.SpellProjectileUpdateData{}))
-	server.RegisterObjectUpdate("AntiSpellProjectileUpdate", cptr_nox_xxx_updateAntiSpellProj_53BB00, 28)
-	server.RegisterObjectUpdate("DoorUpdate", cptr_nox_xxx_updateDoor_53AC50, 52)
-	server.RegisterObjectUpdate("SparkUpdate", cptr_nox_xxx_updateSpark_53ADC0, 16)
-	server.RegisterObjectUpdate("ProjectileTrailUpdate", cptr_nox_xxx_updateProjTrail_53AEC0, 0)
-	server.RegisterObjectUpdate("PushUpdate", cptr_nox_xxx_updatePush_53B030, 12)
-	server.RegisterObjectUpdate("TriggerUpdate", cptr_nox_xxx_updateTrigger_53B1B0, 60)
-	server.RegisterObjectUpdate("ToggleUpdate", cptr_nox_xxx_updateToggle_53B060, 60)
-	server.RegisterObjectUpdate("MonsterUpdate", cptr_nox_xxx_unitUpdateMonster_50A5C0, unsafe.Sizeof(server.MonsterUpdateData{}))
-	server.RegisterObjectUpdate("LoopAndDamageUpdate", cptr_sub_53B300, 16)
-	server.RegisterObjectUpdate("ElevatorUpdate", cptr_nox_xxx_updateElevator_53B5D0, 20)
-	server.RegisterObjectUpdate("ElevatorShaftUpdate", cptr_nox_xxx_updateElevatorShaft_53B380, 16)
-	server.RegisterObjectUpdate("PhantomPlayerUpdate", cptr_nox_xxx_updatePhantomPlayer_53B860, 0)
-	server.RegisterObjectUpdate("ObeliskUpdate", cptr_nox_xxx_updateObelisk_53C580, unsafe.Sizeof(server.ObeliskUpdateData{}))
-	server.RegisterObjectUpdate("LifetimeUpdate", cptr_nox_xxx_updateLifetime_53B8F0, 4)
-	server.RegisterObjectUpdate("MagicMissileUpdate", cptr_nox_xxx_updateMagicMissile_53BDA0, 28)
-	server.RegisterObjectUpdate("PixieUpdate", cptr_nox_xxx_updatePixie_53CD20, 28)
-	server.RegisterObjectUpdate("SkullUpdate", cptr_nox_xxx_updateShootingTrap_54F9A0, 52)
-	server.RegisterObjectUpdate("PentagramUpdate", cptr_nox_xxx_updateTeleportPentagram_53BEF0, 24)
-	server.RegisterObjectUpdate("InvisiblePentagramUpdate", cptr_nox_xxx_updateInvisiblePentagram_53C0C0, 24)
-	server.RegisterObjectUpdate("SwitchUpdate", cptr_nox_xxx_updateSwitch_53B320, 0)
-	server.RegisterObjectUpdate("BlowUpdate", cptr_nox_xxx_updateBlow_53C160, 0)
-	server.RegisterObjectUpdate("MoverUpdate", cptr_nox_xxx_unitUpdateMover_54F740, 36)
-	server.RegisterObjectUpdate("BlackPowderBarrelUpdate", cptr_nox_xxx_updateBlackPowderBarrel_53C9A0, 0)
-	server.RegisterObjectUpdate("OneSecondDieUpdate", cptr_nox_xxx_updateOneSecondDie_53CB60, 0)
-	server.RegisterObjectUpdate("WaterBarrelUpdate", cptr_nox_xxx_updateWaterBarrel_53CB90, 0)
-	server.RegisterObjectUpdate("SelfDestructUpdate", cptr_nox_xxx_updateSelfDestruct_53CC90, 0)
-	server.RegisterObjectUpdate("BlackPowderBurnUpdate", cptr_nox_xxx_updateBlackPowderBurn_53CCB0, 0)
-	server.RegisterObjectUpdate("DeathBallUpdate", cptr_nox_xxx_updateDeathBall_53D080, 0)
-	server.RegisterObjectUpdate("DeathBallFragmentUpdate", cptr_nox_xxx_updateDeathBallFragment_53D220, 0)
-	server.RegisterObjectUpdate("MoonglowUpdate", cptr_nox_xxx_updateMoonglow_53D270, 0)
-	server.RegisterObjectUpdate("SentryGlobeUpdate", cptr_nox_xxx_updateSentryGlobe_510E60, 12)
-	server.RegisterObjectUpdate("TelekinesisUpdate", cptr_nox_xxx_updateTelekinesis_53D330, 0)
-	server.RegisterObjectUpdate("FistUpdate", cptr_nox_xxx_updateFist_53D400, 4)
-	server.RegisterObjectUpdate("MeteorShowerUpdate", cptr_nox_xxx_updateMeteorShower_53D5A0, 4)
-	server.RegisterObjectUpdate("MeteorUpdate", cptr_nox_xxx_meteorExplode_53D6E0, 4)
-	server.RegisterObjectUpdate("ToxicCloudUpdate", cptr_nox_xxx_updateToxicCloud_53D850, 4)
-	server.RegisterObjectUpdate("SmallToxicCloudUpdate", cptr_nox_xxx_updateSmallToxicCloud_53D960, 4)
-	server.RegisterObjectUpdate("ArachnaphobiaUpdate", cptr_nox_xxx_updateArachnaphobia_53DA60, 0)
-	server.RegisterObjectUpdate("ExpireUpdate", cptr_nox_xxx_updateExpire_53DB00, 0)
-	server.RegisterObjectUpdate("BreakUpdate", cptr_nox_xxx_updateBreak_53DB30, 0)
-	server.RegisterObjectUpdate("OpenUpdate", cptr_nox_xxx_updateOpen_53DBB0, 0)
-	server.RegisterObjectUpdate("BreakAndRemoveUpdate", cptr_nox_xxx_updateBreakAndRemove_53DC30, 0)
-	server.RegisterObjectUpdate("ChakramInMotionUpdate", cptr_nox_xxx_updateChakramInMotion_53DCC0, 28)
-	server.RegisterObjectUpdate("FlagUpdate", cptr_nox_xxx_updateFlag_53DDF0, 12)
-	server.RegisterObjectUpdate("TrapDoorUpdate", cptr_nox_xxx_updateTrapDoor_53DE80, 0)
-	server.RegisterObjectUpdate("BallUpdate", cptr_nox_xxx_updateGameBall_53DF40, 32)
-	server.RegisterObjectUpdate("CrownUpdate", cptr_nox_xxx_updateCrown_53E1D0, 12)
-	server.RegisterObjectUpdate("UndeadKillerUpdate", cptr_nox_xxx_updateUndeadKiller_53E190, 0)
-	server.RegisterObjectUpdate("HarpoonUpdate", cptr_nox_xxx_updateHarpoon_54F380, 4)
-	server.RegisterObjectUpdate("MonsterGeneratorUpdate", cptr_nox_xxx_updateMonsterGenerator_54E930, 164)
+	server.RegisterObjectUpdate("ProjectileUpdate", updateFuncProjectile, 0)
+	server.RegisterObjectUpdate("SpellProjectileUpdate", updateFuncSpellFly, unsafe.Sizeof(server.SpellProjectileUpdateData{}))
+	server.RegisterObjectUpdate("AntiSpellProjectileUpdate", updateFuncAntiSpellProj, 28)
+	server.RegisterObjectUpdate("DoorUpdate", updateFuncDoor, 52)
+	server.RegisterObjectUpdate("SparkUpdate", updateFuncSpark, 16)
+	server.RegisterObjectUpdate("ProjectileTrailUpdate", updateFuncProjTrail, 0)
+	server.RegisterObjectUpdate("PushUpdate", updateFuncPush, 12)
+	server.RegisterObjectUpdate("TriggerUpdate", updateFuncTrigger, 60)
+	server.RegisterObjectUpdate("ToggleUpdate", updateFuncToggle, 60)
+	server.RegisterObjectUpdate("MonsterUpdate", updateFuncMonster, unsafe.Sizeof(server.MonsterUpdateData{}))
+	server.RegisterObjectUpdate("LoopAndDamageUpdate", updateFuncLoopAndDamage, 16)
+	server.RegisterObjectUpdate("ElevatorUpdate", updateFuncElevator, 20)
+	server.RegisterObjectUpdate("ElevatorShaftUpdate", updateFuncElevatorShaft, 16)
+	server.RegisterObjectUpdate("PhantomPlayerUpdate", updateFuncPhantomPlayer, 0)
+	server.RegisterObjectUpdate("ObeliskUpdate", updateFuncObelisk, unsafe.Sizeof(server.ObeliskUpdateData{}))
+	server.RegisterObjectUpdate("LifetimeUpdate", updateFuncLifetime, 4)
+	server.RegisterObjectUpdate("MagicMissileUpdate", updateFuncMagicMissile, 28)
+	server.RegisterObjectUpdate("PixieUpdate", updateFuncPixie, 28)
+	server.RegisterObjectUpdate("SkullUpdate", updateFuncShootingTrap, 52)
+	server.RegisterObjectUpdate("PentagramUpdate", updateFuncTeleportPentagram, 24)
+	server.RegisterObjectUpdate("InvisiblePentagramUpdate", updateFuncInvisiblePentagram, 24)
+	server.RegisterObjectUpdate("SwitchUpdate", updateFuncSwitch, 0)
+	server.RegisterObjectUpdate("BlowUpdate", updateFuncBlow, 0)
+	server.RegisterObjectUpdate("MoverUpdate", updateFuncMover, 36)
+	server.RegisterObjectUpdate("BlackPowderBarrelUpdate", updateFuncBlackPowderBarrel, 0)
+	server.RegisterObjectUpdate("OneSecondDieUpdate", updateFuncOneSecondDie, 0)
+	server.RegisterObjectUpdate("WaterBarrelUpdate", updateFuncWaterBarrel, 0)
+	server.RegisterObjectUpdate("SelfDestructUpdate", updateFuncSelfDestruct, 0)
+	server.RegisterObjectUpdate("BlackPowderBurnUpdate", updateFuncBlackPowderBurn, 0)
+	server.RegisterObjectUpdate("DeathBallUpdate", updateFuncDeathBall, 0)
+	server.RegisterObjectUpdate("DeathBallFragmentUpdate", updateFuncDeathBallFragment, 0)
+	server.RegisterObjectUpdate("MoonglowUpdate", updateFuncMoonglow, 0)
+	server.RegisterObjectUpdate("SentryGlobeUpdate", updateFuncSentryGlobe, 12)
+	server.RegisterObjectUpdate("TelekinesisUpdate", updateFuncTelekinesis, 0)
+	server.RegisterObjectUpdate("FistUpdate", updateFuncFist, 4)
+	server.RegisterObjectUpdate("MeteorShowerUpdate", updateFuncMeteorShower, 4)
+	server.RegisterObjectUpdate("MeteorUpdate", updateFuncMeteorExplode, 4)
+	server.RegisterObjectUpdate("ToxicCloudUpdate", updateFuncToxicCloud, 4)
+	server.RegisterObjectUpdate("SmallToxicCloudUpdate", updateFuncSmallToxicCloud, 4)
+	server.RegisterObjectUpdate("ArachnaphobiaUpdate", updateFuncArachnaphobia, 0)
+	server.RegisterObjectUpdate("ExpireUpdate", updateFuncExpire, 0)
+	server.RegisterObjectUpdate("BreakUpdate", updateFuncBreak, 0)
+	server.RegisterObjectUpdate("OpenUpdate", updateFuncOpen, 0)
+	server.RegisterObjectUpdate("BreakAndRemoveUpdate", updateFuncBreakAndRemove, 0)
+	server.RegisterObjectUpdate("ChakramInMotionUpdate", updateFuncChakramInMotion, 28)
+	server.RegisterObjectUpdate("FlagUpdate", updateFuncFlag, 12)
+	server.RegisterObjectUpdate("TrapDoorUpdate", updateFuncTrapDoor, 0)
+	server.RegisterObjectUpdate("BallUpdate", updateFuncGameBall, 32)
+	server.RegisterObjectUpdate("CrownUpdate", updateFuncCrown, 12)
+	server.RegisterObjectUpdate("UndeadKillerUpdate", updateFuncUndeadKiller, 0)
+	server.RegisterObjectUpdate("HarpoonUpdate", updateFuncHarpoon, 4)
+	server.RegisterObjectUpdate("MonsterGeneratorUpdate", updateFuncMonsterGenerator, 164)
 
 	server.RegisterObjectUpdateParse("PushUpdate", wrapObjectUpdateParseC(cptr_sub_536550))
 	server.RegisterObjectUpdateParse("TriggerUpdate", wrapObjectUpdateParseC(cptr_sub_5365B0))
@@ -119,8 +239,8 @@ func nox_xxx___mkgmtime_538280(a1 *nox_object_t) {
 	Nox_xxx___mkgmtime_538280(asObjectS(a1))
 }
 
-func Get_nox_xxx___mkgmtime_538280() unsafe.Pointer {
-	return cptr_nox_xxx___mkgmtime_538280
+func Get_nox_xxx___mkgmtime_538280() *server.UpdateFunc {
+	return updateFuncMkgmtime
 }
 
 func wrapObjectUpdateParseC(ptr unsafe.Pointer) server.ObjectParseFunc {

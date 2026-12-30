@@ -153,8 +153,8 @@ func Nox_xxx_playerForceDisconnect_4DE7C0(ind ntype.PlayerInd) {
 	nox_xxx_playerForceDisconnect_4DE7C0(int32(ind))
 }
 
-func Get_nox_xxx_updatePlayerMonsterBot_4FAB20() unsafe.Pointer {
-	return cptr_nox_xxx_updatePlayerMonsterBot_4FAB20
+func Get_nox_xxx_updatePlayerMonsterBot_4FAB20() *server.UpdateFunc {
+	return updateFuncPlayerMonsterBot
 }
 
 func Nox_xxx_netNeedTimestampStatus_4174F0(pl *server.Player, v int) {
@@ -173,8 +173,8 @@ func Nox_xxx_playerForceSendLessons_416E50(v int) {
 	nox_xxx_playerForceSendLessons_416E50(int32(v))
 }
 
-func Get_nox_xxx_updatePlayerObserver_4E62F0() unsafe.Pointer {
-	return cptr_nox_xxx_updatePlayerObserver_4E62F0
+func Get_nox_xxx_updatePlayerObserver_4E62F0() *server.UpdateFunc {
+	return updateFuncPlayerObserver
 }
 
 func Nox_xxx_playerRemoveSpawnedStuff_4E5AD0(u *server.Object) {
@@ -189,8 +189,8 @@ func Sub_4E6150(p *server.Player) *server.Object {
 	return asObjectS(sub_4E6150((*nox_playerInfo)(p.C())))
 }
 
-func Get_nox_xxx_updatePlayer_4F8100() unsafe.Pointer {
-	return cptr_nox_xxx_updatePlayer_4F8100
+func Get_nox_xxx_updatePlayer_4F8100() *server.UpdateFunc {
+	return updateFuncPlayer
 }
 
 func Nox_xxx_playerUnsetStatus_417530(p *server.Player, a2 int) {

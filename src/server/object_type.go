@@ -698,7 +698,7 @@ type ObjectType struct {
 	InitData        unsafe.Pointer
 	InitDataSize    uintptr
 	Pickup          PickupFuncPtr
-	Update          unsafe.Pointer
+	Update          *UpdateFunc
 	UpdateData      unsafe.Pointer
 	UpdateDataSize  uintptr
 	Use             UseFuncPtr

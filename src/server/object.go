@@ -675,7 +675,7 @@ type Object struct {
 	Use           UseFuncPtr                 // 183, 732
 	UseData       UseDataPtr                 // 184, 736
 	Field185      uint32                     // 185, 740
-	Update        unsafe.Pointer             // 186, 744; func(*Object)
+	Update        *UpdateFunc                // 186, 744; func(*Object)
 	UpdateData    unsafe.Pointer             // 187, 748
 	Field188      uint32                     // 188, 752
 	Field189      *ObjectEditData            // 189, 756
@@ -1447,10 +1447,9 @@ func (obj *Object) CallInit() {
 }
 
 func (obj *Object) CallUpdate() {
-	if obj.Update == nil {
-		return
+	if update := obj.Update; update != nil {
+		update.Func()(obj)
 	}
-	ccall.CallVoidPtr(obj.Update, obj.CObj())
 }
 
 func (obj *Object) CallCollide(a2, a3 int) {
