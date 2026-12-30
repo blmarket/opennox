@@ -11,7 +11,7 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-type radialPushFunc = funcptr.Callback[func(unit int32, distBits uint32, ctx int32)]
+type RadialPushFunc = funcptr.Callback[func(unit int32, distBits uint32, ctx int32)]
 
 func spellSound367(id int32, phase int, target *nox_object_t) {
 	nox_xxx_aud_501960(int32(nox_xxx_spellGetAud44_424800(int(id), phase)), target, 0, 0)
@@ -40,14 +40,14 @@ func sub_52BF50(id, owner, caster, source int32, args *int32) int32 {
 
 func nox_xxx_castPull_52BFA0(id int32, owner int32, caster *nox_object_t, source *server.Object, args int32, level int32) int32 {
 	power := -GetServer().S().Balance.Float("PullPowerCoeff") * float64(level)
-	nox_xxx_mapPushUnitsAround_52E040(&source.PosVec, 600, 10, float32(power), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&source.PosVec, 600, 10, float32(power), nil, nil, 0)
 	spellSound367(id, 0, caster)
 	return 1
 }
 
 func nox_xxx_castPush_52C000(id int32, owner int32, caster *nox_object_t, source *server.Object, args int32, level int32) int32 {
 	power := GetServer().S().Balance.Float("PushPowerCoeff") * float64(level)
-	nox_xxx_mapPushUnitsAround_52E040(&source.PosVec, 600, 10, float32(power), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&source.PosVec, 600, 10, float32(power), nil, nil, 0)
 	spellSound367(id, 0, caster)
 	return 1
 }
@@ -228,10 +228,11 @@ type radialPush struct {
 	center               *types.Pointf
 	radius, inner, power float32
 	source               *nox_object_t
-	callback, context    int32
+	callback             *RadialPushFunc
+	context              int32
 }
 
-func nox_xxx_mapPushUnitsAround_52E040(pos *types.Pointf, radius, inner, power float32, source *nox_object_t, callback, context int32) {
+func nox_xxx_mapPushUnitsAround_52E040(pos *types.Pointf, radius, inner, power float32, source *nox_object_t, callback *RadialPushFunc, context int32) {
 	center := pos
 	push := radialPush{center, float32(max(radius, inner)), float32(inner), float32(power) * 10, source, callback, context}
 	extent := types.Ptf(float32(radius), float32(radius))
@@ -267,8 +268,8 @@ func (push radialPush) apply(unit int32) {
 		power = float32((1 - float64((d-push.inner)/(push.radius-push.inner))) * float64(power))
 	}
 	accel := float32(float64(power) / float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(unit)))))
-	if push.callback != 0 {
-		(*radialPushFunc)(intPtr(push.callback)).Func()(unit, math.Float32bits(d), push.context)
+	if push.callback != nil {
+		push.callback.Func()(unit, math.Float32bits(d), push.context)
 	}
 	AsObjectP(p).ForceVec.X = AsObjectP(p).ForceVec.X + accel*delta.X/d
 	AsObjectP(p).ForceVec.Y = AsObjectP(p).ForceVec.Y + accel*delta.Y/d

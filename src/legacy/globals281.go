@@ -73,7 +73,7 @@ func nox_parse_thing_client_update(obj *nox_thing, f *nox_memfile, attr_value *i
 	if *memmap.PtrUint32(0x587000, 175072+8*v5) == 0 {
 		return false
 	}
-	obj.client_update = uint32(*memmap.PtrUint32(0x587000, 175076+8*v5))
+	obj.client_update = *memmap.PtrT[*client.ClientUpdateFunc](0x587000, 175076+8*v5)
 	return true
 }
 
@@ -186,7 +186,7 @@ func sub_478730(a1 *int32) {
 	k, freeK := alloc.CString("BuyLabel")
 	v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 328)
 	freeK()
-	nox_go_item_amount_dlg_281(v10, int32(ax), int32(ay), v13, v14, v9, int32(v8), 0, unsafe.Pointer(itemAmountFuncSub478850), nil)
+	nox_go_item_amount_dlg_281(v10, int32(ax), int32(ay), v13, v14, v9, int32(v8), 0, itemAmountFuncSub478850, nil)
 }
 
 func nox_client_tradeXxxBuyAccept_478880(a1 int32, a2 int16) {
@@ -315,7 +315,7 @@ func sub_479740(a1 int32, a2 uint32) {
 		k, freeK := alloc.CString("RepairLabel")
 		v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1580)
 		freeK()
-		nox_go_item_amount_dlg_281(v6, mpos.x, mpos.y, a1, v9, v2, 1, 0, unsafe.Pointer(itemAmountFuncSub479820), unsafe.Pointer(itemAmountFuncSub479810))
+		nox_go_item_amount_dlg_281(v6, mpos.x, mpos.y, a1, v9, v2, 1, 0, itemAmountFuncSub479820, itemAmountFuncSub479810)
 		dword_5d4594_1098620 = 1
 	}
 }

@@ -778,7 +778,7 @@ func nox_game_showGameSel_4379F0() int32 {
 	if nox_wol_wnd_world_814980 != nil {
 		dword_5d4594_815044 = 0
 		nox_wnd_xxx_815040.state = NOX_GUI_ANIM_IN
-		nox_wnd_xxx_815040.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub438330))
+		nox_wnd_xxx_815040.fnc_done_out = guiAnimFuncSub438330
 		sub_43BE40(3)
 		nox_xxx_clientPlaySoundSpecial_452D80(922, 100)
 		nox_window_set_hidden(nox_wol_wnd_world_814980, 0)
@@ -810,8 +810,8 @@ func nox_game_showGameSel_4379F0() int32 {
 		return 0
 	}
 	anim.field_0 = 10000
-	anim.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub438370))
-	anim.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub438330))
+	anim.field_12 = guiAnimFuncSub438370
+	anim.fnc_done_out = guiAnimFuncSub438330
 
 	w984 := nox_xxx_wndGetChildByID_46B0C0(world, 10020)
 	w988 := nox_xxx_wndGetChildByID_46B0C0(world, 10021)

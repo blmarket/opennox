@@ -949,7 +949,7 @@ func sub_464BD0(a1 int32, a2 int32, a3 uint32) int32 {
 					v53 := int32(drag.TypeIDVal)
 					v52 := int32(drag.NetCode32)
 					v50 := nox_strman_loadString_40F1D0(internCStr("DropLabel"), nil, internCStr(guiinvFile289), 4148)
-					nox_gui_itemAmountDialog_4C0430(v50, v58.field_0, v58.field_4, v52, v53, v49, int32(v48+1), 0, unsafe.Pointer(itemAmountFuncSub465CD0), nil)
+					nox_gui_itemAmountDialog_4C0430(v50, v58.field_0, v58.field_4, v52, v53, v49, int32(v48+1), 0, itemAmountFuncSub465CD0, nil)
 				} else if sub_4C12C0() == 0 {
 					nox_xxx_clientDrop_465BE0(&v57)
 				}

@@ -149,7 +149,7 @@ func nox_xxx_strikeMechGolem_549960(p1 unsafe.Pointer) int32 {
 func sub_549E00(a1 int32) int32 {
 	p1 := intPtr(a1)
 	pos := unsafe.Pointer(&AsObjectP(p1).PosVec)
-	nox_xxx_mapPushUnitsAround_52E040((*types.Pointf)(pos), 150.0, 10.0, 150.0, (*nox_object_t)(p1), 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040((*types.Pointf)(pos), 150.0, 10.0, 150.0, (*nox_object_t)(p1), nil, 0)
 	nox_xxx_mapDamageUnitsAround_4E25B0((*float32)(pos), 150.0, 10.0, 148, 7, (*nox_object_t)(p1), nil)
 	nox_xxx_netSparkExplosionFx_5231B0((*float32)(pos), int8(255-256))
 	nox_xxx_aud_501960(42, (*nox_object_t)(p1), 0, 0)

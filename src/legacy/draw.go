@@ -408,6 +408,8 @@ func Sub_499F60(p int, pos image.Point, a4 int, a5, a6, a7, a8, a9 int, a10 int)
 }
 
 type (
+	RGBTo565Func           = funcptr.Callback[func(*uint8, *uint16) *uint16]
+	RGBFrom565Func         = funcptr.Callback[func(*uint8, *uint8) *uint8]
 	tileDrawFunc           = funcptr.Callback[func(p *int2, img, id uint32)]
 	tileEdgeDrawFunc       = funcptr.Callback[func(a1, a2 int32) int32]
 	screenParticleDrawFunc = funcptr.Callback[func(vp *noxrender.Viewport, p *nox_screenParticle) int32]
@@ -441,23 +443,23 @@ func init() {
 	})
 }
 
-func Get_sub_480250() unsafe.Pointer {
-	return unsafe.Pointer(drawFunc480250)
+func Get_sub_480250() *RGBTo565Func {
+	return drawFunc480250
 }
-func Get_sub_480220() unsafe.Pointer {
-	return unsafe.Pointer(drawFunc480220)
+func Get_sub_480220() *RGBFrom565Func {
+	return drawFunc480220
 }
-func Get_nox_xxx_tileDraw_4815E0() unsafe.Pointer {
-	return unsafe.Pointer(tileDrawFuncTex)
+func Get_nox_xxx_tileDraw_4815E0() *tileDrawFunc {
+	return tileDrawFuncTex
 }
-func Get_nox_xxx_drawTexEdgesProbably_481900() unsafe.Pointer {
-	return unsafe.Pointer(tileEdgeDrawFuncTex)
+func Get_nox_xxx_drawTexEdgesProbably_481900() *tileEdgeDrawFunc {
+	return tileEdgeDrawFuncTex
 }
-func Get_sub_481770() unsafe.Pointer {
-	return unsafe.Pointer(tileDrawFuncFlat)
+func Get_sub_481770() *tileDrawFunc {
+	return tileDrawFuncFlat
 }
-func Get_nullsub_8() unsafe.Pointer {
-	return unsafe.Pointer(tileEdgeDrawFuncNull)
+func Get_nullsub_8() *tileEdgeDrawFunc {
+	return tileEdgeDrawFuncNull
 }
 func Sub_435120(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	sub_435120((*paletteRGBXGame12)(a1), (*paletteRGBGame12)(a2))

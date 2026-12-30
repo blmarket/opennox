@@ -515,11 +515,11 @@ func Set_nox_video_tileBuf_ptr_3798796(v unsafe.Pointer) {
 func Set_nox_video_tileBuf_end_3798844(v uintptr) {
 	nox_video_tileBuf_end_3798844 = v
 }
-func Set_func_587000_154940(v unsafe.Pointer) {
-	func_587000_154940 = (*[0]byte)(v)
+func Set_func_587000_154940(v *tileDrawFunc) {
+	func_587000_154940 = v
 }
-func Set_func_587000_154944(v unsafe.Pointer) {
-	func_587000_154944 = (*[0]byte)(v)
+func Set_func_587000_154944(v *tileEdgeDrawFunc) {
+	func_587000_154944 = v
 }
 func Set_dword_5d4594_3799452(v int) {
 	dword_5d4594_3799452 = uint32(v)

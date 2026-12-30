@@ -19,7 +19,7 @@ var _ unsafe.Pointer
 var (
 	ctest219_log [64][3]uint32
 	ctest219_n   int
-	ctest219_cbs [2]unsafe.Pointer
+	ctest219_cbs [2]*tileEdgeDrawFunc
 )
 
 func ctest219_rec(id int, a1 uint32, a2 unsafe.Pointer) int32 {
@@ -47,7 +47,7 @@ func init() {
 		cb := funcptr.New(fmt.Sprintf("ctest219_cb%d", id), func(a1, a2 int32) int32 {
 			return ctest219_rec(id, uint32(a1), intPtr(a2))
 		})
-		ctest219_cbs[i] = unsafe.Pointer(cb)
+		ctest219_cbs[i] = cb
 	}
 }
 
@@ -59,8 +59,8 @@ func ctestvar_nox_color_yellow_2589772() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&nox_color_yellow_2589772), int(unsafe.Sizeof(nox_color_yellow_2589772))
 }
 
-func ctest219_set_func_154944(fn unsafe.Pointer) {
-	func_587000_154944 = (*[0]byte)(fn)
+func ctest219_set_func_154944(fn *tileEdgeDrawFunc) {
+	func_587000_154944 = fn
 }
 
 func ctestvar_func_587000_154944() (unsafe.Pointer, int) {
@@ -86,9 +86,9 @@ func ctest_sub_4BDF70(a1 unsafe.Pointer) int32 {
 // ctest219Cb is the function of the draws of the edges for the tests of the id i (0 or 1).
 func ctest219Cb(i int) unsafe.Pointer {
 	if i != 0 {
-		return ctest219_cbs[1]
+		return unsafe.Pointer(ctest219_cbs[1])
 	}
-	return ctest219_cbs[0]
+	return unsafe.Pointer(ctest219_cbs[0])
 }
 
 // ctest219Log returns the log of the calls of the functions of the tests (of the first 64: their

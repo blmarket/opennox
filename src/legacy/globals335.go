@@ -42,7 +42,7 @@ func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *float32) {
 			*memmap.PtrUint32(0x5D4594, 2488688) = uint32(s.Types.IndByID("MediumFlame"))
 		}
 		nox_xxx_mapDamageUnitsAround_4E25B0((*float32)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)), 100.0, 30.0, 30, 7, (*nox_object_t)(p1), nil)
-		nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, 100.0, 30.0, 60.0, (*nox_object_t)(p1), 0, 0)
+		nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, 100.0, 30.0, 60.0, (*nox_object_t)(p1), nil, 0)
 		v12, freeV12 := alloc.New(float4{})
 		defer freeV12()
 		v12.field_0 = float32(AsObjectP(p1).PosVec.X)

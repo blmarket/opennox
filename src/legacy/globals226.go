@@ -28,22 +28,15 @@ func sub_487070(lpMem unsafe.Pointer) {
 	*memmap.PtrUint32(0x5D4594, 1193332) = 0
 }
 
-type audioDriverVtable struct {
-	_    [5]unsafe.Pointer
-	Init unsafe.Pointer
-	_    [2]unsafe.Pointer
-	Free unsafe.Pointer
-}
-
-func sub_486FE0(a1 int32) *nox_audio_driver_t {
+func sub_486FE0(a1 *AudioDriverDef) *nox_audio_driver_t {
 	// Allocates a driver of the definition a1 (zeroed: the memset of the C code after its calloc,
 	// and its clear of the count at 16, are of no change; of none, it crashes, as in C): of its
 	// links empty, and of the definition (at 12). Of the function of the definition (at 20) of the
 	// driver: of 0, the driver; else it frees it (sub_487030), for none.
 	v1 := nativeAlloc[nox_audio_driver_t]()
 	sub_425770(unsafe.Pointer(v1))
-	v1.field_12 = intPtr(a1)
-	if CallAudioFunc((*audioDriverVtable)(intPtr(a1)).Init, unsafe.Pointer(v1)) == 0 {
+	v1.field_12 = a1
+	if CallAudioFunc(a1.Init, unsafe.Pointer(v1)) == 0 {
 		return v1
 	}
 	sub_487030(v1)
@@ -65,7 +58,7 @@ func sub_4872C0(lpMem *nox_audio_channel_t) {
 	// its index at 24, signed; of the driver and the index read again), and uncounts it of the
 	// driver (at 16, read again; of 0 at least, signed).
 	sub_487910(lpMem, -1)
-	CallAudioFunc((*audioDriverVtable)(lpMem.field_20.field_12).Free, unsafe.Pointer(lpMem))
+	CallAudioFunc(lpMem.field_20.field_12.Free, unsafe.Pointer(lpMem))
 
 	// (As a word: signed index can point outside channels[] into non-pointer fields.)
 	*(*uintptr)(unsafe.Pointer(audioChannelSlot(lpMem.field_20, int(int32(lpMem.field_24))))) = 0

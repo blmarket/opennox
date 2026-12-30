@@ -11,11 +11,11 @@ import (
 type AudioFunc = funcptr.Callback[func(unsafe.Pointer) int32]
 type FocusFunc = funcptr.Callback[func(int32)]
 
-func CallAudioFunc(fn unsafe.Pointer, arg unsafe.Pointer) int32 {
+func CallAudioFunc(fn *AudioFunc, arg unsafe.Pointer) int32 {
 	if fn == nil {
 		return 0
 	}
-	return (*AudioFunc)(fn).Func()(arg)
+	return fn.Func()(arg)
 }
 
 var (
@@ -200,16 +200,16 @@ func sub_486520(a2 *interp.TimerGroup) int {
 	return 0
 }
 
-func Sub_42EBB0(a1 int, a2 unsafe.Pointer, a3 int, a4 string) {
+func Sub_42EBB0(a1 int, a2 *FocusFunc, a3 int, a4 string) {
 	sub_42EBB0(uint32(a1), a2, int32(a3), internCStr(a4))
 }
 
-func Get_sub_43E910() unsafe.Pointer {
-	return unsafe.Pointer(focusFuncSub43E910)
+func Get_sub_43E910() *FocusFunc {
+	return focusFuncSub43E910
 }
 
-func Get_sub_43E8E0() unsafe.Pointer {
-	return unsafe.Pointer(focusFuncSub43E8E0)
+func Get_sub_43E8E0() *FocusFunc {
+	return focusFuncSub43E8E0
 }
 
 func Get_dword_587000_127004() unsafe.Pointer {
@@ -304,8 +304,8 @@ func Sub_451850(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	sub_451850(int32(uintptr(a1)), a2)
 }
 
-func Sub_486FA0(a1 int) {
-	sub_486FA0(int32(a1))
+func Sub_486FA0(def *AudioDriverDef) {
+	sub_486FA0(def)
 }
 
 type AudioFormat struct {

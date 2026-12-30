@@ -36,7 +36,7 @@ func nox_thing_slave_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 }
 
 func nox_things_slave_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *int8) bool {
-	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncSlave))
+	obj.draw_func = drawFuncSlave
 	v3 := nox_xxx_spriteLoadStaticRandomData_44C000(attr_value, f)
 	obj.field_5c = v3
 	obj.field_60 = 0
@@ -59,7 +59,7 @@ func nox_thing_static_random_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int
 }
 
 func nox_things_static_random_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *int8) bool {
-	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncStaticRandom))
+	obj.draw_func = drawFuncStaticRandom
 	obj.field_5c = nox_xxx_spriteLoadStaticRandomData_44C000(attr_value, f)
 	return obj.field_5c != nil
 }

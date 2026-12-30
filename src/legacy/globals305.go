@@ -292,8 +292,8 @@ func nox_xxx_plrLoad_41A480(a1 *int8) int32 {
 		for {
 			off := uintptr(55936 + 12*v2)
 			if v5 == memmap.Uint32(0x587000, off+4) {
-				fn := intPtr(int32(memmap.Uint32(0x587000, off+8)))
-				if g305_call_fn1(fn, nil) == 0 {
+				fn := *memmap.PtrT[*saveSectionFunc](0x587000, off+8)
+				if fn == nil || fn.Func()(0) == 0 {
 					nox_xxx_cryptClose_4269F0()
 					return 0
 				}

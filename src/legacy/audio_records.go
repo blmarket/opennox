@@ -28,9 +28,13 @@ type audioBag struct {
 	Size           uint32
 }
 
-type audioDriverDef struct {
-	_           [8]byte
-	Mode, Flags uint32
+type AudioDriverDef struct {
+	_              [8]byte
+	Mode, Flags    uint32
+	_              uint32
+	Init, Destroy  *AudioFunc
+	ChanInit, Free *AudioFunc
+	VoiceVtable    *audioVoiceVtable
 }
 type audioLists struct {
 	Drivers, Channels [3]unsafe.Pointer
@@ -55,7 +59,7 @@ type AudioChannel nativeAudioChannel
 
 func (v *AudioVoice) Sample() *AudioSample     { return (*AudioSample)(v.field_272) }
 func (v *AudioVoice) SetSample(s *AudioSample) { v.field_272 = unsafe.Pointer(s) }
-func (v *AudioVoice) OnEnd() unsafe.Pointer    { return v.field_284 }
+func (v *AudioVoice) OnEnd() *AudioFunc        { return v.field_284 }
 func (v *AudioVoice) Timers() *interp.TimerGroup {
 	return (*interp.TimerGroup)(unsafe.Pointer(&v.field_176))
 }
@@ -77,14 +81,14 @@ func (c *AudioChannel) Timers() *interp.TimerGroup {
 	return (*interp.TimerGroup)(unsafe.Pointer(&c.field_88))
 }
 func (c *AudioChannel) InitVoices() { c.field_196 = 24 }
-func (l *audioLists) UpdateChannels(call func(unsafe.Pointer, unsafe.Pointer)) {
+func (l *audioLists) UpdateChannels() {
 	if l.Depth != 0 {
 		return
 	}
 	for ptr := l.Channels[0]; ptr != unsafe.Pointer(&l.Channels); {
 		c := (*AudioChannel)(ptr)
 		if c.field_12&2 == 0 {
-			call(unsafe.Pointer(c.field_216), ptr)
+			CallAudioFunc(c.field_216, ptr)
 		}
 		ptr = c.list[0]
 	}

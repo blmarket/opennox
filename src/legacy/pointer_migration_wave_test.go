@@ -167,8 +167,8 @@ func TestMigratedCustomStructLayouts(t *testing.T) {
 	if unsafe.Offsetof(audioStream212{}.WaveFile) != 272 ||
 		unsafe.Offsetof(audioStream212{}.CurFile) != 280 ||
 		unsafe.Offsetof(audioStream212{}.BytesLeft) != 284 ||
-		unsafe.Offsetof(audioDriverDef212{}.Flags) != 12 ||
-		unsafe.Offsetof(audioDriverDef212{}.Destroy) != 24 {
+		unsafe.Offsetof(AudioDriverDef{}.Flags) != 12 ||
+		unsafe.Offsetof(AudioDriverDef{}.Destroy) != 24 {
 		t.Fatalf("globals212 layout mismatch")
 	}
 	if unsafe.Sizeof(serverFilter316{}) != 44 ||

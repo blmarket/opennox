@@ -470,9 +470,9 @@ func Nox_xxx_unitsHaveSameTeam_4EC520(a1, a2 *server.Object) bool {
 	return nox_xxx_unitsHaveSameTeam_4EC520(asObjectC(a1), asObjectC(a2)) != 0
 }
 
-func Nox_xxx_mapPushUnitsAround_52E040(pos types.Pointf, a2 float32, a3 float32, a4 float32, a5 *server.Object, a6 int, a7 int) {
+func Nox_xxx_mapPushUnitsAround_52E040(pos types.Pointf, a2 float32, a3 float32, a4 float32, a5 *server.Object, a6 *RadialPushFunc, a7 int) {
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	nox_xxx_mapPushUnitsAround_52E040(cpos, float32(a2), float32(a3), float32(a4), asObjectC(a5), int32(a6), int32(a7))
+	nox_xxx_mapPushUnitsAround_52E040(cpos, float32(a2), float32(a3), float32(a4), asObjectC(a5), a6, int32(a7))
 }

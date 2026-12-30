@@ -41,7 +41,7 @@ func sub_4A2610(a1 int32, a2 *int2, a3 *nox_list_item_t) int32 {
 	}
 	if int32(dword_5d4594_1307720) > 0 {
 		fn, freeFn := alloc.CString("proxlist.wnd")
-		cb := (*gui.WindowProcFunc)(unsafe.Pointer((*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))).field_94))
+		cb := (*nox_window)(intPtr(a1)).field_94
 		w := nox_new_window_from_file((*int8)(unsafe.Pointer(fn)), cb)
 		freeFn()
 		dword_5d4594_1307716 = uint32(uintptr(unsafe.Pointer(w)))

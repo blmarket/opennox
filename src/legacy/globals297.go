@@ -630,7 +630,7 @@ func sub_43AA70() *int8 {
 
 func sub_43B460() int32 {
 	sub_438370()
-	nox_wnd_xxx_815040.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub43B490))
+	nox_wnd_xxx_815040.fnc_done_out = guiAnimFuncSub43B490
 	nox_xxx_wnd_46C6E0((*nox_window)(dword_5d4594_815000))
 	return nox_xxx_wnd_46ABB0((*nox_window)(dword_5d4594_814984), 0)
 }

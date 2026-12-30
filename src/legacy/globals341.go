@@ -306,7 +306,7 @@ func nox_xxx_collideBoom_4E9770(a1, a2 int32, a3 *float32) {
 		return
 	}
 	nox_xxx_mapDamageUnitsAround_4E25B0((*float32)(unsafe.Pointer(&AsObjectP(p1).PosVec)), float32(memmap.Float32(0x5D4594, 1567976)), 5.0, int(memmap.Int32(0x5D4594, 1567972)), 7, (*nox_object_t)(p1), nil)
-	nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, float32(memmap.Float32(0x5D4594, 1567980)), float32(memmap.Float32(0x5D4594, 1567980)), float32(memmap.Float32(0x5D4594, 1567984)), (*nox_object_t)(p1), 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, float32(memmap.Float32(0x5D4594, 1567980)), float32(memmap.Float32(0x5D4594, 1567980)), float32(memmap.Float32(0x5D4594, 1567984)), (*nox_object_t)(p1), nil, 0)
 	nox_xxx_aud_501960(84, (*nox_object_t)(p1), 0, 0)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 }
@@ -333,7 +333,7 @@ func nox_xxx_fireballCollide_4E9AC0(a1, a2 int32) {
 	if v4 {
 		b0 := uint32(*(*uint8)(v3))
 		v7 := float32(float64(b0) * 0.66666669)
-		nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, float32(v7), 0, 50.0, (*nox_object_t)(p1), 0, 0)
+		nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, float32(v7), 0, 50.0, (*nox_object_t)(p1), nil, 0)
 		if a2 != 0 {
 			v11 := int32(b0 >> 1)
 			v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))

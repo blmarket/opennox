@@ -2,7 +2,6 @@ package legacy
 
 import (
 	"image"
-	"unsafe"
 
 	"github.com/opennox/libs/client/keybind"
 
@@ -186,6 +185,6 @@ var focusFuncInputReset = funcptr.New("nox_input_reset_430140", func(a1 int32) {
 	nox_input_reset_430140(int(a1))
 })
 
-func Get_nox_input_reset_430140() unsafe.Pointer {
-	return unsafe.Pointer(focusFuncInputReset)
+func Get_nox_input_reset_430140() *FocusFunc {
+	return focusFuncInputReset
 }

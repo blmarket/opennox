@@ -25,7 +25,7 @@ var (
 var _ = [1]struct{}{}[52-unsafe.Sizeof(Nox_screenParticle{})]
 
 type Nox_screenParticle struct {
-	Draw_fnc unsafe.Pointer      // 0, 0, func(unsafe.Pointer, *Nox_screenParticle) int
+	Draw_fnc *screenParticleDrawFunc
 	Field_4  uint32              // 1, 4
 	Field_8  uint32              // 2, 8
 	Field_12 uint32              // 3, 12, color

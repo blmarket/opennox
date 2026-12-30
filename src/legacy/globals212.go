@@ -19,13 +19,6 @@ type audioStream212 struct {
 	BytesLeft uint32 // 71, 284
 }
 
-type audioDriverDef212 struct {
-	_       [12]byte
-	Flags   uint32 // 3, 12
-	_       [8]byte
-	Destroy unsafe.Pointer // 6, 24
-}
-
 func sub_486DB0(a1 *audioStream212, a2 *int8, a3 int32) int32 {
 	// Reads a3 bytes (at most the count left, at 284, signed) of the current file of the stream
 	// (at 280) into a2, of the count read (of 0 for none, or of no file), taken off the count left.
@@ -66,8 +59,8 @@ func sub_487030(lpMem *nox_audio_driver_t) {
 	// Frees the driver, after the function of its definition (at 24 of its definition at 12) of
 	// it, and the clear of the flag 1 of its definition (read again, at 12).
 	p := unsafe.Pointer(lpMem)
-	CallAudioFunc((*audioDriverDef212)(lpMem.field_12).Destroy, p)
-	def := (*audioDriverDef212)(lpMem.field_12)
+	CallAudioFunc(lpMem.field_12.Destroy, p)
+	def := lpMem.field_12
 	def.Flags &^= 1
 	alloc.FreePinned(p)
 }

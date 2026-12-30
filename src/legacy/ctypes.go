@@ -1,7 +1,13 @@
 // Pure-Go layout-compatible definitions extracted from legacy C headers.
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/server"
+)
 
 var _ = unsafe.Sizeof(0)
 
@@ -97,8 +103,6 @@ type nox_engine_flag uint32
 type nox_entryField_data = c_struct_nox_entryField_data
 
 type nox_friend_list_t = c_struct_nox_friend_list_t
-
-type nox_group_fn_t *[0]byte
 
 type nox_gui_anim_state uint32
 
@@ -304,7 +308,7 @@ type cstruct_3 struct {
 }
 
 type cstruct_43 struct {
-	fnc     *[0]byte
+	fnc     *FocusFunc
 	field_4 int32
 	name    [12]int8
 }
@@ -437,19 +441,19 @@ type c_struct_nox_audio_channel_t struct {
 	field_196 uint32
 	field_200 [3]unsafe.Pointer
 	field_212 uint32
-	field_216 *[0]byte
+	field_216 *AudioFunc
 	field_220 uint32
 	field_224 uint64
 	field_232 uint64
 	field_240 uint64
 	field_248 uint64
-	field_256 unsafe.Pointer
+	field_256 *audioVoiceVtable
 	field_260 uint32
 }
 
 type c_struct_nox_audio_driver_t struct {
 	list     [3]unsafe.Pointer
-	field_12 unsafe.Pointer
+	field_12 *AudioDriverDef
 	field_16 uint32
 	field_20 uint32
 	channels [16]*c_struct_nox_audio_channel_t
@@ -473,21 +477,21 @@ type c_struct_nox_audio_voice_t struct {
 	field_124 uint32
 	field_128 uint32
 	field_132 *c_struct_nox_audio_channel_t
-	field_136 unsafe.Pointer
-	field_140 unsafe.Pointer
-	field_144 unsafe.Pointer
-	field_148 unsafe.Pointer
+	field_136 *AudioFunc
+	field_140 *AudioFunc
+	field_144 *AudioFunc
+	field_148 *AudioFunc
 	field_152 uint32
 	field_156 uint32
 	field_160 uint32
 	field_164 uint32
 	field_168 uint32
-	field_172 unsafe.Pointer
+	field_172 *audioVoiceVtable
 	field_176 [24]uint32
 	field_272 unsafe.Pointer
-	field_276 unsafe.Pointer
-	field_280 unsafe.Pointer
-	field_284 unsafe.Pointer
+	field_276 *AudioFunc
+	field_280 *AudioFunc
+	field_284 *AudioFunc
 	field_288 *uint32
 	field_292 uint32
 	field_296 uint32
@@ -605,7 +609,7 @@ type c_struct_nox_drawable struct {
 	field_74_2          uint8
 	field_74_3          uint8
 	field_74_4          uint8
-	draw_func           *[0]byte
+	draw_func           *client.DrawFunc
 	field_76            unsafe.Pointer
 	field_77            uint32
 	field_78            uint32
@@ -647,8 +651,8 @@ type c_struct_nox_drawable struct {
 	field_112           uint32
 	field_113           uint32
 	field_114           uint32
-	field_115           uint32
-	field_116           uint32
+	field_115           *client.ClientUpdateFunc
+	field_116           *client.ClientUpdateFunc
 	field_117           uint32
 	field_118           uint32
 	field_119           uint32
@@ -695,10 +699,10 @@ type c_struct_nox_gui_animation struct {
 	in_dy        int32
 	next         *c_struct_nox_gui_animation
 	prev         *c_struct_nox_gui_animation
-	field_12     *[0]byte
-	field_13     *[0]byte
-	fnc_done_out *[0]byte
-	fnc_done_in  *[0]byte
+	field_12     *gui.AnimFunc
+	field_13     *gui.AnimFunc
+	fnc_done_out *gui.AnimFunc
+	fnc_done_in  *gui.AnimFunc
 	state        nox_gui_anim_state
 }
 
@@ -1006,9 +1010,9 @@ type c_struct_nox_monsterDef_t struct {
 	missileAttackFrame        uint32
 	missileAttackMinDelay     uint32
 	missileAttackMaxDelay     uint32
-	dieFunc                   unsafe.Pointer
-	deadFunc                  unsafe.Pointer
-	meleeStrikeFunc           unsafe.Pointer
+	dieFunc                   *server.MonsterDefFunc
+	deadFunc                  *server.MonsterDefFunc
+	meleeStrikeFunc           *server.MonsterDefFunc
 	typeInd                   uint32
 	next                      *c_struct_nox_monsterDef_t
 }
@@ -1515,21 +1519,21 @@ type c_struct_nox_object_t struct {
 	field_169           uint32
 	field_170           uint32
 	field_171           uint32
-	func_init           unsafe.Pointer
+	func_init           *server.InitFunc
 	init_data           unsafe.Pointer
-	func_collide        unsafe.Pointer
+	func_collide        *server.CollideFunc
 	collide_data        unsafe.Pointer
-	func_xfer           *[0]byte
-	func_pickup         *[0]byte
-	func_drop           unsafe.Pointer
-	func_damage         *[0]byte
-	func_damage_sound   unsafe.Pointer
-	func_die            unsafe.Pointer
+	func_xfer           *server.XferFunc
+	func_pickup         *server.PickupFunc
+	func_drop           *server.DropFunc
+	func_damage         *server.DamageFunc
+	func_damage_sound   *server.DamageSoundFunc
+	func_die            *server.DeathFunc
 	die_data            unsafe.Pointer
-	func_use            unsafe.Pointer
+	func_use            *server.UseFunc
 	use_data            unsafe.Pointer
 	field_185           uint32
-	func_update         *[0]byte
+	func_update         *server.UpdateFunc
 	data_update         unsafe.Pointer
 	field_188           uint32
 	field_189           *c_struct_nox_object_editData_t
@@ -1855,7 +1859,7 @@ type c_struct_nox_savegame_xxx struct {
 }
 
 type c_struct_nox_screenParticle struct {
-	draw_fnc *[0]byte
+	draw_fnc *screenParticleDrawFunc
 	field_4  uint32
 	field_8  uint32
 	field_12 uint32
@@ -1932,10 +1936,10 @@ type c_struct_nox_thing struct {
 	shape_w         float32
 	shape_h         float32
 	field_54        uint32
-	draw_func       *[0]byte
+	draw_func       *client.DrawFunc
 	field_5c        unsafe.Pointer
 	field_60        uint32
-	client_update   uint32
+	client_update   *client.ClientUpdateFunc
 	audio_loop      uint32
 	next            *c_struct_nox_thing
 	pretty_image    uint32
@@ -2066,10 +2070,10 @@ type c_struct_nox_window struct {
 	widget_data  unsafe.Pointer
 	draw_data    c_struct_nox_window_data
 	field_92     uint32
-	field_93     *[0]byte
-	field_94     *[0]byte
-	draw_func    *[0]byte
-	tooltip_func *[0]byte
+	field_93     *gui.WindowProcFunc
+	field_94     *gui.WindowProcFunc
+	draw_func    *gui.WindowDrawCallback
+	tooltip_func *gui.WindowTooltipFunc
 	prev         *c_struct_nox_window
 	next         *c_struct_nox_window
 	parent       *c_struct_nox_window

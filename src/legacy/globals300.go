@@ -483,8 +483,8 @@ func sub_4CB880() int32 {
 		return 0
 	}
 	anim.field_0 = 900
-	nox_wnd_xxx_1522608.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4CBB70))
-	nox_wnd_xxx_1522608.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4CBBB0))
+	nox_wnd_xxx_1522608.field_12 = guiAnimFuncSub4CBB70
+	nox_wnd_xxx_1522608.fnc_done_out = guiAnimFuncSub4CBBB0
 	dword_5d4594_1522616 = nox_xxx_wndGetChildByID_46B0C0(w604, 910)
 	dword_5d4594_1522620 = nox_xxx_wndGetChildByID_46B0C0(w604, 911)
 	dword_5d4594_1522624 = nox_xxx_wndGetChildByID_46B0C0(w604, 912)

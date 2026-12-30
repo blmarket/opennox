@@ -48,8 +48,8 @@ func ctest_sub_500770(a1 unsafe.Pointer) float64 {
 	return sub_500770((*int8)(a1))
 }
 
-func ctest_nox_server_scriptExecuteFnForEachGroupObj_502670(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer, a4 int32) {
-	nox_server_scriptExecuteFnForEachGroupObj_502670((*uint8)(a1), a2, nox_group_fn_t(a3), a4)
+func ctest_nox_server_scriptExecuteFnForEachGroupObj_502670(a1 unsafe.Pointer, a2 int32, a3 *groupObjFunc, a4 int32) {
+	nox_server_scriptExecuteFnForEachGroupObj_502670((*uint8)(a1), a2, a3, a4)
 }
 
 func ctest_sub_502E70(a1 int32) float64 {
@@ -116,7 +116,7 @@ func ctest_nox_xxx_mapGenUpdateRoomRect_521850(a1 *nox_mapgen_room_t) int32 {
 	return nox_xxx_mapGenUpdateRoomRect_521850(a1)
 }
 
-func ctest_cb2_264() unsafe.Pointer { return unsafe.Pointer(ctest264_cb2_ptr) }
+func ctest_cb2_264() *groupObjFunc { return ctest264_cb2_ptr }
 
 func ctest_cb2_264_take() [][2]int32 {
 	n := ctest264_cb2_n

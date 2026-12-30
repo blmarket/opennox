@@ -99,7 +99,7 @@ func nox_thing_cond_animate_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int3
 	return 1
 }
 
-func sub_42EBB0(a1 uint32, fnc unsafe.Pointer, field_4 int32, name *int8) {
+func sub_42EBB0(a1 uint32, fnc *FocusFunc, field_4 int32, name *int8) {
 	if a1 == 1 {
 		n := int(ptr_5D4594_754088_cnt)
 		arr := (*obj_5D4594_754088_t)(alloc.ReallocPinned(unsafe.Pointer(ptr_5D4594_754088), unsafe.Sizeof(obj_5D4594_754088_t{})*uintptr(n+1)))
@@ -108,7 +108,7 @@ func sub_42EBB0(a1 uint32, fnc unsafe.Pointer, field_4 int32, name *int8) {
 		}
 		ptr_5D4594_754088 = arr
 		el := &unsafe.Slice(arr, n+1)[n]
-		el.fnc = (*[0]byte)(fnc)
+		el.fnc = fnc
 		el.field_4 = field_4
 		cStrcpy(&el.name[0], name)
 		ptr_5D4594_754088_cnt++
@@ -120,7 +120,7 @@ func sub_42EBB0(a1 uint32, fnc unsafe.Pointer, field_4 int32, name *int8) {
 		}
 		ptr_5D4594_754092 = arr
 		el := &unsafe.Slice(arr, n+1)[n]
-		el.fnc = (*[0]byte)(fnc)
+		el.fnc = fnc
 		el.field_4 = field_4
 		cStrcpy(&el.name[0], name)
 		ptr_5D4594_754092_cnt++

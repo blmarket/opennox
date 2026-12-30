@@ -424,9 +424,9 @@ func sub_452580(a1 *soundInstance) int32 {
 		sub_486320((*interp.Timer)(unsafe.Pointer(&r.field_16[8])), int(v4+100))
 		sub_4BDB20(int32(uintptr(unsafe.Pointer(r))))
 		r.field_152 = uint32(uintptr(unsafe.Pointer(inst)))
-		r.field_140 = unsafe.Pointer(audioFuncSub452770)
-		r.field_144 = unsafe.Pointer(audioFuncSub4526F0)
-		r.field_148 = unsafe.Pointer(audioFuncSub4526D0)
+		r.field_140 = audioFuncSub452770
+		r.field_144 = audioFuncSub4526F0
+		r.field_148 = audioFuncSub4526D0
 		inst.State = 1
 		r.field_112 = unsafe.Pointer(&inst.Timers)
 		if (v1.Mode & 8) != 0 {

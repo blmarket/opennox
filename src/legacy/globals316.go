@@ -129,10 +129,9 @@ func sub_486E30(a1 *nox_audio_channel_t, a2 *nox_audio_voice_t) int32 {
 	return int32(res)
 }
 
-func sub_486FA0(a1 int32) *nox_audio_driver_t {
-	v2 := sub_486FE0(a1)
+func sub_486FA0(p *AudioDriverDef) *nox_audio_driver_t {
+	v2 := sub_486FE0(p)
 	if v2 != nil {
-		p := (*audioDriverDef)(intPtr(a1))
 		p.Flags |= 1
 		sub_487050(v2)
 		if (p.Mode & 2) != 0 {
@@ -234,7 +233,7 @@ func sub_4873C0(a3 *nox_audio_channel_t) int32 {
 				}
 				if hit {
 					sub_4BD840(v12)
-					CallAudioFunc((*audioVoiceVtable)(v12.field_172).Update, cur)
+					CallAudioFunc(v12.field_172.Update, cur)
 				}
 			}
 			cur = v13

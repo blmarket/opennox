@@ -85,7 +85,7 @@ func g321Sub456500() int32 {
 }
 
 func g321AttachStub(w *nox_window) {
-	w.field_94 = (*[0]byte)(unsafe.Pointer(g321StubField94Ptr))
+	w.field_94 = g321StubField94Ptr
 }
 
 func g321SetStubText(s string) {

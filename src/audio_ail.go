@@ -252,7 +252,7 @@ func nox_audio_initall(a3 int) int {
 }
 
 func sub_4311F0() int {
-	legacy.Sub_486FA0(int(memmap.Int32(0x587000, 94032)))
+	legacy.Sub_486FA0(*memmap.PtrT[*legacy.AudioDriverDef](0x587000, 94032))
 	format, free := alloc.New(legacy.AudioFormat{})
 	defer free()
 	*format = legacy.AudioFormat{Format: 4, SampleRate: 22050, Channels: 2, BytesPerSample: 2}
@@ -275,9 +275,7 @@ func sub_486F30() int {
 }
 func sub_486EF0() {
 	if dword_5d4594_1193336 != 0 {
-		(*legacy.AudioLists)(legacy.Get_dword_587000_155144()).UpdateChannels(func(fn, arg unsafe.Pointer) {
-			legacy.CallAudioFunc(fn, arg)
-		})
+		(*legacy.AudioLists)(legacy.Get_dword_587000_155144()).UpdateChannels()
 	}
 }
 

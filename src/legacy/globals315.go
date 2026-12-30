@@ -104,7 +104,7 @@ func nox_xxx_tileDrawMB_481C20_A(vp *nox_draw_viewport_t, v3 int32) {
 			v62 := g315TileImg(int(v15), uint32(v14.Second.Image))
 			v68.field_0 = int32(v76)
 			v68.field_4 = int32(v11 + 23)
-			g315_call_tile_draw(unsafe.Pointer(func_587000_154940), &v68, v62, uint32(hi|uint32(v15)))
+			g315_call_tile_draw(func_587000_154940, &v68, v62, uint32(hi|uint32(v15)))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v15)) = 1
 			if e := v14.Second.Edges; e != nil {
 				nox_xxx_tileCallDrawEdges_481BF0(int32(uintptr(unsafe.Pointer(&v68))), int32(uintptr(unsafe.Pointer(e))))
@@ -115,7 +115,7 @@ func nox_xxx_tileDrawMB_481C20_A(vp *nox_draw_viewport_t, v3 int32) {
 			v63 := g315TileImg(int(v16), uint32(v14.First.Image))
 			v68.field_0 = int32(v76 + 23)
 			v68.field_4 = int32(v11)
-			g315_call_tile_draw(unsafe.Pointer(func_587000_154940), &v68, v63, uint32(hi|uint32(v16)))
+			g315_call_tile_draw(func_587000_154940, &v68, v63, uint32(hi|uint32(v16)))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v16)) = 1
 			if e := v14.First.Edges; e != nil {
 				nox_xxx_tileCallDrawEdges_481BF0(int32(uintptr(unsafe.Pointer(&v68))), int32(uintptr(unsafe.Pointer(e))))
@@ -179,7 +179,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *nox_draw_viewport_t, v78 int32) {
 			v64 := g315TileImg(int(v31), uint32(v30.Second.Image))
 			v68.field_0 = int32(v26)
 			v68.field_4 = int32(v76 + 23)
-			g315_call_tile_draw(unsafe.Pointer(func_587000_154940), &v68, v64, uint32(v31))
+			g315_call_tile_draw(func_587000_154940, &v68, v64, uint32(v31))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v31)) = 1
 			if e := v30.Second.Edges; e != nil {
 				nox_xxx_tileCallDrawEdges_481BF0(int32(uintptr(unsafe.Pointer(&v68))), int32(uintptr(unsafe.Pointer(e))))
@@ -190,7 +190,7 @@ func nox_xxx_tileDrawMB_481C20_B(vp *nox_draw_viewport_t, v78 int32) {
 			v65 := g315TileImg(int(v32), uint32(v30.First.Image))
 			v68.field_0 = int32(v26 + 23)
 			v68.field_4 = int32(v76)
-			g315_call_tile_draw(unsafe.Pointer(func_587000_154940), &v68, v65, uint32(v32))
+			g315_call_tile_draw(func_587000_154940, &v68, v65, uint32(v32))
 			*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v32)) = 1
 			if e := v30.First.Edges; e != nil {
 				nox_xxx_tileCallDrawEdges_481BF0(int32(uintptr(unsafe.Pointer(&v68))), int32(uintptr(unsafe.Pointer(e))))
@@ -249,7 +249,7 @@ func nox_xxx_tileDrawImpl_4826A0(vp *nox_draw_viewport_t) int32 {
 						v18 := g315TileImg(int(v14), uint32(v13.Second.Image))
 						v24.field_0 = int32(v8)
 						v24.field_4 = int32(v6 + 23)
-						g315_call_tile_draw(unsafe.Pointer(func_587000_154940), &v24, v18, uint32(hi|uint32(v14)))
+						g315_call_tile_draw(func_587000_154940, &v24, v18, uint32(hi|uint32(v14)))
 						*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v14)) = 1
 						if e := v13.Second.Edges; e != nil {
 							nox_xxx_tileCallDrawEdges_481BF0(int32(uintptr(unsafe.Pointer(&v24))), int32(uintptr(unsafe.Pointer(e))))
@@ -260,7 +260,7 @@ func nox_xxx_tileDrawImpl_4826A0(vp *nox_draw_viewport_t) int32 {
 						v19 := g315TileImg(int(v15), uint32(v13.First.Image))
 						v24.field_0 = int32(v8 + 23)
 						v24.field_4 = int32(v6)
-						g315_call_tile_draw(unsafe.Pointer(func_587000_154940), &v24, v19, uint32(hi|uint32(v15)))
+						g315_call_tile_draw(func_587000_154940, &v24, v19, uint32(hi|uint32(v15)))
 						*memmap.PtrUint32(0x85B3FC, 228+4*uintptr(v15)) = 1
 						if e := v13.First.Edges; e != nil {
 							nox_xxx_tileCallDrawEdges_481BF0(int32(uintptr(unsafe.Pointer(&v24))), int32(uintptr(unsafe.Pointer(e))))

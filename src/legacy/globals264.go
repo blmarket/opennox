@@ -98,7 +98,7 @@ func sub_500770(a1 *int8) float64 {
 	return 0.0
 }
 
-func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedType int32, a3 nox_group_fn_t, a4 int32) {
+func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedType int32, fn *groupObjFunc, a4 int32) {
 	type scriptGroupNode struct {
 		A, B uint32
 		Next *scriptGroupNode
@@ -112,7 +112,6 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedT
 		return
 	}
 	gp := (*scriptGroup)(unsafe.Pointer(groupPtr))
-	fn := (*groupObjFunc)(unsafe.Pointer(a3))
 	switch gp.Type {
 	case 0:
 		if expectedType != 0 {
@@ -151,7 +150,7 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedT
 	case 3:
 		for l := gp.List; l != nil; l = l.Next {
 			if v11 := nox_server_scriptGetGroup_57C0A0(int(l.A)); v11 != nil {
-				nox_server_scriptExecuteFnForEachGroupObj_502670((*uint8)(v11), expectedType, a3, a4)
+				nox_server_scriptExecuteFnForEachGroupObj_502670((*uint8)(v11), expectedType, fn, a4)
 			}
 		}
 	}

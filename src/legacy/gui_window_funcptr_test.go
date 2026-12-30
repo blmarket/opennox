@@ -74,3 +74,20 @@ func TestGUIWindowFuncPtrLayoutAndStability(t *testing.T) {
 	// Verify gui_widgets.go init saw non-nil winProc_nox_xxx_wndRadioButtonProcPre_4A93C0.
 	require.NotNil(t, Nox_xxx_wndRadioButtonProcPre_4A93C0)
 }
+
+func TestLegacyAnimationCallbacks(t *testing.T) {
+	var a nox_gui_animation
+	require.Equal(t, unsafe.Sizeof(gui.Anim{}), unsafe.Sizeof(a))
+	calls := 0
+	fn := gui.NewAnimFunc("test_anim", func() int { calls++; return 1 })
+	nox_go_set_anim_283(&a, fn, nil)
+	view := (*gui.Anim)(unsafe.Pointer(&a))
+	require.Same(t, fn, view.Func12Ptr)
+	require.Nil(t, view.FncDoneOutPtr)
+	view.Func13Ptr = fn
+	view.FncDoneInPtr = fn
+	require.Same(t, fn, a.fnc_done_in)
+	callAnimFuncPtr(a.field_13)
+	callAnimFuncPtr(a.fnc_done_out)
+	require.Equal(t, 1, calls)
+}

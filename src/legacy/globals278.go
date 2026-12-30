@@ -77,7 +77,7 @@ func nox_thing_door_draw(a1 *uint32, dr *nox_drawable) int32 {
 }
 
 func nox_things_door_draw_parse(obj *nox_thing, f *nox_memfile, attrValue *int8) bool {
-	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncDoor))
+	obj.draw_func = drawFuncDoor
 	v3 := nox_xxx_spriteLoadStaticRandomData_44C000(attrValue, f)
 	obj.field_5c = v3
 	return bool(v3 != nil)
@@ -708,7 +708,7 @@ func sub_4A4A20(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 					sub_4A4B70(v5)
 				}
 				sub_4A4970()
-				nox_wnd_xxx_1307732.field_13 = (*[0]byte)(unsafe.Pointer(guiAnimFuncShowSelColor))
+				nox_wnd_xxx_1307732.field_13 = guiAnimFuncShowSelColor
 			}
 		}
 		nox_xxx_clientPlaySoundSpecial_452D80(921, 100)
@@ -982,7 +982,7 @@ func nox_things_animate_state_draw_parse(obj *nox_thing, f *nox_memfile, attrVal
 		}
 	}
 	obj.field_54 = 2
-	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncAnimateState))
+	obj.draw_func = drawFuncAnimateState
 	obj.field_5c = unsafe.Pointer(data)
 	data = nil
 	return true

@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"testing"
 	"unsafe"
+
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 func TestAudioRecordLayout(t *testing.T) {
@@ -12,7 +14,7 @@ func TestAudioRecordLayout(t *testing.T) {
 	var q audioQueue
 	var n audioQueueNode
 	var lists audioLists
-	var def audioDriverDef
+	var def AudioDriverDef
 	if unsafe.Sizeof(bag) != 288 || unsafe.Offsetof(bag.Path) != 8 || unsafe.Offsetof(bag.File) != 268 || unsafe.Offsetof(bag.External) != 272 || unsafe.Offsetof(bag.UseExternal) != 276 || unsafe.Offsetof(bag.Current) != 280 || unsafe.Offsetof(bag.Size) != 284 {
 		t.Fatal("audio bag layout changed")
 	}
@@ -88,11 +90,15 @@ func TestAudioUpdateChannels(t *testing.T) {
 	c.list[0] = unsafe.Pointer(&l.Channels)
 	b.field_12 = 2
 	var seen []unsafe.Pointer
-	call := func(fn, p unsafe.Pointer) { seen = append(seen, p) }
+	call := funcptr.New("test_channel_update", func(p unsafe.Pointer) int32 {
+		seen = append(seen, p)
+		return 0
+	})
+	a.field_216, b.field_216, c.field_216 = call, call, call
 	l.Depth = 1
-	l.UpdateChannels(call)
+	l.UpdateChannels()
 	l.Depth = 0
-	l.UpdateChannels(call)
+	l.UpdateChannels()
 	if len(seen) != 2 || seen[0] != unsafe.Pointer(&a) || seen[1] != unsafe.Pointer(&c) {
 		t.Fatal(seen)
 	}
@@ -135,5 +141,19 @@ func TestBoltRecord(t *testing.T) {
 	var bolt boltData
 	if unsafe.Sizeof(bolt) != 13 || unsafe.Offsetof(bolt.Lifetime) != 1 || unsafe.Offsetof(bolt.Endpoints) != 5 {
 		t.Fatal("packed bolt")
+	}
+}
+
+func TestAudioCallbackLayout(t *testing.T) {
+	var d AudioDriverDef
+	var v audioVoiceVtable
+	if unsafe.Sizeof(d) != 40 || unsafe.Offsetof(d.Init) != 20 || unsafe.Offsetof(d.Destroy) != 24 ||
+		unsafe.Offsetof(d.ChanInit) != 28 || unsafe.Offsetof(d.Free) != 32 || unsafe.Offsetof(d.VoiceVtable) != 36 {
+		t.Fatal("audio driver callbacks no longer match the driver definition at 0x587000 + 93992")
+	}
+	if unsafe.Sizeof(v) != 40 || unsafe.Offsetof(v.Init) != 4 || unsafe.Offsetof(v.Free) != 8 ||
+		unsafe.Offsetof(v.Start) != 12 || unsafe.Offsetof(v.Stop) != 16 ||
+		unsafe.Offsetof(v.Update) != 32 || unsafe.Offsetof(v.OnEnd) != 36 {
+		t.Fatal("audio voice callbacks no longer match the voice table at 0x587000 + 93952")
 	}
 }

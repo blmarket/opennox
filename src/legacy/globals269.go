@@ -488,7 +488,7 @@ func sub_548B60() {
 	dword_5d4594_2491552 = 0
 }
 
-func loadMonsterDefFnTable(a2 *int8, tabOff uintptr) (unsafe.Pointer, bool) {
+func loadMonsterDefFnTable(a2 *int8, tabOff uintptr) (*server.MonsterDefFunc, bool) {
 	s2 := GoString(a2)
 	if strings.EqualFold("NULL", s2) {
 		return nil, true
@@ -499,7 +499,7 @@ func loadMonsterDefFnTable(a2 *int8, tabOff uintptr) (unsafe.Pointer, bool) {
 	}
 	for v4 := uintptr(0); ; v4++ {
 		if s2 == GoStringP(u32Ptr(v3)) {
-			return u32Ptr(memmap.Uint32(0x587000, tabOff+4+8*v4)), true
+			return *memmap.PtrT[*server.MonsterDefFunc](0x587000, tabOff+4+8*v4), true
 		}
 		v3 = memmap.Uint32(0x587000, tabOff+8*(v4+1))
 		if v3 == 0 {
@@ -810,7 +810,7 @@ func sub_549D80(a1 int32) int32 {
 		v1 = 30
 	}
 	pos := unsafe.Pointer(&AsObjectP(p1).PosVec)
-	nox_xxx_mapPushUnitsAround_52E040((*types.Pointf)(pos), 96.0, 10.0, 100.0, (*nox_object_t)(p1), 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040((*types.Pointf)(pos), 96.0, 10.0, 100.0, (*nox_object_t)(p1), nil, 0)
 	nox_xxx_mapDamageUnitsAround_4E25B0((*float32)(pos), 96.0, 10.0, v1, 7, (*nox_object_t)(p1), nil)
 	nox_xxx_netSparkExplosionFx_5231B0((*float32)(pos), int8(-128))
 	nox_xxx_aud_501960(42, (*nox_object_t)(p1), 0, 0)

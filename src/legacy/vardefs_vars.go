@@ -700,7 +700,9 @@ var nox_win_unk5 *nox_window
 var dword_5d4594_1062452 *nox_window
 var nox_windows_arr_1093036 [7]nox_window_yyy
 var ptr_5D4594_2650668 **obj_5D4594_2650668_t
+
 const ptr_5D4594_2650668_cap int32 = 128
+
 var nox_client_inventory_grid_1050020 [NOX_INVENTORY_CELLS_MAX]nox_inventory_cell_t
 var nox_client_fadeObjects_80836 uint32 = 1
 var nox_common_maplist nox_list_item_t
@@ -713,13 +715,14 @@ var dword_5d4594_1308164 unsafe.Pointer
 var dword_5d4594_1193156 uint32
 var nox_pixbuffer_rows_3798784 **uint8
 var dword_5d4594_1096640 unsafe.Pointer
-var func_587000_154940 *[0]byte
-var func_587000_154944 *[0]byte
+var func_587000_154940 *tileDrawFunc
+var func_587000_154944 *tileEdgeDrawFunc
 
 func init() {
-	func_587000_154940 = (*[0]byte)(unsafe.Pointer(tileDrawFuncTex))
-	func_587000_154944 = (*[0]byte)(unsafe.Pointer(tileEdgeDrawFuncTex))
+	func_587000_154940 = tileDrawFuncTex
+	func_587000_154944 = tileEdgeDrawFuncTex
 }
+
 var nox_client_spriteUnderCursorXxx_1096644 unsafe.Pointer
 var nox_client_highResFloors_154952 uint32 = 1
 var nox_video_tileBuf_ptr_3798796 unsafe.Pointer

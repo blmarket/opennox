@@ -681,9 +681,8 @@ func sub_4BFE40() int32 {
 	var v5 int2
 	v5.field_0 = int32(v3) + int32(dword_587000_183456)
 	v5.field_4 = int32(v4) + int32(dword_587000_183460)
-	if fn := memmap.Uint32(0x5D4594, 1319100); fn != 0 {
-		c298_call_item_cb(
-			uint32(fn), &v5,
+	if fn := *memmap.PtrT[*itemAmountFunc](0x5D4594, 1319100); fn != nil {
+		fn.Func()(&v5,
 			uint32(memmap.Uint32(0x5D4594, 1319244)),
 			uint32(memmap.Uint32(0x5D4594, 1319240)),
 			uint32(v1),
@@ -744,9 +743,8 @@ func sub_4C01C0(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 		var v14 int2
 		v14.field_0 = int32(v12) + int32(dword_587000_183456)
 		v14.field_4 = int32(v13) + int32(dword_587000_183460)
-		if fn := memmap.Uint32(0x5D4594, 1319160); fn != 0 {
-			c298_call_item_cb(
-				uint32(fn), &v14,
+		if fn := *memmap.PtrT[*itemAmountFunc](0x5D4594, 1319160); fn != nil {
+			fn.Func()(&v14,
 				uint32(memmap.Uint32(0x5D4594, 1319244)),
 				uint32(memmap.Uint32(0x5D4594, 1319240)),
 				uint32(v6),
@@ -763,7 +761,7 @@ func sub_4C01C0(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 	}
 }
 
-func nox_gui_itemAmountDialog_4C0430(title *uint16, x, y, a4, a5 int32, a6 unsafe.Pointer, a7, a8 int32, accept, cancel unsafe.Pointer) int32 {
+func nox_gui_itemAmountDialog_4C0430(title *uint16, x, y, a4, a5 int32, a6 unsafe.Pointer, a7, a8 int32, accept, cancel *itemAmountFunc) int32 {
 	v10 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(nox_gui_itemAmount_dialog_1319228), 3606)
 	sub_46AEE0(v10, int32(uintptr(unsafe.Pointer(title))))
 	item := unsafe.Pointer(nox_new_drawable_for_thing(int(a5)))
@@ -772,8 +770,8 @@ func nox_gui_itemAmountDialog_4C0430(title *uint16, x, y, a4, a5 int32, a6 unsaf
 	if a6 != nil {
 		cMemcpy(unsafe.Pointer(&asDrawable((*nox_drawable)(item)).Union), a6, 0x14)
 	}
-	*memmap.PtrUint32(0x5D4594, 1319160) = uint32(uintptr(accept))
-	*memmap.PtrUint32(0x5D4594, 1319100) = uint32(uintptr(cancel))
+	*memmap.PtrT[*itemAmountFunc](0x5D4594, 1319160) = accept
+	*memmap.PtrT[*itemAmountFunc](0x5D4594, 1319100) = cancel
 	*memmap.PtrUint32(0x5D4594, 1319240) = uint32(a5)
 	*memmap.PtrUint32(0x5D4594, 1319244) = uint32(a4)
 	dword_5d4594_1319248 = uint32(a7)

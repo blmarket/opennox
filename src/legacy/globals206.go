@@ -78,13 +78,13 @@ func sub_4BDA60(lpMem unsafe.Pointer) {
 
 type audioVoiceVtable struct {
 	_      unsafe.Pointer
-	Init   unsafe.Pointer
-	Free   unsafe.Pointer
-	Start  unsafe.Pointer
-	Stop   unsafe.Pointer
-	_      [3]unsafe.Pointer
-	Update unsafe.Pointer
-	OnEnd  unsafe.Pointer
+	Init   *AudioFunc
+	Free   *AudioFunc
+	Start  *AudioFunc
+	Stop   *AudioFunc
+	_      [3]*AudioFunc
+	Update *AudioFunc
+	OnEnd  *AudioFunc
 }
 
 var _ = [1]struct{}{}[8-unsafe.Offsetof(audioVoiceVtable{}.Free)]
@@ -104,7 +104,7 @@ func sub_4BD720(a1 *nox_audio_channel_t) *nox_audio_voice_t {
 	sub_4BD7C0(v)
 	v.field_132 = a1
 	v.field_172 = a1.field_256
-	if CallAudioFunc((*audioVoiceVtable)(a1.field_256).Init, unsafe.Pointer(v)) == 0 {
+	if CallAudioFunc(a1.field_256.Init, unsafe.Pointer(v)) == 0 {
 		return v
 	}
 	sub_4BD7A0(v)
@@ -125,7 +125,7 @@ func sub_4BDB40(a2 int32) int32 {
 	}
 	sub_486520((*interp.TimerGroup)(unsafe.Pointer(&v.field_16)))
 	sub_4BD840(v)
-	result := CallAudioFunc((*audioVoiceVtable)(v.field_172).Start, intPtr(a2))
+	result := CallAudioFunc(v.field_172.Start, intPtr(a2))
 	if result == 0 {
 		v.field_124 |= 1
 	}

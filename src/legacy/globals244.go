@@ -110,7 +110,7 @@ func sub_4795E0(a1, a2 int32) int32 {
 	v10 := sub_467700(a1)
 	v9 := int32(AsDrawableP(v5).TypeIDVal)
 	str := nox_strman_loadString_40F1D0(internCStr("SellLabel"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIShop.c"), 1504)
-	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, unsafe.Pointer(itemAmountFuncSub479690), unsafe.Pointer(itemAmountFuncSub479680))
+	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, itemAmountFuncSub479690, itemAmountFuncSub479680)
 	dword_5d4594_1098616 = 1
 	return res
 }

@@ -341,7 +341,7 @@ func nox_bomberDead_54A150(u *server.Object) int {
 		triggerTrap(it, ud.Field544)
 	} else {
 		s.Nox_xxx_mapDamageUnitsAround(u.Pos(), 50.0, 30.0, 10, object.DamageExplosion, u, nil, doDamageWalls)
-		legacy.Nox_xxx_mapPushUnitsAround_52E040(u.Pos(), 50.0, 30.0, 30.0, u, 0, 0)
+		legacy.Nox_xxx_mapPushUnitsAround_52E040(u.Pos(), 50.0, 30.0, 30.0, u, nil, 0)
 	}
 	return 1
 }

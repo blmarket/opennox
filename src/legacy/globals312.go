@@ -33,8 +33,8 @@ func nox_game_showSelClass_4A4840() int32 {
 		return 0
 	}
 	anim.field_0 = 600
-	anim.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4A4970))
-	anim.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4A49A0))
+	anim.field_12 = guiAnimFuncSub4A4970
+	anim.fnc_done_out = guiAnimFuncSub4A49A0
 	v1 := nox_xxx_wndGetChildByID_46B0C0(w, 601)
 	nox_xxx_wndSetDrawFn_46B340(v1, winDraw_sub_4A49D0)
 	v2 := nox_xxx_wndGetChildByID_46B0C0(w, 603)
@@ -395,8 +395,8 @@ func nox_game_showOptions_4AA6B0() int32 {
 		return 0
 	}
 	anim.field_0 = 300
-	anim.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4AA9C0))
-	anim.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4AAA10))
+	anim.field_12 = guiAnimFuncSub4AA9C0
+	anim.fnc_done_out = guiAnimFuncSub4AAA10
 
 	loadSlider := func(id int32, volPtr unsafe.Pointer) {
 		v := nox_xxx_wndGetChildByID_46B0C0(w, int(id))
@@ -515,8 +515,8 @@ func sub_4AABE0(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 			}
 		} else if v4 == 341 {
 			sub_4AA9C0()
-			nox_wnd_xxx_1309740.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4AB0C0))
-			nox_wnd_xxx_1309740.field_13 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4CB880))
+			nox_wnd_xxx_1309740.fnc_done_out = guiAnimFuncSub4AB0C0
+			nox_wnd_xxx_1309740.field_13 = guiAnimFuncSub4CB880
 		} else {
 			switch v4 {
 			case 311:

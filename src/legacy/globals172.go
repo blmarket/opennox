@@ -1,14 +1,12 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/client/gui"
 )
 
-func callAnimFuncPtr(fn *[0]byte) {
+func callAnimFuncPtr(fn *gui.AnimFunc) {
 	if fn != nil {
-		_ = (*gui.AnimFunc)(unsafe.Pointer(fn)).Func()()
+		_ = fn.Func()()
 	}
 }
 

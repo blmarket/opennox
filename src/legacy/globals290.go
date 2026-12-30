@@ -38,8 +38,8 @@ func sub_410390(a1 int32, a2 int32, a3 int32) *uint32 {
 }
 
 func sub_413920() int32 {
-	sub_42EBB0(1, unsafe.Pointer(focusFuncSub413900), 0, internCStr("Pause"))
-	sub_42EBB0(2, unsafe.Pointer(focusFuncSub4138E0), 0, internCStr("Pause"))
+	sub_42EBB0(1, focusFuncSub413900, 0, internCStr("Pause"))
+	sub_42EBB0(2, focusFuncSub4138E0, 0, internCStr("Pause"))
 	dword_5d4594_251744 = 0
 	return 1
 }

@@ -17,9 +17,9 @@ func sub_4BD7C0(a1 *nox_audio_voice_t) *uint32 {
 	// (at 276, 280 and 284), none of its own (at 136 to 144) and of no owner (at 152), its
 	// priority, flags and loops (at 120 to 128), its timers (at 16, of the timers of the voices at
 	// 1193340, and of none at 112), and its sample (at 288). Of the result of the init of its timers.
-	a1.field_276 = unsafe.Pointer(audioFuncSub4BD8C0)
-	a1.field_280 = unsafe.Pointer(audioFuncSub4BD940)
-	a1.field_284 = unsafe.Pointer(audioFuncSub4BD9B0)
+	a1.field_276 = audioFuncSub4BD8C0
+	a1.field_280 = audioFuncSub4BD940
+	a1.field_284 = audioFuncSub4BD9B0
 	a1.field_136 = nil
 	a1.field_140 = nil
 	a1.field_144 = nil
@@ -85,7 +85,7 @@ func sub_4BD940(a1 int32) int32 {
 		CallAudioFunc(v1, intPtr(a1))
 	}
 	if v.field_288 != nil {
-		CallAudioFunc((*audioVoiceVtable)(v.field_172).OnEnd, intPtr(a1))
+		CallAudioFunc(v.field_172.OnEnd, intPtr(a1))
 	}
 	return 0
 }
@@ -111,7 +111,7 @@ func sub_4BDA80(a1 int32) int32 {
 	v := (*nox_audio_voice_t)(intPtr(a1))
 	var result int32
 	if byte(v.field_124)&5 != 0 {
-		CallAudioFunc((*audioVoiceVtable)(v.field_172).Stop, intPtr(a1))
+		CallAudioFunc(v.field_172.Stop, intPtr(a1))
 	}
 	if fn := v.field_148; fn != nil {
 		result = CallAudioFunc(fn, intPtr(a1))

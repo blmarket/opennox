@@ -52,7 +52,7 @@ func nox_game_showSelColor_4A5D00() int32 {
 		return 0
 	}
 	anim.field_0 = 700
-	nox_go_set_anim_283(anim, unsafe.Pointer(guiAnimFuncSub4A6890), unsafe.Pointer(guiAnimFuncSub4A6C90))
+	nox_go_set_anim_283(anim, guiAnimFuncSub4A6890, guiAnimFuncSub4A6C90)
 	sub_4A5E90()
 	for i := int32(720); i <= 729; i++ {
 		v3 := nox_xxx_wndGetChildByID_46B0C0(w, int(i))

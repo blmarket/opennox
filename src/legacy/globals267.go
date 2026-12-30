@@ -260,7 +260,7 @@ func nox_xxx_updatePush_53B030(a1 *server.Object) {
 	}
 	obj1 := a1
 	ud := (*pushUpdateData)(obj1.UpdateData)
-	nox_xxx_mapPushUnitsAround_52E040(&obj1.PosVec, float32(ud.Force), 0, float32(ud.Radius), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&obj1.PosVec, float32(ud.Force), 0, float32(ud.Radius), nil, nil, 0)
 }
 
 func nox_xxx_updateElevatorShaft_53B380(a1 int32) int8 {
@@ -635,8 +635,8 @@ func nox_xxx_updateBlow_53C160(a3 int32) {
 				a1.field_8 = float32(float32(float64(x) + 400.0))
 				a1.field_C = float32(y)
 				nox_xxx_getUnitsInRectAdv_517ED0(&a1, func(obj, data unsafe.Pointer) {
-			sub_53C240((*float32)(obj), int32(uintptr(data)))
-		}, p3)
+					sub_53C240((*float32)(obj), int32(uintptr(data)))
+				}, p3)
 				return
 			}
 			a1.field_0 = float32(x)
@@ -649,8 +649,8 @@ func nox_xxx_updateBlow_53C160(a3 int32) {
 				a1.field_8 = float32(x)
 				a1.field_C = float32(y)
 				nox_xxx_getUnitsInRectAdv_517ED0(&a1, func(obj, data unsafe.Pointer) {
-			sub_53C240((*float32)(obj), int32(uintptr(data)))
-		}, p3)
+					sub_53C240((*float32)(obj), int32(uintptr(data)))
+				}, p3)
 				return
 			}
 			a1.field_4 = float32(y)

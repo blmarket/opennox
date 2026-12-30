@@ -47,7 +47,7 @@ func sub_4BD2D0(lpMem unsafe.Pointer) {
 func sub_4BD7A0(lpMem *nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
-	CallAudioFunc((*audioVoiceVtable)(lpMem.field_172).Free, p)
+	CallAudioFunc(lpMem.field_172.Free, p)
 	alloc.FreePinned(p)
 }
 

@@ -10,9 +10,9 @@ import (
 
 type ImageRefOnEndFunc = funcptr.Callback[func(ref unsafe.Pointer)]
 
-func CallImageRefOnEnd(fn, ref unsafe.Pointer) {
+func CallImageRefOnEnd(fn *ImageRefOnEndFunc, ref unsafe.Pointer) {
 	if fn != nil {
-		(*ImageRefOnEndFunc)(fn).Func()(ref)
+		fn.Func()(ref)
 	}
 }
 
@@ -39,7 +39,7 @@ func asImage(p *nox_video_bag_image_t) *noxrender.Image {
 }
 
 type ImageRefAnim struct {
-	OnEnd     unsafe.Pointer         // 0, 0, func(noxrender.ImageHandle)
+	OnEnd     *ImageRefOnEndFunc
 	ImagesPtr *noxrender.ImageHandle // 1, 4
 	ImagesSz  uint8                  // 2, 8
 	Field_2_1 uint8                  // 2, 9

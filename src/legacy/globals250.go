@@ -104,7 +104,7 @@ func sub_41A000(a1 *int8, sv *nox_savegame_xxx) int32 {
 		copy(v12[:], unsafe.Slice((*byte)(info), len(v12)))
 		v13 := memmap.Uint16(0x85B3FC, 12256)
 		if memmap.Uint32(0x587000, 55936) != 0 && memmap.Uint32(0x587000, 55948) != 0 {
-			fn := (*saveSectionFunc)(*memmap.PtrPtr(0x587000, 55956))
+			fn := *memmap.PtrT[*saveSectionFunc](0x587000, 55956)
 			if fn == nil || fn.Func()(0) == 0 {
 				nox_xxx_cryptClose_4269F0()
 				return 0

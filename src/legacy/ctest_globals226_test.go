@@ -63,7 +63,7 @@ func ctest_sub_487070(a1 unsafe.Pointer) {
 }
 
 func ctest_sub_486FE0(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_486FE0(a1))
+	return unsafe.Pointer(sub_486FE0((*AudioDriverDef)(intPtr(a1))))
 }
 
 func ctest_sub_4872C0(a1 *nox_audio_channel_t) {

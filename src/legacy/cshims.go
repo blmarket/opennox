@@ -120,13 +120,13 @@ func nox_go_sscanf_int_281(s *int8, out *int32) int32 {
 	return cSscanfInt(s, out)
 }
 
-func nox_go_item_amount_dlg_281(title *uint16, x, y, a4, a5 int32, a6 unsafe.Pointer, a7, a8 int32, f1, f2 unsafe.Pointer) int32 {
+func nox_go_item_amount_dlg_281(title *uint16, x, y, a4, a5 int32, a6 unsafe.Pointer, a7, a8 int32, f1, f2 *itemAmountFunc) int32 {
 	return nox_gui_itemAmountDialog_4C0430(title, x, y, a4, a5, a6, a7, a8, f1, f2)
 }
 
-func nox_go_set_anim_283(a *nox_gui_animation, f12, fout unsafe.Pointer) {
-	a.field_12 = (*[0]byte)(f12)
-	a.fnc_done_out = (*[0]byte)(fout)
+func nox_go_set_anim_283(a *nox_gui_animation, f12, fout *gui.AnimFunc) {
+	a.field_12 = f12
+	a.fnc_done_out = fout
 }
 
 func nox_go_fs_fseek_cur_285(f *FILE, off int32) int32 {
@@ -186,10 +186,10 @@ func c296_htonl(v uint32) uint32 { return cHtonl(v) }
 func c297_htonl(v uint32) uint32 { return cHtonl(v) }
 
 func c297_setScreenParticleDrawFnc(p *nox_screenParticle) {
-	p.draw_fnc = (*[0]byte)(unsafe.Pointer(screenParticleDrawFunc489700))
+	p.draw_fnc = screenParticleDrawFunc489700
 }
 func c297_callScreenParticleDrawFnc(rdr *nox_draw_viewport_t, p *nox_screenParticle) {
-	if fn := (*screenParticleDrawFunc)(unsafe.Pointer(p.draw_fnc)); fn != nil {
+	if fn := p.draw_fnc; fn != nil {
 		_ = fn.Func()(asViewport(rdr), p)
 	}
 }
@@ -208,16 +208,10 @@ func c298_new_wnd_4BE330(name *int8) uint32 {
 func c298_new_wnd_SKey() uint32 {
 	return uint32(uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("SKey.wnd"), winProc_sub_4BFCD0))))
 }
-func c298_call_item_cb(fn uint32, p *int2, a2, a3, a4, a5 uint32) {
-	if cb := (*itemAmountFunc)(intPtr(int32(fn))); cb != nil {
-		cb.Func()(p, a2, a3, a4, a5)
-	}
-}
 
 func c300_new_wnd_inputcfg() uint32 {
 	return uint32(uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("InputCfg.wnd"), winProc_sub_4CBE70))))
 }
-
 
 func g304a_loadstr(id *int8, line int32) *uint16 {
 	return nox_strman_loadString_40F1D0(id, nil, internCStr(`C:\NoxPost\src\Client\Network\cdecode.c`), int(line))
@@ -241,12 +235,6 @@ func g304c_get_tt(name *int8) int32 {
 func g305_fread(dst unsafe.Pointer, sz uint32) uint32 {
 	return nox_xxx_fileReadWrite_426AC0_file3_fread_impl((*uint8)(dst), sz, internCStr("globals305.go"), 0)
 }
-func g305_call_fn1(fn, a1 unsafe.Pointer) int32 {
-	if cb := (*saveSectionFunc)(fn); cb != nil {
-		return cb.Func()(int32(uintptr(a1)))
-	}
-	return 0
-}
 
 func g306_fread(buf unsafe.Pointer, sz uint32) {
 	nox_xxx_fileReadWrite_426AC0_file3_fread_impl((*uint8)(buf), sz, internCStr("globals306.go"), 0)
@@ -259,7 +247,7 @@ func g312_iswspace(c uint16) int32 { return cIswspace(c) }
 func g312_call_fn372(win *nox_window, a2, a3, a4 int32) {
 	w := win
 	if w.field_93 != nil {
-		(*gui.WindowProcFunc)(unsafe.Pointer(w.field_93)).Func()(asWindow(w), uint32(a2), uintptr(uint32(a3)), uintptr(uint32(a4)))
+		w.field_93.Func()(asWindow(w), uint32(a2), uintptr(uint32(a3)), uintptr(uint32(a4)))
 	}
 }
 func g312_fread(p unsafe.Pointer, n uint32) int32 {
@@ -284,8 +272,8 @@ func g313_sin_table_val(v0 int32, c1, c2, scale float64) int64 {
 	return cSinTableVal(v0, c1, c2, scale)
 }
 
-func g315_call_tile_draw(fn unsafe.Pointer, p *int2, img, id uint32) {
-	if cb := (*tileDrawFunc)(fn); cb != nil {
+func g315_call_tile_draw(cb *tileDrawFunc, p *int2, img, id uint32) {
+	if cb != nil {
 		cb.Func()(p, img, id)
 	}
 }
@@ -319,13 +307,6 @@ func g320_fade_out_gmcap(dur int32) {
 }
 func g321_new_access_win(name *int8) *nox_window {
 	return nox_new_window_from_file(name, winProc_nox_xxx_windowAccessProc_454BA0)
-}
-
-func g323_fn_click_creature() uint32 {
-	return uint32(uintptr(unsafe.Pointer(imageRefOnEndBookClickCreature)))
-}
-func g323_fn_click_spell() uint32 {
-	return uint32(uintptr(unsafe.Pointer(imageRefOnEndBookClickSpell)))
 }
 
 func g324_call_4BEDE0(p1, p2, p3, p4 *int2) {

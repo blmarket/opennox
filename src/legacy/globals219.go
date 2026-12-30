@@ -49,7 +49,7 @@ func nox_xxx_tileCallDrawEdges_481BF0(a1, a2 int32) {
 	// Calls the function of the draws of the edges (at func_587000_154944, read for each call) of
 	// a1 and each edge of the list from a2 (of their nexts at 16, read after each call).
 	for i := a2; i != 0; i = int32(uintptr(unsafe.Pointer((*nox_tile_t)(intPtr(i)).next))) {
-		if fn := (*tileEdgeDrawFunc)(unsafe.Pointer(func_587000_154944)); fn != nil {
+		if fn := func_587000_154944; fn != nil {
 			_ = fn.Func()(a1, i)
 		}
 	}

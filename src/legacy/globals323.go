@@ -186,9 +186,9 @@ func g323BookBlocked() bool {
 	return p != 0 && sub_478030() == 0 && sub_47A260() == 0 && (AsDrawableP(unsafe.Pointer(p)).ObjFlags&2) == 2
 }
 
-func g323SetAnim(animGlobal *ImageRef, fn uint32, mode uint32) {
+func g323SetAnim(animGlobal *ImageRef, fn *ImageRefOnEndFunc, mode uint32) {
 	sub := (*ImageRefAnim)(animGlobal.Field_24)
-	sub.OnEnd = unsafe.Pointer(uintptr(fn))
+	sub.OnEnd = fn
 	dword_5d4594_1046868 = mode
 	sub.Field_3 = uint32(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
 }
@@ -208,9 +208,9 @@ func nox_xxx_bookWndProc_45B070(a1, a2 int32) int32 {
 		return 0
 	}
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046944))), 0)
-	fn := uint32(g323_fn_click_spell())
+	fn := imageRefOnEndBookClickSpell
 	if dword_5d4594_1046872 != 0 {
-		fn = uint32(g323_fn_click_creature())
+		fn = imageRefOnEndBookClickCreature
 	}
 	if nox_xxx_aNox_cfg_0_587000_132132 != 0 {
 		if uint32(dword_5d4594_1046936)+1 < *memmap.PtrUint32(0x5D4594, 1046940) {
@@ -268,9 +268,9 @@ func nox_xxx_book_45B210(a1, a2 int32) int32 {
 		}
 		dword_5d4594_1046936--
 	}
-	fn := uint32(g323_fn_click_spell())
+	fn := imageRefOnEndBookClickSpell
 	if dword_5d4594_1046872 != 0 {
-		fn = uint32(g323_fn_click_creature())
+		fn = imageRefOnEndBookClickCreature
 	}
 	g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), fn, 3)
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
@@ -307,7 +307,7 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *uint32, a2 uint32) int32 {
 			nox_xxx_aNox_cfg_0_587000_132132 = 1
 			dword_5d4594_1046936 = 0
 			nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
-			g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), uint32(g323_fn_click_spell()), 3)
+			g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), imageRefOnEndBookClickSpell, 3)
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046952))), 1)
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046948))), 0)
 			nox_xxx_wndClearCaptureMain_46ADE0(nox_win_unk1)
@@ -338,9 +338,9 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *uint32, a2 uint32) int32 {
 	dword_5d4594_1046936 = 0
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 	if v2 == 1 {
-		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), uint32(g323_fn_click_creature()), 2)
+		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), imageRefOnEndBookClickCreature, 2)
 	} else {
-		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), uint32(g323_fn_click_creature()), 3)
+		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), imageRefOnEndBookClickCreature, 3)
 	}
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046952))), 1)
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046948))), 0)
@@ -465,9 +465,9 @@ func nox_xxx_bookMoveToPage_45B930(a1 int32) int32 {
 	nox_xxx_aNox_cfg_0_587000_132132 = 0
 	dword_5d4594_1046932 = uint32(a1)
 	dword_5d4594_1046936 = 99
-	fn := uint32(g323_fn_click_spell())
+	fn := imageRefOnEndBookClickSpell
 	if dword_5d4594_1046872 != 0 {
-		fn = uint32(g323_fn_click_creature())
+		fn = imageRefOnEndBookClickCreature
 	}
 	g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), fn, 2)
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
@@ -513,7 +513,7 @@ func nox_xxx_bookInit_45B9D0() int32 {
 	if aFwd == nil {
 		return 0
 	}
-	(*ImageRefAnim)(asImageRef(aFwd).Field_24).OnEnd = unsafe.Pointer(uintptr(g323_fn_click_spell()))
+	(*ImageRefAnim)(asImageRef(aFwd).Field_24).OnEnd = imageRefOnEndBookClickSpell
 
 	sBack, freeBack := alloc.CString("BookPageBackward")
 	aBack := nox_xxx_gLoadAnim_42FA20((*int8)(unsafe.Pointer(sBack)))
@@ -522,7 +522,7 @@ func nox_xxx_bookInit_45B9D0() int32 {
 	if aBack == nil {
 		return 0
 	}
-	(*ImageRefAnim)(asImageRef(aBack).Field_24).OnEnd = unsafe.Pointer(uintptr(g323_fn_click_spell()))
+	(*ImageRefAnim)(asImageRef(aBack).Field_24).OnEnd = imageRefOnEndBookClickSpell
 
 	nox_win_unk1 = nox_window_new(nil, 1196, 5, nox_win_height-323, 285, 168, nil)
 	nox_window_set_all_funcs(nox_win_unk1, winProc_nox_xxx_bookListWndProc_45B5F0, winDraw_nox_xxx_bookDrawList_45BD40, nil)

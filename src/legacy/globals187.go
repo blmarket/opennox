@@ -164,7 +164,7 @@ func sub_4BDF90(a1 *int32) int32 {
 	sub_4535E0(&s[11])
 	sub_4535F0(s[12])
 	var result int32
-	if fnc := (*serverSettingFunc)(*memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(dword_5d4594_1316704)))); fnc != nil {
+	if fnc := *memmap.PtrT[*serverSettingFunc](0x587000, uintptr(180016+4*uint32(dword_5d4594_1316704))); fnc != nil {
 		result = fnc.Func()()
 	}
 	return result
