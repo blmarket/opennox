@@ -12,8 +12,8 @@ import (
 )
 
 var (
-	createFuncs    = make(map[string]unsafe.Pointer)
-	initFuncs      = make(map[string]objectDefFunc)
+	createFuncs    = make(map[string]*CreateFunc)
+	initFuncs      = make(map[string]objectInitDef)
 	initParseFuncs = map[string]ObjectParseFunc{
 		"SkullInit":     objectDirectionInitParse,
 		"DirectionInit": objectDirectionInitParse,
@@ -90,6 +90,29 @@ func init() {
 
 type ObjectParseFunc func(objt *ObjectType, args []string) error
 
+type CreateFunc = funcptr.Callback[func(*Object)]
+
+func NewCreate(name string, fn func(*Object)) *CreateFunc {
+	if fn == nil {
+		panic("nil create callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type InitFunc = funcptr.Callback[func(*Object)]
+
+func NewInit(name string, fn func(*Object)) *InitFunc {
+	if fn == nil {
+		panic("nil init callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type objectInitDef struct {
+	Func     *InitFunc
+	DataSize uintptr
+}
+
 type UpdateFunc = funcptr.Callback[func(*Object)]
 
 func NewUpdate(name string, fn func(*Object)) *UpdateFunc {
@@ -109,18 +132,18 @@ type objectDefFunc struct {
 	DataSize uintptr
 }
 
-func RegisterObjectCreate(name string, fnc unsafe.Pointer) {
+func RegisterObjectCreate(name string, fnc *CreateFunc) {
 	if _, ok := createFuncs[name]; ok {
 		panic("already registered")
 	}
 	createFuncs[name] = fnc
 }
 
-func RegisterObjectInit(name string, fnc unsafe.Pointer, sz uintptr) {
+func RegisterObjectInit(name string, fnc *InitFunc, sz uintptr) {
 	if _, ok := initFuncs[name]; ok {
 		panic("already registered")
 	}
-	initFuncs[name] = objectDefFunc{Func: fnc, DataSize: sz}
+	initFuncs[name] = objectInitDef{Func: fnc, DataSize: sz}
 }
 
 func RegisterObjectUpdate(name string, fnc *UpdateFunc, sz uintptr) {

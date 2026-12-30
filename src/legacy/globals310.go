@@ -293,7 +293,7 @@ func nox_xxx_netPlayerIncomingServ_4DDF60(a1 int32) int32 {
 	pos := v13.PosVec
 	nox_xxx_newPlayerSendAllPlayers_4DE300(a1)
 	pl.Field4700 = 0
-	g310_call_v2_u(v13.Init, int32(uintptr(unsafe.Pointer(v13))), 0)
+	v13.CallInit()
 	pl.Field3676 = 3
 	if !nox_common_gameFlags_check_40A5C0(512) {
 		pl.Pos3632Vec = pos

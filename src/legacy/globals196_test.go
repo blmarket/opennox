@@ -419,9 +419,12 @@ func TestInventoryRewardsPoisons(t *testing.T) {
 			// The types (of their inits, and the sizes of their init and update data (of the
 			// weapons, the armors and the wands, written by the C code)), and the type of the
 			// team bases (found or not).
-			cb := ctestCallback()
+			cb := server.NewInit("ctest_cb_init", func(obj *server.Object) {
+				ctest_cb_a = int32(uintptr(obj.CObj()))
+				ctest_cb_b = 0
+			})
 			for _, typ := range typs {
-				typ.Init = []unsafe.Pointer{nil, cb}[r.IntN(2)]
+				typ.Init = []*server.InitFunc{nil, cb}[r.IntN(2)]
 				typ.InitDataSize = []uintptr{0, 20}[r.IntN(2)]
 				typ.UpdateDataSize = []uintptr{0, 8}[r.IntN(2)]
 				if typ.Class()&0x3001000 != 0 {

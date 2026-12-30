@@ -6,7 +6,6 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -248,9 +247,7 @@ func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *int8, a3 *server.Mo
 		return nil
 	}
 	p := unsafe.Pointer(v6)
-	if fn := AsObjectP(p).Init; fn != nil {
-		ccall.CallVoidUPtr2(fn, uintptr(p), 0)
-	}
+	AsObjectP(p).CallInit()
 	if a3 != nil {
 		nox_xxx_modifSetItemAttrs_4E4990(v6, a3)
 	}

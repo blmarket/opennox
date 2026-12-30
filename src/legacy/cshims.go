@@ -391,9 +391,6 @@ func g306_localtime(p *noxSYSTEMTIME) {
 	noxGetLocalTime(p)
 }
 
-func g310_call_v2_u(fn unsafe.Pointer, a int32, b uint32) {
-	ccall.CallVoidUPtr2(fn, uintptr(uint32(a)), uintptr(b))
-}
 func g310_call_v2_i(fn unsafe.Pointer, a, b int32) {
 	ccall.CallVoidInt2(fn, int(a), int(b))
 }

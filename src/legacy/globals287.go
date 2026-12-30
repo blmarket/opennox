@@ -1147,7 +1147,7 @@ func sub_4F1F20() {
 				}
 			}
 			nox_xxx_delayedDeleteObject_4E5CC0(v0)
-		} else if AsObjectP(p0).Init == cptr_nox_xxx_initChest_4F0400 {
+		} else if AsObjectP(p0).Init == initFuncChest {
 			for v2 := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(p0)); v2 != 0; {
 				v3 := nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(v2)))
 				v4 := uint32(AsObjectP(intPtr(v2)).TypeInd)

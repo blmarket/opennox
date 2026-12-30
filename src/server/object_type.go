@@ -694,7 +694,7 @@ type ObjectType struct {
 	Death           unsafe.Pointer
 	DeathData       unsafe.Pointer
 	Drop            DropFuncPtr
-	Init            unsafe.Pointer
+	Init            *InitFunc
 	InitData        unsafe.Pointer
 	InitDataSize    uintptr
 	Pickup          PickupFuncPtr
@@ -705,7 +705,7 @@ type ObjectType struct {
 	UseData         UseDataPtr
 	UseDataSize     uintptr
 	Xfer            unsafe.Pointer
-	Create          unsafe.Pointer
+	Create          *CreateFunc
 	next            *ObjectType
 }
 

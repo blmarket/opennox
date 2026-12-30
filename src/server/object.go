@@ -376,8 +376,8 @@ func (s *serverObjects) NewObject(t *ObjectType) *Object {
 	if noxflags.HasGame(noxflags.GameFlag22|noxflags.GameFlag23) && (obj.Class().HasAny(0x20A02) || obj.Xfer == s.XFerInvLight || obj.Weight != 0xff) {
 		obj.Field189, _ = alloc.New(ObjectEditData{})
 	}
-	if t.Create != nil {
-		ccall.CallVoidPtr(t.Create, obj.CObj())
+	if create := t.Create; create != nil {
+		create.Func()(obj)
 	}
 	if !noxflags.HasGame(noxflags.GameFlag22) {
 		obj.ScriptIDVal = int(s.NextObjectScriptID())
@@ -661,7 +661,7 @@ type Object struct {
 	SpeedBonus    float32                    // 138, 552
 	HealthData    *HealthData                // 139, 556
 	Field140      [32]uint32                 // 140, 560
-	Init          unsafe.Pointer             // 172, 688
+	Init          *InitFunc                  // 172, 688
 	InitData      unsafe.Pointer             // 173, 692
 	Collide       unsafe.Pointer             // 174, 696; func(*Object, *Object, int)
 	CollideData   unsafe.Pointer             // 175, 700
@@ -1441,8 +1441,8 @@ func (obj *Object) SetDialogPortrait(name string) {
 }
 
 func (obj *Object) CallInit() {
-	if obj.Init != nil {
-		ccall.CallVoidPtr(obj.Init, obj.CObj())
+	if init := obj.Init; init != nil {
+		init.Func()(obj)
 	}
 }
 
