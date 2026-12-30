@@ -68,7 +68,7 @@ func TestSpiderSpitsParticles(t *testing.T) {
 			dr.set32(16, coord())
 			part.set32(124, 0)
 			if rnd.IntN(2) == 0 {
-				part.set32(124, uint32(uintptr(ctestCallback())))
+				part.set32(124, uint32(uintptr(ctestParticleCallback())))
 			}
 			ret = ctest_nox_thing_particle_draw(int32(vp.addr(0)), (*nox_drawable)(dr.ptr(0)))
 			a1, _ := ctestCallbackArgs()

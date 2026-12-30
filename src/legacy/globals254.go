@@ -223,7 +223,7 @@ func nox_things_cond_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_val
 			images[v28] = nox_xxx_readImgMB_42FAA0(int32(v16), typ, attr_value)
 		}
 	}
-	setNativeThingDraw(obj, cptr_nox_thing_cond_animate_draw, unsafe.Pointer(p))
+	setNativeThingDraw(obj, drawFuncCondAnimate, unsafe.Pointer(p))
 	obj.field_60 = 0
 	return true
 }

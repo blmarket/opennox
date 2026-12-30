@@ -18,7 +18,7 @@ func nox_xxx_guiMotdLoad_4465C0() int32 {
 	// and of the images of the sliders (lit for the selected and the highlighted ones); the slider
 	// and the buttons are of the text as the window of their draw data (at 52), and in the widget
 	// data of the text (at 36, 28 and 32). Returns the window (at 826028).
-	v0 := nox_new_window_from_file(internCStr("motd.wnd"), cptr_sub_4466C0)
+	v0 := nox_new_window_from_file(internCStr("motd.wnd"), winProc_sub_4466C0)
 	dword_5d4594_826028 = uint32(uintptr(unsafe.Pointer(v0)))
 	v1 := nox_xxx_wndGetChildByID_46B0C0(v0, 4203)
 	dword_5d4594_826032 = uint32(uintptr(unsafe.Pointer(v1)))

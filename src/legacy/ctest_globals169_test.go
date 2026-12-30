@@ -7,11 +7,11 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestfn_nox_xxx_collideFist_4EADF0() unsafe.Pointer {
-	return cptr_nox_xxx_collideFist_4EADF0
+	return unsafe.Pointer(collideFuncFist)
 }
 
 func ctestfn_nox_xxx_collideUndeadKiller_4EBD40() unsafe.Pointer {
-	return cptr_nox_xxx_collideUndeadKiller_4EBD40
+	return unsafe.Pointer(collideFuncUndeadKiller)
 }
 
 func ctest_sub_46FF70(a1 int32) int8 {

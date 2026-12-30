@@ -6,7 +6,9 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 var _ unsafe.Pointer
@@ -18,21 +20,21 @@ var (
 	ctest180_cb5_n     int
 	ctest180_cb5_poke  *int32
 	ctest180_cb5_pokev int32
-	ctest180_cb5_p     = ccall.Register("ctest180_cb5", func(a *ccall.Args) ccall.Ret {
+	ctest180_cb5_p     = server.NewDamage("ctest180_cb5", func(obj, who, a3 *server.Object, dmg int, typ object.DamageType) int {
 		if ctest180_cb5_n < 64 {
 			ctest180_cb5_log[ctest180_cb5_n] = [5]int32{
-				a.Int32(0),
-				a.Int32(1),
-				a.Int32(2),
-				a.Int32(3),
-				a.Int32(4),
+				int32(uintptr(obj.CObj())),
+				int32(uintptr(who.CObj())),
+				int32(uintptr(a3.CObj())),
+				int32(dmg),
+				int32(typ),
 			}
 		}
 		ctest180_cb5_n++
 		if ctest180_cb5_poke != nil {
 			*ctest180_cb5_poke += ctest180_cb5_pokev
 		}
-		return ccall.RetVoid()
+		return 0
 	})
 )
 
@@ -60,7 +62,7 @@ func ctest_sub_5117F0(a1 *nox_object_t) int8 {
 // ctest180Callback5Poke to the int at its address (if set). ctest180Callback5Log returns and resets
 // the log.
 func ctest180Callback5() unsafe.Pointer {
-	return ctest180_cb5_p
+	return unsafe.Pointer(ctest180_cb5_p)
 }
 
 func ctest180Callback5Log() [][5]int32 {

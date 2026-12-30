@@ -6,10 +6,6 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctestfn_nox_xxx_unitNeedSync_4E44F0() unsafe.Pointer {
-	return cptr_nox_xxx_unitNeedSync_4E44F0
-}
-
 func ctest_nox_xxx_updateLifetime_53B8F0(a1 int32) {
 	nox_xxx_updateLifetime_53B8F0(a1)
 }

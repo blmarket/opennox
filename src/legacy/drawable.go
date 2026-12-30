@@ -21,13 +21,13 @@ func nox_xxx_sprite_49AA00_drawable(d *nox_drawable) {
 	GetClient().Cli().Objs.AddIndex2D(asDrawable(d))
 }
 
-func nox_xxx_forEachSprite_49AB00(a1 *int4, cfnc unsafe.Pointer, data int) {
-	if cfnc == nil {
+func nox_xxx_forEachSprite_49AB00(a1 *int4, fnc func(*nox_drawable, int), data int) {
+	if fnc == nil {
 		return
 	}
 	rect := image.Rect(int(a1.field_0), int(a1.field_4), int(a1.field_8), int(a1.field_C))
 	GetClient().Cli().Objs.EachInRect(rect, func(dr *client.Drawable) {
-		go_nox_drawable_call_sprite_func((*[0]byte)(cfnc), (*nox_drawable)(dr.C()), int32(data))
+		fnc((*nox_drawable)(dr.C()), data)
 	})
 }
 
@@ -147,7 +147,7 @@ func nox_xxx_spriteLoadError_4356E0() {
 }
 
 func CallDrawFunc(s *client.Drawable, vp *noxrender.Viewport) int {
-	return int(go_nox_drawable_call_draw_func((*nox_draw_viewport_t)(vp.C()), (*nox_drawable)(s.C())))
+	return s.CallDraw(vp)
 }
 
 func Nox_xxx_spriteGetMB_476F80() *client.Drawable {

@@ -5,7 +5,14 @@ import (
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
+)
+
+type serverSettingFunc = funcptr.Callback[func() int32]
+
+var (
+	serverSettingFuncSub454120 = funcptr.New("sub_454120", func() int32 { return int32(sub_454120()) })
+	serverSettingFuncSub453750 = funcptr.New("sub_453750", func() int32 { return int32(sub_453750()) })
 )
 
 // Functions of the lists of the spells and the objects of the options of the servers, the moves of
@@ -157,8 +164,8 @@ func sub_4BDF90(a1 *int32) int32 {
 	sub_4535E0(&s[11])
 	sub_4535F0(s[12])
 	var result int32
-	if fnc := *memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(dword_5d4594_1316704))); fnc != nil {
-		result = int32(ccall.CallIntVoid(fnc))
+	if fnc := (*serverSettingFunc)(*memmap.PtrPtr(0x587000, uintptr(180016+4*uint32(dword_5d4594_1316704)))); fnc != nil {
+		result = fnc.Func()()
 	}
 	return result
 }

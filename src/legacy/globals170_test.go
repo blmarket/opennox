@@ -37,7 +37,7 @@ func TestPickupsUseTrapBooks(t *testing.T) {
 	}
 	t.Cleanup(func() { Nox_xxx_pickupDefault_4F31E0 = oldDef })
 	// (The function of the uses at 732: of the potions, of their hooks.)
-	use := uint32(uintptr(Get_nox_xxx_usePotion_53EF70()))
+	use := Get_nox_xxx_usePotion_53EF70()
 	oldUse := Nox_xxx_usePotion_53EF70
 	Nox_xxx_usePotion_53EF70 = func(obj, it *server.Object) bool {
 		calls = append(calls, "use", ref(obj), ref(it))
@@ -76,7 +76,7 @@ func TestPickupsUseTrapBooks(t *testing.T) {
 		}
 		a2[12] = []uint8{0, 1, 1, uint8(r.Uint32())}[r.IntN(4)]
 		a2[16] = []uint8{0, 0x20, uint8(r.Uint32())}[r.IntN(3)]
-		a2.set32(732, []uint32{0, use, use}[r.IntN(3)])
+		(*server.Object)(a2.ptr(0)).Use = []*server.UseFunc{nil, use, use}[r.IntN(3)]
 		a3 := int32([]uint32{0, 1, r.Uint32()}[r.IntN(3)])
 		a1p, a2p := a1.addr(0), a2.addr(0)
 		var ret int32

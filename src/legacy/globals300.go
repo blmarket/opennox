@@ -415,7 +415,7 @@ func nox_gui_newProgressBar_4CAF10(a1 *nox_window, a2 int32, a3 int32, a4 int32,
 	if p7.style&0x1000 == 0 {
 		return nil
 	}
-	v8 := nox_window_new(a1, a2&^8, a3, a4, a5, a6, (*[0]byte)(cptr_sub_4CAF80))
+	v8 := nox_window_new(a1, a2&^8, a3, a4, a5, a6, winProc_sub_4CAF80)
 	sub_4CAFB0(int32(uintptr(unsafe.Pointer(v8))))
 	if v8 != nil {
 		if p7.win == nil {
@@ -475,7 +475,7 @@ func sub_4CB880() int32 {
 	if res == 0 {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1522604))), (*[0]byte)(cptr_sub_4A18E0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1522604))), winProc_sub_4A18E0)
 	w604 := (*nox_window)(u32Ptr(uint32(res)))
 	anim := nox_gui_makeAnimation_43C5B0(w604, 0, 0, 0, -480, 0, 20, 0, -40)
 	nox_wnd_xxx_1522608 = anim
@@ -483,8 +483,8 @@ func sub_4CB880() int32 {
 		return 0
 	}
 	anim.field_0 = 900
-	nox_wnd_xxx_1522608.field_12 = (*[0]byte)(cptr_sub_4CBB70)
-	nox_wnd_xxx_1522608.fnc_done_out = (*[0]byte)(cptr_sub_4CBBB0)
+	nox_wnd_xxx_1522608.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4CBB70))
+	nox_wnd_xxx_1522608.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4CBBB0))
 	dword_5d4594_1522616 = nox_xxx_wndGetChildByID_46B0C0(w604, 910)
 	dword_5d4594_1522620 = nox_xxx_wndGetChildByID_46B0C0(w604, 911)
 	dword_5d4594_1522624 = nox_xxx_wndGetChildByID_46B0C0(w604, 912)
@@ -496,9 +496,9 @@ func sub_4CB880() int32 {
 	(*nox_window)(v1.field_7).id = 921
 	(*nox_window)(v1.field_8).id = 922
 	(*nox_window)(v1.field_9).id = 920
-	nox_xxx_wndSetProc_46B2C0_go(dword_5d4594_1522616, cptr_sub_4CBF60)
-	nox_xxx_wndSetWindowProc_46B300_go(dword_5d4594_1522624, cptr_sub_4CC140)
-	nox_xxx_wndSetWindowProc_46B300_go(dword_5d4594_1522628, cptr_sub_4CC140)
+	nox_xxx_wndSetProc_46B2C0_go(dword_5d4594_1522616, winProc_sub_4CBF60)
+	nox_xxx_wndSetWindowProc_46B300_go(dword_5d4594_1522624, winProc_sub_4CC140)
+	nox_xxx_wndSetWindowProc_46B300_go(dword_5d4594_1522628, winProc_sub_4CC140)
 	sub_46B120(dword_5d4594_1522620, dword_5d4594_1522616)
 	sub_46B120(dword_5d4594_1522624, dword_5d4594_1522616)
 	sub_46B120(dword_5d4594_1522628, dword_5d4594_1522616)
@@ -522,8 +522,8 @@ func sub_4CB880() int32 {
 	w612 := nox_xxx_wndGetChildByID_46B0C0(w604, 980)
 	dword_5d4594_1522612 = uint32(uintptr(unsafe.Pointer(w612)))
 	sub_46B120(w612, nil)
-	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1522612))), (*[0]byte)(cptr_sub_4CBE70))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1522612))), (*[0]byte)(cptr_sub_4CC170))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1522612))), winProc_sub_4CBE70)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1522612))), winProc_sub_4CC170)
 	nox_window_set_hidden(w612, 1)
 	v9 := nox_xxx_wndGetChildByID_46B0C0(w612, 981)
 	sub_46AEE0(v9, int32(uintptr(memmap.PtrOff(0x5D4594, 1522636))))

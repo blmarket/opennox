@@ -1,8 +1,6 @@
 package opennox
 
 import (
-	"unsafe"
-
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/spell"
 	"github.com/opennox/libs/things"
@@ -77,7 +75,7 @@ func (s noxScriptNS) NewTrap(pos ns4.Positioner, spells []ns4.TrapSpell) ns4.Obj
 func newUseItem[T comparable, P interface {
 	*T
 	server.UseData
-}](s noxScriptNS, typ string, pos ns4.Positioner, cfnc unsafe.Pointer, noPickup bool, data T) ns4.Obj {
+}](s noxScriptNS, typ string, pos ns4.Positioner, fnc *server.UseFunc, noPickup bool, data T) ns4.Obj {
 	obj := s.createObject(typ, pos)
 	if obj == nil {
 		return nil
@@ -85,7 +83,7 @@ func newUseItem[T comparable, P interface {
 	use, _ := alloc.New[T](data)
 	*use = data
 	var puse P = use
-	obj.SetUse(cfnc, puse)
+	obj.SetUse(fnc, puse)
 	if noPickup {
 		obj.SetPickup(nil)
 	}

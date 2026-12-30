@@ -19,7 +19,7 @@ func ctest_nox_xxx_cliGamedataGet_416590_304(idx int32) unsafe.Pointer {
 }
 
 func ctestfn_nox_xxx_sprite_4CA540_304() unsafe.Pointer {
-	return cptr_nox_xxx_sprite_4CA540
+	return unsafe.Pointer(clientUpdateFuncSprite4CA540)
 }
 
 func ctestvar_dword_5d4594_251560_304() (unsafe.Pointer, int) {

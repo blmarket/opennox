@@ -11,9 +11,9 @@ import (
 func sub_476AE0(vp *nox_draw_viewport_t, dr *nox_drawable) unsafe.Pointer {
 	d := asDrawable(dr)
 	var img *nox_video_bag_image_t
-	if d.DrawFuncPtr == cptr_nox_thing_static_draw {
+	if d.DrawFuncPtr == drawFuncStatic {
 		if d.ObjClass&0x40000 != 0 && d.ObjFlags&0x1000000 == 0 {
-			return d.DrawFuncPtr
+			return unsafe.Pointer(d.DrawFuncPtr)
 		}
 		img = (*nox_thing_static_draw_t)(d.DrawData).img
 	} else {
@@ -70,7 +70,7 @@ func sub_476E20() *uint32 {
 		}
 	}
 	v2 := nox_window_new(nil, 64, (nox_win_width-100)/2, (nox_win_height-100)/2, 1, 1, nil)
-	nox_window_set_all_funcs(v2, nil, (*[0]byte)(cptr_sub_476E90), nil)
+	nox_window_set_all_funcs(v2, nil, winDraw_sub_476E90, nil)
 	return (*uint32)(unsafe.Pointer(v2))
 }
 
@@ -222,15 +222,15 @@ func sub_478110() int32 {
 	*memmap.PtrUint32(0x5D4594, 1098508) = 0
 	*memmap.PtrUint32(0x5D4594, 1098512) = 0
 	s1, free1 := alloc.CString("Shop.wnd")
-	v0 := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), cptr_sub_478480)
+	v0 := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), winProc_sub_478480)
 	free1()
 	dword_5d4594_1098576 = uint32(uintptr(unsafe.Pointer(v0)))
 	if v0 == nil {
 		return 0
 	}
-	nox_window_set_all_funcs(v0, (*[0]byte)(cptr_sub_478650), (*[0]byte)(cptr_sub_478970), nil)
+	nox_window_set_all_funcs(v0, winProc_sub_478650, winDraw_sub_478970, nil)
 	v2 := nox_xxx_wndGetChildByID_46B0C0(v0, 3806)
-	nox_gui_winSetFunc96_46B070(v2, cptr_sub_478E50)
+	nox_gui_winSetFunc96_46B070(v2, winTooltip_sub_478E50)
 	for r := uintptr(0); r < 10; r++ {
 		for c := uintptr(0); c < 6; c++ {
 			*memmap.PtrUint32(0x5D4594, 1098636+140*r+1400*c) = 0
@@ -452,7 +452,7 @@ func sub_478C80() int32 {
 					dr := *memmap.PtrUint32(0x5D4594, slot-4)
 					AsDrawableP(unsafe.Pointer(uintptr(dr))).PosVec.X = int(v3) + 20
 					AsDrawableP(unsafe.Pointer(uintptr(dr))).PosVec.Y = int(v1) + 25
-					g314_draw_dr300(memmap.PtrOff(0x5D4594, 1098492), uint32(dr))
+					callDrawableDraw(memmap.PtrOff(0x5D4594, 1098492), AsDrawableP(intPtr(int32(dr))))
 					price := *memmap.PtrUint32(0x5D4594, slot+132)
 					if v8 < price {
 						nox_client_drawRectFilledAlpha_49CF10(int(v3-5), int(v1), 50, 50)
@@ -519,15 +519,15 @@ func sub_479280() {
 func sub_4799A0() int32 {
 	*memmap.PtrUint32(0x5D4594, 1107052) = nox_color_rgb_4344A0(240, 128, 64)
 	s1, free1 := alloc.CString("Dialog.wnd")
-	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), cptr_nox_xxx_guiDialog_479B00)
+	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), winProc_nox_xxx_guiDialog_479B00)
 	free1()
 	dword_5d4594_1123524 = unsafe.Pointer(w)
 	if w == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(dword_5d4594_1123524), (*[0]byte)(cptr_sub_479BE0))
-	nox_xxx_wndSetDrawFn_46B340((*nox_window)(dword_5d4594_1123524), (*[0]byte)(cptr_sub_479CB0))
-	nox_gui_winSetFunc96_46B070(w, cptr_sub_479D00)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(dword_5d4594_1123524), winProc_sub_479BE0)
+	nox_xxx_wndSetDrawFn_46B340((*nox_window)(dword_5d4594_1123524), winDraw_sub_479CB0)
+	nox_gui_winSetFunc96_46B070(w, winTooltip_sub_479D00)
 	v1 := nox_xxx_wndGetChildByID_46B0C0(w, 3904)
 	v2 := nox_xxx_wndGetChildByID_46B0C0(w, 3903)
 	v10 := nox_xxx_wndGetChildByID_46B0C0(w, 3902)
@@ -549,7 +549,7 @@ func sub_4799A0() int32 {
 	v5.Up = uint32(uintptr(unsafe.Pointer(v2)))
 	v5.Down = uint32(uintptr(unsafe.Pointer(v10)))
 	v7 := nox_xxx_wndGetChildByID_46B0C0(w, 3906)
-	nox_xxx_wndSetDrawFn_46B340(v7, (*[0]byte)(cptr_sub_479C40))
+	nox_xxx_wndSetDrawFn_46B340(v7, winDraw_sub_479C40)
 	nox_xxx_wnd_46ABB0(w, 0)
 	nox_window_set_hidden(w, 1)
 	dword_5d4594_1123520 = 0

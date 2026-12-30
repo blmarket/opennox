@@ -14,7 +14,7 @@ func ctestvar_dword_5d4594_1522956() (unsafe.Pointer, int) {
 }
 
 func ctestfn_sub_4CA720() unsafe.Pointer {
-	return cptr_sub_4CA720
+	return unsafe.Pointer(clientUpdateFuncSub4CA720)
 }
 
 func ctest_sub_499490(a1 int32, a2 *orbEndpoints, a3 int32, a4 int32, a5 int8, a6 int8) {

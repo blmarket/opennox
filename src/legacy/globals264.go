@@ -7,9 +7,15 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/server"
 )
+
+type groupObjFunc = funcptr.Callback[func(a1, a2 int32)]
+
+var groupObjFuncSub515C80 = funcptr.New("sub_515C80", func(a1, a2 int32) {
+	_ = sub_515C80(a1, (*uint8)(intPtr(a2)))
+})
 
 // Functions of player custom waypoints, magic entity spells, journal quest values, script group
 // callbacks, mapgen prefabs and objects, vector normalization, NPC animations, monster spawns and
@@ -106,6 +112,7 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedT
 		return
 	}
 	gp := (*scriptGroup)(unsafe.Pointer(groupPtr))
+	fn := (*groupObjFunc)(unsafe.Pointer(a3))
 	switch gp.Type {
 	case 0:
 		if expectedType != 0 {
@@ -113,7 +120,9 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedT
 		}
 		for i := gp.List; i != nil; i = i.Next {
 			if v5 := nox_xxx_netGetUnitByExtent_4ED020(int32(i.A)); v5 != 0 {
-				ccall.CallVoidInt2(unsafe.Pointer(a3), int(v5), int(a4))
+				if fn != nil {
+					fn.Func()(v5, a4)
+				}
 			}
 		}
 	case 1:
@@ -122,7 +131,9 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedT
 		}
 		for j := gp.List; j != nil; j = j.Next {
 			if v7 := nox_server_getWaypointById_579C40(int(j.A)); v7 != nil {
-				ccall.CallVoidInt2(unsafe.Pointer(a3), int(uintptr(unsafe.Pointer(v7))), int(a4))
+				if fn != nil {
+					fn.Func()(int32(uintptr(unsafe.Pointer(v7))), a4)
+				}
 			}
 		}
 	case 2:
@@ -131,7 +142,9 @@ func nox_server_scriptExecuteFnForEachGroupObj_502670(groupPtr *uint8, expectedT
 		}
 		for k := gp.List; k != nil; k = k.Next {
 			if v9 := nox_server_getWallAtGrid_410580(int(k.A), int(k.B)); v9 != nil {
-				ccall.CallVoidInt2(unsafe.Pointer(a3), int(uintptr(v9)), int(a4))
+				if fn != nil {
+					fn.Func()(int32(uintptr(v9)), a4)
+				}
 			}
 		}
 		fallthrough
@@ -278,7 +291,7 @@ func nox_xxx_sentry_511020(a1 int32, a2 *sentryArgs) {
 			if r*r > dy*dy+dx*dx {
 				v7 := args.Source
 				v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(int32(v7))))
-				ccall.CallVoidInt5(AsObjectP(p1).Damage, int(a1), int(uintptr(unsafe.Pointer(v6))), int(v7), 500, 16)
+				callDamage(AsObjectP(p1).Damage, p1, unsafe.Pointer(v6), intPtr(int32(v7)), 500, 16)
 				nox_xxx_aud_501960(298, (*nox_object_t)(p1), 0, 0)
 			}
 		}

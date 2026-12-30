@@ -84,7 +84,7 @@ func parseAuditIntLit(e ast.Expr) (int64, bool) {
 // package legacy for recurring IDA Hex-Rays float/int/pointer decompilation bugs:
 //  1. Float32frombits applied to integer bitmask fields (ObjClass, ObjFlags, ObjSubClass).
 //  2. Bitwise operations on integer casts of Float32frombits(...).
-//  3. Pointer-punned float32 wrappers in 00_funcptrs.go.
+//  3. Pointer-punned float32 wrappers in *_funcs.go callback descriptor files.
 //  4. Functions taking a float32 parameter and decoding it as a pointer via Float32bits.
 //  5. Storing math.Float32bits(float32(intParam)) where intParam is an integer parameter.
 func TestNoFloatBitcastDecompileBugs(t *testing.T) {
@@ -116,11 +116,11 @@ func TestNoFloatBitcastDecompileBugs(t *testing.T) {
 			t.Fatalf("parse %s: %v", name, err)
 		}
 
-		// Rule 3: 00_funcptrs.go must not use math.Float32frombits to pass pointers through float32.
-		if name == "00_funcptrs.go" {
+		// Rule 3: callback descriptor wrapper files must not use math.Float32frombits to pass pointers through float32.
+		if strings.HasSuffix(name, "_funcs.go") {
 			ast.Inspect(f, func(n ast.Node) bool {
 				if ce, ok := n.(*ast.CallExpr); ok && isMathCall(ce, "Float32frombits") {
-					violations = append(violations, fset.Position(ce.Pos()).String()+": 00_funcptrs.go must not pass pointers through float32 via math.Float32frombits")
+					violations = append(violations, fset.Position(ce.Pos()).String()+": "+name+" must not pass pointers through float32 via math.Float32frombits")
 				}
 				return true
 			})

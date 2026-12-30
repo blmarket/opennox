@@ -67,6 +67,6 @@ func Sub_41CEE0(p unsafe.Pointer, a2 int) {
 	sub_41CEE0(p, int32(a2))
 }
 
-func Get_nox_xxx_menuGameOnButton_445840() unsafe.Pointer {
-	return cptr_nox_xxx_menuGameOnButton_445840
+func Get_nox_xxx_menuGameOnButton_445840() *gui.WindowProcFunc {
+	return winProc_nox_xxx_menuGameOnButton_445840
 }

@@ -4,7 +4,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the draws of the windows of the world (of their images and the static texts of
@@ -60,7 +59,7 @@ func sub_4625D0(a1 *nox_window) int32 {
 			dr := AsDrawableP(unsafe.Pointer(cell.field_0))
 			dr.PosVec.X = int(x + int32(w)/2)
 			dr.PosVec.Y = int(y + int32(h)/2)
-			ccall.CallVoidPtr2(dr.DrawFuncPtr, memmap.PtrOff(0x5D4594, 1049732), unsafe.Pointer(cell.field_0))
+			callDrawableDraw(memmap.PtrOff(0x5D4594, 1049732), dr)
 		}
 		if s := sub_42E8E0(35, 1); s != nil {
 			nox_xxx_drawString_43F6E0(intPtr(int32(dword_5d4594_1063636)), s, int(x+22), int(y+41))

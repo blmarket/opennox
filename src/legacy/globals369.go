@@ -9,7 +9,6 @@ import (
 
 	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -268,5 +267,5 @@ func nox_xxx_equakeDamage_52DEC0(target, source int32) int16 {
 	factor := float32(1 - float64(dist)/bal.Float("EarthquakeRange"))
 	level := memmap.Uint32(0x5D4594, 2487700)
 	damage := bal.FloatInd("EarthquakeDamage", int(level)-1) * float64(factor)
-	return int16(ccall.CallIntInt5(AsObjectP(p).Damage, int(target), int(owner), int(source), int(int64(damage)), 11))
+	return int16(callDamage(AsObjectP(p).Damage, p, intPtr(int32(owner)), intPtr(source), int32(int64(damage)), 11))
 }

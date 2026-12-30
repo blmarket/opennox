@@ -6,7 +6,6 @@ import (
 	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the drivers of the audio (their allocations, and their removals of their list with
@@ -44,7 +43,7 @@ func sub_486FE0(a1 int32) *nox_audio_driver_t {
 	v1 := nativeAlloc[nox_audio_driver_t]()
 	sub_425770(unsafe.Pointer(v1))
 	v1.field_12 = intPtr(a1)
-	if ccall.CallIntPtr((*audioDriverVtable)(intPtr(a1)).Init, unsafe.Pointer(v1)) == 0 {
+	if CallAudioFunc((*audioDriverVtable)(intPtr(a1)).Init, unsafe.Pointer(v1)) == 0 {
 		return v1
 	}
 	sub_487030(v1)
@@ -66,7 +65,7 @@ func sub_4872C0(lpMem *nox_audio_channel_t) {
 	// its index at 24, signed; of the driver and the index read again), and uncounts it of the
 	// driver (at 16, read again; of 0 at least, signed).
 	sub_487910(lpMem, -1)
-	ccall.CallVoidPtr((*audioDriverVtable)(lpMem.field_20.field_12).Free, unsafe.Pointer(lpMem))
+	CallAudioFunc((*audioDriverVtable)(lpMem.field_20.field_12).Free, unsafe.Pointer(lpMem))
 
 	// (As a word: signed index can point outside channels[] into non-pointer fields.)
 	*(*uintptr)(unsafe.Pointer(audioChannelSlot(lpMem.field_20, int(int32(lpMem.field_24))))) = 0

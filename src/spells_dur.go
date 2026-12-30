@@ -1,15 +1,12 @@
 package opennox
 
 import (
-	"unsafe"
-
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/player"
 	"github.com/opennox/libs/spell"
 	"github.com/opennox/libs/things"
 
 	"github.com/opennox/opennox/v1/common/sound"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -41,9 +38,7 @@ func (sp *spellsDuration) destroyDurSpell(spl *server.DurSpell) {
 		snd := sp.s.Spells.DefByInd(spell.ID(spl.Spell)).GetOffSound()
 		sp.s.Audio.EventObj(snd, spl.Caster16, 0, 0)
 	}
-	if destroy := spl.Destroy; destroy != nil {
-		ccall.CallVoidPtr(destroy, spl.C())
-	}
+	spl.CallDestroy()
 	if u := spl.Caster16; u != nil {
 		if u.Class().Has(object.ClassPlayer) {
 			ud := u.UpdateDataPlayer()
@@ -80,13 +75,13 @@ func (sp *spellsDuration) spellCastByPlayer() {
 		if obj24 := it.Obj24; obj24 != nil && obj24.Flags().Has(object.FlagDestroyed) {
 			it.Obj24 = nil
 		}
-		if it.Frame68 != it.Frame60 && it.Frame68 <= sp.s.Frame() || it.Update != nil && ccall.CallIntPtr(it.Update, it.C()) != 0 {
+		if it.Frame68 != it.Frame60 && it.Frame68 <= sp.s.Frame() || it.Update != nil && it.CallUpdate() != 0 {
 			sp.CancelSpell(it)
 		}
 	}
 }
 
-func (sp *spellsDuration) New(spellID spell.ID, u1, u2, u3 *server.Object, sa *server.SpellAcceptArg, lvl int, create, update, destroy unsafe.Pointer, dt uint32) bool {
+func (sp *spellsDuration) New(spellID spell.ID, u1, u2, u3 *server.Object, sa *server.SpellAcceptArg, lvl int, create, update *server.DurSpellFunc, destroy *server.DurSpellDestroyFunc, dt uint32) bool {
 	glyphID := sp.s.Types.GlyphID()
 	if u2 == nil || u2.Flags().HasAny(object.FlagDestroyed|object.FlagDead) && u3 != nil && int(u3.TypeInd) != glyphID {
 		return false
@@ -136,7 +131,7 @@ func (sp *spellsDuration) New(spellID spell.ID, u1, u2, u3 *server.Object, sa *s
 		aud = def.GetCastSound()
 	}
 	sp.s.Audio.EventObj(aud, u2, 0, 0)
-	if create == nil || ccall.CallIntPtr(create, p.C()) == 0 {
+	if p.CallCreate() == 0 {
 		return true
 	}
 	sp.CancelSpell(p)

@@ -41,7 +41,7 @@ func sub_4A2610(a1 int32, a2 *int2, a3 *nox_list_item_t) int32 {
 	}
 	if int32(dword_5d4594_1307720) > 0 {
 		fn, freeFn := alloc.CString("proxlist.wnd")
-		cb := unsafe.Pointer((*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))).field_94)
+		cb := (*gui.WindowProcFunc)(unsafe.Pointer((*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))).field_94))
 		w := nox_new_window_from_file((*int8)(unsafe.Pointer(fn)), cb)
 		freeFn()
 		dword_5d4594_1307716 = uint32(uintptr(unsafe.Pointer(w)))
@@ -781,14 +781,14 @@ func nox_xxx_wndListboxInit_4A3C00(a1 int32, a2 *listBoxState) {
 	}
 	p1 := uintptr(uint32(a1))
 	if int8((*gui.Window)(unsafe.Pointer(p1)).Flags) >= 0 {
-		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxDrawNoImage_4A3C50))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(a1)), winDraw_nox_xxx_wndListboxDrawNoImage_4A3C50)
 	} else {
-		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxDrawWithImage_4A3FC0))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(a1)), winDraw_nox_xxx_wndListboxDrawWithImage_4A3FC0)
 	}
 	if a2.Multi != 0 {
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxProcWithData10_4A2DE0))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(a1)), winProc_nox_xxx_wndListboxProcWithData10_4A2DE0)
 	} else {
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxProcWithoutData10_4A28E0))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(a1)), winProc_nox_xxx_wndListboxProcWithoutData10_4A28E0)
 	}
 }
 

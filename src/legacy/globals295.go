@@ -8,8 +8,20 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/server"
+)
+
+type radiusCallbackFunc = funcptr.Callback[func(obj int32, arg uint32)]
+
+var (
+	radiusCbSub538510 = funcptr.New("sub_538510", func(obj int32, arg uint32) {
+		sub_538510(obj, int32(arg))
+	})
+	radiusCbSub5386A0 = funcptr.New("sub_5386A0", func(obj int32, arg uint32) {
+		sub_5386A0(obj, int32(arg))
+	})
 )
 
 func nox_xxx_updateSentryGlobe_510E60(a1 int32) int32 {
@@ -422,11 +434,11 @@ func nox_xxx_servParseMonsterDef_517170(a1 *FILE, a2 *int8) int32 {
 	}
 }
 
-func sub_518040(arg0 int32, a2 float32, arg8, a4 int32) int32 {
+func sub_518040(arg0 int32, a2 float32, fn *radiusCallbackFunc, a4 int32) int32 {
 	if arg0 != 0 {
 		args, freeArgs := alloc.New(radiusArgs{})
 		defer freeArgs()
-		*args = radiusArgs{Center: (*float2)(intPtr(arg0)), Radius: float32(a2), Callback: intPtr(arg8), Arg: uint32(a4)}
+		*args = radiusArgs{Center: (*float2)(intPtr(arg0)), Radius: float32(a2), Callback: fn, Arg: uint32(a4)}
 		rect := float4{
 			field_0: args.Center.field_0 - a2, field_4: args.Center.field_4 - a2,
 			field_8: args.Center.field_0 + a2, field_C: args.Center.field_4 + a2,
@@ -460,8 +472,8 @@ func sub_5180B0(a1 int32, a2 *radiusArgs) {
 		v4 := math.Sqrt(v3*float64(v8.field_4) + float64(v8.field_0)*float64(v8.field_0))
 		v5 = float64(args.Radius) - v4
 	}
-	if v5 > 0.0 {
-		c295_call_5180B0_cb(args.Callback, a1, uint32(args.Arg))
+	if v5 > 0.0 && args.Callback != nil {
+		args.Callback.Func()(a1, uint32(args.Arg))
 	}
 }
 
@@ -922,7 +934,7 @@ type sentryArgs struct {
 type radiusArgs struct {
 	Center   *float2
 	Radius   float32
-	Callback unsafe.Pointer
+	Callback *radiusCallbackFunc
 	Arg      uint32
 }
 

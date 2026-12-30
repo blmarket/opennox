@@ -175,7 +175,7 @@ func nox_xxx_loadAdvancedWnd_4BDC10(a1 *server.Settings2) int32 {
 	sub_46B120(w, nil)
 	sub_46C690(w)
 	nox_xxx_wndShowModalMB_46A8C0(w)
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1316708))), (*[0]byte)(cptr_sub_4BDDA0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1316708))), winProc_sub_4BDDA0)
 	nox_xxx_windowFocus_46B500(w)
 	return sub_4BDC70(a1)
 }
@@ -265,14 +265,14 @@ func sub_4BDFD0() int32 {
 	sub_46C690(w)
 	nox_xxx_wndShowModalMB_46A8C0(w)
 	nox_xxx_windowFocus_46B500(w)
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(v3))), (*[0]byte)(cptr_sub_4BE320))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(v3))), winProc_sub_4BE320)
 	v4 := nox_xxx_wndGetChildByID_46B0C0(nil, 10100)
 	var v9, v10 uint32
 	nox_gui_getWindowOffs_46AA20(v4, &v10, &v9)
 	nox_window_setPos_46A9B0(w, int(int32(v10)+15), int(int32(v9)+80))
 	v6 := nox_xxx_wndGetChildByID_46B0C0(w, 2104)
 	nox_xxx_wnd_46B280(int32(uintptr(unsafe.Pointer(v6))), int32(uintptr(unsafe.Pointer(w))))
-	nox_xxx_wndSetProc_46B2C0(v6, (*[0]byte)(cptr_sub_4BE330))
+	nox_xxx_wndSetProc_46B2C0(v6, winProc_sub_4BE330)
 	return sub_4BE120((*server.Settings)(intPtr(v2)))
 }
 
@@ -487,7 +487,7 @@ func sub_4BEAD0(a1, a2, a3, a4 *int2, a5, a6 int32) {
 	}
 }
 
-func sub_4BEDE0(a1, a2, a3, a4 *int2, a5 int32, a6 float32, a7 int32, a8 int32) {
+func sub_4BEDE0(a1, a2, a3, a4 *int2, a5 int32, a6 float32, a7 func(p0, p1 *int2, arg int32), a8 int32) {
 	v25 := int32(a1.field_0)
 	v33 := int32(a1.field_4)
 	v27 := int32(a2.field_0)
@@ -540,7 +540,9 @@ func sub_4BEDE0(a1, a2, a3, a4 *int2, a5 int32, a6 float32, a7 int32, a8 int32) 
 			v35[0].field_4 = int32(int32(v20))
 			v39 := float32(v16)
 			v21 = v22 - v39
-			c298_call_curve_cb(a7, &v35[2], &v35[0], a8)
+			if a7 != nil {
+				a7(&v35[2], &v35[0], a8)
+			}
 			v35[2].field_0 = v35[0].field_0
 			v35[2].field_4 = v35[0].field_4
 		}

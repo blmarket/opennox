@@ -3,7 +3,6 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -16,24 +15,12 @@ var (
 	Nox_client_quit_4460C0              func()
 )
 
-func nox_game_SetCliDrawFunc(fnc unsafe.Pointer) {
-	if fnc == nil {
-		GetClient().SetDrawFunc(nil)
-	} else {
-		GetClient().SetDrawFunc(func() bool {
-			return ccall.CallIntVoid(fnc) != 0
-		})
-	}
+func nox_game_SetCliDrawFunc(fnc func() bool) {
+	GetClient().SetDrawFunc(fnc)
 }
 
-func sub_43DE40(fnc unsafe.Pointer) int {
-	if fnc == nil {
-		GetServer().SetUpdateFunc2(nil)
-	} else {
-		GetServer().SetUpdateFunc2(func() bool {
-			return ccall.CallIntVoid(fnc) != 0
-		})
-	}
+func sub_43DE40(fnc func() bool) int {
+	GetServer().SetUpdateFunc2(fnc)
 	return 1
 }
 

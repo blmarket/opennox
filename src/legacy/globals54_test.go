@@ -15,7 +15,7 @@ func TestClientSetters(t *testing.T) {
 	for _, m := range [][2]int{
 		{527720, 4}, {528268, 4}, {741304, 32}, {754052, 4}, {816408, 4}, {831252, 1}, {832464, 4},
 		{1045452, 8}, {1046544, 4}, {1049544, 141}, {1049688, 4}, {1050012, 4}, {1062536, 16},
-		{1096596, 4 * 10}, {1193504, 4}, {1308168, 4}, {1316980, 4},
+		{1096596, 4 * 10}, {1308168, 4}, {1316980, 4},
 	} {
 		vals = append(vals, cmemmap(0x5D4594, uintptr(m[0]), m[1]).restored(t))
 	}
@@ -31,7 +31,7 @@ func TestClientSetters(t *testing.T) {
 		}
 		v := int32([]uint32{0, 1, 2, 0x80, 0xFF, r.Uint32()}[r.IntN(6)])
 		var ret any
-		switch r.IntN(21) {
+		switch r.IntN(20) {
 		case 0:
 			ret = ctest_sub_41D1A0(v)
 		case 1:
@@ -72,8 +72,6 @@ func TestClientSetters(t *testing.T) {
 		case 17:
 			ret = ctest_nox_client_setPhonemeFrame_476E00(int32(r.IntN(10)))
 		case 18:
-			ret = ctest_nox_xxx_setSomeFunc_48A210(v)
-		case 19:
 			ret = ctest_sub_4A7A70(v)
 		default:
 			ret = ctest_sub_4BE800(v)
@@ -83,5 +81,5 @@ func TestClientSetters(t *testing.T) {
 			res = append(res, m.clone())
 		}
 	}
-	require.Equal(t, "19aff090573af76447415cfb3d719c6b95416f70", hashResults(res...))
+	require.Equal(t, "5cce01caa26b6b24d0b2ba474364f2aafe95bc5c", hashResults(res...))
 }

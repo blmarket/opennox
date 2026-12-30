@@ -2,12 +2,21 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
 
-var _ unsafe.Pointer
+	"github.com/opennox/opennox/v1/server"
+)
+
+var (
+	_                      unsafe.Pointer
+	ctestMonsterDieSub4E79B0 = server.NewMonsterDefFunc("sub_4E79B0", func(obj *server.Object) int {
+		return int(sub_4E79B0(int32(uintptr(obj.CObj()))))
+	})
+)
 
 func ctestfn_sub_4E79B0() unsafe.Pointer {
-	return cptr_sub_4E79B0
+	return unsafe.Pointer(ctestMonsterDieSub4E79B0)
 }
 
 func ctest_nox_xxx_mobGenericDeath_544C40(a1 int32) int32 {

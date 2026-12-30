@@ -225,7 +225,7 @@ func sub_495BF0(a1 int32, a2 *spriteTrail, a3 int32) int32 {
 			nox_client_drawSetAlpha_434580(uint8(v13))
 			AsDrawableP(p1).PosVec.X = int(trail.Points[v8].X)
 			AsDrawableP(p1).PosVec.Y = int(trail.Points[v8].Y)
-			c293_call_draw_fn(AsDrawableP(p1).DrawFuncPtr, a3, a1)
+			callDrawableDraw(intPtr(a3), AsDrawableP(p1))
 		}
 	}
 
@@ -308,7 +308,7 @@ func nox_xxx_fxDrawTurnUndead_499880(a1 *point16_293) *uint32 {
 	x := int32(pt.X)
 	y := int32(pt.Y)
 	var result unsafe.Pointer
-	fn4CA540 := cptr_nox_xxx_sprite_4CA540
+	fn4CA540 := clientUpdateFuncSprite4CA540
 	for i := 0; i < 256; i += 6 {
 		result = unsafe.Pointer(nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1217508)), int(x), int(y)))
 		if result != nil {

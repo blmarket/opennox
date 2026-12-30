@@ -838,7 +838,7 @@ func TestGlobals299And333And341And342Wave6PointerBehavior(t *testing.T) {
 		defer freeEnemy()
 		enemy.ObjClass = object.ClassMonster
 		enemy.NetCode = 901
-		enemy.Damage = unsafe.Pointer(uintptr(g329DamageCbPtr()))
+		enemy.Damage = g329DamageCb
 		enemyUD, freeEnemyUD := alloc.New(server.MonsterUpdateData{})
 		defer freeEnemyUD()
 		enemy.UpdateData = unsafe.Pointer(enemyUD)

@@ -199,12 +199,23 @@ func init() {
 	server.RegisterObjectUpdate("HarpoonUpdate", updateFuncHarpoon, 4)
 	server.RegisterObjectUpdate("MonsterGeneratorUpdate", updateFuncMonsterGenerator, 164)
 
-	server.RegisterObjectUpdateParse("PushUpdate", wrapObjectUpdateParseC(cptr_sub_536550))
-	server.RegisterObjectUpdateParse("TriggerUpdate", wrapObjectUpdateParseC(cptr_sub_5365B0))
-	server.RegisterObjectUpdateParse("ToggleUpdate", wrapObjectUpdateParseC(cptr_sub_5365B0))
-	server.RegisterObjectUpdateParse("LoopAndDamageUpdate", wrapObjectUpdateParseC(cptr_sub_536580))
-	server.RegisterObjectUpdateParse("LifetimeUpdate", wrapObjectUpdateParseC(cptr_sub_536600))
-	server.RegisterObjectUpdateParse("SkullUpdate", wrapObjectUpdateParseC(cptr_sub_5364E0))
+	parseTrigger := wrapObjectUpdateParse(func(s *int8, data unsafe.Pointer) int32 {
+		return sub_5365B0(s, (*server.TriggerUpdateData)(data))
+	})
+	server.RegisterObjectUpdateParse("PushUpdate", wrapObjectUpdateParse(func(s *int8, data unsafe.Pointer) int32 {
+		return sub_536550(s, (*uint32)(data))
+	}))
+	server.RegisterObjectUpdateParse("TriggerUpdate", parseTrigger)
+	server.RegisterObjectUpdateParse("ToggleUpdate", parseTrigger)
+	server.RegisterObjectUpdateParse("LoopAndDamageUpdate", wrapObjectUpdateParse(func(s *int8, data unsafe.Pointer) int32 {
+		return sub_536580(s, int32(uintptr(data)))
+	}))
+	server.RegisterObjectUpdateParse("LifetimeUpdate", wrapObjectUpdateParse(func(s *int8, data unsafe.Pointer) int32 {
+		return sub_536600(s, int32(uintptr(data)))
+	}))
+	server.RegisterObjectUpdateParse("SkullUpdate", wrapObjectUpdateParse(func(s *int8, data unsafe.Pointer) int32 {
+		return sub_5364E0(s, int32(uintptr(data)))
+	}))
 }
 
 func nox_xxx_updatePlayer_4F8100(up *nox_object_t) { Nox_xxx_updatePlayer_4F8100(asObjectS(up)) }
@@ -243,10 +254,11 @@ func Get_nox_xxx___mkgmtime_538280() *server.UpdateFunc {
 	return updateFuncMkgmtime
 }
 
-func wrapObjectUpdateParseC(ptr unsafe.Pointer) server.ObjectParseFunc {
+func wrapObjectUpdateParse(fn func(*int8, unsafe.Pointer) int32) server.ObjectParseFunc {
 	return func(objt *server.ObjectType, args []string) error {
-
-		if Nox_call_objectType_parseUpdate_go(ptr, strings.Join(args, " "), objt.UpdateData) == 0 {
+		cstr := CString(strings.Join(args, " "))
+		defer StrFree(cstr)
+		if fn(cstr, objt.UpdateData) == 0 {
 			return fmt.Errorf("cannot parse update data for %q", objt.ID())
 		}
 		return nil
@@ -258,11 +270,6 @@ func Nox_server_doPlayersAutoRespawn_40A5F0() int {
 }
 func Sub_4E4100() uint32 {
 	return uint32(sub_4E4100())
-}
-func Nox_call_objectType_parseUpdate_go(a1 unsafe.Pointer, a2 string, a3 unsafe.Pointer) int {
-	cstr := CString(a2)
-	defer StrFree(cstr)
-	return int(nox_call_objectType_parseUpdate_go((*[0]byte)(a1), cstr, a3))
 }
 func Nox_xxx_questCheckSecretArea_421C70(a1 *server.Object) {
 	nox_xxx_questCheckSecretArea_421C70(asObjectC(a1))

@@ -686,25 +686,25 @@ type ObjectType struct {
 	SpeedBase       float32
 	SpeedBonus      float32
 	health          *HealthData
-	Collide         unsafe.Pointer
+	Collide         *CollideFunc
 	CollideData     unsafe.Pointer
 	CollideDataSize uintptr
-	Damage          unsafe.Pointer
-	DamageSound     unsafe.Pointer
-	Death           unsafe.Pointer
+	Damage          *DamageFunc
+	DamageSound     *DamageSoundFunc
+	Death           *DeathFunc
 	DeathData       unsafe.Pointer
-	Drop            DropFuncPtr
+	Drop            *DropFunc
 	Init            *InitFunc
 	InitData        unsafe.Pointer
 	InitDataSize    uintptr
-	Pickup          PickupFuncPtr
+	Pickup          *PickupFunc
 	Update          *UpdateFunc
 	UpdateData      unsafe.Pointer
 	UpdateDataSize  uintptr
-	Use             UseFuncPtr
+	Use             *UseFunc
 	UseData         UseDataPtr
 	UseDataSize     uintptr
-	Xfer            unsafe.Pointer
+	Xfer            *XferFunc
 	Create          *CreateFunc
 	next            *ObjectType
 }
@@ -913,7 +913,7 @@ func (t *ObjectType) parseUse(d *things.ProcFunc) error {
 		// TODO: add "unknown" use as a nop types
 		return nil
 	}
-	t.Use.Ptr = def.Func
+	t.Use = def.Func
 	t.UseData.Ptr = nil
 	t.UseDataSize = def.DataSize
 	if def.DataSize == 0 {
@@ -980,7 +980,7 @@ func (t *ObjectType) parseDrop(d *things.ProcFunc) error {
 		// TODO: add "unknown" drop as a nop types
 		return nil
 	}
-	t.Drop.Ptr = fnc
+	t.Drop = fnc
 	if parse, ok := dropParseFuncs[d.Name]; ok {
 		if err := parse(t, d.Args); err != nil {
 			return err
@@ -1003,7 +1003,7 @@ func (t *ObjectType) parsePickup(d *things.ProcFunc) error {
 		// TODO: add "unknown" pickup as a nop types
 		return nil
 	}
-	t.Pickup.Ptr = fnc
+	t.Pickup = fnc
 	if parse, ok := pickupParseFuncs[d.Name]; ok {
 		if err := parse(t, d.Args); err != nil {
 			return err

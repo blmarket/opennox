@@ -188,7 +188,7 @@ func sub_4C0D00() int32 {
 					dr := slot.Drawable
 					dr.PosVec.X = int(dx + int32(px) + 25)
 					dr.PosVec.Y = int(int32(py) + dy + 25)
-					c299_call_draw_300(uint32(uintptr(unsafe.Pointer(dr))), memmap.PtrOff(0x5D4594, 1320188))
+					callDrawableDraw(memmap.PtrOff(0x5D4594, 1320188), dr)
 					c299_swprintf_d(&v23[0], int32(slot.Count))
 					nox_xxx_drawSetTextColor_434390(int(nox_color_white_2523948))
 					nox_xxx_drawString_43F6E0(nil, &v23[0], int(dx+int32(px)+5), int(int32(py)+dy+5))
@@ -729,7 +729,7 @@ func sub_4C3390() int32 {
 	w := nox_window_new(nil, 136, nox_win_width-50, nox_win_height/2-100, 50, 50, nil)
 	dword_5d4594_1321216 = uint32(uintptr(unsafe.Pointer(w)))
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(w)), int32(uintptr(unsafe.Pointer(img))))
-	nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1321216))), nil, (*[0]byte)(cptr_sub_4C3410), nil)
+	nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1321216))), nil, winDraw_sub_4C3410, nil)
 	nox_window_set_hidden(w, 1)
 	return 1
 }

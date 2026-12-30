@@ -14,35 +14,152 @@ var (
 	Nox_xxx_XFer_WriteShopItem_52A5F0 func(a1 unsafe.Pointer)
 )
 
+// Canonical permanent descriptors for server.Object.Xfer callbacks.
+var (
+	xferFuncDefault           = server.NewXfer("nox_xxx_XFerDefault_4F49A0", xferDefaultAdapter)
+	xferFuncSpellPagePedestal = server.NewXfer("nox_xxx_XFerSpellPagePedistal_4F4A20", xferSpellPagePedestalAdapter)
+	xferFuncSpellReward       = server.NewXfer("nox_xxx_XFerSpellReward_4F5F30", xferSpellRewardAdapter)
+	xferFuncAbilityReward     = server.NewXfer("nox_xxx_XFerAbilityReward_4F6240", xferAbilityRewardAdapter)
+	xferFuncFieldGuide        = server.NewXfer("nox_xxx_XFerFieldGuide_4F6390", xferFieldGuideAdapter)
+	xferFuncReadable          = server.NewXfer("nox_xxx_XFerReadable_4F4AB0", xferReadableAdapter)
+	xferFuncExit              = server.NewXfer("nox_xxx_XFerExit_4F4B90", xferExitAdapter)
+	xferFuncDoor              = server.NewXfer("nox_xxx_XFerDoor_4F4CB0", xferDoorAdapter)
+	xferFuncTrigger           = server.NewXfer("nox_xxx_unitTriggerXfer_4F4E50", xferTriggerAdapter)
+	xferFuncMonster           = server.NewXfer("nox_xxx_XFerMonster_528DB0", xferMonsterAdapter)
+	xferFuncHole              = server.NewXfer("nox_xxx_XFerHole_4F51D0", xferHoleAdapter)
+	xferFuncTransporter       = server.NewXfer("nox_xxx_XFerTransporter_4F5300", xferTransporterAdapter)
+	xferFuncElevator          = server.NewXfer("nox_xxx_XFerElevator_4F53D0", xferElevatorAdapter)
+	xferFuncElevatorShaft     = server.NewXfer("nox_xxx_XFerElevatorShaft_4F54A0", xferElevatorShaftAdapter)
+	xferFuncMover             = server.NewXfer("nox_xxx_XFerMover_4F5730", xferMoverAdapter)
+	xferFuncGlyph             = server.NewXfer("nox_xxx_XFerGlyph_4F5890", xferGlyphAdapter)
+	xferFuncInvLight          = server.NewXfer("nox_xxx_XFerInvLight_4F5AA0", xferInvLightAdapter)
+	xferFuncSentry            = server.NewXfer("nox_xxx_XFerSentry_4F5E50", xferSentryAdapter)
+	xferFuncWeapon            = server.NewXfer("nox_xxx_XFerWeapon_4F64A0", xferWeaponAdapter)
+	xferFuncArmor             = server.NewXfer("nox_xxx_XFerArmor_4F6860", xferArmorAdapter)
+	xferFuncTeam              = server.NewXfer("nox_xxx_XFerTeam_4F6D20", xferTeamAdapter)
+	xferFuncGold              = server.NewXfer("nox_xxx_XFerGold_4F6EC0", xferGoldAdapter)
+	xferFuncAmmo              = server.NewXfer("nox_xxx_XFerAmmo_4F6B20", xferAmmoAdapter)
+	xferFuncNPC               = server.NewXfer("nox_xxx_XFerNPC_52ADE0", xferNPCAdapter)
+	xferFuncObelisk           = server.NewXfer("nox_xxx_XFerObelisk_4F6F60", xferObeliskAdapter)
+	xferFuncToxicCloud        = server.NewXfer("nox_xxx_XFerToxicCloud_4F70A0", xferToxicCloudAdapter)
+	xferFuncMonsterGen        = server.NewXfer("nox_xxx_XFerMonsterGen_4F7130", xferMonsterGenAdapter)
+	xferFuncRewardMarker      = server.NewXfer("nox_xxx_XFerRewardMarker_4F74D0", xferRewardMarkerAdapter)
+)
+
+func xferDefaultAdapter(obj *server.Object, a2 unsafe.Pointer) int {
+	return nox_xxx_XFerDefault_4F49A0(asObjectC(obj), a2)
+}
+func xferSpellPagePedestalAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerSpellPagePedistal_4F4A20(obj))
+}
+func xferSpellRewardAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerSpellReward_4F5F30(obj))
+}
+func xferAbilityRewardAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerAbilityReward_4F6240(obj))
+}
+func xferFieldGuideAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerFieldGuide_4F6390(obj))
+}
+func xferReadableAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerReadable_4F4AB0(obj))
+}
+func xferExitAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerExit_4F4B90(obj))
+}
+func xferDoorAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerDoor_4F4CB0(obj))
+}
+func xferTriggerAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_unitTriggerXfer_4F4E50(obj))
+}
+func xferMonsterAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerMonster_528DB0(asObjectC(obj)))
+}
+func xferHoleAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerHole_4F51D0(obj))
+}
+func xferTransporterAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerTransporter_4F5300(obj))
+}
+func xferElevatorAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerElevator_4F53D0(obj))
+}
+func xferElevatorShaftAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerElevatorShaft_4F54A0(obj))
+}
+func xferMoverAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerMover_4F5730(obj))
+}
+func xferGlyphAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerGlyph_4F5890(obj))
+}
+func xferInvLightAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerInvLight_4F5AA0(obj))
+}
+func xferSentryAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerSentry_4F5E50(obj))
+}
+func xferWeaponAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerWeapon_4F64A0(obj))
+}
+func xferArmorAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerArmor_4F6860(obj))
+}
+func xferTeamAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerTeam_4F6D20(obj))
+}
+func xferGoldAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerGold_4F6EC0(obj))
+}
+func xferAmmoAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerAmmo_4F6B20(obj))
+}
+func xferNPCAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerNPC_52ADE0(asObjectC(obj)))
+}
+func xferObeliskAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerObelisk_4F6F60(obj))
+}
+func xferToxicCloudAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerToxicCloud_4F70A0(obj))
+}
+func xferMonsterGenAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerMonsterGen_4F7130(obj))
+}
+func xferRewardMarkerAdapter(obj *server.Object, _ unsafe.Pointer) int {
+	return int(nox_xxx_XFerRewardMarker_4F74D0(obj))
+}
+
 func init() {
-	server.RegisterObjectXfer("DefaultXfer", cptr_nox_xxx_XFerDefault_4F49A0)
-	server.RegisterObjectXfer("SpellPagePedestalXfer", cptr_nox_xxx_XFerSpellPagePedistal_4F4A20)
-	server.RegisterObjectXfer("SpellRewardXfer", cptr_nox_xxx_XFerSpellReward_4F5F30)
-	server.RegisterObjectXfer("AbilityRewardXfer", cptr_nox_xxx_XFerAbilityReward_4F6240)
-	server.RegisterObjectXfer("FieldGuideXfer", cptr_nox_xxx_XFerFieldGuide_4F6390)
-	server.RegisterObjectXfer("ReadableXfer", cptr_nox_xxx_XFerReadable_4F4AB0)
-	server.RegisterObjectXfer("ExitXfer", cptr_nox_xxx_XFerExit_4F4B90)
-	server.RegisterObjectXfer("DoorXfer", cptr_nox_xxx_XFerDoor_4F4CB0)
-	server.RegisterObjectXfer("TriggerXfer", cptr_nox_xxx_unitTriggerXfer_4F4E50)
-	server.RegisterObjectXfer("MonsterXfer", cptr_nox_xxx_XFerMonster_528DB0)
-	server.RegisterObjectXfer("HoleXfer", cptr_nox_xxx_XFerHole_4F51D0)
-	server.RegisterObjectXfer("TransporterXfer", cptr_nox_xxx_XFerTransporter_4F5300)
-	server.RegisterObjectXfer("ElevatorXfer", cptr_nox_xxx_XFerElevator_4F53D0)
-	server.RegisterObjectXfer("ElevatorShaftXfer", cptr_nox_xxx_XFerElevatorShaft_4F54A0)
-	server.RegisterObjectXfer("MoverXfer", cptr_nox_xxx_XFerMover_4F5730)
-	server.RegisterObjectXfer("GlyphXfer", cptr_nox_xxx_XFerGlyph_4F5890)
-	server.RegisterObjectXfer("InvisibleLightXfer", cptr_nox_xxx_XFerInvLight_4F5AA0)
-	server.RegisterObjectXfer("SentryXfer", cptr_nox_xxx_XFerSentry_4F5E50)
-	server.RegisterObjectXfer("WeaponXfer", cptr_nox_xxx_XFerWeapon_4F64A0)
-	server.RegisterObjectXfer("ArmorXfer", cptr_nox_xxx_XFerArmor_4F6860)
-	server.RegisterObjectXfer("TeamXfer", cptr_nox_xxx_XFerTeam_4F6D20)
-	server.RegisterObjectXfer("GoldXfer", cptr_nox_xxx_XFerGold_4F6EC0)
-	server.RegisterObjectXfer("AmmoXfer", cptr_nox_xxx_XFerAmmo_4F6B20)
-	server.RegisterObjectXfer("NPCXfer", cptr_nox_xxx_XFerNPC_52ADE0)
-	server.RegisterObjectXfer("ObeliskXfer", cptr_nox_xxx_XFerObelisk_4F6F60)
-	server.RegisterObjectXfer("ToxicCloudXfer", cptr_nox_xxx_XFerToxicCloud_4F70A0)
-	server.RegisterObjectXfer("MonsterGeneratorXfer", cptr_nox_xxx_XFerMonsterGen_4F7130)
-	server.RegisterObjectXfer("RewardMarkerXfer", cptr_nox_xxx_XFerRewardMarker_4F74D0)
+	server.RegisterObjectXfer("DefaultXfer", xferFuncDefault)
+	server.RegisterObjectXfer("SpellPagePedestalXfer", xferFuncSpellPagePedestal)
+	server.RegisterObjectXfer("SpellRewardXfer", xferFuncSpellReward)
+	server.RegisterObjectXfer("AbilityRewardXfer", xferFuncAbilityReward)
+	server.RegisterObjectXfer("FieldGuideXfer", xferFuncFieldGuide)
+	server.RegisterObjectXfer("ReadableXfer", xferFuncReadable)
+	server.RegisterObjectXfer("ExitXfer", xferFuncExit)
+	server.RegisterObjectXfer("DoorXfer", xferFuncDoor)
+	server.RegisterObjectXfer("TriggerXfer", xferFuncTrigger)
+	server.RegisterObjectXfer("MonsterXfer", xferFuncMonster)
+	server.RegisterObjectXfer("HoleXfer", xferFuncHole)
+	server.RegisterObjectXfer("TransporterXfer", xferFuncTransporter)
+	server.RegisterObjectXfer("ElevatorXfer", xferFuncElevator)
+	server.RegisterObjectXfer("ElevatorShaftXfer", xferFuncElevatorShaft)
+	server.RegisterObjectXfer("MoverXfer", xferFuncMover)
+	server.RegisterObjectXfer("GlyphXfer", xferFuncGlyph)
+	server.RegisterObjectXfer("InvisibleLightXfer", xferFuncInvLight)
+	server.RegisterObjectXfer("SentryXfer", xferFuncSentry)
+	server.RegisterObjectXfer("WeaponXfer", xferFuncWeapon)
+	server.RegisterObjectXfer("ArmorXfer", xferFuncArmor)
+	server.RegisterObjectXfer("TeamXfer", xferFuncTeam)
+	server.RegisterObjectXfer("GoldXfer", xferFuncGold)
+	server.RegisterObjectXfer("AmmoXfer", xferFuncAmmo)
+	server.RegisterObjectXfer("NPCXfer", xferFuncNPC)
+	server.RegisterObjectXfer("ObeliskXfer", xferFuncObelisk)
+	server.RegisterObjectXfer("ToxicCloudXfer", xferFuncToxicCloud)
+	server.RegisterObjectXfer("MonsterGeneratorXfer", xferFuncMonsterGen)
+	server.RegisterObjectXfer("RewardMarkerXfer", xferFuncRewardMarker)
 }
 
 func nox_xxx_xfer_saveObj_51DF90(a1 *nox_object_t) int {
@@ -65,12 +182,12 @@ func nox_xxx_XFer_WriteShopItem_52A5F0(a1 unsafe.Pointer) {
 	Nox_xxx_XFer_WriteShopItem_52A5F0(a1)
 }
 
-func Get_nox_xxx_XFerFieldGuide_4F6390() unsafe.Pointer {
-	return cptr_nox_xxx_XFerFieldGuide_4F6390
+func Get_nox_xxx_XFerFieldGuide_4F6390() *server.XferFunc {
+	return xferFuncFieldGuide
 }
 
-func Get_nox_xxx_XFerAbilityReward_4F6240() unsafe.Pointer {
-	return cptr_nox_xxx_XFerAbilityReward_4F6240
+func Get_nox_xxx_XFerAbilityReward_4F6240() *server.XferFunc {
+	return xferFuncAbilityReward
 }
 func Nox_xxx_mapReadWriteObjData_4F4530(a1 *server.Object, a2 int) int {
 	return int(nox_xxx_mapReadWriteObjData_4F4530(asObjectC(a1), int32(a2)))

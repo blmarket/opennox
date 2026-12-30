@@ -5,7 +5,8 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -15,16 +16,16 @@ var (
 	ctest263_cb5_log [16][5]int32
 	ctest263_cb5_n   int
 	ctest263_cb5_ret int32
-	ctest263_cb5_ptr = ccall.Register("ctest263_cb5", func(a *ccall.Args) ccall.Ret {
+	ctest263_cb5_ptr = server.NewDamage("ctest263_cb5", func(obj, who, a3 *server.Object, dmg int, typ object.DamageType) int {
 		if ctest263_cb5_n < 16 {
-			ctest263_cb5_log[ctest263_cb5_n][0] = a.Int32(0)
-			ctest263_cb5_log[ctest263_cb5_n][1] = a.Int32(1)
-			ctest263_cb5_log[ctest263_cb5_n][2] = a.Int32(2)
-			ctest263_cb5_log[ctest263_cb5_n][3] = a.Int32(3)
-			ctest263_cb5_log[ctest263_cb5_n][4] = a.Int32(4)
+			ctest263_cb5_log[ctest263_cb5_n][0] = int32(uintptr(obj.CObj()))
+			ctest263_cb5_log[ctest263_cb5_n][1] = int32(uintptr(who.CObj()))
+			ctest263_cb5_log[ctest263_cb5_n][2] = int32(uintptr(a3.CObj()))
+			ctest263_cb5_log[ctest263_cb5_n][3] = int32(dmg)
+			ctest263_cb5_log[ctest263_cb5_n][4] = int32(typ)
 		}
 		ctest263_cb5_n++
-		return ccall.RetInt32(ctest263_cb5_ret)
+		return int(ctest263_cb5_ret)
 	})
 )
 
@@ -33,19 +34,19 @@ func ctestvar_qword_581450_10256() (unsafe.Pointer, int) {
 }
 
 func ctestfn_sub_4DFD10() unsafe.Pointer {
-	return cptr_sub_4DFD10
+	return unsafe.Pointer(modifEngageFuncFireProtect)
 }
 
 func ctestfn_nox_xxx_buff_4DFD80() unsafe.Pointer {
-	return cptr_nox_xxx_buff_4DFD80
+	return unsafe.Pointer(modifEngageFuncLightningProtect)
 }
 
 func ctestfn_nox_xxx_checkPoisonProtectEnch_4DFDE0() unsafe.Pointer {
-	return cptr_nox_xxx_checkPoisonProtectEnch_4DFDE0
+	return unsafe.Pointer(modifEngageFuncPoisonProtect)
 }
 
 func ctestfn_nox_xxx_collideSulphurShot_4E9E50() unsafe.Pointer {
-	return cptr_nox_xxx_collideSulphurShot_4E9E50
+	return unsafe.Pointer(collideFuncYellowStarShot)
 }
 
 func ctest_nox_xxx_checkFireProtect_4DFE40(a1 unsafe.Pointer) float64 {
@@ -129,7 +130,7 @@ func ctest_nox_xxx_mathPointOnTheLine_57C8A0(a1 *float4, a2 *float2, a3 *float2)
 }
 
 func ctest263Callback5() unsafe.Pointer {
-	return ctest263_cb5_ptr
+	return unsafe.Pointer(ctest263_cb5_ptr)
 }
 
 func ctest263Callback5SetRet(r int32) {

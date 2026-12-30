@@ -15,7 +15,6 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/binfile"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/legacy"
 )
 
@@ -35,7 +34,7 @@ func sub_43EFD0(a1 unsafe.Pointer) int {
 	s.Smp.End()
 	if s.Flag7 == 0 {
 		ptr := s.Field1
-		ccall.CallVoidPtr((*legacy.AudioVoice)(ptr).OnEnd(), ptr)
+		legacy.CallAudioFunc((*legacy.AudioVoice)(ptr).OnEnd(), ptr)
 		s.Flag7 = 1
 	}
 	return 0
@@ -276,7 +275,9 @@ func sub_486F30() int {
 }
 func sub_486EF0() {
 	if dword_5d4594_1193336 != 0 {
-		(*legacy.AudioLists)(legacy.Get_dword_587000_155144()).UpdateChannels(ccall.CallVoidPtr)
+		(*legacy.AudioLists)(legacy.Get_dword_587000_155144()).UpdateChannels(func(fn, arg unsafe.Pointer) {
+			legacy.CallAudioFunc(fn, arg)
+		})
 	}
 }
 

@@ -64,5 +64,5 @@ var (
 )
 
 func init() {
-	Nox_xxx_wndRadioButtonProcPre_4A93C0 = gui.WrapFuncC(cptr_nox_xxx_wndRadioButtonProcPre_4A93C0)
+	Nox_xxx_wndRadioButtonProcPre_4A93C0 = gui.WrapFuncC(winProc_nox_xxx_wndRadioButtonProcPre_4A93C0)
 }

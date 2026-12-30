@@ -373,11 +373,11 @@ func Nox_xxx_dropAllItems_4EDA40(a1 *server.Object) {
 	nox_xxx_dropAllItems_4EDA40((*uint32)(a1.CObj()))
 }
 
-func Get_nox_objectDropAudEvent_4EE2F0() unsafe.Pointer {
-	return cptr_nox_objectDropAudEvent_4EE2F0
+func Get_nox_objectDropAudEvent_4EE2F0() *server.DropFunc {
+	return dropFuncAudEvent
 }
-func Get_nox_xxx_XFerDefault_4F49A0() unsafe.Pointer {
-	return cptr_nox_xxx_XFerDefault_4F49A0
+func Get_nox_xxx_XFerDefault_4F49A0() *server.XferFunc {
+	return xferFuncDefault
 }
 func Get_nox_xxx_updateHarpoon_54F380() *server.UpdateFunc {
 	return updateFuncHarpoon

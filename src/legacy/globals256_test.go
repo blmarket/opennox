@@ -181,7 +181,7 @@ func TestClientUnequipsBriefingButtonsMetersBubbles(t *testing.T) {
 	}
 	meter := cmemmap(0x5D4594, 1090296, 20+ctestDrawableSize).restored(t)
 	meterDr := uint32(uintptr(memmap.PtrOff(0x5D4594, 1090316)))
-	drawDefault := uint32(uintptr(client.ThingDrawDefault))
+	drawDefault := uint32(uintptr(unsafe.Pointer(client.ThingDrawDefault)))
 
 	// The drawables of the tests (of 10), and the chat bubbles and the results of their placements.
 	var drs []cmem
@@ -326,7 +326,7 @@ func TestClientUnequipsBriefingButtonsMetersBubbles(t *testing.T) {
 			v := ctest_sub_466C40(parent)
 			var ws []any
 			for _, w := range tg.wins {
-				ws = append(ws, w.ID(), uint32(uintptr(w.TooltipFuncPtr)) == tooltip, w.TooltipFuncPtr == nil)
+				ws = append(ws, w.ID(), uint32(uintptr(unsafe.Pointer(w.TooltipFuncPtr))) == tooltip, w.TooltipFuncPtr == nil)
 			}
 			var bs []any
 			for _, b := range buttons {

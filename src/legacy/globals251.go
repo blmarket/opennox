@@ -47,8 +47,8 @@ func nox_parse_thing_pretty_image(obj *nox_thing, f *nox_memfile, attr_value *in
 // Native thing records may contain uninitialized bytes in both slots.
 // Store the C addresses as words so the Go write barrier never interprets
 // the previous contents as heap pointers. Both addresses must be C-owned.
-func setNativeThingDraw(obj *nox_thing, fn, data unsafe.Pointer) {
-	*(*uintptr)(unsafe.Pointer(&obj.draw_func)) = uintptr(fn)
+func setNativeThingDraw(obj *nox_thing, fn *client.DrawFunc, data unsafe.Pointer) {
+	*(*uintptr)(unsafe.Pointer(&obj.draw_func)) = uintptr(unsafe.Pointer(fn))
 	*(*uintptr)(unsafe.Pointer(&obj.field_5c)) = uintptr(data)
 }
 
@@ -72,7 +72,7 @@ func nox_things_static_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *in
 		endCStr(attr_value, int(v11))
 	}
 	data.img = nox_xxx_readImgMB_42FAA0(int32(v8), typ, attr_value)
-	setNativeThingDraw(obj, cptr_nox_thing_static_draw, unsafe.Pointer(data))
+	setNativeThingDraw(obj, drawFuncStatic, unsafe.Pointer(data))
 	return true
 }
 
@@ -179,6 +179,6 @@ func nox_things_animate_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *i
 			}
 		}
 	}
-	setNativeThingDraw(obj, cptr_nox_thing_animate_draw, unsafe.Pointer(v5))
+	setNativeThingDraw(obj, drawFuncAnimate, unsafe.Pointer(v5))
 	return true
 }

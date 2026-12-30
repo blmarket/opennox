@@ -2,24 +2,32 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
+
+	"github.com/opennox/opennox/v1/server"
+)
 
 var _ unsafe.Pointer
 
+var ctestModifCastLogFn = server.NewModifDamage("nox_xxx_castSpellByUser_4FDD20", func(m *server.ModifierEff, a2, a3, _, _ uintptr) {
+	_ = nox_xxx_castSpellByUser_4FDD20(int(uintptr(m.C())), (*nox_object_t)(unsafe.Pointer(a2)), unsafe.Pointer(a3))
+})
+
 func ctestfn_nox_xxx_castSpellByUser_4FDD20() unsafe.Pointer {
-	return cptr_nox_xxx_castSpellByUser_4FDD20
+	return unsafe.Pointer(ctestModifCastLogFn)
 }
 
 func ctestfn_nox_xxx_effectDamageMultiplier_4E04C0() unsafe.Pointer {
-	return cptr_nox_xxx_effectDamageMultiplier_4E04C0
+	return unsafe.Pointer(modifDamageFuncDamageMultiplier)
 }
 
 func ctestfn_nox_xxx_effectProjectileSpeed_4E09B0() unsafe.Pointer {
-	return cptr_nox_xxx_effectProjectileSpeed_4E09B0
+	return unsafe.Pointer(modifDamageFuncProjectileSpeed)
 }
 
 func ctestfn_nox_xxx_recoilEffect_4E0640() unsafe.Pointer {
-	return cptr_nox_xxx_recoilEffect_4E0640
+	return unsafe.Pointer(modifDamageFuncRecoil)
 }
 
 func ctest_nox_xxx_itemApplyAttackEffect_538840(a1 int32, a2 int32, a3 int32) int32 {

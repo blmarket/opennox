@@ -3,22 +3,23 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 var (
 	ctest286_draw_calls int32
-	ctest286_dummy_draw = ccall.Register("ctest286_dummy_draw", func(a *ccall.Args) ccall.Ret {
+	ctest286_dummy_draw = client.NewDrawFunc("ctest286_dummy_draw", func(vp *noxrender.Viewport, dr *client.Drawable) int {
 		add := int32(1)
-		if a.Ptr(0) != nil {
+		if vp != nil {
 			add++
 		}
-		if a.Uint32(1) != 0 {
+		if dr != nil {
 			add++
 		}
 		ctest286_draw_calls += add
-		return ccall.RetVoid()
+		return 0
 	})
 )
 
@@ -84,7 +85,7 @@ func ctest_nox_xxx_quickbarAddTrap_460EC0(a1 int32) unsafe.Pointer {
 func ctest286Malloc(n int) unsafe.Pointer { return alloc.AllocPinned(1, uintptr(n)) }
 func ctest286Free(p unsafe.Pointer)       { alloc.FreePinned(p) }
 func ctest286InitDummyDr(p unsafe.Pointer) {
-	*(*unsafe.Pointer)(unsafe.Add(p, 300)) = ctest286_dummy_draw
+	*(*unsafe.Pointer)(unsafe.Add(p, 300)) = unsafe.Pointer(ctest286_dummy_draw)
 }
 func ctest286ResetDrawCalls()     { ctest286_draw_calls = 0 }
 func ctest286GetDrawCalls() int32 { return ctest286_draw_calls }

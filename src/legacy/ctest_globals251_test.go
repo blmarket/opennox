@@ -10,7 +10,7 @@ import (
 var _ unsafe.Pointer
 
 func ctestfn_nox_thing_animate_draw() unsafe.Pointer {
-	return cptr_nox_thing_animate_draw
+	return unsafe.Pointer(drawFuncAnimate)
 }
 
 func ctest_nox_parse_thing_pretty_image(a1 *nox_thing, a2 *nox_memfile, a3 unsafe.Pointer) bool {

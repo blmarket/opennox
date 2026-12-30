@@ -167,8 +167,8 @@ func sub_473A10(a1 *uint32, a2 *int2, a3 *uint32) int32 {
 }
 
 // isStaticDraw is whether the draw function is of a static sprite.
-func isStaticDraw(fnc unsafe.Pointer) bool {
-	return fnc == cptr_nox_thing_static_draw || fnc == cptr_nox_thing_static_random_draw
+func isStaticDraw(fnc *client.DrawFunc) bool {
+	return fnc == drawFuncStatic || fnc == drawFuncStaticRandom
 }
 
 func nox_xxx_sprite_4756E0_drawable(dr *nox_drawable) int32 {

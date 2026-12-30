@@ -50,7 +50,7 @@ func TestShieldsStringsQuickbarEquipDraws(t *testing.T) {
 	var blocks testMems
 	for i := 0; i < 12; i++ {
 		b := newCmem(t, 512)
-		b.set32(300, uint32(uintptr(ctestCallback())))
+		b.set32(300, uint32(uintptr(ctestDrawCallback())))
 		blocks = append(blocks, b)
 	}
 	byHandle := map[noxrender.ImageHandle]*noxrender.Image{}

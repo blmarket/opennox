@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -186,25 +185,9 @@ func benchInitCallback(obj *server.Object) {
 	obj.Field34++
 }
 
-var (
-	benchOldInitToken = ccall.Register("bench_init_callback", func(a *ccall.Args) ccall.Ret {
-		benchInitCallback((*server.Object)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	benchNewInitDesc = server.NewInit("bench_init_callback", benchInitCallback)
-)
+var benchNewInitDesc = server.NewInit("bench_init_callback", benchInitCallback)
 
 func BenchmarkObjectInitDispatch(b *testing.B) {
-	b.Run("ccall_token", func(b *testing.B) {
-		var obj server.Object
-		tok := benchOldInitToken
-		b.ReportAllocs()
-		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
-			ccall.CallVoidPtr(tok, obj.CObj())
-		}
-	})
-
 	b.Run("typed_descriptor", func(b *testing.B) {
 		var obj server.Object
 		obj.Init = benchNewInitDesc

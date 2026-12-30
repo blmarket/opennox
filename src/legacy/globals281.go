@@ -186,7 +186,7 @@ func sub_478730(a1 *int32) {
 	k, freeK := alloc.CString("BuyLabel")
 	v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 328)
 	freeK()
-	nox_go_item_amount_dlg_281(v10, int32(ax), int32(ay), v13, v14, v9, int32(v8), 0, cptr_sub_478850, nil)
+	nox_go_item_amount_dlg_281(v10, int32(ax), int32(ay), v13, v14, v9, int32(v8), 0, unsafe.Pointer(itemAmountFuncSub478850), nil)
 }
 
 func nox_client_tradeXxxBuyAccept_478880(a1 int32, a2 int16) {
@@ -315,7 +315,7 @@ func sub_479740(a1 int32, a2 uint32) {
 		k, freeK := alloc.CString("RepairLabel")
 		v6 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1580)
 		freeK()
-		nox_go_item_amount_dlg_281(v6, mpos.x, mpos.y, a1, v9, v2, 1, 0, cptr_sub_479820, cptr_sub_479810)
+		nox_go_item_amount_dlg_281(v6, mpos.x, mpos.y, a1, v9, v2, 1, 0, unsafe.Pointer(itemAmountFuncSub479820), unsafe.Pointer(itemAmountFuncSub479810))
 		dword_5d4594_1098620 = 1
 	}
 }
@@ -337,10 +337,10 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 	dword_5d4594_1320992 = uint32(uint32(neg145))
 	w32 := nox_window_new(nil, 8, nox_win_width-95, -145, 87, 115, nil)
 	dword_5d4594_1321032 = uint32(uintptr(unsafe.Pointer(w32)))
-	nox_window_set_all_funcs(w32, (*[0]byte)(cptr_sub_4C2BD0), (*[0]byte)(cptr_sub_4C24A0), nil)
+	nox_window_set_all_funcs(w32, winProc_sub_4C2BD0, winDraw_sub_4C24A0, nil)
 	w36 := nox_window_new(w32, 136, 5, 38, 76, 76, nil)
 	dword_5d4594_1321036 = uint32(uintptr(unsafe.Pointer(w36)))
-	nox_window_set_all_funcs(w36, (*[0]byte)(cptr_nox_xxx_wndSummonProc_4C2B10), (*[0]byte)(cptr_nox_xxx_guiDrawSummonBox_4C1FE0), cptr_sub_4C2C20)
+	nox_window_set_all_funcs(w36, winProc_nox_xxx_wndSummonProc_4C2B10, winDraw_nox_xxx_guiDrawSummonBox_4C1FE0, winTooltip_sub_4C2C20)
 	k, freeK := alloc.CString("ToolTipSummon")
 	v0 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\Client\Gui\guisumn.c`), 818)
 	freeK()
@@ -351,7 +351,7 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(v1)), int32(v2))
 	nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(v1))), -5, -38)
 	v3 := nox_window_new(w32, 8, 19, 0, 48, 39, nil)
-	nox_window_set_all_funcs(v3, (*[0]byte)(cptr_sub_4C2BE0), (*[0]byte)(cptr_sub_4C24A0), nil)
+	nox_window_set_all_funcs(v3, winProc_sub_4C2BE0, winDraw_sub_4C24A0, nil)
 	*memmap.PtrUint32(0x5D4594, 1321008) = loadImg("CreatureCageHuntButtonLit")
 	*memmap.PtrUint32(0x5D4594, 1321012) = loadImg("CreatureCageHuntButton")
 	*memmap.PtrUint32(0x5D4594, 1321016) = loadImg("CreatureCageGuardButtonLit")
@@ -362,7 +362,7 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 	dword_5d4594_1321040 = uint32(uintptr(unsafe.Pointer(v4)))
 	v4p := uintptr(unsafe.Pointer(v4))
 	v4.draw_data.style |= 0x100
-	nox_window_set_all_funcs(v4, (*[0]byte)(cptr_nox_xxx_wndSummonBigButtonProc_4C24B0), nil, cptr_sub_4C2CE0)
+	nox_window_set_all_funcs(v4, winProc_nox_xxx_wndSummonBigButtonProc_4C24B0, nil, winTooltip_sub_4C2CE0)
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(v4p))), int32(*memmap.PtrUint32(0x5D4594, 1321028)))
 	sub_46AEC0((*gui.Window)(intPtr(int32(v4p))), int32(dword_5d4594_1321024))
 	nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(v4p))), int32(dword_5d4594_1321024))
@@ -416,13 +416,13 @@ func nox_xxx_wndSummonCreateList_4C2560(a1 *int2) {
 	}
 	w44 := nox_window_new(nil, 40, int32(v5), int32(v7), int32(sw), int32(v6), nil)
 	dword_5d4594_1321044 = uint32(uintptr(unsafe.Pointer(w44)))
-	nox_window_set_all_funcs(w44, nil, (*[0]byte)(cptr_sub_4C26F0), nil)
+	nox_window_set_all_funcs(w44, nil, winDraw_sub_4C26F0, nil)
 	nox_xxx_wndShowModalMB_46A8C0(w44)
 	v8 := int32(0)
 	for i := int32(0); i < 6; i++ {
 		if i != 2 {
 			v10 := nox_window_new(w44, 8, 0, int32(v8), int32(sw), int32(v3+1), nil)
-			nox_window_set_all_funcs(v10, (*[0]byte)(cptr_nox_xxx_clientOrderCreature_4C2A60), (*[0]byte)(cptr_sub_4C27F0), nil)
+			nox_window_set_all_funcs(v10, winProc_nox_xxx_clientOrderCreature_4C2A60, winDraw_sub_4C27F0, nil)
 			v10.widget_data = unsafe.Pointer(uintptr(i)) //pointeraudit:ignore The widget stores its list index as opaque data.
 			v8 += v3 + 2
 		}

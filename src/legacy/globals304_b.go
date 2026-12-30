@@ -660,7 +660,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				dr.Field_119 = math.Float32bits(float32(float64(int8(msg[11])) * 0.0625))
 				dr.AnimStart = gameFrame()
 				dr.Field_81 = uint32(binary.LittleEndian.Uint16(msg[5:]))
-				dr.Field_115 = cptr_nox_xxx_sprite_4CA540
+				dr.Field_115 = clientUpdateFuncSprite4CA540
 				dr.Field_82 = uint32(binary.LittleEndian.Uint16(msg[7:]))
 				nox_xxx_spriteToList_49BC80_drawable(v5)
 			}

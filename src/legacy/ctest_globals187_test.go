@@ -8,7 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 var _ unsafe.Pointer
@@ -36,9 +36,10 @@ func ctest187_rec(id int) int32 {
 func init() {
 	for i := range ctest187_cbs {
 		id := i
-		ctest187_cbs[i] = ccall.Register(fmt.Sprintf("ctest187_cb%d", id), func(a *ccall.Args) ccall.Ret {
-			return ccall.RetInt32(ctest187_rec(id))
+		cb := funcptr.New(fmt.Sprintf("ctest187_cb%d", id), func() int32 {
+			return ctest187_rec(id)
 		})
+		ctest187_cbs[i] = unsafe.Pointer(cb)
 	}
 }
 

@@ -11,7 +11,7 @@ import (
 var _ unsafe.Pointer
 
 func ctestfn_sub_4CE340() unsafe.Pointer {
-	return cptr_sub_4CE340
+	return unsafe.Pointer(clientUpdateFuncSub4CE340)
 }
 
 func ctest_nox_xxx_updDrawAddRndSpark_4CDFA0(a1 *client.Drawable, a2 unsafe.Pointer) unsafe.Pointer {

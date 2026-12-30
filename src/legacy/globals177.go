@@ -5,7 +5,6 @@ import (
 
 	"github.com/opennox/libs/object"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -36,7 +35,7 @@ func nox_xxx_updateSwitch_53B320(a1 *uint32) int8 {
 	v1 := uint32(AsObjectP(p).ObjFlags)
 	if v1&0x1000000 != 0 {
 		AsObjectP(p).ObjFlags = object.Flags(v1 &^ 0x40)
-		if uint32(uintptr(AsObjectP(p).Collide)) != 0 && v1&0x40 != 0 {
+		if AsObjectP(p).Collide != nil && v1&0x40 != 0 {
 			return nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p))
 		}
 		return int8(uint8(v1 &^ 0x40))
@@ -118,7 +117,7 @@ func nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4 int32) int32 {
 			continue
 		}
 		if fn := m.AttackPreHit52.Fnc; fn != nil {
-			ccall.CallVoidInt5(fn, int(uintptr(unsafe.Pointer(m))), int(a3), int(a2), int(a1), int(a4))
+			fn.Func()(m, uintptr(uint32(a3)), uintptr(uint32(a2)), uintptr(uint32(a1)), uintptr(uint32(a4)))
 		}
 	}
 	return 0

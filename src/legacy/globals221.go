@@ -7,7 +7,6 @@ import (
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the sets of the functions of the horizontal sliders, of their draws (of no images,
@@ -22,11 +21,11 @@ func sub_4B51A0(a1 int32) int32 {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := cptr_sub_4B51E0
+	draw := winDraw_sub_4B51E0
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = cptr_sub_4B52C0
+		draw = winDraw_sub_4B52C0
 	}
-	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_sub_4B4860, draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), winProc_sub_4B4860, draw, nil))
 }
 
 func sub_4B51E0(a1 int32, a2 *gui.WindowData) int32 {
@@ -101,7 +100,7 @@ func sub_4C0030(a1 *nox_window) int32 {
 	item := nox_gui_itemAmount_item_1319256
 	AsObjectP(item).ObjSubClass = object.SubClass(uint32(px) + uint32(dword_587000_183456))
 	AsObjectP(item).ObjFlags = object.Flags(uint32(py) + uint32(dword_587000_183460))
-	ccall.CallVoidPtr2(AsDrawableP(item).DrawFuncPtr, memmap.PtrOff(0x5D4594, 1319108), item)
+	callDrawableDraw(memmap.PtrOff(0x5D4594, 1319108), AsDrawableP(item))
 	// pressed is the flag 4 of the draw data of the child of the id of the dialog.
 	pressed := func(id int) bool {
 		return nox_xxx_wndGetChildByID_46B0C0((*nox_window)(nox_gui_itemAmount_dialog_1319228), id).draw_data.field_0&4 != 0

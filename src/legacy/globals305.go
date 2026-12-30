@@ -592,7 +592,7 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) int32 {
 				}
 				v25 := unsafe.Pointer(v24)
 				obj := AsObjectP(v25)
-				if g305_call_xfer(obj.Xfer, v25) == 0 {
+				if obj.CallXferRaw(nil) == 0 {
 					return 0
 				}
 				obj.PosVec.X = 2944
@@ -679,7 +679,7 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) int32 {
 						tmp.NameLen = slen
 						g305_fread(unsafe.Pointer(&tmp.NameLen), 1)
 						g305_fread(unsafe.Pointer(nox_xxx_getUnitName_4E39D0(v15obj)), uint32(slen))
-						if g305_call_xfer(intPtr(int32(uint32(uintptr(AsObjectP(intPtr(int32(v15))).Xfer)))), intPtr(int32(v15))) == 0 {
+						if AsObjectP(intPtr(int32(v15))).CallXferRaw(nil) == 0 {
 							return 0
 						}
 					}
@@ -702,7 +702,7 @@ func sub_41AC30(a1p unsafe.Pointer, a2p unsafe.Pointer) int32 {
 								tmp.NameLen = slen
 								g305_fread(unsafe.Pointer(&tmp.NameLen), 1)
 								g305_fread(unsafe.Pointer(nox_xxx_getUnitName_4E39D0(v12obj)), uint32(slen))
-								if g305_call_xfer(intPtr(int32(uint32(uintptr(AsObjectP(v12p).Xfer)))), v12p) == 0 {
+								if AsObjectP(v12p).CallXferRaw(nil) == 0 {
 									return 0
 								}
 							}

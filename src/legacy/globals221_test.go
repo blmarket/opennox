@@ -200,7 +200,7 @@ func TestSlidersItemAmountDraws(t *testing.T) {
 			for off := 0; off < 300; off += 4 {
 				it.set32(off, rnd.Uint32())
 			}
-			it.set32(300, uint32(uintptr(ctestCallback())))
+			it.set32(300, uint32(uintptr(ctestDrawCallback())))
 			item.setPtr(0, it)
 			v := ctest_sub_4C0030((*nox_window)(intPtr(a1)))
 			c1, c2 := ctestCallbackArgs()

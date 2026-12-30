@@ -88,7 +88,7 @@ func TestSpellMasksCtfBallsAmountInit(t *testing.T) {
 	amountMem := cmemmap(0x5D4594, 1319108, 120).restored(t)
 	width := cvar(ctestvar_nox_win_width()).restored(t)
 	height := cvar(ctestvar_nox_win_height()).restored(t)
-	nullsub := uint32(uintptr(ctestfn_nullsub_22()))
+	nullsub := uint32(uintptr(ctestDrawNoop()))
 	// The draws and the functions of the windows of the tests, of their calls.
 	draw := func(win *gui.Window, _ *gui.WindowData) int {
 		calls = append(calls, "draw", tg.refWin(win))

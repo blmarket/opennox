@@ -11,7 +11,6 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/ntype"
-	"github.com/opennox/opennox/v1/internal/ccall"
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/internal/alloc"
@@ -122,12 +121,12 @@ func nox_xxx_mapTraceObstacles_50B580(from *nox_object_t, a2 *float4) int {
 	return 0
 }
 
-func sub_517B70(pos *float2, fnc unsafe.Pointer, data unsafe.Pointer) {
+func sub_517B70(pos *float2, fnc func(obj, data unsafe.Pointer), data unsafe.Pointer) {
 	if fnc == nil {
 		return
 	}
 	GetServer().S().Map.Sub517B70(*(*types.Pointf)(unsafe.Pointer(pos)), func(it *server.Object) {
-		ccall.CallVoidPtr2(fnc, it.CObj(), data)
+		fnc(it.CObj(), data)
 	})
 }
 
@@ -139,34 +138,34 @@ func sub_518740(a1 *float2, a2 uint8) *nox_waypoint_t {
 	return (*nox_waypoint_t)(GetServer().S().Sub_518460(*(*types.Pointf)(unsafe.Pointer(a1)), a2, true).C())
 }
 
-func nox_xxx_getMissilesInCircle_518170(pos *float2, r float32, fnc unsafe.Pointer, a4 *nox_object_t) {
+func nox_xxx_getMissilesInCircle_518170(pos *float2, r float32, fnc func(obj, data unsafe.Pointer), a4 *nox_object_t) {
 	p := *(*types.Pointf)(unsafe.Pointer(pos))
 	GetServer().S().Map.EachMissileInCircle(p, r, func(it *server.Object) bool {
-		ccall.CallVoidPtr2(fnc, it.CObj(), unsafe.Pointer(a4))
+		fnc(it.CObj(), unsafe.Pointer(a4))
 		return true
 	})
 }
 
-func nox_xxx_getUnitsInRectAdv_517ED0(rect *float4, fnc unsafe.Pointer, data unsafe.Pointer) {
+func nox_xxx_getUnitsInRectAdv_517ED0(rect *float4, fnc func(obj, data unsafe.Pointer), data unsafe.Pointer) {
 	r := *(*types.Rectf)(unsafe.Pointer(rect))
 	GetServer().S().Map.EachObjAndMissileInRect(r, func(it *server.Object) bool {
-		ccall.CallVoidPtr2(fnc, it.CObj(), data)
+		fnc(it.CObj(), data)
 		return true
 	})
 }
 
-func nox_xxx_getUnitsInRect_517C10(rect *float4, fnc unsafe.Pointer, data unsafe.Pointer) {
+func nox_xxx_getUnitsInRect_517C10(rect *float4, fnc func(obj, data unsafe.Pointer), data unsafe.Pointer) {
 	r := *(*types.Rectf)(unsafe.Pointer(rect))
 	GetServer().S().Map.EachObjInRect(r, func(it *server.Object) bool {
-		ccall.CallVoidPtr2(fnc, it.CObj(), data)
+		fnc(it.CObj(), data)
 		return true
 	})
 }
 
-func nox_xxx_unitsGetInCircle_517F90(pos *float2, r float32, fnc unsafe.Pointer, data unsafe.Pointer) {
+func nox_xxx_unitsGetInCircle_517F90(pos *float2, r float32, fnc func(obj, data unsafe.Pointer), data unsafe.Pointer) {
 	p := *(*types.Pointf)(unsafe.Pointer(pos))
 	GetServer().S().Map.EachObjInCircle(p, float32(r), func(it *server.Object) bool {
-		ccall.CallVoidPtr2(fnc, it.CObj(), data)
+		fnc(it.CObj(), data)
 		return true
 	})
 }
@@ -612,14 +611,14 @@ func Sub_4D71E0(a1 int) {
 func Nox_xxx_calcDistance_4E6C00(a1 *server.Object, a2 *server.Object) float32 {
 	return float32(nox_xxx_calcDistance_4E6C00(asObjectC(a1), asObjectC(a2)))
 }
-func Get_nox_game_switchStates_43C0A0() unsafe.Pointer {
-	return cptr_nox_game_switchStates_43C0A0
+func Get_nox_game_switchStates_43C0A0() *gui.AnimFunc {
+	return guiAnimFuncSwitchStates
 }
-func Get_nox_game_showOptions_4AA6B0() unsafe.Pointer {
-	return cptr_nox_game_showOptions_4AA6B0
+func Get_nox_game_showOptions_4AA6B0() *gui.AnimFunc {
+	return guiAnimFuncShowOptions
 }
-func Get_nox_game_showMainMenu_4A1C00() unsafe.Pointer {
-	return cptr_nox_game_showMainMenu_4A1C00
+func Get_nox_game_showMainMenu_4A1C00() *gui.AnimFunc {
+	return guiAnimFuncShowMainMenu
 }
 func Sub_41CAC0(a1 string, data []byte) {
 	readPlayerSections(internCStr(a1), unsafe.Pointer(unsafe.SliceData(data)), len(data))

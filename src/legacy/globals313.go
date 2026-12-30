@@ -189,7 +189,7 @@ func sub_4AD9B0(a1 int32) int32 {
 
 func nox_game_initOptionsInGame_4ADAD0() int32 {
 	s1, free1 := alloc.CString("Options.wnd")
-	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), cptr_nox_xxx_windowOptionsProc_4ADF30)
+	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), winProc_nox_xxx_windowOptionsProc_4ADF30)
 	free1()
 	dword_5d4594_1309820 = uint32(uintptr(unsafe.Pointer(w)))
 	if w == nil {
@@ -259,7 +259,7 @@ func nox_game_initOptionsInGame_4ADAD0() int32 {
 		ww := *memmap.PtrInt32(0x587000, off+8)
 		hh := *memmap.PtrInt32(0x587000, off+12)
 		v22 := nox_window_new(w2, 0, int32(v20), int32(y), int32(ww), int32(hh), nil)
-		nox_xxx_wndSetDrawFn_46B340(v22, (*[0]byte)(cptr_sub_4ADEF0))
+		nox_xxx_wndSetDrawFn_46B340(v22, winDraw_sub_4ADEF0)
 		off += 16
 	}
 	v23 := int32(nox_win_width) - int32(w.width)
@@ -593,13 +593,13 @@ func nox_gui_newSlider_4B4EE0(a1 *nox_window, a2 int32, a3 int32, a4 int32, a5 i
 	v8 := draw.style
 	var v10 *nox_window
 	if (v8 & 0x10) != 0 {
-		v10 = nox_window_new(a1, a2|0x100, a3, a4, a5, a6, (*[0]byte)(cptr_sub_4B5010))
+		v10 = nox_window_new(a1, a2|0x100, a3, a4, a5, a6, winProc_sub_4B5010)
 		sub_4B51A0(int32(uintptr(unsafe.Pointer(v10))))
 	} else {
 		if (v8 & 8) == 0 {
 			return nil
 		}
-		v10 = nox_window_new(a1, a2|0x100, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndScrollBoxProc_4B5320))
+		v10 = nox_window_new(a1, a2|0x100, a3, a4, a5, a6, winProc_nox_xxx_wndScrollBoxProc_4B5320)
 		nox_xxx_wndScrollBoxSetAllFn_4B5500(int32(uintptr(unsafe.Pointer(v10))))
 	}
 	if v10 != nil {
@@ -1040,7 +1040,9 @@ func nox_xxx_fxShield_4B8090(a1 uint32, a2 int32) *uint32 {
 	dword_5d4594_1313788 = 0
 	a1p, freeA1 := alloc.New(uint32(a1))
 	defer freeA1()
-	nox_xxx_forEachSprite_49AB00(&v7, cptr_nox_xxx_spriteScanForShield_4B81E0, int(uintptr(unsafe.Pointer(a1p))))
+	nox_xxx_forEachSprite_49AB00(&v7, func(dr *nox_drawable, data int) {
+		nox_xxx_spriteScanForShield_4B81E0(asDrawable(dr), int32(data))
+	}, int(uintptr(unsafe.Pointer(a1p))))
 	if dword_5d4594_1313788 != 1 {
 		res := nox_xxx_spriteLoadAdd_45A360_drawable(int(*memmap.PtrUint32(0x5D4594, 1313748+4*uintptr(a2))), int(x), int(y+3))
 		if res != nil {

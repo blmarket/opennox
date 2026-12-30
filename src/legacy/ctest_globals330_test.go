@@ -4,7 +4,6 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -13,9 +12,9 @@ var (
 	g330MeleeRet   int32 = 1
 )
 
-var g330MeleeCb = ccall.Register("g330_melee_cb", func(a *ccall.Args) ccall.Ret {
+var g330MeleeCb = server.NewMonsterDefFunc("g330_melee_cb", func(_ *server.Object) int {
 	g330MeleeCalls++
-	return ccall.RetInt(int(g330MeleeRet))
+	return int(g330MeleeRet)
 })
 
 func g330CallingMeleeAttack(a1, a2 unsafe.Pointer) unsafe.Pointer {
@@ -46,7 +45,7 @@ func g330MobActionMissileAtt(a1 unsafe.Pointer) int8 {
 	return nox_xxx_mobActionMissileAtt_532610(int32(uintptr(a1)))
 }
 
-func g330MeleeCbPtr() uint32      { return uint32(uintptr(g330MeleeCb)) }
+func g330MeleeCbPtr() uint32      { return uint32(uintptr(unsafe.Pointer(g330MeleeCb))) }
 func g330SetMeleeRet(r int32)     { g330MeleeRet = r }
 func g330GetMeleeCalls() int32    { return g330MeleeCalls }
 func g330ResetMeleeCalls()        { g330MeleeCalls = 0 }

@@ -95,7 +95,7 @@ func TestGlobals327And329SpellRayPointerBehavior(t *testing.T) {
 		enemy.ObjClass = object.Class(2) // monster (enemy to player)
 		enemy.UpdateData = unsafe.Pointer(enemyUD)
 		enemy.PosVec = types.Pointf{X: 100, Y: 100} // distance 0 <= LightningRange (0 without gamedata.bin)
-		enemy.Damage = unsafe.Pointer(uintptr(g327DamageCbPtr()))
+		enemy.Damage = g327DamageCb
 
 		// Lock enemy in PlayerUpdateData word 72 so lightning selects it directly without circle scan.
 		stU32(unsafe.Pointer(pud), 72*4, uint32(uintptr(unsafe.Pointer(enemy))))
@@ -153,7 +153,7 @@ func TestGlobals327And329SpellRayPointerBehavior(t *testing.T) {
 		defer freeLive()
 		liveTgt.ObjClass = object.Class(2)
 		liveTgt.PosVec = types.Pointf{X: 220, Y: 200}
-		liveTgt.Damage = unsafe.Pointer(uintptr(g329DamageCbPtr()))
+		liveTgt.Damage = g329DamageCb
 		ds.Target48 = liveTgt
 		ds.Field76 = 1
 		_ = g329PlasmaShot(unsafe.Pointer(ds))
@@ -204,7 +204,7 @@ func TestGlobals332And334And335PointerBehavior(t *testing.T) {
 		defer freeHP()
 		*hp = server.HealthData{Cur: 50, Max: 50}
 		target.HealthData = hp
-		target.Damage = unsafe.Pointer(uintptr(g332DamageCbPtr()))
+		target.Damage = g332DamageCb
 
 		atk, freeAtk := alloc.New(attackData{})
 		defer freeAtk()

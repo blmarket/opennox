@@ -3,24 +3,23 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
-var quake369Cb = ccall.Register("quake369", func(a *ccall.Args) ccall.Ret {
-	target := a.Ptr(0)
-	outPtr := *(*unsafe.Pointer)(unsafe.Add(target, 748))
-	out := unsafe.Slice((*int32)(outPtr), 5)
+var quake369Cb = server.NewDamage("quake369", func(obj, who, src *server.Object, dmg int, typ object.DamageType) int {
+	out := unsafe.Slice((*int32)(obj.UpdateData), 5)
 	out[0]++
-	out[1] = a.Int32(1)
-	out[2] = a.Int32(2)
-	out[3] = a.Int32(3)
-	out[4] = a.Int32(4)
-	return ccall.RetInt32(77)
+	out[1] = int32(uintptr(who.CObj()))
+	out[2] = int32(uintptr(src.CObj()))
+	out[3] = int32(dmg)
+	out[4] = int32(typ)
+	return 77
 })
 
 func meteor369() unsafe.Pointer { return unsafe.Pointer(&dword_5d4594_2487804) }
-func quakeAddr369() uint32      { return uint32(uintptr(quake369Cb)) }
+func quakeAddr369() uint32      { return uint32(uintptr(unsafe.Pointer(quake369Cb))) }
 func damage369(target, src int32) int {
 	return int(nox_xxx_equakeDamage_52DEC0(target, src))
 }

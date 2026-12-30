@@ -10,7 +10,7 @@ import (
 var _ unsafe.Pointer
 
 func ctestfn_sub_4E0370() unsafe.Pointer {
-	return cptr_sub_4E0370
+	return unsafe.Pointer(modifDefendFuncArmorMultiplier)
 }
 
 func ctest_nox_xxx_mapGenFixCoords_4D3D90(a1 *float2, a2 *float2) int32 {

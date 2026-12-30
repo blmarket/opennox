@@ -165,7 +165,7 @@ func nox_xxx_guiServerAccessLoad_4541D0(a1 *nox_window) int32 {
 	sub_454740()
 	sub_454640()
 	if nox_common_gameFlags_check_40A5C0(1) {
-		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045516))), (*[0]byte)(cptr_sub_454A90))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045516))), winDraw_sub_454A90)
 	}
 	nox_xxx_wndRetNULL_46A8A0()
 	return int32(dword_5d4594_1045516)

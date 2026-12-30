@@ -20,27 +20,27 @@ func nox_game_showSelClass_4A4840() int32 {
 	dword_5d4594_1307724 = uint32(uintptr(unsafe.Pointer(nox_xxx_getHostInfoPtr_431770())))
 	nox_game_addStateCode_43BDD0(600)
 	s2, free2 := alloc.CString("SelClass.wnd")
-	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s2)), cptr_sub_4A4A20)
+	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s2)), winProc_sub_4A4A20)
 	free2()
 	dword_5d4594_1307736 = uint32(uintptr(unsafe.Pointer(w)))
 	if w == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1307736))), (*[0]byte)(cptr_sub_4A18E0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1307736))), winProc_sub_4A18E0)
 	anim := nox_gui_makeAnimation_43C5B0(w, 0, 0, 0, -460, 0, 20, 0, -40)
 	nox_wnd_xxx_1307732 = anim
 	if anim == nil {
 		return 0
 	}
 	anim.field_0 = 600
-	anim.field_12 = (*[0]byte)(cptr_sub_4A4970)
-	anim.fnc_done_out = (*[0]byte)(cptr_sub_4A49A0)
+	anim.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4A4970))
+	anim.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4A49A0))
 	v1 := nox_xxx_wndGetChildByID_46B0C0(w, 601)
-	nox_xxx_wndSetDrawFn_46B340(v1, (*[0]byte)(cptr_sub_4A49D0))
+	nox_xxx_wndSetDrawFn_46B340(v1, winDraw_sub_4A49D0)
 	v2 := nox_xxx_wndGetChildByID_46B0C0(w, 603)
-	nox_xxx_wndSetDrawFn_46B340(v2, (*[0]byte)(cptr_sub_4A49D0))
+	nox_xxx_wndSetDrawFn_46B340(v2, winDraw_sub_4A49D0)
 	v3 := nox_xxx_wndGetChildByID_46B0C0(w, 602)
-	nox_xxx_wndSetDrawFn_46B340(v3, (*[0]byte)(cptr_sub_4A49D0))
+	nox_xxx_wndSetDrawFn_46B340(v3, winDraw_sub_4A49D0)
 	*memmap.PtrUint32(0x5D4594, 1307728) = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 610))))
 	nox_xxx_wndRetNULL_46A8A0()
 	*memmap.PtrUint32(0x5D4594, 1307740) = 0
@@ -378,7 +378,7 @@ func nox_xxx_compassGenStrings_4A9C80() int32 {
 func nox_game_showOptions_4AA6B0() int32 {
 	nox_game_addStateCode_43BDD0(300)
 	s1, free1 := alloc.CString("Options.wnd")
-	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), cptr_sub_4AABE0)
+	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), winProc_sub_4AABE0)
 	free1()
 	dword_5d4594_1309720 = unsafe.Pointer(w)
 	if w == nil {
@@ -387,7 +387,7 @@ func nox_game_showOptions_4AA6B0() int32 {
 	if nox_client_advVideoOpts_New_4CB590(w) == 0 {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(dword_5d4594_1309720), (*[0]byte)(cptr_sub_4A18E0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(dword_5d4594_1309720), winProc_sub_4A18E0)
 	nox_draw_setTabWidth_43FE20(15)
 	anim := nox_gui_makeAnimation_43C5B0(w, 0, 0, 0, -480, 0, 20, 0, -40)
 	nox_wnd_xxx_1309740 = anim
@@ -395,8 +395,8 @@ func nox_game_showOptions_4AA6B0() int32 {
 		return 0
 	}
 	anim.field_0 = 300
-	anim.field_12 = (*[0]byte)(cptr_sub_4AA9C0)
-	anim.fnc_done_out = (*[0]byte)(cptr_sub_4AAA10)
+	anim.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4AA9C0))
+	anim.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4AAA10))
 
 	loadSlider := func(id int32, volPtr unsafe.Pointer) {
 		v := nox_xxx_wndGetChildByID_46B0C0(w, int(id))
@@ -515,8 +515,8 @@ func sub_4AABE0(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 			}
 		} else if v4 == 341 {
 			sub_4AA9C0()
-			nox_wnd_xxx_1309740.fnc_done_out = (*[0]byte)(cptr_sub_4AB0C0)
-			nox_wnd_xxx_1309740.field_13 = (*[0]byte)(cptr_sub_4CB880)
+			nox_wnd_xxx_1309740.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4AB0C0))
+			nox_wnd_xxx_1309740.field_13 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub4CB880))
 		} else {
 			switch v4 {
 			case 311:
@@ -639,12 +639,12 @@ func sub_4AB260() int32 {
 	w1 := nox_window_new(nil, 136, nox_win_width-50, nox_win_height/2+3, 50, 50, nil)
 	dword_5d4594_1309756 = uint32(uintptr(unsafe.Pointer(w1)))
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1309756))), int32(*memmap.PtrInt32(0x5D4594, 1309752)))
-	nox_window_set_all_funcs(w1, nil, (*[0]byte)(cptr_sub_4AB420), nil)
+	nox_window_set_all_funcs(w1, nil, winDraw_sub_4AB420, nil)
 	s2, free2 := alloc.CString("discon.wnd")
-	w2 := nox_new_window_from_file((*int8)(unsafe.Pointer(s2)), cptr_sub_4AB390)
+	w2 := nox_new_window_from_file((*int8)(unsafe.Pointer(s2)), winProc_sub_4AB390)
 	free2()
 	dword_5d4594_1309748 = uint32(uintptr(unsafe.Pointer(w2)))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1309748))), (*[0]byte)(cptr_sub_4AB340))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1309748))), winProc_sub_4AB340)
 	sub_46B120(w2, nil)
 	w2w := uint32(w2.end_x)
 	w2h := uint32(w2.end_y)

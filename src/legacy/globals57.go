@@ -26,7 +26,7 @@ func sub_54E730(a1, a2 int32) int32 {
 		return 0
 	}
 	v3 := uint32(AsObjectP(p2).ObjFlags)
-	if v3&0x20 != 0 || uint32(uintptr(AsObjectP(p1).Collide)) == 0 || uint32(uintptr(AsObjectP(p2).Collide)) == 0 || v3&0x40 != 0 {
+	if v3&0x20 != 0 || AsObjectP(p1).Collide == nil || AsObjectP(p2).Collide == nil || v3&0x40 != 0 {
 		return 0
 	}
 	if v3&0x80 != 0 {

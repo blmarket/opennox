@@ -1,8 +1,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/client/gui"
 )
 
@@ -41,12 +39,12 @@ func nox_client_drawGeneralCallback_4A2200() int {
 	return 1
 }
 
-func Get_nox_client_drawGeneralCallback_4A2200() unsafe.Pointer {
-	return cptr_nox_client_drawGeneralCallback_4A2200
+func Get_nox_client_drawGeneralCallback_4A2200() *gui.AnimFunc {
+	return guiAnimFuncDrawGeneral
 }
 
-func Get_nox_game_showGameSel_4379F0() unsafe.Pointer {
-	return cptr_nox_game_showGameSel_4379F0
+func Get_nox_game_showGameSel_4379F0() *gui.AnimFunc {
+	return guiAnimFuncShowGameSel
 }
 
 func Sub_461440(v int) {
@@ -82,18 +80,18 @@ func Sub_4A7A70(a1 int) {
 	sub_4A7A70(int32(a1))
 }
 
-func Get_nox_game_showSelChar_4A4DB0() unsafe.Pointer {
-	return cptr_nox_game_showSelChar_4A4DB0
+func Get_nox_game_showSelChar_4A4DB0() *gui.AnimFunc {
+	return guiAnimFuncShowSelChar
 }
-func Get_nox_game_showSelClass_4A4840() unsafe.Pointer {
-	return cptr_nox_game_showSelClass_4A4840
+func Get_nox_game_showSelClass_4A4840() *gui.AnimFunc {
+	return guiAnimFuncShowSelClass
 }
-func Get_winMainMenuAnimOutStartFnc() unsafe.Pointer {
-	return cptr_winMainMenuAnimOutStartFnc
+func Get_winMainMenuAnimOutStartFnc() *gui.AnimFunc {
+	return guiAnimFuncMainMenuOutStart
 }
-func Get_winMainMenuAnimOutDoneFnc() unsafe.Pointer {
-	return cptr_winMainMenuAnimOutDoneFnc
+func Get_winMainMenuAnimOutDoneFnc() *gui.AnimFunc {
+	return guiAnimFuncMainMenuOutDone
 }
-func Get_sub_4A22A0() unsafe.Pointer {
-	return cptr_sub_4A22A0
+func Get_sub_4A22A0() *gui.WindowDrawCallback {
+	return winDraw_sub_4A22A0
 }

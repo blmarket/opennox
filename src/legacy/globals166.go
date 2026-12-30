@@ -16,7 +16,7 @@ func nox_xxx_itemCheckReadinessEffect_4E0960(a1 *server.Object) int32 {
 		return 0
 	}
 	for _, m := range v1.Modifiers[2:4] {
-		if m != nil && m.Attack40.Fnc == cptr_nullsub_22 {
+		if m != nil && m.Attack40.Fnc == modifDamageFuncReadiness {
 			return int32(m.Attack40.Val)
 		}
 	}

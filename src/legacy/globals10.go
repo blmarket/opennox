@@ -168,34 +168,6 @@ func sub_47D380(a1, a2 int32) int32 {
 	return 1
 }
 
-func sub_47FCE0(a1 *uint32, a2 int32) int32 {
-	// Adds the 4 ints of a1 to the table at 0x973F18+6088, unless they are there.
-	type drawQuadKey struct {
-		A, B, C, D uint32
-	}
-	type drawQuadSrc struct {
-		_ [8]byte
-		B uint32
-		A uint32
-		_ [68]byte
-		C uint32
-		_ [16]byte
-		D uint32
-	}
-	p := (*drawQuadSrc)(unsafe.Pointer(a1))
-	n := int32(dword_5d4594_3804684)
-	for v2 := int32(0); v2 < n; v2++ {
-		e := (*drawQuadKey)(memmap.PtrOff(0x973F18, uintptr(6088+16*v2)))
-		if e.A == p.A && e.B == p.B && e.C == p.C && e.D == p.D {
-			return 1
-		}
-	}
-	off := uintptr(uint32(16 * dword_5d4594_3804684))
-	*(*drawQuadKey)(memmap.PtrOff(0x973F18, 6088+off)) = drawQuadKey{A: p.A, B: p.B, C: p.C, D: p.D}
-	dword_5d4594_3804684++
-	return 1
-}
-
 func sub_4798A0(a1 *int2) int32 {
 	// The item of the grid (of 6 by 10, at 0x5D4594+1098636) of the trade at the point a1.
 	type tradeGridCell struct {

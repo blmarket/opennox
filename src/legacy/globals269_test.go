@@ -3,6 +3,7 @@ package legacy
 import (
 	"math"
 	"testing"
+	"unsafe"
 
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/spell"
@@ -13,6 +14,20 @@ import (
 	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
+
+var testCollideLog269 = server.NewCollide("test_collide_269", func(a, b *server.Object, c *types.Pointf) int {
+	if ctest180_cb5_n < 64 {
+		ctest180_cb5_log[ctest180_cb5_n] = [5]int32{
+			int32(uintptr(a.CObj())),
+			int32(uintptr(b.CObj())),
+			int32(uintptr(unsafe.Pointer(c))),
+			0,
+			0,
+		}
+	}
+	ctest180_cb5_n++
+	return 0
+})
 
 // Unit tests of Batch 269 functions in GAME5.c: monster confuse/retreat/escort/dodgeable/idle AI
 // actions, shape point check, collision hash/dispatch, gate rotation update, monster
@@ -601,10 +616,10 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 		case 12: // nox_xxx_collide_548740
 			sub := int(seed/30) % 6
 			u1.set32(36, 1)
-			u1.set32(696, cb5)
+			(*server.Object)(u1.ptr(0)).Collide = testCollideLog269
 			u1.set32(716, cb5)
 			u2.set32(36, 2)
-			u2.set32(696, cb5)
+			(*server.Object)(u2.ptr(0)).Collide = testCollideLog269
 			u2.set32(716, cb5)
 			pt1.set32(0, math.Float32bits(1))
 			pt1.set32(4, math.Float32bits(0))

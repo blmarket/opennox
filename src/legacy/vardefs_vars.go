@@ -385,7 +385,6 @@ var nox_alloc_magicEnt_1569668 unsafe.Pointer
 var dword_5d4594_814992 uint32
 var dword_587000_66116 uint32 = 0x1d
 var dword_5d4594_2487564 uint32
-var dword_5d4594_3804684 uint32
 var dword_5d4594_1308120 uint32
 var dword_5d4594_2488608 uint32
 var dword_5d4594_1568868 uint32
@@ -718,8 +717,8 @@ var func_587000_154940 *[0]byte
 var func_587000_154944 *[0]byte
 
 func init() {
-	func_587000_154940 = (*[0]byte)(cptr_nox_xxx_tileDraw_4815E0)
-	func_587000_154944 = (*[0]byte)(cptr_nox_xxx_drawTexEdgesProbably_481900)
+	func_587000_154940 = (*[0]byte)(unsafe.Pointer(tileDrawFuncTex))
+	func_587000_154944 = (*[0]byte)(unsafe.Pointer(tileEdgeDrawFuncTex))
 }
 var nox_client_spriteUnderCursorXxx_1096644 unsafe.Pointer
 var nox_client_highResFloors_154952 uint32 = 1

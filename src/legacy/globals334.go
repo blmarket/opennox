@@ -126,7 +126,9 @@ func nox_xxx_updateAntiSpellProj_53BB00(a1 int32) {
 	if v3.Target == 0 && v1-AsObjectP(p1).Field34 > v4>>2 {
 		*memmap.PtrUint32(0x5D4594, 2488668) = 0
 		*memmap.PtrUint32(0x5D4594, 2488672) = 1287568416
-		nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), 600.0, g334_fn_53BD10(), (*nox_object_t)(p1))
+		nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), 600.0, func(obj, data unsafe.Pointer) {
+			sub_53BD10(int32(uintptr(obj)), int32(uintptr(data)))
+		}, (*nox_object_t)(p1))
 		v3.Target = memmap.Uint32(0x5D4594, 2488668)
 		AsObjectP(p1).Field34 = s.Frame()
 	}
@@ -357,10 +359,9 @@ func nox_xxx_getRechargeRate_53C940(a1 *server.Object) int32 {
 		return int32(int32(float32(GetServer().S().Balance.Float("OblivionStaffRechargeRate"))))
 	}
 	initData := (*server.ModifierInitData)(a1.InitData)
-	n36 := uint32(g334_nullsub36_addr())
 	for v3 := 2; v3 < 4; v3++ {
 		mod := initData.Modifiers[v3]
-		if mod != nil && uint32(uintptr(mod.Attack40.Fnc)) == n36 {
+		if mod != nil && mod.Attack40.Fnc == modifDamageFuncReplenishment {
 			return int32(mod.Attack40.Val)
 		}
 	}

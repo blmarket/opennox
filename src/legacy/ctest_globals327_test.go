@@ -4,7 +4,8 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -14,11 +15,11 @@ var (
 	g327DmgLastType int32
 )
 
-var g327DamageCb = ccall.Register("g327_damage_cb", func(a *ccall.Args) ccall.Ret {
+var g327DamageCb = server.NewDamage("g327_damage_cb", func(_, _, _ *server.Object, dmg int, typ object.DamageType) int {
 	g327DmgCalls++
-	g327DmgSum += a.Int32(3)
-	g327DmgLastType = a.Int32(4)
-	return ccall.RetVoid()
+	g327DmgSum += int32(dmg)
+	g327DmgLastType = int32(typ)
+	return 0
 })
 
 func g327OnFrameLightning(src unsafe.Pointer) int32 {
@@ -41,7 +42,7 @@ func g327SpellBlink2(a1 *server.DurSpell) int32 {
 	return nox_xxx_spellBlink2_530310(a1)
 }
 
-func g327DamageCbPtr() uint32 { return uint32(uintptr(g327DamageCb)) }
+func g327DamageCbPtr() uint32 { return uint32(uintptr(unsafe.Pointer(g327DamageCb))) }
 func g327ResetDmg() {
 	g327DmgCalls = 0
 	g327DmgSum = 0

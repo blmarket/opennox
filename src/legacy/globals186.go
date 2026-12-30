@@ -55,7 +55,7 @@ func nox_xxx_unusedCheckGripEffect_4E03F0(a1, a2, a3, a4 int32) int32 {
 	v5 := a4
 	mods := (*server.ModifierInitData)(AsObjectP(p).InitData)
 	for _, m := range mods.Modifiers[2:4] {
-		if m != nil && m.DefendCollide88.Fnc == cptr_nox_xxx_gripEffect_4E0480 {
+		if m != nil && m.DefendCollide88.Fnc == modifDefendFuncGrip {
 			nox_xxx_gripEffect_4E0480((*spellEffectArg)(unsafe.Pointer(m)), a3, a2, v5, a1, &a4)
 			if a4 == 0 {
 				return 1
@@ -76,7 +76,7 @@ func nox_xxx_checkInversionEffect_4FA4F0(a1, a2 int32) int32 {
 		mods := (*server.ModifierInitData)(AsObjectP(it).InitData)
 		for _, m := range mods.Modifiers[2:4] {
 			var v10 int32
-			if m != nil && m.DefendCollide88.Fnc == cptr_nox_xxx_inversionEffect_4E03D0 {
+			if m != nil && m.DefendCollide88.Fnc == modifDefendFuncInversion {
 				v8 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a2)))
 				nox_xxx_inversionEffect_4E03D0((*spellEffectArg)(unsafe.Pointer(m)), int32(uintptr(it)), a1, a2, int32(uintptr(unsafe.Pointer(v8))), &v10)
 				if v10 == 1 {

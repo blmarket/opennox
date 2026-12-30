@@ -4,16 +4,18 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
 	g332DmgCalls int32
 	g332DmgSum   int32
-	g332DamageCb = ccall.Register("g332_damage_cb", func(a *ccall.Args) ccall.Ret {
+	g332DamageCb = server.NewDamage("g332_damage_cb", func(_, _, _ *server.Object, dmg int, _ object.DamageType) int {
 		g332DmgCalls++
-		g332DmgSum += a.Int32(3)
-		return ccall.RetVoid()
+		g332DmgSum += int32(dmg)
+		return 0
 	})
 )
 
@@ -42,7 +44,7 @@ func g332TryReloadQuiver(a1 unsafe.Pointer) int32 {
 	return nox_xxx_playerTryReloadQuiver_539FF0((*uint32)(a1))
 }
 
-func g332DamageCbPtr() uint32 { return uint32(uintptr(g332DamageCb)) }
+func g332DamageCbPtr() uint32 { return uint32(uintptr(unsafe.Pointer(g332DamageCb))) }
 func g332ResetDmg()           { g332DmgCalls = 0; g332DmgSum = 0 }
 func g332DmgStats() (int32, int32) {
 	return g332DmgCalls, g332DmgSum

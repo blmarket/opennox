@@ -38,7 +38,7 @@ func TestEntryFocusDestroyed(t *testing.T) {
 	dword_5d4594_1193348 = 1
 
 	parent := g.NewWindowRaw(nil, 0, 0, 0, 100, 40, nil)
-	entry := g.NewWindowRaw(parent, 0, 0, 0, 80, 20, gui.WrapFuncC(cptr_nox_xxx_wndEditProcPre_488710))
+	entry := g.NewWindowRaw(parent, 0, 0, 0, 80, 20, gui.WrapFuncC(winProc_nox_xxx_wndEditProcPre_488710))
 	entry.DrawData().Style = gui.StyleEntryField
 	data := &nox_entryField_data{max_len: 16}
 	entry.WidgetData = unsafe.Pointer(data)

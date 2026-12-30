@@ -23,7 +23,7 @@ func ctestvar_dword_5d4594_1316412() (unsafe.Pointer, int) {
 }
 
 func ctestfn_nox_client_screenParticleDraw_489700() unsafe.Pointer {
-	return cptr_nox_client_screenParticleDraw_489700
+	return unsafe.Pointer(screenParticleDrawFunc489700)
 }
 
 func ctest_sub_478F80() int32 {

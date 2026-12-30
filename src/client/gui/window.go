@@ -6,7 +6,7 @@ import (
 
 	noxcolor "github.com/opennox/libs/color"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 const deadWord = 0xacacacac
@@ -14,14 +14,34 @@ const deadWord = 0xacacacac
 type WindowFunc func(win *Window, ev WindowEvent) WindowEventResp
 type WindowDrawFunc func(win *Window, draw *WindowData) int
 
-func WrapFuncC(fnc unsafe.Pointer) WindowFunc {
+type WindowProcFn func(win *Window, ev uint32, a1, a2 uintptr) uintptr
+type WindowProcFunc = funcptr.Callback[WindowProcFn]
+
+func NewWindowProcFunc(name string, fn WindowProcFn) *WindowProcFunc {
+	return funcptr.New(name, fn)
+}
+
+type WindowDrawCallback = funcptr.Callback[WindowDrawFunc]
+
+func NewWindowDrawFunc(name string, fn WindowDrawFunc) *WindowDrawCallback {
+	return funcptr.New(name, fn)
+}
+
+type WindowTooltipFn func(win *Window, draw *WindowData, a1 uintptr)
+type WindowTooltipFunc = funcptr.Callback[WindowTooltipFn]
+
+func NewWindowTooltipFunc(name string, fn WindowTooltipFn) *WindowTooltipFunc {
+	return funcptr.New(name, fn)
+}
+
+func WrapFuncC(fnc *WindowProcFunc) WindowFunc {
 	if fnc == nil {
 		return nil
 	}
 	return func(win *Window, e WindowEvent) WindowEventResp {
 		ev := e.EventCode()
 		a1, a2 := e.EventArgsC()
-		r := ccall.CallUPtrUPtr4(fnc, uintptr(win.C()), uintptr(ev), a1, a2)
+		r := fnc.Func()(win, uint32(ev), a1, a2)
 		if r == 0 {
 			return nil
 		}
@@ -29,13 +49,11 @@ func WrapFuncC(fnc unsafe.Pointer) WindowFunc {
 	}
 }
 
-func WrapDrawFuncC(fnc unsafe.Pointer) WindowDrawFunc {
+func WrapDrawFuncC(fnc *WindowDrawCallback) WindowDrawFunc {
 	if fnc == nil {
 		return nil
 	}
-	return func(win *Window, draw *WindowData) int {
-		return ccall.CallIntPtr2(fnc, win.C(), draw.C())
-	}
+	return fnc.Func()
 }
 
 type windowExt struct {
@@ -58,10 +76,10 @@ type Window struct {
 	WidgetData     unsafe.Pointer // 8, 32; different types
 	drawData       WindowData     // 9, 36
 	field92        uint32         // 92, 368
-	field93        unsafe.Pointer // 93
-	field94        unsafe.Pointer // 94, 376
-	drawFunc       unsafe.Pointer // 95, 380, second arg is &field_9
-	TooltipFuncPtr unsafe.Pointer // 96, 384
+	field93        *WindowProcFunc     // 93
+	field94        *WindowProcFunc     // 94, 376
+	drawFunc       *WindowDrawCallback // 95, 380, second arg is &field_9
+	TooltipFuncPtr *WindowTooltipFunc  // 96, 384
 	prev           *Window        // 97, 388
 	next           *Window        // 98, 392
 	parent         *Window        // 99, 396
@@ -322,14 +340,14 @@ func (win *Window) SetDraw(fnc WindowDrawFunc) { // nox_xxx_wndSetDrawFn_46B340
 	win.ext().Draw = fnc
 }
 
-func (win *Window) SetTooltipFunc(fnc unsafe.Pointer) {
+func (win *Window) SetTooltipFunc(fnc *WindowTooltipFunc) {
 	if win.isNilOrDead() {
 		return
 	}
 	win.TooltipFuncPtr = fnc
 }
 
-func (win *Window) SetAllFuncs(a2 WindowFunc, draw WindowDrawFunc, tooltip unsafe.Pointer) {
+func (win *Window) SetAllFuncs(a2 WindowFunc, draw WindowDrawFunc, tooltip *WindowTooltipFunc) {
 	if win.isNilOrDead() {
 		return
 	}
@@ -373,12 +391,12 @@ func (win *Window) Func93(e WindowEvent) WindowEventResp {
 	if ext := win.ext(); ext != nil && ext.Func93 != nil {
 		return ext.Func93(win, e)
 	}
-	if win.field93 == nil || uintptr(win.field93) == deadWord {
+	if win.field93 == nil || uintptr(unsafe.Pointer(win.field93)) == deadWord {
 		return nil
 	}
 	ev := e.EventCode()
 	a1, a2 := e.EventArgsC()
-	r := ccall.CallUPtrUPtr4(win.field93, uintptr(win.C()), uintptr(ev), a1, a2)
+	r := win.field93.Func()(win, uint32(ev), a1, a2)
 	if r == 0 {
 		return nil
 	}
@@ -396,12 +414,12 @@ func (win *Window) dispatch94(e WindowEvent) WindowEventResp {
 	if ext := win.ext(); ext != nil && ext.Func94 != nil {
 		return ext.Func94(win, e)
 	}
-	if win.field94 == nil || uintptr(win.field94) == deadWord {
+	if win.field94 == nil || uintptr(unsafe.Pointer(win.field94)) == deadWord {
 		return nil
 	}
 	ev := e.EventCode()
 	a1, a2 := e.EventArgsC()
-	r := ccall.CallUPtrUPtr4(win.field94, uintptr(win.C()), uintptr(ev), a1, a2)
+	r := win.field94.Func()(win, uint32(ev), a1, a2)
 	if r == 0 {
 		return nil
 	}
@@ -416,20 +434,20 @@ func (win *Window) Draw() {
 		ext.Draw(win, win.DrawData())
 		return
 	}
-	if win.drawFunc == nil || uintptr(win.drawFunc) == deadWord {
+	if win.drawFunc == nil || uintptr(unsafe.Pointer(win.drawFunc)) == deadWord {
 		return
 	}
-	ccall.CallVoidPtr2(win.drawFunc, win.C(), win.DrawData().C())
+	win.drawFunc.Func()(win, win.DrawData())
 }
 
 func (win *Window) TooltipFunc(a1 uintptr) {
 	if win.isNilOrDead() {
 		return
 	}
-	if win.TooltipFuncPtr == nil || uintptr(win.TooltipFuncPtr) == deadWord {
+	if win.TooltipFuncPtr == nil || uintptr(unsafe.Pointer(win.TooltipFuncPtr)) == deadWord {
 		return
 	}
-	ccall.CallVoidUPtr3(win.TooltipFuncPtr, uintptr(win.C()), uintptr(win.DrawData().C()), a1)
+	win.TooltipFuncPtr.Func()(win, win.DrawData(), a1)
 }
 
 func (win *Window) Focus() {

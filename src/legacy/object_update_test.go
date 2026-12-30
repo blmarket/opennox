@@ -11,7 +11,6 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -332,25 +331,9 @@ func benchUpdateCallback(obj *server.Object) {
 	obj.Field34++
 }
 
-var (
-	benchOldUpdateToken = ccall.Register("bench_update_callback", func(a *ccall.Args) ccall.Ret {
-		benchUpdateCallback((*server.Object)(a.Ptr(0)))
-		return ccall.RetVoid()
-	})
-	benchNewUpdateDesc = server.NewUpdate("bench_update_callback", benchUpdateCallback)
-)
+var benchNewUpdateDesc = server.NewUpdate("bench_update_callback", benchUpdateCallback)
 
 func BenchmarkObjectUpdateDispatch(b *testing.B) {
-	b.Run("ccall_token", func(b *testing.B) {
-		var obj server.Object
-		tok := benchOldUpdateToken
-		b.ReportAllocs()
-		b.ResetTimer()
-		for i := 0; i < b.N; i++ {
-			ccall.CallVoidPtr(tok, obj.CObj())
-		}
-	})
-
 	b.Run("typed_descriptor", func(b *testing.B) {
 		var obj server.Object
 		obj.Update = benchNewUpdateDesc

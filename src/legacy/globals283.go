@@ -39,28 +39,28 @@ func nox_game_showSelColor_4A5D00() int32 {
 	dword_5d4594_1307784 = uint32(uintptr(unsafe.Pointer(v0)))
 	v0.SetIsFemale(0)
 	fn, freeFn := alloc.CString("SelColor.wnd")
-	w := nox_go_new_wnd_283((*int8)(unsafe.Pointer(fn)), cptr_sub_4A7330)
+	w := nox_go_new_wnd_283((*int8)(unsafe.Pointer(fn)), winProc_sub_4A7330)
 	freeFn()
 	dword_5d4594_1308084 = uint32(uintptr(unsafe.Pointer(w)))
 	if w == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1308084))), (*[0]byte)(cptr_sub_4A18E0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1308084))), winProc_sub_4A18E0)
 	anim := nox_gui_makeAnimation_43C5B0(w, 0, 0, 0, -440, 0, 20, 0, -40)
 	nox_wnd_xxx_1308092 = anim
 	if anim == nil {
 		return 0
 	}
 	anim.field_0 = 700
-	nox_go_set_anim_283(anim, cptr_sub_4A6890, cptr_sub_4A6C90)
+	nox_go_set_anim_283(anim, unsafe.Pointer(guiAnimFuncSub4A6890), unsafe.Pointer(guiAnimFuncSub4A6C90))
 	sub_4A5E90()
 	for i := int32(720); i <= 729; i++ {
 		v3 := nox_xxx_wndGetChildByID_46B0C0(w, int(i))
-		nox_xxx_wndSetDrawFn_46B340(v3, (*[0]byte)(cptr_sub_4A6D20))
+		nox_xxx_wndSetDrawFn_46B340(v3, winDraw_sub_4A6D20)
 	}
 	for j := int32(761); j <= 792; j++ {
 		v5 := nox_xxx_wndGetChildByID_46B0C0(w, int(j))
-		nox_xxx_wndSetDrawFn_46B340(v5, (*[0]byte)(cptr_sub_4A6D20))
+		nox_xxx_wndSetDrawFn_46B340(v5, winDraw_sub_4A6D20)
 	}
 	if dword_587000_171388 != 0 {
 		v6 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 1138)
@@ -69,12 +69,12 @@ func nox_game_showSelColor_4A5D00() int32 {
 	nox_xxx_wndRetNULL_46A8A0()
 	w88 := nox_xxx_wndGetChildByID_46B0C0(w, 760)
 	dword_5d4594_1308088 = uint32(uintptr(unsafe.Pointer(w88)))
-	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1308088))), (*[0]byte)(cptr_sub_4A7330))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1308088))), (*[0]byte)(cptr_sub_4A7270))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1308088))), winProc_sub_4A7330)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1308088))), winProc_sub_4A7270)
 	sub_46B120(w88, nil)
 	sub_4BFAD0()
 	v7 := nox_xxx_wndGetChildByID_46B0C0(w, 740)
-	nox_xxx_wndSetDrawFn_46B340(v7, (*[0]byte)(cptr_sub_4A6DC0))
+	nox_xxx_wndSetDrawFn_46B340(v7, winDraw_sub_4A6DC0)
 	return 1
 }
 
@@ -471,10 +471,10 @@ func sub_471160(a1 *nox_window, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
 	w6 := nox_window_new(p, 1032, a2-17, a3-15, 15, 15, nil)
 	nox_windows_arr_1093036[5].win = w5
 	nox_windows_arr_1093036[6].win = w6
-	nox_window_set_all_funcs(w5, nil, (*[0]byte)(cptr_sub_471250), nil)
+	nox_window_set_all_funcs(w5, nil, winDraw_sub_471250, nil)
 	v5 := loadStr283("ToolTipCharges", `C:\NoxPost\src\Client\Gui\guimeter.c`, 921)
 	nox_xxx_wndWddSetTooltip_46B000(&w5.draw_data, v5)
-	nox_window_set_all_funcs(w6, nil, (*[0]byte)(cptr_sub_471450), nil)
+	nox_window_set_all_funcs(w6, nil, winDraw_sub_471450, nil)
 	v6 := loadStr283("ToolTipCharges", `C:\NoxPost\src\Client\Gui\guimeter.c`, 925)
 	nox_xxx_wndWddSetTooltip_46B000(&w6.draw_data, v6)
 	w5.widget_data = unsafe.Pointer(uintptr(5))
@@ -530,7 +530,7 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 
 	wPoison := nox_window_new(wRoot, 8, 6, 166, 28, 30, nil)
 	dword_5d4594_1091364 = uint32(uintptr(unsafe.Pointer(wPoison)))
-	nox_window_set_all_funcs(wPoison, (*[0]byte)(cptr_nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(cptr_nox_xxx_guiBottleSlotDrawFn_471A80), nil)
+	nox_window_set_all_funcs(wPoison, winProc_nox_xxx_guiBottleSlotProc_471B90, winDraw_nox_xxx_guiBottleSlotDrawFn_471A80, nil)
 	nox_xxx_wndWddSetTooltip_46B000(&wPoison.draw_data, loadStr283("CurePoisonSlotTT", fn, 1029))
 	wPoison.widget_data = unsafe.Pointer(uintptr(2))
 	*memmap.PtrUint16(0x5D4594, 1091384) = 0
@@ -545,7 +545,7 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 
 	wHealth := nox_window_new(wRoot, 8, 34, 166, 28, 30, nil)
 	dword_5d4594_1090292 = uint32(uintptr(unsafe.Pointer(wHealth)))
-	nox_window_set_all_funcs(wHealth, (*[0]byte)(cptr_nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(cptr_nox_xxx_guiBottleSlotDrawFn_471A80), nil)
+	nox_window_set_all_funcs(wHealth, winProc_nox_xxx_guiBottleSlotProc_471B90, winDraw_nox_xxx_guiBottleSlotDrawFn_471A80, nil)
 	nox_xxx_wndWddSetTooltip_46B000(&wHealth.draw_data, loadStr283("HealthSlotTT", fn, 1060))
 	wHealth.widget_data = nil
 	*memmap.PtrUint16(0x5D4594, 1090312) = 0
@@ -555,7 +555,7 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 	if AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass() != 0 {
 		wMana := nox_window_new(wRoot, 8, 62, 166, 28, 30, nil)
 		dword_5d4594_1090828 = uint32(uintptr(unsafe.Pointer(wMana)))
-		nox_window_set_all_funcs(wMana, (*[0]byte)(cptr_nox_xxx_guiBottleSlotProc_471B90), (*[0]byte)(cptr_nox_xxx_guiBottleSlotDrawFn_471A80), nil)
+		nox_window_set_all_funcs(wMana, winProc_nox_xxx_guiBottleSlotProc_471B90, winDraw_nox_xxx_guiBottleSlotDrawFn_471A80, nil)
 		nox_xxx_wndWddSetTooltip_46B000(&wMana.draw_data, loadStr283("ManaSlotTT", fn, 1083))
 		wMana.widget_data = unsafe.Pointer(uintptr(1))
 		*memmap.PtrUint16(0x5D4594, 1090848) = 0
@@ -573,24 +573,24 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 
 		w1 := nox_window_new(v8, 8, 60, 34, 25, 125, nil)
 		nox_windows_arr_1093036[1].win = w1
-		nox_window_set_all_funcs(w1, (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeDraw_471D10), nil)
+		nox_window_set_all_funcs(w1, winProc_nox_xxx_guiHealthManaTubeProc_472100, winDraw_nox_xxx_guiHealthManaTubeDraw_471D10, nil)
 		nox_xxx_wndWddSetTooltip_46B000(&w1.draw_data, loadStr283("ToolTipMana", fn, 1122))
 		w1.widget_data = unsafe.Pointer(uintptr(1))
 
 		w0 := nox_window_new(v8, 8, 34, 34, 25, 125, nil)
 		nox_windows_arr_1093036[0].win = w0
-		nox_window_set_all_funcs(w0, (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeDraw_471D10), nil)
+		nox_window_set_all_funcs(w0, winProc_nox_xxx_guiHealthManaTubeProc_472100, winDraw_nox_xxx_guiHealthManaTubeDraw_471D10, nil)
 		nox_xxx_wndWddSetTooltip_46B000(&w0.draw_data, loadStr283("ToolTipHealth", fn, 1135))
 		w0.widget_data = nil
 
 		w2 := nox_window_new(nil, 8, 0, 0, 0, 0, nil)
 		nox_windows_arr_1093036[2].win = w2
-		nox_window_set_all_funcs(w2, nil, (*[0]byte)(cptr_nox_xxx_drawHealthManaBar_471C00), nil)
+		nox_window_set_all_funcs(w2, nil, winDraw_nox_xxx_drawHealthManaBar_471C00, nil)
 		w2.widget_data = nil
 
 		w3 := nox_window_new(nil, 8, 0, 0, 0, 0, nil)
 		nox_windows_arr_1093036[3].win = w3
-		nox_window_set_all_funcs(w3, nil, (*[0]byte)(cptr_nox_xxx_drawHealthManaBar_471C00), nil)
+		nox_window_set_all_funcs(w3, nil, winDraw_nox_xxx_drawHealthManaBar_471C00, nil)
 		w3.widget_data = unsafe.Pointer(uintptr(1))
 		*memmap.PtrUint32(0x5D4594, 1093176) = 1
 	} else {
@@ -600,13 +600,13 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 
 		w0 := nox_window_new(v12, 8, 34, 34, 25, 125, nil)
 		nox_windows_arr_1093036[0].win = w0
-		nox_window_set_all_funcs(w0, (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeProc_472100), (*[0]byte)(cptr_nox_xxx_guiHealthManaTubeDraw_471D10), nil)
+		nox_window_set_all_funcs(w0, winProc_nox_xxx_guiHealthManaTubeProc_472100, winDraw_nox_xxx_guiHealthManaTubeDraw_471D10, nil)
 		nox_xxx_wndWddSetTooltip_46B000(&w0.draw_data, loadStr283("ToolTipHealth", fn, 1173))
 		w0.widget_data = nil
 
 		w2 := nox_window_new(nil, 24, 0, 0, 0, 0, nil)
 		nox_windows_arr_1093036[2].win = w2
-		nox_window_set_all_funcs(w2, nil, (*[0]byte)(cptr_nox_xxx_drawHealthManaBar_471C00), nil)
+		nox_window_set_all_funcs(w2, nil, winDraw_nox_xxx_drawHealthManaBar_471C00, nil)
 		w2.widget_data = nil
 	}
 	sub_472280()

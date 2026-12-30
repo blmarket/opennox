@@ -8,7 +8,6 @@ import (
 	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -235,7 +234,7 @@ func sub_4873C0(a3 *nox_audio_channel_t) int32 {
 				}
 				if hit {
 					sub_4BD840(v12)
-					ccall.CallVoidInt((*audioVoiceVtable)(v12.field_172).Update, int(uintptr(cur)))
+					CallAudioFunc((*audioVoiceVtable)(v12.field_172).Update, cur)
 				}
 			}
 			cur = v13
@@ -483,7 +482,7 @@ func nox_gui_newEntryField_488500(a1p *nox_window, a2 int32, a3 int32, a4 int32,
 	if (draw.Style & 0x80) == 0 {
 		return nil
 	}
-	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndEditProcPre_488710))
+	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, winProc_nox_xxx_wndEditProcPre_488710)
 	nox_xxx_wndEdit_488830(int32(uintptr(unsafe.Pointer(v8))))
 	if v8 == nil {
 		return nil
@@ -769,7 +768,7 @@ func nox_xxx_checkSomeFlagsOnJoin_4899C0(srv *nox_gui_server_ent_t) int32 {
 
 func sub_489B80(a1 *nox_window) *uint32 {
 	s1, free1 := alloc.CString("filter.wnd")
-	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), cptr_nox_xxx_windowMplayFilterProc_489E70)
+	w := nox_new_window_from_file((*int8)(unsafe.Pointer(s1)), winProc_nox_xxx_windowMplayFilterProc_489E70)
 	free1()
 	dword_5d4594_1193380 = uint32(uintptr(unsafe.Pointer(w)))
 	if w == nil {
@@ -780,7 +779,7 @@ func sub_489B80(a1 *nox_window) *uint32 {
 	f := memmap.PtrT[serverFilter316](0x5D4594, 1193388)
 	sub_46B120(w, a1)
 	sub_46B120(w2, w)
-	nox_xxx_wndSetProc_46B2C0(w2, (*[0]byte)(cptr_nox_xxx_windowMplayFilterProc_489E70))
+	nox_xxx_wndSetProc_46B2C0(w2, winProc_nox_xxx_windowMplayFilterProc_489E70)
 	setBit4 := func(id int32) *nox_window {
 		c := nox_xxx_wndGetChildByID_46B0C0(w, int(id))
 		c.draw_data.field_0 |= 4

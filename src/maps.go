@@ -24,7 +24,6 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/binfile"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/nxz"
 	"github.com/opennox/opennox/v1/legacy"
@@ -266,7 +265,7 @@ func nox_xxx_mapWriteSectionsMB_426E20(a1 unsafe.Pointer) int {
 	return 1
 }
 
-func nox_xxx_mapReadSectionSpecial_426F40(a1 unsafe.Pointer, name string, fnc unsafe.Pointer) error {
+func nox_xxx_mapReadSectionSpecial_426F40(a1 unsafe.Pointer, name string, fnc func(unsafe.Pointer) int) error {
 	if fnc == nil {
 		return errors.New("empty map section function")
 	}
@@ -275,7 +274,7 @@ func nox_xxx_mapReadSectionSpecial_426F40(a1 unsafe.Pointer, name string, fnc un
 		mapLog.Printf("unsupported map section: %q", name)
 		return nil // TODO: why is returns true here?
 	}
-	if ccall.CallIntPtr(fnc, a1) == 0 {
+	if fnc(a1) == 0 {
 		return fmt.Errorf("cannot parse map section: %q", name)
 	}
 	return nil
@@ -306,7 +305,7 @@ func nox_xxx_mapCliReadAllA(path string) error {
 		sz, _ := cf.ReadAlignedU32()
 		var berr error
 		if sect == "ObjectData" {
-			berr = nox_xxx_mapReadSectionSpecial_426F40(nil, "ObjectData", legacy.Get_nox_client_mapSpecialRWObjectData_4AC610())
+			berr = nox_xxx_mapReadSectionSpecial_426F40(nil, "ObjectData", legacy.Nox_client_mapSpecialRWObjectData_4AC610)
 		} else if noxflags.HasGame(noxflags.GameHost) {
 			cf.Seek(int64(sz), io.SeekCurrent) // skip section
 		} else {

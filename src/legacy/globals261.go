@@ -184,7 +184,7 @@ func nox_xxx_playerDamageWeapon_4E1560(a1, a2, a3, a4 int32, a5 float32, a6 int3
 	v7 := (*server.ModifierInitData)(obj1.InitData).Modifiers[1]
 	if v7 != nil {
 		if v8 := v7.Defend76.Fnc; v8 != nil {
-			a5 = callModDefend(v8, int32(uintptr(unsafe.Pointer(v7))), a1, a2, a4, a3, a5)
+			v8.Func()(v7, uintptr(uint32(a1)), uintptr(uint32(a2)), uintptr(uint32(a4)), uintptr(uint32(a3)), unsafe.Pointer(&a5))
 		}
 	}
 	f5 := float32(a5) + *v6
@@ -219,7 +219,7 @@ func nox_xxx_equipDamage_4E16D0(a1, a2, a3, a4 int32, a5 float32, a6 int32) {
 	v7 := (*server.ModifierInitData)(obj1.InitData).Modifiers[1]
 	if v7 != nil {
 		if v8 := v7.Defend76.Fnc; v8 != nil {
-			a5 = callModDefend(v8, int32(uintptr(unsafe.Pointer(v7))), a1, a2, a4, a3, a5)
+			v8.Func()(v7, uintptr(uint32(a1)), uintptr(uint32(a2)), uintptr(uint32(a4)), uintptr(uint32(a3)), unsafe.Pointer(&a5))
 		}
 	}
 	f5 := float32(a5) + *v6

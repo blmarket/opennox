@@ -297,7 +297,9 @@ func nox_xxx_mobCastInversion_5408D0(a1 int32) int32 {
 	}
 	*memmap.PtrUint32(0x5D4594, 2489156) = 0
 	v7 := float32(s.Balance.Float("InversionRange") * 0.5)
-	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), v7, g337_fn_540B60(), (*nox_object_t)(p1))
+	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), v7, func(obj, data unsafe.Pointer) {
+		_ = nox_xxx_unitIsMagicMissile_540B60(int32(uintptr(obj)), int32(uintptr(data)))
+	}, (*nox_object_t)(p1))
 	if memmap.Uint32(0x5D4594, 2489156) == 0 {
 		return 0
 	}

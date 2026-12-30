@@ -187,9 +187,8 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *nox_object_t, damageAmount int32) {
 			if (uint8(AsObjectP(p).ObjClass) & 2) != 0 {
 				nox_xxx_monsterCallDieFn_50A3D0((*uint32)(p))
 			} else {
-				deleteOverride := uintptr(uint32(uintptr(AsObjectP(p).Death)))
-				if deleteOverride != 0 {
-					g345_call_delete(uint32(deleteOverride), unit)
+				if deleteOverride := AsObjectP(p).Death; deleteOverride != nil {
+					callDeath(deleteOverride, p)
 				} else {
 					nox_xxx_delayedDeleteObject_4E5CC0(unitp)
 				}

@@ -3,18 +3,28 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // A callback for the tests: it records its arguments.
 var (
 	ctest_cb_a int32
 	ctest_cb_b int32
-	ctest_cb_p = ccall.Register("ctest_cb", func(a *ccall.Args) ccall.Ret {
-		ctest_cb_a = a.Int32(0)
-		ctest_cb_b = a.Int32(1)
-		return ccall.RetInt32(0)
+	ctest_draw_cb_p = client.NewDrawFunc("ctest_draw_cb", func(vp *noxrender.Viewport, dr *client.Drawable) int {
+		ctest_cb_a = int32(uintptr(vp.C()))
+		ctest_cb_b = int32(uintptr(dr.C()))
+		return 0
+	})
+	ctest_draw_noop_p = client.NewDrawFunc("ctest_draw_noop", func(_ *noxrender.Viewport, _ *client.Drawable) int {
+		return 0
+	})
+	ctest_particle_cb_p = funcptr.New("ctest_particle_cb", func(part unsafe.Pointer) {
+		ctest_cb_a = int32(uintptr(part))
+		ctest_cb_b = 0
 	})
 )
 
@@ -23,22 +33,21 @@ var (
 var (
 	ctest_cb6_log [64][7]int32
 	ctest_cb6_n   int
-	ctest_cb6_p   = ccall.Register("ctest_cb6", func(a *ccall.Args) ccall.Ret {
-		a6 := unsafe.Slice((*int32)(a.Ptr(5)), 2)
+	ctest_cb6_p   = server.NewModifDefend("ctest_cb6", func(m *server.ModifierEff, a2, a3, a4, a5 uintptr, a6p unsafe.Pointer) {
+		a6 := unsafe.Slice((*int32)(a6p), 2)
 		if ctest_cb6_n < 64 {
 			ctest_cb6_log[ctest_cb6_n] = [7]int32{
-				a.Int32(0),
-				a.Int32(1),
-				a.Int32(2),
-				a.Int32(3),
-				a.Int32(4),
+				int32(uintptr(m.C())),
+				int32(a2),
+				int32(a3),
+				int32(a4),
+				int32(a5),
 				a6[0],
 				a6[1],
 			}
 		}
 		ctest_cb6_n++
 		a6[0] = a6[0]*3 + a6[1] + int32(ctest_cb6_n)
-		return ccall.RetVoid()
 	})
 )
 
@@ -152,10 +161,16 @@ func ctestMemfileRead64Align(dst []byte, sz, cnt int32, data []byte, off int) (i
 	return r, ctestMemfileDone(f)
 }
 
-// ctestCallback is a callback function that records its two int arguments, and ctestCallbackArgs
-// returns and resets them.
-func ctestCallback() unsafe.Pointer {
-	return ctest_cb_p
+func ctestDrawCallback() unsafe.Pointer {
+	return unsafe.Pointer(ctest_draw_cb_p)
+}
+
+func ctestDrawNoop() unsafe.Pointer {
+	return unsafe.Pointer(ctest_draw_noop_p)
+}
+
+func ctestParticleCallback() unsafe.Pointer {
+	return unsafe.Pointer(ctest_particle_cb_p)
 }
 
 func ctestCallbackArgs() (int32, int32) {
@@ -168,7 +183,7 @@ func ctestCallbackArgs() (int32, int32) {
 // last one), and changes the first int at its last one. ctestCallback6Log returns and resets the
 // log.
 func ctestCallback6() unsafe.Pointer {
-	return ctest_cb6_p
+	return unsafe.Pointer(ctest_cb6_p)
 }
 
 func ctestCallback6Log() [][7]int32 {
@@ -213,5 +228,5 @@ var (
 
 // ctestStaticDraws are the draw functions of static sprites.
 func ctestStaticDraws() (unsafe.Pointer, unsafe.Pointer) {
-	return cptr_nox_thing_static_draw, cptr_nox_thing_static_random_draw
+	return unsafe.Pointer(drawFuncStatic), unsafe.Pointer(drawFuncStaticRandom)
 }

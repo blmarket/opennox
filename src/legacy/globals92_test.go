@@ -13,11 +13,15 @@ import (
 // sparks, breaks and deaths), by their delete overrides or not. The expected values are those of
 // the original C code.
 
+var testDeathNeedSyncFunc = server.NewDeath("nox_xxx_unitNeedSync_4E44F0", func(obj *server.Object) {
+	nox_xxx_unitNeedSync_4E44F0(asObjectC(obj))
+})
+
 func TestUpdatesCollidesDeletes(t *testing.T) {
 	s := newTestServer(t)
 	t.Cleanup(func() { s.Objs.UpdatableList = nil })
 	// (The override of the deletes, at 724: of the syncs of the objects, at 152.)
-	override := uint32(uintptr(ctestfn_nox_xxx_unitNeedSync_4E44F0()))
+	override := testDeathNeedSyncFunc
 	var res []any
 	for seed := uint64(0); seed < 3000; seed++ {
 		r := newTestRand(seed)
@@ -53,7 +57,7 @@ func TestUpdatesCollidesDeletes(t *testing.T) {
 			ud.set32(12, uint32([]int{0, 4, 4, 3, r.IntN(8)}[r.IntN(5)]))
 			o.setPtr(748, ud)
 			if r.IntN(2) == 0 {
-				o.set32(724, override)
+				(*server.Object)(o.ptr(0)).Death = override
 			}
 			objs = append(objs, o)
 		}

@@ -4,7 +4,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -92,7 +91,9 @@ func nox_xxx_pickupFood_4F3350(a1, a2, a3 int32) int32 {
 	}
 	p2 := intPtr(a2)
 	if sub_419E60((*nox_object_t)(intPtr(a1))) == 0 && uint8(AsObjectP(p2).ObjSubClass)&0x84 == 0 {
-		ccall.CallVoidInt2(AsObjectP(p2).Use.Ptr, int(a1), int(a2))
+		if fn := AsObjectP(p2).Use; fn != nil {
+			fn.Func()(AsObjectP(intPtr(a1)), AsObjectP(p2))
+		}
 	}
 	if uint8(AsObjectP(p2).ObjFlags)&0x20 != 0 {
 		return 1

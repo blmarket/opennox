@@ -14,10 +14,6 @@ func ctestvar_dword_5d4594_1107036() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1107036), int(unsafe.Sizeof(dword_5d4594_1107036))
 }
 
-func ctestvar_dword_5d4594_3804684() (unsafe.Pointer, int) {
-	return unsafe.Pointer(&dword_5d4594_3804684), int(unsafe.Sizeof(dword_5d4594_3804684))
-}
-
 func ctestvar_dword_5d4594_1570272() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1570272), int(unsafe.Sizeof(dword_5d4594_1570272))
 }
@@ -60,10 +56,6 @@ func ctest_nox_xxx_cliInventoryFirstItemByTT_467520(a1 int32) unsafe.Pointer {
 
 func ctest_sub_4798A0(a1 *int2) int32 {
 	return sub_4798A0(a1)
-}
-
-func ctest_sub_47FCE0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_47FCE0((*uint32)(a1), a2)
 }
 
 func ctest_sub_51DD50(a1 int32, a2 int32, a3 int32, a4 int32) {

@@ -134,7 +134,7 @@ func sub_455C30() int32 {
 	}
 	for v1 := 8811; ; {
 		v2 := nox_xxx_wndGetChildByID_46B0C0(result, v1)
-		nox_window_set_all_funcs_go(v2, nil, cptr_sub_455CD0, nil)
+		nox_window_set_all_funcs_go(v2, nil, winDraw_sub_455CD0, nil)
 		v3 := nox_strman_loadString_40F1D0(internCStr("FlagHomeTT"), nil, internCStr(ctfSrcFile), 201)
 		nox_xxx_wndWddSetTooltip_46B000(&v2.draw_data, v3)
 		v1++
@@ -154,12 +154,12 @@ func nox_gui_itemAmount_init_4BFEF0() int32 {
 	// and sets its rectangles (of the size of the screen) and loads its images.
 	dword_5d4594_1319264 = 0
 	// (As a word: the stores of Go pointers see the old values, which can be of no pointers.)
-	*(*uintptr)(unsafe.Pointer(&nox_gui_itemAmount_dialog_1319228)) = uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("MultMove.wnd"), cptr_sub_4C01C0)))
+	*(*uintptr)(unsafe.Pointer(&nox_gui_itemAmount_dialog_1319228)) = uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("MultMove.wnd"), winProc_sub_4C01C0)))
 	if nox_gui_itemAmount_dialog_1319228 == nil {
 		return 0
 	}
 	dlg := func() *nox_window { return (*nox_window)(nox_gui_itemAmount_dialog_1319228) }
-	nox_window_set_all_funcs_go(dlg(), cptr_sub_4BFDD0, cptr_sub_4C0030, nil)
+	nox_window_set_all_funcs_go(dlg(), winProc_sub_4BFDD0, winDraw_sub_4C0030, nil)
 	dword_5d4594_1319232 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(dlg(), 3601))))
 	dword_5d4594_1319236 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(dlg(), 3607))))
 	nox_window_set_hidden(dlg(), 1)

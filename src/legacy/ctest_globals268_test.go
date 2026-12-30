@@ -1,10 +1,16 @@
 package legacy
 
 import (
+	"unsafe"
+
+	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/server"
-	"unsafe"
 )
+
+var ctest268Dmg549E70 = server.NewDamage("sub_549E70", func(obj, _, _ *server.Object, _ int, _ object.DamageType) int {
+	return int(sub_549E70(obj))
+})
 
 // ctest wrappers for Batch 268 functions in GAME4_3.c.
 
@@ -13,7 +19,7 @@ func ctestvar_dword_5d4594_2489160() (unsafe.Pointer, int) {
 }
 
 func ctest268Fn549E70() uint32 {
-	return uint32(uintptr(cptr_sub_549E70))
+	return uint32(uintptr(unsafe.Pointer(ctest268Dmg549E70)))
 }
 
 func ctest_nox_xxx_updateWaterBarrel_53CB90(a1 int32) {

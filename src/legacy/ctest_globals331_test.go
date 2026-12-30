@@ -3,15 +3,16 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/types"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
 var g331ColCalls int32
 
-var g331CollideCb = ccall.Register("g331_collide_cb", func(a *ccall.Args) ccall.Ret {
+var g331CollideCb = server.NewCollide("g331_collide_cb", func(_, _ *server.Object, _ *types.Pointf) int {
 	g331ColCalls++
-	return ccall.RetVoid()
+	return 0
 })
 
 func g331OrderUnit(owner *nox_object_t, creature *nox_object_t, orderType int32) {
@@ -36,7 +37,7 @@ func g331SMakeScorch(a1 unsafe.Pointer, a2 int32) {
 	nox_xxx_sMakeScorch_537AF0((*float32)(a1), a2)
 }
 
-func g331CollideCbPtr() uint32 { return uint32(uintptr(g331CollideCb)) }
+func g331CollideCbPtr() uint32 { return uint32(uintptr(unsafe.Pointer(g331CollideCb))) }
 func g331ResetCol()            { g331ColCalls = 0 }
 func g331GetColCalls() int32   { return g331ColCalls }
 func g331GetWallHit() uint32   { return dword_5d4594_2488620 }

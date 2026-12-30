@@ -3,7 +3,8 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -11,15 +12,15 @@ var (
 	g342DmgCallsVal int32
 	g342DmgLastVal  int32
 	g342DmgTypeVal  int32
-	g342DmgCb       = ccall.Register("g342_dmg_cb", func(a *ccall.Args) ccall.Ret {
+	g342DmgCb       = server.NewDamage("g342_dmg_cb", func(_, _, _ *server.Object, dmg int, typ object.DamageType) int {
 		g342DmgCallsVal++
-		g342DmgLastVal = a.Int32(3)
-		g342DmgTypeVal = a.Int32(4)
-		return ccall.RetInt32(1)
+		g342DmgLastVal = int32(dmg)
+		g342DmgTypeVal = int32(typ)
+		return 1
 	})
 )
 
-func g342DmgCbPtr() uint32 { return uint32(uintptr(g342DmgCb)) }
+func g342DmgCbPtr() uint32 { return uint32(uintptr(unsafe.Pointer(g342DmgCb))) }
 func g342DmgCalls() int32  { return g342DmgCallsVal }
 func g342DmgLast() int32   { return g342DmgLastVal }
 func g342DmgType() int32   { return g342DmgTypeVal }

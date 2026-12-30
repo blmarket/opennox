@@ -3,19 +3,21 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/types"
+
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
 var (
 	ctest284_motd_calls int32
 	ctest284_motd_hash  uint32
-	ctest284_motd_proc  = ccall.Register("ctest284_motd_proc", func(a *ccall.Args) ccall.Ret {
-		msg := a.Int32(1)
-		a3 := a.Ptr(2)
-		a4 := a.Uint32(3)
+	ctest284_motd_proc  = gui.NewWindowProcFunc("ctest284_motd_proc", func(_ *gui.Window, ev uint32, a1, a2 uintptr) uintptr {
+		msg := int32(ev)
+		a3 := unsafe.Pointer(a1)
+		a4 := uint32(a2)
 		ctest284_motd_calls++
 		ctest284_motd_hash = ctest284_motd_hash*33 + uint32(msg) + a4
 		if msg == 16397 && a3 != nil {
@@ -24,21 +26,21 @@ var (
 				ctest284_motd_hash = ctest284_motd_hash*33 + uint32(s[i])
 			}
 		}
-		return ccall.RetInt32(1)
+		return 1
 	})
 
 	ctest284_collide_calls int32
-	ctest284_collide_fn    = ccall.Register("ctest284_collide_fn", func(a *ccall.Args) ccall.Ret {
+	ctest284_collide_fn    = server.NewCollide("ctest284_collide_fn", func(a, b *server.Object, c *types.Pointf) int {
 		add := int32(1)
-		if a.Int32(0) != 0 {
+		if a != nil {
 			add++
 		}
-		if a.Int32(1) != 0 {
+		if b != nil {
 			add++
 		}
-		add += int32(a.Uint32(2))
+		add += int32(uintptr(unsafe.Pointer(c)))
 		ctest284_collide_calls += add
-		return ccall.RetVoid()
+		return 0
 	})
 )
 
@@ -131,7 +133,7 @@ func ctest_nox_thing_green_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) i
 func ctest284Malloc(n int) unsafe.Pointer { return alloc.AllocPinned(1, uintptr(n)) }
 func ctest284Free(p unsafe.Pointer)       { alloc.FreePinned(p) }
 func ctest284SetWndProc94(w unsafe.Pointer) {
-	*(*unsafe.Pointer)(unsafe.Add(w, 148)) = ctest284_motd_proc
+	*(*unsafe.Pointer)(unsafe.Add(w, 148)) = unsafe.Pointer(ctest284_motd_proc)
 }
 func ctest284ResetMotd() {
 	ctest284_motd_calls = 0
@@ -140,7 +142,7 @@ func ctest284ResetMotd() {
 func ctest284GetMotdCalls() int32 { return ctest284_motd_calls }
 func ctest284GetMotdHash() uint32 { return ctest284_motd_hash }
 func ctest284SetCollideFn(obj unsafe.Pointer) {
-	*(*unsafe.Pointer)(unsafe.Add(obj, 696)) = ctest284_collide_fn
+	(*server.Object)(obj).Collide = ctest284_collide_fn
 }
 func ctest284GetCollideCalls() int32       { return ctest284_collide_calls }
 func ctest284GetDword816412() uint32       { return dword_5d4594_816412 }

@@ -3,7 +3,8 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -13,11 +14,11 @@ var (
 	g329DmgLastType int32
 )
 
-var g329DamageCb = ccall.Register("g329_damage_cb", func(a *ccall.Args) ccall.Ret {
+var g329DamageCb = server.NewDamage("g329_damage_cb", func(_, _, _ *server.Object, dmg int, typ object.DamageType) int {
 	g329DmgCalls++
-	g329DmgSum += a.Int32(3)
-	g329DmgLastType = a.Int32(4)
-	return ccall.RetVoid()
+	g329DmgSum += int32(dmg)
+	g329DmgLastType = int32(typ)
+	return 0
 })
 
 func g329ManaBomb(a1 *server.DurSpell) int32 { return nox_xxx_manaBomb_530F90(a1) }
@@ -45,7 +46,7 @@ func g329CreateMoonglow(a1 *server.DurSpell) int32 {
 }
 func g329Sub531AF0(a1 *server.DurSpell) int32 { return sub_531AF0(a1) }
 
-func g329DamageCbPtr() uint32 { return uint32(uintptr(g329DamageCb)) }
+func g329DamageCbPtr() uint32 { return uint32(uintptr(unsafe.Pointer(g329DamageCb))) }
 func g329ResetDmg() {
 	g329DmgCalls = 0
 	g329DmgSum = 0

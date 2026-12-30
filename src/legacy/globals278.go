@@ -77,7 +77,7 @@ func nox_thing_door_draw(a1 *uint32, dr *nox_drawable) int32 {
 }
 
 func nox_things_door_draw_parse(obj *nox_thing, f *nox_memfile, attrValue *int8) bool {
-	obj.draw_func = (*[0]byte)(cptr_nox_thing_door_draw)
+	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncDoor))
 	v3 := nox_xxx_spriteLoadStaticRandomData_44C000(attrValue, f)
 	obj.field_5c = v3
 	return bool(v3 != nil)
@@ -639,10 +639,10 @@ func nox_xxx_gui_4AD320(a1 *nox_window) int32 {
 		return 0
 	}
 	fname := (*int8)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, uintptr(173556+4*v1))))
-	v3 := nox_new_window_from_file(fname, cptr_nox_xxx_windowServerOptionsGeneralProc_4AD5D0)
+	v3 := nox_new_window_from_file(fname, winProc_nox_xxx_windowServerOptionsGeneralProc_4AD5D0)
 	dword_5d4594_1309812 = uint32(uintptr(unsafe.Pointer(v3)))
 	sub_46B120(v3, a1)
-	nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(v3)), cptr_sub_4AD570)
+	nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(v3)), winDraw_sub_4AD570)
 	v4 := nox_xxx_wndGetChildByID_46B0C0(v3, 10306)
 	if noxflags.HasGame(noxflags.GameFlag(1056)) {
 		nox_xxx_wnd_46ABB0((*nox_window)(unsafe.Pointer(v4)), 0)
@@ -708,7 +708,7 @@ func sub_4A4A20(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 					sub_4A4B70(v5)
 				}
 				sub_4A4970()
-				nox_wnd_xxx_1307732.field_13 = (*[0]byte)(cptr_nox_game_showSelColor_4A5D00)
+				nox_wnd_xxx_1307732.field_13 = (*[0]byte)(unsafe.Pointer(guiAnimFuncShowSelColor))
 			}
 		}
 		nox_xxx_clientPlaySoundSpecial_452D80(921, 100)
@@ -982,7 +982,7 @@ func nox_things_animate_state_draw_parse(obj *nox_thing, f *nox_memfile, attrVal
 		}
 	}
 	obj.field_54 = 2
-	obj.draw_func = (*[0]byte)(cptr_nox_thing_animate_state_draw)
+	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncAnimateState))
 	obj.field_5c = unsafe.Pointer(data)
 	data = nil
 	return true

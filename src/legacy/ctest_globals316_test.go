@@ -3,18 +3,18 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
-var testVoiceUpdateCbPtr = ccall.Register("test_voice_update", func(a *ccall.Args) ccall.Ret {
-	v := (*nox_audio_voice_t)(a.Ptr(0))
+var testVoiceUpdateCbPtr = unsafe.Pointer(funcptr.New("test_voice_update", func(p unsafe.Pointer) int32 {
+	v := (*nox_audio_voice_t)(p)
 	if v.field_16[0] == 0 {
 		v.field_124 = 42
 	} else {
 		v.field_124 = 43
 	}
-	return ccall.RetVoid()
-})
+	return 0
+}))
 
 func ctest_484C00(a1 *spriteLight, a2 int32) int64 {
 	return sub_484C00(a1, a2)

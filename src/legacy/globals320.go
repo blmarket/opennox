@@ -50,10 +50,10 @@ func ptr831236() *uint32 {
 func sub_44E560() *uint32 {
 	*memmap.PtrInt32(0x5D4594, 831284) = (int32(nox_win_width) - 640) / 2
 	*memmap.PtrInt32(0x5D4594, 831288) = (int32(nox_win_height) - 480) / 2
-	result := (*uint32)(unsafe.Pointer(nox_window_new(nil, 56, 0, 0, nox_win_width, nox_win_height, (*[0]byte)(cptr_nox_xxx_wndProc_44E6E0))))
+	result := (*uint32)(unsafe.Pointer(nox_window_new(nil, 56, 0, 0, nox_win_width, nox_win_height, winProc_nox_xxx_wndProc_44E6E0)))
 	*ptr831236() = uint32(uintptr(unsafe.Pointer(result)))
 	if result != nil {
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(unsafe.Pointer(result)), (*[0]byte)(cptr_nox_client_wndQuestBriefProc_44E630))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(unsafe.Pointer(result)), winProc_nox_client_wndQuestBriefProc_44E630)
 		(*nox_window)(unsafe.Pointer(uintptr(*ptr831236()))).draw_data.bg_color = uint32(nox_color_black_2650656)
 		fn, freeFn := alloc.CString("Briefing.wnd")
 		w := nox_new_window_from_file((*int8)(unsafe.Pointer(fn)), nil)
@@ -68,7 +68,7 @@ func sub_44E560() *uint32 {
 				int(*memmap.PtrInt32(0x5D4594, 831288)),
 			)
 			v1 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(unsafe.Pointer(uintptr(nox_wnd_briefing_831232))), 1010)
-			nox_xxx_wndSetDrawFn_46B340(v1, (*[0]byte)(cptr_sub_44E6F0))
+			nox_xxx_wndSetDrawFn_46B340(v1, winDraw_sub_44E6F0)
 			sub_44E410()
 			result = (*uint32)(unsafe.Pointer(uintptr(*ptr831236())))
 		}
@@ -138,7 +138,7 @@ func sub_44E6F0(a1 *uint32, xLeft *nox_window_data) int32 {
 			nox_savegame_sub_46D580()
 			nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(*ptr831236()))), nil)
 		}
-		nox_xxx_wndSetDrawFn_46B340((*nox_window)(unsafe.Pointer(a1)), (*[0]byte)(cptr_sub_44E8D0))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(unsafe.Pointer(a1)), winDraw_sub_44E8D0)
 	}
 	return 1
 }
@@ -169,11 +169,11 @@ func nox_client_lockScreenBriefing_450160(a1 int32, a2 int32, a3 int8) int32 {
 	nox_xxx_wndShowModalMB_46A8C0(w831236)
 	nox_xxx_wndSetCaptureMain_46ADC0(w831236)
 	nox_xxx_windowFocus_46B500(w831236)
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(*ptr831236()))), (*[0]byte)(cptr_nox_client_wndQuestBriefProc_44E630))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(*ptr831236()))), winProc_nox_client_wndQuestBriefProc_44E630)
 	wBrief := (*nox_window)(unsafe.Pointer(uintptr(nox_wnd_briefing_831232)))
 	v5 := nox_xxx_wndGetChildByID_46B0C0(wBrief, 1010)
 
-	nox_xxx_wndSetDrawFn_46B340(v5, (*[0]byte)(cptr_sub_44E6F0))
+	nox_xxx_wndSetDrawFn_46B340(v5, winDraw_sub_44E6F0)
 	dword_5d4594_831220 = uint32(a2)
 	v15 := (**uint16)(unsafe.Pointer(v5.widget_data))
 	var v6 int32

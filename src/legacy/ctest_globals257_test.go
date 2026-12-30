@@ -15,7 +15,7 @@ func ctestvar_dword_5d4594_2490508() (unsafe.Pointer, int) {
 }
 
 func ctestfn_nox_xxx_collidePentagram_4EAB20() unsafe.Pointer {
-	return cptr_nox_xxx_collidePentagram_4EAB20
+	return unsafe.Pointer(collideFuncPentagram)
 }
 
 func ctest_nox_xxx_mapGenOrientObj_527C60(a1 *server.Object, a2 int32) int32 {

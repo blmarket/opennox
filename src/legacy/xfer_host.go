@@ -121,7 +121,7 @@ func (legacyXFerHost) NextObjectScriptID() int {
 }
 
 func (legacyXFerHost) CallObjectXFer(obj *server.Object) int {
-	return int(xfer_call_obj(obj.Xfer, unsafe.Pointer(obj)))
+	return obj.CallXferRaw(nil)
 }
 
 func (legacyXFerHost) SaveObject(obj *server.Object) int {
@@ -133,19 +133,19 @@ func (legacyXFerHost) XFerKindByTypeName(name string) xfer.Kind {
 	defer free()
 	fn := nox_objectTypeGetXfer((*int8)(unsafe.Pointer(cs)))
 	switch fn {
-	case cptr_nox_xxx_XFerElevator_4F53D0:
+	case xferFuncElevator:
 		return xfer.KindElevator
-	case cptr_nox_xxx_XFerElevatorShaft_4F54A0:
+	case xferFuncElevatorShaft:
 		return xfer.KindElevatorShaft
-	case cptr_nox_xxx_XFerTransporter_4F5300:
+	case xferFuncTransporter:
 		return xfer.KindTransporter
-	case cptr_nox_xxx_XFerHole_4F51D0:
+	case xferFuncHole:
 		return xfer.KindHole
-	case cptr_nox_xxx_XFerExit_4F4B90:
+	case xferFuncExit:
 		return xfer.KindExit
-	case cptr_nox_xxx_XFerMover_4F5730:
+	case xferFuncMover:
 		return xfer.KindMover
-	case cptr_nox_xxx_XFerGlyph_4F5890:
+	case xferFuncGlyph:
 		return xfer.KindGlyph
 	default:
 		return xfer.KindOther

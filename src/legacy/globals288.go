@@ -778,7 +778,7 @@ func nox_game_showGameSel_4379F0() int32 {
 	if nox_wol_wnd_world_814980 != nil {
 		dword_5d4594_815044 = 0
 		nox_wnd_xxx_815040.state = NOX_GUI_ANIM_IN
-		nox_wnd_xxx_815040.fnc_done_out = (*[0]byte)(cptr_sub_438330)
+		nox_wnd_xxx_815040.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub438330))
 		sub_43BE40(3)
 		nox_xxx_clientPlaySoundSpecial_452D80(922, 100)
 		nox_window_set_hidden(nox_wol_wnd_world_814980, 0)
@@ -796,30 +796,30 @@ func nox_game_showGameSel_4379F0() int32 {
 		}
 		return 1
 	}
-	world := nox_new_window_from_file(internCStr("noxworld.wnd"), cptr_nox_xxx_windowMultiplayerSub_439E70)
+	world := nox_new_window_from_file(internCStr("noxworld.wnd"), winProc_nox_xxx_windowMultiplayerSub_439E70)
 	nox_wol_wnd_world_814980 = world
 	if world == nil {
 		return 0
 	}
 	sub_49FF20()
 	nox_xxx_wndShowModalMB_46A8C0(world)
-	nox_window_set_all_funcs(world, (*[0]byte)(cptr_sub_439D00), nil, nil)
+	nox_window_set_all_funcs(world, winProc_sub_439D00, nil, nil)
 	anim := nox_gui_makeAnimation_43C5B0(world, 0, 0, 0, -480, 0, 20, 0, -40)
 	nox_wnd_xxx_815040 = anim
 	if anim == nil {
 		return 0
 	}
 	anim.field_0 = 10000
-	anim.field_12 = (*[0]byte)(cptr_sub_438370)
-	anim.fnc_done_out = (*[0]byte)(cptr_sub_438330)
+	anim.field_12 = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub438370))
+	anim.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub438330))
 
 	w984 := nox_xxx_wndGetChildByID_46B0C0(world, 10020)
 	w988 := nox_xxx_wndGetChildByID_46B0C0(world, 10021)
 	dword_5d4594_814984 = unsafe.Pointer(w984)
 	dword_5d4594_814988 = uint32(uintptr(unsafe.Pointer(w988)))
-	nox_xxx_wndSetWindowProc_46B300(w984, (*[0]byte)(cptr_sub_439D00))
-	nox_xxx_wndSetWindowProc_46B300(w988, (*[0]byte)(cptr_sub_439D00))
-	nox_xxx_wndSetProc_46B2C0(w988, (*[0]byte)(cptr_nox_xxx_windowMultiplayerSub_439E70))
+	nox_xxx_wndSetWindowProc_46B300(w984, winProc_sub_439D00)
+	nox_xxx_wndSetWindowProc_46B300(w988, winProc_sub_439D00)
+	nox_xxx_wndSetProc_46B2C0(w988, winProc_nox_xxx_windowMultiplayerSub_439E70)
 
 	w996 := nox_xxx_wndGetChildByID_46B0C0(world, 10011)
 	dword_5d4594_814996 = unsafe.Pointer(w996)
@@ -844,8 +844,8 @@ func nox_game_showGameSel_4379F0() int32 {
 	v3 := nox_xxx_wndGetChildByID_46B0C0(world, 10003)
 	(*nox_window)(unsafe.Pointer(v3)).draw_data.field_0 &^= 4
 	v4 := nox_xxx_wndGetChildByID_46B0C0(world, 10046)
-	nox_xxx_wndSetDrawFn_46B340(v4, (*[0]byte)(cptr_sub_438C80))
-	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), (*[0]byte)(cptr_nox_xxx_windowMultiplayerSub_439E70))
+	nox_xxx_wndSetDrawFn_46B340(v4, winDraw_sub_438C80)
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), winProc_nox_xxx_windowMultiplayerSub_439E70)
 	nox_window_set_hidden(wGL, 1)
 	nox_window_set_hidden(w5000, 1)
 	nox_xxx_wnd_46B280(int32(memmap.Uint32(0x5D4594, 815008)), int32(uintptr(unsafe.Pointer(world))))
@@ -936,14 +936,14 @@ func nox_game_showGameSel_4379F0() int32 {
 		sub_44A360(1)
 		dword_5d4594_815100 = 0
 	}
-	sub_43DE40(cptr_sub_438770)
+	sub_43DE40(func() bool { return sub_438770() != 0 })
 	if sub_44A4A0() != 0 {
 		sub_44A4B0()
 	}
-	nox_xxx_wndSetDrawFn_46B340((*nox_window)(dword_5d4594_814984), (*[0]byte)(cptr_sub_438E30))
+	nox_xxx_wndSetDrawFn_46B340((*nox_window)(dword_5d4594_814984), winDraw_sub_438E30)
 	for _, cid := range []int32{10054, 10055, 10056, 10057} {
 		ch := nox_xxx_wndGetChildByID_46B0C0(world, int(cid))
-		nox_xxx_wndSetDrawFn_46B340(ch, (*[0]byte)(cptr_sub_438E30))
+		nox_xxx_wndSetDrawFn_46B340(ch, winDraw_sub_438E30)
 	}
 	if dword_587000_87408 == 0 {
 		sub_46ACE0(world, 10047, 10051, 1)
@@ -1009,7 +1009,7 @@ func sub_438770() int32 {
 			v5 := nox_strman_loadString_40F1D0(internCStr("Connected"), nil, internCStr(noxworldFile288), 1364)
 			sub_449E30(v5)
 			sub_449EA0(0)
-			nox_game_SetCliDrawFunc(cptr_nox_xxx_cliDrawConnectedLoop_43B360)
+			nox_game_SetCliDrawFunc(func() bool { return nox_xxx_cliDrawConnectedLoop_43B360() != 0 })
 			sub_43AF90(1)
 			return 1
 		case 8:
@@ -1567,7 +1567,7 @@ func nox_gui_wol_newServerLine_43B7C0(srv *nox_gui_server_ent_t) {
 		}
 		wBtn := uintptr(entry.Field_7)
 		nox_xxx_wndWddSetTooltip_46B000(&(*nox_window)(unsafe.Pointer(wBtn)).draw_data, wbuf)
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(wBtn))), (*[0]byte)(cptr_nox_xxx_windowMultiplayerSub_439E70))
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(wBtn))), winProc_nox_xxx_windowMultiplayerSub_439E70)
 		*(*uint32)(unsafe.Pointer(wBtn)) = entry.Field_9 + 10070
 	}
 }

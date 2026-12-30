@@ -5,7 +5,6 @@ import (
 
 	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the free lists of the audio (their allocations and frees), the frees of the voices,
@@ -48,7 +47,7 @@ func sub_4BD2D0(lpMem unsafe.Pointer) {
 func sub_4BD7A0(lpMem *nox_audio_voice_t) {
 	// Frees the voice, after the function of its driver (at 8 of its table at 172) of it.
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr((*audioVoiceVtable)(lpMem.field_172).Free, p)
+	CallAudioFunc((*audioVoiceVtable)(lpMem.field_172).Free, p)
 	alloc.FreePinned(p)
 }
 

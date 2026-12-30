@@ -36,7 +36,7 @@ func nox_thing_slave_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 }
 
 func nox_things_slave_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *int8) bool {
-	obj.draw_func = (*[0]byte)(cptr_nox_thing_slave_draw)
+	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncSlave))
 	v3 := nox_xxx_spriteLoadStaticRandomData_44C000(attr_value, f)
 	obj.field_5c = v3
 	obj.field_60 = 0
@@ -59,7 +59,7 @@ func nox_thing_static_random_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int
 }
 
 func nox_things_static_random_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *int8) bool {
-	obj.draw_func = (*[0]byte)(cptr_nox_thing_static_random_draw)
+	obj.draw_func = (*[0]byte)(unsafe.Pointer(drawFuncStaticRandom))
 	obj.field_5c = nox_xxx_spriteLoadStaticRandomData_44C000(attr_value, f)
 	return obj.field_5c != nil
 }
@@ -239,7 +239,7 @@ func sub_48C980() int32 {
 	w := nox_window_new_go(nil, 136, nox_win_width-50, nox_win_height/2-100, 50, 50, nil)
 	dword_5d4594_1193712 = uint32(uintptr(unsafe.Pointer(w)))
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1193712))), int32(memmap.Uint32(0x5D4594, 1193716)))
-	nox_window_set_all_funcs_go(w, nil, cptr_sub_48C9F0, nil)
+	nox_window_set_all_funcs_go(w, nil, winDraw_sub_48C9F0, nil)
 	return 1
 }
 
@@ -249,7 +249,7 @@ func nox_xxx_guiChatIconLoad_445650() int32 {
 	w := nox_window_new_go(nil, 136, nox_win_width-50, nox_win_height/2-50, 50, 50, nil)
 	dword_5d4594_825744 = uint32(uintptr(unsafe.Pointer(w)))
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_825744))), int32(memmap.Uint32(0x5D4594, 825748)))
-	nox_window_set_all_funcs_go(w, nil, cptr_nox_xxx_guiChatMode_4456E0, nil)
+	nox_window_set_all_funcs_go(w, nil, winDraw_nox_xxx_guiChatMode_4456E0, nil)
 	v0 := nox_strman_loadString_40F1D0(internCStr("chatmode"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\chaticon.c"), 73)
 	nox_xxx_wndWddSetTooltip_46B000(&w.draw_data, v0)

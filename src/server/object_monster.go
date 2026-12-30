@@ -13,7 +13,18 @@ import (
 
 	"github.com/opennox/opennox/v1/common/unit/ai"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
+
+type MonsterDefFn = func(obj *Object) int
+type MonsterDefFunc = funcptr.Callback[MonsterDefFn]
+
+func NewMonsterDefFunc(name string, fn MonsterDefFn) *MonsterDefFunc {
+	if fn == nil {
+		panic("nil monster def callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
 
 type AIStackItem struct {
 	Action uint32     // 0, 0
@@ -686,9 +697,9 @@ type MonsterDef struct {
 	MissileAttackFrame216        uint32               // 54, 216
 	MissileAttackDelayMin220     uint32               // 55, 220
 	MissileAttackDelayMax224     uint32               // 56, 224
-	DieFunc228                   unsafe.Pointer       // 57, 228
-	DeadFunc232                  unsafe.Pointer       // 58, 232
-	MeleeStrikeFunc236           unsafe.Pointer       // 59, 236
+	DieFunc228                   *MonsterDefFunc      // 57, 228
+	DeadFunc232                  *MonsterDefFunc      // 58, 232
+	MeleeStrikeFunc236           *MonsterDefFunc      // 59, 236
 	TypeInd240                   uint32               // 60, 240
 	Next244                      *MonsterDef          // 61, 244
 }

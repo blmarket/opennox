@@ -5,15 +5,14 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
 var (
 	ctest_277_dummy_draw_calls int32
-	ctest_277_dummy_draw_fn    = ccall.Register("ctest_277_dummy_draw", func(a *ccall.Args) ccall.Ret {
+	ctest_277_dummy_draw_fn    = client.NewDrawFunc("ctest_277_dummy_draw", func(_ *noxrender.Viewport, _ *client.Drawable) int {
 		ctest_277_dummy_draw_calls++
-		return ccall.RetInt32(1)
+		return 1
 	})
 )
 
@@ -94,7 +93,7 @@ func ctest_sub_49B6E0() int32 {
 }
 
 func ctest_277_dummy_draw_ptr() uintptr {
-	return uintptr(ctest_277_dummy_draw_fn)
+	return uintptr(unsafe.Pointer(ctest_277_dummy_draw_fn))
 }
 
 func ctest_277_dummy_draw_calls_get() int32 {

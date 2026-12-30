@@ -556,7 +556,7 @@ func nox_xxx_lightngEffect_4E06F0(a1 *server.ModifierEff, a2 int32, a3 int32, a4
 	victim := AsObjectP(intPtr(a4))
 	fn := victim.Damage
 	dmg := uint32(int64(a1.AttackPreHit52.Valf))
-	g310_call_v5(fn, a4, a3, a2, uint32(dmg), 9)
+	callDamage(fn, intPtr(a4), intPtr(a3), intPtr(a2), int32(dmg), 9)
 	nox_xxx_netSendPointFx_522FF0(int8(int8(129-256)), (*float2)(unsafe.Pointer(&victim.PosVec)))
 	nox_xxx_aud_501960(225, asObjectC(victim), 0, 0)
 }
@@ -692,7 +692,7 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 int32) int32 {
 		v41 := float32(nox_xxx_gamedataGetFloatTable_419D70((*int8)(unsafe.Pointer(sSD)), 4))
 		freeSD()
 		fn := p2.Damage
-		g310_call_v5(fn, a2, a1, 0, uint32(int32(v41)), 9)
+		callDamage(fn, intPtr(a2), intPtr(a1), nil, int32(v41), 9)
 		if (p2.ObjClass & 4) != 0 {
 			nox_xxx_playerSetState_4FA020(o2, 23)
 		}
@@ -811,7 +811,7 @@ func nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5 int32) int32 {
 				src = a3
 			}
 			if v29 := p1.DamageSound; v29 != nil {
-				g310_call_v2_i(v29, a1, src)
+				callDamageSound(v29, intPtr(a1), intPtr(src))
 			} else {
 				nox_xxx_soundDefaultDamageSound_532E20(o1, (*nox_object_t)(unsafe.Pointer(uintptr(uint32(src)))))
 			}

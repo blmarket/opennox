@@ -5,8 +5,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
-
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions that delete objects of their updates and collides (of their lifetimes, sparks, breaks
@@ -19,7 +17,7 @@ func deleteDead(p unsafe.Pointer) {
 	fn := AsObjectP(p).Death
 	AsObjectP(p).ObjFlags = object.Flags(uint32(AsObjectP(p).ObjFlags) | 0x8000)
 	if fn != nil {
-		ccall.CallVoidPtr(fn, p)
+		callDeath(fn, p)
 	} else {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p))
 	}

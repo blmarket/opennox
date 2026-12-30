@@ -8,6 +8,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 var (
@@ -181,6 +182,10 @@ func Sub_46B630(a1 *gui.Window, a2 int, a3 int) *gui.Window {
 	return asWindow(sub_46B630((*nox_window)(a1.C()), int32(a2), int32(a3)))
 }
 
+var focusFuncInputReset = funcptr.New("nox_input_reset_430140", func(a1 int32) {
+	nox_input_reset_430140(int(a1))
+})
+
 func Get_nox_input_reset_430140() unsafe.Pointer {
-	return cptr_nox_input_reset_430140
+	return unsafe.Pointer(focusFuncInputReset)
 }

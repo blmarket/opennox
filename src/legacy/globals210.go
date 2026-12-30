@@ -13,11 +13,11 @@ func nox_xxx_wndRadioButtonSetAllFn_4A87E0(a1 int32) int32 {
 	// Sets the functions of the radio button a1: its proc, its draw (of images for its flag 0x80 at
 	// 4, of its low byte as signed; of no images otherwise) and no tooltip.
 	win := intPtr(a1)
-	draw := cptr_nox_xxx_wndRadioButtonDrawNoImg_4A8820
+	draw := winDraw_nox_xxx_wndRadioButtonDrawNoImg_4A8820
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = cptr_nox_xxx_wndRadioButtonDraw_4A8A20
+		draw = winDraw_nox_xxx_wndRadioButtonDraw_4A8A20
 	}
-	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_nox_xxx_wndRadioButtonProc_4A84E0, draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), winProc_nox_xxx_wndRadioButtonProc_4A84E0, draw, nil))
 }
 
 func nox_xxx_wndScrollBoxSetAllFn_4B5500(a1 int32) int32 {
@@ -28,11 +28,11 @@ func nox_xxx_wndScrollBoxSetAllFn_4B5500(a1 int32) int32 {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := cptr_nox_xxx_wndScrollBoxDraw_4B5540
+	draw := winDraw_nox_xxx_wndScrollBoxDraw_4B5540
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = cptr_nox_xxx_wndScrollBoxDraw_4B5620
+		draw = winDraw_nox_xxx_wndScrollBoxDraw_4B5620
 	}
-	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_nox_xxx_wndScrollBoxDraw_4B4BA0, draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), winProc_nox_xxx_wndScrollBoxDraw_4B4BA0, draw, nil))
 }
 
 func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 int32) int32 {

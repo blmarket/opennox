@@ -220,7 +220,7 @@ func sub_4CE960(a1 *client.Drawable) {
 
 func sub_4CEBA0(a1 *nox_window, a2 *int8) int32 {
 	fn, freeFn := alloc.CString("rulelist.wnd")
-	w := nox_new_window_from_file((*int8)(unsafe.Pointer(fn)), cptr_sub_4CF060)
+	w := nox_new_window_from_file((*int8)(unsafe.Pointer(fn)), winProc_sub_4CF060)
 	freeFn()
 	dword_5d4594_1523024 = uint32(uintptr(unsafe.Pointer(w)))
 	dword_5d4594_1523028 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 10170))))
@@ -230,7 +230,7 @@ func sub_4CEBA0(a1 *nox_window, a2 *int8) int32 {
 	dword_5d4594_1523044 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 10174))))
 	dword_5d4594_1523048 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 10175))))
 	v2 := nox_xxx_wndGetChildByID_46B0C0(w, 10176)
-	nox_xxx_wndSetDrawFn_46B340(v2, (*[0]byte)(cptr_sub_4CEED0))
+	nox_xxx_wndSetDrawFn_46B340(v2, winDraw_sub_4CEED0)
 	sub_46B120(w, a1)
 	v3 := (*listBoxState)((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1523028))).widget_data)
 	s1, freeS1 := alloc.CString("UISlider")

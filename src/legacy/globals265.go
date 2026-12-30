@@ -53,7 +53,9 @@ func nox_xxx_sendSummonStartFX_5236F0(a1 int16, a2 *float32, a3 int8, a4, a5 int
 func sub_52BEB0(a1 int32, a2 int32, a3 *nox_object_t, a4 int32) int32 {
 	p4 := unsafe.Pointer(uintptr(uint32(a4)))
 	v6 := float32(GetServer().S().Balance.Float("InversionRange"))
-	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p4).PosVec)), v6, cptr_nox_xxx_changeOwner_52BE40, a3)
+	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p4).PosVec)), v6, func(obj, data unsafe.Pointer) {
+		nox_xxx_changeOwner_52BE40((*nox_object_t)(obj), (*nox_object_t)(data))
+	}, a3)
 	v4 := nox_xxx_spellGetAud44_424800(int(a1), 0)
 	nox_xxx_aud_501960(int32(v4), (*nox_object_t)(p4), 0, 0)
 	return 1
@@ -68,7 +70,9 @@ func sub_52D060(a1 *server.Object, a2 int32) {
 	v3 := door.GridY
 	*memmap.PtrUint32(0x5D4594, 2487716) = uint32(a2)
 	v5.field_C = float32(float64(23*v3) + 34.0)
-	nox_xxx_getUnitsInRect_517C10(&v5, cptr_sub_52CE60, nil)
+	nox_xxx_getUnitsInRect_517C10(&v5, func(obj, _ unsafe.Pointer) {
+		sub_52CE60(int32(uintptr(obj)))
+	}, nil)
 	*memmap.PtrUint32(0x5D4594, 2487716) = 0
 }
 
@@ -80,7 +84,9 @@ func sub_52E610(a1 *int32, a2 int32) int32 {
 	*memmap.PtrUint32(0x5D4594, 2487836) = uint32(pt.field_0)
 	*memmap.PtrUint32(0x5D4594, 2487840) = uint32(pt.field_4)
 	v3 := float32(GetServer().S().Balance.Float("ManaDrainRange"))
-	nox_xxx_unitsGetInCircle_517F90((*float2)(p1), v3, cptr_sub_52E660, unsafe.Pointer(uintptr(uint32(a2))))
+	nox_xxx_unitsGetInCircle_517F90((*float2)(p1), v3, func(obj, data unsafe.Pointer) {
+		sub_52E660(int32(uintptr(obj)), int32(uintptr(data)))
+	}, unsafe.Pointer(uintptr(uint32(a2))))
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2487828)))
 }
 
@@ -142,7 +148,9 @@ func sub_544AE0(a1 int32, a2 float32) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	*memmap.PtrUint32(0x5D4594, 2489440) = 0
 	*memmap.PtrUint32(0x5D4594, 2489448) = 1259902592
-	nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), a2, cptr_sub_544B20, p1)
+	nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), a2, func(obj, data unsafe.Pointer) {
+		sub_544B20(int32(uintptr(obj)), int32(uintptr(data)))
+	}, p1)
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2489440)))
 }
 

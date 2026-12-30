@@ -3,7 +3,6 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -23,7 +22,7 @@ func nox_xxx_mobGenericDeath_544C40(a1 int32) int32 {
 	}
 	nox_xxx_scriptCallByEventBlock_502490(&(*server.MonsterUpdateData)(ud).ScriptDeath, nil, (*server.Object)(p), 7)
 	if fn := asMonsterUpdate(ud).MonsterDef.DieFunc228; fn != nil {
-		return int32(ccall.CallIntInt(fn, int(a1)))
+		return int32(fn.Func()(AsObjectP(p)))
 	}
 	return 0
 }

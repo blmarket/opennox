@@ -3,11 +3,10 @@ package server
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/sound"
-	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
@@ -24,15 +23,15 @@ var (
 	}
 	updateFuncs       = make(map[string]objectUpdateDef)
 	updateParseFuncs  = make(map[string]ObjectParseFunc)
-	collideFuncs      = make(map[string]objectDefFunc)
+	collideFuncs      = make(map[string]objectCollideDef)
 	collideParseFuncs = make(map[string]ObjectParseFunc)
-	useFuncs          = make(map[string]objectDefFunc)
+	useFuncs          = make(map[string]objectUseDef)
 	useParseFuncs     = make(map[string]ObjectParseFunc)
-	damageFuncs       = make(map[string]unsafe.Pointer)
-	damageSoundFuncs  = make(map[string]unsafe.Pointer)
-	deathFuncs        = make(map[string]objectDefFunc)
+	damageFuncs       = make(map[string]*DamageFunc)
+	damageSoundFuncs  = make(map[string]*DamageSoundFunc)
+	deathFuncs        = make(map[string]objectDeathDef)
 	deathParseFuncs   = make(map[string]ObjectParseFunc)
-	dropFuncs         = make(map[string]unsafe.Pointer)
+	dropFuncs         = make(map[string]*DropFunc)
 	dropParseFuncs    = map[string]ObjectParseFunc{
 		"AudEventDrop": func(t *ObjectType, args []string) error {
 			if len(args) != 0 {
@@ -43,7 +42,7 @@ var (
 			return nil
 		},
 	}
-	pickupFuncs      = make(map[string]unsafe.Pointer)
+	pickupFuncs      = make(map[string]*PickupFunc)
 	pickupParseFuncs = map[string]ObjectParseFunc{
 		"AudEventPickup": func(t *ObjectType, args []string) error {
 			if len(args) != 0 {
@@ -54,13 +53,13 @@ var (
 			return nil
 		},
 	}
-	xferFuncs = make(map[string]unsafe.Pointer)
+	xferFuncs = make(map[string]*XferFunc)
 )
 
 var (
-	DefaultDamage      unsafe.Pointer
-	DefaultDamageSound unsafe.Pointer
-	DefaultXfer        unsafe.Pointer
+	DefaultDamage      *DamageFunc
+	DefaultDamageSound *DamageSoundFunc
+	DefaultXfer        *XferFunc
 )
 
 func init() {
@@ -84,8 +83,8 @@ func init() {
 
 	RegisterObjectCollide("NoCollide", nil, 0)
 
-	RegisterObjectUseC("AmmoUse", nil, 3)
-	RegisterObjectUseC("BowUse", nil, 1)
+	RegisterObjectUse("AmmoUse", nil, 3)
+	RegisterObjectUse("BowUse", nil, 1)
 }
 
 type ObjectParseFunc func(objt *ObjectType, args []string) error
@@ -127,8 +126,17 @@ type objectUpdateDef struct {
 	DataSize uintptr
 }
 
-type objectDefFunc struct {
-	Func     unsafe.Pointer
+type CollideFunc = funcptr.Callback[func(obj, obj2 *Object, pos *types.Pointf) int]
+
+func NewCollide(name string, fn func(obj, obj2 *Object, pos *types.Pointf) int) *CollideFunc {
+	if fn == nil {
+		panic("nil collide callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type objectCollideDef struct {
+	Func     *CollideFunc
 	DataSize uintptr
 }
 
@@ -160,11 +168,11 @@ func RegisterObjectUpdateParse(name string, fnc ObjectParseFunc) {
 	updateParseFuncs[name] = fnc
 }
 
-func RegisterObjectCollide(name string, fnc unsafe.Pointer, sz uintptr) {
+func RegisterObjectCollide(name string, fnc *CollideFunc, sz uintptr) {
 	if _, ok := collideFuncs[name]; ok {
 		panic("already registered")
 	}
-	collideFuncs[name] = objectDefFunc{Func: fnc, DataSize: sz}
+	collideFuncs[name] = objectCollideDef{Func: fnc, DataSize: sz}
 }
 
 func RegisterObjectCollideParse(name string, fnc ObjectParseFunc) {
@@ -174,38 +182,25 @@ func RegisterObjectCollideParse(name string, fnc ObjectParseFunc) {
 	collideParseFuncs[name] = fnc
 }
 
-type UseFuncPtr struct {
-	Ptr unsafe.Pointer
+type UseFunc = funcptr.Callback[func(obj, obj2 *Object) bool]
+
+func NewUse(name string, fn func(obj, obj2 *Object) bool) *UseFunc {
+	if fn == nil {
+		panic("nil use callback: " + name)
+	}
+	return funcptr.New(name, fn)
 }
 
-func (p UseFuncPtr) Get() UseFunc {
-	if p.Ptr == nil {
-		return nil
-	}
-	return objUse.Get(p.Ptr)
+type objectUseDef struct {
+	Func     *UseFunc
+	DataSize uintptr
 }
 
-type UseFunc func(obj, obj2 *Object) bool
-
-var objUse = ccall.NewFuncs(func(cfnc unsafe.Pointer) UseFunc {
-	return func(obj, obj2 *Object) bool {
-		return ccall.CallIntPtr2(cfnc, obj.CObj(), obj2.CObj()) != 0
-	}
-})
-
-func RegisterObjectUseC(name string, cfnc unsafe.Pointer, sz uintptr) {
+func RegisterObjectUse(name string, fnc *UseFunc, sz uintptr) {
 	if _, ok := useFuncs[name]; ok {
 		panic("already registered")
 	}
-	useFuncs[name] = objectDefFunc{Func: cfnc, DataSize: sz}
-}
-
-func RegisterObjectUse(name string, cfnc unsafe.Pointer, fnc UseFunc, sz uintptr) {
-	if _, ok := useFuncs[name]; ok {
-		panic("already registered")
-	}
-	useFuncs[name] = objectDefFunc{Func: cfnc, DataSize: sz}
-	objUse.Register(cfnc, fnc)
+	useFuncs[name] = objectUseDef{Func: fnc, DataSize: sz}
 }
 
 func RegisterObjectUseParse(name string, fnc ObjectParseFunc) {
@@ -215,25 +210,57 @@ func RegisterObjectUseParse(name string, fnc ObjectParseFunc) {
 	useParseFuncs[name] = fnc
 }
 
-func RegisterObjectDamage(name string, fnc unsafe.Pointer) {
+type DamageFunc = funcptr.Callback[func(obj, who, a3 *Object, dmg int, typ object.DamageType) int]
+
+func NewDamage(name string, fn func(obj, who, a3 *Object, dmg int, typ object.DamageType) int) *DamageFunc {
+	if fn == nil {
+		panic("nil damage callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+func RegisterObjectDamage(name string, fnc *DamageFunc) {
 	if _, ok := damageFuncs[name]; ok {
 		panic("already registered")
 	}
 	damageFuncs[name] = fnc
 }
 
-func RegisterObjectDamageSound(name string, fnc unsafe.Pointer) {
+type DamageSoundFunc = funcptr.Callback[func(obj, src *Object) int]
+
+func NewDamageSound(name string, fn func(obj, src *Object) int) *DamageSoundFunc {
+	if fn == nil {
+		panic("nil damage sound callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+func RegisterObjectDamageSound(name string, fnc *DamageSoundFunc) {
 	if _, ok := damageSoundFuncs[name]; ok {
 		panic("already registered")
 	}
 	damageSoundFuncs[name] = fnc
 }
 
-func RegisterObjectDeath(name string, fnc unsafe.Pointer, sz uintptr) {
+type DeathFunc = funcptr.Callback[func(obj *Object)]
+
+func NewDeath(name string, fn func(obj *Object)) *DeathFunc {
+	if fn == nil {
+		panic("nil death callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type objectDeathDef struct {
+	Func     *DeathFunc
+	DataSize uintptr
+}
+
+func RegisterObjectDeath(name string, fnc *DeathFunc, sz uintptr) {
 	if _, ok := deathFuncs[name]; ok {
 		panic("already registered")
 	}
-	deathFuncs[name] = objectDefFunc{Func: fnc, DataSize: sz}
+	deathFuncs[name] = objectDeathDef{Func: fnc, DataSize: sz}
 }
 
 func RegisterObjectDeathParse(name string, fnc ObjectParseFunc) {
@@ -243,79 +270,48 @@ func RegisterObjectDeathParse(name string, fnc ObjectParseFunc) {
 	deathParseFuncs[name] = fnc
 }
 
-type DropFuncPtr struct {
-	Ptr unsafe.Pointer
+type DropFunc = funcptr.Callback[func(obj, obj2 *Object, pos types.Pointf) bool]
+
+func NewDrop(name string, fn func(obj, obj2 *Object, pos types.Pointf) bool) *DropFunc {
+	if fn == nil {
+		panic("nil drop callback: " + name)
+	}
+	return funcptr.New(name, fn)
 }
 
-func (p DropFuncPtr) Get() DropFunc {
-	if p.Ptr == nil {
-		return nil
-	}
-	return objDrop.Get(p.Ptr)
-}
-
-type DropFunc func(obj, obj2 *Object, pos types.Pointf) bool
-
-var objDrop = ccall.NewFuncs(func(cfnc unsafe.Pointer) DropFunc {
-	return func(obj, obj2 *Object, pos types.Pointf) bool {
-		cpos, free := alloc.New(types.Pointf{})
-		defer free()
-		*cpos = pos
-
-		return ccall.CallIntPtr3(cfnc, obj.CObj(), obj2.CObj(), unsafe.Pointer(cpos)) != 0
-	}
-})
-
-func RegisterObjectDropC(name string, cfnc unsafe.Pointer) {
+func RegisterObjectDrop(name string, fnc *DropFunc) {
 	if _, ok := dropFuncs[name]; ok {
 		panic("already registered")
 	}
-	dropFuncs[name] = cfnc
+	dropFuncs[name] = fnc
 }
 
-func RegisterObjectDrop(name string, cfnc unsafe.Pointer, fnc DropFunc) {
-	if _, ok := dropFuncs[name]; ok {
-		panic("already registered")
+type PickupFunc = funcptr.Callback[func(who, it *Object, a3, a4 int) bool]
+
+func NewPickup(name string, fn func(who, it *Object, a3, a4 int) bool) *PickupFunc {
+	if fn == nil {
+		panic("nil pickup callback: " + name)
 	}
-	dropFuncs[name] = cfnc
-	objDrop.Register(cfnc, fnc)
+	return funcptr.New(name, fn)
 }
 
-type PickupFuncPtr struct {
-	Ptr unsafe.Pointer
-}
-
-func (p PickupFuncPtr) Get() PickupFunc {
-	if p.Ptr == nil {
-		return nil
-	}
-	return objPickup.Get(p.Ptr)
-}
-
-type PickupFunc func(who, it *Object, a3, a4 int) bool
-
-var objPickup = ccall.NewFuncs(func(cfnc unsafe.Pointer) PickupFunc {
-	return func(who, it *Object, a3, a4 int) bool {
-		return ccall.CallIntUPtr4(cfnc, uintptr(who.CObj()), uintptr(it.CObj()), uintptr(a3), uintptr(a4)) != 0
-	}
-})
-
-func RegisterObjectPickupC(name string, cfnc unsafe.Pointer) {
+func RegisterObjectPickup(name string, fnc *PickupFunc) {
 	if _, ok := pickupFuncs[name]; ok {
 		panic("already registered")
 	}
-	pickupFuncs[name] = cfnc
+	pickupFuncs[name] = fnc
 }
 
-func RegisterObjectPickup(name string, cfnc unsafe.Pointer, fnc PickupFunc) {
-	if _, ok := pickupFuncs[name]; ok {
-		panic("already registered")
+type XferFunc = funcptr.Callback[func(obj *Object, a2 unsafe.Pointer) int]
+
+func NewXfer(name string, fn func(obj *Object, a2 unsafe.Pointer) int) *XferFunc {
+	if fn == nil {
+		panic("nil xfer callback: " + name)
 	}
-	pickupFuncs[name] = cfnc
-	objPickup.Register(cfnc, fnc)
+	return funcptr.New(name, fn)
 }
 
-func RegisterObjectXfer(name string, fnc unsafe.Pointer) {
+func RegisterObjectXfer(name string, fnc *XferFunc) {
 	if _, ok := xferFuncs[name]; ok {
 		panic("already registered")
 	}

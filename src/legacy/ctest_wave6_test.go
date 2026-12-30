@@ -3,14 +3,15 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
 var (
 	ctestW6DrawCalls    int32
-	ctestW6BottleDrawCb = ccall.Register("ctest_w6_bottle_draw_cb", func(a *ccall.Args) ccall.Ret {
+	ctestW6BottleDrawCb = client.NewDrawFunc("ctest_w6_bottle_draw_cb", func(_ *noxrender.Viewport, _ *client.Drawable) int {
 		ctestW6DrawCalls++
-		return ccall.RetVoid()
+		return 0
 	})
 )
 
@@ -105,7 +106,7 @@ func ctestvar_dword_5d4594_1548476_w6() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1548476), 4
 }
 
-func ctest_w6_bottle_draw_cb_ptr() unsafe.Pointer { return ctestW6BottleDrawCb }
+func ctest_w6_bottle_draw_cb_ptr() unsafe.Pointer { return unsafe.Pointer(ctestW6BottleDrawCb) }
 func ctest_w6_reset_draw_calls()                  { ctestW6DrawCalls = 0 }
 func ctest_w6_get_draw_calls() int32              { return ctestW6DrawCalls }
 

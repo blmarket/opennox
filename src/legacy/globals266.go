@@ -94,7 +94,9 @@ func nox_xxx_strikeOgre_549220(p1 unsafe.Pointer) int32 {
 	v2 := float64(asMonsterDef(def).MeleeAttackRange112) + float64(obj1.Shape.Circle.R)
 	*memmap.PtrUint32(0x5D4594, 2491556) = 0
 	v5 := float32(v2 + float64(*memmap.PtrFloat32(0x587000, 287328)))
-	nox_xxx_unitsGetInCircle_517F90(v1, float32(v5), cptr_sub_549270, p1)
+	nox_xxx_unitsGetInCircle_517F90(v1, float32(v5), func(obj, data unsafe.Pointer) {
+		sub_549270(int32(uintptr(obj)), int32(uintptr(data)))
+	}, p1)
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2491556)))
 }
 
@@ -113,7 +115,9 @@ func nox_xxx_monsterPickMeleeTarget_549440(a3, a2 int32) int32 {
 	v5 := math.Float32bits(asMonsterDef(def).MeleeAttackRange112)
 	*memmap.PtrUint32(0x5D4594, 2491564) = 0
 	*memmap.PtrUint32(0x5D4594, 2491572) = v5
-	nox_xxx_getUnitsInRect_517C10(&a1, cptr_sub_5494C0, p3)
+	nox_xxx_getUnitsInRect_517C10(&a1, func(obj, data unsafe.Pointer) {
+		sub_5494C0((*float32)(obj), int32(uintptr(data)))
+	}, p3)
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2491564)))
 }
 
@@ -130,7 +134,9 @@ func nox_xxx_sendEquakeAfterGolem_549800(p1 unsafe.Pointer) int32 {
 	v2 := float64(asMonsterDef(def).MeleeAttackRange112) + float64(obj1.Shape.Circle.R)
 	*memmap.PtrUint32(0x5D4594, 2491576) = 0
 	v5 := float32(v2 + float64(*memmap.PtrFloat32(0x587000, 287328)))
-	nox_xxx_unitsGetInCircle_517F90(v1, float32(v5), cptr_nox_xxx_monsterAttackAreaDamage_549860, p1)
+	nox_xxx_unitsGetInCircle_517F90(v1, float32(v5), func(obj, data unsafe.Pointer) {
+		nox_xxx_monsterAttackAreaDamage_549860(int32(uintptr(obj)), data)
+	}, p1)
 	nox_xxx_earthquakeSend_4D9110(&v1.field_0, 30)
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2491576)))
 }
@@ -172,7 +178,9 @@ func nox_xxx_findObjectAtCursor_54AF40(a1p *nox_object_t) *nox_object_t {
 	a1a.field_4 = float32(float32(v2))
 	*memmap.PtrUint32(0x5D4594, 2491596) = 0
 	*memmap.PtrUint32(0x5D4594, 2491600) = 0
-	nox_xxx_unitsGetInCircle_517F90(&a1a, 100.0, cptr_nox_xxx_playerCursorScanFn_54AFB0, unsafe.Pointer(&a1a))
+	nox_xxx_unitsGetInCircle_517F90(&a1a, 100.0, func(obj, data unsafe.Pointer) {
+		nox_xxx_playerCursorScanFn_54AFB0(int32(uintptr(obj)), (*float32)(data))
+	}, unsafe.Pointer(&a1a))
 	return (*nox_object_t)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 2491596))))
 }
 
@@ -186,7 +194,9 @@ func sub_54E810(a1 int32, a2 *float2, a3 int32) int32 {
 	a3a[1] = 0
 	a3a[2] = a3
 	a3a[3] = int32(uintptr(unsafe.Pointer(a2)))
-	sub_517B70(a2, cptr_sub_54E850, unsafe.Pointer(&a3a[0]))
+	sub_517B70(a2, func(obj, data unsafe.Pointer) {
+		sub_54E850(int32(uintptr(obj)), int32(uintptr(data)))
+	}, unsafe.Pointer(&a3a[0]))
 	return a3a[1]
 }
 
@@ -201,7 +211,9 @@ func sub_54EF00(a3 *float32) int32 {
 	a1.field_4 = float32(float32(float64(y) - 15.0))
 	a1.field_8 = float32(float32(float64(x) + 15.0))
 	a1.field_C = float32(float32(float64(y) + 15.0))
-	nox_xxx_getUnitsInRect_517C10(&a1, cptr_sub_54EF60, p3)
+	nox_xxx_getUnitsInRect_517C10(&a1, func(obj, data unsafe.Pointer) {
+		sub_54EF60((*float32)(obj), (*float2)(data))
+	}, p3)
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2491708)))
 }
 
@@ -216,7 +228,9 @@ func sub_54FBF0(a3 int32) int32 {
 	v1 := float64(y) + 350.0
 	*memmap.PtrUint32(0x5D4594, 2491764) = 0
 	a1.field_C = float32(float32(v1))
-	nox_xxx_getUnitsInRect_517C10(&a1, cptr_nox_xxx_unitIsAttackReachable_54FC50, p3)
+	nox_xxx_getUnitsInRect_517C10(&a1, func(obj, data unsafe.Pointer) {
+		nox_xxx_unitIsAttackReachable_54FC50(int32(uintptr(obj)), int32(uintptr(data)))
+	}, p3)
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2491764)))
 }
 

@@ -1,7 +1,5 @@
 package legacy
 
-import "github.com/opennox/opennox/v1/internal/ccall"
-
 // Functions that set the tiles of the corners of the grids of the map generator (by their sides),
 // and use objects by their functions of uses, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
@@ -31,13 +29,13 @@ func nox_xxx_useByNetCode_53F8E0(a1, a2 int32) int32 {
 	if a2 == 0 {
 		return 1
 	}
-	fn := AsObjectP(intPtr(a2)).Use.Ptr
+	fn := AsObjectP(intPtr(a2)).Use
 	if fn == nil {
 		return 1
 	}
 	res := sub_419E60((*nox_object_t)(intPtr(a1)))
 	if res != 1 {
-		res = ccall.CallIntInt2(fn, int(a1), int(a2))
+		res = bool2int(fn.Func()(AsObjectP(intPtr(a1)), AsObjectP(intPtr(a2))))
 	}
 	return int32(res)
 }

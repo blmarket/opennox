@@ -23,4 +23,6 @@ func g334UpdateObelisk(a1 unsafe.Pointer) int32 {
 func g334GetRechargeRate(a1 *server.Object) int32 {
 	return nox_xxx_getRechargeRate_53C940(a1)
 }
-func g334Nullsub36Ptr() uint32 { return uint32(uintptr(cptr_nullsub_36)) }
+func g334Nullsub36Ptr() uint32 {
+	return uint32(uintptr(unsafe.Pointer(modifDamageFuncReplenishment)))
+}

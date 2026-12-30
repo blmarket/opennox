@@ -273,7 +273,7 @@ func nox_xxx_cliShowHelpGui_49C560() *uint32 {
 		v0 = 2
 	}
 	fname := (*int8)(*(*unsafe.Pointer)(memmap.PtrOff(0x587000, uintptr(164512+4*v0))))
-	res := nox_new_window_from_file(fname, cptr_nox_xxx_wnd_49C760)
+	res := nox_new_window_from_file(fname, winProc_nox_xxx_wnd_49C760)
 	dword_5d4594_1305680 = uint32(uintptr(unsafe.Pointer(res)))
 	result := (*uint32)(unsafe.Pointer(res))
 	if res != nil {
@@ -396,9 +396,9 @@ func nox_xxx_guiObjlistLoad_4530C0(a1 int32, a2 int32) int32 {
 	v14 := &v14Buf[0]
 
 	v2 := uint32(0)
-	w := nox_new_window_from_file(internCStr("objlst.wnd"), cptr_sub_4533D0)
+	w := nox_new_window_from_file(internCStr("objlst.wnd"), winProc_sub_4533D0)
 	dword_5d4594_1045468 = uint32(uintptr(unsafe.Pointer(w)))
-	nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(w)), cptr_sub_453350)
+	nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(w)), winDraw_sub_453350)
 	sub_46B120(w, (*nox_window)(intPtr(a1)))
 	nox_xxx_wnd_46B280(int32(uintptr(unsafe.Pointer(w))), a1)
 	lb := nox_xxx_wndGetChildByID_46B0C0(w, 1510)
@@ -751,8 +751,7 @@ func nox_thing_summon_effect_draw(a1 *int32, dr *nox_drawable) int32 {
 		alpha := int64((float64(gameFrame()) - float64(v16)) / float64(drawableEffectWords((*client.Drawable)(v2))[2]) * 255.0)
 		nox_client_drawSetAlpha_434580(uint8(alpha))
 		subDr := AsDrawableP(v2).UnionEffect().Field_108
-		fnPtr := AsDrawableP(intPtr(int32(subDr))).DrawFuncPtr
-		nox_go_call_draw_fn_277(fnPtr, a1, uint32(subDr))
+		callDrawableDraw(unsafe.Pointer(a1), AsDrawableP(intPtr(int32(subDr))))
 		nox_client_drawEnableAlpha_434560(0)
 		return 1
 	}
@@ -762,7 +761,7 @@ func nox_thing_summon_effect_draw(a1 *int32, dr *nox_drawable) int32 {
 }
 
 func sub_49C820() int32 {
-	w := nox_new_window_from_file(internCStr("conntype.wnd"), cptr_sub_49CA60)
+	w := nox_new_window_from_file(internCStr("conntype.wnd"), winProc_sub_49CA60)
 	dword_5d4594_1305684 = uint32(uintptr(unsafe.Pointer(w)))
 	sub_46B120(w, nil)
 	nox_xxx_wndShowModalMB_46A8C0(w)

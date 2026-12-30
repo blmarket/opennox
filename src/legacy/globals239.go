@@ -65,15 +65,8 @@ func sub_499520(a1 int32, a2 *orbEndpoints, a3 int16, a4, a5 int8) {
 	drawableEffectBytes((*client.Drawable)(q))[12] = uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), 182))
 	drawableEffectBytes((*client.Drawable)(q))[14] = uint8(a5)
 	drawableEffectBytes((*client.Drawable)(q))[13] = uint8(a5)
-	type drawableArc239 struct {
-		_            [464]byte
-		ClientUpdate uint32 // 116, 464
-		_            [40]byte
-		Angle508     uint16 // 127, 508
-	}
-	arc := (*drawableArc239)(q)
-	arc.ClientUpdate = uint32(uintptr(cptr_sub_4CA720))
-	arc.Angle508 = uint16(a3)
+	setDrawableClientUpdateRaw(AsDrawableP(q), clientUpdateFuncSub4CA720)
+	AsDrawableP(q).Field_127 = (AsDrawableP(q).Field_127 & 0xFFFF0000) | uint32(uint16(a3))
 	nox_xxx_sprite_45A110_drawable(dr)
 }
 

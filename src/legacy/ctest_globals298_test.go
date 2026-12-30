@@ -3,7 +3,7 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -13,42 +13,39 @@ var (
 	ctest298_stub94_last_a3  int32
 	ctest298_stub94_ret_str  = [8]uint16{'4', '2', 0}
 	ctest298_stub94_ret_mode int32
-	ctest298_stub94          = ccall.Register("ctest298_stub94", func(a *ccall.Args) ccall.Ret {
-		msg := a.Int32(1)
-		a3 := a.Int32(2)
+	ctest298_stub94          = gui.NewWindowProcFunc("ctest298_stub94", func(_ *gui.Window, ev uint32, a1, _ uintptr) uintptr {
+		msg := int32(ev)
+		a3 := int32(a1)
 		ctest298_stub94_calls++
 		ctest298_stub94_last_msg = msg
 		ctest298_stub94_last_a3 = a3
 		if ctest298_stub94_ret_mode == 1 && msg == 16413 {
-			return ccall.RetPtr(unsafe.Pointer(&ctest298_stub94_ret_str[0]))
+			return uintptr(unsafe.Pointer(&ctest298_stub94_ret_str[0]))
 		}
 		if ctest298_stub94_ret_mode == 2 && msg == 16406 {
-			return ccall.RetPtr(unsafe.Pointer(&ctest298_stub94_ret_str[0]))
+			return uintptr(unsafe.Pointer(&ctest298_stub94_ret_str[0]))
 		}
-		return ccall.RetInt32(0)
+		return 0
 	})
 
 	ctest298_pts      [128]int32
 	ctest298_cnt      int
-	ctest298_curve_cb = ccall.Register("ctest298_curve_cb", func(a *ccall.Args) ccall.Ret {
-		p0 := (*int2)(a.Ptr(0))
-		p1 := (*int2)(a.Ptr(1))
-		arg := a.Int32(2)
-		if ctest298_cnt+5 <= 128 {
-			ctest298_pts[ctest298_cnt] = p0.field_0
-			ctest298_cnt++
-			ctest298_pts[ctest298_cnt] = p0.field_4
-			ctest298_cnt++
-			ctest298_pts[ctest298_cnt] = p1.field_0
-			ctest298_cnt++
-			ctest298_pts[ctest298_cnt] = p1.field_4
-			ctest298_cnt++
-			ctest298_pts[ctest298_cnt] = arg
-			ctest298_cnt++
-		}
-		return ccall.RetVoid()
-	})
 )
+
+func ctest298CurveCb(p0, p1 *int2, arg int32) {
+	if ctest298_cnt+5 <= 128 {
+		ctest298_pts[ctest298_cnt] = p0.field_0
+		ctest298_cnt++
+		ctest298_pts[ctest298_cnt] = p0.field_4
+		ctest298_cnt++
+		ctest298_pts[ctest298_cnt] = p1.field_0
+		ctest298_cnt++
+		ctest298_pts[ctest298_cnt] = p1.field_4
+		ctest298_cnt++
+		ctest298_pts[ctest298_cnt] = arg
+		ctest298_cnt++
+	}
+}
 
 func ctest_sub_4BA670(a1, a2, a3, a4, a5 int32) {
 	sub_4BA670(a1, a2, a3, a4, a5)
@@ -58,7 +55,7 @@ func ctest_sub_4BEAD0(a1 *int2, a2 *int2, a3 *int2, a4 *int2, a5, a6 int32) {
 }
 func ctest_sub_4BEDE0_pts(a1 *int2, a2 *int2, a3 *int2, a4 *int2, a5 int32, a6 float32, a8 int32) []int32 {
 	ctest298_cnt = 0
-	sub_4BEDE0(a1, a2, a3, a4, a5, a6, int32(uintptr(ctest298_curve_cb)), a8)
+	sub_4BEDE0(a1, a2, a3, a4, a5, a6, ctest298CurveCb, a8)
 	out := make([]int32, ctest298_cnt)
 	copy(out, ctest298_pts[:ctest298_cnt])
 	return out
@@ -109,7 +106,7 @@ func ctest_sub_4BE120(a1 *server.Settings) int32 {
 func ctest_sub_4BF7E0(a1 *int2) int16 {
 	return sub_4BF7E0(a1)
 }
-func ctest_stub94_ptr() unsafe.Pointer { return ctest298_stub94 }
+func ctest_stub94_ptr() unsafe.Pointer { return unsafe.Pointer(ctest298_stub94) }
 func ctest_stub94_reset(mode int32) {
 	ctest298_stub94_calls = 0
 	ctest298_stub94_last_msg = 0

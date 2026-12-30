@@ -5,7 +5,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -62,7 +61,7 @@ func findBoltTarget(pos unsafe.Pointer, r float32, caster int32, trap bool) unsa
 }
 
 func boltDamage(dst unsafe.Pointer, owner int32, damage int32) {
-	ccall.CallIntInt5(AsObjectP(dst).Damage, int(uintptr(dst)), int(owner), 0, int(damage), 17)
+	callDamage(AsObjectP(dst).Damage, dst, intPtr(owner), nil, damage, 17)
 }
 
 func nox_xxx_spellEnergyBoltTick_52E850(p unsafe.Pointer) int32 {

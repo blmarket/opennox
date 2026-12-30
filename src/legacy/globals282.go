@@ -44,7 +44,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *nox_window, a2 int32, a3 *nox_window, a
 		} else {
 			v23 := loadStr282("GUIQuit.c:ReallyLoadMessage", `C:\NoxPost\src\client\Gui\guiquit.c`, 199)
 			v15 := loadStr282("SelChar.c:LoadLabel", `C:\NoxPost\src\client\Gui\guiquit.c`, 198)
-			nox_xxx_dialogMsgBoxCreate_449A10(nil, v15, v23, 56, cptr_sub_445B40, cptr_sub_445BA0)
+			nox_xxx_dialogMsgBoxCreate_449A10(nil, v15, v23, 56, func() { _ = sub_445B40() }, sub_445BA0)
 		}
 		clearFlag()
 		return 0
@@ -81,7 +81,7 @@ func nox_xxx_menuGameOnButton_445840(a1 *nox_window, a2 int32, a3 *nox_window, a
 		nox_xxx_wndClearCaptureMain_46ADE0(nox_wnd_quitMenu_825760)
 		v22 := loadStr282("GUIQuit.c:ReallyQuitMessage", `C:\NoxPost\src\client\Gui\guiquit.c`, 185)
 		v13 := loadStr282("GUIQuit.c:ReallyQuitTitle", `C:\NoxPost\src\client\Gui\guiquit.c`, 184)
-		nox_xxx_dialogMsgBoxCreate_449A10(nox_wnd_quitMenu_825760, v13, v22, 56, cptr_nox_xxx_quitDialogYes_445B20, cptr_nox_xxx_quitDialogNo_445B30)
+		nox_xxx_dialogMsgBoxCreate_449A10(nox_wnd_quitMenu_825760, v13, v22, 56, nox_xxx_quitDialogYes_445B20, func() { _ = nox_xxx_quitDialogNo_445B30() })
 		clearFlag()
 		return 0
 	case 9005:
@@ -213,12 +213,12 @@ func nox_xxx_guiServerPlayersLoad_456270(a1 *nox_window) int32 {
 		return 0
 	}
 	wndName := *(*(*int8))(memmap.PtrOff(0x587000, 129048+4*uintptr(v1)))
-	w := nox_go_new_wnd_282(wndName, cptr_sub_4567C0)
+	w := nox_go_new_wnd_282(wndName, winProc_sub_4567C0)
 	dword_5d4594_1045684 = uint32(uintptr(unsafe.Pointer(w)))
 	dword_5d4594_1045688 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 10507))))
 	dword_5d4594_1045692 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 10509))))
 	sub_46B120(w, a1)
-	nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045684))), (*[0]byte)(cptr_sub_456640))
+	nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045684))), winDraw_sub_456640)
 	nox_xxx_wndRetNULL_46A8A0()
 	nox_common_list_clear_425760((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)))
 	nox_common_list_clear_425760((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))

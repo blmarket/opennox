@@ -144,8 +144,7 @@ func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *nox_window) int32 {
 			v3 = memmap.Uint32(0x5D4594, 1090296+v2)
 			AsDrawableP(intPtr(int32(v3))).PosVec.Y = int(y + 15)
 			v3 = memmap.Uint32(0x5D4594, 1090296+v2)
-			fn := AsDrawableP(intPtr(int32(v3))).DrawFuncPtr
-			g303_call_draw_bottle(fn, memmap.PtrOff(0x5D4594, 1091908), uint32(v3))
+			callDrawableDraw(memmap.PtrOff(0x5D4594, 1091908), AsDrawableP(intPtr(int32(v3))))
 		}
 		nox_xxx_drawSetTextColor_434390(int(nox_color_white_2523948))
 		v9Buf, freeV9 := alloc.New([8]uint16{})

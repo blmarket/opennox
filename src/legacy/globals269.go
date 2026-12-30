@@ -7,7 +7,6 @@ import (
 
 	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -403,21 +402,21 @@ func nox_xxx_collide_548740() {
 		p1 := u32Ptr(u1)
 		v1 := uint32(i.obj2)
 		if v1 > 6 || v1 == 0 {
-			ccall.CallIntInt3(AsObjectP(p1).Collide, int(u1), int(v1), int(uintptr(unsafe.Pointer(&i.normal))))
+			AsObjectP(p1).CallCollideRaw(AsObjectP(u32Ptr(v1)), (*types.Pointf)(unsafe.Pointer(&i.normal)))
 			if i.obj2 != 0 {
 				nox_xxx_collide_4FDF90(int32(u1), int32(i.obj2))
 			}
 		}
 		v2 := uint32(i.obj2)
 		if v2 == 6 {
-			ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(u1), 0, 0, 2, 12)
+			callDamage(AsObjectP(p1).Damage, u32Ptr(u1), nil, nil, 2, 12)
 			nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p1))
 		} else if v2 != 0 {
 			p2 := u32Ptr(v2)
 			var v3 float2
 			v3.field_0 = -i.normal.field_0
 			v3.field_4 = -i.normal.field_4
-			ccall.CallIntInt3(AsObjectP(p2).Collide, int(v2), int(u1), int(uintptr(unsafe.Pointer(&v3))))
+			AsObjectP(p2).CallCollideRaw(AsObjectP(u32Ptr(u1)), (*types.Pointf)(unsafe.Pointer(&v3)))
 			nox_xxx_collide_4FDF90(int32(v2), int32(u1))
 			if uint8(AsObjectP(p1).ObjFlags)&8 != 0 {
 				nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(p2))
@@ -562,7 +561,7 @@ func sub_549270(a1, a2 int32) {
 			v12.field_C = float32(obj1.PosVec.Y)
 			if nox_xxx_mapTraceRay_535250(&v12, nil, nil, 5) != 0 {
 				def := unsafe.Pointer(asMonsterUpdate(v3).MonsterDef)
-				ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(p1), uintptr(p2), uintptr(p2), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+				callDamage(AsObjectP(p1).Damage, p1, p2, p2, int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 				def = unsafe.Pointer(asMonsterUpdate(v3).MonsterDef)
 				nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&obj2.PosVec)), (*nox_object_t)(p1), float32(asMonsterDef(def).MeleeAttackImpact120))
 				*memmap.PtrUint32(0x5D4594, 2491556) = 1
@@ -588,7 +587,7 @@ func nox_xxx_strikeMonsterDefault_549380(p1 unsafe.Pointer) int32 {
 			return 0
 		}
 		def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-		ccall.CallVoidUPtr5(AsObjectP(v3).Damage, uintptr(v3), uintptr(u1), uintptr(u1), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+		callDamage(AsObjectP(v3).Damage, v3, u32Ptr(u1), u32Ptr(u1), int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 		v9 := asMonsterUpdate(v2).MonsterDef.MeleeAttackImpact120
 		if float64(v9) > 0.0 {
 			nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&obj1.PosVec)), (*nox_object_t)(v3), float32(v9))
@@ -614,7 +613,7 @@ func nox_xxx_strikeScorpion_5495B0(p1 unsafe.Pointer) int32 {
 			return 0
 		}
 		def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-		ccall.CallVoidUPtr5(AsObjectP(v3).Damage, uintptr(v3), uintptr(u1), uintptr(u1), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+		callDamage(AsObjectP(v3).Damage, v3, u32Ptr(u1), u32Ptr(u1), int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 		v9 := asMonsterUpdate(v2).MonsterDef.MeleeAttackImpact120
 		if float64(v9) > 0.0 {
 			nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&obj1.PosVec)), (*nox_object_t)(v3), float32(v9))
@@ -657,7 +656,7 @@ func nox_xxx_strikeVileZombie_549700(p1 unsafe.Pointer) int32 {
 			return 0
 		}
 		def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-		ccall.CallVoidUPtr5(AsObjectP(v3).Damage, uintptr(v3), uintptr(u1), uintptr(u1), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+		callDamage(AsObjectP(v3).Damage, v3, u32Ptr(u1), u32Ptr(u1), int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 		v9 := asMonsterUpdate(v2).MonsterDef.MeleeAttackImpact120
 		if float64(v9) > 0.0 {
 			nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&obj1.PosVec)), (*nox_object_t)(v3), float32(v9))
@@ -686,7 +685,7 @@ func nox_xxx_monsterAttackAreaDamage_549860(a1 int32, p2 unsafe.Pointer) {
 			v7.field_C = float32(obj1.PosVec.Y)
 			if nox_xxx_mapTraceRay_535250(&v7, nil, nil, 5) != 0 {
 				def := unsafe.Pointer(asMonsterUpdate(v8).MonsterDef)
-				ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(p1), uintptr(p2), uintptr(p2), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+				callDamage(AsObjectP(p1).Damage, p1, p2, p2, int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 				if byte(obj1.ObjClass)&6 != 0 {
 					*memmap.PtrUint32(0x5D4594, 2491576) = 1
 				}
@@ -717,7 +716,7 @@ func nox_xxx_strikeWasp_549980(p1 unsafe.Pointer) int32 {
 		return 0
 	}
 	def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-	ccall.CallVoidUPtr5(AsObjectP(v3).Damage, uintptr(v3), uintptr(u1), uintptr(u1), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+	callDamage(AsObjectP(v3).Damage, v3, u32Ptr(u1), u32Ptr(u1), int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 	if sub_549690((*server.Object)(intPtr(int32(u1))), int32(uintptr(v3))) != 0 {
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(v3), internCStr("aifunc.c:PoisonedByWasp"), 0)
 	}
@@ -745,7 +744,7 @@ func nox_xxx_strikeGhost_549A60(p1 unsafe.Pointer) int32 {
 			return 0
 		}
 		def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-		ccall.CallVoidUPtr5(AsObjectP(v3).Damage, uintptr(v3), uintptr(u1), uintptr(u1), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+		callDamage(AsObjectP(v3).Damage, v3, u32Ptr(u1), u32Ptr(u1), int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 		v12 := asMonsterUpdate(v2).MonsterDef.MeleeAttackImpact120
 		if float64(v12) > 0.0 {
 			nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&obj1.PosVec)), (*nox_object_t)(v3), float32(v12))
@@ -789,7 +788,7 @@ func nox_xxx_strikeSpider_549BC0(p1 unsafe.Pointer) int32 {
 		return 0
 	}
 	def := unsafe.Pointer(asMonsterUpdate(v2).MonsterDef)
-	ccall.CallVoidUPtr5(AsObjectP(v3).Damage, uintptr(v3), uintptr(u1), uintptr(u1), uintptr(asMonsterDef(def).MeleeAttackDamage116), uintptr(asMonsterDef(def).MeleeAttackDamageType124))
+	callDamage(AsObjectP(v3).Damage, v3, u32Ptr(u1), u32Ptr(u1), int32(asMonsterDef(def).MeleeAttackDamage116), int32(asMonsterDef(def).MeleeAttackDamageType124))
 	v9 := asMonsterUpdate(v2).MonsterDef.MeleeAttackImpact120
 	if float64(v9) > 0.0 {
 		nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&obj1.PosVec)), (*nox_object_t)(v3), float32(v9))

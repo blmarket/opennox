@@ -264,7 +264,7 @@ func nox_xxx_mobActionMeleeAtt_532440(a1 int32) int8 {
 	v5 := v4.MeleeStrikeFunc236
 	if v5 != nil {
 		if uint32(asMonsterUpdate(v1).Field120_1) == v4.MeleeAttackFrame108 && asMonsterUpdate(v1).Field120_2 == 0 {
-			v7 := g330_call_melee_cb(v5, a1)
+			v7 := int32(v5.Func()(AsObjectP(p1)))
 			if v8 := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(p1)); v8 != nil {
 				if v7 != 0 {
 					nox_xxx_aud_501960(int32((*monsterSoundSet)(v8).melee_attack_hitting_sound), (*nox_object_t)(p1), 0, 0)

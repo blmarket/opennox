@@ -8,7 +8,6 @@ import (
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -46,9 +45,9 @@ func sub_4106A0(y int) unsafe.Pointer {
 	return GetServer().S().Walls.IndexByY(y).C()
 }
 
-func nox_xxx_wallForeachFn_410640(cfnc unsafe.Pointer, data unsafe.Pointer) {
+func nox_xxx_wallForeachFn_410640(fnc func(*server.Wall, unsafe.Pointer), data unsafe.Pointer) {
 	GetServer().S().Walls.EachWallXxx(func(it *server.Wall) bool {
-		ccall.CallVoidPtr2(cfnc, it.C(), data)
+		fnc(it, data)
 		return true
 	})
 }

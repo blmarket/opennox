@@ -85,16 +85,16 @@ func sub_43EDB0(a1 HSAMPLE) {
 	sample := (*AudioSample)(AIL_sample_user_data(a1))
 	if sample.Flag7 == 0 {
 		v := (*AudioVoice)(sample.Field1)
-		nox_go_call_fn_u32_284(uint32(uintptr(unsafe.Pointer(&v.field_284))), uint32(uintptr(sample.Field1)))
+		CallAudioFunc(v.field_284, sample.Field1)
 		sample.Flag7 = 1
 	}
 }
 
 func refillVoice(v *AudioVoice) {
-	arg := int32(uintptr(unsafe.Pointer(v)))
-	nox_go_call_vfn_int_284(uint32(uintptr(unsafe.Pointer(&v.field_276))), arg)
+	p := unsafe.Pointer(v)
+	CallAudioFunc(v.field_276, p)
 	if v.field_300 == 0 {
-		nox_go_call_vfn_int_284(uint32(uintptr(unsafe.Pointer(&v.field_280))), arg)
+		CallAudioFunc(v.field_280, p)
 	}
 }
 
@@ -428,10 +428,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		if (ud.Player.Field3680&3) == 0 && ud.Trade70 == nil && ud.DialogWith == nil {
 			v29 := nox_server_getObjectFromNetCode_4ECCB0(v28)
 			if v29 != nil {
-				v30 := uintptr(AsObjectP(unsafe.Pointer(v29)).Collide)
-				if v30 != 0 {
-					nox_go_call_collide_284(uint32(v30), int32(uintptr(unsafe.Pointer(v29))), int32(unit), 0)
-				}
+				AsObjectP(unsafe.Pointer(v29)).CallCollideRaw(AsObjectP(intPtr(int32(unit))), nil)
 			}
 		}
 		return 3

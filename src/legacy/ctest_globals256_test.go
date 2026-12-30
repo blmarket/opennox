@@ -95,7 +95,7 @@ func ctestvar_dword_5d4594_1096280() (unsafe.Pointer, int) {
 }
 
 func ctestfn_sub_466E20() unsafe.Pointer {
-	return cptr_sub_466E20
+	return unsafe.Pointer(winTooltip_sub_466E20)
 }
 
 func ctest_sub_4624D0(a1 int32) int32 {

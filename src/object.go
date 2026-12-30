@@ -841,7 +841,7 @@ func (obj *Object) CallUpdate() {
 
 func (obj *Object) CallXfer(a2 unsafe.Pointer) error {
 	switch obj.Xfer {
-	case unsafe.Pointer(legacy.Get_nox_xxx_XFerDefault_4F49A0()):
+	case legacy.Get_nox_xxx_XFerDefault_4F49A0():
 		return nox_xxx_XFerDefault4F49A0(cryptfile.Global(), obj.SObj(), a2)
 	}
 	return obj.SObj().CallXfer(a2)

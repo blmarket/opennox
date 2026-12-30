@@ -4,7 +4,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/interp"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the voices of the audio: the releases of the voices of the sounds, the takes of the
@@ -105,7 +104,7 @@ func sub_4BD720(a1 *nox_audio_channel_t) *nox_audio_voice_t {
 	sub_4BD7C0(v)
 	v.field_132 = a1
 	v.field_172 = a1.field_256
-	if ccall.CallIntPtr((*audioVoiceVtable)(a1.field_256).Init, unsafe.Pointer(v)) == 0 {
+	if CallAudioFunc((*audioVoiceVtable)(a1.field_256).Init, unsafe.Pointer(v)) == 0 {
 		return v
 	}
 	sub_4BD7A0(v)
@@ -126,7 +125,7 @@ func sub_4BDB40(a2 int32) int32 {
 	}
 	sub_486520((*interp.TimerGroup)(unsafe.Pointer(&v.field_16)))
 	sub_4BD840(v)
-	result := int32(ccall.CallIntInt((*audioVoiceVtable)(v.field_172).Start, int(a2)))
+	result := CallAudioFunc((*audioVoiceVtable)(v.field_172).Start, intPtr(a2))
 	if result == 0 {
 		v.field_124 |= 1
 	}

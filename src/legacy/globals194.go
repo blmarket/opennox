@@ -38,7 +38,7 @@ func nox_script_SetRoamFlagGroup_515CB0() int32 {
 	defer free()
 	*v4 = v0
 	g := nox_server_scriptGetGroup_57C0A0(v1)
-	nox_server_scriptExecuteFnForEachGroupObj_502670((*uint8)(g), 0, nox_group_fn_t(cptr_sub_515C80),
+	nox_server_scriptExecuteFnForEachGroupObj_502670((*uint8)(g), 0, nox_group_fn_t(unsafe.Pointer(groupObjFuncSub515C80)),
 		int32(uintptr(unsafe.Pointer(v4))))
 	return 0
 }

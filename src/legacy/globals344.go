@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -282,8 +283,12 @@ func nox_xxx_drop_4ED790(a1p, a2p *nox_object_t, a3 *float2) int32 {
 		AsObjectP(p2).ObjFlags = object.Flags(uint32(AsObjectP(p2).ObjFlags) | 0x40)
 		nox_xxx_unit_511810((*nox_object_t)(p2))
 	}
-	if v4 := AsObjectP(p2).Drop.Ptr; v4 != nil {
-		return g344_call_drop(uint32(uintptr(v4)), int32(uintptr(p1)), (*uint32)(p2), a3)
+	if fn := AsObjectP(p2).Drop; fn != nil {
+		var pos types.Pointf
+		if a3 != nil {
+			pos = *(*types.Pointf)(unsafe.Pointer(a3))
+		}
+		return bool2Cint(fn.Func()(AsObjectP(p1), AsObjectP(p2), pos))
 	}
 	return nox_xxx_dropDefault_4ED290(a1p, a2p, a3)
 }

@@ -287,7 +287,7 @@ func nox_xxx_collideBoom_4E9770(a1, a2 int32, a3 *float32) {
 		}
 		v9 := int32(memmap.Uint32(0x5D4594, 1567968))
 		v8 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-		g341_call_v5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(unsafe.Pointer(v8))), a1, v9, 7)
+		callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v8), intPtr(a1), v9, 7)
 		nox_xxx_sMakeScorch_537AF0((*float32)(unsafe.Pointer(&AsObjectP(p2).PosVec)), 0)
 	} else if a3 != nil {
 		nox_xxx_collideReflect_57B810(a3, int32(uintptr(unsafe.Pointer(&AsObjectP(p1).VelVec))))
@@ -337,7 +337,7 @@ func nox_xxx_fireballCollide_4E9AC0(a1, a2 int32) {
 		if a2 != 0 {
 			v11 := int32(b0 >> 1)
 			v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-			g341_call_v5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(unsafe.Pointer(v6))), a1, v11, 1)
+			callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v6), intPtr(a1), v11, 1)
 		}
 		v14 := uint32(*(*uint8)(v3))
 		v10 := int(v14 >> 1)
@@ -385,8 +385,8 @@ func nox_xxx_collideChest_4E9C40(a1 *uint32, a2 int32) {
 			return
 		}
 	}
-	if v6 := uintptr(uint32(uintptr(AsObjectP(p1).Death))); v6 != 0 {
-		g341_call_v1(uint32(v6), a1)
+	if v6 := AsObjectP(p1).Death; v6 != nil {
+		callDeath(v6, p1)
 	}
 	nox_xxx_chest_4EDF00(int32(uintptr(p1)), (*server.Object)(intPtr(a2)))
 	nox_xxx_dropAllItems_4EDA40(a1)

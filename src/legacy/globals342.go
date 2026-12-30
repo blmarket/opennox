@@ -34,7 +34,7 @@ func nox_xxx_collidePixie_4EA080(a1, a2 int32, a3 *float32) {
 					if v8&4 == 0 {
 						v15 := int32(*(*uint32)(v3))
 						v10 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-						g342_call_v5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(unsafe.Pointer(v10))), a1, v15, 11)
+						callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v10), intPtr(a1), v15, 11)
 						nox_xxx_aud_501960(96, (*nox_object_t)(p1), 0, 0)
 						nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 						return
@@ -50,7 +50,7 @@ func nox_xxx_collidePixie_4EA080(a1, a2 int32, a3 *float32) {
 					} else {
 						v15 := int32(*(*uint32)(v3))
 						v10 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-						g342_call_v5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(unsafe.Pointer(v10))), a1, v15, 11)
+						callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v10), intPtr(a1), v15, 11)
 						nox_xxx_aud_501960(96, (*nox_object_t)(p1), 0, 0)
 						nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 						return
@@ -85,7 +85,7 @@ func nox_xxx_collideWebbing_4EA380(a1, a2 int32) {
 	nox_xxx_aud_501960(351, (*nox_object_t)(p1), 0, 0)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 	v2 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-	if g342_call_i5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(unsafe.Pointer(v2))), a1, 0, 2) != 0 {
+	if callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v2), intPtr(a1), 0, 2) != 0 {
 		if byte(AsObjectP(p2).ObjClass)&6 != 0 {
 			nox_xxx_buffApplyTo_4FF380((*nox_object_t)(p2), 4, int16(4*uint16(s.TickRate())), 3)
 		}
@@ -436,7 +436,7 @@ func nox_xxx_collideChakram_4EAF00(a1, a2 int32, a3 *float32) {
 		nox_xxx_itemApplyAttackEffect_538840(a1, int32(uintptr(v11)), int32(uintptr(unsafe.Pointer(v22))))
 		nox_xxx_playerPreAttackEffects_538290(a2, int32(uintptr(v11)), a1, int32(uintptr(unsafe.Pointer(v22))))
 		dmg := int64(float64(v22.Damage) + math.Float64frombits(uint64(qword_581450_9544)))
-		g342_call_v5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(v11)), a1, int32(uint32(dmg)), 0)
+		callDamage(AsObjectP(p2).Damage, p2, v11, intPtr(a1), int32(uint32(dmg)), 0)
 		if uint32(AsObjectP(p2).ObjFlags)&0x8020 == 0 {
 			(*chakramUpdateData)(v4).LastHit = AsObjectP(p2)
 		}

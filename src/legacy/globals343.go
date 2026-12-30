@@ -87,7 +87,7 @@ func nox_xxx_collideArrow_4EB490(a1, a2 int32) {
 	v20 := int32(v21.DamageType)
 	v18 := int32(int64(float64(v21.Damage) + math.Float64frombits(uint64(qword_581450_9544))))
 	v13 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-	v14 := int8(g343_call_i5(uint32(uintptr(AsObjectP(p2).Damage)), a2, int32(uintptr(unsafe.Pointer(v13))), a1, v18, v20))
+	v14 := int8(callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v13), intPtr(a1), v18, v20))
 	if uint32(AsObjectP(p1).TypeInd) == memmap.Uint32(0x5D4594, 1568000) {
 		v15 := AsObjectP(p2).HealthData
 		if v15 != nil && v15.Cur == 0 {
@@ -372,7 +372,9 @@ func nox_xxx_collideAnkhQuest_4EBF40(a1, a2 int32) {
 		v12 := nox_xxx_newObjectByTypeID_4E3810((*int8)(unsafe.Pointer(csAnkh)))
 		freeAnkh()
 		if v12 != nil {
-			g343_call_v4(uint32(uintptr(AsObjectP(unsafe.Pointer(v12)).Pickup.Ptr)), a2, (*uint32)(unsafe.Pointer(v12)), 1, 0)
+			if fn := AsObjectP(unsafe.Pointer(v12)).Pickup; fn != nil {
+				fn.Func()(AsObjectP(intPtr(a2)), AsObjectP(unsafe.Pointer(v12)), 1, 0)
+			}
 		}
 		AsObjectP(p1).Field34 = s.Frame()
 		nox_xxx_aud_501960(1004, (*nox_object_t)(p1), 0, 0)

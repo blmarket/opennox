@@ -137,14 +137,14 @@ func nox_xxx_guiServerOptsLoad_457500() int32 {
 			v1 = 2
 		}
 		fname := *(**int8)(memmap.PtrOff(0x587000, uintptr(129760+4*v1)))
-		root := nox_new_window_from_file(fname, cptr_nox_xxx_guiServerOptionsProcPre_4585D0)
+		root := nox_new_window_from_file(fname, winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
 		rootI := int32(uintptr(unsafe.Pointer(root)))
 		dword_5d4594_1046492 = uint32(uintptr(unsafe.Pointer(root)))
 		nox_draw_setTabWidth_43FE20(100)
 		rootW := uint32(root.width)
 		nox_window_setPos_46A9B0(root, int(int32(nox_win_width)-int32(rootW)-10), 0)
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(rootI)), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProc_458590))
-		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(rootI)), (*[0]byte)(cptr_nox_xxx_windowServerOptionsDrawProc_458500))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(rootI)), winProc_nox_xxx_guiServerOptionsProc_458590)
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(rootI)), winDraw_nox_xxx_windowServerOptionsDrawProc_458500)
 		dword_5d4594_1046512 = nox_xxx_wndGetChildByID_46B0C0(root, 10101)
 		dword_5d4594_1046496 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, 10114))))
 		dword_5d4594_1046500 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, 10183))))
@@ -155,9 +155,9 @@ func nox_xxx_guiServerOptsLoad_457500() int32 {
 		dword_5d4594_1046520 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, 10135))))
 		dword_5d4594_1046536 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, 10153))))
 		v2 := nox_xxx_wndGetChildByID_46B0C0(root, 10331)
-		nox_gui_winSetFunc96_46B070(v2, cptr_nox_xxx_options_457AA0)
+		nox_gui_winSetFunc96_46B070(v2, winTooltip_nox_xxx_options_457AA0)
 		v3 := nox_xxx_wndGetChildByID_46B0C0(root, 10333)
-		nox_gui_winSetFunc96_46B070(v3, cptr_nox_xxx_options_457B00)
+		nox_gui_winSetFunc96_46B070(v3, winTooltip_nox_xxx_options_457B00)
 
 		w500 := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046500)))
 		w508 := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046508)))
@@ -167,12 +167,12 @@ func nox_xxx_guiServerOptsLoad_457500() int32 {
 		nox_xxx_wnd_46B280(int32(dword_5d4594_1046500), rootI)
 		nox_xxx_wnd_46B280(int32(dword_5d4594_1046504), rootI)
 		nox_xxx_wnd_46B280(int32(dword_5d4594_1046508), rootI)
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046524))), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProcPre_4585D0))
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046532))), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProcPre_4585D0))
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046536))), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProcPre_4585D0))
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046500))), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProcPre_4585D0))
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046504))), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProcPre_4585D0))
-		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046508))), (*[0]byte)(cptr_nox_xxx_guiServerOptionsProcPre_4585D0))
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046524))), winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046532))), winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046536))), winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046500))), winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046504))), winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
+		nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1046508))), winProc_nox_xxx_guiServerOptionsProcPre_4585D0)
 
 		*memmap.PtrUint32(0x5D4594, 1046352) = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr("UITabs1")))))
 		dword_5d4594_1046356 = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr("UITabs2")))))
@@ -467,7 +467,7 @@ func nox_xxx_guiServerOptionsProcPre_4585D0(a1 int32, a2 uint32, a3 int32, a4 in
 				v21 := v19 <= 2
 				if v20 >= 0 && v19 < 2 {
 					v22 := nox_strman_loadString_40F1D0(internCStr("NeedTeams"), nil, internCStr(guiservFile287), 1363)
-					nox_xxx_dialogMsgBoxCreate_449A10(root, (*uint16)(memmap.PtrOff(0x5D4594, 1046560)), v22, 56, cptr_sub_459150, nil)
+					nox_xxx_dialogMsgBoxCreate_449A10(root, (*uint16)(memmap.PtrOff(0x5D4594, 1046560)), v22, 56, func() { _ = sub_459150() }, nil)
 					sub_44A360(1)
 					return 1
 				}
@@ -1376,7 +1376,9 @@ func nox_xxx_updateUnits_51B100_D() {
 			v66.field_4 = float32(v65 - 42.5)
 			v66.field_8 = float32(v56 + 42.5)
 			v66.field_C = float32(v65 + 42.5)
-			nox_xxx_getUnitsInRect_517C10(&v66, cptr_sub_51B860, nil)
+			nox_xxx_getUnitsInRect_517C10(&v66, func(obj, _ unsafe.Pointer) {
+				_ = sub_51B860((*nox_object_t)(obj))
+			}, nil)
 		}
 	}
 }

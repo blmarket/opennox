@@ -21,7 +21,6 @@ import (
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/common/unit/ai"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 const (
@@ -141,8 +140,8 @@ type serverObjects struct {
 	lastScriptID    ObjectScriptID
 	PendingActions  []func()
 
-	XFerInvLight  unsafe.Pointer
-	DefaultPickup PickupFunc
+	XFerInvLight  *XferFunc
+	DefaultPickup func(who, it *Object, a3, a4 int) bool
 }
 
 func (s *serverObjects) init(h uintptr) {
@@ -663,16 +662,16 @@ type Object struct {
 	Field140      [32]uint32                 // 140, 560
 	Init          *InitFunc                  // 172, 688
 	InitData      unsafe.Pointer             // 173, 692
-	Collide       unsafe.Pointer             // 174, 696; func(*Object, *Object, int)
+	Collide       *CollideFunc               // 174, 696; func(*Object, *Object, *types.Pointf) int
 	CollideData   unsafe.Pointer             // 175, 700
-	Xfer          unsafe.Pointer             // 176, 704; func(*Object, int) int
-	Pickup        PickupFuncPtr              // 177, 708
-	Drop          DropFuncPtr                // 178, 712
-	Damage        unsafe.Pointer             // 179, 716; func(*Object, *Object, int, int, int) int
-	DamageSound   unsafe.Pointer             // 180, 720
-	Death         unsafe.Pointer             // 181, 724
+	Xfer          *XferFunc                  // 176, 704; func(*Object, unsafe.Pointer) int
+	Pickup        *PickupFunc                // 177, 708
+	Drop          *DropFunc                  // 178, 712
+	Damage        *DamageFunc                // 179, 716; func(*Object, *Object, *Object, int, object.DamageType) int
+	DamageSound   *DamageSoundFunc           // 180, 720
+	Death         *DeathFunc                 // 181, 724
 	DeathData     unsafe.Pointer             // 182, 728
-	Use           UseFuncPtr                 // 183, 732
+	Use           *UseFunc                   // 183, 732
 	UseData       UseDataPtr                 // 184, 736
 	Field185      uint32                     // 185, 740
 	Update        *UpdateFunc                // 186, 744; func(*Object)
@@ -1088,8 +1087,8 @@ func (obj *Object) UpdateDataObelisk() *ObeliskUpdateData {
 	return updateDataAs[ObeliskUpdateData](obj)
 }
 
-func (obj *Object) SetUse(cfnc unsafe.Pointer, data UseData) {
-	obj.Use.Ptr = cfnc
+func (obj *Object) SetUse(fnc *UseFunc, data UseData) {
+	obj.Use = fnc
 	obj.UseData.Set(data)
 }
 
@@ -1452,40 +1451,80 @@ func (obj *Object) CallUpdate() {
 	}
 }
 
+func (obj *Object) CallCollideRaw(obj2 *Object, pos *types.Pointf) int {
+	if obj.Collide != nil {
+		return obj.Collide.Func()(obj, obj2, pos)
+	}
+	return 0
+}
+
 func (obj *Object) CallCollide(a2, a3 int) {
 	if obj.Collide != nil {
-		ccall.CallVoidUPtr3(obj.Collide, uintptr(obj.CObj()), uintptr(a2), uintptr(a3))
+		obj.Collide.Func()(obj, (*Object)(unsafe.Pointer(uintptr(a2))), (*types.Pointf)(unsafe.Pointer(uintptr(a3))))
 	}
 }
 
-func (obj *Object) SetPickup(cfnc unsafe.Pointer) {
-	obj.Pickup.Ptr = cfnc
+func (obj *Object) SetPickup(fnc *PickupFunc) {
+	obj.Pickup = fnc
 }
 
 func (obj *Object) CallPickup(who *Object, a3, a4 int) bool {
-	if obj.Pickup.Ptr == nil {
+	if obj.Pickup == nil {
 		return obj.Server().Objs.DefaultPickup(who, obj, a3, a4)
 	}
-	return obj.Pickup.Get()(who, obj, a3, a4)
+	return obj.Pickup.Func()(who, obj, a3, a4)
 }
 
 func (obj *Object) CallDamage(who Obj, a3 Obj, dmg int, typ object.DamageType) bool {
 	if obj.Damage != nil {
-		return ccall.CallIntUPtr5(obj.Damage, uintptr(obj.CObj()), uintptr(toObjectC(who)), uintptr(toObjectC(a3)), uintptr(uint(dmg)), uintptr(typ)) != 0
+		return obj.Damage.Func()(obj, ToObject(who), ToObject(a3), dmg, typ) != 0
 	}
 	return false
 }
 
+func (obj *Object) CallDamageRaw(who, a3 *Object, dmg int, typ object.DamageType) int {
+	if obj.Damage != nil {
+		return obj.Damage.Func()(obj, who, a3, dmg, typ)
+	}
+	return 0
+}
+
+func (obj *Object) CallDamageSound(src *Object) int {
+	if obj.DamageSound != nil {
+		return obj.DamageSound.Func()(obj, src)
+	}
+	return 0
+}
+
+func (obj *Object) CallDeath() {
+	if obj.Death != nil {
+		obj.Death.Func()(obj)
+	}
+}
+
 func (obj *Object) CallDrop(it Obj, pos types.Pointf) bool {
-	fnc := obj.Drop.Get()
-	if fnc == nil {
+	if obj.Drop == nil {
 		return false
 	}
-	return fnc(obj, ToObject(it), pos)
+	return obj.Drop.Func()(obj, ToObject(it), pos)
+}
+
+func (obj *Object) CallUse(by *Object) bool {
+	if obj.Use == nil {
+		return false
+	}
+	return obj.Use.Func()(by, obj)
+}
+
+func (obj *Object) CallXferRaw(a2 unsafe.Pointer) int {
+	if obj.Xfer == nil {
+		return 0
+	}
+	return obj.Xfer.Func()(obj, a2)
 }
 
 func (obj *Object) CallXfer(a2 unsafe.Pointer) error {
-	if ccall.CallIntPtr2(obj.Xfer, obj.CObj(), a2) == 0 {
+	if obj.CallXferRaw(a2) == 0 {
 		return fmt.Errorf("xfer for %s failed", obj.String())
 	}
 	return nil

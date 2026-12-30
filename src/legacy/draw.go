@@ -8,7 +8,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 var (
@@ -368,16 +368,12 @@ func nox_video_inFadeTransition_44E0D0() int {
 	return Nox_video_inFadeTransition_44E0D0()
 }
 
-func nox_video_fadeInScreen_44DAB0(a1, a2 int32, fnc unsafe.Pointer) {
-	GetClient().R2().FadeInScreen(int(a1), a2 != 0, func() {
-		ccall.CallVoidVoid(fnc)
-	})
+func nox_video_fadeInScreen_44DAB0(a1, a2 int32, fnc func()) {
+	GetClient().R2().FadeInScreen(int(a1), a2 != 0, fnc)
 }
 
-func nox_video_fadeOutScreen_44DB30(a1, a2 int32, fnc unsafe.Pointer) {
-	GetClient().R2().FadeOutScreen(int(a1), a2 != 0, func() {
-		ccall.CallVoidVoid(fnc)
-	})
+func nox_video_fadeOutScreen_44DB30(a1, a2 int32, fnc func()) {
+	GetClient().R2().FadeOutScreen(int(a1), a2 != 0, fnc)
 }
 
 func sub_4B6720(a1 *int2, a2, a3 int32, a4 int8) {
@@ -411,23 +407,57 @@ func Sub_499F60(p int, pos image.Point, a4 int, a5, a6, a7, a8, a9 int, a10 int)
 	sub_499F60(int32(p), int32(pos.X), int32(pos.Y), int16(a4), int8(a5), int8(a6), int8(a7), int8(a8), int8(a9), int32(a10))
 }
 
+type (
+	tileDrawFunc           = funcptr.Callback[func(p *int2, img, id uint32)]
+	tileEdgeDrawFunc       = funcptr.Callback[func(a1, a2 int32) int32]
+	screenParticleDrawFunc = funcptr.Callback[func(vp *noxrender.Viewport, p *nox_screenParticle) int32]
+)
+
+var (
+	drawFunc480250 = funcptr.New("sub_480250", func(a1 *uint8, a2 *uint16) *uint16 {
+		return sub_480250(a1, a2)
+	})
+	drawFunc480220 = funcptr.New("sub_480220", func(a1, a2 *uint8) *uint8 {
+		return sub_480220(a1, a2)
+	})
+	tileDrawFuncTex = funcptr.New("nox_xxx_tileDraw_4815E0", func(p *int2, img, _ uint32) {
+		_ = nox_xxx_tileDraw_4815E0(p, (*nox_video_bag_image_t)(u32Ptr(img)))
+	})
+	tileDrawFuncFlat = funcptr.New("sub_481770", func(p *int2, img, id uint32) {
+		_ = sub_481770(p, int32(img), uint16(id))
+	})
+	tileEdgeDrawFuncTex = funcptr.New("nox_xxx_drawTexEdgesProbably_481900", func(a1, a2 int32) int32 {
+		return int32(nox_xxx_drawTexEdgesProbably_481900((*int2)(intPtr(a1)), (*tileEdgeRef)(intPtr(a2))))
+	})
+	tileEdgeDrawFuncNull = funcptr.New("nullsub_8", func(a1, a2 int32) int32 {
+		return nullsub_8(a1, a2)
+	})
+	screenParticleDrawFunc489700 *screenParticleDrawFunc
+)
+
+func init() {
+	screenParticleDrawFunc489700 = funcptr.New("nox_client_screenParticleDraw_489700", func(vp *noxrender.Viewport, p *nox_screenParticle) int32 {
+		return nox_client_screenParticleDraw_489700(vp, p)
+	})
+}
+
 func Get_sub_480250() unsafe.Pointer {
-	return cptr_sub_480250
+	return unsafe.Pointer(drawFunc480250)
 }
 func Get_sub_480220() unsafe.Pointer {
-	return cptr_sub_480220
+	return unsafe.Pointer(drawFunc480220)
 }
 func Get_nox_xxx_tileDraw_4815E0() unsafe.Pointer {
-	return cptr_nox_xxx_tileDraw_4815E0
+	return unsafe.Pointer(tileDrawFuncTex)
 }
 func Get_nox_xxx_drawTexEdgesProbably_481900() unsafe.Pointer {
-	return cptr_nox_xxx_drawTexEdgesProbably_481900
+	return unsafe.Pointer(tileEdgeDrawFuncTex)
 }
 func Get_sub_481770() unsafe.Pointer {
-	return cptr_sub_481770
+	return unsafe.Pointer(tileDrawFuncFlat)
 }
 func Get_nullsub_8() unsafe.Pointer {
-	return cptr_nullsub_8
+	return unsafe.Pointer(tileEdgeDrawFuncNull)
 }
 func Sub_435120(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	sub_435120((*paletteRGBXGame12)(a1), (*paletteRGBGame12)(a2))

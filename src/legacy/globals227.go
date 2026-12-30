@@ -16,7 +16,7 @@ func sub_456070() int32 {
 	// selected ones (at 1045648). Returns 1, or 0 of no window.
 	if dword_5d4594_1045636 == 0 {
 		dword_5d4594_1045636 = uint32(uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("gui_fb.wnd"), nil))))
-		nox_window_set_all_funcs_go(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045636)))), nil, cptr_sub_4560D0, nil)
+		nox_window_set_all_funcs_go(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045636)))), nil, winDraw_sub_4560D0, nil)
 		if dword_5d4594_1045636 == 0 {
 			return 0
 		}
@@ -29,7 +29,7 @@ func sub_456070() int32 {
 func sub_49B3E0() int32 {
 	// Inits the window of the end of the games (at 1303452): loads it (of its proc), hides it, and
 	// clears the flag 8 of it and of its children. Returns 1, or 0 of no window.
-	result := nox_new_window_from_file(internCStr("GGOver.wnd"), cptr_sub_49B420)
+	result := nox_new_window_from_file(internCStr("GGOver.wnd"), winProc_sub_49B420)
 	dword_5d4594_1303452 = uint32(uintptr(unsafe.Pointer(result)))
 	if result == nil {
 		return 0
@@ -44,7 +44,7 @@ func sub_48D000_initGuiKick() int32 {
 	// children 4320, at 1197316, and 4321, at 1197320), centers it on the width of the screen (of
 	// its width at 8, signed; at its offset y at 20), hides it, and clears the counts of the lists
 	// (at 1197324 to 1197336). Returns 1, or 0 of no window.
-	v0 := nox_new_window_from_file(internCStr("GuiKick.wnd"), cptr_nox_xxx_guiKick_48D0A0)
+	v0 := nox_new_window_from_file(internCStr("GuiKick.wnd"), winProc_nox_xxx_guiKick_48D0A0)
 	dword_5d4594_1197312 = uint32(uintptr(unsafe.Pointer(v0)))
 	if v0 == nil {
 		return 0

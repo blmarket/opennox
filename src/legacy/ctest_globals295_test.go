@@ -3,16 +3,15 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 var (
 	c295_hit_count int32
 	c295_last_arg  int32
-	c295_hit_cb    = ccall.Register("c295_hit_cb", func(a *ccall.Args) ccall.Ret {
+	c295_hit_cb    = funcptr.New("c295_hit_cb", func(_ int32, arg uint32) {
 		c295_hit_count++
-		c295_last_arg = int32(a.Uint32(1))
-		return ccall.RetVoid()
+		c295_last_arg = int32(arg)
 	})
 )
 
@@ -68,7 +67,7 @@ func ctestvar295_2386564() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_2386564), 4
 }
 
-func ctest295_cbAddr() uint32 { return uint32(uintptr(c295_hit_cb)) }
+func ctest295_cbAddr() uint32 { return uint32(uintptr(unsafe.Pointer(c295_hit_cb))) }
 func ctest295_resetHits() {
 	c295_hit_count = 0
 	c295_last_arg = 0

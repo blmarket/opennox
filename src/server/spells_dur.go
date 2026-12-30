@@ -9,7 +9,28 @@ import (
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
+
+type DurSpellFn = func(sp *DurSpell) int
+type DurSpellFunc = funcptr.Callback[DurSpellFn]
+
+func NewDurSpellFunc(name string, fn DurSpellFn) *DurSpellFunc {
+	if fn == nil {
+		panic("nil dur spell callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type DurSpellDestroyFn = func(sp *DurSpell)
+type DurSpellDestroyFunc = funcptr.Callback[DurSpellDestroyFn]
+
+func NewDurSpellDestroyFunc(name string, fn DurSpellDestroyFn) *DurSpellDestroyFunc {
+	if fn == nil {
+		panic("nil dur spell destroy callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
 
 type DurSpell struct {
 	ID       uint16         // 0, 0
@@ -34,17 +55,37 @@ type DurSpell struct {
 	Field80  uint32         // 20, 80
 	Field84  uint32         // 21, 84
 	Flags88  uint32         // 22, 88
-	Create   unsafe.Pointer // 23, 92
-	Update   unsafe.Pointer // 24, 96
-	Destroy  unsafe.Pointer // 25, 100
-	Sub104   *DurSpell      // 26, 104
-	Sub108   *DurSpell      // 27, 108
-	Prev     *DurSpell      // 28, 112
-	Next     *DurSpell      // 29, 116
+	Create   *DurSpellFunc        // 23, 92
+	Update   *DurSpellFunc        // 24, 96
+	Destroy  *DurSpellDestroyFunc // 25, 100
+	Sub104   *DurSpell            // 26, 104
+	Sub108   *DurSpell            // 27, 108
+	Prev     *DurSpell            // 28, 112
+	Next     *DurSpell            // 29, 116
 }
 
 func (sp *DurSpell) C() unsafe.Pointer {
 	return unsafe.Pointer(sp)
+}
+
+func (sp *DurSpell) CallCreate() int {
+	if sp.Create == nil {
+		return 0
+	}
+	return sp.Create.Func()(sp)
+}
+
+func (sp *DurSpell) CallUpdate() int {
+	if sp.Update == nil {
+		return 0
+	}
+	return sp.Update.Func()(sp)
+}
+
+func (sp *DurSpell) CallDestroy() {
+	if sp.Destroy != nil {
+		sp.Destroy.Func()(sp)
+	}
 }
 
 type SpellsDuration struct {

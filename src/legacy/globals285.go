@@ -582,12 +582,12 @@ func sub_5100C0_trade(a1 *server.Object, a2 *server.TradeSession, a3 int32) {
 	} else {
 		v13obj = v6obj
 	}
-	v14 := uintptr(v13obj.Pickup.Ptr)
-	if (uint32(v13obj.Class())&0x110) != 0 || v14 == 0 {
+	fn := v13obj.Pickup
+	if (uint32(v13obj.Class())&0x110) != 0 || fn == nil {
 		nox_xxx_inventoryPutImpl_4F3070(asObjectC(a1), asObjectC(v13obj), 1)
 		nox_xxx_aud_501960(307, asObjectC(a1), 2, int32(a1.NetCode))
 	} else {
-		nox_go_call_pickup_285(uint32(v14), v3, (*uint32)(unsafe.Pointer(v13obj)), 1, 1)
+		fn.Func()(a1, v13obj, 1, 1)
 	}
 	sub_510320(v6obj, a2)
 	if sub_510540(v6obj) != 0 {
@@ -672,9 +672,8 @@ func sub_510640_trade(a1 *server.Object, a2 *server.TradeSession, a3 int32, a4 *
 		} else {
 			v12obj = v7obj
 		}
-		v13 := uintptr(v12obj.Pickup.Ptr)
-		if v13 != 0 {
-			nox_go_call_pickup_285(uint32(v13), v4, (*uint32)(unsafe.Pointer(v12obj)), 1, 1)
+		if fn := v12obj.Pickup; fn != nil {
+			fn.Func()(a1, v12obj, 1, 1)
 		} else {
 			nox_xxx_inventoryPutImpl_4F3070(asObjectC(a1), asObjectC(v12obj), 1)
 		}
@@ -846,7 +845,7 @@ func nox_xxx_guiDrawRank_46E870() int32 {
 	dword_5d4594_1090040 = uint32(v14)
 	dword_5d4594_1090044 = uint32(439 - v0)
 	dword_5d4594_1090048 = nox_window_new(nil, 1560, 0, int32(v0+40), 1, 1, nil)
-	nox_window_set_all_funcs(dword_5d4594_1090048, (*[0]byte)(cptr_sub_46F060), (*[0]byte)(cptr_sub_46F080), nil)
+	nox_window_set_all_funcs(dword_5d4594_1090048, winProc_sub_46F060, winDraw_sub_46F080, nil)
 	dd48 := &dword_5d4594_1090048.draw_data
 	dd48.bg_color = 0x80000000
 	dd48.en_color = 0x80000000
@@ -885,7 +884,7 @@ func nox_xxx_guiDrawRank_46E870() int32 {
 		*memmap.PtrUint32(0x5D4594, 1090084+4*v17) = uint32(uintptr(unsafe.Pointer(v28)))
 		v29w := nox_gui_newScrollListBox_4A4310(v21, 1088, int32(c0+c1+c2+c3), int32(v20), int32(c4), hBox, (*nox_window_data)(draw.C()), (*nox_scrollListBox_data)(unsafe.Pointer(opts)))
 		*memmap.PtrUint32(0x5D4594, 1090092+4*v17) = uint32(uintptr(unsafe.Pointer(v29w)))
-		nox_xxx_wndSetProc_46B2C0(v21, (*[0]byte)(cptr_nox_xxx_Proc_46F070))
+		nox_xxx_wndSetProc_46B2C0(v21, winProc_nox_xxx_Proc_46F070)
 		sub_46B120(v24, v21)
 		sub_46B120(v26, v21)
 		sub_46B120(v27w, v21)

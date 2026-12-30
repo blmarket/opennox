@@ -9,11 +9,11 @@ import (
 )
 
 func init() {
-	client.RegisterThingParse("LIGHTDIRECTION", wrapClientThingFuncC(cptr_nox_parse_thing_light_dir))
-	client.RegisterThingParse("LIGHTPENUMBRA", wrapClientThingFuncC(cptr_nox_parse_thing_light_penumbra))
-	client.RegisterThingParse("CLIENTUPDATE", wrapClientThingFuncC(cptr_nox_parse_thing_client_update))
-	client.RegisterThingParse("PRETTYIMAGE", wrapClientThingFuncC(cptr_nox_parse_thing_pretty_image))
-	client.ThingDrawDefault = cptr_nox_thing_debug_draw
+	client.RegisterThingParse("LIGHTDIRECTION", wrapClientThingFunc(nox_parse_thing_light_dir))
+	client.RegisterThingParse("LIGHTPENUMBRA", wrapClientThingFunc(nox_parse_thing_light_penumbra))
+	client.RegisterThingParse("CLIENTUPDATE", wrapClientThingFunc(nox_parse_thing_client_update))
+	client.RegisterThingParse("PRETTYIMAGE", wrapClientThingFunc(nox_parse_thing_pretty_image))
+	client.ThingDrawDefault = drawFuncDebug
 }
 
 func nox_xxx_getTTByNameSpriteMB_44CFC0(cstr *int8) int {
@@ -74,10 +74,10 @@ func nox_drawable_link_thing(a1c *nox_drawable, i int) int {
 	return GetClient().Cli().DrawableLinkThing(asDrawable(a1c), i)
 }
 
-func wrapClientThingFuncC(fnc unsafe.Pointer) client.ThingFieldFunc {
+func wrapClientThingFunc(fnc func(obj *nox_thing, f *nox_memfile, attr *int8) bool) client.ThingFieldFunc {
 	return func(typ *client.ObjectType, f *binfile.MemFile, str string, buf []byte) error {
 		StrNCopyBytes(buf, str)
-		if !go_nox_drawable_call_parse_func((*[0]byte)(fnc), (*nox_thing)(typ.C()), (*nox_memfile)(f.C()), unsafe.Pointer(&buf[0])) {
+		if !fnc((*nox_thing)(typ.C()), (*nox_memfile)(f.C()), (*int8)(unsafe.Pointer(&buf[0]))) {
 			return fmt.Errorf("failed to parse %q", str)
 		}
 		return nil

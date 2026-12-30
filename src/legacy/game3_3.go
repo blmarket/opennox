@@ -4,7 +4,6 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -152,7 +151,9 @@ func nox_xxx_collidePentagram_4EAB20(a1 int32) int32 {
 
 func nox_xxx_collideSign_4EAB40(a1, a2 int32) {
 	if a2 != 0 && AsObjectP(intPtr(a2)).ObjClass&4 != 0 {
-		ccall.CallVoidInt2(AsObjectP(intPtr(a1)).Use.Ptr, int(a2), int(a1))
+		if fn := AsObjectP(intPtr(a1)).Use; fn != nil {
+			fn.Func()(AsObjectP(intPtr(a2)), AsObjectP(intPtr(a1)))
+		}
 	}
 }
 

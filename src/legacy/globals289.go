@@ -355,7 +355,7 @@ func sub_4627F0(a1 *uint32) int32 {
 		v17 := (*float32)(unsafe.Pointer(nox_xxx_equipClothFindDefByTT_413270(int32(v15.TypeIDVal))))
 		v18 := 1.0
 		v19 := pickupData(v15).Modifiers[0]
-		if v19 != nil && v19.Defend76.Fnc == cptr_sub_4E0370 {
+		if v19 != nil && v19.Defend76.Fnc == modifDefendFuncArmorMultiplier {
 			v18 = float64(v19.Defend76.Valf)
 		}
 		v65 := float32(v18*float64((*server.Modifier)(unsafe.Pointer(v17)).DamageCoeffOrArmor64)*1000.0 + 0.5)
@@ -398,7 +398,7 @@ func sub_4627F0(a1 *uint32) int32 {
 		v71 := float32(sub_4626C0((*client.Drawable)(intPtr(int32(dword_5d4594_1063116)))))
 		v72 := float32(sub_462700((*client.Drawable)(intPtr(int32(dword_5d4594_1063116)))))
 		v27 := pMod.Modifiers[0]
-		if v27 != nil && v27.Attack40.Fnc == cptr_nox_xxx_effectDamageMultiplier_4E04C0 {
+		if v27 != nil && v27.Attack40.Fnc == modifDamageFuncDamageMultiplier {
 			v69 = v27.Attack40.Valf
 		}
 		v28 := float64(nox_xxx_calcBoltDamage_4EF1E0(int32(AsPlayerP(unsafe.Pointer(pPlr)).Info().Field2239()), (*server.Modifier)(unsafe.Pointer(v26))))
@@ -949,7 +949,7 @@ func sub_464BD0(a1 int32, a2 int32, a3 uint32) int32 {
 					v53 := int32(drag.TypeIDVal)
 					v52 := int32(drag.NetCode32)
 					v50 := nox_strman_loadString_40F1D0(internCStr("DropLabel"), nil, internCStr(guiinvFile289), 4148)
-					nox_gui_itemAmountDialog_4C0430(v50, v58.field_0, v58.field_4, v52, v53, v49, int32(v48+1), 0, cptr_sub_465CD0, nil)
+					nox_gui_itemAmountDialog_4C0430(v50, v58.field_0, v58.field_4, v52, v53, v49, int32(v48+1), 0, unsafe.Pointer(itemAmountFuncSub465CD0), nil)
 				} else if sub_4C12C0() == 0 {
 					nox_xxx_clientDrop_465BE0(&v57)
 				}

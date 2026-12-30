@@ -3,27 +3,29 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/types"
+
+	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/server"
 )
 
 var (
-	push367Cb = ccall.Register("push367", func(a *ccall.Args) ccall.Ret {
-		out := unsafe.Slice((*uint32)(a.Ptr(2)), 2)
-		out[0] = a.Uint32(0)
-		out[1] = a.Uint32(1)
-		return ccall.RetVoid()
+	push367Cb = funcptr.New("push367", func(unit int32, distBits uint32, ctx int32) {
+		out := unsafe.Slice((*uint32)(intPtr(ctx)), 2)
+		out[0] = uint32(unit)
+		out[1] = distBits
 	})
-	drop367Cb = ccall.Register("drop367", func(a *ccall.Args) ccall.Ret {
-		item := unsafe.Slice((*uint32)(a.Ptr(1)), 5)
-		item[4] &^= 0x100
-		return ccall.RetInt32(1)
+	drop367Func = server.NewDrop("drop367", func(_, item *server.Object, _ types.Pointf) bool {
+		item.ObjFlags &^= 0x100
+		return true
 	})
 )
 
 func glyph367() unsafe.Pointer { return unsafe.Pointer(&dword_5d4594_2487712) }
-func dropAddr367() uint32      { return uint32(uintptr(drop367Cb)) }
-func pushAddr367() uint32      { return uint32(uintptr(push367Cb)) }
+func dropFunc367() *server.DropFunc {
+	return drop367Func
+}
+func pushAddr367() uint32      { return uint32(uintptr(unsafe.Pointer(push367Cb))) }
 func push367(obj int32, args *radialPush) {
 	nox_xxx_unitPushAroundFn_52E0E0(obj, args)
 }

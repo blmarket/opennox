@@ -19,11 +19,11 @@ func ctestvar_dword_5d4594_1319248() (unsafe.Pointer, int) {
 }
 
 func ctestfn_sub_479690() unsafe.Pointer {
-	return cptr_sub_479690
+	return unsafe.Pointer(itemAmountFuncSub479690)
 }
 
 func ctestfn_sub_479680() unsafe.Pointer {
-	return cptr_sub_479680
+	return unsafe.Pointer(itemAmountFuncSub479680)
 }
 
 func ctest_nox_xxx_clientEnumHover_476FA0() {

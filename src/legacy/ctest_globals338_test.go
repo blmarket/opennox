@@ -3,16 +3,15 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 var (
 	g338DeathCalls int32
-	g338DeathCb    = ccall.Register("g338_death_cb", func(a *ccall.Args) ccall.Ret {
+	g338DeathCb    = server.NewMonsterDefFunc("g338_death_cb", func(_ *server.Object) int {
 		g338DeathCalls++
-		return ccall.RetVoid()
+		return 0
 	})
 )
 
@@ -41,7 +40,7 @@ func g338CreateReleasedSoul(a1 *server.Object) {
 	nox_xxx_createReleasedSoul_544E60(a1)
 }
 
-func g338DeathCbPtr() uint32   { return uint32(uintptr(g338DeathCb)) }
+func g338DeathCbPtr() uint32   { return uint32(uintptr(unsafe.Pointer(g338DeathCb))) }
 func g338ResetDeath()          { g338DeathCalls = 0 }
 func g338GetDeathCalls() int32 { return g338DeathCalls }
 func g338Set3835356(v uint32)  { dword_5d4594_3835356 = v }

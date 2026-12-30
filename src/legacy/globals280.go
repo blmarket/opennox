@@ -400,13 +400,13 @@ func nox_script_OblivionGive_516890() int32 {
 
 func sub_4C09D0() int32 {
 	fn, freeFn := alloc.CString("Trade.wnd")
-	v0 := nox_go_new_wnd_280((*int8)(unsafe.Pointer(fn)), cptr_sub_4C0C90)
+	v0 := nox_go_new_wnd_280((*int8)(unsafe.Pointer(fn)), winProc_sub_4C0C90)
 	freeFn()
 	dword_5d4594_1320940 = uint32(uintptr(unsafe.Pointer(v0)))
 	if v0 == nil {
 		return 0
 	}
-	nox_window_set_all_funcs(v0, (*[0]byte)(cptr_sub_4C0630), (*[0]byte)(cptr_sub_4C0D00), nil)
+	nox_window_set_all_funcs(v0, winProc_sub_4C0630, winDraw_sub_4C0D00, nil)
 
 	setTip := func(w *nox_window, key string, line int) {
 		k, freeK := alloc.CString(key)
@@ -417,8 +417,8 @@ func sub_4C09D0() int32 {
 	setTip(v0, "TradeMain", 692)
 	setTip(nox_xxx_wndGetChildByID_46B0C0(v0, 3702), "TradePlayerName", 695)
 	setTip(nox_xxx_wndGetChildByID_46B0C0(v0, 3703), "TradeVendorName", 698)
-	nox_gui_winSetFunc96_46B070(nox_xxx_wndGetChildByID_46B0C0(v0, 3704), cptr_sub_4C1120)
-	nox_gui_winSetFunc96_46B070(nox_xxx_wndGetChildByID_46B0C0(v0, 3705), cptr_sub_4C1120)
+	nox_gui_winSetFunc96_46B070(nox_xxx_wndGetChildByID_46B0C0(v0, 3704), winTooltip_sub_4C1120)
+	nox_gui_winSetFunc96_46B070(nox_xxx_wndGetChildByID_46B0C0(v0, 3705), winTooltip_sub_4C1120)
 	setTip(nox_xxx_wndGetChildByID_46B0C0(v0, 3708), "TradePlayerAccept", 709)
 	setTip(nox_xxx_wndGetChildByID_46B0C0(v0, 3709), "TradeVendorAccept", 712)
 	setTip(nox_xxx_wndGetChildByID_46B0C0(v0, 3710), "TradeCancel", 715)
@@ -559,7 +559,7 @@ func sub_4C3620() *int8 {
 
 func sub_4C3760() int32 {
 	fn, freeFn := alloc.CString("InputCfg.wnd")
-	w := nox_go_new_wnd_280((*int8)(unsafe.Pointer(fn)), cptr_sub_4C3A90)
+	w := nox_go_new_wnd_280((*int8)(unsafe.Pointer(fn)), winProc_sub_4C3A90)
 	freeFn()
 	dword_5d4594_1321228 = uint32(uintptr(unsafe.Pointer(w)))
 	if w == nil {
@@ -577,15 +577,15 @@ func sub_4C3760() int32 {
 	(*nox_window)(unsafe.Pointer(uintptr(v1.Up))).id = 921
 	(*nox_window)(unsafe.Pointer(uintptr(v1.Down))).id = 922
 	(*nox_window)(unsafe.Pointer(uintptr(v1.Slider))).id = 920
-	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(w36))), (*[0]byte)(cptr_sub_4C3CD0))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(w36))), winProc_sub_4C3CD0)
 	sub_46B120(dword_5d4594_1321240, dword_5d4594_1321236)
 	sub_46B120(dword_5d4594_1321244, dword_5d4594_1321236)
 	sub_46B120(dword_5d4594_1321248, dword_5d4594_1321236)
 	w40 := int32(uintptr(unsafe.Pointer(dword_5d4594_1321240)))
 	w44 := int32(uintptr(unsafe.Pointer(dword_5d4594_1321244)))
 	w48 := int32(uintptr(unsafe.Pointer(dword_5d4594_1321248)))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(w44)), (*[0]byte)(cptr_sub_4C3A60))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(w48)), (*[0]byte)(cptr_sub_4C3A60))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(w44)), winProc_sub_4C3A60)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(w48)), winProc_sub_4C3A60)
 	v2 := int32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 921))))
 	nox_go_window_call_94_280((*nox_window)(intPtr(w40)), 16408, v2, 0)
 	nox_go_window_call_94_280((*nox_window)(intPtr(w44)), 16408, v2, 0)
@@ -607,8 +607,8 @@ func sub_4C3760() int32 {
 	w32p := uintptr(unsafe.Pointer(w32))
 	dword_5d4594_1321232 = uint32(w32p)
 	sub_46B120(w32, nil)
-	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(w32p))), (*[0]byte)(cptr_sub_4C3A90))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(w32p))), (*[0]byte)(cptr_sub_4C3EB0))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(w32p))), winProc_sub_4C3A90)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(w32p))), winProc_sub_4C3EB0)
 	nox_window_set_hidden(w32, 1)
 	nox_window_setPos_46A9B0(w32, int((int32(nox_win_width)-int32(w32.width))/2), int(w32.off_y))
 	v9 := nox_xxx_wndGetChildByID_46B0C0(w32, 981)
@@ -677,10 +677,10 @@ func sub_4C3CD0(a1 *nox_window, a2 uint32, a3, a4 int32) int32 {
 
 func nox_xxx_guiSpelllistLoad_453850(a1 int32) int32 {
 	fn, freeFn := alloc.CString("spelllst.wnd")
-	w := nox_go_new_wnd_280((*int8)(unsafe.Pointer(fn)), cptr_sub_453C00)
+	w := nox_go_new_wnd_280((*int8)(unsafe.Pointer(fn)), winProc_sub_453C00)
 	freeFn()
 	dword_5d4594_1045484 = uint32(uintptr(unsafe.Pointer(w)))
-	nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045484))), (*[0]byte)(cptr_sub_453B80))
+	nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045484))), winDraw_sub_453B80)
 	sub_46B120(w, (*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))))
 	nox_xxx_wnd_46B280(int32(dword_5d4594_1045484), a1)
 	dword_5d4594_1045480 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(w, 1110))))

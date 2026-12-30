@@ -100,11 +100,6 @@ func nox_client_setPhonemeFrame_476E00(a1 int32) int32 {
 	return a1
 }
 
-func nox_xxx_setSomeFunc_48A210(a1 int32) int32 {
-	*memmap.PtrUint32(0x5D4594, 1193504) = uint32(a1)
-	return a1
-}
-
 func sub_4A7A70(a1 int32) int32 {
 	*memmap.PtrUint32(0x5D4594, 1308168) = uint32(a1)
 	return a1

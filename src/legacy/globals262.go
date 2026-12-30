@@ -143,10 +143,6 @@ func sub_415BD0(a1 *server.Object) float64 {
 }
 
 func nox_xxx_itemApplyDefendEffect_415C00(a1 int32) float64 {
-	type modDefendEff struct {
-		_        [76]byte
-		DefendFn unsafe.Pointer
-	}
 	p := intPtr(a1)
 	if uint32(AsObjectP(p).ObjClass)&0x2000000 == 0 {
 		return 0.0
@@ -157,9 +153,9 @@ func nox_xxx_itemApplyDefendEffect_415C00(a1 int32) float64 {
 		return 0.0
 	}
 	v6 := float32((*server.Modifier)(v2).DamageCoeffOrArmor64)
-	if v4 := *(*unsafe.Pointer)(v1); v4 != nil {
-		if v5 := (*modDefendEff)(v4).DefendFn; v5 != nil {
-			v6 = callModDefend262(v5, int32(uintptr(v4)), a1, 0, a1, 0, v6)
+	if v4 := (*server.ModifierInitData)(v1).Modifiers[0]; v4 != nil {
+		if v5 := v4.Defend76.Fnc; v5 != nil {
+			v5.Func()(v4, uintptr(uint32(a1)), 0, uintptr(uint32(a1)), 0, unsafe.Pointer(&v6))
 		}
 	}
 	return float64(v6)
@@ -384,7 +380,9 @@ func sub_4EB250(a1 int32) int32 {
 	a1a.field_4 = float32(y - 400.0)
 	a1a.field_8 = float32(x + 400.0)
 	a1a.field_C = float32(y + 400.0)
-	nox_xxx_getUnitsInRect_517C10(&a1a, cptr_sub_4EB340, unsafe.Pointer(&obj1.PosVec))
+	nox_xxx_getUnitsInRect_517C10(&a1a, func(obj, data unsafe.Pointer) {
+		sub_4EB340((*float32)(obj), (*types.Pointf)(data))
+	}, unsafe.Pointer(&obj1.PosVec))
 	result := int32(dword_5d4594_1567928)
 	if result != 0 {
 		v2.State = 2

@@ -7,15 +7,15 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestfn_sub_4DFDB0() unsafe.Pointer {
-	return cptr_sub_4DFDB0
+	return unsafe.Pointer(modifEngageFuncLightningProtectDis)
 }
 
 func ctestfn_sub_4DFE10() unsafe.Pointer {
-	return cptr_sub_4DFE10
+	return unsafe.Pointer(modifEngageFuncPoisonProtectDis)
 }
 
 func ctestfn_nox_xxx_modifFireProtection_4DFD40() unsafe.Pointer {
-	return cptr_nox_xxx_modifFireProtection_4DFD40
+	return unsafe.Pointer(modifEngageFuncFireProtectDis)
 }
 
 func ctest_nox_xxx_itemApplyEngageEffect_4F2FF0(a1 *nox_object_t, a2 int32) int32 {

@@ -5,7 +5,21 @@ import (
 
 	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
+)
+
+type saveSectionFunc = funcptr.Callback[func(int32) int32]
+
+var (
+	saveSectionFuncSub41C280 = funcptr.New("sub_41C280", func(a1 int32) int32 {
+		return sub_41C280(intPtr(a1))
+	})
+	saveSectionFuncParseInfo = funcptr.New("nox_xxx_parseFileInfoData_41C3B0", func(a1 int32) int32 {
+		return nox_xxx_parseFileInfoData_41C3B0(a1)
+	})
+	saveSectionFuncSub41C780 = funcptr.New("sub_41C780", func(a1 int32) int32 {
+		return sub_41C780(a1)
+	})
 )
 
 // Functions of the writes of the files of the players (of the sections of their table), of the
@@ -31,9 +45,9 @@ func sub_41CEE0(a1p unsafe.Pointer, a2 int32) int32 {
 		return 0
 	}
 	type saveSec250 struct {
-		Name unsafe.Pointer // 0 (55936)
-		ID   uint32         // 4 (55940)
-		Fn   unsafe.Pointer // 8 (55944)
+		Name unsafe.Pointer   // 0 (55936)
+		ID   uint32           // 4 (55940)
+		Fn   *saveSectionFunc // 8 (55944)
 	}
 	secs := unsafe.Slice((*saveSec250)(memmap.PtrOff(0x587000, 55936)), 64)
 	for idx := range secs {
@@ -43,7 +57,10 @@ func sub_41CEE0(a1p unsafe.Pointer, a2 int32) int32 {
 		if a2 != 0 || secs[idx].ID == 1 {
 			rw250(unsafe.Pointer(&secs[idx].ID), 4)
 			nox_xxx_crypt_426C90()
-			v6 := ccall.CallIntInt(secs[idx].Fn, 0)
+			v6 := int32(0)
+			if secs[idx].Fn != nil {
+				v6 = secs[idx].Fn.Func()(0)
+			}
 			nox_xxx_crypt_426D40()
 			if v6 == 0 {
 				nox_xxx_cryptClose_4269F0()
@@ -87,7 +104,8 @@ func sub_41A000(a1 *int8, sv *nox_savegame_xxx) int32 {
 		copy(v12[:], unsafe.Slice((*byte)(info), len(v12)))
 		v13 := memmap.Uint16(0x85B3FC, 12256)
 		if memmap.Uint32(0x587000, 55936) != 0 && memmap.Uint32(0x587000, 55948) != 0 {
-			if ccall.CallIntInt(*memmap.PtrPtr(0x587000, 55956), 0) == 0 {
+			fn := (*saveSectionFunc)(*memmap.PtrPtr(0x587000, 55956))
+			if fn == nil || fn.Func()(0) == 0 {
 				nox_xxx_cryptClose_4269F0()
 				return 0
 			}

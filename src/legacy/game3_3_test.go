@@ -187,15 +187,19 @@ func TestSub4E7DE0(t *testing.T) {
 
 func TestCollideSignAndPentagram(t *testing.T) {
 	sign, plr := newObject(t), newObject(t)
-	*(*uintptr)(sign.ptr(732)) = uintptr(ctestCallback())
+	var gotA, gotB int32
+	signUse := server.NewUse("testCollideSignUse", func(a, b *server.Object) bool {
+		gotA = int32(uintptr(a.CObj()))
+		gotB = int32(uintptr(b.CObj()))
+		return true
+	})
+	(*server.Object)(sign.ptr(0)).Use = signUse
 	ctest_nox_xxx_collideSign_4EAB40(sign.addr(0), 0)
 	ctest_nox_xxx_collideSign_4EAB40(sign.addr(0), plr.addr(0))
-	a, b := ctestCallbackArgs()
-	require.Equal(t, [2]int32{0, 0}, [2]int32{a, b})
+	require.Equal(t, [2]int32{0, 0}, [2]int32{gotA, gotB})
 	plr.set32(8, 4)
 	ctest_nox_xxx_collideSign_4EAB40(sign.addr(0), plr.addr(0))
-	a, b = ctestCallbackArgs()
-	require.Equal(t, [2]int32{plr.addr(0), sign.addr(0)}, [2]int32{a, b})
+	require.Equal(t, [2]int32{plr.addr(0), sign.addr(0)}, [2]int32{gotA, gotB})
 
 	ud := newCmem(t, 8)
 	sign.setPtr(748, ud)

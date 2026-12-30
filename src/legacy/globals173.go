@@ -3,7 +3,6 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -24,7 +23,7 @@ func applyModEffects(item *server.Object, preDmg bool, a2, a3, a4, a5 int) {
 			fn = m.AttackPreDmg64.Fnc
 		}
 		if fn != nil {
-			ccall.CallVoidInt5(fn, int(uintptr(unsafe.Pointer(m))), a2, a3, a4, a5)
+			fn.Func()(m, uintptr(uint32(a2)), uintptr(uint32(a3)), uintptr(uint32(a4)), uintptr(uint32(a5)))
 		}
 	}
 }
@@ -55,9 +54,9 @@ func nox_xxx_shootApplyEffects_539F40(a1, a2, a3 int32) int32 {
 		if m == nil {
 			continue
 		}
-		if m.AttackPreHit52.Fnc == cptr_nox_xxx_recoilEffect_4E0640 {
+		if m.AttackPreHit52.Fnc == modifDamageFuncRecoil {
 			pdata.Modifiers[3] = m
-		} else if m.Attack40.Fnc == cptr_nox_xxx_effectProjectileSpeed_4E09B0 {
+		} else if m.Attack40.Fnc == modifDamageFuncProjectileSpeed {
 			nox_xxx_effectProjectileSpeed_4E09B0(m, a2, a1, 0, a3)
 		}
 	}

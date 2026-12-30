@@ -16,7 +16,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/sound"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
 
 func init() {
@@ -37,33 +37,73 @@ func (p *ModifierInitData) HasModifiers() bool {
 	return false
 }
 
+type ModifDamageFn = func(m *ModifierEff, a2, a3, a4, a5 uintptr)
+type ModifDamageFunc = funcptr.Callback[ModifDamageFn]
+
+func NewModifDamage(name string, fn ModifDamageFn) *ModifDamageFunc {
+	if fn == nil {
+		panic("nil modif damage callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type ModifDefendFn = func(m *ModifierEff, a2, a3, a4, a5 uintptr, a6 unsafe.Pointer)
+type ModifDefendFunc = funcptr.Callback[ModifDefendFn]
+
+func NewModifDefend(name string, fn ModifDefendFn) *ModifDefendFunc {
+	if fn == nil {
+		panic("nil modif defend callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type ModifUpdateFn = func(m *ModifierEff, obj *Object, a3 unsafe.Pointer)
+type ModifUpdateFunc = funcptr.Callback[ModifUpdateFn]
+
+func NewModifUpdate(name string, fn ModifUpdateFn) *ModifUpdateFunc {
+	if fn == nil {
+		panic("nil modif update callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
+type ModifEngageFn = func(m *ModifierEff, a2, item uintptr) int
+type ModifEngageFunc = funcptr.Callback[ModifEngageFn]
+
+func NewModifEngage(name string, fn ModifEngageFn) *ModifEngageFunc {
+	if fn == nil {
+		panic("nil modif engage callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
+
 var (
-	modDamageEffects = make(map[string]modFuncs)
-	modDefendEffects = make(map[string]modFuncs)
-	modUpdateEffects = make(map[string]modFuncs)
-	modEngageEffects = make(map[string]modFuncs)
+	modDamageEffects = make(map[string]modFuncs[ModifDamageFn])
+	modDefendEffects = make(map[string]modFuncs[ModifDefendFn])
+	modUpdateEffects = make(map[string]modFuncs[ModifUpdateFn])
+	modEngageEffects = make(map[string]modFuncs[ModifEngageFn])
 )
 
-func registerModif(m map[string]modFuncs, name string, fnc unsafe.Pointer, parse ModifierParseFunc) {
+func registerModif[F any](m map[string]modFuncs[F], name string, fnc *funcptr.Callback[F], parse ModifierParseFunc) {
 	if _, ok := m[name]; ok {
 		panic("already registered")
 	}
-	m[name] = modFuncs{Func: fnc, Parse: parse}
+	m[name] = modFuncs[F]{Func: fnc, Parse: parse}
 }
 
-func RegisterModifDamageEffect(name string, fnc unsafe.Pointer, parse ModifierParseFunc) {
+func RegisterModifDamageEffect(name string, fnc *ModifDamageFunc, parse ModifierParseFunc) {
 	registerModif(modDamageEffects, name, fnc, parse)
 }
 
-func RegisterModifDefendEffect(name string, fnc unsafe.Pointer, parse ModifierParseFunc) {
+func RegisterModifDefendEffect(name string, fnc *ModifDefendFunc, parse ModifierParseFunc) {
 	registerModif(modDefendEffects, name, fnc, parse)
 }
 
-func RegisterModifUpdateEffect(name string, fnc unsafe.Pointer, parse ModifierParseFunc) {
+func RegisterModifUpdateEffect(name string, fnc *ModifUpdateFunc, parse ModifierParseFunc) {
 	registerModif(modUpdateEffects, name, fnc, parse)
 }
 
-func RegisterModifEngageEffect(name string, fnc unsafe.Pointer, parse ModifierParseFunc) {
+func RegisterModifEngageEffect(name string, fnc *ModifEngageFunc, parse ModifierParseFunc) {
 	registerModif(modEngageEffects, name, fnc, parse)
 }
 
@@ -169,38 +209,38 @@ func (p *Modifier) ColorIndexes() *[4]int32 {
 	return (*[4]int32)(unsafe.Pointer(&p.Effectiveness36)) //pointeraudit:ignore Aliases the four contiguous int32 color index fields in Modifier.
 }
 
-type ModifierEffFnc struct {
-	Fnc  unsafe.Pointer
+type ModifierEffFnc[F any] struct {
+	Fnc  *funcptr.Callback[F]
 	Valf float32
 	Val  int32
 }
 
 type ModifierEff struct { // obj_412ae0_t
-	name0             *byte          // 0, 0
-	ind4              uint32         // 1, 4
-	desc8             *uint16        // 2, 8
-	secdesc12         *uint16        // 3, 12
-	IdentDesc16       *uint16        // 4, 16
-	Price20           int32          // 5, 20
-	Color24           types.RGB      // 6, 24
-	_                 byte           // 6, 27
-	AllowWeapons28    uint32         // 7, 28
-	AllowArmor32      uint32         // 8, 32
-	AllowPos36        uint32         // 9, 36
-	Attack40          ModifierEffFnc // 10, 40
-	AttackPreHit52    ModifierEffFnc // 13, 52
-	AttackPreDmg64    ModifierEffFnc // 16, 64
-	Defend76          ModifierEffFnc // 19, 76
-	DefendCollide88   ModifierEffFnc // 22, 88
-	Update100         ModifierEffFnc // 25, 100
-	Engage112         unsafe.Pointer // 28, 112
-	Disengage116      unsafe.Pointer // 29, 116
-	EngageFloat120    float32        // 30, 120
-	EngageInt124      int32          // 31, 124
-	DisengageFloat128 float32        // 32, 128
-	DisengageInt132   int32          // 33, 132
-	next136           *ModifierEff   // 34, 136
-	prev140           *ModifierEff   // 35, 140
+	name0             *byte                          // 0, 0
+	ind4              uint32                         // 1, 4
+	desc8             *uint16                        // 2, 8
+	secdesc12         *uint16                        // 3, 12
+	IdentDesc16       *uint16                        // 4, 16
+	Price20           int32                          // 5, 20
+	Color24           types.RGB                      // 6, 24
+	_                 byte                           // 6, 27
+	AllowWeapons28    uint32                         // 7, 28
+	AllowArmor32      uint32                         // 8, 32
+	AllowPos36        uint32                         // 9, 36
+	Attack40          ModifierEffFnc[ModifDamageFn]  // 10, 40
+	AttackPreHit52    ModifierEffFnc[ModifDamageFn]  // 13, 52
+	AttackPreDmg64    ModifierEffFnc[ModifDamageFn]  // 16, 64
+	Defend76          ModifierEffFnc[ModifDefendFn]  // 19, 76
+	DefendCollide88   ModifierEffFnc[ModifDefendFn]  // 22, 88
+	Update100         ModifierEffFnc[ModifUpdateFn]  // 25, 100
+	Engage112         *ModifEngageFunc               // 28, 112
+	Disengage116      *ModifEngageFunc               // 29, 116
+	EngageFloat120    float32                        // 30, 120
+	EngageInt124      int32                          // 31, 124
+	DisengageFloat128 float32                        // 32, 128
+	DisengageInt132   int32                          // 33, 132
+	next136           *ModifierEff                   // 34, 136
+	prev140           *ModifierEff                   // 35, 140
 }
 
 func (p *ModifierEff) C() unsafe.Pointer {
@@ -231,7 +271,7 @@ func (p *ModifierEff) Next() *ModifierEff {
 
 func (p *ModifierEff) CallUpdateNil(obj *Object) {
 	if p.Update100.Fnc != nil {
-		ccall.CallVoidPtr3(p.Update100.Fnc, p.C(), obj.CObj(), nil)
+		p.Update100.Fnc.Func()(p, obj, nil)
 	}
 }
 
@@ -364,24 +404,17 @@ func (s *serverModifiers) nox_xxx_parseModifDesc_412AE0(typ int, arr []modifiers
 		}
 		p.Price20 = int32(v.Price)
 		p.Color24 = types.RGB{R: byte(v.Color.R), G: byte(v.Color.G), B: byte(v.Color.B)}
-		for _, d := range []struct {
-			text  string
-			table map[string]modFuncs
-			fnc   *unsafe.Pointer
-			fval  *float32
-			ival  *int32
-			src   string
-		}{
-			{"damage", modDamageEffects, &p.Attack40.Fnc, &p.Attack40.Valf, &p.Attack40.Val, v.Attack},
-			{"damage", modDamageEffects, &p.AttackPreHit52.Fnc, &p.AttackPreHit52.Valf, &p.AttackPreHit52.Val, v.AttackPreHit},
-			{"damage", modDamageEffects, &p.AttackPreDmg64.Fnc, &p.AttackPreDmg64.Valf, &p.AttackPreDmg64.Val, v.AttackPreDamage},
-			{"defend", modDefendEffects, &p.Defend76.Fnc, &p.Defend76.Valf, &p.Defend76.Val, v.Defend},
-			{"defend", modDefendEffects, &p.DefendCollide88.Fnc, &p.DefendCollide88.Valf, &p.DefendCollide88.Val, v.DefendCollide},
-			{"update", modUpdateEffects, &p.Update100.Fnc, &p.Update100.Valf, &p.Update100.Val, v.Update},
-			{"engage", modEngageEffects, &p.Engage112, &p.EngageFloat120, &p.EngageInt124, v.Engage},
-			{"engage", modEngageEffects, &p.Disengage116, &p.DisengageFloat128, &p.DisengageInt132, v.Disengage},
+		for _, fn := range []func() error{
+			func() error { return modParseEffect("damage", modDamageEffects, p, &p.Attack40.Fnc, &p.Attack40.Valf, &p.Attack40.Val, v.Attack) },
+			func() error { return modParseEffect("damage", modDamageEffects, p, &p.AttackPreHit52.Fnc, &p.AttackPreHit52.Valf, &p.AttackPreHit52.Val, v.AttackPreHit) },
+			func() error { return modParseEffect("damage", modDamageEffects, p, &p.AttackPreDmg64.Fnc, &p.AttackPreDmg64.Valf, &p.AttackPreDmg64.Val, v.AttackPreDamage) },
+			func() error { return modParseEffect("defend", modDefendEffects, p, &p.Defend76.Fnc, &p.Defend76.Valf, &p.Defend76.Val, v.Defend) },
+			func() error { return modParseEffect("defend", modDefendEffects, p, &p.DefendCollide88.Fnc, &p.DefendCollide88.Valf, &p.DefendCollide88.Val, v.DefendCollide) },
+			func() error { return modParseEffect("update", modUpdateEffects, p, &p.Update100.Fnc, &p.Update100.Valf, &p.Update100.Val, v.Update) },
+			func() error { return modParseEffect("engage", modEngageEffects, p, &p.Engage112, &p.EngageFloat120, &p.EngageInt124, v.Engage) },
+			func() error { return modParseEffect("engage", modEngageEffects, p, &p.Disengage116, &p.DisengageFloat128, &p.DisengageInt132, v.Disengage) },
 		} {
-			if err := modParseEffect(d.text, d.table, p, ModParseTarg{d.fnc, d.fval, d.ival}, d.src); err != nil {
+			if err := fn(); err != nil {
 				return err
 			}
 		}
@@ -553,12 +586,11 @@ func (s *serverModifiers) Nox_xxx_freeWeaponArmorDefAndModifs_413060() {
 }
 
 type ModParseTarg struct {
-	Func  *unsafe.Pointer
 	Float *float32
 	Int   *int32
 }
 
-func modParseEffect(text string, table map[string]modFuncs, mod *ModifierEff, p ModParseTarg, v string) error {
+func modParseEffect[F any](text string, table map[string]modFuncs[F], mod *ModifierEff, fnc **funcptr.Callback[F], fval *float32, ival *int32, v string) error {
 	if v == "" {
 		return nil
 	}
@@ -571,15 +603,15 @@ func modParseEffect(text string, table map[string]modFuncs, mod *ModifierEff, p 
 	if !ok {
 		return fmt.Errorf("unsupported %s effect: %q", text, v)
 	}
-	*p.Func = e.Func
-	if e.Parse != nil && !e.Parse(mod, p, args) {
+	*fnc = e.Func
+	if e.Parse != nil && !e.Parse(mod, ModParseTarg{Float: fval, Int: ival}, args) {
 		return fmt.Errorf("cannot parse %s effect: %q", text, v)
 	}
 	return nil
 }
 
-type modFuncs struct {
-	Func  unsafe.Pointer
+type modFuncs[F any] struct {
+	Func  *funcptr.Callback[F]
 	Parse func(mod *ModifierEff, p ModParseTarg, v string) bool
 }
 

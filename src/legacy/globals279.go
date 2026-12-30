@@ -424,9 +424,9 @@ func sub_452580(a1 *soundInstance) int32 {
 		sub_486320((*interp.Timer)(unsafe.Pointer(&r.field_16[8])), int(v4+100))
 		sub_4BDB20(int32(uintptr(unsafe.Pointer(r))))
 		r.field_152 = uint32(uintptr(unsafe.Pointer(inst)))
-		r.field_140 = cptr_sub_452770
-		r.field_144 = cptr_sub_4526F0
-		r.field_148 = cptr_sub_4526D0
+		r.field_140 = unsafe.Pointer(audioFuncSub452770)
+		r.field_144 = unsafe.Pointer(audioFuncSub4526F0)
+		r.field_148 = unsafe.Pointer(audioFuncSub4526D0)
 		inst.State = 1
 		r.field_112 = unsafe.Pointer(&inst.Timers)
 		if (v1.Mode & 8) != 0 {
@@ -725,7 +725,7 @@ func nox_gui_newScrollListBox_4A4310(a1p *nox_window, a2 int32, a3 int32, a4 int
 	if (draw.style & 0x20) == 0 {
 		return nil
 	}
-	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndListboxProcPre_4A30D0))
+	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, winProc_nox_xxx_wndListboxProcPre_4A30D0)
 	nox_xxx_wndListboxInit_4A3C00(int32(uintptr(unsafe.Pointer(v8))), (*listBoxState)(intPtr(int32(a8p))))
 	if v8 == nil {
 		return nil

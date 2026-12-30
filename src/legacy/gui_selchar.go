@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -107,12 +108,12 @@ func Sub_41A000(a1 string, a2 *server.SaveGameInfo) int {
 	defer StrFree(cstr)
 	return int(sub_41A000(cstr, (*nox_savegame_xxx)(unsafe.Pointer(a2))))
 }
-func Get_sub_4A18E0() unsafe.Pointer {
-	return cptr_sub_4A18E0
+func Get_sub_4A18E0() *gui.WindowProcFunc {
+	return winProc_sub_4A18E0
 }
-func Get_sub_4A50A0() unsafe.Pointer {
-	return cptr_sub_4A50A0
+func Get_sub_4A50A0() *gui.AnimFunc {
+	return guiAnimFuncSub4A50A0
 }
-func Get_sub_4A50D0() unsafe.Pointer {
-	return cptr_sub_4A50D0
+func Get_sub_4A50D0() *gui.AnimFunc {
+	return guiAnimFuncSub4A50D0
 }

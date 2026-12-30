@@ -66,7 +66,7 @@ func nox_xxx_updDrawSparkleTrail_4CDBF0(a1 int32, a2 *client.Drawable) int32 {
 		v4 := int32(a2.Field_9) + int32(nox_common_randomIntMinMax_415FF0(-3, 3, internCStr(file), 29)) + v8/5
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1522996)), int(v3), int(v4)); dr != nil {
 			q := unsafe.Pointer(dr)
-			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(cptr_nox_thing_pixie_dust_draw))
+			setDrawableDrawFuncRaw(AsDrawableP(q), drawFuncPixieDust)
 			nox_xxx_spriteChangeLightColor_484BE0((*uint32)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 255, 200, 75)
 			AsDrawableP(q).UnionEffect().Field_108 = uint32(v3 << 12)
 			AsDrawableP(q).UnionEffect().Field_109 = uint32(v4 << 12)
@@ -122,7 +122,7 @@ func nox_xxx_updDrawMagic_4CDD80(a1 int32, a2 *client.Drawable) {
 		v9 := int32(nox_common_randomIntMinMax_415FF0(-8, 8, internCStr(file), 68))
 		if dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523004)), int(v8), int(int32(a2.Field_9)+v6/4+v9)); dr != nil {
 			q := unsafe.Pointer(dr)
-			(*drawableDrawFn211)(q).DrawFn = uint32(uintptr(cptr_nox_thing_magic_sparkle_draw))
+			setDrawableDrawFuncRaw(AsDrawableP(q), drawFuncMagicSparkle)
 			nox_xxx_spriteChangeLightColor_484BE0((*uint32)(unsafe.Pointer(&asDrawable(dr).LightFlags)), 128, 128, 255)
 			AsDrawableP(q).UnionEffect().Field_108 = uint32(a2.PosVec.X) << 12
 			AsDrawableP(q).UnionEffect().Field_109 = uint32(a2.PosVec.Y) << 12

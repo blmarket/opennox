@@ -201,7 +201,7 @@ func sub_4626C0(a1 *client.Drawable) float64 {
 	for _, p := range [2]uint32{u.Field_110, u.Field_111} {
 		if p != 0 {
 			mod := (*server.ModifierEff)(u32Ptr(p))
-			if c301_is_lightng(uint32(uintptr(mod.AttackPreHit52.Fnc))) != 0 {
+			if mod.AttackPreHit52.Fnc == modifDamageFuncLightning {
 				return float64(mod.AttackPreHit52.Valf)
 			}
 		}
@@ -221,7 +221,7 @@ func sub_462700(a1 *client.Drawable) float64 {
 	for _, p := range [2]uint32{u.Field_110, u.Field_111} {
 		if p != 0 {
 			mod := (*server.ModifierEff)(u32Ptr(p))
-			if c301_is_fire(uint32(uintptr(mod.AttackPreHit52.Fnc))) != 0 {
+			if mod.AttackPreHit52.Fnc == modifDamageFuncFire {
 				return float64(mod.AttackPreHit52.Valf)
 			}
 		}
@@ -237,7 +237,7 @@ func sub_4633B0(a1 int32, a2 *float32, a3 *float32) int32 {
 	if uint32(dr.ObjClass)&0x13001000 != 0 {
 		if p := dr.UnionEffect().Field_109; p != 0 {
 			mod := (*server.ModifierEff)(u32Ptr(p))
-			if c301_is_4E0380(uint32(uintptr(mod.Defend76.Fnc))) != 0 {
+			if mod.Defend76.Fnc == modifDefendFuncDurabilityMultiplier {
 				scale := float64(mod.Defend76.Valf)
 				v5 := float32(float64(*a2) * scale)
 				*a2 = float32(int32(v5))
@@ -434,7 +434,7 @@ func nox_xxx_guiDrawInventoryTray_4643B0(a1 int32, a2 int32) int32 {
 					nox_client_drawEnableAlpha_434560(0)
 					AsDrawableP(v7).PosVec.Y = int(uint32(v5 + 25))
 					AsDrawableP(v7).PosVec.X = int(uint32(v6 + 25))
-					c301_call_draw_300(uint32(uintptr(v7)), memmap.PtrOff(0x5D4594, 1049732))
+					callDrawableDraw(memmap.PtrOff(0x5D4594, 1049732), AsDrawableP(v7))
 					if dword_5d4594_1049864 == 6 {
 						if uint32(AsDrawableP(v7).ObjClass)&0x13001000 != 0 && uint32(AsDrawableP(v7).ObjClass)&0x1000 == 4096 {
 							v13 := int16(drawableEffectWords((*client.Drawable)(v7))[9])
@@ -638,19 +638,19 @@ func nox_xxx_wndCreateInventoryMB_465E00() int32 {
 	*memmap.PtrUint32(0x5D4594, 1049748) = 0
 	*memmap.PtrUint32(0x5D4594, 1049752) = 0
 	dword_5d4594_1062452 = nox_window_new(nil, 552, 0, 0, 563, 264, nil)
-	nox_window_set_all_funcs(dword_5d4594_1062452, nil, (*[0]byte)(cptr_nox_xxx_movEax1Sub_4661C0), nil)
+	nox_window_set_all_funcs(dword_5d4594_1062452, nil, winDraw_nox_xxx_movEax1Sub_4661C0, nil)
 	v0 := nox_window_new(dword_5d4594_1062452, 8, 0, 224, nox_win_width, 40, nil)
-	nox_window_set_all_funcs(v0, (*[0]byte)(cptr_nox_xxx_XorEaxEaxSub_464BA0), (*[0]byte)(cptr_nox_xxx_movEax1Sub_4661C0), cptr_nox_xxx_inventroryOnHovewerSub_4667E0)
-	w456 := nox_window_new(dword_5d4594_1062452, 40, 0, 0, 563, 224, (*[0]byte)(cptr_sub_466220))
+	nox_window_set_all_funcs(v0, winProc_nox_xxx_XorEaxEaxSub_464BA0, winDraw_nox_xxx_movEax1Sub_4661C0, winTooltip_nox_xxx_inventroryOnHovewerSub_4667E0)
+	w456 := nox_window_new(dword_5d4594_1062452, 40, 0, 0, 563, 224, winProc_sub_466220)
 	dword_5d4594_1062456 = uint32(uintptr(unsafe.Pointer(w456)))
-	nox_window_set_all_funcs(w456, (*[0]byte)(cptr_sub_464BD0), (*[0]byte)(cptr_nox_xxx_inventoryDrawAllMB_463430), cptr_sub_466620)
+	nox_window_set_all_funcs(w456, winProc_sub_464BD0, winDraw_nox_xxx_inventoryDrawAllMB_463430, winTooltip_sub_466620)
 	w456.draw_data.style |= 0x100
 	w472 := nox_window_new(dword_5d4594_1062452, 40, 0, 0, 1, 1, nil)
 	*memmap.PtrUint32(0x5D4594, 1062472) = uint32(uintptr(unsafe.Pointer(w472)))
-	nox_window_set_all_funcs(w472, (*[0]byte)(cptr_sub_464BD0), (*[0]byte)(cptr_nox_xxx_movEax1Sub_4661C0), nil)
+	nox_window_set_all_funcs(w472, winProc_sub_464BD0, winDraw_nox_xxx_movEax1Sub_4661C0, nil)
 	w468 := nox_window_new(w456, 40, 173, 174, 50, 50, nil)
 	dword_5d4594_1062468 = uint32(uintptr(unsafe.Pointer(w468)))
-	nox_window_set_all_funcs(w468, (*[0]byte)(cptr_sub_464770), (*[0]byte)(cptr_sub_4625D0), cptr_sub_4661D0)
+	nox_window_set_all_funcs(w468, winProc_sub_464770, winDraw_sub_4625D0, winTooltip_sub_4661D0)
 	w468.draw_data.style |= 0x100
 	if sub_466950(int32(dword_5d4594_1062456)) == 0 {
 		return 0
@@ -665,7 +665,7 @@ func nox_xxx_wndCreateInventoryMB_465E00() int32 {
 	if nox_win_unk5 == nil {
 		return 0
 	}
-	nox_window_set_all_funcs(nox_win_unk5, (*[0]byte)(cptr_nox_xxx_inventoryWndProc_464BB0), (*[0]byte)(cptr_nox_xxx_inventoryDrawProc_466580), nil)
+	nox_window_set_all_funcs(nox_win_unk5, winProc_nox_xxx_inventoryWndProc_464BB0, winDraw_nox_xxx_inventoryDrawProc_466580, nil)
 	csCW, free_csCW := cStr("CurrentWeapon")
 	v3 := nox_xxx_gLoadImg_42F970(csCW)
 	free_csCW()
@@ -679,7 +679,7 @@ func nox_xxx_wndCreateInventoryMB_465E00() int32 {
 	sub_471160(nox_win_unk5, 79, 40, 20, 127)
 	sub_470D70()
 	v5 := nox_window_new(nox_win_unk5, 8, 5, 11, 28, 29, nil)
-	nox_window_set_all_funcs(v5, (*[0]byte)(cptr_sub_466550), (*[0]byte)(cptr_nox_xxx_movEax1Sub_4661C0), cptr_sub_466160)
+	nox_window_set_all_funcs(v5, winProc_sub_466550, winDraw_nox_xxx_movEax1Sub_4661C0, winTooltip_sub_466160)
 	cMemset(unsafe.Pointer(&nox_client_inventory_grid_1050020[0]), 0, uint32(sizeof_nox_inventory_cell_t*NOX_INVENTORY_CELLS_MAX))
 
 	lookupTT := func(name string) int32 {

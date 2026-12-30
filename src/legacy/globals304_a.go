@@ -108,7 +108,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			return 3, true
 		}
 		v5p := unsafe.Pointer(v5)
-		if uintptr(AsDrawableP(v5p).DrawFuncPtr) == uintptr(cptr_nox_thing_animate_draw) {
+		if AsDrawableP(v5p).DrawFuncPtr == drawFuncAnimate {
 			if dd := (*client.AnimateDrawData)(AsDrawableP(v5p).DrawData); dd != nil && dd.Kind == client.AnimOneShotRemove {
 				return 3, true
 			}
@@ -149,7 +149,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			if uint32(uintptr(v5p)) != memmap.Uint32(0x852978, 8) {
 				nox_xxx_spriteTransparentDecay_49B950(v5, int(gameFPS()))
 			}
-		} else if uintptr(AsDrawableP(v5p).DrawFuncPtr) != uintptr(cptr_nox_thing_animate_draw) || AsDrawableP(v5p).DrawData == nil || (*client.AnimateDrawData)(AsDrawableP(v5p).DrawData).Kind != client.AnimOneShotRemove {
+		} else if AsDrawableP(v5p).DrawFuncPtr != drawFuncAnimate || AsDrawableP(v5p).DrawData == nil || (*client.AnimateDrawData)(AsDrawableP(v5p).DrawData).Kind != client.AnimOneShotRemove {
 			if uint32(uintptr(v5p)) != memmap.Uint32(0x852978, 8) {
 				if nox_xxx_netTestHighBit_578B70(uint32(binary.LittleEndian.Uint16(msg[1:]))) != 0 {
 					nox_xxx_cliDestroyObj_45A9A0(v5)

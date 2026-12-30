@@ -3,8 +3,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/server"
@@ -66,8 +64,8 @@ func Sub_49B6E0() {
 	sub_49B6E0()
 }
 
-func Get_nox_thing_glow_orb_draw() unsafe.Pointer {
-	return cptr_nox_thing_glow_orb_draw
+func Get_nox_thing_glow_orb_draw() *client.DrawFunc {
+	return drawFuncGlowOrb
 }
 
 func Nox_xxx_drawAllMB_475810_draw_B(vp *noxrender.Viewport) int {

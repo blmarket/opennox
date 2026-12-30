@@ -3,32 +3,33 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/libs/object"
+
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
 	g341DmgCallsVal int32
 	g341DmgLastVal  int32
 	g341DmgTypeVal  int32
-	g341DmgCb       = ccall.Register("g341_dmg_cb", func(a *ccall.Args) ccall.Ret {
+	g341DmgCb       = server.NewDamage("g341_dmg_cb", func(_, _, _ *server.Object, dmg int, typ object.DamageType) int {
 		g341DmgCallsVal++
-		g341DmgLastVal = a.Int32(3)
-		g341DmgTypeVal = a.Int32(4)
-		return ccall.RetVoid()
+		g341DmgLastVal = int32(dmg)
+		g341DmgTypeVal = int32(typ)
+		return 0
 	})
 	g341ChestCallsVal int32
-	g341ChestCb       = ccall.Register("g341_chest_cb", func(a *ccall.Args) ccall.Ret {
+	g341ChestCb       = server.NewDeath("g341_chest_cb", func(_ *server.Object) {
 		g341ChestCallsVal++
-		return ccall.RetVoid()
 	})
 )
 
-func g341DmgCbPtr() uint32   { return uint32(uintptr(g341DmgCb)) }
+func g341DmgCbPtr() uint32   { return uint32(uintptr(unsafe.Pointer(g341DmgCb))) }
 func g341DmgCalls() int32    { return g341DmgCallsVal }
 func g341DmgLast() int32     { return g341DmgLastVal }
 func g341DmgType() int32     { return g341DmgTypeVal }
 func g341ResetDmg()          { g341DmgCallsVal = 0; g341DmgLastVal = 0; g341DmgTypeVal = 0 }
-func g341ChestCbPtr() uint32 { return uint32(uintptr(g341ChestCb)) }
+func g341ChestCbPtr() uint32 { return uint32(uintptr(unsafe.Pointer(g341ChestCb))) }
 func g341ChestCalls() int32  { return g341ChestCallsVal }
 func g341ResetChest()        { g341ChestCallsVal = 0 }
 

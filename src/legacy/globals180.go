@@ -4,8 +4,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
-
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the collides of the damages, the undead killers and the monster arrows, the sets on
@@ -17,7 +15,7 @@ import (
 // player of the chain of its owners), of the damage dmg and its type typ.
 func damageObj(a2, a1 int32, dmg, typ int) {
 	v := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a1)))
-	ccall.CallVoidInt5(AsObjectP(intPtr(a2)).Damage, int(a2), int(uintptr(unsafe.Pointer(v))), int(a1), dmg, typ)
+	callDamage(AsObjectP(intPtr(a2)).Damage, intPtr(a2), unsafe.Pointer(v), intPtr(a1), int32(dmg), int32(typ))
 }
 
 type collideDamageData180 struct {

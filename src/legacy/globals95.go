@@ -3,7 +3,6 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -26,7 +25,7 @@ func applyEffects(item unsafe.Pointer, a2 int32, disengage bool) int32 {
 			fn = m.Disengage116
 		}
 		if fn != nil {
-			res = int32(ccall.CallIntInt3(fn, int(uintptr(unsafe.Pointer(m))), int(a2), int(uintptr(item))))
+			res = int32(fn.Func()(m, uintptr(uint32(a2)), uintptr(item)))
 		}
 	}
 	return res

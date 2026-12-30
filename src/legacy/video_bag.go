@@ -5,6 +5,24 @@ import (
 
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/funcptr"
+)
+
+type ImageRefOnEndFunc = funcptr.Callback[func(ref unsafe.Pointer)]
+
+func CallImageRefOnEnd(fn, ref unsafe.Pointer) {
+	if fn != nil {
+		(*ImageRefOnEndFunc)(fn).Func()(ref)
+	}
+}
+
+var (
+	imageRefOnEndBookClickCreature = funcptr.New("nox_xxx_bookClickCreature_45B200", func(_ unsafe.Pointer) {
+		_ = nox_xxx_bookClickCreature_45B200()
+	})
+	imageRefOnEndBookClickSpell = funcptr.New("nox_xxx_bookClickSpell_45B1F0", func(_ unsafe.Pointer) {
+		_ = nox_xxx_bookClickSpell_45B1F0()
+	})
 )
 
 var (

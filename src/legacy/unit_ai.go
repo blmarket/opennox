@@ -7,7 +7,6 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/unit/ai"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -22,43 +21,98 @@ type Nox_player_polygon_check_data struct {
 
 func init() {
 	for typ, a := range map[ai.ActionType]struct {
-		Start, Update, End, Cancel unsafe.Pointer
+		Start, Update, End, Cancel func(*server.Object)
 	}{
-		ai.ACTION_ESCORT:            {Update: cptr_nox_xxx_mobActionEscort_546430, End: cptr_sub_546410, Cancel: cptr_sub_546420},
-		ai.ACTION_GUARD:             {Update: cptr_nox_xxx_mobActionGuard_546010},
-		ai.ACTION_HUNT:              {Update: cptr_nox_xxx_mobActionHunt_5449D0},
-		ai.ACTION_RETREAT:           {Update: cptr_nox_xxx_mobActionRetreat_545440},
-		ai.ACTION_MOVE_TO:           {Update: cptr_nox_xxx_mobActionMoveTo_5443F0},
-		ai.ACTION_FAR_MOVE_TO:       {Update: cptr_nox_xxx_mobActionMoveToFar_5445C0},
-		ai.ACTION_DODGE:             {Update: cptr_nox_xxx_mobActionDodge_544640},
-		ai.ACTION_ROAM:              {Start: cptr_sub_545790, Update: cptr_nox_xxx_mobActionRoam_5457E0, Cancel: cptr_sub_5457C0},
-		ai.ACTION_PICKUP_OBJECT:     {Update: cptr_nox_xxx_mobActionPickupObject_544B90},
-		ai.ACTION_RETREAT_TO_MASTER: {Start: cptr_sub_5456B0, Update: cptr_sub_5456D0, End: cptr_sub_5456C0},
-		ai.ACTION_FIGHT:             {Start: cptr_nox_xxx_mobActionFightStart_531E20, Update: cptr_nox_xxx_mobActionFight_531EC0, End: cptr_sub_531E90},
-		ai.ACTION_MELEE_ATTACK:      {Start: cptr_nox_xxx_mobActionMelee1_532130, Update: cptr_nox_xxx_mobActionMeleeAtt_532440, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_MISSILE_ATTACK:    {Start: cptr_sub_532540, Update: cptr_nox_xxx_mobActionMissileAtt_532610, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_BLOCK_ATTACK:      {Update: cptr_nox_xxx_monsterShieldBlockStart_532070, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_BLOCK_FINISH:      {Update: cptr_nox_xxx_monsterShieldBlockStop_5320E0, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_WEAPON_BLOCK:      {Update: cptr_sub_532110, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_FLEE:              {Start: cptr_sub_544740, Update: cptr_nox_xxx_mobActionFlee_544760, End: cptr_sub_544750},
-		ai.ACTION_FACE_LOCATION:     {Update: cptr_sub_545210, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_FACE_OBJECT:       {Update: cptr_sub_545300, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_FACE_ANGLE:        {Update: cptr_sub_545340, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_SET_ANGLE:         {Update: cptr_sub_5453E0, Cancel: cptr_nox_ai_action_pop_532100},
-		ai.ACTION_RANDOM_WALK:       {Update: cptr_nox_xxx_mobActionRandomWalk_545020},
-		ai.ACTION_DYING:             {Start: cptr_nox_xxx_mobGenericDeath_544C40, Update: cptr_sub_544D60, End: cptr_nox_xxx_zombieBurnDeleteCheck_544CA0},
-		ai.ACTION_DEAD:              {Start: cptr_nox_xxx_mobActionDead1_544D80, Update: cptr_nox_xxx_mobActionDead2_544EC0},
-		ai.ACTION_GET_UP:            {Update: cptr_nox_xxx_mobActionGetUp_534A90},
-		ai.ACTION_CONFUSED:          {Update: cptr_nox_xxx_mobActionConfuse_545140},
-		ai.ACTION_MOVE_TO_HOME:      {Start: cptr_nox_xxx_mobActionReturnToHome_544920, Update: cptr_sub_544950, End: cptr_sub_544930, Cancel: cptr_sub_544940},
+		ai.ACTION_ESCORT: {
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionEscort_546430((*int32)(u.CObj())) },
+			End:    func(u *server.Object) { _ = sub_546410(u) },
+			Cancel: func(u *server.Object) { _ = sub_546420(u) },
+		},
+		ai.ACTION_GUARD:   {Update: func(u *server.Object) { _ = nox_xxx_mobActionGuard_546010(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_HUNT:    {Update: func(u *server.Object) { _ = nox_xxx_mobActionHunt_5449D0(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_RETREAT: {Update: func(u *server.Object) { _ = nox_xxx_mobActionRetreat_545440(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_MOVE_TO: {Update: func(u *server.Object) { _ = nox_xxx_mobActionMoveTo_5443F0(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_FAR_MOVE_TO: {
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionMoveToFar_5445C0((*int32)(u.CObj())) },
+		},
+		ai.ACTION_DODGE: {Update: func(u *server.Object) { nox_xxx_mobActionDodge_544640(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_ROAM: {
+			Start:  func(u *server.Object) { _ = sub_545790(u) },
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionRoam_5457E0((*int32)(u.CObj())) },
+			Cancel: func(u *server.Object) { _ = sub_5457C0(u) },
+		},
+		ai.ACTION_PICKUP_OBJECT: {Update: func(u *server.Object) { _ = nox_xxx_mobActionPickupObject_544B90(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_RETREAT_TO_MASTER: {
+			Start:  func(u *server.Object) { _ = sub_5456B0(u) },
+			Update: func(u *server.Object) { sub_5456D0(int32(uintptr(u.CObj()))) },
+			End:    func(u *server.Object) { _ = sub_5456C0(u) },
+		},
+		ai.ACTION_FIGHT: {
+			Start:  func(u *server.Object) { _ = nox_xxx_mobActionFightStart_531E20(uint32(uintptr(u.CObj()))) },
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionFight_531EC0(int32(uintptr(u.CObj()))) },
+			End:    func(u *server.Object) { _ = sub_531E90(int32(uintptr(u.CObj()))) },
+		},
+		ai.ACTION_MELEE_ATTACK: {
+			Start:  func(u *server.Object) { _ = nox_xxx_mobActionMelee1_532130(int32(uintptr(u.CObj()))) },
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionMeleeAtt_532440(int32(uintptr(u.CObj()))) },
+			Cancel: aiActionPop,
+		},
+		ai.ACTION_MISSILE_ATTACK: {
+			Start:  func(u *server.Object) { _ = sub_532540(int32(uintptr(u.CObj()))) },
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionMissileAtt_532610(int32(uintptr(u.CObj()))) },
+			Cancel: aiActionPop,
+		},
+		ai.ACTION_BLOCK_ATTACK: {
+			Update: func(u *server.Object) { _ = nox_xxx_monsterShieldBlockStart_532070(int32(uintptr(u.CObj()))) },
+			Cancel: aiActionPop,
+		},
+		ai.ACTION_BLOCK_FINISH: {
+			Update: func(u *server.Object) { _ = nox_xxx_monsterShieldBlockStop_5320E0(int32(uintptr(u.CObj()))) },
+			Cancel: aiActionPop,
+		},
+		ai.ACTION_WEAPON_BLOCK: {
+			Update: func(u *server.Object) { _ = sub_532110(int32(uintptr(u.CObj()))) },
+			Cancel: aiActionPop,
+		},
+		ai.ACTION_FLEE: {
+			Start:  func(u *server.Object) { _ = sub_544740(u) },
+			Update: func(u *server.Object) { _ = nox_xxx_mobActionFlee_544760(int32(uintptr(u.CObj()))) },
+			End:    func(u *server.Object) { _ = sub_544750(u) },
+		},
+		ai.ACTION_FACE_LOCATION: {Update: func(u *server.Object) { _ = sub_545210(int32(uintptr(u.CObj()))) }, Cancel: aiActionPop},
+		ai.ACTION_FACE_OBJECT:   {Update: func(u *server.Object) { _ = sub_545300(int32(uintptr(u.CObj()))) }, Cancel: aiActionPop},
+		ai.ACTION_FACE_ANGLE:    {Update: func(u *server.Object) { _ = sub_545340(int32(uintptr(u.CObj()))) }, Cancel: aiActionPop},
+		ai.ACTION_SET_ANGLE:     {Update: func(u *server.Object) { _ = sub_5453E0(int32(uintptr(u.CObj()))) }, Cancel: aiActionPop},
+		ai.ACTION_RANDOM_WALK:   {Update: func(u *server.Object) { _ = nox_xxx_mobActionRandomWalk_545020(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_DYING: {
+			Start:  func(u *server.Object) { _ = nox_xxx_mobGenericDeath_544C40(int32(uintptr(u.CObj()))) },
+			Update: func(u *server.Object) { _ = sub_544D60(int32(uintptr(u.CObj()))) },
+			End:    func(u *server.Object) { nox_xxx_zombieBurnDeleteCheck_544CA0((*uint32)(u.CObj())) },
+		},
+		ai.ACTION_DEAD: {
+			Start:  func(u *server.Object) { _ = nox_xxx_mobActionDead1_544D80((*uint32)(u.CObj())) },
+			Update: func(u *server.Object) { nox_xxx_mobActionDead2_544EC0(int32(uintptr(u.CObj()))) },
+		},
+		ai.ACTION_GET_UP:   {Update: func(u *server.Object) { _ = nox_xxx_mobActionGetUp_534A90(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_CONFUSED: {Update: func(u *server.Object) { _ = nox_xxx_mobActionConfuse_545140(int32(uintptr(u.CObj()))) }},
+		ai.ACTION_MOVE_TO_HOME: {
+			Start:  func(u *server.Object) { _ = nox_xxx_mobActionReturnToHome_544920(u) },
+			Update: func(u *server.Object) { _ = sub_544950(int32(uintptr(u.CObj()))) },
+			End:    func(u *server.Object) { _ = sub_544930(u) },
+			Cancel: func(u *server.Object) { _ = sub_544940(u) },
+		},
 	} {
 		server.RegisterAIAction(cgoAIAction{typ: typ, start: a.Start, update: a.Update, end: a.End, cancel: a.Cancel})
 	}
 }
 
+func aiActionPop(u *server.Object) {
+	_ = nox_ai_action_pop_532100(asObjectC(u))
+}
+
 type cgoAIAction struct {
 	typ                        ai.ActionType
-	start, update, end, cancel unsafe.Pointer
+	start, update, end, cancel func(*server.Object)
 }
 
 func (a cgoAIAction) Type() ai.ActionType {
@@ -67,25 +121,25 @@ func (a cgoAIAction) Type() ai.ActionType {
 
 func (a cgoAIAction) Start(u *server.Object) {
 	if a.start != nil {
-		ccall.CallVoidPtr(a.start, u.CObj())
+		a.start(u)
 	}
 }
 
 func (a cgoAIAction) Update(u *server.Object) {
 	if a.update != nil {
-		ccall.CallVoidPtr(a.update, u.CObj())
+		a.update(u)
 	}
 }
 
 func (a cgoAIAction) End(u *server.Object) {
 	if a.end != nil {
-		ccall.CallVoidPtr(a.end, u.CObj())
+		a.end(u)
 	}
 }
 
 func (a cgoAIAction) Cancel(u *server.Object) {
 	if a.cancel != nil {
-		ccall.CallVoidPtr(a.cancel, u.CObj())
+		a.cancel(u)
 	}
 }
 

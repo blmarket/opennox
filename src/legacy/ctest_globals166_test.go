@@ -10,7 +10,7 @@ import (
 var _ unsafe.Pointer
 
 func ctestfn_nullsub_22() unsafe.Pointer {
-	return cptr_nullsub_22
+	return unsafe.Pointer(modifDamageFuncReadiness)
 }
 
 func ctest_nox_xxx_itemCheckReadinessEffect_4E0960(a1 *server.Object) int32 {

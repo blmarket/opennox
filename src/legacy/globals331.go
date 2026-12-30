@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
@@ -220,12 +221,12 @@ func sub_537770(a1p *nox_object_t) {
 			return
 		}
 	}
-	g331_call_collide(int32(a1), int32(hit), v4)
+	AsObjectP(intPtr(int32(a1))).CallCollideRaw(AsObjectP(intPtr(int32(hit))), (*types.Pointf)(unsafe.Pointer(v4)))
 	dword_5d4594_2488620 = 0
 	if hit != 0 {
 		v4.field_0 = -v4.field_0
 		v4.field_4 = -v4.field_4
-		g331_call_collide(int32(hit), int32(a1), v4)
+		AsObjectP(intPtr(int32(hit))).CallCollideRaw(AsObjectP(intPtr(int32(a1))), (*types.Pointf)(unsafe.Pointer(v4)))
 	}
 }
 

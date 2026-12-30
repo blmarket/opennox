@@ -4,13 +4,12 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
-var testPrefabXferCbPtr = ccall.Register("test_prefab_xfer", func(a *ccall.Args) ccall.Ret {
-	*(*unsafe.Pointer)(a.Ptr(1)) = a.Ptr(0)
-	return ccall.RetInt(-7)
+var testPrefabXferCbPtr = server.NewXfer("test_prefab_xfer", func(obj *server.Object, a2 unsafe.Pointer) int {
+	*(*unsafe.Pointer)(a2) = obj.CObj()
+	return -7
 })
 
 func g319Sub502B10() int32 {
@@ -94,4 +93,4 @@ func g319CFree(p unsafe.Pointer) {
 	alloc.FreePinned(p)
 }
 
-func testPrefabXferPtr() unsafe.Pointer { return testPrefabXferCbPtr }
+func testPrefabXferPtr() unsafe.Pointer { return unsafe.Pointer(testPrefabXferCbPtr) }

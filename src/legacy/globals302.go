@@ -81,9 +81,9 @@ func sub_466950(a1 int32) int32 {
 	if v4 == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300(v4, (*[0]byte)(cptr_sub_466BF0))
+	nox_xxx_wndSetWindowProc_46B300(v4, winProc_sub_466BF0)
 	child400 := (*nox_window)(intPtr(int32(dword_5d4594_1062508))).field_100
-	nox_xxx_wndSetWindowProc_46B300(child400, (*[0]byte)(cptr_sub_466BA0))
+	nox_xxx_wndSetWindowProc_46B300(child400, winProc_sub_466BA0)
 	child400.width = 16
 	child400.height = 16
 	nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(child400))), 0, -15)
@@ -115,7 +115,7 @@ func sub_466ED0(a1 *nox_window) int32 {
 		sub_46B120((*nox_window)(intPtr(int32(dword_5d4594_1062476))), a1)
 		nox_window_setPos_46A9B0((*nox_window)(intPtr(int32(dword_5d4594_1062476))), 51, 15)
 		v2 := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(intPtr(int32(dword_5d4594_1062476))), 9155)
-		nox_xxx_wndSetDrawFn_46B340(v2, (*[0]byte)(cptr_sub_466F50))
+		nox_xxx_wndSetDrawFn_46B340(v2, winDraw_sub_466F50)
 		return 1
 	}
 	return 0
@@ -410,15 +410,15 @@ func sub_46A730() *uint32 {
 	*memmap.PtrUint32(0x5D4594, 1064880) = uint32(2 * int32(nox_win_height) / 3)
 	fname, freeFname := alloc.CString("GuiChat.wnd")
 	defer freeFname()
-	result := nox_new_window_from_file((*int8)(unsafe.Pointer(fname)), cptr_sub_46A820)
+	result := nox_new_window_from_file((*int8)(unsafe.Pointer(fname)), winProc_sub_46A820)
 	dword_5d4594_1064856 = uint32(uintptr(unsafe.Pointer(result)))
 	if result != nil {
 		nox_window_setPos_46A9B0(result, int(memmap.Int32(0x5D4594, 1064876)), int(memmap.Int32(0x5D4594, 1064880)))
 		child := nox_xxx_wndGetChildByID_46B0C0((*nox_window)(intPtr(int32(dword_5d4594_1064856))), 9201)
 		dword_5d4594_1064860 = uint32(uintptr(unsafe.Pointer(child)))
 		if child != nil {
-			nox_xxx_wndSetDrawFn_46B340(child, (*[0]byte)(cptr_sub_46A5D0))
-			nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1064860))), (*[0]byte)(cptr_sub_46A7E0))
+			nox_xxx_wndSetDrawFn_46B340(child, winDraw_sub_46A5D0)
+			nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1064860))), winProc_sub_46A7E0)
 			dword_5d4594_1064864 = uint32(uintptr((*nox_window)(intPtr(int32(dword_5d4594_1064860))).widget_data))
 			return (*uint32)(intPtr(int32(dword_5d4594_1064856)))
 		}
@@ -942,7 +942,7 @@ func sub_470E90(a1 int32, a2 int32) int32 {
 
 func nox_win_init_cur_weapon(a1 *nox_window, a2 int32, a3 int32, w int32, h int32) {
 	nox_windows_arr_1093036[4].win = nox_window_new(a1, 0x408, a2, a3, w, h, nil)
-	nox_window_set_all_funcs(nox_windows_arr_1093036[4].win, (*[0]byte)(cptr_sub_470E90), (*[0]byte)(cptr_sub_470F40_draw), cptr_sub_4710B0)
+	nox_window_set_all_funcs(nox_windows_arr_1093036[4].win, winProc_sub_470E90, winDraw_sub_470F40_draw, winTooltip_sub_4710B0)
 	nox_windows_arr_1093036[4].win.widget_data = unsafe.Pointer(uintptr(4))
 }
 

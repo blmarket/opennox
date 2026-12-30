@@ -60,9 +60,9 @@ func initDirectionAdapter(obj *server.Object)  { _ = sub_4F0490(obj) }
 func initGoldAdapter(obj *server.Object)       { _ = nox_xxx_unitInitGold_4F04B0(int32(uintptr(obj.CObj()))) }
 
 func init() {
-	server.DefaultDamage = cptr_nox_xxx_damageDefaultProc_4E0B30
-	server.DefaultDamageSound = cptr_nox_xxx_soundDefaultDamageSound_532E20
-	server.DefaultXfer = cptr_nox_xxx_XFerDefault_4F49A0
+	server.DefaultDamage = damageFuncDefault
+	server.DefaultDamageSound = damageSoundFuncDefault
+	server.DefaultXfer = xferFuncDefault
 
 	_ = nox_xxx_monsterCreateFn_54C480
 	server.RegisterObjectCreate("MonsterCreate", createFuncMonster)
@@ -136,7 +136,7 @@ func nox_xxx_getUnitNameByThingType_4E3A80(ind int) *int8 {
 	return internCStr(GetServer().S().Types.ByInd(ind).ID())
 }
 
-func nox_objectTypeGetXfer(cstr *int8) unsafe.Pointer {
+func nox_objectTypeGetXfer(cstr *int8) *server.XferFunc {
 	t := GetServer().S().Types.ByID(GoString(cstr))
 	if t == nil {
 		return nil
@@ -184,12 +184,9 @@ func sub_415EC0(a1 *int8) int {
 	return t.Ind()
 }
 
-func Get_nox_xxx_XFerInvLight_4F5AA0() unsafe.Pointer {
-	return cptr_nox_xxx_XFerInvLight_4F5AA0
+func Get_nox_xxx_XFerInvLight_4F5AA0() *server.XferFunc {
+	return xferFuncInvLight
 }
 func Get_nox_xxx_unitInitGold_4F04B0() *server.InitFunc {
 	return initFuncGold
-}
-func Nox_call_objectType_new_go(a1 unsafe.Pointer, a2 *server.Object) {
-	nox_call_objectType_new_go((*[0]byte)(a1), asObjectC(a2))
 }

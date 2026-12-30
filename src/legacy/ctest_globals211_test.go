@@ -10,11 +10,11 @@ import (
 var _ unsafe.Pointer
 
 func ctestfn_nox_thing_pixie_dust_draw() unsafe.Pointer {
-	return cptr_nox_thing_pixie_dust_draw
+	return unsafe.Pointer(drawFuncPixieDust)
 }
 
 func ctestfn_nox_thing_magic_sparkle_draw() unsafe.Pointer {
-	return cptr_nox_thing_magic_sparkle_draw
+	return unsafe.Pointer(drawFuncMagicSparkle)
 }
 
 func ctest_nox_xxx_updDrawTeleportWake_4CD8D0(a1 int32, a2 *client.Drawable) int32 {

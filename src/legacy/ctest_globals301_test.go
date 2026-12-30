@@ -45,9 +45,11 @@ func ctest_sub_466550(a1 int32, a2 uint32) int32 {
 	return sub_466550(a1, a2)
 }
 
-func ctest301_fn_lightng() uint32 { return uint32(uintptr(cptr_nox_xxx_lightngEffect_4E06F0)) }
-func ctest301_fn_fire() uint32    { return uint32(uintptr(cptr_nox_xxx_fireEffect_4E0550)) }
-func ctest301_fn_4E0380() uint32  { return uint32(uintptr(cptr_sub_4E0380)) }
+func ctest301_fn_lightng() uint32 { return uint32(uintptr(unsafe.Pointer(modifDamageFuncLightning))) }
+func ctest301_fn_fire() uint32    { return uint32(uintptr(unsafe.Pointer(modifDamageFuncFire))) }
+func ctest301_fn_4E0380() uint32 {
+	return uint32(uintptr(unsafe.Pointer(modifDefendFuncDurabilityMultiplier)))
+}
 
 func ctestvar_dword_5d4594_1049484_301() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1049484), 4

@@ -211,7 +211,7 @@ func TestSpriteDrawable(t *testing.T) {
 	static, random := ctestStaticDraws()
 	d := newCmem(t, ctestDrawableSize)
 	var res []int32
-	for _, draw := range []unsafe.Pointer{nil, static, random, ctestCallback()} {
+	for _, draw := range []unsafe.Pointer{nil, static, random, ctestDrawCallback()} {
 		bitCombos([]uint32{1, 8, 0x40, 0x800, 0x1000, 0x4000, 0x1000000, 2}, func(v30 uint32) {
 			bitCombos([]uint32{0x2000, 0x400000, 0x800000, 0x80000000, 1}, func(v28 uint32) {
 				d.set32(300, uint32(uintptr(draw)))

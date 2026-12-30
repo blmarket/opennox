@@ -7,9 +7,11 @@ import (
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/server"
 )
+
+type radialPushFunc = funcptr.Callback[func(unit int32, distBits uint32, ctx int32)]
 
 func spellSound367(id int32, phase int, target *nox_object_t) {
 	nox_xxx_aud_501960(int32(nox_xxx_spellGetAud44_424800(int(id), phase)), target, 0, 0)
@@ -165,7 +167,7 @@ func nox_xxx_useShock_52C5A0(id int32, owner int32, caster int32, source *server
 	glyph := glyphType367()
 	if source != nil && uint32(source.TypeInd) == glyph {
 		damage := nox_float2int(float32(GetServer().S().Balance.FloatInd("ShockTrapDamage", int(level)-1)))
-		ccall.CallVoidInt5(AsObjectP(intPtr(*args)).Damage, int(*args), int(caster), int(caster), int(damage), 9)
+		callDamage(AsObjectP(intPtr(*args)).Damage, intPtr(*args), intPtr(caster), intPtr(caster), int32(damage), 9)
 	} else {
 		enchant367((*nox_object_t)(intPtr(*args)), 22, "ShockEnchantDuration", int8(level))
 	}
@@ -266,7 +268,7 @@ func (push radialPush) apply(unit int32) {
 	}
 	accel := float32(float64(power) / float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(unit)))))
 	if push.callback != 0 {
-		ccall.CallVoidInt3(intPtr(push.callback), int(unit), int(math.Float32bits(d)), int(push.context))
+		(*radialPushFunc)(intPtr(push.callback)).Func()(unit, math.Float32bits(d), push.context)
 	}
 	AsObjectP(p).ForceVec.X = AsObjectP(p).ForceVec.X + accel*delta.X/d
 	AsObjectP(p).ForceVec.Y = AsObjectP(p).ForceVec.Y + accel*delta.Y/d

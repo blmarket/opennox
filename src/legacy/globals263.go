@@ -16,7 +16,7 @@ import (
 // wake collisions, gold initialization, field guide damage bonus, spell phoneme audio broadcast,
 // distance threshold check, and point-on-line projection, ported to Go.
 
-func checkModifProtect263(p1, targetFn unsafe.Pointer, cap1 float64, cap1Inclusive bool, buff int8, tableKey string, cap2 float64) float64 {
+func checkModifProtect263(p1 unsafe.Pointer, targetFn *server.ModifEngageFunc, cap1 float64, cap1Inclusive bool, buff int8, tableKey string, cap2 float64) float64 {
 	if p1 == nil {
 		return 0.0
 	}
@@ -57,15 +57,15 @@ func checkModifProtect263(p1, targetFn unsafe.Pointer, cap1 float64, cap1Inclusi
 }
 
 func nox_xxx_checkFireProtect_4DFE40(a1 *uint32) float64 {
-	return checkModifProtect263(unsafe.Pointer(a1), cptr_sub_4DFD10, 0.5, false, 17, "FireSpellProtection", 0.60000002)
+	return checkModifProtect263(unsafe.Pointer(a1), modifEngageFuncFireProtect, 0.5, false, 17, "FireSpellProtection", 0.60000002)
 }
 
 func nox_xxx_checkElectrProtect_4DFF40(a1 *uint32) float64 {
-	return checkModifProtect263(unsafe.Pointer(a1), cptr_nox_xxx_buff_4DFD80, 0.5, true, 20, "ElectricitySpellProtection", 0.60000002)
+	return checkModifProtect263(unsafe.Pointer(a1), modifEngageFuncLightningProtect, 0.5, true, 20, "ElectricitySpellProtection", 0.60000002)
 }
 
 func nox_xxx_getPoisonDmg_4E0040(a1 *uint32) float64 {
-	return checkModifProtect263(unsafe.Pointer(a1), cptr_nox_xxx_checkPoisonProtectEnch_4DFDE0, 0.69999999, false, 18, "PoisonSpellProtection", 0.89999998)
+	return checkModifProtect263(unsafe.Pointer(a1), modifEngageFuncPoisonProtect, 0.69999999, false, 18, "PoisonSpellProtection", 0.89999998)
 }
 
 func nox_xxx_unitFreeze_4E79C0(obj *nox_object_t, a2 int32) int8 {
@@ -169,7 +169,7 @@ func nox_xxx_collideSulphurShot2_4E9D80(a1, a2 int32, a3 *float32) {
 		p2 := intPtr(a2)
 		if nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(p1), (*nox_object_t)(p2)) == 0 {
 			v5 := int32(*(*uint32)(v3))
-			if nox_common_gameFlags_check_40A5C0(4096) && AsObjectP(p1).Collide == cptr_nox_xxx_collideSulphurShot_4E9E50 {
+			if nox_common_gameFlags_check_40A5C0(4096) && AsObjectP(p1).Collide == collideFuncYellowStarShot {
 				v5 = 3 * v5
 			}
 			v6 := int32(uintptr(unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1)))))

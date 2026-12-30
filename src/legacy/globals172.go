@@ -3,8 +3,14 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/client/gui"
 )
+
+func callAnimFuncPtr(fn *[0]byte) {
+	if fn != nil {
+		_ = (*gui.AnimFunc)(unsafe.Pointer(fn)).Func()()
+	}
+}
 
 // Functions of the ends of the animations of the menus (of the classes, the options, the inputs
 // and the colors), and the frees of the dialog of the amounts of items, ported to Go. They keep
@@ -16,7 +22,7 @@ func sub_4A49A0() int32 {
 	v0 := nox_wnd_xxx_1307732.field_13
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1307732)
 	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1307736)))))
-	ccall.CallIntVoid(unsafe.Pointer(v0))
+	callAnimFuncPtr(v0)
 	return 1
 }
 
@@ -26,7 +32,7 @@ func sub_4AB0C0() int32 {
 	v0 := nox_wnd_xxx_1309740.field_13
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1309740)
 	nox_xxx_windowDestroyMB_46C4E0((*nox_window)(dword_5d4594_1309720))
-	ccall.CallIntVoid(unsafe.Pointer(v0))
+	callAnimFuncPtr(v0)
 	return 1
 }
 
@@ -38,7 +44,7 @@ func sub_4CBBB0() int32 {
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1522608)
 	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1522604)))))
 	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1522612)))))
-	ccall.CallIntVoid(unsafe.Pointer(v0))
+	callAnimFuncPtr(v0)
 	return 1
 }
 
@@ -52,7 +58,7 @@ func sub_4A6C90() int32 {
 	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1308084)))))
 	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1308088)))))
 	if v0 != nil {
-		ccall.CallIntVoid(unsafe.Pointer(v0))
+		callAnimFuncPtr(v0)
 		return 1
 	}
 	nox_client_resetScreenParticles_431510()

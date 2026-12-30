@@ -191,6 +191,8 @@ func nox_xxx_monsterTestBlockShield_533E70(a1 *nox_object_t) int32 {
 	// sub_533EB0: of the nearest (of its distance at 2487988, of 1e9 at most), or 0.
 	*memmap.PtrUint32(0x5D4594, 2487956) = 0
 	*memmap.PtrUint32(0x5D4594, 2487988) = 1315859240 // 1e9
-	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(a1)).PosVec)), 100.0, cptr_sub_533EB0, a1)
+	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(unsafe.Pointer(a1)).PosVec)), 100.0, func(obj, data unsafe.Pointer) {
+		sub_533EB0(int32(uintptr(obj)), int32(uintptr(data)))
+	}, a1)
 	return int32(memmap.Uint32(0x5D4594, 2487956))
 }

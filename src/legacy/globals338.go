@@ -20,11 +20,6 @@ func g338RenameCb(v4 unsafe.Pointer, ev int, a1, a2, a3 int32) {
 }
 
 func sub_542BF0(a1, a2, a3 int32) *int8 {
-	xTrig := uintptr(g338_xfer_trigger())
-	xMon := uintptr(g338_xfer_monster())
-	xHole := uintptr(g338_xfer_hole())
-	xGen := uintptr(g338_xfer_mongen())
-
 	for v3 := sub_5049D0(); v3 != nil; v3 = unsafe.Pointer(uintptr(uint32(sub_5049E0(int32(uintptr(v3)))))) {
 		v4 := unsafe.Pointer(uintptr(*(*uint32)(v3)))
 		if uint32(AsObjectP(v4).ObjFlags)&0x80000000 != 0 {
@@ -39,19 +34,18 @@ func sub_542BF0(a1, a2, a3 int32) *int8 {
 			}
 			g338RenameCb(v4, 14, a1, a2, a3)
 			v10 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(v4))
-			v11 := uintptr(nox_objectTypeGetXfer(v10))
-			switch v11 {
-			case xTrig:
+			switch nox_objectTypeGetXfer(v10) {
+			case xferFuncTrigger:
 				g338RenameCb(v4, 1, a1, a2, a3)
 				g338RenameCb(v4, 2, a1, a2, a3)
 				g338RenameCb(v4, 0, a1, a2, a3)
-			case xMon:
+			case xferFuncMonster:
 				for _, ev := range []int{3, 5, 4, 6, 7, 8, 9, 10, 11} {
 					g338RenameCb(v4, ev, a1, a2, a3)
 				}
-			case xHole:
+			case xferFuncHole:
 				g338RenameCb(v4, 12, a1, a2, a3)
-			case xGen:
+			case xferFuncMonsterGen:
 				for _, ev := range []int{15, 16, 18, 17} {
 					g338RenameCb(v4, ev, a1, a2, a3)
 				}
@@ -161,7 +155,7 @@ func nox_xxx_mobActionDead1_544D80(a1 *uint32) int8 {
 	AsObjectP(p1).Pos24.Y = 0
 	AsObjectP(p1).Pos24.X = 0
 	if v2 := asMonsterUpdate(v1).MonsterDef.DeadFunc232; v2 != nil {
-		g338_call_death_cb(v2, a1)
+		_ = v2.Func()(AsObjectP(p1))
 	}
 	if nox_xxx_unitIsZombie_534A40((*server.Object)(p1)) != 0 {
 		v3 := int(int32(float32(s.Balance.FloatInd("ZombieDeadDuration", 0))))

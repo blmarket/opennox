@@ -33,7 +33,9 @@ func sub_5481C0(a1 int32) {
 	AsObjectP(p1).Pos24.X = 0
 	AsObjectP(p1).Pos24.Y = 0
 	if uint8(AsObjectP(p1).ObjFlags)&0x60 == 0 {
-		nox_xxx_getUnitsInRect_517C10((*float4)(unsafe.Pointer(&AsObjectP(p1).CollideP1)), cptr_sub_548220, p1)
+		nox_xxx_getUnitsInRect_517C10((*float4)(unsafe.Pointer(&AsObjectP(p1).CollideP1)), func(obj, data unsafe.Pointer) {
+			sub_548220((*int32)(obj), (*float32)(data))
+		}, p1)
 		if uint8(AsObjectP(p1).ObjFlags)&8 == 0 {
 			switch uint32(AsObjectP(p1).Shape.Kind) {
 			case 2:

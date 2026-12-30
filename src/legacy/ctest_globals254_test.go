@@ -7,7 +7,7 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestfn_nox_thing_cond_animate_draw() unsafe.Pointer {
-	return cptr_nox_thing_cond_animate_draw
+	return unsafe.Pointer(drawFuncCondAnimate)
 }
 
 func ctest_nox_thing_read_FLOR_411540(a1 *nox_memfile, a2 unsafe.Pointer) int32 {

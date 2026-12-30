@@ -96,13 +96,12 @@ func sub_548360(a1, a2 int32) int32 {
 		*memmap.PtrUint32(0x5D4594, 2490516) = v2
 	}
 	p1, p3 := intPtr(a1), intPtr(a2)
-	pent := uint32(uintptr(cptr_nox_xxx_collidePentagram_4EAB20))
-	v4 := uint32(uintptr(AsObjectP(p1).Collide))
-	if v4 == pent && uint32(AsObjectP(p3).TypeInd) == v2 {
+	v4 := AsObjectP(p1).Collide
+	if v4 == collideFuncPentagram && uint32(AsObjectP(p3).TypeInd) == v2 {
 		return 0
 	}
-	v5 := uint32(uintptr(AsObjectP(p3).Collide))
-	if v5 == pent && uint32(AsObjectP(p1).TypeInd) == v2 {
+	v5 := AsObjectP(p3).Collide
+	if v5 == collideFuncPentagram && uint32(AsObjectP(p1).TypeInd) == v2 {
 		return 0
 	}
 	v6 := uint32(AsObjectP(p1).ObjClass)
@@ -120,7 +119,7 @@ func sub_548360(a1, a2 int32) int32 {
 		return 0
 	}
 	v8 := uint32(AsObjectP(p3).ObjFlags)
-	if v8&0x60 != 0 || a1 == a2 || v4 == 0 || v5 == 0 {
+	if v8&0x60 != 0 || a1 == a2 || v4 == nil || v5 == nil {
 		return 0
 	}
 	// (v9 is a short of the C code.)

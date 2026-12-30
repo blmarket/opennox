@@ -148,7 +148,7 @@ func TestSpells367Fumble(t *testing.T) {
 		item.set32(8, class)
 		item.set32(12, 2)
 		item.set32(16, 0x100)
-		item.set32(712, dropAddr367())
+		(*server.Object)(item.ptr(0)).Drop = dropFunc367()
 		item.set32(496, p.u32(504))
 		p.setPtr(504, item)
 	}

@@ -185,7 +185,7 @@ func TestWorldInventoryObserverBookDraws(t *testing.T) {
 		for off := 0; off < 512; off += 4 {
 			v := dr.u32(off)
 			if off == 300 {
-				v = uint32(bool2int(v == uint32(uintptr(ctestCallback()))))
+				v = uint32(bool2int(v == uint32(uintptr(ctestDrawCallback()))))
 			}
 			out = append(out, v)
 		}
@@ -271,7 +271,7 @@ func TestWorldInventoryObserverBookDraws(t *testing.T) {
 			for off := 0; off < 512; off += 4 {
 				dr.set32(off, rnd.Uint32())
 			}
-			dr.set32(300, uint32(uintptr(ctestCallback())))
+			dr.set32(300, uint32(uintptr(ctestDrawCallback())))
 			switch rnd.IntN(4) {
 			case 0:
 				alt.set32(0, 0)

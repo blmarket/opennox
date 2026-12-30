@@ -2,11 +2,20 @@ package gui
 
 import (
 	"image"
-	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
+
+type AnimFn = func() int
+type AnimFunc = funcptr.Callback[AnimFn]
+
+func NewAnimFunc(name string, fn AnimFn) *AnimFunc {
+	if fn == nil {
+		panic("nil gui anim callback: " + name)
+	}
+	return funcptr.New(name, fn)
+}
 
 var (
 	AnimSpeed = 1
@@ -88,11 +97,11 @@ type Anim struct {
 	dpIn          image.Point    // 8, 32
 	next          *Anim          // 10, 40
 	prev          *Anim          // 11, 44
-	Func12Ptr     unsafe.Pointer // // 12, 48; func() int
-	Func13Ptr     unsafe.Pointer // 13, 52; func() int
-	FncDoneOutPtr unsafe.Pointer // 14, 56; func() int
-	FncDoneInPtr  unsafe.Pointer // 15, 60; func()
-	state         AnimState      // 16, 64
+	Func12Ptr     *AnimFunc   // 12, 48; func() int
+	Func13Ptr     *AnimFunc   // 13, 52; func() int
+	FncDoneOutPtr *AnimFunc   // 14, 56; func() int
+	FncDoneInPtr  *AnimFunc   // 15, 60; func()
+	state         AnimState   // 16, 64
 }
 
 func (a *Anim) Free() {
@@ -129,11 +138,17 @@ func (a *Anim) Window() *Window {
 }
 
 func (a *Anim) Func12() int {
-	return ccall.CallIntVoid(a.Func12Ptr)
+	if a.Func12Ptr == nil {
+		return 0
+	}
+	return a.Func12Ptr.Func()()
 }
 
 func (a *Anim) Func13() int {
-	return ccall.CallIntVoid(a.Func13Ptr)
+	if a.Func13Ptr == nil {
+		return 0
+	}
+	return a.Func13Ptr.Func()()
 }
 
 func (a *Anim) doOut() {
@@ -170,7 +185,7 @@ func (a *Anim) doOut() {
 		a.SetState(AnimOutDone)
 		SetAnimGlobalState(AnimOutDone)
 		if a.FncDoneOutPtr != nil {
-			ccall.CallIntVoid(a.FncDoneOutPtr)
+			_ = a.FncDoneOutPtr.Func()()
 		}
 	}
 }
@@ -209,7 +224,7 @@ func (a *Anim) doIn() {
 		a.SetState(AnimInDone)
 		SetAnimGlobalState(AnimInDone)
 		if a.FncDoneInPtr != nil {
-			ccall.CallVoidVoid(a.FncDoneInPtr)
+			_ = a.FncDoneInPtr.Func()()
 		}
 		FocusMainBg()
 	}

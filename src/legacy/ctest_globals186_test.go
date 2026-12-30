@@ -7,11 +7,11 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestfn_nox_xxx_gripEffect_4E0480() unsafe.Pointer {
-	return cptr_nox_xxx_gripEffect_4E0480
+	return unsafe.Pointer(modifDefendFuncGrip)
 }
 
 func ctestfn_nox_xxx_inversionEffect_4E03D0() unsafe.Pointer {
-	return cptr_nox_xxx_inversionEffect_4E03D0
+	return unsafe.Pointer(modifDefendFuncInversion)
 }
 
 func ctest_sub_51B860(a1 *nox_object_t) int8 {

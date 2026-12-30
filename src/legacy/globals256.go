@@ -118,7 +118,7 @@ func sub_466C40(a1 int32) int32 {
 			return 0
 		}
 		nox_xxx_wndSetID_46B080(w, b.id)
-		nox_gui_winSetFunc96_46B070(w, cptr_sub_466E20)
+		nox_gui_winSetFunc96_46B070(w, winTooltip_sub_466E20)
 	}
 	return 1
 }

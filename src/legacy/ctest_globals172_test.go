@@ -2,9 +2,18 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"unsafe"
 
-var _ unsafe.Pointer
+	"github.com/opennox/opennox/v1/client/gui"
+)
+
+var (
+	_                            unsafe.Pointer
+	ctest172CliDrawConnectedLoop = gui.NewAnimFunc("ctest172_cliDrawConnectedLoop", func() int {
+		return nox_xxx_cliDrawConnectedLoop_43B360()
+	})
+)
 
 func ctestvar_nox_wnd_xxx_1307732() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&nox_wnd_xxx_1307732), int(unsafe.Sizeof(nox_wnd_xxx_1307732))
@@ -47,7 +56,7 @@ func ctestvar_dword_5d4594_1319236() (unsafe.Pointer, int) {
 }
 
 func ctestfn_nox_xxx_cliDrawConnectedLoop_43B360() unsafe.Pointer {
-	return cptr_nox_xxx_cliDrawConnectedLoop_43B360
+	return unsafe.Pointer(ctest172CliDrawConnectedLoop)
 }
 
 func ctest_sub_4A49A0() int32 {

@@ -22,7 +22,7 @@ import (
 
 var (
 	thingsLog        = log.New("things")
-	ThingDrawDefault unsafe.Pointer
+	ThingDrawDefault *DrawFunc
 )
 
 type ThingFieldFunc func(typ *ObjectType, f *binfile.MemFile, str string, buf []byte) error
@@ -161,10 +161,10 @@ type ObjectType struct {
 	ShapeW         float32         // 19, 0x4c, 76
 	ShapeH         float32         // 20, 0x50, 80
 	Field_54       uint32          // 21, 0x54
-	DrawFunc       unsafe.Pointer  // 22, 0x58, 88, same as nox_drawable->draw_func
-	DrawData       unsafe.Pointer  // 23, 0x5c, 92
-	Field_60       uint32          // 24, 0x60, 96
-	ClientUpdate   unsafe.Pointer  // 25, 0x64, 100
+	DrawFunc       *DrawFunc         // 22, 0x58, 88, same as nox_drawable->draw_func
+	DrawData       unsafe.Pointer    // 23, 0x5c, 92
+	Field_60       uint32            // 24, 0x60, 96
+	ClientUpdate   *ClientUpdateFunc // 25, 0x64, 100
 	AudioLoop      uint32          // 26, 0x68, 104
 	ObjNext        *ObjectType     // 27, 0x6c, 108
 	PrettyImage    uint32          // 28, 0x70, 112

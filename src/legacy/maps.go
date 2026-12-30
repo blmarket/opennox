@@ -203,8 +203,8 @@ func Nox_xxx_tileFreeTileOne_4221E0(p *mapio.Tile) {
 	nox_xxx_tileFreeTileOne_4221E0(p)
 }
 
-func Get_nox_client_mapSpecialRWObjectData_4AC610() unsafe.Pointer {
-	return cptr_nox_client_mapSpecialRWObjectData_4AC610
+func Nox_client_mapSpecialRWObjectData_4AC610(_ unsafe.Pointer) int {
+	return int(nox_client_mapSpecialRWObjectData_4AC610())
 }
 
 func Sub_4DE410(pli ntype.PlayerInd) {

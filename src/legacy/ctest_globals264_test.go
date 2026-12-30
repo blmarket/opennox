@@ -5,7 +5,7 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapgen"
 )
@@ -15,13 +15,12 @@ var _ unsafe.Pointer
 var (
 	ctest264_cb2_log [32][2]int32
 	ctest264_cb2_n   int
-	ctest264_cb2_ptr = ccall.Register("ctest264_cb2", func(a *ccall.Args) ccall.Ret {
+	ctest264_cb2_ptr = funcptr.New("ctest264_cb2", func(a0, a1 int32) {
 		if ctest264_cb2_n < 32 {
-			ctest264_cb2_log[ctest264_cb2_n][0] = a.Int32(0)
-			ctest264_cb2_log[ctest264_cb2_n][1] = a.Int32(1)
+			ctest264_cb2_log[ctest264_cb2_n][0] = a0
+			ctest264_cb2_log[ctest264_cb2_n][1] = a1
 		}
 		ctest264_cb2_n++
-		return ccall.RetVoid()
 	})
 )
 
@@ -117,7 +116,7 @@ func ctest_nox_xxx_mapGenUpdateRoomRect_521850(a1 *nox_mapgen_room_t) int32 {
 	return nox_xxx_mapGenUpdateRoomRect_521850(a1)
 }
 
-func ctest_cb2_264() unsafe.Pointer { return ctest264_cb2_ptr }
+func ctest_cb2_264() unsafe.Pointer { return unsafe.Pointer(ctest264_cb2_ptr) }
 
 func ctest_cb2_264_take() [][2]int32 {
 	n := ctest264_cb2_n

@@ -185,21 +185,7 @@ func TestTradeGridClick(t *testing.T) {
 }
 
 func TestTileTables(t *testing.T) {
-	cnt := cvar(ctestvar_dword_5d4594_3804684()).restored(t)
-	tbl := cmemmap(0x973F18, 6088, 16*40).restored(t)
 	var res []any
-	for seed := uint64(0); seed < 40; seed++ {
-		r := newTestRand(seed)
-		cnt.set32(0, 0)
-		for k := 0; k < 1+r.IntN(30); k++ {
-			a := newCmem(t, 4*27)
-			for _, i := range []int{2, 3, 21, 26} {
-				a.set32(4*i, uint32(r.IntN(2)))
-			}
-			res = append(res, ctest_sub_47FCE0(a.ptr(0), 0), cnt.u32(0))
-		}
-		res = append(res, tbl.clone())
-	}
 
 	// Edges of walls to fix.
 	n := cvar(ctestvar_dword_5d4594_2487248()).restored(t)
@@ -235,7 +221,7 @@ func TestTileTables(t *testing.T) {
 		}
 		res = append(res, n.u32(0), full.u32(0), stack[:12*40].clone())
 	}
-	require.Equal(t, "28245ba3b0e314f4636190a3d68057116724a4e6", hashResults(res...))
+	require.Equal(t, "c62952fbc5f71a7b62f5495c7284a26e92857835", hashResults(res...))
 }
 
 func TestScriptGetJournal(t *testing.T) {

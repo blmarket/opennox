@@ -35,7 +35,9 @@ func nox_xxx_clientEnumHover_476FA0() {
 	v2.field_C = mpos.y + 96
 	v2.field_4 = mpos.y - 96
 	dword_5d4594_1096636 = 0
-	nox_xxx_forEachSprite_49AB00(&v2, cptr_nox_xxx_clientOnCursorHover_477050, int(uintptr(unsafe.Pointer(mpos))))
+	nox_xxx_forEachSprite_49AB00(&v2, func(dr *nox_drawable, data int) {
+		nox_xxx_clientOnCursorHover_477050(int32(uintptr(unsafe.Pointer(dr))), (*int2)(intPtr(int32(data))))
+	}, int(uintptr(unsafe.Pointer(mpos))))
 }
 
 func sub_479300(a1, a2, a3 int32, a4 int16, a5 int32) *uint32 {
@@ -108,7 +110,7 @@ func sub_4795E0(a1, a2 int32) int32 {
 	v10 := sub_467700(a1)
 	v9 := int32(AsDrawableP(v5).TypeIDVal)
 	str := nox_strman_loadString_40F1D0(internCStr("SellLabel"), nil, internCStr("C:\\NoxPost\\src\\client\\Gui\\GUIShop.c"), 1504)
-	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, cptr_sub_479690, cptr_sub_479680)
+	res = nox_gui_itemAmountDialog_4C0430(str, mpos.x, mpos.y, a1, v9, v2, v10, 0, unsafe.Pointer(itemAmountFuncSub479690), unsafe.Pointer(itemAmountFuncSub479680))
 	dword_5d4594_1098616 = 1
 	return res
 }

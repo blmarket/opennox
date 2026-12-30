@@ -74,7 +74,7 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) int8 {
 	p := unsafe.Pointer(a1p)
 	v1 := uint32(uintptr(unsafe.Pointer(AsObjectP(p).Update)))
 	if v1 == 0 {
-		if v1 = uint32(uintptr(AsObjectP(p).Collide)); v1 == 0 || uint8(AsObjectP(p).ObjFlags)&0x40 != 0 {
+		if v1 = uint32(uintptr(unsafe.Pointer(AsObjectP(p).Collide))); v1 == 0 || uint8(AsObjectP(p).ObjFlags)&0x40 != 0 {
 			return int8(uint8(v1))
 		}
 	}
@@ -86,8 +86,8 @@ func nox_xxx_unitHasCollideOrUpdateFn_537610(a1p *nox_object_t) int8 {
 		v2 = uint32(AsObjectP(p).ObjClass)
 		v4 := AsObjectP(p).Collide
 		v5 := uint32(AsObjectP(p).TypeInd)
-		ok = v2&0xE080 != 0 || v4 == cptr_nox_xxx_collideFist_4EADF0 ||
-			v4 == cptr_nox_xxx_collideUndeadKiller_4EBD40 || v5 == v3 || v5 == v1
+		ok = v2&0xE080 != 0 || v4 == collideFuncFist ||
+			v4 == collideFuncUndeadKiller || v5 == v3 || v5 == v1
 	}
 	if !ok || uint8(AsObjectP(p).ObjFlags)&4 == 0 {
 		return int8(uint8(v1))

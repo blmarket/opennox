@@ -680,9 +680,6 @@ func nox_xxx_loadShopItems_50E970(a1 *server.TradeSession) {
 			if cnt > 0 {
 				attrs, free44 := alloc.New(server.ModifierInitData{})
 				defer free44()
-				fnSpell := uint32(c294_fn_XFerSpellReward())
-				fnAbil := uint32(c294_fn_XFerAbilityReward())
-				fnGuide := uint32(c294_fn_XFerFieldGuide())
 				type shopItem294 struct {
 					TypeInd uint32
 					Count   uint8
@@ -702,14 +699,13 @@ func nox_xxx_loadShopItems_50E970(a1 *server.TradeSession) {
 								attrs.Modifiers = it.Mods
 								nox_xxx_modifSetItemAttrs_4E4990(asObjectC(v35), attrs)
 							}
-							xfer := uint32(uintptr(v35.Xfer))
-							if xfer == fnSpell {
+							if v35.Xfer == xferFuncSpellReward {
 								*(*uint8)(v35.UseData.Ptr) = byte(it.Param)
 							}
-							if xfer == fnAbil {
+							if v35.Xfer == xferFuncAbilityReward {
 								*(*uint8)(v35.UseData.Ptr) = byte(it.Param)
 							}
-							if xfer == fnGuide {
+							if v35.Xfer == xferFuncFieldGuide {
 								cStrcpy((*int8)(v35.UseData.Ptr), nox_xxx_getUnitNameByThingType_4E3A80(int(it.Param)))
 							}
 							addObj(v35)

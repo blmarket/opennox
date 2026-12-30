@@ -3,7 +3,7 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/client/gui"
 )
 
 var (
@@ -16,10 +16,9 @@ var (
 	g321CallCnt int32
 )
 
-var g321StubField94Ptr = ccall.Register("g321_stub_field94", func(a *ccall.Args) ccall.Ret {
-	win := (*nox_window)(a.Ptr(0))
-	msg := a.Int32(1)
-	a3 := a.UPtr(2)
+var g321StubField94Ptr = gui.NewWindowProcFunc("g321_stub_field94", func(w *gui.Window, ev uint32, a3, _ uintptr) uintptr {
+	win := (*nox_window)(w.C())
+	msg := int32(ev)
 	if g321CallCnt < 60 {
 		if win != nil {
 			g321CallLog[g321CallCnt] = win.id
@@ -31,26 +30,26 @@ var g321StubField94Ptr = ccall.Register("g321_stub_field94", func(a *ccall.Args)
 		g321CallCnt++
 	}
 	if msg == 16413 {
-		return ccall.RetPtr(unsafe.Pointer(&g321TextBuf[0]))
+		return uintptr(unsafe.Pointer(&g321TextBuf[0]))
 	}
 	if msg == 16414 {
 		if a3 != 0 {
-			nox_wcscpy(&g321SetBuf[0], (*uint16)(a.Ptr(2)))
+			nox_wcscpy(&g321SetBuf[0], (*uint16)(unsafe.Pointer(a3)))
 		} else {
 			g321SetBuf[0] = 0
 		}
-		return ccall.RetInt(1)
+		return 1
 	}
 	if msg == 16404 {
-		return ccall.RetPtr(unsafe.Pointer(&g321SelArr[0]))
+		return uintptr(unsafe.Pointer(&g321SelArr[0]))
 	}
 	if msg == 16406 {
 		if a3 == 0 {
-			return ccall.RetPtr(unsafe.Pointer(&g321Item0[0]))
+			return uintptr(unsafe.Pointer(&g321Item0[0]))
 		}
-		return ccall.RetPtr(unsafe.Pointer(&g321Item1[0]))
+		return uintptr(unsafe.Pointer(&g321Item1[0]))
 	}
-	return ccall.RetInt(0)
+	return 0
 })
 
 func g321Sub4533D0(a1, a2, a3, a4 int32) int32 {
@@ -86,7 +85,7 @@ func g321Sub456500() int32 {
 }
 
 func g321AttachStub(w *nox_window) {
-	w.field_94 = (*[0]byte)(g321StubField94Ptr)
+	w.field_94 = (*[0]byte)(unsafe.Pointer(g321StubField94Ptr))
 }
 
 func g321SetStubText(s string) {

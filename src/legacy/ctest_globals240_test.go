@@ -7,7 +7,7 @@ import "unsafe"
 var _ unsafe.Pointer
 
 func ctestfn_sub_4873C0() unsafe.Pointer {
-	return cptr_sub_4873C0
+	return unsafe.Pointer(audioFuncSub4873C0)
 }
 
 func ctest_sub_487680(a1 unsafe.Pointer) {

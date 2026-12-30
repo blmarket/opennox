@@ -10,7 +10,6 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/opennox/opennox/v1/server/mapio"
@@ -284,7 +283,7 @@ func (legacyMapGenHost) MapReadSection(corners *mapgen.MapCorners, name string, 
 	return int(nox_xxx_mapReadSection_426EA0(unsafe.Pointer(corners), (*int8)(unsafe.Pointer(s)), (*uint32)(unsafe.Pointer(errOut))))
 }
 func (legacyMapGenHost) CallObjectXFer(obj *server.Object, bounds *mapgen.Int4) int {
-	return ccall.CallIntPtr2(obj.Xfer, obj.CObj(), unsafe.Pointer(bounds))
+	return obj.CallXferRaw(unsafe.Pointer(bounds))
 }
 func (legacyMapGenHost) PlaceLoadedObject(obj *server.Object, flags int, bounds *mapgen.Int4) {
 	legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(int32(flags))), (*xfer.Int2)(unsafe.Pointer(bounds)))
@@ -379,17 +378,17 @@ func (legacyMapGenHost) ObjectTypeName(obj *server.Object) string {
 func (legacyMapGenHost) IsDoorXFer(typeName string) bool {
 	s, free := alloc.CString(typeName)
 	defer free()
-	return nox_objectTypeGetXfer((*int8)(unsafe.Pointer(s))) == cptr_nox_xxx_XFerDoor_4F4CB0
+	return nox_objectTypeGetXfer((*int8)(unsafe.Pointer(s))) == xferFuncDoor
 }
 func (legacyMapGenHost) IsSpellRewardXFer(typeName string) bool {
 	s, free := alloc.CString(typeName)
 	defer free()
-	return nox_objectTypeGetXfer((*int8)(unsafe.Pointer(s))) == cptr_nox_xxx_XFerSpellReward_4F5F30
+	return nox_objectTypeGetXfer((*int8)(unsafe.Pointer(s))) == xferFuncSpellReward
 }
 func (legacyMapGenHost) IsExitXFer(typeName string) bool {
 	s, free := alloc.CString(typeName)
 	defer free()
-	return nox_objectTypeGetXfer((*int8)(unsafe.Pointer(s))) == cptr_nox_xxx_XFerExit_4F4B90
+	return nox_objectTypeGetXfer((*int8)(unsafe.Pointer(s))) == xferFuncExit
 }
 func (legacyMapGenHost) SpellIDByName(name string) int {
 	s, free := alloc.CString(name)

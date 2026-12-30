@@ -286,7 +286,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 int32) {
 					sub_4E86E0((*server.Object)(intPtr(a1)), (*float32)(p2))
 				}
 				v5 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
-				g340_call_v5(uint32(uint32(uintptr(AsObjectP(p2).Damage))), a2, int32(uintptr(unsafe.Pointer(v5))), a1, int32(v4), 2)
+				callDamage(AsObjectP(p2).Damage, p2, unsafe.Pointer(v5), intPtr(a1), int32(v4), 2)
 				if uint32(AsObjectP(p2).ObjClass)&0x20006 != 0 {
 					nox_xxx_unitMove_4E7010((*nox_object_t)(p1), (*float2)(unsafe.Pointer(&AsObjectP(p1).PrevPos)))
 					doPain = false
@@ -435,7 +435,9 @@ func nox_xxx_collideDoor_4E8AC0(a2, a3 int32) {
 		sub_4E8390(a2)
 		sub_4D71E0(int32(s.Frame()))
 	}
-	nox_xxx_getUnitsInRect_517C10(a1r, g340_fn_4E8340(), unsafe.Pointer(a3a))
+	nox_xxx_getUnitsInRect_517C10(a1r, func(obj, data unsafe.Pointer) {
+		nox_xxx_fnFindCloseDoors_4E8340((*float32)(obj), (*ntype.Point32)(data))
+	}, unsafe.Pointer(a3a))
 	nox_xxx_aud_501960(234, (*nox_object_t)(p2), 0, 0)
 	pv8 := unsafe.Pointer(v8)
 	v16 := unsafe.Pointer(AsObjectP(pv8).InvHolder)

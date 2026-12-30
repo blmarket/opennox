@@ -1,11 +1,8 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/noxscript/ns/asm"
 
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server/noxscript"
 )
 
@@ -22,9 +19,9 @@ func nox_script_shouldReadEvenMoreXxx(fi int) bool {
 	return bool(Nox_script_shouldReadEvenMoreXxx(asm.Builtin(fi)))
 }
 
-func wrapScriptC(fnc unsafe.Pointer) noxscript.Builtin {
+func wrapScriptInt32(fnc func() int32) noxscript.Builtin {
 	return func(_ noxscript.VM) int {
-		return ccall.CallIntVoid(fnc)
+		return int(fnc())
 	}
 }
 
@@ -50,23 +47,23 @@ func Sub_512E80(str string) int {
 }
 
 var noxScriptBuiltins = [asm.BuiltinGetScore + 1]noxscript.Builtin{
-	asm.BuiltinSetQuestStatus:      wrapScriptC(cptr_nox_script_SetQuestInt_514BE0),
-	asm.BuiltinSetQuestStatusFloat: wrapScriptC(cptr_nox_script_SetQuestFloat_514C10),
-	asm.BuiltinGetQuestStatus:      wrapScriptC(cptr_nox_script_GetQuestInt_514C40),
-	asm.BuiltinGetQuestStatusFloat: wrapScriptC(cptr_nox_script_GetQuestFloat_514C60),
-	asm.BuiltinResetQuestStatus:    wrapScriptC(cptr_nox_script_ResetQuestStatus_514C90),
-	asm.BuiltinSetRoamFlag:         wrapScriptC(cptr_nox_script_SetRoamFlag_515C40),
-	asm.BuiltinGroupSetRoamFlag:    wrapScriptC(cptr_nox_script_SetRoamFlagGroup_515CB0),
-	asm.BuiltinJournalDelete:       wrapScriptC(cptr_nox_script_JournalDelete_515550),
-	asm.BuiltinJournalEdit:         wrapScriptC(cptr_nox_script_JournalEdit_5155A0),
-	asm.BuiltinGiveXp:              wrapScriptC(cptr_nox_script_GiveExp_516190),
+	asm.BuiltinSetQuestStatus:      wrapScriptInt32(nox_script_SetQuestInt_514BE0),
+	asm.BuiltinSetQuestStatusFloat: wrapScriptInt32(nox_script_SetQuestFloat_514C10),
+	asm.BuiltinGetQuestStatus:      wrapScriptInt32(nox_script_GetQuestInt_514C40),
+	asm.BuiltinGetQuestStatusFloat: wrapScriptInt32(nox_script_GetQuestFloat_514C60),
+	asm.BuiltinResetQuestStatus:    wrapScriptInt32(nox_script_ResetQuestStatus_514C90),
+	asm.BuiltinSetRoamFlag:         func(_ noxscript.VM) int { return int(nox_script_SetRoamFlag_515C40(0)) },
+	asm.BuiltinGroupSetRoamFlag:    wrapScriptInt32(nox_script_SetRoamFlagGroup_515CB0),
+	asm.BuiltinJournalDelete:       wrapScriptInt32(nox_script_JournalDelete_515550),
+	asm.BuiltinJournalEdit:         wrapScriptInt32(nox_script_JournalEdit_5155A0),
+	asm.BuiltinGiveXp:              wrapScriptInt32(nox_script_GiveExp_516190),
 	asm.BuiltinIsTalking:           wrapScriptGo(nox_script_IsTalking_5166A0),
 	asm.BuiltinMakeFriendly:        wrapScriptGo(nox_script_MakeFriendly_516720),
 	asm.BuiltinMakeEnemy:           wrapScriptGo(nox_script_MakeEnemy_516760),
-	asm.BuiltinBecomePet:           wrapScriptC(cptr_nox_script_BecomePet_5167D0),
-	asm.BuiltinBecomeEnemy:         wrapScriptC(cptr_nox_script_BecomeEnemy_516810),
-	asm.BuiltinUnknownb8:           wrapScriptC(cptr_nox_script_builtin_516790),
-	asm.BuiltinUnknownb9:           wrapScriptC(cptr_nox_script_builtin_516850),
-	asm.BuiltinSetHalberd:          wrapScriptC(cptr_nox_script_OblivionGive_516890),
+	asm.BuiltinBecomePet:           wrapScriptInt32(nox_script_BecomePet_5167D0),
+	asm.BuiltinBecomeEnemy:         wrapScriptInt32(nox_script_BecomeEnemy_516810),
+	asm.BuiltinUnknownb8:           func(_ noxscript.VM) int { return int(nox_script_builtin_516790(nil)) },
+	asm.BuiltinUnknownb9:           func(_ noxscript.VM) int { return int(nox_script_builtin_516850(nil)) },
+	asm.BuiltinSetHalberd:          wrapScriptInt32(nox_script_OblivionGive_516890),
 	asm.BuiltinIsTrading:           wrapScriptGo(nox_script_PlayerIsTrading_5166E0),
 }

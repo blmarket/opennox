@@ -28,12 +28,12 @@ func nox_xxx_playerTraceAttack_538330(a1, a2 int32) int32 {
 	dword_5d4594_2488660 = 0
 	v3 := uintptr(attack.Item)
 	if v3 != 0 && (uint32(AsObjectP(unsafe.Pointer(v3)).ObjSubClass)>>8)&0x40 != 0 {
-		sub_518040(int32(uintptr(unsafe.Pointer(&attack.Position))), float32(attack.Reach), int32(uintptr(g332_fn_538510())), a2)
+		sub_518040(int32(uintptr(unsafe.Pointer(&attack.Position))), float32(attack.Reach), radiusCbSub538510, a2)
 		v21 = 25
 	} else {
 		dword_5d4594_2488660 = 0
 		dword_5d4594_2488652 = uint32(math.Float32bits(attack.Reach))
-		sub_518040(a1+56, float32(attack.Reach), int32(uintptr(g332_fn_5386A0())), a1)
+		sub_518040(a1+56, float32(attack.Reach), radiusCbSub5386A0, a1)
 		if dword_5d4594_2488660 != 0 {
 			sub_538510(int32(dword_5d4594_2488660), a2)
 		}

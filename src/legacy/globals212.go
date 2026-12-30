@@ -4,7 +4,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the streams of the audio (the reads of their files and the closes of their files
@@ -67,7 +66,7 @@ func sub_487030(lpMem *nox_audio_driver_t) {
 	// Frees the driver, after the function of its definition (at 24 of its definition at 12) of
 	// it, and the clear of the flag 1 of its definition (read again, at 12).
 	p := unsafe.Pointer(lpMem)
-	ccall.CallVoidPtr((*audioDriverDef212)(lpMem.field_12).Destroy, p)
+	CallAudioFunc((*audioDriverDef212)(lpMem.field_12).Destroy, p)
 	def := (*audioDriverDef212)(lpMem.field_12)
 	def.Flags &^= 1
 	alloc.FreePinned(p)

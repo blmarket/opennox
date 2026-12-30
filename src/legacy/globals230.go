@@ -19,11 +19,11 @@ func nox_xxx_wndEdit_488830(a1 int32) int32 {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := cptr_nox_xxx_wndEditDrawNoImage_488160
+	draw := winDraw_nox_xxx_wndEditDrawNoImage_488160
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = cptr_nox_xxx_wndEditDrawWithImage_488870
+		draw = winDraw_nox_xxx_wndEditDrawWithImage_488870
 	}
-	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_nox_xxx_wndEditProc_487D70, draw, nil))
+	return int32(nox_window_set_all_funcs_go((*nox_window)(win), winProc_nox_xxx_wndEditProc_487D70, draw, nil))
 }
 
 func sub_4CAFB0(a1 int32) int32 {
@@ -34,9 +34,9 @@ func sub_4CAFB0(a1 int32) int32 {
 		return 0
 	}
 	win := intPtr(a1)
-	draw := cptr_sub_4CAFF0
+	draw := winDraw_sub_4CAFF0
 	if int8(uint8(AsWindowP(win).Flags)) < 0 {
-		draw = cptr_sub_4CB1A0
+		draw = winDraw_sub_4CB1A0
 	}
 	return int32(nox_window_set_all_funcs_go((*nox_window)(win), nil, draw, nil))
 }

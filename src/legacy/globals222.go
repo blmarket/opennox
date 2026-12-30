@@ -85,11 +85,7 @@ func sub_4CE200(a1 int32, a2 *client.Drawable, a3 int32, a4 int32) int32 {
 			AsDrawableP(q).ZVal = 0
 			nox_xxx_sprite_45A110_drawable(dr)
 			drawableEffectBytes((*client.Drawable)(q))[0] = uint8(nox_common_randomIntMinMax_415FF0(1, 3, internCStr(file), 57))
-			type drawableCloudUpd222 struct {
-				_        [460]byte
-				UpdateFn uint32
-			}
-			(*drawableCloudUpd222)(q).UpdateFn = uint32(uintptr(cptr_sub_4CE340))
+			setDrawableField115Raw(AsDrawableP(q), clientUpdateFuncSub4CE340)
 			nox_xxx_spriteTransparentDecay_49B950(dr, nox_common_randomIntMinMax_415FF0(10, 32, internCStr(file), 61))
 			nox_xxx_spriteToList_49BC80_drawable(dr)
 			nox_xxx_spriteToSightDestroyList_49BAB0_drawable(dr)

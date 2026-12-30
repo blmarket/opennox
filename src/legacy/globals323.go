@@ -525,26 +525,26 @@ func nox_xxx_bookInit_45B9D0() int32 {
 	(*ImageRefAnim)(asImageRef(aBack).Field_24).OnEnd = unsafe.Pointer(uintptr(g323_fn_click_spell()))
 
 	nox_win_unk1 = nox_window_new(nil, 1196, 5, nox_win_height-323, 285, 168, nil)
-	nox_window_set_all_funcs(nox_win_unk1, (*[0]byte)(cptr_nox_xxx_bookListWndProc_45B5F0), (*[0]byte)(cptr_nox_xxx_bookDrawList_45BD40), nil)
+	nox_window_set_all_funcs(nox_win_unk1, winProc_nox_xxx_bookListWndProc_45B5F0, winDraw_nox_xxx_bookDrawList_45BD40, nil)
 	nox_window_set_hidden(nox_win_unk1, 1)
 
 	v1 := nox_window_new(nox_win_unk1, 8, 257, 15, 27, 40, nil)
 	if v1 == nil {
 		return 0
 	}
-	nox_window_set_all_funcs(v1, (*[0]byte)(cptr_nox_xxx_bookChildWndProcMB_45B360), (*[0]byte)(cptr_nox_xxx_book_45BD30), cptr_nox_xxx_book_45CF00)
+	nox_window_set_all_funcs(v1, winProc_nox_xxx_bookChildWndProcMB_45B360, winDraw_nox_xxx_book_45BD30, winTooltip_nox_xxx_book_45CF00)
 	v1.id = 1320
 
 	v2 := nox_window_new(nox_win_unk1, 8, 253, 61, 27, 40, nil)
 	if v2 == nil {
 		return 0
 	}
-	nox_window_set_all_funcs(v2, (*[0]byte)(cptr_nox_xxx_bookChildWndProcMB_45B360), (*[0]byte)(cptr_nox_xxx_book_45BD30), cptr_nox_xxx_book_45CF00)
+	nox_window_set_all_funcs(v2, winProc_nox_xxx_bookChildWndProcMB_45B360, winDraw_nox_xxx_book_45BD30, winTooltip_nox_xxx_book_45CF00)
 	v2.id = 1310
 
 	w944 := nox_window_new(nox_win_unk1, 136, 24, 138, 20, 20, nil)
 	dword_5d4594_1046944 = uint32(uintptr(unsafe.Pointer(w944)))
-	nox_window_set_all_funcs(w944, (*[0]byte)(cptr_nox_xxx_book_45B210), nil, nil)
+	nox_window_set_all_funcs(w944, winProc_nox_xxx_book_45B210, nil, nil)
 	sAW, freeAW := alloc.CString("ArrowW")
 	v3 := nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(sAW)))
 	freeAW()
@@ -552,7 +552,7 @@ func nox_xxx_bookInit_45B9D0() int32 {
 
 	w948 := nox_window_new(nox_win_unk1, 136, 233, 138, 20, 20, nil)
 	dword_5d4594_1046948 = uint32(uintptr(unsafe.Pointer(w948)))
-	nox_window_set_all_funcs(w948, (*[0]byte)(cptr_nox_xxx_bookWndProc_45B070), nil, nil)
+	nox_window_set_all_funcs(w948, winProc_nox_xxx_bookWndProc_45B070, nil, nil)
 	sAE, freeAE := alloc.CString("ArrowE")
 	v4 := nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(sAE)))
 	freeAE()
@@ -560,12 +560,12 @@ func nox_xxx_bookInit_45B9D0() int32 {
 
 	w952 := nox_window_new(nox_win_unk1, 8, 63, 19, 30, 30, nil)
 	dword_5d4594_1046952 = uint32(uintptr(unsafe.Pointer(w952)))
-	nox_window_set_all_funcs(w952, (*[0]byte)(cptr_nox_xxx_bookWndFn_45CC10), (*[0]byte)(cptr_nox_xxx_bookDrawIconFn_45CB30), nil)
+	nox_window_set_all_funcs(w952, winProc_nox_xxx_bookWndFn_45CC10, winDraw_nox_xxx_bookDrawIconFn_45CB30, nil)
 	nox_window_set_hidden(w952, 1)
 
 	w956 := nox_window_new(nil, 40, 0, 0, 30, 30, nil)
 	dword_5d4594_1046956 = uint32(uintptr(unsafe.Pointer(w956)))
-	nox_window_set_all_funcs(w956, nil, (*[0]byte)(cptr_nox_xxx_bookDrawFn_45C7D0), nil)
+	nox_window_set_all_funcs(w956, nil, winDraw_nox_xxx_bookDrawFn_45C7D0, nil)
 	nox_window_set_hidden(w956, 1)
 
 	dword_5d4594_1046868 = 0

@@ -5,8 +5,10 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/funcptr"
 )
+
+type particle215UpdateFunc = funcptr.Callback[func(part unsafe.Pointer)]
 
 // Functions of the draws of the spits of the spiders and of the particles, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
@@ -57,14 +59,14 @@ func nox_thing_particle_draw(a1 int32, dr *nox_drawable) int32 {
 	// of fractions), and the update of the particle (by its function at 124, of any).
 	type particle215 struct {
 		_        [124]byte
-		UpdateFn unsafe.Pointer
+		UpdateFn *particle215UpdateFunc
 	}
 	p := unsafe.Pointer(dr)
 	part := u32Ptr(AsDrawableP(p).UnionEffect().Field_108)
 	AsDrawableP(p).PosVec.X = int(math.Float32bits(AsObjectP(part).VelVec.X) >> 16)
 	AsDrawableP(p).PosVec.Y = int(math.Float32bits(AsObjectP(part).VelVec.Y) >> 16)
 	if fnc := (*particle215)(part).UpdateFn; fnc != nil {
-		ccall.CallVoidPtr(fnc, part)
+		fnc.Func()(part)
 	}
 	return 1
 }

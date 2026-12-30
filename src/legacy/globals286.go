@@ -317,7 +317,7 @@ func sub_44F300(a1 int32, a2 *nox_window_data) int32 {
 		v34.field_0 = int32(x)
 		v34.field_4 = int32(y)
 		sub_473A10((*uint32)(v2), &v34, (*uint32)(unsafe.Pointer(&AsDrawableP(unsafe.Pointer(uintptr(dr))).PosVec)))
-		nox_go_call_dr300_286(v2, dr)
+		callDrawableDraw(v2, AsDrawableP(intPtr(int32(dr))))
 	}
 
 	drawDr(v3+73, v4+123, dword_5d4594_832492)
@@ -683,13 +683,13 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 		dword_5d4594_1049504 = uint32(uintptr(unsafe.Pointer(w504)))
 		nox_xxx_wndSetOffsetMB_46AE40(int32(dword_5d4594_1049504), -263, 0)
 		dword_5d4594_1049536 = uint32(nox_win_height - 74)
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1049504))), (*[0]byte)(cptr_nox_xxx_quickbar_45F8D0))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1049504))), winProc_nox_xxx_quickbar_45F8D0)
 		w520 := nox_window_new(w504, 1032, 9, 33, 32, 32, nil)
 		dword_5d4594_1049520 = uint32(uintptr(unsafe.Pointer(w520)))
-		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049520))), (*[0]byte)(cptr_nox_xxx_quickbarTrapButtonProc_45F7A0), (*[0]byte)(cptr_nox_xxx_quickbarDrawFn_460000), nil)
+		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049520))), winProc_nox_xxx_quickbarTrapButtonProc_45F7A0, winDraw_nox_xxx_quickbarDrawFn_460000, nil)
 		w500 := nox_window_new(w504, 1160, 0, 19, 12, 12, nil)
 		dword_5d4594_1049500 = uint32(uintptr(unsafe.Pointer(w500)))
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1049500))), (*[0]byte)(cptr_nox_xxx_quickbarTrapProc_45FB90))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1049500))), winProc_nox_xxx_quickbarTrapProc_45FB90)
 		nox_xxx_wndSetOffsetMB_46AE40(int32(dword_5d4594_1049500), -265, -23)
 		nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1049500))), loadImg286("QuickBarTrapButton"))
 		nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049500))), loadImg286("QuickBarTrapButtonLit"))
@@ -698,7 +698,7 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 		dword_5d4594_1049504 = uint32(uintptr(unsafe.Pointer(w504)))
 		nox_xxx_wndSetOffsetMB_46AE40(int32(dword_5d4594_1049504), -263, 0)
 		dword_5d4594_1049536 = uint32(nox_win_height - 74)
-		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1049504))), (*[0]byte)(cptr_nox_xxx_quickbar_45F8D0))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1049504))), winProc_nox_xxx_quickbar_45F8D0)
 	}
 	noTrap := (dword_8531A0_2576 == 0 || AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).SpellLvl[34] == 0) &&
 		(!nox_common_gameFlags_check_40A5C0(0x2000) || nox_common_gameFlags_check_40A5C0(4096) ||
@@ -709,7 +709,7 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 			nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049504))), loadImg286("QuickBarWarriorRight"))
 			nox_xxx_wndClearFlag_46AD80((*gui.Window)(intPtr(int32(dword_5d4594_1049520))), 8)
 			nox_xxx_wndClearFlag_46AD80((*gui.Window)(intPtr(int32(dword_5d4594_1049500))), 8)
-			nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1049500))), (*[0]byte)(cptr_nox_xxx_quickbarButtonBookDraw_45EF30))
+			nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1049500))), winDraw_nox_xxx_quickbarButtonBookDraw_45EF30)
 		} else {
 			nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1049504))), loadImg286("QuickBarTrap"))
 			nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049504))), loadImg286("QuickBarTrapHit"))
@@ -724,7 +724,7 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 			nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049504))), loadImg286("QuickBarWarriorRight"))
 			nox_xxx_wndClearFlag_46AD80((*gui.Window)(intPtr(int32(dword_5d4594_1049520))), 8)
 			nox_xxx_wndClearFlag_46AD80((*gui.Window)(intPtr(int32(dword_5d4594_1049500))), 8)
-			nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1049500))), (*[0]byte)(cptr_nox_xxx_quickbarButtonBookDraw_45EF30))
+			nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1049500))), winDraw_nox_xxx_quickbarButtonBookDraw_45EF30)
 		} else {
 			nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1049504))), loadImg286("QuickBarBomber"))
 			nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049504))), loadImg286("QuickBarBomberHit"))
@@ -748,11 +748,11 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 		nox_window_set_hidden(wTrayPtr, 1)
 		dword_5d4594_1049484 = 0
 		v23 := nox_window_new(wTrayPtr, 1032, 20, -7, 110, int32(v68), nil)
-		nox_window_set_all_funcs(v23, nil, (*[0]byte)(cptr_nox_xxx_quickbarDraw_45FAC0), nil)
+		nox_window_set_all_funcs(v23, nil, winDraw_nox_xxx_quickbarDraw_45FAC0, nil)
 		v24 := nox_window_new(wTrayPtr, 1032, 15, 12, 10, 14, nil)
 		nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(v24)), 0)
 		nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(unsafe.Pointer(v24)), loadImg286("QuickBarTrapTrayUpLit"))
-		nox_window_set_all_funcs(v24, (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownProc_45F630), (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownDraw_45F6F0), nil)
+		nox_window_set_all_funcs(v24, winProc_nox_xxx_quickbarTrapUpDownProc_45F630, winDraw_nox_xxx_quickbarTrapUpDownDraw_45F6F0, nil)
 		nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(v24))), -55, -32)
 		nox_xxx_wndWddSetTooltip_46B000(&v24.draw_data, loadStr286("ToolTipPrevTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1883))
 		v24.field_92 = 3
@@ -760,7 +760,7 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 		v27 := nox_window_new(wTrayPtr, 1032, 15, 32, 10, 14, nil)
 		nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(v27)), 0)
 		nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(unsafe.Pointer(v27)), loadImg286("QuickBarTrapTrayDownLit"))
-		nox_window_set_all_funcs(v27, (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownProc_45F630), (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownDraw_45F6F0), nil)
+		nox_window_set_all_funcs(v27, winProc_nox_xxx_quickbarTrapUpDownProc_45F630, winDraw_nox_xxx_quickbarTrapUpDownDraw_45F6F0, nil)
 		nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(v27))), -55, -52)
 		nox_xxx_wndWddSetTooltip_46B000(&v27.draw_data, loadStr286("ToolTipNextTrap", `C:\NoxPost\src\Client\Gui\guispell.c`, 1892))
 		v27.field_92 = 4
@@ -771,14 +771,14 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 		nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1049508))), loadImg286("QuickBarSpellSetBase"))
 		nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049508))), loadImg286("QuickBarSpellSetBase"))
 		w508.field_92 = 5
-		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))), (*[0]byte)(cptr_nox_xxx_quickbar_45F8D0), (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownDraw_45F6F0), nil)
+		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))), winProc_nox_xxx_quickbar_45F8D0, winDraw_nox_xxx_quickbarTrapUpDownDraw_45F6F0, nil)
 	} else {
 		w508 := nox_window_new(nil, 1032, int32(dword_5d4594_1047548)-1, int32(dword_5d4594_1047552)+26, 61, 48, nil)
 		dword_5d4594_1049508 = uint32(uintptr(unsafe.Pointer(w508)))
 		nox_xxx_wndSetOffsetMB_46AE40(int32(dword_5d4594_1049508), 1, -26)
 		nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1049508))), loadImg286("QuickBarWarriorLeft"))
 		nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049508))), loadImg286("QuickBarWarriorLeft"))
-		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))), (*[0]byte)(cptr_nox_xxx_quickbar_45F8D0), (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownDraw_45F6F0), nil)
+		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508))), winProc_nox_xxx_quickbar_45F8D0, winDraw_nox_xxx_quickbarTrapUpDownDraw_45F6F0, nil)
 	}
 	w508Ptr := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049508)))
 	w524 := nox_window_new(w508Ptr, 1160, 0, 9, 29, 30, nil)
@@ -787,7 +787,7 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 	nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(dword_5d4594_1049524))), loadImg286("SpellbookButtonLit"))
 	w528 := nox_window_new(w524, 1064, 1, 2, 28, 28, nil)
 	*memmap.PtrUint32(0x5D4594, 1049528) = uint32(uintptr(unsafe.Pointer(w528)))
-	nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1049528)))), (*[0]byte)(cptr_nox_xxx_quickbarButtonBookWnd_45F450), (*[0]byte)(cptr_nox_xxx_quickbarButtonBookDraw_45EF30), cptr_nox_xxx_quickbarButtonBook_45F3F0)
+	nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1049528)))), winProc_nox_xxx_quickbarButtonBookWnd_45F450, winDraw_nox_xxx_quickbarButtonBookDraw_45EF30, winTooltip_nox_xxx_quickbarButtonBook_45F3F0)
 	nox_xxx_wndWddSetTooltip_46B000(&w528.draw_data, loadStr286("OpenSpellBookTT", `C:\NoxPost\src\Client\Gui\guispell.c`, 1931))
 
 	if plCls != 0 {
@@ -796,7 +796,7 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 			nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(wn))), ox, oy)
 			nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(wn)), 0)
 			nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(unsafe.Pointer(wn)), loadImg286(img))
-			nox_window_set_all_funcs(wn, (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownProc_45F630), (*[0]byte)(cptr_nox_xxx_quickbarTrapUpDownDraw_45F6F0), nil)
+			nox_window_set_all_funcs(wn, winProc_nox_xxx_quickbarTrapUpDownProc_45F630, winDraw_nox_xxx_quickbarTrapUpDownDraw_45F6F0, nil)
 			wn.field_92 = uint32(tag)
 			nox_xxx_wndWddSetTooltip_46B000(&wn.draw_data, loadStr286(tt, `C:\NoxPost\src\Client\Gui\guispell.c`, line))
 		}
@@ -806,12 +806,12 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 
 		w516 := nox_window_new(nil, 1032, 0, 0, 1, 1, nil)
 		dword_5d4594_1049516 = uint32(uintptr(unsafe.Pointer(w516)))
-		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049516))), (*[0]byte)(cptr_sub_45EF40), (*[0]byte)(cptr_sub_45F8F0), nil)
+		nox_window_set_all_funcs((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1049516))), winProc_sub_45EF40, winDraw_sub_45F8F0, nil)
 		w512 := nox_window_new(nil, 1152, int32(dword_5d4594_1047548), int32(dword_5d4594_1047552), 2, 2, nil)
 		dword_5d4594_1049512 = uint32(uintptr(unsafe.Pointer(w512)))
 		nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1049512))), loadImg286("QuickBarTitle"))
 		v47 := nox_window_new(w512, 8, 115, 6, 101, 14, nil)
-		nox_window_set_all_funcs(v47, nil, (*[0]byte)(cptr_sub_45F9B0), nil)
+		nox_window_set_all_funcs(v47, nil, winDraw_sub_45F9B0, nil)
 	}
 
 	v72, freeV72 := alloc.New([32]byte{})
@@ -846,18 +846,18 @@ func nox_xxx_quickBarCreate_45E190() int32 {
 				nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(unsafe.Pointer(v53)), int32(uintptr(unsafe.Pointer(v57))))
 			}
 			nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(v53))), int32(-70-v65), -23)
-			nox_window_set_all_funcs(v53, (*[0]byte)(cptr_nox_xxx_quickbar_45F8D0), nil, nil)
+			nox_window_set_all_funcs(v53, winProc_nox_xxx_quickbar_45F8D0, nil, nil)
 			bar.Icons[k] = uint32(uintptr(unsafe.Pointer(v53)))
 			nox_xxx_updateSpellIconDir_45DE10(int32(v0), (*quickBar)(intPtr(int32(v71))))
 			if plCls != 0 {
 				v58 := nox_window_new(v53, 1032, 12, 0, 10, 10, nil)
-				nox_window_set_all_funcs(v58, (*[0]byte)(cptr_sub_45F520), (*[0]byte)(cptr_nox_xxx_quickbarButtonBookDraw_45EF30), cptr_sub_45F480)
+				nox_window_set_all_funcs(v58, winProc_sub_45F520, winDraw_nox_xxx_quickbarButtonBookDraw_45EF30, winTooltip_sub_45F480)
 				v58.field_92 = uint32(uint32(v0) | (uint32(v64) << 16))
 			}
 			if v64 == 4 {
 				parent59 := (*nox_window)(unsafe.Pointer(uintptr(bar.Icons[k])))
 				v59 := nox_window_new(parent59, 1032, 13, 39, 10, 10, nil)
-				nox_window_set_all_funcs(v59, nil, (*[0]byte)(cptr_sub_45F5D0), nil)
+				nox_window_set_all_funcs(v59, nil, winDraw_sub_45F5D0, nil)
 				v59.field_92 = uint32(v0)
 				v0++
 			} else {

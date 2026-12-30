@@ -8,7 +8,6 @@ import (
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -23,7 +22,9 @@ func nox_xxx_updateWaterBarrel_53CB90(a1 int32) {
 		a1a.field_4 = float32(float64(obj1.PosVec.Y) - 40.0)
 		a1a.field_8 = float32(float64(obj1.PosVec.X) + 40.0)
 		a1a.field_C = float32(float64(obj1.PosVec.Y) + 40.0)
-		nox_xxx_getUnitsInRect_517C10(&a1a, cptr_nox_xxx_waterBarrel_53CC30, unsafe.Pointer(&obj1.PosVec))
+		nox_xxx_getUnitsInRect_517C10(&a1a, func(obj, data unsafe.Pointer) {
+			nox_xxx_waterBarrel_53CC30((*float32)(obj), (*types.Pointf)(data))
+		}, unsafe.Pointer(&obj1.PosVec))
 		if memmap.Uint32(0x5D4594, 2488664) != 0 {
 			nox_xxx_aud_501960(283, (*nox_object_t)(p1), 0, 0)
 		}
@@ -143,7 +144,9 @@ func nox_xxx_updateToxicCloud_53D850(a1 int32) {
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
 	if AsObjectP(p1).Field34 < gameFrame() {
-		nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 75.0, cptr_sub_53D8C0, p1)
+		nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 75.0, func(obj, data unsafe.Pointer) {
+			sub_53D8C0(int32(uintptr(obj)), int32(uintptr(data)))
+		}, p1)
 		AsObjectP(p1).Field34 = gameFrame() + uint32(nox_common_randomInt_415FA0(5, 10))
 	}
 	if c := *(*uint32)(v1); c != 0 {
@@ -168,7 +171,7 @@ func sub_53D8C0(a1, a2 int32) {
 		if nox_xxx_mapTraceRay_535250(&v8, nil, nil, 5) != 0 {
 			v7 := nox_common_randomInt_415FA0(3, 10)
 			v5 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p2))
-			ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(p1), uintptr(unsafe.Pointer(v5)), uintptr(p2), uintptr(v7), 5)
+			callDamage(AsObjectP(p1).Damage, p1, unsafe.Pointer(v5), p2, int32(v7), 5)
 			v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p2))
 			if nox_xxx_unitIsEnemyTo_5330C0(v6, (*nox_object_t)(p1)) != 0 {
 				nox_xxx_activatePoison_4EE7E0(a1, 1, 1)
@@ -182,7 +185,9 @@ func nox_xxx_updateSmallToxicCloud_53D960(a1 int32) {
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
 	if AsObjectP(p1).Field34 < gameFrame() {
-		nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 35.0, cptr_nox_xxx_toxicCloudPoison_53D9D0, p1)
+		nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 35.0, func(obj, data unsafe.Pointer) {
+			nox_xxx_toxicCloudPoison_53D9D0(int32(uintptr(obj)), int32(uintptr(data)))
+		}, p1)
 		AsObjectP(p1).Field34 = gameFrame() + uint32(nox_common_randomInt_415FA0(5, 10))
 	}
 	if c := *(*uint32)(v1); c != 0 {
@@ -206,7 +211,7 @@ func nox_xxx_toxicCloudPoison_53D9D0(a1, a2 int32) {
 		v7.field_C = float32(obj1.PosVec.Y)
 		if nox_xxx_mapTraceRay_535250(&v7, nil, nil, 5) != 0 {
 			v5 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p2))
-			ccall.CallVoidUPtr5(AsObjectP(p1).Damage, uintptr(p1), uintptr(unsafe.Pointer(v5)), uintptr(p2), 0, 5)
+			callDamage(AsObjectP(p1).Damage, p1, unsafe.Pointer(v5), p2, 0, 5)
 			v6 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p2))
 			if nox_xxx_unitIsEnemyTo_5330C0(v6, (*nox_object_t)(p1)) != 0 {
 				nox_xxx_activatePoison_4EE7E0(a1, 1, 1)
@@ -461,7 +466,9 @@ func nox_xxx_mobHealSomeone_5411A0(a3p *nox_object_t) int32 {
 	a1.field_4 = float32(float64(AsObjectP(p3).PosVec.Y) - v7)
 	a1.field_8 = float32(v7 + float64(AsObjectP(p3).PosVec.X))
 	a1.field_C = float32(v7 + float64(AsObjectP(p3).PosVec.Y))
-	nox_xxx_getUnitsInRect_517C10(&a1, cptr_nox_xxx_mobMayHealThis_5412A0, p3)
+	nox_xxx_getUnitsInRect_517C10(&a1, func(obj, data unsafe.Pointer) {
+		nox_xxx_mobMayHealThis_5412A0((*float32)(obj), int32(uintptr(data)))
+	}, p3)
 	if dword_5d4594_2489160 == 0 {
 		return 0
 	}
@@ -619,7 +626,9 @@ func nox_xxx_mobSearchEdible_544A00(a1 *nox_object_t, a2 float32) int32 {
 	p1 := unsafe.Pointer(a1)
 	*memmap.PtrUint32(0x5D4594, 2489452) = 0
 	*memmap.PtrUint32(0x5D4594, 2489444) = 1259902592
-	nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), a2, cptr_nox_xxx_mobSearchEdible2_544A40, p1)
+	nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), a2, func(obj, data unsafe.Pointer) {
+		nox_xxx_mobSearchEdible2_544A40(int32(uintptr(obj)), int32(uintptr(data)))
+	}, p1)
 	return int32(memmap.Uint32(0x5D4594, 2489452))
 }
 

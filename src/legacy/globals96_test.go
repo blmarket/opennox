@@ -83,11 +83,15 @@ func TestMapgenTilesCorners(t *testing.T) {
 	require.Equal(t, "44799af6991912d180aafb9405d8ae81ee50fae9", hashResults(res...))
 }
 
+var testUseSameTeamFunc = server.NewUse("nox_xxx_unitsHaveSameTeam_4EC520", func(a1, a2 *server.Object) bool {
+	return nox_xxx_unitsHaveSameTeam_4EC520(asObjectC(a1), asObjectC(a2)) != 0
+})
+
 func TestUseByNetCode(t *testing.T) {
 	s := newTestServer(t)
 	t.Cleanup(s.Players.ResetAll)
 	// (The function of the uses, at 732: of the teams of the objects.)
-	fn := uint32(uintptr(ctestfn_nox_xxx_unitsHaveSameTeam_4EC520()))
+	fn := testUseSameTeamFunc
 	var res []any
 	for seed := uint64(0); seed < 600; seed++ {
 		r := newTestRand(seed)
@@ -109,7 +113,7 @@ func TestUseByNetCode(t *testing.T) {
 			a1[48+k] = uint8(r.IntN(3))
 			a2[48+k] = uint8(r.IntN(3))
 		}
-		a2.set32(732, []uint32{0, fn, fn}[r.IntN(3)])
+		(*server.Object)(a2.ptr(0)).Use = []*server.UseFunc{nil, fn, fn}[r.IntN(3)]
 		var p int32
 		if r.IntN(6) != 0 {
 			p = a2.addr(0)

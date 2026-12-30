@@ -5,8 +5,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the draws of the shields, of the strings of shadows, of the traps of the quickbar,
@@ -23,7 +23,7 @@ func nox_xxx_drawShield_499810(vp *nox_draw_viewport_t, dr *nox_drawable) int32 
 	AsDrawableP(*sh).PosVec.X = int(uint32(AsDrawableP(p).PosVec.X) + memmap.Uint32(0x587000, 161776+8*k))
 	AsDrawableP(*sh).PosVec.Y = int(uint32(AsDrawableP(p).PosVec.Y) + uint32(int16(AsDrawableP(p).ZVal)) + memmap.Uint32(0x587000, 161780+8*k))
 	v3 := *sh
-	ccall.CallVoidInt2(AsDrawableP(v3).DrawFuncPtr, int(uintptr(unsafe.Pointer(vp))), int(uintptr(v3)))
+	AsDrawableP(v3).CallDraw((*noxrender.Viewport)(unsafe.Pointer(vp)))
 	return 0
 }
 
@@ -80,7 +80,7 @@ func sub_465D50_draw(a1 *gui.Window) int32 {
 	if dr := intPtr(sub_4615C0()); dr != nil {
 		AsDrawableP(dr).PosVec.X = int(uint32(x + 51))
 		AsDrawableP(dr).PosVec.Y = int(uint32(y + 81))
-		ccall.CallVoidPtr2(AsDrawableP(dr).DrawFuncPtr, memmap.PtrOff(0x5D4594, 1049732), dr)
+		AsDrawableP(dr).CallDraw((*noxrender.Viewport)(memmap.PtrOff(0x5D4594, 1049732)))
 		return 1
 	}
 	if dword_5d4594_1062496 == 0 && dword_5d4594_1062492 == 0 {

@@ -341,11 +341,7 @@ func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 int32, a4 *int32, a5 int32
 	// flag 0x100 of the unit a1, which change the damage at a4.
 	type itemModInit struct {
 		_    [8]byte
-		Mods [2]unsafe.Pointer
-	}
-	type modDefendEff struct {
-		_        [76]byte
-		DefendFn unsafe.Pointer
+		Mods [2]*server.ModifierEff
 	}
 	res := a1
 	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
@@ -359,9 +355,9 @@ func nox_xxx_itemApplyDefendEffect2_4E1320(a1, a2, a3 int32, a4 *int32, a5 int32
 			if m == nil {
 				continue
 			}
-			if fnc := (*modDefendEff)(m).DefendFn; fnc != nil {
+			if fnc := m.Defend76.Fnc; fnc != nil {
 				v := int2{field_0: *a4, field_4: a5}
-				nox_call_defendEffect_go((*[0]byte)(fnc), int32(uintptr(m)), (*uint32)(it), a1, a3, a2, &v)
+				fnc.Func()(m, uintptr(it), uintptr(uint32(a1)), uintptr(uint32(a3)), uintptr(uint32(a2)), unsafe.Pointer(&v))
 				*a4 = v.field_0
 			}
 		}

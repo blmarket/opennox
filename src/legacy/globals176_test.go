@@ -46,7 +46,7 @@ func TestPoisonsPickupsBatch176(t *testing.T) {
 	}
 	t.Cleanup(func() { Nox_xxx_pickupDefault_4F31E0 = oldDef })
 	// (The function of the uses at 732: of the potions, of their hooks.)
-	use := uint32(uintptr(Get_nox_xxx_usePotion_53EF70()))
+	use := Get_nox_xxx_usePotion_53EF70()
 	oldUse := Nox_xxx_usePotion_53EF70
 	Nox_xxx_usePotion_53EF70 = func(obj, it *server.Object) bool {
 		calls = append(calls, "use", ref(obj), ref(it))
@@ -202,7 +202,7 @@ func TestPoisonsPickupsBatch176(t *testing.T) {
 			a2.set32(12, bits())
 			a2[16] = []uint8{0, 0x20, uint8(r.Uint32())}[r.IntN(3)]
 			a2.set16(24, uint16(bits()))
-			a2.set32(732, use)
+			(*server.Object)(a2.ptr(0)).Use = use
 			// (The sounds of the table, up to the last of none, of their flags matching the food,
 			// or not.)
 			for i := range foods {

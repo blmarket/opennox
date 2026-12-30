@@ -76,7 +76,7 @@ func TestGlobals304PartAPointerBehavior(t *testing.T) {
 	drawData, freeDD := alloc.Calloc(4, 4)
 	defer freeDD()
 	stU32(drawData, 12, 1) // DrawData[3] == 1
-	dr.DrawFuncPtr = ctestfn_nox_thing_animate_draw()
+	dr.DrawFuncPtr = drawFuncAnimate
 	dr.DrawData = drawData
 	cl.Objs.List1 = dr
 	gLocalDr.set32(0, uint32(uintptr(unsafe.Pointer(dr))))

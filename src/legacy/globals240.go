@@ -4,7 +4,6 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/interp"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the allocations of the channels of the audio (of their drivers), of the removals of
@@ -64,11 +63,11 @@ func sub_4871C0(a1 *nox_audio_driver_t, a2 int32, a3 unsafe.Pointer) *nox_audio_
 	nox_common_list_clear_425760((*nox_list_item_t)(unsafe.Pointer(&ch.field_200)))
 	sub_4864A0((*interp.TimerGroup)(unsafe.Pointer(&ch.field_88)))
 	v4.field_224 = 33
-	v4.field_216 = (*[0]byte)(cptr_sub_4873C0)
+	v4.field_216 = (*[0]byte)(unsafe.Pointer(audioFuncSub4873C0))
 	if a3 != nil {
 		sub_487590(v4, a3)
 	}
-	if ccall.CallIntPtr(def.ChanInit, p) == 0 {
+	if CallAudioFunc(def.ChanInit, p) == 0 {
 		return v4
 	}
 	sub_4872C0(v4)

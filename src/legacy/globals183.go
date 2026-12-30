@@ -6,7 +6,6 @@ import (
 	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
 // Functions of the voices of the audio: their resets, their callbacks of the next buffers, of the
@@ -18,9 +17,9 @@ func sub_4BD7C0(a1 *nox_audio_voice_t) *uint32 {
 	// (at 276, 280 and 284), none of its own (at 136 to 144) and of no owner (at 152), its
 	// priority, flags and loops (at 120 to 128), its timers (at 16, of the timers of the voices at
 	// 1193340, and of none at 112), and its sample (at 288). Of the result of the init of its timers.
-	a1.field_276 = cptr_sub_4BD8C0
-	a1.field_280 = cptr_sub_4BD940
-	a1.field_284 = cptr_sub_4BD9B0
+	a1.field_276 = unsafe.Pointer(audioFuncSub4BD8C0)
+	a1.field_280 = unsafe.Pointer(audioFuncSub4BD940)
+	a1.field_284 = unsafe.Pointer(audioFuncSub4BD9B0)
 	a1.field_136 = nil
 	a1.field_140 = nil
 	a1.field_144 = nil
@@ -46,7 +45,7 @@ func sub_4BD8C0(a1 int32) int32 {
 	}
 	v := (*nox_audio_voice_t)(intPtr(a1))
 	if v1 := v.field_136; v1 != nil {
-		if result := int32(ccall.CallIntInt(v1, int(a1))); result != 0 {
+		if result := CallAudioFunc(v1, intPtr(a1)); result != 0 {
 			v.field_300 = 0
 			v.field_304 = 0
 			v.field_296 = 0
@@ -83,10 +82,10 @@ func sub_4BD940(a1 int32) int32 {
 		(*audio.Voice)(unsafe.Pointer(v)).SetSample(nil)
 	}
 	if v1 := v.field_140; v1 != nil {
-		ccall.CallVoidInt(v1, int(a1))
+		CallAudioFunc(v1, intPtr(a1))
 	}
 	if v.field_288 != nil {
-		ccall.CallVoidInt((*audioVoiceVtable)(v.field_172).OnEnd, int(a1))
+		CallAudioFunc((*audioVoiceVtable)(v.field_172).OnEnd, intPtr(a1))
 	}
 	return 0
 }
@@ -100,7 +99,7 @@ func sub_4BD9B0(a2 *nox_audio_voice_t) int32 {
 	a2.field_128 = 0
 	sub_4864A0((*interp.TimerGroup)(unsafe.Pointer(&a2.field_16[0])))
 	if v2 := a2.field_144; v2 != nil {
-		return int32(ccall.CallIntPtr(v2, unsafe.Pointer(a2)))
+		return CallAudioFunc(v2, unsafe.Pointer(a2))
 	}
 	return 0
 }
@@ -112,10 +111,10 @@ func sub_4BDA80(a1 int32) int32 {
 	v := (*nox_audio_voice_t)(intPtr(a1))
 	var result int32
 	if byte(v.field_124)&5 != 0 {
-		ccall.CallVoidInt((*audioVoiceVtable)(v.field_172).Stop, int(a1))
+		CallAudioFunc((*audioVoiceVtable)(v.field_172).Stop, intPtr(a1))
 	}
 	if fn := v.field_148; fn != nil {
-		result = int32(ccall.CallIntInt(fn, int(a1)))
+		result = CallAudioFunc(fn, intPtr(a1))
 	}
 	v.field_288 = nil
 	return result

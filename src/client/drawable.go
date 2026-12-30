@@ -11,7 +11,6 @@ import (
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -604,7 +603,7 @@ type Drawable struct {
 	AnimDir             byte           // 74, 297
 	Weight              byte           // 74, 298
 	Field_74_4          byte           // 74, 299
-	DrawFuncPtr         unsafe.Pointer // 75, 300, (*DrawFuncPtr)(uint32_t*, nox_drawable*) same as ObjectType.DrawFunc
+	DrawFuncPtr         *DrawFunc      // 75, 300, (*DrawFuncPtr)(uint32_t*, nox_drawable*) same as ObjectType.DrawFunc
 	DrawData            unsafe.Pointer // 76, 304
 	AnimFrameSlave      uint32         // 77, 308
 	Field_78            uint32         // 78, 312
@@ -640,8 +639,8 @@ type Drawable struct {
 	Union               DrawableUnion  // 108, 432
 	Field_113           uint32         // 113, 452
 	Field_114           *DrawableFX    // 114, 456
-	Field_115           unsafe.Pointer // 115, 460
-	ClientUpdateFuncPtr unsafe.Pointer // 116, 464
+	Field_115           *ClientUpdateFunc // 115, 460
+	ClientUpdateFuncPtr *ClientUpdateFunc // 116, 464
 	Field_117           uint32         // 117, 468
 	Field_118           uint32         // 118, 472
 	Field_119           uint32         // 119, 476
@@ -790,7 +789,23 @@ func (s *Drawable) SetActive() { // Nox_xxx_spriteSetActiveMB_45A990_drawable
 }
 
 func (s *Drawable) CallDraw(vp *noxrender.Viewport) int {
-	return ccall.CallIntPtr2(s.DrawFuncPtr, vp.C(), s.C())
+	if s.DrawFuncPtr == nil {
+		return 0
+	}
+	return s.DrawFuncPtr.Func()(vp, s)
+}
+
+func (s *Drawable) CallClientUpdate(vp *noxrender.Viewport) int {
+	if s.ClientUpdateFuncPtr == nil {
+		return 0
+	}
+	return s.ClientUpdateFuncPtr.Func()(vp, s)
+}
+
+func (s *Drawable) CallField115(vp *noxrender.Viewport) {
+	if s.Field_115 != nil {
+		s.Field_115.Func()(vp, s)
+	}
 }
 
 func (s *Drawable) HasFX(id int) bool {

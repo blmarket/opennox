@@ -337,7 +337,7 @@ func nox_xxx_quickbarDrawFn_460000() int32 {
 	return 1
 }
 
-func nox_xxx_quickBarInitWindow_4601F0(a1, a2, a3, a4, a5, a6, a7 int32) int32 {
+func nox_xxx_quickBarInitWindow_4601F0(a1, a2, a3, a4, a5 int32, a6 *gui.WindowProcFunc, a7 *gui.WindowDrawCallback) int32 {
 	p1 := (*quickBar)(intPtr(a1))
 	base := nox_window_new(nil, 1224, a2-10, a3-15, 199, 59, nil)
 	p1.Base = uint32(uintptr(unsafe.Pointer(base)))
@@ -346,12 +346,12 @@ func nox_xxx_quickBarInitWindow_4601F0(a1, a2, a3, a4, a5, a6, a7 int32) int32 {
 	freeS()
 	nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(base)), int32(uintptr(unsafe.Pointer(v8))))
 	nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(base))), -61, -18)
-	nox_xxx_wndSetWindowProc_46B300(base, (*[0]byte)(cptr_nox_xxx_quickbar_45F8D0))
+	nox_xxx_wndSetWindowProc_46B300(base, winProc_nox_xxx_quickbar_45F8D0)
 	v9 := a5 + 10
 	for i := int32(0); i < int32(a4); i++ {
 		w := nox_window_new(base, 1032, v9, 15, 34, 34, nil)
 		p1.Buttons[i] = uint32(uintptr(unsafe.Pointer(w)))
-		nox_window_set_all_funcs_go(w, unsafe.Pointer(uintptr(uint32(a6))), unsafe.Pointer(uintptr(uint32(a7))), nil)
+		nox_window_set_all_funcs_go(w, a6, a7, nil)
 		w.field_92 = uint32(a1)
 		v9 += int32(*memmap.PtrUint32(0x587000, uintptr(133488+4*i)))
 	}

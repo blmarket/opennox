@@ -5,6 +5,46 @@ import (
 
 	"github.com/opennox/opennox/v1/client/audio/ail"
 	"github.com/opennox/opennox/v1/common/interp"
+	"github.com/opennox/opennox/v1/internal/funcptr"
+)
+
+type AudioFunc = funcptr.Callback[func(unsafe.Pointer) int32]
+type FocusFunc = funcptr.Callback[func(int32)]
+
+func CallAudioFunc(fn unsafe.Pointer, arg unsafe.Pointer) int32 {
+	if fn == nil {
+		return 0
+	}
+	return (*AudioFunc)(fn).Func()(arg)
+}
+
+var (
+	audioFuncSub43EC30 = funcptr.New("sub_43EC30", func(p unsafe.Pointer) int32 { return int32(sub_43EC30(p)) })
+	audioFuncSub43ECB0 = funcptr.New("sub_43ECB0", func(p unsafe.Pointer) int32 { return int32(sub_43ECB0(p)) })
+	audioFuncSub43ED00 = funcptr.New("sub_43ED00", func(p unsafe.Pointer) int32 { return int32(sub_43ED00((*uint32)(p))) })
+	audioFuncSub43EFD0 = funcptr.New("sub_43EFD0", func(p unsafe.Pointer) int32 { return int32(sub_43EFD0(p)) })
+	audioFuncSub43F010 = funcptr.New("sub_43F010", func(p unsafe.Pointer) int32 { return int32(sub_43F010((*AudioVoice)(p))) })
+	audioFuncSub43F030 = funcptr.New("sub_43F030", func(p unsafe.Pointer) int32 { return int32(sub_43F030(int(uintptr(p)))) })
+	audioFuncSub43F050 = funcptr.New("sub_43F050", func(_ unsafe.Pointer) int32 { return int32(sub_43F050()) })
+	audioFuncSub43F060 = funcptr.New("sub_43F060", func(p unsafe.Pointer) int32 { return int32(sub_43F060((*uint32)(p))) })
+	audioFuncSub43F0D0 = funcptr.New("sub_43F0D0", func(_ unsafe.Pointer) int32 { return int32(sub_43F0D0()) })
+	audioFuncSub43E940 = funcptr.New("sub_43E940", func(p unsafe.Pointer) int32 { return int32(sub_43E940(p)) })
+	audioFuncSub43E9F0 = funcptr.New("sub_43E9F0", func(_ unsafe.Pointer) int32 { sub_43E9F0(); return 0 })
+	audioFuncSub43EA20 = funcptr.New("sub_43EA20", func(p unsafe.Pointer) int32 { return int32(sub_43EA20(p)) })
+	audioFuncSub43EC10 = funcptr.New("sub_43EC10", func(_ unsafe.Pointer) int32 { return int32(sub_43EC10()) })
+
+	audioFuncSub4BD8C0 = funcptr.New("sub_4BD8C0", func(p unsafe.Pointer) int32 { return sub_4BD8C0(int32(uintptr(p))) })
+	audioFuncSub4BD940 = funcptr.New("sub_4BD940", func(p unsafe.Pointer) int32 { return sub_4BD940(int32(uintptr(p))) })
+	audioFuncSub4BD9B0 = funcptr.New("sub_4BD9B0", func(p unsafe.Pointer) int32 { return sub_4BD9B0((*nox_audio_voice_t)(p)) })
+	audioFuncSub4873C0 = funcptr.New("sub_4873C0", func(p unsafe.Pointer) int32 { return sub_4873C0((*nox_audio_channel_t)(p)) })
+	audioFuncSub452770 = funcptr.New("sub_452770", func(p unsafe.Pointer) int32 { return sub_452770((*nox_audio_voice_t)(p)) })
+	audioFuncSub4526F0 = funcptr.New("sub_4526F0", func(p unsafe.Pointer) int32 { return sub_4526F0((*soundHolder139)(p)) })
+	audioFuncSub4526D0 = funcptr.New("sub_4526D0", func(p unsafe.Pointer) int32 { return sub_4526D0((*nox_audio_voice_t)(p)) })
+
+	focusFuncSub43E910 = funcptr.New("sub_43E910", func(a1 int32) { sub_43E910(int(a1)) })
+	focusFuncSub43E8E0 = funcptr.New("sub_43E8E0", func(a1 int32) { sub_43E8E0(int(a1)) })
+	focusFuncSub413900 = funcptr.New("sub_413900", func(a1 int32) { sub_413900(a1) })
+	focusFuncSub4138E0 = funcptr.New("sub_4138E0", func(a1 int32) { sub_4138E0(a1) })
 )
 
 var (
@@ -165,11 +205,11 @@ func Sub_42EBB0(a1 int, a2 unsafe.Pointer, a3 int, a4 string) {
 }
 
 func Get_sub_43E910() unsafe.Pointer {
-	return cptr_sub_43E910
+	return unsafe.Pointer(focusFuncSub43E910)
 }
 
 func Get_sub_43E8E0() unsafe.Pointer {
-	return cptr_sub_43E8E0
+	return unsafe.Pointer(focusFuncSub43E8E0)
 }
 
 func Get_dword_587000_127004() unsafe.Pointer {

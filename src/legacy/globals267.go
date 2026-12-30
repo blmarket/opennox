@@ -7,7 +7,6 @@ import (
 	"github.com/opennox/libs/object"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -275,7 +274,9 @@ func nox_xxx_updateElevatorShaft_53B380(a1 int32) int8 {
 		st := byte(v3.Field_3)
 		if st == 1 {
 			if v3.Field_4 <= 32 {
-				nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, cptr_nox_xxx_fnElevatorShaft_53B410, p1)
+				nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, func(obj, data unsafe.Pointer) {
+					nox_xxx_fnElevatorShaft_53B410(int32(uintptr(obj)), (*server.Object)(data))
+				}, p1)
 			}
 			if byte(v1.Field_3) != byte(v3.Field_3) {
 				nox_xxx_elevatorAud_53B490(a1, 0)
@@ -349,7 +350,9 @@ func nox_xxx_updateElevator_53B5D0(a1 *uint32) {
 			AsObjectP(p1).ObjFlags = object.Flags(uint32(obj1.ObjFlags) &^ 0x10)
 		}
 		if float64(int32((*server.ElevatorUpdateData)(v1).Field_4)) >= 32.0 {
-			nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, cptr_nox_xxx_elevatorFn_53B750, p1)
+			nox_xxx_unitsGetInCircle_517F90((*float2)(unsafe.Pointer(&obj1.PosVec)), 64.0, func(obj, data unsafe.Pointer) {
+				nox_xxx_elevatorFn_53B750(int32(uintptr(obj)), (*server.Object)(data))
+			}, p1)
 		}
 		if (*server.ElevatorUpdateData)(v1).Field_4 >= 64 {
 			(*server.ElevatorUpdateData)(v1).Field_4 = 64
@@ -446,7 +449,7 @@ func nox_xxx_updateMagicMissile_53BDA0(a1 int32) int32 {
 	v1 := (*magicMissileUpdateData)(obj1.UpdateData)
 	v2 := v1.Owner
 	if uint8(v2.ObjFlags)&0x20 != 0 || gameFrame()-obj1.Field32 > 3*gameFPS() {
-		return int32(ccall.CallIntInt3(obj1.Collide, int(a1), 0, 0))
+		return int32(obj1.CallCollideRaw(nil, nil))
 	}
 	if v3 := v1.Target; v3 != nil {
 		v4 := uint32(v3.ObjFlags)
@@ -546,7 +549,9 @@ func nox_xxx_updateTeleportPentagram_53BEF0(a1 int32) int32 {
 					a1a.field_4 = float32(float32(float64(obj1.PosVec.Y) - float64(obj1.Shape.Circle.R)))
 					a1a.field_8 = float32(float32(float64(obj1.PosVec.X) + float64(obj1.Shape.Circle.R)))
 					a1a.field_C = float32(float32(float64(obj1.PosVec.Y) + float64(obj1.Shape.Circle.R)))
-					nox_xxx_getUnitsInRect_517C10(&a1a, cptr_nox_xxx_fnPentagramTeleport_53C060, unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr((*pentagramState)(v1).Field12))).PosVec))
+					nox_xxx_getUnitsInRect_517C10(&a1a, func(obj, data unsafe.Pointer) {
+						nox_xxx_fnPentagramTeleport_53C060((*float32)(obj), int32(uintptr(data)))
+					}, unsafe.Pointer(&AsObjectP(unsafe.Pointer(uintptr((*pentagramState)(v1).Field12))).PosVec))
 					(*pentagramState)(v1).Target = 0
 					return int32(result)
 				}
@@ -598,7 +603,9 @@ func nox_xxx_updateInvisiblePentagram_53C0C0(a1 int32) int32 {
 				a1a.field_4 = float32(float32(float64(obj1.PosVec.Y) - float64(obj1.Shape.Circle.R)))
 				a1a.field_8 = float32(float32(float64(obj1.Shape.Circle.R) + float64(obj1.PosVec.X)))
 				a1a.field_C = float32(float32(float64(obj1.PosVec.Y) + float64(obj1.Shape.Circle.R)))
-				nox_xxx_getUnitsInRect_517C10(&a1a, cptr_sub_53C140, unsafe.Pointer(&AsObjectP(v3).PosVec))
+				nox_xxx_getUnitsInRect_517C10(&a1a, func(obj, data unsafe.Pointer) {
+					sub_53C140((*float32)(obj), int32(uintptr(data)))
+				}, unsafe.Pointer(&AsObjectP(v3).PosVec))
 			}
 		}
 	}
@@ -627,7 +634,9 @@ func nox_xxx_updateBlow_53C160(a3 int32) {
 				a1.field_4 = float32(float32(float64(y) - 400.0))
 				a1.field_8 = float32(float32(float64(x) + 400.0))
 				a1.field_C = float32(y)
-				nox_xxx_getUnitsInRectAdv_517ED0(&a1, cptr_sub_53C240, p3)
+				nox_xxx_getUnitsInRectAdv_517ED0(&a1, func(obj, data unsafe.Pointer) {
+			sub_53C240((*float32)(obj), int32(uintptr(data)))
+		}, p3)
 				return
 			}
 			a1.field_0 = float32(x)
@@ -639,13 +648,17 @@ func nox_xxx_updateBlow_53C160(a3 int32) {
 				a1.field_4 = float32(float32(float64(y) - 400.0))
 				a1.field_8 = float32(x)
 				a1.field_C = float32(y)
-				nox_xxx_getUnitsInRectAdv_517ED0(&a1, cptr_sub_53C240, p3)
+				nox_xxx_getUnitsInRectAdv_517ED0(&a1, func(obj, data unsafe.Pointer) {
+			sub_53C240((*float32)(obj), int32(uintptr(data)))
+		}, p3)
 				return
 			}
 			a1.field_4 = float32(y)
 			a1.field_8 = float32(x)
 		}
 		a1.field_C = float32(float32(float64(y) + 400.0))
-		nox_xxx_getUnitsInRectAdv_517ED0(&a1, cptr_sub_53C240, p3)
+		nox_xxx_getUnitsInRectAdv_517ED0(&a1, func(obj, data unsafe.Pointer) {
+			sub_53C240((*float32)(obj), int32(uintptr(data)))
+		}, p3)
 	}
 }

@@ -36,6 +36,6 @@ func (c *Client) Nox_things_free_44C580() {
 	}
 }
 
-func freeDrawableData(ptr unsafe.Pointer, fnc unsafe.Pointer) {
+func freeDrawableData(ptr unsafe.Pointer, fnc *client.DrawFunc) {
 	legacy.Nox_xxx_draw_44C650_free_kind(ptr, client.DrawableDataKind(fnc))
 }

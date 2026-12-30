@@ -28,7 +28,7 @@ func nox_xxx_enchantItemTestInventory_4DFBB0(a1 *server.Object, a2 int8) int32 {
 				continue
 			}
 			for off := uintptr(200160); off < 200280; off += 20 {
-				if uint32(uintptr(m.Engage112)) == memmap.Uint32(0x587000, off) && int32(a2) == int32(memmap.Uint8(0x587000, off+4)) {
+				if uint32(uintptr(unsafe.Pointer(m.Engage112))) == memmap.Uint32(0x587000, off) && int32(a2) == int32(memmap.Uint8(0x587000, off+4)) {
 					return 1
 				}
 			}

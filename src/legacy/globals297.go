@@ -381,7 +381,7 @@ func sub_438330() int32 {
 		nox_client_guiXxx_43A9D0()
 	}
 	if v0 != nil {
-		c297_callVoidFn(v0)
+		callAnimFuncPtr(v0)
 	}
 	return 1
 }
@@ -397,13 +397,13 @@ func sub_438370() int32 {
 }
 
 func sub_438480() int32 {
-	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), (*[0]byte)(cptr_sub_439050))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815016))), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815020))), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815024))), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815028))), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815032))), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), winProc_sub_439050)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), winProc_sub_438EF0)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815016))), winProc_sub_438EF0)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815020))), winProc_sub_438EF0)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815024))), winProc_sub_438EF0)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815028))), winProc_sub_438EF0)
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815032))), winProc_sub_438EF0)
 	gl := (*nox_window)(u32Ptr(uint32(nox_wol_wnd_gameList_815012)))
 	for _, w := range []uint32{
 		dword_5d4594_815016, dword_5d4594_815020, dword_5d4594_815024,
@@ -630,7 +630,7 @@ func sub_43AA70() *int8 {
 
 func sub_43B460() int32 {
 	sub_438370()
-	nox_wnd_xxx_815040.fnc_done_out = (*[0]byte)(cptr_sub_43B490)
+	nox_wnd_xxx_815040.fnc_done_out = (*[0]byte)(unsafe.Pointer(guiAnimFuncSub43B490))
 	nox_xxx_wnd_46C6E0((*nox_window)(dword_5d4594_815000))
 	return nox_xxx_wnd_46ABB0((*nox_window)(dword_5d4594_814984), 0)
 }

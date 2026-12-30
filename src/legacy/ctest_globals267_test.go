@@ -1,15 +1,15 @@
 package legacy
 
 import (
-	"github.com/opennox/opennox/v1/server"
 	"unsafe"
+
+	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/server"
 )
 
-var ctestFuncSub549E70 unsafe.Pointer
-
-func init() {
-	ctestFuncSub549E70 = cptr_sub_549E70
-}
+var ctestFuncSub549E70 = unsafe.Pointer(server.NewCollide("sub_549E70", func(obj, _ *server.Object, _ *types.Pointf) int {
+	return int(sub_549E70(obj))
+}))
 
 func ctest_nox_xxx_dropAnkhTradable_4EE370(a1 *nox_object_t, a2 *nox_object_t, a3 *float2) int32 {
 	return nox_xxx_dropAnkhTradable_4EE370(a1, a2, a3)
