@@ -35,7 +35,7 @@ func sub_4C2F70() *int8 {
 	// Its result is of none.
 	sub_4C2BF0()
 	for _, size := range []uint8{1, 2, 4} {
-		for j := sub_4C2D60(); j != nil; j = sub_4C2D90(int32(uintptr(unsafe.Pointer(j)))) {
+		for j := sub_4C2D60(); j != nil; j = sub_4C2D90((*summonSlotRec)(unsafe.Pointer(j))) {
 			if (*summonSlotRec)(unsafe.Pointer(j)).Size == size {
 				sub_4C2FD0(int32(uintptr(unsafe.Pointer(j))))
 			}

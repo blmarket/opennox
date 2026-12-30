@@ -6,11 +6,11 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_netMarkMinimapForAll_4174B0(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_nox_xxx_netMarkMinimapForAll_4174B0(a1 *nox_object_t, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_netMarkMinimapForAll_4174B0(a1, a2))
 }
 
-func ctest_nox_xxx_netUnmarkMinimapSpec_417470(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_nox_xxx_netUnmarkMinimapSpec_417470(a1 *nox_object_t, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_netUnmarkMinimapSpec_417470(a1, a2))
 }
 

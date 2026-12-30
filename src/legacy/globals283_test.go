@@ -216,7 +216,7 @@ func TestSmallLegacyFiles283(t *testing.T) {
 	{
 		r710 := ctest_sub_4710B0()
 		parentW := tg.g.NewWindowRaw(nil, 0, 0, 0, 200, 200, nil)
-		r711 := ctest_sub_471160(int32(uintptr(parentW.C())), 20, 30, 40, 50)
+		r711 := ctest_sub_471160((*nox_window)(parentW.C()), 20, 30, 40, 50)
 
 		// nox_xxx_guiHealthManaInit_4714E0: nil playerInfo -> 0, then valid playerInfo -> 1
 		*ctestvar_dword_8531A0_2576_283() = 0
@@ -240,9 +240,9 @@ func TestSmallLegacyFiles283(t *testing.T) {
 		wTube := tg.g.NewWindowRaw(nil, 0, 10, 10, 25, 125, nil)
 		wTubeMem := cvar(wTube.C(), 64)
 		wTubeMem.set32(32, 0) // index 0 = health
-		rTube1 := ctest_nox_xxx_guiHealthManaTubeDraw_471D10(int32(uintptr(wTube.C())))
+		rTube1 := ctest_nox_xxx_guiHealthManaTubeDraw_471D10((*nox_window)(wTube.C()))
 		arr0.set32(8, 0) // max == 0 branch
-		rTube0 := ctest_nox_xxx_guiHealthManaTubeDraw_471D10(int32(uintptr(wTube.C())))
+		rTube0 := ctest_nox_xxx_guiHealthManaTubeDraw_471D10((*nox_window)(wTube.C()))
 
 		res = append(res, "guimeter", r710, r711 != 0, rHM0, rHM1, rTube1, rTube0,
 			*ctestvar_dword_5d4594_1096260_283(), *ctestvar_dword_5d4594_1096256_283(), len(calls))

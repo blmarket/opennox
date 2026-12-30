@@ -91,7 +91,7 @@ func nox_xxx_equipClothFindDefByTT_413270(a1 int32) unsafe.Pointer {
 func sub_4A5E90_A() { Sub_4A5E90_A() }
 
 func nox_xxx_fireEffect_4E0550(a1 unsafe.Pointer, a2p, a3p, a4p *nox_object_t) {
-	GetServer().S().Nox_xxx_fireEffect_4E0550(a1, asObjectS(a2p), asObjectS(a3p), asObjectS(a4p))
+	GetServer().S().Nox_xxx_fireEffect_4E0550((*server.ModifierEff)(a1), asObjectS(a2p), asObjectS(a3p), asObjectS(a4p))
 }
 
 func nox_xxx_fireRingEffect_4E05B0(a1 unsafe.Pointer, a2p, a3p, a4p *nox_object_t) {

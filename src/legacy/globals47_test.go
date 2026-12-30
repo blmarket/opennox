@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -44,18 +45,18 @@ func TestMonsterKinds(t *testing.T) {
 		var ret any
 		switch r.IntN(6) {
 		case 0:
-			ret = ctest_nox_xxx_unitIsMimic_534840(o.addr(0))
+			ret = ctest_nox_xxx_unitIsMimic_534840((*server.Object)(intPtr(o.addr(0))))
 		case 1:
-			ret = ctest_nox_xxx_unitIsPlant_534A10(o.addr(0))
+			ret = ctest_nox_xxx_unitIsPlant_534A10((*server.Object)(intPtr(o.addr(0))))
 		case 2:
-			ret = ctest_nox_xxx_unitIsZombie_534A40(o.addr(0))
+			ret = ctest_nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(o.addr(0))))
 		case 3:
 			a2 := int32(r.IntN(3))
 			ret = selfOr(ctest_nox_xxx_unitIsMagicMissile_540B60(o.addr(0), a2), o.addr(0))
 		case 4:
 			ret = strs.ref(uint32(uintptr(unsafe.Pointer(ctest_sub_534650(int32([]int{-1, 0, 1, 71, 72, r.IntN(100)}[r.IntN(6)]))))))
 		default:
-			ret = refsOf(ud).ref(uint32(ctest_sub_532880(o.addr(0))))
+			ret = refsOf(ud).ref(uint32(ctest_sub_532880((*server.Object)(intPtr(o.addr(0))))))
 		}
 		res = append(res, ret, ids.clone(), missile.u32(0), ud.u32(520))
 	}

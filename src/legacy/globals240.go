@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
@@ -61,7 +62,7 @@ func sub_4871C0(a1 *nox_audio_driver_t, a2 int32, a3 unsafe.Pointer) *nox_audio_
 	(*audioChanVtable240)(p).VoiceVtable = def.VoiceVtable
 	ch := (*AudioChannel)(p)
 	nox_common_list_clear_425760((*nox_list_item_t)(unsafe.Pointer(&ch.field_200)))
-	sub_4864A0(unsafe.Pointer(&ch.field_88))
+	sub_4864A0((*interp.TimerGroup)(unsafe.Pointer(&ch.field_88)))
 	v4.field_224 = 33
 	v4.field_216 = (*[0]byte)(cptr_sub_4873C0)
 	if a3 != nil {

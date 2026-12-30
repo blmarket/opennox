@@ -26,6 +26,6 @@ func ctest_sub_4240F0(a1 int32, a2 unsafe.Pointer, a3 int32) int32 {
 	return sub_4240F0(a1, (*int8)(a2), a3)
 }
 
-func ctest_sub_4F7950(a1 unsafe.Pointer) {
-	sub_4F7950((*nox_object_t)(a1))
+func ctest_sub_4F7950(a1 *nox_object_t) {
+	sub_4F7950(a1)
 }

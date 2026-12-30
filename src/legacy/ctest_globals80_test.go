@@ -10,8 +10,8 @@ func ctestvar_nox_color_white_2523948() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&nox_color_white_2523948), int(unsafe.Sizeof(nox_color_white_2523948))
 }
 
-func ctest_nox_xxx_playerInitColors_461460(a1 unsafe.Pointer) {
-	nox_xxx_playerInitColors_461460((*nox_playerInfo)(a1))
+func ctest_nox_xxx_playerInitColors_461460(a1 *nox_playerInfo) {
+	nox_xxx_playerInitColors_461460(a1)
 }
 
 func ctest_sub_461520() unsafe.Pointer {

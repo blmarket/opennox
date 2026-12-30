@@ -7,9 +7,9 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func TestSmallLegacyFiles316(t *testing.T) {
@@ -38,13 +38,13 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		defer freeBuf()
 		p := int32(uintptr(unsafe.Pointer(&buf[0])))
 		for _, a2 := range []int32{0, 45, 90, 180, 360} {
-			add64(uint64(ctest_484C00(p, a2)))
-			add64(uint64(ctest_484C30(p, a2)))
+			add64(uint64(ctest_484C00((*spriteLight)(intPtr(p)), a2)))
+			add64(uint64(ctest_484C30((*spriteLight)(intPtr(p)), a2)))
 			h.Write(buf[:40])
 		}
 		for _, f := range []float32{0.0, 12.5, 63.0, 100.0} {
-			add32(uint32(ctest_484CE0(p, f)))
-			add32(uint32(ctest_484D70(p, f)))
+			add32(uint32(ctest_484CE0((*spriteLight)(intPtr(p)), f)))
+			add32(uint32(ctest_484D70((*spriteLight)(intPtr(p)), f)))
 			h.Write(buf[:40])
 		}
 	}
@@ -55,11 +55,11 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		defer freeCh()
 		p := int32(uintptr(unsafe.Pointer(&chBuf[0])))
 		chBuf[212/4] = 1
-		add32(uint32(ctest_4873C0(p)))
+		add32(uint32(ctest_4873C0((*nox_audio_channel_t)(intPtr(p)))))
 		chBuf[192/4] = 4
 		chBuf[196/4] = 4
-		add32(uint32(ctest_487750(p)))
-		add32(uint32(ctest_487790(p, 3)))
+		add32(uint32(ctest_487750((*nox_audio_channel_t)(intPtr(p)))))
+		add32(uint32(ctest_487790((*nox_audio_channel_t)(intPtr(p)), 3)))
 	}
 
 	// 3. sub_487C50 (list append + sum)
@@ -76,8 +76,8 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		n1[4] = 100
 		n2[4] = 250
 		p := int32(uintptr(unsafe.Pointer(&hdr[0])))
-		add32(uint32(ctest_487C50(p, (*uint32)(unsafe.Pointer(&n1[0])))))
-		add32(uint32(ctest_487C50(p, (*uint32)(unsafe.Pointer(&n2[0])))))
+		add32(uint32(ctest_487C50((*audioQueue)(intPtr(p)), (*uint32)(unsafe.Pointer(&n1[0])))))
+		add32(uint32(ctest_487C50((*audioQueue)(intPtr(p)), (*uint32)(unsafe.Pointer(&n2[0])))))
 		add32(hdr[1])
 		addBool(n1[5] == uint32(p) && n2[5] == uint32(p) && hdr[2] != listHead)
 	}
@@ -112,9 +112,9 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		winBuf[9] = 2
 		add32(uint32(ctest_487D70(wp, 18, 0, 0)))
 		add32(winBuf[9])
-		add32(uint32(ctest_487D70(wp, 21, 1, 2)))   // Esc -> 0
-		add32(uint32(ctest_487D70(wp, 21, 14, 1)))  // Backspace key-down -> 1
-		add32(uint32(ctest_487D70(wp, 21, 14, 2)))  // Backspace key-up -> trims 'c'
+		add32(uint32(ctest_487D70(wp, 21, 1, 2)))  // Esc -> 0
+		add32(uint32(ctest_487D70(wp, 21, 14, 1))) // Backspace key-down -> 1
+		add32(uint32(ctest_487D70(wp, 21, 14, 2))) // Backspace key-up -> trims 'c'
 		h.Write(edBuf[:10])
 		add32(uint32(ctest_487D70(wp, 21, 15, 2)))  // Tab
 		add32(uint32(ctest_487D70(wp, 21, 28, 2)))  // Enter
@@ -166,7 +166,7 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		for i := uintptr(0); i < 11; i++ {
 			*memmap.PtrUint32(0x5D4594, 1193388+4*i) = 0
 		}
-		*memmap.PtrUint32(0x5D4594, 1193388+0) = 1   // check ping
+		*memmap.PtrUint32(0x5D4594, 1193388+0) = 1    // check ping
 		*memmap.PtrUint32(0x5D4594, 1193388+16) = 100 // max ping 100
 		binary.LittleEndian.PutUint32(srvBuf[96:100], 150)
 		add32(uint32(ctest_4899C0(srv))) // 150 > 100 -> 0
@@ -185,9 +185,9 @@ func TestSmallLegacyFiles316(t *testing.T) {
 		defer freeWin()
 		winBuf[0] = 999
 		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
-		add32(uint32(ctest_489E70(0, 23, wPtr, 0)))
-		add32(uint32(ctest_489E70(0, 99, wPtr, 0)))
-		add32(uint32(ctest_489E70(0, 16391, wPtr, 0)))
+		add32(uint32(ctest_489E70(0, 23, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_489E70(0, 99, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_489E70(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))
@@ -212,7 +212,7 @@ func TestVoiceUpdateCallback(t *testing.T) {
 	voice.setPtr(172, table)
 	voice.setPtr(288, newCmem(t, 4))
 	table.set32(32, uint32(uintptr(testVoiceUpdatePtr())))
-	ctest_4873C0(channel.addr(0))
+	ctest_4873C0((*nox_audio_channel_t)(intPtr(channel.addr(0))))
 	if got := voice.u32(124); got != 42 {
 		t.Fatalf("voice update marker = %d, want 42", got)
 	}

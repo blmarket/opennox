@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that play sounds: of engaging modifiers, the deaths of potions and imp eggs, the hits
@@ -27,9 +28,9 @@ func nox_xxx_checkPoisonProtectEnch_4DFDE0(a1, a2 int32) { engageSound(a2, 2, 11
 
 func sub_4E0140(a1, a2 int32) { engageSound(a2, 0x20, 123) }
 
-func nox_xxx_diePotion_54CBB0(a1 int32) {
-	nox_xxx_aud_501960(753, (*nox_object_t)(intPtr(a1)), 0, 0)
-	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a1)))
+func nox_xxx_diePotion_54CBB0(a1 *nox_object_t) {
+	nox_xxx_aud_501960(753, a1, 0, 0)
+	nox_xxx_delayedDeleteObject_4E5CC0(a1)
 }
 
 func nox_xxx_dieImpEgg_54CAE0(a1 int32) int32 {
@@ -55,46 +56,46 @@ func sub_4EAAA0(a1 int32) {
 	hitSound(a1, 3, func() int32 { return 281 })
 }
 
-func sub_4EAAD0(a1, a2 int32) {
+func sub_4EAAD0(a1 int32, a2 *server.Object) {
 	// Of the object a2 of the class 4, and the sound of the table at 700.
-	if a2 != 0 && AsObjectP(intPtr(a2)).ObjClass&4 != 0 {
+	if a2 != nil && a2.ObjClass&4 != 0 {
 		hitSound(a1, 30, func() int32 { return int32(*(*uint32)(AsObjectP(intPtr(a1)).CollideData)) })
 	}
 }
 
-func sub_4F3DD0(a1, a2 int32) int32 {
+func sub_4F3DD0(a1 int32, a2 *nox_object_t) int32 {
 	// Picks up the ankh a2 (by the player a1, of a count at 320 of its data).
 	p := intPtr(a1)
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 {
 		return 0
 	}
 	asPlayerUpdate(AsObjectP(p).UpdateData).Field80++
-	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a2)))
+	nox_xxx_delayedDeleteObject_4E5CC0(a2)
 	nox_xxx_aud_501960(1004, (*nox_object_t)(p), 0, 0)
 	return 1
 }
 
 // materialSound plays the sound (of the 3) of the class (at 8) or material (at 24) of the item p,
 // for the object a1.
-func materialSound(a1 int32, p *nox_object_t, sounds [3]int32) {
+func materialSound(a1 *nox_object_t, p *nox_object_t, sounds [3]int32) {
 	obj := AsObjectP(unsafe.Pointer(p))
 	if obj.ObjClass&0x1000 != 0 {
-		nox_xxx_aud_501960(sounds[0], (*nox_object_t)(intPtr(a1)), 0, 0)
+		nox_xxx_aud_501960(sounds[0], a1, 0, 0)
 	} else if m := obj.Material; m&0x10 != 0 {
-		nox_xxx_aud_501960(sounds[1], (*nox_object_t)(intPtr(a1)), 0, 0)
+		nox_xxx_aud_501960(sounds[1], a1, 0, 0)
 	} else if m&8 != 0 {
-		nox_xxx_aud_501960(sounds[2], (*nox_object_t)(intPtr(a1)), 0, 0)
+		nox_xxx_aud_501960(sounds[2], a1, 0, 0)
 	}
 }
 
-func sub_53A6C0(a1 int32, item *nox_object_t) {
-	if a1 != 0 && item != nil {
+func sub_53A6C0(a1 *nox_object_t, item *nox_object_t) {
+	if a1 != nil && item != nil {
 		materialSound(a1, item, [3]int32{830, 842, 844})
 	}
 }
 
-func sub_53AAB0(a1 int32) {
-	if a1 != 0 {
-		materialSound(a1, (*nox_object_t)(intPtr(a1)), [3]int32{831, 843, 845})
+func sub_53AAB0(a1 *nox_object_t) {
+	if a1 != nil {
+		materialSound(a1, a1, [3]int32{831, 843, 845})
 	}
 }

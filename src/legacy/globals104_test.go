@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -56,7 +57,7 @@ func TestModifSetItemAttrs(t *testing.T) {
 			}
 		}
 		mems := testMems{o, data, a2}
-		ret := mems.ref(uint32(uintptr(ctest_nox_xxx_modifSetItemAttrs_4E4990(o.ptr(0), a2.ptr(0)))))
+		ret := mems.ref(uint32(uintptr(ctest_nox_xxx_modifSetItemAttrs_4E4990((*nox_object_t)(o.ptr(0)), (*server.ModifierInitData)(a2.ptr(0))))))
 		res = append(res, ret, o.u32(152), o[560:692].clone(), data.clone(), base.u32(0) == uint32(inds[1]), base.u32(4))
 	}
 	require.Equal(t, "a86c3537f8f525a30fbd88f31677c2c1e62bd463", hashResults(res...))

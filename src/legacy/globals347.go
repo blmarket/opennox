@@ -253,7 +253,7 @@ func nox_xxx_rewardMakeArmor_4F0E80(a1 int32, a2 uint32) *uint32 {
 			}
 		}
 	}
-	nox_xxx_modifSetItemAttrs_4E4990(v14, (*int32)(unsafe.Pointer(v67)))
+	nox_xxx_modifSetItemAttrs_4E4990(v14, v67)
 	return (*uint32)(unsafe.Pointer(v14))
 }
 
@@ -324,7 +324,7 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 int32, a2 uint32) int32 {
 			v76.Modifiers[2] = modifGetDescById(v16)
 			v76.Modifiers[3] = nil
 			v76.Field16 = 0
-			nox_xxx_modifSetItemAttrs_4E4990(v13, (*int32)(unsafe.Pointer(v76)))
+			nox_xxx_modifSetItemAttrs_4E4990(v13, v76)
 		}
 		return v14
 	}
@@ -450,6 +450,6 @@ func nox_xxx_rewardMakeWeapon_4F14E0(a1 int32, a2 uint32) int32 {
 			}
 		}
 	}
-	nox_xxx_modifSetItemAttrs_4E4990(v13, (*int32)(unsafe.Pointer(v76)))
+	nox_xxx_modifSetItemAttrs_4E4990(v13, v76)
 	return v14
 }

@@ -3,6 +3,8 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/server/mapio"
 	"github.com/stretchr/testify/require"
 )
 
@@ -19,7 +21,7 @@ func TestSub428170(t *testing.T) {
 		for _, off := range []int{4, 8, 16, 28} {
 			a1.set32(off, vals[r.IntN(len(vals))])
 		}
-		require.Equal(t, int32(0), ctest_sub_428170(a1.ptr(0), a2.ptr(0)))
+		require.Equal(t, int32(0), ctest_sub_428170((*mapio.MapCorners)(a1.ptr(0)), (*int4)(a2.ptr(0))))
 		res = append(res, a2.clone())
 	}
 	require.Equal(t, "a8f76f1c71251893f43790da63c927b38f6299a2", hashResults(res...))
@@ -38,7 +40,7 @@ func TestPointInRect(t *testing.T) {
 			for y := int32(-7); y <= 33; y += 2 {
 				p.set32(0, uint32(x))
 				p.set32(4, uint32(y))
-				res = append(res, ctest_nox_xxx_pointInRect_4281F0(p.ptr(0), rect.ptr(0)))
+				res = append(res, ctest_nox_xxx_pointInRect_4281F0((*int2)(p.ptr(0)), (*int4)(rect.ptr(0))))
 			}
 		}
 	}
@@ -106,7 +108,7 @@ func TestPalette(t *testing.T) {
 	for i := range dst {
 		dst[i] = 0xEE
 	}
-	ctest_sub_435120(dst.ptr(0), src.ptr(0))
+	ctest_sub_435120((*paletteRGBXGame12)(dst.ptr(0)), (*paletteRGBGame12)(src.ptr(0)))
 	for i := 0; i < 256; i++ {
 		require.Equal(t, []byte{src[3*i], src[3*i+1], src[3*i+2], 4}, []byte(dst[4*i:4*i+4]))
 	}
@@ -116,7 +118,7 @@ func TestPalette(t *testing.T) {
 	for i := range back {
 		back[i] = 0xEE
 	}
-	ctest_sub_435150(back.ptr(0), src.ptr(0))
+	ctest_sub_435150((*paletteRGBGame12)(back.ptr(0)), (*paletteRGBXGame12)(src.ptr(0)))
 	for i := 0; i < 256; i++ {
 		require.Equal(t, []byte{src[4*i], src[4*i+1], src[4*i+2]}, []byte(back[3*i:3*i+3]))
 	}
@@ -129,7 +131,7 @@ func TestDrawableTestBuff(t *testing.T) {
 	d := newCmem(t, ctestDrawableSize)
 	d.set32(124, 0xA5C3F00F)
 	for b := -40; b <= 40; b++ {
-		res = append(res, ctest_nox_client_drawable_testBuff_4356C0(d.ptr(0), int8(b)))
+		res = append(res, ctest_nox_client_drawable_testBuff_4356C0((*nox_drawable)(d.ptr(0)), int8(b)))
 	}
 	require.Equal(t, "9d7a3d100fa97fa078fcad19262251a49b4355e7", hashResults(res))
 }
@@ -163,17 +165,17 @@ func TestWindowFields(t *testing.T) {
 	require.Equal(t, []uint32{0, 0}, []uint32{out.u32(0), out.u32(4)})
 	w.set32(8, 640)
 	w.set32(12, 0xFFFFFFFF)
-	require.Equal(t, int32(0), ctest_nox_window_get_size(w.ptr(0), out.ptr(0), out.ptr(4)))
+	require.Equal(t, int32(0), ctest_nox_window_get_size((*nox_window)(w.ptr(0)), out.ptr(0), out.ptr(4)))
 	require.Equal(t, []uint32{640, 0xFFFFFFFF}, []uint32{out.u32(0), out.u32(4)})
 
-	require.Equal(t, int32(-2), ctest_nox_xxx_wnd_46AD60(0, 1))
-	require.Equal(t, int32(-2), ctest_nox_xxx_wndClearFlag_46AD80(0, 1))
-	require.Equal(t, int32(-2), ctest_nox_xxx_wndGetFlags_46ADA0(0))
+	require.Equal(t, int32(-2), ctest_nox_xxx_wnd_46AD60(nil, 1))
+	require.Equal(t, int32(-2), ctest_nox_xxx_wndClearFlag_46AD80(nil, 1))
+	require.Equal(t, int32(-2), ctest_nox_xxx_wndGetFlags_46ADA0(nil))
 	w.set32(4, 0x11)
-	require.Equal(t, int32(0x11), ctest_nox_xxx_wnd_46AD60(w.addr(0), 0x102))
-	require.Equal(t, int32(0x113), ctest_nox_xxx_wndGetFlags_46ADA0(w.addr(0)))
-	require.Equal(t, int32(0x113), ctest_nox_xxx_wndClearFlag_46AD80(w.addr(0), 0x12))
-	require.Equal(t, int32(0x101), ctest_nox_xxx_wndGetFlags_46ADA0(w.addr(0)))
+	require.Equal(t, int32(0x11), ctest_nox_xxx_wnd_46AD60((*gui.Window)(intPtr(w.addr(0))), 0x102))
+	require.Equal(t, int32(0x113), ctest_nox_xxx_wndGetFlags_46ADA0((*gui.Window)(intPtr(w.addr(0)))))
+	require.Equal(t, int32(0x113), ctest_nox_xxx_wndClearFlag_46AD80((*gui.Window)(intPtr(w.addr(0))), 0x12))
+	require.Equal(t, int32(0x101), ctest_nox_xxx_wndGetFlags_46ADA0((*gui.Window)(intPtr(w.addr(0)))))
 
 	require.Equal(t, int32(-2), ctest_nox_xxx_wnd_46B280(0, 1))
 	require.Equal(t, int32(0), ctest_nox_xxx_wnd_46B280(w.addr(0), 0x1234))

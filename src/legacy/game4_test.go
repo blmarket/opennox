@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -10,7 +11,7 @@ import (
 
 func TestEquipedItemByCode(t *testing.T) {
 	owner := newObject(t)
-	require.Equal(t, int32(0), ctest_nox_xxx_equipedItemByCode_4F7920(owner.addr(0), 1))
+	require.Equal(t, int32(0), ctest_nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(owner.addr(0))), 1))
 	var items []cmem
 	for i, code := range []uint32{5, 7, 5} {
 		it := newObject(t)
@@ -22,9 +23,9 @@ func TestEquipedItemByCode(t *testing.T) {
 		}
 		items = append(items, it)
 	}
-	require.Equal(t, items[0].addr(0), ctest_nox_xxx_equipedItemByCode_4F7920(owner.addr(0), 5))
-	require.Equal(t, items[1].addr(0), ctest_nox_xxx_equipedItemByCode_4F7920(owner.addr(0), 7))
-	require.Equal(t, int32(0), ctest_nox_xxx_equipedItemByCode_4F7920(owner.addr(0), 6))
+	require.Equal(t, items[0].addr(0), ctest_nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(owner.addr(0))), 5))
+	require.Equal(t, items[1].addr(0), ctest_nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(owner.addr(0))), 7))
+	require.Equal(t, int32(0), ctest_nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(owner.addr(0))), 6))
 }
 
 func TestWeaponGetStaminaByType(t *testing.T) {
@@ -45,9 +46,9 @@ func TestSub4F9A80(t *testing.T) {
 	for _, idx := range []uint8{0, 1, 4, 255} {
 		ud.set8(181, idx)
 		ud.set32(168+4*int(idx), 0)
-		require.Equal(t, int32(0), ctest_sub_4F9A80(obj.ptr(0)))
+		require.Equal(t, int32(0), ctest_sub_4F9A80((*nox_object_t)(obj.ptr(0))))
 		ud.set32(168+4*int(idx), 0x100)
-		require.Equal(t, int32(1), ctest_sub_4F9A80(obj.ptr(0)))
+		require.Equal(t, int32(1), ctest_sub_4F9A80((*nox_object_t)(obj.ptr(0))))
 		ud.set32(168+4*int(idx), 0)
 	}
 }
@@ -64,11 +65,11 @@ func TestUnitStrengthGold(t *testing.T) {
 		for _, v12 := range []uint32{0, 0x10, 0xFFFFFFEF} {
 			obj.set32(8, v8)
 			obj.set32(12, v12)
-			res = append(res, ctest_nox_xxx_unitGetStrength_4F9FD0(obj.addr(0)), ctest_nox_object_getGold_4FA6D0(obj.ptr(0)))
+			res = append(res, ctest_nox_xxx_unitGetStrength_4F9FD0(obj.addr(0)), ctest_nox_object_getGold_4FA6D0((*nox_object_t)(obj.ptr(0))))
 		}
 	}
 	require.Equal(t, "4cd81af84a74f9dc281f7bfd3162eb4564eba417", hashResults(res))
-	require.Equal(t, int32(0x5566), ctest_nox_xxx_playerGetGold_4FA6B0(obj.addr(0)))
+	require.Equal(t, int32(0x5566), ctest_nox_xxx_playerGetGold_4FA6B0((*server.Object)(intPtr(obj.addr(0)))))
 }
 
 // udOf is the update data of the object: 0 for ud, else its value.
@@ -87,11 +88,11 @@ func TestMobMorph(t *testing.T) {
 		ud.set32(2180, 0xBBBB)
 		obj.set32(8, v8)
 		obj.set32(12, 0x77)
-		res = append(res, ctest_nox_xxx_mobMorphFromPlayer_4FAAC0(obj.ptr(0)), obj.u32(8), obj.u32(12), udOf(obj, ud))
+		res = append(res, ctest_nox_xxx_mobMorphFromPlayer_4FAAC0((*server.Object)(obj.ptr(0))), obj.u32(8), obj.u32(12), udOf(obj, ud))
 		obj.setPtr(748, ud)
 		obj.set32(8, v8)
 		obj.set32(12, 0x77)
-		res = append(res, ctest_nox_xxx_mobMorphToPlayer_4FAAF0(obj.ptr(0)), obj.u32(8), obj.u32(12), udOf(obj, ud))
+		res = append(res, ctest_nox_xxx_mobMorphToPlayer_4FAAF0((*server.Object)(obj.ptr(0))), obj.u32(8), obj.u32(12), udOf(obj, ud))
 	}
 	require.Equal(t, "dd783335960d075c5605a6b4f4da4c24ecd91f12", hashResults(res...))
 }
@@ -109,7 +110,7 @@ func TestMonsterActionToPlrState(t *testing.T) {
 				if c != -1 {
 					mud.set32(24*(c+23), a)
 				}
-				res = append(res, ctest_nox_xxx_monsterActionToPlrState_4FABC0(obj.addr(0)))
+				res = append(res, ctest_nox_xxx_monsterActionToPlrState_4FABC0((*server.Object)(intPtr(obj.addr(0)))))
 			}
 		}
 	}
@@ -129,10 +130,10 @@ func TestUnitBuffs(t *testing.T) {
 	}
 	o.set32(340, 0xA5C3F00F)
 	for b := int32(-2); b <= 33; b++ {
-		res = append(res, ctest_nox_xxx_testUnitBuffs_4FF350(o.ptr(0), int8(b)),
-			ctest_nox_xxx_unitGetBuffTimer_4FF550(o.ptr(0), b), int32(ctest_nox_xxx_buffGetPower_4FF570(o.ptr(0), b)))
+		res = append(res, ctest_nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(o.ptr(0)), int8(b)),
+			ctest_nox_xxx_unitGetBuffTimer_4FF550((*nox_object_t)(o.ptr(0)), b), int32(ctest_nox_xxx_buffGetPower_4FF570((*nox_object_t)(o.ptr(0)), b)))
 	}
-	res = append(res, ctest_nox_xxx_testUnitBuffs_4FF350(o.ptr(0), -128), ctest_nox_xxx_unitGetBuffTimer_4FF550(o.ptr(0), -1<<31))
+	res = append(res, ctest_nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(o.ptr(0)), -128), ctest_nox_xxx_unitGetBuffTimer_4FF550((*nox_object_t)(o.ptr(0)), -1<<31))
 	require.Equal(t, "78870918939725adb924a038eb917be606f9b5b5", hashResults(res))
 }
 
@@ -140,8 +141,8 @@ func TestSub5049C0(t *testing.T) {
 	m := newCmem(t, 448)
 	m.set32(444, 0x1234)
 	m.set32(4, 0x5678)
-	require.Equal(t, int32(0), ctest_sub_5049C0(0))
+	require.Equal(t, int32(0), ctest_sub_5049C0(nil))
 	require.Equal(t, int32(0), ctest_sub_5049E0(0))
-	require.Equal(t, int32(0x1234), ctest_sub_5049C0(m.addr(0)))
+	require.Equal(t, int32(0x1234), ctest_sub_5049C0((*server.Object)(intPtr(m.addr(0)))))
 	require.Equal(t, int32(0x5678), ctest_sub_5049E0(m.addr(0)))
 }

@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -218,10 +219,10 @@ func nox_gui_xxx_check_446360() uint32 {
 	if nox_wnd_quitMenu_825760 == nil {
 		return 0
 	}
-	return uint32(^uint32(nox_xxx_wndGetFlags_46ADA0(int32(uintptr(unsafe.Pointer(nox_wnd_quitMenu_825760))))) >> 4 & 1)
+	return uint32(^uint32(nox_xxx_wndGetFlags_46ADA0((*gui.Window)(unsafe.Pointer(nox_wnd_quitMenu_825760)))) >> 4 & 1)
 }
 
 func sub_446950() int32 {
 	w := dword_5d4594_826028
-	return bool2Cint(w != 0 && nox_xxx_wndGetFlags_46ADA0(int32(w))&0x10 == 0)
+	return bool2Cint(w != 0 && nox_xxx_wndGetFlags_46ADA0((*gui.Window)(intPtr(int32(w))))&0x10 == 0)
 }

@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/opennox/libs/platform"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -92,9 +93,9 @@ func TestMapGenRandParses(t *testing.T) {
 			var v int32
 			switch k := r.IntN(4); {
 			case k == 0 || text == "" || text == "  ":
-				v = ctest_sub_5365B0(s.ptr(0), buf.addr(0))
+				v = ctest_sub_5365B0(s.ptr(0), (*server.TriggerUpdateData)(intPtr(buf.addr(0))))
 			case k == 1 && n >= 2:
-				v = ctest_nox_xxx_collideDamageLoad_536E10(s.ptr(0), buf.addr(0))
+				v = ctest_nox_xxx_collideDamageLoad_536E10(s.ptr(0), (*collideDamage145)(intPtr(buf.addr(0))))
 			case k == 2:
 				v = ctest_sub_536E80(s.ptr(0), buf.ptr(0))
 			default:

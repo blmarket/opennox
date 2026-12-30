@@ -31,9 +31,9 @@ func nox_xxx_guiMotdLoad_4465C0() int32 {
 	v2 := (*motdWidgetData249)(v1.widget_data)
 	v7 := nox_xxx_gLoadImg_42F970(internCStr("UISlider"))
 	v3 := nox_xxx_gLoadImg_42F970(internCStr("UISliderLit"))
-	v4 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_826028), 4204)
-	v5 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_826028), 4205)
-	v8 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_826028), 4206)
+	v4 := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_826028)))), 4204)
+	v5 := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_826028)))), 4205)
+	v8 := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_826028)))), 4206)
 	v4.field_100.width = 16
 	v4.field_100.height = 10
 	sub_4B5700(v4, nil, nil, unsafe.Pointer(v7), unsafe.Pointer(v3), unsafe.Pointer(v3))
@@ -66,7 +66,7 @@ func sub_438C80(a1, a2 int32) int32 {
 		win.height += 64
 		if dword_5d4594_815044 == 0 && !nox_xxx_wndPointInWnd_46AAB0((*uint32)(p), mpos.x, mpos.y) {
 			nox_window_set_hidden((*nox_window)(dword_5d4594_815000), 1)
-			callField94(winAt(nox_wol_wnd_gameList_815012), 16403, -1, 0)
+			callField94(winAt((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012)))), 16403, -1, 0)
 			dword_5d4594_815056 = 0
 			nox_xxx_wnd_46C6E0((*nox_window)(dword_5d4594_815000))
 			nox_xxx_windowFocus_46B500(nox_wol_wnd_world_814980)
@@ -90,8 +90,8 @@ func sub_4ADA40() int32 {
 	// video (of the id 311 for the sizes to 69, 312 to 79, 313 to 89, else 314; of the first window)
 	// with the event 16392. Sets the width of the tabs to 15, and returns the one before.
 	sub_413A00(1)
-	nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1309820))
-	nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1309824))
+	nox_xxx_wndShowModalMB_46A8C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1309820)))))
+	nox_xxx_wndShowModalMB_46A8C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1309824)))))
 	nox_client_advVideoOptsLoad_4CB330()
 	v0 := nox_video_getCutSize_4766D0()
 	var id int
@@ -105,7 +105,7 @@ func sub_4ADA40() int32 {
 	default:
 		id = 314
 	}
-	if v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1309820), id); v1 != nil {
+	if v1 := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1309820)))), id); v1 != nil {
 		callField94(v1, 16392, 0, 0)
 	}
 	return int32(nox_draw_setTabWidth_43FE20(15))

@@ -93,7 +93,7 @@ func TestBottlesClicksSizes(t *testing.T) {
 				slots.set32(536*i, uint32(r.IntN(4)))
 			}
 			a2 := int32([]int{5, 5, 8, 12, 16, 0, 4, r.IntN(30)}[r.IntN(8)])
-			v := ctest_nox_xxx_guiBottleSlotProc_471B90(w.addr(0), a2)
+			v := ctest_nox_xxx_guiBottleSlotProc_471B90((*bottleSlotWin158)(intPtr(w.addr(0))), a2)
 			var codes []uint32
 			for _, d := range ds[1:] {
 				codes = append(codes, d.u32(128))
@@ -102,14 +102,14 @@ func TestBottlesClicksSizes(t *testing.T) {
 		case 1:
 			a2 := int32([]int{21, 21, 20, r.IntN(30)}[r.IntN(4)])
 			a3 := int32([]int{1, 57, 57, 0, r.IntN(100)}[r.IntN(5)])
-			ret = ctest_sub_4AB340(w.addr(0), a2, a3, int32(r.Uint32()))
+			ret = ctest_sub_4AB340((*nox_window)(intPtr(w.addr(0))), a2, a3, int32(r.Uint32()))
 		default:
 			p := w.ptr(0)
 			if r.IntN(8) == 0 {
 				p = nil
 			}
 			a2, a3 := int32(r.IntN(2000)-1000), int32(r.IntN(2000)-1000)
-			ret = []any{ctest_sub_46AB20(p, a2, a3), w[8:32].clone()}
+			ret = []any{ctest_sub_46AB20((*nox_window)(p), a2, a3), w[8:32].clone()}
 		}
 		res = append(res, ret, calls, tg.state(), nl.take(), net.sent())
 	}

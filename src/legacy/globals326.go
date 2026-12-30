@@ -19,7 +19,7 @@ func g326MeleeHit(a1p *nox_object_t, attacker, weapon *server.Object, mod *serve
 	a1 := uintptr(unsafe.Pointer(a1p))
 	v82.Position.X = attacker.PosVec.X
 	v82.Position.Y = attacker.PosVec.Y
-	v82.Damage = float32(nox_xxx_calcBoltDamage_4EF1E0(v81, int32(uintptr(mod.C()))))
+	v82.Damage = float32(nox_xxx_calcBoltDamage_4EF1E0(v81, mod))
 	v82.DamageType = dmgType
 	v82.Attacker = uint32(a1)
 	v82.Flags = flag24
@@ -191,8 +191,8 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 		v87.DamageMin72 = v14
 		v87.ReqStrength60 = 0
 		v82.Position.X = attacker.PosVec.X
-	v82.Position.Y = attacker.PosVec.Y
-		v82.Damage = float32(nox_xxx_calcBoltDamage_4EF1E0(v81, int32(uintptr(unsafe.Pointer(v87)))))
+		v82.Position.Y = attacker.PosVec.Y
+		v82.Damage = float32(nox_xxx_calcBoltDamage_4EF1E0(v81, v87))
 		v82.DamageType = 10
 		v82.Attacker = uint32(a1)
 		v82.Flags = 0
@@ -291,7 +291,7 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 		sub_4ED0C0(a1p, (*nox_object_t)(weapon.CObj()))
 		GetServer().CreateObjectAt(obj, attacker, types.Pointf{X: tx, Y: ty})
 		nox_xxx_inventoryPutImpl_4F3070(asObjectC(obj), (*nox_object_t)(weapon.CObj()), 1)
-		nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*int32)(weapon.InitData))
+		nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*server.ModifierInitData)(weapon.InitData))
 		dx2, dy2 := g326DirVec(int16(attacker.Direction1))
 		spd := obj.SpeedCur
 		obj.VelVec.X = dx2 * spd
@@ -331,7 +331,7 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 		}
 		(*fanChakramCollideData)(obj.CollideData).Owner = attacker
 		GetServer().CreateObjectAt(obj, attacker, types.Pointf{X: tx, Y: ty})
-		nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*int32)(weapon.InitData))
+		nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*server.ModifierInitData)(weapon.InitData))
 		dx2, dy2 := g326DirVec(int16(attacker.Direction1))
 		spd := obj.SpeedCur
 		obj.VelVec.X = dx2 * spd
@@ -394,7 +394,7 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 			dx, dy := g326DirVec(int16(attacker.Direction1))
 			v82.Position.X = float32(float64(dx)*35.0 + float64(attacker.PosVec.X))
 			v82.Position.Y = float32(float64(dy)*35.0 + float64(attacker.PosVec.Y))
-			v82.Damage = float32(nox_xxx_calcBoltDamage_4EF1E0(v81, int32(uintptr(mod.C()))))
+			v82.Damage = float32(nox_xxx_calcBoltDamage_4EF1E0(v81, mod))
 			v82.DamageType = 2
 			v82.Attacker = uint32(a1)
 			v82.Reach = mod.Range68
@@ -427,11 +427,11 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 	case v5&4 != 0: // Bow
 		nox_xxx_animPlayerGetFrameRange_4F9F90(33, &v77, &v78)
 		if uint32(attacker.ObjClass)&4 != 0 && ud.Field0 == 0 {
-			v64 := nox_xxx_itemCheckReadinessEffect_4E0960(int32(uintptr(weapon.CObj())))
+			v64 := nox_xxx_itemCheckReadinessEffect_4E0960((*server.Object)(weapon.CObj()))
 			ud.Field0 = s.Frame() + uint32(v77*(v78+1)) - uint32(v64)
 		}
 		v65 := int8((s.Frame() - attacker.Field34) / uint32(v78+1))
-		v66 := uint8(int32(nox_xxx_itemCheckReadinessEffect_4E0960(int32(uintptr(weapon.CObj())))) + int32(v65))
+		v66 := uint8(int32(nox_xxx_itemCheckReadinessEffect_4E0960((*server.Object)(weapon.CObj()))) + int32(v65))
 		curFrame = v66
 		if int32(v66) >= int32(v77)-1 && v66 > prevFrame {
 			nox_xxx_shootBowCrossbow1_539BD0(int32(a1), int32(uintptr(weapon.CObj())))
@@ -440,7 +440,7 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 	case v5&8 != 0: // Crossbow
 		nox_xxx_animPlayerGetFrameRange_4F9F90(34, &v77, &v78)
 		if uint32(attacker.ObjClass)&4 != 0 && ud.Field0 == 0 {
-			v68 := nox_xxx_itemCheckReadinessEffect_4E0960(int32(uintptr(weapon.CObj())))
+			v68 := nox_xxx_itemCheckReadinessEffect_4E0960((*server.Object)(weapon.CObj()))
 			ud.Field0 = s.Frame() + uint32(v77*(v78+1)) - uint32(v68)
 		}
 		curFrame = uint8((s.Frame() - attacker.Field34) / uint32(v78+1))
@@ -452,7 +452,7 @@ func nox_xxx_playerAttack_538960(a1p *nox_object_t) int32 {
 			v69 = false
 		}
 		if !v69 {
-			curFrame += uint8(nox_xxx_itemCheckReadinessEffect_4E0960(int32(uintptr(weapon.CObj()))))
+			curFrame += uint8(nox_xxx_itemCheckReadinessEffect_4E0960((*server.Object)(weapon.CObj())))
 		}
 	}
 

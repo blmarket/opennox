@@ -14,10 +14,10 @@ func ctest_sub_4B9650(a1 int32) uint32 {
 	return sub_4B9650(a1)
 }
 
-func ctest_sub_4B95D0(a1 unsafe.Pointer) uint32 {
-	return sub_4B95D0((*nox_drawable)(a1))
+func ctest_sub_4B95D0(a1 *nox_drawable) uint32 {
+	return sub_4B95D0(a1)
 }
 
-func ctest_sub_4B96F0(a1 unsafe.Pointer) uint32 {
-	return sub_4B96F0((*nox_drawable)(a1))
+func ctest_sub_4B96F0(a1 *nox_drawable) uint32 {
+	return sub_4B96F0(a1)
 }

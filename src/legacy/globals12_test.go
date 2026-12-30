@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that allocate and free (with the C heap) buffers, lists of polygon
@@ -329,7 +330,7 @@ func TestWallAndUnitLists(t *testing.T) {
 			o.set32(ctestObjectNext, 0xEE)
 			o.set32(ctestObjectPrev, 0xEE)
 			objs = append(objs, o)
-			p := uint32(uintptr(ctest_nox_xxx_unitAddToList_5048A0(o.addr(0))))
+			p := uint32(uintptr(ctest_nox_xxx_unitAddToList_5048A0((*server.Object)(intPtr(o.addr(0))))))
 			res = append(res, p == units.u32(0))
 			nodes = append(nodes, p)
 		}

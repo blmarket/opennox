@@ -81,10 +81,10 @@ func nox_xxx_netReportDestroyObject_5289D0(a1p *nox_object_t) {
 	for pi := nox_common_playerInfoGetFirst_416EA0(); pi != nil; pi = nox_common_playerInfoGetNext_416EE0(pi) {
 		ind := int32(AsPlayerP(unsafe.Pointer(pi)).PlayerInd)
 		if uint32(1)<<(uint32(ind)&31)&obj.Field37 != 0 {
-			netSend(ind, pkt([]byte{uint8(obj.Field5)>>6 | 0x31}, unitCode(p)), 1, false)
+			netSend(ind, pkt([]byte{uint8(obj.Field5)>>6 | 0x31}, unitCode((*nox_object_t)(p))), 1, false)
 		}
 		if obj.ObjClass&6 != 0 {
-			nox_xxx_netFriendAddRemove_4D97A0(ind, (*uint32)(p), 0)
+			nox_xxx_netFriendAddRemove_4D97A0(ind, (*nox_object_t)(p), 0)
 		}
 	}
 }

@@ -6,7 +6,7 @@ func ctest_4776B0(s *uint16) {
 	nox_xxx_cursorSetTooltip_4776B0(s)
 }
 
-func ctest_478480(a1, a2 int32, a3 *int32, a4 int32) int32 {
+func ctest_478480(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
 	return int32(sub_478480(int32(a1), int32(a2), a3, int32(a4)))
 }
 
@@ -26,7 +26,7 @@ func ctest_479280() {
 	sub_479280()
 }
 
-func ctest_479B00(a1, a2 int32, a3 *int32, a4 int32) int32 {
+func ctest_479B00(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
 	return int32(nox_xxx_guiDialog_479B00(int32(a1), int32(a2), a3, int32(a4)))
 }
 
@@ -36,11 +36,11 @@ func ctest_480EF0(a1 int32) uintptr {
 func ctest_480EF0_full(img unsafe.Pointer, a2, a3 int32, a4, a5 unsafe.Pointer, a6, a7, a8 int32) uintptr {
 	return uintptr(unsafe.Pointer(nox_xxx_edgeDraw_480EF0(int32(uintptr(img)), int32(a2), int32(a3), (*int32)(a4), (*int32)(a5), int32(a6), int32(a7), int32(a8), 0, 0)))
 }
-func ctest_sub_476AE0(vp, dr unsafe.Pointer) uintptr {
-	return uintptr(sub_476AE0((*nox_draw_viewport_t)(vp), (*nox_drawable)(dr)))
+func ctest_sub_476AE0(vp *nox_draw_viewport_t, dr *nox_drawable) uintptr {
+	return uintptr(sub_476AE0(vp, dr))
 }
-func ctest_tileStart_314(pt unsafe.Pointer, shift byte, pitch int) int {
-	return tileStart((*uint32)(pt), shift, pitch)
+func ctest_tileStart_314(pt *int2, shift byte, pitch int) int {
+	return tileStart(pt, shift, pitch)
 }
 func ctest314_setClip(l, t, r, b uint32) (uint32, uint32, uint32, uint32) {
 	ol, ot, or, ob := uint32(dword_5d4594_3807140), uint32(dword_5d4594_3807136), uint32(dword_5d4594_3807116), uint32(dword_5d4594_3807152)

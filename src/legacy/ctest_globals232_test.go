@@ -26,6 +26,6 @@ func ctest_nox_client_copyRect_49F6F0(a1 int32, a2 int32, a3 int32, a4 int32) un
 	return unsafe.Pointer(nox_client_copyRect_49F6F0(a1, a2, a3, a4))
 }
 
-func ctest_nox_xxx_monsterTestBlockShield_533E70(a1 unsafe.Pointer) int32 {
-	return nox_xxx_monsterTestBlockShield_533E70((*nox_object_t)(a1))
+func ctest_nox_xxx_monsterTestBlockShield_533E70(a1 *nox_object_t) int32 {
+	return nox_xxx_monsterTestBlockShield_533E70(a1)
 }

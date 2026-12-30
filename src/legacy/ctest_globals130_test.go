@@ -14,24 +14,24 @@ func ctestvar_dword_5d4594_1062456() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1062456), int(unsafe.Sizeof(dword_5d4594_1062456))
 }
 
-func ctest_sub_452F50(a1 int32, a2 int32) int32 {
+func ctest_sub_452F50(a1 *soundInstance, a2 int32) int32 {
 	return sub_452F50(a1, a2)
 }
 
-func ctest_sub_452F80(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_sub_452F80(a1 *soundInstance, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_452F80(a1, a2))
 }
 
-func ctest_sub_452FE0(a1 int32, a2 int32) int32 {
+func ctest_sub_452FE0(a1 *soundInstance, a2 int32) int32 {
 	return sub_452FE0(a1, a2)
 }
 
-func ctest_sub_452EE0(a1 int32, a2 int32) int32 {
+func ctest_sub_452EE0(a1 *soundInstance, a2 int32) int32 {
 	return sub_452EE0(a1, a2)
 }
 
-func ctest_sub_46ACE0(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32) {
-	sub_46ACE0((*uint32)(a1), a2, a3, a4)
+func ctest_sub_46ACE0(a1 *nox_window, a2 int32, a3 int32, a4 int32) {
+	sub_46ACE0(a1, a2, a3, a4)
 }
 
 func ctest_sub_456050() int32 {

@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions (of more files) that report values of units, players and games to
@@ -67,12 +68,12 @@ func TestNetReports3(t *testing.T) {
 			for i := range pi {
 				pi[i] = uint8(r.Uint32())
 			}
-			ret = ctest_nox_xxx_netReportPlayerStatus_417630(pi.ptr(0))
+			ret = ctest_nox_xxx_netReportPlayerStatus_417630((*nox_playerInfo)(pi.ptr(0)))
 		case 1:
-			ctest_nox_xxx_netChangeTeamID_419090(ua, int32(r.Uint32()))
+			ctest_nox_xxx_netChangeTeamID_419090((*server.Team)(intPtr(ua)), int32(r.Uint32()))
 			ret = u.u32(52)
 		case 2:
-			ret = selfOr(ctest_nox_xxx_netSendRewardNotify_4FAD50(ua, int32([]int{0, 1, 2, 3, -1}[r.IntN(5)]), testUnit(t, r).addr(0), c1), ua)
+			ret = selfOr(ctest_nox_xxx_netSendRewardNotify_4FAD50(ua, int32([]int{0, 1, 2, 3, -1}[r.IntN(5)]), (*server.Object)(intPtr(testUnit(t, r).addr(0))), c1), ua)
 		case 3:
 			name := newCmem(t, 64)
 			for i := range name {
@@ -87,11 +88,11 @@ func TestNetReports3(t *testing.T) {
 		case 4:
 			ret = ctest_nox_xxx_sendSummonCancelFX_523760(int16(r.Uint32()))
 		case 5:
-			ret = ctest_nox_xxx_netObjectOutOfSight_528A60(a1, u.ptr(0))
+			ret = ctest_nox_xxx_netObjectOutOfSight_528A60(a1, (*nox_object_t)(u.ptr(0)))
 		case 6:
-			ret = ctest_nox_xxx_netObjectInShadows_528A90(a1, u.ptr(0))
+			ret = ctest_nox_xxx_netObjectInShadows_528A90(a1, (*nox_object_t)(u.ptr(0)))
 		case 7:
-			ctest_nox_xxx_netNotifyPlayerDied_54DF00(u.addr(0))
+			ctest_nox_xxx_netNotifyPlayerDied_54DF00((*server.Object)(intPtr(u.addr(0))))
 		case 8:
 			ret = selfOr(ctest_nox_xxx_netAbilityReport_4D8060(u.addr(0), i2, i1), u.addr(0))
 		case 9:

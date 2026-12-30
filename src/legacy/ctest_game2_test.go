@@ -18,7 +18,7 @@ func ctest_sub_450960(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
 	return sub_450960(a1, a2)
 }
 
-func ctest_sub_4526D0(a1 int32) int32 {
+func ctest_sub_4526D0(a1 *nox_audio_voice_t) int32 {
 	return sub_4526D0(a1)
 }
 
@@ -30,7 +30,7 @@ func ctest_sub_452EB0(a1 unsafe.Pointer) int32 {
 	return sub_452EB0((*int32)(a1))
 }
 
-func ctest_sub_452F10(a1 int32, a2 int32) uint32 {
+func ctest_sub_452F10(a1 *soundInstance, a2 int32) uint32 {
 	return sub_452F10(a1, a2)
 }
 
@@ -54,16 +54,16 @@ func ctest_sub_454000(a1 int32, a2 int32) int32 {
 	return sub_454000(a1, a2)
 }
 
-func ctest_sub_459DB0(a1 unsafe.Pointer) int32 {
-	return sub_459DB0((*nox_drawable)(a1))
+func ctest_sub_459DB0(a1 *nox_drawable) int32 {
+	return sub_459DB0(a1)
 }
 
-func ctest_sub_45A010(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_45A010((*nox_drawable)(a1)))
+func ctest_sub_45A010(a1 *nox_drawable) unsafe.Pointer {
+	return unsafe.Pointer(sub_45A010(a1))
 }
 
-func ctest_nox_drawable_next_45A070(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_drawable_next_45A070((*nox_drawable)(a1)))
+func ctest_nox_drawable_next_45A070(a1 *nox_drawable) unsafe.Pointer {
+	return unsafe.Pointer(nox_drawable_next_45A070(a1))
 }
 
 func ctest_nox_xxx_spriteSetActiveMB_45A990_drawable(a1 int32) int32 {
@@ -86,7 +86,7 @@ func ctest_sub_45EF40() int32 {
 	return sub_45EF40()
 }
 
-func ctest_sub_45F500(a1 int32, a2 int32) int32 {
+func ctest_sub_45F500(a1 int32, a2 *quickBar) int32 {
 	return sub_45F500(a1, a2)
 }
 

@@ -27,8 +27,8 @@ func sub_450960(a1, a2 unsafe.Pointer) int32 {
 	return -1
 }
 
-func sub_4526D0(a1 int32) int32 {
-	(*soundInstance)(u32Ptr(uint32((*nox_audio_voice_t)(intPtr(a1)).field_152))).State = 4
+func sub_4526D0(a1 *nox_audio_voice_t) int32 {
+	(*soundInstance)(u32Ptr(uint32(a1.field_152))).State = 4
 	return 0
 }
 
@@ -57,9 +57,9 @@ func sub_452EB0(a1 *int32) int32 {
 	return int32(ref[0])
 }
 
-func sub_452F10(a1, a2 int32) uint32 {
+func sub_452F10(a1 *soundInstance, a2 int32) uint32 {
 	v := min(max(a2, 0), 100)
-	return uint32(uint32(163*v) * ((*soundInstance)(intPtr(a1)).Event.Volume.Current >> 16) >> 14)
+	return uint32(uint32(163*v) * (a1.Event.Volume.Current >> 16) >> 14)
 }
 
 func sub_452FA0(a1 int32) int32 {
@@ -146,9 +146,9 @@ func nox_xxx_quickbarButtonBookDraw_45EF30() int32 { return 1 }
 
 func sub_45EF40() int32 { return 0 }
 
-func sub_45F500(a1, a2 int32) int32 {
+func sub_45F500(a1 int32, a2 *quickBar) int32 {
 	// The icon list can extend beyond the five inline slots.
-	bar := (*quickBar)(intPtr(a2))
+	bar := a2
 	icons := unsafe.Slice(&bar.Icons[0], int(a1)+1)
 	return int32((AsWindowP(u32Ptr(icons[a1])).DrawData().Field0 >> 1) & 1)
 }

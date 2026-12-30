@@ -17,20 +17,20 @@ func nox_xxx_mobActionRoam_5457E0(a1 *int32) int8 {
 	u1 := int32(uintptr(p1))
 	o1 := (*nox_object_t)(p1)
 	v2 := obj1.UpdateData
-	if sub_5343C0(u1) != 0 || nox_xxx_monsterCanAttackAtWill_534390(o1) != 0 {
+	if sub_5343C0((*server.Object)(intPtr(u1))) != 0 || nox_xxx_monsterCanAttackAtWill_534390(o1) != 0 {
 		if v3 := sub_545E60(o1); v3 != 0 {
 			return int8(int8(v3))
 		}
 	}
 	if uint32(asMonsterUpdate(v2).StatusFlags)&0x20000 != 0 && asMonsterUpdate(v2).CurrentEnemy == nil && nox_xxx_testUnitBuffs_4FF350(o1, 0) != 0 &&
 		uint8(gameFrame())&0x1F == 0 && nox_common_randomInt_415FA0(0, 100) < 10 {
-		if v4 := pushAction(p1, 66, "nox_xxx_mobActionRoam_5457E0"); v4 != nil {
+		if v4 := pushAction((*nox_object_t)(p1), 66, "nox_xxx_mobActionRoam_5457E0"); v4 != nil {
 			(*server.AIStackItem)(v4).Args[0] = uintptr(1125515264)
 		}
-		if v5 := pushAction(p1, 62, "nox_xxx_mobActionRoam_5457E0"); v5 != nil {
+		if v5 := pushAction((*nox_object_t)(p1), 62, "nox_xxx_mobActionRoam_5457E0"); v5 != nil {
 			(*server.AIStackItem)(v5).Args[0] = uintptr(0)
 		}
-		v6 := pushAction(p1, 1, "nox_xxx_mobActionRoam_5457E0")
+		v6 := pushAction((*nox_object_t)(p1), 1, "nox_xxx_mobActionRoam_5457E0")
 		v3 := uint32(uintptr(v6))
 		if v6 != nil {
 			v3 = gameFrame() + gameFPS()*uint32(nox_common_randomInt_415FA0(3, 10))
@@ -40,7 +40,7 @@ func nox_xxx_mobActionRoam_5457E0(a1 *int32) int8 {
 	}
 	if nox_xxx_monsterCanAttackAtWill_534390(o1) != 0 {
 		if targ := unsafe.Pointer(asMonsterUpdate(v2).CurrentEnemy); targ != nil {
-			v3 := pushAction(p1, 15, "nox_xxx_mobActionRoam_5457E0")
+			v3 := pushAction((*nox_object_t)(p1), 15, "nox_xxx_mobActionRoam_5457E0")
 			if v3 != nil {
 				(*server.AIStackItem)(v3).Args[0] = uintptr(math.Float32bits(AsObjectP(targ).PosVec.X))
 				(*server.AIStackItem)(v3).Args[1] = uintptr(math.Float32bits(AsObjectP(targ).PosVec.Y))
@@ -58,7 +58,7 @@ func nox_xxx_mobActionRoam_5457E0(a1 *int32) int8 {
 		return 0
 	}
 	v22 := byte(action.Args[2])
-	if sub_547EE0(int32(action.Args[0]), uint8(v22)) == 0 {
+	if sub_547EE0((*nox_waypoint_t)(intPtr(int32(action.Args[0]))), uint8(v22)) == 0 {
 		action.Args[0] = uintptr(0)
 	}
 	if action.Args[0] == 0 {
@@ -72,7 +72,7 @@ func nox_xxx_mobActionRoam_5457E0(a1 *int32) int8 {
 			v10 := nox_xxx_getUnitName_4E39D0(o1)
 			aiDebugPrintf271(internCStr("%d: %s(#%d) Cannot find any waypoints\n"), uint32(gameFrame()), v10, int32(v19))
 			nox_xxx_monsterPopAction_50A160(o1)
-			v11 := pushAction(p1, 1, "nox_xxx_mobActionRoam_5457E0")
+			v11 := pushAction((*nox_object_t)(p1), 1, "nox_xxx_mobActionRoam_5457E0")
 			v3 := uint32(uintptr(v11))
 			if v11 != nil {
 				v3 = gameFrame() + uint32(nox_common_randomInt_415FA0(int(gameFPS()), int(2*gameFPS())))
@@ -185,15 +185,15 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			AsObjectP(p1).VelVec.Y = 0
 			AsObjectP(p1).VelVec.X = 0
 			AsObjectP(p1).PrevPos.Y = math.Float32frombits(v11)
-			pushAction(p1, 71, "nox_xxx_monsterMainAIFn_547210")
-			if v12 := pushAction(p1, 2, "nox_xxx_monsterMainAIFn_547210"); v12 != nil {
+			pushAction((*nox_object_t)(p1), 71, "nox_xxx_monsterMainAIFn_547210")
+			if v12 := pushAction((*nox_object_t)(p1), 2, "nox_xxx_monsterMainAIFn_547210"); v12 != nil {
 				(*server.AIStackItem)(v12).Args[0] = uintptr(gameFPS())
 			}
-			pushAction(p1, 67, "nox_xxx_monsterMainAIFn_547210")
-			if v13 := pushAction(p1, 2, "nox_xxx_monsterMainAIFn_547210"); v13 != nil {
+			pushAction((*nox_object_t)(p1), 67, "nox_xxx_monsterMainAIFn_547210")
+			if v13 := pushAction((*nox_object_t)(p1), 2, "nox_xxx_monsterMainAIFn_547210"); v13 != nil {
 				(*server.AIStackItem)(v13).Args[0] = uintptr(999999)
 			}
-			if act26 := pushAction(p1, 26, "nox_xxx_monsterMainAIFn_547210"); act26 != nil {
+			if act26 := pushAction((*nox_object_t)(p1), 26, "nox_xxx_monsterMainAIFn_547210"); act26 != nil {
 				(*server.AIStackItem)(act26).Args[0] = uintptr(uint32(uintptr(unsafe.Pointer(nox_getHostPlayerUnit()))))
 			}
 			if asPlayerUpdate(v7).DialogWith == nil && asPlayerUpdate(v7).Trade70 == nil && v44 != nil {
@@ -203,20 +203,20 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 		}
 	}
 	if nox_xxx_testUnitBuffs_4FF350(a1p, 3) != 0 && nox_xxx_checkMobAction_50A0D0(a1p, 36) == 0 {
-		v14 := pushAction(p1, 62, "nox_xxx_monsterMainAIFn_547210")
+		v14 := pushAction((*nox_object_t)(p1), 62, "nox_xxx_monsterMainAIFn_547210")
 		v40 = (*server.AIStackItem)(v14)
 		if v14 != nil {
 			(*server.AIStackItem)(v14).Args[0] = uintptr(3)
 		}
-		pushAction(p1, 36, "nox_xxx_monsterMainAIFn_547210")
+		pushAction((*nox_object_t)(p1), 36, "nox_xxx_monsterMainAIFn_547210")
 	}
 	if nox_xxx_testUnitBuffs_4FF350(a1p, 29) != 0 || nox_xxx_mobCastInversion_5408D0(u1) == 0 {
-		if nox_xxx_testUnitBuffs_4FF350(a1p, 11) != 0 && nox_xxx_monsterIsMoveing_534320(u1) != 0 &&
+		if nox_xxx_testUnitBuffs_4FF350(a1p, 11) != 0 && nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(u1))) != 0 &&
 			nox_xxx_checkMobAction_50A0D0(a1p, 24) == 0 {
-			if v15 := pushAction(p1, 62, "nox_xxx_monsterMainAIFn_547210"); v15 != nil {
+			if v15 := pushAction((*nox_object_t)(p1), 62, "nox_xxx_monsterMainAIFn_547210"); v15 != nil {
 				(*server.AIStackItem)(v15).Args[0] = uintptr(11)
 			}
-			if v16 := pushAction(p1, 24, "nox_xxx_monsterMainAIFn_547210"); v16 != nil {
+			if v16 := pushAction((*nox_object_t)(p1), 24, "nox_xxx_monsterMainAIFn_547210"); v16 != nil {
 				(*server.AIStackItem)(v16).Args[0] = uintptr(math.Float32bits(AsObjectP(p1).PosVec.X))
 				(*server.AIStackItem)(v16).Args[1] = uintptr(math.Float32bits(AsObjectP(p1).PosVec.Y))
 				(*server.AIStackItem)(v16).Args[2] = uintptr(0)
@@ -226,8 +226,8 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			}
 			return
 		}
-		if uint8(gameFrame())&0xF == 0 && (sub_5343C0(u1) != 0 || nox_xxx_monsterCanAttackAtWill_534390(a1p) != 0) {
-			if nox_xxx_checkMobAction_50A0D0(a1p, 4) != 0 && nox_xxx_mobActionGet_50A020(u1) != 4 &&
+		if uint8(gameFrame())&0xF == 0 && (sub_5343C0((*server.Object)(intPtr(u1))) != 0 || nox_xxx_monsterCanAttackAtWill_534390(a1p) != 0) {
+			if nox_xxx_checkMobAction_50A0D0(a1p, 4) != 0 && nox_xxx_mobActionGet_50A020((*server.Object)(intPtr(u1))) != 4 &&
 				nox_xxx_checkMobAction_50A0D0(a1p, 15) == 0 {
 				if v17 := unsafe.Pointer(nox_xxx_enemyAggro_5335D0(a1p, 100.0)); v17 != nil && byte(AsObjectP(v17).ObjClass)&6 != 0 {
 					v18 := uint32(asMonsterUpdate(v2).StatusFlags) | 0x200
@@ -239,7 +239,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				}
 			}
 		}
-		if sub_534440(u1) == 0 && nox_xxx_monsterIsMoveing_534320(u1) != 0 && sub_5408A0(u1) == 0 &&
+		if sub_534440((*server.Object)(intPtr(u1))) == 0 && nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(u1))) != 0 && sub_5408A0((*server.Object)(intPtr(u1))) == 0 &&
 			nox_xxx_testUnitBuffs_4FF350(a1p, 3) == 0 && nox_xxx_mobGetMoveAttemptTime_534810(a1p) == 0 {
 			if targ := unsafe.Pointer(asMonsterUpdate(v2).CurrentEnemy); targ != nil {
 				v20 := float64(nox_xxx_calcDistance_4E6C00(a1p, (*nox_object_t)(targ)))
@@ -256,14 +256,14 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 						}
 					}
 					if nox_xxx_checkMobAction_50A0D0(a1p, 24) == 0 && ud.FleeRange != 0.0 {
-						if v23 := pushAction(p1, 28, "nox_xxx_monsterMainAIFn_547210"); v23 != nil {
+						if v23 := pushAction((*nox_object_t)(p1), 28, "nox_xxx_monsterMainAIFn_547210"); v23 != nil {
 							(*server.AIStackItem)(v23).Args[0] = uintptr(uint32(int32(int16(obj1.Direction1)) + 128))
 						}
-						pushAction(p1, 68, "nox_xxx_monsterMainAIFn_547210")
-						if v24 := pushAction(p1, 63, "nox_xxx_monsterMainAIFn_547210"); v24 != nil {
+						pushAction((*nox_object_t)(p1), 68, "nox_xxx_monsterMainAIFn_547210")
+						if v24 := pushAction((*nox_object_t)(p1), 63, "nox_xxx_monsterMainAIFn_547210"); v24 != nil {
 							(*server.AIStackItem)(v24).Args[0] = uintptr(math.Float32bits(ud.FleeRange + 30))
 						}
-						if v25 := pushAction(p1, 24, "nox_xxx_monsterMainAIFn_547210"); v25 != nil {
+						if v25 := pushAction((*nox_object_t)(p1), 24, "nox_xxx_monsterMainAIFn_547210"); v25 != nil {
 							v26 := unsafe.Pointer(asMonsterUpdate(v2).CurrentEnemy)
 							(*server.AIStackItem)(v25).Args[0] = uintptr(math.Float32bits(AsObjectP(v26).PosVec.X))
 							v27 := math.Float32bits(AsObjectP(v26).PosVec.Y)
@@ -278,23 +278,23 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				}
 			}
 		}
-		if hp := unsafe.Pointer(obj1.HealthData); (*server.HealthData)(hp).Max != 0 && nox_xxx_monsterIsMoveing_534320(u1) != 0 &&
+		if hp := unsafe.Pointer(obj1.HealthData); (*server.HealthData)(hp).Max != 0 && nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(u1))) != 0 &&
 			nox_xxx_mobGetMoveAttemptTime_534810(a1p) == 0 && nox_xxx_checkMobAction_50A0D0(a1p, 24) == 0 &&
 			nox_xxx_checkMobAction_50A0D0(a1p, 6) == 0 && nox_xxx_checkMobAction_50A0D0(a1p, 14) == 0 {
 			v42 := float32(float64(*(*uint16)(hp)) / float64((*server.HealthData)(hp).Max))
 			v28 := uint8(asMonsterUpdate(v2).StatusFlags)&0x20 != 0 && nox_xxx_testUnitBuffs_4FF350(a1p, 29) != 0
 			if float64(v42) <= float64(asMonsterUpdate(v2).RetreatLevel) || v28 {
 				nox_xxx_monsterPopAttackActions_5471B0(u1)
-				pushAction(p1, 68, "nox_xxx_monsterMainAIFn_547210")
+				pushAction((*nox_object_t)(p1), 68, "nox_xxx_monsterMainAIFn_547210")
 				if (uint8(asMonsterUpdate(v2).StatusFlags)&0x80 != 0 || byte(obj1.ObjSubClass)&0x80 != 0) && nox_common_gameFlags_check_40A5C0(2048) {
-					pushAction(p1, 14, "nox_xxx_monsterMainAIFn_547210")
+					pushAction((*nox_object_t)(p1), 14, "nox_xxx_monsterMainAIFn_547210")
 				} else {
-					pushAction(p1, 6, "nox_xxx_monsterMainAIFn_547210")
+					pushAction((*nox_object_t)(p1), 6, "nox_xxx_monsterMainAIFn_547210")
 				}
 				if v44 != nil {
 					nox_xxx_aud_501960(int32((*monsterSoundSet)(v44).retreat_sound), a1p, 0, 0)
 				}
-				nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&ud.ScriptRetreat), nil, p1, 4)
+				nox_xxx_scriptCallByEventBlock_502490(&ud.ScriptRetreat, nil, (*server.Object)(p1), 4)
 				return
 			}
 		}
@@ -303,24 +303,24 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			if v40.Action != 16 && v40.Action != 17 && nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
 				if v40.Action != 1 && v40.Action != 23 {
 					nox_xxx_monsterPopAttackActions_5471B0(u1)
-					if act := pushAction(p1, 1, "nox_xxx_monsterMainAIFn_547210"); act != nil {
+					if act := pushAction((*nox_object_t)(p1), 1, "nox_xxx_monsterMainAIFn_547210"); act != nil {
 						(*server.AIStackItem)(act).Args[0] = uintptr(gameFrame() + gameFPS())
 					}
 				}
 				return
 			}
 		}
-		if nox_xxx_monsterHasShield_5342C0(u1) != 0 && v30.Action != 16 && v30.Action != 17 &&
+		if nox_xxx_monsterHasShield_5342C0((*server.Object)(intPtr(u1))) != 0 && v30.Action != 16 && v30.Action != 17 &&
 			nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
 			if nox_xxx_checkMobAction_50A0D0(a1p, 21) == 0 {
 				nox_xxx_monsterPopAttackActions_5471B0(u1)
-				if act := pushAction(p1, 21, "nox_xxx_monsterMainAIFn_547210"); act != nil {
+				if act := pushAction((*nox_object_t)(p1), 21, "nox_xxx_monsterMainAIFn_547210"); act != nil {
 					(*server.AIStackItem)(act).Args[0] = uintptr(gameFrame() + (gameFPS() >> 1))
 				}
 			}
 			return
 		}
-		if nox_common_gameFlags_check_40A5C0(2048) && sub_534440(u1) == 0 && nox_xxx_testUnitBuffs_4FF350(a1p, 3) == 0 &&
+		if nox_common_gameFlags_check_40A5C0(2048) && sub_534440((*server.Object)(intPtr(u1))) == 0 && nox_xxx_testUnitBuffs_4FF350(a1p, 3) == 0 &&
 			byte(asMonsterUpdate(v2).MonsterDef.StatusFlags92)&8 != 0 && nox_xxx_checkMobAction_50A0D0(a1p, 9) == 0 &&
 			nox_xxx_monsterTestBlockShield_533E70(a1p) != 0 {
 			if nox_xxx_monsterCheckDodgeables_547C50(u1) != 0 {
@@ -347,7 +347,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				if nox_xxx_checkMobAction_50A0D0(a1p, 15) != 0 {
 					nox_xxx_monsterCheckDodgeables_547C50(u1)
 				} else if nox_common_randomInt_415FA0(0, 100) >= 33 || nox_xxx_monsterCheckDodgeables_547C50(u1) == 0 {
-					if v35 := pushAction(p1, 1, "nox_xxx_monsterMainAIFn_547210"); v35 != nil {
+					if v35 := pushAction((*nox_object_t)(p1), 1, "nox_xxx_monsterMainAIFn_547210"); v35 != nil {
 						(*server.AIStackItem)(v35).Args[0] = uintptr(gameFrame() + uint32(nox_common_randomInt_415FA0(int(gameFPS()>>1), int(2*gameFPS()))))
 					}
 				}
@@ -358,7 +358,7 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 				return
 			}
 		}
-		if sub_534440(u1) == 0 && sub_5347C0(u1) != 0 && uint8(gameFrame())&0xF == 0 {
+		if sub_534440((*server.Object)(intPtr(u1))) == 0 && sub_5347C0((*server.Object)(intPtr(u1))) != 0 && uint8(gameFrame())&0xF == 0 {
 			if v36 := intPtr(nox_xxx_mobSearchEdible_544A00(a1p, 75.0)); v36 != nil {
 				nox_xxx_inventoryServPlace_4F36F0(a1p, (*nox_object_t)(v36), 1, 1)
 				if uint8(AsObjectP(v36).ObjSubClass)&0x90 != 0 {
@@ -370,9 +370,9 @@ func nox_xxx_monsterMainAIFn_547210(a1p *nox_object_t) {
 			pi := unsafe.Pointer(asPlayerUpdate(unsafe.Pointer(asMonsterUpdate(v2).BotPlayer)).Player)
 			if uint8(AsPlayerP(pi).PlayerClass()) == 0 && AsPlayerP(pi).WeaponEquip == 0 && uint8(gameFrame())&0xF == 0 {
 				if v37 := intPtr(sub_544AE0(u1, 75.0)); v37 != nil {
-					nox_xxx_mobMorphToPlayer_4FAAF0((*uint32)(p1))
+					nox_xxx_mobMorphToPlayer_4FAAF0((*server.Object)(p1))
 					nox_xxx_inventoryServPlace_4F36F0(a1p, (*nox_object_t)(v37), 1, 1)
-					nox_xxx_mobMorphFromPlayer_4FAAC0((*uint32)(p1))
+					nox_xxx_mobMorphFromPlayer_4FAAC0((*server.Object)(p1))
 				}
 			}
 		}
@@ -391,7 +391,7 @@ func sub_547F20(a1 int32, a2 *float32) int32 {
 	return 0
 }
 
-func sub_548100(a1 *int2, a2 int32) {
+func sub_548100(a1 *int2, a2 *server.Object) {
 	type secretWallData struct {
 		_     [4]byte
 		GridX int32
@@ -402,7 +402,7 @@ func sub_548100(a1 *int2, a2 int32) {
 		Timer byte
 	}
 	v2 := (*server.Wall)(nox_server_getWallAtGrid_410580(int(a1.field_0), int(a1.field_4)))
-	if v2 != nil && byte(v2.Flags4)&4 != 0 && byte(AsObjectP(intPtr(a2)).ObjClass)&6 != 0 {
+	if v2 != nil && byte(v2.Flags4)&4 != 0 && byte(a2.ObjClass)&6 != 0 {
 		v3 := (*secretWallData)(v2.Data)
 		if v3.State == 1 && v3.Flags&2 != 0 {
 			v3.State = 4
@@ -441,26 +441,25 @@ func sub_5494C0(a1 *float32, a2 int32) {
 	}
 }
 
-func nox_xxx_createWeapon_54C710(a1 int32) int32 {
-	p1 := intPtr(a1)
-	v2 := AsObjectP(p1).InitData
-	v3 := nox_xxx_getProjectileClassById_413250(int32(AsObjectP(p1).TypeInd))
+func nox_xxx_createWeapon_54C710(a1 *server.Object) int32 {
+	v2 := a1.InitData
+	v3 := nox_xxx_getProjectileClassById_413250(int32(a1.TypeInd))
 	if memmap.Uint32(0x5D4594, 2491660) == 0 {
 		*memmap.PtrUint32(0x5D4594, 2491660) = objectTypeIndByIDC(internCStr("OblivionHeart"))
 		*memmap.PtrUint32(0x5D4594, 2491664) = objectTypeIndByIDC(internCStr("OblivionWierdling"))
 		*memmap.PtrUint32(0x5D4594, 2491668) = objectTypeIndByIDC(internCStr("OblivionOrb"))
 	}
 	if v3 != nil {
-		if v4 := unsafe.Pointer(AsObjectP(p1).HealthData); v4 != nil {
+		if v4 := unsafe.Pointer(a1.HealthData); v4 != nil {
 			dur := uint16((*server.Modifier)(v3).Durability52)
 			*(*uint16)(v4) = dur
-			AsObjectP(p1).HealthData.Max = dur
+			a1.HealthData.Max = dur
 			if nox_common_gameFlags_check_40A5C0(4096) {
 				v20 := float32(nox_xxx_gamedataGetFloat_419D40(internCStr("QuestDurabilityMultiplier")))
-				v15 := float32(float64(*(*uint16)(unsafe.Pointer(AsObjectP(p1).HealthData))) * float64(v20))
-				*(*uint16)(unsafe.Pointer(AsObjectP(p1).HealthData)) = uint16(nox_float2int(v15))
-				v16 := float32(float64(AsObjectP(p1).HealthData.Max) * float64(v20))
-				AsObjectP(p1).HealthData.Max = uint16(nox_float2int(v16))
+				v15 := float32(float64(*(*uint16)(unsafe.Pointer(a1.HealthData))) * float64(v20))
+				*(*uint16)(unsafe.Pointer(a1.HealthData)) = uint16(nox_float2int(v15))
+				v16 := float32(float64(a1.HealthData.Max) * float64(v20))
+				a1.HealthData.Max = uint16(nox_float2int(v16))
 			}
 		}
 	}
@@ -469,7 +468,7 @@ func nox_xxx_createWeapon_54C710(a1 int32) int32 {
 		Mod1 uint32
 		Mod2 uint32
 	}
-	v5 := uint32(AsObjectP(p1).TypeInd)
+	v5 := uint32(a1.TypeInd)
 	if v5 == memmap.Uint32(0x5D4594, 2491660) {
 		v6 := nox_xxx_modifGetIdByName_413290(internCStr("Lightning4"))
 		(*weaponInitData)(v2).Mod1 = uint32(uintptr(nox_xxx_modifGetDescById_413330(v6)))
@@ -479,10 +478,10 @@ func nox_xxx_createWeapon_54C710(a1 int32) int32 {
 		v8 := nox_xxx_modifGetIdByName_413290(internCStr("Lightning3"))
 		(*weaponInitData)(v2).Mod2 = uint32(uintptr(nox_xxx_modifGetDescById_413330(v8)))
 	}
-	if uint32(AsObjectP(p1).ObjClass)&0x1000000 != 0 {
-		v9 := uint32(AsObjectP(p1).ObjSubClass)
+	if uint32(a1.ObjClass)&0x1000000 != 0 {
+		v9 := uint32(a1.ObjSubClass)
 		if v9&0x82 != 0 {
-			ammo := (*mapAmmoUse)(AsObjectP(p1).UseData.Ptr)
+			ammo := (*mapAmmoUse)(a1.UseData.Ptr)
 			var v11 float64
 			if nox_common_gameFlags_check_40A5C0(4096) {
 				v11 = nox_xxx_gamedataGetFloat_419D40(internCStr("DefaultAmmoAmountQuest"))
@@ -495,17 +494,17 @@ func nox_xxx_createWeapon_54C710(a1 int32) int32 {
 			ammo.Field2 = 0
 			ammo.Field0 = v12
 		} else if v9&0xC != 0 {
-			(*mapAmmoUse)(AsObjectP(p1).UseData.Ptr).Field0 = 0
+			(*mapAmmoUse)(a1.UseData.Ptr).Field0 = 0
 		}
 	}
 	if !nox_common_gameFlags_check_40A5C0(4096) {
 		return 0
 	}
-	result := int32(uint32(AsObjectP(p1).ObjClass))
-	if result&0x1000 != 0 && uint32(AsObjectP(p1).ObjSubClass)&0x47F0000 != 0 {
-		v14 := AsObjectP(p1).UseData.Ptr
+	result := int32(uint32(a1.ObjClass))
+	if result&0x1000 != 0 && uint32(a1.ObjSubClass)&0x47F0000 != 0 {
+		v14 := a1.UseData.Ptr
 		v21 := float32(nox_xxx_gamedataGetFloat_419D40(internCStr("QuestStaffChargeMultiplier")))
-		if uint32(AsObjectP(p1).ObjSubClass)&0x40000 != 0 {
+		if uint32(a1.ObjSubClass)&0x40000 != 0 {
 			v21 = v21 + v21
 		}
 		v18 := float32(float64((*mapWeaponUse)(v14).Limit) * float64(v21))
@@ -524,25 +523,25 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 int32) {
 	var v3 unsafe.Pointer
 	var v4, v8 *nox_team_t
 	v9 := AsObjectP(p1).UpdateData
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p1).TeamVal) != 0 {
 		v8 = nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p1).TeamVal.ID)))
 	}
 	if p2 != nil {
 		v3 = obj2.UpdateData
-		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&obj2.TeamVal)))) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(&obj2.TeamVal) != 0 {
 			v4 = nox_xxx_getTeamByID_418AB0(int(uint8(obj2.TeamVal.ID)))
 		}
 	}
 	if a2 == a1 {
 		nox_xxx_playerSubLessons_4D8EC0(a1, 1)
-		nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+		nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 		if v8 != nil {
 			t8 := (*server.Team)(unsafe.Pointer(v8))
-			nox_xxx_netChangeTeamID_419090(int32(uintptr(unsafe.Pointer(t8))), int32(t8.Lessons+1))
+			nox_xxx_netChangeTeamID_419090((*server.Team)(unsafe.Pointer(t8)), int32(t8.Lessons+1))
 		}
 		if dword_5d4594_2650652 != 0 && v3 != nil {
-			sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))))
+			sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)))
 		}
 		return
 	}
@@ -553,7 +552,7 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 int32) {
 					nox_xxx_playerSubLessons_4D8EC0(a2, 1)
 					nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 					if dword_5d4594_2650652 != 0 && v3 != nil {
-						sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))))
+						sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)))
 					}
 					goto label32
 				}
@@ -561,25 +560,25 @@ func nox_xxx_playerHandleElimDeath_54D7A0(a1, a2 int32) {
 				nox_xxx_changeScore_4D8E90(a2, 1)
 				nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 				if dword_5d4594_2650652 != 0 && v3 != nil && v9 != nil {
-					sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))))
+					sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v9).Player)))
 				}
 				goto label32
 			}
 			nox_xxx_changeScore_4D8E90(a2, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 			if dword_5d4594_2650652 != 0 && v3 != nil && v9 != nil {
-				sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v3).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))))
+				sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v3).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v9).Player)))
 			}
 		}
 	} else if dword_5d4594_2650652 != 0 && v9 != nil {
-		sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v9).Player)))))
+		sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v9).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v9).Player)))
 	}
 label32:
-	nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+	nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 	nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 	if v8 != nil {
 		t8 := (*server.Team)(unsafe.Pointer(v8))
-		nox_xxx_netChangeTeamID_419090(int32(uintptr(unsafe.Pointer(t8))), int32(t8.Lessons+1))
+		nox_xxx_netChangeTeamID_419090((*server.Team)(unsafe.Pointer(t8)), int32(t8.Lessons+1))
 	}
 }
 

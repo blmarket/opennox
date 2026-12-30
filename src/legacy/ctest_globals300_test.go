@@ -1,13 +1,17 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
+	"unsafe"
+)
 
-func ctest_sub_4C5060(vp unsafe.Pointer) int32 {
-	return int32(sub_4C5060((*nox_draw_viewport_t)(vp)))
+func ctest_sub_4C5060(vp *nox_draw_viewport_t) int32 {
+	return int32(sub_4C5060(vp))
 }
-func ctest_nox_gui_newProgressBar_4CAF10(a1, a2, a3, a4, a5, a6 int32, a7 unsafe.Pointer) unsafe.Pointer {
+func ctest_nox_gui_newProgressBar_4CAF10(a1 *nox_window, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32, a7 *nox_window_data) unsafe.Pointer {
 	return unsafe.Pointer(nox_gui_newProgressBar_4CAF10(
-		int32(a1), int32(a2), int32(a3), int32(a4), int32(a5), int32(a6), (*uint32)(a7),
+		a1, int32(a2), int32(a3), int32(a4), int32(a5), int32(a6), a7,
 	))
 }
 func ctest_sub_4CC140(a1 unsafe.Pointer, a2, a3 uint32, a4 int32) int32 {
@@ -22,11 +26,11 @@ func ctest_sub_4CC280(a1 uint32) int32 {
 func ctest_sub_4CC3C0(a1 uint32) int32 {
 	return int32(sub_4CC3C0(uint32(a1)))
 }
-func ctest_sub_4CCD00(a1, a2 int32) int32 {
-	return int32(sub_4CCD00(int32(a1), int32(a2)))
+func ctest_sub_4CCD00(a1 int32, a2 *client.Drawable) int32 {
+	return int32(sub_4CCD00(int32(a1), a2))
 }
-func ctest_nox_xxx_updDrawFist_4CCDB0(a1, a2 int32) int32 {
-	return int32(nox_xxx_updDrawFist_4CCDB0(int32(a1), int32(a2)))
+func ctest_nox_xxx_updDrawFist_4CCDB0(a1 int32, a2 *client.Drawable) int32 {
+	return int32(nox_xxx_updDrawFist_4CCDB0(int32(a1), a2))
 }
 func ctest_sub_4CCE70(a1 int32, a2 unsafe.Pointer) int32 {
 	return int32(sub_4CCE70(int32(a1), (*uint32)(a2)))
@@ -50,6 +54,6 @@ func ctestvar_dword_5d4594_1321800_300() (unsafe.Pointer, int) {
 func ctestvar_dword_5d4594_1522632_300() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1522632), 4
 }
-func ctest_nox_xxx_sprite_4CA540(vp, dr unsafe.Pointer) int32 {
-	return int32(nox_xxx_sprite_4CA540((*uint32)(vp), int32(uintptr(dr))))
+func ctest_nox_xxx_sprite_4CA540(vp *noxrender.Viewport, dr unsafe.Pointer) int32 {
+	return int32(nox_xxx_sprite_4CA540(vp, int32(uintptr(dr))))
 }

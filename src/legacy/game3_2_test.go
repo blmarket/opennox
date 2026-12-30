@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -215,7 +216,7 @@ func TestNetNewPlayerMakePacket(t *testing.T) {
 		for i := range buf {
 			buf[i] = 0xEE
 		}
-		ctest_nox_xxx_netNewPlayerMakePacket_4DDA90(buf.ptr(0), pl.ptr(0))
+		ctest_nox_xxx_netNewPlayerMakePacket_4DDA90(buf.ptr(0), (*nox_playerInfo)(pl.ptr(0)))
 		res = append(res, buf.clone())
 	}
 	require.Equal(t, "142f69c6cf64d43acc027ab585a4a691c46b306b", hashResults(res...))
@@ -231,10 +232,10 @@ func TestModifEffects(t *testing.T) {
 			exp = 1
 		}
 		out.set32(0, 7)
-		require.Equal(t, exp, ctest_nox_xxx_inversionEffect_4E03D0(m.addr(0), 1, 2, 3, 4, out.ptr(0)))
+		require.Equal(t, exp, ctest_nox_xxx_inversionEffect_4E03D0((*spellEffectArg)(intPtr(m.addr(0))), 1, 2, 3, 4, out.ptr(0)))
 		require.Equal(t, uint32(exp), out.u32(0))
 		out.set32(0, 7)
-		require.Equal(t, 1-exp, ctest_nox_xxx_gripEffect_4E0480(m.addr(0), 1, 2, 3, 4, out.ptr(0)))
+		require.Equal(t, 1-exp, ctest_nox_xxx_gripEffect_4E0480((*spellEffectArg)(intPtr(m.addr(0))), 1, 2, 3, 4, out.ptr(0)))
 		require.Equal(t, uint32(1-exp), out.u32(0))
 	}
 }
@@ -249,7 +250,7 @@ func TestSub4E1400(t *testing.T) {
 		bitCombos([]uint32{0x10, 0x20}, func(v12 uint32) {
 			a1.set32(8, v8)
 			a1.set32(12, v12)
-			res = append(res, ctest_sub_4E1400(a1.addr(0), nil))
+			res = append(res, ctest_sub_4E1400((*server.Object)(intPtr(a1.addr(0))), nil))
 		})
 	})
 	bitCombos([]uint32{2, 0x1000, 0x1000000, 0x100}, func(v8 uint32) {
@@ -258,20 +259,20 @@ func TestSub4E1400(t *testing.T) {
 				a2.set32(8, v8)
 				a2.set32(12, v12)
 				ud.set8(96, f)
-				res = append(res, ctest_sub_4E1400(a1.addr(0), a2.ptr(0)))
+				res = append(res, ctest_sub_4E1400((*server.Object)(intPtr(a1.addr(0))), (*server.Object)(a2.ptr(0))))
 			}
 		})
 	})
 	require.Equal(t, "35ceb5966dedab08394868485ea9e5c1234a57cf", hashResults(res))
 
-	require.Equal(t, int32(0), ctest_sub_4E1470(0))
+	require.Equal(t, int32(0), ctest_sub_4E1470(nil))
 	for _, c := range []struct {
 		v8, v12 uint32
 		exp     int32
 	}{{0x1000000, 0x4000, 1}, {0x1000000, 0xFFFFBFFF, 0}, {0xFEFFFFFF, 0x4000, 0}, {0xFFFFFFFF, 0xFFFFFFFF, 1}} {
 		a1.set32(8, c.v8)
 		a1.set32(12, c.v12)
-		require.Equal(t, c.exp, ctest_sub_4E1470(a1.addr(0)))
+		require.Equal(t, c.exp, ctest_sub_4E1470((*server.Object)(intPtr(a1.addr(0)))))
 	}
 	require.Equal(t, int32(0), ctest_sub_4E14A0())
 }

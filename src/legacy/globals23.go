@@ -7,7 +7,7 @@ import "github.com/opennox/opennox/v1/common/memmap"
 
 // destroyWin destroys the window of the global v, and clears it.
 func destroyWin(v *uint32) int32 {
-	res := int32(nox_xxx_windowDestroyMB_46C4E0(winAt(*v)))
+	res := int32(nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(*v))))))
 	*v = 0
 	return res
 }
@@ -16,7 +16,7 @@ func destroyWin(v *uint32) int32 {
 func destroyWinIf(v *uint32) int32 {
 	res := int32(*v)
 	if res != 0 {
-		res = int32(nox_xxx_windowDestroyMB_46C4E0(winAt(*v)))
+		res = int32(nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(*v))))))
 	}
 	*v = 0
 	return res
@@ -64,8 +64,8 @@ func sub_4A2890() int32 {
 }
 
 func sub_4AB470() int32 {
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1309748))
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1309756))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1309748)))))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1309756)))))
 	dword_5d4594_1309756 = 0
 	dword_5d4594_1309748 = 0
 	return 0
@@ -96,7 +96,7 @@ func sub_460660() int32 {
 	// Releases the capture of the window, and clears it with the two others, if any of them.
 	res := int32(dword_5d4594_1049532)
 	if dword_5d4594_1049532 != 0 || memmap.Uint32(0x5D4594, 1047928) != 0 || dword_5d4594_1047932 != 0 {
-		nox_xxx_wndClearCaptureMain_46ADE0(winAt(dword_5d4594_1049532))
+		nox_xxx_wndClearCaptureMain_46ADE0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1049532)))))
 		dword_5d4594_1049532 = 0
 		*memmap.PtrUint32(0x5D4594, 1047928) = 0
 		dword_5d4594_1047932 = 0
@@ -118,8 +118,8 @@ func sub_46A860() int32 {
 }
 
 func sub_4C4220() int32 {
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1321228))
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1321232))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1321228)))))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1321232)))))
 	dword_5d4594_1321228 = 0
 	dword_5d4594_1321232 = 0
 	dword_5d4594_1321236 = nil
@@ -131,7 +131,7 @@ func sub_4C4220() int32 {
 
 func sub_48D450() int32 {
 	// Destroys the window (out of the stack of windows and of the capture), and clears its values.
-	win := winAt(dword_5d4594_1197312)
+	win := winAt((*nox_window)(intPtr(int32(dword_5d4594_1197312))))
 	nox_xxx_wnd_46C6E0(win)
 	nox_xxx_wndClearCaptureMain_46ADE0(win)
 	nox_xxx_windowDestroyMB_46C4E0(win)

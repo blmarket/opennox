@@ -236,7 +236,7 @@ func TestModifierEquipsAnimations(t *testing.T) {
 			for i := 89; i < 92; i++ {
 				ud[i] = uint8(r.IntN(256))
 			}
-			ret = ctest_nox_common_mapPlrActionToStateId_4FA2B0(obj.ptr(0))
+			ret = ctest_nox_common_mapPlrActionToStateId_4FA2B0((*nox_object_t)(obj.ptr(0)))
 		}
 		res = append(res, ret)
 	}

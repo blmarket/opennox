@@ -37,7 +37,7 @@ func TestPixelsArmorsSummons(t *testing.T) {
 				pix.set32(4*i, []uint32{0, 1, 0x80000000, 0xFFFFFFFF, r.Uint32(), uint32(r.IntN(8))}[r.IntN(6)])
 			}
 			pix.set32(4*n, 0xEEEEEEEE)
-			ctest_sub_48C580(pix.ptr(0), int32(n))
+			ctest_sub_48C580((*pixel8888)(pix.ptr(0)), int32(n))
 			ret = pix.clone()
 		case 1:
 			// (Of the types of the armors allowed, or not.)

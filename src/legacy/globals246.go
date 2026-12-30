@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -27,7 +28,7 @@ func sub_49F780(xLeft, a2 int32) *int4 {
 	return nox_client_copyRect_49F6F0(x, d.clip.min_y, x2-x, d.clip.max_y-d.clip.min_y)
 }
 
-func sub_4CB1A0(a1 *uint32, a2 int32) int32 {
+func sub_4CB1A0(a1 *uint32, a2 *gui.WindowData) int32 {
 	// Draws the progress bar a1 of images (of its draw data a2): its image at 24 of a2, if any, at
 	// its position, clipped to its height (at 12) and to its width (at 8) of its value (at 32, of
 	// 100, unsigned), for a width not 0; of the flag and the rectangles of the drawing data saved
@@ -40,7 +41,7 @@ func sub_4CB1A0(a1 *uint32, a2 int32) int32 {
 		Val    uint32 // 8, 32
 	}
 	p := unsafe.Pointer(a1)
-	img := unsafe.Pointer(asWindowDataP(intPtr(a2)).BgImageHnd)
+	img := unsafe.Pointer(a2.BgImageHnd)
 	var x, y uint32
 	nox_client_wndGetPosition_46AA60((*nox_window)(p), &x, &y)
 	nox_xxx_wndDraw_49F7F0()
@@ -55,11 +56,11 @@ func sub_4CB1A0(a1 *uint32, a2 int32) int32 {
 }
 
 // flagAt is the low byte of the flags (at 4) of the window v.
-func flagAt(v uint32) uint8 {
-	return uint8(AsWindowP(intPtr(int32(v))).Flags)
+func flagAt(v *gui.Window) uint8 {
+	return uint8(v.Flags)
 }
 
-func sub_4CEED0(a1, a2 int32) int32 {
+func sub_4CEED0(a1 int32, a2 *gui.WindowData) int32 {
 	// Draws the window a1 of the lists of the rules (of its draw data a2): its image at 24 of a2
 	// for its flag 0x80 at 4 (of its low byte as signed), else a rectangle of its size (at 8 and
 	// 12) for a color at 20 of a2 (not the transparent 0x80000000). Then it hides the windows at
@@ -68,7 +69,7 @@ func sub_4CEED0(a1, a2 int32) int32 {
 	// 0xC000); and of the focus on the window of the id 10171, it shows the button at 1523036 for a
 	// string of the entry at 1523032 (of the event 16413, of a first char), else hides it.
 	win := intPtr(a1)
-	wd := asWindowDataP(intPtr(a2))
+	wd := a2
 	var x, y uint32
 	nox_client_wndGetPosition_46AA60((*nox_window)(win), &x, &y)
 	if int8(uint8(AsWindowP(win).Flags)) >= 0 {
@@ -78,39 +79,39 @@ func sub_4CEED0(a1, a2 int32) int32 {
 	} else {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(unsafe.Pointer(wd.BgImageHnd)), int(int32(x)), int(int32(y)))
 	}
-	v2 := int32(callField94(winAt(dword_5d4594_1523028), 16404, 0, 0))
-	v3 := flagAt(dword_5d4594_1523040)
+	v2 := int32(callField94(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523028)))), 16404, 0, 0))
+	v3 := flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523040))))
 	if v2 < 0 {
 		if v3&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523040), 0)
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523040)))), 0)
 		}
-		if flagAt(dword_5d4594_1523044)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523044), 0)
+		if flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523044))))&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523044)))), 0)
 		}
-		if flagAt(dword_5d4594_1523048)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523048), 0)
+		if flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523048))))&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523048)))), 0)
 		}
 	} else {
 		if v3&8 == 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523040), 1)
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523040)))), 1)
 		}
-		if flagAt(dword_5d4594_1523044)&8 == 0 && !nox_common_gameFlags_check_40A5C0(0xC000) {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523044), 1)
+		if flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523044))))&8 == 0 && !nox_common_gameFlags_check_40A5C0(0xC000) {
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523044)))), 1)
 		}
-		if flagAt(dword_5d4594_1523048)&8 == 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523048), 1)
+		if flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523048))))&8 == 0 {
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523048)))), 1)
 		}
 	}
-	v4 := intPtr(int32(callField94(winAt(dword_5d4594_1523032), 16413, 0, 0)))
+	v4 := intPtr(int32(callField94(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523032)))), 16413, 0, 0)))
 	v5 := unsafe.Pointer(nox_xxx_wndGetFocus_46B4F0())
 	if v5 != nil && *(*uint32)(v5) == 10171 {
 		if v4 != nil && *(*uint16)(v4) != 0 {
-			if flagAt(dword_5d4594_1523036)&8 == 0 {
-				nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523036), 1)
+			if flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523036))))&8 == 0 {
+				nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523036)))), 1)
 				return 1
 			}
-		} else if flagAt(dword_5d4594_1523036)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1523036), 0)
+		} else if flagAt((*gui.Window)(intPtr(int32(dword_5d4594_1523036))))&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1523036)))), 0)
 		}
 	}
 	return 1
@@ -150,10 +151,10 @@ func nox_xxx_guiServerOptionsHide_4597E0(a1 int32) {
 	// 1046536, reset). For a1, it frees the list at 1045956 and sets the flag at 129656 of 0x587000.
 	if dword_5d4594_1046492 != 0 {
 		focus := nox_xxx_wndGetFocus_46B4F0()
-		if nox_window_is_child(winAt(dword_5d4594_1046492), focus) != 0 {
+		if nox_window_is_child(winAt((*nox_window)(intPtr(int32(dword_5d4594_1046492)))), focus) != 0 {
 			nox_xxx_windowFocus_46B500(nil)
 		}
-		nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1046492))
+		nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1046492)))))
 		dword_5d4594_1046492 = 0
 		sub_456D60(0)
 		sub_4BE610()
@@ -166,6 +167,6 @@ func nox_xxx_guiServerOptionsHide_4597E0(a1 int32) {
 	if a1 == 0 {
 		return
 	}
-	sub_57ADF0((*int32)(memmap.PtrOff(0x5D4594, 1045956)))
+	sub_57ADF0((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045956)))
 	dword_587000_129656 = 1
 }

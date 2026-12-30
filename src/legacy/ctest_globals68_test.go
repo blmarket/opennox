@@ -10,20 +10,20 @@ func ctest_sub_52F1D0(a1 int32) int32 {
 	return sub_52F1D0(a1)
 }
 
-func ctest_nox_xxx_playerConfusedGetDirection_4F7A40(a1 unsafe.Pointer) int32 {
-	return nox_xxx_playerConfusedGetDirection_4F7A40((*nox_object_t)(a1))
+func ctest_nox_xxx_playerConfusedGetDirection_4F7A40(a1 *nox_object_t) int32 {
+	return nox_xxx_playerConfusedGetDirection_4F7A40(a1)
 }
 
-func ctest_nox_xxx_playerMapTracksObj_4173D0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_playerMapTracksObj_4173D0(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_playerMapTracksObj_4173D0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_playerMapTracksObj_4173D0(a1, a2)
 }
 
-func ctest_nox_xxx_playerCanMove_4F9BC0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_playerCanMove_4F9BC0((*nox_object_t)(a1))
+func ctest_nox_xxx_playerCanMove_4F9BC0(a1 *nox_object_t) int32 {
+	return nox_xxx_playerCanMove_4F9BC0(a1)
 }
 
-func ctest_nox_xxx_playerSubStamina_4F7D30(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_playerSubStamina_4F7D30((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_playerSubStamina_4F7D30(a1 *nox_object_t, a2 int32) int32 {
+	return nox_xxx_playerSubStamina_4F7D30(a1, a2)
 }
 
 func ctest_sub_416820(a1 int32) {
@@ -34,6 +34,6 @@ func ctest_sub_416860(a1 int32) int32 {
 	return sub_416860(a1)
 }
 
-func ctest_sub_4F9E10(a1 unsafe.Pointer) int32 {
-	return sub_4F9E10((*nox_object_t)(a1))
+func ctest_sub_4F9E10(a1 *nox_object_t) int32 {
+	return sub_4F9E10(a1)
 }

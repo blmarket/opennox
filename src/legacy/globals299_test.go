@@ -41,8 +41,8 @@ func TestSmallLegacyFiles299(t *testing.T) {
 	fmt.Fprintf(h, "%d,%d,%v,%d,%d,",
 		ctest_nox_xxx_netP2PStartTrade_4C1320(0),
 		ctest_sub_4C1590(),
-		ctest_nox_xxx_tradeClientAddItem_4C1790(0) == nil,
-		ctest_sub_4C1B50(0),
+		ctest_nox_xxx_tradeClientAddItem_4C1790(nil) == nil,
+		ctest_sub_4C1B50(nil),
 		ctest_nox_xxx_prepareP2PTrade_4C1BF0(),
 	)
 	stU32(g2576.ptr(0), 0, 1)
@@ -54,13 +54,13 @@ func TestSmallLegacyFiles299(t *testing.T) {
 	stU32(pkt, 2, 1234)
 	stU32(pkt, 6, 567)
 	stU32(pkt, 10, 890)
-	fmt.Fprintf(h, "%d,", ctest_sub_4C1B50(int32(uintptr(pkt))))
+	fmt.Fprintf(h, "%d,", ctest_sub_4C1B50((*tradeGoldPkt299)(pkt)))
 	h.Write(unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 1320240)), 16))
 	h.Write(unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 1320868)), 16))
 	h.Write(unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 1320100)), 16))
 
 	stU32(pkt, 6, 0)
-	fmt.Fprintf(h, "%d,", ctest_sub_4C1B50(int32(uintptr(pkt))))
+	fmt.Fprintf(h, "%d,", ctest_sub_4C1B50((*tradeGoldPkt299)(pkt)))
 	h.Write(unsafe.Slice((*byte)(memmap.PtrOff(0x5D4594, 1320868)), 8))
 
 	// 3. nox_xxx_wndSummonGet_4C2410
@@ -74,7 +74,7 @@ func TestSmallLegacyFiles299(t *testing.T) {
 		for _, xy := range [][2]int32{{-1, 0}, {2, 0}, {0, -1}, {0, 2}, {0, 0}, {0, 1}, {1, 0}, {1, 1}} {
 			stU32(pt, 0, uint32(xy[0]))
 			stU32(pt, 4, uint32(xy[1]))
-			fmt.Fprintf(h, "%d,", ctest_nox_xxx_wndSummonGet_4C2410(pt))
+			fmt.Fprintf(h, "%d,", ctest_nox_xxx_wndSummonGet_4C2410((*int2)(pt)))
 		}
 	}
 
@@ -96,13 +96,13 @@ func TestSmallLegacyFiles299(t *testing.T) {
 		stU32(g1321204.ptr(0), 0, 0)
 		stU32(obj, 32, 2)
 		fmt.Fprintf(h, "%d,%d,%d,%d,",
-			ctest_nox_xxx_clientOrderCreature_4C2A60(int32(uintptr(obj)), 0),
-			ctest_nox_xxx_clientOrderCreature_4C2A60(int32(uintptr(obj)), 5),
-			ctest_nox_xxx_clientOrderCreature_4C2A60(int32(uintptr(obj)), 6),
-			ctest_nox_xxx_clientOrderCreature_4C2A60(int32(uintptr(obj)), 7),
+			ctest_nox_xxx_clientOrderCreature_4C2A60((*windowWidgetInt299)(obj), 0),
+			ctest_nox_xxx_clientOrderCreature_4C2A60((*windowWidgetInt299)(obj), 5),
+			ctest_nox_xxx_clientOrderCreature_4C2A60((*windowWidgetInt299)(obj), 6),
+			ctest_nox_xxx_clientOrderCreature_4C2A60((*windowWidgetInt299)(obj), 7),
 		)
 		stU32(obj, 32, 1)
-		fmt.Fprintf(h, "%d,", ctest_nox_xxx_clientOrderCreature_4C2A60(int32(uintptr(obj)), 7))
+		fmt.Fprintf(h, "%d,", ctest_nox_xxx_clientOrderCreature_4C2A60((*windowWidgetInt299)(obj), 7))
 	}
 
 	// 6. nox_xxx_wndSummonProc_4C2B10, sub_4C3A60, sub_4C3EB0, sub_4C3FC0, sub_4C4100

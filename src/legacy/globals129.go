@@ -4,7 +4,9 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the messages of the trades, talks, abilities, spells and closes of the clients, and
@@ -20,7 +22,7 @@ func clientFree() bool {
 func nox_xxx_clientTrade_42E850(a1p *nox_drawable) {
 	// Sends the trade (0xC9, 21) with the drawable a1, unless of a shown trade or quit menu.
 	if a1p != nil && clientFree() && sub_47A260() != 1 && nox_gui_xxx_check_446360() != 1 {
-		clientList(withCode([]byte{0xC9, 0x15}, uint16(nox_xxx_netGetUnitCodeCli_578B00(int32(uintptr(unsafe.Pointer(a1p)))))))
+		clientList(withCode([]byte{0xC9, 0x15}, uint16(nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(unsafe.Pointer(a1p))))))
 	}
 }
 
@@ -76,16 +78,16 @@ func sub_479950() int32 {
 // sendRaySpell sends the ray (of the op b[1], and the level b[2]) of the caster (at 16) to the
 // target (at 48) of the spell p, of the order of the codes of the case 0x23 for swap, and marks them
 // on the minimaps of all the players.
-func sendRaySpell(p unsafe.Pointer, b *[7]byte, swap bool) *int8 {
-	from, to := uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(unsafe.Pointer(asDurSpell(p).Caster16)))), uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(unsafe.Pointer(asDurSpell(p).Target48))))
+func sendRaySpell(p *server.DurSpell, b *[7]byte, swap bool) *int8 {
+	from, to := uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(unsafe.Pointer(p.Caster16)))), uint16(nox_xxx_netGetUnitCodeServ_578AC0((*nox_object_t)(unsafe.Pointer(p.Target48))))
 	if swap {
 		from, to = to, from
 	}
 	binary.LittleEndian.PutUint16(b[3:], from)
 	binary.LittleEndian.PutUint16(b[5:], to)
 	nox_xxx_netSendPacket_4E5030(255, unsafe.Pointer(&b[0]), 7, 0, 1, 1)
-	nox_xxx_netMarkMinimapForAll_4174B0(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16)))), 2)
-	return nox_xxx_netMarkMinimapForAll_4174B0(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Target48)))), 2)
+	nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(unsafe.Pointer(p.Caster16)), 2)
+	return nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(unsafe.Pointer(p.Target48)), 2)
 }
 
 func nox_xxx_netStartDurationRaySpell_4FF130(a1 int32) *int8 {
@@ -110,7 +112,7 @@ func nox_xxx_netStartDurationRaySpell_4FF130(a1 int32) *int8 {
 		if uint32(uintptr(unsafe.Pointer(asDurSpell(p).Caster16))) != uint32(uintptr(unsafe.Pointer(asDurSpell(p).Target48))) {
 			b[1] = 6
 			b[2] = uint8(asDurSpell(p).Level)
-			res = sendRaySpell(p, &b, true)
+			res = sendRaySpell((*server.DurSpell)(p), &b, true)
 		}
 		return res
 	case 0x2B:
@@ -129,7 +131,7 @@ func nox_xxx_netStartDurationRaySpell_4FF130(a1 int32) *int8 {
 	}
 	res = (*int8)(unsafe.Pointer(asDurSpell(p).Target48))
 	if res != nil {
-		res = sendRaySpell(p, &b, false)
+		res = sendRaySpell((*server.DurSpell)(p), &b, false)
 	}
 	return res
 }

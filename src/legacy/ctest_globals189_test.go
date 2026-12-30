@@ -22,6 +22,6 @@ func ctest_nox_xxx_mobActionToAnimation_533790(a1 int32) int32 {
 	return nox_xxx_mobActionToAnimation_533790(a1)
 }
 
-func ctest_nox_common_mapPlrActionToStateId_4FA2B0(a1 unsafe.Pointer) int32 {
-	return nox_common_mapPlrActionToStateId_4FA2B0((*nox_object_t)(a1))
+func ctest_nox_common_mapPlrActionToStateId_4FA2B0(a1 *nox_object_t) int32 {
+	return nox_common_mapPlrActionToStateId_4FA2B0(a1)
 }

@@ -30,6 +30,6 @@ func ctest_sub_470650(a1 int8, a2 int16) int8 {
 	return sub_470650(a1, a2)
 }
 
-func ctest_sub_42C770(a1 unsafe.Pointer) int32 {
-	return sub_42C770((*nox_packet_field_t)(a1))
+func ctest_sub_42C770(a1 *nox_packet_field_t) int32 {
+	return sub_42C770(a1)
 }

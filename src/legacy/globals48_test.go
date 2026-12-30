@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -47,7 +48,7 @@ func TestFramesWalls(t *testing.T) {
 			for i := range w {
 				w[i] = uint8(r.Uint32())
 			}
-			ret = ctest_nox_xxx_mapCountWallsMB_51DEA0(w.addr(0))
+			ret = ctest_nox_xxx_mapCountWallsMB_51DEA0((*server.Wall)(intPtr(w.addr(0))))
 		case 4:
 			ret = ctest_sub_526D50(int32([]int{-1, 0, 1, 14, 15, int(r.Uint32())}[r.IntN(6)]))
 		default:

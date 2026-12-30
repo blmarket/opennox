@@ -6,7 +6,7 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_monsterCastOffensive_540F20(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_monsterCastOffensive_540F20(a1 int32, a2 *nox_object_t) int32 {
 	return nox_xxx_monsterCastOffensive_540F20(a1, a2)
 }
 
@@ -18,6 +18,6 @@ func ctest_nox_xxx_mobCastRelated_541050(a1 int32) int32 {
 	return nox_xxx_mobCastRelated_541050(a1)
 }
 
-func ctest_nox_xxx_mobCastRelated2_540D90(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_mobCastRelated2_540D90(a1 int32, a2 *nox_object_t) int32 {
 	return nox_xxx_mobCastRelated2_540D90(a1, a2)
 }

@@ -14,8 +14,8 @@ import (
 
 // pushAction pushes the action act of the monster u, as nox_xxx_monsterPushAction_50A260 of the C
 // code (of the name of the function, for the debug logs of the actions).
-func pushAction(u unsafe.Pointer, act int, from string) unsafe.Pointer {
-	return asObjectS((*nox_object_t)(u)).MonsterPushActionImpl(ai.ActionType(act), from, 0).C()
+func pushAction(u *nox_object_t, act int, from string) unsafe.Pointer {
+	return asObjectS(u).MonsterPushActionImpl(ai.ActionType(act), from, 0).C()
 }
 
 // popIfPops pops the action of the monster a1, if it pops them (at 483 of its data). Its result is
@@ -56,14 +56,14 @@ func nox_xxx_monsterAction_50A360(a1, a2 int32) *int32 {
 	if int32(currentMonsterAction(ud).Action) == a2 {
 		return nil
 	}
-	return (*int32)(pushAction(p, int(a2), "nox_xxx_monsterAction_50A360"))
+	return (*int32)(pushAction((*nox_object_t)(p), int(a2), "nox_xxx_monsterAction_50A360"))
 }
 
 func nox_xxx_mobActionHunt_5449D0(a1 int32) *int32 {
 	// Pushes the hunt (10) of the monster a1, of its value at 1304 (0.85).
 	p := intPtr(a1)
 	asMonsterUpdate(AsObjectP(p).UpdateData).Aggression = math.Float32frombits(1062501089)
-	res := pushAction(p, 10, "nox_xxx_mobActionHunt_5449D0")
+	res := pushAction((*nox_object_t)(p), 10, "nox_xxx_mobActionHunt_5449D0")
 	if res != nil {
 		item := (*server.AIStackItem)(res)
 		item.Args[0] = 0
@@ -80,7 +80,7 @@ func resetAction(obj *nox_object_t, act int, from string) {
 		return
 	}
 	nox_xxx_monsterClearActionStack_50A3A0(obj)
-	pushAction(p, act, from)
+	pushAction((*nox_object_t)(p), act, from)
 }
 
 func nox_xxx_unitHunt_5157A0(obj *nox_object_t) { resetAction(obj, 5, "nox_xxx_unitHunt_5157A0") }
@@ -93,7 +93,7 @@ func nox_xxx_monsterLookAtDamager_5466B0(a1 int32) int32 {
 	if sub_5347A0((*nox_object_t)(p)) == 0 {
 		return 0
 	}
-	if v := pushAction(p, 25, "nox_xxx_monsterLookAtDamager_5466B0"); v != nil {
+	if v := pushAction((*nox_object_t)(p), 25, "nox_xxx_monsterLookAtDamager_5466B0"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(p).Pos132.X))
 		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(p).Pos132.Y))
 	}

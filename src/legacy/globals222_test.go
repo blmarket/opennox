@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
 // Unit tests of C functions of the updates of the drawables of the sparks of the death balls, of
@@ -230,11 +231,11 @@ func TestDrawableOrbUpdates(t *testing.T) {
 			// block loaded again): the small counts are of the callers, of no pointers of small
 			// ints on the stacks of Go.
 			cnt := []uint32{0, 0xFFFFFFFF, 0x80000000, 4096 + uint32(rnd.IntN(4))}[rnd.IntN(4)]
-			ret = mems.ref(uint32(uintptr(ctest_nox_xxx_updDrawAddRndSpark_4CDFA0(dr.addr(0), unsafe.Pointer(uintptr(cnt))))))
+			ret = mems.ref(uint32(uintptr(ctest_nox_xxx_updDrawAddRndSpark_4CDFA0((*client.Drawable)(intPtr(dr.addr(0))), unsafe.Pointer(uintptr(cnt))))))
 		case 1:
-			ret = ctest_nox_xxx_updDrawDBall_4CDF80(a1, dr.addr(0))
+			ret = ctest_nox_xxx_updDrawDBall_4CDF80(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		case 2:
-			ret = ctest_sub_4CE0A0(a1, dr.addr(0))
+			ret = ctest_sub_4CE0A0(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		case 3, 4:
 			// The counts of the puffs (of the signed counts), and their distances (of none of -1,
 			// of the modulo by 0 of the random numbers).
@@ -244,18 +245,18 @@ func TestDrawableOrbUpdates(t *testing.T) {
 			for i := 0; i < len(table); i += 4 {
 				table.set32(i, []uint32{uint32(int32(rnd.IntN(4001)) - 2000), uint32(int32(rnd.IntN(33)) - 16), rnd.Uint32()}[rnd.IntN(3)])
 			}
-			ret = ctest_sub_4CE200(a1, dr.addr(0), a3, a4)
+			ret = ctest_sub_4CE200(a1, (*client.Drawable)(intPtr(dr.addr(0))), a3, a4)
 		case 5, 6:
 			edges(false)
-			ret = ctest_sub_4CD450(vp.ptr(0), dr.addr(0))
+			ret = ctest_sub_4CD450((*noxrender.Viewport)(vp.ptr(0)), (*client.Drawable)(intPtr(dr.addr(0))))
 		case 7, 8:
 			edges(false)
-			ret = ctest_sub_4CD690(vp.ptr(0), dr.addr(0))
+			ret = ctest_sub_4CD690((*noxrender.Viewport)(vp.ptr(0)), (*client.Drawable)(intPtr(dr.addr(0))))
 		default:
 			// Of the orbs from the source to the target for a4, else back.
 			a4 := []int32{0, 1, int32(rnd.Uint32())}[rnd.IntN(3)]
 			edges(a4 == 0)
-			ctest_sub_4CD150([]int32{1, 4, 5, a1}[rnd.IntN(4)], vp.ptr(0), dr.addr(0), a4)
+			ctest_sub_4CD150([]int32{1, 4, 5, a1}[rnd.IntN(4)], (*noxrender.Viewport)(vp.ptr(0)), (*client.Drawable)(intPtr(dr.addr(0))), a4)
 		}
 		res = append(res, k, ret, append([]any(nil), calls...), words(dr), words(vp))
 		for _, off := range slots {

@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
@@ -77,17 +78,17 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, s
 			return 3
 		case 4:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_tradeClientAddItem_4C1790(int32(uintptr(dp)))
+				nox_xxx_tradeClientAddItem_4C1790((*tradeAddItemPkt299)(dp))
 			}
 			return 15
 		case 5:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_4C15D0(int32(uintptr(dp)))
+				sub_4C15D0((*tradeRequest)(dp))
 			}
 			return 4
 		case 6:
 			if nox_client_isConnected_43C700() != 0 {
-				sub_4C1B50(int32(uintptr(dp)))
+				sub_4C1B50((*tradeGoldPkt299)(dp))
 			}
 			return 14
 		case 7:
@@ -156,7 +157,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, s
 	case 0xCC: // MSG_SEQ_IMPORTANT
 		msg := unsafe.Slice((*byte)(dp), 4)
 		if nox_client_isConnected_43C700() != 0 {
-			sub_48D5A0(int32(uintptr(dp)))
+			sub_48D5A0((*sequenceMessage)(dp))
 		}
 		return int32(msg[3]) + 4
 
@@ -473,7 +474,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, s
 			if (msg[8] & 1) != 0 {
 				v5 := nox_common_playerInfoGetByID_417040(int(binary.LittleEndian.Uint16(msg[1:])))
 				if v5 != nil {
-					nox_xxx_cliPlayerRespawn_417680(int32(uintptr(unsafe.Pointer(v5))), int8(msg[7]))
+					nox_xxx_cliPlayerRespawn_417680((*server.Player)(unsafe.Pointer(v5)), int8(msg[7]))
 				}
 			}
 		}
@@ -567,13 +568,13 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, s
 			return 90
 		case 0xD:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_client_showQuestBriefing2_450980(int32(uintptr(dp)), int32(msg[4]&1))
+				nox_client_showQuestBriefing2_450980((*questBriefingMsg)(dp), int32(msg[4]&1))
 			}
 			nox_client_gui_flag_1556112 = 0
 			return 69
 		case 0xE:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_client_showQuestBriefing_450A30(int32(uintptr(dp)), 1)
+				nox_client_showQuestBriefing_450A30((*questBriefingMsg)(dp), 1)
 			}
 			nox_client_gui_flag_1556112 = 0
 			return 69
@@ -581,7 +582,7 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, s
 			if nox_client_isConnected_43C700() != 0 {
 				v5 := nox_xxx_netSpriteByCodeStatic_45A720(int(binary.LittleEndian.Uint16(msg[2:])))
 				if v5 != nil {
-					drawableEffectBytes(unsafe.Pointer(v5))[0] = 0
+					drawableEffectBytes((*client.Drawable)(unsafe.Pointer(v5)))[0] = 0
 				}
 			}
 			return 4
@@ -592,10 +593,10 @@ func nox_xxx_netOnPacketRecvCli_48EA70_switch(a1 int32, op int32, data *uint8, s
 			if nox_client_isConnected_43C700() != 0 {
 				v301 := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1200904)), int(binary.LittleEndian.Uint16(msg[6:])), int(binary.LittleEndian.Uint16(msg[8:])))
 				vp := unsafe.Pointer(v301)
-				drawableEffectBytes(vp)[0] = 0
-				binary.LittleEndian.PutUint32(drawableEffectBytes(vp)[5:], binary.LittleEndian.Uint32(msg[2:]))
-				binary.LittleEndian.PutUint32(drawableEffectBytes(vp)[9:], binary.LittleEndian.Uint32(msg[6:]))
-				binary.LittleEndian.PutUint32(drawableEffectBytes(vp)[1:], uint32(binary.LittleEndian.Uint16(msg[10:])))
+				drawableEffectBytes((*client.Drawable)(vp))[0] = 0
+				binary.LittleEndian.PutUint32(drawableEffectBytes((*client.Drawable)(vp))[5:], binary.LittleEndian.Uint32(msg[2:]))
+				binary.LittleEndian.PutUint32(drawableEffectBytes((*client.Drawable)(vp))[9:], binary.LittleEndian.Uint32(msg[6:]))
+				binary.LittleEndian.PutUint32(drawableEffectBytes((*client.Drawable)(vp))[1:], uint32(binary.LittleEndian.Uint16(msg[10:])))
 				nox_xxx_spriteTransparentDecay_49B950(v301, int(binary.LittleEndian.Uint16(msg[10:])))
 			}
 			return 12

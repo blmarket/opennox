@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the sides of the walls and the drawables to the player, and the entries of the
@@ -15,10 +16,10 @@ func playerDrawable() unsafe.Pointer {
 	return intPtr(int32(memmap.Uint32(0x852978, 8)))
 }
 
-func sub_476080(a1 *uint8) int32 {
+func sub_476080(a1 *server.Wall) int32 {
 	// The side (of the y of the cells of 23) of the wall a1 (of its kind at 0, and its place at 5
 	// and 6) to the player: of the bottom (of 22 more) for the player behind the diagonal.
-	w := asWallP(unsafe.Pointer(a1))
+	w := a1
 	y := 23 * int32(w.Y6)
 	pd := playerDrawable()
 	if pd == nil {

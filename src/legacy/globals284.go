@@ -5,6 +5,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
@@ -97,8 +98,8 @@ func refillVoice(v *AudioVoice) {
 	}
 }
 
-func sub_43EE00(a1p unsafe.Pointer) int32 {
-	sample := (*AudioSample)(a1p)
+func sub_43EE00(a1p *AudioSample) int32 {
+	sample := a1p
 	for {
 		index := sample.Smp.BufferReady()
 		if index < 0 || index > 1 {
@@ -175,7 +176,7 @@ func nox_xxx_quitDialogYes_445B20() {
 }
 
 func sub_445C20() {
-	v := nox_xxx_wndGetFlags_46ADA0(int32(uintptr(unsafe.Pointer(nox_wnd_quitMenu_825760))))
+	v := nox_xxx_wndGetFlags_46ADA0((*gui.Window)(unsafe.Pointer(nox_wnd_quitMenu_825760)))
 	if (v & 0x10) == 0 {
 		sub_445C40()
 	}
@@ -195,7 +196,7 @@ func nox_xxx_motdAddSomeTextMB_446730(a1 *uint8) *uint8 {
 		v2, freeV2 := alloc.New([256]uint16{})
 		defer freeV2()
 		nox_go_swprintf_S_284((*uint16)(unsafe.Pointer(&v2[0])), a1)
-		r := nox_go_window_call_94_284(int32(dword_5d4594_826032), 16397, int32(uintptr(unsafe.Pointer(v2))), -1)
+		r := nox_go_window_call_94_284((*nox_window)(intPtr(int32(dword_5d4594_826032))), 16397, int32(uintptr(unsafe.Pointer(v2))), -1)
 		result = (*uint8)(unsafe.Pointer(uintptr(uint32(r))))
 	}
 	return result
@@ -209,7 +210,7 @@ func nox_xxx_motd_4467F0() {
 		return
 	}
 	if !nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING) {
-		if (nox_xxx_wndGetFlags_46ADA0(int32(dword_5d4594_826028)) & 0x10) != 0 {
+		if (nox_xxx_wndGetFlags_46ADA0((*gui.Window)(intPtr(int32(dword_5d4594_826028)))) & 0x10) != 0 {
 			if sub_44A4A0() == 0 && sub_49C810() == 0 && sub_49CB40() == 0 {
 				nox_xxx_wndShowModalMB_46A8C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_826028))))
 				v1 := nox_xxx_wndGetChildByID_46B0C0(nil, 4100)
@@ -249,7 +250,7 @@ func nox_xxx_motd_4467F0() {
 // server__network__sdecode.c
 // ============================================================
 
-func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8, dsz int32, v8p *nox_playerInfo, unitp *nox_object_t, v10p unsafe.Pointer) int32 {
+func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8, dsz int32, v8p *nox_playerInfo, unitp *nox_object_t, v10p *server.PlayerUpdateData) int32 {
 	if data == nil || dsz <= 0 {
 		return -1
 	}
@@ -259,7 +260,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 	}
 	unit := uintptr(unsafe.Pointer(unitp))
 	obj := asObjectS(unitp)
-	ud := (*server.PlayerUpdateData)(v10p)
+	ud := v10p
 	op := b[0]
 	switch op {
 	case 0x40: // MSG_PLAYER_SET_WAYPOINT
@@ -275,7 +276,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		}
 		v7 := ud.Player
 		if (v7.Field3680&3) == 0 && ud.Trade70 == nil && ud.DialogWith == nil && (obj.ObjFlags&2) == 0 {
-			v20 := nox_xxx_equipedItemByCode_4F7920(int32(unit), v19)
+			v20 := nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), v19)
 			if v20 != 0 {
 				var v94 float2
 				v94.field_0 = float32(float64(binary.LittleEndian.Uint16(b[3:])))
@@ -296,7 +297,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 				v23 := nox_server_getObjectFromNetCode_4ECCB0(v22)
 				if v23 != nil {
 					var v24 int32
-					for i := nox_xxx_inventoryGetFirst_4E7980(int32(unit)); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
+					for i := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(int32(unit)))); i != 0; i = nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(i))) {
 						v24 += int32(AsObjectP(intPtr(int32(i))).Weight)
 					}
 					if v24+int32(AsObjectP(unsafe.Pointer(v23)).Weight) <= int32(obj.CarryCapacity) {
@@ -319,7 +320,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		if nox_xxx_gameGet_4DB1B0() == 0 {
 			v7 := ud.Player
 			if (v7.Field3680 & 3) == 0 {
-				v27 := nox_xxx_equipedItemByCode_4F7920(int32(unit), v26)
+				v27 := nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), v26)
 				if v27 != 0 {
 					nox_xxx_useByNetCode_53F8E0(int32(unit), v27)
 				}
@@ -334,7 +335,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		}
 		if nox_xxx_gameGet_4DB1B0() == 0 {
 			if (ud.Player.Field3680 & 3) == 0 {
-				v16 := nox_xxx_equipedItemByCode_4F7920(int32(unit), v15)
+				v16 := nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), v15)
 				if v16 != 0 {
 					nox_xxx_playerTryEquip_4F2F70(unitp, (*nox_object_t)(unsafe.Pointer(uintptr(uint32(v16)))))
 				}
@@ -348,7 +349,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 			nox_xxx_netTestHighBit_578B70(uint32(code))
 		}
 		if (ud.Player.Field3680 & 3) == 0 {
-			v18 := nox_xxx_equipedItemByCode_4F7920(int32(unit), v17)
+			v18 := nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), v17)
 			if v18 != 0 {
 				v18p := uintptr(uint32(v18))
 				if !(ud.State == 1 && (AsObjectP(unsafe.Pointer(v18p)).ObjClass&0x1000000) != 0 && (AsObjectP(unsafe.Pointer(v18p)).ObjSubClass&8) != 0) {
@@ -458,7 +459,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 			nox_xxx_netTestHighBit_578B70(uint32(code))
 		}
-		v61 := uintptr(uint32(nox_xxx_equipedItemByCode_4F7920(int32(unit), v60)))
+		v61 := uintptr(uint32(nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), v60)))
 		if v61 == 0 {
 			v61 = uintptr(unsafe.Pointer(AsObjectP(u32Ptr(uint32(unit))).FindShopTradeItem(uint32(v60))))
 		}
@@ -523,7 +524,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 			if nox_common_getEngineFlag(NOX_ENGINE_FLAG_ENABLE_NET_DEBUG) {
 				nox_xxx_netTestHighBit_578B70(uint32(code))
 			}
-			v68 := nox_xxx_equipedItemByCode_4F7920(int32(unit), v67)
+			v68 := nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), v67)
 			if v68 != 0 {
 				if ud.Trade70 != nil {
 					item := AsObjectP(u32Ptr(uint32(v68)))
@@ -617,7 +618,7 @@ func nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data *uint8
 		}
 		return 2
 	case 0xF1: // MSG_INVENTORY_FAIL
-		v63 := nox_xxx_equipedItemByCode_4F7920(int32(unit), int32(binary.LittleEndian.Uint16(b[1:])))
+		v63 := nox_xxx_equipedItemByCode_4F7920((*server.Object)(intPtr(int32(unit))), int32(binary.LittleEndian.Uint16(b[1:])))
 		if v63 != 0 {
 			nox_xxx_drop_4ED790(unitp, (*nox_object_t)(unsafe.Pointer(uintptr(uint32(v63)))), (*float2)(unsafe.Pointer(&obj.PosVec)))
 			cs, freeCS := alloc.CString("pickup.c:CarryingTooMuch")
@@ -651,7 +652,7 @@ func nox_xxx_bookShowMB_45AD70(a1 int32) {
 	}
 }
 
-func nox_xxx_bookDrawList_45BD40(a1 int32) int32 {
+func nox_xxx_bookDrawList_45BD40(a1 *nox_window) int32 {
 	var v65, v68, v70 int32
 	var v66, v67 uint32
 	height, freeHeight := alloc.New(int32(0))
@@ -661,7 +662,7 @@ func nox_xxx_bookDrawList_45BD40(a1 int32) int32 {
 	v71, freeV71 := alloc.New([256]uint16{})
 	defer freeV71()
 
-	nox_gui_getWindowOffs_46AA20((*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))), &v66, &v67)
+	nox_gui_getWindowOffs_46AA20(a1, &v66, &v67)
 	v1 := int32(v66) - 24
 	v2 := int32(v67) - 76
 	v3 := int32(nox_xxx_guiFontHeightMB_43F320(nil))
@@ -675,9 +676,9 @@ func nox_xxx_bookDrawList_45BD40(a1 int32) int32 {
 	}
 
 	if dword_5d4594_1046868 == 3 {
-		nox_video_drawAnimatedImageOrCursorAt_4BE6D0(int(dword_5d4594_1046928), int(v1), int(v2))
+		nox_video_drawAnimatedImageOrCursorAt_4BE6D0((*ImageRef)(intPtr(int32(int(dword_5d4594_1046928)))), int(v1), int(v2))
 	} else if dword_5d4594_1046868 == 2 {
-		nox_video_drawAnimatedImageOrCursorAt_4BE6D0(int(dword_5d4594_1046924), int(v1), int(v2))
+		nox_video_drawAnimatedImageOrCursorAt_4BE6D0((*ImageRef)(intPtr(int32(int(dword_5d4594_1046924)))), int(v1), int(v2))
 	} else if nox_xxx_aNox_cfg_0_587000_132132 != 0 {
 		v4 := int32(dword_5d4594_1046936)
 		perCol := int32(141/uint32(dword_5d4594_1046656)) - 1
@@ -911,7 +912,7 @@ func nox_xxx_book_45CF00(a1 *uint32) int32 {
 	return 1
 }
 
-func nox_xxx_bookDrawFn_45C7D0(a1 *uint32) int32 {
+func nox_xxx_bookDrawFn_45C7D0(a1 *nox_window) int32 {
 	v1 := int32(0)
 	if dword_5d4594_1046652 != 0 {
 		v1 = 3
@@ -924,7 +925,7 @@ func nox_xxx_bookDrawFn_45C7D0(a1 *uint32) int32 {
 		return 1
 	}
 	var v24u, v25u uint32
-	nox_client_wndGetPosition_46AA60((*nox_window)(unsafe.Pointer(a1)), &v25u, &v24u)
+	nox_client_wndGetPosition_46AA60(a1, &v25u, &v24u)
 	v24, v25 := int32(v24u), int32(v25u)
 	if dword_5d4594_1046648 != 0 {
 		for v3 := 50; v3 > 0; v3-- {
@@ -993,7 +994,7 @@ func nox_xxx_bookDrawFn_45C7D0(a1 *uint32) int32 {
 	}
 	v23 := int32(int32(math.Float32frombits(uint32(dword_5d4594_1046640))))
 	v12 := int32(int32(math.Float32frombits(uint32(dword_5d4594_1046636))))
-	nox_window_setPos_46A9B0((*nox_window)(unsafe.Pointer(a1)), int(v12), int(v23))
+	nox_window_setPos_46A9B0(a1, int(v12), int(v23))
 	return 1
 }
 
@@ -1152,7 +1153,7 @@ func nox_xxx_drawLightningStep_4BB070(a1, a2 int32) int32 {
 	return int32(dword_5d4594_1316492)
 }
 
-func nox_xxx_lightningProc2_4BAE60(a1, a2 *int2, a3 int32, a4 *int16, a5, a6, a7 int32) int32 {
+func nox_xxx_lightningProc2_4BAE60(a1, a2 *int2, a3 int32, a4 *int2, a5, a6, a7 int32) int32 {
 	v9 := int32(a1.field_0 - a2.field_0)
 	if v9 < 0 {
 		v9 = -v9
@@ -1189,7 +1190,7 @@ func nox_xxx_lightningProc2_4BAE60(a1, a2 *int2, a3 int32, a4 *int16, a5, a6, a7
 	}
 	*memmap.PtrUint32(0x5D4594, 1316532) = uint32(a3)
 	if a3 == 1 || a3 == 3 {
-		a4p := (*int2)(unsafe.Pointer(a4))
+		a4p := a4
 		*memmap.PtrUint16(0x5D4594, 1316432) = uint16(a4p.field_0)
 		*memmap.PtrUint16(0x5D4594, 1316434) = uint16(a4p.field_4)
 		v14 := int32(a1.field_0)
@@ -1240,8 +1241,8 @@ func nox_xxx_lightningProc2_4BAE60(a1, a2 *int2, a3 int32, a4 *int16, a5, a6, a7
 	return result
 }
 
-func lightningEndpoints284(a1 *int32, dr *nox_drawable) (a1a, a2a, v18, a3 int2, ok bool) {
-	vp := (*noxrender.Viewport)(unsafe.Pointer(a1))
+func lightningEndpoints284(a1 *noxrender.Viewport, dr *nox_drawable) (a1a, a2a, v18, a3 int2, ok bool) {
+	vp := a1
 	bolt := (*boltData)(unsafe.Pointer(&asDrawable(dr).Union))
 	if bolt.Mode == 0 {
 		v2 := int32(vp.Screen.Min.X)
@@ -1293,7 +1294,7 @@ func lightningEndpoints284(a1 *int32, dr *nox_drawable) (a1a, a2a, v18, a3 int2,
 	return a1a, a2a, v18, a3, true
 }
 
-func nox_thing_lightning_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_lightning_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
 	a1a, a2a, v18, a3, ok := lightningEndpoints284(a1, dr)
 	if !ok {
 		return 1
@@ -1310,8 +1311,8 @@ func nox_thing_lightning_draw(a1 *int32, dr *nox_drawable) int32 {
 	return 1
 }
 
-func nox_thing_chain_lightning_bolt_draw(a1 *int32, dr *nox_drawable) int32 {
-	vp := (*noxrender.Viewport)(unsafe.Pointer(a1))
+func nox_thing_chain_lightning_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	vp := a1
 	bolt := (*boltData)(unsafe.Pointer(&asDrawable(dr).Union))
 	var a1a, a2a, v19, a3 int2
 	if bolt.Mode == 0 {
@@ -1348,7 +1349,7 @@ func nox_thing_chain_lightning_bolt_draw(a1 *int32, dr *nox_drawable) int32 {
 	return 1
 }
 
-func nox_thing_energy_bolt_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_energy_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
 	v22 := int8((*boltData)(unsafe.Pointer(&asDrawable(dr).Union)).Lifetime[0])
 	a1a, a2a, v20, a3, ok := lightningEndpoints284(a1, dr)
 	if !ok {
@@ -1364,7 +1365,7 @@ func nox_thing_energy_bolt_draw(a1 *int32, dr *nox_drawable) int32 {
 	return 1
 }
 
-func nox_thing_green_bolt_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_green_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
 	bolt := (*boltData)(unsafe.Pointer(&asDrawable(dr).Union))
 	if bolt.Mode == 0 {
 		v2 := binary.LittleEndian.Uint32(bolt.Lifetime[:])

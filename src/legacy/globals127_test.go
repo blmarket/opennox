@@ -5,6 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"github.com/opennox/opennox/v1/client"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 )
 
@@ -33,13 +34,13 @@ func TestClientMessages(t *testing.T) {
 		var ret any
 		switch r.IntN(14) {
 		case 0:
-			ret = ctest_nox_xxx_clientDequip_464B70(a1)
+			ret = ctest_nox_xxx_clientDequip_464B70((*client.Drawable)(intPtr(a1)))
 		case 1:
-			ret = ctest_nox_xxx_clientEquip_4623B0(a1)
+			ret = ctest_nox_xxx_clientEquip_4623B0((*client.Drawable)(intPtr(a1)))
 		case 2:
 			ret = ctest_nox_xxx_send2ServInvenFail_461630(v)
 		case 3:
-			ret = ctest_nox_xxx_clientReportSecondaryWeapon_4BF010(a1)
+			ret = ctest_nox_xxx_clientReportSecondaryWeapon_4BF010((*client.Drawable)(intPtr(a1)))
 		case 4:
 			ret = ctest_nox_xxx_clientVote_48D3E0()
 		case 5:
@@ -57,7 +58,7 @@ func TestClientMessages(t *testing.T) {
 		case 11:
 			ret = ctest_sub_479840(v)
 		case 12:
-			ret = ctest_nox_xxx_clientTrade_0_4C08E0(a1)
+			ret = ctest_nox_xxx_clientTrade_0_4C08E0((*client.Drawable)(intPtr(a1)))
 		default:
 			ret = ctest_sub_479700(v, int8(r.Uint32()))
 		}

@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the orients of the objects of the generation of the maps, the picks of the decors
@@ -58,7 +59,7 @@ func sub_50E030(a1 int32, a2 *uint32) int32 {
 		if v7 != nil {
 			v8 := (*glyphInitData)(AsObjectP(unsafe.Pointer(v7)).InitData)
 			for k := 0; k < 3; k++ {
-				v8.Spells[k] = monsterGlyphs(v3)[k]
+				v8.Spells[k] = monsterGlyphs((*server.MonsterUpdateData)(v3))[k]
 			}
 			v8.Flags = 0
 			v8.X = AsObjectP(p).PosVec.X
@@ -125,10 +126,10 @@ func sub_548360(a1, a2 int32) int32 {
 	// (v9 is a short of the C code.)
 	v9 := uint16(v14)
 	if v6&2 != 0 && v7&0x4000 != 0 && v14&0xCC00 != 0 {
-		return sub_5485B0(a1, a2)
+		return sub_5485B0((*server.Object)(intPtr(a1)), (*server.Object)(intPtr(a2)))
 	}
 	if v9&2 != 0 && v8&0x4000 != 0 && v6&0xCC00 != 0 {
-		return sub_5485B0(a2, a1)
+		return sub_5485B0((*server.Object)(intPtr(a2)), (*server.Object)(intPtr(a1)))
 	}
 	if v6&0x2000 != 0 && uint32(AsObjectP(p3).TypeInd) == memmap.Uint32(0x5D4594, 2490512) {
 		return 1

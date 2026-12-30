@@ -162,9 +162,9 @@ func TestSmallLegacyFiles286(t *testing.T) {
 		defer ctest286Free(drawData)
 		ctest286SetBriefState(uint32(uintptr(pl1)), 0, 0, 80, 0)
 		s.SetFrame(30)
-		rE8_1 := ctest_sub_44E8E0(0, int32(uintptr(drawData)))
+		rE8_1 := ctest_sub_44E8E0(0, (*nox_window_data)(drawData))
 		s.SetFrame(31)
-		rE8_2 := ctest_sub_44E8E0(0, int32(uintptr(drawData)))
+		rE8_2 := ctest_sub_44E8E0(0, (*nox_window_data)(drawData))
 		_, f2956, _ := ctest286GetBriefFlags()
 		add("brief_44E8E0", rE8_1, rE8_2, f2956)
 
@@ -173,9 +173,9 @@ func TestSmallLegacyFiles286(t *testing.T) {
 		defer freeSub()
 		*memmap.PtrUint32(0x5D4594, 832464) = uint32(uintptr(unsafe.Pointer(subTitle)))
 		s.SetFrame(30)
-		rF0_1 := ctest_sub_44F0F0(0, int32(uintptr(drawData)))
+		rF0_1 := ctest_sub_44F0F0(0, (*nox_window_data)(drawData))
 		s.SetFrame(31)
-		rF0_2 := ctest_sub_44F0F0(0, int32(uintptr(drawData)))
+		rF0_2 := ctest_sub_44F0F0(0, (*nox_window_data)(drawData))
 		_, _, f3008 := ctest286GetBriefFlags()
 		add("brief_44F0F0", rF0_1, rF0_2, f3008)
 		*memmap.PtrUint32(0x5D4594, 832464) = 0
@@ -188,7 +188,7 @@ func TestSmallLegacyFiles286(t *testing.T) {
 		ctest286ResetDrawCalls()
 		*memmap.PtrUint32(0x587000, 123012) = 0
 		s.SetFrame(30)
-		rF3 := ctest_sub_44F300(0, int32(uintptr(drawData)))
+		rF3 := ctest_sub_44F300(0, (*nox_window_data)(drawData))
 		add("brief_44F300", rF3, ctest286GetDrawCalls(), *memmap.PtrUint32(0x587000, 123012))
 
 		// nox_client_showQuestBriefing2_450980 & nox_client_showQuestBriefing_450A30 (a2=0)
@@ -198,10 +198,10 @@ func TestSmallLegacyFiles286(t *testing.T) {
 		*(*uint8)(unsafe.Add(pkt, 4)) = 2
 		copy(unsafe.Slice((*byte)(unsafe.Add(pkt, 5)), 16), "TestImg\x00")
 		copy(unsafe.Slice((*byte)(unsafe.Add(pkt, 37)), 16), "TestKey\x00")
-		rB2 := ctest_nox_client_showQuestBriefing2_450980(int32(uintptr(pkt)), 0)
+		rB2 := ctest_nox_client_showQuestBriefing2_450980((*questBriefingMsg)(pkt), 0)
 		f2480_a, _, _ := ctest286GetBriefFlags()
 		*(*uint8)(unsafe.Add(pkt, 37)) = 0
-		rB1 := ctest_nox_client_showQuestBriefing_450A30(int32(uintptr(pkt)), 0)
+		rB1 := ctest_nox_client_showQuestBriefing_450A30((*questBriefingMsg)(pkt), 0)
 		f2480_b, _, _ := ctest286GetBriefFlags()
 		add("brief_show", rB2, f2480_a, rB1, f2480_b)
 	}
@@ -219,8 +219,8 @@ func TestSmallLegacyFiles286(t *testing.T) {
 		defer ctest286Free(qbBuf)
 		ctest286SetQuickbarPtr(qbBuf)
 		*memmap.PtrUint32(0x5D4594, 1049476) = 0
-		add("sub_45F9B0", ctest_sub_45F9B0(wTmp.C()))
-		add("quickbarDraw", ctest_nox_xxx_quickbarDraw_45FAC0(wTmp.C()))
+		add("sub_45F9B0", ctest_sub_45F9B0((*nox_window)(wTmp.C())))
+		add("quickbarDraw", ctest_nox_xxx_quickbarDraw_45FAC0((*nox_window)(wTmp.C())))
 		ctest286SetQuickbarPtr(memmap.PtrOff(0x5D4594, 1049220))
 
 		// nox_xxx_quickBarCreate_45E190: nil player -> 0, warrior(0), wizard(1), conjurer(2)
@@ -240,7 +240,7 @@ func TestSmallLegacyFiles286(t *testing.T) {
 
 		// sub_45F480 (after quickBarCreate initialized 1048196)
 		*(*uint32)(unsafe.Add(wTmp.C(), 368)) = 0
-		add("sub_45F480", ctest_sub_45F480(int32(uintptr(wTmp.C()))))
+		add("sub_45F480", ctest_sub_45F480((*nox_window)(wTmp.C())))
 
 		// sub_460070 & nox_xxx_quickbarAddTrap_460EC0
 		*(*uint8)(unsafe.Add(plInfo, 2251)) = 1

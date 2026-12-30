@@ -6,6 +6,6 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_50E210(a1 unsafe.Pointer) {
-	sub_50E210((*nox_object_t)(a1))
+func ctest_sub_50E210(a1 *nox_object_t) {
+	sub_50E210(a1)
 }

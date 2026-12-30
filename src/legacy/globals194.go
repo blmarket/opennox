@@ -43,27 +43,27 @@ func nox_script_SetRoamFlagGroup_515CB0() int32 {
 	return 0
 }
 
-func sub_4198A0(a1, a2, a3 int32) {
+func sub_4198A0(a1 *server.ObjectTeam, a2 int32, a3 int32) {
 	// Sends to the player a2 the object of the net code a3 (its low 16 bits, and its type at 4) of
 	// the team of the id at 4 of a1 (of none for no a1, or no object).
-	if a1 == 0 {
+	if a1 == nil {
 		return
 	}
 	v3 := unsafe.Pointer(nox_server_getObjectFromNetCode_4ECCB0(a3))
 	if v3 == nil {
 		return
 	}
-	netSend(a2, pkt([]byte{0xC4, 1}, uint32((*server.ObjectTeam)(intPtr(a1)).ID), uint16(a3), AsObjectP(v3).TypeInd), 1, true)
+	netSend(a2, pkt([]byte{0xC4, 1}, uint32(a1.ID), uint16(a3), AsObjectP(v3).TypeInd), 1, true)
 }
 
-func nox_xxx_monsterGetObjEscortName_546600(a1 int32) int32 {
+func nox_xxx_monsterGetObjEscortName_546600(a1 *server.Object) int32 {
 	// The object of the name of the escort (at 1364 of the data at 748) of the monster a1: a random
 	// player unit of "**PLAYER**" (or none), the owner (at 508) of "**OWNER**", else the object of
 	// the script name. The name is cleared.
 	v1 := &(*struct {
 		_    [1364]byte
 		Name [1]int8
-	})(AsObjectP(intPtr(a1)).UpdateData).Name[0]
+	})(a1.UpdateData).Name[0]
 	var result *nox_object_t
 	switch {
 	case cStrcmp(v1, internCStr("**PLAYER**")) == 0:
@@ -77,7 +77,7 @@ func nox_xxx_monsterGetObjEscortName_546600(a1 int32) int32 {
 			result = nox_xxx_getNextPlayerUnit_4DA7F0(result)
 		}
 	case cStrcmp(v1, internCStr("**OWNER**")) == 0:
-		result = (*nox_object_t)(unsafe.Pointer(AsObjectP(intPtr(a1)).ObjOwner))
+		result = (*nox_object_t)(unsafe.Pointer(a1.ObjOwner))
 	default:
 		result = nox_xxx_getObjectByScrName_4DA4F0(v1)
 	}

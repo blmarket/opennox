@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/client"
-	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/client/audio/ail"
 	"github.com/opennox/opennox/v1/client/audio/dialog"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/interp"
 )
 
@@ -329,7 +329,7 @@ func TestShopCloseChannelFreesFxDraws(t *testing.T) {
 			idx := func() uint32 {
 				return uint32([]int32{0, 1, 2, 15, 21, -1, -2, -4, -10, int32(rnd.IntN(22))}[rnd.IntN(10)])
 			}
-			ctest_nox_common_list_clear_425760(head.ptr(12))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(12)))
 			var chs []cmem
 			for i := rnd.IntN(5); i > 0; i-- {
 				ch := newOwned(312)
@@ -338,7 +338,7 @@ func TestShopCloseChannelFreesFxDraws(t *testing.T) {
 				}
 				ch.set32(20, uint32(drvs[rnd.IntN(2)].addr(16)))
 				ch.set32(24, idx())
-				ctest_nox_common_list_clear_425760(ch.ptr(200))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 				chs = append(chs, ch)
 				mems = append(mems, ch)
 			}
@@ -488,7 +488,7 @@ func TestShopCloseChannelFreesFxDraws(t *testing.T) {
 				pt2.set32(4*i, coord())
 			}
 			before := plasma.clone()
-			v := ctest_sub_4BA8B0(pt1.ptr(0), pt2.ptr(0), row.ptr(0))
+			v := ctest_sub_4BA8B0((*int2)(pt1.ptr(0)), (*int2)(pt2.ptr(0)), row.ptr(0))
 			var diffs []any
 			for i := 0; i < len(plasma); i += 4 {
 				if w := plasma.u32(i); w != cmem(before).u32(i) {

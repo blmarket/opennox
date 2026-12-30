@@ -16,35 +16,35 @@ var testVoiceUpdateCbPtr = ccall.Register("test_voice_update", func(a *ccall.Arg
 	return ccall.RetVoid()
 })
 
-func ctest_484C00(a1, a2 int32) int64 {
+func ctest_484C00(a1 *spriteLight, a2 int32) int64 {
 	return sub_484C00(a1, a2)
 }
 
-func ctest_484C30(a1, a2 int32) int64 {
+func ctest_484C30(a1 *spriteLight, a2 int32) int64 {
 	return nox_xxx_spriteChangeLightSize_484C30(a1, a2)
 }
 
-func ctest_484CE0(a1 int32, a2 float32) int32 {
+func ctest_484CE0(a1 *spriteLight, a2 float32) int32 {
 	return sub_484CE0(a1, a2)
 }
 
-func ctest_484D70(a1 int32, a2 float32) int32 {
+func ctest_484D70(a1 *spriteLight, a2 float32) int32 {
 	return nox_xxx_spriteChangeIntensity_484D70_light_intensity(a1, a2)
 }
 
-func ctest_4873C0(a3 int32) int32 {
+func ctest_4873C0(a3 *nox_audio_channel_t) int32 {
 	return sub_4873C0(a3)
 }
 
-func ctest_487750(a1 int32) uintptr {
+func ctest_487750(a1 *nox_audio_channel_t) uintptr {
 	return uintptr(unsafe.Pointer(sub_487750(a1)))
 }
 
-func ctest_487790(a1, a2 int32) int32 {
+func ctest_487790(a1 *nox_audio_channel_t, a2 int32) int32 {
 	return sub_487790(a1, a2)
 }
 
-func ctest_487C50(a1 int32, a2 *uint32) int32 {
+func ctest_487C50(a1 *audioQueue, a2 *uint32) int32 {
 	return sub_487C50(a1, a2)
 }
 
@@ -64,7 +64,7 @@ func ctest_4899C0(srv *nox_gui_server_ent_t) int32 {
 	return nox_xxx_checkSomeFlagsOnJoin_4899C0(srv)
 }
 
-func ctest_489E70(a1, a2 int32, a3 *int32, a4 int32) int32 {
+func ctest_489E70(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
 	return nox_xxx_windowMplayFilterProc_489E70(a1, a2, a3, a4)
 }
 

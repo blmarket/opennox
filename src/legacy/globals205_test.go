@@ -240,9 +240,9 @@ func TestServOptsListsLayoutsDrawsYesNo(t *testing.T) {
 			data.set32(24, handles[rnd.IntN(len(handles))])
 			var v int32
 			if rnd.IntN(2) == 0 {
-				v = ctest_sub_453350(int32(m.addr(0)), data.addr(0))
+				v = ctest_sub_453350(int32(m.addr(0)), (*gui.WindowData)(intPtr(data.addr(0))))
 			} else {
-				v = ctest_sub_453B80(int32(m.addr(0)), data.addr(0))
+				v = ctest_sub_453B80(int32(m.addr(0)), (*gui.WindowData)(intPtr(data.addr(0))))
 			}
 			m.set32(4, flags)
 			ret = v

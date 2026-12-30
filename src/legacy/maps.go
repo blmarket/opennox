@@ -8,9 +8,9 @@ import (
 	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/nxz"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapio"
 	"github.com/opennox/opennox/v1/server/xfer"
@@ -132,8 +132,8 @@ func Nox_server_mapRWObjectTOC_428B30(_ *cryptfile.CryptFile, a1 unsafe.Pointer)
 	return nil
 }
 
-func Nox_xxx_servMapLoadPlaceObj_4F3F50(obj *server.Object, a2 int, a3 unsafe.Pointer) int {
-	return legacyXFerCodec.PlaceLoadedObject(obj, AsObjectP(intPtr(int32(a2))), (*xfer.Int2)(a3))
+func Nox_xxx_servMapLoadPlaceObj_4F3F50(obj *server.Object, a2 *server.Object, a3 *xfer.Int2) int {
+	return legacyXFerCodec.PlaceLoadedObject(obj, a2, a3)
 }
 
 func Nox_xxx_prepareLightningEffects_4BAB30() {
@@ -184,7 +184,7 @@ func Sub_51DED0() int {
 	return int(sub_51DED0())
 }
 
-func Sub_428170(a1, a2 unsafe.Pointer) {
+func Sub_428170(a1 *mapio.MapCorners, a2 unsafe.Pointer) {
 	sub_428170(a1, (*int4)(a2))
 }
 
@@ -199,7 +199,7 @@ func Nox_xxx_unitSetDecayTime_511660(obj *server.Object, a2 int) {
 	nox_xxx_unitSetDecayTime_511660(asObjectC(obj), int32(a2))
 }
 
-func Nox_xxx_tileFreeTileOne_4221E0(p unsafe.Pointer) {
+func Nox_xxx_tileFreeTileOne_4221E0(p *mapio.Tile) {
 	nox_xxx_tileFreeTileOne_4221E0(p)
 }
 

@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the collides of monsters and their generators (of their script
@@ -32,7 +33,7 @@ func TestCollideMonsterScripts(t *testing.T) {
 		mems := testMems{a1, ud, a2}
 		var ret any
 		if r.IntN(2) == 0 {
-			ret = mems.ref(uint32(uintptr(ctest_nox_xxx_collideMonsterEventProc_4E83B0(a1.addr(0), int32(uintptr(p2))))))
+			ret = mems.ref(uint32(uintptr(ctest_nox_xxx_collideMonsterEventProc_4E83B0(a1.addr(0), (*server.Object)(p2)))))
 		} else {
 			ctest_nox_xxx_collideMonsterGen_4EBE10(a1.addr(0), int32(uintptr(p2)))
 		}
@@ -62,7 +63,7 @@ func TestNetSendPlayerRespawn(t *testing.T) {
 		// A unit (of its net code at 36).
 		u := newObject(t)
 		u.set32(36, []uint32{0, 7, 0x8000, r.Uint32()}[r.IntN(4)])
-		ret := ctest_nox_xxx_netSendPlayerRespawn_4EFC30(u.addr(0), int8(r.Uint32()))
+		ret := ctest_nox_xxx_netSendPlayerRespawn_4EFC30((*server.Object)(intPtr(u.addr(0))), int8(r.Uint32()))
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}
 	require.Equal(t, "8c1434b83bad4ef50a9b0bf1609f414e82ff2402", hashResults(res...))

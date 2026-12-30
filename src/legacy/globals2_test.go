@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -160,7 +161,7 @@ func TestSub42A0F0(t *testing.T) {
 		a1 := newCmem(t, 8)
 		a1.set8(5, uint8(r.IntN(256)))
 		a1.set8(6, []uint8{0, 100, 200, 255, uint8(r.IntN(256))}[r.IntN(5)])
-		res = append(res, ctest_sub_42A0F0(a1.addr(0)), maxX.u32(0), maxY.u32(0), minX.u32(0), minY.u32(0))
+		res = append(res, ctest_sub_42A0F0((*server.Wall)(intPtr(a1.addr(0)))), maxX.u32(0), maxY.u32(0), minX.u32(0), minY.u32(0))
 	}
 	require.Equal(t, "8836398d8e093d29dd7f94ec57d47e276f712caa", hashResults(res...))
 }
@@ -199,12 +200,12 @@ func TestScreenParticles(t *testing.T) {
 		for i := 0; i < 1+r.IntN(5); i++ {
 			p := newCmem(t, 52)
 			p.set32(48, 0xEE)
-			ctest_nox_client_addScreenParticle_431680(p.ptr(0))
+			ctest_nox_client_addScreenParticle_431680((*nox_screenParticle)(p.ptr(0)))
 			ps = append(ps, p)
 		}
 		for len(ps) > 0 && r.IntN(4) != 0 {
 			i := r.IntN(len(ps))
-			ctest_sub_4316C0(ps[i].ptr(0))
+			ctest_sub_4316C0((*nox_screenParticle)(ps[i].ptr(0)))
 			res = append(res, i, ps.ref(head.u32(0)), ps.ref(tail.u32(0)), ps.words())
 			ps = append(ps[:i:i], ps[i+1:]...)
 		}

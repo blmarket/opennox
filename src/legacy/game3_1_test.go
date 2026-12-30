@@ -58,7 +58,7 @@ func TestSub4BD420(t *testing.T) {
 	list := cache.addr(12)
 	// An empty list.
 	cache.set32(12, uint32(list))
-	require.Nil(t, ctest_sub_4BD420(cache.ptr(0), 1))
+	require.Nil(t, ctest_sub_4BD420((*nox_audio_sample_cache_t)(cache.ptr(0)), 1))
 
 	var items []cmem
 	for i := 0; i < 5; i++ {
@@ -80,7 +80,7 @@ func TestSub4BD420(t *testing.T) {
 		a2  int32
 		exp int
 	}{{0, 3}, {1, 1}, {2, -1}, {3, -1}} {
-		p := ctest_sub_4BD420(cache.ptr(0), c.a2)
+		p := ctest_sub_4BD420((*nox_audio_sample_cache_t)(cache.ptr(0)), c.a2)
 		if c.exp < 0 {
 			require.Nil(t, p, "%d", c.a2)
 		} else {
@@ -94,16 +94,16 @@ func TestSub4BD650(t *testing.T) {
 	require.Equal(t, m.addr(0), ctest_sub_4BD650(m.addr(0)))
 	require.Equal(t, uint32(1), m.u32(12))
 	require.Equal(t, m.addr(0), ctest_sub_4BD650(m.addr(0)))
-	require.Equal(t, int32(2), ctest_sub_4BD680(m.addr(0)))
-	require.Equal(t, int32(1), ctest_sub_4BD660(m.addr(0)))
-	require.Equal(t, int32(0), ctest_sub_4BD660(m.addr(0)))
-	require.Equal(t, int32(-1), ctest_sub_4BD660(m.addr(0)))
+	require.Equal(t, int32(2), ctest_sub_4BD680((*refCountRec)(intPtr(m.addr(0)))))
+	require.Equal(t, int32(1), ctest_sub_4BD660((*refCountRec)(intPtr(m.addr(0)))))
+	require.Equal(t, int32(0), ctest_sub_4BD660((*refCountRec)(intPtr(m.addr(0)))))
+	require.Equal(t, int32(-1), ctest_sub_4BD660((*refCountRec)(intPtr(m.addr(0)))))
 	require.Equal(t, uint32(0), m.u32(12))
 	m.set32(12, 0x80000000)
-	require.Equal(t, int32(0x7FFFFFFF), ctest_sub_4BD660(m.addr(0)))
+	require.Equal(t, int32(0x7FFFFFFF), ctest_sub_4BD660((*refCountRec)(intPtr(m.addr(0)))))
 	require.Equal(t, uint32(0x7FFFFFFF), m.u32(12))
 	m.set32(12, 0x80000005)
-	require.Equal(t, int32(-0x7FFFFFFC), ctest_sub_4BD660(m.addr(0)))
+	require.Equal(t, int32(-0x7FFFFFFC), ctest_sub_4BD660((*refCountRec)(intPtr(m.addr(0)))))
 	require.Equal(t, uint32(0), m.u32(12))
 	require.Equal(t, m.addr(24), ctest_sub_4BD710(m.addr(0)))
 }
@@ -143,8 +143,8 @@ func TestTradeList(t *testing.T) {
 			m.set32(8+4*(30+int(seed%2)), uint32(a2+100))
 			a2 += 100
 		}
-		res = append(res, ctest_sub_4C1760(m.addr(0), a2))
-		res = append(res, ctest_sub_4C1710(m.addr(0), a2), m[4:140].clone())
+		res = append(res, ctest_sub_4C1760((*shopGridSlot281)(intPtr(m.addr(0))), a2))
+		res = append(res, ctest_sub_4C1710((*shopGridSlot281)(intPtr(m.addr(0))), a2), m[4:140].clone())
 	}
 	require.Equal(t, "933b49cd38a3877806dbcfb297157c96747d0078", hashResults(res...))
 }

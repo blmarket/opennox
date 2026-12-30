@@ -132,7 +132,7 @@ func TestAudioDriversChannelsSoundStarts(t *testing.T) {
 		}
 		// list sets the list of the voices of the channel (at 200).
 		list := func(ch cmem, voices []cmem) {
-			ctest_nox_common_list_clear_425760(ch.ptr(200))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 			for i := len(voices) - 1; i >= 0; i-- {
 				ctest_sub_425900(ch.ptr(200), voices[i].ptr(0))
 			}
@@ -191,12 +191,12 @@ func TestAudioDriversChannelsSoundStarts(t *testing.T) {
 			}
 			drv.setPtr(12, def)
 			if r.IntN(4) == 0 {
-				ctest_nox_common_list_clear_425760(drv.ptr(0))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(drv.ptr(0)))
 			} else {
 				lst := items[:r.IntN(4)]
 				pos := r.IntN(len(lst) + 1)
 				lst = append(append(append([]cmem{}, lst[:pos]...), drv), lst[pos:]...)
-				ctest_nox_common_list_clear_425760(head.ptr(0))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 				for i := len(lst) - 1; i >= 0; i-- {
 					ctest_sub_425900(head.ptr(0), lst[i].ptr(0))
 				}
@@ -299,7 +299,7 @@ func TestAudioDriversChannelsSoundStarts(t *testing.T) {
 				off, val = 148, cb()
 			}
 			ctest226Reset(rets, 312, off, val)
-			ctest_sub_4872C0(ch.ptr(0))
+			ctest_sub_4872C0((*nox_audio_channel_t)(ch.ptr(0)))
 			ret = []any{len(voices), words(ch2, allRefs), words(drvs[0], allRefs), words(drvs[1], allRefs),
 				words(def, allRefs), words(def2, allRefs), logs(allRefs)}
 		default:

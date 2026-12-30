@@ -26,22 +26,22 @@ var (
 func ctest_sub_44E410() unsafe.Pointer {
 	return unsafe.Pointer(sub_44E410())
 }
-func ctest_sub_44E8E0(a1, a2 int32) int32 {
+func ctest_sub_44E8E0(a1 int32, a2 *nox_window_data) int32 {
 	return sub_44E8E0(a1, a2)
 }
-func ctest_sub_44F0F0(a1, a2 int32) int32 {
+func ctest_sub_44F0F0(a1 int32, a2 *nox_window_data) int32 {
 	return sub_44F0F0(a1, a2)
 }
-func ctest_sub_44F300(a1, a2 int32) int32 {
+func ctest_sub_44F300(a1 int32, a2 *nox_window_data) int32 {
 	return sub_44F300(a1, a2)
 }
 func ctest_nox_xxx_clientQuestWinScreen_450770(a1 int32) int32 {
 	return nox_xxx_clientQuestWinScreen_450770(a1)
 }
-func ctest_nox_client_showQuestBriefing2_450980(a1, a2 int32) int32 {
+func ctest_nox_client_showQuestBriefing2_450980(a1 *questBriefingMsg, a2 int32) int32 {
 	return nox_client_showQuestBriefing2_450980(a1, a2)
 }
-func ctest_nox_client_showQuestBriefing_450A30(a1, a2 int32) int32 {
+func ctest_nox_client_showQuestBriefing_450A30(a1 *questBriefingMsg, a2 int32) int32 {
 	return nox_client_showQuestBriefing_450A30(a1, a2)
 }
 
@@ -58,14 +58,14 @@ func ctest_nox_xxx_quickBarCreate_45E190() int32 {
 func ctest_nox_xxx_quickbarButtonBook_45F3F0() int32 {
 	return nox_xxx_quickbarButtonBook_45F3F0()
 }
-func ctest_sub_45F480(a1 int32) int32 {
+func ctest_sub_45F480(a1 *nox_window) int32 {
 	return sub_45F480(a1)
 }
-func ctest_sub_45F9B0(a1 unsafe.Pointer) int32 {
-	return sub_45F9B0((*uint32)(a1))
+func ctest_sub_45F9B0(a1 *nox_window) int32 {
+	return sub_45F9B0(a1)
 }
-func ctest_nox_xxx_quickbarDraw_45FAC0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_quickbarDraw_45FAC0((*uint32)(a1))
+func ctest_nox_xxx_quickbarDraw_45FAC0(a1 *nox_window) int32 {
+	return nox_xxx_quickbarDraw_45FAC0(a1)
 }
 func ctest_nox_xxx_quickBarDrawFn_45FBD0(yTop int32) int32 {
 	return nox_xxx_quickBarDrawFn_45FBD0(yTop)

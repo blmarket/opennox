@@ -93,7 +93,7 @@ func sub_456E40(a1, a2 int32) int32 {
 	// The index of the item of the value a1 (at 60) of the list at 1045652, removed and freed for
 	// a2, or -1.
 	i := int32(0)
-	for p := listNext(memmap.PtrOff(0x5D4594, 1045652)); p != nil; p = listNext(p) {
+	for p := listNext((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652))); p != nil; p = listNext((*nox_list_item_t)(p)) {
 		if uint32((*nox_playrlst_item_t)(p).field_60) == uint32(a1) {
 			if a2 != 0 {
 				nox_common_list_remove_425920(p)

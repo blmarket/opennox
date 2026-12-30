@@ -2,15 +2,19 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_421160(a1 int32) int32 {
+func ctest_sub_421160(a1 *mapio.MapPolygon) int32 {
 	return sub_421160(a1)
 }
 
-func ctest_sub_4211D0(a1 int32) int32 {
+func ctest_sub_4211D0(a1 *mapio.MapPolygon) int32 {
 	return sub_4211D0(a1)
 }
 
@@ -46,10 +50,10 @@ func ctest_nox_xxx_bookGetNextCre_427320(a1 int32) int32 {
 	return nox_xxx_bookGetNextCre_427320(a1)
 }
 
-func ctest_sub_425E90(a1 unsafe.Pointer, a2 int8) int32 {
+func ctest_sub_425E90(a1 *server.Player, a2 int8) int32 {
 	return sub_425E90(a1, a2)
 }
 
-func ctest_sub_425ED0(a1 int32, a2 int8) int32 {
+func ctest_sub_425ED0(a1 *server.Player, a2 int8) int32 {
 	return sub_425ED0(a1, a2)
 }

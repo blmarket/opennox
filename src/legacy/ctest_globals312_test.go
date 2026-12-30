@@ -10,11 +10,11 @@ func ctest_4A6B50(s *uint16) int32 {
 	return int32(sub_4A6B50(s))
 }
 
-func ctest_4A7270(a1, a2 int32, a3 uint32, a4 int32) int32 {
-	return int32(sub_4A7270(int32(a1), int32(a2), uint32(a3), int32(a4)))
+func ctest_4A7270(a1 *nox_window, a2 int32, a3 uint32, a4 int32) int32 {
+	return int32(sub_4A7270(a1, int32(a2), uint32(a3), int32(a4)))
 }
 
-func ctest_4A7330(a1, a2 int32, a3 *int32, a4 uint32) int32 {
+func ctest_4A7330(a1, a2 int32, a3 *nox_window, a4 uint32) int32 {
 	return int32(sub_4A7330(int32(a1), int32(a2), a3, uint32(a4)))
 }
 
@@ -30,7 +30,7 @@ func ctest_4AABE0(a1, a2 int32, a3 *int32, a4 int32) int32 {
 	return int32(sub_4AABE0(int32(a1), int32(a2), a3, int32(a4)))
 }
 
-func ctest_4AB390(a1, a2 int32, a3 *int32, a4 int32) int32 {
+func ctest_4AB390(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
 	return int32(sub_4AB390(int32(a1), int32(a2), a3, int32(a4)))
 }
 
@@ -38,8 +38,8 @@ func ctest312_getAnim1307732() unsafe.Pointer {
 	return unsafe.Pointer(nox_wnd_xxx_1307732)
 }
 
-func ctest312_setAnim1307732(p unsafe.Pointer) {
-	nox_wnd_xxx_1307732 = (*nox_gui_animation)(p)
+func ctest312_setAnim1307732(p *nox_gui_animation) {
+	nox_wnd_xxx_1307732 = p
 }
 
 func ctest312_getWndBits() uint32 {

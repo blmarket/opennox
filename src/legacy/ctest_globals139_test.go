@@ -26,7 +26,7 @@ func ctest_sub_461E60(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_461E60((***uint64)(a1)))
 }
 
-func ctest_sub_4526F0(a1 int32) int32 {
+func ctest_sub_4526F0(a1 *soundHolder139) int32 {
 	return sub_4526F0(a1)
 }
 

@@ -110,7 +110,7 @@ func TestSmallLegacyFiles323(t *testing.T) {
 	defer freePlr()
 
 	g323SetBookWins(
-		wBookP,
+		(*nox_window)(wBookP),
 		uint32(uintptr(w944P)),
 		uint32(uintptr(w948P)),
 		uint32(uintptr(w952P)),
@@ -186,20 +186,20 @@ func TestSmallLegacyFiles323(t *testing.T) {
 
 	// 6. nox_xxx_bookListWndProc_45B5F0 (non-TOC and TOC branches)
 	g323SetBookState(0, 0, 0, 0, 0, 0, 0)
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 5, 0)))
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 99, 0)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 5, 0)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 99, 0)))
 	g323SetBookState(1, 0, 0, 0, 0, 0, 0)
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 8, 0)))
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 99, 0)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 8, 0)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 99, 0)))
 	// Click above list (y=5 -> v8 < 0 -> idx = -1)
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 5, (5<<16)|20)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 5, (5<<16)|20)))
 	writeState()
 	// Click valid item 0 (y=42, x=25) with warrior class (plrBuf[2251]=0)
 	plrBuf[2251] = 0
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 5, (42<<16)|25)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 5, (42<<16)|25)))
 	writeState()
 	// Release at same pos (a2=6 -> moves to page 0)
-	writeU32(uint32(g323BookListWndProc(int32(uintptr(wBookP)), 6, (42<<16)|25)))
+	writeU32(uint32(g323BookListWndProc((*nox_window)(wBookP), 6, (42<<16)|25)))
 	writeState()
 
 	// 7. nox_xxx_bookWndFn_45CC10
@@ -270,7 +270,7 @@ func TestGlobals323EdgeCases(t *testing.T) {
 	defer freeAnimSub()
 	binary.LittleEndian.PutUint32(animBuf[96:100], uint32(uintptr(unsafe.Pointer(&animSubBuf[0]))))
 	ap := uint32(uintptr(unsafe.Pointer(&animBuf[0])))
-	g323SetBookWins(w.C(), wp, wp, wp, ap, ap, 0)
+	g323SetBookWins((*nox_window)(w.C()), wp, wp, wp, ap, ap, 0)
 	defer g323SetBookWins(nil, 0, 0, 0, 0, 0, 0)
 
 	// 1. nox_xxx_bookChildWndProcMB_45B360 must not dereference nil dword_5d4594_1047516

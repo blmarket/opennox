@@ -10,6 +10,7 @@ import (
 	"github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server/mapio"
 )
 
 func TestSmallLegacyFiles306(t *testing.T) {
@@ -211,8 +212,8 @@ func TestSmallLegacyFiles306(t *testing.T) {
 		pU32[24] = 200 // maxX
 		pU32[25] = 200 // maxY
 		pU32[27] = uint32(uintptr(unsafe.Pointer(&idxArr[0])))
-		pU32[29] = 0xFFFFFFFF // enter script = -1
-		pU32[31] = 0xFFFFFFFF // exit script = -1
+		pU32[29] = 0xFFFFFFFF                  // enter script = -1
+		pU32[31] = 0xFFFFFFFF                  // exit script = -1
 		*(*uint16)(unsafe.Add(poly1, 128)) = 4 // vertex count
 		*(*byte)(unsafe.Add(poly1, 130)) = 7   // field 130
 
@@ -228,15 +229,15 @@ func TestSmallLegacyFiles306(t *testing.T) {
 		defer freePtOut()
 		ptOut[0], ptOut[1] = 50, 50
 
-		writeI32(ctest_nox_xxx_polygon_421660(&ptIn[0], 0))
-		writeI32(ctest_nox_xxx_polygon_421660(&ptIn[0], uintptr(poly1)))
-		writeI32(ctest_nox_xxx_polygon_421660(&ptOut[0], uintptr(poly1)))
+		writeI32(ctest_nox_xxx_polygon_421660((*mapio.Int2)(unsafe.Pointer(&ptIn[0])), nil))
+		writeI32(ctest_nox_xxx_polygon_421660((*mapio.Int2)(unsafe.Pointer(&ptIn[0])), (*mapio.MapPolygon)(poly1)))
+		writeI32(ctest_nox_xxx_polygon_421660((*mapio.Int2)(unsafe.Pointer(&ptOut[0])), (*mapio.MapPolygon)(poly1)))
 
 		// nox_xxx_polygonGetIdxA_421790 & nox_xxx_polygonIsPlayerInPolygon_4217B0
-		writeI32(ctest_nox_xxx_polygonGetIdxA_421790(unsafe.Pointer(&ptIn[0]), 0))
-		writeI32(ctest_nox_xxx_polygonGetIdxA_421790(unsafe.Pointer(&ptIn[0]), 1))
-		writeI32(ctest_nox_xxx_polygonGetIdxA_421790(unsafe.Pointer(&ptOut[0]), 0))
-		pRes := ctest_nox_xxx_polygonIsPlayerInPolygon_4217B0(unsafe.Pointer(&ptIn[0]), 0)
+		writeI32(ctest_nox_xxx_polygonGetIdxA_421790((*int2)(unsafe.Pointer(&ptIn[0])), 0))
+		writeI32(ctest_nox_xxx_polygonGetIdxA_421790((*int2)(unsafe.Pointer(&ptIn[0])), 1))
+		writeI32(ctest_nox_xxx_polygonGetIdxA_421790((*int2)(unsafe.Pointer(&ptOut[0])), 0))
+		pRes := ctest_nox_xxx_polygonIsPlayerInPolygon_4217B0((*int2)(unsafe.Pointer(&ptIn[0])), 0)
 		if pRes == poly1 {
 			writeU32(1)
 		} else {
@@ -247,27 +248,27 @@ func TestSmallLegacyFiles306(t *testing.T) {
 		ptEdge, freePtEdge := alloc.Make([]int32{}, 2)
 		defer freePtEdge()
 		ptEdge[0], ptEdge[1] = 102, 150
-		writeI32(ctest_sub_421880(uintptr(unsafe.Pointer(&ptEdge[0])), uintptr(poly1), 10.0))
-		writeI32(ctest_sub_421880(uintptr(unsafe.Pointer(&ptOut[0])), uintptr(poly1), 5.0))
-		if ctest_sub_421990(unsafe.Pointer(&ptEdge[0]), 10.0, 0) == poly1 {
+		writeI32(ctest_sub_421880((*mapio.Int2)(unsafe.Pointer(&ptEdge[0])), (*mapio.MapPolygon)(poly1), 10.0))
+		writeI32(ctest_sub_421880((*mapio.Int2)(unsafe.Pointer(&ptOut[0])), (*mapio.MapPolygon)(poly1), 5.0))
+		if ctest_sub_421990((*int2)(unsafe.Pointer(&ptEdge[0])), 10.0, 0) == poly1 {
 			writeU32(1)
 		} else {
 			writeU32(0)
 		}
-		if ctest_sub_421990(unsafe.Pointer(&ptOut[0]), 5.0, 1) == nil {
+		if ctest_sub_421990((*int2)(unsafe.Pointer(&ptOut[0])), 5.0, 1) == nil {
 			writeU32(1)
 		} else {
 			writeU32(0)
 		}
 
 		// sub_421F10: with enter/exit == -1 -> nil; with enter = 1 -> poly1
-		if ctest_sub_421F10(&ptIn[0], 0) == nil {
+		if ctest_sub_421F10((*mapio.Int2)(unsafe.Pointer(&ptIn[0])), 0) == nil {
 			writeU32(1)
 		} else {
 			writeU32(0)
 		}
 		pU32[29] = 1
-		if ctest_sub_421F10(&ptIn[0], 0) == poly1 {
+		if ctest_sub_421F10((*mapio.Int2)(unsafe.Pointer(&ptIn[0])), 0) == poly1 {
 			writeU32(1)
 		} else {
 			writeU32(0)
@@ -297,20 +298,20 @@ func TestSmallLegacyFiles306(t *testing.T) {
 		*(*float32)(unsafe.Pointer(&obj[76])) = 140
 		pl[2064] = 1
 		*(*uint32)(unsafe.Pointer(&pl[3664])) = 0
-		ctest_nox_xxx_questCheckSecretArea_421C70(unsafe.Pointer(&obj[0]))
+		ctest_nox_xxx_questCheckSecretArea_421C70((*nox_object_t)(unsafe.Pointer(&obj[0])))
 		writeU32(*(*uint32)(unsafe.Pointer(&pl[3664])))
 		writeU32(uint32(pl[3668]))
 		writeU32(pU32[34])
 
 		// nox_xxx_monsterPolygonEnter_421FF0
-		obj[8] = 2                                       // monster class
-		*(*int32)(unsafe.Pointer(&ud[0])) = -559023410   // 0xDEADFACE
-		ctest_nox_xxx_monsterPolygonEnter_421FF0(unsafe.Pointer(&obj[0]))
+		obj[8] = 2                                     // monster class
+		*(*int32)(unsafe.Pointer(&ud[0])) = -559023410 // 0xDEADFACE
+		ctest_nox_xxx_monsterPolygonEnter_421FF0((*nox_object_t)(unsafe.Pointer(&obj[0])))
 		writeI32(*(*int32)(unsafe.Pointer(&ud[0])))
 		// Move monster outside
 		*(*float32)(unsafe.Pointer(&obj[56])) = 50
 		*(*float32)(unsafe.Pointer(&obj[60])) = 50
-		ctest_nox_xxx_monsterPolygonEnter_421FF0(unsafe.Pointer(&obj[0]))
+		ctest_nox_xxx_monsterPolygonEnter_421FF0((*nox_object_t)(unsafe.Pointer(&obj[0])))
 		writeI32(*(*int32)(unsafe.Pointer(&ud[0])))
 	}
 

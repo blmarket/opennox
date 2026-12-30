@@ -2,7 +2,6 @@ package legacy
 
 import (
 	"math"
-	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
@@ -45,7 +44,7 @@ func nox_xxx_updateTrigger_53B1B0(a1 int32) int8 {
 		if uint8(d.Field0)&1 != 0 {
 			nox_xxx_aud_501960(int32(d.PressSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Second), intPtr(int32(d.Field4)), p, 8)
+			nox_xxx_scriptCallByEventBlock_502490(&d.Second, (*server.Object)(intPtr(int32(d.Field4))), (*server.Object)(p), 8)
 			d.Field8 = 1
 			AsObjectP(p).Field34 = delay + gameFrame()
 		}
@@ -53,7 +52,7 @@ func nox_xxx_updateTrigger_53B1B0(a1 int32) int8 {
 		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 == 0 {
 			nox_xxx_aud_501960(int32(d.ReleaseSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(a1, 0)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Third), nil, p, 9)
+			nox_xxx_scriptCallByEventBlock_502490(&d.Third, nil, (*server.Object)(p), 9)
 			st := uint8(0)
 			if d.Field0&2 != 0 {
 				st = 5
@@ -80,32 +79,32 @@ func sub_531D50(a1, a2 int32) *int32 {
 	t := intPtr(a2)
 	ud := AsObjectP(p).UpdateData
 	const from = "sub_531D50"
-	if v := pushAction(p, 60, from); v != nil {
+	if v := pushAction((*nox_object_t)(p), 60, from); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
-	if v := pushAction(p, 45, from); v != nil {
+	if v := pushAction((*nox_object_t)(p), 45, from); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
-	if v := pushAction(p, 17, from); v != nil {
+	if v := pushAction((*nox_object_t)(p), 17, from); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(t).PosVec.X))
 		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(t).PosVec.Y))
 		(*server.AIStackItem)(v).Args[2] = uintptr(uint32(a2))
 	}
-	if v := pushAction(p, 26, from); v != nil {
+	if v := pushAction((*nox_object_t)(p), 26, from); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
 	if res := sub_534710(a1); res != 0 {
 		return (*int32)(intPtr(res))
 	}
-	if v := pushAction(p, 47, from); v != nil {
+	if v := pushAction((*nox_object_t)(p), 47, from); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
-	if v := pushAction(p, 49, from); v != nil {
+	if v := pushAction((*nox_object_t)(p), 49, from); v != nil {
 		(*server.AIStackItem)(v).Args[2] = uintptr(uint32(a2))
 		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(asMonsterUpdate(ud).MonsterDef.MissileAttackRange212))
 	}
-	pushAction(p, 40, from)
-	res := pushAction(p, 7, from)
+	pushAction((*nox_object_t)(p), 40, from)
+	res := pushAction((*nox_object_t)(p), 7, from)
 	if res != nil {
 		(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(AsObjectP(t).PosVec.X))
 		(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(AsObjectP(t).PosVec.Y))

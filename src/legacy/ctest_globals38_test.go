@@ -14,8 +14,8 @@ func ctest_sub_4E82C0(a1 uint8, a2 int8, a3 int8, a4 int16) int32 {
 	return sub_4E82C0(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_mobInformOwnerHP_4EE4C0(a1 unsafe.Pointer) {
-	nox_xxx_mobInformOwnerHP_4EE4C0((*nox_object_t)(a1))
+func ctest_nox_xxx_mobInformOwnerHP_4EE4C0(a1 *nox_object_t) {
+	nox_xxx_mobInformOwnerHP_4EE4C0(a1)
 }
 
 func ctest_nox_xxx_playerResetImportantCtr_4E4F40(a1 int32) int32 {

@@ -10,14 +10,14 @@ import (
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_attribContinualReplen_4E02C0(a1 int32, a2 unsafe.Pointer) {
+func ctest_nox_xxx_attribContinualReplen_4E02C0(a1 *server.ModifierEff, a2 unsafe.Pointer) {
 	nox_xxx_attribContinualReplen_4E02C0(a1, (*uint32)(a2))
 }
 
-func ctest_sub_510320(a1 int32, a2 unsafe.Pointer) {
-	sub_510320(AsObjectP(intPtr(a1)), (*server.TradeSession)(a2))
+func ctest_sub_510320(a1 *server.Object, a2 *server.TradeSession) {
+	sub_510320(a1, a2)
 }
 
-func ctest_nox_xxx_journalEntryAdd_427490(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int16) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_journalEntryAdd_427490((*nox_playerInfo)(a1), (*int8)(a2), a3))
+func ctest_nox_xxx_journalEntryAdd_427490(a1 *nox_playerInfo, a2 unsafe.Pointer, a3 int16) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_journalEntryAdd_427490(a1, (*int8)(a2), a3))
 }

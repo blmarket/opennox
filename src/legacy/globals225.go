@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the sprites of the walls (of their variations), the items of the first weapons of
@@ -42,13 +43,12 @@ func sub_4678D0() int32 {
 	return int32(*(*uint32)(*(*unsafe.Pointer)(unsafe.Pointer(v5))))
 }
 
-func sub_46E080(a1 int32) int32 {
+func sub_46E080(a1 *server.Player) int32 {
 	// The mark of the team of the player a1 (of its code at 2060): of the flag 32 of the game, 2 and
 	// 3 for the codes at 1090128 and 1090130 (of 16 bits); else of the flag 64, 4 for the code at
 	// 1090132; else of the flag 16, 1 for the buff 30 of its drawable. 0 of none.
-	p := intPtr(a1)
 	if nox_common_gameFlags_check_40A5C0(32) {
-		v1 := AsPlayerP(p).NetCodeVal
+		v1 := a1.NetCodeVal
 		if v1 == uint32(memmap.Uint16(0x5D4594, 1090128)) {
 			return 2
 		}
@@ -56,11 +56,11 @@ func sub_46E080(a1 int32) int32 {
 			return 3
 		}
 	} else if nox_common_gameFlags_check_40A5C0(64) {
-		if AsPlayerP(p).NetCodeVal == uint32(memmap.Uint16(0x5D4594, 1090132)) {
+		if a1.NetCodeVal == uint32(memmap.Uint16(0x5D4594, 1090132)) {
 			return 4
 		}
 	} else if nox_common_gameFlags_check_40A5C0(16) {
-		if v3 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(AsPlayerP(p).NetCodeVal)); v3 != nil {
+		if v3 := nox_xxx_netSpriteByCodeDynamic_45A6F0(int(a1.NetCodeVal)); v3 != nil {
 			if nox_client_drawable_testBuff_4356C0(v3, 30) {
 				return 1
 			}

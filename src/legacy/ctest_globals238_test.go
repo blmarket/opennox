@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,14 +14,14 @@ func ctestvar_dword_5d4594_1522968() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1522968), int(unsafe.Sizeof(dword_5d4594_1522968))
 }
 
-func ctest_nox_xxx_updDrawCloud_4CE1D0(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_updDrawCloud_4CE1D0(a1 int32, a2 *client.Drawable) int32 {
 	return nox_xxx_updDrawCloud_4CE1D0(a1, a2)
 }
 
-func ctest_sub_4CE360(a1 int32, a2 int32) int32 {
+func ctest_sub_4CE360(a1 int32, a2 *client.Drawable) int32 {
 	return sub_4CE360(a1, a2)
 }
 
-func ctest_sub_4CD400(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_4CD400((*uint32)(a1), a2)
+func ctest_sub_4CD400(a1 *noxrender.Viewport, a2 *client.Drawable) int32 {
+	return sub_4CD400(a1, a2)
 }

@@ -2,11 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_enchantItemTestInventory_4DFBB0(a1 int32, a2 int8) int32 {
+func ctest_nox_xxx_enchantItemTestInventory_4DFBB0(a1 *server.Object, a2 int8) int32 {
 	return nox_xxx_enchantItemTestInventory_4DFBB0(a1, a2)
 }
 

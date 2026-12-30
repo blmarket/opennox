@@ -9,9 +9,9 @@ import (
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
-func sub_4A2560(a1 *uint32, a2 int32) int32 {
-	p1 := (*int2)(unsafe.Pointer(a1))
-	entry := (*Nox_gui_server_ent_t)(unsafe.Pointer(uintptr(uint32(a2))))
+func sub_4A2560(a1 *int2, a2 *Nox_gui_server_ent_t) int32 {
+	p1 := a1
+	entry := a2
 	v2 := float64(int32(entry.Field_11_0) - int32(p1.field_0))
 	v3 := float64(int32(entry.Field_11_2) - int32(p1.field_4))
 	if math.Sqrt(v3*v3+v2*v2) <= *memmap.PtrFloat64(0x581450, 9720) {
@@ -20,20 +20,20 @@ func sub_4A2560(a1 *uint32, a2 int32) int32 {
 	return 0
 }
 
-func sub_4A25C0(a1 *uint32, a2 *int32) int32 {
+func sub_4A25C0(a1 *int2, a2 *nox_list_item_t) int32 {
 	var v2 int32
-	for v3 := nox_common_list_getFirstSafe_425890((*nox_list_item_t)(unsafe.Pointer(a2))); v3 != nil; v3 = nox_common_list_getNextSafe_4258A0(v3) {
-		if sub_4A2560(a1, int32(uintptr(unsafe.Pointer(v3)))) != 0 {
+	for v3 := nox_common_list_getFirstSafe_425890(a2); v3 != nil; v3 = nox_common_list_getNextSafe_4258A0(v3) {
+		if sub_4A2560(a1, (*Nox_gui_server_ent_t)(unsafe.Pointer(v3))) != 0 {
 			v2++
 		}
 	}
 	return v2
 }
 
-func sub_4A2610(a1 int32, a2 *uint32, a3 *int32) int32 {
+func sub_4A2610(a1 int32, a2 *int2, a3 *nox_list_item_t) int32 {
 	dword_5d4594_1307720 = 0
-	for i := nox_common_list_getFirstSafe_425890((*nox_list_item_t)(unsafe.Pointer(a3))); i != nil; i = nox_common_list_getNextSafe_4258A0(i) {
-		if sub_4A2560(a2, int32(uintptr(unsafe.Pointer(i)))) != 0 {
+	for i := nox_common_list_getFirstSafe_425890(a3); i != nil; i = nox_common_list_getNextSafe_4258A0(i) {
+		if sub_4A2560(a2, (*Nox_gui_server_ent_t)(unsafe.Pointer(i))) != 0 {
 			v4 := uintptr(dword_5d4594_1307720)
 			*memmap.PtrUint32(0x5D4594, 1307316+4*v4) = uint32(uintptr(unsafe.Pointer(i)))
 			dword_5d4594_1307720++
@@ -45,7 +45,7 @@ func sub_4A2610(a1 int32, a2 *uint32, a3 *int32) int32 {
 		w := nox_new_window_from_file((*int8)(unsafe.Pointer(fn)), cb)
 		freeFn()
 		dword_5d4594_1307716 = uint32(uintptr(unsafe.Pointer(w)))
-		a2s := (*int2)(unsafe.Pointer(a2))
+		a2s := a2
 		var v15 [2]uint32
 		sub_4A2830(int32(uint32(a2s.field_0)+216), int32(uint32(a2s.field_4)+27), &v15[0])
 		nox_window_setPos_46A9B0(w, int(v15[0]), int(v15[1]))
@@ -82,7 +82,7 @@ func sub_4A2610(a1 int32, a2 *uint32, a3 *int32) int32 {
 				nox_sprintAddrPort_43BC80((*int8)(unsafe.Pointer(&item.AddrBuf[0])), uint16(item.Port()), &v16[0])
 			}
 			g311_swprintf_ms(&v17[0], &v16[0], int32(item.PingVal))
-			g311_wnd_call94(int32(uintptr(unsafe.Pointer(v7))), 16397, int32(uintptr(unsafe.Pointer(&v17[0]))), -1)
+			g311_wnd_call94(v7, 16397, int32(uintptr(unsafe.Pointer(&v17[0]))), -1)
 		}
 	}
 	return int32(dword_5d4594_1307716)
@@ -130,11 +130,11 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *uint32, a2 int32, a3 uint32,
 		if v5.Selection < 0 && v5.RequireSelection != 0 {
 			v5.Selection = prevSel
 		}
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, int32(uintptr(v4)), int32(v5.Selection))
+		g311_wnd_call94(draw.win, 16400, int32(uintptr(v4)), int32(v5.Selection))
 		return 1
 	case 8:
 		if (draw.style & 0x100) != 0 {
-			g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 0x4000, int32(uintptr(v4)), 0)
+			g311_wnd_call94(draw.win, 0x4000, int32(uintptr(v4)), 0)
 		}
 		return 1
 	case 10, 11:
@@ -151,43 +151,43 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *uint32, a2 int32, a3 uint32,
 		v20 := int32(0)
 		for v21 := uintptr(0); (v21 <= 0 || items[v21-1].Bottom <= visH+scrTop) && v20 != cnt; v21++ {
 			if items[v21].Bottom > v18+scrTop-int32(wy) {
-				g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16401, int32(uintptr(v4)), int32(v20))
+				g311_wnd_call94(draw.win, 16401, int32(uintptr(v4)), int32(v20))
 				return 1
 			}
 			v20++
 		}
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16401, int32(uintptr(v4)), -1)
+		g311_wnd_call94(draw.win, 16401, int32(uintptr(v4)), -1)
 		return 1
 	case 19:
 		v8 := v5.Selection
 		if v8 == -1 {
 			v5.Selection = 0
-			nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), 0, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), 0, 1)
 		} else if v8 > 0 {
 			v11 := v8 - 1
 			v5.Selection = v11
 			items := v5.rows()
 			if items[v11].Bottom < int32(v5.ScrollTop) {
-				nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), -1, 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), -1, 1)
 			}
 		}
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, int32(uintptr(v4)), int32(v5.Selection))
+		g311_wnd_call94(draw.win, 16400, int32(uintptr(v4)), int32(v5.Selection))
 		return 1
 	case 20:
 		v7 := v5.Selection
 		if v7 == -1 {
 			v5.Selection = 0
-			nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), 0, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), 0, 1)
 		} else if v7 < int32(v5.Used)-1 {
 			v9 := v7 + 1
 			v10 := int32(v5.VisibleHeight) + int32(v5.ScrollTop)
 			v5.Selection = v9
 			items := v5.rows()
 			if items[v9].Bottom > v10 {
-				nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), 1, 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), 1, 1)
 			}
 		}
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, int32(uintptr(v4)), int32(v5.Selection))
+		g311_wnd_call94(draw.win, 16400, int32(uintptr(v4)), int32(v5.Selection))
 		return 1
 	case 21:
 		switch a3 {
@@ -198,7 +198,7 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *uint32, a2 int32, a3 uint32,
 			return 1
 		case 0x1C, 0x39:
 			if a4 == 1 {
-				g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, int32(uintptr(v4)), int32(v5.Selection))
+				g311_wnd_call94(draw.win, 16400, int32(uintptr(v4)), int32(v5.Selection))
 			}
 			return 1
 		case 0xC8:
@@ -208,16 +208,16 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *uint32, a2 int32, a3 uint32,
 			v8 := v5.Selection
 			if v8 == -1 {
 				v5.Selection = 0
-				nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), 0, 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), 0, 1)
 			} else if v8 > 0 {
 				v11 := v8 - 1
 				v5.Selection = v11
 				items := v5.rows()
 				if items[v11].Bottom < int32(v5.ScrollTop) {
-					nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), -1, 1)
+					nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), -1, 1)
 				}
 			}
-			g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, int32(uintptr(v4)), int32(v5.Selection))
+			g311_wnd_call94(draw.win, 16400, int32(uintptr(v4)), int32(v5.Selection))
 			return 1
 		case 0xCB:
 			if a4 == 2 {
@@ -231,17 +231,17 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *uint32, a2 int32, a3 uint32,
 			v7 := v5.Selection
 			if v7 == -1 {
 				v5.Selection = 0
-				nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), 0, 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), 0, 1)
 			} else if v7 < int32(v5.Used)-1 {
 				v9 := v7 + 1
 				v10 := int32(v5.VisibleHeight) + int32(v5.ScrollTop)
 				v5.Selection = v9
 				items := v5.rows()
 				if items[v9].Bottom > v10 {
-					nox_xxx_wndListBox_4A2D10(int32(uintptr(v4)), 1, 1)
+					nox_xxx_wndListBox_4A2D10((*gui.Window)(v4), 1, 1)
 				}
 			}
-			g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, int32(uintptr(v4)), int32(v5.Selection))
+			g311_wnd_call94(draw.win, 16400, int32(uintptr(v4)), int32(v5.Selection))
 			return 1
 		default:
 			return 0
@@ -251,9 +251,9 @@ func nox_xxx_wndListboxProcWithoutData10_4A28E0(a1 *uint32, a2 int32, a3 uint32,
 	}
 }
 
-func nox_xxx_wndListBox_4A2D10(a1, a2, a3 int32) int32 {
-	v3 := (*listBoxState)((*gui.Window)(unsafe.Pointer(uintptr(uint32(a1)))).WidgetData)
-	v4 := int32(a2) + int32(sub_4A4800(int32(uintptr(unsafe.Pointer(v3)))))
+func nox_xxx_wndListBox_4A2D10(a1 *gui.Window, a2 int32, a3 int32) int32 {
+	v3 := (*listBoxState)(a1.WidgetData)
+	v4 := int32(a2) + int32(sub_4A4800((*gui.ScrollListBoxData)(unsafe.Pointer(v3))))
 	if v4 >= 0 {
 		v5 := int32(v3.Used)
 		if v4 >= v5 {
@@ -285,7 +285,7 @@ func nox_xxx_wndListBox_4A2D10(a1, a2, a3 int32) int32 {
 	num := sliderWin.height - thumb.height
 	sdata.scale = float32(float64(num) / float64(v7))
 	if a3 != 0 {
-		return g311_wnd_call94(int32(slider), 16394, int32(v7-int32(v3.ScrollTop)), 0)
+		return g311_wnd_call94((*nox_window)(intPtr(int32(slider))), 16394, int32(v7-int32(v3.ScrollTop)), 0)
 	}
 	return int32(uintptr(unsafe.Pointer(sdata)))
 }
@@ -326,11 +326,11 @@ func nox_xxx_wndListboxProcWithData10_4A2DE0(a1, a2 int32, a3 uint32, a4 int32) 
 			break
 		}
 		v5.toggleSelection(v10)
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16400, a1, int32(v10))
+		g311_wnd_call94(draw.win, 16400, a1, int32(v10))
 		return 1
 	case 8:
 		if (draw.style & 0x100) != 0 {
-			g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 0x4000, a1, 0)
+			g311_wnd_call94(draw.win, 0x4000, a1, 0)
 		}
 		return 1
 	case 10, 11:
@@ -348,7 +348,7 @@ func nox_xxx_wndListboxProcWithData10_4A2DE0(a1, a2 int32, a3 uint32, a4 int32) 
 		v19 := int32(0)
 		for v20 := uintptr(0); ; v20++ {
 			if v20 > 0 && items[v20-1].Bottom > visH+scrTop {
-				g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16401, a1, -1)
+				g311_wnd_call94(draw.win, 16401, a1, -1)
 				return 1
 			}
 			if v19 == cnt {
@@ -358,19 +358,19 @@ func nox_xxx_wndListboxProcWithData10_4A2DE0(a1, a2 int32, a3 uint32, a4 int32) 
 				v19++
 				continue
 			}
-			g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16401, a1, int32(v19))
+			g311_wnd_call94(draw.win, 16401, a1, int32(v19))
 			return 1
 		}
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(draw.win))), 16401, a1, -1)
+		g311_wnd_call94(draw.win, 16401, a1, -1)
 		return 1
 	case 19:
 		if v5.Up != 0 && v5.ScrollTop > 0 {
-			nox_xxx_wndListBox_4A2D10(a1, -1, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(a1)), -1, 1)
 		}
 		return 1
 	case 20:
 		if v5.Down != 0 && int32(v5.VisibleHeight)+int32(v5.ScrollTop) <= v5.TotalHeight {
-			nox_xxx_wndListBox_4A2D10(a1, 1, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(a1)), 1, 1)
 		}
 		return 1
 	case 21:
@@ -420,7 +420,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 			v38 := int32(sd.ScrollTop)
 			sd.Selection = ind
 			if v37.Bottom < v38 {
-				g311_wnd_call94(winInt, 16412, int32(ind), 0)
+				g311_wnd_call94((*nox_window)(intPtr(winInt)), 16412, int32(ind), 0)
 				return 0
 			}
 			v39 := int32(sd.VisibleHeight)
@@ -430,7 +430,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 				} else {
 					sd.ScrollTop = int16(v37.Bottom) - int16(v39)
 				}
-				nox_xxx_wndListBox_4A2D10(winInt, 0, 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), 0, 1)
 			}
 			return 0
 		case 0x4014:
@@ -501,9 +501,9 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 				}
 			}
 			if sd.ScrollTop > 0 {
-				nox_xxx_wndListBox_4A2D10(winInt, int32(-ind), 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), int32(-ind), 1)
 			}
-			nox_xxx_wndListBox_4A3A70(winInt)
+			nox_xxx_wndListBox_4A3A70((*gui.Window)(intPtr(winInt)))
 			return 1
 		case 0x401C:
 			ind := int32(a3)
@@ -517,7 +517,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 			if int32(sd.ScrollTop)+v45 >= v46 {
 				sd.ScrollTop = int16(v46 - v45)
 			}
-			nox_xxx_wndListBox_4A2D10(winInt, 0, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), 0, 1)
 			return 0
 		default:
 			return 0
@@ -554,7 +554,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 				v30 = 0
 			}
 			sd.ScrollTop = int16(v30)
-			nox_xxx_wndListBox_4A2D10(winInt, 0, 0)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), 0, 0)
 			return 0
 		case 16397:
 			v18 := int32(sd.Cursor)
@@ -569,7 +569,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 					if sd.DropOldest == 0 {
 						return 0
 					}
-					g311_wnd_call94(winInt, 16411, 1, 0)
+					g311_wnd_call94((*nox_window)(intPtr(winInt)), 16411, 1, 0)
 					for v23 := int32(sd.Used) - 1; v23 >= int32(sd.Cursor); v23-- {
 						items[v23+1] = items[v23]
 					}
@@ -579,14 +579,14 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 				if sd.DropOldest == 0 {
 					return 0
 				}
-				g311_wnd_call94(winInt, 16411, 1, 0)
+				g311_wnd_call94((*nox_window)(intPtr(winInt)), 16411, 1, 0)
 				nox_xxx_wndListBoxAddLine_4A3AC0((*uint16)(unsafe.Pointer(uintptr(a3))), a4, (*uint32)(unsafe.Pointer(win)))
 			} else {
 				nox_xxx_wndListBoxAddLine_4A3AC0((*uint16)(unsafe.Pointer(uintptr(a3))), a4, (*uint32)(unsafe.Pointer(win)))
 			}
 			if sd.AutoScroll != 0 {
 				for items[int32(sd.Cursor)-1].Bottom >= int32(sd.ScrollTop)+int32(sd.VisibleHeight) {
-					nox_xxx_wndListBox_4A2D10(winInt, 1, 1)
+					nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), 1, 1)
 				}
 			}
 			if multi {
@@ -638,7 +638,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 					sd.Selection = -1
 				}
 			}
-			nox_xxx_wndListBox_4A3A70(winInt)
+			nox_xxx_wndListBox_4A3A70((*gui.Window)(intPtr(winInt)))
 			return 0
 		case 0x400F:
 			clear(items)
@@ -653,7 +653,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 			sd.Cursor = 0
 			sd.Used = 0
 			sd.TotalHeight = 0
-			nox_xxx_wndListBox_4A2D10(winInt, 0, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), 0, 1)
 			return 0
 		default:
 			return 0
@@ -662,10 +662,10 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 	if ev == 16391 || ev == 0x4000 {
 		if uint32(a3) == sd.Up {
 			if sd.ScrollTop > 0 {
-				nox_xxx_wndListBox_4A2D10(winInt, -1, 1)
+				nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), -1, 1)
 			}
 		} else if uint32(a3) == sd.Down && int32(sd.VisibleHeight)+int32(sd.ScrollTop) <= sd.TotalHeight {
-			nox_xxx_wndListBox_4A2D10(winInt, 1, 1)
+			nox_xxx_wndListBox_4A2D10((*gui.Window)(intPtr(winInt)), 1, 1)
 		}
 		return 0
 	}
@@ -686,7 +686,7 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 			v7h := (*nox_window)(unsafe.Pointer(uintptr(sd.Up))).height
 			nox_window_setPos_46A9B0((*nox_window)(unsafe.Pointer(v11)), int(int32(a3)-int32((*nox_window)(unsafe.Pointer(v11)).width)), int(v7h))
 			th := int32((*nox_window)(unsafe.Pointer(v11)).field_100.height)
-			sub_46AB20((*uint32)(unsafe.Pointer(v11)), int32(int32((*nox_window)(unsafe.Pointer(v11)).width)), int32(int32(a4)-2*th))
+			sub_46AB20((*nox_window)(unsafe.Pointer(v11)), int32(int32((*nox_window)(unsafe.Pointer(v11)).width)), int32(int32(a4)-2*th))
 		}
 		sd.VisibleHeight = int16(a4)
 		if win.draw_data.text[0] != 0 {
@@ -712,14 +712,14 @@ func nox_xxx_wndListboxProcPre_4A30D0(win *nox_window, ev uint32, a3 uint32, a4 
 			win.draw_data.field_0 &^= 2
 		}
 		v7 := nox_xxx_wndGetID_46B0A0(win)
-		g311_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16387, int32(a3), int32(v7))
+		g311_wnd_call94(win.draw_data.win, 16387, int32(a3), int32(v7))
 		return 1
 	}
 	return 0
 }
 
-func nox_xxx_wndListBox_4A3A70(a1 int32) int32 {
-	v3 := (*listBoxState)((*gui.Window)(unsafe.Pointer(uintptr(uint32(a1)))).WidgetData)
+func nox_xxx_wndListBox_4A3A70(a1 *gui.Window) int32 {
+	v3 := (*listBoxState)(a1.WidgetData)
 	cnt := int32(v3.Used)
 	items := v3.rows()
 	v2 := int32(0)
@@ -772,31 +772,31 @@ func nox_xxx_wndListBoxAddLine_4A3AC0(a1 *uint16, a2 int32, a3 *uint32) int32 {
 	}
 	v4.Cursor++
 	v4.Used++
-	return nox_xxx_wndListBox_4A3A70(int32(uintptr(unsafe.Pointer(a3))))
+	return nox_xxx_wndListBox_4A3A70((*gui.Window)(unsafe.Pointer(a3)))
 }
 
-func nox_xxx_wndListboxInit_4A3C00(a1, a2 int32) {
+func nox_xxx_wndListboxInit_4A3C00(a1 int32, a2 *listBoxState) {
 	if a1 == 0 {
 		return
 	}
 	p1 := uintptr(uint32(a1))
 	if int8((*gui.Window)(unsafe.Pointer(p1)).Flags) >= 0 {
-		nox_xxx_wndSetDrawFn_46B340(a1, (*[0]byte)(cptr_nox_xxx_wndListboxDrawNoImage_4A3C50))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxDrawNoImage_4A3C50))
 	} else {
-		nox_xxx_wndSetDrawFn_46B340(a1, (*[0]byte)(cptr_nox_xxx_wndListboxDrawWithImage_4A3FC0))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxDrawWithImage_4A3FC0))
 	}
-	if (*listBoxState)(unsafe.Pointer(uintptr(uint32(a2)))).Multi != 0 {
-		nox_xxx_wndSetWindowProc_46B300(a1, (*[0]byte)(cptr_nox_xxx_wndListboxProcWithData10_4A2DE0))
+	if a2.Multi != 0 {
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxProcWithData10_4A2DE0))
 	} else {
-		nox_xxx_wndSetWindowProc_46B300(a1, (*[0]byte)(cptr_nox_xxx_wndListboxProcWithoutData10_4A28E0))
+		nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(a1)), (*[0]byte)(cptr_nox_xxx_wndListboxProcWithoutData10_4A28E0))
 	}
 }
 
-func g311DrawListboxItems(a1 *uint32, a2 *nox_window_data, v2 *listBoxState, xLeft, yTop, v22 int32) {
+func g311DrawListboxItems(a1 *nox_window, a2 *nox_window_data, v2 *listBoxState, xLeft, yTop, v22 int32) {
 	if uint32(a2.text_color) == 0x80000000 {
 		return
 	}
-	win := (*nox_window)(unsafe.Pointer(a1))
+	win := a1
 	scrTop := int32(v2.ScrollTop)
 	visH := int32(v2.VisibleHeight)
 	cnt := int32(v2.Used)
@@ -856,10 +856,10 @@ func g311DrawListboxItems(a1 *uint32, a2 *nox_window_data, v2 *listBoxState, xLe
 	}
 }
 
-func nox_xxx_wndListboxDrawNoImage_4A3C50(a1 *uint32, a2 int32) int32 {
-	win := (*nox_window)(unsafe.Pointer(a1))
+func nox_xxx_wndListboxDrawNoImage_4A3C50(a1 *nox_window, a2 *nox_window_data) int32 {
+	win := a1
 	v2 := (*listBoxState)(win.widget_data)
-	p2 := (*nox_window_data)(unsafe.Pointer(uintptr(uint32(a2))))
+	p2 := a2
 	v20 := uint32(p2.en_color)
 	v23 := uint32(p2.bg_color)
 	var wxu, wyu uint32
@@ -909,10 +909,10 @@ func nox_xxx_wndListboxDrawNoImage_4A3C50(a1 *uint32, a2 int32) int32 {
 	return 1
 }
 
-func nox_xxx_wndListboxDrawWithImage_4A3FC0(a1 *uint32, a2 int32) int32 {
-	win := (*nox_window)(unsafe.Pointer(a1))
+func nox_xxx_wndListboxDrawWithImage_4A3FC0(a1 *nox_window, a2 *nox_window_data) int32 {
+	win := a1
 	v3 := (*listBoxState)(win.widget_data)
-	p2 := (*nox_window_data)(unsafe.Pointer(uintptr(uint32(a2))))
+	p2 := a2
 	imgA := p2.bg_image
 	v28 := uint32(p2.en_color)
 	var wxu, wyu uint32

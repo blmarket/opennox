@@ -11,8 +11,8 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func spellSound367(id int32, phase int, target int32) {
-	nox_xxx_aud_501960(int32(nox_xxx_spellGetAud44_424800(int(id), phase)), (*nox_object_t)(intPtr(target)), 0, 0)
+func spellSound367(id int32, phase int, target *nox_object_t) {
+	nox_xxx_aud_501960(int32(nox_xxx_spellGetAud44_424800(int(id), phase)), target, 0, 0)
 }
 
 func nox_xxx_castSpellWinkORrestoreHealth_52BF20(id, owner, caster, source int32, args *int32) int32 {
@@ -36,21 +36,21 @@ func sub_52BF50(id, owner, caster, source int32, args *int32) int32 {
 	return 1
 }
 
-func nox_xxx_castPull_52BFA0(id, owner, caster, source, args, level int32) int32 {
+func nox_xxx_castPull_52BFA0(id int32, owner int32, caster *nox_object_t, source *server.Object, args int32, level int32) int32 {
 	power := -GetServer().S().Balance.Float("PullPowerCoeff") * float64(level)
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec), 600, 10, float32(power), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&source.PosVec, 600, 10, float32(power), nil, 0, 0)
 	spellSound367(id, 0, caster)
 	return 1
 }
 
-func nox_xxx_castPush_52C000(id, owner, caster, source, args, level int32) int32 {
+func nox_xxx_castPush_52C000(id int32, owner int32, caster *nox_object_t, source *server.Object, args int32, level int32) int32 {
 	power := GetServer().S().Balance.Float("PushPowerCoeff") * float64(level)
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec), 600, 10, float32(power), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&source.PosVec, 600, 10, float32(power), nil, 0, 0)
 	spellSound367(id, 0, caster)
 	return 1
 }
 
-func nox_xxx_castFumble_52C060(id, owner, caster, source int32, args *int32) int32 {
+func nox_xxx_castFumble_52C060(id int32, owner int32, caster int32, source *server.Object, args *int32) int32 {
 	if *args == 0 {
 		return 0
 	}
@@ -61,7 +61,7 @@ func nox_xxx_castFumble_52C060(id, owner, caster, source int32, args *int32) int
 			next := unsafe.Pointer(AsObjectP(item).InvNextItem)
 			kind := uint32(AsObjectP(item).ObjClass)
 			if uint32(AsObjectP(item).ObjFlags)&0x100 != 0 && (kind&0x1001000 != 0 || kind&0x2000000 != 0 && uint8(AsObjectP(item).ObjSubClass)&2 != 0) {
-				nox_xxx_invForceDropItem_4ED930(*args, (*uint32)(item))
+				nox_xxx_invForceDropItem_4ED930(*args, (*nox_object_t)(item))
 			}
 			item = next
 		}
@@ -80,27 +80,27 @@ func nox_xxx_castFumble_52C060(id, owner, caster, source int32, args *int32) int
 		}
 	} else if class&2 == 0 || sub&0x2000 == 0 {
 		nox_xxx_dropAllItems_4EDA40((*uint32)(target))
-		nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&AsObjectP(intPtr(source)).PosVec.X)), (*nox_object_t)(target), 50)
+		nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&source.PosVec.X)), (*nox_object_t)(target), 50)
 	}
-	spellSound367(id, 1, *args)
+	spellSound367(id, 1, (*nox_object_t)(intPtr(*args)))
 	return 1
 }
 
-func enchant367(target int32, buff int32, key string, power int8) {
+func enchant367(target *nox_object_t, buff int32, key string, power int8) {
 	duration := nox_float2int(float32(GetServer().S().Balance.Float(key)))
-	nox_xxx_buffApplyTo_4FF380((*nox_object_t)(intPtr(target)), buff, int16(duration), power)
+	nox_xxx_buffApplyTo_4FF380(target, buff, int16(duration), power)
 }
 
-func nox_xxx_castConfuse_52C1E0(id, owner, caster, source int32, args *int32, level int8) int32 {
+func nox_xxx_castConfuse_52C1E0(id int32, owner int32, caster *nox_object_t, source int32, args *int32, level int8) int32 {
 	if *args == 0 {
 		return 0
 	}
-	enchant367(*args, 3, "ConfuseEnchantDuration", level)
-	sub_4E7540((*nox_object_t)(intPtr(caster)), (*nox_object_t)(intPtr(*args)))
+	enchant367((*nox_object_t)(intPtr(*args)), 3, "ConfuseEnchantDuration", level)
+	sub_4E7540(caster, (*nox_object_t)(intPtr(*args)))
 	return 1
 }
 
-func nox_xxx_castStun_52C2C0(id, owner, caster, source int32, args *int32, level int8) int32 {
+func nox_xxx_castStun_52C2C0(id int32, owner int32, caster *nox_object_t, source int32, args *int32, level int8) int32 {
 	if *args == 0 {
 		return 0
 	}
@@ -108,14 +108,14 @@ func nox_xxx_castStun_52C2C0(id, owner, caster, source int32, args *int32, level
 	class := uint32(AsObjectP(p).ObjClass)
 	slow := class&2 != 0 && AsObjectP(p).Mass > 15
 	if class&4 != 0 {
-		slow = uint8(unitPlayerInfo(p).PlayerClass()) == 0
+		slow = uint8(unitPlayerInfo((*server.Object)(p)).PlayerClass()) == 0
 	}
 	buff := int32(5)
 	if slow {
 		buff = 4
 	}
-	enchant367(*args, buff, "StunEnchantDuration", level)
-	sub_4E7540((*nox_object_t)(intPtr(caster)), (*nox_object_t)(p))
+	enchant367((*nox_object_t)(intPtr(*args)), buff, "StunEnchantDuration", level)
+	sub_4E7540(caster, (*nox_object_t)(p))
 	return 1
 }
 
@@ -126,20 +126,20 @@ func glyphType367() uint32 {
 	return uint32(dword_5d4594_2487712)
 }
 
-func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args int32) int32 {
+func nox_xxx_castBurn_52C3E0(id int32, owner int32, caster int32, source int32, args *server.SpellAcceptArg) int32 {
 	glyph := glyphType367()
-	if args == 0 || source == 0 {
+	if args == nil || source == 0 {
 		return 0
 	}
 	p := intPtr(source)
-	dest := &(*server.SpellAcceptArg)(intPtr(args)).Pos
+	dest := &args.Pos
 	pos := &AsObjectP(p).PosVec
 	if uint32(AsObjectP(p).TypeInd) != glyph {
 		ray := float4{field_0: float32(AsObjectP(p).PosVec.X), field_4: float32(AsObjectP(p).PosVec.Y), field_8: float32(dest.X), field_C: float32(dest.Y)}
 		if nox_xxx_traceRay_5374B0(&ray) == 0 {
 			if uint8(AsObjectP(p).ObjClass)&4 != 0 {
 				msg := int32(2)
-				nox_xxx_netInformTextMsg_4DA0F0(unitPlayer(p), 0, &msg)
+				nox_xxx_netInformTextMsg_4DA0F0(unitPlayer((*server.Object)(p)), 0, &msg)
 			}
 			return 0
 		}
@@ -158,26 +158,26 @@ func nox_xxx_castBurn_52C3E0(id, owner, caster, source, args int32) int32 {
 	return 1
 }
 
-func nox_xxx_useShock_52C5A0(id, owner, caster, source int32, args *int32, level int32) int32 {
+func nox_xxx_useShock_52C5A0(id int32, owner int32, caster int32, source *server.Object, args *int32, level int32) int32 {
 	if *args == 0 {
 		return 0
 	}
 	glyph := glyphType367()
-	if source != 0 && uint32(AsObjectP(intPtr(source)).TypeInd) == glyph {
+	if source != nil && uint32(source.TypeInd) == glyph {
 		damage := nox_float2int(float32(GetServer().S().Balance.FloatInd("ShockTrapDamage", int(level)-1)))
 		ccall.CallVoidInt5(AsObjectP(intPtr(*args)).Damage, int(*args), int(caster), int(caster), int(damage), 9)
 	} else {
-		enchant367(*args, 22, "ShockEnchantDuration", int8(level))
+		enchant367((*nox_object_t)(intPtr(*args)), 22, "ShockEnchantDuration", int8(level))
 	}
 	return 1
 }
 
-func nox_xxx_castPoison_52C720(id, owner, caster, source int32, args *int32, level int32) int32 {
+func nox_xxx_castPoison_52C720(id int32, owner int32, caster *nox_object_t, source int32, args *int32, level int32) int32 {
 	if *args == 0 {
 		return 0
 	}
 	nox_xxx_activatePoison_4EE7E0(*args, level, level)
-	sub_4E7540((*nox_object_t)(intPtr(caster)), (*nox_object_t)(intPtr(*args)))
+	sub_4E7540(caster, (*nox_object_t)(intPtr(*args)))
 	return 1
 }
 
@@ -199,7 +199,7 @@ func nox_xxx_castCurePoison_52CDB0(id, owner, caster, source int32, args *int32,
 		sub_4FD030(*args, int16(nox_xxx_spellManaCost_4249A0(int(id), 1)))
 		return 1
 	}
-	spellSound367(id, 1, *args)
+	spellSound367(id, 1, (*nox_object_t)(intPtr(*args)))
 	return 1
 }
 
@@ -215,7 +215,7 @@ func nox_xxx_castTelekinesis_52D330(id, owner, caster, source int32, args *int32
 			nox_xxx_buffApplyTo_4FF380(obj, 24, int16(20*gameFPS()), level)
 			nox_xxx_spellCancelDurSpell_4FEB10(24, obj)
 			nox_xxx_spellCancelDurSpell_4FEB10(43, obj)
-			spellSound367(id, 1, *args)
+			spellSound367(id, 1, (*nox_object_t)(intPtr(*args)))
 		}
 	}
 	return 1
@@ -229,8 +229,8 @@ type radialPush struct {
 	callback, context    int32
 }
 
-func nox_xxx_mapPushUnitsAround_52E040(pos unsafe.Pointer, radius, inner, power float32, source *nox_object_t, callback, context int32) {
-	center := (*types.Pointf)(pos)
+func nox_xxx_mapPushUnitsAround_52E040(pos *types.Pointf, radius, inner, power float32, source *nox_object_t, callback, context int32) {
+	center := pos
 	push := radialPush{center, float32(max(radius, inner)), float32(inner), float32(power) * 10, source, callback, context}
 	extent := types.Ptf(float32(radius), float32(radius))
 	bounds := types.Rectf{Min: center.Sub(extent), Max: center.Add(extent)}
@@ -240,12 +240,12 @@ func nox_xxx_mapPushUnitsAround_52E040(pos unsafe.Pointer, radius, inner, power 
 	})
 }
 
-func nox_xxx_unitPushAroundFn_52E0E0(unit int32, args **int32) {
-	(*radialPush)(unsafe.Pointer(args)).apply(unit)
+func nox_xxx_unitPushAroundFn_52E0E0(unit int32, args *radialPush) {
+	args.apply(unit)
 }
 
 func (push radialPush) apply(unit int32) {
-	if nox_xxx_isObjectMovable_52E020(unit) == 0 {
+	if nox_xxx_isObjectMovable_52E020((*server.Object)(intPtr(unit))) == 0 {
 		return
 	}
 	p := intPtr(unit)
@@ -264,7 +264,7 @@ func (push radialPush) apply(unit int32) {
 	if d > push.inner {
 		power = float32((1 - float64((d-push.inner)/(push.radius-push.inner))) * float64(power))
 	}
-	accel := float32(float64(power) / float64(nox_xxx_objectGetMass_4E4A70(unit)))
+	accel := float32(float64(power) / float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(unit)))))
 	if push.callback != 0 {
 		ccall.CallVoidInt3(intPtr(push.callback), int(unit), int(math.Float32bits(d)), int(push.context))
 	}

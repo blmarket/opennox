@@ -66,7 +66,7 @@ func TestTimesKeysMouse(t *testing.T) {
 				a3[i] = uint8(r.Uint32())
 			}
 			a4 := []int64{0, 1, -1, 1 << 40, int64(r.Uint64())}[r.IntN(5)]
-			ret = []any{ctest_sub_452690(a3.addr(0), a4, int32(r.Uint32())), a3.clone()}
+			ret = []any{ctest_sub_452690((*soundInstance)(intPtr(a3.addr(0))), a4, int32(r.Uint32())), a3.clone()}
 		case 4:
 			cvt.set32(0, r.Uint32())
 			cvt.set32(4, r.Uint32())

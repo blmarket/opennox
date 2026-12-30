@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -11,31 +12,31 @@ import (
 // of the shops, ported to Go. They keep their C names and signatures, for the C code that calls
 // them.
 
-func sub_454A90(a1, a2 int32) int32 {
+func sub_454A90(a1 int32, a2 *gui.WindowData) int32 {
 	// Draws the window a1 of the options of the servers (of its draw data a2, as the lists of
 	// them). Of the window at 1045540 shown (of the flag 8 at 4), it shows the window at 1045544 (of
 	// its flag 8) for a string of the first one (of the event 16413 of its function, of a first
 	// char), else hides it; then it shows the window at 1045548 for a selection of the window at
 	// 1045596 (of the event 16404, not negative), else hides it.
 	drawServOptsList(a1, a2)
-	if uint8(winAt(dword_5d4594_1045540).flags)&8 != 0 {
-		v2 := intPtr(int32(callField94(winAt(dword_5d4594_1045540), 16413, 0, 0)))
+	if uint8(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045540)))).flags)&8 != 0 {
+		v2 := intPtr(int32(callField94(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045540)))), 16413, 0, 0)))
 		if v2 != nil && *(*uint16)(v2) != 0 {
-			if uint8(winAt(dword_5d4594_1045544).flags)&8 == 0 {
-				nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1045544), 1)
+			if uint8(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045544)))).flags)&8 == 0 {
+				nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045544)))), 1)
 			}
-		} else if uint8(winAt(dword_5d4594_1045544).flags)&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1045544), 0)
+		} else if uint8(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045544)))).flags)&8 != 0 {
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045544)))), 0)
 		}
 	}
-	v3 := int32(callField94(winAt(dword_5d4594_1045596), 16404, 0, 0))
-	v4 := uint8(winAt(dword_5d4594_1045548).flags)
+	v3 := int32(callField94(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045596)))), 16404, 0, 0))
+	v4 := uint8(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045548)))).flags)
 	if v3 < 0 {
 		if v4&8 != 0 {
-			nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1045548), 0)
+			nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045548)))), 0)
 		}
 	} else if v4&8 == 0 {
-		nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1045548), 1)
+		nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045548)))), 1)
 	}
 	return 1
 }
@@ -43,10 +44,10 @@ func sub_454A90(a1, a2 int32) int32 {
 // playersChild is the child id of the window of the lists of the players of the options of the
 // servers (at 1045684).
 func playersChild(id int) *nox_window {
-	return nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045684), id)
+	return nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045684)))), id)
 }
 
-func sub_456640(a1, a2 int32) int32 {
+func sub_456640(a1 int32, a2 *gui.WindowData) int32 {
 	// Draws the window a1 of the lists of the players of the options of the servers (of its draw
 	// data a2, as the lists of them; after a lookup of the team of the player, of no use). For a
 	// host (of the game flag 1, not 0x8000, nor of sub_40A740), it hides the child 10503 of the
@@ -65,17 +66,17 @@ func sub_456640(a1, a2 int32) int32 {
 		}
 	}
 	if int32(callField94(playersChild(10502), 16404, 0, 0)) < 0 {
-		nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1045688), 0)
-		nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1045692), 0)
+		nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045688)))), 0)
+		nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045692)))), 0)
 	}
 	return 1
 }
 
-func nox_xxx_inventoryDrawProc_466580(a1 *uint32) int32 {
+func nox_xxx_inventoryDrawProc_466580(a1 *nox_window) int32 {
 	// Draws the window a1 of the inventory: its image (the one at 76 for the flag at 1049868, the
 	// one at 60 otherwise) at its position, and in white, the name of the key of the inventory (35,
 	// of its first one) at 19 and 102 of it, of the font at 1063636. (Its size is read, of no use.)
-	win := (*nox_window)(unsafe.Pointer(a1))
+	win := a1
 	var px, py uint32
 	nox_client_wndGetPosition_46AA60(win, &px, &py)
 	var w, h int32
@@ -100,7 +101,7 @@ func sub_478BC0(a1 *int32) *wchar2_t {
 	// 1098456) at the point a1, and their string (at 1098600; loaded once, of the file of the shop)
 	// wrapped in the child 3806 of the window of the shop (at 1098576), of a margin of 8, of no
 	// font. Returns the result of the draw (as a pointer), or none of no string.
-	v1 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1098576), 3806)
+	v1 := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1098576)))), 3806)
 	var px, py uint32
 	nox_client_wndGetPosition_46AA60(v1, &px, &py)
 	var w, h int32

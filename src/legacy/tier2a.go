@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions that call functions ported before them (of GAME1_1.c, GAME2.c, GAME2_2.c, GAME2_3.c,
 // GAME3_3.c, GAME4.c, GAME4_1.c and GAME4_2.c), ported to Go. They keep their C names and
@@ -35,7 +38,7 @@ func sub_425550(a1, a2 *uint8, a3 int32) int32 {
 	// the 1s put.
 	var rd, wr [8]byte
 	r, w := unsafe.Pointer(&rd), unsafe.Pointer(&wr)
-	bitWriterInit(w, unsafe.Pointer(a2), bitReaderInit(r, unsafe.Pointer(a1)))
+	bitWriterInit((*bitStream)(w), unsafe.Pointer(a2), bitReaderInit((*bitStream)(r), unsafe.Pointer(a1)))
 	if a3 == 1 {
 		return 1
 	}
@@ -51,13 +54,13 @@ func sub_425550(a1, a2 *uint8, a3 int32) int32 {
 	return res
 }
 
-func sub_451F90(a1 int32) int32 {
-	si := (*soundInstance)(intPtr(a1))
+func sub_451F90(a1 *soundInstance) int32 {
+	si := a1
 	res := int32(si.Count)
 	if res > 0 {
 		for i := int32(0); i < res; i++ {
 			samples := unsafe.Slice((*uint32)(unsafe.Pointer(&si.Samples[0])), res)
-			sub_4BD660(int32(samples[i]))
+			sub_4BD660((*refCountRec)(intPtr(int32(samples[i]))))
 			samples[i] = 0
 			res = int32(si.Count)
 		}
@@ -66,12 +69,12 @@ func sub_451F90(a1 int32) int32 {
 	return int32(res)
 }
 
-func sub_452190(a1 int32) {
-	event := (*soundEvent)(intPtr(a1))
+func sub_452190(a1 *soundEvent) {
+	event := a1
 	nox_common_list_remove_425920(unsafe.Pointer(&event.Link))
 }
 
-func nox_xxx_updateSpellIcons_45DDF0(a1 int32) int32 {
+func nox_xxx_updateSpellIcons_45DDF0(a1 *quickBar) int32 {
 	var res int32
 	for i := int32(0); i < 5; i++ {
 		res = nox_xxx_updateSpellIconDir_45DE10(i, a1)
@@ -79,8 +82,8 @@ func nox_xxx_updateSpellIcons_45DDF0(a1 int32) int32 {
 	return res
 }
 
-func nox_xxx_updateSpellIconDir_45DE10(a1, a2 int32) int32 {
-	bar := (*quickBar)(intPtr(a2))
+func nox_xxx_updateSpellIconDir_45DE10(a1 int32, a2 *quickBar) int32 {
+	bar := a2
 	ent := &bar.Current[a1]
 	win := int32(bar.Icons[a1])
 	if ent.Direction&1 != 0 && ent.Spell != 0 {
@@ -89,9 +92,9 @@ func nox_xxx_updateSpellIconDir_45DE10(a1, a2 int32) int32 {
 	return sub_46AE10(win, 0)
 }
 
-func sub_486AA0(a1 *uint32, a2 int32, a3 *uint32) int32 {
+func sub_486AA0(a1 *uint32, a2 int32, a3 *AudioFormat) int32 {
 	e := (*audioBagEntry)(intPtr(sub_4866D0(a1, a2)))
-	out := (*AudioFormat)(unsafe.Pointer(a3))
+	out := a3
 	out.Format = 4
 	out.SampleRate = e.Rate
 	out.Channels = uint32(bool2int(e.Format&1 != 0) + 1)
@@ -154,17 +157,17 @@ func nox_xxx_playerObserverFindGoodSlave0_4E6280(a1 *nox_playerInfo) *nox_object
 	p := unsafe.Pointer(a1)
 	var res int32
 	if cur := int32(uint32(uintptr(unsafe.Pointer(AsPlayerP(p).CameraFollowObj)))); cur != 0 {
-		res = nox_xxx_playerObserverFindGoodSlave_4EC420(cur)
+		res = nox_xxx_playerObserverFindGoodSlave_4EC420((*server.Object)(intPtr(cur)))
 	} else {
-		res = nox_xxx_playerObserverFindGoodSlave2_4EC3E0(int32(uint32(uintptr(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))))
+		res = nox_xxx_playerObserverFindGoodSlave2_4EC3E0((*server.Object)(unsafe.Pointer(AsPlayerP(p).PlayerUnit)))
 	}
 	for res != 0 {
 		if uint32(AsObjectP(intPtr(res)).ObjFlags)&0x8020 == 0 {
 			return (*nox_object_t)(intPtr(res))
 		}
-		res = nox_xxx_playerObserverFindGoodSlave_4EC420(res)
+		res = nox_xxx_playerObserverFindGoodSlave_4EC420((*server.Object)(intPtr(res)))
 	}
-	for res = nox_xxx_playerObserverFindGoodSlave2_4EC3E0(int32(uint32(uintptr(unsafe.Pointer(AsPlayerP(p).PlayerUnit))))); res != 0; res = nox_xxx_playerObserverFindGoodSlave_4EC420(res) {
+	for res = nox_xxx_playerObserverFindGoodSlave2_4EC3E0((*server.Object)(unsafe.Pointer(AsPlayerP(p).PlayerUnit))); res != 0; res = nox_xxx_playerObserverFindGoodSlave_4EC420((*server.Object)(intPtr(res))) {
 		if uint32(AsObjectP(intPtr(res)).ObjFlags)&0x8020 == 0 {
 			break
 		}
@@ -172,12 +175,12 @@ func nox_xxx_playerObserverFindGoodSlave0_4E6280(a1 *nox_playerInfo) *nox_object
 	return (*nox_object_t)(intPtr(res))
 }
 
-func sub_4E7EC0(a1 int32, item *nox_object_t) int32 {
-	if a1 == 0 || item == nil {
+func sub_4E7EC0(a1 *server.Object, item *nox_object_t) int32 {
+	if a1 == nil || item == nil {
 		return 0
 	}
-	for it := int32(uint32(uintptr(unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem)))); it != 0; it = int32(uint32(uintptr(unsafe.Pointer(AsObjectP(intPtr(it)).InvNextItem)))) {
-		if sub_4E7DE0(it, item) != 0 {
+	for it := int32(uint32(uintptr(unsafe.Pointer(a1.InvFirstItem)))); it != 0; it = int32(uint32(uintptr(unsafe.Pointer(AsObjectP(intPtr(it)).InvNextItem)))) {
+		if sub_4E7DE0((*server.Object)(intPtr(it)), item) != 0 {
 			return 1
 		}
 	}
@@ -191,7 +194,7 @@ func nox_xxx_unitsHaveSameTeam_4EC520(a1, a2 *nox_object_t) int32 {
 	}
 	for v2 := AsObjectP(unsafe.Pointer(a1)); v2 != nil; v2 = v2.ObjOwner {
 		for v3 := AsObjectP(unsafe.Pointer(a2)); v3 != nil; v3 = v3.ObjOwner {
-			if nox_xxx_servCompareTeams_419150(int32(uintptr(unsafe.Pointer(&v2.TeamVal))), int32(uintptr(unsafe.Pointer(&v3.TeamVal)))) != 0 || v2 == v3 {
+			if nox_xxx_servCompareTeams_419150(&v2.TeamVal, &v3.TeamVal) != 0 || v2 == v3 {
 				return 1
 			}
 		}
@@ -207,10 +210,10 @@ func nox_xxx_playerCanAttack_4F9C40(a1 *nox_object_t) int32 {
 	return bool2Cint(asPlayerUpdate(ud).State != 23)
 }
 
-func sub_50A040(a1 int32) int32 {
+func sub_50A040(a1 *server.Object) int32 {
 	// The first action from the top of the stack (below the current one) that is not a
 	// condition, or 38.
-	ud := AsObjectP(intPtr(a1)).UpdateData
+	ud := a1.UpdateData
 	for i := int(int8(uint8(asMonsterUpdate(ud).AIStackInd))) - 1; i >= 0; i-- {
 		if nox_xxx_monsterActionIsCondition_50A010(int32(asMonsterUpdate(ud).AIStack[i].Action)) == 0 {
 			return int32(asMonsterUpdate(ud).AIStack[i].Action)
@@ -231,7 +234,7 @@ func sub_52E7C0(a1 int32) int32 {
 		if uint8(asMonsterUpdate(AsObjectP(p).UpdateData).StatusFlags)&0x20 != 0 {
 			return 1
 		}
-	case v1&4 != 0 && nox_xxx_unitGetOldMana_4EEC80(a1) != 0:
+	case v1&4 != 0 && nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(a1))) != 0:
 		return 1
 	}
 	return 0

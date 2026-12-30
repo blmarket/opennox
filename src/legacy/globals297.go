@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -112,8 +113,8 @@ func c297Call42BCE0(pkt *nox_packet_t, tag string, val uint8) {
 	sub_42BCE0(pkt, &cs[0], int8(val))
 }
 
-func sub_42ADA0(a1 int32, a2 int32, a3 int16, a4 *uint32) *uint16 {
-	r := (*gameReport)(intPtr(a1))
+func sub_42ADA0(a1 *gameReport, a2 int32, a3 int16, a4 *uint32) *uint16 {
+	r := a1
 	var v118 nox_packet_t
 	c297Push42C8B0(&v118, "MXPL", r.MaxPlayers)
 	c297Push42C8B0(&v118, "IDNO", r.ID)
@@ -396,13 +397,13 @@ func sub_438370() int32 {
 }
 
 func sub_438480() int32 {
-	nox_xxx_wndSetProc_46B2C0(int32(nox_wol_wnd_gameList_815012), (*[0]byte)(cptr_sub_439050))
-	nox_xxx_wndSetWindowProc_46B300(int32(nox_wol_wnd_gameList_815012), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_815016), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_815020), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_815024), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_815028), (*[0]byte)(cptr_sub_438EF0))
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_815032), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), (*[0]byte)(cptr_sub_439050))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(nox_wol_wnd_gameList_815012))), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815016))), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815020))), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815024))), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815028))), (*[0]byte)(cptr_sub_438EF0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_815032))), (*[0]byte)(cptr_sub_438EF0))
 	gl := (*nox_window)(u32Ptr(uint32(nox_wol_wnd_gameList_815012)))
 	for _, w := range []uint32{
 		dword_5d4594_815016, dword_5d4594_815020, dword_5d4594_815024,
@@ -421,14 +422,14 @@ func sub_438480() int32 {
 		dword_5d4594_815028, dword_5d4594_815032,
 	}
 	for _, w := range wins {
-		c297_call94(w, 16408, int32(uintptr(glData.field_7)), 0)
+		c297_call94((*nox_window)(intPtr(int32(w))), 16408, int32(uintptr(glData.field_7)), 0)
 	}
 	for _, w := range wins {
-		c297_call94(w, 16409, int32(uintptr(glData.field_8)), 0)
+		c297_call94((*nox_window)(intPtr(int32(w))), 16409, int32(uintptr(glData.field_8)), 0)
 	}
 	var ret int32
 	for _, w := range wins {
-		ret = c297_call94(w, 16410, int32(uintptr(glData.field_9)), 0)
+		ret = c297_call94((*nox_window)(intPtr(int32(w))), 16410, int32(uintptr(glData.field_9)), 0)
 	}
 	return ret
 }
@@ -444,14 +445,14 @@ func sub_438EF0(a1 *uint32, a2 int32, a3 uint32, a4 int32) int32 {
 			nox_wol_wnd_gameList_815012, dword_5d4594_815016, dword_5d4594_815020,
 			dword_5d4594_815024, dword_5d4594_815028, dword_5d4594_815032,
 		} {
-			c297_call94(w, 16391, arg, 0)
+			c297_call94((*nox_window)(intPtr(int32(w))), 16391, arg, 0)
 		}
 		return 0
 	}
 	return nox_xxx_wndListboxProcWithoutData10_4A28E0(a1, a2, a3, a4)
 }
 
-func sub_439050(a1 int32, a2 uint32, a3 *int32, a4 uint32) int32 {
+func sub_439050(a1 *nox_window, a2 uint32, a3 *int32, a4 uint32) int32 {
 	wins := []uint32{
 		dword_5d4594_815016, dword_5d4594_815020, dword_5d4594_815024,
 		dword_5d4594_815028, dword_5d4594_815032,
@@ -461,22 +462,22 @@ func sub_439050(a1 int32, a2 uint32, a3 *int32, a4 uint32) int32 {
 			v7 := nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a3)))
 			if v7 >= 10038 && v7 <= 10042 {
 				for _, w := range wins {
-					c297_call94(w, 16403, int32(a4), 0)
+					c297_call94((*nox_window)(intPtr(int32(w))), 16403, int32(a4), 0)
 				}
 				if uint32(a4) < uint32(nox_wol_server_result_cnt_815088) {
 					pos := nox_client_getMousePos_4309F0()
 					dword_5d4594_814624 = unsafe.Pointer(sub_4A04C0(int32(a4)))
-					nox_client_gui_serverInfoBlockCheckExp_439370((*int2)(unsafe.Pointer(&pos)), int32(uintptr(dword_5d4594_814624)))
+					nox_client_gui_serverInfoBlockCheckExp_439370((*int2)(unsafe.Pointer(&pos)), (*Nox_gui_server_ent_t)(dword_5d4594_814624))
 				}
 			}
 		} else if a2 == 16403 || a2 == 16412 {
 			for _, w := range wins {
-				c297_call94(w, int32(a2), int32(uintptr(unsafe.Pointer(a3))), 0)
+				c297_call94((*nox_window)(intPtr(int32(w))), int32(a2), int32(uintptr(unsafe.Pointer(a3))), 0)
 			}
 		}
 	} else if a2 >= 0x400E {
 		for _, w := range wins {
-			c297_call94(w, int32(a2), int32(uintptr(unsafe.Pointer(a3))), int32(a4))
+			c297_call94((*nox_window)(intPtr(int32(w))), int32(a2), int32(uintptr(unsafe.Pointer(a3))), int32(a4))
 		}
 	} else {
 		switch a2 {
@@ -487,24 +488,24 @@ func sub_439050(a1 int32, a2 uint32, a3 *int32, a4 uint32) int32 {
 			if unsafe.Pointer(a3) == unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(gl, 10043)) ||
 				unsafe.Pointer(a3) == unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(gl, 10044)) {
 				for _, w := range wins {
-					c297_call94(w, 0x4000, int32(uintptr(unsafe.Pointer(a3))), 0)
+					c297_call94((*nox_window)(intPtr(int32(w))), 0x4000, int32(uintptr(unsafe.Pointer(a3))), 0)
 				}
 			}
 		case 0x4009:
-			v4 := (*nox_window)(intPtr(a1)).widget_data
-			nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(intPtr(a1)), 0x4009, uint32(uintptr(unsafe.Pointer(a3))), int32(a4))
-			v5 := sub_4A4800(int32(uintptr(v4)))
+			v4 := a1.widget_data
+			nox_xxx_wndListboxProcPre_4A30D0(a1, 0x4009, uint32(uintptr(unsafe.Pointer(a3))), int32(a4))
+			v5 := sub_4A4800((*gui.ScrollListBoxData)(v4))
 			for _, w := range wins {
-				c297_call94(w, 16412, v5, 0)
+				c297_call94((*nox_window)(intPtr(int32(w))), 16412, v5, 0)
 			}
 		}
 	}
-	return nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(intPtr(a1)), a2, uint32(uintptr(unsafe.Pointer(a3))), int32(a4))
+	return nox_xxx_wndListboxProcPre_4A30D0(a1, a2, uint32(uintptr(unsafe.Pointer(a3))), int32(a4))
 }
 
-func sub_439D00(a1 *int32, a2 int32, a3 uint32, a4 int32) int32 {
+func sub_439D00(a1 *nox_window, a2 int32, a3 uint32, a4 int32) int32 {
 	if a2 == 5 {
-		if nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a1))) == 10020 && nox_game_createOrJoin_815048 == 1 {
+		if nox_xxx_wndGetID_46B0A0(a1) == 10020 && nox_game_createOrJoin_815048 == 1 {
 			sub_439D90(uint32(uint16(a3)), a3>>16)
 			return 1
 		}
@@ -516,7 +517,7 @@ func sub_439D00(a1 *int32, a2 int32, a3 uint32, a4 int32) int32 {
 	if a3 != 1 {
 		if a3 != 28 && a3 == 57 {
 			mpos := nox_client_getMousePos_4309F0()
-			c297_call93(unsafe.Pointer(a1), 5, int32(uint32(mpos.x)|(uint32(mpos.y)<<16)), 0)
+			c297_call93(a1, 5, int32(uint32(mpos.x)|(uint32(mpos.y)<<16)), 0)
 		}
 		return 0
 	}

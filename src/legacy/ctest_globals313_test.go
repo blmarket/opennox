@@ -1,6 +1,6 @@
 package legacy
 
-func ctest_4AD5D0(a1, a2 int32, a3 *int32, a4 int32) int32 {
+func ctest_4AD5D0(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
 	return int32(nox_xxx_windowServerOptionsGeneralProc_4AD5D0(int32(a1), int32(a2), a3, int32(a4)))
 }
 

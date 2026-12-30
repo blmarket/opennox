@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the kinds of objects (units, crowns, game balls, pixies, glyphs), ported to Go.
@@ -31,11 +32,11 @@ func nox_xxx_isUnit_4E5B50(a1p *nox_object_t) int32 {
 	return 1
 }
 
-func sub_4EF6F0(a1 int32) int32 {
+func sub_4EF6F0(a1 *server.Object) int32 {
 	// The count of the glyphs of the inventory of the unit.
 	id := typeID(1568268, internCStr("Glyph"))
 	var n int32
-	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
+	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(i))) {
 		if uint32(AsObjectP(intPtr(i)).TypeInd) == id {
 			n++
 		}
@@ -44,8 +45,8 @@ func sub_4EF6F0(a1 int32) int32 {
 }
 
 // hasChild is whether the object has a child (at 516, of 512) of the type id.
-func hasChild(a1 int32, id uint32) int32 {
-	for p := AsObjectP(intPtr(a1)).Field129; p != nil; p = p.Field128 {
+func hasChild(a1 *server.Object, id uint32) int32 {
+	for p := a1.Field129; p != nil; p = p.Field128 {
 		if uint32(p.TypeInd) == id {
 			return 1
 		}
@@ -53,11 +54,11 @@ func hasChild(a1 int32, id uint32) int32 {
 	return 0
 }
 
-func nox_xxx_unitIsCrown_4E7BE0(a1 int32) int32 {
+func nox_xxx_unitIsCrown_4E7BE0(a1 *server.Object) int32 {
 	return hasChild(a1, typeID(1567716, internCStr("Crown")))
 }
 
-func nox_xxx_unitIsGameball_4E7C30(a1 int32) int32 {
+func nox_xxx_unitIsGameball_4E7C30(a1 *server.Object) int32 {
 	return hasChild(a1, typeID(1567720, internCStr("GameBall")))
 }
 

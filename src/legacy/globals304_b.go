@@ -8,6 +8,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
@@ -302,7 +303,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			x1 := int32(binary.LittleEndian.Uint16(msg[5:]))
 			y1 := int32(binary.LittleEndian.Uint16(msg[7:]))
 			dr := nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1200844)), int(x0+(x1-x0)/2), int(y0+(y1-y0)/2))
-			fx := drawableEffectBytes(unsafe.Pointer(dr))
+			fx := drawableEffectBytes((*client.Drawable)(unsafe.Pointer(dr)))
 			fx[0] = 0
 			binary.LittleEndian.PutUint32(fx[5:], binary.LittleEndian.Uint32(msg[1:]))
 			binary.LittleEndian.PutUint32(fx[9:], binary.LittleEndian.Uint32(msg[5:]))
@@ -328,7 +329,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 		switch {
 		case subOp >= 1 && subOp <= 7:
 			if nox_client_isConnected_43C700() != 0 {
-				nox_xxx_clientAddRayEffect_49C160(int32(uintptr(dp)))
+				nox_xxx_clientAddRayEffect_49C160((*rayEffectPacket293)(dp))
 			}
 			return 7, true
 		case subOp >= 8 && subOp <= 14:
@@ -362,7 +363,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 
 	case 0xA0: // MSG_FX_TURN_UNDEAD
 		if nox_client_isConnected_43C700() != 0 {
-			nox_xxx_fxDrawTurnUndead_499880((*int16)(unsafe.Pointer(&unsafe.Slice((*byte)(dp), 5)[1])))
+			nox_xxx_fxDrawTurnUndead_499880((*point16_293)(unsafe.Pointer(&unsafe.Slice((*byte)(dp), 5)[1])))
 		}
 		return 5, true
 
@@ -405,7 +406,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				v323 := int8(g304b_rand(6, 12, 4957))
 				v318 := g304b_rand(-20, 20, 4961)
 				v224 := g304b_rand(-20, 20, 4960)
-				sub_499490(int32(memmap.Int32(0x5D4594, 1200848)), (*uint16)(unsafe.Pointer(&msg[1])), v224, v318, v323, 0)
+				sub_499490(int32(memmap.Int32(0x5D4594, 1200848)), (*orbEndpoints)(unsafe.Pointer(&msg[1])), v224, v318, v323, 0)
 			}
 		}
 		return 11, true
@@ -415,14 +416,14 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 		defer freePos()
 		rem := int(end - uintptr(dp))
 		buf := unsafe.Slice((*byte)(dp), rem)
-		n := nox_xxx_netCliProcUpdateStream_494A60((*uint8)(unsafe.Pointer(&buf[1])), a1, (*uint32)(unsafe.Pointer(pos)))
+		n := nox_xxx_netCliProcUpdateStream_494A60((*uint8)(unsafe.Pointer(&buf[1])), a1, pos)
 		off := int(n) + 1
 		if off >= rem {
 			return 0, true
 		}
 		var v5 int32
 		for {
-			v5 = int32(uintptr(unsafe.Pointer(nox_xxx_netCliUpdateStream2_494C30((*uint8)(unsafe.Pointer(&buf[off])), a1, (*int32)(unsafe.Pointer(pos))))))
+			v5 = int32(uintptr(unsafe.Pointer(nox_xxx_netCliUpdateStream2_494C30((*uint8)(unsafe.Pointer(&buf[off])), a1, pos))))
 			if v5 <= 0 {
 				break
 			}
@@ -506,7 +507,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				}
 				if v363 && !nox_common_gameFlags_check_40A5C0(4096) {
 					for j := nox_common_playerInfoGetFirst_416EA0(); j != nil; j = nox_common_playerInfoGetNext_416EE0(j) {
-						nox_xxx_cliPlayerRespawn_417680(int32(uintptr(unsafe.Pointer(j))), -1)
+						nox_xxx_cliPlayerRespawn_417680((*server.Player)(unsafe.Pointer(j)), -1)
 					}
 				}
 				if !nox_common_gameFlags_check_40A5C0(0x20000) && nox_xxx_gameGetPlayState_4356B0() == 3 {
@@ -612,7 +613,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				v22 := unsafe.Pointer(v5)
 				nox_xxx_spriteSetActiveMB_45A990_drawable(int32(uintptr(v22)))
 				v328 := float32(16 * int32(msg[3]) / 10)
-				nox_xxx_spriteChangeIntensity_484D70_light_intensity(int32(uintptr(unsafe.Pointer(&AsDrawableP(v22).LightFlags))), float32(v328))
+				nox_xxx_spriteChangeIntensity_484D70_light_intensity((*spriteLight)(unsafe.Pointer(&AsDrawableP(v22).LightFlags)), float32(v328))
 				nox_xxx_spriteSetFrameMB_45AB80(int32(uintptr(unsafe.Pointer(v5))), int32(8*int32(msg[3])/50))
 				if AsDrawableP(v22).AnimFrameSlave == 8 {
 					AsDrawableP(v22).AnimFrameSlave = 7
@@ -635,10 +636,10 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				v26 := unsafe.Pointer(v5)
 				if msg[3] != 0 {
 					AsDrawableP(v26).ObjClass = object.Class(uint32(AsDrawableP(v26).ObjClass) | 0x80000)
-					nox_xxx_spriteChangeIntensity_484D70_light_intensity(int32(uintptr(unsafe.Pointer(&AsDrawableP(v26).LightFlags))), float32(41.958))
+					nox_xxx_spriteChangeIntensity_484D70_light_intensity((*spriteLight)(unsafe.Pointer(&AsDrawableP(v26).LightFlags)), float32(41.958))
 				} else {
 					AsDrawableP(v26).ObjClass = object.Class(uint32(AsDrawableP(v26).ObjClass) & 0xFFF7FFFF)
-					nox_xxx_spriteChangeIntensity_484D70_light_intensity(int32(uintptr(unsafe.Pointer(&AsDrawableP(v26).LightFlags))), 0)
+					nox_xxx_spriteChangeIntensity_484D70_light_intensity((*spriteLight)(unsafe.Pointer(&AsDrawableP(v26).LightFlags)), 0)
 				}
 				nox_xxx_spriteSetFrameMB_45AB80(int32(uintptr(unsafe.Pointer(v5))), int32(msg[3]))
 				AsDrawableP(v26).Field_72 = gameFrame()
@@ -731,7 +732,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 					p272 := unsafe.Pointer(v272)
 					sub_418800((*uint16)(p272), &v386[0], 0)
 					sub_418830(int32(uintptr(p272)), int32(binary.LittleEndian.Uint32(msg[6:])))
-					nox_xxx_netChangeTeamID_419090(int32(uintptr(p272)), int32(binary.LittleEndian.Uint32(msg[10:])))
+					nox_xxx_netChangeTeamID_419090((*server.Team)(p272), int32(binary.LittleEndian.Uint32(msg[10:])))
 					asTeamP(p272).ColorInd = server.TeamColor(msg[16])
 					sub_457230(&v386[0])
 					if (msg[14] & 1) != 0 {
@@ -741,7 +742,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 								nox_xxx_createAtImpl_4191D0(uint8(uint8(asTeamP(p272).IDVal)), unsafe.Pointer(v273), 1, int32(nox_player_netCode_85319C), 1)
 								return int32(2*int(msg[15]) + 18), true
 							}
-							sub_419900(int32(uintptr(p272)), int32(uintptr(unsafe.Pointer(v273))), int16(nox_player_netCode_85319C))
+							sub_419900(int32(uintptr(p272)), (*server.ObjectTeam)(unsafe.Pointer(v273)), int16(nox_player_netCode_85319C))
 						}
 					}
 				}
@@ -788,7 +789,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				if v278 != nil {
 					v279 := nox_xxx_getTeamByID_418AB0(int(binary.LittleEndian.Uint32(msg[2:])))
 					if v279 != nil {
-						if sub_4196D0(unsafe.Pointer(v278), unsafe.Pointer(v279), int32(binary.LittleEndian.Uint16(msg[6:])), 0) != 0 {
+						if sub_4196D0(unsafe.Pointer(v278), (*server.Team)(unsafe.Pointer(v279)), int32(binary.LittleEndian.Uint16(msg[6:])), 0) != 0 {
 							sub_4571A0(int32(binary.LittleEndian.Uint16(msg[6:])), int32(uint8(asTeamP(unsafe.Pointer(v279)).IDVal)))
 						}
 					}
@@ -838,7 +839,7 @@ func cdecodePartB(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			if nox_client_isConnected_43C700() != 0 {
 				v5 := nox_xxx_getTeamByID_418AB0(int(binary.LittleEndian.Uint32(msg[2:])))
 				if v5 != nil {
-					nox_xxx_netChangeTeamID_419090(int32(uintptr(unsafe.Pointer(v5))), int32(binary.LittleEndian.Uint32(msg[6:])))
+					nox_xxx_netChangeTeamID_419090((*server.Team)(unsafe.Pointer(v5)), int32(binary.LittleEndian.Uint32(msg[6:])))
 				}
 			}
 			return 10, true

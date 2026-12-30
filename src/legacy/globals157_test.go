@@ -68,7 +68,7 @@ func TestRespawnsHostMonsters(t *testing.T) {
 			mems := testMems{obj, old, mods, data}
 			// (Its result is the old head of the list, of a respawn added: the new head.)
 			before := respawnList.u32(0)
-			p := ctest_nox_xxx_respawnAdd_4EC5E0(obj.ptr(0))
+			p := ctest_nox_xxx_respawnAdd_4EC5E0((*nox_object_t)(obj.ptr(0)))
 			var rs any = "none"
 			if head := respawnList.u32(0); head != before {
 				mems = append(mems, cmemAt(unsafe.Pointer(uintptr(head)), 60))

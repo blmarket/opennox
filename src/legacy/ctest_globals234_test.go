@@ -18,18 +18,18 @@ func ctestvar_dword_5d4594_1046932() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1046932), int(unsafe.Sizeof(dword_5d4594_1046932))
 }
 
-func ctest_sub_438E30(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_438E30((*uint32)(a1), a2)
+func ctest_sub_438E30(a1 *nox_window, a2 int32) int32 {
+	return sub_438E30(a1, a2)
 }
 
-func ctest_sub_4625D0(a1 unsafe.Pointer) int32 {
-	return sub_4625D0((*uint32)(a1))
+func ctest_sub_4625D0(a1 *nox_window) int32 {
+	return sub_4625D0(a1)
 }
 
-func ctest_sub_48C9F0(a1 unsafe.Pointer) int32 {
-	return sub_48C9F0((*int32)(a1))
+func ctest_sub_48C9F0(a1 *nox_window) int32 {
+	return sub_48C9F0(a1)
 }
 
-func ctest_nox_xxx_bookDrawIconFn_45CB30(a1 unsafe.Pointer) int32 {
-	return nox_xxx_bookDrawIconFn_45CB30((*uint32)(a1))
+func ctest_nox_xxx_bookDrawIconFn_45CB30(a1 *nox_window) int32 {
+	return nox_xxx_bookDrawIconFn_45CB30(a1)
 }

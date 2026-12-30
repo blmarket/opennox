@@ -142,7 +142,7 @@ func Sub_4CFDF0(a1 int) {
 func Nox_xxx_playerMapTracksObj_4173D0(a1 int, a2 *server.Object) int {
 	return int(nox_xxx_playerMapTracksObj_4173D0(int32(a1), asObjectC(a2)))
 }
-func Sub_519710(a1 unsafe.Pointer) int {
+func Sub_519710(a1 *server.PlayerUpdateData) int {
 	return int(sub_519710(a1))
 }
 func Nox_xxx_updateUnits_51B100_D() {
@@ -247,10 +247,10 @@ func Sub_57B140() bool {
 func Sub_57B0A0() {
 	sub_57B0A0()
 }
-func Sub_4DF120(a1 unsafe.Pointer) {
+func Sub_4DF120(a1 *server.Wall) {
 	sub_4DF120(a1)
 }
-func Sub_4DF180(a1 unsafe.Pointer) {
+func Sub_4DF180(a1 *server.Wall) {
 	sub_4DF180(a1)
 }
 func Nox_xxx_netUpdateObjectSpecial_527E50(a1 *server.Object, a2 *server.Object) {

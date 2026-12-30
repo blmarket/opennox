@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/stretchr/testify/require"
 )
 
@@ -173,11 +174,11 @@ func TestGame3To5Lists(t *testing.T) {
 		ms = append(ms, m)
 		v := newCmem(t, 52)
 		v.set32(48, 0xEE)
-		require.Equal(t, v.addr(0), ctest_nox_xxx_voteAddMB_506AD0(v.ptr(0)))
+		require.Equal(t, v.addr(0), ctest_nox_xxx_voteAddMB_506AD0((*nox_vote_t)(v.ptr(0))))
 		vs = append(vs, v)
 		s := newCmem(t, 12)
 		s.set32(8, 0xEE)
-		require.Equal(t, s.addr(0), ctest_sub_50E110(s.ptr(0)))
+		require.Equal(t, s.addr(0), ctest_sub_50E110((*nox_spawn_t)(s.ptr(0))))
 		ss = append(ss, s)
 	}
 	all := append(append(append(testMems{}, ms...), vs...), ss...)
@@ -193,7 +194,7 @@ func TestGame3To5Misc(t *testing.T) {
 	require.Equal(t, []uint32{0, 0}, []uint32{px.u32(0), py.u32(0)})
 	w.set32(16, 0xFFFFFFF0)
 	w.set32(20, 30)
-	require.Equal(t, int32(0), ctest_nox_gui_getWindowOffs_46AA20(w.ptr(0), px.ptr(0), py.ptr(0)))
+	require.Equal(t, int32(0), ctest_nox_gui_getWindowOffs_46AA20((*nox_window)(w.ptr(0)), px.ptr(0), py.ptr(0)))
 	require.Equal(t, []uint32{0xFFFFFFF0, 30}, []uint32{px.u32(0), py.u32(0)})
 
 	strs := cvar(ctestvar_dword_5d4594_1599628()).restored(t)
@@ -228,7 +229,7 @@ func TestGame3To5Misc(t *testing.T) {
 			d.set32(108, id)
 			d.set32(432, 5)
 			a2.set32(0, 4+v)
-			ctest_nox_xxx_spriteScanForShield_4B81E0(d.addr(0), a2.addr(0))
+			ctest_nox_xxx_spriteScanForShield_4B81E0((*client.Drawable)(intPtr(d.addr(0))), a2.addr(0))
 			res = append(res, shield.u32(0))
 		}
 	}
@@ -274,7 +275,7 @@ func TestGame3To5Misc(t *testing.T) {
 	res = append(res, b2.clone())
 
 	maps := cvar(ctestvar_nox_common_maplist()).restored(t)
-	ctest_nox_common_list_clear_425760(maps.ptr(0))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(maps.ptr(0)))
 	require.Nil(t, ctest_nox_common_maplist_first_4D09B0())
 	it := newCmem(t, 12)
 	ctest_sub_425900(maps.ptr(0), it.ptr(0))

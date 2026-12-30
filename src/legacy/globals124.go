@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of the frees of the subs of the duration spells (of their lists at 104 and 108, and the
 // flag 4 of the data of their objects at 72), ported to Go. They keep their C names and signatures,
@@ -13,20 +16,20 @@ type durSpellUseData124 struct {
 
 var _ = [1]struct{}{}[96-unsafe.Offsetof(durSpellUseData124{}.Flags)]
 
-func sub_530100(a1 *uint32) int8 {
+func sub_530100(a1 *server.DurSpell) int8 {
 	// Frees the subs of the duration spell a1 (of the lists at 108 and 104, of the nexts at 116),
 	// and clears the flag 4 of the data (at 96 of the one at 736) of its object at 72. Its result is
 	// the low byte of the flags, or 0.
-	sp := asDurSpell(unsafe.Pointer(a1))
+	sp := a1
 	for it := sp.Sub108; it != nil; {
 		next := it.Next
-		sub_4FE980(unsafe.Pointer(it))
+		sub_4FE980(it)
 		it = next
 	}
 	sp.Sub108 = nil
 	for it := sp.Sub104; it != nil; {
 		next := it.Next
-		sub_4FE980(unsafe.Pointer(it))
+		sub_4FE980(it)
 		it = next
 	}
 	sp.Sub104 = nil

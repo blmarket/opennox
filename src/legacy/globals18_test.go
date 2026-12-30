@@ -171,7 +171,7 @@ func TestDecayTime(t *testing.T) {
 		if n > 0 && r.IntN(3) == 0 {
 			o = objs[r.IntN(n)]
 		}
-		ctest_nox_xxx_unitSetDecayTime_511660(o.ptr(0), int32(r.IntN(60)))
+		ctest_nox_xxx_unitSetDecayTime_511660((*nox_object_t)(o.ptr(0)), int32(r.IntN(60)))
 		res = append(res, listOrder(list.u32(0), objs, 468))
 		for _, m := range objs {
 			res = append(res, m.u32(16), m.u32(136))

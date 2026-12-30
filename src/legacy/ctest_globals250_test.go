@@ -52,8 +52,8 @@ func ctest_nox_xxx_mapValidateMB_4CF470(a1 unsafe.Pointer, a2 int32) int32 {
 	return nox_xxx_mapValidateMB_4CF470((*int8)(a1), a2)
 }
 
-func ctest_sub_41A000(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_41A000((*int8)(a1), (*nox_savegame_xxx)(a2))
+func ctest_sub_41A000(a1 unsafe.Pointer, a2 *nox_savegame_xxx) int32 {
+	return sub_41A000((*int8)(a1), a2)
 }
 
 func ctest_sub_41C780(a1 int32) int32 {

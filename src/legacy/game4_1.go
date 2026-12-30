@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of GAME4_1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -20,13 +23,13 @@ func nox_xxx_monsterActionIsCondition_50A010(a1 int32) int32 {
 	return bool2Cint(a1 > 39)
 }
 
-func nox_xxx_mobActionGet_50A020(a1 int32) int32 {
+func nox_xxx_mobActionGet_50A020(a1 *server.Object) int32 {
 	return int32(monsterAction(a1))
 }
 
-func nox_xxx_monsterIsActionScheduled_50A090(a1, a2 int32) int32 {
+func nox_xxx_monsterIsActionScheduled_50A090(a1 *server.Object, a2 int32) int32 {
 	// Whether an action below the current one in the stack is a2.
-	ud := AsObjectP(intPtr(a1)).UpdateData
+	ud := a1.UpdateData
 	for i := int(int8(uint8(asMonsterUpdate(ud).AIStackInd))) - 1; i >= 0; i-- {
 		if asMonsterUpdate(ud).AIStack[i].Action == uint32(a2) {
 			return 1
@@ -35,12 +38,12 @@ func nox_xxx_monsterIsActionScheduled_50A090(a1, a2 int32) int32 {
 	return 0
 }
 
-func sub_511CB0(a1 *uint32, a2 int32) int32 {
+func sub_511CB0(a1 *legacyChain, a2 int32) int32 {
 	// The same as sub_4ECDE0.
 	return sub_4ECDE0(a1, a2)
 }
 
-func sub_511CE0(a1 *uint32, a2 int32) int32 {
+func sub_511CE0(a1 *legacyChain, a2 int32) int32 {
 	// The same as sub_4ECE10.
 	return sub_4ECE10(a1, a2)
 }

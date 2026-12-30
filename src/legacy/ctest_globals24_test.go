@@ -114,8 +114,8 @@ func ctest_sub_489DC0() {
 	sub_489DC0()
 }
 
-func ctest_sub_46AD20(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32) {
-	sub_46AD20((*uint32)(a1), a2, a3, a4)
+func ctest_sub_46AD20(a1 *nox_window, a2 int32, a3 int32, a4 int32) {
+	sub_46AD20(a1, a2, a3, a4)
 }
 
 func ctest_sub_460D50() int32 {

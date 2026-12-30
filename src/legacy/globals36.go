@@ -12,8 +12,8 @@ import (
 
 // itemMods are the bytes (at 4) of the 4 modifiers of the item (at 692), of 0xFF for none, and
 // whether it has any.
-func itemMods(item unsafe.Pointer) ([]byte, bool) {
-	mods := (*server.ModifierInitData)(AsObjectP(item).InitData)
+func itemMods(item *server.Object) ([]byte, bool) {
+	mods := (*server.ModifierInitData)(item.InitData)
 	b := []byte{0xFF, 0xFF, 0xFF, 0xFF}
 	has := false
 	for i, m := range mods.Modifiers {
@@ -26,8 +26,8 @@ func itemMods(item unsafe.Pointer) ([]byte, bool) {
 }
 
 // holderCode is the code of the holder of the item (at 492), of the bit 0x8000 for a player.
-func holderCode(item unsafe.Pointer) uint16 {
-	h := AsObjectP(item).InvHolder
+func holderCode(item *server.Object) uint16 {
+	h := item.InvHolder
 	code := uint16(h.NetCode)
 	if uint8(h.ObjClass)&4 != 0 {
 		code |= 0x8000
@@ -50,8 +50,8 @@ func sub_4D82F0(a1 int32, a2 *uint32) *uint32 {
 	default:
 		return a2
 	}
-	mods, has := itemMods(p)
-	b := pkt([]byte{op}, holderCode(p), eq)
+	mods, has := itemMods((*server.Object)(p))
+	b := pkt([]byte{op}, holderCode((*server.Object)(p)), eq)
 	if has {
 		b[0] = opMods
 		b = append(b, mods...)
@@ -60,7 +60,7 @@ func sub_4D82F0(a1 int32, a2 *uint32) *uint32 {
 }
 
 func nox_xxx_netReportEquip_4D8540(a1 int32, a2 *uint32, a3 int32) *uint32 {
-	netSend(a1, pkt([]byte{96}, unitCode(unsafe.Pointer(a2))), 0, true)
+	netSend(a1, pkt([]byte{96}, unitCode((*nox_object_t)(unsafe.Pointer(a2)))), 0, true)
 	if a3 == 0 {
 		return nil
 	}
@@ -86,7 +86,7 @@ func nox_xxx_netReportDequip_4D84C0(a1 int32, object *nox_object_t) int32 {
 
 func nox_xxx_netReportAcquireCreature_4D91A0(a1 int32, a2p *nox_object_t) int32 {
 	p := unsafe.Pointer(a2p)
-	b := pkt([]byte{108}, unitCode(p), AsObjectP(p).TypeInd)
+	b := pkt([]byte{108}, unitCode((*nox_object_t)(p)), AsObjectP(p).TypeInd)
 	if nox_common_gameFlags_check_40A5C0(0x8000000) {
 		b[4] |= 0x80
 	}
@@ -96,7 +96,7 @@ func nox_xxx_netReportAcquireCreature_4D91A0(a1 int32, a2p *nox_object_t) int32 
 
 func nox_xxx_netMonitorCreature_4D9250(a1, a2 int32) int32 {
 	p := intPtr(a2)
-	netSend(a1, pkt([]byte{0xDB}, unitCode(p), AsObjectP(p).TypeInd), 1, true)
+	netSend(a1, pkt([]byte{0xDB}, unitCode((*nox_object_t)(p)), AsObjectP(p).TypeInd), 1, true)
 	return nox_xxx_netReportTotalHealth_4D85C0(a1, (*uint32)(p))
 }
 
@@ -108,7 +108,7 @@ func manaMsg(a1, a2 int32, op byte, total bool) int32 {
 	if uint8(AsObjectP(p).ObjClass)&4 == 0 || ud != nil && uint8(asPlayerUpdate(ud).Player.PlayerClass()) == 0 {
 		return a2
 	}
-	b := pkt([]byte{op}, unitCode(p))
+	b := pkt([]byte{op}, unitCode((*nox_object_t)(p)))
 	b = pkt(b, asPlayerUpdate(ud).ManaCur)
 	if total {
 		b = pkt(b, asPlayerUpdate(ud).ManaMax)
@@ -129,14 +129,14 @@ func nox_xxx_netReportPickup_4D8A60(a1 int32, item *nox_object_t) int32 {
 	if uint32(AsObjectP(p).ObjClass)&0x13001000 != 0 {
 		return nox_xxx_netReportModifiablePickup_4D8AD0(a1, item)
 	}
-	netSend(a1, pkt([]byte{75}, unitCode(p), AsObjectP(p).TypeInd), 0, true)
+	netSend(a1, pkt([]byte{75}, unitCode((*nox_object_t)(p)), AsObjectP(p).TypeInd), 0, true)
 	return nox_xxx_itemReportHealth_4D87A0(a1, item)
 }
 
 func nox_xxx_netReportModifiablePickup_4D8AD0(a1 int32, item *nox_object_t) int32 {
 	p := unsafe.Pointer(item)
-	mods, _ := itemMods(p)
-	netSend(a1, append(pkt([]byte{76}, unitCode(p), AsObjectP(p).TypeInd), mods...), 0, true)
+	mods, _ := itemMods((*server.Object)(p))
+	netSend(a1, append(pkt([]byte{76}, unitCode((*nox_object_t)(p)), AsObjectP(p).TypeInd), mods...), 0, true)
 	return nox_xxx_itemReportHealth_4D87A0(a1, item)
 }
 

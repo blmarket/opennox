@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server/mapio"
 )
 
 // Functions that set tiles and edges of the map (with variations at random) for the map
@@ -95,10 +96,10 @@ type subtileNode struct {
 	Next    *subtileNode
 }
 
-func sub_543E60(a1, a2 int32) int32 {
+func sub_543E60(a1 *subtileNode, a2 int32) int32 {
 	// Sets the variation of the subtile a1 to one of the edge in the direction a2 (of the table at
 	// 0x587000+282736), unless there is none.
-	p := (*subtileNode)(intPtr(a1))
+	p := a1
 	i := a2 + 12*sub_411490(int32(p.Edge), int32(p.EdgeVar))
 	e := memmap.Uint32(0x587000, uintptr(282736+4*int(i)))
 	if e == 255 {
@@ -110,11 +111,11 @@ func sub_543E60(a1, a2 int32) int32 {
 	return 1
 }
 
-func nox_xxx_tile_543C50(a1 *uint32, a2, a3, a4, a5, a6 int32) int32 {
+func nox_xxx_tile_543C50(a1 *subtileNode, a2, a3, a4, a5, a6 int32) int32 {
 	// Updates the subtiles (by 16) of the tile a1 with the subtile (a2, a3, a4, a5): removes the
 	// last one for none (255), else adds it, or with a6 sets the variations of the ones of the same
 	// edge and merges them.
-	a := (*subtileNode)(unsafe.Pointer(a1))
+	a := a1
 	newSubtile := func(v int32) *subtileNode {
 		return (*subtileNode)(unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a2, a3, a4, v)))
 	}
@@ -124,7 +125,7 @@ func nox_xxx_tile_543C50(a1 *uint32, a2, a3, a4, a5, a6 int32) int32 {
 			for i := last.Next; i != nil; i = i.Next {
 				prev, last = last, i
 			}
-			nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(last))
+			nox_xxx_tileFreeTileOne_4221E0((*mapio.Tile)(unsafe.Pointer(last)))
 			prev.Next = nil
 		}
 		return 1
@@ -154,7 +155,7 @@ func nox_xxx_tile_543C50(a1 *uint32, a2, a3, a4, a5, a6 int32) int32 {
 	p := a
 	for {
 		p = p.Next
-		if same(p) && sub_543E60(int32(uintptr(unsafe.Pointer(p))), a5) != 0 {
+		if same(p) && sub_543E60(p, a5) != 0 {
 			found = true
 		}
 		if p.Next == nil {
@@ -173,10 +174,10 @@ func nox_xxx_tile_543C50(a1 *uint32, a2, a3, a4, a5, a6 int32) int32 {
 			if same(t) {
 				for j := t; j.Next != nil; {
 					s := j.Next
-					if same(s) && sub_543E60(int32(uintptr(unsafe.Pointer(t))), sub_411490(int32(s.Edge), int32(s.EdgeVar))) != 0 {
+					if same(s) && sub_543E60(t, sub_411490(int32(s.Edge), int32(s.EdgeVar))) != 0 {
 						removed = true
 						j.Next = s.Next
-						nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(s))
+						nox_xxx_tileFreeTileOne_4221E0((*mapio.Tile)(unsafe.Pointer(s)))
 					} else {
 						j = s
 					}
@@ -193,10 +194,10 @@ func nox_xxx_tile_543C50(a1 *uint32, a2, a3, a4, a5, a6 int32) int32 {
 	return 1
 }
 
-func sub_51DA70(a1, a2, a3, a4, a5 int32) int32 {
+func sub_51DA70(a1 int32, a2 int32, a3 *tilePlacement, a4 int32, a5 int32) int32 {
 	// Sets the tile (a4 = 1) or the edge (a4 = 2) of the cell (a1, a2) of the grid to the one of a3
 	// (none for 0), with its variation by its place (from the one at 12 and 16 of a3).
-	t := (*tilePlacement)(intPtr(a3))
+	t := a3
 	var img, vari int32
 	switch {
 	case t == nil:
@@ -255,7 +256,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 int32) int32 {
 		if t != nil {
 			v1, v2 = int32(t.Field24), int32(t.Field28)
 		}
-		return nox_xxx_tile_543C50((*uint32)(unsafe.Pointer(imgPtr)), img, vari, v1, v2, a5)
+		return nox_xxx_tile_543C50((*subtileNode)(unsafe.Pointer(imgPtr)), img, vari, v1, v2, a5)
 	}
 	if *imgPtr == img && *varPtr == vari {
 		return 0
@@ -263,7 +264,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 int32) int32 {
 	*imgPtr = img
 	*varPtr = vari
 	if img == 255 {
-		nox_xxx_tileFreeTile_422200(int32(uintptr(unsafe.Pointer(imgPtr))))
+		nox_xxx_tileFreeTile_422200((*mapio.Tile)(unsafe.Pointer(imgPtr)))
 	}
 	if t != nil {
 		cell.field_0 |= flag
@@ -273,7 +274,7 @@ func sub_51DA70(a1, a2, a3, a4, a5 int32) int32 {
 	return 1
 }
 
-func sub_543BC0(a1, a2, a3, a4, a5, a6 int32) {
+func sub_543BC0(a1 int32, a2 int32, a3 int32, a4 int32, a5 *tilePlacement, a6 int32) {
 	// Sets the tile or the edge (by the flags a3) of the cell (a1, a2) to a5 (with a6 at 28), unless
 	// it is at the border, or it has the tile or the edge a4.
 	if a1 <= 0 || a1 >= 127 || a2 <= 0 || a2 >= 127 {
@@ -288,8 +289,8 @@ func sub_543BC0(a1, a2, a3, a4, a5, a6 int32) {
 		return
 	}
 	if a3&1 == 0 || a4 != cell.field_1 {
-		if a5 != 0 {
-			(*tilePlacement)(intPtr(a5)).Field28 = uint32(a6)
+		if a5 != nil {
+			a5.Field28 = uint32(a6)
 			sub_51DA70(a1, a2, a5, a3, 1)
 		}
 	}

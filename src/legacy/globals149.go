@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of the codes of the dynamic units of the packets, and the dialogs of the scripts,
 // ported to Go. They keep their C names and signatures, for the C code that calls them.
@@ -29,7 +32,7 @@ func nox_xxx_script_forcedialog_548CD0(a1p, a2p *nox_object_t) {
 		return
 	}
 	if v3 := int32(uint32(asMonsterUpdate(ud).DialogStartFunc)); v3 != -1 && int32(uint32(asMonsterUpdate(ud).DialogEndFunc)) != -1 {
-		nox_script_callByIndex_507310(int(v3), a1, a2)
+		nox_script_callByIndex_507310(int(v3), (*server.Object)(a1), (*server.Object)(a2))
 	}
 }
 
@@ -56,5 +59,5 @@ func nox_xxx_scriptDialog_548D30(a1p *nox_object_t, a2 int8) {
 	} else {
 		pd.DialogResult = 0
 	}
-	nox_script_callByIndex_507310(int(pd.DialogEndFunc), a1, unsafe.Pointer(v5))
+	nox_script_callByIndex_507310(int(pd.DialogEndFunc), (*server.Object)(a1), (*server.Object)(unsafe.Pointer(v5)))
 }

@@ -18,18 +18,18 @@ func ctest_nox_xxx_mapGenEdge_543EB0(a1 int32, a2 int32) int32 {
 	return nox_xxx_mapGenEdge_543EB0(a1, a2)
 }
 
-func ctest_sub_543E60(a1 int32, a2 int32) int32 {
+func ctest_sub_543E60(a1 *subtileNode, a2 int32) int32 {
 	return sub_543E60(a1, a2)
 }
 
-func ctest_nox_xxx_tile_543C50(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32) int32 {
-	return nox_xxx_tile_543C50((*uint32)(a1), a2, a3, a4, a5, a6)
+func ctest_nox_xxx_tile_543C50(a1 *subtileNode, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32) int32 {
+	return nox_xxx_tile_543C50(a1, a2, a3, a4, a5, a6)
 }
 
-func ctest_sub_51DA70(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
+func ctest_sub_51DA70(a1 int32, a2 int32, a3 *tilePlacement, a4 int32, a5 int32) int32 {
 	return sub_51DA70(a1, a2, a3, a4, a5)
 }
 
-func ctest_sub_543BC0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32) {
+func ctest_sub_543BC0(a1 int32, a2 int32, a3 int32, a4 int32, a5 *tilePlacement, a6 int32) {
 	sub_543BC0(a1, a2, a3, a4, a5, a6)
 }

@@ -77,7 +77,7 @@ func TestListboxRowsAndEvents(t *testing.T) {
 		rows[i].Color = uint32(100 + i)
 	}
 	event := func(ev, arg uint32) int32 {
-		return ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(win), ev, arg, 0)
+		return ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(win)), ev, arg, 0)
 	}
 	if uint32(event(0x4016, 2)) != uint32(uintptr(unsafe.Pointer(&rows[2].Text[0]))) || event(0x4016, 3) != 0 {
 		t.Fatal("text address")

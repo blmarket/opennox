@@ -54,7 +54,7 @@ func TestNetCodeCacheEviction(t *testing.T) {
 	require.Equal(t, objs[16].addr(0), lookup(17))
 	require.Equal(t, objs[0].addr(0), lookup(1))
 
-	ctest_sub_4ECFA0(objs[16].ptr(0))
+	ctest_sub_4ECFA0((*nox_object_t)(objs[16].ptr(0)))
 	require.Zero(t, lookup(17))
 	require.Equal(t, entry(14), add(objs[1].addr(0)))
 	require.Equal(t, objs[1].addr(0), lookup(2))

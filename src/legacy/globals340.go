@@ -124,7 +124,7 @@ func nox_xxx_playerRemoveSpawnedStuff_4E5AD0(a1p *nox_object_t) {
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 		v1 := uint8(asPlayerUpdate(AsObjectP(p1).UpdateData).Player.PlayerClass())
 		if v1 == 1 {
-			sub_4E5F40(a1)
+			sub_4E5F40((*nox_object_t)(intPtr(a1)))
 		} else if v1 == 2 {
 			sub_4E5FC0(a1)
 		}
@@ -139,13 +139,13 @@ func nox_xxx_playerRemoveSpawnedStuff_4E5AD0(a1p *nox_object_t) {
 	}
 }
 
-func sub_4E5F40(a1 int32) int32 {
+func sub_4E5F40(a1 *nox_object_t) int32 {
 	if memmap.Uint32(0x5D4594, 1565600) == 0 {
 		cs, freeCs := alloc.CString("Glyph")
 		*memmap.PtrUint32(0x5D4594, 1565600) = objectTypeIndByIDC((*int8)(unsafe.Pointer(cs)))
 		freeCs()
 	}
-	p1 := (*nox_object_t)(intPtr(a1))
+	p1 := a1
 	glyphID := memmap.Uint32(0x5D4594, 1565600)
 	res := nox_server_getFirstObject_4DA790()
 	for i := res; res != nil; i = res {
@@ -165,8 +165,8 @@ func sub_4E5FC0(a1 int32) {
 		pv1 := unsafe.Pointer(v1)
 		v2 := uintptr(unsafe.Pointer(AsObjectP(pv1).Field128))
 		if nox_xxx_creatureIsMonitored_500CC0((*nox_object_t)(p1), (*nox_object_t)(pv1)) != 0 {
-			for v3 := nox_xxx_inventoryGetFirst_4E7980(int32(v1)); v3 != 0; {
-				v4 := nox_xxx_inventoryGetNext_4E7990(v3)
+			for v3 := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(int32(v1)))); v3 != 0; {
+				v4 := nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(v3)))
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(v3)))
 				v3 = v4
 			}
@@ -201,7 +201,7 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *nox_playerInfo) {
 			sub_4F3400(int32(uintptr(unsafe.Pointer(AsPlayerP(p).PlayerUnit))), int32(uintptr(v3)), 1)
 		}
 	}
-	if noxflags.HasGame(49152) && sub_509D80(int32(uintptr(p))) == 0 {
+	if noxflags.HasGame(49152) && sub_509D80((*server.Player)(p)) == 0 {
 		sub_509C30(pl)
 	}
 	if noxflags.HasGame(4096) {
@@ -214,8 +214,8 @@ func nox_xxx_playerLeaveObserver_0_4E6AA0(pl *nox_playerInfo) {
 	}
 }
 
-func nox_xxx_spawnSomeBarrel_4E7470(a1, a2 int32) {
-	v2 := cGoString(nox_xxx_getUnitName_4E39D0((*nox_object_t)(intPtr(a1))))
+func nox_xxx_spawnSomeBarrel_4E7470(a1 *nox_object_t, a2 *float2) {
+	v2 := cGoString(nox_xxx_getUnitName_4E39D0(a1))
 	off := uintptr(203080)
 	if !strings.HasPrefix(v2, "Barrel") {
 		off = 203240
@@ -242,7 +242,7 @@ func nox_xxx_spawnSomeBarrel_4E7470(a1, a2 int32) {
 		for i := int32(0); i < int32(memmap.Uint32(0x587000, entryOff+4)); i++ {
 			v12 := nox_xxx_newObjectByTypeID_4E3810((*int8)(unsafe.Pointer(uintptr(memmap.Uint32(0x587000, entryOff)))))
 			if v12 != nil {
-				sub_4ED970(35.0, (*float2)(intPtr(a2)), a3)
+				sub_4ED970(35.0, a2, a3)
 				nox_xxx_createAt_4DAA50((*nox_object_t)(unsafe.Pointer(v12)), nil, a3.field_0, a3.field_4)
 			}
 		}
@@ -283,7 +283,7 @@ func nox_xxx_collidePlayer_4E8460(a1, a2 int32) {
 			if a2 != 0 {
 				v4 := int32(nox_float2int(float32(float32(s.Balance.Float("BerserkerDamage")))))
 				if uint32(AsObjectP(p2).ObjClass)&0x400000 == 0 {
-					sub_4E86E0(a1, (*float32)(p2))
+					sub_4E86E0((*server.Object)(intPtr(a1)), (*float32)(p2))
 				}
 				v5 := nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(p1))
 				g340_call_v5(uint32(uint32(uintptr(AsObjectP(p2).Damage))), a2, int32(uintptr(unsafe.Pointer(v5))), a1, int32(v4), 2)

@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,30 +14,30 @@ func ctestfn_sub_4CE340() unsafe.Pointer {
 	return cptr_sub_4CE340
 }
 
-func ctest_nox_xxx_updDrawAddRndSpark_4CDFA0(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
+func ctest_nox_xxx_updDrawAddRndSpark_4CDFA0(a1 *client.Drawable, a2 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_updDrawAddRndSpark_4CDFA0(a1, (*uint32)(a2)))
 }
 
-func ctest_sub_4CE200(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
+func ctest_sub_4CE200(a1 int32, a2 *client.Drawable, a3 int32, a4 int32) int32 {
 	return sub_4CE200(a1, a2, a3, a4)
 }
 
-func ctest_sub_4CD450(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_4CD450((*uint32)(a1), a2)
+func ctest_sub_4CD450(a1 *noxrender.Viewport, a2 *client.Drawable) int32 {
+	return sub_4CD450(a1, a2)
 }
 
-func ctest_sub_4CD690(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_4CD690((*uint32)(a1), a2)
+func ctest_sub_4CD690(a1 *noxrender.Viewport, a2 *client.Drawable) int32 {
+	return sub_4CD690(a1, a2)
 }
 
-func ctest_sub_4CD150(a1 int32, a2 unsafe.Pointer, a3 int32, a4 int32) {
-	sub_4CD150(a1, (*uint32)(a2), a3, a4)
+func ctest_sub_4CD150(a1 int32, a2 *noxrender.Viewport, a3 *client.Drawable, a4 int32) {
+	sub_4CD150(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_updDrawDBall_4CDF80(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_updDrawDBall_4CDF80(a1 int32, a2 *client.Drawable) int32 {
 	return nox_xxx_updDrawDBall_4CDF80(a1, a2)
 }
 
-func ctest_sub_4CE0A0(a1 int32, a2 int32) int32 {
+func ctest_sub_4CE0A0(a1 int32, a2 *client.Drawable) int32 {
 	return sub_4CE0A0(a1, a2)
 }

@@ -2,19 +2,22 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_netReportPlayerStatus_417630(a1 unsafe.Pointer) int32 {
-	return nox_xxx_netReportPlayerStatus_417630((*nox_playerInfo)(a1))
+func ctest_nox_xxx_netReportPlayerStatus_417630(a1 *nox_playerInfo) int32 {
+	return nox_xxx_netReportPlayerStatus_417630(a1)
 }
 
-func ctest_nox_xxx_netChangeTeamID_419090(a1 int32, a2 int32) {
+func ctest_nox_xxx_netChangeTeamID_419090(a1 *server.Team, a2 int32) {
 	nox_xxx_netChangeTeamID_419090(a1, a2)
 }
 
-func ctest_nox_xxx_netSendRewardNotify_4FAD50(a1 int32, a2 int32, a3 int32, a4 int8) int32 {
+func ctest_nox_xxx_netSendRewardNotify_4FAD50(a1 int32, a2 int32, a3 *server.Object, a4 int8) int32 {
 	return nox_xxx_netSendRewardNotify_4FAD50(a1, a2, a3, a4)
 }
 
@@ -26,15 +29,15 @@ func ctest_nox_xxx_sendSummonCancelFX_523760(a1 int16) int32 {
 	return nox_xxx_sendSummonCancelFX_523760(a1)
 }
 
-func ctest_nox_xxx_netObjectOutOfSight_528A60(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netObjectOutOfSight_528A60(a1, (*uint32)(a2))
+func ctest_nox_xxx_netObjectOutOfSight_528A60(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netObjectOutOfSight_528A60(a1, a2)
 }
 
-func ctest_nox_xxx_netObjectInShadows_528A90(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netObjectInShadows_528A90(a1, (*uint32)(a2))
+func ctest_nox_xxx_netObjectInShadows_528A90(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netObjectInShadows_528A90(a1, a2)
 }
 
-func ctest_nox_xxx_netNotifyPlayerDied_54DF00(a1 int32) {
+func ctest_nox_xxx_netNotifyPlayerDied_54DF00(a1 *server.Object) {
 	nox_xxx_netNotifyPlayerDied_54DF00(a1)
 }
 

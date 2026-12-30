@@ -18,6 +18,6 @@ func ctest_nox_xxx_readNPCVoiceSet_52AD10(a1 int32) uint32 {
 	return nox_xxx_readNPCVoiceSet_52AD10(a1)
 }
 
-func ctest_sub_4E39F0_obj_db(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_4E39F0_obj_db((*nox_object_t)(a1)))
+func ctest_sub_4E39F0_obj_db(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_4E39F0_obj_db(a1))
 }

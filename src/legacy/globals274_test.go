@@ -13,6 +13,7 @@ import (
 	"github.com/opennox/libs/spell"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -167,7 +168,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		clear(cmemAt(memmap.PtrOff(0x5D4594, 2516388), 40).restored(t))
 
 		freeProtList := func() {
-			ctest_prot_freeList(head.u32(0))
+			ctest_prot_freeList((*nox_protection_t)(intPtr(int32(head.u32(0)))))
 			head.set32(0, 0)
 			tail.set32(0, 0)
 			cnt.set16(0, 0)
@@ -186,7 +187,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		k := key.u32(0)
 		calcSum := ^k
 		found := map[uint32]uint32{}
-		keys, vals := ctest_prot_walk(head.u32(0))
+		keys, vals := ctest_prot_walk((*nox_protection_t)(intPtr(int32(head.u32(0)))))
 		for i := range keys {
 			calcSum ^= keys[i]
 			calcSum ^= vals[i]
@@ -207,7 +208,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		rFloat := ctest_nox_xxx_protectionCreateStructForFloat_56F480(657757300, 3.25)
 		require.Equal(t, int32(1), rFloat)
 		require.Equal(t, uint16(1), cnt.u16(0))
-		keys, vals = ctest_prot_walk(head.u32(0))
+		keys, vals = ctest_prot_walk((*nox_protection_t)(intPtr(int32(head.u32(0)))))
 		require.Len(t, keys, 1)
 		res = append(res, "s56F480", rFloat, cnt.u16(0),
 			keys[0]^0x13579BDF,
@@ -230,7 +231,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		newKey := key.u32(0)
 		calcSum = ^newKey
 		decoded := map[uint32]uint32{}
-		keys, vals = ctest_prot_walk(head.u32(0))
+		keys, vals = ctest_prot_walk((*nox_protection_t)(intPtr(int32(head.u32(0)))))
 		for i := range keys {
 			calcSum ^= keys[i]
 			calcSum ^= vals[i]
@@ -305,35 +306,35 @@ func TestGame5_2Remaining(t *testing.T) {
 
 		// Mode header match
 		makeToks("arena")
-		res = append(res, "s57A620_mode_eq", ctest_sub_57A620(1, toks.ptr(0), int32(a3.addr(0)), 0x80), g2523764.u32(0))
-		res = append(res, "s57A620_mode_ne", ctest_sub_57A620(1, toks.ptr(0), int32(a3.addr(0)), 0x20), g2523764.u32(0))
+		res = append(res, "s57A620_mode_eq", ctest_sub_57A620(1, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), g2523764.u32(0))
+		res = append(res, "s57A620_mode_ne", ctest_sub_57A620(1, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x20), g2523764.u32(0))
 
 		// Set armor off / on
 		makeToks("set", "armor", "StreetShirt", "off")
-		res = append(res, "s57A620_armor_off", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80), a3.u32(48))
+		res = append(res, "s57A620_armor_off", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), a3.u32(48))
 		makeToks("set", "armor", "StreetShirt", "on")
-		res = append(res, "s57A620_armor_on", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80), a3.u32(48))
+		res = append(res, "s57A620_armor_on", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), a3.u32(48))
 
 		// Set weapon off / on
 		makeToks("set", "weapon", "Bow", "off")
-		res = append(res, "s57A620_weap_off", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80), a3.u32(44))
+		res = append(res, "s57A620_weap_off", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), a3.u32(44))
 		makeToks("set", "weapon", "Bow", "on")
-		res = append(res, "s57A620_weap_on", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80), a3.u32(44))
+		res = append(res, "s57A620_weap_on", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), a3.u32(44))
 		makeToks("set", "weapon", "WarHammer", "off")
-		res = append(res, "s57A620_weap2_off", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80), a3.u32(44))
+		res = append(res, "s57A620_weap2_off", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), a3.u32(44))
 
 		// Set spell off
 		makeToks("set", "spell", "SPELL_FIREBALL", "off")
-		res = append(res, "s57A620_spell_off", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80), a3.u32(24), a3.u32(28))
+		res = append(res, "s57A620_spell_off", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80), a3.u32(24), a3.u32(28))
 
 		// Unknown command / bad arg count / game flag off
 		makeToks("set", "bogus", "x", "off")
-		res = append(res, "s57A620_bogus", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80))
+		res = append(res, "s57A620_bogus", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80))
 		makeToks("set", "armor", "StreetShirt")
-		res = append(res, "s57A620_badcnt", ctest_sub_57A620(3, toks.ptr(0), int32(a3.addr(0)), 0x80))
+		res = append(res, "s57A620_badcnt", ctest_sub_57A620(3, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80))
 		noxflags.UnsetGame(noxflags.GameFlag(1))
 		makeToks("set", "armor", "StreetShirt", "off")
-		res = append(res, "s57A620_noflag1", ctest_sub_57A620(4, toks.ptr(0), int32(a3.addr(0)), 0x80))
+		res = append(res, "s57A620_noflag1", ctest_sub_57A620(4, toks.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), 0x80))
 		noxflags.SetGame(noxflags.GameFlag(1))
 
 		// 7. sub_57A4D0 direct tests (quoted & unquoted + unmatched append to list)
@@ -346,16 +347,16 @@ func TestGame5_2Remaining(t *testing.T) {
 		initListHead(listHead)
 		lineBuf := newCmem(t, 512)
 		putUTF16Z(lineBuf, 0, `set weapon "Bow" off`)
-		ctest_sub_57A4D0(lineBuf.ptr(0), int32(a3.addr(0)), int32(listHead.addr(0)), 0x80)
+		ctest_sub_57A4D0(lineBuf.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), (*nox_list_item_t)(intPtr(int32(listHead.addr(0)))), 0x80)
 		putUTF16Z(lineBuf, 0, `unmatched custom line`)
-		ctest_sub_57A4D0(lineBuf.ptr(0), int32(a3.addr(0)), int32(listHead.addr(0)), 0x80)
+		ctest_sub_57A4D0(lineBuf.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), (*nox_list_item_t)(intPtr(int32(listHead.addr(0)))), 0x80)
 		var listItems []string
-		for _, it := range ctest_list_items_ptr(listHead.ptr(0)) {
+		for _, it := range ctest_list_items_ptr((*nox_list_item_t)(listHead.ptr(0))) {
 			m := cmemAt(it, 524)
 			listItems = append(listItems, getUTF16Z(m, 12))
 		}
 		res = append(res, "s57A4D0", a3.u32(44), listItems)
-		ctest_sub_57ADF0_ptr(listHead.ptr(0))
+		ctest_sub_57ADF0_ptr((*nox_list_item_t)(listHead.ptr(0)))
 
 		// File-based tests for sub_57A3F0, sub_57A1E0, sub_57A950, sub_57AAA0
 		oldWd, err := os.Getwd()
@@ -375,7 +376,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		// 6. sub_57A3F0: missing file vs existing file
 		missingPath := newCmem(t, 32)
 		copy(missingPath, "maps\\testmap\\nope.rul\x00")
-		res = append(res, "s57A3F0_miss", ctest_sub_57A3F0(missingPath.ptr(0), int32(a3.addr(0)), 0, 0x80), g2523764.u32(0))
+		res = append(res, "s57A3F0_miss", ctest_sub_57A3F0(missingPath.ptr(0), (*server.Settings2)(intPtr(int32(a3.addr(0)))), nil, 0x80), g2523764.u32(0))
 
 		// 5. sub_57A1E0: a4=3 (user.rul exists), a4=4 with internet.rul, a5&0x40
 		mapRec := newCmem(t, 64)
@@ -383,9 +384,9 @@ func TestGame5_2Remaining(t *testing.T) {
 		mapRec.set16(52, 0x80)
 		g2650652.set32(0, 1)
 		initListHead(listHead)
-		r57A1E0 := ctest_sub_57A1E0(mapRec.ptr(0), nil, listHead.ptr(0), 7, 0x80)
+		r57A1E0 := ctest_sub_57A1E0((*server.Settings2)(mapRec.ptr(0)), nil, listHead.ptr(0), 7, 0x80)
 		var kept []string
-		for _, it := range ctest_list_items_ptr(listHead.ptr(0)) {
+		for _, it := range ctest_list_items_ptr((*nox_list_item_t)(listHead.ptr(0))) {
 			m := cmemAt(it, 524)
 			kept = append(kept, getUTF16Z(m, 12))
 		}
@@ -396,7 +397,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		customMissing := newCmem(t, 16)
 		copy(customMissing, "missing.rul\x00")
 		g2650652.set32(0, 0)
-		r57A1E0Fb := ctest_sub_57A1E0(mapRec.ptr(0), customMissing.ptr(0), nil, 3, 0xC0)
+		r57A1E0Fb := ctest_sub_57A1E0((*server.Settings2)(mapRec.ptr(0)), customMissing.ptr(0), nil, 3, 0xC0)
 		res = append(res, "s57A1E0_fb", r57A1E0Fb, mapRec.u32(44), mapRec.u32(48))
 
 		// 10. sub_57AAA0: negative byte at offset 52 -> early return
@@ -404,7 +405,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		copy(outRulName, "out.rul\x00")
 		mapRec.set16(52, 0x80)
 		mapRec[52] = 0x80 // signed -128 < 0
-		res = append(res, "s57AAA0_neg", ctest_sub_57AAA0(outRulName.ptr(0), mapRec.ptr(0), listHead.ptr(0)))
+		res = append(res, "s57AAA0_neg", ctest_sub_57AAA0(outRulName.ptr(0), mapRec.ptr(0), (*nox_list_item_t)(listHead.ptr(0))))
 
 		// sub_57AAA0: positive byte at offset 52 (0x40 -> flagball, or 0x20 -> ctf)
 		mapRec.set16(52, 0x20)
@@ -416,11 +417,11 @@ func TestGame5_2Remaining(t *testing.T) {
 		mapRec.set32(48, 0xFFFFFFFF & ^uint32(sub_415D10(tShirt.Ind())))
 		mapRec.set32(44, 0xFFFFFFFF & ^uint32(nox_xxx_ammoCheck_415880(tBow.Ind())))
 		ctest_sub_453FA0_i32(int32(mapRec.addr(24)), int32(spell.SPELL_FIREBALL), 0)
-		r57AAA0 := ctest_sub_57AAA0(outRulName.ptr(0), mapRec.ptr(0), listHead.ptr(0))
+		r57AAA0 := ctest_sub_57AAA0(outRulName.ptr(0), mapRec.ptr(0), (*nox_list_item_t)(listHead.ptr(0)))
 		written, err := os.ReadFile(filepath.Join(tmpDir, "maps", "testmap", "out.rul"))
 		require.NoError(t, err)
 		res = append(res, "s57AAA0_write", r57AAA0, strings.ReplaceAll(string(written), "\r\n", "\n"))
-		ctest_sub_57ADF0_ptr(listHead.ptr(0))
+		ctest_sub_57ADF0_ptr((*nox_list_item_t)(listHead.ptr(0)))
 
 		// 9. sub_57A950
 		u191748 := cmemAt(memmap.PtrOff(0x587000, 191748), 9).restored(t)
@@ -448,7 +449,7 @@ func TestGame5_2Remaining(t *testing.T) {
 		inFloats.setf32(4, 5*23+10)
 		inFloats.setf32(8, 5.0)
 		inFloats.setf32(12, 5.0)
-		res = append(res, "s57CDB0_none", ctest_sub_57CDB0(grid.ptr(0), inFloats.ptr(0), outFloat2.ptr(0)))
+		res = append(res, "s57CDB0_none", ctest_sub_57CDB0((*int2)(grid.ptr(0)), inFloats.ptr(0), (*float2)(outFloat2.ptr(0))))
 
 		// Create wall at (5,5) and test all directions 0..10 across all v9 & v4 combos
 		wl := s.Walls.CreateAtGrid(image.Pt(5, 5))
@@ -475,7 +476,7 @@ func TestGame5_2Remaining(t *testing.T) {
 					inFloats.setf32(12, p4[1])
 					outFloat2.set32(0, 0)
 					outFloat2.set32(4, 0)
-					rv := ctest_sub_57CDB0(grid.ptr(0), inFloats.ptr(0), outFloat2.ptr(0))
+					rv := ctest_sub_57CDB0((*int2)(grid.ptr(0)), inFloats.ptr(0), (*float2)(outFloat2.ptr(0)))
 					res = append(res, rv, outFloat2.u32(0), outFloat2.u32(4))
 				}
 			}

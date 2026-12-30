@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions with globals (the inventory, the spell bar, journals, tiles and clipping), ported to
@@ -195,7 +196,7 @@ func sub_47FCE0(a1 *uint32, a2 int32) int32 {
 	return 1
 }
 
-func sub_4798A0(a1 *uint32) int32 {
+func sub_4798A0(a1 *int2) int32 {
 	// The item of the grid (of 6 by 10, at 0x5D4594+1098636) of the trade at the point a1.
 	type tradeGridCell struct {
 		Item   unsafe.Pointer
@@ -206,10 +207,10 @@ func sub_4798A0(a1 *uint32) int32 {
 		_     [128]byte
 		Count uint32
 	}
-	if nox_xxx_pointInRect_4281F0((*int2)(unsafe.Pointer(a1)), (*int4)(memmap.PtrOff(0x5D4594, 1098380))) == 0 {
+	if nox_xxx_pointInRect_4281F0(a1, (*int4)(memmap.PtrOff(0x5D4594, 1098380))) == 0 {
 		return 0
 	}
-	pt := (*int2)(unsafe.Pointer(a1))
+	pt := a1
 	// (The C code divides them as unsigned.)
 	v2 := int32((uint32(pt.field_0) - memmap.Uint32(0x5D4594, 1098380)) / 50)
 	v3 := int32((uint32(pt.field_4) - memmap.Uint32(0x5D4594, 1098384) + uint32(dword_5d4594_1107036)) / 50)
@@ -255,7 +256,7 @@ func nox_xxx_math_509EA0(a1 int32) int32 {
 }
 
 func nox_xxx_unit_511810(a1 *nox_object_t) {
-	if uint8(AsObjectP(unsafe.Pointer(a1)).ObjClass)&1 == 0 && sub_537580(int32(uintptr(unsafe.Pointer(a1)))) != 0 {
+	if uint8(AsObjectP(unsafe.Pointer(a1)).ObjClass)&1 == 0 && sub_537580((*server.Object)(unsafe.Pointer(a1))) != 0 {
 		sub_5375A0(int32(uintptr(unsafe.Pointer(a1))))
 	}
 }

@@ -60,14 +60,14 @@ func TestSmallLegacyFiles298(t *testing.T) {
 			{4, 0.75},
 			{0, 0.0},
 		} {
-			pts := ctest_sub_4BEDE0_pts(p1, p2, p3, p4, tc.steps, tc.off, 7)
+			pts := ctest_sub_4BEDE0_pts((*int2)(p1), (*int2)(p2), (*int2)(p3), (*int2)(p4), tc.steps, tc.off, 7)
 			for _, v := range pts {
 				fmt.Fprintf(h, "%d,", v)
 			}
 		}
 
 		// 2. sub_4BEAD0 with a5 = 0 (exercises matrix setup without draw calls)
-		ctest_sub_4BEAD0(p1, p2, p3, p4, 0, 0)
+		ctest_sub_4BEAD0((*int2)(p1), (*int2)(p2), (*int2)(p3), (*int2)(p4), 0, 0)
 		fmt.Fprintf(h, "%x,%x,%x,",
 			ldU32(g180476.ptr(0), 0),
 			ldU32(g180480.ptr(0), 0),

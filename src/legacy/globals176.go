@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the collides of the pickups, the updates and the removes of the poisons, and the
@@ -39,7 +40,7 @@ func poisonEnd(p unsafe.Pointer, fade bool) {
 	}
 	v3 := uint32(AsObjectP(p).ObjClass)
 	if v3&4 != 0 {
-		nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(unitPlayerInfo(p).C()), 1024)
+		nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(unitPlayerInfo((*server.Object)(p)).C()), 1024)
 		if fade {
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p), internCStr("Health.c:PoisonFade"), 0)
 		}
@@ -47,12 +48,12 @@ func poisonEnd(p unsafe.Pointer, fade bool) {
 		if nox_common_gameFlags_check_40A5C0(2048) && uint8(AsObjectP(p).ObjSubClass)&0x10 != 0 {
 			if v4 := unsafe.Pointer(nox_common_playerInfoFromNum_417090(31)); v4 != nil {
 				if v5 := uint32(uintptr(unsafe.Pointer(AsPlayerP(v4).PlayerUnit))); v5 != 0 {
-					nox_xxx_netReportObjectPoison_4D7F40(int32(v5), (*uint32)(p), 0)
+					nox_xxx_netReportObjectPoison_4D7F40((*server.Object)(intPtr(int32(v5))), (*nox_object_t)(p), 0)
 				}
 			}
 		} else if uint8(AsObjectP(p).ObjSubClass)&0x80 != 0 {
 			if v6 := uint32(uintptr(unsafe.Pointer(AsObjectP(p).ObjOwner))); v6 != 0 {
-				nox_xxx_netReportObjectPoison_4D7F40(int32(v6), (*uint32)(p), 0)
+				nox_xxx_netReportObjectPoison_4D7F40((*server.Object)(intPtr(int32(v6))), (*nox_object_t)(p), 0)
 			}
 		}
 	}

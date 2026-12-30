@@ -4,9 +4,11 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func nox_xxx_cliLoadTeamBase_4ACE00(a1 int32) int32 {
@@ -100,9 +102,9 @@ func sub_4AD040(a1 int32) int32 {
 	return int32(v3)
 }
 
-func nox_xxx_windowServerOptionsGeneralProc_4AD5D0(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
+func nox_xxx_windowServerOptionsGeneralProc_4AD5D0(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 	if a2 == 16391 {
-		v12 := nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a3)))
+		v12 := nox_xxx_wndGetID_46B0A0(a3)
 		nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
 		switch v12 {
 		case 10301:
@@ -140,26 +142,26 @@ func nox_xxx_windowServerOptionsGeneralProc_4AD5D0(a1 int32, a2 int32, a3 *int32
 		nox_xxx_rateUpdate_40A6D0(4 - a4)
 		return 0
 	}
-	if a2 != 16400 || nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a3))) != 10317 {
+	if a2 != 16400 || nox_xxx_wndGetID_46B0A0(a3) != 10317 {
 		return 0
 	}
 	root := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1309812)))
 	v4 := nox_xxx_wndGetChildByID_46B0C0(root, 10316)
-	v6 := g313_wnd_call94(int32(uintptr(unsafe.Pointer(a3))), 16404, 0, 0)
-	sd := (*listBoxState)((*nox_window)(unsafe.Pointer(a3)).widget_data)
+	v6 := g313_wnd_call94(a3, 16404, 0, 0)
+	sd := (*listBoxState)(a3.widget_data)
 	if v6 < 0 || int32(v6) >= int32(sd.Used) {
 		return 0
 	}
-	v7 := g313_wnd_call94(int32(uintptr(unsafe.Pointer(a3))), 16406, a4, 0)
-	g313_wnd_call94(int32(uintptr(unsafe.Pointer(v4))), 16385, v7, -1)
+	v7 := g313_wnd_call94(a3, 16406, a4, 0)
+	g313_wnd_call94(v4, 16385, v7, -1)
 	nox_server_connectionType_3596 = uint32(v6 + 1)
 	v8 := sub_40A710(v6 + 1)
 	nox_xxx_rateUpdate_40A6D0(v8)
 	v9 := 4 - nox_xxx_rateGet_40A6C0()
 	v10 := nox_xxx_wndGetChildByID_46B0C0(root, 10312)
-	g313_wnd_call94(int32(uintptr(unsafe.Pointer(v10))), 16394, v9, 0)
-	nox_window_set_hidden((*nox_window)(unsafe.Pointer(a3)), 1)
-	nox_xxx_wndClearCaptureMain_46ADE0((*nox_window)(unsafe.Pointer(a3)))
+	g313_wnd_call94(v10, 16394, v9, 0)
+	nox_window_set_hidden(a3, 1)
+	nox_xxx_wndClearCaptureMain_46ADE0(a3)
 	return 0
 }
 
@@ -209,9 +211,9 @@ func nox_game_initOptionsInGame_4ADAD0() int32 {
 		freeSl()
 		freeSn()
 		sub_4B5700(v, nil, nil, unsafe.Pointer(imgNorm), unsafe.Pointer(imgLit2), unsafe.Pointer(imgLit1))
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(v))), 16395, 0, 0x4000)
+		g313_wnd_call94(v, 16395, 0, 0x4000)
 		vol := (*interp.Timer)(volPtr).Current >> 16
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(v))), 16394, int32(vol), 0)
+		g313_wnd_call94(v, 16394, int32(vol), 0)
 	}
 	setCheck := func(dst *uint32, id int32, on int32) {
 		ch := nox_xxx_wndGetChildByID_46B0C0(w, int(id))
@@ -238,11 +240,11 @@ func nox_game_initOptionsInGame_4ADAD0() int32 {
 	} else {
 		v17 = nox_xxx_wndGetChildByID_46B0C0(w, 334)
 	}
-	g313_wnd_call94(int32(uintptr(unsafe.Pointer(v17))), 16392, 1, 0)
+	g313_wnd_call94(v17, 16392, 1, 0)
 	for i := int32(320); i <= 332; i++ {
 		v19 := nox_xxx_wndGetChildByID_46B0C0(w, int(i))
 		if v19 != nil && (v19.draw_data.field_0&4) == 0 {
-			nox_xxx_wndClearFlag_46AD80(int32(uintptr(unsafe.Pointer(v19))), 8)
+			nox_xxx_wndClearFlag_46AD80((*gui.Window)(unsafe.Pointer(v19)), 8)
 		}
 	}
 	w2 := nox_window_new(nil, 32, 0, 0, 1, 1, nil)
@@ -257,7 +259,7 @@ func nox_game_initOptionsInGame_4ADAD0() int32 {
 		ww := *memmap.PtrInt32(0x587000, off+8)
 		hh := *memmap.PtrInt32(0x587000, off+12)
 		v22 := nox_window_new(w2, 0, int32(v20), int32(y), int32(ww), int32(hh), nil)
-		nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v22))), (*[0]byte)(cptr_sub_4ADEF0))
+		nox_xxx_wndSetDrawFn_46B340(v22, (*[0]byte)(cptr_sub_4ADEF0))
 		off += 16
 	}
 	v23 := int32(nox_win_width) - int32(w.width)
@@ -307,7 +309,7 @@ func nox_xxx_windowOptionsProc_4ADF30(a1 int32, a2 int32, a3 *int32, a4 int32) i
 			} else {
 				sub_43DC10()
 				vol := (*interp.Timer)(dword_587000_93164).Current >> 16
-				sub_486320(dword_587000_93164, int(vol))
+				sub_486320((*interp.Timer)(dword_587000_93164), int(vol))
 			}
 		case 371:
 			sub_4AD9B0(0)
@@ -319,42 +321,42 @@ func nox_xxx_windowOptionsProc_4ADF30(a1 int32, a2 int32, a3 *int32, a4 int32) i
 		v6 := nox_client_getWin1064916_46C720()
 		switch v5 {
 		case 351:
-			sub_486320(dword_587000_127004, int(a4))
+			sub_486320((*interp.Timer)(dword_587000_127004), int(a4))
 			if v6 != nil && unsafe.Pointer((*nox_window)(unsafe.Pointer(v6)).parent) == unsafe.Pointer(a3) {
 				return 0
 			}
 			if a4 != 0 {
 				if sub_453070() == 0 {
-					g313_call_fn372(dword_5d4594_1309828, 21, 28, 2)
+					g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309828))), 21, 28, 2)
 				}
 				nox_xxx_clientPlaySoundSpecial_452D80(768, 100)
 				return 0
 			}
 			if sub_453070() == 1 {
-				g313_call_fn372(dword_5d4594_1309828, 21, 28, 2)
+				g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309828))), 21, 28, 2)
 			}
 			return 0
 		case 352:
-			sub_486320(dword_587000_122852, int(a4))
+			sub_486320((*interp.Timer)(dword_587000_122852), int(a4))
 			if a4 != 0 {
 				if sub_44D990() == 0 {
-					g313_call_fn372(dword_5d4594_1309836, 21, 28, 2)
+					g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309836))), 21, 28, 2)
 				}
 				sub_4AA650()
 				return 0
 			}
 			if sub_44D990() == 1 {
-				g313_call_fn372(dword_5d4594_1309836, 21, 28, 2)
+				g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309836))), 21, 28, 2)
 			}
 			return 0
 		case 353:
-			sub_486320(dword_587000_93164, int(a4))
+			sub_486320((*interp.Timer)(dword_587000_93164), int(a4))
 			if a4 != 0 {
 				if sub_43DC30() == 0 {
-					g313_call_fn372(dword_5d4594_1309832, 21, 28, 2)
+					g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309832))), 21, 28, 2)
 				}
 			} else if sub_43DC30() == 1 {
-				g313_call_fn372(dword_5d4594_1309832, 21, 28, 2)
+				g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309832))), 21, 28, 2)
 			}
 			return 0
 		case 316:
@@ -372,29 +374,29 @@ func nox_xxx_windowOptionsProc_4ADF30(a1 int32, a2 int32, a3 *int32, a4 int32) i
 			if v15 != 1 {
 				return 0
 			}
-			sub_486320(dword_587000_122852, int(a4))
+			sub_486320((*interp.Timer)(dword_587000_122852), int(a4))
 			if a4 != 0 {
 				if sub_44D990() == 0 {
-					g313_call_fn372(dword_5d4594_1309836, 21, 28, 2)
+					g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309836))), 21, 28, 2)
 				}
 				sub_4AA650()
 				return 0
 			}
 			if sub_44D990() == 1 {
-				g313_call_fn372(dword_5d4594_1309836, 21, 28, 2)
+				g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309836))), 21, 28, 2)
 			}
 			return 0
 		}
-		sub_486320(dword_587000_127004, int(a4))
+		sub_486320((*interp.Timer)(dword_587000_127004), int(a4))
 		if a4 != 0 {
 			if sub_453070() == 0 {
-				g313_call_fn372(dword_5d4594_1309828, 21, 28, 2)
+				g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309828))), 21, 28, 2)
 			}
 			nox_xxx_clientPlaySoundSpecial_452D80(768, 100)
 			return 0
 		}
 		if sub_453070() == 1 {
-			g313_call_fn372(dword_5d4594_1309828, 21, 28, 2)
+			g313_call_fn372((*nox_window)(intPtr(int32(dword_5d4594_1309828))), 21, 28, 2)
 		}
 		return 0
 	default:
@@ -430,11 +432,11 @@ func sub_4B4860(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
 		}
 		child := win.field_100
 		nox_window_setPos_46A9B0(child, int(v10-int32(wx)-5), 0)
-		g313_wnd_call94(a1, 0x4000, 0, v9)
+		g313_wnd_call94((*nox_window)(intPtr(a1)), 0x4000, 0, v9)
 		return 1
 	case 8:
 		if (win.draw_data.style & 0x100) != 0 {
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 0x4000, a1, 0)
+			g313_wnd_call94(win.draw_data.win, 0x4000, a1, 0)
 		}
 		return 1
 	case 17:
@@ -442,13 +444,13 @@ func sub_4B4860(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
 			return 1
 		}
 		nox_xxx_wndSetRectColor2MB_46AFE0(win, int(win.draw_data.hl_color))
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16389, a1, 0)
+		g313_wnd_call94(win.draw_data.win, 16389, a1, 0)
 		nox_xxx_windowFocus_46B500(win)
 		return 1
 	case 18:
 		if (win.draw_data.style & 0x100) != 0 {
 			nox_xxx_wndSetRectColor2MB_46AFE0(win, int(win.draw_data.en_color))
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16390, a1, 0)
+			g313_wnd_call94(win.draw_data.win, 16390, a1, 0)
 		}
 		return 1
 	case 21:
@@ -473,7 +475,7 @@ func sub_4B4860(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
 			}
 			v14 := v13 + 2
 			v4.value = uint32(v14)
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v14))
+			g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v14))
 			child := win.field_100
 			nox_window_setPos_46A9B0(child, int(int64(float64(int32(v4.value-v4.min))*float64(v4.scale))), 0)
 			return 1
@@ -487,7 +489,7 @@ func sub_4B4860(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
 			}
 			v12 := v11 - 2
 			v4.value = uint32(v12)
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v12))
+			g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v12))
 			child := win.field_100
 			nox_window_setPos_46A9B0(child, int(int64(float64(int32(v4.value-v4.min))*float64(v4.scale))), 0)
 			return 1
@@ -516,11 +518,11 @@ func nox_xxx_wndScrollBoxDraw_4B4BA0(a1 int32, a2 int32, a3 uint32, a4 int32) in
 		}
 		child := win.field_100
 		nox_window_setPos_46A9B0(child, 0, int(v10-int32(wy)-5))
-		g313_wnd_call94(a1, 0x4000, 0, v9)
+		g313_wnd_call94((*nox_window)(intPtr(a1)), 0x4000, 0, v9)
 		return 1
 	case 8:
 		if (win.draw_data.style & 0x100) != 0 {
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 0x4000, a1, 0)
+			g313_wnd_call94(win.draw_data.win, 0x4000, a1, 0)
 		}
 		return 1
 	case 17:
@@ -528,13 +530,13 @@ func nox_xxx_wndScrollBoxDraw_4B4BA0(a1 int32, a2 int32, a3 uint32, a4 int32) in
 			return 1
 		}
 		nox_xxx_wndSetRectColor2MB_46AFE0(win, int(win.draw_data.hl_color))
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16389, a1, 0)
+		g313_wnd_call94(win.draw_data.win, 16389, a1, 0)
 		nox_xxx_windowFocus_46B500(win)
 		return 1
 	case 18:
 		if (win.draw_data.style & 0x100) != 0 {
 			nox_xxx_wndSetRectColor2MB_46AFE0(win, int(win.draw_data.en_color))
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16390, a1, 0)
+			g313_wnd_call94(win.draw_data.win, 16390, a1, 0)
 		}
 		return 1
 	case 21:
@@ -554,7 +556,7 @@ func nox_xxx_wndScrollBoxDraw_4B4BA0(a1 int32, a2 int32, a3 uint32, a4 int32) in
 			}
 			v12 := v11 + 2
 			v4.value = uint32(v12)
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v12))
+			g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v12))
 			child := win.field_100
 			nox_window_setPos_46A9B0(child, 0, int(int64(float64(int32(v4.max-v4.value))*float64(v4.scale))))
 			return 1
@@ -573,7 +575,7 @@ func nox_xxx_wndScrollBoxDraw_4B4BA0(a1 int32, a2 int32, a3 uint32, a4 int32) in
 			}
 			v14 := v13 - 2
 			v4.value = uint32(v14)
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v14))
+			g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v14))
 			child := win.field_100
 			nox_window_setPos_46A9B0(child, 0, int(int64(float64(int32(v4.max-v4.value))*float64(v4.scale))))
 			return 1
@@ -585,19 +587,19 @@ func nox_xxx_wndScrollBoxDraw_4B4BA0(a1 int32, a2 int32, a3 uint32, a4 int32) in
 	}
 }
 
-func nox_gui_newSlider_4B4EE0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32, a7 *uint32, a8 *float32) *nox_window {
+func nox_gui_newSlider_4B4EE0(a1 *nox_window, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32, a7 *uint32, a8 *float32) *nox_window {
 	draw := (*nox_window_data)(unsafe.Pointer(a7))
 	a8d := (*nox_slider_data)(unsafe.Pointer(a8))
 	v8 := draw.style
 	var v10 *nox_window
 	if (v8 & 0x10) != 0 {
-		v10 = nox_window_new((*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))), a2|0x100, a3, a4, a5, a6, (*[0]byte)(cptr_sub_4B5010))
+		v10 = nox_window_new(a1, a2|0x100, a3, a4, a5, a6, (*[0]byte)(cptr_sub_4B5010))
 		sub_4B51A0(int32(uintptr(unsafe.Pointer(v10))))
 	} else {
 		if (v8 & 8) == 0 {
 			return nil
 		}
-		v10 = nox_window_new((*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))), a2|0x100, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndScrollBoxProc_4B5320))
+		v10 = nox_window_new(a1, a2|0x100, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndScrollBoxProc_4B5320))
 		nox_xxx_wndScrollBoxSetAllFn_4B5500(int32(uintptr(unsafe.Pointer(v10))))
 	}
 	if v10 != nil {
@@ -655,7 +657,7 @@ func sub_4B5010(a1 int32, a2 uint32, a3 int32, a4 int32) int32 {
 		if v10 < int32(wx) {
 			nox_window_setPos_46A9B0(child, 0, 0)
 			v5.value = v5.min
-			g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v5.value))
+			g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v5.value))
 			return 0
 		}
 		v12 := int32(win.width)
@@ -664,7 +666,7 @@ func sub_4B5010(a1 int32, a2 uint32, a3 int32, a4 int32) int32 {
 			v5.value = uint32(v13)
 			if int32(v13) > int32(v5.max) {
 				v5.value = v5.max
-				g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v5.value))
+				g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v5.value))
 				return 0
 			}
 		} else {
@@ -672,7 +674,7 @@ func sub_4B5010(a1 int32, a2 uint32, a3 int32, a4 int32) int32 {
 			nox_window_setPos_46A9B0(child, int(v12-cw), 0)
 			v5.value = v5.max
 		}
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v5.value))
+		g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v5.value))
 		return 0
 	}
 	if a2 == 2 {
@@ -688,7 +690,7 @@ func sub_4B5010(a1 int32, a2 uint32, a3 int32, a4 int32) int32 {
 		win.draw_data.field_0 &^= 2
 	}
 	v8 := nox_xxx_wndGetID_46B0A0(win)
-	g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16387, a3, int32(v8))
+	g313_wnd_call94(win.draw_data.win, 16387, a3, int32(v8))
 	return 1
 }
 
@@ -718,7 +720,7 @@ func nox_xxx_wndScrollBoxProc_4B5320(a1 int32, a2 uint32, a3 int32, a4 uint32) i
 	}
 	switch a2 {
 	case 0x4007:
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16396, a1, int32(v5.value))
+		g313_wnd_call94(win.draw_data.win, 16396, a1, int32(v5.value))
 		return 0
 	case 2:
 		alloc.FreePinned(unsafe.Pointer(v5))
@@ -730,7 +732,7 @@ func nox_xxx_wndScrollBoxProc_4B5320(a1 int32, a2 uint32, a3 int32, a4 uint32) i
 			win.draw_data.field_0 &^= 2
 		}
 		v13 := nox_xxx_wndGetID_46B0A0(win)
-		g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16387, a3, int32(v13))
+		g313_wnd_call94(win.draw_data.win, 16387, a3, int32(v13))
 		return 1
 	}
 	if a2 != 0x4000 {
@@ -758,7 +760,7 @@ func nox_xxx_wndScrollBoxProc_4B5320(a1 int32, a2 uint32, a3 int32, a4 uint32) i
 		nox_window_setPos_46A9B0(child, 0, 0)
 		v5.value = v5.max
 	}
-	g313_wnd_call94(int32(uintptr(unsafe.Pointer(win.draw_data.win))), 16393, a1, int32(v5.value))
+	g313_wnd_call94(win.draw_data.win, 16393, a1, int32(v5.value))
 	return 0
 }
 
@@ -835,10 +837,10 @@ func sub_4B64C0() int32 {
 	return sub_4B5CD0()
 }
 
-func sub_4B6880(a1 *uint32, a2 int32, a3 int32, a4 int32) int32 {
-	d := AsDrawableP(intPtr(a2))
+func sub_4B6880(a1 *nox_draw_viewport_t, a2 *client.Drawable, a3 int32, a4 int32) int32 {
+	d := a2
 	fx := d.UnionEffect()
-	vp := (*nox_draw_viewport_t)(unsafe.Pointer(a1))
+	vp := a1
 	v5 := int32(fx.Field_112) - int32(fx.Field_111)
 	v15 := int32(fx.Field_112) - int32(gameFrame())
 	if v15 == v5 {
@@ -864,7 +866,7 @@ func sub_4B6880(a1 *uint32, a2 int32, a3 int32, a4 int32) int32 {
 	return 0
 }
 
-func sub_4B6970(a1 *uint32, dr *nox_drawable, a3 int32, a4 int32) int32 {
+func sub_4B6970(a1 *nox_draw_viewport_t, dr *nox_drawable, a3 int32, a4 int32) int32 {
 	d := asDrawable(dr)
 	fx := d.UnionEffect()
 	v4 := int32(fx.Field_110)
@@ -873,11 +875,11 @@ func sub_4B6970(a1 *uint32, dr *nox_drawable, a3 int32, a4 int32) int32 {
 	v5 := v4*(*memmap.PtrInt32(0x587000, 192092+8*idx)) + int32(fx.Field_109)
 	fx.Field_109 = uint32(v5)
 	nox_xxx_updateSpritePosition_49AA90(dr, int(fx.Field_108>>12), int(uint32(v5)>>12))
-	sub_4B69F0(int32(uintptr(unsafe.Pointer(dr))))
-	return sub_4B6880(a1, int32(uintptr(unsafe.Pointer(dr))), a3, a4)
+	sub_4B69F0((*client.Drawable)(unsafe.Pointer(dr)))
+	return sub_4B6880(a1, (*client.Drawable)(unsafe.Pointer(dr)), a3, a4)
 }
 
-func sub_4B6B80(a1 *int32, dr *nox_drawable, a3 int32) int32 {
+func sub_4B6B80(a1 *nox_draw_viewport_t, dr *nox_drawable, a3 int32) int32 {
 	d := asDrawable(dr)
 	orb := (*orbAnimation)(unsafe.Pointer(&d.Union))
 	if *memmap.PtrUint32(0x5D4594, 1313660) == 0 {
@@ -922,7 +924,7 @@ func sub_4B6B80(a1 *int32, dr *nox_drawable, a3 int32) int32 {
 		ny := int32(d.PosVec.Y) + v7*spd/(v8+1)
 		nox_xxx_updateSpritePosition_49AA90(dr, int(nx), int(ny))
 	}
-	vp := (*nox_draw_viewport_t)(unsafe.Pointer(a1))
+	vp := a1
 	v10 := int32(vp.x1)
 	v11 := int32(vp.y1)
 	var xLeft int2

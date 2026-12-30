@@ -76,21 +76,21 @@ func nox_common_list_getFirstSafe_425890(list unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer((*listHead[listItem, *listItem])(list).First())
 }
 
-func nox_common_list_getNextSafe_4258A0(list unsafe.Pointer) unsafe.Pointer {
+func nox_common_list_getNextSafe_4258A0(list *listItem) unsafe.Pointer {
 	if list == nil {
 		return nil
 	}
 	return nox_common_list_getNext_425940(list)
 }
 
-func nox_common_list_getNext_425940(list unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer((*listItem)(list).Next())
+func nox_common_list_getNext_425940(list *listItem) unsafe.Pointer {
+	return unsafe.Pointer(list.Next())
 }
 
 func nox_common_list_clear_425760(list unsafe.Pointer) {
 	(*listHead[listItem, *listItem])(list).Clear()
 }
 
-func nox_common_list_append_4258E0(list, cur unsafe.Pointer) {
-	(*listHead[listItem, *listItem])(list).Append((*listItem)(cur))
+func nox_common_list_append_4258E0(list unsafe.Pointer, cur *listItem) {
+	(*listHead[listItem, *listItem])(list).Append(cur)
 }

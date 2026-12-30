@@ -250,13 +250,13 @@ func sub_4F2C30(a1 int32) int32 {
 		return 1
 	}
 	for i := uintptr(0); i < 12; i++ {
-		if nox_xxx_inventoryCountObjects_4E7D30(a1, int32(memmap.Int32(0x5D4594, 1568356+i*4))) > 9 {
+		if nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(a1)), int32(memmap.Int32(0x5D4594, 1568356+i*4))) > 9 {
 			return 0
 		}
 	}
 	v3 := nox_xxx_gamedataGetFloat_419D40(internCStr("ForceOfNatureStaffLimit"))
 	v1 := nox_float2int(float32(v3))
-	if nox_xxx_inventoryCountObjects_4E7D30(a1, int32(memmap.Int32(0x5D4594, 1568404))) <= int32(v1) {
+	if nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(a1)), int32(memmap.Int32(0x5D4594, 1568404))) <= int32(v1) {
 		return 1
 	}
 	return 0
@@ -293,22 +293,21 @@ func sub_4F3400(a1, a2, a3 int32) int32 {
 		nox_xxx_aud_501960(313, (*nox_object_t)(p1), 0, 0)
 		var v6 [10]byte
 		*(*uint32)(unsafe.Pointer(&v6[2])) = AsObjectP(p1).NetCode
-		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p1).TeamVal) != 0 {
 			*(*uint32)(unsafe.Pointer(&v6[6])) = uint32(uint8(AsObjectP(p1).TeamVal.ID))
 		} else {
 			*(*uint32)(unsafe.Pointer(&v6[6])) = 0
 		}
 		nox_xxx_netInformTextMsg2_4DA180(10, (*uint8)(unsafe.Pointer(&v6[0])))
-		nox_xxx_netUnmarkMinimapSpec_417470(a2, 1)
+		nox_xxx_netUnmarkMinimapSpec_417470((*nox_object_t)(intPtr(a2)), 1)
 	}
 	(*mapItemUpdate)(v3).Field4 = 0
 	return int32(v5)
 }
 
-func nox_xxx_pickupTreasure_4F3580(a1, a2, a3 int32) int32 {
+func nox_xxx_pickupTreasure_4F3580(a1 int32, a2 *nox_object_t, a3 int32) int32 {
 	p1 := intPtr(a1)
-	p2 := intPtr(a2)
-	if nox_xxx_pickupDefault_4F31E0((*nox_object_t)(p1), (*nox_object_t)(p2), int(a3)) == 0 {
+	if nox_xxx_pickupDefault_4F31E0((*nox_object_t)(p1), a2, int(a3)) == 0 {
 		return 0
 	}
 	if (uint8(AsObjectP(p1).ObjClass) & 4) == 0 {
@@ -323,14 +322,14 @@ func nox_xxx_pickupTreasure_4F3580(a1, a2, a3 int32) int32 {
 	AsPlayerP(pl).Field2152 = AsPlayerP(pl).Field2152 + 1
 	AsPlayerP(pl).Field2156 = uint32(nox_xxx_scavengerTreasureMax_4D1600())
 	nox_xxx_scavengerHuntReport_4D8CD0(a1)
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) == 0 {
+	if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p1).TeamVal) == 0 {
 		if AsPlayerP(pl).Field2152 == uint32(nox_xxx_scavengerTreasureMax_4D1600()) {
 			nox_xxx_setGameFlags_40A4D0(8)
 			nox_xxx_changeScore_4D8E90(a1, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 				if unsafe.Pointer(i) != p1 {
-					nox_xxx_playerIncrementElimDeath_4D8D40(int32(uintptr(unsafe.Pointer(i))))
+					nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(unsafe.Pointer(i)))
 					nox_xxx_netReportLesson_4D8EF0(i)
 				}
 			}
@@ -393,6 +392,6 @@ func nox_xxx_pickupAmmo_4F3B00(a1 int32, item *nox_object_t, a3, a4 int32) int32
 	v9.Field0 = v17
 	nox_xxx_netReportCharges_4D82B0(int32(asPlayerUpdate(v21).Player.PlayerInd), (*nox_object_t)(v7), int8(v15), int8(v17))
 	nox_xxx_delayedDeleteObject_4E5CC0(item)
-	sub_53A6C0(a1, item)
+	sub_53A6C0((*nox_object_t)(intPtr(a1)), item)
 	return 1
 }

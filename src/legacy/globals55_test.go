@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -55,7 +56,7 @@ func TestGuidesPolygons(t *testing.T) {
 			d.set32(0, uint32(r.IntN(3)-1))
 			d.set32(4, uint32(r.IntN(3)-1))
 			o.setPtr(692, d)
-			ret = []any{ctest_sub_4F0490(o.addr(0)), o.u16(124), o.u16(126)}
+			ret = []any{ctest_sub_4F0490((*server.Object)(intPtr(o.addr(0)))), o.u16(124), o.u16(126)}
 		case 2, 3, 4, 5:
 			var str unsafe.Pointer
 			if r.IntN(4) != 0 {

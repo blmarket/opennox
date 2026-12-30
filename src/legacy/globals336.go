@@ -32,7 +32,7 @@ func sub_53E3A0(a1 int32, obj *nox_object_t) int32 {
 		nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(po), 0)
 	}
 	AsObjectP(po).ObjFlags = object.Flags(uint32(AsObjectP(po).ObjFlags) & 0xEFFFFFFF)
-	nox_xxx_recalculateArmorVal_53E300((*uint32)(p1))
+	nox_xxx_recalculateArmorVal_53E300((*server.Object)(p1))
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(po), a1)
 	return 1
 }
@@ -74,7 +74,7 @@ func sub_53E430(a1 *uint32, obj *nox_object_t, a3, a4 int32) int32 {
 	if a4 != 0 {
 		nox_xxx_netReportDequip_4D84C0(255, (*nox_object_t)(po))
 	}
-	nox_xxx_recalculateArmorVal_53E300(a1)
+	nox_xxx_recalculateArmorVal_53E300((*server.Object)(unsafe.Pointer(a1)))
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(po), int32(uintptr(p1)))
 	if uint8(AsObjectP(po).ObjSubClass)&2 != 0 {
 		v10 := uint8(asPlayerUpdate(v8).State)
@@ -116,7 +116,7 @@ func nox_xxx_NPCEquipArmor_53E520(a1 int32, a2 *uint32) int32 {
 	if sub_53E2D0(int32(uintptr(p2))) == 0 {
 		AsObjectP(p2).ObjFlags = object.Flags(uint32(AsObjectP(p2).ObjFlags) | 0x10000000)
 	}
-	nox_xxx_recalculateArmorVal_53E300((*uint32)(p1))
+	nox_xxx_recalculateArmorVal_53E300((*server.Object)(p1))
 	nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(p2), a1)
 	if uint32(AsObjectP(p2).ObjSubClass)&2 != 0 {
 		sub_53E600((*uint32)(p1))
@@ -151,7 +151,7 @@ func nox_xxx_playerEquipArmor_53E650(a1 *uint32, item *nox_object_t, a3, a4 int3
 		return 0
 	}
 	v7 := AsObjectP(p1).UpdateData
-	v8 := nox_xxx_armorHaveSameSubclass_53E7B0(int32(uintptr(p1)), int32(uintptr(pi)))
+	v8 := nox_xxx_armorHaveSameSubclass_53E7B0((*server.Object)(p1), (*server.Object)(pi))
 	pl := unsafe.Pointer(asPlayerUpdate(v7).Player)
 	if nox_xxx_playerClassCanUseItem_57B3D0((*nox_object_t)(pi), int8(uint8(AsPlayerP(pl).PlayerClass()))) == 0 {
 		cs, freeCs := alloc.CString("armor.c:ArmorEquipClassFail")
@@ -180,7 +180,7 @@ func nox_xxx_playerEquipArmor_53E650(a1 *uint32, item *nox_object_t, a3, a4 int3
 	if sub_53E2D0(int32(uintptr(pi))) == 0 {
 		AsObjectP(pi).ObjFlags = object.Flags(uint32(AsObjectP(pi).ObjFlags) | 0x10000000)
 	}
-	nox_xxx_recalculateArmorVal_53E300(a1)
+	nox_xxx_recalculateArmorVal_53E300((*server.Object)(unsafe.Pointer(a1)))
 	nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(pi), int32(uintptr(p1)))
 	if uint32(AsObjectP(pi).ObjSubClass)&2 != 0 {
 		sub_53E600(a1)
@@ -188,11 +188,11 @@ func nox_xxx_playerEquipArmor_53E650(a1 *uint32, item *nox_object_t, a3, a4 int3
 	return 1
 }
 
-func g336HasAnyMod(mods unsafe.Pointer) bool {
+func g336HasAnyMod(mods *server.ModifierInitData) bool {
 	if mods == nil {
 		return false
 	}
-	for _, m := range (*server.ModifierInitData)(mods).Modifiers {
+	for _, m := range mods.Modifiers {
 		if m != nil {
 			return true
 		}
@@ -210,7 +210,7 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 int32) int32 {
 		dword_5d4594_2488720 = uint32(s.Types.IndByID("WoodenShield"))
 		dword_5d4594_2488724 = uint32(s.Types.IndByID("SteelShield"))
 	}
-	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 && sub_4E7EC0(a1, (*nox_object_t)(p2)) != 0 {
+	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 && sub_4E7EC0((*server.Object)(intPtr(a1)), (*nox_object_t)(p2)) != 0 {
 		cs, freeCs := alloc.CString("armor.c:CannotPickupDuplicateArmor")
 		defer freeCs()
 		nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*int8)(unsafe.Pointer(cs)), 0)
@@ -231,7 +231,7 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 int32) int32 {
 		return 0
 	}
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && sub_419E60((*nox_object_t)(p1)) == 0 {
-		v7 := nox_xxx_armorHaveSameSubclass_53E7B0(a1, a2)
+		v7 := nox_xxx_armorHaveSameSubclass_53E7B0((*server.Object)(intPtr(a1)), (*server.Object)(intPtr(a2)))
 		v6 := AsObjectP(p1).UpdateData
 		sneakID := memmap.Uint32(0x5D4594, 2488712)
 		robeID := memmap.Uint32(0x5D4594, 2488716)
@@ -243,7 +243,7 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 int32) int32 {
 			if v8 != woodID && v8 != steelID && v8 != sneakID && v8 != robeID {
 				done = true
 			} else if v8 == robeID {
-				if !g336HasAnyMod(AsObjectP(unsafe.Pointer(v7)).InitData) {
+				if !g336HasAnyMod((*server.ModifierInitData)(AsObjectP(unsafe.Pointer(v7)).InitData)) {
 					nox_xxx_playerEquipArmor_53E650((*uint32)(p1), (*nox_object_t)(p2), a4, 0)
 				}
 				done = true
@@ -261,17 +261,17 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 int32) int32 {
 				v12 := AsObjectP(unsafe.Pointer(v7)).InitData
 				v13 := uint32(AsObjectP(unsafe.Pointer(v7)).TypeInd)
 				if v13 == woodID {
-					if !g336HasAnyMod(v12) {
+					if !g336HasAnyMod((*server.ModifierInitData)(v12)) {
 						nox_xxx_playerEquipArmor_53E650((*uint32)(p1), (*nox_object_t)(p2), a4, 0)
 					}
 				} else if v13 == steelID {
 					v16 := uint32(AsObjectP(p2).TypeInd)
 					if v16 == woodID {
-						if !g336HasAnyMod(v12) && g336HasAnyMod(AsObjectP(p2).InitData) {
+						if !g336HasAnyMod((*server.ModifierInitData)(v12)) && g336HasAnyMod((*server.ModifierInitData)(AsObjectP(p2).InitData)) {
 							nox_xxx_playerEquipArmor_53E650((*uint32)(p1), (*nox_object_t)(p2), a4, 0)
 						}
 					} else if v16 == steelID {
-						if !g336HasAnyMod(v12) {
+						if !g336HasAnyMod((*server.ModifierInitData)(v12)) {
 							nox_xxx_playerEquipArmor_53E650((*uint32)(p1), (*nox_object_t)(p2), a4, 0)
 						}
 					}
@@ -298,8 +298,8 @@ func nox_xxx_pickupArmor_53E7F0(a1, a2, a3, a4 int32) int32 {
 	return 1
 }
 
-func nox_xxx_dropArmor_53EB70(a1 int32, a2 *uint32, a3 *int32) int32 {
-	if nox_xxx_dropDefault_4ED290((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), (*nox_object_t)(unsafe.Pointer(a2)), (*float2)(unsafe.Pointer(a3))) != 1 {
+func nox_xxx_dropArmor_53EB70(a1 *nox_object_t, a2 *uint32, a3 *float2) int32 {
+	if nox_xxx_dropDefault_4ED290(a1, (*nox_object_t)(unsafe.Pointer(a2)), a3) != 1 {
 		return 0
 	}
 	sub_53EAE0(int32(uintptr(unsafe.Pointer(a2))))

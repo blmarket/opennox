@@ -105,7 +105,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		ctest284SetDword825736(old825736)
 		ctest284SetDword826028(old826028)
 		ctest284SetDword826032(old826032)
-		ctest284SetQuitMenu(oldQuitMenu)
+		ctest284SetQuitMenu((*nox_window)(oldQuitMenu))
 		ctest284SetDword8531A0_2576(old8531A0)
 		s.Objs.List = nil
 		s.Objs.Pending = nil
@@ -177,7 +177,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 	{
 		buf := ctest284Malloc(64)
 		defer ctest284Free(buf)
-		r := ctest_sub_43EE00(buf)
+		r := ctest_sub_43EE00((*AudioSample)(buf))
 		add("sub_43EE00", r)
 	}
 	// nox_xxx_drawMessageLines_445530
@@ -197,7 +197,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 	// sub_445C20 (quit menu hidden -> no-op)
 	{
 		qWin := tg.g.NewWindowRaw(nil, gui.StatusHidden, 0, 0, 100, 100, nil)
-		ctest284SetQuitMenu(qWin.C())
+		ctest284SetQuitMenu((*nox_window)(qWin.C()))
 		ctest_sub_445C20()
 		add("sub_445C20_hidden", qWin.GetFlags())
 	}
@@ -261,7 +261,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		pktMem.set16(2, 0x1234)
 		pktMem.set16(4, 0x5678)
 		pktMem.set32(6, 0xDEADBEEF)
-		rA5 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 10, v8, unitPtr, v10)
+		rA5 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 10, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10))
 		add("sdecode_A5", rA5,
 			v8Mem.u16(8*2+16),
 			v8Mem.u16(8*2+18),
@@ -272,57 +272,57 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		v8Mem.set8(3680, 3)
 		pBytes[0] = 0x72
 		pktMem.set16(1, 5)
-		r72 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 7, v8, unitPtr, v10)
+		r72 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 7, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10))
 		add("sdecode_72", r72)
 
 		// 0x73, 0x74, 0x75, 0x76, 0x78, 0x7B (blocked by flag 3)
 		for _, op := range []byte{0x73, 0x74, 0x75, 0x76, 0x78, 0x7B} {
 			pBytes[0] = op
 			pktMem.set16(1, 0)
-			r := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 8, v8, unitPtr, v10)
+			r := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 8, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10))
 			add(fmt.Sprintf("sdecode_%02X", op), r)
 		}
 
 		// 0x79 MSG_TRY_SPELL (flag 1 & 2 -> blocked, returns 22)
 		pBytes[0] = 0x79
-		r79 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 22, v8, unitPtr, v10)
+		r79 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 22, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10))
 		add("sdecode_79", r79)
 
 		// 0xE2 MSG_INFO_BOOK_DATA (item not found -> returns 4)
 		pBytes[0] = 0xE2
 		pktMem.set16(1, 123)
 		pBytes[3] = 1
-		rE2 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 4, v8, unitPtr, v10)
+		rE2 := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 4, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10))
 		add("sdecode_E2", rE2)
 
 		// 0xEE MSG_VOTE invalid subcode -> -1
 		pBytes[0] = 0xEE
 		pBytes[1] = 99
-		add("sdecode_EE_inv", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 2, v8, unitPtr, v10))
+		add("sdecode_EE_inv", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 2, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10)))
 
 		// 0xC9 MSG_TRADE with v10[70] == 0
 		for _, sub := range []byte{0x0E, 0x0F, 0x10, 0x11, 0x12, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1C, 0x1E, 0xFF} {
 			pBytes[0] = 0xC9
 			pBytes[1] = sub
-			r := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 8, v8, unitPtr, v10)
+			r := ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 8, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10))
 			add(fmt.Sprintf("sdecode_C9_%02X", sub), r)
 		}
 
 		// 0xF0 MSG_GAUNTLET
 		pBytes[0] = 0xF0
 		pBytes[1] = 3
-		add("sdecode_F0_3", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 2, v8, unitPtr, v10))
+		add("sdecode_F0_3", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 2, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10)))
 		pBytes[1] = 99
-		add("sdecode_F0_inv", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 2, v8, unitPtr, v10))
+		add("sdecode_F0_inv", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 2, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10)))
 
 		// 0xF1 MSG_INVENTORY_FAIL
 		pBytes[0] = 0xF1
 		pktMem.set16(1, 99)
-		add("sdecode_F1", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 3, v8, unitPtr, v10))
+		add("sdecode_F1", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 3, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10)))
 
 		// 0xFF default
 		pBytes[0] = 0xFF
-		add("sdecode_FF", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 1, v8, unitPtr, v10))
+		add("sdecode_FF", ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(1, pkt, 1, (*nox_playerInfo)(v8), (*nox_object_t)(unitPtr), (*server.PlayerUpdateData)(v10)))
 	}
 
 	defs := setTestSpells(t, s, 5, 6, 7, 8)
@@ -375,7 +375,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		} {
 			plInfoMem.set8(2251, tc.cls)
 			ctest284SetBookGlobals(tc.cfg, tc.mode, 0, 0, uint32(uintptr(w944.C())), uint32(uintptr(w948.C())), 0, 0, 1, 0, uint32(uintptr(plInfo)), 0, 5, 0, 0, 0, 0, 0, 0, 0)
-			r := ctest_nox_xxx_bookDrawList_45BD40(int32(uintptr(bookWin.C())))
+			r := ctest_nox_xxx_bookDrawList_45BD40((*nox_window)(bookWin.C()))
 			s656, _, _, _, _, _ := ctest284GetBookState()
 			add("bookDrawList_"+tc.name, r, s656, w944.GetFlags(), w948.GetFlags())
 		}
@@ -394,11 +394,11 @@ func TestSmallLegacyFiles284(t *testing.T) {
 
 		// inactive
 		ctest284SetBookGlobals(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, uint32(uintptr(plInfo)), 0, 5, 0, 0, 0, 10, 10, 5, 5)
-		add("bookDrawFn_off", ctest_nox_xxx_bookDrawFn_45C7D0(bookWin.C()))
+		add("bookDrawFn_off", ctest_nox_xxx_bookDrawFn_45C7D0((*nox_window)(bookWin.C())))
 
 		// active burst + move + waypoint advance (6648 == 0 -> immediate step)
 		ctest284SetBookGlobals(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, uint32(uintptr(plInfo)), 1, 5, 1, 0, 0, 48, 10, 5, 5)
-		rFn := ctest_nox_xxx_bookDrawFn_45C7D0(bookWin.C())
+		rFn := ctest_nox_xxx_bookDrawFn_45C7D0((*nox_window)(bookWin.C()))
 		_, b648, f636, f640, vx, vy := ctest284GetBookState()
 		add("bookDrawFn_step", rFn, b648, fmt.Sprintf("%.2f,%.2f,%.2f,%.2f", f636, f640, vx, vy), *memmap.PtrUint32(0x5D4594, 1046628))
 
@@ -457,7 +457,7 @@ func TestSmallLegacyFiles284(t *testing.T) {
 			ptBMem.set32(4, uint32(20+dist/2))
 			ctest284SetLightningGlobals(5, 2, 10, 1, 0x11, 0x22, 0x33, 0x44, 0x55)
 			*memmap.PtrUint8(0x5D4594, 1316420) = 1
-			r := ctest_nox_xxx_lightningProc2_4BAE60(ptA, ptB, 1, a4, 1, 1, 1)
+			r := ctest_nox_xxx_lightningProc2_4BAE60((*int2)(ptA), (*int2)(ptB), 1, (*int2)(a4), 1, 1, 1)
 			d448, d476, d492, d472, d436 := ctest284GetLightningState()
 			add(fmt.Sprintf("lightningProc2_%d", dist), r, d448, d476, d492, d472, d436, *memmap.PtrUint32(0x5D4594, 1316500))
 		}
@@ -482,20 +482,20 @@ func TestSmallLegacyFiles284(t *testing.T) {
 		drPtrMem.set16(441, 120)
 		drPtrMem.set16(443, 140)
 
-		add("thing_lightning", ctest_nox_thing_lightning_draw(vp, drPtr))
-		add("thing_chain_lightning", ctest_nox_thing_chain_lightning_bolt_draw(vp, drPtr))
-		add("thing_energy_bolt", ctest_nox_thing_energy_bolt_draw(vp, drPtr))
+		add("thing_lightning", ctest_nox_thing_lightning_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
+		add("thing_chain_lightning", ctest_nox_thing_chain_lightning_bolt_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
+		add("thing_energy_bolt", ctest_nox_thing_energy_bolt_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
 		drPtrMem.set32(433, 2)
-		add("thing_green_bolt", ctest_nox_thing_green_bolt_draw(vp, drPtr), drPtrMem.u32(433))
+		add("thing_green_bolt", ctest_nox_thing_green_bolt_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)), drPtrMem.u32(433))
 
 		// netCode lookup mode (missing sprites -> return 1)
 		drPtrMem.set8(432, 1)
 		drPtrMem.set32(437, 0x1234)
 		drPtrMem.set32(441, 0x5678)
-		add("thing_lightning_net", ctest_nox_thing_lightning_draw(vp, drPtr))
-		add("thing_chain_net", ctest_nox_thing_chain_lightning_bolt_draw(vp, drPtr))
-		add("thing_energy_net", ctest_nox_thing_energy_bolt_draw(vp, drPtr))
-		add("thing_green_net", ctest_nox_thing_green_bolt_draw(vp, drPtr))
+		add("thing_lightning_net", ctest_nox_thing_lightning_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
+		add("thing_chain_net", ctest_nox_thing_chain_lightning_bolt_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
+		add("thing_energy_net", ctest_nox_thing_energy_bolt_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
+		add("thing_green_net", ctest_nox_thing_green_bolt_draw((*noxrender.Viewport)(vp), (*nox_drawable)(drPtr)))
 	}
 
 	add("sounds", len(sounds.evs))

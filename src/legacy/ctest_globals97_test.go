@@ -10,7 +10,7 @@ func ctest_nox_xxx_monsterPopAttackActions_5471B0(a1 int32) {
 	nox_xxx_monsterPopAttackActions_5471B0(a1)
 }
 
-func ctest_sub_531C10(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_sub_531C10(a1 *nox_object_t, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_531C10(a1, a2))
 }
 
@@ -18,6 +18,6 @@ func ctest_sub_545DA0(a1 int32) int32 {
 	return sub_545DA0(a1)
 }
 
-func ctest_sub_516090(a1 unsafe.Pointer, a2 uint32) {
-	sub_516090((*nox_object_t)(a1), a2)
+func ctest_sub_516090(a1 *nox_object_t, a2 uint32) {
+	sub_516090(a1, a2)
 }

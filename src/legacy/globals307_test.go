@@ -23,7 +23,7 @@ func TestSmallLegacyFiles307(t *testing.T) {
 	_ = newTestServer(t)
 
 	// 1. nox_xxx_tile_422C10 version < 3 -> 0
-	writeI32(ctest_nox_xxx_tile_422C10(2, 0))
+	writeI32(ctest_nox_xxx_tile_422C10(2, nil))
 
 	// 2. set_bitmask_flags_from_plus_separated_names_423930
 	{
@@ -75,23 +75,23 @@ func TestSmallLegacyFiles307(t *testing.T) {
 		n3, freeN3 := alloc.New(node{val: 20})
 		defer freeN3()
 
-		ctest_list_clear_307(unsafe.Pointer(head))
-		writeI32(ctest_sub_425790(unsafe.Pointer(head), unsafe.Pointer(n1)))
-		writeI32(ctest_sub_425790(unsafe.Pointer(head), unsafe.Pointer(n2)))
-		writeI32(ctest_sub_425790(unsafe.Pointer(head), unsafe.Pointer(n3)))
-		for it := ctest_list_next_307(unsafe.Pointer(head)); it != nil; it = ctest_list_next_307(it) {
+		ctest_list_clear_307((*nox_list_item_t)(unsafe.Pointer(head)))
+		writeI32(ctest_sub_425790((*nox_list_item_t)(unsafe.Pointer(head)), unsafe.Pointer(n1)))
+		writeI32(ctest_sub_425790((*nox_list_item_t)(unsafe.Pointer(head)), unsafe.Pointer(n2)))
+		writeI32(ctest_sub_425790((*nox_list_item_t)(unsafe.Pointer(head)), unsafe.Pointer(n3)))
+		for it := ctest_list_next_307((*nox_list_item_t)(unsafe.Pointer(head))); it != nil; it = ctest_list_next_307((*nox_list_item_t)(it)) {
 			writeI32((*node)(it).val)
 		}
 
 		// Descending list
-		ctest_list_clear_307(unsafe.Pointer(head))
+		ctest_list_clear_307((*nox_list_item_t)(unsafe.Pointer(head)))
 		n1.prev, n1.next = 0, 0
 		n2.prev, n2.next = 0, 0
 		n3.prev, n3.next = 0, 0
-		ctest_sub_4257F0(unsafe.Pointer(head), unsafe.Pointer(n2))
-		ctest_sub_4257F0(unsafe.Pointer(head), unsafe.Pointer(n1))
-		ctest_sub_4257F0(unsafe.Pointer(head), unsafe.Pointer(n3))
-		for it := ctest_list_next_307(unsafe.Pointer(head)); it != nil; it = ctest_list_next_307(it) {
+		ctest_sub_4257F0((*nox_list_item_t)(unsafe.Pointer(head)), unsafe.Pointer(n2))
+		ctest_sub_4257F0((*nox_list_item_t)(unsafe.Pointer(head)), unsafe.Pointer(n1))
+		ctest_sub_4257F0((*nox_list_item_t)(unsafe.Pointer(head)), unsafe.Pointer(n3))
+		for it := ctest_list_next_307((*nox_list_item_t)(unsafe.Pointer(head))); it != nil; it = ctest_list_next_307((*nox_list_item_t)(it)) {
 			writeI32((*node)(it).val)
 		}
 	}
@@ -100,11 +100,11 @@ func TestSmallLegacyFiles307(t *testing.T) {
 	{
 		origFlags := noxflags.GetGame()
 		noxflags.ResetGame()
-		writeU32(uint32(ctest_sub_425CA0(0, 0)))
+		writeU32(uint32(ctest_sub_425CA0(nil, nil)))
 		ctest_sub_425F10(nil)
 		writeU32(uint32(ctest_nox_xxx_net_4263C0()))
 		noxflags.SetGame(noxflags.GameFlag(0x2000))
-		writeU32(uint32(ctest_sub_425CA0(0, 0)))
+		writeU32(uint32(ctest_sub_425CA0(nil, nil)))
 		ctest_sub_425F10(nil)
 		noxflags.ResetGame()
 		noxflags.SetGame(origFlags)
@@ -128,21 +128,21 @@ func TestSmallLegacyFiles307(t *testing.T) {
 
 		// Inside distance, projects to (50, 0)
 		pt[0], pt[1] = 50, 3
-		writeI32(ctest_sub_427DF0(unsafe.Pointer(&pt[0]), &seg[0], 5.0))
+		writeI32(ctest_sub_427DF0((*int2)(unsafe.Pointer(&pt[0])), (*int4)(unsafe.Pointer(&seg[0])), 5.0))
 		writeI32(pt[0])
 		writeI32(pt[1])
 
 		// Too far perpendicularly
 		pt[0], pt[1] = 50, 20
-		writeI32(ctest_sub_427DF0(unsafe.Pointer(&pt[0]), &seg[0], 5.0))
+		writeI32(ctest_sub_427DF0((*int2)(unsafe.Pointer(&pt[0])), (*int4)(unsafe.Pointer(&seg[0])), 5.0))
 
 		// Past end of segment
 		pt[0], pt[1] = 120, 1
-		writeI32(ctest_sub_427DF0(unsafe.Pointer(&pt[0]), &seg[0], 5.0))
+		writeI32(ctest_sub_427DF0((*int2)(unsafe.Pointer(&pt[0])), (*int4)(unsafe.Pointer(&seg[0])), 5.0))
 
 		// Before start of segment
 		pt[0], pt[1] = -10, 1
-		writeI32(ctest_sub_427DF0(unsafe.Pointer(&pt[0]), &seg[0], 5.0))
+		writeI32(ctest_sub_427DF0((*int2)(unsafe.Pointer(&pt[0])), (*int4)(unsafe.Pointer(&seg[0])), 5.0))
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))

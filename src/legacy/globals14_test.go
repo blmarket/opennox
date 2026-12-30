@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -198,7 +199,7 @@ func TestMapgenGridAlloc(t *testing.T) {
 		a1 := newCmem(t, 72)
 		a1.set32(68, uint32(n))
 		grid.set32(0, 0x1234)
-		res = append(res, ctest_sub_520EA0(a1.addr(0)), half.u32(0), size.u32(0))
+		res = append(res, ctest_sub_520EA0((*mapgen.Theme)(intPtr(a1.addr(0)))), half.u32(0), size.u32(0))
 		m := int(2*n + 1)
 		rows := cmemAt(unsafe.Pointer(uintptr(grid.u32(0))), 4*m)
 		for i := 0; i < m; i++ {
@@ -212,7 +213,7 @@ func TestMapgenGridAlloc(t *testing.T) {
 	a1 := newCmem(t, 72)
 	a1.set32(68, 0xFFFFFFFF)
 	grid.set32(0, 0x1234)
-	res = append(res, ctest_sub_520EA0(a1.addr(0)), half.u32(0), size.u32(0), grid.u32(0))
+	res = append(res, ctest_sub_520EA0((*mapgen.Theme)(intPtr(a1.addr(0)))), half.u32(0), size.u32(0), grid.u32(0))
 	require.Equal(t, "ba0b6caa27176ccde63f76ff7cfafa71c3c75f69", hashResults(res...))
 }
 

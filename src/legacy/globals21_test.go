@@ -46,9 +46,9 @@ func (o *serverObjs) add(typ string) uint32 {
 }
 
 // addAt adds the object at the address (if any), made by the C code.
-func (o *serverObjs) addAt(p uint32) {
-	if p != 0 {
-		o.objs = append(o.objs, (*server.Object)(unsafe.Pointer(uintptr(p))))
+func (o *serverObjs) addAt(p *server.Object) {
+	if p != nil {
+		o.objs = append(o.objs, p)
 	}
 }
 
@@ -151,8 +151,8 @@ func TestTradeSessionsFree(t *testing.T) {
 			if p != nil {
 				se := cmemAt(p, 64)
 				mems = append(mems, se)
-				objs.addAt(se.u32(48))
-				objs.addAt(se.u32(52))
+				objs.addAt((*server.Object)(intPtr(int32(se.u32(48)))))
+				objs.addAt((*server.Object)(intPtr(int32(se.u32(52)))))
 			}
 		case op == 0 || len(sessions) == 0:
 			if r.IntN(4) == 0 {
@@ -162,7 +162,7 @@ func TestTradeSessionsFree(t *testing.T) {
 			res = append(res, ctest_sub_50E360(), shops.clone())
 			sessionsCls.set32(0, uint32(uintptr(sh)))
 		default:
-			ctest_sub_510000(sessions[r.IntN(len(sessions))].ptr(0))
+			ctest_sub_510000((*server.TradeSession)(sessions[r.IntN(len(sessions))].ptr(0)))
 		}
 		refs := append(append(testMems{}, mems...), objs.mems()...)
 		res = append(res, refs.ref(head.u32(0)), s.Objs.Alive-alive, wordsRefs(mems, refs))
@@ -212,7 +212,7 @@ func TestUnitsListRemove(t *testing.T) {
 		}
 		alive := s.Objs.Alive
 		refs := append(append(testMems{}, fakes...), objs.mems()...)
-		res = append(res, ctest_sub_504A10(a1), s.Objs.Alive-alive)
+		res = append(res, ctest_sub_504A10((*server.Object)(intPtr(a1))), s.Objs.Alive-alive)
 		res = append(res, listOrder(list.u32(0), nodes, 4))
 		var live testMems
 		for p := list.u32(0); p != 0; p = live[len(live)-1].u32(4) {

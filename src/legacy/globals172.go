@@ -15,7 +15,7 @@ func sub_4A49A0() int32 {
 	// function 13 read before), destroys the window (at 1307736), and calls the function.
 	v0 := nox_wnd_xxx_1307732.field_13
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1307732)
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1307736))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1307736)))))
 	ccall.CallIntVoid(unsafe.Pointer(v0))
 	return 1
 }
@@ -36,8 +36,8 @@ func sub_4CBBB0() int32 {
 	// function.
 	v0 := nox_wnd_xxx_1522608.field_13
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1522608)
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1522604))
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1522612))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1522604)))))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1522612)))))
 	ccall.CallIntVoid(unsafe.Pointer(v0))
 	return 1
 }
@@ -49,8 +49,8 @@ func sub_4A6C90() int32 {
 	// for the flag 0x2000 of the game, or destroys the GUI.
 	v0 := nox_wnd_xxx_1308092.field_13
 	nox_gui_freeAnimation_43C570(nox_wnd_xxx_1308092)
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1308084))
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1308088))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1308084)))))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1308088)))))
 	if v0 != nil {
 		ccall.CallIntVoid(unsafe.Pointer(v0))
 		return 1

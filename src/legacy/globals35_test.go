@@ -65,7 +65,7 @@ func TestInterestingIds(t *testing.T) {
 		case 0:
 			ret = ctest_nox_xxx_netSendInterestingId_4D7BE0(unit.addr(0))
 		case 1:
-			ret = selfOr(ctest_sub_4D7E50(unit.ptr(0)), unit.addr(0))
+			ret = selfOr(ctest_sub_4D7E50((*nox_object_t)(unit.ptr(0))), unit.addr(0))
 		case 2:
 			ret = ctest_sub_4D7EA0()
 		case 3:

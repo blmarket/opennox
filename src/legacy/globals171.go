@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -33,7 +34,7 @@ func sub_43DA80() int32 {
 	// levels at 816372) at its depth at 816368, of 6 at most (as a signed int). Whether pushed.
 	if int32(dword_5d4594_816368) < 6 {
 		off := 815772 + 16*(uint32(dword_5d4594_816368)+6*uint32(dword_5d4594_816372))
-		sub_43DD10(memmap.PtrOff(0x5D4594, uintptr(off)))
+		sub_43DD10((*music.MusicState)(memmap.PtrOff(0x5D4594, uintptr(off))))
 		dword_5d4594_816368++
 		return 1
 	}

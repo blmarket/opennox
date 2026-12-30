@@ -24,7 +24,7 @@ func sub_509C30(pl *nox_playerInfo) {
 	v1.field_24 = pl.field_2068
 	cStrcpy(&v1.name[0], &pl.field_2096[0])
 	v1.playerClass = c294_playerClass(pl)
-	sub_4257F0((*int32)(memmap.PtrOff(0x5D4594, 1599676)), (*uint32)(unsafe.Pointer(v1)))
+	sub_4257F0((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1599676)), (*uint32)(unsafe.Pointer(v1)))
 }
 
 func nox_xxx_math_509ED0(a1 *float2) int32 {
@@ -43,7 +43,7 @@ func nox_xxx_monsterCallDieFn_50A3D0(a1 *uint32) int32 {
 	p1 := unsafe.Pointer(a1)
 	v1 := AsObjectP(p1).UpdateData
 	if nox_common_gameFlags_check_40A5C0(4096) {
-		sub_50E1E0(int32(uintptr(p1)))
+		sub_50E1E0((*server.Object)(p1))
 	}
 	for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 		if unsafe.Pointer(nox_xxx_playerGetPossess_4DDF30(i)) == p1 {
@@ -53,7 +53,7 @@ func nox_xxx_monsterCallDieFn_50A3D0(a1 *uint32) int32 {
 	nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(p1))
 	nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), 31, internCStr("GAME4_1.c"), 117)
 	nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(p1), 30, internCStr("GAME4_1.c"), 118)
-	result := nox_xxx_unitIsZombie_534A40(int32(uintptr(p1)))
+	result := nox_xxx_unitIsZombie_534A40((*server.Object)(p1))
 	if result == 0 {
 		AsObjectP(p1).ObjFlags = object.Flags(uint32(AsObjectP(p1).ObjFlags) &^ uint32(0x80))
 		nox_xxx_action_4DA9F0((*nox_object_t)(p1))
@@ -75,7 +75,7 @@ func nox_xxx_monsterCallDieFn_50A3D0(a1 *uint32) int32 {
 			v8 := AsObjectP(v6).UpdateData
 			AsObjectP(p1).ObjSubClass = object.SubClass(uint32(AsObjectP(p1).ObjSubClass) &^ uint32(0x80))
 			plInd := int32(asPlayerUpdate(v8).Player.PlayerInd)
-			nox_xxx_netFxShield_0_4D9200(plInd, int32(uintptr(p1)))
+			nox_xxx_netFxShield_0_4D9200(plInd, (*server.Object)(p1))
 			nox_xxx_netUnmarkMinimapObj_417300(int(plInd), (*nox_object_t)(p1), 1)
 		}
 		AsObjectP(p1).ObjSubClass = object.SubClass(uint32(AsObjectP(p1).ObjSubClass) &^ uint32(0x100))
@@ -129,7 +129,7 @@ func sub_50D2E0(a1 int32) int32 {
 	v2 := int32(mud.Field74)
 	if v2 != 0 && mud.Field2 == 0 {
 		v3 := int32(mud.Field91)
-		v4 := u32Ptr(monsterWaypoints(v1)[v3])
+		v4 := u32Ptr(monsterWaypoints((*server.MonsterUpdateData)(v1))[v3])
 		wp := asWaypoint(v4)
 		v5 := float64(wp.PosVec.X) - float64(AsObjectP(p1).PosVec.X)
 		v6 := float64(wp.PosVec.Y) - float64(AsObjectP(p1).PosVec.Y)
@@ -139,7 +139,7 @@ func sub_50D2E0(a1 int32) int32 {
 				return 1
 			}
 			mud.Field91 = uint32(v3 + 1)
-			v4 = u32Ptr(monsterWaypoints(v1)[v3+1])
+			v4 = u32Ptr(monsterWaypoints((*server.MonsterUpdateData)(v1))[v3+1])
 		}
 		v8 := unsafe.Pointer(&(*nox_waypoint_t)(v4).pos)
 		nox_xxx_creatureSetDetailedPath_50D220((*nox_object_t)(p1), (*float2)(v8))
@@ -700,7 +700,7 @@ func nox_xxx_loadShopItems_50E970(a1 *server.TradeSession) {
 						if v35 != nil {
 							if uint32(v35.ObjClass)&0x13001000 != 0 {
 								attrs.Modifiers = it.Mods
-								nox_xxx_modifSetItemAttrs_4E4990(asObjectC(v35), (*int32)(unsafe.Pointer(attrs)))
+								nox_xxx_modifSetItemAttrs_4E4990(asObjectC(v35), attrs)
 							}
 							xfer := uint32(uintptr(v35.Xfer))
 							if xfer == fnSpell {
@@ -761,12 +761,12 @@ func sub_50F3A0(a1 *server.TradeSession) {
 	for i := a1.Offer1; i != nil; i = i.Next {
 		nox_xxx_inventoryPutImpl_4F3070(asObjectC(a1.Player1), asObjectC(i.Item), 1)
 	}
-	nox_xxx_playerAddGold_4FA590(int32(uintptr(unsafe.Pointer(a1.Player1))), int32(*(*uint32)(a1.GoldObj1.InitData)))
+	nox_xxx_playerAddGold_4FA590((*server.Object)(unsafe.Pointer(a1.Player1)), int32(*(*uint32)(a1.GoldObj1.InitData)))
 	sub_50F450(a1.Player1)
 	for j := a1.Offer2; j != nil; j = j.Next {
 		nox_xxx_inventoryPutImpl_4F3070(asObjectC(a1.Player2), asObjectC(j.Item), 1)
 	}
-	nox_xxx_playerAddGold_4FA590(int32(uintptr(unsafe.Pointer(a1.Player2))), int32(*(*uint32)(a1.GoldObj2.InitData)))
+	nox_xxx_playerAddGold_4FA590((*server.Object)(unsafe.Pointer(a1.Player2)), int32(*(*uint32)(a1.GoldObj2.InitData)))
 	sub_50F450(a1.Player2)
 	a1.DetachPlayer(a1.Player1)
 	a1.DetachPlayer(a1.Player2)
@@ -834,7 +834,7 @@ func sub_50F790(a1 *server.TradeSession, a2 *server.Object, a3 *server.TradeItem
 
 func sub_50F7F0(a1, a2 *server.Object) *uint32 {
 	if uint8(a1.ObjClass)&4 != 0 {
-		return (*uint32)(unsafe.Pointer(nox_xxx_playerAddGold_4FA590(int32(uintptr(unsafe.Pointer(a1))), int32(*(*uint32)(a2.InitData)))))
+		return (*uint32)(unsafe.Pointer(nox_xxx_playerAddGold_4FA590((*server.Object)(unsafe.Pointer(a1)), int32(*(*uint32)(a2.InitData)))))
 	}
 	return (*uint32)(unsafe.Pointer(a1))
 }
@@ -846,12 +846,12 @@ func sub_50FB90(a1 *server.TradeSession) *uint32 {
 	}
 	v3 := a1.GoldObj1.InitData
 	if isP1 != 0 {
-		nox_xxx_playerAddGold_4FA590(int32(uintptr(unsafe.Pointer(a1.Player1))), int32(*(*int32)(v3)))
+		nox_xxx_playerAddGold_4FA590((*server.Object)(unsafe.Pointer(a1.Player1)), int32(*(*int32)(v3)))
 	}
 	*(*uint32)(v3) = 0
 	v5 := a1.GoldObj2.InitData
 	if uint8(a1.Player2.ObjClass)&4 != 0 {
-		nox_xxx_playerAddGold_4FA590(int32(uintptr(unsafe.Pointer(a1.Player2))), int32(*(*int32)(v5)))
+		nox_xxx_playerAddGold_4FA590((*server.Object)(unsafe.Pointer(a1.Player2)), int32(*(*int32)(v5)))
 	}
 	*(*uint32)(v5) = 0
 	a1.Gold1 = a1.OfferTotal(a1.Player1)
@@ -862,7 +862,7 @@ func sub_50FB90(a1 *server.TradeSession) *uint32 {
 		if res < v8 {
 			v12 := v8 - res
 			if uint8(a1.Player2.ObjClass)&4 != 0 {
-				v13 := uint32(nox_xxx_playerGetGold_4FA6B0(int32(uintptr(unsafe.Pointer(a1.Player2)))))
+				v13 := uint32(nox_xxx_playerGetGold_4FA6B0(a1.Player2))
 				delta := v12
 				if v13 < v12 {
 					delta = v13
@@ -870,7 +870,7 @@ func sub_50FB90(a1 *server.TradeSession) *uint32 {
 				a1.Gold2 += uint32(delta)
 				g2 := a1.GoldObj2.InitData
 				*(*uint32)(g2) = *(*uint32)(g2) + delta
-				return (*uint32)(unsafe.Pointer(nox_xxx_playerSubGold_4FA5D0(int32(uintptr(unsafe.Pointer(a1.Player2))), uint32(delta))))
+				return (*uint32)(unsafe.Pointer(nox_xxx_playerSubGold_4FA5D0((*server.Object)(unsafe.Pointer(a1.Player2)), uint32(delta))))
 			}
 			a1.Gold2 = uint32(v8)
 			g2 := a1.GoldObj2.InitData
@@ -881,7 +881,7 @@ func sub_50FB90(a1 *server.TradeSession) *uint32 {
 	}
 	v9 := res - v8
 	if uint8(a1.Player1.ObjClass)&4 != 0 {
-		v10 := uint32(nox_xxx_playerGetGold_4FA6B0(int32(uintptr(unsafe.Pointer(a1.Player1)))))
+		v10 := uint32(nox_xxx_playerGetGold_4FA6B0(a1.Player1))
 		delta := v9
 		if v10 < v9 {
 			delta = v10
@@ -889,7 +889,7 @@ func sub_50FB90(a1 *server.TradeSession) *uint32 {
 		a1.Gold1 += uint32(delta)
 		g1 := a1.GoldObj1.InitData
 		*(*uint32)(g1) = *(*uint32)(g1) + delta
-		return (*uint32)(unsafe.Pointer(nox_xxx_playerSubGold_4FA5D0(int32(uintptr(unsafe.Pointer(a1.Player1))), uint32(delta))))
+		return (*uint32)(unsafe.Pointer(nox_xxx_playerSubGold_4FA5D0((*server.Object)(unsafe.Pointer(a1.Player1)), uint32(delta))))
 	}
 	a1.Gold1 = uint32(v9 + v8)
 	g1 := a1.GoldObj1.InitData
@@ -993,7 +993,7 @@ func sub_5108D0(a1 *server.Object, a2 *server.TradeSession, a3 int32) *uint32 {
 
 func sub_510AE0(a1 *server.Object, a2 *server.TradeSession, a3 *uint32) *uint32 {
 	p1 := int32(uintptr(unsafe.Pointer(a1)))
-	result := u32Ptr(uint32(nox_xxx_playerGetGold_4FA6B0(p1)))
+	result := u32Ptr(uint32(nox_xxx_playerGetGold_4FA6B0((*server.Object)(intPtr(p1)))))
 	v4 := a1.InvFirstItem
 	v5 := asPlayerUpdate(a1.UpdateData)
 	if v4 != nil {
@@ -1005,13 +1005,13 @@ func sub_510AE0(a1 *server.Object, a2 *server.TradeSession, a3 *uint32) *uint32 
 			}
 		}
 		v6 := nox_xxx_shopGetItemCost_50E3D0(2, a2, v4)
-		nox_xxx_playerSubGold_4FA5D0(p1, uint32(v6))
+		nox_xxx_playerSubGold_4FA5D0((*server.Object)(intPtr(p1)), uint32(v6))
 		nox_xxx_unitSetHP_4E4560(asObjectC(v4), uint16(v4.HealthData.Max))
 		plInd := int32(v5.Player.PlayerInd)
 		nox_xxx_itemReportHealth_4D87A0(plInd, asObjectC(v4))
 		if uint32(v4.ObjClass)&0x1000 != 0 && uint32(v4.ObjSubClass)&0x47F0000 != 0 {
 			v8 := v4.UseData.Ptr
-			if nox_xxx_rechargeItem_53C520(int32(uintptr(unsafe.Pointer(v4))), 100) != 0 {
+			if nox_xxx_rechargeItem_53C520((*server.Object)(unsafe.Pointer(v4)), 100) != 0 {
 				nox_xxx_netReportCharges_4D82B0(plInd, asObjectC(v4), int8((*mapWeaponUse)(v8).Current), int8((*mapWeaponUse)(v8).Limit))
 			}
 		}
@@ -1023,7 +1023,7 @@ func sub_510AE0(a1 *server.Object, a2 *server.TradeSession, a3 *uint32) *uint32 
 
 func sub_510D10(a1 *server.Object, a2 *server.TradeSession, a3 int32, a4 uint32) {
 	p1 := int32(uintptr(unsafe.Pointer(a1)))
-	nox_xxx_playerGetGold_4FA6B0(p1)
+	nox_xxx_playerGetGold_4FA6B0((*server.Object)(intPtr(p1)))
 	v5 := asPlayerUpdate(a1.UpdateData)
 	if a4 != 0 {
 		for v6 := uint32(0); ; {
@@ -1040,7 +1040,7 @@ func sub_510D10(a1 *server.Object, a2 *server.TradeSession, a3 int32, a4 uint32)
 			sub_4ED0C0(asObjectC(a1), asObjectC(v7))
 			nox_xxx_delayedDeleteObject_4E5CC0(asObjectC(v7))
 			v8 := nox_xxx_shopGetItemCost_50E3D0(0, a2, v7)
-			nox_xxx_playerAddGold_4FA590(p1, v8)
+			nox_xxx_playerAddGold_4FA590((*server.Object)(intPtr(p1)), v8)
 			sub_4D8870(int32(v5.Player.PlayerInd), p1)
 			v6++
 			if v6 >= a4 {

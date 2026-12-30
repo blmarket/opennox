@@ -35,7 +35,7 @@ func TestAllocSteadyState_AudioCacheAndFreeList(t *testing.T) {
 	require.NotNil(t, p2)
 	runtime.GC()
 
-	ctest_sub_4BD3C0(cache)
+	ctest_sub_4BD3C0((*nox_audio_sample_cache_t)(cache))
 	runtime.GC()
 
 	// Failure path: negative sample count triggers rollback of partial allocations.

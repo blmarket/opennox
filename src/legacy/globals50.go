@@ -27,7 +27,7 @@ func sub_4207E0() int32 {
 
 func sub_425A50() *nox_player_team_t {
 	// The first of the teams (of the list at 599460).
-	return (*nox_player_team_t)(listNext(memmap.PtrOff(0x5D4594, 599460)))
+	return (*nox_player_team_t)(listNext((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 599460))))
 }
 
 func nox_xxx_wallGet_426A30() int32 {

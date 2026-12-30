@@ -32,8 +32,8 @@ func g339Sub4E41B0(path *byte) int32 {
 func g339Sub4E43F0(path *byte) uintptr {
 	return uintptr(unsafe.Pointer(sub_4E43F0((*int8)(unsafe.Pointer(path)))))
 }
-func g339UnitSetHP(obj unsafe.Pointer, amount uint16) int32 {
-	return int32(nox_xxx_unitSetHP_4E4560((*nox_object_t)(obj), uint16(amount)))
+func g339UnitSetHP(obj *nox_object_t, amount uint16) int32 {
+	return int32(nox_xxx_unitSetHP_4E4560(obj, uint16(amount)))
 }
 func g339SetUnitBuffFlags(a1 unsafe.Pointer, a2 int32) uintptr {
 	return uintptr(unsafe.Pointer(nox_xxx_setUnitBuffFlags_4E48F0(int32(uintptr(a1)), int32(a2))))

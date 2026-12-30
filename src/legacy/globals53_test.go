@@ -3,6 +3,8 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
 	"github.com/stretchr/testify/require"
 )
 
@@ -45,7 +47,7 @@ func TestMapQuestSetters(t *testing.T) {
 			d := newCmem(t, 8)
 			d.set32(0, uint32(r.IntN(3)-1))
 			d.set32(4, uint32(r.IntN(3)-1))
-			ret = ctest_nox_xxx_xferDirectionToAngle_509E00(d.ptr(0))
+			ret = ctest_nox_xxx_xferDirectionToAngle_509E00((*xfer.Int2)(d.ptr(0)))
 		case 2:
 			ret = ctest_nox_xxx_getQuestStage_51A930()
 		case 3:
@@ -61,7 +63,7 @@ func TestMapQuestSetters(t *testing.T) {
 				o[96+8*i] = []uint8{cmemmap(0x973F18, 35972, 1)[0], uint8(r.Uint32())}[r.IntN(2)]
 			}
 			a2 := []int32{other.addr(0), o.addr(0), int32(r.Uint32())}[r.IntN(3)]
-			ret = ctest_sub_51D2C0(o.addr(0), a2)
+			ret = ctest_sub_51D2C0((*server.Waypoint)(intPtr(o.addr(0))), (*server.Waypoint)(intPtr(a2)))
 			// (Of the links, but the address of the other object.)
 			links := cmem(o.clone())
 			for i := 92; i < 476; i += 8 {
@@ -75,7 +77,7 @@ func TestMapQuestSetters(t *testing.T) {
 			ud.set32(508, s.Frame()-uint32([]int{0, 1, 89, 90, 91, 179, 180, int(r.Uint32())}[r.IntN(8)]))
 			o := newObject(t)
 			o.setPtr(748, ud)
-			ret = ctest_nox_xxx_mobGetMoveAttemptTime_534810(o.ptr(0))
+			ret = ctest_nox_xxx_mobGetMoveAttemptTime_534810((*nox_object_t)(o.ptr(0)))
 		case 6:
 			ret = ctest_nox_xxx_mapLoadRequired_4DCC80()
 		case 7:

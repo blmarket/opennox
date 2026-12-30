@@ -264,7 +264,7 @@ func TestSmallLegacyFiles339(t *testing.T) {
 		putU32(uBuf, 748, uint32(uintptr(unsafe.Pointer(&uUD[0]))))
 		putU32(uUD, 276, uint32(uintptr(unsafe.Pointer(&uPl[0]))))
 
-		rHP := g339UnitSetHP(u.CObj(), 77)
+		rHP := g339UnitSetHP((*nox_object_t)(u.CObj()), 77)
 		g339SetUnitBuffFlags(u.CObj(), 0x1234)
 		rec32("hp_buff", uint32(rHP), uint32(getU16(uHP, 0)), getU32(uBuf, 340), getU32(uBuf, 560), getU32(uBuf, 560+31*4))
 	}

@@ -70,9 +70,9 @@ func sub_45DB90() int32 {
 	return 0
 }
 
-func sub_469B90(a1 *int32) int32 {
+func sub_469B90(a1 *rgb56) int32 {
 	// Sets the color (of 3 values) a1 at 142296.
-	c := (*rgb56)(unsafe.Pointer(a1))
+	c := a1
 	*memmap.PtrUint32(0x587000, 142296) = c.R
 	*memmap.PtrUint32(0x587000, 142300) = c.G
 	*memmap.PtrUint32(0x587000, 142304) = c.B

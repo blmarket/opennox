@@ -134,5 +134,5 @@ func Nox_xxx_createTextBubble_48D880(pck []byte, text string) {
 	defer pfree()
 	ctext, tfree := CWString(text)
 	defer tfree()
-	nox_xxx_createTextBubble_48D880(unsafe.Pointer(&cpck[0]), ctext)
+	nox_xxx_createTextBubble_48D880((*textBubblePacket292)(unsafe.Pointer(&cpck[0])), ctext)
 }

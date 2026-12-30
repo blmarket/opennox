@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/audio"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -30,28 +33,28 @@ func ctest_sub_425A60(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_425A60((*nox_player_team_t)(a1)))
 }
 
-func ctest_sub_425BC0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_425BC0((*nox_player_team_t)(a1)))
+func ctest_sub_425BC0(a1 *nox_player_team_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_425BC0(a1))
 }
 
 func ctest_sub_425BE0(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_425BE0((*nox_player_team_member_t)(a1)))
 }
 
-func ctest_sub_427C80(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_427C80((*int4)(a1), (*int4)(a2))
+func ctest_sub_427C80(a1 *int4, a2 *int4) int32 {
+	return sub_427C80(a1, a2)
 }
 
-func ctest_sub_42C360(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C360((*nox_packet_t)(a1), (*nox_packet_field_t)(a2)))
+func ctest_sub_42C360(a1 *nox_packet_t, a2 *nox_packet_field_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C360(a1, a2))
 }
 
-func ctest_nox_gui_windowCopyDrawData_46AF80(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_gui_windowCopyDrawData_46AF80((*nox_window)(a1), a2)
+func ctest_nox_gui_windowCopyDrawData_46AF80(a1 *nox_window, a2 unsafe.Pointer) int32 {
+	return nox_gui_windowCopyDrawData_46AF80(a1, a2)
 }
 
-func ctest_sub_486E90(a1 unsafe.Pointer) int32 {
-	return sub_486E90((*nox_audio_voice_t)(a1))
+func ctest_sub_486E90(a1 *nox_audio_voice_t) int32 {
+	return sub_486E90(a1)
 }
 
 func ctest_sub_487100(a1 unsafe.Pointer) unsafe.Pointer {
@@ -62,7 +65,7 @@ func ctest_sub_4875D0(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_4875D0((**int32)(a1)))
 }
 
-func ctest_sub_4877D0(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
+func ctest_sub_4877D0(a1 *nox_audio_channel_t, a2 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_4877D0(a1, (*int32)(a2)))
 }
 
@@ -70,26 +73,26 @@ func ctest_sub_4877F0(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_4877F0((**int32)(a1)))
 }
 
-func ctest_sub_487810(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_sub_487810(a1 *nox_audio_channel_t, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_487810(a1, a2))
 }
 
-func ctest_sub_487C80(a1 int32) int32 {
+func ctest_sub_487C80(a1 *audio.SampleBufHeader) int32 {
 	return sub_487C80(a1)
 }
 
-func ctest_nox_xxx_utilRect_49F930(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_utilRect_49F930((*int4)(a1), (*int4)(a2), (*int4)(a3)))
+func ctest_nox_xxx_utilRect_49F930(a1 *int4, a2 *int4, a3 *int4) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_utilRect_49F930(a1, a2, a3))
 }
 
 func ctest_nox_common_maplist_next_4D09C0(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_common_maplist_next_4D09C0((*nox_map_list_item)(a1)))
 }
 
-func ctest_sub_9805EB(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_9805EB((*nox_object_t)(a1)))
+func ctest_sub_9805EB(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_9805EB(a1))
 }
 
-func ctest_nox_window_is_child(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_window_is_child((*nox_window)(a1), (*nox_window)(a2))
+func ctest_nox_window_is_child(a1 *nox_window, a2 *nox_window) int32 {
+	return nox_window_is_child(a1, a2)
 }

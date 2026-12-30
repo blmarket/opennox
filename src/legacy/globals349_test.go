@@ -15,9 +15,10 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
-	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 type testServer349 struct {
@@ -97,14 +98,14 @@ func TestSmallLegacyFiles349(t *testing.T) {
 		var offXY [2]int32
 		offXY[0] = 50
 		offXY[1] = 60
-		r1 := g349ServMapLoadPlaceObj(obj1.CObj(), 0, unsafe.Pointer(&offXY[0]))
+		r1 := g349ServMapLoadPlaceObj((*nox_object_t)(obj1.CObj()), nil, (*xfer.Int2)(unsafe.Pointer(&offXY[0])))
 		rec32("place_200000", uint32(r1), getU32(b1, 56), getU32(b1, 60))
 		noxflags.UnsetGame(0x200000)
 
 		// Disallowed type (SetAllowed(false)) without 0x400000 -> frees object and returns 0
 		s.Types.ByID("TestObj349B").SetAllowed(false)
 		obj2 := s.Objs.NewObject(s.Types.ByID("TestObj349B"))
-		r2 := g349ServMapLoadPlaceObj(obj2.CObj(), 0, nil)
+		r2 := g349ServMapLoadPlaceObj((*nox_object_t)(obj2.CObj()), nil, nil)
 		rec32("place_disallowed", uint32(r2))
 		s.Types.ByID("TestObj349B").SetAllowed(true)
 	}
@@ -126,14 +127,14 @@ func TestSmallLegacyFiles349(t *testing.T) {
 		putF32(sb, 60, 456.25)
 
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g349ReadObjectOldVer(src.CObj(), 5, 40)
+		rw := g349ReadObjectOldVer(src, 5, 40)
 		cryptfile.Close()
 		rec32("oldver_w", uint32(rw))
 
 		dst := s.Objs.NewObject(s.Types.ByID("TestObj349A"))
 		db := unsafe.Slice((*byte)(dst.CObj()), 768)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g349ReadObjectOldVer(dst.CObj(), 5, 40)
+		rr := g349ReadObjectOldVer(dst, 5, 40)
 		cryptfile.Close()
 		var dstName string
 		if np := getU32(db, 0); np != 0 {
@@ -163,14 +164,14 @@ func TestSmallLegacyFiles349(t *testing.T) {
 		putU32(sb, 136, 5120) // timer frame (5120 - 5000 = 120)
 
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g349MapReadWriteObjData(src.CObj(), 60)
+		rw := g349MapReadWriteObjData((*nox_object_t)(src.CObj()), 60)
 		cryptfile.Close()
 		rec32("objdata_w", uint32(rw))
 
 		dst := s.Objs.NewObject(s.Types.ByID("TestObj349A"))
 		db := unsafe.Slice((*byte)(dst.CObj()), 768)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g349MapReadWriteObjData(dst.CObj(), 60)
+		rr := g349MapReadWriteObjData((*nox_object_t)(dst.CObj()), 60)
 		cryptfile.Close()
 		var dstName string
 		if np := getU32(db, 0); np != 0 {
@@ -186,7 +187,7 @@ func TestSmallLegacyFiles349(t *testing.T) {
 		binary.LittleEndian.PutUint16(badVer[:], 65)
 		require.NoError(t, os.WriteFile(pBad, badVer[:], 0644))
 		require.NoError(t, cryptfile.OpenGlobal(pBad, cryptfile.ReadOnly, -1))
-		rBad := g349MapReadWriteObjData(dst.CObj(), 60)
+		rBad := g349MapReadWriteObjData((*nox_object_t)(dst.CObj()), 60)
 		cryptfile.Close()
 		rec32("objdata_badver", uint32(rBad))
 	}
@@ -195,7 +196,7 @@ func TestSmallLegacyFiles349(t *testing.T) {
 	{
 		oldXferDef := Nox_xxx_XFerDefault4F49A0
 		Nox_xxx_XFerDefault4F49A0 = func(cf *cryptfile.CryptFile, obj *server.Object, a2 unsafe.Pointer) error {
-			if g349MapReadWriteObjData(obj.CObj(), 60) == 0 {
+			if g349MapReadWriteObjData((*nox_object_t)(obj.CObj()), 60) == 0 {
 				return fmt.Errorf("mapReadWriteObjData failed")
 			}
 			return nil
@@ -204,7 +205,7 @@ func TestSmallLegacyFiles349(t *testing.T) {
 
 		holder := s.Objs.NewObject(s.Types.ByID("TestObj349A"))
 		// a3 <= 0 -> returns 1
-		rec32("xfer_zero", uint32(g349Xfer(50, holder.CObj(), 0)))
+		rec32("xfer_zero", uint32(g349Xfer(50, (*nox_object_t)(holder.CObj()), 0)))
 
 		// Build a file with 1 inventory item (a1=50 < 60: 1-byte len + name + 4-byte crc + DefaultXfer data)
 		p := filepath.Join(tmpDir, "xfer.bin")
@@ -218,7 +219,7 @@ func TestSmallLegacyFiles349(t *testing.T) {
 		// First write DefaultXfer data to a buffer by writing with mapReadWriteObjData
 		pItem := filepath.Join(tmpDir, "xfer_item.bin")
 		require.NoError(t, cryptfile.OpenGlobal(pItem, cryptfile.WriteOnly, -1))
-		require.Equal(t, int32(1), g349MapReadWriteObjData(itemSrc.CObj(), 60))
+		require.Equal(t, int32(1), g349MapReadWriteObjData((*nox_object_t)(itemSrc.CObj()), 60))
 		cryptfile.Close()
 		itemBytes, err := os.ReadFile(pItem)
 		require.NoError(t, err)
@@ -232,7 +233,7 @@ func TestSmallLegacyFiles349(t *testing.T) {
 		require.NoError(t, os.WriteFile(p, buf, 0644))
 
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rx := g349Xfer(50, holder.CObj(), 1)
+		rx := g349Xfer(50, (*nox_object_t)(holder.CObj()), 1)
 		cryptfile.Close()
 		hb := unsafe.Slice((*byte)(holder.CObj()), 768)
 		invPtr := unsafe.Pointer(uintptr(getU32(hb, 504)))

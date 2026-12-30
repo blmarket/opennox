@@ -7,12 +7,12 @@ import (
 // Functions of the next sounds of the events of the audio, and the random names, ported to Go.
 // They keep their C names and signatures, for the C code that calls them.
 
-func sub_451E80(a1 int32) int32 {
+func sub_451E80(a1 *soundInstance) int32 {
 	// The next sound of the event a1 (of its sounds left at 440, of their count at 568, signed). Of
 	// none left, its sounds left are the indexes of its sounds (of their count at 192 of its
 	// definition at 36), from the last. Of the random events (of the flag 2 at 4 of the definition),
 	// a random one of the sounds left, removed; else the last one.
-	s := (*soundInstance)(intPtr(a1))
+	s := a1
 	def := s.Event
 	flags := def.Mode
 	if int32(s.Field568) <= 0 {

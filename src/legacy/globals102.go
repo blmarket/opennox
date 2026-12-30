@@ -34,7 +34,7 @@ func nox_xxx_updateToggle_53B060(a1 *uint32) int8 {
 		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 != 0 {
 			nox_xxx_aud_501960(int32(d.PressSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(int32(uintptr(p)), 1)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Second), intPtr(int32(d.Field4)), p, 10)
+			nox_xxx_scriptCallByEventBlock_502490(&d.Second, (*server.Object)(intPtr(int32(d.Field4))), (*server.Object)(p), 10)
 			d.Field8 = 3
 			AsObjectP(p).Field34 = gameFrame() + gameFPS()
 		}
@@ -42,7 +42,7 @@ func nox_xxx_updateToggle_53B060(a1 *uint32) int8 {
 		if gameFrame() > AsObjectP(p).Field34 && uint8(d.Field0)&1 != 0 {
 			nox_xxx_aud_501960(int32(d.ReleaseSound), obj, 0, 0)
 			nox_xxx_servMarkObjAnimFrame_4E4880(int32(uintptr(p)), 0)
-			nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&d.Third), nil, p, 11)
+			nox_xxx_scriptCallByEventBlock_502490(&d.Third, nil, (*server.Object)(p), 11)
 			st := uint8(0)
 			if d.Field0&2 != 0 {
 				st = 5

@@ -38,7 +38,7 @@ func TestSub450960(t *testing.T) {
 func TestSub4526D0(t *testing.T) {
 	a, b := newCmem(t, 160), newCmem(t, 32)
 	a.setPtr(152, b)
-	require.Equal(t, int32(0), ctest_sub_4526D0(a.addr(0)))
+	require.Equal(t, int32(0), ctest_sub_4526D0((*nox_audio_voice_t)(intPtr(a.addr(0)))))
 	require.Equal(t, uint32(4), b.u32(28))
 }
 
@@ -73,9 +73,9 @@ func TestSub452F10(t *testing.T) {
 	for _, v := range []uint32{0, 0x10000, 0x7FFF0000, 0xFFFF0000, 0x12345678, 0xFFFFFFFF} {
 		b.set32(20, v)
 		for a2 := int32(-3); a2 <= 103; a2++ {
-			res = append(res, ctest_sub_452F10(a.addr(0), a2))
+			res = append(res, ctest_sub_452F10((*soundInstance)(intPtr(a.addr(0))), a2))
 		}
-		res = append(res, ctest_sub_452F10(a.addr(0), -1<<31), ctest_sub_452F10(a.addr(0), 1<<31-1))
+		res = append(res, ctest_sub_452F10((*soundInstance)(intPtr(a.addr(0))), -1<<31), ctest_sub_452F10((*soundInstance)(intPtr(a.addr(0))), 1<<31-1))
 	}
 	require.Equal(t, "6d1cec6f1fdb4ea0218a0865bf7ed23e3b7b18cc", hashResults(res))
 }
@@ -132,7 +132,7 @@ func TestGame2Drawables(t *testing.T) {
 				d.set32(276, v276)
 				d.set32(308, 11)
 				d.set32(312, 12)
-				res = append(res, ctest_sub_459DB0(d.ptr(0)))
+				res = append(res, ctest_sub_459DB0((*nox_drawable)(d.ptr(0))))
 				require.Equal(t, d.addr(0), ctest_nox_xxx_spriteSetFrameMB_45AB80(d.addr(0), 13))
 				res = append(res, int32(d.u32(308)), int32(d.u32(312)))
 			}
@@ -143,8 +143,8 @@ func TestGame2Drawables(t *testing.T) {
 	d2 := newCmem(t, ctestDrawableSize)
 	d.setPtr(416, d2)
 	d.setPtr(368, d2)
-	require.Equal(t, d2.ptr(0), ctest_sub_45A010(d.ptr(0)))
-	require.Equal(t, d2.ptr(0), ctest_nox_drawable_next_45A070(d.ptr(0)))
+	require.Equal(t, d2.ptr(0), ctest_sub_45A010((*nox_drawable)(d.ptr(0))))
+	require.Equal(t, d2.ptr(0), ctest_nox_drawable_next_45A070((*nox_drawable)(d.ptr(0))))
 	require.Nil(t, ctest_nox_drawable_next_45A070(nil))
 
 	d.set32(120, 0x80000001)
@@ -159,7 +159,7 @@ func TestSub45F500(t *testing.T) {
 		m.setPtr(232+4*int(a1), slot)
 		for _, v := range []uint32{0, 1, 2, 3, 0xFFFFFFFD} {
 			slot.set32(36, v)
-			require.Equal(t, int32((v>>1)&1), ctest_sub_45F500(a1, m.addr(0)))
+			require.Equal(t, int32((v>>1)&1), ctest_sub_45F500(a1, (*quickBar)(intPtr(m.addr(0)))))
 		}
 	}
 }

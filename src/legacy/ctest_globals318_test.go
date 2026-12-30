@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/server"
+)
 
 func ctest_4F9AB0(a1 *nox_object_t) int32 {
 	return int32(sub_4F9AB0(a1))
@@ -50,16 +53,16 @@ func ctest_500DA0(a1 int32) int32 {
 	return int32(nox_xxx_summonStart_500DA0(int32(a1)))
 }
 
-func ctest_500F40(a1 int32, a2 unsafe.Pointer) int32 {
-	return int32(sub_500F40(int32(a1), a2))
+func ctest_500F40(a1 *server.DurSpell, a2 *types.Pointf) int32 {
+	return int32(sub_500F40(a1, a2))
 }
 
-func ctest_501690(a1 int32) int32 {
-	return int32(nox_xxx_charmCreature2_501690(int32(a1)))
+func ctest_501690(a1 *server.DurSpell) int32 {
+	return int32(nox_xxx_charmCreature2_501690(a1))
 }
 
-func ctest_5017F0(unit int32) {
-	nox_xxx_banishUnit_5017F0(int32(unit))
+func ctest_5017F0(unit *server.Object) {
+	nox_xxx_banishUnit_5017F0(unit)
 }
 
 func ctest_501C00(a1 *float32, a2 *nox_object_t) int8 {

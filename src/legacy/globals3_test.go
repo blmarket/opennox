@@ -77,7 +77,7 @@ func TestGame2Sounds(t *testing.T) {
 
 	on.set32(0, 0)
 	require.Nil(t, ctest_nox_xxx_draw_452270(0))
-	require.Equal(t, int32(0), ctest_sub_4522A0(0))
+	require.Equal(t, int32(0), ctest_sub_4522A0(nil))
 	require.Nil(t, ctest_sub_452230())
 	on.set32(0, 1)
 	for _, a := range []int32{-1, 0, 1, 1022, 1023, -0x80000000} {
@@ -89,7 +89,7 @@ func TestGame2Sounds(t *testing.T) {
 	}
 	a1 := newCmem(t, 68)
 	a1.set32(64, 0xABCD)
-	require.Equal(t, int32(0xABCD), ctest_sub_4522A0(a1.addr(0)))
+	require.Equal(t, int32(0xABCD), ctest_sub_4522A0((*soundEvent)(intPtr(a1.addr(0)))))
 
 	var res []any
 	for seed := uint64(0); seed < 200; seed++ {
@@ -98,7 +98,7 @@ func TestGame2Sounds(t *testing.T) {
 		fh.set32(0, 0xEE)
 		free.setPtr(0, fh)
 		on.set32(0, uint32(r.IntN(4)))
-		ctest_nox_common_list_clear_425760(head.ptr(0))
+		ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 		mems := testMems{fh}
 		for i := 0; i < r.IntN(5); i++ {
 			it := newCmem(t, 288)
@@ -122,7 +122,7 @@ func TestGame2Sounds(t *testing.T) {
 	fh, it := newCmem(t, 4), newCmem(t, 288)
 	free.setPtr(0, fh)
 	fh.set32(0, 0x1234)
-	ctest_nox_common_list_clear_425760(head.ptr(0))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 	ctest_sub_425900(head.ptr(0), it.ptr(4))
 	it.set32(4+280, 7)
 	require.Equal(t, it.addr(0), ctest_sub_451FE0(it.addr(4)))

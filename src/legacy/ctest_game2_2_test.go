@@ -2,11 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/common/interp"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_4794D0(a1 int32, a2 int32) int32 {
+func ctest_sub_4794D0(a1 *shopGridSlot281, a2 int32) int32 {
 	return sub_4794D0(a1, a2)
 }
 
@@ -26,7 +29,7 @@ func ctest_nox_xxx_spriteChangeLightColor_484BE0(a1 unsafe.Pointer, a2 int32, a3
 	return unsafe.Pointer(nox_xxx_spriteChangeLightColor_484BE0((*uint32)(a1), a2, a3, a4))
 }
 
-func ctest_sub_486640(a1 unsafe.Pointer, a2 int32) int32 {
+func ctest_sub_486640(a1 *interp.TimerGroup, a2 int32) int32 {
 	return sub_486640(a1, a2)
 }
 
@@ -34,12 +37,12 @@ func ctest_sub_4866D0(a1 unsafe.Pointer, a2 int32) int32 {
 	return sub_4866D0((*uint32)(a1), a2)
 }
 
-func ctest_sub_487590(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_487590((*nox_audio_channel_t)(a1), a2)
+func ctest_sub_487590(a1 *nox_audio_channel_t, a2 unsafe.Pointer) int32 {
+	return sub_487590(a1, a2)
 }
 
-func ctest_sub_487D00(a1 unsafe.Pointer) int32 {
-	return sub_487D00((*uint32)(a1))
+func ctest_sub_487D00(a1 *AudioFormat) int32 {
+	return sub_487D00(a1)
 }
 
 func ctest_sub_487D60(a1 int32) int32 {

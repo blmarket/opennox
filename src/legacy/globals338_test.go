@@ -18,6 +18,7 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 type testServer338 struct {
@@ -116,7 +117,7 @@ func TestSmallLegacyFiles338(t *testing.T) {
 		defer freeA2()
 		putU32(iBuf, 0, 0)
 		putU32(iBuf, 4, 0)
-		r := g338Sub5437E0(unsafe.Pointer(&iBuf[0]), unsafe.Pointer(&a2Buf[0]), 46)
+		r := g338Sub5437E0((*mapgen.Int2)(unsafe.Pointer(&iBuf[0])), (*mapgen.TilePlacement)(unsafe.Pointer(&a2Buf[0])), 46)
 		rec32("5437E0_oob", uint32(r))
 	}
 
@@ -181,7 +182,7 @@ func TestSmallLegacyFiles338(t *testing.T) {
 		rec32("dead1", uint32(uint8(r)), getU32(monBuf, 16), getU32(monBuf, 80), uint32(g338GetDeathCalls()))
 
 		// Direct createReleasedSoul
-		g338CreateReleasedSoul(monObj.CObj())
+		g338CreateReleasedSoul(monObj)
 		rec32("soul", memmap.Uint32(0x5D4594, 2489456))
 	}
 

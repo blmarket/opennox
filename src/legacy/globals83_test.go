@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/stretchr/testify/require"
 )
 
@@ -42,7 +43,7 @@ func TestListsFacadesVolumes(t *testing.T) {
 		case 0:
 			ret = ctest_sub_452010()
 		case 1:
-			ret = ctest_nox_xxx_checkFacade_4117E0(strs[r.IntN(len(strs))].ptr(0))
+			ret = ctest_nox_xxx_checkFacade_4117E0((*nox_tileDef_t)(strs[r.IntN(len(strs))].ptr(0)))
 		default:
 			// The drawable of the player (of buffs at 124), or none, and points (of coordinates of
 			// scales, or not).
@@ -63,7 +64,7 @@ func TestListsFacadesVolumes(t *testing.T) {
 			for _, off := range []int{12, 16} {
 				a2.set32(off, v())
 			}
-			ret = ctest_sub_4C4EC0(a1.ptr(0), a2.addr(0))
+			ret = ctest_sub_4C4EC0((*nox_draw_viewport_t)(a1.ptr(0)), (*client.Drawable)(intPtr(a2.addr(0))))
 			player.set32(0, 0)
 		}
 		// (Of the lists, of themselves as refs.)

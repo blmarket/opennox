@@ -56,7 +56,7 @@ func TestSub4280E0DiamondHit(t *testing.T) {
 		{image.Pt(10, 21), false}, // outside bottom bounding box
 	}
 	for _, tc := range cases {
-		if got := sub_4280E0(tc.pt, ptr); got != tc.want {
+		if got := sub_4280E0(tc.pt, (*image.Point)(ptr)); got != tc.want {
 			t.Errorf("sub_4280E0(%v) = %v, want %v", tc.pt, got, tc.want)
 		}
 	}

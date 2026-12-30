@@ -12,6 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 type mapServer359 struct {
@@ -74,14 +75,14 @@ func mapGen359Setup(t *testing.T) *mapServer359 {
 func TestMapGen359Walls(t *testing.T) {
 	s := mapGen359Setup(t).s
 	p, out := newCmem(t, 8), newCmem(t, 4)
-	require.Zero(t, g359Lookup(p.ptr(0), out.ptr(0)))
-	require.Zero(t, g359Lookup(p.ptr(0), nil))
-	require.Zero(t, g359Delete(p.ptr(0)))
+	require.Zero(t, g359Lookup((*float2)(p.ptr(0)), out.ptr(0)))
+	require.Zero(t, g359Lookup((*float2)(p.ptr(0)), nil))
+	require.Zero(t, g359Delete((*float2)(p.ptr(0))))
 	require.Zero(t, g359Wall(nil))
 	p.set32(0, math.Float32bits(16))
 	require.Zero(t, g359Wall(p.ptr(0)))
-	require.Zero(t, g359Lookup(p.ptr(0), out.ptr(0)))
-	require.Zero(t, g359Delete(p.ptr(0)))
+	require.Zero(t, g359Lookup((*float2)(p.ptr(0)), out.ptr(0)))
+	require.Zero(t, g359Delete((*float2)(p.ptr(0))))
 	p.set32(0, 0)
 	tile := cmemmap(0x973F18, 35948, 12)
 	tile.set32(0, 255)
@@ -91,7 +92,7 @@ func TestMapGen359Walls(t *testing.T) {
 	tile.set32(4, 2)
 	tile.set32(8, 1)
 	require.Equal(t, 1, g359Wall(p.ptr(0)))
-	require.Equal(t, 1, g359Lookup(p.ptr(0), out.ptr(0)))
+	require.Equal(t, 1, g359Lookup((*float2)(p.ptr(0)), out.ptr(0)))
 	w := s.Walls.GetWallAtGrid(image.Pt(128, 128))
 	require.NotNil(t, w)
 	require.True(t, w.C() == ldPtr(out.ptr(0), 0))
@@ -110,7 +111,7 @@ func TestMapGen359Walls(t *testing.T) {
 	require.Equal(t, byte(2), w.Field2)
 	cvar(ctestvar_dword_5d4594_251560()).restored(t).set32(0, 0)
 	w.Data = newCmem(t, 16).ptr(0)
-	require.Equal(t, 1, g359Delete(p.ptr(0)))
+	require.Equal(t, 1, g359Delete((*float2)(p.ptr(0))))
 	require.Nil(t, s.Walls.GetWallAtGrid(image.Pt(128, 128)))
 	require.Equal(t, -1, g359Line(p.ptr(0), -1, false))
 	require.Equal(t, 1, g359Line(p.ptr(0), 0, true))
@@ -130,13 +131,13 @@ func TestMapGen359Doors(t *testing.T) {
 	r, d, p := newCmem(t, 376), newCmem(t, 224), newCmem(t, 8)
 	r.setPtr(372, d)
 	for mode := 0; mode < 4; mode++ {
-		require.Zero(t, g359Door(r.ptr(0), p.ptr(0), 4, mode))
+		require.Zero(t, g359Door((*nox_mapgen_room_t)(r.ptr(0)), (*float2)(p.ptr(0)), 4, mode))
 	}
 	copy(d[100:], "Gate")
 	copy(d[160:], "Gate")
 	for mode, dirs := range [][]uint32{{8}, {8, 24}, {16}, {16, 0}} {
 		start := len(ts.placed)
-		require.Equal(t, 1, g359Door(r.ptr(0), p.ptr(0), 4, mode))
+		require.Equal(t, 1, g359Door((*nox_mapgen_room_t)(r.ptr(0)), (*float2)(p.ptr(0)), 4, mode))
 		require.Len(t, ts.placed, start+len(dirs))
 		for i, dir := range dirs {
 			o := ts.placed[start+i]
@@ -167,7 +168,7 @@ func TestMapGen359Objects(t *testing.T) {
 	r := g358Room(t, 1, 80, 40)
 	item, theme := newCmem(t, 100), newCmem(t, 1116)
 	require.Nil(t, g359Spawn(nil))
-	require.Nil(t, g359Move(nil, r.ptr(36)))
+	require.Nil(t, g359Move(nil, (*float2)(r.ptr(36))))
 	require.True(t, g359Move(item.ptr(0), nil) == item.ptr(0))
 	item.set32(68, 1)
 	item.set32(72, 1)
@@ -175,7 +176,7 @@ func TestMapGen359Objects(t *testing.T) {
 		item.set32(0, kind)
 		clear(item[4:64])
 		copy(item[4:], name)
-		return g354Place(theme.ptr(0), r.ptr(0), item.ptr(0))
+		return g354Place((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(r.ptr(0)), (*nox_mapgen_decorItem_t)(item.ptr(0)))
 	}
 	require.Equal(t, uintptr(99), place(99, ""))
 	require.Zero(t, place(0, "None"))

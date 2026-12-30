@@ -13,9 +13,9 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -278,7 +278,7 @@ func (s *Server) onPacketOp(pli ntype.PlayerInd, op netmsg.Op, data []byte, pl *
 			if tm == nil {
 				return 10, true
 			}
-			legacy.Sub_4196D0(unsafe.Pointer(u2.TeamPtr()), tm.C(), netcode, 1)
+			legacy.Sub_4196D0(unsafe.Pointer(u2.TeamPtr()), tm, netcode, 1)
 			return 10, true
 		default:
 			return 0, false
@@ -326,7 +326,7 @@ func (s *Server) onPacketOp(pli ntype.PlayerInd, op netmsg.Op, data []byte, pl *
 		}
 		return 0, false
 	default:
-		res := legacy.Nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(pli, data, pl, u, u.UpdateData)
+		res := legacy.Nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(pli, data, pl, u, (*server.PlayerUpdateData)(u.UpdateData))
 		if res <= 0 || res > len(data) {
 			return 0, false
 		}

@@ -284,8 +284,8 @@ func nox_xxx_drawStringStyle_43F7B0(font unsafe.Pointer, sp *wchar2_t, x, y int)
 	return r.DrawStringStyle(r.GetFonts().AsFont(font), GoWString(sp), image.Point{X: x, Y: y})
 }
 
-func nox_video_drawAnimatedImageOrCursorAt_4BE6D0(a1, a2, a3 int) {
-	GetClient().Nox_video_drawAnimatedImageOrCursorAt(AsImageRefP(unsafe.Pointer(uintptr(a1))), image.Point{X: a2, Y: a3})
+func nox_video_drawAnimatedImageOrCursorAt_4BE6D0(a1 *ImageRef, a2 int, a3 int) {
+	GetClient().Nox_video_drawAnimatedImageOrCursorAt(a1, image.Point{X: a2, Y: a3})
 }
 
 func sub_484C60(a1 float32) int {
@@ -430,13 +430,13 @@ func Get_nullsub_8() unsafe.Pointer {
 	return cptr_nullsub_8
 }
 func Sub_435120(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	sub_435120(a1, a2)
+	sub_435120((*paletteRGBXGame12)(a1), (*paletteRGBGame12)(a2))
 }
 func Sub_435040() {
 	sub_435040()
 }
 func Sub_435150(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	sub_435150((*uint8)(a1), (*int8)(a2))
+	sub_435150((*paletteRGBGame12)(a1), (*paletteRGBXGame12)(a2))
 }
 func Nox_xxx_wndDraw_49F7F0() {
 	nox_xxx_wndDraw_49F7F0()

@@ -53,7 +53,7 @@ func TestPopsMimicsModifiers(t *testing.T) {
 				ud.set32(552+24*i+20, 0)
 			}
 			ud[544] = uint8(int8([]int{-1, 0, 0, 1, 2, 5, 21, 22, 23}[r.IntN(9)]))
-			ret = []any{ctest_nox_ai_action_pop_532100(obj.addr(0)), obj[120:136].clone(), ud[:1450].clone()}
+			ret = []any{ctest_nox_ai_action_pop_532100((*nox_object_t)(intPtr(obj.addr(0)))), obj[120:136].clone(), ud[:1450].clone()}
 		case 1:
 			// The players (of their units at 2056, or none), and the objects of the server (of their
 			// classes at 8, teams at 52, and the bits of the players at 140 and 144).

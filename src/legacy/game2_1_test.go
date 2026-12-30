@@ -4,6 +4,8 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/stretchr/testify/require"
 )
 
@@ -29,7 +31,7 @@ func TestSub4622E0(t *testing.T) {
 		bitCombos([]uint32{1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200}, func(v2 uint32) {
 			d.set32(112, v1)
 			d.set32(116, v2)
-			res = append(res, ctest_sub_4622E0(d.addr(0)))
+			res = append(res, ctest_sub_4622E0((*client.Drawable)(intPtr(d.addr(0)))))
 		})
 	})
 	require.Equal(t, "0b9a22e5cdab1c9579ae661eb87716a8577c8593", hashResults(res))
@@ -97,9 +99,9 @@ func TestWndSetters(t *testing.T) {
 func TestSub46AF40(t *testing.T) {
 	require.Nil(t, ctest_sub_46AF40(nil))
 	w := newCmem(t, ctestWindowSize)
-	require.Nil(t, ctest_sub_46AF40(w.ptr(0)))
+	require.Nil(t, ctest_sub_46AF40((*gui.Window)(w.ptr(0))))
 	w.set32(236, 0x1234)
-	require.Equal(t, unsafe.Pointer(uintptr(0x1234)), ctest_sub_46AF40(w.ptr(0)))
+	require.Equal(t, unsafe.Pointer(uintptr(0x1234)), ctest_sub_46AF40((*gui.Window)(w.ptr(0))))
 }
 
 // testWindows is a tree of windows: a root with children, and the children with their own.
@@ -162,13 +164,13 @@ func TestSub46B630(t *testing.T) {
 		tw := newTestWindows(t, seed, 1+int(seed%12))
 		for x := int32(-12); x <= 90; x += 3 {
 			for y := int32(-12); y <= 90; y += 4 {
-				p := ctest_sub_46B630(tw.w[0].ptr(0), x, y)
+				p := ctest_sub_46B630((*nox_window)(tw.w[0].ptr(0)), x, y)
 				res = append(res, tw.index(uint32(uintptr(p))))
 			}
 		}
 		// A start below the root.
 		if len(tw.w) > 2 {
-			p := ctest_sub_46B630(tw.w[2].ptr(0), 20, 20)
+			p := ctest_sub_46B630((*nox_window)(tw.w[2].ptr(0)), 20, 20)
 			res = append(res, tw.index(uint32(uintptr(p))))
 		}
 	}
@@ -181,7 +183,7 @@ func TestWnd46C2A0(t *testing.T) {
 	for seed := uint64(0); seed < 40; seed++ {
 		tw := newTestWindows(t, seed, 1+int(seed%12))
 		for _, w := range tw.w {
-			res = append(res, ctest_nox_xxx_wnd_46C2A0(w.ptr(0)))
+			res = append(res, ctest_nox_xxx_wnd_46C2A0((*nox_window)(w.ptr(0))))
 		}
 	}
 	require.Equal(t, "dfb1cb6192e3b4b4f7e03a401fc2f8943ac03f11", hashResults(res))
@@ -199,8 +201,8 @@ func TestViewportPos(t *testing.T) {
 		}
 		p.set32(0, r.Uint32())
 		p.set32(4, r.Uint32())
-		res = append(res, ctest_sub_4739E0(vp.ptr(0), p.ptr(0), out.ptr(0)), int32(out.u32(0)), int32(out.u32(4)))
-		res = append(res, ctest_sub_473A10(vp.ptr(0), p.ptr(0), out.ptr(0)), int32(out.u32(0)), int32(out.u32(4)))
+		res = append(res, ctest_sub_4739E0(vp.ptr(0), (*int2)(p.ptr(0)), (*int2)(out.ptr(0))), int32(out.u32(0)), int32(out.u32(4)))
+		res = append(res, ctest_sub_473A10(vp.ptr(0), (*int2)(p.ptr(0)), out.ptr(0)), int32(out.u32(0)), int32(out.u32(4)))
 	}
 	require.Equal(t, "8dea6759d55dda1f0c51da0c3ba3b3dbbd7c70f1", hashResults(res))
 }
@@ -216,10 +218,10 @@ func TestSpriteDrawable(t *testing.T) {
 				d.set32(120, v30)
 				d.set32(112, v28)
 				res = append(res,
-					ctest_nox_xxx_sprite_4756E0_drawable(d.ptr(0)),
-					ctest_nox_xxx_sprite_475740_drawable(d.ptr(0)),
-					ctest_nox_xxx_sprite_4757A0_drawable(d.ptr(0)),
-					ctest_sub_4757D0_drawable(d.ptr(0)),
+					ctest_nox_xxx_sprite_4756E0_drawable((*nox_drawable)(d.ptr(0))),
+					ctest_nox_xxx_sprite_475740_drawable((*nox_drawable)(d.ptr(0))),
+					ctest_nox_xxx_sprite_4757A0_drawable((*nox_drawable)(d.ptr(0))),
+					ctest_sub_4757D0_drawable((*nox_drawable)(d.ptr(0))),
 				)
 			})
 		})

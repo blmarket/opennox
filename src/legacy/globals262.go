@@ -108,10 +108,10 @@ func nox_xxx_mapTileAllowTeleport_411A90(a1 *float2) int32 {
 	}
 	v3 := uint32(nox_xxx_tileNFromPoint_411160(a1))
 	return bool2Cint(v3 == memmap.Uint32(0x587000, 26516) ||
-			v3 == memmap.Uint32(0x587000, 26520) ||
-			v3 == memmap.Uint32(0x587000, 26524) ||
-			v3 == memmap.Uint32(0x587000, 26528) ||
-			v3 == memmap.Uint32(0x587000, 26532))
+		v3 == memmap.Uint32(0x587000, 26520) ||
+		v3 == memmap.Uint32(0x587000, 26524) ||
+		v3 == memmap.Uint32(0x587000, 26528) ||
+		v3 == memmap.Uint32(0x587000, 26532))
 }
 
 func nox_xxx_initSinCosTables_414C90() int8 {
@@ -132,8 +132,8 @@ func nox_xxx_initSinCosTables_414C90() int8 {
 	return int8(v0)
 }
 
-func sub_415BD0(a1 int32) float64 {
-	obj := AsObjectP(intPtr(a1))
+func sub_415BD0(a1 *server.Object) float64 {
+	obj := a1
 	if uint32(obj.ObjClass)&0x2000000 != 0 {
 		if v1 := nox_xxx_equipClothFindDefByTT_413270(int32(obj.TypeInd)); v1 != nil {
 			return float64((*server.Modifier)(v1).DamageCoeffOrArmor64)
@@ -187,16 +187,16 @@ func nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5 int32) {
 	}
 }
 
-func sub_4E2220(a1 int32) float64 {
+func sub_4E2220(a1 *server.Object) float64 {
 	v5 := float32(1.0)
-	for v1 := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); v1 != nil; v1 = unsafe.Pointer(AsObjectP(v1).InvNextItem) {
+	for v1 := unsafe.Pointer(a1.InvFirstItem); v1 != nil; v1 = unsafe.Pointer(AsObjectP(v1).InvNextItem) {
 		if uint32(AsObjectP(v1).ObjClass)&0x2000000 != 0 && uint8(AsObjectP(v1).Material)&0x10 != 0 && uint32(AsObjectP(v1).ObjFlags)&0x100 != 0 {
 			if sub_4133D0((*nox_object_t)(v1)) == 0 {
 				var v3 float64
 				if uint32(AsObjectP(v1).ObjSubClass)&0x2000000 != 0 {
 					v3 = float64(memmap.Float32(0x587000, 201108))
 				} else {
-					v3 = float64(sub_415BD0(int32(uintptr(v1))))
+					v3 = float64(sub_415BD0((*server.Object)(v1)))
 				}
 				v5 = float32(v3 + float64(v5))
 			}
@@ -301,12 +301,12 @@ func nox_xxx_teleportToMB_4E7190(a1 *uint8, a2 *float32) {
 	}
 }
 
-func nox_xxx_fnFindCloseDoors_4E8340(a1 *float32, a2 int32) {
+func nox_xxx_fnFindCloseDoors_4E8340(a1 *float32, a2 *ntype.Point32) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	if byte(obj1.ObjClass)&0x80 != 0 {
 		v2 := (*server.DoorUpdateData)(obj1.UpdateData)
-		pt := (*ntype.Point32)(intPtr(a2))
+		pt := a2
 		if v2.GridX == int32(pt.X) && v2.GridY == int32(pt.Y) {
 			v2.Lock = 0
 			if nox_common_gameFlags_check_40A5C0(4096) {
@@ -316,12 +316,11 @@ func nox_xxx_fnFindCloseDoors_4E8340(a1 *float32, a2 int32) {
 	}
 }
 
-func sub_4E86E0(a1 int32, a2 *float32) {
-	if a1 == 0 || a2 == nil {
+func sub_4E86E0(a1 *server.Object, a2 *float32) {
+	if a1 == nil || a2 == nil {
 		return
 	}
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+	obj1 := a1
 	p2 := unsafe.Pointer(a2)
 	obj2 := AsObjectP(p2)
 	v12 := obj1.Mass
@@ -402,7 +401,7 @@ func sub_4EB250(a1 int32) int32 {
 	return result
 }
 
-func sub_4EB340(a1 *float32, a2 int32) {
+func sub_4EB340(a1 *float32, a2 *types.Pointf) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	if uint32(obj1.ObjClass)&0x20006 != 0 {
@@ -411,7 +410,7 @@ func sub_4EB340(a1 *float32, a2 int32) {
 			uint32(uintptr(p1)) != memmap.Uint32(0x5D4594, 1567840) &&
 			uint32(uintptr(p1)) != memmap.Uint32(0x5D4594, 1567932) {
 			if nox_xxx_mapCheck_537110((*nox_object_t)(p1), (*nox_object_t)(intPtr(int32(memmap.Int32(0x5D4594, 1567924))))) != 0 {
-				p2 := (*types.Pointf)(intPtr(a2))
+				p2 := a2
 				v2 := float64(p2.X - obj1.PosVec.X)
 				v3 := float64(p2.Y - obj1.PosVec.Y)
 				v4 := v3*v3 + v2*v2
@@ -424,14 +423,13 @@ func sub_4EB340(a1 *float32, a2 int32) {
 	}
 }
 
-func nox_xxx_unitInitGenerator_4F0590(a1 int32) int32 {
+func nox_xxx_unitInitGenerator_4F0590(a1 *server.Object) int32 {
 	type generatorInitData struct {
 		_        [83]byte
 		MaxRates [4]byte
 		MaxCount byte
 	}
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+	obj1 := a1
 	v1 := (*generatorInitData)(obj1.UpdateData)
 	switch v1.MaxRates[int(nox_xxx_getQuestStage_51A930())] {
 	case 0:
@@ -447,18 +445,18 @@ func nox_xxx_unitInitGenerator_4F0590(a1 int32) int32 {
 	switch {
 	case result&1 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(0)
-		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
+		a1.Direction1 = server.Dir16(uint16(result))
 	case result&2 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(2)
-		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
+		a1.Direction1 = server.Dir16(uint16(result))
 	case result&4 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(8)
-		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
+		a1.Direction1 = server.Dir16(uint16(result))
 	case result&8 != 0:
 		result = nox_xxx_mathDirection4ToAngle_509E90(6)
-		AsObjectP(p1).Direction1 = server.Dir16(uint16(result))
+		a1.Direction1 = server.Dir16(uint16(result))
 	}
-	AsObjectP(p1).Direction2 = server.Dir16(uint16(obj1.Direction1))
+	a1.Direction2 = server.Dir16(uint16(obj1.Direction1))
 	return result
 }
 

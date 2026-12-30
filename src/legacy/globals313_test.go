@@ -40,15 +40,15 @@ func TestSmallLegacyFiles313(t *testing.T) {
 		winBuf, freeWin := alloc.Make([]uint32{}, 128)
 		defer freeWin()
 		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
-		add32(uint32(ctest_4AD5D0(0, 0, wPtr, 0)))
+		add32(uint32(ctest_4AD5D0(0, 0, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 		winBuf[0] = 10302
-		add32(uint32(ctest_4AD5D0(0, 16391, wPtr, 0)))
+		add32(uint32(ctest_4AD5D0(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 		add32(ctest313_getMotd())
-		add32(uint32(ctest_4AD5D0(0, 16391, wPtr, 0)))
+		add32(uint32(ctest_4AD5D0(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 		add32(ctest313_getMotd())
 		winBuf[0] = 999
-		add32(uint32(ctest_4AD5D0(0, 16391, wPtr, 0)))
-		add32(uint32(ctest_4AD5D0(0, 16400, wPtr, 0)))
+		add32(uint32(ctest_4AD5D0(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_4AD5D0(0, 16400, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 	}
 
 	// 3. nox_xxx_windowOptionsProc_4ADF30

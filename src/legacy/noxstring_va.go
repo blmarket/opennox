@@ -84,7 +84,7 @@ func nox_xxx_printToAll_4D9FD0(a1 int8, format any, args ...any) int32 {
 func sub_46DC30(a1 int32, a2 uint8, format any, args ...any) int32 {
 	buf := memmap.PtrOff(0x5D4594, 1089000)
 	noxSwprintf(buf, format, args...)
-	return sub_46DC00(a1, a2, int32(uintptr(buf)))
+	return sub_46DC00((*nox_window)(intPtr(a1)), a2, int32(uintptr(buf)))
 }
 
 // nox_ai_debug_printf_5341A0 logs the text (of the format and args, into the buffer at 2487996) of

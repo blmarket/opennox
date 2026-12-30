@@ -75,12 +75,12 @@ func nox_xxx_scriptPrepareFoundUnit_511D70(obj *nox_object_t) int32 {
 	list := (*uint32)(memmap.PtrOff(0x5D4594, 2386820))
 	if v := sub_511DC0(); v != 0 {
 		*(*uint32)(intPtr(v)) = a1
-		return sub_511CB0(list, v)
+		return sub_511CB0((*legacyChain)(unsafe.Pointer(list)), v)
 	}
 	last := int32(memmap.Uint32(0x5D4594, 2386824))
 	*(*uint32)(intPtr(last)) = a1
-	sub_511CE0(list, last)
-	return sub_511CB0(list, last)
+	sub_511CE0((*legacyChain)(unsafe.Pointer(list)), last)
+	return sub_511CB0((*legacyChain)(unsafe.Pointer(list)), last)
 }
 
 // playerNames are the names of players (of the list at 1599676).
@@ -103,10 +103,10 @@ func sub_509CF0(a1 *int8, a2 int8, a3 int32) int32 {
 	return 1
 }
 
-func sub_509D80(a1 int32) int32 {
+func sub_509D80(a1 *server.Player) int32 {
 	// Whether a player has the name of the player a1.
 	for _, it := range playerNames() {
-		if cStrcmp(&it.name[0], (*int8)(unsafe.Pointer(&(*server.Player)(intPtr(a1)).Field2096Buf[0]))) == 0 {
+		if cStrcmp(&it.name[0], (*int8)(unsafe.Pointer(&a1.Field2096Buf[0]))) == 0 {
 			return 1
 		}
 	}

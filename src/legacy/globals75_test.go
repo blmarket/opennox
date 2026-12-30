@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -66,12 +67,12 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 			if r.IntN(8) != 0 {
 				p2 = a2.addr(0)
 			}
-			ret = ctest_sub_4FB000(p1, p2)
+			ret = ctest_sub_4FB000((*server.Object)(intPtr(p1)), p2)
 		case 1:
 			o := newObject(t)
 			o.set16(4, uint16(1+r.IntN(len(names))))
 			o.set32(8, []uint32{0, 0x40, 0x41, r.Uint32()}[r.IntN(4)])
-			ret = ctest_sub_41B3E0(o.addr(0))
+			ret = ctest_sub_41B3E0((*server.Object)(intPtr(o.addr(0))))
 		case 2:
 			// A list (of the head, at 1548492 or not, and items for the C code to free).
 			h := head
@@ -104,7 +105,7 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 			if h.addr(0) == head.addr(0) {
 				ctest_sub_4D11D0()
 			} else {
-				ctest_sub_57ADF0(h.ptr(0))
+				ctest_sub_57ADF0((*nox_list_item_t)(h.ptr(0)))
 			}
 			res = append(res, all.ref(h.u32(0)), all.ref(h.u32(4)))
 			copy(head, make([]byte, 12))
@@ -121,7 +122,7 @@ func TestGuidesGlyphsListsFrogs(t *testing.T) {
 			for i, n := 0, r.IntN(64); i < n; i++ {
 				s.Rand.Logic.IntClamp(0, 1)
 			}
-			ret = []any{ctest_nox_xxx_initFrog_4F03B0(o.addr(0)), ud.clone(), o.u16(126)}
+			ret = []any{ctest_nox_xxx_initFrog_4F03B0((*server.Object)(intPtr(o.addr(0)))), ud.clone(), o.u16(126)}
 		}
 		res = append(res, ret, glyph.clone())
 	}

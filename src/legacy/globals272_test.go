@@ -103,7 +103,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 			*memmap.PtrUint32(0x587000, uintptr(26516+4*i)) = 99
 		}
 		*memmap.PtrUint32(0x587000, 26520) = 0 // matches tile 0 -> allowTeleport returns 1
-		r := ctest_nox_xxx_mgenSetCreaturePos_54ED50(a1.addr(0), a2.ptr(0), a3.addr(0), a4.addr(0))
+		r := ctest_nox_xxx_mgenSetCreaturePos_54ED50((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)), (*server.Object)(intPtr(a3.addr(0))), a4.addr(0))
 		record("mgenPos_fail", r)
 
 		// Now disable allowTeleport for tile 0 (so !allowTeleport is true)
@@ -111,14 +111,14 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 
 		// Subcase B: ud1[92] & 2 != 0, a3 == 0 -> skips first block, sub_54EF90 succeeds, a3 == 0 returns 1
 		ud1.set8(92, 2)
-		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50(a1.addr(0), a2.ptr(0), 0, a4.addr(0))
+		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)), nil, a4.addr(0))
 		record("mgenPos_no_a3", r, a2.u32(0), a2.u32(4))
 
 		// Subcase C: ud1[92] & 2 != 0, a3 != 0, same pos (a1a.x == 0, a1a.y == 0), a4[16] & 0x4000 == 0 -> succeeds in first block
 		a3.setf32(56, 200.0)
 		a3.setf32(60, 200.0)
 		a4.set32(16, 0)
-		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50(a1.addr(0), a2.ptr(0), a3.addr(0), a4.addr(0))
+		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)), (*server.Object)(intPtr(a3.addr(0))), a4.addr(0))
 		record("mgenPos_same_xy", r, a2.u32(0), a2.u32(4), a4.u16(124), a4.u16(126))
 
 		// Subcase D: different pos (a1a.x != 0, a1a.y != 0), a4[16] & 0x4000 != 0, tileAllowTeleport returns 1 -> falls through to sub_54EF90 (which also fails), returns 0
@@ -126,7 +126,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a3.setf32(60, 260.0)
 		a4.set32(16, 0x4000)
 		*memmap.PtrUint32(0x587000, 26520) = 0 // allowTeleport returns 1
-		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50(a1.addr(0), a2.ptr(0), a3.addr(0), a4.addr(0))
+		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)), (*server.Object)(intPtr(a3.addr(0))), a4.addr(0))
 		record("mgenPos_allowTele_blocked", r)
 		*memmap.PtrUint32(0x587000, 26520) = 99
 
@@ -139,7 +139,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 			*memmap.PtrFloat32(0x587000, uintptr(194136+8*i)) = -1.0
 			*memmap.PtrFloat32(0x587000, uintptr(194140+8*i)) = 0.0
 		}
-		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50(a1.addr(0), a2.ptr(0), a3.addr(0), a4.addr(0))
+		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)), (*server.Object)(intPtr(a3.addr(0))), a4.addr(0))
 		record("mgenPos_ray_blocked_fallback", r, a2.u32(0), a2.u32(4), a4.u16(124), a4.u16(126))
 		s.Walls.Reset()
 
@@ -156,7 +156,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		s.Map.AddObjectToIndex(oBlock)
 		a3.setf32(56, 110.0)
 		a3.setf32(60, 200.0)
-		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50(a1.addr(0), a2.ptr(0), a3.addr(0), a4.addr(0))
+		r = ctest_nox_xxx_mgenSetCreaturePos_54ED50((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)), (*server.Object)(intPtr(a3.addr(0))), a4.addr(0))
 		record("mgenPos_sub54EF00_blocked", r)
 		oBlock.ObjFlags = 0
 		s.Walls.Reset()
@@ -176,7 +176,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a4.setf32(176, 5.0)
 
 		// Subcase A: no player units -> returns 0
-		r := ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r := ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_no_players", r)
 
 		// Create 3 player units to cover all loop conditions
@@ -209,25 +209,25 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		ud1.set32(92, 1)
 		pUnits[2].setf32(56, 700.0)
 		pUnits[2].setf32(60, 700.0)
-		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_flag1_far", r)
 
 		// Subcase C: ud1[92] & 1 != 0, distance <= 300.0 -> calls mgenSetCreaturePos(a1, a2, 0, a4)
 		pUnits[2].setf32(56, 250.0)
 		pUnits[2].setf32(60, 250.0)
-		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_flag1_near", r, a2.u32(0), a2.u32(4))
 
 		// Subcase D: ud1[92] == 0 (neither & 1 nor & 2) -> returns 0
 		ud1.set32(92, 0)
-		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_flag0", r)
 
 		// Subcase E: ud1[92] & 2 != 0, distance > v14 (where v14 = hypot(pi[10], pi[12]))
 		ud1.set32(92, 2)
 		pInfos[2].set16(10, 10)
 		pInfos[2].set16(12, 10)
-		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_flag2_far", r)
 
 		// Subcase F: ud1[92] & 2 != 0, distance <= v14, mapTraceRay blocked by wall at (9, 9) -> v13 == 0 -> returns 0
@@ -237,12 +237,12 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		wl.Dir0 = 2
 		pUnits[2].setf32(56, 260.0)
 		pUnits[2].setf32(60, 260.0)
-		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_flag2_ray_blocked", r)
 		s.Walls.Reset()
 
 		// Subcase G: ud1[92] & 2 != 0, distance <= v14, mapTraceRay clear -> v13 == 1 -> picks player and calls mgenSetCreaturePos
-		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), a2.ptr(0), a4.addr(0))
+		r = ctest_nox_xxx_mobGeneratorPick_54EBA0(a1.ptr(0), (*float2)(a2.ptr(0)), a4.addr(0))
 		record("pick_flag2_ok", r, a2.u32(0), a2.u32(4), a4.u16(124), a4.u16(126))
 	}
 
@@ -556,21 +556,21 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		// Cover all 4 branches of line 2069 with no wall at (5,5) (returns 0 via v4 == 255):
 		// 1) !(v3 & 0x4000)
 		a2.set32(16, 0)
-		r := ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r := ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_nowall_1", r)
 		// 2) (v3 & 0x4000), a2[172] != 2
 		a2.set32(16, 0x4000)
 		a2.set32(172, 3)
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_nowall_2", r)
 		// 3) (v3 & 0x4000), a2[172] == 2, a2[176] > 9.0
 		a2.set32(172, 2)
 		a2.setf32(176, 15.0)
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_nowall_3", r)
 		// 4) (v3 & 0x4000), a2[172] == 2, a2[176] <= 9.0
 		a2.setf32(176, 5.0)
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_nowall_4", r)
 
 		// Create wall at (5, 5)
@@ -594,7 +594,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 			a2.set8(8, 4)
 			a2.setPtr(748, ud2)
 			ud2.set32(296, 0)
-			r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+			r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 			hasWallPtr := ud2.u32(296) != 0
 			ud2.set32(296, 0)
 			record("wall_dir_hit", dir, r, hasWallPtr, a2.u32(96), a2.u32(100))
@@ -613,14 +613,14 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		wl.Dir0 = 2
 		*memmap.PtrUint8(0x587000, 292496+2) = 0xFF
 		a2.set8(8, 4)
-		a2.set32(748, 0)        // v10 == 0, v12 == 0
-		a2.setf32(176, 0.0001)  // sub_550380 returns 0
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		a2.set32(748, 0)       // v10 == 0, v12 == 0
+		a2.setf32(176, 0.0001) // sub_550380 returns 0
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_neighbors_exist_no_ud", r)
 
 		// Also test v9 != 0 and v11 != 0 with a2[8] == 0 (covers false branch of a2[8] & 4 at line 2098 and 2126)
 		a2.set8(8, 0)
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_hit_not_player", r)
 
 		// Test 292496+2 == 0 (flag bits 2,4,8,1 all 0), a2[8] == 0, and sub_550280 / sub_5502F0 returning 0
@@ -628,12 +628,12 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a2.set8(8, 0)
 		a2.setf32(64, -500.0)
 		a2.setf32(68, -500.0)
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_sub550280_miss1", r)
 
 		a2.setf32(64, -500.0)
 		a2.setf32(68, 500.0)
-		r = ctest_sub_54FFC0(a1.ptr(0), a2.addr(0))
+		r = ctest_sub_54FFC0((*int2)(a1.ptr(0)), a2.addr(0))
 		record("wall_sub5502F0_miss2", r)
 
 		for i := 0; i < 11; i++ {
@@ -652,7 +652,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a2.setf32(120, 1.0) // mass
 
 		// Subcase A: no wall at (5, 5) -> v3 == 255 -> returns 0
-		r := ctest_sub_550580(a1.ptr(0), a2.ptr(0))
+		r := ctest_sub_550580((*int2)(a1.ptr(0)), a2.ptr(0))
 		record("wallBox_nowall", r)
 
 		// Create wall with Dir0 = 0 at (5, 5)
@@ -670,7 +670,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 
 		// Subcase B: *v7 == 0 and v7[12] == 0
 		clear(v7)
-		r = ctest_sub_550580(a1.ptr(0), a2.ptr(0))
+		r = ctest_sub_550580((*int2)(a1.ptr(0)), a2.ptr(0))
 		record("wallBox_v7_zero", r)
 
 		// Subcase C: *v7 == 1, v7[1] == 2 (masked by v9=2), v7[12] == 1, v7[13] == 2 (masked by v9=2)
@@ -678,7 +678,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		v7.set8(1, 2)
 		v7.set8(12, 1)
 		v7.set8(13, 2)
-		r = ctest_sub_550580(a1.ptr(0), a2.ptr(0))
+		r = ctest_sub_550580((*int2)(a1.ptr(0)), a2.ptr(0))
 		record("wallBox_masked", r)
 
 		// Subcase D: *v7 == 1, v7[1] == 0, v7[12] == 1, v7[13] == 0, sub_550A10 and sub_550760 return 0
@@ -690,7 +690,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		v7.setf32(20, -100.0) // a6 < 0 -> returns 0
 		a2.setf32(184, 10.0)
 		a2.setf32(188, 10.0)
-		r = ctest_sub_550580(a1.ptr(0), a2.ptr(0))
+		r = ctest_sub_550580((*int2)(a1.ptr(0)), a2.ptr(0))
 		record("wallBox_sub_miss", r)
 
 		// Subcase E: sub_550A10 and sub_550760 both return 1
@@ -698,7 +698,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		v7.setf32(20, 20.0)
 		a2.setf32(184, 100.0)
 		a2.setf32(188, 100.0)
-		r = ctest_sub_550580(a1.ptr(0), a2.ptr(0))
+		r = ctest_sub_550580((*int2)(a1.ptr(0)), a2.ptr(0))
 		record("wallBox_sub_hit", r, a2.u32(96), a2.u32(100))
 
 		copy(v7, origV7[:])
@@ -910,7 +910,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a2.setf32(4, 0.0)
 		a2.setf32(8, 10.0)
 		a2.setf32(12, 10.0)
-		r := ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r := ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_inside", r, a4.u32(0), a4.u32(4))
 
 		// Cover each of the 4 conditions of line 2864 with a1 missing a3 (v5 = -1 -> returns 0):
@@ -920,22 +920,22 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a1.setf32(12, 60.0)
 		// 1) a2.x0 < a3.x0
 		a2.setf32(0, -25.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_c1_miss", r)
 		// 2) a2.x0 >= a3.x0, a2.x1 > a3.x1
 		a2.setf32(0, 0.0)
 		a2.setf32(8, 25.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_c2_miss", r)
 		// 3) a2.y0 < a3.y0
 		a2.setf32(8, 10.0)
 		a2.setf32(4, -25.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_c3_miss", r)
 		// 4) a2.y1 > a3.y1
 		a2.setf32(4, 0.0)
 		a2.setf32(12, 25.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_c4_miss", r)
 
 		// Subcase B: 2 intersections (v5 == 1): segment from (-30, 0) to (30, 0) crosses a3 [-20,-20,20,20]
@@ -943,7 +943,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a1.setf32(4, 0.0)
 		a1.setf32(8, 30.0)
 		a1.setf32(12, 0.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_two_hits", r, a4.u32(0), a4.u32(4))
 
 		// Subcase C: 1 intersection (v5 == 0), start point inside a3 (sub_551A90 == 1): segment from (0, 0) to (30, 0)
@@ -951,7 +951,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a1.setf32(4, 0.0)
 		a1.setf32(8, 30.0)
 		a1.setf32(12, 0.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_one_hit_start_in", r, a4.u32(0), a4.u32(4))
 
 		// Subcase D: 1 intersection (v5 == 0), start point outside a3 (sub_551A90 == 0): segment from (30, 0) to (0, 0)
@@ -959,7 +959,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a1.setf32(4, 0.0)
 		a1.setf32(8, 0.0)
 		a1.setf32(12, 0.0)
-		r = ctest_sub_551960(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4.ptr(0))
+		r = ctest_sub_551960((*float4)(a1.ptr(0)), (*float4)(a2.ptr(0)), (*float4)(a3.ptr(0)), (*float2)(a4.ptr(0)))
 		record("s551960_one_hit_start_out", r, a4.u32(0), a4.u32(4))
 	}
 
@@ -1234,7 +1234,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		// Subcase A: *getMemU32Ptr(0x5D4594, 2491808) == 0, ud1[4] == 0
 		*memmap.PtrUint32(0x5D4594, 2491808) = 0
 		ud1.set32(4, 0)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		record("s551C40_no_dest", *memmap.PtrUint32(0x5D4594, 2491808))
 
 		// Set ud1[4] = dest and test all 4 excluded block IDs
@@ -1245,7 +1245,7 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		*memmap.PtrUint32(0x5D4594, 2491804) = 104
 		for _, id := range []uint16{101, 102, 103, 104} {
 			a2.set16(4, id)
-			ctest_sub_551C40(a1.addr(0), a2.addr(0))
+			ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		}
 		a2.set16(4, 105)
 
@@ -1253,23 +1253,23 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		a2.set32(172, 3)
 		a2.setf32(184, 50.0) // > 40.0
 		a2.setf32(188, 20.0)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		a2.setf32(184, 20.0)
 		a2.setf32(188, 50.0) // > 40.0
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		a2.setf32(188, 20.0) // fits, test outside box (nox_xxx_map_57B850 == 0)
 		a2.setf32(64, 300.0)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 
 		// Subcase C: v5 == 2 (circle): 2*r > a1.w, 2*r > a1.h, and fitting
 		a2.set32(172, 2)
 		a2.setf32(176, 25.0) // 2*r = 50 > 40
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		a1.setf32(184, 60.0)
 		a1.setf32(188, 40.0) // 2*r <= a1.w (60), but > a1.h (40)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		a2.setf32(176, 10.0) // fits (2*r = 20 <= 40), outside box
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 
 		// Subcase D: v5 == 1 (neither 2 nor 3), inside box:
 		a2.set32(172, 1)
@@ -1278,19 +1278,19 @@ func TestMonsterGenMoverWallCircleBoxGateTeleport(t *testing.T) {
 		udDest.set32(16, 64)
 		a2.setf32(104, 20.0)
 		a2.set32(16, 0)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		record("s551C40_diff_gt10_v10_gt_neg10", a2.u32(16))
 
 		// 2) |a2[104] - v10| > 10.0, and v10 <= -10.0 (udDest[16] = 44 -> v10 = -20.0, a2[104] = 0.0)
 		udDest.set32(16, 44)
 		a2.setf32(104, 0.0)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		record("s551C40_diff_gt10_v10_le_neg10", a2.u32(16), a2.f32(156), a2.f32(160), a2.f32(164), a2.f32(168))
 
 		// 3) |a2[104] - v10| <= 10.0 (udDest[16] = 44 -> v10 = -20.0, a2[104] = -15.0)
 		a2.setf32(104, -15.0)
 		a2.set32(108, 99)
-		ctest_sub_551C40(a1.addr(0), a2.addr(0))
+		ctest_sub_551C40((*server.Object)(intPtr(a1.addr(0))), a2.addr(0))
 		record("s551C40_diff_le10_raise", a2.u32(16), a2.f32(104), a2.u32(108))
 	}
 

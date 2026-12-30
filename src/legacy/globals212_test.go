@@ -113,7 +113,7 @@ func TestAudioStreamFilesVoiceListsDrivers(t *testing.T) {
 			s.set32(272, []uint32{0, uint32(uintptr(h)), uint32(uintptr(h))}[r.IntN(3)])
 			s.set32(268, []uint32{uint32(uintptr(h)), uint32(uintptr(h2)), word()}[r.IntN(3)])
 			s.set32(280, []uint32{uint32(uintptr(h)), uint32(uintptr(h2)), word()}[r.IntN(3)])
-			p := ctest_sub_486E00(s.addr(0))
+			p := ctest_sub_486E00((*audioStream212)(intPtr(s.addr(0))))
 			ret = []any{ref(uint32(uintptr(p))), words(s), testFileOpen(h), testFileOpen(h2)}
 			for _, f := range hs {
 				if testFileOpen(f) {
@@ -158,7 +158,7 @@ func TestAudioStreamFilesVoiceListsDrivers(t *testing.T) {
 				}
 			}
 			s.set32(284, uint32(n))
-			v := ctest_sub_486DB0(s.addr(0), buf.ptr(r.IntN(17)), a3)
+			v := ctest_sub_486DB0((*audioStream212)(intPtr(s.addr(0))), buf.ptr(r.IntN(17)), a3)
 			off, err := f.Seek(0, io.SeekCurrent)
 			require.NoError(t, err)
 			ret = []any{a3, n, pos, v, words(s), buf.clone(), off}
@@ -223,7 +223,7 @@ func TestAudioStreamFilesVoiceListsDrivers(t *testing.T) {
 				mems = append(mems, v)
 			}
 			mems = append(mems, stops)
-			ctest_nox_common_list_clear_425760(ch.ptr(200))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 			for i := len(voices) - 1; i >= 0; i-- {
 				ctest_sub_425900(ch.ptr(200), voices[i].ptr(0))
 			}
@@ -245,9 +245,9 @@ func TestAudioStreamFilesVoiceListsDrivers(t *testing.T) {
 			ctest183Reset(rets, off, val)
 			var v any
 			if frees {
-				v = ctest_sub_487910(ch.addr(0), a2)
+				v = ctest_sub_487910((*nox_audio_channel_t)(intPtr(ch.addr(0))), a2)
 			} else {
-				v = uint32(uintptr(ctest_sub_487970(ch.addr(0), a2)))
+				v = uint32(uintptr(ctest_sub_487970((*nox_audio_channel_t)(intPtr(ch.addr(0))), a2)))
 			}
 			var ws []any
 			for _, k := range kept {
@@ -275,7 +275,7 @@ func TestAudioStreamFilesVoiceListsDrivers(t *testing.T) {
 				off, val = []uint32{16, 20, 24}[r.IntN(3)], word()
 			}
 			ctest183Reset(rets, off, val)
-			ctest_sub_487030(drv.ptr(0))
+			ctest_sub_487030((*nox_audio_driver_t)(drv.ptr(0)))
 			ret = []any{words(def), words(def2), logs()}
 		}
 		res = append(res, ret)

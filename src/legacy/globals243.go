@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the loads of the messages of the day (of motd.txt), of the loads of the sound sets
@@ -86,7 +87,7 @@ func nox_xxx_readNPCVoiceSet_52AD10(a1 int32) uint32 {
 		rw(unsafe.Pointer(&v6[0]), uint32(uint8(v5)))
 		v6[uint8(v5)] = 0
 		v4 := nox_xxx_getDefaultSoundSet_424350(&v6[0])
-		return uint32(nox_xxx_setNPCVoiceSet_424320(a1, int32(uintptr(unsafe.Pointer(v4)))))
+		return uint32(nox_xxx_setNPCVoiceSet_424320((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(v4)))))
 	}
 	v1 := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(intPtr(a1)))
 	if v1 != nil {

@@ -4,13 +4,13 @@ import (
 	"math"
 	"testing"
 
+	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/spell"
+	"github.com/opennox/libs/types"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
-	"github.com/opennox/libs/object"
-	"github.com/opennox/libs/spell"
-	"github.com/opennox/libs/types"
 	"github.com/stretchr/testify/require"
 )
 
@@ -317,7 +317,7 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 				o2.NewPos = o2.PosVec
 				s.Map.AddObjectToIndex(o2)
 			}
-			v := ctest_nox_xxx_mobRetreatCheckEdibles_5455E0(u1.addr(0))
+			v := ctest_nox_xxx_mobRetreatCheckEdibles_5455E0((*nox_object_t)(intPtr(u1.addr(0))))
 			ret = []any{v != nil, ud1[544]}
 		case 4: // sub_5456D0
 			sub := int(seed/30) % 5
@@ -561,13 +561,13 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 				u1.set32(208, math.Float32bits(10))
 				u1.set32(212, math.Float32bits(10))
 			}
-			ret = ctest_sub_547DB0(u1.addr(0), pt1.ptr(0))
+			ret = ctest_sub_547DB0((*server.Object)(intPtr(u1.addr(0))), (*float2)(pt1.ptr(0)))
 		case 10: // sub_54A850
 			for i := 0; i < 20; i++ {
 				s.Rand.Logic.Reset(i)
-				_ = ctest_sub_54A850(u1.addr(0))
+				_ = ctest_sub_54A850((*server.Object)(intPtr(u1.addr(0))))
 			}
-			ret = ctest_sub_54A850(u1.addr(0))
+			ret = ctest_sub_54A850((*server.Object)(intPtr(u1.addr(0))))
 		case 11: // nox_xxx_collSysAddCollision_548630
 			sub := int(seed/30) % 6
 			u1.set32(36, 10)
@@ -577,25 +577,25 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 			pt1.set32(4, math.Float32bits(0))
 			switch sub {
 			case 0: // a2 <= 6, empty bucket
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 6, pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 6, (*float2)(pt1.ptr(0)))
 			case 1: // a2 > 6, duplicate (obj1 == a1 && obj2 == a2)
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
 			case 2: // duplicate reversed (obj1 == a2 && obj2 == a1)
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
-				ctest_nox_xxx_collSysAddCollision_548630(u2.addr(0), uint32(u1.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
+				ctest_nox_xxx_collSysAddCollision_548630(u2.addr(0), uint32(u1.addr(0)), (*float2)(pt1.ptr(0)))
 			case 3: // same bucket, same obj1, different obj2 (next_bucket == 0 -> adds 2nd, then searches 2-node bucket)
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u3.addr(0)), pt1.ptr(0))
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u3.addr(0)), (*float2)(pt1.ptr(0)))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
 			case 4: // same bucket, v6 == a2 && v5->obj2 != a1
-				ctest_nox_xxx_collSysAddCollision_548630(u2.addr(0), uint32(u3.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u2.addr(0), uint32(u3.addr(0)), (*float2)(pt1.ptr(0)))
 				u1.set32(36, 20)
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
 			case 5: // allocator exhausted (v7 == 0)
 				hitAlloc.NewObject()
 				hitAlloc.NewObject()
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 6, pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 6, (*float2)(pt1.ptr(0)))
 			}
 			ret = hitList.u32(0) != 0
 		case 12: // nox_xxx_collide_548740
@@ -611,17 +611,17 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 			switch sub {
 			case 0: // empty list
 			case 1: // obj2 == 6
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 6, pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 6, (*float2)(pt1.ptr(0)))
 			case 2: // obj2 == 0
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 0, pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), 0, (*float2)(pt1.ptr(0)))
 			case 3: // obj2 > 6, obj1 has flag 8
 				u1.set32(16, 8)
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
 			case 4: // obj2 > 6, obj2 has flag 8
 				u2.set32(16, 8)
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
 			case 5: // obj2 > 6, neither has flag 8
-				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), pt1.ptr(0))
+				ctest_nox_xxx_collSysAddCollision_548630(u1.addr(0), uint32(u2.addr(0)), (*float2)(pt1.ptr(0)))
 			}
 			ctest_nox_xxx_collide_548740()
 			ret = len(ctest180Callback5Log())
@@ -699,13 +699,13 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 			var v int32
 			switch k {
 			case 14:
-				v = ctest_nox_xxx_monsterLoadStrikeFn_549040(def1.ptr(0), arg)
+				v = ctest_nox_xxx_monsterLoadStrikeFn_549040((*nox_monsterDef_t)(def1.ptr(0)), arg)
 				ret = []any{v, def1.u32(236)}
 			case 15:
-				v = ctest_nox_xxx_monsterLoadDieFn_5490E0(def1.ptr(0), arg)
+				v = ctest_nox_xxx_monsterLoadDieFn_5490E0((*nox_monsterDef_t)(def1.ptr(0)), arg)
 				ret = []any{v, def1.u32(228)}
 			case 16:
-				v = ctest_nox_xxx_monsterLoadDeadFn_549180(def1.ptr(0), arg)
+				v = ctest_nox_xxx_monsterLoadDeadFn_549180((*nox_monsterDef_t)(def1.ptr(0)), arg)
 				ret = []any{v, def1.u32(232)}
 			}
 		case 17: // sub_549270
@@ -805,9 +805,9 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 		case 19: // sub_54A950
 			for i := 0; i < 20; i++ {
 				s.Rand.Logic.Reset(i)
-				_ = ctest_sub_54A950(u1.addr(0))
+				_ = ctest_sub_54A950((*server.Object)(intPtr(u1.addr(0))))
 			}
-			ret = ctest_sub_54A950(u1.addr(0))
+			ret = ctest_sub_54A950((*server.Object)(intPtr(u1.addr(0))))
 		case 21: // sub_549690
 			sub := int(seed/30) % 4
 			u2.set32(8, 2)
@@ -825,7 +825,7 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 			case 3: // def[136] == 100, activatePoison == 1
 				def1.set32(136, 100)
 			}
-			ret = ctest_sub_549690(u1.addr(0), u2.addr(0))
+			ret = ctest_sub_549690((*server.Object)(intPtr(u1.addr(0))), u2.addr(0))
 		case 23: // nox_xxx_monsterAttackAreaDamage_549860
 			sub := int(seed/30) % 6
 			*memmap.PtrUint32(0x5D4594, 2491576) = 0
@@ -874,9 +874,9 @@ func TestMonsterActionsCollisionsStrikesDeaths(t *testing.T) {
 		case 29: // sub_54A900
 			for i := 0; i < 20; i++ {
 				s.Rand.Logic.Reset(i)
-				_ = ctest_sub_54A900(u1.addr(0))
+				_ = ctest_sub_54A900((*server.Object)(intPtr(u1.addr(0))))
 			}
-			ret = ctest_sub_54A900(u1.addr(0))
+			ret = ctest_sub_54A900((*server.Object)(intPtr(u1.addr(0))))
 		}
 		_ = mems
 		res = append(res, k, ret)

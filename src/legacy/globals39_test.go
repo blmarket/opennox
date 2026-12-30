@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the kinds of objects (units, crowns, game balls, pixies, glyphs).
@@ -57,19 +58,19 @@ func TestObjectKinds(t *testing.T) {
 		case 0:
 			ret = ctest_sub_4E79B0(int32(r.Uint32()))
 		case 1:
-			ret = ctest_nox_xxx_isUnit_4E5B50(o.ptr(0))
+			ret = ctest_nox_xxx_isUnit_4E5B50((*nox_object_t)(o.ptr(0)))
 		case 2:
-			ret = ctest_sub_4EF6F0(o.addr(0))
+			ret = ctest_sub_4EF6F0((*server.Object)(intPtr(o.addr(0))))
 		case 3:
-			ret = ctest_nox_xxx_unitIsCrown_4E7BE0(o.addr(0))
+			ret = ctest_nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(o.addr(0))))
 		case 4:
-			ret = ctest_nox_xxx_unitIsGameball_4E7C30(o.addr(0))
+			ret = ctest_nox_xxx_unitIsGameball_4E7C30((*server.Object)(intPtr(o.addr(0))))
 		default:
 			p := o.ptr(0)
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ret = ctest_sub_4E5B80(p)
+			ret = ctest_sub_4E5B80((*nox_object_t)(p))
 		}
 		res = append(res, ret)
 		for _, m := range ids {

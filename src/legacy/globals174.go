@@ -57,7 +57,7 @@ func sub_5099B0() int32 {
 		win = int32(uintptr(unsafe.Pointer(v0)))
 	}
 	if nox_common_gameFlags_check_40A5C0(64) {
-		return nox_xxx_netFlagballWinner_4D8C40(win)
+		return nox_xxx_netFlagballWinner_4D8C40((*server.Team)(intPtr(win)))
 	}
-	return nox_xxx_netFlagWinner_4D8C40_4D8C80(win, 1)
+	return nox_xxx_netFlagWinner_4D8C40_4D8C80((*server.Team)(intPtr(win)), 1)
 }

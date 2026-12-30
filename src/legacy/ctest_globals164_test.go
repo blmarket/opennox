@@ -6,11 +6,11 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_521EB0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_521EB0((*nox_mapgen_room_t)(a1), (*nox_mapgen_roomObj_t)(a2))
+func ctest_sub_521EB0(a1 *nox_mapgen_room_t, a2 *nox_mapgen_roomObj_t) int32 {
+	return sub_521EB0(a1, a2)
 }
 
-func ctest_sub_46DC60(a1 int32, a2 uint8, a3 int32) unsafe.Pointer {
+func ctest_sub_46DC60(a1 *nox_window, a2 uint8, a3 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_46DC60(a1, a2, a3))
 }
 

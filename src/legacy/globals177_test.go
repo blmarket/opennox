@@ -319,7 +319,7 @@ func TestSwitchMovePreAttackSummonWarp(t *testing.T) {
 				setObjServer(t, summon, s)
 				mems = append(mems, summon)
 			}
-			v := ctest_nox_xxx_summonFinish_5010D0(d.addr(0))
+			v := ctest_nox_xxx_summonFinish_5010D0((*summonSpellData)(intPtr(d.addr(0))))
 			ret = []any{v, d[85], nl.take(), snd.take(mems)}
 			unsetPlayers(units)
 		default:

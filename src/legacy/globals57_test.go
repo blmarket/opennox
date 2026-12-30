@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that filter the collisions of objects (by their flags, owners, teams
@@ -100,7 +101,7 @@ func TestCollideFilters(t *testing.T) {
 			ud := newCmem(t, 280)
 			ud.setPtr(276, pi)
 			ud.set32(268, s.Frame()-uint32([]int{0, 1, 19, 20, 21, 30, 31, 60, 61, int(r.Uint32())}[r.IntN(10)]))
-			ret = []any{ctest_sub_519710(ud.ptr(0)), ctest_sub_417270(int32([]int{-1, 0, 32, 1}[r.IntN(4)]))}
+			ret = []any{ctest_sub_519710((*server.PlayerUpdateData)(ud.ptr(0))), ctest_sub_417270(int32([]int{-1, 0, 32, 1}[r.IntN(4)]))}
 		}
 		res = append(res, ret)
 	}

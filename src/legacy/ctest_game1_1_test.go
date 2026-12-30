@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,7 +13,7 @@ func ctest_sub_418830(a1 int32, a2 int32) int32 {
 	return sub_418830(a1, a2)
 }
 
-func ctest_nox_xxx_teamCheckSmth_418C60(a1 int32) int32 {
+func ctest_nox_xxx_teamCheckSmth_418C60(a1 *server.Team) int32 {
 	return nox_xxx_teamCheckSmth_418C60(a1)
 }
 
@@ -18,11 +21,11 @@ func ctest_sub_418C70(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_418C70((*uint32)(a1)))
 }
 
-func ctest_nox_xxx_servObjectHasTeam_419130(a1 int32) int32 {
+func ctest_nox_xxx_servObjectHasTeam_419130(a1 *server.ObjectTeam) int32 {
 	return nox_xxx_servObjectHasTeam_419130(a1)
 }
 
-func ctest_nox_xxx_servCompareTeams_419150(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_servCompareTeams_419150(a1 *server.ObjectTeam, a2 *server.ObjectTeam) int32 {
 	return nox_xxx_servCompareTeams_419150(a1, a2)
 }
 
@@ -30,15 +33,15 @@ func ctest_sub_422140(a1 int32) int32 {
 	return sub_422140(a1)
 }
 
-func ctest_nox_xxx_monsterGetSoundSet_424300(a1 unsafe.Pointer) unsafe.Pointer {
-	return nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(a1))
+func ctest_nox_xxx_monsterGetSoundSet_424300(a1 *nox_object_t) unsafe.Pointer {
+	return nox_xxx_monsterGetSoundSet_424300(a1)
 }
 
-func ctest_nox_xxx_setNPCVoiceSet_424320(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_setNPCVoiceSet_424320(a1 *server.Object, a2 int32) int32 {
 	return nox_xxx_setNPCVoiceSet_424320(a1, a2)
 }
 
-func ctest_sub_4254A0(a1 int32, a2 unsafe.Pointer) int32 {
+func ctest_sub_4254A0(a1 *bitStream, a2 unsafe.Pointer) int32 {
 	return sub_4254A0(a1, (*uint8)(a2))
 }
 
@@ -46,7 +49,7 @@ func ctest_sub_4254C0(a1 unsafe.Pointer) bool {
 	return sub_4254C0((**uint8)(a1))
 }
 
-func ctest_sub_425500(a1 int32, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+func ctest_sub_425500(a1 *bitStream, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
 	return unsafe.Pointer(sub_425500(a1, (*uint8)(a2), a3))
 }
 
@@ -54,8 +57,8 @@ func ctest_sub_425520(a1 int32, a2 int8) int8 {
 	return sub_425520(a1, a2)
 }
 
-func ctest_nox_common_list_clear_425760(a1 unsafe.Pointer) {
-	nox_common_list_clear_425760((*nox_list_item_t)(a1))
+func ctest_nox_common_list_clear_425760(a1 *nox_list_item_t) {
+	nox_common_list_clear_425760(a1)
 }
 
 func ctest_sub_425770(a1 unsafe.Pointer) unsafe.Pointer {
@@ -74,10 +77,10 @@ func ctest_nox_common_list_remove_425920(a1 unsafe.Pointer) {
 	nox_common_list_remove_425920(a1)
 }
 
-func ctest_sub_425960(a1 int32) int32 {
+func ctest_sub_425960(a1 *listNode) int32 {
 	return sub_425960(a1)
 }
 
-func ctest_nox_xxx_journalUpdateEntry_4276B0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int16) int32 {
-	return nox_xxx_journalUpdateEntry_4276B0((*nox_playerInfo)(a1), (*int8)(a2), a3)
+func ctest_nox_xxx_journalUpdateEntry_4276B0(a1 *nox_playerInfo, a2 unsafe.Pointer, a3 int16) int32 {
+	return nox_xxx_journalUpdateEntry_4276B0(a1, (*int8)(a2), a3)
 }

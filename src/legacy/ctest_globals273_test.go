@@ -50,10 +50,10 @@ func ctest_sub_57B0A0() {
 	sub_57B0A0()
 }
 
-func ctest_sub_57F1D0(a1 unsafe.Pointer) int8 {
-	return int8(sub_57F1D0((*float2)(a1)))
+func ctest_sub_57F1D0(a1 *float2) int8 {
+	return int8(sub_57F1D0(a1))
 }
 
-func ctest_sub_57F2A0(a1 unsafe.Pointer, a2, a3 int32) int32 {
-	return int32(sub_57F2A0((*float2)(a1), int32(a2), int32(a3)))
+func ctest_sub_57F2A0(a1 *float2, a2, a3 int32) int32 {
+	return int32(sub_57F2A0(a1, int32(a2), int32(a3)))
 }

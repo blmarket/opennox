@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -82,7 +83,7 @@ func TestSub451F90(t *testing.T) {
 			objs = append(objs, o)
 		}
 		m.set32(168, uint32(n))
-		res = append(res, ctest_sub_451F90(m.addr(0)), m.u32(168))
+		res = append(res, ctest_sub_451F90((*soundInstance)(intPtr(m.addr(0)))), m.u32(168))
 		for i, o := range objs {
 			// Whether the object is still there, and its count.
 			res = append(res, m.u32(40+4*i) == uint32(o.addr(0)), o.u32(12))
@@ -94,7 +95,7 @@ func TestSub451F90(t *testing.T) {
 func TestListRemoveWrappers(t *testing.T) {
 	for _, remove := range []func(*testList, cmem){
 		func(l *testList, it cmem) { ctest_sub_487090(it.ptr(0)) },
-		func(l *testList, it cmem) { ctest_sub_452190(it.addr(0) - 112) },
+		func(l *testList, it cmem) { ctest_sub_452190((*soundEvent)(intPtr(it.addr(0) - 112))) },
 	} {
 		l := newTestList(t, 3, true)
 		remove(l, l.items[1])
@@ -124,9 +125,9 @@ func TestUpdateSpellIcons(t *testing.T) {
 		}
 		var ret int32
 		if seed%2 == 0 {
-			ret = ctest_nox_xxx_updateSpellIcons_45DDF0(m.addr(0))
+			ret = ctest_nox_xxx_updateSpellIcons_45DDF0((*quickBar)(intPtr(m.addr(0))))
 		} else {
-			ret = ctest_nox_xxx_updateSpellIconDir_45DE10(int32(seed%5), m.addr(0))
+			ret = ctest_nox_xxx_updateSpellIconDir_45DE10(int32(seed%5), (*quickBar)(intPtr(m.addr(0))))
 		}
 		// The result is a window, or 0.
 		ri := uint32(0xFFFF)
@@ -164,7 +165,7 @@ func TestSub486AA0(t *testing.T) {
 		for _, f := range []uint32{0, 1, 4, 5, 8, 9, 12, 13} {
 			base.set32(36*int(a2)+28, f)
 			out := newCmem(t, 28)
-			res = append(res, ctest_sub_486AA0(a1.ptr(0), a2, out.ptr(0)), out.clone())
+			res = append(res, ctest_sub_486AA0(a1.ptr(0), a2, (*AudioFormat)(out.ptr(0))), out.clone())
 		}
 	}
 	require.Equal(t, "0a231dc4784c7c652b2ae65d227fa9c2d75f848a", hashResults(res...))
@@ -243,14 +244,14 @@ func TestObserverFindGoodSlave0(t *testing.T) {
 		if len(objs) > 1 && r.IntN(2) == 0 {
 			pl.setPtr(3628, objs[1+r.IntN(len(objs)-1)])
 		}
-		res = append(res, objs.index(uintptr(ctest_nox_xxx_playerObserverFindGoodSlave0_4E6280(pl.ptr(0)))))
+		res = append(res, objs.index(uintptr(ctest_nox_xxx_playerObserverFindGoodSlave0_4E6280((*nox_playerInfo)(pl.ptr(0))))))
 	}
 	require.Equal(t, "adc820c9162a0651c007fde0880a8cf38963f319", hashResults(res))
 }
 
 func TestSub4E7EC0(t *testing.T) {
 	var res []int32
-	require.Equal(t, int32(0), ctest_sub_4E7EC0(0, newObject(t).ptr(0)))
+	require.Equal(t, int32(0), ctest_sub_4E7EC0(nil, (*nox_object_t)(newObject(t).ptr(0))))
 	for seed := uint64(0); seed < 100; seed++ {
 		r := newTestRand(seed)
 		owner := newObject(t)
@@ -267,16 +268,16 @@ func TestSub4E7EC0(t *testing.T) {
 			}
 			prev = it
 		}
-		res = append(res, ctest_sub_4E7EC0(owner.addr(0), item.ptr(0)))
+		res = append(res, ctest_sub_4E7EC0((*server.Object)(intPtr(owner.addr(0))), (*nox_object_t)(item.ptr(0))))
 	}
-	require.Equal(t, int32(0), ctest_sub_4E7EC0(newObject(t).addr(0), nil))
+	require.Equal(t, int32(0), ctest_sub_4E7EC0((*server.Object)(intPtr(newObject(t).addr(0))), nil))
 	require.Equal(t, "b76b043f1e6713eb20fc52804aa6ede0b795932e", hashResults(res))
 }
 
 func TestUnitsHaveSameTeam(t *testing.T) {
 	var res []int32
-	require.Equal(t, int32(0), ctest_nox_xxx_unitsHaveSameTeam_4EC520(nil, newObject(t).ptr(0)))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitsHaveSameTeam_4EC520(newObject(t).ptr(0), nil))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitsHaveSameTeam_4EC520(nil, (*nox_object_t)(newObject(t).ptr(0))))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(newObject(t).ptr(0)), nil))
 	for seed := uint64(0); seed < 300; seed++ {
 		r := newTestRand(seed)
 		chain := func() []cmem {
@@ -295,7 +296,7 @@ func TestUnitsHaveSameTeam(t *testing.T) {
 		if r.IntN(8) == 0 {
 			b[len(b)-1].setPtr(508, a[len(a)-1])
 		}
-		res = append(res, ctest_nox_xxx_unitsHaveSameTeam_4EC520(a[0].ptr(0), b[0].ptr(0)))
+		res = append(res, ctest_nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(a[0].ptr(0)), (*nox_object_t)(b[0].ptr(0))))
 	}
 	require.Equal(t, "6d1fd10f4ec30aac5d51b3dbda47736edd8aec7e", hashResults(res))
 }
@@ -306,7 +307,7 @@ func TestPlayerCanAttack(t *testing.T) {
 		for _, v := range []uint8{0, 22, 23, 24} {
 			obj.set32(340, buffs)
 			ud.set8(88, v)
-			require.Equal(t, int32(bool2int(buffs&(1<<25) == 0 && v != 23)), ctest_nox_xxx_playerCanAttack_4F9C40(obj.ptr(0)))
+			require.Equal(t, int32(bool2int(buffs&(1<<25) == 0 && v != 23)), ctest_nox_xxx_playerCanAttack_4F9C40((*nox_object_t)(obj.ptr(0))))
 		}
 	}
 }
@@ -320,7 +321,7 @@ func TestSub50A040(t *testing.T) {
 			ud.set32(552+24*i, uint32(30+r.IntN(20)))
 		}
 		ud.set8(544, uint8(int8(r.IntN(10)-1)))
-		res = append(res, ctest_sub_50A040(obj.addr(0)))
+		res = append(res, ctest_sub_50A040((*server.Object)(intPtr(obj.addr(0)))))
 	}
 	require.Equal(t, "7a2455cdba8daaaaa909741ce8f535934204a18e", hashResults(res))
 }

@@ -126,8 +126,8 @@ func TestSpells373Shield(t *testing.T) {
 	sp := newCmem(t, 160)
 	sp.set32(8, 2)
 	sp.set32(4, 51)
-	require.Zero(t, end373(sp.addr(0)))
-	cast := func(n int) { t.Helper(); require.Equal(t, n, shield373(sp.ptr(0))) }
+	require.Zero(t, end373((*server.DurSpell)(intPtr(sp.addr(0)))))
+	cast := func(n int) { t.Helper(); require.Equal(t, n, shield373((*server.DurSpell)(sp.ptr(0)))) }
 	cast(1)
 	sp.setPtr(48, p)
 	p.set32(16, 32)
@@ -144,17 +144,17 @@ func TestSpells373Shield(t *testing.T) {
 	require.Equal(t, uint32(190), sp.u32(68))
 	require.Equal(t, uint32(40), sp.u32(72))
 	require.NotZero(t, p.u32(340)&(1<<26))
-	require.Zero(t, end373(sp.addr(0)))
+	require.Zero(t, end373((*server.DurSpell)(intPtr(sp.addr(0)))))
 	require.Zero(t, p.u32(340)&(1<<26))
 	cast(0)
-	hit373(p.addr(0), 1)
+	hit373((*server.Object)(intPtr(p.addr(0))), 1)
 	require.Zero(t, p.u32(340)&(1<<26))
 	sd := (*server.DurSpell)(sp.ptr(0))
 	s.Spells.Dur.Add(sd)
 	s.Spells.Dur.Add((*server.DurSpell)(newCmem(t, 160).ptr(0)))
-	hit373(p.addr(0), 12)
+	hit373((*server.Object)(intPtr(p.addr(0))), 12)
 	require.Equal(t, uint32(28), sp.u32(72))
-	hit373(p.addr(0), 28)
+	hit373((*server.Object)(intPtr(p.addr(0))), 28)
 	require.Equal(t, byte(1), sp[88]&1)
 }
 func TestSpells373Damage(t *testing.T) {

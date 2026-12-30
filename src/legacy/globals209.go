@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -33,7 +34,7 @@ func nox_xxx_clientRemoveRayEffect_49C450(a1 int32) {
 	buf := unsafe.Slice((*byte)(intPtr(a1)), 7)
 	for i := uintptr(0); i < 96; i++ {
 		slot := memmap.PtrPtr(0x5D4594, 1303924+4*i)
-		if dr := *slot; dr != nil && uint32(binary.LittleEndian.Uint16(buf[3:])) == binary.LittleEndian.Uint32(drawableEffectBytes(dr)[5:]) && uint32(binary.LittleEndian.Uint16(buf[5:])) == binary.LittleEndian.Uint32(drawableEffectBytes(dr)[9:]) {
+		if dr := *slot; dr != nil && uint32(binary.LittleEndian.Uint16(buf[3:])) == binary.LittleEndian.Uint32(drawableEffectBytes((*client.Drawable)(dr))[5:]) && uint32(binary.LittleEndian.Uint16(buf[5:])) == binary.LittleEndian.Uint32(drawableEffectBytes((*client.Drawable)(dr))[9:]) {
 			nox_xxx_spriteDeleteStatic_45A4E0_drawable((*nox_drawable)(dr))
 			*slot = nil
 			return

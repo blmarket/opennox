@@ -18,10 +18,10 @@ func ctestfn_nox_xxx_modifFireProtection_4DFD40() unsafe.Pointer {
 	return cptr_nox_xxx_modifFireProtection_4DFD40
 }
 
-func ctest_nox_xxx_itemApplyEngageEffect_4F2FF0(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_itemApplyEngageEffect_4F2FF0(a1 *nox_object_t, a2 int32) int32 {
+	return nox_xxx_itemApplyEngageEffect_4F2FF0(a1, a2)
 }
 
-func ctest_nox_xxx_itemApplyDisengageEffect_4F3030(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_itemApplyDisengageEffect_4F3030(a1 *nox_object_t, a2 int32) int32 {
+	return nox_xxx_itemApplyDisengageEffect_4F3030(a1, a2)
 }

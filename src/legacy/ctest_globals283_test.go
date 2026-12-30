@@ -11,38 +11,78 @@ func ctest_nox_client_handlePacketInform_4C9BF0(a1 int32) int32 {
 }
 
 func ctest_sub_4710B0() int32 { return int32(sub_4710B0()) }
-func ctest_sub_471160(a1, a2, a3, a4, a5 int32) uintptr {
-	return uintptr(uint32(sub_471160(int32(a1), int32(a2), int32(a3), int32(a4), int32(a5))))
+func ctest_sub_471160(a1 *nox_window, a2 int32, a3 int32, a4 int32, a5 int32) uintptr {
+	return uintptr(uint32(sub_471160(a1, int32(a2), int32(a3), int32(a4), int32(a5))))
 }
 func ctest_nox_xxx_guiHealthManaInit_4714E0() int32 { return int32(nox_xxx_guiHealthManaInit_4714E0()) }
-func ctest_nox_xxx_guiHealthManaTubeDraw_471D10(x int32) int32 {
-	return int32(nox_xxx_guiHealthManaTubeDraw_471D10(int32(x)))
+func ctest_nox_xxx_guiHealthManaTubeDraw_471D10(x *nox_window) int32 {
+	return int32(nox_xxx_guiHealthManaTubeDraw_471D10(x))
 }
 
-func ctestvar_dword_8531A0_2576_283() *uint32    { return (*uint32)(unsafe.Pointer(&dword_8531A0_2576)) }
-func ctestvar_dword_5d4594_1307784_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1307784)) }
-func ctestvar_dword_5d4594_1308096_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308096)) }
-func ctestvar_dword_5d4594_1308100_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308100)) }
-func ctestvar_dword_5d4594_1308104_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308104)) }
-func ctestvar_dword_5d4594_1308108_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308108)) }
-func ctestvar_dword_5d4594_1308112_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308112)) }
-func ctestvar_dword_5d4594_1308116_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308116)) }
-func ctestvar_dword_5d4594_1308120_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308120)) }
-func ctestvar_dword_5d4594_1308124_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308124)) }
-func ctestvar_dword_5d4594_1308128_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308128)) }
-func ctestvar_dword_5d4594_1308132_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308132)) }
-func ctestvar_dword_5d4594_1308136_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308136)) }
-func ctestvar_dword_5d4594_1308140_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308140)) }
-func ctestvar_dword_5d4594_1308144_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308144)) }
-func ctestvar_dword_5d4594_1308148_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308148)) }
-func ctestvar_dword_5d4594_1308152_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1308152)) }
+func ctestvar_dword_8531A0_2576_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_8531A0_2576)) }
+func ctestvar_dword_5d4594_1307784_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1307784))
+}
+func ctestvar_dword_5d4594_1308096_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308096))
+}
+func ctestvar_dword_5d4594_1308100_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308100))
+}
+func ctestvar_dword_5d4594_1308104_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308104))
+}
+func ctestvar_dword_5d4594_1308108_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308108))
+}
+func ctestvar_dword_5d4594_1308112_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308112))
+}
+func ctestvar_dword_5d4594_1308116_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308116))
+}
+func ctestvar_dword_5d4594_1308120_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308120))
+}
+func ctestvar_dword_5d4594_1308124_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308124))
+}
+func ctestvar_dword_5d4594_1308128_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308128))
+}
+func ctestvar_dword_5d4594_1308132_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308132))
+}
+func ctestvar_dword_5d4594_1308136_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308136))
+}
+func ctestvar_dword_5d4594_1308140_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308140))
+}
+func ctestvar_dword_5d4594_1308144_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308144))
+}
+func ctestvar_dword_5d4594_1308148_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308148))
+}
+func ctestvar_dword_5d4594_1308152_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1308152))
+}
 func ctestvar_nox_client_renderBubbles_80844_283() *uint32 {
 	return (*uint32)(unsafe.Pointer(&nox_client_renderBubbles_80844))
 }
-func ctestvar_dword_5d4594_1096264_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1096264)) }
-func ctestvar_dword_5d4594_1096260_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1096260)) }
-func ctestvar_dword_5d4594_1096256_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1096256)) }
-func ctestvar_dword_5d4594_1096252_283() *uint32 { return (*uint32)(unsafe.Pointer(&dword_5d4594_1096252)) }
+func ctestvar_dword_5d4594_1096264_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1096264))
+}
+func ctestvar_dword_5d4594_1096260_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1096260))
+}
+func ctestvar_dword_5d4594_1096256_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1096256))
+}
+func ctestvar_dword_5d4594_1096252_283() *uint32 {
+	return (*uint32)(unsafe.Pointer(&dword_5d4594_1096252))
+}
 func ctestvar_nox_windows_arr_1093036_283(idx int) unsafe.Pointer {
 	return unsafe.Pointer(&nox_windows_arr_1093036[idx])
 }

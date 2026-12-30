@@ -247,7 +247,7 @@ func TestClientUnequipsBriefingButtonsMetersBubbles(t *testing.T) {
 			if r.IntN(4) == 0 {
 				a5 = fields[r.IntN(len(fields))]
 			}
-			v := uint32(uintptr(ctest_sub_48E6A0(a1, b2.ptr(0), b3.ptr(0), a4, a5)))
+			v := uint32(uintptr(ctest_sub_48E6A0(a1, (*nox_chat_bubble_t)(b2.ptr(0)), (*nox_chat_bubble_t)(b3.ptr(0)), a4, a5)))
 			var w []uint32
 			for _, b := range []cmem{b2, b3} {
 				for _, off := range []int{648, 652, 672, 676} {

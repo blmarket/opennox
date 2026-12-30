@@ -10,26 +10,26 @@ func ctestvar_dword_5d4594_2489424() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_2489424), int(unsafe.Sizeof(dword_5d4594_2489424))
 }
 
-func ctest_nox_script_readInt_542B70(a1 unsafe.Pointer) int32 {
-	return nox_script_readInt_542B70((*FILE)(a1))
+func ctest_nox_script_readInt_542B70(a1 *FILE) int32 {
+	return nox_script_readInt_542B70(a1)
 }
 
-func ctest_nox_script_writeInt_542BB0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_script_writeInt_542BB0(a1, (*FILE)(a2))
+func ctest_nox_script_writeInt_542BB0(a1 int32, a2 *FILE) int32 {
+	return nox_script_writeInt_542BB0(a1, a2)
 }
 
-func ctest_nox_script_readFloat_542B90(a1 unsafe.Pointer) float64 {
-	return nox_script_readFloat_542B90((*FILE)(a1))
+func ctest_nox_script_readFloat_542B90(a1 *FILE) float64 {
+	return nox_script_readFloat_542B90(a1)
 }
 
-func ctest_nox_script_writeFloat_542BD0(a1 float32, a2 unsafe.Pointer) int32 {
-	return nox_script_writeFloat_542BD0(a1, (*FILE)(a2))
+func ctest_nox_script_writeFloat_542BD0(a1 float32, a2 *FILE) int32 {
+	return nox_script_writeFloat_542BD0(a1, a2)
 }
 
-func ctest_nox_script_readWriteIii_541D80(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_script_readWriteIii_541D80((*FILE)(a1), (*FILE)(a2))
+func ctest_nox_script_readWriteIii_541D80(a1 *FILE, a2 *FILE) int32 {
+	return nox_script_readWriteIii_541D80(a1, a2)
 }
 
-func ctest_nox_script_readWriteJjj_5418C0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return nox_script_readWriteJjj_5418C0((*FILE)(a1), (*FILE)(a2), (*FILE)(a3))
+func ctest_nox_script_readWriteJjj_5418C0(a1 *FILE, a2 *FILE, a3 *FILE) int32 {
+	return nox_script_readWriteJjj_5418C0(a1, a2, a3)
 }

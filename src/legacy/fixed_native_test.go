@@ -61,11 +61,11 @@ func TestBotStorage(t *testing.T) {
 	defer release()
 	obj.ObjClass = 4
 	obj.UpdateData = unsafe.Pointer(ud)
-	ctest_nox_xxx_mobMorphFromPlayer_4FAAC0(unsafe.Pointer(obj))
+	ctest_nox_xxx_mobMorphFromPlayer_4FAAC0(obj)
 	if obj.UpdateData != unsafe.Pointer(ud.Bot) || obj.ObjClass != 2 {
 		t.Fatal("monster state")
 	}
-	ctest_nox_xxx_mobMorphToPlayer_4FAAF0(unsafe.Pointer(obj))
+	ctest_nox_xxx_mobMorphToPlayer_4FAAF0(obj)
 	if obj.UpdateData != unsafe.Pointer(ud) || obj.ObjClass != 4 {
 		t.Fatal("player state")
 	}
@@ -76,7 +76,7 @@ func TestConditionalAnimationLimit(t *testing.T) {
 	data[0] = 6
 	f := ctestMemfileAt(data, 0)
 	defer ctestMemfileDone(f)
-	if ctest_nox_things_cond_animate_draw_parse(obj.ptr(0), unsafe.Pointer(f), attr.ptr(0)) || obj.u32(92) != 0 {
+	if ctest_nox_things_cond_animate_draw_parse((*nox_thing)(obj.ptr(0)), f, attr.ptr(0)) || obj.u32(92) != 0 {
 		t.Fatal("accepted an animation outside the five slots")
 	}
 }
@@ -112,8 +112,8 @@ func TestLobbyEntryCopy(t *testing.T) {
 	sortMode := cvar(ctestvar293_wolSort()).restored(t)
 	sortMode.set32(0, 2)
 	list := ctestvar293_wolList()
-	ctest293_listClear(list)
-	defer func() { ctest293_listFreeAll(list); ctest293_listClear(list) }()
+	ctest293_listClear((*nox_list_item_t)(list))
+	defer func() { ctest293_listFreeAll((*nox_list_item_t)(list)); ctest293_listClear((*nox_list_item_t)(list)) }()
 	src, release := alloc.New(Nox_gui_server_ent_t{})
 	defer release()
 	// The 169-byte C record excludes Go's tail padding.
@@ -129,9 +129,9 @@ func TestLobbyEntryCopy(t *testing.T) {
 	src.Field_33_3[16] = 3
 	src.Field_39_3[3] = 5
 	src.Field_42 = 99
-	ctest_nox_wol_servers_addResult_4A0030(unsafe.Pointer(src))
+	ctest_nox_wol_servers_addResult_4A0030((*nox_gui_server_ent_t)(unsafe.Pointer(src)))
 	src.SetServerName("B")
-	dst := (*Nox_gui_server_ent_t)(ctest293_listFirst(list))
+	dst := (*Nox_gui_server_ent_t)(ctest293_listFirst((*nox_list_item_t)(list)))
 	if dst == nil || dst.ServerName() != "A" || dst.Sort_key != 11 || dst.Port() != 0x4567 || dst.Flags() != 0x1234 || dst.QuestLevel() != 0x789a || dst.spellMask(4) != 3 || dst.armorMask() != 5<<24 || dst.Field_42 != 99 {
 		t.Fatal("lobby entry copy or field offsets")
 	}

@@ -70,7 +70,7 @@ func TestDurSpellsCancel(t *testing.T) {
 		var ret any
 		switch r.IntN(3) {
 		case 0:
-			ret = ctest_nox_xxx_playerCancelSpells_4FEAE0(a1.ptr(0))
+			ret = ctest_nox_xxx_playerCancelSpells_4FEAE0((*nox_object_t)(a1.ptr(0)))
 		case 1:
 			ret = ctest_sub_4FCEB0(int32([]int{0, 1, 1, 2}[r.IntN(4)]))
 		default:
@@ -78,7 +78,7 @@ func TestDurSpellsCancel(t *testing.T) {
 			a2 := newObject(t)
 			a2.set32(8, []uint32{0, 0x1000, 0x1000, r.Uint32()}[r.IntN(4)])
 			a2.set32(12, []uint32{0, 0x40000, 0x4000000, 0x4040000, r.Uint32()}[r.IntN(5)])
-			ctest_sub_4FEB60(a1.addr(0), a2.addr(0))
+			ctest_sub_4FEB60((*nox_object_t)(intPtr(a1.addr(0))), (*server.Object)(intPtr(a2.addr(0))))
 		}
 		var flags []any
 		for _, d := range list {

@@ -46,18 +46,18 @@ func sub_52F2E0(p unsafe.Pointer) int32 {
 	if dst == nil || uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 || src != nil && nox_xxx_testUnitBuffs_4FF350(caster, 8) != 0 {
 		return 1
 	}
-	if nox_xxx_unitCanInteractWith_5370E0(caster, target, 0) == 0 || nox_xxx_unitGetOldMana_4EEC80(id) == 0 {
+	if nox_xxx_unitCanInteractWith_5370E0(caster, target, 0) == 0 || nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(id))) == 0 {
 		return 1
 	}
-	if uint8(AsObjectP(src).ObjClass)&2 != 0 && sub_4FEA70(id, (*float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 || sub_4E6BD0(id) != 0 {
+	if uint8(AsObjectP(src).ObjClass)&2 != 0 && sub_4FEA70((*server.Object)(intPtr(id)), (*float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 || sub_4E6BD0((*server.Object)(intPtr(id))) != 0 {
 		return 1
 	}
-	if nox_xxx_unitGetMaxHP_4EE7A0(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Target48))))) == nox_xxx_unitGetHP_4EE780(target) {
+	if nox_xxx_unitGetMaxHP_4EE7A0((*server.Object)(unsafe.Pointer(asDurSpell(p).Target48))) == nox_xxx_unitGetHP_4EE780(target) {
 		return 1
 	}
 	total := math.Float32frombits(uint32(asDurSpell(p).Field72)) + *memmap.PtrFloat32(0x587000, 260360+4*uintptr(asDurSpell(p).Level))
 	if uint8(AsObjectP(src).ObjClass)&4 != 0 {
-		switch uint8(unitPlayerInfo(src).PlayerClass()) {
+		switch uint8(unitPlayerInfo((*server.Object)(src)).PlayerClass()) {
 		case 0:
 			total *= float32(get_nox_xxx_warriorMaxHealth_587000_312784())
 		case 1:
@@ -89,10 +89,10 @@ func sub_52F460(p unsafe.Pointer) int32 {
 	if caster != nil && nox_xxx_testUnitBuffs_4FF350(caster, 8) != 0 {
 		return 1
 	}
-	if uint8(AsObjectP(dst).ObjClass)&2 != 0 && sub_4FEA70(id, (*float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 {
+	if uint8(AsObjectP(dst).ObjClass)&2 != 0 && sub_4FEA70((*server.Object)(intPtr(id)), (*float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos))) != 0 {
 		return 1
 	}
-	if nox_xxx_playerGetMaxMana_4EECB0(id) == nox_xxx_unitGetOldMana_4EEC80(id) || uint16(nox_xxx_unitGetHP_4EE780(caster)) <= 1 {
+	if nox_xxx_playerGetMaxMana_4EECB0((*server.Object)(intPtr(id))) == nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(id))) || uint16(nox_xxx_unitGetHP_4EE780(caster)) <= 1 {
 		return 1
 	}
 	rate := GetServer().S().Balance.FloatInd("ChannelLifeCoeff", int(asDurSpell(p).Level)-1)
@@ -104,8 +104,8 @@ func sub_52F460(p unsafe.Pointer) int32 {
 	return 0
 }
 
-func nox_xxx_castShield1_52F5A0(raw *uint32) int32 {
-	sd := (*server.DurSpell)(unsafe.Pointer(raw))
+func nox_xxx_castShield1_52F5A0(raw *server.DurSpell) int32 {
+	sd := raw
 	target := sd.Target48
 	if target == nil || uint32(target.ObjFlags)&0x8020 != 0 || uint8(target.ObjClass)&6 == 0 || uint8(target.ObjClass)&2 != 0 && uint8(target.ObjSubClass)&4 != 0 {
 		return 1
@@ -119,15 +119,15 @@ func nox_xxx_castShield1_52F5A0(raw *uint32) int32 {
 	return 0
 }
 
-func sub_52F670(id int32) int32 {
-	if dst := asDurSpell(intPtr(id)).Target48; dst != nil {
+func sub_52F670(id *server.DurSpell) int32 {
+	if dst := id.Target48; dst != nil {
 		return nox_xxx_spellBuffOff_4FF5B0(asObjectC(dst), 26)
 	}
 	return 0
 }
 
-func nox_xxx_unitShield_52F690(id, amount int32) {
-	target := (*server.Object)(intPtr(id))
+func nox_xxx_unitShield_52F690(id *server.Object, amount int32) {
+	target := id
 	dur := &GetServer().S().Spells.Dur
 	for sd := dur.List; sd != nil; sd = sd.Next {
 		if sd.Target48 != target || spell.ID(sd.Spell) != spell.SPELL_SHIELD {
@@ -160,16 +160,16 @@ func nox_xxx_unitShieldReduceDamage_52F710(id int32, damage *int32, owner, sourc
 		if *damage == 0 {
 			*damage = 1
 		}
-		nox_xxx_unitShield_52F690(id, *damage)
+		nox_xxx_unitShield_52F690((*server.Object)(intPtr(id)), *damage)
 		return
 	}
-	if uint8(AsObjectP(dst).ObjClass)&4 != 0 && uint8(unitPlayerInfo(dst).PlayerClass()) == 0 && asPlayerUpdate(AsObjectP(dst).UpdateData).State == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), int32(int16(uint16(AsObjectP(dst).Direction1))), (*float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
+	if uint8(AsObjectP(dst).ObjClass)&4 != 0 && uint8(unitPlayerInfo((*server.Object)(dst)).PlayerClass()) == 0 && asPlayerUpdate(AsObjectP(dst).UpdateData).State == 16 && src != nil && nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)), int32(int16(uint16(AsObjectP(dst).Direction1))), (*float2)(unsafe.Pointer(&AsObjectP(src).PrevPos)))&1 != 0 {
 		*damage = 1
 	} else {
 		nox_xxx_unitSetHP_4E4560(unit, 2)
 		*damage = 0
 	}
-	nox_xxx_unitShield_52F690(id, 999999)
+	nox_xxx_unitShield_52F690((*server.Object)(intPtr(id)), 999999)
 	AsObjectP(dst).Obj130 = AsObjectP(src)
 	AsObjectP(dst).Field131 = uint32(owner)
 	AsObjectP(dst).Frame134 = gameFrame()

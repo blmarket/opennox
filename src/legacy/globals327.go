@@ -29,21 +29,21 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 		return 1
 	}
 	if uint8(AsObjectP(unsafe.Pointer(asDurSpell(pSrc).Caster16)).ObjClass)&4 != 0 &&
-		nox_xxx_unitGetOldMana_4EEC80(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16))))) == 0 {
+		nox_xxx_unitGetOldMana_4EEC80((*server.Object)(unsafe.Pointer(asDurSpell(pSrc).Caster16))) == 0 {
 		return 1
 	}
 	if s.Frame()-asDurSpell(pSrc).Frame60 > 2 &&
-		sub_4E6BD0(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16))))) != 0 {
+		sub_4E6BD0((*server.Object)(unsafe.Pointer(asDurSpell(pSrc).Caster16))) != 0 {
 		return 1
 	}
 	v4 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16))
 	if uint8(AsObjectP(unsafe.Pointer(v4)).ObjClass)&2 != 0 &&
-		sub_4FEA70(int32(v4), (*float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos))) != 0 {
+		sub_4FEA70((*server.Object)(intPtr(int32(v4))), (*float2)(unsafe.Pointer(&(*server.DurSpell)(pSrc).Pos))) != 0 {
 		return 1
 	}
 	for v5 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); v5 != 0; {
 		v6 := uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v5)).Next))
-		sub_4FE980(unsafe.Pointer(v5))
+		sub_4FE980((*server.DurSpell)(unsafe.Pointer(v5)))
 		v5 = v6
 	}
 
@@ -87,12 +87,12 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 		if target == 0 {
 			for i := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); i != 0; i = uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(i)).Next)) {
 				if t48 := uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(i)).Target48))); t48 != 0 {
-					nox_xxx_netStopRaySpell_4FEF90(unsafe.Pointer(i), (*nox_object_t)(unsafe.Pointer(uintptr(t48))))
+					nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(unsafe.Pointer(i)), (*nox_object_t)(unsafe.Pointer(uintptr(t48))))
 				}
 			}
 			for v33 := uintptr(unsafe.Pointer(asDurSpell(pSrc).Sub104)); v33 != 0; {
 				v34 := uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v33)).Next))
-				sub_4FE980(unsafe.Pointer(v33))
+				sub_4FE980((*server.DurSpell)(unsafe.Pointer(v33)))
 				v33 = v34
 			}
 			asDurSpell(pSrc).Sub104 = nil
@@ -154,27 +154,27 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 		}
 	}
 
-	nox_xxx_lightningSpellDuration_52FFD0(pSrc, (*nox_object_t)(unsafe.Pointer(asDurSpell(pSrc).Caster16)), (*nox_object_t)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 2487844)))))
+	nox_xxx_lightningSpellDuration_52FFD0((*server.DurSpell)(pSrc), (*nox_object_t)(unsafe.Pointer(asDurSpell(pSrc).Caster16)), (*nox_object_t)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 2487844)))))
 
 	if spellLevel > 1 {
 		if t1 := memmap.Uint32(0x5D4594, 2487848); t1 != 0 {
-			nox_xxx_lightningSpellDuration_52FFD0(pSrc, (*nox_object_t)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 2487844)))), (*nox_object_t)(unsafe.Pointer(uintptr(t1))))
+			nox_xxx_lightningSpellDuration_52FFD0((*server.DurSpell)(pSrc), (*nox_object_t)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 2487844)))), (*nox_object_t)(unsafe.Pointer(uintptr(t1))))
 		}
 	}
 
 	secondBounceTarget := memmap.Uint32(0x5D4594, 2487852)
 	if spellLevel > 2 && secondBounceTarget != 0 {
-		nox_xxx_lightningSpellDuration_52FFD0(pSrc, (*nox_object_t)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 2487844)))), (*nox_object_t)(unsafe.Pointer(uintptr(secondBounceTarget))))
+		nox_xxx_lightningSpellDuration_52FFD0((*server.DurSpell)(pSrc), (*nox_object_t)(unsafe.Pointer(uintptr(memmap.Uint32(0x5D4594, 2487844)))), (*nox_object_t)(unsafe.Pointer(uintptr(secondBounceTarget))))
 		secondBounceTarget = memmap.Uint32(0x5D4594, 2487852)
 	}
 
 	if spellLevel > 3 {
 		if t3 := memmap.Uint32(0x5D4594, 2487856); t3 != 0 {
 			if t1 := memmap.Uint32(0x5D4594, 2487848); t1 != 0 {
-				nox_xxx_lightningSpellDuration_52FFD0(pSrc, (*nox_object_t)(unsafe.Pointer(uintptr(t1))), (*nox_object_t)(unsafe.Pointer(uintptr(t3))))
+				nox_xxx_lightningSpellDuration_52FFD0((*server.DurSpell)(pSrc), (*nox_object_t)(unsafe.Pointer(uintptr(t1))), (*nox_object_t)(unsafe.Pointer(uintptr(t3))))
 				secondBounceTarget = memmap.Uint32(0x5D4594, 2487852)
 			} else if secondBounceTarget != 0 {
-				nox_xxx_lightningSpellDuration_52FFD0(pSrc, (*nox_object_t)(unsafe.Pointer(uintptr(secondBounceTarget))), (*nox_object_t)(unsafe.Pointer(uintptr(t3))))
+				nox_xxx_lightningSpellDuration_52FFD0((*server.DurSpell)(pSrc), (*nox_object_t)(unsafe.Pointer(uintptr(secondBounceTarget))), (*nox_object_t)(unsafe.Pointer(uintptr(t3))))
 				secondBounceTarget = memmap.Uint32(0x5D4594, 2487852)
 			}
 		}
@@ -186,7 +186,7 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 				secondBounceTarget = memmap.Uint32(0x5D4594, 2487848)
 			}
 			if secondBounceTarget != 0 {
-				nox_xxx_lightningSpellDuration_52FFD0(pSrc, (*nox_object_t)(unsafe.Pointer(uintptr(secondBounceTarget))), (*nox_object_t)(unsafe.Pointer(uintptr(t4))))
+				nox_xxx_lightningSpellDuration_52FFD0((*server.DurSpell)(pSrc), (*nox_object_t)(unsafe.Pointer(uintptr(secondBounceTarget))), (*nox_object_t)(unsafe.Pointer(uintptr(t4))))
 			}
 		}
 	}
@@ -206,7 +206,7 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 			v23 := uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(j)).Target48)))
 			if uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v21)).Target48))) != v23 || uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v21)).Caster16))) != uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(j)).Caster16))) {
 				if v23 != 0 {
-					nox_xxx_netStopRaySpell_4FEF90(unsafe.Pointer(j), (*nox_object_t)(unsafe.Pointer(uintptr(v23))))
+					nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(unsafe.Pointer(j)), (*nox_object_t)(unsafe.Pointer(uintptr(v23))))
 				}
 				nox_xxx_netStartDurationRaySpell_4FF130(int32(v21))
 			}
@@ -215,7 +215,7 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 			nox_xxx_netStartDurationRaySpell_4FF130(int32(v21))
 		}
 		if v20 > 0 {
-			g327_call_damage(uint32(uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v21)).Target48)))), uint32(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))), 0, int32(v20), 17)
+			g327_call_damage((*nox_object_t)(unsafe.Pointer(asDurSpell(unsafe.Pointer(v21)).Target48)), uint32(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))), 0, int32(v20), 17)
 		}
 		v24 := uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(v21)).Target48))
 		if uint32(AsObjectP(unsafe.Pointer(v24)).ObjFlags)&0x8020 != 0 {
@@ -224,7 +224,7 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 	}
 	for ; j != 0; j = uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(j)).Next)) {
 		if j12 := uint32(uintptr(unsafe.Pointer(asDurSpell(unsafe.Pointer(j)).Target48))); j12 != 0 {
-			nox_xxx_netStopRaySpell_4FEF90(unsafe.Pointer(j), (*nox_object_t)(unsafe.Pointer(uintptr(j12))))
+			nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(unsafe.Pointer(j)), (*nox_object_t)(unsafe.Pointer(uintptr(j12))))
 		}
 	}
 
@@ -253,7 +253,7 @@ func nox_xxx_onFrameLightning_52F8A0(pSrc unsafe.Pointer) int32 {
 		} else {
 			nox_xxx_playerSetState_4FA020((*nox_object_t)(unsafe.Pointer(v25)), 10)
 			nox_xxx_playerManaSub_4EEBF0(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16)))), 1)
-			if nox_xxx_unitGetOldMana_4EEC80(int32(uint32(uintptr(unsafe.Pointer(asDurSpell(pSrc).Caster16))))) == 0 {
+			if nox_xxx_unitGetOldMana_4EEC80((*server.Object)(unsafe.Pointer(asDurSpell(pSrc).Caster16))) == 0 {
 				return 1
 			}
 		}
@@ -334,16 +334,15 @@ func nox_xxx_lightningSpellTrapEffect_530020(a1, a2 int32) {
 	v9.field_C = float32(AsObjectP(p1).PosVec.Y)
 	if nox_xxx_mapTraceRay_535250(&v9, nil, nil, 9) != 0 {
 		dmg := int32(float32(GetServer().S().Balance.Float("LightningGlyphDamage")))
-		g327_call_damage(uint32(a1), 0, 0, int32(dmg), 17)
+		g327_call_damage((*nox_object_t)(intPtr(int32(uint32(a1)))), 0, 0, int32(dmg), 17)
 		nox_xxx_netSendPointFx_522FF0(int8(-127), (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 		aud := nox_xxx_spellGetAud44_424800(43, 0)
 		nox_xxx_aud_501960(int32(aud), (*nox_object_t)(p1), 0, 0)
 	}
 }
 
-func nox_xxx_spellTagCreature_530160(a1 *uint32) int32 {
-	p := unsafe.Pointer(a1)
-	v1 := uintptr(unsafe.Pointer(asDurSpell(p).Caster16))
+func nox_xxx_spellTagCreature_530160(a1 *server.DurSpell) int32 {
+	v1 := uintptr(unsafe.Pointer(a1.Caster16))
 	if v1 == 0 {
 		return 1
 	}
@@ -355,13 +354,13 @@ func nox_xxx_spellTagCreature_530160(a1 *uint32) int32 {
 	if uint8(AsObjectP(p1).ObjClass)&4 == 0 {
 		return 1
 	}
-	v3 := uintptr(unsafe.Pointer(asDurSpell(p).Target48))
+	v3 := uintptr(unsafe.Pointer(a1.Target48))
 	if v3 == 0 || uint32(AsObjectP(unsafe.Pointer(v3)).ObjFlags)&0x8020 != 0 {
 		return 1
 	}
 	s := GetServer().S()
 	v9 := float32(s.Balance.Float("TagDurationPerLevel"))
-	asDurSpell(p).Frame68 = s.Frame() + asDurSpell(p).Level*uint32(int32(v9))
+	a1.Frame68 = s.Frame() + a1.Level*uint32(int32(v9))
 	plIdx := int32(AsPlayerP(unsafe.Pointer(uintptr(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(unsafe.Pointer(v2)).Player)))))).PlayerInd)
 	nox_xxx_netMarkMinimapObject_417190(int(plIdx), (*nox_object_t)(unsafe.Pointer(v3)), 1)
 
@@ -379,17 +378,16 @@ func nox_xxx_spellTagCreature_530160(a1 *uint32) int32 {
 	return 0
 }
 
-func nox_xxx_spellBlink2_530310(a1 *uint32) int32 {
-	p := unsafe.Pointer(a1)
-	if noxflags.HasGame(noxflags.GameFlag(4096)) && asDurSpell(p).Flag20 == 1 {
+func nox_xxx_spellBlink2_530310(a1 *server.DurSpell) int32 {
+	if noxflags.HasGame(noxflags.GameFlag(4096)) && a1.Flag20 == 1 {
 		return 1
 	}
 	s := GetServer().S()
 	if noxflags.HasGame(noxflags.GameFlag(2048)) {
-		v2 := float32(s.Balance.FloatInd("TeleportDelay", int(asDurSpell(p).Level)-1))
-		asDurSpell(p).Frame68 = s.Frame() + uint32(int32(v2))
+		v2 := float32(s.Balance.FloatInd("TeleportDelay", int(a1.Level)-1))
+		a1.Frame68 = s.Frame() + uint32(int32(v2))
 	} else {
-		asDurSpell(p).Frame68 = s.Frame() + 1
+		a1.Frame68 = s.Frame() + 1
 	}
 	return 0
 }

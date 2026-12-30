@@ -22,6 +22,6 @@ func ctest_nox_xxx_mapFindCrown_4CFC30() {
 	nox_xxx_mapFindCrown_4CFC30()
 }
 
-func ctest_nox_xxx_netReportDestroyObject_5289D0(a1 unsafe.Pointer) {
-	nox_xxx_netReportDestroyObject_5289D0((*nox_object_t)(a1))
+func ctest_nox_xxx_netReportDestroyObject_5289D0(a1 *nox_object_t) {
+	nox_xxx_netReportDestroyObject_5289D0(a1)
 }

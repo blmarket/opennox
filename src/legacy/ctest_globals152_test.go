@@ -6,14 +6,14 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_scriptMonsterRoam_512930(a1 unsafe.Pointer) {
-	nox_xxx_scriptMonsterRoam_512930((*nox_object_t)(a1))
+func ctest_nox_xxx_scriptMonsterRoam_512930(a1 *nox_object_t) {
+	nox_xxx_scriptMonsterRoam_512930(a1)
 }
 
-func ctest_nox_xxx_unitSetFollow_5158C0(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	nox_xxx_unitSetFollow_5158C0((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_unitSetFollow_5158C0(a1 *nox_object_t, a2 *nox_object_t) {
+	nox_xxx_unitSetFollow_5158C0(a1, a2)
 }
 
-func ctest_nox_xxx_mobSetFightTarg_515D30(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	nox_xxx_mobSetFightTarg_515D30((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_mobSetFightTarg_515D30(a1 *nox_object_t, a2 *nox_object_t) {
+	nox_xxx_mobSetFightTarg_515D30(a1, a2)
 }

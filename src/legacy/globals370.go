@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func nox_xxx_spellDrainMana_52E210(p unsafe.Pointer) int32 {
@@ -25,13 +26,13 @@ func nox_xxx_spellDrainMana_52E210(p unsafe.Pointer) int32 {
 		}
 		return 1
 	}
-	if uint8(AsObjectP(unit).ObjClass)&4 != 0 && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= uint16(nox_xxx_playerGetMaxMana_4EECB0(caster)) {
+	if uint8(AsObjectP(unit).ObjClass)&4 != 0 && uint16(nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(caster)))) >= uint16(nox_xxx_playerGetMaxMana_4EECB0((*server.Object)(intPtr(caster)))) {
 		return 1
 	}
-	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70(caster, (*float2)(unsafe.Pointer(start))) != 0 {
+	if uint8(AsObjectP(unit).ObjClass)&2 != 0 && sub_4FEA70((*server.Object)(intPtr(caster)), (*float2)(unsafe.Pointer(start))) != 0 {
 		return 1
 	}
-	if sub_4E6BD0(caster) != 0 || math.Abs(float64(start.X-AsObjectP(unit).PosVec.X)) >= 5 || math.Abs(float64(start.Y-AsObjectP(unit).PosVec.Y)) >= 5 {
+	if sub_4E6BD0((*server.Object)(intPtr(caster))) != 0 || math.Abs(float64(start.X-AsObjectP(unit).PosVec.X)) >= 5 || math.Abs(float64(start.Y-AsObjectP(unit).PosVec.Y)) >= 5 {
 		return 1
 	}
 	target := sub_52E610((*int32)(unsafe.Pointer(&AsObjectP(unit).PosVec)), caster)
@@ -39,7 +40,7 @@ func nox_xxx_spellDrainMana_52E210(p unsafe.Pointer) int32 {
 	previous := unsafe.Pointer(uintptr(asDurSpell(p).Field36))
 	if target == 0 {
 		if previous != nil {
-			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(previous))
+			nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(p), (*nox_object_t)(previous))
 		}
 		return 1
 	}
@@ -49,7 +50,7 @@ func nox_xxx_spellDrainMana_52E210(p unsafe.Pointer) int32 {
 	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	if intPtr(target) != previous {
 		if previous != nil {
-			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(previous))
+			nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(p), (*nox_object_t)(previous))
 		}
 		nox_xxx_netStartDurationRaySpell_4FF130(int32(uintptr(p)))
 	}
@@ -64,7 +65,7 @@ func nox_xxx_spellDrainMana_52E210(p unsafe.Pointer) int32 {
 func sub_52E450(caster, target, amount int32) int32 {
 	src, dst := intPtr(caster), intPtr(target)
 	player := uint8(AsObjectP(src).ObjClass)&4 != 0
-	if player && uint16(nox_xxx_unitGetOldMana_4EEC80(caster)) >= asPlayerUpdate(AsObjectP(src).UpdateData).ManaMax {
+	if player && uint16(nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(caster)))) >= asPlayerUpdate(AsObjectP(src).UpdateData).ManaMax {
 		return 0
 	}
 	quest := nox_common_gameFlags_check_40A5C0(4096)
@@ -72,8 +73,8 @@ func sub_52E450(caster, target, amount int32) int32 {
 	data := AsObjectP(dst).UpdateData
 	switch {
 	case class&0x400000 != 0 && uint8(AsObjectP(dst).ObjSubClass)&0x18 != 0:
-		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal)))) != 0 &&
-			nox_xxx_servCompareTeams_419150(int32(uintptr(unsafe.Pointer(&AsObjectP(dst).TeamVal))), int32(uintptr(unsafe.Pointer(&AsObjectP(src).TeamVal)))) == 0 {
+		if nox_xxx_servObjectHasTeam_419130(&AsObjectP(dst).TeamVal) != 0 &&
+			nox_xxx_servCompareTeams_419150(&AsObjectP(dst).TeamVal, &AsObjectP(src).TeamVal) == 0 {
 			return 0
 		}
 		available := int32(*(*int32)(data))
@@ -97,7 +98,7 @@ func sub_52E450(caster, target, amount int32) int32 {
 	}
 	if quest && player {
 		mult := &GetServer().S().Players.Mult
-		switch uint8(unitPlayerInfo(src).PlayerClass()) {
+		switch uint8(unitPlayerInfo((*server.Object)(src)).PlayerClass()) {
 		case 0:
 			amount = nox_float2int(float32(float64(amount) * float64(mult.Warrior.Mana)))
 		case 1:
@@ -123,7 +124,7 @@ func sub_52E660(candidate, caster int32) {
 			return
 		}
 	} else if class&0x400000 == 0 || uint8(AsObjectP(p).ObjSubClass)&0x18 == 0 {
-		if class&4 == 0 || caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || nox_xxx_unitsHaveSameTeam_4EC520(obj, src) != 0 || uint8(unitPlayerInfo(p).Field3680)&1 != 0 {
+		if class&4 == 0 || caster != 0 && nox_xxx_unitIsEnemyTo_5330C0(src, obj) == 0 || nox_xxx_unitsHaveSameTeam_4EC520(obj, src) != 0 || uint8(unitPlayerInfo((*server.Object)(p)).Field3680)&1 != 0 {
 			return
 		}
 		// Players compete at half their squared distance to the caster.

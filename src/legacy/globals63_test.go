@@ -131,7 +131,7 @@ func TestQuestStagesCrowns(t *testing.T) {
 			o.set32(20, r.Uint32())
 			o.set32(36, r.Uint32())
 			o.set32(148, []uint32{0, 1, 3, r.Uint32()}[r.IntN(4)])
-			ctest_nox_xxx_netReportDestroyObject_5289D0(o.ptr(0))
+			ctest_nox_xxx_netReportDestroyObject_5289D0((*nox_object_t)(o.ptr(0)))
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}

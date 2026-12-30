@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/noxrender"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -26,6 +29,6 @@ func ctest_nox_xxx_getShopPic_4790F0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_getShopPic_4790F0(a1))
 }
 
-func ctest_nox_thing_blue_rain_draw(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_thing_blue_rain_draw(a1, (*nox_drawable)(a2))
+func ctest_nox_thing_blue_rain_draw(a1 *noxrender.Viewport, a2 *nox_drawable) int32 {
+	return nox_thing_blue_rain_draw(a1, a2)
 }

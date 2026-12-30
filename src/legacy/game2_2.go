@@ -27,7 +27,7 @@ func nullsub_43() {}
 
 func nullsub_44() {}
 
-func sub_4794D0(a1, a2 int32) int32 {
+func sub_4794D0(a1 *shopGridSlot281, a2 int32) int32 {
 	// The same as sub_4C1710.
 	return sub_4C1710(a1, a2)
 }
@@ -65,9 +65,9 @@ func nox_xxx_spriteChangeLightColor_484BE0(a1 *uint32, a2, a3, a4 int32) *uint32
 	return a1
 }
 
-func sub_486640(a1 unsafe.Pointer, a2 int32) int32 {
+func sub_486640(a1 *interp.TimerGroup, a2 int32) int32 {
 	// Unsigned, as in C (int * unsigned).
-	return int32(uint32(a2) * ((*interp.TimerGroup)(a1).Timers[1].Current >> 16) / 100)
+	return int32(uint32(a2) * (a1.Timers[1].Current >> 16) / 100)
 }
 
 func sub_4866D0(a1 *uint32, a2 int32) int32 {
@@ -79,9 +79,9 @@ func sub_487590(a1 *nox_audio_channel_t, a2 unsafe.Pointer) int32 {
 	return int32(uintptr(unsafe.Pointer(a1)))
 }
 
-func sub_487D00(a1 *uint32) int32 {
+func sub_487D00(a1 *AudioFormat) int32 {
 	// The size of a sample: unsigned, then shifted as an int.
-	f := (*AudioFormat)(unsafe.Pointer(a1))
+	f := a1
 	res := int32(f.SampleRate * f.Channels * f.BytesPerSample)
 	if f.Compression == 1 {
 		res >>= 2

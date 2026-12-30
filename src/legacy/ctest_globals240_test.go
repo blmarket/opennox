@@ -18,6 +18,6 @@ func ctest_sub_4870A0() {
 	sub_4870A0()
 }
 
-func ctest_sub_4871C0(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_4871C0((*nox_audio_driver_t)(a1), a2, a3))
+func ctest_sub_4871C0(a1 *nox_audio_driver_t, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_4871C0(a1, a2, a3))
 }

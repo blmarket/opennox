@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the removes of the armors and the slots of the players, and the
@@ -52,7 +53,7 @@ func TestArmorsSlotsTimeouts(t *testing.T) {
 				h, _ := linkList(items, 496, -1)
 				unit.set32(504, h)
 			}
-			ctest_sub_54CD30(unit.addr(0))
+			ctest_sub_54CD30((*server.Object)(intPtr(unit.addr(0))))
 			var deleted []uint32
 			for _, p := range testDeleted {
 				deleted = append(deleted, items.ref(uint32(p)))
@@ -69,7 +70,7 @@ func TestArmorsSlotsTimeouts(t *testing.T) {
 			for i := 0; i < 6; i++ {
 				pl.set32(3696+4*i, []uint32{0, 1, r.Uint32()}[r.IntN(3)])
 			}
-			ret = []any{ctest_sub_54CFB0(unit.addr(0)), pl[3696:3720].clone()}
+			ret = []any{ctest_sub_54CFB0((*server.Object)(intPtr(unit.addr(0)))), pl[3696:3720].clone()}
 		default:
 			// The players (of their fields at 2092 and 4792, and their units at 2056, of their data),
 			// and the times of the players.

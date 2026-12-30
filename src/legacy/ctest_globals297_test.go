@@ -17,8 +17,8 @@ func ctest_sub_42AC50(a1 unsafe.Pointer, a2 unsafe.Pointer) []byte {
 func ctest_sub_42A8B0(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_42A8B0((*uint8)(a1), (*int32)(a2)))
 }
-func ctest_sub_42ADA0(a1, a2 int32, a3 int16, a4 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_42ADA0(int32(a1), int32(a2), int16(a3), (*uint32)(a4)))
+func ctest_sub_42ADA0(a1 *gameReport, a2 int32, a3 int16, a4 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_42ADA0(a1, int32(a2), int16(a3), (*uint32)(a4)))
 }
 func ctest_sub_42B810(a1, a2 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_42B810((*int16)(a1), (*uint32)(a2)))
@@ -32,14 +32,14 @@ func ctest_nox_client_newScreenParticle_431540(a1, a2, a3, a4, a5, a6 int32, a7,
 		int8(a7), int8(a8), int8(a9), int8(a10),
 	))
 }
-func ctest_nox_client_screenParticlesDraw_431720(rdr unsafe.Pointer) {
-	nox_client_screenParticlesDraw_431720((*nox_draw_viewport_t)(rdr))
+func ctest_nox_client_screenParticlesDraw_431720(rdr *nox_draw_viewport_t) {
+	nox_client_screenParticlesDraw_431720(rdr)
 }
-func ctest_sub_439050(a1 int32, a2 uint32, a3 unsafe.Pointer, a4 uint32) int32 {
-	return int32(sub_439050(int32(a1), uint32(a2), (*int32)(a3), uint32(a4)))
+func ctest_sub_439050(a1 *nox_window, a2 uint32, a3 unsafe.Pointer, a4 uint32) int32 {
+	return int32(sub_439050(a1, uint32(a2), (*int32)(a3), uint32(a4)))
 }
-func ctest_sub_439D00(a1 unsafe.Pointer, a2 int32, a3 uint32, a4 int32) int32 {
-	return int32(sub_439D00((*int32)(a1), int32(a2), uint32(a3), int32(a4)))
+func ctest_sub_439D00(a1 *nox_window, a2 int32, a3 uint32, a4 int32) int32 {
+	return int32(sub_439D00(a1, int32(a2), uint32(a3), int32(a4)))
 }
 func ctest_free297(p unsafe.Pointer) {
 	alloc.FreePinned(p)

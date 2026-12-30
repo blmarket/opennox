@@ -18,7 +18,7 @@ func ctest_sub_4F7DB0(a1 int32, a2 int8) {
 	sub_4F7DB0(a1, a2)
 }
 
-func ctest_sub_500CA0(a1 int32, a2 int32) int32 {
+func ctest_sub_500CA0(a1 int32, a2 *server.Object) int32 {
 	return sub_500CA0(a1, a2)
 }
 
@@ -26,16 +26,16 @@ func ctest_sub_4FA280(a1 int32) int32 {
 	return sub_4FA280(a1)
 }
 
-func ctest_nox_xxx_servSendShopItems_50F280(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_servSendShopItems_50F280(AsObjectP(intPtr(a1)), (*server.TradeSession)(a2))
+func ctest_nox_xxx_servSendShopItems_50F280(a1 *server.Object, a2 *server.TradeSession) int32 {
+	return nox_xxx_servSendShopItems_50F280(a1, a2)
 }
 
-func ctest_sub_5105D0(a1 int32) int32 {
-	return sub_5105D0(AsObjectP(intPtr(a1)))
+func ctest_sub_5105D0(a1 *server.Object) int32 {
+	return sub_5105D0(a1)
 }
 
-func ctest_sub_510540(a1 int32) int32 {
-	return sub_510540(AsObjectP(intPtr(a1)))
+func ctest_sub_510540(a1 *server.Object) int32 {
+	return sub_510540(a1)
 }
 
 func ctest_sub_51A940(a1 int32) int32 {

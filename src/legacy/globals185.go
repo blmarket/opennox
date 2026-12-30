@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of the winners of the deathmatches (of the lowest and the highest scores) and the
 // checks of the victories, ported to Go. They keep their C names and signatures, for the C code
@@ -32,7 +35,7 @@ func dmWinner(best int32, fewest bool, better func(v, best int32) bool) int32 {
 	}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		p := unsafe.Pointer(u)
-		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p).TeamVal) != 0 {
 			continue
 		}
 		pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(p).UpdateData).Player)
@@ -51,13 +54,13 @@ func dmWinner(best int32, fewest bool, better func(v, best int32) bool) int32 {
 	}
 	nox_xxx_setGameFlags_40A4D0(8)
 	if tie {
-		return nox_xxx_netSendDMTeamWinner_4D8BF0(0, 1)
+		return nox_xxx_netSendDMTeamWinner_4D8BF0(nil, 1)
 	}
 	if unit != nil {
 		return nox_xxx_netSendDMWinner_4D8B90(int32(uintptr(unit)), 1)
 	}
 	if team != nil {
-		return nox_xxx_netSendDMTeamWinner_4D8BF0(int32(uintptr(team)), 1)
+		return nox_xxx_netSendDMTeamWinner_4D8BF0((*server.Team)(team), 1)
 	}
 	return 0
 }
@@ -82,7 +85,7 @@ func nox_server_checkVictory_509A60() {
 			if uint8(AsPlayerP(pl).Field3680)&1 != 0 || AsPlayerP(pl).Field2140 >= limit {
 				continue
 			}
-			if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
+			if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p).TeamVal) != 0 {
 				t := unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p).TeamVal.ID))))
 				if team == nil {
 					team = t
@@ -101,7 +104,7 @@ func nox_server_checkVictory_509A60() {
 		}
 		nox_xxx_setGameFlags_40A4D0(8)
 		if team != nil {
-			nox_xxx_netSendDMTeamWinner_4D8BF0(int32(uintptr(team)), 0)
+			nox_xxx_netSendDMTeamWinner_4D8BF0((*server.Team)(team), 0)
 		} else {
 			nox_xxx_netSendDMWinner_4D8B90(int32(uintptr(unit)), 0)
 		}
@@ -117,7 +120,7 @@ func nox_server_checkVictory_509A60() {
 	for t := nox_server_teamFirst_418B10(); t != nil; t = nox_server_teamNext_418B60(t) {
 		if int32(asTeam(t).Lessons) >= limit {
 			nox_xxx_setGameFlags_40A4D0(8)
-			nox_xxx_netSendDMTeamWinner_4D8BF0(int32(uintptr(unsafe.Pointer(t))), 0)
+			nox_xxx_netSendDMTeamWinner_4D8BF0((*server.Team)(unsafe.Pointer(t)), 0)
 			return
 		}
 	}

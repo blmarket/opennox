@@ -11,7 +11,7 @@ import (
 // bases), and mark them, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *int32) *int32 {
+func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *server.ModifierInitData) *int32 {
 	// Sets the modifiers a2 (of 20 bytes) of the item (unless of none of the 4, but for the weapons
 	// of the flags 0x47F0000) to its init data at 692, for the weapons, armor and wands (of the
 	// classes 0x13001000) and the team bases (of their type, found once), and marks its updates of
@@ -19,7 +19,7 @@ func nox_xxx_modifSetItemAttrs_4E4990(a1p *nox_object_t, a2 *int32) *int32 {
 	// persisted ones. Its result is the last value of the C code, of the end of the modifiers or
 	// the updates, or the type of the team bases.
 	p := unsafe.Pointer(a1p)
-	m := (*server.ModifierInitData)(unsafe.Pointer(a2))
+	m := a2
 	if uint32(AsObjectP(p).ObjClass)&0x1000 == 0 || uint32(AsObjectP(p).ObjSubClass)&0x47F0000 == 0 {
 		if !m.HasModifiers() {
 			return (*int32)(unsafe.Pointer(&m.Field16))

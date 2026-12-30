@@ -92,9 +92,9 @@ func TestMonsterActionsPushPop(t *testing.T) {
 				p = nil
 			}
 			if r.IntN(2) == 0 {
-				ctest_nox_xxx_unitHunt_5157A0(p)
+				ctest_nox_xxx_unitHunt_5157A0((*nox_object_t)(p))
 			} else {
-				ctest_nox_xxx_unitIdle_515820(p)
+				ctest_nox_xxx_unitIdle_515820((*nox_object_t)(p))
 			}
 		default:
 			ret = ctest_nox_xxx_monsterLookAtDamager_5466B0(obj.addr(0))

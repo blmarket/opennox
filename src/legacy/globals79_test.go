@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -45,9 +46,9 @@ func TestSpawnsOfMonstersEnemies(t *testing.T) {
 				ud.setPtr(2196, objs[k-1])
 			}
 			if r.IntN(8) == 0 {
-				ctest_sub_50E1E0(0)
+				ctest_sub_50E1E0(nil)
 			} else {
-				ctest_sub_50E1E0(a1.addr(0))
+				ctest_sub_50E1E0((*server.Object)(intPtr(a1.addr(0))))
 			}
 			refs := append(testMems{other}, objs...)
 			ret = []any{refs.ref(ud.u32(2192)), refs.ref(ud.u32(2196)), ud2[86], listOrder(spawns.u32(0), objs, 4), freeOrder(h, objs)}
@@ -61,7 +62,7 @@ func TestSpawnsOfMonstersEnemies(t *testing.T) {
 				o.setPtr(748, newCmem(t, 2200))
 			}
 			enemy.set32(0, []uint32{0, 1, 2, r.Uint32()}[r.IntN(4)])
-			ctest_sub_50CAC0(a1.addr(0), a2.addr(0))
+			ctest_sub_50CAC0((*nox_object_t)(intPtr(a1.addr(0))), (*nox_object_t)(intPtr(a2.addr(0))))
 			ret = enemy.u32(0)
 		}
 		res = append(res, ret, zombies.clone())

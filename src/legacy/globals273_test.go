@@ -234,7 +234,7 @@ func TestProtectCRCResetGrid(t *testing.T) {
 		} {
 			pt.setf32(0, tc[0])
 			pt.setf32(4, tc[1])
-			res = append(res, "s57F1D0", ctest_sub_57F1D0(pt.ptr(0)))
+			res = append(res, "s57F1D0", ctest_sub_57F1D0((*float2)(pt.ptr(0))))
 		}
 
 		for _, tc := range [][2]float32{
@@ -245,7 +245,7 @@ func TestProtectCRCResetGrid(t *testing.T) {
 		} {
 			pt.setf32(0, tc[0])
 			pt.setf32(4, tc[1])
-			res = append(res, "s57F2A0", ctest_sub_57F2A0(pt.ptr(0), 0, 0))
+			res = append(res, "s57F2A0", ctest_sub_57F2A0((*float2)(pt.ptr(0)), 0, 0))
 		}
 	}
 

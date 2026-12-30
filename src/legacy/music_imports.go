@@ -3,10 +3,10 @@ package legacy
 import (
 	"unsafe"
 
-	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/client/audio/ail"
 	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/common/interp"
+	"github.com/opennox/opennox/v1/common/memmap"
 )
 
 var (
@@ -15,15 +15,15 @@ var (
 
 func initMusic() {
 	var (
-		dword_5d4594_816368      *uint32            = (*uint32)(&dword_5d4594_816368)
-		dword_5d4594_816372      *uint32            = (*uint32)(&dword_5d4594_816372)
-		dword_5d4594_816376      *ail.Driver        = (*ail.Driver)(unsafe.Pointer(&dword_5d4594_816376))
-		dword_587000_93156       *uint32            = (*uint32)(&dword_587000_93156)
-		dword_587000_93160       *uint32            = (*uint32)(&dword_587000_93160)
-		dword_5d4594_816340      *uint32            = (*uint32)(&dword_5d4594_816340)
+		dword_5d4594_816368      *uint32             = (*uint32)(&dword_5d4594_816368)
+		dword_5d4594_816372      *uint32             = (*uint32)(&dword_5d4594_816372)
+		dword_5d4594_816376      *ail.Driver         = (*ail.Driver)(unsafe.Pointer(&dword_5d4594_816376))
+		dword_587000_93156       *uint32             = (*uint32)(&dword_587000_93156)
+		dword_587000_93160       *uint32             = (*uint32)(&dword_587000_93160)
+		dword_5d4594_816340      *uint32             = (*uint32)(&dword_5d4594_816340)
 		counter_5d4594_816244    *interp.TimerGroup  = memmap.PtrT[interp.TimerGroup](0x5d4594, 816244)
 		ptr_counter_587000_81128 **interp.TimerGroup = (**interp.TimerGroup)(unsafe.Pointer(&dword_587000_81128))
-		dword_5d4594_816348      *uint32            = (*uint32)(&dword_5d4594_816348)
+		dword_5d4594_816348      *uint32             = (*uint32)(&dword_5d4594_816348)
 	)
 	MusicModule = music.NewModule(
 		"music",
@@ -43,12 +43,12 @@ func initMusic() {
 	)
 }
 
-func sub_43D9E0(a1p unsafe.Pointer) {
-	MusicModule.SetNextMusic(*(*music.MusicState)(a1p))
+func sub_43D9E0(a1p *music.MusicState) {
+	MusicModule.SetNextMusic(*a1p)
 }
 
-func sub_43DD10(ret unsafe.Pointer) {
-	*(*music.MusicState)(ret) = MusicModule.GetCurrentBlock()
+func sub_43DD10(ret *music.MusicState) {
+	*ret = MusicModule.GetCurrentBlock()
 }
 
 // Stop playing music

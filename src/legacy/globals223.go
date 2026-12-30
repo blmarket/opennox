@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -103,7 +104,7 @@ func sub_4BFAD0() int32 {
 	return 1
 }
 
-func nox_xxx_client_57B400(a1 int32) int32 {
+func nox_xxx_client_57B400(a1 *client.Drawable) int32 {
 	// Whether the drawable a1 can be hovered, of a player (at dword_8531A0_2576): of a type (at
 	// 108) other than the glyphs (found once, at 2523876), or of the byte at 2251 of the player of
 	// 1.
@@ -116,7 +117,7 @@ func nox_xxx_client_57B400(a1 int32) int32 {
 		return 0
 	}
 	pl := intPtr(int32(dword_8531A0_2576))
-	if AsDrawableP(intPtr(a1)).TypeIDVal != v1 || uint8(AsPlayerP(pl).PlayerClass()) == 1 {
+	if a1.TypeIDVal != v1 || uint8(AsPlayerP(pl).PlayerClass()) == 1 {
 		return 1
 	}
 	return 0

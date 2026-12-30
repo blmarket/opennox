@@ -201,57 +201,57 @@ func TestSmallLegacyFiles326(t *testing.T) {
 
 	// 1. Non-player / non-NPC early returns.
 	resetObjs(0, 0, false, 0, 0, 0, 100, 100)
-	rec("non_unit", g326PlayerAttack(unitPtr))
+	rec("non_unit", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(2, 0, false, 0, 0, 0, 100, 100)
-	rec("npc_nosub", g326PlayerAttack(unitPtr))
+	rec("npc_nosub", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// 2. Weapon with unknown class -> returns 0.
 	resetObjs(4, 0, true, 0x200, 0, 0, 100, 100)
 	putU16(weapBuf, 4, 999)
-	rec("bad_weap_class", g326PlayerAttack(unitPtr))
+	rec("bad_weap_class", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// 3. Unarmed player: v6=0 (random), v6=22, 23, 25, 26, pre-hit and >= v77.
 	resetTestServer(s)
 	for i := 0; i < 6; i++ {
 		resetObjs(4, 0, false, 0, 0, 0, 100, 104)
 		plInfoBuf[2251] = byte(i % 2)
-		rec(fmt.Sprintf("unarmed_rand_%d", i), g326PlayerAttack(unitPtr))
+		rec(fmt.Sprintf("unarmed_rand_%d", i), g326PlayerAttack((*nox_object_t)(unitPtr)))
 	}
 	for _, anim := range []uint8{22, 23, 25, 26} {
 		resetObjs(4, 0, false, 0, anim, 0, 100, 104) // HIBYTE = 2 < 8
-		rec(fmt.Sprintf("unarmed_pre_%d", anim), g326PlayerAttack(unitPtr))
+		rec(fmt.Sprintf("unarmed_pre_%d", anim), g326PlayerAttack((*nox_object_t)(unitPtr)))
 		resetObjs(4, 0, false, 0, anim, 7, 100, 116) // HIBYTE = 8 >= 8
-		rec(fmt.Sprintf("unarmed_hit_%d", anim), g326PlayerAttack(unitPtr))
+		rec(fmt.Sprintf("unarmed_hit_%d", anim), g326PlayerAttack((*nox_object_t)(unitPtr)))
 	}
 
 	// 4. Unarmed NPC: v6=0 and v6=24.
 	resetObjs(2, 0x10, false, 0, 0, 0, 100, 104)
-	rec("npc_unarmed_rand", g326PlayerAttack(unitPtr))
+	rec("npc_unarmed_rand", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(2, 0x10, false, 0, 24, 7, 100, 116)
-	rec("npc_unarmed_hit", g326PlayerAttack(unitPtr))
+	rec("npc_unarmed_hit", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// 5. Abilities: Berserker (ability 1) & Warcry (ability 2).
 	unitObj := (*server.Object)(unitPtr)
 	resetObjs(4, 0, false, 0, 23, 0, 100, 104) // HIBYTE=2 < 7
 	s.Abils.Sub4FC070(unitObj, server.AbilityBerserk, 100)
-	rec("berserk_mid", g326PlayerAttack(unitPtr))
+	rec("berserk_mid", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	resetObjs(4, 0, false, 0, 23, 0, 100, 114) // HIBYTE=7 >= 7 -> wraps to 0
 	s.Abils.Sub4FC070(unitObj, server.AbilityBerserk, 100)
-	rec("berserk_wrap", g326PlayerAttack(unitPtr))
+	rec("berserk_wrap", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	resetObjs(4, 0, false, 0, 23, 0, 100, 104)
 	s.Abils.Sub4FC070(unitObj, server.AbilityBerserk, 100)
 	putU32(unitBuf, 560, 1<<5) // buff 5 -> returns 0
-	rec("berserk_buff5", g326PlayerAttack(unitPtr))
+	rec("berserk_buff5", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	resetObjs(4, 0, false, 0, 23, 2, 100, 106) // LOBYTE=2, HIBYTE=3 -> v76 == 770 (0x0302)
 	s.Abils.Sub4FC070(unitObj, server.AbilityWarcry, 100)
-	rec("warcry_770", g326PlayerAttack(unitPtr))
+	rec("warcry_770", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	resetObjs(4, 0, false, 0, 23, 7, 100, 116) // HIBYTE=8 >= 8 -> Sub4FC440
 	s.Abils.Sub4FC070(unitObj, server.AbilityWarcry, 100)
-	rec("warcry_end", g326PlayerAttack(unitPtr))
+	rec("warcry_end", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// 6. Weapon bitmasks: melee weapons (pre-hit, mid-swing HIBYTE=4 > prev=3, end HIBYTE=8).
 	meleeMasks := []uint32{
@@ -268,51 +268,51 @@ func TestSmallLegacyFiles326(t *testing.T) {
 	}
 	for _, mask := range meleeMasks {
 		resetObjs(4, 0, true, mask, 0, 0, 100, 102) // HIBYTE = 1
-		rec(fmt.Sprintf("weap_%x_pre", mask), g326PlayerAttack(unitPtr))
+		rec(fmt.Sprintf("weap_%x_pre", mask), g326PlayerAttack((*nox_object_t)(unitPtr)))
 		resetObjs(4, 0, true, mask, 0, 3, 100, 108) // HIBYTE = 4 == 8/2 > 3
-		rec(fmt.Sprintf("weap_%x_mid", mask), g326PlayerAttack(unitPtr))
+		rec(fmt.Sprintf("weap_%x_mid", mask), g326PlayerAttack((*nox_object_t)(unitPtr)))
 		resetObjs(4, 0, true, mask, 0, 7, 100, 116) // HIBYTE = 8 >= 8
-		rec(fmt.Sprintf("weap_%x_end", mask), g326PlayerAttack(unitPtr))
+		rec(fmt.Sprintf("weap_%x_end", mask), g326PlayerAttack((*nox_object_t)(unitPtr)))
 	}
 
 	// Staff 0x47F0000 with weapData[96] & 2 (forces anim 29, then clears bit 2 on end).
 	resetObjs(4, 0, true, 0x47F0000, 0, 3, 100, 108)
 	weapDataBuf[96] = 2
-	rec("staff_flag2_mid", g326PlayerAttack(unitPtr))
+	rec("staff_flag2_mid", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(4, 0, true, 0x47F0000, 0, 7, 100, 116)
 	weapDataBuf[96] = 3
-	rec("staff_flag2_end", g326PlayerAttack(unitPtr))
+	rec("staff_flag2_end", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// NPC staff cast (v80 != 29, v76 == 256: LOBYTE=0, HIBYTE=1).
 	resetObjs(2, 0x10, true, 0x47F0000, 0, 0, 100, 102)
 	weapDataBuf[108] = 0
 	weapDataBuf[109] = 1
-	rec("npc_staff_cast", g326PlayerAttack(unitPtr))
+	rec("npc_staff_cast", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// 7. Bow (0x4) & Crossbow (0x8).
 	resetObjs(4, 0, true, 0x4, 0, 0, 100, 102) // HIBYTE=1
-	rec("bow_pre", g326PlayerAttack(unitPtr))
+	rec("bow_pre", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(4, 0, true, 0x4, 0, 6, 100, 114) // HIBYTE=7 >= 7 > 6
-	rec("bow_fire", g326PlayerAttack(unitPtr))
+	rec("bow_fire", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	resetObjs(4, 0, true, 0x8, 0, 0, 100, 100) // HIBYTE=0 < 1
-	rec("xbow_0", g326PlayerAttack(unitPtr))
+	rec("xbow_0", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(4, 0, true, 0x8, 0, 0, 100, 102) // HIBYTE=1, prev=0
-	rec("xbow_1", g326PlayerAttack(unitPtr))
+	rec("xbow_1", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(4, 0, true, 0x8, 0, 1, 100, 104) // HIBYTE=2
-	rec("xbow_2", g326PlayerAttack(unitPtr))
+	rec("xbow_2", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	// 8. Round chakram (0x40) & Fan chakram (0x80): first without registered types (returns 0),
 	// then with registered projectile types (exercises full spawn, velocity, charges, and depletion).
 	resetObjs(4, 0, true, 0x40, 0, 0, 100, 102)
-	rec("rchak_pre", g326PlayerAttack(unitPtr))
+	rec("rchak_pre", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(4, 0, true, 0x40, 0, 3, 100, 108)
-	rec("rchak_mid_null", g326PlayerAttack(unitPtr))
+	rec("rchak_mid_null", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	resetObjs(4, 0, true, 0x80, 0, 0, 100, 102)
-	rec("fchak_pre", g326PlayerAttack(unitPtr))
+	rec("fchak_pre", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	resetObjs(4, 0, true, 0x80, 0, 3, 100, 108)
-	rec("fchak_mid_null", g326PlayerAttack(unitPtr))
+	rec("fchak_mid_null", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	if err := s.Types.ReadObjectType(&things.Thing{
 		Name: "FanChakramInMotion",
@@ -339,16 +339,16 @@ func TestSmallLegacyFiles326(t *testing.T) {
 	weapDataBuf[0] = 5 // max charges
 	weapDataBuf[1] = 2 // cur charges
 	weapDataBuf[2] = 0 // not infinite
-	rec("fchak_mid_charge", g326PlayerAttack(unitPtr))
+	rec("fchak_mid_charge", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	// Fan chakram with 1 charge -> decrements to 0, removes & deletes weapon.
 	resetObjs(4, 0, true, 0x80, 0, 3, 100, 108)
 	weapDataBuf[0] = 5
 	weapDataBuf[1] = 1
 	weapDataBuf[2] = 0
-	rec("fchak_mid_deplete", g326PlayerAttack(unitPtr))
+	rec("fchak_mid_deplete", g326PlayerAttack((*nox_object_t)(unitPtr)))
 	// Round chakram full spawn.
 	resetObjs(4, 0, true, 0x40, 0, 3, 100, 108)
-	rec("rchak_mid_spawn", g326PlayerAttack(unitPtr))
+	rec("rchak_mid_spawn", g326PlayerAttack((*nox_object_t)(unitPtr)))
 
 	got := fmt.Sprintf("%x", h.Sum(nil))
 	const want = "69cdccd795f7a37290087ad8e825c76f553121eb"
@@ -415,7 +415,7 @@ func TestGlobals326WarhammerFloat64Precision(t *testing.T) {
 	binary.LittleEndian.PutUint32(weapBuf[692:696], uint32(uintptr(unsafe.Pointer(&modifArrBuf[0]))))
 	s.SetFrame(108) // curFrame = 4 == 8/2 > prevFrame(3)
 
-	g326PlayerAttack(unsafe.Pointer(&unitBuf[0]))
+	g326PlayerAttack((*nox_object_t)(unsafe.Pointer(&unitBuf[0])))
 	wantBits := uint32(0x4306ebd3) // C double-intermediate result: 134.921188 (float32-intermediate gives 0x4306ebd2)
 	if gotBits := math.Float32bits(ts.lastWallPos.X); gotBits != wantBits {
 		t.Fatalf("warhammer pos.X = %.9g (0x%08x), want 0x%08x", ts.lastWallPos.X, gotBits, wantBits)

@@ -17,10 +17,10 @@ type textBufRec179 struct {
 
 var _ = [1]struct{}{}[636-unsafe.Offsetof(textBufRec179{}.Text)]
 
-func sub_428540(a1 int32, a2 *int8, a3 int32) uint32 {
+func sub_428540(a1 *textBufRec179, a2 *int8, a3 int32) uint32 {
 	// Copies the a3 characters (of 16 bits) of a2 to a new text (at 636 of a1, freeing the old
 	// one), and sets the count (at 741308) to a3. It is the count of the bytes copied.
-	rec := (*textBufRec179)(intPtr(a1))
+	rec := a1
 	if old := intPtr(int32(rec.Text)); old != nil {
 		alloc.FreePinned(old)
 		rec.Text = 0

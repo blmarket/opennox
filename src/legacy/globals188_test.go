@@ -94,7 +94,7 @@ func TestAudioFreeListsVoicesMixes(t *testing.T) {
 				off, val = 4*uint32(r.IntN(78)), word()
 			}
 			ctest183Reset(rets, off, val)
-			ctest_sub_4BD7A0(voice.ptr(0))
+			ctest_sub_4BD7A0((*nox_audio_voice_t)(voice.ptr(0)))
 			n, log := ctest183Log()
 			for i := range log {
 				for j := range log[i] {
@@ -161,7 +161,7 @@ func TestAudioFreeListsVoicesMixes(t *testing.T) {
 				voice.set32(116, uint32(groups[r.IntN(3)].addr(2)))
 			}
 			voice.setPtr(132, channel)
-			ctest_sub_4BD840(voice.ptr(0))
+			ctest_sub_4BD840((*nox_audio_voice_t)(voice.ptr(0)))
 			// (Of the pointers as refs, of the timers as values.)
 			var words []uint32
 			for i, m := range mems {

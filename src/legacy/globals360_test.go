@@ -32,7 +32,7 @@ func net360Setup(t *testing.T) (*testNetList, func(float32, float32) (cmem, cmem
 func TestNet360Visibility(t *testing.T) {
 	nl, add := net360Setup(t)
 	p := newCmem(t, 8)
-	require.Zero(t, g360Point(p.ptr(0)))
+	require.Zero(t, g360Point((*float2)(p.ptr(0))))
 	require.Empty(t, nl.take())
 	_, pl := add(0, 0)
 	_, observer := add(1000, 1000)
@@ -52,7 +52,7 @@ func TestNet360Visibility(t *testing.T) {
 	} {
 		p.set32(0, math.Float32bits(tc.x))
 		p.set32(4, math.Float32bits(tc.y))
-		require.Zero(t, g360Point(p.ptr(0)))
+		require.Zero(t, g360Point((*float2)(p.ptr(0))))
 		if !tc.visible {
 			require.Empty(t, nl.take())
 			continue
@@ -69,7 +69,7 @@ func TestNet360Packets(t *testing.T) {
 	p.set32(0, math.Float32bits(-3.75))
 	p.set32(4, math.Float32bits(513.5))
 	expect := func(b ...byte) { t.Helper(); require.Equal(t, []any{0, 1, b}, nl.take()) }
-	require.Zero(t, g360Point(p.ptr(0)))
+	require.Zero(t, g360Point((*float2)(p.ptr(0))))
 	expect(254, 253, 255, 1, 2)
 	require.Zero(t, g360Pair(p.ptr(0)))
 	expect(254, 13, 253, 255, 1, 2)
@@ -101,9 +101,9 @@ func TestNet360Packets(t *testing.T) {
 	box.set32(4, 0x9abcdef0)
 	box.set32(8, 0xfffffffd)
 	box.set32(12, 513)
-	require.Zero(t, g360Vamp(box.ptr(0)))
+	require.Zero(t, g360Vamp((*int4)(box.ptr(0))))
 	require.Equal(t, []any{1, 1, []byte{17, 120, 86, 240, 222, 253, 255, 1, 2, 133, 255}}, nl.take())
-	g360Spawn(box.ptr(0))
+	g360Spawn((*int4)(box.ptr(0)))
 	expect(240, 16, 120, 86, 240, 222, 253, 255, 1, 2, 133, 255)
 }
 
@@ -114,11 +114,11 @@ func TestNet360Special(t *testing.T) {
 	net.reset(t, newTestRand(360))
 	net.mask.set32(0, 1)
 	cmemmap(0x5D4594, 1556320, 4).restored(t).set32(0, 77)
-	require.Equal(t, 1, g360Update(u.ptr(0), nil))
+	require.Equal(t, 1, g360Update((*nox_object_t)(u.ptr(0)), nil))
 	u.set32(560, 0x80000001)
-	require.Zero(t, g360Update(u.ptr(0), u.ptr(0)))
+	require.Zero(t, g360Update((*nox_object_t)(u.ptr(0)), (*nox_object_t)(u.ptr(0))))
 	pl.set8(2064, 32)
-	require.Equal(t, 1, g360Update(u.ptr(0), u.ptr(0)))
+	require.Equal(t, 1, g360Update((*nox_object_t)(u.ptr(0)), (*nox_object_t)(u.ptr(0))))
 	pl.set8(2064, 0)
 	u.set32(36, 0x1234)
 	u.set32(20, 0x20)
@@ -130,7 +130,7 @@ func TestNet360Special(t *testing.T) {
 	u.setPtr(556, hp)
 	u.set32(560, 0x8fff0001)
 	u.set32(564, 0xffffffff)
-	require.Equal(t, 1, g360Update(u.ptr(0), u.ptr(0)))
+	require.Equal(t, 1, g360Update((*nox_object_t)(u.ptr(0)), (*nox_object_t)(u.ptr(0))))
 	require.Equal(t, uint32(0x89300001), u.u32(560))
 	require.Equal(t, uint32(0xffffffff), u.u32(564))
 	require.Equal(t, []any{0, 1, []byte{159, 52, 18, 7, 8, 9}}, nl.take())

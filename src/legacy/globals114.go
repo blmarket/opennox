@@ -6,20 +6,20 @@ import "unsafe"
 // monitors, marks and owners), ported to Go. They keep their C names and signatures, for the C code
 // that calls them.
 
-func nox_xxx_netMarkMinimapForAll_4174B0(a1, a2 int32) *int8 {
+func nox_xxx_netMarkMinimapForAll_4174B0(a1 *nox_object_t, a2 int32) *int8 {
 	// Marks the object a1 (of the flags a2) on the minimaps of all the players. Its result is of the
 	// end of the list.
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
-		nox_xxx_netMarkMinimapObject_417190(int(AsPlayerP(unsafe.Pointer(it)).PlayerInd), (*nox_object_t)(intPtr(a1)), uint32(a2))
+		nox_xxx_netMarkMinimapObject_417190(int(AsPlayerP(unsafe.Pointer(it)).PlayerInd), a1, uint32(a2))
 	}
 	return nil
 }
 
-func nox_xxx_netUnmarkMinimapSpec_417470(a1, a2 int32) *int8 {
+func nox_xxx_netUnmarkMinimapSpec_417470(a1 *nox_object_t, a2 int32) *int8 {
 	// Unmarks the object a1 (of the flags a2) on the minimaps of all the players. Its result is of
 	// the end of the list.
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
-		nox_xxx_netUnmarkMinimapObj_417300(int(AsPlayerP(unsafe.Pointer(it)).PlayerInd), (*nox_object_t)(intPtr(a1)), uint32(a2))
+		nox_xxx_netUnmarkMinimapObj_417300(int(AsPlayerP(unsafe.Pointer(it)).PlayerInd), a1, uint32(a2))
 	}
 	return nil
 }

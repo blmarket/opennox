@@ -10,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the conversions of floats and doubles to integers, of the difficulty
@@ -119,11 +120,11 @@ func TestFloatConversionsDifficultyCapsDurabilityReflect(t *testing.T) {
 			for i := 0; i < 32; i++ {
 				u.set32(560+4*i, r.Uint32())
 			}
-			ctest_nox_xxx_unitRaise_4E46F0(u.ptr(0), z1)
+			ctest_nox_xxx_unitRaise_4E46F0((*nox_object_t)(u.ptr(0)), z1)
 			ret = []any{u.u32(104), u.u32(152), u[560:688].clone()}
 		case 15:
 			u.set32(120, math.Float32bits(fval))
-			ret = math.Float64bits(ctest_nox_xxx_objectGetMass_4E4A70(u.addr(0)))
+			ret = math.Float64bits(ctest_nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(u.addr(0)))))
 		case 16:
 			*(*float64)(q9544.ptr(0)) = []float64{0.5, 0.75}[r.IntN(2)]
 			*(*float64)(q9608.ptr(0)) = []float64{0.25, 0.125}[r.IntN(2)]
@@ -157,7 +158,7 @@ func TestFloatConversionsDifficultyCapsDurabilityReflect(t *testing.T) {
 			for i := 0; i < 16; i++ {
 				vec.set32(4*i, math.Float32bits(float32(r.IntN(41)-20)*0.5))
 			}
-			ret = ctest_nox_xxx_map_57B850(vec.ptr(0), vec.ptr(8), vec.ptr(52))
+			ret = ctest_nox_xxx_map_57B850((*float2)(vec.ptr(0)), vec.ptr(8), (*float2)(vec.ptr(52)))
 		}
 		// Normalize fbuf[0] in case sub_419A30 wrote fbuf.addr(8) into it.
 		fb0 := testMems{fbuf}.ref(fbuf.u32(0))

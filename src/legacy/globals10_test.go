@@ -33,7 +33,7 @@ func TestDirectionsAndUnits(t *testing.T) {
 			o.set32(460, 0)
 			first.setPtr(0, o)
 			last.setPtr(0, o)
-			ctest_nox_xxx_unit_511810(o.ptr(0))
+			ctest_nox_xxx_unit_511810((*nox_object_t)(o.ptr(0)))
 			res = append(res, first.u32(0) == uint32(o.addr(0)), last.u32(0) == uint32(o.addr(0)), o.u32(460), o[464])
 		}
 	}
@@ -176,7 +176,7 @@ func TestTradeGridClick(t *testing.T) {
 			for _, y := range []int32{49, 50, 99, 100, 549, 600, 650, 651} {
 				pt.set32(0, uint32(x))
 				pt.set32(4, uint32(y))
-				res = append(res, ds.ref(uint32(ctest_sub_4798A0(pt.ptr(0)))))
+				res = append(res, ds.ref(uint32(ctest_sub_4798A0((*int2)(pt.ptr(0))))))
 			}
 		}
 	}

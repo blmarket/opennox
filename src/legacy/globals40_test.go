@@ -91,7 +91,7 @@ func TestObjectOwners(t *testing.T) {
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ret = refs.ref(uint32(ctest_sub_4E81D0(p)))
+			ret = refs.ref(uint32(ctest_sub_4E81D0((*nox_object_t)(p))))
 		case 2:
 			p, p2 := o.ptr(0), o2.ptr(0)
 			switch r.IntN(8) {
@@ -102,13 +102,13 @@ func TestObjectOwners(t *testing.T) {
 			case 2:
 				p2 = p
 			}
-			ctest_sub_4E7540(p, p2)
+			ctest_sub_4E7540((*nox_object_t)(p), (*nox_object_t)(p2))
 		case 3:
 			a2 := o2.addr(0)
 			if r.IntN(8) == 0 {
 				a2 = 0
 			}
-			ret = refs.ref(uint32(ctest_sub_4EB9B0(o.addr(0), a2)))
+			ret = refs.ref(uint32(ctest_sub_4EB9B0((*server.Object)(intPtr(o.addr(0))), a2)))
 		case 4:
 			ret = ctest_sub_4F2530(int32([]int{0, 1, 9, 27, 34, 41, r.IntN(80)}[r.IntN(7)]))
 		case 5:
@@ -124,7 +124,7 @@ func TestObjectOwners(t *testing.T) {
 			init.setPtr(4, pname)
 			o.setPtr(692, init)
 			o.set32(8, []uint32{0, 0x10000000, r.Uint32()}[r.IntN(3)])
-			ret = ctest_sub_4ECBD0(o.addr(0))
+			ret = ctest_sub_4ECBD0((*server.Object)(intPtr(o.addr(0))))
 		}
 		res = append(res, ret, pixie.u32(0))
 		// (A pointer to one of the blocks, or the value: random values can be in the blocks.)

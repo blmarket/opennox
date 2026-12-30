@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions (of more files) that report values of units, players and games to players, as
 // important messages, ported to Go. They keep their C names and signatures, for the C code that
@@ -11,14 +14,13 @@ func nox_xxx_netReportPlayerStatus_417630(pl *nox_playerInfo) int32 {
 	return netSend(255, pkt([]byte{106}, uint16(AsPlayerP(p).NetCodeVal), AsPlayerP(p).Field3680&0x423), 0, true)
 }
 
-func nox_xxx_netChangeTeamID_419090(a1, a2 int32) {
-	if a1 == 0 {
+func nox_xxx_netChangeTeamID_419090(a1 *server.Team, a2 int32) {
+	if a1 == nil {
 		return
 	}
-	p := intPtr(a1)
-	asTeamP(p).Lessons = int(uint32(a2))
+	a1.Lessons = int(uint32(a2))
 	if nox_common_gameFlags_check_40A5C0(1) {
-		netSend(159, pkt([]byte{0xC4, 8}, uint32(uint8(asTeamP(p).IDVal)), uint32(asTeamP(p).Lessons)), 1, true)
+		netSend(159, pkt([]byte{0xC4, 8}, uint32(uint8(a1.IDVal)), uint32(a1.Lessons)), 1, true)
 	}
 }
 
@@ -27,10 +29,10 @@ func unitPlayerOf(a1 int32) (int32, bool) {
 	if AsObjectP(intPtr(a1)).ObjClass&4 == 0 {
 		return 0, false
 	}
-	return unitPlayer(intPtr(a1)), true
+	return unitPlayer((*server.Object)(intPtr(a1))), true
 }
 
-func nox_xxx_netSendRewardNotify_4FAD50(a1, a2, a3 int32, a4 int8) int32 {
+func nox_xxx_netSendRewardNotify_4FAD50(a1 int32, a2 int32, a3 *server.Object, a4 int8) int32 {
 	if a1 == 0 {
 		return a1
 	}
@@ -49,7 +51,7 @@ func nox_xxx_netSendRewardNotify_4FAD50(a1, a2, a3 int32, a4 int8) int32 {
 	default:
 		return a2 - 2
 	}
-	return netSend(pl, pkt([]byte{0xF0, op, byte(a4)}, uint16(AsObjectP(intPtr(a3)).NetCode)), 1, false)
+	return netSend(pl, pkt([]byte{0xF0, op, byte(a4)}, uint16(a3.NetCode)), 1, false)
 }
 
 func sub_4FADD0(a1 int32, a2 *int8, a3 int8) {
@@ -75,16 +77,16 @@ func nox_xxx_sendSummonCancelFX_523760(a1 int16) int32 {
 	return netSend(255, pkt([]byte{127}, uint16(a1)), 1, false)
 }
 
-func nox_xxx_netObjectOutOfSight_528A60(a1 int32, a2 *uint32) int32 {
-	return netSend(a1, pkt([]byte{50}, unitCode(unsafe.Pointer(a2))), 1, false)
+func nox_xxx_netObjectOutOfSight_528A60(a1 int32, a2 *nox_object_t) int32 {
+	return netSend(a1, pkt([]byte{50}, unitCode(a2)), 1, false)
 }
 
-func nox_xxx_netObjectInShadows_528A90(a1 int32, a2 *uint32) int32 {
-	return netSend(a1, pkt([]byte{51}, unitCode(unsafe.Pointer(a2))), 1, false)
+func nox_xxx_netObjectInShadows_528A90(a1 int32, a2 *nox_object_t) int32 {
+	return netSend(a1, pkt([]byte{51}, unitCode(a2)), 1, false)
 }
 
-func nox_xxx_netNotifyPlayerDied_54DF00(a1 int32) {
-	netSend(255, pkt([]byte{0xE8}, uint16(AsObjectP(intPtr(a1)).NetCode)), 0, true)
+func nox_xxx_netNotifyPlayerDied_54DF00(a1 *server.Object) {
+	netSend(255, pkt([]byte{0xE8}, uint16(a1.NetCode)), 0, true)
 }
 
 // flagged is the value, with the bit 0x80 for the flag.
@@ -100,7 +102,7 @@ func nox_xxx_netAbilityReport_4D8060(a1, a2, a3 int32) int32 {
 	if !ok {
 		return a1
 	}
-	val := uint8(unitPlayerInfo(intPtr(a1)).SpellLvl[a2])
+	val := uint8(unitPlayerInfo((*server.Object)(intPtr(a1))).SpellLvl[a2])
 	return netSend(pl, []byte{0xCD, byte(a2), flagged(val, a3)}, 1, true)
 }
 
@@ -117,6 +119,6 @@ func nox_xxx_netSendSpellAward_4D7F90(a1, a2 int32, a3 int8, a4 int32) int32 {
 	if !ok {
 		return a1
 	}
-	val := uint8(unitPlayerInfo(intPtr(a1)).SpellLvl[a2])
+	val := uint8(unitPlayerInfo((*server.Object)(intPtr(a1))).SpellLvl[a2])
 	return netSend(pl, []byte{111, byte(a2), val, flagged(byte(a3), a4)}, 1, true)
 }

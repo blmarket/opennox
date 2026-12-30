@@ -61,7 +61,7 @@ func TestGameBallUnit(t *testing.T) {
 		if len(units) > 0 && r.IntN(3) != 0 {
 			pi.setPtr(3628, units[r.IntN(len(units))])
 		}
-		ret := ctest_sub_4E6150(pi.ptr(0))
+		ret := ctest_sub_4E6150((*nox_playerInfo)(pi.ptr(0)))
 		all := append(append(testMems{}, units...), objs...)
 		res = append(res, all.ref(uint32(uintptr(ret))), ball.u32(0))
 	}

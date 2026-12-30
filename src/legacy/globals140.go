@@ -76,7 +76,7 @@ func sub_4571A0(a1, a2 int32) int32 {
 	if dword_5d4594_1045684 == 0 {
 		return 0
 	}
-	v3 := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045684), 10501).widget_data
+	v3 := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045684)))), 10501).widget_data
 	v4 := sub_456E40(a1, 0)
 	if v4 == -1 {
 		return v4

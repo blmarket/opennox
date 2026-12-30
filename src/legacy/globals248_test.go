@@ -231,7 +231,7 @@ func TestShieldBlockMapgenScriptPrefabNames(t *testing.T) {
 		for k := range a2 {
 			a2[k] = 0xEE
 		}
-		ret2 := ctest_nox_xxx_mapgenMakeScript_502790(h, a2.ptr(0))
+		ret2 := ctest_nox_xxx_mapgenMakeScript_502790((*FILE)(h), a2.ptr(0))
 		ferr := bin.File.Err != nil
 		pos, err := bin.File.Seek(0, io.SeekCurrent)
 		require.NoError(t, err)

@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/gui"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,14 +13,14 @@ func ctest_sub_4B51A0(a1 int32) int32 {
 	return sub_4B51A0(a1)
 }
 
-func ctest_sub_4B51E0(a1 int32, a2 int32) int32 {
+func ctest_sub_4B51E0(a1 int32, a2 *gui.WindowData) int32 {
 	return sub_4B51E0(a1, a2)
 }
 
-func ctest_sub_4B52C0(a1 int32, a2 int32) int32 {
+func ctest_sub_4B52C0(a1 int32, a2 *gui.WindowData) int32 {
 	return sub_4B52C0(a1, a2)
 }
 
-func ctest_sub_4C0030(a1 int32) int32 {
+func ctest_sub_4C0030(a1 *nox_window) int32 {
 	return sub_4C0030(a1)
 }

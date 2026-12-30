@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server/mapgen"
+	"unsafe"
+)
 
 func g352Sub51DED0() int32 {
 	return int32(sub_51DED0())
@@ -26,26 +29,26 @@ func g352MapGenSpellIdByName(name string) int32 {
 	return int32(nox_xxx_mapGenSpellIdByName_51E1D0(cname))
 }
 
-func g352MapGenReadTheme(dst unsafe.Pointer, name string) int32 {
+func g352MapGenReadTheme(dst *mapgen.Theme, name string) int32 {
 	cname := CString(name)
 	defer StrFree(cname)
-	return int32(nox_xxx_mapGenReadTheme_51E260((*int32)(dst), int32(uintptr(unsafe.Pointer(cname)))))
+	return int32(nox_xxx_mapGenReadTheme_51E260(dst, int32(uintptr(unsafe.Pointer(cname)))))
 }
 
-func g352MapGenReadLine(f, buf unsafe.Pointer) int32 {
-	return int32(nox_xxx_mapGenReadLine_51E540((*FILE)(f), (*uint8)(buf)))
+func g352MapGenReadLine(f *FILE, buf unsafe.Pointer) int32 {
+	return int32(nox_xxx_mapGenReadLine_51E540(f, (*uint8)(buf)))
 }
 
-func g352Sub51E670(f unsafe.Pointer) int32 {
-	return int32(sub_51E670((*FILE)(f)))
+func g352Sub51E670(f *FILE) int32 {
+	return int32(sub_51E670(f))
 }
 
-func g352Sub51E720(f unsafe.Pointer) int32 {
-	return int32(sub_51E720((*FILE)(f)))
+func g352Sub51E720(f *FILE) int32 {
+	return int32(sub_51E720(f))
 }
 
-func g352Sub51E780(f unsafe.Pointer) int32 {
-	return int32(sub_51E780((*FILE)(f)))
+func g352Sub51E780(f *FILE) int32 {
+	return int32(sub_51E780(f))
 }
 
 func g352Sub51E800(f, out unsafe.Pointer) int32 {
@@ -56,6 +59,6 @@ func g352Sub51EAF0(f, out unsafe.Pointer) int32 {
 	return int32(sub_51EAF0(int32(uintptr(f)), (*uint32)(out)))
 }
 
-func g352GenReadAlgData(dst, f unsafe.Pointer) int32 {
-	return int32(nox_xxx_genReadAlgData_51EBB0(int32(uintptr(dst)), (*FILE)(f)))
+func g352GenReadAlgData(dst *mapgen.Theme, f *FILE) int32 {
+	return int32(nox_xxx_genReadAlgData_51EBB0(dst, f))
 }

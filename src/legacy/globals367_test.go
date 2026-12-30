@@ -215,7 +215,7 @@ func TestSpells367Force(t *testing.T) {
 	args.set32(20, pushAddr367())
 	args.setPtr(24, out)
 	clear(m[88:96])
-	push367(m.addr(0), args.ptr(0))
+	push367(m.addr(0), (*radialPush)(args.ptr(0)))
 	require.Equal(t, uint32(m.addr(0)), out.u32(0))
 	require.InDelta(t, 5.1, ldF32(out.ptr(0), 4), 0.001)
 	require.InDelta(t, 50*(1-4.1/9)*3/5.1, ldF32(m.ptr(0), 88), 0.001)
@@ -232,7 +232,7 @@ func TestSpells367Force(t *testing.T) {
 		p.setf32(56, tc.x)
 		clear(m[88:96])
 		clear(out)
-		push367(m.addr(0), args.ptr(0))
+		push367(m.addr(0), (*radialPush)(args.ptr(0)))
 		require.Zero(t, m.u32(88))
 		require.Zero(t, out.u32(0))
 	}

@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -32,12 +33,12 @@ func g327LightningSpellTrapEffect(a1, a2 unsafe.Pointer) {
 	nox_xxx_lightningSpellTrapEffect_530020(int32(uintptr(a1)), int32(uintptr(a2)))
 }
 
-func g327SpellTagCreature(a1 unsafe.Pointer) int32 {
-	return nox_xxx_spellTagCreature_530160((*uint32)(a1))
+func g327SpellTagCreature(a1 *server.DurSpell) int32 {
+	return nox_xxx_spellTagCreature_530160(a1)
 }
 
-func g327SpellBlink2(a1 unsafe.Pointer) int32 {
-	return nox_xxx_spellBlink2_530310((*uint32)(a1))
+func g327SpellBlink2(a1 *server.DurSpell) int32 {
+	return nox_xxx_spellBlink2_530310(a1)
 }
 
 func g327DamageCbPtr() uint32 { return uint32(uintptr(g327DamageCb)) }

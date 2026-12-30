@@ -308,7 +308,7 @@ func TestUpdateParseMapRemoveCopyRectShield(t *testing.T) {
 			}
 			return v
 		}
-		ret3 := ctest_nox_xxx_monsterTestBlockShield_533E70(mon.ptr(0))
+		ret3 := ctest_nox_xxx_monsterTestBlockShield_533E70((*nox_object_t)(mon.ptr(0)))
 		res = append(res, "E70", n, ref(uint32(ret3)), ref(found.u32(0)), dist.u32(0))
 	}
 	require.Equal(t, "b3ad229af21be6e5881083170da62fccde5d4161", hashResults(res...))

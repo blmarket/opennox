@@ -72,8 +72,8 @@ func sub_4259F0() {
 
 // playerCounted is whether the player info pi counts: not of the observer (in a game of the flag
 // 1, when not rendering).
-func playerCounted(pi unsafe.Pointer) bool {
-	return !nox_common_gameFlags_check_40A5C0(1) || !noxflags.HasEngine(noxflags.EngineNoRendering) || AsPlayerP(pi).PlayerInd != 31
+func playerCounted(pi *server.Player) bool {
+	return !nox_common_gameFlags_check_40A5C0(1) || !noxflags.HasEngine(noxflags.EngineNoRendering) || pi.PlayerInd != 31
 }
 
 func sub_4E4100() int32 {
@@ -85,7 +85,7 @@ func sub_4E4100() int32 {
 	n := 0
 	for ; u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unsafe.Pointer(u)).UpdateData).Player)
-		if playerCounted(pi) && AsPlayerP(pi).Field4792 != 0 {
+		if playerCounted((*server.Player)(pi)) && AsPlayerP(pi).Field4792 != 0 {
 			n++
 		}
 	}
@@ -99,7 +99,7 @@ func sub_4E9010() int32 {
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		ud := AsObjectP(unsafe.Pointer(u)).UpdateData
 		pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
-		if playerCounted(pi) && AsPlayerP(pi).Field4792 != 0 {
+		if playerCounted((*server.Player)(pi)) && AsPlayerP(pi).Field4792 != 0 {
 			n++
 			if asPlayerUpdate(ud).Field78 == 0 {
 				return 0
@@ -131,10 +131,10 @@ func sub_417B80(a1 int8, a2, a3 int32) *int8 {
 	return (*int8)(pi)
 }
 
-func sub_530270(a1 int32) int32 {
+func sub_530270(a1 *server.DurSpell) int32 {
 	// Reports the target (at 48) of the trap a1 to the player of its owner (at 16), and unmarks
 	// it of its minimap, unless a player.
-	sp := asDurSpell(intPtr(a1))
+	sp := a1
 	owner := sp.Caster16
 	if owner == nil {
 		return 0
@@ -151,6 +151,6 @@ func sub_530270(a1 int32) int32 {
 	if uint8(tg.ObjClass)&4 == 0 {
 		nox_xxx_netUnmarkMinimapObj_417300(int(ind), (*nox_object_t)(unsafe.Pointer(tg)), 1)
 	}
-	b := pkt([]byte{0xD2}, unitCode(unsafe.Pointer(tg)), tg.TypeInd, uint8(2), uint8(1))
+	b := pkt([]byte{0xD2}, unitCode((*nox_object_t)(unsafe.Pointer(tg))), tg.TypeInd, uint8(2), uint8(1))
 	return nox_xxx_netSendPacket0_4E5420(ind, unsafe.Pointer(&b[0]), 7, 0, 1)
 }

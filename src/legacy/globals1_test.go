@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server/mapio"
 	"github.com/stretchr/testify/require"
 )
 
@@ -98,9 +99,9 @@ func TestFreeLists(t *testing.T) {
 		w, tl := newCmem(t, 8), newCmem(t, 20)
 		w.set32(0, 0xEE)
 		tl.set32(16, 0xEE)
-		require.Equal(t, w.ptr(0), ctest_nox_xxx_wallSecretBlock_410760(w.ptr(0)))
+		require.Equal(t, w.ptr(0), ctest_nox_xxx_wallSecretBlock_410760((*nox_wall_secret_t)(w.ptr(0))))
 		require.Equal(t, w.ptr(0), ctest_nox_xxx_wallSecretGetFirstWall_410780())
-		require.Equal(t, tl.addr(0), ctest_nox_xxx_tileFreeTileOne_4221E0(tl.ptr(0)))
+		require.Equal(t, tl.addr(0), ctest_nox_xxx_tileFreeTileOne_4221E0((*mapio.Tile)(tl.ptr(0))))
 		require.Equal(t, uint32(tl.addr(0)), tiles.u32(0))
 		ws = append(ws, w)
 		ts = append(ts, tl)
@@ -121,7 +122,7 @@ func TestSpellPairs(t *testing.T) {
 		}
 		cnt.set32(0, []uint32{0, 1, 2, uint32(r.IntN(30)), 29, 0xFFFFFFFF, 0x80000000}[r.IntN(7)])
 		obj.set32(340, r.Uint32())
-		res = append(res, ctest_sub_424D00(), ctest_sub_424D20(int32(r.IntN(8))), ctest_sub_424CB0(obj.addr(0)))
+		res = append(res, ctest_sub_424D00(), ctest_sub_424D20(int32(r.IntN(8))), ctest_sub_424CB0((*nox_object_t)(intPtr(obj.addr(0)))))
 	}
 	require.Equal(t, "e2d42741bd2c638669a3963fc2e5e84cd219e7bb", hashResults(res...))
 }
@@ -165,7 +166,7 @@ func TestPolygonAngles(t *testing.T) {
 		res = append(res, int32(uintptr(p))-base*bool2int32(p != nil))
 		cur := newCmem(t, 4)
 		cur.set32(0, []uint32{0, 1, uint32(r.IntN(40)), 0xFFFFFFFF}[r.IntN(4)])
-		p = ctest_nox_xxx_polygon_420CD0(cur.ptr(0))
+		p = ctest_nox_xxx_polygon_420CD0((*mapio.PolygonVertex)(cur.ptr(0)))
 		res = append(res, int32(uintptr(p))-base*bool2int32(p != nil))
 		res = append(res, ctest_sub_420D10(), next.u32(0))
 	}
@@ -210,7 +211,7 @@ func TestPolygons(t *testing.T) {
 		res = append(res, int32(uintptr(p))-base*bool2int32(p != nil))
 		cur := newCmem(t, 84)
 		cur.set32(80, []uint32{0, 1, uint32(r.IntN(40)), 0xFFFFFFFF}[r.IntN(4)])
-		p = ctest_sub_4210E0(cur.addr(0))
+		p = ctest_sub_4210E0((*mapio.MapPolygon)(intPtr(cur.addr(0))))
 		res = append(res, int32(uintptr(p))-base*bool2int32(p != nil))
 		res = append(res, ctest_sub_421130(), next.u32(0))
 	}
@@ -241,7 +242,7 @@ func TestSub421040(t *testing.T) {
 			pts.set32(4*i, uint32(r.IntN(6)))
 		}
 		poly.set16(128, uint16(r.IntN(9)))
-		ctest_sub_421040(poly.addr(0))
+		ctest_sub_421040((*mapio.MapPolygon)(intPtr(poly.addr(0))))
 		res = append(res, pts.clone())
 	}
 	require.Equal(t, "2a4ae90974fccfabc44324838f683ee55707d57b", hashResults(res...))

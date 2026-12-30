@@ -45,13 +45,13 @@ func TestSmallLegacyFiles324(t *testing.T) {
 	defer freeP2()
 	p1[0], p1[1] = 10, 20
 	p2[0], p2[1] = 30, 40
-	writeU32(uint32(g324Sub45D7D0(unsafe.Pointer(&p1[0]), unsafe.Pointer(&p2[0]))))
+	writeU32(uint32(g324Sub45D7D0((*int2)(unsafe.Pointer(&p1[0])), (*int2)(unsafe.Pointer(&p2[0])))))
 	writeU32(*memmap.PtrUint32(0x5D4594, 1046684))
 	writeU32(*memmap.PtrUint32(0x5D4594, 1046688))
 	writeU32(*memmap.PtrUint32(0x5D4594, 1046692))
 	writeU32(*memmap.PtrUint32(0x5D4594, 1046696))
 	*memmap.PtrUint32(0x5D4594, 1046680) = 20
-	writeU32(uint32(g324Sub45D7D0(unsafe.Pointer(&p1[0]), unsafe.Pointer(&p2[0]))))
+	writeU32(uint32(g324Sub45D7D0((*int2)(unsafe.Pointer(&p1[0])), (*int2)(unsafe.Pointer(&p2[0])))))
 
 	// 2. sub_45D810 (inactive and active)
 	w956 := g.NewWindowRaw(nil, 0, 0, 0, 30, 30, nil)

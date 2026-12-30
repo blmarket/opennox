@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client/audio"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
@@ -29,7 +30,7 @@ func sub_4BD7C0(a1 *nox_audio_voice_t) *uint32 {
 	a1.field_120 = 0
 	a1.field_116 = u32Ptr(memmap.Uint32(0x5D4594, 1193340))
 	a1.field_112 = nil
-	result := sub_4864A0(unsafe.Pointer(&a1.field_16[0]))
+	result := sub_4864A0((*interp.TimerGroup)(unsafe.Pointer(&a1.field_16[0])))
 	a1.field_288 = nil
 	return (*uint32)(result)
 }
@@ -97,7 +98,7 @@ func sub_4BD9B0(a2 *nox_audio_voice_t) int32 {
 	a2.field_288 = nil
 	a2.field_124 &^= 5
 	a2.field_128 = 0
-	sub_4864A0(unsafe.Pointer(&a2.field_16[0]))
+	sub_4864A0((*interp.TimerGroup)(unsafe.Pointer(&a2.field_16[0])))
 	if v2 := a2.field_144; v2 != nil {
 		return int32(ccall.CallIntPtr(v2, unsafe.Pointer(a2)))
 	}

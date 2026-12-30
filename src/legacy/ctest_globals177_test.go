@@ -18,7 +18,7 @@ func ctest_nox_xxx_playerPreAttackEffects_538290(a1 int32, a2 int32, a3 int32, a
 	return nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_summonFinish_5010D0(a1 int32) int32 {
+func ctest_nox_xxx_summonFinish_5010D0(a1 *summonSpellData) int32 {
 	return nox_xxx_summonFinish_5010D0(a1)
 }
 

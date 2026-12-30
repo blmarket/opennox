@@ -19,22 +19,22 @@ import (
 
 func TestUnitPlayerInfo(t *testing.T) {
 	obj, ud, pl := newTestPlayerUnit(t)
-	pl.set8(2064, 7)             // PlayerInd
-	pl.set32(2164, 1234)         // GoldVal
-	pl.set32(2239, 42)           // Info().Field2239()
-	pl.set8(2251, 2)             // PlayerClass()
-	pl.set32(3604, 0)            // Field3604
-	pl.set32(3600, 0)            // Field3600
+	pl.set8(2064, 7)     // PlayerInd
+	pl.set32(2164, 1234) // GoldVal
+	pl.set32(2239, 42)   // Info().Field2239()
+	pl.set8(2251, 2)     // PlayerClass()
+	pl.set32(3604, 0)    // Field3604
+	pl.set32(3600, 0)    // Field3600
 
-	got := unitPlayerInfo(obj.ptr(0))
+	got := unitPlayerInfo((*server.Object)(obj.ptr(0)))
 	require.NotNil(t, got)
 	require.Equal(t, pl.ptr(0), got.C())
 	require.Equal(t, byte(7), got.PlayerInd)
 	require.Equal(t, uint32(1234), got.GoldVal)
 	require.Equal(t, uint32(42), got.Info().Field2239())
 	require.Equal(t, uint8(2), uint8(got.PlayerClass()))
-	require.Equal(t, int32(1234), ctest_nox_xxx_playerGetGold_4FA6B0(obj.addr(0)))
-	require.Equal(t, int8(2), ctest_getPlayerClassFromObjPtr(obj.addr(0)))
+	require.Equal(t, int32(1234), ctest_nox_xxx_playerGetGold_4FA6B0((*server.Object)(intPtr(obj.addr(0)))))
+	require.Equal(t, int8(2), ctest_getPlayerClassFromObjPtr((*server.Object)(intPtr(obj.addr(0)))))
 
 	// Verify C boundary reinterpretation via .C() in sub_4E7540.
 	s := newTestServer(t)
@@ -44,14 +44,14 @@ func TestUnitPlayerInfo(t *testing.T) {
 	obj2.set32(8, 4) // ClassPlayer
 	pl2.set8(2064, 11)
 	sub_4E7540((*nox_object_t)(obj.ptr(0)), (*nox_object_t)(obj2.ptr(0)))
-	got2 := unitPlayerInfo(obj2.ptr(0))
+	got2 := unitPlayerInfo((*server.Object)(obj2.ptr(0)))
 	require.Equal(t, uint32(7), got2.Field3604)
 	require.Equal(t, uint32(999), (*playerField3608_40)(got2.C()).Field3608)
 	require.Equal(t, uint32(1), got2.Field3600)
 
 	// Nil player pointer inside PlayerUpdateData returns nil.
 	ud.set32(276, 0)
-	require.Nil(t, unitPlayerInfo(obj.ptr(0)))
+	require.Nil(t, unitPlayerInfo((*server.Object)(obj.ptr(0))))
 }
 
 func TestObjectTypeByIndHealthData(t *testing.T) {

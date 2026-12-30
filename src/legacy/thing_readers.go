@@ -149,8 +149,8 @@ func nox_thing_skip_AVNT_inner_452B30(f *nox_memfile) int32 {
 	}
 }
 
-func nox_xxx_loadVectorAnimated_44B8B0(a1 int32, f *nox_memfile) int32 {
-	ani := (*client.AnimationVector)(intPtr(a1))
+func nox_xxx_loadVectorAnimated_44B8B0(a1 *client.AnimationVector, f *nox_memfile) int32 {
+	ani := a1
 	ani.Cnt40 = uint16(nox_memfile_read_u8(f))
 	ani.Val42 = uint16(nox_memfile_read_u8(f))
 	n := nox_memfile_read_u8(f)

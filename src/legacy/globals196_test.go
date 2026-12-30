@@ -376,7 +376,7 @@ func TestInventoryRewardsPoisons(t *testing.T) {
 				p2 = nil
 			}
 			a3 := int32([]uint32{0, 1, 1, r.Uint32()}[r.IntN(4)])
-			ctest_nox_xxx_inventoryPutImpl_4F3070(p1, p2, a3)
+			ctest_nox_xxx_inventoryPutImpl_4F3070((*nox_object_t)(p1), (*nox_object_t)(p2), a3)
 			var words []uint32
 			for _, o := range objs {
 				for _, off := range []int{492, 496, 500, 504, 508, 512, 516} {
@@ -406,7 +406,7 @@ func TestInventoryRewardsPoisons(t *testing.T) {
 			}
 			bd := cmemAt(book.UseData.Ptr, 4)
 			bd.set32(0, r.Uint32())
-			p := ctest_nox_xxx_rewardAbilityBook_4F0C70(a1.addr(0))
+			p := ctest_nox_xxx_rewardAbilityBook_4F0C70((*server.Object)(intPtr(a1.addr(0))))
 			idMap.SetMapIndex(bookKey, bookVal)
 			out := []any{p != nil, s.Rand.Logic.Index()}
 			if p != nil {
@@ -457,7 +457,7 @@ func TestInventoryRewardsPoisons(t *testing.T) {
 			}
 			a4 := int32([]uint32{0, 1, r.Uint32()}[r.IntN(3)])
 			a5 := int32([]uint32{0, 1, r.Uint32()}[r.IntN(3)])
-			p := ctest_nox_xxx_playerRespawnItem_4EF750(ptrOf(a1), newCstr(t, name).ptr(0), ptrOf(a3), a4, a5)
+			p := ctest_nox_xxx_playerRespawnItem_4EF750((*nox_object_t)(ptrOf(a1)), newCstr(t, name).ptr(0), (*server.ModifierInitData)(ptrOf(a3)), a4, a5)
 			cbA, cbB := ctestCallbackArgs()
 			out := []any{p != nil, placed == (*server.Object)(p), cbA != 0, cbA == int32(uintptr(p)), cbB, teamBase.u32(0)}
 			if p != nil {

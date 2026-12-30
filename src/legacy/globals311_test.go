@@ -7,6 +7,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
 
@@ -38,15 +39,15 @@ func TestSmallLegacyFiles311(t *testing.T) {
 		*(*int16)(unsafe.Pointer(&n2[44])) = 5000
 		*(*int16)(unsafe.Pointer(&n2[46])) = 5000
 
-		writeI32(ctest_sub_4A2560(&pt[0], uintptr(unsafe.Pointer(&n1[0]))))
-		writeI32(ctest_sub_4A2560(&pt[0], uintptr(unsafe.Pointer(&n2[0]))))
+		writeI32(ctest_sub_4A2560((*int2)(unsafe.Pointer(&pt[0])), (*Nox_gui_server_ent_t)(unsafe.Pointer(&n1[0]))))
+		writeI32(ctest_sub_4A2560((*int2)(unsafe.Pointer(&pt[0])), (*Nox_gui_server_ent_t)(unsafe.Pointer(&n2[0]))))
 
-		ctest311_list_clear(unsafe.Pointer(&head[0]))
-		writeI32(ctest_sub_4A25C0(&pt[0], unsafe.Pointer(&head[0])))
+		ctest311_list_clear((*nox_list_item_t)(unsafe.Pointer(&head[0])))
+		writeI32(ctest_sub_4A25C0((*int2)(unsafe.Pointer(&pt[0])), (*nox_list_item_t)(unsafe.Pointer(&head[0]))))
 
-		ctest311_list_append(unsafe.Pointer(&head[0]), unsafe.Pointer(&n1[0]))
-		ctest311_list_append(unsafe.Pointer(&head[0]), unsafe.Pointer(&n2[0]))
-		writeI32(ctest_sub_4A25C0(&pt[0], unsafe.Pointer(&head[0])))
+		ctest311_list_append((*nox_list_item_t)(unsafe.Pointer(&head[0])), (*nox_list_item_t)(unsafe.Pointer(&n1[0])))
+		ctest311_list_append((*nox_list_item_t)(unsafe.Pointer(&head[0])), (*nox_list_item_t)(unsafe.Pointer(&n2[0])))
+		writeI32(ctest_sub_4A25C0((*int2)(unsafe.Pointer(&pt[0])), (*nox_list_item_t)(unsafe.Pointer(&head[0]))))
 
 		// sub_4A2610 with far point -> 0 matches, returns dword_5d4594_1307716
 		orig16 := ctest311_get_1307716()
@@ -57,7 +58,7 @@ func TestSmallLegacyFiles311(t *testing.T) {
 		}()
 		ctest311_set_1307716(0x1234)
 		pt[0], pt[1] = 2000, 2000
-		writeI32(ctest_sub_4A2610(0, &pt[0], unsafe.Pointer(&head[0])))
+		writeI32(ctest_sub_4A2610(0, (*int2)(unsafe.Pointer(&pt[0])), (*nox_list_item_t)(unsafe.Pointer(&head[0]))))
 		writeU32(ctest311_get_1307720())
 	}
 
@@ -72,7 +73,7 @@ func TestSmallLegacyFiles311(t *testing.T) {
 
 		// Link win->widget_data = sdata, sdata->items = items, sdata->count = 4
 		*(*uint32)(unsafe.Pointer(&win[32])) = uint32(uintptr(unsafe.Pointer(&sdata[0])))
-		*(*uint32)(unsafe.Pointer(&sdata[0])) = 4  // count
+		*(*uint32)(unsafe.Pointer(&sdata[0])) = 4 // count
 		*(*uint32)(unsafe.Pointer(&sdata[24])) = uint32(uintptr(unsafe.Pointer(&items[0])))
 		*(*int16)(unsafe.Pointer(&sdata[44])) = 3  // field_11_0 (3 items)
 		*(*int16)(unsafe.Pointer(&sdata[46])) = 3  // field_11_1
@@ -89,33 +90,33 @@ func TestSmallLegacyFiles311(t *testing.T) {
 		}
 
 		// nox_xxx_wndListBox_4A3A70 -> computes cumulative y offsets and field_10
-		ctest_nox_xxx_wndListBox_4A3A70(uintptr(unsafe.Pointer(&win[0])))
+		ctest_nox_xxx_wndListBox_4A3A70((*gui.Window)(unsafe.Pointer(&win[0])))
 		writeU32(*(*uint32)(unsafe.Pointer(&items[0])))
 		writeU32(*(*uint32)(unsafe.Pointer(&items[524])))
 		writeU32(*(*uint32)(unsafe.Pointer(&items[2*524])))
 		writeU32(*(*uint32)(unsafe.Pointer(&sdata[40])))
 
 		// nox_xxx_wndListBox_4A2D10
-		ctest_nox_xxx_wndListBox_4A2D10(uintptr(unsafe.Pointer(&win[0])), 1, 1)
+		ctest_nox_xxx_wndListBox_4A2D10((*gui.Window)(unsafe.Pointer(&win[0])), 1, 1)
 		writeU32(uint32(*(*int16)(unsafe.Pointer(&sdata[54]))))
-		ctest_nox_xxx_wndListBox_4A2D10(uintptr(unsafe.Pointer(&win[0])), -5, 1)
+		ctest_nox_xxx_wndListBox_4A2D10((*gui.Window)(unsafe.Pointer(&win[0])), -5, 1)
 		writeU32(uint32(*(*int16)(unsafe.Pointer(&sdata[54]))))
 
 		// nox_xxx_wndListboxProcPre_4A30D0
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x4013, 1, 0))
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x4014, 0, 0))
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x4013, 99, 0))
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x4014, 0, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x4013, 1, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x4014, 0, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x4013, 99, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x4014, 0, 0))
 		// get text out of bounds -> 0
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x4016, 99, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x4016, 99, 0))
 		// set cursor (16402)
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 16402, 2, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 16402, 2, 0))
 		writeU32(uint32(*(*int16)(unsafe.Pointer(&sdata[46]))))
 		// remove item 1 (0x400E)
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x400E, 1, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x400E, 1, 0))
 		writeU32(uint32(*(*int16)(unsafe.Pointer(&sdata[44]))))
 		// clear (0x400F)
-		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0(unsafe.Pointer(&win[0]), 0x400F, 0, 0))
+		writeI32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(unsafe.Pointer(&win[0])), 0x400F, 0, 0))
 		writeU32(uint32(*(*int16)(unsafe.Pointer(&sdata[44]))))
 
 		// nox_xxx_wndListboxProcWithoutData10_4A28E0 & WithData10_4A2DE0
@@ -127,7 +128,7 @@ func TestSmallLegacyFiles311(t *testing.T) {
 		writeI32(ctest_nox_xxx_wndListboxProcWithData10_4A2DE0(uintptr(unsafe.Pointer(&win[0])), 999, 0, 0))
 
 		// nox_xxx_wndListboxInit_4A3C00 (nil window)
-		ctest_nox_xxx_wndListboxInit_4A3C00(0, 0)
+		ctest_nox_xxx_wndListboxInit_4A3C00(0, nil)
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))
@@ -149,7 +150,7 @@ func TestListBoxCountExcludesLineHeight(t *testing.T) {
 		items := newCmem(t, 2*itemSize)
 		data.setPtr(24, items)
 		text := func(index uint32) uint32 {
-			return uint32(ctest_nox_xxx_wndListboxProcPre_4A30D0(win.ptr(0), 0x4016, index, 0))
+			return uint32(ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(win.ptr(0)), 0x4016, index, 0))
 		}
 		if got, want := text(0), uint32(uintptr(items.ptr(4))); got != want {
 			t.Errorf("text(0) = %#x, want %#x", got, want)
@@ -166,7 +167,7 @@ func TestListBoxCountExcludesLineHeight(t *testing.T) {
 		data.setPtr(24, items)
 		items.set8(itemSize-1, 0xaa)
 		items.set8(itemSize, 0xbb)
-		ctest_nox_xxx_wndListboxProcPre_4A30D0(win.ptr(0), 0x400F, 1, 0)
+		ctest_nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(win.ptr(0)), 0x400F, 1, 0)
 		if got := items.u8(itemSize - 1); got != 0 {
 			t.Errorf("last byte of item = %#x, want zero after clear", got)
 		}

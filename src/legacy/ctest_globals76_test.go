@@ -14,6 +14,6 @@ func ctest_sub_56F4F0(a1 unsafe.Pointer) int32 {
 	return sub_56F4F0((*int32)(a1))
 }
 
-func ctest_nox_xxx_createFnAnim_54CA50(a1 int32) {
+func ctest_nox_xxx_createFnAnim_54CA50(a1 *nox_object_t) {
 	nox_xxx_createFnAnim_54CA50(a1)
 }

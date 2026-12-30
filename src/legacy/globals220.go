@@ -11,15 +11,15 @@ import (
 // the screen, and of the windows of the colors of the selection of the colors, ported to Go. They
 // keep their C names and signatures, for the C code that calls them.
 
-func sub_455CD0(a1 *uint8, a2 *uint32) int32 {
+func sub_455CD0(a1 *uint8, a2 *gui.WindowData) int32 {
 	// The image of the draw data a2 (of any) at the position of the window a1 of a flag of the CTF,
 	// of the state of the flag (of the bytes at 1045612, by the low byte of the id of the window
 	// less 107): of 1, at 32, of 2, at 48, else at 24; and of the flag 0x20 of the window (at 4),
 	// the image of the borders of the flags (at 1045632, of any) around it.
 	win := unsafe.Pointer(a1)
-	d := (*gui.WindowData)(unsafe.Pointer(a2))
+	d := a2
 	st := memmap.Uint8(0x5D4594, 1045612+uintptr(*(*uint8)(win)-107))
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	img := d.BgImageHnd
 	switch st {
 	case 1:
@@ -61,7 +61,7 @@ func sub_4A6D20(a1, a2 int32) int32 {
 	// of the color of the selection (of 3 bytes at 1307796, of rows of 32) of its row (at 32) and
 	// its column (at 34).
 	win := intPtr(a1)
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	cell := uint32(uintptr(AsWindowP(win).WidgetData))
 	off := 1307796 + 3*(uintptr(cell>>16)+32*uintptr(cell&0xFFFF))
 	w, h := int32(uint32(AsWindowP(win).EndPos.X)-uint32(AsWindowP(win).Off.X)), int32(uint32(AsWindowP(win).EndPos.Y)-uint32(AsWindowP(win).Off.Y))

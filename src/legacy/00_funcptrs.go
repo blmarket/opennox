@@ -4,7 +4,13 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
+	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -893,7 +899,7 @@ func init() {
 		return ccall.RetInt32(nox_GlyphDrop_4ED500(a.Int32(0), a.Int32(1), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_ai_action_pop_532100 = ccall.Register("nox_ai_action_pop_532100", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_ai_action_pop_532100(a.Int32(0)))
+		return ccall.RetInt8(nox_ai_action_pop_532100((*nox_object_t)(a.Ptr(0))))
 	})
 	cptr_nox_bomberDead_54A150 = ccall.Register("nox_bomberDead_54A150", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_bomberDead_54A150((*nox_object_t)(a.Ptr(0))))
@@ -905,7 +911,7 @@ func init() {
 		return ccall.RetInt32(nox_client_mapSpecialRWObjectData_4AC610())
 	})
 	cptr_nox_client_screenParticleDraw_489700 = ccall.Register("nox_client_screenParticleDraw_489700", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_client_screenParticleDraw_489700(a.Ptr(0), (*nox_screenParticle)(a.Ptr(1))))
+		return ccall.RetInt32(nox_client_screenParticleDraw_489700((*noxrender.Viewport)(a.Ptr(0)), (*nox_screenParticle)(a.Ptr(1))))
 	})
 	cptr_nox_client_wndQuestBriefProc_44E630 = ccall.Register("nox_client_wndQuestBriefProc_44E630", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_client_wndQuestBriefProc_44E630(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
@@ -1008,55 +1014,55 @@ func init() {
 		return ccall.RetInt32(nox_strcmpi((*int8)(a.Ptr(0)), (*int8)(a.Ptr(1))))
 	})
 	cptr_nox_thing_animate_draw = ccall.Register("nox_thing_animate_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_animate_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_animate_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_animate_state_draw = ccall.Register("nox_thing_animate_state_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_thing_animate_state_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_armor_animate_draw = ccall.Register("nox_thing_armor_animate_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_armor_animate_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_armor_animate_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_armor_draw = ccall.Register("nox_thing_armor_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_armor_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_armor_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_arrow_draw = ccall.Register("nox_thing_arrow_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_arrow_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_arrow_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_arrow_tail_link_draw = ccall.Register("nox_thing_arrow_tail_link_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_arrow_tail_link_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_base_draw = ccall.Register("nox_thing_base_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_base_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_base_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_black_powder_draw = ccall.Register("nox_thing_black_powder_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_black_powder_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_blue_rain_draw = ccall.Register("nox_thing_blue_rain_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_blue_rain_draw(a.Int32(0), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_blue_rain_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_blue_rain_spark_draw = ccall.Register("nox_thing_blue_rain_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_blue_rain_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_blue_rain_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_blue_spark_draw = ccall.Register("nox_thing_blue_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_blue_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_blue_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_boulder_draw = ccall.Register("nox_thing_boulder_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_boulder_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_boulder_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_bubble_draw = ccall.Register("nox_thing_bubble_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_bubble_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_bubble_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_chain_lightning_bolt_draw = ccall.Register("nox_thing_chain_lightning_bolt_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_chain_lightning_bolt_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_chain_lightning_bolt_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_cond_animate_draw = ccall.Register("nox_thing_cond_animate_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_cond_animate_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_cond_animate_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_cyan_spark_draw = ccall.Register("nox_thing_cyan_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_cyan_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_cyan_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_death_ball_spark_draw = ccall.Register("nox_thing_death_ball_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_death_ball_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_death_ball_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_debug_draw = ccall.Register("nox_thing_debug_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_thing_debug_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
@@ -1068,76 +1074,76 @@ func init() {
 		return ccall.RetInt32(nox_thing_drain_mana_draw())
 	})
 	cptr_nox_thing_energy_bolt_draw = ccall.Register("nox_thing_energy_bolt_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_energy_bolt_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_energy_bolt_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_flag_draw = ccall.Register("nox_thing_flag_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_flag_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_glow_orb_draw = ccall.Register("nox_thing_glow_orb_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_glow_orb_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_glow_orb_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_glow_orb_move_draw = ccall.Register("nox_thing_glow_orb_move_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_glow_orb_move_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_glow_orb_move_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_glyph_draw = ccall.Register("nox_thing_glyph_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_glyph_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_glyph_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_green_bolt_draw = ccall.Register("nox_thing_green_bolt_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_green_bolt_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_green_bolt_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_green_spark_draw = ccall.Register("nox_thing_green_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_green_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_green_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_harpoon_draw = ccall.Register("nox_thing_harpoon_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_harpoon_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_harpoon_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_harpoon_rope_draw = ccall.Register("nox_thing_harpoon_rope_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_harpoon_rope_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_harpoon_rope_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_levelup_draw = ccall.Register("nox_thing_levelup_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_levelup_draw(a.Int32(0), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_levelup_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_lightning_draw = ccall.Register("nox_thing_lightning_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_lightning_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_lightning_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_magic_draw = ccall.Register("nox_thing_magic_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_magic_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_magic_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_magic_missle_draw = ccall.Register("nox_thing_magic_missle_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_magic_missle_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_magic_missle_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_magic_missle_tail_link_draw = ccall.Register("nox_thing_magic_missle_tail_link_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_magic_missle_tail_link_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_magic_missle_tail_link_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_magic_sparkle_draw = ccall.Register("nox_thing_magic_sparkle_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_magic_sparkle_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_magic_sparkle_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_magic_tail_link_draw = ccall.Register("nox_thing_magic_tail_link_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_magic_tail_link_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_magic_tail_link_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_maiden_draw = ccall.Register("nox_thing_maiden_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_maiden_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_maiden_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_monster_draw = ccall.Register("nox_thing_monster_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_thing_monster_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_monster_gen_draw = ccall.Register("nox_thing_monster_gen_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_monster_gen_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_monster_gen_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_npc_draw = ccall.Register("nox_thing_npc_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_thing_npc_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_oblivion_up_draw = ccall.Register("nox_thing_oblivion_up_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_oblivion_up_draw(a.Int32(0), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_oblivion_up_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_particle_draw = ccall.Register("nox_thing_particle_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_particle_draw(a.Int32(0), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_pixie_draw = ccall.Register("nox_thing_pixie_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_pixie_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_pixie_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_pixie_dust_draw = ccall.Register("nox_thing_pixie_dust_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_pixie_dust_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_pixie_dust_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_plasma_draw = ccall.Register("nox_thing_plasma_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_plasma_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
@@ -1149,67 +1155,67 @@ func init() {
 		return ccall.RetInt32(nox_thing_player_waypoint_draw(a.Int32(0), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_pressure_plate_draw = ccall.Register("nox_thing_pressure_plate_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_pressure_plate_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_pressure_plate_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_rain_orb_draw = ccall.Register("nox_thing_rain_orb_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_rain_orb_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_rain_orb_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_red_spark_draw = ccall.Register("nox_thing_red_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_red_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_red_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_released_soul_draw = ccall.Register("nox_thing_released_soul_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_thing_released_soul_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_slave_draw = ccall.Register("nox_thing_slave_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_slave_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_slave_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_spherical_shield_draw = ccall.Register("nox_thing_spherical_shield_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_spherical_shield_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_spherical_shield_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_spider_spit_draw = ccall.Register("nox_thing_spider_spit_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_spider_spit_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_static_draw = ccall.Register("nox_thing_static_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_static_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_static_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_static_random_draw = ccall.Register("nox_thing_static_random_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_static_random_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_static_random_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_summon_effect_draw = ccall.Register("nox_thing_summon_effect_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_summon_effect_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_trigger_draw = ccall.Register("nox_thing_trigger_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_trigger_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_trigger_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_undead_killer_draw = ccall.Register("nox_thing_undead_killer_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_undead_killer_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_undead_killer_draw((*noxrender.Viewport)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_vector_animate_draw = ccall.Register("nox_thing_vector_animate_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_thing_vector_animate_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_violet_spark_draw = ccall.Register("nox_thing_violet_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_violet_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_violet_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_vortex_draw = ccall.Register("nox_thing_vortex_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_vortex_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_weak_arrow_draw = ccall.Register("nox_thing_weak_arrow_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_weak_arrow_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_weak_arrow_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_weak_arrow_tail_link_draw = ccall.Register("nox_thing_weak_arrow_tail_link_draw", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_thing_weak_arrow_tail_link_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_weapon_animate_draw = ccall.Register("nox_thing_weapon_animate_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_weapon_animate_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_weapon_animate_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_weapon_draw = ccall.Register("nox_thing_weapon_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_weapon_draw((*int32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_weapon_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_white_spark_draw = ccall.Register("nox_thing_white_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_white_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_white_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_thing_yellow_spark_draw = ccall.Register("nox_thing_yellow_spark_draw", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_thing_yellow_spark_draw((*uint32)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
+		return ccall.RetInt32(nox_thing_yellow_spark_draw((*nox_draw_viewport_t)(a.Ptr(0)), (*nox_drawable)(a.Ptr(1))))
 	})
 	cptr_nox_things_animate_draw_parse = ccall.Register("nox_things_animate_draw_parse", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetBool(nox_things_animate_draw_parse((*nox_thing)(a.Ptr(0)), (*nox_memfile)(a.Ptr(1)), (*int8)(a.Ptr(2))))
@@ -1236,85 +1242,85 @@ func init() {
 		return ccall.RetInt32(nox_xxx_Proc_46F070())
 	})
 	cptr_nox_xxx_XFerAbilityReward_4F6240 = ccall.Register("nox_xxx_XFerAbilityReward_4F6240", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerAbilityReward_4F6240((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerAbilityReward_4F6240((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerAmmo_4F6B20 = ccall.Register("nox_xxx_XFerAmmo_4F6B20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerAmmo_4F6B20((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerAmmo_4F6B20((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerArmor_4F6860 = ccall.Register("nox_xxx_XFerArmor_4F6860", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerArmor_4F6860(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerArmor_4F6860((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerDefault_4F49A0 = ccall.Register("nox_xxx_XFerDefault_4F49A0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_xxx_XFerDefault_4F49A0((*nox_object_t)(a.Ptr(0)), a.Ptr(1)))
 	})
 	cptr_nox_xxx_XFerDoor_4F4CB0 = ccall.Register("nox_xxx_XFerDoor_4F4CB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerDoor_4F4CB0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerDoor_4F4CB0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerElevatorShaft_4F54A0 = ccall.Register("nox_xxx_XFerElevatorShaft_4F54A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerElevatorShaft_4F54A0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerElevatorShaft_4F54A0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerElevator_4F53D0 = ccall.Register("nox_xxx_XFerElevator_4F53D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerElevator_4F53D0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerElevator_4F53D0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerExit_4F4B90 = ccall.Register("nox_xxx_XFerExit_4F4B90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerExit_4F4B90(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerExit_4F4B90((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerFieldGuide_4F6390 = ccall.Register("nox_xxx_XFerFieldGuide_4F6390", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerFieldGuide_4F6390((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerFieldGuide_4F6390((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerGlyph_4F5890 = ccall.Register("nox_xxx_XFerGlyph_4F5890", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerGlyph_4F5890(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerGlyph_4F5890((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerGold_4F6EC0 = ccall.Register("nox_xxx_XFerGold_4F6EC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerGold_4F6EC0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerGold_4F6EC0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerHole_4F51D0 = ccall.Register("nox_xxx_XFerHole_4F51D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerHole_4F51D0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerHole_4F51D0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerInvLight_4F5AA0 = ccall.Register("nox_xxx_XFerInvLight_4F5AA0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerInvLight_4F5AA0((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerInvLight_4F5AA0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerMonsterGen_4F7130 = ccall.Register("nox_xxx_XFerMonsterGen_4F7130", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerMonsterGen_4F7130((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerMonsterGen_4F7130((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerMonster_528DB0 = ccall.Register("nox_xxx_XFerMonster_528DB0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_XFerMonster_528DB0((*nox_object_t)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerMover_4F5730 = ccall.Register("nox_xxx_XFerMover_4F5730", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerMover_4F5730(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerMover_4F5730((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerNPC_52ADE0 = ccall.Register("nox_xxx_XFerNPC_52ADE0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_XFerNPC_52ADE0((*nox_object_t)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerObelisk_4F6F60 = ccall.Register("nox_xxx_XFerObelisk_4F6F60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerObelisk_4F6F60((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerObelisk_4F6F60((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerReadable_4F4AB0 = ccall.Register("nox_xxx_XFerReadable_4F4AB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerReadable_4F4AB0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerReadable_4F4AB0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerRewardMarker_4F74D0 = ccall.Register("nox_xxx_XFerRewardMarker_4F74D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerRewardMarker_4F74D0((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerRewardMarker_4F74D0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerSentry_4F5E50 = ccall.Register("nox_xxx_XFerSentry_4F5E50", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerSentry_4F5E50(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerSentry_4F5E50((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerSpellPagePedistal_4F4A20 = ccall.Register("nox_xxx_XFerSpellPagePedistal_4F4A20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerSpellPagePedistal_4F4A20(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerSpellPagePedistal_4F4A20((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerSpellReward_4F5F30 = ccall.Register("nox_xxx_XFerSpellReward_4F5F30", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerSpellReward_4F5F30((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerSpellReward_4F5F30((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerTeam_4F6D20 = ccall.Register("nox_xxx_XFerTeam_4F6D20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerTeam_4F6D20((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_XFerTeam_4F6D20((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerToxicCloud_4F70A0 = ccall.Register("nox_xxx_XFerToxicCloud_4F70A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerToxicCloud_4F70A0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerToxicCloud_4F70A0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerTransporter_4F5300 = ccall.Register("nox_xxx_XFerTransporter_4F5300", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerTransporter_4F5300(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerTransporter_4F5300((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XFerWeapon_4F64A0 = ccall.Register("nox_xxx_XFerWeapon_4F64A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_XFerWeapon_4F64A0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_XFerWeapon_4F64A0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_XorEaxEaxSub_464BA0 = ccall.Register("nox_xxx_XorEaxEaxSub_464BA0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_XorEaxEaxSub_464BA0())
@@ -1324,7 +1330,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_attribContinualReplen_4E02C0 = ccall.Register("nox_xxx_attribContinualReplen_4E02C0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_attribContinualReplen_4E02C0(a.Int32(0), (*uint32)(a.Ptr(1)))
+		nox_xxx_attribContinualReplen_4E02C0((*server.ModifierEff)(a.Ptr(0)), (*uint32)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_blueFREffect_4E05F0 = ccall.Register("nox_xxx_blueFREffect_4E05F0", func(a *ccall.Args) ccall.Ret {
@@ -1341,16 +1347,16 @@ func init() {
 		return ccall.RetInt32(nox_xxx_bookClickSpell_45B1F0())
 	})
 	cptr_nox_xxx_bookDrawFn_45C7D0 = ccall.Register("nox_xxx_bookDrawFn_45C7D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_bookDrawFn_45C7D0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_bookDrawFn_45C7D0((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_bookDrawIconFn_45CB30 = ccall.Register("nox_xxx_bookDrawIconFn_45CB30", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_bookDrawIconFn_45CB30((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_bookDrawIconFn_45CB30((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_bookDrawList_45BD40 = ccall.Register("nox_xxx_bookDrawList_45BD40", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_bookDrawList_45BD40(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_bookDrawList_45BD40((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_bookListWndProc_45B5F0 = ccall.Register("nox_xxx_bookListWndProc_45B5F0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_bookListWndProc_45B5F0(a.Int32(0), a.Uint32(1), a.Uint32(2)))
+		return ccall.RetInt32(nox_xxx_bookListWndProc_45B5F0((*nox_window)(a.Ptr(0)), a.Uint32(1), a.Uint32(2)))
 	})
 	cptr_nox_xxx_bookWndFn_45CC10 = ccall.Register("nox_xxx_bookWndFn_45CC10", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_bookWndFn_45CC10((*uint32)(a.Ptr(0)), a.Int32(1), a.Uint32(2)))
@@ -1375,10 +1381,10 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_castBurn_52C3E0 = ccall.Register("nox_xxx_castBurn_52C3E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castBurn_52C3E0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4)))
+		return ccall.RetInt32(nox_xxx_castBurn_52C3E0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*server.SpellAcceptArg)(a.Ptr(4))))
 	})
 	cptr_nox_xxx_castConfuse_52C1E0 = ccall.Register("nox_xxx_castConfuse_52C1E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castConfuse_52C1E0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)), a.Int8(5)))
+		return ccall.RetInt32(nox_xxx_castConfuse_52C1E0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*int32)(a.Ptr(4)), a.Int8(5)))
 	})
 	cptr_nox_xxx_castCurePoison_52CDB0 = ccall.Register("nox_xxx_castCurePoison_52CDB0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_castCurePoison_52CDB0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)), a.Int32(5)))
@@ -1390,34 +1396,34 @@ func init() {
 		return ccall.RetInt32(nox_xxx_castFireball_52C790(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
 	})
 	cptr_nox_xxx_castFist_52D3C0 = ccall.Register("nox_xxx_castFist_52D3C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castFist_52D3C0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_castFist_52D3C0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*server.SpellAcceptArg)(a.Ptr(4)), a.Int32(5)))
 	})
 	cptr_nox_xxx_castFumble_52C060 = ccall.Register("nox_xxx_castFumble_52C060", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castFumble_52C060(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4))))
+		return ccall.RetInt32(nox_xxx_castFumble_52C060(a.Int32(0), a.Int32(1), a.Int32(2), (*server.Object)(a.Ptr(3)), (*int32)(a.Ptr(4))))
 	})
 	cptr_nox_xxx_castLock_52CE90 = ccall.Register("nox_xxx_castLock_52CE90", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_castLock_52CE90(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_nox_xxx_castMeteorShower_52D8A0 = ccall.Register("nox_xxx_castMeteorShower_52D8A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castMeteorShower_52D8A0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_castMeteorShower_52D8A0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*server.SpellAcceptArg)(a.Ptr(4)), a.Int32(5)))
 	})
 	cptr_nox_xxx_castMeteor_52D9D0 = ccall.Register("nox_xxx_castMeteor_52D9D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castMeteor_52D9D0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_castMeteor_52D9D0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*server.SpellAcceptArg)(a.Ptr(4)), a.Int32(5)))
 	})
 	cptr_nox_xxx_castPixies_540440 = ccall.Register("nox_xxx_castPixies_540440", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_castPixies_540440(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
 	})
 	cptr_nox_xxx_castPoison_52C720 = ccall.Register("nox_xxx_castPoison_52C720", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castPoison_52C720(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_castPoison_52C720(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*int32)(a.Ptr(4)), a.Int32(5)))
 	})
 	cptr_nox_xxx_castPull_52BFA0 = ccall.Register("nox_xxx_castPull_52BFA0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castPull_52BFA0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_castPull_52BFA0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), (*server.Object)(a.Ptr(3)), a.Int32(4), a.Int32(5)))
 	})
 	cptr_nox_xxx_castPush_52C000 = ccall.Register("nox_xxx_castPush_52C000", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castPush_52C000(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_castPush_52C000(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), (*server.Object)(a.Ptr(3)), a.Int32(4), a.Int32(5)))
 	})
 	cptr_nox_xxx_castShield1_52F5A0 = ccall.Register("nox_xxx_castShield1_52F5A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castShield1_52F5A0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_castShield1_52F5A0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_castSpellByUser_4FDD20 = ccall.Register("nox_xxx_castSpellByUser_4FDD20", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(nox_xxx_castSpellByUser_4FDD20(a.Int(0), (*nox_object_t)(a.Ptr(1)), a.Ptr(2)))
@@ -1426,19 +1432,19 @@ func init() {
 		return ccall.RetInt32(nox_xxx_castSpellWinkORrestoreHealth_52BF20(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4))))
 	})
 	cptr_nox_xxx_castStun_52C2C0 = ccall.Register("nox_xxx_castStun_52C2C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castStun_52C2C0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)), a.Int8(5)))
+		return ccall.RetInt32(nox_xxx_castStun_52C2C0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*int32)(a.Ptr(4)), a.Int8(5)))
 	})
 	cptr_nox_xxx_castTTT_530B70 = ccall.Register("nox_xxx_castTTT_530B70", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castTTT_530B70((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_castTTT_530B70((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_castTele_530820 = ccall.Register("nox_xxx_castTele_530820", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castTele_530820(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_castTele_530820((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_castTelekinesis_52D330 = ccall.Register("nox_xxx_castTelekinesis_52D330", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_castTelekinesis_52D330(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)), a.Int8(5)))
 	})
 	cptr_nox_xxx_castToxicCloud_52DB60 = ccall.Register("nox_xxx_castToxicCloud_52DB60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_castToxicCloud_52DB60(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4)))
+		return ccall.RetInt32(nox_xxx_castToxicCloud_52DB60(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*server.SpellAcceptArg)(a.Ptr(4))))
 	})
 	cptr_nox_xxx_changeOwner_52BE40 = ccall.Register("nox_xxx_changeOwner_52BE40", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_changeOwner_52BE40((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)))
@@ -1448,10 +1454,10 @@ func init() {
 		return ccall.RetInt32(nox_xxx_charmCreature1_5011F0((*int32)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_charmCreature2_501690 = ccall.Register("nox_xxx_charmCreature2_501690", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_charmCreature2_501690(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_charmCreature2_501690((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_charmCreatureFinish_5013E0 = ccall.Register("nox_xxx_charmCreatureFinish_5013E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_charmCreatureFinish_5013E0((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_charmCreatureFinish_5013E0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_checkPoisonProtectEnch_4DFDE0 = ccall.Register("nox_xxx_checkPoisonProtectEnch_4DFDE0", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_checkPoisonProtectEnch_4DFDE0(a.Int32(0), a.Int32(1))
@@ -1461,11 +1467,11 @@ func init() {
 		return ccall.RetInt(nox_xxx_cliDrawConnectedLoop_43B360())
 	})
 	cptr_nox_xxx_clientOnCursorHover_477050 = ccall.Register("nox_xxx_clientOnCursorHover_477050", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_clientOnCursorHover_477050(a.Int32(0), a.Int32(1))
+		nox_xxx_clientOnCursorHover_477050(a.Int32(0), (*int2)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_clientOrderCreature_4C2A60 = ccall.Register("nox_xxx_clientOrderCreature_4C2A60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_clientOrderCreature_4C2A60(a.Int32(0), a.Uint32(1)))
+		return ccall.RetInt32(nox_xxx_clientOrderCreature_4C2A60((*windowWidgetInt299)(a.Ptr(0)), a.Uint32(1)))
 	})
 	cptr_nox_xxx_collideAnkhQuest_4EBF40 = ccall.Register("nox_xxx_collideAnkhQuest_4EBF40", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_collideAnkhQuest_4EBF40(a.Int32(0), a.Int32(1))
@@ -1480,7 +1486,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideBearTrap_4EB890 = ccall.Register("nox_xxx_collideBearTrap_4EB890", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_collideBearTrap_4EB890((*int32)(a.Ptr(0)), a.Int32(1))
+		nox_xxx_collideBearTrap_4EB890((*int32)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideBomb_4E96F0 = ccall.Register("nox_xxx_collideBomb_4E96F0", func(a *ccall.Args) ccall.Ret {
@@ -1500,7 +1506,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideDamageLoad_536E10 = ccall.Register("nox_xxx_collideDamageLoad_536E10", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_collideDamageLoad_536E10((*int8)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_collideDamageLoad_536E10((*int8)(a.Ptr(0)), (*collideDamage145)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_collideDamage_4E9430 = ccall.Register("nox_xxx_collideDamage_4E9430", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_collideDamage_4E9430(a.Int32(0), a.Int32(1))
@@ -1553,7 +1559,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideMonsterEventProc_4E83B0 = ccall.Register("nox_xxx_collideMonsterEventProc_4E83B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_collideMonsterEventProc_4E83B0(a.Int32(0), a.Int32(1))))
+		return ccall.RetPtr(unsafe.Pointer(nox_xxx_collideMonsterEventProc_4E83B0(a.Int32(0), (*server.Object)(a.Ptr(1)))))
 	})
 	cptr_nox_xxx_collideMonsterGen_4EBE10 = ccall.Register("nox_xxx_collideMonsterGen_4EBE10", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_collideMonsterGen_4EBE10(a.Int32(0), a.Int32(1))
@@ -1574,7 +1580,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collidePoisonGasTrap_4EB910 = ccall.Register("nox_xxx_collidePoisonGasTrap_4EB910", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_collidePoisonGasTrap_4EB910((*int32)(a.Ptr(0)), a.Int32(1))
+		nox_xxx_collidePoisonGasTrap_4EB910((*int32)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideProjectileGeneric_4E87B0 = ccall.Register("nox_xxx_collideProjectileGeneric_4E87B0", func(a *ccall.Args) ccall.Ret {
@@ -1594,7 +1600,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideSpellPedestal_4EAD20 = ccall.Register("nox_xxx_collideSpellPedestal_4EAD20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_collideSpellPedestal_4EAD20(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_collideSpellPedestal_4EAD20((*server.Object)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_collideSulphurShot2_4E9D80 = ccall.Register("nox_xxx_collideSulphurShot2_4E9D80", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_collideSulphurShot2_4E9D80(a.Int32(0), a.Int32(1), (*float32)(a.Ptr(2)))
@@ -1605,7 +1611,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideTeleportWake_4EAE30 = ccall.Register("nox_xxx_collideTeleportWake_4EAE30", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_collideTeleportWake_4EAE30(a.Int32(0), a.Int32(1))
+		nox_xxx_collideTeleportWake_4EAE30((*server.Object)(a.Ptr(0)), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_collideTrapDoor_4EAB60 = ccall.Register("nox_xxx_collideTrapDoor_4EAB60", func(a *ccall.Args) ccall.Ret {
@@ -1629,27 +1635,27 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_confuseEffect_4E0670 = ccall.Register("nox_xxx_confuseEffect_4E0670", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_confuseEffect_4E0670(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3))
+		nox_xxx_confuseEffect_4E0670((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_createFnAnim_54CA50 = ccall.Register("nox_xxx_createFnAnim_54CA50", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_createFnAnim_54CA50(a.Int32(0))
+		nox_xxx_createFnAnim_54CA50((*nox_object_t)(a.Ptr(0)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_createFnObelisk_54CA10 = ccall.Register("nox_xxx_createFnObelisk_54CA10", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_createFnObelisk_54CA10(a.Int32(0)))
 	})
 	cptr_nox_xxx_createMonsterGen_54CA90 = ccall.Register("nox_xxx_createMonsterGen_54CA90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_createMonsterGen_54CA90(a.Int32(0))))
+		return ccall.RetPtr(unsafe.Pointer(nox_xxx_createMonsterGen_54CA90((*server.Object)(a.Ptr(0)))))
 	})
 	cptr_nox_xxx_createRewardMarker_54CAC0 = ccall.Register("nox_xxx_createRewardMarker_54CAC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_createRewardMarker_54CAC0(a.Int32(0))))
+		return ccall.RetPtr(unsafe.Pointer(nox_xxx_createRewardMarker_54CAC0((*server.Object)(a.Ptr(0)))))
 	})
 	cptr_nox_xxx_createTrigger_54CA60 = ccall.Register("nox_xxx_createTrigger_54CA60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_createTrigger_54CA60(a.Int32(0))))
+		return ccall.RetPtr(unsafe.Pointer(nox_xxx_createTrigger_54CA60((*server.Object)(a.Ptr(0)))))
 	})
 	cptr_nox_xxx_createWeapon_54C710 = ccall.Register("nox_xxx_createWeapon_54C710", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_createWeapon_54C710(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_createWeapon_54C710((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_damageArmor_4E1500 = ccall.Register("nox_xxx_damageArmor_4E1500", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_damageArmor_4E1500(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4)))
@@ -1708,7 +1714,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_diePotion_54CBB0 = ccall.Register("nox_xxx_diePotion_54CBB0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_diePotion_54CBB0(a.Int32(0))
+		nox_xxx_diePotion_54CBB0((*nox_object_t)(a.Ptr(0)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_dieSpawnObject_54E070 = ccall.Register("nox_xxx_dieSpawnObject_54E070", func(a *ccall.Args) ccall.Ret {
@@ -1719,59 +1725,59 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_drainMEffect_4E0740 = ccall.Register("nox_xxx_drainMEffect_4E0740", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_drainMEffect_4E0740(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)))
+		nox_xxx_drainMEffect_4E0740((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*int32)(a.Ptr(4)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_drawHealthManaBar_471C00 = ccall.Register("nox_xxx_drawHealthManaBar_471C00", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_drawHealthManaBar_471C00(a.Int32(0)))
 	})
 	cptr_nox_xxx_drawTexEdgesProbably_481900 = ccall.Register("nox_xxx_drawTexEdgesProbably_481900", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_drawTexEdgesProbably_481900((*uint32)(a.Ptr(0)), (*uint32)(a.Ptr(1))))
+		return ccall.RetInt8(nox_xxx_drawTexEdgesProbably_481900((*int2)(a.Ptr(0)), (*tileEdgeRef)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_dropAnkhTradable_4EE370 = ccall.Register("nox_xxx_dropAnkhTradable_4EE370", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropAnkhTradable_4EE370(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropAnkhTradable_4EE370((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropArmor_53EB70 = ccall.Register("nox_xxx_dropArmor_53EB70", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropArmor_53EB70(a.Int32(0), (*uint32)(a.Ptr(1)), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropArmor_53EB70((*nox_object_t)(a.Ptr(0)), (*uint32)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropCrown_4ED5E0 = ccall.Register("nox_xxx_dropCrown_4ED5E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropCrown_4ED5E0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropCrown_4ED5E0(a.Int32(0), a.Int32(1), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropDefault_4ED290 = ccall.Register("nox_xxx_dropDefault_4ED290", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_dropDefault_4ED290((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropFood_4EDE50 = ccall.Register("nox_xxx_dropFood_4EDE50", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropFood_4EDE50(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropFood_4EDE50((*nox_object_t)(a.Ptr(0)), a.Int32(1), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropTrap_4ED580 = ccall.Register("nox_xxx_dropTrap_4ED580", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropTrap_4ED580(a.Int32(0), a.Int32(1), (*float2)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropTrap_4ED580(a.Int32(0), (*nox_object_t)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropTreasure_4ED710 = ccall.Register("nox_xxx_dropTreasure_4ED710", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropTreasure_4ED710(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropTreasure_4ED710(a.Int32(0), (*nox_object_t)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_dropWeapon_53AB10 = ccall.Register("nox_xxx_dropWeapon_53AB10", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_dropWeapon_53AB10(a.Int32(0), (*uint32)(a.Ptr(1)), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(nox_xxx_dropWeapon_53AB10((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_nox_xxx_effectDamageMultiplier_4E04C0 = ccall.Register("nox_xxx_effectDamageMultiplier_4E04C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_effectDamageMultiplier_4E04C0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*float32)(a.Ptr(4)))))
+		return ccall.RetPtr(unsafe.Pointer(nox_xxx_effectDamageMultiplier_4E04C0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3), (*float32)(a.Ptr(4)))))
 	})
 	cptr_nox_xxx_effectProjectileSpeed_4E09B0 = ccall.Register("nox_xxx_effectProjectileSpeed_4E09B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_effectProjectileSpeed_4E09B0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4)))
+		return ccall.RetInt32(nox_xxx_effectProjectileSpeed_4E09B0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4)))
 	})
 	cptr_nox_xxx_effectRegeneration_4E01D0 = ccall.Register("nox_xxx_effectRegeneration_4E01D0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_effectRegeneration_4E01D0(a.Int32(0), a.Int32(1))
+		nox_xxx_effectRegeneration_4E01D0((*server.ModifierEff)(a.Ptr(0)), (*server.Object)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_effectSpeedDisengage_4DFCA0 = ccall.Register("nox_xxx_effectSpeedDisengage_4DFCA0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_effectSpeedDisengage_4DFCA0(a.Int32(0), a.Int32(1))
+		nox_xxx_effectSpeedDisengage_4DFCA0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_effectSpeedEngage_4DFC30 = ccall.Register("nox_xxx_effectSpeedEngage_4DFC30", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_effectSpeedEngage_4DFC30(a.Int32(0), a.Int32(1))
+		nox_xxx_effectSpeedEngage_4DFC30((*server.ModifierEff)(a.Ptr(0)), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_elevatorFn_53B750 = ccall.Register("nox_xxx_elevatorFn_53B750", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_elevatorFn_53B750(a.Int32(0), a.Int32(1))
+		nox_xxx_elevatorFn_53B750(a.Int32(0), (*server.Object)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_fireEffect_4E0550 = ccall.Register("nox_xxx_fireEffect_4E0550", func(a *ccall.Args) ccall.Ret {
@@ -1790,11 +1796,11 @@ func init() {
 		return ccall.RetInt32(nox_xxx_firewalkTick_52ED40((*float32)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_fnElevatorShaft_53B410 = ccall.Register("nox_xxx_fnElevatorShaft_53B410", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_fnElevatorShaft_53B410(a.Int32(0), a.Int32(1))
+		nox_xxx_fnElevatorShaft_53B410(a.Int32(0), (*server.Object)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_fnFindCloseDoors_4E8340 = ccall.Register("nox_xxx_fnFindCloseDoors_4E8340", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_fnFindCloseDoors_4E8340((*float32)(a.Ptr(0)), a.Int32(1))
+		nox_xxx_fnFindCloseDoors_4E8340((*float32)(a.Ptr(0)), (*ntype.Point32)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_fnPentagramTeleport_53C060 = ccall.Register("nox_xxx_fnPentagramTeleport_53C060", func(a *ccall.Args) ccall.Ret {
@@ -1802,31 +1808,31 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_gripEffect_4E0480 = ccall.Register("nox_xxx_gripEffect_4E0480", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_gripEffect_4E0480(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*int32)(a.Ptr(5))))
+		return ccall.RetInt32(nox_xxx_gripEffect_4E0480((*spellEffectArg)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*int32)(a.Ptr(5))))
 	})
 	cptr_nox_xxx_guiBottleSlotDrawFn_471A80 = ccall.Register("nox_xxx_guiBottleSlotDrawFn_471A80", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_guiBottleSlotDrawFn_471A80((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_guiBottleSlotDrawFn_471A80((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_guiBottleSlotProc_471B90 = ccall.Register("nox_xxx_guiBottleSlotProc_471B90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_guiBottleSlotProc_471B90(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_guiBottleSlotProc_471B90((*bottleSlotWin158)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_nox_xxx_guiChatMode_4456E0 = ccall.Register("nox_xxx_guiChatMode_4456E0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_guiChatMode_4456E0((*int32)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_guiDialog_479B00 = ccall.Register("nox_xxx_guiDialog_479B00", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_guiDialog_479B00(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_guiDialog_479B00(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_guiDrawSummonBox_4C1FE0 = ccall.Register("nox_xxx_guiDrawSummonBox_4C1FE0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_guiDrawSummonBox_4C1FE0((*uint32)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_guiHealthManaTubeDraw_471D10 = ccall.Register("nox_xxx_guiHealthManaTubeDraw_471D10", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_guiHealthManaTubeDraw_471D10(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_guiHealthManaTubeDraw_471D10((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_guiHealthManaTubeProc_472100 = ccall.Register("nox_xxx_guiHealthManaTubeProc_472100", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_guiHealthManaTubeProc_472100(a.Int32(0), a.Int32(1)))
 	})
 	cptr_nox_xxx_guiKick_48D0A0 = ccall.Register("nox_xxx_guiKick_48D0A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_guiKick_48D0A0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_guiKick_48D0A0(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_guiServerOptionsProcPre_4585D0 = ccall.Register("nox_xxx_guiServerOptionsProcPre_4585D0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_guiServerOptionsProcPre_4585D0(a.Int32(0), a.Uint32(1), a.Int32(2), a.Int32(3)))
@@ -1838,13 +1844,13 @@ func init() {
 		return ccall.RetPtr(unsafe.Pointer(nox_xxx_initChest_4F0400(a.Int32(0))))
 	})
 	cptr_nox_xxx_initFrog_4F03B0 = ccall.Register("nox_xxx_initFrog_4F03B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_initFrog_4F03B0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_initFrog_4F03B0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_inventoryDrawAllMB_463430 = ccall.Register("nox_xxx_inventoryDrawAllMB_463430", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_inventoryDrawAllMB_463430(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_inventoryDrawAllMB_463430((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_inventoryDrawProc_466580 = ccall.Register("nox_xxx_inventoryDrawProc_466580", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_inventoryDrawProc_466580((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_inventoryDrawProc_466580((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_inventoryWndProc_464BB0 = ccall.Register("nox_xxx_inventoryWndProc_464BB0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_inventoryWndProc_464BB0(a.Int32(0), a.Int32(1)))
@@ -1853,10 +1859,10 @@ func init() {
 		return ccall.RetInt32(nox_xxx_inventroryOnHovewerSub_4667E0(a.Int32(0), a.Int32(1), a.Uint32(2)))
 	})
 	cptr_nox_xxx_inversionEffect_4E03D0 = ccall.Register("nox_xxx_inversionEffect_4E03D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_inversionEffect_4E03D0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*int32)(a.Ptr(5))))
+		return ccall.RetInt32(nox_xxx_inversionEffect_4E03D0((*spellEffectArg)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*int32)(a.Ptr(5))))
 	})
 	cptr_nox_xxx_lightngEffect_4E06F0 = ccall.Register("nox_xxx_lightngEffect_4E06F0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_lightngEffect_4E06F0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3))
+		nox_xxx_lightngEffect_4E06F0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_lightningCanAttackCheck_52FF10 = ccall.Register("nox_xxx_lightningCanAttackCheck_52FF10", func(a *ccall.Args) ccall.Ret {
@@ -1868,13 +1874,13 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_manaBombBoom_5310C0 = ccall.Register("nox_xxx_manaBombBoom_5310C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_manaBombBoom_5310C0((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_manaBombBoom_5310C0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_manaBomb_530F90 = ccall.Register("nox_xxx_manaBomb_530F90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_manaBomb_530F90((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_manaBomb_530F90((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_menuGameOnButton_445840 = ccall.Register("nox_xxx_menuGameOnButton_445840", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_menuGameOnButton_445840((*uint32)(a.Ptr(0)), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_menuGameOnButton_445840((*nox_window)(a.Ptr(0)), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_meteorExplode_53D6E0 = ccall.Register("nox_xxx_meteorExplode_53D6E0", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_meteorExplode_53D6E0(a.Int32(0))
@@ -1940,7 +1946,7 @@ func init() {
 		return ccall.RetInt8(nox_xxx_mobActionRetreat_545440(a.Int32(0)))
 	})
 	cptr_nox_xxx_mobActionReturnToHome_544920 = ccall.Register("nox_xxx_mobActionReturnToHome_544920", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_mobActionReturnToHome_544920(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_mobActionReturnToHome_544920((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_mobActionRoam_5457E0 = ccall.Register("nox_xxx_mobActionRoam_5457E0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt8(nox_xxx_mobActionRoam_5457E0((*int32)(a.Ptr(0))))
@@ -2020,10 +2026,10 @@ func init() {
 		return ccall.RetInt32(nox_xxx_pickupSpellbook_4F3C60(a.Int32(0), a.Int32(1), a.Int32(2)))
 	})
 	cptr_nox_xxx_pickupTrap_4F3510 = ccall.Register("nox_xxx_pickupTrap_4F3510", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_pickupTrap_4F3510(a.Int32(0), a.Int32(1), a.Int32(2)))
+		return ccall.RetInt32(nox_xxx_pickupTrap_4F3510(a.Int32(0), (*nox_object_t)(a.Ptr(1)), a.Int32(2)))
 	})
 	cptr_nox_xxx_pickupTreasure_4F3580 = ccall.Register("nox_xxx_pickupTreasure_4F3580", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_pickupTreasure_4F3580(a.Int32(0), a.Int32(1), a.Int32(2)))
+		return ccall.RetInt32(nox_xxx_pickupTreasure_4F3580(a.Int32(0), (*nox_object_t)(a.Ptr(1)), a.Int32(2)))
 	})
 	cptr_nox_xxx_pickupUse_4F34D0 = ccall.Register("nox_xxx_pickupUse_4F34D0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_pickupUse_4F34D0(a.Int32(0), a.Int32(1), a.Int32(2)))
@@ -2042,7 +2048,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_poisonEffect_4E0850 = ccall.Register("nox_xxx_poisonEffect_4E0850", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_poisonEffect_4E0850(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3))
+		nox_xxx_poisonEffect_4E0850((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), (*server.Object)(a.Ptr(2)), a.Int32(3))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_quickBarDrawFn_45FBD0 = ccall.Register("nox_xxx_quickBarDrawFn_45FBD0", func(a *ccall.Args) ccall.Ret {
@@ -2067,19 +2073,19 @@ func init() {
 		return ccall.RetInt32(nox_xxx_quickbarDrawFn_460000())
 	})
 	cptr_nox_xxx_quickbarDraw_45FAC0 = ccall.Register("nox_xxx_quickbarDraw_45FAC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_quickbarDraw_45FAC0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_quickbarDraw_45FAC0((*nox_window)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_quickbarTrapButtonProc_45F7A0 = ccall.Register("nox_xxx_quickbarTrapButtonProc_45F7A0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_quickbarTrapButtonProc_45F7A0((*uint32)(a.Ptr(0)), a.Uint32(1), a.Uint32(2)))
 	})
 	cptr_nox_xxx_quickbarTrapProc_45FB90 = ccall.Register("nox_xxx_quickbarTrapProc_45FB90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_quickbarTrapProc_45FB90(a.Int32(0), a.Uint32(1), a.Int32(2), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_quickbarTrapProc_45FB90((*nox_window)(a.Ptr(0)), a.Uint32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_nox_xxx_quickbarTrapUpDownDraw_45F6F0 = ccall.Register("nox_xxx_quickbarTrapUpDownDraw_45F6F0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_quickbarTrapUpDownDraw_45F6F0((*uint32)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_quickbarTrapUpDownProc_45F630 = ccall.Register("nox_xxx_quickbarTrapUpDownProc_45F630", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_quickbarTrapUpDownProc_45F630(a.Int32(0), a.Uint32(1)))
+		return ccall.RetInt32(nox_xxx_quickbarTrapUpDownProc_45F630((*nox_window)(a.Ptr(0)), a.Uint32(1)))
 	})
 	cptr_nox_xxx_quickbar_45F8D0 = ccall.Register("nox_xxx_quickbar_45F8D0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_quickbar_45F8D0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
@@ -2092,14 +2098,14 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_recoilEffect_4E0640 = ccall.Register("nox_xxx_recoilEffect_4E0640", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_recoilEffect_4E0640(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3))
+		nox_xxx_recoilEffect_4E0640((*server.ModifierEff)(a.Ptr(0)), (*server.Object)(a.Ptr(1)), a.Int32(2), (*nox_object_t)(a.Ptr(3)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_sendMsgOblivionPickup_53A9C0 = ccall.Register("nox_xxx_sendMsgOblivionPickup_53A9C0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_sendMsgOblivionPickup_53A9C0(a.Int32(0), (*nox_object_t)(a.Ptr(1)), a.Int32(2), a.Int32(3)))
 	})
 	cptr_nox_xxx_sentry_511020 = ccall.Register("nox_xxx_sentry_511020", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_sentry_511020(a.Int32(0), a.Int32(1))
+		nox_xxx_sentry_511020(a.Int32(0), (*sentryArgs)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_soundDefaultDamageSound_532E20 = ccall.Register("nox_xxx_soundDefaultDamageSound_532E20", func(a *ccall.Args) ccall.Ret {
@@ -2109,19 +2115,19 @@ func init() {
 		return ccall.RetInt(nox_xxx_soundPlayerDamageSound_5328B0((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_spellArachna_52DC80 = ccall.Register("nox_xxx_spellArachna_52DC80", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_spellArachna_52DC80(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4)))
+		return ccall.RetInt32(nox_xxx_spellArachna_52DC80(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*server.SpellAcceptArg)(a.Ptr(4))))
 	})
 	cptr_nox_xxx_spellBlink1_530380 = ccall.Register("nox_xxx_spellBlink1_530380", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_spellBlink1_530380((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_spellBlink1_530380((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_spellBlink2_530310 = ccall.Register("nox_xxx_spellBlink2_530310", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_spellBlink2_530310((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_spellBlink2_530310((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_spellCastCleansingFlame_52D5C0 = ccall.Register("nox_xxx_spellCastCleansingFlame_52D5C0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_spellCastCleansingFlame_52D5C0(a.Int32(0), (*nox_object_t)(a.Ptr(1)), (*nox_object_t)(a.Ptr(2)), (*nox_object_t)(a.Ptr(3)), a.Ptr(4), a.Int32(5)))
 	})
 	cptr_nox_xxx_spellCreateMoonglow_531A00 = ccall.Register("nox_xxx_spellCreateMoonglow_531A00", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_spellCreateMoonglow_531A00((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_spellCreateMoonglow_531A00((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_spellDrainMana_52E210 = ccall.Register("nox_xxx_spellDrainMana_52E210", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_spellDrainMana_52E210(a.Ptr(0)))
@@ -2141,7 +2147,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_spellTagCreature_530160 = ccall.Register("nox_xxx_spellTagCreature_530160", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_spellTagCreature_530160((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(nox_xxx_spellTagCreature_530160((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_spellTurnUndeadCreate_531310 = ccall.Register("nox_xxx_spellTurnUndeadCreate_531310", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_spellTurnUndeadCreate_531310((*uint32)(a.Ptr(0))))
@@ -2153,21 +2159,21 @@ func init() {
 		return ccall.RetInt32(nox_xxx_spellTurnUndeadUpdate_531410())
 	})
 	cptr_nox_xxx_spellWallCreate_4FFA90 = ccall.Register("nox_xxx_spellWallCreate_4FFA90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt(nox_xxx_spellWallCreate_4FFA90(a.Ptr(0)))
+		return ccall.RetInt(nox_xxx_spellWallCreate_4FFA90((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_spellWallDestroy_500080 = ccall.Register("nox_xxx_spellWallDestroy_500080", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_spellWallDestroy_500080(a.Ptr(0))
+		nox_xxx_spellWallDestroy_500080((*server.DurSpell)(a.Ptr(0)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_spellWallUpdate_500070 = ccall.Register("nox_xxx_spellWallUpdate_500070", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt(nox_xxx_spellWallUpdate_500070(a.Ptr(0)))
+		return ccall.RetInt(nox_xxx_spellWallUpdate_500070((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_spriteScanForShield_4B81E0 = ccall.Register("nox_xxx_spriteScanForShield_4B81E0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_spriteScanForShield_4B81E0(a.Int32(0), a.Int32(1))
+		nox_xxx_spriteScanForShield_4B81E0((*client.Drawable)(a.Ptr(0)), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_sprite_4CA540 = ccall.Register("nox_xxx_sprite_4CA540", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_sprite_4CA540((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_sprite_4CA540((*noxrender.Viewport)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_nox_xxx_strikeBomber_549BB0 = ccall.Register("nox_xxx_strikeBomber_549BB0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_strikeBomber_549BB0())
@@ -2203,25 +2209,25 @@ func init() {
 		return ccall.RetInt32(nox_xxx_strikeWasp_549980(a.Ptr(0)))
 	})
 	cptr_nox_xxx_stunEffect_4E04D0 = ccall.Register("nox_xxx_stunEffect_4E04D0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_stunEffect_4E04D0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3))
+		nox_xxx_stunEffect_4E04D0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_summonCancel_5011C0 = ccall.Register("nox_xxx_summonCancel_5011C0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_summonCancel_5011C0(a.Int32(0))
+		nox_xxx_summonCancel_5011C0((*summonCancel90)(a.Ptr(0)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_summonFinish_5010D0 = ccall.Register("nox_xxx_summonFinish_5010D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_summonFinish_5010D0(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_summonFinish_5010D0((*summonSpellData)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_summonStart_500DA0 = ccall.Register("nox_xxx_summonStart_500DA0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_summonStart_500DA0(a.Int32(0)))
 	})
 	cptr_nox_xxx_sympathyEffect_4E08E0 = ccall.Register("nox_xxx_sympathyEffect_4E08E0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_sympathyEffect_4E08E0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)))
+		nox_xxx_sympathyEffect_4E08E0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3), (*int32)(a.Ptr(4)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_tileDraw_4815E0 = ccall.Register("nox_xxx_tileDraw_4815E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(nox_xxx_tileDraw_4815E0((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt8(nox_xxx_tileDraw_4815E0((*int2)(a.Ptr(0)), (*nox_video_bag_image_t)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_toxicCloudPoison_53D9D0 = ccall.Register("nox_xxx_toxicCloudPoison_53D9D0", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_toxicCloudPoison_53D9D0(a.Int32(0), a.Int32(1))
@@ -2231,7 +2237,7 @@ func init() {
 		return ccall.RetPtr(unsafe.Pointer(nox_xxx_unitBoulderInit_4F0420((*uint32)(a.Ptr(0)))))
 	})
 	cptr_nox_xxx_unitInitGenerator_4F0590 = ccall.Register("nox_xxx_unitInitGenerator_4F0590", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_unitInitGenerator_4F0590(a.Int32(0)))
+		return ccall.RetInt32(nox_xxx_unitInitGenerator_4F0590((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_unitInitGold_4F04B0 = ccall.Register("nox_xxx_unitInitGold_4F04B0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_unitInitGold_4F04B0(a.Int32(0)))
@@ -2255,10 +2261,10 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_unitSparkInit_4F0390 = ccall.Register("nox_xxx_unitSparkInit_4F0390", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(nox_xxx_unitSparkInit_4F0390(a.Int32(0))))
+		return ccall.RetPtr(unsafe.Pointer(nox_xxx_unitSparkInit_4F0390((*server.Object)(a.Ptr(0)))))
 	})
 	cptr_nox_xxx_unitTriggerXfer_4F4E50 = ccall.Register("nox_xxx_unitTriggerXfer_4F4E50", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_unitTriggerXfer_4F4E50(a.Ptr(0)))
+		return ccall.RetInt32(nox_xxx_unitTriggerXfer_4F4E50((*server.Object)(a.Ptr(0))))
 	})
 	cptr_nox_xxx_unitUpdateMonster_50A5C0 = ccall.Register("nox_xxx_unitUpdateMonster_50A5C0", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_unitUpdateMonster_50A5C0((*nox_object_t)(a.Ptr(0)))
@@ -2272,44 +2278,44 @@ func init() {
 		return ccall.RetInt32(nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawCloud_4CE1D0 = ccall.Register("nox_xxx_updDrawCloud_4CE1D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawCloud_4CE1D0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawCloud_4CE1D0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawColorlight_4CE390 = ccall.Register("nox_xxx_updDrawColorlight_4CE390", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawColorlight_4CE390((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawColorlight_4CE390((*noxrender.Viewport)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_nox_xxx_updDrawDBallCharge_4CE0C0 = ccall.Register("nox_xxx_updDrawDBallCharge_4CE0C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawDBallCharge_4CE0C0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawDBallCharge_4CE0C0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawDBall_4CDF80 = ccall.Register("nox_xxx_updDrawDBall_4CDF80", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawDBall_4CDF80(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawDBall_4CDF80(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawFist_4CCDB0 = ccall.Register("nox_xxx_updDrawFist_4CCDB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawFist_4CCDB0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawFist_4CCDB0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawMagicMissile_4CD9E0 = ccall.Register("nox_xxx_updDrawMagicMissile_4CD9E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawMagicMissile_4CD9E0(a.Int32(0), (*uint32)(a.Ptr(1))))
+		return ccall.RetInt32(nox_xxx_updDrawMagicMissile_4CD9E0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawMagic_4CDD80 = ccall.Register("nox_xxx_updDrawMagic_4CDD80", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updDrawMagic_4CDD80(a.Int32(0), (*uint32)(a.Ptr(1)))
+		nox_xxx_updDrawMagic_4CDD80(a.Int32(0), (*client.Drawable)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_updDrawManabombCharge_4CCAC0 = ccall.Register("nox_xxx_updDrawManabombCharge_4CCAC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawManabombCharge_4CCAC0(a.Int32(0), (*uint32)(a.Ptr(1))))
+		return ccall.RetInt32(nox_xxx_updDrawManabombCharge_4CCAC0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawMonsterGen_4BC920 = ccall.Register("nox_xxx_updDrawMonsterGen_4BC920", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_updDrawMonsterGen_4BC920())
 	})
 	cptr_nox_xxx_updDrawSparkleTrail_4CDBF0 = ccall.Register("nox_xxx_updDrawSparkleTrail_4CDBF0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawSparkleTrail_4CDBF0(a.Int32(0), (*uint32)(a.Ptr(1))))
+		return ccall.RetInt32(nox_xxx_updDrawSparkleTrail_4CDBF0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawTeleportWake_4CD8D0 = ccall.Register("nox_xxx_updDrawTeleportWake_4CD8D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawTeleportWake_4CD8D0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawTeleportWake_4CD8D0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updDrawUndeadKiller_4CCCF0 = ccall.Register("nox_xxx_updDrawUndeadKiller_4CCCF0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_updDrawUndeadKiller_4CCCF0())
 	})
 	cptr_nox_xxx_updDrawVortexSource_4CC950 = ccall.Register("nox_xxx_updDrawVortexSource_4CC950", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_updDrawVortexSource_4CC950(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_updDrawVortexSource_4CC950(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_updateAntiSpellProj_53BB00 = ccall.Register("nox_xxx_updateAntiSpellProj_53BB00", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_updateAntiSpellProj_53BB00(a.Int32(0))
@@ -2445,7 +2451,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_updatePush_53B030 = ccall.Register("nox_xxx_updatePush_53B030", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_updatePush_53B030(a.Int32(0))
+		nox_xxx_updatePush_53B030((*server.Object)(a.Ptr(0)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_updateSelfDestruct_53CC90 = ccall.Register("nox_xxx_updateSelfDestruct_53CC90", func(a *ccall.Args) ccall.Ret {
@@ -2513,7 +2519,7 @@ func init() {
 		return ccall.RetInt(nox_xxx_useEnchant_53ED60((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_useFireWand_53F670 = ccall.Register("nox_xxx_useFireWand_53F670", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_useFireWand_53F670(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_useFireWand_53F670(a.Int32(0), (*server.Object)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_useLesserFireballStaff_53F290 = ccall.Register("nox_xxx_useLesserFireballStaff_53F290", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_useLesserFireballStaff_53F290(a.Int32(0), (*uint32)(a.Ptr(1))))
@@ -2528,7 +2534,7 @@ func init() {
 		return ccall.RetInt32(nox_xxx_useRead_53F7C0(a.Int32(0), a.Int32(1)))
 	})
 	cptr_nox_xxx_useShock_52C5A0 = ccall.Register("nox_xxx_useShock_52C5A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_useShock_52C5A0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)), a.Int32(5)))
+		return ccall.RetInt32(nox_xxx_useShock_52C5A0(a.Int32(0), a.Int32(1), a.Int32(2), (*server.Object)(a.Ptr(3)), (*int32)(a.Ptr(4)), a.Int32(5)))
 	})
 	cptr_nox_xxx_useSpellReward_53F9E0 = ccall.Register("nox_xxx_useSpellReward_53F9E0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_useSpellReward_53F9E0(a.Int32(0), a.Int32(1)))
@@ -2537,24 +2543,24 @@ func init() {
 		return ccall.RetInt32(nox_xxx_useWandCastSpell_53F4F0(a.Int32(0), (*uint32)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_vampirismEffect_4E07C0 = ccall.Register("nox_xxx_vampirismEffect_4E07C0", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_vampirismEffect_4E07C0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4)))
+		nox_xxx_vampirismEffect_4E07C0((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), (*nox_object_t)(a.Ptr(2)), (*server.Object)(a.Ptr(3)), (*int32)(a.Ptr(4)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_warcryStunMonsters_539B90 = ccall.Register("nox_xxx_warcryStunMonsters_539B90", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt16(nox_xxx_warcryStunMonsters_539B90(a.Int32(0), a.Int32(1)))
 	})
 	cptr_nox_xxx_waterBarrel_53CC30 = ccall.Register("nox_xxx_waterBarrel_53CC30", func(a *ccall.Args) ccall.Ret {
-		nox_xxx_waterBarrel_53CC30((*float32)(a.Ptr(0)), a.Int32(1))
+		nox_xxx_waterBarrel_53CC30((*float32)(a.Ptr(0)), (*types.Pointf)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_nox_xxx_windowAccessProc_454BA0 = ccall.Register("nox_xxx_windowAccessProc_454BA0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_windowAccessProc_454BA0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_windowAdvancedServProc_4BDDB0 = ccall.Register("nox_xxx_windowAdvancedServProc_4BDDB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_windowAdvancedServProc_4BDDB0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_windowAdvancedServProc_4BDDB0(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_windowMplayFilterProc_489E70 = ccall.Register("nox_xxx_windowMplayFilterProc_489E70", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_windowMplayFilterProc_489E70(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_windowMplayFilterProc_489E70(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_windowMultiplayerSub_439E70 = ccall.Register("nox_xxx_windowMultiplayerSub_439E70", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_windowMultiplayerSub_439E70(a.Int32(0), a.Uint32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
@@ -2563,16 +2569,16 @@ func init() {
 		return ccall.RetInt32(nox_xxx_windowOptionsProc_4ADF30(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_windowServerOptionsDrawProc_458500 = ccall.Register("nox_xxx_windowServerOptionsDrawProc_458500", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_windowServerOptionsDrawProc_458500((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_windowServerOptionsDrawProc_458500((*nox_window)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_nox_xxx_windowServerOptionsGeneralProc_4AD5D0 = ccall.Register("nox_xxx_windowServerOptionsGeneralProc_4AD5D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_windowServerOptionsGeneralProc_4AD5D0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_windowServerOptionsGeneralProc_4AD5D0(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_wndEditDrawNoImage_488160 = ccall.Register("nox_xxx_wndEditDrawNoImage_488160", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndEditDrawNoImage_488160(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_wndEditDrawNoImage_488160((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_wndEditDrawWithImage_488870 = ccall.Register("nox_xxx_wndEditDrawWithImage_488870", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndEditDrawWithImage_488870(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_wndEditDrawWithImage_488870((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_wndEditProcPre_488710 = ccall.Register("nox_xxx_wndEditProcPre_488710", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_wndEditProcPre_488710(a.Int32(0), a.Uint32(1), (*uint16)(a.Ptr(2)), a.Int32(3)))
@@ -2581,10 +2587,10 @@ func init() {
 		return ccall.RetInt32(nox_xxx_wndEditProc_487D70((*nox_window)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_nox_xxx_wndListboxDrawNoImage_4A3C50 = ccall.Register("nox_xxx_wndListboxDrawNoImage_4A3C50", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndListboxDrawNoImage_4A3C50((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_wndListboxDrawNoImage_4A3C50((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_wndListboxDrawWithImage_4A3FC0 = ccall.Register("nox_xxx_wndListboxDrawWithImage_4A3FC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndListboxDrawWithImage_4A3FC0((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_wndListboxDrawWithImage_4A3FC0((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_wndListboxProcPre_4A30D0 = ccall.Register("nox_xxx_wndListboxProcPre_4A30D0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_wndListboxProcPre_4A30D0((*nox_window)(a.Ptr(0)), a.Uint32(1), a.Uint32(2), a.Int32(3)))
@@ -2614,10 +2620,10 @@ func init() {
 		return ccall.RetInt32(nox_xxx_wndScrollBoxDraw_4B4BA0(a.Int32(0), a.Int32(1), a.Uint32(2), a.Int32(3)))
 	})
 	cptr_nox_xxx_wndScrollBoxDraw_4B5540 = ccall.Register("nox_xxx_wndScrollBoxDraw_4B5540", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndScrollBoxDraw_4B5540(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_wndScrollBoxDraw_4B5540(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_nox_xxx_wndScrollBoxDraw_4B5620 = ccall.Register("nox_xxx_wndScrollBoxDraw_4B5620", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndScrollBoxDraw_4B5620((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(nox_xxx_wndScrollBoxDraw_4B5620((*nox_window)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_nox_xxx_wndScrollBoxProc_4B5320 = ccall.Register("nox_xxx_wndScrollBoxProc_4B5320", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(nox_xxx_wndScrollBoxProc_4B5320(a.Int32(0), a.Uint32(1), a.Int32(2), a.Uint32(3)))
@@ -2626,10 +2632,10 @@ func init() {
 		return ccall.RetInt32(nox_xxx_wndSummonBigButtonProc_4C24B0(a.Int32(0), a.Int32(1), a.Uint32(2)))
 	})
 	cptr_nox_xxx_wndSummonProc_4C2B10 = ccall.Register("nox_xxx_wndSummonProc_4C2B10", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wndSummonProc_4C2B10((*uint32)(a.Ptr(0)), a.Uint32(1), a.Uint32(2)))
+		return ccall.RetInt32(nox_xxx_wndSummonProc_4C2B10((*nox_window)(a.Ptr(0)), a.Uint32(1), a.Uint32(2)))
 	})
 	cptr_nox_xxx_wnd_49C760 = ccall.Register("nox_xxx_wnd_49C760", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(nox_xxx_wnd_49C760(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(nox_xxx_wnd_49C760(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_nox_xxx_zombieBurnDeleteCheck_544CA0 = ccall.Register("nox_xxx_zombieBurnDeleteCheck_544CA0", func(a *ccall.Args) ccall.Ret {
 		nox_xxx_zombieBurnDeleteCheck_544CA0((*uint32)(a.Ptr(0)))
@@ -2705,16 +2711,16 @@ func init() {
 		return ccall.RetInt32(sub_438C80(a.Int32(0), a.Int32(1)))
 	})
 	cptr_sub_438E30 = ccall.Register("sub_438E30", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_438E30((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_438E30((*nox_window)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_sub_438EF0 = ccall.Register("sub_438EF0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_438EF0((*uint32)(a.Ptr(0)), a.Int32(1), a.Uint32(2), a.Int32(3)))
 	})
 	cptr_sub_439050 = ccall.Register("sub_439050", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_439050(a.Int32(0), a.Uint32(1), (*int32)(a.Ptr(2)), a.Uint32(3)))
+		return ccall.RetInt32(sub_439050((*nox_window)(a.Ptr(0)), a.Uint32(1), (*int32)(a.Ptr(2)), a.Uint32(3)))
 	})
 	cptr_sub_439D00 = ccall.Register("sub_439D00", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_439D00((*int32)(a.Ptr(0)), a.Int32(1), a.Uint32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_439D00((*nox_window)(a.Ptr(0)), a.Int32(1), a.Uint32(2), a.Int32(3)))
 	})
 	cptr_sub_43B490 = ccall.Register("sub_43B490", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_43B490())
@@ -2753,7 +2759,7 @@ func init() {
 		return ccall.RetInt(sub_43EFD0(a.Ptr(0)))
 	})
 	cptr_sub_43F010 = ccall.Register("sub_43F010", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt(sub_43F010(a.Ptr(0)))
+		return ccall.RetInt(sub_43F010((*AudioVoice)(a.Ptr(0))))
 	})
 	cptr_sub_43F030 = ccall.Register("sub_43F030", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(sub_43F030(a.Int(0)))
@@ -2782,22 +2788,22 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_sub_44E6F0 = ccall.Register("sub_44E6F0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_44E6F0((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_44E6F0((*uint32)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_sub_44E8D0 = ccall.Register("sub_44E8D0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_44E8D0())
 	})
 	cptr_sub_4526D0 = ccall.Register("sub_4526D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4526D0(a.Int32(0)))
+		return ccall.RetInt32(sub_4526D0((*nox_audio_voice_t)(a.Ptr(0))))
 	})
 	cptr_sub_4526F0 = ccall.Register("sub_4526F0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4526F0(a.Int32(0)))
+		return ccall.RetInt32(sub_4526F0((*soundHolder139)(a.Ptr(0))))
 	})
 	cptr_sub_452770 = ccall.Register("sub_452770", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_452770((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_452770((*nox_audio_voice_t)(a.Ptr(0))))
 	})
 	cptr_sub_453350 = ccall.Register("sub_453350", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_453350(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_453350(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4533D0 = ccall.Register("sub_4533D0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4533D0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
@@ -2806,7 +2812,7 @@ func init() {
 		return ccall.RetInt8(sub_453750())
 	})
 	cptr_sub_453B80 = ccall.Register("sub_453B80", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_453B80(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_453B80(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_453C00 = ccall.Register("sub_453C00", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_453C00(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
@@ -2815,46 +2821,46 @@ func init() {
 		return ccall.RetInt8(sub_454120())
 	})
 	cptr_sub_454A90 = ccall.Register("sub_454A90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_454A90(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_454A90(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_455CD0 = ccall.Register("sub_455CD0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_455CD0((*uint8)(a.Ptr(0)), (*uint32)(a.Ptr(1))))
+		return ccall.RetInt32(sub_455CD0((*uint8)(a.Ptr(0)), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4560D0 = ccall.Register("sub_4560D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4560D0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4560D0(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_456640 = ccall.Register("sub_456640", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_456640(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_456640(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4567C0 = ccall.Register("sub_4567C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4567C0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_4567C0(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_459150 = ccall.Register("sub_459150", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt8(sub_459150())
 	})
 	cptr_sub_45D7D0 = ccall.Register("sub_45D7D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_45D7D0((*int32)(a.Ptr(0)), (*int32)(a.Ptr(1))))
+		return ccall.RetInt32(sub_45D7D0((*int2)(a.Ptr(0)), (*int2)(a.Ptr(1))))
 	})
 	cptr_sub_45EF40 = ccall.Register("sub_45EF40", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_45EF40())
 	})
 	cptr_sub_45F480 = ccall.Register("sub_45F480", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_45F480(a.Int32(0)))
+		return ccall.RetInt32(sub_45F480((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_45F520 = ccall.Register("sub_45F520", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_45F520(a.Int32(0), a.Uint32(1)))
+		return ccall.RetInt32(sub_45F520((*nox_window)(a.Ptr(0)), a.Uint32(1)))
 	})
 	cptr_sub_45F5D0 = ccall.Register("sub_45F5D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_45F5D0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_45F5D0((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_45F8F0 = ccall.Register("sub_45F8F0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_45F8F0())
 	})
 	cptr_sub_45F9B0 = ccall.Register("sub_45F9B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_45F9B0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_45F9B0((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_4625D0 = ccall.Register("sub_4625D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4625D0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_4625D0((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_464770 = ccall.Register("sub_464770", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_464770(a.Int32(0), a.Int32(1), a.Uint32(2)))
@@ -2863,7 +2869,7 @@ func init() {
 		return ccall.RetInt32(sub_464BD0(a.Int32(0), a.Int32(1), a.Uint32(2)))
 	})
 	cptr_sub_465CD0 = ccall.Register("sub_465CD0", func(a *ccall.Args) ccall.Ret {
-		sub_465CD0((*uint32)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3))
+		sub_465CD0((*int2)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3))
 		return ccall.RetVoid()
 	})
 	cptr_sub_466160 = ccall.Register("sub_466160", func(a *ccall.Args) ccall.Ret {
@@ -2873,7 +2879,7 @@ func init() {
 		return ccall.RetInt32(sub_4661D0())
 	})
 	cptr_sub_466220 = ccall.Register("sub_466220", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_466220(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_466220(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_466550 = ccall.Register("sub_466550", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_466550(a.Int32(0), a.Uint32(1)))
@@ -2891,13 +2897,13 @@ func init() {
 		return ccall.RetInt32(sub_466E20((*uint32)(a.Ptr(0))))
 	})
 	cptr_sub_466F50 = ccall.Register("sub_466F50", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_466F50((*uint32)(a.Ptr(0)), (*int32)(a.Ptr(1))))
+		return ccall.RetInt32(sub_466F50((*nox_window)(a.Ptr(0)), (*int32)(a.Ptr(1))))
 	})
 	cptr_sub_46A5D0 = ccall.Register("sub_46A5D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_46A5D0((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_46A5D0((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_sub_46A7E0 = ccall.Register("sub_46A7E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_46A7E0((*uint32)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_46A7E0((*nox_window)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_46A820 = ccall.Register("sub_46A820", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_46A820(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
@@ -2918,16 +2924,16 @@ func init() {
 		return ccall.RetInt32(sub_4710B0())
 	})
 	cptr_sub_471250 = ccall.Register("sub_471250", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_471250((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_471250((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_471450 = ccall.Register("sub_471450", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_471450((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_471450((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_476E90 = ccall.Register("sub_476E90", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_476E90())
 	})
 	cptr_sub_478480 = ccall.Register("sub_478480", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_478480(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_478480(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_478650 = ccall.Register("sub_478650", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_478650(a.Int32(0), a.Int32(1), a.Uint32(2)))
@@ -2960,10 +2966,10 @@ func init() {
 		return ccall.RetInt32(sub_479BE0((*uint32)(a.Ptr(0)), a.Int32(1), a.Uint32(2), a.Int32(3)))
 	})
 	cptr_sub_479C40 = ccall.Register("sub_479C40", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_479C40((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_479C40((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_sub_479CB0 = ccall.Register("sub_479CB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_479CB0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_479CB0(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_479D00 = ccall.Register("sub_479D00", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_479D00())
@@ -2978,25 +2984,25 @@ func init() {
 		return ccall.RetPtr(unsafe.Pointer(sub_480250((*uint8)(a.Ptr(0)), (*uint16)(a.Ptr(1)))))
 	})
 	cptr_sub_481770 = ccall.Register("sub_481770", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(sub_481770((*uint32)(a.Ptr(0)), a.Int32(1), a.Uint16(2))))
+		return ccall.RetPtr(unsafe.Pointer(sub_481770((*int2)(a.Ptr(0)), a.Int32(1), a.Uint16(2))))
 	})
 	cptr_sub_4873C0 = ccall.Register("sub_4873C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4873C0(a.Int32(0)))
+		return ccall.RetInt32(sub_4873C0((*nox_audio_channel_t)(a.Ptr(0))))
 	})
 	cptr_sub_48C9F0 = ccall.Register("sub_48C9F0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_48C9F0((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_48C9F0((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_49B420 = ccall.Register("sub_49B420", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_49B420(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_49B420(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_49CA60 = ccall.Register("sub_49CA60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_49CA60(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_49CA60(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4A18E0 = ccall.Register("sub_4A18E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt(sub_4A18E0(a.Ptr(0), a.Int(1), a.Int(2), a.Int(3)))
+		return ccall.RetInt(sub_4A18E0((*gui.Window)(a.Ptr(0)), a.Int(1), a.Int(2), a.Int(3)))
 	})
 	cptr_sub_4A22A0 = ccall.Register("sub_4A22A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4A22A0(a.Int32(0), (*int32)(a.Ptr(1))))
+		return ccall.RetInt32(sub_4A22A0((*nox_window)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_sub_4A4970 = ccall.Register("sub_4A4970", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4A4970())
@@ -3008,7 +3014,7 @@ func init() {
 		return ccall.RetInt32(sub_4A49D0(a.Int32(0), a.Int32(1)))
 	})
 	cptr_sub_4A4A20 = ccall.Register("sub_4A4A20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4A4A20(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_4A4A20(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4A50A0 = ccall.Register("sub_4A50A0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt(sub_4A50A0())
@@ -3026,13 +3032,13 @@ func init() {
 		return ccall.RetInt32(sub_4A6D20(a.Int32(0), a.Int32(1)))
 	})
 	cptr_sub_4A6DC0 = ccall.Register("sub_4A6DC0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4A6DC0((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_4A6DC0((*nox_window)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_sub_4A7270 = ccall.Register("sub_4A7270", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4A7270(a.Int32(0), a.Int32(1), a.Uint32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_4A7270((*nox_window)(a.Ptr(0)), a.Int32(1), a.Uint32(2), a.Int32(3)))
 	})
 	cptr_sub_4A7330 = ccall.Register("sub_4A7330", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4A7330(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Uint32(3)))
+		return ccall.RetInt32(sub_4A7330(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Uint32(3)))
 	})
 	cptr_sub_4A7A80 = ccall.Register("sub_4A7A80", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4A7A80((*int8)(a.Ptr(0))))
@@ -3083,10 +3089,10 @@ func init() {
 		return ccall.RetInt32(sub_4AB0C0())
 	})
 	cptr_sub_4AB340 = ccall.Register("sub_4AB340", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4AB340(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_4AB340((*nox_window)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_4AB390 = ccall.Register("sub_4AB390", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4AB390(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_4AB390(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4AB420 = ccall.Register("sub_4AB420", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4AB420((*int32)(a.Ptr(0))))
@@ -3104,13 +3110,13 @@ func init() {
 		return ccall.RetInt32(sub_4B5010(a.Int32(0), a.Uint32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_4B51E0 = ccall.Register("sub_4B51E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4B51E0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4B51E0(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4B52C0 = ccall.Register("sub_4B52C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4B52C0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4B52C0(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4BA8B0 = ccall.Register("sub_4BA8B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(sub_4BA8B0((*int32)(a.Ptr(0)), (*int32)(a.Ptr(1)), (*int32)(a.Ptr(2))))
+		return ccall.RetInt8(sub_4BA8B0((*int2)(a.Ptr(0)), (*int2)(a.Ptr(1)), (*int32)(a.Ptr(2))))
 	})
 	cptr_sub_4BD8C0 = ccall.Register("sub_4BD8C0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4BD8C0(a.Int32(0)))
@@ -3131,22 +3137,22 @@ func init() {
 		return ccall.RetInt32(sub_4BE330(a.Int32(0), a.Uint32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4BFCD0 = ccall.Register("sub_4BFCD0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4BFCD0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_4BFCD0(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4BFDD0 = ccall.Register("sub_4BFDD0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4BFDD0((*uint32)(a.Ptr(0)), a.Int32(1), a.Uint32(2)))
 	})
 	cptr_sub_4C0030 = ccall.Register("sub_4C0030", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4C0030(a.Int32(0)))
+		return ccall.RetInt32(sub_4C0030((*nox_window)(a.Ptr(0))))
 	})
 	cptr_sub_4C01C0 = ccall.Register("sub_4C01C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4C01C0(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_4C01C0(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4C0630 = ccall.Register("sub_4C0630", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4C0630(a.Int32(0), a.Uint32(1), a.Uint32(2)))
 	})
 	cptr_sub_4C0C90 = ccall.Register("sub_4C0C90", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4C0C90(a.Int32(0), a.Int32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
+		return ccall.RetInt32(sub_4C0C90(a.Int32(0), a.Int32(1), (*nox_window)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4C0D00 = ccall.Register("sub_4C0D00", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4C0D00())
@@ -3158,7 +3164,7 @@ func init() {
 		return ccall.RetInt32(sub_4C24A0())
 	})
 	cptr_sub_4C26F0 = ccall.Register("sub_4C26F0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt(sub_4C26F0(a.Ptr(0)))
+		return ccall.RetInt(sub_4C26F0((*gui.Window)(a.Ptr(0))))
 	})
 	cptr_sub_4C27F0 = ccall.Register("sub_4C27F0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4C27F0((*uint32)(a.Ptr(0))))
@@ -3170,7 +3176,7 @@ func init() {
 		return ccall.RetInt32(sub_4C2BE0())
 	})
 	cptr_sub_4C2C20 = ccall.Register("sub_4C2C20", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4C2C20((*uint32)(a.Ptr(0)), a.Int32(1), a.Uint32(2)))
+		return ccall.RetInt32(sub_4C2C20((*nox_window)(a.Ptr(0)), a.Int32(1), a.Uint32(2)))
 	})
 	cptr_sub_4C2CE0 = ccall.Register("sub_4C2CE0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4C2CE0())
@@ -3185,7 +3191,7 @@ func init() {
 		return ccall.RetInt(sub_4C3A90(a.Int(0), a.Int(1), (*int32)(a.Ptr(2)), a.Int(3)))
 	})
 	cptr_sub_4C3CD0 = ccall.Register("sub_4C3CD0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4C3CD0(a.Int32(0), a.Uint32(1), a.Int32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_4C3CD0((*nox_window)(a.Ptr(0)), a.Uint32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_4C3EB0 = ccall.Register("sub_4C3EB0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4C3EB0(a.Int32(0), a.Int32(1), a.Uint32(2), a.Int32(3)))
@@ -3200,10 +3206,10 @@ func init() {
 		return ccall.RetInt32(sub_4CAF80(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_4CAFF0 = ccall.Register("sub_4CAFF0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CAFF0((*uint32)(a.Ptr(0)), (*uint32)(a.Ptr(1))))
+		return ccall.RetInt32(sub_4CAFF0((*uint32)(a.Ptr(0)), (*nox_window_data)(a.Ptr(1))))
 	})
 	cptr_sub_4CB1A0 = ccall.Register("sub_4CB1A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CB1A0((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_4CB1A0((*uint32)(a.Ptr(0)), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4CB880 = ccall.Register("sub_4CB880", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4CB880())
@@ -3218,7 +3224,7 @@ func init() {
 		return ccall.RetInt(sub_4CBE70(a.Int(0), a.Int(1), (*int32)(a.Ptr(2)), a.Int(3)))
 	})
 	cptr_sub_4CBF60 = ccall.Register("sub_4CBF60", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CBF60(a.Int32(0), a.Uint32(1), a.Int32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_4CBF60((*nox_window)(a.Ptr(0)), a.Uint32(1), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_4CC140 = ccall.Register("sub_4CC140", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4CC140((*uint32)(a.Ptr(0)), a.Uint32(1), a.Uint32(2), a.Int32(3)))
@@ -3227,7 +3233,7 @@ func init() {
 		return ccall.RetInt32(sub_4CC170(a.Int32(0), a.Int32(1), (*int8)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_4CCD00 = ccall.Register("sub_4CCD00", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CCD00(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4CCD00(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_sub_4CCE70 = ccall.Register("sub_4CCE70", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4CCE70(a.Int32(0), (*uint32)(a.Ptr(1))))
@@ -3245,25 +3251,25 @@ func init() {
 		return ccall.RetInt32(sub_4CD120(a.Int32(0), (*uint32)(a.Ptr(1))))
 	})
 	cptr_sub_4CD400 = ccall.Register("sub_4CD400", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CD400((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_4CD400((*noxrender.Viewport)(a.Ptr(0)), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_sub_4CD450 = ccall.Register("sub_4CD450", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CD450((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_4CD450((*noxrender.Viewport)(a.Ptr(0)), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_sub_4CD690 = ccall.Register("sub_4CD690", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CD690((*uint32)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_4CD690((*noxrender.Viewport)(a.Ptr(0)), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_sub_4CE0A0 = ccall.Register("sub_4CE0A0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CE0A0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4CE0A0(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_sub_4CE340 = ccall.Register("sub_4CE340", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4CE340(a.Int32(0), a.Int32(1)))
 	})
 	cptr_sub_4CE360 = ccall.Register("sub_4CE360", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CE360(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4CE360(a.Int32(0), (*client.Drawable)(a.Ptr(1))))
 	})
 	cptr_sub_4CEED0 = ccall.Register("sub_4CEED0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4CEED0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4CEED0(a.Int32(0), (*gui.WindowData)(a.Ptr(1))))
 	})
 	cptr_sub_4CF060 = ccall.Register("sub_4CF060", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4CF060(a.Int32(0), a.Uint32(1), (*int32)(a.Ptr(2)), a.Int32(3)))
@@ -3297,10 +3303,10 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_sub_4E0370 = ccall.Register("sub_4E0370", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(sub_4E0370(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*float32)(a.Ptr(5)))))
+		return ccall.RetPtr(unsafe.Pointer(sub_4E0370((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*float32)(a.Ptr(5)))))
 	})
 	cptr_sub_4E0380 = ccall.Register("sub_4E0380", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(sub_4E0380(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*float32)(a.Ptr(5)))))
+		return ccall.RetPtr(unsafe.Pointer(sub_4E0380((*server.ModifierEff)(a.Ptr(0)), a.Int32(1), a.Int32(2), a.Int32(3), a.Int32(4), (*float32)(a.Ptr(5)))))
 	})
 	cptr_sub_4E14A0 = ccall.Register("sub_4E14A0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4E14A0())
@@ -3333,15 +3339,15 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_sub_4EAAD0 = ccall.Register("sub_4EAAD0", func(a *ccall.Args) ccall.Ret {
-		sub_4EAAD0(a.Int32(0), a.Int32(1))
+		sub_4EAAD0(a.Int32(0), (*server.Object)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_sub_4EACA0 = ccall.Register("sub_4EACA0", func(a *ccall.Args) ccall.Ret {
-		sub_4EACA0(a.Int32(0), a.Int32(1))
+		sub_4EACA0((*server.Object)(a.Ptr(0)), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_sub_4EB340 = ccall.Register("sub_4EB340", func(a *ccall.Args) ccall.Ret {
-		sub_4EB340((*float32)(a.Ptr(0)), a.Int32(1))
+		sub_4EB340((*float32)(a.Ptr(0)), (*types.Pointf)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_sub_4EBB50 = ccall.Register("sub_4EBB50", func(a *ccall.Args) ccall.Ret {
@@ -3352,36 +3358,36 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_sub_4EDDE0 = ccall.Register("sub_4EDDE0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4EDDE0(a.Int32(0), (*uint32)(a.Ptr(1)), (*int32)(a.Ptr(2))))
+		return ccall.RetInt32(sub_4EDDE0((*nox_object_t)(a.Ptr(0)), (*nox_object_t)(a.Ptr(1)), (*float2)(a.Ptr(2))))
 	})
 	cptr_sub_4F0450 = ccall.Register("sub_4F0450", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4F0450(a.Int32(0)))
+		return ccall.RetInt32(sub_4F0450((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_4F0490 = ccall.Register("sub_4F0490", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4F0490(a.Int32(0)))
+		return ccall.RetInt32(sub_4F0490((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_4F3400 = ccall.Register("sub_4F3400", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_4F3400(a.Int32(0), a.Int32(1), a.Int32(2)))
 	})
 	cptr_sub_4F3DD0 = ccall.Register("sub_4F3DD0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_4F3DD0(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_4F3DD0(a.Int32(0), (*nox_object_t)(a.Ptr(1))))
 	})
 	cptr_sub_50DFB0 = ccall.Register("sub_50DFB0", func(a *ccall.Args) ccall.Ret {
-		sub_50DFB0((*float32)(a.Ptr(0)), a.Int32(1))
+		sub_50DFB0((*float32)(a.Ptr(0)), (*server.Object)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_sub_515C80 = ccall.Register("sub_515C80", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_515C80(a.Int32(0), (*uint8)(a.Ptr(1))))
 	})
 	cptr_sub_5180B0 = ccall.Register("sub_5180B0", func(a *ccall.Args) ccall.Ret {
-		sub_5180B0(a.Int32(0), a.Int32(1))
+		sub_5180B0(a.Int32(0), (*radiusArgs)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_sub_51B860 = ccall.Register("sub_51B860", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(sub_51B860(a.Int32(0)))
+		return ccall.RetInt8(sub_51B860((*nox_object_t)(a.Ptr(0))))
 	})
 	cptr_sub_52BEB0 = ccall.Register("sub_52BEB0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_52BEB0(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3)))
+		return ccall.RetInt32(sub_52BEB0(a.Int32(0), a.Int32(1), (*nox_object_t)(a.Ptr(2)), a.Int32(3)))
 	})
 	cptr_sub_52BF50 = ccall.Register("sub_52BF50", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_52BF50(a.Int32(0), a.Int32(1), a.Int32(2), a.Int32(3), (*int32)(a.Ptr(4))))
@@ -3407,7 +3413,7 @@ func init() {
 		return ccall.RetVoid()
 	})
 	cptr_sub_52EF30 = ccall.Register("sub_52EF30", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_52EF30(a.Int32(0)))
+		return ccall.RetInt32(sub_52EF30((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_52EFD0 = ccall.Register("sub_52EFD0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_52EFD0(a.Int32(0)))
@@ -3425,71 +3431,71 @@ func init() {
 		return ccall.RetInt32(sub_52F460(a.Ptr(0)))
 	})
 	cptr_sub_52F650 = ccall.Register("sub_52F650", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_52F650(a.Int32(0)))
+		return ccall.RetInt32(sub_52F650((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_52F670 = ccall.Register("sub_52F670", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_52F670(a.Int32(0)))
+		return ccall.RetInt32(sub_52F670((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530100 = ccall.Register("sub_530100", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(sub_530100((*uint32)(a.Ptr(0))))
+		return ccall.RetInt8(sub_530100((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530250 = ccall.Register("sub_530250", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetUint32(sub_530250(a.Int32(0)))
+		return ccall.RetUint32(sub_530250((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530270 = ccall.Register("sub_530270", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_530270(a.Int32(0)))
+		return ccall.RetInt32(sub_530270((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_5305D0 = ccall.Register("sub_5305D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_5305D0((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_5305D0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530650 = ccall.Register("sub_530650", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_530650((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_530650((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530880 = ccall.Register("sub_530880", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_530880((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_530880((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530A30_spell_execdur = ccall.Register("sub_530A30_spell_execdur", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_530A30_spell_execdur(a.Int32(0)))
 	})
 	cptr_sub_530CA0 = ccall.Register("sub_530CA0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_530CA0(a.Int32(0)))
+		return ccall.RetInt32(sub_530CA0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_530D30 = ccall.Register("sub_530D30", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_530D30((*int32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_530D30((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_531290 = ccall.Register("sub_531290", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_531290(a.Int32(0)))
 	})
 	cptr_sub_531490 = ccall.Register("sub_531490", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_531490((*uint32)(a.Ptr(0))))
+		return ccall.RetInt32(sub_531490((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_5314F0 = ccall.Register("sub_5314F0", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_5314F0(a.Int32(0)))
 	})
 	cptr_sub_531560 = ccall.Register("sub_531560", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_531560(a.Int32(0)))
+		return ccall.RetInt32(sub_531560((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_531920 = ccall.Register("sub_531920", func(a *ccall.Args) ccall.Ret {
 		sub_531920(a.Int32(0), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_sub_5319E0 = ccall.Register("sub_5319E0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_5319E0(a.Int32(0)))
+		return ccall.RetInt32(sub_5319E0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_531AF0 = ccall.Register("sub_531AF0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_531AF0(a.Int32(0)))
+		return ccall.RetInt32(sub_531AF0((*server.DurSpell)(a.Ptr(0))))
 	})
 	cptr_sub_531E90 = ccall.Register("sub_531E90", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_531E90(a.Int32(0)))
 	})
 	cptr_sub_532040 = ccall.Register("sub_532040", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_532040(a.Int32(0), a.Int32(1)))
+		return ccall.RetInt32(sub_532040(a.Int32(0), (*server.MonsterUpdateData)(a.Ptr(1))))
 	})
 	cptr_sub_532110 = ccall.Register("sub_532110", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt8(sub_532110(a.Int32(0)))
 	})
 	cptr_sub_532390 = ccall.Register("sub_532390", func(a *ccall.Args) ccall.Ret {
-		sub_532390(a.Int32(0), a.Int32(1))
+		sub_532390(a.Int32(0), (*server.Object)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_sub_532540 = ccall.Register("sub_532540", func(a *ccall.Args) ccall.Ret {
@@ -3515,7 +3521,7 @@ func init() {
 		return ccall.RetInt32(sub_536580((*int8)(a.Ptr(0)), a.Int32(1)))
 	})
 	cptr_sub_5365B0 = ccall.Register("sub_5365B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_5365B0((*int8)(a.Ptr(0)), a.Int32(1)))
+		return ccall.RetInt32(sub_5365B0((*int8)(a.Ptr(0)), (*server.TriggerUpdateData)(a.Ptr(1))))
 	})
 	cptr_sub_536600 = ccall.Register("sub_536600", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_536600((*int8)(a.Ptr(0)), a.Int32(1)))
@@ -3550,7 +3556,7 @@ func init() {
 		return ccall.RetInt32(sub_53A720(a.Int32(0), (*nox_object_t)(a.Ptr(1)), a.Int32(2), a.Int32(3)))
 	})
 	cptr_sub_53B300 = ccall.Register("sub_53B300", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt8(sub_53B300(a.Int32(0)))
+		return ccall.RetInt8(sub_53B300((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_53BD10 = ccall.Register("sub_53BD10", func(a *ccall.Args) ccall.Ret {
 		sub_53BD10(a.Int32(0), a.Int32(1))
@@ -3575,16 +3581,16 @@ func init() {
 		return ccall.RetInt32(sub_53F930(a.Int32(0), a.Int32(1)))
 	})
 	cptr_sub_544740 = ccall.Register("sub_544740", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_544740(a.Int32(0)))
+		return ccall.RetInt32(sub_544740((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_544750 = ccall.Register("sub_544750", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_544750(a.Int32(0)))
+		return ccall.RetInt32(sub_544750((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_544930 = ccall.Register("sub_544930", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_544930(a.Int32(0)))
+		return ccall.RetInt32(sub_544930((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_544940 = ccall.Register("sub_544940", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_544940(a.Int32(0)))
+		return ccall.RetInt32(sub_544940((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_544950 = ccall.Register("sub_544950", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt8(sub_544950(a.Int32(0)))
@@ -3609,26 +3615,26 @@ func init() {
 		return ccall.RetInt8(sub_5453E0(a.Int32(0)))
 	})
 	cptr_sub_5456B0 = ccall.Register("sub_5456B0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_5456B0(a.Int32(0)))
+		return ccall.RetInt32(sub_5456B0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_5456C0 = ccall.Register("sub_5456C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_5456C0(a.Int32(0)))
+		return ccall.RetInt32(sub_5456C0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_5456D0 = ccall.Register("sub_5456D0", func(a *ccall.Args) ccall.Ret {
 		sub_5456D0(a.Int32(0))
 		return ccall.RetVoid()
 	})
 	cptr_sub_545790 = ccall.Register("sub_545790", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetUint32(uint32(sub_545790(a.Int32(0))))
+		return ccall.RetUint32(uint32(sub_545790((*server.Object)(a.Ptr(0)))))
 	})
 	cptr_sub_5457C0 = ccall.Register("sub_5457C0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_5457C0(a.Int32(0)))
+		return ccall.RetInt32(sub_5457C0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_546410 = ccall.Register("sub_546410", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_546410(a.Int32(0)))
+		return ccall.RetInt32(sub_546410((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_546420 = ccall.Register("sub_546420", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_546420(a.Int32(0)))
+		return ccall.RetInt32(sub_546420((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_548220 = ccall.Register("sub_548220", func(a *ccall.Args) ccall.Ret {
 		sub_548220((*int32)(a.Ptr(0)), (*float32)(a.Ptr(1)))
@@ -3649,7 +3655,7 @@ func init() {
 		return ccall.RetInt32(sub_549E00(a.Int32(0)))
 	})
 	cptr_sub_549E70 = ccall.Register("sub_549E70", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_549E70(a.Int32(0)))
+		return ccall.RetInt32(sub_549E70((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_549E90 = ccall.Register("sub_549E90", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_549E90(a.Int32(0)))
@@ -3658,7 +3664,7 @@ func init() {
 		return ccall.RetInt32(sub_549FA0(a.Int32(0)))
 	})
 	cptr_sub_54A250 = ccall.Register("sub_54A250", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_54A250(a.Int32(0)))
+		return ccall.RetInt32(sub_54A250((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_54A310 = ccall.Register("sub_54A310", func(a *ccall.Args) ccall.Ret {
 		return ccall.RetInt32(sub_54A310(a.Int32(0)))
@@ -3667,29 +3673,29 @@ func init() {
 		return ccall.RetInt32(sub_54A750(a.Int32(0)))
 	})
 	cptr_sub_54A7D0 = ccall.Register("sub_54A7D0", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_54A7D0(a.Int32(0)))
+		return ccall.RetInt32(sub_54A7D0((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_54A850 = ccall.Register("sub_54A850", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_54A850(a.Int32(0)))
+		return ccall.RetInt32(sub_54A850((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_54A890 = ccall.Register("sub_54A890", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_54A890(a.Int32(0)))
+		return ccall.RetInt32(sub_54A890((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_54A900 = ccall.Register("sub_54A900", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_54A900(a.Int32(0)))
+		return ccall.RetInt32(sub_54A900((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_54A950 = ccall.Register("sub_54A950", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetInt32(sub_54A950(a.Int32(0)))
+		return ccall.RetInt32(sub_54A950((*server.Object)(a.Ptr(0))))
 	})
 	cptr_sub_54C950 = ccall.Register("sub_54C950", func(a *ccall.Args) ccall.Ret {
-		return ccall.RetPtr(unsafe.Pointer(sub_54C950(a.Int32(0))))
+		return ccall.RetPtr(unsafe.Pointer(sub_54C950((*server.Object)(a.Ptr(0)))))
 	})
 	cptr_sub_54E850 = ccall.Register("sub_54E850", func(a *ccall.Args) ccall.Ret {
 		sub_54E850(a.Int32(0), a.Int32(1))
 		return ccall.RetVoid()
 	})
 	cptr_sub_54EF60 = ccall.Register("sub_54EF60", func(a *ccall.Args) ccall.Ret {
-		sub_54EF60((*float32)(a.Ptr(0)), a.Int32(1))
+		sub_54EF60((*float32)(a.Ptr(0)), (*float2)(a.Ptr(1)))
 		return ccall.RetVoid()
 	})
 	cptr_winMainMenuAnimOutDoneFnc = ccall.Register("winMainMenuAnimOutDoneFnc", func(a *ccall.Args) ccall.Ret {

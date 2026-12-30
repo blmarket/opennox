@@ -13,8 +13,8 @@ import (
 
 // applyModEffects calls the attack or pre-damage functions of the 4 modifiers (of the init data at
 // 692) of the item, of the modifier and the arguments a2 to a5.
-func applyModEffects(item unsafe.Pointer, preDmg bool, a2, a3, a4, a5 int) {
-	mods := (*server.ModifierInitData)(AsObjectP(item).InitData)
+func applyModEffects(item *server.Object, preDmg bool, a2, a3, a4, a5 int) {
+	mods := (*server.ModifierInitData)(item.InitData)
 	for _, m := range mods.Modifiers {
 		if m == nil {
 			continue
@@ -32,14 +32,14 @@ func applyModEffects(item unsafe.Pointer, preDmg bool, a2, a3, a4, a5 int) {
 func nox_xxx_itemApplyAttackEffect_538840(a1, a2, a3 int32) int32 {
 	// Applies the effects of the attacks (at 40) of the modifiers of the item a1, of the attacker
 	// a2 and the damage a3. Its result is 0, the last count of the C code.
-	applyModEffects(intPtr(a1), false, int(a1), int(a2), 0, int(a3))
+	applyModEffects((*server.Object)(intPtr(a1)), false, int(a1), int(a2), 0, int(a3))
 	return 0
 }
 
 func nox_xxx_itemApplyPreDamageEffect_4E13B0(a1, a2, a3, a4 int32) int32 {
 	// Applies the effects of the pre-damages (at 64) of the modifiers of the weapon a3, of the
 	// attacker a2, the target a1 and the damage a4. Its result is 0, the last count of the C code.
-	applyModEffects(intPtr(a3), true, int(a3), int(a2), int(a1), int(a4))
+	applyModEffects((*server.Object)(intPtr(a3)), true, int(a3), int(a2), int(a1), int(a4))
 	return 0
 }
 
@@ -58,7 +58,7 @@ func nox_xxx_shootApplyEffects_539F40(a1, a2, a3 int32) int32 {
 		if m.AttackPreHit52.Fnc == cptr_nox_xxx_recoilEffect_4E0640 {
 			pdata.Modifiers[3] = m
 		} else if m.Attack40.Fnc == cptr_nox_xxx_effectProjectileSpeed_4E09B0 {
-			nox_xxx_effectProjectileSpeed_4E09B0(int32(uintptr(unsafe.Pointer(m))), a2, a1, 0, a3)
+			nox_xxx_effectProjectileSpeed_4E09B0(m, a2, a1, 0, a3)
 		}
 	}
 	return 0

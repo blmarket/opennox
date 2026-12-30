@@ -6,10 +6,10 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_monsterPlayHurtSound_532800(a1 unsafe.Pointer) int8 {
-	return nox_xxx_monsterPlayHurtSound_532800((*nox_object_t)(a1))
+func ctest_nox_xxx_monsterPlayHurtSound_532800(a1 *nox_object_t) int8 {
+	return nox_xxx_monsterPlayHurtSound_532800(a1)
 }
 
-func ctest_nox_xxx_summonCancel_5011C0(a1 int32) {
+func ctest_nox_xxx_summonCancel_5011C0(a1 *summonCancel90) {
 	nox_xxx_summonCancel_5011C0(a1)
 }

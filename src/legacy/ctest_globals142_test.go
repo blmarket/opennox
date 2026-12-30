@@ -14,6 +14,6 @@ func ctest_nox_xxx_netTimerStatus_4D8F50(a1 int32, a2 int32) int32 {
 	return nox_xxx_netTimerStatus_4D8F50(a1, a2)
 }
 
-func ctest_sub_486A10(a1 int32, a2 unsafe.Pointer) uint32 {
+func ctest_sub_486A10(a1 *sortedNameTable142, a2 unsafe.Pointer) uint32 {
 	return sub_486A10(a1, a2)
 }

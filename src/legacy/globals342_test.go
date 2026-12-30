@@ -141,7 +141,7 @@ func TestSmallLegacyFiles342(t *testing.T) {
 		putU32(o2Buf, 16, 0)
 
 		// sub_4EA7A0 on unit with no buffs
-		r7A0 := g342Sub4EA7A0(o2.CObj())
+		r7A0 := g342Sub4EA7A0((*nox_object_t)(o2.CObj()))
 
 		// sub_4EA800 on player without gameball -> early return
 		cmemmap(0x5D4594, 1567992, 4).restored(t)
@@ -149,7 +149,7 @@ func TestSmallLegacyFiles342(t *testing.T) {
 		r800 := g342Sub4EA800(o1.CObj(), o2.CObj())
 
 		// collideSpellPedestal(o1, nil) -> 0
-		rPed := g342CollideSpellPedestal(o1.CObj(), nil)
+		rPed := g342CollideSpellPedestal(o1, nil)
 		rec32("misc342", uint32(r7A0), uint32(uint16(r800)), uint32(rPed), memmap.Uint32(0x5D4594, 1567992))
 	}
 

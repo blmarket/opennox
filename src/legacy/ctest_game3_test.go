@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,7 +14,7 @@ func ctest_sub_4A2830(a1 int32, a2 int32, a3 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_4A2830(a1, a2, (*uint32)(a3)))
 }
 
-func ctest_sub_4A4800(a1 int32) int32 {
+func ctest_sub_4A4800(a1 *gui.ScrollListBoxData) int32 {
 	return sub_4A4800(a1)
 }
 
@@ -22,7 +26,7 @@ func ctest_sub_49E3C0(a1 unsafe.Pointer, a2 int32, a3 uint32) {
 	sub_49E3C0((*uint32)(a1), a2, a3)
 }
 
-func ctest_getPlayerClassFromObjPtr(a1 int32) int8 {
+func ctest_getPlayerClassFromObjPtr(a1 *server.Object) int8 {
 	return getPlayerClassFromObjPtr(a1)
 }
 

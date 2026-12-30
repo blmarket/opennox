@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,8 +13,8 @@ func ctest_nox_xxx_teamCompare2_419180(a1 unsafe.Pointer, a2 uint8) int32 {
 	return nox_xxx_teamCompare2_419180(a1, a2)
 }
 
-func ctest_nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1 unsafe.Pointer) int32 {
-	return nox_xxx_countNonEliminatedPlayersInTeam_40A830((*nox_team_t)(a1))
+func ctest_nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1 *nox_team_t) int32 {
+	return nox_xxx_countNonEliminatedPlayersInTeam_40A830(a1)
 }
 
 func ctest_nox_xxx_gamePlayIsAnyPlayers_40A8A0() int32 {
@@ -26,7 +29,7 @@ func ctest_nox_xxx_guiSpell_45DA10(a1 int32) int32 {
 	return nox_xxx_guiSpell_45DA10(a1)
 }
 
-func ctest_sub_4F0450(a1 int32) int32 {
+func ctest_sub_4F0450(a1 *server.Object) int32 {
 	return sub_4F0450(a1)
 }
 

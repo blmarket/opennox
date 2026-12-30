@@ -18,6 +18,6 @@ func ctest_nox_xxx_loadModifyers_4158C0() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_loadModifyers_4158C0())
 }
 
-func ctest_nox_xxx_playerCheckStrength_4F3180(a1 unsafe.Pointer, a2 unsafe.Pointer) bool {
-	return nox_xxx_playerCheckStrength_4F3180((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_playerCheckStrength_4F3180(a1 *nox_object_t, a2 *nox_object_t) bool {
+	return nox_xxx_playerCheckStrength_4F3180(a1, a2)
 }

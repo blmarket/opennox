@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -26,11 +29,11 @@ func ctest_sub_53EC40() unsafe.Pointer {
 	return unsafe.Pointer(sub_53EC40())
 }
 
-func ctest_nox_xxx_ItemIsDroppable_53EBF0(a1 int32) int32 {
+func ctest_nox_xxx_ItemIsDroppable_53EBF0(a1 *server.Object) int32 {
 	return nox_xxx_ItemIsDroppable_53EBF0(a1)
 }
 
-func ctest_sub_53EC80(a1 int32, a2 int32) int32 {
+func ctest_sub_53EC80(a1 *server.Object, a2 int32) int32 {
 	return sub_53EC80(a1, a2)
 }
 
@@ -42,7 +45,7 @@ func ctest_nox_xxx_monsterList_517520() int32 {
 	return nox_xxx_monsterList_517520()
 }
 
-func ctest_sub_4C2DD0(a1 int32) int32 {
+func ctest_sub_4C2DD0(a1 *summonSlotRec) int32 {
 	return sub_4C2DD0(a1)
 }
 
@@ -54,12 +57,12 @@ func ctest_sub_4C2D60() unsafe.Pointer {
 	return unsafe.Pointer(sub_4C2D60())
 }
 
-func ctest_sub_4C2D90(a1 int32) unsafe.Pointer {
+func ctest_sub_4C2D90(a1 *summonSlotRec) unsafe.Pointer {
 	return unsafe.Pointer(sub_4C2D90(a1))
 }
 
-func ctest_nox_xxx_unitIsDangerous_547120(a1 unsafe.Pointer, a2 unsafe.Pointer) int16 {
-	return nox_xxx_unitIsDangerous_547120((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_unitIsDangerous_547120(a1 *nox_object_t, a2 *nox_object_t) int16 {
+	return nox_xxx_unitIsDangerous_547120(a1, a2)
 }
 
 func ctest_nox_xxx_getQuestMapFile_4D0F60() unsafe.Pointer {

@@ -75,7 +75,7 @@ func nox_thing_read_audio_415660(a1p *nox_memfile, a2 *int8) int32 {
 		return 1
 	}
 	for v2 := 0; v2 < v4; v2++ {
-		if sub_452BD0(int32(uintptr(unsafe.Pointer(a1p))), a2) == 0 {
+		if sub_452BD0(a1p, a2) == 0 {
 			return 0
 		}
 	}
@@ -271,8 +271,8 @@ func nox_xxx_playerByName_4170D0(a1 *uint16) *int8 {
 	return nil
 }
 
-func nox_xxx_cliPlayerRespawn_417680(a1 int32, a2 int8) {
-	pl := AsPlayerP(intPtr(a1))
+func nox_xxx_cliPlayerRespawn_417680(a1 *server.Player, a2 int8) {
+	pl := a1
 	if pl == nil {
 		return
 	}
@@ -437,10 +437,10 @@ func sub_417F50(a1 int32) int32 {
 	v10 := nox_xxx_gamedataGetFloat_419D40(internCStr("FlagballPossDuration"))
 	v8.Duration = uint32(nox_float2int(float32(v10)))
 	v8.ResetVelocity = float32(nox_xxx_gamedataGetFloat_419D40(internCStr("FlagballResetVel")))
-	nox_xxx_netMarkMinimapForAll_4174B0(int32(uintptr(p7)), 1)
+	nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(p7), 1)
 	nox_xxx_createAt_4DAA50(v7, nil, 0.0, 0.0)
 	nox_xxx_unitClearOwner_4EC300(v7)
-	sub_4EB9B0(int32(uintptr(p7)), 0)
+	sub_4EB9B0((*server.Object)(p7), 0)
 	sub_4E8290(0, 0)
 	nox_xxx_unitMove_4E7010(v7, (*float2)(unsafe.Pointer(&asObjectS(v4).PosVec)))
 	ball.VelVec.X = 0
@@ -475,7 +475,7 @@ func sub_4181F0(a1 int32) {
 		if v5 != nil && (p4.NetCodeVal != uint32(nox_player_netCode_85319C) ||
 			!nox_common_getEngineFlag(NOX_ENGINE_FLAG_DISABLE_GRAPHICS_RENDERING)) {
 			v6 := p4.Field3680
-			if ((v6&1) == 0 || (v6&0x20) != 0) && nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&v5.TeamVal)))) == 0 {
+			if ((v6&1) == 0 || (v6&0x20) != 0) && nox_xxx_servObjectHasTeam_419130(&v5.TeamVal) == 0 {
 				v22[v1] = v5
 				v1++
 			}
@@ -551,7 +551,7 @@ func sub_4183C0() int32 {
 			if best != nil {
 				if v5 != nil {
 					if best != v5 {
-						sub_4196D0(unsafe.Pointer(&pi.TeamVal), unsafe.Pointer(best), int32(pi.NetCode), 0)
+						sub_4196D0(unsafe.Pointer(&pi.TeamVal), (*server.Team)(unsafe.Pointer(best)), int32(pi.NetCode), 0)
 					}
 				} else {
 					nox_xxx_createAtImpl_4191D0(uint8((*server.Team)(unsafe.Pointer(best)).IDVal), unsafe.Pointer(&pi.TeamVal), 1, int32(pi.NetCode), 0)
@@ -585,7 +585,7 @@ func nox_xxx_wndGuiTeamCreate_4185B0() int32 {
 		pi := asObjectS(i)
 		if (pi.ObjClass & 0x10000000) != 0 {
 			if v2 := nox_xxx_getTeamByID_418AB0(int(pi.TeamVal.ID)); v2 != nil {
-				v3 := sub_4ECBD0(int32(uintptr(unsafe.Pointer(pi))))
+				v3 := sub_4ECBD0((*server.Object)(unsafe.Pointer(pi)))
 				if v5 := nox_server_teamTitle_418C20(int(v3)); v5 != nil {
 					sub_418800((*uint16)(unsafe.Pointer(v2)), v5, 1)
 				}

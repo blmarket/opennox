@@ -2,16 +2,19 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_476080(a1 unsafe.Pointer) int32 {
-	return sub_476080((*uint8)(a1))
+func ctest_sub_476080(a1 *server.Wall) int32 {
+	return sub_476080(a1)
 }
 
-func ctest_sub_4761B0(a1 unsafe.Pointer) int32 {
-	return sub_4761B0((*nox_drawable)(a1))
+func ctest_sub_4761B0(a1 *nox_drawable) int32 {
+	return sub_4761B0(a1)
 }
 
 func ctest_sub_4C1910(a1 int32) unsafe.Pointer {

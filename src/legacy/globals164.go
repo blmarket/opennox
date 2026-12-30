@@ -12,7 +12,7 @@ import (
 
 const guirankFile = "C:\\NoxPost\\src\\client\\Gui\\guirank.c"
 
-func sub_46DC60(a1 int32, a2 uint8, a3 int32) *wchar2_t {
+func sub_46DC60(a1 *nox_window, a2 uint8, a3 int32) *wchar2_t {
 	// Sets the text a3 (of the error, of none) of the window a1, of a2.
 	if a3 != 0 {
 		return (*wchar2_t)(intPtr(sub_46DC00(a1, a2, a3)))

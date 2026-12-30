@@ -105,7 +105,7 @@ func TestStaminaMovesUsers(t *testing.T) {
 			var dirs []int32
 			for v := -64; v < 320; v++ {
 				o.set16(126, uint16(v))
-				dirs = append(dirs, ctest_nox_xxx_playerConfusedGetDirection_4F7A40(o.ptr(0)))
+				dirs = append(dirs, ctest_nox_xxx_playerConfusedGetDirection_4F7A40((*nox_object_t)(o.ptr(0))))
 			}
 			ret = dirs
 		case 2:
@@ -141,7 +141,7 @@ func TestStaminaMovesUsers(t *testing.T) {
 			if r.IntN(8) != 0 {
 				a2 = o.ptr(0)
 			}
-			ret = ctest_nox_xxx_playerMapTracksObj_4173D0(int32(ind), a2)
+			ret = ctest_nox_xxx_playerMapTracksObj_4173D0(int32(ind), (*nox_object_t)(a2))
 		case 3:
 			// (Of a weapon, of the flags 0x1000000 and 8, more often.)
 			if r.IntN(2) == 0 {
@@ -150,11 +150,11 @@ func TestStaminaMovesUsers(t *testing.T) {
 			if w := ud.u32(104); w != 0 && r.IntN(2) == 0 {
 				cmemAt(unsafe.Pointer(uintptr(w)), 16).set32(8, 0x1000000)
 			}
-			ret = ctest_nox_xxx_playerCanMove_4F9BC0(o.ptr(0))
+			ret = ctest_nox_xxx_playerCanMove_4F9BC0((*nox_object_t)(o.ptr(0)))
 		case 4:
 			ud.set8(91, uint8(r.IntN(8)))
 			ud.set8(1128, uint8(r.IntN(8)))
-			ret = ctest_nox_xxx_playerSubStamina_4F7D30(o.ptr(0), int32(r.IntN(8)))
+			ret = ctest_nox_xxx_playerSubStamina_4F7D30((*nox_object_t)(o.ptr(0)), int32(r.IntN(8)))
 		case 5, 6:
 			// A list of users (of the head, and items for the C code to free).
 			head := lists[r.IntN(2)]
@@ -231,7 +231,7 @@ func TestStaminaMovesUsers(t *testing.T) {
 			if r.IntN(8) != 0 {
 				p = a.ptr(0)
 			}
-			ret = ctest_sub_4F9E10(p)
+			ret = ctest_sub_4F9E10((*nox_object_t)(p))
 			all := append(testMems{a}, chain...)
 			for _, f := range follows {
 				res = append(res, exactRef(all, uint32(uintptr(f[0]))), exactRef(all, uint32(uintptr(f[1]))))

@@ -108,15 +108,15 @@ func TestMapGenMakeInfoAndModes(t *testing.T) {
 	if info.Flags != 3 {
 		t.Fatalf("Flags = %d, want 3", info.Flags)
 	}
-	if got := nox_gameModeFromMapPtr(unsafe.Pointer(&info)); got != noxflags.GameModeQuest {
+	if got := nox_gameModeFromMapPtr(&info); got != noxflags.GameModeQuest {
 		t.Fatalf("nox_gameModeFromMapPtr(3) = %v, want GameModeQuest", got)
 	}
 
 	info.Flags = 0x8 | 0x4
-	if got := nox_gameModeFromMapPtr(unsafe.Pointer(&info)); got != noxflags.GameModeArena {
+	if got := nox_gameModeFromMapPtr(&info); got != noxflags.GameModeArena {
 		t.Fatalf("nox_gameModeFromMapPtr(0xc) = %v, want GameModeArena", got)
 	}
-	if got := nox_xxx_mapGetTypeMB_4CFFA0(unsafe.Pointer(&info)); got != noxflags.GameModeArena|noxflags.GameModeCTF {
+	if got := nox_xxx_mapGetTypeMB_4CFFA0(&info); got != noxflags.GameModeArena|noxflags.GameModeCTF {
 		t.Fatalf("nox_xxx_mapGetTypeMB_4CFFA0(0xc) = %v, want Arena|CTF", got)
 	}
 }

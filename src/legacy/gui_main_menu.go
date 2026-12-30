@@ -31,7 +31,7 @@ func sub_43BE40(a1 int) { Sub_43BE40(a1) }
 
 func sub_43BE30() int { return Sub_43BE30() }
 
-func sub_4A18E0(a1 unsafe.Pointer, a2, a3, a4 int) int { return Sub_4A18E0(AsWindowP(a1), a2, a3, a4) }
+func sub_4A18E0(a1 *gui.Window, a2, a3, a4 int) int { return Sub_4A18E0(a1, a2, a3, a4) }
 
 func nox_client_drawGeneralCallback_4A2200() int {
 	if err := GetClient().DrawGeneral(false); err != nil {

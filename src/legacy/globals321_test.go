@@ -152,7 +152,7 @@ func TestSmallLegacyFiles321(t *testing.T) {
 	*memmap.PtrUint32(0x5D4594, 1045592) = uptr(10133)
 
 	// 1. nox_xxx_guiServerAccessLoad_4541D0 early return when already loaded
-	writeU32(uint32(g321GuiServerAccessLoad(0)))
+	writeU32(uint32(g321GuiServerAccessLoad(nil)))
 
 	// Reset access state bytes
 	b1, b2 := g321GetAccessState()
@@ -164,7 +164,7 @@ func TestSmallLegacyFiles321(t *testing.T) {
 	}
 
 	// 2. nox_xxx_windowAccessProc_454BA0: case 16387 (all inner cases + clamping + early outs)
-	writeU32(uint32(g321WindowAccessProc(0, 16387, nil, 99999)))          // missing child
+	writeU32(uint32(g321WindowAccessProc(0, 16387, nil, 99999)))                        // missing child
 	writeU32(uint32(g321WindowAccessProc(0, 16387, unsafe.Pointer(uintptr(1)), 10126))) // a3==1 early out
 	for _, tc := range []struct {
 		id  int32

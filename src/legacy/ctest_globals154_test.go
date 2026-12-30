@@ -2,15 +2,18 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_54CD30(a1 int32) {
+func ctest_sub_54CD30(a1 *server.Object) {
 	sub_54CD30(a1)
 }
 
-func ctest_sub_54CFB0(a1 int32) int8 {
+func ctest_sub_54CFB0(a1 *server.Object) int8 {
 	return sub_54CFB0(a1)
 }
 

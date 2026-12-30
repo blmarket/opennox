@@ -57,7 +57,7 @@ func nox_xxx_gameCaptureMagic_4FDC10(a1 int32, a2p *nox_object_t) int32 {
 		}
 	} else if nox_common_gameFlags_check_40A5C0(16) {
 		for v := AsObjectP(p).Field129; v != nil; v = v.Field128 {
-			if uint32(v.TypeInd) == memmap.Uint32(0x5D4594, 1569716) && nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p).TeamVal)))) != 0 {
+			if uint32(v.TypeInd) == memmap.Uint32(0x5D4594, 1569716) && nox_xxx_servObjectHasTeam_419130(&AsObjectP(p).TeamVal) != 0 {
 				return 0
 			}
 		}

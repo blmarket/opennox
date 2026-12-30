@@ -21,10 +21,10 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -824,7 +824,7 @@ func saveCoopGame(name string) bool {
 		saveLog.Printf("cannot create save dir: %v", err)
 		return false
 	}
-	if !nox_xxx_saveMakePlayerLocation_4DB600(dword_5d4594_1563084) {
+	if !nox_xxx_saveMakePlayerLocation_4DB600((*server.Object)(dword_5d4594_1563084)) {
 		return false
 	}
 	mname = s.getServerMap()
@@ -856,7 +856,7 @@ func saveCoopGame(name string) bool {
 	return true
 }
 
-func nox_xxx_saveMakePlayerLocation_4DB600(a1 unsafe.Pointer) bool {
+func nox_xxx_saveMakePlayerLocation_4DB600(a1 *server.Object) bool {
 	s := noxServer
 	pl := s.Players.ByInd(server.HostPlayerIndex)
 	if pl == nil {
@@ -872,7 +872,7 @@ func nox_xxx_saveMakePlayerLocation_4DB600(a1 unsafe.Pointer) bool {
 	}
 	pos := u.Pos()
 	if a1 != nil {
-		cd := (*server.ExitCollideData)((*server.Object)(a1).CollideData)
+		cd := (*server.ExitCollideData)(a1.CollideData)
 		pos = cd.Pos
 	}
 	s.CreateObjectAt(obj, nil, pos)

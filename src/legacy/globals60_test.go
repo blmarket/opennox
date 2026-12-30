@@ -74,7 +74,7 @@ func TestUndeadQuestResets(t *testing.T) {
 				break
 			}
 			u := units[r.IntN(len(units))]
-			ret = ctest_sub_4D79C0(u.ptr(0))
+			ret = ctest_sub_4D79C0((*nox_object_t)(u.ptr(0)))
 		}
 		var deleted []any
 		for _, p := range testDeleted {

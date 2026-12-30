@@ -10,22 +10,22 @@ func ctestfn_nox_thing_cond_animate_draw() unsafe.Pointer {
 	return cptr_nox_thing_cond_animate_draw
 }
 
-func ctest_nox_thing_read_FLOR_411540(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_read_FLOR_411540((*nox_memfile)(a1), (*uint8)(a2))
+func ctest_nox_thing_read_FLOR_411540(a1 *nox_memfile, a2 unsafe.Pointer) int32 {
+	return nox_thing_read_FLOR_411540(a1, (*uint8)(a2))
 }
 
-func ctest_nox_thing_read_floor_485B30(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_read_floor_485B30((*nox_memfile)(a1), (*int8)(a2))
+func ctest_nox_thing_read_floor_485B30(a1 *nox_memfile, a2 unsafe.Pointer) int32 {
+	return nox_thing_read_floor_485B30(a1, (*int8)(a2))
 }
 
-func ctest_nox_thing_read_edge_485D40(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_read_edge_485D40((*nox_memfile)(a1), (*int8)(a2))
+func ctest_nox_thing_read_edge_485D40(a1 *nox_memfile, a2 unsafe.Pointer) int32 {
+	return nox_thing_read_edge_485D40(a1, (*int8)(a2))
 }
 
-func ctest_nox_things_cond_animate_draw_parse(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) bool {
-	return nox_things_cond_animate_draw_parse((*nox_thing)(a1), (*nox_memfile)(a2), (*int8)(a3))
+func ctest_nox_things_cond_animate_draw_parse(a1 *nox_thing, a2 *nox_memfile, a3 unsafe.Pointer) bool {
+	return nox_things_cond_animate_draw_parse(a1, a2, (*int8)(a3))
 }
 
-func ctest_nox_xxx_loadVectorAnimated_44BC50(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_loadVectorAnimated_44BC50(a1, (*nox_memfile)(a2))
+func ctest_nox_xxx_loadVectorAnimated_44BC50(a1 int32, a2 *nox_memfile) int32 {
+	return nox_xxx_loadVectorAnimated_44BC50(a1, a2)
 }

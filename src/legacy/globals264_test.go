@@ -12,6 +12,7 @@ import (
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 // testCreatedAt records the calls to CreateObjectAt on testServer.
@@ -216,7 +217,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 			mems := append(testMems{a1}, ents...)
 			mems = append(mems, casters...)
 			a2 := float32([]int{1, 10, 50, 200}[r.IntN(4)])
-			ctest_nox_xxx_spell_4FE680(a1.ptr(0), a2)
+			ctest_nox_xxx_spell_4FE680((*nox_object_t)(a1.ptr(0)), a2)
 			var st []any
 			for i := 0; i < len(stateCalls); i += 2 {
 				st = append(st, mems.ref(stateCalls[i].(uint32)), stateCalls[i+1])
@@ -350,7 +351,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 			obj, out := newObject(t), newCmem(t, 8)
 			obj.set32(56, math.Float32bits(float32(r.IntN(7000)-500)))
 			obj.set32(60, math.Float32bits(float32(r.IntN(7000)-500)))
-			r0 := ctest_sub_503EC0(obj.addr(0), out.ptr(0))
+			r0 := ctest_sub_503EC0((*server.Object)(intPtr(obj.addr(0))), out.ptr(0))
 			ret = []any{r0, out.clone(), obj[56:64].clone()}
 		case 6:
 			// sub_504910
@@ -385,7 +386,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 			fy := float32([]int{-50, -4, 2, 3, 12}[r.IntN(5)]) * 0.75
 			vec.set32(0, math.Float32bits(fx))
 			vec.set32(4, math.Float32bits(fy))
-			ctest_nox_xxx_utilNormalizeVector_509F20(vec.ptr(0))
+			ctest_nox_xxx_utilNormalizeVector_509F20((*float2)(vec.ptr(0)))
 			ret = vec.clone()
 		case 8:
 			// nox_xxx_updateNPCAnimData_50A850
@@ -416,7 +417,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 			ud[482] = uint8(r.IntN(5))
 			ud[483] = []uint8{0, 0, 0, 1, 2}[r.IntN(5)]
 			old483 := ud[483]
-			v := ctest_nox_xxx_updateNPCAnimData_50A850(obj.ptr(0))
+			v := ctest_nox_xxx_updateNPCAnimData_50A850((*nox_object_t)(obj.ptr(0)))
 			// Check whether v matches the expected low byte.
 			var expByte int8
 			if obj.u32(12)&0x10 != 0 && (ud.u32(552) == 16 || ud.u32(552) == 17) {
@@ -480,7 +481,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 				a2.set32(56, math.Float32bits(305.0))
 				a2.set32(60, math.Float32bits(305.0))
 			}
-			ctest_sub_50DFB0(a1.ptr(0), a2.addr(0))
+			ctest_sub_50DFB0(a1.ptr(0), (*server.Object)(intPtr(a2.addr(0))))
 			ret = monCnt.u32(0)
 		case 11:
 			// nox_xxx_sentry_511020
@@ -514,7 +515,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 			a2.setPtr(0, beam)
 			a2.setPtr(4, line)
 			ctest263Callback5Log()
-			ctest_nox_xxx_sentry_511020(a1.addr(0), a2.addr(0))
+			ctest_nox_xxx_sentry_511020(a1.addr(0), (*sentryArgs)(intPtr(a2.addr(0))))
 			var cbs []any
 			for _, c := range ctest263Callback5Log() {
 				cbs = append(cbs, mems.ref(uint32(c[0])), mems.ref(uint32(c[1])), mems.ref(uint32(c[2])), c[3], c[4])
@@ -548,7 +549,7 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 			}
 			mems := testMems{obj, ud}
 			a2 := int32([]int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -1}[r.IntN(12)])
-			p := ctest_nox_xxx_monsterLookAt_5125A0(obj.ptr(0), a2)
+			p := ctest_nox_xxx_monsterLookAt_5125A0((*nox_object_t)(obj.ptr(0)), a2)
 			ret = []any{mems.ref(uint32(uintptr(p))), ud[544], ud[552 : 552+24*24].clone()}
 		case 14:
 			// nox_xxx_netSendPhantomPlrMb_5187E0 and nox_xxx_netSendSimpleObj_5188A0
@@ -596,18 +597,18 @@ func TestWaypointsSpellsQuestsGroupsMapgenAnimsSpawnsSentryNetRooms(t *testing.T
 				obj.set32(off, math.Float32bits(float32(r.IntN(400)-200)*0.5))
 			}
 			obj.set32(172, uint32(r.IntN(4)))
-			ctest_sub_51B810(obj.ptr(0))
+			ctest_sub_51B810((*nox_object_t)(obj.ptr(0)))
 
 			pt, outGrid := newCmem(t, 8), newCmem(t, 8)
 			pt.set32(0, math.Float32bits(float32(r.IntN(2000)-1000)*0.75))
 			pt.set32(4, math.Float32bits(float32(r.IntN(2000)-1000)*0.75))
-			rRound := ctest_nox_xxx_mapGenRoundFloatToPtr_520DF0(pt.ptr(0), outGrid.ptr(0))
+			rRound := ctest_nox_xxx_mapGenRoundFloatToPtr_520DF0((*float2)(pt.ptr(0)), (*mapgen.Int2)(outGrid.ptr(0)))
 
 			room := newCmem(t, 376)
 			for i := 0; i < 4; i++ {
 				room.set32(20+4*i, math.Float32bits(float32(r.IntN(1000)-500)*0.5))
 			}
-			rRoom := ctest_nox_xxx_mapGenUpdateRoomRect_521850(room.ptr(0))
+			rRoom := ctest_nox_xxx_mapGenUpdateRoomRect_521850((*nox_mapgen_room_t)(room.ptr(0)))
 			ret = []any{
 				obj[56:100].clone(), obj[232:248].clone(),
 				rRound, outGrid.clone(),

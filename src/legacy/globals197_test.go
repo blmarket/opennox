@@ -173,13 +173,13 @@ func TestScriptFileWordsStrings(t *testing.T) {
 				var ret any
 				switch r.IntN(4) {
 				case 0:
-					ret = ctest_nox_script_readInt_542B70(h)
+					ret = ctest_nox_script_readInt_542B70((*FILE)(h))
 				case 1:
-					ret = math.Float64bits(ctest_nox_script_readFloat_542B90(h))
+					ret = math.Float64bits(ctest_nox_script_readFloat_542B90((*FILE)(h)))
 				case 2:
-					ret = ctest_nox_script_writeInt_542BB0(int32(testScriptWord(r)), h)
+					ret = ctest_nox_script_writeInt_542BB0(int32(testScriptWord(r)), (*FILE)(h))
 				default:
-					ret = ctest_nox_script_writeFloat_542BD0(math.Float32frombits(testScriptQuiet(testScriptFloat(r))), h)
+					ret = ctest_nox_script_writeFloat_542BD0(math.Float32frombits(testScriptQuiet(testScriptFloat(r))), (*FILE)(h))
 				}
 				res = append(res, ret, pos(f))
 			}
@@ -212,7 +212,7 @@ func TestScriptFileWordsStrings(t *testing.T) {
 			h2, f2 := testScriptFile(t, path2, pre, r.IntN(6) == 0)
 			_, err := f2.Seek(0, io.SeekEnd)
 			require.NoError(t, err)
-			ret := ctest_nox_script_readWriteIii_541D80(h1, h2)
+			ret := ctest_nox_script_readWriteIii_541D80((*FILE)(h1), (*FILE)(h2))
 			res = append(res, n, ret, pos(f1), pos(f2))
 			Nox_fs_close((*FILE)(h1))
 			Nox_fs_close((*FILE)(h2))
@@ -248,7 +248,7 @@ func TestScriptFileWordsStrings(t *testing.T) {
 			h1, f1 := testScriptFile(t, path1, a1, r.IntN(2) == 0)
 			h2, f2 := testScriptFile(t, path2, a2, r.IntN(2) == 0)
 			h3, f3 := testScriptFile(t, path3, nil, r.IntN(8) == 0)
-			ret := ctest_nox_script_readWriteJjj_5418C0(h1, h2, h3)
+			ret := ctest_nox_script_readWriteJjj_5418C0((*FILE)(h1), (*FILE)(h2), (*FILE)(h3))
 			res = append(res, ret, count.u32(0), pos(f1), pos(f2), pos(f3))
 			Nox_fs_close((*FILE)(h1))
 			Nox_fs_close((*FILE)(h2))

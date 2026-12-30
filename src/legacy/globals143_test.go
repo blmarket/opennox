@@ -101,7 +101,7 @@ func TestLogsCopiesGlyphsSanctuary(t *testing.T) {
 			if r.IntN(6) != 0 {
 				p = d.ptr(0)
 			}
-			ret = []any{ctest_sub_57B450(p), glyph.u32(0)}
+			ret = []any{ctest_sub_57B450((*nox_drawable)(p)), glyph.u32(0)}
 		default:
 			// The window of the sanctuaries (of its child 4104, of its style at 44), or none, and
 			// another one.

@@ -23,12 +23,12 @@ var (
 	_ = [1]struct{}{}[4-unsafe.Offsetof(meterSpan303{}.Seq)]
 )
 
-func sub_471250(a1 *uint32) int32 {
-	idx := uint32(uintptr((*nox_window)(unsafe.Pointer(a1)).widget_data))
+func sub_471250(a1 *nox_window) int32 {
+	idx := uint32(uintptr(a1.widget_data))
 	v20 := &nox_windows_arr_1093036[idx]
 	v1 := v20
 	var v18u, v17u uint32
-	nox_client_wndGetPosition_46AA60((*nox_window)(unsafe.Pointer(a1)), &v18u, &v17u)
+	nox_client_wndGetPosition_46AA60(a1, &v18u, &v17u)
 	v18 := int32(v18u)
 	v17 := int32(v17u)
 	v2 := int32(1)
@@ -116,24 +116,24 @@ func sub_471250(a1 *uint32) int32 {
 	return 1
 }
 
-func sub_471450(a1 *uint32) int32 {
+func sub_471450(a1 *nox_window) int32 {
 	wsBuf, freeWs := alloc.New([4]uint16{})
 	defer freeWs()
-	idx := uint32(uintptr((*nox_window)(unsafe.Pointer(a1)).widget_data))
+	idx := uint32(uintptr(a1.widget_data))
 	nox_itow(int32(nox_windows_arr_1093036[idx].field_1), &wsBuf[0], 10)
 	nox_xxx_drawSetTextColor_434390(int(nox_color_white_2523948))
 	var v3 int32
 	nox_xxx_drawGetStringSize_43F840(intPtr(int32(dword_5d4594_1096288)), &wsBuf[0], &v3, nil, 0)
 	var v4, y uint32
-	nox_client_wndGetPosition_46AA60((*nox_window)(unsafe.Pointer(a1)), &v4, &y)
+	nox_client_wndGetPosition_46AA60(a1, &v4, &y)
 	nox_xxx_drawString_43F6E0(intPtr(int32(dword_5d4594_1096288)), &wsBuf[0], int(int32(v4)-int32(v3)/2+8), int(int32(y)+1))
 	return 1
 }
 
-func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *uint32) int32 {
-	v1 := int(int32(uintptr((*nox_window)(unsafe.Pointer(a1)).widget_data)))
+func nox_xxx_guiBottleSlotDrawFn_471A80(a1 *nox_window) int32 {
+	v1 := int(int32(uintptr(a1.widget_data)))
 	var v8u, yu uint32
-	nox_client_wndGetPosition_46AA60((*nox_window)(unsafe.Pointer(a1)), &v8u, &yu)
+	nox_client_wndGetPosition_46AA60(a1, &v8u, &yu)
 	v8 := int32(v8u)
 	y := int32(yu)
 	v2 := uintptr(536 * v1)
@@ -435,7 +435,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 int32, a2 int32) int32 {
 	}
 	v39 := nox_xxx_objGetTeamByNetCode_418C80(int32(nox_player_netCode_85319C))
 	v70 := int32(uintptr(unsafe.Pointer(v39)))
-	if v39 != nil && nox_xxx_servObjectHasTeam_419130(v70) != 0 {
+	if v39 != nil && nox_xxx_servObjectHasTeam_419130((*server.ObjectTeam)(intPtr(v70))) != 0 {
 		v73 = 1
 	}
 
@@ -482,12 +482,12 @@ func nox_xxx_cliDrawMinimap_472600(a1 int32, a2 int32) int32 {
 					nox_client_drawSetColor_434460(int(v48))
 				}
 			}
-			sub_473420((*uint32)(unsafe.Pointer(&xLeft)))
+			sub_473420(&xLeft)
 			continue
 		}
 		if v44 == memmap.Int32(0x5D4594, 1096308) {
 			v49 := nox_xxx_objGetTeamByNetCode_418C80(int32(AsDrawableP(kp).NetCode32))
-			if v49 != nil && nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(v49)))) != 0 {
+			if v49 != nil && nox_xxx_servObjectHasTeam_419130((*server.ObjectTeam)(unsafe.Pointer(v49))) != 0 {
 				v51 := nox_xxx_getTeamByID_418AB0(int((*server.ObjectTeam)(unsafe.Pointer(v49)).ID))
 				if v51 != nil {
 					v52 := nox_xxx_materialGetTeamColor_418D50(v51)
@@ -509,7 +509,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 int32, a2 int32) int32 {
 					v58 := nox_xxx_materialGetTeamColor_418D50(v55)
 					nox_client_drawSetColor_434460(int(v58))
 				}
-				sub_4733B0((*uint32)(unsafe.Pointer(&xLeft)))
+				sub_4733B0(&xLeft)
 				continue
 			}
 		} else {
@@ -540,7 +540,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 int32, a2 int32) int32 {
 						nox_client_drawSetColor_434460(int(v58))
 					}
 				}
-				sub_4733B0((*uint32)(unsafe.Pointer(&xLeft)))
+				sub_4733B0(&xLeft)
 				continue
 			}
 		}
@@ -555,7 +555,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 int32, a2 int32) int32 {
 		v75 := nox_common_playerInfoGetByID_417040(int(v61))
 		sameTeam := int32(0)
 		if v70 != 0 && v62 != nil && v73 != 0 {
-			sameTeam = nox_xxx_servCompareTeams_419150(v70, int32(uintptr(unsafe.Pointer(v62))))
+			sameTeam = nox_xxx_servCompareTeams_419150((*server.ObjectTeam)(intPtr(v70)), (*server.ObjectTeam)(unsafe.Pointer(v62)))
 		}
 		if sameTeam == 0 {
 			if !(v60 || uint32(uintptr(lp)) == memmap.Uint32(0x852978, 8) || (uint8(AsPlayerP(intPtr(int32(dword_8531A0_2576))).Field3680)&1) != 0) {
@@ -580,7 +580,7 @@ func nox_xxx_cliDrawMinimap_472600(a1 int32, a2 int32) int32 {
 						nox_client_drawSetColor_434460(int(v66))
 					}
 				}
-				sub_473420((*uint32)(unsafe.Pointer(&xLeft)))
+				sub_473420(&xLeft)
 			} else {
 				nox_xxx_minimapDrawPoint_473570(xLeft.field_0, xLeft.field_4)
 			}
@@ -600,27 +600,26 @@ func nox_xxx_drawMinimapAndLines_4738E0() int32 {
 	return nox_xxx_drawMessageLines_445530()
 }
 
-func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
+func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data *server.Wall) {
 	if data == nil {
 		return
 	}
 	a1 := unsafe.Pointer(vp)
-	v3 := data
 	a4 := nox_win_width
 	v72 := uint32(0)
 	a3 := int32(0)
-	v4 := uint8(asWallP(v3).Flags4)
+	v4 := uint8(data.Flags4)
 	if (v4 & 1) == 0 {
 		return
 	}
-	v5 := int32(asWallP(v3).Y6)
-	v6 := int32(asViewportP(a1).Screen.Min.X) + 23*int32(asWallP(v3).X5) - int32(asViewportP(a1).World.Min.X)
+	v5 := int32(data.Y6)
+	v6 := int32(asViewportP(a1).Screen.Min.X) + 23*int32(data.X5) - int32(asViewportP(a1).World.Min.X)
 	v82 := v6
 	v7 := int32(asViewportP(a1).Screen.Min.Y) + 23*v5 - int32(asViewportP(a1).World.Min.Y)
-	v74 := memmap.Int32(0x587000, uintptr(149364+4*int(asWallP(v3).Field3)))
+	v74 := memmap.Int32(0x587000, uintptr(149364+4*int(data.Field3)))
 	v8 := v74
 	if v74 == -1 {
-		v8 = int32(asWallP(v3).Dir0)
+		v8 = int32(data.Dir0)
 		v74 = v8
 	}
 	v84 := v8
@@ -747,13 +746,13 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 			}
 		}
 		if v19 >= a4 {
-			asWallP(v3).Field3 = 0
-			asWallP(v3).Flags4 &= 0xFC
+			data.Field3 = 0
+			data.Flags4 &= 0xFC
 			return
 		}
 	}
 
-	v27 := uint8(asWallP(v3).Flags4)
+	v27 := uint8(data.Flags4)
 	v28 := v27 & 2
 	var v29 uint32
 	if v28 == 0 {
@@ -774,7 +773,7 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 		v29 = uint32(v27&8|4) >> 2
 	}
 	v73 := int32(v29)
-	if v28 != 0 && nox_client_translucentFrontWalls_805844 != 0 && (nox_xxx_wallFlags(int(asWallP(v3).Tile1))&4) == 0 {
+	if v28 != 0 && nox_client_translucentFrontWalls_805844 != 0 && (nox_xxx_wallFlags(int(data.Tile1))&4) == 0 {
 		v72 |= 2
 	} else {
 		v72 |= 1
@@ -791,54 +790,54 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 		}
 		switch v74 {
 		case 0, 3:
-			v77.x = int32(23 * int32(asWallP(v3).X5))
-			v77.y = int32(23 * (int32(asWallP(v3).Y6) + 1))
+			v77.x = int32(23 * int32(data.X5))
+			v77.y = int32(23 * (int32(data.Y6) + 1))
 			v32 = copyLight(sub_469920(&v77))
 			v77.x += 23
 			v77.y -= 23
 			v34 = unsafe.Pointer(sub_469920(&v77))
 		case 1, 4:
-			v77.x = int32(23 * int32(asWallP(v3).X5))
-			v77.y = int32(23 * int32(asWallP(v3).Y6))
+			v77.x = int32(23 * int32(data.X5))
+			v77.y = int32(23 * int32(data.Y6))
 			v32 = copyLight(sub_469920(&v77))
 			v77.x += 23
 			v77.y += 23
 			v34 = unsafe.Pointer(sub_469920(&v77))
 		case 7:
-			v77.x = int32(23 * int32(asWallP(v3).X5))
-			v77.y = int32(23 * int32(asWallP(v3).Y6))
+			v77.x = int32(23 * int32(data.X5))
+			v77.y = int32(23 * int32(data.Y6))
 			v32 = copyLight(sub_469920(&v77))
 			v77.x += 23
 			v34 = unsafe.Pointer(sub_469920(&v77))
 		case 8:
-			v77.x = int32(23*int32(asWallP(v3).X5) + 11)
-			v77.y = int32(23*int32(asWallP(v3).Y6) + 11)
+			v77.x = int32(23*int32(data.X5) + 11)
+			v77.y = int32(23*int32(data.Y6) + 11)
 			v32 = copyLight(sub_469920(&v77))
 			v77.x -= 34
 			v77.y -= 34
 			v34 = unsafe.Pointer(sub_469920(&v77))
 		case 10:
-			v77.x = int32(23 * int32(asWallP(v3).X5))
-			v77.y = int32(23 * (int32(asWallP(v3).Y6) + 1))
+			v77.x = int32(23 * int32(data.X5))
+			v77.y = int32(23 * (int32(data.Y6) + 1))
 			v32 = copyLight(sub_469920(&v77))
 			v77.x += 11
 			v77.y -= 11
 			v34 = unsafe.Pointer(sub_469920(&v77))
 		default:
-			v77.x = int32(23 * int32(asWallP(v3).X5))
-			v77.y = int32(23 * (int32(asWallP(v3).Y6) + 1))
+			v77.x = int32(23 * int32(data.X5))
+			v77.y = int32(23 * (int32(data.Y6) + 1))
 			v32 = copyLight(sub_469920(&v77))
 			v77.x += 23
 			v34 = unsafe.Pointer(sub_469920(&v77))
 		}
 		var v45x, v45y int32
-		nox_xxx_getWallDrawOffset_46A3F0(int(asWallP(v3).Tile1), int(v84), int(asWallP(v3).Field2), int(v73), &v45x, &v45y)
+		nox_xxx_getWallDrawOffset_46A3F0(int(data.Tile1), int(v84), int(data.Field2), int(v73), &v45x, &v45y)
 		v46 := int32(v82 + int32(v45x) - 51)
 		v47 := int32(-73 - int32(v45y) + v7)
 		sub_4345F0(1)
 		nox_draw_setColorMultAndIntensityRGB_433CD0(uint8(v32.R), uint8(v32.G), uint8(v32.B))
 		if (v72 & 2) == 0 {
-			v52 := nox_xxx_getWallSprite_46A3B0(int(asWallP(v3).Tile1), int(v84), int(asWallP(v3).Field2), int(v73))
+			v52 := nox_xxx_getWallSprite_46A3B0(int(data.Tile1), int(v84), int(data.Field2), int(v73))
 			nox_xxx_edgeDraw_480EF0(int32(uintptr(v52)), v46, v47, (*int32)(unsafe.Pointer(v32)), (*int32)(v34), nox_win_height, a3, a4, 0, int32(v72))
 		} else if sub_47D380(a3, a4) != 0 {
 			nox_client_drawEnableAlpha_434560(1)
@@ -848,17 +847,17 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 				hr = 1
 			}
 			sub_47D400(int(hr), int8(int32(asViewportP(a1).World.Min.Y)))
-			v51 := nox_xxx_getWallSprite_46A3B0(int(asWallP(v3).Tile1), int(v84), int(asWallP(v3).Field2), int(v73))
+			v51 := nox_xxx_getWallSprite_46A3B0(int(data.Tile1), int(v84), int(data.Field2), int(v73))
 			nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(v51), int(v46), int(v47))
 			sub_47D400(0, 0)
 			nox_client_drawEnableAlpha_434560(0)
 		}
 	} else {
-		v77.x = int32(23*int32(asWallP(v3).X5) + 11)
-		v77.y = int32(23*int32(asWallP(v3).Y6) + 11)
+		v77.x = int32(23*int32(data.X5) + 11)
+		v77.y = int32(23*int32(data.Y6) + 11)
 		v54 := (*noxrender.RGB)(unsafe.Pointer(sub_469920(&v77)))
 		var v55x, v55y int32
-		nox_xxx_getWallDrawOffset_46A3F0(int(asWallP(v3).Tile1), int(v84), int(asWallP(v3).Field2), int(v73), &v55x, &v55y)
+		nox_xxx_getWallDrawOffset_46A3F0(int(data.Tile1), int(v84), int(data.Field2), int(v73), &v55x, &v55y)
 		v56 := int32(v82 + int32(v55x) - 50)
 		v57 := int32(-72 - int32(v55y) + v7)
 		sub_4345F0(1)
@@ -870,7 +869,7 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 					hr = 1
 				}
 				sub_47D400(int(hr), int8(int32(asViewportP(a1).World.Min.Y)))
-				v61 := nox_xxx_getWallSprite_46A3B0(int(asWallP(v3).Tile1), int(v84), int(asWallP(v3).Field2), int(v73))
+				v61 := nox_xxx_getWallSprite_46A3B0(int(data.Tile1), int(v84), int(data.Field2), int(v73))
 				nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(v61), int(v56), int(v57))
 				sub_47D400(0, 0)
 			}
@@ -882,7 +881,7 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 				hr = 1
 			}
 			sub_47D400(int(hr), int8(int32(asViewportP(a1).World.Min.Y)))
-			v51 := nox_xxx_getWallSprite_46A3B0(int(asWallP(v3).Tile1), int(v84), int(asWallP(v3).Field2), int(v73))
+			v51 := nox_xxx_getWallSprite_46A3B0(int(data.Tile1), int(v84), int(data.Field2), int(v73))
 			nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(v51), int(v56), int(v57))
 			sub_47D400(0, 0)
 			nox_client_drawEnableAlpha_434560(0)
@@ -890,9 +889,9 @@ func nox_xxx_drawWalls_473C10(vp *nox_draw_viewport_t, data unsafe.Pointer) {
 	}
 
 	sub_4345F0(0)
-	asWallP(v3).Field3 = 0
-	asWallP(v3).Flags4 &= 0xFC
-	asWallP(v3).Field12 = 1
+	data.Field3 = 0
+	data.Flags4 &= 0xFC
+	data.Field12 = 1
 }
 
 func nox_xxx_drawAllMB_475810_draw_B(vp *nox_draw_viewport_t) int32 {

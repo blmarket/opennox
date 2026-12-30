@@ -147,8 +147,8 @@ func nox_npc_by_id(id int) unsafe.Pointer {
 	return GetServer().S().NPCs.ByID(id).C()
 }
 
-func nox_init_npc(npc unsafe.Pointer, id int) {
-	GetServer().S().NPCs.Set((*server.NPC)(npc), id)
+func nox_init_npc(npc *server.NPC, id int) {
+	GetServer().S().NPCs.Set(npc, id)
 }
 
 func nox_npc_set_328(id, val int) {
@@ -206,8 +206,8 @@ func nox_xxx_unitMonsterInit_4F0040(obj *nox_object_t) {
 	Nox_xxx_unitMonsterInit_4F0040(asObjectS(obj))
 }
 
-func nox_xxx_setNPCColor_4E4A90(obj *nox_object_t, a2 byte, p unsafe.Pointer) {
-	asObjectS(obj).Nox_xxx_setNPCColor_4E4A90(a2, (*server.Color3)(p))
+func nox_xxx_setNPCColor_4E4A90(obj *nox_object_t, a2 byte, p *server.Color3) {
+	asObjectS(obj).Nox_xxx_setNPCColor_4E4A90(a2, p)
 }
 
 func nox_xxx_checkSummonedCreaturesLimit_500D70(obj *nox_object_t, ind int) bool {
@@ -411,7 +411,7 @@ func Nox_server_scriptFleeFrom_515F70(obj, targ *server.Object, df int) {
 	defer free()
 	p.Targ = asObjectC(targ)
 	p.Dt = int32(df)
-	nox_server_scriptFleeFrom_515F70(asObjectC(obj), unsafe.Pointer(p))
+	nox_server_scriptFleeFrom_515F70(asObjectC(obj), (*fleeArgs98)(unsafe.Pointer(p)))
 }
 func Nox_xxx_monsterGoPatrol_515680(obj *server.Object, p1, p2 types.Pointf, dist float32) {
 	p, free := alloc.New(struct {
@@ -423,7 +423,7 @@ func Nox_xxx_monsterGoPatrol_515680(obj *server.Object, p1, p2 types.Pointf, dis
 	p.P1 = p1
 	p.P2 = p2
 	p.Dist = dist
-	nox_xxx_monsterGoPatrol_515680(asObjectC(obj), unsafe.Pointer(p))
+	nox_xxx_monsterGoPatrol_515680(asObjectC(obj), (*monsterPatrolArgs295)(unsafe.Pointer(p)))
 }
 func Nox_xxx_monsterActionMelee_515A30(obj *server.Object, pos types.Pointf) {
 	cp, free := alloc.New(types.Pointf{})
@@ -474,5 +474,5 @@ func Nox_xxx_mapPushUnitsAround_52E040(pos types.Pointf, a2 float32, a3 float32,
 	cpos, free := alloc.New(types.Pointf{})
 	defer free()
 	*cpos = pos
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(cpos), float32(a2), float32(a3), float32(a4), asObjectC(a5), int32(a6), int32(a7))
+	nox_xxx_mapPushUnitsAround_52E040(cpos, float32(a2), float32(a3), float32(a4), asObjectC(a5), int32(a6), int32(a7))
 }

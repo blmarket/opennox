@@ -4,6 +4,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 var (
@@ -26,8 +28,8 @@ func g338Sub543620(a1 unsafe.Pointer, a2 int32) string {
 func g338Sub543680(a1 unsafe.Pointer) int32 {
 	return sub_543680((*float32)(a1))
 }
-func g338Sub5437E0(a1, a2 unsafe.Pointer, a3 int32) int32 {
-	return sub_5437E0((*int32)(a1), int32(uintptr(a2)), a3)
+func g338Sub5437E0(a1 *mapgen.Int2, a2 *mapgen.TilePlacement, a3 int32) int32 {
+	return sub_5437E0(a1, a2, a3)
 }
 func g338MobActionFlee(a1 unsafe.Pointer) int8 {
 	return nox_xxx_mobActionFlee_544760(int32(uintptr(a1)))
@@ -35,8 +37,8 @@ func g338MobActionFlee(a1 unsafe.Pointer) int8 {
 func g338MobActionDead1(a1 unsafe.Pointer) int8 {
 	return nox_xxx_mobActionDead1_544D80((*uint32)(a1))
 }
-func g338CreateReleasedSoul(a1 unsafe.Pointer) {
-	nox_xxx_createReleasedSoul_544E60(int32(uintptr(a1)))
+func g338CreateReleasedSoul(a1 *server.Object) {
+	nox_xxx_createReleasedSoul_544E60(a1)
 }
 
 func g338DeathCbPtr() uint32   { return uint32(uintptr(g338DeathCb)) }

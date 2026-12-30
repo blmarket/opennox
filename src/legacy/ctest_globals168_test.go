@@ -6,14 +6,14 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_playerUnsetStatus_417530(a1 unsafe.Pointer, a2 int32) int8 {
-	return nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(a1), a2)
+func ctest_nox_xxx_playerUnsetStatus_417530(a1 *nox_playerInfo, a2 int32) int8 {
+	return nox_xxx_playerUnsetStatus_417530(a1, a2)
 }
 
 func ctest_sub_4521A0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_4521A0(a1))
 }
 
-func ctest_nox_xxx_checkWinkFlags_4F7DF0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_checkWinkFlags_4F7DF0((*nox_object_t)(a1))
+func ctest_nox_xxx_checkWinkFlags_4F7DF0(a1 *nox_object_t) int32 {
+	return nox_xxx_checkWinkFlags_4F7DF0(a1)
 }

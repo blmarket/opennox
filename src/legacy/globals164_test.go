@@ -63,7 +63,7 @@ func TestRoomsRanksNames(t *testing.T) {
 				base := math.Float32frombits(room.u32(36 + 4*k))
 				obj.set32([]int{4, 8, 12, 16}[i], math.Float32bits(floats(r, base)))
 			}
-			ret = ctest_sub_521EB0(room.ptr(0), obj.ptr(0))
+			ret = ctest_sub_521EB0((*nox_mapgen_room_t)(room.ptr(0)), (*nox_mapgen_roomObj_t)(obj.ptr(0)))
 		case 1:
 			// The window (of its function, or none), and the text, or none.
 			var win int32
@@ -75,7 +75,7 @@ func TestRoomsRanksNames(t *testing.T) {
 			a3 := []int32{0, 0, 1, int32(r.IntN(0x10000))}[r.IntN(4)]
 			// (Of the calls after the inits of the windows.)
 			calls = nil
-			ret = uintptr(ctest_sub_46DC60(win, uint8(r.Uint32()), a3))
+			ret = uintptr(ctest_sub_46DC60((*nox_window)(intPtr(win)), uint8(r.Uint32()), a3))
 		case 2:
 			for i := 0; i < 3; i++ {
 				rankNames.setPtr(4*i, names[r.IntN(len(names))])

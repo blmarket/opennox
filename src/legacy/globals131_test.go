@@ -8,8 +8,8 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/gui"
-	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/binfile"
 )
 
 // Unit tests of C functions of the classes of the types of things of the client, the calls of the
@@ -128,9 +128,9 @@ func TestThingClassesWindowCalls(t *testing.T) {
 				}
 				text = str.addr(0)
 			}
-			ret = ctest_sub_46AEE0(int32(win()), text)
+			ret = ctest_sub_46AEE0((*nox_window)(intPtr(int32(win()))), text)
 		case 4:
-			ret = ctest_sub_46DC00(int32(win()), uint8(r.Uint32()), int32(r.Uint32()))
+			ret = ctest_sub_46DC00((*nox_window)(intPtr(int32(win()))), uint8(r.Uint32()), int32(r.Uint32()))
 		case 5:
 			page.set32(0, uint32(r.IntN(3)))
 			list.set32(0, win())

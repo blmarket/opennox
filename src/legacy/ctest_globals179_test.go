@@ -6,10 +6,10 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_428540(a1 int32, a2 unsafe.Pointer, a3 int32) uint32 {
+func ctest_sub_428540(a1 *textBufRec179, a2 unsafe.Pointer, a3 int32) uint32 {
 	return sub_428540(a1, (*int8)(a2), a3)
 }
 
-func ctest_sub_56FB60(a1 unsafe.Pointer) int32 {
-	return sub_56FB60((*nox_object_t)(a1))
+func ctest_sub_56FB60(a1 *nox_object_t) int32 {
+	return sub_56FB60(a1)
 }

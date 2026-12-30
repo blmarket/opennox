@@ -6,11 +6,11 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_clientSwapQuickbarKeys_45F300(a1 int32, a2 int32, a3 int32) {
+func ctest_nox_xxx_clientSwapQuickbarKeys_45F300(a1 *quickBar, a2 int32, a3 int32) {
 	nox_xxx_clientSwapQuickbarKeys_45F300(a1, a2, a3)
 }
 
-func ctest_sub_45F390(a1 int32, a2 int32, a3 int32, a4 int32) {
+func ctest_sub_45F390(a1 *quickRow, a2 *quickRow, a3 int32, a4 int32) {
 	sub_45F390(a1, a2, a3, a4)
 }
 

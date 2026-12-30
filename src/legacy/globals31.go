@@ -1,8 +1,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -11,7 +9,7 @@ import (
 
 // tradeSend queues the trade message of the op (and the values) to the player of the unit a1.
 func tradeSend(a1 *server.Object, op byte, b []byte, seq bool) int32 {
-	return netSend(unitPlayer(unsafe.Pointer(a1)), append([]byte{0xC9, op}, b...), 1, seq)
+	return netSend(unitPlayer(a1), append([]byte{0xC9, op}, b...), 1, seq)
 }
 
 // tradeMods are the bytes (at 4) of the 4 modifiers (at 692) of the item, of 0xFF for none (or

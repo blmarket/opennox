@@ -42,8 +42,8 @@ func ctest288CmdUnmute(ti, tc int, toks **uint16) int {
 func ctest288CmdMute(ti, tc int, toks **uint16) int {
 	return int(nox_cmd_mute(int32(ti), int32(tc), (**uint16)(unsafe.Pointer(toks))))
 }
-func ctest288HandleClientConsole(pl unsafe.Pointer, a2 int8, a3 *uint16) int {
-	return int(nox_xxx_serverHandleClientConsole_443E90((*nox_playerInfo)(pl), int8(a2), (*uint16)(unsafe.Pointer(a3))))
+func ctest288HandleClientConsole(pl *nox_playerInfo, a2 int8, a3 *uint16) int {
+	return int(nox_xxx_serverHandleClientConsole_443E90(pl, int8(a2), (*uint16)(unsafe.Pointer(a3))))
 }
 func ctest288CmdOffonly1(ti, tc int, toks **uint16) int {
 	return int(nox_cmd_offonly1(int32(ti), int32(tc), (**uint16)(unsafe.Pointer(toks))))
@@ -88,15 +88,15 @@ func ctest288SetConsoleIsServer(v uint32) {
 
 func ctest288Sub4383A0() int { return int(sub_4383A0()) }
 func ctest288Sub438770() int { return int(sub_438770()) }
-func ctest288ServerInfoBlock(a1 int) {
-	nox_client_gui_serverInfoBlock_4394D0(int32(a1))
+func ctest288ServerInfoBlock(a1 *Nox_gui_server_ent_t) {
+	nox_client_gui_serverInfoBlock_4394D0(a1)
 }
 func ctest288WindowMultiplayerSub(a1 int, a2 uint32, a3 unsafe.Pointer, a4 int) int {
 	return int(nox_xxx_windowMultiplayerSub_439E70(int32(a1), uint32(a2), (*int32)(a3), int32(a4)))
 }
 func ctest288Sub43A810() { sub_43A810() }
-func ctest288NewServerLine(srv unsafe.Pointer) {
-	nox_gui_wol_newServerLine_43B7C0((*nox_gui_server_ent_t)(srv))
+func ctest288NewServerLine(srv *nox_gui_server_ent_t) {
+	nox_gui_wol_newServerLine_43B7C0(srv)
 }
 
 func ctest288SetNoxworldState(state, lan, region, createOrJoin uint32, q814956 uint64) {
@@ -109,14 +109,14 @@ func ctest288SetNoxworldState(state, lan, region, createOrJoin uint32, q814956 u
 func ctest288GetNoxworldState() (uint32, uint32) {
 	return uint32(dword_5d4594_814548), uint32(dword_587000_87408)
 }
-func ctest288SetNoxworldWindows(world, w984, w988, w992, w996, w5000, w5004, gl, c1, c2, c3, c4, c5 unsafe.Pointer) {
-	nox_wol_wnd_world_814980 = (*nox_window)(world)
+func ctest288SetNoxworldWindows(world *nox_window, w984 unsafe.Pointer, w988 unsafe.Pointer, w992 unsafe.Pointer, w996 unsafe.Pointer, w5000 unsafe.Pointer, w5004 *nox_window, gl unsafe.Pointer, c1 unsafe.Pointer, c2 unsafe.Pointer, c3 unsafe.Pointer, c4 unsafe.Pointer, c5 unsafe.Pointer) {
+	nox_wol_wnd_world_814980 = world
 	dword_5d4594_814984 = w984
 	dword_5d4594_814988 = uint32(uintptr(w988))
 	dword_5d4594_814992 = uint32(uintptr(w992))
 	dword_5d4594_814996 = w996
 	dword_5d4594_815000 = w5000
-	dword_5d4594_815004 = (*nox_window)(w5004)
+	dword_5d4594_815004 = w5004
 	nox_wol_wnd_gameList_815012 = uint32(uintptr(gl))
 	dword_5d4594_815016 = uint32(uintptr(c1))
 	dword_5d4594_815020 = uint32(uintptr(c2))

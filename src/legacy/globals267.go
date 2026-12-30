@@ -11,8 +11,8 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_xxx_dropAnkhTradable_4EE370(a1, a2 int32, a3 *int32) int32 {
-	return nox_xxx_dropDefault_4ED290((*nox_object_t)(intPtr(a1)), (*nox_object_t)(intPtr(a2)), (*float2)(unsafe.Pointer(a3)))
+func nox_xxx_dropAnkhTradable_4EE370(a1 *nox_object_t, a2 *nox_object_t, a3 *float2) int32 {
+	return nox_xxx_dropDefault_4ED290(a1, a2, a3)
 }
 
 func nox_xxx_unitAdjustHP_4EE460(unitp *nox_object_t, dv int32) {
@@ -95,7 +95,7 @@ func nox_xxx_updateUnitBuffs_4FF620(a1p *nox_object_t) {
 							nox_xxx_unitDamageClear_4EE5E0(a1p, 9999999)
 							nox_xxx_aud_501960(779, a1p, 0, 0)
 							if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
-								nox_xxx_playerIncrementElimDeath_4D8D40(int32(uintptr(p1)))
+								nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(p1))
 								nox_xxx_netReportLesson_4D8EF0(a1p)
 							}
 						}
@@ -111,8 +111,8 @@ func nox_xxx_updateUnitBuffs_4FF620(a1p *nox_object_t) {
 	}
 }
 
-func sub_5341D0(a1 int32) int32 {
-	p1 := (*nox_object_t)(intPtr(a1))
+func sub_5341D0(a1 *nox_object_t) int32 {
+	p1 := a1
 	nox_xxx_spellBuffOff_4FF5B0(p1, 0)
 	return nox_xxx_spellBuffOff_4FF5B0(p1, 23)
 }
@@ -125,7 +125,7 @@ func nox_xxx_monsterCanMelee_534220(a1 int32) int32 {
 		return 0
 	}
 	if byte(obj1.ObjSubClass)&0x10 != 0 {
-		return bool2Cint(nox_xxx_monsterCanShoot_534280(a1) == 0)
+		return bool2Cint(nox_xxx_monsterCanShoot_534280((*server.Object)(intPtr(a1))) == 0)
 	}
 	if asMonsterUpdate(v1).MonsterDef.MeleeAttackRange112 <= 0.0 {
 		return 0
@@ -146,26 +146,26 @@ func nox_xxx_monsterMimicCheckMorph_534950(a1p *nox_object_t) {
 		return v5*v5+v4*v4 > 64.0
 	}()) {
 		if v2 != 34 && uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 != 0 {
-			pushAction(p1, 61, "nox_xxx_monsterMimicCheckMorph_534950")
-			pushAction(p1, 34, "nox_xxx_monsterMimicCheckMorph_534950")
+			pushAction((*nox_object_t)(p1), 61, "nox_xxx_monsterMimicCheckMorph_534950")
+			pushAction((*nox_object_t)(p1), 34, "nox_xxx_monsterMimicCheckMorph_534950")
 			nox_xxx_aud_501960(460, a1p, 0, 0)
 		}
 	} else if uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 == 0 && uint32(gameFrame()-asMonsterUpdate(v1).Field137) > gameFPS() {
-		pushAction(p1, 61, "nox_xxx_monsterMimicCheckMorph_534950")
-		pushAction(p1, 33, "nox_xxx_monsterMimicCheckMorph_534950")
+		pushAction((*nox_object_t)(p1), 61, "nox_xxx_monsterMimicCheckMorph_534950")
+		pushAction((*nox_object_t)(p1), 33, "nox_xxx_monsterMimicCheckMorph_534950")
 		nox_xxx_aud_501960(460, a1p, 0, 0)
 	}
 }
 
 func nox_xxx_mobRaiseZombie_534AB0(a1 int32) uint32 {
-	result := uint32(nox_xxx_unitIsZombie_534A40(a1))
+	result := uint32(nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(a1))))
 	if result != 0 {
-		result = uint32(nox_xxx_mobActionGet_50A020(a1))
+		result = uint32(nox_xxx_mobActionGet_50A020((*server.Object)(intPtr(a1))))
 		if result == 31 {
 			p1 := intPtr(a1)
 			nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))
-			pushAction(p1, 61, "nox_xxx_mobRaiseZombie_534AB0")
-			pushAction(p1, 35, "nox_xxx_mobRaiseZombie_534AB0")
+			pushAction((*nox_object_t)(p1), 61, "nox_xxx_mobRaiseZombie_534AB0")
+			pushAction((*nox_object_t)(p1), 35, "nox_xxx_mobRaiseZombie_534AB0")
 			nox_xxx_aud_501960(469, (*nox_object_t)(p1), 0, 0)
 			nox_xxx_unitHPsetOnMax_4EE6F0(a1)
 			result = uint32(AsObjectP(p1).ObjFlags) & 0xFFFF7FA7
@@ -253,16 +253,15 @@ func nox_xxx_traceRay_5374B0(a1 *float4) int32 {
 	return int32(nox_xxx_mapTraceRay_535250(a1, nil, nil, 9))
 }
 
-func nox_xxx_updatePush_53B030(a1 int32) {
+func nox_xxx_updatePush_53B030(a1 *server.Object) {
 	type pushUpdateData struct {
 		Force  float32
 		_      uint32
 		Radius float32
 	}
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+	obj1 := a1
 	ud := (*pushUpdateData)(obj1.UpdateData)
-	nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&obj1.PosVec), float32(ud.Force), 0, float32(ud.Radius), nil, 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040(&obj1.PosVec, float32(ud.Force), 0, float32(ud.Radius), nil, 0, 0)
 }
 
 func nox_xxx_updateElevatorShaft_53B380(a1 int32) int8 {
@@ -294,11 +293,10 @@ func nox_xxx_updateElevatorShaft_53B380(a1 int32) int8 {
 	return 0
 }
 
-func nox_xxx_fnElevatorShaft_53B410(a1, a2 int32) {
+func nox_xxx_fnElevatorShaft_53B410(a1 int32, a2 *server.Object) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	p2 := intPtr(a2)
-	obj2 := AsObjectP(p2)
+	obj2 := a2
 	if nox_xxx_map_57B850((*float2)(unsafe.Pointer(&obj2.PosVec)), (*float32)(unsafe.Pointer(&obj2.Shape)), (*float2)(unsafe.Pointer(&obj1.PosVec))) != 0 {
 		v2 := (*server.ElevatorUpdateData)(obj2.UpdateData)
 		v3 := (*server.ElevatorUpdateData)(v2.Target.UpdateData)
@@ -361,11 +359,10 @@ func nox_xxx_updateElevator_53B5D0(a1 *uint32) {
 	}
 }
 
-func nox_xxx_elevatorFn_53B750(a1, a2 int32) {
+func nox_xxx_elevatorFn_53B750(a1 int32, a2 *server.Object) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	p2 := intPtr(a2)
-	obj2 := AsObjectP(p2)
+	obj2 := a2
 	if nox_xxx_map_57B850((*float2)(unsafe.Pointer(&obj2.PosVec)), (*float32)(unsafe.Pointer(&obj2.Shape)), (*float2)(unsafe.Pointer(&obj1.PosVec))) != 0 {
 		v2 := (*server.ElevatorUpdateData)(obj2.UpdateData)
 		v3 := v2.Target

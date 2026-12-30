@@ -69,15 +69,15 @@ func sub_4E7540(a1, a2 *nox_object_t) {
 	if p1 == nil || p2 == nil || AsObjectP(p1).ObjClass&4 == 0 || AsObjectP(p2).ObjClass&4 == 0 || p1 == p2 {
 		return
 	}
-	pi := unitPlayerInfo(p2)
-	pi.Field3604 = uint32(unitPlayerInfo(p1).PlayerInd)
+	pi := unitPlayerInfo((*server.Object)(p2))
+	pi.Field3604 = uint32(unitPlayerInfo((*server.Object)(p1)).PlayerInd)
 	(*playerField3608_40)(pi.C()).Field3608 = gameFrame()
 	pi.Field3600 = 1
 }
 
-func sub_4EB9B0(a1, a2 int32) int32 {
+func sub_4EB9B0(a1 *server.Object, a2 int32) int32 {
 	// Sets the player of the owners of a2 (and its team) in the data of a1, or none.
-	ud := (*updateData40)(AsObjectP(intPtr(a1)).UpdateData)
+	ud := (*updateData40)(a1.UpdateData)
 	res := a2
 	if a2 != 0 {
 		res = int32(uintptr(unsafe.Pointer(nox_xxx_findParentChainPlayer_4EC580((*nox_object_t)(intPtr(a2))))))
@@ -134,10 +134,9 @@ func sub_4ECC00(a1 **int8) int32 {
 	return 0
 }
 
-func sub_4ECBD0(a1 int32) int32 {
-	p := intPtr(a1)
-	if uint32(AsObjectP(p).ObjClass)&0x10000000 == 0 {
+func sub_4ECBD0(a1 *server.Object) int32 {
+	if uint32(a1.ObjClass)&0x10000000 == 0 {
 		return 0
 	}
-	return sub_4ECC00((*initData40)(AsObjectP(p).InitData).Name)
+	return sub_4ECC00((*initData40)(a1.InitData).Name)
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the sprites of the walls (of their variations), the items of the
@@ -110,7 +111,7 @@ func TestClientWallsWeaponsTeamsBubbles(t *testing.T) {
 					def.Sprite8432[a4][wl[0]][v] = p
 				}
 			}
-			ret = []any{testMems{sp}.ref(uint32(ctest_sub_42A650(wl.ptr(0)))), wl.clone()}
+			ret = []any{testMems{sp}.ref(uint32(ctest_sub_42A650((*server.Wall)(wl.ptr(0))))), wl.clone()}
 		case 1:
 			// The player (of no player, of its weapons: of the bits 0 and 1 (not checked), 27 and
 			// over (not checked), of none, or of random ones).
@@ -202,7 +203,7 @@ func TestClientWallsWeaponsTeamsBubbles(t *testing.T) {
 				v = nets[r.IntN(len(nets))]
 			}
 			info.set32(2060, v)
-			ret = ctest_sub_46E080(info.addr(0))
+			ret = ctest_sub_46E080((*server.Player)(intPtr(info.addr(0))))
 			cl.Objs.List1 = nil
 		default:
 			// The bubbles (of their positions at 648 and 652 and their sizes at 672 and 676: large
@@ -243,7 +244,7 @@ func TestClientWallsWeaponsTeamsBubbles(t *testing.T) {
 					b2.set32(off+24, uint32(s2))
 				}
 			}
-			ret = ctest_sub_48E480(b1.ptr(0), b2.ptr(0))
+			ret = ctest_sub_48E480((*nox_chat_bubble_t)(b1.ptr(0)), (*nox_chat_bubble_t)(b2.ptr(0)))
 		}
 		res = append(res, ret, calls)
 	}

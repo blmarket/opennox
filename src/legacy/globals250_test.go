@@ -17,9 +17,9 @@ import (
 	crypt "github.com/opennox/noxcrypt"
 	"github.com/stretchr/testify/require"
 
+	"github.com/opennox/opennox/v1/client/audio/music"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
-	"github.com/opennox/opennox/v1/client/audio/music"
 )
 
 // Unit tests of C functions of the writes of the files of the players (of the sections of their
@@ -292,7 +292,7 @@ func TestPlayerFileSectionsMusicMapChecks(t *testing.T) {
 				info[i] = byte(r.Uint32())
 			}
 			b527728.set8(0, byte(r.Uint32()))
-			ret := ctest_sub_41A000(pstr.ptr(0), sv.ptr(0))
+			ret := ctest_sub_41A000(pstr.ptr(0), (*nox_savegame_xxx)(sv.ptr(0)))
 			cnt, log := ctest250Log()
 			res = append(res, "read", raw, len(enc), fpath, path, tab.u32(0) == 0, tab.u32(12) == 0, cbs,
 				ln, off, ret1, ret, cnt, log, sv.clone(), info.clone(), cryptfile.Global() == nil)
@@ -498,7 +498,7 @@ func TestPlayerFileSectionsMusicMapChecks(t *testing.T) {
 			for i := range sv {
 				sv[i] = byte(r.Uint32())
 			}
-			ret := ctest_sub_41A000(pstr.ptr(0), sv.ptr(0))
+			ret := ctest_sub_41A000(pstr.ptr(0), (*nox_savegame_xxx)(sv.ptr(0)))
 			cnt, log := ctest250Log()
 			res = append(res, "read2", raw, ln, off, ret, cnt, log, sv.clone(), info.clone())
 		case 1:

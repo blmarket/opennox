@@ -26,8 +26,8 @@ func ctest_sub_45DB90() int32 {
 	return sub_45DB90()
 }
 
-func ctest_sub_469B90(a1 unsafe.Pointer) int32 {
-	return sub_469B90((*int32)(a1))
+func ctest_sub_469B90(a1 *rgb56) int32 {
+	return sub_469B90(a1)
 }
 
 func ctest_sub_470680() int32 {

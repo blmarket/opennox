@@ -287,12 +287,12 @@ func nox_xxx_bookFillAll_45D570(a1, a2 int32) {
 	}
 }
 
-func sub_45D7D0(a1 *int32, a2 *int32) int32 {
+func sub_45D7D0(a1 *int2, a2 *int2) int32 {
 	cnt := *memmap.PtrInt32(0x5D4594, 1046680)
 	if cnt < 20 {
 		cnt++
-		p1 := (*int2)(unsafe.Pointer(a1))
-		p2 := (*int2)(unsafe.Pointer(a2))
+		p1 := a1
+		p2 := a2
 		off := uintptr(8 * cnt)
 		*memmap.PtrFloat32(0x5D4594, 1046676+off) = float32(float64(int32(p1.field_0)))
 		*memmap.PtrFloat32(0x5D4594, 1046680+off) = float32(float64(int32(p1.field_4)))
@@ -318,7 +318,7 @@ func sub_45D810() {
 
 func nox_xxx_book_45DBE0(a1 unsafe.Pointer, a2, a3 int32) unsafe.Pointer {
 	pack := nox_xxx_aClosewoodengat_587000_133480
-	nox_xxx_spellKeyPackSetSpell_45DC40(int32(uintptr(pack)), a2, a3)
+	nox_xxx_spellKeyPackSetSpell_45DC40((*quickBar)(pack), a2, a3)
 	if uintptr(a1) == 2 {
 		arr := (*quickBar)(pack).Current
 		if a2 != 0 && nox_xxx_spellHasFlags_424A50(int(a2), 0x600) {
@@ -331,8 +331,8 @@ func nox_xxx_book_45DBE0(a1 unsafe.Pointer, a2, a3 int32) unsafe.Pointer {
 	return a1
 }
 
-func nox_xxx_spellKeyPackSetSpell_45DC40(a1, a2, a3 int32) {
-	bar := (*quickBar)(intPtr(a1))
+func nox_xxx_spellKeyPackSetSpell_45DC40(a1 *quickBar, a2 int32, a3 int32) {
+	bar := a1
 	bar.Current[a3].Spell = uint32(a2)
 	if w := (*nox_window)(unsafe.Pointer(uintptr(bar.Buttons[a3]))); w != nil {
 		nox_xxx_wndWddSetTooltip_46B000(&w.draw_data, nox_xxx_spellTitle_424930(int(a2)))
@@ -359,7 +359,7 @@ func nox_xxx_bookSpellDrop_45DCA0(a1 int32, a2 int8, a3, a4 int32, a5 *int32) in
 			}
 			bar := &quickBars()[v6]
 			v7 := (*int32)(unsafe.Pointer(bar))
-			v9 := nox_xxx_spellBoxPointToWnd_45DE60(int32(uintptr(unsafe.Pointer(v7))), a3, a4)
+			v9 := nox_xxx_spellBoxPointToWnd_45DE60((*quickBar)(unsafe.Pointer(v7)), a3, a4)
 			if v9 >= 0 && v9 < 5 {
 				slot := bar.Current[v9]
 				v14 = uint16(slot.Spell)
@@ -376,7 +376,7 @@ func nox_xxx_bookSpellDrop_45DCA0(a1 int32, a2 int8, a3, a4 int32, a5 *int32) in
 				} else {
 					*dst = uint8(a2)
 				}
-				nox_xxx_updateSpellIcons_45DDF0(int32(uintptr(unsafe.Pointer(bar))))
+				nox_xxx_updateSpellIcons_45DDF0(bar)
 				break
 			}
 			v6++
@@ -429,7 +429,7 @@ func nox_xxx_clientUpdateButtonRow_45E110(a1 int32) int32 {
 		if dword_8531A0_2576 != 0 {
 			nox_xxx_clientPlaySoundSpecial_452D80(798, 100)
 		}
-		return nox_xxx_updateSpellIcons_45DDF0(int32(uintptr(pack)))
+		return nox_xxx_updateSpellIcons_45DDF0((*quickBar)(pack))
 	}
 	return a1
 }

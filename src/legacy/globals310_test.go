@@ -43,10 +43,10 @@ func TestSmallLegacyFiles310(t *testing.T) {
 
 	// 1. nox_xxx_playerIncrementElimDeath_4D8D40
 	obj[8] = 0
-	ctest_nox_xxx_playerIncrementElimDeath_4D8D40(uintptr(unsafe.Pointer(&obj[0])))
+	ctest_nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(unsafe.Pointer(&obj[0])))
 	writeU32(*(*uint32)(unsafe.Pointer(&pl[2140])))
 	obj[8] = 4 // player
-	ctest_nox_xxx_playerIncrementElimDeath_4D8D40(uintptr(unsafe.Pointer(&obj[0])))
+	ctest_nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(unsafe.Pointer(&obj[0])))
 	writeU32(*(*uint32)(unsafe.Pointer(&pl[2140])))
 
 	// 2. nox_xxx_playerReportAnything_4D9900
@@ -58,21 +58,21 @@ func TestSmallLegacyFiles310(t *testing.T) {
 	writeU32(uint32(ctest_nox_xxx_gameServerReadyMB_4DD180(99)))
 
 	// 4. sub_4DF3C0 (nil playerUnit)
-	ctest_sub_4DF3C0(unsafe.Pointer(&pl[0]))
+	ctest_sub_4DF3C0((*nox_playerInfo)(unsafe.Pointer(&pl[0])))
 
 	// 5. Effect functions (early-exit paths)
 	dmg, freeDmg := alloc.New(int32(10))
 	defer freeDmg()
 	obj[8] = 0
-	ctest_nox_xxx_effectRegeneration_4E01D0(0, 0)
-	ctest_nox_xxx_effectRegeneration_4E01D0(0, uintptr(unsafe.Pointer(&obj[0])))
-	ctest_nox_xxx_stunEffect_4E04D0(0, 0, 0, uintptr(unsafe.Pointer(&obj[0])))
-	ctest_nox_xxx_confuseEffect_4E0670(0, 0, 0, uintptr(unsafe.Pointer(&obj[0])))
-	ctest_nox_xxx_lightngEffect_4E06F0(0, 0, 0, 0)
-	ctest_nox_xxx_drainMEffect_4E0740(0, 0, 0, uintptr(unsafe.Pointer(&obj[0])), dmg)
-	ctest_nox_xxx_vampirismEffect_4E07C0(0, 0, 0, uintptr(unsafe.Pointer(&obj[0])), dmg)
-	ctest_nox_xxx_poisonEffect_4E0850(0, 0, 0, uintptr(unsafe.Pointer(&obj[0])))
-	ctest_nox_xxx_sympathyEffect_4E08E0(0, 0, 0, uintptr(unsafe.Pointer(&obj[0])), dmg)
+	ctest_nox_xxx_effectRegeneration_4E01D0(nil, nil)
+	ctest_nox_xxx_effectRegeneration_4E01D0(nil, (*server.Object)(unsafe.Pointer(&obj[0])))
+	ctest_nox_xxx_stunEffect_4E04D0(nil, 0, 0, uintptr(unsafe.Pointer(&obj[0])))
+	ctest_nox_xxx_confuseEffect_4E0670(nil, 0, 0, uintptr(unsafe.Pointer(&obj[0])))
+	ctest_nox_xxx_lightngEffect_4E06F0(nil, 0, 0, 0)
+	ctest_nox_xxx_drainMEffect_4E0740(nil, 0, nil, uintptr(unsafe.Pointer(&obj[0])), dmg)
+	ctest_nox_xxx_vampirismEffect_4E07C0(nil, 0, nil, (*server.Object)(unsafe.Pointer(&obj[0])), dmg)
+	ctest_nox_xxx_poisonEffect_4E0850(nil, 0, nil, uintptr(unsafe.Pointer(&obj[0])))
+	ctest_nox_xxx_sympathyEffect_4E08E0(nil, 0, nil, uintptr(unsafe.Pointer(&obj[0])), dmg)
 
 	// 6. nox_xxx_damageDefaultProc_4E0B30
 	writeI32(ctest_nox_xxx_damageDefaultProc_4E0B30(0, 0, 0, 10, 0))
@@ -94,7 +94,7 @@ func TestSmallLegacyFiles310(t *testing.T) {
 	writeU32(*(*uint32)(unsafe.Pointer(&ud[1440])))
 
 	// 7. nox_xxx_gameballOnPlayerDamage_4E1230
-	ctest_nox_xxx_gameballOnPlayerDamage_4E1230(0, uintptr(unsafe.Pointer(&obj[0])), 10)
+	ctest_nox_xxx_gameballOnPlayerDamage_4E1230(nil, uintptr(unsafe.Pointer(&obj[0])), 10)
 
 	// 8. sub_4E14B0 & nox_xxx_damageArmor_4E1500
 	writeI32(ctest_sub_4E14B0(0, 0, 0, 10, 0))

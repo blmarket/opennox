@@ -206,22 +206,22 @@ func TestSmallLegacyFiles329(t *testing.T) {
 		putU32(spBuf, 16, uint32(uintptr(plrPtr)))
 		putF32(spBuf, 28, 500.0)
 		putF32(spBuf, 32, 500.0)
-		r := g329ManaBomb(spPtr)
+		r := g329ManaBomb((*server.DurSpell)(spPtr))
 		rec32("mb_plr", uint32(r), getU32(spBuf, 72), getU32(spBuf, 80), getU32(plrBuf, 120), boolU32(getU32(spBuf, 76) != 0))
 
 		// Boom tick (not ready yet, mana >= 15)
 		putU32(spBuf, 68, 130)
-		r = g329ManaBombBoom(spPtr)
+		r = g329ManaBombBoom((*server.DurSpell)(spPtr))
 		rec32("mb_tick1", uint32(r), getU32(spBuf, 72), boolU32(getU32(spBuf, 76) != 0))
 
 		// Boom tick with mana < 15 -> deletes charge obj
 		putU16(udBuf, 138, 10)
-		r = g329ManaBombBoom(spPtr)
+		r = g329ManaBombBoom((*server.DurSpell)(spPtr))
 		rec32("mb_tick2", uint32(r), getU32(spBuf, 76))
 
 		// Boom trigger (mana == 0)
 		putU16(udBuf, 138, 0)
-		r = g329ManaBombBoom(spPtr)
+		r = g329ManaBombBoom((*server.DurSpell)(spPtr))
 		rec32("mb_boom_plr", uint32(r), getU32(spBuf, 84))
 
 		// sub_531290 cleanup
@@ -235,18 +235,18 @@ func TestSmallLegacyFiles329(t *testing.T) {
 		putU32(spBuf, 20, 1) // trap
 		putF32(spBuf, 28, 500.0)
 		putF32(spBuf, 32, 500.0)
-		r = g329ManaBomb(spPtr)
+		r = g329ManaBomb((*server.DurSpell)(spPtr))
 		rec32("mb_trap_init", uint32(r), getU32(spBuf, 68), getU32(spBuf, 72))
 		s.SetFrame(125) // 130 - 125 < 10 -> deletes charge
-		r = g329ManaBombBoom(spPtr)
+		r = g329ManaBombBoom((*server.DurSpell)(spPtr))
 		rec32("mb_trap_tick", uint32(r), getU32(spBuf, 76))
 		s.SetFrame(129) // a1[17]-1 == 129 -> boom!
-		r = g329ManaBombBoom(spPtr)
+		r = g329ManaBombBoom((*server.DurSpell)(spPtr))
 		rec32("mb_trap_boom", uint32(r), getU32(spBuf, 84))
 
 		// Boom nil check
 		clear(spBuf)
-		rec32("mb_nil", uint32(g329ManaBombBoom(spPtr)))
+		rec32("mb_nil", uint32(g329ManaBombBoom((*server.DurSpell)(spPtr))))
 	}
 
 	// --- 2. nox_xxx_spellTurnUndeadCreate_531310 ---
@@ -269,11 +269,11 @@ func TestSmallLegacyFiles329(t *testing.T) {
 		clear(spBuf)
 		s.SetFrame(200)
 		putU32(spBuf, 8, 2)
-		rec32("531490_nil", uint32(g329Sub531490(spPtr)))
+		rec32("531490_nil", uint32(g329Sub531490((*server.DurSpell)(spPtr))))
 		putU32(spBuf, 48, uint32(uintptr(monPtr)))
-		rec32("531490_mon", uint32(g329Sub531490(spPtr)))
+		rec32("531490_mon", uint32(g329Sub531490((*server.DurSpell)(spPtr))))
 		putU32(spBuf, 48, uint32(uintptr(plrPtr)))
-		r := g329Sub531490(spPtr)
+		r := g329Sub531490((*server.DurSpell)(spPtr))
 		rec32("531490_ok", uint32(r), getU32(spBuf, 68), getU32(plrBuf, 340))
 
 		// sub_5314F0
@@ -289,7 +289,7 @@ func TestSmallLegacyFiles329(t *testing.T) {
 
 		// sub_531560
 		putU32(spBuf, 48, uint32(uintptr(plrPtr)))
-		g329Sub531560(spPtr)
+		g329Sub531560((*server.DurSpell)(spPtr))
 		rec32("531560_ok", getU32(plrBuf, 340))
 	}
 
@@ -358,26 +358,26 @@ func TestSmallLegacyFiles329(t *testing.T) {
 		clear(spBuf)
 		putU32(spBuf, 8, 2)
 		// nil -> 1
-		rec32("mg_nil", uint32(g329CreateMoonglow(spPtr)))
+		rec32("mg_nil", uint32(g329CreateMoonglow((*server.DurSpell)(spPtr))))
 		// monster -> applies buff 15, returns 1
 		putU32(spBuf, 48, uint32(uintptr(monPtr)))
-		rec32("mg_mon", uint32(g329CreateMoonglow(spPtr)), getU32(monBuf, 340))
-		g329Sub531AF0(spPtr)
+		rec32("mg_mon", uint32(g329CreateMoonglow((*server.DurSpell)(spPtr))), getU32(monBuf, 340))
+		g329Sub531AF0((*server.DurSpell)(spPtr))
 		rec32("mg_mon_off", getU32(monBuf, 340))
 
 		// player without flag 0x10 at pl+3680 -> 2944, 2944
 		putU32(spBuf, 48, uint32(uintptr(plrPtr)))
 		plBuf[3680] = 0
-		r := g329CreateMoonglow(spPtr)
+		r := g329CreateMoonglow((*server.DurSpell)(spPtr))
 		rec32("mg_plr_def", uint32(r), boolU32(getU32(spBuf, 72) != 0), getU32(plrBuf, 340))
-		g329Sub531AF0(spPtr)
+		g329Sub531AF0((*server.DurSpell)(spPtr))
 		rec32("mg_plr_off", getU32(spBuf, 72), getU32(plrBuf, 340))
 
 		// player with flag 0x10 at pl+3680 -> cursor coords
 		plBuf[3680] = 0x10
 		putU32(plBuf, 2284, 800)
 		putU32(plBuf, 2288, 900)
-		r = g329CreateMoonglow(spPtr)
+		r = g329CreateMoonglow((*server.DurSpell)(spPtr))
 		rec32("mg_plr_cur", uint32(r), boolU32(getU32(spBuf, 72) != 0))
 	}
 

@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that free objects of allocation classes (important messages, screen
@@ -114,7 +115,7 @@ func TestImportantMsgsAck(t *testing.T) {
 		case 3:
 			if n > 0 {
 				i, a3 := r.IntN(n), r.IntN(4)
-				ctest_sub_4E54D0(int32(1)<<a3|int32(r.IntN(16)), msgs[i].ptr(0), int32(a3))
+				ctest_sub_4E54D0(int32(1)<<a3|int32(r.IntN(16)), (*nox_important_msg_t)(msgs[i].ptr(0)), int32(a3))
 			}
 		}
 		order := listOrder(head.u32(0), msgs, 408)
@@ -159,7 +160,7 @@ func TestClassListsFree(t *testing.T) {
 		items.set32(0, uint32(uintptr(h)))
 		objs := classObjects(h, n, 16)
 		h1, _ := linkList(objs, 8, 12)
-		res = append(res, ctest_sub_50F6B0(unsafe.Pointer(uintptr(h1))), freeOrder(h, objs))
+		res = append(res, ctest_sub_50F6B0((*server.TradeItem)(unsafe.Pointer(uintptr(h1)))), freeOrder(h, objs))
 
 		h = newTestClass(t, 148, 5)
 		monsters.set32(0, uint32(uintptr(h)))
@@ -175,7 +176,7 @@ func TestClassListsFree(t *testing.T) {
 		objs := classObjects(h, 3, 20)
 		h1, _ := linkList(objs, 12, 16)
 		healthList.set32(0, h1)
-		ctest_sub_49A880(objs[i].ptr(0))
+		ctest_sub_49A880((*nox_health_change_t)(objs[i].ptr(0)))
 		res = append(res, listOrder(healthList.u32(0), objs, 12), freeOrder(h, objs))
 	}
 	require.Equal(t, "d659fa61cb5ef33bfe31c0b82be34d87815dcbe7", hashResults(res...))
@@ -261,7 +262,7 @@ func TestSpawnOfMonsterFree(t *testing.T) {
 	cls := cvar(ctestvar_nox_alloc_spawn_2386216()).restored(t)
 	spawns := cvar(ctestvar_dword_5d4594_2386212()).restored(t)
 	var res []any
-	ctest_sub_50E140(0)
+	ctest_sub_50E140(nil)
 	for k := 0; k < 8; k++ {
 		h := newTestClass(t, 12, 4)
 		cls.set32(0, uint32(uintptr(h)))
@@ -279,7 +280,7 @@ func TestSpawnOfMonsterFree(t *testing.T) {
 		if k&6 != 0 {
 			ud.setPtr(2196, objs[k>>1-1])
 		}
-		ctest_sub_50E140(a1.addr(0))
+		ctest_sub_50E140((*server.Object)(intPtr(a1.addr(0))))
 		res = append(res, ud.u32(2192), ud.u32(2196), ud2[86], listOrder(spawns.u32(0), objs, 4), freeOrder(h, objs))
 	}
 	require.Equal(t, "df64fd8ae797509d4bd39195da0a8f3190036b72", hashResults(res...))

@@ -58,8 +58,8 @@ func ctestfn_sub_4BD9B0() unsafe.Pointer {
 	return cptr_sub_4BD9B0
 }
 
-func ctest_sub_4BD7C0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_4BD7C0((*nox_audio_voice_t)(a1)))
+func ctest_sub_4BD7C0(a1 *nox_audio_voice_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_4BD7C0(a1))
 }
 
 func ctest_sub_4BD8C0(a1 int32) int32 {
@@ -70,8 +70,8 @@ func ctest_sub_4BD940(a1 int32) int32 {
 	return sub_4BD940(a1)
 }
 
-func ctest_sub_4BD9B0(a1 unsafe.Pointer) int32 {
-	return sub_4BD9B0((*nox_audio_voice_t)(a1))
+func ctest_sub_4BD9B0(a1 *nox_audio_voice_t) int32 {
+	return sub_4BD9B0(a1)
 }
 
 func ctest_sub_4BDA80(a1 int32) int32 {

@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of GAME3_2.c, ported to Go. They keep their C names and signatures, for the C code that
@@ -287,26 +288,26 @@ type spellEffectArg struct {
 	Charges uint32
 }
 
-func nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5 int32, a6 *int32) int32 {
-	*a6 = bool2Cint((*spellEffectArg)(intPtr(a1)).Charges >= 1)
+func nox_xxx_inversionEffect_4E03D0(a1 *spellEffectArg, a2 int32, a3 int32, a4 int32, a5 int32, a6 *int32) int32 {
+	*a6 = bool2Cint(a1.Charges >= 1)
 	return *a6
 }
 
-func nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5 int32, a6 *int32) int32 {
-	*a6 = bool2Cint((*spellEffectArg)(intPtr(a1)).Charges < 1)
+func nox_xxx_gripEffect_4E0480(a1 *spellEffectArg, a2 int32, a3 int32, a4 int32, a5 int32, a6 *int32) int32 {
+	*a6 = bool2Cint(a1.Charges < 1)
 	return *a6
 }
 
-func sub_4E1400(a1 int32, a2 *uint32) int32 {
+func sub_4E1400(a1 *server.Object, a2 *server.Object) int32 {
 	if a2 == nil {
-		obj1 := AsObjectP(intPtr(a1))
+		obj1 := a1
 		v2 := uint32(obj1.ObjClass)
 		if v2&4 != 0 {
 			return 1
 		}
 		return bool2Cint(v2&2 != 0 && byte(obj1.ObjSubClass)&0x10 != 0)
 	}
-	obj2 := AsObjectP(unsafe.Pointer(a2))
+	obj2 := a2
 	v4 := uint32(obj2.ObjClass)
 	if v4&0x1000 != 0 {
 		if uint32(obj2.ObjSubClass)&0x47F0000 == 0 {
@@ -325,12 +326,11 @@ func sub_4E1400(a1 int32, a2 *uint32) int32 {
 	return int32((uint8(v4) >> 1) & 1)
 }
 
-func sub_4E1470(a1 int32) int32 {
-	p := intPtr(a1)
-	if p == nil {
+func sub_4E1470(a1 *server.Object) int32 {
+	if a1 == nil {
 		return 0
 	}
-	obj := AsObjectP(p)
+	obj := a1
 	return bool2Cint(uint32(obj.ObjClass)&0x1000000 != 0 && uint32(obj.ObjSubClass)&0x4000 != 0)
 }
 

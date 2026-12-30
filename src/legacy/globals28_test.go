@@ -5,6 +5,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -105,7 +106,7 @@ func TestNetReports(t *testing.T) {
 		var ret any
 		switch r.IntN(28) {
 		case 0:
-			ret = ctest_sub_4D6A20(a1, u.addr(0))
+			ret = ctest_sub_4D6A20(a1, (*server.Object)(intPtr(u.addr(0))))
 		case 1:
 			ret = ctest_sub_4D7280(a1, c1)
 		case 2:
@@ -115,7 +116,7 @@ func TestNetReports(t *testing.T) {
 		case 4:
 			ret = ctest_nox_xxx_netNotifyRate_4D7F10(a1)
 		case 5:
-			ret = ctest_nox_xxx_netReportObjectPoison_4D7F40(u.addr(0), testUnit(t, r).ptr(0), c1)
+			ret = ctest_nox_xxx_netReportObjectPoison_4D7F40((*server.Object)(intPtr(u.addr(0))), (*nox_object_t)(testUnit(t, r).ptr(0)), c1)
 		case 6:
 			ret = ctest_nox_xxx_netReportAnimFrame_4D81F0(a1, u.ptr(0))
 		case 7:
@@ -123,9 +124,9 @@ func TestNetReports(t *testing.T) {
 		case 8:
 			ret = ctest_nox_xxx_netReportPlrStatus_4D8270(u.addr(0))
 		case 9:
-			ret = ctest_nox_xxx_netReportCharges_4D82B0(a1, u.ptr(0), c1, c2)
+			ret = ctest_nox_xxx_netReportCharges_4D82B0(a1, (*nox_object_t)(u.ptr(0)), c1, c2)
 		case 10:
-			ret = ctest_nox_xxx_netReportDequip_4D8590(a1, u.ptr(0))
+			ret = ctest_nox_xxx_netReportDequip_4D8590(a1, (*nox_object_t)(u.ptr(0)))
 		case 11:
 			ret = ctest_nox_xxx_netReportTotalHealth_4D85C0(a1, u.ptr(0)) != 0
 		case 12:
@@ -139,11 +140,11 @@ func TestNetReports(t *testing.T) {
 			if h := u.u32(556); h != 0 && r.IntN(3) == 0 {
 				cmemAt(unsafe.Pointer(uintptr(h)), 8).set16(4, 0)
 			}
-			ret = ctest_nox_xxx_itemReportHealth_4D87A0(a1, u.ptr(0)) != 0
+			ret = ctest_nox_xxx_itemReportHealth_4D87A0(a1, (*nox_object_t)(u.ptr(0))) != 0
 		case 16:
 			ret = uint32(ctest_nox_xxx_netReportStamina_4D8800(a1, u.addr(0))) == uint32(u.addr(0))
 		case 17:
-			ret = ctest_sub_4D8840(a1, u.addr(0))
+			ret = ctest_sub_4D8840(a1, (*server.Object)(intPtr(u.addr(0))))
 		case 18:
 			ret = uint32(ctest_sub_4D8870(a1, u.addr(0))) == uint32(u.addr(0))
 		case 19:
@@ -155,19 +156,19 @@ func TestNetReports(t *testing.T) {
 		case 20:
 			ret = ctest_nox_xxx_netReportArmorVal_4D8A30(a1, int32(r.Uint32()))
 		case 21:
-			ret = ctest_nox_xxx_netReportDrop_4D8B50(a1, u.ptr(0))
+			ret = ctest_nox_xxx_netReportDrop_4D8B50(a1, (*nox_object_t)(u.ptr(0)))
 		case 22:
 			ret = uint32(ctest_nox_xxx_netSendDMWinner_4D8B90(ua, c1)) == uint32(ua)
 		case 23:
-			ret = ctest_nox_xxx_netSendDMTeamWinner_4D8BF0(ua, c1)
+			ret = ctest_nox_xxx_netSendDMTeamWinner_4D8BF0((*server.Team)(intPtr(ua)), c1)
 		case 24:
-			ret = ctest_nox_xxx_netFlagballWinner_4D8C40(u.addr(0))
+			ret = ctest_nox_xxx_netFlagballWinner_4D8C40((*server.Team)(intPtr(u.addr(0))))
 		case 25:
-			ret = ctest_nox_xxx_netFlagWinner_4D8C40_4D8C80(ua, c1)
+			ret = ctest_nox_xxx_netFlagWinner_4D8C40_4D8C80((*server.Team)(intPtr(ua)), c1)
 		case 26:
 			ret = uint32(ctest_nox_xxx_scavengerHuntReport_4D8CD0(u.addr(0))) == uint32(u.addr(0))
 		default:
-			ret = ctest_nox_xxx_netReportLesson_4D8EF0(u.ptr(0))
+			ret = ctest_nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(u.ptr(0)))
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}

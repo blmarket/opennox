@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"encoding/binary"
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/server"
 	"unsafe"
 
@@ -47,7 +48,7 @@ func sub_4533D0(a1, a2, a3, a4 int32) int32 {
 		sub_459D50(1)
 	case 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1531, 1532, 1533:
 		w464 := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045464)))
-		v5 := sub_4A4800(int32(uintptr(w464.widget_data)))
+		v5 := sub_4A4800((*gui.ScrollListBoxData)(w464.widget_data))
 		v11 := (*uint16)(unsafe.Pointer(uintptr(uint32(g321_call_field_94(w464, 16406, uint32(int32(v5)+int32(v3)-1520), 0)))))
 		var v6 int32
 		if dword_5d4594_1045460 != 0 {
@@ -98,7 +99,7 @@ func sub_4533D0(a1, a2, a3, a4 int32) int32 {
 	return 0
 }
 
-func nox_xxx_guiServerAccessLoad_4541D0(a1 int32) int32 {
+func nox_xxx_guiServerAccessLoad_4541D0(a1 *nox_window) int32 {
 	if dword_5d4594_1045516 != 0 {
 		return 0
 	}
@@ -110,7 +111,7 @@ func nox_xxx_guiServerAccessLoad_4541D0(a1 int32) int32 {
 	root := g321_new_access_win(fname)
 	dword_5d4594_1045516 = uint32(uintptr(unsafe.Pointer(root)))
 	nox_draw_setTabWidth_43FE20(100)
-	sub_46B120(root, (*nox_window)(unsafe.Pointer(uintptr(uint32(a1)))))
+	sub_46B120(root, a1)
 
 	childU32 := func(id int32) uint32 {
 		return uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(root, int(id)))))
@@ -164,7 +165,7 @@ func nox_xxx_guiServerAccessLoad_4541D0(a1 int32) int32 {
 	sub_454740()
 	sub_454640()
 	if nox_common_gameFlags_check_40A5C0(1) {
-		nox_xxx_wndSetDrawFn_46B340(int32(dword_5d4594_1045516), (*[0]byte)(cptr_sub_454A90))
+		nox_xxx_wndSetDrawFn_46B340((*nox_window)(intPtr(int32(dword_5d4594_1045516))), (*[0]byte)(cptr_sub_454A90))
 	}
 	nox_xxx_wndRetNULL_46A8A0()
 	return int32(dword_5d4594_1045516)
@@ -265,9 +266,9 @@ func nox_xxx_windowAccessProc_454BA0(a1 int32, a2 int32, a3 *int32, a4 int32) in
 				v19 := nox_xxx_wndGetChildByID_46B0C0(root, 10207)
 				v19.draw_data.field_0 |= 4
 				nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045532))), 1)
-				sub_46ACE0(rootU, 10188, 10190, 1)
+				sub_46ACE0((*nox_window)(unsafe.Pointer(rootU)), 10188, 10190, 1)
 				nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045528))), 0)
-				sub_46ACE0(rootU, 10185, 10187, 0)
+				sub_46ACE0((*nox_window)(unsafe.Pointer(rootU)), 10185, 10187, 0)
 			}
 			return 0
 		case 10103:
@@ -385,16 +386,16 @@ func nox_xxx_windowAccessProc_454BA0(a1 int32, a2 int32, a3 *int32, a4 int32) in
 			return 0
 		case 10206:
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045532))), 0)
-			sub_46ACE0(rootU, 10188, 10190, 0)
+			sub_46ACE0((*nox_window)(unsafe.Pointer(rootU)), 10188, 10190, 0)
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045528))), 1)
-			sub_46ACE0(rootU, 10185, 10187, 1)
+			sub_46ACE0((*nox_window)(unsafe.Pointer(rootU)), 10185, 10187, 1)
 			dword_5d4594_1045596 = dword_5d4594_1045532
 			return 0
 		case 10207:
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045532))), 1)
-			sub_46ACE0(rootU, 10188, 10190, 1)
+			sub_46ACE0((*nox_window)(unsafe.Pointer(rootU)), 10188, 10190, 1)
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045528))), 0)
-			sub_46ACE0(rootU, 10185, 10187, 0)
+			sub_46ACE0((*nox_window)(unsafe.Pointer(rootU)), 10185, 10187, 0)
 			dword_5d4594_1045596 = dword_5d4594_1045528
 			return 0
 		default:
@@ -407,9 +408,9 @@ func nox_xxx_windowAccessProc_454BA0(a1 int32, a2 int32, a3 *int32, a4 int32) in
 				return 0
 			}
 			if sub_455770() != 0 {
-				sub_46AD20(rootU, 10191, 10192, 1)
+				sub_46AD20((*nox_window)(unsafe.Pointer(rootU)), 10191, 10192, 1)
 			} else {
-				sub_46AD20(rootU, 10191, 10192, 0)
+				sub_46AD20((*nox_window)(unsafe.Pointer(rootU)), 10191, 10192, 0)
 			}
 			return 0
 		}
@@ -491,7 +492,7 @@ func sub_455950(a1 *uint16) {
 		if v1 != -1 {
 			g321_call_field_94((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045536))), 16398, uint32(uint32(v1)), 0)
 			if sub_455770() == 0 {
-				sub_46AD20((*uint32)(unsafe.Pointer(uintptr(dword_5d4594_1045516))), 10191, 10192, 0)
+				sub_46AD20((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045516))), 10191, 10192, 0)
 			}
 		}
 	}
@@ -537,7 +538,7 @@ func sub_455A50(a1 int8) int8 {
 	*memmap.PtrUint32(0x5D4594, 1045608) = 1
 	*memmap.PtrUint32(0x5D4594, 1045624) = 0
 	w604 := (*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1045604)))
-	sub_46ACE0((*uint32)(unsafe.Pointer(w604)), 8811, 8826, 1)
+	sub_46ACE0(w604, 8811, 8826, 1)
 	*memmap.PtrUint8(0x5D4594, 1045628) = uint8(a1)
 	if a1 != 0 {
 		for v3 := int32(0); v3 < int32(*memmap.PtrUint8(0x5D4594, 1045628)); v3++ {
@@ -589,7 +590,7 @@ func sub_456500() int32 {
 			nc := int32(jp.NetCodeVal)
 			sub_457140(nc, (*uint16)(unsafe.Pointer(&jp.NameFinal[0])))
 			v4 := nox_xxx_objGetTeamByNetCode_418C80(nc)
-			if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(v4)))) != 0 {
+			if nox_xxx_servObjectHasTeam_419130((*server.ObjectTeam)(unsafe.Pointer(v4))) != 0 {
 				sub_4571A0(nc, int32((*server.ObjectTeam)(unsafe.Pointer(v4)).ID))
 			}
 		}

@@ -60,14 +60,14 @@ func g322SetPlayrlstWins(w684, w688, w692 uint32) {
 	dword_5d4594_1045692 = uint32(w692)
 }
 
-func g322SetServOptWins(w492, w496 uint32, w512 unsafe.Pointer, w516, w520 uint32) {
+func g322SetServOptWins(w492, w496 uint32, w512 *nox_window, w516, w520 uint32) {
 	dword_5d4594_1046492 = uint32(w492)
 	dword_5d4594_1046496 = uint32(w496)
-	dword_5d4594_1046512 = (*nox_window)(w512)
+	dword_5d4594_1046512 = w512
 	dword_5d4594_1046516 = uint32(w516)
 	dword_5d4594_1046520 = uint32(w520)
 }
 
-func g322InitList(p unsafe.Pointer) {
-	nox_common_list_clear_425760((*nox_list_item_t)(p))
+func g322InitList(p *nox_list_item_t) {
+	nox_common_list_clear_425760(p)
 }

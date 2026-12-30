@@ -1,11 +1,14 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 func nox_xxx_netSendFxAllCli_523030(pos *float2, data unsafe.Pointer, size int32) int32 {
 	for unit := nox_xxx_getFirstPlayerUnit_4DA7C0(); unit != nil; unit = nox_xxx_getNextPlayerUnit_4DA7F0(unit) {
 		camera := unsafe.Pointer(unit)
-		pl := unitPlayerInfo(camera)
+		pl := unitPlayerInfo((*server.Object)(camera))
 		if uint8(pl.Field3680)&3 != 0 {
 			if watched := unsafe.Pointer(pl.CameraFollowObj); watched != nil {
 				camera = watched
@@ -48,8 +51,8 @@ func nox_xxx_sendArrowTrapFX_5238A0(p *float32, arg int8) {
 	sendPointEffect((*float2)(unsafe.Pointer(p)), []byte{161}, byte(arg))
 }
 
-func nox_xxx_netSendVampFx_523270(op int8, coords *int16, arg int16) int32 {
-	c := (*int4)(unsafe.Pointer(coords))
+func nox_xxx_netSendVampFx_523270(op int8, coords *int4, arg int16) int32 {
+	c := coords
 	x, y := uint16(c.field_8), uint16(c.field_C)
 	pos := float2{field_0: float32(x), field_4: float32(y)}
 	data := pkt([]byte{byte(op)}, uint16(c.field_0), uint16(c.field_4), x, y, uint16(arg))
@@ -71,12 +74,12 @@ func nox_xxx_netSendShieldFx_523670(unit int32, source *float32) int32 {
 		delta := float2{field_0: pos.field_0 - src.field_0, field_4: pos.field_4 - src.field_4}
 		angle = nox_xxx_math_509ED0(&delta)
 	}
-	data := pkt([]byte{128}, unitCode(p), byte(nox_xxx_math_509EA0(angle)))
+	data := pkt([]byte{128}, unitCode((*nox_object_t)(p)), byte(nox_xxx_math_509EA0(angle)))
 	return nox_xxx_netSendFxAllCli_523030(pos, unsafe.Pointer(&data[0]), int32(len(data)))
 }
 
 func nox_xxx_netUpdateObjectSpecial_527E50(player, obj *nox_object_t) int32 {
-	ind := unitPlayer(unsafe.Pointer(player))
+	ind := unitPlayer((*server.Object)(unsafe.Pointer(player)))
 	if obj == nil || ind >= 32 {
 		return 1
 	}
@@ -117,7 +120,7 @@ func nox_xxx_netUpdateObjectSpecial_527E50(player, obj *nox_object_t) int32 {
 		*flags &^= 0x2000000
 	}
 	if *flags&0x4000000 != 0 {
-		nox_xxx_netSendReportNPC_4D93A0(ind, int32(uintptr(p)))
+		nox_xxx_netSendReportNPC_4D93A0(ind, (*server.Object)(p))
 		*flags &^= 0x4000000
 	}
 	return 1

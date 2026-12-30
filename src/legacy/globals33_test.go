@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the units of players (to count them, and open the doors of the
@@ -145,7 +146,7 @@ func TestShopItemRemove(t *testing.T) {
 			nonAddr(all, objs[i], 36)
 			nonAddr(all, items[i], 4)
 		}
-		ret := ctest_sub_50E7A0(ts.ptr(0), item)
+		ret := ctest_sub_50E7A0((*server.TradeSession)(ts.ptr(0)), (*server.Object)(intPtr(item)))
 		// (The items, and their objects, by their references: of their starts only, for the random
 		// words.)
 		all := append(append(testMems{}, items...), objs...)

@@ -10,13 +10,13 @@ import (
 
 	"github.com/opennox/libs/ifs"
 
-	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/binfile"
-	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/client/audio/ail"
-	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/internal/ccall"
 	"github.com/opennox/opennox/v1/common/interp"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/binfile"
+	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/legacy"
 )
 
 var (
@@ -204,7 +204,7 @@ func sub_43F060(a1p unsafe.Pointer) int {
 	timers := voice.Timers()
 	smp.SetVolume(audioLevel(timers.Timers[0].Current))
 	smp.SetPan(audioLevel(timers.Timers[2].Current))
-	v2 := legacy.Sub_486640(timers.C(), int((*legacy.AudioFormat)(s.Field4).SampleRate))
+	v2 := legacy.Sub_486640(timers, int((*legacy.AudioFormat)(s.Field4).SampleRate))
 	smp.SetPlaybackRate(v2)
 	return 0
 }

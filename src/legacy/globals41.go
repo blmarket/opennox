@@ -23,11 +23,11 @@ func sub_4F7DB0(a1 int32, a2 int8) {
 		return
 	}
 	asPlayerUpdate(AsObjectP(p).UpdateData).Field22_3 -= uint8(a2)
-	nox_xxx_netReportStamina_4D8800(unitPlayer(p), a1)
+	nox_xxx_netReportStamina_4D8800(unitPlayer((*server.Object)(p)), a1)
 }
 
-func sub_500CA0(a1, a2 int32) int32 {
-	if a2 == 0 || AsObjectP(intPtr(a2)).ObjClass&4 == 0 {
+func sub_500CA0(a1 int32, a2 *server.Object) int32 {
+	if a2 == nil || a2.ObjClass&4 == 0 {
 		return 0
 	}
 	return int32(memmap.Uint32(0x587000, uintptr(217668+4*a1)))
@@ -90,4 +90,3 @@ func sub_51A940(a1 int32) int32 {
 	*memmap.PtrUint32(0x5D4594, 2388656) = uint32(a1)
 	return a1
 }
-

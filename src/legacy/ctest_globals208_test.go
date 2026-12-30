@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/gui"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -18,8 +21,8 @@ func ctestvar_dword_5d4594_1062492() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1062492), int(unsafe.Sizeof(dword_5d4594_1062492))
 }
 
-func ctest_nox_xxx_drawShield_499810(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_drawShield_499810((*nox_draw_viewport_t)(a1), (*nox_drawable)(a2))
+func ctest_nox_xxx_drawShield_499810(a1 *nox_draw_viewport_t, a2 *nox_drawable) int32 {
+	return nox_xxx_drawShield_499810(a1, a2)
 }
 
 func ctest_sub_4C2A00(a1 int32, a2 int32, a3 int32, a4 int32, a5 unsafe.Pointer) int32 {
@@ -30,6 +33,6 @@ func ctest_nox_xxx_quickbarTrapUpDownDraw_45F6F0(a1 unsafe.Pointer) int32 {
 	return nox_xxx_quickbarTrapUpDownDraw_45F6F0((*uint32)(a1))
 }
 
-func ctest_sub_465D50_draw(a1 int32) int32 {
+func ctest_sub_465D50_draw(a1 *gui.Window) int32 {
 	return sub_465D50_draw(a1)
 }

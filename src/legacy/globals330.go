@@ -5,25 +5,26 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
-func g330PushAction(a1 int32, act int) unsafe.Pointer {
-	return nox_xxx_monsterPushAction_50A260_impl((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), act, nil, 0)
+func g330PushAction(a1 *nox_object_t, act int) unsafe.Pointer {
+	return nox_xxx_monsterPushAction_50A260_impl(a1, act, nil, 0)
 }
 
 func nox_xxx_TODOsomeCallingMeleeAttack_531B40(a1, a2 int32) *int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	v2 := uintptr(uint32(uintptr(AsObjectP(p1).UpdateData)))
 	if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p1), 29) == 0 {
-		if r := nox_xxx_mobCastRelated2_540D90(a1, a2); r != 0 {
+		if r := nox_xxx_mobCastRelated2_540D90(a1, (*nox_object_t)(intPtr(a2))); r != 0 {
 			return (*int32)(unsafe.Pointer(uintptr(uint32(r))))
 		}
 	}
-	if nox_xxx_monsterCanShoot_534280(a1) != 0 {
+	if nox_xxx_monsterCanShoot_534280((*server.Object)(intPtr(a1))) != 0 {
 		v4 := nox_xxx_monsterCanMelee_534220(a1)
 		if v4 != 0 && float64(nox_xxx_calcDistance_4E6C00((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(uintptr(uint32(a2)))))) <
 			float64(asMonsterUpdate(unsafe.Pointer(v2)).MonsterDef.MissileAttackRange212)*0.5 {
@@ -37,43 +38,43 @@ func nox_xxx_TODOsomeCallingMeleeAttack_531B40(a1, a2 int32) *int32 {
 	if r := nox_xxx_monsterCanCast_534300((*nox_object_t)(p1)); r != 0 {
 		return (*int32)(unsafe.Pointer(uintptr(uint32(r))))
 	}
-	return sub_531C10(a1, a2)
+	return sub_531C10((*nox_object_t)(intPtr(a1)), a2)
 }
 
 func nox_xxx_monsterAction_531C60(a1, a2 int32) *int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
 	v2 := uintptr(uint32(uintptr(AsObjectP(p1).UpdateData)))
-	if v3 := g330PushAction(a1, 60); v3 != nil {
+	if v3 := g330PushAction((*nox_object_t)(intPtr(a1)), 60); v3 != nil {
 		(*server.AIStackItem)(v3).Args[0] = uintptr(uint32(a2))
 	}
-	if v4 := g330PushAction(a1, 42); v4 != nil {
+	if v4 := g330PushAction((*nox_object_t)(intPtr(a1)), 42); v4 != nil {
 		(*server.AIStackItem)(v4).Args[0] = uintptr(uint32(a2))
 	}
-	if nox_xxx_monsterCanShoot_534280(a1) != 0 {
-		if v5 := g330PushAction(a1, 50); v5 != nil {
+	if nox_xxx_monsterCanShoot_534280((*server.Object)(intPtr(a1))) != 0 {
+		if v5 := g330PushAction((*nox_object_t)(intPtr(a1)), 50); v5 != nil {
 			v6 := float64(asMonsterUpdate(unsafe.Pointer(v2)).MonsterDef.MissileAttackRange212) * 0.60000002
 			(*server.AIStackItem)(v5).Args[2] = uintptr(uint32(a2))
 			(*server.AIStackItem)(v5).Args[0] = uintptr(math.Float32bits(float32(v6)))
 		}
 	}
-	if v7 := g330PushAction(a1, 45); v7 != nil {
+	if v7 := g330PushAction((*nox_object_t)(intPtr(a1)), 45); v7 != nil {
 		(*server.AIStackItem)(v7).Args[0] = uintptr(uint32(a2))
 	}
-	g330PushAction(a1, 16)
-	if v8 := g330PushAction(a1, 26); v8 != nil {
+	g330PushAction((*nox_object_t)(intPtr(a1)), 16)
+	if v8 := g330PushAction((*nox_object_t)(intPtr(a1)), 26); v8 != nil {
 		(*server.AIStackItem)(v8).Args[0] = uintptr(uint32(a2))
 	}
-	if v9 := g330PushAction(a1, 49); v9 != nil {
+	if v9 := g330PushAction((*nox_object_t)(intPtr(a1)), 49); v9 != nil {
 		v10 := math.Float32bits(asMonsterUpdate(unsafe.Pointer(v2)).MonsterDef.MeleeAttackRange112)
 		(*server.AIStackItem)(v9).Args[2] = uintptr(uint32(a2))
 		(*server.AIStackItem)(v9).Args[0] = uintptr(v10)
 	}
 	if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
-		g330PushAction(a1, 65)
-		g330PushAction(a1, 40)
+		g330PushAction((*nox_object_t)(intPtr(a1)), 65)
+		g330PushAction((*nox_object_t)(intPtr(a1)), 40)
 	}
-	res := g330PushAction(a1, 7)
+	res := g330PushAction((*nox_object_t)(intPtr(a1)), 7)
 	if res != nil {
 		(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(AsObjectP(p2).PosVec.X))
 		(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(AsObjectP(p2).PosVec.Y))
@@ -88,11 +89,11 @@ func nox_xxx_mobActionFightStart_531E20(a1 uint32) int32 {
 	if v2 := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(p1)); v2 != nil {
 		nox_xxx_aud_501960(int32((*monsterSoundSet)(v2).engage_sound), (*nox_object_t)(p1), 0, 0)
 	}
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(v1).ScriptChangeFocus), unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy), p1, 13)
+	nox_xxx_scriptCallByEventBlock_502490(&(*server.MonsterUpdateData)(v1).ScriptChangeFocus, (*server.Object)(unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy)), (*server.Object)(p1), 13)
 	asMonsterUpdate(v1).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v1).StatusFlags) | 0x100)
 	nox_xxx_frameCounterSetCopy_5281E0()
 	nox_xxx_unitUpdateSightMB_5281F0((*nox_object_t)(p1))
-	return sub_534750(int32(a1))
+	return sub_534750((*server.Object)(intPtr(int32(a1))))
 }
 
 func nox_xxx_mobActionFight_531EC0(a1 int32) int8 {
@@ -112,7 +113,7 @@ func nox_xxx_mobActionFight_531EC0(a1 int32) int8 {
 				if r := nox_xxx_monsterBuffSelf_540B90(a1); r != 0 {
 					return int8(r)
 				}
-				if r := nox_xxx_monsterCastOffensive_540F20(a1, int32(uint32(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy))))); r != 0 {
+				if r := nox_xxx_monsterCastOffensive_540F20(a1, (*nox_object_t)(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy))); r != 0 {
 					return int8(r)
 				}
 			}
@@ -138,8 +139,8 @@ func nox_xxx_mobActionFight_531EC0(a1 int32) int8 {
 	if v6*v6+v5*v5 < 64.0 {
 		return int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
-	g330PushAction(a1, 56)
-	v3 := g330PushAction(a1, 7)
+	g330PushAction((*nox_object_t)(intPtr(a1)), 56)
+	v3 := g330PushAction((*nox_object_t)(intPtr(a1)), 7)
 	if v3 != nil {
 		(*server.AIStackItem)(v3).Args[0] = v2.Args[0]
 		(*server.AIStackItem)(v3).Args[1] = v2.Args[1]
@@ -153,12 +154,12 @@ func nox_xxx_mobActionMelee1_532130(a1 int32) *int32 {
 	s := GetServer().S()
 	v1 := AsObjectP(p1).UpdateData
 	if s.Frame() < asMonsterUpdate(v1).Field128 {
-		if v2 := g330PushAction(a1, 50); v2 != nil {
+		if v2 := g330PushAction((*nox_object_t)(intPtr(a1)), 50); v2 != nil {
 			r := float64(asMonsterUpdate(v1).MonsterDef.MeleeAttackRange112) * 1.2
 			(*server.AIStackItem)(v2).Args[0] = uintptr(math.Float32bits(float32(r)))
 			(*server.AIStackItem)(v2).Args[2] = uintptr(unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy))
 		}
-		res := g330PushAction(a1, 1)
+		res := g330PushAction((*nox_object_t)(intPtr(a1)), 1)
 		if res != nil {
 			(*server.AIStackItem)(res).Args[0] = uintptr(asMonsterUpdate(v1).Field128)
 		}
@@ -190,13 +191,13 @@ func nox_xxx_mobActionMelee1_532130(a1 int32) *int32 {
 			v8 := nox_xxx_getUnitName_4E39D0((*nox_object_t)(p1))
 			g330_ai_debug_friend(int32(s.Frame()), v8, int32(AsObjectP(p1).NetCode))
 			nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))
-			if v9 := g330PushAction(a1, 27); v9 != nil {
+			if v9 := g330PushAction((*nox_object_t)(intPtr(a1)), 27); v9 != nil {
 				(*server.AIStackItem)(v9).Args[0] = uintptr(uint32(int32(int16(uint16(AsObjectP(p1).Direction1)))))
 			}
-			if v10 := g330PushAction(a1, 41); v10 != nil {
+			if v10 := g330PushAction((*nox_object_t)(intPtr(a1)), 41); v10 != nil {
 				(*server.AIStackItem)(v10).Args[0] = uintptr(s.Frame() + uint32(nox_common_randomInt_415FA0(int(s.TickRate()>>2), int(s.TickRate()>>1))))
 			}
-			res := g330PushAction(a1, 24)
+			res := g330PushAction((*nox_object_t)(intPtr(a1)), 24)
 			if res != nil {
 				fp := unsafe.Pointer(uintptr(dword_5d4594_2487948))
 				(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(AsObjectP(fp).PosVec.X))
@@ -206,7 +207,7 @@ func nox_xxx_mobActionMelee1_532130(a1 int32) *int32 {
 			return (*int32)(res)
 		}
 	}
-	sub_5341D0(a1)
+	sub_5341D0((*nox_object_t)(intPtr(a1)))
 	AsObjectP(p1).Field34 = s.Frame()
 	bin := asMonsterUpdate(v1).MonsterDef
 	asMonsterUpdate(v1).Field128 = s.Frame() + uint32(nox_common_randomInt_415FA0(int(int32(bin.MeleeAttackDelayMin128)), int(int32(bin.MeleeAttackDelayMax132))))
@@ -217,22 +218,21 @@ func nox_xxx_mobActionMelee1_532130(a1 int32) *int32 {
 	return (*int32)(res)
 }
 
-func sub_532390(a1, a2 int32) {
+func sub_532390(a1 int32, a2 *server.Object) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	p2 := unsafe.Pointer(uintptr(uint32(a2)))
 	if uint8(AsObjectP(p1).ObjClass)&6 == 0 {
 		return
 	}
 	if uint32(AsObjectP(p1).ObjFlags)&0x8000 != 0 {
 		return
 	}
-	v4 := float64(AsObjectP(p1).PosVec.X) - float64(AsObjectP(p2).PosVec.X)
-	v5 := float64(AsObjectP(p1).PosVec.Y) - float64(AsObjectP(p2).PosVec.Y)
+	v4 := float64(AsObjectP(p1).PosVec.X) - float64(a2.PosVec.X)
+	v5 := float64(AsObjectP(p1).PosVec.Y) - float64(a2.PosVec.Y)
 	v8 := float32(v5)
 	v9 := float32(math.Sqrt(v5*float64(v8)+v4*v4) + 0.000099999997)
 	v7 := v4 / float64(v9)
 	if float64(v9) < float64(memmap.Float32(0x5D4594, 2487952)) {
-		off := uintptr(194136 + 8*int32(int16(uint16(AsObjectP(p2).Direction1))))
+		off := uintptr(194136 + 8*int32(int16(uint16(a2.Direction1))))
 		vx := float64(memmap.Float32(0x587000, off))
 		vy := float64(memmap.Float32(0x587000, off+4))
 		if float64(v8)/float64(v9)*vy+v7*vx > 0.5 {
@@ -247,13 +247,13 @@ func nox_xxx_mobActionMeleeAtt_532440(a1 int32) int8 {
 	v1 := AsObjectP(p1).UpdateData
 	if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
 		if uint32(asMonsterUpdate(v1).StatusFlags)&0x20000 != 0 {
-			nox_xxx_mobMorphToPlayer_4FAAF0((*uint32)(p1))
+			nox_xxx_mobMorphToPlayer_4FAAF0((*server.Object)(p1))
 		}
 		v2 := nox_xxx_playerAttack_538960((*nox_object_t)(p1))
 		v3 := uint32(asMonsterUpdate(v1).StatusFlags)
 		var ret int8 = int8(v3)
 		if v3&0x20000 != 0 {
-			ret = nox_xxx_mobMorphFromPlayer_4FAAC0((*uint32)(p1))
+			ret = nox_xxx_mobMorphFromPlayer_4FAAC0((*server.Object)(p1))
 		}
 		if v2 == 0 {
 			ret = int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
@@ -290,7 +290,7 @@ func sub_532540(a1 int32) *uint32 {
 	v1 := AsObjectP(p1).UpdateData
 	bin := asMonsterUpdate(v1).MonsterDef
 	if s.Frame() >= asMonsterUpdate(v1).Field128 {
-		sub_5341D0(a1)
+		sub_5341D0((*nox_object_t)(intPtr(a1)))
 		AsObjectP(p1).Field34 = s.Frame()
 		asMonsterUpdate(v1).Field128 = s.Frame() + uint32(nox_common_randomInt_415FA0(int(int32(bin.MissileAttackDelayMin220)), int(int32(bin.MissileAttackDelayMax224))))
 		res := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(p1))
@@ -299,11 +299,11 @@ func sub_532540(a1 int32) *uint32 {
 		}
 		return (*uint32)(res)
 	}
-	if v2 := g330PushAction(a1, 50); v2 != nil {
+	if v2 := g330PushAction((*nox_object_t)(intPtr(a1)), 50); v2 != nil {
 		(*server.AIStackItem)(v2).Args[0] = uintptr(math.Float32bits(float32(float64(bin.MissileAttackRange212) * 1.2)))
 		(*server.AIStackItem)(v2).Args[2] = uintptr(unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy))
 	}
-	res := g330PushAction(a1, 1)
+	res := g330PushAction((*nox_object_t)(intPtr(a1)), 1)
 	if res != nil {
 		(*server.AIStackItem)(res).Args[0] = uintptr(asMonsterUpdate(v1).Field128)
 	}
@@ -330,7 +330,7 @@ func nox_xxx_mobActionMissileAtt_532610(a1 int32) int8 {
 			v22, freeV22 := alloc.New(float2{})
 			defer freeV22()
 			if v7 := uint32(v4.Args[2]); v7 != 0 {
-				nox_xxx_projAddVelocitySmth_533080(a1, int32(v7), float32(AsObjectP(p6).SpeedCur), int32(uintptr(unsafe.Pointer(v22))))
+				nox_xxx_projAddVelocitySmth_533080((*server.Object)(intPtr(a1)), int32(v7), float32(AsObjectP(p6).SpeedCur), (*types.Pointf)(unsafe.Pointer(v22)))
 			} else {
 				v22.field_0 = float32(v4.ArgF32(0))
 				v22.field_4 = float32(v4.ArgF32(1))

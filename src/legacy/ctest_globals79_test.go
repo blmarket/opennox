@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,11 +13,11 @@ func ctestvar_dword_5d4594_1599708() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1599708), int(unsafe.Sizeof(dword_5d4594_1599708))
 }
 
-func ctest_sub_50E1E0(a1 int32) {
+func ctest_sub_50E1E0(a1 *server.Object) {
 	sub_50E1E0(a1)
 }
 
-func ctest_sub_50CAC0(a1 int32, a2 int32) {
+func ctest_sub_50CAC0(a1 *nox_object_t, a2 *nox_object_t) {
 	sub_50CAC0(a1, a2)
 }
 

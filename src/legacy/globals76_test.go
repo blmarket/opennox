@@ -94,7 +94,7 @@ func TestScorchesProtectionsAnims(t *testing.T) {
 			o := newObject(t)
 			o.set32(8, []uint32{4, 0x400000, 0x20000000}[r.IntN(3)])
 			o.set32(20, []uint32{0, 1, 2, r.Uint32()}[r.IntN(4)])
-			ctest_nox_xxx_createFnAnim_54CA50(o.addr(0))
+			ctest_nox_xxx_createFnAnim_54CA50((*nox_object_t)(intPtr(o.addr(0))))
 			ret = o.clone()
 		}
 		// (The types of the table, but its names.)

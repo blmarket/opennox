@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -13,7 +14,7 @@ func TestRoomLinks(t *testing.T) {
 	for a3 := 0; a3 < 4; a3++ {
 		for i := 0; i < 9; i++ {
 			exp := int32(bool2int(i < 8))
-			require.Equal(t, exp, ctest_sub_521900(r1.ptr(0), r2.ptr(0), int32(a3)))
+			require.Equal(t, exp, ctest_sub_521900((*nox_mapgen_room_t)(r1.ptr(0)), (*nox_mapgen_room_t)(r2.ptr(0)), int32(a3)))
 		}
 		require.Equal(t, uint8(8), r1[216+a3])
 		for i := 0; i < 8; i++ {
@@ -21,7 +22,7 @@ func TestRoomLinks(t *testing.T) {
 		}
 	}
 	r1.set8(217, 200)
-	require.Equal(t, int32(0), ctest_sub_521900(r1.ptr(0), r2.ptr(0), 1))
+	require.Equal(t, int32(0), ctest_sub_521900((*nox_mapgen_room_t)(r1.ptr(0)), (*nox_mapgen_room_t)(r2.ptr(0)), 1))
 }
 
 func TestRoomKinds(t *testing.T) {
@@ -30,10 +31,10 @@ func TestRoomKinds(t *testing.T) {
 	for kind := uint32(0); kind <= 6; kind++ {
 		r.set32(0, kind)
 		for a2 := int32(-1); a2 <= 4; a2++ {
-			res = append(res, ctest_sub_521AA0(r.ptr(0), a2))
+			res = append(res, ctest_sub_521AA0((*nox_mapgen_room_t)(r.ptr(0)), a2))
 		}
-		res = append(res, ctest_sub_521AA0(r.ptr(0), r.addr(0)))
-		res = append(res, ctest_nox_xxx_mapGenCheckRoomType_5238F0(r.ptr(0)))
+		res = append(res, ctest_sub_521AA0((*nox_mapgen_room_t)(r.ptr(0)), r.addr(0)))
+		res = append(res, ctest_nox_xxx_mapGenCheckRoomType_5238F0((*nox_mapgen_room_t)(r.ptr(0))))
 	}
 	for a1 := int32(-1); a1 <= 7; a1++ {
 		res = append(res, ctest_sub_523920(a1), ctest_sub_523970(a1))
@@ -45,9 +46,9 @@ func TestSub522300(t *testing.T) {
 	owner := newObject(t)
 	a, b := newObject(t), newObject(t)
 	a.set32(500, 0x1111)
-	require.Equal(t, a.ptr(0), ctest_sub_522300(owner.addr(0), a.ptr(0)))
+	require.Equal(t, a.ptr(0), ctest_sub_522300((*server.Object)(intPtr(owner.addr(0))), (*server.Object)(a.ptr(0))))
 	require.Equal(t, []uint32{0, 0, uint32(owner.addr(0)), uint32(a.addr(0))}, []uint32{a.u32(500), a.u32(496), a.u32(492), owner.u32(504)})
-	require.Equal(t, b.ptr(0), ctest_sub_522300(owner.addr(0), b.ptr(0)))
+	require.Equal(t, b.ptr(0), ctest_sub_522300((*server.Object)(intPtr(owner.addr(0))), (*server.Object)(b.ptr(0))))
 	require.Equal(t, []uint32{0, uint32(a.addr(0)), uint32(owner.addr(0)), uint32(b.addr(0)), uint32(b.addr(0))},
 		[]uint32{b.u32(500), b.u32(496), b.u32(492), owner.u32(504), a.u32(500)})
 }
@@ -59,7 +60,7 @@ func TestDecorRoom(t *testing.T) {
 		for _, f := range []uint32{0, 2, 0x80, 0xFFFFFF00} {
 			d.set8(64, c)
 			r.set32(364, f)
-			res = append(res, ctest_nox_xxx_mapGenDecorChkConstaint_5241C0(d.ptr(0), r.ptr(0)))
+			res = append(res, ctest_nox_xxx_mapGenDecorChkConstaint_5241C0((*nox_mapgen_decor_t)(d.ptr(0)), (*nox_mapgen_room_t)(r.ptr(0))))
 		}
 	}
 	for _, w := range []int32{-5, 0, 3, 10} {
@@ -70,7 +71,7 @@ func TestDecorRoom(t *testing.T) {
 					r.set32(16, uint32(h))
 					d.set32(76, uint32(mn))
 					d.set32(80, uint32(mx))
-					res = append(res, ctest_nox_xxx_mapGenChkDecorFillsRoom_5241F0(d.ptr(0), r.ptr(0)))
+					res = append(res, ctest_nox_xxx_mapGenChkDecorFillsRoom_5241F0((*nox_mapgen_decor_t)(d.ptr(0)), (*nox_mapgen_room_t)(r.ptr(0))))
 				}
 			}
 		}
@@ -80,7 +81,7 @@ func TestDecorRoom(t *testing.T) {
 
 func TestCheckIsKillable(t *testing.T) {
 	o := newObject(t)
-	require.Equal(t, int32(0), ctest_nox_xxx_checkIsKillable_528190(o.ptr(0)))
+	require.Equal(t, int32(0), ctest_nox_xxx_checkIsKillable_528190((*nox_object_t)(o.ptr(0))))
 	hp := newCmem(t, 6)
 	o.setPtr(556, hp)
 	for _, c := range []struct {
@@ -89,7 +90,7 @@ func TestCheckIsKillable(t *testing.T) {
 	}{{0, 0, 1}, {0, 5, 0}, {5, 0, 1}, {5, 5, 1}} {
 		hp.set16(0, c.hp)
 		hp.set16(4, c.mx)
-		require.Equal(t, c.exp, ctest_nox_xxx_checkIsKillable_528190(o.ptr(0)), "%v", c)
+		require.Equal(t, c.exp, ctest_nox_xxx_checkIsKillable_528190((*nox_object_t)(o.ptr(0))), "%v", c)
 	}
 }
 
@@ -102,7 +103,7 @@ func TestSub528950(t *testing.T) {
 		}
 		ud.set8(1129, n)
 		for a2 := int32(-1); a2 <= 60; a2++ {
-			res = append(res, ctest_sub_528950(obj.addr(0), a2))
+			res = append(res, ctest_sub_528950((*server.Object)(intPtr(obj.addr(0))), a2))
 		}
 	}
 	require.Equal(t, "891ace1346b23174ededcb14366acadd87d3e914", hashResults(res))
@@ -121,7 +122,7 @@ func TestAssignIfGreater(t *testing.T) {
 }
 
 func TestSub52BA70(t *testing.T) {
-	require.Equal(t, int32(0), ctest_sub_52BA70(0))
+	require.Equal(t, int32(0), ctest_sub_52BA70(nil))
 	var res []uint32
 	for seed := uint64(0); seed < 200; seed++ {
 		r := newTestRand(seed)
@@ -139,7 +140,7 @@ func TestSub52BA70(t *testing.T) {
 			}
 			items = append(items, it)
 		}
-		require.Equal(t, int32(0), ctest_sub_52BA70(owner.addr(0)))
+		require.Equal(t, int32(0), ctest_sub_52BA70((*server.Object)(intPtr(owner.addr(0)))))
 		for _, it := range items {
 			res = append(res, it.u32(16))
 		}
@@ -154,16 +155,16 @@ func TestObjectMovable(t *testing.T) {
 		for _, v8 := range []uint32{0, 0x400000, 0xFFBFFFFF, 0xFFFFFFFF} {
 			o.set32(16, v16)
 			o.set32(8, v8)
-			res = append(res, ctest_nox_xxx_isObjectMovable_52E020(o.addr(0)))
+			res = append(res, ctest_nox_xxx_isObjectMovable_52E020((*server.Object)(intPtr(o.addr(0)))))
 		}
 	})
 	require.Equal(t, "c079757d23120ea6be689f5315c42dac154478ac", hashResults(res))
 
 	m := newCmem(t, 64)
-	require.Equal(t, int32(1), ctest_sub_52F650(m.addr(0)))
+	require.Equal(t, int32(1), ctest_sub_52F650((*server.DurSpell)(intPtr(m.addr(0)))))
 	m.setPtr(48, o)
 	for _, v := range []uint32{0, 0x20, 0x8000, 0xFFFF7FDF} {
 		o.set32(16, v)
-		require.Equal(t, int32(bool2int(v&0x8020 != 0)), ctest_sub_52F650(m.addr(0)))
+		require.Equal(t, int32(bool2int(v&0x8020 != 0)), ctest_sub_52F650((*server.DurSpell)(intPtr(m.addr(0)))))
 	}
 }

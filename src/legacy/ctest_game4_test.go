@@ -2,11 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_equipedItemByCode_4F7920(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_equipedItemByCode_4F7920(a1 *server.Object, a2 int32) int32 {
 	return nox_xxx_equipedItemByCode_4F7920(a1, a2)
 }
 
@@ -14,47 +17,47 @@ func ctest_nox_xxx_weaponGetStaminaByType_4F7E80(a1 int32) int32 {
 	return nox_xxx_weaponGetStaminaByType_4F7E80(a1)
 }
 
-func ctest_sub_4F9A80(a1 unsafe.Pointer) int32 {
-	return sub_4F9A80((*nox_object_t)(a1))
+func ctest_sub_4F9A80(a1 *nox_object_t) int32 {
+	return sub_4F9A80(a1)
 }
 
 func ctest_nox_xxx_unitGetStrength_4F9FD0(a1 int32) int32 {
 	return nox_xxx_unitGetStrength_4F9FD0(a1)
 }
 
-func ctest_nox_xxx_playerGetGold_4FA6B0(a1 int32) int32 {
+func ctest_nox_xxx_playerGetGold_4FA6B0(a1 *server.Object) int32 {
 	return nox_xxx_playerGetGold_4FA6B0(a1)
 }
 
-func ctest_nox_object_getGold_4FA6D0(a1 unsafe.Pointer) int32 {
-	return nox_object_getGold_4FA6D0((*nox_object_t)(a1))
+func ctest_nox_object_getGold_4FA6D0(a1 *nox_object_t) int32 {
+	return nox_object_getGold_4FA6D0(a1)
 }
 
-func ctest_nox_xxx_mobMorphFromPlayer_4FAAC0(a1 unsafe.Pointer) int8 {
-	return nox_xxx_mobMorphFromPlayer_4FAAC0((*uint32)(a1))
+func ctest_nox_xxx_mobMorphFromPlayer_4FAAC0(a1 *server.Object) int8 {
+	return nox_xxx_mobMorphFromPlayer_4FAAC0(a1)
 }
 
-func ctest_nox_xxx_mobMorphToPlayer_4FAAF0(a1 unsafe.Pointer) int8 {
-	return nox_xxx_mobMorphToPlayer_4FAAF0((*uint32)(a1))
+func ctest_nox_xxx_mobMorphToPlayer_4FAAF0(a1 *server.Object) int8 {
+	return nox_xxx_mobMorphToPlayer_4FAAF0(a1)
 }
 
-func ctest_nox_xxx_monsterActionToPlrState_4FABC0(a1 int32) int8 {
+func ctest_nox_xxx_monsterActionToPlrState_4FABC0(a1 *server.Object) int8 {
 	return nox_xxx_monsterActionToPlrState_4FABC0(a1)
 }
 
-func ctest_nox_xxx_testUnitBuffs_4FF350(a1 unsafe.Pointer, a2 int8) int32 {
-	return nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_testUnitBuffs_4FF350(a1 *nox_object_t, a2 int8) int32 {
+	return nox_xxx_testUnitBuffs_4FF350(a1, a2)
 }
 
-func ctest_nox_xxx_unitGetBuffTimer_4FF550(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_unitGetBuffTimer_4FF550((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_unitGetBuffTimer_4FF550(a1 *nox_object_t, a2 int32) int32 {
+	return nox_xxx_unitGetBuffTimer_4FF550(a1, a2)
 }
 
-func ctest_nox_xxx_buffGetPower_4FF570(a1 unsafe.Pointer, a2 int32) int8 {
-	return nox_xxx_buffGetPower_4FF570((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_buffGetPower_4FF570(a1 *nox_object_t, a2 int32) int8 {
+	return nox_xxx_buffGetPower_4FF570(a1, a2)
 }
 
-func ctest_sub_5049C0(a1 int32) int32 {
+func ctest_sub_5049C0(a1 *server.Object) int32 {
 	return sub_5049C0(a1)
 }
 

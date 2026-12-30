@@ -170,7 +170,7 @@ func (legacyMapGenHost) MapInfoVersion() (uint16, uint32) {
 	return memmap.Uint16(0x587000, 198380), memmap.Uint32(0x587000, 198384)
 }
 func (legacyMapGenHost) ApplyAmbientLight(rgb *[3]uint32) {
-	sub_469B90((*int32)(unsafe.Pointer(&rgb[0])))
+	sub_469B90((*rgb56)(unsafe.Pointer(&rgb[0])))
 }
 
 func (legacyMapGenHost) BinfileOpen(path string, mode int) mapgen.FileHandle {
@@ -273,7 +273,7 @@ func (legacyMapGenHost) ComputeMapBounds(corners *mapgen.MapCorners, out *mapgen
 	mapio.ComputeMapBounds((*mapio.MapCorners)(unsafe.Pointer(corners)), (*mapio.Int4)(unsafe.Pointer(out)))
 }
 func (legacyMapGenHost) MapSetWallSize(sz *mapgen.Int2) {
-	nox_xxx_mapWall_426A80((*int32)(unsafe.Pointer(sz)))
+	nox_xxx_mapWall_426A80((*mapPoint)(unsafe.Pointer(sz)))
 }
 func (legacyMapGenHost) MapGetWallSize() *mapgen.Int2 {
 	return (*mapgen.Int2)(unsafe.Pointer(nox_xxx_mapGetWallSize_426A70()))
@@ -405,7 +405,7 @@ func (legacyMapGenHost) ModifierDescByID(id int) uintptr {
 	return uintptr(nox_xxx_modifGetDescById_413330(int32(id)))
 }
 func (legacyMapGenHost) SetItemModifiers(obj *server.Object, attrs *[5]int32) {
-	nox_xxx_modifSetItemAttrs_4E4990((*nox_object_t)(unsafe.Pointer(obj)), (*int32)(unsafe.Pointer(&attrs[0])))
+	nox_xxx_modifSetItemAttrs_4E4990((*nox_object_t)(unsafe.Pointer(obj)), (*server.ModifierInitData)(unsafe.Pointer(&attrs[0])))
 }
 func (legacyMapGenHost) Direction4ToAngle(dir int32) int32 {
 	return int32(nox_xxx_mathDirection4ToAngle_509E90(int32(dir)))
@@ -459,7 +459,7 @@ func (legacyMapGenHost) TilePaintAt(pos *types.Pointf) int {
 	return int(sub_51D8F0((*float2)(unsafe.Pointer(pos))))
 }
 func (legacyMapGenHost) TileBlendNeighbor(x, y, side, tileID int32, placement *mapgen.TilePlacement, dir int32) {
-	sub_543BC0(int32(x), int32(y), int32(side), int32(tileID), int32(uintptr(unsafe.Pointer(placement))), int32(dir))
+	sub_543BC0(int32(x), int32(y), int32(side), int32(tileID), (*tilePlacement)(unsafe.Pointer(placement)), int32(dir))
 }
 func (legacyMapGenHost) TileGridRows() **mapgen.TileCell {
 	return (**mapgen.TileCell)(unsafe.Pointer(ptr_5D4594_2650668))
@@ -478,7 +478,7 @@ func (legacyMapGenHost) WaypointFirst() *server.Waypoint {
 	return (*server.Waypoint)(unsafe.Pointer(sub_579890()))
 }
 func (legacyMapGenHost) WaypointNext(wp *server.Waypoint) *server.Waypoint {
-	return (*server.Waypoint)(intPtr(sub_5798A0(int32(uintptr(unsafe.Pointer(wp))))))
+	return (*server.Waypoint)(intPtr(sub_5798A0((*server.Waypoint)(unsafe.Pointer(wp)))))
 }
 func (legacyMapGenHost) WaypointClearFlags() { sub_579D20() }
 func (legacyMapGenHost) WaypointRebuild()    { nox_xxx_waypoint_5799C0() }

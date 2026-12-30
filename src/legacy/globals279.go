@@ -7,6 +7,7 @@ import (
 	"github.com/opennox/libs/object"
 	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
@@ -207,12 +208,12 @@ func nox_xxx_spellGrantToPlayer_4FB550(a1p *nox_object_t, a2, a3, a4, a5 int32) 
 		}
 		if !nox_common_gameFlags_check_40A5C0(4096) || v7.Player.Field4792 != 0 {
 			if v15 {
-				nox_xxx_netSendRewardNotify_4FAD50(int32(a1), 0, int32(a1), int8(a2))
+				nox_xxx_netSendRewardNotify_4FAD50(int32(a1), 0, (*server.Object)(intPtr(int32(a1))), int8(a2))
 				if sub_419E60(a1p) == 0 {
 					for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
 						v17 := asPlayerS(i).PlayerUnit
 						if v17 != obj && v17 != nil {
-							nox_xxx_netSendRewardNotify_4FAD50(int32(uintptr(unsafe.Pointer(v17))), 0, int32(a1), int8(a2))
+							nox_xxx_netSendRewardNotify_4FAD50(int32(uintptr(unsafe.Pointer(v17))), 0, (*server.Object)(intPtr(int32(a1))), int8(a2))
 						}
 					}
 				}
@@ -379,8 +380,8 @@ func sub_451CF0(a1 *uint32) int32 {
 	return int32(result)
 }
 
-func sub_451DC0(a1 int32) int32 {
-	inst := (*soundInstance)(unsafe.Pointer(uintptr(uint32(a1))))
+func sub_451DC0(a1 *soundInstance) int32 {
+	inst := a1
 	v1 := inst.Event
 	result := int32(inst.Count)
 	v3 := uint32(v1.Mode)
@@ -408,8 +409,8 @@ func sub_451DC0(a1 int32) int32 {
 	return sub_451F30(a1, 0)
 }
 
-func sub_452580(a1 *uint32) int32 {
-	inst := (*soundInstance)(unsafe.Pointer(a1))
+func sub_452580(a1 *soundInstance) int32 {
+	inst := a1
 	v1 := inst.Event
 	if v1.Count == 0 {
 		return 0
@@ -420,7 +421,7 @@ func sub_452580(a1 *uint32) int32 {
 	inst.Voice = unsafe.Pointer(r)
 	if r != nil {
 		v4 := int32(nox_common_randomIntMinMax_415FF0(int(v1.Field76), int(v1.Field80), nil, 1482))
-		sub_486320(unsafe.Pointer(&r.field_16[8]), int(v4+100))
+		sub_486320((*interp.Timer)(unsafe.Pointer(&r.field_16[8])), int(v4+100))
 		sub_4BDB20(int32(uintptr(unsafe.Pointer(r))))
 		r.field_152 = uint32(uintptr(unsafe.Pointer(inst)))
 		r.field_140 = cptr_sub_452770
@@ -431,7 +432,7 @@ func sub_452580(a1 *uint32) int32 {
 		if (v1.Mode & 8) != 0 {
 			v5 := int32(nox_common_randomIntMinMax_415FF0(int(int32(v1.Field68)), int(int32(v1.Field72)), nil, 1497))
 			if v5 > 33 {
-				sub_452690(int32(uintptr(unsafe.Pointer(inst))), int64(v5), 1)
+				sub_452690(inst, int64(v5), 1)
 			}
 		}
 		return 1
@@ -439,8 +440,8 @@ func sub_452580(a1 *uint32) int32 {
 	return 0
 }
 
-func sub_452770(a1 *uint32) int32 {
-	voice := (*nox_audio_voice_t)(unsafe.Pointer(a1))
+func sub_452770(a1 *nox_audio_voice_t) int32 {
+	voice := a1
 	inst := (*soundInstance)(unsafe.Pointer(uintptr(voice.field_152)))
 	v1 := (*uint32)(unsafe.Pointer(inst))
 	v2 := sub_451CF0(v1)
@@ -468,8 +469,8 @@ func sub_452770(a1 *uint32) int32 {
 
 func sub_48CB10(a1 int32) *uint32 {
 	v25 := int32(0)
-	nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16399, 0, 0)
-	nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16399, 0, 0)
+	nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197316))), 16399, 0, 0)
+	nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16399, 0, 0)
 	dword_5d4594_1197308 = uint32(a1)
 	switch a1 {
 	case 4:
@@ -488,7 +489,7 @@ func sub_48CB10(a1 int32) *uint32 {
 		k, freeK := alloc.CString("SelectVoteTopic")
 		v4 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 465)
 		freeK()
-		sub_46AEE0(int32(uintptr(unsafe.Pointer(v3))), int32(uintptr(unsafe.Pointer(v4))))
+		sub_46AEE0(v3, int32(uintptr(unsafe.Pointer(v4))))
 
 		k1, free1 := alloc.CString("VoteTopicLabel")
 		s1 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 468))
@@ -497,7 +498,7 @@ func sub_48CB10(a1 int32) *uint32 {
 		s2 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 470))
 		free2()
 		w1, freeW1 := alloc.CString16(s1 + " " + s2)
-		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(w1))), 4)
+		nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16397, int32(uintptr(unsafe.Pointer(w1))), 4)
 		freeW1()
 
 		k3, free3 := alloc.CString("VoteTopicLabel")
@@ -507,7 +508,7 @@ func sub_48CB10(a1 int32) *uint32 {
 		s4 := GoWString(nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k4)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 476))
 		free4()
 		w2, freeW2 := alloc.CString16(s3 + " " + s4)
-		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(w2))), 4)
+		nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16397, int32(uintptr(unsafe.Pointer(w2))), 4)
 		freeW2()
 
 		return (*uint32)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
@@ -518,22 +519,22 @@ func sub_48CB10(a1 int32) *uint32 {
 		k1, free1 := alloc.CString("Vote:ResetQuest")
 		v10 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k1)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 491)
 		free1()
-		sub_46AEE0(int32(uintptr(unsafe.Pointer(v9))), int32(uintptr(unsafe.Pointer(v10))))
+		sub_46AEE0(v9, int32(uintptr(unsafe.Pointer(v10))))
 
 		k2, free2 := alloc.CString("WindowDir:Yes")
 		v11 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k2)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 495)
 		free2()
-		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(v11))), 4)
+		nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16397, int32(uintptr(unsafe.Pointer(v11))), 4)
 
 		k3, free3 := alloc.CString("WindowDir:No")
 		v12 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k3)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 498)
 		free3()
-		nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16397, int32(uintptr(unsafe.Pointer(v12))), 4)
+		nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16397, int32(uintptr(unsafe.Pointer(v12))), 4)
 
 		if dword_5d4594_1197332 == 1 {
-			nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16403, 0, 0)
+			nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16403, 0, 0)
 		} else {
-			nox_go_window_call_94_279(int32(dword_5d4594_1197320), 16403, 1, 0)
+			nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197320))), 16403, 1, 0)
 		}
 		return (*uint32)(unsafe.Pointer(uintptr(uint32(nox_xxx_wndShowModalMB_46A8C0((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1197312))))))))
 	case 0, 1, 3:
@@ -543,7 +544,7 @@ func sub_48CB10(a1 int32) *uint32 {
 		k, freeK := alloc.CString("VoteKickPlayer")
 		v14 := nox_strman_loadString_40F1D0((*int8)(unsafe.Pointer(k)), nil, internCStr(`C:\NoxPost\src\client\Gui\GUIVote.c`), 520)
 		freeK()
-		sub_46AEE0(int32(uintptr(unsafe.Pointer(v13))), int32(uintptr(unsafe.Pointer(v14))))
+		sub_46AEE0(v13, int32(uintptr(unsafe.Pointer(v14))))
 		if nox_xxx_getTeamCounter_417DD0() != 0 {
 			v15 := (*server.ObjectTeam)(unsafe.Pointer(nox_xxx_objGetTeamByNetCode_418C80(int32(nox_player_netCode_85319C))))
 			v16 := asTeam(nox_xxx_getTeamByID_418AB0(int(v15.ID)))
@@ -558,10 +559,10 @@ func sub_48CB10(a1 int32) *uint32 {
 						if v18 != nil && nox_xxx_teamCompare2_419180(unsafe.Pointer(v18), uint8(teamID)) != 0 {
 							col := *memmap.PtrUint32(0x587000, 156400+8*uintptr(teamID%10))
 							name := (*uint16)(unsafe.Pointer(&pl.NameFinal[0]))
-							nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16397, int32(uintptr(unsafe.Pointer(name))), int32(col))
+							nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197316))), 16397, int32(uintptr(unsafe.Pointer(name))), int32(col))
 							for v19 := int32(0); v19 < int32(dword_5d4594_1197324); v19++ {
 								if nox_wcscmp((*uint16)(unsafe.Pointer(&voters[v19][0])), name) == 0 {
-									nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16405, v25, 0)
+									nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197316))), 16405, v25, 0)
 								}
 							}
 							v25++
@@ -575,10 +576,10 @@ func sub_48CB10(a1 int32) *uint32 {
 				jp := uintptr(unsafe.Pointer(j))
 				if jp != uintptr(dword_8531A0_2576) {
 					name := (*uint16)(unsafe.Pointer(&asPlayerS(j).NameFinal[0]))
-					nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16397, int32(uintptr(unsafe.Pointer(name))), 4)
+					nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197316))), 16397, int32(uintptr(unsafe.Pointer(name))), 4)
 					for v22 := int32(0); v22 < int32(dword_5d4594_1197324); v22++ {
 						if nox_wcscmp((*uint16)(unsafe.Pointer(&voters[v22][0])), name) == 0 {
-							nox_go_window_call_94_279(int32(dword_5d4594_1197316), 16405, v25, 0)
+							nox_go_window_call_94_279((*nox_window)(intPtr(int32(dword_5d4594_1197316))), 16405, v25, 0)
 						}
 					}
 					v25++
@@ -628,7 +629,7 @@ func nox_xxx_createAtImpl_4191D0(a1 uint8, a2p unsafe.Pointer, a3, a4, a5 int32)
 			v8 := nox_common_playerInfoGetByID_417040(int(a4))
 			if v8 != nil {
 				if nox_common_gameFlags_check_40A5C0(0x8000) {
-					sub_425ED0(int32(uintptr(unsafe.Pointer(v8))), 1)
+					sub_425ED0((*server.Player)(unsafe.Pointer(v8)), 1)
 				}
 				if v7 != nil && v7.Class().Has(object.ClassPlayer) {
 					if a5 == 1 && !nox_xxx_CheckGameplayFlags_417DA0(2) && nox_common_gameFlags_check_40A5C0(128) {
@@ -710,8 +711,8 @@ func nox_xxx_createAtImpl_4191D0(a1 uint8, a2p unsafe.Pointer, a3, a4, a5 int32)
 // 7. client__gui__gadgets__listbox.c
 // ============================================================================
 
-func nox_gui_newScrollListBox_4A4310(a1p *nox_window, a2, a3, a4, a5, a6, a7 int32, opts *nox_scrollListBox_data) *nox_window {
-	draw := (*nox_window_data)(intPtr(a7))
+func nox_gui_newScrollListBox_4A4310(a1p *nox_window, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32, a7 *nox_window_data, opts *nox_scrollListBox_data) *nox_window {
+	draw := a7
 	a8p := uintptr(unsafe.Pointer(opts))
 	v21 := false
 	fh := int32(nox_xxx_guiFontHeightMB_43F320(draw.font))
@@ -725,7 +726,7 @@ func nox_gui_newScrollListBox_4A4310(a1p *nox_window, a2, a3, a4, a5, a6, a7 int
 		return nil
 	}
 	v8 := nox_window_new(a1p, a2, a3, a4, a5, a6, (*[0]byte)(cptr_nox_xxx_wndListboxProcPre_4A30D0))
-	nox_xxx_wndListboxInit_4A3C00(int32(uintptr(unsafe.Pointer(v8))), int32(a8p))
+	nox_xxx_wndListboxInit_4A3C00(int32(uintptr(unsafe.Pointer(v8))), (*listBoxState)(intPtr(int32(a8p))))
 	if v8 == nil {
 		return nil
 	}
@@ -856,7 +857,7 @@ func nox_gui_newScrollListBox_4A4310(a1p *nox_window, a2, a3, a4, a5, a6, a7 int
 		}
 		control.style = 8
 		control.win = v8
-		opts.field_9 = unsafe.Pointer(nox_gui_newSlider_4B4EE0(int32(v8p), v17, a5-int32(v19), int32(v22+v23), int32(v19), int32(v10-2*v23), (*uint32)(unsafe.Pointer(control)), (*float32)(unsafe.Pointer(slider))))
+		opts.field_9 = unsafe.Pointer(nox_gui_newSlider_4B4EE0((*nox_window)(intPtr(int32(v8p))), v17, a5-int32(v19), int32(v22+v23), int32(v19), int32(v10-2*v23), (*uint32)(unsafe.Pointer(control)), (*float32)(unsafe.Pointer(slider))))
 	}
 	data := nativeAlloc[nox_scrollListBox_data]()
 	*data = *opts

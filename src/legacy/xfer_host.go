@@ -5,8 +5,8 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/xfer"
 )
@@ -81,7 +81,7 @@ func (legacyXFerHost) CreateObjectAt(obj, parent *server.Object, x, y float32) {
 }
 
 func (legacyXFerHost) AddObjectToPendingList(obj *server.Object) {
-	nox_xxx_unitAddToList_5048A0(int32(uintptr(unsafe.Pointer(obj))))
+	nox_xxx_unitAddToList_5048A0((*server.Object)(unsafe.Pointer(obj)))
 }
 
 func (legacyXFerHost) FirstObjectUninited() *server.Object {
@@ -212,11 +212,11 @@ func (legacyXFerHost) UnitSetHP(obj *server.Object, hp uint16) {
 }
 
 func (legacyXFerHost) InventoryFirst(obj *server.Object) *server.Object {
-	return AsObjectP(intPtr(nox_xxx_inventoryGetFirst_4E7980(int32(uintptr(unsafe.Pointer(obj))))))
+	return AsObjectP(intPtr(nox_xxx_inventoryGetFirst_4E7980((*server.Object)(unsafe.Pointer(obj)))))
 }
 
 func (legacyXFerHost) InventoryNext(item *server.Object) *server.Object {
-	return AsObjectP(intPtr(nox_xxx_inventoryGetNext_4E7990(int32(uintptr(unsafe.Pointer(item))))))
+	return AsObjectP(intPtr(nox_xxx_inventoryGetNext_4E7990((*server.Object)(unsafe.Pointer(item)))))
 }
 
 func (legacyXFerHost) InventoryPut(holder, item *server.Object, flags int) {
@@ -283,7 +283,7 @@ func (legacyXFerHost) ModifierDescByID(id int) uintptr {
 }
 
 func (legacyXFerHost) SetItemModifiers(obj *server.Object, attrs *[5]uint32) {
-	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*int32)(unsafe.Pointer(&attrs[0])))
+	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(obj), (*server.ModifierInitData)(unsafe.Pointer(&attrs[0])))
 }
 
 func (legacyXFerHost) WeaponDefaultDurability(typeInd int) (uint16, bool) {
@@ -339,7 +339,7 @@ func (legacyXFerHost) ClampLegacyLight(buf *[140]byte) {
 	raw := unsafe.Slice((*byte)(unsafe.Pointer(&light.LightFlags)), len(buf))
 	copy(raw, buf[:])
 	if light.LightIntensity > 63 || float64(int32(light.LightIntensityU16))*memmap.Float64(0x581450, 9752) > memmap.Float64(0x581450, 9744) {
-		sub_484CE0(int32(uintptr(unsafe.Pointer(&light.LightFlags))), 63.0)
+		sub_484CE0((*spriteLight)(unsafe.Pointer(&light.LightFlags)), 63.0)
 	}
 	copy(buf[:], raw)
 }
@@ -366,11 +366,11 @@ func (legacyXFerHost) MonsterOnSpawnSpellcaster(obj *server.Object) {
 }
 
 func (legacyXFerHost) MonsterIsZombie(obj *server.Object) bool {
-	return nox_xxx_unitIsZombie_534A40(int32(uintptr(unsafe.Pointer(obj)))) != 0
+	return nox_xxx_unitIsZombie_534A40((*server.Object)(unsafe.Pointer(obj))) != 0
 }
 
 func (legacyXFerHost) SetNPCColor(obj *server.Object, slot byte, rgb unsafe.Pointer) {
-	nox_xxx_setNPCColor_4E4A90(asObjectC(obj), slot, rgb)
+	nox_xxx_setNPCColor_4E4A90(asObjectC(obj), slot, (*server.Color3)(rgb))
 }
 
 func (legacyXFerHost) ReadNPCVoiceSet(obj *server.Object) {
@@ -386,7 +386,7 @@ func (legacyXFerHost) NPCEquipArmor(npc, item *server.Object) {
 }
 
 func (legacyXFerHost) NPCFinishLoad(npc *server.Object) {
-	sub_52BA70(int32(uintptr(unsafe.Pointer(npc))))
+	sub_52BA70((*server.Object)(unsafe.Pointer(npc)))
 }
 
 func (legacyXFerHost) SetPoisonData(obj *server.Object, power int) {
@@ -434,7 +434,7 @@ func (legacyXFerHost) AssignIfGreater(val *int32, delta int32) {
 }
 
 func (legacyXFerHost) CountMonsterBuffs(obj *server.Object) uint8 {
-	return uint8(sub_424CB0(int32(uintptr(unsafe.Pointer(obj)))))
+	return uint8(sub_424CB0((*nox_object_t)(unsafe.Pointer(obj))))
 }
 
 func (legacyXFerHost) FirstBuffID() int {
@@ -460,7 +460,7 @@ func (legacyXFerHost) BuffTimer(obj *server.Object, id int) uint32 {
 func (legacyXFerHost) ApplyEnchantSpell(obj *server.Object, enc server.EnchantID, level int) {
 	arg := server.SpellAcceptArg{Obj: obj, Pos: obj.Pos()}
 	cobj := asObjectC(obj)
-	nox_xxx_spellAccept_4FD400(int(enc.Spell()), cobj, cobj, cobj, unsafe.Pointer(&arg), level)
+	nox_xxx_spellAccept_4FD400(int(enc.Spell()), cobj, cobj, cobj, &arg, level)
 }
 
 func (legacyXFerHost) ShieldDurSpell(obj *server.Object) *server.DurSpell {

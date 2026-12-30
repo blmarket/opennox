@@ -430,7 +430,7 @@ func TestMotdSoundSetsVoicesNames(t *testing.T) {
 			} else {
 				obj.setPtr(0, newCstr(t, id))
 			}
-			ret := ctest_sub_4E39F0_obj_db(obj.ptr(0))
+			ret := ctest_sub_4E39F0_obj_db((*nox_object_t)(obj.ptr(0)))
 			res = append(res, "name", id, obj.u32(0) == 0, obj.u16(4), GoWStringP(ret), nbuf.clone())
 		}
 	}

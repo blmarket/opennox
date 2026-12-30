@@ -467,7 +467,7 @@ func (c *Client) nox_xxx_drawAllMB_475810_draw_E(vp *noxrender.Viewport) {
 	})
 	sort.Slice(c.WallsYyy, func(i, j int) bool {
 		a, b := c.WallsYyy[i], c.WallsYyy[j]
-		return legacy.Sub_476080(a.C()) < legacy.Sub_476080(b.C())
+		return legacy.Sub_476080(a) < legacy.Sub_476080(b)
 	})
 	objects := c.DrawableQueue
 	walls := c.WallsYyy
@@ -477,7 +477,7 @@ func (c *Client) nox_xxx_drawAllMB_475810_draw_E(vp *noxrender.Viewport) {
 	}
 	wy := math.MaxInt32
 	if len(walls) > 0 {
-		wy = legacy.Sub_476080(walls[0].C())
+		wy = legacy.Sub_476080(walls[0])
 	}
 LOOP:
 	for len(objects) > 0 || len(walls) > 0 {
@@ -486,7 +486,7 @@ LOOP:
 				legacy.Nox_xxx_drawWalls_473C10(vp, walls[0])
 				walls = walls[1:]
 				if len(walls) != 0 {
-					wy = legacy.Sub_476080(walls[0].C())
+					wy = legacy.Sub_476080(walls[0])
 					continue
 				}
 			}

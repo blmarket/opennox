@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -32,8 +33,8 @@ func g330MobActionFight(a1 unsafe.Pointer) int8 {
 func g330MobActionMelee1(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_mobActionMelee1_532130(int32(uintptr(a1))))
 }
-func g330Sub532390(a1, a2 unsafe.Pointer) {
-	sub_532390(int32(uintptr(a1)), int32(uintptr(a2)))
+func g330Sub532390(a1 unsafe.Pointer, a2 *server.Object) {
+	sub_532390(int32(uintptr(a1)), a2)
 }
 func g330MobActionMeleeAtt(a1 unsafe.Pointer) int8 {
 	return nox_xxx_mobActionMeleeAtt_532440(int32(uintptr(a1)))

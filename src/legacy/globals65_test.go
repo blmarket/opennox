@@ -89,7 +89,7 @@ func TestTablesRootsPauses(t *testing.T) {
 			p := newCmem(t, 8)
 			p.set32(0, r.Uint32())
 			p.set32(4, r.Uint32())
-			ctest_nox_xxx_mapWall_426A80(p.ptr(0))
+			ctest_nox_xxx_mapWall_426A80((*mapPoint)(p.ptr(0)))
 		case 5:
 			ctest_nox_xxx_clientStoreLastButton_45DAD0(int32(r.Uint32()))
 		case 6:
@@ -117,7 +117,7 @@ func TestTablesRootsPauses(t *testing.T) {
 		case 11:
 			dr := newCmem(t, ctestDrawableSize)
 			dr.set32(128, uint32(r.IntN(8)))
-			ret = ctest_nox_xxx_sprite_4C3220(dr.ptr(0))
+			ret = ctest_nox_xxx_sprite_4C3220((*nox_drawable)(dr.ptr(0)))
 		case 12:
 			ret = ctest_sub_4C3260()
 		case 13:

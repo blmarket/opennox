@@ -40,10 +40,10 @@ func nox_xxx_monsterPlayHurtSound_532800(a1p *nox_object_t) int8 {
 	return int8(uint8(uintptr(set)))
 }
 
-func nox_xxx_summonCancel_5011C0(a1 int32) {
+func nox_xxx_summonCancel_5011C0(a1 *summonCancel90) {
 	// Unless cancelled (at 85), sends the effect of the cancel (of the code at 83), and plays its
 	// sound (at the position at 74).
-	s := (*summonCancel90)(intPtr(a1))
+	s := a1
 	if s.Cancelled == 0 {
 		nox_xxx_sendSummonCancelFX_523760(int16(binary.LittleEndian.Uint16(s.Code[:])))
 		nox_xxx_audCreate_501A30(900, (*float2)(unsafe.Pointer(&s.Pos[0])), 0, 0)

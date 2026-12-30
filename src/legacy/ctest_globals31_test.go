@@ -10,42 +10,42 @@ import (
 
 var _ unsafe.Pointer
 
-func ctest_sub_50E820(a1 int32, a2 int32) int32 {
-	return sub_50E820(AsObjectP(intPtr(a1)), AsObjectP(intPtr(a2)))
+func ctest_sub_50E820(a1 *server.Object, a2 *server.Object) int32 {
+	return sub_50E820(a1, a2)
 }
 
-func ctest_sub_50F2B0(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_50F2B0(AsObjectP(intPtr(a1)), (*server.TradeItem)(a2))
+func ctest_sub_50F2B0(a1 *server.Object, a2 *server.TradeItem) int32 {
+	return sub_50F2B0(a1, a2)
 }
 
-func ctest_sub_50F450(a1 int32) int32 {
-	return sub_50F450(AsObjectP(intPtr(a1)))
+func ctest_sub_50F450(a1 *server.Object) int32 {
+	return sub_50F450(a1)
 }
 
-func ctest_nox_xxx_sendEndTradeMsg_50F560(a1 int32) int32 {
-	return nox_xxx_sendEndTradeMsg_50F560(AsObjectP(intPtr(a1)))
+func ctest_nox_xxx_sendEndTradeMsg_50F560(a1 *server.Object) int32 {
+	return nox_xxx_sendEndTradeMsg_50F560(a1)
 }
 
-func ctest_sub_50F6E0(a1 int32) int32 {
-	return sub_50F6E0(AsObjectP(intPtr(a1)))
+func ctest_sub_50F6E0(a1 *server.Object) int32 {
+	return sub_50F6E0(a1)
 }
 
-func ctest_sub_50F720(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_50F720(AsObjectP(intPtr(a1)), (*server.TradeSession)(a2))
+func ctest_sub_50F720(a1 *server.Object, a2 *server.TradeSession) int32 {
+	return sub_50F720(a1, a2)
 }
 
-func ctest_nox_xxx_tradeP2PUpdStuff_50FA00(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_tradeP2PUpdStuff_50FA00(AsObjectP(intPtr(a1)), (*server.TradeSession)(a2))
+func ctest_nox_xxx_tradeP2PUpdStuff_50FA00(a1 *server.Object, a2 *server.TradeSession) int32 {
+	return nox_xxx_tradeP2PUpdStuff_50FA00(a1, a2)
 }
 
-func ctest_sub_50FF90(a1 int32, a2 int32, a3 int32) int32 {
-	return sub_50FF90(AsObjectP(intPtr(a1)), AsObjectP(intPtr(a3)))
+func ctest_sub_50FF90(a1 *server.Object, a2 int32, a3 *server.Object) int32 {
+	return sub_50FF90(a1, a3)
 }
 
-func ctest_sub_50FAE0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
-	return sub_50FAE0(AsObjectP(intPtr(a1)), AsObjectP(intPtr(a2)), AsObjectP(intPtr(a4)), a5)
+func ctest_sub_50FAE0(a1 *server.Object, a2 *server.Object, a3 int32, a4 *server.Object, a5 int32) int32 {
+	return sub_50FAE0(a1, a2, a4, a5)
 }
 
-func ctest_sub_5104F0(a1 int32, a2 int16) int32 {
-	return sub_5104F0(AsObjectP(intPtr(a1)), a2)
+func ctest_sub_5104F0(a1 *server.Object, a2 int16) int32 {
+	return sub_5104F0(a1, a2)
 }

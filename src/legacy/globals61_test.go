@@ -88,7 +88,7 @@ func TestMapNamesResets(t *testing.T) {
 			// so Go write barriers do not shade random bytes.
 			clear(ud[116:132])
 			clear(ud[308:312])
-			v := ctest_sub_4EF660(unit.ptr(0))
+			v := ctest_sub_4EF660((*nox_object_t)(unit.ptr(0)))
 			ret = []any{v == pi.addr(0), ud.clone()[:276], ud.clone()[280:], pi.clone(), unit.u32(520)}
 		}
 		res = append(res, ret)

@@ -110,8 +110,8 @@ func nox_xxx_unitRaise_4E46F0(obj *nox_object_t, a2 float32) {
 	}
 }
 
-func nox_xxx_objectGetMass_4E4A70(a1 int32) float64 {
-	return float64(AsObjectP(intPtr(a1)).Mass)
+func nox_xxx_objectGetMass_4E4A70(a1 *server.Object) float64 {
+	return float64(a1.Mass)
 }
 
 func sub_57B190(a1, a2 uint16) int32 {

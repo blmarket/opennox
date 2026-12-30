@@ -1,25 +1,28 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server/mapgen"
+	"unsafe"
+)
 
-func ctest_sub_499950(a1 int32, a2, a3 unsafe.Pointer, a4 uint16, a5 int8) int32 {
-	return int32(sub_499950(int32(a1), (*int2)(a2), (*int2)(a3), uint16(a4), int8(a5)))
+func ctest_sub_499950(a1 int32, a2 *int2, a3 *int2, a4 uint16, a5 int8) int32 {
+	return int32(sub_499950(int32(a1), a2, a3, uint16(a4), int8(a5)))
 }
 
-func ctest_nox_xxx_makeLightningParticles_4999D0(a1 int32, a2, a3 unsafe.Pointer) int32 {
-	return int32(nox_xxx_makeLightningParticles_4999D0(int32(a1), (*int2)(a2), (*int2)(a3)))
+func ctest_nox_xxx_makeLightningParticles_4999D0(a1 int32, a2 *int2, a3 *int2) int32 {
+	return int32(nox_xxx_makeLightningParticles_4999D0(int32(a1), a2, a3))
 }
 
-func ctest_sub_49A150(a1 unsafe.Pointer, a2 int32, a3 uint8) int32 {
-	return int32(sub_49A150((*int2)(a1), int32(a2), uint8(a3)))
+func ctest_sub_49A150(a1 *int2, a2 int32, a3 uint8) int32 {
+	return int32(sub_49A150(a1, int32(a2), uint8(a3)))
 }
 
 func ctest_nox_xxx_abilGetError_4FB0B0_magic_plyrspel(a1 int32) {
 	nox_xxx_abilGetError_4FB0B0_magic_plyrspel(int32(a1))
 }
 
-func ctest_nox_xxx_spellGrantToPlayer_4FB550(a1 unsafe.Pointer, a2, a3, a4, a5 int32) int32 {
-	return int32(nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(a1), int32(a2), int32(a3), int32(a4), int32(a5)))
+func ctest_nox_xxx_spellGrantToPlayer_4FB550(a1 *nox_object_t, a2, a3, a4, a5 int32) int32 {
+	return int32(nox_xxx_spellGrantToPlayer_4FB550(a1, int32(a2), int32(a3), int32(a4), int32(a5)))
 }
 
 func ctest_nox_xxx_cliBuildJournalString_469BC0() {
@@ -34,16 +37,16 @@ func ctest_sub_451CF0(a1 unsafe.Pointer) int32 {
 	return int32(sub_451CF0((*uint32)(a1)))
 }
 
-func ctest_sub_451DC0(a1 uintptr) int32 {
-	return int32(sub_451DC0(int32(a1)))
+func ctest_sub_451DC0(a1 *soundInstance) int32 {
+	return int32(sub_451DC0(a1))
 }
 
-func ctest_sub_452580(a1 unsafe.Pointer) int32 {
-	return int32(sub_452580((*uint32)(a1)))
+func ctest_sub_452580(a1 *soundInstance) int32 {
+	return int32(sub_452580(a1))
 }
 
-func ctest_sub_452770(a1 unsafe.Pointer) int32 {
-	return int32(sub_452770((*uint32)(a1)))
+func ctest_sub_452770(a1 *nox_audio_voice_t) int32 {
+	return int32(sub_452770(a1))
 }
 
 func ctest_sub_48CB10(a1 int32) uintptr {
@@ -54,24 +57,24 @@ func ctest_nox_xxx_createAtImpl_4191D0(a1 uint8, a2 unsafe.Pointer, a3, a4, a5 i
 	nox_xxx_createAtImpl_4191D0(uint8(a1), a2, int32(a3), int32(a4), int32(a5))
 }
 
-func ctest_nox_gui_newScrollListBox_4A4310(a1 unsafe.Pointer, a2, a3, a4, a5, a6 int32, a7 uintptr, opts unsafe.Pointer) uintptr {
-	return uintptr(unsafe.Pointer(nox_gui_newScrollListBox_4A4310((*nox_window)(a1), int32(a2), int32(a3), int32(a4), int32(a5), int32(a6), int32(a7), (*nox_scrollListBox_data)(opts))))
+func ctest_nox_gui_newScrollListBox_4A4310(a1 *nox_window, a2, a3, a4, a5, a6 int32, a7 *nox_window_data, opts *nox_scrollListBox_data) uintptr {
+	return uintptr(unsafe.Pointer(nox_gui_newScrollListBox_4A4310(a1, int32(a2), int32(a3), int32(a4), int32(a5), int32(a6), a7, opts)))
 }
 
-func ctest_nox_xxx_mapgen_522AD0(a1 unsafe.Pointer, a2 uintptr) uintptr {
-	return uintptr(unsafe.Pointer(nox_xxx_mapgen_522AD0((*float32)(a1), int32(a2))))
+func ctest_nox_xxx_mapgen_522AD0(a1 unsafe.Pointer, a2 *mapgen.ThemeExit) uintptr {
+	return uintptr(unsafe.Pointer(nox_xxx_mapgen_522AD0((*float32)(a1), a2)))
 }
 
-func ctest_nox_xxx_mapGenMakeExit_522A40(a1 uintptr) int32 {
-	return int32(nox_xxx_mapGenMakeExit_522A40(int32(a1)))
+func ctest_nox_xxx_mapGenMakeExit_522A40(a1 *mapgen.Theme) int32 {
+	return int32(nox_xxx_mapGenMakeExit_522A40(a1))
 }
 
 func ctest_sub_5259D0() float64 {
 	return float64(sub_5259D0())
 }
 
-func ctest_nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 uintptr) {
-	nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(int32(a1))
+func ctest_nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 *mapgen.Theme) {
+	nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1)
 }
 
 func ctestvar_dword_8531A0_2576_279() *uint32 {

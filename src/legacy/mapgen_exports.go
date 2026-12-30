@@ -44,8 +44,8 @@ func nox_xxx_mapgen_Doors_4D4790() *float32 {
 	return nil
 }
 
-func nox_xxx_mapGenMkSmallRoom_4D4F40(a1 *uint32) *nox_mapgen_room_t {
-	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().MakeSmallRoom((*mapgen.Theme)(unsafe.Pointer(a1)))))
+func nox_xxx_mapGenMkSmallRoom_4D4F40(a1 *mapgen.Theme) *nox_mapgen_room_t {
+	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().MakeSmallRoom(a1)))
 }
 
 func sub_4D52F0() { MapGen().GrowFromStartRooms() }
@@ -108,18 +108,18 @@ func sub_503B30(a1 *float2) int32 {
 	return int32(MapGen().StampPrefabAt((*types.Pointf)(unsafe.Pointer(a1))))
 }
 
-func sub_503EC0(a1 int32, a2 *float32) int32 {
-	return int32(MapGen().PrefabObjectOffset((*server.Object)(intPtr(a1)), (*types.Pointf)(unsafe.Pointer(a2))))
+func sub_503EC0(a1 *server.Object, a2 *float32) int32 {
+	return int32(MapGen().PrefabObjectOffset(a1, (*types.Pointf)(unsafe.Pointer(a2))))
 }
 
 func sub_504980() int32 { return int32(uintptr(unsafe.Pointer(MapGen().FirstPrefabObject()))) }
 
-func sub_5049C0(a1 int32) int32 {
-	return int32(uintptr(unsafe.Pointer(mapgen.NextPrefabObject((*server.Object)(intPtr(a1))))))
+func sub_5049C0(a1 *server.Object) int32 {
+	return int32(uintptr(unsafe.Pointer(mapgen.NextPrefabObject(a1))))
 }
 
-func sub_504A10(a1 int32) int32 {
-	return int32(MapGen().RemovePrefabObject((*server.Object)(intPtr(a1))))
+func sub_504A10(a1 *server.Object) int32 {
+	return int32(MapGen().RemovePrefabObject(a1))
 }
 
 func sub_51D0E0() { MapGen().ResetLastWaypoint() }
@@ -136,8 +136,8 @@ func sub_51D1A0(a1 *float2) *float32 {
 	return (*float32)(unsafe.Pointer(MapGen().FindWaypointAt((*types.Pointf)(unsafe.Pointer(a1)))))
 }
 
-func sub_51D2C0(a1, a2 int32) int32 {
-	return int32(MapGen().LinkWaypoints((*server.Waypoint)(intPtr(a1)), (*server.Waypoint)(intPtr(a2))))
+func sub_51D2C0(a1 *server.Waypoint, a2 *server.Waypoint) int32 {
+	return int32(MapGen().LinkWaypoints(a1, a2))
 }
 
 func sub_51D3F0(a1, a2 *float2) *float2 {
@@ -160,8 +160,8 @@ func nox_xxx_mapGenSpellIdByName_51E1D0(a1 *int8) int32 {
 	return int32(MapGen().SpellIDByName(GoString(a1)))
 }
 
-func nox_xxx_mapGenReadTheme_51E260(a1 *int32, a2 int32) int32 {
-	return int32(MapGen().ReadTheme((*mapgen.Theme)(unsafe.Pointer(a1)), GoString((*int8)(intPtr(a2)))))
+func nox_xxx_mapGenReadTheme_51E260(a1 *mapgen.Theme, a2 int32) int32 {
+	return int32(MapGen().ReadTheme(a1, GoString((*int8)(intPtr(a2)))))
 }
 
 func nox_xxx_mapGenReadLine_51E540(a1 *FILE, a2 *uint8) int32 {
@@ -188,16 +188,16 @@ func sub_51EAF0(a1 int32, a2 *uint32) int32 {
 	return int32(MapGen().ReadCompareOp(intPtr(a1), (*uint32)(unsafe.Pointer(a2))))
 }
 
-func nox_xxx_genReadAlgData_51EBB0(a1 int32, a2 *FILE) int32 {
-	return int32(MapGen().ReadAlgData((*mapgen.Theme)(intPtr(a1)), unsafe.Pointer(a2)))
+func nox_xxx_genReadAlgData_51EBB0(a1 *mapgen.Theme, a2 *FILE) int32 {
+	return int32(MapGen().ReadAlgData(a1, unsafe.Pointer(a2)))
 }
 
-func nox_xxx_genReadSpellSet_51EFB0(a1 int32, a2 *FILE) int32 {
-	return int32(MapGen().ReadSpellSet((*mapgen.Theme)(intPtr(a1)), unsafe.Pointer(a2)))
+func nox_xxx_genReadSpellSet_51EFB0(a1 *mapgen.Theme, a2 *FILE) int32 {
+	return int32(MapGen().ReadSpellSet(a1, unsafe.Pointer(a2)))
 }
 
-func nox_xxx_genReadWeaponSet_51F030(a1 int32, a2 *FILE) int32 {
-	return int32(MapGen().ReadWeaponSet((*mapgen.Theme)(intPtr(a1)), unsafe.Pointer(a2)))
+func nox_xxx_genReadWeaponSet_51F030(a1 *mapgen.Theme, a2 *FILE) int32 {
+	return int32(MapGen().ReadWeaponSet(a1, unsafe.Pointer(a2)))
 }
 
 func nox_xxx_mapGenFreeStr_51F1F0(lpMem *nox_mapgen_itemSet_t) {
@@ -208,16 +208,16 @@ func sub_51F230(a1 *nox_mapgen_itemSet_t, a2 *FILE) int32 {
 	return int32(MapGen().ReadItemSetModifiers((*mapgen.ItemSet)(unsafe.Pointer(a1)), unsafe.Pointer(a2)))
 }
 
-func nox_xxx_genReadArmorSet_51F640(a1 int32, a2 *FILE) int32 {
-	return int32(MapGen().ReadArmorSet((*mapgen.Theme)(intPtr(a1)), unsafe.Pointer(a2)))
+func nox_xxx_genReadArmorSet_51F640(a1 *mapgen.Theme, a2 *FILE) int32 {
+	return int32(MapGen().ReadArmorSet(a1, unsafe.Pointer(a2)))
 }
 
-func nox_xxx_genReadExit_51F800(a1 int32, a2 *FILE) int32 {
-	return int32(MapGen().ReadExit((*mapgen.Theme)(intPtr(a1)), unsafe.Pointer(a2)))
+func nox_xxx_genReadExit_51F800(a1 *mapgen.Theme, a2 *FILE) int32 {
+	return int32(MapGen().ReadExit(a1, unsafe.Pointer(a2)))
 }
 
-func nox_xxx_genReadDecor_51F9F0(a1 *uint32, a2 *FILE) int32 {
-	return int32(MapGen().ReadDecor((*mapgen.Theme)(unsafe.Pointer(a1)), unsafe.Pointer(a2)))
+func nox_xxx_genReadDecor_51F9F0(a1 *mapgen.Theme, a2 *FILE) int32 {
+	return int32(MapGen().ReadDecor(a1, unsafe.Pointer(a2)))
 }
 
 func nox_xxx_genDecorReadWallFloor_51FE00(a1 *nox_mapgen_decor_t, a2 *FILE) *nox_mapgen_wallFloor_t {
@@ -240,8 +240,8 @@ func nox_xxx_gen_5205B0(f *FILE) *nox_mapgen_foreach_t {
 	return (*nox_mapgen_foreach_t)(unsafe.Pointer(MapGen().ReadForEach(unsafe.Pointer(f))))
 }
 
-func nox_xxx_genDecorReadCopy_520660(theme *uint32, d *nox_mapgen_decor_t, f *FILE) int32 {
-	return int32(MapGen().ReadDecorCopy((*mapgen.Theme)(unsafe.Pointer(theme)), (*mapgen.Decor)(unsafe.Pointer(d)), unsafe.Pointer(f)))
+func nox_xxx_genDecorReadCopy_520660(theme *mapgen.Theme, d *nox_mapgen_decor_t, f *FILE) int32 {
+	return int32(MapGen().ReadDecorCopy(theme, (*mapgen.Decor)(unsafe.Pointer(d)), unsafe.Pointer(f)))
 }
 
 func nox_xxx_genDecorReadOccurConstraint_520810(d *nox_mapgen_decor_t, f *FILE) int32 {
@@ -268,33 +268,33 @@ func nox_xxx_genDecorReadDoubleDoor_520AB0(d *nox_mapgen_decor_t, f *FILE) int32
 	return int32(MapGen().ReadDecorDoubleDoor((*mapgen.Decor)(unsafe.Pointer(d)), unsafe.Pointer(f)))
 }
 
-func nox_xxx_mapgenCheckSettings_520AD0(a1 *int32) int32 {
-	return int32(mapgen.CheckDecorSettings((*mapgen.DecorGroup)(unsafe.Pointer(a1))))
+func nox_xxx_mapgenCheckSettings_520AD0(a1 *mapgen.DecorGroup) int32 {
+	return int32(mapgen.CheckDecorSettings(a1))
 }
 
-func nox_xxx_genReadPrefab_520BF0(theme int32, f *FILE) int32 {
-	return int32(MapGen().ReadPrefab((*mapgen.Theme)(intPtr(theme)), unsafe.Pointer(f)))
+func nox_xxx_genReadPrefab_520BF0(theme *mapgen.Theme, f *FILE) int32 {
+	return int32(MapGen().ReadPrefab(theme, unsafe.Pointer(f)))
 }
 
-func sub_520CE0(theme int32, f *FILE) *nox_mapgen_prefab_t {
-	return (*nox_mapgen_prefab_t)(unsafe.Pointer(MapGen().ReadPrefabAreaMap((*mapgen.Theme)(intPtr(theme)), unsafe.Pointer(f))))
+func sub_520CE0(theme *mapgen.Theme, f *FILE) *nox_mapgen_prefab_t {
+	return (*nox_mapgen_prefab_t)(unsafe.Pointer(MapGen().ReadPrefabAreaMap(theme, unsafe.Pointer(f))))
 }
 
-func sub_520D50(a1 *uint32) *uint32 {
-	MapGen().FreeTheme((*mapgen.Theme)(unsafe.Pointer(a1)))
+func sub_520D50(a1 *mapgen.Theme) *uint32 {
+	MapGen().FreeTheme(a1)
 	return nil
 }
 
-func nox_xxx_mapGenRoundFloatToPtr_520DF0(a1 *float2, a2 *uint32) int64 {
-	return int64(mapgen.RoundFloatToGrid((*types.Pointf)(unsafe.Pointer(a1)), (*mapgen.Int2)(unsafe.Pointer(a2))))
+func nox_xxx_mapGenRoundFloatToPtr_520DF0(a1 *float2, a2 *mapgen.Int2) int64 {
+	return int64(mapgen.RoundFloatToGrid((*types.Pointf)(unsafe.Pointer(a1)), a2))
 }
 
 func sub_520E60(a1 *int2) *nox_mapgen_gridCell_t {
 	return (*nox_mapgen_gridCell_t)(unsafe.Pointer(MapGen().GridCellAt((*mapgen.Int2)(unsafe.Pointer(a1)))))
 }
 
-func sub_520EA0(a1 int32) int32 {
-	return int32(MapGen().AllocGrid((*mapgen.Theme)(intPtr(a1))))
+func sub_520EA0(a1 *mapgen.Theme) int32 {
+	return int32(MapGen().AllocGrid(a1))
 }
 
 func sub_520F80() { MapGen().FreeGrid() }
@@ -339,12 +339,12 @@ func sub_521760(r *nox_mapgen_room_t) int32 {
 	return int32(MapGen().RemoveRoom((*mapgen.Room)(unsafe.Pointer(r))))
 }
 
-func sub_5217A0(theme int32, r *nox_mapgen_room_t) int32 {
-	return int32(mapgen.RoomFitsTheme((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r))))
+func sub_5217A0(theme *mapgen.Theme, r *nox_mapgen_room_t) int32 {
+	return int32(mapgen.RoomFitsTheme(theme, (*mapgen.Room)(unsafe.Pointer(r))))
 }
 
-func sub_521820(theme int32, r *nox_mapgen_room_t) int32 {
-	return int32(MapGen().RoomFitsAndClear((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r))))
+func sub_521820(theme *mapgen.Theme, r *nox_mapgen_room_t) int32 {
+	return int32(MapGen().RoomFitsAndClear(theme, (*mapgen.Room)(unsafe.Pointer(r))))
 }
 
 func nox_xxx_mapGenUpdateRoomRect_521850(a1 *nox_mapgen_room_t) int32 {
@@ -367,8 +367,8 @@ func nox_xxx_mapGenMakeRoomStruct_521940(w, h int32) *nox_mapgen_room_t {
 	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().MakeRoomStruct(int32(w), int32(h))))
 }
 
-func nox_xxx_mapGenPrepareRoom_521990(theme int32) *nox_mapgen_room_t {
-	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().PrepareRoom((*mapgen.Theme)(intPtr(theme)))))
+func nox_xxx_mapGenPrepareRoom_521990(theme *mapgen.Theme) *nox_mapgen_room_t {
+	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().PrepareRoom(theme)))
 }
 
 func sub_521A10(lpMem *nox_mapgen_room_t) {
@@ -413,12 +413,12 @@ func sub_521C10(a1 *nox_mapgen_room_t) *uint32 {
 	return nil
 }
 
-func nox_xxx_mapgen_521C60(theme int32, rules *nox_mapgen_foreach_t) int32 {
-	return int32(MapGen().ApplyForEachRules((*mapgen.Theme)(intPtr(theme)), (*mapgen.ForEach)(unsafe.Pointer(rules))))
+func nox_xxx_mapgen_521C60(theme *mapgen.Theme, rules *nox_mapgen_foreach_t) int32 {
+	return int32(MapGen().ApplyForEachRules(theme, (*mapgen.ForEach)(unsafe.Pointer(rules))))
 }
 
-func sub_521CB0(theme int32, r *nox_mapgen_room_t, item *nox_mapgen_decorItem_t, index int32) int32 {
-	return int32(MapGen().PlaceDecorPrefab((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.DecorItem)(unsafe.Pointer(item)), int32(index)))
+func sub_521CB0(theme *mapgen.Theme, r *nox_mapgen_room_t, item *nox_mapgen_decorItem_t, index int32) int32 {
+	return int32(MapGen().PlaceDecorPrefab(theme, (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.DecorItem)(unsafe.Pointer(item)), int32(index)))
 }
 
 func sub_521EB0(a1 *nox_mapgen_room_t, a2 *nox_mapgen_roomObj_t) int32 {
@@ -429,36 +429,36 @@ func sub_521F10(r *nox_mapgen_room_t, q *nox_mapgen_roomObj_t) int32 {
 	return int32(uintptr(unsafe.Pointer(mapgen.RoomObjOverlaps((*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.RoomObj)(unsafe.Pointer(q))))))
 }
 
-func nox_xxx_mapgen_521FE0(theme, owner int32, list *nox_mapgen_contains_t) {
-	MapGen().ApplyContainsRules((*mapgen.Theme)(intPtr(theme)), (*server.Object)(intPtr(owner)), (*mapgen.Contains)(unsafe.Pointer(list)))
+func nox_xxx_mapgen_521FE0(theme *mapgen.Theme, owner *server.Object, list *nox_mapgen_contains_t) {
+	MapGen().ApplyContainsRules(theme, owner, (*mapgen.Contains)(unsafe.Pointer(list)))
 }
 
-func nox_xxx_mapGenMakeSpellbook_5220E0(theme int32, name *int8) *uint32 {
-	return (*uint32)(unsafe.Pointer(MapGen().MakeSpellbook((*mapgen.Theme)(intPtr(theme)), GoString(name))))
+func nox_xxx_mapGenMakeSpellbook_5220E0(theme *mapgen.Theme, name *int8) *uint32 {
+	return (*uint32)(unsafe.Pointer(MapGen().MakeSpellbook(theme, GoString(name))))
 }
 
 func nox_xxx_mapGenMakeEnchantedItem_5221A0(name *int8, set *nox_mapgen_itemSet_t, count int32) *uint32 {
 	return (*uint32)(unsafe.Pointer(MapGen().MakeEnchantedItem(GoString(name), (*mapgen.ItemSet)(unsafe.Pointer(set)), int32(count))))
 }
 
-func sub_522300(a1 int32, a2 *uint32) *uint32 {
-	return (*uint32)(unsafe.Pointer(mapgen.AddToInventory((*server.Object)(intPtr(a1)), (*server.Object)(unsafe.Pointer(a2)))))
+func sub_522300(a1 *server.Object, a2 *server.Object) *uint32 {
+	return (*uint32)(unsafe.Pointer(mapgen.AddToInventory(a1, a2)))
 }
 
-func nox_xxx_mapgen_522340(theme int32, r *nox_mapgen_room_t) {
-	MapGen().PopulateRoomDecorSets((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)))
+func nox_xxx_mapgen_522340(theme *mapgen.Theme, r *nox_mapgen_room_t) {
+	MapGen().PopulateRoomDecorSets(theme, (*mapgen.Room)(unsafe.Pointer(r)))
 }
 
-func nox_xxx_mapgen_522370(theme int32, r *nox_mapgen_room_t, set *nox_mapgen_decorSet_t) {
-	MapGen().PopulateDecorSet((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.DecorSet)(unsafe.Pointer(set)))
+func nox_xxx_mapgen_522370(theme *mapgen.Theme, r *nox_mapgen_room_t, set *nox_mapgen_decorSet_t) {
+	MapGen().PopulateDecorSet(theme, (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.DecorSet)(unsafe.Pointer(set)))
 }
 
-func nox_xxx_mapgen_5224B0(theme int32, r *nox_mapgen_room_t, item *nox_mapgen_decorItem_t) *float32 {
-	return (*float32)(MapGen().PopulateDecorItem((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.DecorItem)(unsafe.Pointer(item))))
+func nox_xxx_mapgen_5224B0(theme *mapgen.Theme, r *nox_mapgen_room_t, item *nox_mapgen_decorItem_t) *float32 {
+	return (*float32)(MapGen().PopulateDecorItem(theme, (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.DecorItem)(unsafe.Pointer(item))))
 }
 
-func sub_5226D0(r *nox_mapgen_room_t, scale float32, out int32) int32 {
-	return int32(MapGen().SampleRoom((*mapgen.Room)(unsafe.Pointer(r)), float32(scale), (*types.Pointf)(intPtr(out))))
+func sub_5226D0(r *nox_mapgen_room_t, scale float32, out *types.Pointf) int32 {
+	return int32(MapGen().SampleRoom((*mapgen.Room)(unsafe.Pointer(r)), float32(scale), out))
 }
 
 func sub_5227B0(r *nox_mapgen_room_t, p *float32) int32 {
@@ -469,16 +469,16 @@ func nox_xxx_mapGenMakeMonsterInRoom_522810(r *nox_mapgen_room_t, name *int8) in
 	return int32(uintptr(unsafe.Pointer(MapGen().MakeMonsterInRoom((*mapgen.Room)(unsafe.Pointer(r)), GoString(name)))))
 }
 
-func nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 int32) {
-	MapGen().FinishPopulate((*mapgen.Theme)(intPtr(a1)))
+func nox_xxx_mapGenFinishPopulate_5228B0_mapgen_populate(a1 *mapgen.Theme) {
+	MapGen().FinishPopulate(a1)
 }
 
-func nox_xxx_mapGenMakeExit_522A40(a1 int32) int32 {
-	return int32(MapGen().PlaceLevelExit((*mapgen.Theme)(intPtr(a1))))
+func nox_xxx_mapGenMakeExit_522A40(a1 *mapgen.Theme) int32 {
+	return int32(MapGen().PlaceLevelExit(a1))
 }
 
-func nox_xxx_mapgen_522AD0(a1 *float32, a2 int32) *float32 {
-	return (*float32)(unsafe.Pointer(MapGen().PlaceRoomExitObj((*mapgen.Room)(unsafe.Pointer(a1)), (*mapgen.ThemeExit)(intPtr(a2)))))
+func nox_xxx_mapgen_522AD0(a1 *float32, a2 *mapgen.ThemeExit) *float32 {
+	return (*float32)(unsafe.Pointer(MapGen().PlaceRoomExitObj((*mapgen.Room)(unsafe.Pointer(a1)), a2)))
 }
 
 func sub_522C80(pos *float32) *float32 {
@@ -489,13 +489,13 @@ func sub_522CA0(r *nox_mapgen_room_t, p *float32) int8 {
 	return int8(MapGen().AddRoomPoint((*mapgen.Room)(unsafe.Pointer(r)), (*types.Pointf)(unsafe.Pointer(p))))
 }
 
-func sub_522D30(theme int32) *float32 {
-	MapGen().BuildRoomWaypoints((*mapgen.Theme)(intPtr(theme)))
+func sub_522D30(theme *mapgen.Theme) *float32 {
+	MapGen().BuildRoomWaypoints(theme)
 	return nil
 }
 
-func nox_xxx_mapGenTryNextRoom_522F40(theme *uint32) *uint8 {
-	return (*uint8)(unsafe.Pointer(MapGen().ConnectRoomWaypoints((*mapgen.Theme)(unsafe.Pointer(theme)))))
+func nox_xxx_mapGenTryNextRoom_522F40(theme *mapgen.Theme) *uint8 {
+	return (*uint8)(unsafe.Pointer(MapGen().ConnectRoomWaypoints(theme)))
 }
 
 func nox_xxx_mapGenSetFlags_5235F0(code int8) { MapGen().ReportProgress(int8(code)) }
@@ -521,12 +521,12 @@ func sub_523A10(hall, room *nox_mapgen_room_t) int32 {
 	return int32(MapGen().TrimHallAgainstRoom((*mapgen.Room)(unsafe.Pointer(hall)), (*mapgen.Room)(unsafe.Pointer(room))))
 }
 
-func sub_523C30(a1 *nox_mapgen_room_t, a2 int32) int32 {
-	return int32(mapgen.HallEndPoint((*mapgen.Room)(unsafe.Pointer(a1)), (*types.Pointf)(intPtr(a2))))
+func sub_523C30(a1 *nox_mapgen_room_t, a2 *types.Pointf) int32 {
+	return int32(mapgen.HallEndPoint((*mapgen.Room)(unsafe.Pointer(a1)), a2))
 }
 
-func sub_523CB0(a1 *nox_mapgen_room_t, a2 int32) int32 {
-	return int32(mapgen.HallStartPoint((*mapgen.Room)(unsafe.Pointer(a1)), (*types.Pointf)(intPtr(a2))))
+func sub_523CB0(a1 *nox_mapgen_room_t, a2 *types.Pointf) int32 {
+	return int32(mapgen.HallStartPoint((*mapgen.Room)(unsafe.Pointer(a1)), a2))
 }
 
 func sub_523D30(hall *nox_mapgen_room_t, out *float32) *float32 {
@@ -537,16 +537,16 @@ func sub_523E30(kind, width, length int32) *nox_mapgen_room_t {
 	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().MakeHallWithLength(int32(kind), int32(width), int32(length))))
 }
 
-func nox_xxx_mapGenMakeHall_523EC0(theme, kind, width int32) *nox_mapgen_room_t {
-	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().MakeHall((*mapgen.Theme)(intPtr(theme)), int32(kind), int32(width))))
+func nox_xxx_mapGenMakeHall_523EC0(theme *mapgen.Theme, kind int32, width int32) *nox_mapgen_room_t {
+	return (*nox_mapgen_room_t)(unsafe.Pointer(MapGen().MakeHall(theme, int32(kind), int32(width))))
 }
 
-func sub_524070(a1 int32, a2 *nox_mapgen_room_t) int32 {
-	return int32(uintptr(unsafe.Pointer(MapGen().PickBackdropDecor((*mapgen.Theme)(intPtr(a1)), (*mapgen.Room)(unsafe.Pointer(a2))))))
+func sub_524070(a1 *mapgen.Theme, a2 *nox_mapgen_room_t) int32 {
+	return int32(uintptr(unsafe.Pointer(MapGen().PickBackdropDecor(a1, (*mapgen.Room)(unsafe.Pointer(a2))))))
 }
 
-func sub_524090(a1 *nox_mapgen_room_t, a2 *int32) *nox_mapgen_decor_t {
-	return (*nox_mapgen_decor_t)(unsafe.Pointer(MapGen().PickDecor((*mapgen.Room)(unsafe.Pointer(a1)), (*mapgen.DecorGroup)(unsafe.Pointer(a2)))))
+func sub_524090(a1 *nox_mapgen_room_t, a2 *mapgen.DecorGroup) *nox_mapgen_decor_t {
+	return (*nox_mapgen_decor_t)(unsafe.Pointer(MapGen().PickDecor((*mapgen.Room)(unsafe.Pointer(a1)), a2)))
 }
 
 func nox_xxx_mapGenDecorChkConstaint_5241C0(a1 *nox_mapgen_decor_t, a2 *nox_mapgen_room_t) int32 {
@@ -557,12 +557,12 @@ func nox_xxx_mapGenChkDecorFillsRoom_5241F0(a1 *nox_mapgen_decor_t, a2 *nox_mapg
 	return int32(mapgen.DecorFillsRoom((*mapgen.Decor)(unsafe.Pointer(a1)), (*mapgen.Room)(unsafe.Pointer(a2))))
 }
 
-func nox_xxx_mapGenDecorChkLimit_524220(a1 *int32, a2 *nox_mapgen_decor_t) int8 {
-	return int8(mapgen.DecorCheckLimit((*mapgen.DecorGroup)(unsafe.Pointer(a1)), (*mapgen.Decor)(unsafe.Pointer(a2))))
+func nox_xxx_mapGenDecorChkLimit_524220(a1 *mapgen.DecorGroup, a2 *nox_mapgen_decor_t) int8 {
+	return int8(mapgen.DecorCheckLimit(a1, (*mapgen.Decor)(unsafe.Pointer(a2))))
 }
 
-func nox_xxx_mapGenMakeRooms_524310(theme int32) int32 {
-	return int32(MapGen().AssignRoomDecors((*mapgen.Theme)(intPtr(theme))))
+func nox_xxx_mapGenMakeRooms_524310(theme *mapgen.Theme) int32 {
+	return int32(MapGen().AssignRoomDecors(theme))
 }
 
 func sub_5244D0(a1 *nox_mapgen_decor_t) *nox_mapgen_wallFloor_t {
@@ -573,8 +573,8 @@ func sub_524500(origin *float2, n int32) int32 {
 	return int32(MapGen().PlaceWallSpanH((*types.Pointf)(unsafe.Pointer(origin)), int32(n)))
 }
 
-func sub_524550(origin *int32, n int32) int32 {
-	return int32(MapGen().PlaceWallSpanV((*types.Pointf)(unsafe.Pointer(origin)), int32(n)))
+func sub_524550(origin *types.Pointf, n int32) int32 {
+	return int32(MapGen().PlaceWallSpanV(origin, int32(n)))
 }
 
 func sub_5245A0(theme int32, origin *float32, w, h int32) *float32 {
@@ -587,24 +587,24 @@ func sub_524610(theme int32, origin *float32, h int32) *float32 {
 
 func sub_524660(a, b float32) int32 { return int32(MapGen().FloatNear(float32(a), float32(b))) }
 
-func nox_xxx_gen_524680(theme int32, r *nox_mapgen_room_t, style *nox_mapgen_wallFloor_t) int32 {
-	return int32(MapGen().BuildRoomFloor((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.WallFloor)(unsafe.Pointer(style))))
+func nox_xxx_gen_524680(theme *mapgen.Theme, r *nox_mapgen_room_t, style *nox_mapgen_wallFloor_t) int32 {
+	return int32(MapGen().BuildRoomFloor(theme, (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.WallFloor)(unsafe.Pointer(style))))
 }
 
-func sub_524950(theme int32, item *nox_mapgen_wallFloorItem_t, p *float32, size *int32) int32 {
-	return int32(MapGen().FloorRect((*mapgen.Theme)(intPtr(theme)), (*mapgen.WallFloorItem)(unsafe.Pointer(item)), (*types.Pointf)(unsafe.Pointer(p)), (*mapgen.Int2)(unsafe.Pointer(size))))
+func sub_524950(theme *mapgen.Theme, item *nox_mapgen_wallFloorItem_t, p *float32, size *mapgen.Int2) int32 {
+	return int32(MapGen().FloorRect(theme, (*mapgen.WallFloorItem)(unsafe.Pointer(item)), (*types.Pointf)(unsafe.Pointer(p)), size))
 }
 
-func sub_5249C0(theme int32, item *nox_mapgen_wallFloorItem_t, p *float32, size *int32) int32 {
-	return int32(MapGen().FloorDiamond((*mapgen.Theme)(intPtr(theme)), (*mapgen.WallFloorItem)(unsafe.Pointer(item)), (*types.Pointf)(unsafe.Pointer(p)), (*mapgen.Int2)(unsafe.Pointer(size))))
+func sub_5249C0(theme *mapgen.Theme, item *nox_mapgen_wallFloorItem_t, p *float32, size *mapgen.Int2) int32 {
+	return int32(MapGen().FloorDiamond(theme, (*mapgen.WallFloorItem)(unsafe.Pointer(item)), (*types.Pointf)(unsafe.Pointer(p)), size))
 }
 
-func sub_524B50(theme int32, item *nox_mapgen_wallFloorItem_t, p *float32, size *int32) {
-	MapGen().FloorIrregular((*mapgen.Theme)(intPtr(theme)), (*mapgen.WallFloorItem)(unsafe.Pointer(item)), (*types.Pointf)(unsafe.Pointer(p)), (*mapgen.Int2)(unsafe.Pointer(size)))
+func sub_524B50(theme *mapgen.Theme, item *nox_mapgen_wallFloorItem_t, p *float32, size *mapgen.Int2) {
+	MapGen().FloorIrregular(theme, (*mapgen.WallFloorItem)(unsafe.Pointer(item)), (*types.Pointf)(unsafe.Pointer(p)), size)
 }
 
-func nox_xxx_gen_524E00(theme int32, r *nox_mapgen_room_t) {
-	MapGen().BuildRoomGeometry((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)))
+func nox_xxx_gen_524E00(theme *mapgen.Theme, r *nox_mapgen_room_t) {
+	MapGen().BuildRoomGeometry(theme, (*mapgen.Room)(unsafe.Pointer(r)))
 }
 
 func sub_524FB0(r, other *nox_mapgen_room_t, side int32) int32 {
@@ -623,12 +623,12 @@ func sub_5253B0(p *float32) int32 {
 	return int32(MapGen().FixWallCorner((*types.Pointf)(unsafe.Pointer(p))))
 }
 
-func nox_xxx_mapgen_525510(theme int32, r *nox_mapgen_room_t) {
-	MapGen().PlaceRoomDoors((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)))
+func nox_xxx_mapgen_525510(theme *mapgen.Theme, r *nox_mapgen_room_t) {
+	MapGen().PlaceRoomDoors(theme, (*mapgen.Room)(unsafe.Pointer(r)))
 }
 
-func nox_xxx_mapgen_525570(theme int32, r, other *nox_mapgen_room_t, side int32) {
-	MapGen().PlaceOpeningDoor((*mapgen.Theme)(intPtr(theme)), (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.Room)(unsafe.Pointer(other)), int32(side))
+func nox_xxx_mapgen_525570(theme *mapgen.Theme, r, other *nox_mapgen_room_t, side int32) {
+	MapGen().PlaceOpeningDoor(theme, (*mapgen.Room)(unsafe.Pointer(r)), (*mapgen.Room)(unsafe.Pointer(other)), int32(side))
 }
 
 func nox_xxx_mapgen_525690(r *nox_mapgen_room_t, p *float2, n int32) int32 {
@@ -668,36 +668,36 @@ func sub_525C90() *float32 {
 	return nil
 }
 
-func nox_xxx_mapGen_InPrefab1_525D20(theme int32) int32 {
-	return int32(MapGen().PlacePrefabsPhase1((*mapgen.Theme)(intPtr(theme))))
+func nox_xxx_mapGen_InPrefab1_525D20(theme *mapgen.Theme) int32 {
+	return int32(MapGen().PlacePrefabsPhase1(theme))
 }
 
-func sub_525DF0(p unsafe.Pointer) {
-	MapGen().InitPrefabAnchors((*mapgen.Theme)(p))
+func sub_525DF0(p *mapgen.Theme) {
+	MapGen().InitPrefabAnchors(p)
 }
 
-func nox_xxx_mapGenPrefabMkRoom_526100(theme int32, f *nox_mapgen_prefab_t) int32 {
-	return int32(MapGen().MakePrefabRoom((*mapgen.Theme)(intPtr(theme)), (*mapgen.Prefab)(unsafe.Pointer(f))))
+func nox_xxx_mapGenPrefabMkRoom_526100(theme *mapgen.Theme, f *nox_mapgen_prefab_t) int32 {
+	return int32(MapGen().MakePrefabRoom(theme, (*mapgen.Prefab)(unsafe.Pointer(f))))
 }
 
 func sub_526260(a1 *nox_mapgen_room_t, a2 *float32) int64 {
 	return int64(MapGen().NextPrefabAnchor((*mapgen.Room)(unsafe.Pointer(a1)), (*types.Pointf)(unsafe.Pointer(a2))))
 }
 
-func sub_5262F0(theme int32, f *nox_mapgen_prefab_t) int32 {
-	return int32(MapGen().InspectPrefab((*mapgen.Theme)(intPtr(theme)), (*mapgen.Prefab)(unsafe.Pointer(f))))
+func sub_5262F0(theme *mapgen.Theme, f *nox_mapgen_prefab_t) int32 {
+	return int32(MapGen().InspectPrefab(theme, (*mapgen.Prefab)(unsafe.Pointer(f))))
 }
 
 func sub_526550(f *nox_mapgen_prefab_t, side int32) int32 {
 	return int32(uintptr(unsafe.Pointer(MapGen().FindPrefabConnectTargets((*mapgen.Prefab)(unsafe.Pointer(f)), int32(side)))))
 }
 
-func nox_xxx_mapGen_InPrefab2_5266F0(theme int32) int32 {
-	return int32(MapGen().ConnectPrefabsPhase2((*mapgen.Theme)(intPtr(theme))))
+func nox_xxx_mapGen_InPrefab2_5266F0(theme *mapgen.Theme) int32 {
+	return int32(MapGen().ConnectPrefabsPhase2(theme))
 }
 
-func nox_xxx_mapGenPlacePrefabs_526830(theme int32) int32 {
-	return int32(MapGen().ApplyPrefabs((*mapgen.Theme)(intPtr(theme))))
+func nox_xxx_mapGenPlacePrefabs_526830(theme *mapgen.Theme) int32 {
+	return int32(MapGen().ApplyPrefabs(theme))
 }
 
 func sub_5268F0(a1 *int8) int32 { return int32(MapGen().FindPrefabNameIndex(GoString(a1))) }
@@ -746,8 +746,8 @@ func sub_527380(p *float32) int32 {
 	return int32(MapGen().RebuildWallsAtMapPos((*types.Pointf)(unsafe.Pointer(p))))
 }
 
-func sub_527450(point *uint32) int32 {
-	return int32(MapGen().RebuildWallsAtGrid((*mapgen.Int2)(unsafe.Pointer(point))))
+func sub_527450(point *mapgen.Int2) int32 {
+	return int32(MapGen().RebuildWallsAtGrid(point))
 }
 
 func nox_xxx_mapGenGetObjID_527940(a1 *int8) int32 {
@@ -765,19 +765,19 @@ func nox_xxx_mapGenMoveObject_527A10(raw *float32, pos *float2) *float32 {
 	return (*float32)(unsafe.Pointer(MapGen().MoveObjectToMapPos((*server.Object)(unsafe.Pointer(raw)), (*types.Pointf)(unsafe.Pointer(pos)))))
 }
 
-func nox_xxx_mapGenOrientObj_527C60(a1, a2 int32) int32 {
-	return int32(MapGen().OrientObject((*server.Object)(intPtr(a1)), int32(a2)))
+func nox_xxx_mapGenOrientObj_527C60(a1 *server.Object, a2 int32) int32 {
+	return int32(MapGen().OrientObject(a1, int32(a2)))
 }
 
-func sub_527D50(a1 int32, a2 *int8) int32 {
+func sub_527D50(a1 *server.Object, a2 *int8) int32 {
 	if a2 == nil {
-		return int32(MapGen().SetExitMapName((*server.Object)(intPtr(a1)), "", false))
+		return int32(MapGen().SetExitMapName(a1, "", false))
 	}
-	return int32(MapGen().SetExitMapName((*server.Object)(intPtr(a1)), GoString(a2), true))
+	return int32(MapGen().SetExitMapName(a1, GoString(a2), true))
 }
 
-func nox_xxx_mapGenFinishSpellbook_527DB0(a1 int32, a2 int8) int32 {
-	return int32(MapGen().SetSpellbookSpell((*server.Object)(intPtr(a1)), byte(a2)))
+func nox_xxx_mapGenFinishSpellbook_527DB0(a1 *server.Object, a2 int8) int32 {
+	return int32(MapGen().SetSpellbookSpell(a1, byte(a2)))
 }
 
 func sub_543110(lpExistingFileName *int8, a2 *int32) int32 {
@@ -789,30 +789,30 @@ func sub_543680(a1 *float32) int32 {
 	return int32(MapGen().PaintFloorEdgeAt((*types.Pointf)(unsafe.Pointer(a1))))
 }
 
-func sub_5437E0(a1 *int32, a2, a3 int32) int32 {
-	return int32(MapGen().FloodFillFloorEdge((*mapgen.Int2)(unsafe.Pointer(a1)), (*mapgen.TilePlacement)(intPtr(a2)), int32(a3)))
+func sub_5437E0(a1 *mapgen.Int2, a2 *mapgen.TilePlacement, a3 int32) int32 {
+	return int32(MapGen().FloodFillFloorEdge(a1, a2, int32(a3)))
 }
 
-func sub_54B2D0(a1 *int32, a2 int32, a3 *uint32) int32 {
-	return int32(MapGen().ConnectPrefabExit((*mapgen.Prefab)(unsafe.Pointer(a1)), int32(a2), (*mapgen.Room)(unsafe.Pointer(a3))))
+func sub_54B2D0(a1 *mapgen.Prefab, a2 int32, a3 *mapgen.Room) int32 {
+	return int32(MapGen().ConnectPrefabExit(a1, int32(a2), a3))
 }
 
-func sub_54B810(a1, a2 int32, a3 *int32, a4 *int2, a5 int32) int32 {
-	return int32(MapGen().ConnectHallVertical((*mapgen.Room)(intPtr(a1)), (*mapgen.Room)(intPtr(a2)), (*mapgen.Int2)(unsafe.Pointer(a3)), (*mapgen.Int2)(unsafe.Pointer(a4)), int32(a5)))
+func sub_54B810(a1 *mapgen.Room, a2 *mapgen.Room, a3 *mapgen.Int2, a4 *int2, a5 int32) int32 {
+	return int32(MapGen().ConnectHallVertical(a1, a2, a3, (*mapgen.Int2)(unsafe.Pointer(a4)), int32(a5)))
 }
 
-func sub_54BA60(a1, a2, a3, a4 int32) int32 {
-	return int32(MapGen().CommitHallChain((*mapgen.Room)(intPtr(a1)), (*mapgen.Room)(intPtr(a2)), int32(a3), int32(a4)))
+func sub_54BA60(a1 *mapgen.Room, a2 *mapgen.Room, a3 int32, a4 int32) int32 {
+	return int32(MapGen().CommitHallChain(a1, a2, int32(a3), int32(a4)))
 }
 
-func sub_54BB20(a1, a2 int32, a3 *int32, a4 *uint32, a5 int32) int32 {
-	return int32(MapGen().ConnectHallHorizontal((*mapgen.Room)(intPtr(a1)), (*mapgen.Room)(intPtr(a2)), (*mapgen.Int2)(unsafe.Pointer(a3)), (*mapgen.Int2)(unsafe.Pointer(a4)), int32(a5)))
+func sub_54BB20(a1 *mapgen.Room, a2 *mapgen.Room, a3 *mapgen.Int2, a4 *mapgen.Int2, a5 int32) int32 {
+	return int32(MapGen().ConnectHallHorizontal(a1, a2, a3, a4, int32(a5)))
 }
 
-func sub_54BD90(a1, a2 int32, a3, a4 *int32, a5 int32) int32 {
-	return int32(MapGen().ConnectHallCornerUp((*mapgen.Room)(intPtr(a1)), (*mapgen.Room)(intPtr(a2)), (*mapgen.Int2)(unsafe.Pointer(a3)), (*mapgen.Int2)(unsafe.Pointer(a4)), int32(a5)))
+func sub_54BD90(a1 *mapgen.Room, a2 *mapgen.Room, a3 *mapgen.Int2, a4 *mapgen.Int2, a5 int32) int32 {
+	return int32(MapGen().ConnectHallCornerUp(a1, a2, a3, a4, int32(a5)))
 }
 
-func sub_54BF20(a1, a2 int32, a3, a4 *int32, a5 int32) int32 {
-	return int32(MapGen().ConnectHallCornerDown((*mapgen.Room)(intPtr(a1)), (*mapgen.Room)(intPtr(a2)), (*mapgen.Int2)(unsafe.Pointer(a3)), (*mapgen.Int2)(unsafe.Pointer(a4)), int32(a5)))
+func sub_54BF20(a1 *mapgen.Room, a2 *mapgen.Room, a3 *mapgen.Int2, a4 *mapgen.Int2, a5 int32) int32 {
+	return int32(MapGen().ConnectHallCornerDown(a1, a2, a3, a4, int32(a5)))
 }

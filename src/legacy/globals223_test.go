@@ -8,6 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
@@ -170,7 +171,7 @@ func TestKeysShieldsSparksImages(t *testing.T) {
 			for i := 2252; i < 2256; i++ {
 				pl[i] = []uint8{0, 0, uint8(rnd.Uint32())}[rnd.IntN(3)]
 			}
-			ret = []any{ctest_nox_xxx_client_57B400(int32(dr.addr(0))), glyphs.u32(0)}
+			ret = []any{ctest_nox_xxx_client_57B400((*client.Drawable)(intPtr(int32(dr.addr(0))))), glyphs.u32(0)}
 		}
 		res = append(res, ret, append([]any(nil), calls...))
 	}

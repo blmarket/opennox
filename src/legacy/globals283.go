@@ -6,13 +6,14 @@ import (
 
 	"github.com/opennox/libs/types"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 )
 
-func wnd283(addr uint32) *nox_window {
-	return (*nox_window)(unsafe.Pointer(uintptr(addr)))
+func wnd283(addr *nox_window) *nox_window {
+	return addr
 }
 
 func hostPlayerInfo283() *server.PlayerInfo {
@@ -44,7 +45,7 @@ func nox_game_showSelColor_4A5D00() int32 {
 	if w == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_1308084), (*[0]byte)(cptr_sub_4A18E0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1308084))), (*[0]byte)(cptr_sub_4A18E0))
 	anim := nox_gui_makeAnimation_43C5B0(w, 0, 0, 0, -440, 0, 20, 0, -40)
 	nox_wnd_xxx_1308092 = anim
 	if anim == nil {
@@ -55,36 +56,36 @@ func nox_game_showSelColor_4A5D00() int32 {
 	sub_4A5E90()
 	for i := int32(720); i <= 729; i++ {
 		v3 := nox_xxx_wndGetChildByID_46B0C0(w, int(i))
-		nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v3))), (*[0]byte)(cptr_sub_4A6D20))
+		nox_xxx_wndSetDrawFn_46B340(v3, (*[0]byte)(cptr_sub_4A6D20))
 	}
 	for j := int32(761); j <= 792; j++ {
 		v5 := nox_xxx_wndGetChildByID_46B0C0(w, int(j))
-		nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v5))), (*[0]byte)(cptr_sub_4A6D20))
+		nox_xxx_wndSetDrawFn_46B340(v5, (*[0]byte)(cptr_sub_4A6D20))
 	}
 	if dword_587000_171388 != 0 {
 		v6 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 1138)
-		nox_go_window_call_94_283(int32(dword_5d4594_1308152), 16414, int32(uintptr(unsafe.Pointer(v6))), 0)
+		nox_go_window_call_94_283((*nox_window)(intPtr(int32(dword_5d4594_1308152))), 16414, int32(uintptr(unsafe.Pointer(v6))), 0)
 	}
 	nox_xxx_wndRetNULL_46A8A0()
 	w88 := nox_xxx_wndGetChildByID_46B0C0(w, 760)
 	dword_5d4594_1308088 = uint32(uintptr(unsafe.Pointer(w88)))
-	nox_xxx_wndSetProc_46B2C0(int32(dword_5d4594_1308088), (*[0]byte)(cptr_sub_4A7330))
-	nox_xxx_wndSetWindowProc_46B300(int32(dword_5d4594_1308088), (*[0]byte)(cptr_sub_4A7270))
+	nox_xxx_wndSetProc_46B2C0((*nox_window)(intPtr(int32(dword_5d4594_1308088))), (*[0]byte)(cptr_sub_4A7330))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(intPtr(int32(dword_5d4594_1308088))), (*[0]byte)(cptr_sub_4A7270))
 	sub_46B120(w88, nil)
 	sub_4BFAD0()
 	v7 := nox_xxx_wndGetChildByID_46B0C0(w, 740)
-	nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v7))), (*[0]byte)(cptr_sub_4A6DC0))
+	nox_xxx_wndSetDrawFn_46B340(v7, (*[0]byte)(cptr_sub_4A6DC0))
 	return 1
 }
 
-func selColorRGB283(wnd uint32) (uint16, uint8) {
+func selColorRGB283(wnd *nox_window) (uint16, uint8) {
 	val := uint32(uintptr(wnd283(wnd).widget_data))
 	idx := uintptr((val >> 16) + 32*(val&0xFFFF))
 	return *memmap.PtrUint16(0x5D4594, 1307796+3*idx), *memmap.PtrUint8(0x5D4594, 1307798+3*idx)
 }
 
 func sub_4A68C0() *uint16 {
-	v0 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_283(int32(dword_5d4594_1308152), 16413, 0, 0)))))
+	v0 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_283((*nox_window)(intPtr(int32(dword_5d4594_1308152))), 16413, 0, 0)))))
 	if *(*uint16)(unsafe.Pointer(v0)) == 0 {
 		v1 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 225)
 		nox_wcscpy(v0, v1)
@@ -96,12 +97,12 @@ func sub_4A68C0() *uint16 {
 		v2 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 232)
 		nox_wcscpy(name, v2)
 	}
-	base16, base8 := selColorRGB283(uint32(dword_5d4594_1308096))
+	base16, base8 := selColorRGB283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308096)))))
 	info.Colors.Skin = packedPlayerColor(base16, base8)
 
 	copyPart := func(chkWnd, colWnd uint32, dst *types.RGB) {
-		if (wnd283(chkWnd).flags & 8) != 0 {
-			*dst = packedPlayerColor(selColorRGB283(colWnd))
+		if (wnd283((*nox_window)(intPtr(int32(chkWnd)))).flags & 8) != 0 {
+			*dst = packedPlayerColor(selColorRGB283((*nox_window)(intPtr(int32(colWnd)))))
 		} else {
 			*dst = info.Colors.Skin
 		}
@@ -111,11 +112,11 @@ func sub_4A68C0() *uint16 {
 	copyPart(uint32(dword_5d4594_1308144), uint32(dword_5d4594_1308108), &info.Colors.Goatee)
 	copyPart(uint32(dword_5d4594_1308148), uint32(dword_5d4594_1308112), &info.Colors.Beard)
 
-	info.Colors.Pants = uint8(uintptr(wnd283(uint32(dword_5d4594_1308116)).widget_data) >> 16)
-	info.Colors.Shirt1 = uint8(uintptr(wnd283(uint32(dword_5d4594_1308120)).widget_data) >> 16)
-	info.Colors.Shirt2 = uint8(uintptr(wnd283(uint32(dword_5d4594_1308124)).widget_data) >> 16)
-	info.Colors.Shoes1 = uint8(uintptr(wnd283(uint32(dword_5d4594_1308128)).widget_data) >> 16)
-	info.Colors.Shoes2 = uint8(uintptr(wnd283(uint32(dword_5d4594_1308132)).widget_data) >> 16)
+	info.Colors.Pants = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308116))))).widget_data) >> 16)
+	info.Colors.Shirt1 = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308120))))).widget_data) >> 16)
+	info.Colors.Shirt2 = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308124))))).widget_data) >> 16)
+	info.Colors.Shoes1 = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308128))))).widget_data) >> 16)
+	info.Colors.Shoes2 = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308132))))).widget_data) >> 16)
 	return name
 }
 
@@ -130,7 +131,7 @@ func sub_4A75C0() int32 {
 	defer freeInfo()
 	player := &info.Player
 	name := (*uint16)(unsafe.Pointer(&player.NameBuf[0]))
-	v0 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_283(int32(dword_5d4594_1308152), 16413, 0, 0)))))
+	v0 := (*uint16)(unsafe.Pointer(uintptr(uint32(nox_go_window_call_94_283((*nox_window)(intPtr(int32(dword_5d4594_1308152))), 16413, 0, 0)))))
 	if *(*uint16)(unsafe.Pointer(v0)) == 0 {
 		v1 := loadStr283("DefaultName", `C:\NoxPost\src\client\shell\SelColor.c`, 605)
 		nox_wcscpy(v0, v1)
@@ -143,12 +144,12 @@ func sub_4A75C0() int32 {
 	info.Field1276 = 1
 	player.PlayerClassVal = byte(hostPlayerInfo283().PlayerClass())
 
-	base16, base8 := selColorRGB283(uint32(dword_5d4594_1308096))
+	base16, base8 := selColorRGB283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308096)))))
 	player.SkinColor = packedPlayerColor(base16, base8)
 	copyPart := func(chkWnd, colWnd uint32, dst *types.RGB) {
 		*dst = player.SkinColor
-		if (wnd283(chkWnd).flags & 8) != 0 {
-			*dst = packedPlayerColor(selColorRGB283(colWnd))
+		if (wnd283((*nox_window)(intPtr(int32(chkWnd)))).flags & 8) != 0 {
+			*dst = packedPlayerColor(selColorRGB283((*nox_window)(intPtr(int32(colWnd)))))
 		}
 	}
 	copyPart(uint32(dword_5d4594_1308136), uint32(dword_5d4594_1308100), &player.HairColor)
@@ -156,11 +157,11 @@ func sub_4A75C0() int32 {
 	copyPart(uint32(dword_5d4594_1308144), uint32(dword_5d4594_1308108), &player.GoateeColor)
 	copyPart(uint32(dword_5d4594_1308148), uint32(dword_5d4594_1308112), &player.BeardColor)
 
-	player.PantsColor = uint8(uintptr(wnd283(uint32(dword_5d4594_1308116)).widget_data) >> 16)
-	player.Shirt1Color = uint8(uintptr(wnd283(uint32(dword_5d4594_1308120)).widget_data) >> 16)
-	player.Shirt2Color = uint8(uintptr(wnd283(uint32(dword_5d4594_1308124)).widget_data) >> 16)
-	player.Shoes1Color = uint8(uintptr(wnd283(uint32(dword_5d4594_1308128)).widget_data) >> 16)
-	player.Shoes2Color = uint8(uintptr(wnd283(uint32(dword_5d4594_1308132)).widget_data) >> 16)
+	player.PantsColor = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308116))))).widget_data) >> 16)
+	player.Shirt1Color = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308120))))).widget_data) >> 16)
+	player.Shirt2Color = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308124))))).widget_data) >> 16)
+	player.Shoes1Color = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308128))))).widget_data) >> 16)
+	player.Shoes2Color = uint8(uintptr(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1308132))))).widget_data) >> 16)
 
 	pathPtr := (*int8)(unsafe.Pointer(&info.PathBuf[0]))
 	cStrcpy(pathPtr, nox_fs_root())
@@ -464,8 +465,8 @@ func sub_4710B0() int32 {
 	return 1
 }
 
-func sub_471160(a1, a2, a3, a4, a5 int32) int32 {
-	p := (*nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
+func sub_471160(a1 *nox_window, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
+	p := a1
 	w5 := nox_window_new(p, 1032, a2, a3, a4, a5, nil)
 	w6 := nox_window_new(p, 1032, a2-17, a3-15, 15, 15, nil)
 	nox_windows_arr_1093036[5].win = w5
@@ -525,7 +526,7 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 	}
 	wRoot := nox_window_new(nil, 136, nox_win_width-91, nox_win_height-201, 91, 201, nil)
 	dword_5d4594_1090276 = uint32(uintptr(unsafe.Pointer(wRoot)))
-	nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1090276), int32(*memmap.PtrUint32(0x5D4594, 1092996)))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1090276))), int32(*memmap.PtrUint32(0x5D4594, 1092996)))
 
 	wPoison := nox_window_new(wRoot, 8, 6, 166, 28, 30, nil)
 	dword_5d4594_1091364 = uint32(uintptr(unsafe.Pointer(wPoison)))
@@ -568,7 +569,7 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 		*memmap.PtrUint32(0x5D4594, 1090844) = uint32(dword_5d4594_1096272)
 		*memmap.PtrUint32(0x5D4594, 1091900) = loadImg("PoisonTube")
 		v8 := nox_window_new(wRoot, 136, 0, 0, 91, 159, nil)
-		nox_xxx_wndSetIcon_46AE60(int32(uintptr(unsafe.Pointer(v8))), int32(loadImg("HealthManaTubes")))
+		nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(v8)), int32(loadImg("HealthManaTubes")))
 
 		w1 := nox_window_new(v8, 8, 60, 34, 25, 125, nil)
 		nox_windows_arr_1093036[1].win = w1
@@ -595,7 +596,7 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 	} else {
 		*memmap.PtrUint32(0x5D4594, 1091900) = loadImg("WarriorPoisonTube")
 		v12 := nox_window_new(wRoot, 136, 0, 0, 91, 159, nil)
-		nox_xxx_wndSetIcon_46AE60(int32(uintptr(unsafe.Pointer(v12))), int32(loadImg("WarriorHealthTube")))
+		nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(v12)), int32(loadImg("WarriorHealthTube")))
 
 		w0 := nox_window_new(v12, 8, 34, 34, 25, 125, nil)
 		nox_windows_arr_1093036[0].win = w0
@@ -620,8 +621,8 @@ func nox_xxx_guiHealthManaInit_4714E0() int32 {
 	return 1
 }
 
-func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg int32) int32 {
-	v1 := wnd283(uint32(xLeftArg))
+func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg *nox_window) int32 {
+	v1 := wnd283(xLeftArg)
 	v18 := int32(uintptr(v1.widget_data))
 	v3 := &nox_windows_arr_1093036[v18]
 	xPtr, freeX := alloc.New(uint32(0))
@@ -629,7 +630,7 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg int32) int32 {
 	yPtr, freeY := alloc.New(uint32(0))
 	defer freeY()
 	if v18 == 0 && dword_5d4594_1096264 != 0 {
-		nox_client_wndGetPosition_46AA60(wnd283(uint32(dword_5d4594_1090276)), xPtr, yPtr)
+		nox_client_wndGetPosition_46AA60(wnd283((*nox_window)(intPtr(int32(uint32(dword_5d4594_1090276))))), xPtr, yPtr)
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(unsafe.Pointer(uintptr(*memmap.PtrUint32(0x5D4594, 1091900)))), int(*xPtr), int(*yPtr))
 	}
 	nox_client_wndGetPosition_46AA60(v1, xPtr, yPtr)
@@ -726,7 +727,7 @@ func nox_xxx_guiHealthManaTubeDraw_471D10(xLeftArg int32) int32 {
 				dword_5d4594_1096256 = 0
 			}
 		}
-		nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1090276), int32(*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v16))))
+		nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1090276))), int32(*memmap.PtrUint32(0x5D4594, 1092996+4*uintptr(v16))))
 	}
 	sub_472080()
 	return 1

@@ -85,7 +85,7 @@ func TestSub545B60(t *testing.T) {
 		res = append(res, idx)
 	}
 	require.Equal(t, "c0ae67153cf63a130782ce0e1c40d66be8557c55", hashResults(res))
-	require.Equal(t, int32(0), ctest_sub_547EE0(0, 1))
+	require.Equal(t, int32(0), ctest_sub_547EE0(nil, 1))
 }
 
 func TestCreateFnObelisk(t *testing.T) {
@@ -116,7 +116,7 @@ func TestWnd46ABB0(t *testing.T) {
 	for seed := uint64(0); seed < 40; seed++ {
 		tw := newTestWindows(t, seed, 1+int(seed%12))
 		start := tw.w[int(seed)%len(tw.w)]
-		require.Equal(t, int32(0), ctest_nox_xxx_wnd_46ABB0(start.ptr(0), int32(seed%2)))
+		require.Equal(t, int32(0), ctest_nox_xxx_wnd_46ABB0((*nox_window)(start.ptr(0)), int32(seed%2)))
 		for _, w := range tw.w {
 			res = append(res, w.u32(4))
 		}

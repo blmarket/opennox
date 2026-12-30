@@ -99,16 +99,16 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		dr := newCmem(t, drSize)
 		dr.set32(112, 0x40000) // static_draw early skip
 		dr.setPtr(304, staticData)
-		res = append(res, "weap_draw", ctest_nox_thing_weapon_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "weap_draw", ctest_nox_thing_weapon_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		dr.setPtr(304, animData)
-		res = append(res, "weap_anim", ctest_nox_thing_weapon_animate_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "weap_anim", ctest_nox_thing_weapon_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// spherical_shield_draw: missing sprite -> deletes static & returns 0
 		dr.set32(432, 0x8001) // high bit set
-		res = append(res, "sph_shield_static", ctest_nox_thing_spherical_shield_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "sph_shield_static", ctest_nox_thing_spherical_shield_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 		dr.set32(432, 0x0001) // dynamic
-		res = append(res, "sph_shield_dyn", ctest_nox_thing_spherical_shield_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "sph_shield_dyn", ctest_nox_thing_spherical_shield_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 	}
 
 	// 2. glyphdraw.c
@@ -124,21 +124,21 @@ func TestSmallLegacyFiles276(t *testing.T) {
 
 		// Without game flag 2
 		noxflags.ResetGame()
-		res = append(res, "glyph_nogf", ctest_nox_thing_glyph_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "glyph_nogf", ctest_nox_thing_glyph_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// With game flag 2 + player drawable + far away (>= 22500)
 		noxflags.SetGame(noxflags.GameFlag(2))
 		gPlr.setPtr(0, plrDr)
 		dr.set32(12, 500)
-		res = append(res, "glyph_far", ctest_nox_thing_glyph_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "glyph_far", ctest_nox_thing_glyph_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// Close (< 22500)
 		dr.set32(12, 60)
-		res = append(res, "glyph_near", ctest_nox_thing_glyph_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "glyph_near", ctest_nox_thing_glyph_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// Flags30 & 0x40000000
 		dr.set32(120, 0x40000000)
-		res = append(res, "glyph_f30", ctest_nox_thing_glyph_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "glyph_f30", ctest_nox_thing_glyph_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 	}
 
 	// 3. canidraw.c
@@ -158,17 +158,17 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		dr.set32(308, 1) // field_77
 
 		dr.set32(120, 0x1000000) // uses index 0 (kind 2)
-		res = append(res, "cani_0", ctest_nox_thing_cond_animate_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "cani_0", ctest_nox_thing_cond_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 		dr.set32(120, 0) // uses index 1 (kind 5)
-		res = append(res, "cani_1", ctest_nox_thing_cond_animate_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "cani_1", ctest_nox_thing_cond_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 		condData.set32(24, 99) // invalid kind -> returns 0
-		res = append(res, "cani_inv", ctest_nox_thing_cond_animate_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "cani_inv", ctest_nox_thing_cond_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 	}
 
 	// 4. focus.c: sub_42EBB0
 	{
 		p1, n1, p2, n2 := ctest_focus_state()
-		t.Cleanup(func() { ctest_focus_restore(p1, n1, p2, n2) })
+		t.Cleanup(func() { ctest_focus_restore((*obj_5D4594_754088_t)(p1), n1, (*obj_5D4594_754088_t)(p2), n2) })
 		ctest_focus_restore(nil, 0, nil, 0)
 
 		nm1 := newCmem(t, 16)
@@ -192,7 +192,7 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		u.setf32(60, 456.0)
 		msg := newCmem(t, 64)
 		putUTF16Z(msg, 0, "Hello Chat")
-		res = append(res, "send_chat", ctest_nox_xxx_netSendChat_528AC0(u.ptr(0), msg.ptr(0), 5))
+		res = append(res, "send_chat", ctest_nox_xxx_netSendChat_528AC0((*nox_object_t)(u.ptr(0)), msg.ptr(0), 5))
 	}
 
 	// 6. deathmsg.c: sub_4952E0
@@ -212,7 +212,7 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		dr.set32(128, 999) // field_32
 		noxflags.ResetGame()
 		// Without 0x200000 and no NPC -> returns 1
-		res = append(res, "maiden_nonpc", ctest_nox_thing_maiden_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "maiden_nonpc", ctest_nox_thing_maiden_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 	}
 
 	// 8. boulderdraw.c: nox_thing_boulder_draw
@@ -224,23 +224,23 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		dr.set32(12, 100)
 		dr.set32(16, 100)
 		// First call initializes 432,436 -> dist 0 < 100
-		res = append(res, "boulder_init", ctest_nox_thing_boulder_draw(vp.ptr(0), dr.ptr(0)), dr.u32(432), dr.u32(436))
+		res = append(res, "boulder_init", ctest_nox_thing_boulder_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))), dr.u32(432), dr.u32(436))
 		// Move (+20, +20) -> v3>0, v4>0
 		dr.set32(12, 120)
 		dr.set32(16, 120)
-		res = append(res, "boulder_pp", ctest_nox_thing_boulder_draw(vp.ptr(0), dr.ptr(0)), dr.u32(440), dr.u32(444))
+		res = append(res, "boulder_pp", ctest_nox_thing_boulder_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))), dr.u32(440), dr.u32(444))
 		// Move (-20, +20) -> v3<=0, v4>0
 		dr.set32(12, 100)
 		dr.set32(16, 140)
-		res = append(res, "boulder_np", ctest_nox_thing_boulder_draw(vp.ptr(0), dr.ptr(0)), dr.u32(440), dr.u32(444))
+		res = append(res, "boulder_np", ctest_nox_thing_boulder_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))), dr.u32(440), dr.u32(444))
 		// Move (+20, -20) -> v3>0, v4<=0
 		dr.set32(12, 120)
 		dr.set32(16, 120)
-		res = append(res, "boulder_pn", ctest_nox_thing_boulder_draw(vp.ptr(0), dr.ptr(0)), dr.u32(440), dr.u32(444))
+		res = append(res, "boulder_pn", ctest_nox_thing_boulder_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))), dr.u32(440), dr.u32(444))
 		// Move (-20, -20) -> v3<=0, v4<=0
 		dr.set32(12, 100)
 		dr.set32(16, 100)
-		res = append(res, "boulder_nn", ctest_nox_thing_boulder_draw(vp.ptr(0), dr.ptr(0)), dr.u32(440), dr.u32(444))
+		res = append(res, "boulder_nn", ctest_nox_thing_boulder_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))), dr.u32(440), dr.u32(444))
 	}
 
 	// 9. arrowdraw.c: nox_thing_arrow_draw, nox_thing_weak_arrow_draw
@@ -258,8 +258,8 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		dr.set32(16, 100)
 		dr.set32(324, 100) // a2[81]
 		dr.set32(328, 100) // a2[82]
-		res = append(res, "arrow_near", ctest_nox_thing_arrow_draw(vp.ptr(0), dr.ptr(0)))
-		res = append(res, "warrow_near", ctest_nox_thing_weak_arrow_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "arrow_near", ctest_nox_thing_arrow_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
+		res = append(res, "warrow_near", ctest_nox_thing_weak_arrow_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 	}
 
 	// 10. partscrn.c: nox_client_screenParticleDraw_489700
@@ -274,7 +274,7 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		// Out of bounds -> returns 0 (frees part back to spCls)
 		part.set32(24, 0)
 		part.set32(28, 0)
-		res = append(res, "part_oob", ctest_nox_client_screenParticleDraw_489700(vp.ptr(0), part.ptr(0)))
+		res = append(res, "part_oob", ctest_nox_client_screenParticleDraw_489700((*noxrender.Viewport)(vp.ptr(0)), (*nox_screenParticle)(part.ptr(0))))
 
 		// In bounds, growing (field_40[2] == 1)
 		part2 := cmemAt(spCls.NewObject(), 64)
@@ -287,7 +287,7 @@ func TestSmallLegacyFiles276(t *testing.T) {
 		part2[41] = 1 // timer
 		part2[42] = 1 // growing
 		part2[43] = 3 // reset
-		res = append(res, "part_in", ctest_nox_client_screenParticleDraw_489700(vp.ptr(0), part2.ptr(0)),
+		res = append(res, "part_in", ctest_nox_client_screenParticleDraw_489700((*noxrender.Viewport)(vp.ptr(0)), (*nox_screenParticle)(part2.ptr(0))),
 			part2[40], part2[41], part2[42], part2.u32(24), part2.u32(28))
 	}
 

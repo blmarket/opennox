@@ -79,8 +79,8 @@ func nox_xxx_wndSetWindowProc_46B300_go(win *nox_window, fnc unsafe.Pointer) int
 	return 0
 }
 
-func nox_xxx_wndSetWindowProc_46B300(win int32, fnc *[0]byte) int32 {
-	return int32(nox_xxx_wndSetWindowProc_46B300_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
+func nox_xxx_wndSetWindowProc_46B300(win *nox_window, fnc *[0]byte) int32 {
+	return int32(nox_xxx_wndSetWindowProc_46B300_go(win, unsafe.Pointer(fnc)))
 }
 
 func nox_xxx_wndSetProc_46B2C0_go(win *nox_window, fnc unsafe.Pointer) int {
@@ -91,8 +91,8 @@ func nox_xxx_wndSetProc_46B2C0_go(win *nox_window, fnc unsafe.Pointer) int {
 	return 0
 }
 
-func nox_xxx_wndSetProc_46B2C0(win int32, fnc *[0]byte) int32 {
-	return int32(nox_xxx_wndSetProc_46B2C0_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
+func nox_xxx_wndSetProc_46B2C0(win *nox_window, fnc *[0]byte) int32 {
+	return int32(nox_xxx_wndSetProc_46B2C0_go(win, unsafe.Pointer(fnc)))
 }
 
 func nox_xxx_wndSetDrawFn_46B340_go(win *nox_window, fnc unsafe.Pointer) int {
@@ -103,8 +103,8 @@ func nox_xxx_wndSetDrawFn_46B340_go(win *nox_window, fnc unsafe.Pointer) int {
 	return 0
 }
 
-func nox_xxx_wndSetDrawFn_46B340(win int32, fnc *[0]byte) int32 {
-	return int32(nox_xxx_wndSetDrawFn_46B340_go((*nox_window)(unsafe.Pointer(uintptr(uint32(win)))), unsafe.Pointer(fnc)))
+func nox_xxx_wndSetDrawFn_46B340(win *nox_window, fnc *[0]byte) int32 {
+	return int32(nox_xxx_wndSetDrawFn_46B340_go(win, unsafe.Pointer(fnc)))
 }
 
 func nox_gui_winSetFunc96_46B070(win *nox_window, fnc unsafe.Pointer) {

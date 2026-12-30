@@ -56,8 +56,8 @@ func TestSmallLegacyFiles312(t *testing.T) {
 		rectWin[6] = 100 // x2
 		rectWin[7] = 200 // y2
 		p := int32(uintptr(unsafe.Pointer(&rectWin[0])))
-		add32(uint32(ctest_4A7270(p, 4, (50<<16)|50, 0)))
-		add32(uint32(ctest_4A7270(p, 5, (50<<16)|50, 0)))
+		add32(uint32(ctest_4A7270((*nox_window)(intPtr(p)), 4, (50<<16)|50, 0)))
+		add32(uint32(ctest_4A7270((*nox_window)(intPtr(p)), 5, (50<<16)|50, 0)))
 	}
 
 	// 4. sub_4A7330
@@ -66,9 +66,9 @@ func TestSmallLegacyFiles312(t *testing.T) {
 		defer freeWin()
 		winBuf[0] = 999 // ID
 		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
-		add32(uint32(ctest_4A7330(0, 0, wPtr, 0)))
-		add32(uint32(ctest_4A7330(0, 16389, wPtr, 0)))
-		add32(uint32(ctest_4A7330(0, 16391, wPtr, 0)))
+		add32(uint32(ctest_4A7330(0, 0, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_4A7330(0, 16389, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_4A7330(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 	}
 
 	// 5. nox_xxx_wndRadioButtonProc_4A84E0
@@ -181,9 +181,9 @@ func TestSmallLegacyFiles312(t *testing.T) {
 		defer freeWin()
 		winBuf[0] = 999
 		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
-		add32(uint32(ctest_4AB390(0, 23, wPtr, 0)))
-		add32(uint32(ctest_4AB390(0, 99, wPtr, 0)))
-		add32(uint32(ctest_4AB390(0, 16391, wPtr, 0)))
+		add32(uint32(ctest_4AB390(0, 23, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_4AB390(0, 99, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_4AB390(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))

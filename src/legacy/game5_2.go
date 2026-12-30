@@ -1,6 +1,10 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of GAME5_2.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
@@ -39,16 +43,15 @@ func sub_56FCB0(a1, a2 int32) int32 {
 	return int32(uint32(1) << (uint32(a1) & 31))
 }
 
-func nox_xxx_netGetUnitCodeCli_578B00(a1 int32) uint32 {
-	if a1 == 0 {
+func nox_xxx_netGetUnitCodeCli_578B00(a1 *client.Drawable) uint32 {
+	if a1 == nil {
 		return 0
 	}
-	p := intPtr(a1)
-	res := AsDrawableP(p).NetCode32
+	res := a1.NetCode32
 	if res >= 0x8000 {
 		return 0
 	}
-	if uint32(AsDrawableP(p).ObjClass)&0x20400000 != 0 {
+	if uint32(a1.ObjClass)&0x20400000 != 0 {
 		res |= 0x8000
 	}
 	return uint32(res)
@@ -62,18 +65,18 @@ func nox_xxx_netTestHighBit_578B70(a1 uint32) uint32 {
 	return (a1 >> 15) & 1
 }
 
-func nox_xxx_waypointNext_579870(a1 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_waypointNext_579870(a1 *server.Waypoint) int32 {
+	if a1 == nil {
 		return 0
 	}
-	return int32(uint32(uintptr(unsafe.Pointer(asWaypoint(intPtr(a1)).WpNext))))
+	return int32(uint32(uintptr(unsafe.Pointer(a1.WpNext))))
 }
 
-func sub_5798A0(a1 int32) int32 {
-	if a1 == 0 {
+func sub_5798A0(a1 *server.Waypoint) int32 {
+	if a1 == nil {
 		return 0
 	}
-	return int32(*(*uint32)(unsafe.Pointer(&asWaypoint(intPtr(a1)).WpNext)))
+	return int32(*(*uint32)(unsafe.Pointer(&a1.WpNext)))
 }
 
 func sub_579EE0(a1 *nox_waypoint_t, a2 uint8) int32 {
@@ -90,10 +93,10 @@ type aliasEntGame52 struct {
 	Time uint32
 }
 
-func nox_xxx_cliGenerateAlias_57B9A0(a1, a2, a3 int32, a4 uint32) int8 {
+func nox_xxx_cliGenerateAlias_57B9A0(a1 *aliasEntGame52, a2 int32, a3 int32, a4 uint32) int8 {
 	// The alias of (a2, a3) in the table of 255 (a2, a3, time) at a1, or of the first entry older
 	// than a4, from the low byte of a2 on; -1 for none.
-	tbl := unsafe.Slice((*aliasEntGame52)(intPtr(a1)), 255)
+	tbl := unsafe.Slice(a1, 255)
 	start := int(uint8(a2))
 	if start == 255 || start == 0 {
 		start = 1

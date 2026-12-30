@@ -18,8 +18,8 @@ func g324Sub45D400(a1 int32) int32 {
 	return int32(sub_45D400(int32(a1)))
 }
 
-func g324Sub45D7D0(a1, a2 unsafe.Pointer) int32 {
-	return int32(sub_45D7D0((*int32)(a1), (*int32)(a2)))
+func g324Sub45D7D0(a1 *int2, a2 *int2) int32 {
+	return int32(sub_45D7D0(a1, a2))
 }
 
 func g324Sub45D810() {

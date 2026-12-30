@@ -50,24 +50,24 @@ func ctest_sub_431700(a1 unsafe.Pointer) {
 	sub_431700((*uint64)(a1))
 }
 
-func ctest_sub_50F6B0(a1 unsafe.Pointer) int32 {
-	return sub_50F6B0((*server.TradeItem)(a1))
+func ctest_sub_50F6B0(a1 *server.TradeItem) int32 {
+	return sub_50F6B0(a1)
 }
 
-func ctest_sub_49A880(a1 unsafe.Pointer) {
-	sub_49A880((*nox_health_change_t)(a1))
+func ctest_sub_49A880(a1 *nox_health_change_t) {
+	sub_49A880(a1)
 }
 
-func ctest_sub_4E4FC0(a1 unsafe.Pointer) {
-	sub_4E4FC0((*nox_important_msg_t)(a1))
+func ctest_sub_4E4FC0(a1 *nox_important_msg_t) {
+	sub_4E4FC0(a1)
 }
 
 func ctest_sub_4E4F80() int32 {
 	return sub_4E4F80()
 }
 
-func ctest_sub_4E54D0(a1 int32, a2 unsafe.Pointer, a3 int32) {
-	sub_4E54D0(a1, (*nox_important_msg_t)(a2), a3)
+func ctest_sub_4E54D0(a1 int32, a2 *nox_important_msg_t, a3 int32) {
+	sub_4E54D0(a1, a2, a3)
 }
 
 func ctest_sub_4E55F0(a1 uint8) int32 {
@@ -94,6 +94,6 @@ func ctest_sub_50DE10() int32 {
 	return sub_50DE10()
 }
 
-func ctest_sub_50E140(a1 int32) {
+func ctest_sub_50E140(a1 *server.Object) {
 	sub_50E140(a1)
 }

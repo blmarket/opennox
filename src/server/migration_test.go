@@ -85,11 +85,11 @@ func TestAbilitiesCooldownByNetCode(t *testing.T) {
 			u: {},
 		},
 	}
-	a.SetCooldown(unsafe.Pointer(u), AbilityBerserk, 17)
-	if got := a.GetCooldown(unsafe.Pointer(u), AbilityBerserk); got != 17 {
+	a.SetCooldown(u, AbilityBerserk, 17)
+	if got := a.GetCooldown(u, AbilityBerserk); got != 17 {
 		t.Fatalf("GetCooldown() = %d, want 17", got)
 	}
-	if got := a.GetCooldown(unsafe.Pointer(&Object{NetCode: 99, Extent: 42}), AbilityBerserk); got != 0 {
+	if got := a.GetCooldown(&Object{NetCode: 99, Extent: 42}, AbilityBerserk); got != 0 {
 		t.Fatalf("GetCooldown(other) = %d, want 0", got)
 	}
 }

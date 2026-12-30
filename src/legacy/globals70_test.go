@@ -9,6 +9,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that remove the entries of journals (by names, or flags), free the
@@ -101,13 +102,13 @@ func TestJournalsTeamsCounts(t *testing.T) {
 			}
 			var freed []bool
 			if r.IntN(2) == 0 {
-				ret = ctest_nox_xxx_journalEntryRemove_427590(pi.ptr(0), strs[r.IntN(len(strs))].ptr(0))
+				ret = ctest_nox_xxx_journalEntryRemove_427590((*nox_playerInfo)(pi.ptr(0)), strs[r.IntN(len(strs))].ptr(0))
 			} else {
 				unit := newObject(t)
 				ud := newCmem(t, 300)
 				ud.setPtr(276, pi)
 				unit.setPtr(748, ud)
-				ret = ctest_sub_4277B0(unit.ptr(0), uint16(r.IntN(4)))
+				ret = ctest_sub_4277B0((*nox_object_t)(unit.ptr(0)), uint16(r.IntN(4)))
 			}
 			// (The entries left, from the first, and their previous; the C code frees the others.)
 			var left []any
@@ -259,7 +260,7 @@ func TestJournalsTeamsCounts(t *testing.T) {
 				mark.setPtr(12, mark)
 				pl.setPtr(4580, mark)
 			}
-			v := ctest_sub_530270(tr.addr(0))
+			v := ctest_sub_530270((*server.DurSpell)(intPtr(tr.addr(0))))
 			ret = []any{v == 0}
 			if tg != nil {
 				ret = append(ret.([]any), tg.u32(20))

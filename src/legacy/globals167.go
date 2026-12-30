@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the powers of the spells, the weapons allowed, and the secondary weapons of the
@@ -31,7 +32,7 @@ func nox_xxx_spellGetPower_4FE7B0(a1 int32, a2p *nox_object_t) int32 {
 	}
 	v4 := uint32(AsObjectP(p).ObjClass)
 	if v4&4 != 0 {
-		return int32(unitPlayerInfo(p).SpellLvl[int(a1)])
+		return int32(unitPlayerInfo((*server.Object)(p)).SpellLvl[int(a1)])
 	}
 	if v4&2 == 0 {
 		return 3

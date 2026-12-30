@@ -60,31 +60,30 @@ func nox_xxx_firewalkTick_52ED40(raw *float32) int32 {
 	return 0
 }
 
-func sub_52EF30(id int32) int32 {
+func sub_52EF30(id *server.DurSpell) int32 {
 	type staffFlagsUse372 struct {
 		_     [96]byte
 		Flags uint8
 	}
-	p := intPtr(id)
-	src := unsafe.Pointer(asDurSpell(p).Caster16)
-	if asDurSpell(p).Flag20 != 0 {
-		src = unsafe.Pointer(asDurSpell(p).Obj24)
+	src := unsafe.Pointer(id.Caster16)
+	if id.Flag20 != 0 {
+		src = unsafe.Pointer(id.Obj24)
 	} else if uint8(AsObjectP(src).ObjClass)&4 != 0 {
 		if item := u32Ptr(asPlayerUpdate(AsObjectP(src).UpdateData).Field26); item != nil && uint32(AsObjectP(item).ObjSubClass)&0x200000 != 0 && (*staffFlagsUse372)(AsObjectP(item).UseData.Ptr).Flags&4 != 0 {
-			asDurSpell(p).Flags88 |= 2
+			id.Flags88 |= 2
 		}
 	}
-	asDurSpell(p).Field72 = int32(uint32(asDurSpell(p).Field72)&0xffff0000 | uint32(uint16(AsObjectP(src).Direction1)))
+	id.Field72 = int32(uint32(id.Field72)&0xffff0000 | uint32(uint16(AsObjectP(src).Direction1)))
 	pos := AsObjectP(src).PosVec
 	if charge := GetServer().S().NewObjectByTypeID("ForceOfNatureCharge"); charge != nil {
 		nox_xxx_createAt_4DAA50(asObjectC(charge), nil, float32(pos.X), float32(pos.Y))
-		asDurSpell(p).Field76 = uintptr(uint32(uintptr(charge.CObj())))
+		id.Field76 = uintptr(uint32(uintptr(charge.CObj())))
 	}
 	return 0
 }
 
-func deathBallOffset(src unsafe.Pointer) float64 {
-	shape := &AsObjectP(src).Shape
+func deathBallOffset(src *server.Object) float64 {
+	shape := &src.Shape
 	switch shape.Kind {
 	case server.ShapeKindCenter:
 		return 4
@@ -124,7 +123,7 @@ func sub_52EFD0(id int32) int32 {
 		if trap == 0 {
 			start = AsObjectP(src).PosVec
 			dir = uint16(AsObjectP(src).Direction1)
-			offset = deathBallOffset(src)
+			offset = deathBallOffset((*server.Object)(src))
 		}
 		vec := AsPointf(memmap.PtrOff(0x587000, uintptr(194136+8*int(int16(dir)))))
 		end := types.Pointf{X: float32(float64(start.X) + float64(vec.X)*offset), Y: float32(float64(start.Y) + float64(vec.Y)*offset)}

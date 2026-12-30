@@ -6,6 +6,6 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_npcSetItemEquipFlags_4E4B20(a1 int32, a2 unsafe.Pointer, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_npcSetItemEquipFlags_4E4B20(a1, (*nox_object_t)(a2), a3))
+func ctest_nox_xxx_npcSetItemEquipFlags_4E4B20(a1 int32, a2 *nox_object_t, a3 int32) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_npcSetItemEquipFlags_4E4B20(a1, a2, a3))
 }

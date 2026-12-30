@@ -22,10 +22,10 @@ func ctest_sub_502E10(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_502E10(a1))
 }
 
-func ctest_sub_517140(a1 unsafe.Pointer) int32 {
-	return sub_517140((*FILE)(a1))
+func ctest_sub_517140(a1 *FILE) int32 {
+	return sub_517140(a1)
 }
 
-func ctest_sub_51E630(a1 unsafe.Pointer) int32 {
-	return sub_51E630((*FILE)(a1))
+func ctest_sub_51E630(a1 *FILE) int32 {
+	return sub_51E630(a1)
 }

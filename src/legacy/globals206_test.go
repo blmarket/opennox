@@ -204,7 +204,7 @@ func TestAudioVoicesTakesStartsFrees(t *testing.T) {
 				voices = append(voices, v)
 				mems = append(mems, v)
 			}
-			ctest_nox_common_list_clear_425760(ch.ptr(200))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 			for i := len(voices) - 1; i >= 0; i-- {
 				ctest_sub_425900(ch.ptr(200), voices[i].ptr(0))
 			}
@@ -257,7 +257,7 @@ func TestAudioVoicesTakesStartsFrees(t *testing.T) {
 				c.set32(212, []uint32{0, 1, 2, 0x80000000, 0x7FFFFFFF, 0xFFFFFFFF, word()}[r.IntN(7)])
 			}
 			voice.setPtr(132, ch)
-			ctest_nox_common_list_clear_425760(ch.ptr(200))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 			list := items[:r.IntN(4)]
 			if r.IntN(4) == 0 {
 				voice.setPtr(0, voice)
@@ -300,7 +300,7 @@ func TestAudioVoicesTakesStartsFrees(t *testing.T) {
 				off, val = []uint32{124, 132, 288}[r.IntN(3)], word()
 			}
 			ctest183Reset(rets, off, val)
-			p := ctest_sub_4BD720(ch.ptr(0))
+			p := ctest_sub_4BD720((*nox_audio_channel_t)(ch.ptr(0)))
 			n, log := ctest183Log()
 			require.NotZero(t, n)
 			extra = log[0][1]

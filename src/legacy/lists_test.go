@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio"
 	"github.com/stretchr/testify/require"
 )
 
@@ -32,16 +33,16 @@ func TestListNext(t *testing.T) {
 	it.setPtr(0, l.items[1])
 	l.items[1].setPtr(8, l.items[1])
 	require.Nil(t, ctest_nox_common_list_getNext_425940(it.ptr(0)))
-	require.Equal(t, int32(0), ctest_sub_487C80(it.addr(0)-8))
+	require.Equal(t, int32(0), ctest_sub_487C80((*audio.SampleBufHeader)(intPtr(it.addr(0)-8))))
 	l.items[1].set32(8, 0)
-	require.Equal(t, l.items[1].addr(0), ctest_sub_487C80(it.addr(0)-8))
+	require.Equal(t, l.items[1].addr(0), ctest_sub_487C80((*audio.SampleBufHeader)(intPtr(it.addr(0)-8))))
 
 	team := newCmem(t, ctestTeamMembers+12)
-	ctest_nox_common_list_clear_425760(team.ptr(ctestTeamMembers))
-	require.Nil(t, ctest_sub_425BC0(team.ptr(0)))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(team.ptr(ctestTeamMembers)))
+	require.Nil(t, ctest_sub_425BC0((*nox_player_team_t)(team.ptr(0))))
 	m := newCmem(t, 12)
 	ctest_sub_425900(team.ptr(ctestTeamMembers), m.ptr(0))
-	require.Equal(t, m.ptr(0), ctest_sub_425BC0(team.ptr(0)))
+	require.Equal(t, m.ptr(0), ctest_sub_425BC0((*nox_player_team_t)(team.ptr(0))))
 }
 
 func TestListCursor(t *testing.T) {
@@ -60,7 +61,7 @@ func TestListCursor(t *testing.T) {
 // newTestChannel is an audio channel with voices in its list (at 200).
 func newTestChannel(t *testing.T, voices []cmem) cmem {
 	ch := newCmem(t, 256)
-	ctest_nox_common_list_clear_425760(ch.ptr(200))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 	for i := len(voices) - 1; i >= 0; i-- {
 		ctest_sub_425900(ch.ptr(200), voices[i].ptr(0))
 	}
@@ -83,14 +84,14 @@ func TestChannelVoices(t *testing.T) {
 		}
 		ch := newTestChannel(t, voices)
 		out := newCmem(t, 4)
-		first := ctest_sub_4877D0(ch.addr(0), out.ptr(0))
+		first := ctest_sub_4877D0((*nox_audio_channel_t)(intPtr(ch.addr(0))), out.ptr(0))
 		if len(voices) > 0 {
 			require.Equal(t, voices[0].ptr(0), first)
 		} else {
 			require.Nil(t, first)
 		}
 		require.Equal(t, uint32(uintptr(first)), out.u32(0))
-		p := ctest_sub_487810(ch.addr(0), int32(r.IntN(3)-1))
+		p := ctest_sub_487810((*nox_audio_channel_t)(intPtr(ch.addr(0))), int32(r.IntN(3)-1))
 		idx := -1
 		for i, v := range voices {
 			if v.ptr(0) == p {
@@ -119,7 +120,7 @@ func TestChannelVoices(t *testing.T) {
 			voices = append(voices, v)
 		}
 		ch := newTestChannel(t, voices)
-		p := ctest_sub_487810(ch.addr(0), 1)
+		p := ctest_sub_487810((*nox_audio_channel_t)(intPtr(ch.addr(0))), 1)
 		idx := -1
 		for i, v := range voices {
 			if v.ptr(0) == p {
@@ -139,7 +140,7 @@ func TestSub486E90(t *testing.T) {
 		v.setPtr(132, ch)
 		ch.set32(192, 3)
 		ch.set32(212, lock)
-		res = append(res, ctest_sub_486E90(v.ptr(0)), ch.u32(192), ch.u32(212))
+		res = append(res, ctest_sub_486E90((*nox_audio_voice_t)(v.ptr(0))), ch.u32(192), ch.u32(212))
 		require.Equal(t, uint32(ch.addr(200)), ch.u32(200))
 		require.Equal(t, uint32(v.addr(0)), v.u32(0))
 	}
@@ -160,7 +161,7 @@ func TestSub427C80(t *testing.T) {
 				b.set32(4*i, uint32(r.IntN(13)-6))
 			}
 		}
-		res = append(res, ctest_sub_427C80(a.ptr(0), b.ptr(0)))
+		res = append(res, ctest_sub_427C80((*int4)(a.ptr(0)), (*int4)(b.ptr(0))))
 	}
 	require.Equal(t, "bdd7ff237d3306afcc0fe04c2fda057b96482988", hashResults(res))
 }
@@ -169,8 +170,8 @@ func TestSub42C360(t *testing.T) {
 	pkt := newCmem(t, 12)
 	f1, f2 := newCmem(t, 16), newCmem(t, 16)
 	f1.set32(12, 0xEE)
-	require.Equal(t, f1.ptr(0), ctest_sub_42C360(pkt.ptr(0), f1.ptr(0)))
-	require.Equal(t, f2.ptr(0), ctest_sub_42C360(pkt.ptr(0), f2.ptr(0)))
+	require.Equal(t, f1.ptr(0), ctest_sub_42C360((*nox_packet_t)(pkt.ptr(0)), (*nox_packet_field_t)(f1.ptr(0))))
+	require.Equal(t, f2.ptr(0), ctest_sub_42C360((*nox_packet_t)(pkt.ptr(0)), (*nox_packet_field_t)(f2.ptr(0))))
 	require.Equal(t, []uint32{uint32(f2.addr(0)), uint32(f1.addr(0)), 0}, []uint32{pkt.u32(4), f2.u32(12), f1.u32(12)})
 }
 
@@ -181,8 +182,8 @@ func TestWindowCopyDrawData(t *testing.T) {
 		d[i] = byte(i + 1)
 	}
 	require.Equal(t, int32(-2), ctest_nox_gui_windowCopyDrawData_46AF80(nil, d.ptr(0)))
-	require.Equal(t, int32(-3), ctest_nox_gui_windowCopyDrawData_46AF80(w.ptr(0), nil))
-	require.Equal(t, int32(0), ctest_nox_gui_windowCopyDrawData_46AF80(w.ptr(0), d.ptr(0)))
+	require.Equal(t, int32(-3), ctest_nox_gui_windowCopyDrawData_46AF80((*nox_window)(w.ptr(0)), nil))
+	require.Equal(t, int32(0), ctest_nox_gui_windowCopyDrawData_46AF80((*nox_window)(w.ptr(0)), d.ptr(0)))
 	require.Equal(t, []byte(d), []byte(w[36:36+ctestWndDataSize]))
 	require.Zero(t, w[35])
 	require.Zero(t, w[36+ctestWndDataSize])
@@ -198,7 +199,7 @@ func TestUtilRect(t *testing.T) {
 			b.set32(4*i, uint32(r.IntN(13)-6))
 		}
 		out.set32(0, 0xEE)
-		p := ctest_nox_xxx_utilRect_49F930(out.ptr(0), a.ptr(0), b.ptr(0))
+		p := ctest_nox_xxx_utilRect_49F930((*int4)(out.ptr(0)), (*int4)(a.ptr(0)), (*int4)(b.ptr(0)))
 		res = append(res, p != nil, out.clone())
 	}
 	require.Equal(t, "dd0e9128efec52055f237e3053dc5967df090329", hashResults(res...))
@@ -222,7 +223,7 @@ func TestSub9805EB(t *testing.T) {
 			}
 			objs = append(objs, it)
 		}
-		res = append(res, objs.index(uintptr(ctest_sub_9805EB(owner.ptr(0)))))
+		res = append(res, objs.index(uintptr(ctest_sub_9805EB((*nox_object_t)(owner.ptr(0))))))
 	}
 	require.Equal(t, "0dab134a89d652bfcaf75e65a080bdd7891f62f1", hashResults(res))
 }
@@ -233,12 +234,12 @@ func TestWindowIsChild(t *testing.T) {
 		tw := newTestWindows(t, seed, 1+int(seed%8))
 		for _, a := range tw.w {
 			for _, b := range tw.w {
-				res = append(res, ctest_nox_window_is_child(a.ptr(0), b.ptr(0)))
+				res = append(res, ctest_nox_window_is_child((*nox_window)(a.ptr(0)), (*nox_window)(b.ptr(0))))
 			}
 		}
 	}
 	w := newCmem(t, ctestWindowSize)
-	require.Equal(t, int32(0), ctest_nox_window_is_child(nil, w.ptr(0)))
-	require.Equal(t, int32(0), ctest_nox_window_is_child(w.ptr(0), nil))
+	require.Equal(t, int32(0), ctest_nox_window_is_child(nil, (*nox_window)(w.ptr(0))))
+	require.Equal(t, int32(0), ctest_nox_window_is_child((*nox_window)(w.ptr(0)), nil))
 	require.Equal(t, "9f9562df8264ca63054571f0f26a2729bf7b9dbb", hashResults(res))
 }

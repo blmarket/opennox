@@ -119,7 +119,7 @@ func TestNamesObjects(t *testing.T) {
 			// (Data of a monster, of an id at 1200.)
 			ud := newCmem(t, 1204)
 			ud.set32(1200, []uint32{a.u32(36), r.Uint32()}[r.IntN(2)])
-			ret = all.ref(uint32(ctest_sub_532040(a.addr(0), ud.addr(0))))
+			ret = all.ref(uint32(ctest_sub_532040(a.addr(0), (*server.MonsterUpdateData)(intPtr(ud.addr(0))))))
 		case 7:
 			// (Of no units: the Go code marks the updates of units, of the server of objects.)
 			for _, o := range all {
@@ -155,7 +155,7 @@ func TestNamesObjects(t *testing.T) {
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ctest_nox_xxx_unitTransferSlaves_4EC4B0(p)
+			ctest_nox_xxx_unitTransferSlaves_4EC4B0((*nox_object_t)(p))
 		case 9:
 			ret = all.ref(uint32(ctest_nox_xxx_netGetUnitByExtent_4ED020(int32(r.IntN(4)))))
 		case 10:

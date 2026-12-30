@@ -77,7 +77,7 @@ func sub_49C7A0() int32 {
 	if dword_5d4594_1305680 == 0 {
 		return 0
 	}
-	w := winAt(dword_5d4594_1305680)
+	w := winAt((*nox_window)(intPtr(int32(dword_5d4594_1305680))))
 	child := nox_xxx_wndGetChildByID_46B0C0(w, 4104)
 	nox_server_sanctuaryHelp_54276 = uint32(^uint32(child.draw_data.field_0) >> 2 & 1)
 	nox_xxx_wnd_46C6E0(w)

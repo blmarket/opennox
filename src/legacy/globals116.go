@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"encoding/binary"
+	"github.com/opennox/opennox/v1/server"
 	"unsafe"
 )
 
@@ -14,12 +15,12 @@ func nox_xxx_cancelAllSpells_4FEE90(a1p *nox_object_t) {
 	// Cancels the duration spells of the rays (24, 43, 35, 8, 22, 59 and 67) of the caster a1 (at
 	// 16).
 	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; {
-		next := nox_xxx_spellCastedNext_4FE940(p)
+		next := nox_xxx_spellCastedNext_4FE940((*server.DurSpell)(p))
 		sp := asDurSpell(p)
 		if sp.Caster16 == AsObjectP(unsafe.Pointer(a1p)) {
 			switch sp.Spell {
 			case 24, 43, 35, 8, 22, 59, 67:
-				nox_xxx_spellCancelSpellDo_4FE9D0(p)
+				nox_xxx_spellCancelSpellDo_4FE9D0((*server.DurSpell)(p))
 			}
 		}
 		p = next
@@ -29,7 +30,7 @@ func nox_xxx_cancelAllSpells_4FEE90(a1p *nox_object_t) {
 func sub_4FF2D0(a1, a2 int32) int32 {
 	// The duration spell of the spell a1 (at 4) of the target a2 (at 48), not cancelled (of the
 	// bit 1 at 88), or 0.
-	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; p = nox_xxx_spellCastedNext_4FE940(p) {
+	for p := nox_xxx_spellCastedFirst_4FE930(); p != nil; p = nox_xxx_spellCastedNext_4FE940((*server.DurSpell)(p)) {
 		sp := asDurSpell(p)
 		if sp.Flags88&1 == 0 && sp.Spell == uint32(a1) {
 			if t := uint32(uintptr(unsafe.Pointer(sp.Target48))); t != 0 && t == uint32(a2) {
@@ -80,7 +81,7 @@ func nox_script_JournalEdit_5155A0() int32 {
 		return 0
 	}
 	if obj := nox_server_scriptValToObjectPtr_511B60(v); obj != nil {
-		nox_xxx_comJournalEntryUpdate_427720(int32(uintptr(unsafe.Pointer(obj))), nox_script_getString_512E40(name), flags)
+		nox_xxx_comJournalEntryUpdate_427720((*server.Object)(unsafe.Pointer(obj)), nox_script_getString_512E40(name), flags)
 	}
 	return 0
 }

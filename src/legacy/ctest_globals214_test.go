@@ -6,18 +6,18 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_thing_arrow_tail_link_draw(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_arrow_tail_link_draw((*uint32)(a1), (*nox_drawable)(a2))
+func ctest_nox_thing_arrow_tail_link_draw(a1 unsafe.Pointer, a2 *nox_drawable) int32 {
+	return nox_thing_arrow_tail_link_draw((*uint32)(a1), a2)
 }
 
-func ctest_nox_thing_weak_arrow_tail_link_draw(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_weak_arrow_tail_link_draw((*uint32)(a1), (*nox_drawable)(a2))
+func ctest_nox_thing_weak_arrow_tail_link_draw(a1 unsafe.Pointer, a2 *nox_drawable) int32 {
+	return nox_thing_weak_arrow_tail_link_draw((*uint32)(a1), a2)
 }
 
-func ctest_nox_thing_player_waypoint_draw(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_thing_player_waypoint_draw(a1, (*nox_drawable)(a2))
+func ctest_nox_thing_player_waypoint_draw(a1 int32, a2 *nox_drawable) int32 {
+	return nox_thing_player_waypoint_draw(a1, a2)
 }
 
-func ctest_nox_thing_black_powder_draw(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_black_powder_draw((*uint32)(a1), (*nox_drawable)(a2))
+func ctest_nox_thing_black_powder_draw(a1 unsafe.Pointer, a2 *nox_drawable) int32 {
+	return nox_thing_black_powder_draw((*uint32)(a1), a2)
 }

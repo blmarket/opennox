@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,12 +13,12 @@ func ctest_nox_thing_skip_AUD_414D40(a1 unsafe.Pointer) int32 {
 	return nox_thing_skip_AUD_414D40((*nox_memfile)(a1))
 }
 
-func ctest_nox_thing_read_EDGE_414E70(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_read_EDGE_414E70((*nox_memfile)(a1), a2)
+func ctest_nox_thing_read_EDGE_414E70(a1 *nox_memfile, a2 unsafe.Pointer) int32 {
+	return nox_thing_read_EDGE_414E70(a1, a2)
 }
 
-func ctest_nox_thing_read_WALL_414F60(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_read_WALL_414F60((*nox_memfile)(a1), a2)
+func ctest_nox_thing_read_WALL_414F60(a1 *nox_memfile, a2 unsafe.Pointer) int32 {
+	return nox_thing_read_WALL_414F60(a1, a2)
 }
 
 func ctest_nox_thing_skip_AVNT_452B00(a1 unsafe.Pointer) int32 {
@@ -26,6 +29,6 @@ func ctest_nox_thing_skip_AVNT_inner_452B30(a1 unsafe.Pointer) int32 {
 	return nox_thing_skip_AVNT_inner_452B30((*nox_memfile)(a1))
 }
 
-func ctest_nox_xxx_loadVectorAnimated_44B8B0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_loadVectorAnimated_44B8B0(a1, (*nox_memfile)(a2))
+func ctest_nox_xxx_loadVectorAnimated_44B8B0(a1 *client.AnimationVector, a2 *nox_memfile) int32 {
+	return nox_xxx_loadVectorAnimated_44B8B0(a1, a2)
 }

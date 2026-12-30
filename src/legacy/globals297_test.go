@@ -111,7 +111,7 @@ func TestSmallLegacyFiles297(t *testing.T) {
 
 		for _, mode := range []int32{0, 1, 2} {
 			stU32(outLen, 0, 0)
-			pkt := ctest_sub_42ADA0(int32(uintptr(st)), mode, 2, outLen)
+			pkt := ctest_sub_42ADA0((*gameReport)(st), mode, 2, outLen)
 			n := ldU32(outLen, 0)
 			fmt.Fprintf(h, "%d:%v:", n, pkt != nil)
 			if pkt != nil {
@@ -182,7 +182,7 @@ func TestSmallLegacyFiles297(t *testing.T) {
 	ctest_nox_client_screenParticlesDraw_431720(nil)
 
 	// 7. sub_439050 & sub_439D00
-	fmt.Fprintf(h, "%d,", ctest_sub_439050(0, 0x17, nil, 0))
+	fmt.Fprintf(h, "%d,", ctest_sub_439050(nil, 0x17, nil, 0))
 	fmt.Fprintf(h, "%d,%d,%d,",
 		ctest_sub_439D00(nil, 99, 0, 0),
 		ctest_sub_439D00(nil, 21, 1, 0),

@@ -10,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the coordinates of the map generator, of the reports of experience,
@@ -89,7 +90,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			} else if r.IntN(5) == 0 {
 				p2 = nil
 			}
-			v := ctest_nox_xxx_mapGenFixCoords_4D3D90(p1, p2)
+			v := ctest_nox_xxx_mapGenFixCoords_4D3D90((*float2)(p1), (*float2)(p2))
 			ret = []any{v, pt2.u32(0), pt2.u32(4)}
 		case 1:
 			x := float32([]float32{10, 80.5, 100, 2956, 5853.5, 6000}[r.IntN(6)])
@@ -104,7 +105,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			} else if r.IntN(5) == 0 {
 				p2 = nil
 			}
-			v := ctest_sub_4D3E30(p1, p2)
+			v := ctest_sub_4D3E30((*float2)(p1), (*float2)(p2))
 			ret = []any{v, pt1.u32(0), pt1.u32(4), pt2.u32(0), pt2.u32(4)}
 		case 2:
 			s.Players.ResetAll()
@@ -114,7 +115,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			u1.setPtr(748, ud1)
 			u1.set32(8, []uint32{0, 4}[r.IntN(2)])
 			u1.set32(28, math.Float32bits(float32(r.IntN(10000))))
-			ctest_sub_4D81A0(u1.addr(0))
+			ctest_sub_4D81A0((*server.Object)(intPtr(u1.addr(0))))
 		case 3:
 			s.Players.ResetAll()
 			pt1.set32(0, math.Float32bits(100))
@@ -139,7 +140,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			u1.set16(20, uint16(r.Uint32()))
 			u1.set32(56, math.Float32bits(float32(r.IntN(4000)-2000)))
 			u1.set32(60, math.Float32bits(float32(r.IntN(4000)-2000)))
-			ret = ctest_nox_xxx_netSendSimpleObject2_4DF360(int32(r.IntN(36)-2), u1.ptr(0))
+			ret = ctest_nox_xxx_netSendSimpleObject2_4DF360(int32(r.IntN(36)-2), (*nox_object_t)(u1.ptr(0)))
 		case 5:
 			s.Players.ResetAll()
 			pi := cmemAt(s.Players.NewRaw(100).C(), 4800)
@@ -156,7 +157,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			if r.IntN(4) == 0 {
 				a2 = 0
 			}
-			ctest_nox_xxx_effectSpeedEngage_4DFC30(mod0.addr(0), a2)
+			ctest_nox_xxx_effectSpeedEngage_4DFC30((*server.ModifierEff)(intPtr(mod0.addr(0))), a2)
 			ret = []any{u1[440], u1.u32(552)}
 		case 6:
 			s.Players.ResetAll()
@@ -187,22 +188,22 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			if r.IntN(4) == 0 {
 				a2 = 0
 			}
-			ctest_nox_xxx_effectSpeedDisengage_4DFCA0(mod0.addr(0), a2)
+			ctest_nox_xxx_effectSpeedDisengage_4DFCA0((*server.ModifierEff)(intPtr(mod0.addr(0))), a2)
 			ret = []any{u1[440], u1.u32(552)}
 		case 7:
 			mod0.set32(80, math.Float32bits(float32(r.IntN(17)-8)*0.25))
 			pt1.set32(0, math.Float32bits(fval))
-			v := ctest_sub_4E0370(mod0.addr(0), 0, 0, 0, 0, pt1.ptr(0))
+			v := ctest_sub_4E0370((*server.ModifierEff)(intPtr(mod0.addr(0))), 0, 0, 0, 0, pt1.ptr(0))
 			ret = []any{mems.ref(uint32(uintptr(v))), pt1.u32(0)}
 		case 8:
 			mod0.set32(80, math.Float32bits(float32(r.IntN(17)-8)*0.25))
 			pt1.set32(0, math.Float32bits(fval))
-			v := ctest_sub_4E0380(mod0.addr(0), 0, 0, 0, 0, pt1.ptr(0))
+			v := ctest_sub_4E0380((*server.ModifierEff)(intPtr(mod0.addr(0))), 0, 0, 0, 0, pt1.ptr(0))
 			ret = []any{mems.ref(uint32(uintptr(v))), pt1.u32(0)}
 		case 9:
 			mod0.set32(44, math.Float32bits(float32(r.IntN(17)-8)*0.25))
 			pt1.set32(0, math.Float32bits(fval))
-			v := ctest_nox_xxx_effectDamageMultiplier_4E04C0(mod0.addr(0), 0, 0, 0, pt1.ptr(0))
+			v := ctest_nox_xxx_effectDamageMultiplier_4E04C0((*server.ModifierEff)(intPtr(mod0.addr(0))), 0, 0, 0, pt1.ptr(0))
 			ret = []any{mems.ref(uint32(uintptr(v))), pt1.u32(0)}
 		case 10:
 			mod0.set32(56, math.Float32bits(fval))
@@ -215,11 +216,11 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			} else if r.IntN(3) == 0 {
 				a4 = 0
 			}
-			ctest_nox_xxx_recoilEffect_4E0640(mod0.addr(0), a2, 0, a4)
+			ctest_nox_xxx_recoilEffect_4E0640((*server.ModifierEff)(intPtr(mod0.addr(0))), (*server.Object)(intPtr(a2)), 0, (*nox_object_t)(intPtr(a4)))
 		case 11:
 			mod0.set32(44, math.Float32bits(float32(r.IntN(17)-8)*0.25))
 			u1.set32(544, math.Float32bits(fval))
-			v := ctest_nox_xxx_effectProjectileSpeed_4E09B0(mod0.addr(0), 0, 0, 0, u1.addr(0))
+			v := ctest_nox_xxx_effectProjectileSpeed_4E09B0((*server.ModifierEff)(intPtr(mod0.addr(0))), 0, 0, 0, u1.addr(0))
 			ret = []any{mems.ref(uint32(v)), u1.u32(544)}
 		case 12:
 			u2.set32(56, math.Float32bits(100))
@@ -231,7 +232,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			u1.set32(80, math.Float32bits(0))
 			u1.set32(84, math.Float32bits(0))
 			u1.set16(124, uint16(r.IntN(300)))
-			v := ctest_nox_xxx_projectileReflect_4E0A70(u1.addr(0), u2.addr(0))
+			v := ctest_nox_xxx_projectileReflect_4E0A70(u1.addr(0), (*server.Object)(intPtr(u2.addr(0))))
 			ret = []any{mems.ref(uint32(v)), u1[64:88].clone(), u1.u16(124)}
 		case 13, 14:
 			s.Players.ResetAll()
@@ -300,7 +301,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			} else if r.IntN(4) == 0 {
 				a2 = 0
 			}
-			ctest_nox_xxx_playerDecrementHPMana_4E20F0(a1, a2, fval)
+			ctest_nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), a2, fval)
 			ret = []any{pt1.u32(0), ud1.u32(4), ud1.u32(84)}
 		case 16:
 			triples := [][2]float32{{0, 0}, {3, 4}, {6, 8}, {30, 40}, {60, 80}}
@@ -315,7 +316,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 				o.set32(184, math.Float32bits(float32(r.IntN(20))))
 				o.set32(188, math.Float32bits(float32(r.IntN(20))))
 			}
-			ret = math.Float64bits(ctest_nox_xxx_calcDistance_4E6C00(u1.ptr(0), u2.ptr(0)))
+			ret = math.Float64bits(ctest_nox_xxx_calcDistance_4E6C00((*nox_object_t)(u1.ptr(0)), (*nox_object_t)(u2.ptr(0))))
 		case 17:
 			u1.set32(56, math.Float32bits(float32(r.IntN(200)-100)))
 			u1.set32(60, math.Float32bits(float32(r.IntN(200)-100)))
@@ -323,14 +324,14 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			for off := 176; off <= 244; off += 4 {
 				u1.set32(off, math.Float32bits(float32(r.IntN(100)-50)))
 			}
-			v := ctest_nox_xxx_objectUnkUpdateCoords_4E7290(u1.ptr(0))
+			v := ctest_nox_xxx_objectUnkUpdateCoords_4E7290((*nox_object_t)(u1.ptr(0)))
 			ret = []any{mems.ref(uint32(v)), u1[232:248].clone()}
 		case 18:
 			u1.set32(172, []uint32{0, 2, 3}[r.IntN(3)])
 			u1.set32(176, math.Float32bits(float32(r.IntN(40))))
 			u1.set32(184, math.Float32bits(float32(r.IntN(40))))
 			u1.set32(188, math.Float32bits(float32(r.IntN(40))))
-			ret = math.Float64bits(ctest_sub_4EE2A0(u1.addr(0)))
+			ret = math.Float64bits(ctest_sub_4EE2A0((*server.Object)(intPtr(u1.addr(0)))))
 		default:
 			boltCache.set32(0, []uint32{0, boltID}[r.IntN(2)])
 			gd.Global["boltsolodamagemin"] = balance.Float(float64(r.IntN(20)))
@@ -338,7 +339,7 @@ func TestMapgenCoordsEffectsDamageWeaponsDistances(t *testing.T) {
 			mod0.set16(60, uint16(r.IntN(20)))
 			mod0.set32(64, math.Float32bits(float32(r.IntN(9))*0.25))
 			mod0.set16(72, uint16(r.IntN(30)))
-			ret = []any{math.Float64bits(ctest_nox_xxx_calcBoltDamage_4EF1E0(int32(r.IntN(40)), mod0.addr(0))), boltCache.u32(0)}
+			ret = []any{math.Float64bits(ctest_nox_xxx_calcBoltDamage_4EF1E0(int32(r.IntN(40)), (*server.Modifier)(intPtr(mod0.addr(0))))), boltCache.u32(0)}
 		}
 		var forces []any
 		for i := 0; i < len(testForces); i += 4 {

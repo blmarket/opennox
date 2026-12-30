@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the protections of the items, the checks of the items of the
@@ -87,9 +88,9 @@ func TestItemProtectsChecksPolygons(t *testing.T) {
 			}
 			var v int32
 			if r.IntN(2) == 0 {
-				v = ctest_nox_xxx_protect_56FBF0(int32(a1), p)
+				v = ctest_nox_xxx_protect_56FBF0(int32(a1), (*nox_object_t)(p))
 			} else {
-				v = ctest_nox_xxx_protect_56FC50(int32(a1), p)
+				v = ctest_nox_xxx_protect_56FC50(int32(a1), (*nox_object_t)(p))
 			}
 			var vals []uint32
 			for _, p := range ps {
@@ -127,7 +128,7 @@ func TestItemProtectsChecksPolygons(t *testing.T) {
 				data[0] = []uint8{0, 1, 5, 6, 7, 'W', 255, uint8(r.Uint32())}[r.IntN(8)]
 			}
 			item.setPtr(736, data)
-			ret = ctest_sub_4F2700(item.addr(0))
+			ret = ctest_sub_4F2700((*server.Object)(intPtr(item.addr(0))))
 		case 3:
 			// The polygons (of random bytes, of the flags of their use at 84), their count (of up
 			// to 39), and the name (of up to 30 characters).

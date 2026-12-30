@@ -70,7 +70,7 @@ func TestDurSpellsRaysFind(t *testing.T) {
 		a1 := objs[r.IntN(len(objs))]
 		var ret any
 		if r.IntN(2) == 0 {
-			ctest_nox_xxx_cancelAllSpells_4FEE90(a1.ptr(0))
+			ctest_nox_xxx_cancelAllSpells_4FEE90((*nox_object_t)(a1.ptr(0)))
 		} else {
 			a2 := objs[r.IntN(len(objs))].addr(0)
 			if r.IntN(8) == 0 {

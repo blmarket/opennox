@@ -2,11 +2,15 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_xferReadScriptHandler_4F5580(a1 int32, a2 unsafe.Pointer) int32 {
+func ctest_nox_xxx_xferReadScriptHandler_4F5580(a1 *server.ScriptCallback, a2 unsafe.Pointer) int32 {
 	return nox_xxx_xferReadScriptHandler_4F5580(a1, (*int8)(a2))
 }
 
@@ -14,10 +18,10 @@ func ctest_sub_460A10(a1 int32, a2 int32, a3 int32, a4 int8) int32 {
 	return sub_460A10(a1, a2, a3, a4)
 }
 
-func ctest_sub_52A440(a1 int32, a2 int32, a3 int32) int32 {
+func ctest_sub_52A440(a1 int32, a2 *server.AIStackItem, a3 int32) int32 {
 	return sub_52A440(a1, a2, a3)
 }
 
-func ctest_nox_xxx_tileReadOne_422A40(a1 int32, a2 unsafe.Pointer) uint8 {
-	return nox_xxx_tileReadOne_422A40(a1, (*uint8)(a2))
+func ctest_nox_xxx_tileReadOne_422A40(a1 int32, a2 *mapio.Tile) uint8 {
+	return nox_xxx_tileReadOne_422A40(a1, a2)
 }

@@ -50,7 +50,7 @@ func nox_xxx_updateProjTrail_53AEC0(a1 int32) *float32 {
 			v10 := float32(nox_common_randomFloat_416030(-2.0, 2.0))
 			v9 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v20
 			v8 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v17
-			res = nox_xxx_createSpark_54FD80(float32(v8), float32(v9), 1, 6, float32(v10), float32(v11), 0.0, a1)
+			res = nox_xxx_createSpark_54FD80(float32(v8), float32(v9), 1, 6, float32(v10), float32(v11), 0.0, (*nox_object_t)(intPtr(a1)))
 		}
 	}
 	return res
@@ -156,7 +156,7 @@ func nox_xxx_updateAntiSpellProj_53BB00(a1 int32) {
 	v14 := nox_common_randomInt_415FA0(15, 30)
 	v13 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v18
 	v12 := float32(nox_common_randomFloat_416030(-4.0, 4.0)) + v17
-	nox_xxx_createSpark_54FD80(float32(v12), float32(v13), 3, int32(v14), float32(v15), float32(v16), 0.0, a1)
+	nox_xxx_createSpark_54FD80(float32(v12), float32(v13), 3, int32(v14), float32(v15), float32(v16), 0.0, (*nox_object_t)(intPtr(a1)))
 }
 
 func sub_53C240(a1 *float32, arg4 int32) {
@@ -221,7 +221,7 @@ func sub_53C240(a1 *float32, arg4 int32) {
 	if nox_xxx_unitCanInteractWith_5370E0((*nox_object_t)(p3), (*nox_object_t)(p1), 0) != 0 {
 		d := float64(400.0 - v11)
 		v14 := float32(d * d * d * 0.0000005)
-		v9 := float64(v14) / float64(nox_xxx_objectGetMass_4E4A70(int32(uintptr(p1))))
+		v9 := float64(v14) / float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(p1)))
 		off := uintptr(194136 + 8*int32(int16(uint16(AsObjectP(p3).Direction1))))
 		AsObjectP(p1).ForceVec.X = float32(v9*float64(memmap.Float32(0x587000, off)) + float64(AsObjectP(p1).ForceVec.X))
 		AsObjectP(p1).ForceVec.Y = float32(v9*float64(memmap.Float32(0x587000, off+4)) + float64(AsObjectP(p1).ForceVec.Y))
@@ -238,8 +238,8 @@ func nox_xxx_updateObelisk_53C580(a1 int32) int32 {
 		p3 := unsafe.Pointer(v3)
 		if uint32(AsObjectP(p3).ObjFlags)&0x8000 == 0 {
 			teamOK := true
-			if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 &&
-				nox_xxx_servCompareTeams_419150(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal))), int32(uintptr(unsafe.Pointer(&AsObjectP(p3).TeamVal)))) == 0 {
+			if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p1).TeamVal) != 0 &&
+				nox_xxx_servCompareTeams_419150(&AsObjectP(p1).TeamVal, &AsObjectP(p3).TeamVal) == 0 {
 				teamOK = false
 			}
 			if teamOK {
@@ -250,7 +250,7 @@ func nox_xxx_updateObelisk_53C580(a1 int32) int32 {
 				if v7*v7+v6*v6 < 2500.0 && nox_xxx_mapCheck_537110((*nox_object_t)(p1), v3) != 0 {
 					v23 = 0
 					if int32(*(*uint32)(v24)) >= 1 {
-						v8 := nox_xxx_getRechargeRate_53C940((*uint32)(unsafe.Pointer(uintptr(asPlayerUpdate(v5).Field26))))
+						v8 := nox_xxx_getRechargeRate_53C940((*server.Object)(unsafe.Pointer(uintptr(asPlayerUpdate(v5).Field26))))
 						doStaff := true
 						if !noxflags.HasGame(noxflags.GameFlag(0x2000)) || noxflags.HasGame(noxflags.GameFlag(4096)) {
 							if v8 == 0 {
@@ -273,7 +273,7 @@ func nox_xxx_updateObelisk_53C580(a1 int32) int32 {
 											v22 = true
 											*(*uint32)(v24) = uint32(int32(*(*uint32)(v24)) - 1)
 										}
-										if nox_xxx_rechargeItem_53C520(int32(asPlayerUpdate(v5).Field26), v8) != 0 {
+										if nox_xxx_rechargeItem_53C520((*server.Object)(intPtr(int32(asPlayerUpdate(v5).Field26))), v8) != 0 {
 											plIdx := asPlayerUpdate(v5).Player.PlayerInd
 											nox_xxx_netReportCharges_4D82B0(int32(plIdx), (*nox_object_t)(unsafe.Pointer(uintptr(asPlayerUpdate(v5).Field26))), int8((*mapWeaponUse)(v11).Current), int8((*mapWeaponUse)(v11).Limit))
 										}
@@ -349,15 +349,14 @@ func nox_xxx_updateObelisk_53C580(a1 int32) int32 {
 	return int32(res)
 }
 
-func nox_xxx_getRechargeRate_53C940(a1 *uint32) int32 {
+func nox_xxx_getRechargeRate_53C940(a1 *server.Object) int32 {
 	if a1 == nil {
 		return 0
 	}
-	p1 := unsafe.Pointer(a1)
-	if uint32(AsObjectP(p1).ObjClass)&0x1000 != 0 && uint32(AsObjectP(p1).ObjSubClass)&0x4000000 != 0 {
+	if uint32(a1.ObjClass)&0x1000 != 0 && uint32(a1.ObjSubClass)&0x4000000 != 0 {
 		return int32(int32(float32(GetServer().S().Balance.Float("OblivionStaffRechargeRate"))))
 	}
-	initData := (*server.ModifierInitData)(AsObjectP(p1).InitData)
+	initData := (*server.ModifierInitData)(a1.InitData)
 	n36 := uint32(g334_nullsub36_addr())
 	for v3 := 2; v3 < 4; v3++ {
 		mod := initData.Modifiers[v3]

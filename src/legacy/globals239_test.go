@@ -152,9 +152,9 @@ func TestFxSpriteSpawns(t *testing.T) {
 		k := rnd.IntN(8)
 		switch k {
 		case 0:
-			ctest_sub_499490(typ(), pts.ptr(0), coord(), coord(), int8(rnd.Uint32()), int8(rnd.Uint32()))
+			ctest_sub_499490(typ(), (*orbEndpoints)(pts.ptr(0)), coord(), coord(), int8(rnd.Uint32()), int8(rnd.Uint32()))
 		case 1:
-			ctest_sub_499520(typ(), pts.ptr(0), int16(word()), int8(rnd.Uint32()), int8(rnd.Uint32()))
+			ctest_sub_499520(typ(), (*orbEndpoints)(pts.ptr(0)), int16(word()), int8(rnd.Uint32()), int8(rnd.Uint32()))
 		case 2:
 			// The counts of the points (of the signed counts), the speeds (of none of 0: the
 			// random numbers of the server divide by 0 of a range of 0) and the times (of none of
@@ -168,7 +168,7 @@ func TestFxSpriteSpawns(t *testing.T) {
 		case 4:
 			// The type of the orbs: none (to load), or of a random type.
 			charm.set32(0, []uint32{0, uint32(1000 + rnd.IntN(1000))}[rnd.IntN(2)])
-			ret = ctest_nox_xxx_updDrawDBallCharge_4CE0C0(a1, dr.addr(0))
+			ret = ctest_nox_xxx_updDrawDBallCharge_4CE0C0(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		default:
 			// The types of the orbs (none, to load them, or of random types), the outer radius
 			// (of none of -1 truncated, of the same division by 0 of the random numbers), the
@@ -182,7 +182,7 @@ func TestFxSpriteSpawns(t *testing.T) {
 			dr.set16(12, word())
 			dr.set16(16, word())
 			dr.set32(320, s.Frame()-[]uint32{0, 1, 9, 10, 11, 0xFFFFFFFF, uint32(rnd.IntN(12)), rnd.Uint32()}[rnd.IntN(8)])
-			ret = ctest_nox_xxx_updDrawManabombCharge_4CCAC0(a1, dr.ptr(0))
+			ret = ctest_nox_xxx_updDrawManabombCharge_4CCAC0(a1, (*client.Drawable)(dr.ptr(0)))
 		}
 		res = append(res, k, ret, append([]any(nil), calls...), words(dr), pts.clone(), orb.u32(0), spark.u32(0), charm.u32(0))
 		for _, b := range blocks[:next] {

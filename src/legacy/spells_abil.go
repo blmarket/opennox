@@ -1,8 +1,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -53,11 +51,11 @@ func nox_xxx_abilityGetName_425250(a1 int) *int8 {
 	return internCStr(server.Ability(a1).String())
 }
 
-func sub_4FBE60(a1 unsafe.Pointer, abil int) int {
+func sub_4FBE60(a1 *server.Object, abil int) int {
 	return GetServer().S().Abils.GetCooldown(a1, server.Ability(abil))
 }
 
-func sub_4FBEA0(a1 unsafe.Pointer, abil, cd int) {
+func sub_4FBEA0(a1 *server.Object, abil, cd int) {
 	GetServer().S().Abils.SetCooldown(a1, server.Ability(abil), cd)
 }
 

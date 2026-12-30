@@ -103,7 +103,7 @@ func TestNetListMessages(t *testing.T) {
 			if r.IntN(10) == 0 {
 				p2 = nil
 			}
-			ctest_nox_xxx_netPriMsgToPlayer_4DA2C0(p1, p2, int8(r.Uint32()))
+			ctest_nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), p2, int8(r.Uint32()))
 		}
 		res = append(res, ret, nl.take(), net.sent(), net.seqs.clone())
 		for _, u := range units {

@@ -123,13 +123,13 @@ func nox_xxx_getDefaultSoundSet_424350(a1 *int8) **int8 {
 
 // Spell pairs: dword_587000_66116 ints at 0x587000+66000.
 
-func sub_424CB0(a1 int32) int8 {
+func sub_424CB0(a1 *nox_object_t) int8 {
 	// The number of the spells (of the pairs) of the buffs of the unit.
 	n := int32(dword_587000_66116)
 	tbl := memmap.PtrOff(0x587000, 66000)
 	var res int8
 	for i := int32(0); i < n; i++ {
-		if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(intPtr(a1)), int8(int8(unsafe.Slice((*uint32)(tbl), n)[i]))) != 0 {
+		if nox_xxx_testUnitBuffs_4FF350(a1, int8(int8(unsafe.Slice((*uint32)(tbl), n)[i]))) != 0 {
 			res++
 		}
 	}

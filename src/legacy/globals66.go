@@ -11,15 +11,15 @@ import (
 // (of the server), and set the statuses of chests, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-func sub_4F7CE0(a1, a2 int32) int32 {
+func sub_4F7CE0(a1 *server.Object, a2 int32) int32 {
 	// Whether the object a1 is of the flag 0x1000000, and of the team a2 (of none, or of a1 of no
 	// team).
-	obj := AsObjectP(intPtr(a1))
+	obj := a1
 	if obj.ObjFlags&0x1000000 == 0 {
 		return 0
 	}
 	team := unsafe.Pointer(&obj.TeamVal)
-	return bool2Cint(a2 == 0 || nox_xxx_servObjectHasTeam_419130(int32(uintptr(team))) == 0 ||
+	return bool2Cint(a2 == 0 || nox_xxx_servObjectHasTeam_419130((*server.ObjectTeam)(team)) == 0 ||
 		nox_xxx_teamCompare2_419180(team, uint8(a2)) != 0)
 }
 

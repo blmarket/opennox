@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var _ unsafe.Pointer
@@ -59,8 +60,8 @@ func ctest_nox_xxx_getPoisonDmg_4E0040(a1 unsafe.Pointer) float64 {
 	return nox_xxx_getPoisonDmg_4E0040((*uint32)(a1))
 }
 
-func ctest_nox_xxx_unitFreeze_4E79C0(a1 unsafe.Pointer, a2 int32) int8 {
-	return nox_xxx_unitFreeze_4E79C0((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_unitFreeze_4E79C0(a1 *nox_object_t, a2 int32) int8 {
+	return nox_xxx_unitFreeze_4E79C0(a1, a2)
 }
 
 func ctest_nox_objectCollideDefault(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
@@ -87,19 +88,19 @@ func ctest_nox_xxx_collideDeathBallFragment_4E9FE0(a1 int32, a2 int32, a3 unsafe
 	nox_xxx_collideDeathBallFragment_4E9FE0(a1, a2, (*float32)(a3))
 }
 
-func ctest_nox_xxx_collideWallReflectSpark_4EA200(a1 int32, a2 int32, a3 unsafe.Pointer) {
-	nox_xxx_collideWallReflectSpark_4EA200(a1, a2, (*float2)(a3))
+func ctest_nox_xxx_collideWallReflectSpark_4EA200(a1 int32, a2 int32, a3 *float2) {
+	nox_xxx_collideWallReflectSpark_4EA200(a1, a2, a3)
 }
 
 func ctest_nox_xxx_collideSpark_4EA300(a1 int32, a2 int32, a3 unsafe.Pointer) {
 	nox_xxx_collideSpark_4EA300(a1, a2, (*float32)(a3))
 }
 
-func ctest_sub_4EACA0(a1 int32, a2 int32) {
+func ctest_sub_4EACA0(a1 *server.Object, a2 int32) {
 	sub_4EACA0(a1, a2)
 }
 
-func ctest_nox_xxx_collideTeleportWake_4EAE30(a1 int32, a2 int32) {
+func ctest_nox_xxx_collideTeleportWake_4EAE30(a1 *server.Object, a2 int32) {
 	nox_xxx_collideTeleportWake_4EAE30(a1, a2)
 }
 
@@ -107,7 +108,7 @@ func ctest_nox_xxx_unitInitGold_4F04B0(a1 int32) int32 {
 	return nox_xxx_unitInitGold_4F04B0(a1)
 }
 
-func ctest_sub_4FB050(a1 int32, a2 int32, a3 unsafe.Pointer) int32 {
+func ctest_sub_4FB050(a1 *server.Object, a2 int32, a3 unsafe.Pointer) int32 {
 	return sub_4FB050(a1, a2, (*int32)(a3))
 }
 
@@ -115,16 +116,16 @@ func ctest_sub_4FC960(a1 int32, a2 int8) int32 {
 	return sub_4FC960(a1, a2)
 }
 
-func ctest_sub_4FEA70(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_4FEA70(a1, (*float2)(a2))
+func ctest_sub_4FEA70(a1 *server.Object, a2 *float2) int32 {
+	return sub_4FEA70(a1, a2)
 }
 
-func ctest_sub_57C790(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 float32) {
-	sub_57C790((*float4)(a1), (*float2)(a2), (*float2)(a3), a4)
+func ctest_sub_57C790(a1 *float4, a2 *float2, a3 *float2, a4 float32) {
+	sub_57C790(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_mathPointOnTheLine_57C8A0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return nox_xxx_mathPointOnTheLine_57C8A0((*float4)(a1), (*float2)(a2), (*float2)(a3))
+func ctest_nox_xxx_mathPointOnTheLine_57C8A0(a1 *float4, a2 *float2, a3 *float2) int32 {
+	return nox_xxx_mathPointOnTheLine_57C8A0(a1, a2, a3)
 }
 
 func ctest263Callback5() unsafe.Pointer {

@@ -17,6 +17,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles290(t *testing.T) {
@@ -134,7 +135,7 @@ func TestSmallLegacyFiles290(t *testing.T) {
 	mf.set32(8, 0)
 	mf.set32(12, 16)
 	rec("readAudio0=%d adv=%d",
-		ctest290ThingReadAudio(mf.ptr(0), nil),
+		ctest290ThingReadAudio((*nox_memfile)(mf.ptr(0)), nil),
 		*(*uint32)(mf.ptr(8)))
 
 	// 4. sub_415960 & sub_415DA0
@@ -157,8 +158,8 @@ func TestSmallLegacyFiles290(t *testing.T) {
 	} else {
 		t.Cleanup(func() { _ = os.Remove("ban.txt") })
 	}
-	ctest290ListClear(memmap.PtrOff(0x5D4594, 371364))
-	ctest290ListClear(memmap.PtrOff(0x5D4594, 371500))
+	ctest290ListClear((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 371364)))
+	ctest290ListClear((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 371500)))
 	wBad, freeBad := alloc.CString16("BadGuy")
 	defer freeBad()
 	cSer, freeSer := alloc.CString("SER123")
@@ -177,13 +178,13 @@ func TestSmallLegacyFiles290(t *testing.T) {
 		ctest290PlayerByName(wNone) == nil)
 
 	// 8. nox_xxx_cliPlayerRespawn_417680
-	ctest290CliPlayerRespawn(0, 0)
+	ctest290CliPlayerRespawn(nil, 0)
 	plrMem := newCmem(t, 4096)
 	*(*uint32)(plrMem.ptr(0)) = 0x1234
 	*(*uint32)(plrMem.ptr(4)) = 0x5678
 	*(*uint32)(plrMem.ptr(2324)) = 0xAAAA
 	*(*uint32)(plrMem.ptr(2972)) = 0xBBBB
-	ctest290CliPlayerRespawn(int(uintptr(plrMem.ptr(0))), 0)
+	ctest290CliPlayerRespawn((*server.Player)(plrMem.ptr(0)), 0)
 	rec("respawn0=%d,%d,%d,%d",
 		*(*uint32)(plrMem.ptr(0)), *(*uint32)(plrMem.ptr(4)),
 		*(*uint32)(plrMem.ptr(2324)), *(*uint32)(plrMem.ptr(2972)))

@@ -10,14 +10,14 @@ import (
 // adds of the entries of journals, ported to Go. They keep their C names and signatures, for the C
 // code that calls them.
 
-func nox_xxx_attribContinualReplen_4E02C0(a1 int32, a2 *uint32) {
+func nox_xxx_attribContinualReplen_4E02C0(a1 *server.ModifierEff, a2 *uint32) {
 	// Adds a charge (at 108 of its data at 736, up to the one at 109) to the item a2 (of the class
 	// 0x1000), every period of the modifier a1 (at 108), and reports it to the player of its
 	// holder (at 492).
 	if a2 == nil {
 		return
 	}
-	if gameFrame()%uint32((*server.ModifierEff)(intPtr(a1)).Update100.Val) != 0 {
+	if gameFrame()%uint32(a1.Update100.Val) != 0 {
 		return
 	}
 	p := unsafe.Pointer(a2)

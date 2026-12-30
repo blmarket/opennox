@@ -2,7 +2,12 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -26,19 +31,19 @@ func ctest_sub_40A970() {
 	sub_40A970()
 }
 
-func ctest_nox_xxx_tileNFromPoint_411160(a1 unsafe.Pointer) int32 {
-	return nox_xxx_tileNFromPoint_411160((*float2)(a1))
+func ctest_nox_xxx_tileNFromPoint_411160(a1 *float2) int32 {
+	return nox_xxx_tileNFromPoint_411160(a1)
 }
 
-func ctest_nox_xxx_mapTileAllowTeleport_411A90(a1 unsafe.Pointer) int32 {
-	return nox_xxx_mapTileAllowTeleport_411A90((*float2)(a1))
+func ctest_nox_xxx_mapTileAllowTeleport_411A90(a1 *float2) int32 {
+	return nox_xxx_mapTileAllowTeleport_411A90(a1)
 }
 
 func ctest_nox_xxx_initSinCosTables_414C90() int8 {
 	return nox_xxx_initSinCosTables_414C90()
 }
 
-func ctest_sub_415BD0(a1 int32) float64 {
+func ctest_sub_415BD0(a1 *server.Object) float64 {
 	return sub_415BD0(a1)
 }
 
@@ -50,7 +55,7 @@ func ctest_nox_xxx_playerDamageItems_4E2180(a1 int32, a2 int32, a3 int32, a4 int
 	nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5)
 }
 
-func ctest_sub_4E2220(a1 int32) float64 {
+func ctest_sub_4E2220(a1 *server.Object) float64 {
 	return sub_4E2220(a1)
 }
 
@@ -58,23 +63,23 @@ func ctest_sub_4E2330(a1 int32, a2 int32, a3 int32, a4 int32, a5 float32, a6 int
 	return sub_4E2330(a1, a2, a3, a4, a5, a6)
 }
 
-func ctest_sub_4E6CE0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_4E6CE0((*float2)(a1), (*float2)(a2))
+func ctest_sub_4E6CE0(a1 *float2, a2 *float2) int32 {
+	return sub_4E6CE0(a1, a2)
 }
 
-func ctest_nox_server_testTwoPointsAndDirection_4E6E50(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) int32 {
-	return nox_server_testTwoPointsAndDirection_4E6E50((*float2)(a1), a2, (*float2)(a3))
+func ctest_nox_server_testTwoPointsAndDirection_4E6E50(a1 *float2, a2 int32, a3 *float2) int32 {
+	return nox_server_testTwoPointsAndDirection_4E6E50(a1, a2, a3)
 }
 
 func ctest_nox_xxx_teleportToMB_4E7190(a1 unsafe.Pointer, a2 unsafe.Pointer) {
 	nox_xxx_teleportToMB_4E7190((*uint8)(a1), (*float32)(a2))
 }
 
-func ctest_nox_xxx_fnFindCloseDoors_4E8340(a1 unsafe.Pointer, a2 int32) {
+func ctest_nox_xxx_fnFindCloseDoors_4E8340(a1 unsafe.Pointer, a2 *ntype.Point32) {
 	nox_xxx_fnFindCloseDoors_4E8340((*float32)(a1), a2)
 }
 
-func ctest_sub_4E86E0(a1 int32, a2 unsafe.Pointer) {
+func ctest_sub_4E86E0(a1 *server.Object, a2 unsafe.Pointer) {
 	sub_4E86E0(a1, (*float32)(a2))
 }
 
@@ -86,11 +91,11 @@ func ctest_sub_4EB250(a1 int32) int32 {
 	return sub_4EB250(a1)
 }
 
-func ctest_sub_4EB340(a1 unsafe.Pointer, a2 int32) {
+func ctest_sub_4EB340(a1 unsafe.Pointer, a2 *types.Pointf) {
 	sub_4EB340((*float32)(a1), a2)
 }
 
-func ctest_nox_xxx_unitInitGenerator_4F0590(a1 int32) int32 {
+func ctest_nox_xxx_unitInitGenerator_4F0590(a1 *server.Object) int32 {
 	return nox_xxx_unitInitGenerator_4F0590(a1)
 }
 

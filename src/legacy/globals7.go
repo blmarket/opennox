@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -40,9 +41,9 @@ func sub_4C1CA0(a1 int32) int32 {
 	default:
 		return a1 - 5
 	}
-	nox_xxx_wndSetIcon_46AE60(w, icon)
-	sub_46AEC0(w, hl)
-	return nox_xxx_wndSetIconLit_46AEA0(w, hl)
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(w)), icon)
+	sub_46AEC0((*gui.Window)(intPtr(w)), hl)
+	return nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(w)), hl)
 }
 
 func sub_4D0F30() {
@@ -91,7 +92,6 @@ func nox_xxx_action_4DA9F0(a1 *nox_object_t) *uint32 {
 	}
 	return (*uint32)(p)
 }
-
 
 func sub_506810(a1 *nox_vote_t) int32 {
 	if a1.next != nil {
@@ -162,8 +162,8 @@ func nox_xxx_script_511C50(a1 int32) *nox_object_t {
 			return nil
 		}
 	}
-	sub_511CE0(scriptObjList(2386820), int32(uintptr(v)))
-	sub_511CB0(scriptObjList(2386820), int32(uintptr(v)))
+	sub_511CE0((*legacyChain)(unsafe.Pointer(scriptObjList(2386820))), int32(uintptr(v)))
+	sub_511CB0((*legacyChain)(unsafe.Pointer(scriptObjList(2386820))), int32(uintptr(v)))
 	return (*nox_object_t)(*(*unsafe.Pointer)(v))
 }
 
@@ -176,7 +176,7 @@ func sub_511D20() int32 {
 	var res int32
 	entries := memmap.PtrT[[16]scriptObjNode7](0x5D4594, 2386628)
 	for i := range entries {
-		res = sub_511CB0(scriptObjList(2386620), int32(uintptr(unsafe.Pointer(&entries[i]))))
+		res = sub_511CB0((*legacyChain)(unsafe.Pointer(scriptObjList(2386620))), int32(uintptr(unsafe.Pointer(&entries[i]))))
 	}
 	dword_587000_237036 = 0
 	return res
@@ -197,8 +197,8 @@ func sub_511DE0(a1 *nox_object_t) int32 {
 			return int32(uintptr(unsafe.Pointer(a1)))
 		}
 	}
-	sub_511CE0(scriptObjList(2386820), int32(uintptr(v)))
-	return sub_511CB0(scriptObjList(2386620), int32(uintptr(v)))
+	sub_511CE0((*legacyChain)(unsafe.Pointer(scriptObjList(2386820))), int32(uintptr(v)))
+	return sub_511CB0((*legacyChain)(unsafe.Pointer(scriptObjList(2386620))), int32(uintptr(v)))
 }
 
 func sub_511E20() int32 {
@@ -209,8 +209,8 @@ func sub_511E20() int32 {
 	}
 	for v := *(*unsafe.Pointer)(unsafe.Pointer(scriptObjList(2386820))); v != nil; {
 		next := intPtr(int32((*scriptObjNode7)(v).Next))
-		sub_511CE0(scriptObjList(2386820), int32(uintptr(v)))
-		res = sub_511CB0(scriptObjList(2386620), int32(uintptr(v)))
+		sub_511CE0((*legacyChain)(unsafe.Pointer(scriptObjList(2386820))), int32(uintptr(v)))
+		res = sub_511CB0((*legacyChain)(unsafe.Pointer(scriptObjList(2386620))), int32(uintptr(v)))
 		v = next
 	}
 	return res

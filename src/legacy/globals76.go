@@ -30,6 +30,6 @@ func sub_56F4F0(a1 *int32) int32 {
 	return res
 }
 
-func nox_xxx_createFnAnim_54CA50(a1 int32) {
-	nox_xxx_unitSetXStatus_4E4800((*nox_object_t)(intPtr(a1)), 2)
+func nox_xxx_createFnAnim_54CA50(a1 *nox_object_t) {
+	nox_xxx_unitSetXStatus_4E4800(a1, 2)
 }

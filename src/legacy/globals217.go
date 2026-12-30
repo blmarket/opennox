@@ -95,7 +95,7 @@ func sub_4F2590(a1 int32) int32 {
 		return bool2Cint(uint32(obj.ObjSubClass)&0x1FF78 != 0)
 	}
 	if v1&0x100 != 0 {
-		return sub_4F2700(a1)
+		return sub_4F2700((*server.Object)(intPtr(a1)))
 	}
 	v3 := uint32(obj.TypeInd)
 	if v3 == memmap.Uint32(0x5D4594, 1568328) || v3 == memmap.Uint32(0x5D4594, 1568332) ||

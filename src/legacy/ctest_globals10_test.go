@@ -30,8 +30,8 @@ func ctest_nox_xxx_math_509EA0(a1 int32) int32 {
 	return nox_xxx_math_509EA0(a1)
 }
 
-func ctest_nox_xxx_unit_511810(a1 unsafe.Pointer) {
-	nox_xxx_unit_511810((*nox_object_t)(a1))
+func ctest_nox_xxx_unit_511810(a1 *nox_object_t) {
+	nox_xxx_unit_511810(a1)
 }
 
 func ctest_sub_461600(a1 int32) int32 {
@@ -58,8 +58,8 @@ func ctest_nox_xxx_cliInventoryFirstItemByTT_467520(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_cliInventoryFirstItemByTT_467520(int32(a1)))
 }
 
-func ctest_sub_4798A0(a1 unsafe.Pointer) int32 {
-	return sub_4798A0((*uint32)(a1))
+func ctest_sub_4798A0(a1 *int2) int32 {
+	return sub_4798A0(a1)
 }
 
 func ctest_sub_47FCE0(a1 unsafe.Pointer, a2 int32) int32 {

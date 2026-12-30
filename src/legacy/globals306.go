@@ -55,7 +55,7 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) int32
 				v24[2] = int32(math.Float32bits(a1.PosVec.Y))
 				v8 := nox_xxx_getEnchantSpell_424920(int(v6))
 				obj := (*nox_object_t)(a1p)
-				nox_xxx_spellAccept_4FD400(v8, obj, obj, obj, unsafe.Pointer(&v24[0]), int(uint8(v21)))
+				nox_xxx_spellAccept_4FD400(v8, obj, obj, obj, (*server.SpellAcceptArg)(unsafe.Pointer(&v24[0])), int(uint8(v21)))
 				v9 := uint16(v17)
 				if v9 == 0 {
 					v9 = uint16(gameFPS())
@@ -74,7 +74,7 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) int32
 				}
 			}
 		} else {
-			var v22 uint32 = uint32(uint8(sub_424CB0(int32(uintptr(a1p)))))
+			var v22 uint32 = uint32(uint8(sub_424CB0((*nox_object_t)(a1p))))
 			g306_fread(unsafe.Pointer(&v22), 1)
 			obj := (*nox_object_t)(a1p)
 			for i := int(sub_424D00()); i != -1; i = int(sub_424D20(int32(i))) {
@@ -117,10 +117,10 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) int32
 				j = 1
 			}
 			for ; j < 6; j++ {
-				v17 := uint32(sub_4FBE60(a1p, int(j)))
+				v17 := uint32(sub_4FBE60((*server.Object)(a1p), int(j)))
 				g306_fread(unsafe.Pointer(&v17), 4)
 				if nox_crypt_IsReadOnly() == 1 {
-					sub_4FBEA0(a1p, int(j), int(v17))
+					sub_4FBEA0((*server.Object)(a1p), int(j), int(v17))
 					if v17 != 0 {
 						nox_xxx_netAbilRepotState_4D8100(obj, int8(j), 0)
 					}
@@ -148,10 +148,10 @@ func nox_xxx_guiEnchantment_41B9C0(a1p unsafe.Pointer, a2p unsafe.Pointer) int32
 			k = 1
 		}
 		for ; k < 6; k++ {
-			v17 := uint32(sub_4FBE60(a1p, int(k)))
+			v17 := uint32(sub_4FBE60((*server.Object)(a1p), int(k)))
 			g306_fread(unsafe.Pointer(&v17), 4)
 			if nox_crypt_IsReadOnly() == 1 {
-				sub_4FBEA0(a1p, int(k), int(v17))
+				sub_4FBEA0((*server.Object)(a1p), int(k), int(v17))
 				if v17 != 0 {
 					nox_xxx_netAbilRepotState_4D8100(obj, int8(k), 0)
 				}
@@ -355,7 +355,7 @@ func nox_xxx_parseFileInfoData_41C3B0(a1 int32) int32 {
 		g306_fread(unsafe.Pointer(&v3), 1)
 		g306_fread(memmap.PtrOff(0x85B3FC, 12008), uint32(uint8(v3)))
 	}
-	g306_localtime(memmap.PtrOff(0x85B3FC, 12168))
+	g306_localtime((*noxSYSTEMTIME)(memmap.PtrOff(0x85B3FC, 12168)))
 	for off := uintptr(12168); off <= 12182; off += 2 {
 		g306_fread(memmap.PtrOff(0x85B3FC, off), 2)
 	}

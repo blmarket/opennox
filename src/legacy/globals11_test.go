@@ -99,7 +99,7 @@ func TestTileCheckRedraw(t *testing.T) {
 		vp.set32(4, uint32(r.IntN(100)))
 		vp.set32(16, uint32(r.IntN(3000)))
 		vp.set32(20, uint32(r.IntN(3000)))
-		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570(vp.ptr(0)))
+		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570((*nox_draw_viewport_t)(vp.ptr(0))))
 	}
 	// One tile to redraw, around the bounds of the area checked.
 	set := func(x, y int, v uint8) {
@@ -120,7 +120,7 @@ func TestTileCheckRedraw(t *testing.T) {
 		vp.set32(4, uint32(r.IntN(50)))
 		vp.set32(16, uint32(r.IntN(2000)))
 		vp.set32(20, uint32(r.IntN(2000)))
-		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570(vp.ptr(0)))
+		res = append(res, ctest_nox_xxx_tileCheckRedrawMB_482570((*nox_draw_viewport_t)(vp.ptr(0))))
 		set(x, y, 0)
 	}
 	require.Equal(t, "83247836a2adfc8059fa896dbe7efe53df5e72d1", hashResults(res...))
@@ -176,7 +176,7 @@ func TestThingReadEDGE411850(t *testing.T) {
 		}
 		cnt.set32(0, c.n)
 		a2 := newCmem(t, 64)
-		r, off := memfileCall(t, c.data, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_EDGE_411850(f, a2.ptr(0)) })
+		r, off := memfileCall(t, c.data, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_EDGE_411850((*nox_memfile)(f), a2.ptr(0)) })
 		res = append(res, r, off, cnt.u32(0), edges.clone(), a2.clone())
 	}
 	require.Equal(t, "b92716dbd9a30d104eb047dd199e270b218c01de", hashResults(res...))

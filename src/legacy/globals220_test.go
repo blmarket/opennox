@@ -99,7 +99,7 @@ func TestFlagsCenterImagesSelColors(t *testing.T) {
 			flags.set32(20, handles[rnd.IntN(len(handles))])
 			ind := []uint32{0, 1, 15, 19, 128, 129, 148, 149, 254, 255, uint32(rnd.IntN(20)), uint32(128 + rnd.IntN(128))}[rnd.IntN(12)]
 			w.set32(0, rnd.Uint32()&^0xFF|(ind+107)&0xFF)
-			ret = ctest_sub_455CD0(w.ptr(0), w.ptr(36))
+			ret = ctest_sub_455CD0(w.ptr(0), (*gui.WindowData)(w.ptr(36)))
 		case 1:
 			// The images (of their frames of the frame of the game, before it or after it, of the
 			// wraps too, or none) and their points.

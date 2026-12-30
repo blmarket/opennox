@@ -259,7 +259,7 @@ func TestClipColumnsBarsRulesColorsOptsHide(t *testing.T) {
 			ret = []any{x1, x2, uintptr(ctest_sub_49F780(int32(x1), int32(x2)))}
 		case op <= 2:
 			// The draws of the images of the progress bars.
-			ret = ctest_sub_4CB1A0(win.ptr(0), data.addr(0))
+			ret = ctest_sub_4CB1A0(win.ptr(0), (*gui.WindowData)(intPtr(data.addr(0))))
 		case op <= 5:
 			// The draws of the windows of the lists of the rules: the list (of random values, or
 			// none), the entry (of the id 10171, of its words or none, or none), the button (of
@@ -297,7 +297,7 @@ func TestClipColumnsBarsRulesColorsOptsHide(t *testing.T) {
 				rules[i].set32(0, ptrOf(w))
 			}
 			calls = calls[:0]
-			ret = ctest_sub_4CEED0(win.addr(0), data.addr(0))
+			ret = ctest_sub_4CEED0(win.addr(0), (*gui.WindowData)(intPtr(data.addr(0))))
 		case op == 6:
 			// The tables of the colors (of random words before).
 			for off := 0; off < len(colors); off += 4 {

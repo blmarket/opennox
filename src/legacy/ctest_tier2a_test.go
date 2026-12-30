@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -18,24 +21,24 @@ func ctest_sub_425550(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int32) int32 {
 	return sub_425550((*uint8)(a1), (*uint8)(a2), a3)
 }
 
-func ctest_sub_451F90(a1 int32) int32 {
+func ctest_sub_451F90(a1 *soundInstance) int32 {
 	return sub_451F90(a1)
 }
 
-func ctest_sub_452190(a1 int32) {
+func ctest_sub_452190(a1 *soundEvent) {
 	sub_452190(a1)
 }
 
-func ctest_nox_xxx_updateSpellIcons_45DDF0(a1 int32) int32 {
+func ctest_nox_xxx_updateSpellIcons_45DDF0(a1 *quickBar) int32 {
 	return nox_xxx_updateSpellIcons_45DDF0(a1)
 }
 
-func ctest_nox_xxx_updateSpellIconDir_45DE10(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_updateSpellIconDir_45DE10(a1 int32, a2 *quickBar) int32 {
 	return nox_xxx_updateSpellIconDir_45DE10(a1, a2)
 }
 
-func ctest_sub_486AA0(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) int32 {
-	return sub_486AA0((*uint32)(a1), a2, (*uint32)(a3))
+func ctest_sub_486AA0(a1 unsafe.Pointer, a2 int32, a3 *AudioFormat) int32 {
+	return sub_486AA0((*uint32)(a1), a2, a3)
 }
 
 func ctest_sub_487090(a1 unsafe.Pointer) {
@@ -54,23 +57,23 @@ func ctest_sub_49D1C0(a1 unsafe.Pointer, a2 int32, a3 int32) int32 {
 	return sub_49D1C0(a1, a2, a3)
 }
 
-func ctest_nox_xxx_playerObserverFindGoodSlave0_4E6280(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_playerObserverFindGoodSlave0_4E6280((*nox_playerInfo)(a1)))
+func ctest_nox_xxx_playerObserverFindGoodSlave0_4E6280(a1 *nox_playerInfo) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_playerObserverFindGoodSlave0_4E6280(a1))
 }
 
-func ctest_sub_4E7EC0(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_4E7EC0(a1, (*nox_object_t)(a2))
+func ctest_sub_4E7EC0(a1 *server.Object, a2 *nox_object_t) int32 {
+	return sub_4E7EC0(a1, a2)
 }
 
-func ctest_nox_xxx_unitsHaveSameTeam_4EC520(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_unitsHaveSameTeam_4EC520((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_unitsHaveSameTeam_4EC520(a1 *nox_object_t, a2 *nox_object_t) int32 {
+	return nox_xxx_unitsHaveSameTeam_4EC520(a1, a2)
 }
 
-func ctest_nox_xxx_playerCanAttack_4F9C40(a1 unsafe.Pointer) int32 {
-	return nox_xxx_playerCanAttack_4F9C40((*nox_object_t)(a1))
+func ctest_nox_xxx_playerCanAttack_4F9C40(a1 *nox_object_t) int32 {
+	return nox_xxx_playerCanAttack_4F9C40(a1)
 }
 
-func ctest_sub_50A040(a1 int32) int32 {
+func ctest_sub_50A040(a1 *server.Object) int32 {
 	return sub_50A040(a1)
 }
 

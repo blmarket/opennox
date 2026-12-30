@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,22 +13,22 @@ func ctestfn_nox_thing_animate_draw() unsafe.Pointer {
 	return cptr_nox_thing_animate_draw
 }
 
-func ctest_nox_parse_thing_pretty_image(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) bool {
-	return nox_parse_thing_pretty_image((*nox_thing)(a1), (*nox_memfile)(a2), (*int8)(a3))
+func ctest_nox_parse_thing_pretty_image(a1 *nox_thing, a2 *nox_memfile, a3 unsafe.Pointer) bool {
+	return nox_parse_thing_pretty_image(a1, a2, (*int8)(a3))
 }
 
-func ctest_nox_things_static_draw_parse(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) bool {
-	return nox_things_static_draw_parse((*nox_thing)(a1), (*nox_memfile)(a2), (*int8)(a3))
+func ctest_nox_things_static_draw_parse(a1 *nox_thing, a2 *nox_memfile, a3 unsafe.Pointer) bool {
+	return nox_things_static_draw_parse(a1, a2, (*int8)(a3))
 }
 
-func ctest_sub_44BE90(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_44BE90(a1, (*nox_memfile)(a2))
+func ctest_sub_44BE90(a1 *client.AnimationVector, a2 *nox_memfile) int32 {
+	return sub_44BE90(a1, a2)
 }
 
-func ctest_nox_xxx_spriteLoadStaticRandomData_44C000(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return nox_xxx_spriteLoadStaticRandomData_44C000((*int8)(a1), (*nox_memfile)(a2))
+func ctest_nox_xxx_spriteLoadStaticRandomData_44C000(a1 unsafe.Pointer, a2 *nox_memfile) unsafe.Pointer {
+	return nox_xxx_spriteLoadStaticRandomData_44C000((*int8)(a1), a2)
 }
 
-func ctest_nox_things_animate_draw_parse(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) bool {
-	return nox_things_animate_draw_parse((*nox_thing)(a1), (*nox_memfile)(a2), (*int8)(a3))
+func ctest_nox_things_animate_draw_parse(a1 *nox_thing, a2 *nox_memfile, a3 unsafe.Pointer) bool {
+	return nox_things_animate_draw_parse(a1, a2, (*int8)(a3))
 }

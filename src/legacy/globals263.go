@@ -316,14 +316,13 @@ func nox_xxx_collideTrapDoor_4EAB60(a1, a2 int32) {
 		if d := v2.Field20; d != 0 {
 			v2.Field16 = gameFrame() + uint32(d)
 		}
-		nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(v2), p2, p1, 20)
+		nox_xxx_scriptCallByEventBlock_502490((*server.ScriptCallback)(unsafe.Pointer(v2)), (*server.Object)(p2), (*server.Object)(p1), 20)
 		v2.Field24 = 1
 	}
 }
 
-func sub_4EACA0(a1, a2 int32) {
-	p1 := intPtr(a1)
-	v3 := (*int2)(AsObjectP(p1).CollideData)
+func sub_4EACA0(a1 *server.Object, a2 int32) {
+	v3 := (*int2)(a1.CollideData)
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		if int8(byte(AsObjectP(p2).ObjClass)) >= 0 {
@@ -337,13 +336,12 @@ func sub_4EACA0(a1, a2 int32) {
 	}
 }
 
-func nox_xxx_collideTeleportWake_4EAE30(a1, a2 int32) {
-	p1 := intPtr(a1)
-	v2 := (*float32)(AsObjectP(p1).CollideData)
+func nox_xxx_collideTeleportWake_4EAE30(a1 *server.Object, a2 int32) {
+	v2 := (*float32)(a1.CollideData)
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 14) == 0 {
-			v3 := AsObjectP(p1).ObjOwner
+			v3 := a1.ObjOwner
 			if !nox_common_gameFlags_check_40A5C0(4096) || v3 == nil || uint8(v3.ObjClass)&4 != 0 {
 				if uint32(AsObjectP(p2).ObjClass)&0x3001016 != 0 {
 					if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p2), 0) == 0 {
@@ -385,7 +383,7 @@ func nox_xxx_unitInitGold_4F04B0(a1 int32) int32 {
 	return result
 }
 
-func sub_4FB050(a1, a2 int32, a3 *int32) int32 {
+func sub_4FB050(a1 *server.Object, a2 int32, a3 *int32) int32 {
 	result := sub_4FB000(a1, a2)
 	if result != 0 {
 		v4 := float32(float64(nox_xxx_gamedataGetFloat_419D40(internCStr("FieldGuideDamageBonus")))*float64(*a3) + 0.5)
@@ -410,9 +408,8 @@ func sub_4FC960(a1 int32, a2 int8) int32 {
 	return int32(uintptr(unsafe.Pointer(res)))
 }
 
-func sub_4FEA70(a1 int32, a2 *float2) int32 {
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+func sub_4FEA70(a1 *server.Object, a2 *float2) int32 {
+	obj1 := a1
 
 	v2 := float64(float32(a2.field_0)) - float64(obj1.PosVec.X)
 	if v2 < 0.0 {

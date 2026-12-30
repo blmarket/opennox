@@ -6,8 +6,8 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_spellGetPower_4FE7B0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_spellGetPower_4FE7B0(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_spellGetPower_4FE7B0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_spellGetPower_4FE7B0(a1, a2)
 }
 
 func ctest_sub_4536B0(a1 unsafe.Pointer) int32 {

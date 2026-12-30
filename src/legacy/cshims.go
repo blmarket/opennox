@@ -67,74 +67,78 @@ func callObjDamage263(fn unsafe.Pointer, a1, a2, a3, a4, a5 int32) int32 {
 	return int32(ccall.CallIntInt5(fn, int(a1), int(a2), int(a3), int(a4), int(a5)))
 }
 
-func nox_window_call_field_94_int(w, a1, a2, a3 int32) int32 {
-	return int32(nox_window_call_field_94_fnc((*nox_window)(intPtr(w)), int(a1), int(a2), int(a3), internCStr("legacy"), 0))
+func nox_window_call_field_94_int(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
+	return int32(nox_window_call_field_94_fnc(w, int(a1), int(a2), int(a3), internCStr("legacy"), 0))
 }
 
-func nox_window_call_field_94_ptr(w unsafe.Pointer, a1, a2, a3 int32) int32 {
-	return int32(nox_window_call_field_94_fnc((*nox_window)(w), int(a1), int(a2), int(a3), internCStr("legacy"), 0))
+func nox_window_call_field_94_ptr(w *nox_window, a1, a2, a3 int32) int32 {
+	return int32(nox_window_call_field_94_fnc(w, int(a1), int(a2), int(a3), internCStr("legacy"), 0))
 }
 
-func nox_go_window_call_94_277(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_277(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_278(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_278(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_279(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_279(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_280(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_280(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_281(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_281(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_282(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_282(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_283(w, a1, a2, a3 int32) int32 {
+func nox_go_window_call_94_283(w *nox_window, a1 int32, a2 int32, a3 int32) int32 {
 	return nox_window_call_field_94_int(w, a1, a2, a3)
 }
-func nox_go_window_call_94_284(w, a2, a3, a4 int32) int32 {
+func nox_go_window_call_94_284(w *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(w, a2, a3, a4)
 }
-func nox_go_window_call_94_285(w, a2, a3, a4 int32) int32 {
+func nox_go_window_call_94_285(w *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(w, a2, a3, a4)
 }
-func c297_call94(win uint32, msg, a3, a4 int32) int32 {
-	return nox_window_call_field_94_int(int32(win), msg, a3, a4)
+func c297_call94(win *nox_window, msg, a3, a4 int32) int32 {
+	return nox_window_call_field_94_int(win, msg, a3, a4)
 }
-func c297_call93(win unsafe.Pointer, msg, a3, a4 int32) int32 {
-	return int32(nox_window_call_field_93((*nox_window)(win), int(msg), int(a3), int(a4)))
+func c297_call93(win *nox_window, msg, a3, a4 int32) int32 {
+	return int32(nox_window_call_field_93(win, int(msg), int(a3), int(a4)))
 }
-func c298_call94(win unsafe.Pointer, msg, a3, a4 int32) int32 {
+func c298_call94(win *nox_window, msg, a3, a4 int32) int32 {
 	return nox_window_call_field_94_ptr(win, msg, a3, a4)
 }
-func c299_call94(win unsafe.Pointer, msg, a3, a4 int32) int32 {
+func c299_call94(win *nox_window, msg, a3, a4 int32) int32 {
 	return nox_window_call_field_94_ptr(win, msg, a3, a4)
 }
-func c300_call94(win unsafe.Pointer, msg, a3, a4 int32) int32 {
+func c300_call94(win *nox_window, msg, a3, a4 int32) int32 {
 	return nox_window_call_field_94_ptr(win, msg, a3, a4)
 }
-func c301_call94(win unsafe.Pointer, msg, a3, a4 int32) int32 {
+func c301_call94(win *nox_window, msg, a3, a4 int32) int32 {
 	return nox_window_call_field_94_ptr(win, msg, a3, a4)
 }
-func g302_wnd_call_94(win, a2, a3, a4 int32) int32 {
+func g302_wnd_call_94(win *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(win, a2, a3, a4)
 }
-func g308_wnd_call94(wnd, a, b, c int32) int32 { return nox_window_call_field_94_int(wnd, a, b, c) }
-func g311_wnd_call94(wnd, a, b, c int32) int32 { return nox_window_call_field_94_int(wnd, a, b, c) }
-func g312_wnd_call94(w, a2, a3, a4 int32) int32 {
+func g308_wnd_call94(wnd *nox_window, a int32, b int32, c int32) int32 {
+	return nox_window_call_field_94_int(wnd, a, b, c)
+}
+func g311_wnd_call94(wnd *nox_window, a int32, b int32, c int32) int32 {
+	return nox_window_call_field_94_int(wnd, a, b, c)
+}
+func g312_wnd_call94(w *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(w, a2, a3, a4)
 }
-func g313_wnd_call94(w, a2, a3, a4 int32) int32 {
+func g313_wnd_call94(w *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(w, a2, a3, a4)
 }
-func g314_wnd_call94(w, a2, a3, a4 int32) int32 {
+func g314_wnd_call94(w *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(w, a2, a3, a4)
 }
-func g316_wnd_call94(w, a2, a3, a4 int32) int32 {
+func g316_wnd_call94(w *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return nox_window_call_field_94_int(w, a2, a3, a4)
 }
 func g320_call_field_94(win *nox_window, a2 int32, a3, a4 uint32) int32 {
@@ -383,8 +387,8 @@ func xfer_call_obj(fn, obj unsafe.Pointer) int32 {
 func g306_fread(buf unsafe.Pointer, sz uint32) {
 	nox_xxx_fileReadWrite_426AC0_file3_fread_impl((*uint8)(buf), sz, internCStr("globals306.go"), 0)
 }
-func g306_localtime(p unsafe.Pointer) {
-	noxGetLocalTime((*noxSYSTEMTIME)(p))
+func g306_localtime(p *noxSYSTEMTIME) {
+	noxGetLocalTime(p)
 }
 
 func g310_call_v2_u(fn unsafe.Pointer, a int32, b uint32) {
@@ -398,8 +402,8 @@ func g310_call_v5(fn unsafe.Pointer, a, b, c int32, d uint32, e int32) {
 }
 
 func g312_iswspace(c uint16) int32 { return cIswspace(c) }
-func g312_call_fn372(win uint32, a2, a3, a4 int32) {
-	w := (*nox_window)(intPtr(int32(win)))
+func g312_call_fn372(win *nox_window, a2, a3, a4 int32) {
+	w := win
 	if w.field_93 != nil {
 		ccall.CallVoidUPtr4(unsafe.Pointer(w.field_93), uintptr(unsafe.Pointer(w)), uintptr(uint32(a2)), uintptr(uint32(a3)), uintptr(uint32(a4)))
 	}
@@ -415,7 +419,9 @@ func g312_is_readonly() int32 {
 }
 func g312_powf10(a4 int32) float32 { return cPowf10(a4) }
 
-func g313_call_fn372(win uint32, a2, a3, a4 int32) { g312_call_fn372(win, a2, a3, a4) }
+func g313_call_fn372(win *nox_window, a2, a3, a4 int32) {
+	g312_call_fn372(win, a2, a3, a4)
+}
 func g313_fread(p unsafe.Pointer, n uint32) int32 {
 	return int32(nox_xxx_fileReadWrite_426AC0_file3_fread_impl((*uint8)(p), n, internCStr("globals313.go"), 0))
 }
@@ -441,8 +447,8 @@ func g316_print_bad_wav(s *int8) {
 func g318_inform_msg(pl, code int32) {
 	nox_xxx_netInformTextMsg_4DA0F0(pl, 0, &code)
 }
-func g318_call_dmg716(a2, a1, dmg int32) {
-	target := (*nox_object_t)(intPtr(a2))
+func g318_call_dmg716(a2 *nox_object_t, a1 int32, dmg int32) {
+	target := a2
 	ccall.CallVoidUPtr5(unsafe.Pointer(target.func_damage), uintptr(unsafe.Pointer(target)), uintptr(uint32(a1)), uintptr(uint32(a1)), uintptr(uint32(dmg)), 9)
 }
 
@@ -479,14 +485,14 @@ func g327_units_in_circle_trap(pos *float2, r float32, owner int32) {
 func g327_units_in_circle_can(pos *float2, r float32, src int32) {
 	nox_xxx_unitsGetInCircle_517F90(pos, r, cptr_nox_xxx_lightningCanAttackCheck_52FF10, intPtr(src))
 }
-func g327_call_damage(target, src, a3 uint32, dmg, dtype int32) {
-	obj := (*nox_object_t)(intPtr(int32(target)))
+func g327_call_damage(target *nox_object_t, src uint32, a3 uint32, dmg, dtype int32) {
+	obj := target
 	ccall.CallVoidUPtr5(unsafe.Pointer(obj.func_damage), uintptr(unsafe.Pointer(obj)), uintptr(src), uintptr(a3), uintptr(uint32(dmg)), uintptr(uint32(dtype)))
 }
 func g329_units_in_circle_plasma(pos *float2, r float32, src int32) {
 	nox_xxx_unitsGetInCircle_517F90(pos, r, cptr_sub_531920, intPtr(src))
 }
-func g329_call_damage(target, src, a3 uint32, dmg, dtype int32) {
+func g329_call_damage(target *nox_object_t, src uint32, a3 uint32, dmg, dtype int32) {
 	g327_call_damage(target, src, a3, dmg, dtype)
 }
 func g330_units_in_circle_532040(pos *float2, r float32, ud int32) {
@@ -509,8 +515,8 @@ func g331_call_collide(a1, a2 int32, a3 *float2) {
 
 func g332_fn_538510() unsafe.Pointer { return cptr_sub_538510 }
 func g332_fn_5386A0() unsafe.Pointer { return cptr_sub_5386A0 }
-func g332_call_damage(target int32, src, weap, dmg, dtype uint32) {
-	obj := (*nox_object_t)(intPtr(target))
+func g332_call_damage(target *nox_object_t, src, weap, dmg, dtype uint32) {
+	obj := target
 	ccall.CallVoidUPtr5(unsafe.Pointer(obj.func_damage), uintptr(unsafe.Pointer(obj)), uintptr(src), uintptr(weap), uintptr(dmg), uintptr(dtype))
 }
 func g334_fn_53BD10() unsafe.Pointer { return cptr_sub_53BD10 }

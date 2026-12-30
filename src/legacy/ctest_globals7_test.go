@@ -94,8 +94,8 @@ func ctest_nox_xxx_tileCheckImageVari_51D570(a1 int32) int32 {
 	return nox_xxx_tileCheckImageVari_51D570(a1)
 }
 
-func ctest_sub_520E60(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_520E60((*int2)(a1)))
+func ctest_sub_520E60(a1 *int2) unsafe.Pointer {
+	return unsafe.Pointer(sub_520E60(a1))
 }
 
 func ctest_sub_537700() unsafe.Pointer {
@@ -106,8 +106,8 @@ func ctest_nox_xxx_cliWallGet_5042F0(a1 int32, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_cliWallGet_5042F0(a1, a2))
 }
 
-func ctest_sub_50DE60(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_50DE60((*nox_object_t)(a1)))
+func ctest_sub_50DE60(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_50DE60(a1))
 }
 
 func ctest_nox_xxx_monsterDefByTT_517560(a1 int32) unsafe.Pointer {
@@ -134,28 +134,28 @@ func ctest_sub_511E20() int32 {
 	return sub_511E20()
 }
 
-func ctest_sub_511DE0(a1 unsafe.Pointer) int32 {
-	return sub_511DE0((*nox_object_t)(a1))
+func ctest_sub_511DE0(a1 *nox_object_t) int32 {
+	return sub_511DE0(a1)
 }
 
 func ctest_nox_xxx_script_511C50(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_script_511C50(a1))
 }
 
-func ctest_nox_xxx_unitNewAddShadow_4DA9A0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_unitNewAddShadow_4DA9A0((*nox_object_t)(a1)))
+func ctest_nox_xxx_unitNewAddShadow_4DA9A0(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_unitNewAddShadow_4DA9A0(a1))
 }
 
 func ctest_sub_543FB0(a1 unsafe.Pointer) int32 {
 	return sub_543FB0((*int8)(a1))
 }
 
-func ctest_sub_506810(a1 unsafe.Pointer) int32 {
-	return sub_506810((*nox_vote_t)(a1))
+func ctest_sub_506810(a1 *nox_vote_t) int32 {
+	return sub_506810(a1)
 }
 
-func ctest_sub_50E1B0(a1 unsafe.Pointer) int32 {
-	return sub_50E1B0((*nox_spawn_t)(a1))
+func ctest_sub_50E1B0(a1 *nox_spawn_t) int32 {
+	return sub_50E1B0(a1)
 }
 
 func ctest_sub_56F590(a1 int32) unsafe.Pointer {
@@ -166,8 +166,8 @@ func ctest_sub_56FB00(a1 unsafe.Pointer, a2 uint32, a3 int32) int32 {
 	return sub_56FB00((*int32)(a1), a2, a3)
 }
 
-func ctest_sub_56F720(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	sub_56F720((*nox_protection_t)(a1), (*nox_protection_t)(a2))
+func ctest_sub_56F720(a1 *nox_protection_t, a2 *nox_protection_t) {
+	sub_56F720(a1, a2)
 }
 
 func ctest_sub_56F6F0(a1 int32) unsafe.Pointer {
@@ -186,6 +186,6 @@ func ctest_nox_xxx_sentryUpdateList_510FD0(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_sentryUpdateList_510FD0((*uint32)(a1)))
 }
 
-func ctest_nox_xxx_action_4DA9F0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_action_4DA9F0((*nox_object_t)(a1)))
+func ctest_nox_xxx_action_4DA9F0(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_action_4DA9F0(a1))
 }

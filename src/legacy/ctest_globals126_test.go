@@ -10,6 +10,6 @@ import (
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_shopExit_50F4C0(a1 unsafe.Pointer) {
-	nox_xxx_shopExit_50F4C0((*server.TradeSession)(a1))
+func ctest_nox_xxx_shopExit_50F4C0(a1 *server.TradeSession) {
+	nox_xxx_shopExit_50F4C0(a1)
 }

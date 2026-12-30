@@ -75,10 +75,10 @@ func sub_57AE30(a1 *int8) int32 {
 	return 0
 }
 
-func sub_532040(a1, a2 int32) int32 {
+func sub_532040(a1 int32, a2 *server.MonsterUpdateData) int32 {
 	// Marks (at 2487944) the object of the id (at 36) of the monster a2 (at 1200), of 0x8000.
 	p := intPtr(a1)
-	if AsObjectP(p).NetCode == asMonsterUpdate(intPtr(a2)).Field300 && uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 {
+	if AsObjectP(p).NetCode == a2.Field300 && uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 {
 		*memmap.PtrUint32(0x5D4594, 2487944) = 1
 	}
 	return a1

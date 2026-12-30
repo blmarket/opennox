@@ -18,6 +18,6 @@ func ctest_sub_4D71F0() uint32 {
 	return sub_4D71F0()
 }
 
-func ctest_sub_50E7A0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_50E7A0((*server.TradeSession)(a1), AsObjectP(intPtr(a2)))
+func ctest_sub_50E7A0(a1 *server.TradeSession, a2 *server.Object) int32 {
+	return sub_50E7A0(a1, a2)
 }

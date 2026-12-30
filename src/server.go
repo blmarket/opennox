@@ -29,11 +29,11 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/sound"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/netlist"
-	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/internal/nxz"
-	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -544,9 +544,9 @@ func (s *Server) nox_xxx_netUpdate_518EE0(u *server.Object) {
 		p2 = pl.Pos3632().Add(dp)
 		rect = types.RectFromPointsf(p1, p2)
 		s.nox_xxx_secretWallCheckUnits_517F00(rect, func(it unsafe.Pointer) {
-			s.sub_519660(it, u)
+			s.sub_519660((*server.SecretWallData)(it), u)
 		})
-		if legacy.Sub_519710(unsafe.Pointer(ud)) != 0 {
+		if legacy.Sub_519710(ud) != 0 {
 			s.sub_519760(u, rect)
 		}
 		if s.Frame()&8 != 0 {
@@ -596,8 +596,8 @@ func (s *Server) sub_519760(u *server.Object, rect types.Rectf) {
 	}
 }
 
-func (s *Server) sub_519660(it unsafe.Pointer, u *server.Object) {
-	sw := (*server.SecretWallData)(it)
+func (s *Server) sub_519660(it *server.SecretWallData, u *server.Object) {
+	sw := it
 	pl := u.ControllingPlayer()
 	v2 := int32(1 << pl.Index())
 	isSet := (v2 & sw.Players) != 0
@@ -613,10 +613,10 @@ func (s *Server) sub_519660(it unsafe.Pointer, u *server.Object) {
 	if isSet != exp {
 		wl := s.Walls.GetWallAtGrid(image.Pt(int(sw.X), int(sw.Y)))
 		if exp {
-			legacy.Sub_4DF120(wl.C())
+			legacy.Sub_4DF120(wl)
 			sw.Players |= v2
 		} else {
-			legacy.Sub_4DF180(wl.C())
+			legacy.Sub_4DF180(wl)
 			sw.Players &^= v2
 		}
 	}
@@ -925,8 +925,8 @@ func (s *Server) SwitchMap(fname string) {
 	s.nox_xxx_gameSetMapPath_409D70(mname)
 }
 
-func nox_gameModeFromMapPtr(a1 unsafe.Pointer) noxflags.GameFlag {
-	v := (*server.MapInfo)(a1).Flags
+func nox_gameModeFromMapPtr(a1 *server.MapInfo) noxflags.GameFlag {
+	v := a1.Flags
 	if v&0x4 != 0 {
 		return noxflags.GameModeArena
 	}
@@ -980,8 +980,8 @@ func nox_mapToGameFlags(v int) noxflags.GameFlag {
 	return out
 }
 
-func nox_xxx_mapGetTypeMB_4CFFA0(a1 unsafe.Pointer) noxflags.GameFlag {
-	val := int32((*server.MapInfo)(a1).Flags)
+func nox_xxx_mapGetTypeMB_4CFFA0(a1 *server.MapInfo) noxflags.GameFlag {
+	val := int32(a1.Flags)
 	return nox_mapToGameFlags(int(val))
 }
 
@@ -1007,7 +1007,7 @@ func (s *Server) nox_xxx_mapReadSetFlags_4CF990() {
 		}
 		return
 	}
-	mapType := nox_xxx_mapGetTypeMB_4CFFA0(memmap.PtrOff(0x973F18, 2408))
+	mapType := nox_xxx_mapGetTypeMB_4CFFA0((*server.MapInfo)(memmap.PtrOff(0x973F18, 2408)))
 	vv := memmap.Int32(0x973F18, 3800)
 	if vv&1 != 0 {
 		gameLog.Println("setting coop mode")
@@ -1024,7 +1024,7 @@ func (s *Server) nox_xxx_mapReadSetFlags_4CF990() {
 		}
 	} else if vv >= 0 {
 		if noxflags.GameFlag(stt.Field52)&mapType == 0 {
-			stt.Field52 = uint16(nox_gameModeFromMapPtr(memmap.PtrOff(0x973F18, 2408)) | noxflags.GameFlag(stt.Field52)&0xE80F)
+			stt.Field52 = uint16(nox_gameModeFromMapPtr((*server.MapInfo)(memmap.PtrOff(0x973F18, 2408))) | noxflags.GameFlag(stt.Field52)&0xE80F)
 		}
 		if stt.Field52&0x10 == 0 {
 			legacy.Nox_xxx_mapFindCrown_4CFC30()

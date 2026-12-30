@@ -6,16 +6,16 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_xxx_guiKick_48D0A0(a1, a2 int32, a3 *int32, a4 int32) int32 {
+func nox_xxx_guiKick_48D0A0(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
 	if a2 != 16391 {
 		return 0
 	}
-	v4 := nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a3))) - 4311
+	v4 := nox_xxx_wndGetID_46B0A0(a3) - 4311
 	if v4 != 0 {
 		if v4 == 1 {
 			sub_48CAD0()
@@ -138,8 +138,8 @@ func sub_48D410() *uint32 {
 	return (*uint32)(unsafe.Pointer(uintptr(result)))
 }
 
-func sub_48D5A0(a1 int32) *uint32 {
-	p1 := (*sequenceMessage)(intPtr(a1))
+func sub_48D5A0(a1 *sequenceMessage) *uint32 {
+	p1 := a1
 	seq := p1.Seq.value()
 	res := intPtr(sub_48D4F0(uint16(memmap.Uint16(0x5D4594, 1197360)), uint16(seq)))
 	if res == nil {
@@ -159,7 +159,7 @@ func sub_48D5A0(a1 int32) *uint32 {
 			if memmap.Uint16(0x5D4594, 1197360) == seq {
 				dword_5d4594_1197352 = uint32(uintptr(v2))
 			}
-			res = intPtr(sub_425790((*int32)(memmap.PtrOff(0x5D4594, 1197340)), (*uint32)(v2)))
+			res = intPtr(sub_425790((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)), (*uint32)(v2)))
 		}
 	}
 	return (*uint32)(res)
@@ -211,8 +211,8 @@ type textBubblePacket292 struct {
 	Duration  wireUint16
 }
 
-func nox_xxx_createTextBubble_48D880(a1p unsafe.Pointer, a2 *uint16) {
-	pkt := (*textBubblePacket292)(a1p)
+func nox_xxx_createTextBubble_48D880(a1p *textBubblePacket292, a2 *uint16) {
+	pkt := a1p
 	netCode := pkt.NetCode.value()
 	v2 := (*nox_chat_bubble_t)(intPtr(nox_xxx_netCode2ChatBubble_48D850(int32(netCode))))
 	v3 := false
@@ -728,7 +728,7 @@ func sub_4948B0(a1 int32) int32 {
 	return result
 }
 
-func nox_xxx_netCliProcUpdateStream_494A60(a1 *uint8, a2 int32, a3 *uint32) int32 {
+func nox_xxx_netCliProcUpdateStream_494A60(a1 *uint8, a2 int32, a3 *image.Point) int32 {
 	r := clientUpdate{data: (*byte)(unsafe.Pointer(a1))}
 	unit, typ := readUpdateAlias(&r, r.next(), a2, -1)
 	pt := r.point(false)
@@ -748,7 +748,7 @@ func nox_xxx_netCliProcUpdateStream_494A60(a1 *uint8, a2 int32, a3 *uint32) int3
 			nox_xxx_spriteSetFrameMB_45AB80(int32(uintptr(unsafe.Pointer(sprite))), int32(frame))
 		}
 	}
-	*(*image.Point)(unsafe.Pointer(a3)) = pt
+	*a3 = pt
 	nox_xxx_cliUpdateCameraPos_435600(int(pt.X), int(pt.Y))
 	return int32(r.used)
 }
@@ -760,7 +760,7 @@ func readUpdateAlias(r *clientUpdate, alias byte, player, expiry int32) (uint16,
 	}
 	ids := r.point(false)
 	unit, typ := uint16(ids.X), uint16(ids.Y)
-	slot := byte(nox_xxx_cliGenerateAlias_57B9A0(int32(uintptr(unsafe.Pointer(entries))), int32(unit), int32(typ), uint32(gameFrame())))
+	slot := byte(nox_xxx_cliGenerateAlias_57B9A0((*aliasEntGame52)(unsafe.Pointer(entries)), int32(unit), int32(typ), uint32(gameFrame())))
 	if slot != 0xff {
 		sub_57BA10(int32(uintptr(unsafe.Pointer(&entries[slot]))), int16(unit), int16(typ), expiry)
 		pkt := gamenet.EncodeAlias(slot, unit, typ, uint32(expiry))
@@ -769,7 +769,7 @@ func readUpdateAlias(r *clientUpdate, alias byte, player, expiry int32) (uint16,
 	return unit, typ
 }
 
-func nox_xxx_netCliUpdateStream2_494C30(a1 *uint8, a2 int32, a3 *int32) *uint8 {
+func nox_xxx_netCliUpdateStream2_494C30(a1 *uint8, a2 int32, a3 *image.Point) *uint8 {
 	r := clientUpdate{data: (*byte)(unsafe.Pointer(a1))}
 	alias := r.next()
 	absolute := alias == 0
@@ -780,7 +780,7 @@ func nox_xxx_netCliUpdateStream2_494C30(a1 *uint8, a2 int32, a3 *int32) *uint8 {
 		}
 	}
 	unit, typ := readUpdateAlias(&r, alias, a2, int32(gameFrame()+60))
-	pos := (*image.Point)(unsafe.Pointer(a3))
+	pos := a3
 	if absolute {
 		*pos = r.point(true)
 	} else {

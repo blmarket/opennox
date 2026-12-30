@@ -8,6 +8,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of orders of creatures, stamina, the items of shops (and gems), and
@@ -69,7 +70,7 @@ func TestShopsOrders(t *testing.T) {
 			if r.IntN(4) == 0 {
 				a2 = 0
 			}
-			ret = ctest_sub_500CA0(int32(r.IntN(10)), a2)
+			ret = ctest_sub_500CA0(int32(r.IntN(10)), (*server.Object)(intPtr(a2)))
 		case 3:
 			ret = ctest_sub_4FA280(int32([]uint32{0, 1, 2, 3, 4, 1 << 26, 1 << 27, r.Uint32()}[r.IntN(8)]))
 		case 4:
@@ -85,13 +86,13 @@ func TestShopsOrders(t *testing.T) {
 			h, _ := linkList(items, 8, 12)
 			ts := newCmem(t, 64)
 			ts.set32(20, h)
-			v := ctest_nox_xxx_servSendShopItems_50F280(u.addr(0), ts.ptr(0))
+			v := ctest_nox_xxx_servSendShopItems_50F280((*server.Object)(intPtr(u.addr(0))), (*server.TradeSession)(ts.ptr(0)))
 			// (Of the shop, for no items.)
 			ret = selfOr(v, ts.addr(0))
 		case 5:
-			ret = ctest_sub_5105D0(item.addr(0))
+			ret = ctest_sub_5105D0((*server.Object)(intPtr(item.addr(0))))
 		case 6:
-			ret = ctest_sub_510540(item.addr(0))
+			ret = ctest_sub_510540((*server.Object)(intPtr(item.addr(0))))
 		case 7:
 			ret = ctest_sub_51A940(int32(r.Uint32()))
 		case 8:

@@ -6,22 +6,22 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_487030(a1 unsafe.Pointer) {
-	sub_487030((*nox_audio_driver_t)(a1))
+func ctest_sub_487030(a1 *nox_audio_driver_t) {
+	sub_487030(a1)
 }
 
-func ctest_sub_486E00(a1 int32) unsafe.Pointer {
+func ctest_sub_486E00(a1 *audioStream212) unsafe.Pointer {
 	return unsafe.Pointer(sub_486E00(a1))
 }
 
-func ctest_sub_486DB0(a1 int32, a2 unsafe.Pointer, a3 int32) int32 {
+func ctest_sub_486DB0(a1 *audioStream212, a2 unsafe.Pointer, a3 int32) int32 {
 	return sub_486DB0(a1, (*int8)(a2), a3)
 }
 
-func ctest_sub_487910(a1 int32, a2 int32) int32 {
+func ctest_sub_487910(a1 *nox_audio_channel_t, a2 int32) int32 {
 	return sub_487910(a1, a2)
 }
 
-func ctest_sub_487970(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_sub_487970(a1 *nox_audio_channel_t, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_487970(a1, a2))
 }

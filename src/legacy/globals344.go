@@ -40,7 +40,7 @@ func sub_4ED050(a1, a2 int32) {
 		pi := unsafe.Pointer(i)
 		if uint32(AsObjectP(pi).TypeInd) == crownID {
 			v4 := (*crownUpdate344)(AsObjectP(pi).UpdateData)
-			nox_xxx_dropCrown_4ED5E0(a1, int32(i), (*int32)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+			nox_xxx_dropCrown_4ED5E0(a1, int32(i), (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 			v4.Target = uint32(a2)
 		}
 	}
@@ -112,7 +112,7 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *float2) int32 {
 	if uint32(uintptr(unsafe.Pointer(AsObjectP(p2).InvHolder))) != uint32(a1) {
 		return 0
 	}
-	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && nox_xxx_ItemIsDroppable_53EBF0(a2) != 0 && sub_53EC80(a2, 1) != 0 {
+	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && nox_xxx_ItemIsDroppable_53EBF0((*server.Object)(intPtr(a2))) != 0 && sub_53EC80((*server.Object)(intPtr(a2)), 1) != 0 {
 		if uint32(AsObjectP(p1).ObjFlags)&0x8020 == 0 {
 			cs, freeCs := alloc.CString("drop.c:CantDropThat")
 			nox_xxx_netPriMsgToPlayer_4DA2C0(a1p, (*int8)(unsafe.Pointer(cs)), 0)
@@ -136,14 +136,14 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *float2) int32 {
 	}
 	if uint32(AsObjectP(p2).ObjClass)&0x10000000 != 0 {
 		v7 := AsObjectP(p2).UpdateData
-		v8 := int32(sub_4ECBD0(a2))
+		v8 := int32(sub_4ECBD0((*server.Object)(intPtr(a2))))
 		v14 := uint8(AsObjectP(p2).TeamVal.ID)
 		v13, freeV13 := alloc.New(teamNotice{})
 		v13.Unit.set(AsObjectP(p1).NetCode)
 		v13.Team.set(uint32(v8))
 		nox_xxx_netInformTextMsg2_4DA180(7, (*uint8)(unsafe.Pointer(v13)))
 		freeV13()
-		nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
+		nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(intPtr(a2)), 1)
 		(*flagUpdate344)(v7).DropFrame = s.Frame()
 		sub_4E82C0(uint8(v14), 2, int8(v8), 0)
 	}
@@ -182,7 +182,7 @@ func nox_xxx_dropDefault_4ED290(a1p, a2p *nox_object_t, a3 *float2) int32 {
 }
 
 func nox_GlyphDrop_4ED500(a1, a2 int32, a3 *float2) int32 {
-	if nox_xxx_dropTrap_4ED580(a1, a2, a3) == 0 {
+	if nox_xxx_dropTrap_4ED580(a1, (*nox_object_t)(intPtr(a2)), a3) == 0 {
 		return 0
 	}
 	p1 := intPtr(a1)
@@ -203,21 +203,20 @@ func nox_GlyphDrop_4ED500(a1, a2 int32, a3 *float2) int32 {
 	return 1
 }
 
-func nox_xxx_dropTrap_4ED580(a1, a2 int32, a3 *float2) int32 {
+func nox_xxx_dropTrap_4ED580(a1 int32, a2 *nox_object_t, a3 *float2) int32 {
 	p1 := intPtr(a1)
-	p2 := intPtr(a2)
 	if nox_xxx_mapTileAllowTeleport_411A90(a3) != 0 {
 		nox_xxx_aud_501960(925, (*nox_object_t)(p1), 2, int32(AsObjectP(p1).NetCode))
 		return 0
 	}
-	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), a3) == 0 {
+	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), a2, a3) == 0 {
 		return 0
 	}
-	nox_xxx_unitSetOwner_4EC290((*nox_object_t)(p1), (*nox_object_t)(p2))
+	nox_xxx_unitSetOwner_4EC290((*nox_object_t)(p1), a2)
 	return 1
 }
 
-func nox_xxx_dropCrown_4ED5E0(a1, a2 int32, a3 *int32) int32 {
+func nox_xxx_dropCrown_4ED5E0(a1, a2 int32, a3 *float2) int32 {
 	p1 := intPtr(a1)
 	p2 := intPtr(a2)
 	s := GetServer().S()
@@ -239,28 +238,27 @@ func nox_xxx_dropCrown_4ED5E0(a1, a2 int32, a3 *int32) int32 {
 			}
 		}
 	}
-	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), (*float2)(unsafe.Pointer(a3))) == 0 {
+	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), a3) == 0 {
 		return 0
 	}
 	nox_xxx_unitClearOwner_4EC300((*nox_object_t)(p2))
 	nox_xxx_spellBuffOff_4FF5B0((*nox_object_t)(p1), 30)
 	v11, freeV11 := alloc.New(teamNotice{})
 	v11.Unit.set(AsObjectP(p1).NetCode)
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p1).TeamVal) != 0 {
 		v11.Team.set(uint32(uint8(AsObjectP(p1).TeamVal.ID)))
 	} else {
 		v11.Team.set(0)
 	}
 	nox_xxx_netInformTextMsg2_4DA180(11, (*uint8)(unsafe.Pointer(v11)))
 	freeV11()
-	nox_xxx_netMarkMinimapForAll_4174B0(a2, 1)
+	nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(intPtr(a2)), 1)
 	return 1
 }
 
-func nox_xxx_dropTreasure_4ED710(a1, a2 int32, a3 *int32) int32 {
+func nox_xxx_dropTreasure_4ED710(a1 int32, a2 *nox_object_t, a3 *float2) int32 {
 	p1 := intPtr(a1)
-	p2 := intPtr(a2)
-	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), (*float2)(unsafe.Pointer(a3))) == 0 {
+	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), a2, a3) == 0 {
 		return 0
 	}
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && noxflags.HasGame(64) {
@@ -332,12 +330,12 @@ func nox_xxx_drop_4ED810(a1, a2 int32, a3 *float32) int32 {
 	return 0
 }
 
-func nox_xxx_invForceDropItem_4ED930(a1 int32, a2 *uint32) int32 {
+func nox_xxx_invForceDropItem_4ED930(a1 int32, a2 *nox_object_t) int32 {
 	p1 := intPtr(a1)
 	v3, freeV3 := alloc.New(float2{})
 	defer freeV3()
 	sub_4ED970(50.0, (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), v3)
-	return nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(a2)), v3)
+	return nox_xxx_drop_4ED790((*nox_object_t)(p1), a2, v3)
 }
 
 func sub_4ED970(a1 float32, a2, a3 *float2) *float2 {
@@ -369,7 +367,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *uint32) *uint32 {
 	a1i := int32(uintptr(p1))
 	v12 := float32(0.0)
 	for v3 := uintptr(unsafe.Pointer(AsObjectP(p1).InvFirstItem)); v3 != 0; v3 = uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v3)).InvNextItem)) {
-		if nox_xxx_unitDropCheckSome_4EDCD0(a1i, int32(v3)) != 0 && float64(AsObjectP(unsafe.Pointer(v3)).Shape.Circle.R) > float64(v12) {
+		if nox_xxx_unitDropCheckSome_4EDCD0((*server.Object)(intPtr(a1i)), (*server.Object)(intPtr(int32(v3)))) != 0 && float64(AsObjectP(unsafe.Pointer(v3)).Shape.Circle.R) > float64(v12) {
 			v12 = AsObjectP(unsafe.Pointer(v3)).Shape.Circle.R
 		}
 	}
@@ -395,7 +393,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *uint32) *uint32 {
 	for {
 		v19 := uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v23)).InvNextItem))
 		v8 := false
-		if nox_xxx_unitDropCheckSome_4EDCD0(a1i, int32(v23)) == 0 {
+		if nox_xxx_unitDropCheckSome_4EDCD0((*server.Object)(intPtr(a1i)), (*server.Object)(intPtr(int32(v23)))) == 0 {
 			v8 = true
 		} else {
 			v17 := false
@@ -467,7 +465,7 @@ func nox_xxx_dropAllItems_4EDA40(a1 *uint32) *uint32 {
 	}
 	for v10 := v23; v10 != 0; {
 		v11 := uintptr(unsafe.Pointer(AsObjectP(unsafe.Pointer(v10)).InvNextItem))
-		chk := nox_xxx_unitDropCheckSome_4EDCD0(a1i, int32(v10))
+		chk := nox_xxx_unitDropCheckSome_4EDCD0((*server.Object)(intPtr(a1i)), (*server.Object)(intPtr(int32(v10))))
 		res = uintptr(chk)
 		if chk != 0 {
 			res = uintptr(nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(v10)), (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec))))
@@ -477,26 +475,23 @@ func nox_xxx_dropAllItems_4EDA40(a1 *uint32) *uint32 {
 	return (*uint32)(unsafe.Pointer(res)) //pointeraudit:ignore The C result may carry either an inventory pointer or a numeric drop result.
 }
 
-func sub_4EDDE0(a1 int32, a2 *uint32, a3 *int32) int32 {
-	p1 := intPtr(a1)
-	p2 := unsafe.Pointer(a2)
-	if nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), (*float2)(unsafe.Pointer(a3))) == 0 {
+func sub_4EDDE0(a1 *nox_object_t, a2 *nox_object_t, a3 *float2) int32 {
+	if nox_xxx_dropDefault_4ED290(a1, a2, a3) == 0 {
 		return 0
 	}
-	nox_xxx_aud_501960(833, (*nox_object_t)(p2), 0, 0)
+	nox_xxx_aud_501960(833, a2, 0, 0)
 	if !noxflags.HasGame(2048) && !noxflags.HasGame(4096) {
-		nox_xxx_unitSetDecayTime_511660((*nox_object_t)(p2), int32(25*GetServer().S().TickRate()))
+		nox_xxx_unitSetDecayTime_511660(a2, int32(25*GetServer().S().TickRate()))
 	}
 	return 1
 }
 
-func nox_xxx_dropFood_4EDE50(a1, a2 int32, a3 *int32) int32 {
-	if a1 == 0 || a2 == 0 || a3 == nil {
+func nox_xxx_dropFood_4EDE50(a1 *nox_object_t, a2 int32, a3 *float2) int32 {
+	if a1 == nil || a2 == 0 || a3 == nil {
 		return 0
 	}
-	p1 := intPtr(a1)
 	p2 := intPtr(a2)
-	v3 := nox_xxx_dropDefault_4ED290((*nox_object_t)(p1), (*nox_object_t)(p2), (*float2)(unsafe.Pointer(a3)))
+	v3 := nox_xxx_dropDefault_4ED290(a1, (*nox_object_t)(p2), a3)
 	if v3 != 0 {
 		if !noxflags.HasGame(2048) {
 			nox_xxx_unitSetDecayTime_511660((*nox_object_t)(p2), int32(25*GetServer().S().TickRate()))
@@ -505,7 +500,7 @@ func nox_xxx_dropFood_4EDE50(a1, a2 int32, a3 *int32) int32 {
 		if memmap.Uint16(0x587000, 205710) != 0 {
 			for {
 				if uint32(AsObjectP(p2).ObjSubClass)&memmap.Uint32(0x587000, off) != 0 || AsObjectP(p2).Material&memmap.Uint16(0x587000, off+4) != 0 {
-					nox_xxx_aud_501960(int32(memmap.Uint16(0x587000, off+6)), (*nox_object_t)(p1), 0, 0)
+					nox_xxx_aud_501960(int32(memmap.Uint16(0x587000, off+6)), a1, 0, 0)
 					break
 				}
 				off += 8

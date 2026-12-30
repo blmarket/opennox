@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -37,11 +38,11 @@ func sub_4A7A60(a1 int32) int32 {
 	return a1
 }
 
-func nox_xxx_spriteScanForShield_4B81E0(a1, a2 int32) {
+func nox_xxx_spriteScanForShield_4B81E0(a1 *client.Drawable, a2 int32) {
 	// Sets dword_5d4594_1313788 if the drawable a1 is of a type of the 9 at 0x5D4594+1313748 and
 	// has the value at a2.
 	types := memmap.PtrT[[9]uint32](0x5D4594, 1313748)
-	d := AsDrawableP(intPtr(a1))
+	d := a1
 	for _, typ := range types {
 		if d.TypeIDVal == typ && d.UnionEffect().Field_108 == *(*uint32)(intPtr(a2)) {
 			dword_5d4594_1313788 = 1

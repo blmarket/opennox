@@ -43,9 +43,8 @@ func sub_4D3E30(a1, a2 *float2) int32 {
 	return 1
 }
 
-func sub_4D81A0(a1 int32) {
-	p := intPtr(a1)
-	obj := AsObjectP(p)
+func sub_4D81A0(a1 *server.Object) {
+	obj := a1
 	if byte(obj.ObjClass)&4 != 0 {
 		v1 := float64(obj.Experience)
 		pi := (*server.PlayerUpdateData)(obj.UpdateData).Player
@@ -74,82 +73,79 @@ func nox_xxx_earthquakeSend_4D9110(a1 *float32, a2 int32) int32 {
 func nox_xxx_netSendSimpleObject2_4DF360(a1 int32, a2p *nox_object_t) int32 {
 	p := unsafe.Pointer(a2p)
 	obj := AsObjectP(p)
-	code := unitCode(p)
+	code := unitCode((*nox_object_t)(p))
 	typ := obj.TypeInd
 	x := uint16(nox_float2int(float32(obj.PosVec.X)))
 	y := uint16(nox_float2int(float32(obj.PosVec.Y)))
 	return netSend(a1, pkt([]byte{47}, code, typ, x, y), 1, true)
 }
 
-func nox_xxx_effectSpeedEngage_4DFC30(a1, a2 int32) {
+func nox_xxx_effectSpeedEngage_4DFC30(a1 *server.ModifierEff, a2 int32) {
 	if a2 == 0 {
 		return
 	}
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
 	if byte(obj2.ObjClass)&4 != 0 {
-		p1 := intPtr(a1)
 		ud := obj2.UpdateData
 		obj2.Field110 |= 0x10
-		spd := (*server.ModifierEff)(p1).EngageFloat120 + obj2.SpeedBonus
+		spd := a1.EngageFloat120 + obj2.SpeedBonus
 		obj2.SpeedBonus = spd
-		nox_xxx_netReportStatsSpeed_4D9360(int32((*server.PlayerUpdateData)(ud).Player.Index()), (*uint32)(p2), 0, int32(int32(math.Float32bits(spd))))
+		nox_xxx_netReportStatsSpeed_4D9360(int32((*server.PlayerUpdateData)(ud).Player.Index()), (*nox_object_t)(p2), 0, int32(int32(math.Float32bits(spd))))
 		nox_xxx_aud_501960(59, (*nox_object_t)(p2), 0, 0)
 	}
 }
 
-func nox_xxx_effectSpeedDisengage_4DFCA0(a1, a2 int32) {
+func nox_xxx_effectSpeedDisengage_4DFCA0(a1 *server.ModifierEff, a2 int32) {
 	if a2 == 0 {
 		return
 	}
 	p2 := intPtr(a2)
 	obj2 := AsObjectP(p2)
 	if byte(obj2.ObjClass)&4 != 0 {
-		if nox_xxx_enchantItemTestInventory_4DFBB0(a2, 16) == 0 {
+		if nox_xxx_enchantItemTestInventory_4DFBB0((*server.Object)(intPtr(a2)), 16) == 0 {
 			obj2.Field110 &^= 0x10
 		}
-		p1 := intPtr(a1)
 		ud := obj2.UpdateData
-		spd := obj2.SpeedBonus - (*server.ModifierEff)(p1).EngageFloat120
+		spd := obj2.SpeedBonus - a1.EngageFloat120
 		obj2.SpeedBonus = spd
-		nox_xxx_netReportStatsSpeed_4D9360(int32((*server.PlayerUpdateData)(ud).Player.Index()), (*uint32)(p2), 0, int32(int32(math.Float32bits(spd))))
+		nox_xxx_netReportStatsSpeed_4D9360(int32((*server.PlayerUpdateData)(ud).Player.Index()), (*nox_object_t)(p2), 0, int32(int32(math.Float32bits(spd))))
 		nox_xxx_aud_501960(60, (*nox_object_t)(p2), 0, 0)
 	}
 }
 
-func sub_4E0370(a1, a2, a3, a4, a5 int32, a6 *float32) *float32 {
-	*a6 = float32((*server.ModifierEff)(intPtr(a1)).Defend76.Valf) * *a6
+func sub_4E0370(a1 *server.ModifierEff, a2 int32, a3 int32, a4 int32, a5 int32, a6 *float32) *float32 {
+	*a6 = float32(a1.Defend76.Valf) * *a6
 	return a6
 }
 
-func sub_4E0380(a1, a2, a3, a4, a5 int32, a6 *float32) *float32 {
-	f := (*server.ModifierEff)(intPtr(a1)).Defend76.Valf
+func sub_4E0380(a1 *server.ModifierEff, a2 int32, a3 int32, a4 int32, a5 int32, a6 *float32) *float32 {
+	f := a1.Defend76.Valf
 	*a6 = float32(float32((1.0 - float64(f) + 1.0) * float64(*a6)))
 	return a6
 }
 
-func nox_xxx_effectDamageMultiplier_4E04C0(a1, a2, a3, a4 int32, a5 *float32) *float32 {
-	*a5 = float32((*server.ModifierEff)(intPtr(a1)).Attack40.Valf) * *a5
+func nox_xxx_effectDamageMultiplier_4E04C0(a1 *server.ModifierEff, a2 int32, a3 int32, a4 int32, a5 *float32) *float32 {
+	*a5 = float32(a1.Attack40.Valf) * *a5
 	return a5
 }
 
-func nox_xxx_recoilEffect_4E0640(a1, a2, a3, a4 int32) {
-	if a2 != 0 && a4 != 0 {
-		nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&AsObjectP(intPtr(a2)).PosVec)), (*nox_object_t)(intPtr(a4)), float32((*server.ModifierEff)(intPtr(a1)).AttackPreHit52.Valf))
+func nox_xxx_recoilEffect_4E0640(a1 *server.ModifierEff, a2 *server.Object, a3 int32, a4 *nox_object_t) {
+	if a2 != nil && a4 != nil {
+		nox_xxx_objectApplyForce_52DF80((*float32)(unsafe.Pointer(&a2.PosVec)), a4, float32(a1.AttackPreHit52.Valf))
 	}
 }
 
-func nox_xxx_effectProjectileSpeed_4E09B0(a1, a2, a3, a4, a5 int32) int32 {
+func nox_xxx_effectProjectileSpeed_4E09B0(a1 *server.ModifierEff, a2 int32, a3 int32, a4 int32, a5 int32) int32 {
 	p5 := intPtr(a5)
-	AsObjectP(p5).SpeedCur = (*server.ModifierEff)(intPtr(a1)).Attack40.Valf * AsObjectP(p5).SpeedCur
+	AsObjectP(p5).SpeedCur = a1.Attack40.Valf * AsObjectP(p5).SpeedCur
 	return a5
 }
 
-func nox_xxx_projectileReflect_4E0A70(a1, a2 int32) int32 {
+func nox_xxx_projectileReflect_4E0A70(a1 int32, a2 *server.Object) int32 {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	p2 := intPtr(a2)
-	obj2 := AsObjectP(p2)
+	obj2 := a2
 	v3 := float64(obj1.PosVec.X - obj2.PosVec.X)
 	v4 := float64(obj1.PosVec.Y - obj2.PosVec.Y)
 	v5 := int16(uint16(obj1.Direction1) + 128)
@@ -243,12 +239,11 @@ func nox_xxx_equipDamage_4E16D0(a1, a2, a3, a4 int32, a5 float32, a6 int32) {
 	}
 }
 
-func nox_xxx_playerDecrementHPMana_4E20F0(a1, a2 int32, a3 float32) {
-	if a1 == 0 || a2 == 0 {
+func nox_xxx_playerDecrementHPMana_4E20F0(a1 *server.Object, a2 int32, a3 float32) {
+	if a1 == nil || a2 == 0 {
 		return
 	}
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+	obj1 := a1
 	p2 := intPtr(a2)
 	f3 := float32(a3)
 	var fraction *uint32
@@ -310,9 +305,8 @@ func nox_xxx_objectUnkUpdateCoords_4E7290(a1p *nox_object_t) int32 {
 	return int32(uintptr(p))
 }
 
-func sub_4EE2A0(a1 int32) float64 {
-	p := intPtr(a1)
-	sh := &AsObjectP(p).Shape
+func sub_4EE2A0(a1 *server.Object) float64 {
+	sh := &a1.Shape
 	v1 := sh.Kind
 	if v1 == 2 {
 		return float64(sh.Circle.R)
@@ -328,11 +322,11 @@ func sub_4EE2A0(a1 int32) float64 {
 	return float64(float64(w) * 0.5)
 }
 
-func nox_xxx_calcBoltDamage_4EF1E0(a1, a2 int32) float64 {
+func nox_xxx_calcBoltDamage_4EF1E0(a1 int32, a2 *server.Modifier) float64 {
 	if memmap.Uint32(0x5D4594, 1568264) == 0 {
 		*memmap.PtrUint32(0x5D4594, 1568264) = objectTypeIndByIDC(internCStr("ArcherBolt"))
 	}
-	mod := (*server.Modifier)(intPtr(a2))
+	mod := a2
 	delta := float64(int(a1)-int(mod.ReqStrength60)) * float64(mod.DamageCoeffOrArmor64)
 	if !nox_common_gameFlags_check_40A5C0(2048) || mod.TypeInd != memmap.Uint32(0x5D4594, 1568264) {
 		return float64(delta + float64(mod.DamageMin72))

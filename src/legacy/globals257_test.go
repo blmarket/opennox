@@ -10,6 +10,7 @@ import (
 
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 // Unit tests of C functions of the orients of the objects of the generation of the maps, the
@@ -88,7 +89,7 @@ func TestMapgenOrientsDecorsFreesSpawnsCollides(t *testing.T) {
 				a1.set32(124, r.Uint32())
 			}
 			a2 := int32([]uint32{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xFFFFFFFF, r.Uint32()}[r.IntN(12)])
-			out := []any{ctest_nox_xxx_mapGenOrientObj_527C60(addrOf(a1), a2)}
+			out := []any{ctest_nox_xxx_mapGenOrientObj_527C60((*server.Object)(intPtr(addrOf(a1))), a2)}
 			if a1 != nil {
 				out = append(out, ud.clone(), a1.u32(120), a1.u32(124))
 			}
@@ -126,7 +127,7 @@ func TestMapgenOrientsDecorsFreesSpawnsCollides(t *testing.T) {
 				mg.set32(l.off, h)
 				cnts = append(cnts, len(items))
 			}
-			p := ctest_sub_520D50(mg.ptr(0))
+			p := ctest_sub_520D50((*mapgen.Theme)(mg.ptr(0)))
 			ret = []any{cnts, p != nil}
 		case 2:
 			// The ids (of none, to find, of the types or of others), and the types found or not.
@@ -310,7 +311,7 @@ func TestMapgenOrientsDecorsFreesSpawnsCollides(t *testing.T) {
 				return []int{0, 1, 0x3FFF, 0x7FFE, 0x7FFF, 0x7FFF, r.IntN(0x8000)}[r.IntN(7)]
 			}
 			mems := append(testMems{a2}, decors...)
-			p := ctest_sub_524090(room.ptr(0), a2.ptr(0))
+			p := ctest_sub_524090((*nox_mapgen_room_t)(room.ptr(0)), (*mapgen.DecorGroup)(a2.ptr(0)))
 			tp.rand = func() int { return 0 }
 			out := []any{mems.ref(uint32(uintptr(p))), ncalls, mems.ref(a2.u32(0))}
 			for k := 1; k < 8; k++ {

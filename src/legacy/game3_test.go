@@ -3,6 +3,8 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -39,7 +41,7 @@ func TestSub4A4800(t *testing.T) {
 		m.setPtr(24, ents)
 		m.set16(44, uint16(r.IntN(8)-1))
 		m.set16(54, uint16(r.IntN(24)-6))
-		res = append(res, ctest_sub_4A4800(m.addr(0)))
+		res = append(res, ctest_sub_4A4800((*gui.ScrollListBoxData)(intPtr(m.addr(0)))))
 	}
 	require.Equal(t, "6af34a40662ede87ead671e93c984f3f4731fdde", hashResults(res))
 }
@@ -78,7 +80,7 @@ func TestGameEx(t *testing.T) {
 	obj, _, pl := newTestPlayerUnit(t)
 	for _, v := range []uint8{0, 1, 2, 0xFF} {
 		pl.set8(2251, v)
-		require.Equal(t, int8(v), ctest_getPlayerClassFromObjPtr(obj.addr(0)))
+		require.Equal(t, int8(v), ctest_getPlayerClassFromObjPtr((*server.Object)(intPtr(obj.addr(0)))))
 	}
 	var res []int32
 	for a1 := int32(-31); a1 <= 40; a1++ {

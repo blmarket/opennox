@@ -18,10 +18,10 @@ func ctest_sub_46FF70(a1 int32) int8 {
 	return sub_46FF70(a1)
 }
 
-func ctest_sub_495B50(a1 unsafe.Pointer) {
+func ctest_sub_495B50(a1 *effectNode169) {
 	sub_495B50(a1)
 }
 
-func ctest_nox_xxx_unitHasCollideOrUpdateFn_537610(a1 unsafe.Pointer) int8 {
-	return nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(a1))
+func ctest_nox_xxx_unitHasCollideOrUpdateFn_537610(a1 *nox_object_t) int8 {
+	return nox_xxx_unitHasCollideOrUpdateFn_537610(a1)
 }

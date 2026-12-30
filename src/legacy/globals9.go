@@ -69,10 +69,10 @@ func sub_41F800(a1 *int8) int32 {
 	return 0
 }
 
-func nox_xxx_spellBoxPointToWnd_45DE60(a1, a2, a3 int32) int32 {
+func nox_xxx_spellBoxPointToWnd_45DE60(a1 *quickBar, a2 int32, a3 int32) int32 {
 	// The button (of 5, at 212) of the spell box at the point.
 	for i := 0; ; i++ {
-		if nox_xxx_wndPointInWnd_46AAB0((*uint32)(u32Ptr((*quickBar)(intPtr(a1)).Buttons[i])), a2, a3) {
+		if nox_xxx_wndPointInWnd_46AAB0((*uint32)(u32Ptr(a1.Buttons[i])), a2, a3) {
 			return int32(i)
 		}
 		if i+1 >= 5 {
@@ -130,9 +130,9 @@ func sub_487360(a1 int32, a2 **int32, a3 *int32) *int32 {
 	return a3
 }
 
-func nox_xxx_wndScrollBoxDraw_4B5620(a1 *uint32, a2 int32) int32 {
+func nox_xxx_wndScrollBoxDraw_4B5620(a1 *nox_window, a2 int32) int32 {
 	var px, py uint32
-	nox_client_wndGetPosition_46AA60((*nox_window)(unsafe.Pointer(a1)), &px, &py)
+	nox_client_wndGetPosition_46AA60(a1, &px, &py)
 	return 1
 }
 
@@ -203,10 +203,10 @@ func sub_5375A0(a1 int32) {
 	obj.Field116 &^= 1
 }
 
-func sub_548860(a1 int32, a2 int16) {
+func sub_548860(a1 *server.Object, a2 int16) {
 	// Turns the monster by a2, modulo 256. (The C code also adds 256 while the direction is below
 	// 0, but it is unsigned.)
-	ud := AsObjectP(intPtr(a1)).UpdateData
+	ud := a1.UpdateData
 	d := (*server.DoorUpdateData)(ud)
 	v := d.Direction + uint16(a2)
 	for v >= 256 {

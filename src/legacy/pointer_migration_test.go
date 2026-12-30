@@ -168,24 +168,24 @@ func TestModifierHelpers(t *testing.T) {
 	if g336HasAnyMod(nil) {
 		t.Fatal("g336HasAnyMod(nil) = true")
 	}
-	if g336HasAnyMod(unsafe.Pointer(&initData)) {
+	if g336HasAnyMod(&initData) {
 		t.Fatal("g336HasAnyMod(empty) = true")
 	}
 
 	var item server.Object
 	item.ObjClass = object.Class(0x1000000)
 	item.InitData = unsafe.Pointer(&initData)
-	got, has := itemMods(unsafe.Pointer(&item))
+	got, has := itemMods((*server.Object)(unsafe.Pointer(&item)))
 	if has || !bytes.Equal(got, []byte{0xFF, 0xFF, 0xFF, 0xFF}) {
 		t.Fatalf("empty itemMods=(%x, %v)", got, has)
 	}
 
 	initData.Modifiers[0] = &m0
 	initData.Modifiers[2] = &m2
-	if !g336HasAnyMod(unsafe.Pointer(&initData)) {
+	if !g336HasAnyMod(&initData) {
 		t.Fatal("g336HasAnyMod(populated) = false")
 	}
-	got, has = itemMods(unsafe.Pointer(&item))
+	got, has = itemMods((*server.Object)(unsafe.Pointer(&item)))
 	if !has || !bytes.Equal(got, []byte{7, 0xFF, 42, 0xFF}) {
 		t.Fatalf("itemMods=(%x, %v) want [07 ff 2a ff], true", got, has)
 	}
@@ -200,11 +200,11 @@ func TestModifierHelpers(t *testing.T) {
 	var holder server.Object
 	holder.NetCode = 0x123
 	item.InvHolder = &holder
-	if code := holderCode(unsafe.Pointer(&item)); code != 0x123 {
+	if code := holderCode((*server.Object)(unsafe.Pointer(&item))); code != 0x123 {
 		t.Fatalf("holderCode(non-player)=0x%x want 0x123", code)
 	}
 	holder.ObjClass = object.Class(4)
-	if code := holderCode(unsafe.Pointer(&item)); code != 0x8123 {
+	if code := holderCode((*server.Object)(unsafe.Pointer(&item))); code != 0x8123 {
 		t.Fatalf("holderCode(player)=0x%x want 0x8123", code)
 	}
 }
@@ -232,13 +232,13 @@ func TestJournalMsgAndBitStream(t *testing.T) {
 	}
 	var buf [3]byte
 	buf[1] = 0xFF // ensure writer clears next byte on rollover
-	bitWriterInit(unsafe.Pointer(&st), unsafe.Pointer(&buf[0]), 1)
+	bitWriterInit(&st, unsafe.Pointer(&buf[0]), 1)
 	bits := []int8{0, 1, 1, 0, 1, 0, 1, 1, 0, 1}
 	for _, b := range bits {
 		bitWrite(unsafe.Pointer(&st), b)
 	}
 	var rst bitStream
-	first := bitReaderInit(unsafe.Pointer(&rst), unsafe.Pointer(&buf[0]))
+	first := bitReaderInit(&rst, unsafe.Pointer(&buf[0]))
 	if first != 1 {
 		t.Fatalf("bitReaderInit=%d want 1", first)
 	}

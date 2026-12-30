@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -17,7 +18,7 @@ func sub_478F80() int32 {
 	// its globals (of its flag at 1098628 to 1, the others to 0). Of 0.
 	sub_478F10()
 	sub_44D8F0()
-	nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1098576))
+	nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1098576)))))
 	dword_5d4594_1098576 = 0
 	dword_5d4594_1098624 = 0
 	dword_5d4594_1098628 = 1
@@ -96,7 +97,7 @@ func sub_4B7EE0(a1 int16) {
 	if dr == nil {
 		return
 	}
-	for AsDrawableP(unsafe.Pointer(dr)).TypeIDVal != memmap.Uint32(0x5D4594, 1313744) || int32(drawableEffectWords(unsafe.Pointer(dr))[3]) != int32(a1) {
+	for AsDrawableP(unsafe.Pointer(dr)).TypeIDVal != memmap.Uint32(0x5D4594, 1313744) || int32(drawableEffectWords((*client.Drawable)(unsafe.Pointer(dr)))[3]) != int32(a1) {
 		dr = nox_drawable_next_45A070(dr)
 		if dr == nil {
 			return
@@ -109,7 +110,7 @@ func sub_4B7EE0(a1 int16) {
 	nox_xxx_spriteDeleteStatic_45A4E0_drawable(dr)
 }
 
-func sub_4BA8B0(a1, a2, a3 *int32) int8 {
+func sub_4BA8B0(a1 *int2, a2 *int2, a3 *int32) int8 {
 	// Stores the point a1 of the plasma (in the table of 3 rows of 30 points of 28 bytes at
 	// 1313884, of the row *a3 and the index dword_5d4594_1316412, which it increments) and the
 	// point a2 (at the next point). Then of the bit 4 of the frame, of 5 chances of 11, spawns an
@@ -117,7 +118,7 @@ func sub_4BA8B0(a1, a2, a3 *int32) int8 {
 	// at a2 on the screen (of the viewport). It is the low byte of the frame (of no bit 4), else
 	// the random number (of 0 to 5), else 0 (of the bolt).
 	const file = "C:\\NoxPost\\src\\client\\Draw\\Plasma.c"
-	pt1, pt2 := (*int2)(unsafe.Pointer(a1)), (*int2)(unsafe.Pointer(a2))
+	pt1, pt2 := a1, a2
 	v3 := int32(*a3)
 	vp := unsafe.Pointer(nox_draw_getViewport_437250())
 	cachedSpriteType(1316416, "CyanSpark")

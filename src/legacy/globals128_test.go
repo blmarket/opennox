@@ -3,6 +3,8 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -55,7 +57,7 @@ func TestClientUsesReports(t *testing.T) {
 		case 0:
 			ret = ctest_sub_4D90E0(int32(r.IntN(32)), int8(r.Uint32()))
 		case 1:
-			ctest_nox_xxx_clientUse_465C70(a1)
+			ctest_nox_xxx_clientUse_465C70((*client.Drawable)(intPtr(a1)))
 		case 2:
 			// (Of the player of the client, of its flags at 3680, or none.)
 			pi := newCmem(t, 3684)
@@ -68,7 +70,7 @@ func TestClientUsesReports(t *testing.T) {
 			if a1 == 0 {
 				p = nil
 			}
-			ctest_nox_xxx_clientCollideOrUse_42E810(p)
+			ctest_nox_xxx_clientCollideOrUse_42E810((*nox_drawable)(p))
 		case 3:
 			shown.set32(0, uint32(r.IntN(2)))
 			mode.set32(0, []uint32{0, 6, 6, 5, 7}[r.IntN(5)])
@@ -82,7 +84,7 @@ func TestClientUsesReports(t *testing.T) {
 			pos := newCmem(t, 8)
 			pos.set32(0, r.Uint32())
 			pos.set32(4, r.Uint32())
-			ret = ctest_nox_xxx_clientDrop_465BE0(pos.ptr(0))
+			ret = ctest_nox_xxx_clientDrop_465BE0((*int2)(pos.ptr(0)))
 		case 5:
 			// The NPC (of its net code at 36, the flag at 540, its colors at 2076 of its data, and its
 			// inventory at 504, of the nexts at 496, of items of the flag 0x100).
@@ -102,7 +104,7 @@ func TestClientUsesReports(t *testing.T) {
 			}
 			h, _ := linkList(inv, 496, -1)
 			npc.set32(504, h)
-			ret = append(inv, npc).ref(uint32(uintptr(ctest_nox_xxx_netSendReportNPC_4D93A0(int32([]uint32{0, 1, 31, 255}[r.IntN(4)]), npc.addr(0)))))
+			ret = append(inv, npc).ref(uint32(uintptr(ctest_nox_xxx_netSendReportNPC_4D93A0(int32([]uint32{0, 1, 31, 255}[r.IntN(4)]), (*server.Object)(intPtr(npc.addr(0)))))))
 		default:
 			buf := newCmem(t, 12)
 			for i := range buf {

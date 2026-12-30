@@ -15,6 +15,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 type testClient277 struct {
@@ -117,7 +118,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.setf32(92, 20.0)
 		// All 6 color bytes 0 -> early return 1, no draw calls
 		calls = nil
-		r1 := ctest_nox_thing_pressure_plate_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_pressure_plate_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r1)
 		require.Empty(t, calls)
 		// Non-zero color bytes -> 2 passes * 4 lines = 8 lines
@@ -127,7 +128,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set8(435, 40)
 		dr.set8(436, 50)
 		dr.set8(437, 60)
-		r2 := ctest_nox_thing_pressure_plate_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_pressure_plate_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r2)
 		res = append(res, "plate", r1, r2, len(calls), calls)
 	}
@@ -156,12 +157,12 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set32(324, 310)
 		dr.set32(328, 410)
 		calls = nil
-		r1 := ctest_nox_thing_undead_killer_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_undead_killer_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r1)
 		// Far distance so v10 < 0 -> clamped to 1
 		dr.set32(324, 3000)
 		dr.set32(328, 4000)
-		r2 := ctest_nox_thing_undead_killer_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_undead_killer_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r2)
 		res = append(res, "uded", r1, r2, len(calls))
 	}
@@ -181,7 +182,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set16(441, 200)
 		dr.set16(443, 300)
 		calls = nil
-		r1 := ctest_nox_thing_harpoon_rope_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_harpoon_rope_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r1)
 		c1 := *memmap.PtrUint32(0x5D4594, 1312492)
 		c2 := *memmap.PtrUint32(0x5D4594, 1312496)
@@ -189,7 +190,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set8(432, 1)
 		dr.set32(437, 0x1234)
 		dr.set32(441, 0x80005678)
-		r2 := ctest_nox_thing_harpoon_rope_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_harpoon_rope_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r2)
 		res = append(res, "harpoon", r1, r2, c1, c2, len(calls))
 	}
@@ -228,7 +229,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set8(450, 32) // radius
 		dr.set8(451, 5)  // z step
 		calls = nil
-		r1 := ctest_nox_thing_vortex_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_vortex_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r1)
 		ang1 := dr.u8(448)
 		z1 := int16(dr.u16(104))
@@ -236,7 +237,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		// Second call with negative step (signed char -4 -> 252) so v7 >= 256 wraps
 		dr.set8(448, 254)
 		dr.set8(449, 0xFC) // -4
-		r2 := ctest_nox_thing_vortex_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_vortex_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r2)
 		res = append(res, "vortex", r1, r2, ang1, z1, rad1, dr.u8(448), int16(dr.u16(104)), dr.u8(450), *ctestvar_dword_5d4594_1313816_277(), len(calls))
 	}
@@ -269,7 +270,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set16(436, 10) // *((uint16*)v2 + 218) = 10
 		ctest_277_dummy_draw_calls_reset()
 		calls = nil
-		r1 := ctest_nox_thing_summon_effect_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_summon_effect_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r1)
 		require.Equal(t, int32(1), ctest_277_dummy_draw_calls_get())
 		require.Equal(t, uint32(300), dr.u32(12))
@@ -289,7 +290,7 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		dr.set32(16, 202)
 		dr.set32(32, 100)
 		dr.set32(36, 200)
-		ctest_sub_4CCEA0(dr.ptr(0), 5)
+		ctest_sub_4CCEA0((*client.Drawable)(dr.ptr(0)), 5)
 		res = append(res, "fireball_noop", *memmap.PtrUint32(0x5D4594, 1522964))
 	}
 
@@ -321,15 +322,15 @@ func TestSmallLegacyFiles277(t *testing.T) {
 		require.InDelta(t, 151.0, pUnit.f32(28), 1e-5)
 
 		// soloMonsterKillReward: null, flag off, direct player kill
-		ctest_nox_xxx_soloMonsterKillReward_4EE500_obj_health(0)
+		ctest_nox_xxx_soloMonsterKillReward_4EE500_obj_health(nil)
 		monster := newCmem(t, 1024)
 		monster.setf32(28, 300.0)
 		monster.set32(520, uint32(pUnit.addr(0)))
 		noxflags.UnsetGame(noxflags.GameFlag(2048))
-		ctest_nox_xxx_soloMonsterKillReward_4EE500_obj_health(uintptr(monster.ptr(0)))
+		ctest_nox_xxx_soloMonsterKillReward_4EE500_obj_health((*server.Object)(monster.ptr(0)))
 		xpBefore := pUnit.f32(28)
 		noxflags.SetGame(noxflags.GameFlag(2048))
-		ctest_nox_xxx_soloMonsterKillReward_4EE500_obj_health(uintptr(monster.ptr(0)))
+		ctest_nox_xxx_soloMonsterKillReward_4EE500_obj_health((*server.Object)(monster.ptr(0)))
 		xpAfter := pUnit.f32(28)
 		require.Greater(t, xpAfter, xpBefore)
 		res = append(res, "health", math.Float64bits(g0), math.Float64bits(g1), math.Float32bits(xpBefore), math.Float32bits(xpAfter))

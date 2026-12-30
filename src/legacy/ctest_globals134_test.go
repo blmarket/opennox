@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,11 +17,11 @@ func ctestvar_dword_5d4594_1062484() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1062484), int(unsafe.Sizeof(dword_5d4594_1062484))
 }
 
-func ctest_sub_419900(a1 int32, a2 int32, a3 int16) int8 {
+func ctest_sub_419900(a1 int32, a2 *server.ObjectTeam, a3 int16) int8 {
 	return sub_419900(a1, a2, a3)
 }
 
-func ctest_sub_419960(a1 int32, a2 int32, a3 int16) int8 {
+func ctest_sub_419960(a1 int32, a2 *server.ObjectTeam, a3 int16) int8 {
 	return sub_419960(a1, a2, a3)
 }
 
@@ -30,8 +33,8 @@ func ctest_sub_45D500(a1 int32) int32 {
 	return sub_45D500(a1)
 }
 
-func ctest_sub_451920(a1 unsafe.Pointer) int32 {
-	return sub_451920((*uint32)(a1))
+func ctest_sub_451920(a1 *soundEvent) int32 {
+	return sub_451920(a1)
 }
 
 func ctest_sub_46AF00(a1 unsafe.Pointer) unsafe.Pointer {

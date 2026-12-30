@@ -22,8 +22,8 @@ func ctest_sub_4D0D70() int32 {
 	return sub_4D0D70()
 }
 
-func ctest_nox_xxx_mapWall_426A80(a1 unsafe.Pointer) {
-	nox_xxx_mapWall_426A80((*int32)(a1))
+func ctest_nox_xxx_mapWall_426A80(a1 *mapPoint) {
+	nox_xxx_mapWall_426A80(a1)
 }
 
 func ctest_nox_xxx_clientStoreLastButton_45DAD0(a1 int32) {
@@ -50,8 +50,8 @@ func ctest_sub_4C31D0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_4C31D0(a1))
 }
 
-func ctest_nox_xxx_sprite_4C3220(a1 unsafe.Pointer) int32 {
-	return nox_xxx_sprite_4C3220((*nox_drawable)(a1))
+func ctest_nox_xxx_sprite_4C3220(a1 *nox_drawable) int32 {
+	return nox_xxx_sprite_4C3220(a1)
 }
 
 func ctest_sub_4C3260() int32 {

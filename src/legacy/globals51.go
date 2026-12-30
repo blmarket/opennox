@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that get and set values of the client (of the GUI: quests, spells, cursors, colors
@@ -38,9 +39,9 @@ func sub_453F90() *int8 {
 	return (*int8)(memmap.PtrOff(0x5D4594, 1045488))
 }
 
-func sub_457120(a1 int32) uint8 {
+func sub_457120(a1 *server.Team) uint8 {
 	// The byte of the table (of 10, at 128968) of the byte at 56 of a1.
-	return uint8(memmap.Uint8(0x587000, 128968+8*uintptr(uint8(asTeamP(intPtr(a1)).ColorInd)%10)))
+	return uint8(memmap.Uint8(0x587000, 128968+8*uintptr(uint8(a1.ColorInd)%10)))
 }
 
 func sub_4573B0() {
@@ -101,8 +102,8 @@ func nox_xxx_guiCursor_477600() int32 {
 	return int32(memmap.Uint32(0x5D4594, 1096672))
 }
 
-func sub_479880(a1 *uint32) bool {
-	return nox_xxx_pointInRect_4281F0((*int2)(unsafe.Pointer(a1)), (*int4)(memmap.PtrOff(0x5D4594, 1098380))) != 0
+func sub_479880(a1 *int2) bool {
+	return nox_xxx_pointInRect_4281F0(a1, (*int4)(memmap.PtrOff(0x5D4594, 1098380))) != 0
 }
 
 func sub_47DBC0() uint8 {

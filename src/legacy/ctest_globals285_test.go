@@ -7,11 +7,11 @@ import (
 )
 
 // server__script__file.c
-func ctest_nox_script_readWriteYyy_542380(f1, f2 unsafe.Pointer, a3 int32) int32 {
-	return nox_script_readWriteYyy_542380((*FILE)(f1), (*FILE)(f2), a3)
+func ctest_nox_script_readWriteYyy_542380(f1 *FILE, f2 *FILE, a3 int32) int32 {
+	return nox_script_readWriteYyy_542380(f1, f2, a3)
 }
-func ctest_nox_script_readWriteWww_5417C0(a1, a2, a3 unsafe.Pointer) uint32 {
-	return nox_script_readWriteWww_5417C0((*FILE)(a1), (*FILE)(a2), (*FILE)(a3))
+func ctest_nox_script_readWriteWww_5417C0(a1 *FILE, a2 *FILE, a3 *FILE) uint32 {
+	return nox_script_readWriteWww_5417C0(a1, a2, a3)
 }
 func ctest_sub_543110(path *int8, a2 unsafe.Pointer) int32 {
 	return sub_543110(path, (*int32)(a2))
@@ -39,9 +39,9 @@ func ctest285Malloc(n int) unsafe.Pointer    { return alloc.AllocPinned(1, uintp
 func ctest285Free(p unsafe.Pointer)          { alloc.FreePinned(p) }
 func ctest285FopenWB(p *int8) unsafe.Pointer { return unsafe.Pointer(nox_fs_open_rw(p)) }
 func ctest285FopenRB(p *int8) unsafe.Pointer { return unsafe.Pointer(nox_fs_open(p)) }
-func ctest285Fclose(f unsafe.Pointer) {
+func ctest285Fclose(f *FILE) {
 	if f != nil {
-		nox_fs_close((*FILE)(f))
+		nox_fs_close(f)
 	}
 }
 func ctest285SetScriptOffs(a, b, c uint32) {

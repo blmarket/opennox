@@ -2,18 +2,21 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_playerCancelSpells_4FEAE0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_playerCancelSpells_4FEAE0((*nox_object_t)(a1))
+func ctest_nox_xxx_playerCancelSpells_4FEAE0(a1 *nox_object_t) int32 {
+	return nox_xxx_playerCancelSpells_4FEAE0(a1)
 }
 
 func ctest_sub_4FCEB0(a1 int32) int32 {
 	return sub_4FCEB0(a1)
 }
 
-func ctest_sub_4FEB60(a1 int32, a2 int32) {
+func ctest_sub_4FEB60(a1 *nox_object_t, a2 *server.Object) {
 	sub_4FEB60(a1, a2)
 }

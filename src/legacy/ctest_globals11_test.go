@@ -26,10 +26,10 @@ func ctest_sub_4623E0(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_4623E0((*uint32)(a1), int32(a2)))
 }
 
-func ctest_nox_xxx_tileCheckRedrawMB_482570(a1 unsafe.Pointer) int32 {
-	return nox_xxx_tileCheckRedrawMB_482570((*nox_draw_viewport_t)(a1))
+func ctest_nox_xxx_tileCheckRedrawMB_482570(a1 *nox_draw_viewport_t) int32 {
+	return nox_xxx_tileCheckRedrawMB_482570(a1)
 }
 
-func ctest_nox_thing_read_EDGE_411850(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_thing_read_EDGE_411850((*nox_memfile)(a1), (*uint8)(a2))
+func ctest_nox_thing_read_EDGE_411850(a1 *nox_memfile, a2 unsafe.Pointer) int32 {
+	return nox_thing_read_EDGE_411850(a1, (*uint8)(a2))
 }

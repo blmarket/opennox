@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -10,18 +11,18 @@ import (
 // their C names and signatures, for the C code that calls them.
 
 // winPos is the position of the window p (of the offsets of its parents).
-func winPos(p unsafe.Pointer) (int32, int32) {
+func winPos(p *nox_window) (int32, int32) {
 	var x, y uint32
-	nox_client_wndGetPosition_46AA60((*nox_window)(p), &x, &y)
+	nox_client_wndGetPosition_46AA60(p, &x, &y)
 	return int32(x), int32(y)
 }
 
-func sub_4560D0(a1, a2 int32) int32 {
+func sub_4560D0(a1 int32, a2 *gui.WindowData) int32 {
 	// The image of the draw data a2 (at 24, of any) at the position of the window a1, and of its
 	// flag 0x20 (at 4), the image of the selected ones (at 1045648, of any) around it.
 	win := intPtr(a1)
-	x, y := winPos(win)
-	if img := unsafe.Pointer(asWindowDataP(intPtr(a2)).BgImageHnd); img != nil {
+	x, y := winPos((*nox_window)(win))
+	if img := unsafe.Pointer(a2.BgImageHnd); img != nil {
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
 	}
 	if uint8(AsWindowP(win).Flags)&0x20 != 0 && memmap.Uint32(0x5D4594, 1045648) != 0 {
@@ -31,9 +32,9 @@ func sub_4560D0(a1, a2 int32) int32 {
 	return 1
 }
 
-func sub_479CB0(a1, a2 int32) int32 {
+func sub_479CB0(a1 int32, a2 *gui.WindowData) int32 {
 	// The image of the draw data a2 (at 24) at the offset of the screen from its default size.
-	img := (*nox_video_bag_image_t)(unsafe.Pointer(asWindowDataP(intPtr(a2)).BgImageHnd))
+	img := (*nox_video_bag_image_t)(unsafe.Pointer(a2.BgImageHnd))
 	nox_client_drawImageAt_47D2C0(img, int(nox_win_width-NOX_DEFAULT_WIDTH), int(nox_win_height-NOX_DEFAULT_HEIGHT))
 	return 1
 }
@@ -43,7 +44,7 @@ func sub_4A49D0(a1, a2 int32) int32 {
 	// its ends (at 24) less its offsets (at 16).
 	win := intPtr(a1)
 	if memmap.Uint32(0x5D4594, 1307740) != *(*uint32)(win) {
-		x, y := winPos(win)
+		x, y := winPos((*nox_window)(win))
 		w, h := int32(uint32(AsWindowP(win).EndPos.X)-uint32(AsWindowP(win).Off.X)), int32(uint32(AsWindowP(win).EndPos.Y)-uint32(AsWindowP(win).Off.Y))
 		nox_client_drawRectFilledAlpha_49CF10(int(x), int(y), int(w), int(h))
 	}
@@ -53,7 +54,7 @@ func sub_4A49D0(a1, a2 int32) int32 {
 // drawWinImage draws the image of the window p (at 60, of its draw data) at its position, from its
 // point of the image (at 96).
 func drawWinImage(p unsafe.Pointer) {
-	x, y := winPos(p)
+	x, y := winPos((*nox_window)(p))
 	dd := AsWindowP(p).DrawData()
 	img := (*nox_video_bag_image_t)(unsafe.Pointer(dd.BgImageHnd))
 	nox_client_drawImageAt_47D2C0(img, int(x+int32(dd.ImgPtVal.X)), int(y+int32(dd.ImgPtVal.Y)))
@@ -72,7 +73,7 @@ func sub_4C3410(a1 *int32) int32 {
 func sub_4ADEF0(a1 *uint32, a2 int32) int32 {
 	// A rectangle at the position of the window a1, of its size (at 8).
 	p := unsafe.Pointer(a1)
-	x, y := winPos(p)
+	x, y := winPos((*nox_window)(p))
 	sz := AsWindowP(p).SizeVal
 	nox_client_drawRectFilledAlpha_49CF10(int(x), int(y), int(int32(sz.X)), int(int32(sz.Y)))
 	return 1

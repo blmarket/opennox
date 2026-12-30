@@ -65,7 +65,7 @@ func TestRanksUnlinksCollides(t *testing.T) {
 			if r.IntN(8) != 0 {
 				p = fx.ptr(0)
 			}
-			ctest_sub_495B50(p)
+			ctest_sub_495B50((*effectNode169)(p))
 			ret = []any{mems.words(), mems.ref(head.u32(0))}
 		default:
 			*calcPtr = true
@@ -95,7 +95,7 @@ func TestRanksUnlinksCollides(t *testing.T) {
 				first.setPtr(0, prev)
 				last.setPtr(0, prev)
 			}
-			v := ctest_nox_xxx_unitHasCollideOrUpdateFn_537610(obj.ptr(0))
+			v := ctest_nox_xxx_unitHasCollideOrUpdateFn_537610((*nox_object_t)(obj.ptr(0)))
 			ret = []any{v, obj[464], mems.ref(obj.u32(460)), mems.ref(prev.u32(460)), mems.ref(first.u32(0)), mems.ref(last.u32(0)), *calcPtr}
 		}
 		res = append(res, ret)

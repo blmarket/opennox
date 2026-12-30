@@ -27,10 +27,10 @@ type audioDriverDef212 struct {
 	Destroy unsafe.Pointer // 6, 24
 }
 
-func sub_486DB0(a1 int32, a2 *int8, a3 int32) int32 {
+func sub_486DB0(a1 *audioStream212, a2 *int8, a3 int32) int32 {
 	// Reads a3 bytes (at most the count left, at 284, signed) of the current file of the stream
 	// (at 280) into a2, of the count read (of 0 for none, or of no file), taken off the count left.
-	s := (*audioStream212)(intPtr(a1))
+	s := a1
 	if s.CurFile == 0 {
 		return 0
 	}
@@ -49,10 +49,10 @@ func sub_486DB0(a1 int32, a2 *int8, a3 int32) int32 {
 	return result
 }
 
-func sub_486E00(a1 int32) *FILE {
+func sub_486E00(a1 *audioStream212) *FILE {
 	// Closes the file of waves of the stream (at 272, of none too), and clears it and its current
 	// file (at 280). Of none.
-	s := (*audioStream212)(intPtr(a1))
+	s := a1
 	result := (*FILE)(u32Ptr(s.WaveFile))
 	s.CurFile = 0
 	if result != nil {
@@ -73,7 +73,7 @@ func sub_487030(lpMem *nox_audio_driver_t) {
 	alloc.FreePinned(p)
 }
 
-func sub_487910(a1, a2 int32) int32 {
+func sub_487910(a1 *nox_audio_channel_t, a2 int32) int32 {
 	// Frees the voices of the channel a1 of the kind a2 (at 12 of the voices, of -1 for all), of
 	// the next voice taken before each free. Of 0.
 	var cur *int32
@@ -94,7 +94,7 @@ func sub_487910(a1, a2 int32) int32 {
 	return 0
 }
 
-func sub_487970(a1, a2 int32) *int32 {
+func sub_487970(a1 *nox_audio_channel_t, a2 int32) *int32 {
 	// Stops the voices of the channel a1 of the kind a2 (at 12 of the voices, of -1 for all), of
 	// the next voice taken before each stop. Of the result of the stop of the last voice (as a
 	// pointer), or of none for no voices, or for no stop of the last voice.

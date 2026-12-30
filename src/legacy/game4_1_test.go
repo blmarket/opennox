@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -43,15 +44,15 @@ func TestMonsterActionStack(t *testing.T) {
 		}
 		ud.set8(544, uint8(int8(n)))
 		if n >= 0 {
-			res = append(res, ctest_nox_xxx_mobActionGet_50A020(obj.addr(0)))
+			res = append(res, ctest_nox_xxx_mobActionGet_50A020((*server.Object)(intPtr(obj.addr(0)))))
 		}
 		for a2 := int32(0); a2 < 6; a2++ {
-			res = append(res, ctest_nox_xxx_monsterIsActionScheduled_50A090(obj.addr(0), a2))
+			res = append(res, ctest_nox_xxx_monsterIsActionScheduled_50A090((*server.Object)(intPtr(obj.addr(0))), a2))
 		}
-		require.Equal(t, int32(ud.u32(552+24*n)), ctest_nox_xxx_mobActionGet_50A020(obj.addr(0)))
+		require.Equal(t, int32(ud.u32(552+24*n)), ctest_nox_xxx_mobActionGet_50A020((*server.Object)(intPtr(obj.addr(0)))))
 
 		// Cancel the current one.
-		require.Equal(t, ud.addr(0), ctest_sub_5457C0(obj.addr(0)))
+		require.Equal(t, ud.addr(0), ctest_sub_5457C0((*server.Object)(intPtr(obj.addr(0)))))
 		require.Equal(t, uint32(0), ud.u32(556+24*n))
 	}
 	require.Equal(t, "fe0a99962282232e878510b3b0494a7c2a7d9a78", hashResults(res))
@@ -112,7 +113,7 @@ func TestSub545790(t *testing.T) {
 	for i := range ud {
 		ud[i] = 0xEE
 	}
-	require.Equal(t, int64(uint32(ud.addr(0))), ctest_sub_545790(obj.addr(0)))
+	require.Equal(t, int64(uint32(ud.addr(0))), ctest_sub_545790((*server.Object)(intPtr(obj.addr(0)))))
 	for i := 296; i < 372; i += 4 {
 		exp := uint32(0xEEEEEEEE)
 		if i == 300 || i == 364 {
@@ -151,7 +152,7 @@ func TestSub5485B0(t *testing.T) {
 		ud.set8(2172, n)
 		for _, v := range []uint32{0, 7, 14, 21, 1778, 1785, 5} {
 			it.set32(36, v)
-			res = append(res, ctest_sub_5485B0(obj.addr(0), it.addr(0)))
+			res = append(res, ctest_sub_5485B0((*server.Object)(intPtr(obj.addr(0))), (*server.Object)(intPtr(it.addr(0)))))
 		}
 	}
 	require.Equal(t, "c4f45134d0d2ed42914ecf02834ce9e6e31aed05", hashResults(res))
@@ -165,12 +166,12 @@ func TestCreateFuncs(t *testing.T) {
 		ud[i] = 0xEE
 	}
 	obj.setPtr(748, ud)
-	require.Equal(t, ud.ptr(0), ctest_nox_xxx_createTrigger_54CA60(obj.addr(0)))
+	require.Equal(t, ud.ptr(0), ctest_nox_xxx_createTrigger_54CA60((*server.Object)(intPtr(obj.addr(0)))))
 	require.Equal(t, []byte{0xEE, 90, 90, 90, 10, 10, 10, 0xEE}, []byte(ud[53:61]))
 	for i := range ud {
 		ud[i] = 0xEE
 	}
-	require.Equal(t, ud.ptr(0), ctest_nox_xxx_createMonsterGen_54CA90(obj.addr(0)))
+	require.Equal(t, ud.ptr(0), ctest_nox_xxx_createMonsterGen_54CA90((*server.Object)(intPtr(obj.addr(0)))))
 	require.Equal(t, []uint32{0xEEEEEEEE, 0xFFFFFFFF, 0xEEEEEEEE, 0xFFFFFFFF, 0xEEEEEEEE, 0xFFFFFFFF, 0xEEEEEEEE, 0xFFFFFFFF, 0xEEEEEEEE, 0xEEEEEEEE, 0xEEEEEEEE, 2, 0xEEEEEEEE},
 		[]uint32{ud.u32(48), ud.u32(52), ud.u32(56), ud.u32(60), ud.u32(64), ud.u32(68), ud.u32(72), ud.u32(76), ud.u32(80), ud.u32(84), ud.u32(88), ud.u32(92), ud.u32(96)})
 
@@ -179,6 +180,6 @@ func TestCreateFuncs(t *testing.T) {
 		init[i] = 0xEE
 	}
 	obj.setPtr(692, init)
-	require.Equal(t, init.ptr(0), ctest_nox_xxx_createRewardMarker_54CAC0(obj.addr(0)))
+	require.Equal(t, init.ptr(0), ctest_nox_xxx_createRewardMarker_54CAC0((*server.Object)(intPtr(obj.addr(0)))))
 	require.Equal(t, []uint32{255, 0xEEEEEEEE, 0xEEEEEEEE, 0, 0xEEEEEEEE}, []uint32{init.u32(0), init.u32(4), init.u32(208), init.u32(212), init.u32(216)})
 }

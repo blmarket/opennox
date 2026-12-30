@@ -2,11 +2,15 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_4622E0(a1 int32) int32 {
+func ctest_sub_4622E0(a1 *client.Drawable) int32 {
 	return sub_4622E0(a1)
 }
 
@@ -43,27 +47,27 @@ func ctest_nox_xxx_wndSetOffsetMB_46AE40(a1 int32, a2 int32, a3 int32) int32 {
 }
 
 func ctest_nox_xxx_wndSetIcon_46AE60(a1 int32, a2 int32) int32 {
-	return nox_xxx_wndSetIcon_46AE60(a1, a2)
+	return nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(a1)), a2)
 }
 
 func ctest_nox_xxx_wndSetIconLit_46AEA0(a1 int32, a2 int32) int32 {
-	return nox_xxx_wndSetIconLit_46AEA0(a1, a2)
+	return nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(a1)), a2)
 }
 
 func ctest_sub_46AEC0(a1 int32, a2 int32) int32 {
-	return sub_46AEC0(a1, a2)
+	return sub_46AEC0((*gui.Window)(intPtr(a1)), a2)
 }
 
-func ctest_sub_46AF40(a1 unsafe.Pointer) unsafe.Pointer {
+func ctest_sub_46AF40(a1 *gui.Window) unsafe.Pointer {
 	return sub_46AF40(a1)
 }
 
-func ctest_sub_46B630(a1 unsafe.Pointer, a2 int32, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_46B630((*nox_window)(a1), a2, a3))
+func ctest_sub_46B630(a1 *nox_window, a2 int32, a3 int32) unsafe.Pointer {
+	return unsafe.Pointer(sub_46B630(a1, a2, a3))
 }
 
-func ctest_nox_xxx_wnd_46C2A0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_wnd_46C2A0((*nox_window)(a1))
+func ctest_nox_xxx_wnd_46C2A0(a1 *nox_window) int32 {
+	return nox_xxx_wnd_46C2A0(a1)
 }
 
 func ctest_sub_46F060() int32 {
@@ -74,26 +78,26 @@ func ctest_nox_xxx_Proc_46F070() int32 {
 	return nox_xxx_Proc_46F070()
 }
 
-func ctest_sub_4739E0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return sub_4739E0((*uint32)(a1), (*int2)(a2), (*int2)(a3))
+func ctest_sub_4739E0(a1 unsafe.Pointer, a2 *int2, a3 *int2) int32 {
+	return sub_4739E0((*uint32)(a1), a2, a3)
 }
 
-func ctest_sub_473A10(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return sub_473A10((*uint32)(a1), (*int2)(a2), (*uint32)(a3))
+func ctest_sub_473A10(a1 unsafe.Pointer, a2 *int2, a3 unsafe.Pointer) int32 {
+	return sub_473A10((*uint32)(a1), a2, (*uint32)(a3))
 }
 
-func ctest_nox_xxx_sprite_4756E0_drawable(a1 unsafe.Pointer) int32 {
-	return nox_xxx_sprite_4756E0_drawable((*nox_drawable)(a1))
+func ctest_nox_xxx_sprite_4756E0_drawable(a1 *nox_drawable) int32 {
+	return nox_xxx_sprite_4756E0_drawable(a1)
 }
 
-func ctest_nox_xxx_sprite_475740_drawable(a1 unsafe.Pointer) int32 {
-	return nox_xxx_sprite_475740_drawable((*nox_drawable)(a1))
+func ctest_nox_xxx_sprite_475740_drawable(a1 *nox_drawable) int32 {
+	return nox_xxx_sprite_475740_drawable(a1)
 }
 
-func ctest_nox_xxx_sprite_4757A0_drawable(a1 unsafe.Pointer) int32 {
-	return nox_xxx_sprite_4757A0_drawable((*nox_drawable)(a1))
+func ctest_nox_xxx_sprite_4757A0_drawable(a1 *nox_drawable) int32 {
+	return nox_xxx_sprite_4757A0_drawable(a1)
 }
 
-func ctest_sub_4757D0_drawable(a1 unsafe.Pointer) int32 {
-	return sub_4757D0_drawable((*nox_drawable)(a1))
+func ctest_sub_4757D0_drawable(a1 *nox_drawable) int32 {
+	return sub_4757D0_drawable(a1)
 }

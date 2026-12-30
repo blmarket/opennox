@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -62,9 +63,9 @@ func TestTakeSpellsGuides(t *testing.T) {
 		ud.setPtr(276, pi)
 		unit.setPtr(748, ud)
 		if r.IntN(2) == 0 {
-			ctest_sub_54CE00(unit.addr(0))
+			ctest_sub_54CE00((*server.Object)(intPtr(unit.addr(0))))
 		} else {
-			ctest_sub_54CEE0(unit.addr(0))
+			ctest_sub_54CEE0((*server.Object)(intPtr(unit.addr(0))))
 		}
 		res = append(res, pi[3696:3696+4*137].clone(), pi[4244:4244+4*42].clone(), net.sent(), net.seqs.clone())
 	}

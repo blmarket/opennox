@@ -90,10 +90,10 @@ func ctest_sub_4BF9F0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32
 	return sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7)
 }
 
-func ctest_sub_466F50(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_466F50((*uint32)(a1), (*int32)(a2))
+func ctest_sub_466F50(a1 *nox_window, a2 unsafe.Pointer) int32 {
+	return sub_466F50(a1, (*int32)(a2))
 }
 
-func ctest_sub_4A6DC0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_4A6DC0((*uint32)(a1), a2)
+func ctest_sub_4A6DC0(a1 *nox_window, a2 int32) int32 {
+	return sub_4A6DC0(a1, a2)
 }

@@ -171,15 +171,15 @@ func TestDrawableSparkUpdates(t *testing.T) {
 		switch rnd.IntN(5) {
 		case 0:
 			slot(1522980-1522944, 1000)
-			ret = ctest_nox_xxx_updDrawTeleportWake_4CD8D0(a1, dr.addr(0))
+			ret = ctest_nox_xxx_updDrawTeleportWake_4CD8D0(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		case 1:
 			slot(1522996-1522944, 1000)
-			ret = ctest_nox_xxx_updDrawSparkleTrail_4CDBF0(a1, dr.ptr(0))
+			ret = ctest_nox_xxx_updDrawSparkleTrail_4CDBF0(a1, (*client.Drawable)(dr.ptr(0)))
 		case 2:
 			slot(1523000-1522944, 5000)
 			slot(1523004-1522944, 1000)
 			must = 1523000 - 1522944
-			ctest_nox_xxx_updDrawMagic_4CDD80(a1, dr.ptr(0))
+			ctest_nox_xxx_updDrawMagic_4CDD80(a1, (*client.Drawable)(dr.ptr(0)))
 		case 3:
 			slot(1522984-1522944, 1000)
 			slot(1522988-1522944, 2000)
@@ -187,7 +187,7 @@ func TestDrawableSparkUpdates(t *testing.T) {
 			must = 1522992 - 1522944
 			// The count of the sparks (of the sign: of a spark of the negative ones).
 			cnt.set32(0, []uint32{0, 1, 2, 3, 4, 7, 0x80000000, 0xFFFFFFFF, uint32(rnd.IntN(8))}[rnd.IntN(9)])
-			ret = ctest_nox_xxx_updDrawMagicMissile_4CD9E0(a1, dr.ptr(0))
+			ret = ctest_nox_xxx_updDrawMagicMissile_4CD9E0(a1, (*client.Drawable)(dr.ptr(0)))
 		default:
 			slot(1522952-1522944, 1000)
 			cache.set32(0, rnd.Uint32())
@@ -196,7 +196,7 @@ func TestDrawableSparkUpdates(t *testing.T) {
 			for i := 0; i < len(table); i += 4 {
 				table.set32(i, []uint32{uint32(int32(rnd.IntN(4001)) - 2000), uint32(int32(rnd.IntN(33)) - 16), rnd.Uint32()}[rnd.IntN(3)])
 			}
-			ret = ctest_nox_xxx_updDrawVortexSource_4CC950(a1, dr.addr(0))
+			ret = ctest_nox_xxx_updDrawVortexSource_4CC950(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		}
 		res = append(res, ret, append([]any(nil), calls...), words(dr), cache[:12].clone(), cache[36:].clone())
 		for _, b := range blocks[:next] {

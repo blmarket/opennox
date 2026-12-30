@@ -119,8 +119,8 @@ func nox_xxx_checkMobAction_50A0D0(a1 *nox_object_t, a2 int) int {
 	return bool2int(asObjectS(a1).UpdateDataMonster().HasAction(ai.ActionType(a2)))
 }
 
-func nox_xxx_generateRetreatPath_50CA00(ptr unsafe.Pointer, sz int, obj *nox_object_t, p *float2) int {
-	return GetServer().Nox_xxx_generateRetreatPath_50CA00(unsafe.Slice((*types.Pointf)(ptr), sz), asObjectS(obj), (*types.Pointf)(unsafe.Pointer(p)))
+func nox_xxx_generateRetreatPath_50CA00(ptr *types.Pointf, sz int, obj *nox_object_t, p *float2) int {
+	return GetServer().Nox_xxx_generateRetreatPath_50CA00(unsafe.Slice(ptr, sz), asObjectS(obj), (*types.Pointf)(unsafe.Pointer(p)))
 }
 
 func nox_xxx_creatureSetDetailedPath_50D220(obj *nox_object_t, p *float2) {

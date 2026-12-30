@@ -92,7 +92,7 @@ func TestGridsModesTablesTeams(t *testing.T) {
 			case 2:
 				a1 = cnt
 			}
-			ret = ctest_sub_49C520(unsafe.Pointer(uintptr(a1)))
+			ret = ctest_sub_49C520((*nox_drawable)(unsafe.Pointer(uintptr(a1))))
 		default:
 			// A team (of a name, and fields at 52), or none, sent to a player.
 			team := newCmem(t, 72)

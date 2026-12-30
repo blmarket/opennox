@@ -45,7 +45,7 @@ func TestHurtSoundsSummonCancel(t *testing.T) {
 			}
 			a1.setPtr(748, ud)
 			due := a1[8]&2 != 0 && s.Frame() >= ud.u32(532)
-			v := ctest_nox_xxx_monsterPlayHurtSound_532800(a1.ptr(0))
+			v := ctest_nox_xxx_monsterPlayHurtSound_532800((*nox_object_t)(a1.ptr(0)))
 			// (Its result is the low byte of the sound set, if due and of one, or else of the frame
 			// or the class.)
 			if due && ud.u32(488) != 0 {
@@ -56,7 +56,7 @@ func TestHurtSoundsSummonCancel(t *testing.T) {
 		} else {
 			// A summon (of a position at 74, a code at 83, and its cancel at 85).
 			a1[85] = uint8([]int{0, 0, 1, r.IntN(256)}[r.IntN(4)])
-			ctest_nox_xxx_summonCancel_5011C0(a1.addr(0))
+			ctest_nox_xxx_summonCancel_5011C0((*summonCancel90)(intPtr(a1.addr(0))))
 		}
 		res = append(res, ret, snd.take(testMems{a1}), net.sent(), net.seqs.clone())
 	}

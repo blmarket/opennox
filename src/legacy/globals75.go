@@ -1,8 +1,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
@@ -12,12 +10,12 @@ import (
 // values of keys (in tables), and init frogs, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-func sub_4FB000(a1, a2 int32) int32 {
+func sub_4FB000(a1 *server.Object, a2 int32) int32 {
 	// The value (at 4248) of the guide of the creature a2 of the player a1.
-	if a1 == 0 || a2 == 0 || uint8(AsObjectP(intPtr(a1)).ObjClass)&4 == 0 || uint8(AsObjectP(intPtr(a2)).ObjClass)&2 == 0 {
+	if a1 == nil || a2 == 0 || uint8(a1.ObjClass)&4 == 0 || uint8(AsObjectP(intPtr(a2)).ObjClass)&2 == 0 {
 		return 0
 	}
-	ud := AsObjectP(intPtr(a1)).UpdateData
+	ud := a1.UpdateData
 	g := nox_xxx_guide_427010(nox_xxx_getUnitName_4E39D0((*nox_object_t)(intPtr(a2))))
 	if g == 0 {
 		return 0
@@ -25,10 +23,10 @@ func sub_4FB000(a1, a2 int32) int32 {
 	return int32(asPlayerUpdate(ud).Player.BeastScrollLvl[g])
 }
 
-func sub_41B3E0(a1 int32) int32 {
+func sub_41B3E0(a1 *server.Object) int32 {
 	// Whether the object a1 is not a glyph, and not of the flag 0x40.
 	id := typeID(527724, internCStr("Glyph"))
-	obj := AsObjectP(intPtr(a1))
+	obj := a1
 	if obj.ObjClass&0x40 == 0x40 {
 		return 0
 	}
@@ -36,9 +34,9 @@ func sub_41B3E0(a1 int32) int32 {
 }
 
 // listFree removes the items of the list, and frees them.
-func listFree(list unsafe.Pointer) {
+func listFree(list *nox_list_item_t) {
 	for it := listNext(list); it != nil; {
-		next := listNext(it)
+		next := listNext((*nox_list_item_t)(it))
 		nox_common_list_remove_425920(it)
 		alloc.FreePinned(it)
 		it = next
@@ -46,11 +44,11 @@ func listFree(list unsafe.Pointer) {
 }
 
 func sub_4D11D0() {
-	listFree(memmap.PtrOff(0x5D4594, 1548492))
+	listFree((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1548492)))
 }
 
-func sub_57ADF0(a1 *int32) {
-	listFree(unsafe.Pointer(a1))
+func sub_57ADF0(a1 *nox_list_item_t) {
+	listFree(a1)
 }
 
 // keyValue is the value (at 0) of the key a1 (at 8) of the table (of 12 bytes, ending in none) at
@@ -83,14 +81,13 @@ type frogUpdate75 struct {
 	Field2 uint8
 }
 
-func nox_xxx_initFrog_4F03B0(a1 int32) int32 {
+func nox_xxx_initFrog_4F03B0(a1 *server.Object) int32 {
 	// Inits the frog a1: of a random value of 55 to 60, and a random direction.
-	p := intPtr(a1)
-	ud := (*frogUpdate75)(AsObjectP(p).UpdateData)
+	ud := (*frogUpdate75)(a1.UpdateData)
 	ud.Field0 = uint8(nox_common_randomInt_415FA0(55, 60))
 	ud.Field1 = 1
 	ud.Field2 = 0
 	res := nox_common_randomInt_415FA0(0, 255)
-	AsObjectP(p).Direction2 = server.Dir16(uint16(res))
+	a1.Direction2 = server.Dir16(uint16(res))
 	return int32(res)
 }

@@ -99,27 +99,27 @@ func TestSoundsOfEffectsDeaths(t *testing.T) {
 		case 4:
 			ctest_sub_4E0140(a1.addr(0), a2.addr(0))
 		case 5:
-			ctest_nox_xxx_diePotion_54CBB0(a1.addr(0))
+			ctest_nox_xxx_diePotion_54CBB0((*nox_object_t)(intPtr(a1.addr(0))))
 		case 6:
 			ret = ctest_nox_xxx_dieImpEgg_54CAE0(a1.addr(0))
 		case 7:
 			ctest_sub_4EAAA0(a1.addr(0))
 		case 8:
-			ctest_sub_4EAAD0(a1.addr(0), p2)
+			ctest_sub_4EAAD0(a1.addr(0), (*server.Object)(intPtr(p2)))
 		case 9:
-			ret = ctest_sub_4F3DD0(a1.addr(0), a2.addr(0))
+			ret = ctest_sub_4F3DD0(a1.addr(0), (*nox_object_t)(intPtr(a2.addr(0))))
 		case 10, 11:
 			p1 := a1.addr(0)
 			if r.IntN(8) == 0 {
 				p1 = 0
 			}
-			ctest_sub_53A6C0(p1, unsafe.Pointer(uintptr(p2)))
+			ctest_sub_53A6C0((*nox_object_t)(intPtr(p1)), (*nox_object_t)(unsafe.Pointer(uintptr(p2))))
 		default:
 			p1 := a1.addr(0)
 			if r.IntN(8) == 0 {
 				p1 = 0
 			}
-			ctest_sub_53AAB0(p1)
+			ctest_sub_53AAB0((*nox_object_t)(intPtr(p1)))
 		}
 		var dels []any
 		for _, p := range testDeleted {

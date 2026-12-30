@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that save and load the names of the client, find the teams (of colors, and of ids of
@@ -84,14 +85,14 @@ func nox_xxx_bookGetNextCre_427320(a1 int32) int32 {
 
 // playerValue sets the value a2 at off (of 32 bytes of the players) of the player of the index
 // at 4648 of a1 (of none, -1), in a game of 0x2000 but not 4096.
-func playerValue(a1 unsafe.Pointer, a2 int8, off int) int32 {
+func playerValue(a1 *server.Player, a2 int8, off int) int32 {
 	if !nox_common_gameFlags_check_40A5C0(0x2000) {
 		return 0
 	}
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		return 1
 	}
-	res := AsPlayerP(a1).Field4648
+	res := a1.Field4648
 	if res == -1 {
 		return -1
 	}
@@ -100,10 +101,10 @@ func playerValue(a1 unsafe.Pointer, a2 int8, off int) int32 {
 	return int32(res)
 }
 
-func sub_425E90(a1 unsafe.Pointer, a2 int8) int32 {
+func sub_425E90(a1 *server.Player, a2 int8) int32 {
 	return playerValue(a1, a2, 600145)
 }
 
-func sub_425ED0(a1 int32, a2 int8) int32 {
-	return playerValue(intPtr(a1), a2, 600152)
+func sub_425ED0(a1 *server.Player, a2 int8) int32 {
+	return playerValue(a1, a2, 600152)
 }

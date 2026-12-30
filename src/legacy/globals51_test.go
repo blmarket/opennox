@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -61,7 +62,7 @@ func TestGUIGetters(t *testing.T) {
 		case 7:
 			o := newCmem(t, 64)
 			o[56] = uint8(r.Uint32())
-			ret = ctest_sub_457120(o.addr(0))
+			ret = ctest_sub_457120((*server.Team)(intPtr(o.addr(0))))
 		case 8:
 			ctest_sub_4573B0()
 		case 9:
@@ -92,7 +93,7 @@ func TestGUIGetters(t *testing.T) {
 			p := newCmem(t, 8)
 			p.set32(0, uint32(r.IntN(11)-5))
 			p.set32(4, uint32(r.IntN(11)-5))
-			ret = ctest_sub_479880(p.ptr(0))
+			ret = ctest_sub_479880((*int2)(p.ptr(0)))
 		case 22:
 			ret = ctest_sub_47DBC0()
 		case 23:

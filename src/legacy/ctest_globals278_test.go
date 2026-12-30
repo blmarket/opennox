@@ -1,17 +1,20 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/noxrender"
+	"unsafe"
+)
 
-func ctest_nox_thing_door_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_door_draw((*uint32)(a1), (*nox_drawable)(dr)))
+func ctest_nox_thing_door_draw(a1 unsafe.Pointer, dr *nox_drawable) int32 {
+	return int32(nox_thing_door_draw((*uint32)(a1), dr))
 }
 
-func ctest_nox_thing_monster_gen_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_monster_gen_draw((*int32)(a1), (*nox_drawable)(dr)))
+func ctest_nox_thing_monster_gen_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
+	return int32(nox_thing_monster_gen_draw(a1, dr))
 }
 
-func ctest_nox_thing_bubble_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_bubble_draw((*uint32)(a1), (*nox_drawable)(dr)))
+func ctest_nox_thing_bubble_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	return int32(nox_thing_bubble_draw(a1, dr))
 }
 
 func ctest_nox_xxx_clientDrawAll_436100_draw_A() {
@@ -30,12 +33,12 @@ func ctest_sub_4CBD30() uintptr {
 	return uintptr(unsafe.Pointer(sub_4CBD30()))
 }
 
-func ctest_sub_4CBF60(a1 uintptr, a2 uint32, a3, a4 int32) int32 {
-	return int32(sub_4CBF60(int32(a1), uint32(a2), int32(a3), int32(a4)))
+func ctest_sub_4CBF60(a1 *nox_window, a2 uint32, a3, a4 int32) int32 {
+	return int32(sub_4CBF60(a1, uint32(a2), int32(a3), int32(a4)))
 }
 
-func ctest_sub_4A22A0(a1 uintptr, a2 unsafe.Pointer) int32 {
-	return int32(sub_4A22A0(int32(a1), (*int32)(a2)))
+func ctest_sub_4A22A0(a1 *nox_window, a2 *nox_window_data) int32 {
+	return int32(sub_4A22A0(a1, a2))
 }
 
 func ctest_nox_xxx_netDrawRays_49BDD0(a1 unsafe.Pointer) int32 {
@@ -46,16 +49,16 @@ func ctest_sub_454740() uintptr {
 	return uintptr(unsafe.Pointer(sub_454740()))
 }
 
-func ctest_nox_xxx_gui_4AD320(a1 int32) int32 {
-	return int32(nox_xxx_gui_4AD320(int32(a1)))
+func ctest_nox_xxx_gui_4AD320(a1 *nox_window) int32 {
+	return int32(nox_xxx_gui_4AD320(a1))
 }
 
 func ctest_sub_4AD840() int32 {
 	return int32(sub_4AD840())
 }
 
-func ctest_sub_4A4A20(a1 uintptr, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return int32(sub_4A4A20(int32(a1), int32(a2), (*int32)(a3), int32(a4)))
+func ctest_sub_4A4A20(a1 uintptr, a2 int32, a3 *nox_window, a4 int32) int32 {
+	return int32(sub_4A4A20(int32(a1), int32(a2), a3, int32(a4)))
 }
 
 func ctest_sub_4A4B70(a1 int32) uintptr {
@@ -70,8 +73,8 @@ func ctest_nox_xxx_dieWeapon_54E370_obj_die(a1 uintptr) {
 	nox_xxx_dieWeapon_54E370_obj_die(int32(a1))
 }
 
-func ctest_nox_thing_animate_draw(a1, dr unsafe.Pointer) int32 {
-	return int32(nox_thing_animate_draw((*uint32)(a1), (*nox_drawable)(dr)))
+func ctest_nox_thing_animate_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
+	return int32(nox_thing_animate_draw(a1, dr))
 }
 
 func ctestvar_dword_5d4594_1304328_278() *uint32 {

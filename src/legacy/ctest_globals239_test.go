@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,12 +17,12 @@ func ctestfn_sub_4CA720() unsafe.Pointer {
 	return cptr_sub_4CA720
 }
 
-func ctest_sub_499490(a1 int32, a2 unsafe.Pointer, a3 int32, a4 int32, a5 int8, a6 int8) {
-	sub_499490(a1, (*uint16)(a2), a3, a4, a5, a6)
+func ctest_sub_499490(a1 int32, a2 *orbEndpoints, a3 int32, a4 int32, a5 int8, a6 int8) {
+	sub_499490(a1, a2, a3, a4, a5, a6)
 }
 
-func ctest_sub_499520(a1 int32, a2 unsafe.Pointer, a3 int16, a4 int8, a5 int8) {
-	sub_499520(a1, (*int16)(a2), a3, a4, a5)
+func ctest_sub_499520(a1 int32, a2 *orbEndpoints, a3 int16, a4 int8, a5 int8) {
+	sub_499520(a1, a2, a3, a4, a5)
 }
 
 func ctest_nox_xxx_makePointFxCli_499610(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 int32) int32 {
@@ -30,10 +33,10 @@ func ctest_nox_xxx_drawEnergyBolt_499710(a1 int32, a2 int32, a3 int16, a4 int32)
 	return nox_xxx_drawEnergyBolt_499710(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_updDrawDBallCharge_4CE0C0(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_updDrawDBallCharge_4CE0C0(a1 int32, a2 *client.Drawable) int32 {
 	return nox_xxx_updDrawDBallCharge_4CE0C0(a1, a2)
 }
 
-func ctest_nox_xxx_updDrawManabombCharge_4CCAC0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_updDrawManabombCharge_4CCAC0(a1, (*uint32)(a2))
+func ctest_nox_xxx_updDrawManabombCharge_4CCAC0(a1 int32, a2 *client.Drawable) int32 {
+	return nox_xxx_updDrawManabombCharge_4CCAC0(a1, a2)
 }

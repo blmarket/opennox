@@ -18,12 +18,12 @@ func ctest_nox_xxx_netReportEquip_4D8540(a1 int32, a2 unsafe.Pointer, a3 int32) 
 	return unsafe.Pointer(nox_xxx_netReportEquip_4D8540(a1, (*uint32)(a2), a3))
 }
 
-func ctest_nox_xxx_netReportDequip_4D84C0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netReportDequip_4D84C0(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_netReportDequip_4D84C0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netReportDequip_4D84C0(a1, a2)
 }
 
-func ctest_nox_xxx_netReportAcquireCreature_4D91A0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netReportAcquireCreature_4D91A0(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_netReportAcquireCreature_4D91A0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netReportAcquireCreature_4D91A0(a1, a2)
 }
 
 func ctest_nox_xxx_netMonitorCreature_4D9250(a1 int32, a2 int32) int32 {
@@ -38,18 +38,18 @@ func ctest_nox_xxx_netReportTotalMana_4D88C0(a1 int32, a2 int32) int32 {
 	return nox_xxx_netReportTotalMana_4D88C0(a1, a2)
 }
 
-func ctest_nox_xxx_netReportPickup_4D8A60(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netReportPickup_4D8A60(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_netReportPickup_4D8A60(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netReportPickup_4D8A60(a1, a2)
 }
 
-func ctest_nox_xxx_netReportModifiablePickup_4D8AD0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netReportModifiablePickup_4D8AD0(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_netReportModifiablePickup_4D8AD0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netReportModifiablePickup_4D8AD0(a1, a2)
 }
 
 func ctest_nox_xxx_netSendPlrHealthToTeam_4D86E0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_netSendPlrHealthToTeam_4D86E0(a1))
 }
 
-func ctest_sub_4DDE10(a1 int32, a2 unsafe.Pointer) {
-	sub_4DDE10(a1, (*nox_playerInfo)(a2))
+func ctest_sub_4DDE10(a1 int32, a2 *nox_playerInfo) {
+	sub_4DDE10(a1, a2)
 }

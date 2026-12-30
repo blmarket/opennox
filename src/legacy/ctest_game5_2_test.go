@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,7 +18,7 @@ func ctest_sub_56FCB0(a1 int32, a2 int32) int32 {
 	return sub_56FCB0(a1, a2)
 }
 
-func ctest_nox_xxx_netGetUnitCodeCli_578B00(a1 int32) uint32 {
+func ctest_nox_xxx_netGetUnitCodeCli_578B00(a1 *client.Drawable) uint32 {
 	return nox_xxx_netGetUnitCodeCli_578B00(a1)
 }
 
@@ -26,23 +30,23 @@ func ctest_nox_xxx_netTestHighBit_578B70(a1 uint32) uint32 {
 	return nox_xxx_netTestHighBit_578B70(a1)
 }
 
-func ctest_nox_xxx_waypointNext_579870(a1 int32) int32 {
+func ctest_nox_xxx_waypointNext_579870(a1 *server.Waypoint) int32 {
 	return nox_xxx_waypointNext_579870(a1)
 }
 
-func ctest_sub_5798A0(a1 int32) int32 {
+func ctest_sub_5798A0(a1 *server.Waypoint) int32 {
 	return sub_5798A0(a1)
 }
 
-func ctest_sub_579EE0(a1 unsafe.Pointer, a2 uint8) int32 {
-	return sub_579EE0((*nox_waypoint_t)(a1), a2)
+func ctest_sub_579EE0(a1 *nox_waypoint_t, a2 uint8) int32 {
+	return sub_579EE0(a1, a2)
 }
 
 func ctest_sub_57B920(a1 unsafe.Pointer) int32 {
 	return sub_57B920(a1)
 }
 
-func ctest_nox_xxx_cliGenerateAlias_57B9A0(a1 int32, a2 int32, a3 int32, a4 uint32) int8 {
+func ctest_nox_xxx_cliGenerateAlias_57B9A0(a1 *aliasEntGame52, a2 int32, a3 int32, a4 uint32) int8 {
 	return nox_xxx_cliGenerateAlias_57B9A0(a1, a2, a3, a4)
 }
 

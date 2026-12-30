@@ -92,9 +92,9 @@ func TestNetReportItems(t *testing.T) {
 		case 1:
 			ret = ref(ctest_nox_xxx_netReportEquip_4D8540(a1, item.ptr(0), int32(r.IntN(2))))
 		case 2:
-			ret = refs.ref(uint32(ctest_nox_xxx_netReportDequip_4D84C0(a1, item.ptr(0))))
+			ret = refs.ref(uint32(ctest_nox_xxx_netReportDequip_4D84C0(a1, (*nox_object_t)(item.ptr(0)))))
 		case 3:
-			ret = ctest_nox_xxx_netReportAcquireCreature_4D91A0(a1, u.ptr(0)) != 0
+			ret = ctest_nox_xxx_netReportAcquireCreature_4D91A0(a1, (*nox_object_t)(u.ptr(0))) != 0
 		case 4:
 			ret = ctest_nox_xxx_netMonitorCreature_4D9250(a1, u.addr(0)) != 0
 		case 5:
@@ -103,9 +103,9 @@ func TestNetReportItems(t *testing.T) {
 		case 6:
 			ret = refs.ref(uint32(ctest_nox_xxx_netReportTotalMana_4D88C0(a1, u.addr(0))))
 		case 7:
-			ret = ctest_nox_xxx_netReportPickup_4D8A60(a1, item.ptr(0)) != 0
+			ret = ctest_nox_xxx_netReportPickup_4D8A60(a1, (*nox_object_t)(item.ptr(0))) != 0
 		case 8:
-			ret = ctest_nox_xxx_netReportModifiablePickup_4D8AD0(a1, item.ptr(0)) != 0
+			ret = ctest_nox_xxx_netReportModifiablePickup_4D8AD0(a1, (*nox_object_t)(item.ptr(0))) != 0
 		case 9:
 			ret = ref(ctest_nox_xxx_netSendPlrHealthToTeam_4D86E0(int32([]int{0, 1, 2, 3, 31}[r.IntN(5)])))
 		default:
@@ -113,7 +113,7 @@ func TestNetReportItems(t *testing.T) {
 			if len(pis) > 0 && r.IntN(4) != 0 {
 				pi = pis[r.IntN(len(pis))]
 			}
-			ctest_sub_4DDE10(a1, pi.ptr(0))
+			ctest_sub_4DDE10(a1, (*nox_playerInfo)(pi.ptr(0)))
 		}
 		res = append(res, ret, flag.u32(0), net.sent(), net.seqs.clone())
 	}

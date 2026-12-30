@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 func ctest_sub_461010() {
 	sub_461010()
@@ -14,10 +17,10 @@ func ctest_nox_xxx_buttonFindFirstEmptySlot_461250() int32 {
 func ctest_sub_461B50() unsafe.Pointer {
 	return unsafe.Pointer(sub_461B50())
 }
-func ctest_sub_4626C0(a1 int32) float64 {
+func ctest_sub_4626C0(a1 *client.Drawable) float64 {
 	return sub_4626C0(a1)
 }
-func ctest_sub_462700(a1 int32) float64 {
+func ctest_sub_462700(a1 *client.Drawable) float64 {
 	return sub_462700(a1)
 }
 func ctest_sub_4633B0(a1 int32, a2, a3 unsafe.Pointer) int32 {
@@ -26,17 +29,17 @@ func ctest_sub_4633B0(a1 int32, a2, a3 unsafe.Pointer) int32 {
 func ctest_sub_464770(a1, a2 int32, a3 uint32) int32 {
 	return sub_464770(a1, a2, a3)
 }
-func ctest_nox_xxx_clientTradeMB_4657E0(a1 unsafe.Pointer) int8 {
-	return nox_xxx_clientTradeMB_4657E0((*uint32)(a1))
+func ctest_nox_xxx_clientTradeMB_4657E0(a1 *int2) int8 {
+	return nox_xxx_clientTradeMB_4657E0(a1)
 }
-func ctest_sub_4658A0(a1 int32, a2 unsafe.Pointer) {
-	sub_4658A0(a1, (*int2)(a2))
+func ctest_sub_4658A0(a1 int32, a2 *int2) {
+	sub_4658A0(a1, a2)
 }
-func ctest_sub_465CD0(a1 unsafe.Pointer, a2, a3, a4 int32) {
-	sub_465CD0((*uint32)(a1), a2, a3, a4)
+func ctest_sub_465CD0(a1 *int2, a2, a3, a4 int32) {
+	sub_465CD0(a1, a2, a3, a4)
 }
-func ctest_sub_466220(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return sub_466220(a1, a2, (*int32)(a3), a4)
+func ctest_sub_466220(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
+	return sub_466220(a1, a2, a3, a4)
 }
 func ctest_sub_466550(a1 int32, a2 uint32) int32 {
 	return sub_466550(a1, a2)

@@ -22,13 +22,15 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/binfile"
-	"github.com/opennox/opennox/v1/internal/cryptfile"
-	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/nxz"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/internal/cryptfile"
+	"github.com/opennox/opennox/v1/internal/nxz"
+	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 var (
@@ -221,7 +223,7 @@ func (s *Server) nox_xxx_serverParseEntireMap_4CFCE0(cf *cryptfile.CryptFile) er
 			if err := obj.CallXfer(nil); err != nil {
 				return fmt.Errorf("cannot decode map object: %q: %w", sect, err)
 			}
-			legacy.Nox_xxx_servMapLoadPlaceObj_4F3F50(obj, 0, nil)
+			legacy.Nox_xxx_servMapLoadPlaceObj_4F3F50(obj, nil, nil)
 		}
 	}
 	if s.WPs.Sub_579CA0() == 0 {
@@ -404,7 +406,7 @@ func nox_server_mapRWObjectData_504CF0_Read(cf *cryptfile.CryptFile, a2 unsafe.P
 		if a2 != nil {
 			v16a2 = v16
 		}
-		if legacy.Nox_xxx_servMapLoadPlaceObj_4F3F50(obj, 0, v16a2) == 1 && v11 {
+		if legacy.Nox_xxx_servMapLoadPlaceObj_4F3F50(obj, nil, (*xfer.Int2)(v16a2)) == 1 && v11 {
 			legacy.Nox_xxx_unitSetDecayTime_511660(obj, v7)
 		}
 		v12, _ = cf.ReadU16()
@@ -414,7 +416,7 @@ func nox_server_mapRWObjectData_504CF0_Read(cf *cryptfile.CryptFile, a2 unsafe.P
 	}
 }
 
-func nox_server_mapRWObjectData_504CF0_Write(cf *cryptfile.CryptFile, a2 unsafe.Pointer) error {
+func nox_server_mapRWObjectData_504CF0_Write(cf *cryptfile.CryptFile, a2 *image.Point) error {
 	s := noxServer
 	for it := s.Objs.First(); it != nil; it = it.Next() {
 		pos := it.Pos()
@@ -447,8 +449,8 @@ func nox_server_mapRWObjectData_504CF0_Write(cf *cryptfile.CryptFile, a2 unsafe.
 	return fmt.Errorf("object write failed")
 }
 
-func sub_4280E0(pt image.Point, a2p unsafe.Pointer) bool {
-	corners := unsafe.Slice((*image.Point)(a2p), 4)
+func sub_4280E0(pt image.Point, a2p *image.Point) bool {
+	corners := unsafe.Slice(a2p, 4)
 	top, left, right, bottom := corners[0], corners[1], corners[2], corners[3]
 	if pt.X < left.X || pt.X > right.X || pt.Y < top.Y || pt.Y > bottom.Y {
 		return false
@@ -478,12 +480,12 @@ func nox_server_mapRWObjectData_504CF0(cf *cryptfile.CryptFile, ptr unsafe.Point
 	defer free()
 	v16p := unsafe.Pointer(bounds)
 	if ptr != nil {
-		legacy.Sub_428170(ptr, v16p)
+		legacy.Sub_428170((*mapio.MapCorners)(ptr), v16p)
 	}
 	if cf.ReadOnly() {
 		return nox_server_mapRWObjectData_504CF0_Read(cf, ptr, v16p)
 	}
-	return nox_server_mapRWObjectData_504CF0_Write(cf, ptr)
+	return nox_server_mapRWObjectData_504CF0_Write(cf, (*image.Point)(ptr))
 }
 
 func (s *Server) Nox_xxx_mapReset5028E0() {
@@ -556,7 +558,7 @@ func (s *Server) Nox_xxx_free503F40() {
 			var next2 *mapTileNode
 			for it2 := it.Tile.Next; it2 != nil; it2 = next2 {
 				next2 = it2.Next
-				legacy.Nox_xxx_tileFreeTileOne_4221E0(unsafe.Pointer(it2))
+				legacy.Nox_xxx_tileFreeTileOne_4221E0((*mapio.Tile)(unsafe.Pointer(it2)))
 			}
 			it.Tile = nil
 			alloc.FreePtr(unsafe.Pointer(it))

@@ -79,7 +79,7 @@ func TestGlobals292And293DrawAndBubblePointerBehavior(t *testing.T) {
 		defer freeWTxt()
 		stU16(wtxt, 0, 'H')
 		stU16(wtxt, 2, 'i')
-		ctest_nox_xxx_createTextBubble_48D880(pkt, wtxt)
+		ctest_nox_xxx_createTextBubble_48D880((*textBubblePacket292)(pkt), wtxt)
 		require.NotEqual(t, uint32(0), memmap.Uint32(0x5D4594, 1197368))
 
 		// Second bubble with duration=0 at non-overlapping position to exercise default duration calc & tail append.
@@ -87,7 +87,7 @@ func TestGlobals292And293DrawAndBubblePointerBehavior(t *testing.T) {
 		stU16(pkt, 4, 500)
 		stU16(pkt, 6, 400)
 		stU16(pkt, 9, 0)
-		ctest_nox_xxx_createTextBubble_48D880(pkt, wtxt)
+		ctest_nox_xxx_createTextBubble_48D880((*textBubblePacket292)(pkt), wtxt)
 
 		// Viewport int32[6]: Screen.Min(10,10), Screen.Max(630,470), World.Min(100,100)
 		vp, freeVP := alloc.Calloc(1, 128)
@@ -105,7 +105,7 @@ func TestGlobals292And293DrawAndBubblePointerBehavior(t *testing.T) {
 		// Multiplayer mode triggers clamping against Screen.Min/Screen.Max.
 		setGameFlags(t, 1)
 		ctest_sub_48DCF0(vp)
-		ctest_sub_48D990(vp)
+		ctest_sub_48D990((*nox_draw_viewport_t)(vp))
 	}
 
 	// 2. globals293: sub_495500 (13 sites) — death message banner layout with killer, assist, victim netcodes & damage kinds.
@@ -124,11 +124,11 @@ func TestGlobals292And293DrawAndBubblePointerBehavior(t *testing.T) {
 
 		msg, freeMsg := alloc.Calloc(5, 4)
 		defer freeMsg()
-		stU32(msg, 0, 11)  // killer
-		stU32(msg, 4, 22)  // assist
-		stU32(msg, 8, 33)  // victim
-		stU32(msg, 12, 1)  // cause
-		stU32(msg, 16, 2)  // kind=2 (spell/ability)
+		stU32(msg, 0, 11) // killer
+		stU32(msg, 4, 22) // assist
+		stU32(msg, 8, 33) // victim
+		stU32(msg, 12, 1) // cause
+		stU32(msg, 16, 2) // kind=2 (spell/ability)
 		_ = ctest_sub_495500(msg)
 
 		// Also kind=1 (thing lookup) and kind=0 (fallback icon).
@@ -151,7 +151,7 @@ func TestGlobals292And293DrawAndBubblePointerBehavior(t *testing.T) {
 		defer freePt()
 		stU16(pt, 0, 200)
 		stU16(pt, 2, 300)
-		res := ctest_nox_xxx_fxDrawTurnUndead_499880(pt)
+		res := ctest_nox_xxx_fxDrawTurnUndead_499880((*point16_293)(pt))
 		require.Equal(t, unsafe.Pointer(dr), res)
 		require.Equal(t, uint32(200), dr.Field_81)
 		require.Equal(t, uint32(300), dr.Field_82)
@@ -196,12 +196,12 @@ func TestGlobals301And303GUIPointerBehavior(t *testing.T) {
 		btnDown := newFakeGUIWin(t, 9103, stub94)
 
 		ctest_stub94_reset(0)
-		ctest_sub_466220(0, 16391, unsafe.Pointer(btnUp), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(btnUp)), 0)
 		require.Equal(t, uint32(50), ldU32(g512.ptr(0), 0))
 		require.Equal(t, int32(1), ctest_stub94_calls())
 
 		ctest_stub94_reset(0)
-		ctest_sub_466220(0, 16391, unsafe.Pointer(btnDown), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(btnDown)), 0)
 		require.Equal(t, uint32(100), ldU32(g512.ptr(0), 0))
 		require.Equal(t, int32(1), ctest_stub94_calls())
 	}
@@ -222,17 +222,17 @@ func TestGlobals301And303GUIPointerBehavior(t *testing.T) {
 		stU32(unsafe.Pointer(w), 8*4, 0) // index 0
 
 		// Branch A: total >= 1 (5 bars -> segmented tube draw).
-		require.Equal(t, int32(1), ctest_sub_471250(unsafe.Pointer(w)))
+		require.Equal(t, int32(1), ctest_sub_471250((*nox_window)(unsafe.Pointer(w))))
 		// Branch B: total == 0 (solid tube draw).
 		stU32(gWinArr.ptr(0), 8, 0)
-		require.Equal(t, int32(1), ctest_sub_471250(unsafe.Pointer(w)))
+		require.Equal(t, int32(1), ctest_sub_471250((*nox_window)(unsafe.Pointer(w))))
 		// sub_471450: draws count string for slot 0.
-		require.Equal(t, int32(1), ctest_sub_471450(unsafe.Pointer(w)))
+		require.Equal(t, int32(1), ctest_sub_471450((*nox_window)(unsafe.Pointer(w))))
 
 		// nox_xxx_guiBottleSlotDrawFn_471A80: sets drawable pos [3..4] and calls draw fn at [75] (nil-safe when count>0 & dr=0).
 		*memmap.PtrUint16(0x5D4594, 1090312) = 3 // bottle count
 		*memmap.PtrUint32(0x5D4594, 1090296) = 0 // no drawable fn needed for text draw
-		_ = ctest_nox_xxx_guiBottleSlotDrawFn_471A80(unsafe.Pointer(w))
+		_ = ctest_nox_xxx_guiBottleSlotDrawFn_471A80((*nox_window)(unsafe.Pointer(w)))
 	}
 
 	// 3. globals276: nox_thing_maiden_draw (4 sites) — exercises material color slots [573..578] when drawable has color data.
@@ -242,7 +242,7 @@ func TestGlobals301And303GUIPointerBehavior(t *testing.T) {
 		dr, freeDr := alloc.New(client.Drawable{})
 		defer freeDr()
 		// Exercise maiden draw early/null-safe check.
-		_ = ctest_nox_thing_maiden_draw(vp, unsafe.Pointer(dr))
+		_ = ctest_nox_thing_maiden_draw((*nox_draw_viewport_t)(vp), (*nox_drawable)(unsafe.Pointer(dr)))
 		_ = binary.LittleEndian
 	}
 }

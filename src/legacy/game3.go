@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of GAME3.c, GAME2_3.c, GameEx.c, GAME1.c, client__draw__magicdrw.c,
@@ -31,10 +32,10 @@ func sub_4A2830(a1, a2 int32, a3 *uint32) *uint32 {
 	return a3
 }
 
-func sub_4A4800(a1 int32) int32 {
+func sub_4A4800(a1 *gui.ScrollListBoxData) int32 {
 	// The index of the first item (of 524 bytes) after the first one with a value above the
 	// one at 54, or 0. The first value is compared unsigned, as in C.
-	list := (*gui.ScrollListBoxData)(intPtr(a1))
+	list := a1
 	v := int32(int16(list.Field_13_1))
 	if list.Items.Field_0 > uint32(v) {
 		return 0
@@ -76,8 +77,8 @@ func sub_49E3C0(a1 *uint32, a2 int32, a3 uint32) {
 	}
 }
 
-func getPlayerClassFromObjPtr(a1 int32) int8 {
-	return int8(int8(uint8(unitPlayerInfo(intPtr(a1)).PlayerClass())))
+func getPlayerClassFromObjPtr(a1 *server.Object) int8 {
+	return int8(int8(uint8(unitPlayerInfo(a1).PlayerClass())))
 }
 
 func getFlagValueFromFlagIndex(a1 int32) int32 {

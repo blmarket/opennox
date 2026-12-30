@@ -10,6 +10,6 @@ func ctest_nox_xxx_spellTurnUndeadDelete_531420(a1 int32) int32 {
 	return nox_xxx_spellTurnUndeadDelete_531420(a1)
 }
 
-func ctest_sub_4D79C0(a1 unsafe.Pointer) int32 {
-	return sub_4D79C0((*nox_object_t)(a1))
+func ctest_sub_4D79C0(a1 *nox_object_t) int32 {
+	return sub_4D79C0(a1)
 }

@@ -67,15 +67,15 @@ func TestPacketFieldsAdd(t *testing.T) {
 			var ret unsafe.Pointer
 			switch k {
 			case 0:
-				ret = ctest_sub_42BCE0(p.ptr(0), id, a3)
+				ret = ctest_sub_42BCE0((*nox_packet_t)(p.ptr(0)), id, a3)
 			case 1:
-				ret = ctest_sub_42BD50(p.ptr(0), id, a3)
+				ret = ctest_sub_42BD50((*nox_packet_t)(p.ptr(0)), id, a3)
 			case 2:
-				ret = ctest_sub_42BDC0(p.ptr(0), id, a3)
+				ret = ctest_sub_42BDC0((*nox_packet_t)(p.ptr(0)), id, a3)
 			case 3:
-				ret = ctest_sub_42BE30(p.ptr(0), id, str)
+				ret = ctest_sub_42BE30((*nox_packet_t)(p.ptr(0)), id, str)
 			default:
-				ret = ctest_sub_42BEA0(p.ptr(0), id, data.ptr(0), n)
+				ret = ctest_sub_42BEA0((*nox_packet_t)(p.ptr(0)), id, data.ptr(0), n)
 			}
 			require.NotNil(t, ret)
 			// (The result is the new head of the packet, of the previous head next: a field of

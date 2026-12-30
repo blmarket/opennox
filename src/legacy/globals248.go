@@ -33,7 +33,7 @@ func nox_xxx_monsterShieldBlockStart_532070(a1 int32) int8 {
 	nox_xxx_monsterPopAction_50A160((*nox_object_t)(p))
 	res := uint8(AsObjectP(p).ObjSubClass)
 	if res&0x10 == 0 {
-		res = uint8(uintptr(pushAction(p, 22, "nox_xxx_monsterShieldBlockStart_532070")))
+		res = uint8(uintptr(pushAction((*nox_object_t)(p), 22, "nox_xxx_monsterShieldBlockStart_532070")))
 	}
 	return int8(res)
 }
@@ -73,4 +73,3 @@ func nox_xxx_mapgenMakeScript_502790(a1 *FILE, a2 *int8) int32 {
 	}
 	return int32(v7)
 }
-

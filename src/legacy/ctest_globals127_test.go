@@ -2,15 +2,18 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_clientDequip_464B70(a1 int32) int32 {
+func ctest_nox_xxx_clientDequip_464B70(a1 *client.Drawable) int32 {
 	return nox_xxx_clientDequip_464B70(a1)
 }
 
-func ctest_nox_xxx_clientEquip_4623B0(a1 int32) int32 {
+func ctest_nox_xxx_clientEquip_4623B0(a1 *client.Drawable) int32 {
 	return nox_xxx_clientEquip_4623B0(a1)
 }
 
@@ -18,7 +21,7 @@ func ctest_nox_xxx_send2ServInvenFail_461630(a1 int16) int32 {
 	return nox_xxx_send2ServInvenFail_461630(a1)
 }
 
-func ctest_nox_xxx_clientReportSecondaryWeapon_4BF010(a1 int32) int32 {
+func ctest_nox_xxx_clientReportSecondaryWeapon_4BF010(a1 *client.Drawable) int32 {
 	return nox_xxx_clientReportSecondaryWeapon_4BF010(a1)
 }
 
@@ -54,7 +57,7 @@ func ctest_sub_479840(a1 int16) int32 {
 	return sub_479840(a1)
 }
 
-func ctest_nox_xxx_clientTrade_0_4C08E0(a1 int32) int32 {
+func ctest_nox_xxx_clientTrade_0_4C08E0(a1 *client.Drawable) int32 {
 	return nox_xxx_clientTrade_0_4C08E0(a1)
 }
 

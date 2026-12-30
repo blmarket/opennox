@@ -66,12 +66,12 @@ func nox_script_readWriteZzz_541670(cpath, cpath2, cdst *int8) int {
 	return Nox_script_readWriteZzz_541670((*byte)(unsafe.Pointer(cpath)), (*byte)(unsafe.Pointer(cpath2)), (*byte)(unsafe.Pointer(cdst)))
 }
 
-func nox_xxx_scriptCallByEventBlock_502490(a1 unsafe.Pointer, a2, a3 unsafe.Pointer, eventCode int32) unsafe.Pointer {
-	return GetServer().NoxScriptC().ScriptCallback((*server.ScriptCallback)(a1), AsObjectP(a2), AsObjectP(a3), server.ScriptEventType(eventCode))
+func nox_xxx_scriptCallByEventBlock_502490(a1 *server.ScriptCallback, a2 *server.Object, a3 *server.Object, eventCode int32) unsafe.Pointer {
+	return GetServer().NoxScriptC().ScriptCallback(a1, a2, a3, server.ScriptEventType(eventCode))
 }
 
-func nox_script_callByIndex_507310(index int, a2 unsafe.Pointer, a3 unsafe.Pointer) {
-	if err := GetServer().S().NoxScriptVM.CallByIndex(index, AsObjectP(a2), AsObjectP(a3)); err != nil {
+func nox_script_callByIndex_507310(index int, a2 *server.Object, a3 *server.Object) {
+	if err := GetServer().S().NoxScriptVM.CallByIndex(index, a2, a3); err != nil {
 		scriptLog.Println(err)
 	}
 }

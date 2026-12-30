@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -31,14 +32,14 @@ func nox_xxx_checkFacade_4117E0(tile *nox_tileDef_t) int32 {
 	}
 }
 
-func sub_4C4EC0(a1 *uint32, a2 int32) int8 {
+func sub_4C4EC0(a1 *nox_draw_viewport_t, a2 *client.Drawable) int8 {
 	// The volume (of 128 at most, or -1 for the buff 21 of the drawable of the player) of the
 	// distance of the point a2 (at 12) to the center of the rectangle a1 (at 16, of sizes at 32).
 	if dr := (*nox_drawable)(*(*unsafe.Pointer)(memmap.PtrOff(0x852978, 8))); dr != nil && bool(nox_client_drawable_testBuff_4356C0(dr, 21)) {
 		return -1
 	}
-	vp := (*nox_draw_viewport_t)(unsafe.Pointer(a1))
-	dr := AsDrawableP(intPtr(a2))
+	vp := a1
+	dr := a2
 	v3 := int32(uint32(dr.PosVec.X) - uint32(vp.width)/2 - uint32(vp.field_4))
 	v4 := int32(uint32(dr.PosVec.Y) - uint32(vp.height)/2 - uint32(vp.field_5))
 	v5 := int32(128 - uint32((v3*v3+v4*v4)<<7)/memmap.Uint32(0x587000, 185464))

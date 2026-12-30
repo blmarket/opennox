@@ -67,8 +67,8 @@ func nox_xxx_playerSpell_4FB2A0_magic_plyrspel(up *nox_object_t) {
 	GetServer().PlayerSpell(asObjectS(up))
 }
 
-func nox_xxx_updateSpellRelated_424830(p unsafe.Pointer, ph int) unsafe.Pointer {
-	return ((*server.PhonemeLeaf)(p)).Next(spell.Phoneme(ph)).C()
+func nox_xxx_updateSpellRelated_424830(p *server.PhonemeLeaf, ph int) unsafe.Pointer {
+	return (p).Next(spell.Phoneme(ph)).C()
 }
 
 func nox_common_playerInfoGetFirst_416EA0() *nox_playerInfo {
@@ -298,7 +298,7 @@ func Nox_xxx_player_4E3CE0() int {
 }
 
 func Sub_425E90(pl *server.Player, a2 int8) {
-	sub_425E90(pl.C(), int8(a2))
+	sub_425E90(pl, int8(a2))
 }
 
 func Sub_4E55F0(pli ntype.PlayerInd) {

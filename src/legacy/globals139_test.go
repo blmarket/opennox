@@ -112,7 +112,7 @@ func TestPotionsInventorySounds(t *testing.T) {
 			v1.set32(296, []uint32{0, 0, 1}[r.IntN(3)])
 			v1.set32(568, []uint32{0, 0, 1}[r.IntN(3)])
 			a1.setPtr(152, v1)
-			ret = []any{ctest_sub_4526F0(a1.addr(0)), v1.clone()}
+			ret = []any{ctest_sub_4526F0((*soundHolder139)(intPtr(a1.addr(0)))), v1.clone()}
 		case 5:
 			for i := range ping {
 				ping[i] = 0

@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the protections of the items, the checks of the items of the tables of the spells,
@@ -69,23 +70,22 @@ func itemTableHas(off uintptr, a2 func() uint32) int32 {
 	return 0
 }
 
-func sub_4F2700(a1 int32) int32 {
+func sub_4F2700(a1 *server.Object) int32 {
 	// Whether the item a1 (of its flags at 12, and its data at 736) is of the tables: of the spell
 	// of the byte of its data (at 207108, of the flag 1), of the guide of the name of its data (at
 	// 207796, of the flag 2), or of an ability of the byte of its data from 1 to 5 (of the flag 4).
-	p := intPtr(a1)
-	v1 := uint32(AsObjectP(p).ObjSubClass)
+	v1 := uint32(a1.ObjSubClass)
 	if v1&1 != 0 {
-		return itemTableHas(207108, func() uint32 { return uint32(*(*uint8)(AsObjectP(p).UseData.Ptr)) })
+		return itemTableHas(207108, func() uint32 { return uint32(*(*uint8)(a1.UseData.Ptr)) })
 	}
 	if v1&2 != 0 {
-		v5 := uint32(nox_xxx_guide_427010((*int8)(AsObjectP(p).UseData.Ptr)))
+		v5 := uint32(nox_xxx_guide_427010((*int8)(a1.UseData.Ptr)))
 		return itemTableHas(207796, func() uint32 { return v5 })
 	}
 	if v1&4 == 0 {
 		return 0
 	}
-	if v8 := *(*uint8)(AsObjectP(p).UseData.Ptr); v8 == 0 || v8 >= 6 {
+	if v8 := *(*uint8)(a1.UseData.Ptr); v8 == 0 || v8 >= 6 {
 		return 0
 	}
 	return 1

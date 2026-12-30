@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -66,11 +69,11 @@ func ctest_sub_4E40F0() float64 {
 	return sub_4E40F0()
 }
 
-func ctest_nox_xxx_unitRaise_4E46F0(a1 unsafe.Pointer, a2 float32) {
-	nox_xxx_unitRaise_4E46F0((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_unitRaise_4E46F0(a1 *nox_object_t, a2 float32) {
+	nox_xxx_unitRaise_4E46F0(a1, a2)
 }
 
-func ctest_nox_xxx_objectGetMass_4E4A70(a1 int32) float64 {
+func ctest_nox_xxx_objectGetMass_4E4A70(a1 *server.Object) float64 {
 	return nox_xxx_objectGetMass_4E4A70(a1)
 }
 
@@ -86,6 +89,6 @@ func ctest_nox_xxx_collideReflect_57B810(a1 unsafe.Pointer, a2 int32) int32 {
 	return nox_xxx_collideReflect_57B810((*float32)(a1), a2)
 }
 
-func ctest_nox_xxx_map_57B850(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return nox_xxx_map_57B850((*float2)(a1), (*float32)(a2), (*float2)(a3))
+func ctest_nox_xxx_map_57B850(a1 *float2, a2 unsafe.Pointer, a3 *float2) int32 {
+	return nox_xxx_map_57B850(a1, (*float32)(a2), a3)
 }

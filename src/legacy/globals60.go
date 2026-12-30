@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions that delete the undead killers of a spell, and reset the quests and the marks of a
 // player for the others, ported to Go. They keep their C names and signatures, for the C code that
@@ -21,7 +24,7 @@ func nox_xxx_spellTurnUndeadDelete_531420(a1 int32) int32 {
 func sub_4D79C0(a1p *nox_object_t) int32 {
 	// Resets the quest of the player of the unit, and its marks (at 324, 452, 484 and 516 of the
 	// data) of the units of the players.
-	ind := int(unitPlayerInfo(unsafe.Pointer(a1p)).PlayerInd)
+	ind := int(unitPlayerInfo((*server.Object)(unsafe.Pointer(a1p))).PlayerInd)
 	sub_4D9D20(255, a1p)
 	sub_4D6000(a1p)
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {

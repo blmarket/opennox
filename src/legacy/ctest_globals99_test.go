@@ -6,6 +6,6 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_unitUnFreeze_4E7A60(a1 unsafe.Pointer, a2 int32) int8 {
-	return nox_xxx_unitUnFreeze_4E7A60((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_unitUnFreeze_4E7A60(a1 *nox_object_t, a2 int32) int8 {
+	return nox_xxx_unitUnFreeze_4E7A60(a1, a2)
 }

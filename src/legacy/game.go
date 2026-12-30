@@ -586,10 +586,10 @@ func Nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 	nox_xxx_mapSwitchLevel_4D12E0_tileFree()
 }
 func Sub_57A1E0(a1 *server.Settings2, a2 string, a3 unsafe.Pointer, a4 int, a5 noxflags.GameFlag) {
-	sub_57A1E0((*int32)(unsafe.Pointer(a1)), internCStr(a2), (*int32)(a3), int8(a4), int16(a5))
+	sub_57A1E0(a1, internCStr(a2), (*int32)(a3), int8(a4), int16(a5))
 }
 func Sub_57AAA0(a1 string, a2 *server.Settings2, a3 unsafe.Pointer) {
-	sub_57AAA0(internCStr(a1), (*int8)(unsafe.Pointer(a2)), (*int32)(a3))
+	sub_57AAA0(internCStr(a1), (*int8)(unsafe.Pointer(a2)), (*nox_list_item_t)(a3))
 }
 func Sub_4EF660(a1 *server.Object) {
 	sub_4EF660(asObjectC(a1))

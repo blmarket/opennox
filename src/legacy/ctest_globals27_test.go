@@ -14,16 +14,16 @@ func ctestvar_nox_server_kickQuestPlayerMinVotes_229992() (unsafe.Pointer, int) 
 	return unsafe.Pointer(&nox_server_kickQuestPlayerMinVotes_229992), int(unsafe.Sizeof(nox_server_kickQuestPlayerMinVotes_229992))
 }
 
-func ctest_sub_5067B0(a1 unsafe.Pointer) {
-	sub_5067B0((*nox_vote_t)(a1))
+func ctest_sub_5067B0(a1 *nox_vote_t) {
+	sub_5067B0(a1)
 }
 
 func ctest_sub_506A20(a1 int32, a2 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_506A20(a1, a2))
 }
 
-func ctest_sub_506740(a1 unsafe.Pointer) int32 {
-	return sub_506740((*nox_object_t)(a1))
+func ctest_sub_506740(a1 *nox_object_t) int32 {
+	return sub_506740(a1)
 }
 
 func ctest_sub_506DE0(a1 int32) {

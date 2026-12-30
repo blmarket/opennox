@@ -24,9 +24,9 @@ func sub_4D0D70() int32 {
 	return bool2Cint(memmap.Uint32(0x5D4594, 1548484) != 0 || noxflags.HasEngine(noxflags.EngineNoRendering))
 }
 
-func nox_xxx_mapWall_426A80(a1 *int32) {
-	*memmap.PtrUint32(0x5D4594, 739980) = (*mapPoint)(unsafe.Pointer(a1)).X
-	*memmap.PtrUint32(0x5D4594, 739984) = (*mapPoint)(unsafe.Pointer(a1)).Y
+func nox_xxx_mapWall_426A80(a1 *mapPoint) {
+	*memmap.PtrUint32(0x5D4594, 739980) = a1.X
+	*memmap.PtrUint32(0x5D4594, 739984) = a1.Y
 }
 
 func nox_xxx_clientStoreLastButton_45DAD0(a1 int32) {

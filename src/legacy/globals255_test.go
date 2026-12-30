@@ -17,6 +17,8 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
 )
 
 // Unit tests of C functions of the reads and the writes (of the crypt file) of the handlers of the
@@ -241,7 +243,7 @@ func TestXferScriptsSpellsActionsTiles(t *testing.T) {
 			}
 			h0 := sa1.u32(4)
 			open(read, fail, data)
-			ret := ctest_nox_xxx_xferReadScriptHandler_4F5580(sa1.addr(0), p)
+			ret := ctest_nox_xxx_xferReadScriptHandler_4F5580((*server.ScriptCallback)(intPtr(sa1.addr(0))), p)
 			res = append(res, "script", read, fail, flag, data, h0, null, ret, sa1.clone(), sa2.clone(), done(read))
 		case 1:
 			// The tables of the spells (a4 of none of 0) or of the abilities: of rows a2 (of none,
@@ -429,7 +431,7 @@ func TestXferScriptsSpellsActionsTiles(t *testing.T) {
 				}
 			}
 			open(read, fail, data)
-			ret := ctest_sub_52A440(int32(r.Uint32()), act.addr(0), a3)
+			ret := ctest_sub_52A440(int32(r.Uint32()), (*server.AIStackItem)(intPtr(act.addr(0))), a3)
 			out := done(read)
 			res = append(res, "actions", read, fail, append([]string(nil), names...), id0, a3, data, ret, act.u32(0))
 			if read {
@@ -483,7 +485,7 @@ func TestXferScriptsSpellsActionsTiles(t *testing.T) {
 				}
 			}
 			open(read, fail, data)
-			ret := ctest_nox_xxx_tileReadOne_422A40(int32(r.Uint32()), tile.ptr(0))
+			ret := ctest_nox_xxx_tileReadOne_422A40(int32(r.Uint32()), (*mapio.Tile)(tile.ptr(0)))
 			// The tile, and its subtiles (of the pool of the free list, or of the list before).
 			var list []any
 			for p, k := tile.u32(16), 0; p != 0 && k < 300; k++ {

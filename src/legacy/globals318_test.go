@@ -8,8 +8,10 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles318(t *testing.T) {
@@ -133,14 +135,14 @@ func TestSmallLegacyFiles318(t *testing.T) {
 		defer freeBuf()
 		p := int32(uintptr(unsafe.Pointer(&buf[0])))
 		add32(uint32(ctest_500DA0(p)))
-		add32(uint32(ctest_500F40(0, unsafe.Pointer(&buf[0]))))
-		add32(uint32(ctest_500F40(p, unsafe.Pointer(&buf[0]))))
-		add32(uint32(ctest_500F40(p, nil)))
-		add32(uint32(ctest_501690(p)))
+		add32(uint32(ctest_500F40(nil, (*types.Pointf)(unsafe.Pointer(&buf[0])))))
+		add32(uint32(ctest_500F40((*server.DurSpell)(intPtr(p)), (*types.Pointf)(unsafe.Pointer(&buf[0])))))
+		add32(uint32(ctest_500F40((*server.DurSpell)(intPtr(p)), nil)))
+		add32(uint32(ctest_501690((*server.DurSpell)(intPtr(p)))))
 
 		oldGlyph := *memmap.PtrUint32(0x5D4594, 1570280)
 		*memmap.PtrUint32(0x5D4594, 1570280) = 77
-		ctest_5017F0(0)
+		ctest_5017F0(nil)
 		*memmap.PtrUint32(0x5D4594, 1570280) = oldGlyph
 
 		// sub_501C00 with player having polygon byte at playerInfo+3668

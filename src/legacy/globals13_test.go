@@ -144,13 +144,13 @@ func TestMapgenFreeRooms(t *testing.T) {
 		require.Zero(t, head.u32(0))
 	}
 	for n := 0; n < 3; n++ {
-		ctest_sub_521A10(newMapgenRoom(n).ptr(0))
+		ctest_sub_521A10((*nox_mapgen_room_t)(newMapgenRoom(n).ptr(0)))
 	}
 }
 
 // listOfOwned makes the list at head of n items (in C memory, for the C code to free).
 func listOfOwned(head cmem, n int) []uint32 {
-	ctest_nox_common_list_clear_425760(head.ptr(0))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 	var items []uint32
 	for i := 0; i < n; i++ {
 		it := newOwned(16)

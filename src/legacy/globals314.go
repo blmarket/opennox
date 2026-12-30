@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -73,7 +74,7 @@ func sub_476E20() *uint32 {
 	return (*uint32)(unsafe.Pointer(v2))
 }
 
-func nox_xxx_clientOnCursorHover_477050(arg0 int32, a2 int32) {
+func nox_xxx_clientOnCursorHover_477050(arg0 int32, a2 *int2) {
 	if *memmap.PtrUint32(0x5D4594, 1096648) == 0 {
 		s, freeS := alloc.CString("Polyp")
 		*memmap.PtrUint32(0x5D4594, 1096648) = thingTypeIndByIDC((*int8)(unsafe.Pointer(s)))
@@ -112,7 +113,7 @@ func nox_xxx_clientOnCursorHover_477050(arg0 int32, a2 int32) {
 	v29 := int32(nox_float2int(float32(v23)))
 	v24 := float32(float64(int32(v2.PosVec.Y)) - float64(v2.ZSizeMin) - float64(int16(v2.ZVal)))
 	v8i := int32(nox_float2int(float32(v24)))
-	p2 := (*int2)(intPtr(a2))
+	p2 := a2
 	hit := false
 	var v15i, v16i int32
 	if v2.Shape.Kind == 2 {
@@ -183,7 +184,7 @@ func nox_xxx_clientOnCursorHover_477050(arg0 int32, a2 int32) {
 		*memmap.PtrUint32(0x5D4594, 1096628) = uint32(v22)
 		dword_5d4594_1096640 = unsafe.Pointer(v2)
 	}
-	if uint32(arg0) != *memmap.PtrUint32(0x852978, 8) && v22 > int32(dword_5d4594_1096636) && nox_xxx_client_57B400(arg0) != 0 {
+	if uint32(arg0) != *memmap.PtrUint32(0x852978, 8) && v22 > int32(dword_5d4594_1096636) && nox_xxx_client_57B400((*client.Drawable)(intPtr(arg0))) != 0 {
 		if dword_8531A0_2576 != 0 && AsPlayerP(unsafe.Pointer(uintptr(dword_8531A0_2576))).PlayerClass() == 1 &&
 			v2.TypeIDVal == *memmap.PtrUint32(0x5D4594, 1096632) {
 			if nox_client_spriteUnderCursorXxx_1096644 == nil {
@@ -290,7 +291,7 @@ func sub_478110() int32 {
 	return 1
 }
 
-func sub_478480(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
+func sub_478480(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 	if a2 != 16391 {
 		if a2 == 16393 {
 			dword_5d4594_1107036 = dword_5d4594_1098592 - uint32(a4)
@@ -300,7 +301,7 @@ func sub_478480(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 	if sub_45D9B0() != 0 {
 		return 0
 	}
-	v5 := nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a3)))
+	v5 := nox_xxx_wndGetID_46B0A0(a3)
 	nox_xxx_clientPlaySoundSpecial_452D80(766, 100)
 	switch v5 {
 	case 3801:
@@ -338,7 +339,7 @@ func sub_478480(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 			v8 = cur - 50 - (cur-50)%50
 		}
 		dword_5d4594_1107036 = uint32(v8)
-		g314_wnd_call94(int32(dword_5d4594_1098580), 16394, int32(int32(dword_5d4594_1098592)-v8), 0)
+		g314_wnd_call94((*nox_window)(intPtr(int32(dword_5d4594_1098580))), 16394, int32(int32(dword_5d4594_1098592)-v8), 0)
 	case 3809:
 		cur := int32(dword_5d4594_1107036)
 		mx := int32(dword_5d4594_1098592)
@@ -349,7 +350,7 @@ func sub_478480(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 			v7 = mx
 		}
 		dword_5d4594_1107036 = uint32(v7)
-		g314_wnd_call94(int32(dword_5d4594_1098580), 16394, int32(mx-v7), 0)
+		g314_wnd_call94((*nox_window)(intPtr(int32(dword_5d4594_1098580))), 16394, int32(mx-v7), 0)
 	}
 	return 0
 }
@@ -368,12 +369,12 @@ func sub_478650(a1 int32, a2 int32, a3 uint32) int32 {
 			}
 		case 19:
 			if dword_5d4594_1098628 == 2 {
-				g314_wnd_call94(int32(dword_5d4594_1098576), 16391, int32(*memmap.PtrInt32(0x5D4594, 1098584)), 0)
+				g314_wnd_call94((*nox_window)(intPtr(int32(dword_5d4594_1098576))), 16391, int32(*memmap.PtrInt32(0x5D4594, 1098584)), 0)
 				return 1
 			}
 		case 20:
 			if dword_5d4594_1098628 == 2 {
-				g314_wnd_call94(int32(dword_5d4594_1098576), 16391, int32(*memmap.PtrInt32(0x5D4594, 1098588)), 0)
+				g314_wnd_call94((*nox_window)(intPtr(int32(dword_5d4594_1098576))), 16391, int32(*memmap.PtrInt32(0x5D4594, 1098588)), 0)
 				return 1
 			}
 		default:
@@ -524,8 +525,8 @@ func sub_4799A0() int32 {
 	if w == nil {
 		return 0
 	}
-	nox_xxx_wndSetWindowProc_46B300(int32(uintptr(dword_5d4594_1123524)), (*[0]byte)(cptr_sub_479BE0))
-	nox_xxx_wndSetDrawFn_46B340(int32(uintptr(dword_5d4594_1123524)), (*[0]byte)(cptr_sub_479CB0))
+	nox_xxx_wndSetWindowProc_46B300((*nox_window)(dword_5d4594_1123524), (*[0]byte)(cptr_sub_479BE0))
+	nox_xxx_wndSetDrawFn_46B340((*nox_window)(dword_5d4594_1123524), (*[0]byte)(cptr_sub_479CB0))
 	nox_gui_winSetFunc96_46B070(w, cptr_sub_479D00)
 	v1 := nox_xxx_wndGetChildByID_46B0C0(w, 3904)
 	v2 := nox_xxx_wndGetChildByID_46B0C0(w, 3903)
@@ -548,18 +549,18 @@ func sub_4799A0() int32 {
 	v5.Up = uint32(uintptr(unsafe.Pointer(v2)))
 	v5.Down = uint32(uintptr(unsafe.Pointer(v10)))
 	v7 := nox_xxx_wndGetChildByID_46B0C0(w, 3906)
-	nox_xxx_wndSetDrawFn_46B340(int32(uintptr(unsafe.Pointer(v7))), (*[0]byte)(cptr_sub_479C40))
+	nox_xxx_wndSetDrawFn_46B340(v7, (*[0]byte)(cptr_sub_479C40))
 	nox_xxx_wnd_46ABB0(w, 0)
 	nox_window_set_hidden(w, 1)
 	dword_5d4594_1123520 = 0
 	return 1
 }
 
-func nox_xxx_guiDialog_479B00(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
+func nox_xxx_guiDialog_479B00(a1 int32, a2 int32, a3 *nox_window, a4 int32) int32 {
 	if a2 != 16391 {
 		return 0
 	}
-	v3 := nox_xxx_wndGetID_46B0A0((*nox_window)(unsafe.Pointer(a3)))
+	v3 := nox_xxx_wndGetID_46B0A0(a3)
 	if sub_45D9B0() != 0 {
 		return 0
 	}
@@ -585,15 +586,15 @@ func nox_xxx_guiDialog_479B00(a1 int32, a2 int32, a3 *int32, a4 int32) int32 {
 	return 0
 }
 
-func sub_479C40(a1 *uint32, a2 int32) int32 {
+func sub_479C40(a1 *nox_window, a2 *nox_window_data) int32 {
 	v2 := uint8(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
 	if sub_44D930() == 0 && (v2&0x7F) < 0x1E && (v2&8) != 0 {
 		var xLeft, yTop uint32
-		w := (*nox_window)(unsafe.Pointer(a1))
+		w := a1
 		nox_client_wndGetPosition_46AA60(w, &xLeft, &yTop)
 		sub_49CD30(int32(xLeft), int32(yTop), w.width, w.height-2, int32(*memmap.PtrInt32(0x5D4594, 1107052)), 4)
 	}
-	return int32(nox_xxx_wndButtonDrawNoImg_4A81D0((*nox_window)(unsafe.Pointer(a1)), (*nox_window_data)(unsafe.Pointer(uintptr(uint32(a2))))))
+	return int32(nox_xxx_wndButtonDrawNoImg_4A81D0(a1, a2))
 }
 
 func nox_xxx_edgeDraw_480EF0(a1 int32, a2 int32, a3 int32, a4 *int32, a5 *int32, a6 int32, a7 int32, a8 int32, a9 int32, a10 int32) *int32 {
@@ -732,16 +733,16 @@ func nox_xxx_edgeDraw_480EF0(a1 int32, a2 int32, a3 int32, a4 *int32, a5 *int32,
 	return nil
 }
 
-func tileStart(point *uint32, shift byte, pitch int) int {
-	xy := (*int2)(unsafe.Pointer(point))
+func tileStart(point *int2, shift byte, pitch int) int {
+	xy := point
 	row := int(xy.field_4) + int(dword_5d4594_3798840) - int(dword_5d4594_3798824)
 	col := int(xy.field_0) + int(dword_5d4594_3798836) - int(dword_5d4594_3798820)
 	return row*pitch + (col << shift)
 }
 
-func nox_xxx_tileDraw_4815E0(a1 *uint32, a2 int32) int8 {
+func nox_xxx_tileDraw_4815E0(a1 *int2, a2 *nox_video_bag_image_t) int8 {
 	buf := currentTilePixels()
-	src := asImage((*nox_video_bag_image_t)(intPtr(a2))).Pixdata()
+	src := asImage(a2).Pixdata()
 	if len(buf) == 0 || len(src) == 0 {
 		return 0
 	}
@@ -770,7 +771,7 @@ func nox_xxx_tileDraw_4815E0(a1 *uint32, a2 int32) int8 {
 	return int8(int8(184 - 256))
 }
 
-func sub_481770(a1 *uint32, a2 int32, a3 uint16) *int8 {
+func sub_481770(a1 *int2, a2 int32, a3 uint16) *int8 {
 	tile := &nox_tile_defs_arr[a3]
 	if !bool(get_nox_client_texturedFloors_154956()) && (tile.field_58&1) == 1 {
 		dword_5d4594_1193156 = 1

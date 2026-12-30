@@ -58,9 +58,9 @@ func TestQuickbarSwapsOfficial(t *testing.T) {
 			bar.setPtr(0, bars[1])
 			a2, a3 := int32(r.IntN(5)), int32(r.IntN(5))
 			if r.IntN(2) == 0 {
-				ctest_nox_xxx_clientSwapQuickbarKeys_45F300(bars[0].addr(0), a2, a3)
+				ctest_nox_xxx_clientSwapQuickbarKeys_45F300((*quickBar)(intPtr(bars[0].addr(0))), a2, a3)
 			} else {
-				ctest_sub_45F390(slots[0].addr(0), slots[1].addr(0), a2, a3)
+				ctest_sub_45F390((*quickRow)(intPtr(slots[0].addr(0))), (*quickRow)(intPtr(slots[1].addr(0))), a2, a3)
 			}
 			var tips []any
 			for _, w := range tg.wins {

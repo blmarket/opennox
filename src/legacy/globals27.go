@@ -18,8 +18,8 @@ func firstVote() *nox_vote_t {
 }
 
 // voterInfo is the player info of the unit, and its bit of the votes.
-func voterInfo(unit unsafe.Pointer) (unsafe.Pointer, uint32) {
-	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(unit).UpdateData).Player)
+func voterInfo(unit *server.Object) (unsafe.Pointer, uint32) {
+	pi := unsafe.Pointer(asPlayerUpdate(unit.UpdateData).Player)
 	return pi, 1 << (uint32(AsPlayerP(pi).PlayerInd) & 31)
 }
 
@@ -95,7 +95,7 @@ func sub_506740(a1 *nox_object_t) int32 {
 	if a1 == nil || AsObjectP(unsafe.Pointer(a1)).ObjClass&4 == 0 {
 		return int32(uintptr(unsafe.Pointer(a1)))
 	}
-	_, bit := voterInfo(unsafe.Pointer(a1))
+	_, bit := voterInfo((*server.Object)(unsafe.Pointer(a1)))
 	for v := firstVote(); v != nil; {
 		next := v.next
 		if uint32(v.players)&bit != 0 {
@@ -115,7 +115,7 @@ func sub_506DE0(a1 int32) {
 	if a1 == 0 || AsObjectP(intPtr(a1)).ObjClass&4 == 0 {
 		return
 	}
-	_, bit := voterInfo(intPtr(a1))
+	_, bit := voterInfo((*server.Object)(intPtr(a1)))
 	v := firstVote()
 	if v == nil {
 		return
@@ -160,7 +160,7 @@ func sub_506B00(a1, a2 int32) *uint32 {
 	if nox_server_resetQuestMinVotes_229988 == 0 || a2 == 0 {
 		return (*uint32)(res)
 	}
-	pi, bit := voterInfo(intPtr(a2))
+	pi, bit := voterInfo((*server.Object)(intPtr(a2)))
 	if AsPlayerP(pi).Field4792 == 0 {
 		return (*uint32)(pi)
 	}
@@ -191,7 +191,7 @@ func unvotePlayer(kind uint32, a1 int32, a2 *uint16) {
 		return
 	}
 	v := firstVote()
-	_, bit := voterInfo(intPtr(a1))
+	_, bit := voterInfo((*server.Object)(intPtr(a1)))
 	if v == nil {
 		return
 	}
@@ -223,7 +223,7 @@ func sub_506B80(a1, a2 int32, a3 *uint16) *uint32 {
 	if a2 == 0 {
 		return nil
 	}
-	pi, bit := voterInfo(intPtr(a2))
+	pi, bit := voterInfo((*server.Object)(intPtr(a2)))
 	if AsPlayerP(pi).Field4792 == 0 {
 		return (*uint32)(pi)
 	}

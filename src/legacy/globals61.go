@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that copy names of the server, set the stage of quests, rotate the names of maps (of
@@ -40,7 +41,7 @@ func sub_4EF660(a1p *nox_object_t) int32 {
 	pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
 	clear(AsPlayerP(pi).Ankhs[:])
 	if !nox_common_gameFlags_check_40A5C0(2048) {
-		(*playerCurTrapsByte61)(ud).CurTrapsByte = uint8(sub_4EF6F0(int32(uintptr(p))))
+		(*playerCurTrapsByte61)(ud).CurTrapsByte = uint8(sub_4EF6F0((*server.Object)(p)))
 	}
 	asPlayerUpdate(ud).Field66 = 0
 	(*objField520_61)(p).Field520 = 0

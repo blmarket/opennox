@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that check the warps of quests (of the players ready, of their stages), and count the
@@ -19,7 +20,7 @@ func nox_server_questMaybeWarp_4E8F60() bool {
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
 		ud := AsObjectP(unsafe.Pointer(u)).UpdateData
 		pi := unsafe.Pointer(asPlayerUpdate(ud).Player)
-		if playerCounted(pi) && AsPlayerP(pi).Field4792 != 0 {
+		if playerCounted((*server.Player)(pi)) && AsPlayerP(pi).Field4792 != 0 {
 			n++
 			if asPlayerUpdate(ud).Field79 == 0 {
 				return false

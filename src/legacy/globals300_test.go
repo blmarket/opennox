@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -29,7 +30,7 @@ func TestSmallLegacyFiles300(t *testing.T) {
 		stF32(dr, 440, 5.0)
 		for f := uint32(11); f <= 30; f++ {
 			s.SetFrame(f)
-			r := ctest_sub_4CCD00(0, int32(uintptr(dr)))
+			r := ctest_sub_4CCD00(0, (*client.Drawable)(dr))
 			fmt.Fprintf(h, "%d:%x:%x:%d:%d:%d,",
 				r, ldU32(dr, 436), ldU32(dr, 440), ldU16(dr, 104), ldU8(dr, 296), ldU32(dr, 432),
 			)
@@ -47,7 +48,7 @@ func TestSmallLegacyFiles300(t *testing.T) {
 		stF32(dr, 444, 6.0)
 		for f := uint32(101); f <= 145; f++ {
 			s.SetFrame(f)
-			r := ctest_nox_xxx_updDrawFist_4CCDB0(0, int32(uintptr(dr)))
+			r := ctest_nox_xxx_updDrawFist_4CCDB0(0, (*client.Drawable)(dr))
 			fmt.Fprintf(h, "%d:%x:%x:%d:%d:%d,",
 				r, ldU32(dr, 436), ldU32(dr, 440), ldU16(dr, 104), ldU8(dr, 296), ldU32(dr, 432),
 			)
@@ -80,7 +81,7 @@ func TestSmallLegacyFiles300(t *testing.T) {
 		dd, freeDd := alloc.Calloc(1, 64)
 		defer freeDd()
 		stU32(dd, 8, 0)
-		fmt.Fprintf(h, "%v,", ctest_nox_gui_newProgressBar_4CAF10(0, 0, 0, 0, 10, 10, dd) == nil)
+		fmt.Fprintf(h, "%v,", ctest_nox_gui_newProgressBar_4CAF10(nil, 0, 0, 0, 10, 10, (*nox_window_data)(dd)) == nil)
 	}
 
 	// 6. sub_4CC140, sub_4CC170, sub_4CC280, sub_4CC3C0

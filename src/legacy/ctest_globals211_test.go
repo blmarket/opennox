@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,22 +17,22 @@ func ctestfn_nox_thing_magic_sparkle_draw() unsafe.Pointer {
 	return cptr_nox_thing_magic_sparkle_draw
 }
 
-func ctest_nox_xxx_updDrawTeleportWake_4CD8D0(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_updDrawTeleportWake_4CD8D0(a1 int32, a2 *client.Drawable) int32 {
 	return nox_xxx_updDrawTeleportWake_4CD8D0(a1, a2)
 }
 
-func ctest_nox_xxx_updDrawSparkleTrail_4CDBF0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_updDrawSparkleTrail_4CDBF0(a1, (*uint32)(a2))
+func ctest_nox_xxx_updDrawSparkleTrail_4CDBF0(a1 int32, a2 *client.Drawable) int32 {
+	return nox_xxx_updDrawSparkleTrail_4CDBF0(a1, a2)
 }
 
-func ctest_nox_xxx_updDrawMagic_4CDD80(a1 int32, a2 unsafe.Pointer) {
-	nox_xxx_updDrawMagic_4CDD80(a1, (*uint32)(a2))
+func ctest_nox_xxx_updDrawMagic_4CDD80(a1 int32, a2 *client.Drawable) {
+	nox_xxx_updDrawMagic_4CDD80(a1, a2)
 }
 
-func ctest_nox_xxx_updDrawMagicMissile_4CD9E0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_updDrawMagicMissile_4CD9E0(a1, (*uint32)(a2))
+func ctest_nox_xxx_updDrawMagicMissile_4CD9E0(a1 int32, a2 *client.Drawable) int32 {
+	return nox_xxx_updDrawMagicMissile_4CD9E0(a1, a2)
 }
 
-func ctest_nox_xxx_updDrawVortexSource_4CC950(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_updDrawVortexSource_4CC950(a1 int32, a2 *client.Drawable) int32 {
 	return nox_xxx_updDrawVortexSource_4CC950(a1, a2)
 }

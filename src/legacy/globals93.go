@@ -49,11 +49,11 @@ func nox_xxx_updateBreak_53DB30(a1 *uint32) *int32 { return updateStatuses(a1, t
 
 func nox_xxx_updateOpen_53DBB0(a1 *uint32) *int32 { return updateStatuses(a1, false) }
 
-func sub_540CE0(a1, a2 int32) int32 {
+func sub_540CE0(a1 *nox_object_t, a2 int32) int32 {
 	// Whether the unit a1 has the buff of the enchantment of the spell a2 (of the first one), or 0.
 	for i := 0; i < 32; i++ {
 		if nox_xxx_getEnchantSpell_424920(i) == int(a2) {
-			return nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(intPtr(a1)), int8(i))
+			return nox_xxx_testUnitBuffs_4FF350(a1, int8(i))
 		}
 	}
 	return 0

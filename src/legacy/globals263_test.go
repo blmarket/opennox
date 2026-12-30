@@ -212,7 +212,7 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 				}
 				u.setPtr(516, chHead)
 			}
-			v := ctest_nox_xxx_unitFreeze_4E79C0(u.ptr(0), int32(r.IntN(100)+1))
+			v := ctest_nox_xxx_unitFreeze_4E79C0((*nox_object_t)(u.ptr(0)), int32(r.IntN(100)+1))
 			ret = []any{v, u.u32(16), g1567712.u32(0), ud[544]}
 		case 4:
 			a3 := newCmem(t, 8)
@@ -338,7 +338,7 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 				a3.set32(4, math.Float32bits([]float32{-1.0, 1.0}[r.IntN(2)]))
 				p3 = a3.ptr(0)
 			}
-			ctest_nox_xxx_collideWallReflectSpark_4EA200(a1.addr(0), p2, p3)
+			ctest_nox_xxx_collideWallReflectSpark_4EA200(a1.addr(0), p2, (*float2)(p3))
 			ret = []any{a1.u32(80), a1.u32(84)}
 		case 10:
 			a1 := newObject(t)
@@ -431,7 +431,7 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 				mems = append(mems, a2)
 				p2 = a2.addr(0)
 			}
-			ctest_sub_4EACA0(a1.addr(0), p2)
+			ctest_sub_4EACA0((*server.Object)(intPtr(a1.addr(0))), p2)
 			if a2 != nil {
 				ret = a2[164:172].clone()
 			}
@@ -458,7 +458,7 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 				mems = append(mems, a2)
 				p2 = a2.addr(0)
 			}
-			ctest_nox_xxx_collideTeleportWake_4EAE30(a1.addr(0), p2)
+			ctest_nox_xxx_collideTeleportWake_4EAE30((*server.Object)(intPtr(a1.addr(0))), p2)
 		case 14:
 			a1 := newObject(t)
 			gold := newCmem(t, 4)
@@ -496,7 +496,7 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 			a1.setPtr(748, ud)
 			a3 := newCmem(t, 4)
 			a3.set32(0, uint32(r.IntN(50)+10))
-			v := ctest_sub_4FB050(a1.addr(0), a2.addr(0), a3.ptr(0))
+			v := ctest_sub_4FB050((*server.Object)(intPtr(a1.addr(0))), a2.addr(0), a3.ptr(0))
 			ret = []any{v, a3.u32(0)}
 		case 16:
 			setGameFlags(t, 1)
@@ -535,7 +535,7 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 				a2 := newCmem(t, 8)
 				a2.set32(0, math.Float32bits(100.0+[]float32{-8.0, -2.0, 2.0, 8.0}[r.IntN(4)]))
 				a2.set32(4, math.Float32bits(200.0+[]float32{-8.0, -2.0, 2.0, 8.0}[r.IntN(4)]))
-				ret = ctest_sub_4FEA70(a1.addr(0), a2.ptr(0))
+				ret = ctest_sub_4FEA70((*server.Object)(intPtr(a1.addr(0))), (*float2)(a2.ptr(0)))
 			} else {
 				a1 := newCmem(t, 16)
 				a2 := newCmem(t, 8)
@@ -548,14 +548,14 @@ func TestFireElectrPoisonProtectFreezeCollideGoldGuideLine(t *testing.T) {
 				a1.set32(4, math.Float32bits(y0))
 				a1.set32(8, math.Float32bits(x0+dx))
 				a1.set32(12, math.Float32bits(y0+dy))
-				a2.set32(0, math.Float32bits(x0+[]float32{-50.0, 0.5*dx, 50.0}[r.IntN(3)]))
-				a2.set32(4, math.Float32bits(y0+[]float32{-50.0, 0.5*dy, 50.0}[r.IntN(3)]))
+				a2.set32(0, math.Float32bits(x0+[]float32{-50.0, 0.5 * dx, 50.0}[r.IntN(3)]))
+				a2.set32(4, math.Float32bits(y0+[]float32{-50.0, 0.5 * dy, 50.0}[r.IntN(3)]))
 				if r.IntN(2) == 0 {
 					a4 := float32(math.Hypot(float64(dx), float64(dy)))
-					ctest_sub_57C790(a1.ptr(0), a2.ptr(0), a3.ptr(0), a4)
+					ctest_sub_57C790((*float4)(a1.ptr(0)), (*float2)(a2.ptr(0)), (*float2)(a3.ptr(0)), a4)
 					ret = a3.clone()
 				} else {
-					v := ctest_nox_xxx_mathPointOnTheLine_57C8A0(a1.ptr(0), a2.ptr(0), a3.ptr(0))
+					v := ctest_nox_xxx_mathPointOnTheLine_57C8A0((*float4)(a1.ptr(0)), (*float2)(a2.ptr(0)), (*float2)(a3.ptr(0)))
 					ret = []any{v, a3.clone()}
 				}
 			}

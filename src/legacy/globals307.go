@@ -23,19 +23,19 @@ func set_bitmask_flags_from_plus_separated_names_423930(input *int8, bitmask *ui
 	}
 }
 
-func sub_425790(a1 *int32, a2 *uint32) int32 {
+func sub_425790(a1 *nox_list_item_t, a2 *uint32) int32 {
 	var v2 int32
 	v3 := (*rankedListItem)(unsafe.Pointer(a2)).Rank
-	v4 := nox_common_list_getNext_425940((*nox_list_item_t)(unsafe.Pointer(a1)))
+	v4 := nox_common_list_getNext_425940(a1)
 	if v4 == nil {
-		nox_common_list_append_4258E0((*nox_list_item_t)(unsafe.Pointer(a1)), (*nox_list_item_t)(unsafe.Pointer(a2)))
+		nox_common_list_append_4258E0(a1, (*nox_list_item_t)(unsafe.Pointer(a2)))
 		return v2
 	}
 	for v3 > (*rankedListItem)(unsafe.Pointer(v4)).Rank {
 		v2++
 		v4 = nox_common_list_getNext_425940(v4)
 		if v4 == nil {
-			nox_common_list_append_4258E0((*nox_list_item_t)(unsafe.Pointer(a1)), (*nox_list_item_t)(unsafe.Pointer(a2)))
+			nox_common_list_append_4258E0(a1, (*nox_list_item_t)(unsafe.Pointer(a2)))
 			return v2
 		}
 	}
@@ -43,17 +43,17 @@ func sub_425790(a1 *int32, a2 *uint32) int32 {
 	return v2
 }
 
-func sub_4257F0(a1 *int32, a2 *uint32) {
+func sub_4257F0(a1 *nox_list_item_t, a2 *uint32) {
 	v2 := (*rankedListItem)(unsafe.Pointer(a2)).Rank
-	v3 := nox_common_list_getNext_425940((*nox_list_item_t)(unsafe.Pointer(a1)))
+	v3 := nox_common_list_getNext_425940(a1)
 	if v3 == nil {
-		nox_common_list_append_4258E0((*nox_list_item_t)(unsafe.Pointer(a1)), (*nox_list_item_t)(unsafe.Pointer(a2)))
+		nox_common_list_append_4258E0(a1, (*nox_list_item_t)(unsafe.Pointer(a2)))
 		return
 	}
 	for (*rankedListItem)(unsafe.Pointer(v3)).Rank > v2 {
 		v3 = nox_common_list_getNext_425940(v3)
 		if v3 == nil {
-			nox_common_list_append_4258E0((*nox_list_item_t)(unsafe.Pointer(a1)), (*nox_list_item_t)(unsafe.Pointer(a2)))
+			nox_common_list_append_4258E0(a1, (*nox_list_item_t)(unsafe.Pointer(a2)))
 			return
 		}
 	}
@@ -94,17 +94,17 @@ func sub_425B30(a1 *nox_player_team_t, a2 int32) {
 	nox_common_list_append_4258E0(&a1.members, &v2.list)
 }
 
-func sub_425CA0(a1 int32, a2 int32) *int8 {
+func sub_425CA0(a1 *server.Player, a2 *server.Player) *int8 {
 	if !nox_common_gameFlags_check_40A5C0(0x2000) {
 		return nil
 	}
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		return (*int8)(unsafe.Pointer(uintptr(1)))
 	}
-	if a1 == 0 {
+	if a1 == nil {
 		return nil
 	}
-	p1, p2 := AsPlayerP(intPtr(a1)), AsPlayerP(intPtr(a2))
+	p1, p2 := a1, a2
 	rows := matchPlayers()
 	if p1.Field4648 == -1 {
 		row := newMatchPlayer(p1)
@@ -199,10 +199,10 @@ func nox_xxx_net_4263C0() *int8 {
 	if nox_common_gameFlags_check_40A5C0(4096) {
 		return (*int8)(unsafe.Pointer(uintptr(1)))
 	}
-	sub_4282F0(int32(uintptr(memmap.PtrOff(0x5D4594, 599476))), int32(uintptr(memmap.PtrOff(0x5D4594, 600124))), uint32(dword_5d4594_608316))
-	sub_428540(int32(uintptr(memmap.PtrOff(0x5D4594, 599476))), (*int8)(memmap.PtrOff(0x5D4594, 608320)), int32(dword_5d4594_739392))
+	sub_4282F0((*gameReport)(memmap.PtrOff(0x5D4594, 599476)), (*reportPlayer)(memmap.PtrOff(0x5D4594, 600124)), uint32(dword_5d4594_608316))
+	sub_428540((*textBufRec179)(memmap.PtrOff(0x5D4594, 599476)), (*int8)(memmap.PtrOff(0x5D4594, 608320)), int32(dword_5d4594_739392))
 	*memmap.PtrUint32(0x5D4594, 599504) = uint32(cTime(nil)) - uint32(dword_5d4594_600116)
-	sub_428810(int32(uintptr(memmap.PtrOff(0x5D4594, 599476))), 1)
+	sub_428810((*gameReport)(memmap.PtrOff(0x5D4594, 599476)), 1)
 	clear(matchPlayers()[:])
 	clear(matchPairs()[:])
 	dword_5d4594_608316 = 0
@@ -229,12 +229,12 @@ func sub_4264D0() int32 {
 		}
 	} else {
 		for i := nox_common_playerInfoGetFirst_416EA0(); i != nil; i = nox_common_playerInfoGetNext_416EE0(i) {
-			sub_425E90(unsafe.Pointer(i), 1)
+			sub_425E90((*server.Player)(unsafe.Pointer(i)), 1)
 		}
 		*memmap.PtrUint32(0x5D4594, 599504) = uint32(cTime(nil)) - uint32(dword_5d4594_600116)
 	}
 	if !nox_common_gameFlags_check_40A5C0(4096) {
-		return sub_428810(int32(uintptr(memmap.PtrOff(0x5D4594, 599476))), 2)
+		return sub_428810((*gameReport)(memmap.PtrOff(0x5D4594, 599476)), 2)
 	}
 	sub_4285C0((*int16)(memmap.PtrOff(0x5D4594, 739396)))
 	return sub_428890((*int16)(memmap.PtrOff(0x5D4594, 739396)))
@@ -252,8 +252,8 @@ func nox_xxx_comJournalEntryAdd_427500(a1p *nox_object_t, a2 *int8, a3 int16) {
 	}
 }
 
-func nox_xxx_comJournalEntryRemove_427630(a1 int32, a2 *int8) {
-	v2 := (*server.PlayerUpdateData)(AsObjectP(intPtr(a1)).UpdateData).Player
+func nox_xxx_comJournalEntryRemove_427630(a1 *server.Object, a2 *int8) {
+	v2 := (*server.PlayerUpdateData)(a1.UpdateData).Player
 	if nox_xxx_journalEntryRemove_427590((*nox_playerInfo)(unsafe.Pointer(v2)), a2) != 0 {
 		if v2.Index() == 31 {
 			nox_xxx_cliBuildJournalString_469BC0()
@@ -265,14 +265,14 @@ func nox_xxx_comJournalEntryRemove_427630(a1 int32, a2 *int8) {
 
 func nox_xxx_comRemoveEntryAll_427680(a1 *int8) int32 {
 	for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
-		nox_xxx_comJournalEntryRemove_427630(int32(uintptr(unsafe.Pointer(i))), a1)
+		nox_xxx_comJournalEntryRemove_427630((*server.Object)(unsafe.Pointer(i)), a1)
 	}
 	return 0
 }
 
-func sub_427DF0(a1 int32, a2 *int32, a3 float32) int32 {
-	seg := (*int4)(unsafe.Pointer(a2))
-	pt := (*int2)(unsafe.Pointer(uintptr(uint32(a1))))
+func sub_427DF0(a1 *int2, a2 *int4, a3 float32) int32 {
+	seg := a2
+	pt := a1
 	v16 := float32(int32(seg.field_0))
 	v17 := float32(int32(seg.field_4))
 	v8 := float32(float64(int32(seg.field_8)) - float64(v16))

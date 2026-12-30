@@ -101,7 +101,7 @@ func TestStatusesListsWinks(t *testing.T) {
 				for c := alloc.AsClass(unsafe.Pointer(uintptr(net.cls.u32(0)))); c.NewObject() != nil; {
 				}
 			}
-			v := ctest_nox_xxx_playerUnsetStatus_417530(pl.ptr(0), a2)
+			v := ctest_nox_xxx_playerUnsetStatus_417530((*nox_playerInfo)(pl.ptr(0)), a2)
 			ret = []any{v, pl.u32(3680), timeout.u32(0), timeout.u32(4), limit.u32(0)}
 		case 1:
 			// The lists (empty, of none, or of items: of their heads, or not), of their items (at 112
@@ -155,7 +155,7 @@ func TestStatusesListsWinks(t *testing.T) {
 				s.ObjSetOwner((*server.Object)(owner.ptr(0)), (*server.Object)(o.ptr(0)))
 				objs = append(objs, o)
 			}
-			v := ctest_nox_xxx_checkWinkFlags_4F7DF0(owner.ptr(0))
+			v := ctest_nox_xxx_checkWinkFlags_4F7DF0((*nox_object_t)(owner.ptr(0)))
 			// (Of no handles of the servers: of the order of the tests.)
 			for _, o := range objs {
 				o.set32(handle, 0)

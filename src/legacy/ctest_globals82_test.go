@@ -6,50 +6,50 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_42C9A0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C9A0((*nox_packet_field_t)(a1), (*int8)(a2), a3))
+func ctest_sub_42C9A0(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C9A0(a1, (*int8)(a2), a3))
 }
 
-func ctest_sub_42CA00(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(sub_42CA00((*nox_packet_field_t)(a1), (*int8)(a2), a3))
+func ctest_sub_42CA00(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+	return unsafe.Pointer(sub_42CA00(a1, (*int8)(a2), a3))
 }
 
-func ctest_sub_42CB20(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(sub_42CB20((*nox_packet_field_t)(a1), (*int8)(a2), a3))
+func ctest_sub_42CB20(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+	return unsafe.Pointer(sub_42CB20(a1, (*int8)(a2), a3))
 }
 
-func ctest_sub_42CB80(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_42CB80((*nox_packet_field_t)(a1), (*int8)(a2), (*int8)(a3)))
+func ctest_sub_42CB80(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_42CB80(a1, (*int8)(a2), (*int8)(a3)))
 }
 
-func ctest_sub_42CBF0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 uint16) unsafe.Pointer {
-	return sub_42CBF0((*nox_packet_field_t)(a1), (*int8)(a2), a3, a4)
+func ctest_sub_42CBF0(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 uint16) unsafe.Pointer {
+	return sub_42CBF0(a1, (*int8)(a2), a3, a4)
 }
 
-func ctest_sub_42CC50(a1 unsafe.Pointer) int32 {
-	return sub_42CC50((*nox_packet_field_t)(a1))
+func ctest_sub_42CC50(a1 *nox_packet_field_t) int32 {
+	return sub_42CC50(a1)
 }
 
-func ctest_sub_42C7F0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C7F0((*nox_packet_field_t)(a1), (*int8)(a2), a3))
+func ctest_sub_42C7F0(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C7F0(a1, (*int8)(a2), a3))
 }
 
-func ctest_sub_42C820(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C820((*nox_packet_field_t)(a1), (*int8)(a2), a3))
+func ctest_sub_42C820(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C820(a1, (*int8)(a2), a3))
 }
 
-func ctest_sub_42C8B0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C8B0((*nox_packet_field_t)(a1), (*int8)(a2), a3))
+func ctest_sub_42C8B0(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 int8) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C8B0(a1, (*int8)(a2), a3))
 }
 
-func ctest_sub_42C8E0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C8E0((*nox_packet_field_t)(a1), (*int8)(a2), (*int8)(a3)))
+func ctest_sub_42C8E0(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C8E0(a1, (*int8)(a2), (*int8)(a3)))
 }
 
-func ctest_sub_42C910(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 uint16) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C910((*nox_packet_field_t)(a1), (*int8)(a2), a3, a4))
+func ctest_sub_42C910(a1 *nox_packet_field_t, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 uint16) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C910(a1, (*int8)(a2), a3, a4))
 }
 
-func ctest_sub_42C330(a1 unsafe.Pointer) {
-	sub_42C330((*nox_packet_t)(a1))
+func ctest_sub_42C330(a1 *nox_packet_t) {
+	sub_42C330(a1)
 }

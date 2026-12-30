@@ -9,6 +9,7 @@ import (
 	"github.com/opennox/opennox/v1/client/gui"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/interp"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the messages of the teams of the client, the slots of the spells,
@@ -139,9 +140,9 @@ func TestTeamsSpellSlotsInventory(t *testing.T) {
 			}
 			var v int8
 			if r.IntN(2) == 0 {
-				v = ctest_sub_419900(p1, p2, int16(r.Uint32()))
+				v = ctest_sub_419900(p1, (*server.ObjectTeam)(intPtr(p2)), int16(r.Uint32()))
 			} else {
-				v = ctest_sub_419960(p1, p2, int16(r.Uint32()))
+				v = ctest_sub_419960(p1, (*server.ObjectTeam)(intPtr(p2)), int16(r.Uint32()))
 			}
 			ret = v
 			if p1 == 0 || p2 == 0 {
@@ -187,7 +188,7 @@ func TestTeamsSpellSlotsInventory(t *testing.T) {
 			for i := range a {
 				a[i] = uint8(r.Uint32())
 			}
-			ret = []any{ctest_sub_451920(a.ptr(0)), a.clone()}
+			ret = []any{ctest_sub_451920((*soundEvent)(a.ptr(0))), a.clone()}
 		case 5:
 			var p unsafe.Pointer
 			if k := r.IntN(len(tg.wins) + 1); k < len(tg.wins) {

@@ -6,10 +6,12 @@ import (
 
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/libs/player"
+	"github.com/opennox/libs/types"
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 // Unit tests of C functions of quest float script builtins, mapgen room positioning and random
@@ -105,34 +107,34 @@ func TestQuestRoomsPredictSummonDecorInversionDrainProjectilesMonsters(t *testin
 		// 2. nox_xxx_mapGenSetRoomPos_521880 and sub_521B00/B30/B60/B90
 		clear(room1)
 		clear(room2)
-		room1.set32(12, uint32(4+seed%5))                          // width
-		room1.set32(16, uint32(4+(seed/2)%5))                      // height
+		room1.set32(12, uint32(4+seed%5))                                   // width
+		room1.set32(16, uint32(4+(seed/2)%5))                               // height
 		room1.set32(20, math.Float32bits(float32(int(seed%11)-5)*30.0))     // pos.x
 		room1.set32(24, math.Float32bits(float32(int((seed/2)%11)-5)*30.0)) // pos.y
 		room1.set32(28, math.Float32bits(float32(2+seed%5)*32.526913))      // size.x
 		room1.set32(32, math.Float32bits(float32(2+(seed/3)%5)*32.526913))  // size.y
-		room2.set32(12, uint32(1+seed%3))                          // width
-		room2.set32(16, uint32(1+(seed/2)%3))                      // height
+		room2.set32(12, uint32(1+seed%3))                                   // width
+		room2.set32(16, uint32(1+(seed/2)%3))                               // height
 		room2.set32(20, math.Float32bits(float32(int(seed%7)-3)*25.0))      // pos.x
 		room2.set32(24, math.Float32bits(float32(int((seed/3)%7)-3)*25.0))  // pos.y
 		pt.set32(0, math.Float32bits(float32(int(seed%9)-4)*40.0))
 		pt.set32(4, math.Float32bits(float32(int((seed/3)%9)-4)*40.0))
-		_ = ctest_nox_xxx_mapGenSetRoomPos_521880(room1.ptr(0), pt.ptr(0))
+		_ = ctest_nox_xxx_mapGenSetRoomPos_521880((*nox_mapgen_room_t)(room1.ptr(0)), (*float2)(pt.ptr(0)))
 		mgRandMode.set32(0, uint32(seed%2))
-		b0 := ctest_sub_521B00(room1.ptr(0), room2.ptr(0))
-		b1 := ctest_sub_521B30(room1.ptr(0), room2.ptr(0))
-		b2 := ctest_sub_521B60(room1.ptr(0), room2.ptr(0))
-		b3 := ctest_sub_521B90(room1.ptr(0), room2.ptr(0))
+		b0 := ctest_sub_521B00((*nox_mapgen_room_t)(room1.ptr(0)), (*nox_mapgen_room_t)(room2.ptr(0)))
+		b1 := ctest_sub_521B30((*nox_mapgen_room_t)(room1.ptr(0)), (*nox_mapgen_room_t)(room2.ptr(0)))
+		b2 := ctest_sub_521B60((*nox_mapgen_room_t)(room1.ptr(0)), (*nox_mapgen_room_t)(room2.ptr(0)))
+		b3 := ctest_sub_521B90((*nox_mapgen_room_t)(room1.ptr(0)), (*nox_mapgen_room_t)(room2.ptr(0)))
 
 		// 3. sub_523C30 and sub_523CB0
 		room1.set32(0, uint32(1+seed%5)) // kind 1..5 (cases 2, 3, 4, 5, default)
 		pt.set32(0, 0)
 		pt.set32(4, 0)
-		_ = ctest_sub_523C30(room1.ptr(0), pt.addr(0))
+		_ = ctest_sub_523C30((*nox_mapgen_room_t)(room1.ptr(0)), (*types.Pointf)(intPtr(pt.addr(0))))
 		c30 := []uint32{pt.u32(0), pt.u32(4)}
 		pt.set32(0, 0)
 		pt.set32(4, 0)
-		_ = ctest_sub_523CB0(room1.ptr(0), pt.addr(0))
+		_ = ctest_sub_523CB0((*nox_mapgen_room_t)(room1.ptr(0)), (*types.Pointf)(intPtr(pt.addr(0))))
 		cb0 := []uint32{pt.u32(0), pt.u32(4)}
 
 		// 4. sub_524070, sub_526260, sub_526BC0
@@ -150,7 +152,7 @@ func TestQuestRoomsPredictSummonDecorInversionDrainProjectilesMonsters(t *testin
 			mgCtx.setPtr(184, decor)
 			mgCtx.set32(184+8, 5)
 		}
-		dRes := ctest_sub_524070(mgCtx.addr(0), room1.ptr(0))
+		dRes := ctest_sub_524070((*mapgen.Theme)(intPtr(mgCtx.addr(0))), (*nox_mapgen_room_t)(room1.ptr(0)))
 
 		mgGrid.set32(20, 0) // index at 2487608
 		mgGrid.set32(0, uint32(seed%3))
@@ -158,7 +160,7 @@ func TestQuestRoomsPredictSummonDecorInversionDrainProjectilesMonsters(t *testin
 			mgGrid.set32(24+8*j, math.Float32bits(float32(int(seed+uint64(j))%7-3)*50.0+10.0))
 			mgGrid.set32(28+8*j, math.Float32bits(float32(int(seed+uint64(j*2))%7-3)*50.0+10.0))
 		}
-		g260 := ctest_sub_526260(room1.ptr(0), pt.ptr(0))
+		g260 := ctest_sub_526260((*nox_mapgen_room_t)(room1.ptr(0)), pt.ptr(0))
 		pt260 := []uint32{pt.u32(0), pt.u32(4), mgGrid.u32(20)}
 		r6bc := math.Float32bits(float32(ctest_sub_526BC0(float32(seed)*2.0, float32(seed)*5.0+10.0)))
 
@@ -189,8 +191,8 @@ func TestQuestRoomsPredictSummonDecorInversionDrainProjectilesMonsters(t *testin
 		// 6. sub_52BEB0, sub_52D060, sub_52E610
 		ud1.set32(16, uint32(5+seed%10))
 		ud1.set32(20, uint32(6+seed%10))
-		rBeb := ctest_sub_52BEB0(int32(1+seed%5), 0, unit2.addr(0), unit1.addr(0))
-		ctest_sub_52D060(unit1.addr(0), unit2.addr(0))
+		rBeb := ctest_sub_52BEB0(int32(1+seed%5), 0, (*nox_object_t)(intPtr(unit2.addr(0))), unit1.addr(0))
+		ctest_sub_52D060((*server.Object)(intPtr(unit1.addr(0))), unit2.addr(0))
 		rE61 := ctest_sub_52E610(pt.ptr(0), unit1.addr(0))
 
 		// 7. nox_xxx_projAddVelocitySmth_533080, sub_534120, 534320, 534390, 5343C0, 534400
@@ -202,26 +204,26 @@ func TestQuestRoomsPredictSummonDecorInversionDrainProjectilesMonsters(t *testin
 		unit2.set32(60, math.Float32bits(float32(240+seed*3)))
 		unit2.set32(80, math.Float32bits(4.0))
 		unit2.set32(84, math.Float32bits(-3.0))
-		_ = ctest_nox_xxx_projAddVelocitySmth_533080(unit1.addr(0), unit2.addr(0), float32(5+seed%10), pt.addr(0))
+		_ = ctest_nox_xxx_projAddVelocitySmth_533080((*server.Object)(intPtr(unit1.addr(0))), unit2.addr(0), float32(5+seed%10), (*types.Pointf)(intPtr(pt.addr(0))))
 		projPt := []uint32{pt.u32(0), pt.u32(4)}
 
 		unit1.set16(124, uint16(seed%8)*32)
 		pt.set32(0, math.Float32bits([]float32{1.0, -1.0, 0.0}[seed%3]))
 		pt.set32(4, math.Float32bits([]float32{0.0, 1.0, -1.0}[(seed/3)%3]))
-		r412 := ctest_sub_534120(unit1.addr(0), pt.ptr(0))
+		r412 := ctest_sub_534120((*server.Object)(intPtr(unit1.addr(0))), (*float2)(pt.ptr(0)))
 
 		unit1.set32(548, math.Float32bits([]float32{0.0, 0.005, 0.01, 0.5}[seed%4]))
 		ud1.set32(1304, math.Float32bits([]float32{0.05, 0.2, 0.5, 0.8}[seed%4]))
-		r320 := ctest_nox_xxx_monsterIsMoveing_534320(unit1.addr(0))
-		r390 := ctest_nox_xxx_monsterCanAttackAtWill_534390(unit1.ptr(0))
-		r3c0 := ctest_sub_5343C0(unit1.addr(0))
-		r400 := ctest_sub_534400(unit1.addr(0))
+		r320 := ctest_nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(unit1.addr(0))))
+		r390 := ctest_nox_xxx_monsterCanAttackAtWill_534390((*nox_object_t)(unit1.ptr(0)))
+		r3c0 := ctest_sub_5343C0((*server.Object)(intPtr(unit1.addr(0))))
+		r400 := ctest_sub_534400((*server.Object)(intPtr(unit1.addr(0))))
 
 		// 8. nox_xxx_mobCastRandomRecoil_541490
 		ud1.set32(1320, math.Float32bits(float32(seed%10)*0.1))
 		pt.set32(0, 0)
 		pt.set32(4, 0)
-		ctest_nox_xxx_mobCastRandomRecoil_541490(unit1.addr(0), unit2.ptr(0), pt.ptr(0))
+		ctest_nox_xxx_mobCastRandomRecoil_541490((*server.Object)(intPtr(unit1.addr(0))), unit2.ptr(0), (*float2)(pt.ptr(0)))
 		recoilPt := []uint32{pt.u32(0), pt.u32(4)}
 
 		// 9. sub_544AE0 and sub_544B20

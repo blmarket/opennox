@@ -118,13 +118,13 @@ func TestAudioVoicesCallbacks(t *testing.T) {
 		var ret any
 		switch r.IntN(5) {
 		case 0:
-			ret = ref(uint32(uintptr(ctest_sub_4BD7C0(voice.ptr(0)))))
+			ret = ref(uint32(uintptr(ctest_sub_4BD7C0((*nox_audio_voice_t)(voice.ptr(0))))))
 		case 1:
 			ret = ctest_sub_4BD8C0(voice.addr(0))
 		case 2:
 			ret = ctest_sub_4BD940(voice.addr(0))
 		case 3:
-			ret = ctest_sub_4BD9B0(voice.ptr(0))
+			ret = ctest_sub_4BD9B0((*nox_audio_voice_t)(voice.ptr(0)))
 		default:
 			ret = ctest_sub_4BDA80(voice.addr(0))
 		}

@@ -6,6 +6,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 var _ unsafe.Pointer
@@ -39,8 +41,8 @@ func ctest_nox_xxx_playerSetCustomWP_4F79A0(a1 int32, a2 int32, a3 int32) {
 	nox_xxx_playerSetCustomWP_4F79A0(a1, a2, a3)
 }
 
-func ctest_nox_xxx_spell_4FE680(a1 unsafe.Pointer, a2 float32) {
-	nox_xxx_spell_4FE680((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_spell_4FE680(a1 *nox_object_t, a2 float32) {
+	nox_xxx_spell_4FE680(a1, a2)
 }
 
 func ctest_sub_500770(a1 unsafe.Pointer) float64 {
@@ -59,7 +61,7 @@ func ctest_sub_502EA0(a1 int32) float64 {
 	return sub_502EA0(a1)
 }
 
-func ctest_sub_503EC0(a1 int32, a2 unsafe.Pointer) int32 {
+func ctest_sub_503EC0(a1 *server.Object, a2 unsafe.Pointer) int32 {
 	return sub_503EC0(a1, (*float32)(a2))
 }
 
@@ -67,23 +69,23 @@ func ctest_sub_504910(a1 int32, a2 int32) int32 {
 	return sub_504910(a1, a2)
 }
 
-func ctest_nox_xxx_utilNormalizeVector_509F20(a1 unsafe.Pointer) {
-	nox_xxx_utilNormalizeVector_509F20((*float2)(a1))
+func ctest_nox_xxx_utilNormalizeVector_509F20(a1 *float2) {
+	nox_xxx_utilNormalizeVector_509F20(a1)
 }
 
-func ctest_nox_xxx_updateNPCAnimData_50A850(a1 unsafe.Pointer) int8 {
-	return nox_xxx_updateNPCAnimData_50A850((*nox_object_t)(a1))
+func ctest_nox_xxx_updateNPCAnimData_50A850(a1 *nox_object_t) int8 {
+	return nox_xxx_updateNPCAnimData_50A850(a1)
 }
 
 func ctest_sub_50D8D0() {
 	sub_50D8D0()
 }
 
-func ctest_sub_50DFB0(a1 unsafe.Pointer, a2 int32) {
+func ctest_sub_50DFB0(a1 unsafe.Pointer, a2 *server.Object) {
 	sub_50DFB0((*float32)(a1), a2)
 }
 
-func ctest_nox_xxx_sentry_511020(a1 int32, a2 int32) {
+func ctest_nox_xxx_sentry_511020(a1 int32, a2 *sentryArgs) {
 	nox_xxx_sentry_511020(a1, a2)
 }
 
@@ -91,8 +93,8 @@ func ctest_sub_511250(a1 int32, a2 unsafe.Pointer) int32 {
 	return sub_511250(a1, (*float32)(a2))
 }
 
-func ctest_nox_xxx_monsterLookAt_5125A0(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_monsterLookAt_5125A0((*nox_object_t)(a1), a2))
+func ctest_nox_xxx_monsterLookAt_5125A0(a1 *nox_object_t, a2 int32) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_monsterLookAt_5125A0(a1, a2))
 }
 
 func ctest_nox_xxx_netSendPhantomPlrMb_5187E0(a1 int32, a2 int32) int32 {
@@ -103,16 +105,16 @@ func ctest_nox_xxx_netSendSimpleObj_5188A0(a1 int32, a2 int32) int32 {
 	return nox_xxx_netSendSimpleObj_5188A0(a1, a2)
 }
 
-func ctest_sub_51B810(a1 unsafe.Pointer) {
-	sub_51B810((*nox_object_t)(a1))
+func ctest_sub_51B810(a1 *nox_object_t) {
+	sub_51B810(a1)
 }
 
-func ctest_nox_xxx_mapGenRoundFloatToPtr_520DF0(a1 unsafe.Pointer, a2 unsafe.Pointer) int64 {
-	return nox_xxx_mapGenRoundFloatToPtr_520DF0((*float2)(a1), (*uint32)(a2))
+func ctest_nox_xxx_mapGenRoundFloatToPtr_520DF0(a1 *float2, a2 *mapgen.Int2) int64 {
+	return nox_xxx_mapGenRoundFloatToPtr_520DF0(a1, a2)
 }
 
-func ctest_nox_xxx_mapGenUpdateRoomRect_521850(a1 unsafe.Pointer) int32 {
-	return nox_xxx_mapGenUpdateRoomRect_521850((*nox_mapgen_room_t)(a1))
+func ctest_nox_xxx_mapGenUpdateRoomRect_521850(a1 *nox_mapgen_room_t) int32 {
+	return nox_xxx_mapGenUpdateRoomRect_521850(a1)
 }
 
 func ctest_cb2_264() unsafe.Pointer { return ctest264_cb2_ptr }

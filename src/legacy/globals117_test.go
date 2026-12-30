@@ -119,7 +119,7 @@ func TestUnitsCanHarm(t *testing.T) {
 		if r.IntN(6) == 0 {
 			p2 = nil
 		}
-		res = append(res, ctest_sub_4E9A30(a1.ptr(0), p2))
+		res = append(res, ctest_sub_4E9A30((*nox_object_t)(a1.ptr(0)), (*nox_object_t)(p2)))
 	}
 	require.Equal(t, "ed5b6c5c9472dd0c126f802e0e24c1a98a5790bb", hashResults(res...))
 }

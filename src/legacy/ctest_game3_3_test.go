@@ -2,60 +2,63 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_unitNeedSync_4E44F0(a1 unsafe.Pointer) {
-	nox_xxx_unitNeedSync_4E44F0((*nox_object_t)(a1))
+func ctest_nox_xxx_unitNeedSync_4E44F0(a1 *nox_object_t) {
+	nox_xxx_unitNeedSync_4E44F0(a1)
 }
 
-func ctest_sub_4E4500(a1 unsafe.Pointer, a2 int32, a3 int32, a4 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_4E4500((*nox_object_t)(a1), a2, a3, a4))
+func ctest_sub_4E4500(a1 *nox_object_t, a2 int32, a3 int32, a4 int32) unsafe.Pointer {
+	return unsafe.Pointer(sub_4E4500(a1, a2, a3, a4))
 }
 
-func ctest_sub_4E4C00(a1 unsafe.Pointer) int32 {
-	return sub_4E4C00((*nox_object_t)(a1))
+func ctest_sub_4E4C00(a1 *nox_object_t) int32 {
+	return sub_4E4C00(a1)
 }
 
-func ctest_sub_4E4C10(a1 unsafe.Pointer) int32 {
-	return sub_4E4C10((*nox_object_t)(a1))
+func ctest_sub_4E4C10(a1 *nox_object_t) int32 {
+	return sub_4E4C10(a1)
 }
 
-func ctest_nox_object_getInitData_4E4C30(a1 unsafe.Pointer) int32 {
-	return nox_object_getInitData_4E4C30((*nox_object_t)(a1))
+func ctest_nox_object_getInitData_4E4C30(a1 *nox_object_t) int32 {
+	return nox_object_getInitData_4E4C30(a1)
 }
 
-func ctest_sub_4E4C80(a1 unsafe.Pointer) int32 {
-	return sub_4E4C80((*nox_object_t)(a1))
+func ctest_sub_4E4C80(a1 *nox_object_t) int32 {
+	return sub_4E4C80(a1)
 }
 
-func ctest_sub_4E7700(a1 int32) int32 {
+func ctest_sub_4E7700(a1 *server.Object) int32 {
 	return sub_4E7700(a1)
 }
 
-func ctest_nox_xxx_inventoryGetFirst_4E7980(a1 int32) int32 {
+func ctest_nox_xxx_inventoryGetFirst_4E7980(a1 *server.Object) int32 {
 	return nox_xxx_inventoryGetFirst_4E7980(a1)
 }
 
-func ctest_nox_xxx_inventoryGetNext_4E7990(a1 int32) int32 {
+func ctest_nox_xxx_inventoryGetNext_4E7990(a1 *server.Object) int32 {
 	return nox_xxx_inventoryGetNext_4E7990(a1)
 }
 
-func ctest_sub_4E7BC0(a1 int32) int32 {
+func ctest_sub_4E7BC0(a1 *server.Object) int32 {
 	return sub_4E7BC0(a1)
 }
 
-func ctest_nox_xxx_unitCountSlaves_4E7CF0(a1 int32, a2 int32, a3 int32) int32 {
+func ctest_nox_xxx_unitCountSlaves_4E7CF0(a1 *server.Object, a2 int32, a3 int32) int32 {
 	return nox_xxx_unitCountSlaves_4E7CF0(a1, a2, a3)
 }
 
-func ctest_nox_xxx_inventoryCountObjects_4E7D30(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_inventoryCountObjects_4E7D30(a1 *server.Object, a2 int32) int32 {
 	return nox_xxx_inventoryCountObjects_4E7D30(a1, a2)
 }
 
-func ctest_sub_4E7DE0(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_4E7DE0(a1, (*nox_object_t)(a2))
+func ctest_sub_4E7DE0(a1 *server.Object, a2 *nox_object_t) int32 {
+	return sub_4E7DE0(a1, a2)
 }
 
 func ctest_nox_xxx_collidePentagram_4EAB20(a1 int32) int32 {
@@ -66,51 +69,51 @@ func ctest_nox_xxx_collideSign_4EAB40(a1 int32, a2 int32) {
 	nox_xxx_collideSign_4EAB40(a1, a2)
 }
 
-func ctest_nox_xxx_playerObserverFindGoodSlave2_4EC3E0(a1 int32) int32 {
+func ctest_nox_xxx_playerObserverFindGoodSlave2_4EC3E0(a1 *server.Object) int32 {
 	return nox_xxx_playerObserverFindGoodSlave2_4EC3E0(a1)
 }
 
-func ctest_nox_xxx_playerObserverFindGoodSlave_4EC420(a1 int32) int32 {
+func ctest_nox_xxx_playerObserverFindGoodSlave_4EC420(a1 *server.Object) int32 {
 	return nox_xxx_playerObserverFindGoodSlave_4EC420(a1)
 }
 
-func ctest_nox_xxx_unitRemoveChild_4EC470(a1 unsafe.Pointer) {
-	nox_xxx_unitRemoveChild_4EC470((*nox_object_t)(a1))
+func ctest_nox_xxx_unitRemoveChild_4EC470(a1 *nox_object_t) {
+	nox_xxx_unitRemoveChild_4EC470(a1)
 }
 
 func ctest_sub_4ECDE0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_4ECDE0((*uint32)(a1), a2)
+	return sub_4ECDE0((*legacyChain)(a1), a2)
 }
 
 func ctest_sub_4ECE10(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_4ECE10((*uint32)(a1), a2)
+	return sub_4ECE10((*legacyChain)(a1), a2)
 }
 
-func ctest_nox_xxx_unitDropCheckSome_4EDCD0(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_unitDropCheckSome_4EDCD0(a1 *server.Object, a2 *server.Object) int32 {
 	return nox_xxx_unitDropCheckSome_4EDCD0(a1, a2)
 }
 
-func ctest_nox_xxx_playerHP_4EE730(a1 int32) {
+func ctest_nox_xxx_playerHP_4EE730(a1 *server.Object) {
 	nox_xxx_playerHP_4EE730(a1)
 }
 
-func ctest_nox_xxx_unitGetHP_4EE780(a1 unsafe.Pointer) int16 {
-	return nox_xxx_unitGetHP_4EE780((*nox_object_t)(a1))
+func ctest_nox_xxx_unitGetHP_4EE780(a1 *nox_object_t) int16 {
+	return nox_xxx_unitGetHP_4EE780(a1)
 }
 
-func ctest_nox_xxx_unitGetMaxHP_4EE7A0(a1 int32) int16 {
+func ctest_nox_xxx_unitGetMaxHP_4EE7A0(a1 *server.Object) int16 {
 	return nox_xxx_unitGetMaxHP_4EE7A0(a1)
 }
 
-func ctest_nox_xxx_unitSetMaxHP_4EE7C0(a1 int32, a2 int16) int32 {
+func ctest_nox_xxx_unitSetMaxHP_4EE7C0(a1 *server.Object, a2 int16) int32 {
 	return nox_xxx_unitSetMaxHP_4EE7C0(a1, a2)
 }
 
-func ctest_nox_xxx_unitGetOldMana_4EEC80(a1 int32) int16 {
+func ctest_nox_xxx_unitGetOldMana_4EEC80(a1 *server.Object) int16 {
 	return nox_xxx_unitGetOldMana_4EEC80(a1)
 }
 
-func ctest_nox_xxx_playerGetMaxMana_4EECB0(a1 int32) int16 {
+func ctest_nox_xxx_playerGetMaxMana_4EECB0(a1 *server.Object) int16 {
 	return nox_xxx_playerGetMaxMana_4EECB0(a1)
 }
 
@@ -118,7 +121,7 @@ func ctest_nox_xxx_playerSetMaxMana_4EECD0(a1 int32, a2 int16) int32 {
 	return nox_xxx_playerSetMaxMana_4EECD0(a1, a2)
 }
 
-func ctest_nox_xxx_unitSparkInit_4F0390(a1 int32) unsafe.Pointer {
+func ctest_nox_xxx_unitSparkInit_4F0390(a1 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_unitSparkInit_4F0390(a1))
 }
 

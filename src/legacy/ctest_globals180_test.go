@@ -48,12 +48,12 @@ func ctest_nox_xxx_collideMonsterArrow_4EB800(a1 int32, a2 int32) {
 	nox_xxx_collideMonsterArrow_4EB800(a1, a2)
 }
 
-func ctest_nox_xxx_objectSetOn_4E75B0(a1 unsafe.Pointer) int8 {
-	return nox_xxx_objectSetOn_4E75B0((*nox_object_t)(a1))
+func ctest_nox_xxx_objectSetOn_4E75B0(a1 *nox_object_t) int8 {
+	return nox_xxx_objectSetOn_4E75B0(a1)
 }
 
-func ctest_sub_5117F0(a1 unsafe.Pointer) int8 {
-	return sub_5117F0((*nox_object_t)(a1))
+func ctest_sub_5117F0(a1 *nox_object_t) int8 {
+	return sub_5117F0(a1)
 }
 
 // ctest180Callback5 is a callback function of 5 ints that logs them, and adds the value of

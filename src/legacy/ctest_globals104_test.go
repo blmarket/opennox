@@ -2,10 +2,13 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_modifSetItemAttrs_4E4990(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_modifSetItemAttrs_4E4990((*nox_object_t)(a1), (*int32)(a2)))
+func ctest_nox_xxx_modifSetItemAttrs_4E4990(a1 *nox_object_t, a2 *server.ModifierInitData) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_modifSetItemAttrs_4E4990(a1, a2))
 }

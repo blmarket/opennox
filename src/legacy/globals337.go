@@ -62,7 +62,7 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 int32, a2 *uint32) int32 {
 		nox_xxx_aud_501960(222, (*nox_object_t)(p1), 0, 0)
 		return 0
 	}
-	cd := sd.Cooldown - uint32(nox_xxx_itemCheckReadinessEffect_4E0960(int32(uintptr(p2))))
+	cd := sd.Cooldown - uint32(nox_xxx_itemCheckReadinessEffect_4E0960((*server.Object)(p2)))
 	if s.Frame()-sd.LastUseFrame < cd {
 		return 0
 	}
@@ -80,18 +80,18 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 int32, a2 *uint32) int32 {
 		v13.field_C = v13.field_4
 	}
 	projID := int32(sd.TypeID)
-	nox_xxx_wandShot_53F480(a1, projID, (*int32)(unsafe.Pointer(&v13.field_8)), (*uint32)(unsafe.Pointer(uintptr(uint32(dir)))))
+	nox_xxx_wandShot_53F480(a1, projID, (*float2)(unsafe.Pointer(&v13.field_8)), (*uint32)(unsafe.Pointer(uintptr(uint32(dir)))))
 	if sd.Flags&1 != 0 {
 		v9 := int32(int16(uint16(AsObjectP(p1).Direction1))) + 8
 		if v9 >= 256 {
 			v9 += -256 * int32(uint32(v9)>>8)
 		}
-		nox_xxx_wandShot_53F480(a1, projID, (*int32)(unsafe.Pointer(&v13.field_8)), (*uint32)(unsafe.Pointer(uintptr(uint32(v9))))) //pointeraudit:ignore The C argument carries a projectile direction modulo 256.
+		nox_xxx_wandShot_53F480(a1, projID, (*float2)(unsafe.Pointer(&v13.field_8)), (*uint32)(unsafe.Pointer(uintptr(uint32(v9))))) //pointeraudit:ignore The C argument carries a projectile direction modulo 256.
 		v10 := int32(int16(uint16(AsObjectP(p1).Direction1))) - 8
 		if v10 < 0 {
 			v10 += 256 * int32(uint32(255-v10)>>8)
 		}
-		nox_xxx_wandShot_53F480(a1, projID, (*int32)(unsafe.Pointer(&v13.field_8)), (*uint32)(unsafe.Pointer(uintptr(uint32(v10))))) //pointeraudit:ignore The C argument carries a projectile direction modulo 256.
+		nox_xxx_wandShot_53F480(a1, projID, (*float2)(unsafe.Pointer(&v13.field_8)), (*uint32)(unsafe.Pointer(uintptr(uint32(v10))))) //pointeraudit:ignore The C argument carries a projectile direction modulo 256.
 	}
 	nox_xxx_aud_501960(int32(sd.SoundID), (*nox_object_t)(p1), 0, 0)
 	if v11 := int32((*mapWeaponUse)(v2).Limit); v11 != 0 {
@@ -107,13 +107,13 @@ func nox_xxx_useLesserFireballStaff_53F290(a1 int32, a2 *uint32) int32 {
 	return 1
 }
 
-func nox_xxx_wandShot_53F480(a1, a2 int32, a3 *int32, a4 *uint32) *uint32 {
+func nox_xxx_wandShot_53F480(a1, a2 int32, a3 *float2, a4 *uint32) *uint32 {
 	v5 := nox_xxx_newObjectWithTypeInd_4E3450(int(a2))
 	if v5 == nil {
 		return nil
 	}
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	pt := (*float2)(unsafe.Pointer(a3))
+	pt := a3
 	p5 := unsafe.Pointer(v5)
 	nox_xxx_createAt_4DAA50(v5, (*nox_object_t)(p1), pt.field_0, pt.field_4)
 	dir := uint32(uintptr(unsafe.Pointer(a4)))
@@ -141,7 +141,7 @@ func nox_xxx_useWandCastSpell_53F4F0(a1 int32, a2 *uint32) int32 {
 		nox_xxx_aud_501960(222, (*nox_object_t)(p1), 0, 0)
 		return 0
 	}
-	cd := sd.Cooldown - 2*uint32(nox_xxx_itemCheckReadinessEffect_4E0960(int32(uintptr(p2))))
+	cd := sd.Cooldown - 2*uint32(nox_xxx_itemCheckReadinessEffect_4E0960((*server.Object)(p2)))
 	if s.Frame()-sd.LastUseFrame < cd {
 		return 0
 	}
@@ -165,7 +165,7 @@ func nox_xxx_useWandCastSpell_53F4F0(a1 int32, a2 *uint32) int32 {
 	}
 	v7 := int(sd.SpellID)
 	sd.Flags |= 4
-	if nox_xxx_spellAccept_4FD400(v7, (*nox_object_t)(p1), (*nox_object_t)(p1), (*nox_object_t)(p1), v11p, 4) != 0 {
+	if nox_xxx_spellAccept_4FD400(v7, (*nox_object_t)(p1), (*nox_object_t)(p1), (*nox_object_t)(p1), (*server.SpellAcceptArg)(v11p), 4) != 0 {
 		sd.LastUseFrame = s.Frame()
 		if !(uint32(AsObjectP(p2).ObjClass)&0x1000 != 0 && uint32(AsObjectP(p2).ObjSubClass)&0x4040000 != 0) {
 			if v9 := (*mapWeaponUse)(v2).Limit; v9 != 0 {
@@ -182,9 +182,8 @@ func nox_xxx_useWandCastSpell_53F4F0(a1 int32, a2 *uint32) int32 {
 	return 1
 }
 
-func nox_xxx_useFireWand_53F670(a1, a2 int32) int32 {
+func nox_xxx_useFireWand_53F670(a1 int32, a2 *server.Object) int32 {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	p2 := unsafe.Pointer(uintptr(uint32(a2)))
 	s := GetServer().S()
 	off := uintptr(194136 + 8*int32(int16(uint16(AsObjectP(p1).Direction1))))
 	rad := AsObjectP(p1).Shape.Circle.R
@@ -193,10 +192,10 @@ func nox_xxx_useFireWand_53F670(a1, a2 int32) int32 {
 	v12 := float32(nox_common_randomFloat_416030(12.0, 25.0))
 	v9 := float32(nox_common_randomFloat_416030(-2.0, 2.0)) + v12*memmap.Float32(0x587000, off)
 	v13 := float32(nox_common_randomFloat_416030(-2.0, 2.0)) + v12*memmap.Float32(0x587000, off+4)
-	nox_xxx_createSpark_54FD80(float32(v11+AsObjectP(p1).PosVec.X), float32(v10+AsObjectP(p1).PosVec.Y), 1, 20, float32(v9), float32(v13), 0.0, 0)
-	if s.Frame()-AsObjectP(p2).Field34 > s.TickRate() {
+	nox_xxx_createSpark_54FD80(float32(v11+AsObjectP(p1).PosVec.X), float32(v10+AsObjectP(p1).PosVec.Y), 1, 20, float32(v9), float32(v13), 0.0, nil)
+	if s.Frame()-a2.Field34 > s.TickRate() {
 		nox_xxx_aud_501960(9, (*nox_object_t)(p1), 0, 0)
-		AsObjectP(p2).Field34 = s.Frame()
+		a2.Field34 = s.Frame()
 	}
 	return 0
 }
@@ -293,7 +292,7 @@ func nox_xxx_mobCastInversion_5408D0(a1 int32) int32 {
 	if s.Frame() < asMonsterUpdate(v1).Field363 {
 		return 0
 	}
-	if sub_5408A0(a1) != 0 {
+	if sub_5408A0((*server.Object)(intPtr(a1))) != 0 {
 		return 0
 	}
 	*memmap.PtrUint32(0x5D4594, 2489156) = 0
@@ -305,7 +304,7 @@ func nox_xxx_mobCastInversion_5408D0(a1 int32) int32 {
 	var v9 [137]int
 	v8 := 0
 	for v2 := 1; v2 < 137; v2++ {
-		if monsterSpellFlags(v1)[v2-1]&0x8000000 != 0 && nox_xxx_spellHasFlags_424A50(v2, 16) {
+		if monsterSpellFlags((*server.MonsterUpdateData)(v1))[v2-1]&0x8000000 != 0 && nox_xxx_spellHasFlags_424A50(v2, 16) {
 			v9[v8] = v2
 			v8++
 		}
@@ -324,13 +323,13 @@ func nox_xxx_mobCast_541300(a1 int32, a2 *uint32, a3 int32) int8 {
 	p3 := unsafe.Pointer(uintptr(uint32(a3)))
 	v3 := AsObjectP(p2).UpdateData
 	if uint32(asMonsterUpdate(v3).StatusFlags)&0x20000 != 0 {
-		nox_xxx_mobMorphToPlayer_4FAAF0(a2)
+		nox_xxx_mobMorphToPlayer_4FAAF0((*server.Object)(unsafe.Pointer(a2)))
 	}
-	nox_xxx_mobCalcDir_533CC0(int32(uintptr(p2)), (*float32)(unsafe.Pointer(&(*server.SpellAcceptArg)(p3).Pos.X)))
+	nox_xxx_mobCalcDir_533CC0((*server.Object)(p2), (*float32)(unsafe.Pointer(&(*server.SpellAcceptArg)(p3).Pos.X)))
 	nox_xxx_castSpellByUser_4FDD20(int(a1), (*nox_object_t)(p2), p3)
 	v4 := uint32(asMonsterUpdate(v3).StatusFlags)
 	if v4&0x20000 != 0 {
-		return nox_xxx_mobMorphFromPlayer_4FAAC0(a2)
+		return nox_xxx_mobMorphFromPlayer_4FAAC0((*server.Object)(unsafe.Pointer(a2)))
 	}
 	return int8(v4)
 }
@@ -357,7 +356,7 @@ func nox_xxx_mobActionCast_5413B0(a1p *nox_object_t, a2 int32) int8 {
 			v8.Pos.Y = act.ArgF32(3)
 		} else {
 			v8.Obj = act.ArgObj(2)
-			nox_xxx_mobCastRandomRecoil_541490(int32(uintptr(p1)), (*float32)(unsafe.Pointer(v8.Obj)), (*float2)(unsafe.Pointer(&v8.Pos)))
+			nox_xxx_mobCastRandomRecoil_541490((*server.Object)(p1), (*float32)(unsafe.Pointer(v8.Obj)), (*float2)(unsafe.Pointer(&v8.Pos)))
 		}
 		b29 := nox_xxx_testUnitBuffs_4FF350(a1p, 29)
 		if b29 == 0 {

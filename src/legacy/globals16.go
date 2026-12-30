@@ -172,16 +172,16 @@ func sub_50DE10() int32 {
 	return 0
 }
 
-func sub_50E140(a1 int32) {
+func sub_50E140(a1 *server.Object) {
 	// Frees the spawn of the monster a1 (at 2196 of its data), and releases its owner (at 2192).
-	if a1 == 0 {
+	if a1 == nil {
 		return
 	}
 	type spawnOwnerUD16 struct {
 		_     [86]byte
 		Count uint8
 	}
-	ud := AsObjectP(intPtr(a1)).UpdateData
+	ud := a1.UpdateData
 	if v2 := unsafe.Pointer(asMonsterUpdate(ud).Field548); v2 != nil {
 		ud2 := AsObjectP(v2).UpdateData
 		(*spawnOwnerUD16)(ud2).Count--

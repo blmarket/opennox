@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the frees of the spawns of monsters (of the deletes of the glyphs of their
@@ -19,13 +20,13 @@ func sub_50E210(a1p *nox_object_t) {
 		*memmap.PtrUint32(0x5D4594, 2386360) = objectTypeIndByIDC(internCStr("Glyph"))
 	}
 	if uint8(AsObjectP(p).ObjClass)&2 != 0 && uint32(AsObjectP(p).ObjSubClass)&0x2000 != 0 && asMonsterUpdate(ud).Field549 != 0 {
-		for it := nox_xxx_inventoryGetFirst_4E7980(int32(uintptr(p))); it != 0; {
-			next := nox_xxx_inventoryGetNext_4E7990(it)
+		for it := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(p)); it != 0; {
+			next := nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(it)))
 			if uint32(AsObjectP(intPtr(it)).TypeInd) == memmap.Uint32(0x5D4594, 2386360) {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(it)))
 			}
 			it = next
 		}
 	}
-	sub_50E140(int32(uintptr(p)))
+	sub_50E140((*server.Object)(p))
 }

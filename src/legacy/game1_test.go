@@ -76,8 +76,8 @@ func TestModifNext(t *testing.T) {
 	defer free()
 	next := unsafe.Pointer(&p[1])
 	p[0].field_34 = (*ctestObj412ae0)(next)
-	require.Equal(t, next, ctestModifNext(unsafe.Pointer(&p[0])))
-	require.Nil(t, ctestModifNext(unsafe.Pointer(&p[1])))
+	require.Equal(t, next, ctestModifNext(&p[0]))
+	require.Nil(t, ctestModifNext(&p[1]))
 }
 
 // thingBuf builds data of thing.bin sections.

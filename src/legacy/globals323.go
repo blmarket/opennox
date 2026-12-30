@@ -1,6 +1,7 @@
 package legacy
 
 import (
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/server"
 	"math"
@@ -24,7 +25,7 @@ func sub_45A9B0(a1p *nox_drawable, a2p *nox_drawable) {
 	if (p1.ObjFlags&0x1000000) != 0 && (p1.Flags70Val&0xC) == 0 {
 		v7 := int32(p2.PosVec.X) - int32(p1.PosVec.X)
 		v8 := int32(p2.PosVec.Y) - int32(p1.PosVec.Y)
-		v10 := int32(sub_4522A0(int32(uintptr(unsafe.Pointer(v17)))))
+		v10 := int32(sub_4522A0((*soundEvent)(unsafe.Pointer(v17))))
 		if v7 < v10 && v8 < v10 && v10 > 0 {
 			v11 := int32(int64(math.Sqrt(float64(v8*v8 + v7*v7 + 1))))
 			if v11 < v10 {
@@ -45,13 +46,13 @@ func sub_45A9B0(a1p *nox_drawable, a2p *nox_drawable) {
 	v14 := sub_452EB0(v13)
 	if v3 != 0 {
 		if v14 != 0 {
-			sub_452FE0(v14, int32(v16))
-			sub_452F50(v14, int32(v3))
+			sub_452FE0((*soundInstance)(intPtr(v14)), int32(v16))
+			sub_452F50((*soundInstance)(intPtr(v14)), int32(v3))
 		} else {
 			v15 := nox_xxx_draw_452300((*uint32)(unsafe.Pointer(v17)))
 			if v15 != nil {
-				sub_452EE0(int32(uintptr(unsafe.Pointer(v15))), int32(v3))
-				sub_452F80(int32(uintptr(unsafe.Pointer(v15))), int32(v16))
+				sub_452EE0((*soundInstance)(unsafe.Pointer(v15)), int32(v3))
+				sub_452F80((*soundInstance)(unsafe.Pointer(v15)), int32(v16))
 				sub_452E90((*uint32)(unsafe.Pointer(v13)), int32(uintptr(unsafe.Pointer(v15))))
 			}
 		}
@@ -185,8 +186,8 @@ func g323BookBlocked() bool {
 	return p != 0 && sub_478030() == 0 && sub_47A260() == 0 && (AsDrawableP(unsafe.Pointer(p)).ObjFlags&2) == 2
 }
 
-func g323SetAnim(animGlobal uint32, fn uint32, mode uint32) {
-	sub := (*ImageRefAnim)(AsImageRefP(unsafe.Pointer(uintptr(animGlobal))).Field_24)
+func g323SetAnim(animGlobal *ImageRef, fn uint32, mode uint32) {
+	sub := (*ImageRefAnim)(animGlobal.Field_24)
 	sub.OnEnd = unsafe.Pointer(uintptr(fn))
 	dword_5d4594_1046868 = mode
 	sub.Field_3 = uint32(nox_xxx_bookGet_430B40_get_mouse_prev_seq())
@@ -219,13 +220,13 @@ func nox_xxx_bookWndProc_45B070(a1, a2 int32) int32 {
 			nox_xxx_aNox_cfg_0_587000_132132 = 0
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046952))), 0)
 		}
-		g323SetAnim(dword_5d4594_1046924, fn, 2)
+		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), fn, 2)
 		nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 		return 1
 	}
 	if uint32(dword_5d4594_1046932) < *memmap.PtrUint32(0x5D4594, 1047508)-uint32(dword_5d4594_1047512)-1 {
 		dword_5d4594_1046932++
-		g323SetAnim(dword_5d4594_1046924, fn, 2)
+		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), fn, 2)
 		nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 		return 1
 	}
@@ -271,7 +272,7 @@ func nox_xxx_book_45B210(a1, a2 int32) int32 {
 	if dword_5d4594_1046872 != 0 {
 		fn = uint32(g323_fn_click_creature())
 	}
-	g323SetAnim(dword_5d4594_1046928, fn, 3)
+	g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), fn, 3)
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 	return 1
 }
@@ -306,7 +307,7 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *uint32, a2 uint32) int32 {
 			nox_xxx_aNox_cfg_0_587000_132132 = 1
 			dword_5d4594_1046936 = 0
 			nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
-			g323SetAnim(dword_5d4594_1046928, uint32(g323_fn_click_spell()), 3)
+			g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), uint32(g323_fn_click_spell()), 3)
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046952))), 1)
 			nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046948))), 0)
 			nox_xxx_wndClearCaptureMain_46ADE0(nox_win_unk1)
@@ -337,9 +338,9 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *uint32, a2 uint32) int32 {
 	dword_5d4594_1046936 = 0
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 	if v2 == 1 {
-		g323SetAnim(dword_5d4594_1046924, uint32(g323_fn_click_creature()), 2)
+		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), uint32(g323_fn_click_creature()), 2)
 	} else {
-		g323SetAnim(dword_5d4594_1046928, uint32(g323_fn_click_creature()), 3)
+		g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046928))), uint32(g323_fn_click_creature()), 3)
 	}
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046952))), 1)
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046948))), 0)
@@ -348,7 +349,7 @@ func nox_xxx_bookChildWndProcMB_45B360(a1 *uint32, a2 uint32) int32 {
 	return 1
 }
 
-func nox_xxx_bookListWndProc_45B5F0(a1 int32, a2 uint32, a3 uint32) int32 {
+func nox_xxx_bookListWndProc_45B5F0(a1 *nox_window, a2 uint32, a3 uint32) int32 {
 	v3 := int32(uint32(a3) >> 16)
 	v4 := int32(uint16(a3))
 	if dword_5d4594_1047520 == 1 || g323BookBlocked() {
@@ -369,7 +370,7 @@ func nox_xxx_bookListWndProc_45B5F0(a1 int32, a2 uint32, a3 uint32) int32 {
 	dword_5d4594_1046656 = uint32(nox_xxx_guiFontHeightMB_43F320(nil) + 2)
 	v5 := int32(141/uint32(dword_5d4594_1046656) - 1)
 	var v14, ay uint32
-	w1 := (*nox_window)(unsafe.Pointer(uintptr(uint32(a1))))
+	w1 := a1
 	nox_gui_getWindowOffs_46AA20(w1, &v14, &ay)
 	switch a2 {
 	case 5:
@@ -468,7 +469,7 @@ func nox_xxx_bookMoveToPage_45B930(a1 int32) int32 {
 	if dword_5d4594_1046872 != 0 {
 		fn = uint32(g323_fn_click_creature())
 	}
-	g323SetAnim(dword_5d4594_1046924, fn, 2)
+	g323SetAnim((*ImageRef)(intPtr(int32(dword_5d4594_1046924))), fn, 2)
 	nox_xxx_clientPlaySoundSpecial_452D80(788, 100)
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046952))), 0)
 	nox_window_set_hidden((*nox_window)(unsafe.Pointer(uintptr(dword_5d4594_1046944))), 0)
@@ -547,7 +548,7 @@ func nox_xxx_bookInit_45B9D0() int32 {
 	sAW, freeAW := alloc.CString("ArrowW")
 	v3 := nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(sAW)))
 	freeAW()
-	nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1046944), int32(uintptr(unsafe.Pointer(v3))))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1046944))), int32(uintptr(unsafe.Pointer(v3))))
 
 	w948 := nox_window_new(nox_win_unk1, 136, 233, 138, 20, 20, nil)
 	dword_5d4594_1046948 = uint32(uintptr(unsafe.Pointer(w948)))
@@ -555,7 +556,7 @@ func nox_xxx_bookInit_45B9D0() int32 {
 	sAE, freeAE := alloc.CString("ArrowE")
 	v4 := nox_xxx_gLoadImg_42F970((*int8)(unsafe.Pointer(sAE)))
 	freeAE()
-	nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1046948), int32(uintptr(unsafe.Pointer(v4))))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1046948))), int32(uintptr(unsafe.Pointer(v4))))
 
 	w952 := nox_window_new(nox_win_unk1, 8, 63, 19, 30, 30, nil)
 	dword_5d4594_1046952 = uint32(uintptr(unsafe.Pointer(w952)))

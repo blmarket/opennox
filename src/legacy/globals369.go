@@ -31,9 +31,9 @@ func spellTypeID(off uintptr, name string) uint32 {
 }
 
 // Fists and meteors also check the extra ray flag outside quest mode.
-func spellDestination(source, args int32, falling bool) (types.Pointf, bool) {
+func spellDestination(source int32, args *server.SpellAcceptArg, falling bool) (types.Pointf, bool) {
 	p := intPtr(source)
-	dest := (*server.SpellAcceptArg)(intPtr(args)).Pos
+	dest := args.Pos
 	flags := server.MapTraceFlags(9)
 	if falling && !nox_common_gameFlags_check_40A5C0(2048) {
 		flags = 73
@@ -41,19 +41,19 @@ func spellDestination(source, args int32, falling bool) (types.Pointf, bool) {
 	ok := GetServer().S().MapTraceRayAt(asObjectS((*nox_object_t)(p)).Pos(), dest, nil, nil, flags)
 	if !ok && uint8(AsObjectP(p).ObjClass)&4 != 0 {
 		msg := int32(2)
-		nox_xxx_netInformTextMsg_4DA0F0(unitPlayer(p), 0, &msg)
+		nox_xxx_netInformTextMsg_4DA0F0(unitPlayer((*server.Object)(p)), 0, &msg)
 	}
 	return dest, ok
 }
 
-func spawnFallingSpell(typ uint32, owner, level int32, dest types.Pointf, damage, speed string) *nox_object_t {
+func spawnFallingSpell(typ uint32, owner *nox_object_t, level int32, dest types.Pointf, damage, speed string) *nox_object_t {
 	obj := nox_xxx_newObjectWithTypeInd_4E3450(int(typ))
 	if obj != nil {
 		p := unsafe.Pointer(obj)
 		bal := &GetServer().S().Balance
 		amount := nox_float2int(float32(bal.FloatInd(damage, int(level)-1)))
 		*(*uint32)(AsObjectP(p).UpdateData) = uint32(amount)
-		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(intPtr(owner)), float32(dest.X), float32(dest.Y))
+		nox_xxx_createAt_4DAA50(obj, owner, float32(dest.X), float32(dest.Y))
 		if speed != "" {
 			AsObjectP(p).Field5 = AsObjectP(p).Field5 | 0x20
 			nox_xxx_unitRaise_4E46F0(obj, 255)
@@ -63,7 +63,7 @@ func spawnFallingSpell(typ uint32, owner, level int32, dest types.Pointf, damage
 	return obj
 }
 
-func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level int32) int32 {
+func nox_xxx_castFist_52D3C0(id int32, owner int32, caster *nox_object_t, source int32, args *server.SpellAcceptArg, level int32) int32 {
 	ids := unsafe.Slice(memmap.PtrUint32(0x5D4594, 2487740), 5)
 	if init := memmap.PtrUint32(0x5D4594, 2487736); *init == 0 {
 		for i, name := range []string{"SmallFist", "MediumFist", "LargeFist", "LargeFist", "LargeFist"} {
@@ -71,7 +71,7 @@ func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level int32) int32
 		}
 		*init = 1
 	}
-	player := (*nox_object_t)(intPtr(caster))
+	player := caster
 	if spellOwnsType(player, ids[:]) {
 		nox_xxx_netPriMsgToPlayer_4DA2C0(player, internCStr("ExecSpel.c:TooManyFists"), 0)
 		return 0
@@ -80,11 +80,11 @@ func nox_xxx_castFist_52D3C0(id, owner, caster, source, args, level int32) int32
 	if !ok || level < 1 || level > 5 {
 		return 0
 	}
-	if obj := spawnFallingSpell(ids[level-1], source, level, dest, "FistOfVengeanceDamage", "FistSpeed"); obj != nil {
+	if obj := spawnFallingSpell(ids[level-1], (*nox_object_t)(intPtr(source)), level, dest, "FistOfVengeanceDamage", "FistSpeed"); obj != nil {
 		p := unsafe.Pointer(obj)
 		AsObjectP(p).ObjFlags |= 0x800000
 		AsObjectP(p).Field29 = math.Float32bits(9)
-		spellSound367(id, 0, source)
+		spellSound367(id, 0, (*nox_object_t)(intPtr(source)))
 	}
 	return 1
 }
@@ -117,7 +117,7 @@ func nox_xxx_spellCastCleansingFlame_52D5C0(id int32, owner, caster, source *nox
 			launchCleanseFlame(source, flame)
 		}
 	}
-	spellSound367(id, 0, int32(uintptr(unsafe.Pointer(source))))
+	spellSound367(id, 0, source)
 	return 1
 }
 
@@ -148,7 +148,7 @@ func launchCleanseFlame(source, flame *nox_object_t) {
 	nox_xxx_netClientPredictLinear_523530(int32(uintptr(p)))
 }
 
-func nox_xxx_castMeteorShower_52D8A0(id, owner, caster, source, args, level int32) int32 {
+func nox_xxx_castMeteorShower_52D8A0(id int32, owner int32, caster *nox_object_t, source int32, args *server.SpellAcceptArg, level int32) int32 {
 	typ := spellTypeID(2487800, "MeteorShower")
 	dest, ok := spellDestination(source, args, true)
 	if !ok {
@@ -160,12 +160,12 @@ func nox_xxx_castMeteorShower_52D8A0(id, owner, caster, source, args, level int3
 	return 1
 }
 
-func nox_xxx_castMeteor_52D9D0(id, owner, caster, source, args, level int32) int32 {
+func nox_xxx_castMeteor_52D9D0(id int32, owner int32, caster *nox_object_t, source int32, args *server.SpellAcceptArg, level int32) int32 {
 	if dword_5d4594_2487804 == 0 {
 		dword_5d4594_2487804 = uint32(GetServer().S().Types.IndByID("Meteor"))
 	}
 	typ := uint32(dword_5d4594_2487804)
-	player := (*nox_object_t)(intPtr(caster))
+	player := caster
 	if spellOwnsType(player, []uint32{typ}) {
 		nox_xxx_netPriMsgToPlayer_4DA2C0(player, internCStr("ExecSpel.c:TooManyMeteors"), 0)
 		return 0
@@ -175,12 +175,12 @@ func nox_xxx_castMeteor_52D9D0(id, owner, caster, source, args, level int32) int
 		return 0
 	}
 	if spawnFallingSpell(typ, caster, level, dest, "MeteorDamage", "MeteorSpeed") != nil {
-		nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*float2)(unsafe.Pointer(&(*server.SpellAcceptArg)(intPtr(args)).Pos)), 0, 0)
+		nox_xxx_audCreate_501A30(int32(nox_xxx_spellGetAud44_424800(int(id), 0)), (*float2)(unsafe.Pointer(&args.Pos)), 0, 0)
 	}
 	return 1
 }
 
-func nox_xxx_castToxicCloud_52DB60(id, owner, caster, source, args int32) int32 {
+func nox_xxx_castToxicCloud_52DB60(id int32, owner int32, caster *nox_object_t, source int32, args *server.SpellAcceptArg) int32 {
 	typ := spellTypeID(2487808, "ToxicCloud")
 	dest, ok := spellDestination(source, args, false)
 	if !ok {
@@ -189,22 +189,22 @@ func nox_xxx_castToxicCloud_52DB60(id, owner, caster, source, args int32) int32 
 	obj := nox_xxx_newObjectWithTypeInd_4E3450(int(typ))
 	if obj != nil {
 		data := AsObjectP(unsafe.Pointer(obj)).UpdateData
-		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(intPtr(caster)), float32(dest.X), float32(dest.Y))
+		nox_xxx_createAt_4DAA50(obj, caster, float32(dest.X), float32(dest.Y))
 		lifetime := GetServer().S().Balance.Float("ToxicCloudLifetime") * float64(gameFPS())
 		*(*uint32)(data) = uint32(nox_float2int(float32(lifetime)))
 	}
-	spellSound367(id, 0, int32(uintptr(unsafe.Pointer(obj))))
+	spellSound367(id, 0, obj)
 	return 1
 }
 
-func nox_xxx_spellArachna_52DC80(id, owner, caster, source, args int32) int32 {
+func nox_xxx_spellArachna_52DC80(id int32, owner int32, caster *nox_object_t, source int32, args *server.SpellAcceptArg) int32 {
 	typ := spellTypeID(2487812, "ArachnaphobiaFocus")
 	dest, ok := spellDestination(source, args, false)
 	if !ok {
 		return 0
 	}
 	if obj := nox_xxx_newObjectWithTypeInd_4E3450(int(typ)); obj != nil {
-		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(intPtr(caster)), float32(dest.X), float32(dest.Y))
+		nox_xxx_createAt_4DAA50(obj, caster, float32(dest.X), float32(dest.Y))
 	}
 	return 1
 }
@@ -215,13 +215,13 @@ func sub_52DD50(id, owner, caster, source int32, args unsafe.Pointer) int32 {
 		return 0
 	}
 	obj := (*nox_object_t)(intPtr(target))
-	if nox_xxx_unitGetHP_4EE780(obj) == nox_xxx_unitGetMaxHP_4EE7A0(target) && owner == target {
+	if nox_xxx_unitGetHP_4EE780(obj) == nox_xxx_unitGetMaxHP_4EE7A0((*server.Object)(intPtr(target))) && owner == target {
 		sub_4FD030(caster, int16(nox_xxx_spellManaCost_4249A0(int(id), 1)))
 		return 1
 	}
 	amount := float32(GetServer().S().Balance.Float("LesserHealAmount"))
 	if caster != 0 && uint8(AsObjectP(intPtr(caster)).ObjClass)&4 != 0 {
-		switch uint8(unitPlayerInfo(intPtr(caster)).PlayerClass()) {
+		switch uint8(unitPlayerInfo((*server.Object)(intPtr(caster))).PlayerClass()) {
 		case 0:
 			amount *= float32(get_nox_xxx_warriorMaxHealth_587000_312784())
 		case 1:
@@ -231,7 +231,7 @@ func sub_52DD50(id, owner, caster, source int32, args unsafe.Pointer) int32 {
 		}
 	}
 	nox_xxx_unitAdjustHP_4EE460(obj, nox_float2int(float32(amount)))
-	spellSound367(id, 1, int32(*(*uint32)(args)))
+	spellSound367(id, 1, (*nox_object_t)(intPtr(int32(*(*uint32)(args)))))
 	return 1
 }
 
@@ -243,7 +243,7 @@ func nox_xxx_castEquake_52DE40(id, owner, caster, source, args, level int32) int
 		nox_xxx_equakeDamage_52DEC0(int32(uintptr(it.CObj())), source)
 		return true
 	})
-	spellSound367(id, 0, source)
+	spellSound367(id, 0, (*nox_object_t)(intPtr(source)))
 	jiggle := s.Balance.FloatInd("EarthquakeJiggle", int(level)-1)
 	nox_xxx_earthquakeSend_4D9110((*float32)(pos), nox_float2int(float32(jiggle)))
 	return 1

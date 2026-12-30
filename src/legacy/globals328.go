@@ -9,8 +9,8 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_xxx_spellBlink1_530380(a1 *int32) int32 {
-	p := (*server.DurSpell)(unsafe.Pointer(a1))
+func nox_xxx_spellBlink1_530380(a1 *server.DurSpell) int32 {
+	p := a1
 	s := GetServer().S()
 	v1 := p.Target48
 	if v1 == nil {
@@ -40,7 +40,7 @@ func nox_xxx_spellBlink1_530380(a1 *int32) int32 {
 		nox_xxx_mapFindPlayerStart_4F7AB0(v13, (*nox_object_t)(unsafe.Pointer(p.Target48)))
 	}
 	u12 := p.Target48
-	nox_xxx_spellTeleportCreateWake_530560(int32(uintptr(unsafe.Pointer(u12))), (*int32)(unsafe.Pointer(&u12.PosVec)), (*uint32)(unsafe.Pointer(v13)))
+	nox_xxx_spellTeleportCreateWake_530560((*nox_object_t)(unsafe.Pointer(u12)), (*float2)(unsafe.Pointer(&u12.PosVec)), v13)
 	nox_xxx_netSendPointFx_522FF0(int8(-119), (*float2)(unsafe.Pointer(&p.Target48.PosVec)))
 	v5 := nox_xxx_spellGetAud44_424800(int(p.Spell), 0)
 	nox_xxx_aud_501960(int32(v5), (*nox_object_t)(unsafe.Pointer(p.Target48)), 0, 0)
@@ -73,7 +73,7 @@ func nox_xxx_spellBlink1_530380(a1 *int32) int32 {
 	return 1
 }
 
-func nox_xxx_spellTeleportCreateWake_530560(a1 int32, a2 *int32, a3 *uint32) *uint32 {
+func nox_xxx_spellTeleportCreateWake_530560(a1 *nox_object_t, a2 *float2, a3 *float2) *uint32 {
 	v3 := int(memmap.Uint32(0x5D4594, 2487916))
 	if v3 == 0 {
 		v3 = GetServer().S().Types.IndByID("TeleportWake")
@@ -84,17 +84,17 @@ func nox_xxx_spellTeleportCreateWake_530560(a1 int32, a2 *int32, a3 *uint32) *ui
 		return nil
 	}
 	wake := AsObjectP(unsafe.Pointer(v5))
-	*(*float2)(wake.CollideData) = *(*float2)(unsafe.Pointer(a3))
-	start := (*float2)(unsafe.Pointer(a2))
-	nox_xxx_createAt_4DAA50(v5, (*nox_object_t)(intPtr(a1)), start.field_0, start.field_4)
+	*(*float2)(wake.CollideData) = *a3
+	start := a2
+	nox_xxx_createAt_4DAA50(v5, a1, start.field_0, start.field_4)
 	s := GetServer().S()
 	res := s.Frame() + s.TickRate()
 	wake.Field34 = res
 	return (*uint32)(unsafe.Pointer(uintptr(res))) //pointeraudit:ignore The C return type carries the wake expiration frame.
 }
 
-func sub_5305D0(a1 *uint32) int32 {
-	p := (*server.DurSpell)(unsafe.Pointer(a1))
+func sub_5305D0(a1 *server.DurSpell) int32 {
+	p := a1
 	v1 := p.Obj12
 	if v1.ObjClass&4 != 0 {
 		v2 := (*server.PlayerUpdateData)(v1.UpdateData)
@@ -112,8 +112,8 @@ func sub_5305D0(a1 *uint32) int32 {
 	return 0
 }
 
-func sub_530650(a1 *int32) int32 {
-	p := (*server.DurSpell)(unsafe.Pointer(a1))
+func sub_530650(a1 *server.DurSpell) int32 {
+	p := a1
 	s := GetServer().S()
 	v1 := p.Obj12
 	if v1 == nil {
@@ -149,7 +149,7 @@ func sub_530650(a1 *int32) int32 {
 		defer freeV18()
 		v18.field_0 = float32(v8.PosVec.X)
 		v18.field_4 = float32(v8.PosVec.Y)
-		nox_xxx_spellTeleportCreateWake_530560(int32(uintptr(unsafe.Pointer(v8))), (*int32)(unsafe.Pointer(&v8.PosVec)), (*uint32)(unsafe.Pointer(&v7.PosVec)))
+		nox_xxx_spellTeleportCreateWake_530560((*nox_object_t)(unsafe.Pointer(v8)), (*float2)(unsafe.Pointer(&v8.PosVec)), (*float2)(unsafe.Pointer(&v7.PosVec)))
 		v9 := nox_xxx_spellGetAud44_424800(int(p.Spell), 1)
 		nox_xxx_aud_501960(int32(v9), (*nox_object_t)(unsafe.Pointer(p.Target48)), 0, 0)
 		mark := v5.Field29[v6]
@@ -195,8 +195,8 @@ func sub_530650(a1 *int32) int32 {
 	return 1
 }
 
-func nox_xxx_castTele_530820(a1 int32) int32 {
-	p := (*server.DurSpell)(intPtr(a1))
+func nox_xxx_castTele_530820(a1 *server.DurSpell) int32 {
+	p := a1
 	s := GetServer().S()
 	if noxflags.HasGame(noxflags.GameFlag(2048)) {
 		v2 := float32(s.Balance.FloatInd("TeleportDelay", int(p.Level)-1))
@@ -207,8 +207,8 @@ func nox_xxx_castTele_530820(a1 int32) int32 {
 	return 0
 }
 
-func sub_530880(a1 *int32) int32 {
-	p := (*server.DurSpell)(unsafe.Pointer(a1))
+func sub_530880(a1 *server.DurSpell) int32 {
+	p := a1
 	s := GetServer().S()
 	v1 := p.Caster16
 	if v1 == nil || v1.ObjFlags&0x8020 != 0 {
@@ -250,7 +250,7 @@ func sub_530880(a1 *int32) int32 {
 			}
 		}
 		mark := v5.Field29[v10]
-		nox_xxx_spellTeleportCreateWake_530560(int32(uintptr(unsafe.Pointer(u12))), (*int32)(unsafe.Pointer(&u12.PosVec)), (*uint32)(unsafe.Pointer(&mark.PosVec)))
+		nox_xxx_spellTeleportCreateWake_530560((*nox_object_t)(unsafe.Pointer(u12)), (*float2)(unsafe.Pointer(&u12.PosVec)), (*float2)(unsafe.Pointer(&mark.PosVec)))
 		nox_xxx_teleportToMB_4E7190((*uint8)(unsafe.Pointer(p.Target48)), (*float32)(unsafe.Pointer(&mark.PosVec)))
 		if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(unsafe.Pointer(p.Target48)), 0) == 0 {
 			nox_xxx_netSendPointFx_522FF0(int8(-119), v14)
@@ -270,8 +270,8 @@ func sub_530880(a1 *int32) int32 {
 	return 1
 }
 
-func nox_xxx_castTTT_530B70(a1 *int32) int32 {
-	p := (*server.DurSpell)(unsafe.Pointer(a1))
+func nox_xxx_castTTT_530B70(a1 *server.DurSpell) int32 {
+	p := a1
 	s := GetServer().S()
 	v1 := p.Target48
 	if v1 == nil {
@@ -292,7 +292,7 @@ func nox_xxx_castTTT_530B70(a1 *int32) int32 {
 	v4 := nox_xxx_spellGetAud44_424800(int(p.Spell), 0)
 	nox_xxx_aud_501960(int32(v4), (*nox_object_t)(unsafe.Pointer(p.Target48)), 0, 0)
 	u12 := p.Target48
-	nox_xxx_spellTeleportCreateWake_530560(int32(uintptr(unsafe.Pointer(u12))), (*int32)(unsafe.Pointer(&u12.PosVec)), (*uint32)(unsafe.Pointer(&p.Pos2)))
+	nox_xxx_spellTeleportCreateWake_530560((*nox_object_t)(unsafe.Pointer(u12)), (*float2)(unsafe.Pointer(&u12.PosVec)), (*float2)(unsafe.Pointer(&p.Pos2)))
 	nox_xxx_teleportToMB_4E7190((*uint8)(unsafe.Pointer(p.Target48)), (*float32)(unsafe.Pointer(&p.Pos2)))
 	var v5 int
 	var v8 *server.Object
@@ -319,8 +319,8 @@ func nox_xxx_castTTT_530B70(a1 *int32) int32 {
 	return 1
 }
 
-func sub_530CA0(a1 int32) int32 {
-	p := (*server.DurSpell)(intPtr(a1))
+func sub_530CA0(a1 *server.DurSpell) int32 {
+	p := a1
 	v1 := p.Caster16
 	if v1 == nil {
 		return 1
@@ -352,8 +352,8 @@ func sub_530CA0(a1 int32) int32 {
 	return 0
 }
 
-func sub_530D30(a1 *int32) int32 {
-	p := (*server.DurSpell)(unsafe.Pointer(a1))
+func sub_530D30(a1 *server.DurSpell) int32 {
+	p := a1
 	s := GetServer().S()
 	v2 := p.Target48
 	if v2 == nil {

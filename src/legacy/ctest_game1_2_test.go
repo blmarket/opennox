@@ -2,51 +2,55 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/server/mapio"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_428170(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_428170(a1, (*int4)(a2))
+func ctest_sub_428170(a1 *mapio.MapCorners, a2 *int4) int32 {
+	return sub_428170(a1, a2)
 }
 
-func ctest_nox_xxx_pointInRect_4281F0(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_pointInRect_4281F0((*int2)(a1), (*int4)(a2))
+func ctest_nox_xxx_pointInRect_4281F0(a1 *int2, a2 *int4) int32 {
+	return nox_xxx_pointInRect_4281F0(a1, a2)
 }
 
 func ctest_sub_42A970(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
 	return sub_42A970((*uint8)(a1), (*uint8)(a2), (*int32)(a3))
 }
 
-func ctest_sub_435120(a1 unsafe.Pointer, a2 unsafe.Pointer) {
+func ctest_sub_435120(a1 *paletteRGBXGame12, a2 *paletteRGBGame12) {
 	sub_435120(a1, a2)
 }
 
-func ctest_sub_435150(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	sub_435150((*uint8)(a1), (*int8)(a2))
+func ctest_sub_435150(a1 *paletteRGBGame12, a2 *paletteRGBXGame12) {
+	sub_435150(a1, a2)
 }
 
-func ctest_nox_client_drawable_testBuff_4356C0(a1 unsafe.Pointer, a2 int8) bool {
-	return nox_client_drawable_testBuff_4356C0((*nox_drawable)(a1), a2)
+func ctest_nox_client_drawable_testBuff_4356C0(a1 *nox_drawable, a2 int8) bool {
+	return nox_client_drawable_testBuff_4356C0(a1, a2)
 }
 
 func ctest_sub_439CC0(a1 int32, a2 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(sub_439CC0(a1, (*int8)(a2)))
 }
 
-func ctest_nox_window_get_size(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return nox_window_get_size((*nox_window)(a1), (*int32)(a2), (*int32)(a3))
+func ctest_nox_window_get_size(a1 *nox_window, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
+	return nox_window_get_size(a1, (*int32)(a2), (*int32)(a3))
 }
 
-func ctest_nox_xxx_wnd_46AD60(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_wnd_46AD60(a1 *gui.Window, a2 int32) int32 {
 	return nox_xxx_wnd_46AD60(a1, a2)
 }
 
-func ctest_nox_xxx_wndClearFlag_46AD80(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_wndClearFlag_46AD80(a1 *gui.Window, a2 int32) int32 {
 	return nox_xxx_wndClearFlag_46AD80(a1, a2)
 }
 
-func ctest_nox_xxx_wndGetFlags_46ADA0(a1 int32) int32 {
+func ctest_nox_xxx_wndGetFlags_46ADA0(a1 *gui.Window) int32 {
 	return nox_xxx_wndGetFlags_46ADA0(a1)
 }
 

@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -10,25 +11,25 @@ import (
 
 func TestSub530250(t *testing.T) {
 	m := newCmem(t, 64)
-	require.Equal(t, uint32(1), ctest_sub_530250(m.addr(0)))
+	require.Equal(t, uint32(1), ctest_sub_530250((*server.DurSpell)(intPtr(m.addr(0)))))
 	o := newObject(t)
 	m.setPtr(48, o)
 	for _, v := range []uint32{0, 0x20, 0x1F, 0xFFFFFF20, 0xFFFFFFDF, 0x2000} {
 		o.set32(16, v)
-		require.Equal(t, (v>>5)&1, ctest_sub_530250(m.addr(0)), "%x", v)
+		require.Equal(t, (v>>5)&1, ctest_sub_530250((*server.DurSpell)(intPtr(m.addr(0)))), "%x", v)
 	}
 }
 
 func TestSub5319E0(t *testing.T) {
 	require.Equal(t, int32(0), ctest_nox_xxx_spellTurnUndeadUpdate_531410())
 	m := newCmem(t, 80)
-	require.Equal(t, int32(0), ctest_sub_5319E0(m.addr(0)))
+	require.Equal(t, int32(0), ctest_sub_5319E0((*server.DurSpell)(intPtr(m.addr(0)))))
 	o := newObject(t)
 	ud := newCmem(t, 100)
 	m.setPtr(72, o)
 	o.setPtr(736, ud)
 	ud.set32(96, 0xFFFFFFFF)
-	require.Equal(t, ud.addr(0), ctest_sub_5319E0(m.addr(0)))
+	require.Equal(t, ud.addr(0), ctest_sub_5319E0((*server.DurSpell)(intPtr(m.addr(0)))))
 	require.Equal(t, uint32(0xFFFFFFFB), ud.u32(96))
 }
 
@@ -62,14 +63,14 @@ func TestMonsterFlags(t *testing.T) {
 		obj.set8(540, uint8(r.IntN(2)))
 		obj.set8(464, uint8(r.Uint32()))
 		res = append(res,
-			ctest_sub_534020(obj.addr(0)),
-			ctest_nox_xxx_monsterCanShoot_534280(obj.addr(0)),
-			ctest_nox_xxx_monsterHasShield_5342C0(obj.addr(0)),
-			ctest_nox_xxx_monsterCanCast_534300(obj.ptr(0)),
-			ctest_sub_5347A0(obj.ptr(0)),
-			ctest_sub_5347C0(obj.addr(0)),
-			ctest_nox_xxx_isNotPoisoned_5347F0(obj.addr(0)),
-			ctest_sub_537580(obj.addr(0)),
+			ctest_sub_534020((*server.Object)(intPtr(obj.addr(0)))),
+			ctest_nox_xxx_monsterCanShoot_534280((*server.Object)(intPtr(obj.addr(0)))),
+			ctest_nox_xxx_monsterHasShield_5342C0((*server.Object)(intPtr(obj.addr(0)))),
+			ctest_nox_xxx_monsterCanCast_534300((*nox_object_t)(obj.ptr(0))),
+			ctest_sub_5347A0((*nox_object_t)(obj.ptr(0))),
+			ctest_sub_5347C0((*server.Object)(intPtr(obj.addr(0)))),
+			ctest_nox_xxx_isNotPoisoned_5347F0((*server.Object)(intPtr(obj.addr(0)))),
+			ctest_sub_537580((*server.Object)(intPtr(obj.addr(0)))),
 		)
 	}
 	require.Equal(t, "6af2c070f59608286598c9438391635b0e840d9b", hashResults(res))
@@ -84,7 +85,7 @@ func TestMonsterAction(t *testing.T) {
 				ud.set32(1440, f)
 				ud.set8(544, uint8(int8(c)))
 				ud.set32(24*(c+23), a)
-				res = append(res, ctest_sub_534340(obj.addr(0)), ctest_sub_534710(obj.addr(0)), ctest_sub_5408A0(obj.addr(0)))
+				res = append(res, ctest_sub_534340((*server.Object)(intPtr(obj.addr(0)))), ctest_sub_534710(obj.addr(0)), ctest_sub_5408A0((*server.Object)(intPtr(obj.addr(0)))))
 			}
 		}
 	}
@@ -111,10 +112,10 @@ func TestSub534750(t *testing.T) {
 }
 
 func TestSub537750(t *testing.T) {
-	require.Equal(t, int32(0), ctest_sub_537750(0))
+	require.Equal(t, int32(0), ctest_sub_537750(nil))
 	m := newCmem(t, 464)
 	m.set32(460, 0x12345)
-	require.Equal(t, int32(0x12345), ctest_sub_537750(m.addr(0)))
+	require.Equal(t, int32(0x12345), ctest_sub_537750((*server.Object)(intPtr(m.addr(0)))))
 }
 
 func TestSub53B300(t *testing.T) {
@@ -125,7 +126,7 @@ func TestSub53B300(t *testing.T) {
 		{0, 0x40}, {0x1000000, 0x1000000}, {0x1000040, 0x1000000}, {0xFFFFFFFF, 0xFFFFFFBF}, {0xFEFFFFBF, 0xFEFFFFFF},
 	} {
 		o.set32(16, c.in)
-		require.Equal(t, int8(c.out), ctest_sub_53B300(o.addr(0)), "%x", c.in)
+		require.Equal(t, int8(c.out), ctest_sub_53B300((*server.Object)(intPtr(o.addr(0)))), "%x", c.in)
 		require.Equal(t, c.out, o.u32(16), "%x", c.in)
 	}
 }
@@ -133,7 +134,7 @@ func TestSub53B300(t *testing.T) {
 func TestRechargeItem(t *testing.T) {
 	var res []int32
 	o := newObject(t)
-	require.Equal(t, int32(0), ctest_nox_xxx_rechargeItem_53C520(o.addr(0), 5))
+	require.Equal(t, int32(0), ctest_nox_xxx_rechargeItem_53C520((*server.Object)(intPtr(o.addr(0))), 5))
 	ud := newCmem(t, 120)
 	o.setPtr(736, ud)
 	for _, v := range []int32{-100, -1, 0, 50, 99, 100, 101, 1 << 30} {
@@ -143,7 +144,7 @@ func TestRechargeItem(t *testing.T) {
 					ud.set32(112, uint32(v))
 					ud.set8(109, mx)
 					ud.set8(108, cur)
-					res = append(res, ctest_nox_xxx_rechargeItem_53C520(o.addr(0), a2), int32(ud.u32(112)), int32(ud[108]))
+					res = append(res, ctest_nox_xxx_rechargeItem_53C520((*server.Object)(intPtr(o.addr(0))), a2), int32(ud.u32(112)), int32(ud[108]))
 				}
 			}
 		}
@@ -171,7 +172,7 @@ func TestArmorHaveSameSubclass(t *testing.T) {
 			}
 			items = append(items, it)
 		}
-		p := ctest_nox_xxx_armorHaveSameSubclass_53E7B0(owner.addr(0), a2.addr(0))
+		p := ctest_nox_xxx_armorHaveSameSubclass_53E7B0((*server.Object)(intPtr(owner.addr(0))), (*server.Object)(intPtr(a2.addr(0))))
 		idx := -1
 		for i, it := range items {
 			if it.ptr(0) == p {
@@ -204,7 +205,7 @@ func TestSub544F70(t *testing.T) {
 			}
 			ud.set32(296, uint32(n))
 			ud.set8(1129, k)
-			require.Equal(t, ud.addr(0), ctest_sub_544F70(obj.addr(0)))
+			require.Equal(t, ud.addr(0), ctest_sub_544F70((*server.Object)(intPtr(obj.addr(0)))))
 			res = append(res, ud.clone())
 		}
 	}

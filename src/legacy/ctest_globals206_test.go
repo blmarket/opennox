@@ -26,8 +26,8 @@ func ctest_sub_4BDA60(a1 unsafe.Pointer) {
 	sub_4BDA60(a1)
 }
 
-func ctest_sub_4BD720(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_4BD720((*nox_audio_channel_t)(a1)))
+func ctest_sub_4BD720(a1 *nox_audio_channel_t) unsafe.Pointer {
+	return unsafe.Pointer(sub_4BD720(a1))
 }
 
 func ctest_sub_4BDB40(a1 int32) int32 {

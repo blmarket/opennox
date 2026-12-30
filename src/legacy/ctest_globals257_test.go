@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,16 +18,16 @@ func ctestfn_nox_xxx_collidePentagram_4EAB20() unsafe.Pointer {
 	return cptr_nox_xxx_collidePentagram_4EAB20
 }
 
-func ctest_nox_xxx_mapGenOrientObj_527C60(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_mapGenOrientObj_527C60(a1 *server.Object, a2 int32) int32 {
 	return nox_xxx_mapGenOrientObj_527C60(a1, a2)
 }
 
-func ctest_sub_524090(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_524090((*nox_mapgen_room_t)(a1), (*int32)(a2)))
+func ctest_sub_524090(a1 *nox_mapgen_room_t, a2 *mapgen.DecorGroup) unsafe.Pointer {
+	return unsafe.Pointer(sub_524090(a1, a2))
 }
 
-func ctest_sub_520D50(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_520D50((*uint32)(a1)))
+func ctest_sub_520D50(a1 *mapgen.Theme) unsafe.Pointer {
+	return unsafe.Pointer(sub_520D50(a1))
 }
 
 func ctest_sub_50E030(a1 int32, a2 unsafe.Pointer) int32 {

@@ -11,16 +11,15 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_xxx_chest_4EDF00(a1, a2 int32) {
-	if a1 == 0 || a2 == 0 {
+func nox_xxx_chest_4EDF00(a1 int32, a2 *server.Object) {
+	if a1 == 0 || a2 == nil {
 		return
 	}
-	v31 := nox_xxx_inventoryCountObjects_4E7D30(a1, 0)
+	v31 := nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(a1)), 0)
 	if v31 == 0 {
 		return
 	}
 	p1 := intPtr(a1)
-	p2 := intPtr(a2)
 
 	a1a, freeA1a := alloc.New(float2{})
 	defer freeA1a()
@@ -43,11 +42,11 @@ func nox_xxx_chest_4EDF00(a1, a2 int32) {
 		a1a.field_0 = -1.0
 		a1a.field_4 = 1.0
 	} else {
-		a1a.field_0 = float32(AsObjectP(p2).PosVec.X - AsObjectP(p1).PosVec.X)
-		a1a.field_4 = float32(AsObjectP(p2).PosVec.Y - AsObjectP(p1).PosVec.Y)
+		a1a.field_0 = float32(a2.PosVec.X - AsObjectP(p1).PosVec.X)
+		a1a.field_4 = float32(a2.PosVec.Y - AsObjectP(p1).PosVec.Y)
 	}
 	nox_xxx_utilNormalizeVector_509F20(a1a)
-	v3 := float64(sub_4EE2A0(a1)) + 4.0 + 15.0
+	v3 := float64(sub_4EE2A0((*server.Object)(intPtr(a1)))) + 4.0 + 15.0
 	a3[0].field_0 = float32(v3*float64(a1a.field_0) + float64(AsObjectP(p1).PosVec.X))
 	a3[0].field_4 = float32(v3*float64(a1a.field_4) + float64(AsObjectP(p1).PosVec.Y))
 	v4 := -float64(a1a.field_4)
@@ -58,14 +57,14 @@ func nox_xxx_chest_4EDF00(a1, a2 int32) {
 	a3[2].field_0 = float32(float64(v29)*30.0 + float64(a3[0].field_0))
 	a3[2].field_4 = float32(float64(v30)*30.0 + float64(a3[0].field_4))
 
-	v5 := float64(a3[0].field_0) - float64(AsObjectP(p2).PosVec.X)
-	v6 := float64(a3[0].field_4) - float64(AsObjectP(p2).PosVec.Y)
+	v5 := float64(a3[0].field_0) - float64(a2.PosVec.X)
+	v6 := float64(a3[0].field_4) - float64(a2.PosVec.Y)
 	v27 := float32(v6*v6 + v5*v5)
-	v7 := float64(a3[1].field_0) - float64(AsObjectP(p2).PosVec.X)
-	v8 := float64(a3[1].field_4) - float64(AsObjectP(p2).PosVec.Y)
+	v7 := float64(a3[1].field_0) - float64(a2.PosVec.X)
+	v8 := float64(a3[1].field_4) - float64(a2.PosVec.Y)
 	v9 := v8*v8 + v7*v7
-	v10 := float64(a3[2].field_0) - float64(AsObjectP(p2).PosVec.X)
-	v11 := float64(a3[2].field_4) - float64(AsObjectP(p2).PosVec.Y)
+	v10 := float64(a3[2].field_0) - float64(a2.PosVec.X)
+	v11 := float64(a3[2].field_4) - float64(a2.PosVec.Y)
 	v28 := float32(v11*v11 + v10*v10)
 
 	var v12, v13 float32
@@ -108,24 +107,24 @@ func nox_xxx_chest_4EDF00(a1, a2 int32) {
 	v34.field_8 = a3[2].field_0
 	v34.field_C = a3[2].field_4
 	if nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
-		a3[2].field_0 = float32(AsObjectP(p2).PosVec.X)
-		a3[2].field_4 = float32(AsObjectP(p2).PosVec.Y)
+		a3[2].field_0 = float32(a2.PosVec.X)
+		a3[2].field_4 = float32(a2.PosVec.Y)
 	}
 	v34.field_8 = a3[1].field_0
 	v34.field_C = a3[1].field_4
 	if nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
-		a3[1].field_0 = float32(AsObjectP(p2).PosVec.X)
-		a3[1].field_4 = float32(AsObjectP(p2).PosVec.Y)
+		a3[1].field_0 = float32(a2.PosVec.X)
+		a3[1].field_4 = float32(a2.PosVec.Y)
 	}
 	v34.field_8 = a3[0].field_0
 	v34.field_C = a3[0].field_4
 	if nox_xxx_mapTraceRay_535250(v34, nil, nil, 1) == 0 {
-		a3[0].field_0 = float32(AsObjectP(p2).PosVec.X)
-		a3[0].field_4 = float32(AsObjectP(p2).PosVec.Y)
+		a3[0].field_0 = float32(a2.PosVec.X)
+		a3[0].field_4 = float32(a2.PosVec.Y)
 	}
 
 	if v31 == 1 {
-		v23 := nox_xxx_inventoryGetFirst_4E7980(a1)
+		v23 := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(a1)))
 		p23 := intPtr(v23)
 		if int8(AsObjectP(p23).Weight) != -1 && (uint8(AsObjectP(p23).ObjClass)&2) == 0 {
 			AsObjectP(p23).ObjFlags = object.Flags(uint32(AsObjectP(p23).ObjFlags) | 0x40)
@@ -133,10 +132,10 @@ func nox_xxx_chest_4EDF00(a1, a2 int32) {
 			nox_xxx_drop_4ED790((*nox_object_t)(p1), (*nox_object_t)(p23), &a3[0])
 		}
 	} else {
-		v25 := nox_xxx_inventoryGetFirst_4E7980(a1)
+		v25 := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(a1)))
 		v26 := 0
 		for v25 != 0 {
-			v32 := nox_xxx_inventoryGetNext_4E7990(v25)
+			v32 := nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(v25)))
 			p25 := intPtr(v25)
 			if int8(AsObjectP(p25).Weight) != -1 && (uint8(AsObjectP(p25).ObjClass)&2) == 0 {
 				AsObjectP(p25).ObjFlags = object.Flags(uint32(AsObjectP(p25).ObjFlags) | 0x40)
@@ -182,8 +181,8 @@ func nox_xxx_unitDamageClear_4EE5E0(unitp *nox_object_t, damageAmount int32) {
 		if (v4 & 0x8000) == 0 {
 			AsObjectP(p).ObjFlags = object.Flags(v4 | 0x8000)
 			nox_xxx_spellBuffOff_4FF5B0(unitp, 16)
-			if nox_xxx_unitIsZombie_534A40(unit) == 0 {
-				nox_xxx_soloMonsterKillReward_4EE500_obj_health(unit)
+			if nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(unit))) == 0 {
+				nox_xxx_soloMonsterKillReward_4EE500_obj_health((*server.Object)(intPtr(unit)))
 			}
 			if (uint8(AsObjectP(p).ObjClass) & 2) != 0 {
 				nox_xxx_monsterCallDieFn_50A3D0((*uint32)(p))
@@ -457,7 +456,7 @@ func sub_4EF410(a1 int32, a2 uint8) {
 	AsObjectP(p1).Experience = float32(nox_xxx_gamedataGetFloatTable_419D70((*int8)(unsafe.Pointer(cs)), int(v2)))
 	v7 := float32(nox_xxx_gamedataGetFloatTable_419D70((*int8)(unsafe.Pointer(cs)), int(v2)))
 	sub_56F8C0(int32(AsPlayerP(v3).ProtUnitExperience), v7)
-	sub_4D81A0(a1)
+	sub_4D81A0((*server.Object)(intPtr(a1)))
 	v6 := int32(AsPlayerP(v3).ProtPlayerLevel)
 	AsPlayerP(v3).Level = uint8(v2)
 	sub_56F820(v6, a2)

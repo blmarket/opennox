@@ -10,6 +10,7 @@ import (
 	"golang.org/x/image/font"
 
 	noxcolor "github.com/opennox/libs/color"
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
@@ -114,7 +115,7 @@ func TestShieldsStringsQuickbarEquipDraws(t *testing.T) {
 				shieldOffs.set32(8*i, coord())
 				shieldOffs.set32(8*i+4, coord())
 			}
-			v := ctest_nox_xxx_drawShield_499810(blocks[11].ptr(0), dr.ptr(0))
+			v := ctest_nox_xxx_drawShield_499810((*nox_draw_viewport_t)(blocks[11].ptr(0)), (*nox_drawable)(dr.ptr(0)))
 			a1, a2 := ctestCallbackArgs()
 			var pts []any
 			for i := 4; i < 12; i++ {
@@ -198,7 +199,7 @@ func TestShieldsStringsQuickbarEquipDraws(t *testing.T) {
 			equipImg.set32(0, handles[rnd.IntN(len(handles))])
 			flag1.set32(0, []uint32{0, 0, 1, 0x100}[rnd.IntN(4)])
 			flag2.set32(0, []uint32{0, 0, 1, 0x10000}[rnd.IntN(4)])
-			v := ctest_sub_465D50_draw(int32(a1.addr(0)))
+			v := ctest_sub_465D50_draw((*gui.Window)(intPtr(int32(a1.addr(0)))))
 			c1, c2 := ctestCallbackArgs()
 			ret = []any{v, uint32(c1) == uint32(uintptr(memmap.PtrOff(0x5D4594, 1049732))), blocks.ref(uint32(c2)), blocks[7].u32(12), blocks[7].u32(16)}
 		}

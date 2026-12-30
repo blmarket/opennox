@@ -14,8 +14,8 @@ func ctest_nox_xxx_updateDoor_53AC50(a1 int32) int8 {
 	return nox_xxx_updateDoor_53AC50(a1)
 }
 
-func ctest_nox_xxx_mobAction_50A910(a1 unsafe.Pointer) int32 {
-	return nox_xxx_mobAction_50A910((*nox_object_t)(a1))
+func ctest_nox_xxx_mobAction_50A910(a1 *nox_object_t) int32 {
+	return nox_xxx_mobAction_50A910(a1)
 }
 
 func ctest_nox_xxx_spellGetPhoneme_4FE1C0(a1 int32, a2 int8) int32 {

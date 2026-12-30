@@ -52,27 +52,27 @@ func TestPacketFieldsSet(t *testing.T) {
 		var ret unsafe.Pointer
 		switch k {
 		case 0:
-			ret = ctest_sub_42C9A0(f.ptr(0), id, a3)
+			ret = ctest_sub_42C9A0((*nox_packet_field_t)(f.ptr(0)), id, a3)
 		case 1:
-			ret = ctest_sub_42CA00(f.ptr(0), id, a3)
+			ret = ctest_sub_42CA00((*nox_packet_field_t)(f.ptr(0)), id, a3)
 		case 2:
-			ret = ctest_sub_42CB20(f.ptr(0), id, a3)
+			ret = ctest_sub_42CB20((*nox_packet_field_t)(f.ptr(0)), id, a3)
 		case 3:
-			ret = ctest_sub_42CB80(f.ptr(0), id, str)
+			ret = ctest_sub_42CB80((*nox_packet_field_t)(f.ptr(0)), id, str)
 		case 4:
-			ret = ctest_sub_42CBF0(f.ptr(0), id, data.ptr(0), n)
+			ret = ctest_sub_42CBF0((*nox_packet_field_t)(f.ptr(0)), id, data.ptr(0), n)
 		case 5:
-			ret = unsafe.Pointer(uintptr(ctest_sub_42CC50(f.ptr(0))))
+			ret = unsafe.Pointer(uintptr(ctest_sub_42CC50((*nox_packet_field_t)(f.ptr(0)))))
 		case 6:
-			ret = ctest_sub_42C7F0(f.ptr(0), id, a3)
+			ret = ctest_sub_42C7F0((*nox_packet_field_t)(f.ptr(0)), id, a3)
 		case 7:
-			ret = ctest_sub_42C820(f.ptr(0), id, a3)
+			ret = ctest_sub_42C820((*nox_packet_field_t)(f.ptr(0)), id, a3)
 		case 8:
-			ret = ctest_sub_42C8B0(f.ptr(0), id, a3)
+			ret = ctest_sub_42C8B0((*nox_packet_field_t)(f.ptr(0)), id, a3)
 		case 9:
-			ret = ctest_sub_42C8E0(f.ptr(0), id, str)
+			ret = ctest_sub_42C8E0((*nox_packet_field_t)(f.ptr(0)), id, str)
 		case 10:
-			ret = ctest_sub_42C910(f.ptr(0), id, data.ptr(0), n)
+			ret = ctest_sub_42C910((*nox_packet_field_t)(f.ptr(0)), id, data.ptr(0), n)
 		default:
 			// A packet (of a list of fields, of data or not, for the C code to free).
 			p := newCmem(t, 12)
@@ -96,7 +96,7 @@ func TestPacketFieldsSet(t *testing.T) {
 			if len(fs) > 0 {
 				p.setPtr(4, fs[0])
 			}
-			ctest_sub_42C330(p.ptr(0))
+			ctest_sub_42C330((*nox_packet_t)(p.ptr(0)))
 			res = append(res, p[:4].clone(), exactRef(fs, p.u32(4)))
 			continue
 		}

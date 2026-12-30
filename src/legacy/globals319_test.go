@@ -9,6 +9,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
@@ -107,13 +108,13 @@ func TestSmallLegacyFiles319(t *testing.T) {
 	obj[189] = 0
 	evStr, freeEvStr := alloc.CString("EvTest")
 	defer freeEvStr()
-	g319Sub509120(objPtr, 14, unsafe.Pointer(evStr))
+	g319Sub509120((*server.Object)(objPtr), 14, unsafe.Pointer(evStr))
 	obj[189] = uint32(uintptr(unsafe.Pointer(&strBuf[0])))
 
 	setEv := func(flags uint32, code int32, name string) {
 		obj[2] = flags
 		s, freeS := alloc.CString(name)
-		g319Sub509120(objPtr, code, unsafe.Pointer(s))
+		g319Sub509120((*server.Object)(objPtr), code, unsafe.Pointer(s))
 		freeS()
 	}
 	setEv(0, 14, "ev14")

@@ -70,7 +70,7 @@ func TestUnitPostCreateNotify(t *testing.T) {
 		}
 		a1.set32(140, r.Uint32())
 		a1.set32(144, r.Uint32())
-		ret := ctest_nox_xxx_unitPostCreateNotify_4E7F10(a1.ptr(0)) != nil
+		ret := ctest_nox_xxx_unitPostCreateNotify_4E7F10((*nox_object_t)(a1.ptr(0))) != nil
 		res = append(res, ret, a1.u32(140), a1.u32(144))
 	}
 	require.Equal(t, "9a698c45eaa18b2f3f9536838dfb3f60a795c900", hashResults(res...))

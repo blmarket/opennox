@@ -6,16 +6,16 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_4733B0(a1 unsafe.Pointer) int32 {
-	return sub_4733B0((*uint32)(a1))
+func ctest_sub_4733B0(a1 *int2) int32 {
+	return sub_4733B0(a1)
 }
 
-func ctest_sub_473420(a1 unsafe.Pointer) int32 {
-	return sub_473420((*uint32)(a1))
+func ctest_sub_473420(a1 *int2) int32 {
+	return sub_473420(a1)
 }
 
-func ctest_sub_4730D0(a1 unsafe.Pointer, a2 uint8, a3 int32) int32 {
-	return sub_4730D0((*int2)(a1), a2, a3)
+func ctest_sub_4730D0(a1 *int2, a2 uint8, a3 int32) int32 {
+	return sub_4730D0(a1, a2, a3)
 }
 
 func ctest_nox_xxx_spriteDrawCircleMB_4C32A0(a1 int32, a2 int32, a3 int32, a4 int32) int32 {

@@ -10,6 +10,6 @@ func ctest_sub_506C90(a1 int32, a2 int32, a3 unsafe.Pointer) {
 	sub_506C90(a1, a2, (*uint16)(a3))
 }
 
-func ctest_sub_507000(a1 unsafe.Pointer) int32 {
-	return sub_507000((*nox_vote_t)(a1))
+func ctest_sub_507000(a1 *nox_vote_t) int32 {
+	return sub_507000(a1)
 }

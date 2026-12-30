@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
@@ -28,16 +29,16 @@ func sub_4B51A0(a1 int32) int32 {
 	return int32(nox_window_set_all_funcs_go((*nox_window)(win), cptr_sub_4B4860, draw, nil))
 }
 
-func sub_4B51E0(a1, a2 int32) int32 {
+func sub_4B51E0(a1 int32, a2 *gui.WindowData) int32 {
 	// Draws the horizontal slider a1 of the draw data a2 with no images: its border (of the
 	// highlight color at 36) for the flag 8 at 4 of the window and the flag 2 at 0 of the draw
 	// data, its background inside it (of the background color at 20, of the disabled one at 44 for
 	// no flag 8), and its bar (of 3 high in its middle, of the half height unsigned, and of its
 	// width; of the enabled color at 28).
-	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
+	win, wd := intPtr(a1), a2
 	bar := wd.EnColorVal
 	bg := wd.BgColorVal
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	if uint8(AsWindowP(win).Flags)&8 != 0 {
 		if uint8(wd.Field0)&2 != 0 && wd.HlColorVal != 0x80000000 {
 			nox_client_drawSetColor_434460(int(int32(wd.HlColorVal)))
@@ -58,12 +59,12 @@ func sub_4B51E0(a1, a2 int32) int32 {
 	return 1
 }
 
-func sub_4B52C0(a1, a2 int32) int32 {
+func sub_4B52C0(a1 int32, a2 *gui.WindowData) int32 {
 	// Draws the horizontal slider a1 of the draw data a2 with images: its background image (at 24,
 	// of the disabled one at 48 for no flag 8 at 4 of the window), of any, at its position.
-	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
+	win, wd := intPtr(a1), a2
 	img := unsafe.Pointer(wd.BgImageHnd)
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	if uint8(AsWindowP(win).Flags)&8 == 0 {
 		img = unsafe.Pointer(wd.DisImageHnd)
 	}
@@ -73,7 +74,7 @@ func sub_4B52C0(a1, a2 int32) int32 {
 	return 1
 }
 
-func sub_4C0030(a1 int32) int32 {
+func sub_4C0030(a1 *nox_window) int32 {
 	// Draws the dialog of the amounts of items (at the offsets of the window a1, of 0 for none): a
 	// rectangle of alpha over the screen, its base image (at 1319196, of the one of no tag at
 	// 1319216 for no flag of the tag at 1319264), its item (at 1319256, at the offsets plus those
@@ -83,7 +84,7 @@ func sub_4C0030(a1 int32) int32 {
 	// buttons pressed (at 1319208 and 1319212, of those of no tag at 1319220 and 1319224).
 	nox_client_drawRectFilledAlpha_49CF10(0, 0, int(nox_win_width), int(nox_win_height))
 	var px, py uint32
-	nox_gui_getWindowOffs_46AA20((*nox_window)(intPtr(a1)), &px, &py)
+	nox_gui_getWindowOffs_46AA20(a1, &px, &py)
 	x, y := int(int32(px)), int(int32(py))
 	// tagged is the offset of an image, of the one of no tag for no flag of the tag.
 	tagged := func(off, noTag uintptr) uintptr {

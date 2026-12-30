@@ -112,7 +112,7 @@ func TestSmallLegacyFiles345(t *testing.T) {
 		putF32(plrBuf, 56, 480.0)
 		putF32(plrBuf, 60, 480.0)
 
-		g345Chest(chest.CObj(), plr.CObj())
+		g345Chest(chest.CObj(), plr)
 		dropped := uint32(0)
 		if getU32(it1Buf, 492) == 0 {
 			dropped = 1
@@ -130,10 +130,10 @@ func TestSmallLegacyFiles345(t *testing.T) {
 		putU16(hpBuf, 4, 100)
 		putU32(uBuf, 556, uint32(uintptr(unsafe.Pointer(&hpBuf[0]))))
 
-		g345UnitDamageClear(u.CObj(), 20)
+		g345UnitDamageClear((*nox_object_t)(u.CObj()), 20)
 		hp1 := getU16(hpBuf, 0)
 		// Lethal damage -> sets flag 0x8000 and calls DelayedDelete
-		g345UnitDamageClear(u.CObj(), 40)
+		g345UnitDamageClear((*nox_object_t)(u.CObj()), 40)
 		rec32("dmgClr", uint32(hp1), uint32(getU16(hpBuf, 0)), getU32(uBuf, 16))
 	}
 
@@ -170,7 +170,7 @@ func TestSmallLegacyFiles345(t *testing.T) {
 		putU16(plrUD, 4, 20)  // curMana
 		putU16(plrUD, 8, 100) // maxMana
 
-		rAdd := g345PlayerManaAdd(plr.CObj(), 30)
+		rAdd := g345PlayerManaAdd((*nox_object_t)(plr.CObj()), 30)
 		m1 := getU16(plrUD, 4)
 		g345PlayerManaSub(plr.CObj(), 15)
 		m2 := getU16(plrUD, 4)
@@ -182,7 +182,7 @@ func TestSmallLegacyFiles345(t *testing.T) {
 		plBuf[2251] = 0 // warrior
 		plBuf[3684] = 5
 		putF32(plrBuf, 28, 700.0) // XP -> level 3
-		g345PlrReadVals(plr.CObj(), 0)
+		g345PlrReadVals((*nox_object_t)(plr.CObj()), 0)
 		rec32("readVals", uint32(getU16(hpBuf, 4)), uint32(getU16(plrUD, 8)), getU32(plBuf, 2239), getU32(plrBuf, 120))
 
 		g345Sub4EF140(plr.CObj())

@@ -150,9 +150,9 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		ud.set32(276, uint32(pInfo.addr(0)))
 		plObj.set32(748, uint32(ud.addr(0)))
 		pInfo.set8(3680, 1) // observer
-		rRollObs := ctest_mix_MouseKeyboardWeaponRoll(plObj.ptr(0), 1)
+		rRollObs := ctest_mix_MouseKeyboardWeaponRoll((*nox_object_t)(plObj.ptr(0)), 1)
 		pInfo.set8(3680, 0)
-		rRollEmpty := ctest_mix_MouseKeyboardWeaponRoll(plObj.ptr(0), 0)
+		rRollEmpty := ctest_mix_MouseKeyboardWeaponRoll((*nox_object_t)(plObj.ptr(0)), 0)
 
 		// playerDropATrap: nil -> 0, observer -> 0, empty inv -> 0
 		rTrapNil := ctest_playerDropATrap(0)
@@ -185,18 +185,18 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		dr.set32(436, 190)
 
 		calls = nil
-		rMD1 := ctest_nox_thing_magic_draw(vp.ptr(0), dr.ptr(0))
-		rMM1 := ctest_nox_thing_magic_missle_draw(vp.ptr(0), dr.ptr(0))
-		rMT1 := ctest_nox_thing_magic_missle_tail_link_draw(vp.ptr(0), dr.ptr(0))
-		rTL1 := ctest_nox_thing_magic_tail_link_draw(vp.ptr(0), dr.ptr(0))
+		rMD1 := ctest_nox_thing_magic_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		rMM1 := ctest_nox_thing_magic_missle_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		rMT1 := ctest_nox_thing_magic_missle_tail_link_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		rTL1 := ctest_nox_thing_magic_tail_link_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 
 		// Outside bounds & expired frame
 		dr.set32(12, 2000)
 		dr.set32(356, 200)
-		rMD2 := ctest_nox_thing_magic_draw(vp.ptr(0), dr.ptr(0))
-		rMM2 := ctest_nox_thing_magic_missle_draw(vp.ptr(0), dr.ptr(0))
-		rMT2 := ctest_nox_thing_magic_missle_tail_link_draw(vp.ptr(0), dr.ptr(0))
-		rTL2 := ctest_nox_thing_magic_tail_link_draw(vp.ptr(0), dr.ptr(0))
+		rMD2 := ctest_nox_thing_magic_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		rMM2 := ctest_nox_thing_magic_missle_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		rMT2 := ctest_nox_thing_magic_missle_tail_link_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		rTL2 := ctest_nox_thing_magic_tail_link_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 
 		res = append(res, "magicdrw", rMD1, rMM1, rMT1, rTL1, rMD2, rMM2, rMT2, rTL2,
 			*ctestvar_dword_5d4594_1313804_280(),
@@ -212,7 +212,7 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		*ctestvar_dword_5d4594_2386852_280() = 0
 		pObj := newCmem(t, 1024)
 		iObj := newCmem(t, 128)
-		ctest_nox_xxx_playerCanCarryItem_513B00(pObj.ptr(0), iObj.ptr(0))
+		ctest_nox_xxx_playerCanCarryItem_513B00((*nox_object_t)(pObj.ptr(0)), (*nox_object_t)(iObj.ptr(0)))
 
 		// nox_server_gotoHome: non-monster, dead monster, live monster
 		mSrvObj := s.Objs.NewObject(&server.ObjectType{})
@@ -225,12 +225,12 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		mObj.setf32(56, 50.0)
 		mObj.setf32(60, 60.0)
 		mObj.set8(8, 0) // not monster
-		ctest_nox_server_gotoHome(mObj.ptr(0))
+		ctest_nox_server_gotoHome((*nox_object_t)(mObj.ptr(0)))
 		mObj.set8(8, 2) // monster
 		mObj.set32(16, 0x8000)
-		ctest_nox_server_gotoHome(mObj.ptr(0))
+		ctest_nox_server_gotoHome((*nox_object_t)(mObj.ptr(0)))
 		mObj.set32(16, 0)
-		ctest_nox_server_gotoHome(mObj.ptr(0))
+		ctest_nox_server_gotoHome((*nox_object_t)(mObj.ptr(0)))
 
 		// nox_script_JournalDelete_515550 & nox_script_GiveExp_516190
 		ctest_script_push_280(0)
@@ -249,7 +249,7 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		*ctestvar_dword_5d4594_1320964_280() = 0
 		arg := newCmem(t, 16)
 		arg.set16(2, 42)
-		rTradeOff := ctest_sub_4C15D0(arg.addr(0))
+		rTradeOff := ctest_sub_4C15D0((*tradeRequest)(intPtr(arg.addr(0))))
 
 		// Active trade with 1 matching slot in first table (0x5D4594 + 1319284)
 		slotOff := uintptr(1319284)
@@ -264,11 +264,11 @@ func TestSmallLegacyFiles280(t *testing.T) {
 			*memmap.PtrUint32(0x5D4594, slotOff+34*4) = oldSlot34
 		})
 		*memmap.PtrUint32(0x5D4594, slotOff) = 0
-		*memmap.PtrUint32(0x5D4594, slotOff+4) = 2   // count = 2
-		*memmap.PtrUint32(0x5D4594, slotOff+8) = 42  // item ID = 42
+		*memmap.PtrUint32(0x5D4594, slotOff+4) = 2  // count = 2
+		*memmap.PtrUint32(0x5D4594, slotOff+8) = 42 // item ID = 42
 		*memmap.PtrUint32(0x5D4594, slotOff+34*4) = 100
 		*ctestvar_dword_5d4594_1320964_280() = 1
-		rTradeHit := ctest_sub_4C15D0(arg.addr(0))
+		rTradeHit := ctest_sub_4C15D0((*tradeRequest)(intPtr(arg.addr(0))))
 		remCount := *memmap.PtrUint32(0x5D4594, slotOff+4)
 		remCost := *memmap.PtrUint32(0x5D4594, slotOff+34*4)
 		res = append(res, "guitrade", rTradeInit, rTradeOff, rTradeHit, remCount, remCost)
@@ -286,13 +286,13 @@ func TestSmallLegacyFiles280(t *testing.T) {
 		_ = ctest_sub_4C3620()
 		rInInit := ctest_sub_4C3760()
 
-		rCD23 := ctest_sub_4C3CD0(w1.addr(0), 23, 0, 0)
+		rCD23 := ctest_sub_4C3CD0((*nox_window)(intPtr(w1.addr(0))), 23, 0, 0)
 		// a2 == 16400 with negative selected index
 		selData := newCmem(t, 64)
 		selData.set32(48, 0xFFFFFFFF)
 		wSel := newCmem(t, 400)
 		wSel.set32(32, uint32(selData.addr(0)))
-		rCD400 := ctest_sub_4C3CD0(w1.addr(0), 16400, wSel.addr(0), 0)
+		rCD400 := ctest_sub_4C3CD0((*nox_window)(intPtr(w1.addr(0))), 16400, wSel.addr(0), 0)
 		res = append(res, "guiinput", rInInit, rCD23, rCD400)
 	}
 

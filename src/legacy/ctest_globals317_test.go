@@ -1,5 +1,7 @@
 package legacy
 
+import "github.com/opennox/opennox/v1/server"
+
 func ctest_4F7AB0(a1 *float2, a2 *nox_object_t) {
 	nox_xxx_mapFindPlayerStart_4F7AB0(a1, a2)
 }
@@ -8,8 +10,8 @@ func ctest_4F7EF0(a1 *nox_object_t) int16 {
 	return int16(nox_xxx_playerRespawn_4F7EF0(a1))
 }
 
-func ctest_4F80C0(a1 int32, a3 *float2) int32 {
-	return int32(sub_4F80C0(int32(a1), a3))
+func ctest_4F80C0(a1 *server.Object, a3 *float2) int32 {
+	return int32(sub_4F80C0(a1, a3))
 }
 
 func ctest317_getPlayerStartID() uint32 {

@@ -101,8 +101,8 @@ func TestSmallLegacyFiles322(t *testing.T) {
 	defer w692G.Destroy()
 
 	// Initialize playerlist linked lists
-	g322InitList(memmap.PtrOff(0x5D4594, 1045652))
-	g322InitList(memmap.PtrOff(0x5D4594, 1045668))
+	g322InitList((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)))
+	g322InitList((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))
 
 	// 1. Null-guard paths for sub_456EA0, sub_456FA0, sub_457140, sub_4573A0
 	g322SetPlayrlstWins(0, 0, 0)
@@ -142,11 +142,11 @@ func TestSmallLegacyFiles322(t *testing.T) {
 	w520G, _, w520P := makeWin(nil, 520)
 	defer w520G.Destroy()
 
-	g322SetServOptWins(0, uint32(uintptr(w496P)), w512P, uint32(uintptr(w516P)), uint32(uintptr(w520P)))
+	g322SetServOptWins(0, uint32(uintptr(w496P)), (*nox_window)(w512P), uint32(uintptr(w516P)), uint32(uintptr(w520P)))
 	writeU32(uint32(g322TryHide())) // 0 when 492 == 0
 	writeU32(uint32(g322Sub459C30()))
 
-	g322SetServOptWins(uint32(uintptr(rootSrvP)), uint32(uintptr(w496P)), w512P, uint32(uintptr(w516P)), uint32(uintptr(w520P)))
+	g322SetServOptWins(uint32(uintptr(rootSrvP)), uint32(uintptr(w496P)), (*nox_window)(w512P), uint32(uintptr(w516P)), uint32(uintptr(w520P)))
 
 	// sub_457460
 	gd, freeGd := alloc.Make([]byte{}, 64)

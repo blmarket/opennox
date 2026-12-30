@@ -14,6 +14,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/legacy"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var noxMapsIgnoreMode = false
@@ -73,7 +74,7 @@ func noxLoadMap(name string, opts mapLoadOptions) error {
 			return fmt.Errorf("Error checking map file %q: %w", name, err)
 		}
 	}
-	mode := nox_xxx_mapGetTypeMB_4CFFA0(memmap.PtrOff(0x973F18, 2408))
+	mode := nox_xxx_mapGetTypeMB_4CFFA0((*server.MapInfo)(memmap.PtrOff(0x973F18, 2408)))
 	if noxflags.HasGame(noxflags.GameOnline) {
 		if !ignoreMode && (mode == 0 || mode.Has(noxflags.GameModeCoopTeam)) {
 			return errors.New("Switching maps to Solo is not allowed")

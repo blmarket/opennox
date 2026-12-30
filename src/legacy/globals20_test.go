@@ -56,9 +56,9 @@ func TestDroppableItems(t *testing.T) {
 			a1 = 0
 		}
 		if r.IntN(2) == 0 {
-			res = append(res, ctest_nox_xxx_ItemIsDroppable_53EBF0(a1))
+			res = append(res, ctest_nox_xxx_ItemIsDroppable_53EBF0((*server.Object)(intPtr(a1))))
 		} else {
-			res = append(res, ctest_sub_53EC80(a1, int32(r.IntN(16))))
+			res = append(res, ctest_sub_53EC80((*server.Object)(intPtr(a1)), int32(r.IntN(16))))
 		}
 		res = append(res, loaded.u32(0))
 		for i := 0; i < n; i++ {
@@ -127,7 +127,7 @@ func TestTypesByName(t *testing.T) {
 			if r.IntN(2) == 0 {
 				plant.set32(0, 0)
 			}
-			res = append(res, ctest_sub_4C2DD0(int32(uintptr(p))), plant.u32(0), ref(ctest_sub_4C2D90(int32(uintptr(p)))))
+			res = append(res, ctest_sub_4C2DD0((*summonSlotRec)(p)), plant.u32(0), ref(ctest_sub_4C2D90((*summonSlotRec)(p))))
 		}
 	}
 
@@ -143,7 +143,7 @@ func TestTypesByName(t *testing.T) {
 		a1.set16(4, uint16(1+r.IntN(5)))
 		a2.set32(12, []uint32{0, 0x200, 0x400, 0x600}[r.IntN(4)])
 		danger.set32(0, 7)
-		res = append(res, ctest_nox_xxx_unitIsDangerous_547120(a1.ptr(0), a2.ptr(0)), danger.u32(0), clouds.u32(0), clouds.u32(4))
+		res = append(res, ctest_nox_xxx_unitIsDangerous_547120((*nox_object_t)(a1.ptr(0)), (*nox_object_t)(a2.ptr(0))), danger.u32(0), clouds.u32(0), clouds.u32(4))
 	}
 	require.Equal(t, "61aa67290e2ac38d1fcb29661fccd10f485447e9", hashResults(res...))
 }

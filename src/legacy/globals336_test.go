@@ -155,7 +155,7 @@ func TestSmallLegacyFiles336(t *testing.T) {
 		r2 := g336NPCEquipArmor(npcPtr, sh2Ptr)
 		rec32("npc_eq2", uint32(r2), getU32(sh1Buf, 16), getU32(sh2Buf, 16))
 		// Dequip sh2 via sub_53E430 (dispatches to NPC sub_53E3A0)
-		r3 := g336Sub53E430(npcPtr, sh2Ptr, 1, 1)
+		r3 := g336Sub53E430(npcPtr, (*nox_object_t)(sh2Ptr), 1, 1)
 		rec32("npc_deq", uint32(r3), getU32(sh2Buf, 16))
 		putU32(npcBuf, 504, 0)
 		putU32(sh1Buf, 496, 0)
@@ -168,13 +168,13 @@ func TestSmallLegacyFiles336(t *testing.T) {
 		putU32(sh2Buf, 496, 0)
 		udBuf[88] = 15 // shield block state
 
-		r1 := g336PlayerEquipArmor(plrPtr, sh1Ptr, 1, 1)
+		r1 := g336PlayerEquipArmor(plrPtr, (*nox_object_t)(sh1Ptr), 1, 1)
 		rec32("plr_eq1", uint32(r1), getU32(sh1Buf, 16), getU32(plBuf, 0))
 		// Equip sh2 (replaces sh1)
-		r2 := g336PlayerEquipArmor(plrPtr, sh2Ptr, 1, 1)
+		r2 := g336PlayerEquipArmor(plrPtr, (*nox_object_t)(sh2Ptr), 1, 1)
 		rec32("plr_eq2", uint32(r2), getU32(sh1Buf, 16), getU32(sh2Buf, 16), getU32(plBuf, 0))
 		// Dequip sh2 (resets state 15 -> 13)
-		r3 := g336Sub53E430(plrPtr, sh2Ptr, 1, 1)
+		r3 := g336Sub53E430(plrPtr, (*nox_object_t)(sh2Ptr), 1, 1)
 		rec32("plr_deq", uint32(r3), getU32(sh2Buf, 16), getU32(plBuf, 0))
 		g336Sub53E600(nil)
 		g336Sub53E600(plrPtr)
@@ -197,7 +197,7 @@ func TestSmallLegacyFiles336(t *testing.T) {
 		// Drop armor
 		putF32(posBuf, 0, 510.0)
 		putF32(posBuf, 4, 510.0)
-		rDrop := g336DropArmor(plrPtr, robePtr, unsafe.Pointer(&posBuf[0]))
+		rDrop := g336DropArmor((*nox_object_t)(plrPtr), robePtr, (*float2)(unsafe.Pointer(&posBuf[0])))
 		rec32("drop_arm", uint32(rDrop))
 	}
 
@@ -277,7 +277,7 @@ func TestSub53E430ShieldSubclassCheck(t *testing.T) {
 	putU32(shBuf, 12, 0x2)   // obj_subclass = shield
 	putU32(shBuf, 48, 0x0)   // field_12 = 0
 	setStateCalls = nil
-	if got := g336Sub53E430(plrPtr, shPtr, 0, 0); got != 1 {
+	if got := g336Sub53E430(plrPtr, (*nox_object_t)(shPtr), 0, 0); got != 1 {
 		t.Fatalf("expected dequip to succeed, got %d", got)
 	}
 	if len(setStateCalls) != 1 || setStateCalls[0] != 13 {
@@ -289,7 +289,7 @@ func TestSub53E430ShieldSubclassCheck(t *testing.T) {
 	putU32(shBuf, 12, 0x0)
 	putU32(shBuf, 48, 0x2)
 	setStateCalls = nil
-	if got := g336Sub53E430(plrPtr, shPtr, 0, 0); got != 1 {
+	if got := g336Sub53E430(plrPtr, (*nox_object_t)(shPtr), 0, 0); got != 1 {
 		t.Fatalf("expected dequip to succeed, got %d", got)
 	}
 	if len(setStateCalls) != 0 {

@@ -18,12 +18,12 @@ func ctest_sub_4BD2D0(a1 unsafe.Pointer) {
 	sub_4BD2D0(a1)
 }
 
-func ctest_sub_4BD7A0(a1 unsafe.Pointer) {
-	sub_4BD7A0((*nox_audio_voice_t)(a1))
+func ctest_sub_4BD7A0(a1 *nox_audio_voice_t) {
+	sub_4BD7A0(a1)
 }
 
-func ctest_sub_4BD840(a1 unsafe.Pointer) {
-	sub_4BD840((*nox_audio_voice_t)(a1))
+func ctest_sub_4BD840(a1 *nox_audio_voice_t) {
+	sub_4BD840(a1)
 }
 
 // ctest188Usable is the logical size for Go-owned blocks.

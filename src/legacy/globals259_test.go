@@ -203,7 +203,7 @@ func TestNpcAnimsDoorsMobActionsPhonemes(t *testing.T) {
 			ud.set32(1196, ptr())
 			ud.set32(1216, ptr())
 			ud[544] = uint8([]int8{-1, -1, -128, -2, 0, 0, 1, 2, 3, 5, 10, 22, 23, int8(r.IntN(24))}[r.IntN(14)])
-			v := ctest_nox_xxx_mobAction_50A910(o.ptr(0))
+			v := ctest_nox_xxx_mobAction_50A910((*nox_object_t)(o.ptr(0)))
 			var words []any
 			for off := 552; off < 552+24*24; off += 4 {
 				words = append(words, exactRef(objs, ud.u32(off)))

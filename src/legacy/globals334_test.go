@@ -211,7 +211,7 @@ func TestSmallLegacyFiles334(t *testing.T) {
 		// Oblivion staff (class & 0x1000, sub & 0x4000000)
 		putU32(b1, 8, 0x1000)
 		putU32(b1, 12, 0x4000000)
-		rec32("rr_ob", uint32(g334GetRechargeRate(p1)))
+		rec32("rr_ob", uint32(g334GetRechargeRate((*server.Object)(p1))))
 
 		// Modifier table with nullsub_36 at slot 2
 		modArr, freeModArr := alloc.Make([]byte{}, 32)
@@ -223,11 +223,11 @@ func TestSmallLegacyFiles334(t *testing.T) {
 		putU32(modArr, 8, uint32(uintptr(unsafe.Pointer(&modEnt[0]))))
 		putU32(b1, 12, 0)
 		putU32(b1, 692, uint32(uintptr(unsafe.Pointer(&modArr[0]))))
-		rec32("rr_mod", uint32(g334GetRechargeRate(p1)))
+		rec32("rr_mod", uint32(g334GetRechargeRate((*server.Object)(p1))))
 
 		// No matching modifier -> 0
 		putU32(modArr, 8, 0)
-		rec32("rr_none", uint32(g334GetRechargeRate(p1)))
+		rec32("rr_none", uint32(g334GetRechargeRate((*server.Object)(p1))))
 	}
 
 	// --- 6. nox_xxx_updateObelisk_53C580 ---

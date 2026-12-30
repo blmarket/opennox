@@ -75,9 +75,9 @@ func sub_4F27E0(a1 int32) int32 {
 
 // equipModifiers sets the 4 modifiers (at 4) of the entry e of the equips, of the ids of the bytes
 // at a4, and returns the last one.
-func equipModifiers(e unsafe.Pointer, a4 int32) *int8 {
+func equipModifiers(e *server.EquipmentData, a4 int32) *int8 {
 	var res unsafe.Pointer
-	entry := (*server.EquipmentData)(e)
+	entry := e
 	ids := unsafe.Slice((*byte)(intPtr(a4)), 4)
 	for i, id := range ids {
 		res = nox_xxx_modifGetDescById_413330(int32(id))
@@ -106,7 +106,7 @@ func nox_xxx_clientEquipWeaponArmor_417AA0(a1 int8, a2, a3, a4 int32) *int8 {
 		if items[i].Field0 == 0 {
 			items[i].Field0 = uint32(a3)
 
-			return equipModifiers(unsafe.Pointer(&items[i]), a4)
+			return equipModifiers(&items[i], a4)
 		}
 	}
 	return (*int8)(pl)
@@ -131,7 +131,7 @@ func nox_xxx_clientEquip_49A3D0(a1 int8, a2, a3, a4 int32) *int8 {
 		if items[i].Field0 == 0 {
 			items[i].Field0 = uint32(a3)
 			*flags |= uint32(a3)
-			return equipModifiers(unsafe.Pointer(&items[i]), a4)
+			return equipModifiers(&items[i], a4)
 		}
 	}
 	return (*int8)(npc)
@@ -172,19 +172,19 @@ func nox_xxx_mobActionToAnimation_533790(a1 int32) int32 {
 			v3 = 15
 		}
 	}
-	if nox_xxx_unitIsMimic_534840(a1) != 0 && v3 == 8 {
+	if nox_xxx_unitIsMimic_534840((*server.Object)(intPtr(a1))) != 0 && v3 == 8 {
 		if uint32(asMonsterUpdate(v1).StatusFlags)&0x40000 != 0 {
 			return 0
 		}
 		return int32(v3)
 	}
-	if nox_xxx_unitIsPlant_534A10(a1) != 0 && v3 == 8 {
+	if nox_xxx_unitIsPlant_534A10((*server.Object)(intPtr(a1))) != 0 && v3 == 8 {
 		if uint32(uintptr(unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy))) == 0 {
 			return 14
 		}
 		return int32(v3)
 	}
-	if nox_xxx_unitIsZombie_534A40(a1) == 0 || v3 != 9 || uint32(asMonsterUpdate(v1).StatusFlags)&0x80000 == 0 {
+	if nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(a1))) == 0 || v3 != 9 || uint32(asMonsterUpdate(v1).StatusFlags)&0x80000 == 0 {
 		return int32(v3)
 	}
 	return 15

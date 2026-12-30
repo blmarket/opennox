@@ -53,16 +53,16 @@ func TestRoamsFollowsFights(t *testing.T) {
 		}
 		switch r.IntN(3) {
 		case 0:
-			ctest_nox_xxx_scriptMonsterRoam_512930(obj.ptr(0))
+			ctest_nox_xxx_scriptMonsterRoam_512930((*nox_object_t)(obj.ptr(0)))
 		case 1:
 			a1 := obj.ptr(0)
 			if r.IntN(8) == 0 {
 				a1 = nil
 			}
-			ctest_nox_xxx_unitSetFollow_5158C0(a1, a2)
+			ctest_nox_xxx_unitSetFollow_5158C0((*nox_object_t)(a1), (*nox_object_t)(a2))
 		default:
 			// (The C code reads the data of the monster before its check: of none, it crashes.)
-			ctest_nox_xxx_mobSetFightTarg_515D30(obj.ptr(0), a2)
+			ctest_nox_xxx_mobSetFightTarg_515D30((*nox_object_t)(obj.ptr(0)), (*nox_object_t)(a2))
 		}
 		var words []uint32
 		for i := 0; i < 24; i++ {

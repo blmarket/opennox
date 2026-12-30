@@ -15,7 +15,7 @@ func g338RenameCb(v4 unsafe.Pointer, ev int, a1, a2, a3 int32) {
 	s := nox_script_objCallbackName_508CB0((*nox_object_t)(v4), ev)
 	if s != nil && cStrlen(s) != 0 {
 		ns := sub_5435C0(int32(uintptr(unsafe.Pointer(s))), a1, a2, a3)
-		sub_509120((*uint32)(v4), int32(ev), ns)
+		sub_509120((*server.Object)(v4), int32(ev), ns)
 	}
 }
 
@@ -60,7 +60,7 @@ func sub_542BF0(a1, a2, a3 int32) *int8 {
 		}
 	}
 	var res unsafe.Pointer
-	for wp := nox_xxx_waypointGetList_579860(); wp != nil; wp = (*nox_waypoint_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_waypointNext_579870(int32(uintptr(unsafe.Pointer(wp)))))))) {
+	for wp := nox_xxx_waypointGetList_579860(); wp != nil; wp = (*nox_waypoint_t)(unsafe.Pointer(uintptr(uint32(nox_xxx_waypointNext_579870((*server.Waypoint)(unsafe.Pointer(wp))))))) {
 		p := unsafe.Pointer(wp)
 		w := asWaypoint(p)
 		if int32(w.Flags) < 0 {
@@ -93,7 +93,7 @@ func nox_xxx_mobActionFlee_544760(a1 int32) int8 {
 	s := GetServer().S()
 	ud := (*server.MonsterUpdateData)(AsObjectP(p1).UpdateData)
 	v1 := uintptr(unsafe.Pointer(ud))
-	if nox_xxx_monsterIsMoveing_534320(a1) == 0 {
+	if nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(a1))) == 0 {
 		return int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1)))
 	}
 	top := int(ud.AIStackInd)
@@ -109,7 +109,7 @@ func nox_xxx_mobActionFlee_544760(a1 int32) int8 {
 		}
 		if nox_xxx_monsterCanCast_534300((*nox_object_t)(p1)) != 0 &&
 			nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p1), 29) == 0 &&
-			sub_534400(a1) == 0 && sub_534440(a1) == 0 {
+			sub_534400((*server.Object)(intPtr(a1))) == 0 && sub_534440((*server.Object)(intPtr(a1))) == 0 {
 			var v8 int32
 			if nox_xxx_checkMobAction_50A0D0((*nox_object_t)(p1), 6) != 0 {
 				v8 = nox_xxx_mobCastRelated_541050(a1)
@@ -117,7 +117,7 @@ func nox_xxx_mobActionFlee_544760(a1 int32) int8 {
 				v8 = nox_xxx_monsterBuffSelf_540B90(a1)
 			}
 			if v8 == 0 && nox_xxx_unitCanInteractWith_5370E0((*nox_object_t)(p1), (*nox_object_t)(unsafe.Pointer(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)))), 0) != 0 {
-				nox_xxx_monsterCastOffensive_540F20(a1, int32(uint32(uintptr(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)))))
+				nox_xxx_monsterCastOffensive_540F20(a1, (*nox_object_t)(unsafe.Pointer(asMonsterUpdate(unsafe.Pointer(v1)).CurrentEnemy)))
 			}
 		}
 	}
@@ -128,7 +128,7 @@ func nox_xxx_mobActionFlee_544760(a1 int32) int8 {
 	}
 	doMove := asMonsterUpdate(unsafe.Pointer(v1)).Field2 != 0 || v9-asMonsterUpdate(unsafe.Pointer(v1)).Field70 <= 10
 	if !doMove {
-		v11 := nox_xxx_generateRetreatPath_50CA00(unsafe.Pointer(&ud.Path[0]), 32, (*nox_object_t)(p1), (*float2)(unsafe.Pointer(&ud.AIStack[top].Args[0])))
+		v11 := nox_xxx_generateRetreatPath_50CA00(&ud.Path[0], 32, (*nox_object_t)(p1), (*float2)(unsafe.Pointer(&ud.AIStack[top].Args[0])))
 		asMonsterUpdate(unsafe.Pointer(v1)).Field2 = uint32(v11)
 		asMonsterUpdate(unsafe.Pointer(v1)).Field70 = s.Frame()
 		asMonsterUpdate(unsafe.Pointer(v1)).Field67 = 0
@@ -152,7 +152,7 @@ func nox_xxx_mobActionDead1_544D80(a1 *uint32) int8 {
 	s := GetServer().S()
 	v1 := AsObjectP(p1).UpdateData
 	if AsObjectP(p1).Field131 == 14 && uint32(AsObjectP(p1).ObjSubClass)&0x10000 != 0 {
-		nox_xxx_createReleasedSoul_544E60(int32(uintptr(p1)))
+		nox_xxx_createReleasedSoul_544E60((*server.Object)(p1))
 	}
 	AsObjectP(p1).VelVec.Y = 0
 	AsObjectP(p1).VelVec.X = 0
@@ -163,7 +163,7 @@ func nox_xxx_mobActionDead1_544D80(a1 *uint32) int8 {
 	if v2 := asMonsterUpdate(v1).MonsterDef.DeadFunc232; v2 != nil {
 		g338_call_death_cb(v2, a1)
 	}
-	if nox_xxx_unitIsZombie_534A40(int32(uintptr(p1))) != 0 {
+	if nox_xxx_unitIsZombie_534A40((*server.Object)(p1)) != 0 {
 		v3 := int(int32(float32(s.Balance.FloatInd("ZombieDeadDuration", 0))))
 		v4 := int(int32(float32(s.Balance.FloatInd("ZombieDeadDuration", 1))))
 		asMonsterUpdate(v1).Field123 = uint32(nox_common_randomInt_415FA0(v3, v4))
@@ -172,7 +172,7 @@ func nox_xxx_mobActionDead1_544D80(a1 *uint32) int8 {
 		return int8(v5)
 	}
 	v5 := uint32(AsObjectP(p1).ObjFlags)
-	if nox_xxx_unitIsZombie_534A40(int32(uintptr(p1))) == 0 {
+	if nox_xxx_unitIsZombie_534A40((*server.Object)(p1)) == 0 {
 		v5 |= 0x18
 	} else {
 		v5 |= 0x10
@@ -181,8 +181,7 @@ func nox_xxx_mobActionDead1_544D80(a1 *uint32) int8 {
 	return int8(v5)
 }
 
-func nox_xxx_createReleasedSoul_544E60(a1 int32) {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+func nox_xxx_createReleasedSoul_544E60(a1 *server.Object) {
 	v1 := int(memmap.Uint32(0x5D4594, 2489456))
 	if v1 == 0 {
 		v1 = GetServer().S().Types.IndByID("ReleasedSoul")
@@ -190,8 +189,8 @@ func nox_xxx_createReleasedSoul_544E60(a1 int32) {
 	}
 	if v3 := nox_xxx_newObjectWithTypeInd_4E3450(v1); v3 != nil {
 		p3 := unsafe.Pointer(v3)
-		nox_xxx_createAt_4DAA50(v3, nil, float32(AsObjectP(p1).PosVec.X), float32(AsObjectP(p1).PosVec.Y))
-		v4 := AsObjectP(p1).Direction1
+		nox_xxx_createAt_4DAA50(v3, nil, float32(a1.PosVec.X), float32(a1.PosVec.Y))
+		v4 := a1.Direction1
 		AsObjectP(p3).Direction2 = v4
 		AsObjectP(p3).Direction1 = v4
 	}

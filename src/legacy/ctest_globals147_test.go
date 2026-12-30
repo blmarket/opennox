@@ -14,6 +14,6 @@ func ctest_nox_xxx_j_allocHitArray_511840() {
 	nox_xxx_j_allocHitArray_511840()
 }
 
-func ctest_sub_980523(a1 unsafe.Pointer) {
-	sub_980523((*nox_object_t)(a1))
+func ctest_sub_980523(a1 *nox_object_t) {
+	sub_980523(a1)
 }

@@ -6,6 +6,7 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that find the names of actions and the kinds of spells (in tables), link the effects
@@ -196,16 +197,16 @@ func sub_51A550() *int8 {
 	return nil
 }
 
-func sub_51A500(a1 int32) int32 {
+func sub_51A500(a1 *server.Object) int32 {
 	// The second type of the pair of the type of the object a1.
 	if memmap.Uint32(0x5D4594, 2388664) == 0 {
 		sub_51A550()
 	}
-	if a1 == 0 || memmap.Uint32(0x587000, 249904) == 0 {
+	if a1 == nil || memmap.Uint32(0x587000, 249904) == 0 {
 		return 0
 	}
 	for off := uintptr(249896); ; off += 16 {
-		if memmap.Uint32(0x587000, off+4) == uint32(AsObjectP(intPtr(a1)).TypeInd) {
+		if memmap.Uint32(0x587000, off+4) == uint32(a1.TypeInd) {
 			return int32(memmap.Uint32(0x587000, off+12))
 		}
 		if memmap.Uint32(0x587000, off+24) == 0 {

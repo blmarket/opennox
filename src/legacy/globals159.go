@@ -1,6 +1,9 @@
 package legacy
 
-import "github.com/opennox/opennox/v1/common/memmap"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/common/memmap"
+)
 
 // Functions of the draws of the options of the servers, the bounces of the drawables, and the
 // entries of the trades of the types, ported to Go. They keep their C names and signatures, for
@@ -13,11 +16,11 @@ func sub_4AD570() int32 {
 	return 1
 }
 
-func sub_4B69F0(a1 int32) int16 {
+func sub_4B69F0(a1 *client.Drawable) int16 {
 	// Bounces the drawable a1: of its height (at 104) by its speed (at 296), slowed every other
 	// frame, and of the bounce off the ground of 9/10 of the speed, but under 2. Its result is the
 	// height, or of the speed (as the C code).
-	d := AsDrawableP(intPtr(a1))
+	d := a1
 	v1 := d.VelZ
 	d.ZVal += uint16(int16(v1))
 	res := int16(d.ZVal)

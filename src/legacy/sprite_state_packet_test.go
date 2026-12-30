@@ -64,7 +64,7 @@ func TestNetSpriteUpdatePacketBytes(t *testing.T) {
 	obj.ObjClass = object.Class(0x400000)
 	obj.ObjSubClass = object.SubClass(0x08)
 	stU8(ud, 0, 0x5A)
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Empty(t, popCli())
 	require.NotZero(t, dword_5d4594_1565512)
 	msg := (*nox_important_msg_t)(intPtr(int32(dword_5d4594_1565512)))
@@ -77,40 +77,40 @@ func TestNetSpriteUpdatePacketBytes(t *testing.T) {
 	obj.ObjSubClass = 0
 	obj.TypeInd = 101
 	stU8(ud, 20, 0xAB)
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 0xAB}, popCli())
 
 	// Flag toggle branch (TypeInd == 2386980): op 57, state = ^(ObjFlags>>24)&1.
 	obj.TypeInd = 102
 	obj.ObjFlags = 0
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 1}, popCli())
 	obj.ObjFlags = 1 << 24
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 0}, popCli())
 
 	// TypeInd == 2386976: op 0xB4, state = UpdateData[0]&1.
 	obj.TypeInd = 103
 	stU8(ud, 0, 3)
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{0xB4, 0x34, 0x12, 1}, popCli())
 
 	// Elevator (ObjClass & 0x4000): op 57, state = Field_4 >> 2.
 	obj.TypeInd = 200
 	obj.ObjClass = object.Class(0x4000)
 	stU8(ud, 16, 0x1C)
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 0x07}, popCli())
 
 	// Elevator shaft (ObjClass & 0x8000) with missing target -> state 0.
 	obj.ObjClass = object.Class(0x8000)
 	stU32(ud, 4, 0)
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 0x00}, popCli())
 
 	// Elevator shaft (ObjClass & 0x8000) with nil UpdateData -> state 0.
 	obj.UpdateData = nil
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 0x00}, popCli())
 	obj.UpdateData = ud
 
@@ -122,13 +122,13 @@ func TestNetSpriteUpdatePacketBytes(t *testing.T) {
 	stU8(linkedUD, 16, 0x24)
 	linked.UpdateData = linkedUD
 	stU32(ud, 4, uint32(uintptr(unsafe.Pointer(linked))))
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{57, 0x34, 0x12, 0x09}, popCli())
 
 	// Door (ObjClass & 0x80): op 0xB2, state = DoorUpdateData.Angle.
 	obj.ObjClass = object.Class(0x80)
 	(*server.DoorUpdateData)(ud).Angle = 0x77
-	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(0, int32(pl), (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), nox_xxx_netSpriteUpdate_518AE0(nil, int32(pl), (*uint32)(unsafe.Pointer(obj))))
 	require.Equal(t, []byte{0xB2, 0x34, 0x12, 0x77}, popCli())
 }
 

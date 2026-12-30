@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server/mapgen"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -62,7 +65,7 @@ func ctest_nox_xxx_tileListAddNewSubtile_422160(a1 int32, a2 int32, a3 int32, a4
 	return unsafe.Pointer(nox_xxx_tileListAddNewSubtile_422160(a1, a2, a3, a4))
 }
 
-func ctest_sub_520EA0(a1 int32) int32 {
+func ctest_sub_520EA0(a1 *mapgen.Theme) int32 {
 	return sub_520EA0(a1)
 }
 

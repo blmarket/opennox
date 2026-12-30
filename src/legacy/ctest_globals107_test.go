@@ -10,6 +10,6 @@ func ctest_nox_xxx_playerCheckSpellClass_57AEA0(a1 int32, a2 int32) int32 {
 	return nox_xxx_playerCheckSpellClass_57AEA0(a1, a2)
 }
 
-func ctest_nox_xxx_gameCaptureMagic_4FDC10(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_gameCaptureMagic_4FDC10(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_gameCaptureMagic_4FDC10(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_gameCaptureMagic_4FDC10(a1, a2)
 }

@@ -16,8 +16,9 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/cryptfile"
+	"github.com/opennox/opennox/v1/server"
 )
 
 type testServer350 struct {
@@ -107,13 +108,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		defer f1()
 		putU32(scd, 0, 0x12345678)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerSpellPagePedistal(src)
+		rw := g350XFerSpellPagePedistal((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, dcd, _, _, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerSpellPagePedistal(dst)
+		rr := g350XFerSpellPagePedistal((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("pedestal", uint32(rw), uint32(rr), getU32(dcd, 0))
 	}
@@ -125,14 +126,14 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		defer f1()
 		copy(suse, "HelloNox\x00")
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerReadable(src)
+		rw := g350XFerReadable((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, _, duse, _, f2 := newObjWithBufs()
 		defer f2()
 		putU32(duse, 256, 999)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerReadable(dst)
+		rr := g350XFerReadable((*server.Object)(dst))
 		cryptfile.Close()
 		gotStr := alloc.GoString(&duse[0])
 		rec32("readable", uint32(rw), uint32(rr), getU32(duse, 256), uint32(len(gotStr)))
@@ -148,13 +149,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU32(scd, 80, 111)
 		putU32(scd, 84, 222)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerExit(src)
+		rw := g350XFerExit((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, dcd, _, _, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerExit(dst)
+		rr := g350XFerExit((*server.Object)(dst))
 		cryptfile.Close()
 		gotStr := alloc.GoString(&dcd[0])
 		rec32("exit", uint32(rw), uint32(rr), getU32(dcd, 80), getU32(dcd, 84), uint32(len(gotStr)))
@@ -176,13 +177,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU32(sud, 4, 2)  // dir
 		putU32(sud, 12, 8) // angle
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerDoor(src)
+		rw := g350XFerDoor((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, _, _, dud, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerDoor(dst)
+		rr := g350XFerDoor((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("door", uint32(rw), uint32(rr), uint32(dud[1]), getU32(dud, 4), getU32(dud, 8),
 			getU32(dud, 12), getU32(dud, 16), getU32(dud, 20), uint32(getU16(dud, 40)))
@@ -210,13 +211,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 			sud[54+k] = byte(10 + k)
 		}
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350UnitTriggerXfer(src)
+		rw := g350UnitTriggerXfer((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, db, _, _, dud, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350UnitTriggerXfer(dst)
+		rr := g350UnitTriggerXfer((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("trigger", uint32(rw), uint32(rr), getU32(db, 184), getU32(db, 188),
 			getU32(dud, 0), getU32(dud, 44), getU32(dud, 48),
@@ -236,13 +237,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU16(scd, 20, 400)
 		putU32(scd, 24, 500)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerHole(src)
+		rw := g350XFerHole((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, dcd, _, _, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerHole(dst)
+		rr := g350XFerHole((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("hole", uint32(rw), uint32(rr), getU32(dcd, 8), getU32(dcd, 12),
 			getU32(dcd, 16), uint32(getU16(dcd, 20)), getU32(dcd, 24))
@@ -256,13 +257,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU32(sud, 12, 1) // has target
 		putU32(sud, 16, 7777)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerTransporter(src)
+		rw := g350XFerTransporter((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, _, _, dud, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerTransporter(dst)
+		rr := g350XFerTransporter((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("transporter", uint32(rw), uint32(rr), getU32(dud, 16))
 	}
@@ -276,25 +277,25 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		sud[12] = 9
 		putU32(sud, 16, 456)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerElevator(src)
+		rw := g350XFerElevator((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, _, _, dud, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerElevator(dst)
+		rr := g350XFerElevator((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("elev", uint32(rw), uint32(rr), getU32(dud, 8), uint32(dud[12]), getU32(dud, 16))
 
 		p2 := filepath.Join(tmpDir, "shaft.bin")
 		require.NoError(t, cryptfile.OpenGlobal(p2, cryptfile.WriteOnly, -1))
-		rw2 := g350XFerElevatorShaft(src)
+		rw2 := g350XFerElevatorShaft((*server.Object)(src))
 		cryptfile.Close()
 
 		dst2, _, _, _, dud2, f3 := newObjWithBufs()
 		defer f3()
 		require.NoError(t, cryptfile.OpenGlobal(p2, cryptfile.ReadOnly, -1))
-		rr2 := g350XFerElevatorShaft(dst2)
+		rr2 := g350XFerElevatorShaft((*server.Object)(dst2))
 		cryptfile.Close()
 		rec32("shaft", uint32(rw2), uint32(rr2), getU32(dud2, 8))
 	}
@@ -305,7 +306,7 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		buf, f1 := alloc.Make([]byte{}, 32)
 		defer f1()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		r := g350Sub4F5540(unsafe.Pointer(&buf[0]))
+		r := g350Sub4F5540((*server.ScriptCallback)(unsafe.Pointer(&buf[0])))
 		cryptfile.Close()
 		rec32("sub4F5540", uint32(r))
 	}
@@ -330,13 +331,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU32(sb, 544, 40)
 		putU32(sb, 548, 50)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerMover(src)
+		rw := g350XFerMover((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, db, _, _, dud, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerMover(dst)
+		rr := g350XFerMover((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("mover", uint32(rw), uint32(rr), uint32(dud[0]), getU32(dud, 4), getU32(dud, 8),
 			getU32(dud, 16), getU32(dud, 24), getU32(dud, 32), getU32(db, 544), getU32(db, 548))
@@ -353,7 +354,7 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU32(sid, 28, 70)
 		putU32(sid, 32, 80)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerGlyph(src)
+		rw := g350XFerGlyph((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, db, _, _, _, f2 := newObjWithBufs()
@@ -361,7 +362,7 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		did := unsafe.Slice((*byte)(unsafe.Pointer(uintptr(getU32(db, 692)))), 64)
 		putU32(did, 24, 999)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerGlyph(dst)
+		rr := g350XFerGlyph((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("glyph", uint32(rw), uint32(rr), uint32(getU16(db, 124)), uint32(getU16(db, 126)),
 			getU32(did, 24), getU32(did, 28), getU32(did, 32))
@@ -375,7 +376,7 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		defer f1()
 		pBase := filepath.Join(tmpDir, "invlight_base.bin")
 		require.NoError(t, cryptfile.OpenGlobal(pBase, cryptfile.WriteOnly, -1))
-		require.Equal(t, int32(1), g349MapReadWriteObjData(src, 60))
+		require.Equal(t, int32(1), g349MapReadWriteObjData((*nox_object_t)(src), 60))
 		cryptfile.Close()
 		baseBytes, err := os.ReadFile(pBase)
 		require.NoError(t, err)
@@ -400,7 +401,7 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		defer fe()
 		putU32(db, 189*4, uint32(uintptr(unsafe.Pointer(&editData[0]))))
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerInvLight(dst)
+		rr := g350XFerInvLight((*server.Object)(dst))
 		cryptfile.Close()
 		noxflags.UnsetGame(0x400000)
 		rec32("invlight", uint32(rr))
@@ -416,13 +417,13 @@ func TestSmallLegacyFiles350(t *testing.T) {
 		putU32(sud, 4, 2222)
 		putU32(sud, 8, 3333)
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.WriteOnly, -1))
-		rw := g350XFerSentry(src)
+		rw := g350XFerSentry((*server.Object)(src))
 		cryptfile.Close()
 
 		dst, _, _, _, dud, f2 := newObjWithBufs()
 		defer f2()
 		require.NoError(t, cryptfile.OpenGlobal(p, cryptfile.ReadOnly, -1))
-		rr := g350XFerSentry(dst)
+		rr := g350XFerSentry((*server.Object)(dst))
 		cryptfile.Close()
 		rec32("sentry", uint32(rw), uint32(rr), getU32(dud, 0), getU32(dud, 4), getU32(dud, 8))
 	}

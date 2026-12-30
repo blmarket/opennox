@@ -6,6 +6,6 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_42C480(a1 unsafe.Pointer, a2 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_42C480((*nox_packet_t)(a1), (*uint32)(a2)))
+func ctest_sub_42C480(a1 *nox_packet_t, a2 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_42C480(a1, (*uint32)(a2)))
 }

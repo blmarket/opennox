@@ -42,6 +42,6 @@ func ctest_sub_4B7EE0(a1 int16) {
 	sub_4B7EE0(a1)
 }
 
-func ctest_sub_4BA8B0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int8 {
-	return sub_4BA8B0((*int32)(a1), (*int32)(a2), (*int32)(a3))
+func ctest_sub_4BA8B0(a1 *int2, a2 *int2, a3 unsafe.Pointer) int8 {
+	return sub_4BA8B0(a1, a2, (*int32)(a3))
 }

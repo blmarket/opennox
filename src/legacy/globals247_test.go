@@ -11,8 +11,8 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
-	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/binfile"
 )
 
 // Unit tests of C functions of the loads of the types of the sparks (of the particles), of the
@@ -331,7 +331,7 @@ func TestSparksShieldsShopPicsBlueRain(t *testing.T) {
 			dr.set32(16, coord())
 			vp.set16(20, []uint16{0, 1, 0xFFFF, 0x8000, uint16(rnd.IntN(6000)), uint16(rnd.Uint32())}[rnd.IntN(6)])
 			a1 := vp.addr(0)
-			ret = []any{ctest_nox_thing_blue_rain_draw(a1, dr.ptr(0)), rainType.u32(0)}
+			ret = []any{ctest_nox_thing_blue_rain_draw((*noxrender.Viewport)(intPtr(a1)), (*nox_drawable)(dr.ptr(0))), rainType.u32(0)}
 		}
 		res = append(res, k, ret, append([]any(nil), calls...))
 		for _, b := range mems {

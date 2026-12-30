@@ -13,10 +13,10 @@ import (
 // WOL and of the options and the players of the options of the server, ported to Go. They keep
 // their C names and signatures, for the C code that calls them.
 
-func nox_xxx_draw_44C780(a1 int32) {
+func nox_xxx_draw_44C780(a1 *drawImageTable) {
 	// Frees the images (if any) of the table at a1: its pointers at 0 to 12 and at 20 to 32 (not
 	// at 16).
-	freeDrawImages((*drawImageTable)(intPtr(a1)))
+	freeDrawImages(a1)
 }
 
 type drawImageTable struct {
@@ -62,14 +62,14 @@ func sub_49FFA0(a1 int32) {
 		nox_common_list_clear_425760(list)
 	}
 	for v2 := unsafe.Pointer(nox_common_list_getFirstSafe_425890(list)); v2 != nil; {
-		v3 := listNext(v2)
+		v3 := listNext((*nox_list_item_t)(v2))
 		nox_common_list_remove_425920(v2)
 		if a1 != 0 {
 			type wolServerEntry struct {
 				_   [28]byte
 				Win uint32
 			}
-			nox_xxx_windowDestroyMB_46C4E0(winAt(uint32((*wolServerEntry)(v2).Win)))
+			nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(uint32((*wolServerEntry)(v2).Win))))))
 		}
 		alloc.FreePinned(v2)
 		v2 = v3
@@ -81,7 +81,7 @@ func sub_456D60(a1 int32) {
 	// Frees the options and the players of the options of the server (of the lists at 1045652 and
 	// 1045668), after the destroy of their window (at 1045684, reset after) for a1.
 	if a1 != 0 && dword_5d4594_1045684 != 0 {
-		nox_xxx_windowDestroyMB_46C4E0(winAt(dword_5d4594_1045684))
+		nox_xxx_windowDestroyMB_46C4E0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045684)))))
 	}
 	freeListItems((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045652)))
 	freeListItems((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1045668)))

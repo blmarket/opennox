@@ -41,7 +41,7 @@ func TestNPCItemEquipFlags(t *testing.T) {
 		item := newObject(t)
 		item.set16(4, inds[r.IntN(len(inds))])
 		item.set32(8, []uint32{0, 0x1000, 0x1000000, 0x2000000, 0x1001000, r.Uint32()}[r.IntN(6)])
-		ret := ctest_nox_xxx_npcSetItemEquipFlags_4E4B20(a1.addr(0), item.ptr(0), int32([]int{0, 1, 1, 2}[r.IntN(4)]))
+		ret := ctest_nox_xxx_npcSetItemEquipFlags_4E4B20(a1.addr(0), (*nox_object_t)(item.ptr(0)), int32([]int{0, 1, 1, 2}[r.IntN(4)]))
 		res = append(res, testMems{a1}.ref(uint32(uintptr(ret))), a1.u32(152), a1[560:692].clone(), ud.u32(2056), ud.u32(2060))
 	}
 	require.Equal(t, "dd055113f5a49255ffcdb387ab514d8572910d93", hashResults(res...))

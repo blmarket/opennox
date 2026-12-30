@@ -28,10 +28,10 @@ func nox_xxx_initTime_435570() int64 {
 	return int64(res)
 }
 
-func sub_452690(a3 int32, a4 int64, a5 int32) int64 {
+func sub_452690(a3 *soundInstance, a4 int64, a5 int32) int64 {
 	// Sets the sound a3 to the value a5 (at 32), of the time (at 288) a4 from now, and the state 2
 	// (at 28).
-	s := (*soundInstance)(intPtr(a3))
+	s := a3
 	s.Field32 = uint32(a5)
 	res := uint64(a4) + uint64(nox_platform_get_ticks())
 	s.Ticks = res

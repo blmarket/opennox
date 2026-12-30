@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -26,7 +27,7 @@ func sub_43DAD0() {
 	if dword_5d4594_816368 != 0 {
 		dword_5d4594_816368--
 		off := 815772 + 16*(uint32(dword_5d4594_816368)+6*uint32(dword_5d4594_816372))
-		sub_43D9E0(memmap.PtrOff(0x5D4594, uintptr(off)))
+		sub_43D9E0((*music.MusicState)(memmap.PtrOff(0x5D4594, uintptr(off))))
 	}
 	dword_5d4594_816368 = 0
 }

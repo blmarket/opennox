@@ -12,6 +12,7 @@ import (
 	"github.com/opennox/libs/log"
 	"github.com/stretchr/testify/require"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
@@ -257,7 +258,9 @@ func TestThingDrawParsesImages(t *testing.T) {
 				}
 			}
 			var ret bool
-			off := run(end, func(f unsafe.Pointer) { ret = ctest_nox_parse_thing_pretty_image(obj.ptr(0), f, attr.ptr(0)) })
+			off := run(end, func(f unsafe.Pointer) {
+				ret = ctest_nox_parse_thing_pretty_image((*nox_thing)(obj.ptr(0)), (*nox_memfile)(f), attr.ptr(0))
+			})
 			pimg := img(obj.u32(112))
 			obj.set32(112, 0)
 			res = append(res, "pretty", end, ret, off, pimg, obj.clone(), attr.clone(), append([]string(nil), msgs...))
@@ -267,7 +270,9 @@ func TestThingDrawParsesImages(t *testing.T) {
 			trailing(r.IntN(4))
 			end := cut()
 			var ret bool
-			off := run(end, func(f unsafe.Pointer) { ret = ctest_nox_things_static_draw_parse(obj.ptr(0), f, attr.ptr(0)) })
+			off := run(end, func(f unsafe.Pointer) {
+				ret = ctest_nox_things_static_draw_parse((*nox_thing)(obj.ptr(0)), (*nox_memfile)(f), attr.ptr(0))
+			})
 			p := unsafe.Pointer(uintptr(obj.u32(92)))
 			dd := cmemAt(p, 8)
 			fn := drawFn(obj.u32(88))
@@ -291,7 +296,9 @@ func TestThingDrawParsesImages(t *testing.T) {
 			}
 			end := cutLocal(830848 - 830832)
 			var ret int32
-			off := run(end, func(f unsafe.Pointer) { ret = ctest_sub_44BE90(anim.addr(0), f) })
+			off := run(end, func(f unsafe.Pointer) {
+				ret = ctest_sub_44BE90((*client.AnimationVector)(intPtr(anim.addr(0))), (*nox_memfile)(f))
+			})
 			p := unsafe.Pointer(uintptr(anim.u32(4)))
 			res = append(res, "state", cnt, end, ret, off, p != nil)
 			if p != nil {
@@ -310,7 +317,9 @@ func TestThingDrawParsesImages(t *testing.T) {
 			}
 			end := cut()
 			var p unsafe.Pointer
-			off := run(end, func(f unsafe.Pointer) { p = ctest_nox_xxx_spriteLoadStaticRandomData_44C000(attr.ptr(0), f) })
+			off := run(end, func(f unsafe.Pointer) {
+				p = ctest_nox_xxx_spriteLoadStaticRandomData_44C000(attr.ptr(0), (*nox_memfile)(f))
+			})
 			res = append(res, "random", cnt, end, off, p != nil)
 			if p != nil {
 				dd := cmemAt(p, 12)
@@ -343,7 +352,9 @@ func TestThingDrawParsesImages(t *testing.T) {
 			}
 			end := cut()
 			var ret bool
-			off := run(end, func(f unsafe.Pointer) { ret = ctest_nox_things_animate_draw_parse(obj.ptr(0), f, attr.ptr(0)) })
+			off := run(end, func(f unsafe.Pointer) {
+				ret = ctest_nox_things_animate_draw_parse((*nox_thing)(obj.ptr(0)), (*nox_memfile)(f), attr.ptr(0))
+			})
 			p := unsafe.Pointer(uintptr(obj.u32(92)))
 			dd := cmemAt(p, 16)
 			ip := unsafe.Pointer(uintptr(dd.u32(4)))

@@ -10,6 +10,7 @@ import (
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles294(t *testing.T) {
@@ -34,16 +35,16 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		*(*uint32)(v688.ptr(0)) = 0
 		listPtr := memmap.PtrOff(0x5D4594, 1599676)
 		defer func() {
-			ctest293_listFreeAll(listPtr)
-			ctest293_listClear(listPtr)
+			ctest293_listFreeAll((*nox_list_item_t)(listPtr))
+			ctest293_listClear((*nox_list_item_t)(listPtr))
 		}()
 
 		pl, freePl := alloc.Malloc(5000)
 		defer freePl()
 		stU32(pl, 2068, 42)
 		copy(unsafe.Slice((*byte)(unsafe.Add(pl, 2096)), 32), "TestHero")
-		ctest_sub_509C30(pl)
-		it := ctest293_listFirst(listPtr)
+		ctest_sub_509C30((*nox_playerInfo)(pl))
+		it := ctest293_listFirst((*nox_list_item_t)(listPtr))
 		logf("509C30 flag=%d hasItem=%v f24=%d name=%q",
 			*(*uint32)(v688.ptr(0)), it != nil, ldU32(it, 24), alloc.GoString((*byte)(unsafe.Add(it, 28))))
 	}
@@ -64,7 +65,7 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		}
 		for i, d := range dirs {
 			v[0], v[1] = d[0], d[1]
-			logf("509ED0_%d=%d", i, ctest_nox_xxx_math_509ED0(unsafe.Pointer(&v[0])))
+			logf("509ED0_%d=%d", i, ctest_nox_xxx_math_509ED0((*float2)(unsafe.Pointer(&v[0]))))
 		}
 	}
 
@@ -139,10 +140,10 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		shopData, freeShopData := alloc.Malloc(2048)
 		defer freeShopData()
 
-		stU16(item, 4, 100)      // not a gem
-		stU32(item, 32, 200)     // base worth = 200
+		stU16(item, 4, 100)  // not a gem
+		stU32(item, 32, 200) // base worth = 200
 		stU32(item, 556, uint32(uintptr(hp)))
-		stU16(hp, 0, 50) // cur hp
+		stU16(hp, 0, 50)  // cur hp
 		stU16(hp, 4, 100) // max hp (50% durability)
 
 		stU32(npc, 8, 2) // monster/NPC (not player)
@@ -151,15 +152,15 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		stF32(shopData, 1720, 0.4) // sell mult
 
 		// Test nil TradeSession first
-		cBuyNil := ctest_nox_xxx_shopGetItemCost_50E3D0(1, nil, item)
-		cSellNil := ctest_nox_xxx_shopGetItemCost_50E3D0(0, nil, item)
-		cRepNil := ctest_nox_xxx_shopGetItemCost_50E3D0(2, nil, item)
+		cBuyNil := ctest_nox_xxx_shopGetItemCost_50E3D0(1, nil, (*server.Object)(item))
+		cSellNil := ctest_nox_xxx_shopGetItemCost_50E3D0(0, nil, (*server.Object)(item))
+		cRepNil := ctest_nox_xxx_shopGetItemCost_50E3D0(2, nil, (*server.Object)(item))
 		logf("50E3D0 nil: buy=%d sell=%d rep=%d", cBuyNil, cSellNil, cRepNil)
 
 		// Gem (type 701 = Diamond) with full HP
 		stU16(item, 4, 701)
 		stU16(hp, 0, 100)
-		cGem := ctest_nox_xxx_shopGetItemCost_50E3D0(0, sess, item)
+		cGem := ctest_nox_xxx_shopGetItemCost_50E3D0(0, (*server.TradeSession)(sess), (*server.Object)(item))
 		logf("50E3D0 gem=%d", cGem)
 	}
 
@@ -174,15 +175,15 @@ func TestSmallLegacyFiles294(t *testing.T) {
 		stU32(ud, 276, uint32(uintptr(plInfo)))
 		stU32(npc, 748, uint32(uintptr(ud)))
 		stU32(npc, 8, 2) // non-player
-		rF7F0 := ctest_sub_50F7F0(int32(uintptr(npc)), 0)
+		rF7F0 := ctest_sub_50F7F0((*server.Object)(npc), nil)
 		logf("50F7F0_npc=%v", rF7F0 == npc)
 
 		sess, freeSess := alloc.Malloc(256)
 		defer freeSess()
-		logf("50FE20_empty=%d", ctest_nox_xxx_tradeP2PAddOfferMB_50FE20(sess, 999))
+		logf("50FE20_empty=%d", ctest_nox_xxx_tradeP2PAddOfferMB_50FE20((*server.TradeSession)(sess), 999))
 
-		logf("5108D0_empty=%v", ctest_sub_5108D0(int32(uintptr(npc)), 0, 123) == nil)
-		ctest_sub_510D10((*int32)(npc), 0, 100, 0)
+		logf("5108D0_empty=%v", ctest_sub_5108D0((*server.Object)(npc), nil, 123) == nil)
+		ctest_sub_510D10((*server.Object)(npc), nil, 100, 0)
 		logf("510D10_zero=ok")
 	}
 

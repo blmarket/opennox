@@ -84,7 +84,7 @@ func TestSpellClassCaptureMagic(t *testing.T) {
 		if r.IntN(8) == 0 {
 			p = nil
 		}
-		res = append(res, ctest_nox_xxx_gameCaptureMagic_4FDC10(id, p), names.u32(0) == uint32(inds[1]), names.u32(4) == uint32(inds[2]))
+		res = append(res, ctest_nox_xxx_gameCaptureMagic_4FDC10(id, (*nox_object_t)(p)), names.u32(0) == uint32(inds[1]), names.u32(4) == uint32(inds[2]))
 	}
 	require.Equal(t, "2dc82da7b847d4d23996072ebecaa322f0063d57", hashResults(res...))
 }

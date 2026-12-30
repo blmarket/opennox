@@ -70,8 +70,8 @@ func sub_4BD650(a1 int32) int32 {
 	return a1
 }
 
-func sub_4BD660(a1 int32) int32 {
-	r := (*refCountRec)(intPtr(a1))
+func sub_4BD660(a1 *refCountRec) int32 {
+	r := a1
 	res := r.Count - 1
 	r.Count = res
 	if res < 0 {
@@ -80,8 +80,8 @@ func sub_4BD660(a1 int32) int32 {
 	return int32(res)
 }
 
-func sub_4BD680(a1 int32) int32 {
-	return int32((*refCountRec)(intPtr(a1)).Count)
+func sub_4BD680(a1 *refCountRec) int32 {
+	return int32(a1.Count)
 }
 
 func sub_4BD710(a1 int32) int32 {
@@ -114,8 +114,8 @@ func sub_4BDDA0() int32 { return 1 }
 func sub_4BE320() int32 { return 1 }
 
 // tradeIndex is the index of a2 in the 32 items at a1+8, or 32.
-func tradeIndex(a1, a2 int32) int {
-	entry := (*shopGridSlot281)(intPtr(a1))
+func tradeIndex(a1 *shopGridSlot281, a2 int32) int {
+	entry := a1
 	for i := 0; i < 32; i++ {
 		if entry.Items[i] == uint32(a2) {
 			return i
@@ -124,8 +124,8 @@ func tradeIndex(a1, a2 int32) int {
 	return 32
 }
 
-func sub_4C1710(a1, a2 int32) int32 {
-	entry := (*shopGridSlot281)(intPtr(a1))
+func sub_4C1710(a1 *shopGridSlot281, a2 int32) int32 {
+	entry := a1
 	i := tradeIndex(a1, a2)
 	if i == 32 {
 		return 32
@@ -140,8 +140,8 @@ func sub_4C1710(a1, a2 int32) int32 {
 	return res
 }
 
-func sub_4C1760(a1, a2 int32) int32 {
-	if (*shopGridSlot281)(intPtr(a1)).Count == 0 {
+func sub_4C1760(a1 *shopGridSlot281, a2 int32) int32 {
+	if a1.Count == 0 {
 		return 0
 	}
 	return bool2Cint(tradeIndex(a1, a2) < 32)

@@ -7,6 +7,7 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 type playerShieldSlot333 struct {
@@ -45,7 +46,7 @@ func nox_xxx_equipWeaponNPC_53A030(a1, a2 int32) int32 {
 		asMonsterUpdate(v2).Field516 = 0
 	}
 	nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(p2), a1)
-	sub_4FEB60(a1, a2)
+	sub_4FEB60((*nox_object_t)(intPtr(a1)), (*server.Object)(intPtr(a2)))
 	return 1
 }
 
@@ -80,7 +81,7 @@ func nox_xxx_playerDequipWeapon_53A140(a1 *uint32, item *nox_object_t, a3, a4 in
 	if eflags&0xC != 0 {
 		sub_53A0F0(int32(uintptr(p1)), a3, a4)
 	}
-	sub_4FEB60(int32(uintptr(p1)), int32(uintptr(pi)))
+	sub_4FEB60((*nox_object_t)(p1), (*server.Object)(pi))
 	pl := unsafe.Pointer(asPlayerUpdate(v10).Player)
 	if eflags == 2 {
 		AsObjectP(pi).ObjFlags = object.Flags(uint32(AsObjectP(pi).ObjFlags) & 0xFFFFFEFF)
@@ -286,7 +287,7 @@ func sub_53A720(a1 int32, item *nox_object_t, a3, a4 int32) int32 {
 	v5 := 0
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 && noxflags.HasGame(noxflags.GameFlag(4096)) && uint32(AsObjectP(pi).ObjSubClass)&0x200000 != 0 {
 		v6 := int32(float32(GetServer().S().Balance.Float("ForceOfNatureStaffLimit")))
-		if int32(nox_xxx_inventoryCountObjects_4E7D30(a1, int32(uint32(AsObjectP(pi).ObjFlags)))) >= v6 {
+		if int32(nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(a1)), int32(uint32(AsObjectP(pi).ObjFlags)))) >= v6 {
 			cs, freeCs := alloc.CString("pickup.c:MaxSameItem")
 			defer freeCs()
 			nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(p1), (*int8)(unsafe.Pointer(cs)), 0)
@@ -295,7 +296,7 @@ func sub_53A720(a1 int32, item *nox_object_t, a3, a4 int32) int32 {
 		}
 	}
 	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 {
-		if uint32(AsObjectP(pi).ObjSubClass)&0x82 == 0 && sub_4E7EC0(a1, item) != 0 {
+		if uint32(AsObjectP(pi).ObjSubClass)&0x82 == 0 && sub_4E7EC0((*server.Object)(intPtr(a1)), item) != 0 {
 			v5 = 1
 		}
 		if uint32(AsObjectP(pi).ObjSubClass)&0x40 != 0 {
@@ -357,7 +358,7 @@ func sub_53A720(a1 int32, item *nox_object_t, a3, a4 int32) int32 {
 			}
 		}
 	}
-	sub_53A6C0(a1, (*nox_object_t)(pi))
+	sub_53A6C0((*nox_object_t)(intPtr(a1)), (*nox_object_t)(pi))
 	nox_xxx_decay_5116F0(item)
 	return 1
 }
@@ -392,13 +393,13 @@ func nox_xxx_sendMsgOblivionPickup_53A9C0(a1 int32, item *nox_object_t, a3, a4 i
 	return v4
 }
 
-func nox_xxx_dropWeapon_53AB10(a1 int32, a2 *uint32, a3 *int32) int32 {
-	if nox_xxx_dropDefault_4ED290((*nox_object_t)(unsafe.Pointer(uintptr(uint32(a1)))), (*nox_object_t)(unsafe.Pointer(a2)), (*float2)(unsafe.Pointer(a3))) != 1 {
+func nox_xxx_dropWeapon_53AB10(a1 *nox_object_t, a2 *nox_object_t, a3 *float2) int32 {
+	if nox_xxx_dropDefault_4ED290(a1, a2, a3) != 1 {
 		return 0
 	}
-	sub_53AAB0(int32(uintptr(unsafe.Pointer(a2))))
+	sub_53AAB0(a2)
 	if !noxflags.HasGame(noxflags.GameFlag(2048)) && !noxflags.HasGame(noxflags.GameFlag(4096)) && sub_409F40(2) != 0 {
-		nox_xxx_unitSetDecayTime_511660((*nox_object_t)(unsafe.Pointer(a2)), int32(25*GetServer().S().TickRate()))
+		nox_xxx_unitSetDecayTime_511660(a2, int32(25*GetServer().S().TickRate()))
 	}
 	return 1
 }

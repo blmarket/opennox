@@ -14,6 +14,6 @@ func ctest_nox_xxx_updateBreak_53DB30(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_updateBreak_53DB30((*uint32)(a1)))
 }
 
-func ctest_sub_540CE0(a1 int32, a2 int32) int32 {
+func ctest_sub_540CE0(a1 *nox_object_t, a2 int32) int32 {
 	return sub_540CE0(a1, a2)
 }

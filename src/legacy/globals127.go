@@ -2,6 +2,7 @@ package legacy
 
 import (
 	"encoding/binary"
+	"github.com/opennox/opennox/v1/client"
 	"unsafe"
 )
 
@@ -24,11 +25,11 @@ func withCode(op []byte, v uint16) []byte {
 	return binary.LittleEndian.AppendUint16(op, v)
 }
 
-func nox_xxx_clientDequip_464B70(a1 int32) int32 {
+func nox_xxx_clientDequip_464B70(a1 *client.Drawable) int32 {
 	return clientList(withCode([]byte{118}, uint16(nox_xxx_netGetUnitCodeCli_578B00(a1))))
 }
 
-func nox_xxx_clientEquip_4623B0(a1 int32) int32 {
+func nox_xxx_clientEquip_4623B0(a1 *client.Drawable) int32 {
 	return clientList(withCode([]byte{117}, uint16(nox_xxx_netGetUnitCodeCli_578B00(a1))))
 }
 
@@ -36,7 +37,7 @@ func nox_xxx_send2ServInvenFail_461630(a1 int16) int32 {
 	return clientSend(withCode([]byte{0xF1}, uint16(a1)), 0)
 }
 
-func nox_xxx_clientReportSecondaryWeapon_4BF010(a1 int32) int32 {
+func nox_xxx_clientReportSecondaryWeapon_4BF010(a1 *client.Drawable) int32 {
 	return clientSend(withCode([]byte{0xE0}, uint16(nox_xxx_netGetUnitCodeCli_578B00(a1))), 1)
 }
 
@@ -72,7 +73,7 @@ func sub_479840(a1 int16) int32 {
 	return clientList(withCode([]byte{0xC9, 26}, uint16(a1)))
 }
 
-func nox_xxx_clientTrade_0_4C08E0(a1 int32) int32 {
+func nox_xxx_clientTrade_0_4C08E0(a1 *client.Drawable) int32 {
 	return clientList(withCode([]byte{0xC9, 16}, uint16(nox_xxx_netGetUnitCodeCli_578B00(a1))))
 }
 

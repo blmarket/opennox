@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,7 +17,7 @@ func ctest_sub_54E6F0(a1 int32, a2 int32) int32 {
 	return sub_54E6F0(a1, a2)
 }
 
-func ctest_sub_519710(a1 unsafe.Pointer) int32 {
+func ctest_sub_519710(a1 *server.PlayerUpdateData) int32 {
 	return sub_519710(a1)
 }
 

@@ -79,7 +79,7 @@ func TestSpells372Force(t *testing.T) {
 	item.set32(12, 0x200000)
 	item.setPtr(736, info)
 	info[96] = 4
-	require.Zero(t, charge372(sp.addr(0)))
+	require.Zero(t, charge372((*server.DurSpell)(intPtr(sp.addr(0)))))
 	require.Equal(t, byte(2), sp[88])
 	require.Equal(t, uint16(3), sp.u16(72))
 	require.Equal(t, testCreatedAt[0], sp.u32(76))
@@ -115,7 +115,7 @@ func TestSpells372Force(t *testing.T) {
 	sp.setf32(28, 450)
 	sp.setf32(32, 480)
 	sp.set16(72, 0)
-	require.Zero(t, charge372(sp.addr(0)))
+	require.Zero(t, charge372((*server.DurSpell)(intPtr(sp.addr(0)))))
 	require.Equal(t, uint16(3), sp.u16(72))
 	testCreatedAt = nil
 	require.Equal(t, 1, launch372(sp.addr(0)))

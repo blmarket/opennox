@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,20 +17,20 @@ func ctest_nox_xxx_monsterActionIsCondition_50A010(a1 int32) int32 {
 	return nox_xxx_monsterActionIsCondition_50A010(a1)
 }
 
-func ctest_nox_xxx_mobActionGet_50A020(a1 int32) int32 {
+func ctest_nox_xxx_mobActionGet_50A020(a1 *server.Object) int32 {
 	return nox_xxx_mobActionGet_50A020(a1)
 }
 
-func ctest_nox_xxx_monsterIsActionScheduled_50A090(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_monsterIsActionScheduled_50A090(a1 *server.Object, a2 int32) int32 {
 	return nox_xxx_monsterIsActionScheduled_50A090(a1, a2)
 }
 
 func ctest_sub_511CB0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_511CB0((*uint32)(a1), a2)
+	return sub_511CB0((*legacyChain)(a1), a2)
 }
 
 func ctest_sub_511CE0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_511CE0((*uint32)(a1), a2)
+	return sub_511CE0((*legacyChain)(a1), a2)
 }
 
 func ctest_sub_515C80(a1 int32, a2 unsafe.Pointer) int32 {
@@ -38,11 +41,11 @@ func ctest_sub_51D300(a1 int32, a2 int32, a3 int8) int32 {
 	return sub_51D300(a1, a2, a3)
 }
 
-func ctest_sub_545790(a1 int32) int64 {
+func ctest_sub_545790(a1 *server.Object) int64 {
 	return sub_545790(a1)
 }
 
-func ctest_sub_5457C0(a1 int32) int32 {
+func ctest_sub_5457C0(a1 *server.Object) int32 {
 	return sub_5457C0(a1)
 }
 
@@ -50,7 +53,7 @@ func ctest_sub_545B00(a1 int32, a2 int32) {
 	sub_545B00(a1, a2)
 }
 
-func ctest_sub_5485B0(a1 int32, a2 int32) int32 {
+func ctest_sub_5485B0(a1 *server.Object, a2 *server.Object) int32 {
 	return sub_5485B0(a1, a2)
 }
 
@@ -58,14 +61,14 @@ func ctest_nox_xxx_strikeBomber_549BB0() int32 {
 	return nox_xxx_strikeBomber_549BB0()
 }
 
-func ctest_nox_xxx_createTrigger_54CA60(a1 int32) unsafe.Pointer {
+func ctest_nox_xxx_createTrigger_54CA60(a1 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_createTrigger_54CA60(a1))
 }
 
-func ctest_nox_xxx_createMonsterGen_54CA90(a1 int32) unsafe.Pointer {
+func ctest_nox_xxx_createMonsterGen_54CA90(a1 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_createMonsterGen_54CA90(a1))
 }
 
-func ctest_nox_xxx_createRewardMarker_54CAC0(a1 int32) unsafe.Pointer {
+func ctest_nox_xxx_createRewardMarker_54CAC0(a1 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_createRewardMarker_54CAC0(a1))
 }

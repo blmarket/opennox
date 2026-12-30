@@ -258,7 +258,7 @@ func TestWorldInventoryObserverBookDraws(t *testing.T) {
 			}
 			prev.set32(off, 0)
 			a2 := int32(rnd.Uint32())
-			ret = ctest_sub_438E30(win.ptr(0), a2)
+			ret = ctest_sub_438E30((*nox_window)(win.ptr(0)), a2)
 		case 1:
 			// The mode of the inventory (of 5 for none), the size of the window (at 8 and 12), the
 			// cell of the secondary weapon (of none, of no drawable, or of the drawable of the
@@ -284,7 +284,7 @@ func TestWorldInventoryObserverBookDraws(t *testing.T) {
 			}
 			invFont.set32(0, fonts[rnd.IntN(len(fonts))])
 			ctrl.str = []string{"", "K", "Space", "Ctrl+Alt", string(rune('a' + rnd.IntN(26)))}[rnd.IntN(5)]
-			v := ctest_sub_4625D0(win.ptr(0))
+			v := ctest_sub_4625D0((*nox_window)(win.ptr(0)))
 			a, b := ctestCallbackArgs()
 			ret = []any{v, mode.u32(0), a == vpAddr, a == 0, mems.ref(uint32(b)), drWords(),
 				mems.ref(alt.u32(0)), mems.ref(cell.u32(0))}
@@ -319,7 +319,7 @@ func TestWorldInventoryObserverBookDraws(t *testing.T) {
 			require.NoError(t, err)
 			require.NoError(t, os.WriteFile(path, data, 0o644))
 			require.NoError(t, sm.ReadJSON(path))
-			v := ctest_sub_48C9F0(win.ptr(0))
+			v := ctest_sub_48C9F0((*nox_window)(win.ptr(0)))
 			ret = []any{v, pinfo.u32(0), mems.ref(obsWin.u32(0)), obs.clone()}
 		default:
 			// The page of the book (of 0, 1 or others), its player (of random words, of none for
@@ -345,7 +345,7 @@ func TestWorldInventoryObserverBookDraws(t *testing.T) {
 			win.set32(16, coord())
 			win.set32(20, coord())
 			icon = rnd.IntN(len(handles))
-			v := ctest_nox_xxx_bookDrawIconFn_45CB30(win.ptr(0))
+			v := ctest_nox_xxx_bookDrawIconFn_45CB30((*nox_window)(win.ptr(0)))
 			ret = []any{v, page.u32(0), bookPl.u32(0) != 0, bookInd.u32(0), spells.clone(), uint32(noxflags.GetGame())}
 		}
 		res = append(res, ret, append([]any(nil), calls...), r.data.TextColor(), white.u32(0))

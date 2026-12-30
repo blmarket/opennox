@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server/mapio"
 	"github.com/stretchr/testify/require"
 )
 
@@ -20,7 +21,7 @@ func TestWndGetPosition(t *testing.T) {
 			w.set32(20, uint32(0xFFFFFFF0-uint32(i)))
 		}
 		for _, w := range tw.w {
-			res = append(res, ctest_nox_client_wndGetPosition_46AA60(w.ptr(0), px.ptr(0), py.ptr(0)), px.u32(0), py.u32(0))
+			res = append(res, ctest_nox_client_wndGetPosition_46AA60((*nox_window)(w.ptr(0)), px.ptr(0), py.ptr(0)), px.u32(0), py.u32(0))
 		}
 	}
 	require.Equal(t, "1b17551d93b28089153feefccd1dfa69d4e08cfc", hashResults(res...))
@@ -106,7 +107,7 @@ func TestNetCodeCache(t *testing.T) {
 			case 2, 3:
 				res = append(res, all.ref(uint32(ctest_nox_server_netCodeCache_lookupObj_4ECD90(int32(r.IntN(22))))))
 			case 4:
-				res = append(res, all.ref(uint32(ctest_sub_4ECFA0(o.ptr(0)))))
+				res = append(res, all.ref(uint32(ctest_sub_4ECFA0((*nox_object_t)(o.ptr(0))))))
 			default:
 				if r.IntN(4) == 0 {
 					res = append(res, all.ref(uint32(ctest_sub_4ECFE0())))
@@ -158,7 +159,7 @@ func TestTileFree(t *testing.T) {
 	}
 	// One tile alone.
 	tile := newCmem(t, 20)
-	require.Equal(t, int32(0), ctest_nox_xxx_tileFreeTile_422200(tile.addr(0)))
+	require.Equal(t, int32(0), ctest_nox_xxx_tileFreeTile_422200((*mapio.Tile)(intPtr(tile.addr(0)))))
 	ctest_nox_xxx_mapSwitchLevel_4D12E0_tileFree()
 	all := append(testMems{}, subs...)
 	res := []any{all.ref(free.u32(0)), all.words()}

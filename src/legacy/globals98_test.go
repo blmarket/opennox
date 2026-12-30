@@ -55,14 +55,14 @@ func TestSetOffFlees(t *testing.T) {
 			// (Of the classes of the sounds at 0x4000, and the marks at 0x10042000: of the Go code
 			// of the statuses, with the server of the object.)
 			obj.set32(8, []uint32{0, 2, 0x4000, 0x4002, 0x2000, 0x40000, 0x10000000, 0x400004, r.Uint32()}[r.IntN(9)])
-			ret = ctest_nox_xxx_objectSetOff_4E7600(obj.ptr(0))
+			ret = ctest_nox_xxx_objectSetOff_4E7600((*nox_object_t)(obj.ptr(0)))
 		} else {
 			obj.set32(8, []uint32{2, 2, 2, 0, 1, 4, 2 | 0x400}[r.IntN(7)])
 			p := obj.ptr(0)
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ctest_nox_server_scriptFleeFrom_515F70(p, a2.ptr(0))
+			ctest_nox_server_scriptFleeFrom_515F70((*nox_object_t)(p), (*fleeArgs98)(a2.ptr(0)))
 		}
 		var words []any
 		for off := 0; off < 1450; off += 4 {

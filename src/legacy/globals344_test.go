@@ -94,9 +94,9 @@ func TestSmallLegacyFiles344(t *testing.T) {
 		itBuf := unsafe.Slice((*byte)(it.CObj()), 768)
 		putU32(itBuf, 8, 0x40)
 		// Not held by plr -> returns 0
-		r0 := g344DropDefault(plr.CObj(), it.CObj(), unsafe.Pointer(&pos[0]))
+		r0 := g344DropDefault((*nox_object_t)(plr.CObj()), (*nox_object_t)(it.CObj()), (*float2)(unsafe.Pointer(&pos[0])))
 		attachInv(itBuf, it.CObj())
-		r1 := g344DropDefault(plr.CObj(), it.CObj(), unsafe.Pointer(&pos[0]))
+		r1 := g344DropDefault((*nox_object_t)(plr.CObj()), (*nox_object_t)(it.CObj()), (*float2)(unsafe.Pointer(&pos[0])))
 		rec32("dropDef", uint32(r0), uint32(r1), getU32(itBuf, 492), getU32(plrBuf, 504))
 	}
 
@@ -112,7 +112,7 @@ func TestSmallLegacyFiles344(t *testing.T) {
 		defer freeNeg()
 		putF32(negPos, 0, -10.0)
 		putF32(negPos, 4, -10.0)
-		rGl := g344GlyphDrop(plr.CObj(), gl.CObj(), unsafe.Pointer(&negPos[0]))
+		rGl := g344GlyphDrop(plr.CObj(), gl.CObj(), (*float2)(unsafe.Pointer(&negPos[0])))
 		rec32("glyph", uint32(rGl), uint32(getU16(glBuf, 124)), uint32(getU16(glBuf, 126)), getU32(glData, 28), getU32(glData, 32))
 	}
 
@@ -137,25 +137,25 @@ func TestSmallLegacyFiles344(t *testing.T) {
 		itBuf := unsafe.Slice((*byte)(it.CObj()), 768)
 
 		attachInv(itBuf, it.CObj())
-		rTr := g344DropTreasure(plr.CObj(), it.CObj(), unsafe.Pointer(&pos[0]))
+		rTr := g344DropTreasure(plr.CObj(), (*nox_object_t)(it.CObj()), (*float2)(unsafe.Pointer(&pos[0])))
 
 		attachInv(itBuf, it.CObj())
-		rDE := g344Sub4EDDE0(plr.CObj(), it.CObj(), unsafe.Pointer(&pos[0]))
+		rDE := g344Sub4EDDE0((*nox_object_t)(plr.CObj()), (*nox_object_t)(it.CObj()), (*float2)(unsafe.Pointer(&pos[0])))
 
 		attachInv(itBuf, it.CObj())
-		rFd := g344DropFood(plr.CObj(), it.CObj(), unsafe.Pointer(&pos[0]))
-		rFdNil := g344DropFood(nil, it.CObj(), unsafe.Pointer(&pos[0]))
+		rFd := g344DropFood((*nox_object_t)(plr.CObj()), it.CObj(), (*float2)(unsafe.Pointer(&pos[0])))
+		rFdNil := g344DropFood(nil, it.CObj(), (*float2)(unsafe.Pointer(&pos[0])))
 		rec32("dropMisc", uint32(rTr), uint32(rDE), uint32(rFd), uint32(rFdNil))
 	}
 
 	// --- 5. nox_xxx_drop_4ED790, nox_xxx_drop_4ED810, nox_xxx_invForceDropItem_4ED930, sub_4ED970, dropAllItems ---
 	{
-		g344Sub4ED970(50.0, unsafe.Pointer(&pos[0]), unsafe.Pointer(&outPos[0]))
+		g344Sub4ED970(50.0, (*float2)(unsafe.Pointer(&pos[0])), (*float2)(unsafe.Pointer(&outPos[0])))
 		rec32("4ED970", getU32(outPos, 0), getU32(outPos, 4))
 
 		it := s.Objs.NewObject(s.Types.ByID("TestObj344"))
 		itBuf := unsafe.Slice((*byte)(it.CObj()), 768)
-		rNil := g344Drop4ED790(plr.CObj(), nil, unsafe.Pointer(&pos[0]))
+		rNil := g344Drop4ED790((*nox_object_t)(plr.CObj()), nil, (*float2)(unsafe.Pointer(&pos[0])))
 		attachInv(itBuf, it.CObj())
 		// Distance > 75 -> clamped to 75
 		farPos, freeFar := alloc.Make([]byte{}, 8)
@@ -165,7 +165,7 @@ func TestSmallLegacyFiles344(t *testing.T) {
 		r810 := g344Drop4ED810(plr.CObj(), it.CObj(), unsafe.Pointer(&farPos[0]))
 
 		attachInv(itBuf, it.CObj())
-		rForce := g344InvForceDropItem(plr.CObj(), it.CObj())
+		rForce := g344InvForceDropItem(plr.CObj(), (*nox_object_t)(it.CObj()))
 
 		// dropAllItems on empty inventory
 		g344DropAllItems(plr.CObj())

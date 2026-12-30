@@ -226,13 +226,13 @@ func TestSmallLegacyFiles288(t *testing.T) {
 	unitMem := newCmem(t, 1024)
 	*(*uint32)(plMem.ptr(2056)) = uint32(uintptr(unitMem.ptr(0))) // playerUnit
 	noxflags.ResetGame()
-	rec("hcc_3=%d", ctest288HandleClientConsole(plMem.ptr(0), 3, wNobody))
-	rec("hcc_5=%d", ctest288HandleClientConsole(plMem.ptr(0), 5, wNobody))
-	rec("hcc_def=%d", ctest288HandleClientConsole(plMem.ptr(0), 99, wNobody))
+	rec("hcc_3=%d", ctest288HandleClientConsole((*nox_playerInfo)(plMem.ptr(0)), 3, wNobody))
+	rec("hcc_5=%d", ctest288HandleClientConsole((*nox_playerInfo)(plMem.ptr(0)), 5, wNobody))
+	rec("hcc_def=%d", ctest288HandleClientConsole((*nox_playerInfo)(plMem.ptr(0)), 99, wNobody))
 	noxflags.SetGame(1)
-	rec("hcc_4=%d", ctest288HandleClientConsole(plMem.ptr(0), 4, wNobody))
+	rec("hcc_4=%d", ctest288HandleClientConsole((*nox_playerInfo)(plMem.ptr(0)), 4, wNobody))
 	noxflags.SetGame(8)
-	rec("hcc_0_f8=%d", ctest288HandleClientConsole(plMem.ptr(0), 0, wNobody))
+	rec("hcc_0_f8=%d", ctest288HandleClientConsole((*nox_playerInfo)(plMem.ptr(0)), 0, wNobody))
 	noxflags.ResetGame()
 
 	// 8. offonly1, offonly2, motd, list_maps, cheat_level, window, qual, time, lessons, menu_options
@@ -311,7 +311,7 @@ func TestSmallLegacyFiles288(t *testing.T) {
 	w10002 := mkNWWin(wWorld, 10002)
 
 	ctest288SetNoxworldWindows(
-		wWorld.C(), w984.C(), w988.C(), w992.C(), w996.C(), w5000.C(), w5004.C(),
+		(*nox_window)(wWorld.C()), w984.C(), w988.C(), w992.C(), w996.C(), w5000.C(), (*nox_window)(w5004.C()),
 		wGL.C(), wC1.C(), wC2.C(), wC3.C(), wC4.C(), wC5.C(),
 	)
 
@@ -338,16 +338,16 @@ func TestSmallLegacyFiles288(t *testing.T) {
 
 	// 11. nox_client_gui_serverInfoBlock_4394D0
 	srvMem := newCmem(t, 256)
-	*(*uint32)(srvMem.ptr(96)) = 9999    // ping
-	*(*uint8)(srvMem.ptr(103)) = 2       // players
-	*(*uint8)(srvMem.ptr(104)) = 8       // max_players
-	*(*uint16)(srvMem.ptr(109)) = 18590  // port
+	*(*uint32)(srvMem.ptr(96)) = 9999   // ping
+	*(*uint8)(srvMem.ptr(103)) = 2      // players
+	*(*uint8)(srvMem.ptr(104)) = 8      // max_players
+	*(*uint16)(srvMem.ptr(109)) = 18590 // port
 	alloc.StrCopy(unsafe.Slice((*byte)(srvMem.ptr(111)), 16), "estate")
 	alloc.StrCopy(unsafe.Slice((*byte)(srvMem.ptr(120)), 32), "TestSrv")
 	*(*uint16)(srvMem.ptr(163)) = 0x5020 // CTF + Quest + Individual ladder
 	*(*uint16)(srvMem.ptr(165)) = 3      // stage
 	nwCalls = nil
-	ctest288ServerInfoBlock(int(uintptr(srvMem.ptr(0))))
+	ctest288ServerInfoBlock((*Nox_gui_server_ent_t)(srvMem.ptr(0)))
 	rec("infoBlock1=%d", len(nwCalls))
 	for _, c := range nwCalls {
 		rec("  %s", c)
@@ -358,7 +358,7 @@ func TestSmallLegacyFiles288(t *testing.T) {
 	*(*byte)(srvMem.ptr(120)) = 0
 	*(*uint16)(srvMem.ptr(163)) = 0x8100 // Arena + Clan
 	nwCalls = nil
-	ctest288ServerInfoBlock(int(uintptr(srvMem.ptr(0))))
+	ctest288ServerInfoBlock((*Nox_gui_server_ent_t)(srvMem.ptr(0)))
 	rec("infoBlock2=%d", len(nwCalls))
 
 	// 12. nox_xxx_windowMultiplayerSub_439E70
@@ -393,7 +393,7 @@ func TestSmallLegacyFiles288(t *testing.T) {
 	*(*uint16)(srvMem.ptr(165)) = 4
 	alloc.StrCopy(unsafe.Slice((*byte)(srvMem.ptr(120)), 32), "LanGame")
 	nwCalls = nil
-	ctest288NewServerLine(srvMem.ptr(0))
+	ctest288NewServerLine((*nox_gui_server_ent_t)(srvMem.ptr(0)))
 	rec("lanLine1=%d", len(nwCalls))
 	for _, c := range nwCalls {
 		rec("  %s", c)
@@ -404,7 +404,7 @@ func TestSmallLegacyFiles288(t *testing.T) {
 	*(*uint8)(srvMem.ptr(102)) = 0
 	*(*uint16)(srvMem.ptr(163)) = 0x100
 	nwCalls = nil
-	ctest288NewServerLine(srvMem.ptr(0))
+	ctest288NewServerLine((*nox_gui_server_ent_t)(srvMem.ptr(0)))
 	rec("lanLine2=%d", len(nwCalls))
 
 	rec("sounds=%d", len(sounds.evs))

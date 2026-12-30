@@ -5,6 +5,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the players (their rates, status, lessons, observers, and journals) that report
@@ -54,7 +55,7 @@ func nox_xxx_netNeedTimestampStatus_4174F0(a1p *nox_playerInfo, a2 int32) int32 
 	return res
 }
 
-func nox_xxx_sendAllClientStatus_4175C0(a1 int32) *int8 {
+func nox_xxx_sendAllClientStatus_4175C0(a1 *server.Player) *int8 {
 	// Sends the status (of the flags 0x423 at 3680, and the net code at 2060) of all the players to
 	// the player a1 (of its index at 2064). Its result is of the end of the list.
 	for it := nox_common_playerInfoGetFirst_416EA0(); it != nil; it = nox_common_playerInfoGetNext_416EE0(it) {
@@ -63,7 +64,7 @@ func nox_xxx_sendAllClientStatus_4175C0(a1 int32) *int8 {
 		buf[0] = 106
 		binary.LittleEndian.PutUint16(buf[1:], uint16(AsPlayerP(p).NetCodeVal))
 		binary.LittleEndian.PutUint32(buf[3:], AsPlayerP(p).Field3680&0x423)
-		nox_xxx_netSendPacket_4E5030(int32(AsPlayerP(intPtr(a1)).PlayerInd), unsafe.Pointer(&buf[0]), 7, 0, 0, 1)
+		nox_xxx_netSendPacket_4E5030(int32(a1.PlayerInd), unsafe.Pointer(&buf[0]), 7, 0, 0, 1)
 	}
 	return nil
 }
@@ -84,14 +85,14 @@ func nox_xxx_countObserverPlayers_425BF0() int32 {
 	return n
 }
 
-func nox_xxx_comJournalEntryUpdate_427720(a1 int32, a2 *int8, a3 int16) int32 {
+func nox_xxx_comJournalEntryUpdate_427720(a1 *server.Object, a2 *int8, a3 int16) int32 {
 	// Updates the entry a2 (of the flags a3) of the journal of the player of the unit a1 (at 276 of
 	// its data), and sends it to the player (of its index at 2064, but 31). Its result is of the
 	// update or the send.
-	pi := unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)
+	pi := unsafe.Pointer(asPlayerUpdate(a1.UpdateData).Player)
 	res := nox_xxx_journalUpdateEntry_4276B0((*nox_playerInfo)(pi), a2, a3)
 	if res != 0 && AsPlayerP(pi).PlayerInd != 31 {
-		res = nox_xxx_netSendJournalUpdate_4D9500(int32(AsPlayerP(pi).PlayerInd), res)
+		res = nox_xxx_netSendJournalUpdate_4D9500(int32(AsPlayerP(pi).PlayerInd), (*nox_playerInfo_journal)(intPtr(res)))
 	}
 	return res
 }
@@ -100,7 +101,7 @@ func nox_xxx_comUpdateEntryAll_427770(a1 *int8, a2 int16) int32 {
 	// Updates the entry a1 (of the flags a2) of the journals of all the units of players. Its result
 	// is of the end of the list.
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		nox_xxx_comJournalEntryUpdate_427720(int32(uintptr(unsafe.Pointer(u))), a1, a2)
+		nox_xxx_comJournalEntryUpdate_427720((*server.Object)(unsafe.Pointer(u)), a1, a2)
 	}
 	return 0
 }

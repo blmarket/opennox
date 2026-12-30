@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -36,14 +37,14 @@ func g342Sub4EA400(a1, a2 unsafe.Pointer) {
 func g342PickupFlagCtf(a1, a2 unsafe.Pointer) {
 	nox_xxx_pickupFlagCtf_4EA490(int32(uintptr(a1)), int32(uintptr(a2)))
 }
-func g342Sub4EA7A0(a1 unsafe.Pointer) int32 {
-	return sub_4EA7A0(int32(uintptr(a1)))
+func g342Sub4EA7A0(a1 *nox_object_t) int32 {
+	return sub_4EA7A0(a1)
 }
 func g342Sub4EA800(a1, a2 unsafe.Pointer) int16 {
 	return sub_4EA800(int32(uintptr(a1)), int32(uintptr(a2)))
 }
-func g342CollideSpellPedestal(a1, a2 unsafe.Pointer) int32 {
-	return nox_xxx_collideSpellPedestal_4EAD20(int32(uintptr(a1)), int32(uintptr(a2)))
+func g342CollideSpellPedestal(a1 *server.Object, a2 *nox_object_t) int32 {
+	return nox_xxx_collideSpellPedestal_4EAD20(a1, a2)
 }
 func g342CollideChakram(a1, a2, a3 unsafe.Pointer) {
 	nox_xxx_collideChakram_4EAF00(int32(uintptr(a1)), int32(uintptr(a2)), (*float32)(a3))

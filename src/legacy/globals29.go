@@ -1,13 +1,16 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // More functions that report values of units, players and games to players, as important
 // messages, ported to Go. They keep their C names and signatures, for the C code that calls them.
 
 func nox_xxx_netReportEnchant_4D8F90(a1 int32, a2 *uint32) int32 {
 	p := unsafe.Pointer(a2)
-	return netSend(a1, pkt([]byte{90}, unitCode(p), AsObjectP(p).Buffs), 1, true)
+	return netSend(a1, pkt([]byte{90}, unitCode((*nox_object_t)(p)), AsObjectP(p).Buffs), 1, true)
 }
 
 func nox_xxx_netReportObjHidden_4D8FD0(a1 int32, a2 *uint32) {
@@ -19,23 +22,23 @@ func nox_xxx_netReportObjHidden_4D8FD0(a1 int32, a2 *uint32) {
 	if uint32(AsObjectP(p).ObjFlags)&0x1000000 != 0 {
 		op = 55
 	}
-	netSend(a1, pkt([]byte{op}, unitCode(p)), 1, false)
+	netSend(a1, pkt([]byte{op}, unitCode((*nox_object_t)(p))), 1, false)
 }
 
-func nox_xxx_netFxShield_0_4D9200(a1, a2 int32) int32 {
-	b := pkt([]byte{109}, uint16(AsObjectP(intPtr(a2)).NetCode))
+func nox_xxx_netFxShield_0_4D9200(a1 int32, a2 *server.Object) int32 {
+	b := pkt([]byte{109}, uint16(a2.NetCode))
 	if nox_common_gameFlags_check_40A5C0(0x8000000) {
 		b[2] |= 0x80
 	}
 	return netSend(a1, b, 1, true)
 }
 
-func nox_xxx_netSendUnMonitorCrea_4D92A0(a1 int32, a2 *uint32) int32 {
-	return netSend(a1, pkt([]byte{0xDC}, unitCode(unsafe.Pointer(a2))), 1, true)
+func nox_xxx_netSendUnMonitorCrea_4D92A0(a1 int32, a2 *nox_object_t) int32 {
+	return netSend(a1, pkt([]byte{0xDC}, unitCode(a2)), 1, true)
 }
 
-func nox_xxx_netReportStatsSpeed_4D9360(a1 int32, a2 *uint32, a3 int8, a4 int32) int32 {
-	return netSend(a1, pkt([]byte{104}, unitCode(unsafe.Pointer(a2)), uint32(a4), uint8(a3)), 1, false)
+func nox_xxx_netReportStatsSpeed_4D9360(a1 int32, a2 *nox_object_t, a3 int8, a4 int32) int32 {
+	return netSend(a1, pkt([]byte{104}, unitCode(a2), uint32(a4), uint8(a3)), 1, false)
 }
 
 // journalMsg is the journal message of the op, of the name (of up to 64 bytes, then zeros) and
@@ -61,8 +64,8 @@ func nox_xxx_netSendJournalRemove_4D94A0(a1 int32, a2 *int8) int32 {
 	return netSend(a1, journalMsg(2, unsafe.Pointer(a2), 0), 1, false)
 }
 
-func nox_xxx_netSendJournalUpdate_4D9500(a1, a2 int32) int32 {
-	j := (*nox_playerInfo_journal)(intPtr(a2))
+func nox_xxx_netSendJournalUpdate_4D9500(a1 int32, a2 *nox_playerInfo_journal) int32 {
+	j := a2
 	return netSend(a1, journalMsg(3, unsafe.Pointer(&j.entry[0]), uint16(j.field_3)), 1, false)
 }
 
@@ -82,24 +85,24 @@ func nox_xxx_netReportSpellStat_4D9630(a1, a2 int32, a3 int8) int32 {
 	return netSend(a1, pkt([]byte{0xDF}, uint32(a2), uint8(a3)), 1, false)
 }
 
-func nox_xxx_netSendSecondaryWeapon_4D9670(a1 int32, a2 *uint32, a3 int8) int32 {
-	return netSend(a1, pkt([]byte{0xE0}, unitCode(unsafe.Pointer(a2)), uint8(a3)), 0, true)
+func nox_xxx_netSendSecondaryWeapon_4D9670(a1 int32, a2 *nox_object_t, a3 int8) int32 {
+	return netSend(a1, pkt([]byte{0xE0}, unitCode(a2), uint8(a3)), 0, true)
 }
 
-func nox_xxx_netMsgLastQuiver_4D96B0(a1 int32, a2 *uint32) int32 {
-	return netSend(a1, pkt([]byte{0xE1}, unitCode(unsafe.Pointer(a2))), 0, true)
+func nox_xxx_netMsgLastQuiver_4D96B0(a1 int32, a2 *nox_object_t) int32 {
+	return netSend(a1, pkt([]byte{0xE1}, unitCode(a2)), 0, true)
 }
 
 func nox_xxx_netMsgInventoryLoaded_4D96E0(a1 int32) int32 {
 	return netSend(a1, []byte{113}, 0, true)
 }
 
-func nox_xxx_netFriendAddRemove_4D97A0(a1 int32, a2 *uint32, a3 int32) int32 {
+func nox_xxx_netFriendAddRemove_4D97A0(a1 int32, a2 *nox_object_t, a3 int32) int32 {
 	op := byte(52)
 	if a3 != 1 {
 		op = 53
 	}
-	return netSend(a1, pkt([]byte{op}, unitCode(unsafe.Pointer(a2))), 1, true)
+	return netSend(a1, pkt([]byte{op}, unitCode(a2)), 1, true)
 }
 
 func sub_4D97E0(a1 int32) int32 {
@@ -118,17 +121,16 @@ func sub_4D9D20(a1 int32, a2p *nox_object_t) int32 {
 	return netSend(a1, pkt([]byte{0xF0, 1}, uint16(AsObjectP(unsafe.Pointer(a2p)).NetCode)), 1, true)
 }
 
-func sub_4D9D60(a1, a2 int32) int32 {
-	p := intPtr(a2)
-	return netSend(a1, pkt([]byte{0xF0, 4, uint8(asPlayerUpdate(AsObjectP(p).UpdateData).Field80)}, uint16(AsObjectP(p).NetCode)), 1, false)
+func sub_4D9D60(a1 int32, a2 *server.Object) int32 {
+	return netSend(a1, pkt([]byte{0xF0, 4, uint8(asPlayerUpdate(a2.UpdateData).Field80)}, uint16(a2.NetCode)), 1, false)
 }
 
-func sub_4D9DF0(a1, a2 int32, a3 int8) int32 {
-	return netSend(a1, pkt([]byte{0xF0, 22, byte(a3)}, uint16(AsObjectP(intPtr(a2)).NetCode)), 1, false)
+func sub_4D9DF0(a1 int32, a2 *server.Object, a3 int8) int32 {
+	return netSend(a1, pkt([]byte{0xF0, 22, byte(a3)}, uint16(a2.NetCode)), 1, false)
 }
 
-func sub_4D9E30(a1, a2 int32, a3 int8) int32 {
-	return netSend(a1, pkt([]byte{0xF0, 23, byte(a3)}, uint16(AsObjectP(intPtr(a2)).NetCode)), 1, false)
+func sub_4D9E30(a1 int32, a2 *server.Object, a3 int8) int32 {
+	return netSend(a1, pkt([]byte{0xF0, 23, byte(a3)}, uint16(a2.NetCode)), 1, false)
 }
 
 func nox_xxx_netGauntlet_4D9E70(a1 int32) int32 {

@@ -171,9 +171,9 @@ func TestPoisonsPickupsBatch176(t *testing.T) {
 				a2 := int32(int8(a1[540])) + int32([]int{0, -1, 1, -2, 2}[r.IntN(5)])
 				a2 = []int32{a2, int32(a1[540]), int32(a1[540]) - 1, int32(a1[540]) + 1, 0, 1, -1, -0x80, -0x81,
 					0x100, 0x101, int32(r.Uint32())}[r.IntN(12)]
-				ctest_nox_xxx_updatePoison_4EE8F0(p1, a2)
+				ctest_nox_xxx_updatePoison_4EE8F0((*nox_object_t)(p1), a2)
 			} else {
-				ctest_nox_xxx_removePoison_4EE9D0(p1)
+				ctest_nox_xxx_removePoison_4EE9D0((*nox_object_t)(p1))
 			}
 			// (Of the flags of the players at 3680.)
 			var pls []uint32

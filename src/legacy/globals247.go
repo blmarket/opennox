@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/libs/object"
 
+	"github.com/opennox/opennox/v1/client/noxrender"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
@@ -104,7 +105,7 @@ func nox_xxx_getShopPic_4790F0(a1 int32) *int8 {
 	// The image of the picture of the shopkeeper of the type a1 (of the types of the shopkeepers,
 	// loaded once, of the flag at 1107040), of the default one for the other types, set to the
 	// window 3805 of the shop (at 60).
-	win := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1098576), 3805))
+	win := unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1098576)))), 3805))
 	if memmap.Uint32(0x5D4594, 1107040) == 0 {
 		for _, s := range shopkeepers247 {
 			spriteTypeAt(s.off, internCStr(s.name))
@@ -127,7 +128,7 @@ func nox_xxx_getShopPic_4790F0(a1 int32) *int8 {
 	return res
 }
 
-func nox_thing_blue_rain_draw(a1 int32, dr *nox_drawable) int32 {
+func nox_thing_blue_rain_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
 	// Spawns 2 sparks of the blue rain (of the type cached at 1313716) at 10 at most of the
 	// position of the drawable dr, of their positions (at 432, of 12 bits of fraction), of no
 	// direction (at 299) nor speed (at 440), of a time of the end (at 448, from the frame at
@@ -155,7 +156,7 @@ func nox_thing_blue_rain_draw(a1 int32, dr *nox_drawable) int32 {
 		AsDrawableP(q).UnionEffect().Field_111 = gameFrame()
 		AsDrawableP(q).ZVal2 = 0
 		AsDrawableP(q).VelZ = -5
-		AsDrawableP(q).ZVal = uint16(v6) - uint16(asViewportP(intPtr(a1)).World.Min.Y)
+		AsDrawableP(q).ZVal = uint16(v6) - uint16(a1.World.Min.Y)
 		nox_xxx_sprite_45A110_drawable(sp)
 	}
 	return 1

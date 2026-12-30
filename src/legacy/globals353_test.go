@@ -14,6 +14,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/binfile"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestSmallLegacyFiles353(t *testing.T) {
@@ -76,7 +77,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 	{
 		dst := newCmem(t, 0x45C)
 		f := openText("fireball\nBOGUS_SPELL\nMAGIC_MISSILE\nlesser_heal\nEND\n")
-		r := g353GenReadSpellSet(dst.ptr(0), f)
+		r := g353GenReadSpellSet((*mapgen.Theme)(dst.ptr(0)), (*FILE)(f))
 		closeFile(f)
 		cnt := dst.u32(1096)
 		rec32("spellset_basic", uint32(r), cnt)
@@ -89,7 +90,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		// EOF before END -> returns 0
 		dst2 := newCmem(t, 0x45C)
 		f2 := openText("fireball\n")
-		r2 := g353GenReadSpellSet(dst2.ptr(0), f2)
+		r2 := g353GenReadSpellSet((*mapgen.Theme)(dst2.ptr(0)), (*FILE)(f2))
 		closeFile(f2)
 		rec32("spellset_eof", uint32(r2), dst2.u32(1096), dst2.u32(548))
 		require.Equal(t, int32(0), r2)
@@ -102,7 +103,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		}
 		sb.WriteString("END\n")
 		f3 := openText(sb.String())
-		r3 := g353GenReadSpellSet(dst3.ptr(0), f3)
+		r3 := g353GenReadSpellSet((*mapgen.Theme)(dst3.ptr(0)), (*FILE)(f3))
 		closeFile(f3)
 		rec32("spellset_cap", uint32(r3), dst3.u32(1096), dst3.u32(548+4*136))
 		require.Equal(t, int32(1), r3)
@@ -175,7 +176,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 			END
 			END
 		`)
-		r := g353GenReadWeaponSet(dst.ptr(0), f)
+		r := g353GenReadWeaponSet((*mapgen.Theme)(dst.ptr(0)), (*FILE)(f))
 		closeFile(f)
 		require.Equal(t, int32(1), r)
 		require.Equal(t, uint32(0), g353GetTmplPtr())
@@ -183,7 +184,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		cnt := dst.u32(1104)
 		rec32("weaponset_ok", uint32(r), cnt)
 		hashItemSetList("weaponset", head, cnt)
-		g353FreeItemSetList(head)
+		g353FreeItemSetList((*nox_mapgen_itemSet_t)(head))
 
 		// Error cases for weapon set & sub_51F230
 		for _, tc := range []struct {
@@ -199,12 +200,12 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		} {
 			edst := newCmem(t, 0x45C)
 			ef := openText(tc.txt)
-			er := g353GenReadWeaponSet(edst.ptr(0), ef)
+			er := g353GenReadWeaponSet((*mapgen.Theme)(edst.ptr(0)), (*FILE)(ef))
 			closeFile(ef)
 			rec32("weaponset_err_"+tc.name, uint32(er), edst.u32(1104))
 			require.Equal(t, int32(0), er, tc.name)
 			if h := ldPtr(edst.ptr(0), 1100); h != nil {
-				g353FreeItemSetList(h)
+				g353FreeItemSetList((*nox_mapgen_itemSet_t)(h))
 			}
 		}
 
@@ -212,7 +213,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		g353SetTmplPtr(0)
 		item := newCmem(t, 156)
 		sf := openText("EFFECTIVENESS\nE1\nEND\nQUALITY\nE2\nEND\nEND\n")
-		sr := g353Sub51F230(item.ptr(0), sf)
+		sr := g353Sub51F230((*nox_mapgen_itemSet_t)(item.ptr(0)), (*FILE)(sf))
 		closeFile(sf)
 		rec32("sub51F230_direct", uint32(sr), item.u32(136), item.u32(140), item.u32(144), item.u32(148))
 		require.Equal(t, int32(1), sr)
@@ -256,7 +257,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 			END
 			END
 		`)
-		r := g353GenReadArmorSet(dst.ptr(0), f)
+		r := g353GenReadArmorSet((*mapgen.Theme)(dst.ptr(0)), (*FILE)(f))
 		closeFile(f)
 		require.Equal(t, int32(1), r)
 		require.Equal(t, uint32(0), g353GetTmplPtr())
@@ -264,7 +265,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		cnt := dst.u32(1112)
 		rec32("armorset_ok", uint32(r), cnt)
 		hashItemSetList("armorset", head, cnt)
-		g353FreeItemSetList(head)
+		g353FreeItemSetList((*nox_mapgen_itemSet_t)(head))
 
 		// Error cases
 		for _, tc := range []struct {
@@ -278,12 +279,12 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		} {
 			edst := newCmem(t, 0x45C)
 			ef := openText(tc.txt)
-			er := g353GenReadArmorSet(edst.ptr(0), ef)
+			er := g353GenReadArmorSet((*mapgen.Theme)(edst.ptr(0)), (*FILE)(ef))
 			closeFile(ef)
 			rec32("armorset_err_"+tc.name, uint32(er), edst.u32(1112))
 			require.Equal(t, int32(0), er, tc.name)
 			if h := ldPtr(edst.ptr(0), 1108); h != nil {
-				g353FreeItemSetList(h)
+				g353FreeItemSetList((*nox_mapgen_itemSet_t)(h))
 			}
 		}
 	}
@@ -299,7 +300,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 			LINKDATA NextLevelData
 			END
 		`)
-		r := g353GenReadExit(dst.ptr(0), f)
+		r := g353GenReadExit((*mapgen.Theme)(dst.ptr(0)), (*FILE)(f))
 		closeFile(f)
 		require.Equal(t, int32(1), r)
 		cnt := dst.u32(472)
@@ -315,7 +316,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		dstU := newCmem(t, 0x45C)
 		dstU.set32(216+60, 0x77)
 		fU := openText("OBJECT ExitU UNKNOWN_DIR\nEND\n")
-		rU := g353GenReadExit(dstU.ptr(0), fU)
+		rU := g353GenReadExit((*mapgen.Theme)(dstU.ptr(0)), (*FILE)(fU))
 		closeFile(fU)
 		require.Equal(t, int32(1), rU)
 		rec32("exit_unkdir", uint32(rU), dstU.u32(472), dstU.u32(216+60))
@@ -333,7 +334,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 		} {
 			edst := newCmem(t, 0x45C)
 			ef := openText(tc.txt)
-			er := g353GenReadExit(edst.ptr(0), ef)
+			er := g353GenReadExit((*mapgen.Theme)(edst.ptr(0)), (*FILE)(ef))
 			closeFile(ef)
 			rec32("exit_err_"+tc.name, uint32(er), edst.u32(472))
 			require.Equal(t, int32(0), er, tc.name)
@@ -344,21 +345,21 @@ func TestSmallLegacyFiles353(t *testing.T) {
 	{
 		decor := newCmem(t, 224)
 		f1 := openText("WallA FloorA\n")
-		wf1 := g353GenDecorReadWallFloor(decor.ptr(0), f1)
+		wf1 := g353GenDecorReadWallFloor((*nox_mapgen_decor_t)(decor.ptr(0)), (*FILE)(f1))
 		closeFile(f1)
 		require.NotNil(t, wf1)
 
 		f2 := openText("WallB FloorB\n")
-		wf2 := g353GenDecorReadWallFloor(decor.ptr(0), f2)
+		wf2 := g353GenDecorReadWallFloor((*nox_mapgen_decor_t)(decor.ptr(0)), (*FILE)(f2))
 		closeFile(f2)
 		require.NotNil(t, wf2)
 
 		// Add items to wf1 via sub_51FEC0
 		fi1 := openText("ItemWall1 ItemFloor1\n")
-		ri1 := g353Sub51FEC0(wf1, 0, fi1)
+		ri1 := g353Sub51FEC0((*nox_mapgen_wallFloor_t)(wf1), 0, (*FILE)(fi1))
 		closeFile(fi1)
 		fi2 := openText("ItemWall2 ItemFloor2\n")
-		ri2 := g353Sub51FEC0(wf1, 2, fi2)
+		ri2 := g353Sub51FEC0((*nox_mapgen_wallFloor_t)(wf1), 2, (*FILE)(fi2))
 		closeFile(fi2)
 		rec32("wf_items_ret", uint32(ri1), uint32(ri2), decor.u32(88))
 
@@ -380,13 +381,13 @@ func TestSmallLegacyFiles353(t *testing.T) {
 
 		// Error cases for WallFloor and sub_51FEC0
 		fe1 := openText("OnlyWall\n")
-		require.Nil(t, g353GenDecorReadWallFloor(decor.ptr(0), fe1))
+		require.Nil(t, g353GenDecorReadWallFloor((*nox_mapgen_decor_t)(decor.ptr(0)), (*FILE)(fe1)))
 		closeFile(fe1)
 		fe2 := openText("")
-		require.Nil(t, g353GenDecorReadWallFloor(decor.ptr(0), fe2))
+		require.Nil(t, g353GenDecorReadWallFloor((*nox_mapgen_decor_t)(decor.ptr(0)), (*FILE)(fe2)))
 		closeFile(fe2)
 		fe3 := openText("OnlyWall\n")
-		require.Equal(t, int32(0), g353Sub51FEC0(wf1, 1, fe3))
+		require.Equal(t, int32(0), g353Sub51FEC0((*nox_mapgen_wallFloor_t)(wf1), 1, (*FILE)(fe3)))
 		closeFile(fe3)
 	}
 
@@ -408,7 +409,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 			DECOR_SET 1 3 END
 			END
 		`, wfKw0, wfKw2))
-		rt := g353GenReadDecor(thm.ptr(0), ft)
+		rt := g353GenReadDecor((*mapgen.Theme)(thm.ptr(0)), (*FILE)(ft))
 		closeFile(ft)
 		require.Equal(t, int32(1), rt)
 
@@ -428,19 +429,19 @@ func TestSmallLegacyFiles353(t *testing.T) {
 			DECOR_SET 2 4 END
 			END
 		`, wfKw1))
-		rr := g353GenReadDecor(thm.ptr(0), fr)
+		rr := g353GenReadDecor((*mapgen.Theme)(thm.ptr(0)), (*FILE)(fr))
 		closeFile(fr)
 		require.Equal(t, int32(1), rr)
 
 		// Add a HALL decor with defaults
 		fh := openText("HALL MainHall\nEND\n")
-		rh := g353GenReadDecor(thm.ptr(0), fh)
+		rh := g353GenReadDecor((*mapgen.Theme)(thm.ptr(0)), (*FILE)(fh))
 		closeFile(fh)
 		require.Equal(t, int32(1), rh)
 
 		// Add a BACKDROP decor
 		fb := openText("BACKDROP MainBackdrop\nEND\n")
-		rb := g353GenReadDecor(thm.ptr(0), fb)
+		rb := g353GenReadDecor((*mapgen.Theme)(thm.ptr(0)), (*FILE)(fb))
 		closeFile(fb)
 		require.Equal(t, int32(1), rb)
 
@@ -511,7 +512,7 @@ func TestSmallLegacyFiles353(t *testing.T) {
 			{"bad_rsize", "ROOM SomeName\nROOM_SIZE_CONSTRAINT 4\n"},
 		} {
 			ef := openText(tc.txt)
-			er := g353GenReadDecor(thm.ptr(0), ef)
+			er := g353GenReadDecor((*mapgen.Theme)(thm.ptr(0)), (*FILE)(ef))
 			closeFile(ef)
 			rec32("decor_err_"+tc.name, uint32(er))
 			require.Equal(t, int32(0), er, tc.name)

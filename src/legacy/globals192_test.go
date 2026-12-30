@@ -103,7 +103,7 @@ func TestPlayerJoinChecks(t *testing.T) {
 		if len(pls) > 0 && r.IntN(8) != 0 {
 			pl = pls[r.IntN(len(pls))].ptr(0)
 		}
-		res = append(res, ctest_sub_40AA70(pl))
+		res = append(res, ctest_sub_40AA70((*nox_playerInfo)(pl)))
 	}
 	require.Equal(t, "9db6e467377d48a963dc42e332ab806ee9cdabe2", hashResults(res...))
 }

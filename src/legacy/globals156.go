@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of builtins of scripts (of the enemies of the player of the index 31, and the startup
@@ -34,8 +35,8 @@ func nox_script_StartupScreen_516600_A() {
 	}
 	sub_4277B0(u, 0xE)
 	a1 := int32(uintptr(unsafe.Pointer(u)))
-	for it := nox_xxx_inventoryGetFirst_4E7980(a1); it != 0; {
-		next := nox_xxx_inventoryGetNext_4E7990(it)
+	for it := nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(a1))); it != 0; {
+		next := nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(it)))
 		if uint8(AsObjectP(intPtr(it)).ObjClass)&0x40 != 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(it)))
 		}

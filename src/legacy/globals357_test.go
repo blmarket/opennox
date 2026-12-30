@@ -10,6 +10,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestMapGen357Books(t *testing.T) {
@@ -20,7 +21,9 @@ func TestMapGen357Books(t *testing.T) {
 	s.Types.Free()
 	defer s.Types.Free()
 	theme := newCmem(t, 1116)
-	book := func(name string) unsafe.Pointer { return g357Book(theme.ptr(0), newCstr(t, name).ptr(0)) }
+	book := func(name string) unsafe.Pointer {
+		return g357Book((*mapgen.Theme)(theme.ptr(0)), newCstr(t, name).ptr(0))
+	}
 	require.Nil(t, book("*"))
 	theme.set32(1096, 2)
 	theme.set32(548, 3)
@@ -54,7 +57,7 @@ func TestMapGen357Halls(t *testing.T) {
 	theme := newCmem(t, 12)
 	theme.set32(4, 9)
 	for _, tc := range []struct{ kind, width, w, h int }{{2, -1, 1, 9}, {3, 4, 4, 9}, {4, 0, 9, 1}, {5, 3, 9, 3}, {1, 3, 0, 0}} {
-		p := mapGen354Node(t, g357Hall(theme.ptr(0), tc.kind, tc.width))
+		p := mapGen354Node(t, g357Hall((*mapgen.Theme)(theme.ptr(0)), tc.kind, tc.width))
 		require.Equal(t, uint32(tc.kind), ldU32(p, 0))
 		require.Equal(t, uint32(tc.w), ldU32(p, 12))
 		require.Equal(t, uint32(tc.h), ldU32(p, 16))
@@ -70,7 +73,7 @@ func TestMapGen357Points(t *testing.T) {
 	add := func(x, y float32) int {
 		pt.set32(0, math.Float32bits(x))
 		pt.set32(4, math.Float32bits(y))
-		return g357Point(room.ptr(0), pt.ptr(0))
+		return g357Point((*nox_mapgen_room_t)(room.ptr(0)), pt.ptr(0))
 	}
 	require.Equal(t, 1, add(1, 2))
 	require.Equal(t, 2, add(1, 2.5))

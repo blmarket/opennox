@@ -14,8 +14,8 @@ func ctest_sub_416720() {
 	sub_416720()
 }
 
-func ctest_sub_4B94E0(a1 unsafe.Pointer) int32 {
-	return sub_4B94E0((*nox_drawable)(a1))
+func ctest_sub_4B94E0(a1 *nox_drawable) int32 {
+	return sub_4B94E0(a1)
 }
 
 func ctest_sub_43A920() int32 {

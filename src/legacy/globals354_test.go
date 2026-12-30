@@ -10,10 +10,12 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/platform"
+	"github.com/opennox/libs/types"
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/binfile"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 // The parser uses the global word buffer even when reading into struct fields.
@@ -72,7 +74,7 @@ func TestMapGen354DecorFields(t *testing.T) {
 	} {
 		d.set32(76, 33)
 		d.set32(80, 44)
-		require.Equal(t, tc.ok, g354RoomSize(p, input(tc.bounds)))
+		require.Equal(t, tc.ok, g354RoomSize((*nox_mapgen_decor_t)(p), (*FILE)(input(tc.bounds))))
 		require.Equal(t, uint32(tc.min), d.u32(76))
 		require.Equal(t, uint32(tc.max), d.u32(80))
 	}
@@ -131,7 +133,7 @@ func TestMapGen354Contents(t *testing.T) {
 		{"101 OR * END", []int{101, 0}}, {"50 OR 20 END", []int{50, 20}},
 		{"* OR 30 OR * OR 11 END", []int{30, 30, 30, 11}},
 	} {
-		a := g354Contains(input(tc.spec))
+		a := g354Contains((*FILE)(input(tc.spec)))
 		for _, chance := range tc.chances {
 			mapGen354Node(t, a)
 			require.Equal(t, chance, int(ldU32(a, 0)), tc.spec)
@@ -147,7 +149,7 @@ func TestMapGen354Contents(t *testing.T) {
 		for i := 0; i < n; i++ {
 			fmt.Fprintf(&b, "%s Name%d ", kinds[i%6], i)
 		}
-		a := mapGen354Node(t, g354Contains(input(b.String()+"END")))
+		a := mapGen354Node(t, g354Contains((*FILE)(input(b.String()+"END"))))
 		require.Equal(t, min(n, 31), int(ldU32(a, 2052)))
 		for i := 0; i < min(n, 32); i++ {
 			j := i
@@ -159,14 +161,14 @@ func TestMapGen354Contents(t *testing.T) {
 		}
 	}
 	for _, bad := range []string{"20 UNKNOWN", "20 OR 50 UNKNOWN"} {
-		require.Nil(t, g354Contains(input(bad)))
+		require.Nil(t, g354Contains((*FILE)(input(bad))))
 	}
 	for _, bad := range []string{"", "Missing", "Missing OTHER", "Missing CONTAINS 50 UNKNOWN"} {
-		require.Nil(t, g354Foreach(input(bad)))
+		require.Nil(t, g354Foreach((*FILE)(input(bad))))
 	}
 	d := newCmem(t, 224)
 	spec := fmt.Sprintf("1 4 %s Box DENSITY 0.5 2 7 CONTAINS 90 %s Loot END %s Pack 2 3 FOREACH Missing CONTAINS 11 END FOREACH Other CONTAINS 22 END %s %s A %s B %s C END", kinds[0], kinds[5], kinds[1], kinds[2], kinds[3], kinds[4], kinds[5])
-	require.Equal(t, 1, g354DecorSet(d.ptr(0), input(spec)))
+	require.Equal(t, 1, g354DecorSet((*nox_mapgen_decor_t)(d.ptr(0)), (*FILE)(input(spec))))
 	set := mapGen354Node(t, ldPtr(d.ptr(0), 92))
 	require.Equal(t, uint32(6), ldU32(set, 12))
 	item := ldPtr(set, 8)
@@ -202,13 +204,13 @@ func TestMapGen354Prefab(t *testing.T) {
 	theme := newCmem(t, 0x45c)
 	p := theme.ptr(0)
 	for _, bad := range []string{"", "AREAMAP", "FOREACH Missing", "MUST_OCCUR", "MUST_OCCUR AREAMAP"} {
-		require.Zero(t, g354Prefab(p, input(bad)), bad)
+		require.Zero(t, g354Prefab((*mapgen.Theme)(p), (*FILE)(input(bad))), bad)
 		require.Zero(t, theme.u32(84))
 	}
-	base := mapGen354Node(t, g354AreaMap(p, input("Base")))
+	base := mapGen354Node(t, g354AreaMap((*mapgen.Theme)(p), (*FILE)(input("Base"))))
 	require.Equal(t, "Base", g352GoStr(base))
-	require.Nil(t, g354AreaMap(p, input("")))
-	require.Equal(t, 1, g354Prefab(p, input("ignored MUST_OCCUR MUST_OCCUR AREAMAP First FOREACH X CONTAINS 5 END FOREACH Y CONTAINS 6 END areamap Second END")))
+	require.Nil(t, g354AreaMap((*mapgen.Theme)(p), (*FILE)(input(""))))
+	require.Equal(t, 1, g354Prefab((*mapgen.Theme)(p), (*FILE)(input("ignored MUST_OCCUR MUST_OCCUR AREAMAP First FOREACH X CONTAINS 5 END FOREACH Y CONTAINS 6 END areamap Second END"))))
 	require.Equal(t, uint32(3), theme.u32(84))
 	second := mapGen354Node(t, ldPtr(p, 80))
 	require.Equal(t, "Second", g352GoStr(second))
@@ -227,7 +229,7 @@ func TestMapGen354Prefab(t *testing.T) {
 	}
 	require.Nil(t, each)
 	// A failed FOREACH leaves the preceding AREAMAP linked.
-	require.Zero(t, g354Prefab(p, input("AREAMAP Last FOREACH X INVALID")))
+	require.Zero(t, g354Prefab((*mapgen.Theme)(p), (*FILE)(input("AREAMAP Last FOREACH X INVALID"))))
 	last := mapGen354Node(t, ldPtr(p, 80))
 	require.Equal(t, "Last", g352GoStr(last))
 	require.True(t, ldPtr(last, 156) == second)
@@ -268,14 +270,14 @@ func TestMapGen354Copy(t *testing.T) {
 		if tc.fallback {
 			theme.set32(88+tc.kind*32, 0)
 		}
-		require.Zero(t, g354Copy(theme.ptr(0), dst.ptr(0), input("")))
-		require.Zero(t, g354Copy(theme.ptr(0), dst.ptr(0), input("origin")))
+		require.Zero(t, g354Copy((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_decor_t)(dst.ptr(0)), (*FILE)(input(""))))
+		require.Zero(t, g354Copy((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_decor_t)(dst.ptr(0)), (*FILE)(input("origin"))))
 		oldWall, oldSet := newCmem(t, 128), newCmem(t, 24)
 		dst.setPtr(84, oldWall)
 		dst.set32(88, 1)
 		dst.setPtr(92, oldSet)
 		dst.set32(96, 1)
-		require.Equal(t, 1, g354Copy(theme.ptr(0), dst.ptr(0), input("Origin")))
+		require.Equal(t, 1, g354Copy((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_decor_t)(dst.ptr(0)), (*FILE)(input("Origin"))))
 		require.Equal(t, uint32(3), dst.u32(88))
 		require.Equal(t, uint32(3), dst.u32(96))
 		src := ldPtr(ldPtr(theme.ptr(0), 88+32*tc.source), 220)
@@ -323,14 +325,14 @@ func TestMapGen354Grid(t *testing.T) {
 		require.Equal(t, math.Float32bits(float32(float64(h)*32.526913)), ldU32(p, 32))
 		pos.set32(0, math.Float32bits(float32(float64(x)*32.526913)))
 		pos.set32(4, math.Float32bits(float32(float64(y)*32.526913)))
-		ctest_nox_xxx_mapGenSetRoomPos_521880(p, pos.ptr(0))
+		ctest_nox_xxx_mapGenSetRoomPos_521880((*nox_mapgen_room_t)(p), (*float2)(pos.ptr(0)))
 		return p
 	}
 	// Compare every cell, including the unoccupied border and clipped edges.
 	for _, r := range [][4]int{{-1, -2, 2, 4}, {-6, -5, 3, 2}, {3, 4, 5, 3}, {5, 5, 2, 2}, {0, 0, 0, 3}, {1, 2, 2, 0}} {
 		x, y, w, h := r[0], r[1], r[2], r[3]
 		p := room(x, y, w, h)
-		require.Equal(t, h, g354Mark(p))
+		require.Equal(t, h, g354Mark((*nox_mapgen_room_t)(p)))
 		for i := -4; i <= 4; i++ {
 			for j := -4; j <= 4; j++ {
 				var want unsafe.Pointer
@@ -340,60 +342,60 @@ func TestMapGen354Grid(t *testing.T) {
 				require.True(t, ldPtr(cells.ptr(0), 20*((i+4)*side+j+4)+16) == want, "room %v, cell (%d,%d)", r, i, j)
 			}
 		}
-		require.Equal(t, h, g354Clear(p))
+		require.Equal(t, h, g354Clear((*nox_mapgen_room_t)(p)))
 		require.Equal(t, make([]byte, len(cells)), []byte(cells))
-		require.Nil(t, g354Find(p))
+		require.Nil(t, g354Find((*nox_mapgen_room_t)(p)))
 	}
 	// A nonzero unsigned width enters the loop once even if signed width is negative.
 	narrow := room(0, 0, -1, 2)
-	require.Equal(t, 2, g354Mark(narrow))
-	require.True(t, g354Find(room(0, 1, 1, 1)) == narrow)
-	require.Nil(t, g354Find(room(1, 0, 1, 2)))
-	require.Equal(t, 2, g354Clear(narrow))
-	require.Nil(t, g354Find(narrow))
+	require.Equal(t, 2, g354Mark((*nox_mapgen_room_t)(narrow)))
+	require.True(t, g354Find((*nox_mapgen_room_t)(room(0, 1, 1, 1))) == narrow)
+	require.Nil(t, g354Find((*nox_mapgen_room_t)(room(1, 0, 1, 2))))
+	require.Equal(t, 2, g354Clear((*nox_mapgen_room_t)(narrow)))
+	require.Nil(t, g354Find((*nox_mapgen_room_t)(narrow)))
 	theme := newCmem(t, 0x45c)
 	theme.set32(64, math.Float32bits(100))
 	for _, tc := range []struct{ x, y, w, h, ok int }{
 		{-3, -3, 7, 7, 1}, {-4, 0, 1, 1, 0}, {0, -4, 1, 1, 0}, {0, 0, 5, 1, 0}, {0, 0, 1, 5, 0}, {6, 6, 0, 2, 1}, {6, 6, 2, 0, 1},
 	} {
 		p := room(tc.x, tc.y, tc.w, tc.h)
-		require.Equal(t, tc.ok, g354InBounds(theme.ptr(0), p))
-		require.Equal(t, tc.ok, g354Available(theme.ptr(0), p))
+		require.Equal(t, tc.ok, g354InBounds((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(p)))
+		require.Equal(t, tc.ok, g354Available((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(p)))
 	}
 	a, b, c := room(2, -2, 1, 2), room(-2, 0, 2, 1), room(0, 2, 1, 1)
-	require.Equal(t, 2, g354Add(a))
-	require.Equal(t, 1, g354Add(b))
-	require.Equal(t, 1, g354Add(c))
+	require.Equal(t, 2, g354Add((*nox_mapgen_room_t)(a)))
+	require.Equal(t, 1, g354Add((*nox_mapgen_room_t)(b)))
+	require.Equal(t, 1, g354Add((*nox_mapgen_room_t)(c)))
 	require.True(t, ldPtr(head.ptr(0), 0) == c && ldPtr(c, 56) == b && ldPtr(b, 56) == a)
 	require.True(t, ldPtr(a, 60) == b && ldPtr(b, 60) == c && ldPtr(c, 60) == nil)
 	probe := room(-2, -2, 5, 5)
-	require.True(t, g354Find(probe) == a, "scan rows before columns")
-	require.Zero(t, g354Available(theme.ptr(0), probe))
-	require.Equal(t, 1, g354Remove(b))
+	require.True(t, g354Find((*nox_mapgen_room_t)(probe)) == a, "scan rows before columns")
+	require.Zero(t, g354Available((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(probe)))
+	require.Equal(t, 1, g354Remove((*nox_mapgen_room_t)(b)))
 	require.True(t, ldPtr(c, 56) == a && ldPtr(a, 60) == c)
-	require.Nil(t, g354Find(b))
-	require.Equal(t, 1, g354Remove(c))
+	require.Nil(t, g354Find((*nox_mapgen_room_t)(b)))
+	require.Equal(t, 1, g354Remove((*nox_mapgen_room_t)(c)))
 	require.True(t, ldPtr(head.ptr(0), 0) == a && ldPtr(a, 60) == nil)
-	require.Equal(t, 2, g354Remove(a))
+	require.Equal(t, 2, g354Remove((*nox_mapgen_room_t)(a)))
 	require.Zero(t, head.u32(0))
-	require.Equal(t, 1, g354Available(theme.ptr(0), probe))
+	require.Equal(t, 1, g354Available((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(probe)))
 
 	block := room(-1, -1, 3, 3)
-	g354Mark(block)
+	g354Mark((*nox_mapgen_room_t)(block))
 	for _, tc := range [][4]int{{0, 1, 0, 2}, {0, -1, 0, -2}, {1, 0, 2, 0}, {-1, 0, -2, 0}, {0, 0, 0, 2}} {
 		p := room(tc[0], tc[1], 1, 1)
-		require.Equal(t, 1, g354Separate(p, block))
+		require.Equal(t, 1, g354Separate((*nox_mapgen_room_t)(p), (*nox_mapgen_room_t)(block)))
 		require.Equal(t, tc[2], int(ldU32(p, 4)))
 		require.Equal(t, tc[3], int(ldU32(p, 8)))
-		require.Nil(t, g354Find(p))
+		require.Nil(t, g354Find((*nox_mapgen_room_t)(p)))
 	}
 	// The two barriers push a trapped room back and forth for 25 attempts.
-	g354Clear(block)
+	g354Clear((*nox_mapgen_room_t)(block))
 	upper, lower := room(0, -1, 1, 2), room(0, 1, 1, 2)
-	g354Mark(upper)
-	g354Mark(lower)
+	g354Mark((*nox_mapgen_room_t)(upper))
+	g354Mark((*nox_mapgen_room_t)(lower))
 	trapped := room(0, 0, 1, 1)
-	require.Zero(t, g354Separate(trapped, upper))
+	require.Zero(t, g354Separate((*nox_mapgen_room_t)(trapped), (*nox_mapgen_room_t)(upper)))
 	require.Equal(t, uint32(1), ldU32(trapped, 8))
 }
 
@@ -405,14 +407,14 @@ func TestMapGen354Objects(t *testing.T) {
 		pt.set32(4, math.Float32bits(y))
 		return pt.ptr(0)
 	}
-	require.Zero(t, g354Inside(p, point(0, 0)))
+	require.Zero(t, g354Inside((*nox_mapgen_room_t)(p), point(0, 0)))
 	query := newCmem(t, 28)
-	require.Zero(t, g354Overlap(p, query.ptr(0)))
-	box := mapGen354Node(t, g354AddObject(p, point(-2, 3), 8, 7))
+	require.Zero(t, g354Overlap((*nox_mapgen_room_t)(p), (*nox_mapgen_roomObj_t)(query.ptr(0))))
+	box := mapGen354Node(t, g354AddObject((*nox_mapgen_room_t)(p), (*float2)(point(-2, 3)), 8, 7))
 	require.Equal(t, math.Float32bits(6), ldU32(box, 12))
 	require.Equal(t, math.Float32bits(10), ldU32(box, 16))
-	require.Zero(t, g354Overlap(p, box))
-	other := mapGen354Node(t, g354AddObject(p, point(20, 20), 2, 2))
+	require.Zero(t, g354Overlap((*nox_mapgen_room_t)(p), (*nox_mapgen_roomObj_t)(box)))
+	other := mapGen354Node(t, g354AddObject((*nox_mapgen_room_t)(p), (*float2)(point(20, 20)), 2, 2))
 	require.True(t, ldPtr(p, 368) == other && ldPtr(other, 24) == box)
 	for _, tc := range []struct {
 		x, y   float32
@@ -421,7 +423,7 @@ func TestMapGen354Objects(t *testing.T) {
 		{-2, 3, 1}, {6, 10, 1}, {-2, 10, 1}, {6, 3, 1}, {2, 5, 1}, {21, 21, 1},
 		{-2.01, 3, 0}, {6.01, 10, 0}, {2, 2.99, 0}, {2, 10.01, 0}, {15, 15, 0},
 	} {
-		require.Equal(t, tc.inside, g354Inside(p, point(tc.x, tc.y)))
+		require.Equal(t, tc.inside, g354Inside((*nox_mapgen_room_t)(p), point(tc.x, tc.y)))
 	}
 	// A one-unit overlap still clears the half-unit inset on each side.
 	for _, tc := range []struct {
@@ -438,7 +440,7 @@ func TestMapGen354Objects(t *testing.T) {
 		if tc.hit {
 			want = int(uintptr(box))
 		}
-		require.Equal(t, want, g354Overlap(p, query.ptr(0)), "%v", tc)
+		require.Equal(t, want, g354Overlap((*nox_mapgen_room_t)(p), (*nox_mapgen_roomObj_t)(query.ptr(0))), "%v", tc)
 	}
 }
 
@@ -452,7 +454,7 @@ func TestMapGen354Placement(t *testing.T) {
 		theme.set32(32, uint32(tc.size))
 		theme.set32(56, uint32(tc.flag))
 		calls = 0
-		p := mapGen354Node(t, g354Prepare(theme.ptr(0)))
+		p := mapGen354Node(t, g354Prepare((*mapgen.Theme)(theme.ptr(0))))
 		require.Equal(t, uint32(tc.want), ldU32(p, 12))
 		require.Equal(t, uint32(tc.want), ldU32(p, 16))
 		require.Equal(t, 2+tc.flag, calls)
@@ -465,13 +467,13 @@ func TestMapGen354Placement(t *testing.T) {
 	}
 	p := room.ptr(0)
 	calls = 0
-	require.Equal(t, 1, g354Sample(p, 0, pt.ptr(0)))
+	require.Equal(t, 1, g354Sample((*nox_mapgen_room_t)(p), 0, (*types.Pointf)(pt.ptr(0))))
 	require.Equal(t, 2, calls)
 	require.Equal(t, math.Float32bits(4), pt.u32(0))
 	require.Equal(t, math.Float32bits(5), pt.u32(4))
-	mapGen354Node(t, g354AddObject(p, room.ptr(36), 16, 22))
+	mapGen354Node(t, g354AddObject((*nox_mapgen_room_t)(p), (*float2)(room.ptr(36)), 16, 22))
 	calls = 0
-	require.Zero(t, g354Sample(p, 1, pt.ptr(0)))
+	require.Zero(t, g354Sample((*nox_mapgen_room_t)(p), 1, (*types.Pointf)(pt.ptr(0))))
 	require.Equal(t, 20, calls)
 	// The fully occupied room forces every placement to exhaust its ten tries.
 	item := newCmem(t, 100)
@@ -484,13 +486,13 @@ func TestMapGen354Placement(t *testing.T) {
 	}{{0, 2}, {0.24, 4}, {1, 6}} {
 		calls = 0
 		item.set32(76, math.Float32bits(tc.density))
-		require.Zero(t, g354Place(theme.ptr(0), p, item.ptr(0)))
+		require.Zero(t, g354Place((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(p), (*nox_mapgen_decorItem_t)(item.ptr(0))))
 		require.Equal(t, 20*tc.count, calls)
 	}
 	for _, kind := range []uint32{3, 4, 5} {
 		calls = 0
 		item.set32(0, kind)
-		require.Zero(t, g354Place(theme.ptr(0), p, item.ptr(0)))
+		require.Zero(t, g354Place((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(p), (*nox_mapgen_decorItem_t)(item.ptr(0))))
 		require.Equal(t, 20, calls)
 	}
 }
@@ -531,7 +533,7 @@ func TestMapGen354DecorOrder(t *testing.T) {
 			copy(order[at+1:], order[at:])
 			order[at] = i
 		}
-		g354Populate(theme.ptr(0), room.ptr(0))
+		g354Populate((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(room.ptr(0)))
 		// One count draw, six insertion draws and one per item (capped at four).
 		require.Equal(t, 11, calls)
 		for j, index := range order {
@@ -553,7 +555,7 @@ func TestMapGen354MalformedDecorSet(t *testing.T) {
 	d := newCmem(t, 224)
 	object := g352GoStr(*memmap.PtrPtr(0x587000, 253216))
 	for _, spec := range []string{"UNKNOWN", "FOREACH X", "CONTAINS 1 END", object + " Box 1", object + " Box DENSITY 0.5 *", object + " Box 1 2 FOREACH X", object + " Box 1 2 CONTAINS 50 INVALID"} {
-		require.Zero(t, g354DecorSet(d.ptr(0), input("1 3 "+spec)), spec)
+		require.Zero(t, g354DecorSet((*nox_mapgen_decor_t)(d.ptr(0)), (*FILE)(input("1 3 "+spec))), spec)
 		require.Zero(t, d.u32(92))
 		require.Zero(t, d.u32(96))
 	}

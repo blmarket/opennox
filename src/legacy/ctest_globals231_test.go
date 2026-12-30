@@ -6,15 +6,15 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_mapGenFreeStr_51F1F0(a1 unsafe.Pointer) {
-	nox_xxx_mapGenFreeStr_51F1F0((*nox_mapgen_itemSet_t)(a1))
+func ctest_nox_xxx_mapGenFreeStr_51F1F0(a1 *nox_mapgen_itemSet_t) {
+	nox_xxx_mapGenFreeStr_51F1F0(a1)
 }
 
-func ctest_sub_4BD3C0(a1 unsafe.Pointer) {
-	sub_4BD3C0((*nox_audio_sample_cache_t)(a1))
+func ctest_sub_4BD3C0(a1 *nox_audio_sample_cache_t) {
+	sub_4BD3C0(a1)
 }
 
-func ctest_nox_xxx_draw_44C780(a1 int32) {
+func ctest_nox_xxx_draw_44C780(a1 *drawImageTable) {
 	nox_xxx_draw_44C780(a1)
 }
 

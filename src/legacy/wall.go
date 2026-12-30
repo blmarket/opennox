@@ -123,17 +123,17 @@ func sub_5000B0(a1 *nox_object_t) int {
 	return Sub_5000B0(asObjectS(a1))
 }
 
-func nox_xxx_mapDamageToWalls_534FC0(a1 *int4, a2 unsafe.Pointer, a3 float32, a4, a5 int, a6 unsafe.Pointer) bool {
+func nox_xxx_mapDamageToWalls_534FC0(a1 *int4, a2 *types.Pointf, a3 float32, a4, a5 int, a6 *server.Object) bool {
 	rect := image.Rect(int(a1.field_0), int(a1.field_4), int(a1.field_8), int(a1.field_C))
-	return bool(GetServer().Nox_xxx_mapDamageToWalls_534FC0(rect, *(*types.Pointf)(a2), float32(a3), a4, object.DamageType(a5), AsObjectP(a6)))
+	return bool(GetServer().Nox_xxx_mapDamageToWalls_534FC0(rect, *a2, float32(a3), a4, object.DamageType(a5), a6))
 }
 
 func nox_xxx_damageToMap_534BC0(a1, a2, a3, a4 int, a5 *nox_object_t) int {
 	return GetServer().Nox_xxx_damageToMap_534BC0(a1, a2, a3, object.DamageType(a4), asObjectS(a5))
 }
 
-func nox_xxx_wallBreackableListAdd_410840(a1 unsafe.Pointer) {
-	GetServer().S().Walls.AddBreakable(asWallP(a1))
+func nox_xxx_wallBreackableListAdd_410840(a1 *server.Wall) {
+	GetServer().S().Walls.AddBreakable(a1)
 }
 
 func nox_xxx_wall_4DF1E0(a1 int) {

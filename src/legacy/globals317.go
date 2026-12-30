@@ -18,7 +18,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *float2, a2p *nox_object_t) {
 	}
 	a2 := asObjectS(a2p)
 	v16 := int32(0)
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&a2.TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(&a2.TeamVal) != 0 {
 		v16 = int32(a2.TeamVal.ID)
 		nox_xxx_getTeamByID_418AB0(int(v16))
 	}
@@ -33,7 +33,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *float2, a2p *nox_object_t) {
 	for v6 != nil {
 		if uint32(asObjectS(v6).TypeInd) == uint32(dword_5d4594_1568868) {
 			v5 = v6
-			if sub_4F7CE0(int32(uintptr(unsafe.Pointer(v6))), v16) != 0 {
+			if sub_4F7CE0((*server.Object)(unsafe.Pointer(v6)), v16) != 0 {
 				v4++
 			}
 		}
@@ -52,7 +52,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *float2, a2p *nox_object_t) {
 	var best *nox_object_t
 	v8 := true
 	for v9 := nox_server_getFirstObject_4DA790(); v9 != nil; v9 = nox_server_getNextObject_4DA7A0(v9) {
-		if uint32(asObjectS(v9).TypeInd) == uint32(dword_5d4594_1568868) && sub_4F7CE0(int32(uintptr(unsafe.Pointer(v9))), v16) != 0 {
+		if uint32(asObjectS(v9).TypeInd) == uint32(dword_5d4594_1568868) && sub_4F7CE0((*server.Object)(unsafe.Pointer(v9)), v16) != 0 {
 			v15 := float32(10000000.0)
 			for i := nox_xxx_getFirstPlayerUnit_4DA7C0(); i != nil; i = nox_xxx_getNextPlayerUnit_4DA7F0(i) {
 				if i != a2p && nox_xxx_unitIsEnemyTo_5330C0(a2p, i) != 0 {
@@ -74,7 +74,7 @@ func nox_xxx_mapFindPlayerStart_4F7AB0(a1 *float2, a2p *nox_object_t) {
 	if v8 || best == nil {
 		v14 := nox_common_randomInt_415FA0(0, int(v4-1))
 		for best = nox_server_getFirstObject_4DA790(); best != nil; best = nox_server_getNextObject_4DA7A0(best) {
-			if uint32(asObjectS(best).TypeInd) == uint32(dword_5d4594_1568868) && sub_4F7CE0(int32(uintptr(unsafe.Pointer(best))), v16) != 0 {
+			if uint32(asObjectS(best).TypeInd) == uint32(dword_5d4594_1568868) && sub_4F7CE0((*server.Object)(unsafe.Pointer(best)), v16) != 0 {
 				if v14 == 0 {
 					break
 				}
@@ -120,7 +120,7 @@ func nox_xxx_playerRespawn_4F7EF0(a1p *nox_object_t) int16 {
 	v9.field_0 = float32(p.PosVec.X)
 	v9.field_4 = float32(p.PosVec.Y)
 	if nox_common_gameFlags_check_40A5C0(4096) && v3.Field77 != nil {
-		sub_4F80C0(int32(uintptr(v3.Field77)), &v9)
+		sub_4F80C0((*server.Object)(v3.Field77), &v9)
 	} else {
 		nox_xxx_mapFindPlayerStart_4F7AB0(&v9, a1p)
 	}
@@ -139,8 +139,8 @@ func nox_xxx_playerRespawn_4F7EF0(a1p *nox_object_t) int16 {
 	return 0
 }
 
-func sub_4F80C0(a1 int32, a3 *float2) int32 {
-	src := (*float2)(unsafe.Pointer(&AsObjectP(intPtr(a1)).PosVec))
+func sub_4F80C0(a1 *server.Object, a3 *float2) int32 {
+	src := (*float2)(unsafe.Pointer(&a1.PosVec))
 	*a3 = *src
 	var res int32
 	for v2 := 32; v2 != 0; v2-- {

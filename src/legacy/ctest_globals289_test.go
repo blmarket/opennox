@@ -1,8 +1,12 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
-func ctest289SpritePickup(a1, a2 int, a3 unsafe.Pointer) int {
+func ctest289SpritePickup(a1, a2 int, a3 *server.ModifierInitData) int {
 	return int(nox_xxx_spritePickup_461660(int32(a1), int32(a2), a3))
 }
 func ctest289Sub461A80(a1 int) { sub_461A80(int32(a1)) }
@@ -14,8 +18,8 @@ func ctest289Sub4627F0(a1 *uint32) int {
 func ctest289MakePlayerStatsDlg(a1 *int32) {
 	nox_client_makePlayerStatsDlg_463880((*int32)(unsafe.Pointer(a1)))
 }
-func ctest289Sub4649B0(a1, a2, a3 int) int {
-	return int(sub_4649B0(int32(a1), int32(a2), int32(a3)))
+func ctest289Sub4649B0(a1 *client.Drawable, a2 int, a3 int) int {
+	return int(sub_4649B0(a1, int32(a2), int32(a3)))
 }
 func ctest289Sub464BD0(a1, a2 int, a3 uint32) int {
 	return int(sub_464BD0(int32(a1), int32(a2), uint32(a3)))
@@ -23,8 +27,8 @@ func ctest289Sub464BD0(a1, a2 int, a3 uint32) int {
 func ctest289CliInventorySpriteUpd() { nox_xxx_cliInventorySpriteUpd_465A30() }
 func ctest289Sub466160() int         { return int(sub_466160()) }
 func ctest289Sub4661D0() int         { return int(sub_4661D0()) }
-func ctest289Sub466660(a1 int, pt *int32) *uint16 {
-	return (*uint16)(unsafe.Pointer(sub_466660(int32(a1), (*int2)(unsafe.Pointer(pt)))))
+func ctest289Sub466660(a1 int, pt *int2) *uint16 {
+	return (*uint16)(unsafe.Pointer(sub_466660(int32(a1), pt)))
 }
 func ctest289OnHoverSub(a1, a2 int, a3 uint32) int {
 	return int(nox_xxx_inventroryOnHovewerSub_4667E0(int32(a1), int32(a2), uint32(a3)))

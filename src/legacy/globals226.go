@@ -17,7 +17,7 @@ import (
 func sub_431290() {
 	// Stops all the voices of the channel of the dialogs (at 805984), of one.
 	if dword_5d4594_805984 != nil {
-		sub_487970(int32(uintptr(dword_5d4594_805984)), -1)
+		sub_487970((*nox_audio_channel_t)(dword_5d4594_805984), -1)
 	}
 }
 
@@ -65,7 +65,7 @@ func sub_4872C0(lpMem *nox_audio_channel_t) {
 	// (at 32 of the one at 12) of its driver (at 20) of it, then clears its slot of the driver (of
 	// its index at 24, signed; of the driver and the index read again), and uncounts it of the
 	// driver (at 16, read again; of 0 at least, signed).
-	sub_487910(int32(uintptr(unsafe.Pointer(lpMem))), -1)
+	sub_487910(lpMem, -1)
 	ccall.CallVoidPtr((*audioDriverVtable)(lpMem.field_20.field_12).Free, unsafe.Pointer(lpMem))
 
 	// (As a word: signed index can point outside channels[] into non-pointer fields.)

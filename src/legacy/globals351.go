@@ -70,7 +70,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 int32) int32 {
 		if (uint32(v9obj.ObjClass) & 1) != 0 {
 			v16 := (*float2)(unsafe.Pointer(&target.PosVec))
 			if (nox_server_testTwoPointsAndDirection_4E6E50(v16, int32(int16(target.Direction1)), (*float2)(unsafe.Pointer(&v9obj.PosVec))) & 1) != 0 {
-				nox_xxx_projectileReflect_4E0A70(v9, a1)
+				nox_xxx_projectileReflect_4E0A70(v9, (*server.Object)(intPtr(a1)))
 				if (uint32(v9obj.ObjSubClass) & 0x40) == 0 {
 					nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v9p))
 					nox_xxx_unitSetOwner_4EC290((*nox_object_t)(v5), (*nox_object_t)(v9p))
@@ -156,7 +156,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 int32) int32 {
 				state88 = byte(math.Float32bits(md.Path[9].Y))
 			}
 			doShieldBlock := false
-			if ((c1 && ud.State == 16) || (!c1 && nox_xxx_mobActionGet_50A020(a1) == 21)) && (armorFlags&0x3000000) != 0 {
+			if ((c1 && ud.State == 16) || (!c1 && nox_xxx_mobActionGet_50A020((*server.Object)(intPtr(a1))) == 21)) && (armorFlags&0x3000000) != 0 {
 				doShieldBlock = true
 			} else {
 				if (weaponFlags2 & 0x400) != 0 {
@@ -166,11 +166,11 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 int32) int32 {
 							v28 := ud.State
 							canParry = v28 == 13 || v28 == 18 || v28 == 19 || v28 == 20
 						} else {
-							canParry = sub_534340(a1) != 0
+							canParry = sub_534340((*server.Object)(intPtr(a1))) != 0
 						}
 						if canParry {
 							if (uint32(v9obj.ObjClass) & 1) != 0 {
-								nox_xxx_projectileReflect_4E0A70(v9, a1)
+								nox_xxx_projectileReflect_4E0A70(v9, (*server.Object)(intPtr(a1)))
 								if (uint32(v9obj.ObjClass)&1) != 0 && (uint32(v9obj.ObjSubClass)&2) == 0 {
 									nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v9p))
 									nox_xxx_unitSetOwner_4EC290((*nox_object_t)(v5), (*nox_object_t)(v9p))
@@ -200,7 +200,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 int32) int32 {
 						v31 := ud.State
 						canParry = v31 == 13 || v31 == 18 || v31 == 19 || v31 == 20 || (v31 == 0 && (uint32(gameex_flags)&0x4) != 0)
 					} else {
-						canParry = sub_534340(a1) != 0
+						canParry = sub_534340((*server.Object)(intPtr(a1))) != 0
 					}
 					if canParry {
 						nox_xxx_aud_501960(894, (*nox_object_t)(v5), 0, 0)
@@ -219,7 +219,7 @@ func nox_server_handler_PlayerDamage_4E17B0(a1, a2, a3, a4, a5 int32) int32 {
 			if doShieldBlock && a5 != 9 && a5 != 17 {
 				nox_xxx_aud_501960(878, (*nox_object_t)(v5), 0, 0)
 				if (uint32(v9obj.ObjClass)&1) != 0 && (uint32(v9obj.ObjSubClass)&0x70) == 0 {
-					nox_xxx_projectileReflect_4E0A70(v9, a1)
+					nox_xxx_projectileReflect_4E0A70(v9, (*server.Object)(intPtr(a1)))
 					if (uint32(v9obj.ObjClass)&1) != 0 && (uint32(v9obj.ObjSubClass)&2) == 0 {
 						nox_xxx_unitClearOwner_4EC300((*nox_object_t)(v9p))
 						nox_xxx_unitSetOwner_4EC290((*nox_object_t)(v5), (*nox_object_t)(v9p))
@@ -250,7 +250,7 @@ afterBlock:
 	switch a5 {
 	case 0, 3, 7, 8, 10, 11:
 		v51 := float32((1.0 - float64(v53)) * float64(a4))
-		nox_xxx_playerDecrementHPMana_4E20F0(a1, int32(uintptr(unsafe.Pointer(&dmg))), v51)
+		nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(&dmg))), v51)
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-int32(dmg), a5)
 		setLastDmg(uint32(a5))
 	case 1, 12:
@@ -259,16 +259,16 @@ afterBlock:
 		setLastDmg(uint32(a5))
 	case 2:
 		v50 := float32((1.0 - float64(v53)*0.5) * float64(a4))
-		nox_xxx_playerDecrementHPMana_4E20F0(a1, int32(uintptr(unsafe.Pointer(&dmg))), v50)
+		nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(&dmg))), v50)
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4-int32(dmg), 2)
 		setLastDmg(2)
 	case 4, 5, 6, 14, 15, 16:
 		dmg = int32(a4)
 		setLastDmg(uint32(a5))
 	case 9, 17:
-		v35 := float64(sub_4E2220(a1))
+		v35 := float64(sub_4E2220((*server.Object)(intPtr(a1))))
 		v49 := float32(v35 * float64(a4))
-		nox_xxx_playerDecrementHPMana_4E20F0(a1, int32(uintptr(unsafe.Pointer(&dmg))), v49)
+		nox_xxx_playerDecrementHPMana_4E20F0((*server.Object)(intPtr(a1)), int32(uintptr(unsafe.Pointer(&dmg))), v49)
 		nox_xxx_playerDamageItems_4E2180(a1, a2, a3, a4, a5)
 		setLastDmg(uint32(a5))
 	default:

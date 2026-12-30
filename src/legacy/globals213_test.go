@@ -124,9 +124,9 @@ func TestMapgenPrefabFileSkipLines(t *testing.T) {
 			var ret int32
 			which := r.IntN(2)
 			if which == 0 {
-				ret = ctest_sub_517140(h)
+				ret = ctest_sub_517140((*FILE)(h))
 			} else {
-				ret = ctest_sub_51E630(h)
+				ret = ctest_sub_51E630((*FILE)(h))
 			}
 			res = append(res, enc, len(raw), which, ret, lines.u32(0), bin.File.Err != nil)
 			// The bytes after the skip.

@@ -15,8 +15,8 @@ func ctest_sub_4D52F0() {
 	sub_4D52F0()
 }
 
-func ctest_sub_4D5350(a1 unsafe.Pointer, a2, a3, a4, a5 int32) int32 {
-	return int32(sub_4D5350((*nox_mapgen_room_t)(a1), int32(a2), int32(a3), int32(a4), int32(a5)))
+func ctest_sub_4D5350(a1 *nox_mapgen_room_t, a2, a3, a4, a5 int32) int32 {
+	return int32(sub_4D5350(a1, int32(a2), int32(a3), int32(a4), int32(a5)))
 }
 
 func ctest_sub_4D6540(a1 int32) uint32 {
@@ -31,8 +31,8 @@ func ctest_sub_4D7150() int32 {
 	return int32(sub_4D7150())
 }
 
-func ctest_sub_4D7480(a1 unsafe.Pointer) {
-	sub_4D7480((*nox_object_t)(a1))
+func ctest_sub_4D7480(a1 *nox_object_t) {
+	sub_4D7480(a1)
 }
 
 func ctest_sub_4D7520(a1 int32) int8 {

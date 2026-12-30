@@ -26,20 +26,20 @@ func g320Sub451CA0(a1 unsafe.Pointer) int32 {
 	return int32(sub_451CA0((*uint32)(a1)))
 }
 
-func g320Sub452050(a1 unsafe.Pointer) {
-	sub_452050((*uint32)(a1))
+func g320Sub452050(a1 *soundInstance) {
+	sub_452050(a1)
 }
 
 func g320Draw452300(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_draw_452300((*uint32)(a1)))
 }
 
-func g320ReadAVNT(mf unsafe.Pointer, buf unsafe.Pointer) int32 {
-	return int32(nox_thing_read_AVNT_452890((*nox_memfile)(mf), buf))
+func g320ReadAVNT(mf *nox_memfile, buf unsafe.Pointer) int32 {
+	return int32(nox_thing_read_AVNT_452890(mf, buf))
 }
 
-func g320Sub452BD0(mf unsafe.Pointer, buf unsafe.Pointer) int32 {
-	return int32(sub_452BD0(int32(uintptr(mf)), (*int8)(buf)))
+func g320Sub452BD0(mf *nox_memfile, buf unsafe.Pointer) int32 {
+	return int32(sub_452BD0(mf, (*int8)(buf)))
 }
 
 func g320PlaySoundSpecial(a1, a2 int32) {
@@ -95,6 +95,6 @@ func g320GetSoundEntry(id int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_draw_452270(int32(id)))
 }
 
-func g320InitCommonList(p unsafe.Pointer) {
-	nox_common_list_clear_425760((*nox_list_item_t)(p))
+func g320InitCommonList(p *nox_list_item_t) {
+	nox_common_list_clear_425760(p)
 }

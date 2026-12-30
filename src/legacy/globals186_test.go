@@ -134,7 +134,7 @@ func TestLibraryGripInversionItems(t *testing.T) {
 				first.setPtr(0, prev)
 				last.setPtr(0, prev)
 			}
-			v := ctest_sub_51B860(obj.addr(0))
+			v := ctest_sub_51B860((*nox_object_t)(intPtr(obj.addr(0))))
 			ret = []any{v, obj[464], objs.ref(obj.u32(460)), objs.ref(prev.u32(460)), objs.ref(first.u32(0)), objs.ref(last.u32(0)), *calcPtr}
 		case 1:
 			// The message of the fails (of up to 63 bytes: of the private messages of 1 to 48).

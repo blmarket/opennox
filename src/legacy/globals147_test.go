@@ -81,7 +81,7 @@ func TestTeamsHitsShields(t *testing.T) {
 			if r.IntN(6) != 0 {
 				p = unit.ptr(0)
 			}
-			ctest_sub_980523(p)
+			ctest_sub_980523((*nox_object_t)(p))
 			ret = items.ref(pl.u32(2500))
 		}
 		res = append(res, ret)

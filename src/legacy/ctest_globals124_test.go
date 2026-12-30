@@ -2,10 +2,13 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_530100(a1 unsafe.Pointer) int8 {
-	return sub_530100((*uint32)(a1))
+func ctest_sub_530100(a1 *server.DurSpell) int8 {
+	return sub_530100(a1)
 }

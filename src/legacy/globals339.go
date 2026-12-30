@@ -61,7 +61,7 @@ func sub_4E23C0(a1, a2, a3, a4, a5 int32) int32 {
 		}
 		if nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)), int32(int16(uint16(AsObjectP(p1).Direction1))), a3a)&1 != 0 {
 			v8 := asMonsterUpdate(AsObjectP(p1).UpdateData)
-			if nox_xxx_mobActionGet_50A020(a1) == 21 && uint32(v8.Field120_1) > uint32(v8.Field120_0>>1) {
+			if nox_xxx_mobActionGet_50A020((*server.Object)(intPtr(a1))) == 21 && uint32(v8.Field120_1) > uint32(v8.Field120_0>>1) {
 				nox_xxx_aud_501960(878, (*nox_object_t)(p1), 0, 0)
 				return 1
 			}
@@ -123,7 +123,7 @@ func nox_xxx_damageMonsterGen_4E27D0(a1, a2, a3, a4, a5 int32) int32 {
 	v7 := int32(uint16(nox_xxx_unitGetHP_4EE780((*nox_object_t)(p1))))
 	v17 := nox_xxx_damageDefaultProc_4E0B30(a1, a2, a3, a4, a5)
 	if int32(uint16(nox_xxx_unitGetHP_4EE780((*nox_object_t)(p1)))) < v7 {
-		nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*mobGenUpdate339)(v5).Event48), intPtr(a2), p1, 23)
+		nox_xxx_scriptCallByEventBlock_502490((*server.ScriptCallback)(unsafe.Pointer(&(*mobGenUpdate339)(v5).Event48)), (*server.Object)(intPtr(a2)), (*server.Object)(p1), 23)
 	}
 	v8 := uint32(AsObjectP(p1).ObjFlags)
 	if v8&0x8000 == 0 && v8&0x20 == 0 {

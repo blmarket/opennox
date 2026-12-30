@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -123,19 +124,19 @@ func nox_xxx_draw_44C650_free_kind(lpMem unsafe.Pointer, kind int32) {
 		}
 		alloc.FreePinned(lpMem)
 	case 5:
-		nox_xxx_draw_44C780(int32(p + 4))
+		nox_xxx_draw_44C780((*drawImageTable)(intPtr(int32(p + 4))))
 		alloc.FreePinned(lpMem)
 	case 6:
 		sub_44C7B0(int32(p))
 		alloc.FreePinned(lpMem)
 	case 7:
 		for i := uintptr(0); i < 16; i++ {
-			nox_xxx_draw_44C780(int32(p + 8 + i*48))
+			nox_xxx_draw_44C780((*drawImageTable)(intPtr(int32(p + 8 + i*48))))
 		}
 		alloc.FreePinned(lpMem)
 	case 8:
 		for i := uintptr(0); i < 3; i++ {
-			nox_xxx_draw_44C780(int32(p + 8 + i*48))
+			nox_xxx_draw_44C780((*drawImageTable)(intPtr(int32(p + 8 + i*48))))
 		}
 		alloc.FreePinned(lpMem)
 	default:
@@ -262,7 +263,7 @@ func nox_xxx_cliStartShopDlg_478FD0(a1 *uint16, a2 *int8, a3 int32) int32 {
 	} else {
 		nox_wcscpy(dst, (*uint16)(memmap.PtrOff(0x5D4594, 1107044)))
 	}
-	sub_46AEE0(int32(uintptr(unsafe.Pointer(v3))), int32(uintptr(unsafe.Pointer(dst))))
+	sub_46AEE0(v3, int32(uintptr(unsafe.Pointer(dst))))
 	if cStrlen(a2) != 0 {
 		s := nox_strman_loadString_40F1D0(a2, (**int8)(memmap.PtrOff(0x5D4594, 1098608)), internCStr(`C:\NoxPost\src\client\Gui\GUIShop.c`), 1128)
 		dword_5d4594_1098604 = uint32(uintptr(unsafe.Pointer(s)))
@@ -275,7 +276,7 @@ func nox_xxx_cliStartShopDlg_478FD0(a1 *uint16, a2 *int8, a3 int32) int32 {
 		nox_xxx_playDialogFile_44D900((*byte)(unsafe.Pointer((*uint8)(unsafe.Pointer(uintptr(v))))), 100)
 	}
 	dword_5d4594_1107036 = 0
-	return nox_go_window_call_94_281(int32(dword_5d4594_1098580), 16394, int32(dword_5d4594_1098592), 0)
+	return nox_go_window_call_94_281((*nox_window)(intPtr(int32(dword_5d4594_1098580))), 16394, int32(dword_5d4594_1098592), 0)
 }
 
 func sub_479520(a1 int32) {
@@ -347,7 +348,7 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 	*memmap.PtrUint32(0x5D4594, 1320996) = loadImg("CreatureCageBottom")
 	v1 := nox_window_new(w36, 160, 0, 0, 1, 1, nil)
 	v2 := loadImg("CreatureCageTop")
-	nox_xxx_wndSetIcon_46AE60(int32(uintptr(unsafe.Pointer(v1))), int32(v2))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(unsafe.Pointer(v1)), int32(v2))
 	nox_xxx_wndSetOffsetMB_46AE40(int32(uintptr(unsafe.Pointer(v1))), -5, -38)
 	v3 := nox_window_new(w32, 8, 19, 0, 48, 39, nil)
 	nox_window_set_all_funcs(v3, (*[0]byte)(cptr_sub_4C2BE0), (*[0]byte)(cptr_sub_4C24A0), nil)
@@ -362,9 +363,9 @@ func nox_xxx_guiSummonCreatureLoad_4C1D80() int32 {
 	v4p := uintptr(unsafe.Pointer(v4))
 	v4.draw_data.style |= 0x100
 	nox_window_set_all_funcs(v4, (*[0]byte)(cptr_nox_xxx_wndSummonBigButtonProc_4C24B0), nil, cptr_sub_4C2CE0)
-	nox_xxx_wndSetIcon_46AE60(int32(v4p), int32(*memmap.PtrUint32(0x5D4594, 1321028)))
-	sub_46AEC0(int32(v4p), int32(dword_5d4594_1321024))
-	nox_xxx_wndSetIconLit_46AEA0(int32(v4p), int32(dword_5d4594_1321024))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(v4p))), int32(*memmap.PtrUint32(0x5D4594, 1321028)))
+	sub_46AEC0((*gui.Window)(intPtr(int32(v4p))), int32(dword_5d4594_1321024))
+	nox_xxx_wndSetIconLit_46AEA0((*gui.Window)(intPtr(int32(v4p))), int32(dword_5d4594_1321024))
 	nox_xxx_wndSetOffsetMB_46AE40(int32(v4p), -27, -12)
 	*memmap.PtrUint8(0x5D4594, 1321200) = 0
 	nox_window_set_hidden(w32, 1)
@@ -465,7 +466,7 @@ func sub_4C27F0(a1 *uint32) int32 {
 	}
 	var col int32
 	if dword_5d4594_1321204 != 0 {
-		if sub_4C2DD0(int32(dword_5d4594_1321204)) != 0 || (idx != 4 && idx != 5) {
+		if sub_4C2DD0((*summonSlotRec)(intPtr(int32(dword_5d4594_1321204)))) != 0 || (idx != 4 && idx != 5) {
 			col = int32(nox_color_white_2523948)
 		} else {
 			col = int32(*memmap.PtrUint32(0x85B3FC, 956))

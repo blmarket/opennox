@@ -12,6 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -244,7 +245,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			coords := []float32{-20, 40, 100, 110, 130, 140, 6000}
 			pt1.set32(0, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt1.set32(4, math.Float32bits(coords[r.IntN(len(coords))]))
-			ret = ctest_nox_xxx_tileNFromPoint_411160(pt1.ptr(0))
+			ret = ctest_nox_xxx_tileNFromPoint_411160((*float2)(pt1.ptr(0)))
 		case 2:
 			for c := 0; c < 8; c++ {
 				off := 44 * c
@@ -264,7 +265,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			coords := []float32{-20, 100, 110, 130, 140}
 			pt1.set32(0, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt1.set32(4, math.Float32bits(coords[r.IntN(len(coords))]))
-			v := ctest_nox_xxx_mapTileAllowTeleport_411A90(pt1.ptr(0))
+			v := ctest_nox_xxx_mapTileAllowTeleport_411A90((*float2)(pt1.ptr(0)))
 			ret = []any{v, tileTeleportCache.u32(0), tileTeleportCache.u32(4), tileTeleportCache.u32(8), tileTeleportCache.u32(12), tileTeleportCache.u32(16)}
 		case 3:
 			sinInit[0] = uint8(r.IntN(2))
@@ -282,7 +283,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			} else {
 				mods1.setPtr(0, mod0)
 			}
-			ret = math.Float64bits(ctest_sub_415BD0(int32(it1.addr(0))))
+			ret = math.Float64bits(ctest_sub_415BD0((*server.Object)(intPtr(int32(it1.addr(0))))))
 		case 5:
 			it1.set16(4, []uint16{0, 10, 20}[r.IntN(3)])
 			it1.set32(472, uint32(r.IntN(10)))
@@ -353,7 +354,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			} else {
 				u1.setPtr(504, it1)
 			}
-			ret = math.Float64bits(ctest_sub_4E2220(int32(u1.addr(0))))
+			ret = math.Float64bits(ctest_sub_4E2220((*server.Object)(intPtr(int32(u1.addr(0))))))
 		case 8:
 			u1.set32(8, []uint32{2, 4}[r.IntN(2)])
 			u1.setPtr(748, ud1)
@@ -393,14 +394,14 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			pt1.set32(4, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt2.set32(0, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt2.set32(4, math.Float32bits(coords[r.IntN(len(coords))]))
-			ret = ctest_sub_4E6CE0(pt1.ptr(0), pt2.ptr(0))
+			ret = ctest_sub_4E6CE0((*float2)(pt1.ptr(0)), (*float2)(pt2.ptr(0)))
 		case 10:
 			coords := []float32{-10, -2, 0, 2, 10}
 			pt1.set32(0, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt1.set32(4, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt2.set32(0, math.Float32bits(coords[r.IntN(len(coords))]))
 			pt2.set32(4, math.Float32bits(coords[r.IntN(len(coords))]))
-			ret = ctest_nox_server_testTwoPointsAndDirection_4E6E50(pt1.ptr(0), int32(r.IntN(32)), pt2.ptr(0))
+			ret = ctest_nox_server_testTwoPointsAndDirection_4E6E50((*float2)(pt1.ptr(0)), int32(r.IntN(32)), (*float2)(pt2.ptr(0)))
 		case 11:
 			u1.set32(8, []uint32{0, 2, 4}[r.IntN(3)])
 			u1[12] = []uint8{0, 8}[r.IntN(2)]
@@ -420,7 +421,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			ud1.set32(20, uint32(r.IntN(2)))
 			pt1.set32(0, uint32(r.IntN(2)))
 			pt1.set32(4, uint32(r.IntN(2)))
-			ctest_nox_xxx_fnFindCloseDoors_4E8340(u1.ptr(0), int32(pt1.addr(0)))
+			ctest_nox_xxx_fnFindCloseDoors_4E8340(u1.ptr(0), (*ntype.Point32)(intPtr(int32(pt1.addr(0)))))
 			ret = []any{ud1[2], ud1[24], snd.take(mems)}
 		case 13:
 			u1.set32(80, 0)
@@ -434,7 +435,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			} else if r.IntN(3) == 0 {
 				p2 = nil
 			}
-			ctest_sub_4E86E0(a1, p2)
+			ctest_sub_4E86E0((*server.Object)(intPtr(a1)), p2)
 			ret = []any{u1.u32(80), u1.u32(84)}
 		case 14:
 			u1.set32(104, math.Float32bits([]float32{-1.0, 0.0, 1.0}[r.IntN(3)]))
@@ -501,7 +502,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			u2.set32(60, math.Float32bits(500.0))
 			pt1.set32(0, math.Float32bits(500.0))
 			pt1.set32(4, math.Float32bits(500.0))
-			ctest_sub_4EB340(u1.ptr(0), int32(pt1.addr(0)))
+			ctest_sub_4EB340(u1.ptr(0), (*types.Pointf)(intPtr(int32(pt1.addr(0)))))
 			ret = []any{mems.ref(g1567928.u32(0)), cmemmap(0x5D4594, 1567836, 4).u32(0)}
 		case 17:
 			u1.setPtr(748, ud1)
@@ -512,7 +513,7 @@ func TestSuddenDeathTilesSinCosClothDefendDamageItemsCollide(t *testing.T) {
 			u1.set32(12, []uint32{0, 1, 2, 4, 8, 16}[r.IntN(6)])
 			u1.set16(124, 77)
 			u1.set16(126, 0)
-			v := ctest_nox_xxx_unitInitGenerator_4F0590(int32(u1.addr(0)))
+			v := ctest_nox_xxx_unitInitGenerator_4F0590((*server.Object)(intPtr(int32(u1.addr(0)))))
 			ret = []any{v, ud1[87], u1.u16(124), u1.u16(126)}
 		case 18:
 			for i := 0; i < 13; i++ {

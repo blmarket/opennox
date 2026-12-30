@@ -10,8 +10,8 @@ func ctest_nox_xxx_getFirstPlayerUnit_4DA7C0() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_getFirstPlayerUnit_4DA7C0())
 }
 
-func ctest_nox_xxx_getNextPlayerUnit_4DA7F0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_getNextPlayerUnit_4DA7F0((*nox_object_t)(a1)))
+func ctest_nox_xxx_getNextPlayerUnit_4DA7F0(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_getNextPlayerUnit_4DA7F0(a1))
 }
 
 func ctest_sub_516570() int32 {

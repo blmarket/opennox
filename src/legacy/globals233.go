@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -58,21 +59,21 @@ func sub_4CA720(a1, a2 int32) int32 {
 	v2 := int32(gameFrame() - AsDrawableP(p).AnimStart)
 	var v3 int32
 	if v2 < 60 {
-		v3 = int32(drawableEffectWords(p)[0])
+		v3 = int32(drawableEffectWords((*client.Drawable)(p))[0])
 	}
 	if v2 >= 60 || abs32(int32(uint32(AsDrawableP(p).PosVec.X)-uint32(uint16(v3)))) < 10 &&
-		abs32(int32(uint32(AsDrawableP(p).PosVec.Y)-uint32(drawableEffectWords(p)[1]))) < 10 {
+		abs32(int32(uint32(AsDrawableP(p).PosVec.Y)-uint32(drawableEffectWords((*client.Drawable)(p))[1]))) < 10 {
 		nox_xxx_spriteDeleteStatic_45A4E0_drawable((*nox_drawable)(p))
 		return 0
 	}
-	r := int32(int16(drawableEffectWords(p)[4]))
+	r := int32(int16(drawableEffectWords((*client.Drawable)(p))[4]))
 	v4 := r - v2*r/60
 	v5 := (v2 << 8) / 120
 	var v6 int32
-	if drawableEffectBytes(p)[11] != 0 {
-		v6 = v5 + int32(drawableEffectBytes(p)[10])
+	if drawableEffectBytes((*client.Drawable)(p))[11] != 0 {
+		v6 = v5 + int32(drawableEffectBytes((*client.Drawable)(p))[10])
 	} else {
-		v6 = int32(drawableEffectBytes(p)[10]) - v5
+		v6 = int32(drawableEffectBytes((*client.Drawable)(p))[10]) - v5
 	}
 	if v6 < 0 {
 		v6 += int32(uint32(255-v6) >> 8 << 8)
@@ -81,7 +82,7 @@ func sub_4CA720(a1, a2 int32) int32 {
 		v6 -= int32(256 * (uint32(v6) >> 8))
 	}
 	v7 := v4 * memmap.Int32(0x587000, uintptr(192088+8*v6))
-	v8 := int32(drawableEffectWords(p)[1]) + v4*memmap.Int32(0x587000, uintptr(192092+8*v6))/16
+	v8 := int32(drawableEffectWords((*client.Drawable)(p))[1]) + v4*memmap.Int32(0x587000, uintptr(192092+8*v6))/16
 	nox_xxx_updateSpritePosition_49AA90((*nox_drawable)(p), int(v3+v7/16), int(v8))
 	AsDrawableP(p).Field_8 = uint32(v3 + v7/16)
 	AsDrawableP(p).Field_9 = uint32(v8)
@@ -93,16 +94,16 @@ func sub_4CA650(a1, a2 int32) int32 {
 	// the steps of the speed over its distance, plus one). Deletes it (and is 0) at a distance of
 	// 9 at most, or past the target, else is 1.
 	p := intPtr(a2)
-	v4 := int32(uint32(drawableEffectWords(p)[1]) - uint32(AsDrawableP(p).PosVec.Y))
-	v5 := int32(uint32(drawableEffectWords(p)[0]) - uint32(AsDrawableP(p).PosVec.X))
+	v4 := int32(uint32(drawableEffectWords((*client.Drawable)(p))[1]) - uint32(AsDrawableP(p).PosVec.Y))
+	v5 := int32(uint32(drawableEffectWords((*client.Drawable)(p))[0]) - uint32(AsDrawableP(p).PosVec.X))
 	v7 := int32(sub_48C6B0(int32(v5), int32(v4))) + 1
-	v8 := int32(drawableEffectBytes(p)[11])
+	v8 := int32(drawableEffectBytes((*client.Drawable)(p))[11])
 	v9 := int32(uint32(AsDrawableP(p).PosVec.X))
 	v11 := int32(uint32(AsDrawableP(p).PosVec.Y))
 	v16 := v9 + v5*v8/v7
-	v12 := int32(drawableEffectWords(p)[0])
+	v12 := int32(drawableEffectWords((*client.Drawable)(p))[0])
 	v14 := v11 + v4*v8/v7
-	if v7 <= 10 || (v9-v12)*(v16-v12)+(v11-int32(drawableEffectWords(p)[1]))*(v14-int32(drawableEffectWords(p)[1])) < 0 {
+	if v7 <= 10 || (v9-v12)*(v16-v12)+(v11-int32(drawableEffectWords((*client.Drawable)(p))[1]))*(v14-int32(drawableEffectWords((*client.Drawable)(p))[1])) < 0 {
 		nox_xxx_spriteDeleteStatic_45A4E0_drawable((*nox_drawable)(p))
 		return 0
 	}

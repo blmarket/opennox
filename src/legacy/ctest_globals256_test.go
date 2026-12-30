@@ -114,6 +114,6 @@ func ctest_sub_472310() unsafe.Pointer {
 	return unsafe.Pointer(sub_472310())
 }
 
-func ctest_sub_48E6A0(a1 int8, a2 unsafe.Pointer, a3 unsafe.Pointer, a4 unsafe.Pointer, a5 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_48E6A0(a1, (*nox_chat_bubble_t)(a2), (*nox_chat_bubble_t)(a3), (*int32)(a4), (*int32)(a5)))
+func ctest_sub_48E6A0(a1 int8, a2 *nox_chat_bubble_t, a3 *nox_chat_bubble_t, a4 unsafe.Pointer, a5 unsafe.Pointer) unsafe.Pointer {
+	return unsafe.Pointer(sub_48E6A0(a1, a2, a3, (*int32)(a4), (*int32)(a5)))
 }

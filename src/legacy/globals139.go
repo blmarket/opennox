@@ -79,10 +79,10 @@ type soundHolder139 struct {
 
 var _ = [1]struct{}{}[152-unsafe.Offsetof(soundHolder139{}.Instance)]
 
-func sub_4526F0(a1 int32) int32 {
+func sub_4526F0(a1 *soundHolder139) int32 {
 	// Ends the sound of a1 (of its data at 152): of the time at 284 (of the state 1, of the fields at
 	// 296 or 568, or 4), or of the state.
-	v1 := (*soundHolder139)(intPtr(a1)).Instance
+	v1 := a1.Instance
 	v1.Flags &^= 2
 	if v1.State == 4 {
 		return 0
@@ -94,7 +94,7 @@ func sub_4526F0(a1 int32) int32 {
 		v1.Delay = 0
 	}
 	if v := v1.Delay; v != 0 {
-		sub_452690(int32(uintptr(unsafe.Pointer(v1))), int64(v), int32(v2))
+		sub_452690(v1, int64(v), int32(v2))
 		v1.Delay = 0
 		return 0
 	}

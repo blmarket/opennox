@@ -191,9 +191,9 @@ func TestCollidesDamagesSetOn(t *testing.T) {
 			}
 			var v int8
 			if fn == 3 {
-				v = ctest_nox_xxx_objectSetOn_4E75B0(o.ptr(0))
+				v = ctest_nox_xxx_objectSetOn_4E75B0((*nox_object_t)(o.ptr(0)))
 			} else {
-				v = ctest_sub_5117F0(o.ptr(0))
+				v = ctest_sub_5117F0((*nox_object_t)(o.ptr(0)))
 				// (The low byte of the object, of the class 1: of its address.)
 				if o.u32(8)&1 != 0 {
 					v -= int8(uint8(o.addr(0)))

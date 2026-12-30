@@ -1,21 +1,24 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
-func g345Chest(a1, a2 unsafe.Pointer) {
-	nox_xxx_chest_4EDF00(int32(uintptr(a1)), int32(uintptr(a2)))
+func g345Chest(a1 unsafe.Pointer, a2 *server.Object) {
+	nox_xxx_chest_4EDF00(int32(uintptr(a1)), a2)
 }
 
-func g345UnitDamageClear(unit unsafe.Pointer, dmg int32) {
-	nox_xxx_unitDamageClear_4EE5E0((*nox_object_t)(unit), int32(dmg))
+func g345UnitDamageClear(unit *nox_object_t, dmg int32) {
+	nox_xxx_unitDamageClear_4EE5E0(unit, int32(dmg))
 }
 
 func g345ActivatePoison(a1 unsafe.Pointer, a2, a3 int32) int32 {
 	return int32(nox_xxx_activatePoison_4EE7E0(int32(uintptr(a1)), int32(a2), int32(a3)))
 }
 
-func g345PlayerManaAdd(unit unsafe.Pointer, amount int16) uint16 {
-	return uint16(nox_xxx_playerManaAdd_4EEB80((*nox_object_t)(unit), int16(amount)))
+func g345PlayerManaAdd(unit *nox_object_t, amount int16) uint16 {
+	return uint16(nox_xxx_playerManaAdd_4EEB80(unit, int16(amount)))
 }
 
 func g345PlayerManaSub(unit unsafe.Pointer, amount int32) unsafe.Pointer {
@@ -30,8 +33,8 @@ func g345AbilGivePlayerAll(a1 unsafe.Pointer, a2 int8, a3 int32) {
 	nox_xxx_abilGivePlayerAll_4EED40(int32(uintptr(a1)), int8(a2), int32(a3))
 }
 
-func g345PlrReadVals(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(nox_xxx_plrReadVals_4EEDC0((*nox_object_t)(a1), int32(a2)))
+func g345PlrReadVals(a1 *nox_object_t, a2 int32) int32 {
+	return int32(nox_xxx_plrReadVals_4EEDC0(a1, int32(a2)))
 }
 
 func g345Sub4EF140(a1 unsafe.Pointer) int32 {

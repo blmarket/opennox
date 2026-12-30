@@ -34,12 +34,12 @@ func ctest_nox_xxx_mobActionHunt_5449D0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_mobActionHunt_5449D0(a1))
 }
 
-func ctest_nox_xxx_unitHunt_5157A0(a1 unsafe.Pointer) {
-	nox_xxx_unitHunt_5157A0((*nox_object_t)(a1))
+func ctest_nox_xxx_unitHunt_5157A0(a1 *nox_object_t) {
+	nox_xxx_unitHunt_5157A0(a1)
 }
 
-func ctest_nox_xxx_unitIdle_515820(a1 unsafe.Pointer) {
-	nox_xxx_unitIdle_515820((*nox_object_t)(a1))
+func ctest_nox_xxx_unitIdle_515820(a1 *nox_object_t) {
+	nox_xxx_unitIdle_515820(a1)
 }
 
 func ctest_nox_xxx_monsterLookAtDamager_5466B0(a1 int32) int32 {

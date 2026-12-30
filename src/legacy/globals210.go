@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/gui"
+	"unsafe"
+)
 
 // Functions of the sets of the functions of the radio buttons and the scroll boxes, and of their
 // draws (of no images, and of images for the radio buttons), ported to Go. They keep their C names
@@ -45,7 +48,7 @@ func nox_xxx_wndRadioButtonDrawNoImg_4A8820(a1, a2 int32) int32 {
 	win, d := intPtr(a1), intPtr(a2)
 	border := asWindowDataP(d).EnColorVal
 	bg := asWindowDataP(d).BgColorVal
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	if uint8(AsWindowP(win).Flags)&8 != 0 {
 		if uint8(asWindowDataP(d).Field0)&2 != 0 {
 			border = asWindowDataP(d).HlColorVal
@@ -104,7 +107,7 @@ func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 int32) int32 {
 	win, d := intPtr(a1), intPtr(a2)
 	img := unsafe.Pointer(asWindowDataP(d).EnImageHnd)
 	bgImg := unsafe.Pointer(asWindowDataP(d).BgImageHnd)
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	if uint8(AsWindowP(win).Flags)&8 != 0 {
 		if uint8(asWindowDataP(d).Field0)&2 != 0 {
 			img = unsafe.Pointer(asWindowDataP(d).HlImageHnd)
@@ -155,17 +158,17 @@ func nox_xxx_wndRadioButtonDraw_4A8A20(a1, a2 int32) int32 {
 	return 1
 }
 
-func nox_xxx_wndScrollBoxDraw_4B5540(a1, a2 int32) int32 {
+func nox_xxx_wndScrollBoxDraw_4B5540(a1 int32, a2 *gui.WindowData) int32 {
 	// Draws the scroll box a1 of the draw data a2 with no images: its border (of the highlight
 	// color at 36) for the flag 8 at 4 of the window and the flag 2 at 0 of the draw data, its
 	// background inside it (of the background color at 20, of the disabled one at 44 for no flag
 	// 8), and its bar (of 3 wide in its middle, of the half width unsigned, and of its height less
 	// 8 from 4 below its top; of the enabled color at 28, of the selected one at 52 for the flags 8
 	// and 2).
-	win, wd := intPtr(a1), asWindowDataP(intPtr(a2))
+	win, wd := intPtr(a1), a2
 	bar := wd.EnColorVal
 	bg := wd.BgColorVal
-	x, y := winPos(win)
+	x, y := winPos((*nox_window)(win))
 	if uint8(AsWindowP(win).Flags)&8 != 0 {
 		if uint8(wd.Field0)&2 != 0 {
 			bar = wd.SelColorVal

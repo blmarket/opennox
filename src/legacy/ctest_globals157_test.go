@@ -6,8 +6,8 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_respawnAdd_4EC5E0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_respawnAdd_4EC5E0((*nox_object_t)(a1)))
+func ctest_nox_xxx_respawnAdd_4EC5E0(a1 *nox_object_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_respawnAdd_4EC5E0(a1))
 }
 
 func ctest_nox_xxx_monstersAllBelongToHost_4DB6A0() {

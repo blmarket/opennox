@@ -82,7 +82,7 @@ func TestVotesTimersNames(t *testing.T) {
 			tbl := newCmem(t, 8)
 			tbl.setPtr(0, ents)
 			tbl.set32(4, uint32(r.IntN(len(names)+1)))
-			ret = int32(ctest_sub_486A10(tbl.addr(0), keys[r.IntN(len(keys))].ptr(0)))
+			ret = int32(ctest_sub_486A10((*sortedNameTable142)(intPtr(tbl.addr(0))), keys[r.IntN(len(keys))].ptr(0)))
 		}
 		res = append(res, ret, calls, nl.take(), net.sent())
 	}

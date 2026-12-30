@@ -7,7 +7,10 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 func TestSmallLegacyFiles308(t *testing.T) {
@@ -51,15 +54,15 @@ func TestSmallLegacyFiles308(t *testing.T) {
 
 		// Mode 1: wrap flags (1 | 4 | 0x10)
 		*(*uint16)(unsafe.Pointer(&dr[176])) = 0x15
-		writeI32(ctest_nox_xxx_updDrawColorlight_4CE390(&vp[0], uintptr(unsafe.Pointer(&dr[0]))))
+		writeI32(ctest_nox_xxx_updDrawColorlight_4CE390((*noxrender.Viewport)(unsafe.Pointer(&vp[0])), uintptr(unsafe.Pointer(&dr[0]))))
 		h.Write(dr[136:176])
 
 		// Mode 2: ping-pong mode (flags = 0), odd & even cycles
 		*(*uint16)(unsafe.Pointer(&dr[176])) = 0
 		s.SetFrame(110)
-		ctest_nox_xxx_colorLightAlterB0ArrayColor_4CE440(uintptr(unsafe.Pointer(&dr[0])))
-		ctest_nox_xxx_colorLightAlterIntensity_4CE610(uintptr(unsafe.Pointer(&dr[0])))
-		writeI32(ctest_nox_xxx_colorLightAlterRadius_4CE760(uintptr(unsafe.Pointer(&dr[0]))))
+		ctest_nox_xxx_colorLightAlterB0ArrayColor_4CE440((*client.Drawable)(unsafe.Pointer(&dr[0])))
+		ctest_nox_xxx_colorLightAlterIntensity_4CE610((*client.Drawable)(unsafe.Pointer(&dr[0])))
+		writeI32(ctest_nox_xxx_colorLightAlterRadius_4CE760((*client.Drawable)(unsafe.Pointer(&dr[0]))))
 		h.Write(dr[136:176])
 
 		// sub_4CE960: rotating directional light
@@ -68,11 +71,11 @@ func TestSmallLegacyFiles308(t *testing.T) {
 		*(*uint16)(unsafe.Pointer(&dr[268])) = 30
 		*(*uint16)(unsafe.Pointer(&dr[270])) = 45
 		*(*uint16)(unsafe.Pointer(&dr[272])) = 180
-		ctest_sub_4CE960(uintptr(unsafe.Pointer(&dr[0])))
+		ctest_sub_4CE960((*client.Drawable)(unsafe.Pointer(&dr[0])))
 		h.Write(dr[136:176])
 
 		// sub_4CE8C0 with flag 0x40 off (no-op)
-		ctest_sub_4CE8C0(uintptr(unsafe.Pointer(&dr[0])))
+		ctest_sub_4CE8C0((*client.Drawable)(unsafe.Pointer(&dr[0])))
 	}
 
 	// 2. sub_4CF060
@@ -90,7 +93,7 @@ func TestSmallLegacyFiles308(t *testing.T) {
 	{
 		pos, freeP := alloc.Make([]uint32{}, 2)
 		defer freeP()
-		writeI32(ctest_nox_xxx_interesting_xfer_4D0010(&pos[0], 42))
+		writeI32(ctest_nox_xxx_interesting_xfer_4D0010((*xfer.Int2)(unsafe.Pointer(&pos[0])), 42))
 	}
 
 	// 4. sub_4D0550 & sub_4D0670
@@ -121,11 +124,11 @@ func TestSmallLegacyFiles308(t *testing.T) {
 		copy(m2[12:], "alpha\x00")
 		copy(m3[12:], "bravo\x00")
 
-		ctest_nox_common_maplist_add_4D0760(unsafe.Pointer(&m1[0]))
-		ctest_nox_common_maplist_add_4D0760(unsafe.Pointer(&m2[0]))
-		ctest_nox_common_maplist_add_4D0760(unsafe.Pointer(&m3[0]))
+		ctest_nox_common_maplist_add_4D0760((*nox_map_list_item)(unsafe.Pointer(&m1[0])))
+		ctest_nox_common_maplist_add_4D0760((*nox_map_list_item)(unsafe.Pointer(&m2[0])))
+		ctest_nox_common_maplist_add_4D0760((*nox_map_list_item)(unsafe.Pointer(&m3[0])))
 
-		for it := ctest308_maplist_first(); it != nil; it = ctest308_maplist_next(it) {
+		for it := ctest308_maplist_first(); it != nil; it = ctest308_maplist_next((*nox_list_item_t)(it)) {
 			h.Write([]byte(alloc.GoString((*byte)(unsafe.Add(it, 12)))))
 			h.Write([]byte{','})
 		}

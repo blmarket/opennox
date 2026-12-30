@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -14,7 +15,7 @@ func nox_xxx_packetGetMarshall_476F40() uint32 {
 	if dword_5d4594_1096640 == nil {
 		return 0
 	}
-	return nox_xxx_netGetUnitCodeCli_578B00(int32(uintptr(dword_5d4594_1096640)))
+	return nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(dword_5d4594_1096640))
 }
 
 func sub_478030() int32 { return int32(dword_5d4594_1098624) }

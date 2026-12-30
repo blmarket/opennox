@@ -238,8 +238,8 @@ func nox_server_netCodeCache_lookupObj_4ECD90(a1 int32) int32 {
 			return 0
 		}
 	}
-	sub_4ECE10(netCodeCacheList(true), int32(uintptr(v)))
-	sub_4ECDE0(netCodeCacheList(true), int32(uintptr(v)))
+	sub_4ECE10((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), int32(uintptr(v)))
+	sub_4ECDE0((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), int32(uintptr(v)))
 	return int32(*(*uint32)(v))
 }
 
@@ -251,7 +251,7 @@ func nox_server_netCodeCache_initArray_4ECE50() int32 {
 	c.lastFreeObject = 0
 	var res int32
 	for i := range c.objArray {
-		res = sub_4ECDE0(netCodeCacheList(false), int32(uintptr(unsafe.Pointer(&c.objArray[i]))))
+		res = sub_4ECDE0((*legacyChain)(unsafe.Pointer(netCodeCacheList(false))), int32(uintptr(unsafe.Pointer(&c.objArray[i]))))
 	}
 	nox_server_needInitNetCodeCache = 0
 	return res
@@ -261,12 +261,12 @@ func nox_server_netCodeCache_addObj_4ECEA0(a1 int32) int32 {
 	// Adds the object first in the used list, in a free entry or in the last used one.
 	if v := nox_server_netCodeCache_nextUnused_4ECEF0(); v != 0 {
 		*(*uint32)(intPtr(v)) = uint32(a1)
-		return sub_4ECDE0(netCodeCacheList(true), v)
+		return sub_4ECDE0((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), v)
 	}
 	last := int32(netCodeCache.lastUsedObject)
 	*(*uint32)(intPtr(last)) = uint32(a1)
-	sub_4ECE10(netCodeCacheList(true), last)
-	return sub_4ECDE0(netCodeCacheList(true), last)
+	sub_4ECE10((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), last)
+	return sub_4ECDE0((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), last)
 }
 
 func sub_4ECFA0(a1 *nox_object_t) int32 {
@@ -284,8 +284,8 @@ func sub_4ECFA0(a1 *nox_object_t) int32 {
 			return int32(uintptr(unsafe.Pointer(a1)))
 		}
 	}
-	sub_4ECE10(netCodeCacheList(true), int32(uintptr(v)))
-	return sub_4ECDE0(netCodeCacheList(false), int32(uintptr(v)))
+	sub_4ECE10((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), int32(uintptr(v)))
+	return sub_4ECDE0((*legacyChain)(unsafe.Pointer(netCodeCacheList(false))), int32(uintptr(v)))
 }
 
 func sub_4ECFE0() int32 {
@@ -296,8 +296,8 @@ func sub_4ECFE0() int32 {
 	var res int32
 	for v := intPtr(int32(netCodeCache.firstUsedObject)); v != nil; {
 		next := intPtr(int32((*netCodeCacheEntry)(v).prev))
-		sub_4ECE10(netCodeCacheList(true), int32(uintptr(v)))
-		res = sub_4ECDE0(netCodeCacheList(false), int32(uintptr(v)))
+		sub_4ECE10((*legacyChain)(unsafe.Pointer(netCodeCacheList(true))), int32(uintptr(v)))
+		res = sub_4ECDE0((*legacyChain)(unsafe.Pointer(netCodeCacheList(false))), int32(uintptr(v)))
 		v = next
 	}
 	return res

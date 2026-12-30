@@ -31,20 +31,20 @@ func nox_common_list_getFirstSafe_425890(list *nox_list_item_t) *nox_list_item_t
 }
 
 // listNext is nox_common_list_getNextSafe_4258A0 of any item.
-func listNext(p unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0((*nox_list_item_t)(p)))
+func listNext(p *nox_list_item_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_common_list_getNextSafe_4258A0(p))
 }
 
 func sub_4168F0(a1 *nox_allowed_user_t) *nox_allowed_user_t {
-	return (*nox_allowed_user_t)(listNext(unsafe.Pointer(a1)))
+	return (*nox_allowed_user_t)(listNext((*nox_list_item_t)(unsafe.Pointer(a1))))
 }
 
 func sub_416910(a1 *nox_banned_user_t) *nox_banned_user_t {
-	return (*nox_banned_user_t)(listNext(unsafe.Pointer(a1)))
+	return (*nox_banned_user_t)(listNext((*nox_list_item_t)(unsafe.Pointer(a1))))
 }
 
 func sub_425A60(a1 *nox_player_team_t) *nox_player_team_t {
-	return (*nox_player_team_t)(listNext(unsafe.Pointer(a1)))
+	return (*nox_player_team_t)(listNext((*nox_list_item_t)(unsafe.Pointer(a1))))
 }
 
 func sub_425BC0(a1 *nox_player_team_t) *nox_player_team_member_t {
@@ -53,11 +53,11 @@ func sub_425BC0(a1 *nox_player_team_t) *nox_player_team_member_t {
 }
 
 func sub_425BE0(a1 *nox_player_team_member_t) *nox_player_team_member_t {
-	return (*nox_player_team_member_t)(listNext(unsafe.Pointer(a1)))
+	return (*nox_player_team_member_t)(listNext((*nox_list_item_t)(unsafe.Pointer(a1))))
 }
 
 func nox_common_maplist_next_4D09C0(list *nox_map_list_item) *nox_map_list_item {
-	return (*nox_map_list_item)(listNext(unsafe.Pointer(list)))
+	return (*nox_map_list_item)(listNext((*nox_list_item_t)(unsafe.Pointer(list))))
 }
 
 func sub_427C80(a1, a2 *int4) int32 {
@@ -140,7 +140,7 @@ func sub_486E90(a1 *nox_audio_voice_t) int32 {
 // listCursorNext moves the cursor *a1 to its next item, if any, and returns it.
 func listCursorNext(a1 **int32) *int32 {
 	if *a1 != nil {
-		*a1 = (*int32)(listNext(unsafe.Pointer(*a1)))
+		*a1 = (*int32)(listNext((*nox_list_item_t)(unsafe.Pointer(*a1))))
 	}
 	return *a1
 }
@@ -152,17 +152,17 @@ func sub_4875D0(a1 **int32) *int32 { return listCursorNext(a1) }
 func sub_4877F0(a1 **int32) *int32 { return listCursorNext(a1) }
 
 // channelVoices is the list of voices of the channel.
-func channelVoices(a1 int32) *nox_list_item_t {
-	return (*nox_list_item_t)(unsafe.Pointer(&(*nox_audio_channel_t)(intPtr(a1)).field_200))
+func channelVoices(a1 *nox_audio_channel_t) *nox_list_item_t {
+	return (*nox_list_item_t)(unsafe.Pointer(&a1.field_200))
 }
 
-func sub_4877D0(a1 int32, a2 *int32) *int32 {
+func sub_4877D0(a1 *nox_audio_channel_t, a2 *int32) *int32 {
 	res := (*int32)(unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))))
 	*a2 = int32(uintptr(unsafe.Pointer(res)))
 	return res
 }
 
-func sub_487810(a1, a2 int32) *int32 {
+func sub_487810(a1 *nox_audio_channel_t, a2 int32) *int32 {
 	// A voice of the channel for a2: a free one, else the one of the lowest priority, the
 	// oldest one of them.
 	if a2 == -1 {
@@ -170,7 +170,7 @@ func sub_487810(a1, a2 int32) *int32 {
 	}
 	lowAge, lowPrio, oldPrio := uint32(0xFFFFFFFF), int32(127), int32(127)
 	var low, old unsafe.Pointer
-	for v := unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))); v != nil; v = listNext(v) {
+	for v := unsafe.Pointer(nox_common_list_getFirstSafe_425890(channelVoices(a1))); v != nil; v = listNext((*nox_list_item_t)(v)) {
 		voice := (*nox_audio_voice_t)(v)
 		if int32(voice.field_12) != a2 {
 			continue
@@ -198,8 +198,8 @@ func sub_487810(a1, a2 int32) *int32 {
 	return (*int32)(old)
 }
 
-func sub_487C80(a1 int32) int32 {
-	return int32(uintptr(unsafe.Pointer((*audio.SampleBufHeader)(intPtr(a1)).FirstChunk())))
+func sub_487C80(a1 *audio.SampleBufHeader) int32 {
+	return int32(uintptr(unsafe.Pointer(a1.FirstChunk())))
 }
 
 func nox_xxx_utilRect_49F930(a1, a2, a3 *int4) *int4 {

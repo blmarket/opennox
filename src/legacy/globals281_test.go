@@ -124,18 +124,18 @@ func TestSmallLegacyFiles281(t *testing.T) {
 		s45, free45 := alloc.CString("45")
 		defer free45()
 
-		rDirBad := ctest_nox_parse_thing_light_dir(th.ptr(0), nil, unsafe.Pointer(sBad))
-		rDirOob := ctest_nox_parse_thing_light_dir(th.ptr(0), nil, unsafe.Pointer(sOob))
-		rDirOk := ctest_nox_parse_thing_light_dir(th.ptr(0), nil, unsafe.Pointer(s90))
-		rPenOob := ctest_nox_parse_thing_light_penumbra(th.ptr(0), nil, unsafe.Pointer(sOob))
-		rPenOk := ctest_nox_parse_thing_light_penumbra(th.ptr(0), nil, unsafe.Pointer(s45))
+		rDirBad := ctest_nox_parse_thing_light_dir((*nox_thing)(th.ptr(0)), nil, unsafe.Pointer(sBad))
+		rDirOob := ctest_nox_parse_thing_light_dir((*nox_thing)(th.ptr(0)), nil, unsafe.Pointer(sOob))
+		rDirOk := ctest_nox_parse_thing_light_dir((*nox_thing)(th.ptr(0)), nil, unsafe.Pointer(s90))
+		rPenOob := ctest_nox_parse_thing_light_penumbra((*nox_thing)(th.ptr(0)), nil, unsafe.Pointer(sOob))
+		rPenOk := ctest_nox_parse_thing_light_penumbra((*nox_thing)(th.ptr(0)), nil, unsafe.Pointer(s45))
 
 		// client_update: non-matching string -> false
 		sUpd := newCmem(t, 32)
 		for i, ch := range []byte("NoSuchUpdate\x00") {
 			sUpd.set8(i, ch)
 		}
-		rUpdMiss := ctest_nox_parse_thing_client_update(th.ptr(0), nil, sUpd.ptr(0))
+		rUpdMiss := ctest_nox_parse_thing_client_update((*nox_thing)(th.ptr(0)), nil, sUpd.ptr(0))
 
 		// sub_4F0640: resolves tables in 0x587000
 		r4F := ctest_sub_4F0640()
@@ -178,7 +178,7 @@ func TestSmallLegacyFiles281(t *testing.T) {
 		*ctestvar_dword_5d4594_1098592_281() = 0
 		*ctestvar_dword_5d4594_1098596_281() = 0
 		*ctestvar_dword_5d4594_1098456_281() = 0
-		_ = ctest_sub_478B10(pt.ptr(0))
+		_ = ctest_sub_478B10((*int2)(pt.ptr(0)))
 
 		// sub_479520
 		ctest_sub_479520(50)
@@ -206,7 +206,7 @@ func TestSmallLegacyFiles281(t *testing.T) {
 		pt := newCmem(t, 8)
 		pt.set32(0, 100)
 		pt.set32(4, 100)
-		ctest_nox_xxx_wndSummonCreateList_4C2560(pt.ptr(0))
+		ctest_nox_xxx_wndSummonCreateList_4C2560((*int2)(pt.ptr(0)))
 
 		// sub_4C27F0: test a1[8] == 1 with dword_5d4594_1321204 == 0 (early return 1)
 		*ctestvar_dword_5d4594_1321204_281() = 0
@@ -245,11 +245,11 @@ func TestSmallLegacyFiles281(t *testing.T) {
 		dr.set16(439, 120)
 		dr.set16(441, 180)
 		dr.set16(443, 160)
-		rPl1 := ctest_nox_thing_plasma_draw(vp.ptr(0), dr.ptr(0))
+		rPl1 := ctest_nox_thing_plasma_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		dr.set8(432, 1) // netcode mode (missing sprites fallback)
 		dr.set32(437, 0)
 		dr.set32(441, 0)
-		rPl2 := ctest_nox_thing_plasma_draw(vp.ptr(0), dr.ptr(0))
+		rPl2 := ctest_nox_thing_plasma_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		res = append(res, "plasma", rPl1, rPl2, *memmap.PtrUint32(0x5D4594, 1316404), *ctestvar_dword_5d4594_1316408_281())
 	}
 

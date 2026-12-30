@@ -17,7 +17,7 @@ func nox_xxx_player_4E3CE0() int32 {
 	// rendering.
 	var n int32
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		pi := unitPlayerInfo(unsafe.Pointer(u))
+		pi := unitPlayerInfo((*server.Object)(unsafe.Pointer(u)))
 		if (!nox_common_gameFlags_check_40A5C0(1) || !noxflags.HasEngine(noxflags.EngineNoRendering) ||
 			pi.PlayerInd != 31) && pi.Field4792 == 1 {
 			n++

@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -72,13 +73,13 @@ func TestMapGen358Distances(t *testing.T) {
 	g358Link(short, 2, end)
 	g358Link(end, 0, tail)
 	g358Link(tail, 1, start)
-	g358Dist(start.ptr(0), nil, 0)
+	g358Dist((*nox_mapgen_room_t)(start.ptr(0)), nil, 0)
 	for i, r := range []cmem{start, long, short, end, tail} {
 		require.Equal(t, []float32{0, 5, 5, 7, 17}[i], ldF32(r.ptr(0), 356))
 		require.Equal(t, byte(1), r[220])
 	}
 	unknown := g358Room(t, 99, 1, 1)
-	g358Dist(unknown.ptr(0), unknown.ptr(0), 7)
+	g358Dist((*nox_mapgen_room_t)(unknown.ptr(0)), (*nox_mapgen_room_t)(unknown.ptr(0)), 7)
 	require.Equal(t, float32(14), ldF32(unknown.ptr(0), 356))
 	// Equal distances retain their original order.
 	head.setPtr(0, end)
@@ -90,7 +91,7 @@ func TestMapGen358Distances(t *testing.T) {
 	require.True(t, ldPtr(sorted.ptr(0), 0) == start.ptr(0))
 	require.True(t, ldPtr(long.ptr(0), 64) == short.ptr(0))
 	require.True(t, ldPtr(short.ptr(0), 68) == long.ptr(0))
-	require.True(t, g358Rank(start.ptr(0)) == tail.ptr(0))
+	require.True(t, g358Rank((*nox_mapgen_room_t)(start.ptr(0))) == tail.ptr(0))
 	require.True(t, ldPtr(far.ptr(0), 0) == tail.ptr(0))
 	require.Equal(t, float32(17), ldF32(maxDist.ptr(0), 0))
 	require.Equal(t, uint32(1), tail.u32(52))
@@ -107,8 +108,8 @@ func TestMapGen358Distances(t *testing.T) {
 	}
 	rooms[11].set32(0, 3)
 	head.setPtr(0, rooms[11])
-	g358Dist(rooms[0].ptr(0), nil, 0)
-	require.True(t, g358Rank(rooms[0].ptr(0)) == rooms[10].ptr(0))
+	g358Dist((*nox_mapgen_room_t)(rooms[0].ptr(0)), nil, 0)
+	require.True(t, g358Rank((*nox_mapgen_room_t)(rooms[0].ptr(0))) == rooms[10].ptr(0))
 	for i, r := range rooms {
 		require.Equal(t, byte(2), r[220])
 		require.Equal(t, float32(i)/10, ldF32(r.ptr(0), 360))
@@ -121,7 +122,7 @@ func TestMapGen358Distances(t *testing.T) {
 		}
 	}
 	head.setPtr(0, unknown)
-	require.True(t, g358Rank(unknown.ptr(0)) == unknown.ptr(0))
+	require.True(t, g358Rank((*nox_mapgen_room_t)(unknown.ptr(0))) == unknown.ptr(0))
 	require.Equal(t, uint32(32), unknown.u32(364))
 }
 
@@ -136,29 +137,29 @@ func TestMapGen358HallGeometry(t *testing.T) {
 		r := g358Room(t, tc.kind, 100, 200)
 		b := g358Room(t, 1, 200, 200)
 		g358Link(r, tc.side, b)
-		require.True(t, g358Point(r.ptr(0), pt.ptr(0)) == r.ptr(0))
+		require.True(t, g358Point((*nox_mapgen_room_t)(r.ptr(0)), pt.ptr(0)) == r.ptr(0))
 		require.Equal(t, tc.x, ldF32(pt.ptr(0), 0))
 		require.Equal(t, tc.y, ldF32(pt.ptr(0), 4))
 		g358Link(r, tc.side+1, b)
-		g358Point(r.ptr(0), pt.ptr(0))
+		g358Point((*nox_mapgen_room_t)(r.ptr(0)), pt.ptr(0))
 		require.Equal(t, float32(50), ldF32(pt.ptr(0), 0))
 		require.Equal(t, float32(100), ldF32(pt.ptr(0), 4))
 		for _, length := range []int{1, 6} {
 			theme := newCmem(t, 12)
 			theme.set32(4, uint32(length))
-			hall := mapGen354Node(t, g357Hall(theme.ptr(0), int(tc.kind), 1))
+			hall := mapGen354Node(t, g357Hall((*mapgen.Theme)(theme.ptr(0)), int(tc.kind), 1))
 			origin := newCmem(t, 8)
-			ctest_nox_xxx_mapGenSetRoomPos_521880(hall, origin.ptr(0))
+			ctest_nox_xxx_mapGenSetRoomPos_521880((*nox_mapgen_room_t)(hall), (*float2)(origin.ptr(0)))
 			axis := 0
 			if tc.kind <= 3 {
 				axis = 4
 			}
 			b.set32(36+4-axis, math.Float32bits(1))
-			require.Zero(t, g358Trim(hall, b.ptr(0)))
+			require.Zero(t, g358Trim((*nox_mapgen_room_t)(hall), (*nox_mapgen_room_t)(b.ptr(0))))
 			b.set32(36+4-axis, 0)
 			b.set32(44+axis, math.Float32bits(65))
 			b.set32(36+axis, math.Float32bits(131))
-			require.Equal(t, 1, g358Trim(hall, b.ptr(0)))
+			require.Equal(t, 1, g358Trim((*nox_mapgen_room_t)(hall), (*nox_mapgen_room_t)(b.ptr(0))))
 			want := min(length, 4)
 			require.Equal(t, uint32(want), ldU32(hall, 12+axis))
 			shift := float32(0)
@@ -170,9 +171,9 @@ func TestMapGen358HallGeometry(t *testing.T) {
 	}
 	other := g358Room(t, 1, 4, 4)
 	before := pt.clone()
-	g358Point(other.ptr(0), pt.ptr(0))
+	g358Point((*nox_mapgen_room_t)(other.ptr(0)), pt.ptr(0))
 	require.Equal(t, before, pt.clone())
-	require.Equal(t, 1, g358Trim(other.ptr(0), nil))
+	require.Equal(t, 1, g358Trim((*nox_mapgen_room_t)(other.ptr(0)), nil))
 }
 
 func TestMapGen358Waypoints(t *testing.T) {
@@ -197,7 +198,7 @@ func TestMapGen358Waypoints(t *testing.T) {
 		g358Link(h, 0, b)
 		g358Link(h, 2, branch)
 		g358Link(b, 1, h)
-		require.Nil(t, g358Paths(theme.ptr(0)))
+		require.Nil(t, g358Paths((*mapgen.Theme)(theme.ptr(0))))
 		require.Equal(t, byte(1), a[352])
 		require.Equal(t, byte(1), b[352])
 		require.Equal(t, float32(160), ldF32(a.ptr(0), 228))
@@ -218,7 +219,7 @@ func TestMapGen358Waypoints(t *testing.T) {
 		a[352] = 2
 		a.set32(232, b.u32(224))
 		a.set32(236, b.u32(228))
-		result := g358Next(theme.ptr(0))
+		result := g358Next((*mapgen.Theme)(theme.ptr(0)))
 		if oneway == 0 {
 			require.Nil(t, result)
 			require.Equal(t, 8, edges())

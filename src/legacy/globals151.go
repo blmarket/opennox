@@ -11,8 +11,8 @@ import (
 // checks of the modifiers of the items, ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
-func nox_ai_action_pop_532100(a1 int32) int8 {
-	return int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(intPtr(a1))))
+func nox_ai_action_pop_532100(a1 *nox_object_t) int8 {
+	return int8(nox_xxx_monsterPopAction_50A160(a1))
 }
 
 func sub_4E8110(a1 int32) *int8 {

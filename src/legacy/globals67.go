@@ -6,6 +6,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 // Functions that compare the teams of objects, count the players (not eliminated) of teams,
@@ -21,7 +22,7 @@ func nox_xxx_teamCompare2_419180(a1 unsafe.Pointer, a2 uint8) int32 {
 	if t == nil {
 		return 0
 	}
-	v3 := (*uint32)(intPtr(nox_xxx_teamCheckSmth_418C60(int32(uintptr(unsafe.Pointer(t))))))
+	v3 := (*uint32)(intPtr(nox_xxx_teamCheckSmth_418C60((*server.Team)(unsafe.Pointer(t)))))
 	if v3 == nil {
 		return 0
 	}
@@ -89,7 +90,7 @@ func nox_xxx_teamAssignFlags_418640() int32 {
 		if obj.ObjClass&0x10000000 == 0 {
 			continue
 		}
-		kind := uint8(sub_4ECBD0(int32(uintptr(o))))
+		kind := uint8(sub_4ECBD0((*server.Object)(o)))
 		if t := asTeamP(unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(obj.TeamVal.ID)))); t != nil {
 			t.ColorInd = server.TeamColor(kind)
 			t.Field_72 = o
@@ -116,14 +117,13 @@ type updateData67 struct {
 	Name   [1]byte
 }
 
-func sub_4F0450(a1 int32) int32 {
+func sub_4F0450(a1 *server.Object) int32 {
 	// Sets the angles of the object a1 (of its direction at 692), and the kind of its name (at 16
 	// of its data).
-	p := intPtr(a1)
-	ud := (*updateData67)(AsObjectP(p).UpdateData)
-	ang := uint16(nox_xxx_xferDirectionToAngle_509E00((*uint32)(AsObjectP(p).InitData)))
-	AsObjectP(p).Direction2 = server.Dir16(ang)
-	AsObjectP(p).Direction1 = server.Dir16(ang)
+	ud := (*updateData67)(a1.UpdateData)
+	ang := uint16(nox_xxx_xferDirectionToAngle_509E00((*xfer.Int2)(a1.InitData)))
+	a1.Direction2 = server.Dir16(ang)
+	a1.Direction1 = server.Dir16(ang)
 	res := int32(nox_xxx_getNameId_4E3AA0((*int8)(unsafe.Pointer(&ud.Name[0]))))
 	ud.TypeID = uint32(res)
 	return res
@@ -133,7 +133,7 @@ func sub_4E76C0() int32 {
 	// Walks the objects (of their checksums, not used).
 	for p := nox_server_getFirstObject_4DA790(); p != nil; p = nox_server_getNextObject_4DA7A0(p) {
 		nullsub_25(uint32(uintptr(unsafe.Pointer(p))))
-		sub_4E7700(int32(uintptr(unsafe.Pointer(p))))
+		sub_4E7700((*server.Object)(unsafe.Pointer(p)))
 	}
 	return 0
 }

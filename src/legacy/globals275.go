@@ -4,30 +4,34 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
-func nox_thing_base_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_base_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 	nox_thing_weapon_draw(a1, dr)
 	return 1
 }
 
-func nox_thing_armor_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_armor_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 	sub_4B96F0(dr)
-	return nox_thing_static_draw((*uint32)(unsafe.Pointer(a1)), dr)
+	return nox_thing_static_draw(a1, dr)
 }
 
-func nox_thing_armor_animate_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_armor_animate_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 	sub_4B96F0(dr)
-	return nox_thing_animate_draw((*uint32)(unsafe.Pointer(a1)), dr)
+	return nox_thing_animate_draw(a1, dr)
 }
 
-func nox_thing_slave_draw(a1 *int32, dr *nox_drawable) int32 {
+func nox_thing_slave_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 	d := (*nox_thing_static_random_draw_t)(dr.field_76)
 	img := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(d.images)), int(dr.field_77)+1)[dr.field_77]
-	nox_xxx_drawObject_4C4770_draw((*nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
+	nox_xxx_drawObject_4C4770_draw(a1, dr, img)
 	return 1
 }
 
@@ -39,18 +43,18 @@ func nox_things_slave_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *int
 	return v3 != nil
 }
 
-func nox_thing_static_draw(a1 *uint32, dr *nox_drawable) int32 {
+func nox_thing_static_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 	if dr.flags28&0x40000 == 0 || dr.flags30&0x1000000 != 0 {
 		d := (*nox_thing_static_draw_t)(dr.field_76)
-		nox_xxx_drawObject_4C4770_draw((*nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, unsafe.Pointer(d.img))
+		nox_xxx_drawObject_4C4770_draw(a1, dr, unsafe.Pointer(d.img))
 	}
 	return 1
 }
 
-func nox_thing_static_random_draw(a1 *uint32, dr *nox_drawable) int32 {
+func nox_thing_static_random_draw(a1 *nox_draw_viewport_t, dr *nox_drawable) int32 {
 	d := (*nox_thing_static_random_draw_t)(dr.field_76)
 	img := unsafe.Slice((*unsafe.Pointer)(unsafe.Pointer(d.images)), int(dr.field_77)+1)[dr.field_77]
-	nox_xxx_drawObject_4C4770_draw((*nox_draw_viewport_t)(unsafe.Pointer(a1)), dr, img)
+	nox_xxx_drawObject_4C4770_draw(a1, dr, img)
 	return 1
 }
 
@@ -60,9 +64,8 @@ func nox_things_static_random_draw_parse(obj *nox_thing, f *nox_memfile, attr_va
 	return obj.field_5c != nil
 }
 
-func nox_thing_falling_sparks_draw_4B7740(a1, a2 int32, dr *nox_drawable) *uint32 {
+func nox_thing_falling_sparks_draw_4B7740(a1 int32, a2 *noxrender.Viewport, dr *nox_drawable) *uint32 {
 	pDr := unsafe.Pointer(dr)
-	p2 := intPtr(a2)
 	v3 := (*int2)(unsafe.Pointer(&asDrawable(dr).PosVec))
 	a2a, freeA2a := alloc.New(int2{})
 	defer freeA2a()
@@ -72,14 +75,14 @@ func nox_thing_falling_sparks_draw_4B7740(a1, a2 int32, dr *nox_drawable) *uint3
 		a2a.field_0 = v3.field_0 + int32(nox_common_randomIntMinMax_415FF0(-15, 15, file, 35))
 		v5 := int32(uint32(AsDrawableP(pDr).PosVec.Y)) + int32(nox_common_randomIntMinMax_415FF0(-15, 15, file, 36))
 		a2a.field_4 = int32(v5)
-		v6 := v5 - int32(asViewportP(p2).World.Min.Y)
+		v6 := v5 - int32(a2.World.Min.Y)
 		v7 := int8(nox_common_randomIntMinMax_415FF0(8, 12, file, 40))
 		result = sub_499950(a1, a2a, v3, uint16(v6), int8(-v7))
 	}
 	return (*uint32)(intPtr(result))
 }
 
-func nox_thing_levelup_draw(a1 int32, dr *nox_drawable) int32 {
+func nox_thing_levelup_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
 	p := memmap.PtrUint32(0x5D4594, 1313708)
 	v2 := *p
 	if v2 == 0 {
@@ -90,7 +93,7 @@ func nox_thing_levelup_draw(a1 int32, dr *nox_drawable) int32 {
 	return 1
 }
 
-func nox_thing_oblivion_up_draw(a1 int32, dr *nox_drawable) int32 {
+func nox_thing_oblivion_up_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
 	p := memmap.PtrUint32(0x5D4594, 1313712)
 	v2 := *p
 	if v2 == 0 {
@@ -102,7 +105,7 @@ func nox_thing_oblivion_up_draw(a1 int32, dr *nox_drawable) int32 {
 }
 
 func nox_thing_flag_draw(a1 *int32, dr *nox_drawable) int32 {
-	nox_thing_weapon_animate_draw(a1, dr)
+	nox_thing_weapon_animate_draw((*nox_draw_viewport_t)(unsafe.Pointer(a1)), dr)
 	if noxflags.HasGame(noxflags.GameFlag(128)) {
 		pDr := unsafe.Pointer(dr)
 		if uint32(AsDrawableP(pDr).ObjFlags)&0x1000000 != 0 {
@@ -123,10 +126,9 @@ func nox_thing_flag_draw(a1 *int32, dr *nox_drawable) int32 {
 	return 1
 }
 
-func nox_thing_trigger_draw(a1 *uint32, dr *nox_drawable) int32 {
-	p1 := unsafe.Pointer(a1)
-	v2 := int32(uint32(asViewportP(p1).Screen.Min.X)) - int32(uint32(asViewportP(p1).World.Min.X))
-	v3 := int32(uint32(asViewportP(p1).Screen.Min.Y)) - int32(uint32(asViewportP(p1).World.Min.Y))
+func nox_thing_trigger_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	v2 := int32(uint32(a1.Screen.Min.X)) - int32(uint32(a1.World.Min.X))
+	v3 := int32(uint32(a1.Screen.Min.Y)) - int32(uint32(a1.World.Min.Y))
 
 	px := int32(dr.pos.x)
 	py := int32(dr.pos.y)
@@ -180,7 +182,7 @@ func nox_xxx_pickupGold_4F3A60_obj_pickup(a1, a2, a3 int32) int32 {
 	if uint8(AsObjectP(p1).ObjClass)&4 != 0 {
 		v3 := AsObjectP(intPtr(a2)).InitData
 		val := int32(*(*uint32)(v3))
-		nox_xxx_playerAddGold_4FA590(a1, val)
+		nox_xxx_playerAddGold_4FA590((*server.Object)(intPtr(a1)), val)
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(a2)))
 		v4 := nox_strman_loadString_40F1D0(internCStr("GoldPickup"), nil,
 			internCStr("C:\\NoxPost\\src\\Server\\Object\\pickdrop\\pickup.c"), 709)
@@ -210,7 +212,7 @@ func nox_xxx_clientPickup_46C140(a1p *nox_drawable) {
 			sub_467B00(int32(v2), 1) != 0 {
 			var v4 [4]byte
 			v4[0] = 115
-			binary.LittleEndian.PutUint16(v4[1:], uint16(nox_xxx_netGetUnitCodeCli_578B00(int32(uintptr(p1)))))
+			binary.LittleEndian.PutUint16(v4[1:], uint16(nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(p1))))
 			nox_netlist_addToMsgListCli_40EBC0(31, 0, (*uint8)(unsafe.Pointer(&v4[0])), 3)
 		} else {
 			nox_xxx_clientPlaySoundSpecial_452D80(925, 100)
@@ -236,7 +238,7 @@ func sub_48C980() int32 {
 	*memmap.PtrUint32(0x5D4594, 1193716) = uint32(uintptr(unsafe.Pointer(img)))
 	w := nox_window_new_go(nil, 136, nox_win_width-50, nox_win_height/2-100, 50, 50, nil)
 	dword_5d4594_1193712 = uint32(uintptr(unsafe.Pointer(w)))
-	nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_1193712), int32(memmap.Uint32(0x5D4594, 1193716)))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_1193712))), int32(memmap.Uint32(0x5D4594, 1193716)))
 	nox_window_set_all_funcs_go(w, nil, cptr_sub_48C9F0, nil)
 	return 1
 }
@@ -246,7 +248,7 @@ func nox_xxx_guiChatIconLoad_445650() int32 {
 	*memmap.PtrUint32(0x5D4594, 825748) = uint32(uintptr(unsafe.Pointer(img)))
 	w := nox_window_new_go(nil, 136, nox_win_width-50, nox_win_height/2-50, 50, 50, nil)
 	dword_5d4594_825744 = uint32(uintptr(unsafe.Pointer(w)))
-	nox_xxx_wndSetIcon_46AE60(int32(dword_5d4594_825744), int32(memmap.Uint32(0x5D4594, 825748)))
+	nox_xxx_wndSetIcon_46AE60((*gui.Window)(intPtr(int32(dword_5d4594_825744))), int32(memmap.Uint32(0x5D4594, 825748)))
 	nox_window_set_all_funcs_go(w, nil, cptr_nox_xxx_guiChatMode_4456E0, nil)
 	v0 := nox_strman_loadString_40F1D0(internCStr("chatmode"), nil,
 		internCStr("C:\\NoxPost\\src\\client\\Gui\\chaticon.c"), 73)

@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -52,18 +53,18 @@ var (
 func ctest_sub_4BA670(a1, a2, a3, a4, a5 int32) {
 	sub_4BA670(a1, a2, a3, a4, a5)
 }
-func ctest_sub_4BEAD0(a1, a2, a3, a4 unsafe.Pointer, a5, a6 int32) {
-	sub_4BEAD0((*int2)(a1), (*int2)(a2), (*int2)(a3), (*int2)(a4), a5, a6)
+func ctest_sub_4BEAD0(a1 *int2, a2 *int2, a3 *int2, a4 *int2, a5, a6 int32) {
+	sub_4BEAD0(a1, a2, a3, a4, a5, a6)
 }
-func ctest_sub_4BEDE0_pts(a1, a2, a3, a4 unsafe.Pointer, a5 int32, a6 float32, a8 int32) []int32 {
+func ctest_sub_4BEDE0_pts(a1 *int2, a2 *int2, a3 *int2, a4 *int2, a5 int32, a6 float32, a8 int32) []int32 {
 	ctest298_cnt = 0
-	sub_4BEDE0((*int2)(a1), (*int2)(a2), (*int2)(a3), (*int2)(a4), a5, a6, int32(uintptr(ctest298_curve_cb)), a8)
+	sub_4BEDE0(a1, a2, a3, a4, a5, a6, int32(uintptr(ctest298_curve_cb)), a8)
 	out := make([]int32, ctest298_cnt)
 	copy(out, ctest298_pts[:ctest298_cnt])
 	return out
 }
-func ctest_nox_xxx_windowAdvancedServProc_4BDDB0(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return nox_xxx_windowAdvancedServProc_4BDDB0(a1, a2, (*int32)(a3), a4)
+func ctest_nox_xxx_windowAdvancedServProc_4BDDB0(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
+	return nox_xxx_windowAdvancedServProc_4BDDB0(a1, a2, a3, a4)
 }
 func ctest_sub_4BE330(a1 int32, a2 uint32, a3 unsafe.Pointer, a4 int32) int32 {
 	return sub_4BE330(a1, a2, (*int32)(a3), a4)
@@ -71,8 +72,8 @@ func ctest_sub_4BE330(a1 int32, a2 uint32, a3 unsafe.Pointer, a4 int32) int32 {
 func ctest_sub_4BFB70(a1 int32) {
 	sub_4BFB70(a1)
 }
-func ctest_sub_4BFCD0(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return sub_4BFCD0(a1, a2, (*int32)(a3), a4)
+func ctest_sub_4BFCD0(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
+	return sub_4BFCD0(a1, a2, a3, a4)
 }
 func ctest_sub_4BFDD0(a1 unsafe.Pointer, a2 int32, a3 uint32) int32 {
 	return sub_4BFDD0((*uint32)(a1), a2, a3)
@@ -80,8 +81,8 @@ func ctest_sub_4BFDD0(a1 unsafe.Pointer, a2 int32, a3 uint32) int32 {
 func ctest_sub_4BFE40() int32 {
 	return sub_4BFE40()
 }
-func ctest_sub_4C01C0(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return sub_4C01C0(a1, a2, (*int32)(a3), a4)
+func ctest_sub_4C01C0(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
+	return sub_4C01C0(a1, a2, a3, a4)
 }
 
 func ctestvar_dword_5d4594_1316408() (unsafe.Pointer, int) {
@@ -102,11 +103,11 @@ func ctestvar_dword_5d4594_1316972_298() (unsafe.Pointer, int) {
 func ctestvar_dword_8531A0_2576_298() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_8531A0_2576), 4
 }
-func ctest_sub_4BE120(a1 unsafe.Pointer) int32 {
-	return sub_4BE120(int32(uintptr(a1)))
+func ctest_sub_4BE120(a1 *server.Settings) int32 {
+	return sub_4BE120(a1)
 }
-func ctest_sub_4BF7E0(a1 unsafe.Pointer) int16 {
-	return sub_4BF7E0((*uint32)(a1))
+func ctest_sub_4BF7E0(a1 *int2) int16 {
+	return sub_4BF7E0(a1)
 }
 func ctest_stub94_ptr() unsafe.Pointer { return ctest298_stub94 }
 func ctest_stub94_reset(mode int32) {

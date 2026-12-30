@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,14 +13,14 @@ func ctestfn_nullsub_22() unsafe.Pointer {
 	return cptr_nullsub_22
 }
 
-func ctest_nox_xxx_itemCheckReadinessEffect_4E0960(a1 int32) int32 {
+func ctest_nox_xxx_itemCheckReadinessEffect_4E0960(a1 *server.Object) int32 {
 	return nox_xxx_itemCheckReadinessEffect_4E0960(a1)
 }
 
-func ctest_nox_xxx_mapGenFinishSpellbook_527DB0(a1 int32, a2 int8) int32 {
+func ctest_nox_xxx_mapGenFinishSpellbook_527DB0(a1 *server.Object, a2 int8) int32 {
 	return nox_xxx_mapGenFinishSpellbook_527DB0(a1, a2)
 }
 
-func ctest_sub_527D50(a1 int32, a2 unsafe.Pointer) int32 {
+func ctest_sub_527D50(a1 *server.Object, a2 unsafe.Pointer) int32 {
 	return sub_527D50(a1, (*int8)(a2))
 }

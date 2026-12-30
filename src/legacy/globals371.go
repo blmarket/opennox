@@ -9,9 +9,9 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func boltFX(pos unsafe.Pointer) {
+func boltFX(pos *float2) {
 	op := byte(130)
-	nox_xxx_netSendPointFx_522FF0(int8(op), (*float2)(pos))
+	nox_xxx_netSendPointFx_522FF0(int8(op), pos)
 }
 
 func nox_xxx_spellEnergyBoltStop_52E820(id int32) int32 {
@@ -19,12 +19,12 @@ func nox_xxx_spellEnergyBoltStop_52E820(id int32) int32 {
 	if caster := unsafe.Pointer(asDurSpell(p).Caster16); caster != nil {
 		nox_xxx_spellCancelDurSpell_4FEB10(43, (*nox_object_t)(caster))
 	}
-	boltFX(unsafe.Pointer(&(*server.DurSpell)(p).Pos))
+	boltFX((*float2)(unsafe.Pointer(&(*server.DurSpell)(p).Pos)))
 	return 0
 }
 
-func boltFacing(src, dst unsafe.Pointer) bool {
-	return nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&AsObjectP(src).PosVec)), int32(int16(uint16(AsObjectP(src).Direction1))), (*float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)))&1 != 0
+func boltFacing(src *server.Object, dst *server.Object) bool {
+	return nox_server_testTwoPointsAndDirection_4E6E50((*float2)(unsafe.Pointer(&src.PosVec)), int32(int16(uint16(src.Direction1))), (*float2)(unsafe.Pointer(&dst.PosVec)))&1 != 0
 }
 
 func nox_xxx_spellEnergyBoltSetTarget_52EC60(target, source int32) {
@@ -35,7 +35,7 @@ func nox_xxx_spellEnergyBoltSetTarget_52EC60(target, source int32) {
 	}
 	if source != 0 {
 		a, b := (*nox_object_t)(src), (*nox_object_t)(dst)
-		if nox_xxx_unitIsEnemyTo_5330C0(a, b) == 0 || memmap.Uint32(0x5D4594, 2487832) == 0 && (!boltFacing(src, dst) || nox_xxx_unitCanInteractWith_5370E0(a, b, 0) == 0) {
+		if nox_xxx_unitIsEnemyTo_5330C0(a, b) == 0 || memmap.Uint32(0x5D4594, 2487832) == 0 && (!boltFacing((*server.Object)(src), (*server.Object)(dst)) || nox_xxx_unitCanInteractWith_5370E0(a, b, 0) == 0) {
 			return
 		}
 	}
@@ -79,20 +79,20 @@ func nox_xxx_spellEnergyBoltTick_52E850(p unsafe.Pointer) int32 {
 	if trap {
 		if dst := findBoltTarget(start, r, caster, true); dst != nil {
 			boltDamage(dst, int32(uint32(uintptr(unsafe.Pointer(asDurSpell(p).Obj12)))), nox_float2int(float32(bal.Float("EnergyBoltGlyphDamage"))))
-			spellSound367(24, 0, int32(uintptr(dst)))
-			boltFX(unsafe.Pointer(&AsObjectP(dst).PosVec))
+			spellSound367(24, 0, (*nox_object_t)(dst))
+			boltFX((*float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)))
 		}
 		return 1
 	}
-	if uint8(AsObjectP(src).ObjClass)&2 != 0 && sub_4FEA70(caster, (*float2)(start)) != 0 {
+	if uint8(AsObjectP(src).ObjClass)&2 != 0 && sub_4FEA70((*server.Object)(intPtr(caster)), (*float2)(start)) != 0 {
 		return 1
 	}
-	if gameFrame()-asDurSpell(p).Frame60 > 2 && sub_4E6BD0(caster) != 0 {
+	if gameFrame()-asDurSpell(p).Frame60 > 2 && sub_4E6BD0((*server.Object)(intPtr(caster))) != 0 {
 		return 1
 	}
 	dst := unsafe.Pointer(asDurSpell(p).Target48)
 	obj := (*nox_object_t)(dst)
-	if dst != nil && (uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 || !boltFacing(src, dst) || nox_xxx_calcDistance_4E6C00(obj, unit) > float64(r) || nox_xxx_unitCanInteractWith_5370E0(unit, obj, 0) == 0) {
+	if dst != nil && (uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 || !boltFacing((*server.Object)(src), (*server.Object)(dst)) || nox_xxx_calcDistance_4E6C00(obj, unit) > float64(r) || nox_xxx_unitCanInteractWith_5370E0(unit, obj, 0) == 0) {
 		dst = nil
 		asDurSpell(p).Target48 = nil
 	}
@@ -108,7 +108,7 @@ func nox_xxx_spellEnergyBoltTick_52E850(p unsafe.Pointer) int32 {
 	prev := unsafe.Pointer(uintptr(asDurSpell(p).Field36))
 	if dst == nil {
 		if prev != nil {
-			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(prev))
+			nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(p), (*nox_object_t)(prev))
 			asDurSpell(p).Field36 = 0
 		}
 		return 0
@@ -118,14 +118,14 @@ func nox_xxx_spellEnergyBoltTick_52E850(p unsafe.Pointer) int32 {
 	asDurSpell(p).Field72 = int32(math.Float32bits(total - float32(amount)))
 	if prev != dst {
 		if prev != nil {
-			nox_xxx_netStopRaySpell_4FEF90(p, (*nox_object_t)(prev))
+			nox_xxx_netStopRaySpell_4FEF90((*server.DurSpell)(p), (*nox_object_t)(prev))
 		}
 		nox_xxx_netStartDurationRaySpell_4FF130(int32(uintptr(p)))
 	}
 	boltDamage(dst, caster, amount)
 	dst = unsafe.Pointer(asDurSpell(p).Target48)
 	if uint32(AsObjectP(dst).ObjFlags)&0x8020 != 0 {
-		boltFX(unsafe.Pointer(&AsObjectP(dst).PosVec))
+		boltFX((*float2)(unsafe.Pointer(&AsObjectP(dst).PosVec)))
 	}
 	asDurSpell(p).Field36 = uint32(uintptr(unsafe.Pointer(asDurSpell(p).Target48)))
 	if uint8(AsObjectP(src).ObjClass)&4 != 0 {
@@ -139,7 +139,7 @@ func nox_xxx_spellEnergyBoltTick_52E850(p unsafe.Pointer) int32 {
 	if uint8(AsObjectP(src).ObjClass)&4 != 0 {
 		nox_xxx_playerSetState_4FA020(unit, 10)
 		nox_xxx_playerManaSub_4EEBF0(caster, 1)
-		if nox_xxx_unitGetOldMana_4EEC80(caster) == 0 {
+		if nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(caster))) == 0 {
 			return 1
 		}
 	}

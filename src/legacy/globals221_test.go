@@ -136,9 +136,9 @@ func TestSlidersItemAmountDraws(t *testing.T) {
 				d = extra
 			}
 			if op < 2 {
-				ret = ctest_sub_4B51E0(w.addr(0), d.addr(0))
+				ret = ctest_sub_4B51E0(w.addr(0), (*gui.WindowData)(intPtr(d.addr(0))))
 			} else {
-				ret = ctest_sub_4B52C0(w.addr(0), d.addr(0))
+				ret = ctest_sub_4B52C0(w.addr(0), (*gui.WindowData)(intPtr(d.addr(0))))
 			}
 		case 4, 5:
 			// The sets of the functions (of no window too), and the functions of the window after
@@ -202,7 +202,7 @@ func TestSlidersItemAmountDraws(t *testing.T) {
 			}
 			it.set32(300, uint32(uintptr(ctestCallback())))
 			item.setPtr(0, it)
-			v := ctest_sub_4C0030(a1)
+			v := ctest_sub_4C0030((*nox_window)(intPtr(a1)))
 			c1, c2 := ctestCallbackArgs()
 			ret = []any{v, it[:300].clone(), c1 == vp.addr(0), c2 == it.addr(0)}
 		}

@@ -6,7 +6,7 @@ import "github.com/opennox/opennox/v1/internal/ccall"
 // and use objects by their functions of uses, ported to Go. They keep their C names and
 // signatures, for the C code that calls them.
 
-func sub_51D9C0(a1, a2, a3, a4, a5 int32) int32 {
+func sub_51D9C0(a1 int32, a2 int32, a3 int32, a4 int32, a5 *tilePlacement) int32 {
 	// Sets the tile a5 of the corner of the cell (a1, a2) of the grid (inside its borders), of the
 	// sides a3 and a4 (by 46): the edge of the cell, or the tile of the cell left or up of it.
 	if a1-1 <= 0 || a1 >= 127 || a2-1 <= 0 || a2 >= 127 {

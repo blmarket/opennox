@@ -40,7 +40,7 @@ func TestColorsOfPlayersBooks(t *testing.T) {
 		switch r.IntN(4) {
 		case 0:
 			if len(pls) != 0 {
-				ctest_nox_xxx_playerInitColors_461460(pls[r.IntN(len(pls))].ptr(0))
+				ctest_nox_xxx_playerInitColors_461460((*nox_playerInfo)(pls[r.IntN(len(pls))].ptr(0)))
 			}
 		case 1:
 			ret = ctest_sub_461520() == nil

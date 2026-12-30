@@ -1,8 +1,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/client/gui"
 )
 
@@ -10,4 +8,4 @@ var (
 	Sub_4C26F0 func(a1 *gui.Window) int
 )
 
-func sub_4C26F0(a1 unsafe.Pointer) int { return Sub_4C26F0(AsWindowP(a1)) }
+func sub_4C26F0(a1 *gui.Window) int { return Sub_4C26F0(a1) }

@@ -123,13 +123,13 @@ func TestSmallLegacyFiles282(t *testing.T) {
 		btn := newCmem(t, 64)
 		btn.set32(0, 9999)
 		btn.set32(36, 0xFF)
-		rBtnOther := ctest_nox_xxx_menuGameOnButton_445840(qWin.C(), 100, btn.ptr(0), 0)
-		rBtnDef := ctest_nox_xxx_menuGameOnButton_445840(qWin.C(), 16391, btn.ptr(0), 0)
+		rBtnOther := ctest_nox_xxx_menuGameOnButton_445840((*nox_window)(qWin.C()), 100, (*nox_window)(btn.ptr(0)), 0)
+		rBtnDef := ctest_nox_xxx_menuGameOnButton_445840((*nox_window)(qWin.C()), 16391, (*nox_window)(btn.ptr(0)), 0)
 		btn9004 := newCmem(t, 64)
 		btn9004.set32(0, 9004)
 		btn9004.set32(36, 0xFF)
 		calls = nil
-		rBtn4 := ctest_nox_xxx_menuGameOnButton_445840(qWin.C(), 16391, btn9004.ptr(0), 0)
+		rBtn4 := ctest_nox_xxx_menuGameOnButton_445840((*nox_window)(qWin.C()), 16391, (*nox_window)(btn9004.ptr(0)), 0)
 		res = append(res, "guiquit", uint32(flOpen), uint32(flClosed), uint32(flSolo), rBtnOther, rBtnDef, btn.u32(36), rBtn4, btn9004.u32(36), len(calls))
 	}
 
@@ -147,11 +147,11 @@ func TestSmallLegacyFiles282(t *testing.T) {
 		*ctestvar_dword_5d4594_1045688_282() = uint32(uintptr(ch507.C()))
 		*ctestvar_dword_5d4594_1045692_282() = uint32(uintptr(ch509.C()))
 
-		rAlready := ctest_nox_xxx_guiServerPlayersLoad_456270(0)
-		rOther := ctest_sub_4567C0(0, 123, ch509.C(), 0)
+		rAlready := ctest_nox_xxx_guiServerPlayersLoad_456270(nil)
+		rOther := ctest_sub_4567C0(0, 123, (*nox_window)(ch509.C()), 0)
 		calls = nil
-		rRename := ctest_sub_4567C0(0, 16391, ch509.C(), 0)
-		r10502 := ctest_sub_4567C0(0, 16400, ch502.C(), 0)
+		rRename := ctest_sub_4567C0(0, 16391, (*nox_window)(ch509.C()), 0)
+		r10502 := ctest_sub_4567C0(0, 16400, (*nox_window)(ch502.C()), 0)
 
 		// sub_457010 & sub_457230
 		teamMem := newCmem(t, 80)
@@ -173,16 +173,16 @@ func TestSmallLegacyFiles282(t *testing.T) {
 		drBook.set32(28*4, 0x100)
 		drBook.set32(29*4, 1)
 		drBook.set32(108*4, 0)
-		sBook0 := ctest_nox_xxx_clientAskInfoMb_4BF050(drBook.ptr(0))
+		sBook0 := ctest_nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(drBook.ptr(0)))
 		bookValAfter := drBook.u32(108 * 4)
-		sBook137 := ctest_nox_xxx_clientAskInfoMb_4BF050(drBook.ptr(0))
+		sBook137 := ctest_nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(drBook.ptr(0)))
 
 		// Scroll (flags 0x100, sub 2, val 0 -> sets 41)
 		drScr := newCmem(t, 512)
 		drScr.set32(28*4, 0x100)
 		drScr.set32(29*4, 2)
 		drScr.set32(108*4, 0)
-		_ = ctest_nox_xxx_clientAskInfoMb_4BF050(drScr.ptr(0))
+		_ = ctest_nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(drScr.ptr(0)))
 		scrValAfter := drScr.u32(108 * 4)
 
 		// Ability book (flags 0x100, sub 4, val 0 -> sets 6)
@@ -190,14 +190,14 @@ func TestSmallLegacyFiles282(t *testing.T) {
 		drAb.set32(28*4, 0x100)
 		drAb.set32(29*4, 4)
 		drAb.set32(108*4, 0)
-		_ = ctest_nox_xxx_clientAskInfoMb_4BF050(drAb.ptr(0))
+		_ = ctest_nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(drAb.ptr(0)))
 		abValAfter := drAb.u32(108 * 4)
 
 		// Equipment with missing def -> NoArmsInfo
 		drEq := newCmem(t, 512)
 		drEq.set32(28*4, 0x1000000)
 		drEq.set32(27*4, 0)
-		sEq := ctest_nox_xxx_clientAskInfoMb_4BF050(drEq.ptr(0))
+		sEq := ctest_nox_xxx_clientAskInfoMb_4BF050((*nox_drawable)(drEq.ptr(0)))
 
 		res = append(res, "tooltip", sNil, sBook0, bookValAfter, sBook137, scrValAfter, abValAfter, sEq)
 	}
@@ -228,22 +228,22 @@ func TestSmallLegacyFiles282(t *testing.T) {
 		dr.set8(442, 6)
 
 		calls = nil
-		r1 := ctest_sub_4B6770(vp.ptr(0), dr.ptr(0), 0xFFFFFF, 0x00FF00)
-		r2 := ctest_nox_thing_magic_sparkle_draw(vp.ptr(0), dr.ptr(0))
-		r3 := ctest_nox_thing_pixie_draw(vp.ptr(0), dr.ptr(0))
-		r4 := ctest_nox_thing_pixie_dust_draw(vp.ptr(0), dr.ptr(0))
-		r5 := ctest_nox_thing_blue_rain_spark_draw(vp.ptr(0), dr.ptr(0))
-		r6 := ctest_nox_thing_rain_orb_draw(vp.ptr(0), dr.ptr(0))
-		r7 := ctest_nox_thing_red_spark_draw(vp.ptr(0), dr.ptr(0))
-		r8 := ctest_nox_thing_blue_spark_draw(vp.ptr(0), dr.ptr(0))
-		r9 := ctest_nox_thing_cyan_spark_draw(vp.ptr(0), dr.ptr(0))
-		r10 := ctest_nox_thing_green_spark_draw(vp.ptr(0), dr.ptr(0))
-		r11 := ctest_nox_thing_yellow_spark_draw(vp.ptr(0), dr.ptr(0))
-		r12 := ctest_nox_thing_violet_spark_draw(vp.ptr(0), dr.ptr(0))
-		r13 := ctest_nox_thing_death_ball_spark_draw(vp.ptr(0), dr.ptr(0))
-		r14 := ctest_nox_thing_white_spark_draw(vp.ptr(0), dr.ptr(0))
-		r15 := ctest_nox_thing_glow_orb_draw(vp.ptr(0), dr.ptr(0))
-		r16 := ctest_nox_thing_glow_orb_move_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_sub_4B6770((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)), 0xFFFFFF, 0x00FF00)
+		r2 := ctest_nox_thing_magic_sparkle_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r3 := ctest_nox_thing_pixie_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r4 := ctest_nox_thing_pixie_dust_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r5 := ctest_nox_thing_blue_rain_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r6 := ctest_nox_thing_rain_orb_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r7 := ctest_nox_thing_red_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r8 := ctest_nox_thing_blue_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r9 := ctest_nox_thing_cyan_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r10 := ctest_nox_thing_green_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r11 := ctest_nox_thing_yellow_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r12 := ctest_nox_thing_violet_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r13 := ctest_nox_thing_death_ball_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r14 := ctest_nox_thing_white_spark_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r15 := ctest_nox_thing_glow_orb_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
+		r16 := ctest_nox_thing_glow_orb_move_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 
 		res = append(res, "glowdraw", r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, dr.u16(104), len(calls))
 	}

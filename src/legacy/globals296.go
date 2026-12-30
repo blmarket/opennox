@@ -91,8 +91,8 @@ type reportPlayer struct {
 	_              [3]byte
 }
 
-func sub_4282F0(a1 int32, a2 int32, a3 uint32) unsafe.Pointer {
-	r := (*gameReport)(intPtr(a1))
+func sub_4282F0(a1 *gameReport, a2 *reportPlayer, a3 uint32) unsafe.Pointer {
+	r := a1
 	if r.Names != nil {
 		for _, name := range unsafe.Slice(r.Names, uint32(dword_5d4594_741332)) {
 			alloc.FreePinned(unsafe.Pointer(name))
@@ -115,7 +115,7 @@ func sub_4282F0(a1 int32, a2 int32, a3 uint32) unsafe.Pointer {
 	r.PAR = (*byte)(alloc.AllocPinned(uintptr(a3), 1))
 	result := unsafe.Pointer(r.PAR)
 	if a3 != 0 {
-		players := unsafe.Slice((*reportPlayer)(intPtr(a2)), a3)
+		players := unsafe.Slice(a2, a3)
 		for i := range players {
 			pl := &players[i]
 			cStrcpy(&names[i][0], &pl.Name[0])
@@ -187,7 +187,7 @@ func sub_4285C0(a1 *int16) *int8 {
 	return result
 }
 
-func sub_428810(a1 int32, a2 int32) int32 {
+func sub_428810(a1 *gameReport, a2 int32) int32 {
 	v2 := sub_42ADA0(a1, a2, int16(memmap.Int16(0x5D4594, 741308)), (*uint32)(memmap.PtrOff(0x5D4594, 741312)))
 	v3 := sub_42A8B0((*uint8)(unsafe.Pointer(v2)), (*int32)(memmap.PtrOff(0x5D4594, 741312)))
 	alloc.FreePinned(unsafe.Pointer(v2))

@@ -14,16 +14,16 @@ func nox_xxx_pickupUse_4F34D0(a1, a2, a3 int32) int32 {
 	return int32(nox_xxx_pickupDefault_4F31E0((*nox_object_t)(intPtr(a1)), (*nox_object_t)(intPtr(a2)), int(a3)))
 }
 
-func nox_xxx_pickupTrap_4F3510(a1, a2, a3 int32) int32 {
+func nox_xxx_pickupTrap_4F3510(a1 int32, a2 *nox_object_t, a3 int32) int32 {
 	// Picks up the trap a2 owned by a1 (or a1 itself) by default, with the sound 824; of others, the
 	// sound 925 of a player a1 (of its code at 36), and 0.
-	if nox_xxx_unitHasThatParent_4EC4F0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1))) == 0 {
+	if nox_xxx_unitHasThatParent_4EC4F0(a2, (*nox_object_t)(intPtr(a1))) == 0 {
 		if uint8(AsObjectP(intPtr(a1)).ObjClass)&4 != 0 {
 			nox_xxx_aud_501960(925, (*nox_object_t)(intPtr(a1)), 2, int32(AsObjectP(intPtr(a1)).NetCode))
 		}
 		return 0
 	}
-	v3 := nox_xxx_pickupDefault_4F31E0((*nox_object_t)(intPtr(a1)), (*nox_object_t)(intPtr(a2)), int(a3))
+	v3 := nox_xxx_pickupDefault_4F31E0((*nox_object_t)(intPtr(a1)), a2, int(a3))
 	if v3 != 0 {
 		nox_xxx_aud_501960(824, (*nox_object_t)(intPtr(a1)), 0, 0)
 	}

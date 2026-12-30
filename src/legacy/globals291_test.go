@@ -11,6 +11,7 @@ import (
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles291(t *testing.T) {
@@ -172,7 +173,7 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		for i, pt := range pts {
 			p1[0], p1[1] = pt[0], pt[1]
 			out[0], out[1] = -99, -99
-			res := ctest_sub_54A990(unsafe.Pointer(&p1[0]), 15.0, int32(uintptr(box)), unsafe.Pointer(&out[0]))
+			res := ctest_sub_54A990((*float2)(unsafe.Pointer(&p1[0])), 15.0, (*server.Object)(box), (*float2)(unsafe.Pointer(&out[0])))
 			logf("54A990_%d=%.6f out=(%.6f,%.6f)", i, res, out[0], out[1])
 		}
 	}
@@ -267,12 +268,12 @@ func TestSmallLegacyFiles291(t *testing.T) {
 
 		obj, freeObj := alloc.Malloc(1024)
 		defer freeObj()
-		stU32(obj, 36, 7)      // netCode
-		stF32(obj, 168, 2.0)   // mass (offset 168)
-		stF32(obj, 184, 20.0)  // width
-		stF32(obj, 188, 20.0)  // height
-		stF32(obj, 80, 3.0)    // vx
-		stF32(obj, 84, -4.0)   // vy
+		stU32(obj, 36, 7)     // netCode
+		stF32(obj, 168, 2.0)  // mass (offset 168)
+		stF32(obj, 184, 20.0) // width
+		stF32(obj, 188, 20.0) // height
+		stF32(obj, 80, 3.0)   // vx
+		stF32(obj, 84, -4.0)  // vy
 
 		a2, freeA2 := alloc.Make([]float32{}, 2)
 		defer freeA2()
@@ -288,7 +289,7 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		a3[0], a3[1] = 10, 10
 		a4[0], a4[1], a4[2], a4[3] = 0, 0, 20, 20
 		a5[0], a5[1] = 50, 10
-		rMiss1 := ctest_sub_550760(int32(uintptr(obj)), unsafe.Pointer(&a2[0]), unsafe.Pointer(&a3[0]), unsafe.Pointer(&a4[0]), unsafe.Pointer(&a5[0]), 10.0)
+		rMiss1 := ctest_sub_550760(int32(uintptr(obj)), (*float2)(unsafe.Pointer(&a2[0])), (*float2)(unsafe.Pointer(&a3[0])), (*float4)(unsafe.Pointer(&a4[0])), (*float2)(unsafe.Pointer(&a5[0])), 10.0)
 		logf("550760_miss=%d", rMiss1)
 
 		// sub_550760 hit with crossing
@@ -296,7 +297,7 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		a3[0], a3[1] = 10, 8
 		a4[0], a4[1], a4[2], a4[3] = 0, 2, 20, 22
 		a5[0], a5[1] = 5, 10
-		rHit1 := ctest_sub_550760(int32(uintptr(obj)), unsafe.Pointer(&a2[0]), unsafe.Pointer(&a3[0]), unsafe.Pointer(&a4[0]), unsafe.Pointer(&a5[0]), 20.0)
+		rHit1 := ctest_sub_550760(int32(uintptr(obj)), (*float2)(unsafe.Pointer(&a2[0])), (*float2)(unsafe.Pointer(&a3[0])), (*float4)(unsafe.Pointer(&a4[0])), (*float2)(unsafe.Pointer(&a5[0])), 20.0)
 		logf("550760_hit=%d pos=(%.4f,%.4f) vel=(%.4f,%.4f) force=(%.4f,%.4f)",
 			rHit1, ldF32(obj, 64), ldF32(obj, 68), ldF32(obj, 80), ldF32(obj, 84), ldF32(obj, 88), ldF32(obj, 92))
 
@@ -305,7 +306,7 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		a3[0], a3[1] = 10, 10
 		a4[0], a4[1], a4[2], a4[3] = 0, 0, 20, 20
 		a5[0], a5[1] = 10, 50
-		rMiss2 := ctest_sub_550A10(int32(uintptr(obj)), unsafe.Pointer(&a2[0]), unsafe.Pointer(&a3[0]), unsafe.Pointer(&a4[0]), unsafe.Pointer(&a5[0]), 10.0)
+		rMiss2 := ctest_sub_550A10(int32(uintptr(obj)), (*float2)(unsafe.Pointer(&a2[0])), (*float2)(unsafe.Pointer(&a3[0])), (*float4)(unsafe.Pointer(&a4[0])), (*float2)(unsafe.Pointer(&a5[0])), 10.0)
 		logf("550A10_miss=%d", rMiss2)
 
 		// sub_550A10 hit with crossing
@@ -317,7 +318,7 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		a3[0], a3[1] = 12, 10
 		a4[0], a4[1], a4[2], a4[3] = -2, 0, 18, 20
 		a5[0], a5[1] = 10, 5
-		rHit2 := ctest_sub_550A10(int32(uintptr(obj)), unsafe.Pointer(&a2[0]), unsafe.Pointer(&a3[0]), unsafe.Pointer(&a4[0]), unsafe.Pointer(&a5[0]), 20.0)
+		rHit2 := ctest_sub_550A10(int32(uintptr(obj)), (*float2)(unsafe.Pointer(&a2[0])), (*float2)(unsafe.Pointer(&a3[0])), (*float4)(unsafe.Pointer(&a4[0])), (*float2)(unsafe.Pointer(&a5[0])), 20.0)
 		logf("550A10_hit=%d pos=(%.4f,%.4f) vel=(%.4f,%.4f) force=(%.4f,%.4f)",
 			rHit2, ldF32(obj, 64), ldF32(obj, 68), ldF32(obj, 80), ldF32(obj, 84), ldF32(obj, 88), ldF32(obj, 92))
 	}
@@ -338,7 +339,7 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		}
 		for i, c := range cases {
 			p1[0], p1[1], p2[0], p2[1] = c[0], c[1], c[2], c[3]
-			logf("550CB0_%d=%d", i, ctest_sub_550CB0(unsafe.Pointer(&p1[0]), unsafe.Pointer(&p2[0])))
+			logf("550CB0_%d=%d", i, ctest_sub_550CB0((*float2)(unsafe.Pointer(&p1[0])), (*float2)(unsafe.Pointer(&p2[0]))))
 		}
 	}
 
@@ -354,16 +355,16 @@ func TestSmallLegacyFiles291(t *testing.T) {
 		// Overlapping segment r1=(0,0)-(100,100) and box r2=(20,20)-(80,80)
 		r1[0], r1[1], r1[2], r1[3] = 0, 0, 100, 100
 		r2[0], r2[1], r2[2], r2[3] = 20, 20, 80, 80
-		n1 := ctest_sub_5516A0(unsafe.Pointer(&r1[0]), unsafe.Pointer(&r2[0]), unsafe.Pointer(&pts[0]), 4, 0)
+		n1 := ctest_sub_5516A0((*float4)(unsafe.Pointer(&r1[0])), (*float4)(unsafe.Pointer(&r2[0])), (*float2)(unsafe.Pointer(&pts[0])), 4, 0)
 		logf("5516A0_hit=%d pts=(%.2f,%.2f),(%.2f,%.2f)", n1, pts[0], pts[1], pts[2], pts[3])
 
 		// Capped at a4=1
-		n2 := ctest_sub_5516A0(unsafe.Pointer(&r1[0]), unsafe.Pointer(&r2[0]), unsafe.Pointer(&pts[0]), 1, 0)
+		n2 := ctest_sub_5516A0((*float4)(unsafe.Pointer(&r1[0])), (*float4)(unsafe.Pointer(&r2[0])), (*float2)(unsafe.Pointer(&pts[0])), 1, 0)
 		logf("5516A0_cap1=%d pt=(%.2f,%.2f)", n2, pts[0], pts[1])
 
 		// Non-overlapping
 		r1[0], r1[1], r1[2], r1[3] = 0, 0, 10, 10
-		n3 := ctest_sub_5516A0(unsafe.Pointer(&r1[0]), unsafe.Pointer(&r2[0]), unsafe.Pointer(&pts[0]), 4, 0)
+		n3 := ctest_sub_5516A0((*float4)(unsafe.Pointer(&r1[0])), (*float4)(unsafe.Pointer(&r2[0])), (*float2)(unsafe.Pointer(&pts[0])), 4, 0)
 		logf("5516A0_miss=%d", n3)
 	}
 

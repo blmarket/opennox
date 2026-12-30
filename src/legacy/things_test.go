@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/stretchr/testify/require"
 )
 
@@ -94,7 +95,7 @@ func TestThingReadEDGE(t *testing.T) {
 		n := len(b.b)
 		b.bytes(8)
 		buf := newCmem(t, 256)
-		r, off := memfileCall(t, b.b, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_EDGE_414E70(f, buf.ptr(0)) })
+		r, off := memfileCall(t, b.b, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_EDGE_414E70((*nox_memfile)(f), buf.ptr(0)) })
 		require.Equal(t, ok, r != 0, "seed %d", seed)
 		require.Equal(t, n, off, "seed %d", seed)
 		res = append(res, r, off, buf.clone())
@@ -135,7 +136,7 @@ func TestThingReadWALL(t *testing.T) {
 		n := len(b.b)
 		b.bytes(8)
 		buf := newCmem(t, 256)
-		r, off := memfileCall(t, b.b, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_WALL_414F60(f, buf.ptr(0)) })
+		r, off := memfileCall(t, b.b, func(f unsafe.Pointer) int32 { return ctest_nox_thing_read_WALL_414F60((*nox_memfile)(f), buf.ptr(0)) })
 		require.Equal(t, ok, r != 0, "seed %d", seed)
 		require.Equal(t, n, off, "seed %d", seed)
 		res = append(res, r, off, buf.clone())
@@ -205,7 +206,9 @@ func TestLoadVectorAnimated(t *testing.T) {
 		for i := range a {
 			a[i] = 0xEE
 		}
-		r, off := memfileCall(t, b.b, func(f unsafe.Pointer) int32 { return ctest_nox_xxx_loadVectorAnimated_44B8B0(a.addr(0), f) })
+		r, off := memfileCall(t, b.b, func(f unsafe.Pointer) int32 {
+			return ctest_nox_xxx_loadVectorAnimated_44B8B0((*client.AnimationVector)(intPtr(a.addr(0))), (*nox_memfile)(f))
+		})
 		require.Equal(t, int32(1), r)
 		require.Equal(t, n, off)
 		res = append(res, a.clone())

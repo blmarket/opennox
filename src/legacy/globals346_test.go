@@ -120,7 +120,7 @@ func TestSmallLegacyFiles346(t *testing.T) {
 		// Direct SpellBook with custom bitmask
 		initBuf[4] = 1
 		initBuf[8+5] = 1
-		sb := g346RewardSpellBook(marker.CObj(), 2)
+		sb := g346RewardSpellBook(marker, 2)
 		if sb != nil {
 			sbBuf := unsafe.Slice((*byte)(sb), 768)
 			ud := unsafe.Pointer(uintptr(getU32(sbBuf, 736)))
@@ -136,7 +136,7 @@ func TestSmallLegacyFiles346(t *testing.T) {
 		*memmap.PtrPtr(0x587000, 70500+4*3) = unsafe.Pointer(gName)
 		initBuf[4] = 4
 		initBuf[151+3] = 1
-		fg := g346RewardFieldGuide(marker.CObj(), 2)
+		fg := g346RewardFieldGuide(marker, 2)
 		if fg != nil {
 			fgBuf := unsafe.Slice((*byte)(fg), 768)
 			ud := unsafe.Pointer(uintptr(getU32(fgBuf, 736)))
@@ -214,7 +214,7 @@ func TestSmallLegacyFiles346(t *testing.T) {
 		rec32("defItems", getU32(plrBuf, 16), uint32(getU16(hpBuf, 0)), uint32(getU16(plrUD, 4)), getU32(plBuf, 4700))
 
 		// unitInitPlayer (pl[4700] is already 1)
-		_ = g346UnitInitPlayer(plr.CObj())
+		_ = g346UnitInitPlayer((*nox_object_t)(plr.CObj()))
 		rec32("initPlr", uint32(plBuf[3684]), uint32(getU16(hpBuf, 4)))
 
 		// sub_4EFF10

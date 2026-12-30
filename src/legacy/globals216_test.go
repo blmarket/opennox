@@ -120,9 +120,9 @@ func TestHealthManaColorsMaterials(t *testing.T) {
 		case 1:
 			ret = result(ctest_sub_4B9650(int32(typ)), find(s.Modif.Dword_5d4594_251600))
 		case 2:
-			ret = result(ctest_sub_4B95D0(dr.ptr(0)), last(s.Modif.Dword_5d4594_251600))
+			ret = result(ctest_sub_4B95D0((*nox_drawable)(dr.ptr(0))), last(s.Modif.Dword_5d4594_251600))
 		default:
-			ret = result(ctest_sub_4B96F0(dr.ptr(0)), last(s.Modif.Dword_5d4594_251608))
+			ret = result(ctest_sub_4B96F0((*nox_drawable)(dr.ptr(0))), last(s.Modif.Dword_5d4594_251608))
 		}
 		res = append(res, ret, *r.data)
 	}

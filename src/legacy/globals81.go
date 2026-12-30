@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -91,7 +92,7 @@ func sub_467930(a1, a2, a3 int32) *int8 {
 		return nil
 	}
 	d := *(*unsafe.Pointer)(cell)
-	w := drawableEffectWords(d)
+	w := drawableEffectWords((*client.Drawable)(d))
 	w[8] = uint16(a2)
 	w[9] = uint16(a3)
 	if (*invCell81)(cell).Field132 == 1 {

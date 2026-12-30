@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -30,7 +33,7 @@ func ctest_sub_57AE30(a1 unsafe.Pointer) int32 {
 	return sub_57AE30((*int8)(a1))
 }
 
-func ctest_sub_532040(a1 int32, a2 int32) int32 {
+func ctest_sub_532040(a1 int32, a2 *server.MonsterUpdateData) int32 {
 	return sub_532040(a1, a2)
 }
 
@@ -38,8 +41,8 @@ func ctest_sub_4EA2C0(a1 int32, a2 int32) {
 	sub_4EA2C0(a1, a2)
 }
 
-func ctest_nox_xxx_unitTransferSlaves_4EC4B0(a1 unsafe.Pointer) {
-	nox_xxx_unitTransferSlaves_4EC4B0((*nox_object_t)(a1))
+func ctest_nox_xxx_unitTransferSlaves_4EC4B0(a1 *nox_object_t) {
+	nox_xxx_unitTransferSlaves_4EC4B0(a1)
 }
 
 func ctest_nox_xxx_netGetUnitByExtent_4ED020(a1 int32) int32 {

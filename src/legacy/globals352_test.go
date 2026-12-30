@@ -16,10 +16,11 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/internal/cryptfile"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestSmallLegacyFiles352(t *testing.T) {
@@ -295,7 +296,7 @@ func TestSmallLegacyFiles352(t *testing.T) {
 			defer closeFile(f)
 			for i := 0; i < 20; i++ {
 				lineBuf.set32(0, 0)
-				r := g352MapGenReadLine(f, lineBuf.ptr(0))
+				r := g352MapGenReadLine((*FILE)(f), lineBuf.ptr(0))
 				str := g352GoStr(lineBuf.ptr(0))
 				rec32("line_"+tag, uint32(r), uint32(len(str)))
 				if r == 0 {
@@ -379,10 +380,10 @@ func TestSmallLegacyFiles352(t *testing.T) {
 			defer closeFile(f)
 			buf := memmap.PtrOff(0x5D4594, 2487264)
 			for _, want := range tc.want {
-				require.Equal(t, int32(1), g352MapGenReadLine(f, buf))
+				require.Equal(t, int32(1), g352MapGenReadLine((*FILE)(f), buf))
 				require.Equal(t, want, g352GoStr(buf))
 			}
-			require.Zero(t, g352MapGenReadLine(f, buf))
+			require.Zero(t, g352MapGenReadLine((*FILE)(f), buf))
 		})
 	}
 
@@ -414,7 +415,7 @@ func TestSmallLegacyFiles352(t *testing.T) {
 			skeleton %s
 			END
 		`, sk1))
-		r := g352GenReadAlgData(algDst.ptr(0), f)
+		r := g352GenReadAlgData((*mapgen.Theme)(algDst.ptr(0)), (*FILE)(f))
 		closeFile(f)
 		rec32("alg_full", uint32(r))
 		recBytes("alg_full_mem", unsafe.Slice((*byte)(algDst.ptr(0)), 80))
@@ -426,23 +427,23 @@ func TestSmallLegacyFiles352(t *testing.T) {
 			skeleton %s
 			END
 		`, sk0))
-		r2 := g352GenReadAlgData(algDst.ptr(0), f2)
+		r2 := g352GenReadAlgData((*mapgen.Theme)(algDst.ptr(0)), (*FILE)(f2))
 		closeFile(f2)
 		rec32("alg_sk0", uint32(r2))
 		recBytes("alg_sk0_mem", unsafe.Slice((*byte)(algDst.ptr(0)), 80))
 
 		f3 := openText("skeleton UNKNOWN_SKEL\nEND\n")
-		r3 := g352GenReadAlgData(algDst.ptr(0), f3)
+		r3 := g352GenReadAlgData((*mapgen.Theme)(algDst.ptr(0)), (*FILE)(f3))
 		closeFile(f3)
 		rec32("alg_sk_unk", uint32(r3), algDst.u32(0))
 
 		// Truncated before END and truncated after key
 		f4 := openText("midHallLength 11\n")
-		rec32("alg_eof1", uint32(g352GenReadAlgData(algDst.ptr(0), f4)))
+		rec32("alg_eof1", uint32(g352GenReadAlgData((*mapgen.Theme)(algDst.ptr(0)), (*FILE)(f4))))
 		closeFile(f4)
 
 		f5 := openText("midHallLength\n")
-		rec32("alg_eof2", uint32(g352GenReadAlgData(algDst.ptr(0), f5)))
+		rec32("alg_eof2", uint32(g352GenReadAlgData((*mapgen.Theme)(algDst.ptr(0)), (*FILE)(f5))))
 		closeFile(f5)
 	}
 
@@ -475,7 +476,7 @@ func TestSmallLegacyFiles352(t *testing.T) {
 		}
 
 		// Missing theme -> returns 0, defaults initialized
-		hashTheme("thm_missing", g352MapGenReadTheme(thmBuf.ptr(0), "does_not_exist"))
+		hashTheme("thm_missing", g352MapGenReadTheme((*mapgen.Theme)(thmBuf.ptr(0)), "does_not_exist"))
 
 		// Theme with ALGORITHM_DATA + AMBIENT_LIGHT (no decors -> CheckSettings fails -> returns 0)
 		writeEncTheme("basic", `
@@ -486,22 +487,22 @@ func TestSmallLegacyFiles352(t *testing.T) {
 			END
 			AMBIENT_LIGHT 10 20 30
 		`)
-		rBasic := g352MapGenReadTheme(thmBuf.ptr(0), "basic")
+		rBasic := g352MapGenReadTheme((*mapgen.Theme)(thmBuf.ptr(0)), "basic")
 		// Note: seed 777 overwrote a1[19] so it's deterministic!
 		rec32("thm_basic", uint32(rBasic), thmBuf.u32(4), thmBuf.u32(64), thmBuf.u32(76), thmBuf.u32(134*4), thmBuf.u32(135*4), thmBuf.u32(136*4))
 		require.Equal(t, uint32(math.Float32bits(1800.25)), thmBuf.u32(64))
 
 		// Theme with unknown section -> returns 0
 		writeEncTheme("badsec", "UNKNOWN_SECTION\n")
-		hashTheme("thm_badsec", g352MapGenReadTheme(thmBuf.ptr(0), "badsec"))
+		hashTheme("thm_badsec", g352MapGenReadTheme((*mapgen.Theme)(thmBuf.ptr(0)), "badsec"))
 
 		// Theme with truncated AMBIENT_LIGHT -> returns 0
 		writeEncTheme("badamb", "AMBIENT_LIGHT 10 20\n")
-		hashTheme("thm_badamb", g352MapGenReadTheme(thmBuf.ptr(0), "badamb"))
+		hashTheme("thm_badamb", g352MapGenReadTheme((*mapgen.Theme)(thmBuf.ptr(0)), "badamb"))
 
 		for _, input := range []string{"AMBIENT_LIGHT", "AMBIENT_LIGHT 10", "EXIT UNKNOWN END"} {
 			writeEncTheme("partial", input+"\n")
-			require.Zero(t, g352MapGenReadTheme(thmBuf.ptr(0), "partial"), input)
+			require.Zero(t, g352MapGenReadTheme((*mapgen.Theme)(thmBuf.ptr(0)), "partial"), input)
 		}
 
 		oldTmpl := g353GetTmplPtr()
@@ -527,7 +528,7 @@ func TestSmallLegacyFiles352(t *testing.T) {
 			DECOR HALL Passage FREQUENCY VERY_RARE END
 			DECOR BACKDROP Sky FREQUENCY HARDLY_EVER END
 		`, object, group))
-		ret := g352MapGenReadTheme(thmBuf.ptr(0), "complete")
+		ret := g352MapGenReadTheme((*mapgen.Theme)(thmBuf.ptr(0)), "complete")
 		require.Equal(t, int32(1), ret, "last token %q, rooms %d, halls %d, backdrops %d", g352GoStr(memmap.PtrOff(0x5D4594, 2487264)), thmBuf.u32(92), thmBuf.u32(124), thmBuf.u32(188))
 		require.Equal(t, "NextMap", g352GoStr(thmBuf.ptr(476)))
 		for off, freq := range map[int]uint32{88: 500, 120: 10, 184: 1} {

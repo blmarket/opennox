@@ -77,7 +77,7 @@ func TestVotesCount(t *testing.T) {
 			setWstr(name, 0, names[r.IntN(3)])
 			ctest_sub_506C90(int32(r.IntN(5)), unit(), name.ptr(0))
 		} else {
-			ret = ctest_sub_507000(votes[r.IntN(len(votes))].ptr(0))
+			ret = ctest_sub_507000((*nox_vote_t)(votes[r.IntN(len(votes))].ptr(0)))
 		}
 		var list testMems
 		for p := head.u32(0); p != 0 && len(list) < 20; p = cmemAt(unsafe.Pointer(uintptr(p)), 52).u32(44) {

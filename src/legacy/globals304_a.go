@@ -410,7 +410,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 		}
 		pickup, freePickup := newPickupData()
 		defer freePickup()
-		if nox_xxx_spritePickup_461660(int32(v104), int32(report.TypeID.value()), unsafe.Pointer(pickup)) == 0 {
+		if nox_xxx_spritePickup_461660(int32(v104), int32(report.TypeID.value()), pickup) == 0 {
 			nox_xxx_send2ServInvenFail_461630(int16(v104))
 		}
 		return 5, true
@@ -430,7 +430,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 		for i := range pickup.Modifiers {
 			pickup.Modifiers[i] = modifGetDescById(int32(report.Modifiers[i]))
 		}
-		if nox_xxx_spritePickup_461660(int32(v106), int32(report.TypeID.value()), unsafe.Pointer(pickup)) == 0 {
+		if nox_xxx_spritePickup_461660(int32(v106), int32(report.TypeID.value()), pickup) == 0 {
 			nox_xxx_send2ServInvenFail_461630(int16(v106))
 		}
 		return 9, true
@@ -826,7 +826,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			return 7, true
 		}
 		v136 := nox_get_thing(int(AsDrawableP(v134).TypeIDVal))
-		nox_xxx_spriteChangeIntensity_484D70_light_intensity(int32(uintptr(unsafe.Pointer(&AsDrawableP(v134).LightFlags))), v136.light_intensity)
+		nox_xxx_spriteChangeIntensity_484D70_light_intensity((*spriteLight)(unsafe.Pointer(&AsDrawableP(v134).LightFlags)), v136.light_intensity)
 		return 7, true
 
 	case 91: // MSG_REPORT_ITEM_ENCHANTMENT
@@ -838,7 +838,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			if v130 == 1 && (uint8(sub_467430())&8) == 0 && dr != 0 &&
 				!bool(nox_client_drawable_testBuff_4356C0((*nox_drawable)(intPtr(int32(dr))), 15)) {
 				v131 := nox_get_thing(int(AsDrawableP(intPtr(int32(dr))).TypeIDVal))
-				nox_xxx_spriteChangeIntensity_484D70_light_intensity(int32(uintptr(unsafe.Pointer(&AsDrawableP(intPtr(int32(dr))).LightFlags))), v131.light_intensity)
+				nox_xxx_spriteChangeIntensity_484D70_light_intensity((*spriteLight)(unsafe.Pointer(&AsDrawableP(intPtr(int32(dr))).LightFlags)), v131.light_intensity)
 			}
 		}
 		return 2, true
@@ -879,7 +879,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			v5 = nox_xxx_netSpriteByCodeDynamic_45A6F0(int(v85))
 		}
 		if v5 != nil {
-			nox_xxx_spriteChangeIntensity_484D70_light_intensity(int32(uintptr(unsafe.Pointer(&AsDrawableP(unsafe.Pointer(v5)).LightFlags))), float32(math.Float32frombits(binary.LittleEndian.Uint32(msg[3:]))))
+			nox_xxx_spriteChangeIntensity_484D70_light_intensity((*spriteLight)(unsafe.Pointer(&AsDrawableP(unsafe.Pointer(v5)).LightFlags)), float32(math.Float32frombits(binary.LittleEndian.Uint32(msg[3:]))))
 		}
 		return 7, true
 
@@ -1000,8 +1000,8 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 				for i := 0; i < 4; i++ {
 					teamBaseData(AsDrawableP(v5p)).Modifiers[i] = uint32(uintptr(nox_xxx_modifGetDescById_413330(int32(msg[3+i]))))
 				}
-				drawableEffectWords(v5p)[8] = 0xFFFF
-				drawableEffectWords(v5p)[9] = 0xFFFF
+				drawableEffectWords((*client.Drawable)(v5p))[8] = 0xFFFF
+				drawableEffectWords((*client.Drawable)(v5p))[9] = 0xFFFF
 			}
 		}
 		return 7, true
@@ -1029,7 +1029,7 @@ func cdecodePartA(a1, op int32, data *uint8, sz int32) (int32, bool) {
 			v287 := uint32(raw >> 15)
 			v288 := unsafe.Pointer(nox_npc_by_id(int(v285)))
 			if v288 != nil {
-				nox_init_npc(v288, int(binary.LittleEndian.Uint16(msg[1:])))
+				nox_init_npc((*server.NPC)(v288), int(binary.LittleEndian.Uint16(msg[1:])))
 			} else {
 				v288 = nox_new_npc(int(binary.LittleEndian.Uint16(msg[1:])))
 			}

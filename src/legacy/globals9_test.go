@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -29,8 +30,8 @@ func TestWndPointIn(t *testing.T) {
 			}
 			pos.set32(0, 100)
 			pos.set32(4, 0xFFFFFFFF)
-			res = append(res, ctest_sub_463370(w.ptr(0), pos.ptr(0), out.ptr(0)), out.clone())
-			require.Equal(t, int32(1), ctest_nox_xxx_wndScrollBoxDraw_4B5620(w.ptr(0), 0))
+			res = append(res, ctest_sub_463370(w.ptr(0), (*nox_point)(pos.ptr(0)), out.ptr(0)), out.clone())
+			require.Equal(t, int32(1), ctest_nox_xxx_wndScrollBoxDraw_4B5620((*nox_window)(w.ptr(0)), 0))
 		}
 	}
 	res = append(res, ctest_nox_xxx_wndPointInWnd_46AAB0(nil, 0, 0), ctest_nox_xxx_wndPointInWnd_46AAB0(nil, 1, 0))
@@ -47,7 +48,7 @@ func TestWndPointIn(t *testing.T) {
 	}
 	for _, x := range []int32{-1, 0, 10, 15, 30, 85, 90, 100} {
 		for _, y := range []int32{0, 11} {
-			res = append(res, ctest_nox_xxx_spellBoxPointToWnd_45DE60(box.addr(0), x, y))
+			res = append(res, ctest_nox_xxx_spellBoxPointToWnd_45DE60((*quickBar)(intPtr(box.addr(0))), x, y))
 		}
 	}
 	w := newCmem(t, ctestWindowSize)
@@ -66,7 +67,7 @@ func TestSecretWallByID(t *testing.T) {
 		s, wall := newCmem(t, 32), newCmem(t, 12)
 		wall.set16(10, []uint16{5, 0xFFFF, 7}[i])
 		s.setPtr(12, wall)
-		ctest_nox_xxx_wallSecretBlock_410760(s.ptr(0))
+		ctest_nox_xxx_wallSecretBlock_410760((*nox_wall_secret_t)(s.ptr(0)))
 		ws = append(ws, wall)
 	}
 	for _, c := range []struct {
@@ -116,7 +117,7 @@ func TestAudioDriverOfChannel(t *testing.T) {
 	g := cvar(ctestvar_dword_587000_155144()).restored(t)
 	drv := newCmem(t, 28)
 	g.setPtr(0, drv)
-	ctest_nox_common_list_clear_425760(drv.ptr(0))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(drv.ptr(0)))
 	out, idx := newCmem(t, 4), newCmem(t, 4)
 	var res []any
 	var ds testMems
@@ -147,11 +148,11 @@ func TestGridRoom(t *testing.T) {
 	off.set32(0, 0)
 	size.set32(0, 1)
 	a := newCmem(t, 8)
-	require.Equal(t, uintptr(0x1234), uintptr(ctest_sub_521290(a.ptr(0))))
+	require.Equal(t, uintptr(0x1234), uintptr(ctest_sub_521290((*int2)(a.ptr(0)))))
 	a.set32(4, 1)
-	require.Nil(t, ctest_sub_521290(a.ptr(0)))
+	require.Nil(t, ctest_sub_521290((*int2)(a.ptr(0))))
 	size.set32(0, 2)
-	require.Equal(t, uintptr(0x5678), uintptr(ctest_sub_521290(a.ptr(0))))
+	require.Equal(t, uintptr(0x5678), uintptr(ctest_sub_521290((*int2)(a.ptr(0)))))
 }
 
 func TestMonsterDirection(t *testing.T) {
@@ -163,7 +164,7 @@ func TestMonsterDirection(t *testing.T) {
 			obj.setPtr(748, ud)
 			ud.set16(40, v)
 			g2491552.set32(0, 0)
-			ctest_sub_548860(obj.addr(0), a)
+			ctest_sub_548860((*server.Object)(intPtr(obj.addr(0))), a)
 			res = append(res, ud.u16(40), ud.u32(28), g2491552.u32(0) == uint32(ud.addr(0)))
 		}
 	}
@@ -191,10 +192,10 @@ func TestDecay(t *testing.T) {
 		x := newObject(t)
 		x.set32(16, 0x400000)
 		all := append(testMems{x}, objs...)
-		res = append(res, all.ref(uint32(ctest_nox_xxx_decay_5116F0(x.ptr(0)))))
+		res = append(res, all.ref(uint32(ctest_nox_xxx_decay_5116F0((*nox_object_t)(x.ptr(0))))))
 		for len(objs) > 0 && r.IntN(3) != 0 {
 			i := r.IntN(len(objs))
-			res = append(res, all.ref(uint32(ctest_nox_xxx_decay_5116F0(objs[i].ptr(0)))), all.ref(head.u32(0)), all.words())
+			res = append(res, all.ref(uint32(ctest_nox_xxx_decay_5116F0((*nox_object_t)(objs[i].ptr(0))))), all.ref(head.u32(0)), all.words())
 			objs = append(objs[:i:i], objs[i+1:]...)
 		}
 		res = append(res, all.ref(uint32(ctest_nox_xxx_decayDestroy_5117B0())), head.u32(0), all.words())
@@ -237,7 +238,7 @@ func TestXferIndexedDirection(t *testing.T) {
 	for _, l := range []uint32{0, 1, 2, 0x7FFFFFFF, 0x80000000} {
 		lim.set32(0, l)
 		for a := int32(0); a < 8; a++ {
-			res = append(res, ctest_nox_xxx_xferIndexedDirection_509E20(a, out.ptr(0)), out.clone())
+			res = append(res, ctest_nox_xxx_xferIndexedDirection_509E20(a, (*int2)(out.ptr(0))), out.clone())
 		}
 	}
 	require.Equal(t, "3c9c2fbdfe191aefaf5172863ac7f643995b851e", hashResults(res...))

@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -58,23 +61,23 @@ func ctest_sub_4DA660(a1 int32, a2 unsafe.Pointer) int32 {
 	return sub_4DA660(a1, (*int8)(a2))
 }
 
-func ctest_nox_xxx_netNewPlayerMakePacket_4DDA90(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	nox_xxx_netNewPlayerMakePacket_4DDA90((*uint8)(a1), (*nox_playerInfo)(a2))
+func ctest_nox_xxx_netNewPlayerMakePacket_4DDA90(a1 unsafe.Pointer, a2 *nox_playerInfo) {
+	nox_xxx_netNewPlayerMakePacket_4DDA90((*uint8)(a1), a2)
 }
 
-func ctest_nox_xxx_inversionEffect_4E03D0(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 unsafe.Pointer) int32 {
+func ctest_nox_xxx_inversionEffect_4E03D0(a1 *spellEffectArg, a2 int32, a3 int32, a4 int32, a5 int32, a6 unsafe.Pointer) int32 {
 	return nox_xxx_inversionEffect_4E03D0(a1, a2, a3, a4, a5, (*int32)(a6))
 }
 
-func ctest_nox_xxx_gripEffect_4E0480(a1 int32, a2 int32, a3 int32, a4 int32, a5 int32, a6 unsafe.Pointer) int32 {
+func ctest_nox_xxx_gripEffect_4E0480(a1 *spellEffectArg, a2 int32, a3 int32, a4 int32, a5 int32, a6 unsafe.Pointer) int32 {
 	return nox_xxx_gripEffect_4E0480(a1, a2, a3, a4, a5, (*int32)(a6))
 }
 
-func ctest_sub_4E1400(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_4E1400(a1, (*uint32)(a2))
+func ctest_sub_4E1400(a1 *server.Object, a2 *server.Object) int32 {
+	return sub_4E1400(a1, a2)
 }
 
-func ctest_sub_4E1470(a1 int32) int32 {
+func ctest_sub_4E1470(a1 *server.Object) int32 {
 	return sub_4E1470(a1)
 }
 

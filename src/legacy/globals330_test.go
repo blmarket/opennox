@@ -244,7 +244,7 @@ func TestSmallLegacyFiles330(t *testing.T) {
 		resetMon()
 		*memmap.PtrFloat32(0x5D4594, 2487952) = 100.0
 		g330SetFound532390(0)
-		g330Sub532390(friendPtr, monPtr)
+		g330Sub532390(friendPtr, (*server.Object)(monPtr))
 		rec32("532390_hit", boolU32(g330GetFound532390() == uint32(uintptr(friendPtr))))
 
 		// Cooldown not ready -> pushes 50 & 1

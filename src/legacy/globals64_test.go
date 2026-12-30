@@ -85,7 +85,7 @@ func TestNamesFieldsObjects(t *testing.T) {
 			}
 			unit.setPtr(748, ud)
 			testDeleted = testDeleted[:0]
-			ctest_sub_4F7950(unit.ptr(0))
+			ctest_sub_4F7950((*nox_object_t)(unit.ptr(0)))
 			var deleted []any
 			for _, p := range testDeleted {
 				deleted = append(deleted, objs.ref(uint32(uintptr(p))))

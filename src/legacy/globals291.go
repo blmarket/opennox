@@ -41,7 +41,7 @@ func sub_545240(a1 int32, a2 *float32) int8 {
 	for uint16(AsObjectP(p1).Direction2) >= 256 {
 		AsObjectP(p1).Direction2 = server.Dir16(uint16(AsObjectP(p1).Direction2) - 256)
 	}
-	v7 := sub_534120(a1, &v9)
+	v7 := sub_534120((*server.Object)(intPtr(a1)), &v9)
 	if v7 != 0 {
 		v7 = int32(byte(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))))
 	}
@@ -65,7 +65,7 @@ func sub_545340(a1 int32) int8 {
 	for uint16(AsObjectP(p1).Direction2) >= 256 {
 		AsObjectP(p1).Direction2 = server.Dir16(uint16(AsObjectP(p1).Direction2) - 256)
 	}
-	v4 := sub_534120(a1, v3)
+	v4 := sub_534120((*server.Object)(intPtr(a1)), v3)
 	if v4 != 0 {
 		v4 = int32(byte(nox_xxx_monsterPopAction_50A160((*nox_object_t)(p1))))
 	}
@@ -81,7 +81,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 	v1 := unsafe.Pointer(ud)
 	v2 := unsafe.Pointer(&ud.AIStack[ud.AIStackInd])
 	var result *int32
-	if sub_534440(a1) == 0 {
+	if sub_534440((*server.Object)(intPtr(a1))) == 0 {
 		result = (*int32)(intPtr(int32(sub_545E60((*nox_object_t)(p1)))))
 		if result != nil {
 			return result
@@ -99,13 +99,13 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 			}
 			return result
 		}
-		if sub_5343C0(a1) != 0 {
+		if sub_5343C0((*server.Object)(intPtr(a1))) != 0 {
 			v5 := unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy)
 			v6 := float64((*server.AIStackItem)(v2).ArgF32(0)) - float64(AsObjectP(v5).PosVec.X)
 			v7 := float64((*server.AIStackItem)(v2).ArgF32(1)) - float64(AsObjectP(v5).PosVec.Y)
 			r := float64(asMonsterUpdate(v1).SightRange)
 			if r*r > v7*v7+v6*v6 {
-				if nox_xxx_unitIsPlant_534A10(a1) != 0 {
+				if nox_xxx_unitIsPlant_534A10((*server.Object)(intPtr(a1))) != 0 {
 					v8 := pushAct(63)
 					if v8 != nil {
 						(*server.AIStackItem)(unsafe.Pointer(v8)).Args[0] = uintptr(math.Float32bits(float32(float64(asMonsterUpdate(v1).SightRange) * 1.05)))
@@ -135,7 +135,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 			}
 		}
 	}
-	if nox_xxx_unitIsMimic_534840(a1) == 0 {
+	if nox_xxx_unitIsMimic_534840((*server.Object)(intPtr(a1))) == 0 {
 		result = (*int32)(intPtr(nox_xxx_monsterLookAtDamager_5466B0(a1)))
 		if result != nil {
 			return result
@@ -146,7 +146,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 		if result != nil {
 			return result
 		}
-	} else if nox_xxx_unitIsMimic_534840(a1) == 0 {
+	} else if nox_xxx_unitIsMimic_534840((*server.Object)(intPtr(a1))) == 0 {
 		result = (*int32)(intPtr(sub_545DA0(a1)))
 		if result != nil {
 			return result
@@ -170,9 +170,9 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 			}
 			return result
 		}
-		if nox_xxx_unitIsMimic_534840(a1) != 0 {
+		if nox_xxx_unitIsMimic_534840((*server.Object)(intPtr(a1))) != 0 {
 			v16 := int((*server.AIStackItem)(v2).ArgU32(2))
-			if sub_534120(a1, (*float2)(memmap.PtrOff(0x587000, uintptr(194136+8*v16)))) == 0 {
+			if sub_534120((*server.Object)(intPtr(a1)), (*float2)(memmap.PtrOff(0x587000, uintptr(194136+8*v16)))) == 0 {
 				v17 := pushAct(27)
 				if v17 != nil {
 					(*server.AIStackItem)(unsafe.Pointer(v17)).Args[0] = uintptr(uint32(v16))
@@ -199,7 +199,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 				v22 := math.Sqrt(v21*v21+float64(a2.field_0)*float64(a2.field_0)) + 0.001
 				a2.field_0 = float32(float64(a2.field_0) / v22)
 				a2.field_4 = float32(v21 / v22)
-				if sub_534120(a1, &a2) == 0 {
+				if sub_534120((*server.Object)(intPtr(a1)), &a2) == 0 {
 					v17 := pushAct(26)
 					if v17 != nil {
 						(*server.AIStackItem)(unsafe.Pointer(v17)).Args[0] = uintptr(v16)
@@ -207,7 +207,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 				}
 			} else {
 				v16 := int((*server.AIStackItem)(v2).ArgU32(2))
-				if sub_534120(a1, (*float2)(memmap.PtrOff(0x587000, uintptr(194136+8*v16)))) == 0 {
+				if sub_534120((*server.Object)(intPtr(a1)), (*float2)(memmap.PtrOff(0x587000, uintptr(194136+8*v16)))) == 0 {
 					pushAct(56)
 					v17 := pushAct(27)
 					if v17 != nil {
@@ -217,7 +217,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 			}
 		}
 	}
-	if nox_xxx_unitIsMimic_534840(a1) != 0 ||
+	if nox_xxx_unitIsMimic_534840((*server.Object)(intPtr(a1))) != 0 ||
 		gameFrame()-asMonsterUpdate(v1).Field137 <= gameFPS()>>1 ||
 		(AsObjectP(p1).PosVec.X == AsObjectP(p1).PrevPos.X && AsObjectP(p1).PosVec.Y == AsObjectP(p1).PrevPos.Y) {
 		result = (*int32)(intPtr(nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(p1), 29)))
@@ -237,7 +237,7 @@ func nox_xxx_mobActionGuard_546010(a1 int32) *int32 {
 
 func nox_xxx_BuildWaypointPath_547F70(a1 *uint32, a2 int32, a3 *uint32, a4 int32) int32 {
 	v4 := unsafe.Pointer(a1)
-	if sub_547EE0(int32(uintptr(v4)), 0x80) != 0 && sub_547EE0(a2, 0x80) != 0 {
+	if sub_547EE0((*nox_waypoint_t)(v4), 0x80) != 0 && sub_547EE0((*nox_waypoint_t)(intPtr(a2)), 0x80) != 0 {
 		dword_5d4594_2490504++
 		gen := uint32(dword_5d4594_2490504)
 		asWaypoint(v4).Field15 = 0
@@ -298,7 +298,7 @@ func nox_xxx_BuildWaypointPath_547F70(a1 *uint32, a2 int32, a3 *uint32, a4 int32
 					for v5 := 0; v5 < cnt; v5++ {
 						v7 := unsafe.Pointer(asWaypoint(v4).Points[v5].Waypoint)
 						if asWaypoint(v7).Field14 != uint32(dword_5d4594_2490504) {
-							if sub_547EE0(int32(uintptr(v7)), 0x80) != 0 {
+							if sub_547EE0((*nox_waypoint_t)(v7), 0x80) != 0 {
 								asWaypoint(v7).Field15 = uint32(uintptr(v4))
 								asWaypoint(v7).Field16 = uint32(uintptr(v14))
 								v14 = v7
@@ -445,18 +445,17 @@ func sub_54A4C0(a1 int32) {
 	}
 }
 
-func sub_54A990(a1 *float2, a2 float32, a3 int32, a4 *float2) float64 {
-	p3 := intPtr(a3)
+func sub_54A990(a1 *float2, a2 float32, a3 *server.Object, a4 *float2) float64 {
 	result := -1.0
 	var v15 int8
-	v21 := AsObjectP(p3).Shape.Box.LeftTop + AsObjectP(p3).NewPos.X
-	v22 := AsObjectP(p3).Shape.Box.LeftBottom + AsObjectP(p3).NewPos.Y
-	v25 := AsObjectP(p3).Shape.Box.LeftBottom2 + AsObjectP(p3).NewPos.X
-	v26 := AsObjectP(p3).Shape.Box.LeftTop2 + AsObjectP(p3).NewPos.Y
-	v23 := AsObjectP(p3).Shape.Box.RightTop + AsObjectP(p3).NewPos.X
-	v24 := AsObjectP(p3).Shape.Box.RightBottom + AsObjectP(p3).NewPos.Y
-	v27 := AsObjectP(p3).Shape.Box.RightBottom2 + AsObjectP(p3).NewPos.X
-	v28 := AsObjectP(p3).Shape.Box.RightTop2 + AsObjectP(p3).NewPos.Y
+	v21 := a3.Shape.Box.LeftTop + a3.NewPos.X
+	v22 := a3.Shape.Box.LeftBottom + a3.NewPos.Y
+	v25 := a3.Shape.Box.LeftBottom2 + a3.NewPos.X
+	v26 := a3.Shape.Box.LeftTop2 + a3.NewPos.Y
+	v23 := a3.Shape.Box.RightTop + a3.NewPos.X
+	v24 := a3.Shape.Box.RightBottom + a3.NewPos.Y
+	v27 := a3.Shape.Box.RightBottom2 + a3.NewPos.X
+	v28 := a3.Shape.Box.RightTop2 + a3.NewPos.Y
 	v31 := float32(float64(v22-v21+float32(a1.field_0)-float32(a1.field_4)) * 0.70709997)
 	v29 := float32(float64(v26-v25+float32(a1.field_0)-float32(a1.field_4)) * 0.70709997)
 	v17 := float32(float64(v24+v23-float32(a1.field_0)-float32(a1.field_4)) * 0.70709997)
@@ -477,8 +476,8 @@ func sub_54A990(a1 *float2, a2 float32, a3 int32, a4 *float2) float64 {
 	}
 	switch v15 {
 	case 0:
-		v19 := float32(a1.field_0) - AsObjectP(p3).NewPos.X
-		v20 := float32(a1.field_4) - AsObjectP(p3).NewPos.Y
+		v19 := float32(a1.field_0) - a3.NewPos.X
+		v20 := float32(a1.field_4) - a3.NewPos.Y
 		if v19 == 0.0 && v20 == 0.0 {
 			v8 := int(nox_common_randomInt_415FA0(0, 3))
 			v19 = memmap.Float32(0x587000, uintptr(289928+8*v8))
@@ -817,7 +816,7 @@ func nox_xxx_diePlayer_54D2B0(a1 int32) int32 {
 	if !nox_common_gameFlags_check_40A5C0(4096) {
 		nox_xxx_dropAllItems_4EDA40((*uint32)(p1))
 	}
-	nox_xxx_netNotifyPlayerDied_54DF00(v1)
+	nox_xxx_netNotifyPlayerDied_54DF00((*server.Object)(intPtr(v1)))
 	v17 := unsafe.Pointer(asPlayerUpdate(v3).Player)
 	asPlayerUpdate(v3).ManaCur = 0
 	nox_xxx_protectMana_56F9E0(int32(AsPlayerP(v17).ProtUnitManaCur), 0)
@@ -869,20 +868,20 @@ func nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 int32) {
 	var v5, v14, v15, v16 unsafe.Pointer
 	v17 := AsObjectP(p4).UpdateData
 	var v6 unsafe.Pointer
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p4).TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p4).TeamVal) != 0 {
 		v14 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p4).TeamVal.ID))))
 	}
 	if a2 != 0 {
 		p2 := intPtr(a2)
 		v6 = AsObjectP(p2).UpdateData
-		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p2).TeamVal)))) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p2).TeamVal) != 0 {
 			v5 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p2).TeamVal.ID))))
 		}
 	}
 	if a4 != 0 && a3 != 0 {
 		p3 := intPtr(a3)
 		v16 = AsObjectP(p3).UpdateData
-		if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p3).TeamVal)))) != 0 {
+		if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p3).TeamVal) != 0 {
 			v15 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p3).TeamVal.ID))))
 		}
 	}
@@ -893,41 +892,41 @@ func nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 int32) {
 	} else if a2 != 0 {
 		p2 := intPtr(a2)
 		if uint8(AsObjectP(p2).ObjClass)&4 == 0 {
-			nox_xxx_playerIncrementElimDeath_4D8D40(v4)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(v4)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p4))
 			v9 = v14
 		} else if v5 != nil && v5 == v14 {
 			nox_xxx_playerSubLessons_4D8EC0(a2, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
-			nox_xxx_netChangeTeamID_419090(int32(uintptr(v5)), int32((*server.Team)(v5).Lessons-1))
+			nox_xxx_netChangeTeamID_419090((*server.Team)(v5), int32((*server.Team)(v5).Lessons-1))
 			if dword_5d4594_2650652 != 0 && v6 != nil {
-				sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v6).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v6).Player)))))
+				sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v6).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v6).Player)))
 			}
-			nox_xxx_playerIncrementElimDeath_4D8D40(v4)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(v4)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p4))
 			v9 = v14
 		} else if v5 == nil && v14 == nil {
 			nox_xxx_changeScore_4D8E90(a2, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 			if dword_5d4594_2650652 != 0 && v6 != nil && v17 != nil {
-				sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v6).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v17).Player)))))
+				sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v6).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v17).Player)))
 			}
-			nox_xxx_playerIncrementElimDeath_4D8D40(v4)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(v4)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p4))
 			v9 = v14
 		} else {
 			nox_xxx_changeScore_4D8E90(a2, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
-			nox_xxx_netChangeTeamID_419090(int32(uintptr(v5)), int32((*server.Team)(v5).Lessons+1))
+			nox_xxx_netChangeTeamID_419090((*server.Team)(v5), int32((*server.Team)(v5).Lessons+1))
 			if dword_5d4594_2650652 != 0 && v6 != nil && v17 != nil {
-				sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v6).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v17).Player)))))
+				sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v6).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v17).Player)))
 			}
-			nox_xxx_playerIncrementElimDeath_4D8D40(v4)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(v4)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p4))
 			v9 = v14
 		}
 	} else if a3 != 0 {
-		nox_xxx_playerIncrementElimDeath_4D8D40(v4)
+		nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(v4)))
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p4))
 		v9 = v14
 	} else {
@@ -938,10 +937,10 @@ func nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 int32) {
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p4))
 		v9 = v14
 		if v14 != nil {
-			nox_xxx_netChangeTeamID_419090(int32(uintptr(v14)), int32((*server.Team)(v14).Lessons-1))
+			nox_xxx_netChangeTeamID_419090((*server.Team)(v14), int32((*server.Team)(v14).Lessons-1))
 		}
 		if dword_5d4594_2650652 != 0 && v6 != nil {
-			sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v6).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v6).Player)))))
+			sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v6).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v6).Player)))
 		}
 	}
 	if a3 == 0 {
@@ -959,7 +958,7 @@ func nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 int32) {
 			nox_xxx_changeScore_4D8E90(a3, 1)
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(intPtr(a3)))
 			if dword_5d4594_2650652 != 0 && v16 != nil && v17 != nil {
-				sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v16).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v17).Player)))))
+				sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v16).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v17).Player)))
 			}
 			return
 		}
@@ -970,16 +969,16 @@ func nox_xxx_playerUpdateScore_54D980(a1, a2, a3, a4 int32) {
 	if v10 != nil {
 		nox_xxx_changeScore_4D8E90(a3, 1)
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(intPtr(a3)))
-		nox_xxx_netChangeTeamID_419090(int32(uintptr(v10)), int32((*server.Team)(v10).Lessons+1))
+		nox_xxx_netChangeTeamID_419090((*server.Team)(v10), int32((*server.Team)(v10).Lessons+1))
 		if dword_5d4594_2650652 != 0 && v16 != nil && v17 != nil {
-			sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v16).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v17).Player)))))
+			sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v16).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v17).Player)))
 		}
 		return
 	}
 	nox_xxx_changeScore_4D8E90(a3, 1)
 	nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(intPtr(a3)))
 	if dword_5d4594_2650652 != 0 && v16 != nil && v17 != nil {
-		sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v16).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v17).Player)))))
+		sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v16).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v17).Player)))
 	}
 }
 
@@ -987,7 +986,7 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 	p1 := intPtr(a1)
 	var v2, v3 unsafe.Pointer
 	v16 := AsObjectP(p1).UpdateData
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p1).TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p1).TeamVal) != 0 {
 		v3 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p1).TeamVal.ID))))
 	}
 	if a2 == 0 {
@@ -995,7 +994,7 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 	}
 	p2 := intPtr(a2)
 	v5 := AsObjectP(p2).UpdateData
-	if nox_xxx_servObjectHasTeam_419130(int32(uintptr(unsafe.Pointer(&AsObjectP(p2).TeamVal)))) != 0 {
+	if nox_xxx_servObjectHasTeam_419130(&AsObjectP(p2).TeamVal) != 0 {
 		v2 = unsafe.Pointer(nox_xxx_getTeamByID_418AB0(int(uint8(AsObjectP(p2).TeamVal.ID))))
 	}
 	if uint8(AsObjectP(p2).ObjClass)&4 == 0 {
@@ -1003,18 +1002,18 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 	}
 	var v9, v14 int32
 	if a2 == a1 || (v3 == v2 && v3 != nil) {
-		if nox_xxx_unitIsCrown_4E7BE0(a2) == 0 {
-			nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+		if nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a2))) == 0 {
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			return
 		}
 		nox_xxx_playerSubLessons_4D8EC0(a2, 1)
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 		if v2 != nil {
-			nox_xxx_netChangeTeamID_419090(int32(uintptr(v2)), int32((*server.Team)(v2).Lessons-1))
+			nox_xxx_netChangeTeamID_419090((*server.Team)(v2), int32((*server.Team)(v2).Lessons-1))
 		}
 		if dword_5d4594_2650652 == 0 || v5 == nil {
-			nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			return
 		}
@@ -1022,9 +1021,9 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 		v14 = int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v5).Player))))
 	} else {
 		if v2 == nil || v2 == v3 {
-			if nox_xxx_unitIsCrown_4E7BE0(a2) != 0 || nox_xxx_unitIsCrown_4E7BE0(a1) != 0 {
+			if nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a2))) != 0 || nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a1))) != 0 {
 				var key string
-				if nox_xxx_unitIsCrown_4E7BE0(a2) != 0 {
+				if nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a2))) != 0 {
 					key = "KotRKingKillsPawnPoints"
 				} else {
 					key = "KotRPawnKillsKingPoints"
@@ -1036,19 +1035,19 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 				nox_xxx_changeScore_4D8E90(a2, v11)
 				nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 				if dword_5d4594_2650652 != 0 && v5 != nil && v16 != nil {
-					sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v5).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v16).Player)))))
+					sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v5).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v16).Player)))
 				}
-				if !nox_xxx_CheckGameplayFlags_417DA0(4) && nox_xxx_unitIsCrown_4E7BE0(a1) != 0 {
+				if !nox_xxx_CheckGameplayFlags_417DA0(4) && nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a1))) != 0 {
 					sub_4ED050(a1, a2)
 				}
 			}
-			nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			return
 		}
-		if nox_xxx_unitIsCrown_4E7BE0(a2) != 0 {
+		if nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a2))) != 0 {
 			var key string
-			if nox_xxx_unitIsCrown_4E7BE0(a1) != 0 {
+			if nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a1))) != 0 {
 				key = "KotRKingKillsKingPoints"
 			} else {
 				key = "KotRKingKillsPawnPoints"
@@ -1058,17 +1057,17 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 			free_cs()
 			v7 := nox_float2int(v12)
 			nox_xxx_changeScore_4D8E90(a2, v7)
-			nox_xxx_netChangeTeamID_419090(int32(uintptr(v2)), v7+int32((*server.Team)(v2).Lessons))
+			nox_xxx_netChangeTeamID_419090((*server.Team)(v2), v7+int32((*server.Team)(v2).Lessons))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 			if dword_5d4594_2650652 != 0 && v5 != nil && v16 != nil {
-				sub_425CA0(int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v5).Player)))), int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v16).Player)))))
+				sub_425CA0((*server.Player)(unsafe.Pointer(asPlayerUpdate(v5).Player)), (*server.Player)(unsafe.Pointer(asPlayerUpdate(v16).Player)))
 			}
-			nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			return
 		}
-		if nox_xxx_unitIsCrown_4E7BE0(a1) == 0 {
-			nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+		if nox_xxx_unitIsCrown_4E7BE0((*server.Object)(intPtr(a1))) == 0 {
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			return
 		}
@@ -1077,18 +1076,18 @@ func nox_xxx_playerHandleKotrDeath_54DC40(a1, a2 int32) {
 		free_cs()
 		v8 := nox_float2int(v13)
 		nox_xxx_changeScore_4D8E90(a2, v8)
-		nox_xxx_netChangeTeamID_419090(int32(uintptr(v2)), v8+int32((*server.Team)(v2).Lessons))
+		nox_xxx_netChangeTeamID_419090((*server.Team)(v2), v8+int32((*server.Team)(v2).Lessons))
 		nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p2))
 		if dword_5d4594_2650652 == 0 || v5 == nil || v16 == nil {
-			nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+			nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 			nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 			return
 		}
 		v9 = int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v5).Player))))
 		v14 = int32(uint32(uintptr(unsafe.Pointer(asPlayerUpdate(v16).Player))))
 	}
-	sub_425CA0(v9, v14)
-	nox_xxx_playerIncrementElimDeath_4D8D40(a1)
+	sub_425CA0((*server.Player)(intPtr(v9)), (*server.Player)(intPtr(v14)))
+	nox_xxx_playerIncrementElimDeath_4D8D40((*server.Object)(intPtr(a1)))
 	nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(p1))
 }
 
@@ -1106,7 +1105,7 @@ func nox_xxx_dieBarrel_54DFA0(a1 int32) {
 		nox_xxx_createAt_4DAA50((*nox_object_t)(v2), nil, float32(AsObjectP(p1).PosVec.X), float32(AsObjectP(p1).PosVec.Y))
 	}
 	nox_xxx_aud_501960(286, (*nox_object_t)(p1), 0, 0)
-	nox_xxx_spawnSomeBarrel_4E7470(a1, int32(uintptr(unsafe.Pointer(&AsObjectP(p1).PosVec))))
+	nox_xxx_spawnSomeBarrel_4E7470((*nox_object_t)(intPtr(a1)), (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 }
 
@@ -1213,7 +1212,7 @@ func nox_xxx_mobGeneratorSpawn_54F070(a1, a2, a3 int32) *uint32 {
 			if sub_50E030(a1, (*uint32)(v5)) != 0 {
 				pos2 := (*float2)(p2)
 				nox_xxx_createAt_4DAA50((*nox_object_t)(v5), nil, pos2.field_0, pos2.field_4)
-				nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*mobGenUpdate291)(v20).Event64), v5, p1, 2)
+				nox_xxx_scriptCallByEventBlock_502490((*server.ScriptCallback)(unsafe.Pointer(&(*mobGenUpdate291)(v20).Event64)), (*server.Object)(v5), (*server.Object)(p1), 2)
 				var v22 int4
 				var a1a float2
 				v22.field_0 = nox_float2int(float32(AsObjectP(p1).PosVec.X))
@@ -1240,12 +1239,12 @@ func nox_xxx_unitCreatureCopyUC_54F2B0(a1, a2 int32) {
 	p2 := intPtr(a2)
 	copy(unsafe.Slice((*byte)(AsObjectP(p2).UpdateData), 0x898), unsafe.Slice((*byte)(AsObjectP(p1).UpdateData), 0x898))
 	if uint8(AsObjectP(p1).ObjSubClass)&0x10 != 0 {
-		v3 := intPtr(nox_xxx_inventoryGetFirst_4E7980(a1))
+		v3 := intPtr(nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(a1))))
 		for v3 != nil {
 			v5 := unsafe.Pointer(nox_xxx_newObjectWithTypeInd_4E3450(int(AsObjectP(v3).TypeInd)))
 			if v5 != nil {
 				if uint32(AsObjectP(v5).ObjClass)&0x13001000 != 0 {
-					nox_xxx_modifSetItemAttrs_4E4990((*nox_object_t)(v5), (*int32)(AsObjectP(v3).InitData))
+					nox_xxx_modifSetItemAttrs_4E4990((*nox_object_t)(v5), (*server.ModifierInitData)(AsObjectP(v3).InitData))
 				}
 				nox_xxx_inventoryPutImpl_4F3070((*nox_object_t)(p2), (*nox_object_t)(v5), 0)
 				if uint32(AsObjectP(v3).ObjFlags)&0x100 != 0 {
@@ -1257,7 +1256,7 @@ func nox_xxx_unitCreatureCopyUC_54F2B0(a1, a2 int32) {
 					}
 				}
 			}
-			v3 = intPtr(nox_xxx_inventoryGetNext_4E7990(int32(uintptr(v3))))
+			v3 = intPtr(nox_xxx_inventoryGetNext_4E7990((*server.Object)(v3)))
 		}
 	}
 	dir := uint16(AsObjectP(p1).Direction1)
@@ -1359,7 +1358,7 @@ func sub_550760(a1 int32, a2, a3 *float2, a4 *float4, a5 *float2, a6 float32) in
 		v14 = -float64(kVal * v28)
 	}
 	v33 := float32(v14)
-	v16 := float64(nox_xxx_objectGetMass_4E4A70(a1))
+	v16 := float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
 	v18 := (math.Sqrt(v16*float64(kVal)*4.0)*float64(-v31)*0.5 + float64(v33)) * float64(v26)
 	var v23 float2
 	v23.field_0 = float32(v18 * -0.70710677)
@@ -1381,8 +1380,8 @@ func sub_550760(a1 int32, a2, a3 *float2, a4 *float4, a5 *float2, a6 float32) in
 	v21 := -v19
 	v25x := float32(v21)
 	v29 := float32(v21*float64(AsObjectP(p1).VelVec.X) + float64(v24x*AsObjectP(p1).VelVec.Y))
-	v23.field_0 = float32(float64(v23.field_0) - float64(nox_xxx_objectGetMass_4E4A70(a1))*float64(v29)*float64(v25x)*0.69999999)
-	v23.field_4 = float32(float64(v23.field_4) - float64(nox_xxx_objectGetMass_4E4A70(a1))*float64(v29)*float64(v24x)*0.69999999)
+	v23.field_0 = float32(float64(v23.field_0) - float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))*float64(v29)*float64(v25x)*0.69999999)
+	v23.field_4 = float32(float64(v23.field_4) - float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))*float64(v29)*float64(v24x)*0.69999999)
 	sub_548600((*nox_object_t)(p1), v23.field_0, v23.field_4)
 	nox_xxx_collSysAddCollision_548630(a1, 0, &v23)
 	return 1
@@ -1441,7 +1440,7 @@ func sub_550A10(a1 int32, a2, a3 *float2, a4 *float4, a5 *float2, a6 float32) in
 		v15 = -float64(kVal * v29)
 	}
 	v34 := float32(v15)
-	v17 := float64(nox_xxx_objectGetMass_4E4A70(a1))
+	v17 := float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))
 	v19 := (math.Sqrt(v17*float64(kVal)*4.0)*float64(-v32)*0.5 + float64(v34)) * float64(v27) * 0.70710677
 	var v24 float2
 	v24.field_0 = float32(v19)
@@ -1463,8 +1462,8 @@ func sub_550A10(a1 int32, a2, a3 *float2, a4 *float4, a5 *float2, a6 float32) in
 	v22 := -v20
 	v26x := float32(v22)
 	v30 := float32(v22*float64(AsObjectP(p1).VelVec.X) + float64(v25x*AsObjectP(p1).VelVec.Y))
-	v24.field_0 = float32(float64(v24.field_0) - float64(nox_xxx_objectGetMass_4E4A70(a1))*float64(v30)*float64(v26x)*0.69999999)
-	v24.field_4 = float32(float64(v24.field_4) - float64(nox_xxx_objectGetMass_4E4A70(a1))*float64(v30)*float64(v25x)*0.69999999)
+	v24.field_0 = float32(float64(v24.field_0) - float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))*float64(v30)*float64(v26x)*0.69999999)
+	v24.field_4 = float32(float64(v24.field_4) - float64(nox_xxx_objectGetMass_4E4A70((*server.Object)(intPtr(a1))))*float64(v30)*float64(v25x)*0.69999999)
 	sub_548600((*nox_object_t)(p1), v24.field_0, v24.field_4)
 	nox_xxx_collSysAddCollision_548630(a1, 0, &v24)
 	return 1

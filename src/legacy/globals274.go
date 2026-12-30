@@ -139,13 +139,13 @@ func nox_xxx_protectData_56F5C0() int32 {
 	return int32(result)
 }
 
-func sub_57A1E0(a1 *int32, a2 *int8, a3 *int32, a4 int8, a5 int16) int8 {
+func sub_57A1E0(a1 *server.Settings2, a2 *int8, a3 *int32, a4 int8, a5 int16) int8 {
 	v5 := a3
 	v6 := int32(int32(int16(a5)) & 0x17F0)
 	if a3 != nil {
-		sub_57ADF0(a3)
+		sub_57ADF0((*nox_list_item_t)(unsafe.Pointer(a3)))
 	}
-	rules := (*server.Settings2)(unsafe.Pointer(a1))
+	rules := a1
 	resetRuleMasks(rules)
 	if int8(a4)&3 != 0 {
 		v14p, free14 := alloc.New([256]int8{})
@@ -166,17 +166,17 @@ func sub_57A1E0(a1 *int32, a2 *int8, a3 *int32, a4 int8, a5 int16) int8 {
 			} else {
 				cStrcat(v15, internCStr("user.rul"))
 			}
-			v10 = sub_57A3F0(v15, int32(uintptr(unsafe.Pointer(rules))), int32(uintptr(unsafe.Pointer(a3))), v6)
+			v10 = sub_57A3F0(v15, rules, (*nox_list_item_t)(unsafe.Pointer(a3)), v6)
 			v5 = a3
 		}
 		if int8(a4)&1 != 0 && v10 == 0 {
 			cStrncat(v14, (*int8)(unsafe.Pointer(&rules.Field0[0])), 8)
 			cStrncat(v14, internCStr(".rul"), 255)
-			sub_57A3F0(v14, int32(uintptr(unsafe.Pointer(rules))), int32(uintptr(unsafe.Pointer(v5))), v6)
+			sub_57A3F0(v14, rules, (*nox_list_item_t)(unsafe.Pointer(v5)), v6)
 		}
 	}
 	if dword_5d4594_2650652 != 0 && int8(a4)&4 != 0 {
-		sub_57A3F0(internCStr("internet.rul"), int32(uintptr(unsafe.Pointer(rules))), int32(uintptr(unsafe.Pointer(v5))), v6)
+		sub_57A3F0(internCStr("internet.rul"), rules, (*nox_list_item_t)(unsafe.Pointer(v5)), v6)
 	}
 	result := int8(a5)
 	if int16(a5)&0x40 != 0 {
@@ -185,7 +185,7 @@ func sub_57A1E0(a1 *int32, a2 *int8, a3 *int32, a4 int8, a5 int16) int8 {
 	return result
 }
 
-func sub_57A3F0(a1 *int8, a2, a3, a4 int32) int32 {
+func sub_57A3F0(a1 *int8, a2 *server.Settings2, a3 *nox_list_item_t, a4 int32) int32 {
 	dword_5d4594_2523764 = 6128
 	v5 := nox_fs_open_text(a1)
 	if v5 == nil {
@@ -227,7 +227,7 @@ func sub_57A3F0(a1 *int8, a2, a3, a4 int32) int32 {
 	return 1
 }
 
-func sub_57A4D0(a1 *uint16, a2, a3, a4 int32) {
+func sub_57A4D0(a1 *uint16, a2 *server.Settings2, a3 *nox_list_item_t, a4 int32) {
 	tokens, free12 := alloc.New([32]*uint16{})
 	defer free12()
 	v13p, free13 := alloc.New([256]uint16{})
@@ -273,10 +273,10 @@ func sub_57A4D0(a1 *uint16, a2, a3, a4 int32) {
 		}
 		if v4 != 0 {
 			if sub_57A620(uint8(v4), &tokens[0], a2, a4) == 0 {
-				if a3 != 0 {
+				if a3 != nil {
 					v10 := nativeAlloc[nox_wstring_list_item_t]()
 					nox_wcscpy(&v10.text[0], a1)
-					nox_common_list_append_4258E0((*nox_list_item_t)(intPtr(a3)), (*nox_list_item_t)(unsafe.Pointer(v10)))
+					nox_common_list_append_4258E0(a3, (*nox_list_item_t)(unsafe.Pointer(v10)))
 				}
 			}
 		}
@@ -300,7 +300,7 @@ func wstrToNarrowBuf(dst []byte, w *uint16) {
 	dst[i] = 0
 }
 
-func sub_57A620(a1 uint8, a2 **uint16, a3, a4 int32) int32 {
+func sub_57A620(a1 uint8, a2 **uint16, a3 *server.Settings2, a4 int32) int32 {
 	v4 := unsafe.Slice(a2, int(uint8(a1)))
 	v16p, free16 := alloc.New([100]byte{})
 	defer free16()
@@ -317,7 +317,7 @@ func sub_57A620(a1 uint8, a2 **uint16, a3, a4 int32) int32 {
 	if uint32(dword_5d4594_2523764)&uint32(a4) == 0 || _nox_wcsicmp(v4[0], internWStr("set")) != 0 || uint8(a1) <= 1 {
 		return 0
 	}
-	rules := (*server.Settings2)(intPtr(a3))
+	rules := a3
 	if _nox_wcsicmp(v4[1], internWStr("spell")) != 0 {
 		if _nox_wcsicmp(v4[1], internWStr("weapon")) != 0 {
 			if _nox_wcsicmp(v4[1], internWStr("armor")) != 0 {
@@ -414,7 +414,7 @@ func sub_57A950(a1 *int8) int32 {
 	return sub_4D0550(v2)
 }
 
-func sub_57AAA0(a1 *int8, a2 *int8, a3 *int32) int8 {
+func sub_57AAA0(a1 *int8, a2 *int8, a3 *nox_list_item_t) int8 {
 	rules := (*server.Settings2)(unsafe.Pointer(a2))
 	v3 := int8(rules.Field52)
 	if v3 < 0 {
@@ -453,11 +453,11 @@ func sub_57AAA0(a1 *int8, a2 *int8, a3 *int32) int8 {
 		cStrcpy((*int8)(unsafe.Pointer(&v21p.Field0[0])), a2)
 		cStrcpy((*int8)(unsafe.Pointer(&v19p.Field0[0])), a2)
 		mode := int16(rules.Field52)
-		sub_57A1E0((*int32)(unsafe.Pointer(v21p)), nil, nil, 4, mode)
-		sub_57A1E0((*int32)(unsafe.Pointer(v19p)), nil, nil, 3, mode)
+		sub_57A1E0(v21p, nil, nil, 4, mode)
+		sub_57A1E0(v19p, nil, nil, 3, mode)
 	}
 	if a3 != nil {
-		for it := nox_common_list_getFirstSafe_425890((*nox_list_item_t)(unsafe.Pointer(a3))); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
+		for it := nox_common_list_getFirstSafe_425890(a3); it != nil; it = nox_common_list_getNextSafe_4258A0(it) {
 			wstrToNarrowBuf(v23, &(*nox_wstring_list_item_t)(unsafe.Pointer(it)).text[0])
 			n := strings.IndexByte(string(v23), 0)
 			if n < 0 {

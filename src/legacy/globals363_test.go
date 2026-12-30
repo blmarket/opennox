@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/opennox/libs/things"
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -37,7 +38,7 @@ func setup363(t *testing.T) (cmem, *testPlatform) {
 	theme := newCmem(t, 1116)
 	theme.set32(64, math.Float32bits(1000))
 	theme.set32(12, 2)
-	require.Equal(t, 1, g363Start(theme.ptr(0)))
+	require.Equal(t, 1, g363Start((*mapgen.Theme)(theme.ptr(0))))
 	return theme, tp
 }
 
@@ -63,7 +64,7 @@ func TestMapGen363Layout(t *testing.T) {
 		calls := 0
 		tp.rand = func() int { calls++; return tc.roll }
 		theme.set32(84, uint32(tc.count))
-		require.Equal(t, 1, g363Start(theme.ptr(0)))
+		require.Equal(t, 1, g363Start((*mapgen.Theme)(theme.ptr(0))))
 		require.Equal(t, tc.draws, calls)
 		require.Zero(t, order.u32(20))
 		n := min(tc.count, 5)
@@ -89,7 +90,7 @@ func TestMapGen363Nearest(t *testing.T) {
 	f := newCmem(t, 160)
 	head := cvar(ctestvar_dword_5d4594_2487560()).restored(t)
 	head.set32(0, 0)
-	require.Nil(t, g363Nearest(f.ptr(0), 0))
+	require.Nil(t, g363Nearest((*nox_mapgen_prefab_t)(f.ptr(0)), 0))
 	for side, dir := range [][2]int{{0, -1}, {0, 1}, {1, 0}, {-1, 0}} {
 		head.set32(0, 0)
 		byDistance := make(map[int]cmem)
@@ -104,7 +105,7 @@ func TestMapGen363Nearest(t *testing.T) {
 			head.setPtr(0, r)
 			byDistance[d] = r
 		}
-		p := g363Nearest(f.ptr(0), side)
+		p := g363Nearest((*nox_mapgen_prefab_t)(f.ptr(0)), side)
 		for i := 2; i <= 7; i++ {
 			require.True(t, p == byDistance[i].ptr(0), "side %d distance %d", side, i)
 			p = ldPtr(p, 72)
@@ -139,7 +140,7 @@ func TestMapGen363Markers(t *testing.T) {
 				first.setPtr(0, obj)
 			}
 		}
-		require.Equal(t, tc.ok, g363Read(theme.ptr(0), f.ptr(0)))
+		require.Equal(t, tc.ok, g363Read((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_prefab_t)(f.ptr(0))))
 		require.Equal(t, float32(65), ldF32(f.ptr(0), 60))
 		for _, side := range tc.sides {
 			if side == 4 {
@@ -176,7 +177,7 @@ func TestMapGen363Placement(t *testing.T) {
 				list = append(list, f)
 			}
 			theme.set32(84, 6)
-			require.Equal(t, bool2int(required < 6), g363Start(theme.ptr(0)))
+			require.Equal(t, bool2int(required < 6), g363Start((*mapgen.Theme)(theme.ptr(0))))
 			count := 0
 			for i, f := range list {
 				if f.u32(76) != 0 {
@@ -187,9 +188,9 @@ func TestMapGen363Placement(t *testing.T) {
 				}
 			}
 			require.Equal(t, 5, count)
-			require.Equal(t, 1, g363Finish(theme.ptr(0)))
+			require.Equal(t, 1, g363Finish((*mapgen.Theme)(theme.ptr(0))))
 			cvar(ctestvar_dword_5d4594_1599480()).set32(0, ^uint32(0))
-			require.Equal(t, 1, g363Place(theme.ptr(0)))
+			require.Equal(t, 1, g363Place((*mapgen.Theme)(theme.ptr(0))))
 		})
 	}
 }
@@ -199,11 +200,11 @@ func TestMapGen363Rejected(t *testing.T) {
 	f := newCmem(t, 160)
 	theme.setPtr(80, f)
 	theme.set32(84, 1)
-	require.Zero(t, g363Start(theme.ptr(0)))
+	require.Zero(t, g363Start((*mapgen.Theme)(theme.ptr(0))))
 	require.Equal(t, ^uint32(0), f.u32(68))
 	copy(f, "Square")
 	theme.set32(64, math.Float32bits(1))
-	require.Zero(t, g363Start(theme.ptr(0)))
+	require.Zero(t, g363Start((*mapgen.Theme)(theme.ptr(0))))
 	require.Zero(t, f.u32(148))
 }
 
@@ -219,7 +220,7 @@ func TestMapGen363Connect(t *testing.T) {
 			f.set32(88, 1)
 			f.set32(92, 1)
 			theme.setPtr(80, f)
-			require.Equal(t, 1, g363Start(theme.ptr(0)))
+			require.Equal(t, 1, g363Start((*mapgen.Theme)(theme.ptr(0))))
 			old := ldPtr(f.ptr(0), 148)
 			require.Equal(t, uint32(6), ldU32(old, 12))
 			require.Equal(t, ldU32(old, 4)+2, f.u32(80))
@@ -228,12 +229,12 @@ func TestMapGen363Connect(t *testing.T) {
 				target := g354Room(width, width)
 				stU32(target, 4, f.u32(80)-uint32(width/2))
 				stU32(target, 8, f.u32(84)-10)
-				g354Add(target)
+				g354Add((*nox_mapgen_room_t)(target))
 				if width == 1 {
 					f.set32(88, 3)
 				}
 			}
-			require.Equal(t, bool2int(width == 4), g363Finish(theme.ptr(0)))
+			require.Equal(t, bool2int(width == 4), g363Finish((*mapgen.Theme)(theme.ptr(0))))
 			final := ldPtr(f.ptr(0), 148)
 			require.Equal(t, uint32(2), ldU32(final, 12))
 			require.NotZero(t, ldU32(final, 52)&2)

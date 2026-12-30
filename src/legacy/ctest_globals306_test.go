@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server/mapio"
+	"unsafe"
+)
 
 func ctest306_get_528252() uint32     { return uint32(dword_5d4594_528252) }
 func ctest306_set_528252(v uint32)    { dword_5d4594_528252 = uint32(v) }
@@ -57,38 +60,38 @@ func ctest_sub_4214D0() {
 	sub_4214D0()
 }
 
-func ctest_nox_xxx_polygon_421660(a1 *int32, a2 uintptr) int32 {
-	return int32(nox_xxx_polygon_421660((*int32)(unsafe.Pointer(a1)), int32(a2)))
+func ctest_nox_xxx_polygon_421660(a1 *mapio.Int2, a2 *mapio.MapPolygon) int32 {
+	return int32(nox_xxx_polygon_421660(a1, a2))
 }
 
-func ctest_nox_xxx_polygonGetIdxA_421790(a1 unsafe.Pointer, a2 int32) int32 {
-	return int32(nox_xxx_polygonGetIdxA_421790((*int2)(a1), int32(a2)))
+func ctest_nox_xxx_polygonGetIdxA_421790(a1 *int2, a2 int32) int32 {
+	return int32(nox_xxx_polygonGetIdxA_421790(a1, int32(a2)))
 }
 
-func ctest_nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0((*int2)(a1), int32(a2)))
+func ctest_nox_xxx_polygonIsPlayerInPolygon_4217B0(a1 *int2, a2 int32) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_polygonIsPlayerInPolygon_4217B0(a1, int32(a2)))
 }
 
-func ctest_sub_421880(a1 uintptr, a2 uintptr, a3 float32) int32 {
-	return int32(sub_421880(int32(a1), int32(a2), float32(a3)))
+func ctest_sub_421880(a1 *mapio.Int2, a2 *mapio.MapPolygon, a3 float32) int32 {
+	return int32(sub_421880(a1, a2, float32(a3)))
 }
 
-func ctest_sub_421990(a1 unsafe.Pointer, a2 float32, a3 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_421990((*int2)(a1), float32(a2), int32(a3)))
+func ctest_sub_421990(a1 *int2, a2 float32, a3 int32) unsafe.Pointer {
+	return unsafe.Pointer(sub_421990(a1, float32(a2), int32(a3)))
 }
 
 func ctest_nox_xxx_polygonDrawColor_421B80() {
 	nox_xxx_polygonDrawColor_421B80()
 }
 
-func ctest_nox_xxx_questCheckSecretArea_421C70(a1 unsafe.Pointer) {
-	nox_xxx_questCheckSecretArea_421C70((*nox_object_t)(a1))
+func ctest_nox_xxx_questCheckSecretArea_421C70(a1 *nox_object_t) {
+	nox_xxx_questCheckSecretArea_421C70(a1)
 }
 
-func ctest_sub_421F10(a1 *int32, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_421F10((*int32)(unsafe.Pointer(a1)), int32(a2)))
+func ctest_sub_421F10(a1 *mapio.Int2, a2 int32) unsafe.Pointer {
+	return unsafe.Pointer(sub_421F10(a1, int32(a2)))
 }
 
-func ctest_nox_xxx_monsterPolygonEnter_421FF0(a1 unsafe.Pointer) {
-	nox_xxx_monsterPolygonEnter_421FF0((*nox_object_t)(a1))
+func ctest_nox_xxx_monsterPolygonEnter_421FF0(a1 *nox_object_t) {
+	nox_xxx_monsterPolygonEnter_421FF0(a1)
 }

@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the removes of the armors and the slots of the players, and the timeouts of the
@@ -11,15 +12,15 @@ import (
 
 // removableArmor is whether the item p is an equipped armor (of the flag 0x100), but of the bits
 // 0x405 (of the shirts, the pants and the sneakers).
-func removableArmor(p unsafe.Pointer) bool {
-	return uint32(AsObjectP(p).ObjFlags)&0x100 != 0 && uint32(AsObjectP(p).ObjClass)&0x2000000 != 0 && sub_415D10(int(AsObjectP(p).TypeInd))&0x405 == 0
+func removableArmor(p *server.Object) bool {
+	return uint32(p.ObjFlags)&0x100 != 0 && uint32(p.ObjClass)&0x2000000 != 0 && sub_415D10(int(p.TypeInd))&0x405 == 0
 }
 
-func sub_54CD30(a1 int32) {
+func sub_54CD30(a1 *server.Object) {
 	// Deletes a random removable armor of the unit a1.
 	n := 0
-	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
-		if removableArmor(intPtr(i)) {
+	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(i))) {
+		if removableArmor((*server.Object)(intPtr(i))) {
 			n++
 		}
 	}
@@ -28,8 +29,8 @@ func sub_54CD30(a1 int32) {
 	}
 	v4 := nox_common_randomInt_415FA0(0, n-1)
 	k := 0
-	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990(i) {
-		if removableArmor(intPtr(i)) {
+	for i := nox_xxx_inventoryGetFirst_4E7980(a1); i != 0; i = nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(i))) {
+		if removableArmor((*server.Object)(intPtr(i))) {
 			if k == v4 {
 				nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(intPtr(i)))
 				return
@@ -39,11 +40,11 @@ func sub_54CD30(a1 int32) {
 	}
 }
 
-func sub_54CFB0(a1 int32) int8 {
+func sub_54CFB0(a1 *server.Object) int8 {
 	// Clears a random slot (1 to 5, at 3696) of the player of the unit a1 (of the class 0 at 2251),
 	// of its report (4848) to the player. Its result is the low byte of the last value of the C
 	// code (of no use to its callers).
-	pl := unsafe.Pointer(asPlayerUpdate(AsObjectP(intPtr(a1)).UpdateData).Player)
+	pl := unsafe.Pointer(asPlayerUpdate(a1.UpdateData).Player)
 	if v := uint8(AsPlayerP(pl).PlayerClass()); v != 0 {
 		return int8(v)
 	}

@@ -6,8 +6,8 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_cancelAllSpells_4FEE90(a1 unsafe.Pointer) {
-	nox_xxx_cancelAllSpells_4FEE90((*nox_object_t)(a1))
+func ctest_nox_xxx_cancelAllSpells_4FEE90(a1 *nox_object_t) {
+	nox_xxx_cancelAllSpells_4FEE90(a1)
 }
 
 func ctest_sub_4FF2D0(a1 int32, a2 int32) int32 {

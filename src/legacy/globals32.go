@@ -29,7 +29,7 @@ func nox_xxx_getNextPlayerUnit_4DA7F0(obj *nox_object_t) *nox_object_t {
 	if p == nil || AsObjectP(p).ObjClass&4 == 0 {
 		return nil
 	}
-	pi := (*nox_playerInfo)(unitPlayerInfo(p).C())
+	pi := (*nox_playerInfo)(unitPlayerInfo((*server.Object)(p)).C())
 	return playerUnitFrom(nox_common_playerInfoGetNext_416EE0(pi))
 }
 
@@ -37,7 +37,7 @@ func sub_516570() int32 {
 	// Ends the chapter, for the observer (or the last player of a unit).
 	var pi *server.Player
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if pi = unitPlayerInfo(unsafe.Pointer(u)); pi.PlayerInd == 31 {
+		if pi = unitPlayerInfo((*server.Object)(unsafe.Pointer(u))); pi.PlayerInd == 31 {
 			break
 		}
 	}

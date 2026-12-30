@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -78,7 +81,7 @@ func ctest_sub_504290(a1 int8, a2 int8) unsafe.Pointer {
 	return unsafe.Pointer(sub_504290(a1, a2))
 }
 
-func ctest_nox_xxx_unitAddToList_5048A0(a1 int32) unsafe.Pointer {
+func ctest_nox_xxx_unitAddToList_5048A0(a1 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_unitAddToList_5048A0(a1))
 }
 

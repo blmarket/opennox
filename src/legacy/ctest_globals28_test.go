@@ -2,11 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_4D6A20(a1 int32, a2 int32) int32 {
+func ctest_sub_4D6A20(a1 int32, a2 *server.Object) int32 {
 	return sub_4D6A20(a1, a2)
 }
 
@@ -26,8 +29,8 @@ func ctest_nox_xxx_netNotifyRate_4D7F10(a1 int32) int32 {
 	return nox_xxx_netNotifyRate_4D7F10(a1)
 }
 
-func ctest_nox_xxx_netReportObjectPoison_4D7F40(a1 int32, a2 unsafe.Pointer, a3 int8) int32 {
-	return nox_xxx_netReportObjectPoison_4D7F40(a1, (*uint32)(a2), a3)
+func ctest_nox_xxx_netReportObjectPoison_4D7F40(a1 *server.Object, a2 *nox_object_t, a3 int8) int32 {
+	return nox_xxx_netReportObjectPoison_4D7F40(a1, a2, a3)
 }
 
 func ctest_nox_xxx_netReportAnimFrame_4D81F0(a1 int32, a2 unsafe.Pointer) int32 {
@@ -42,12 +45,12 @@ func ctest_nox_xxx_netReportPlrStatus_4D8270(a1 int32) int32 {
 	return nox_xxx_netReportPlrStatus_4D8270(a1)
 }
 
-func ctest_nox_xxx_netReportCharges_4D82B0(a1 int32, a2 unsafe.Pointer, a3 int8, a4 int8) int32 {
-	return nox_xxx_netReportCharges_4D82B0(a1, (*nox_object_t)(a2), a3, a4)
+func ctest_nox_xxx_netReportCharges_4D82B0(a1 int32, a2 *nox_object_t, a3 int8, a4 int8) int32 {
+	return nox_xxx_netReportCharges_4D82B0(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_netReportDequip_4D8590(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netReportDequip_4D8590(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_netReportDequip_4D8590(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netReportDequip_4D8590(a1, a2)
 }
 
 func ctest_nox_xxx_netReportTotalHealth_4D85C0(a1 int32, a2 unsafe.Pointer) int32 {
@@ -66,15 +69,15 @@ func ctest_nox_xxx_netReportHealthDelta_4D8760(a1 int32, a2 int16, a3 int16) int
 	return nox_xxx_netReportHealthDelta_4D8760(a1, a2, a3)
 }
 
-func ctest_nox_xxx_itemReportHealth_4D87A0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_itemReportHealth_4D87A0(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_itemReportHealth_4D87A0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_itemReportHealth_4D87A0(a1, a2)
 }
 
 func ctest_nox_xxx_netReportStamina_4D8800(a1 int32, a2 int32) int32 {
 	return nox_xxx_netReportStamina_4D8800(a1, a2)
 }
 
-func ctest_sub_4D8840(a1 int32, a2 int32) int32 {
+func ctest_sub_4D8840(a1 int32, a2 *server.Object) int32 {
 	return sub_4D8840(a1, a2)
 }
 
@@ -90,23 +93,23 @@ func ctest_nox_xxx_netReportArmorVal_4D8A30(a1 int32, a2 int32) int32 {
 	return nox_xxx_netReportArmorVal_4D8A30(a1, a2)
 }
 
-func ctest_nox_xxx_netReportDrop_4D8B50(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netReportDrop_4D8B50(a1, (*nox_object_t)(a2))
+func ctest_nox_xxx_netReportDrop_4D8B50(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netReportDrop_4D8B50(a1, a2)
 }
 
 func ctest_nox_xxx_netSendDMWinner_4D8B90(a1 int32, a2 int8) int32 {
 	return nox_xxx_netSendDMWinner_4D8B90(a1, a2)
 }
 
-func ctest_nox_xxx_netSendDMTeamWinner_4D8BF0(a1 int32, a2 int8) int32 {
+func ctest_nox_xxx_netSendDMTeamWinner_4D8BF0(a1 *server.Team, a2 int8) int32 {
 	return nox_xxx_netSendDMTeamWinner_4D8BF0(a1, a2)
 }
 
-func ctest_nox_xxx_netFlagballWinner_4D8C40(a1 int32) int32 {
+func ctest_nox_xxx_netFlagballWinner_4D8C40(a1 *server.Team) int32 {
 	return nox_xxx_netFlagballWinner_4D8C40(a1)
 }
 
-func ctest_nox_xxx_netFlagWinner_4D8C40_4D8C80(a1 int32, a2 int8) int32 {
+func ctest_nox_xxx_netFlagWinner_4D8C40_4D8C80(a1 *server.Team, a2 int8) int32 {
 	return nox_xxx_netFlagWinner_4D8C40_4D8C80(a1, a2)
 }
 
@@ -114,6 +117,6 @@ func ctest_nox_xxx_scavengerHuntReport_4D8CD0(a1 int32) int32 {
 	return nox_xxx_scavengerHuntReport_4D8CD0(a1)
 }
 
-func ctest_nox_xxx_netReportLesson_4D8EF0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_netReportLesson_4D8EF0((*nox_object_t)(a1))
+func ctest_nox_xxx_netReportLesson_4D8EF0(a1 *nox_object_t) int32 {
+	return nox_xxx_netReportLesson_4D8EF0(a1)
 }

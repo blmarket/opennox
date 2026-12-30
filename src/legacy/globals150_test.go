@@ -95,7 +95,7 @@ func TestBurnsFragmentsMonitors(t *testing.T) {
 			if r.IntN(5) != 0 {
 				p = mon.ptr(0)
 			}
-			ctest_nox_xxx_monsterRemoveMonitors_4E7B60(unit.ptr(0), p)
+			ctest_nox_xxx_monsterRemoveMonitors_4E7B60((*nox_object_t)(unit.ptr(0)), (*nox_object_t)(p))
 			var mark any = "none"
 			if m := s.Players.ByIndRaw(ntype.PlayerInd(ind)).Field4580; m != nil {
 				mark = m.Field0

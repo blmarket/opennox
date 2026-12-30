@@ -41,10 +41,10 @@ func nox_xxx_mapInfoSetKotr_4180D0() int32 {
 				nox_xxx_delayedDeleteObject_4E5CC0(o)
 				sub_4EC6A0(int32(uintptr(p)))
 			} else if team == 0 {
-				nox_xxx_netMarkMinimapForAll_4174B0(int32(uintptr(p)), 1)
+				nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(p), 1)
 			} else if t := nox_xxx_getTeamByID_418AB0(int(team)); t != nil {
 				asTeam(t).Field76 = uint32(uintptr(p))
-				nox_xxx_netMarkMinimapForAll_4174B0(int32(uintptr(p)), 1)
+				nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(p), 1)
 			}
 		}
 		o = next

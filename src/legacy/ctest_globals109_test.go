@@ -2,11 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_collideMonsterEventProc_4E83B0(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_nox_xxx_collideMonsterEventProc_4E83B0(a1 int32, a2 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_collideMonsterEventProc_4E83B0(a1, a2))
 }
 
@@ -14,6 +17,6 @@ func ctest_nox_xxx_collideMonsterGen_4EBE10(a1 int32, a2 int32) {
 	nox_xxx_collideMonsterGen_4EBE10(a1, a2)
 }
 
-func ctest_nox_xxx_netSendPlayerRespawn_4EFC30(a1 int32, a2 int8) int32 {
+func ctest_nox_xxx_netSendPlayerRespawn_4EFC30(a1 *server.Object, a2 int8) int32 {
 	return nox_xxx_netSendPlayerRespawn_4EFC30(a1, a2)
 }

@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -42,7 +43,7 @@ func TestSidesGrids(t *testing.T) {
 				pd.set32(12, uint32(23*int(w[5])+near[r.IntN(len(near))]))
 				pd.set32(16, uint32(23*int(w[6])+near[r.IntN(len(near))]))
 			}
-			ret = ctest_sub_476080(w.ptr(0))
+			ret = ctest_sub_476080((*server.Wall)(w.ptr(0)))
 		case 1:
 			for i := 0; i < 8; i++ {
 				dirs.set32(8*i, uint32([]int{0, 1, -1, 5, -5, r.IntN(100) - 50}[r.IntN(6)]))
@@ -53,7 +54,7 @@ func TestSidesGrids(t *testing.T) {
 			d.set32(12, coord(r))
 			d.set32(16, coord(r))
 			d[299] = uint8(r.IntN(8))
-			ret = ctest_sub_4761B0(d.ptr(0))
+			ret = ctest_sub_4761B0((*nox_drawable)(d.ptr(0)))
 		default:
 			// The entries of a grid (of 2 by 2, of 140 bytes: of their sprites at 0, of their types
 			// at 108 and flags at 112), some free, or none.

@@ -18,22 +18,22 @@ func ctest_nox_xxx_tile_51D5C0(a1 int32) int32 {
 	return nox_xxx_tile_51D5C0(a1)
 }
 
-func ctest_sub_50EEC0(a1 unsafe.Pointer) int32 {
-	return sub_50EEC0((*server.TradeItem)(a1))
+func ctest_sub_50EEC0(a1 *server.TradeItem) int32 {
+	return sub_50EEC0(a1)
 }
 
 func ctest_sub_511DC0() int32 {
 	return sub_511DC0()
 }
 
-func ctest_nox_xxx_scriptPrepareFoundUnit_511D70(a1 unsafe.Pointer) int32 {
-	return nox_xxx_scriptPrepareFoundUnit_511D70((*nox_object_t)(a1))
+func ctest_nox_xxx_scriptPrepareFoundUnit_511D70(a1 *nox_object_t) int32 {
+	return nox_xxx_scriptPrepareFoundUnit_511D70(a1)
 }
 
 func ctest_sub_509CF0(a1 unsafe.Pointer, a2 int8, a3 int32) int32 {
 	return sub_509CF0((*int8)(a1), a2, a3)
 }
 
-func ctest_sub_509D80(a1 int32) int32 {
+func ctest_sub_509D80(a1 *server.Player) int32 {
 	return sub_509D80(a1)
 }

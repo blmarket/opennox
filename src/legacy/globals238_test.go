@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
 // Unit tests of C functions of the updates of the drawables of the death balls, of the sparks of
@@ -196,15 +197,15 @@ func TestDrawableCloudCharmUpdates(t *testing.T) {
 		k := rnd.IntN(6)
 		switch k {
 		case 0:
-			ret = ctest_nox_xxx_updDrawDBall_4CDF80(a1, dr.addr(0))
+			ret = ctest_nox_xxx_updDrawDBall_4CDF80(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		case 1:
-			ret = ctest_sub_4CE0A0(a1, dr.addr(0))
+			ret = ctest_sub_4CE0A0(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		case 2:
-			ret = ctest_nox_xxx_updDrawCloud_4CE1D0(a1, dr.addr(0))
+			ret = ctest_nox_xxx_updDrawCloud_4CE1D0(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		case 3:
-			ret = ctest_sub_4CE360(a1, dr.addr(0))
+			ret = ctest_sub_4CE360(a1, (*client.Drawable)(intPtr(dr.addr(0))))
 		default:
-			ret = ctest_sub_4CD400(vp.ptr(0), dr.addr(0))
+			ret = ctest_sub_4CD400((*noxrender.Viewport)(vp.ptr(0)), (*client.Drawable)(intPtr(dr.addr(0))))
 		}
 		res = append(res, k, ret, append([]any(nil), calls...), words(dr), words(vp))
 		for _, off := range slots {

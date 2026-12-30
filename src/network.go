@@ -20,11 +20,11 @@ import (
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/common/ntype"
 	"github.com/opennox/opennox/v1/common/serial"
+	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/internal/netlist"
 	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/legacy"
-	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/netlib"
 )
@@ -250,7 +250,7 @@ func sub_4168E0() *allowedUser {
 }
 
 func sub_4168F0(a1 *allowedUser) *allowedUser {
-	return (*allowedUser)(nox_common_list_getNextSafe_4258A0(unsafe.Pointer(a1)))
+	return (*allowedUser)(nox_common_list_getNextSafe_4258A0((*listItem)(unsafe.Pointer(a1))))
 }
 
 func sub_416900() *bannedUser {
@@ -258,7 +258,7 @@ func sub_416900() *bannedUser {
 }
 
 func sub_416910(a1 *bannedUser) *bannedUser {
-	return (*bannedUser)(nox_common_list_getNextSafe_4258A0(unsafe.Pointer(a1)))
+	return (*bannedUser)(nox_common_list_getNextSafe_4258A0((*listItem)(unsafe.Pointer(a1))))
 }
 
 func noxnetCheckPassword(p *noxnet.MsgServerPass) netmsg.Message {

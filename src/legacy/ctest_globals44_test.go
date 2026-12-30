@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,15 +13,15 @@ func ctest_nox_xxx_rateUpdate_40A6D0(a1 int32) int32 {
 	return nox_xxx_rateUpdate_40A6D0(a1)
 }
 
-func ctest_nox_xxx_netNeedTimestampStatus_4174F0(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(a1), a2)
+func ctest_nox_xxx_netNeedTimestampStatus_4174F0(a1 *nox_playerInfo, a2 int32) int32 {
+	return nox_xxx_netNeedTimestampStatus_4174F0(a1, a2)
 }
 
 func ctest_nox_xxx_playerForceSendLessons_416E50(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_playerForceSendLessons_416E50(a1))
 }
 
-func ctest_nox_xxx_sendAllClientStatus_4175C0(a1 int32) unsafe.Pointer {
+func ctest_nox_xxx_sendAllClientStatus_4175C0(a1 *server.Player) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_sendAllClientStatus_4175C0(a1))
 }
 
@@ -26,7 +29,7 @@ func ctest_nox_xxx_countObserverPlayers_425BF0() int32 {
 	return nox_xxx_countObserverPlayers_425BF0()
 }
 
-func ctest_nox_xxx_comJournalEntryUpdate_427720(a1 int32, a2 unsafe.Pointer, a3 int16) int32 {
+func ctest_nox_xxx_comJournalEntryUpdate_427720(a1 *server.Object, a2 unsafe.Pointer, a3 int16) int32 {
 	return nox_xxx_comJournalEntryUpdate_427720(a1, (*int8)(a2), a3)
 }
 

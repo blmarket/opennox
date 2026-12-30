@@ -26,8 +26,8 @@ func ctest_nox_xxx_protectionCreateStructForInt_56F280(a1 int32, a2 int32) int32
 	return nox_xxx_protectionCreateStructForInt_56F280(a1, a2)
 }
 
-func ctest_sub_56F2F0(a1 unsafe.Pointer) int32 {
-	return sub_56F2F0((*nox_protection_t)(a1))
+func ctest_sub_56F2F0(a1 *nox_protection_t) int32 {
+	return sub_56F2F0(a1)
 }
 
 func ctest_sub_4E4E50(a1 int32) int32 {
@@ -38,6 +38,6 @@ func ctest_sub_4E4DE0() int32 {
 	return sub_4E4DE0()
 }
 
-func ctest_nox_xxx_unitSetDecayTime_511660(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_unitSetDecayTime_511660((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_unitSetDecayTime_511660(a1 *nox_object_t, a2 int32) int32 {
+	return nox_xxx_unitSetDecayTime_511660(a1, a2)
 }

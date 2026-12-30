@@ -11,6 +11,8 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
 )
 
 func TestSmallLegacyFiles296(t *testing.T) {
@@ -65,7 +67,7 @@ func TestSmallLegacyFiles296(t *testing.T) {
 		for _, p := range pts {
 			stU32(pt, 0, uint32(p[0]))
 			stU32(pt, 4, uint32(p[1]))
-			fmt.Fprintf(h, "%d,", ctest_nox_xxx_wallMath_427F30(pt, poly))
+			fmt.Fprintf(h, "%d,", ctest_nox_xxx_wallMath_427F30((*int2)(pt), poly))
 		}
 	}
 
@@ -91,7 +93,7 @@ func TestSmallLegacyFiles296(t *testing.T) {
 		for _, c := range cases {
 			stF32(pt, 0, c[0])
 			stF32(pt, 4, c[1])
-			fmt.Fprintf(h, "%d,", ctest_sub_428220(pt, rect))
+			fmt.Fprintf(h, "%d,", ctest_sub_428220((*float2)(pt), (*float4)(rect)))
 		}
 	}
 
@@ -109,7 +111,7 @@ func TestSmallLegacyFiles296(t *testing.T) {
 			stU32(sh, 0, 2)
 			stF32(sh, 8, d[0])
 			stF32(sh, 12, d[1])
-			ctest_nox_shape_box_calc(sh)
+			ctest_nox_shape_box_calc((*nox_shape)(sh))
 			for off := 16; off < 48; off += 4 {
 				fmt.Fprintf(h, "%x,", ldU32(sh, off))
 			}
@@ -140,7 +142,7 @@ func TestSmallLegacyFiles296(t *testing.T) {
 		stU8(src, 32+28, 9)
 
 		stU32(g741332.ptr(0), 0, 0)
-		ret := ctest_sub_4282F0(int32(uintptr(dst)), int32(uintptr(src)), 2)
+		ret := ctest_sub_4282F0((*gameReport)(dst), (*reportPlayer)(src), 2)
 		fmt.Fprintf(h, "%d,%d,%d,", int32(uintptr(ret)), ldU16(dst, 6), ldU32(g741332.ptr(0), 0))
 
 		namesArr := ldPtr(dst, 608)
@@ -158,12 +160,12 @@ func TestSmallLegacyFiles296(t *testing.T) {
 				ldU8(ldPtr(dst, 632), i),
 			)
 		}
-		ctest_sub_4282F0(int32(uintptr(dst)), int32(uintptr(src)), 0)
+		ctest_sub_4282F0((*gameReport)(dst), (*reportPlayer)(src), 0)
 		fmt.Fprintf(h, "%d,%d,", ldU16(dst, 6), ldU32(g741332.ptr(0), 0))
 	}
 
 	// 5. nox_server_mapRWPolygons_428CD0(1)
-	fmt.Fprintf(h, "%d,", ctest_nox_server_mapRWPolygons_428CD0(1))
+	fmt.Fprintf(h, "%d,", ctest_nox_server_mapRWPolygons_428CD0((*mapio.MapCorners)(intPtr(1))))
 
 	// 6. sub_429450, nox_xxx_wall_4296E0, sub_429A00
 	{
@@ -182,25 +184,25 @@ func TestSmallLegacyFiles296(t *testing.T) {
 		stU8(wall, 4, 0x4C)
 		stU8(wall, 5, 100)
 		stU8(wall, 6, 100)
-		ctest_sub_429450(wall, nil)
-		ctest_sub_429450(wall, poly)
-		ctest_nox_xxx_wall_4296E0(wall, nil)
-		ctest_nox_xxx_wall_4296E0(wall, poly)
-		ctest_sub_429A00(wall, nil)
-		ctest_sub_429A00(wall, poly)
+		ctest_sub_429450((*server.Wall)(wall), nil)
+		ctest_sub_429450((*server.Wall)(wall), (*mapio.MapCorners)(poly))
+		ctest_nox_xxx_wall_4296E0((*server.Wall)(wall), nil)
+		ctest_nox_xxx_wall_4296E0((*server.Wall)(wall), (*mapio.MapCorners)(poly))
+		ctest_sub_429A00((*server.Wall)(wall), nil)
+		ctest_sub_429A00((*server.Wall)(wall), (*mapio.MapCorners)(poly))
 
 		stU8(wall, 5, 50)
 		stU8(wall, 6, 50)
-		ctest_sub_429450(wall, poly)
-		ctest_nox_xxx_wall_4296E0(wall, poly)
-		ctest_sub_429A00(wall, poly)
+		ctest_sub_429450((*server.Wall)(wall), (*mapio.MapCorners)(poly))
+		ctest_nox_xxx_wall_4296E0((*server.Wall)(wall), (*mapio.MapCorners)(poly))
+		ctest_sub_429A00((*server.Wall)(wall), (*mapio.MapCorners)(poly))
 
 		stU8(wall, 4, 0)
 		stU8(wall, 5, 100)
 		stU8(wall, 6, 100)
-		ctest_sub_429450(wall, nil)
-		ctest_nox_xxx_wall_4296E0(wall, nil)
-		ctest_sub_429A00(wall, nil)
+		ctest_sub_429450((*server.Wall)(wall), nil)
+		ctest_nox_xxx_wall_4296E0((*server.Wall)(wall), nil)
+		ctest_sub_429A00((*server.Wall)(wall), nil)
 
 		fmt.Fprintf(h, "%d,%d,%d,",
 			ldU16(memmap.PtrOff(0x5D4594, 741336), 0),

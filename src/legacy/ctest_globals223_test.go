@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -22,6 +25,6 @@ func ctest_sub_4BFAD0() int32 {
 	return sub_4BFAD0()
 }
 
-func ctest_nox_xxx_client_57B400(a1 int32) int32 {
+func ctest_nox_xxx_client_57B400(a1 *client.Drawable) int32 {
 	return nox_xxx_client_57B400(a1)
 }

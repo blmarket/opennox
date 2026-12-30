@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,8 +14,8 @@ func ctest_nox_xxx_mathDirection4ToAngle_509E90(a1 int32) int32 {
 	return nox_xxx_mathDirection4ToAngle_509E90(a1)
 }
 
-func ctest_nox_xxx_xferDirectionToAngle_509E00(a1 unsafe.Pointer) int32 {
-	return nox_xxx_xferDirectionToAngle_509E00((*uint32)(a1))
+func ctest_nox_xxx_xferDirectionToAngle_509E00(a1 *xfer.Int2) int32 {
+	return nox_xxx_xferDirectionToAngle_509E00(a1)
 }
 
 func ctest_nox_xxx_getQuestStage_51A930() int32 {
@@ -22,12 +26,12 @@ func ctest_sub_51A950() int32 {
 	return sub_51A950()
 }
 
-func ctest_sub_51D2C0(a1 int32, a2 int32) int32 {
+func ctest_sub_51D2C0(a1 *server.Waypoint, a2 *server.Waypoint) int32 {
 	return sub_51D2C0(a1, a2)
 }
 
-func ctest_nox_xxx_mobGetMoveAttemptTime_534810(a1 unsafe.Pointer) int32 {
-	return nox_xxx_mobGetMoveAttemptTime_534810((*nox_object_t)(a1))
+func ctest_nox_xxx_mobGetMoveAttemptTime_534810(a1 *nox_object_t) int32 {
+	return nox_xxx_mobGetMoveAttemptTime_534810(a1)
 }
 
 func ctest_nox_xxx_mapLoadRequired_4DCC80() int32 {

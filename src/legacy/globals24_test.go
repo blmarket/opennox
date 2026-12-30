@@ -167,7 +167,7 @@ func TestWindowsFocusChildren(t *testing.T) {
 			ctest_sub_489DC0()
 		case 9:
 			root := tg.addTree(r, 3, 4, 5, 6)
-			ctest_sub_46AD20(unsafe.Pointer(uintptr(root*uint32(r.IntN(4)/3^1))), int32(2+r.IntN(3)), int32(3+r.IntN(4)), int32(r.IntN(2)))
+			ctest_sub_46AD20((*nox_window)(unsafe.Pointer(uintptr(root*uint32(r.IntN(4)/3^1)))), int32(2+r.IntN(3)), int32(3+r.IntN(4)), int32(r.IntN(2)))
 		default:
 			root := tg.addTree(r, 50, 60, 70)
 			w1308084.set32(0, root)

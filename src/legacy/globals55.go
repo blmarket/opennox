@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/xfer"
 )
 
 // Functions that get guides of creatures, polygons and names of quests, and set values of the
@@ -19,12 +20,11 @@ func sub_4D70B0() *int8 {
 	return sub_4169F0()
 }
 
-func sub_4F0490(a1 int32) int32 {
+func sub_4F0490(a1 *server.Object) int32 {
 	// Sets the angles (at 124 and 126) of the object of the direction of its data (at 692).
-	p := intPtr(a1)
-	res := nox_xxx_xferDirectionToAngle_509E00((*uint32)(AsObjectP(p).InitData))
-	AsObjectP(p).Direction2 = server.Dir16(uint16(res))
-	AsObjectP(p).Direction1 = server.Dir16(uint16(res))
+	res := nox_xxx_xferDirectionToAngle_509E00((*xfer.Int2)(a1.InitData))
+	a1.Direction2 = server.Dir16(uint16(res))
+	a1.Direction1 = server.Dir16(uint16(res))
 	return res
 }
 

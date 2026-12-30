@@ -180,7 +180,7 @@ func TestTeamsPlayersFlags(t *testing.T) {
 			}
 			ret = ctest_nox_xxx_teamCompare2_419180(p, uint8([]int{0, 1, 2, 3, int(r.Uint32())}[r.IntN(5)]))
 		case 1:
-			ret = ctest_nox_xxx_countNonEliminatedPlayersInTeam_40A830(teams[r.IntN(len(teams))].ptr(0))
+			ret = ctest_nox_xxx_countNonEliminatedPlayersInTeam_40A830((*nox_team_t)(teams[r.IntN(len(teams))].ptr(0)))
 		case 2:
 			ret = ctest_nox_xxx_gamePlayIsAnyPlayers_40A8A0()
 		case 3:
@@ -202,7 +202,7 @@ func TestTeamsPlayersFlags(t *testing.T) {
 			copy(ud[16:], w)
 			ud[16+len(w)] = 0
 			o.setPtr(748, ud)
-			ret = []any{ctest_sub_4F0450(o.addr(0)), o.u16(124), o.u16(126), ud.clone()}
+			ret = []any{ctest_sub_4F0450((*server.Object)(intPtr(o.addr(0)))), o.u16(124), o.u16(126), ud.clone()}
 		default:
 			ret = ctest_sub_4E76C0()
 		}

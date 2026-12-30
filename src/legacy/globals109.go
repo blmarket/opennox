@@ -11,10 +11,10 @@ import (
 // messages of the respawns of players, ported to Go. They keep their C names and signatures, for
 // the C code that calls them.
 
-func nox_xxx_collideMonsterEventProc_4E83B0(a1, a2 int32) *uint8 {
+func nox_xxx_collideMonsterEventProc_4E83B0(a1 int32, a2 *server.Object) *uint8 {
 	// Calls the script callback of the collides (at 1272 of its data) of the monster a1, by a2.
 	ud := AsObjectP(intPtr(a1)).UpdateData
-	return (*uint8)(nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(ud).ScriptCollision), intPtr(a2), intPtr(a1), 22))
+	return (*uint8)(nox_xxx_scriptCallByEventBlock_502490(&(*server.MonsterUpdateData)(ud).ScriptCollision, a2, (*server.Object)(intPtr(a1)), 22))
 }
 
 func nox_xxx_collideMonsterGen_4EBE10(a1, a2 int32) {
@@ -24,18 +24,18 @@ func nox_xxx_collideMonsterGen_4EBE10(a1, a2 int32) {
 		return
 	}
 	ud := AsObjectP(intPtr(a1)).UpdateData
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*struct {
+	nox_xxx_scriptCallByEventBlock_502490(&(*struct {
 		_      [72]byte
 		Script server.ScriptCallback
-	})(ud).Script), intPtr(a2), intPtr(a1), 19)
+	})(ud).Script, (*server.Object)(intPtr(a2)), (*server.Object)(intPtr(a1)), 19)
 }
 
-func nox_xxx_netSendPlayerRespawn_4EFC30(a1 int32, a2 int8) int32 {
+func nox_xxx_netSendPlayerRespawn_4EFC30(a1 *server.Object, a2 int8) int32 {
 	// Sends the respawn of the unit a1 to all (of its net code, the frame, the flags of the
 	// weapons and armor of respawns, and a2).
 	var buf [9]byte
 	buf[0] = 0xE9
-	binary.LittleEndian.PutUint16(buf[1:], uint16(AsObjectP(intPtr(a1)).NetCode))
+	binary.LittleEndian.PutUint16(buf[1:], uint16(a1.NetCode))
 	binary.LittleEndian.PutUint32(buf[3:], gameFrame())
 	buf[7] = byte(nox_xxx_getRespawnWeaponFlags_4EF580())
 	buf[8] = byte(a2)

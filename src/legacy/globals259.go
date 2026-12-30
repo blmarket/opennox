@@ -130,9 +130,9 @@ func nox_xxx_updateDoor_53AC50(a1 int32) int8 {
 				d += 0x20
 			}
 			if d >= 16 {
-				sub_548860(a1, 2)
+				sub_548860((*server.Object)(intPtr(a1)), 2)
 			} else {
-				sub_548860(a1, -2)
+				sub_548860((*server.Object)(intPtr(a1)), -2)
 			}
 			return nox_xxx_unitHasCollideOrUpdateFn_537610(obj)
 		}
@@ -277,11 +277,11 @@ func sub_545C60(a1, a2 int32, a3 uint8) int32 {
 		n := 0
 		for i := 0; i < int(asWaypoint(wp).PointsCnt); i++ {
 			v6 := int32(uint32(uintptr(unsafe.Pointer(asWaypoint(wp).Points[i].Waypoint))))
-			if sub_547EE0(v6, a3) == 0 {
+			if sub_547EE0((*nox_waypoint_t)(intPtr(v6)), a3) == 0 {
 				continue
 			}
 			k := 0
-			for k < 16 && uint32(v6) != monsterWaypoints(p)[k] {
+			for k < 16 && uint32(v6) != monsterWaypoints((*server.MonsterUpdateData)(p))[k] {
 				k++
 			}
 			if k == 16 {
@@ -310,7 +310,7 @@ func sub_545C60(a1, a2 int32, a3 uint8) int32 {
 		for v13 < v14 && v12 != uint32(uintptr(unsafe.Pointer(asWaypoint(wp).Points[int(v13)].Waypoint))) {
 			v13++
 		}
-		if v13 != v14 && sub_547EE0(int32(v12), a3) != 0 {
+		if v13 != v14 && sub_547EE0((*nox_waypoint_t)(intPtr(int32(v12))), a3) != 0 {
 			return int32(v12)
 		}
 	}

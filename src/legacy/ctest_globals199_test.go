@@ -6,7 +6,7 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_451E80(a1 int32) int32 {
+func ctest_sub_451E80(a1 *soundInstance) int32 {
 	return sub_451E80(a1)
 }
 

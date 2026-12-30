@@ -4,6 +4,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
@@ -47,7 +48,7 @@ func nox_xxx_quickbarTrapUpDownDraw_45F6F0(a1 *uint32) int32 {
 	// any). Then the buttons (at 1049524) are of the flag 2 of the window of the spells shown.
 	p := unsafe.Pointer(a1)
 	trap := int32(uint32(uintptr(unsafe.Pointer(AsDrawableP(p).NextPtr))))
-	x, y := winPos(p)
+	x, y := winPos((*nox_window)(p))
 	x, y = x+int32(math.Float32bits(AsDrawableP(p).ZSizeMin)), y+int32(math.Float32bits(AsDrawableP(p).ZSizeMax))
 	blinks := memmap.PtrUint32(0x5D4594, 1049700)
 	if int32(*blinks) <= 0 || memmap.Int32(0x5D4594, 1049704) != trap {
@@ -71,11 +72,11 @@ func nox_xxx_quickbarTrapUpDownDraw_45F6F0(a1 *uint32) int32 {
 	return 1
 }
 
-func sub_465D50_draw(a1 int32) int32 {
+func sub_465D50_draw(a1 *gui.Window) int32 {
 	// The drawable of the equipment (of sub_4615C0) at the position of the parent (at 396) of the
 	// window a1 (of 51 and 81 more), drawn by its function (at 300); else, of no flags at 1062496
 	// and 1062492, the image at 1050000 (of 21 and 50 more).
-	x, y := winPos(AsWindowP(intPtr(a1)).Parent().C())
+	x, y := winPos((*nox_window)(a1.Parent().C()))
 	if dr := intPtr(sub_4615C0()); dr != nil {
 		AsDrawableP(dr).PosVec.X = int(uint32(x + 51))
 		AsDrawableP(dr).PosVec.Y = int(uint32(y + 81))

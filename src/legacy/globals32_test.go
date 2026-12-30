@@ -63,7 +63,7 @@ func TestPlayerUnitsChapterEnd(t *testing.T) {
 			if u != nil {
 				p = u.ptr(0)
 			}
-			ret = units.ref(uint32(uintptr(ctest_nox_xxx_getNextPlayerUnit_4DA7F0(p))))
+			ret = units.ref(uint32(uintptr(ctest_nox_xxx_getNextPlayerUnit_4DA7F0((*nox_object_t)(p)))))
 		default:
 			ret = ctest_sub_516570()
 		}

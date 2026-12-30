@@ -5,6 +5,7 @@ import (
 
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var testPrefabXferCbPtr = ccall.Register("test_prefab_xfer", func(a *ccall.Args) ccall.Ret {
@@ -52,8 +53,8 @@ func g319Sub5068E0(a1, a2 int32, a3 unsafe.Pointer) int8 {
 	return sub_5068E0(a1, a2, (*uint16)(a3))
 }
 
-func g319Sub509120(a1 unsafe.Pointer, a2 int32, a3 unsafe.Pointer) {
-	sub_509120((*uint32)(a1), a2, (*int8)(a3))
+func g319Sub509120(a1 *server.Object, a2 int32, a3 unsafe.Pointer) {
+	sub_509120(a1, a2, (*int8)(a3))
 }
 
 func g319Sub5096F0() int32 {

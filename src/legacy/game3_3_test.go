@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -11,7 +12,7 @@ import (
 
 func TestUnitNeedSync(t *testing.T) {
 	o := newObject(t)
-	ctest_nox_xxx_unitNeedSync_4E44F0(o.ptr(0))
+	ctest_nox_xxx_unitNeedSync_4E44F0((*nox_object_t)(o.ptr(0)))
 	require.Equal(t, uint32(0xFFFFFFFF), o.u32(152))
 }
 
@@ -25,7 +26,7 @@ func TestSub4E4500(t *testing.T) {
 			o.set32(560+4*i, r.Uint32()&r.Uint32())
 		}
 		a2, a3 := int32(r.Uint32()&r.Uint32()), int32(r.Uint32()&r.Uint32())
-		p := ctest_sub_4E4500(o.ptr(0), a2, a3, int32(seed%2))
+		p := ctest_sub_4E4500((*nox_object_t)(o.ptr(0)), a2, a3, int32(seed%2))
 		require.Equal(t, o.ptr(560+4*32), p)
 		res = append(res, o[560:560+4*32].clone())
 	}
@@ -38,10 +39,10 @@ func TestObjectFields(t *testing.T) {
 	o.set16(ctestObjectTypInd, 0xbeef)
 	o.set32(ctestObjectInitData, 0x5678)
 	o.set32(0, 0x9abc)
-	require.Equal(t, int32(0x1234), ctest_sub_4E4C00(o.ptr(0)))
-	require.Equal(t, int32(0xbeef), ctest_sub_4E4C10(o.ptr(0)))
-	require.Equal(t, int32(0x5678), ctest_nox_object_getInitData_4E4C30(o.ptr(0)))
-	require.Equal(t, int32(0x9abc), ctest_sub_4E4C80(o.ptr(0)))
+	require.Equal(t, int32(0x1234), ctest_sub_4E4C00((*nox_object_t)(o.ptr(0))))
+	require.Equal(t, int32(0xbeef), ctest_sub_4E4C10((*nox_object_t)(o.ptr(0))))
+	require.Equal(t, int32(0x5678), ctest_nox_object_getInitData_4E4C30((*nox_object_t)(o.ptr(0))))
+	require.Equal(t, int32(0x9abc), ctest_sub_4E4C80((*nox_object_t)(o.ptr(0))))
 	require.Equal(t, int32(0), ctest_sub_4E4C00(nil))
 	require.Equal(t, int32(0), ctest_sub_4E4C10(nil))
 	require.Equal(t, int32(0), ctest_nox_object_getInitData_4E4C30(nil))
@@ -64,7 +65,7 @@ func TestSub4E7700(t *testing.T) {
 			}
 			o.setPtr(556, hp)
 		}
-		res = append(res, ctest_sub_4E7700(o.addr(0)))
+		res = append(res, ctest_sub_4E7700((*server.Object)(intPtr(o.addr(0)))))
 	}
 	require.Equal(t, "2f7e2abce224c3e0166c316e7774ef5110ecf3d3", hashResults(res))
 }
@@ -76,10 +77,10 @@ func TestInventoryList(t *testing.T) {
 	for i := 0; i < len(items)-1; i++ {
 		items[i].setPtr(496, items[i+1])
 	}
-	require.Equal(t, items[0].addr(0), ctest_nox_xxx_inventoryGetFirst_4E7980(o.addr(0)))
-	require.Equal(t, items[1].addr(0), ctest_nox_xxx_inventoryGetNext_4E7990(items[0].addr(0)))
-	require.Equal(t, int32(0), ctest_nox_xxx_inventoryGetNext_4E7990(items[3].addr(0)))
-	require.Equal(t, int32(0), ctest_nox_xxx_inventoryGetNext_4E7990(0))
+	require.Equal(t, items[0].addr(0), ctest_nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(o.addr(0)))))
+	require.Equal(t, items[1].addr(0), ctest_nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(items[0].addr(0)))))
+	require.Equal(t, int32(0), ctest_nox_xxx_inventoryGetNext_4E7990((*server.Object)(intPtr(items[3].addr(0)))))
+	require.Equal(t, int32(0), ctest_nox_xxx_inventoryGetNext_4E7990(nil))
 
 	// Counts: all, or of a type and not destroyed (flag 0x20).
 	items[0].set16(4, 7)
@@ -89,26 +90,26 @@ func TestInventoryList(t *testing.T) {
 	items[2].set8(16, 0x21)
 	items[3].set16(4, 7)
 	items[3].set8(16, 0x01)
-	require.Equal(t, int32(4), ctest_nox_xxx_inventoryCountObjects_4E7D30(o.addr(0), 0))
-	require.Equal(t, int32(2), ctest_nox_xxx_inventoryCountObjects_4E7D30(o.addr(0), 7))
-	require.Equal(t, int32(0), ctest_nox_xxx_inventoryCountObjects_4E7D30(o.addr(0), 8))
-	require.Equal(t, int32(0), ctest_nox_xxx_inventoryCountObjects_4E7D30(0, 7))
-	require.Equal(t, int32(0), ctest_nox_xxx_inventoryCountObjects_4E7D30(items[3].addr(0), 0))
+	require.Equal(t, int32(4), ctest_nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(o.addr(0))), 0))
+	require.Equal(t, int32(2), ctest_nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(o.addr(0))), 7))
+	require.Equal(t, int32(0), ctest_nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(o.addr(0))), 8))
+	require.Equal(t, int32(0), ctest_nox_xxx_inventoryCountObjects_4E7D30(nil, 7))
+	require.Equal(t, int32(0), ctest_nox_xxx_inventoryCountObjects_4E7D30((*server.Object)(intPtr(items[3].addr(0))), 0))
 }
 
 func TestSub4E7BC0(t *testing.T) {
 	o := newObject(t)
-	require.Equal(t, int32(0), ctest_sub_4E7BC0(0))
-	require.Equal(t, int32(0), ctest_sub_4E7BC0(o.addr(0)))
+	require.Equal(t, int32(0), ctest_sub_4E7BC0(nil))
+	require.Equal(t, int32(0), ctest_sub_4E7BC0((*server.Object)(intPtr(o.addr(0)))))
 	o.set32(8, 0xfffffffb)
-	require.Equal(t, int32(0), ctest_sub_4E7BC0(o.addr(0)))
+	require.Equal(t, int32(0), ctest_sub_4E7BC0((*server.Object)(intPtr(o.addr(0)))))
 	o.set32(8, 4)
-	require.Equal(t, int32(1), ctest_sub_4E7BC0(o.addr(0)))
+	require.Equal(t, int32(1), ctest_sub_4E7BC0((*server.Object)(intPtr(o.addr(0)))))
 }
 
 func TestUnitCountSlaves(t *testing.T) {
 	o := newObject(t)
-	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 1, 1))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 1, 1))
 	slaves := []cmem{newObject(t), newObject(t), newObject(t), newObject(t)}
 	o.setPtr(516, slaves[0])
 	for i := 0; i < len(slaves)-1; i++ {
@@ -119,13 +120,13 @@ func TestUnitCountSlaves(t *testing.T) {
 		s.set32(12, uint32(4-i))
 	}
 	// Classes 1, 2, 3, 4 and subclasses 4, 3, 2, 1.
-	require.Equal(t, int32(2), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 1, 6))
-	require.Equal(t, int32(3), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 3, 7))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 8, 7))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 1, 1))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(0, 1, 1))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 0, 1))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(o.addr(0), 1, 0))
+	require.Equal(t, int32(2), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 1, 6))
+	require.Equal(t, int32(3), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 3, 7))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 8, 7))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 1, 1))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0(nil, 1, 1))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 0, 1))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitCountSlaves_4E7CF0((*server.Object)(intPtr(o.addr(0))), 1, 0))
 }
 
 func TestSub4E7DE0(t *testing.T) {
@@ -146,10 +147,10 @@ func TestSub4E7DE0(t *testing.T) {
 	// data at 736: as an object too.
 	a, adata := newItem(5, []uint32{1, 2, 3, 4}, "abc")
 	b, bdata := newItem(5, []uint32{1, 2, 3, 4}, "abc")
-	call := func() int32 { return ctest_sub_4E7DE0(a.addr(0), b.ptr(0)) }
+	call := func() int32 { return ctest_sub_4E7DE0((*server.Object)(intPtr(a.addr(0))), (*nox_object_t)(b.ptr(0))) }
 
-	require.Equal(t, int32(0), ctest_sub_4E7DE0(0, b.ptr(0)))
-	require.Equal(t, int32(0), ctest_sub_4E7DE0(a.addr(0), nil))
+	require.Equal(t, int32(0), ctest_sub_4E7DE0(nil, (*nox_object_t)(b.ptr(0))))
+	require.Equal(t, int32(0), ctest_sub_4E7DE0((*server.Object)(intPtr(a.addr(0))), nil))
 	b.set16(ctestObjectTypInd, 6)
 	require.Equal(t, int32(0), call())
 	b.set16(ctestObjectTypInd, 5)
@@ -215,11 +216,15 @@ func TestObserverFindGoodSlave(t *testing.T) {
 		uds[i] = newCmem(t, 1444)
 		s.setPtr(748, uds[i])
 	}
-	find2 := func() int32 { return ctest_nox_xxx_playerObserverFindGoodSlave2_4EC3E0(o.addr(0)) }
-	find := func() int32 { return ctest_nox_xxx_playerObserverFindGoodSlave_4EC420(o.addr(0)) }
+	find2 := func() int32 {
+		return ctest_nox_xxx_playerObserverFindGoodSlave2_4EC3E0((*server.Object)(intPtr(o.addr(0))))
+	}
+	find := func() int32 {
+		return ctest_nox_xxx_playerObserverFindGoodSlave_4EC420((*server.Object)(intPtr(o.addr(0))))
+	}
 
-	require.Equal(t, int32(0), ctest_nox_xxx_playerObserverFindGoodSlave2_4EC3E0(0))
-	require.Equal(t, int32(0), ctest_nox_xxx_playerObserverFindGoodSlave_4EC420(0))
+	require.Equal(t, int32(0), ctest_nox_xxx_playerObserverFindGoodSlave2_4EC3E0(nil))
+	require.Equal(t, int32(0), ctest_nox_xxx_playerObserverFindGoodSlave_4EC420(nil))
 	require.Equal(t, int32(0), find2())
 	require.Equal(t, int32(0), find())
 	o.setPtr(516, slaves[0])
@@ -244,7 +249,7 @@ func TestObserverFindGoodSlave(t *testing.T) {
 func TestUnitRemoveChild(t *testing.T) {
 	ctest_nox_xxx_unitRemoveChild_4EC470(nil)
 	o := newObject(t)
-	ctest_nox_xxx_unitRemoveChild_4EC470(o.ptr(0))
+	ctest_nox_xxx_unitRemoveChild_4EC470((*nox_object_t)(o.ptr(0)))
 	children := []cmem{newObject(t), newObject(t), newObject(t)}
 	o.setPtr(516, children[0])
 	for i, c := range children {
@@ -253,7 +258,7 @@ func TestUnitRemoveChild(t *testing.T) {
 			c.setPtr(512, children[i+1])
 		}
 	}
-	ctest_nox_xxx_unitRemoveChild_4EC470(o.ptr(0))
+	ctest_nox_xxx_unitRemoveChild_4EC470((*nox_object_t)(o.ptr(0)))
 	require.Equal(t, uint32(0), o.u32(516))
 	for _, c := range children {
 		require.Equal(t, [2]uint32{}, [2]uint32{c.u32(508), c.u32(512)})
@@ -299,7 +304,7 @@ func TestUnitDropCheckSome(t *testing.T) {
 		for _, flags := range []uint32{0, 0x20, 0x10000000, 0x10000020} {
 			a.set8(8, cls)
 			b.set32(16, flags)
-			res = append(res, ctest_nox_xxx_unitDropCheckSome_4EDCD0(a.addr(0), b.addr(0)))
+			res = append(res, ctest_nox_xxx_unitDropCheckSome_4EDCD0((*server.Object)(intPtr(a.addr(0))), (*server.Object)(intPtr(b.addr(0)))))
 		}
 	}
 	require.Equal(t, []int32{1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1}, res)
@@ -310,27 +315,27 @@ func TestUnitHP(t *testing.T) {
 	ud := newCmem(t, 80)
 	o.setPtr(748, ud)
 	require.Equal(t, int16(0), ctest_nox_xxx_unitGetHP_4EE780(nil))
-	require.Equal(t, int16(0), ctest_nox_xxx_unitGetHP_4EE780(o.ptr(0)))
-	require.Equal(t, int16(0), ctest_nox_xxx_unitGetMaxHP_4EE7A0(0))
-	require.Equal(t, int16(0), ctest_nox_xxx_unitGetMaxHP_4EE7A0(o.addr(0)))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitSetMaxHP_4EE7C0(0, 5))
-	require.Equal(t, int32(0), ctest_nox_xxx_unitSetMaxHP_4EE7C0(o.addr(0), 5))
-	ctest_nox_xxx_playerHP_4EE730(0)
+	require.Equal(t, int16(0), ctest_nox_xxx_unitGetHP_4EE780((*nox_object_t)(o.ptr(0))))
+	require.Equal(t, int16(0), ctest_nox_xxx_unitGetMaxHP_4EE7A0(nil))
+	require.Equal(t, int16(0), ctest_nox_xxx_unitGetMaxHP_4EE7A0((*server.Object)(intPtr(o.addr(0)))))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitSetMaxHP_4EE7C0(nil, 5))
+	require.Equal(t, int32(0), ctest_nox_xxx_unitSetMaxHP_4EE7C0((*server.Object)(intPtr(o.addr(0))), 5))
+	ctest_nox_xxx_playerHP_4EE730(nil)
 	o.set8(8, 4)
-	ctest_nox_xxx_playerHP_4EE730(o.addr(0))
+	ctest_nox_xxx_playerHP_4EE730((*server.Object)(intPtr(o.addr(0))))
 	require.Equal(t, make(cmem, 80), ud)
 
 	hp := newCmem(t, 6)
 	hp.set16(0, 0xfff0)
 	o.setPtr(ctestObjectHealthData, hp)
-	require.Equal(t, int16(-16), ctest_nox_xxx_unitGetHP_4EE780(o.ptr(0)))
-	require.Equal(t, hp.addr(0), ctest_nox_xxx_unitSetMaxHP_4EE7C0(o.addr(0), -2))
-	require.Equal(t, int16(-2), ctest_nox_xxx_unitGetMaxHP_4EE7A0(o.addr(0)))
+	require.Equal(t, int16(-16), ctest_nox_xxx_unitGetHP_4EE780((*nox_object_t)(o.ptr(0))))
+	require.Equal(t, hp.addr(0), ctest_nox_xxx_unitSetMaxHP_4EE7C0((*server.Object)(intPtr(o.addr(0))), -2))
+	require.Equal(t, int16(-2), ctest_nox_xxx_unitGetMaxHP_4EE7A0((*server.Object)(intPtr(o.addr(0)))))
 	o.set8(8, 2)
-	ctest_nox_xxx_playerHP_4EE730(o.addr(0))
+	ctest_nox_xxx_playerHP_4EE730((*server.Object)(intPtr(o.addr(0))))
 	require.Equal(t, make(cmem, 80), ud)
 	o.set8(8, 4)
-	ctest_nox_xxx_playerHP_4EE730(o.addr(0))
+	ctest_nox_xxx_playerHP_4EE730((*server.Object)(intPtr(o.addr(0))))
 	for i := 0; i < 33; i++ {
 		require.Equal(t, uint16(0xfff0), ud.u16(12+2*i))
 	}
@@ -343,27 +348,27 @@ func TestUnitMana(t *testing.T) {
 	o.setPtr(748, ud)
 	ud.set16(4, 0xfff1)
 	ud.set16(8, 300)
-	require.Equal(t, int16(0), ctest_nox_xxx_unitGetOldMana_4EEC80(0))
-	require.Equal(t, int16(0), ctest_nox_xxx_playerGetMaxMana_4EECB0(0))
+	require.Equal(t, int16(0), ctest_nox_xxx_unitGetOldMana_4EEC80(nil))
+	require.Equal(t, int16(0), ctest_nox_xxx_playerGetMaxMana_4EECB0(nil))
 	require.Equal(t, int32(0), ctest_nox_xxx_playerSetMaxMana_4EECD0(0, 1))
-	require.Equal(t, int16(0), ctest_nox_xxx_unitGetOldMana_4EEC80(o.addr(0)))
+	require.Equal(t, int16(0), ctest_nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(o.addr(0)))))
 	o.set8(8, 2)
-	require.Equal(t, int16(1000), ctest_nox_xxx_unitGetOldMana_4EEC80(o.addr(0)))
-	require.Equal(t, int16(0), ctest_nox_xxx_playerGetMaxMana_4EECB0(o.addr(0)))
+	require.Equal(t, int16(1000), ctest_nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(o.addr(0)))))
+	require.Equal(t, int16(0), ctest_nox_xxx_playerGetMaxMana_4EECB0((*server.Object)(intPtr(o.addr(0)))))
 	require.Equal(t, o.addr(0), ctest_nox_xxx_playerSetMaxMana_4EECD0(o.addr(0), 1))
 	require.Equal(t, uint16(300), ud.u16(8))
 	o.set8(8, 6)
-	require.Equal(t, int16(-15), ctest_nox_xxx_unitGetOldMana_4EEC80(o.addr(0)))
-	require.Equal(t, int16(300), ctest_nox_xxx_playerGetMaxMana_4EECB0(o.addr(0)))
+	require.Equal(t, int16(-15), ctest_nox_xxx_unitGetOldMana_4EEC80((*server.Object)(intPtr(o.addr(0)))))
+	require.Equal(t, int16(300), ctest_nox_xxx_playerGetMaxMana_4EECB0((*server.Object)(intPtr(o.addr(0)))))
 	require.Equal(t, ud.addr(0), ctest_nox_xxx_playerSetMaxMana_4EECD0(o.addr(0), -7))
-	require.Equal(t, int16(-7), ctest_nox_xxx_playerGetMaxMana_4EECB0(o.addr(0)))
+	require.Equal(t, int16(-7), ctest_nox_xxx_playerGetMaxMana_4EECB0((*server.Object)(intPtr(o.addr(0)))))
 }
 
 func TestUnitInits(t *testing.T) {
 	o := newObject(t)
 	ud := newCmem(t, 8)
 	o.setPtr(748, ud)
-	require.Equal(t, ud.ptr(0), ctest_nox_xxx_unitSparkInit_4F0390(o.addr(0)))
+	require.Equal(t, ud.ptr(0), ctest_nox_xxx_unitSparkInit_4F0390((*server.Object)(intPtr(o.addr(0)))))
 	require.Equal(t, [2]uint32{32, 32}, [2]uint32{ud.u32(0), ud.u32(4)})
 
 	o.set32(56, 0x11111111)

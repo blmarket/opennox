@@ -10,24 +10,24 @@ import (
 // that calls them.
 
 // typeOf is the type (at 4) of the object a1.
-func typeOf(a1 int32) uint32 {
-	return uint32(AsObjectP(intPtr(a1)).TypeInd)
+func typeOf(a1 *server.Object) uint32 {
+	return uint32(a1.TypeInd)
 }
 
-func nox_xxx_unitIsMimic_534840(a1 int32) int32 {
+func nox_xxx_unitIsMimic_534840(a1 *server.Object) int32 {
 	return bool2Cint(typeOf(a1) == typeID(2488524, internCStr("Mimic")))
 }
 
-func nox_xxx_unitIsPlant_534A10(a1 int32) int32 {
+func nox_xxx_unitIsPlant_534A10(a1 *server.Object) int32 {
 	return bool2Cint(typeOf(a1) == typeID(2488528, internCStr("CarnivorousPlant")))
 }
 
-func nox_xxx_unitIsZombie_534A40(a1 int32) int32 {
+func nox_xxx_unitIsZombie_534A40(a1 *server.Object) int32 {
 	if memmap.Uint32(0x5D4594, 2488532) == 0 {
 		*memmap.PtrUint32(0x5D4594, 2488532) = objectTypeIndByIDC(internCStr("Zombie"))
 		*memmap.PtrUint32(0x5D4594, 2488536) = objectTypeIndByIDC(internCStr("VileZombie"))
 	}
-	return typeIn(AsObjectP(intPtr(a1)), 2488532, 2488536)
+	return typeIn(a1, 2488532, 2488536)
 }
 
 func nox_xxx_unitIsMagicMissile_540B60(a1, a2 int32) int32 {
@@ -50,8 +50,8 @@ func sub_534650(a1 int32) *int8 {
 	return (*int8)(*memmap.PtrPtr(0x587000, uintptr(261768+4*a1)))
 }
 
-func sub_532880(a1 int32) int32 {
-	ud := AsObjectP(intPtr(a1)).UpdateData
+func sub_532880(a1 *server.Object) int32 {
+	ud := a1.UpdateData
 	if asMonsterUpdate(ud).Field130 == 0 {
 		asMonsterUpdate(ud).Field130 = gameFrame()
 	}

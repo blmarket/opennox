@@ -5,8 +5,8 @@ import "unsafe"
 func ctest_sub_4C0630(a1 int32, a2, a3 uint32) int32 {
 	return int32(sub_4C0630(int32(a1), uint32(a2), uint32(a3)))
 }
-func ctest_sub_4C0C90(a1, a2 int32, a3 unsafe.Pointer, a4 int32) int32 {
-	return int32(sub_4C0C90(int32(a1), int32(a2), (*int32)(a3), int32(a4)))
+func ctest_sub_4C0C90(a1, a2 int32, a3 *nox_window, a4 int32) int32 {
+	return int32(sub_4C0C90(int32(a1), int32(a2), a3, int32(a4)))
 }
 func ctest_nox_xxx_netP2PStartTrade_4C1320(a1 int32) int32 {
 	return int32(nox_xxx_netP2PStartTrade_4C1320(int32(a1)))
@@ -14,17 +14,17 @@ func ctest_nox_xxx_netP2PStartTrade_4C1320(a1 int32) int32 {
 func ctest_sub_4C1590() int32 {
 	return int32(sub_4C1590())
 }
-func ctest_nox_xxx_tradeClientAddItem_4C1790(a1 int32) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_tradeClientAddItem_4C1790(int32(a1)))
+func ctest_nox_xxx_tradeClientAddItem_4C1790(a1 *tradeAddItemPkt299) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_tradeClientAddItem_4C1790(a1))
 }
-func ctest_sub_4C1B50(a1 int32) int32 {
-	return int32(sub_4C1B50(int32(a1)))
+func ctest_sub_4C1B50(a1 *tradeGoldPkt299) int32 {
+	return int32(sub_4C1B50(a1))
 }
 func ctest_nox_xxx_prepareP2PTrade_4C1BF0() int32 {
 	return int32(nox_xxx_prepareP2PTrade_4C1BF0())
 }
-func ctest_nox_xxx_wndSummonGet_4C2410(a1 unsafe.Pointer) int32 {
-	return int32(nox_xxx_wndSummonGet_4C2410((*int2)(a1)))
+func ctest_nox_xxx_wndSummonGet_4C2410(a1 *int2) int32 {
+	return int32(nox_xxx_wndSummonGet_4C2410(a1))
 }
 func ctest_nox_xxx_wndSummonBigButtonProc_4C24B0(a1, a2 int32, a3 uint32) int32 {
 	return int32(nox_xxx_wndSummonBigButtonProc_4C24B0(int32(a1), int32(a2), uint32(a3)))
@@ -32,11 +32,11 @@ func ctest_nox_xxx_wndSummonBigButtonProc_4C24B0(a1, a2 int32, a3 uint32) int32 
 func ctest_nox_client_orderCreature(c, cmd int32) {
 	nox_client_orderCreature(int32(c), int32(cmd))
 }
-func ctest_nox_xxx_clientOrderCreature_4C2A60(a1 int32, a2 uint32) int32 {
-	return int32(nox_xxx_clientOrderCreature_4C2A60(int32(a1), uint32(a2)))
+func ctest_nox_xxx_clientOrderCreature_4C2A60(a1 *windowWidgetInt299, a2 uint32) int32 {
+	return int32(nox_xxx_clientOrderCreature_4C2A60(a1, uint32(a2)))
 }
-func ctest_nox_xxx_wndSummonProc_4C2B10(a1 unsafe.Pointer, a2, a3 uint32) int32 {
-	return int32(nox_xxx_wndSummonProc_4C2B10((*uint32)(a1), uint32(a2), uint32(a3)))
+func ctest_nox_xxx_wndSummonProc_4C2B10(a1 *nox_window, a2, a3 uint32) int32 {
+	return int32(nox_xxx_wndSummonProc_4C2B10(a1, uint32(a2), uint32(a3)))
 }
 func ctest_sub_4C3A60(a1 unsafe.Pointer, a2, a3 uint32, a4 int32) int32 {
 	return int32(sub_4C3A60((*uint32)(a1), uint32(a2), uint32(a3), int32(a4)))

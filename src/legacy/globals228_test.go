@@ -143,11 +143,11 @@ func TestBinfileWordReadsPrefabPaths(t *testing.T) {
 			var ret int32
 			switch which {
 			case 0:
-				ret = ctest_nox_xxx_readStr_517090(h, word.ptr(0))
+				ret = ctest_nox_xxx_readStr_517090((*FILE)(h), word.ptr(0))
 			case 1:
-				ret = ctest_sub_51E570(h, word.ptr(0))
+				ret = ctest_sub_51E570((*FILE)(h), word.ptr(0))
 			default:
-				ret = ctest_nox_xxx_parseString_409470(h, word.ptr(0))
+				ret = ctest_nox_xxx_parseString_409470((*FILE)(h), word.ptr(0))
 			}
 			res = append(res, ret, word.clone(), lines.u32(0), bin.File.Err != nil)
 		}

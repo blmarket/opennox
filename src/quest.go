@@ -4,7 +4,6 @@ import (
 	"context"
 	"os"
 	"strconv"
-	"unsafe"
 
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/player"
@@ -18,8 +17,8 @@ import (
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -304,7 +303,7 @@ func (s *Server) setupQuestGame() {
 			opt, freeOpt := alloc.New(server.ModifierInitData{})
 			mod := s.Modif.Nox_xxx_modifGetIdByName413290("Replenishment1")
 			opt.Modifiers[2] = s.Modif.Nox_xxx_modifGetDescById413330(mod)
-			legacy.Nox_xxx_modifSetItemAttrs_4E4990(item, unsafe.Pointer(opt))
+			legacy.Nox_xxx_modifSetItemAttrs_4E4990(item, opt)
 			freeOpt()
 		case player.Conjurer:
 			legacy.Nox_xxx_playerRespawnItem_4EF750(u, "Bow", nil, 1, 1)

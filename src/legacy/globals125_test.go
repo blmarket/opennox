@@ -64,7 +64,7 @@ func TestMonsterSpawnGlyphsFree(t *testing.T) {
 		}
 		hi, _ := linkList(inv, 496, -1)
 		a1.set32(504, hi)
-		ctest_sub_50E210(a1.ptr(0))
+		ctest_sub_50E210((*nox_object_t)(a1.ptr(0)))
 		var deleted []any
 		for _, p := range testDeleted {
 			deleted = append(deleted, inv.ref(uint32(p)))

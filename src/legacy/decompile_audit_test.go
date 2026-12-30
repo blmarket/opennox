@@ -12,6 +12,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/libs/object"
+	"github.com/opennox/libs/types"
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
@@ -327,7 +328,7 @@ func TestFixedFloatBitmaskBehaviors(t *testing.T) {
 		obj.ObjClass = object.ClassMonster // 0x2
 		obj.ObjFlags = object.FlagDead     // 0x8000 -> must be excluded
 		pt := [2]float32{0, 0}
-		sub_4EB340((*float32)(unsafe.Pointer(obj)), int32(uintptr(unsafe.Pointer(&pt[0]))))
+		sub_4EB340((*float32)(unsafe.Pointer(obj)), (*types.Pointf)(unsafe.Pointer(&pt[0])))
 		if dword_5d4594_1567928 != 0 {
 			t.Fatalf("sub_4EB340 selected dead monster (ObjFlags=0x8000)")
 		}

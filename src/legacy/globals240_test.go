@@ -176,7 +176,7 @@ func TestAudioChannelAllocsRemovalsDriverFrees(t *testing.T) {
 				val = i
 			}
 			ctest226Reset(rets, 264, off, val)
-			p := ctest_sub_4871C0(drvs[0].ptr(16), int32(i), fmtPtr)
+			p := ctest_sub_4871C0((*nox_audio_driver_t)(drvs[0].ptr(16)), int32(i), fmtPtr)
 			n, log := ctest226Log()
 			require.NotZero(t, n)
 			extra = log[0][1]
@@ -200,7 +200,7 @@ func TestAudioChannelAllocsRemovalsDriverFrees(t *testing.T) {
 				d.set32(24, cbs[r.IntN(20)])
 				d.set32(12, []uint32{0, 1, 2, 3, 0xFFFFFFFF, 0xFFFFFFFE, word()}[r.IntN(7)])
 			}
-			ctest_nox_common_list_clear_425760(head.ptr(0))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 			var drivers []cmem
 			for i := r.IntN(5); i > 0; i-- {
 				d := newOwned(88)
@@ -261,12 +261,12 @@ func TestAudioChannelAllocsRemovalsDriverFrees(t *testing.T) {
 			head.set32(24, []uint32{0, 0, 1, 2, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF, 0xFFFFFFFE, word()}[r.IntN(9)])
 			audio.setPtr(0, head)
 			if r.IntN(4) == 0 {
-				ctest_nox_common_list_clear_425760(ch.ptr(0))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(0)))
 			} else {
 				lst := items[:r.IntN(4)]
 				pos := r.IntN(len(lst) + 1)
 				lst = append(append(append([]cmem{}, lst[:pos]...), ch), lst[pos:]...)
-				ctest_nox_common_list_clear_425760(head.ptr(12))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(12)))
 				for i := len(lst) - 1; i >= 0; i-- {
 					ctest_sub_425900(head.ptr(12), lst[i].ptr(0))
 				}
@@ -285,7 +285,7 @@ func TestAudioChannelAllocsRemovalsDriverFrees(t *testing.T) {
 				voices = append(voices, v)
 				mems = append(mems, v)
 			}
-			ctest_nox_common_list_clear_425760(ch.ptr(200))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 			for i := len(voices) - 1; i >= 0; i-- {
 				ctest_sub_425900(ch.ptr(200), voices[i].ptr(0))
 			}

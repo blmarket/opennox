@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,11 +17,11 @@ func ctest_nox_script_SetRoamFlagGroup_515CB0() int32 {
 	return nox_script_SetRoamFlagGroup_515CB0()
 }
 
-func ctest_sub_4198A0(a1 int32, a2 int32, a3 int32) {
+func ctest_sub_4198A0(a1 *server.ObjectTeam, a2 int32, a3 int32) {
 	sub_4198A0(a1, a2, a3)
 }
 
-func ctest_nox_xxx_monsterGetObjEscortName_546600(a1 int32) int32 {
+func ctest_nox_xxx_monsterGetObjEscortName_546600(a1 *server.Object) int32 {
 	return nox_xxx_monsterGetObjEscortName_546600(a1)
 }
 

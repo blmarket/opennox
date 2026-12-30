@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the exits of shops (of the sessions of their players, their end
@@ -89,7 +90,7 @@ func TestShopExit(t *testing.T) {
 		}
 		alive := s.Objs.Alive
 		mems := append(append(append(testMems{}, sessions...), items...), units...)
-		ctest_nox_xxx_shopExit_50F4C0(a1.ptr(0))
+		ctest_nox_xxx_shopExit_50F4C0((*server.TradeSession)(a1.ptr(0)))
 		refs := append(append(testMems{}, mems...), objs.mems()...)
 		var sh2 []any
 		for i := 0; i < 34; i++ {

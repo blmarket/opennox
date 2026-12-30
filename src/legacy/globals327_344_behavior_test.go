@@ -601,7 +601,7 @@ func TestGlobals338To344PointerBehavior(t *testing.T) {
 		dropPos, freeDropPos := alloc.New([2]float32{})
 		defer freeDropPos()
 		*dropPos = [2]float32{120, 120}
-		require.Equal(t, int32(1), g344DropDefault(unsafe.Pointer(holder), unsafe.Pointer(flagItem), unsafe.Pointer(dropPos)))
+		require.Equal(t, int32(1), g344DropDefault((*nox_object_t)(unsafe.Pointer(holder)), (*nox_object_t)(unsafe.Pointer(flagItem)), (*float2)(unsafe.Pointer(dropPos))))
 		require.Equal(t, uint32(2), ldU32(unsafe.Pointer(pl), 1*4))
 		require.Equal(t, uint32(800), ldU32(flagUD, 8))
 
@@ -614,7 +614,7 @@ func TestGlobals338To344PointerBehavior(t *testing.T) {
 		monItem.UpdateData = unsafe.Pointer(monItemUD)
 		monItem.InvHolder = holder
 		holder.InvFirstItem = monItem
-		require.Equal(t, int32(1), g344DropDefault(unsafe.Pointer(holder), unsafe.Pointer(monItem), unsafe.Pointer(dropPos)))
+		require.Equal(t, int32(1), g344DropDefault((*nox_object_t)(unsafe.Pointer(holder)), (*nox_object_t)(unsafe.Pointer(monItem)), (*float2)(unsafe.Pointer(dropPos))))
 		require.Equal(t, uint32(15), ldU32(unsafe.Pointer(monItemUD), 340*4))
 		require.NotEqual(t, uint32(0), uint32(monItemUD.StatusFlags)&0x100)
 

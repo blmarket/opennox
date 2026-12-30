@@ -124,8 +124,8 @@ func TestSmallLegacyFiles289(t *testing.T) {
 	ctest289SetPlayerPtr(0)
 	rec("nameSign_nil=%d", ctest289NameSignInit())
 	plMem := newCmem(t, 4800)
-	*(*uint8)(plMem.ptr(2251)) = 0  // warrior
-	*(*uint8)(plMem.ptr(3684)) = 5  // level 5
+	*(*uint8)(plMem.ptr(2251)) = 0 // warrior
+	*(*uint8)(plMem.ptr(3684)) = 5 // level 5
 	*(*uint32)(plMem.ptr(2235)) = 80
 	*(*uint32)(plMem.ptr(2239)) = 100
 	*(*uint32)(plMem.ptr(2243)) = 50
@@ -197,23 +197,23 @@ func TestSmallLegacyFiles289(t *testing.T) {
 	*(*uint32)(drMem.ptr(108)) = 55  // type id
 	*(*uint32)(drMem.ptr(112)) = 0   // flags
 	*(*uint32)(drMem.ptr(128)) = 888 // netcode
-	rec("4649B0_oob=%d", ctest289Sub4649B0(int(uintptr(drMem.ptr(0))), -1, 0))
+	rec("4649B0_oob=%d", ctest289Sub4649B0((*client.Drawable)(drMem.ptr(0)), -1, 0))
 	// Pre-populate cell (0, 0) with matching drawable, count=1
 	cell0 := ctest289GridCellPtr(0)
 	*(*uint32)(cell0) = uint32(uintptr(drMem.ptr(0)))
 	*(*uint32)(unsafe.Add(cell0, 4)) = 777
 	*(*uint8)(unsafe.Add(cell0, 140)) = 1
 	rec("4649B0_stack=%d cnt=%d item1=%d",
-		ctest289Sub4649B0(int(uintptr(drMem.ptr(0))), 0, 0),
+		ctest289Sub4649B0((*client.Drawable)(drMem.ptr(0)), 0, 0),
 		*(*uint8)(unsafe.Add(cell0, 140)),
 		*(*uint32)(unsafe.Add(cell0, 8)))
 	// Mismatching type id -> 0
 	*(*uint32)(drMem.ptr(108)) = 56
-	rec("4649B0_mismatch=%d", ctest289Sub4649B0(int(uintptr(drMem.ptr(0))), 0, 0))
+	rec("4649B0_mismatch=%d", ctest289Sub4649B0((*client.Drawable)(drMem.ptr(0)), 0, 0))
 	// Non-stackable flag 0x4000000 -> 0
 	*(*uint32)(drMem.ptr(108)) = 55
 	*(*uint32)(drMem.ptr(112)) = 0x4000000
-	rec("4649B0_nostack=%d", ctest289Sub4649B0(int(uintptr(drMem.ptr(0))), 0, 0))
+	rec("4649B0_nostack=%d", ctest289Sub4649B0((*client.Drawable)(drMem.ptr(0)), 0, 0))
 
 	// 8. sub_464BD0
 	*memmap.PtrUint8(0x5D4594, 1049868) = 0
@@ -235,7 +235,7 @@ func TestSmallLegacyFiles289(t *testing.T) {
 
 	// 10. sub_466660
 	pt := [2]int32{0, 0}
-	rec("466660_out=%v", ctest289Sub466660(0, &pt[0]) == nil)
+	rec("466660_out=%v", ctest289Sub466660(0, (*int2)(unsafe.Pointer(&pt[0]))) == nil)
 
 	// 11. sub_467750
 	ctest289SetInvState(0, 55, 777, 0, 0, 0)

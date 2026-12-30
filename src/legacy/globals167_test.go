@@ -59,7 +59,7 @@ func TestPowersWeaponsSecondaries(t *testing.T) {
 			for i := 0; i < 137; i++ {
 				pl.set32(3696+4*i, r.Uint32())
 			}
-			ret = []any{ctest_nox_xxx_spellGetPower_4FE7B0(int32(r.IntN(137)), obj.ptr(0)), caster.u32(0)}
+			ret = []any{ctest_nox_xxx_spellGetPower_4FE7B0(int32(r.IntN(137)), (*nox_object_t)(obj.ptr(0))), caster.u32(0)}
 		case 1:
 			// The weapons (of the types allowed, or not).
 			for _, typ := range types {

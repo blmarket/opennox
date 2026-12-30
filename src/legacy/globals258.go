@@ -21,8 +21,8 @@ type thingMat258 struct {
 // setClassAndThingMaterials sets the 6 base materials of the class cl (of 3 bytes each at 15) and
 // the 4 modifier materials (at 36 in cl) from the 4 thing pointers at ths (of 3 bytes each at 24),
 // returning the 4th thing pointer.
-func setClassAndThingMaterials(cl, ths unsafe.Pointer) unsafe.Pointer {
-	c := (*clothClass258)(cl)
+func setClassAndThingMaterials(cl *clothClass258, ths unsafe.Pointer) unsafe.Pointer {
+	c := cl
 	for i := 0; i < 6; i++ {
 		nox_draw_setMaterial_4340A0(i+1, int(c.Base[i][0]), int(c.Base[i][1]), int(c.Base[i][2]))
 	}
@@ -56,7 +56,7 @@ func sub_4B8E10(a1 *uint32, a2 *int8) *uint32 {
 	if cl == nil {
 		return nil
 	}
-	return (*uint32)(setClassAndThingMaterials(cl, unsafe.Pointer(&rows[v3].Mods[0])))
+	return (*uint32)(setClassAndThingMaterials((*clothClass258)(cl), unsafe.Pointer(&rows[v3].Mods[0])))
 }
 
 func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 int32) int16 {
@@ -72,7 +72,7 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 int32) int16 {
 			cl = nox_xxx_getProjectileClassById_413250(int32(AsDrawableP(dr).TypeIDVal))
 		}
 		if cl != nil {
-			setClassAndThingMaterials(cl, unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
+			setClassAndThingMaterials((*clothClass258)(cl), unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
 		}
 		var img uint32
 		if a7 != 0 {
@@ -85,7 +85,7 @@ func sub_4BF9F0(a1, a2, a3, a4, a5, a6, a7 int32) int16 {
 	return int16(v7)
 }
 
-func sub_466F50(a1 *uint32, a2 *int32) int32 {
+func sub_466F50(a1 *nox_window, a2 *int32) int32 {
 	// Draw of the item being identified in the window a1 with the draw data a2.
 	if dword_5d4594_1063116 == 0 {
 		return 1
@@ -99,7 +99,7 @@ func sub_466F50(a1 *uint32, a2 *int32) int32 {
 			cl = nox_xxx_equipClothFindDefByTT_413270(int32(AsDrawableP(dr).TypeIDVal))
 		}
 		if cl != nil {
-			setClassAndThingMaterials(cl, unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
+			setClassAndThingMaterials((*clothClass258)(cl), unsafe.Pointer(&asDrawable((*nox_drawable)(dr)).Union))
 		}
 	}
 	type identDrawData struct {
@@ -109,13 +109,13 @@ func sub_466F50(a1 *uint32, a2 *int32) int32 {
 		OffX int32
 		OffY int32
 	}
-	x, y := winPos(unsafe.Pointer(a1))
+	x, y := winPos(a1)
 	d := (*identDrawData)(unsafe.Pointer(a2))
 	nox_client_drawImageAt_47D2C0(d.Img, int(x+d.OffX), int(y+d.OffY))
 	return 1
 }
 
-func sub_4A6DC0(a1 *uint32, a2 int32) int32 {
+func sub_4A6DC0(a1 *nox_window, a2 int32) int32 {
 	// Draw of the character preview and of its clothes in the color selection window a1.
 	type colorGridWidget struct {
 		_   [32]byte
@@ -130,7 +130,7 @@ func sub_4A6DC0(a1 *uint32, a2 int32) int32 {
 		_     [67]byte
 		Class uint8
 	}
-	x, y := winPos(unsafe.Pointer(a1))
+	x, y := winPos(a1)
 	gridColor := func(w uint32) int {
 		p := (*colorGridWidget)(intPtr(int32(w)))
 		off := 1307796 + 3*(uintptr(p.Col)+32*uintptr(p.Row))

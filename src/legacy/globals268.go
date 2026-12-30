@@ -32,10 +32,10 @@ func nox_xxx_updateWaterBarrel_53CB90(a1 int32) {
 	}
 }
 
-func nox_xxx_waterBarrel_53CC30(a1 *float32, a2 int32) {
+func nox_xxx_waterBarrel_53CC30(a1 *float32, a2 *types.Pointf) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
-	p2 := (*types.Pointf)(intPtr(a2))
+	p2 := a2
 	if uint32(obj1.ObjClass)&0x2000 != 0 {
 		v3 := float64(p2.X - obj1.PosVec.X)
 		v4 := float64(p2.Y - obj1.PosVec.Y)
@@ -224,7 +224,7 @@ func nox_xxx_updateFlag_53DDF0(a1 int32) int32 {
 	v2 := (*flagUpdateData)(AsObjectP(v1).UpdateData)
 	result := int32(v2.Frame)
 	if result != 0 {
-		v4 := sub_4ECBD0(a1)
+		v4 := sub_4ECBD0((*server.Object)(intPtr(a1)))
 		v5 := v2.Frame
 		v7 := uint8(AsObjectP(v1).TeamVal.ID)
 		result = int32(3 * gameFPS())
@@ -275,11 +275,10 @@ func nox_xxx_updateCrown_53E1D0(a1 int32) {
 	}
 }
 
-func nox_xxx_recalculateArmorVal_53E300(a1 *uint32) int32 {
-	p1 := unsafe.Pointer(a1)
-	obj1 := AsObjectP(p1)
+func nox_xxx_recalculateArmorVal_53E300(a1 *server.Object) int32 {
+	obj1 := a1
 	var v4 float32
-	for i := unsafe.Pointer(AsObjectP(p1).InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
+	for i := unsafe.Pointer(a1.InvFirstItem); i != nil; i = unsafe.Pointer(AsObjectP(i).InvNextItem) {
 		if uint32(AsObjectP(i).ObjClass)&0x2000000 != 0 && uint32(AsObjectP(i).ObjFlags)&0x100 != 0 {
 			v4 = float32(float64(nox_xxx_itemApplyDefendEffect_415C00(int32(uintptr(i)))) + float64(v4))
 		}
@@ -436,7 +435,7 @@ func nox_xxx_mobHealSomeone_5411A0(a3p *nox_object_t) int32 {
 	p3 := unsafe.Pointer(a3p)
 	v1 := AsObjectP(p3).UpdateData
 	if uint32(AsObjectP(p3).ObjFlags)&0x1000000 == 0 || nox_xxx_monsterCanCast_534300(a3p) == 0 ||
-		uint8(gameFrame())&0x1F != 0 || sub_5408A0(int32(uintptr(p3))) != 0 {
+		uint8(gameFrame())&0x1F != 0 || sub_5408A0((*server.Object)(p3)) != 0 {
 		return 0
 	}
 	v2 := uint32(asMonsterUpdate(v1).StatusFlags)
@@ -504,9 +503,9 @@ func nox_xxx_tileSubtile_544310(a1 *float2) int32 {
 	v6 := int32(int64(v9) % 46)
 	var result int32
 	if memmap.Uint32(0x973F18, 35912) == 255 {
-		result = sub_51D9C0(v3, v4, v5, v6, 0)
+		result = sub_51D9C0(v3, v4, v5, v6, nil)
 	} else {
-		result = sub_51D9C0(v3, v4, v5, v6, int32(uintptr(unsafe.Pointer(&v8[0]))))
+		result = sub_51D9C0(v3, v4, v5, v6, (*tilePlacement)(unsafe.Pointer(&v8[0])))
 	}
 	dword_5d4594_3835352 = 0
 	return result
@@ -515,12 +514,12 @@ func nox_xxx_tileSubtile_544310(a1 *float2) int32 {
 func nox_xxx_mobActionMoveTo_5443F0(a1 int32) int8 {
 	v1 := intPtr(a1)
 	v2 := AsObjectP(v1).UpdateData
-	if nox_xxx_monsterIsMoveing_534320(a1) == 0 {
+	if nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(a1))) == 0 {
 		return int8(nox_xxx_monsterPopAction_50A160((*nox_object_t)(v1)))
 	}
 	mud := (*server.MonsterUpdateData)(v2)
 	act4 := &mud.AIStack[mud.AIStackInd]
-	if sub_50A040(a1) == 3 {
+	if sub_50A040((*server.Object)(intPtr(a1))) == 3 {
 		v5 := float64(asMonsterUpdate(v2).Field329) * 3.0
 		v14 := float64(float32(v5))
 		v6 := v5 + 30.0
@@ -529,10 +528,10 @@ func nox_xxx_mobActionMoveTo_5443F0(a1 int32) int8 {
 		v9 := v8*v8 + v7*v7
 		if v9 >= v14*v14 {
 			if v9 > v6*v6 {
-				sub_534750(a1)
+				sub_534750((*server.Object)(intPtr(a1)))
 			}
 		} else {
-			sub_534780(a1)
+			sub_534780((*server.Object)(intPtr(a1)))
 		}
 	}
 	if nox_xxx_creatureSetMovePath_50D5A0(a1) == 1 {
@@ -542,18 +541,18 @@ func nox_xxx_mobActionMoveTo_5443F0(a1 int32) int8 {
 			asMonsterUpdate(v2).Field135 = gameFrame()
 		}
 		if v10 == 0 && sub_547F10() == 0 && act4.Args[2] == 0 {
-			nox_xxx_mobCalcDir_533CC0(a1, (*float32)(unsafe.Pointer(&act4.Args[0])))
+			nox_xxx_mobCalcDir_533CC0((*server.Object)(intPtr(a1)), (*float32)(unsafe.Pointer(&act4.Args[0])))
 			nox_xxx_monsterPopAction_50A160((*nox_object_t)(v1))
 		}
 		if v11 {
-			if v12 := pushAction(v1, 41, "GAME4_3.c"); v12 != nil {
+			if v12 := pushAction((*nox_object_t)(v1), 41, "GAME4_3.c"); v12 != nil {
 				(*server.AIStackItem)(v12).Args[0] = uintptr(gameFrame() + uint32(nox_common_randomInt_415FA0(int(2*gameFPS()), int(4*gameFPS()))))
 			}
-			pushAction(v1, 29, "GAME4_3.c")
+			pushAction((*nox_object_t)(v1), 29, "GAME4_3.c")
 			asMonsterUpdate(v2).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v2).StatusFlags) | 0x200000)
 		}
 		if uint8(asMonsterUpdate(v2).Field71) != 0 {
-			if v13 := pushAction(v1, 1, "GAME4_3.c"); v13 != nil {
+			if v13 := pushAction((*nox_object_t)(v1), 1, "GAME4_3.c"); v13 != nil {
 				(*server.AIStackItem)(v13).Args[0] = uintptr(gameFrame() + uint32(nox_common_randomInt_415FA0(int(gameFPS()>>1), int(gameFPS()))))
 			}
 		}
@@ -565,13 +564,13 @@ func nox_xxx_mobActionMoveToFar_5445C0(a1 *int32) int8 {
 	p1 := unsafe.Pointer(a1)
 	v1 := AsObjectP(p1).UpdateData
 	var v2 int
-	if sub_5343C0(int32(uintptr(p1))) == 0 && nox_xxx_monsterCanAttackAtWill_534390((*nox_object_t)(p1)) == 0 || func() bool {
+	if sub_5343C0((*server.Object)(p1)) == 0 && nox_xxx_monsterCanAttackAtWill_534390((*nox_object_t)(p1)) == 0 || func() bool {
 		v2 = sub_545E60((*nox_object_t)(p1))
 		return v2 == 0
 	}() {
 		if nox_xxx_monsterCanAttackAtWill_534390((*nox_object_t)(p1)) != 0 {
 			if asMonsterUpdate(v1).CurrentEnemy != nil {
-				if v3 := pushAction(p1, 15, "GAME4_3.c"); v3 != nil {
+				if v3 := pushAction((*nox_object_t)(p1), 15, "GAME4_3.c"); v3 != nil {
 					v4 := unsafe.Pointer(asMonsterUpdate(v1).CurrentEnemy)
 					(*server.AIStackItem)(v3).Args[0] = uintptr(math.Float32bits(AsObjectP(v4).PosVec.X))
 					(*server.AIStackItem)(v3).Args[1] = uintptr(math.Float32bits(AsObjectP(v4).PosVec.Y))
@@ -587,7 +586,7 @@ func nox_xxx_mobActionMoveToFar_5445C0(a1 *int32) int8 {
 func nox_xxx_mobActionDodge_544640(a1 int32) {
 	v1 := intPtr(a1)
 	v2 := AsObjectP(v1).UpdateData
-	if nox_xxx_monsterIsMoveing_534320(a1) != 0 {
+	if nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(a1))) != 0 {
 		if nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v1), 3) == 0 &&
 			nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v1), 5) == 0 &&
 			nox_xxx_testUnitBuffs_4FF350((*nox_object_t)(v1), 28) == 0 {
@@ -631,7 +630,7 @@ func nox_xxx_mobSearchEdible2_544A40(a1, a2 int32) {
 	obj2 := AsObjectP(p2)
 	if byte(obj1.ObjClass)&0x10 != 0 {
 		v2 := uint32(obj1.ObjSubClass)
-		if v2&4 == 0 && (v2&0x80 == 0 || nox_xxx_isNotPoisoned_5347F0(a2) != 0) {
+		if v2&4 == 0 && (v2&0x80 == 0 || nox_xxx_isNotPoisoned_5347F0((*server.Object)(intPtr(a2))) != 0) {
 			v3 := uint32(obj1.ObjSubClass)
 			if v3&8 == 0 || v3&0x10 != 0 && nox_common_gameFlags_check_40A5C0(0x2000) && byte(obj2.ObjSubClass)&0x10 != 0 {
 				if nox_xxx_unitCanInteractWith_5370E0((*nox_object_t)(p2), (*nox_object_t)(p1), 0) != 0 {
@@ -674,7 +673,7 @@ func nox_xxx_mobActionPickupObject_544B90(a1 int32) int8 {
 func nox_xxx_zombieBurnDeleteCheck_544CA0(a1 *uint32) {
 	p1 := unsafe.Pointer(a1)
 	v1 := AsObjectP(p1).UpdateData
-	if nox_xxx_unitIsZombie_534A40(int32(uintptr(p1))) != 0 {
+	if nox_xxx_unitIsZombie_534A40((*server.Object)(p1)) != 0 {
 		if uint32(asMonsterUpdate(v1).StatusFlags)&0x80000 != 0 {
 			nox_xxx_zombieBurnDelete_544CE0(a1)
 		}
@@ -690,10 +689,10 @@ func nox_xxx_zombieBurnDelete_544CE0(a1 *uint32) {
 		v3 := AsObjectP(v1).UpdateData
 		AsObjectP(p1).ObjSubClass = object.SubClass(v2)
 		pi := unsafe.Pointer(asPlayerUpdate(v3).Player)
-		nox_xxx_netFxShield_0_4D9200(int32(AsPlayerP(pi).PlayerInd), int32(uintptr(p1)))
+		nox_xxx_netFxShield_0_4D9200(int32(AsPlayerP(pi).PlayerInd), (*server.Object)(p1))
 		nox_xxx_netUnmarkMinimapObj_417300(int(AsPlayerP(pi).PlayerInd), (*nox_object_t)(p1), 1)
 	}
-	nox_xxx_soloMonsterKillReward_4EE500_obj_health(int32(uintptr(p1)))
+	nox_xxx_soloMonsterKillReward_4EE500_obj_health((*server.Object)(p1))
 	nox_xxx_sMakeScorch_537AF0((*float32)(unsafe.Pointer(&obj1.PosVec)), 1)
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 }
@@ -702,7 +701,7 @@ func nox_xxx_mobActionDead2_544EC0(a1 int32) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
-	if nox_xxx_unitIsZombie_534A40(a1) != 0 {
+	if nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(a1))) != 0 {
 		v2 := uint32(asMonsterUpdate(v1).StatusFlags)
 		if v2&0x80000 != 0 {
 			nox_xxx_netSparkExplosionFx_5231B0((*float32)(unsafe.Pointer(&obj1.PosVec)), 100)
@@ -715,7 +714,7 @@ func nox_xxx_mobActionDead2_544EC0(a1 int32) {
 	} else {
 		nox_xxx_unitRemoveFromUpdatable_4DA920((*nox_object_t)(p1))
 		obj1.Update = nil
-		sub_544F70(a1)
+		sub_544F70((*server.Object)(intPtr(a1)))
 		if byte(asMonsterUpdate(v1).MonsterDef.StatusFlags92)&1 != 0 {
 			nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 		}

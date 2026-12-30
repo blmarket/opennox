@@ -4,6 +4,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/libs/types"
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
@@ -53,7 +54,7 @@ func nox_xxx_playerTraceAttack_538330(a1, a2 int32) int32 {
 	}
 	a3 := v23 + reach
 	dmg := int(int64(float64(attack.Damage) + 0.5))
-	nox_xxx_mapDamageToWalls_534FC0(a1a, unsafe.Pointer(&attack.Position), float32(a3), dmg, int(attack.DamageType), unsafe.Pointer(v12))
+	nox_xxx_mapDamageToWalls_534FC0(a1a, (*types.Pointf)(unsafe.Pointer(&attack.Position)), float32(a3), dmg, int(attack.DamageType), (*server.Object)(unsafe.Pointer(v12)))
 	if attack.Item != 0 && dword_5d4594_2488656 != 0 {
 		v20 := int32(attack.DamageType)
 		v19 := float32(GetServer().S().Balance.Float("ItemDamagePercentage")) * attack.Damage
@@ -95,7 +96,7 @@ func sub_538510(a1, a2 int32) {
 	}
 	nox_xxx_playerPreAttackEffects_538290(a1, int32(attack.Attacker), int32(attack.Item), a2)
 	dmg := uint32(int64(float64(attack.Damage) + 0.5))
-	g332_call_damage(a1, uint32(attack.Attacker), uint32(attack.Item), uint32(dmg), uint32(attack.DamageType))
+	g332_call_damage((*nox_object_t)(intPtr(a1)), uint32(attack.Attacker), uint32(attack.Item), uint32(dmg), uint32(attack.DamageType))
 	if noxflags.HasGame(noxflags.GameFlag(2048)) &&
 		uint8(AsObjectP(unsafe.Pointer(uintptr(attack.Attacker))).ObjClass)&4 != 0 &&
 		uint8(AsObjectP(p1).ObjClass)&2 == 0 {
@@ -165,7 +166,7 @@ func sub_5386A0(a3, a2 int32) {
 	if shape == 2 {
 		v5 -= float64(AsObjectP(p3).Shape.Circle.R)
 	} else if shape == 3 {
-		v7 := float64(sub_54A990((*float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), float32(curDist), a3, a4))
+		v7 := float64(sub_54A990((*float2)(unsafe.Pointer(&AsObjectP(p2).PosVec)), float32(curDist), (*server.Object)(intPtr(a3)), a4))
 		if v7 < 0.0 {
 			return
 		}
@@ -298,7 +299,7 @@ func nox_xxx_shootBowCrossbow2_539D80(a1, a2, a3 int32, a4 *int8) *uint32 {
 			(*arrowCollideData332)(AsObjectP(p11).CollideData).Owner = uint32(a1)
 			nox_xxx_createAt_4DAA50(v11, (*nox_object_t)(p1), float32(v17), float32(v18))
 			if a2 != 0 {
-				nox_xxx_modifSetItemAttrs_4E4990(v11, (*int32)(unsafe.Pointer(uintptr(uint32(uintptr(AsObjectP(unsafe.Pointer(uintptr(uint32(a2)))).InitData))))))
+				nox_xxx_modifSetItemAttrs_4E4990(v11, (*server.ModifierInitData)(AsObjectP(unsafe.Pointer(uintptr(uint32(a2)))).InitData))
 			}
 			nox_xxx_shootApplyEffects_539F40(a1, a3, int32(uintptr(p11)))
 			off := uintptr(8 * int32(int16(uint16(AsObjectP(p1).Direction1))))

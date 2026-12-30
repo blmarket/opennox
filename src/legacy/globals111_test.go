@@ -73,7 +73,7 @@ func TestSpellCheckUnit(t *testing.T) {
 				prev = m
 			}
 		}
-		res = append(res, ctest_sub_4FD0E0(a1.ptr(0), int32(ids[r.IntN(len(ids))])))
+		res = append(res, ctest_sub_4FD0E0((*nox_object_t)(a1.ptr(0)), int32(ids[r.IntN(len(ids))])))
 	}
 	require.Equal(t, "f16e0ff139a84f1406076ca4f59ad93c4b482b77", hashResults(res...))
 }

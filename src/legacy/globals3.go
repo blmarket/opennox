@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -57,11 +58,11 @@ func nox_xxx_draw_452270(a1 int32) *int8 {
 	return (*int8)(unsafe.Pointer(&soundEvents()[a1]))
 }
 
-func sub_4522A0(a1 int32) int32 {
+func sub_4522A0(a1 *soundEvent) int32 {
 	if dword_5d4594_1045432 == 0 {
 		return 0
 	}
-	return int32((*soundEvent)(intPtr(a1)).Delay)
+	return int32(a1.Delay)
 }
 
 func sub_453050() { dword_587000_126996 = 0 }
@@ -86,7 +87,7 @@ func nox_xxx_bookClickCreature_45B200() int32 {
 
 func sub_45CFC0() int32 {
 	// Whether the window is shown (not of the flag 0x10).
-	return int32(uint8(^nox_xxx_wndGetFlags_46ADA0(int32(uintptr(unsafe.Pointer(nox_win_unk1))))) >> 4 & 1)
+	return int32(uint8(^nox_xxx_wndGetFlags_46ADA0((*gui.Window)(unsafe.Pointer(nox_win_unk1)))) >> 4 & 1)
 }
 
 func sub_45D9B0() int32 { return int32(dword_5d4594_1047520) }

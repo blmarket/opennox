@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/stretchr/testify/require"
 )
 
@@ -36,7 +37,7 @@ func TestSub4794D0(t *testing.T) {
 			m.set32(8+4*(30+int(seed%2)), uint32(a2+100))
 			a2 += 100
 		}
-		res = append(res, ctest_sub_4794D0(m.addr(0), a2), m.clone())
+		res = append(res, ctest_sub_4794D0((*shopGridSlot281)(intPtr(m.addr(0))), a2), m.clone())
 	}
 	require.Equal(t, "8cf26d7d28204a6ef312d7ae8ae1d6789b828bbb", hashResults(res...))
 }
@@ -74,7 +75,7 @@ func TestAudioSample(t *testing.T) {
 	for _, v := range []uint32{0, 0x10000, 0x7FFF0000, 0xFFFF0000, 0x12345678} {
 		for _, a2 := range []int32{-100, -1, 0, 1, 50, 100, 1 << 20} {
 			m.set32(36, v)
-			res = append(res, ctest_sub_486640(m.ptr(0), a2))
+			res = append(res, ctest_sub_486640((*interp.TimerGroup)(m.ptr(0)), a2))
 		}
 	}
 	m.set32(0, 1000)
@@ -87,7 +88,7 @@ func TestAudioSample(t *testing.T) {
 			m.set32(8, v[0])
 			m.set32(12, v[1])
 			m.set32(16, v[2])
-			res = append(res, ctest_sub_487D00(m.ptr(0)), int32(m.u32(20)))
+			res = append(res, ctest_sub_487D00((*AudioFormat)(m.ptr(0))), int32(m.u32(20)))
 		}
 	}
 	require.Equal(t, "db6c410e0eaa554234df64dcd6ecd2e31c28db12", hashResults(res))
@@ -104,7 +105,7 @@ func TestSub487590(t *testing.T) {
 	for i := range ch {
 		ch[i] = 0xEE
 	}
-	require.Equal(t, ch.addr(0), ctest_sub_487590(ch.ptr(0), src.ptr(0)))
+	require.Equal(t, ch.addr(0), ctest_sub_487590((*nox_audio_channel_t)(ch.ptr(0)), src.ptr(0)))
 	require.Equal(t, []byte(src[:28]), []byte(ch[60:88]))
 	require.Equal(t, byte(0xEE), ch[59])
 	require.Equal(t, byte(0xEE), ch[88])

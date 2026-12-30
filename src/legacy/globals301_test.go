@@ -8,6 +8,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
 )
@@ -96,16 +97,16 @@ func TestSmallLegacyFiles301(t *testing.T) {
 		stU32(mod2, 52, ctest301_fn_fire())
 		stF32(mod2, 56, 7.25)
 
-		fmt.Fprintf(h, "%x,%x,", math.Float64bits(ctest_sub_4626C0(0)), math.Float64bits(ctest_sub_462700(0)))
+		fmt.Fprintf(h, "%x,%x,", math.Float64bits(ctest_sub_4626C0(nil)), math.Float64bits(ctest_sub_462700(nil)))
 		stU32(item, 112, 0)
-		fmt.Fprintf(h, "%x,%x,", math.Float64bits(ctest_sub_4626C0(int32(uintptr(item)))), math.Float64bits(ctest_sub_462700(int32(uintptr(item)))))
+		fmt.Fprintf(h, "%x,%x,", math.Float64bits(ctest_sub_4626C0((*client.Drawable)(item))), math.Float64bits(ctest_sub_462700((*client.Drawable)(item))))
 
 		stU32(item, 112, 0x1000)
 		stU32(item, 440, uint32(uintptr(mod1)))
 		stU32(item, 444, uint32(uintptr(mod2)))
 		fmt.Fprintf(h, "%x,%x,",
-			math.Float64bits(ctest_sub_4626C0(int32(uintptr(item)))),
-			math.Float64bits(ctest_sub_462700(int32(uintptr(item)))),
+			math.Float64bits(ctest_sub_4626C0((*client.Drawable)(item))),
+			math.Float64bits(ctest_sub_462700((*client.Drawable)(item))),
 		)
 	}
 
@@ -151,10 +152,10 @@ func TestSmallLegacyFiles301(t *testing.T) {
 	neg1 := int32(-100)
 	stU32(pt, 0, uint32(neg1))
 	stU32(pt, 4, uint32(neg1))
-	fmt.Fprintf(h, "%d,", ctest_nox_xxx_clientTradeMB_4657E0(pt))
+	fmt.Fprintf(h, "%d,", ctest_nox_xxx_clientTradeMB_4657E0((*int2)(pt)))
 
 	*memmap.PtrUint8(0x5D4594, 1049868) = 0
-	ctest_sub_4658A0(0, pt)
+	ctest_sub_4658A0(0, (*int2)(pt))
 	ctest_sub_465CD0(nil, 0, 0, 0)
 
 	// sub_466220 case 16393

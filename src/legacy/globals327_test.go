@@ -108,19 +108,19 @@ func TestSmallLegacyFiles327(t *testing.T) {
 		noxflags.SetGame(noxflags.GameFlag(4096))
 		putU32(spBuf, 20, 1)
 		putU32(spBuf, 8, 2)
-		r1 := g327SpellBlink2(spPtr)
+		r1 := g327SpellBlink2((*server.DurSpell)(spPtr))
 		rec32("blink1", uint32(r1), getU32(spBuf, 68))
 
 		// Flag 4096 set, a1[5] == 0, Flag 2048 set -> TeleportDelay[a1[2]-1]
 		noxflags.SetGame(noxflags.GameFlag(2048))
 		putU32(spBuf, 20, 0)
 		putU32(spBuf, 8, 3) // index 2 -> 30
-		r2 := g327SpellBlink2(spPtr)
+		r2 := g327SpellBlink2((*server.DurSpell)(spPtr))
 		rec32("blink2", uint32(r2), getU32(spBuf, 68))
 
 		// Flag 4096 unset, Flag 2048 unset -> frame + 1
 		noxflags.UnsetGame(noxflags.GameFlag(4096 | 2048))
-		r3 := g327SpellBlink2(spPtr)
+		r3 := g327SpellBlink2((*server.DurSpell)(spPtr))
 		rec32("blink3", uint32(r3), getU32(spBuf, 68))
 	}
 
@@ -151,26 +151,26 @@ func TestSmallLegacyFiles327(t *testing.T) {
 		// Caster dead (0x8020) -> 1
 		putU32(casterBuf, 8, 4)
 		putU32(casterBuf, 16, 0x20)
-		rec32("tag_dead", uint32(g327SpellTagCreature(unsafe.Pointer(&spBuf[0]))))
+		rec32("tag_dead", uint32(g327SpellTagCreature((*server.DurSpell)(unsafe.Pointer(&spBuf[0])))))
 
 		// Caster not player -> 1
 		putU32(casterBuf, 16, 0)
 		putU32(casterBuf, 8, 2)
-		rec32("tag_notplr", uint32(g327SpellTagCreature(unsafe.Pointer(&spBuf[0]))))
+		rec32("tag_notplr", uint32(g327SpellTagCreature((*server.DurSpell)(unsafe.Pointer(&spBuf[0])))))
 
 		// Target nil -> 1
 		putU32(casterBuf, 8, 4)
 		putU32(spBuf, 48, 0)
-		rec32("tag_notgt", uint32(g327SpellTagCreature(unsafe.Pointer(&spBuf[0]))))
+		rec32("tag_notgt", uint32(g327SpellTagCreature((*server.DurSpell)(unsafe.Pointer(&spBuf[0])))))
 
 		// Target dead -> 1
 		putU32(spBuf, 48, uint32(uintptr(unsafe.Pointer(&tgtBuf[0]))))
 		putU32(tgtBuf, 16, 0x8000)
-		rec32("tag_tgtdead", uint32(g327SpellTagCreature(unsafe.Pointer(&spBuf[0]))))
+		rec32("tag_tgtdead", uint32(g327SpellTagCreature((*server.DurSpell)(unsafe.Pointer(&spBuf[0])))))
 
 		// Success -> 0, sets a1[17] = 200 + 3*10 = 230
 		putU32(tgtBuf, 16, 0)
-		r := g327SpellTagCreature(unsafe.Pointer(&spBuf[0]))
+		r := g327SpellTagCreature((*server.DurSpell)(unsafe.Pointer(&spBuf[0])))
 		rec32("tag_ok", uint32(r), getU32(spBuf, 68))
 	}
 

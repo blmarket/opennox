@@ -165,13 +165,13 @@ func TestMonsterCastChoices(t *testing.T) {
 		fn := r.IntN(4)
 		switch fn {
 		case 0:
-			ret = ctest_nox_xxx_monsterCastOffensive_540F20(obj.addr(0), a2.addr(0))
+			ret = ctest_nox_xxx_monsterCastOffensive_540F20(obj.addr(0), (*nox_object_t)(intPtr(a2.addr(0))))
 		case 1:
 			ret = ctest_nox_xxx_monsterBuffSelf_540B90(obj.addr(0))
 		case 2:
 			ret = ctest_nox_xxx_mobCastRelated_541050(obj.addr(0))
 		case 3:
-			ret = ctest_nox_xxx_mobCastRelated2_540D90(obj.addr(0), a2.addr(0))
+			ret = ctest_nox_xxx_mobCastRelated2_540D90(obj.addr(0), (*nox_object_t)(intPtr(a2.addr(0))))
 		}
 		// (The data, of the pushes of the actions of the casts, of the target at their arguments.)
 		// Only normalize pointers before the random spell-flags table at offset 1492, so random

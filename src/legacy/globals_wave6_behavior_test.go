@@ -62,7 +62,7 @@ func TestIgnoredTradeAndDropAllPointerBehavior(t *testing.T) {
 		_ = cvar(memmap.PtrOff(0x5D4594, 2386520), 32).restored(t)
 		stU32(g552.ptr(0), 0, 999)
 		*memmap.PtrUint32(0x5D4594, 2386520) = 999
-		*memmap.PtrUint32(0x5D4594, 2386532) = 77 // matches sub_510540 (ankh) so sub_50E7A0 is skipped
+		*memmap.PtrUint32(0x5D4594, 2386532) = 77  // matches sub_510540 (ankh) so sub_50E7A0 is skipped
 		*memmap.PtrUint32(0x5D4594, 2386536) = 999 // non-zero so sub_5105D0 skips lookup and returns 0
 
 		pl := s.Players.NewRaw(1)
@@ -226,8 +226,8 @@ func TestGlobals302ScoreboardAndInventoryPointerBehavior(t *testing.T) {
 			w := newFakeGUIWin(t, 500, stub94)
 			wd, freeWD := alloc.Calloc(32, 4)
 			t.Cleanup(freeWD)
-			stU16(wd, 1*2, 12)  // lineH
-			stU16(wd, 23*2, 3)  // row idx
+			stU16(wd, 1*2, 12) // lineH
+			stU16(wd, 23*2, 3) // row idx
 			stU32(unsafe.Pointer(w), 8*4, uint32(uintptr(wd)))
 			return w
 		}
@@ -261,18 +261,18 @@ func TestGlobals302ScoreboardAndInventoryPointerBehavior(t *testing.T) {
 		// Case A: field_2 == 0 -> skips overlay, sets field_4 = field_3.
 		stU32(base4, 4, 10)
 		stU32(base4, 8, 0)
-		require.Equal(t, int32(1), ctest_w6_sub_470F40_draw(unsafe.Pointer(win)))
+		require.Equal(t, int32(1), ctest_w6_sub_470F40_draw((*nox_window)(unsafe.Pointer(win))))
 		require.Equal(t, uint32(0x112233), ldU32(base4, 16))
 
 		// Case B: 0 < ratio < 256 -> draws alpha pie overlay.
 		stU32(base4, 4, 1)
 		stU32(base4, 8, 4)
-		require.Equal(t, int32(1), ctest_w6_sub_470F40_draw(unsafe.Pointer(win)))
+		require.Equal(t, int32(1), ctest_w6_sub_470F40_draw((*nox_window)(unsafe.Pointer(win))))
 
 		// Case C: ratio >= 256 with sub_4678D0 returning nil -> v18 = 0.
 		stU32(base4, 4, 10)
 		stU32(base4, 8, 10)
-		require.Equal(t, int32(1), ctest_w6_sub_470F40_draw(unsafe.Pointer(win)))
+		require.Equal(t, int32(1), ctest_w6_sub_470F40_draw((*nox_window)(unsafe.Pointer(win))))
 	}
 
 	// 3. sub_467980 (5 sites), nox_client_invAlterWeapon_4672C0 (3 sites), nox_xxx_cmdSayDo_46A4B0 (2 sites), sub_46A820 (1 site).
@@ -591,9 +591,9 @@ func TestGlobals276And278And301And303Wave6PointerBehavior(t *testing.T) {
 		for _, dir := range []uint8{0, 8, 16, 24} {
 			dr.Field_74_4 = dir
 			stU8(unsafe.Pointer(dr), 108*4+2, 1)
-			require.Equal(t, int32(1), ctest_nox_thing_door_draw(vp, unsafe.Pointer(dr)))
+			require.Equal(t, int32(1), ctest_nox_thing_door_draw(vp, (*nox_drawable)(unsafe.Pointer(dr))))
 			stU8(unsafe.Pointer(dr), 108*4+2, 2)
-			require.Equal(t, int32(1), ctest_nox_thing_door_draw(vp, unsafe.Pointer(dr)))
+			require.Equal(t, int32(1), ctest_nox_thing_door_draw(vp, (*nox_drawable)(unsafe.Pointer(dr))))
 		}
 	}
 
@@ -625,17 +625,17 @@ func TestGlobals276And278And301And303Wave6PointerBehavior(t *testing.T) {
 
 		b9102 := newFakeGUIWin(t, 9102, stub94)
 		b9103 := newFakeGUIWin(t, 9103, stub94)
-		ctest_sub_466220(0, 16391, unsafe.Pointer(b9102), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(b9102)), 0)
 		require.Equal(t, uint32(50), ldU32(g512.ptr(0), 0))
-		ctest_sub_466220(0, 16391, unsafe.Pointer(b9103), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(b9103)), 0)
 		require.Equal(t, uint32(100), ldU32(g512.ptr(0), 0))
-		ctest_sub_466220(0, 16391, unsafe.Pointer(w528), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(w528)), 0)
 		require.Equal(t, uint32(9106), ldU32(unsafe.Pointer(w528), 0))
-		ctest_sub_466220(0, 16391, unsafe.Pointer(w528), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(w528)), 0)
 		require.Equal(t, uint32(9105), ldU32(unsafe.Pointer(w528), 0))
-		ctest_sub_466220(0, 16391, unsafe.Pointer(w524), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(w524)), 0)
 		require.Equal(t, uint32(9108), ldU32(unsafe.Pointer(w524), 0))
-		ctest_sub_466220(0, 16391, unsafe.Pointer(w524), 0)
+		ctest_sub_466220(0, 16391, (*nox_window)(unsafe.Pointer(w524)), 0)
 		require.Equal(t, uint32(9107), ldU32(unsafe.Pointer(w524), 0))
 		ctest_sub_466220(0, 16393, nil, 200)
 		require.Equal(t, uint32(650), ldU32(g512.ptr(0), 0))
@@ -656,7 +656,7 @@ func TestGlobals276And278And301And303Wave6PointerBehavior(t *testing.T) {
 		*memmap.PtrUint16(0x5D4594, 1090312) = 5
 
 		ctest_w6_reset_draw_calls()
-		require.Equal(t, int32(1), ctest_nox_xxx_guiBottleSlotDrawFn_471A80(unsafe.Pointer(w)))
+		require.Equal(t, int32(1), ctest_nox_xxx_guiBottleSlotDrawFn_471A80((*nox_window)(unsafe.Pointer(w))))
 		require.Equal(t, int32(1), ctest_w6_get_draw_calls())
 		require.Equal(t, 54, dr.PosVec.X)
 		require.Equal(t, 75, dr.PosVec.Y)
@@ -757,7 +757,7 @@ func TestGlobals299And333And341And342Wave6PointerBehavior(t *testing.T) {
 		stU32(unsafe.Pointer(slotDr), 75*4, uint32(uintptr(ctest_w6_bottle_draw_cb_ptr())))
 		slot0 := memmap.PtrOff(0x5D4594, 1319284)
 		stU32(slot0, 0, uint32(uintptr(unsafe.Pointer(slotDr))))
-		stU32(slot0, 4, 2)    // count
+		stU32(slot0, 4, 2)     // count
 		stU32(slot0, 34*4, 99) // cost
 
 		ctest_w6_reset_draw_calls()
@@ -1025,7 +1025,7 @@ func TestGlobals299And333And341And342Wave6PointerBehavior(t *testing.T) {
 		defer freeDup()
 		dupItem.ObjClass = object.ClassWeapon
 		dupItem.ObjSubClass = 0x40
-		require.Equal(t, int32(0), ctest_w6_sub_53A720(int32(uintptr(unsafe.Pointer(pUnit))), unsafe.Pointer(dupItem), 1, 1))
+		require.Equal(t, int32(0), ctest_w6_sub_53A720(int32(uintptr(unsafe.Pointer(pUnit))), (*nox_object_t)(unsafe.Pointer(dupItem)), 1, 1))
 
 		// Successful pickup with Wand charges (0x1000 & 0x47F0000) and Oblivion Halberd (0x800000).
 		pUnit.Field129 = nil
@@ -1042,7 +1042,7 @@ func TestGlobals299And333And341And342Wave6PointerBehavior(t *testing.T) {
 		stU8(wandUse, 0, 10)
 		stU8(wandUse, 1, 20)
 		wand.UseData.Ptr = wandUse
-		require.Equal(t, int32(1), ctest_w6_nox_xxx_sendMsgOblivionPickup_53A9C0(int32(uintptr(unsafe.Pointer(pUnit))), unsafe.Pointer(wand), 1, 1))
+		require.Equal(t, int32(1), ctest_w6_nox_xxx_sendMsgOblivionPickup_53A9C0(int32(uintptr(unsafe.Pointer(pUnit))), (*nox_object_t)(unsafe.Pointer(wand)), 1, 1))
 
 		// Also cover 0x1000000 weapon ammo charge report (ObjSubClass & 0x82).
 		ammoWpn, freeAW := alloc.New(server.Object{})
@@ -1051,6 +1051,6 @@ func TestGlobals299And333And341And342Wave6PointerBehavior(t *testing.T) {
 		ammoWpn.ObjSubClass = 0x02
 		ammoWpn.InitData = unsafe.Pointer(wandInit)
 		ammoWpn.UseData.Ptr = wandUse
-		require.Equal(t, int32(1), ctest_w6_sub_53A720(int32(uintptr(unsafe.Pointer(pUnit))), unsafe.Pointer(ammoWpn), 1, 1))
+		require.Equal(t, int32(1), ctest_w6_sub_53A720(int32(uintptr(unsafe.Pointer(pUnit))), (*nox_object_t)(unsafe.Pointer(ammoWpn)), 1, 1))
 	}
 }

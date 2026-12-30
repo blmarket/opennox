@@ -9,9 +9,9 @@ import (
 	"github.com/opennox/opennox/v1/server"
 )
 
-func sightDistanceSq(a, b unsafe.Pointer) float64 {
-	dx := float64(AsObjectP(a).PosVec.X - AsObjectP(b).PosVec.X)
-	dy := float64(AsObjectP(a).PosVec.Y - AsObjectP(b).PosVec.Y)
+func sightDistanceSq(a *server.Object, b *server.Object) float64 {
+	dx := float64(a.PosVec.X - b.PosVec.X)
+	dy := float64(a.PosVec.Y - b.PosVec.Y)
 	return dx*dx + dy*dy
 }
 
@@ -21,7 +21,7 @@ func nox_xxx_aiLostSight_528560(unit, index int32) int32 {
 	ud := asMonsterUpdate(d)
 	target := u32Ptr(ud.ObjectRefs[index])
 	lostSightDebug364(uint32(gameFrame()), nox_xxx_getUnitName_4E39D0((*nox_object_t)(target)), int32(AsObjectP(target).NetCode))
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&ud.ScriptLostEnemy), target, p, 15)
+	nox_xxx_scriptCallByEventBlock_502490(&ud.ScriptLostEnemy, (*server.Object)(target), (*server.Object)(p), 15)
 	if cur := unsafe.Pointer(asMonsterUpdate(d).CurrentEnemy); cur == u32Ptr(ud.ObjectRefs[index]) {
 		asMonsterUpdate(d).CurrentEnemy = nil
 		asMonsterUpdate(d).Field300 = AsObjectP(cur).NetCode
@@ -48,7 +48,7 @@ func sub_528610(unit int32) {
 			return
 		}
 		if nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p), (*nox_object_t)(target)) != 0 && nox_xxx_checkIsKillable_528190((*nox_object_t)(target)) != 0 {
-			if dist := sightDistanceSq(p, target); dist < float64(best) {
+			if dist := sightDistanceSq((*server.Object)(p), (*server.Object)(target)); dist < float64(best) {
 				best = float32(dist)
 				asMonsterUpdate(d).CurrentEnemy = AsObjectP(target)
 			}
@@ -62,7 +62,7 @@ func nox_xxx_monsterUpdateSeenEnemies_5286D0(candidate, unit int32) {
 		return
 	}
 	flags := uint32(asMonsterUpdate(AsObjectP(p).UpdateData).StatusFlags)
-	if flags&0x400 == 0 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p), (*nox_object_t)(t)) == 0 || sub_528950(unit, candidate) != 0 {
+	if flags&0x400 == 0 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(p), (*nox_object_t)(t)) == 0 || sub_528950((*server.Object)(intPtr(unit)), candidate) != 0 {
 		return
 	}
 	if flags&0x100 == 0 {
@@ -87,12 +87,12 @@ func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate int32) {
 		var maxDist float32
 		for i := 0; i < 16; i++ {
 			other := unsafe.Pointer(uintptr(asMonsterUpdate(d).ObjectRefs[i]))
-			if dist := sightDistanceSq(p, other); dist > float64(maxDist) {
+			if dist := sightDistanceSq((*server.Object)(p), (*server.Object)(other)); dist > float64(maxDist) {
 				maxDist = float32(dist)
 				far = int32(uintptr(other))
 			}
 		}
-		if float64(maxDist) <= sightDistanceSq(p, t) {
+		if float64(maxDist) <= sightDistanceSq((*server.Object)(p), (*server.Object)(t)) {
 			return
 		}
 		sub_528910(unit, far)
@@ -101,14 +101,14 @@ func nox_xxx_monsterVisionSeeEnemy_5287B0(unit, candidate int32) {
 	asMonsterUpdate(d).ObjectRefs[int(n)] = uint32(candidate)
 	asMonsterUpdate(d).Field282_1 = n + 1
 	obj := (*nox_object_t)(p)
-	if gameFrame() > asMonsterUpdate(d).Field134 && nox_xxx_unitIsEnemyTo_5330C0(obj, (*nox_object_t)(t)) != 0 && (nox_xxx_unitIsZombie_534A40(unit) == 0 || uint32(AsObjectP(p).ObjFlags)&0x8000 == 0) {
+	if gameFrame() > asMonsterUpdate(d).Field134 && nox_xxx_unitIsEnemyTo_5330C0(obj, (*nox_object_t)(t)) != 0 && (nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(unit))) == 0 || uint32(AsObjectP(p).ObjFlags)&0x8000 == 0) {
 		if sounds := nox_xxx_monsterGetSoundSet_424300(obj); sounds != nil {
 			nox_xxx_aud_501960(int32((*monsterSoundSet)(sounds).recognize_sound), obj, 0, 0)
 		}
 		fps := int(gameFPS())
 		asMonsterUpdate(d).Field134 = gameFrame() + uint32(nox_common_randomInt_415FA0(2*fps, 4*fps))
 	}
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(&(*server.MonsterUpdateData)(d).ScriptEnemySighted), t, p, 14)
+	nox_xxx_scriptCallByEventBlock_502490(&(*server.MonsterUpdateData)(d).ScriptEnemySighted, (*server.Object)(t), (*server.Object)(p), 14)
 }
 
 func sub_528910(unit, target int32) int32 {
@@ -138,7 +138,7 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *nox_object_t) {
 	p := unsafe.Pointer(obj)
 	unit := int32(uintptr(p))
 	d := AsObjectP(p).UpdateData
-	if uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 && nox_xxx_unitIsZombie_534A40(unit) == 0 {
+	if uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 && nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(unit))) == 0 {
 		return
 	}
 	radius := float32(250)
@@ -156,7 +156,7 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *nox_object_t) {
 		other := (*nox_object_t)(t)
 		limit := float64(radius) + 30
 		if uint32(AsObjectP(t).ObjFlags)&0x8020 != 0 || nox_xxx_unitCanSee_536FB0(obj, other, 0) == 0 ||
-			sightDistanceSq(p, t) > float64(float32(limit*limit)) || sightMovementSq(p) > 1000 ||
+			sightDistanceSq((*server.Object)(p), (*server.Object)(t)) > float64(float32(limit*limit)) || sightMovementSq((*server.Object)(p)) > 1000 ||
 			checkLOS && nox_xxx_unitCanInteractWith_5370E0(obj, other, 0) == 0 {
 			nox_xxx_aiLostSight_528560(unit, int32(i))
 			changed = true
@@ -205,9 +205,9 @@ func nox_xxx_unitUpdateSightMB_5281F0(obj *nox_object_t) {
 	}
 }
 
-func sightMovementSq(p unsafe.Pointer) float64 {
-	dx := float64(AsObjectP(p).PosVec.X - AsObjectP(p).PrevPos.X)
-	dy := float64(AsObjectP(p).PosVec.Y - AsObjectP(p).PrevPos.Y)
+func sightMovementSq(p *server.Object) float64 {
+	dx := float64(p.PosVec.X - p.PrevPos.X)
+	dy := float64(p.PosVec.Y - p.PrevPos.Y)
 	return dx*dx + dy*dy
 }
 
@@ -224,7 +224,7 @@ func nox_xxx_monsterCmdSend_528BD0(unit, source int32, command *int8, arg int16)
 	binary.LittleEndian.PutUint16(packet[9:], uint16(arg))
 	copy(packet[11:], text)
 	send := func(player unsafe.Pointer) int32 {
-		return int32(nox_netlist_addToMsgListCli_40EBC0(int(unitPlayer(player)), 1, (*uint8)(&packet[0]), len(packet)))
+		return int32(nox_netlist_addToMsgListCli_40EBC0(int(unitPlayer((*server.Object)(player))), 1, (*uint8)(&packet[0]), len(packet)))
 	}
 	if source != 0 {
 		if uint8(AsObjectP(intPtr(source)).ObjClass)&4 == 0 {

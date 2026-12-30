@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of tables of the client (of 32 entries of ids), kinds of items and objects (armors and
 // game balls), players that can talk, and resets of the quests of players, ported to Go. They keep
@@ -47,15 +50,15 @@ func sub_53E2D0(a1 int32) int32 {
 	return bool2Cint(nox_xxx_unitArmorInventoryEquipFlags_415C70((*nox_object_t)(intPtr(a1)))&0xC0D == 0)
 }
 
-func sub_550480(a1 int32) int32 {
+func sub_550480(a1 *server.Object) int32 {
 	return bool2Cint(typeOf(a1) == typeID(2491788, internCStr("GameBall")))
 }
 
-func nox_xxx_playerCanTalkMB_57A160(a1 int32) int32 {
-	if a1 == 0 || !nox_common_gameFlags_check_40A5C0(2) {
+func nox_xxx_playerCanTalkMB_57A160(a1 *server.Player) int32 {
+	if a1 == nil || !nox_common_gameFlags_check_40A5C0(2) {
 		return 0
 	}
-	return int32(AsPlayerP(intPtr(a1)).Field3680 >> 3 & 1)
+	return int32(a1.Field3680 >> 3 & 1)
 }
 
 func sub_4D6000(a1p *nox_object_t) int32 {

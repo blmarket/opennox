@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -39,14 +40,14 @@ func currentMonsterAction(p unsafe.Pointer) *server.AIStackItem {
 	return &unsafe.Slice(&ud.AIStack[0], int(ud.AIStackInd)+1)[ud.AIStackInd]
 }
 
-func monsterWaypoints(p unsafe.Pointer) []uint32 {
-	return unsafe.Slice(&asMonsterUpdate(p).Field75, 16)
+func monsterWaypoints(p *server.MonsterUpdateData) []uint32 {
+	return unsafe.Slice(&p.Field75, 16)
 }
-func monsterSpellFlags(p unsafe.Pointer) []uint32 {
-	return unsafe.Slice(&asMonsterUpdate(p).Field373, 136)
+func monsterSpellFlags(p *server.MonsterUpdateData) []uint32 {
+	return unsafe.Slice(&p.Field373, 136)
 }
-func monsterGlyphs(p unsafe.Pointer) []uint32 {
-	return unsafe.Slice(&asMonsterUpdate(p).Field511, 3)
+func monsterGlyphs(p *server.MonsterUpdateData) []uint32 {
+	return unsafe.Slice(&p.Field511, 3)
 }
 
 type monsterCastTimer struct {
@@ -54,17 +55,17 @@ type monsterCastTimer struct {
 	Next     uint32
 }
 
-func monsterCastTimers(p unsafe.Pointer) []monsterCastTimer {
-	return unsafe.Slice((*monsterCastTimer)(unsafe.Pointer(&asMonsterUpdate(p).Field364_0)), 4)
+func monsterCastTimers(p *server.MonsterUpdateData) []monsterCastTimer {
+	return unsafe.Slice((*monsterCastTimer)(unsafe.Pointer(&p.Field364_0)), 4)
 }
 
 // Effects share a 20-byte union. Some animations address individual bytes,
 // others use aligned 16-bit coordinates.
-func drawableEffectBytes(p unsafe.Pointer) []byte {
-	return unsafe.Slice((*byte)(unsafe.Pointer(&AsDrawableP(p).Union)), 20)
+func drawableEffectBytes(p *client.Drawable) []byte {
+	return unsafe.Slice((*byte)(unsafe.Pointer(&p.Union)), 20)
 }
-func drawableEffectWords(p unsafe.Pointer) []uint16 {
-	return unsafe.Slice((*uint16)(unsafe.Pointer(&AsDrawableP(p).Union)), 10)
+func drawableEffectWords(p *client.Drawable) []uint16 {
+	return unsafe.Slice((*uint16)(unsafe.Pointer(&p.Union)), 10)
 }
 
 type summonSlotRec struct {

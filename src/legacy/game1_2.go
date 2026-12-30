@@ -80,19 +80,19 @@ func sub_42A970(a1, a2 *uint8, a3 *int32) int32 {
 type paletteRGBGame12 struct{ R, G, B byte }
 type paletteRGBXGame12 struct{ R, G, B, X byte }
 
-func sub_435120(a1, a2 unsafe.Pointer) {
+func sub_435120(a1 *paletteRGBXGame12, a2 *paletteRGBGame12) {
 	// RGB to RGBX (with 4) of 256 colors.
-	dst := unsafe.Slice((*paletteRGBXGame12)(a1), 256)
-	src := unsafe.Slice((*paletteRGBGame12)(a2), 256)
+	dst := unsafe.Slice(a1, 256)
+	src := unsafe.Slice(a2, 256)
 	for i, c := range src {
 		dst[i] = paletteRGBXGame12{c.R, c.G, c.B, 4}
 	}
 }
 
-func sub_435150(a1 *uint8, a2 *int8) {
+func sub_435150(a1 *paletteRGBGame12, a2 *paletteRGBXGame12) {
 	// RGBX to RGB of 256 colors.
-	dst := unsafe.Slice((*paletteRGBGame12)(unsafe.Pointer(a1)), 256)
-	src := unsafe.Slice((*paletteRGBXGame12)(unsafe.Pointer(a2)), 256)
+	dst := unsafe.Slice(a1, 256)
+	src := unsafe.Slice(a2, 256)
 	for i, c := range src {
 		dst[i] = paletteRGBGame12{c.R, c.G, c.B}
 	}
@@ -142,29 +142,29 @@ func nox_window_get_size(win *nox_window, outW, outH *int32) int32 {
 	return 0
 }
 
-func nox_xxx_wnd_46AD60(a1, a2 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_wnd_46AD60(a1 *gui.Window, a2 int32) int32 {
+	if a1 == nil {
 		return -2
 	}
-	res := uint32(AsWindowP(intPtr(a1)).Flags)
-	AsWindowP(intPtr(a1)).Flags = gui.StatusFlags(uint32(a2) | res)
+	res := uint32(a1.Flags)
+	a1.Flags = gui.StatusFlags(uint32(a2) | res)
 	return int32(res)
 }
 
-func nox_xxx_wndClearFlag_46AD80(a1, a2 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_wndClearFlag_46AD80(a1 *gui.Window, a2 int32) int32 {
+	if a1 == nil {
 		return -2
 	}
-	res := uint32(AsWindowP(intPtr(a1)).Flags)
-	AsWindowP(intPtr(a1)).Flags = gui.StatusFlags(res &^ uint32(a2))
+	res := uint32(a1.Flags)
+	a1.Flags = gui.StatusFlags(res &^ uint32(a2))
 	return int32(res)
 }
 
-func nox_xxx_wndGetFlags_46ADA0(a1 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_wndGetFlags_46ADA0(a1 *gui.Window) int32 {
+	if a1 == nil {
 		return -2
 	}
-	return int32(uint32(AsWindowP(intPtr(a1)).Flags))
+	return int32(uint32(a1.Flags))
 }
 
 func nox_xxx_wnd_46B280(a1, a2 int32) int32 {

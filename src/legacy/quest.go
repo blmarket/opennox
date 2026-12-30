@@ -68,11 +68,11 @@ func Sub_4D9D20(a1 int, a2 *server.Object) {
 func Nox_xxx_unitInitPlayer_4EFE80(a1 *server.Object) {
 	nox_xxx_unitInitPlayer_4EFE80(asObjectC(a1))
 }
-func Nox_xxx_playerRespawnItem_4EF750(a1 *server.Object, a2 string, a3 unsafe.Pointer, a4 int, a5 int) *server.Object {
-	return asObjectS(nox_xxx_playerRespawnItem_4EF750(asObjectC(a1), internCStr(a2), (*int32)(a3), int32(a4), int32(a5)))
+func Nox_xxx_playerRespawnItem_4EF750(a1 *server.Object, a2 string, a3 *server.ModifierInitData, a4 int, a5 int) *server.Object {
+	return asObjectS(nox_xxx_playerRespawnItem_4EF750(asObjectC(a1), internCStr(a2), a3, int32(a4), int32(a5)))
 }
-func Nox_xxx_modifSetItemAttrs_4E4990(a1 *server.Object, a2 unsafe.Pointer) {
-	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(a1), (*int32)(a2))
+func Nox_xxx_modifSetItemAttrs_4E4990(a1 *server.Object, a2 *server.ModifierInitData) {
+	nox_xxx_modifSetItemAttrs_4E4990(asObjectC(a1), a2)
 }
 func Sub_4184D0(a1 unsafe.Pointer) {
 	sub_4184D0((*nox_team_t)(a1))

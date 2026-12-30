@@ -42,7 +42,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 	if source == 0 || uint8(AsObjectP(pu).ObjClass)&2 == 0 {
 		return
 	}
-	if !((nox_xxx_unitIsZombie_534A40(unit) != 0 && orderId == 0) || uint32(AsObjectP(pu).ObjFlags)&0x8000 == 0) {
+	if !((nox_xxx_unitIsZombie_534A40((*server.Object)(intPtr(unit))) != 0 && orderId == 0) || uint32(AsObjectP(pu).ObjFlags)&0x8000 == 0) {
 		return
 	}
 	if asMonsterUpdate(v3).MonsterDef == nil {
@@ -55,7 +55,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 	switch orderId {
 	case 0:
 		if uint32(uintptr(unsafe.Pointer(AsObjectP(pu).ObjOwner))) == uint32(source) {
-			nox_xxx_banishUnit_5017F0(unit)
+			nox_xxx_banishUnit_5017F0((*server.Object)(intPtr(unit)))
 		}
 	case 1:
 		if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
@@ -73,9 +73,9 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 		asMonsterUpdate(v3).Aggression = math.Float32frombits(1056964608)
 		asMonsterUpdate(v3).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v3).StatusFlags) &^ uint32(0x40))
 		nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(pu))
-		g330PushAction(unit, 0)
+		g330PushAction((*nox_object_t)(intPtr(unit)), 0)
 	case 3:
-		if nox_xxx_monsterIsMoveing_534320(unit) != 0 {
+		if nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(unit))) != 0 {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:guarding")
 				defer freeCs()
@@ -85,12 +85,12 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*nox_object_t)(pu), 0, 0)
 			}
 			asMonsterUpdate(v3).Aggression = math.Float32frombits(1056964608)
-			if nox_xxx_monsterCanShoot_534280(unit) != 0 {
+			if nox_xxx_monsterCanShoot_534280((*server.Object)(intPtr(unit))) != 0 {
 				asMonsterUpdate(v3).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v3).StatusFlags) | 0x40)
 			}
 			asMonsterUpdate(v3).SightRange = math.Float32frombits(1132068864)
 			nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(pu))
-			if v10 := g330PushAction(unit, 4); v10 != nil {
+			if v10 := g330PushAction((*nox_object_t)(intPtr(unit)), 4); v10 != nil {
 				(*server.AIStackItem)(v10).Args[0] = uintptr(math.Float32bits(AsObjectP(pu).PosVec.X))
 				(*server.AIStackItem)(v10).Args[1] = uintptr(math.Float32bits(AsObjectP(pu).PosVec.Y))
 				(*server.AIStackItem)(v10).Args[2] = uintptr(uint32(int32(int16(uint16(AsObjectP(pu).Direction1)))))
@@ -98,7 +98,7 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 		}
 	case 4:
 		v11 := AsObjectP(pu).UpdateData
-		if nox_xxx_monsterIsMoveing_534320(unit) != 0 {
+		if nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(unit))) != 0 {
 			if uint8(AsObjectP(ps).ObjClass)&4 != 0 {
 				cs, freeCs := alloc.CString("MonUtil.c:escorting")
 				defer freeCs()
@@ -110,14 +110,14 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 			asMonsterUpdate(v11).Aggression = math.Float32frombits(1062501089)
 			asMonsterUpdate(v11).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v11).StatusFlags) &^ uint32(0x40))
 			nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(pu))
-			if v14 := g330PushAction(unit, 3); v14 != nil {
+			if v14 := g330PushAction((*nox_object_t)(intPtr(unit)), 3); v14 != nil {
 				(*server.AIStackItem)(v14).Args[0] = uintptr(math.Float32bits(AsObjectP(ps).PosVec.X))
 				(*server.AIStackItem)(v14).Args[1] = uintptr(math.Float32bits(AsObjectP(ps).PosVec.Y))
 				(*server.AIStackItem)(v14).Args[2] = uintptr(uint32(source))
 			}
 		}
 	case 5:
-		if nox_xxx_monsterIsMoveing_534320(unit) != 0 {
+		if nox_xxx_monsterIsMoveing_534320((*server.Object)(intPtr(unit))) != 0 {
 			if sfx := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(pu)); sfx != nil {
 				nox_xxx_aud_501960(int32((*monsterSoundSet)(sfx).recognize_sound), (*nox_object_t)(pu), 0, 0)
 			}
@@ -129,22 +129,21 @@ func nox_xxx_enactUnitOrder_5339A0(source, unit, orderId int32) {
 			asMonsterUpdate(v3).Aggression = math.Float32frombits(1062501089)
 			asMonsterUpdate(v3).StatusFlags = object.MonsterStatus(uint32(asMonsterUpdate(v3).StatusFlags) &^ uint32(0x40))
 			nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(pu))
-			g330PushAction(unit, 5)
+			g330PushAction((*nox_object_t)(intPtr(unit)), 5)
 		}
 	}
 }
 
-func nox_xxx_mobCalcDir_533CC0(a1 int32, a2 *float32) {
-	if a1 == 0 {
+func nox_xxx_mobCalcDir_533CC0(a1 *server.Object, a2 *float32) {
+	if a1 == nil {
 		return
 	}
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	p2 := (*float2)(unsafe.Pointer(a2))
 	v2, freeV2 := alloc.New(float2{})
 	defer freeV2()
-	v2.field_0 = float32(float32(p2.field_0) - AsObjectP(p1).PosVec.X)
-	v2.field_4 = float32(float32(p2.field_4) - AsObjectP(p1).PosVec.Y)
-	AsObjectP(p1).Direction2 = server.Dir16(uint16(nox_xxx_math_509ED0(v2)))
+	v2.field_0 = float32(float32(p2.field_0) - a1.PosVec.X)
+	v2.field_4 = float32(float32(p2.field_4) - a1.PosVec.Y)
+	a1.Direction2 = server.Dir16(uint16(nox_xxx_math_509ED0(v2)))
 }
 
 func sub_533EB0(a1, a2 int32) {

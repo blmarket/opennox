@@ -44,7 +44,7 @@ func nox_xxx_monsterRemoveMonitors_4E7B60(a1p, a2p *nox_object_t) {
 	}
 	AsObjectP(a2).ObjSubClass &^= 0x80
 	ind := asPlayerUpdate(ud).Player.PlayerInd
-	nox_xxx_netSendUnMonitorCrea_4D92A0(int32(ind), (*uint32)(a2))
+	nox_xxx_netSendUnMonitorCrea_4D92A0(int32(ind), (*nox_object_t)(a2))
 	nox_xxx_netUnmarkMinimapObj_417300(int(ind), a2p, 1)
 	nox_xxx_unitClearOwner_4EC300(a2p)
 }

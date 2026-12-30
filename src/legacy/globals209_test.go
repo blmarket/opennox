@@ -132,7 +132,7 @@ func TestSpriteListsRaysShinySpots(t *testing.T) {
 			for _, off := range []int{0, 4, 16, 20} {
 				vp.set32(off, coord())
 			}
-			ret = ctest_nox_xxx_drawShinySpot_4C4F40(vp.ptr(0), dr.ptr(0))
+			ret = ctest_nox_xxx_drawShinySpot_4C4F40((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 			ret = []any{ret, blocks.ref(shiny.u32(0))}
 		}
 		var slots []any

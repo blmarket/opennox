@@ -43,7 +43,7 @@ func TestTextsChecksums(t *testing.T) {
 				str[i] = uint8(r.Uint32())
 			}
 			count.set32(0, r.Uint32())
-			v := ctest_sub_428540(a1.addr(0), str.ptr(0), int32(a3))
+			v := ctest_sub_428540((*textBufRec179)(intPtr(a1.addr(0))), str.ptr(0), int32(a3))
 			p := unsafe.Pointer(uintptr(a1.u32(636)))
 			// (Of the copy, which the test frees.)
 			ret = []any{v, count.u32(0), p != nil, cmemAt(p, n).clone()}
@@ -79,7 +79,7 @@ func TestTextsChecksums(t *testing.T) {
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ret = ctest_sub_56FB60(p)
+			ret = ctest_sub_56FB60((*nox_object_t)(p))
 		}
 		res = append(res, ret)
 	}

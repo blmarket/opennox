@@ -11,15 +11,15 @@ import (
 // sessions of players, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-func sub_50E1E0(object int32) {
-	if object != 0 && nox_xxx_unitIsZombie_534A40(object) == 0 {
+func sub_50E1E0(object *server.Object) {
+	if object != nil && nox_xxx_unitIsZombie_534A40(object) == 0 {
 		sub_50E140(object)
 	}
 }
 
-func sub_50CAC0(a1, a2 int32) {
+func sub_50CAC0(a1 *nox_object_t, a2 *nox_object_t) {
 	// Marks (at 1599708) whether a2 is an enemy to a1.
-	if dword_5d4594_1599708 != 1 && nox_xxx_unitIsEnemyTo_5330C0((*nox_object_t)(intPtr(a2)), (*nox_object_t)(intPtr(a1))) != 0 {
+	if dword_5d4594_1599708 != 1 && nox_xxx_unitIsEnemyTo_5330C0(a2, a1) != 0 {
 		dword_5d4594_1599708 = 1
 	}
 }

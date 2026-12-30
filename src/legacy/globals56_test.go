@@ -57,7 +57,7 @@ func TestClientTables(t *testing.T) {
 			for i := range c {
 				c[i] = uint8(r.Uint32())
 			}
-			ret = ctest_sub_469B90(c.ptr(0))
+			ret = ctest_sub_469B90((*rgb56)(c.ptr(0)))
 		case 6:
 			ret = ctest_sub_470680()
 		case 7:

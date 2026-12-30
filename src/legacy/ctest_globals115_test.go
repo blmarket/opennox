@@ -14,6 +14,6 @@ func ctest_nox_xxx_netClientSend2_4E53C0(a1 int32, a2 unsafe.Pointer, a3 int32, 
 	return nox_xxx_netClientSend2_4E53C0(a1, a2, a3, a4, a5)
 }
 
-func ctest_nox_xxx_netPriMsgToPlayer_4DA2C0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int8) {
-	nox_xxx_netPriMsgToPlayer_4DA2C0((*nox_object_t)(a1), (*int8)(a2), a3)
+func ctest_nox_xxx_netPriMsgToPlayer_4DA2C0(a1 *nox_object_t, a2 unsafe.Pointer, a3 int8) {
+	nox_xxx_netPriMsgToPlayer_4DA2C0(a1, (*int8)(a2), a3)
 }

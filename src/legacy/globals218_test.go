@@ -97,10 +97,10 @@ func TestAudioSoundsStops(t *testing.T) {
 		fh := newCmem(t, 4)
 		fh.set32(0, word())
 		free.setPtr(0, fh)
-		ctest_nox_common_list_clear_425760(head.ptr(0))
+		ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 		sndHead.set32(24, 1|word())
 		for k := 0; k < 60; k++ {
-			ctest_nox_common_list_clear_425760(table.ptr(12 * k))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(table.ptr(12 * k)))
 		}
 		mems := testMems{head, table, fh, pool, table1, table2}
 		// The events (of their flags at 4, volumes at 20, priorities at 48, counts at 52 and
@@ -241,7 +241,7 @@ func TestAudioSoundsStops(t *testing.T) {
 			rows := []uint32{0xFFFFFFFF, 0, 1, 2, 3, 4, 5, 6, 6, 6, 0x80000000}[r.IntN(11)]
 			a.set32(300, rows-ev.u32(48))
 			poke()
-			ret = uintptr(ctest_sub_452120(a.addr(0)))
+			ret = uintptr(ctest_sub_452120((*soundInstance)(intPtr(a.addr(0)))))
 		case 3:
 			// The sounds of the event (in its list at 88, of their timers at 188 and states at
 			// 28), of the flag 0x10 of the event (at 4) of the order of their states, its volume
@@ -250,7 +250,7 @@ func TestAudioSoundsStops(t *testing.T) {
 			a := blks[0][so:]
 			ev := evs[r.IntN(3)]
 			a.setPtr(36, ev)
-			ctest_nox_common_list_clear_425760(ev.ptr(88))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ev.ptr(88)))
 			items := blks[1 : 1+r.IntN(n)]
 			insert(ev.ptr(88), items, so+12)
 			thr := []uint32{0, 1, 2, 5, 100, r.Uint32() & 0xFFF}[r.IntN(6)]
@@ -267,7 +267,7 @@ func TestAudioSoundsStops(t *testing.T) {
 			ev.set32(52, cnt)
 			ev.set32(56, []uint32{0, 0, cnt, cnt + 1, cnt + 2, cnt - 1, 1, 0xFFFFFFFF, 0x80000000, word()}[r.IntN(10)])
 			poke()
-			ret = ctest_sub_451BE0(a.addr(0))
+			ret = ctest_sub_451BE0((*soundInstance)(intPtr(a.addr(0))))
 		default:
 			// The sound (of its state at 28, its next state at 32, of 2 never: of a loop of the
 			// state 2 of its time passed, and its time at 288), of the sounds enabled or not, and
@@ -298,7 +298,7 @@ func TestAudioSoundsStops(t *testing.T) {
 			ch := newCmem(t, 264)
 			fill(ch)
 			mems = append(mems, ch)
-			ctest_nox_common_list_clear_425760(ch.ptr(200))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(ch.ptr(200)))
 			var voices []cmem
 			for i := r.IntN(3); i > 0; i-- {
 				// (Of the size of the blocks: the callbacks poke them past their voices.)

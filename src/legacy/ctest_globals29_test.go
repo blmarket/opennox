@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -14,27 +17,27 @@ func ctest_nox_xxx_netReportObjHidden_4D8FD0(a1 int32, a2 unsafe.Pointer) {
 	nox_xxx_netReportObjHidden_4D8FD0(a1, (*uint32)(a2))
 }
 
-func ctest_nox_xxx_netFxShield_0_4D9200(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_netFxShield_0_4D9200(a1 int32, a2 *server.Object) int32 {
 	return nox_xxx_netFxShield_0_4D9200(a1, a2)
 }
 
-func ctest_nox_xxx_netSendUnMonitorCrea_4D92A0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netSendUnMonitorCrea_4D92A0(a1, (*uint32)(a2))
+func ctest_nox_xxx_netSendUnMonitorCrea_4D92A0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netSendUnMonitorCrea_4D92A0(a1, a2)
 }
 
-func ctest_nox_xxx_netReportStatsSpeed_4D9360(a1 int32, a2 unsafe.Pointer, a3 int8, a4 int32) int32 {
-	return nox_xxx_netReportStatsSpeed_4D9360(a1, (*uint32)(a2), a3, a4)
+func ctest_nox_xxx_netReportStatsSpeed_4D9360(a1 int32, a2 *nox_object_t, a3 int8, a4 int32) int32 {
+	return nox_xxx_netReportStatsSpeed_4D9360(a1, a2, a3, a4)
 }
 
-func ctest_nox_xxx_netSendJournalAdd_4D9440(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netSendJournalAdd_4D9440(a1, (*nox_playerInfo_journal)(a2))
+func ctest_nox_xxx_netSendJournalAdd_4D9440(a1 int32, a2 *nox_playerInfo_journal) int32 {
+	return nox_xxx_netSendJournalAdd_4D9440(a1, a2)
 }
 
 func ctest_nox_xxx_netSendJournalRemove_4D94A0(a1 int32, a2 unsafe.Pointer) int32 {
 	return nox_xxx_netSendJournalRemove_4D94A0(a1, (*int8)(a2))
 }
 
-func ctest_nox_xxx_netSendJournalUpdate_4D9500(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_netSendJournalUpdate_4D9500(a1 int32, a2 *nox_playerInfo_journal) int32 {
 	return nox_xxx_netSendJournalUpdate_4D9500(a1, a2)
 }
 
@@ -54,20 +57,20 @@ func ctest_nox_xxx_netReportSpellStat_4D9630(a1 int32, a2 int32, a3 int8) int32 
 	return nox_xxx_netReportSpellStat_4D9630(a1, a2, a3)
 }
 
-func ctest_nox_xxx_netSendSecondaryWeapon_4D9670(a1 int32, a2 unsafe.Pointer, a3 int8) int32 {
-	return nox_xxx_netSendSecondaryWeapon_4D9670(a1, (*uint32)(a2), a3)
+func ctest_nox_xxx_netSendSecondaryWeapon_4D9670(a1 int32, a2 *nox_object_t, a3 int8) int32 {
+	return nox_xxx_netSendSecondaryWeapon_4D9670(a1, a2, a3)
 }
 
-func ctest_nox_xxx_netMsgLastQuiver_4D96B0(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_netMsgLastQuiver_4D96B0(a1, (*uint32)(a2))
+func ctest_nox_xxx_netMsgLastQuiver_4D96B0(a1 int32, a2 *nox_object_t) int32 {
+	return nox_xxx_netMsgLastQuiver_4D96B0(a1, a2)
 }
 
 func ctest_nox_xxx_netMsgInventoryLoaded_4D96E0(a1 int32) int32 {
 	return nox_xxx_netMsgInventoryLoaded_4D96E0(a1)
 }
 
-func ctest_nox_xxx_netFriendAddRemove_4D97A0(a1 int32, a2 unsafe.Pointer, a3 int32) int32 {
-	return nox_xxx_netFriendAddRemove_4D97A0(a1, (*uint32)(a2), a3)
+func ctest_nox_xxx_netFriendAddRemove_4D97A0(a1 int32, a2 *nox_object_t, a3 int32) int32 {
+	return nox_xxx_netFriendAddRemove_4D97A0(a1, a2, a3)
 }
 
 func ctest_sub_4D97E0(a1 int32) int32 {
@@ -82,19 +85,19 @@ func ctest_sub_4D9CF0(a1 int32) int32 {
 	return sub_4D9CF0(a1)
 }
 
-func ctest_sub_4D9D20(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_4D9D20(a1, (*nox_object_t)(a2))
+func ctest_sub_4D9D20(a1 int32, a2 *nox_object_t) int32 {
+	return sub_4D9D20(a1, a2)
 }
 
-func ctest_sub_4D9D60(a1 int32, a2 int32) int32 {
+func ctest_sub_4D9D60(a1 int32, a2 *server.Object) int32 {
 	return sub_4D9D60(a1, a2)
 }
 
-func ctest_sub_4D9DF0(a1 int32, a2 int32, a3 int8) int32 {
+func ctest_sub_4D9DF0(a1 int32, a2 *server.Object, a3 int8) int32 {
 	return sub_4D9DF0(a1, a2, a3)
 }
 
-func ctest_sub_4D9E30(a1 int32, a2 int32, a3 int8) int32 {
+func ctest_sub_4D9E30(a1 int32, a2 *server.Object, a3 int8) int32 {
 	return sub_4D9E30(a1, a2, a3)
 }
 

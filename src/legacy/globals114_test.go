@@ -54,9 +54,9 @@ func TestMinimapMarksPets(t *testing.T) {
 			var ret any
 			switch r.IntN(3) {
 			case 0:
-				ret = ctest_nox_xxx_netMarkMinimapForAll_4174B0(o.addr(0), int32([]uint32{1, 2, 3}[r.IntN(3)])) != nil
+				ret = ctest_nox_xxx_netMarkMinimapForAll_4174B0((*nox_object_t)(intPtr(o.addr(0))), int32([]uint32{1, 2, 3}[r.IntN(3)])) != nil
 			case 1:
-				ret = ctest_nox_xxx_netUnmarkMinimapSpec_417470(o.addr(0), int32([]uint32{1, 2, 3, 0xFFFFFFFF}[r.IntN(4)])) != nil
+				ret = ctest_nox_xxx_netUnmarkMinimapSpec_417470((*nox_object_t)(intPtr(o.addr(0))), int32([]uint32{1, 2, 3, 0xFFFFFFFF}[r.IntN(4)])) != nil
 			default:
 				// The pet o of a unit (of the info of a player at 276 of its data, of its index at
 				// 2064), or none of them.

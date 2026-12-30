@@ -2,11 +2,14 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
-func ctest_sub_530250(a1 int32) uint32 {
+func ctest_sub_530250(a1 *server.DurSpell) uint32 {
 	return sub_530250(a1)
 }
 
@@ -14,27 +17,27 @@ func ctest_nox_xxx_spellTurnUndeadUpdate_531410() int32 {
 	return nox_xxx_spellTurnUndeadUpdate_531410()
 }
 
-func ctest_sub_5319E0(a1 int32) int32 {
+func ctest_sub_5319E0(a1 *server.DurSpell) int32 {
 	return sub_5319E0(a1)
 }
 
-func ctest_sub_534020(a1 int32) int32 {
+func ctest_sub_534020(a1 *server.Object) int32 {
 	return sub_534020(a1)
 }
 
-func ctest_nox_xxx_monsterCanShoot_534280(a1 int32) int32 {
+func ctest_nox_xxx_monsterCanShoot_534280(a1 *server.Object) int32 {
 	return nox_xxx_monsterCanShoot_534280(a1)
 }
 
-func ctest_nox_xxx_monsterHasShield_5342C0(a1 int32) int32 {
+func ctest_nox_xxx_monsterHasShield_5342C0(a1 *server.Object) int32 {
 	return nox_xxx_monsterHasShield_5342C0(a1)
 }
 
-func ctest_nox_xxx_monsterCanCast_534300(a1 unsafe.Pointer) int32 {
-	return nox_xxx_monsterCanCast_534300((*nox_object_t)(a1))
+func ctest_nox_xxx_monsterCanCast_534300(a1 *nox_object_t) int32 {
+	return nox_xxx_monsterCanCast_534300(a1)
 }
 
-func ctest_sub_534340(a1 int32) int32 {
+func ctest_sub_534340(a1 *server.Object) int32 {
 	return sub_534340(a1)
 }
 
@@ -43,46 +46,46 @@ func ctest_sub_534710(a1 int32) int32 {
 }
 
 func ctest_sub_534750(a1 int32) int32 {
-	return sub_534750(a1)
+	return sub_534750((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_534780(a1 int32) int32 {
-	return sub_534780(a1)
+	return sub_534780((*server.Object)(intPtr(a1)))
 }
 
-func ctest_sub_5347A0(a1 unsafe.Pointer) int32 {
-	return sub_5347A0((*nox_object_t)(a1))
+func ctest_sub_5347A0(a1 *nox_object_t) int32 {
+	return sub_5347A0(a1)
 }
 
-func ctest_sub_5347C0(a1 int32) int32 {
+func ctest_sub_5347C0(a1 *server.Object) int32 {
 	return sub_5347C0(a1)
 }
 
-func ctest_nox_xxx_isNotPoisoned_5347F0(a1 int32) int32 {
+func ctest_nox_xxx_isNotPoisoned_5347F0(a1 *server.Object) int32 {
 	return nox_xxx_isNotPoisoned_5347F0(a1)
 }
 
-func ctest_sub_537580(a1 int32) int32 {
+func ctest_sub_537580(a1 *server.Object) int32 {
 	return sub_537580(a1)
 }
 
-func ctest_sub_537750(a1 int32) int32 {
+func ctest_sub_537750(a1 *server.Object) int32 {
 	return sub_537750(a1)
 }
 
-func ctest_sub_53B300(a1 int32) int8 {
+func ctest_sub_53B300(a1 *server.Object) int8 {
 	return sub_53B300(a1)
 }
 
-func ctest_nox_xxx_rechargeItem_53C520(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_rechargeItem_53C520(a1 *server.Object, a2 int32) int32 {
 	return nox_xxx_rechargeItem_53C520(a1, a2)
 }
 
-func ctest_nox_xxx_armorHaveSameSubclass_53E7B0(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_nox_xxx_armorHaveSameSubclass_53E7B0(a1 *server.Object, a2 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_armorHaveSameSubclass_53E7B0(a1, a2))
 }
 
-func ctest_sub_5408A0(a1 int32) int32 {
+func ctest_sub_5408A0(a1 *server.Object) int32 {
 	return sub_5408A0(a1)
 }
 
@@ -90,6 +93,6 @@ func ctest_sub_540D20(a1 int32) int32 {
 	return sub_540D20(a1)
 }
 
-func ctest_sub_544F70(a1 int32) int32 {
+func ctest_sub_544F70(a1 *server.Object) int32 {
 	return sub_544F70(a1)
 }

@@ -49,7 +49,7 @@ func TestPacketBuffers(t *testing.T) {
 		}
 		size := newCmem(t, 4)
 		size.set32(0, r.Uint32())
-		p := ctest_sub_42C480(pkt.ptr(0), size.ptr(0))
+		p := ctest_sub_42C480((*nox_packet_t)(pkt.ptr(0)), size.ptr(0))
 		mems := append(append(testMems{pkt}, fields...), datas...)
 		// (The buffer, of its size, which the test frees.)
 		buf := cmemAt(p, int(size.u32(0))).clone()

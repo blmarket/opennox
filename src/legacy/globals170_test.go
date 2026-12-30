@@ -104,7 +104,7 @@ func TestPickupsUseTrapBooks(t *testing.T) {
 			default:
 				a2p = 0
 			}
-			ret = ctest_nox_xxx_pickupTrap_4F3510(a1p, a2p, a3)
+			ret = ctest_nox_xxx_pickupTrap_4F3510(a1p, (*nox_object_t)(intPtr(a2p)), a3)
 		case 2:
 			ret = ctest_nox_xxx_pickupSpellbook_4F3C60(a1p, a2p, a3)
 		default:

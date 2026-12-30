@@ -7,8 +7,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/ntype"
-	"github.com/opennox/opennox/v1/legacy"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/legacy"
 )
 
 func TestServerFilter(t *testing.T) {
@@ -56,7 +56,7 @@ func TestMapBounds(t *testing.T) {
 		for y := -5; y <= 5; y++ {
 			point := image.Pt(x, y)
 			want := x+y >= -4 && x+y <= 4 && x-y >= -4 && x-y <= 4
-			if sub_4280E0(point, unsafe.Pointer(&corners)) != want {
+			if sub_4280E0(point, (*image.Point)(unsafe.Pointer(&corners))) != want {
 				t.Errorf("wrong inclusion for %v", point)
 			}
 		}

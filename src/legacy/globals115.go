@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of the messages of the lists of the net (of the chats of all the players, the sends of
 // clients, and the private messages to players), ported to Go. They keep their C names and
@@ -11,7 +14,7 @@ func nox_xxx_destroyEveryChatMB_528D60() int32 {
 	// of the end of the list.
 	buf := [3]byte{0xCA, 0xAD, 0xDE}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ind := unitPlayerInfo(unsafe.Pointer(u)).PlayerInd
+		ind := unitPlayerInfo((*server.Object)(unsafe.Pointer(u))).PlayerInd
 		nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*uint8)(unsafe.Pointer(&buf[0])), 3)
 	}
 	return 0
@@ -46,6 +49,6 @@ func nox_xxx_netPriMsgToPlayer_4DA2C0(a1p *nox_object_t, a2 *int8, a3 int8) {
 	buf[1] = 15
 	buf[2] = byte(a3)
 	copy(buf[3:], unsafe.Slice((*byte)(unsafe.Pointer(a2)), n+1))
-	ind := unitPlayerInfo(p).PlayerInd
+	ind := unitPlayerInfo((*server.Object)(p)).PlayerInd
 	nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*uint8)(unsafe.Pointer(&buf[0])), n+4)
 }

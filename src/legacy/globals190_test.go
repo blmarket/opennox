@@ -114,7 +114,7 @@ func TestScriptNamesActionArgs(t *testing.T) {
 					ud.set32(552+24*i+4*k, []uint32{0, 0, 1, 2, 3, 5, 7, r.Uint32() & 0xFFFF}[r.IntN(8)])
 				}
 			}
-			v := ctest_sub_52BAF0(int32(m.addr(0)))
+			v := ctest_sub_52BAF0((*server.Object)(intPtr(int32(m.addr(0)))))
 			mems := append(append(testMems{ud}, all...), wps...)
 			var stack []any
 			for i := 0; i < 9*6; i++ {

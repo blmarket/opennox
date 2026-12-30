@@ -61,9 +61,9 @@ func TestPacketFieldsTradesColors(t *testing.T) {
 			d.set32(0, r.Uint32())
 			f.setPtr(8, d)
 			if r.IntN(2) == 0 {
-				ret = ctest_sub_42CC70(f.ptr(0))
+				ret = ctest_sub_42CC70((*nox_packet_field_t)(f.ptr(0)))
 			} else {
-				ret = ctest_sub_42CCE0(f.ptr(0))
+				ret = ctest_sub_42CCE0((*nox_packet_field_t)(f.ptr(0)))
 			}
 			ret = []any{ret, f[4:8].clone(), d.clone()}
 		case 2:

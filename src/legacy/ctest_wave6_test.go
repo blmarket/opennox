@@ -112,8 +112,8 @@ func ctest_w6_get_draw_calls() int32              { return ctestW6DrawCalls }
 func ctest_w6_sub_46DCC0() unsafe.Pointer { return unsafe.Pointer(sub_46DCC0()) }
 func ctest_w6_sub_46E4E0() unsafe.Pointer { return unsafe.Pointer(sub_46E4E0()) }
 func ctest_w6_sub_46FFD0() uint8          { return sub_46FFD0() }
-func ctest_w6_sub_470F40_draw(w unsafe.Pointer) int32 {
-	return sub_470F40_draw((*nox_window)(w))
+func ctest_w6_sub_470F40_draw(w *nox_window) int32 {
+	return sub_470F40_draw(w)
 }
 func ctest_w6_sub_467980() int32 { return sub_467980() }
 func ctest_w6_sub_4C0D00() int32 { return sub_4C0D00() }
@@ -132,11 +132,11 @@ func ctest_w6_nox_xxx_pickupFlagCtf_4EA490(a1, a2 int32) {
 func ctest_w6_nox_xxx_collideExit_4E9090(a1, a2, a3 int32) {
 	nox_xxx_collideExit_4E9090(a1, a2, a3)
 }
-func ctest_w6_sub_53A720(a1 int32, item unsafe.Pointer, a3, a4 int32) int32 {
-	return sub_53A720(a1, (*nox_object_t)(item), a3, a4)
+func ctest_w6_sub_53A720(a1 int32, item *nox_object_t, a3, a4 int32) int32 {
+	return sub_53A720(a1, item, a3, a4)
 }
-func ctest_w6_nox_xxx_sendMsgOblivionPickup_53A9C0(a1 int32, item unsafe.Pointer, a3, a4 int32) int32 {
-	return nox_xxx_sendMsgOblivionPickup_53A9C0(a1, (*nox_object_t)(item), a3, a4)
+func ctest_w6_nox_xxx_sendMsgOblivionPickup_53A9C0(a1 int32, item *nox_object_t, a3, a4 int32) int32 {
+	return nox_xxx_sendMsgOblivionPickup_53A9C0(a1, item, a3, a4)
 }
 func ctest_w6_nox_xxx_dropAllItems_4EDA40(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_dropAllItems_4EDA40((*uint32)(a1)))

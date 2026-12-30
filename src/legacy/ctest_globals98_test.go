@@ -6,10 +6,10 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_objectSetOff_4E7600(a1 unsafe.Pointer) int32 {
-	return nox_xxx_objectSetOff_4E7600((*nox_object_t)(a1))
+func ctest_nox_xxx_objectSetOff_4E7600(a1 *nox_object_t) int32 {
+	return nox_xxx_objectSetOff_4E7600(a1)
 }
 
-func ctest_nox_server_scriptFleeFrom_515F70(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	nox_server_scriptFleeFrom_515F70((*nox_object_t)(a1), a2)
+func ctest_nox_server_scriptFleeFrom_515F70(a1 *nox_object_t, a2 *fleeArgs98) {
+	nox_server_scriptFleeFrom_515F70(a1, a2)
 }

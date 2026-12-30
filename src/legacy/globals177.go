@@ -52,10 +52,10 @@ func nox_xxx_updateSwitch_53B320(a1 *uint32) int8 {
 
 // moveSound plays the sound of the moves (at 72 of the sound set) of the monster p, of a sound
 // set. Its result is the low byte of the address of the sound set.
-func moveSound(p unsafe.Pointer) uint8 {
-	set := nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(p))
+func moveSound(p *nox_object_t) uint8 {
+	set := nox_xxx_monsterGetSoundSet_424300(p)
 	if set != nil {
-		nox_xxx_aud_501960(int32((*monsterSoundSet)(set).move_sound), (*nox_object_t)(p), 0, 0)
+		nox_xxx_aud_501960(int32((*monsterSoundSet)(set).move_sound), p, 0, 0)
 	}
 	return uint8(uintptr(set))
 }
@@ -81,7 +81,7 @@ func nox_xxx_monsterMoveAudio_534030(a1 int32) int8 {
 		if v5 != asMonsterDef(def).MoveSndFrameA100 && v5 != asMonsterDef(def).MoveSndFrameB104 {
 			return int8(uint8(uintptr(def)))
 		}
-		return int8(moveSound(p))
+		return int8(moveSound((*nox_object_t)(p)))
 	}
 	def := unsafe.Pointer(asMonsterUpdate(ud).MonsterDef)
 	v7 := uint32(asMonsterUpdate(ud).Field120_1)
@@ -91,7 +91,7 @@ func nox_xxx_monsterMoveAudio_534030(a1 int32) int8 {
 	if b := asMonsterUpdate(ud).Field120_2; b != 0 {
 		return int8(b)
 	}
-	return int8(moveSound(p))
+	return int8(moveSound((*nox_object_t)(p)))
 }
 
 func nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4 int32) int32 {
@@ -124,14 +124,14 @@ func nox_xxx_playerPreAttackEffects_538290(a1, a2, a3, a4 int32) int32 {
 	return 0
 }
 
-func nox_xxx_summonFinish_5010D0(a1 int32) int32 {
+func nox_xxx_summonFinish_5010D0(a1 *summonSpellData) int32 {
 	// Ends the summon a1 (of its spell at 4, its caster at 16, its frame at 68): at the frame
 	// before it, the creature (of the type at 72, the position at 74 and the direction at 82) is
 	// summoned (of a sound), and the flag at 85 is set; but for the casters of players without the
 	// scroll of the beast (at 4244 of the player, of the flag 512 of the game) or over the limit of
 	// the creatures. Of no caster, or the flags 0x8020 at 16 of it, nothing is done. Its result is 0
 	// before the frame, else 1.
-	s := (*summonSpellData)(intPtr(a1))
+	s := a1
 	caster := s.Caster
 	if caster == nil || uint32(caster.ObjFlags)&0x8020 != 0 {
 		return 1

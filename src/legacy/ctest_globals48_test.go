@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -18,7 +21,7 @@ func ctest_nox_xxx_frameCounterSetCopy_5281E0() int32 {
 	return nox_xxx_frameCounterSetCopy_5281E0()
 }
 
-func ctest_nox_xxx_mapCountWallsMB_51DEA0(a1 int32) int32 {
+func ctest_nox_xxx_mapCountWallsMB_51DEA0(a1 *server.Wall) int32 {
 	return nox_xxx_mapCountWallsMB_51DEA0(a1)
 }
 

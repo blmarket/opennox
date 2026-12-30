@@ -76,11 +76,11 @@ func nox_things_static_draw_parse(obj *nox_thing, f *nox_memfile, attr_value *in
 	return true
 }
 
-func sub_44BE90(a1 int32, f *nox_memfile) int32 {
+func sub_44BE90(a1 *client.AnimationVector, f *nox_memfile) int32 {
 	// The images of the animation of a state a1 (at 4, of its signed count of 16 bits at 40), of
 	// their names read to a buffer (of the byte at 830848 of 0x5D4594 at its first byte before
 	// each). Its result is 1, or 0 of no images allocated (of the negative counts), of 0 at 4.
-	ani := (*client.AnimationVector)(intPtr(a1))
+	ani := a1
 	// This native frame slot can also contain uninitialized bytes.
 	*(*uintptr)(unsafe.Pointer(&ani.Frames[0])) = uintptr(alloc.AllocPinned(uintptr(uint32(int32(int16(ani.Cnt40)))), unsafe.Sizeof(*ani.Frames[0])))
 	if ani.Frames[0] == nil {

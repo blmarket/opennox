@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions that get and set values of maps and quests (kinds of maps, treasures, tiles, and books
@@ -24,12 +25,12 @@ type mapListItem52 struct {
 	Type int32
 }
 
-func nox_xxx_mapGetTypeMB_4CFFA0(a1 unsafe.Pointer) int32 {
-	return int32(nox_mapToGameFlags_4CFF50(int((*mapHeader52)(a1).Type)))
+func nox_xxx_mapGetTypeMB_4CFFA0(a1 *mapHeader52) int32 {
+	return int32(nox_mapToGameFlags_4CFF50(int(a1.Type)))
 }
 
-func sub_4CFFC0(a1 int32) int32 {
-	return int32(nox_mapToGameFlags_4CFF50(int((*mapListItem52)(intPtr(a1)).Type)))
+func sub_4CFFC0(a1 *mapListItem52) int32 {
+	return int32(nox_mapToGameFlags_4CFF50(int(a1.Type)))
 }
 
 func sub_4D0C70(a1 int32) int32 {
@@ -122,8 +123,7 @@ func sub_4E8E50() *uint8 {
 	return (*uint8)(memmap.PtrOff(0x5D4594, 1567844))
 }
 
-func sub_4E6BD0(a1 int32) int32 {
+func sub_4E6BD0(a1 *server.Object) int32 {
 	// Whether the object has a value at 556, of a frame (at 536) of now or the last one.
-	p := intPtr(a1)
-	return bool2Cint(AsObjectP(p).HealthData != nil && gameFrame()-AsObjectP(p).Frame134 <= 1)
+	return bool2Cint(a1.HealthData != nil && gameFrame()-a1.Frame134 <= 1)
 }

@@ -128,11 +128,11 @@ func TestSmallLegacyFiles331(t *testing.T) {
 	{
 		// Broadcast orders 2 (IDLE), 3 (GUARD), 4 (ESCORT), 5 (HUNT), 99 (default)
 		for _, ord := range []int32{2, 3, 4, 5, 99} {
-			g331OrderUnit(ownerPtr, nil, ord)
+			g331OrderUnit((*nox_object_t)(ownerPtr), nil, ord)
 			rec32(fmt.Sprintf("ord_%d", ord), getU32(monUD, 326*4), getU32(monUD, 328*4), getU32(monUD, 360*4), uint32(monUD[544]))
 		}
 		// Direct order to creature
-		g331OrderUnit(ownerPtr, monPtr, 2)
+		g331OrderUnit((*nox_object_t)(ownerPtr), (*nox_object_t)(monPtr), 2)
 		rec32("ord_direct", uint32(monUD[544]))
 	}
 
@@ -142,7 +142,7 @@ func TestSmallLegacyFiles331(t *testing.T) {
 		defer freePt()
 		putF32(ptBuf, 0, 500.0)
 		putF32(ptBuf, 4, 600.0)
-		g331MobCalcDir(monPtr, unsafe.Pointer(&ptBuf[0]))
+		g331MobCalcDir((*server.Object)(monPtr), unsafe.Pointer(&ptBuf[0]))
 		rec32("calcdir", uint32(getU16(monBuf, 126)))
 		g331MobCalcDir(nil, unsafe.Pointer(&ptBuf[0]))
 	}
@@ -177,18 +177,18 @@ func TestSmallLegacyFiles331(t *testing.T) {
 		putF32(projBuf, 64, 504.0)
 		putF32(projBuf, 68, 500.0)
 		putU32(projBuf, 696, g331CollideCbPtr())
-		r1 := g331ProjectileTraceHit(projPtr, unsafe.Pointer(&outHit[0]), unsafe.Pointer(&outNorm[0]))
+		r1 := g331ProjectileTraceHit(projPtr, unsafe.Pointer(&outHit[0]), (*float2)(unsafe.Pointer(&outNorm[0])))
 		rec32("trace_short", uint32(uint8(r1)), getU32(outHit, 0), g331GetWallHit())
 
 		// Long step (> 36 sq dist), open space -> multi-step loop, no hit (0)
 		putF32(projBuf, 64, 540.0)
 		putF32(projBuf, 68, 500.0)
-		r2 := g331ProjectileTraceHit(projPtr, unsafe.Pointer(&outHit[0]), unsafe.Pointer(&outNorm[0]))
+		r2 := g331ProjectileTraceHit(projPtr, unsafe.Pointer(&outHit[0]), (*float2)(unsafe.Pointer(&outNorm[0])))
 		rec32("trace_long", uint32(uint8(r2)), getU32(outHit, 0))
 
 		// sub_537770 open space -> initializes SmallFist/MediumFist/LargeFist IDs
 		g331ResetCol()
-		g331Sub537770(projPtr)
+		g331Sub537770((*nox_object_t)(projPtr))
 		rec32("537770_open", uint32(g331GetColCalls()), memmap.Uint32(0x5D4594, 2488624))
 	}
 

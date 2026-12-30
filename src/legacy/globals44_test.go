@@ -6,6 +6,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of the players (their rates, status, lessons, observers, and journals)
@@ -72,18 +73,18 @@ func TestPlayersStatus(t *testing.T) {
 		case 0:
 			ret = ctest_nox_xxx_rateUpdate_40A6D0(int32(1 + r.IntN(3)))
 		case 1:
-			ret = ctest_nox_xxx_netNeedTimestampStatus_4174F0(pi.ptr(0), int32([]uint32{0, 1, 0x20, 0x400, r.Uint32()}[r.IntN(5)]))
+			ret = ctest_nox_xxx_netNeedTimestampStatus_4174F0((*nox_playerInfo)(pi.ptr(0)), int32([]uint32{0, 1, 0x20, 0x400, r.Uint32()}[r.IntN(5)]))
 		case 2:
 			ret = refs.ref(uint32(uintptr(ctest_nox_xxx_playerForceSendLessons_416E50(int32(r.IntN(2))))))
 		case 3:
-			ret = refs.ref(uint32(uintptr(ctest_nox_xxx_sendAllClientStatus_4175C0(pi.addr(0)))))
+			ret = refs.ref(uint32(uintptr(ctest_nox_xxx_sendAllClientStatus_4175C0((*server.Player)(intPtr(pi.addr(0)))))))
 		case 4:
 			ret = ctest_nox_xxx_countObserverPlayers_425BF0()
 		case 5:
 			if len(units) == 0 {
 				break
 			}
-			ret = refs.ref(uint32(ctest_nox_xxx_comJournalEntryUpdate_427720(units[r.IntN(len(units))].addr(0), name.ptr(0), int16(r.Uint32()))))
+			ret = refs.ref(uint32(ctest_nox_xxx_comJournalEntryUpdate_427720((*server.Object)(intPtr(units[r.IntN(len(units))].addr(0))), name.ptr(0), int16(r.Uint32()))))
 		default:
 			ret = refs.ref(uint32(ctest_nox_xxx_comUpdateEntryAll_427770(name.ptr(0), int16(r.Uint32()))))
 		}

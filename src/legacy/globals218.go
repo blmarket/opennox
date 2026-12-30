@@ -19,7 +19,7 @@ func sub_4523D0(a1p unsafe.Pointer) int32 {
 	si := (*soundInstance)(a1p)
 	if si.Flags&1 == 0 {
 		sub_452410(int32(uintptr(a1p)))
-		sub_451F90(int32(uintptr(a1p)))
+		sub_451F90((*soundInstance)(a1p))
 		si.State = 4
 		si.ID = 0
 		si.Flags |= 1
@@ -49,17 +49,17 @@ func sub_4521F0() int32 {
 	return result
 }
 
-func sub_452120(a1 int32) *int32 {
+func sub_452120(a1 *soundInstance) *int32 {
 	// Takes the first event of the table (sub_4521A0, of the rows to the priority at 300 of the
 	// sound a1 plus the one at 48 of its event) out of its list (sub_452190), and stops its sounds
 	// of the list (at 36, of the next one read before), back to the free list. Whether of a sound
 	// stopped (1 or 0, as a pointer), or none of no event.
-	si := (*soundInstance)(intPtr(a1))
+	si := a1
 	v3 := sub_4521A0(int32(si.Priority + si.Event.Priority))
 	if v3 == nil {
 		return nil
 	}
-	sub_452190(int32(uintptr(unsafe.Pointer(v3))))
+	sub_452190((*soundEvent)(unsafe.Pointer(v3)))
 	var v1 int32
 	head := memmap.PtrOff(0x5D4594, 840612)
 	if v4 := *(*unsafe.Pointer)(head); v4 != head {
@@ -83,7 +83,7 @@ func soundFromListNode(node unsafe.Pointer) *soundInstance {
 	return (*soundInstance)(unsafe.Add(node, -int(unsafe.Offsetof(soundInstance{}.List)))) //pointeraudit:ignore Native list links point inside the sound and carry no owner pointer.
 }
 
-func sub_451BE0(a1 int32) int32 {
+func sub_451BE0(a1 *soundInstance) int32 {
 	// Puts the item (at 12) of the sound a1 in the list (at 88) of its event (at 36), before the
 	// first sound of the list of a timer (at 188, of its high 16 bits) lower than the one of a1 by
 	// a tenth of the volume of the event (at 20, of its high 16 bits) at least, or of a timer
@@ -91,7 +91,7 @@ func sub_451BE0(a1 int32) int32 {
 	// Then it counts it (at 52), and of a limit (at 56, of none for 0) of less (signed), it takes
 	// the last sound out of the list, stops it and uncounts it (of the count read again). The
 	// count, or the limit.
-	si := (*soundInstance)(intPtr(a1))
+	si := a1
 	ev := si.Event
 	v3 := si.Timers.Timers[0].Current >> 16
 	list := unsafe.Pointer(&ev.List[0])
@@ -164,7 +164,7 @@ func sub_452510(a3 int32) {
 		}
 		si.State = si.Field32
 	}
-	if sub_452580((*uint32)(p)) == 0 {
+	if sub_452580((*soundInstance)(p)) == 0 {
 		sub_4523D0(p)
 	}
 }

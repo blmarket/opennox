@@ -72,7 +72,7 @@ func TestUnitUnFreeze(t *testing.T) {
 		// unfrozen of its own, for the frozen players of slaves.)
 		data := obj.u32(16)&2 != 0 && obj.u32(8) == 4 && (frozen.u32(0) == 0 || a2 != 0) &&
 			last != nil && lastUD[1440]&0x80 == 0
-		ret := ctest_nox_xxx_unitUnFreeze_4E7A60(obj.ptr(0), a2)
+		ret := ctest_nox_xxx_unitUnFreeze_4E7A60((*nox_object_t)(obj.ptr(0)), a2)
 		if data {
 			res = append(res, ret == int8(lastUD.addr(0)))
 		} else {

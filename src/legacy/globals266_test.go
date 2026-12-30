@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of monster movement, random walk, melee/area strike checks, cursor
@@ -91,10 +92,10 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 		switch k {
 		case 0:
 			ud1.set32(1304, math.Float32bits([]float32{0.0, 0.05, 0.079999998, 0.2}[r.IntN(4)]))
-			ret = ctest_sub_534440(u1.addr(0))
+			ret = ctest_sub_534440((*server.Object)(intPtr(u1.addr(0))))
 		case 1:
 			def1.set32(112, math.Float32bits(float32(r.IntN(100))*1.5))
-			ret = math.Float64bits(ctest_sub_534470(u1.addr(0)))
+			ret = math.Float64bits(ctest_sub_534470((*server.Object)(intPtr(u1.addr(0)))))
 		case 2:
 			u1.set16(124, uint16(int16([]int{-50, 0, 50, 230, 300}[r.IntN(5)])))
 			u1.set32(12, []uint32{0, 0x400}[r.IntN(2)])
@@ -123,12 +124,12 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 				rowCells.set32(44*j+4, tileVal)
 				rowCells.set32(44*j+24, tileVal)
 			}
-			ret = ctest_sub_545090(u1.addr(0))
+			ret = ctest_sub_545090((*server.Object)(intPtr(u1.addr(0))))
 		case 4:
 			hp1.set16(0, uint16(r.IntN(100)))
 			hp1.set16(4, []uint16{0, 10, 50, 100}[r.IntN(4)])
 			ud1.set32(1344, math.Float32bits([]float32{0.0, 0.25, 0.5, 1.0, 1.5}[r.IntN(5)]))
-			ret = ctest_nox_xxx_monsterCanResumeAttack_545520(u1.addr(0))
+			ret = ctest_nox_xxx_monsterCanResumeAttack_545520((*server.Object)(intPtr(u1.addr(0))))
 		case 5:
 			u1.set32(56, math.Float32bits(float32(r.IntN(100))))
 			u1.set32(60, math.Float32bits(float32(r.IntN(100))))
@@ -179,12 +180,12 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 		case 11:
 			u1.set32(56, math.Float32bits(float32(r.IntN(200)+10)))
 			u1.set32(60, math.Float32bits(float32(r.IntN(200)+10)))
-			v := ctest_sub_549E70(u1.addr(0))
+			v := ctest_sub_549E70((*server.Object)(intPtr(u1.addr(0))))
 			ret = []any{v, net.sent(), nl.take()}
 		case 12:
 			u1.set32(56, math.Float32bits(float32(r.IntN(200)+20)))
 			u1.set32(60, math.Float32bits(float32(r.IntN(200)+20)))
-			v := ctest_sub_54A250(u1.addr(0))
+			v := ctest_sub_54A250((*server.Object)(intPtr(u1.addr(0))))
 			ret = []any{v, net.sent(), nl.take()}
 		case 13:
 			pinfo1.set32(2284, uint32(r.IntN(500)))
@@ -192,14 +193,14 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			g2491592.set32(0, 0)
 			g2491596.set32(0, 55)
 			g2491596.set32(4, 66)
-			v := ctest_nox_xxx_findObjectAtCursor_54AF40(u1.ptr(0))
+			v := ctest_nox_xxx_findObjectAtCursor_54AF40((*nox_object_t)(u1.ptr(0)))
 			ret = []any{v == nil, g2491592.u32(0) == uint32(u1.addr(0)), g2491596.u32(0), g2491596.u32(4)}
 		case 14:
 			ret = ctest_nox_xxx_dieGameBall_54E620(u1.addr(0))
 		case 15:
 			pt1.set32(0, math.Float32bits(float32(r.IntN(100))))
 			pt1.set32(4, math.Float32bits(float32(r.IntN(100))))
-			ret = ctest_sub_54E810(u1.addr(0), pt1.ptr(0), pt2.addr(0))
+			ret = ctest_sub_54E810(u1.addr(0), (*float2)(pt1.ptr(0)), pt2.addr(0))
 		case 16:
 			pt1.set32(0, math.Float32bits(float32(r.IntN(100))))
 			pt1.set32(4, math.Float32bits(float32(r.IntN(100))))
@@ -222,7 +223,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			pt3.set32(4, 0)
 			a4 := int32(r.IntN(2))
 			a5 := int32(r.IntN(2))
-			v := ctest_sub_550280(pt1.addr(0), 0.0, 23.0, a4, a5, pt2.addr(0), pt3.addr(0))
+			v := ctest_sub_550280((*float2)(intPtr(pt1.addr(0))), 0.0, 23.0, a4, a5, (*float2)(intPtr(pt2.addr(0))), (*float2)(intPtr(pt3.addr(0))))
 			ret = []any{v, pt3.u32(0), pt3.u32(4)}
 		case 19:
 			pt1.set32(0, math.Float32bits(10.0))
@@ -234,7 +235,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			pt3.set32(4, 0)
 			a4 := int32(r.IntN(2))
 			a5 := int32(r.IntN(2))
-			v := ctest_sub_5502F0(pt1.ptr(0), 0.0, 23.0, a4, a5, pt2.ptr(0), pt3.ptr(0))
+			v := ctest_sub_5502F0((*float2)(pt1.ptr(0)), 0.0, 23.0, a4, a5, (*float2)(pt2.ptr(0)), (*float2)(pt3.ptr(0)))
 			ret = []any{v, pt3.u32(0), pt3.u32(4)}
 		case 20:
 			// sub_551780: segment intersection with horizontal line y = a4
@@ -254,7 +255,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 				a6 := int32(r.IntN(2))
 				pt1.set32(0, 0)
 				pt1.set32(4, 0)
-				v := ctest_sub_551780(f4a.ptr(0), a2, a3, a4, pt1.ptr(0), a6)
+				v := ctest_sub_551780((*float4)(f4a.ptr(0)), a2, a3, a4, (*float2)(pt1.ptr(0)), a6)
 				sub = append(sub, v, pt1.u32(0), pt1.u32(4))
 			}
 			ret = sub
@@ -276,7 +277,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 				a6 := int32(r.IntN(2))
 				pt1.set32(0, 0)
 				pt1.set32(4, 0)
-				v := ctest_sub_551870(f4a.ptr(0), a2, a3, a4, pt1.ptr(0), a6)
+				v := ctest_sub_551870((*float4)(f4a.ptr(0)), a2, a3, a4, (*float2)(pt1.ptr(0)), a6)
 				sub = append(sub, v, pt1.u32(0), pt1.u32(4))
 			}
 			ret = sub
@@ -287,7 +288,7 @@ func TestMonsterWalkStrikesCursorSegmentsProtectSign(t *testing.T) {
 			f4a.set32(12, math.Float32bits(40.0))
 			pt1.set32(0, math.Float32bits([]float32{5.0, 15.0, 35.0}[r.IntN(3)]))
 			pt1.set32(4, math.Float32bits([]float32{15.0, 25.0, 45.0}[r.IntN(3)]))
-			ret = ctest_sub_551A90(pt1.ptr(0), f4a.ptr(0))
+			ret = ctest_sub_551A90((*float2)(pt1.ptr(0)), (*float4)(f4a.ptr(0)))
 		case 23:
 			for i := 0; i < 13; i++ {
 				g2516376.set32(4*i, 0)

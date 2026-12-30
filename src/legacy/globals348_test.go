@@ -298,8 +298,8 @@ func TestSmallLegacyFiles348(t *testing.T) {
 	{
 		plr := s.Objs.NewObject(s.Types.ByID("TestPlayer348"))
 		item := s.Objs.NewObject(s.Types.ByID("TestPotion348"))
-		rec32("try_equip", uint32(g348PlayerTryEquip(plr.CObj(), item.CObj())))
-		rec32("try_dequip", uint32(g348PlayerTryDequip(plr.CObj(), item.CObj())))
+		rec32("try_equip", uint32(g348PlayerTryEquip((*nox_object_t)(plr.CObj()), (*nox_object_t)(item.CObj()))))
+		rec32("try_dequip", uint32(g348PlayerTryDequip((*nox_object_t)(plr.CObj()), (*nox_object_t)(item.CObj()))))
 	}
 
 	// --- 6. sub_4F3400 (CrownPickup) ---
@@ -355,7 +355,7 @@ func TestSmallLegacyFiles348(t *testing.T) {
 		putU32(tb, 8, uint32(object.ClassPickup))
 
 		// Without game flag 64
-		r0 := g348PickupTreasure(plr.CObj(), tr.CObj(), 0)
+		r0 := g348PickupTreasure(plr.CObj(), (*nox_object_t)(tr.CObj()), 0)
 		rec32("treasure_noflag", uint32(r0))
 
 		// With game flag 64
@@ -363,7 +363,7 @@ func TestSmallLegacyFiles348(t *testing.T) {
 		tr2 := s.Objs.NewObject(s.Types.ByID("TestTreasure348"))
 		tb2 := unsafe.Slice((*byte)(tr2.CObj()), 768)
 		putU32(tb2, 8, uint32(object.ClassPickup))
-		r1 := g348PickupTreasure(plr.CObj(), tr2.CObj(), 0)
+		r1 := g348PickupTreasure(plr.CObj(), (*nox_object_t)(tr2.CObj()), 0)
 		rec32("treasure_flag", uint32(r1), getU32(plBuf, 2152), getU32(plBuf, 2156))
 		noxflags.UnsetGame(64 | 8)
 	}
@@ -397,7 +397,7 @@ func TestSmallLegacyFiles348(t *testing.T) {
 		newUse[0] = 5
 		newUse[1] = 5
 
-		r := g348PickupAmmo(plr.CObj(), newAmmo.CObj(), 0, 0)
+		r := g348PickupAmmo(plr.CObj(), (*nox_object_t)(newAmmo.CObj()), 0, 0)
 		rec32("ammo_stack", uint32(r), uint32(invUse[0]), uint32(invUse[1]))
 	}
 

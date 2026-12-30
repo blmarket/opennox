@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,22 +13,22 @@ func ctest_sub_4E79B0(a1 int32) int32 {
 	return sub_4E79B0(a1)
 }
 
-func ctest_nox_xxx_isUnit_4E5B50(a1 unsafe.Pointer) int32 {
-	return nox_xxx_isUnit_4E5B50((*nox_object_t)(a1))
+func ctest_nox_xxx_isUnit_4E5B50(a1 *nox_object_t) int32 {
+	return nox_xxx_isUnit_4E5B50(a1)
 }
 
-func ctest_sub_4EF6F0(a1 int32) int32 {
+func ctest_sub_4EF6F0(a1 *server.Object) int32 {
 	return sub_4EF6F0(a1)
 }
 
-func ctest_nox_xxx_unitIsCrown_4E7BE0(a1 int32) int32 {
+func ctest_nox_xxx_unitIsCrown_4E7BE0(a1 *server.Object) int32 {
 	return nox_xxx_unitIsCrown_4E7BE0(a1)
 }
 
-func ctest_nox_xxx_unitIsGameball_4E7C30(a1 int32) int32 {
+func ctest_nox_xxx_unitIsGameball_4E7C30(a1 *server.Object) int32 {
 	return nox_xxx_unitIsGameball_4E7C30(a1)
 }
 
-func ctest_sub_4E5B80(a1 unsafe.Pointer) int32 {
-	return sub_4E5B80((*nox_object_t)(a1))
+func ctest_sub_4E5B80(a1 *nox_object_t) int32 {
+	return sub_4E5B80(a1)
 }

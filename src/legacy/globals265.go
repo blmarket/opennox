@@ -50,18 +50,17 @@ func nox_xxx_sendSummonStartFX_5236F0(a1 int16, a2 *float32, a3 int8, a4, a5 int
 	return nox_xxx_netSendPacket0_4E5420(255, unsafe.Pointer(&v9[0]), 12, 0, 1)
 }
 
-func sub_52BEB0(a1, a2, a3, a4 int32) int32 {
+func sub_52BEB0(a1 int32, a2 int32, a3 *nox_object_t, a4 int32) int32 {
 	p4 := unsafe.Pointer(uintptr(uint32(a4)))
 	v6 := float32(GetServer().S().Balance.Float("InversionRange"))
-	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p4).PosVec)), v6, cptr_nox_xxx_changeOwner_52BE40, (*nox_object_t)(unsafe.Pointer(uintptr(uint32(a3)))))
+	nox_xxx_getMissilesInCircle_518170((*float2)(unsafe.Pointer(&AsObjectP(p4).PosVec)), v6, cptr_nox_xxx_changeOwner_52BE40, a3)
 	v4 := nox_xxx_spellGetAud44_424800(int(a1), 0)
 	nox_xxx_aud_501960(int32(v4), (*nox_object_t)(p4), 0, 0)
 	return 1
 }
 
-func sub_52D060(a1, a2 int32) {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	door := (*server.DoorUpdateData)(AsObjectP(p1).UpdateData)
+func sub_52D060(a1 *server.Object, a2 int32) {
+	door := (*server.DoorUpdateData)(a1.UpdateData)
 	var v5 float4
 	v5.field_0 = float32(float64(23*door.GridX) - 34.0)
 	v5.field_4 = float32(float64(23*door.GridY) - 34.0)
@@ -85,31 +84,27 @@ func sub_52E610(a1 *int32, a2 int32) int32 {
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2487828)))
 }
 
-func nox_xxx_projAddVelocitySmth_533080(a1, a2 int32, a3 float32, a4 int32) int32 {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	obj1 := AsObjectP(p1)
+func nox_xxx_projAddVelocitySmth_533080(a1 *server.Object, a2 int32, a3 float32, a4 *types.Pointf) int32 {
+	obj1 := a1
 	p2 := unsafe.Pointer(uintptr(uint32(a2)))
 	obj2 := AsObjectP(p2)
-	p4 := unsafe.Pointer(uintptr(uint32(a4)))
 	v5 := float64(obj2.PosVec.X) - float64(obj1.PosVec.X)
 	v6 := float64(obj2.PosVec.Y) - float64(obj1.PosVec.Y)
 	v7 := math.Sqrt(v6*v6+v5*v5) / float64(a3)
-	(*types.Pointf)(p4).X = float32(v7*float64(obj2.VelVec.X) + float64(obj2.PosVec.X))
-	(*types.Pointf)(p4).Y = float32(v7*float64(obj2.VelVec.Y) + float64(obj2.PosVec.Y))
+	a4.X = float32(v7*float64(obj2.VelVec.X) + float64(obj2.PosVec.X))
+	a4.Y = float32(v7*float64(obj2.VelVec.Y) + float64(obj2.PosVec.Y))
 	return a2
 }
 
-func sub_534120(a1 int32, a2 *float2) int32 {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	dir := int(int16(AsObjectP(p1).Direction1))
+func sub_534120(a1 *server.Object, a2 *float2) int32 {
+	dir := int(int16(a1.Direction1))
 	val := float64(*memmap.PtrFloat32(0x587000, uintptr(194140+8*dir)))*float64(a2.field_4) +
 		float64(*memmap.PtrFloat32(0x587000, uintptr(194136+8*dir)))*float64(a2.field_0)
 	return bool2Cint(val > 0.89999998)
 }
 
-func nox_xxx_monsterIsMoveing_534320(a1 int32) int32 {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	return bool2Cint(float64(AsObjectP(p1).SpeedBase) >= 0.0099999998)
+func nox_xxx_monsterIsMoveing_534320(a1 *server.Object) int32 {
+	return bool2Cint(float64(a1.SpeedBase) >= 0.0099999998)
 }
 
 func nox_xxx_monsterCanAttackAtWill_534390(a1 *nox_object_t) int32 {
@@ -117,25 +112,22 @@ func nox_xxx_monsterCanAttackAtWill_534390(a1 *nox_object_t) int32 {
 	return bool2Cint(float64((*server.MonsterUpdateData)(AsObjectP(p1).UpdateData).Aggression) > 0.66000003)
 }
 
-func sub_5343C0(a1 int32) int32 {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	v1 := AsObjectP(p1).UpdateData
+func sub_5343C0(a1 *server.Object) int32 {
+	v1 := a1.UpdateData
 	val := float64((*server.MonsterUpdateData)(v1).Aggression)
 	return bool2Cint(val < 0.66000003 && val > 0.33000001)
 }
 
-func sub_534400(a1 int32) int32 {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
-	v1 := AsObjectP(p1).UpdateData
+func sub_534400(a1 *server.Object) int32 {
+	v1 := a1.UpdateData
 	val := float64((*server.MonsterUpdateData)(v1).Aggression)
 	return bool2Cint(val < 0.33000001 && val > 0.079999998)
 }
 
-func nox_xxx_mobCastRandomRecoil_541490(a1 int32, a2 *float32, a3 *float2) {
-	p1 := unsafe.Pointer(uintptr(uint32(a1)))
+func nox_xxx_mobCastRandomRecoil_541490(a1 *server.Object, a2 *float32, a3 *float2) {
 	p2 := unsafe.Pointer(a2)
 	obj2 := AsObjectP(p2)
-	v5 := float32(1.0 - float64((*server.MonsterUpdateData)(AsObjectP(p1).UpdateData).Field330))
+	v5 := float32(1.0 - float64((*server.MonsterUpdateData)(a1.UpdateData).Field330))
 	*a3 = *(*float2)(unsafe.Pointer(&obj2.PosVec))
 	v4 := float32(float64(v5) + 1.0)
 	v3 := float64(nox_common_randomFloat_416030(float32(v5), float32(v4)))
@@ -170,4 +162,3 @@ func sub_544B20(a1, a2 int32) {
 		}
 	}
 }
-

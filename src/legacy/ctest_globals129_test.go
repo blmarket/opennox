@@ -10,12 +10,12 @@ func ctestvar_dword_5d4594_1548700() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1548700), int(unsafe.Sizeof(dword_5d4594_1548700))
 }
 
-func ctest_nox_xxx_clientTrade_42E850(a1 unsafe.Pointer) {
-	nox_xxx_clientTrade_42E850((*nox_drawable)(a1))
+func ctest_nox_xxx_clientTrade_42E850(a1 *nox_drawable) {
+	nox_xxx_clientTrade_42E850(a1)
 }
 
-func ctest_nox_xxx_clientTalk_42E7B0(a1 unsafe.Pointer) {
-	nox_xxx_clientTalk_42E7B0((*nox_drawable)(a1))
+func ctest_nox_xxx_clientTalk_42E7B0(a1 *nox_drawable) {
+	nox_xxx_clientTalk_42E7B0(a1)
 }
 
 func ctest_nox_xxx_clientSendAbil_45DAF0(a1 int32) int32 {

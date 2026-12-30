@@ -113,10 +113,10 @@ func sub_4169C0() int32 {
 
 func sub_4168E0() *nox_allowed_user_t {
 	// The first of the allowed users (of the list at 371364).
-	return (*nox_allowed_user_t)(listNext(memmap.PtrOff(0x5D4594, 371364)))
+	return (*nox_allowed_user_t)(listNext((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 371364))))
 }
 
 func sub_416900() *nox_banned_user_t {
 	// The first of the banned users (of the list at 371500).
-	return (*nox_banned_user_t)(listNext(memmap.PtrOff(0x5D4594, 371500)))
+	return (*nox_banned_user_t)(listNext((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 371500))))
 }

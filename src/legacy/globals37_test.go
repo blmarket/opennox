@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -56,16 +57,16 @@ func TestNetReportWalls(t *testing.T) {
 			if r.IntN(2) == 0 {
 				a1 = 32
 			}
-			ret = ctest_nox_xxx_wallSendDestroyed_4DF0A0(wall.addr(0), a1)
+			ret = ctest_nox_xxx_wallSendDestroyed_4DF0A0((*server.Wall)(intPtr(wall.addr(0))), a1)
 		case 2:
 			pi := newCmem(t, 4800)
 			pi.set32(2060, []uint32{100, 101, r.Uint32()}[r.IntN(3)])
 			pi.set8(2064, uint8([]int{0, 1, 2, 3, 31}[r.IntN(5)]))
-			ret = ctest_nox_xxx_sendAllPlayerIDs_4DE270(pi.addr(0))
+			ret = ctest_nox_xxx_sendAllPlayerIDs_4DE270((*server.Player)(intPtr(pi.addr(0))))
 		case 3:
-			ret = ctest_sub_4DF120(wall.ptr(0))
+			ret = ctest_sub_4DF120((*server.Wall)(wall.ptr(0)))
 		default:
-			ret = ctest_sub_4DF180(wall.ptr(0))
+			ret = ctest_sub_4DF180((*server.Wall)(wall.ptr(0)))
 		}
 		res = append(res, ret, base.u32(0), net.sent(), net.seqs.clone())
 	}

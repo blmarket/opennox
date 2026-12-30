@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 func g334UpdateProjTrail(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_updateProjTrail_53AEC0(int32(uintptr(a1))))
@@ -17,7 +20,7 @@ func g334Sub53C240(a1, arg4 unsafe.Pointer) {
 func g334UpdateObelisk(a1 unsafe.Pointer) int32 {
 	return nox_xxx_updateObelisk_53C580(int32(uintptr(a1)))
 }
-func g334GetRechargeRate(a1 unsafe.Pointer) int32 {
-	return nox_xxx_getRechargeRate_53C940((*uint32)(a1))
+func g334GetRechargeRate(a1 *server.Object) int32 {
+	return nox_xxx_getRechargeRate_53C940(a1)
 }
 func g334Nullsub36Ptr() uint32 { return uint32(uintptr(cptr_nullsub_36)) }

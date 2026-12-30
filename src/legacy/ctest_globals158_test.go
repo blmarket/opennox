@@ -6,14 +6,14 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_xxx_guiBottleSlotProc_471B90(a1 int32, a2 int32) int32 {
+func ctest_nox_xxx_guiBottleSlotProc_471B90(a1 *bottleSlotWin158, a2 int32) int32 {
 	return nox_xxx_guiBottleSlotProc_471B90(a1, a2)
 }
 
-func ctest_sub_4AB340(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
+func ctest_sub_4AB340(a1 *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	return sub_4AB340(a1, a2, a3, a4)
 }
 
-func ctest_sub_46AB20(a1 unsafe.Pointer, a2 int32, a3 int32) int32 {
-	return sub_46AB20((*uint32)(a1), a2, a3)
+func ctest_sub_46AB20(a1 *nox_window, a2 int32, a3 int32) int32 {
+	return sub_46AB20(a1, a2, a3)
 }

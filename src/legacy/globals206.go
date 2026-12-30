@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
 
@@ -48,7 +49,7 @@ func sub_452810(a1 int32, a2 int8) *int32 {
 	// its timers (at 16, raw, of 0x4000).
 	var v2 *int32
 	if dword_5d4594_1045428 != 0 {
-		v3 := sub_487810(int32(dword_5d4594_1045428), 1)
+		v3 := sub_487810((*nox_audio_channel_t)(intPtr(int32(dword_5d4594_1045428))), 1)
 		v2 = v3
 		if v3 != nil {
 			v := (*nox_audio_voice_t)(unsafe.Pointer(v3))
@@ -63,7 +64,7 @@ func sub_452810(a1 int32, a2 int8) *int32 {
 			} else {
 				v.field_128 = 0
 			}
-			sub_486320(unsafe.Pointer(&v.field_16), 0x4000)
+			sub_486320((*interp.Timer)(unsafe.Pointer(&v.field_16)), 0x4000)
 		}
 	}
 	return v2
@@ -100,7 +101,7 @@ func sub_4BD720(a1 *nox_audio_channel_t) *nox_audio_voice_t {
 	v := nativeAlloc[nox_audio_voice_t]()
 	sub_425770(unsafe.Pointer(v))
 	sub_4BDC00(int32(uintptr(unsafe.Pointer(&v.field_120))))
-	sub_4864A0(unsafe.Pointer(&v.field_176))
+	sub_4864A0((*interp.TimerGroup)(unsafe.Pointer(&v.field_176)))
 	sub_4BD7C0(v)
 	v.field_132 = a1
 	v.field_172 = a1.field_256
@@ -123,7 +124,7 @@ func sub_4BDB40(a2 int32) int32 {
 	if v.field_288 == nil {
 		return -2147024896
 	}
-	sub_486520(unsafe.Pointer(&v.field_16))
+	sub_486520((*interp.TimerGroup)(unsafe.Pointer(&v.field_16)))
 	sub_4BD840(v)
 	result := int32(ccall.CallIntInt((*audioVoiceVtable)(v.field_172).Start, int(a2)))
 	if result == 0 {

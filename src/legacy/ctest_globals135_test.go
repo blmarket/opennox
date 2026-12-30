@@ -22,7 +22,7 @@ func ctest_nox_xxx_initTime_435570() int64 {
 	return nox_xxx_initTime_435570()
 }
 
-func ctest_sub_452690(a1 int32, a2 int64, a3 int32) int64 {
+func ctest_sub_452690(a1 *soundInstance, a2 int64, a3 int32) int64 {
 	return sub_452690(a1, a2, a3)
 }
 

@@ -92,18 +92,18 @@ func TestArrowTailsWaypointsPowder(t *testing.T) {
 			// The end of the tail: of the frame, before or after it (of the wraps too).
 			dr.set32(356, frame+[]uint32{0, 1, 2, 9, 10, 11, 50, 1000, 0x02000000, 0x04000000, 0xFFFFFFFF, 0x80000000, rnd.Uint32()}[rnd.IntN(13)])
 			if rnd.IntN(2) == 0 {
-				ret = ctest_nox_thing_arrow_tail_link_draw(vp.ptr(0), dr.ptr(0))
+				ret = ctest_nox_thing_arrow_tail_link_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 			} else {
-				ret = ctest_nox_thing_weak_arrow_tail_link_draw(vp.ptr(0), dr.ptr(0))
+				ret = ctest_nox_thing_weak_arrow_tail_link_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 			}
 		case 2:
 			// The table (of small words of the sign, or random ones).
 			for i := 0; i < len(table); i += 4 {
 				table.set32(i, []uint32{uint32(int32(rnd.IntN(33)) - 16), uint32(int32(rnd.IntN(4001)) - 2000), rnd.Uint32()}[rnd.IntN(3)])
 			}
-			ret = ctest_nox_thing_player_waypoint_draw(int32(vp.addr(0)), dr.ptr(0))
+			ret = ctest_nox_thing_player_waypoint_draw(int32(vp.addr(0)), (*nox_drawable)(dr.ptr(0)))
 		default:
-			ret = ctest_nox_thing_black_powder_draw(vp.ptr(0), dr.ptr(0))
+			ret = ctest_nox_thing_black_powder_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		}
 		res = append(res, ret, append([]any(nil), calls...), r.data.Color2(), r.data.IsAlphaEnabled(), r.data.Alpha())
 	}

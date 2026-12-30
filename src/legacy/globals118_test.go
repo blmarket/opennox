@@ -50,7 +50,7 @@ func TestItemMaterial7(t *testing.T) {
 		data.set32(4, []uint32{0, uint32(descs[1].addr(0)), uint32(descs[0].addr(0)), uint32(descs[2].addr(0)), 0x1234}[r.IntN(5)])
 		a1.setPtr(692, data)
 		mems := testMems{descs[0], descs[1], descs[2]}
-		res = append(res, ctest_sub_4133D0(a1.ptr(0)), mems.ref(desc.u32(0)))
+		res = append(res, ctest_sub_4133D0((*nox_object_t)(a1.ptr(0))), mems.ref(desc.u32(0)))
 	}
 	require.Equal(t, "55b8a7fa879806710530169a500be713ef0a3fca", hashResults(res...))
 }

@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -64,7 +65,7 @@ func TestEnchantsDisengageSounds(t *testing.T) {
 		var ret any
 		switch r.IntN(8) {
 		case 0, 1:
-			ret = ctest_nox_xxx_enchantItemTestInventory_4DFBB0(p2, flag)
+			ret = ctest_nox_xxx_enchantItemTestInventory_4DFBB0((*server.Object)(intPtr(p2)), flag)
 		case 2:
 			ctest_sub_4DFB80(0, a2.addr(0))
 		case 3:

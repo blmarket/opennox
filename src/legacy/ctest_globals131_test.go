@@ -22,11 +22,11 @@ func ctest_sub_44D090(a1 int32) int32 {
 	return sub_44D090(a1)
 }
 
-func ctest_sub_46AEE0(a1 int32, a2 int32) int32 {
+func ctest_sub_46AEE0(a1 *nox_window, a2 int32) int32 {
 	return sub_46AEE0(a1, a2)
 }
 
-func ctest_sub_46DC00(a1 int32, a2 uint8, a3 int32) int32 {
+func ctest_sub_46DC00(a1 *nox_window, a2 uint8, a3 int32) int32 {
 	return sub_46DC00(a1, a2, a3)
 }
 

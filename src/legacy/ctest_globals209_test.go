@@ -14,6 +14,6 @@ func ctest_nox_xxx_clientRemoveRayEffect_49C450(a1 int32) {
 	nox_xxx_clientRemoveRayEffect_49C450(a1)
 }
 
-func ctest_nox_xxx_drawShinySpot_4C4F40(a1 unsafe.Pointer, a2 unsafe.Pointer) int16 {
-	return nox_xxx_drawShinySpot_4C4F40((*nox_draw_viewport_t)(a1), (*nox_drawable)(a2))
+func ctest_nox_xxx_drawShinySpot_4C4F40(a1 *nox_draw_viewport_t, a2 *nox_drawable) int16 {
+	return nox_xxx_drawShinySpot_4C4F40(a1, a2)
 }

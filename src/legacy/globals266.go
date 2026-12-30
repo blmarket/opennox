@@ -4,6 +4,7 @@ import (
 	"math"
 	"unsafe"
 
+	"github.com/opennox/libs/types"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/server"
 )
@@ -15,15 +16,13 @@ func bool2Cint(v bool) int32 {
 	return 0
 }
 
-func sub_534440(a1 int32) int32 {
-	p1 := intPtr(a1)
-	v1 := AsObjectP(p1).UpdateData
+func sub_534440(a1 *server.Object) int32 {
+	v1 := a1.UpdateData
 	return bool2Cint(asMonsterUpdate(v1).Aggression < float32(0.079999998))
 }
 
-func sub_534470(a1 int32) float64 {
-	p1 := intPtr(a1)
-	v1 := AsObjectP(p1).UpdateData
+func sub_534470(a1 *server.Object) float64 {
+	v1 := a1.UpdateData
 	def := unsafe.Pointer(asMonsterUpdate(v1).MonsterDef)
 	return float64(asMonsterDef(def).MeleeAttackRange112)
 }
@@ -32,7 +31,7 @@ func nox_xxx_mobActionRandomWalk_545020(a1 int32) int8 {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
 	v1 := obj1.UpdateData
-	v2 := int16(sub_545090(a1))
+	v2 := int16(sub_545090((*server.Object)(intPtr(a1))))
 	obj1.Direction1 = server.Dir16(v2)
 	obj1.Direction2 = server.Dir16(v2)
 	v3 := uint32(asMonsterUpdate(v1).StatusFlags)
@@ -49,9 +48,8 @@ func nox_xxx_mobActionRandomWalk_545020(a1 int32) int8 {
 	return nox_xxx_monsterMoveAudio_534030(a1)
 }
 
-func sub_545090(a1 int32) int32 {
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+func sub_545090(a1 *server.Object) int32 {
+	obj1 := a1
 	v1 := int32(obj1.Direction1) + int32(nox_common_randomInt_415FA0(-20, 20))
 	if v1 < 0 {
 		v1 += int32((uint32(255-v1) >> 8) << 8)
@@ -75,9 +73,8 @@ func sub_545090(a1 int32) int32 {
 	return int32(v1)
 }
 
-func nox_xxx_monsterCanResumeAttack_545520(a1 int32) int32 {
-	p1 := intPtr(a1)
-	obj1 := AsObjectP(p1)
+func nox_xxx_monsterCanResumeAttack_545520(a1 *server.Object) int32 {
+	obj1 := a1
 	v1 := obj1.HealthData
 	var v2 float64
 	if maxHP := v1.Max; maxHP != 0 {
@@ -146,7 +143,7 @@ func nox_xxx_strikeMechGolem_549960(p1 unsafe.Pointer) int32 {
 func sub_549E00(a1 int32) int32 {
 	p1 := intPtr(a1)
 	pos := unsafe.Pointer(&AsObjectP(p1).PosVec)
-	nox_xxx_mapPushUnitsAround_52E040(pos, 150.0, 10.0, 150.0, (*nox_object_t)(p1), 0, 0)
+	nox_xxx_mapPushUnitsAround_52E040((*types.Pointf)(pos), 150.0, 10.0, 150.0, (*nox_object_t)(p1), 0, 0)
 	nox_xxx_mapDamageUnitsAround_4E25B0((*float32)(pos), 150.0, 10.0, 148, 7, (*nox_object_t)(p1), nil)
 	nox_xxx_netSparkExplosionFx_5231B0((*float32)(pos), int8(255-256))
 	nox_xxx_aud_501960(42, (*nox_object_t)(p1), 0, 0)
@@ -154,15 +151,13 @@ func sub_549E00(a1 int32) int32 {
 	return 1
 }
 
-func sub_549E70(a1 int32) int32 {
-	p1 := intPtr(a1)
-	nox_xxx_netSendPointFx_522FF0(int8(129-256), (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+func sub_549E70(a1 *server.Object) int32 {
+	nox_xxx_netSendPointFx_522FF0(int8(129-256), (*float2)(unsafe.Pointer(&a1.PosVec)))
 	return 1
 }
 
-func sub_54A250(a1 int32) int32 {
-	p1 := intPtr(a1)
-	nox_xxx_netSendPointFx_522FF0(int8(129-256), (*float2)(unsafe.Pointer(&AsObjectP(p1).PosVec)))
+func sub_54A250(a1 *server.Object) int32 {
+	nox_xxx_netSendPointFx_522FF0(int8(129-256), (*float2)(unsafe.Pointer(&a1.PosVec)))
 	return 1
 }
 
@@ -225,10 +220,10 @@ func sub_54FBF0(a3 int32) int32 {
 	return int32(int32(*memmap.PtrUint32(0x5D4594, 2491764)))
 }
 
-func sub_550280(a1 int32, a2, a3 float32, a4, a5, a6, a7 int32) int32 {
-	p1 := (*float2)(intPtr(a1))
-	p6 := (*float2)(intPtr(a6))
-	p7f := (*float2)(intPtr(a7))
+func sub_550280(a1 *float2, a2, a3 float32, a4 int32, a5 int32, a6 *float2, a7 *float2) int32 {
+	p1 := a1
+	p6 := a6
+	p7f := a7
 	v7 := (float64(p6.field_0) - float64(p1.field_0) + float64(p6.field_4) - float64(p1.field_4)) * 0.70709997 * 0.70709997
 	if v7 < float64(a2) {
 		if a4 == 0 {

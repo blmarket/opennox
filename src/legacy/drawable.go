@@ -170,7 +170,7 @@ func Set_nox_client_spriteUnderCursorXxx_1096644(dr *client.Drawable) {
 	nox_client_spriteUnderCursorXxx_1096644 = dr.C()
 }
 func Sub_495B50(fx *client.DrawableFX) {
-	sub_495B50(fx.C())
+	sub_495B50((*effectNode169)(fx.C()))
 }
 func Sub_4523D0(p unsafe.Pointer) {
 	sub_4523D0(p)

@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -18,11 +21,11 @@ func ctest_nox_xxx_mapGenRandFunc2_526B00(a1 int32, a2 int32) int32 {
 	return nox_xxx_mapGenRandFunc2_526B00(a1, a2)
 }
 
-func ctest_sub_5365B0(a1 unsafe.Pointer, a2 int32) int32 {
+func ctest_sub_5365B0(a1 unsafe.Pointer, a2 *server.TriggerUpdateData) int32 {
 	return sub_5365B0((*int8)(a1), a2)
 }
 
-func ctest_nox_xxx_collideDamageLoad_536E10(a1 unsafe.Pointer, a2 int32) int32 {
+func ctest_nox_xxx_collideDamageLoad_536E10(a1 unsafe.Pointer, a2 *collideDamage145) int32 {
 	return nox_xxx_collideDamageLoad_536E10((*int8)(a1), a2)
 }
 

@@ -64,7 +64,7 @@ func TestMonsterActionsAttacksWaits(t *testing.T) {
 			obj.set32(8, obj.u32(8)|2)
 			ctest_nox_xxx_monsterPopAttackActions_5471B0(obj.addr(0))
 		case 1:
-			ret = mems.ref(uint32(uintptr(ctest_sub_531C10(obj.addr(0), a2.addr(0)))))
+			ret = mems.ref(uint32(uintptr(ctest_sub_531C10((*nox_object_t)(intPtr(obj.addr(0))), a2.addr(0)))))
 		case 2:
 			ret = ctest_sub_545DA0(obj.addr(0))
 		default:
@@ -72,7 +72,7 @@ func TestMonsterActionsAttacksWaits(t *testing.T) {
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ctest_sub_516090(p, []uint32{0, 1, 30, low()}[r.IntN(4)])
+			ctest_sub_516090((*nox_object_t)(p), []uint32{0, 1, 30, low()}[r.IntN(4)])
 		}
 		// (The stack, of the refs of its objects, and the fields of the monster.)
 		var words []any

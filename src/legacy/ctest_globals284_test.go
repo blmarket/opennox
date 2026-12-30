@@ -3,8 +3,10 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -56,7 +58,7 @@ func ctest_nox_xxx_gui_43E1A0(a1 int32) unsafe.Pointer {
 func ctest_sub_43EDB0(a1 unsafe.Pointer) {
 	sub_43EDB0(HSAMPLE(a1))
 }
-func ctest_sub_43EE00(a1 unsafe.Pointer) int32 {
+func ctest_sub_43EE00(a1 *AudioSample) int32 {
 	return sub_43EE00(a1)
 }
 func ctest_sub_4417E0(a1 unsafe.Pointer, a2 *int8) {
@@ -82,9 +84,9 @@ func ctest_nox_xxx_motd_4467F0() {
 }
 
 // server__network__sdecode.c wrapper
-func ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data unsafe.Pointer, dsz int32, v8p, unitp, v10p unsafe.Pointer) int32 {
+func ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data unsafe.Pointer, dsz int32, v8p *nox_playerInfo, unitp *nox_object_t, v10p *server.PlayerUpdateData) int32 {
 	return nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(
-		a1, (*uint8)(data), dsz, (*nox_playerInfo)(v8p), (*nox_object_t)(unitp), v10p,
+		a1, (*uint8)(data), dsz, v8p, unitp, v10p,
 	)
 }
 
@@ -92,14 +94,14 @@ func ctest_nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 int32, data 
 func ctest_nox_xxx_bookShowMB_45AD70(a1 int32) {
 	nox_xxx_bookShowMB_45AD70(a1)
 }
-func ctest_nox_xxx_bookDrawList_45BD40(a1 int32) int32 {
+func ctest_nox_xxx_bookDrawList_45BD40(a1 *nox_window) int32 {
 	return nox_xxx_bookDrawList_45BD40(a1)
 }
 func ctest_nox_xxx_book_45CF00(a1 unsafe.Pointer) int32 {
 	return nox_xxx_book_45CF00((*uint32)(a1))
 }
-func ctest_nox_xxx_bookDrawFn_45C7D0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_bookDrawFn_45C7D0((*uint32)(a1))
+func ctest_nox_xxx_bookDrawFn_45C7D0(a1 *nox_window) int32 {
+	return nox_xxx_bookDrawFn_45C7D0(a1)
 }
 func ctest_sub_45D870() {
 	sub_45D870()
@@ -109,20 +111,20 @@ func ctest_sub_45D870() {
 func ctest_nox_xxx_drawLightningStep_4BB070(a1, a2 int32) int32 {
 	return nox_xxx_drawLightningStep_4BB070(a1, a2)
 }
-func ctest_nox_xxx_lightningProc2_4BAE60(a1, a2 unsafe.Pointer, a3 int32, a4 unsafe.Pointer, a5, a6, a7 int32) int32 {
-	return nox_xxx_lightningProc2_4BAE60((*int2)(a1), (*int2)(a2), a3, (*int16)(a4), a5, a6, a7)
+func ctest_nox_xxx_lightningProc2_4BAE60(a1 *int2, a2 *int2, a3 int32, a4 *int2, a5, a6, a7 int32) int32 {
+	return nox_xxx_lightningProc2_4BAE60(a1, a2, a3, a4, a5, a6, a7)
 }
-func ctest_nox_thing_lightning_draw(a1, dr unsafe.Pointer) int32 {
-	return nox_thing_lightning_draw((*int32)(a1), (*nox_drawable)(dr))
+func ctest_nox_thing_lightning_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	return nox_thing_lightning_draw(a1, dr)
 }
-func ctest_nox_thing_chain_lightning_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return nox_thing_chain_lightning_bolt_draw((*int32)(a1), (*nox_drawable)(dr))
+func ctest_nox_thing_chain_lightning_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	return nox_thing_chain_lightning_bolt_draw(a1, dr)
 }
-func ctest_nox_thing_energy_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return nox_thing_energy_bolt_draw((*int32)(a1), (*nox_drawable)(dr))
+func ctest_nox_thing_energy_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	return nox_thing_energy_bolt_draw(a1, dr)
 }
-func ctest_nox_thing_green_bolt_draw(a1, dr unsafe.Pointer) int32 {
-	return nox_thing_green_bolt_draw((*int32)(a1), (*nox_drawable)(dr))
+func ctest_nox_thing_green_bolt_draw(a1 *noxrender.Viewport, dr *nox_drawable) int32 {
+	return nox_thing_green_bolt_draw(a1, dr)
 }
 
 // Helpers
@@ -150,7 +152,7 @@ func ctest284SetDword826028(v uint32)      { dword_5d4594_826028 = v }
 func ctest284GetDword826032() uint32       { return dword_5d4594_826032 }
 func ctest284SetDword826032(v uint32)      { dword_5d4594_826032 = v }
 func ctest284GetQuitMenu() unsafe.Pointer  { return unsafe.Pointer(nox_wnd_quitMenu_825760) }
-func ctest284SetQuitMenu(p unsafe.Pointer) { nox_wnd_quitMenu_825760 = (*nox_window)(p) }
+func ctest284SetQuitMenu(p *nox_window)    { nox_wnd_quitMenu_825760 = p }
 func ctest284GetWinSize() (int32, int32)   { return nox_win_width, nox_win_height }
 func ctest284SetWinSize(w, h int32)        { nox_win_width = w; nox_win_height = h }
 func ctest284SetColors(w, b uint32)        { nox_color_white_2523948 = w; nox_color_black_2650656 = b }

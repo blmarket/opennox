@@ -60,7 +60,7 @@ func sub_5068E0(a1 int32, a2 int32, a3 *uint16) int8 {
 		return int8(v3)
 	}
 	if !nox_xxx_CheckGameplayFlags_417DA0(4) || func() bool {
-		v3 = nox_xxx_servCompareTeams_419150(int32(uintptr(unsafe.Pointer(&p2.TeamVal))), int32(uintptr(unsafe.Pointer(&v5.PlayerUnit.TeamVal))))
+		v3 = nox_xxx_servCompareTeams_419150(&p2.TeamVal, &v5.PlayerUnit.TeamVal)
 		return v3 != 0
 	}() {
 		v7 := (*nox_vote_t)(unsafe.Pointer(uintptr(dword_5d4594_1599656)))
@@ -145,8 +145,8 @@ func sub_507100(a1 *nox_vote_t) {
 	sub_5067B0(a1)
 }
 
-func sub_509120(a1 *uint32, a2 int32, a3 *int8) {
-	obj := AsObjectP(unsafe.Pointer(a1))
+func sub_509120(a1 *server.Object, a2 int32, a3 *int8) {
+	obj := a1
 	name, index := obj.ScriptHandler(int(a2), nox_common_gameFlags_check_40A5C0(6291456))
 	if name != nil {
 		alloc.StrCopyZeroP(name[:], (*byte)(unsafe.Pointer(a3)))
@@ -204,4 +204,3 @@ func sub_5096F0() int32 {
 	}
 	return sub_40A1F0(0)
 }
-

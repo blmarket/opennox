@@ -130,10 +130,10 @@ func TestSmallLegacyFiles340(t *testing.T) {
 
 		// Wizard class (1) -> calls sub_4E5F40
 		plBuf[2251] = 1
-		g340PlayerRemoveSpawnedStuff(plr.CObj())
+		g340PlayerRemoveSpawnedStuff((*nox_object_t)(plr.CObj()))
 		// Conjurer class (2) -> calls sub_4E5FC0
 		plBuf[2251] = 2
-		g340PlayerRemoveSpawnedStuff(plr.CObj())
+		g340PlayerRemoveSpawnedStuff((*nox_object_t)(plr.CObj()))
 		rec32("rmSpawn", memmap.Uint32(0x5D4594, 1565600))
 	}
 
@@ -150,7 +150,7 @@ func TestSmallLegacyFiles340(t *testing.T) {
 		putU32(uBuf, 16, 0x40) // observer flag bit 0x40
 		putU32(uBuf, 748, uint32(uintptr(unsafe.Pointer(&uUD[0]))))
 		putU32(uUD, 276, uint32(uintptr(pl.C())))
-		g340PlayerLeaveObserver(pl.C())
+		g340PlayerLeaveObserver((*nox_playerInfo)(pl.C()))
 		rec32("leaveObs", getU32(uBuf, 16))
 	}
 
@@ -169,7 +169,7 @@ func TestSmallLegacyFiles340(t *testing.T) {
 		defer freePos()
 		putF32(posBuf, 0, 500.0)
 		putF32(posBuf, 4, 500.0)
-		g340SpawnSomeBarrel(brl.CObj(), unsafe.Pointer(&posBuf[0]))
+		g340SpawnSomeBarrel((*nox_object_t)(brl.CObj()), (*float2)(unsafe.Pointer(&posBuf[0])))
 		rec32("barrel", 1)
 	}
 

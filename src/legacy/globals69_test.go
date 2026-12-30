@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/opennox/opennox/v1/common/ntype"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that find the names of actions and the kinds of spells (in tables),
@@ -121,7 +122,7 @@ func TestActionsLinksPingsNames(t *testing.T) {
 				if r.IntN(8) != 0 {
 					a2 = drs[r.IntN(len(drs))].ptr(0)
 				}
-				ctest_sub_495FC0(a1, a2)
+				ctest_sub_495FC0(a1, (*nox_drawable)(a2))
 			}
 			all := append(append(testMems{}, effs...), drs...)
 			var links []any
@@ -187,7 +188,7 @@ func TestActionsLinksPingsNames(t *testing.T) {
 				m.setPtr(8, mh)
 				mems = append(mems, m)
 			}
-			ctest_sub_425B60(team.ptr(0), int32(r.IntN(4)))
+			ctest_sub_425B60((*nox_player_team_t)(team.ptr(0)), int32(r.IntN(4)))
 			ret = []any{true}
 			// (The team removed of its list, and freed, or not.)
 			removed := parent.u32(0) == uint32(parent.addr(0))
@@ -246,7 +247,7 @@ func TestActionsLinksPingsNames(t *testing.T) {
 				if r.IntN(8) != 0 {
 					p = o.addr(0)
 				}
-				ret = ctest_sub_51A500(p)
+				ret = ctest_sub_51A500((*server.Object)(intPtr(p)))
 			}
 		}
 		res = append(res, ret, vals[1].clone(), vals[2].clone(), vals[3].clone())

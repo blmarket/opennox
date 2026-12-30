@@ -2,7 +2,6 @@ package legacy
 
 import (
 	"testing"
-	"unsafe"
 
 	"github.com/stretchr/testify/require"
 
@@ -55,7 +54,7 @@ func TestDurSpellFreeSubs(t *testing.T) {
 		if r.IntN(4) != 0 {
 			a1.Field72 = int32(o.addr(0))
 		}
-		ret := ctest_sub_530100(unsafe.Pointer(a1))
+		ret := ctest_sub_530100(a1)
 		// (The frees of the subs, of the order of the next news.)
 		ids := map[*server.DurSpell]int{}
 		for i, d := range all {

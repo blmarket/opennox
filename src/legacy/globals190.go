@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the objects of the script names, and the arguments of the actions of the monsters,
@@ -29,13 +30,13 @@ func nox_xxx_getObjectByScrName_4DA4F0(a1 *int8) *nox_object_t {
 	return nil
 }
 
-func sub_52BAF0(a1 int32) int32 {
+func sub_52BAF0(a1 *server.Object) int32 {
 	// Resolves the arguments (of 8 bytes, at 4 of the actions of 24 bytes at 552) of the actions
 	// of the stack of the monster (of its data at 748), up to its top at 544 (signed, of none of a
 	// negative one): of their kinds of the table of the actions at 255604 of 0x587000 (of 16
 	// bytes: their counts and kinds), the script ids of the objects (1) to the objects, and the
 	// indexes of the waypoints (2) to the waypoints, or none. Its result is the data.
-	ud := AsObjectP(intPtr(a1)).UpdateData
+	ud := a1.UpdateData
 	words := unsafe.Slice((*uint32)(ud), 1<<12)
 	for i := 0; i <= int(int8(uint8(asMonsterUpdate(ud).AIStackInd))); i++ {
 		actOff := 138 + 6*i // (552 + 24*i) / 4

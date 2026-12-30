@@ -3,6 +3,8 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -43,7 +45,7 @@ func TestSub56FCB0(t *testing.T) {
 }
 
 func TestNetCode(t *testing.T) {
-	require.Equal(t, uint32(0), ctest_nox_xxx_netGetUnitCodeCli_578B00(0))
+	require.Equal(t, uint32(0), ctest_nox_xxx_netGetUnitCodeCli_578B00(nil))
 	d := newCmem(t, ctestDrawableSize)
 	for _, c := range []struct{ code, flags, exp uint32 }{
 		{0, 0, 0}, {0x1234, 0, 0x1234}, {0x7FFF, 0, 0x7FFF}, {0x8000, 0, 0}, {0xFFFFFFFF, 0x20400000, 0},
@@ -51,7 +53,7 @@ func TestNetCode(t *testing.T) {
 	} {
 		d.set32(128, c.code)
 		d.set32(112, c.flags)
-		require.Equal(t, c.exp, ctest_nox_xxx_netGetUnitCodeCli_578B00(d.addr(0)), "%x %x", c.code, c.flags)
+		require.Equal(t, c.exp, ctest_nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(intPtr(d.addr(0)))), "%x %x", c.code, c.flags)
 	}
 	for _, v := range []int16{0, 1, 0x7FFF, -1, -0x8000, -2} {
 		require.Equal(t, int32(v)&0x7FFF, ctest_nox_xxx_netClearHighBit_578B30(v))
@@ -65,11 +67,11 @@ func TestNextLinks(t *testing.T) {
 	m := newCmem(t, 488)
 	m.set32(484, 0x1234)
 	m.set32(88, 0x5678)
-	require.Equal(t, int32(0), ctest_nox_xxx_waypointNext_579870(0))
-	require.Equal(t, int32(0), ctest_sub_5798A0(0))
+	require.Equal(t, int32(0), ctest_nox_xxx_waypointNext_579870(nil))
+	require.Equal(t, int32(0), ctest_sub_5798A0(nil))
 	require.Equal(t, int32(0), ctest_nox_server_getNextMapGroup_57C090(0))
-	require.Equal(t, int32(0x1234), ctest_nox_xxx_waypointNext_579870(m.addr(0)))
-	require.Equal(t, int32(0x1234), ctest_sub_5798A0(m.addr(0)))
+	require.Equal(t, int32(0x1234), ctest_nox_xxx_waypointNext_579870((*server.Waypoint)(intPtr(m.addr(0)))))
+	require.Equal(t, int32(0x1234), ctest_sub_5798A0((*server.Waypoint)(intPtr(m.addr(0)))))
 	require.Equal(t, int32(0x5678), ctest_nox_server_getNextMapGroup_57C090(m.addr(0)))
 }
 
@@ -77,7 +79,7 @@ func TestSub579EE0(t *testing.T) {
 	m := newCmem(t, 480)
 	m.set8(477, 0x5A)
 	for a2 := 0; a2 < 256; a2++ {
-		require.Equal(t, int32(bool2int(uint8(a2)&0x5A != 0)), ctest_sub_579EE0(m.ptr(0), uint8(a2)))
+		require.Equal(t, int32(bool2int(uint8(a2)&0x5A != 0)), ctest_sub_579EE0((*nox_waypoint_t)(m.ptr(0)), uint8(a2)))
 	}
 }
 
@@ -115,7 +117,7 @@ func TestCliGenerateAlias(t *testing.T) {
 		case 3:
 			a2 |= 0x10000
 		}
-		res = append(res, ctest_nox_xxx_cliGenerateAlias_57B9A0(m.addr(0), a2, int32(r.IntN(4)), uint32(r.IntN(3)*1000)))
+		res = append(res, ctest_nox_xxx_cliGenerateAlias_57B9A0((*aliasEntGame52)(intPtr(m.addr(0))), a2, int32(r.IntN(4)), uint32(r.IntN(3)*1000)))
 	}
 	require.Equal(t, "acb6292447d308b488407174effd5bf019380653", hashResults(res))
 
@@ -124,8 +126,8 @@ func TestCliGenerateAlias(t *testing.T) {
 		m.set32(8*i, 0xFFFFFFFF)
 		m.set32(8*i+4, 100)
 	}
-	require.Equal(t, int8(-1), ctest_nox_xxx_cliGenerateAlias_57B9A0(m.addr(0), 7, 0, 50))
-	require.Equal(t, int8(-1), ctest_nox_xxx_cliGenerateAlias_57B9A0(m.addr(0), 0xFF, 0, 50))
+	require.Equal(t, int8(-1), ctest_nox_xxx_cliGenerateAlias_57B9A0((*aliasEntGame52)(intPtr(m.addr(0))), 7, 0, 50))
+	require.Equal(t, int8(-1), ctest_nox_xxx_cliGenerateAlias_57B9A0((*aliasEntGame52)(intPtr(m.addr(0))), 0xFF, 0, 50))
 }
 
 func TestSub57BA10(t *testing.T) {

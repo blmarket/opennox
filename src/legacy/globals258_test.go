@@ -226,7 +226,7 @@ func TestMaterialDrawsOfWeaponsItemsAndColors(t *testing.T) {
 			if rnd.IntN(6) != 0 {
 				ident.setPtr(0, drs[rnd.IntN(len(drs))])
 			}
-			ret = ctest_sub_466F50(win.ptr(0), data.ptr(0))
+			ret = ctest_sub_466F50((*nox_window)(win.ptr(0)), data.ptr(0))
 		case 2:
 			// The draws of the items of the windows of the armors: of the drawable of the type of
 			// the lists of the inventory (the first one, if any), of the classes of the clothes of
@@ -289,7 +289,7 @@ func TestMaterialDrawsOfWeaponsItemsAndColors(t *testing.T) {
 			for off := 0; off < len(images); off += 4 {
 				images.set32(off, handles[rnd.IntN(len(handles))])
 			}
-			ret = ctest_sub_4A6DC0(win.ptr(0), int32(rnd.Uint32()))
+			ret = ctest_sub_4A6DC0((*nox_window)(win.ptr(0)), int32(rnd.Uint32()))
 		}
 		res = append(res, ret, append([]any(nil), calls...), *r.data)
 	}

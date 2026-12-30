@@ -26,11 +26,11 @@ func ctest_sub_4521F0() int32 {
 	return sub_4521F0()
 }
 
-func ctest_sub_452120(a1 int32) unsafe.Pointer {
+func ctest_sub_452120(a1 *soundInstance) unsafe.Pointer {
 	return unsafe.Pointer(sub_452120(a1))
 }
 
-func ctest_sub_451BE0(a1 int32) int32 {
+func ctest_sub_451BE0(a1 *soundInstance) int32 {
 	return sub_451BE0(a1)
 }
 

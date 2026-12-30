@@ -12,8 +12,8 @@ import (
 // Functions of GAME2_1.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-func sub_4622E0(a1 int32) int32 {
-	p := (*client.Drawable)(intPtr(a1))
+func sub_4622E0(a1 *client.Drawable) int32 {
+	p := a1
 	v1, b := p.ObjClass, p.ObjSubClass
 	if v1&0x1000000 != 0 && b&2 != 0 {
 		return 0
@@ -79,35 +79,35 @@ func nox_xxx_wndSetOffsetMB_46AE40(a1, a2, a3 int32) int32 {
 	return a1
 }
 
-func nox_xxx_wndSetIcon_46AE60(a1, a2 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_wndSetIcon_46AE60(a1 *gui.Window, a2 int32) int32 {
+	if a1 == nil {
 		return -2
 	}
-	(*gui.Window)(intPtr(a1)).DrawData().BgImageHnd = noxrender.ImageHandle(intPtr(a2))
+	a1.DrawData().BgImageHnd = noxrender.ImageHandle(intPtr(a2))
 	return 0
 }
 
-func nox_xxx_wndSetIconLit_46AEA0(a1, a2 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_wndSetIconLit_46AEA0(a1 *gui.Window, a2 int32) int32 {
+	if a1 == nil {
 		return -2
 	}
-	(*gui.Window)(intPtr(a1)).DrawData().HlImageHnd = noxrender.ImageHandle(intPtr(a2))
+	a1.DrawData().HlImageHnd = noxrender.ImageHandle(intPtr(a2))
 	return 0
 }
 
-func sub_46AEC0(a1, a2 int32) int32 {
-	if a1 == 0 {
+func sub_46AEC0(a1 *gui.Window, a2 int32) int32 {
+	if a1 == nil {
 		return -2
 	}
-	(*gui.Window)(intPtr(a1)).DrawData().SelImageHnd = noxrender.ImageHandle(intPtr(a2))
+	a1.DrawData().SelImageHnd = noxrender.ImageHandle(intPtr(a2))
 	return 0
 }
 
-func sub_46AF40(a1 unsafe.Pointer) unsafe.Pointer {
+func sub_46AF40(a1 *gui.Window) unsafe.Pointer {
 	if a1 == nil {
 		return nil
 	}
-	return (*gui.Window)(a1).DrawData().FontPtr
+	return a1.DrawData().FontPtr
 }
 
 func sub_46B630(a1 *nox_window, a2, a3 int32) *nox_window {

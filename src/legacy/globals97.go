@@ -25,17 +25,16 @@ func nox_xxx_monsterPopAttackActions_5471B0(a1 int32) {
 	}
 }
 
-func sub_531C10(a1, a2 int32) *int32 {
+func sub_531C10(a1 *nox_object_t, a2 int32) *int32 {
 	// Pushes the chase of the object a2 by the monster a1 (of 60 and 42 of it, and the move (7) to
 	// its position).
-	p := intPtr(a1)
-	if v := pushAction(p, 60, "sub_531C10"); v != nil {
+	if v := pushAction(a1, 60, "sub_531C10"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
-	if v := pushAction(p, 42, "sub_531C10"); v != nil {
+	if v := pushAction(a1, 42, "sub_531C10"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(uint32(a2))
 	}
-	res := pushAction(p, 7, "sub_531C10")
+	res := pushAction(a1, 7, "sub_531C10")
 	if res != nil {
 		(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(AsObjectP(intPtr(a2)).PosVec.X))
 		(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(AsObjectP(intPtr(a2)).PosVec.Y))
@@ -52,13 +51,13 @@ func sub_545DA0(a1 int32) int32 {
 	if mu.Field97 == 0 || gameFrame()-mu.Field101 >= 3*gameFPS() {
 		return 0
 	}
-	pushAction(p, 59, "sub_545DA0")
-	pushAction(p, 56, "sub_545DA0")
-	if v := pushAction(p, 1, "sub_545DA0"); v != nil {
+	pushAction((*nox_object_t)(p), 59, "sub_545DA0")
+	pushAction((*nox_object_t)(p), 56, "sub_545DA0")
+	if v := pushAction((*nox_object_t)(p), 1, "sub_545DA0"); v != nil {
 		fps := int(gameFPS())
 		(*server.AIStackItem)(v).Args[0] = uintptr(gameFrame() + uint32(nox_common_randomInt_415FA0(fps, 2*fps)))
 	}
-	if v := pushAction(p, 25, "sub_545DA0"); v != nil {
+	if v := pushAction((*nox_object_t)(p), 25, "sub_545DA0"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(mu.Field99X))
 		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(mu.Field99Y))
 	}
@@ -73,10 +72,10 @@ func sub_516090(a1 *nox_object_t, a2 uint32) {
 	if p == nil || uint8(AsObjectP(p).ObjClass)&2 == 0 || uint32(AsObjectP(p).ObjFlags)&0x8000 != 0 {
 		return
 	}
-	if v := pushAction(p, 32, "sub_516090"); v != nil {
+	if v := pushAction((*nox_object_t)(p), 32, "sub_516090"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(1)
 	}
-	if v := pushAction(p, 1, "sub_516090"); v != nil {
+	if v := pushAction((*nox_object_t)(p), 1, "sub_516090"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(gameFrame() + uint32(a2))
 	}
 }

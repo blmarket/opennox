@@ -151,7 +151,7 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 				if r.IntN(8) != 0 {
 					a1 = it.addr(0)
 				}
-				ret = ctest_nox_xxx_getSomeShopData_5103A0(ts.ptr(0), a1)
+				ret = ctest_nox_xxx_getSomeShopData_5103A0((*server.TradeSession)(ts.ptr(0)), (*server.Object)(intPtr(a1)))
 			} else {
 				var a1, a2 int32
 				if r.IntN(8) != 0 {
@@ -160,7 +160,7 @@ func TestShopsScriptsOwnersDeletes(t *testing.T) {
 				if r.IntN(8) != 0 {
 					a2 = shop.addr(4 + 28*r.IntN(4))
 				}
-				ret = ctest_sub_5103F0(a1, a2)
+				ret = ctest_sub_5103F0((*server.Object)(intPtr(a1)), (*shopItemRec)(intPtr(a2)))
 			}
 		case 2:
 			ret = exactRef(everything, uint32(uintptr(ctest_sub_4ECF10(int32(r.IntN(6))))))

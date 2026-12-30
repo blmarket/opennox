@@ -30,8 +30,8 @@ func g323BookChildWndProc(a1 unsafe.Pointer, a2 uint32) int32 {
 	return int32(nox_xxx_bookChildWndProcMB_45B360((*uint32)(a1), uint32(a2)))
 }
 
-func g323BookListWndProc(a1 int32, a2, a3 uint32) int32 {
-	return int32(nox_xxx_bookListWndProc_45B5F0(int32(a1), uint32(a2), uint32(a3)))
+func g323BookListWndProc(a1 *nox_window, a2, a3 uint32) int32 {
+	return int32(nox_xxx_bookListWndProc_45B5F0(a1, uint32(a2), uint32(a3)))
 }
 
 func g323BookMoveToPage(a1 int32) int32 {
@@ -42,8 +42,8 @@ func g323BookWndFn(a1 unsafe.Pointer, a2 int32, a3 uint32) int32 {
 	return int32(nox_xxx_bookWndFn_45CC10((*uint32)(a1), int32(a2), uint32(a3)))
 }
 
-func g323SetBookWins(unk1 unsafe.Pointer, w944, w948, w952, animFwd, animBack, plr uint32) {
-	nox_win_unk1 = (*nox_window)(unk1)
+func g323SetBookWins(unk1 *nox_window, w944, w948, w952, animFwd, animBack, plr uint32) {
+	nox_win_unk1 = unk1
 	dword_5d4594_1046944 = uint32(w944)
 	dword_5d4594_1046948 = uint32(w948)
 	dword_5d4594_1046952 = uint32(w952)

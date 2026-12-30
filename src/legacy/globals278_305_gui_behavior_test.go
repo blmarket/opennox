@@ -86,7 +86,7 @@ func TestGlobals298And299And300GUIPointerBehavior(t *testing.T) {
 			binary.LittleEndian.PutUint32(cfgSlice[66:70], mode)
 			binary.LittleEndian.PutUint32(cfgSlice[70:74], 75+mode)
 			ctest_stub94_reset(0)
-			require.Equal(t, int32(0), ctest_sub_4BE120(cfg))
+			require.Equal(t, int32(0), ctest_sub_4BE120((*server.Settings)(cfg)))
 			require.Equal(t, uint32((mode&1)<<2), ldU32(unsafe.Pointer(c2102), 9*4)&4)
 			require.Equal(t, uint32(((mode>>1)&1)<<2), ldU32(unsafe.Pointer(c2103), 9*4)&4)
 			require.GreaterOrEqual(t, ctest_stub94_calls(), int32(1))
@@ -126,10 +126,10 @@ func TestGlobals298And299And300GUIPointerBehavior(t *testing.T) {
 		stU32(pt, 0, 10)
 		stU32(pt, 4, 20)
 		// First pass: [573] != [574]
-		_ = ctest_sub_4BF7E0(pt)
+		_ = ctest_sub_4BF7E0((*int2)(pt))
 		// Second pass: [573] == [574]
 		stU32(plBuf, 573*4, 2)
-		_ = ctest_sub_4BF7E0(pt)
+		_ = ctest_sub_4BF7E0((*int2)(pt))
 	}
 
 	// 3. globals299: sub_4C3FC0 (6 sites) & sub_4C4100 (6 sites) — listbox keybind replacement across w244, w248, w252.
@@ -207,7 +207,7 @@ func TestGlobals298And299And300GUIPointerBehavior(t *testing.T) {
 		stF32(unsafe.Pointer(dr), 117*4, 10.0)
 		stF32(unsafe.Pointer(dr), 118*4, 5.0)
 		stF32(unsafe.Pointer(dr), 119*4, 0.1)
-		_ = ctest_nox_xxx_sprite_4CA540(vp, unsafe.Pointer(dr))
+		_ = ctest_nox_xxx_sprite_4CA540((*noxrender.Viewport)(vp), unsafe.Pointer(dr))
 	}
 }
 
@@ -333,7 +333,7 @@ func TestGlobals278And297And305PointerBehavior(t *testing.T) {
 		ot.ID = 1
 		tm1.Field44 = uint32(uintptr(unsafe.Pointer(ot)))
 		stU32(unsafe.Pointer(tm1), 12*4, 3)
-		res := ctest_sub_4196D0(unsafe.Pointer(ot), unsafe.Pointer(tm2), 10, 0)
+		res := ctest_sub_4196D0(unsafe.Pointer(ot), tm2, 10, 0)
 		require.Equal(t, int32(1), res)
 		require.Equal(t, uint32(2), ldU32(unsafe.Pointer(tm1), 12*4))
 		require.Equal(t, server.TeamID(2), ot.ID)

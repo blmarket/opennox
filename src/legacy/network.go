@@ -9,8 +9,8 @@ import (
 
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/ntype"
-	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/netstr"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -218,10 +218,10 @@ func Sub_4D1210(a1 int) {
 func Nox_net_importantACK_4E55A0(a1 int, a2 int) {
 	nox_net_importantACK_4E55A0(int32(a1), int32(a2))
 }
-func Sub_4196D0(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 int, a4 int) {
+func Sub_4196D0(a1 unsafe.Pointer, a2 *server.Team, a3 int, a4 int) {
 	sub_4196D0(a1, a2, int32(a3), int32(a4))
 }
-func Nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 ntype.PlayerInd, data []byte, a4 *server.Player, a5 *server.Object, a6 unsafe.Pointer) int {
+func Nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(a1 ntype.PlayerInd, data []byte, a4 *server.Player, a5 *server.Object, a6 *server.PlayerUpdateData) int {
 	return int(nox_xxx_netOnPacketRecvServ_51BAD0_net_sdecode_switch(int32(a1), (*uint8)(unsafe.Pointer(&data[0])), int32(len(data)), (*nox_playerInfo)(a4.C()), asObjectC(a5), a6))
 }
 func Nox_xxx_netReportAcquireCreature_4D91A0(pli int, obj *server.Object) {

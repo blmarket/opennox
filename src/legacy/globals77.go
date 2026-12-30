@@ -120,7 +120,7 @@ type voteListItem77 struct {
 
 func sub_48D560(a1 uint16) int32 {
 	// Whether a1 is of the votes (of values at 8) of the list at 1197340.
-	for p := listNext(memmap.PtrOff(0x5D4594, 1197340)); p != nil; p = listNext(p) {
+	for p := listNext((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340))); p != nil; p = listNext((*nox_list_item_t)(p)) {
 		if (*voteListItem77)(p).Val == uint32(a1) {
 			return 1
 		}
@@ -130,7 +130,7 @@ func sub_48D560(a1 uint16) int32 {
 
 func sub_48D760() {
 	// Frees the votes of the list at 1197340, and clears it and their count.
-	listFree(memmap.PtrOff(0x5D4594, 1197340))
+	listFree((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)))
 	nox_common_list_clear_425760((*nox_list_item_t)(memmap.PtrOff(0x5D4594, 1197340)))
 	*memmap.PtrUint16(0x5D4594, 1197360) = 0
 }

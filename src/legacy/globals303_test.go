@@ -8,6 +8,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 func TestSmallLegacyFiles303(t *testing.T) {
@@ -48,11 +49,11 @@ func TestSmallLegacyFiles303(t *testing.T) {
 	{
 		vp, freeVp := alloc.Calloc(1, 128)
 		defer freeVp()
-		ctest_nox_xxx_drawWalls_473C10(vp, nil)
+		ctest_nox_xxx_drawWalls_473C10((*nox_draw_viewport_t)(vp), nil)
 		wall, freeWall := alloc.Calloc(1, 64)
 		defer freeWall()
 		stU8(wall, 4, 0)
-		ctest_nox_xxx_drawWalls_473C10(vp, wall)
+		ctest_nox_xxx_drawWalls_473C10((*nox_draw_viewport_t)(vp), (*server.Wall)(wall))
 		fmt.Fprintf(h, "%d,", ldU8(wall, 4))
 	}
 
@@ -63,7 +64,7 @@ func TestSmallLegacyFiles303(t *testing.T) {
 		neg100 := int32(-100)
 		stU32(vp, 24, uint32(neg100)) // field_6
 		stU32(vp, 28, uint32(neg100)) // field_7
-		fmt.Fprintf(h, "%d,", ctest_nox_xxx_drawAllMB_475810_draw_B(vp))
+		fmt.Fprintf(h, "%d,", ctest_nox_xxx_drawAllMB_475810_draw_B((*nox_draw_viewport_t)(vp)))
 	}
 
 	got := hex.EncodeToString(h.Sum(nil))

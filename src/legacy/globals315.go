@@ -12,8 +12,8 @@ func g315TileImg(tileIdx int, subIdx uint32) uint32 {
 	return unsafe.Slice((*uint32)(unsafe.Pointer(d.data_32)), idx+1)[idx]
 }
 
-func nox_xxx_drawTexEdgesProbably_481900(a1 *uint32, a2 *uint32) int8 {
-	ref := (*tileEdgeRef)(unsafe.Pointer(a2))
+func nox_xxx_drawTexEdgesProbably_481900(a1 *int2, a2 *tileEdgeRef) int8 {
+	ref := a2
 	tile := g315TileImg(int(ref.Tile), uint32(ref.Image))
 	edge := &tileEdges()[ref.Edge]
 	idx := ref.Variant + uint32(edge.First)

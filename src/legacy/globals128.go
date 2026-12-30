@@ -4,7 +4,9 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the messages of the uses, collides, drops and closes of the clients, and the reports
@@ -16,8 +18,8 @@ func sub_4D90E0(a1 int32, a2 int8) int32 {
 	return int32(nox_netlist_addToMsgListCli_40EBC0(int(a1), 1, (*uint8)(unsafe.Pointer(&buf[0])), 2))
 }
 
-func nox_xxx_clientUse_465C70(a1 int32) {
-	if a1 != 0 {
+func nox_xxx_clientUse_465C70(a1 *client.Drawable) {
+	if a1 != nil {
 		clientList(withCode([]byte{116}, uint16(nox_xxx_netGetUnitCodeCli_578B00(a1))))
 	}
 }
@@ -29,7 +31,7 @@ func nox_xxx_clientCollideOrUse_42E810(a1p *nox_drawable) {
 		return
 	}
 	if clientFree() {
-		clientList(withCode([]byte{123}, uint16(nox_xxx_netGetUnitCodeCli_578B00(int32(uintptr(unsafe.Pointer(a1p)))))))
+		clientList(withCode([]byte{123}, uint16(nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(unsafe.Pointer(a1p))))))
 	}
 }
 
@@ -50,29 +52,28 @@ func nox_xxx_clientDrop_465BE0(a1 *int2) int32 {
 	if d == 0 {
 		return 0
 	}
-	b := withCode([]byte{114}, uint16(nox_xxx_netGetUnitCodeCli_578B00(int32(d))))
+	b := withCode([]byte{114}, uint16(nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(intPtr(int32(d))))))
 	b = binary.LittleEndian.AppendUint16(b, uint16(a1.field_0))
 	b = binary.LittleEndian.AppendUint16(b, uint16(a1.field_4))
 	return clientList(b)
 }
 
-func nox_xxx_netSendReportNPC_4D93A0(a1, a2 int32) *uint32 {
+func nox_xxx_netSendReportNPC_4D93A0(a1 int32, a2 *server.Object) *uint32 {
 	// Sends the NPC a2 (of its net code at 36, of the flag 0x80 for the one at 540, and its 6
 	// colors at 2076 of its data) to the player a1, and its items of the flag 0x100. Its result is
 	// of the last report.
-	p := intPtr(a2)
 	var buf [21]byte
 	buf[0] = 105
-	binary.LittleEndian.PutUint16(buf[1:], uint16(AsObjectP(p).NetCode))
-	if AsObjectP(p).Poison540 != 0 {
+	binary.LittleEndian.PutUint16(buf[1:], uint16(a2.NetCode))
+	if a2.Poison540 != 0 {
 		buf[2] |= 0x80
 	}
 	copy(buf[3:], (*struct {
 		_      [2076]byte
 		Colors [18]byte
-	})(AsObjectP(p).UpdateData).Colors[:])
+	})(a2.UpdateData).Colors[:])
 	res := (*uint32)(intPtr(nox_xxx_netSendPacket_4E5030(a1, unsafe.Pointer(&buf[0]), 21, 0, 1, 1)))
-	for it := unsafe.Pointer(AsObjectP(p).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+	for it := unsafe.Pointer(a2.InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		if uint32(AsObjectP(it).ObjFlags)&0x100 != 0 {
 			res = sub_4D82F0(a1, (*uint32)(it))
 		}
@@ -105,7 +106,7 @@ func nox_xxx_netInformTextMsg2_4DA180(a1 int32, a2 *uint8) int32 {
 		return a1
 	}
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		ind := unitPlayerInfo(unsafe.Pointer(u)).PlayerInd
+		ind := unitPlayerInfo((*server.Object)(unsafe.Pointer(u))).PlayerInd
 		nox_netlist_addToMsgListCli_40EBC0(int(ind), 1, (*uint8)(b), n)
 	}
 	return 0

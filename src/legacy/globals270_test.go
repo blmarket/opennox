@@ -539,25 +539,25 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 				switch sub {
 				case 0:
 					setGameFlags(t, 0)
-					ctest_sub_54A390(u1.addr(0), cstrSword.ptr(0), nil, nil, nil, nil, 0)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrSword.ptr(0), nil, nil, nil, nil, 0)
 				case 1:
-					ctest_sub_54A390(u1.addr(0), cstrInvalid.ptr(0), nil, nil, nil, nil, 0)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrInvalid.ptr(0), nil, nil, nil, nil, 0)
 				case 2:
-					ctest_sub_54A390(u1.addr(0), cstrSword.ptr(0), cstrMod1.ptr(0), nil, nil, nil, 5)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrSword.ptr(0), cstrMod1.ptr(0), nil, nil, nil, 5)
 				case 3:
-					ctest_sub_54A390(u1.addr(0), cstrSword.ptr(0), nil, cstrMod2.ptr(0), nil, nil, 0)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrSword.ptr(0), nil, cstrMod2.ptr(0), nil, nil, 0)
 				case 4:
-					ctest_sub_54A390(u1.addr(0), cstrSword.ptr(0), nil, nil, cstrMod1.ptr(0), nil, 0)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrSword.ptr(0), nil, nil, cstrMod1.ptr(0), nil, 0)
 				case 5:
-					ctest_sub_54A390(u1.addr(0), cstrSword.ptr(0), nil, nil, nil, cstrMod2.ptr(0), 0)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrSword.ptr(0), nil, nil, nil, cstrMod2.ptr(0), 0)
 				case 6:
-					ctest_sub_54A390(u1.addr(0), cstrWShield.ptr(0), nil, nil, nil, nil, 5)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrWShield.ptr(0), nil, nil, nil, nil, 5)
 				case 7:
-					ctest_sub_54A390(u1.addr(0), cstrWand.ptr(0), nil, nil, nil, nil, 5)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrWand.ptr(0), nil, nil, nil, nil, 5)
 				case 8:
-					ctest_sub_54A390(u1.addr(0), cstrRock.ptr(0), cstrMod1.ptr(0), nil, nil, nil, 5)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrRock.ptr(0), cstrMod1.ptr(0), nil, nil, nil, 5)
 				case 9:
-					ctest_sub_54A390(u1.addr(0), cstrBow.ptr(0), nil, nil, nil, nil, 5)
+					ctest_sub_54A390((*server.Object)(intPtr(u1.addr(0))), cstrBow.ptr(0), nil, nil, nil, nil, 5)
 				}
 			case 9: // sub_54A750
 				if sub >= 6 {
@@ -570,13 +570,13 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					continue
 				}
 				s.Rand.Logic.Reset(int(sub))
-				ret = ctest_sub_54A7D0(u1.addr(0))
+				ret = ctest_sub_54A7D0((*server.Object)(intPtr(u1.addr(0))))
 			case 11: // sub_54A890
 				if sub >= 6 {
 					continue
 				}
 				s.Rand.Logic.Reset(int(sub))
-				ret = ctest_sub_54A890(u1.addr(0))
+				ret = ctest_sub_54A890((*server.Object)(intPtr(u1.addr(0))))
 			case 12: // sub_54AD50
 				if sub >= 9 {
 					continue
@@ -643,7 +643,7 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					setGameFlags(t, noxflags.GameFlag(4096))
 				}
 				u1.set16(4, uint16(s.Types.IndByID(names[sub])))
-				ret = ctest_nox_xxx_monsterAutoSpells_54C0C0(u1.ptr(0))
+				ret = ctest_nox_xxx_monsterAutoSpells_54C0C0((*nox_object_t)(u1.ptr(0)))
 			case 14: // sub_54CBD0
 				if sub >= 2 {
 					continue
@@ -692,11 +692,11 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					u3.set16(4, eInd)
 					u1.setPtr(504, u2)
 					u2.setPtr(496, u3)
-					ctest_sub_54D080(u1.addr(0))
+					ctest_sub_54D080((*server.Object)(intPtr(u1.addr(0))))
 					u2.set16(4, rInd)
 					u3.set16(4, rInd)
 				}
-				ctest_sub_54D080(u1.addr(0))
+				ctest_sub_54D080((*server.Object)(intPtr(u1.addr(0))))
 			case 16: // sub_54C950
 				if sub >= 4 {
 					continue
@@ -717,7 +717,7 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					u1.set16(4, 10)
 					setGameFlags(t, noxflags.GameFlag(4096))
 				}
-				_ = ctest_sub_54C950(u1.addr(0))
+				_ = ctest_sub_54C950((*server.Object)(intPtr(u1.addr(0))))
 			case 17: // nox_xxx_dieCreateObject_54E010
 				if sub >= 2 {
 					continue
@@ -879,7 +879,7 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 				case 3:
 					u1.set32(180, math.Float32bits(400.0))
 				}
-				ctest_sub_54EF60(u1.ptr(0), buf.addr(0))
+				ctest_sub_54EF60(u1.ptr(0), (*float2)(intPtr(buf.addr(0))))
 			case 23: // sub_54EF90
 				if sub >= 4 {
 					continue
@@ -917,7 +917,7 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					o2.Shape.Circle.R2 = 3600
 					s.Map.AddObjectToIndex(o2)
 				}
-				ret = ctest_sub_54EF90(45.0, ptIn.addr(0), ptOut.addr(0), u1.addr(0))
+				ret = ctest_sub_54EF90(45.0, (*types.Pointf)(intPtr(ptIn.addr(0))), (*types.Pointf)(intPtr(ptOut.addr(0))), (*server.Object)(intPtr(u1.addr(0))))
 			case 24: // sub_54FBB0
 				if sub >= 3 {
 					continue
@@ -1030,7 +1030,7 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					typ.UpdateDataSize = 16
 				}
 				a3Vals := []int32{0, 0, 1, 2, 4, 3}
-				sp := ctest_nox_xxx_createSpark_54FD80(100.0, 100.0, a3Vals[sub], 10, 1.0, 2.0, 3.0, 0)
+				sp := ctest_nox_xxx_createSpark_54FD80(100.0, 100.0, a3Vals[sub], 10, 1.0, 2.0, 3.0, nil)
 				if sp != nil {
 					ret = []uint32{
 						ldU32(sp, 8), ldU32(sp, 16),
@@ -1098,7 +1098,7 @@ func TestMonsterGuardCollisionsDeathsSparks(t *testing.T) {
 					u1.set32(80, math.Float32bits(-5.0))
 					u1.set16(4, uint16(s.Types.IndByID("GameBall")))
 				}
-				ret = ctest_sub_550380(0, u1.addr(0), buf.ptr(0))
+				ret = ctest_sub_550380(0, u1.addr(0), (*float2)(buf.ptr(0)))
 			}
 			// Clear pointer slots in memmap/objects before hashing.
 			*memmap.PtrUint32(0x5D4594, 2491564) = 0

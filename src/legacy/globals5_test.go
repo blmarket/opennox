@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/stretchr/testify/require"
 )
 
@@ -89,7 +90,7 @@ func TestPacketGetMarshall(t *testing.T) {
 		for _, cls := range []uint32{0, 0x400000, 0x20000000} {
 			obj.set32(128, code)
 			obj.set32(112, cls)
-			require.Equal(t, ctest_nox_xxx_netGetUnitCodeCli_578B00(obj.addr(0)), ctest_nox_xxx_packetGetMarshall_476F40())
+			require.Equal(t, ctest_nox_xxx_netGetUnitCodeCli_578B00((*client.Drawable)(intPtr(obj.addr(0)))), ctest_nox_xxx_packetGetMarshall_476F40())
 		}
 	}
 }
@@ -128,8 +129,8 @@ func TestAudioChannelLists(t *testing.T) {
 	g := cvar(ctestvar_dword_587000_155144()).restored(t)
 	drv := newCmem(t, 28)
 	g.setPtr(0, drv)
-	ctest_nox_common_list_clear_425760(drv.ptr(0))
-	ctest_nox_common_list_clear_425760(drv.ptr(12))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(drv.ptr(0)))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(drv.ptr(12)))
 	cur := newCmem(t, 4)
 	require.Nil(t, ctest_sub_4870E0(cur.ptr(0)))
 	require.Nil(t, ctest_sub_4875B0(cur.ptr(0)))
@@ -209,7 +210,7 @@ func TestFriendList(t *testing.T) {
 func TestWolServers(t *testing.T) {
 	list := cvar(ctestvar_nox_gui_wol_servers_list()).restored(t)
 	require.Equal(t, list.ptr(0), ctest_sub_4A0020())
-	ctest_nox_common_list_clear_425760(list.ptr(0))
+	ctest_nox_common_list_clear_425760((*nox_list_item_t)(list.ptr(0)))
 	require.Equal(t, int32(1), ctest_sub_4A0410(newCstr(t, "a").ptr(0), 0))
 	require.Nil(t, ctest_sub_4A0490(0))
 	require.Nil(t, ctest_sub_4A04C0(0))

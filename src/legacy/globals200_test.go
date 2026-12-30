@@ -8,8 +8,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/client/gui"
+	"github.com/opennox/opennox/v1/client/noxrender"
 )
 
 // Unit tests of C functions of the draws of the windows (of their rectangles and images). The
@@ -120,7 +120,7 @@ func TestWindowDraws(t *testing.T) {
 		var ret int32
 		switch r.IntN(6) {
 		case 0:
-			ret = ctest_sub_4560D0(int32(w.addr(0)), int32(w.addr(36)))
+			ret = ctest_sub_4560D0(int32(w.addr(0)), (*gui.WindowData)(intPtr(int32(w.addr(36)))))
 		case 1:
 			ret = ctest_sub_4A49D0(int32(w.addr(0)), int32(w.addr(36)))
 		case 2:
@@ -130,7 +130,7 @@ func TestWindowDraws(t *testing.T) {
 		case 4:
 			ret = ctest_sub_4C3410(w.ptr(0))
 		default:
-			ret = ctest_sub_479CB0(int32(w.addr(0)), int32(w.addr(36)))
+			ret = ctest_sub_479CB0(int32(w.addr(0)), (*gui.WindowData)(intPtr(int32(w.addr(36)))))
 		}
 		w.set32(4, flags)
 		res = append(res, ret, append([]any(nil), calls...))

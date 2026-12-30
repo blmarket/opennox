@@ -9,8 +9,8 @@ import (
 // Functions of GAME4.c, ported to Go. They keep their C names and signatures, for the C code that
 // calls them.
 
-func nox_xxx_equipedItemByCode_4F7920(a1, a2 int32) int32 {
-	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+func nox_xxx_equipedItemByCode_4F7920(a1 *server.Object, a2 int32) int32 {
+	for it := unsafe.Pointer(a1.InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		if AsObjectP(it).NetCode == uint32(a2) {
 			return int32(uintptr(it))
 		}
@@ -53,7 +53,7 @@ func nox_xxx_unitGetStrength_4F9FD0(a1 int32) int32 {
 	}
 	flags := uint32(AsObjectP(p).ObjClass)
 	if flags&4 != 0 {
-		return int32(unitPlayerInfo(p).Info().Field2239())
+		return int32(unitPlayerInfo((*server.Object)(p)).Info().Field2239())
 	}
 	if flags&2 == 0 {
 		return 0
@@ -64,8 +64,8 @@ func nox_xxx_unitGetStrength_4F9FD0(a1 int32) int32 {
 	return 30
 }
 
-func nox_xxx_playerGetGold_4FA6B0(a1 int32) int32 {
-	return int32(unitPlayerInfo(intPtr(a1)).GoldVal)
+func nox_xxx_playerGetGold_4FA6B0(a1 *server.Object) int32 {
+	return int32(unitPlayerInfo(a1).GoldVal)
 }
 
 func nox_object_getGold_4FA6D0(a1 *nox_object_t) int32 {
@@ -73,13 +73,13 @@ func nox_object_getGold_4FA6D0(a1 *nox_object_t) int32 {
 	if p == nil || AsObjectP(p).ObjClass&4 == 0 {
 		return 0
 	}
-	return int32(unitPlayerInfo(p).GoldVal)
+	return int32(unitPlayerInfo((*server.Object)(p)).GoldVal)
 }
 
 // nox_xxx_mobMorphFromPlayer_4FAAC0 morphs a player unit into a monster unit (class flag 4 -> 2),
 // switching its UpdateData to PlayerUpdateData.Bot and setting subclass 16.
-func nox_xxx_mobMorphFromPlayer_4FAAC0(a1 *uint32) int8 {
-	obj := (*server.Object)(unsafe.Pointer(a1))
+func nox_xxx_mobMorphFromPlayer_4FAAC0(a1 *server.Object) int8 {
+	obj := a1
 	if obj.ObjClass&4 != 0 {
 		obj.UpdateData = unsafe.Pointer((*server.PlayerUpdateData)(obj.UpdateData).Bot)
 		obj.ObjClass = obj.ObjClass&^4 | 2
@@ -88,8 +88,8 @@ func nox_xxx_mobMorphFromPlayer_4FAAC0(a1 *uint32) int8 {
 	return int8(int8(obj.ObjClass))
 }
 
-func nox_xxx_mobMorphToPlayer_4FAAF0(a1 *uint32) int8 {
-	obj := (*server.Object)(unsafe.Pointer(a1))
+func nox_xxx_mobMorphToPlayer_4FAAF0(a1 *server.Object) int8 {
+	obj := a1
 	if obj.ObjClass&2 != 0 {
 		obj.UpdateData = unsafe.Pointer((*server.MonsterUpdateData)(obj.UpdateData).BotPlayer)
 		obj.ObjClass = obj.ObjClass&^2 | 4
@@ -98,8 +98,8 @@ func nox_xxx_mobMorphToPlayer_4FAAF0(a1 *uint32) int8 {
 	return int8(int8(obj.ObjClass))
 }
 
-func nox_xxx_monsterActionToPlrState_4FABC0(a1 int32) int8 {
-	obj := (*server.Object)(intPtr(a1))
+func nox_xxx_monsterActionToPlrState_4FABC0(a1 *server.Object) int8 {
+	obj := a1
 	bot := (*server.PlayerUpdateData)(obj.UpdateData).Bot
 	var action uint32
 	switch i := bot.AIStackInd; {

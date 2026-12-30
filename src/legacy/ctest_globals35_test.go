@@ -10,8 +10,8 @@ func ctest_nox_xxx_netSendInterestingId_4D7BE0(a1 int32) int32 {
 	return nox_xxx_netSendInterestingId_4D7BE0(a1)
 }
 
-func ctest_sub_4D7E50(a1 unsafe.Pointer) int32 {
-	return sub_4D7E50((*nox_object_t)(a1))
+func ctest_sub_4D7E50(a1 *nox_object_t) int32 {
+	return sub_4D7E50(a1)
 }
 
 func ctest_sub_4D7EA0() int32 {

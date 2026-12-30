@@ -7,6 +7,7 @@ import (
 
 	"github.com/opennox/libs/platform"
 	"github.com/opennox/libs/things"
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -50,7 +51,9 @@ func TestMapGen356Prefab(t *testing.T) {
 	for i, x := range []float32{10, 20, 210, 270} {
 		room.set32(36+4*i, math.Float32bits(x))
 	}
-	place := func() int { return g356Place(theme.ptr(0), room.ptr(0), item.ptr(0)) }
+	place := func() int {
+		return g356Place((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(room.ptr(0)), (*nox_mapgen_decorItem_t)(item.ptr(0)))
+	}
 	calls := 0
 	tp.rand = func() int { calls++; return 0x7fff }
 	require.Zero(t, place())
@@ -97,11 +100,11 @@ func TestMapGen356Prefab(t *testing.T) {
 	item.set32(68, 2)
 	item.set32(72, 2)
 	calls = 0
-	require.Zero(t, g354Place(theme.ptr(0), room.ptr(0), item.ptr(0)))
+	require.Zero(t, g354Place((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(room.ptr(0)), (*nox_mapgen_decorItem_t)(item.ptr(0))))
 	require.Equal(t, 9, calls)
 	require.NotZero(t, room.u32(368))
 	item.set32(0, 2)
-	require.Zero(t, g354Place(theme.ptr(0), room.ptr(0), item.ptr(0)))
+	require.Zero(t, g354Place((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_room_t)(room.ptr(0)), (*nox_mapgen_decorItem_t)(item.ptr(0))))
 	require.Zero(t, room.u32(368))
 }
 
@@ -125,7 +128,9 @@ func TestMapGen356Contents(t *testing.T) {
 	first.set32(0, 44)
 	first.setPtr(8, second)
 	second.set32(0, 42)
-	run := func() { require.Zero(t, g356Each(theme.ptr(0), first.ptr(0))) }
+	run := func() {
+		require.Zero(t, g356Each((*mapgen.Theme)(theme.ptr(0)), (*nox_mapgen_foreach_t)(first.ptr(0))))
+	}
 	draws := 0
 	tp.rand = func() int { draws++; return 0x7fff }
 	run()
@@ -163,7 +168,9 @@ func TestMapGen356Contents(t *testing.T) {
 	copy(one[60:], "Ring")
 	copy(two, "two")
 	copy(two[60:], "Gem")
-	item := func(name string) unsafe.Pointer { return g356Item(newCstr(t, name).ptr(0), one.ptr(0), 2) }
+	item := func(name string) unsafe.Pointer {
+		return g356Item(newCstr(t, name).ptr(0), (*nox_mapgen_itemSet_t)(one.ptr(0)), 2)
+	}
 	require.Equal(t, id("Gem"), ldU16(item("*"), 4))
 	require.Equal(t, id("Ring"), ldU16(item("ONE"), 4))
 	require.Equal(t, id("Box"), ldU16(item("Box"), 4))

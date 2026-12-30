@@ -35,22 +35,22 @@ func sub_44D090(a1 int32) int32 {
 	return bool2Cint(t != nil && uint32(t.pri_class)&0x20400000 != 0)
 }
 
-func sub_46AEE0(a1, a2 int32) int32 {
+func sub_46AEE0(a1 *nox_window, a2 int32) int32 {
 	// Sets the text a2 of the window a1.
-	callField94((*nox_window)(intPtr(a1)), 16385, int(a2), 0)
+	callField94(a1, 16385, int(a2), 0)
 	return 0
 }
 
-func sub_46DC00(a1 int32, a2 uint8, a3 int32) int32 {
+func sub_46DC00(a1 *nox_window, a2 uint8, a3 int32) int32 {
 	// Calls the window a1 with the event 16397, of a3 and a2.
-	callField94((*nox_window)(intPtr(a1)), 16397, int(a3), int(a2))
+	callField94(a1, 16397, int(a3), int(a2))
 	return 1
 }
 
 func sub_4379C0() {
 	// Calls the window of the list of games with the event 16399, of the page (at 87408) of 1.
 	if dword_587000_87408 == 1 {
-		callField94(winAt(uint32(nox_wol_wnd_gameList_815012)), 16399, 0, 0)
+		callField94(winAt((*nox_window)(intPtr(int32(uint32(nox_wol_wnd_gameList_815012))))), 16399, 0, 0)
 	}
 }
 
@@ -83,6 +83,6 @@ func nox_xxx_cliToggleObsWindow_4357A0() int32 {
 func sub_4C4260() {
 	// Shows the window (at 1321228) of the selections of characters as modal.
 	sub_4C3B70()
-	nox_xxx_wndShowModalMB_46A8C0(winAt(dword_5d4594_1321228))
+	nox_xxx_wndShowModalMB_46A8C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1321228)))))
 	sub_413A00(1)
 }

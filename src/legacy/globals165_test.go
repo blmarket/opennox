@@ -136,7 +136,7 @@ func TestPairsLooksStrengths(t *testing.T) {
 			item := newObject(t)
 			item.set16(4, types[r.IntN(len(types))])
 			item.set32(8, []uint32{0, 0x1000000, 0x2000000, 0x3000000, r.Uint32()}[r.IntN(5)])
-			ret = ctest_nox_xxx_playerCheckStrength_4F3180(unit.ptr(0), item.ptr(0))
+			ret = ctest_nox_xxx_playerCheckStrength_4F3180((*nox_object_t)(unit.ptr(0)), (*nox_object_t)(item.ptr(0)))
 		}
 		res = append(res, ret)
 	}

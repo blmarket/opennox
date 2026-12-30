@@ -1,6 +1,10 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // ctest wrappers for Batch 268 functions in GAME4_3.c.
 
@@ -16,7 +20,7 @@ func ctest_nox_xxx_updateWaterBarrel_53CB90(a1 int32) {
 	nox_xxx_updateWaterBarrel_53CB90(a1)
 }
 
-func ctest_nox_xxx_waterBarrel_53CC30(a1 *float32, a2 int32) {
+func ctest_nox_xxx_waterBarrel_53CC30(a1 *float32, a2 *types.Pointf) {
 	nox_xxx_waterBarrel_53CC30(a1, a2)
 }
 
@@ -60,7 +64,7 @@ func ctest_nox_xxx_updateCrown_53E1D0(a1 int32) {
 	nox_xxx_updateCrown_53E1D0(a1)
 }
 
-func ctest_nox_xxx_recalculateArmorVal_53E300(a1 *uint32) int32 {
+func ctest_nox_xxx_recalculateArmorVal_53E300(a1 *server.Object) int32 {
 	return nox_xxx_recalculateArmorVal_53E300(a1)
 }
 

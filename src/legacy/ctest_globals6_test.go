@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -270,15 +273,15 @@ func ctest_nox_xxx_tileCheckByte4_5440A0(a1 int32) int32 {
 	return nox_xxx_tileCheckByte4_5440A0(a1)
 }
 
-func ctest_nox_gui_getWindowOffs_46AA20(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return nox_gui_getWindowOffs_46AA20((*nox_window)(a1), (*uint32)(a2), (*uint32)(a3))
+func ctest_nox_gui_getWindowOffs_46AA20(a1 *nox_window, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
+	return nox_gui_getWindowOffs_46AA20(a1, (*uint32)(a2), (*uint32)(a3))
 }
 
 func ctest_sub_512E80(a1 unsafe.Pointer) int32 {
 	return sub_512E80((*uint16)(a1))
 }
 
-func ctest_nox_xxx_spriteScanForShield_4B81E0(a1 int32, a2 int32) {
+func ctest_nox_xxx_spriteScanForShield_4B81E0(a1 *client.Drawable, a2 int32) {
 	nox_xxx_spriteScanForShield_4B81E0(a1, a2)
 }
 
@@ -294,10 +297,10 @@ func ctest_sub_502AB0(a1 unsafe.Pointer) int32 {
 	return sub_502AB0((*int8)(a1))
 }
 
-func ctest_nox_xxx_voteAddMB_506AD0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_voteAddMB_506AD0((*nox_vote_t)(a1))
+func ctest_nox_xxx_voteAddMB_506AD0(a1 *nox_vote_t) int32 {
+	return nox_xxx_voteAddMB_506AD0(a1)
 }
 
-func ctest_sub_50E110(a1 unsafe.Pointer) int32 {
-	return sub_50E110((*nox_spawn_t)(a1))
+func ctest_sub_50E110(a1 *nox_spawn_t) int32 {
+	return sub_50E110(a1)
 }

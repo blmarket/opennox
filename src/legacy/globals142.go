@@ -12,7 +12,7 @@ import (
 func sub_48D340() int32 {
 	// Votes (or unvotes) by the window of the vote (at 1197320), of its flag (at 1197332), unless
 	// sent (at 1197336).
-	if callField94(winAt(dword_5d4594_1197320), 16404, 0, 0) != 0 {
+	if callField94(winAt((*nox_window)(intPtr(int32(dword_5d4594_1197320)))), 16404, 0, 0) != 0 {
 		dword_5d4594_1197332 = 0
 		if dword_5d4594_1197336 == 1 {
 			res := nox_xxx_clientVote_48D3E0()
@@ -50,10 +50,10 @@ type sortedNameTable142 struct {
 
 var _ = [1]struct{}{}[4-unsafe.Offsetof(sortedNameTable142{}.Count)]
 
-func sub_486A10(a1 int32, a2 unsafe.Pointer) uint32 {
+func sub_486A10(a1 *sortedNameTable142, a2 unsafe.Pointer) uint32 {
 	// The index of the name a2 (of any case) in the table a1 (of entries of 36 bytes at 0, sorted,
 	// and their count at 4), or -1.
-	tbl := (*sortedNameTable142)(intPtr(a1))
+	tbl := a1
 	base := intPtr(int32(tbl.Base))
 	v2 := cBsearch(a2, base, uint32(tbl.Count), 0x24, func(x, y unsafe.Pointer) int32 { return nox_strcmpi((*int8)(x), (*int8)(y)) })
 	if v2 == nil {

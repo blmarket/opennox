@@ -263,7 +263,7 @@ func TestServOptsPlayersInventoryRepairDraws(t *testing.T) {
 			for i, w := range wins {
 				optWins[i].set32(0, ptrOf(w))
 			}
-			v := ctest_sub_454A90(win.addr(0), data.addr(0))
+			v := ctest_sub_454A90(win.addr(0), (*gui.WindowData)(intPtr(data.addr(0))))
 			ret = []any{v, state()}
 		case 1:
 			// The window of the lists of the players (of some windows before it, of none for the
@@ -328,7 +328,7 @@ func TestServOptsPlayersInventoryRepairDraws(t *testing.T) {
 				}
 				m.set32(0, ptrOf(w))
 			}
-			v := ctest_sub_456640(win.addr(0), data.addr(0))
+			v := ctest_sub_456640(win.addr(0), (*gui.WindowData)(intPtr(data.addr(0))))
 			// (Of the object of the first used entry of the cache, if any.)
 			var used any = cache.u32(200) != 0
 			if cache.u32(200) != 0 {
@@ -344,7 +344,7 @@ func TestServOptsPlayersInventoryRepairDraws(t *testing.T) {
 			win.set32(76, handles[rnd.IntN(len(handles))])
 			invFont.set32(0, fonts[rnd.IntN(len(fonts))])
 			ctrl.str = []string{"", "K", "Space", "Ctrl+Alt", string(rune('a' + rnd.IntN(26)))}[rnd.IntN(5)]
-			v := ctest_nox_xxx_inventoryDrawProc_466580(win.ptr(0))
+			v := ctest_nox_xxx_inventoryDrawProc_466580((*nox_window)(win.ptr(0)))
 			ret = []any{v, invImg.u32(0)}
 		default:
 			// The point of the shop, the window of the shop (of the child of the id 3806: itself,

@@ -16,7 +16,7 @@ func sub_456070() int32 {
 	// selected ones (at 1045648). Returns 1, or 0 of no window.
 	if dword_5d4594_1045636 == 0 {
 		dword_5d4594_1045636 = uint32(uintptr(unsafe.Pointer(nox_new_window_from_file(internCStr("gui_fb.wnd"), nil))))
-		nox_window_set_all_funcs_go(winAt(dword_5d4594_1045636), nil, cptr_sub_4560D0, nil)
+		nox_window_set_all_funcs_go(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045636)))), nil, cptr_sub_4560D0, nil)
 		if dword_5d4594_1045636 == 0 {
 			return 0
 		}
@@ -35,7 +35,7 @@ func sub_49B3E0() int32 {
 		return 0
 	}
 	nox_window_set_hidden(result, 1)
-	nox_xxx_wnd_46ABB0(winAt(dword_5d4594_1303452), 0)
+	nox_xxx_wnd_46ABB0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1303452)))), 0)
 	return 1
 }
 
@@ -50,10 +50,10 @@ func sub_48D000_initGuiKick() int32 {
 		return 0
 	}
 	dword_5d4594_1197316 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(v0, 4320))))
-	dword_5d4594_1197320 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1197312), 4321))))
-	win := unsafe.Pointer(winAt(dword_5d4594_1197312))
-	nox_window_setPos_46A9B0(winAt(dword_5d4594_1197312), int((nox_win_width-int32(uint32(AsWindowP(win).SizeVal.X)))/2), int(int32(uint32(AsWindowP(win).Off.Y))))
-	nox_window_set_hidden(winAt(dword_5d4594_1197312), 1)
+	dword_5d4594_1197320 = uint32(uintptr(unsafe.Pointer(nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1197312)))), 4321))))
+	win := unsafe.Pointer(winAt((*nox_window)(intPtr(int32(dword_5d4594_1197312)))))
+	nox_window_setPos_46A9B0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1197312)))), int((nox_win_width-int32(uint32(AsWindowP(win).SizeVal.X)))/2), int(int32(uint32(AsWindowP(win).Off.Y))))
+	nox_window_set_hidden(winAt((*nox_window)(intPtr(int32(dword_5d4594_1197312)))), 1)
 	dword_5d4594_1197324 = 0
 	dword_5d4594_1197328 = 0
 	dword_5d4594_1197332 = 0

@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -37,7 +38,7 @@ func sub_4624D0(a1 int32) int32 {
 		dword_5d4594_1062496 = uint32(AsDrawableP(p).NetCode32)
 		w := unsafe.Pointer(alt.field_0)
 		AsDrawableP(w).NetCode32 = uint32(alt.field_4)
-		nox_xxx_clientEquip_4623B0(int32(uintptr(w)))
+		nox_xxx_clientEquip_4623B0((*client.Drawable)(w))
 	} else {
 		nox_xxx_clientSetAltWeapon_461550(int32(uintptr(unsafe.Pointer(cell))))
 		cell.field_136 = 1

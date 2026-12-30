@@ -119,30 +119,30 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		other.setPtr(556, otherHP)
 
 		// 1. nox_xxx_dropAnkhTradable_4EE370
-		rDrop := ctest_nox_xxx_dropAnkhTradable_4EE370(obj.addr(0), other.addr(0), buf.ptr(0))
+		rDrop := ctest_nox_xxx_dropAnkhTradable_4EE370((*nox_object_t)(intPtr(obj.addr(0))), (*nox_object_t)(intPtr(other.addr(0))), (*float2)(buf.ptr(0)))
 		res = append(res, rDrop)
 
 		// 2. nox_xxx_unitAdjustHP_4EE460
 		noxflags.SetGame(0x4000000)
-		ctest_nox_xxx_unitAdjustHP_4EE460(obj.ptr(0), 10)
+		ctest_nox_xxx_unitAdjustHP_4EE460((*nox_object_t)(obj.ptr(0)), 10)
 		noxflags.UnsetGame(0x4000000)
 		obj.set32(556, 0)
-		ctest_nox_xxx_unitAdjustHP_4EE460(obj.ptr(0), 10)
+		ctest_nox_xxx_unitAdjustHP_4EE460((*nox_object_t)(obj.ptr(0)), 10)
 		obj.setPtr(556, hp)
 		hp.set16(0, 100)
 		hp.set16(4, 100)
-		ctest_nox_xxx_unitAdjustHP_4EE460(obj.ptr(0), 10)
+		ctest_nox_xxx_unitAdjustHP_4EE460((*nox_object_t)(obj.ptr(0)), 10)
 		res = append(res, hp.u16(0))
 
 		hp.set16(0, 50)
 		hp.set16(4, 100)
 		obj.set32(8, 4)
-		ctest_nox_xxx_unitAdjustHP_4EE460(obj.ptr(0), 20+int32(seed%10))
+		ctest_nox_xxx_unitAdjustHP_4EE460((*nox_object_t)(obj.ptr(0)), 20+int32(seed%10))
 		res = append(res, hp.u16(0))
 
 		obj.set32(8, 2)
 		obj.set32(508, 0)
-		ctest_nox_xxx_unitAdjustHP_4EE460(obj.ptr(0), 50)
+		ctest_nox_xxx_unitAdjustHP_4EE460((*nox_object_t)(obj.ptr(0)), 50)
 		res = append(res, hp.u16(0))
 
 		// 3. nox_xxx_updateBlow_53C160
@@ -176,20 +176,20 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 
 		// 5. nox_xxx_spellBuffOff_4FF5B0 & 7. sub_5341D0
 		obj.set32(340, 0)
-		rBuff0 := ctest_nox_xxx_spellBuffOff_4FF5B0(obj.ptr(0), 0)
+		rBuff0 := ctest_nox_xxx_spellBuffOff_4FF5B0((*nox_object_t)(obj.ptr(0)), 0)
 		obj.set32(340, (1<<0)|(1<<16)|(1<<30)|(1<<23))
 		obj.set16(344+2*0, 50)
 		obj.set8(408+0, 3)
 		obj.set16(344+2*16, 50)
 		obj.set16(344+2*30, 50)
-		rBuff16 := ctest_nox_xxx_spellBuffOff_4FF5B0(obj.ptr(0), 16)
-		rBuff30 := ctest_nox_xxx_spellBuffOff_4FF5B0(obj.ptr(0), 30)
-		r5341D0 := ctest_sub_5341D0(obj.addr(0))
+		rBuff16 := ctest_nox_xxx_spellBuffOff_4FF5B0((*nox_object_t)(obj.ptr(0)), 16)
+		rBuff30 := ctest_nox_xxx_spellBuffOff_4FF5B0((*nox_object_t)(obj.ptr(0)), 30)
+		r5341D0 := ctest_sub_5341D0((*nox_object_t)(intPtr(obj.addr(0))))
 		res = append(res, rBuff0, rBuff16, rBuff30, r5341D0, obj.u32(340), obj.u16(344), obj[408])
 
 		// 6. nox_xxx_updateUnitBuffs_4FF620
 		obj.set32(340, 0)
-		ctest_nox_xxx_updateUnitBuffs_4FF620(obj.ptr(0))
+		ctest_nox_xxx_updateUnitBuffs_4FF620((*nox_object_t)(obj.ptr(0)))
 
 		// Set buffs:
 		// bit 0: dur=0 (v2 > 0 false)
@@ -208,7 +208,7 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		obj.set16(344+2*9, 5)
 		obj.set16(344+2*16, 29)
 		snd.evs = snd.evs[:0]
-		ctest_nox_xxx_updateUnitBuffs_4FF620(obj.ptr(0))
+		ctest_nox_xxx_updateUnitBuffs_4FF620((*nox_object_t)(obj.ptr(0)))
 		res = append(res, obj.u32(340), obj.u32(16), obj.u32(544), obj.u16(344+2*1), obj.u16(344+2*16), snd.take(mems))
 
 		// Now test bit 16 expiring (dur=1) with player (8==4) and non-player (8==2), and bit 9 false
@@ -219,13 +219,13 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		obj.set32(340, 1<<16)
 		obj.set16(344+2*16, 1)
 		snd.evs = snd.evs[:0]
-		ctest_nox_xxx_updateUnitBuffs_4FF620(obj.ptr(0))
+		ctest_nox_xxx_updateUnitBuffs_4FF620((*nox_object_t)(obj.ptr(0)))
 		res = append(res, obj.u32(340), obj.u32(524), snd.take(mems))
 
 		obj.set32(8, 2)
 		obj.set32(340, 1<<16)
 		obj.set16(344+2*16, 1)
-		ctest_nox_xxx_updateUnitBuffs_4FF620(obj.ptr(0))
+		ctest_nox_xxx_updateUnitBuffs_4FF620((*nox_object_t)(obj.ptr(0)))
 		res = append(res, obj.u32(340))
 
 		// 8. nox_xxx_monsterCanMelee_534220
@@ -257,15 +257,15 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		// Case A: v2 == 34 (in first if, v2 != 34 is false)
 		ud.set8(544, 0)
 		ud.set32(552, 34)
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		// Case B: v2 == 1, ud+1440 & 0x40000 == 0
 		ud.set32(552, 1)
 		ud.set32(1440, 0)
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		// Case C: v2 == 1, ud+1440 & 0x40000 != 0 -> pushes 61 and 34
 		ud.set32(1440, 0x40000)
 		snd.evs = snd.evs[:0]
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		res = append(res, ud[544], ud.u32(552+24*1), ud.u32(552+24*2), snd.take(mems))
 		// Case D: v2 == 4, distSq > 64.0, ud+1440 & 0x40000 == 0
 		ud.set8(544, 0)
@@ -273,21 +273,21 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		setF32(ud, 556, 200.0)
 		setF32(ud, 560, 100.0)
 		ud.set32(1440, 0)
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		// Case E: v2 == 4, distSq <= 64.0 -> goes to else if: test ud+1440 & 0x40000 != 0
 		setF32(ud, 556, 102.0)
 		setF32(ud, 560, 100.0)
 		ud.set32(1440, 0x40000)
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		// Case F: v2 == 0 -> goes to else if: ud+1440 == 0, frame - ud[548] <= fps
 		ud.set32(552, 0)
 		ud.set32(1440, 0)
 		ud.set32(548, 190)
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		// Case G: v2 == 0, ud+1440 == 0, frame - ud[548] > fps -> pushes 61 and 33
 		ud.set32(548, 100)
 		snd.evs = snd.evs[:0]
-		ctest_nox_xxx_monsterMimicCheckMorph_534950(obj.ptr(0))
+		ctest_nox_xxx_monsterMimicCheckMorph_534950((*nox_object_t)(obj.ptr(0)))
 		res = append(res, ud[544], ud.u32(552+24*1), ud.u32(552+24*2), snd.take(mems))
 
 		// 10. nox_xxx_mobRaiseZombie_534AB0
@@ -338,14 +338,14 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		setF32(buf, 4, 100.0)
 		setF32(buf, 8, 120.0)
 		setF32(buf, 12, 120.0)
-		rRay := ctest_nox_xxx_traceRay_5374B0(buf.ptr(0))
+		rRay := ctest_nox_xxx_traceRay_5374B0((*float4)(buf.ptr(0)))
 		res = append(res, rRay)
 
 		// 14. nox_xxx_updatePush_53B030
 		ud.setPtr(0, buf)
 		setF32(buf, 0, 50.0)
 		setF32(ud, 8, 10.0)
-		ctest_nox_xxx_updatePush_53B030(obj.addr(0))
+		ctest_nox_xxx_updatePush_53B030((*server.Object)(intPtr(obj.addr(0))))
 		res = append(res, obj.u32(56))
 
 		// 15. nox_xxx_updateElevatorShaft_53B380 & 16. nox_xxx_fnElevatorShaft_53B410
@@ -385,16 +385,16 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		setF32(obj, 60, 100.0)
 		setF32(buf, 56, 300.0)
 		setF32(buf, 60, 300.0)
-		ctest_nox_xxx_fnElevatorShaft_53B410(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_fnElevatorShaft_53B410(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// map_57B850 true, |z + 64 - height| >= 10
 		setF32(buf, 56, 100.0)
 		setF32(buf, 60, 100.0)
 		setF32(buf, 104, 0.0)
 		otherUD.set32(16, 20)
-		ctest_nox_xxx_fnElevatorShaft_53B410(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_fnElevatorShaft_53B410(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// map_57B850 true, |z + 64 - height| < 10
 		otherUD.set32(16, 60)
-		ctest_nox_xxx_fnElevatorShaft_53B410(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_fnElevatorShaft_53B410(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		res = append(res, buf.u32(104), append([]any(nil), moveCalls...))
 
 		// 17. nox_xxx_updateElevator_53B5D0 & 18. nox_xxx_elevatorFn_53B750
@@ -452,19 +452,19 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		// map_57B850 false
 		setF32(buf, 56, 300.0)
 		setF32(buf, 60, 300.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// map_57B850 true, v3 == 0
 		setF32(buf, 56, 100.0)
 		setF32(buf, 60, 100.0)
 		ud.set32(4, 0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// v3 != 0, |z - height| >= 10
 		ud.setPtr(4, other)
 		setF32(other, 56, 100.0)
 		setF32(other, 60, 100.0)
 		ud.set32(16, 50)
 		setF32(buf, 104, 0.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// |z - height| < 10, v4 == 3: v3[184] < a1[184], v3[188] < a1[188], both >=
 		setF32(buf, 104, 48.0)
 		buf.set32(172, 3)
@@ -472,34 +472,34 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		setF32(other, 188, 20.0)
 		setF32(buf, 184, 15.0)
 		setF32(buf, 188, 15.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		setF32(buf, 104, 48.0)
 		setF32(other, 184, 20.0)
 		setF32(other, 188, 10.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		setF32(buf, 104, 48.0)
 		setF32(other, 184, 20.0)
 		setF32(other, 188, 20.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// v4 == 2: 2*r > v3[184], 2*r > v3[188], both <=
 		setF32(buf, 104, 48.0)
 		buf.set32(172, 2)
 		setF32(buf, 176, 12.0) // 2*r = 24
 		setF32(other, 184, 20.0)
 		setF32(other, 188, 30.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		setF32(buf, 104, 48.0)
 		setF32(other, 184, 30.0)
 		setF32(other, 188, 20.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		setF32(buf, 104, 48.0)
 		setF32(other, 184, 30.0)
 		setF32(other, 188, 30.0)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		// v4 == 1 (neither 2 nor 3)
 		setF32(buf, 104, 48.0)
 		buf.set32(172, 1)
-		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), obj.addr(0))
+		ctest_nox_xxx_elevatorFn_53B750(buf.addr(0), (*server.Object)(intPtr(obj.addr(0))))
 		res = append(res, buf.u32(104), append([]any(nil), moveCalls...))
 
 		// 19. nox_xxx_updatePhantomPlayer_53B860
@@ -594,7 +594,7 @@ func TestHealthBuffsMonsterElevatorsPentagrams(t *testing.T) {
 		setF32(obj, 60, 100.0)
 		setF32(buf, 56, 100.0)
 		setF32(buf, 60, 200.0) // dy > 0, dx == 0
-		obj.set16(126, 0)       // cos(0)=1 -> dy*cos - dx*sin > 0 -> +42 (<256)
+		obj.set16(126, 0)      // cos(0)=1 -> dy*cos - dx*sin > 0 -> +42 (<256)
 		rMM5 := ctest_nox_xxx_updateMagicMissile_53BDA0(obj.addr(0))
 		obj.set16(126, 512) // +42 -> 554 >= 256 (loops twice: 298 -> 42)
 		*memmap.PtrFloat32(0x587000, 194136+8*512) = 1.0

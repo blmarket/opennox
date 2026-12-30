@@ -138,7 +138,7 @@ func TestInventoryItemsFieldsModes(t *testing.T) {
 			if r.IntN(4) != 0 {
 				f.setPtr(8, newOwned(8))
 			}
-			ret = []any{ctest_sub_42C770(f.ptr(0)), f.clone()}
+			ret = []any{ctest_sub_42C770((*nox_packet_field_t)(f.ptr(0))), f.clone()}
 		}
 		res = append(res, ret, all.ref(cur.u32(0)), cur.u32(4), startWords(all), ptrs[0].clone(), ptrs[1].clone())
 		res = append(res, arr.u32(5*20+4), arr.u32(5*20+8), arr.u32(6*20+4), arr.u32(6*20+8), mode.clone())

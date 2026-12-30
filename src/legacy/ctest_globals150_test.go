@@ -14,6 +14,6 @@ func ctest_nox_xxx_updateDeathBallFragment_53D220(a1 int32) {
 	nox_xxx_updateDeathBallFragment_53D220(a1)
 }
 
-func ctest_nox_xxx_monsterRemoveMonitors_4E7B60(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	nox_xxx_monsterRemoveMonitors_4E7B60((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_monsterRemoveMonitors_4E7B60(a1 *nox_object_t, a2 *nox_object_t) {
+	nox_xxx_monsterRemoveMonitors_4E7B60(a1, a2)
 }

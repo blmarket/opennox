@@ -57,7 +57,7 @@ func g321Sub4533D0(a1, a2, a3, a4 int32) int32 {
 	return sub_4533D0(a1, a2, a3, a4)
 }
 
-func g321GuiServerAccessLoad(a1 int32) int32 {
+func g321GuiServerAccessLoad(a1 *nox_window) int32 {
 	return nox_xxx_guiServerAccessLoad_4541D0(a1)
 }
 
@@ -85,8 +85,8 @@ func g321Sub456500() int32 {
 	return sub_456500()
 }
 
-func g321AttachStub(w unsafe.Pointer) {
-	(*nox_window)(w).field_94 = (*[0]byte)(g321StubField94Ptr)
+func g321AttachStub(w *nox_window) {
+	w.field_94 = (*[0]byte)(g321StubField94Ptr)
 }
 
 func g321SetStubText(s string) {

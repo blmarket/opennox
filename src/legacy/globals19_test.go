@@ -141,14 +141,14 @@ func TestSubtilesUpdate(t *testing.T) {
 		tl := newCmem(t, 20)
 		m.tile(r, tl, 3)
 		if r.IntN(4) == 0 {
-			res = append(res, ctest_sub_543E60(tl.addr(0), int32(r.IntN(12))))
+			res = append(res, ctest_sub_543E60((*subtileNode)(intPtr(tl.addr(0))), int32(r.IntN(12))))
 		} else {
 			a2 := []int32{255, 0, 1, 2}[r.IntN(4)]
 			a4 := []int32{255, 0, 1, 2}[r.IntN(4)]
 			if r.IntN(2) == 0 {
 				a2 = int32(tl.u32(0))
 			}
-			res = append(res, ctest_nox_xxx_tile_543C50(tl.ptr(0), a2, int32(r.IntN(3)), a4, int32(r.IntN(4)), int32(r.IntN(2))))
+			res = append(res, ctest_nox_xxx_tile_543C50((*subtileNode)(tl.ptr(0)), a2, int32(r.IntN(3)), a4, int32(r.IntN(4)), int32(r.IntN(2))))
 		}
 		res = append(res, m.words(tl))
 	}
@@ -170,7 +170,7 @@ func TestSubtilesUpdate(t *testing.T) {
 			last.setPtr(16, sb)
 			last = sb
 		}
-		res = append(res, ctest_nox_xxx_tile_543C50(tl.ptr(0), 1, 1, 1, int32(r.IntN(4)), 1), m.words(tl))
+		res = append(res, ctest_nox_xxx_tile_543C50((*subtileNode)(tl.ptr(0)), 1, 1, 1, int32(r.IntN(4)), 1), m.words(tl))
 	}
 	require.Equal(t, "ba59f910a503c500ce2e0de24acfc3ffb224f0f8", hashResults(res...))
 }
@@ -212,7 +212,7 @@ func TestMapgenTilesSet(t *testing.T) {
 			if r.IntN(4) != 0 {
 				a3p = a3.addr(0)
 			}
-			res = append(res, ctest_sub_51DA70(x, y, a3p, int32(r.IntN(4)), int32(r.IntN(2))))
+			res = append(res, ctest_sub_51DA70(x, y, (*tilePlacement)(intPtr(a3p)), int32(r.IntN(4)), int32(r.IntN(2))))
 		} else {
 			if r.IntN(5) == 0 {
 				x = []int32{0, 127, -1}[r.IntN(3)]
@@ -228,7 +228,7 @@ func TestMapgenTilesSet(t *testing.T) {
 			if r.IntN(2) == 0 && x >= 0 && x < 5 && y >= 0 && y < 5 {
 				a4 = int32(m.cells[x].u32(44*int(y) + []int{4, 24}[r.IntN(2)]))
 			}
-			ctest_sub_543BC0(x, y, int32(r.IntN(4)), a4, a5, int32(r.IntN(3)))
+			ctest_sub_543BC0(x, y, int32(r.IntN(4)), a4, (*tilePlacement)(intPtr(a5)), int32(r.IntN(3)))
 		}
 		res = append(res, m.words(a3))
 	}

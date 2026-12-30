@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Functions of the rates and sequences of important messages of players, and of reports of flags,
@@ -31,7 +32,7 @@ type rateEntry38 struct {
 
 func sub_4E8390(a1 int32) int32 {
 	(*updateFlag38)(AsObjectP(intPtr(a1)).UpdateData).Field48 = 1
-	return sub_4D6A20(255, a1)
+	return sub_4D6A20(255, (*server.Object)(intPtr(a1)))
 }
 
 func sub_4E82C0(a1 uint8, a2, a3 int8, a4 int16) int32 {
@@ -51,7 +52,7 @@ func nox_xxx_mobInformOwnerHP_4EE4C0(obj *nox_object_t) {
 		return
 	}
 	if owner := unsafe.Pointer(AsObjectP(p).ObjOwner); owner != nil && uint8(AsObjectP(owner).ObjClass)&4 != 0 {
-		nox_xxx_netReportUnitCurrentHP_4D8620(unitPlayer(owner), (*uint32)(p))
+		nox_xxx_netReportUnitCurrentHP_4D8620(unitPlayer((*server.Object)(owner)), (*uint32)(p))
 	}
 }
 

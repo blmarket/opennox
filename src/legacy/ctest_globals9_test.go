@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -26,12 +29,12 @@ func ctest_sub_41F800(a1 unsafe.Pointer) int32 {
 	return sub_41F800((*int8)(a1))
 }
 
-func ctest_nox_xxx_spellBoxPointToWnd_45DE60(a1 int32, a2 int32, a3 int32) int32 {
+func ctest_nox_xxx_spellBoxPointToWnd_45DE60(a1 *quickBar, a2 int32, a3 int32) int32 {
 	return nox_xxx_spellBoxPointToWnd_45DE60(a1, a2, a3)
 }
 
-func ctest_sub_463370(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return sub_463370((*uint32)(a1), (*nox_point)(a2), (*uint32)(a3))
+func ctest_sub_463370(a1 unsafe.Pointer, a2 *nox_point, a3 unsafe.Pointer) int32 {
+	return sub_463370((*uint32)(a1), a2, (*uint32)(a3))
 }
 
 func ctest_sub_479BE0(a1 unsafe.Pointer, a2 int32, a3 uint32, a4 int32) int32 {
@@ -42,15 +45,15 @@ func ctest_sub_487360(a1 int32, a2 unsafe.Pointer, a3 unsafe.Pointer) unsafe.Poi
 	return unsafe.Pointer(sub_487360(a1, (**int32)(a2), (*int32)(a3)))
 }
 
-func ctest_nox_xxx_wndScrollBoxDraw_4B5620(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_wndScrollBoxDraw_4B5620((*uint32)(a1), a2)
+func ctest_nox_xxx_wndScrollBoxDraw_4B5620(a1 *nox_window, a2 int32) int32 {
+	return nox_xxx_wndScrollBoxDraw_4B5620(a1, a2)
 }
 
-func ctest_sub_521290(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(sub_521290((*int2)(a1)))
+func ctest_sub_521290(a1 *int2) unsafe.Pointer {
+	return unsafe.Pointer(sub_521290(a1))
 }
 
-func ctest_sub_548860(a1 int32, a2 int16) {
+func ctest_sub_548860(a1 *server.Object, a2 int16) {
 	sub_548860(a1, a2)
 }
 
@@ -62,16 +65,16 @@ func ctest_nox_xxx_decayDestroy_5117B0() int32 {
 	return nox_xxx_decayDestroy_5117B0()
 }
 
-func ctest_nox_xxx_decay_5116F0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_decay_5116F0((*nox_object_t)(a1))
+func ctest_nox_xxx_decay_5116F0(a1 *nox_object_t) int32 {
+	return nox_xxx_decay_5116F0(a1)
 }
 
 func ctest_nox_xxx_gameSetMapPath_409D70(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_gameSetMapPath_409D70((*int8)(a1)))
 }
 
-func ctest_nox_xxx_xferIndexedDirection_509E20(a1 int32, a2 unsafe.Pointer) int32 {
-	return nox_xxx_xferIndexedDirection_509E20(a1, (*int2)(a2))
+func ctest_nox_xxx_xferIndexedDirection_509E20(a1 int32, a2 *int2) int32 {
+	return nox_xxx_xferIndexedDirection_509E20(a1, a2)
 }
 
 func ctest_nox_xxx_playerApplyProtectionCRC_56FD50(a1 int32, a2 unsafe.Pointer, a3 int32) int32 {

@@ -4,8 +4,8 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/cryptfile"
 	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/opennox/v1/server/mapio"
 	"github.com/opennox/opennox/v1/server/xfer"
@@ -90,7 +90,7 @@ func (legacyMapIOHost) MapWallSize() mapio.Int2 {
 }
 func (legacyMapIOHost) SetMapWallSize(sz mapio.Int2) {
 	v := [2]int32{int32(sz.X), int32(sz.Y)}
-	nox_xxx_mapWall_426A80(&v[0])
+	nox_xxx_mapWall_426A80((*mapPoint)(unsafe.Pointer(&v[0])))
 }
 func (legacyMapIOHost) MapName() string { return GoString(nox_xxx_mapGetMapName_409B40()) }
 func (legacyMapIOHost) CurrentMapFilename() string {
@@ -173,7 +173,7 @@ func (legacyMapIOHost) WallSecretBlock(sec *server.SecretWallData) {
 }
 func (legacyMapIOHost) WallSecretFree(p unsafe.Pointer) { sub_4107A0(p) }
 func (legacyMapIOHost) WallBreakableListAdd(p unsafe.Pointer) {
-	nox_xxx_wallBreackableListAdd_410840(p)
+	nox_xxx_wallBreackableListAdd_410840((*server.Wall)(p))
 }
 func (legacyMapIOHost) WallWindowCountPtr() *uint16   { return memmap.PtrUint16(0x5D4594, 741336) }
 func (legacyMapIOHost) WallDestructCountPtr() *uint16 { return memmap.PtrUint16(0x5D4594, 741340) }
@@ -281,12 +281,12 @@ func (legacyMapIOHost) SegmentIntersects(a, b *mapio.Int4) bool {
 	return sub_427C80((*int4)(unsafe.Pointer(a)), (*int4)(unsafe.Pointer(b))) != 0
 }
 func (legacyMapIOHost) PointNearSegment(pt *mapio.Int2, seg *mapio.Int4, dist float32) bool {
-	return sub_427DF0(int32(uintptr(unsafe.Pointer(pt))), (*int32)(unsafe.Pointer(seg)), float32(dist)) != 0
+	return sub_427DF0((*int2)(unsafe.Pointer(pt)), (*int4)(unsafe.Pointer(seg)), float32(dist)) != 0
 }
 func (legacyMapIOHost) SetSecretCount(n int) { sub_4D72D0(int32(n)) }
 func (legacyMapIOHost) SetAmbientColor(rgb *[3]int32) {
 	v := [3]int32{int32(rgb[0]), int32(rgb[1]), int32(rgb[2])}
-	sub_469B90(&v[0])
+	sub_469B90((*rgb56)(unsafe.Pointer(&v[0])))
 }
 func (legacyMapIOHost) GetAmbientColor() *[3]uint32 {
 	return ambientColorPtr()
@@ -322,7 +322,7 @@ func (legacyMapIOHost) NextPlayerUnit(u *server.Object) *server.Object {
 	return asObjectS(nox_xxx_getNextPlayerUnit_4DA7F0(asObjectC(u)))
 }
 func (legacyMapIOHost) CallScriptEvent(cb *server.ScriptCallback, obj *server.Object, arg int) {
-	nox_xxx_scriptCallByEventBlock_502490(unsafe.Pointer(cb), unsafe.Pointer(obj), nil, int32(arg))
+	nox_xxx_scriptCallByEventBlock_502490(cb, (*server.Object)(unsafe.Pointer(obj)), nil, int32(arg))
 }
 func (legacyMapIOHost) QuestSecretFoundAward(obj *server.Object) {
 	sub_4D61F0(int32(uintptr(unsafe.Pointer(obj))))
@@ -390,7 +390,7 @@ func (legacyMapIOHost) FirstWaypoint() *server.Waypoint {
 	return (*server.Waypoint)(unsafe.Pointer(nox_xxx_waypointGetList_579860()))
 }
 func (legacyMapIOHost) NextWaypoint(wp *server.Waypoint) *server.Waypoint {
-	p := nox_xxx_waypointNext_579870(int32(uintptr(unsafe.Pointer(wp))))
+	p := nox_xxx_waypointNext_579870((*server.Waypoint)(unsafe.Pointer(wp)))
 	return (*server.Waypoint)(intPtr(p))
 }
 func (legacyMapIOHost) NewWaypoint(ind int32, x, y float32) *server.Waypoint {
@@ -441,7 +441,7 @@ func (legacyMapIOHost) CheckMapFile(name string) bool {
 	return nox_common_checkMapFile_4CFE10((*int8)(unsafe.Pointer(cs))) != 0
 }
 func (legacyMapIOHost) MapTypeFlagsFromInfo() uint32 {
-	return uint32(nox_xxx_mapGetTypeMB_4CFFA0(memmap.PtrOff(0x973F18, 2408)))
+	return uint32(nox_xxx_mapGetTypeMB_4CFFA0((*mapHeader52)(memmap.PtrOff(0x973F18, 2408))))
 }
 func (legacyMapIOHost) MapListEntries() []mapio.MapListEntry {
 	var out []mapio.MapListEntry
@@ -455,7 +455,7 @@ func (legacyMapIOHost) MapListEntries() []mapio.MapListEntry {
 	return out
 }
 func (legacyMapIOHost) MapListEntryFlags(ptr unsafe.Pointer) uint32 {
-	return uint32(sub_4CFFC0(int32(uintptr(ptr))))
+	return uint32(sub_4CFFC0((*mapListItem52)(ptr)))
 }
 func (legacyMapIOHost) QuestChoices() *[128]mapio.MapChoice {
 	return memmap.PtrT[[128]mapio.MapChoice](0x5D4594, 1525132)

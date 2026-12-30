@@ -6,8 +6,8 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_sub_48C580(a1 unsafe.Pointer, a2 int32) {
-	sub_48C580((*pixel8888)(a1), a2)
+func ctest_sub_48C580(a1 *pixel8888, a2 int32) {
+	sub_48C580(a1, a2)
 }
 
 func ctest_sub_453710() int32 {

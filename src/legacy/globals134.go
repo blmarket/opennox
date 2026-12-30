@@ -14,13 +14,13 @@ import (
 
 // sendTeam sends the team op (0xC4) of the team (at 57) of a1 and a3, unless of a1 or a2 of none,
 // or of the team (at 4) of a2 the same. Its result is of the low byte of a1, the team, or the send.
-func sendTeam(a1, a2 int32, a3 int16, op byte) int8 {
-	if a1 == 0 || a2 == 0 {
+func sendTeam(a1 int32, a2 *server.ObjectTeam, a3 int16, op byte) int8 {
+	if a1 == 0 || a2 == nil {
 		return int8(a1)
 	}
 	team := int8(uint8(asTeamP(intPtr(a1)).IDVal))
 	// (As the C code: of the team as signed, and the one of a2 as unsigned.)
-	if int32((*server.ObjectTeam)(intPtr(a2)).ID) == int32(team) {
+	if int32(a2.ID) == int32(team) {
 		return team
 	}
 	// (The bytes 8 and 9 are uninitialized in the C code.)
@@ -31,11 +31,11 @@ func sendTeam(a1, a2 int32, a3 int16, op byte) int8 {
 	return int8(nox_xxx_netClientSend2_4E53C0(31, unsafe.Pointer(&b[0]), 10, 0, 1))
 }
 
-func sub_419900(a1, a2 int32, a3 int16) int8 {
+func sub_419900(a1 int32, a2 *server.ObjectTeam, a3 int16) int8 {
 	return sendTeam(a1, a2, a3, 10)
 }
 
-func sub_419960(a1, a2 int32, a3 int16) int8 {
+func sub_419960(a1 int32, a2 *server.ObjectTeam, a3 int16) int8 {
 	return sendTeam(a1, a2, a3, 11)
 }
 
@@ -72,9 +72,9 @@ func sub_45D500(a1 int32) int32 {
 	return res
 }
 
-func sub_451920(a2 *uint32) int32 {
+func sub_451920(a2 *soundEvent) int32 {
 	// Resets the sound a2, and inits its timer (at 16) to 0x4000.
-	e := (*soundEvent)(unsafe.Pointer(a2))
+	e := a2
 	e.Enabled = 0
 	e.Mode = 0
 	e.Field8 = 0
@@ -89,7 +89,7 @@ func sub_451920(a2 *uint32) int32 {
 	e.Generation = 0
 	e.Frame = 0
 	e.Delay = 600
-	return int32(sub_4862E0(unsafe.Pointer(&e.Volume), 0x4000))
+	return int32(sub_4862E0(&e.Volume, 0x4000))
 }
 
 func sub_46AF00(a1 unsafe.Pointer) *wchar2_t {
@@ -129,7 +129,7 @@ func nox_xxx_cliUseCurePoison_4674E0(a1 int32) {
 	if p := unsafe.Pointer(nox_xxx_cliInventoryFirstItemByTT_467520(a1)); p != nil {
 		cell := (*shopGridSlot281)(p)
 		cell.Drawable.NetCode32 = cell.Count
-		nox_xxx_clientUse_465C70(int32(uintptr(unsafe.Pointer(cell.Drawable))))
+		nox_xxx_clientUse_465C70(cell.Drawable)
 	}
 }
 
@@ -144,10 +144,10 @@ func nox_xxx_clientSetAltWeapon_461550(a1 int32) int32 {
 	dword_5d4594_1062480 = uint32(a1)
 	sub_4619F0()
 	if dword_5d4594_1062480 == 0 {
-		return nox_xxx_clientReportSecondaryWeapon_4BF010(0)
+		return nox_xxx_clientReportSecondaryWeapon_4BF010(nil)
 	}
 	cell := (*shopGridSlot281)(intPtr(int32(dword_5d4594_1062480)))
 	cell.Drawable.NetCode32 = (*shopGridSlot281)(intPtr(a1)).Count
 	cell.Cost = 1
-	return nox_xxx_clientReportSecondaryWeapon_4BF010(int32(uintptr(unsafe.Pointer(cell.Drawable))))
+	return nox_xxx_clientReportSecondaryWeapon_4BF010(cell.Drawable)
 }

@@ -18,6 +18,6 @@ func ctest_nox_xxx_getSomeMapName_4D0CF0() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_getSomeMapName_4D0CF0())
 }
 
-func ctest_sub_4EF660(a1 unsafe.Pointer) int32 {
-	return sub_4EF660((*nox_object_t)(a1))
+func ctest_sub_4EF660(a1 *nox_object_t) int32 {
+	return sub_4EF660(a1)
 }

@@ -12,15 +12,15 @@ import (
 // observer mode, and of the icons of the pages of the book, ported to Go. They keep their C names
 // and signatures, for the C code that calls them.
 
-func sub_438E30(a1 *uint32, a2 int32) int32 {
+func sub_438E30(a1 *nox_window, a2 int32) int32 {
 	// Draws the window a1 of the world: its image (the one at 76 for the flags 2 or 4 of its draw
 	// data at 36, the one at 60 otherwise) at its position and its point of the images (at 96 and
 	// 100), then the static texts of its children (of the first one at 400 and the next ones at
 	// 388; of the style 2048 at 44, not hidden of the flag 0x10 at 4): the strings of the first
 	// word of the data of their widgets (at 32), in white, of their fonts (at 236), styled, at the
 	// position of a1 and their offsets (at 16 and 20).
-	win := (*nox_window)(unsafe.Pointer(a1))
-	x, y := winPos(unsafe.Pointer(win))
+	win := a1
+	x, y := winPos(win)
 	dy := int32(win.draw_data.img_py)
 	img := win.draw_data.bg_image
 	if win.draw_data.field_0&6 != 0 {
@@ -37,7 +37,7 @@ func sub_438E30(a1 *uint32, a2 int32) int32 {
 	return 1
 }
 
-func sub_4625D0(a1 *uint32) int32 {
+func sub_4625D0(a1 *nox_window) int32 {
 	// Draws the slot of the secondary weapon of the inventory (but in the mode 5 at 1049864), for
 	// the window a1 of a bottom below the top of the screen (of its position and its height,
 	// signed): in white, the drawable of the cell of the weapon (at 1062480, if any, of its
@@ -47,7 +47,7 @@ func sub_4625D0(a1 *uint32) int32 {
 	if dword_5d4594_1049864 == 5 {
 		return 1
 	}
-	win := (*nox_window)(unsafe.Pointer(a1))
+	win := a1
 	var px, py uint32
 	nox_client_wndGetPosition_46AA60(win, &px, &py)
 	var w, h int32
@@ -69,12 +69,12 @@ func sub_4625D0(a1 *uint32) int32 {
 	return 1
 }
 
-func sub_48C9F0(a1 *int32) int32 {
+func sub_48C9F0(a1 *nox_window) int32 {
 	// Draws the icon of the observer mode (of a player at dword_8531A0_2576): its tooltip (of the
 	// draw data at 36 of the window at 1193712) of the string of the mode, and the image of the
 	// window a1 (at 60) at its position and its point of the images (at 96 and 100).
-	win := (*nox_window)(unsafe.Pointer(a1))
-	x, y := winPos(unsafe.Pointer(win))
+	win := a1
+	x, y := winPos(win)
 	x += int32(win.draw_data.img_px)
 	y += int32(win.draw_data.img_py)
 	if dword_8531A0_2576 != 0 {
@@ -85,7 +85,7 @@ func sub_48C9F0(a1 *int32) int32 {
 	return 1
 }
 
-func nox_xxx_bookDrawIconFn_45CB30(a1 *uint32) int32 {
+func nox_xxx_bookDrawIconFn_45CB30(a1 *nox_window) int32 {
 	// Draws the icon of the page of the book (at 1046868) at the position of the window a1, of the
 	// spell of its index (at 1046932, of the spells at 1046960): of the page 0, the icon of the
 	// spell (of a player at 1047516 of a class at 2251) or of the ability (of no class); of the
@@ -112,7 +112,7 @@ func nox_xxx_bookDrawIconFn_45CB30(a1 *uint32) int32 {
 		img = unsafe.Pointer(nox_xxx_spellGetAbilityIcon_425310(int(int32(spell())), 0))
 	}
 	if img != nil {
-		x, y := winPos(unsafe.Pointer(a1))
+		x, y := winPos(a1)
 		nox_client_drawImageAt_47D2C0((*nox_video_bag_image_t)(img), int(x), int(y))
 	}
 	return 1

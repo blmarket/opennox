@@ -65,8 +65,8 @@ func ctest_sub_486FE0(a1 int32) unsafe.Pointer {
 	return unsafe.Pointer(sub_486FE0(a1))
 }
 
-func ctest_sub_4872C0(a1 unsafe.Pointer) {
-	sub_4872C0((*nox_audio_channel_t)(a1))
+func ctest_sub_4872C0(a1 *nox_audio_channel_t) {
+	sub_4872C0(a1)
 }
 
 func ctest_sub_431290() {

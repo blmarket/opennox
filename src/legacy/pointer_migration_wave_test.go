@@ -314,7 +314,7 @@ func TestGlobals355MapGenRoomHelpers(t *testing.T) {
 	ts.MidRoomSize = 10
 	ts.RoomVariance = 2
 	ts.UseDoors = 1
-	r := nox_xxx_mapGenPrepareRoom_521990(int32(uintptr(unsafe.Pointer(ts))))
+	r := nox_xxx_mapGenPrepareRoom_521990(ts)
 	if r == nil {
 		t.Fatalf("nox_xxx_mapGenPrepareRoom_521990 returned nil")
 	}

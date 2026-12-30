@@ -10,16 +10,16 @@ func ctestvar_dword_5d4594_1599588() (unsafe.Pointer, int) {
 	return unsafe.Pointer(&dword_5d4594_1599588), int(unsafe.Sizeof(dword_5d4594_1599588))
 }
 
-func ctest_nox_xxx_readStr_517090(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_readStr_517090((*FILE)(a1), (*uint8)(a2))
+func ctest_nox_xxx_readStr_517090(a1 *FILE, a2 unsafe.Pointer) int32 {
+	return nox_xxx_readStr_517090(a1, (*uint8)(a2))
 }
 
-func ctest_sub_51E570(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return sub_51E570((*FILE)(a1), (*uint8)(a2))
+func ctest_sub_51E570(a1 *FILE, a2 unsafe.Pointer) int32 {
+	return sub_51E570(a1, (*uint8)(a2))
 }
 
-func ctest_nox_xxx_parseString_409470(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_parseString_409470((*FILE)(a1), (*uint8)(a2))
+func ctest_nox_xxx_parseString_409470(a1 *FILE, a2 unsafe.Pointer) int32 {
+	return nox_xxx_parseString_409470(a1, (*uint8)(a2))
 }
 
 func ctest_sub_502A50(a1 unsafe.Pointer) int32 {

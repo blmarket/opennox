@@ -18,7 +18,7 @@ func sub_4189D0() *int8 {
 	var v0 *nox_team_t
 	v1 := uint8(32)
 	for i := nox_server_teamFirst_418B10(); i != nil; i = nox_server_teamNext_418B60(i) {
-		if v3 := uint8(sub_418BC0(int32(uintptr(unsafe.Pointer(i))))); v3 < v1 {
+		if v3 := uint8(sub_418BC0((*server.Team)(unsafe.Pointer(i)))); v3 < v1 {
 			v1 = v3
 			v0 = i
 		}
@@ -41,7 +41,7 @@ func sub_418E40(a1p, a2p unsafe.Pointer) *uint32 {
 	if tm.Field44 == a2 {
 		tm.Field44 = objTeam.Field0
 	} else {
-		result := (*uint32)(intPtr(nox_xxx_teamCheckSmth_418C60(int32(uintptr(a1p)))))
+		result := (*uint32)(intPtr(nox_xxx_teamCheckSmth_418C60((*server.Team)(a1p))))
 		if result == nil {
 			return nil
 		}
@@ -115,17 +115,17 @@ func nox_server_scriptMoveTo_5123C0(a1, a2 int32) *int32 {
 	if uint8(AsObjectP(p).ObjClass)&2 != 0 {
 		v3 := AsObjectP(p).UpdateData
 		nox_xxx_monsterClearActionStack_50A3A0((*nox_object_t)(p))
-		if v := pushAction(p, 32, "nox_server_scriptMoveTo_5123C0"); v != nil {
+		if v := pushAction((*nox_object_t)(p), 32, "nox_server_scriptMoveTo_5123C0"); v != nil {
 			(*server.AIStackItem)(v).Args[0] = uintptr(8)
 		}
 		if asWaypoint(wp).PointsCnt != 0 {
-			if v := pushAction(p, 10, "nox_server_scriptMoveTo_5123C0"); v != nil {
+			if v := pushAction((*nox_object_t)(p), 10, "nox_server_scriptMoveTo_5123C0"); v != nil {
 				act := (*server.AIStackItem)(v)
 				act.Args[0] = uintptr(uint32(a2))
 				act.Args[2] = (act.Args[2] &^ 0xFF) | uintptr(uint8(asMonsterUpdate(v3).Field333))
 			}
 		}
-		res := pushAction(p, 8, "nox_server_scriptMoveTo_5123C0")
+		res := pushAction((*nox_object_t)(p), 8, "nox_server_scriptMoveTo_5123C0")
 		if res != nil {
 			(*server.AIStackItem)(res).Args[0] = uintptr(math.Float32bits(asWaypoint(wp).PosVec.X))
 			(*server.AIStackItem)(res).Args[1] = uintptr(math.Float32bits(asWaypoint(wp).PosVec.Y))

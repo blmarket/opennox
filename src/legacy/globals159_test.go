@@ -4,6 +4,7 @@ import (
 	"image"
 	"testing"
 
+	"github.com/opennox/opennox/v1/client"
 	"github.com/stretchr/testify/require"
 )
 
@@ -31,7 +32,7 @@ func TestOptionsBouncesTrades(t *testing.T) {
 			d := newCmem(t, ctestDrawableSize)
 			d.set16(104, uint16([]int{0, 1, 2, 0x7FFF, 0x8000, 0xFFFF, 0xFFF0, r.IntN(0x10000)}[r.IntN(8)]))
 			d[296] = []uint8{0, 1, 2, 3, 10, 0x7F, 0x80, 0xFC, 0xFD, 0xFE, 0xFF, uint8(r.Uint32())}[r.IntN(12)]
-			ret = []any{ctest_sub_4B69F0(d.addr(0)), d.u16(104), d[296]}
+			ret = []any{ctest_sub_4B69F0((*client.Drawable)(intPtr(d.addr(0)))), d.u16(104), d[296]}
 		default:
 			// The entries of the trade (of their sprites at 0, of their types at 108 and flags at
 			// 112, and their counts at 4), some free, or none.

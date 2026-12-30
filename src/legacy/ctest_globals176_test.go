@@ -10,12 +10,12 @@ func ctest_nox_xxx_collidePickup_4E8DF0(a1 int32, a2 int32) int32 {
 	return nox_xxx_collidePickup_4E8DF0(a1, a2)
 }
 
-func ctest_nox_xxx_removePoison_4EE9D0(a1 unsafe.Pointer) {
-	nox_xxx_removePoison_4EE9D0((*nox_object_t)(a1))
+func ctest_nox_xxx_removePoison_4EE9D0(a1 *nox_object_t) {
+	nox_xxx_removePoison_4EE9D0(a1)
 }
 
-func ctest_nox_xxx_updatePoison_4EE8F0(a1 unsafe.Pointer, a2 int32) {
-	nox_xxx_updatePoison_4EE8F0((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_updatePoison_4EE8F0(a1 *nox_object_t, a2 int32) {
+	nox_xxx_updatePoison_4EE8F0(a1, a2)
 }
 
 func ctest_nox_xxx_pickupFood_4F3350(a1 int32, a2 int32, a3 int32) int32 {

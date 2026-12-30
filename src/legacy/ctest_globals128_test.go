@@ -2,7 +2,11 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -10,23 +14,23 @@ func ctest_sub_4D90E0(a1 int32, a2 int8) int32 {
 	return sub_4D90E0(a1, a2)
 }
 
-func ctest_nox_xxx_clientUse_465C70(a1 int32) {
+func ctest_nox_xxx_clientUse_465C70(a1 *client.Drawable) {
 	nox_xxx_clientUse_465C70(a1)
 }
 
-func ctest_nox_xxx_clientCollideOrUse_42E810(a1 unsafe.Pointer) {
-	nox_xxx_clientCollideOrUse_42E810((*nox_drawable)(a1))
+func ctest_nox_xxx_clientCollideOrUse_42E810(a1 *nox_drawable) {
+	nox_xxx_clientCollideOrUse_42E810(a1)
 }
 
 func ctest_sub_478040() int32 {
 	return sub_478040()
 }
 
-func ctest_nox_xxx_clientDrop_465BE0(a1 unsafe.Pointer) int32 {
-	return nox_xxx_clientDrop_465BE0((*int2)(a1))
+func ctest_nox_xxx_clientDrop_465BE0(a1 *int2) int32 {
+	return nox_xxx_clientDrop_465BE0(a1)
 }
 
-func ctest_nox_xxx_netSendReportNPC_4D93A0(a1 int32, a2 int32) unsafe.Pointer {
+func ctest_nox_xxx_netSendReportNPC_4D93A0(a1 int32, a2 *server.Object) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_netSendReportNPC_4D93A0(a1, a2))
 }
 

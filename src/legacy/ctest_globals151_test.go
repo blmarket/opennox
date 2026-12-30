@@ -6,7 +6,7 @@ import "unsafe"
 
 var _ unsafe.Pointer
 
-func ctest_nox_ai_action_pop_532100(a1 int32) int8 {
+func ctest_nox_ai_action_pop_532100(a1 *nox_object_t) int8 {
 	return nox_ai_action_pop_532100(a1)
 }
 

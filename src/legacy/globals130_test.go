@@ -66,20 +66,20 @@ func TestSoundTimersWindows(t *testing.T) {
 			var v any
 			switch r.IntN(4) {
 			case 0:
-				v = ctest_sub_452F50(int32(a1.addr(0)), a2)
+				v = ctest_sub_452F50((*soundInstance)(intPtr(int32(a1.addr(0)))), a2)
 			case 1:
-				v = ctest_sub_452F80(int32(a1.addr(0)), a2) == nil
+				v = ctest_sub_452F80((*soundInstance)(intPtr(int32(a1.addr(0)))), a2) == nil
 			case 2:
-				v = ctest_sub_452FE0(int32(a1.addr(0)), a2)
+				v = ctest_sub_452FE0((*soundInstance)(intPtr(int32(a1.addr(0)))), a2)
 			default:
-				v = ctest_sub_452EE0(int32(a1.addr(0)), a2)
+				v = ctest_sub_452EE0((*soundInstance)(intPtr(int32(a1.addr(0)))), a2)
 			}
 			ret = []any{v, a1[184:].clone()}
 		case 4:
 			p := winP()
 			a2 := int32(8809 + r.IntN(8))
 			a3 := a2 + int32(r.IntN(4)) - 1
-			ctest_sub_46ACE0(p, a2, a3, int32([]int{0, 1, 2}[r.IntN(3)]))
+			ctest_sub_46ACE0((*nox_window)(p), a2, a3, int32([]int{0, 1, 2}[r.IntN(3)]))
 		case 5:
 			modal.set32(0, win())
 			ok.set32(0, uint32(r.IntN(3)))

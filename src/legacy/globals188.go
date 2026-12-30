@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
@@ -57,18 +58,18 @@ func sub_4BD840(a3 *nox_audio_voice_t) {
 	// its channel (at 132): at 88, and at 184 (of none).
 	v1 := a3.field_132
 	v2 := unsafe.Pointer(&a3.field_176[0])
-	sub_4864A0(v2)
-	sub_486570(v2, unsafe.Pointer(&a3.field_16[0]))
-	sub_486620(unsafe.Pointer(&a3.field_16[0]))
+	sub_4864A0((*interp.TimerGroup)(v2))
+	sub_486570((*interp.TimerGroup)(v2), (*interp.TimerGroup)(unsafe.Pointer(&a3.field_16[0])))
+	sub_486620((*interp.TimerGroup)(unsafe.Pointer(&a3.field_16[0])))
 	if a3.field_112 != nil {
-		sub_486570(v2, a3.field_112)
-		sub_486620(a3.field_112)
+		sub_486570((*interp.TimerGroup)(v2), (*interp.TimerGroup)(a3.field_112))
+		sub_486620((*interp.TimerGroup)(a3.field_112))
 	}
 	if v3 := a3.field_116; v3 != nil {
-		sub_486570(v2, v3)
+		sub_486570((*interp.TimerGroup)(v2), (*interp.TimerGroup)(v3))
 	}
-	sub_486570(v2, unsafe.Pointer(&v1.field_88[0]))
+	sub_486570((*interp.TimerGroup)(v2), (*interp.TimerGroup)(unsafe.Pointer(&v1.field_88[0])))
 	if v1.field_184 != nil {
-		sub_486570(v2, v1.field_184)
+		sub_486570((*interp.TimerGroup)(v2), (*interp.TimerGroup)(v1.field_184))
 	}
 }

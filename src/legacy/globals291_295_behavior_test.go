@@ -163,23 +163,23 @@ func TestGlobals295NetSpriteAndQuestSpawnPointerBehavior(t *testing.T) {
 	// Branch A: TypeInd == 2386972 -> Op 57, State = UpdateData[20].
 	obj.TypeInd = 101
 	stU8(ud, 20, 0xAB)
-	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(unsafe.Pointer(obj))))
 
 	// Branch B: TypeInd == 2386980 -> Op 57, State = ^(ObjFlags>>24)&1.
 	obj.TypeInd = 102
 	obj.ObjFlags = 0
-	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(unsafe.Pointer(obj))))
 
 	// Branch C: TypeInd == 2386976 -> Op 0xB4, State = UpdateData[0]&1.
 	obj.TypeInd = 103
 	stU8(ud, 0, 3)
-	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(unsafe.Pointer(obj))))
 
 	// Branch D: ObjClass & 0x4000 -> Op 57, State = UpdateData[16] >> 2.
 	obj.TypeInd = 200
 	obj.ObjClass = object.Class(0x4000)
 	stU8(ud, 16, 0x1C)
-	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(unsafe.Pointer(obj))))
 
 	// Branch E: ObjClass & 0x8000 -> follows UpdateData[1] pointer to linked obj's UpdateData[16] >> 2.
 	linked, freeLinked := alloc.New(server.Object{})
@@ -190,12 +190,12 @@ func TestGlobals295NetSpriteAndQuestSpawnPointerBehavior(t *testing.T) {
 	linked.UpdateData = linkedUD
 	obj.ObjClass = object.Class(0x8000)
 	stU32(ud, 4, uint32(uintptr(unsafe.Pointer(linked))))
-	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(unsafe.Pointer(obj))))
 
 	// Branch F: ObjClass & 0x80 -> Op 0xB2, State = UpdateData[12].
 	obj.ObjClass = object.Class(0x80)
 	stU8(ud, 12, 0x77)
-	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(unsafe.Pointer(obj))))
+	require.Equal(t, int32(1), ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(unsafe.Pointer(obj))))
 
 	// 2. nox_xxx_netPlayerObjSend_518C30: health delta sync at UpdateData[6+plInd], state byte [88], frame/direction packing.
 	pl1 := s.Players.NewRaw(1)
@@ -225,7 +225,7 @@ func TestGlobals295NetSpriteAndQuestSpawnPointerBehavior(t *testing.T) {
 	pud2.Field41 = 199
 	stU16(unsafe.Pointer(pud2), (6+int(pl1.PlayerInd))*2, 100)
 
-	res := ctest_nox_xxx_netPlayerObjSend_518C30(unsafe.Pointer(p1Obj), unsafe.Pointer(p2Obj), 0, 1)
+	res := ctest_nox_xxx_netPlayerObjSend_518C30((*nox_object_t)(unsafe.Pointer(p1Obj)), (*nox_object_t)(unsafe.Pointer(p2Obj)), 0, 1)
 	require.Equal(t, int32(1), res)
 	// Health snapshot at int16[6+pl1.PlayerInd] must now equal hp2.Cur (85).
 	require.Equal(t, uint16(85), ldU16(unsafe.Pointer(pud2), (6+int(pl1.PlayerInd))*2))
@@ -248,6 +248,6 @@ func TestGlobals295NetSpriteAndQuestSpawnPointerBehavior(t *testing.T) {
 	pos, freePos := alloc.New([2]float32{})
 	defer freePos()
 	*pos = [2]float32{320.0, 480.0}
-	ctest_nox_xxx_spawnHecubahQuest_51A5A0(unsafe.Pointer(pos))
-	ctest_nox_xxx_spawnNecroQuest_51A7A0(unsafe.Pointer(pos))
+	ctest_nox_xxx_spawnHecubahQuest_51A5A0((*float2)(unsafe.Pointer(pos)))
+	ctest_nox_xxx_spawnNecroQuest_51A7A0((*float2)(unsafe.Pointer(pos)))
 }

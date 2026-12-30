@@ -55,7 +55,7 @@ func TestMapGenRoomsTimeouts(t *testing.T) {
 			decor := newCmem(t, 224)
 			decor.set32(84, h)
 			decor.set32(88, uint32(1+r.IntN(n)))
-			p := ctest_sub_5244D0(decor.ptr(0))
+			p := ctest_sub_5244D0((*nox_mapgen_decor_t)(decor.ptr(0)))
 			ret = []any{wfs.ref(uint32(uintptr(p))), ncalls}
 		case 1:
 			// The room (of its kind at 0, width at 12 and height at 16), and the chances.
@@ -65,7 +65,7 @@ func TestMapGenRoomsTimeouts(t *testing.T) {
 			room.set32(16, []uint32{0, 1, 5, 0xFFFFFFFF, r.Uint32()}[r.IntN(5)])
 			shapes.set32(0, []uint32{0, 50, 100, 0xFFFFFFFF, uint32(r.IntN(101))}[r.IntN(5)])
 			shapes.set32(4, []uint32{0, 50, 100, 0xFFFFFFFF, uint32(r.IntN(101))}[r.IntN(5)])
-			ret = []any{ctest_sub_4D5D20(room.ptr(0)), ncalls}
+			ret = []any{ctest_sub_4D5D20((*nox_mapgen_room_t)(room.ptr(0))), ncalls}
 		case 2:
 			// The rooms (of their links at 88, and counts at 216), and the direction.
 			rooms := testMems{newCmem(t, 376), newCmem(t, 376)}
@@ -80,7 +80,7 @@ func TestMapGenRoomsTimeouts(t *testing.T) {
 			for i, d := range r.Perm(4) {
 				opposite.set32(4*i, uint32(d))
 			}
-			v := ctest_sub_521A70(rooms[0].ptr(0), rooms[1].ptr(0), int32(r.IntN(4)))
+			v := ctest_sub_521A70((*nox_mapgen_room_t)(rooms[0].ptr(0)), (*nox_mapgen_room_t)(rooms[1].ptr(0)), int32(r.IntN(4)))
 			ret = []any{v, rooms.words()}
 		case 3:
 			// The room (of its objects at 368), of the objects (of their kinds at 0, and next at 24).
@@ -104,7 +104,7 @@ func TestMapGenRoomsTimeouts(t *testing.T) {
 				h, _ := linkList(objs, 24, -1)
 				room.set32(368, h)
 			}
-			p := ctest_sub_521C10(room.ptr(0))
+			p := ctest_sub_521C10((*nox_mapgen_room_t)(room.ptr(0)))
 			var left []uint32
 			for q := room.u32(368); q != 0; q = cmemAt(unsafe.Pointer(uintptr(q)), 28).u32(24) {
 				left = append(left, objs.ref(q))

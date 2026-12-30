@@ -11,14 +11,14 @@ import (
 // disengage effects (and play their sounds), and play the sounds of materials, ported to Go. They
 // keep their C names and signatures, for the C code that calls them.
 
-func nox_xxx_enchantItemTestInventory_4DFBB0(a1 int32, a2 int8) int32 {
+func nox_xxx_enchantItemTestInventory_4DFBB0(a1 *server.Object, a2 int8) int32 {
 	// Whether an item (of the flag 0x100 at 16, and the classes 0x13001000) of the inventory of a1
 	// (at 504, of nexts at 496) has a modifier (of the 4 at 692, of values at 112) of the
 	// enchantment a2 (of the table, of 20 bytes, at 200160).
-	if a1 == 0 || a2 == 0 {
+	if a1 == nil || a2 == 0 {
 		return 0
 	}
-	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+	for it := unsafe.Pointer(a1.InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		if uint32(AsObjectP(it).ObjFlags)&0x100 == 0 || uint32(AsObjectP(it).ObjClass)&0x13001000 == 0 {
 			continue
 		}
@@ -40,7 +40,7 @@ func nox_xxx_enchantItemTestInventory_4DFBB0(a1 int32, a2 int8) int32 {
 // disengage clears the effect (at 440) of the object a2, unless an item of its inventory has the
 // enchantment of it, and plays its sound.
 func disengage(a2 int32, flag uint8, snd int32) {
-	if nox_xxx_enchantItemTestInventory_4DFBB0(a2, int8(flag)) == 0 {
+	if nox_xxx_enchantItemTestInventory_4DFBB0((*server.Object)(intPtr(a2)), int8(flag)) == 0 {
 		AsObjectP(intPtr(a2)).Field110 &^= uint32(flag)
 	}
 	nox_xxx_aud_501960(snd, (*nox_object_t)(intPtr(a2)), 0, 0)

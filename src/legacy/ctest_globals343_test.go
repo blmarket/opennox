@@ -5,11 +5,11 @@ import "unsafe"
 func g343CollideArrow(a1, a2 unsafe.Pointer) {
 	nox_xxx_collideArrow_4EB490(int32(uintptr(a1)), int32(uintptr(a2)))
 }
-func g343CollideBearTrap(a1, a2 unsafe.Pointer) {
-	nox_xxx_collideBearTrap_4EB890((*int32)(a1), int32(uintptr(a2)))
+func g343CollideBearTrap(a1 unsafe.Pointer, a2 *nox_object_t) {
+	nox_xxx_collideBearTrap_4EB890((*int32)(a1), a2)
 }
-func g343CollidePoisonGasTrap(a1, a2 unsafe.Pointer) {
-	nox_xxx_collidePoisonGasTrap_4EB910((*int32)(a1), int32(uintptr(a2)))
+func g343CollidePoisonGasTrap(a1 unsafe.Pointer, a2 *nox_object_t) {
+	nox_xxx_collidePoisonGasTrap_4EB910((*int32)(a1), a2)
 }
 func g343CollideBall(a1, a2 unsafe.Pointer) {
 	nox_xxx_collideBall_4EBA00(int32(uintptr(a1)), int32(uintptr(a2)))

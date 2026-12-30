@@ -215,7 +215,7 @@ func TestMoversTeamsEscortsRoamsFrames(t *testing.T) {
 			}
 			a2 := int32([]int{0, 1, 2, 31, 0x81, 255}[r.IntN(6)])
 			a3 := int32(r.IntN(6)) | []int32{0, 0, 0, 0x10000, -0x80000000, 0x7FFF0000}[r.IntN(6)]
-			ctest_sub_4198A0(a1, a2, a3)
+			ctest_sub_4198A0((*server.ObjectTeam)(intPtr(a1)), a2, a3)
 			ret = []any{net.sent(), net.seqs.clone()}
 		case 3:
 			// The players (of their units at 2056, of the class 4 at 8 of the nexts, and their player
@@ -265,7 +265,7 @@ func TestMoversTeamsEscortsRoamsFrames(t *testing.T) {
 				a1.setPtr(508, all[r.IntN(len(all))])
 			}
 			s.Rand.Logic.Reset(r.IntN(10000))
-			v := ctest_nox_xxx_monsterGetObjEscortName_546600(a1.addr(0))
+			v := ctest_nox_xxx_monsterGetObjEscortName_546600((*server.Object)(intPtr(a1.addr(0))))
 			ret = []any{exactRef(all, uint32(v)), ud[1340:].clone(), s.Rand.Logic.Index()}
 		default:
 			// The windows (shown of no flag 0x10 at 4, or not), or none; the flags; the window at

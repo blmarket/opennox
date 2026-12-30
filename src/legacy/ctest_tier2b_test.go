@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -11,23 +14,23 @@ func ctest_sub_531E90(a1 int32) int32 {
 }
 
 func ctest_sub_544740(a1 int32) int32 {
-	return sub_544740(a1)
+	return sub_544740((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_544750(a1 int32) int32 {
-	return sub_544750(a1)
+	return sub_544750((*server.Object)(intPtr(a1)))
 }
 
 func ctest_nox_xxx_mobActionReturnToHome_544920(a1 int32) int32 {
-	return nox_xxx_mobActionReturnToHome_544920(a1)
+	return nox_xxx_mobActionReturnToHome_544920((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_544930(a1 int32) int32 {
-	return sub_544930(a1)
+	return sub_544930((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_544940(a1 int32) int32 {
-	return sub_544940(a1)
+	return sub_544940((*server.Object)(intPtr(a1)))
 }
 
 func ctest_nox_xxx_monsterCanCast2_5455B0(a1 int32) int32 {
@@ -35,11 +38,11 @@ func ctest_nox_xxx_monsterCanCast2_5455B0(a1 int32) int32 {
 }
 
 func ctest_sub_5456B0(a1 int32) int32 {
-	return sub_5456B0(a1)
+	return sub_5456B0((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_5456C0(a1 int32) int32 {
-	return sub_5456C0(a1)
+	return sub_5456C0((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_545B60(a1 int32, a2 uint8) int32 {
@@ -47,14 +50,14 @@ func ctest_sub_545B60(a1 int32, a2 uint8) int32 {
 }
 
 func ctest_sub_546410(a1 int32) int32 {
-	return sub_546410(a1)
+	return sub_546410((*server.Object)(intPtr(a1)))
 }
 
 func ctest_sub_546420(a1 int32) int32 {
-	return sub_546420(a1)
+	return sub_546420((*server.Object)(intPtr(a1)))
 }
 
-func ctest_sub_547EE0(a1 int32, a2 uint8) int32 {
+func ctest_sub_547EE0(a1 *nox_waypoint_t, a2 uint8) int32 {
 	return sub_547EE0(a1, a2)
 }
 
@@ -66,6 +69,6 @@ func ctest_nox_xxx_protectionStringCRCLen_56FAE0(a1 unsafe.Pointer, a2 uint32) i
 	return nox_xxx_protectionStringCRCLen_56FAE0((*int32)(a1), a2)
 }
 
-func ctest_nox_xxx_wnd_46ABB0(a1 unsafe.Pointer, a2 int32) int32 {
-	return nox_xxx_wnd_46ABB0((*nox_window)(a1), a2)
+func ctest_nox_xxx_wnd_46ABB0(a1 *nox_window, a2 int32) int32 {
+	return nox_xxx_wnd_46ABB0(a1, a2)
 }

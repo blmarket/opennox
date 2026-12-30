@@ -75,7 +75,7 @@ func TestSoundsFreesCachesDrawRecords(t *testing.T) {
 				freed = append(freed, fl)
 			}
 			free.setPtr(0, fl)
-			ctest_nox_common_list_clear_425760(head.ptr(0))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(head.ptr(0)))
 			sndHead.set32(24, word())
 			// The extra sound (of a block too), out of the list, of its links to the head: the
 			// callbacks of the voices link it to the list (of the next of their sounds), for the
@@ -173,12 +173,12 @@ func TestSoundsFreesCachesDrawRecords(t *testing.T) {
 				cc.setPtr(4, f4)
 				cc.setPtr(8, f8)
 				cc.set32(24, small())
-				ctest_nox_common_list_clear_425760(cc.ptr(12))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(cc.ptr(12)))
 				for i, ne := 0, r.IntN(4); i < ne; i++ {
 					e := newCmem(t, 88)
 					e.set32(4+8, uint32(i+1))
 					e.set32(4+12, uint32(r.IntN(2)))
-					ctest_nox_common_list_clear_425760(e.ptr(4 + 32))
+					ctest_nox_common_list_clear_425760((*nox_list_item_t)(e.ptr(4 + 32)))
 					live = append(live, e)
 					nc := r.IntN(3)
 					for j := 0; j < nc; j++ {
@@ -296,7 +296,7 @@ func TestSoundsFreesCachesDrawRecords(t *testing.T) {
 				}
 				ret = append(ret.([]any), words, ctest188Usable(p) >= 28,
 					list(ldPtr(p, 4), n4, n4*(chunk+4)+4), list(ldPtr(p, 8), a3, a3*88+4))
-				ctest_sub_4BD3C0(p)
+				ctest_sub_4BD3C0((*nox_audio_sample_cache_t)(p))
 			}
 		default:
 			// The record of the drawable: its images (of memory the C code frees) in the slots of

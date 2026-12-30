@@ -3,6 +3,7 @@ package legacy
 import (
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client/audio/music"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/ccall"
 )
@@ -124,7 +125,7 @@ func sub_41C780(a1 int32) int32 {
 	var v6 [4]uint32
 	var v4 int32
 	if nox_crypt_IsReadOnly() == 0 {
-		sub_43DD10(unsafe.Pointer(&v6))
+		sub_43DD10((*music.MusicState)(unsafe.Pointer(&v6)))
 		v4 = sub_43DB20()
 	}
 	rw250(unsafe.Pointer(&v6[3]), 4)
@@ -143,7 +144,7 @@ func sub_41C780(a1 int32) int32 {
 		rw250(unsafe.Pointer(&v2[1]), 4)
 	}
 	if nox_crypt_IsReadOnly() == 1 && !nox_common_gameFlags_check_40A5C0(0x2000) {
-		sub_43D9E0(unsafe.Pointer(&v6))
+		sub_43D9E0((*music.MusicState)(unsafe.Pointer(&v6)))
 		sub_43DB30(v4)
 	}
 	return 1

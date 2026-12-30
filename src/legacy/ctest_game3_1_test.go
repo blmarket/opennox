@@ -22,19 +22,19 @@ func ctest_sub_4BD300(a1 unsafe.Pointer, a2 int32) int32 {
 	return sub_4BD300((*uint32)(a1), a2)
 }
 
-func ctest_sub_4BD420(a1 unsafe.Pointer, a2 int32) unsafe.Pointer {
-	return unsafe.Pointer(sub_4BD420((*nox_audio_sample_cache_t)(a1), a2))
+func ctest_sub_4BD420(a1 *nox_audio_sample_cache_t, a2 int32) unsafe.Pointer {
+	return unsafe.Pointer(sub_4BD420(a1, a2))
 }
 
 func ctest_sub_4BD650(a1 int32) int32 {
 	return sub_4BD650(a1)
 }
 
-func ctest_sub_4BD660(a1 int32) int32 {
+func ctest_sub_4BD660(a1 *refCountRec) int32 {
 	return sub_4BD660(a1)
 }
 
-func ctest_sub_4BD680(a1 int32) int32 {
+func ctest_sub_4BD680(a1 *refCountRec) int32 {
 	return sub_4BD680(a1)
 }
 
@@ -62,11 +62,11 @@ func ctest_sub_4BE320() int32 {
 	return sub_4BE320()
 }
 
-func ctest_sub_4C1710(a1 int32, a2 int32) int32 {
+func ctest_sub_4C1710(a1 *shopGridSlot281, a2 int32) int32 {
 	return sub_4C1710(a1, a2)
 }
 
-func ctest_sub_4C1760(a1 int32, a2 int32) int32 {
+func ctest_sub_4C1760(a1 *shopGridSlot281, a2 int32) int32 {
 	return sub_4C1760(a1, a2)
 }
 

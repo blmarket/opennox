@@ -63,7 +63,7 @@ func TestNetRatesFlags(t *testing.T) {
 			if r.IntN(8) == 0 {
 				p = nil
 			}
-			ctest_nox_xxx_mobInformOwnerHP_4EE4C0(p)
+			ctest_nox_xxx_mobInformOwnerHP_4EE4C0((*nox_object_t)(p))
 		case 3:
 			ret = ctest_nox_xxx_playerResetImportantCtr_4E4F40(a1)
 		case 4:

@@ -112,12 +112,12 @@ func TestSmallLegacyFiles325(t *testing.T) {
 	defer wDirBtn.Destroy()
 	*(*uint32)(unsafe.Add(wDirBtnP, 368)) = 0 // row=0, slot=0
 	*memmap.PtrUint32(0x5D4594, 1048196) = 0
-	writeU32(uint32(g325Sub45F520(int32(uintptr(wDirBtnP)), 5))) // empty -> 0
+	writeU32(uint32(g325Sub45F520((*nox_window)(wDirBtnP), 5))) // empty -> 0
 	*memmap.PtrUint32(0x5D4594, 1048196) = 5
 	*memmap.PtrUint8(0x5D4594, 1048200) = 0
-	writeU32(uint32(g325Sub45F520(int32(uintptr(wDirBtnP)), 6))) // -> 1
-	writeU32(uint32(g325Sub45F520(int32(uintptr(wDirBtnP)), 8))) // -> 0
-	writeU32(uint32(g325Sub45F520(int32(uintptr(wDirBtnP)), 5))) // toggles bit
+	writeU32(uint32(g325Sub45F520((*nox_window)(wDirBtnP), 6))) // -> 1
+	writeU32(uint32(g325Sub45F520((*nox_window)(wDirBtnP), 8))) // -> 0
+	writeU32(uint32(g325Sub45F520((*nox_window)(wDirBtnP), 5))) // toggles bit
 	writeU32(uint32(*memmap.PtrUint8(0x5D4594, 1048200)))
 
 	// 3. nox_client_trapSetNext_4603A0 & nox_client_trapSetPrev_4603F0
@@ -147,11 +147,11 @@ func TestSmallLegacyFiles325(t *testing.T) {
 	defer wUD.Destroy()
 	for _, code := range []uint32{0, 1, 3, 4, 99} {
 		*(*uint32)(unsafe.Add(wUDP, 368)) = code
-		writeU32(uint32(g325TrapUpDownProc(int32(uintptr(wUDP)), 5)))
+		writeU32(uint32(g325TrapUpDownProc((*nox_window)(wUDP), 5)))
 		writeU32(*memmap.PtrUint32(0x5D4594, 1049704))
 	}
-	writeU32(uint32(g325TrapUpDownProc(int32(uintptr(wUDP)), 6)))
-	writeU32(uint32(g325TrapUpDownProc(int32(uintptr(wUDP)), 9)))
+	writeU32(uint32(g325TrapUpDownProc((*nox_window)(wUDP), 6)))
+	writeU32(uint32(g325TrapUpDownProc((*nox_window)(wUDP), 9)))
 
 	// 6. nox_xxx_quickbarTrapButtonProc_45F7A0
 	writeU32(uint32(g325TrapButtonProc(w500P, 4, 0)))
@@ -170,9 +170,9 @@ func TestSmallLegacyFiles325(t *testing.T) {
 	writeU32(uint32(*(*uint8)(unsafe.Add(packP, 4))))
 
 	// 8. nox_xxx_quickbarTrapProc_45FB90
-	writeU32(uint32(g325TrapProc(int32(uintptr(w500P)), 4, 0, 0)))
-	writeU32(uint32(g325TrapProc(int32(uintptr(w500P)), 5, 0, 0)))
-	writeU32(uint32(g325TrapProc(int32(uintptr(w500P)), 8, 0, 0)))
+	writeU32(uint32(g325TrapProc((*nox_window)(w500P), 4, 0, 0)))
+	writeU32(uint32(g325TrapProc((*nox_window)(w500P), 5, 0, 0)))
+	writeU32(uint32(g325TrapProc((*nox_window)(w500P), 8, 0, 0)))
 
 	// 9. nox_xxx_quickbarDrawFn_460000 (v1 == 0, v1 > 0, v1 < 0)
 	writeU32(uint32(g325QuickbarDrawFn())) // 100 == 100

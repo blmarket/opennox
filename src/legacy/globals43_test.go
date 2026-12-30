@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -37,7 +38,7 @@ func TestScriptFoundUnits(t *testing.T) {
 			table.set32(8*i+4, []uint32{0x1000, 0x1000000, 0x2000000, r.Uint32()}[r.IntN(4)])
 		}
 		// The list of names of players.
-		ctest_nox_common_list_clear_425760(names.ptr(0))
+		ctest_nox_common_list_clear_425760((*nox_list_item_t)(names.ptr(0)))
 		strs := []string{"ann", "bob", "cy"}
 		var items testMems
 		for i, n := 0, r.IntN(4); i < n; i++ {
@@ -67,7 +68,7 @@ func TestScriptFoundUnits(t *testing.T) {
 				ti := newCmem(t, 16)
 				ti.setPtr(0, item)
 				ti.set32(4, r.Uint32())
-				ret = ctest_sub_50EEC0(ti.ptr(0))
+				ret = ctest_sub_50EEC0((*server.TradeItem)(ti.ptr(0)))
 			case 3:
 				ret = all.ref(uint32(ctest_sub_511DC0()))
 			case 4:
@@ -76,9 +77,9 @@ func TestScriptFoundUnits(t *testing.T) {
 			case 5:
 				pi := newCmem(t, 2200)
 				copy(pi[2096:], strs[r.IntN(3)])
-				ret = ctest_sub_509D80(pi.addr(0))
+				ret = ctest_sub_509D80((*server.Player)(intPtr(pi.addr(0))))
 			default:
-				ret = all.ref(uint32(ctest_nox_xxx_scriptPrepareFoundUnit_511D70(objs[r.IntN(len(objs))].ptr(0))))
+				ret = all.ref(uint32(ctest_nox_xxx_scriptPrepareFoundUnit_511D70((*nox_object_t)(objs[r.IntN(len(objs))].ptr(0)))))
 			}
 			res = append(res, ret, wordsRefs(testMems{lists}, all), tiles.clone())
 		}

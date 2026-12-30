@@ -4,6 +4,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -28,7 +29,7 @@ func TestReplenShopsJournals(t *testing.T) {
 			// (of the class 0x1000, of its charges at 108 and 109 of its data at 736, and its holder
 			// at 492, of a player or not), or none.
 			a1 := newCmem(t, 112)
-			a1.set32(108, []uint32{1, 1, 2, 3, 30, r.Uint32()|1}[r.IntN(6)])
+			a1.set32(108, []uint32{1, 1, 2, 3, 30, r.Uint32() | 1}[r.IntN(6)])
 			a2 := newObject(t)
 			a2.set32(8, []uint32{0x1000, 0x1000, 0, r.Uint32()}[r.IntN(4)])
 			a2.set32(36, uint32(r.IntN(0x8000)))
@@ -50,7 +51,7 @@ func TestReplenShopsJournals(t *testing.T) {
 			if r.IntN(8) == 0 {
 				p2 = nil
 			}
-			ctest_nox_xxx_attribContinualReplen_4E02C0(a1.addr(0), p2)
+			ctest_nox_xxx_attribContinualReplen_4E02C0((*server.ModifierEff)(intPtr(a1.addr(0))), p2)
 			ret = data[108:110].clone()
 		case 1:
 			// The trade (of its players at 8 and 12, the first of a player or not), of the shop (of
@@ -101,7 +102,7 @@ func TestReplenShopsJournals(t *testing.T) {
 			if r.IntN(8) == 0 {
 				pts = nil
 			}
-			ctest_sub_510320(a1, pts)
+			ctest_sub_510320((*server.Object)(intPtr(a1)), (*server.TradeSession)(pts))
 			ret = buf.clone()
 		default:
 			// The journal (of entries of 76 bytes at 3644) of a player, and an entry (of up to 63
@@ -122,7 +123,7 @@ func TestReplenShopsJournals(t *testing.T) {
 				name[i] = uint8(1 + r.IntN(255))
 			}
 			name[[]int{0, 1, 10, 62, 63, 64, 70}[r.IntN(7)]] = 0
-			p := ctest_nox_xxx_journalEntryAdd_427490(pi.ptr(0), name.ptr(0), int16(r.Uint32()))
+			p := ctest_nox_xxx_journalEntryAdd_427490((*nox_playerInfo)(pi.ptr(0)), name.ptr(0), int16(r.Uint32()))
 			e := cmemAt(p, 76)
 			ret = []any{pi.u32(3644) == uint32(uintptr(p)), e.clone()[:64], e.u16(72), entries.ref(e.u32(64)), e.u32(68)}
 			for _, o := range entries {

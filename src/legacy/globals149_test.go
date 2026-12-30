@@ -93,7 +93,7 @@ func TestDynamicCodesDialogs(t *testing.T) {
 				p2 = a2.ptr(0)
 			}
 			objs = testMems{a1, a2}
-			ctest_nox_xxx_script_forcedialog_548CD0(p1, p2)
+			ctest_nox_xxx_script_forcedialog_548CD0((*nox_object_t)(p1), (*nox_object_t)(p2))
 		default:
 			// The unit (of its class at 8 (of no monster), flags at 16, and its data: of its player at 276 (of the index at
 			// 2064), and its partner at 284), and the partner (of its data: of the scripts at 2096
@@ -115,7 +115,7 @@ func TestDynamicCodesDialogs(t *testing.T) {
 				ud.setPtr(284, partner)
 			}
 			objs = testMems{unit, partner}
-			ctest_nox_xxx_scriptDialog_548D30(unit.ptr(0), int8(r.Uint32()))
+			ctest_nox_xxx_scriptDialog_548D30((*nox_object_t)(unit.ptr(0)), int8(r.Uint32()))
 			ret = []any{unit.u32(16), freeze.u32(0), testMems{partner}.ref(ud.u32(284)), pd[2104:2106].clone()}
 		}
 		res = append(res, ret, calls, nl.take(), net.sent())

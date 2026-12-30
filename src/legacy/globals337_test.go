@@ -159,7 +159,7 @@ func TestSmallLegacyFiles337(t *testing.T) {
 		s.SetFrame(100)
 		clear(useData)
 		copy(useData[4:], "SmallFireball\x00")
-		useData[96] = 1  // triple shot!
+		useData[96] = 1 // triple shot!
 		putU32(useData, 100, 10)
 		putU32(useData, 104, 80)
 		useData[108] = 2 // cur charges
@@ -197,7 +197,7 @@ func TestSmallLegacyFiles337(t *testing.T) {
 	{
 		s.SetFrame(300)
 		putU32(wandBuf, 136, 200)
-		r := g337UseFireWand(plrPtr, wandPtr)
+		r := g337UseFireWand(plrPtr, (*server.Object)(wandPtr))
 		rec32("fw", uint32(r), getU32(wandBuf, 136))
 	}
 
@@ -253,12 +253,12 @@ func TestSmallLegacyFiles337(t *testing.T) {
 		putU32(monUD, 552+4, 0)
 		putF32(monUD, 552+12, 560.0)
 		putF32(monUD, 552+16, 510.0)
-		r1 := g337MobActionCast(monPtr, 1)
+		r1 := g337MobActionCast((*nox_object_t)(monPtr), 1)
 		// a2==2 -> early return
-		r2 := g337MobActionCast(monPtr, 2)
+		r2 := g337MobActionCast((*nox_object_t)(monPtr), 2)
 		// frame == 1 -> sound
 		monUD[481] = 1
-		r3 := g337MobActionCast(monPtr, 0)
+		r3 := g337MobActionCast((*nox_object_t)(monPtr), 0)
 		rec32("mobactcast", uint32(uint8(r1)), uint32(uint8(r2)), uint32(uint8(r3)))
 	}
 

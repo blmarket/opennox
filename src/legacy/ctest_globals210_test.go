@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/client/gui"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -23,5 +26,5 @@ func ctest_nox_xxx_wndScrollBoxSetAllFn_4B5500(a1 int32) int32 {
 }
 
 func ctest_nox_xxx_wndScrollBoxDraw_4B5540(a1 int32, a2 int32) int32 {
-	return nox_xxx_wndScrollBoxDraw_4B5540(a1, a2)
+	return nox_xxx_wndScrollBoxDraw_4B5540(a1, (*gui.WindowData)(intPtr(a2)))
 }

@@ -19,10 +19,10 @@ func nox_xxx_scriptMonsterRoam_512930(obj *nox_object_t) {
 	}
 	ud := AsObjectP(p).UpdateData
 	nox_xxx_monsterClearActionStack_50A3A0(obj)
-	if v := pushAction(p, 32, "nox_xxx_scriptMonsterRoam_512930"); v != nil {
+	if v := pushAction((*nox_object_t)(p), 32, "nox_xxx_scriptMonsterRoam_512930"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(10)
 	}
-	if v := pushAction(p, 10, "nox_xxx_scriptMonsterRoam_512930"); v != nil {
+	if v := pushAction((*nox_object_t)(p), 10, "nox_xxx_scriptMonsterRoam_512930"); v != nil {
 		item := (*server.AIStackItem)(v)
 		item.Args[0] = uintptr(0)
 		item.Args[2] = item.Args[2]&^0xFF | uintptr(uint8(asMonsterUpdate(ud).Field333))
@@ -36,7 +36,7 @@ func nox_xxx_unitSetFollow_5158C0(obj1, obj2 *nox_object_t) {
 		return
 	}
 	nox_xxx_monsterClearActionStack_50A3A0(obj1)
-	if v := pushAction(a1, 3, "nox_xxx_unitSetFollow_5158C0"); v != nil {
+	if v := pushAction((*nox_object_t)(a1), 3, "nox_xxx_unitSetFollow_5158C0"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(a2).PosVec.X))
 		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(a2).PosVec.Y))
 		(*server.AIStackItem)(v).Args[2] = uintptr(uint32(uintptr(a2)))
@@ -55,10 +55,10 @@ func nox_xxx_mobSetFightTarg_515D30(a1p, a2p *nox_object_t) {
 	nox_xxx_monsterClearActionStack_50A3A0(a1p)
 	asMonsterUpdate(ud).Field304 = uint32(uintptr(a2))
 	nox_xxx_frameCounterSetCopyToNextFrame_5281D0()
-	if v := pushAction(a1, 32, "nox_xxx_mobSetFightTarg_515D30"); v != nil {
+	if v := pushAction((*nox_object_t)(a1), 32, "nox_xxx_mobSetFightTarg_515D30"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(15)
 	}
-	if v := pushAction(a1, 15, "nox_xxx_mobSetFightTarg_515D30"); v != nil {
+	if v := pushAction((*nox_object_t)(a1), 15, "nox_xxx_mobSetFightTarg_515D30"); v != nil {
 		(*server.AIStackItem)(v).Args[0] = uintptr(math.Float32bits(AsObjectP(a2).PosVec.X))
 		(*server.AIStackItem)(v).Args[1] = uintptr(math.Float32bits(AsObjectP(a2).PosVec.Y))
 		(*server.AIStackItem)(v).Args[2] = uintptr(gameFrame())

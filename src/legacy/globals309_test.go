@@ -74,7 +74,7 @@ func TestSmallLegacyFiles309(t *testing.T) {
 		obj, freeObj := alloc.Make([]byte{}, 1024)
 		defer freeObj()
 		obj[8] = 0 // not player
-		ctest_sub_4D7480(unsafe.Pointer(&obj[0]))
+		ctest_sub_4D7480((*nox_object_t)(unsafe.Pointer(&obj[0])))
 	}
 
 	// 6. sub_4D7520

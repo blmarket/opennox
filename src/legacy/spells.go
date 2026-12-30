@@ -156,8 +156,8 @@ func nox_xxx_spellPrice_424C40(ind int) int { return GetServer().S().Spells.Pric
 
 func nox_xxx_spellEnableAll_424BD0() { GetServer().S().Spells.EnableAll() }
 
-func nox_xxx_spellAccept_4FD400(ispellID int, a2, a3p, a4p *nox_object_t, a5p unsafe.Pointer, lvli int) int {
-	if GetServer().Nox_xxx_spellAccept4FD400(spell.ID(ispellID), asObjectS(a2), asObjectS(a3p), asObjectS(a4p), (*server.SpellAcceptArg)(a5p), lvli) {
+func nox_xxx_spellAccept_4FD400(ispellID int, a2, a3p, a4p *nox_object_t, a5p *server.SpellAcceptArg, lvli int) int {
+	if GetServer().Nox_xxx_spellAccept4FD400(spell.ID(ispellID), asObjectS(a2), asObjectS(a3p), asObjectS(a4p), a5p, lvli) {
 		return 1
 	}
 	return 0
@@ -167,24 +167,24 @@ func nox_xxx_castSpellByUser_4FDD20(a1 int, a2 *nox_object_t, a3 unsafe.Pointer)
 	return Nox_xxx_castSpellByUser_4FDD20(a1, asObjectS(a2), a3)
 }
 
-func nox_xxx_spellWallCreate_4FFA90(p unsafe.Pointer) int {
-	return Nox_xxx_spellWallCreate_4FFA90((*server.DurSpell)(p))
+func nox_xxx_spellWallCreate_4FFA90(p *server.DurSpell) int {
+	return Nox_xxx_spellWallCreate_4FFA90(p)
 }
 
-func nox_xxx_spellWallUpdate_500070(p unsafe.Pointer) int {
-	return Nox_xxx_spellWallUpdate_500070((*server.DurSpell)(p))
+func nox_xxx_spellWallUpdate_500070(p *server.DurSpell) int {
+	return Nox_xxx_spellWallUpdate_500070(p)
 }
 
-func nox_xxx_spellWallDestroy_500080(p unsafe.Pointer) {
-	Nox_xxx_spellWallDestroy_500080((*server.DurSpell)(p))
+func nox_xxx_spellWallDestroy_500080(p *server.DurSpell) {
+	Nox_xxx_spellWallDestroy_500080(p)
 }
 
-func nox_xxx_spellCancelSpellDo_4FE9D0(p unsafe.Pointer) {
-	GetServer().S().Spells.Dur.CancelSpell((*server.DurSpell)(p))
+func nox_xxx_spellCancelSpellDo_4FE9D0(p *server.DurSpell) {
+	GetServer().S().Spells.Dur.CancelSpell(p)
 }
 
-func nox_xxx_netStopRaySpell_4FEF90(p unsafe.Pointer, obj *nox_object_t) {
-	GetServer().S().NetStopRaySpell((*server.DurSpell)(p), asObjectS(obj))
+func nox_xxx_netStopRaySpell_4FEF90(p *server.DurSpell, obj *nox_object_t) {
+	GetServer().S().NetStopRaySpell(p, asObjectS(obj))
 }
 
 func Nox_xxx_spellCastByBook_4FCB80() {

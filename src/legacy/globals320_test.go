@@ -12,9 +12,9 @@ import (
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
+	"github.com/opennox/opennox/v1/common/interp"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
-	"github.com/opennox/opennox/v1/common/interp"
 )
 
 func TestSmallLegacyFiles320(t *testing.T) {
@@ -91,7 +91,7 @@ func TestSmallLegacyFiles320(t *testing.T) {
 
 	// 7. sub_452050 across all 4 branches (new, v2 > prev, v2 == prev && v3 > prev, v2 < prev)
 	for i := 0; i < 40; i++ {
-		g320InitCommonList(memmap.PtrOff(0x5D4594, uintptr(839892+12*i)))
+		g320InitCommonList((*nox_list_item_t)(memmap.PtrOff(0x5D4594, uintptr(839892+12*i))))
 	}
 	sndEntry, freeSndEntry := alloc.Make([]uint32{}, 64)
 	defer freeSndEntry()
@@ -103,28 +103,28 @@ func TestSmallLegacyFiles320(t *testing.T) {
 	sndEntry[12] = 1
 	sndInst[75] = 0
 	sndInst[47] = 0x00020000 // v3 = 2 / 0x666 = 0
-	g320Sub452050(unsafe.Pointer(&sndInst[0]))
+	g320Sub452050((*soundInstance)(unsafe.Pointer(&sndInst[0])))
 	writeU32(sndEntry[26])
 	writeU32(sndEntry[27])
 	writeU32(sndEntry[31])
 
 	// same frame, v2 == prev (1), v3 > prev (0x10000000 >> 16 = 0x1000, / 0x666 = 2 > 0)
 	sndInst[47] = 0x10000000
-	g320Sub452050(unsafe.Pointer(&sndInst[0]))
+	g320Sub452050((*soundInstance)(unsafe.Pointer(&sndInst[0])))
 	writeU32(sndEntry[27])
 	writeU32(sndEntry[31])
 
 	// same frame, v2 > prev (2 > 1)
 	sndInst[75] = 1
 	sndInst[47] = 0x08000000
-	g320Sub452050(unsafe.Pointer(&sndInst[0]))
+	g320Sub452050((*soundInstance)(unsafe.Pointer(&sndInst[0])))
 	writeU32(sndEntry[27])
 	writeU32(sndEntry[31])
 
 	// same frame, v2 < prev (1 < 2 -> no change)
 	sndInst[75] = 0
 	sndInst[47] = 0x20000000
-	g320Sub452050(unsafe.Pointer(&sndInst[0]))
+	g320Sub452050((*soundInstance)(unsafe.Pointer(&sndInst[0])))
 	writeU32(sndEntry[27])
 	writeU32(sndEntry[31])
 
@@ -184,7 +184,7 @@ func TestSmallLegacyFiles320(t *testing.T) {
 		0, // case 0: end -> return 1
 	)
 	mf1, freeMf1 := makeMemfile(avntStream)
-	writeU32(uint32(g320ReadAVNT(mf1, unsafe.Pointer(&tmpStr[0]))))
+	writeU32(uint32(g320ReadAVNT((*nox_memfile)(mf1), unsafe.Pointer(&tmpStr[0]))))
 	freeMf1()
 
 	entry1 := (*[50]uint32)(g320GetSoundEntry(1))
@@ -197,13 +197,13 @@ func TestSmallLegacyFiles320(t *testing.T) {
 	avntBad = append(avntBad, []byte(sndName)...)
 	avntBad = append(avntBad, 99)
 	mf2, freeMf2 := makeMemfile(avntBad)
-	writeU32(uint32(g320ReadAVNT(mf2, unsafe.Pointer(&tmpStr[0]))))
+	writeU32(uint32(g320ReadAVNT((*nox_memfile)(mf2), unsafe.Pointer(&tmpStr[0]))))
 	freeMf2()
 
 	// AVNT unknown sound name -> skip branch (returns 1)
 	avntUnk := []byte{4, 'N', 'O', 'P', 'E', 0}
 	mf3, freeMf3 := makeMemfile(avntUnk)
-	writeU32(uint32(g320ReadAVNT(mf3, unsafe.Pointer(&tmpStr[0]))))
+	writeU32(uint32(g320ReadAVNT((*nox_memfile)(mf3), unsafe.Pointer(&tmpStr[0]))))
 	freeMf3()
 
 	// 10. sub_452BD0: valid sound (v20 < 3), valid sound (v20 >= 3 -> 0), unknown sound (skip -> 1)
@@ -213,14 +213,14 @@ func TestSmallLegacyFiles320(t *testing.T) {
 		0x05, 0x00, // v9 (short)
 		0x08,       // v30 (uchar)
 		0x03, 0x00, // v12 (short > 0)
-		0x04,       // v14
-		0x05,       // v16
-		0x06,       // v18
-		0x02,       // v20 (< 3)
-		0x00,       // end of string list
+		0x04, // v14
+		0x05, // v16
+		0x06, // v18
+		0x02, // v20 (< 3)
+		0x00, // end of string list
 	)
 	mf4, freeMf4 := makeMemfile(bdValid)
-	writeU32(uint32(g320Sub452BD0(mf4, unsafe.Pointer(&tmpStr[0]))))
+	writeU32(uint32(g320Sub452BD0((*nox_memfile)(mf4), unsafe.Pointer(&tmpStr[0]))))
 	freeMf4()
 	for _, idx := range []int{0, 1, 2, 12, 14, 16, 19, 20, 48} {
 		writeU32(entry1[idx])
@@ -231,13 +231,13 @@ func TestSmallLegacyFiles320(t *testing.T) {
 	bdBad = append(bdBad, []byte(sndName)...)
 	bdBad = append(bdBad, 1, 0, 1, 0, 0, 1, 2, 3, 3)
 	mf5, freeMf5 := makeMemfile(bdBad)
-	writeU32(uint32(g320Sub452BD0(mf5, unsafe.Pointer(&tmpStr[0]))))
+	writeU32(uint32(g320Sub452BD0((*nox_memfile)(mf5), unsafe.Pointer(&tmpStr[0]))))
 	freeMf5()
 
 	// sub_452BD0 unknown sound -> skips 9 bytes + length-prefixed strings until 0
 	bdUnk := []byte{4, 'N', 'O', 'P', 'E', 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 'a', 'b', 0}
 	mf6, freeMf6 := makeMemfile(bdUnk)
-	writeU32(uint32(g320Sub452BD0(mf6, unsafe.Pointer(&tmpStr[0]))))
+	writeU32(uint32(g320Sub452BD0((*nox_memfile)(mf6), unsafe.Pointer(&tmpStr[0]))))
 	freeMf6()
 
 	// 11. nox_xxx_clientPlaySoundSpecial_452D80, sub_452DC0, sub_452E10 early returns

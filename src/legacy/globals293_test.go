@@ -62,7 +62,7 @@ func TestSmallLegacyFiles293(t *testing.T) {
 
 		// Empty FX list
 		stU32(dr, 114*4, 0)
-		rNil := ctest_sub_495BB0(dr, vp)
+		rNil := ctest_sub_495BB0((*nox_drawable)(dr), (*nox_draw_viewport_t)(vp))
 		logf("495BB0_nil=%v", rNil == nil)
 
 		// Stationary type-2 trail (pos == prevPos, count == 0)
@@ -72,7 +72,7 @@ func TestSmallLegacyFiles293(t *testing.T) {
 		stU32(dr, 36, 200)
 		stU32(fx, 0, 2)
 		stU8(fx, 56, 0)
-		rStat := ctest_sub_495D00((*uint32)(dr), int32(uintptr(fx)), (*uint32)(vp))
+		rStat := ctest_sub_495D00((*client.Drawable)(dr), (*spriteTrail)(fx), (*noxrender.Viewport)(vp))
 		logf("495D00_stat=%d cnt=%d", rStat, ldU8(fx, 56))
 
 		// Moving type-2 trail via sub_495BB0
@@ -82,7 +82,7 @@ func TestSmallLegacyFiles293(t *testing.T) {
 		stU32(fx, 8, 110)
 		stU32(fx, 12, 205)
 		stU8(fx, 56, 1)
-		ctest_sub_495BB0(dr, vp)
+		ctest_sub_495BB0((*nox_drawable)(dr), (*nox_draw_viewport_t)(vp))
 		logf("495D00_mov cnt=%d h0=(%d,%d) h1=(%d,%d) calls=%d",
 			ldU8(fx, 56), ldU32(fx, 8), ldU32(fx, 12), ldU32(fx, 16), ldU32(fx, 20), len(calls))
 	}
@@ -95,7 +95,7 @@ func TestSmallLegacyFiles293(t *testing.T) {
 		defer freeVp()
 		dr, freeDr := alloc.Malloc(512)
 		defer freeDr()
-		ctest_sub_49A6A0(vp, dr)
+		ctest_sub_49A6A0((*nox_draw_viewport_t)(vp), (*nox_drawable)(dr))
 		logf("49A6A0_empty=ok")
 	}
 
@@ -104,10 +104,10 @@ func TestSmallLegacyFiles293(t *testing.T) {
 		win, freeWin := alloc.Malloc(512)
 		defer freeWin()
 		stU32(win, 0, 9999)
-		r1 := ctest_sub_49B420(0, 1234, (*int32)(win), 0)
-		r2 := ctest_sub_49B420(0, 16391, (*int32)(win), 0)
-		r3 := ctest_nox_xxx_wnd_49C760(0, 1234, (*int32)(win), 0)
-		r4 := ctest_nox_xxx_wnd_49C760(0, 16391, (*int32)(win), 0)
+		r1 := ctest_sub_49B420(0, 1234, (*nox_window)(win), 0)
+		r2 := ctest_sub_49B420(0, 16391, (*nox_window)(win), 0)
+		r3 := ctest_nox_xxx_wnd_49C760(0, 1234, (*nox_window)(win), 0)
+		r4 := ctest_nox_xxx_wnd_49C760(0, 16391, (*nox_window)(win), 0)
 		logf("49B420=%d,%d 49C760=%d,%d sounds=%d", r1, r2, r3, r4, len(sounds.evs))
 	}
 
@@ -138,8 +138,8 @@ func TestSmallLegacyFiles293(t *testing.T) {
 		vSort := cvar(ctestvar293_wolSort()).restored(t)
 		listPtr := ctestvar293_wolList()
 		defer func() {
-			ctest293_listFreeAll(listPtr)
-			ctest293_listClear(listPtr)
+			ctest293_listFreeAll((*nox_list_item_t)(listPtr))
+			ctest293_listClear((*nox_list_item_t)(listPtr))
 		}()
 
 		type srvSpec struct {
@@ -154,8 +154,8 @@ func TestSmallLegacyFiles293(t *testing.T) {
 			{"Bravo", 12, 80, 0x30},
 		}
 		for _, mode := range []uint32{0, 1, 2, 3, 6, 7, 8, 9} {
-			ctest293_listFreeAll(listPtr)
-			ctest293_listClear(listPtr)
+			ctest293_listFreeAll((*nox_list_item_t)(listPtr))
+			ctest293_listClear((*nox_list_item_t)(listPtr))
 			*(*uint32)(vSort.ptr(0)) = mode
 			var idxs []int32
 			for _, sp := range specs {
@@ -165,11 +165,11 @@ func TestSmallLegacyFiles293(t *testing.T) {
 				stU8(ent, 107, sp.players)
 				stU32(ent, 12, sp.ping)
 				stU32(ent, 16, sp.status)
-				idxs = append(idxs, ctest_nox_wol_servers_addResult_4A0030(ent))
+				idxs = append(idxs, ctest_nox_wol_servers_addResult_4A0030((*nox_gui_server_ent_t)(ent)))
 				freeEnt()
 			}
 			var order []string
-			for it := ctest293_listFirst(listPtr); it != nil; it = ctest293_listNext(it) {
+			for it := ctest293_listFirst((*nox_list_item_t)(listPtr)); it != nil; it = ctest293_listNext((*nox_list_item_t)(it)) {
 				order = append(order, alloc.GoString((*byte)(unsafe.Add(it, 120))))
 			}
 			logf("wolSort_%d idxs=%v order=%v", mode, idxs, order)

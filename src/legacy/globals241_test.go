@@ -264,7 +264,7 @@ func TestTeamCountsSeenDrawablesBallWindow(t *testing.T) {
 			default:
 				a1 = teams[r.IntN(len(teams))].addr(0)
 			}
-			ret = ctest_sub_418BC0(a1)
+			ret = ctest_sub_418BC0((*server.Team)(intPtr(a1)))
 		case 1:
 			// The drawable (of the drawables, or another one of a net code and a class), and the
 			// drawable of the player (none, the drawable, or another one of buffs).
@@ -292,7 +292,7 @@ func TestTeamCountsSeenDrawablesBallWindow(t *testing.T) {
 				p.set32(124, []uint32{0, 1 << 21, ^uint32(1 << 21), 0xFFFFFFFF, r.Uint32()}[r.IntN(5)])
 				player.setPtr(0, p)
 			}
-			ret = []any{ctest_sub_474B40(dr.ptr(0)), append(testMems{dr}, drs...).ref(player.u32(0)) == player.u32(0)}
+			ret = []any{ctest_sub_474B40((*nox_drawable)(dr.ptr(0))), append(testMems{dr}, drs...).ref(player.u32(0)) == player.u32(0)}
 		default:
 			// The windows (of children, of random sizes and offsets at 8 to 31; some destroyed), the
 			// window of the ball (none, of the window of the file of none or of one of them, or one of

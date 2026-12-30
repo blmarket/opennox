@@ -54,10 +54,10 @@ func TestClientTradesTalksSpells(t *testing.T) {
 		switch r.IntN(5) {
 		case 0:
 			trade.set32(0, uint32(r.IntN(3)))
-			ctest_nox_xxx_clientTrade_42E850(p)
+			ctest_nox_xxx_clientTrade_42E850((*nox_drawable)(p))
 		case 1:
 			shown.set32(0, uint32(r.IntN(3)))
-			ctest_nox_xxx_clientTalk_42E7B0(p)
+			ctest_nox_xxx_clientTalk_42E7B0((*nox_drawable)(p))
 		case 2:
 			ret = ctest_nox_xxx_clientSendAbil_45DAF0(int32([]uint32{0, 1, 5, 255, 256, r.Uint32()}[r.IntN(6)]))
 		case 3:

@@ -4,12 +4,12 @@ import (
 	"math"
 	"testing"
 
-	noxflags "github.com/opennox/opennox/v1/common/flags"
-	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/server"
 	"github.com/opennox/libs/object"
 	"github.com/opennox/libs/spell"
 	"github.com/opennox/libs/types"
+	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/common/memmap"
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -219,7 +219,7 @@ func TestWaterBarrelCloudsRewardsMonsterActions(t *testing.T) {
 				u1.set32(8, 0x2000)
 				u1.set32(60, math.Float32bits(110))
 			}
-			ctest_nox_xxx_waterBarrel_53CC30((*float32)(u1.ptr(0)), pt1.addr(0))
+			ctest_nox_xxx_waterBarrel_53CC30((*float32)(u1.ptr(0)), (*types.Pointf)(intPtr(pt1.addr(0))))
 			ret = []any{u1.u32(16), memmap.Uint32(0x5D4594, 2488664)}
 		case 2: // nox_xxx_updateMoonglow_53D270
 			sub := int(seed/30) % 6
@@ -477,7 +477,7 @@ func TestWaterBarrelCloudsRewardsMonsterActions(t *testing.T) {
 				u1.set32(504, 0)
 				u1.set32(8, 2)
 			}
-			v := ctest_nox_xxx_recalculateArmorVal_53E300((*uint32)(u1.ptr(0)))
+			v := ctest_nox_xxx_recalculateArmorVal_53E300((*server.Object)(u1.ptr(0)))
 			ret = []any{mems.ref(uint32(v)), ud1.u32(228), ud1.u32(2072)}
 		case 13: // sub_53F930
 			sub := int(seed/30) % 5

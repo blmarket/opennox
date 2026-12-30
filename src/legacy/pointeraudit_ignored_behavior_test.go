@@ -11,21 +11,21 @@ import (
 	"github.com/opennox/libs/strman"
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
-	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/binfile"
 	"github.com/stretchr/testify/require"
 )
 
 func TestLegacyMemfilePointerBehavior(t *testing.T) {
 	// Directly tests src/legacy/memfile.go (including //pointeraudit:ignore memfileAdvance at L31).
 	raw := []byte{
-		0xFE,                   // i8 = -2
-		0xAB,                   // u8 = 0xAB
-		0xFE, 0xFF,             // i16 = -2
-		0x34, 0x12,             // u16 = 0x1234
+		0xFE,       // i8 = -2
+		0xAB,       // u8 = 0xAB
+		0xFE, 0xFF, // i16 = -2
+		0x34, 0x12, // u16 = 0x1234
 		0xFD, 0xFF, 0xFF, 0xFF, // i32 = -3
 		0x78, 0x56, 0x34, 0x12, // u32 = 0x12345678
-		0xAA, 0xBB,             // skipped
+		0xAA, 0xBB, // skipped
 		0x11, 0x22, 0x33, 0x44, // read via nox_memfile_read
 	}
 	buf, freeBuf := alloc.Make([]byte{}, len(raw))
@@ -160,13 +160,13 @@ func TestGlobals314ClipAndTileStartPointerBehavior(t *testing.T) {
 	// Out-of-bounds coords (x=20 < 100) -> L127 clears Field_86 and returns resY (110).
 	dr.PosVec = image.Pt(20, 110)
 	dr.Field_86 = 9
-	require.Equal(t, uintptr(110), ctest_sub_476AE0(nil, unsafe.Pointer(dr)))
+	require.Equal(t, uintptr(110), ctest_sub_476AE0(nil, (*nox_drawable)(unsafe.Pointer(dr))))
 	require.Equal(t, uint32(0), dr.Field_86)
 
 	// In-bounds coords (x=110, y=110) with Field_86 = 9 (wpCnt - Field_86 = 10 - 9 <= 1) -> L136 updates Field_86=10, returns 110.
 	dr.PosVec = image.Pt(110, 110)
 	dr.Field_86 = 9
-	require.Equal(t, uintptr(110), ctest_sub_476AE0(nil, unsafe.Pointer(dr)))
+	require.Equal(t, uintptr(110), ctest_sub_476AE0(nil, (*nox_drawable)(unsafe.Pointer(dr))))
 	require.Equal(t, uint32(10), dr.Field_86)
 
 	// 3. globals314.go:839 tileStart: computes row*pitch + (col << shift).
@@ -174,7 +174,7 @@ func TestGlobals314ClipAndTileStartPointerBehavior(t *testing.T) {
 	defer freePt()
 	stU32(pt, 0, 105) // x=105 -> col = 105 + 0 - 100 = 5
 	stU32(pt, 4, 103) // y=103 -> row = 103 + 0 - 100 = 3
-	require.Equal(t, 3*64+(5<<1), ctest_tileStart_314(pt, 1, 64))
+	require.Equal(t, 3*64+(5<<1), ctest_tileStart_314((*int2)(pt), 1, 64))
 
 	// 4. globals314.go:807 nox_xxx_edgeDraw_480EF0 row drawing via nox_pixbuffer_rows_3798784 slice.
 	edgePix := make([]byte, 17+2*(2+4))

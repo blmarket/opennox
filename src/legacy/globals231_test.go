@@ -130,7 +130,7 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 				cnts = append(cnts, cnt)
 			}
 			set.set32(152, []uint32{0, bad, small() | 1}[r.IntN(3)])
-			ctest_nox_xxx_mapGenFreeStr_51F1F0(set.ptr(0))
+			ctest_nox_xxx_mapGenFreeStr_51F1F0((*nox_mapgen_itemSet_t)(set.ptr(0)))
 			ret = cnts
 		case 1:
 			// The table (at 4 of a block of the tests): its pointers of the images (of memory the
@@ -149,7 +149,7 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 			for _, off := range []int{-4, 16, 36, 40} {
 				d.set32(4+off, []uint32{bad, bad, 0}[r.IntN(3)])
 			}
-			ctest_nox_xxx_draw_44C780(d.addr(4))
+			ctest_nox_xxx_draw_44C780((*drawImageTable)(intPtr(d.addr(4))))
 			var set []bool
 			for _, b := range blocks {
 				set = append(set, b != nil)
@@ -176,7 +176,7 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 			cache.setPtr(4, f4)
 			cache.setPtr(8, f8)
 			cache.set32(24, small())
-			ctest_nox_common_list_clear_425760(cache.ptr(12))
+			ctest_nox_common_list_clear_425760((*nox_list_item_t)(cache.ptr(12)))
 			other, o4, o8 := newCmem(t, 28), newCmem(t, 4), newCmem(t, 4)
 			other.setPtr(4, o4)
 			other.setPtr(8, o8)
@@ -195,7 +195,7 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 					e.set32(4+8, uint32(e.addr(4)))
 				}
 				e.set32(4+12, uint32(r.IntN(2)))
-				ctest_nox_common_list_clear_425760(e.ptr(4 + 32))
+				ctest_nox_common_list_clear_425760((*nox_list_item_t)(e.ptr(4 + 32)))
 				live = append(live, e)
 				nc := r.IntN(3)
 				for j := 0; j < nc; j++ {
@@ -215,10 +215,10 @@ func TestFreesCachesSetsDrawsLists(t *testing.T) {
 				if r.IntN(5) != 0 {
 					ctest_sub_425900(cache.ptr(12), e.ptr(4))
 				} else {
-					ctest_nox_common_list_clear_425760(e.ptr(4))
+					ctest_nox_common_list_clear_425760((*nox_list_item_t)(e.ptr(4)))
 				}
 			}
-			ctest_sub_4BD3C0(cache.ptr(0))
+			ctest_sub_4BD3C0((*nox_audio_sample_cache_t)(cache.ptr(0)))
 			// The words of the memory of the tests (of the refs of the memory freed too).
 			all := append(freed, live...)
 			var words []uint32

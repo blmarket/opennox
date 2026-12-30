@@ -57,7 +57,7 @@ func TestSpiderSpitsParticles(t *testing.T) {
 				dr.set32(36, dr.u32(16)+[]uint32{0, 1, 0xFFFFFFFF}[rnd.IntN(3)])
 			}
 			dr.set16(104, uint16(coord()))
-			ret = ctest_nox_thing_spider_spit_draw(vp.ptr(0), dr.ptr(0))
+			ret = ctest_nox_thing_spider_spit_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		default:
 			// The particle of the drawable (at 432: of its point at 80, of 16 bits of fractions,
 			// and its function at 124, or none).
@@ -70,7 +70,7 @@ func TestSpiderSpitsParticles(t *testing.T) {
 			if rnd.IntN(2) == 0 {
 				part.set32(124, uint32(uintptr(ctestCallback())))
 			}
-			ret = ctest_nox_thing_particle_draw(int32(vp.addr(0)), dr.ptr(0))
+			ret = ctest_nox_thing_particle_draw(int32(vp.addr(0)), (*nox_drawable)(dr.ptr(0)))
 			a1, _ := ctestCallbackArgs()
 			ret = []any{ret, dr.u32(12), dr.u32(16), blocks.ref(uint32(a1))}
 		}

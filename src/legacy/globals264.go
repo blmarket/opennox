@@ -48,7 +48,7 @@ func nox_xxx_spell_4FE680(a1p *nox_object_t, a2 float32) {
 		v4 := intPtr(int32(v2.caster))
 		v6 := float64(AsObjectP(v4).PosVec.X) - float64(target.PosVec.X)
 		v7 := float64(AsObjectP(v4).PosVec.Y) - float64(target.PosVec.Y)
-		if (byte(AsObjectP(v4).ObjClass)&4 != 4 || nox_xxx_servCompareTeams_419150(int32(uintptr(unsafe.Pointer(&target.TeamVal))), int32(uintptr(unsafe.Pointer(&AsObjectP(v4).TeamVal)))) == 0) &&
+		if (byte(AsObjectP(v4).ObjClass)&4 != 4 || nox_xxx_servCompareTeams_419150(&target.TeamVal, &AsObjectP(v4).TeamVal) == 0) &&
 			math.Sqrt(v7*v7+v6*v6)+0.1 < float64(a2) &&
 			nox_xxx_mapCheck_537110((*nox_object_t)(v3), (*nox_object_t)(intPtr(int32(v2.caster)))) != 0 {
 			v8 := intPtr(int32(v2.caster))
@@ -245,15 +245,14 @@ func sub_50D8D0() {
 	}
 }
 
-func sub_50DFB0(a1 *float32, a2 int32) {
+func sub_50DFB0(a1 *float32, a2 *server.Object) {
 	p1 := unsafe.Pointer(a1)
 	obj1 := AsObjectP(p1)
 	if uint8(obj1.ObjClass)&2 != 0 && uint32(obj1.ObjFlags)&0x20 == 0 &&
-		(uint32(obj1.ObjFlags)&0x8000 != 0x8000 || nox_xxx_unitIsZombie_534A40(int32(uintptr(p1))) != 0) {
-		p2 := intPtr(a2)
+		(uint32(obj1.ObjFlags)&0x8000 != 0x8000 || nox_xxx_unitIsZombie_534A40((*server.Object)(p1)) != 0) {
 		v5 := float4{
-			field_0: float32(AsObjectP(p2).PosVec.X),
-			field_4: float32(AsObjectP(p2).PosVec.Y),
+			field_0: float32(a2.PosVec.X),
+			field_4: float32(a2.PosVec.Y),
 			field_8: float32(obj1.PosVec.X),
 			field_C: float32(obj1.PosVec.Y),
 		}
@@ -263,10 +262,10 @@ func sub_50DFB0(a1 *float32, a2 int32) {
 	}
 }
 
-func nox_xxx_sentry_511020(a1, a2 int32) {
+func nox_xxx_sentry_511020(a1 int32, a2 *sentryArgs) {
 	p1 := intPtr(a1)
 	obj1 := AsObjectP(p1)
-	args := (*sentryArgs)(intPtr(a2))
+	args := a2
 	v2 := uint32(obj1.ObjFlags)
 	if v2&0x41 == 0 &&
 		(v2&0x10 == 0 || (nox_common_gameFlags_check_40A5C0(4096) && byte(obj1.ObjClass)&2 != 0 && uint32(obj1.ObjFlags)&0x8000 != 0x8000)) &&
@@ -306,7 +305,7 @@ func nox_xxx_monsterLookAt_5125A0(obj *nox_object_t, a2 int32) *float32 {
 	if byte(obj1.ObjClass)&2 != 0 && uint32(obj1.ObjFlags)&0x8000 == 0 {
 		v4 := float32(float64(memmap.Float32(0x587000, uintptr(194136+8*ang)))*10.0 + float64(obj1.PosVec.X))
 		v5 := float32(float64(memmap.Float32(0x587000, uintptr(194140+8*ang)))*10.0 + float64(obj1.PosVec.Y))
-		res = pushAction(p1, 25, "nox_xxx_monsterLookAt_5125A0")
+		res = pushAction((*nox_object_t)(p1), 25, "nox_xxx_monsterLookAt_5125A0")
 		if res != nil {
 			act := (*server.AIStackItem)(res)
 			act.Args[0] = uintptr(math.Float32bits(v4))
@@ -387,4 +386,3 @@ func sub_51B810(a1p *nox_object_t) {
 	obj1.NewPos.Y = float32(float64(v7) + float64(obj1.NewPos.Y))
 	nox_xxx_objectUnkUpdateCoords_4E7290((*nox_object_t)(p1))
 }
-

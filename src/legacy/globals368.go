@@ -34,7 +34,7 @@ func nox_xxx_castFireball_52C790(id, owner, caster, source, args, level int32) i
 	obj.VelVec.Y = float32(speed*dy + float64(AsObjectP(p).VelVec.Y))
 	obj.Direction1 = server.Dir16(dir)
 	obj.Direction2 = server.Dir16(dir)
-	spellSound367(id, 0, source)
+	spellSound367(id, 0, (*nox_object_t)(intPtr(source)))
 	return 1
 }
 
@@ -85,13 +85,13 @@ func placeTeleportMarker(id, caster, source int32, slot int) int32 {
 		obj := nox_xxx_newObjectByTypeID_4E3810(internCStr(names[slot]))
 		ud.Field29[slot] = AsObjectP(unsafe.Pointer(obj))
 		if obj == nil {
-			spellSound367(id, 0, caster)
+			spellSound367(id, 0, (*nox_object_t)(intPtr(caster)))
 			return 1
 		}
 		nox_xxx_createAt_4DAA50(obj, (*nox_object_t)(p), pos.field_0, pos.field_4)
 	}
 	ud.MarkUses[slot] = 3
-	spellSound367(id, 0, caster)
+	spellSound367(id, 0, (*nox_object_t)(intPtr(caster)))
 	return 1
 }
 
@@ -102,7 +102,7 @@ func sub_52CCD0(id, owner, caster int32) int32 {
 		if nox_xxx_unitHasThatParent_4EC4F0(obj, (*nox_object_t)(intPtr(caster))) == 0 || GoString(nox_xxx_getUnitName_4E39D0(obj)) != "Glyph" {
 			continue
 		}
-		if d := sightDistanceSq(intPtr(caster), unsafe.Pointer(obj)); d < float64(best) {
+		if d := sightDistanceSq((*server.Object)(intPtr(caster)), (*server.Object)(unsafe.Pointer(obj))); d < float64(best) {
 			best = float32(d)
 			closest = obj
 		}
@@ -110,7 +110,7 @@ func sub_52CCD0(id, owner, caster int32) int32 {
 	if closest == nil {
 		return 0
 	}
-	spellSound367(id, 0, caster)
+	spellSound367(id, 0, (*nox_object_t)(intPtr(caster)))
 	nox_xxx_dieGlyph_54DF30(closest)
 	return 1
 }
@@ -136,8 +136,8 @@ func nox_xxx_castLock_52CE90(id, owner, caster, source int32) int32 {
 	}
 	AsObjectP(p).ObjOwner = AsObjectP(intPtr(caster))
 	AsObjectP(p).Field34 = gameFrame() + 60*gameFPS()
-	sub_52D060(door, caster)
-	spellSound367(id, 0, door)
+	sub_52D060((*server.Object)(intPtr(door)), caster)
+	spellSound367(id, 0, (*nox_object_t)(intPtr(door)))
 	return 1
 }
 
@@ -146,7 +146,7 @@ func sub_52CF90(unit, source int32) {
 	if uint8(AsObjectP(p).ObjClass)&0x80 == 0 {
 		return
 	}
-	dist := float32(sightDistanceSq(intPtr(source), p))
+	dist := float32(sightDistanceSq((*server.Object)(intPtr(source)), (*server.Object)(p)))
 	best := memmap.PtrFloat32(0x5D4594, 2487704)
 	if dist > 150*150 || dist >= *best {
 		return

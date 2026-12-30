@@ -140,7 +140,7 @@ func TestTimeoutsBansCancels(t *testing.T) {
 				nm.setPtr(0, strs[r.IntN(len(strs))])
 				d.setPtr(436, nm)
 			}
-			ret = ctest_sub_4B94E0(d.ptr(0))
+			ret = ctest_sub_4B94E0((*nox_drawable)(d.ptr(0)))
 		case 3:
 			for i, n := 0, 1+r.IntN(3); i < n; i++ {
 				tg.add(nil, 0, []uint32{0, 0x10, 0x8}[r.IntN(3)])

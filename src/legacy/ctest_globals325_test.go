@@ -10,12 +10,12 @@ func g325QuickbarButtonBookWnd(a1 int32, a2 uint32) int32 {
 	return int32(nox_xxx_quickbarButtonBookWnd_45F450(int32(a1), uint32(a2)))
 }
 
-func g325Sub45F520(a1 int32, a2 uint32) int32 {
-	return int32(sub_45F520(int32(a1), uint32(a2)))
+func g325Sub45F520(a1 *nox_window, a2 uint32) int32 {
+	return int32(sub_45F520(a1, uint32(a2)))
 }
 
-func g325TrapUpDownProc(a1 int32, a2 uint32) int32 {
-	return int32(nox_xxx_quickbarTrapUpDownProc_45F630(int32(a1), uint32(a2)))
+func g325TrapUpDownProc(a1 *nox_window, a2 uint32) int32 {
+	return int32(nox_xxx_quickbarTrapUpDownProc_45F630(a1, uint32(a2)))
 }
 
 func g325TrapButtonProc(a1 unsafe.Pointer, a2, a3 uint32) int32 {
@@ -26,8 +26,8 @@ func g325Sub45F8F0() int32 {
 	return int32(sub_45F8F0())
 }
 
-func g325TrapProc(a1 int32, a2 uint32, a3, a4 int32) int32 {
-	return int32(nox_xxx_quickbarTrapProc_45FB90(int32(a1), uint32(a2), int32(a3), int32(a4)))
+func g325TrapProc(a1 *nox_window, a2 uint32, a3, a4 int32) int32 {
+	return int32(nox_xxx_quickbarTrapProc_45FB90(a1, uint32(a2), int32(a3), int32(a4)))
 }
 
 func g325QuickbarDrawFn() int32 {

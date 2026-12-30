@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server/mapio"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -142,8 +145,8 @@ func ctest_sub_4134D0() int32 {
 	return sub_4134D0()
 }
 
-func ctest_nox_xxx_wallSecretBlock_410760(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_wallSecretBlock_410760((*nox_wall_secret_t)(a1)))
+func ctest_nox_xxx_wallSecretBlock_410760(a1 *nox_wall_secret_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_wallSecretBlock_410760(a1))
 }
 
 func ctest_sub_409E40(a1 int32) int32 {
@@ -162,7 +165,7 @@ func ctest_sub_41E2F0() int32 {
 	return sub_41E2F0()
 }
 
-func ctest_nox_xxx_tileFreeTileOne_4221E0(a1 unsafe.Pointer) int32 {
+func ctest_nox_xxx_tileFreeTileOne_4221E0(a1 *mapio.Tile) int32 {
 	return nox_xxx_tileFreeTileOne_4221E0(a1)
 }
 
@@ -190,8 +193,8 @@ func ctest_nox_xxx_polygon_420CA0() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_polygon_420CA0())
 }
 
-func ctest_nox_xxx_polygon_420CD0(a1 unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_polygon_420CD0((*uint32)(a1)))
+func ctest_nox_xxx_polygon_420CD0(a1 *mapio.PolygonVertex) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_polygon_420CD0(a1))
 }
 
 func ctest_sub_420D10() int32 {
@@ -202,7 +205,7 @@ func ctest_nox_xxx_polygonGetNext_4210A0() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_polygonGetNext_4210A0())
 }
 
-func ctest_sub_4210E0(a1 int32) unsafe.Pointer {
+func ctest_sub_4210E0(a1 *mapio.MapPolygon) unsafe.Pointer {
 	return unsafe.Pointer(sub_4210E0(a1))
 }
 
@@ -218,10 +221,10 @@ func ctest_nox_xxx_getDefaultSoundSet_424350(a1 unsafe.Pointer) unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_getDefaultSoundSet_424350((*int8)(a1)))
 }
 
-func ctest_sub_424CB0(a1 int32) int8 {
+func ctest_sub_424CB0(a1 *nox_object_t) int8 {
 	return sub_424CB0(a1)
 }
 
-func ctest_sub_421040(a1 int32) {
+func ctest_sub_421040(a1 *mapio.MapPolygon) {
 	sub_421040(a1)
 }

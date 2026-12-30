@@ -55,15 +55,15 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 
 		wp0, freeWp0 := alloc.Calloc(1, 64)
 		defer freeWp0()
-		stF32(wp0, 8, 102.0)  // close to (100, 200): dx^2+dy^2 = 4 < 64
+		stF32(wp0, 8, 102.0) // close to (100, 200): dx^2+dy^2 = 4 < 64
 		stF32(wp0, 12, 200.0)
 		wp1, freeWp1 := alloc.Calloc(1, 64)
 		defer freeWp1()
 		stF32(wp1, 8, 500.0)
 		stF32(wp1, 12, 600.0)
 
-		monsterWaypoints(unsafe.Pointer(ud))[0] = uint32(uintptr(wp0))
-		monsterWaypoints(unsafe.Pointer(ud))[1] = uint32(uintptr(wp1))
+		monsterWaypoints((*server.MonsterUpdateData)(unsafe.Pointer(ud)))[0] = uint32(uintptr(wp0))
+		monsterWaypoints((*server.MonsterUpdateData)(unsafe.Pointer(ud)))[1] = uint32(uintptr(wp1))
 
 		// Case A: single waypoint already within radius -> clears Field74, returns 1.
 		ud.Field74 = 1
@@ -133,7 +133,7 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		item, freeItem := alloc.New(server.Object{})
 		defer freeItem()
 		item.Worth = 100
-		item.ObjClass = object.Class(0x1000000) // weapon
+		item.ObjClass = object.Class(0x1000000)  // weapon
 		item.ObjSubClass = object.SubClass(0x02) // ammo weapon
 		item.TypeInd = 1
 
@@ -161,14 +161,14 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		item.UpdateData = unsafe.Pointer(itemUpd)
 
 		itemArg := unsafe.Pointer(item)
-		_ = ctest_nox_xxx_shopGetItemCost_50E3D0(1, sess, itemArg)
+		_ = ctest_nox_xxx_shopGetItemCost_50E3D0(1, (*server.TradeSession)(sess), (*server.Object)(itemArg))
 		// Non-ammo (Field2 == 1): base=100 + mod=40 -> 140, scaled by hp (0.5) & 1.5 buy multiplier -> 105.
 		ammo.Field2 = 1
-		costBuy := ctest_nox_xxx_shopGetItemCost_50E3D0(1, sess, itemArg)
+		costBuy := ctest_nox_xxx_shopGetItemCost_50E3D0(1, (*server.TradeSession)(sess), (*server.Object)(itemArg))
 		require.Equal(t, int32(105), costBuy)
 
 		// Sell mode (a1=0): applies sell multiplier 0.5 at offset 430*4 -> 35.
-		costSell := ctest_nox_xxx_shopGetItemCost_50E3D0(0, sess, itemArg)
+		costSell := ctest_nox_xxx_shopGetItemCost_50E3D0(0, (*server.TradeSession)(sess), (*server.Object)(itemArg))
 		require.Equal(t, int32(35), costSell)
 
 		// Staff charge scaling (ObjClass 0x1000, ObjSubClass 0x47F0000).
@@ -178,13 +178,13 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		defer freeWU()
 		*wu = mapWeaponUse{Current: 5, Limit: 10}
 		item.UseData.Ptr = unsafe.Pointer(wu)
-		costStaff := ctest_nox_xxx_shopGetItemCost_50E3D0(1, sess, itemArg)
+		costStaff := ctest_nox_xxx_shopGetItemCost_50E3D0(1, (*server.TradeSession)(sess), (*server.Object)(itemArg))
 		require.Greater(t, costStaff, int32(0))
 
 		// Quest respawned item sell floor: Flag 4096 + a1==0 + UpdateData[4]&1 -> returns 1.
 		setGameFlags(t, 4096)
 		itemUpd.Field4 = 1
-		costQuestRespawn := ctest_nox_xxx_shopGetItemCost_50E3D0(0, sess, itemArg)
+		costQuestRespawn := ctest_nox_xxx_shopGetItemCost_50E3D0(0, (*server.TradeSession)(sess), (*server.Object)(itemArg))
 		require.Equal(t, int32(1), costQuestRespawn)
 		setGameFlags(t, 1)
 	}
@@ -219,7 +219,7 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 
 		// Both players -> returns 4 immediately without modifying gold objects.
 		g1Init.Amount = 77
-		res := ctest_sub_50FB90(sess)
+		res := ctest_sub_50FB90((*server.TradeSession)(sess))
 		require.Equal(t, uintptr(4), uintptr(res))
 		require.Equal(t, uint32(77), g1Init.Amount)
 
@@ -236,7 +236,7 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		p2.UpdateData = unsafe.Pointer(p2ud)
 		g1Init.Amount = 50
 		g2Init.Amount = 60
-		_ = ctest_sub_50FB90(sess)
+		_ = ctest_sub_50FB90((*server.TradeSession)(sess))
 		require.Equal(t, uint32(0), g1Init.Amount)
 		require.Equal(t, uint32(0), g2Init.Amount)
 
@@ -244,12 +244,12 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		stU32(sess, 16, 1) // is_shop = 1
 		stU32(sess, 24, 0) // accept1
 		stU32(sess, 28, 0) // accept2
-		ctest_nox_xxx_tradeAccept_50F5A0(sess, int32(uintptr(unsafe.Pointer(p1))))
+		ctest_nox_xxx_tradeAccept_50F5A0((*server.TradeSession)(sess), (*server.Object)(unsafe.Pointer(p1)))
 		require.Equal(t, uint32(1), ldU32(sess, 24))
 		require.Equal(t, uint32(0), ldU32(sess, 28))
 		g1Init.Amount = 25
 		g2Init.Amount = 35
-		ctest_nox_xxx_tradeAccept_50F5A0(sess, int32(uintptr(unsafe.Pointer(p2))))
+		ctest_nox_xxx_tradeAccept_50F5A0((*server.TradeSession)(sess), (*server.Object)(unsafe.Pointer(p2)))
 		require.Equal(t, uint32(0), g1Init.Amount)
 		require.Equal(t, uint32(0), g2Init.Amount)
 		require.Equal(t, uint32(0), ldU32(sess, 40))
@@ -277,10 +277,10 @@ func TestGlobals294PathAndShopPointerBehavior(t *testing.T) {
 		holder.InvFirstItem = item
 
 		// Damaged item triggers repair cost send path.
-		_ = ctest_sub_5108D0(int32(uintptr(unsafe.Pointer(holder))), 0, 88)
+		_ = ctest_sub_5108D0((*server.Object)(unsafe.Pointer(holder)), nil, 88)
 		// Full health item hits the non-damaged sound path and returns item.
 		hp.Cur = 100
-		got := ctest_sub_5108D0(int32(uintptr(unsafe.Pointer(holder))), 0, 88)
+		got := ctest_sub_5108D0((*server.Object)(unsafe.Pointer(holder)), nil, 88)
 		require.Equal(t, unsafe.Pointer(item), got)
 	}
 }

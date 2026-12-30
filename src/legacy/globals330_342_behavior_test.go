@@ -192,12 +192,12 @@ func TestGlobals333And341And342PointerBehavior(t *testing.T) {
 		pObj.InvFirstItem = wep
 
 		// Equip weapon: sets Field26 (offset 104 = [26]*4) to weapon pointer and sets ObjFlags |= 0x100.
-		if eq := g333PlayerEquipWeapon(unsafe.Pointer(pObj), unsafe.Pointer(wep), 0, 0); eq == 1 {
+		if eq := g333PlayerEquipWeapon(unsafe.Pointer(pObj), (*nox_object_t)(unsafe.Pointer(wep)), 0, 0); eq == 1 {
 			require.Equal(t, uint32(uintptr(unsafe.Pointer(wep))), ldU32(unsafe.Pointer(pud), 26*4))
 			require.NotEqual(t, uint32(0), uint32(wep.ObjFlags)&0x100)
 
 			// Dequip weapon: clears Field26 and ObjFlags &^= 0x100.
-			require.Equal(t, int32(1), g333PlayerDequipWeapon(unsafe.Pointer(pObj), unsafe.Pointer(wep), 0, 0))
+			require.Equal(t, int32(1), g333PlayerDequipWeapon(unsafe.Pointer(pObj), (*nox_object_t)(unsafe.Pointer(wep)), 0, 0))
 			require.Equal(t, uint32(0), ldU32(unsafe.Pointer(pud), 26*4))
 			require.Equal(t, uint32(0), uint32(wep.ObjFlags)&0x100)
 		}

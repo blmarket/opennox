@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -26,7 +29,7 @@ func ctest_sub_4E0140(a1 int32, a2 int32) {
 	sub_4E0140(a1, a2)
 }
 
-func ctest_nox_xxx_diePotion_54CBB0(a1 int32) {
+func ctest_nox_xxx_diePotion_54CBB0(a1 *nox_object_t) {
 	nox_xxx_diePotion_54CBB0(a1)
 }
 
@@ -38,18 +41,18 @@ func ctest_sub_4EAAA0(a1 int32) {
 	sub_4EAAA0(a1)
 }
 
-func ctest_sub_4EAAD0(a1 int32, a2 int32) {
+func ctest_sub_4EAAD0(a1 int32, a2 *server.Object) {
 	sub_4EAAD0(a1, a2)
 }
 
-func ctest_sub_4F3DD0(a1 int32, a2 int32) int32 {
+func ctest_sub_4F3DD0(a1 int32, a2 *nox_object_t) int32 {
 	return sub_4F3DD0(a1, a2)
 }
 
-func ctest_sub_53A6C0(a1 int32, a2 unsafe.Pointer) {
-	sub_53A6C0(a1, (*nox_object_t)(a2))
+func ctest_sub_53A6C0(a1 *nox_object_t, a2 *nox_object_t) {
+	sub_53A6C0(a1, a2)
 }
 
-func ctest_sub_53AAB0(a1 int32) {
+func ctest_sub_53AAB0(a1 *nox_object_t) {
 	sub_53AAB0(a1)
 }

@@ -21,27 +21,41 @@ type testRender275 struct {
 	*testRender201
 }
 
-func (r *testRender275) SetRectFullScreen()                                   {}
-func (r *testRender275) SetInterlacing(enable bool, y int)                    {}
-func (r *testRender275) SetTextSmooting(enabled bool)                         {}
-func (r *testRender275) ClearPoints()                                         {}
-func (r *testRender275) AddPointRel(pos image.Point)                          { *r.calls = append(*r.calls, "addRel", pos) }
-func (r *testRender275) DrawParticles49ED80(mul2 int) bool                    { return false }
-func (r *testRender275) DrawRectFilledAlpha(x, y, w, h int)                   { *r.calls = append(*r.calls, "rectA", x, y, w, h) }
-func (r *testRender275) DrawBorder(x, y, w, h int, cl color.Color)            { *r.calls = append(*r.calls, "border", x, y, w, h, cl) }
-func (r *testRender275) DrawPointRad(p image.Point, rad int, cl color.Color)  { *r.calls = append(*r.calls, "ptRad", p, rad, cl) }
+func (r *testRender275) SetRectFullScreen()                {}
+func (r *testRender275) SetInterlacing(enable bool, y int) {}
+func (r *testRender275) SetTextSmooting(enabled bool)      {}
+func (r *testRender275) ClearPoints()                      {}
+func (r *testRender275) AddPointRel(pos image.Point)       { *r.calls = append(*r.calls, "addRel", pos) }
+func (r *testRender275) DrawParticles49ED80(mul2 int) bool { return false }
+func (r *testRender275) DrawRectFilledAlpha(x, y, w, h int) {
+	*r.calls = append(*r.calls, "rectA", x, y, w, h)
+}
+func (r *testRender275) DrawBorder(x, y, w, h int, cl color.Color) {
+	*r.calls = append(*r.calls, "border", x, y, w, h, cl)
+}
+func (r *testRender275) DrawPointRad(p image.Point, rad int, cl color.Color) {
+	*r.calls = append(*r.calls, "ptRad", p, rad, cl)
+}
 func (r *testRender275) DrawCircleSegment(cx, cy, rad, ang int, cl color.Color) {}
-func (r *testRender275) DrawGlow(pos image.Point, cl color.Color, a3, a4 int) { *r.calls = append(*r.calls, "glow", pos, cl, a3, a4) }
-func (r *testRender275) FontHeight(fnt font.Face) int                         { return 10 }
-func (r *testRender275) GetFonts() *noxrender.RenderFonts                     { return &noxrender.RenderFonts{} }
-func (r *testRender275) TabWidth() int                                        { return 4 }
-func (r *testRender275) SetTabWidth(w int)                                    {}
+func (r *testRender275) DrawGlow(pos image.Point, cl color.Color, a3, a4 int) {
+	*r.calls = append(*r.calls, "glow", pos, cl, a3, a4)
+}
+func (r *testRender275) FontHeight(fnt font.Face) int     { return 10 }
+func (r *testRender275) GetFonts() *noxrender.RenderFonts { return &noxrender.RenderFonts{} }
+func (r *testRender275) TabWidth() int                    { return 4 }
+func (r *testRender275) SetTabWidth(w int)                {}
 func (r *testRender275) GetStringSizeWrappedStyle(fnt font.Face, s string, maxW int) image.Point {
 	return image.Pt(len(s)*8, 10)
 }
-func (r *testRender275) DrawStringHL(fnt font.Face, str string, pos image.Point) int        { return len(str) * 8 }
-func (r *testRender275) DrawStringStyle(fnt font.Face, str string, pos image.Point) int     { return len(str) * 8 }
-func (r *testRender275) DrawStringWrapped(fnt font.Face, s string, rect image.Rectangle) int { return len(s) * 8 }
+func (r *testRender275) DrawStringHL(fnt font.Face, str string, pos image.Point) int {
+	return len(str) * 8
+}
+func (r *testRender275) DrawStringStyle(fnt font.Face, str string, pos image.Point) int {
+	return len(str) * 8
+}
+func (r *testRender275) DrawStringWrapped(fnt font.Face, s string, rect image.Rectangle) int {
+	return len(s) * 8
+}
 func (r *testRender275) DrawStringWrappedHL(fnt font.Face, s string, rect image.Rectangle) int {
 	return len(s) * 8
 }
@@ -76,11 +90,11 @@ func (r *testRender275) DrawString(fnt font.Face, str string, pos image.Point) i
 
 type testClient275 struct {
 	*testClient
-	r      *testRender275
-	sm     *strman.StringManager
-	light  []uint32
-	calls  *[]any
-	spawn  *client.Drawable
+	r     *testRender275
+	sm    *strman.StringManager
+	light []uint32
+	calls *[]any
+	spawn *client.Drawable
 }
 
 func (c *testClient275) R2() Render2                      { return c.r }
@@ -175,25 +189,25 @@ func TestSmallLegacyFiles275(t *testing.T) {
 
 		drSize := int(unsafe.Sizeof(client.Drawable{}))
 		dr := newCmem(t, drSize)
-		dr.set32(12, 30)  // pos.x
-		dr.set32(16, 40)  // pos.y
-		dr.set32(112, 0)  // flags28
-		dr.set32(120, 0)  // flags30
-		dr.set32(308, 0)  // field_77
+		dr.set32(12, 30) // pos.x
+		dr.set32(16, 40) // pos.y
+		dr.set32(112, 0) // flags28
+		dr.set32(120, 0) // flags30
+		dr.set32(308, 0) // field_77
 
 		// nox_thing_static_draw_t: { void* img }
 		staticData := newCmem(t, 8)
-		staticData.set32(0, 0) // img == nil
+		staticData.set32(0, 0)     // img == nil
 		dr.setPtr(304, staticData) // field_76
 
 		// nox_thing_static_draw: hidden branch (flags28 & 0x40000 && !(flags30 & 0x1000000))
 		dr.set32(112, 0x40000)
 		dr.set32(120, 0)
-		res = append(res, "static_hidden", ctest_nox_thing_static_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "static_hidden", ctest_nox_thing_static_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// nox_thing_static_draw: visible branch (img == nil)
 		dr.set32(112, 0)
-		res = append(res, "static_vis", ctest_nox_thing_static_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "static_vis", ctest_nox_thing_static_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// nox_thing_static_random_draw_t: { uint32 count; void** images; }
 		imgArr := newCmem(t, 8)
@@ -204,15 +218,15 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		dr.setPtr(304, randData)
 		dr.set32(308, 0)
 
-		res = append(res, "static_rand", ctest_nox_thing_static_random_draw(vp.ptr(0), dr.ptr(0)))
-		res = append(res, "slave_draw", ctest_nox_thing_slave_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "static_rand", ctest_nox_thing_static_random_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
+		res = append(res, "slave_draw", ctest_nox_thing_slave_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// nox_thing_armor_draw & nox_thing_armor_animate_draw & nox_thing_base_draw & nox_thing_flag_draw
 		// With field_76 = staticData (nil img) and flags28 = 0x40000 so static_draw returns cleanly
 		dr.setPtr(304, staticData)
 		dr.set32(112, 0x40000)
-		res = append(res, "armor_draw", ctest_nox_thing_armor_draw(vp.ptr(0), dr.ptr(0)))
-		res = append(res, "base_draw", ctest_nox_thing_base_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "armor_draw", ctest_nox_thing_armor_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
+		res = append(res, "base_draw", ctest_nox_thing_base_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		// nox_thing_animate_draw_t: { uint32 cnt; uint32 rate; uint32 kind; void** images; }
 		animData := newCmem(t, 32)
@@ -221,13 +235,13 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		animData.set32(8, 0)
 		animData.setPtr(12, imgArr)
 		dr.setPtr(304, animData)
-		res = append(res, "armor_anim_draw", ctest_nox_thing_armor_animate_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "armor_anim_draw", ctest_nox_thing_armor_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))))
 
 		noxflags.ResetGame()
-		res = append(res, "flag_draw_nogf", ctest_nox_thing_flag_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "flag_draw_nogf", ctest_nox_thing_flag_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0))))
 		noxflags.SetGame(noxflags.GameFlag(128))
 		dr.set32(120, 0x1000000)
-		res = append(res, "flag_draw_gf", ctest_nox_thing_flag_draw(vp.ptr(0), dr.ptr(0)))
+		res = append(res, "flag_draw_gf", ctest_nox_thing_flag_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0))))
 
 		// nox_thing_trigger_draw: verify it draws lines into pix buffer
 		// shape box fields in nox_drawable (offset 132+):
@@ -239,7 +253,7 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		dr.setf32(164, 4)
 		dr.setf32(168, -4)
 		dr.setf32(172, 4)
-		res = append(res, "trigger_draw", ctest_nox_thing_trigger_draw(vp.ptr(0), dr.ptr(0)), drawCalls)
+		res = append(res, "trigger_draw", ctest_nox_thing_trigger_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0))), drawCalls)
 	}
 
 	// -------------------------------------------------------------------------
@@ -257,8 +271,8 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		dr.set32(12, 100)
 		dr.set32(16, 120)
 
-		res = append(res, "levelup_draw", ctest_nox_thing_levelup_draw(int32(vp.addr(0)), dr.ptr(0)))
-		res = append(res, "oblivion_draw", ctest_nox_thing_oblivion_up_draw(int32(vp.addr(0)), dr.ptr(0)))
+		res = append(res, "levelup_draw", ctest_nox_thing_levelup_draw((*noxrender.Viewport)(intPtr(int32(vp.addr(0)))), (*nox_drawable)(dr.ptr(0))))
+		res = append(res, "oblivion_draw", ctest_nox_thing_oblivion_up_draw((*noxrender.Viewport)(intPtr(int32(vp.addr(0)))), (*nox_drawable)(dr.ptr(0))))
 	}
 
 	// -------------------------------------------------------------------------
@@ -353,7 +367,7 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		dr := newCmem(t, int(unsafe.Sizeof(client.Drawable{})))
 		dr.set32(108, 77)
 		dr.set32(128, 42)
-		ctest_nox_xxx_clientPickup_46C140(dr.ptr(0))
+		ctest_nox_xxx_clientPickup_46C140((*nox_drawable)(dr.ptr(0)))
 		res = append(res, "cli_pickup_gold", "ok")
 	}
 
@@ -402,9 +416,9 @@ func TestSmallLegacyFiles275(t *testing.T) {
 		obj := newCmem(t, 128)
 		attr := newCmem(t, 8)
 		copy(attr, "0\x00")
-		r1 := ctest_nox_things_static_random_draw_parse(obj.ptr(0), mf.ptr(0), attr.ptr(0))
+		r1 := ctest_nox_things_static_random_draw_parse((*nox_thing)(obj.ptr(0)), (*nox_memfile)(mf.ptr(0)), attr.ptr(0))
 		res = append(res, "parse_statrand", r1, obj.u32(0x54) != 0)
-		r2 := ctest_nox_things_slave_draw_parse(obj.ptr(0), mf.ptr(0), attr.ptr(0))
+		r2 := ctest_nox_things_slave_draw_parse((*nox_thing)(obj.ptr(0)), (*nox_memfile)(mf.ptr(0)), attr.ptr(0))
 		res = append(res, "parse_slave", r2, obj.u32(0x54) != 0, obj.u32(0x60))
 	}
 

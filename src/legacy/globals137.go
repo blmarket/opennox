@@ -12,7 +12,7 @@ import (
 
 func sub_4AB4D0(a1 int32) int32 {
 	// Shows the window of the menu (at 1309748) as modal and focused for a1, or hides it.
-	w := winAt(dword_5d4594_1309748)
+	w := winAt((*nox_window)(intPtr(int32(dword_5d4594_1309748))))
 	if a1 != 0 {
 		nox_video_stopAllFades_44E040()
 		nox_window_set_hidden(w, 0)
@@ -66,7 +66,7 @@ func sub_479480(a1 int32) *int8 {
 	}
 	p := unsafe.Pointer(v2)
 	slot := (*tradeSlot137)(p)
-	sub_4794D0(int32(uintptr(p)), a1)
+	sub_4794D0((*shopGridSlot281)(p), a1)
 	slot.Count--
 	if slot.Count != 0 {
 		return (*int8)(intPtr(int32(slot.Count)))

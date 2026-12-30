@@ -10,10 +10,10 @@ func ctest_nox_xxx_packetDynamicUnitCode_578B40(a1 int32) int32 {
 	return nox_xxx_packetDynamicUnitCode_578B40(a1)
 }
 
-func ctest_nox_xxx_script_forcedialog_548CD0(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	nox_xxx_script_forcedialog_548CD0((*nox_object_t)(a1), (*nox_object_t)(a2))
+func ctest_nox_xxx_script_forcedialog_548CD0(a1 *nox_object_t, a2 *nox_object_t) {
+	nox_xxx_script_forcedialog_548CD0(a1, a2)
 }
 
-func ctest_nox_xxx_scriptDialog_548D30(a1 unsafe.Pointer, a2 int8) {
-	nox_xxx_scriptDialog_548D30((*nox_object_t)(a1), a2)
+func ctest_nox_xxx_scriptDialog_548D30(a1 *nox_object_t, a2 int8) {
+	nox_xxx_scriptDialog_548D30(a1, a2)
 }

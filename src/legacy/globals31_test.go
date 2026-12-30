@@ -5,6 +5,7 @@ import (
 	"testing"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -69,22 +70,22 @@ func TestTradeReports(t *testing.T) {
 		var ret any
 		switch r.IntN(10) {
 		case 0:
-			ret = ctest_sub_50E820(u.addr(0), item.addr(0))
+			ret = ctest_sub_50E820((*server.Object)(intPtr(u.addr(0))), (*server.Object)(intPtr(item.addr(0))))
 		case 1:
 			ti := newCmem(t, 16)
 			ti.setPtr(0, item)
 			ti.set32(4, r.Uint32())
-			ret = ctest_sub_50F2B0(u.addr(0), ti.ptr(0))
+			ret = ctest_sub_50F2B0((*server.Object)(intPtr(u.addr(0))), (*server.TradeItem)(ti.ptr(0)))
 		case 2:
-			ret = ctest_sub_50F450(u.addr(0))
+			ret = ctest_sub_50F450((*server.Object)(intPtr(u.addr(0))))
 		case 3:
-			ret = ctest_nox_xxx_sendEndTradeMsg_50F560(u.addr(0))
+			ret = ctest_nox_xxx_sendEndTradeMsg_50F560((*server.Object)(intPtr(u.addr(0))))
 		case 4:
-			ret = ctest_sub_50F6E0(u.addr(0))
+			ret = ctest_sub_50F6E0((*server.Object)(intPtr(u.addr(0))))
 		case 5:
-			ret = ctest_sub_50F720(u.addr(0), ts.ptr(0))
+			ret = ctest_sub_50F720((*server.Object)(intPtr(u.addr(0))), (*server.TradeSession)(ts.ptr(0)))
 		case 6:
-			ret = ctest_nox_xxx_tradeP2PUpdStuff_50FA00(u.addr(0), ts.ptr(0))
+			ret = ctest_nox_xxx_tradeP2PUpdStuff_50FA00((*server.Object)(intPtr(u.addr(0))), (*server.TradeSession)(ts.ptr(0)))
 			if ts.u32(8) != uint32(u.addr(0)) && ts.u32(12) != uint32(u.addr(0)) {
 				// (Of the values of no player of the trade: the C code leaves them uninitialized.)
 				for p := net.tail.u32(0); p != 0; {
@@ -98,11 +99,11 @@ func TestTradeReports(t *testing.T) {
 				}
 			}
 		case 7:
-			ret = ctest_sub_50FF90(u.addr(0), int32(r.Uint32()), item.addr(0))
+			ret = ctest_sub_50FF90((*server.Object)(intPtr(u.addr(0))), int32(r.Uint32()), (*server.Object)(intPtr(item.addr(0))))
 		case 8:
-			ret = ctest_sub_50FAE0(u.addr(0), players[r.IntN(3)], int32(r.Uint32()), item.addr(0), int32(r.Uint32()))
+			ret = ctest_sub_50FAE0((*server.Object)(intPtr(u.addr(0))), (*server.Object)(intPtr(players[r.IntN(3)])), int32(r.Uint32()), (*server.Object)(intPtr(item.addr(0))), int32(r.Uint32()))
 		default:
-			ret = ctest_sub_5104F0(u.addr(0), int16(r.Uint32()))
+			ret = ctest_sub_5104F0((*server.Object)(intPtr(u.addr(0))), int16(r.Uint32()))
 		}
 		res = append(res, ret, net.sent(), net.seqs.clone())
 	}

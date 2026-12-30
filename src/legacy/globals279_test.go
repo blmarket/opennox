@@ -15,6 +15,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server/mapgen"
 )
 
 func TestSmallLegacyFiles279(t *testing.T) {
@@ -103,12 +104,12 @@ func TestSmallLegacyFiles279(t *testing.T) {
 		pB.set32(0, 100)
 		pB.set32(4, 200)
 		// With invalid sprite type 0, LoadAdd returns nil; tests zero-distance lightning & return value of sub_49A150
-		r950 := ctest_sub_499950(0, pA.ptr(0), pB.ptr(0), 12, 3)
-		r9D0_zero := ctest_nox_xxx_makeLightningParticles_4999D0(0, pA.ptr(0), pB.ptr(0))
+		r950 := ctest_sub_499950(0, (*int2)(pA.ptr(0)), (*int2)(pB.ptr(0)), 12, 3)
+		r9D0_zero := ctest_nox_xxx_makeLightningParticles_4999D0(0, (*int2)(pA.ptr(0)), (*int2)(pB.ptr(0)))
 		pB.set32(0, 140)
 		pB.set32(4, 230)
-		r9D0_pos := ctest_nox_xxx_makeLightningParticles_4999D0(0, pA.ptr(0), pB.ptr(0))
-		rA150 := ctest_sub_49A150(pA.ptr(0), 0, 10)
+		r9D0_pos := ctest_nox_xxx_makeLightningParticles_4999D0(0, (*int2)(pA.ptr(0)), (*int2)(pB.ptr(0)))
+		rA150 := ctest_sub_49A150((*int2)(pA.ptr(0)), 0, 10)
 		res = append(res, "fx", r950, r9D0_zero, r9D0_pos, rA150)
 	}
 
@@ -128,22 +129,22 @@ func TestSmallLegacyFiles279(t *testing.T) {
 		u.set32(748, uint32(ud.addr(0)))
 		// Non-player -> 0
 		u.set8(8, 0)
-		rNonPlr := ctest_nox_xxx_spellGrantToPlayer_4FB550(u.ptr(0), 5, 1, 0, 0)
+		rNonPlr := ctest_nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(u.ptr(0)), 5, 1, 0, 0)
 		// Player, out of range -> 0
 		u.set8(8, 4)
-		rBad1 := ctest_nox_xxx_spellGrantToPlayer_4FB550(u.ptr(0), 0, 1, 0, 0)
-		rBad2 := ctest_nox_xxx_spellGrantToPlayer_4FB550(u.ptr(0), 137, 1, 0, 0)
+		rBad1 := ctest_nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(u.ptr(0)), 0, 1, 0, 0)
+		rBad2 := ctest_nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(u.ptr(0)), 137, 1, 0, 0)
 		// Already max level (5) -> 0
 		pInfo.set32(3696+4*5, 5)
-		rMax := ctest_nox_xxx_spellGrantToPlayer_4FB550(u.ptr(0), 5, 1, 0, 0)
+		rMax := ctest_nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(u.ptr(0)), 5, 1, 0, 0)
 		// Quest mode single-level spell (19) already owned -> 0
 		noxflags.SetGame(noxflags.GameFlag(4096))
 		pInfo.set32(3696+4*19, 1)
-		rQMax := ctest_nox_xxx_spellGrantToPlayer_4FB550(u.ptr(0), 19, 1, 0, 0)
+		rQMax := ctest_nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(u.ptr(0)), 19, 1, 0, 0)
 		// Grant spell 7 with explicit level a5=2
 		noxflags.UnsetGame(noxflags.GameFlag(4096) | noxflags.GameFlag(2048))
 		pInfo.set32(3696+4*7, 0)
-		rOk := ctest_nox_xxx_spellGrantToPlayer_4FB550(u.ptr(0), 7, 1, 0, 2)
+		rOk := ctest_nox_xxx_spellGrantToPlayer_4FB550((*nox_object_t)(u.ptr(0)), 7, 1, 0, 2)
 		res = append(res, "plyrspel", rNonPlr, rBad1, rBad2, rMax, rQMax, rOk, pInfo.u32(3696+4*7))
 	}
 
@@ -160,8 +161,8 @@ func TestSmallLegacyFiles279(t *testing.T) {
 			nodes[idx].set16(72, types[idx])
 		}
 		for idx := 0; idx < 3; idx++ {
-			nodes[idx].set32(64, uint32(nodes[idx+1].addr(0)))   // next
-			nodes[idx+1].set32(68, uint32(nodes[idx].addr(0)))   // prev
+			nodes[idx].set32(64, uint32(nodes[idx+1].addr(0))) // next
+			nodes[idx+1].set32(68, uint32(nodes[idx].addr(0))) // prev
 		}
 		pInfo := newCmem(t, 4096)
 		pInfo.set32(3644, uint32(nodes[0].addr(0)))
@@ -193,11 +194,11 @@ func TestSmallLegacyFiles279(t *testing.T) {
 
 		// sub_451DC0: a1+168 != 0 and v1[17] < 0x21 -> returns a1+168
 		ev.set32(168, 77)
-		rDC0 := ctest_sub_451DC0(uintptr(ev.ptr(0)))
+		rDC0 := ctest_sub_451DC0((*soundInstance)(ev.ptr(0)))
 		require.Equal(t, int32(77), rDC0)
 
 		// sub_452580: v1+192 == 0 -> returns 0
-		r580 := ctest_sub_452580(ev.ptr(0))
+		r580 := ctest_sub_452580((*soundInstance)(ev.ptr(0)))
 		require.Equal(t, int32(0), r580)
 		res = append(res, "audevent", rCF0, rDC0, r580, ev.u32(436))
 	}
@@ -244,13 +245,13 @@ func TestSmallLegacyFiles279(t *testing.T) {
 		opts.set16(2, 4) // line_height < fontHeight(10) -> bumped to 10
 		// Flag 0x20 off -> returns nil
 		drawData.set8(8, 0)
-		rNull := ctest_nox_gui_newScrollListBox_4A4310(parent.C(), 0, 0, 0, 100, 80, uintptr(drawData.ptr(0)), opts.ptr(0))
+		rNull := ctest_nox_gui_newScrollListBox_4A4310((*nox_window)(parent.C()), 0, 0, 0, 100, 80, (*nox_window_data)(drawData.ptr(0)), (*nox_scrollListBox_data)(opts.ptr(0)))
 		require.Equal(t, uintptr(0), rNull)
 		// Flag 0x20 on, no scrollbar, multi-select enabled
 		drawData.set8(8, 0x20)
 		opts.set32(12, 0) // no scrollbar
 		opts.set32(16, 1) // multi-select
-		rOk := ctest_nox_gui_newScrollListBox_4A4310(parent.C(), 0, 0, 0, 100, 80, uintptr(drawData.ptr(0)), opts.ptr(0))
+		rOk := ctest_nox_gui_newScrollListBox_4A4310((*nox_window)(parent.C()), 0, 0, 0, 100, 80, (*nox_window_data)(drawData.ptr(0)), (*nox_scrollListBox_data)(opts.ptr(0)))
 		require.NotEqual(t, uintptr(0), rOk)
 		res = append(res, "listbox", rNull, rOk != 0, opts.u16(2), opts.u16(52))
 		require.Equal(t, rOk, uintptr(drawData.u32(16)))
@@ -270,13 +271,13 @@ func TestSmallLegacyFiles279(t *testing.T) {
 		room.set8(216+2, 1)
 		exitDef := newCmem(t, 64)
 		exitDef.set32(60, 2)
-		rAD0 := ctest_nox_xxx_mapgen_522AD0(room.ptr(0), uintptr(exitDef.ptr(0)))
+		rAD0 := ctest_nox_xxx_mapgen_522AD0(room.ptr(0), (*mapgen.ThemeExit)(exitDef.ptr(0)))
 		require.Equal(t, uintptr(0), rAD0)
 
 		// mapGenMakeExit: count at +472 == 0 -> returns 1
 		gen := newCmem(t, 512)
 		gen.set32(472, 0)
-		rExit := ctest_nox_xxx_mapGenMakeExit_522A40(uintptr(gen.ptr(0)))
+		rExit := ctest_nox_xxx_mapGenMakeExit_522A40((*mapgen.Theme)(gen.ptr(0)))
 		require.Equal(t, int32(1), rExit)
 		res = append(res, "mapgen_pop", math.Float64bits(v59D0), rAD0, rExit)
 	}

@@ -143,7 +143,7 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		// Case A: flag 4096 off -> returns 1 without lock overlay
 		noxflags.UnsetGame(noxflags.GameFlag(4096))
 		calls = nil
-		r0 := ctest_nox_thing_door_draw(vp.ptr(0), dr.ptr(0))
+		r0 := ctest_nox_thing_door_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r0)
 		// Case B: flag 4096 on, field_108_1 == 1, test all 4 orientations (0, 8, 16, 24) and lock types (1, 2)
 		noxflags.SetGame(noxflags.GameFlag(4096))
@@ -152,7 +152,7 @@ func TestSmallLegacyFiles278(t *testing.T) {
 			for _, lock := range []uint8{1, 2} {
 				dr.set8(300, dir) // field_74_4
 				dr.set8(434, lock)
-				r := ctest_nox_thing_door_draw(vp.ptr(0), dr.ptr(0))
+				r := ctest_nox_thing_door_draw(vp.ptr(0), (*nox_drawable)(dr.ptr(0)))
 				require.Equal(t, int32(1), r)
 			}
 		}
@@ -179,21 +179,21 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		dr.set32(128, 5)
 		dr.set32(304, uint32(mgenData.addr(0)))
 		// Normal state 0 (kind 2)
-		r1 := ctest_nox_thing_monster_gen_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_monster_gen_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// State 1 (flags70 & 0x100), kind 4 (random)
 		dr.set32(280, 0x100)
 		mgenData.set32(36+4*1, 4)
-		r2 := ctest_nox_thing_monster_gen_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_monster_gen_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// State 3 (flags70 & 0x800), with countdown at +432 == 1 -> transitions flags70
 		dr.set32(280, 0x800)
 		dr.set32(112, 0xFFFFFFFF)
 		dr.set32(120, 0xFFFFFFFF)
 		dr.set32(432, 1)
 		mgenData.set32(36+4*3, 5)
-		r3 := ctest_nox_thing_monster_gen_draw(vp.ptr(0), dr.ptr(0))
+		r3 := ctest_nox_thing_monster_gen_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Default kind (invalid) -> returns 0
 		mgenData.set32(36+4*3, 99)
-		r4 := ctest_nox_thing_monster_gen_draw(vp.ptr(0), dr.ptr(0))
+		r4 := ctest_nox_thing_monster_gen_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		res = append(res, "mgen", r1, r2, r3, r4, dr.u32(112), dr.u32(120), dr.u32(280), dr.u32(432))
 	}
 
@@ -217,15 +217,15 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		dr.set8(446, 2) // z delta
 		calls = nil
 		s.SetFrame(201) // 201 & 3 != 0 -> updates z
-		r1 := ctest_nox_thing_bubble_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_bubble_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r1)
 		// Mode 2 (shrink)
 		dr.set8(442, 1)
-		r2 := ctest_nox_thing_bubble_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_bubble_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r2)
 		// Decay trigger: field_356 <= gameFrame
 		dr.set32(356, 200)
-		r3 := ctest_nox_thing_bubble_draw(vp.ptr(0), dr.ptr(0))
+		r3 := ctest_nox_thing_bubble_draw((*noxrender.Viewport)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		require.Equal(t, int32(1), r3)
 		res = append(res, "bubble", r1, r2, r3, dr.u16(104), dr.u8(440), dr.u8(441), dr.u8(442), dr.u8(445), dr.u8(446), len(calls))
 		s.SetFrame(200)
@@ -247,31 +247,31 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		dr.set32(316, 198)
 		// Kind 0 (clamp)
 		anim.set32(12, 0)
-		r0 := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r0 := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Kind 1 (non-expired)
 		anim.set32(12, 1)
-		r1 := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r1 := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Kind 2 (flags30 & 0x1000000)
 		anim.set32(12, 2)
 		dr.set32(120, 0x1000000)
-		r2 := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r2 := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Kind 2 (flags28 & 0x10000000, gameFlag 32 off -> early return 1)
 		dr.set32(120, 0)
 		dr.set32(112, 0x10000000)
 		noxflags.UnsetGame(noxflags.GameFlag(32))
-		r2b := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r2b := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Kind 3 (alpha fade)
 		anim.set32(12, 3)
-		r3 := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r3 := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Kind 4 (random)
 		anim.set32(12, 4)
-		r4 := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r4 := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Kind 5 (explicit frame)
 		anim.set32(12, 5)
-		r5 := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		r5 := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		// Default kind
 		anim.set32(12, 99)
-		rDef := ctest_nox_thing_animate_draw(vp.ptr(0), dr.ptr(0))
+		rDef := ctest_nox_thing_animate_draw((*nox_draw_viewport_t)(vp.ptr(0)), (*nox_drawable)(dr.ptr(0)))
 		res = append(res, "animdraw", r0, r1, r2, r2b, r3, r4, r5, rDef)
 	}
 
@@ -337,14 +337,14 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		})
 		calls = nil
 		// Branch A: flags bit 7 clear -> draws filled rect
-		r1 := ctest_sub_4A22A0(uintptr(w.C()), drawData.ptr(0))
+		r1 := ctest_sub_4A22A0((*nox_window)(w.C()), (*nox_window_data)(drawData.ptr(0)))
 		// Branch B: flags bit 7 set -> draws image (flag 2 off and on)
 		wm := cmemAt(w.C(), 128)
 		wm.set8(4, 0x80)
 		wm.set8(36, 0)
-		r2 := ctest_sub_4A22A0(uintptr(w.C()), drawData.ptr(0))
+		r2 := ctest_sub_4A22A0((*nox_window)(w.C()), (*nox_window_data)(drawData.ptr(0)))
 		wm.set8(36, 2)
-		r3 := ctest_sub_4A22A0(uintptr(w.C()), drawData.ptr(0))
+		r3 := ctest_sub_4A22A0((*nox_window)(w.C()), (*nox_window_data)(drawData.ptr(0)))
 		res = append(res, "mainmenu", r1, r2, r3, len(calls))
 	}
 
@@ -411,7 +411,7 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		*ctestvar_dword_5d4594_1522604_278() = uint32(uintptr(w04.C()))
 		rD30 := ctest_sub_4CBD30()
 		// sub_4CBF60: msg 23 -> returns 1
-		r23 := ctest_sub_4CBF60(uintptr(w20.C()), 23, 0, 0)
+		r23 := ctest_sub_4CBF60((*nox_window)(w20.C()), 23, 0, 0)
 		require.Equal(t, int32(1), r23)
 		res = append(res, "inputcfg", rD30, r23, parsedLines)
 	}
@@ -445,10 +445,10 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		*ctestvar_nox_server_sendMotd_108752_278() = 1
 		noxflags.SetGame(noxflags.GameFlag(1056))
 		noxflags.SetEngine(noxflags.EngineNoRendering)
-		r1 := ctest_nox_xxx_gui_4AD320(int32(uintptr(parent.C())))
+		r1 := ctest_nox_xxx_gui_4AD320((*nox_window)(parent.C()))
 		require.Equal(t, int32(uintptr(root.C())), r1)
 		// Second call while already loaded -> returns 0
-		r2 := ctest_nox_xxx_gui_4AD320(int32(uintptr(parent.C())))
+		r2 := ctest_nox_xxx_gui_4AD320((*nox_window)(parent.C()))
 		require.Equal(t, int32(0), r2)
 		r840 := ctest_sub_4AD840()
 		res = append(res, "servopts_gen", r1 == int32(uintptr(root.C())), r2, r840 == int32(uintptr(root.C())))
@@ -525,11 +525,11 @@ func TestSmallLegacyFiles278(t *testing.T) {
 		t.Cleanup(func() { *memmap.PtrUint32(0x587000, 170208+4*1) = oldKey })
 
 		// Unknown msg -> 0
-		r0 := ctest_sub_4A4A20(uintptr(root.C()), 999, c602.C(), 0)
+		r0 := ctest_sub_4A4A20(uintptr(root.C()), 999, (*nox_window)(c602.C()), 0)
 		// Msg 16389 on ID 602 -> sets byte +66 to uint8(602-89)=1, sets 1307740=602, returns 1
-		r1 := ctest_sub_4A4A20(uintptr(root.C()), 16389, c602.C(), 0)
+		r1 := ctest_sub_4A4A20(uintptr(root.C()), 16389, (*nox_window)(c602.C()), 0)
 		// Msg 16391 on ID 602 -> returns 1
-		r2 := ctest_sub_4A4A20(uintptr(root.C()), 16391, c602.C(), 0)
+		r2 := ctest_sub_4A4A20(uintptr(root.C()), 16391, (*nox_window)(c602.C()), 0)
 		// sub_4A4B70 with empty preset table (*v3 == 0) -> returns class index
 		emptyTbl := newCmem(t, 16)
 		oldTbl := *memmap.PtrUint32(0x587000, 170156+4*1)

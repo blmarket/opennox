@@ -67,9 +67,9 @@ func TestMinimapShapesSpriteCircles(t *testing.T) {
 		var ret any
 		switch rnd.IntN(4) {
 		case 0:
-			ret = ctest_sub_4733B0(pt.ptr(0))
+			ret = ctest_sub_4733B0((*int2)(pt.ptr(0)))
 		case 1:
-			ret = ctest_sub_473420(pt.ptr(0))
+			ret = ctest_sub_473420((*int2)(pt.ptr(0)))
 		case 2:
 			// The zoom (of the sign too), the color of the shapes, the kind of the shape (of 0 to
 			// 10, or others), and its size (odd or even, of the sign).
@@ -77,7 +77,7 @@ func TestMinimapShapesSpriteCircles(t *testing.T) {
 			shape.set32(0, rnd.Uint32())
 			kind := uint8([]int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 255, rnd.IntN(256)}[rnd.IntN(14)])
 			size := []int32{0, 1, -1, 2, -2, 3, -3, 23, -23, 2300 / int32(1+rnd.IntN(100)), int32(rnd.Uint32())}[rnd.IntN(11)]
-			ret = ctest_sub_4730D0(pt.ptr(0), kind, size)
+			ret = ctest_sub_4730D0((*int2)(pt.ptr(0)), kind, size)
 		default:
 			// The table (of small words of the sign, or random ones), the radius (of the sign, of
 			// the multiples of 16), and the color.

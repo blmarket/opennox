@@ -17,6 +17,7 @@ import (
 	noxflags "github.com/opennox/opennox/v1/common/flags"
 	"github.com/opennox/opennox/v1/internal/alloc"
 	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -284,8 +285,8 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		u1Data.setPtr(484, def1)
 		u1Data.set8(544, 1) // AIStackInd = 1
 		v8Off := 24 * (1 + 23)
-		u1Data.set32(v8Off, 10)   // ACTION_ROAM
-		u1Data.set8(v8Off+12, 1)  // v22 = 1
+		u1Data.set32(v8Off, 10)  // ACTION_ROAM
+		u1Data.set8(v8Off+12, 1) // v22 = 1
 
 		u2.set32(8, 4) // Player (enemy)
 		u2.set32(16, 0x1000000)
@@ -554,10 +555,10 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			u1Data.set32(24*23, 36) // has action 36 -> skips 601
 			u1Data.set32(24*24, 8)
 			noxflags.SetGame(2048) // reaches 757 with buff 3 -> skips 757
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1.setf32(548, 1.0)     // moving
 			u1Data.set32(24*24, 24) // has action 24 -> skips 610
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			noxflags.ResetGame()
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 8)
@@ -581,31 +582,31 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		case 18: // Line 628: !(frame&0xF), CanAttackAtWill, has action 4 (at index 0) and top is 8, !action 15, enemyAggro finds u2 (and other branches)
 			// 18a: (frame & 0xF) != 0
 			s.SetFrame(129)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 18b: !(frame & 0xF), sub_5343C0 == 0 && CanAttackAtWill == 0
 			s.SetFrame(128)
 			u1Data.setf32(1304, 0.2)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 18c: CanAttackAtWill == 1, checkMobAction(4) == 1, mobActionGet(v1) == 4
 			u1Data.setf32(1304, 0.8)
 			u1.set32(36, 0)
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 4)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 18d: mobActionGet(v1) != 4 && checkMobAction(15) != 0
 			u1Data.set8(544, 1)
 			u1Data.set32(24*23, 4)
 			u1Data.set32(24*24, 15)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 18e: !checkMobAction(15), enemyAggro returns 0 (empty map)
 			u1Data.set32(24*24, 8)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 18f: enemyAggro returns u2 with u2[8]&6 == 0 (u1 is Player, u2 is ClassMonsterGenerator)
 			u1.set32(8, 6)
 			u1Data.setPtr(276, pi0)
 			u2.set32(8, uint32(object.ClassMonsterGenerator))
 			addToMap(s, (*server.Object)(u2.ptr(0)))
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 18g: enemyAggro returns u2 with u2[8]&6 != 0
 			u1.set32(8, 2)
 			u2.set32(8, 4)
@@ -613,21 +614,21 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			u1.setf32(548, 1.0)
 			// Test short-circuits on lines 649-657 first:
 			u1Data.set32(24*23, 18) // sub_5408A0 != 0
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 8)
 			u1.set32(340, 1<<3) // buff 3
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1.set32(340, 0)
 			u1Data.set32(508, 110) // mobGetMoveAttemptTime != 0
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(508, 0)
 			u1Data.set32(1196, 0) // v2[1196] == 0
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.setPtr(1196, u2)
 			u1Data.setf32(1356, 0.0) // v20 = 0.0 >= v2[1356](0.0)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u2.setf32(56, 110.0) // v20 = -20.0 < v2[1356](0.0), then at 675 v2[1356] != 0.0 is false!
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u2.setf32(56, 130.0)
 			u1Data.setf32(1356, 100.0)
 			u1Data.set32(1440, 0x20)
@@ -639,17 +640,17 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			u1Data.setPtr(1196, u2)
 			u1Data.setf32(1356, 40.0) // v20 = 30 < 40, 40*0.5 = 20 <= 30
 			u1Data.set32(1440, 0x20)
-			u1Data.set32(1504, 0) // v2[1504] == 0
+			u1Data.set32(1504, 0)   // v2[1504] == 0
 			u1Data.set32(24*23, 24) // checkMobAction(24) != 0 -> skips line 675
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 8)
 			u1Data.set32(1504, 1)
 			u1.set32(340, 1<<29) // buff 29 -> skips line 656
 			u1Data.set32(24*23, 24)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1.set32(340, 0)
 			u1Data.set32(1484, 200) // frame(128) < 200 -> skips line 657
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			for targetCall := 1; targetCall <= 12; targetCall++ {
 				u1Data.set8(544, 0)
 				u1Data.set32(24*23, 8)
@@ -661,7 +662,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 						u1Data.setf32(1356, 0.0)
 					}
 				}
-				ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+				ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			}
 			onGetServer = nil
 			u1Data.setf32(1356, 40.0)
@@ -670,7 +671,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 				u1Data.set8(544, 0)
 				u1Data.set32(24*23, 8)
 				s.Rand.Logic.Reset(rSeed)
-				ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+				ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			}
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 8)
@@ -691,7 +692,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 				u1Data.set8(544, 0)
 				u1Data.set32(24*23, 8)
 				s.Rand.Logic.Reset(rSeed)
-				ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+				ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			}
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 8)
@@ -699,18 +700,18 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			u1.setf32(548, 1.0)
 			// Test short-circuits on lines 707-712 first:
 			hp1.set16(4, 0) // maxHP == 0
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			hp1.set16(4, 100)
 			u1Data.set32(24*23, 6) // checkMobAction(6)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 14) // checkMobAction(14)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 8)
 			u1Data.setf32(1336, 0.1) // v42(0.5) > 0.1 && !v28
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.setf32(1336, 0.6)
 			u1Data.set32(1440, 0x20) // 0x20 && !buff 29 at 711; !(0x80 || v1[12]&0x80) at 715
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 8)
 			u1Data.set32(1440, 0x80)
@@ -748,9 +749,9 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			ms.setf32(80, -10.0)
 			ms.set32(696, 1)
 			addToMap(s, (*server.Object)(ms.ptr(0)))
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 23)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 31) // ACTION_DEAD so v3 == nil at line 735
 		case 27: // Line 744: monsterHasShield, blockShield != 0, !action 21 (pushes 21), then with action 21, then with ACTION_DEAD
 			u1Data.set32(1440, 4) // shield
@@ -764,20 +765,20 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			ms.setf32(80, -10.0)
 			ms.set32(696, 1)
 			addToMap(s, (*server.Object)(ms.ptr(0)))
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0)) // pushes 21
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0))) // pushes 21
 			u1Data.set8(544, 1)
 			u1Data.set32(24*23, 21)
 			u1Data.set32(24*24, 8)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0)) // has action 21 -> v3 != 0
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0))) // has action 21 -> v3 != 0
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 31) // ACTION_DEAD -> v3 == nil at line 750
 		case 28: // Line 756: flag 2048, def[92]&8, !action 9, blockShield != 0, checkDodgeables returns 1 (and 0 when tile==6, and with action 9, and blockShield==0)
 			noxflags.SetGame(2048)
 			def1.set8(92, 8)
 			u1Data.set32(24*23, 9) // checkMobAction(9) != 0
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			u1Data.set32(24*23, 8)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0)) // blockShield == 0 (empty map)
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0))) // blockShield == 0 (empty map)
 			u1.set32(696, 1)
 			ms.set32(8, 1)
 			ms.set32(16, uint32(object.FlagActive))
@@ -792,7 +793,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 				tileRowCells.set32(44*i+4, 6) // first run: checkDodgeables returns 0
 				tileRowCells.set32(44*i+24, 6)
 			}
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			for i := 0; i < 8; i++ {
 				tileRowCells.set32(44*i+4, 0) // second run: checkDodgeables returns 1
 				tileRowCells.set32(44*i+24, 0)
@@ -804,8 +805,8 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			u1Data.set32(24*25, 7)
 			u1Data.setf32(500, 0.0)
 			u1Data.setf32(504, 0.0)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0)) // dist > 225 -> sets v2[500,504] = (100,100)
-			u1Data.set32(496, 10)                           // frame(128) - 10 = 118 > 15 -> FRUSTRATED
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0))) // dist > 225 -> sets v2[500,504] = (100,100)
+			u1Data.set32(496, 10)                                            // frame(128) - 10 = 118 > 15 -> FRUSTRATED
 		case 30: // Line 778: FRUSTRATED with action 14, !action 15, rand < 33 && dodgeables == 1
 			u1Data.set8(544, 1)
 			u1Data.set32(24*23, 14)
@@ -824,13 +825,13 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 				tileRowCells.set32(44*i+24, 6)
 			}
 			s.Rand.Logic.Reset(0) // rand >= 33
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// Stack full (AIStackInd = 23) so push 1 returns nil (v35 == nil)
 			u1Data.set8(544, 23)
 			u1Data.set32(24*46, 24)
 			u1Data.set32(496, 10)
 			s.Rand.Logic.Reset(3) // rand < 33
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// Normal stack so push 1 succeeds (v35 != nil)
 			u1Data.set8(544, 0)
 			u1Data.set32(24*23, 24)
@@ -843,15 +844,15 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			ud2180.setPtr(292, u1Data)
 			// 32a: sub_5347C0 == 0 (full health)
 			hp1.set16(0, 100)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 32b: sub_5347C0 == 1, (frame & 0xF) != 0, and 0x20000 with (frame & 0xF) != 0
 			hp1.set16(0, 50)
 			u1Data.set32(1440, 0x20000)
 			s.SetFrame(129)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 32c: (frame & 0xF) == 0, empty map -> mobSearchEdible == 0 && sub_544AE0 == 0
 			s.SetFrame(128)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			// 32d: edible with SubClass 0
 			u1Data.set32(1440, 0)
 			edible.set32(8, 0x10) // Food
@@ -859,7 +860,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			edible.setf32(56, 110.0)
 			edible.setf32(60, 100.0)
 			addToMap(s, (*server.Object)(edible.ptr(0)))
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 
 			// 32e: edible with SubClass 0x10 + weapon pickup
 			s.Map.Init()
@@ -874,7 +875,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		case 33: // Remaining short-circuit branches in MainAIFn (action 10/16/17, sub_534440 == 1)
 			u1.set32(12, 0x10)
 			u1Data.set32(2056, 0) // v1[12]&0x10 && !(BYTE1(v29)&4) at 728
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			for _, act := range []uint32{10, 16, 17} {
 				u1Data.set32(24*23, act)
 				u1Data.setf32(500, 100.0)
@@ -884,7 +885,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 				u1Data.set32(2056, 0x400)
 				u1Data.set32(2060, 0x1000000) // monsterHasShield == 1 when v1[12]&0x10 != 0
 				u1Data.set32(1440, 4)
-				ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+				ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			}
 			noxflags.SetGame(2048)    // reaches line 757 with sub_534440 == 1
 			u1Data.setf32(1304, 0.01) // sub_534440 == 1
@@ -892,12 +893,12 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			u1Data.setPtr(2180, ud2180)
 			ud2180.setPtr(276, pi0)
 			pi0.set8(2251, 1)
-			ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+			ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 			pi0.set8(2251, 0)
 			pi0.set32(4, 1)
 		}
 
-		ctest_nox_xxx_monsterMainAIFn_547210(u1.ptr(0))
+		ctest_nox_xxx_monsterMainAIFn_547210((*nox_object_t)(u1.ptr(0)))
 		res = append(res, "547210", seed, u1Data.u8(544), u1Data.u32(1440))
 	}
 
@@ -965,25 +966,25 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 	// No wall at (99, 99)
 	ptBuf.set32(0, 99)
 	ptBuf.set32(4, 99)
-	ctest_sub_548100(ptBuf.ptr(0), u1.addr(0))
+	ctest_sub_548100((*int2)(ptBuf.ptr(0)), (*server.Object)(intPtr(u1.addr(0))))
 
 	// Wall at (10, 10), walk through all 5 inner conditions
 	ptBuf.set32(0, 10)
 	ptBuf.set32(4, 10)
 	wPtr.set8(4, 0)
-	ctest_sub_548100(ptBuf.ptr(0), u1.addr(0)) // v2[4]&4 == 0
+	ctest_sub_548100((*int2)(ptBuf.ptr(0)), (*server.Object)(intPtr(u1.addr(0)))) // v2[4]&4 == 0
 	wPtr.set8(4, 4)
 	u1.set32(8, 0)
-	ctest_sub_548100(ptBuf.ptr(0), u1.addr(0)) // a2[8]&6 == 0
+	ctest_sub_548100((*int2)(ptBuf.ptr(0)), (*server.Object)(intPtr(u1.addr(0)))) // a2[8]&6 == 0
 	u1.set32(8, 2)
 	doorData.set8(21, 0)
-	ctest_sub_548100(ptBuf.ptr(0), u1.addr(0)) // v3[21] != 1
+	ctest_sub_548100((*int2)(ptBuf.ptr(0)), (*server.Object)(intPtr(u1.addr(0)))) // v3[21] != 1
 	doorData.set8(21, 1)
 	doorData.set8(20, 0)
-	ctest_sub_548100(ptBuf.ptr(0), u1.addr(0)) // v3[20]&2 == 0
+	ctest_sub_548100((*int2)(ptBuf.ptr(0)), (*server.Object)(intPtr(u1.addr(0)))) // v3[20]&2 == 0
 	doorData.set8(20, 2)
 	doorData.set8(22, 9)
-	ctest_sub_548100(ptBuf.ptr(0), u1.addr(0)) // opens door!
+	ctest_sub_548100((*int2)(ptBuf.ptr(0)), (*server.Object)(intPtr(u1.addr(0)))) // opens door!
 	res = append(res, "548100", doorData.u8(21), doorData.u8(22))
 
 	// =========================================================================
@@ -1071,7 +1072,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		ptBuf.set32(4, tc.a3y)
 		ptBuf.set32(8, tc.a4x)
 		ptBuf.set32(12, tc.a4y)
-		r := ctest_sub_54B810(rA.addr(0), rB.addr(0), ptBuf.ptr(0), ptBuf.ptr(8), 2)
+		r := ctest_sub_54B810((*mapgen.Room)(intPtr(rA.addr(0))), (*mapgen.Room)(intPtr(rB.addr(0))), (*mapgen.Int2)(ptBuf.ptr(0)), (*int2)(ptBuf.ptr(8)), 2)
 		res = append(res, "54B810", r)
 		cleanMapgen()
 	}
@@ -1089,7 +1090,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		ptBuf.set32(4, tc.a3y)
 		ptBuf.set32(8, tc.a4x)
 		ptBuf.set32(12, tc.a4y)
-		r := ctest_sub_54BB20(rA.addr(0), rB.addr(0), ptBuf.ptr(0), ptBuf.ptr(8), 2)
+		r := ctest_sub_54BB20((*mapgen.Room)(intPtr(rA.addr(0))), (*mapgen.Room)(intPtr(rB.addr(0))), (*mapgen.Int2)(ptBuf.ptr(0)), (*mapgen.Int2)(ptBuf.ptr(8)), 2)
 		res = append(res, "54BB20", r)
 		cleanMapgen()
 	}
@@ -1106,7 +1107,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		ptBuf.set32(4, tc.a3y)
 		ptBuf.set32(8, tc.a4x)
 		ptBuf.set32(12, tc.a4y)
-		r := ctest_sub_54BD90(rA.addr(0), rB.addr(0), ptBuf.ptr(0), ptBuf.ptr(8), 2)
+		r := ctest_sub_54BD90((*mapgen.Room)(intPtr(rA.addr(0))), (*mapgen.Room)(intPtr(rB.addr(0))), (*mapgen.Int2)(ptBuf.ptr(0)), (*mapgen.Int2)(ptBuf.ptr(8)), 2)
 		res = append(res, "54BD90", r)
 		cleanMapgen()
 	}
@@ -1123,7 +1124,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		ptBuf.set32(4, tc.a3y)
 		ptBuf.set32(8, tc.a4x)
 		ptBuf.set32(12, tc.a4y)
-		r := ctest_sub_54BF20(rA.addr(0), rB.addr(0), ptBuf.ptr(0), ptBuf.ptr(8), 2)
+		r := ctest_sub_54BF20((*mapgen.Room)(intPtr(rA.addr(0))), (*mapgen.Room)(intPtr(rB.addr(0))), (*mapgen.Int2)(ptBuf.ptr(0)), (*mapgen.Int2)(ptBuf.ptr(8)), 2)
 		res = append(res, "54BF20", r)
 		cleanMapgen()
 	}
@@ -1132,7 +1133,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 	mgA1.setPtr(37*4, rA)
 	for a2 := int32(0); a2 <= 4; a2++ {
 		if a2 == 4 {
-			res = append(res, "54B2D0_def", ctest_sub_54B2D0(mgA1.ptr(0), a2, mgA3.ptr(0)))
+			res = append(res, "54B2D0_def", ctest_sub_54B2D0((*mapgen.Prefab)(mgA1.ptr(0)), a2, (*mapgen.Room)(mgA3.ptr(0))))
 			continue
 		}
 		v3Idx := (4*int(a2) + 22) * 4
@@ -1146,14 +1147,14 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		mgA3.set32(8, 20)
 		mgA3.set32(12, 4)
 		mgA3.set32(16, 4)
-		res = append(res, "54B2D0_A", a2, ctest_sub_54B2D0(mgA1.ptr(0), a2, mgA3.ptr(0)))
+		res = append(res, "54B2D0_A", a2, ctest_sub_54B2D0((*mapgen.Prefab)(mgA1.ptr(0)), a2, (*mapgen.Room)(mgA3.ptr(0))))
 		cleanMapgen()
 
 		// Path B: first loop skipped (v4[3]-v3 < 0) AND second loop skipped (v4[4]-v3 < 0 or v4[3]-v3 < 0)
 		mgA1.set32(v3Idx, 10)
 		mgA3.set32(12, 2)
 		mgA3.set32(16, 2)
-		res = append(res, "54B2D0_B", a2, ctest_sub_54B2D0(mgA1.ptr(0), a2, mgA3.ptr(0)))
+		res = append(res, "54B2D0_B", a2, ctest_sub_54B2D0((*mapgen.Prefab)(mgA1.ptr(0)), a2, (*mapgen.Room)(mgA3.ptr(0))))
 		cleanMapgen()
 
 		// Path C: first loop runs all iterations (with wrap-around) and fails, second loop runs all iterations (with wrap-around) and fails
@@ -1168,7 +1169,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 		mgA3.set32(8, 2)
 		mgA3.set32(12, 3)
 		mgA3.set32(16, 3)
-		res = append(res, "54B2D0_C", a2, ctest_sub_54B2D0(mgA1.ptr(0), a2, mgA3.ptr(0)))
+		res = append(res, "54B2D0_C", a2, ctest_sub_54B2D0((*mapgen.Prefab)(mgA1.ptr(0)), a2, (*mapgen.Room)(mgA3.ptr(0))))
 		cleanMapgen()
 
 		// Path D: first loop skipped/fails, second loop 1st call succeeds
@@ -1196,7 +1197,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			mgA3.set32(12, 2)
 			mgA3.set32(16, 1) // first loop a4.field_4=20, |20-18|=2<3 fails; second loop 1st call (sub_54BD90) has 18 <= 20-2 (succeeds!)
 		}
-		res = append(res, "54B2D0_D", a2, ctest_sub_54B2D0(mgA1.ptr(0), a2, mgA3.ptr(0)))
+		res = append(res, "54B2D0_D", a2, ctest_sub_54B2D0((*mapgen.Prefab)(mgA1.ptr(0)), a2, (*mapgen.Room)(mgA3.ptr(0))))
 		cleanMapgen()
 
 		// Path E: second loop 1st call fails, 2nd call succeeds!
@@ -1224,7 +1225,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			mgA3.set32(12, 2)
 			mgA3.set32(16, 4) // first loop a4.field_4=22, |22-24|=2<3 fails; second loop 1st call has 24 > 20-2 (fails), 2nd call has 24 > 20+4-1=23 (succeeds!)
 		}
-		res = append(res, "54B2D0_E", a2, ctest_sub_54B2D0(mgA1.ptr(0), a2, mgA3.ptr(0)))
+		res = append(res, "54B2D0_E", a2, ctest_sub_54B2D0((*mapgen.Prefab)(mgA1.ptr(0)), a2, (*mapgen.Room)(mgA3.ptr(0))))
 		cleanMapgen()
 	}
 
@@ -1274,7 +1275,7 @@ func TestRoamMainAIMapgenWeaponPlayerDeath(t *testing.T) {
 			noxflags.SetGame(4096)
 			wep.set16(4, idWierd)
 		}
-		rWep := ctest_nox_xxx_createWeapon_54C710(wep.addr(0))
+		rWep := ctest_nox_xxx_createWeapon_54C710((*server.Object)(intPtr(wep.addr(0))))
 		res = append(res, "54C710", seed, rWep, hp1.u16(0), useBuf.u8(0), useBuf.u8(108))
 	}
 

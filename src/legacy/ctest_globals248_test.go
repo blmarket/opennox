@@ -10,8 +10,8 @@ func ctest_nox_xxx_monsterShieldBlockStart_532070(a1 int32) int8 {
 	return nox_xxx_monsterShieldBlockStart_532070(a1)
 }
 
-func ctest_nox_xxx_mapgenMakeScript_502790(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_mapgenMakeScript_502790((*FILE)(a1), (*int8)(a2))
+func ctest_nox_xxx_mapgenMakeScript_502790(a1 *FILE, a2 unsafe.Pointer) int32 {
+	return nox_xxx_mapgenMakeScript_502790(a1, (*int8)(a2))
 }
 
 func ctest_sub_526950() unsafe.Pointer {

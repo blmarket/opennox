@@ -1,8 +1,6 @@
 package legacy
 
 import (
-	"unsafe"
-
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -21,16 +19,16 @@ func drawLines(pts ...[2]int32) int32 {
 	return int32(res)
 }
 
-func sub_4733B0(a1 *uint32) int32 {
+func sub_4733B0(a1 *int2) int32 {
 	// The lines of the shape of a hook at the point a1.
-	p := (*int2)(unsafe.Pointer(a1))
+	p := a1
 	x, y := p.field_0, p.field_4
 	return drawLines([2]int32{x - 2, y + 4}, [2]int32{x - 2, y - 4}, [2]int32{x + 2, y - 4}, [2]int32{x + 2, y}, [2]int32{x - 2, y})
 }
 
-func sub_473420(a1 *uint32) int32 {
+func sub_473420(a1 *int2) int32 {
 	// The lines of the shape of a crown at the point a1.
-	p := (*int2)(unsafe.Pointer(a1))
+	p := a1
 	x, y := p.field_0, p.field_4
 	return drawLines([2]int32{x - 4, y + 6}, [2]int32{x - 6, y - 6}, [2]int32{x - 2, y}, [2]int32{x, y - 6},
 		[2]int32{x + 2, y}, [2]int32{x + 6, y - 6}, [2]int32{x + 4, y + 6}, [2]int32{x - 4, y + 6})

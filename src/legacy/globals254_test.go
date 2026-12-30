@@ -329,7 +329,7 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 			}
 			end := fixLocal(cut(), nil)
 			var ret int32
-			off := run(end, true, func(f unsafe.Pointer) { ret = ctest_nox_thing_read_FLOR_411540(f, attr.ptr(0)) })
+			off := run(end, true, func(f unsafe.Pointer) { ret = ctest_nox_thing_read_FLOR_411540((*nox_memfile)(f), attr.ptr(0)) })
 			res = append(res, "tile", ind, end, ret, off, tcnt.u32(0), defs[lo:hi].clone())
 			res = append(res, bytes.Equal(before[:lo], defs[:lo]) && bytes.Equal(before[hi:], defs[hi:]))
 			res = append(res, attr.clone(), append([]string(nil), msgs...))
@@ -358,7 +358,7 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 			// (Of the sizes read: of zeroes past the end.)
 			cnt := at(end, pos) * at(end, pos+1) * at(end, pos+2)
 			var ret int32
-			off := run(end, false, func(f unsafe.Pointer) { ret = ctest_nox_thing_read_floor_485B30(f, attr.ptr(0)) })
+			off := run(end, false, func(f unsafe.Pointer) { ret = ctest_nox_thing_read_floor_485B30((*nox_memfile)(f), attr.ptr(0)) })
 			res = append(res, "floor", n, end, ret, off, tcnt.u32(0), changed(defs, 176, cnt, 0))
 			res = append(res, bytes.Equal(before, defs), attr.clone(), append([]string(nil), msgs...))
 		case 2:
@@ -398,7 +398,7 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 			// (Of the sizes read: of zeroes past the end.)
 			cnt := 2 * at(end, pos) * (at(end, pos+3) + at(end, pos+4))
 			var ret int32
-			off := run(end, false, func(f unsafe.Pointer) { ret = ctest_nox_thing_read_edge_485D40(f, attr.ptr(0)) })
+			off := run(end, false, func(f unsafe.Pointer) { ret = ctest_nox_thing_read_edge_485D40((*nox_memfile)(f), attr.ptr(0)) })
 			res = append(res, "edge", n, end, ret, off, ecnt.u32(0), changed(edges, 64, cnt, cnt))
 			res = append(res, bytes.Equal(before, edges), attr.clone(), append([]string(nil), msgs...))
 		case 3:
@@ -425,7 +425,9 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 			starts = append(starts, 0)
 			end := cut()
 			var ret bool
-			off := run(end, true, func(f unsafe.Pointer) { ret = ctest_nox_things_cond_animate_draw_parse(obj.ptr(0), f, attr.ptr(0)) })
+			off := run(end, true, func(f unsafe.Pointer) {
+				ret = ctest_nox_things_cond_animate_draw_parse((*nox_thing)(obj.ptr(0)), (*nox_memfile)(f), attr.ptr(0))
+			})
 			p := unsafe.Pointer(uintptr(obj.u32(92)))
 			dd := cmemAt(p, 56)
 			res = append(res, "cond", n, end, ret, off, drawFn(obj.u32(88)), dd.u32(0), dd[24:56].clone())
@@ -463,7 +465,7 @@ func TestThingParsesFloorsEdgesVectors(t *testing.T) {
 			}
 			end := fixLocal(cut(), mmVec)
 			var ret int32
-			off := run(end, true, func(f unsafe.Pointer) { ret = ctest_nox_xxx_loadVectorAnimated_44BC50(vec.addr(0), f) })
+			off := run(end, true, func(f unsafe.Pointer) { ret = ctest_nox_xxx_loadVectorAnimated_44BC50(vec.addr(0), (*nox_memfile)(f)) })
 			res = append(res, "vector", cnt, end, ret, off)
 			for k, o := range slots {
 				v := vec.u32(o)

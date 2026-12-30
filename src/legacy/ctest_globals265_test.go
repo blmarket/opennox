@@ -2,30 +2,35 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/libs/types"
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapgen"
+	"unsafe"
+)
 
 func ctest_nox_script_GetQuestFloat_514C60() int32 {
 	return nox_script_GetQuestFloat_514C60()
 }
 
-func ctest_nox_xxx_mapGenSetRoomPos_521880(a1 unsafe.Pointer, a2 unsafe.Pointer) int32 {
-	return nox_xxx_mapGenSetRoomPos_521880((*nox_mapgen_room_t)(a1), (*float2)(a2))
+func ctest_nox_xxx_mapGenSetRoomPos_521880(a1 *nox_mapgen_room_t, a2 *float2) int32 {
+	return nox_xxx_mapGenSetRoomPos_521880(a1, a2)
 }
 
-func ctest_sub_521B00(a1 unsafe.Pointer, a2 unsafe.Pointer) float64 {
-	return sub_521B00((*nox_mapgen_room_t)(a1), (*nox_mapgen_room_t)(a2))
+func ctest_sub_521B00(a1 *nox_mapgen_room_t, a2 *nox_mapgen_room_t) float64 {
+	return sub_521B00(a1, a2)
 }
 
-func ctest_sub_521B30(a1 unsafe.Pointer, a2 unsafe.Pointer) float64 {
-	return sub_521B30((*nox_mapgen_room_t)(a1), (*nox_mapgen_room_t)(a2))
+func ctest_sub_521B30(a1 *nox_mapgen_room_t, a2 *nox_mapgen_room_t) float64 {
+	return sub_521B30(a1, a2)
 }
 
-func ctest_sub_521B60(a1 unsafe.Pointer, a2 unsafe.Pointer) float64 {
-	return sub_521B60((*nox_mapgen_room_t)(a1), (*nox_mapgen_room_t)(a2))
+func ctest_sub_521B60(a1 *nox_mapgen_room_t, a2 *nox_mapgen_room_t) float64 {
+	return sub_521B60(a1, a2)
 }
 
-func ctest_sub_521B90(a1 unsafe.Pointer, a2 unsafe.Pointer) float64 {
-	return sub_521B90((*nox_mapgen_room_t)(a1), (*nox_mapgen_room_t)(a2))
+func ctest_sub_521B90(a1 *nox_mapgen_room_t, a2 *nox_mapgen_room_t) float64 {
+	return sub_521B90(a1, a2)
 }
 
 func ctest_nox_xxx_netClientPredictLinear_523530(a1 int32) int32 {
@@ -36,31 +41,31 @@ func ctest_nox_xxx_sendSummonStartFX_5236F0(a1 int16, a2 unsafe.Pointer, a3 int8
 	return nox_xxx_sendSummonStartFX_5236F0(a1, (*float32)(a2), a3, a4, a5)
 }
 
-func ctest_sub_523C30(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_523C30((*nox_mapgen_room_t)(a1), a2)
+func ctest_sub_523C30(a1 *nox_mapgen_room_t, a2 *types.Pointf) int32 {
+	return sub_523C30(a1, a2)
 }
 
-func ctest_sub_523CB0(a1 unsafe.Pointer, a2 int32) int32 {
-	return sub_523CB0((*nox_mapgen_room_t)(a1), a2)
+func ctest_sub_523CB0(a1 *nox_mapgen_room_t, a2 *types.Pointf) int32 {
+	return sub_523CB0(a1, a2)
 }
 
-func ctest_sub_524070(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_524070(a1, (*nox_mapgen_room_t)(a2))
+func ctest_sub_524070(a1 *mapgen.Theme, a2 *nox_mapgen_room_t) int32 {
+	return sub_524070(a1, a2)
 }
 
-func ctest_sub_526260(a1 unsafe.Pointer, a2 unsafe.Pointer) int64 {
-	return sub_526260((*nox_mapgen_room_t)(a1), (*float32)(a2))
+func ctest_sub_526260(a1 *nox_mapgen_room_t, a2 unsafe.Pointer) int64 {
+	return sub_526260(a1, (*float32)(a2))
 }
 
 func ctest_sub_526BC0(a1 float32, a2 float32) float64 {
 	return sub_526BC0(a1, a2)
 }
 
-func ctest_sub_52BEB0(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
+func ctest_sub_52BEB0(a1 int32, a2 int32, a3 *nox_object_t, a4 int32) int32 {
 	return sub_52BEB0(a1, a2, a3, a4)
 }
 
-func ctest_sub_52D060(a1 int32, a2 int32) {
+func ctest_sub_52D060(a1 *server.Object, a2 int32) {
 	sub_52D060(a1, a2)
 }
 
@@ -68,32 +73,32 @@ func ctest_sub_52E610(a1 unsafe.Pointer, a2 int32) int32 {
 	return sub_52E610((*int32)(a1), a2)
 }
 
-func ctest_nox_xxx_projAddVelocitySmth_533080(a1 int32, a2 int32, a3 float32, a4 int32) int32 {
+func ctest_nox_xxx_projAddVelocitySmth_533080(a1 *server.Object, a2 int32, a3 float32, a4 *types.Pointf) int32 {
 	return nox_xxx_projAddVelocitySmth_533080(a1, a2, a3, a4)
 }
 
-func ctest_sub_534120(a1 int32, a2 unsafe.Pointer) int32 {
-	return sub_534120(a1, (*float2)(a2))
+func ctest_sub_534120(a1 *server.Object, a2 *float2) int32 {
+	return sub_534120(a1, a2)
 }
 
-func ctest_nox_xxx_monsterIsMoveing_534320(a1 int32) int32 {
+func ctest_nox_xxx_monsterIsMoveing_534320(a1 *server.Object) int32 {
 	return nox_xxx_monsterIsMoveing_534320(a1)
 }
 
-func ctest_nox_xxx_monsterCanAttackAtWill_534390(a1 unsafe.Pointer) int32 {
-	return nox_xxx_monsterCanAttackAtWill_534390((*nox_object_t)(a1))
+func ctest_nox_xxx_monsterCanAttackAtWill_534390(a1 *nox_object_t) int32 {
+	return nox_xxx_monsterCanAttackAtWill_534390(a1)
 }
 
-func ctest_sub_5343C0(a1 int32) int32 {
+func ctest_sub_5343C0(a1 *server.Object) int32 {
 	return sub_5343C0(a1)
 }
 
-func ctest_sub_534400(a1 int32) int32 {
+func ctest_sub_534400(a1 *server.Object) int32 {
 	return sub_534400(a1)
 }
 
-func ctest_nox_xxx_mobCastRandomRecoil_541490(a1 int32, a2 unsafe.Pointer, a3 unsafe.Pointer) {
-	nox_xxx_mobCastRandomRecoil_541490(a1, (*float32)(a2), (*float2)(a3))
+func ctest_nox_xxx_mobCastRandomRecoil_541490(a1 *server.Object, a2 unsafe.Pointer, a3 *float2) {
+	nox_xxx_mobCastRandomRecoil_541490(a1, (*float32)(a2), a3)
 }
 
 func ctest_sub_544AE0(a1 int32, a2 float32) int32 {

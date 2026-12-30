@@ -4,6 +4,7 @@ import (
 	"unsafe"
 
 	"github.com/opennox/opennox/v1/internal/ccall"
+	"github.com/opennox/opennox/v1/server"
 )
 
 var (
@@ -23,8 +24,8 @@ var (
 func glyph367() unsafe.Pointer { return unsafe.Pointer(&dword_5d4594_2487712) }
 func dropAddr367() uint32      { return uint32(uintptr(drop367Cb)) }
 func pushAddr367() uint32      { return uint32(uintptr(push367Cb)) }
-func push367(obj int32, args unsafe.Pointer) {
-	nox_xxx_unitPushAroundFn_52E0E0(obj, (**int32)(args))
+func push367(obj int32, args *radialPush) {
+	nox_xxx_unitPushAroundFn_52E0E0(obj, args)
 }
 func cast367(name string, src int32, args unsafe.Pointer, level int) int {
 	a, b, n := src, (*int32)(args), int32(level)
@@ -34,21 +35,21 @@ func cast367(name string, src int32, args unsafe.Pointer, level int) int {
 	case "mana":
 		return int(sub_52BF50(0, a, a, a, b))
 	case "pull":
-		return int(nox_xxx_castPull_52BFA0(0, a, a, a, 0, n))
+		return int(nox_xxx_castPull_52BFA0(0, a, (*nox_object_t)(intPtr(a)), (*server.Object)(intPtr(a)), 0, n))
 	case "push":
-		return int(nox_xxx_castPush_52C000(0, a, a, a, 0, n))
+		return int(nox_xxx_castPush_52C000(0, a, (*nox_object_t)(intPtr(a)), (*server.Object)(intPtr(a)), 0, n))
 	case "fumble":
-		return int(nox_xxx_castFumble_52C060(0, a, a, a, b))
+		return int(nox_xxx_castFumble_52C060(0, a, a, (*server.Object)(intPtr(a)), b))
 	case "confuse":
-		return int(nox_xxx_castConfuse_52C1E0(0, a, a, a, b, int8(n)))
+		return int(nox_xxx_castConfuse_52C1E0(0, a, (*nox_object_t)(intPtr(a)), a, b, int8(n)))
 	case "stun":
-		return int(nox_xxx_castStun_52C2C0(0, a, a, a, b, int8(n)))
+		return int(nox_xxx_castStun_52C2C0(0, a, (*nox_object_t)(intPtr(a)), a, b, int8(n)))
 	case "burn":
-		return int(nox_xxx_castBurn_52C3E0(0, a, a, a, int32(uintptr(args))))
+		return int(nox_xxx_castBurn_52C3E0(0, a, a, a, (*server.SpellAcceptArg)(args)))
 	case "shock":
-		return int(nox_xxx_useShock_52C5A0(0, a, a, a, b, n))
+		return int(nox_xxx_useShock_52C5A0(0, a, a, (*server.Object)(intPtr(a)), b, n))
 	case "poison":
-		return int(nox_xxx_castPoison_52C720(0, a, a, a, b, n))
+		return int(nox_xxx_castPoison_52C720(0, a, (*nox_object_t)(intPtr(a)), a, b, n))
 	case "cure":
 		return int(nox_xxx_castCurePoison_52CDB0(0, a, a, a, b, n))
 	case "hand":

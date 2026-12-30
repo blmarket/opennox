@@ -8,6 +8,7 @@ import (
 
 	"github.com/opennox/opennox/v1/common/memmap"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/server"
 )
 
 type gameBallUpdate335 struct {
@@ -41,7 +42,7 @@ func nox_xxx_updateBlackPowderBarrel_53C9A0(a1 *float32) {
 			*memmap.PtrUint32(0x5D4594, 2488688) = uint32(s.Types.IndByID("MediumFlame"))
 		}
 		nox_xxx_mapDamageUnitsAround_4E25B0((*float32)(unsafe.Pointer(&AsObjectP(p1).PosVec.X)), 100.0, 30.0, 30, 7, (*nox_object_t)(p1), nil)
-		nox_xxx_mapPushUnitsAround_52E040(unsafe.Pointer(&AsObjectP(p1).PosVec), 100.0, 30.0, 60.0, (*nox_object_t)(p1), 0, 0)
+		nox_xxx_mapPushUnitsAround_52E040(&AsObjectP(p1).PosVec, 100.0, 30.0, 60.0, (*nox_object_t)(p1), 0, 0)
 		v12, freeV12 := alloc.New(float4{})
 		defer freeV12()
 		v12.field_0 = float32(AsObjectP(p1).PosVec.X)
@@ -130,7 +131,7 @@ func nox_xxx_meteorExplode_53D6E0(a6 int32) {
 	a1.field_4 = int32(int32(py-80.0) / 23)
 	a1.field_8 = int32(int32(px+80.0) / 23)
 	a1.field_C = int32(int32(py+80.0) / 23)
-	nox_xxx_mapDamageToWalls_534FC0(a1, unsafe.Pointer(&AsObjectP(p6).PosVec), 80.0, dmg, 7, p6)
+	nox_xxx_mapDamageToWalls_534FC0(a1, &AsObjectP(p6).PosVec, 80.0, dmg, 7, (*server.Object)(p6))
 	nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p6))
 }
 
@@ -159,7 +160,7 @@ func nox_xxx_updateChakramInMotion_53DCC0(a1 int32) {
 	p1 := unsafe.Pointer(uintptr(uint32(a1)))
 	s := GetServer().S()
 	v2 := AsObjectP(p1).UpdateData
-	v3 := uintptr(uint32(nox_xxx_inventoryGetFirst_4E7980(a1)))
+	v3 := uintptr(uint32(nox_xxx_inventoryGetFirst_4E7980((*server.Object)(intPtr(a1)))))
 	if v3 == 0 || uint8(AsObjectP(unsafe.Pointer(v3)).ObjFlags)&0x20 != 0 {
 		nox_xxx_delayedDeleteObject_4E5CC0((*nox_object_t)(p1))
 		return
@@ -211,7 +212,7 @@ func nox_xxx_updateGameBall_53DF40(a3 int32) {
 	gb := (*gameBallUpdate335)(v1)
 	AsObjectP(p3).Float28 = math.Float32frombits(1008981770)
 	if u0 := uintptr(gb.Owner); u0 != 0 && uint8(AsObjectP(unsafe.Pointer(u0)).ObjFlags)&0x20 != 0 {
-		sub_4EB9B0(a3, 0)
+		sub_4EB9B0((*server.Object)(intPtr(a3)), 0)
 		nox_xxx_netChangeTeamMb_419570(unsafe.Pointer(&AsObjectP(p3).TeamVal), int32(AsObjectP(p3).NetCode))
 		sub_4E8290(1, 0)
 	}
@@ -228,7 +229,7 @@ func nox_xxx_updateGameBall_53DF40(a3 int32) {
 			v5 := unsafe.Pointer(AsObjectP(p3).ObjOwner)
 			if uint32(AsObjectP(v5).ObjFlags)&0x8020 != 0 {
 				nox_xxx_unitClearOwner_4EC300((*nox_object_t)(p3))
-				sub_4EB9B0(a3, 0)
+				sub_4EB9B0((*server.Object)(intPtr(a3)), 0)
 				nox_xxx_netChangeTeamMb_419570(unsafe.Pointer(&AsObjectP(p3).TeamVal), int32(AsObjectP(p3).NetCode))
 				sub_4E8290(1, 0)
 			} else {

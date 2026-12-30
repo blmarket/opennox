@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions of votes (of players), ported to Go. They keep their C names and signatures, for the
 // C code that calls them.
@@ -28,7 +31,7 @@ func sub_507000(a1 *nox_vote_t) int32 {
 	}
 	n := uint32(0)
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		if a1.field_20 != 1 || nox_xxx_servCompareTeams_419150(int32(a1.team), int32(uintptr(unsafe.Pointer(&AsObjectP(unsafe.Pointer(u)).TeamVal)))) != 0 {
+		if a1.field_20 != 1 || nox_xxx_servCompareTeams_419150((*server.ObjectTeam)(intPtr(int32(a1.team))), &AsObjectP(unsafe.Pointer(u)).TeamVal) != 0 {
 			n++
 		}
 	}

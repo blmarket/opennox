@@ -4,6 +4,8 @@ import (
 	"encoding/binary"
 	"unsafe"
 
+	"github.com/opennox/opennox/v1/client"
+	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
 )
 
@@ -11,7 +13,7 @@ import (
 // clouds, and of the orbs of the heals, the drains of the mana and the charms (of the sprites they
 // spawn), ported to Go. They keep their C names and signatures, for the C code that calls them.
 
-func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 int32, a2 *uint32) *uint32 {
+func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 *client.Drawable, a2 *uint32) *uint32 {
 	// Spawns sparks of the death balls (of the type cached at 1523008), of the count a2 (of a
 	// pointer: of none for 0 or below, returned then), at the position of the drawable a1, of
 	// their positions (at 432, of 12 bits of fraction), random directions (at 299), speeds (at
@@ -26,20 +28,19 @@ func nox_xxx_updDrawAddRndSpark_4CDFA0(a1 int32, a2 *uint32) *uint32 {
 // updDrawAddRndSparks is nox_xxx_updDrawAddRndSpark_4CDFA0 of the count n of an int (for the Go
 // callers of small counts: the Go runtime rejects pointers of small ints in the frames of its
 // stacks), of the last sprite loaded, or false for no sparks (of 0 or below).
-func updDrawAddRndSparks(a1 int32, n int32) (*nox_drawable, bool) {
+func updDrawAddRndSparks(a1 *client.Drawable, n int32) (*nox_drawable, bool) {
 	const file = "C:\\NoxPost\\src\\Client\\Drawable\\Update\\dball.c"
 	cachedSpriteType(1523008, "DeathBallSpark")
 	if n <= 0 {
 		return nil, false
 	}
-	p := intPtr(a1)
 	var dr *nox_drawable
 	for {
-		dr = nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523008)), int(int32(uint32(AsDrawableP(p).PosVec.X))), int(int32(uint32(AsDrawableP(p).PosVec.Y))))
+		dr = nox_xxx_spriteLoadAdd_45A360_drawable(int(memmap.Int32(0x5D4594, 1523008)), int(int32(uint32(a1.PosVec.X))), int(int32(uint32(a1.PosVec.Y))))
 		if dr != nil {
 			q := unsafe.Pointer(dr)
-			AsDrawableP(q).UnionEffect().Field_108 = uint32(AsDrawableP(p).PosVec.X) << 12
-			AsDrawableP(q).UnionEffect().Field_109 = uint32(AsDrawableP(p).PosVec.Y) << 12
+			AsDrawableP(q).UnionEffect().Field_108 = uint32(a1.PosVec.X) << 12
+			AsDrawableP(q).UnionEffect().Field_109 = uint32(a1.PosVec.Y) << 12
 			AsDrawableP(q).Field_74_4 = uint8(nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 37))
 			AsDrawableP(q).UnionEffect().Field_110 = uint32(nox_common_randomIntMinMax_415FF0(1000, 3000, internCStr(file), 40))
 			AsDrawableP(q).UnionEffect().Field_112 = gameFrame() + uint32(nox_common_randomIntMinMax_415FF0(10, 40, internCStr(file), 43))
@@ -55,7 +56,7 @@ func updDrawAddRndSparks(a1 int32, n int32) (*nox_drawable, bool) {
 	return dr, true
 }
 
-func sub_4CE200(a1, a2, a3, a4 int32) int32 {
+func sub_4CE200(a1 int32, a2 *client.Drawable, a3 int32, a4 int32) int32 {
 	// Spawns a3 puffs (of none for 0 or below, returned then; else it returns 0) at random
 	// distances of a4 at most of the drawable a2 in random directions (of the table of the
 	// circles at 192088 of 0x587000, of 16 per unit, of the signed divisions): green smokes (of
@@ -70,12 +71,11 @@ func sub_4CE200(a1, a2, a3, a4 int32) int32 {
 	if a3 <= 0 {
 		return a3
 	}
-	p := intPtr(a2)
 	for {
 		v5 := nox_common_randomIntMinMax_415FF0(0, 255, internCStr(file), 40)
 		v6 := int32(nox_common_randomIntMinMax_415FF0(0, int(a4), internCStr(file), 41))
-		x := int32(uint32(AsDrawableP(p).PosVec.X)) + v6*memmap.Int32(0x587000, uintptr(192088+8*v5))/16
-		y := int32(uint32(AsDrawableP(p).PosVec.Y)) + v6*memmap.Int32(0x587000, uintptr(192092+8*v5))/16
+		x := int32(uint32(a2.PosVec.X)) + v6*memmap.Int32(0x587000, uintptr(192088+8*v5))/16
+		y := int32(uint32(a2.PosVec.Y)) + v6*memmap.Int32(0x587000, uintptr(192092+8*v5))/16
 		typ := memmap.Int32(0x5D4594, 1523020)
 		if nox_common_randomIntMinMax_415FF0(0, 10, internCStr(file), 46) >= 3 {
 			typ = memmap.Int32(0x5D4594, 1523016)
@@ -84,7 +84,7 @@ func sub_4CE200(a1, a2, a3, a4 int32) int32 {
 			q := unsafe.Pointer(dr)
 			AsDrawableP(q).ZVal = 0
 			nox_xxx_sprite_45A110_drawable(dr)
-			drawableEffectBytes(q)[0] = uint8(nox_common_randomIntMinMax_415FF0(1, 3, internCStr(file), 57))
+			drawableEffectBytes((*client.Drawable)(q))[0] = uint8(nox_common_randomIntMinMax_415FF0(1, 3, internCStr(file), 57))
 			type drawableCloudUpd222 struct {
 				_        [460]byte
 				UpdateFn uint32
@@ -112,7 +112,7 @@ func netSpriteByCode(code uint32) *nox_drawable {
 // and the source (sx, sy) of an orb of the drawable dr: of the drawables of its net codes at 441
 // and 437 (of none, for false, when either is not found, of the lines ln[2:]) when its byte at
 // 432 is set, else of the pairs of words at 441 and 437 (of the lines ln[:2]); swapped for rev.
-func upOrbEnds(dr unsafe.Pointer, rev bool, file string, ln [4]int) (x, y int32, sx, sy uint16, ok bool) {
+func upOrbEnds(dr *client.Drawable, rev bool, file string, ln [4]int) (x, y int32, sx, sy uint16, ok bool) {
 	if drawableEffectBytes(dr)[0] != 0 {
 		// (The C code checks dr against -432 after its read at 432 of it, of no effect.)
 		src := unsafe.Pointer(netSpriteByCode(binary.LittleEndian.Uint32(drawableEffectBytes(dr)[5:])))
@@ -141,15 +141,15 @@ func upOrbEnds(dr unsafe.Pointer, rev bool, file string, ln [4]int) (x, y int32,
 // viewport vp (of 1 inside its edges, of the z of dr at 104; of the compares to the size of the
 // screen at 32 unsigned for unsigned), of the source (sx, sy) (at 432), of random lifes (at 443
 // and 444, of the lines ln1 and ln2 of the file).
-func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned bool, file string, ln1, ln2 int) {
-	v := asViewportP(vp)
+func spawnUpOrb(vp *noxrender.Viewport, dr *client.Drawable, typ, x, y int32, sx, sy uint16, unsigned bool, file string, ln1, ln2 int) {
+	v := vp
 	ge := func(a, b uint32) bool {
 		if unsigned {
 			return a >= b
 		}
 		return int32(a) >= int32(b)
 	}
-	z := uint32(int32(int16(AsDrawableP(dr).ZVal)))
+	z := uint32(int32(int16(dr.ZVal)))
 	dx := uint32(x) + uint32(v.Screen.Min.X) - uint32(v.World.Min.X)
 	dy := uint32(y) + uint32(v.Screen.Min.Y) - uint32(v.World.Min.Y) - z
 	if int32(dx) < 0 {
@@ -169,41 +169,39 @@ func spawnUpOrb(vp, dr unsafe.Pointer, typ, x, y int32, sx, sy uint16, unsigned 
 		return
 	}
 	r := uint8(nox_common_randomIntMinMax_415FF0(6, 12, internCStr(file), ln1))
-	drawableEffectWords(q)[0] = sx
-	drawableEffectWords(q)[1] = sy
-	drawableEffectBytes(q)[11] = r
-	drawableEffectBytes(q)[12] = uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), ln2))
+	drawableEffectWords((*client.Drawable)(q))[0] = sx
+	drawableEffectWords((*client.Drawable)(q))[1] = sy
+	drawableEffectBytes((*client.Drawable)(q))[11] = r
+	drawableEffectBytes((*client.Drawable)(q))[12] = uint8(nox_common_randomIntMinMax_415FF0(3, 10, internCStr(file), ln2))
 }
 
-func sub_4CD450(a1 *uint32, a2 int32) int32 {
+func sub_4CD450(a1 *noxrender.Viewport, a2 *client.Drawable) int32 {
 	// Spawns a heal orb (of the type cached at 1522972) of the drawable a2 of 1 chance of 2, on
 	// the viewport a1 (of the unsigned compares to its size).
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\healup.c"
 	cachedSpriteType(1522972, "HealOrb")
 	if nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 20) < 50 {
-		dr := intPtr(a2)
-		if x, y, sx, sy, ok := upOrbEnds(dr, false, file, [4]int{31, 32, 61, 62}); ok {
-			spawnUpOrb(unsafe.Pointer(a1), dr, memmap.Int32(0x5D4594, 1522972), x, y, sx, sy, true, file, 92, 99)
+		if x, y, sx, sy, ok := upOrbEnds(a2, false, file, [4]int{31, 32, 61, 62}); ok {
+			spawnUpOrb(a1, a2, memmap.Int32(0x5D4594, 1522972), x, y, sx, sy, true, file, 92, 99)
 		}
 	}
 	return 1
 }
 
-func sub_4CD690(a1 *uint32, a2 int32) int32 {
+func sub_4CD690(a1 *noxrender.Viewport, a2 *client.Drawable) int32 {
 	// Spawns a drain mana orb (of the type cached at 1522976) of the drawable a2 of 1 chance of
 	// 2, on the viewport a1 (of the signed compares to its size).
 	const file = "C:\\NoxPost\\src\\client\\Drawable\\Update\\drainup.c"
 	cachedSpriteType(1522976, "DrainManaOrb")
 	if nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 20) < 50 {
-		dr := intPtr(a2)
-		if x, y, sx, sy, ok := upOrbEnds(dr, false, file, [4]int{31, 32, 61, 62}); ok {
-			spawnUpOrb(unsafe.Pointer(a1), dr, memmap.Int32(0x5D4594, 1522976), x, y, sx, sy, false, file, 93, 100)
+		if x, y, sx, sy, ok := upOrbEnds(a2, false, file, [4]int{31, 32, 61, 62}); ok {
+			spawnUpOrb(a1, a2, memmap.Int32(0x5D4594, 1522976), x, y, sx, sy, false, file, 93, 100)
 		}
 	}
 	return 1
 }
 
-func sub_4CD150(a1 int32, a2 *uint32, a3, a4 int32) {
+func sub_4CD150(a1 int32, a2 *noxrender.Viewport, a3 *client.Drawable, a4 int32) {
 	// Spawns an orb of the type a1 of the drawable a3 of 1 chance of 2, on the viewport a2 (of
 	// the unsigned compares to its size), from the source to the target of a3 for a4, else
 	// back.
@@ -211,12 +209,11 @@ func sub_4CD150(a1 int32, a2 *uint32, a3, a4 int32) {
 	if nox_common_randomIntMinMax_415FF0(0, 100, internCStr(file), 16) >= 50 {
 		return
 	}
-	dr := intPtr(a3)
 	ln := [4]int{28, 29, 70, 71}
 	if a4 == 0 {
 		ln = [4]int{36, 37, 80, 81}
 	}
-	if x, y, sx, sy, ok := upOrbEnds(dr, a4 == 0, file, ln); ok {
-		spawnUpOrb(unsafe.Pointer(a2), dr, int32(a1), x, y, sx, sy, true, file, 112, 119)
+	if x, y, sx, sy, ok := upOrbEnds(a3, a4 == 0, file, ln); ok {
+		spawnUpOrb(a2, a3, int32(a1), x, y, sx, sy, true, file, 112, 119)
 	}
 }

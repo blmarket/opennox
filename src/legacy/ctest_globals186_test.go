@@ -14,7 +14,7 @@ func ctestfn_nox_xxx_inversionEffect_4E03D0() unsafe.Pointer {
 	return cptr_nox_xxx_inversionEffect_4E03D0
 }
 
-func ctest_sub_51B860(a1 int32) int8 {
+func ctest_sub_51B860(a1 *nox_object_t) int8 {
 	return sub_51B860(a1)
 }
 

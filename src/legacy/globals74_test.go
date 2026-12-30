@@ -7,6 +7,8 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
+	"github.com/opennox/opennox/v1/server/mapio"
 )
 
 // Unit tests of C functions that save and load the names of the client, find the teams (of
@@ -94,9 +96,9 @@ func TestNamesTeamsGuidesBooks(t *testing.T) {
 			copy(a1[4:], w)
 			a1[4+len(w)] = 0
 			if r.IntN(2) == 0 {
-				ret = []any{ctest_sub_421160(a1.addr(0)), a1.clone()}
+				ret = []any{ctest_sub_421160((*mapio.MapPolygon)(intPtr(a1.addr(0)))), a1.clone()}
 			} else {
-				ret = []any{ctest_sub_4211D0(a1.addr(0)), a1.clone()}
+				ret = []any{ctest_sub_4211D0((*mapio.MapPolygon)(intPtr(a1.addr(0)))), a1.clone()}
 			}
 		case 2:
 			ret = memOffOrNil(ctest_sub_418A80(int32(r.IntN(5))), teams)
@@ -162,9 +164,9 @@ func TestNamesTeamsGuidesBooks(t *testing.T) {
 			pi := newCmem(t, 4700)
 			pi.set32(4648, uint32([]int{-1, -1, 0, 1, 31, r.IntN(32)}[r.IntN(6)]))
 			if r.IntN(2) == 0 {
-				ret = ctest_sub_425E90(pi.ptr(0), int8(r.Uint32()))
+				ret = ctest_sub_425E90((*server.Player)(pi.ptr(0)), int8(r.Uint32()))
 			} else {
-				ret = ctest_sub_425ED0(pi.addr(0), int8(r.Uint32()))
+				ret = ctest_sub_425ED0((*server.Player)(intPtr(pi.addr(0))), int8(r.Uint32()))
 			}
 		}
 		res = append(res, ret, name.clone())

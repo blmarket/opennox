@@ -51,7 +51,7 @@ func TestMapgenGridCell(t *testing.T) {
 				for y := int32(-2); y < 6; y++ {
 					a1.set32(0, uint32(x))
 					a1.set32(4, uint32(y))
-					res = append(res, cells.ref(uint32(uintptr(ctest_sub_520E60(a1.ptr(0))))))
+					res = append(res, cells.ref(uint32(uintptr(ctest_sub_520E60((*int2)(a1.ptr(0)))))))
 				}
 			}
 		}
@@ -126,7 +126,7 @@ func TestObjectLists(t *testing.T) {
 		ds = append(ds, d)
 	}
 	for i := uint32(0); i < 4; i++ {
-		res = append(res, ms.ref(uint32(uintptr(ctest_sub_50DE60(unsafe.Pointer(uintptr(99+i)))))))
+		res = append(res, ms.ref(uint32(uintptr(ctest_sub_50DE60((*nox_object_t)(unsafe.Pointer(uintptr(99+i))))))))
 		res = append(res, ds.ref(uint32(uintptr(ctest_nox_xxx_monsterDefByTT_517560(int32(9+i))))))
 	}
 	require.Equal(t, "ff0b06fcb8f8041e3d5145daba2e33b6267b46de", hashResults(res...))
@@ -228,15 +228,15 @@ func TestScriptObjects(t *testing.T) {
 	}
 	fill()
 	dirty.set32(0, 1)
-	res = append(res, all.ref(uint32(ctest_sub_511DE0(objs[0].ptr(0)))), all.ref(uint32(ctest_sub_511E20())), all.words())
+	res = append(res, all.ref(uint32(ctest_sub_511DE0((*nox_object_t)(objs[0].ptr(0))))), all.ref(uint32(ctest_sub_511E20())), all.words())
 	dirty.set32(0, 0)
 	for _, o := range append(testMems{nil}, objs...) {
-		res = append(res, all.ref(uint32(ctest_sub_511DE0(ptrOf(o)))), all.words())
+		res = append(res, all.ref(uint32(ctest_sub_511DE0((*nox_object_t)(ptrOf(o))))), all.words())
 	}
 	fill()
 	res = append(res, all.ref(uint32(ctest_sub_511E20())), all.words())
 	lists.set32(used, 0)
-	res = append(res, all.ref(uint32(ctest_sub_511E20())), all.ref(uint32(ctest_sub_511DE0(objs[0].ptr(0)))), ctest_nox_xxx_script_511C50(10))
+	res = append(res, all.ref(uint32(ctest_sub_511E20())), all.ref(uint32(ctest_sub_511DE0((*nox_object_t)(objs[0].ptr(0))))), ctest_nox_xxx_script_511C50(10))
 	require.Equal(t, "c1b38e5e2936b6d5202acddca6401fb63bc76664", hashResults(res...))
 }
 
@@ -259,13 +259,13 @@ func TestUnlinkLists(t *testing.T) {
 			o.set32(16, []uint32{0, 0x400000, 0x80000000, 0x80400000}[r.IntN(4)])
 			o.set32(468, 0xEE)
 			o.set32(472, 0xEE)
-			ctest_nox_xxx_unitNewAddShadow_4DA9A0(o.ptr(0))
+			ctest_nox_xxx_unitNewAddShadow_4DA9A0((*nox_object_t)(o.ptr(0)))
 			os = append(os, o)
 			v := newCmem(t, 52)
-			ctest_nox_xxx_voteAddMB_506AD0(v.ptr(0))
+			ctest_nox_xxx_voteAddMB_506AD0((*nox_vote_t)(v.ptr(0)))
 			vs = append(vs, v)
 			s := newCmem(t, 12)
-			ctest_sub_50E110(s.ptr(0))
+			ctest_sub_50E110((*nox_spawn_t)(s.ptr(0)))
 			ss = append(ss, s)
 		}
 		// Sentries: by 496 and 500.
@@ -281,9 +281,9 @@ func TestUnlinkLists(t *testing.T) {
 		res = append(res, all.ref(shadows.u32(0)), all.words())
 		for len(os) > 0 {
 			i := r.IntN(len(os))
-			ctest_nox_xxx_action_4DA9F0(os[i].ptr(0))
+			ctest_nox_xxx_action_4DA9F0((*nox_object_t)(os[i].ptr(0)))
 			ctest_nox_xxx_sentryUpdateList_510FD0(os[i].ptr(0))
-			res = append(res, all.ref(uint32(ctest_sub_506810(vs[i].ptr(0)))), all.ref(uint32(ctest_sub_50E1B0(ss[i].ptr(0)))))
+			res = append(res, all.ref(uint32(ctest_sub_506810((*nox_vote_t)(vs[i].ptr(0))))), all.ref(uint32(ctest_sub_50E1B0((*nox_spawn_t)(ss[i].ptr(0))))))
 			res = append(res, all.ref(shadows.u32(0)), all.ref(sentries.u32(0)), all.ref(votes.u32(0)), all.ref(spawns.u32(0)), all.words())
 			os = append(os[:i:i], os[i+1:]...)
 			vs = append(vs[:i:i], vs[i+1:]...)
@@ -321,11 +321,11 @@ func TestProtections(t *testing.T) {
 	}
 	key.set32(0, 0)
 	swaps.set32(0, 5)
-	ctest_sub_56F720(nil, ps[0].ptr(0))
-	ctest_sub_56F720(ps[0].ptr(0), nil)
-	ctest_sub_56F720(ps[0].ptr(0), ps[2].ptr(0))
+	ctest_sub_56F720(nil, (*nox_protection_t)(ps[0].ptr(0)))
+	ctest_sub_56F720((*nox_protection_t)(ps[0].ptr(0)), nil)
+	ctest_sub_56F720((*nox_protection_t)(ps[0].ptr(0)), (*nox_protection_t)(ps[2].ptr(0)))
 	key.set32(0, 9)
-	ctest_sub_56F720(ps[1].ptr(0), ps[2].ptr(0))
+	ctest_sub_56F720((*nox_protection_t)(ps[1].ptr(0)), (*nox_protection_t)(ps[2].ptr(0)))
 	res = append(res, swaps.u32(0), ps.words())
 
 	// Checks of strings by their CRCs.

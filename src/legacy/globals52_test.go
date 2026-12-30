@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that get and set values of maps and quests (kinds of maps, treasures,
@@ -47,11 +48,11 @@ func TestMapQuestGetters(t *testing.T) {
 		case 1:
 			m := newCmem(t, 1400)
 			m.set32(1392, r.Uint32())
-			ret = ctest_nox_xxx_mapGetTypeMB_4CFFA0(m.ptr(0))
+			ret = ctest_nox_xxx_mapGetTypeMB_4CFFA0((*mapHeader52)(m.ptr(0)))
 		case 2:
 			m := newCmem(t, 32)
 			m.set32(28, r.Uint32())
-			ret = ctest_sub_4CFFC0(m.addr(0))
+			ret = ctest_sub_4CFFC0((*mapListItem52)(intPtr(m.addr(0))))
 		case 3:
 			ret = ctest_sub_4D0C70(int32(r.IntN(10)))
 		case 4:
@@ -108,7 +109,7 @@ func TestMapQuestGetters(t *testing.T) {
 			o.set32(556, []uint32{0, 1, 0x1000000, r.Uint32()}[r.IntN(4)])
 			o.set32(560, r.Uint32())
 			o.set32(536, s.Frame()-uint32([]int{0, 1, 2, 3, int(r.Uint32())}[r.IntN(5)]))
-			ret = ctest_sub_4E6BD0(o.addr(0))
+			ret = ctest_sub_4E6BD0((*server.Object)(intPtr(o.addr(0))))
 		}
 		res = append(res, ret)
 		for _, m := range vals {

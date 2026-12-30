@@ -40,7 +40,7 @@ func TestAudioEventSoundsRandomNames(t *testing.T) {
 			// (Several picks, of the counts left of the previous ones.)
 			var picks []any
 			for k, n := 0, 1+r.IntN(6); k < n; k++ {
-				picks = append(picks, ctest_sub_451E80(int32(ev.addr(0))))
+				picks = append(picks, ctest_sub_451E80((*soundInstance)(intPtr(int32(ev.addr(0))))))
 			}
 			ret = []any{picks, ev[440:].clone(), def.clone()}
 		default:

@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server"
 	"github.com/stretchr/testify/require"
 )
 
@@ -14,24 +15,24 @@ func TestTeamFields(t *testing.T) {
 	require.Equal(t, m.addr(0), ctest_sub_418830(m.addr(0), -5))
 	require.Equal(t, uint32(0xFFFFFFFB), m.u32(60))
 
-	require.Equal(t, int32(0), ctest_nox_xxx_teamCheckSmth_418C60(0))
+	require.Equal(t, int32(0), ctest_nox_xxx_teamCheckSmth_418C60(nil))
 	m.set32(44, 0x1234)
-	require.Equal(t, int32(0x1234), ctest_nox_xxx_teamCheckSmth_418C60(m.addr(0)))
+	require.Equal(t, int32(0x1234), ctest_nox_xxx_teamCheckSmth_418C60((*server.Team)(intPtr(m.addr(0)))))
 
 	require.Nil(t, ctest_sub_418C70(nil))
 	m.setPtr(0, m)
 	require.Equal(t, m.ptr(0), ctest_sub_418C70(m.ptr(0)))
 
 	t2 := newCmem(t, 8)
-	require.Equal(t, int32(0), ctest_nox_xxx_servObjectHasTeam_419130(0))
-	require.Equal(t, int32(0), ctest_nox_xxx_servCompareTeams_419150(0, t2.addr(0)))
-	require.Equal(t, int32(0), ctest_nox_xxx_servCompareTeams_419150(t2.addr(0), 0))
+	require.Equal(t, int32(0), ctest_nox_xxx_servObjectHasTeam_419130(nil))
+	require.Equal(t, int32(0), ctest_nox_xxx_servCompareTeams_419150(nil, (*server.ObjectTeam)(intPtr(t2.addr(0)))))
+	require.Equal(t, int32(0), ctest_nox_xxx_servCompareTeams_419150((*server.ObjectTeam)(intPtr(t2.addr(0))), nil))
 	for _, v1 := range []uint8{0, 1, 2, 0x80} {
 		for _, v2 := range []uint8{0, 1, 2, 0x80} {
 			m.set8(4, v1)
 			t2.set8(4, v2)
-			require.Equal(t, int32(bool2int(v1 != 0)), ctest_nox_xxx_servObjectHasTeam_419130(m.addr(0)))
-			require.Equal(t, int32(bool2int(v1 != 0 && v1 == v2)), ctest_nox_xxx_servCompareTeams_419150(m.addr(0), t2.addr(0)))
+			require.Equal(t, int32(bool2int(v1 != 0)), ctest_nox_xxx_servObjectHasTeam_419130((*server.ObjectTeam)(intPtr(m.addr(0)))))
+			require.Equal(t, int32(bool2int(v1 != 0 && v1 == v2)), ctest_nox_xxx_servCompareTeams_419150((*server.ObjectTeam)(intPtr(m.addr(0))), (*server.ObjectTeam)(intPtr(t2.addr(0)))))
 		}
 	}
 }
@@ -45,16 +46,16 @@ func TestSub422140(t *testing.T) {
 
 func TestMonsterSoundSet(t *testing.T) {
 	require.Nil(t, ctest_nox_xxx_monsterGetSoundSet_424300(nil))
-	require.Equal(t, int32(0), ctest_nox_xxx_setNPCVoiceSet_424320(0, 1))
+	require.Equal(t, int32(0), ctest_nox_xxx_setNPCVoiceSet_424320(nil, 1))
 	obj, ud := newTestMonster(t)
 	ud.set32(488, 0x4321)
 	obj.set32(8, 0xFFFFFFFD)
-	require.Nil(t, ctest_nox_xxx_monsterGetSoundSet_424300(obj.ptr(0)))
-	require.Equal(t, int32(0), ctest_nox_xxx_setNPCVoiceSet_424320(obj.addr(0), 0x55))
+	require.Nil(t, ctest_nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(obj.ptr(0))))
+	require.Equal(t, int32(0), ctest_nox_xxx_setNPCVoiceSet_424320((*server.Object)(intPtr(obj.addr(0))), 0x55))
 	require.Equal(t, uint32(0x4321), ud.u32(488))
 	obj.set32(8, 2)
-	require.Equal(t, uintptr(0x4321), uintptr(ctest_nox_xxx_monsterGetSoundSet_424300(obj.ptr(0))))
-	require.Equal(t, int32(1), ctest_nox_xxx_setNPCVoiceSet_424320(obj.addr(0), 0x55))
+	require.Equal(t, uintptr(0x4321), uintptr(ctest_nox_xxx_monsterGetSoundSet_424300((*nox_object_t)(obj.ptr(0)))))
+	require.Equal(t, int32(1), ctest_nox_xxx_setNPCVoiceSet_424320((*server.Object)(intPtr(obj.addr(0))), 0x55))
 	require.Equal(t, uint32(0x55), ud.u32(488))
 }
 
@@ -75,13 +76,13 @@ func TestBitStream(t *testing.T) {
 				bits = append(bits, int8(r.IntN(2)))
 			}
 		}
-		require.Equal(t, buf.ptr(0), ctest_sub_425500(st.addr(0), buf.ptr(0), bits[0]))
+		require.Equal(t, buf.ptr(0), ctest_sub_425500((*bitStream)(intPtr(st.addr(0))), buf.ptr(0), bits[0]))
 		for _, b := range bits[1:] {
 			res = append(res, ctest_sub_425520(st.addr(0), b))
 		}
 		res = append(res, buf.clone(), st.u32(0)-uint32(buf.addr(0)), st[4])
 
-		require.Equal(t, int32(buf[0]&1), ctest_sub_4254A0(st.addr(0), buf.ptr(0)))
+		require.Equal(t, int32(buf[0]&1), ctest_sub_4254A0((*bitStream)(intPtr(st.addr(0))), buf.ptr(0)))
 		for range bits[1:] {
 			res = append(res, ctest_sub_4254C0(st.ptr(0)))
 		}
@@ -99,7 +100,7 @@ type testList struct {
 func newTestList(t *testing.T, n int, clear bool) *testList {
 	l := &testList{head: newCmem(t, 12)}
 	if clear {
-		ctest_nox_common_list_clear_425760(l.head.ptr(0))
+		ctest_nox_common_list_clear_425760((*nox_list_item_t)(l.head.ptr(0)))
 		require.Equal(t, []uint32{uint32(l.head.addr(0)), uint32(l.head.addr(0)), uint32(l.head.addr(0))},
 			[]uint32{l.head.u32(0), l.head.u32(4), l.head.u32(8)})
 	} else {
@@ -155,9 +156,9 @@ func TestList(t *testing.T) {
 			}
 		}
 		// The last item, unless it is the head.
-		require.Equal(t, l.items[4].addr(0), ctest_sub_425960(l.head.addr(0)))
+		require.Equal(t, l.items[4].addr(0), ctest_sub_425960((*listNode)(intPtr(l.head.addr(0)))))
 		l.items[4].set32(8, uint32(l.items[4].addr(0)))
-		require.Equal(t, int32(0), ctest_sub_425960(l.head.addr(0)))
+		require.Equal(t, int32(0), ctest_sub_425960((*listNode)(intPtr(l.head.addr(0)))))
 
 		ctest_nox_common_list_remove_425920(l.items[2].ptr(0))
 		require.Equal(t, []int{0, 1, 3, 4}, l.order(t))
@@ -174,9 +175,9 @@ func TestList(t *testing.T) {
 		require.Equal(t, uint32(l.head.addr(0)), l.head.u32(4))
 		require.Nil(t, ctest_sub_4258C0(l.head.ptr(0), 0))
 		if clear {
-			require.Equal(t, int32(0), ctest_sub_425960(l.head.addr(0)))
+			require.Equal(t, int32(0), ctest_sub_425960((*listNode)(intPtr(l.head.addr(0)))))
 		} else {
-			require.Equal(t, l.head.addr(0), ctest_sub_425960(l.head.addr(0)))
+			require.Equal(t, l.head.addr(0), ctest_sub_425960((*listNode)(intPtr(l.head.addr(0)))))
 		}
 	}
 }
@@ -184,7 +185,7 @@ func TestList(t *testing.T) {
 func TestJournalUpdateEntry(t *testing.T) {
 	pl := newCmem(t, ctestPlayerSize)
 	q := newCstr(t, "Quest")
-	require.Equal(t, int32(0), ctest_nox_xxx_journalUpdateEntry_4276B0(pl.ptr(0), q.ptr(0), 3))
+	require.Equal(t, int32(0), ctest_nox_xxx_journalUpdateEntry_4276B0((*nox_playerInfo)(pl.ptr(0)), q.ptr(0), 3))
 	var ents []cmem
 	for i, name := range []string{"Que", "Quest2", "Quest", "Quest"} {
 		e := newCmem(t, 76)
@@ -197,7 +198,7 @@ func TestJournalUpdateEntry(t *testing.T) {
 		}
 		ents = append(ents, e)
 	}
-	require.Equal(t, ents[2].addr(0), ctest_nox_xxx_journalUpdateEntry_4276B0(pl.ptr(0), q.ptr(0), -2))
+	require.Equal(t, ents[2].addr(0), ctest_nox_xxx_journalUpdateEntry_4276B0((*nox_playerInfo)(pl.ptr(0)), q.ptr(0), -2))
 	require.Equal(t, []uint16{0x1111, 0x1111, 0xFFFE, 0x1111}, []uint16{ents[0].u16(72), ents[1].u16(72), ents[2].u16(72), ents[3].u16(72)})
-	require.Equal(t, int32(0), ctest_nox_xxx_journalUpdateEntry_4276B0(pl.ptr(0), newCstr(t, "Ques").ptr(0), 3))
+	require.Equal(t, int32(0), ctest_nox_xxx_journalUpdateEntry_4276B0((*nox_playerInfo)(pl.ptr(0)), newCstr(t, "Ques").ptr(0), 3))
 }

@@ -81,8 +81,8 @@ func AIL_sample_user_data(s HSAMPLE) unsafe.Pointer {
 	return unsafe.Pointer(v.(*AudioSample))
 }
 
-func sub_43F010(a1 unsafe.Pointer) int {
-	p := (*AudioVoice)(a1).Sample()
+func sub_43F010(a1 *AudioVoice) int {
+	p := a1.Sample()
 	p.Smp.Stop()
 	return 0
 }
@@ -143,20 +143,20 @@ func sub_43ECB0(a1p unsafe.Pointer) int {
 	return Sub_43ECB0(unsafe.Pointer(a1p))
 }
 
-func sub_486620(v unsafe.Pointer) {
-	(*interp.TimerGroup)(v).ClearUpdated()
+func sub_486620(v *interp.TimerGroup) {
+	v.ClearUpdated()
 }
 
-func sub_486570(a1 unsafe.Pointer, a2 unsafe.Pointer) {
-	(*interp.TimerGroup)(a1).Mix((*interp.TimerGroup)(a2))
+func sub_486570(a1 *interp.TimerGroup, a2 *interp.TimerGroup) {
+	a1.Mix(a2)
 }
 
-func sub_486550(a1 unsafe.Pointer) int {
-	return bool2int((*interp.TimerGroup)(a1).IsUpdated())
+func sub_486550(a1 *interp.TimerGroup) int {
+	return bool2int(a1.IsUpdated())
 }
 
-func sub_486520(a2 unsafe.Pointer) int {
-	(*interp.TimerGroup)(a2).Update()
+func sub_486520(a2 *interp.TimerGroup) int {
+	a2.Update()
 	return 0
 }
 
@@ -181,7 +181,7 @@ func Sub_43F0E0(v unsafe.Pointer) int {
 }
 
 func Sub_43EE00(v *AudioSample) {
-	sub_43EE00(unsafe.Pointer(v))
+	sub_43EE00(v)
 }
 
 func Sub_43EDB0(v ail.Sample) {
@@ -216,21 +216,21 @@ func Set_dword_5d4594_816376(drv ail.Driver) {
 	dword_5d4594_816376 = uint32(drv)
 }
 
-func sub_486320(a1 unsafe.Pointer, a2 int) unsafe.Pointer {
-	(*interp.Timer)(a1).SetRaw(uint32(a2))
+func sub_486320(a1 *interp.Timer, a2 int) unsafe.Pointer {
+	a1.SetRaw(uint32(a2))
 	return nil
 }
 
-func sub_486350(p unsafe.Pointer, a2 int) int {
-	(*interp.Timer)(p).SetInterp(uint32(a2))
+func sub_486350(p *interp.Timer, a2 int) int {
+	p.SetInterp(uint32(a2))
 	return 0
 }
 
-func sub_4863B0(p unsafe.Pointer) int {
-	return bool2int((*interp.Timer)(p).Update())
+func sub_4863B0(p *interp.Timer) int {
+	return bool2int(p.Update())
 }
 
-func Sub_486640(a1 unsafe.Pointer, a2 int) int {
+func Sub_486640(a1 *interp.TimerGroup, a2 int) int {
 	return int(sub_486640(a1, int32(a2)))
 }
 
@@ -246,18 +246,18 @@ func Set_dword_587000_81128(v unsafe.Pointer) {
 	dword_587000_81128 = v
 }
 
-func sub_4864A0(a3 unsafe.Pointer) unsafe.Pointer {
-	(*interp.TimerGroup)(a3).Init()
+func sub_4864A0(a3 *interp.TimerGroup) unsafe.Pointer {
+	a3.Init()
 	return nil
 }
 
-func sub_486380(a1 unsafe.Pointer, a2 uint32, a3 int32, a4 uint32) int {
-	(*interp.Timer)(a1).SetParams(a2, a4)
+func sub_486380(a1 *interp.Timer, a2 uint32, a3 int32, a4 uint32) int {
+	a1.SetParams(a2, a4)
 	return 0
 }
 
-func sub_4862E0(a1 unsafe.Pointer, a2 int32) int {
-	return bool2int((*interp.Timer)(a1).Init(a2))
+func sub_4862E0(a1 *interp.Timer, a2 int32) int {
+	return bool2int(a1.Init(a2))
 }
 
 func Sub_451850(a1 unsafe.Pointer, a2 unsafe.Pointer) {
@@ -273,7 +273,7 @@ type AudioFormat struct {
 }
 
 func Sub_487D00(a1 *AudioFormat) {
-	sub_487D00((*uint32)(unsafe.Pointer(a1)))
+	sub_487D00(a1)
 }
 
 func Sub_487150(a1 int, a2 *AudioFormat) unsafe.Pointer {
@@ -281,7 +281,7 @@ func Sub_487150(a1 int, a2 *AudioFormat) unsafe.Pointer {
 }
 
 func Sub_487790(a1 unsafe.Pointer, a2 int) int {
-	return int(sub_487790(int32(uintptr(a1)), int32(a2)))
+	return int(sub_487790((*nox_audio_channel_t)(a1), int32(a2)))
 }
 
 func sub_44D8F0() { Dialogs.Sub_44D8F0() }

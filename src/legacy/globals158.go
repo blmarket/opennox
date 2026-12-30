@@ -16,12 +16,12 @@ type bottleSlotWin158 struct {
 
 var _ = [1]struct{}{}[32-unsafe.Offsetof(bottleSlotWin158{}.Slot)]
 
-func nox_xxx_guiBottleSlotProc_471B90(a1, a2 int32) int32 {
+func nox_xxx_guiBottleSlotProc_471B90(a1 *bottleSlotWin158, a2 int32) int32 {
 	// The function of the window of the slot of a bottle (of its id at 32): of the use (5) of the
 	// bottle of the slot (of 536 bytes at 1090308), if any.
 	switch a2 {
 	case 5:
-		if v := memmap.Uint32(0x5D4594, 1090308+536*uintptr((*bottleSlotWin158)(intPtr(a1)).Slot)); v != 0 {
+		if v := memmap.Uint32(0x5D4594, 1090308+536*uintptr(a1.Slot)); v != 0 {
 			nox_xxx_cliUseCurePoison_4674E0(int32(v))
 		}
 		return 1
@@ -31,7 +31,7 @@ func nox_xxx_guiBottleSlotProc_471B90(a1, a2 int32) int32 {
 	return 1
 }
 
-func sub_4AB340(a1, a2, a3, a4 int32) int32 {
+func sub_4AB340(a1 *nox_window, a2 int32, a3 int32, a4 int32) int32 {
 	// The function of a window: of the press (57) of the event 21, of the click (5) at the mouse.
 	if a2 != 21 {
 		return 0
@@ -41,18 +41,18 @@ func sub_4AB340(a1, a2, a3, a4 int32) int32 {
 	}
 	if a3 == 57 {
 		mpos := nox_client_getMousePos_4309F0()
-		nox_window_call_field_93((*nox_window)(intPtr(a1)), 5, int(mpos.x|mpos.y<<16), 0)
+		nox_window_call_field_93(a1, 5, int(mpos.x|mpos.y<<16), 0)
 	}
 	return 0
 }
 
-func sub_46AB20(a1 *uint32, a2, a3 int32) int32 {
+func sub_46AB20(a1 *nox_window, a2, a3 int32) int32 {
 	// Sets the size of the window a1 (at 8 and 12, and its end at 24 and 28, of its position at 16
 	// and 20), of its event (16388).
 	if a1 == nil {
 		return -2
 	}
-	w := (*nox_window)(unsafe.Pointer(a1))
+	w := a1
 	w.end_x = a2 + w.off_x
 	v4 := a3 + w.off_y
 	w.width = a2

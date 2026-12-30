@@ -3,6 +3,7 @@ package legacy
 import (
 	"testing"
 
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -35,7 +36,7 @@ func TestMapgenCheckSettings(t *testing.T) {
 		r := newTestRand(seed)
 		a1, decors := newTestDecors(t, r)
 		mems := append(testMems{a1}, decors...)
-		res = append(res, nox_xxx_mapgenCheckSettings_520AD0((*int32)(a1.ptr(0))), mems.words())
+		res = append(res, nox_xxx_mapgenCheckSettings_520AD0((*mapgen.DecorGroup)(a1.ptr(0))), mems.words())
 	}
 	require.Equal(t, "455c9dc1d9c2b546ea588dfe06a2cf714fa081db", hashResults(res...))
 }
@@ -59,7 +60,7 @@ func TestMapGenDecorChkLimit(t *testing.T) {
 		}
 		mems := append(testMems{a1, d}, decors...)
 		alone := len(decors) == 1 && &decors[0][0] == &d[0]
-		ret := nox_xxx_mapGenDecorChkLimit_524220((*int32)(a1.ptr(0)), (*nox_mapgen_decor_t)(d.ptr(0)))
+		ret := nox_xxx_mapGenDecorChkLimit_524220((*mapgen.DecorGroup)(a1.ptr(0)), (*nox_mapgen_decor_t)(d.ptr(0)))
 		if alone && d[65] == 0 && d[66] == 1 {
 			// The last of its limit, alone in the list: the low byte of its address.
 			require.Equal(t, int8(d.addr(0)), ret)

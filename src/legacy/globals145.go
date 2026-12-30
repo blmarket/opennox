@@ -12,9 +12,9 @@ import (
 
 var space = internCStr(" ")
 
-func sub_5365B0(a1 *int8, a2 int32) int32 {
+func sub_5365B0(a1 *int8, a2 *server.TriggerUpdateData) int32 {
 	// Parses the sounds (at 36 and 40) of the words of a1.
-	d := (*server.TriggerUpdateData)(intPtr(a2))
+	d := a2
 	var st *byte
 	if v := cStrtok(a1, " ", &st); v != nil {
 		d.PressSound = uint32(nox_xxx_utilFindSound_40AF50(v))
@@ -33,10 +33,10 @@ type collideDamage145 struct {
 
 var _ = [1]struct{}{}[4-unsafe.Offsetof(collideDamage145{}.Type)]
 
-func nox_xxx_collideDamageLoad_536E10(a1 *int8, a2 int32) int32 {
+func nox_xxx_collideDamageLoad_536E10(a1 *int8, a2 *collideDamage145) int32 {
 	// Parses the amount (at 0) and the type of the damage (at 4) of the words of a1. Whether of a
 	// type.
-	d := (*collideDamage145)(intPtr(a2))
+	d := a2
 	var st *byte
 	d.Amount = uint8(cAtoi(cStrtok(a1, " ", &st)))
 	v := nox_xxx_parseDamageTypeByName_4E0A00(cStrtok(nil, " ", &st))

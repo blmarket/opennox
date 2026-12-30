@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server/mapio"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -58,8 +61,8 @@ func ctest_nox_xxx_mapSwitchLevel_4D12E0_tileFree() {
 	nox_xxx_mapSwitchLevel_4D12E0_tileFree()
 }
 
-func ctest_nox_client_wndGetPosition_46AA60(a1 unsafe.Pointer, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
-	return nox_client_wndGetPosition_46AA60((*nox_window)(a1), (*uint32)(a2), (*uint32)(a3))
+func ctest_nox_client_wndGetPosition_46AA60(a1 *nox_window, a2 unsafe.Pointer, a3 unsafe.Pointer) int32 {
+	return nox_client_wndGetPosition_46AA60(a1, (*uint32)(a2), (*uint32)(a3))
 }
 
 func ctest_sub_445450() unsafe.Pointer {
@@ -122,8 +125,8 @@ func ctest_sub_49F860() int32 {
 	return sub_49F860()
 }
 
-func ctest_sub_4ECFA0(a1 unsafe.Pointer) int32 {
-	return sub_4ECFA0((*nox_object_t)(a1))
+func ctest_sub_4ECFA0(a1 *nox_object_t) int32 {
+	return sub_4ECFA0(a1)
 }
 
 func ctest_nox_xxx_buttonHaveSpellInBarMB_4612D0(a1 int32) int32 {
@@ -138,6 +141,6 @@ func ctest_sub_453690(a1 int32) int32 {
 	return sub_453690(a1)
 }
 
-func ctest_nox_xxx_tileFreeTile_422200(a1 int32) int32 {
+func ctest_nox_xxx_tileFreeTile_422200(a1 *mapio.Tile) int32 {
 	return nox_xxx_tileFreeTile_422200(a1)
 }

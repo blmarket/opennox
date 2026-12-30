@@ -79,7 +79,7 @@ func TestUpdatesOpensBreaksBuffs(t *testing.T) {
 			if r.IntN(8) != 0 {
 				a1 = a.addr(0)
 			}
-			ret = ctest_sub_540CE0(a1, a2)
+			ret = ctest_sub_540CE0((*nox_object_t)(intPtr(a1)), a2)
 		}
 		res = append(res, ret, objs.ref(uint32(uintptr(unsafe.Pointer(s.Objs.UpdatableList)))))
 		for _, o := range objs {

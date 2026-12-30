@@ -4,6 +4,7 @@ import (
 	"image"
 	"testing"
 
+	"github.com/opennox/opennox/v1/server/mapgen"
 	"github.com/stretchr/testify/require"
 )
 
@@ -20,7 +21,7 @@ func TestMapGen361Assignment(t *testing.T) {
 	head := cvar(ctestvar_dword_5d4594_2487560()).restored(t)
 	head.set32(0, 0)
 	theme := newCmem(t, 160)
-	run := func() int { return g361Assign(theme.ptr(0)) }
+	run := func() int { return g361Assign((*mapgen.Theme)(theme.ptr(0))) }
 	require.Equal(t, 1, run())
 	decor := func() cmem {
 		d := newCmem(t, 224)
@@ -94,7 +95,7 @@ func TestMapGen361FloorBounds(t *testing.T) {
 				case 5:
 					want = 9 - []int{1, 1, 0}[b] + []int{0, -1, 1}[a]
 				}
-				require.Equal(t, want, g361Floor(r.ptr(0), style.ptr(0)))
+				require.Equal(t, want, g361Floor((*nox_mapgen_room_t)(r.ptr(0)), (*nox_mapgen_wallFloor_t)(style.ptr(0))))
 			}
 		}
 	}
@@ -133,7 +134,7 @@ func TestMapGen361FloorTiles(t *testing.T) {
 		draws = 0
 		item.set32(0, uint32(tc.kind))
 		r := room361(t, 1, tc.w+2, tc.h+2)
-		require.Equal(t, tc.w-2, g361Floor(r.ptr(0), style.ptr(0)), tc)
+		require.Equal(t, tc.w-2, g361Floor((*nox_mapgen_room_t)(r.ptr(0)), (*nox_mapgen_wallFloor_t)(style.ptr(0))), tc)
 		require.Equal(t, tc.draws, draws, tc)
 		total := 0
 		for _, row := range m.cells {
@@ -171,10 +172,10 @@ func TestMapGen361Corners(t *testing.T) {
 		require.Equal(t, byte(want), w.Dir0, mask)
 	}
 	for _, vertical := range []bool{false, true} {
-		require.Equal(t, uintptr(origin.ptr(0)), g361Remove(origin.ptr(0), 0, vertical))
+		require.Equal(t, uintptr(origin.ptr(0)), g361Remove((*float2)(origin.ptr(0)), 0, vertical))
 		require.Equal(t, 1, g359Line(origin.ptr(0), 3, vertical))
-		require.Equal(t, uintptr(1), g361Remove(origin.ptr(0), 3, vertical))
-		require.Zero(t, g361Remove(origin.ptr(0), 3, vertical))
+		require.Equal(t, uintptr(1), g361Remove((*float2)(origin.ptr(0)), 3, vertical))
+		require.Zero(t, g361Remove((*float2)(origin.ptr(0)), 3, vertical))
 	}
 }
 
@@ -188,7 +189,7 @@ func TestMapGen361Connections(t *testing.T) {
 			r, other := room361(t, 1, 5, 5), room361(t, 2, n, n)
 			r.setPtr(372, d)
 			g358Link(r, side, other)
-			g361Join(r.ptr(0), other.ptr(0), side)
+			g361Join((*nox_mapgen_room_t)(r.ptr(0)), (*nox_mapgen_room_t)(other.ptr(0)), side)
 			box := mapGen354Node(t, ldPtr(r.ptr(0), 368))
 			ox, oy, w, h := 0, 0, min(5, n), 1
 			if side == 1 {
@@ -204,12 +205,12 @@ func TestMapGen361Connections(t *testing.T) {
 				require.InDelta(t, float64(x)*32.526913, ldF32(box, 4+i*4), 0.0001)
 			}
 			before := len(ts.placed)
-			g361Doors(r.ptr(0))
+			g361Doors((*nox_mapgen_room_t)(r.ptr(0)))
 			require.Equal(t, min(n-1, 2), len(ts.placed)-before)
 		}
 	}
 	r := room361(t, 1, 4, 3)
-	require.Equal(t, 7, g361Join(r.ptr(0), nil, 7))
+	require.Equal(t, 7, g361Join((*nox_mapgen_room_t)(r.ptr(0)), nil, 7))
 }
 
 func TestMapGen361Perimeter(t *testing.T) {
@@ -226,11 +227,11 @@ func TestMapGen361Perimeter(t *testing.T) {
 	d.set32(88, 1)
 	r.setPtr(372, d)
 	r.set32(52, 2)
-	g361Draw(r.ptr(0))
+	g361Draw((*nox_mapgen_room_t)(r.ptr(0)))
 	require.Zero(t, calls)
 	r.set32(52, 0)
 	g358Link(r, 0, room361(t, 2, 3, 4))
-	g361Draw(r.ptr(0))
+	g361Draw((*nox_mapgen_room_t)(r.ptr(0)))
 	require.Equal(t, 1, calls)
 	mapGen354Node(t, ldPtr(r.ptr(0), 368))
 	for x := 0; x <= 5; x++ {

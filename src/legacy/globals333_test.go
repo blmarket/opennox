@@ -135,7 +135,7 @@ func TestSmallLegacyFiles333(t *testing.T) {
 	putU32(plrBuf, 748, uint32(uintptr(unsafe.Pointer(&udBuf[0]))))
 	putU32(udBuf, 276, uint32(uintptr(unsafe.Pointer(&plBuf[0]))))
 	plBuf[2064] = 1
-	plBuf[2251] = 0 // Warrior
+	plBuf[2251] = 0   // Warrior
 	plBuf[2262] = 100 // strength
 
 	putU32(npcBuf, 8, uint32(object.ClassMonster))
@@ -156,21 +156,21 @@ func TestSmallLegacyFiles333(t *testing.T) {
 	// --- 1. NPC weapon equip & dequip ---
 	{
 		// Not in inventory -> 0
-		rec32("npc_noinv", uint32(g333NPCEquipWeapon(npcPtr, swordPtr)))
+		rec32("npc_noinv", uint32(g333NPCEquipWeapon(npcPtr, (*nox_object_t)(swordPtr))))
 		// Add sword & bow to NPC inventory
 		putU32(npcBuf, 504, uint32(uintptr(swordPtr)))
 		putU32(swordBuf, 496, uint32(uintptr(bowPtr)))
 		putU32(bowBuf, 496, 0)
 		// Equip sword
-		r1 := g333NPCEquipWeapon(npcPtr, swordPtr)
+		r1 := g333NPCEquipWeapon(npcPtr, (*nox_object_t)(swordPtr))
 		rec32("npc_eq1", uint32(r1), getU32(swordBuf, 16), boolU32(getU32(npcUD, 2064) == uint32(uintptr(swordPtr))))
 		// Equip already equipped -> 0
-		rec32("npc_eq_dup", uint32(g333NPCEquipWeapon(npcPtr, swordPtr)))
+		rec32("npc_eq_dup", uint32(g333NPCEquipWeapon(npcPtr, (*nox_object_t)(swordPtr))))
 		// Equip bow -> auto-dequips sword
-		r2 := g333NPCEquipWeapon(npcPtr, bowPtr)
+		r2 := g333NPCEquipWeapon(npcPtr, (*nox_object_t)(bowPtr))
 		rec32("npc_eq2", uint32(r2), getU32(swordBuf, 16), getU32(bowBuf, 16))
 		// Dequip bow via playerDequipWeapon (dispatches to NPC)
-		r3 := g333PlayerDequipWeapon(npcPtr, bowPtr, 1, 1)
+		r3 := g333PlayerDequipWeapon(npcPtr, (*nox_object_t)(bowPtr), 1, 1)
 		rec32("npc_deq", uint32(r3), getU32(bowBuf, 16), getU32(npcUD, 2064))
 		// Cleanup NPC inv
 		putU32(npcBuf, 504, 0)
@@ -186,15 +186,15 @@ func TestSmallLegacyFiles333(t *testing.T) {
 		udBuf[88] = 1
 
 		// Equip quiver -> auto-equips bow via sub_53A680!
-		r1 := g333PlayerEquipWeapon(plrPtr, quivPtr, 1, 1)
+		r1 := g333PlayerEquipWeapon(plrPtr, (*nox_object_t)(quivPtr), 1, 1)
 		rec32("plr_eq_quiv", uint32(r1), getU32(bowBuf, 16), getU32(quivBuf, 16), getU32(plBuf, 4))
 
 		// Equip sword -> dequips bow (and quiver via sub_53A0F0)!
-		r2 := g333PlayerEquipWeapon(plrPtr, swordPtr, 1, 1)
+		r2 := g333PlayerEquipWeapon(plrPtr, (*nox_object_t)(swordPtr), 1, 1)
 		rec32("plr_eq_sword", uint32(r2), getU32(bowBuf, 16), getU32(quivBuf, 16), getU32(swordBuf, 16), getU32(plBuf, 4))
 
 		// Dequip sword
-		r3 := g333PlayerDequipWeapon(plrPtr, swordPtr, 1, 1)
+		r3 := g333PlayerDequipWeapon(plrPtr, (*nox_object_t)(swordPtr), 1, 1)
 		rec32("plr_deq_sword", uint32(r3), getU32(swordBuf, 16), getU32(udBuf, 104), getU32(plBuf, 4))
 
 		// sub_53A3D0 with nil and valid player
@@ -214,7 +214,7 @@ func TestSmallLegacyFiles333(t *testing.T) {
 		putF32(posBuf, 0, 510.0)
 		putF32(posBuf, 4, 510.0)
 		putU32(swordBuf, 492, uint32(uintptr(plrPtr))) // inv_holder
-		rDrop := g333DropWeapon(plrPtr, swordPtr, unsafe.Pointer(&posBuf[0]))
+		rDrop := g333DropWeapon((*nox_object_t)(plrPtr), (*nox_object_t)(swordPtr), (*float2)(unsafe.Pointer(&posBuf[0])))
 		rec32("drop_w", uint32(rDrop))
 
 		// Pickup sword via sub_53A720 (quest mode)
@@ -222,7 +222,7 @@ func TestSmallLegacyFiles333(t *testing.T) {
 		putU32(plrBuf, 504, 0)
 		putU32(udBuf, 104, 0)
 		putU32(swordBuf, 492, 0)
-		rPick := g333Sub53A720(plrPtr, swordPtr, 0, 1)
+		rPick := g333Sub53A720(plrPtr, (*nox_object_t)(swordPtr), 0, 1)
 		rec32("pick_w", uint32(rPick), boolU32(getU32(udBuf, 104) == uint32(uintptr(swordPtr))))
 
 		// Oblivion pickup messages (halberd 0x800000, heart 0x1000000, weirdling 0x2000000, orb 0x4000000)
@@ -230,7 +230,7 @@ func TestSmallLegacyFiles333(t *testing.T) {
 			putU32(bowBuf, 12, sub)
 			putU32(bowBuf, 492, 0)
 			putU32(bowBuf, 16, 0)
-			rOb := g333OblivionPickup(plrPtr, bowPtr, 0, 1)
+			rOb := g333OblivionPickup(plrPtr, (*nox_object_t)(bowPtr), 0, 1)
 			rec32(fmt.Sprintf("ob_%x", sub), uint32(rOb))
 		}
 	}

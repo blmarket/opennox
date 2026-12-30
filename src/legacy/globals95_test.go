@@ -51,9 +51,9 @@ func TestEngageDisengageEffects(t *testing.T) {
 		}
 		var ret int32
 		if engage {
-			ret = ctest_nox_xxx_itemApplyEngageEffect_4F2FF0(item.ptr(0), a2.addr(0))
+			ret = ctest_nox_xxx_itemApplyEngageEffect_4F2FF0((*nox_object_t)(item.ptr(0)), a2.addr(0))
 		} else {
-			ret = ctest_nox_xxx_itemApplyDisengageEffect_4F3030(item.ptr(0), a2.addr(0))
+			ret = ctest_nox_xxx_itemApplyDisengageEffect_4F3030((*nox_object_t)(item.ptr(0)), a2.addr(0))
 		}
 		// (The result is of the last modifier (or none), or of its function: of none of the
 		// disengages, which return no values.)

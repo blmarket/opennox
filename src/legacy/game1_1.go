@@ -20,11 +20,11 @@ func sub_418830(a1, a2 int32) int32 {
 	return a1
 }
 
-func nox_xxx_teamCheckSmth_418C60(a1 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_teamCheckSmth_418C60(a1 *server.Team) int32 {
+	if a1 == nil {
 		return 0
 	}
-	return int32((*server.Team)(intPtr(a1)).Field44)
+	return int32(a1.Field44)
 }
 
 func sub_418C70(a1 *uint32) *uint32 {
@@ -34,19 +34,19 @@ func sub_418C70(a1 *uint32) *uint32 {
 	return (*uint32)(*(*unsafe.Pointer)(unsafe.Pointer(a1)))
 }
 
-func nox_xxx_servObjectHasTeam_419130(a1 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_servObjectHasTeam_419130(a1 *server.ObjectTeam) int32 {
+	if a1 == nil {
 		return 0
 	}
-	return bool2Cint(uint8((*server.ObjectTeam)(intPtr(a1)).ID) != 0)
+	return bool2Cint(uint8(a1.ID) != 0)
 }
 
-func nox_xxx_servCompareTeams_419150(a1, a2 int32) int32 {
-	if a1 == 0 || a2 == 0 {
+func nox_xxx_servCompareTeams_419150(a1 *server.ObjectTeam, a2 *server.ObjectTeam) int32 {
+	if a1 == nil || a2 == nil {
 		return 0
 	}
-	v2 := uint8((*server.ObjectTeam)(intPtr(a1)).ID)
-	return bool2Cint(v2 != 0 && v2 == uint8((*server.ObjectTeam)(intPtr(a2)).ID))
+	v2 := uint8(a1.ID)
+	return bool2Cint(v2 != 0 && v2 == uint8(a2.ID))
 }
 
 func nox_xxx_monsterGetSoundSet_424300(a1 *nox_object_t) unsafe.Pointer {
@@ -57,15 +57,14 @@ func nox_xxx_monsterGetSoundSet_424300(a1 *nox_object_t) unsafe.Pointer {
 	return asMonsterUpdate(AsObjectP(p).UpdateData).SoundSet122
 }
 
-func nox_xxx_setNPCVoiceSet_424320(a1, a2 int32) int32 {
-	if a1 == 0 {
+func nox_xxx_setNPCVoiceSet_424320(a1 *server.Object, a2 int32) int32 {
+	if a1 == nil {
 		return 0
 	}
-	p := intPtr(a1)
-	if uint8(AsObjectP(p).ObjClass)&2 == 0 {
+	if uint8(a1.ObjClass)&2 == 0 {
 		return 0
 	}
-	asMonsterUpdate(AsObjectP(p).UpdateData).SoundSet122 = intPtr(a2)
+	asMonsterUpdate(a1.UpdateData).SoundSet122 = intPtr(a2)
 	return 1
 }
 
@@ -76,24 +75,24 @@ type bitStream struct {
 }
 
 // bitReaderInit starts the stream st to read buf, and returns its first bit.
-func bitReaderInit(st, buf unsafe.Pointer) uint8 {
-	s := (*bitStream)(st)
+func bitReaderInit(st *bitStream, buf unsafe.Pointer) uint8 {
+	s := st
 	s.Ptr = uintptr(buf)
 	s.Bit = 0
 	return *(*uint8)(buf) & 1
 }
 
 // bitWriterInit starts the stream st to write buf, with v as its first byte.
-func bitWriterInit(st, buf unsafe.Pointer, v uint8) {
-	s := (*bitStream)(st)
+func bitWriterInit(st *bitStream, buf unsafe.Pointer, v uint8) {
+	s := st
 	s.Ptr = uintptr(buf)
 	s.Bit = 0
 	*(*uint8)(buf) = v
 }
 
 // bitStreamNext moves the stream at p to its next bit, and returns the index of the bit.
-func bitStreamNext(p unsafe.Pointer, clearByte bool) uint8 {
-	s := (*bitStream)(p)
+func bitStreamNext(p *bitStream, clearByte bool) uint8 {
+	s := p
 	k := s.Bit + 1
 	s.Bit = k
 	if k == 8 {
@@ -110,28 +109,28 @@ func bitStreamNext(p unsafe.Pointer, clearByte bool) uint8 {
 
 // bitRead reads the next bit of the stream st.
 func bitRead(st unsafe.Pointer) bool {
-	k := bitStreamNext(st, false)
+	k := bitStreamNext((*bitStream)(st), false)
 	return (1<<k)&int32(*(*uint8)(*(*unsafe.Pointer)(st))) > 0
 }
 
 // bitWrite writes v (shifted to the next bit, as a char) to the stream st.
 func bitWrite(st unsafe.Pointer, v int8) int8 {
-	k := bitStreamNext(st, true)
+	k := bitStreamNext((*bitStream)(st), true)
 	res := int8(int32(v) << k)
 	*(*int8)(*(*unsafe.Pointer)(st)) |= res
 	return res
 }
 
-func sub_4254A0(a1 int32, a2 *uint8) int32 {
-	return int32(bitReaderInit(intPtr(a1), unsafe.Pointer(a2)))
+func sub_4254A0(a1 *bitStream, a2 *uint8) int32 {
+	return int32(bitReaderInit(a1, unsafe.Pointer(a2)))
 }
 
 func sub_4254C0(a1 **uint8) bool {
 	return bool(bitRead(unsafe.Pointer(a1)))
 }
 
-func sub_425500(a1 int32, a2 *uint8, a3 int8) *uint8 {
-	bitWriterInit(intPtr(a1), unsafe.Pointer(a2), uint8(a3))
+func sub_425500(a1 *bitStream, a2 *uint8, a3 int8) *uint8 {
+	bitWriterInit(a1, unsafe.Pointer(a2), uint8(a3))
 	return a2
 }
 
@@ -199,8 +198,8 @@ func nox_common_list_remove_425920(a1 unsafe.Pointer) {
 	n.Prev = uintptr(a1)
 }
 
-func sub_425960(a1 int32) int32 {
-	last := (*listNode)(intPtr(a1)).Prev
+func sub_425960(a1 *listNode) int32 {
+	last := a1.Prev
 	if (*listNode)(unsafe.Pointer(last)).List != last {
 		return int32(last)
 	}

@@ -67,7 +67,7 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		stU32(obj, 8, 2) // monster
 		stU32(obj, 16, 0)
 
-		ctest_nox_xxx_monsterWalkTo_514110(obj, 310.5, 420.25)
+		ctest_nox_xxx_monsterWalkTo_514110((*nox_object_t)(obj), 310.5, 420.25)
 		top := int(ldI8(ud, 544))
 		act := ldU32(ud, 552+24*top)
 		logf("walkTo top=%d act=%d dst=(%.2f,%.2f)", top, act, ldF32(ud, 556+24*top), ldF32(ud, 560+24*top))
@@ -79,12 +79,12 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		stF32(patrol, 8, 200.0)
 		stF32(patrol, 12, 100.0)
 		stF32(patrol, 16, 150.0)
-		ctest_nox_xxx_monsterGoPatrol_515680(obj, patrol)
+		ctest_nox_xxx_monsterGoPatrol_515680((*nox_object_t)(obj), (*monsterPatrolArgs295)(patrol))
 		top = int(ldI8(ud, 544))
 		logf("patrol top=%d act=%d dir=%d rad=%.2f", top, ldU32(ud, 552+24*top), ldU32(ud, 564+24*top), ldF32(ud, 1312))
 
 		// sub_516D00 on alive monster (noop)
-		rAlive := ctest_sub_516D00(obj)
+		rAlive := ctest_sub_516D00((*nox_object_t)(obj))
 		logf("516D00_alive=%v", rAlive == uint32(uintptr(obj)))
 	}
 
@@ -109,20 +109,20 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		stF32(obj, 56, 125.0)
 		stF32(obj, 60, 100.0)
 		stF32(obj, 176, 10.0) // dist 25 - 10 = 15 < 20 -> hit!
-		ctest_sub_5180B0(int32(uintptr(obj)), int32(uintptr(ctx)))
+		ctest_sub_5180B0(int32(uintptr(obj)), (*radiusArgs)(ctx))
 		logf("5180B0_circ_hit=%d arg=%d", ctest295_getHits(), ctest295_getLastArg())
 
 		// Circle miss
 		ctest295_resetHits()
 		stF32(obj, 56, 200.0)
-		ctest_sub_5180B0(int32(uintptr(obj)), int32(uintptr(ctx)))
+		ctest_sub_5180B0(int32(uintptr(obj)), (*radiusArgs)(ctx))
 		logf("5180B0_circ_miss=%d", ctest295_getHits())
 
 		// Point hit
 		ctest295_resetHits()
 		stU32(obj, 172, 0)
 		stF32(obj, 56, 110.0)
-		ctest_sub_5180B0(int32(uintptr(obj)), int32(uintptr(ctx)))
+		ctest_sub_5180B0(int32(uintptr(obj)), (*radiusArgs)(ctx))
 		logf("5180B0_pt_hit=%d", ctest295_getHits())
 	}
 
@@ -139,13 +139,13 @@ func TestSmallLegacyFiles295(t *testing.T) {
 
 		// 0x4000 branch
 		stU32(obj, 8, 0x4000)
-		r1 := ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(obj))
+		r1 := ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(obj))
 		// 0x8000 branch (nil linked)
 		stU32(obj, 8, 0x8000)
-		r2 := ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(obj))
+		r2 := ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(obj))
 		// 0x80 branch
 		stU32(obj, 8, 0x80)
-		r3 := ctest_nox_xxx_netSpriteUpdate_518AE0(0, 0, (*uint32)(obj))
+		r3 := ctest_nox_xxx_netSpriteUpdate_518AE0(nil, 0, (*uint32)(obj))
 		logf("518AE0 r=(%d,%d,%d)", r1, r2, r3)
 	}
 
@@ -159,7 +159,7 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		stF32(obj, 104, 5.0)  // z
 		stF32(obj, 108, -8.0) // vz
 		stF32(obj, 116, 5.0)  // bounce
-		ctest_nox_xxx_updateFallLogic_51B870(obj)
+		ctest_nox_xxx_updateFallLogic_51B870((*nox_object_t)(obj))
 		logf("fall_bounce z=%.4f vz=%.4f", ldF32(obj, 104), ldF32(obj, 108))
 
 		// Normal gravity landing
@@ -167,7 +167,7 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		stU32(obj, 8, 1) // bit 1 skips collide/update fn
 		stF32(obj, 104, 2.0)
 		stF32(obj, 108, -5.0)
-		ctest_nox_xxx_updateFallLogic_51B870(obj)
+		ctest_nox_xxx_updateFallLogic_51B870((*nox_object_t)(obj))
 		logf("fall_land z=%.4f vz=%.4f fl=%x", ldF32(obj, 104), ldF32(obj, 108), ldU32(obj, 16))
 
 		// Pit branch (0x40000) above -50
@@ -178,7 +178,7 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		stF32(obj, 160, 100.0)
 		stF32(obj, 104, -10.0)
 		stF32(obj, 108, -2.0)
-		ctest_nox_xxx_updateFallLogic_51B870(obj)
+		ctest_nox_xxx_updateFallLogic_51B870((*nox_object_t)(obj))
 		logf("fall_pit z=%.4f vz=%.4f f=(%.4f,%.4f)", ldF32(obj, 104), ldF32(obj, 108), ldF32(obj, 88), ldF32(obj, 92))
 	}
 
@@ -190,7 +190,7 @@ func TestSmallLegacyFiles295(t *testing.T) {
 		pt, freePt := alloc.Make([]float32{}, 2)
 		defer freePt()
 		logf("51D3F0_nil=%v 51D5E0_255=%v",
-			ctest_sub_51D3F0(nil, unsafe.Pointer(&pt[0])) == nil,
+			ctest_sub_51D3F0(nil, (*float2)(unsafe.Pointer(&pt[0]))) == nil,
 			uintptr(ctest_sub_51D5E0(&pt[0])) == 1)
 	}
 

@@ -19,8 +19,8 @@ func nox_xxx_checkIsKillable_528190(a1 *nox_object_t) int32 {
 	return bool2Cint(*(*uint16)(hp) != 0 || (*server.HealthData)(hp).Max == 0)
 }
 
-func sub_528950(a1, a2 int32) int32 {
-	ud := AsObjectP(intPtr(a1)).UpdateData
+func sub_528950(a1 *server.Object, a2 int32) int32 {
+	ud := a1.UpdateData
 	// Native membership checks use the count byte even when it extends
 	// past the 16 normal slots into the following words of the update block.
 	data := asMonsterUpdate(ud)
@@ -39,14 +39,14 @@ func nox_xxx_AssignIfGreater_52A420(a1 *int32, a2 int32) int32 {
 	return res
 }
 
-func sub_52BA70(a1 int32) int32 {
+func sub_52BA70(a1 *server.Object) int32 {
 	// Clears the flag 0x100 of the items of the inventory of a kind (0x1001000 or 0x2000000),
 	// after one of the other kind.
-	if a1 == 0 {
+	if a1 == nil {
 		return 0
 	}
 	var v2, v3 bool
-	for it := unsafe.Pointer(AsObjectP(intPtr(a1)).InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
+	for it := unsafe.Pointer(a1.InvFirstItem); it != nil; it = unsafe.Pointer(AsObjectP(it).InvNextItem) {
 		v4 := uint32(AsObjectP(it).ObjFlags)
 		if v4&0x100 == 0 {
 			continue
@@ -69,16 +69,15 @@ func sub_52BA70(a1 int32) int32 {
 	return 0
 }
 
-func nox_xxx_isObjectMovable_52E020(a1 int32) uint32 {
-	p := intPtr(a1)
-	if uint32(AsObjectP(p).ObjFlags)&0x8068 != 0 {
+func nox_xxx_isObjectMovable_52E020(a1 *server.Object) uint32 {
+	if uint32(a1.ObjFlags)&0x8068 != 0 {
 		return 0
 	}
-	return uint32((^uint32(AsObjectP(p).ObjClass) >> 22) & 1)
+	return uint32((^uint32(a1.ObjClass) >> 22) & 1)
 }
 
-func sub_52F650(a1 int32) int32 {
-	v := asDurSpell(intPtr(a1)).Target48
+func sub_52F650(a1 *server.DurSpell) int32 {
+	v := a1.Target48
 	if v == nil {
 		return 1
 	}

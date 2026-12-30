@@ -66,8 +66,8 @@ func ctest_nox_xxx_mapGenFreeTopRoom_521A40() unsafe.Pointer {
 	return unsafe.Pointer(nox_xxx_mapGenFreeTopRoom_521A40())
 }
 
-func ctest_sub_521A10(a1 unsafe.Pointer) {
-	sub_521A10((*nox_mapgen_room_t)(a1))
+func ctest_sub_521A10(a1 *nox_mapgen_room_t) {
+	sub_521A10(a1)
 }
 
 func ctest_sub_509CB0() {

@@ -39,10 +39,10 @@ type effectNode169 struct {
 	GlobalNext *effectNode169
 }
 
-func sub_495B50(a1p unsafe.Pointer) {
+func sub_495B50(a1p *effectNode169) {
 	// Unlinks the effect a1p from its lists: of the previous and next at 72 and 76 (of the head at
 	// 1203872), and at 64 and 68 (of the head at 456 of its owner at 60).
-	p := (*effectNode169)(a1p)
+	p := a1p
 	if p == nil {
 		return
 	}

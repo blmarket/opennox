@@ -148,7 +148,7 @@ func nox_xxx_setSomePoisonData_4EEA90(a1, a2 int32) {
 			v6 = unsafe.Pointer(AsObjectP(p).ObjOwner)
 		}
 		if v6 != nil {
-			nox_xxx_netReportObjectPoison_4D7F40(int32(uintptr(v6)), (*uint32)(p), int8(bool2int(a2 != 0)))
+			nox_xxx_netReportObjectPoison_4D7F40((*server.Object)(v6), (*nox_object_t)(p), int8(bool2int(a2 != 0)))
 		}
 	}
 	if a2 != 0 {
@@ -194,12 +194,12 @@ func nox_xxx_inventoryPutImpl_4F3070(a1p, item *nox_object_t, a3 int32) {
 	}
 }
 
-func nox_xxx_rewardAbilityBook_4F0C70(a1 int32) *uint32 {
+func nox_xxx_rewardAbilityBook_4F0C70(a1 *server.Object) *uint32 {
 	// A new ability book (of the ability at 0 of its data at 736) of the marker a1: of a random
 	// ability (1 to 5), or of the flag 2 at 4 of its data at 692, of a random one of the allowed
 	// abilities (of the bytes of 1 at 145 to 150, of their indexes). It is none of the ability 0,
 	// of none allowed, or of no book made.
-	v1 := (*rewardMarkerInit)(AsObjectP(intPtr(a1)).InitData)
+	v1 := (*rewardMarkerInit)(a1.InitData)
 	var v8 int
 	if v1.Field4&2 == 0 {
 		v8 = nox_common_randomInt_415FA0(1, 5)
@@ -238,7 +238,7 @@ func nox_xxx_rewardAbilityBook_4F0C70(a1 int32) *uint32 {
 	return (*uint32)(unsafe.Pointer(res))
 }
 
-func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *int8, a3 *int32, a4, a5 int32) *nox_object_t {
+func nox_xxx_playerRespawnItem_4EF750(a1p *nox_object_t, a2 *int8, a3 *server.ModifierInitData, a4, a5 int32) *nox_object_t {
 	// A new item of the type a2 for the player a1p: inited (of its init at 688, with 0), of the
 	// modifiers a3 (if any), placed into the inventory of a1p (with a4 and a5), of no flag 0x80000
 	// (at 16), and for the weapons, the armors and the wands (of the classes 0x3001000), of the

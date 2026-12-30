@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of more C functions that report values of units, players and games to players, as
@@ -67,17 +68,17 @@ func TestNetReports2(t *testing.T) {
 			}
 			ctest_nox_xxx_netReportObjHidden_4D8FD0(a1, u.ptr(0))
 		case 2:
-			ret = ctest_nox_xxx_netFxShield_0_4D9200(a1, u.addr(0))
+			ret = ctest_nox_xxx_netFxShield_0_4D9200(a1, (*server.Object)(intPtr(u.addr(0))))
 		case 3:
-			ret = ctest_nox_xxx_netSendUnMonitorCrea_4D92A0(a1, u.ptr(0))
+			ret = ctest_nox_xxx_netSendUnMonitorCrea_4D92A0(a1, (*nox_object_t)(u.ptr(0)))
 		case 4:
-			ret = ctest_nox_xxx_netReportStatsSpeed_4D9360(a1, u.ptr(0), c1, int32(r.Uint32()))
+			ret = ctest_nox_xxx_netReportStatsSpeed_4D9360(a1, (*nox_object_t)(u.ptr(0)), c1, int32(r.Uint32()))
 		case 5:
-			ret = ctest_nox_xxx_netSendJournalAdd_4D9440(a1, testJournal(t, r).ptr(0))
+			ret = ctest_nox_xxx_netSendJournalAdd_4D9440(a1, (*nox_playerInfo_journal)(testJournal(t, r).ptr(0)))
 		case 6:
 			ret = ctest_nox_xxx_netSendJournalRemove_4D94A0(a1, testJournal(t, r).ptr(0))
 		case 7:
-			ret = ctest_nox_xxx_netSendJournalUpdate_4D9500(a1, testJournal(t, r).addr(0))
+			ret = ctest_nox_xxx_netSendJournalUpdate_4D9500(a1, (*nox_playerInfo_journal)(intPtr(testJournal(t, r).addr(0))))
 		case 8:
 			ret = ctest_nox_xxx_netSendChapterEnd_4D9560(a1, c1, i1)
 		case 9:
@@ -87,13 +88,13 @@ func TestNetReports2(t *testing.T) {
 		case 11:
 			ret = ctest_nox_xxx_netReportSpellStat_4D9630(a1, int32(r.Uint32()), c1)
 		case 12:
-			ret = ctest_nox_xxx_netSendSecondaryWeapon_4D9670(a1, u.ptr(0), c1)
+			ret = ctest_nox_xxx_netSendSecondaryWeapon_4D9670(a1, (*nox_object_t)(u.ptr(0)), c1)
 		case 13:
-			ret = ctest_nox_xxx_netMsgLastQuiver_4D96B0(a1, u.ptr(0))
+			ret = ctest_nox_xxx_netMsgLastQuiver_4D96B0(a1, (*nox_object_t)(u.ptr(0)))
 		case 14:
 			ret = ctest_nox_xxx_netMsgInventoryLoaded_4D96E0(a1)
 		case 15:
-			ret = ctest_nox_xxx_netFriendAddRemove_4D97A0(a1, u.ptr(0), i1)
+			ret = ctest_nox_xxx_netFriendAddRemove_4D97A0(a1, (*nox_object_t)(u.ptr(0)), i1)
 		case 16:
 			ret = ctest_sub_4D97E0(a1)
 		case 17:
@@ -101,13 +102,13 @@ func TestNetReports2(t *testing.T) {
 		case 18:
 			ret = ctest_sub_4D9CF0(a1)
 		case 19:
-			ret = ctest_sub_4D9D20(a1, u.ptr(0))
+			ret = ctest_sub_4D9D20(a1, (*nox_object_t)(u.ptr(0)))
 		case 20:
-			ret = ctest_sub_4D9D60(a1, u.addr(0))
+			ret = ctest_sub_4D9D60(a1, (*server.Object)(intPtr(u.addr(0))))
 		case 21:
-			ret = ctest_sub_4D9DF0(a1, u.addr(0), c1)
+			ret = ctest_sub_4D9DF0(a1, (*server.Object)(intPtr(u.addr(0))), c1)
 		case 22:
-			ret = ctest_sub_4D9E30(a1, u.addr(0), c1)
+			ret = ctest_sub_4D9E30(a1, (*server.Object)(intPtr(u.addr(0))), c1)
 		case 23:
 			ret = ctest_nox_xxx_netGauntlet_4D9E70(a1)
 		default:

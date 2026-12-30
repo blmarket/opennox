@@ -66,7 +66,7 @@ func TestMapgenTilesCorners(t *testing.T) {
 		if r.IntN(3) == 0 {
 			a4 = 46 - a3 + int32(r.IntN(3)) - 1
 		}
-		res = append(res, ctest_sub_51D9C0(x, y, a3, a4, a5p), m.words(a5))
+		res = append(res, ctest_sub_51D9C0(x, y, a3, a4, (*tilePlacement)(intPtr(a5p))), m.words(a5))
 		// (Of the cells of the ends of the rows, of their pointers to the tiles as refs.)
 		refs := testMems{m.pool, a5}
 		for _, row := range rows {

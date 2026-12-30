@@ -10,7 +10,7 @@ func ctest_nox_xxx_pickupUse_4F34D0(a1 int32, a2 int32, a3 int32) int32 {
 	return nox_xxx_pickupUse_4F34D0(a1, a2, a3)
 }
 
-func ctest_nox_xxx_pickupTrap_4F3510(a1 int32, a2 int32, a3 int32) int32 {
+func ctest_nox_xxx_pickupTrap_4F3510(a1 int32, a2 *nox_object_t, a3 int32) int32 {
 	return nox_xxx_pickupTrap_4F3510(a1, a2, a3)
 }
 

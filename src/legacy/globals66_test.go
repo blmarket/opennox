@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions that check the teams of objects, delete the expired objects, clear
@@ -96,7 +97,7 @@ func TestTeamsExpiresActions(t *testing.T) {
 		var ret any
 		switch r.IntN(12) {
 		case 0:
-			ret = ctest_sub_4F7CE0(o.addr(0), int32([]int{0, 1, 2, 3, 0x101, int(r.Uint32())}[r.IntN(6)]))
+			ret = ctest_sub_4F7CE0((*server.Object)(intPtr(o.addr(0))), int32([]int{0, 1, 2, 3, 0x101, int(r.Uint32())}[r.IntN(6)]))
 		case 1:
 			var p unsafe.Pointer
 			if r.IntN(4) != 0 {

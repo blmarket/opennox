@@ -7,6 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	noxflags "github.com/opennox/opennox/v1/common/flags"
+	"github.com/opennox/opennox/v1/server"
 )
 
 // Unit tests of C functions of tables of the client (of 32 entries of ids), kinds of items and
@@ -52,7 +53,7 @@ func TestPlayersQuestsKinds(t *testing.T) {
 		case 3:
 			o := newObject(t)
 			o.set16(4, uint16(r.IntN(3)))
-			ret = ctest_sub_550480(o.addr(0))
+			ret = ctest_sub_550480((*server.Object)(intPtr(o.addr(0))))
 		case 4:
 			var p int32
 			if r.IntN(4) != 0 {
@@ -60,7 +61,7 @@ func TestPlayersQuestsKinds(t *testing.T) {
 				pi.set32(3680, []uint32{0, 8, r.Uint32()}[r.IntN(3)])
 				p = pi.addr(0)
 			}
-			ret = ctest_nox_xxx_playerCanTalkMB_57A160(p)
+			ret = ctest_nox_xxx_playerCanTalkMB_57A160((*server.Player)(intPtr(p)))
 		default:
 			// Players (of units, or not), of quests of random values.
 			s.Players.ResetAll()
@@ -85,7 +86,7 @@ func TestPlayersQuestsKinds(t *testing.T) {
 				infos = append(infos, pi)
 			}
 			if len(units) > 0 && r.IntN(2) == 0 {
-				ret = infos.ref(uint32(ctest_sub_4D6000(units[r.IntN(len(units))])))
+				ret = infos.ref(uint32(ctest_sub_4D6000((*nox_object_t)(units[r.IntN(len(units))]))))
 			} else if r.IntN(4) == 0 {
 				ret = ctest_sub_4D6000(nil)
 			} else {

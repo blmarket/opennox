@@ -1,6 +1,9 @@
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 // Functions that report the interesting units of players to players (as important messages), and
 // of the settings of the game that reset them, ported to Go. They keep their C names and
@@ -8,9 +11,9 @@ import "unsafe"
 
 func nox_xxx_netSendInterestingId_4D7BE0(a1 int32) int32 {
 	p := intPtr(a1)
-	b := pkt([]byte{0xD2}, unitCode(p), AsObjectP(p).TypeInd, uint8(2), uint8(2))
+	b := pkt([]byte{0xD2}, unitCode((*nox_object_t)(p)), AsObjectP(p).TypeInd, uint8(2), uint8(2))
 	for u := nox_xxx_getFirstPlayerUnit_4DA7C0(); u != nil; u = nox_xxx_getNextPlayerUnit_4DA7F0(u) {
-		netSend(unitPlayer(unsafe.Pointer(u)), b, 1, false)
+		netSend(unitPlayer((*server.Object)(unsafe.Pointer(u))), b, 1, false)
 	}
 	return 0
 }

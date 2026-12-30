@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"fmt"
+	"image"
 	"testing"
 	"unsafe"
 
@@ -16,8 +17,8 @@ import (
 	"github.com/opennox/opennox/v1/client"
 	"github.com/opennox/opennox/v1/client/noxrender"
 	"github.com/opennox/opennox/v1/common/memmap"
-	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/internal/alloc"
+	"github.com/opennox/opennox/v1/internal/gamenet"
 	"github.com/opennox/opennox/v1/server"
 )
 
@@ -84,8 +85,8 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		defer freeWin()
 		stU32(win, 0, 4311)
 		*(*uint32)(v1197308.ptr(0)) = 99
-		r0 := ctest_nox_xxx_guiKick_48D0A0(0, 1234, (*int32)(win), 0)
-		r1 := ctest_nox_xxx_guiKick_48D0A0(0, 16391, (*int32)(win), 0)
+		r0 := ctest_nox_xxx_guiKick_48D0A0(0, 1234, (*nox_window)(win), 0)
+		r1 := ctest_nox_xxx_guiKick_48D0A0(0, 16391, (*nox_window)(win), 0)
 		logf("guiKick r0=%d r1=%d sounds=%d", r0, r1, len(sounds.evs))
 	}
 
@@ -112,7 +113,7 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		for i, c := range cases {
 			rectBuf[0], rectBuf[1], rectBuf[2], rectBuf[3] = c[0], c[1], c[2], c[3]
 			flagBuf[0] = 1
-			res := ctest_sub_48E000(unsafe.Pointer(&rectBuf[0]), &flagBuf[0])
+			res := ctest_sub_48E000((*int4)(unsafe.Pointer(&rectBuf[0])), &flagBuf[0])
 			logf("48E000_%d res=%v rect=(%d,%d,%d,%d) flag=%d", i, res, rectBuf[0], rectBuf[1], rectBuf[2], rectBuf[3], flagBuf[0])
 		}
 	}
@@ -138,9 +139,9 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		*memmap.PtrUint32(0x5D4594, 1197368) = uint32(uintptr(b0))
 		// Using C struct layout: test empty list first (head = 0)
 		*memmap.PtrUint32(0x5D4594, 1197368) = 0
-		okEmpty := ctest_sub_48E5C0(b1, 200, 200)
-		okOut := ctest_sub_48E5C0(b1, -50, 200)
-		r240Head := ctest_sub_48E240(0, b0)
+		okEmpty := ctest_sub_48E5C0((*nox_chat_bubble_t)(b1), 200, 200)
+		okOut := ctest_sub_48E5C0((*nox_chat_bubble_t)(b1), -50, 200)
+		r240Head := ctest_sub_48E240(0, (*nox_chat_bubble_t)(b0))
 		logf("48E5C0 empty=%d out=%d 48E240_empty=%d", okEmpty, okOut, r240Head)
 	}
 
@@ -169,7 +170,7 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		pkt[4] = byte(400 >> 8)
 		pkt[5] = 0x20
 		pkt[6] = 5
-		n1 := ctest_nox_xxx_netCliProcUpdateStream_494A60(&pkt[0], 31, &outPos[0])
+		n1 := ctest_nox_xxx_netCliProcUpdateStream_494A60(&pkt[0], 31, (*image.Point)(unsafe.Pointer(&outPos[0])))
 		if outPos[0] != 300 || outPos[1] != 400 {
 			t.Fatalf("absolute stream position %v", outPos)
 		}
@@ -179,14 +180,14 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		pkt[5] = 0xA0
 		pkt[6] = 7
 		pkt[7] = 3
-		n2 := ctest_nox_xxx_netCliProcUpdateStream_494A60(&pkt[0], 31, &outPos[0])
+		n2 := ctest_nox_xxx_netCliProcUpdateStream_494A60(&pkt[0], 31, (*image.Point)(unsafe.Pointer(&outPos[0])))
 		logf("494A60_b n=%d pos=(%d,%d)", n2, outPos[0], outPos[1])
 
 		// UpdateStream2: [0,0,0] -> -3
 		pos2, freePos2 := alloc.Make([]int32{}, 2)
 		defer freePos2()
 		pkt[0], pkt[1], pkt[2] = 0, 0, 0
-		rEnd := ctest_nox_xxx_netCliUpdateStream2_494C30(&pkt[0], 31, &pos2[0])
+		rEnd := ctest_nox_xxx_netCliUpdateStream2_494C30(&pkt[0], 31, (*image.Point)(unsafe.Pointer(&pos2[0])))
 		logf("494C30_end=%d", rEnd)
 
 		// UpdateStream2: out-of-bounds x < 0
@@ -194,7 +195,7 @@ func TestSmallLegacyFiles292(t *testing.T) {
 		pkt[0] = 1
 		pkt[1] = 0xF6 // -10 as int8
 		pkt[2] = 0
-		rOob := ctest_nox_xxx_netCliUpdateStream2_494C30(&pkt[0], 31, &pos2[0])
+		rOob := ctest_nox_xxx_netCliUpdateStream2_494C30(&pkt[0], 31, (*image.Point)(unsafe.Pointer(&pos2[0])))
 		if pos2[0] != -8 || pos2[1] != 100 {
 			t.Fatalf("relative stream position %v", pos2)
 		}

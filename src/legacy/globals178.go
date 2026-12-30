@@ -56,7 +56,7 @@ func sub_455D80(a1 uint8, a2 int8) {
 	// child 8810 + a1 of the window of the flags, if any) by the state and the flag 0x20 of the
 	// window (of the flag of the team): at home, carried or away (and none for other states).
 	*memmap.PtrUint8(0x5D4594, 1045611+uintptr(a1)) = uint8(a2)
-	win := nox_xxx_wndGetChildByID_46B0C0(winAt(dword_5d4594_1045604), int(a1)+8810)
+	win := nox_xxx_wndGetChildByID_46B0C0(winAt((*nox_window)(intPtr(int32(dword_5d4594_1045604)))), int(a1)+8810)
 	if win == nil {
 		return
 	}
@@ -141,7 +141,7 @@ func sub_455C30() int32 {
 		if v1 > 8826 {
 			break
 		}
-		result = winAt(dword_5d4594_1045604)
+		result = winAt((*nox_window)(intPtr(int32(dword_5d4594_1045604))))
 	}
 	sub_455A00(0)
 	*memmap.PtrUint32(0x5D4594, 1045632) = uint32(uintptr(unsafe.Pointer(nox_xxx_gLoadImg_42F970(internCStr("FlagTeamBorder")))))

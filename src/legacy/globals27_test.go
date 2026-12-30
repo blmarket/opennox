@@ -115,11 +115,11 @@ func TestVotes(t *testing.T) {
 			if len(votes) > 0 && r.IntN(5) != 0 {
 				v = votes[r.IntN(len(votes))].ptr(0)
 			}
-			ctest_sub_5067B0(v)
+			ctest_sub_5067B0((*nox_vote_t)(v))
 		case 1:
 			ret = uint32(uintptr(ctest_sub_506A20(kind, unit())))
 		case 2:
-			ret = uint32(ctest_sub_506740(unsafe.Pointer(uintptr(unit()))))
+			ret = uint32(ctest_sub_506740((*nox_object_t)(unsafe.Pointer(uintptr(unit())))))
 		case 3:
 			ctest_sub_506DE0(unit())
 		case 4:

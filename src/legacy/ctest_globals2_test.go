@@ -2,7 +2,10 @@
 
 package legacy
 
-import "unsafe"
+import (
+	"github.com/opennox/opennox/v1/server"
+	"unsafe"
+)
 
 var _ unsafe.Pointer
 
@@ -154,8 +157,8 @@ func ctest_sub_430B50(a1 int32, a2 int32, a3 int32, a4 int32) int32 {
 	return sub_430B50(a1, a2, a3, a4)
 }
 
-func ctest_nox_client_addScreenParticle_431680(a1 unsafe.Pointer) {
-	nox_client_addScreenParticle_431680((*nox_screenParticle)(a1))
+func ctest_nox_client_addScreenParticle_431680(a1 *nox_screenParticle) {
+	nox_client_addScreenParticle_431680(a1)
 }
 
 func ctest_nox_xxx_clientIsObserver_4372E0() int32 {
@@ -170,11 +173,11 @@ func ctest_sub_43B340() int32 {
 	return sub_43B340()
 }
 
-func ctest_sub_4316C0(a1 unsafe.Pointer) {
-	sub_4316C0((*nox_screenParticle)(a1))
+func ctest_sub_4316C0(a1 *nox_screenParticle) {
+	sub_4316C0(a1)
 }
 
-func ctest_sub_42A0F0(a1 int32) int32 {
+func ctest_sub_42A0F0(a1 *server.Wall) int32 {
 	return sub_42A0F0(a1)
 }
 

@@ -61,14 +61,14 @@ func TestSmallLegacyFiles314(t *testing.T) {
 		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
 
 		ctest314_setShopState(200, 75, 0, 0, uint32(uintptr(unsafe.Pointer(&sliderBuf[0]))))
-		add32(uint32(ctest_478480(0, 0, wPtr, 0)))
-		add32(uint32(ctest_478480(0, 16393, wPtr, 40)))
+		add32(uint32(ctest_478480(0, 0, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_478480(0, 16393, (*nox_window)(unsafe.Pointer(wPtr)), 40)))
 		_, v036, _, _, _ := ctest314_getShopState()
 		add32(v036)
 
 		for _, id := range []uint32{3801, 3802, 3803, 3804, 3808, 3808, 3809, 3809, 999} {
 			winBuf[0] = id
-			add32(uint32(ctest_478480(0, 16391, wPtr, 0)))
+			add32(uint32(ctest_478480(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 			_, v036, _, _, _ = ctest314_getShopState()
 			add32(v036)
 		}
@@ -97,8 +97,8 @@ func TestSmallLegacyFiles314(t *testing.T) {
 		defer freeWin()
 		winBuf[0] = 999
 		wPtr := (*int32)(unsafe.Pointer(&winBuf[0]))
-		add32(uint32(ctest_479B00(0, 0, wPtr, 0)))
-		add32(uint32(ctest_479B00(0, 16391, wPtr, 0)))
+		add32(uint32(ctest_479B00(0, 0, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
+		add32(uint32(ctest_479B00(0, 16391, (*nox_window)(unsafe.Pointer(wPtr)), 0)))
 	}
 
 	// 4. nox_xxx_edgeDraw_480EF0

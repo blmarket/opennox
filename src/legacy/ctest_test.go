@@ -56,8 +56,8 @@ func ctestSub4113A0(a *[2]int32, a2 int32) int {
 	return int(sub_4113A0(&a[0], a2))
 }
 
-func ctestModifNext(p unsafe.Pointer) unsafe.Pointer {
-	return unsafe.Pointer(nox_xxx_modifNext_4133C0((*obj_412ae0_t)(p)))
+func ctestModifNext(p *obj_412ae0_t) unsafe.Pointer {
+	return unsafe.Pointer(nox_xxx_modifNext_4133C0(p))
 }
 
 // ctestMemfile calls a thing section reader on data, and returns its result and the
