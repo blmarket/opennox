@@ -38,9 +38,7 @@ loop:
 			return fmt.Errorf("unsupported player animation: %q", attr)
 		}
 		panim := &dd.Anim[aind]
-		if err := nox_xxx_loadVectorAnimated_44B8B0(&panim.Base, f); err != nil {
-			return err
-		}
+		nox_xxx_loadVectorAnimated_44B8B0(&panim.Base, f)
 		for {
 			tok = f.ReadU32()
 			if tok == 0x454E4420 { // "END "
@@ -55,21 +53,15 @@ loop:
 			if attr == "NAKED" {
 				p, _ := alloc.New(client.PlayerEquipAnimation{})
 				panim.Naked = p
-				if err := parsePlayerEquipAnim(p, int(panim.Base.Cnt40), f); err != nil {
-					return err
-				}
+				parsePlayerEquipAnim(p, int(panim.Base.Cnt40), f)
 			} else if ind := slices.Index(server.PlayerArmorNames[:], attr); ind >= 0 {
 				p, _ := alloc.New(client.PlayerEquipAnimation{})
 				panim.Armor[ind] = p
-				if err := parsePlayerEquipAnim(p, int(panim.Base.Cnt40), f); err != nil {
-					return err
-				}
+				parsePlayerEquipAnim(p, int(panim.Base.Cnt40), f)
 			} else if ind = slices.Index(server.PlayerWeaponNames[:], attr); ind >= 0 {
 				p, _ := alloc.New(client.PlayerEquipAnimation{})
 				panim.Weapon[ind] = p
-				if err := parsePlayerEquipAnim(p, int(panim.Base.Cnt40), f); err != nil {
-					return err
-				}
+				parsePlayerEquipAnim(p, int(panim.Base.Cnt40), f)
 			} else {
 				return fmt.Errorf("unsupported player animation: %q", attr)
 			}
@@ -77,7 +69,7 @@ loop:
 	}
 }
 
-func parsePlayerEquipAnim(ani *client.PlayerEquipAnimation, cnt int, f *binfile.MemFile) error {
+func parsePlayerEquipAnim(ani *client.PlayerEquipAnimation, cnt int, f *binfile.MemFile) {
 	ani.Size = uint32(unsafe.Sizeof(client.PlayerEquipAnimation{}))
 	for i := 0; i < 8; i++ {
 		k := i
@@ -99,7 +91,6 @@ func parsePlayerEquipAnim(ani *client.PlayerEquipAnimation, cnt int, f *binfile.
 			arr[j] = noxClient.r.Bag.ImageRef(ind, typ, name2).C()
 		}
 	}
-	return nil
 }
 
 func (c *Client) DrawPlayer(vp *noxrender.Viewport, dr *client.Drawable) int {

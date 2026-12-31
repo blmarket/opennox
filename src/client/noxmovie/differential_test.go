@@ -25,14 +25,11 @@ import (
 	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
-func TestMain(m *testing.M) {
+func init() {
 	if os.Getenv("ALSOFT_DRIVERS") == "" {
 		_ = os.Setenv("ALSOFT_DRIVERS", "null")
 	}
 	handles.Init()
-	code := m.Run()
-	handles.Release()
-	os.Exit(code)
 }
 
 type bytesReadSeekCloser struct {

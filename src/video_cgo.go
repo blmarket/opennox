@@ -205,15 +205,11 @@ func videoInitStub() {
 }
 
 func drawInitAll(sz image.Point, flags int) error {
-	if err := nox_client_drawXxx_444AC0(sz.X, sz.Y, flags); err != nil {
-		return err
-	}
+	nox_client_drawXxx_444AC0(sz.X, sz.Y, flags)
 	sub_47D200()
 	nox_video_initPixbuffer_486090(sz)
 	sub_49F610(sz)
-	if res := sub_4338D0(); res == 0 {
-		return errors.New("sub_4338D0 failed")
-	}
+	sub_4338D0()
 	if err := nox_video_setBackBufferCopyFunc_4AD100(); err != nil {
 		return err
 	}
@@ -261,9 +257,7 @@ func recreateBuffersAndTarget(sz image.Point) error {
 		return err
 	}
 	videoLog.Println("recreate render target: ok")
-	if err := noxClient.nox_video_initFloorBuffer_430BA0(sz); err != nil {
-		return err
-	}
+	noxClient.nox_video_initFloorBuffer_430BA0(sz)
 	return nil
 }
 
@@ -350,10 +344,9 @@ func nox_xxx_loadDefColor_4A94A0() {
 	*memmap.PtrPtr(0x85B3FC, 196) = memmap.PtrOff(0x852978, 0)
 }
 
-func (c *Client) nox_video_initFloorBuffer_430BA0(sz image.Point) error {
+func (c *Client) nox_video_initFloorBuffer_430BA0(sz image.Point) {
 	nox_xxx___cfltcvt_init_430CC0()
 	c.nox_xxx_tileInitBuf_430DB0(sz.X, sz.Y)
-	return nil
 }
 
 func nox_xxx___cfltcvt_init_430CC0() {
@@ -476,14 +469,7 @@ func (c *Client) nox_draw_setCutSize(perc int, a2 int) {
 	nox_video_cutSize = perc
 
 	vp.Screen.Min.X = int(uint32((bsz.X-perc*bsz.X/100)/2) & 0xFFFFFFFC)
-	if vp.Screen.Min.X < 0 {
-		vp.Screen.Min.X = 0
-	}
-
 	vp.Screen.Min.Y = (bsz.Y - perc*bsz.Y/100) / 2
-	if vp.Screen.Min.Y < 0 {
-		vp.Screen.Min.Y = 0
-	}
 
 	vp.Screen.Max.X = int(uint32(bsz.X-vp.Screen.Min.X+2) & 0xFFFFFFFC)
 	if vp.Screen.Max.X >= bsz.X {
@@ -491,9 +477,6 @@ func (c *Client) nox_draw_setCutSize(perc int, a2 int) {
 	}
 
 	vp.Screen.Max.Y = bsz.Y - vp.Screen.Min.Y - 1
-	if vp.Screen.Max.Y >= bsz.Y {
-		vp.Screen.Max.Y = bsz.Y - 1
-	}
 
 	vp.Size.X = vp.Screen.Dx() + 1
 	vp.Size.Y = vp.Screen.Dy() + 1
@@ -501,14 +484,7 @@ func (c *Client) nox_draw_setCutSize(perc int, a2 int) {
 	c.GUI.ValYYY = 1
 }
 
-func nox_client_drawXxx_444AC0(w, h int, flags int) error {
-	//int v5;             // eax
-	//bool v6;            // zf
-	//unsigned char v7 = 0; // al
-	//int v8;             // esi
-	//int v9;             // eax
-	//int v10;            // eax
-
+func nox_client_drawXxx_444AC0(w, h int, flags int) {
 	*memmap.PtrUint32(0x5D4594, 823780) = 1
 
 	nox_video_renderTargetFlags = flags
@@ -519,10 +495,7 @@ func nox_client_drawXxx_444AC0(w, h int, flags int) error {
 	if v7&4 != 0 {
 		panic("unreachable")
 	}
-	if err := noxClient.resetRenderer(image.Point{X: v8, Y: h}, true); err != nil {
-		return err
-	}
-	return nil
+	_ = noxClient.resetRenderer(image.Point{X: v8, Y: h}, true)
 }
 
 func sub_48B680(a1 int) {

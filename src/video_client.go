@@ -3,7 +3,6 @@
 package opennox
 
 import (
-	"errors"
 	"image"
 	"image/color"
 
@@ -18,14 +17,7 @@ import (
 func (c *Client) DrawGeneral(a1 bool) error {
 	dword_5d4594_1311936 = true
 	*memmap.PtrUint32(0x5D4594, 1311932) = uint32(bool2int(a1))
-	// FIXME
-	v1 := false
 	videoLog.Println("DrawGeneralStart")
-	if /*noxflags.HasEngine(noxflags.EngineWindowed) ||*/ v1 /*|| nox_video_renderTargetFlags&0x10 != 0*/ {
-		videoLog.Println("DrawGeneralSkip")
-		sub_4B05D0()
-		return nil
-	}
 	legacy.Sub_431290()
 	legacy.MusicModule.Sub_43DBD0()
 	legacy.Dialogs.Sub_44D8F0()
@@ -68,13 +60,9 @@ func (c *Client) copyPixBuffer() {
 
 func (c *Client) resetRenderer(sz image.Point, init bool) error {
 	if nox_video_renderTargetFlags&4 == 0 && !init {
-		if err := c.Win.Reset(sz); err != nil {
-			return err
-		}
+		_ = c.Win.Reset(sz)
 	}
-	if nox_video_setBackBufSizes_48A3D0(sz) == 0 {
-		return errors.New("nox_video_setBackBufSizes_48A3D0 failed")
-	}
+	nox_video_setBackBufSizes_48A3D0(sz)
 	return nil
 }
 

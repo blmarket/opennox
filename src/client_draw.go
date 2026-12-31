@@ -86,12 +86,14 @@ func (c *Client) sub4745F0(vp *noxrender.Viewport) {
 	c.DrawableList2 = c.DrawableList2[:0]
 }
 
+var clientKeyBindingsCheckActive = (*Client).keyBindingsCheckActive
+
 func (c *Client) nox_xxx_client_435F80_draw() bool {
 	mpos := c.Inp.GetMousePos()
 	if nox_xxx_serverIsClosing446180() {
 		sub_446190()
 	}
-	if c.keyBindingsCheckActive() == 0 && !noxflags.HasGame(noxflags.GameFlag4) {
+	if clientKeyBindingsCheckActive(c) == 0 && !noxflags.HasGame(noxflags.GameFlag4) {
 		nox_xxx_setContinueMenuOrHost_43DDD0(0)
 		return false
 	}
@@ -209,6 +211,8 @@ func (c *Client) nox_xxx_clientDrawAll_436100_draw() {
 	}
 }
 
+var clientGet57AF20 = legacy.Nox_xxx_get_57AF20
+
 func (c *Client) sub_468F80(vp *noxrender.Viewport) {
 	// TODO: values here are similar to lightGridW and lightGridH
 	c.tiles.noxTilesGpx = (2*common.GridStep)*((int(vp.World.Min.X)+11)/(2*common.GridStep)-1) - 11
@@ -225,7 +229,7 @@ func (c *Client) sub_468F80(vp *noxrender.Viewport) {
 		}
 	} else {
 		cl := c.r.Data().GetLightColor()
-		if legacy.Nox_xxx_get_57AF20() != 0 {
+		if clientGet57AF20() != 0 {
 			cl = noxrender.RGB{R: 50, G: 50, B: 50}
 		}
 		for i := 0; i < lightGridW; i++ {
@@ -481,20 +485,14 @@ func (c *Client) nox_xxx_drawAllMB_475810_draw_E(vp *noxrender.Viewport) {
 	}
 LOOP:
 	for len(objects) > 0 || len(walls) > 0 {
-		if sy >= wy {
+		if len(walls) != 0 && (len(objects) == 0 || sy >= wy) {
+			legacy.Nox_xxx_drawWalls_473C10(vp, walls[0])
+			walls = walls[1:]
 			if len(walls) != 0 {
-				legacy.Nox_xxx_drawWalls_473C10(vp, walls[0])
-				walls = walls[1:]
-				if len(walls) != 0 {
-					wy = legacy.Sub_476080(walls[0])
-					continue
-				}
+				wy = legacy.Sub_476080(walls[0])
+				continue
 			}
 			wy = math.MaxInt32
-			continue
-		}
-		if len(objects) == 0 {
-			sy = math.MaxInt32
 			continue
 		}
 		dr := objects[0]
@@ -664,7 +662,7 @@ func (c *Client) nox_xxx_cliLight16_469140(dr *client.Drawable) {
 	if !(c.drawableUpdateLight(dr) || dr.Class()&0x80000 != 0 && dr.Flags()&0x1000000 != 0 && dr.LightIntensityRad > 0 && dr.Flags()&0x4 != 0) {
 		return
 	}
-	if !(legacy.Nox_xxx_get_57AF20() == 0 || dr == c.ClientPlayerUnit() || dr.DrawFuncPtr == legacy.Get_nox_thing_glow_orb_draw()) {
+	if !(clientGet57AF20() == 0 || dr == c.ClientPlayerUnit() || dr.DrawFuncPtr == legacy.Get_nox_thing_glow_orb_draw()) {
 		return
 	}
 	intens := int(dr.LightIntensityU16)
@@ -924,9 +922,6 @@ func (c *Client) sub_4C52E0(points []image.Point) {
 				dir = -1
 			}
 		}
-		if y1 >= y2 {
-			continue
-		}
 		val := 0
 		dy := y2 - y1
 		var dx int
@@ -966,9 +961,6 @@ func (c *Client) Sub4C42A0(a1, a2 image.Point, a3 *int, a4 *int) int32 {
 			v7 = float64(v54)
 		}
 		v43 := float32(v7)
-		if v4 < 0 {
-			return 0
-		}
 		if v4 >= nox_win_height {
 			v4 = nox_win_height - 1
 		}
@@ -1110,8 +1102,6 @@ func (c *Client) Sub4C42A0(a1, a2 image.Point, a3 *int, a4 *int) int32 {
 				v29--
 				if v29 == 0 {
 					return 0
-				} else if v29 < 0 {
-					break
 				}
 			}
 		}
@@ -1380,9 +1370,6 @@ func (c *Client) sub_4697C0(a1, a2 []int, a3 image.Point, a4 int, pcl noxrender.
 	v23 := a4
 	if max := int(memmap.Int32(0x587000, 142308)); v23 > max {
 		v23 = max
-	}
-	if v0 >= v7 {
-		return
 	}
 	v21 := (a4 >> 16) * (a4 >> 16)
 	v8 := common.GridStep*v0 - a3.Y

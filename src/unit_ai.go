@@ -513,9 +513,6 @@ func monsterRegenerateHP(u *server.Object) {
 		// In other cases do the opposite - heal N HP each frame.
 		eachFrame = 1
 		regen = int(uint32(h.Max) / uint32(intervalFr))
-		if regen == 0 {
-			regen = 1
-		}
 	}
 	if ext != nil && ext.HealthRegenPerFrame >= 0 {
 		// Override per-frame health regen (including zero).

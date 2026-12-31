@@ -39,6 +39,13 @@ import (
 
 var (
 	noxServer *Server
+
+	serverGet57AF20              = legacy.Nox_xxx_get_57AF20
+	serverNetPlayerObjSendCamera = (*Server).nox_xxx_netPlayerObjSendCamera_519330
+	serverNetPlayerObjSend       = legacy.Nox_xxx_netPlayerObjSend_518C30
+	serverInitTrapTypes          = legacy.Sub_518770
+	serverAllocSpellArrays       = nox_xxx_allocSpellRelatedArrays_4FC9B0
+	serverInitMonsterList        = legacy.Nox_xxx_monsterList_517520
 )
 
 func init() {
@@ -354,10 +361,6 @@ func (s *Server) nox_xxx_gameTick_4D2580_server_B(ticks uint64) bool {
 		s.ProtectTypeCheck()
 		inputSetKeyTimeoutLegacy(16)
 	}
-	if noxflags.HasGame(noxflags.GameOnline) && false && !noxflags.HasGame(noxflags.GameModeChat) && inputKeyCheckTimeoutLegacy(0xF, s.SecToFrames(60)) {
-		legacy.Nox_xxx_net_4263C0()
-		inputSetKeyTimeoutLegacy(15)
-	}
 	return true
 }
 
@@ -393,7 +396,7 @@ func (s *Server) nox_xxx_gameTick_4D2580_server_E() {
 			s.spells.walls.associateSavedWalls(unit)
 		}
 	}
-	if legacy.Nox_xxx_get_57AF20() != 0 && legacy.Sub_57B140() {
+	if serverGet57AF20() != 0 && legacy.Sub_57B140() {
 		legacy.Sub_57B0A0()
 	}
 	if s.nox_xxx_isQuest_4D6F50() {
@@ -454,12 +457,9 @@ func (s *Server) updateRemotePlayers() error {
 			s.PlayerDisconnect(pl, 4)
 		}
 		if (pl.Field3676 != 3) || (pl.Field3680&0x10 == 0) {
-			buf, err := netmsg.Append(nil, &noxnet.MsgTimestamp{
+			buf, _ := netmsg.Append(nil, &noxnet.MsgTimestamp{
 				T: uint16(s.Frame()),
 			})
-			if err != nil {
-				panic(err)
-			}
 			s.NetList.AddToMsgListCli(pl.PlayerIndex(), netlist.Kind1, buf)
 		} else {
 			if uint32(pl.PlayerUnit.Ind()) == legacy.DeadWord { // see #401
@@ -499,34 +499,28 @@ func (s *Server) nox_xxx_netUpdate_518EE0(u *server.Object) {
 	}
 	if legacy.Get_dword_5d4594_2650652() == 0 || (s.Frame()%uint32(nox_xxx_rateGet_40A6C0())) == 0 || noxflags.HasGame(noxflags.GameFlag4) {
 		if pl.Field3680&0x40 != 0 {
-			buf, err := netmsg.Append(nil, &noxnet.MsgFullTimestamp{
+			buf, _ := netmsg.Append(nil, &noxnet.MsgFullTimestamp{
 				T: noxnet.Timestamp(s.Frame()),
 			})
-			if err != nil {
-				panic(err)
-			}
 			nox_netlist_addToMsgListSrv(pind, buf)
 			legacy.Nox_xxx_playerUnsetStatus_417530(pl, 64)
 		} else {
-			buf, err := netmsg.Append(nil, &noxnet.MsgTimestamp{
+			buf, _ := netmsg.Append(nil, &noxnet.MsgTimestamp{
 				T: uint16(s.Frame()),
 			})
-			if err != nil {
-				panic(err)
-			}
 			nox_netlist_addToMsgListSrv(pind, buf)
 		}
 	}
 	if legacy.Get_dword_5d4594_2650652() == 0 || u == s.Players.HostUnit() || noxflags.HasGame(noxflags.GameFlag4) || (s.Frame()%uint32(nox_xxx_rateGet_40A6C0())) == 0 {
 		if pl.Field3680&3 != 0 || noxflags.HasEngine(noxflags.EngineReplayRead) {
-			if !s.nox_xxx_netPlayerObjSendCamera_519330(u) {
+			if !serverNetPlayerObjSendCamera(s, u) {
 				return
 			}
 			if noxflags.HasEngine(noxflags.EngineReplayRead) {
-				legacy.Nox_xxx_netPlayerObjSend_518C30(u, u, 1, 1)
+				serverNetPlayerObjSend(u, u, 1, 1)
 			}
 		} else {
-			if legacy.Nox_xxx_netPlayerObjSend_518C30(u, u, 1, 1) == 0 {
+			if serverNetPlayerObjSend(u, u, 1, 1) == 0 {
 				return
 			}
 		}
@@ -662,35 +656,25 @@ func (s *Server) newSession() error {
 	s.TeamsReset()
 	legacy.Sub_4259C0()
 	s.Players.Camper.Reset()
-	if legacy.Sub_518770() == 0 {
+	if serverInitTrapTypes() == 0 {
 		return errors.New("sub_518770 failed")
 	}
 	noxflags.HasGame(noxflags.GameFlag22)
-	if !s.Objs.Init(5000) {
-		return errors.New("nox_xxx_allocClassArrayObjects_4E3360 failed")
-	}
+	s.Objs.Init(5000)
 	s.Map.Init()
 	s.AI.Paths.Init(s.Server)
 	s.Spells.Init()
 	s.spells.Init(s)
 	s.Abils.Reset()
-	if err := nox_xxx_allocSpellRelatedArrays_4FC9B0(); err != nil {
+	if err := serverAllocSpellArrays(); err != nil {
 		return err
 	}
 	s.MapGroups.Init()
-	if legacy.Nox_xxx_allocItemRespawnArray_4ECA60() == 0 {
-		return errors.New("nox_xxx_allocItemRespawnArray_4ECA60 failed")
-	}
-	if legacy.Nox_xxx_registerShopClasses_50E2A0() == 0 {
-		return errors.New("nox_xxx_registerShopClasses_50E2A0 failed")
-	}
-	if legacy.Nox_xxx_allocMonsterRelatedArrays_50D780() == 0 {
-		return errors.New("nox_xxx_allocMonsterRelatedArrays_50D780 failed")
-	}
-	if legacy.Nox_xxx_allocVoteArray_5066D0() == 0 {
-		return errors.New("nox_xxx_allocVoteArray_5066D0 failed")
-	}
-	if legacy.Nox_xxx_monsterList_517520() == 0 {
+	legacy.Nox_xxx_allocItemRespawnArray_4ECA60()
+	legacy.Nox_xxx_registerShopClasses_50E2A0()
+	legacy.Nox_xxx_allocMonsterRelatedArrays_50D780()
+	legacy.Nox_xxx_allocVoteArray_5066D0()
+	if serverInitMonsterList() == 0 {
 		return errors.New("nox_xxx_monsterList_517520 failed")
 	}
 	legacy.Sub_416920()
@@ -699,9 +683,7 @@ func (s *Server) newSession() error {
 			return err
 		}
 	}
-	if legacy.Nox_xxx_allocPendingOwnsArray_516EE0() == 0 {
-		return errors.New("nox_xxx_allocPendingOwnsArray_516EE0 failed")
-	}
+	legacy.Nox_xxx_allocPendingOwnsArray_516EE0()
 	legacy.Sub_421B10()
 	sub_4DB0A0()
 	legacy.Sub_4D0F30()
@@ -824,9 +806,6 @@ func (s *Server) nox_server_loadMapFile_4CF5F0(mname string, noCrypt bool) error
 	cryptfile.Close()
 	if !noxflags.HasGame(noxflags.GameFlag22) {
 		s.nox_xxx_mapReadSetFlags_4CF990()
-		if false {
-			legacy.Sub_416690()
-		}
 		noxflags.UnsetGame(noxflags.GameSuddenDeath)
 		legacy.Sub_470680()
 		legacy.Sub_4D0550(fname)

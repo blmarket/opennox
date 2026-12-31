@@ -106,7 +106,10 @@ var _ = [1]struct{}{}[52-unsafe.Sizeof(noxrender.Viewport{})]
 var _ = [1]struct{}{}[4-unsafe.Sizeof(int(0))]
 
 func detectBestVideoSettings() {
-	const cfg = 450
+	applyBestVideoSettings(450)
+}
+
+func applyBestVideoSettings(cfg int) {
 	cut := 0
 	*memmap.PtrUint32(0x587000, 80808) = 1
 	*memmap.PtrUint32(0x587000, 80816) = 1
@@ -873,16 +876,10 @@ func (r *NoxRender) circleSegClip(p1, p2 *image.Point) bool {
 	}
 	if v16 != 0 {
 		if v16&8 != 0 {
-			if v9 == v8 {
-				return false
-			}
 			v11 := (ys - v8) * (v7 - v6) / (v9 - v8)
 			v8 = ys
 			v6 += v11
 		} else if v16&4 != 0 {
-			if v9 == v8 {
-				return false
-			}
 			v12 := (ye - v8) * (v7 - v6) / (v9 - v8)
 			v8 = ye
 			v6 += v12

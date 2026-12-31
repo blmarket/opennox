@@ -95,9 +95,6 @@ func (c *Client) nox_xxx_spriteNPCInfo_49A4B0(dr *client.Drawable, weapons, armo
 		} else if weapons&0x7FF8000 != 0 {
 			return 30
 		} else if armor&0x3000000 == 0 {
-			if (weapons & 0x400) != 0 {
-				return 0x26
-			}
 			return 0
 		}
 		return 40

@@ -34,9 +34,22 @@ var (
 	initialStateSwitch      = false
 	mainloopStopError       bool
 	mainloopNoSkip          bool
-	useFrameLimit           = true
-	mainloopHook            func()
+	useFrameLimit             = true
+	mainloopHook              func()
+	mainloopConnectOrHostFunc = mainloopConnectOrHost
+	mainloopResetFunc         = mainloopReset
+	mainloopCleanupFunc       = cleanup
+	mainloopCmainFunc         func(*Client)
+	mainloopRecursiveFunc     func(*Client, bool)
+	connectDialTimeout        = 10 * time.Second
+	mapValidateFunc           = legacy.Nox_xxx_mapValidateMB_4CF470
+	getSelectedServerEntry    = legacy.Get_dword_5d4594_814624
 )
+
+func init() {
+	mainloopCmainFunc = (*Client).cmainLoop
+	mainloopRecursiveFunc = (*Client).mainloop_43E290
+}
 
 func nox_xxx_setContinueMenuOrHost_43DDD0(v int) {
 	if debugMainloop {
@@ -150,32 +163,32 @@ mainloop:
 	MAINLOOP_EXIT:
 		if !exitPath {
 			if !continueMenuOrHost || mainloopStopError {
-				cleanup()
+				mainloopCleanupFunc()
 				nox_exit(0)
 			}
 			// repeat
-			again, err := mainloopConnectOrHost()
+			again, err := mainloopConnectOrHostFunc()
 			if err != nil {
 				log.Println(err)
 				if again {
-					c.cmainLoop()
+					mainloopCmainFunc(c)
 				}
 				continue mainloop
 			}
 			if again {
-				c.mainloop_43E290(true)
+				mainloopRecursiveFunc(c, true)
 			}
 			continue mainloop
 		}
 		if debugMainloop {
 			log.Println("MAINLOOP_EXIT")
 		}
-		if err := mainloopReset(); err != nil {
+		if err := mainloopResetFunc(); err != nil {
 			log.Println("mainloopReset:", err)
 			continue mainloop
 		}
 		// repeat
-		c.cmainLoop()
+		mainloopCmainFunc(c)
 		continue mainloop
 	}
 }
@@ -241,9 +254,7 @@ func mainloopConnectOrHost() (again bool, _ error) {
 			return false, err
 		}
 	}
-	if !nox_xxx_clientResetSpriteAndGui_4357D0(mainloopNoSkip) {
-		return false, nil
-	}
+	nox_xxx_clientResetSpriteAndGui_4357D0(mainloopNoSkip)
 	if noxflags.HasGame(noxflags.GameHost) && noxflags.HasGame(noxflags.GameFlag23) && noxflags.HasEngine(noxflags.EngineFlag1) {
 		mg := legacy.MapGen()
 		mg.Init(datapath.Data())
@@ -322,9 +333,7 @@ func nox_xxx_clientResetSpriteAndGui_4357D0(noSkip bool) bool {
 	if !noxflags.HasGame(noxflags.GameHost) {
 		noxServer.Players.ResetAll()
 	}
-	if !nox_xxx_chatInit_48D7D0() {
-		return false
-	}
+	nox_xxx_chatInit_48D7D0()
 	legacy.Sub_4E4EF0()
 	legacy.Sub_48D740()
 	nox_xxx_gameSetCliConnected(false)
@@ -364,9 +373,7 @@ func (c *Client) cmainLoop() {
 	}
 	noxAudioServeT(300)
 	if !isDedicatedServer {
-		if !noxClient.sub_43C060() {
-			return
-		}
+		noxClient.sub_43C060()
 	}
 	if !nox_xxx_cliWaitForJoinData_43BFE0() {
 		return
@@ -376,7 +383,7 @@ func (c *Client) cmainLoop() {
 		g_v20 = false
 	}
 	noxAudioServe()
-	c.mainloop_43E290(false)
+	mainloopRecursiveFunc(c, false)
 }
 
 func CONNECT_OR_HOST() error {
@@ -465,10 +472,7 @@ func CONNECT_SERVER(host string, port int, opts *PlayerOpts) error {
 	dword_5d4594_815704 = false
 	dword_5d4594_815708 = false
 	s.SetUpdateFunc2(s.checkPingLimits)
-	conn, err := s.NetStr.NewClient(narg)
-	if err != nil {
-		return err
-	}
+	conn, _ := s.NetStr.NewClient(narg)
 	c.Conn = conn
 
 	if err := conn.Dial(host, port, clientGetClientPort(), opts); err != nil {
@@ -482,7 +486,7 @@ func CONNECT_SERVER(host string, port int, opts *PlayerOpts) error {
 	legacy.Nox_xxx_set3512_40A340(0)
 	noxSetUseMapFrame(0)
 
-	if err := conn.DialWait(10*time.Second, func() {
+	if err := conn.DialWait(connectDialTimeout, func() {
 		s.nox_xxx_netSendBySock_40EE10(conn.Conn, server.HostPlayerIndex, netlist.Kind0)
 	}, func() bool {
 		return noxGetUseMapFrame() != 0
@@ -681,9 +685,6 @@ func nox_xxx_cliSetupSession_437190() {
 	clientSetServerHost("")
 	xferFree446580(1)
 	legacy.Sub_48D760()
-	if !noxflags.HasGame(noxflags.GameHost) {
-		noxServer.NetList.ResetAll()
-	}
 	legacy.Sub_417CF0()
 	legacy.ClientSetPlayerNetCode(0)
 	c.setClientPlayerUnit(nil)
@@ -849,7 +850,7 @@ func nox_xxx_gameChangeMap_43DEB0() error {
 			mapName2 = mapName2[:i] + "\\" + mapName2[i+1:]
 		}
 		crc := nox_xxx_mapCrcGetMB_409B00()
-		v3 := legacy.Nox_xxx_mapValidateMB_4CF470(mapName2, crc)
+		v3 := mapValidateFunc(mapName2, crc)
 		if v3&0x2 == 0 {
 			gameLog.Printf("nox_xxx_mapValidateMB_4CF470: invalid or missing map file: %q", mapName)
 		}
@@ -933,7 +934,7 @@ type serverBrowserEntry struct {
 func nox_xxx_cliDrawConnectedLoop_43B360() int {
 	noxflags.SetGame(noxflags.GameFlag3)
 	noxflags.UnsetGame(noxflags.GameHost)
-	srv := (*serverBrowserEntry)(legacy.Get_dword_5d4594_814624())
+	srv := (*serverBrowserEntry)(getSelectedServerEntry())
 	v0 := alloc.GoString(&srv.Addr[0])
 	if v0 == "" {
 		clientSetServerHost("localhost")
@@ -983,11 +984,6 @@ func nox_client_quit_4460C0() {
 		}
 	} else {
 		nox_xxx_serverIsClosing_825764 = true
-		if noxflags.HasGame(noxflags.GameModeQuest) {
-			if noxflags.HasGame(noxflags.GameHost) {
-				noxServer.sub_4D6B10(false)
-			}
-		}
 	}
 }
 

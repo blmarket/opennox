@@ -36,6 +36,12 @@ var (
 	e2eSlow     = os.Getenv("NOX_E2E_SLOW")
 	e2eOverride = os.Getenv("NOX_E2E_OVERRIDE") == "true"
 	e2eFailFast = os.Getenv("NOX_E2E_FAILFAST") != "false"
+
+	e2ePngEncode  = png.Encode
+	e2eTestInit   = testInit
+	e2eCreateFile = func(name string) (io.WriteCloser, error) {
+		return os.Create(name)
+	}
 )
 
 const e2eDefaultDelay = 15 * time.Millisecond
@@ -277,7 +283,7 @@ func (sc *e2eScenario) Screen(name string) {
 		fname = filepath.Join(e2e.path, "testdata", fname)
 		img := noxClient.r.CopyPixBuffer()
 		var ibuf bytes.Buffer
-		if err := png.Encode(&ibuf, img); err != nil {
+		if err := e2ePngEncode(&ibuf, img); err != nil {
 			panic(err)
 		}
 		if e2eOverride {
@@ -316,7 +322,7 @@ func (sc *e2eScenario) Screen(name string) {
 				diff := imageDiff(img.Pix, edata)
 				ibuf.Reset()
 				img.Pix = diff
-				if err := png.Encode(&ibuf, img); err != nil {
+				if err := e2ePngEncode(&ibuf, img); err != nil {
 					panic(err)
 				}
 				_ = os.WriteFile(diffName, ibuf.Bytes(), 0644)
@@ -537,7 +543,7 @@ func e2eInit() {
 		return
 	}
 
-	go testInit(fname)
+	go e2eTestInit(fname)
 	sc, ok := <-e2eJobs
 	if !ok {
 		panic("cannot init e2e")
@@ -634,7 +640,7 @@ func e2eSaveRecording() {
 			}
 		}
 	}
-	f, err := os.Create(e2e.path)
+	f, err := e2eCreateFile(e2e.path)
 	if err != nil {
 		panic(err)
 	}
@@ -856,10 +862,7 @@ F12 = ScreenShot
 `
 
 func e2eHash() hash.Hash {
-	h, err := blake2b.New256(nil)
-	if err != nil {
-		panic(err)
-	}
+	h, _ := blake2b.New256(nil)
 	return h
 }
 

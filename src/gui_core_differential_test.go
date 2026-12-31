@@ -13,6 +13,7 @@ import (
 	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/ifs"
 	"github.com/opennox/libs/noximage"
+	"github.com/opennox/libs/strman"
 
 	"github.com/opennox/opennox/v1/client/gui"
 	"github.com/opennox/opennox/v1/client/noxrender"
@@ -21,6 +22,18 @@ import (
 	"github.com/opennox/opennox/v1/internal/funcptr"
 	"github.com/opennox/opennox/v1/legacy"
 )
+
+func setupDiffStrings(t testing.TB, c *Client) {
+	t.Helper()
+	origStrMan := strMan
+	sm := strman.New()
+	_ = sm.ReadFile(datapath.Data("nox.csf"))
+	strMan = sm
+	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	t.Cleanup(func() {
+		strMan = origStrMan
+	})
+}
 
 func setupDiffDataDir(t testing.TB, dir string) {
 	t.Helper()

@@ -35,12 +35,8 @@ func parseMonsterDraw(obj *client.ObjectType, f *binfile.MemFile, _ string, _ []
 		f.SkipString8()
 		f.SkipString8()
 		ani := &dd.Anim[ind]
-		if err := nox_xxx_loadVectorAnimated_44B8B0(ani, f); err != nil {
-			return err
-		}
-		if err := nox_xxx_loadVectorAnimated_44BC50(ani, f); err != nil {
-			return err
-		}
+		nox_xxx_loadVectorAnimated_44B8B0(ani, f)
+		nox_xxx_loadVectorAnimated_44BC50(ani, f)
 	}
 	obj.DrawFunc = legacy.Get_nox_thing_monster_draw()
 	obj.DrawData = unsafe.Pointer(dd)

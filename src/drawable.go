@@ -150,9 +150,6 @@ var _ = [1]struct{}{}[80-unsafe.Sizeof(client.DrawableFX{})]
 func nox_xxx_allocArrayDrawableFX_495AB0() int32 {
 	cl := alloc.NewClassT("DrawableFX", client.DrawableFX{}, 128)
 	*memmap.PtrPtr(0x5D4594, 1203868) = cl.UPtr()
-	if cl.Class == nil {
-		return 0
-	}
 	*memmap.PtrUint32(0x5D4594, 1203872) = 0
 	return 1
 }

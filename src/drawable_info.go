@@ -43,11 +43,11 @@ func (c *Client) DrawSpinningSkull(vp *noxrender.Viewport, dr *client.Drawable) 
 	obj := c.info.skull
 	if obj == nil {
 		obj = c.Nox_new_drawable_for_thing(c.Things.TypeByID("SpinningSkull").Index())
+		if obj == nil {
+			return
+		}
 		obj.ObjFlags |= 0x1000000
 		c.info.skull = obj
-	}
-	if obj == nil {
-		return
 	}
 	obj.PosVec.X = dr.PosVec.X + vp.Screen.Min.X - vp.World.Min.X
 	obj.PosVec.Y = dr.PosVec.Y + vp.Screen.Min.Y - vp.World.Min.Y - 50
@@ -61,11 +61,11 @@ func (c *Client) DrawSpinningCrown(vp *noxrender.Viewport, dr *client.Drawable) 
 	obj := c.info.crown
 	if obj == nil {
 		obj = c.Nox_new_drawable_for_thing(c.Things.TypeByID("SpinningCrown").Index())
+		if obj == nil {
+			return
+		}
 		obj.ObjFlags |= 0x1000000
 		c.info.crown = obj
-	}
-	if obj == nil {
-		return
 	}
 	obj.PosVec.X = dr.PosVec.X - vp.World.Min.X + vp.Screen.Min.X
 	obj.PosVec.Y = dr.PosVec.Y - vp.World.Min.Y + vp.Screen.Min.Y - 50

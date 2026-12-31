@@ -13,7 +13,6 @@ import (
 
 	"github.com/opennox/libs/client/keybind"
 	"github.com/opennox/libs/common"
-	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/noxnet"
 	"github.com/opennox/libs/noxnet/netmsg"
 	"github.com/opennox/libs/player"
@@ -100,8 +99,7 @@ func TestDifferentialGUIMainMenu(t *testing.T) {
 
 	// Real nox-data
 	setupDiffDataDir(t, diffDataPath(t))
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
-	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
 	}
@@ -200,9 +198,10 @@ func TestDifferentialGUIMainMenu(t *testing.T) {
 	sub4D6F40(true)
 	sub4A18E0(winMainMenu, gui.WindowKeyPress{Key: keybind.KeyEsc, Pressed: true})
 	sub4D6F40(false)
-	// StateServerList (needs noxworld loaded and PleaseWait dialog dismissed so !sub44A4A0() runs sub_4373A0)
+	// StateServerList (needs noxworld loaded, AnimInDone, and PleaseWait dialog dismissed so !sub44A4A0() runs sub_4373A0)
 	if legacy.Get_nox_game_showGameSel_4379F0().Func()() != 0 {
 		sub_44A400()
+		gui.SetAnimGlobalState(gui.AnimInDone)
 		c.GameAddStateCode(client.StateServerList)
 		sub4D6F40(true)
 		sub4A18E0(winMainMenu, gui.WindowKeyPress{Key: keybind.KeyEsc, Pressed: true})
@@ -359,8 +358,7 @@ func TestDifferentialGUIQuit(t *testing.T) {
 
 	// Real QuitMenu.wnd with height > 768
 	setupDiffDataDir(t, diffDataPath(t))
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
-	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
 	}
@@ -500,8 +498,7 @@ func TestDifferentialGUINoxWorld(t *testing.T) {
 	saveMemmapBytes(t, 0x5D4594, 815076, 8)
 
 	setupDiffDataDir(t, diffDataPath(t))
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
-	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
 	}

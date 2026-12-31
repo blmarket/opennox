@@ -215,9 +215,14 @@ func nox_xxx_netNewPlayerMakePacket_4DDA90(buf []byte, pl *server.Player) {
 	*(*server.PlayerInfo)(unsafe.Pointer(&buf[3])) = *pl.Info()
 }
 
+var (
+	playerGetServerOptsWin = legacy.Get_dword_5d4594_1046492
+	playerFillSettings2    = legacy.Sub_459AA0
+)
+
 func sub_459D70() int {
 	var v0 uint32
-	if legacy.Get_dword_5d4594_1046492() != 0 {
+	if playerGetServerOptsWin() != 0 {
 		v0 = math.MaxInt32
 	} else {
 		v0 = 0
@@ -408,9 +413,6 @@ func (s *Server) newPlayer(ind ntype.PlayerInd, opts *PlayerOpts) int {
 	nox_xxx_netNewPlayerMakePacket_4DDA90(v30[:], pl)
 	s.NetSendPacketXxx(int(ind)|0x80, v30[:129], 0, 0, 0)
 	pl.Field3676 = 2
-	if false && !noxflags.HasGame(noxflags.GameModeChat) {
-		legacy.Sub_425F10(pl)
-	}
 	s.CreateObjectAt(punit, nil, s.Map.Center())
 	s.ObjectsAddPending()
 	var start types.Pointf
@@ -432,7 +434,7 @@ func (s *Server) newPlayer(ind ntype.PlayerInd, opts *PlayerOpts) int {
 		} else {
 			stt2, stt2free := alloc.New(server.Settings2{})
 			defer stt2free()
-			legacy.Sub_459AA0(stt2)
+			playerFillSettings2(stt2)
 			legacy.Nox_xxx_netGuiGameSettings_4DD9B0(1, stt2, pl.Index())
 		}
 	}
@@ -607,9 +609,6 @@ func nox_xxx_playerDisconnFinish_4DE530(pli ntype.PlayerInd, a2 int8) {
 			s.sub_4D7390(pl.PlayerUnit)
 			s.delayedDeleteAllItems(pl.PlayerUnit)
 		}
-	}
-	if false && !noxflags.HasGame(noxflags.GameModeChat) {
-		legacy.Sub_425E90(pl, a2)
 	}
 	for it := s.Players.First(); it != nil; it = s.Players.Next(it) {
 		u := it.PlayerUnit

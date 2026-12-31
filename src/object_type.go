@@ -21,9 +21,6 @@ var _ = [1]struct{}{}[20-unsafe.Sizeof(server.HealthData{})]
 
 func (s *Server) createObject(t *server.ObjectType, p types.Pointf) *server.Object {
 	obj := s.Objs.NewObject(t)
-	if obj == nil {
-		return nil
-	}
 	s.CreateObjectAt(obj, nil, p)
 	return obj
 }

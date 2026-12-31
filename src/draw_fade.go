@@ -45,8 +45,10 @@ func nox_xxx_cliPlayMapIntro_44E0B0(menu int) {
 	noxClient.r.FadeClearScreen(menu != 0, color.Black)
 }
 
+var fadeIsE2EFast = client.IsE2EFast
+
 func getFadeDuration() int {
-	if client.IsE2EFast() {
+	if fadeIsE2EFast() {
 		return 10
 	} else if env.IsDevMode() {
 		return 5

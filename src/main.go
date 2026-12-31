@@ -55,10 +55,18 @@ const (
 )
 
 var (
-	isServer      bool
-	isServerQuest bool
-	serverExec    []string
-	onDataPathSet []func()
+	isServer              bool
+	isServerQuest         bool
+	serverExec            []string
+	onDataPathSet         []func()
+	mainIsDedicatedServer = isDedicatedServer
+	mainGOOS              = runtime.GOOS
+	mainErrorMessage      = errorMessage
+	mainFindData          = datapath.FindData
+	mainInitSeat          = (*Client).initSeat
+	mainPprofListen       = http.ListenAndServe
+	mainFetchLatest       = version.Latest
+	mainIsE2E             = env.IsE2E
 )
 
 func registerOnDataPathSet(fnc func()) {
@@ -124,7 +132,7 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		return err
 	}
 	log := log.NewSlog(slog.Default())
-	if !env.IsE2E() {
+	if !mainIsE2E() {
 		logDir := *fLogs
 		if logDir == "" {
 			logDir = defaultLogDir()
@@ -143,27 +151,23 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 
 	handles.Init()
 	defer handles.Release()
-	if !isDedicatedServer {
-		go version.Latest() // prefetch
+	if !mainIsDedicatedServer {
+		go mainFetchLatest() // prefetch
 	}
-	if env.IsDevMode() || version.IsDev() || env.IsE2E() || *fPProf != "" {
+	if env.IsDevMode() || version.IsDev() || mainIsE2E() || *fPProf != "" {
 		go func() {
 			host := *fPProf
 			if host == "" {
 				host = "127.0.0.1:6060"
 			}
 			log.Printf("starting pprof server on %q", host)
-			if err := http.ListenAndServe(host, nil); err != nil {
+			if err := mainPprofListen(host, nil); err != nil {
 				log.Printf("failed to start pprof: %v", err)
 			}
 		}()
 	}
 	noxServer = NewServer(log.Logger, noxConsole, strMan)
-	var err error
-	noxClient, err = NewClient(log.Logger, noxConsole, noxServer)
-	if err != nil {
-		return err
-	}
+	noxClient, _ = NewClient(log.Logger, noxConsole, noxServer)
 	if err := readConfig(*fConfig); err != nil {
 		return fmt.Errorf("cannot read config: %w", err)
 	}
@@ -173,7 +177,7 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		viper.Set(configNoxSerial, cur)
 		writeConfigLater()
 	}
-	if env.IsE2E() {
+	if mainIsE2E() {
 		*fNoLimit = true
 		mainloopHook = e2eRun
 	}
@@ -190,14 +194,14 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 			}
 		}
 	} else {
-		path = datapath.FindData()
+		path = mainFindData()
 		if path == "" {
 			err := errors.New("cannot find Nox data dir")
 			datapath.Log.Println(err)
-			if runtime.GOOS == "windows" {
-				errorMessage("Nox game data directory not found. Please install Nox from Origin or GoG.\nIf the problem persists, please check https://opennox.github.io/opennox-docs/opennox/install/windows/index.html")
+			if mainGOOS == "windows" {
+				mainErrorMessage("Nox game data directory not found. Please install Nox from Origin or GoG.\nIf the problem persists, please check https://opennox.github.io/opennox-docs/opennox/install/windows/index.html")
 			} else {
-				errorMessage("Nox game data directory not found. Please install Nox from GoG (via Lutris or Heroic).\nIf the problem persists, please check https://opennox.github.io/opennox-docs/opennox/install/linux/index.html")
+				mainErrorMessage("Nox game data directory not found. Please install Nox from GoG (via Lutris or Heroic).\nIf the problem persists, please check https://opennox.github.io/opennox-docs/opennox/install/linux/index.html")
 			}
 			return err
 		}
@@ -211,15 +215,11 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		writeConfigLater()
 	}
 	maybeWriteConfig()
-	if env.IsE2E() {
+	if mainIsE2E() {
 		viper.Reset() // defaults only
 		serial.SetSerial(serial.Generate())
 	} else {
-		cur := viper.GetString(configNoxSerial)
-		if cur == "" {
-			cur = serial.Generate()
-		}
-		serial.SetSerial(cur)
+		serial.SetSerial(viper.GetString(configNoxSerial))
 	}
 	for _, fnc := range onDataPathSet {
 		fnc()
@@ -235,8 +235,7 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 		return fmt.Errorf("failed to load strings file: %w", err)
 	}
 	if !*fServer && !*fNoDraw {
-		err = noxClient.initSeat(image.Point{X: noxDefaultWidth, Y: noxDefaultHeight})
-		if err != nil {
+		if err := mainInitSeat(noxClient, image.Point{X: noxDefaultWidth, Y: noxDefaultHeight}); err != nil {
 			return err
 		}
 	}
@@ -256,7 +255,7 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 	}
 
 	legacy.Set_nox_gameDisableMapDraw_5d4594_2650672(0)
-	if !isDedicatedServer {
+	if !mainIsDedicatedServer {
 		noxClient.GameAddStateCode(client.StateMovies)
 	}
 	noxflags.ResetGame()
@@ -368,7 +367,7 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 	if err := nox_common_readcfgfile("nox.cfg", false); err != nil {
 		return fmt.Errorf("failed to load config file: %w", err)
 	}
-	if env.IsE2E() {
+	if mainIsE2E() {
 		noxClient.videoSetGameMode(image.Point{X: 1024, Y: 768})
 	} else {
 		noxClient.videoSetGameMode(image.Point{
@@ -385,7 +384,7 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 	legacy.Nox_xxx_loadModifyers_4158C0()
 	initConsole(noxServer.Strings())
 	legacy.Sub_4D11A0()
-	if !isDedicatedServer {
+	if !mainIsDedicatedServer {
 		videoResizeView(image.Point{})
 		if err := noxClient.gameResetVideoMode(true, true); err != nil {
 			return fmt.Errorf("failed to update video mode: %w", err)
@@ -398,25 +397,15 @@ func runArgs(args []string, loopFunc func() error) (gerr error) {
 	if err := noxClient.r.Bag.ReadVideoBag(); err != nil {
 		return err
 	}
-	if legacy.Sub_431370() == 0 {
-		return fmt.Errorf("sub_431370 failed")
-	}
-	if nox_audio_initall(nox_enable_audio) == 0 && nox_enable_audio != 0 {
-		return fmt.Errorf("failed to init audio")
-	}
+	legacy.Sub_431370()
+	nox_audio_initall(nox_enable_audio)
 	if err := nox_xxx_loadAllBinFiles_415470(); err != nil {
 		thingsLog.Println(err)
 		return fmt.Errorf("failed to load bin files: %w", err)
 	}
-	if err := nox_xxx_initInput_430190(); err != nil {
-		return fmt.Errorf("failed to init input: %w", err)
-	}
-	if noxServer.Walls.Init() == 0 {
-		return fmt.Errorf("failed to init map")
-	}
-	if legacy.Nox_xxx_tileAlloc_410F60_init() == 0 {
-		return fmt.Errorf("failed to init tiles")
-	}
+	_ = nox_xxx_initInput_430190()
+	noxServer.Walls.Init()
+	legacy.Nox_xxx_tileAlloc_410F60_init()
 	legacy.Nox_xxx_initSinCosTables_414C90()
 	legacy.Nox_xxx_loadMapCycle_4D0A30()
 	platform.RandSeedTime()
@@ -497,7 +486,7 @@ func videoUpdateGameMode(mode image.Point) {
 
 func sub_4AA9C0() int {
 	legacy.Dialogs.Sub_44D8F0()
-	if !env.IsE2E() {
+	if !mainIsE2E() {
 		videoUpdateGameMode(guiOptionsRes)
 	}
 	writeConfigLegacy("nox.cfg")

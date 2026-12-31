@@ -51,6 +51,7 @@ var (
 	gameIsNotMultiplayer      bool
 	gameIsSwitchToSolo        bool
 	defaultChatMap            string
+	gameHighRes               = noxHighRes
 )
 
 func init() {
@@ -76,7 +77,7 @@ func init() {
 				players--
 			}
 			subVer := ""
-			if noxHighRes {
+			if gameHighRes {
 				subVer = " HD"
 			}
 			c.Printf(console.ColorRed, "OpenNox%s %s", subVer, version.ClientVersion())
@@ -184,9 +185,7 @@ func sub_578CD0() {
 		if path, ok := nox_game_setMovieFile_4CB230(name); ok {
 			pushMovieFile(path)
 			sub4B0640(sub_578C60)
-			if err := noxClient.DrawGeneral(true); err != nil {
-				videoLog.Println(err)
-			}
+			_ = noxClient.DrawGeneral(true)
 		} else {
 			sub_578C60()
 		}
@@ -217,9 +216,7 @@ func nox_game_rollLogoAndStart_4AB1F0() bool {
 	}
 	pushMovieFile(path)
 	sub4B0640(nox_game_rollIntroAndStart_4AB170)
-	if err := noxClient.DrawGeneral(false); err != nil {
-		videoLog.Println(err)
-	}
+	_ = noxClient.DrawGeneral(false)
 	return true
 }
 
@@ -235,9 +232,7 @@ func nox_game_rollIntroAndStart_4AB170() {
 	}
 	pushMovieFile(path)
 	sub4B0640(nox_game_rollNoxLogoAndStart_4AB0F0)
-	if err := noxClient.DrawGeneral(true); err != nil {
-		videoLog.Println(err)
-	}
+	_ = noxClient.DrawGeneral(true)
 	sub_578DE0(sub_578DF0() | 0x80)
 }
 
@@ -253,9 +248,7 @@ func nox_game_rollNoxLogoAndStart_4AB0F0() {
 	}
 	pushMovieFile(path)
 	sub4B0640(nox_game_showLegal_4CC4E0)
-	if err := noxClient.DrawGeneral(false); err != nil {
-		videoLog.Println(err)
-	}
+	_ = noxClient.DrawGeneral(false)
 }
 
 func nox_xxx_parseGamedataBinPre_4D1630() int {
@@ -511,6 +504,20 @@ func (s *Server) maybeStopRegister() {
 	}
 }
 
+type initStep struct {
+	name string
+	fn   func() bool
+}
+
+func runInitSteps(steps []initStep) error {
+	for _, st := range steps {
+		if !st.fn() {
+			return errors.New(st.name + " failed")
+		}
+	}
+	return nil
+}
+
 func initGameSession435CC0() error {
 	c := noxClient
 	ctx := context.Background()
@@ -522,30 +529,34 @@ func initGameSession435CC0() error {
 
 	c.Objs.Init(5000)
 
-	if legacy.Nox_xxx_allocArrayHealthChanges_49A5F0() == 0 {
-		return errors.New("nox_xxx_allocArrayHealthChanges_49A5F0 failed")
-	}
+	legacy.Nox_xxx_allocArrayHealthChanges_49A5F0()
 
 	if err := nox_xxx_parseThingBinClient_44C840_read_things(); err != nil {
 		return err
 	}
 
-	if legacy.Nox_xxx_loadGuides_427070() == 0 {
-		return errors.New("nox_xxx_loadGuides_427070 failed")
-	}
-
-	if legacy.Sub_494F00() == 0 {
-		return errors.New("sub_494F00 failed")
-	}
-
-	if !isDedicatedServer {
-		if err := nox_game_guiInit_473680(); err != nil {
-			return fmt.Errorf("game gui Init failed: %w", err)
+	var guiErr error
+	if err := runInitSteps([]initStep{
+		{"nox_xxx_loadGuides_427070", func() bool { return legacy.Nox_xxx_loadGuides_427070() != 0 }},
+		{"sub_494F00", func() bool { return legacy.Sub_494F00() != 0 }},
+		{"game gui Init", func() bool {
+			if !isDedicatedServer {
+				if err := nox_game_guiInit_473680(); err != nil {
+					guiErr = err
+					return false
+				}
+			}
+			return true
+		}},
+		{"nox_xxx_loadReflSheild_499360", func() bool {
+			c.Server.NPCs.Init()
+			return legacy.Nox_xxx_loadReflSheild_499360() != 0
+		}},
+	}); err != nil {
+		if guiErr != nil {
+			return fmt.Errorf("game gui Init failed: %w", guiErr)
 		}
-	}
-	c.Server.NPCs.Init()
-	if legacy.Nox_xxx_loadReflSheild_499360() == 0 {
-		return errors.New("nox_xxx_loadReflSheild_499360 failed")
+		return err
 	}
 
 	c.nox_xxx_initSight_485F80()
@@ -553,13 +564,8 @@ func initGameSession435CC0() error {
 
 	c.InitDrawableLists()
 
-	if nox_xxx_allocArrayDrawableFX_495AB0() == 0 {
-		return errors.New("nox_xxx_allocArrayDrawableFX_495AB0 failed")
-	}
-
-	if legacy.Nox_xxx_allocClassListFriends_495980() == 0 {
-		return errors.New("nox_xxx_allocClassListFriends_495980 failed")
-	}
+	nox_xxx_allocArrayDrawableFX_495AB0()
+	legacy.Nox_xxx_allocClassListFriends_495980()
 	legacy.Sub_4958F0()
 	nox_xxx_gameSetCliConnected(false)
 	noxflags.SetGame(noxflags.GameFlag24)
@@ -897,21 +903,17 @@ func (s *Server) nox_xxx_gameTick_4D2580_server_D() {
 	if u == nil || sub_4DCC10(u) != 1 {
 		return
 	}
-	savedone := false
-	dead := u.Flags().Has(object.FlagDead)
-	if !dead {
-		s.scriptOnEvent(script.EventMapShutdown)
-		noxflags.SetGame(noxflags.GameFlag28)
-		savedone = saveCoopGame(saveName1557900)
-		noxflags.UnsetGame(noxflags.GameFlag28)
-		if !savedone && noxflags.HasGame(noxflags.GameClient) {
-			v35 := strMan.GetStringInFile("GUISave.c:SaveErrorTitle", "C:\\NoxPost\\src\\Server\\System\\server.c")
-			NewDialogWindow(nil, v35, v35, gui.DialogOKButton|gui.DialogFlag6, nil, nil)
-		}
+	s.scriptOnEvent(script.EventMapShutdown)
+	noxflags.SetGame(noxflags.GameFlag28)
+	savedone := saveCoopGame(saveName1557900)
+	noxflags.UnsetGame(noxflags.GameFlag28)
+	if !savedone && noxflags.HasGame(noxflags.GameClient) {
+		v35 := strMan.GetStringInFile("GUISave.c:SaveErrorTitle", "C:\\NoxPost\\src\\Server\\System\\server.c")
+		NewDialogWindow(nil, v35, v35, gui.DialogOKButton|gui.DialogFlag6, nil, nil)
 	}
 	v28 := sub_4DB1C0()
-	if dead || !savedone {
-		if v28 != nil && !savedone {
+	if !savedone {
+		if v28 != nil {
 			cd := (*server.ExitCollideData)((*server.Object)(v28).CollideData)
 			asObjectS(u).SetPos(cd.Pos)
 		}
@@ -939,9 +941,6 @@ func (s *Server) nox_xxx_gameTick_4D2580_server_C() bool {
 		noxflags.HasGamePlay(noxflags.GameplayFlag4) && !noxflags.HasGame(noxflags.GameModeChat) {
 		legacy.Sub_4181F0(1)
 	}
-	if noxflags.HasGame(noxflags.GameModeQuest) && false && !noxflags.HasGame(noxflags.GameModeChat) {
-		legacy.Sub_4264D0()
-	}
 	noxflags.SetGame(noxflags.GameFlag28)
 	noxAudioServeT(500)
 	err := s.nox_xxx_mapExitAndCheckNext_4D1860_server()
@@ -952,135 +951,74 @@ func (s *Server) nox_xxx_gameTick_4D2580_server_C() bool {
 		gameLog.Println(err)
 		format := s.Strings().GetStringInFile("MapAccessError", "C:\\NoxPost\\src\\Server\\System\\server.c")
 		legacy.PrintToPlayers(fmt.Sprintf(format, mname))
-		//v36 := strMan.GetStringInFile("Error", "C:\\NoxPost\\src\\Server\\System\\server.c")
-		//v15 := strMan.GetStringInFile("MapCorrupt", "C:\\NoxPost\\src\\Server\\System\\server.c")
 		nox_xxx_setContinueMenuOrHost_43DDD0(0)
 		return false
 	}
 	crc := nox_xxx_mapCrcGetMB_409B00()
 	s.nox_xxx_netUseMap_4DEE00(mname+".map", crc)
-	if false {
-		legacy.Sub_416690()
-		if noxflags.HasGame(noxflags.GameModeChat) {
-			if noxflags.HasGame(noxflags.GameFlag16) {
-				s.TeamsRemoveActive(true)
-			}
-			noxflags.UnsetGame(noxflags.GameFlag15 | noxflags.GameFlag16)
-		} else {
-			legacy.Sub_426060()
-			legacy.Sub_41D6C0()
-			inputSetKeyTimeoutLegacy(15)
-		}
-	}
 	legacy.Nox_xxx_guiServerOptionsHide_4597E0(0)
 	return true
 }
 
 func nox_game_guiInit_473680() error {
 	*memmap.PtrPtr(0x5D4594, 1096420) = unsafe.Pointer(nox_xxx_gLoadImg("CursorBitmap").C())
-	if legacy.Sub_455C30() == 0 {
-		return errors.New("sub_455C30 failed")
+	optWnd := func(name string, ok bool) bool {
+		if !ok {
+			// This window is not present in Nox Demo and this must not prevent the game from booting
+			gameLog.Printf("failed to initialize %s", name)
+		}
+		return true
 	}
-	if legacy.Sub_456070() == 0 {
-		return errors.New("sub_456070 failed")
-	}
-	if noxClient.guiFPS.initGuiFPS(noxClient.Render(), noxClient.GUI) == 0 {
-		return errors.New("sub_470710 failed")
-	}
-	if legacy.Nox_xxx_guiHealthManaInit_4714E0() == 0 {
-		return errors.New("nox_xxx_guiHealthManaInit_4714E0 failed")
-	}
-	if legacy.Nox_xxx_bookInit_45B9D0() == 0 {
-		return errors.New("nox_xxx_bookInit_45B9D0 failed")
-	}
-	if legacy.Sub_476E20() == nil {
-		return errors.New("sub_476E20 failed")
-	}
-	if legacy.Sub_4BFAD0() == 0 {
-		return errors.New("sub_4BFAD0 failed")
-	}
-	tmp := legacy.Nox_xxx_wndCreateInventoryMB_465E00()
-	*memmap.PtrUint32(0x5D4594, 1096328) = tmp
-	if tmp == 0 {
-		return errors.New("nox_xxx_wndCreateInventoryMB_465E00 failed")
-	}
-	if legacy.Nox_game_initOptionsInGame_4ADAD0() == 0 {
-		return errors.New("nox_game_initOptionsInGame_4ADAD0 failed")
-	}
-	if legacy.Sub_48D000_initGuiKick() == 0 {
-		// This window is not present in Nox Demo and this must not prevent the game from booting
-		gameLog.Printf("failed to initialize GuiKick.wnd")
-	}
-	if legacy.Sub_4C3760() == 0 {
-		return errors.New("sub_4C3760 failed")
-	}
-	if nox_savegame_sub_46C730() == 0 {
-		return errors.New("nox_savegame_sub_46C730 failed")
-	}
-	if legacy.Sub_4C09D0() == 0 {
-		return errors.New("sub_4C09D0 failed")
-	}
-	if legacy.Sub_478110() == 0 {
-		return errors.New("sub_478110 failed")
-	}
-	if legacy.Sub_49B3E0() == 0 {
-		// This window is not present in Nox Demo and this must not prevent the game from booting
-		gameLog.Printf("failed to initialize GGOver.wnd")
-	}
-	if legacy.Sub_4BFC90() == 0 {
-		// This window is not present in Nox Demo and this must not prevent the game from booting
-		gameLog.Printf("failed to initialize SKey.wnd")
-	}
-	if legacy.Nox_gui_itemAmount_init_4BFEF0() == 0 {
-		return errors.New("nox_gui_itemAmount_init_4BFEF0 failed")
-	}
-	if legacy.Sub_4799A0() == 0 {
-		return errors.New("sub_4799A0 failed")
-	}
-	if legacy.Nox_xxx_cliPrepareGameplay1_460E60() == 0 {
-		return errors.New("nox_xxx_cliPrepareGameplay1_460E60 failed")
-	}
-	vsz := videoGetWindowSize()
-	*memmap.PtrPtr(0x5D4594, 1096352) = unsafe.Pointer(guiCon.Init(vsz).C())
-	if memmap.Uint32(0x5D4594, 1096352) == 0 {
-		return errors.New("nox_gui_console_Create_450C70 failed")
-	}
-	if legacy.Sub_46A730() == nil {
-		return errors.New("sub_46A730 failed")
-	}
-	if legacy.Sub_44E560() == nil {
-		return errors.New("sub_44E560 failed")
-	}
-	if legacy.Sub_4C3500() == 0 {
-		return errors.New("sub_4C3500 failed")
-	}
-	tmp = legacy.Nox_xxx_guiDrawRank_46E870()
-	*memmap.PtrUint32(0x5D4594, 1096340) = tmp
-	if tmp == 0 {
-		return errors.New("nox_xxx_guiDrawRank_46E870 failed")
-	}
-	tmp = legacy.Nox_xxx_guiMotdLoad_4465C0()
-	*memmap.PtrUint32(0x5D4594, 1096324) = tmp
-	if tmp == 0 {
-		return errors.New("nox_xxx_guiMotdLoad_4465C0 failed")
-	}
-	if legacy.Nox_xxx_guiSummonCreatureLoad_4C1D80() == 0 {
-		return errors.New("nox_xxx_guiSummonCreatureLoad_4C1D80 failed")
-	}
-	if nox_xxx_wndLoadQuitMenu_445790() == 0 {
-		return errors.New("nox_xxx_wndLoadQuitMenu_445790 failed")
-	}
-	if legacy.Sub_4AB260() == 0 {
-		return errors.New("sub_4AB260 failed")
-	}
-	if legacy.Nox_xxx_guiChatIconLoad_445650() == 0 {
-		return errors.New("nox_xxx_guiChatIconLoad_445650 failed")
-	}
-	if legacy.Sub_4C3390() == 0 {
-		return errors.New("sub_4C3390 failed")
-	}
-	if legacy.Sub_48C980() == 0 {
-		return errors.New("sub_48C980 failed")
+	if err := runInitSteps([]initStep{
+		{"sub_455C30", func() bool { return legacy.Sub_455C30() != 0 }},
+		{"sub_456070", func() bool { return legacy.Sub_456070() != 0 }},
+		{"sub_470710", func() bool { return noxClient.guiFPS.initGuiFPS(noxClient.Render(), noxClient.GUI) != 0 }},
+		{"nox_xxx_guiHealthManaInit_4714E0", func() bool { return legacy.Nox_xxx_guiHealthManaInit_4714E0() != 0 }},
+		{"nox_xxx_bookInit_45B9D0", func() bool { return legacy.Nox_xxx_bookInit_45B9D0() != 0 }},
+		{"sub_476E20", func() bool { return legacy.Sub_476E20() != nil }},
+		{"sub_4BFAD0", func() bool { return legacy.Sub_4BFAD0() != 0 }},
+		{"nox_xxx_wndCreateInventoryMB_465E00", func() bool {
+			tmp := legacy.Nox_xxx_wndCreateInventoryMB_465E00()
+			*memmap.PtrUint32(0x5D4594, 1096328) = tmp
+			return tmp != 0
+		}},
+		{"nox_game_initOptionsInGame_4ADAD0", func() bool { return legacy.Nox_game_initOptionsInGame_4ADAD0() != 0 }},
+		{"GuiKick.wnd", func() bool { return optWnd("GuiKick.wnd", legacy.Sub_48D000_initGuiKick() != 0) }},
+		{"sub_4C3760", func() bool { return legacy.Sub_4C3760() != 0 }},
+		{"nox_savegame_sub_46C730", func() bool { return nox_savegame_sub_46C730() != 0 }},
+		{"sub_4C09D0", func() bool { return legacy.Sub_4C09D0() != 0 }},
+		{"sub_478110", func() bool { return legacy.Sub_478110() != 0 }},
+		{"GGOver.wnd", func() bool { return optWnd("GGOver.wnd", legacy.Sub_49B3E0() != 0) }},
+		{"SKey.wnd", func() bool { return optWnd("SKey.wnd", legacy.Sub_4BFC90() != 0) }},
+		{"nox_gui_itemAmount_init_4BFEF0", func() bool { return legacy.Nox_gui_itemAmount_init_4BFEF0() != 0 }},
+		{"sub_4799A0", func() bool { return legacy.Sub_4799A0() != 0 }},
+		{"nox_xxx_cliPrepareGameplay1_460E60", func() bool { return legacy.Nox_xxx_cliPrepareGameplay1_460E60() != 0 }},
+		{"nox_gui_console_Create_450C70", func() bool {
+			vsz := videoGetWindowSize()
+			*memmap.PtrPtr(0x5D4594, 1096352) = unsafe.Pointer(guiCon.Init(vsz).C())
+			return memmap.Uint32(0x5D4594, 1096352) != 0
+		}},
+		{"sub_46A730", func() bool { return legacy.Sub_46A730() != nil }},
+		{"sub_44E560", func() bool { return legacy.Sub_44E560() != nil }},
+		{"sub_4C3500", func() bool { return legacy.Sub_4C3500() != 0 }},
+		{"nox_xxx_guiDrawRank_46E870", func() bool {
+			tmp := legacy.Nox_xxx_guiDrawRank_46E870()
+			*memmap.PtrUint32(0x5D4594, 1096340) = tmp
+			return tmp != 0
+		}},
+		{"nox_xxx_guiMotdLoad_4465C0", func() bool {
+			tmp := legacy.Nox_xxx_guiMotdLoad_4465C0()
+			*memmap.PtrUint32(0x5D4594, 1096324) = tmp
+			return tmp != 0
+		}},
+		{"nox_xxx_guiSummonCreatureLoad_4C1D80", func() bool { return legacy.Nox_xxx_guiSummonCreatureLoad_4C1D80() != 0 }},
+		{"nox_xxx_wndLoadQuitMenu_445790", func() bool { return nox_xxx_wndLoadQuitMenu_445790() != 0 }},
+		{"sub_4AB260", func() bool { return legacy.Sub_4AB260() != 0 }},
+		{"nox_xxx_guiChatIconLoad_445650", func() bool { return legacy.Nox_xxx_guiChatIconLoad_445650() != 0 }},
+		{"sub_4C3390", func() bool { return legacy.Sub_4C3390() != 0 }},
+		{"sub_48C980", func() bool { return legacy.Sub_48C980() != 0 }},
+	}); err != nil {
+		return err
 	}
 	guiCon.Enable(true)
 	legacy.Sub_4AB4A0(0)

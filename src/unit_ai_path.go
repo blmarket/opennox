@@ -43,6 +43,11 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 	}
 	s.AI.Paths.PathStatus = 0
 	s.AI.Paths.MapIndexLast++
+	if !s.AI.Paths.Valid() {
+		s.AI.Paths.ResetPoints()
+		s.AI.Paths.PathStatus = 2
+		return
+	}
 	s.AI.Paths.MaybeIndexObjects()
 	var a2a ntype.Point32
 	a2a.X = int32(float32(float64(a3.X) / 23))
@@ -55,11 +60,6 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 	}
 	x00 := int32(float64(a4.X) / 23)
 	y00 := int32(float64(a4.Y) / 23)
-	if !s.AI.Paths.Valid() {
-		s.AI.Paths.ResetPoints()
-		s.AI.Paths.PathStatus = 2
-		return
-	}
 	s.AI.Paths.ResetVisitNodes()
 	vn := s.AI.Paths.NewVisitNode()
 	vn.X0 = uint16(int16(a2a.X))
@@ -75,9 +75,6 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 		vn3 := vn2
 		vn2 = nil
 		v77 = nil
-		if vn3 == nil {
-			goto LABEL_40
-		}
 		for {
 			x1 := int32(vn3.X0)
 			y1 := int32(vn3.Y2)
@@ -265,7 +262,6 @@ func (s *Server) nox_xxx_pathFind_50BA00(far bool, obj *server.Object, a3 *types
 			}
 		}
 		vn2 = v77
-	LABEL_40:
 		v33 = nil
 		if v64 != 0 {
 			v34 := vn2
@@ -345,9 +341,6 @@ func (s *Server) Sub_50CB20(a1 *server.Object, a2 *types.Pointf) *server.Waypoin
 	s.AI.Paths.MapIndex(int(v4.X0), int(v4.Y2)).Index0 = s.AI.Paths.MapIndexLast
 	for {
 		var v19 *server.AIVisitNode
-		if v4 == nil {
-			break
-		}
 		for v6 := v4; v6 != nil; v6 = v6.Field8 {
 			v7 := int32(v6.X0)
 			v8 := int32(v6.Y2)

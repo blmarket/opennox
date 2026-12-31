@@ -12,11 +12,10 @@ import (
 	"testing"
 )
 
-func TestMain(m *testing.M) {
+func init() {
 	if os.Getenv("ALSOFT_DRIVERS") == "" {
 		_ = os.Setenv("ALSOFT_DRIVERS", "null")
 	}
-	os.Exit(m.Run())
 }
 
 // memReadSeekCloser wraps a bytes.Reader with io.Closer and optional Seek failure.

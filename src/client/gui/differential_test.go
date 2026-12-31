@@ -29,11 +29,8 @@ import (
 	"github.com/opennox/opennox/v1/internal/alloc/handles"
 )
 
-func TestMain(m *testing.M) {
+func init() {
 	handles.Init()
-	code := m.Run()
-	handles.Release()
-	os.Exit(code)
 }
 
 type testRenderEnv struct {

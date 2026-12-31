@@ -147,8 +147,7 @@ func TestDifferentialGUISelCharAndSaveLoad(t *testing.T) {
 
 	dataDir := diffDataPath(t)
 	setupDiffDataDir(t, dataDir)
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
-	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
 	}
@@ -483,6 +482,7 @@ func TestDifferentialGUISelCharAndSaveLoad(t *testing.T) {
 	setupDiffDataDir(t, tmpData)
 	legacy.Set_dword_5d4594_831260(1)
 	nox_savegame_sub_46D580()
+	legacy.Sub_4505E0()
 	if sub_46D6F0() != 1 {
 		t.Fatalf("expected sub_46D6F0() == 1 when visible")
 	}
@@ -601,7 +601,7 @@ func TestDifferentialGUISelCharAndSaveLoad(t *testing.T) {
 	// Valid Coop loads for all 3 classes (Warrior, Wizard, Conjurer)
 	for i, cls := range []player.Class{player.Warrior, player.Wizard, player.Conjurer} {
 		plHost.Info().SetPlayerClass(cls)
-		clientPlayerInfo().SetPlayerClass(cls)
+		clientPlayerInfo().PlayerClassVal = byte(cls)
 		slotName := fmt.Sprintf("save%04d", i+1)
 		saveCoopGame(slotName)
 		if i == 0 {
@@ -705,6 +705,7 @@ func TestDifferentialGUISelCharAndSaveLoad(t *testing.T) {
 	noxflags.SetGame(noxflags.GameModeQuest | noxflags.GameOnline | noxflags.GameHost)
 	s.nox_xxx_setQuest_4D6F60(1)
 	s.nox_game_setQuestStage_4E3CD0(0)
+	clientCurSave().Stage = 0
 	questPlrPath := filepath.Join(tmpChar, "save", "q00.plr")
 	if savePlayerData(questPlrPath, server.HostPlayerIndex) {
 		qBytes := mustReadFile(t, questPlrPath)

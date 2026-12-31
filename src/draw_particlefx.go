@@ -116,6 +116,7 @@ type particlefxType struct {
 
 func (pfx *partFXes) Init(r *NoxRender) {
 	pfx.r = r
+	pfx.byHandle = make(map[unsafe.Pointer]*particleFx)
 	pfx.rand.u16 = 0x1352
 	pfx.rand.u32 = 0x13527438
 	for i := range pfx.types {
@@ -184,6 +185,9 @@ func (pfx *partFXes) Free() {
 
 func (pfx *partFXes) newParticlefx() *particleFx {
 	p := pfx.pool.Get()
+	if p == nil {
+		return nil
+	}
 	p.pfx = pfx
 	if p.chnd != nil {
 		pfx.byHandle[p.chnd] = p
@@ -276,11 +280,11 @@ func partfxDraw(p *particleFx) {
 }
 
 func muldiv(a, b, c int) int {
-	panic("TODO")
+	return int((int64(a) * int64(b)) / int64(c))
 }
 
-func cfshl(x, y int) int {
-	panic("TODO")
+func cfshl(x uint32, bits uint) bool {
+	return (x>>(bits-1))&1 != 0
 }
 
 func partfxUpdateDef(p *particleFx) bool {
@@ -529,9 +533,9 @@ func (fx *packetParticleFx) updatePos() {
 func (pfx *partFXes) randU16() uint16 {
 	v0 := pfx.rand.u16
 	for i := 0; i < 16; i++ {
-		v2 := cfshl(int(v0), 1)
+		v2 := cfshl(uint32(v0), 16)
 		v0 = rotl16(v0, 1)
-		if v2 != 0 {
+		if v2 {
 			v0 ^= 0xA
 		}
 	}
@@ -542,9 +546,9 @@ func (pfx *partFXes) randU16() uint16 {
 func (pfx *partFXes) randI32(a1, a2 int) int {
 	v2 := pfx.rand.u32
 	for v3 := 32; v3 != 0; v3-- {
-		v4 := cfshl(int(v2), 1)
+		v4 := cfshl(v2, 32)
 		v2 = rotl(v2, 1)
-		if v4 != 0 {
+		if v4 {
 			v2 ^= 0xA0A
 		}
 	}
@@ -736,8 +740,16 @@ func (pfx *partFXes) newPartfxT3(fx *packetParticleFx) {
 }
 
 func (pfx *partFXes) newPartfxT4(fx *packetParticleFx) {
+	fx.setImage()
+	if fx.img == nil {
+		return
+	}
+	fx.updatePos()
 	fx.nox_xxx_partfxSwitch_4AF690(func(pt image.Point) {
 		p := pfx.nox_xxx_particleFxNew_4AF990(pt, 0, pfx.randI32(0, 100), color.White)
+		if p == nil {
+			return
+		}
 		p.pointSize = 1
 		p.remains44 = pfx.randI32(0, 64)
 		p.yrel16 = int(pfx.randU16()) - 6553

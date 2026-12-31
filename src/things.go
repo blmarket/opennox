@@ -27,6 +27,9 @@ var (
 	objectTypeCode16ByInd     []uint16
 	objectTypeCode16ByInd_len int
 	dumpSpells                = os.Getenv("NOX_DUMP_SPELLS") == "true"
+	loadExternalImage         = func(typ byte, name string) *noxrender.Image {
+		return noxClient.r.Bag.LoadExternalImage(typ, name)
+	}
 )
 
 func newThingsBuffer() ([]byte, func()) {
@@ -168,7 +171,7 @@ func nox_thing_read_IMAG_one_42F660(f *binfile.MemFile) error {
 		if ind == -1 {
 			typ := f.ReadU8()
 			name2, _ := f.ReadString8()
-			if noxClient.r.Bag.LoadExternalImage(typ, name2) != nil {
+			if loadExternalImage(typ, name2) != nil {
 				ref.SetName2(name2)
 				ref.Field_25_0 = int8(typ)
 			} else {

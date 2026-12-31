@@ -3,11 +3,11 @@ package opennox
 import (
 	"image"
 	"path/filepath"
+	"sync"
 	"testing"
 	"unsafe"
 
 	"github.com/opennox/libs/client/keybind"
-	"github.com/opennox/libs/datapath"
 	"github.com/opennox/libs/noxfont"
 
 	"github.com/opennox/opennox/v1/client/gui"
@@ -52,8 +52,7 @@ func TestDifferentialGUIDialogAndNPCDialog(t *testing.T) {
 
 	// Real nox-data with fonts and strings
 	setupDiffDataDir(t, diffDataPath(t))
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
-	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
 	}
@@ -232,6 +231,10 @@ func TestDifferentialGUIOptionsAndVideoAdv(t *testing.T) {
 		nox_client_renderGUI_80828 = origRender
 		nox_xxx_xxxRenderGUI_587000_80832 = origRender2
 		keyBinding = origKB
+		keybindTitles = struct {
+			sync.Once
+			byTitle map[string]keybind.Key
+		}{}
 		c.r.Fonts.Free()
 	})
 	keyBinding = keybind.New(c.Strings())
@@ -242,8 +245,7 @@ func TestDifferentialGUIOptionsAndVideoAdv(t *testing.T) {
 	}
 
 	setupDiffDataDir(t, diffDataPath(t))
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
-	_ = c.Strings().ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
 	}

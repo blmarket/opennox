@@ -36,7 +36,6 @@ func TestDifferentialGUIConsole(t *testing.T) {
 	origWants := guiCon.wantsPass
 	origEnabled := guiCon.enabled
 	origTranslucent := guiCon.translucent
-	origStrMan := strMan
 	t.Cleanup(func() {
 		guiCon.root = origRoot
 		guiCon.scrollbox = origScroll
@@ -45,14 +44,13 @@ func TestDifferentialGUIConsole(t *testing.T) {
 		guiCon.wantsPass = origWants
 		guiCon.enabled = origEnabled
 		guiCon.translucent = origTranslucent
-		strMan = origStrMan
 	})
 	saveMemmapBytes(t, 0x5D4594, 833704, 8)
 	saveMemmapBytes(t, 0x5D4594, 833744, 8)
 
 	// Load real strings and fonts so PrintOrError / console messages resolve
 	setupDiffDataDir(t, diffDataPath(t))
-	_ = strMan.ReadFile(datapath.Data("nox.csf"))
+	setupDiffStrings(t, c)
 	noxConsole.Localize(strMan)
 	if err := c.loadGameFonts(); err != nil {
 		t.Fatalf("loadGameFonts: %v", err)
